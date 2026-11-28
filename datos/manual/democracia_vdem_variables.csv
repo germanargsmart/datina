@@ -1,0 +1,21 @@
+variable,descripcion,desde,hasta,con_banda,version
+v2x_polyarchy,Índice de democracia electoral,1789,2025,si,v16
+v2x_libdem,Índice de democracia liberal,1789,2025,si,v16
+v2x_partipdem,Índice de democracia participativa,1789,2025,si,v16
+v2x_delibdem,Índice de democracia deliberativa,1900,2025,si,v16
+v2x_egaldem,Índice de democracia igualitaria,1900,2025,si,v16
+v2x_regime,"Regímenes del mundo: 0 autocracia cerrada, 1 autocracia electoral, 2 democracia electoral, 3 democracia liberal",1900,2025,no,v16
+v2x_liberal,Componente liberal,1789,2025,si,v16
+v2xdl_delib,Componente deliberativo,1900,2025,si,v16
+v2x_freexp_altinf,Libertad de expresión y fuentes alternativas de información,1789,2025,si,v16
+v2xel_frefair,Elecciones limpias,1789,2025,si,v16
+v2x_jucon,Límites judiciales al Poder Ejecutivo,1789,2025,si,v16
+v2xlg_legcon,Límites legislativos al Poder Ejecutivo,1811,2025,si,v16
+v2x_civlib,Libertades civiles,1789,2025,si,v16
+v2clrelig,Libertad de religión,1789,2025,si,v16
+v2mecenefm,"Censura del gobierno a los medios (más alto, menos censura)",1789,2025,si,v16
+v2xca_academ,Libertad académica,1900,2025,si,v16
+v2x_gender,Participación política de las mujeres,1789,2025,si,v16
+v2x_corr,"Corrupción política (más alto, más corrupción)",1789,2025,si,v16
+v2elsnlsff,"Diferencias entre regiones en la limpieza de las elecciones subnacionales (más alto, más parejas)",1813,2025,si,v16
+v2clrgunev,"Diferencias entre regiones en el respeto de las libertades civiles (más alto, más parejas)",1789,2025,si,v16

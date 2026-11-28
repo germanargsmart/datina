@@ -140,3 +140,13 @@ Del repaso de Rutas y Migración del 28 de noviembre de 2026:
 9. **Lo provincial**: **solo el país y las regiones**. Sin mapa provincial: la parte 6 sale del plan.
 
 Quedan para el autor la 2 (fuentes no nacionales), la 5 (colores), la 6 (tarjetas con cifras), la 7 (cortes de método), la 8 (incertidumbre) y la 10 (nombre). Las cuatro bajadas (V-Dem y los microdatos de Latinobarómetro, LAPOP y Pew) se hacen con la aprobación del autor para cada una, como pide `CLAUDE.md` para las descargas.
+
+## V-Dem, bajado (28 de noviembre de 2026)
+
+Con la aprobación del autor, `scripts/democracia_vdem.py` dejó en `datos/manual/` la Argentina de V-Dem v16: `democracia_vdem.csv` (4.049 filas: año, variable, valor y los dos límites de la banda) y `democracia_vdem_variables.csv` (las 20 variables, qué mide cada una, desde qué año y si tiene banda). Se corre así: `python scripts/democracia_vdem.py --cache CARPETA`, con la carpeta fuera del repositorio y `python -m pip install rdata`.
+
+- **De dónde**: del paquete público de V-Dem para R en GitHub (`vdeminstitute/vdemdata`, etiqueta V16), que trae el mismo archivo país-año Full+Others v16 (34 MB). v-dem.net pide un formulario con correo, género y el boletín, y el paquete no. El programa controla la huella del archivo y ocho cifras conocidas: da igual que Our World in Data.
+- **Las bandas**: son el intervalo de 68% de mayor densidad posterior, más o menos un desvío estándar a cada lado, en las variables y en los índices (codebook v16, pp. 32 y 40). En la herramienta se rotulan así, no como "intervalo de confianza" a secas. La caída de la democracia liberal de 2023 a 2025 se ve con esas bandas: no se tocan.
+- **La libertad de religión** (`v2clrelig`, en la escala del modelo, más alto es más libertad) baja de 2,548 en 2023 a 1,401 en 2024 y 2025. Hasta ahora ninguna nota la había mirado. Las bandas se tocan apenas (1,744 a 3,166 en 2023 y 0,886 a 1,817 en 2025). La nota de la herramienta tiene que decir eso con el mismo cuidado que el resto, y buscar en el Democracy Report o en el codebook qué la explica antes de escribir nada.
+- **Una corrección del informe**: el 0,626 a 0,410 que daba como "componente deliberativo" es el índice de democracia deliberativa. El componente va de 0,706 a 0,523. Quedó corregido en el informe.
+- **Lo subnacional** (`v2elsnlsff`, `v2clrgunev`) mide cuán parejas son las regiones, no una cifra por provincia, como decía la investigación.
