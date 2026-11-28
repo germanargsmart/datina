@@ -1,0 +1,126 @@
+# Democracia y creencias: plan
+
+Pedido del autor del 28 de noviembre de 2026: tres grandes series longitudinales, "todos conectados y que se puedan ver interactivos, con algunas notas de papers académicos explicando", con interfaces "similares a la de rutas comerciales y migración interna". Las tres series son:
+
+1. los indicadores de democracia de Latinobarómetro para la Argentina, y los subnacionales si hay;
+2. Pew Research, de la encuesta más antigua a la más nueva: confesionalidad, religión, libertad de expresión;
+3. V-Dem y LAPOP (Vanderbilt), sobre democracia y otros indicadores.
+
+Estado: plan y una investigación. Nada en el sitio todavía. El inglés va primero (decisión 9 de `INGLES.md`, un solo frente): esta herramienta empieza cuando se una la etapa 1 del inglés, salvo que el autor diga otra cosa.
+
+La investigación completa, con cada cifra, su fuente y si se leyó en el documento original ("Primaria"), en la prensa ("Prensa") o en un resumen de buscador ("Fragmento"): `docs/investigacion/reports/Democracia y religión en Argentina.md`. Las notas de cada fuente están en `docs/investigacion/research_notes/Democracia y religión en Argentina/`. Este plan no repite las cifras: las toma de ahí.
+
+## Lo que dice la investigación, en seis puntos
+
+1. **Latinobarómetro** tiene 24 oleadas con microdatos, de 1995 a 2024, y una medición de 2026 con informe y sin microdatos. El apoyo a la democracia y la satisfacción están publicados para todas, página por página (Informe 2024, pp. 34 y 42). La oleada 2000 aparece rotulada "1999" en una tabla. Por debajo del país hay una variable de región con muestras chicas (57 casos en la Patagonia en 2023): solo se pueden mostrar tres o cuatro regiones grandes, juntando oleadas. No hay datos por provincia.
+2. **Pew** tiene dos encuestas de religión (2013-14 y 2024). Según Pew, entre ellas se pueden comparar solo la identidad religiosa, la creencia en Dios y la reencarnación: los católicos pasan de 71% a 58% y los sin religión de 11% a 24%. Además tiene la satisfacción con la democracia en siete años (2013 a 2025) y la libertad de expresión en 2015, 2019 y 2024. Las proyecciones religiosas de Pew vienen en dos versiones que no empalman. No hay región en sus bases, o no está confirmada. **La única fuente con religión por región es el CONICET** (2008 y 2019, seis regiones), y tiene una inconsistencia entre sus tablas 5 y 7.
+3. **LAPOP** tiene nueve rondas con la Argentina, de 2008 a 2026. La de 2021 fue telefónica y la de 2026 tiene otro diseño. Lo único que LAPOP publicó año por año para la Argentina son dos series: derechos básicos protegidos (B3) y confianza en las elecciones (B47A). Del apoyo a la democracia no hay serie primaria. Es la mejor encuesta para regiones: seis regiones, juntando rondas.
+4. **V-Dem v16** (marzo de 2026) cubre de 1789 a 2025, con bandas de incertidumbre. La democracia liberal llega a su máximo en 2023 (0,695) y cae a 0,524 en 2025, una caída mayor que las bandas. Lo que baja es la libertad de expresión, los medios, la libertad académica, la deliberación y los límites judiciales, no las elecciones. El Democracy Report 2026 pone a la Argentina entre los diez mayores procesos de autocratización del mundo. Los otros índices no coinciden en eso: Freedom House da 85 sobre 100 sin cambios y el Índice Léxico, "democracia plena". V-Dem no tiene datos por provincia.
+5. **El cruce que conecta todo** es una divergencia. En 2024 el apoyo de las encuestas sube (de 62% a 75% en Latinobarómetro) y los índices de expertos bajan. Hay dos lecturas: la de la "opinión termostática" de Claassen, discutida por Tai, Hu y Solt, y la de la alternancia, que da el propio Latinobarómetro. Ninguna está probada. Ninguna fuente publica el cruce de religión con actitudes democráticas: solo se puede calcular con los microdatos.
+6. **Permisos**. Solo V-Dem tiene una licencia abierta (CC BY-SA 4.0). Las condiciones de Latinobarómetro, leídas en su sitio el 28 de noviembre de 2026, dicen "Se prohíbe la redistribución: volver a publicar datos del Latinobarómetro en otros sitios web" y no dicen nada de agregados. LAPOP prohíbe compartir sus archivos. Pew limita la reproducción a extractos, con un descargo. La EIU no se puede redistribuir.
+
+## Lo primero: los permisos
+
+Datina publica cada cifra con su tabla descargable, y esas tablas van al Catálogo, los Dataset, `llms.txt`, el MCP y la API. **Hoy Latinobarómetro y LAPOP no pueden ir así.** El plan se ordena por eso:
+
+- **Primera parte, publicable sin esperar a nadie**:
+  - V-Dem completo, con su tabla y sus bandas;
+  - las cifras de Latinobarómetro y de LAPOP que ya están impresas en sus informes, citadas por página;
+  - Pew en extractos, con su descargo.
+- **Segunda parte, solo con permiso escrito**:
+  - porcentajes calculados con los microdatos;
+  - las regiones;
+  - el cruce de religión con democracia;
+  - las tablas descargables de Latinobarómetro y LAPOP.
+
+Para lo que se muestra y no se redistribuye ya hay un precedente: las tablas de COMNAP de la Antártida (`TABLAS_COMNAP` en `03_construir_sitio.py`, cerca de la línea 867). Tienen su propia licencia en el `.metadata.json`, `uso_libre: False`, y no entran en los Dataset ni en `llms.txt`. La herramienta nueva usa lo mismo, con un conjunto `TABLAS_SIN_REDISTRIBUIR`, o generaliza `TABLAS_COMNAP` en un solo conjunto con su motivo por tabla. La tabla de V-Dem, en cambio, se puede redistribuir, pero con CC BY-SA 4.0 y no con la licencia de Datina: va declarada como excepción en su metadata.
+
+Borradores de los pedidos, para que los mande el autor desde su correo (ningún agente los manda):
+
+- **Latinobarómetro** (latinobarometro@latinobarometro.org): Datina es un sitio de estadísticas públicas de la Argentina, sin fines comerciales ni publicidad. Quiere mostrar, para la Argentina, la serie anual de apoyo y satisfacción con la democracia, la confianza en instituciones y la religión declarada, como porcentajes por año y por región grande, calculados con los microdatos ponderados de cada oleada. Cada cifra iría con la cita que piden y con un enlace a su sitio. No se publicarían microdatos ni archivos de las oleadas. ¿Pueden ofrecerse esos porcentajes en una tabla descargable (año, pregunta, respuesta, porcentaje, casos), o solo en gráficos?
+- **LAPOP** (centerforglobaldemocracy@vanderbilt.edu): el mismo pedido, en inglés. Agregados por ronda y por las seis regiones del diseño, con intervalos calculados con el diseño muestral, citando año de campo, versión y DOI, sin compartir los archivos.
+- **Pew** (info@pewresearch.org): si los porcentajes por año de sus toplines publicados, con cita y descargo, entran como "extractos", y si se pueden poner en una tabla descargable.
+- **CONICET**, Programa Sociedad, Cultura y Religión del CEIL: si las cifras por región del artículo de 2020 (CC BY-NC-SA) se pueden publicar en un sitio con licencia CC BY, y cuál de las tablas 5 o 7 vale para Cuyo, el NOA y la Patagonia en 2019.
+
+## La herramienta
+
+Una sola página, `democracia.html` (nombre a decidir), en Herramientas, con la forma de Rutas comerciales. Un conmutador arriba elige entre tres vistas que comparten el mismo eje de tiempo. Cada vista baja su JSON recién cuando se la elige, y la vista y lo elegido quedan en la dirección (`?vista=creencias&fuente=pew`), como `replaceState` en `rutas.js` y `mudanzas.js`.
+
+| Vista | Qué muestra | Fuentes |
+|---|---|---|
+| **Lo que dicen los expertos** | La línea larga de 1810 (o 1900) a 2025 con su banda de incertidumbre: democracia electoral y liberal y, al elegirlos, los componentes (libertad de expresión, elecciones limpias, límites judiciales, libertad religiosa). Los golpes y las transiciones marcados en la línea, con el año del cambio junto al siguiente (1983 da 0,267 y 1984 0,830). Otros índices como puntos para comparar, sin la EIU (solo en el texto, con enlace) | V-Dem v16, Freedom House, Índice Léxico, BTI, RSF |
+| **Lo que dice la gente** | Apoyo y satisfacción con la democracia desde 1995, con cada encuesta como puntos en su mes de campo (no como una línea que una fuentes distintas). La confianza en instituciones, de Latinobarómetro (la Iglesia, el Congreso, la Justicia, los partidos, las Fuerzas Armadas y la Policía) y LAPOP (B3, B47A), con un selector. La libertad de expresión de Pew en sus tres años | Latinobarómetro, Pew, LAPOP |
+| **Lo que se cree** | La identidad religiosa como puntos de cada encuesta, cada uno con su universo, nunca unidos en una línea. Las seis regiones del CONICET en un mapa chico de la Argentina por regiones, 2008 y 2019, con un deslizador entre los dos años, si el permiso llega | Pew, CONICET, Latinobarómetro |
+
+Las tres vistas **se conectan** con una cuarta pieza, "Juntas" (o una tarjeta en cada vista), que pone la opinión y los expertos en el mismo tiempo, cada uno con su eje. Esa pieza cuenta la divergencia de 2024 sin explicar una cosa por la otra. "Cómo leer un cruce" queda a la vista y las dos lecturas de la literatura van en una nota, atribuidas.
+
+De Rutas y Migración se usan (sin copiar código nuevo donde ya hay uno compartido):
+
+- el CSS compartido `.rt-*` (`datina.css`, de 2427 a 2653): tarjetas, tira de cifras, frase que resume, panel de filtros en el celular, ficha con Escape, cuadro al señalar y aviso sin datos;
+- el conmutador `.conmutador` con `data-propio`;
+- "Ver tabla" como en Rutas;
+- "Límites de estos datos" como desplegable.
+
+El JS va en su propio archivo, `scripts/democracia.js`, aparte de `datina.js`, como `rutas.js` y `mudanzas.js`, con D3, que ya está en el sitio. No hace falta MapLibre: el único mapa es por regiones.
+
+**Las notas académicas** van al lado de cada gráfico, una o dos oraciones con la cita completa, el enlace y el año: qué dice el trabajo y qué no. Van solo los trabajos leídos enteros. Hoy son los de la columna "Primaria" del informe, más los artículos y libros de V-Dem, Claassen, Tai, Hu y Solt, Carlin y Singer, Lupu y Mallimaci, Esquivel y Giménez Béliveau. Los dos sobre los votantes de Milei (Murillo y Oliveros 2024, Pasquettaz y Bastias 2026) entran recién después de leerlos: hoy salen de resúmenes de buscador y se contradicen.
+
+**Los hechos de la línea de tiempo** (1989, 2001-2002, 2008, 2015, 2018, 2020, 2023 y 2025) llevan fuente oficial o académica, no la Wikipedia. Marcan el momento sin decir que movieron la serie.
+
+## Los datos
+
+- **V-Dem**: un programa que se corre una vez por año, en marzo (`scripts/democracia_vdem.py`, como `censo_2022_mudanzas.py`), baja de v-dem.net el archivo país-año v16 y deja en `datos/manual/democracia_vdem.csv` solo la Argentina y las variables elegidas, con sus límites `_codelow` y `_codehigh`. Desde v-dem.net y no desde la API de Our World in Data, por tres motivos:
+  - se confirman los nombres de las variables;
+  - se confirma el nivel de confianza de las bandas, en el codebook;
+  - trae la libertad religiosa (`v2clrelig`) y las variables subnacionales, que Our World in Data no publica.
+
+  La bajada pide la aprobación del autor (es un archivo grande).
+- **Las encuestas**: tablas transcriptas a mano en `datos/manual/` (`democracia_encuestas.csv`: fuente, año y mes de campo, pregunta, respuesta, porcentaje, casos, documento y página), como `mesas_jurisdiccion.csv`. Cada fila con su documento y su página. Un programa de armado (`scripts/democracia_sitio.py`) controla tres cosas y frena el armado si alguna falla:
+  - que cada fila tenga su fuente;
+  - que cada serie no tenga dos valores en el mismo año;
+  - que las cifras de Latinobarómetro den las 24 del Informe 2024.
+- **Segunda parte**: los microdatos, si llegan los permisos, en una carpeta fuera del repositorio, como las fuentes de Elecciones por mesa. El programa reproduce primero los 24 valores publicados de Latinobarómetro y las dos series de LAPOP, con una diferencia máxima de un punto, y recién después calcula regiones y cruces. Los intervalos de las regiones salen del diseño muestral (`estratopri` y `upm` en LAPOP).
+- 03 llama a `democracia_sitio.py` y escribe `sitio/datos/democracia_*.json`, uno por vista.
+
+## Por partes, un PR por vez
+
+0. **Permisos y V-Dem**. El autor manda los cuatro pedidos. Con su aprobación, la bajada de V-Dem y el extracto argentino. Se confirma el nivel de las bandas.
+1. **Maqueta**. Dos o tres maquetas de la página entera en 1440 y 390 píxeles, con datos de verdad, antes de escribir código de la herramienta (regla: cambios visuales con aprobación). El autor elige.
+2. **Lo que dicen los expertos**. V-Dem y los otros índices, con su tabla, su catálogo y sus pruebas. Es la vista que no depende de ningún permiso.
+3. **Lo que dice la gente y lo que se cree**, con las cifras publicadas. Sin tablas descargables de Latinobarómetro ni de LAPOP hasta que respondan.
+4. **Juntas** y las notas académicas.
+5. **Segunda parte**: microdatos, regiones y el cruce de religión con democracia, solo con permisos.
+6. **Optativa**: un mapa provincial de competencia y alternancia (de quién ganó y por cuánto, no de "democracia"), con el Subnational Politics Project, si su licencia lo permite, o con los datos electorales que Datina ya tiene.
+
+## Lo que la herramienta tiene que cumplir
+
+Del repaso de Rutas y Migración del 28 de noviembre de 2026:
+
+- **El JS nuevo y su registro**. `scripts/democracia.js` se registra a mano en `03_construir_sitio.py` en cuatro lugares: lectura y huella (como `__V_RUTAS_JS__`, líneas 112 a 117), la tupla del control de años escritos a mano (línea 161), la escritura achicada (973 a 976) y `CACHE_LARGO` (2031). La tupla es la que más importa: una herramienta de encuestas está llena de años y todos tienen que salir de los datos. Además:
+  - va en `MENUS` (647) con su ícono (827) y su sección en la plantilla;
+  - va en `HERRAMIENTAS` de `scripts/catalogo.py` (162), con cada tabla en `datos/manual/catalogo.json`;
+  - no va en `relaciones.json`: las herramientas no son un indicador (`relaciones.py`, 20).
+- **Las funciones auxiliares**. `esc`, `dec`, `yE` y `bandera` están copiadas en `rutas.js` y `mudanzas.js`, y `dec` redondea distinto los negativos en cada una. La herramienta nueva no suma una tercera copia: usa `r1()` (redondeo único, mitad hacia arriba) desde un archivo compartido, o la de `datina.js` si está a mano. Mejor arreglar eso en un commit propio antes.
+- **El corte del celular**. Va en 760 píxeles, como el resto del sitio (Rutas usa 767). Todas las duraciones salen de `--dur-*`.
+- **Las pruebas** (`.claude/rules/pruebas.md`, "Página o herramienta nueva"):
+  - casos en `prueba_paginas.mjs`: el conmutador, cada vista, un selector, "Ver tabla", Escape, la dirección y 390 píxeles;
+  - la página en `LIMITES_PAG`;
+  - casos en `prueba_fallas.mjs`: sin sus datos, sin D3 y con un JSON cortado;
+  - `prueba_320.mjs`, que la toma sola;
+  - su peso en `peso_paginas.json` con `--guardar`;
+  - que `texto_en_html.mjs` dé lo mismo en dos armados seguidos.
+- **Los textos**: título y bajada como pregunta neutra y sin cifras, sin punto y coma, `yE()`, los términos de `TERMINOS` y tono neutro. De V-Dem se dice la clasificación ("democracia electoral") y qué componentes bajan, y los adjetivos del Democracy Report van entre comillas y atribuidos. Correlación no es causalidad, a la vista.
+- **La cifra destacada**: las encuestas de opinión y las herramientas no la llevan (`.claude/rules/visualizaciones.md`). Las tarjetas con cifras de Rutas, acá, son una decisión del autor (decisión 6).
+
+## Decisiones del autor
+
+1. **Orden**: ¿esta herramienta va después de la etapa 1 del inglés, como dice la regla de un solo frente, o antes?
+2. **Fuentes no nacionales**: la regla es "una fuente principal por indicador, la nacional". Ninguna de estas es nacional (salvo el CONICET). ¿Se acepta como excepción declarada en la página, como el Banco Mundial en la comparación con la OCDE?
+3. **Permisos**: ¿manda el autor los cuatro pedidos? Mientras no respondan, ¿se publican solo las cifras impresas en sus informes, sin tabla descargable?
+4. **V-Dem**: ¿se baja el archivo completo de v-dem.net una vez por año? ¿Desde 1810 o desde 1900? ¿La tabla sale con CC BY-SA 4.0 como excepción?
+5. **Colores**: cuatro fuentes sin violeta (solo la OCDE), sin verde ni rojo (solo cambios buenos o malos indiscutidos, y Política no los usa). Propuesta: celeste fuerte para V-Dem, celeste para Latinobarómetro, el amarillo del Sol para Pew y gris para LAPOP, siempre con la forma del punto y el nombre al lado, nunca el color solo.
+6. **Tarjetas con cifras**: ¿la tira de tarjetas de Rutas va con cifras (que la regla no pone en encuestas ni herramientas) o con frases sin número grande?
+7. **Cortes de método** (LAPOP 2021 telefónica, LAPOP 2026 rediseñada, la oleada "1999" que es 2000, Pew 2013-14 contra 2024): ¿un punto hueco con su nota en el gráfico para todos, con la misma regla en las cuatro fuentes?
+8. **Incertidumbre**: ¿bandas en V-Dem y margen en cada punto de encuesta, o margen solo en las regiones?
+9. **Lo provincial**: ninguna encuesta llega a provincias. ¿Se suma más adelante el mapa de competencia y alternancia (parte 6), o la herramienta queda en el país y las regiones?
+10. **Nombre**: ¿"Democracia y creencias", "¿Qué piensan los argentinos de la democracia?" u otro? (El título de la página es una pregunta.)
