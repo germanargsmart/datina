@@ -328,9 +328,9 @@ if (notaCorte) {
     `</ul></details>` +
     `<p>Fuentes: Corte Suprema de Justicia de la Nación, nómina de jueces históricos y biografías (copia del Internet Archive de septiembre de 2024: ` +
     `la Corte ya no la muestra en su sitio), decretos del Boletín Oficial, leyes de InfoLEG y Casa Rosada. Algunas fechas salen solo de Wikipedia: la tabla con las fuentes lo dice, fila por fila.</p>` +
-    `<div class="acciones"><a class="boton chico accion" href="datos/corte_jueces_fuentes.csv" download>Jueces, con fuentes y notas (CSV)</a>` +
-    `<a class="boton chico accion" href="datos/corte_composicion.csv" download>Composición por año (CSV)</a>` +
-    `<a class="boton chico accion" href="datos/corte_presidentes.csv" download>Designaciones por presidente (CSV)</a></div></div>`;
+    `<div class="acciones"><a class="boton chico accion" href="${RAIZ}datos/corte_jueces_fuentes.csv" download>Jueces, con fuentes y notas (CSV)</a>` +
+    `<a class="boton chico accion" href="${RAIZ}datos/corte_composicion.csv" download>Composición por año (CSV)</a>` +
+    `<a class="boton chico accion" href="${RAIZ}datos/corte_presidentes.csv" download>Designaciones por presidente (CSV)</a></div></div>`;
   // cada gráfico queda marcado como visto al dibujarse, así se vuelve a dibujar al cambiar el ancho (la línea de tiempo se da vuelta en el celular)
   const visto = el => el.closest(".nota-graf").classList.add("visto");
   DIB["cs-tiempo"] = conTablas("cs-tiempo", CO_TABLAS, a => { const el = G("cs-tiempo"); filasCorte(el, {anim: a}); el.resaltar = () => {}; visto(el); });

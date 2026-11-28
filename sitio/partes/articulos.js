@@ -387,7 +387,7 @@ return sec((typeof p.preg === "string" && p.preg) || a.titulo, `${t.Mx.nombre} y
 `<p>${fts.length > 1 ? "Fuentes" : "Fuente"}: ${listaY(fts)}.</p><div class="acciones">` +
 fichas.map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">Ficha: ${minusc(nom)}</a>`).join("") +
 (tabla === "cruces_provincias" ? P.map(p => `<a class="boton chico accion" href="cruces?cx=${p.x}&cy=${p.y}">Abrir en Cruces${P.length > 1 ? `: ${p.lx}` : ""}</a>`).join("") : "") +
-`<a class="boton chico accion" href="datos/${tabla}.csv" download>Descargar CSV</a></div></div>`;
+`<a class="boton chico accion" href="${RAIZ}datos/${tabla}.csv" download>Descargar CSV</a></div></div>`;
 vars.forEach(w => { DIB[`${key(0)}-v${w.j}`] = anim => barrasH(G(`${key(0)}-v${w.j}`), {anim, data: w.F, k: w.id, vf: fmt(w),
 af: x => n0(x) + w.pre, ref: w.med, refLab: `Mediana ${fmt(w)(w.med)}`, tip: d => `<b>${d.territorio}</b><br>${w.v(d)}`}); });
 vars.filter(w => a.serie?.[w.id]).forEach(w => {
@@ -439,7 +439,7 @@ a.t.map((t, i) => `<div class="nota-graf"><h2>${t.Mx.nombre} ${yE(minusc(t.My.no
 `<div class="nota-fuentes">` + detLimites([...a.t.flatMap(t => t.lim), ...(P.length > 1 ? a.limites || [] : [])]) + `<p>${fts.length > 1 ? "Fuentes" : "Fuente"}: ${listaY(fts)}.</p><div class="acciones">` +
 fichas.map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">Ficha: ${minusc(nom)}</a>`).join("") +
 (tabla === "cruces_provincias" ? P.map(p => `<a class="boton chico accion" href="cruces?cx=${p.x}&cy=${p.y}">Abrir en Cruces${P.length > 1 ? `: ${p.lx}` : ""}</a>`).join("") : "") +
-`<a class="boton chico accion" href="datos/${tabla}.csv" download>Descargar CSV</a></div></div>`;
+`<a class="boton chico accion" href="${RAIZ}datos/${tabla}.csv" download>Descargar CSV</a></div></div>`;
 P.forEach((p, i) => {
 const c = a.c[i], t = a.t[i], [px] = partesU(p.ux), [py] = partesU(p.uy);
 DIB[key(i)] = anim => dispersion(G(key(i)), {anim, data: c.F, x: p.x, y: p.y, yAuto: p.yAuto, xLab: t.Mx.nombre, yLab: t.My.nombre,
@@ -2255,7 +2255,7 @@ t.secciones.map(s => (s.preg ? `<div class="nota-sec"><h2>${s.preg}</h2>` : "") 
 detLimites(t.lim) +
 `<p>Fuentes: ${a.fuentes}.</p><div class="acciones">` +
 a.fichas.filter(([id]) => ficha(id)).map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">Ficha: ${nom}</a>`).join("") +
-a.csv.map(([n, lab]) => `<a class="boton chico accion" href="datos/${n}.csv" download>${lab}</a>`).join("") + `</div></div>`;
+a.csv.map(([n, lab]) => `<a class="boton chico accion" href="${RAIZ}datos/${n}.csv" download>${lab}</a>`).join("") + `</div></div>`;
 Object.entries(a.dib).forEach(([g, f]) => { DIB["art-" + g] = conTablas("art-" + g, a.tablas, anim => f(G("art-" + g), anim)); });
 a.iniciar?.(nota);
 });

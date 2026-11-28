@@ -44,7 +44,7 @@ async function mapa() {
     vuelo = setTimeout(soltar, (piezas.length - 1) * PASO_P + DUR_P * .7);
   };
   let mundo;
-  try { [mundo] = await Promise.all([fetch("datos/mundo-110m.json").then(r => r.json()), cargarGeo()]); } catch (_) { soltar(); return; }
+  try { [mundo] = await Promise.all([fetch(RAIZ + "datos/mundo-110m.json").then(r => r.json()), cargarGeo()]); } catch (_) { soltar(); return; }
   // la Argentina y las Malvinas del mapa del mundo no se dibujan: van las provincias, con su contorno oficial
   const paises = topojson.feature(mundo, mundo.objects.countries).features.filter(d => d.id !== "032" && d.id !== "238");
   // Las Malvinas son parte de la provincia en el archivo (código 94, los polígonos al este de los 62 grados oeste). Se dibujan aparte para que

@@ -259,7 +259,7 @@ function estCargar() {
 const p = EST.prov, caja = $("prov-establecimientos");
 if (!p || EST.cargando === p) return;
 EST.cargando = p;
-Promise.all([cargarTopoDep(), d3.text(`datos/establecimientos/${p}.csv?v=${caja.dataset.v || ""}`)]).then(([topo, txt]) => {
+Promise.all([cargarTopoDep(), d3.text(`${RAIZ}datos/establecimientos/${p}.csv?v=${caja.dataset.v || ""}`)]).then(([topo, txt]) => {
 if (EST.prov !== p) return null;
 const num = v => v === "" || v == null ? null : +v;
 const mezcla = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
@@ -333,7 +333,7 @@ $("est-nota").innerHTML = `Escuelas: las localizaciones de educación común con
 (corr ? `, Datina corrigió a mano ${corr} con Georef (IGN)` : "") +
 (sinConf ? ` y ${sinConf === 1 ? "una no se dibuja" : `${n0(sinConf)} no se dibujan`} porque ninguna fuente oficial confirma dónde ${sinConf === 1 ? "está" : "están"}` : "") +
 `. Mapa de fondo: Instituto Geográfico Nacional. Imagen satelital: Esri, Maxar y Earthstar Geographics. ` +
-`<a class="enlace" href="datos/establecimientos/${EST.prov}.csv" download>Descargar la tabla de ${esc(nombre)} (CSV)</a>`;
+`<a class="enlace" href="${RAIZ}datos/establecimientos/${EST.prov}.csv" download>Descargar la tabla de ${esc(nombre)} (CSV)</a>`;
 }
 function estCrearMapa() {
 const L = window.L, cont = $("est-mapa");

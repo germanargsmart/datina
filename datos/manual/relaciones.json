@@ -6455,7 +6455,7 @@
     },
     {
      "archivo": "scripts/datina.js",
-     "contiene": "d3.json(\"datos/concesiones.topo.json\")"
+     "contiene": "d3.json(RAIZ + \"datos/concesiones.topo.json\")"
     }
    ]
   },
@@ -8870,7 +8870,7 @@
    "evidencia": [
     {
      "archivo": "scripts/partes/naturaleza.js",
-     "contiene": "d3.json(\"datos/antartida.topo.json\")"
+     "contiene": "d3.json(RAIZ + \"datos/antartida.topo.json\")"
     }
    ]
   },
@@ -8881,7 +8881,7 @@
    "evidencia": [
     {
      "archivo": "scripts/partes/naturaleza.js",
-     "contiene": "d3.json(\"datos/antartida_zonas.geo.json\")"
+     "contiene": "d3.json(RAIZ + \"datos/antartida_zonas.geo.json\")"
     }
    ]
   },
@@ -8892,7 +8892,7 @@
    "evidencia": [
     {
      "archivo": "scripts/partes/naturaleza.js",
-     "contiene": "d3.json(\"datos/antartida.topo.json\")"
+     "contiene": "d3.json(RAIZ + \"datos/antartida.topo.json\")"
     }
    ]
   },
@@ -8923,7 +8923,7 @@
     },
     {
      "archivo": "scripts/partes/naturaleza.js",
-     "contiene": "d3.json(`datos/relieve/${id}.json?v=${RELIEVE[id]}`)"
+     "contiene": "d3.json(`${RAIZ}datos/relieve/${id}.json?v=${RELIEVE[id]}`)"
     }
    ]
   },

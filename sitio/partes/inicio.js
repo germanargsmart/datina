@@ -28,7 +28,7 @@ n.animate([{opacity: 0}, {opacity: 1}], {...t, duration: 300, easing: "ease-out"
 vuelo = setTimeout(soltar, (piezas.length - 1) * PASO_P + DUR_P * .7);
 };
 let mundo;
-try { [mundo] = await Promise.all([fetch("datos/mundo-110m.json").then(r => r.json()), cargarGeo()]); } catch (_) { soltar(); return; }
+try { [mundo] = await Promise.all([fetch(RAIZ + "datos/mundo-110m.json").then(r => r.json()), cargarGeo()]); } catch (_) { soltar(); return; }
 const paises = topojson.feature(mundo, mundo.objects.countries).features.filter(d => d.id !== "032" && d.id !== "238");
 const esMalvinas = pol => d3.geoCentroid({type: "Polygon", coordinates: pol})[0] > -62;
 const conMalvinas = GEO.features.find(f => f.properties.codigo_indec === "94");

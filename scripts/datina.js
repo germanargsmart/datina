@@ -22,6 +22,10 @@ document.documentElement.classList.add("listo");
 /* ---------- páginas: cada sección vive en su propio archivo (salud.html, politica.html) ----------
    Cada página trae solo el marcado de su sección. Lo que hace falta saber de las otras (títulos, fichas y en qué página
    está cada ancla) sale del índice del sitio, que arma el constructor desde la plantilla (D.indice). */
+// El idioma de la página (edición en inglés, docs/roadmap/INGLES.md, 28 de noviembre de 2026): las páginas en inglés están en sitio/en/ con
+// <html lang="en">, y todo lo que piden (datos/, banderas, mapas) está un nivel más arriba, en RAIZ. En castellano, RAIZ es "" y nada cambia.
+// Va antes de loc, TX y LEAD, que se evalúan al cargar
+const IDIOMA = document.documentElement.lang === "en" ? "en" : "es", RAIZ = IDIOMA === "en" ? "../" : "";
 const PAGINA = document.body.dataset.pagina || "inicio";
 const TITULO_INICIAL = document.title;
 // sección a la que pertenece la página: en un artículo es "articulos"
@@ -106,7 +110,7 @@ const DIFERIDAS = D.diferidas || {}, pedidas = {};
 // las tablas diferidas llegan en columnas ({c: nombres, f: filas}, etapa 19): se vuelven a armar como objetos
 const deColumnas = t => Array.isArray(t) ? t : t.f.map(r => Object.fromEntries(t.c.map((k, i) => [k, r[i]])));
 // si la carga falla se olvida la promesa, así "Probá de nuevo" vuelve a pedir el archivo en lugar de repetir la falla (estabilización, P2-18)
-const cargarTabla = n => T[n] ? Promise.resolve(T[n]) : (pedidas[n] ||= d3.json(`datos/${n}.json?v=${DIFERIDAS[n]}`).then(t => (T[n] = deColumnas(t)),
+const cargarTabla = n => T[n] ? Promise.resolve(T[n]) : (pedidas[n] ||= d3.json(`${RAIZ}datos/${n}.json?v=${DIFERIDAS[n]}`).then(t => (T[n] = deColumnas(t)),
   e => { delete pedidas[n]; throw e; }));
 // "Ver tabla" de las fichas cuya tabla no está en T ni en DIFERIDAS (Fase 2, paso 5): cada una registra acá una función que devuelve, con
 // una promesa, las filas de lo que muestra su gráfico en ese momento. Si la tabla está abierta y cambia lo elegido, su dibujo llama a
@@ -1624,7 +1628,7 @@ const NOMBRES = Object.fromEntries(PROV);
    Van en un elemento propio, nunca dentro de un texto que se reescribe entero (cambiarTexto o textContent lo borrarían). */
 // "00" es la bandera nacional, para "Todo el país" y el total del país (octubre de 2026)
 const bandera = (c, cls = "") => NOMBRES[c] || c === "00"
-  ? `<img class="bandera${cls ? " " + cls : ""}" src="datos/banderas/${c}.png" alt="" width="24" height="16" loading="lazy" decoding="async">`
+  ? `<img class="bandera${cls ? " " + cls : ""}" src="${RAIZ}datos/banderas/${c}.png" alt="" width="24" height="16" loading="lazy" decoding="async">`
   : `<span class="bandera vacia" aria-hidden="true"></span>`;
 // código de una provincia por su nombre, como lo escriben otras fuentes (presidentes, gabinetes)
 const COD_PROV = Object.fromEntries([...PROV.map(([c, n]) => [n, c]), ["Ciudad Autónoma de Buenos Aires", "02"], ["Ciudad de Buenos Aires", "02"]]);
@@ -2188,7 +2192,7 @@ function apiladasH(el, cfg) {
       s.append("rect").attr("class", "bandera-grupo").attr("x", -34).attr("y", y0).attr("width", 24).attr("height", 16).attr("rx", 3);
       s.append("text").attr("class", "bandera-grupo-n").attr("x", -22).attr("y", y0 + 8).attr("dy", ".35em").attr("text-anchor", "middle").text(v);
     } else if (NOMBRES[v]) {
-      s.append("image").attr("href", `datos/banderas/${v}.png`).attr("x", -34).attr("y", y0).attr("width", 24).attr("height", 16).attr("preserveAspectRatio", "none")
+      s.append("image").attr("href", `${RAIZ}datos/banderas/${v}.png`).attr("x", -34).attr("y", y0).attr("width", 24).attr("height", 16).attr("preserveAspectRatio", "none")
         .attr("clip-path", `url(#${esquinas})`);
       s.append("rect").attr("class", "bandera-borde").attr("x", -33.5).attr("y", y0 + .5).attr("width", 23).attr("height", 15).attr("rx", 2.5);
     }
@@ -2249,7 +2253,7 @@ function columnasApiladas(el, cfg) {
 
 /* Mapa de provincias: color según el porcentaje del territorio protegido y círculos para las áreas nacionales */
 let GEO = null;
-const cargarGeo = () => GEO ? Promise.resolve(GEO) : fetch("datos/provincias.geojson").then(r => r.json()).then(j => (GEO = j));
+const cargarGeo = () => GEO ? Promise.resolve(GEO) : fetch(RAIZ + "datos/provincias.geojson").then(r => r.json()).then(j => (GEO = j));
 
 /* Mapa de provincias (etapa 42, para las pensiones por discapacidad): el color divide a las 24 jurisdicciones en cinco grupos de casi el
    mismo tamaño (quintiles), con la escala de colores del mapa por departamento. La Ciudad de Buenos Aires, que en el mapa del país no se ve
@@ -2302,7 +2306,7 @@ function mapaProv(el, cfg) {
    Con una provincia elegida en Tu provincia, el mapa se acerca a ella y la mantiene en su escala de colores del país. Tocar el mapa
    no elige la provincia: eso se hace solo en Tu provincia. */
 let TOPO_DEP = null;
-const cargarTopoDep = () => TOPO_DEP ? Promise.resolve(TOPO_DEP) : d3.json("datos/departamentos.topo.json").then(t => (TOPO_DEP = t));
+const cargarTopoDep = () => TOPO_DEP ? Promise.resolve(TOPO_DEP) : d3.json(RAIZ + "datos/departamentos.topo.json").then(t => (TOPO_DEP = t));
 const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
 function mapaDep(el, cfg) {
   if (!TOPO_DEP) {
@@ -2348,7 +2352,7 @@ function mapaDep(el, cfg) {
    concesión. Dos vistas: la cuenca Neuquina y todo el país. Al pasar el mouse (o tocar), el pozo más cercano, a menos de 10 píxeles, o el
    área que queda debajo. No sigue a la provincia elegida: la cuenca cruza provincias, y la provincia se elige solo en Tu provincia. */
 let TOPO_CONC = null;
-const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json("datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
+const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json(RAIZ + "datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
 const PROV_CUENCA = new Set(["Neuquén", "Rio Negro", "Mendoza", "La Pampa"]);
 function mapaPozos(el, cfg) {
   if (!GEO || !TOPO_CONC) {
@@ -2539,7 +2543,7 @@ const CRU_META = Object.fromEntries(R.cruces.map(m => [m.id, m]));
 TX["lab-cruces"] = $t("lab-cruces").textContent = `Cada línea es una jurisdicción: va de su natalidad y su mortalidad infantil en ${LAB_A0} a las de ${LAB_A1}. ` +
   `En Cruces se ven año por año, con este par de indicadores o con cualquier otro que tenga serie.`;
 let SERIES_CRU = null;
-const cargarSeriesCru = () => SERIES_CRU ? Promise.resolve(SERIES_CRU) : d3.csv("datos/cruces_series.csv", d3.autoType).then(filas => {
+const cargarSeriesCru = () => SERIES_CRU ? Promise.resolve(SERIES_CRU) : d3.csv(RAIZ + "datos/cruces_series.csv", d3.autoType).then(filas => {
   const s = {};
   filas.forEach(r => { const c = String(r.codigo_indec).padStart(2, "0"); ((s[r.id] ||= {})[c] ||= {})[r.anio] = r.valor; });
   return (SERIES_CRU = s);
@@ -2906,13 +2910,13 @@ Object.entries(OCDE_VISTA).forEach(([id, [g, propio, ks]]) => {
       return orig(a);
     }
     // si la tabla de la OCDE no llega, el gráfico lo dice en lugar de quedar con el anterior (estabilización, P2-18)
-    if (!T.ocde_comparacion) { d3.csv("datos/ocde_comparacion.csv", d3.autoType).then(f => { T.ocde_comparacion = f; DIB[g](a); },
+    if (!T.ocde_comparacion) { d3.csv(RAIZ + "datos/ocde_comparacion.csv", d3.autoType).then(f => { T.ocde_comparacion = f; DIB[g](a); },
       () => { const el = G(g); if (el) sinDatos(el, "No se pudo cargar la comparación con la OCDE."); }); return; }
     const o = OC[k];
     if (lead) { if (lead.dataset.propio == null) lead.dataset.propio = lead.textContent; lead.textContent = textoOCDE(k); }
     propios.forEach(e => e.style.display = "none"); nota.hidden = false;
     nota.innerHTML = (ocdeViejo(k) ? `<strong class="ocde-aviso">Dato de ${o.anio}: tiene más de tres años.</strong> ` : "") + (OCDE_MISMA.has(k) ? `Es la misma medida que la del resto de la ficha, ${o.frase}, en ${o.unidad}. ` : `No es la misma medida que la del resto de la ficha: muestra ${o.frase}${o.unidad.startsWith("por ") ? " " : ", en "}${o.unidad}. `) + `${OCDE_NOTA[k] ? OCDE_NOTA[k] + " " : ""}La línea <span class="ocde-marca">OCDE</span> es el promedio simple de los países miembros con dato ese año. La franja violeta clara va del percentil 25 al 75: ahí está la mitad central de los países. ` +
-      `Fuente: ${o.fuente || `Banco Mundial, Indicadores del Desarrollo Mundial (serie ${o.serie}), con datos de ${o.origen}`}. Son estimaciones armonizadas para comparar países y pueden diferir de las cifras nacionales de esta ficha. <a href="datos/ocde_comparacion.csv" download>Descargar la comparación (CSV)</a>`;
+      `Fuente: ${o.fuente || `Banco Mundial, Indicadores del Desarrollo Mundial (serie ${o.serie}), con datos de ${o.origen}`}. Son estimaciones armonizadas para comparar países y pueden diferir de las cifras nacionales de esta ficha. <a href="${RAIZ}datos/ocde_comparacion.csv" download>Descargar la comparación (CSV)</a>`;
     lineas(graf, {anim: a, data: T.ocde_comparacion.filter(d => d.indicador === k), x: "anio", y0: OCDE_Y0[k] ?? 0,
       vf: fOC(k), yf: v => loc.format(",")(v), banda: {lo: "ocde_p25", hi: "ocde_p75", lab: "Mitad central OCDE", c: css("--ocde-suave")},
       series: [{k: "argentina", lab: "Argentina", c: NAR, w: 3}, {k: "ocde_promedio", lab: "OCDE", c: css("--ocde"), w: 2.6}]});
@@ -3032,7 +3036,7 @@ const CX = (() => {
   st.anio = null;
   const conSerie = () => SR[st.x] && SR[st.y] && Math.max(SR[st.x][0], SR[st.y][0]) < Math.min(SR[st.x][1], SR[st.y][1]);
   const anios = () => d3.range(Math.max(SR[st.x][0], SR[st.y][0]), Math.min(SR[st.x][1], SR[st.y][1]) + 1);
-  const cargar = () => cargando || (cargando = d3.csv("datos/cruces_series.csv", d3.autoType).then(filas => {
+  const cargar = () => cargando || (cargando = d3.csv(RAIZ + "datos/cruces_series.csv", d3.autoType).then(filas => {
     SER = {};
     filas.forEach(r => { const c = String(r.codigo_indec).padStart(2, "0"); ((SER[r.id] ||= {})[c] ||= {})[r.anio] = r.valor; });
   }, e => { cargando = null; avisar("No se pudieron cargar los datos de cada año."); throw e; }));
@@ -5825,7 +5829,7 @@ const pintarChip = () => {
   if (chip) {
     chip.hidden = !nom;
     if (nom) {
-      document.getElementById("chip-bandera").src = `datos/banderas/${prov}.png`;
+      document.getElementById("chip-bandera").src = `${RAIZ}datos/banderas/${prov}.png`;
       document.getElementById("chip-nom").textContent = CORTO_CHIP[nom] || nom;
       const a = document.getElementById("chip-prov");
       a.href = urlProv(prov);

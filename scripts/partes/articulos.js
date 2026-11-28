@@ -455,7 +455,7 @@ function artNuevo(a) {
     `<p>${fts.length > 1 ? "Fuentes" : "Fuente"}: ${listaY(fts)}.</p><div class="acciones">` +
     fichas.map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">Ficha: ${minusc(nom)}</a>`).join("") +
     (tabla === "cruces_provincias" ? P.map(p => `<a class="boton chico accion" href="cruces?cx=${p.x}&cy=${p.y}">Abrir en Cruces${P.length > 1 ? `: ${p.lx}` : ""}</a>`).join("") : "") +
-    `<a class="boton chico accion" href="datos/${tabla}.csv" download>Descargar CSV</a></div></div>`;
+    `<a class="boton chico accion" href="${RAIZ}datos/${tabla}.csv" download>Descargar CSV</a></div></div>`;
   // cada dato por caso, con la mediana, y los cruces con nombre en las jurisdicciones que menciona el texto
   vars.forEach(w => { DIB[`${key(0)}-v${w.j}`] = anim => barrasH(G(`${key(0)}-v${w.j}`), {anim, data: w.F, k: w.id, vf: fmt(w),
     af: x => n0(x) + w.pre, ref: w.med, refLab: `Mediana ${fmt(w)(w.med)}`, tip: d => `<b>${d.territorio}</b><br>${w.v(d)}`}); });
@@ -513,7 +513,7 @@ ART.forEach(a => {
     `<div class="nota-fuentes">` + detLimites([...a.t.flatMap(t => t.lim), ...(P.length > 1 ? a.limites || [] : [])]) + `<p>${fts.length > 1 ? "Fuentes" : "Fuente"}: ${listaY(fts)}.</p><div class="acciones">` +
     fichas.map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">Ficha: ${minusc(nom)}</a>`).join("") +
     (tabla === "cruces_provincias" ? P.map(p => `<a class="boton chico accion" href="cruces?cx=${p.x}&cy=${p.y}">Abrir en Cruces${P.length > 1 ? `: ${p.lx}` : ""}</a>`).join("") : "") +
-    `<a class="boton chico accion" href="datos/${tabla}.csv" download>Descargar CSV</a></div></div>`;
+    `<a class="boton chico accion" href="${RAIZ}datos/${tabla}.csv" download>Descargar CSV</a></div></div>`;
   // en cada gráfico van con nombre las jurisdicciones que menciona el texto
   P.forEach((p, i) => {
     const c = a.c[i], t = a.t[i], [px] = partesU(p.ux), [py] = partesU(p.uy);
@@ -2464,7 +2464,7 @@ ART_SERIE.forEach(a => {
     detLimites(t.lim) +
     `<p>Fuentes: ${a.fuentes}.</p><div class="acciones">` +
     a.fichas.filter(([id]) => ficha(id)).map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">Ficha: ${nom}</a>`).join("") +
-    a.csv.map(([n, lab]) => `<a class="boton chico accion" href="datos/${n}.csv" download>${lab}</a>`).join("") + `</div></div>`;
+    a.csv.map(([n, lab]) => `<a class="boton chico accion" href="${RAIZ}datos/${n}.csv" download>${lab}</a>`).join("") + `</div></div>`;
   Object.entries(a.dib).forEach(([g, f]) => { DIB["art-" + g] = conTablas("art-" + g, a.tablas, anim => f(G("art-" + g), anim)); });
   // lo que no es un gráfico, como la calculadora de la canasta (etapa 5 del plan de mejora)
   a.iniciar?.(nota);

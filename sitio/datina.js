@@ -8,6 +8,7 @@ const r = f.getBoundingClientRect();
 if (r.height > 0 && r.bottom > 0 && r.top < innerHeight && +getComputedStyle(f).opacity > .01) f.classList.add("visto", "sin-entrada");
 });
 document.documentElement.classList.add("listo");
+const IDIOMA = document.documentElement.lang === "en" ? "en" : "es", RAIZ = IDIOMA === "en" ? "../" : "";
 const PAGINA = document.body.dataset.pagina || "inicio";
 const TITULO_INICIAL = document.title;
 const SECCION = PAGINA.startsWith("a-") ? "articulos" : document.querySelector("section.pieza") ? "laboratorio" : PAGINA;
@@ -66,7 +67,7 @@ if (!pre || pre !== huellaHTML(html)) el.innerHTML = html;
 const $ = id => document.getElementById(id) || document.createElement("div");
 const DIFERIDAS = D.diferidas || {}, pedidas = {};
 const deColumnas = t => Array.isArray(t) ? t : t.f.map(r => Object.fromEntries(t.c.map((k, i) => [k, r[i]])));
-const cargarTabla = n => T[n] ? Promise.resolve(T[n]) : (pedidas[n] ||= d3.json(`datos/${n}.json?v=${DIFERIDAS[n]}`).then(t => (T[n] = deColumnas(t)),
+const cargarTabla = n => T[n] ? Promise.resolve(T[n]) : (pedidas[n] ||= d3.json(`${RAIZ}datos/${n}.json?v=${DIFERIDAS[n]}`).then(t => (T[n] = deColumnas(t)),
 e => { delete pedidas[n]; throw e; }));
 const TABLA_PROPIA = {};
 const refrescarTabla = id => {
@@ -1297,7 +1298,7 @@ const $t = k => document.querySelector(`[data-t="${k}"]`) || document.createElem
 const PROV = T.empleo_provincias.map(d => [d.codigo_indec, d.territorio]).sort((a,b) => a[1].localeCompare(b[1],"es"));
 const NOMBRES = Object.fromEntries(PROV);
 const bandera = (c, cls = "") => NOMBRES[c] || c === "00"
-? `<img class="bandera${cls ? " " + cls : ""}" src="datos/banderas/${c}.png" alt="" width="24" height="16" loading="lazy" decoding="async">`
+? `<img class="bandera${cls ? " " + cls : ""}" src="${RAIZ}datos/banderas/${c}.png" alt="" width="24" height="16" loading="lazy" decoding="async">`
 : `<span class="bandera vacia" aria-hidden="true"></span>`;
 const COD_PROV = Object.fromEntries([...PROV.map(([c, n]) => [n, c]), ["Ciudad Autónoma de Buenos Aires", "02"], ["Ciudad de Buenos Aires", "02"]]);
 const leerProv = () => new URLSearchParams(location.search).get("prov") || new URLSearchParams(location.hash.split("?")[1] || "").get("prov") || document.body.dataset.prov || "";
@@ -1760,7 +1761,7 @@ if (typeof v === "number") {
 s.append("rect").attr("class", "bandera-grupo").attr("x", -34).attr("y", y0).attr("width", 24).attr("height", 16).attr("rx", 3);
 s.append("text").attr("class", "bandera-grupo-n").attr("x", -22).attr("y", y0 + 8).attr("dy", ".35em").attr("text-anchor", "middle").text(v);
 } else if (NOMBRES[v]) {
-s.append("image").attr("href", `datos/banderas/${v}.png`).attr("x", -34).attr("y", y0).attr("width", 24).attr("height", 16).attr("preserveAspectRatio", "none")
+s.append("image").attr("href", `${RAIZ}datos/banderas/${v}.png`).attr("x", -34).attr("y", y0).attr("width", 24).attr("height", 16).attr("preserveAspectRatio", "none")
 .attr("clip-path", `url(#${esquinas})`);
 s.append("rect").attr("class", "bandera-borde").attr("x", -33.5).attr("y", y0 + .5).attr("width", 23).attr("height", 15).attr("rx", 2.5);
 }
@@ -1814,7 +1815,7 @@ mostrarTip(el, `<b>${d.periodo || d.anio}</b>, ${(cfg.vf || (v => v))(tot(d))} $
 .on("pointerleave", ocultarSiMouse);
 }
 let GEO = null;
-const cargarGeo = () => GEO ? Promise.resolve(GEO) : fetch("datos/provincias.geojson").then(r => r.json()).then(j => (GEO = j));
+const cargarGeo = () => GEO ? Promise.resolve(GEO) : fetch(RAIZ + "datos/provincias.geojson").then(r => r.json()).then(j => (GEO = j));
 function mapaProv(el, cfg) {
 if (!GEO) {
 if (!el.querySelector("svg")) esperando(el);
@@ -1853,7 +1854,7 @@ COLORES_DEP.forEach((c, i) => ley.append("rect").attr("x", i * paso).attr("width
 .attr("text-anchor", i ? "middle" : "start").text(t));
 }
 let TOPO_DEP = null;
-const cargarTopoDep = () => TOPO_DEP ? Promise.resolve(TOPO_DEP) : d3.json("datos/departamentos.topo.json").then(t => (TOPO_DEP = t));
+const cargarTopoDep = () => TOPO_DEP ? Promise.resolve(TOPO_DEP) : d3.json(RAIZ + "datos/departamentos.topo.json").then(t => (TOPO_DEP = t));
 const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
 function mapaDep(el, cfg) {
 if (!TOPO_DEP) {
@@ -1893,7 +1894,7 @@ COLORES_DEP.forEach((c, i) => ley.append("rect").attr("x", x0 + i * paso).attr("
 .attr("text-anchor", i ? "middle" : "start").text(t));
 }
 let TOPO_CONC = null;
-const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json("datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
+const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json(RAIZ + "datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
 const PROV_CUENCA = new Set(["Neuquén", "Rio Negro", "Mendoza", "La Pampa"]);
 function mapaPozos(el, cfg) {
 if (!GEO || !TOPO_CONC) {
@@ -2037,7 +2038,7 @@ const CRU_META = Object.fromEntries(R.cruces.map(m => [m.id, m]));
 TX["lab-cruces"] = $t("lab-cruces").textContent = `Cada línea es una jurisdicción: va de su natalidad y su mortalidad infantil en ${LAB_A0} a las de ${LAB_A1}. ` +
 `En Cruces se ven año por año, con este par de indicadores o con cualquier otro que tenga serie.`;
 let SERIES_CRU = null;
-const cargarSeriesCru = () => SERIES_CRU ? Promise.resolve(SERIES_CRU) : d3.csv("datos/cruces_series.csv", d3.autoType).then(filas => {
+const cargarSeriesCru = () => SERIES_CRU ? Promise.resolve(SERIES_CRU) : d3.csv(RAIZ + "datos/cruces_series.csv", d3.autoType).then(filas => {
 const s = {};
 filas.forEach(r => { const c = String(r.codigo_indec).padStart(2, "0"); ((s[r.id] ||= {})[c] ||= {})[r.anio] = r.valor; });
 return (SERIES_CRU = s);
@@ -2319,13 +2320,13 @@ if (lead && lead.dataset.propio != null) { lead.textContent = lead.dataset.propi
 propios.forEach(e => e.style.display = ""); nota.hidden = true;
 return orig(a);
 }
-if (!T.ocde_comparacion) { d3.csv("datos/ocde_comparacion.csv", d3.autoType).then(f => { T.ocde_comparacion = f; DIB[g](a); },
+if (!T.ocde_comparacion) { d3.csv(RAIZ + "datos/ocde_comparacion.csv", d3.autoType).then(f => { T.ocde_comparacion = f; DIB[g](a); },
 () => { const el = G(g); if (el) sinDatos(el, "No se pudo cargar la comparación con la OCDE."); }); return; }
 const o = OC[k];
 if (lead) { if (lead.dataset.propio == null) lead.dataset.propio = lead.textContent; lead.textContent = textoOCDE(k); }
 propios.forEach(e => e.style.display = "none"); nota.hidden = false;
 nota.innerHTML = (ocdeViejo(k) ? `<strong class="ocde-aviso">Dato de ${o.anio}: tiene más de tres años.</strong> ` : "") + (OCDE_MISMA.has(k) ? `Es la misma medida que la del resto de la ficha, ${o.frase}, en ${o.unidad}. ` : `No es la misma medida que la del resto de la ficha: muestra ${o.frase}${o.unidad.startsWith("por ") ? " " : ", en "}${o.unidad}. `) + `${OCDE_NOTA[k] ? OCDE_NOTA[k] + " " : ""}La línea <span class="ocde-marca">OCDE</span> es el promedio simple de los países miembros con dato ese año. La franja violeta clara va del percentil 25 al 75: ahí está la mitad central de los países. ` +
-`Fuente: ${o.fuente || `Banco Mundial, Indicadores del Desarrollo Mundial (serie ${o.serie}), con datos de ${o.origen}`}. Son estimaciones armonizadas para comparar países y pueden diferir de las cifras nacionales de esta ficha. <a href="datos/ocde_comparacion.csv" download>Descargar la comparación (CSV)</a>`;
+`Fuente: ${o.fuente || `Banco Mundial, Indicadores del Desarrollo Mundial (serie ${o.serie}), con datos de ${o.origen}`}. Son estimaciones armonizadas para comparar países y pueden diferir de las cifras nacionales de esta ficha. <a href="${RAIZ}datos/ocde_comparacion.csv" download>Descargar la comparación (CSV)</a>`;
 lineas(graf, {anim: a, data: T.ocde_comparacion.filter(d => d.indicador === k), x: "anio", y0: OCDE_Y0[k] ?? 0,
 vf: fOC(k), yf: v => loc.format(",")(v), banda: {lo: "ocde_p25", hi: "ocde_p75", lab: "Mitad central OCDE", c: css("--ocde-suave")},
 series: [{k: "argentina", lab: "Argentina", c: NAR, w: 3}, {k: "ocde_promedio", lab: "OCDE", c: css("--ocde"), w: 2.6}]});
@@ -2432,7 +2433,7 @@ let SER = null, cargando = null, reloj = null;
 st.anio = null;
 const conSerie = () => SR[st.x] && SR[st.y] && Math.max(SR[st.x][0], SR[st.y][0]) < Math.min(SR[st.x][1], SR[st.y][1]);
 const anios = () => d3.range(Math.max(SR[st.x][0], SR[st.y][0]), Math.min(SR[st.x][1], SR[st.y][1]) + 1);
-const cargar = () => cargando || (cargando = d3.csv("datos/cruces_series.csv", d3.autoType).then(filas => {
+const cargar = () => cargando || (cargando = d3.csv(RAIZ + "datos/cruces_series.csv", d3.autoType).then(filas => {
 SER = {};
 filas.forEach(r => { const c = String(r.codigo_indec).padStart(2, "0"); ((SER[r.id] ||= {})[c] ||= {})[r.anio] = r.valor; });
 }, e => { cargando = null; avisar("No se pudieron cargar los datos de cada año."); throw e; }));
@@ -4820,7 +4821,7 @@ const chip = document.getElementById("prov-chip"), nom = NOMBRES[prov];
 if (chip) {
 chip.hidden = !nom;
 if (nom) {
-document.getElementById("chip-bandera").src = `datos/banderas/${prov}.png`;
+document.getElementById("chip-bandera").src = `${RAIZ}datos/banderas/${prov}.png`;
 document.getElementById("chip-nom").textContent = CORTO_CHIP[nom] || nom;
 const a = document.getElementById("chip-prov");
 a.href = urlProv(prov);

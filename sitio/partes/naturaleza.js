@@ -90,7 +90,7 @@ ley.append("text").attr("x", i * paso).attr("y", 26).text(et[i]);
 ley.append("text").attr("x", 0).attr("y", -6).text("% del territorio protegido");
 }
 let TOPO_ANT = null;
-const cargarAnt = () => TOPO_ANT ? Promise.resolve(TOPO_ANT) : d3.json("datos/antartida.topo.json").then(t => (TOPO_ANT = t));
+const cargarAnt = () => TOPO_ANT ? Promise.resolve(TOPO_ANT) : d3.json(RAIZ + "datos/antartida.topo.json").then(t => (TOPO_ANT = t));
 const antProy = () => d3.geoStereographic().rotate([60, 90]);
 const antCapa = k => topojson.feature(TOPO_ANT, TOPO_ANT.objects[k]);
 function antFondo(svg, camino, detalle) {
@@ -113,7 +113,7 @@ t.remove();
 return ocupado;
 }
 let ZONAS_ANT = null;
-const cargarZonasAnt = () => ZONAS_ANT ? Promise.resolve(ZONAS_ANT) : d3.json("datos/antartida_zonas.geo.json").then(z => {
+const cargarZonasAnt = () => ZONAS_ANT ? Promise.resolve(ZONAS_ANT) : d3.json(RAIZ + "datos/antartida_zonas.geo.json").then(z => {
 z.features.forEach(f => f.geometry.coordinates.forEach(pol => { if (d3.geoArea({type: "Polygon", coordinates: pol}) > 2 * Math.PI) pol.forEach(a => a.reverse()); }));
 return (ZONAS_ANT = z);
 }).catch(() => (ZONAS_ANT = {features: []}));
@@ -363,7 +363,7 @@ lb: String(MBS.fin), uDif: " puntos", pais: v === "bosque" ? [MBS.bos_ini, MBS.b
 },
 });
 const cuPedidos = {};
-const cuCargar = id => cuPedidos[id] ||= d3.json(`datos/relieve/${id}.json?v=${RELIEVE[id]}`).then(d => {
+const cuCargar = id => cuPedidos[id] ||= d3.json(`${RAIZ}datos/relieve/${id}.json?v=${RELIEVE[id]}`).then(d => {
 const n = d.n, bin = atob(d.z), z = new Float64Array(n * n);
 for (let i = 0; i < z.length; i++) z[i] = d.min + (bin.charCodeAt(2 * i) | bin.charCodeAt(2 * i + 1) << 8);
 return prepararCumbre(d, z);
