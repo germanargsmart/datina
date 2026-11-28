@@ -4,6 +4,7 @@
   2026 desde la investigación (docs/investigacion/reports/Democracia y religión en Argentina.md), solo las de estado "Primaria".
   Cada fila tiene que decir de qué documento sale, en qué lugar (página, tabla o gráfico) y su dirección.
 - democracia_vdem.csv: la Argentina de V-Dem, que escribe scripts/democracia_vdem.py.
+- democracia_latinobarometro.csv: los porcentajes de la Argentina y sus regiones, que escribe scripts/democracia_latinobarometro.py.
 
 Uso: python scripts/prueba_democracia.py (termina con 1 y dice qué falla).
 """
@@ -83,6 +84,18 @@ def controlar_vdem(filas):
     return problemas
 
 
+def controlar_latinobarometro(filas):
+    """Los porcentajes de cada oleada, territorio y pregunta suman 100 (con no sabe y no contesta dentro)."""
+    problemas, sumas = [], Counter()
+    for r in filas:
+        sumas[(r["anio"], r["territorio"], r["indicador"])] += float(r["porcentaje"])
+    problemas += [f"Latinobarómetro {k}: los porcentajes suman {s:.2f}" for k, s in sumas.items() if abs(s - 100) > 0.01]
+    anios = {int(r["anio"]) for r in filas if r["territorio"] == "Argentina" and r["indicador"] == "apoyo_democracia"}
+    if anios != OLEADAS_LB - {2026}:
+        problemas.append(f"Latinobarómetro: las oleadas calculadas no son las 24 ({sorted(anios)})")
+    return problemas
+
+
 def leer(nombre):
     with open(MANUAL / nombre, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -90,7 +103,8 @@ def leer(nombre):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    problemas = controlar_encuestas(leer("democracia_encuestas.csv")) + controlar_vdem(leer("democracia_vdem.csv"))
+    problemas = (controlar_encuestas(leer("democracia_encuestas.csv")) + controlar_vdem(leer("democracia_vdem.csv"))
+                 + controlar_latinobarometro(leer("democracia_latinobarometro.csv")))
     # el control tiene que marcar una tabla rota: una fila sin documento y una repetida
     rota = leer("democracia_encuestas.csv")
     rota[0] = dict(rota[0], documento="")
