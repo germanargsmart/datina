@@ -150,3 +150,30 @@ Con la aprobación del autor, `scripts/democracia_vdem.py` dejó en `datos/manua
 - **La libertad de religión** (`v2clrelig`, en la escala del modelo, más alto es más libertad) baja de 2,548 en 2023 a 1,401 en 2024 y 2025. Hasta ahora ninguna nota la había mirado. Las bandas se tocan apenas (1,744 a 3,166 en 2023 y 0,886 a 1,817 en 2025). La nota de la herramienta tiene que decir eso con el mismo cuidado que el resto, y buscar en el Democracy Report o en el codebook qué la explica antes de escribir nada.
 - **Una corrección del informe**: el 0,626 a 0,410 que daba como "componente deliberativo" es el índice de democracia deliberativa. El componente va de 0,706 a 0,523. Quedó corregido en el informe.
 - **Lo subnacional** (`v2elsnlsff`, `v2clrgunev`) mide cuán parejas son las regiones, no una cifra por provincia, como decía la investigación.
+
+## Las encuestas: lo publicado, en una tabla (28 de noviembre de 2026)
+
+`datos/manual/democracia_encuestas.csv` tiene 146 cifras que las encuestas publicaron en sus informes, solo las de estado "Primaria" en la investigación. Cada una va con su fuente, año, meses de campo cuando se conocen, territorio, indicador, valor, unidad, universo, documento, lugar (página, tabla o gráfico), dirección y nota. Las transcribió un programa de una sola vez, desde la investigación, y la tabla queda como fuente a mano, como `mesas_jurisdiccion.csv`.
+
+- **Latinobarómetro**: el apoyo en las 25 mediciones y la satisfacción en las 24 oleadas, con la nota de la oleada 2000, que la p. 34 rotula 1999, y la de 2023, anterior a la elección. También ocho cifras de 2024 que están en la prosa del informe. Los católicos de 2024 llevan una advertencia: la prosa dice 63% y el gráfico de la p. 113 parece decir 52.
+- **Pew**: la religión de 2013-14 y 2024, con una nota en las preguntas que Pew dice que no se comparan, y la satisfacción en siete años. También la libertad de expresión en tres años, con el aviso de que esas filas se realinearon a mano y hay que mirarlas antes de publicar, y los dos índices de restricciones a la religión de 2023.
+- **LAPOP**: las dos series de los Spotlights (B3 y B47A), con la ronda telefónica de 2021 marcada en cada fila, y el promedio de 2026 en la escala de 1 a 7, que es otra medida.
+- **CONICET**: el total del país (tabla 6) y las seis regiones (tabla 7) de 2008 y 2019. Donde la tabla 5 da otra cifra, la nota la escribe. **Encontré un problema nuevo**: en la Patagonia 2019, católicos, sin filiación y evangélicos suman 100,1 (51,3 + 24,4 + 24,4), sin lugar para otras religiones. El 24,4 repetido parece un error de la tabla 7. Queda aceptado con su motivo en `prueba_democracia.py` hasta consultarlo.
+
+`python scripts/prueba_democracia.py` controla las dos tablas, sin red. En las encuestas revisa:
+
+- las columnas;
+- que cada fila tenga su documento, su lugar y una dirección https;
+- que no haya filas repetidas ni porcentajes fuera de 0 a 100;
+- que no haya punto y coma en las notas;
+- que estén las 24 oleadas de Latinobarómetro y la medición de 2026;
+- que estén las seis regiones del CONICET y que no pasen de 100;
+- que la ronda telefónica de LAPOP y las preguntas de Pew que no se comparan lo digan en la nota.
+
+En V-Dem revisa los años seguidos y que cada valor quede dentro de su banda. También comprueba que el control marque una tabla rota a propósito.
+
+**Cómo se bajan los microdatos** (revisado el 28 de noviembre de 2026, sin bajar nada):
+
+- **Latinobarómetro**: cada oleada se baja de su página, sin formulario ni cuenta. Es un archivo con todos los países, en Stata, SPSS y, según el año, CSV, R o SAS. Por ejemplo, `documents/LAT-2024/latinobarometro-2024-stata-v20250817.zip`. Los tamaños no figuran. No hay un archivo con todas las oleadas juntas: la "serie de tiempo" es el diccionario XLSX que dice cómo se llama cada pregunta en cada oleada.
+- **LAPOP**: los archivos de la Argentina de 2008 a 2023 son de la versión gratis, pero para bajarlos hay que aceptar un acuerdo de uso y elegir "Free" o entrar con una cuenta. Aceptar ese acuerdo lo tiene que hacer el autor. El de 2026 por país no apareció: solo el archivo de todos los países juntos.
+- **Pew**: hace falta una cuenta de Pew, que crea el autor. Con ella se bajan "Religion in Latin America" (2013-14) y la encuesta Spring 2024.
