@@ -314,7 +314,7 @@ def aviso_atraso_en(ident):
     if not frescura.atraso(p, FRECUENCIA[ident], RESUMEN["actualizado"], DEMORA_HABITUAL.get(ident, 0)):
         return ""
     import ingles
-    return f" The latest figure is for {ingles.periodo(p[3])}, later than usual."
+    return f" The latest figure is for {ingles.periodo(p[3])}, more out of date than usual."
 
 
 def con_frecuencia(m):

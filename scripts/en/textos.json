@@ -3,7 +3,7 @@
   "paginas": {
     "trabajo": {
       "titulo": "Jobs",
-      "descripcion": "Jobs: How much registered employment is there in each province, and how much does it pay? Every figure comes with its source, its period and a downloadable table.",
+      "descripcion": "Jobs: How much registered employment, the kind reported to social security, is there in each province, and how much does it pay? Every figure comes with its source, its period and a downloadable table.",
       "fichas": ["f-empleo"]
     }
   },
@@ -20,16 +20,16 @@
     "anio": "Updated yearly.",
     "censo": "Updated with each census.",
     "eleccion": "Updated with each election.",
-    "congreso": "Updated each time Congress is renewed.",
-    "aprender": "Updated with each Aprender assessment.",
-    "pisa": "Updated with each PISA assessment.",
+    "congreso": "Updated each time newly elected members of Congress take office.",
+    "aprender": "Updated with each round of Aprender, Argentina's national student assessment.",
+    "pisa": "Updated with each round of PISA.",
     "leyes": "Updated when a law or bill is added to the selection.",
     "presidente": "Updated with each change of president.",
     "gabinete": "Updated with each cabinet change.",
     "onu": "Updated every four or five years.",
     "inventario": "Updated with each inventory.",
     "pausa": "The survey is on hold while INDEC redesigns it.",
-    "padron": "Updated when the Ministry of Justice publishes a new register.",
+    "padron": "Updated when the Ministry of Justice publishes a new roster.",
     "ultimo": "This is the latest figure the source has published.",
     "a_mano": "Updated by hand when the source publishes new data."
   },
@@ -39,8 +39,8 @@
       "sub": ["813d641e", "Registered private-sector employees by province, {{empleo.mes|per}}"],
       "m.cada_100": ["301f435b", "Per 100 residents"],
       "m.var_12m": ["d9dcd1c4", "12-month change"],
-      "clave-color": ["51a83d13", "<span class=\"c-bueno\">Green</span> marks provinces where employment grew, <span class=\"c-malo\">red</span> those where it fell."],
-      "nota": ["937e22cc", "SIPA (Integrated Argentine Pension System), the social security registry, counts each person in the province where the employer reports them, which may not be where they live. That is why Buenos Aires City includes many people who live in the Greater Buenos Aires suburbs and commute there to work. Population figures are projections by INDEC (National Institute of Statistics and Censuses) for {{anio_pob_ficha.empleo_provincias}}, the same year as the employment data."],
+      "clave-color": ["51a83d13", "<span class=\"c-bueno\">Green</span> marks jurisdictions where employment rose, <span class=\"c-malo\">red</span> where it fell."],
+      "nota": ["937e22cc", "SIPA (Integrated Argentine Pension System), the social security registry, counts each person in the province where their employer reports them, which may not be where they live. That is why the Buenos Aires City figure includes many people who live in the Greater Buenos Aires suburbs and work in the city. Population figures are INDEC (National Institute of Statistics and Censuses) projections for {{anio_pob_ficha.empleo_provincias}}, the same year as the employment data."],
       "fuente": ["79a60b91", "Source: SIPA, published by the Undersecretariat of Macroeconomic Programming"]
     }
   }

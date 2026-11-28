@@ -51,6 +51,8 @@ Las mismas ideas de `.claude/rules/redaccion.md`, pasadas al inglés. Van en una
 
 El agente `editor-ingles` revisó los 165 textos de la muestra y marcó 28 problemas: 128 textos quedaron bien. Lo que enseñó va en las reglas de arriba. Los más serios: una cifra destacada sin la medida ni el período, "por todo concepto" traducido como *from all sources* (que dice otra cosa), Buenos Aires al lado de *Buenos Aires City* en las barras, INDEC sin su nombre, el aguinaldo sin explicación en la vista inicial y *salary* sin decir que es por mes. Las correcciones se escriben en la etapa 1, en los textos de verdad: la muestra queda como estaba, como registro.
 
+La segunda revisión (paso 2, el mismo día) revisó 41 textos nuevos y marcó 11 problemas, aplicados salvo uno: el aviso de dato atrasado decía lo contrario ("later than usual"), los cuadros del gráfico decían "País", la interpretación cambiaba el nombre de la medida, y "H1 2026" pasó a "January through June 2026". "Was unchanged" queda: el que está mal es el castellano. Encontró un tercer problema del castellano: `signo()` en `datina.js` escribe "creció 0,0%" cuando el cambio redondea a cero, en todas las fichas que lo usan.
+
 Encontró también dos problemas del castellano, para arreglar aparte:
 - La nota de los salarios (`salarios-nota`, `scripts/partes/trabajo.js`) dice "antes de los aportes y las contribuciones". El salario bruto es antes de los aportes del trabajador, pero nunca incluye las contribuciones del empleador.
 - La bajada de Trabajo nombra el empleo, el salario, la antigüedad, el seguro de desempleo y las exportaciones, y no nombra la desocupación ni la informalidad.

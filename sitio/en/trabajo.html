@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jobs | Datina</title>
-<meta name="description" content="Jobs: How much registered employment is there in each province, and how much does it pay? Every figure comes with its source, its period and a downloadable table.">
+<meta name="description" content="Jobs: How much registered employment, the kind reported to social security, is there in each province, and how much does it pay? Every figure comes with its source, its period and a downloadable table.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath fill='%23C8102E' d='M7,29 C5.5,17 10,6.5 19.5,4.2 C26.5,2.6 33.5,5.2 36,10.6 C37.2,13.2 35,15.4 32.6,13.8 C31,12.6 29.2,11.6 27,12.2 C31.6,16 33.8,21.6 33.6,29 Z'/%3E%3Cpath fill='%238A1422' d='M5.6,27.6 L35,27.6 Q35.8,31.6 35,33.4 Q20.3,35.6 5.6,33.4 Q4.8,31.6 5.6,27.6 Z'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");
@@ -122,10 +122,10 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <button type="button" data-m="cada_100" aria-pressed="true">Per 100 residents</button>
         <button type="button" data-m="var_12m" aria-pressed="false">12-month change</button>
       </div>
-      <p class="clave-color" id="clave-empleo" hidden><span class="c-bueno">Green</span> marks provinces where employment grew, <span class="c-malo">red</span> those where it fell.</p>
+      <p class="clave-color" id="clave-empleo" hidden><span class="c-bueno">Green</span> marks jurisdictions where employment rose, <span class="c-malo">red</span> where it fell.</p>
       <div class="grafico" data-g="empleo" data-forma="barras"></div>
-      <p class="lead" data-t="empleo">In July 2026, 6.1 million people held a registered job in the private sector. Over 12 months the national total fell 2.2%, and employment grew in 3 of the 24 jurisdictions. The social security registry counts each worker in the province where the employer reports them, so Buenos Aires City includes many people who live in the Greater Buenos Aires suburbs.</p>
-      <p class="nota">SIPA (Integrated Argentine Pension System), the social security registry, counts each person in the province where the employer reports them, which may not be where they live. That is why Buenos Aires City includes many people who live in the Greater Buenos Aires suburbs and commute there to work. Population figures are projections by INDEC (National Institute of Statistics and Censuses) for 2026, the same year as the employment data.</p>
+      <p class="lead" data-t="empleo">In July 2026, there were 6.1 million registered private-sector employees. The national total fell 2.2% from 12 months earlier, and employment rose in 3 of the 24 jurisdictions. The social security registry counts each employee in the province where their employer reports them, so the Buenos Aires City figure includes many people who live in the Greater Buenos Aires suburbs.</p>
+      <p class="nota">SIPA (Integrated Argentine Pension System), the social security registry, counts each person in the province where their employer reports them, which may not be where they live. That is why the Buenos Aires City figure includes many people who live in the Greater Buenos Aires suburbs and work in the city. Population figures are INDEC (National Institute of Statistics and Censuses) projections for 2026, the same year as the employment data.</p>
       <div class="pie"><span>Source: SIPA, published by the Undersecretariat of Macroeconomic Programming. Updated monthly.</span><a href="../datos/empleo_provincias.csv" download>Download table (CSV)</a></div>
     </article>
 
@@ -315,8 +315,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
 <script src="../datos/fichas.js?v=5294d10c18" defer></script>
 <script src="../partes/trabajo.js?v=a6e481ff5a" defer></script>
-<script src="nucleo.js?v=0ea1909351" defer></script>
-<script src="partes/trabajo.js?v=921c3c696e" defer></script>
+<script src="nucleo.js?v=36a2d16ff6" defer></script>
+<script src="partes/trabajo.js?v=8328971af7" defer></script>
 <script src="../datina.js?v=14c49df6ab" defer></script>
 </body>
 </html>

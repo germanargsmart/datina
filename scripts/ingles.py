@@ -64,7 +64,8 @@ def periodo(s, corto=False):
         return _trim(int(m[1]), m[2], corto)
     if m := re.fullmatch(r"(primer|segundo) semestre de (\d{4})", s):
         n = 1 if m[1] == "primer" else 2
-        return f"H{n} {m[2]}" if corto else f"the {'first' if n == 1 else 'second'} half of {m[2]}"
+        # la forma corta con los meses, no "H1 2026", que es jerga de los mercados (revisión del editor del 28 de noviembre de 2026)
+        return (("January through June " if n == 1 else "July through December ") + m[2]) if corto else f"the {'first' if n == 1 else 'second'} half of {m[2]}"
     if m := re.fullmatch(rf"los cuatro trimestres hasta el {_NORD} de (\d{{4}})", s):
         n, a = ORD[m[1]], int(m[2])
         return (f"{_trim(1 if n == 4 else n + 1, a if n == 4 else a - 1, True)} through {_trim(n, a, True)}" if corto
