@@ -364,7 +364,7 @@ Pedido del autor del 28 de noviembre de 2026: un mapa común para las tres encue
 
 ## Las maquetas (28 de noviembre de 2026)
 
-`docs/roadmap/maqueta-democracia/` tiene dos propuestas sobre un mismo esqueleto, con datos de verdad, y sus capturas en 1440 y 390 píxeles (`capturas/`):
+`docs/roadmap/maqueta-democracia/` tiene dos propuestas sobre un mismo esqueleto, con datos de verdad. Sus capturas en 1440 y 390 píxeles quedan en `capturas/`, fuera del repositorio por `.gitignore`:
 
 - `maqueta.py` toma `sitio/rutas.html`, con la barra, el pie y el CSS de verdad, y le cambia la sección por `seccion.html`;
 - los datos salen de las tablas de `datos/manual/`, sin ninguna cifra ni año escrito a mano;
