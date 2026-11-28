@@ -170,6 +170,8 @@ Object.assign(DIB, {
     barrasH(el, {anim: a, data: T.salarios_provincias.filter(r => r.codigo_indec !== "00"), k: "salario", vf: millonesM, af: ejeM, ref: SA.pais, refLab: L.paisRef(millonesM(SA.pais)), anota: true,
       tip: L.salariosTip});
   }),
+  // en los cuadros de las dos fichas de la EPH, la fila de referencia es el total de los 31 aglomerados, no el país (paisLab, revisión del
+  // editor de inglés del 28 de noviembre de 2026: decía "País")
   // la informalidad (14 de noviembre de 2026): cada aglomerado de la EPH con la línea de los 31, resaltados los de la provincia elegida, como la
   // desocupación, o el total de los 31 por tipo de trabajo, sexo y edad, en ese orden (sin los trabajadores familiares, informales por definición)
   informalidad: conTablas("informalidad", () => MED.informalidad === "grupo" ? ["informalidad_grupos"] : ["informalidad_aglomerados"], a => {
@@ -178,7 +180,7 @@ Object.assign(DIB, {
       $t("informalidad").textContent = L.informalidadGrupo();
       const filas = T.informalidad_grupos.filter(r => r.grupo !== "Trabajadores familiares sin remuneración")
         .map(r => ({...r, codigo_indec: "g" + r.dimension + r.orden, territorio: L.informalidadNombreGrupo(r)}));
-      barrasH(el, {anim: a, data: filas, k: "informalidad", vf: pct, af: v => n0(v) + "%", ref: INF.pais, refLab: L.totalRef(INF.pais), sinOrden: true,
+      barrasH(el, {anim: a, data: filas, k: "informalidad", vf: pct, af: v => n0(v) + "%", ref: INF.pais, refLab: L.totalRef(INF.pais), paisLab: L.aglomerados31, sinOrden: true,
         l: 150, lAngosto: 118, tip: L.informalidadTipGrupo});
       el.resaltar = null;
       return;
@@ -189,7 +191,7 @@ Object.assign(DIB, {
     if (suyas.length === 1 && suyas[0].nombre !== INF.max[0] && suyas[0].nombre !== INF.min[0]) txt += L.unAglomerado(suyas[0], suyas[0].informalidad);
     if (suyas.length > 1) txt += L.variosAglomerados(suyas, "informalidad");
     $t("informalidad").textContent = txt;
-    barrasH(el, {anim: a, data: filas, k: "informalidad", vf: pct, af: v => n0(v) + "%", ref: INF.pais, refLab: L.aglomeradosRef(INF.pais),
+    barrasH(el, {anim: a, data: filas, k: "informalidad", vf: pct, af: v => n0(v) + "%", ref: INF.pais, refLab: L.aglomeradosRef(INF.pais), paisLab: L.aglomerados31,
       marcar: new Set(suyas.map(r => r.codigo_indec)), l: 220, lAngosto: 132, corto: L.aglomeradoCorto, tip: L.informalidadTip});
     el.resaltar = null;
   }),
@@ -208,7 +210,7 @@ Object.assign(DIB, {
     if (suyas.length === 1 && suyas[0].nombre !== DSO.max[0] && suyas[0].nombre !== DSO.min[0]) txt += L.unAglomerado(suyas[0], suyas[0].desocupacion);
     if (suyas.length > 1) txt += L.variosAglomerados(suyas, "desocupacion");
     $t("desocupacion").textContent = txt;
-    barrasH(el, {anim: a, data: filas, k: "desocupacion", vf: pct, af: v => n0(v) + "%", ref: DSO.pais, refLab: L.aglomeradosRef(DSO.pais),
+    barrasH(el, {anim: a, data: filas, k: "desocupacion", vf: pct, af: v => n0(v) + "%", ref: DSO.pais, refLab: L.aglomeradosRef(DSO.pais), paisLab: L.aglomerados31,
       marcar: new Set(suyas.map(r => r.codigo_indec)), l: 220, lAngosto: 132, corto: L.aglomeradoCorto, tip: L.desocupacionTip});
     el.resaltar = null;
   },
