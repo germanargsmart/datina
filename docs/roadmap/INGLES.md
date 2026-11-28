@@ -96,6 +96,14 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
 - `scripts/en/nucleo.js` (en todas las páginas en inglés) y `scripts/en/partes/<página>.js` (lo de cada página) se publican en `sitio/en/` y se piden antes de `../datina.js`. Anotan en `window.DATINA_EN` lo que reemplazan: `TX` y `CLAVE` antes de usarse, y lo de cada parte (sus gráficos) después de esa parte (`enIngles` en `datina.js`). `loc` da `1,234.5` cuando la página es inglesa.
 - Todo lo que la página pide o enlaza con una dirección relativa va a la raíz (`../`): los enlaces a páginas que todavía no están en inglés llevan a la castellana. Con `"ingles"` apagado, `noindex` y sin las etiquetas para compartir ni los Dataset.
 - `texto_en_html.mjs --en` escribe el texto de `sitio/en/` en una corrida aparte, sin lo de los artículos ("Artículos con este dato" no va en inglés por ahora: sus enlaces llevarían a artículos en castellano sin aviso).
+- Comprobado: dos armados seguidos dan los mismos archivos, también en `en/`. Las páginas castellanas solo cambian en las huellas (`?v=`). Con el inglés roto a propósito y `DATINA_INGLES_TOLERANTE`, el castellano sale igual y `en/` queda como estaba (el modo que frena, el de los PR, no se probó aparte). `en/trabajo` carga sin errores, sin ningún pedido fallido y sin enlaces rotos al cargar. Pasan escala, fallas, cifras y páginas.
+
+Pendiente para el paso 3, visto en el paso 2:
+- `en/trabajo` es una página mezclada: una ficha en inglés y el resto en castellano, con los números en formato inglés (`loc`). Siguen en castellano el pie de cada ficha que arma `datina.js` ("Sobre los datos", "Ver tabla", "Compartir y descargar", "Cómo se calcula y de dónde sale"), las anotaciones de los gráficos de barras ("la más alta", "tu provincia"), el nombre de los gráficos para lectores de pantalla y los encabezados de "Ver tabla".
+- Las direcciones que arma el código al tocar algo pasan por `urlPagina` y `urlProv` en `datina.js` (la lupa, el selector de provincia, el salto de una ficha a su página, `location.replace` de las direcciones viejas): en `en/` llevarían a páginas que no existen. Tienen que llevar a la página inglesa si existe y, si no, a la castellana (`RAIZ`).
+- Quedan 8 lugares que sacan un ",0" final y 5 `toLocaleString("es-AR")`, que no pasan por `loc`.
+- Las pruebas semanales (`prueba_320.mjs`, `peso_paginas.mjs`, `linea_base.mjs`) y las de navegación, metadatos y encabezados leen solo la raíz de `sitio/`: no se rompen con `en/`, pero tampoco la miran (paso 4).
+- `CLAUDE.md` y `.claude/rules/pruebas.md` todavía no nombran `scripts/ingles.py` ni `scripts/en/`: van con el paso 4, cuando estén las pruebas.
 
 Lo que el mapa mostró que hay que cuidar:
 
