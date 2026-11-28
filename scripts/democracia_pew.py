@@ -1,7 +1,7 @@
 """Pew Research Center para Democracia y creencias: la Argentina en cada encuesta, desde los microdatos que publica la ARDA.
 
 Se corre una vez por encuesta nueva y deja en datos/manual/democracia_pew.csv una fila por encuesta y pregunta: anio, encuesta,
-campo, indicador, porcentaje, casos, casos_encuesta, universo, archivo, publicado.
+campo, indicador, porcentaje, casos, casos_encuesta, universo, archivo, publicado, nota.
 
 - Las encuestas: "Religion in Latin America" (campo de noviembre de 2013 a enero de 2014, anio 2013 como en
   democracia_encuestas.csv) y las de primavera de Global Attitudes con la Argentina: 2009, 2010, 2013, 2014, 2015, 2017, 2018, 2019,
@@ -57,7 +57,7 @@ UNIVERSO = {
     (2014, GAP): ("2014-04/2014-05", "18 años o más, sin la población rural dispersa (6,5% de la población)"),
     (2015, GAP): ("2015-04", "18 años o más, sin la población rural dispersa"),
     (2017, GAP): ("2017-03/2017-04", "18 años o más, sin las zonas rurales dispersas"),
-    (2018, GAP): ("2018-05/2018-07", "18 años o más, sin la población en instituciones ni las zonas rurales dispersas"),
+    (2018, GAP): ("", "18 años o más, sin la población en instituciones ni las zonas rurales dispersas"),
     (2019, GAP): ("2019-05/2019-07", "18 años o más, sin las zonas rurales dispersas ni las localidades menos pobladas"),
     (2023, GAP): ("2023-02/2023-04", "18 años o más, sin el Gran Salta (por una emergencia sanitaria), las zonas rurales dispersas ni las localidades menos pobladas"),
     (2024, GAP): ("2024-01/2024-03", "18 años o más, sin las zonas rurales dispersas ni las localidades poco pobladas"),
@@ -124,6 +124,15 @@ PREGUNTAS = {
 }
 
 
+# la composición religiosa que Pew no publicó para la Argentina: va con una nota en la tabla
+SIN_VALIDAR = {
+    "religion_catolica": "La pregunta de 2009 a 2013 es otra que la de 2014 en adelante.",
+    "sin_religion": "La pregunta de 2009 a 2013 es otra que la de 2014 en adelante.",
+    "religion_evangelica": ("En 2014 y 2015 da 9%, contra 15% en Religion in Latin America de 2013-14, que es la encuesta de "
+                            "religión de Pew: no sirve para el nivel."),
+}
+
+
 def leer(carpeta: Path, clave):
     archivo = carpeta / ENCUESTAS[clave][0]
     it = pd.read_stata(archivo, iterator=True)
@@ -167,8 +176,12 @@ def main():
             pub = publicadas.get((anio, encuesta, ind), "")
             if pub != "" and abs(p - pub) > TOLERANCIA and (anio, encuesta, ind) not in DIFERENCIAS:
                 problemas.append(f"{anio} {encuesta} {ind}: da {p:.1f} y Pew publica {pub:.0f}")
+            nota = ""
+            if pub == "" and ind in SIN_VALIDAR:
+                nota = ("Pew no publicó esta cifra para la Argentina: sale de la base y no se pudo comparar con un informe. "
+                        + SIN_VALIDAR[ind])
             filas.append([anio, encuesta, UNIVERSO[clave][0], "Argentina", ind, round(p, 4), int(si.sum()), len(d), UNIVERSO[clave][1],
-                          archivo, pub])
+                          archivo, pub, nota])
             resumen.append(f"{ind} {p:.1f}" + (f" (publicado {pub:.0f})" if pub != "" else ""))
         print(f"{anio} {encuesta}: {len(d)} casos, " + ", ".join(resumen))
     if problemas:
@@ -176,9 +189,9 @@ def main():
     with open(SALIDA, "w", newline="\n", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["anio", "encuesta", "campo", "territorio", "indicador", "porcentaje", "casos", "casos_encuesta", "universo", "archivo",
-                    "publicado"])
+                    "publicado", "nota"])
         w.writerows(filas)
-    print(f"{SALIDA.name}: {len(filas)} filas, {sum(1 for f in filas if f[-1] != '')} con cifra publicada por Pew")
+    print(f"{SALIDA.name}: {len(filas)} filas, {sum(1 for f in filas if f[-2] != '')} con cifra publicada por Pew")
 
 
 if __name__ == "__main__":

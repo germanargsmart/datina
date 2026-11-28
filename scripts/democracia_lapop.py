@@ -20,7 +20,8 @@ democracia_lapop_regiones.csv: las seis regiones del INDEC y el país, en tres p
 (PERIODOS): periodo, oleadas, territorio, indicador, porcentaje, margen, casos, casos_territorio, pais_mismas_oleadas, provincias,
 casos_sin_region. Mismas columnas y mismas reglas que democracia_latinobarometro_regiones.csv.
 - La provincia sale de `prov` (en 2026, `level1`). Las etiquetas "AMBA" de 2010 a 2019 reúnen la CABA y el conurbano: la
-  separa el municipio. En 2008 el municipio Avellaneda reúne también a la Capital, que se separa por el tamaño del lugar.
+  separa el municipio. En 2008 la base no trae la CABA, y el municipio Avellaneda tiene 134 casos: casi seguro reúne a la Capital,
+  pero no hay cómo separarla. Va en el Gran Buenos Aires con la provincia "CABA o Avellaneda".
 - En Buenos Aires, el municipio dice si es de los 24 partidos del Gran Buenos Aires (datos/manual/democracia_lapop_lugares.csv).
   Un municipio de Buenos Aires con casos que no está ahí frena el programa.
 - La región sale de la provincia, no del estrato de LAPOP, que cambia entre rondas (La Pampa está en el estrato de Buenos Aires en
@@ -55,17 +56,19 @@ PUBLICADAS = MANUAL / "democracia_encuestas.csv"
 ARGENTINA = 17
 TOLERANCIA = 0.15
 
-# año de campo -> (archivo, modo, DOI de la ronda en el sitio del CGD)
+# año de campo -> (archivo, modo, universo, DOI del archivo en la página de donde se bajó). El universo es la edad de votar: 18 años
+# hasta 2012 y 16 desde la ley de noviembre de 2012 (las bases de 2014 en adelante tienen decenas de casos de 16 y 17 años, la de
+# 2012 tiene dos de 17). 2026: cara a cara con una muestra nueva (informe técnico general de la ronda, versión 4.0, p. 1)
 RONDAS = {
-    2008: ("arg_2008_*.dta", "cara a cara", "10.15695/lapop/CGD1211"),
-    2010: ("arg_2010_*.dta", "cara a cara", "10.15695/lapop/CGD1270"),
-    2012: ("arg_2012_*.dta", "cara a cara", "10.15695/lapop/CGD1278"),
-    2014: ("arg_2014_*.dta", "cara a cara", "10.15695/lapop/CGD1330"),
-    2017: ("arg_2017_*.dta", "cara a cara", "10.15695/lapop/CGD1369"),
-    2019: ("arg_2019_*.dta", "cara a cara", "10.15695/lapop/CGD1389"),
-    2021: ("arg_2021_*.dta", "telefónica, a celulares", "10.15695/lapop/CGD1416"),
-    2023: ("ARG_2023_*.dta", "cara a cara", "10.15695/lapop/CGD1439"),
-    2026: ("2026_merge_*.dta", "ver el informe técnico de la ronda", ""),
+    2008: ("arg_2008_*.dta", "cara a cara", "18 años o más", "10.15695/lapop/IOQN8319"),
+    2010: ("arg_2010_*.dta", "cara a cara", "18 años o más", "10.15695/lapop/FZZF6480"),
+    2012: ("arg_2012_*.dta", "cara a cara", "18 años o más", "10.15695/lapop/JHCF2512"),
+    2014: ("arg_2014_*.dta", "cara a cara", "16 años o más", "10.15695/lapop/AUSZ4909"),
+    2017: ("arg_2017_*.dta", "cara a cara", "16 años o más", "10.15695/lapop/FZGC9840"),
+    2019: ("arg_2019_*.dta", "cara a cara", "16 años o más", "10.15695/lapop/GBHH6752"),
+    2021: ("arg_2021_*.dta", "telefónica, a celulares", "16 años o más, con celular", "10.15695/lapop/FWAN2243"),
+    2023: ("ARG_2023_*.dta", "cara a cara", "16 años o más", "10.15695/lapop/CGD1439"),
+    2026: ("2026_merge_*.dta", "cara a cara, con una muestra nueva sobre el último censo y menos casos", "16 años o más", ""),
 }
 RONDAS_SIN_REGION = {
     2021: "fue telefónica, a celulares, con otro marco muestral, y la base no trae la provincia",
@@ -137,7 +140,7 @@ def leer_ronda(carpeta: Path, anio: int):
     valores = it.value_labels()
     etiqueta_de = dict(zip(etiquetas_var, it._lbllist))
     cols = {c.lower(): c for c in etiquetas_var}
-    pedidas = ["pais", "wt", "q2", "estratopri", "strata", "region", "upm", "prov", "level1", "municipio", "level2", "tamano",
+    pedidas = ["pais", "wt", "estratopri", "strata", "region", "upm", "prov", "level1", "municipio", "level2",
                "ing4", "pn4", "b3", "b47a", "b20", "q3c", "q3cn"]
     crudo = pd.read_stata(archivo, columns=[cols[c] for c in pedidas if c in cols], convert_categoricals=False)
     crudo.columns = [c.lower() for c in crudo.columns]
@@ -158,7 +161,6 @@ def leer_ronda(carpeta: Path, anio: int):
     estrato = "estratopri" if "estratopri" in crudo else "strata"
     datos["estrato"] = crudo[estrato].astype(str)
     datos["upm"] = crudo["upm"].astype(str)
-    datos["edad_minima"] = int(crudo["q2"].min())
     # lugar
     vprov = "prov" if "prov" in crudo and crudo["prov"].notna().any() else "level1"
     vmuni = "municipio" if "municipio" in crudo else ("level2" if "level2" in crudo else None)
@@ -166,7 +168,6 @@ def leer_ronda(carpeta: Path, anio: int):
     datos["prov_lapop"] = [etiqueta(vprov, v) for v in crudo[vprov]] if vprov in crudo else ""
     datos["municipio"] = [etiqueta(vmuni, v) for v in crudo[vmuni]] if vmuni else ""
     datos["estrato_lapop"] = [etiqueta(vest, v) for v in crudo[vest]]
-    datos["tamano"] = [etiqueta("tamano", v) for v in crudo["tamano"]] if "tamano" in crudo else ""
     return datos, archivo.name
 
 
@@ -183,9 +184,16 @@ def asignar_regiones(datos, anio, lugares, usados):
     if anio in RONDAS_SIN_REGION:
         return [""] * len(datos), [""] * len(datos)
     regiones, provincias, problemas = [], [], set()
-    for prov_l, muni, est, tam in zip(datos.prov_lapop, datos.municipio, datos.estrato_lapop, datos.tamano):
+    for prov_l, muni, est in zip(datos.prov_lapop, datos.municipio, datos.estrato_lapop):
         n = norm(prov_l)
-        if norm(tam) == "capitalnacional" or norm(muni) == "caba" or norm(muni).startswith("comuna") or n == "caba":
+        if anio == 2008 and muni == "Avellaneda":
+            # 134 casos, unas diez veces lo que le toca al partido, y la base no trae la CABA: casi seguro reúne a la Capital,
+            # pero no hay cómo separarla (el tamaño del lugar no coincide). Es Gran Buenos Aires en los dos casos
+            usados.add(muni)
+            regiones.append("Gran Buenos Aires")
+            provincias.append("CABA o Avellaneda")
+            continue
+        if norm(muni) == "caba" or norm(muni).startswith("comuna") or n == "caba":
             prov = "CABA"
         elif n.startswith("amba") or n.startswith("prov") or n == "buenosaires":
             prov = "Buenos Aires"
@@ -242,9 +250,8 @@ def por_ronda(datos, anio, archivo):
         p, margen = proporcion(g, si, g.estrato, g.upm)
         promedio = round((validos.peso * validos[var]).sum() / validos.peso.sum(), 4) if escala else ""
         calc[var] = {"porcentaje": p, "promedio": promedio}
-        universo = f"{datos.edad_minima.iloc[0]} años o más" + (", con celular" if anio == 2021 else "")
         filas.append([anio, "Argentina", ind, round(p, 4), promedio, round(margen, 4), int(si.sum()), len(validos), len(datos),
-                      universo, RONDAS[anio][1], archivo, RONDAS[anio][2]])
+                      RONDAS[anio][2], RONDAS[anio][1], archivo, RONDAS[anio][3]])
     return filas, calc
 
 

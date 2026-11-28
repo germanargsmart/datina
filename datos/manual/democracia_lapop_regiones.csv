@@ -1,20 +1,20 @@
 periodo,oleadas,territorio,indicador,porcentaje,margen,casos,casos_territorio,pais_mismas_oleadas,provincias,casos_sin_region
 2008-2012,2008 2010 2012,Argentina,apoyo_democracia,84.7734,1.9498,3591,4236,,,0
-2008-2012,2008 2010 2012,Gran Buenos Aires,apoyo_democracia,85.6612,3.2124,1153,1346,84.9348,"Buenos Aires 1113, CABA 233",0
+2008-2012,2008 2010 2012,Gran Buenos Aires,apoyo_democracia,85.6612,3.2124,1153,1346,84.9348,"Buenos Aires 986, CABA 233, CABA o Avellaneda 127",0
 2008-2012,2008 2010 2012,Pampeana,apoyo_democracia,85.9864,3.0673,1264,1470,84.7077,"Buenos Aires 636, Córdoba 323, Entre Ríos 108, La Pampa 54, Santa Fe 349",0
 2008-2012,2008 2010 2012,Noroeste,apoyo_democracia,78.4861,9.0416,394,502,84.5256,"Catamarca 21, Jujuy 45, La Rioja 23, Salta 131, Santiago del Estero 109, Tucumán 173",0
 2008-2012,2008 2010 2012,Noreste,apoyo_democracia,83.7766,5.7998,315,376,84.8198,"Chaco 189, Corrientes 82, Formosa 33, Misiones 72",0
 2008-2012,2008 2010 2012,Cuyo,apoyo_democracia,85.1133,4.6677,263,309,84.7884,"Mendoza 218, San Juan 64, San Luis 27",0
 2008-2012,2008 2010 2012,Patagonia,apoyo_democracia,86.6953,5.7414,202,233,84.6943,"Chubut 30, Neuquén 65, Río Negro 116, Tierra del Fuego 22",0
 2008-2012,2008 2010 2012,Argentina,satisfaccion_democracia,53.8638,2.9321,1875,3481,,,0
-2008-2012,2008 2010 2012,Gran Buenos Aires,satisfaccion_democracia,50.5357,5.5224,566,1120,53.6825,"Buenos Aires 945, CABA 175",0
+2008-2012,2008 2010 2012,Gran Buenos Aires,satisfaccion_democracia,50.5357,5.5224,566,1120,53.6825,"Buenos Aires 822, CABA 175, CABA o Avellaneda 123",0
 2008-2012,2008 2010 2012,Pampeana,satisfaccion_democracia,56.8238,4.1874,687,1209,54.0146,"Buenos Aires 513, Córdoba 280, Entre Ríos 95, La Pampa 27, Santa Fe 294",0
 2008-2012,2008 2010 2012,Noroeste,satisfaccion_democracia,57.3529,11.5932,234,408,54.1124,"Catamarca 22, Jujuy 43, La Rioja 25, Salta 105, Santiago del Estero 85, Tucumán 128",0
 2008-2012,2008 2010 2012,Noreste,satisfaccion_democracia,51.5254,9.3618,152,295,54.1556,"Chaco 129, Corrientes 67, Formosa 31, Misiones 68",0
 2008-2012,2008 2010 2012,Cuyo,satisfaccion_democracia,53.5156,6.8998,137,256,53.6403,"Mendoza 172, San Juan 56, San Luis 28",0
 2008-2012,2008 2010 2012,Patagonia,satisfaccion_democracia,51.2953,7.8699,99,193,53.2965,"Chubut 25, Neuquén 58, Río Negro 87, Tierra del Fuego 23",0
 2008-2012,2008 2010 2012,Argentina,derechos_basicos_protegidos,30.3023,2.3838,1283,4234,,,0
-2008-2012,2008 2010 2012,Gran Buenos Aires,derechos_basicos_protegidos,28.3505,3.9424,385,1358,29.9512,"Buenos Aires 1121, CABA 237",0
+2008-2012,2008 2010 2012,Gran Buenos Aires,derechos_basicos_protegidos,28.3505,3.9424,385,1358,29.9512,"Buenos Aires 991, CABA 237, CABA o Avellaneda 130",0
 2008-2012,2008 2010 2012,Pampeana,derechos_basicos_protegidos,29.1695,3.7382,432,1481,30.4208,"Buenos Aires 639, Córdoba 328, Entre Ríos 107, La Pampa 54, Santa Fe 353",0
 2008-2012,2008 2010 2012,Noroeste,derechos_basicos_protegidos,38.5827,9.2864,196,508,30.7209,"Catamarca 19, Jujuy 44, La Rioja 26, Salta 132, Santiago del Estero 112, Tucumán 175",0
 2008-2012,2008 2010 2012,Noreste,derechos_basicos_protegidos,34.7578,7.0557,122,351,30.8845,"Chaco 190, Corrientes 70, Formosa 23, Misiones 68",0
@@ -27,7 +27,7 @@ periodo,oleadas,territorio,indicador,porcentaje,margen,casos,casos_territorio,pa
 2008-2012,2012,Noreste,confianza_elecciones,61.4815,8.739,83,135,53.9554,"Chaco 117, Corrientes 18",0
 2008-2012,2012,Cuyo,confianza_elecciones,48.0769,22.4311,50,104,53.9554,"Mendoza 87, San Juan 17",0
 2008-2012,2008 2010 2012,Argentina,confianza_iglesia,45.9939,2.8746,1969,4281,,,0
-2008-2012,2008 2010 2012,Gran Buenos Aires,confianza_iglesia,37.2144,5.0747,505,1357,45.8746,"Buenos Aires 1119, CABA 238",0
+2008-2012,2008 2010 2012,Gran Buenos Aires,confianza_iglesia,37.2144,5.0747,505,1357,45.8746,"Buenos Aires 988, CABA 238, CABA o Avellaneda 131",0
 2008-2012,2008 2010 2012,Pampeana,confianza_iglesia,46.107,5.5833,681,1477,46.0681,"Buenos Aires 632, Córdoba 333, Entre Ríos 109, La Pampa 53, Santa Fe 350",0
 2008-2012,2008 2010 2012,Noroeste,confianza_iglesia,54.6512,7.5013,282,516,46.3093,"Catamarca 24, Jujuy 49, La Rioja 26, Salta 130, Santiago del Estero 110, Tucumán 177",0
 2008-2012,2008 2010 2012,Noreste,confianza_iglesia,62.5954,8.9823,246,393,46.171,"Chaco 196, Corrientes 90, Formosa 37, Misiones 70",0

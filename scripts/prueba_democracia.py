@@ -153,6 +153,8 @@ def controlar_pew(filas):
             problemas.append(f"{donde}: Pew marca la religión de esa base como NOT FOR POINT ESTIMATES")
         if not r["universo"] or not r["archivo"]:
             problemas.append(f"{donde}: falta el universo o el archivo")
+        if not r["publicado"] and r["indicador"] in ("religion_catolica", "religion_evangelica", "sin_religion") and not r["nota"]:
+            problemas.append(f"{donde}: una composición religiosa que Pew no publicó tiene que decirlo en la nota")
     if sum(1 for r in filas if r["publicado"]) < 19:
         problemas.append("Pew: hay menos de 19 cifras comparadas con lo publicado")
     return problemas
