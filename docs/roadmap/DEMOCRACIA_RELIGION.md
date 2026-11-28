@@ -399,3 +399,12 @@ En las dos, una zona que se separa del país menos que el margen va rayada, como
 - **Latinobarómetro 2020 da 41% de católicos**, contra 65% en 2018 y 68% en 2023, con 31% sin religión y 11% que no contesta. Es la misma oleada en la que la región y la ciudad no coinciden. En la maqueta va hueca, con su nota. Hay que decidir si entra en la serie de religión.
 - **La libertad de religión de V-Dem (`v2clrelig`) no está en una escala de 0 a 1**, como los índices: es una medida sin límites fijos. No se puede poner en la misma lista que los componentes, y queda fuera de la maqueta hasta revisar su caída.
 - **Desde 1900, V-Dem nunca clasifica a la Argentina como democracia liberal**: 46 años de democracia electoral, 64 de autocracia electoral y 16 de autocracia cerrada.
+
+**El autor eligió la propuesta A el 28 de noviembre de 2026**, en sus cuatro puntos. Con eso quedan respondidas las decisiones 5 (colores), 6 (tarjetas) y 8 (incertidumbre):
+
+- tarjetas con cifras, como Rutas comerciales;
+- un color por encuesta: Latinobarómetro celeste, LAPOP gris, Pew amarillo del sol y V-Dem celeste fuerte, siempre con el nombre al lado;
+- el margen en cada punto de los gráficos y en las zonas;
+- el mapa de la Argentina con el AMBA ampliado al costado.
+
+Quedan para el autor la 2 (fuentes no nacionales), la 7 (cortes de método), la 10 (nombre), si Latinobarómetro 2020 entra en la serie de religión y qué hacer con la libertad de religión de V-Dem.
