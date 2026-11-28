@@ -4,7 +4,8 @@
   2026 desde la investigación (docs/investigacion/reports/Democracia y religión en Argentina.md), solo las de estado "Primaria".
   Cada fila tiene que decir de qué documento sale, en qué lugar (página, tabla o gráfico) y su dirección.
 - democracia_vdem.csv: la Argentina de V-Dem, que escribe scripts/democracia_vdem.py.
-- democracia_latinobarometro.csv: los porcentajes de la Argentina y sus regiones, que escribe scripts/democracia_latinobarometro.py.
+- democracia_latinobarometro.csv: los porcentajes de la Argentina en cada oleada, que escribe scripts/democracia_latinobarometro.py.
+- democracia_latinobarometro_regiones.csv: el país y las seis regiones del INDEC por período, del mismo programa.
 
 Uso: python scripts/prueba_democracia.py (termina con 1 y dice qué falla).
 """
@@ -23,6 +24,11 @@ REGIONES_CONICET = {"AMBA", "Centro", "NEA", "NOA", "Cuyo", "Patagonia"}
 # Pew: solo la identidad, la creencia en Dios y la reencarnación se comparan entre 2013-14 y 2024 (Informe 2026, nota 15)
 PEW_COMPARABLES = {"religion_catolica", "religion_evangelica", "sin_religion", "cree_en_dios", "cree_reencarnacion", "pentecostales_entre_evangelicos"}
 PEW_RELIGION = PEW_COMPARABLES | {"religion_muy_importante", "reza_a_diario"}
+# las regiones de democracia_latinobarometro_regiones.csv, sus períodos y el mínimo de casos (los de scripts/democracia_latinobarometro.py)
+REGIONES_LB = {"Gran Buenos Aires", "Pampeana", "Noroeste", "Noreste", "Cuyo", "Patagonia"}
+PERIODOS_LB = {"1997-2002", "2003-2006", "2007-2010", "2011-2016", "2017-2024"}
+INDICADORES_LB = {"apoyo_democracia", "satisfaccion_democracia", "catolicos", "confianza_iglesia"}
+MINIMO_LB = 100
 # sumas de la tabla 7 del CONICET que pasan de 100 y se aceptan con su motivo (la fila lo dice en su nota)
 ACEPTADAS = {("2019", "Patagonia"): "51,3 + 24,4 + 24,4 = 100,1 en la tabla 7. La tabla 5 da 51,0 y 24,3. Se consulta a los autores"}
 
@@ -93,6 +99,42 @@ def controlar_latinobarometro(filas):
     anios = {int(r["anio"]) for r in filas if r["territorio"] == "Argentina" and r["indicador"] == "apoyo_democracia"}
     if anios != OLEADAS_LB - {2026}:
         problemas.append(f"Latinobarómetro: las oleadas calculadas no son las 24 ({sorted(anios)})")
+    if {r["territorio"] for r in filas} != {"Argentina"}:
+        problemas.append("Latinobarómetro: la tabla por oleada tiene que ser solo de la Argentina (las regiones van en la tabla por período)")
+    return problemas
+
+
+def controlar_regiones(filas):
+    """Las seis regiones y el país en cada período y pregunta, con su mínimo de casos, y los casos que cierran con el país."""
+    problemas = []
+    celdas = {(r["periodo"], r["indicador"], r["territorio"]): r for r in filas}
+    if len(celdas) != len(filas):
+        problemas.append("Latinobarómetro por región: hay filas repetidas")
+    for periodo in PERIODOS_LB:
+        for ind in INDICADORES_LB:
+            pais = celdas.get((periodo, ind, "Argentina"))
+            if not pais:
+                problemas.append(f"Latinobarómetro por región: falta la Argentina en {periodo} {ind}")
+                continue
+            regiones = [celdas[(periodo, ind, t)] for t in REGIONES_LB if (periodo, ind, t) in celdas]
+            if len(regiones) != len(REGIONES_LB):
+                problemas.append(f"Latinobarómetro por región: {periodo} {ind} no tiene las seis regiones")
+            suma = sum(int(r["casos_territorio"]) for r in regiones) + int(pais["casos_sin_region"])
+            if len(regiones) == len(REGIONES_LB) and suma != int(pais["casos_territorio"]):
+                problemas.append(f"Latinobarómetro por región: {periodo} {ind}, las regiones y los casos sin región suman {suma} y el país tiene {pais['casos_territorio']}")
+    for r in filas:
+        donde = f"Latinobarómetro por región {r['periodo']} {r['territorio']} {r['indicador']}"
+        if r["periodo"] not in PERIODOS_LB or r["indicador"] not in INDICADORES_LB or r["territorio"] not in REGIONES_LB | {"Argentina"}:
+            problemas.append(f"{donde}: período, pregunta o territorio desconocido")
+            continue
+        if not 0 <= float(r["porcentaje"]) <= 100 or int(r["casos"]) > int(r["casos_territorio"]):
+            problemas.append(f"{donde}: porcentaje o casos fuera de lugar")
+        if int(r["casos_territorio"]) < MINIMO_LB:
+            problemas.append(f"{donde}: menos de {MINIMO_LB} casos")
+        if r["territorio"] != "Argentina":
+            provincias = sum(int(p.rsplit(" ", 1)[1]) for p in r["provincias"].split(", "))
+            if provincias != int(r["casos_territorio"]):
+                problemas.append(f"{donde}: las provincias suman {provincias} casos y la región tiene {r['casos_territorio']}")
     return problemas
 
 
@@ -104,13 +146,19 @@ def leer(nombre):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     problemas = (controlar_encuestas(leer("democracia_encuestas.csv")) + controlar_vdem(leer("democracia_vdem.csv"))
-                 + controlar_latinobarometro(leer("democracia_latinobarometro.csv")))
+                 + controlar_latinobarometro(leer("democracia_latinobarometro.csv"))
+                 + controlar_regiones(leer("democracia_latinobarometro_regiones.csv")))
     # el control tiene que marcar una tabla rota: una fila sin documento y una repetida
     rota = leer("democracia_encuestas.csv")
     rota[0] = dict(rota[0], documento="")
     rota.append(dict(rota[1]))
     if len(controlar_encuestas(rota)) < 2:
         problemas.append("el control no marca una fila sin documento ni una repetida")
+    # y una tabla por región sin una región ni con una celda chica
+    rota = [r for r in leer("democracia_latinobarometro_regiones.csv") if not (r["periodo"] == "2003-2006" and r["territorio"] == "Cuyo")]
+    rota[0] = dict(rota[0], casos_territorio="12")
+    if len(controlar_regiones(rota)) < 2:
+        problemas.append("el control no marca una región que falta ni una celda con pocos casos")
     for p in problemas:
         print(p)
     print("Democracia y creencias:", "bien" if not problemas else f"{len(problemas)} problemas")
