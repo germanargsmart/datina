@@ -46,9 +46,9 @@ const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Ai
 // en tr() de datina.js
 const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__";
 const falta = (que, s) => { throw new Error(`datina, inglés: falta "${s}" en "${que}" de scripts/en/textos.json`); };
-// los encabezados con un año o un período adentro ("promedio_2011") van por patrón, con su forma en inglés
-const COL_PATRON = [[/^promedio_(\d{4})$/, "$1 average"], [/^(\d{4})$/, "$1"], [/^millones_usd_1er_semestre_(\d{4})$/, "Millions of US dollars, first half of $1"],
-  [/^variacion_1er_semestre_(\d{4})_vs_(\d{4})$/, "Change, first half of $1 vs. $2 (%)"]];
+// los encabezados con un año o un período adentro ("promedio_2011") van por patrón, con su forma en inglés ("columnas_patrones" de
+// textos.json, que ingles.py también usa para controlar las tablas al armar)
+const COL_PATRON = "__COL_PATRONES__".map(([p, en]) => [new RegExp(`^(?:${p})$`), en]);
 const mesN = n => MES_EN[n - 1];
 const mesDe = d => MES_EN[d.getMonth()];
 const val = v => VAL[v] ?? falta("valores", v);

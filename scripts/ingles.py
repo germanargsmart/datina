@@ -167,13 +167,17 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         import shutil
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
-    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__VALORES__": T["valores"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"])})
+    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_PATRONES__": T["columnas_patrones"],
+                                         "__VALORES__": T["valores"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"])})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
+    viejos += _js_viejos(T)
     hechas = []
     for pid, conf in T["paginas"].items():
         if pid not in paginas_es:
             raise FallaIngles(f"textos.json tiene la página {pid}, que 03 no armó")
         h = paginas_es[pid]
+        _tablas(h, pid, T, sitio)
+        _periodos(resumen, pid, conf, T)
         for ident in conf["fichas"]:
             fe = T["fichas"].get(ident)
             if fe is None:
@@ -238,6 +242,170 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         h = re.sub(r'href="\.\./([\w-]+)(?=["#?])', lambda m: f'href="{m[1]}' if m[1] in ids else m[0], h)
         (en / f"{pid}.html").write_text(h, encoding="utf-8", newline="\n")
     return [p for p, _ in hechas], n_fichas, viejos
+
+
+# ---- lo que solo fallaría en el navegador del lector, controlado al armar (paso 4, 28 de noviembre de 2026) ----
+# "Ver tabla" en inglés (EN.col y EN.celda en nucleo.js) y los rótulos que salen de las tablas (val()) frenan con una columna o un valor sin
+# inglés. Eso pasa al abrir la tabla, no al armar: una columna o un rubro nuevo después de una actualización rompería la página en inglés con
+# el armado en verde. Acá se revisan al armar las tablas de cada ficha (los CSV de su pie), con las mismas reglas que nucleo.js.
+_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion"}
+
+
+def _columna_en(c, T):
+    if c in T["columnas"]:
+        return True
+    return any(re.fullmatch(pat, c) for pat, _ in T["columnas_patrones"])
+
+
+def _tablas(h, pid, T, sitio):
+    import csv
+    nombres = sorted({n for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
+    if not nombres:
+        raise FallaIngles(f"{pid}: no se encontraron las tablas de sus fichas (los CSV del pie)")
+    faltan = []
+    for n in nombres:
+        with open(sitio / "datos" / f"{n}.csv", encoding="utf-8", newline="") as f:
+            filas = list(csv.reader(f))
+        cab = filas[0]
+        for c in cab:
+            if c == "codigo_indec" and "territorio" in cab:
+                continue
+            if not _columna_en(c, T):
+                faltan.append(f'columna "{c}" ({n}.csv) en "columnas"')
+        for i, c in enumerate(cab):
+            if c in _NOMBRES:
+                continue
+            for fila in filas[1:]:
+                v = fila[i] if i < len(fila) else ""
+                if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}|True|False", v) or v in T["valores"]:
+                    continue
+                faltan.append(f'valor "{v}" ({n}.csv, {c}) en "valores"')
+    if faltan:
+        faltan = list(dict.fromkeys(faltan))
+        raise FallaIngles(f"{pid}: las tablas de sus fichas tienen {len(faltan)} textos sin inglés: " + "; ".join(faltan[:12]))
+
+
+# los períodos del resumen que usa la página en inglés (el pie, las descripciones, los textos del código) tienen que entenderse: uno con
+# una forma nueva haría fallar EN.per en el navegador. "resumen" de la página dice qué partes del resumen lee ("nuevos.ex_*": solo esas
+# claves), y "periodos_no" de textos.json, las rutas con un mes que no son períodos (frases)
+_CON_PERIODO = re.compile(r"\b(" + "|".join(MES_ES) + r"|trimestre|semestre)\b")
+
+
+def _periodos(resumen, pid, conf, T):
+    malos = []
+
+    def mirar(v, ruta):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                mirar(x, f"{ruta}.{k}")
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                mirar(x, f"{ruta}.{i}")
+        elif isinstance(v, str) and _CON_PERIODO.search(v) and ruta not in T.get("periodos_no", []):
+            try:
+                periodo(v)
+            except FallaIngles:
+                malos.append(f'{ruta} = "{v}"')
+    for parte in conf.get("resumen", []):
+        if "." in parte and parte.endswith("*"):
+            base, pref = parte.split(".", 1)
+            for k, x in resumen.get(base, {}).items():
+                if k.startswith(pref[:-1]):
+                    mirar(x, f"{base}.{k}")
+        else:
+            if parte not in resumen:
+                raise FallaIngles(f'{pid}: "resumen" nombra {parte}, que no está en el resumen')
+            mirar(resumen[parte], parte)
+    if malos:
+        raise FallaIngles(f"{pid}: períodos del resumen que el inglés no entiende (periodo() y EN.per): " + "; ".join(malos[:10]))
+
+
+# El inglés viejo de lo que escribe el código: la huella de la parte castellana de cada página (scripts/partes/<página>.js) y de cada
+# entrada de datina.js que la parte en inglés reemplaza ("js" de la página en textos.json: "TX.rotacion", "CLAVE.f-salarios",
+# "INDP.f-empleo|cada_100", "DIB.exportaciones"...), y de las funciones del núcleo que EN.f copia ("nucleo" en huellas.json). Están en
+# scripts/en/huellas.json. Si el castellano cambia, el armado lo dice y, fuera de la actualización automática, frena. Después de poner al
+# día el inglés: python scripts/ingles.py --anotar
+HUELLAS = JS_EN / "huellas.json"
+DATINA = RAIZ / "scripts" / "datina.js"
+NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "citaFicha", "nombreGrafico", "htmlMini", "tablaDatos"]
+
+
+def _bloques(lineas):
+    """Los rangos de los objetos de datina.js: const NOMBRE = {...} / [...] y Object.assign(NOMBRE, {...})."""
+    rangos, abierto = [], None
+    for i, l in enumerate(lineas):
+        if abierto is None:
+            m = re.match(r"const (\w+) = (?:protegerDib\()?[\{\[]\s*$", l) or re.match(r"Object\.assign\((\w+), \{\s*$", l)
+            if m:
+                abierto = (m[1], i)
+        elif re.match(r"^[\}\]]\)?\)?;", l):
+            rangos.append((abierto[0], abierto[1] + 1, i))
+            abierto = None
+    return rangos
+
+
+_ENTRADA = re.compile(r'^  (?:\.\.\.\(\w+ \? [\{\[])?(?:\{id:"([\w-]+)"|(?:"([\w-]+)"|([A-Za-z_]\w*)):)')
+
+
+def _entradas_js(texto):
+    """Cada entrada de los objetos de datina.js, "OBJETO.clave" -> su texto (las de INDP, por "id|medida")."""
+    lineas = texto.replace("\r\n", "\n").split("\n")
+    out = {}
+    for nombre, ini, fin in _bloques(lineas):
+        actual, buf = None, []
+
+        def cerrar():
+            if actual:
+                seg = "\n".join(buf)
+                k = actual
+                if nombre == "INDP":
+                    m = re.search(r'\bk:"(\w+)"', seg)
+                    k = f"{actual}|{m[1] if m else ''}"
+                out.setdefault(f"{nombre}.{k}", seg)
+        for l in lineas[ini:fin]:
+            m = _ENTRADA.match(l)
+            if m and not l.startswith("   "):
+                cerrar()
+                actual, buf = m[1] or m[2] or m[3], [l]
+            elif actual:
+                buf.append(l)
+        cerrar()
+    # las funciones de arriba del todo (las que copia EN.f)
+    for i, l in enumerate(lineas):
+        m = re.match(r"(?:function (\w+)\(|const (\w+) = )", l)
+        if m and (m[1] or m[2]) in NUCLEO_FUNCIONES:
+            j = i + 1
+            while j < len(lineas) and not re.match(r"[^\s}\])]", lineas[j]):
+                j += 1
+            out.setdefault(f"fn.{m[1] or m[2]}", "\n".join(lineas[i:j]))
+    return out
+
+
+def huellas_js(T):
+    """Las huellas actuales: {"nucleo": {...}, página: {...}}."""
+    ent = _entradas_js(DATINA.read_text(encoding="utf-8"))
+    out = {"nucleo": {}}
+    for f in NUCLEO_FUNCIONES:
+        if f"fn.{f}" not in ent:
+            raise FallaIngles(f"no se encontró la función {f} en datina.js (NUCLEO_FUNCIONES en ingles.py)")
+        out["nucleo"][f] = huella(ent[f"fn.{f}"])
+    for pid, conf in T["paginas"].items():
+        h = {}
+        parte = RAIZ / "scripts" / "partes" / f"{pid}.js"
+        if parte.exists():
+            h["parte"] = huella(parte.read_text(encoding="utf-8").replace("\r\n", "\n"))
+        for k in conf.get("js", []):
+            if k not in ent:
+                raise FallaIngles(f'{pid}: "js" nombra {k}, que no está en datina.js')
+            h[k] = huella(ent[k])
+        out[pid] = h
+    return out
+
+
+def _js_viejos(T):
+    ahora = huellas_js(T)
+    anotadas = json.loads(HUELLAS.read_text(encoding="utf-8")) if HUELLAS.exists() else {}
+    return [f"{g}.{k}" for g, hs in ahora.items() for k, v in hs.items() if anotadas.get(g, {}).get(k) != v]
 
 
 EXPLICADORES = RAIZ / "datos" / "manual" / "explicadores.json"
@@ -352,6 +520,15 @@ def _a_la_raiz(h):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--anotar"]:
+        # después de poner al día el inglés de lo que escribe el código: anota las huellas del castellano de hoy
+        T = json.loads(TEXTOS.read_text(encoding="utf-8"))
+        antes = json.loads(HUELLAS.read_text(encoding="utf-8")) if HUELLAS.exists() else {}
+        ahora = huellas_js(T)
+        cambio = [f"{g}.{k}" for g, hs in ahora.items() for k, v in hs.items() if antes.get(g, {}).get(k) != v]
+        HUELLAS.write_text(json.dumps(ahora, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print(f"Huellas anotadas en {HUELLAS.relative_to(RAIZ)}: " + (", ".join(cambio) if cambio else "ninguna cambió"))
+        sys.exit(0)
     plantilla = (RAIZ / "scripts" / "plantilla.html").read_text(encoding="utf-8")
     for ident in sys.argv[1:]:
         sobra = _sin_piezas(_ficha(plantilla, ident)[1])

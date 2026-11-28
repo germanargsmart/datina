@@ -1,0 +1,39 @@
+{
+  "nucleo": {
+    "textoOCDE": "b1bd5f17",
+    "textoCantidad": "7d1c5ded",
+    "puestoTxt": "1e65d195",
+    "vecesPais": "72d4528d",
+    "citaFicha": "4f6b3afb",
+    "nombreGrafico": "5aaec0de",
+    "htmlMini": "748fc716",
+    "tablaDatos": "fc76bc15"
+  },
+  "trabajo": {
+    "parte": "ce3b062d",
+    "TX.empleo": "cae1fa7f",
+    "TX.rotacion": "04d6754a",
+    "TX.desempleo": "1a01ff9e",
+    "TX.informalidad": "2f9d1cee",
+    "TX.exportaciones": "5b009d9c",
+    "LEAD.salarios": "901a893d",
+    "LEAD.desocupacion": "cb4930cb",
+    "CLAVE.f-empleo": "3bcbe71b",
+    "CLAVE.f-salarios": "a46d86c4",
+    "CLAVE.f-informalidad": "3742d7c3",
+    "CLAVE.f-desocupacion": "8cc5b516",
+    "CLAVE.f-desempleo": "bc97d2a8",
+    "CLAVE.f-exportaciones": "0d110450",
+    "CLAVE.f-rotacion": "fdfb3570",
+    "INDP.f-empleo|cada_100": "a9555d60",
+    "INDP.f-empleo|var_12m": "4aa1d6f7",
+    "INDP.f-salarios|salario": "96a48d11",
+    "INDP.f-exportaciones|usd_por_habitante": "e8d25b24",
+    "INDP.f-desempleo|cada_1000_habitantes": "be9fbe47",
+    "SERIE_CIFRA.f-salarios": "236394d3",
+    "SERIE_CIFRA.f-empleo": "7abed217",
+    "SERIE_CIFRA.f-exportaciones": "8c12a0d7",
+    "DIB.exportaciones": "cb189403",
+    "OCDE_NOTA.desocupacion": "d62742a5"
+  }
+}

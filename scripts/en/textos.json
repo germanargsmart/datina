@@ -5,6 +5,8 @@
       "titulo": "Jobs",
       "descripcion": "Jobs: How much registered employment does each province have, and what does it pay? Every figure comes with its source, its period and a downloadable table.",
       "fichas": ["f-empleo", "f-salarios", "f-rotacion", "f-desocupacion", "f-informalidad", "f-desempleo", "f-exportaciones"],
+      "resumen": ["empleo", "salarios", "desocupacion", "informalidad", "desempleo", "rotacion", "nuevos.ex_*"],
+      "js": ["TX.empleo", "TX.rotacion", "TX.desempleo", "TX.informalidad", "TX.exportaciones", "LEAD.salarios", "LEAD.desocupacion", "CLAVE.f-empleo", "CLAVE.f-salarios", "CLAVE.f-informalidad", "CLAVE.f-desocupacion", "CLAVE.f-desempleo", "CLAVE.f-exportaciones", "CLAVE.f-rotacion", "INDP.f-empleo|cada_100", "INDP.f-empleo|var_12m", "INDP.f-salarios|salario", "INDP.f-exportaciones|usd_por_habitante", "INDP.f-desempleo|cada_1000_habitantes", "SERIE_CIFRA.f-salarios", "SERIE_CIFRA.f-empleo", "SERIE_CIFRA.f-exportaciones", "DIB.exportaciones", "OCDE_NOTA.desocupacion"],
       "textos": [
         ["8d434812", "How much registered employment does each province have, and what does it pay?"],
         ["b7ec1d42", "How much registered employment is there?"],
@@ -220,6 +222,12 @@
     "manufacturas_industriales": "Manufactures of industrial origin (millions of US$)",
     "combustibles_energia": "Fuel and energy (millions of US$)"
   },
+  "columnas_patrones": [
+    ["promedio_(\\d{4})", "$1 average"],
+    ["(\\d{4})", "$1"],
+    ["millones_usd_1er_semestre_(\\d{4})", "Millions of US dollars, first half of $1"],
+    ["variacion_1er_semestre_(\\d{4})_vs_(\\d{4})", "Change, first half of $1 vs. $2 (%)"]
+  ],
   "valores": {
     "edad": "Age",
     "generacion": "Generation",

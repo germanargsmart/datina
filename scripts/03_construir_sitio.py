@@ -2079,7 +2079,12 @@ try:
     print(_txt.stdout.strip())
     print(f"Inglés: {len(_en_pags)} páginas ({', '.join(_en_pags)}), {_en_fichas} fichas" + ("" if INGLES_PUBLICADO else ", sin publicar (noindex)"))
     if _en_viejos:
-        print("Inglés viejo (el castellano cambió después): " + ", ".join(_en_viejos))
+        # fuera de la actualización automática, el inglés viejo frena: hay que ponerlo al día (y, si es lo que escribe el código, anotar las
+        # huellas nuevas con python scripts/ingles.py --anotar). En la actualización, el inglés se publica igual y el aviso queda en el registro
+        if not os.environ.get("DATINA_INGLES_TOLERANTE"):
+            raise ingles.FallaIngles("inglés viejo (el castellano cambió y el inglés no): " + ", ".join(_en_viejos) +
+                                     ". Poné al día el inglés y, si son textos del código, anotá las huellas: python scripts/ingles.py --anotar")
+        print("AVISO: inglés viejo (el castellano cambió después): " + ", ".join(_en_viejos))
 except Exception as _ex:  # cualquier falla del inglés: el castellano ya está escrito
     if not os.environ.get("DATINA_INGLES_TOLERANTE"):
         sys.exit(f"La edición en inglés no se pudo armar: el sitio no se dio por armado.\n{type(_ex).__name__}: {_ex}")
