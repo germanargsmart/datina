@@ -27,7 +27,9 @@ f.insertAdjacentHTML("beforeend", `<p class="ins-credito">De <a href="${location
 return f;
 })();
 const paginaDe = id => UBIC[id] || UBIC[(SITIO.alias || {})[id]];
-const urlPagina = (p, resto = "") => (p === "inicio" ? "./" : p) + resto;
+const enlaceIdioma = u => IDIOMA !== "en" || /^(#|[a-z][\w+.-]*:|\/|\.\.\/)/i.test(u) ? u
+: EN.paginas.includes(u.replace(/^\.\//, "").split(/[?#/]/)[0] || "inicio") ? u : RAIZ + u;
+const urlPagina = (p, resto = "") => enlaceIdioma((p === "inicio" ? "./" : p) + resto);
 const destinoDe = href => {
 const id = href.slice(1).split("?")[0], p = id && paginaDe(id);
 if (!p || p === PAGINA) return null;
@@ -1310,7 +1312,7 @@ const bandera = (c, cls = "") => NOMBRES[c] || c === "00"
 : `<span class="bandera vacia" aria-hidden="true"></span>`;
 const COD_PROV = Object.fromEntries([...PROV.map(([c, n]) => [n, c]), ["Ciudad Autónoma de Buenos Aires", "02"], ["Ciudad de Buenos Aires", "02"]]);
 const leerProv = () => new URLSearchParams(location.search).get("prov") || new URLSearchParams(location.hash.split("?")[1] || "").get("prov") || document.body.dataset.prov || "";
-const urlProv = c => SITIO.prov_pag[c];
+const urlProv = c => SITIO.prov_pag[c] && enlaceIdioma(SITIO.prov_pag[c]);
 let prov = "";
 try { prov = leerProv() || localStorage.getItem("prov") || ""; } catch(_) { prov = leerProv(); }
 if (!NOMBRES[prov]) prov = "";
@@ -1321,7 +1323,7 @@ prov = NOMBRES[c] ? c : "";
 desplegable.marcar();
 try { localStorage.setItem("prov", prov); } catch(_) {}
 if (!desdeHistorial && prov !== antes) {
-if (document.body.dataset.prov) { location.assign(prov ? urlProv(prov) : "provincia"); return; }
+if (document.body.dataset.prov) { location.assign(prov ? urlProv(prov) : enlaceIdioma("provincia")); return; }
 const u = new URL(location.href);
 if (prov) u.searchParams.set("prov", prov); else u.searchParams.delete("prov");
 history.pushState({...history.state, prov}, "", u);
@@ -1506,7 +1508,7 @@ const vf = cfg.vf || n0;
 const leer = d => `<b>${cfg.xl ? cfg.xl(d) : d[cfg.x]}</b>` +
 cfg.series.filter(s => d[s.k] != null).map(s => `<span><i style="background:${s.c}"></i>${s.lab} ${vf(d[s.k])}</span>`).join("") +
 (cfg.series.some(s => d[s.k] != null) ? "" : "<span>sin dato en la fuente</span>") +
-(cfg.banda && d[cfg.banda.lo] != null ? `<span><i style="background:${cfg.banda.c || css("--celeste-suave")}"></i>${cfg.banda.lab} ${vf(d[cfg.banda.lo])} a ${vf(d[cfg.banda.hi])}</span>` : "");
+(cfg.banda && d[cfg.banda.lo] != null ? `<span><i style="background:${cfg.banda.c || css("--celeste-suave")}"></i>${cfg.banda.lab} ${vf(d[cfg.banda.lo])}${tr(" a ")}${vf(d[cfg.banda.hi])}</span>` : "");
 const ult = [...data].reverse().find(d => cfg.series.some(s => d[s.k] != null));
 lec.html(ult ? leer(ult) : "");
 const regla = g.append("line").attr("y1",0).attr("y2",ih).attr("stroke",css("--faint")).attr("opacity",0);
@@ -4626,7 +4628,7 @@ if (paginaDe(id)) IDX.push({t: q, g: "Fichas", sm: nombreSec(SEC_FICHA[id]), u: 
 SITIO.articulos.forEach(([id, titulo, , sec, dek]) => IDX.push({t: titulo, g: "Historias", sm: "Artículo", u: urlPagina(id), x: `${dek}  ${nombreSec(sec)}`, sec: 1}));
 IDX.forEach(d => { d.tt = st(d.t); d.xx = st(d.x); });
 };
-const opcion = (d, id) => `<a href="${d.u}" id="${id}" role="option" tabindex="-1" aria-selected="false"${d.r ? ' class="busca-resp"' : ""}>` +
+const opcion = (d, id) => `<a href="${enlaceIdioma(d.u)}" id="${id}" role="option" tabindex="-1" aria-selected="false"${d.r ? ' class="busca-resp"' : ""}>` +
 (d.sm ? `<small>${esc(d.sm)}</small>` : "") + (d.r ? cuerpoResp(d.r) : d.c ? conBandera(d.c, d.t) : esc(d.t)) + "</a>";
 const ALIAS_PROV = [["caba", "02"], ["capital federal", "02"], ["ciudad de buenos aires", "02"], ["ciudad autonoma", "02"],
 ["provincia de buenos aires", "06"], ["pba", "06"]];
@@ -4677,14 +4679,14 @@ if (!d) d = IDX.filter(sirve).map(x => ({x, p: pun(x)})).filter(r => r.p).sort((
 if (!d && sirve(hall[0]) && tema.some(w => hall[0].tt.includes(w))) d = hall[0];
 if (!d) return null;
 const fuente = FUENTE[d.f] || "";
-if (!c) return {t: CLAVE[d.f][0] + " " + CLAVE[d.f][1], g: "Respuesta rápida", sm: d.sm, u: d.u, r: {cifra: CLAVE[d.f][0], texto: CLAVE[d.f][1] + ".", fuente}};
+if (!c) return {t: CLAVE[d.f][0] + " " + CLAVE[d.f][1], g: tr("Respuesta rápida"), sm: d.sm, u: d.u, r: {cifra: CLAVE[d.f][0], texto: CLAVE[d.f][1] + ".", fuente}};
 const parecido = e => tema.filter(w => st(e.lab + " " + e.det).includes(w)).length;
 const e = INDP.filter(x => x.id === d.f && x.d).reduce((a, b) => parecido(b) > parecido(a) ? b : a);
 const v = e.d.find(r => r.codigo_indec === c)?.[e.k];
 if (v == null) return null;
 const cifra = e.f(v), det = cifra.endsWith("%") ? e.det.replace(/^%\s*/, "") : e.det, nota = notaDist(e, c).replace(/\.$/, "");
-return {t: `${NOMBRES[c]}: ${cifra} ${det}`, g: "Respuesta rápida", sm: e.lab, u: d.u,
-r: {c, cifra, texto: `${det}${nota ? ` (${nota})` : ""}. País: ${e.f(e.pais)}.`, fuente}};
+return {t: `${IDIOMA === "en" ? EN.nom(NOMBRES[c]) : NOMBRES[c]}: ${cifra} ${det}`, g: tr("Respuesta rápida"), sm: e.lab, u: d.u,
+r: {c, cifra, texto: `${det}${nota ? ` (${nota})` : ""}. ${tr("País")}: ${e.f(e.pais)}.`, fuente}};
 };
 const cuerpoResp = r => `<span>${r.c ? conBandera(r.c, NOMBRES[r.c]) + ": " : ""}<b>${esc(r.cifra)}</b> ${esc(r.texto)}</span>` +
 (r.fuente ? `<span class="busca-fuente">${esc(r.fuente)}</span>` : "");
@@ -4693,14 +4695,14 @@ const grupos = [];
 ds.forEach(d => { let g = grupos.find(x => x.n === d.g); if (!g) grupos.push(g = {n: d.g, ds: []}); g.ds.push(d); });
 let i = 0;
 res.innerHTML = grupos.map((g, k) => `<div role="group" aria-labelledby="${base}-g${k}"><p class="busca-grupo" id="${base}-g${k}" role="presentation">` +
-`${esc(g.n)}</p>` + g.ds.map(d => opcion(d, `${base}-o${i++}`)).join("") + "</div>").join("");
+`${esc(IDIOMA === "en" ? EN.UI[g.n] || g.n : g.n)}</p>` + g.ds.map(d => opcion(d, `${base}-o${i++}`)).join("") + "</div>").join("");
 };
-const ejemplos = () => SITIO.ejemplos.filter(([id]) => paginaDe(id)).map(([id, q]) => ({t: q, g: "Preguntas de ejemplo", u: ir(id, "#" + id)}));
+const ejemplos = () => SITIO.ejemplos.filter(([id]) => paginaDe(id)).map(([id, q]) => ({t: q, g: tr("Preguntas de ejemplo"), u: ir(id, "#" + id)}));
 const buscar = (ent, res, est, base) => {
 const texto = ent.value.trim(), pal = st(texto).split(/\s+/).filter(Boolean);
 if (!IDX) armar();
 if (!pal.length) {
-pintar(res, [...ejemplos(), ...IDX.filter(d => d.sm === "Artículo").slice(0, 4).map(d => ({...d, g: "Para empezar"}))], base);
+pintar(res, [...ejemplos(), ...IDX.filter(d => d.sm === "Artículo").slice(0, 4).map(d => ({...d, g: tr("Para empezar")}))], base);
 est.textContent = "";
 return;
 }
@@ -4712,24 +4714,24 @@ return en.length * 3 + 2 * pal.filter(w => d.tt.includes(w)).length + (d.sec || 
 let hall = IDX.map(d => ({d, p: puntaje(d, true)})).filter(r => r.p);
 if (!hall.length) hall = IDX.map(d => ({d, p: puntaje(d, false)})).filter(r => r.p);
 hall = hall.sort((a, b) => b.p - a.p).slice(0, 8).map(r => r.d);
-const aIA = g => ({t: `Preguntarles a los datos: «${texto}»`, g, u: "consulta-ia?q=" + encodeURIComponent(texto.slice(0, 400))});
-if (SITIO.ia && hall.length && pal.length >= 3) hall.push(aIA("Consultas con IA"));
+const aIA = g => ({t: IDIOMA === "en" ? `Ask the data: “${texto}”` : `Preguntarles a los datos: «${texto}»`, g, u: "consulta-ia?q=" + encodeURIComponent(texto.slice(0, 400))});
+if (SITIO.ia && hall.length && pal.length >= 3) hall.push(aIA(tr("Consultas con IA")));
 const rr = respuesta(texto, hall);
 if (rr) hall.unshift(rr);
 if (hall.length) {
 pintar(res, hall, base);
-est.textContent = (rr ? `Respuesta rápida: ${rr.t}. ` : "") +
+est.textContent = IDIOMA === "en" ? EN.f.buscaEstado(rr && rr.t, hall.length) : (rr ? `Respuesta rápida: ${rr.t}. ` : "") +
 (hall.length === 1 ? "1 resultado. Enter para abrirlo." : `${hall.length} resultados. Flechas para recorrerlos, Enter para abrir.`);
 } else {
-const g = `Nada coincide con «${texto}»`;
-pintar(res, [{t: `Buscar «${texto}» en el catálogo de datos`, g, u: "catalogo?q=" + encodeURIComponent(texto)},
-...(SITIO.ia ? [aIA(g)] : []), {t: "Ver todos los temas", g, u: "./#secciones"}, ...ejemplos()], base);
-est.textContent = `${g}. La lista ofrece buscar en el catálogo de datos, ${SITIO.ia ? "preguntarles a los datos con IA, " : ""}ver los temas o abrir una pregunta de ejemplo.`;
+const g = IDIOMA === "en" ? `Nothing matches “${texto}”` : `Nada coincide con «${texto}»`;
+pintar(res, [{t: IDIOMA === "en" ? `Search for “${texto}” in the Data catalog` : `Buscar «${texto}» en el catálogo de datos`, g, u: "catalogo?q=" + encodeURIComponent(texto)},
+...(SITIO.ia ? [aIA(g)] : []), {t: tr("Ver todos los temas"), g, u: "./#secciones"}, ...ejemplos()], base);
+est.textContent = IDIOMA === "en" ? EN.f.buscaNada(g, SITIO.ia) : `${g}. La lista ofrece buscar en el catálogo de datos, ${SITIO.ia ? "preguntarles a los datos con IA, " : ""}ver los temas o abrir una pregunta de ejemplo.`;
 }
 };
 const combo = (ent, res, est, base) => {
 Object.entries({role: "combobox", "aria-autocomplete": "list", "aria-controls": res.id, "aria-expanded": "false"}).forEach(([k, v]) => ent.setAttribute(k, v));
-res.setAttribute("role", "listbox"); res.setAttribute("aria-label", "Resultados de la búsqueda"); res.setAttribute("tabindex", "-1");
+res.setAttribute("role", "listbox"); res.setAttribute("aria-label", tr("Resultados de la búsqueda")); res.setAttribute("tabindex", "-1");
 let activo = -1;
 const ops = () => [...res.querySelectorAll('[role="option"]')];
 const marcar = i => {
@@ -4844,15 +4846,16 @@ if (chip) {
 chip.hidden = !nom;
 if (nom) {
 document.getElementById("chip-bandera").src = `${RAIZ}datos/banderas/${prov}.png`;
-document.getElementById("chip-nom").textContent = CORTO_CHIP[nom] || nom;
+document.getElementById("chip-nom").textContent = IDIOMA === "en" ? EN.corto(EN.nom(nom)) : CORTO_CHIP[nom] || nom;
 const a = document.getElementById("chip-prov");
 a.href = urlProv(prov);
-a.setAttribute("aria-label", `Provincia elegida: ${nom}. Ver su perfil`);
-a.title = `${nom}: ver su perfil`;
-document.getElementById("chip-borrar").setAttribute("aria-label", `Ver todo el país en lugar de ${nom}`);
+const nomL = IDIOMA === "en" ? EN.nom(nom) : nom;
+a.setAttribute("aria-label", IDIOMA === "en" ? `Selected province: ${nomL}. See its profile` : `Provincia elegida: ${nom}. Ver su perfil`);
+a.title = IDIOMA === "en" ? `${nomL}: see its profile` : `${nom}: ver su perfil`;
+document.getElementById("chip-borrar").setAttribute("aria-label", IDIOMA === "en" ? `Show all of Argentina instead of ${nomL}` : `Ver todo el país en lugar de ${nom}`);
 }
 }
-document.querySelectorAll(".migas-prov").forEach(li => { li.hidden = !nom; li.textContent = nom || ""; });
+document.querySelectorAll(".migas-prov").forEach(li => { li.hidden = !nom; li.textContent = nom ? (IDIOMA === "en" ? EN.nom(nom) : nom) : ""; });
 };
 pintarChip(); alCambiarProv.push(pintarChip);
 document.getElementById("chip-borrar")?.addEventListener("click", () => {

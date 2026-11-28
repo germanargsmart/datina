@@ -1,5 +1,6 @@
 (() => {
 const {per, nom, cambio, de24, frente, mes, Mayus, lista, trim, val} = EN;
+const en = s => s === "Greater Buenos Aires suburbs" ? "the " + s : s;
 EN.anotar("TX", () => {
 const em = R.empleo, RO = R.rotacion, DS = R.desempleo, INF = R.informalidad, nv = R.nuevos;
 return {
@@ -16,12 +17,12 @@ rotacion: `Between ${trim(RO.desde)} and ${trim(RO.hasta)}, ${pct(RO.total_largo
 desempleo: DS ? `In ${mes(DS.prov_mes)} ${DS.prov_anio}, ${n1(DS.pais_1000)} of every 1,000 residents nationwide received unemployment insurance. ` +
 `${nom(DS.top)} had the highest rate, ${n1(DS.top_v)} per 1,000, and ${nom(DS.low)} the lowest, ${n1(DS.low_v)}. Buenos Aires Province had ` +
 `${pct(DS.pba_pct)} of all beneficiaries.` : "",
-informalidad: `The share of employed people with an informal job ranged from ${pct(INF.min[1])} in ${nom(INF.min[0])} to ${pct(INF.max[1])} in ` +
-`${nom(INF.max[0])}. In ${per(INF.ultimo)} alone, it was ${pct(INF.pais_ultimo)} across all 31 urban areas.`,
-exportaciones: `Per resident, exports produced in ${nom(nv.ex_top)} came to ${n0(nv.ex_top_v)} US dollars${frente(nv.ex_top_v, nv.ex_pc_pais)}, and ` +
-`those from ${nom(nv.ex_low)} to ${n0(nv.ex_low_v)}${frente(nv.ex_low_v, nv.ex_pc_pais)}. In total, Argentina exported ${n0(nv.ex_total)} million ` +
-`US dollars' worth of goods in ${nv.ex_anio}.` + (nv.ex_sem ? ` In the first half of ${nv.ex_sem.anio}, with provisional data, exports came to ` +
-`${n0(nv.ex_sem.total)} million US dollars, ${pct(Math.abs(nv.ex_sem.var))} ${nv.ex_sem.var >= 0 ? "more" : "less"} than in the first half of ` +
+informalidad: `The share of employed people with an informal job ranged from ${pct(INF.min[1])} in ${en(nom(INF.min[0]))} to ${pct(INF.max[1])} in ` +
+`${en(nom(INF.max[0]))}. In ${per(INF.ultimo)} alone, it was ${pct(INF.pais_ultimo)} across all 31 urban areas.`,
+exportaciones: `Exports of goods produced in ${nom(nv.ex_top)} came to US$${n0(nv.ex_top_v)} per resident${frente(nv.ex_top_v, nv.ex_pc_pais)}, and ` +
+`those from ${nom(nv.ex_low)} to US$${n0(nv.ex_low_v)}${frente(nv.ex_low_v, nv.ex_pc_pais)}. In total, Argentina exported US$${n1(nv.ex_total / 1000)} ` +
+`billion in goods in ${nv.ex_anio}.` + (nv.ex_sem ? ` In the first half of ${nv.ex_sem.anio}, with provisional data, exports came to ` +
+`US$${n1(nv.ex_sem.total / 1000)} billion, ${pct(Math.abs(nv.ex_sem.var))} ${nv.ex_sem.var >= 0 ? "more" : "less"} than in the first half of ` +
 `${nv.ex_sem.anio - 1}, and they rose ${de24(nv.ex_sem.suben)}.` : ""),
 };
 });
@@ -37,8 +38,8 @@ return `Adjusted for inflation with INDEC's consumer price index, the national a
 `out June and December, which include the aguinaldo, a mandatory bonus of half a month's pay.`;
 }
 return `Adjusted for inflation, the national average salary ${cambio(SA.var_real_12m)} from ${per(SA.ant)}. The inflation-adjusted salary ` +
-`rose ${de24(SA.n_suben)}. The highest was in ${nom(SA.top[0])}, at ${n0(SA.top[1])} pesos a month${frente(SA.top[1], SA.pais)}, and the ` +
-`lowest in ${nom(SA.bajo[0])}, at ${n0(SA.bajo[1])}${frente(SA.bajo[1], SA.pais)}.`;
+`rose ${de24(SA.n_suben)}. The highest average salary was in ${nom(SA.top[0])}, at ${n0(SA.top[1])} pesos a month${frente(SA.top[1], SA.pais)}, ` +
+`and the lowest in ${nom(SA.bajo[0])}, at ${n0(SA.bajo[1])} pesos${frente(SA.bajo[1], SA.pais)}.`;
 },
 desocupacion: v => v === "serie"
 ? `In ${per(DSO.ultimo)}, ${pct(DSO.pais_ultimo)} of people working or looking for work in the 31 urban areas were unemployed` +
@@ -46,8 +47,8 @@ desocupacion: v => v === "serie"
 `rate was ${pct(DSO.pico[1])}, in ${per(DSO.pico[0])}, and the lowest ${pct(DSO.piso[1])}, in ${per(DSO.piso[0])}. Work is seasonal, so ` +
 `each quarter is best compared with the same quarter of other years.`
 : `On average over ${per(DSO.trimestres)}, ${pct(DSO.pais)} of people working or looking for work in the 31 urban areas were unemployed: ` +
-`they were looking for work and had not found any. The rate ranged from ${pct(DSO.min[1])} in ${nom(DSO.min[0])} to ${pct(DSO.max[1])} in ` +
-`${nom(DSO.max[0])}.`,
+`they were looking for work and had not found any. The rate ranged from ${pct(DSO.min[1])} in ${en(nom(DSO.min[0]))} to ${pct(DSO.max[1])} in ` +
+`${en(nom(DSO.max[0]))}.`,
 };
 });
 EN.anotar("CLAVE", () => {
@@ -77,7 +78,7 @@ return {
 };
 });
 EN.anotar("SERIE_CIFRA", () => ({
-"f-salarios": `Average gross salary, pesos in ${per(R.salarios.mes)}`,
+"f-salarios": `Average gross monthly salary, pesos, ${per(R.salarios.mes)}`,
 "f-empleo": "Registered private-sector employees per 100 residents",
 "f-exportaciones": "US dollars exported per resident",
 }));
@@ -91,12 +92,12 @@ EN.notas({
 `the task, not the person, according to INDEC's National Classification of Occupations: it measures how complex the work in that job is. Quintiles ` +
 `rank people by their household income per person and use INDEC's income weights. The survey covers only urban areas and does not give reliable ` +
 `results by province at this level of detail.`,
-"desempleo-nota": DS ? `Unemployment insurance, officially the unemployment benefit (prestación por desempleo), is paid to registered employees ` +
-`covered by the Employment Contract Law and to construction workers who lose their job through dismissal without cause or another reason set by law, ` +
-`and who paid into the National Employment Fund. It lasts 2 to 12 months, depending on time worked, and ANSES (National Social Security ` +
+"desempleo-nota": DS ? `Unemployment insurance, officially the unemployment benefit (prestación por desempleo), is paid to registered employees, ` +
+`under the Employment Contract Law or the construction-industry rules, who lose their job through dismissal without cause or another reason set by ` +
+`law and who paid into the National Employment Fund. It lasts 2 to 12 months, depending on time worked, and ANSES (National Social Security ` +
 `Administration) pays it. Rural workers have a separate system, which is not included. Each year is the average of its 12 months, and the latest ` +
 `figure is a single month. Each beneficiary is counted in the province where they collect the benefit. Registered employment is SIPA's count of ` +
-`private-sector employees for ${mes(DS.sipa_mes)} ${DS.sipa_anio}, which places each job where the employer reports it. That is why Buenos Aires ` +
+`private-sector employees for ${mes(DS.sipa_mes)} ${DS.sipa_anio}, which places each employee in the province where the employer reports them. That is why Buenos Aires ` +
 `City ranks very low and Buenos Aires Province high: many people live in the Greater Buenos Aires suburbs and work in the city. Population figures ` +
 `are INDEC projections for ${R.anio_pob_ficha.prestacion_desempleo_provincias}, the same year. The number of beneficiaries depends on unemployment, ` +
 `but also on how many people hold a registered job and on changes to the program's rules.` : "",
@@ -122,8 +123,8 @@ EN.notas({
 `of error. That is why each area shows the average of four quarters. Two cities with similar rates may not really differ. If INDEC did not publish ` +
 `an area's rate for a quarter because it had too few cases, the average uses the other three. The unemployment insurance figures further down this ` +
 `page measure something else: the number of people who receive the benefit.`,
-"exportaciones-nota": `FOB value (goods placed at the port or the border, without freight or insurance) of exported goods, by the province where they ` +
-`were produced. Of the total, ${pct(nv.ex_provincial_pct)} has an identified province of origin. The rest comes from the continental shelf, is ` +
+"exportaciones-nota": `Free-on-board (FOB) value, meaning goods placed at the port or the border without freight or insurance, of exported goods, by ` +
+`the province where they were produced. Of the total, ${pct(nv.ex_provincial_pct)} has an identified province of origin. The rest comes from the continental shelf, is ` +
 `foreign merchandise or has an undetermined origin. The downloadable table separates primary products, manufactures of agricultural origin, ` +
 `manufactures of industrial origin, and fuel and energy. Population figures are INDEC projections for ` +
 `${R.anio_pob_ficha.exportaciones_provincias}, the same year.`,
@@ -136,7 +137,7 @@ desempleoExtra: r => `<br>${n0(r.beneficiarios)} beneficiaries in ${M}<br>${pct(
 desempleoSerie: () => `In ${mes(DS.mes)} ${DS.anio}, ${n0(DS.v)} people received unemployment insurance, compared with a monthly average of ` +
 `${n0(DS.v_anio_ant)} in ${DS.anio_ant}. Since ${DS.ini}, the highest yearly average was in ${DS.max_anio}, at ${n0(DS.max)}, and the lowest in ` +
 `${DS.min_anio}, at ${n0(DS.min)}.`,
-desempleoEjeMil: v => v === 0 ? "0" : n0(v / 1000) + "K",
+desempleoEjeMil: v => n0(v),
 desempleoAnio: r => r.meses < 12 ? `${mes(r.meses)} ${r.anio}` : r.anio,
 beneficiarios: "Beneficiaries",
 desempleoAsalariados: () => `In ${M}, ${n1(DS.pais_100)} people per 100 registered private-sector employees received unemployment insurance ` +
@@ -150,24 +151,24 @@ desempleoTipCant: d => `<b>${d.territorio}</b><br>${n0(d.beneficiarios)} benefic
 `<br>${n1(d.cada_1000_habitantes)} per 1,000 residents`,
 desempleoTip: d => `<b>${d.territorio}</b><br>${n1(d.cada_1000_habitantes)} per 1,000 residents`,
 empleoTip100: d => `<b>${d.territorio}</b><br>${n1(d.cada_100)} per 100 residents<br>${n0(d.miles * 1000)} registered employees<br>${n0(d.poblacion)} residents`,
-empleoTipVar: d => `<b>${d.territorio}</b><br>${n0(d.miles * 1000)} registered employees<br>${n0(d.miles_hace12 * 1000)} 12 months earlier`,
+empleoTipVar: d => `<b>${d.territorio}</b><br>${n0(d.miles * 1000)} registered employees<br>${n0(d.miles_hace12 * 1000)} a year earlier`,
 salariosProvMes: fp => ` In ${fp.territorio}, adjusted for inflation, the ${per(SA.mes)} salary ${cambio(fp.var_real_12m)} from ${per(SA.ant)}.`,
 salariosMes: r => `${mes(+r.periodo.slice(5, 7))} ${r.periodo.slice(0, 4)}`,
 todoElPais: "Argentina",
-salariosProv: fp => ` In ${fp.territorio}, ${n0(fp.salario)} pesos a month${frente(fp.salario, SA.pais)}.`,
+salariosProv: fp => ` In ${fp.territorio}, the average was ${n0(fp.salario)} pesos a month${frente(fp.salario, SA.pais)}.`,
 salariosTip: d => `<b>${d.territorio}</b><br>${n0(d.salario)} pesos a month in ${per(SA.mes)}<br>${Mayus(cambio(d.var_real_12m))} from ${per(SA.ant)}, adjusted for inflation`,
 informalidadGrupo: () => `In ${per(INF.trimestres)}, ${pct(INF.asalariados)} of employees held an informal job, as did ${pct(INF.cuenta_propia)} of ` +
-`the self-employed and ${pct(INF.patrones)} of employers. Among employed women it was ${pct(INF.mujeres)}, and among men, ${pct(INF.varones)}. By age, ` +
-`it was highest among workers under 25, at ${pct(INF.jovenes)}, and those 65 and older, at ${pct(INF.mayores)}, and lowest among those aged ` +
-`${val(INF.edad_min[0])}, at ${pct(INF.edad_min[1])}.`,
+`the self-employed and ${pct(INF.patrones)} of employers. The share was ${pct(INF.mujeres)} among employed women and ${pct(INF.varones)} among men. ` +
+`By age, it was highest among workers under 25 (${pct(INF.jovenes)}) and those 65 and older (${pct(INF.mayores)}), and lowest among those aged ` +
+`${val(INF.edad_min[0])} (${pct(INF.edad_min[1])}).`,
 informalidadNombreGrupo: r => r.dimension === "edad" && r.grupo !== "Hasta 24 años" ? "Ages " + val(r.grupo) : val(r.grupo),
-informalidadTipGrupo: d => `<b>${d.territorio}</b><br>${pct(d.informalidad)} with an informal job, ${per(INF.trimestres)}` +
+informalidadTipGrupo: d => `<b>${d.territorio}</b><br>${pct(d.informalidad)} with an informal job, ${per(INF.trimestres, true)}` +
 `<br>${per(INF.ultimo, true)} alone: ${pct(d.informalidad_ultimo_trimestre)}<br>${n0(d.ocupados_encuestados)} employed people surveyed`,
-unAglomerado: (r, v) => ` In ${nom(r.nombre)}, ${pct(v)}.`,
-variosAglomerados: (suyas, k) => ` In the urban areas of ${nom(NOMBRES[prov])}, ${lista(suyas.map(r => `${pct(r[k])} in ${nom(r.nombre)}`))}.`,
+unAglomerado: (r, v) => ` In ${en(nom(r.nombre))}, the figure was ${pct(v)}.`,
+variosAglomerados: (suyas, k) => ` In the urban areas of ${nom(NOMBRES[prov])}, the figure was ${lista(suyas.map(r => `${pct(r[k])} in ${en(nom(r.nombre))}`))}.`,
 aglomeradosRef: v => `31 urban areas ${pct(v)}`,
 aglomeradoCorto: d => EN.corto(nom(IA_CORTO[d.nombre] || d.nombre)),
-informalidadTip: d => `<b>${nom(d.nombre)}</b><br>${pct(d.informalidad)} of employed people with an informal job, ${per(INF.trimestres)}` +
+informalidadTip: d => `<b>${nom(d.nombre)}</b><br>${pct(d.informalidad)} of employed people with an informal job, ${per(INF.trimestres, true)}` +
 (d.informalidad_ultimo_trimestre != null ? `<br>${per(INF.ultimo, true)} alone: ${pct(d.informalidad_ultimo_trimestre)}` : "") +
 `<br>${n0(d.ocupados_encuestados)} employed people surveyed`,
 aglomerados31: "31 urban areas",
@@ -178,8 +179,8 @@ desocupacionTip: d => `<b>${nom(d.nombre)}</b><br>${pct(d.desocupacion)} unemplo
 });
 Object.assign(DIB, {
 exportaciones: a => barrasH(G("exportaciones"), {anim: a, data: T.exportaciones_provincias, k: "usd_por_habitante", ref: nv.ex_pc_pais,
-tip: d => `<b>${d.territorio}</b><br>${n0(d.usd_por_habitante)} US dollars per resident<br>${n0(d.millones_usd)} million US dollars in total`,
-refLab: `Argentina ${n0(nv.ex_pc_pais)}`, vf: v => "US$" + n0(v), af: n0}),
+tip: d => `<b>${d.territorio}</b><br>US$${n0(d.usd_por_habitante)} per resident<br>US$${n0(d.millones_usd)} million in total`,
+refLab: `Argentina US$${n0(nv.ex_pc_pais)}`, vf: v => "US$" + n0(v), af: n0}),
 });
 });
 })();

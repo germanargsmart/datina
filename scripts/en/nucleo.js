@@ -44,7 +44,7 @@ const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Ai
 // las palabras fijas (la interfaz, los encabezados de "Ver tabla", los textos de las tablas y la comparación con la OCDE) están en
 // scripts/en/textos.json: 03 las escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como
 // en tr() de datina.js
-const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", OCDE = "__OCDE__";
+const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__";
 const falta = (que, s) => { throw new Error(`datina, inglés: falta "${s}" en "${que}" de scripts/en/textos.json`); };
 // los encabezados con un año o un período adentro ("promedio_2011") van por patrón, con su forma en inglés
 const COL_PATRON = [[/^promedio_(\d{4})$/, "$1 average"], [/^(\d{4})$/, "$1"], [/^millones_usd_1er_semestre_(\d{4})$/, "Millions of US dollars, first half of $1"],
@@ -62,6 +62,8 @@ const frente = (v, pais) => {
   return t ? ` (${t})` : "";
 };
 const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+// en una oración, del primero al noveno con letras (revisión del editor del 28 de noviembre de 2026)
+const ordinalP = n => n < 10 ? ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"][n] : ordinal(n);
 // lo que ya pasó al inglés en esta página, para el control de datina.js (EN.cubierto): "TX.empleo", "CLAVE.f-empleo"...
 const HECHO = new Set();
 const anotarHecho = (momento, r) => { if (r && typeof r === "object") Object.keys(r).forEach(k => HECHO.add(momento + "." + k)); return r; };
@@ -69,6 +71,8 @@ window.EN = {
   per,
   nom,
   UI,
+  // las páginas que ya están en inglés (enlaceIdioma en datina.js): las demás direcciones llevan a la castellana
+  paginas: PAGINAS,
   val,
   frente,
   mes: mesN,
@@ -91,7 +95,7 @@ window.EN = {
     grafico: (tit, tipo) => `Chart: ${tit}${/[?!.]$/.test(tit) ? "" : "."}` + ({tabla: " The data is under “Show table,” below.",
       articulo: " The data can be downloaded as CSV at the end of the article.", breve: " The data is on its chart's page."}[tipo] || ""),
     puesto: (i, n) => [`your province, ${ordinal(i)} of ${n}`, `${ordinal(i)} of ${n}`],
-    puntos: (v, mas) => `, ${v} points ${mas ? "higher" : "lower"}`,
+    puntos: (v, mas) => `, ${v} percentage points ${mas ? "higher" : "lower"}`,
     ejeMil: v => v >= 1e6 ? (v === 1e6 ? "1 million" : sin0(n1(v / 1e6)) + " million") : n0(v),
     notaTabla: (n, max, resalta) => (n > max ? `First ${max} rows of ${n0(n)}. ` : "") + "The full table is in the CSV." +
       (resalta ? ` In each column of numbers, the top 20% of values are in bold blue and those below the median are in gray${n > max ? " (among the rows shown)" : ""}.` : ""),
@@ -102,8 +106,11 @@ window.EN = {
         `Accessed ${mesDe(hoy)} ${hoy.getDate()}, ${hoy.getFullYear()}.`;
     },
     // "La 3.ª cifra más alta de las 24 jurisdicciones" (puestoTxt en datina.js)
-    puestoTxt: (orden, n) => `${orden === 1 ? "The highest figure" : orden === n ? "The lowest figure" : orden <= n / 2 ? `The ${ordinal(orden)} highest figure`
-      : `The ${ordinal(n - orden + 1)} lowest figure`} of the ${n} jurisdictions${n < 24 ? " with data" : ""}`,
+    puestoTxt: (orden, n) => `${orden === 1 ? "The highest figure" : orden === n ? "The lowest figure" : orden <= n / 2 ? `The ${ordinalP(orden)}-highest figure`
+      : `The ${ordinalP(n - orden + 1)}-lowest figure`} among the ${n} jurisdictions${n < 24 ? " with data" : ""}`,
+    // lo que la lupa anuncia a los lectores de pantalla (los resultados siguen en castellano: docs/roadmap/INGLES.md)
+    buscaEstado: (rapida, n) => (rapida ? `Quick answer: ${rapida}. ` : "") + (n === 1 ? "1 result. Press Enter to open it." : `${n} results. Use the arrow keys to move through them and Enter to open one.`),
+    buscaNada: (g, ia) => `${g}. The list offers to search the Data catalog, ${ia ? "ask the data with AI, " : ""}see all topics or open an example question.`,
     // el pie del minigráfico de las 24 en "En cifras"
     miniPie: (alto, va, bajo, vb, pais, linea, elegida, ve) => `Highest: ${alto} (${va}). Lowest: ${bajo} (${vb}).` +
       (pais != null ? ` Argentina: ${pais}${linea ? ", the dotted line" : ""}.` : "") + (elegida ? ` In yellow, ${elegida} (${ve}).` : ""),
@@ -119,8 +126,8 @@ window.EN = {
       const med = Math.abs(o.ocde - o.mediana) > Math.abs(o.mediana) * .25 ? ` The median was ${u(o.mediana)}: a few countries with extreme values move the average.` : "";
       const alto = o.mas_alto === 0 ? `None of those ${o.n} countries had a higher value than Argentina.` : o.mas_alto === o.n ? `All ${o.n} countries had a higher value than Argentina.`
         : `Of those ${o.n} countries, ${o.mas_alto} had a higher value than Argentina.`;
-      return `In the estimate by ${e.origen} for ${o.anio}, ${e.frase} was ${u(o.arg)}${pc ? e.unidad.slice(1) : " " + e.unidad} in Argentina and ${u(o.ocde)} in the simple ` +
-        `average of the ${o.n} OECD countries with data.${med} ${alto} In ${o.ini}, Argentina had ${u(o.arg_ini)} and the OECD average, ${u(o.ocde_ini)}.` +
+      return `${EN.Mayus(e.origen)} estimated ${e.frase} for ${o.anio} at ${u(o.arg)}${pc ? e.unidad.slice(1) : " " + e.unidad} in Argentina and ${u(o.ocde)} in the ` +
+        `simple average of the ${o.n} OECD countries with data.${med} ${alto} In ${o.ini}, Argentina had ${u(o.arg_ini)} and the OECD average, ${u(o.ocde_ini)}.` +
         (viejo ? " It is the latest year with data for this comparison." : "");
     },
     ocdeNota: (k, o, viejo, misma, raiz) => {

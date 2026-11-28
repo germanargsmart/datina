@@ -167,7 +167,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         import shutil
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
-    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__VALORES__": T["valores"], "__OCDE__": T["ocde"]})
+    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__VALORES__": T["valores"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"])})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
     hechas = []
     for pid, conf in T["paginas"].items():
@@ -215,6 +215,10 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
                 cuerpo = cuerpo[:m.start(g)] + nuevo + cuerpo[m.end(g):]
             h = h[:mf.start(1)] + cuerpo + h[mf.end(1):]
             n_fichas += 1
+        en_pagina = re.findall(r'<article class="ficha[^"]*" id="([\w-]+)"', h)
+        if sorted(en_pagina) != sorted(conf["fichas"]):
+            raise FallaIngles(f"{pid}: la página tiene las fichas {en_pagina} y textos.json, {conf['fichas']}: una página en inglés va entera")
+        h = _resto(h, pid, conf, T, cruda, viejos)
         h = _cabeza(h, conf, publicar)
         h = _a_la_raiz(h)
         # sus partes en inglés, después de las castellanas y antes de datina.js
@@ -234,6 +238,90 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         h = re.sub(r'href="\.\./([\w-]+)(?=["#?])', lambda m: f'href="{m[1]}' if m[1] in ids else m[0], h)
         (en / f"{pid}.html").write_text(h, encoding="utf-8", newline="\n")
     return [p for p, _ in hechas], n_fichas, viejos
+
+
+EXPLICADORES = RAIZ / "datos" / "manual" / "explicadores.json"
+# lo que puede quedar como está en una página en inglés: la marca, y lo que no tiene letras (números, puntuación)
+_COMO_ESTA = {"Datina", "Dat", "i", "na"}
+
+
+def _explicador(h, pid, T, viejos):
+    """"Para entender los datos" (explicador() en 03): cada bloque y cada término del glosario con su inglés en "explicadores" de
+    textos.json, en el mismo orden, con la huella del castellano de datos/manual/explicadores.json. Los nombres de las fuentes (los
+    enlaces a los documentos, que están en castellano) quedan como están."""
+    m = re.search(r'<div class="explicador" id="para-entender">.*?(?=<nav class="pasos"|</section>)', h, re.S)
+    if not m:
+        return h, {}
+    es = json.loads(EXPLICADORES.read_text(encoding="utf-8")).get(pid, {})
+    en = T.get("explicadores", {}).get(pid)
+    if en is None:
+        raise FallaIngles(f'{pid}: falta "Para entender los datos" en "explicadores" de textos.json')
+    pares = []
+    for tipo, a, b in [("bloques", "titulo", "texto"), ("glosario", "termino", "definicion")]:
+        lista_es, lista_en = es.get(tipo, []), en.get(tipo, [])
+        if len(lista_es) != len(lista_en):
+            raise FallaIngles(f"{pid}: el explicador tiene {len(lista_es)} {tipo} y textos.json, {len(lista_en)}")
+        for i, (x, y) in enumerate(zip(lista_es, lista_en)):
+            for campo, (hu, txt) in [(a, y[0:2]), (b, y[2:4])]:
+                if hu != huella(x[campo]):
+                    viejos.append(f"{pid}.explicador.{tipo}.{i}.{campo}")
+                pares.append((x[campo], txt))
+    return h, dict(pares)
+
+
+def _resto(h, pid, conf, T, cruda, viejos):
+    """Lo que la página tiene fuera de las fichas: la barra, los menús, las migas, el título y la bajada, "En cifras" (su silueta), "Para
+    entender los datos", "Seguí explorando" y el pie. Cada texto y cada atributo que se lee (aria-label, title, placeholder, alt,
+    data-corta) pasa al inglés: los de la página, por la huella del castellano ("textos" de la página en textos.json), los de todas, por su
+    castellano ("comun"), y los de "Para entender los datos", por _explicador. Uno que no tiene inglés frena el armado."""
+    comun = T["comun"]
+    propios = {}
+    for hu, txt in conf.get("textos", []):
+        propios[hu] = txt
+    h, explic = _explicador(h, pid, T, viejos)
+    guardado = []
+
+    def guardar(m):
+        guardado.append(m[0])
+        return f"<\x00{len(guardado) - 1}\x00>"
+    i = h.index("<body")
+    cabeza, cuerpo = h[:i], h[i:]
+    # aparte (queda una marca con forma de etiqueta, que corta el texto como la que reemplaza): las fichas (ya en inglés), los guiones, los estilos, los comentarios y los enlaces a las fuentes de "Para entender los datos"
+    cuerpo = re.sub(r'<article class="ficha.*?</article>|<script.*?</script>|<style.*?</style>|<!--.*?-->', guardar, cuerpo, flags=re.S)
+    cuerpo = re.sub(r'(<div class="explicador" id="para-entender">.*?)(?=<nav class="pasos"|</section>)',
+                    lambda m: re.sub(r'<a [^>]*target="_blank"[^>]*>.*?</a>', guardar, m[1], flags=re.S), cuerpo, count=1, flags=re.S)
+    faltan = []
+
+    def ingles(s, donde):
+        t = html.unescape(s.strip())
+        if not t or re.fullmatch(r"[\W\d_]*", t) or t in _COMO_ESTA:
+            return None
+        if t in explic:
+            return explic[t]
+        if huella(t) in propios:
+            return propios[huella(t)]
+        if t in comun:
+            return comun[t]
+        faltan.append(f"{donde} \"{t[:70]}\"")
+        return None
+
+    def texto(m):
+        en = ingles(m[1], "texto")
+        if en is None:
+            return m[0]
+        s = m[1]
+        return ">" + s[:len(s) - len(s.lstrip())] + html.escape(en, quote=False) + s[len(s.rstrip()):] + "<"
+    cuerpo = re.sub(r">([^<]+)<", texto, cuerpo)
+
+    def atributo(m):
+        en = ingles(m[2], m[1])
+        return m[0] if en is None else f'{m[1]}="{html.escape(en)}"'
+    cuerpo = re.sub(r'\b(aria-label|title|placeholder|alt|data-corta)="([^"]+)"', atributo, cuerpo)
+    if faltan:
+        raise FallaIngles(f"{pid}: textos sin inglés fuera de las fichas ({len(faltan)}): " + "; ".join(faltan[:12]) +
+                          ' (van en "comun" de textos.json, o en "textos" de la página con su huella: python scripts/ingles.py --pagina ' + pid + ")")
+    cuerpo = re.sub(r"<\x00(\d+)\x00>", lambda m: guardado[int(m[1])], cuerpo)
+    return cabeza + cuerpo
 
 
 def _cabeza(h, conf, publicar):
