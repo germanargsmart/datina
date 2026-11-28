@@ -143,7 +143,7 @@ Quedan para el autor la 2 (fuentes no nacionales), la 5 (colores), la 6 (tarjeta
 
 ## V-Dem, bajado (28 de noviembre de 2026)
 
-Con la aprobación del autor, `scripts/democracia_vdem.py` dejó en `datos/manual/` la Argentina de V-Dem v16: `democracia_vdem.csv` (4.049 filas: año, variable, valor y los dos límites de la banda) y `democracia_vdem_variables.csv` (las 20 variables, qué mide cada una, desde qué año y si tiene banda). Se corre así: `python scripts/democracia_vdem.py --cache CARPETA`, con la carpeta fuera del repositorio y `python -m pip install rdata`.
+Con la aprobación del autor, `scripts/democracia_vdem.py` dejó en `datos/manual/` la Argentina de V-Dem v16: `democracia_vdem.csv` (4.760 filas: año, variable, valor y los dos límites de la banda) y `democracia_vdem_variables.csv` (las 23 variables, qué mide cada una, desde qué año y si tiene banda). Las tres últimas se sumaron el 28 de noviembre de 2026 para explicar la libertad de religión ("La libertad de religión de V-Dem", más abajo). Se corre así: `python scripts/democracia_vdem.py --cache CARPETA`, con la carpeta fuera del repositorio y `python -m pip install rdata`.
 
 - **De dónde**: del paquete público de V-Dem para R en GitHub (`vdeminstitute/vdemdata`, etiqueta V16), que trae el mismo archivo país-año Full+Others v16 (34 MB). v-dem.net pide un formulario con correo, género y el boletín, y el paquete no. El programa controla la huella del archivo y ocho cifras conocidas: da igual que Our World in Data.
 - **Las bandas**: son el intervalo de 68% de mayor densidad posterior, más o menos un desvío estándar a cada lado, en las variables y en los índices (codebook v16, pp. 32 y 40). En la herramienta se rotulan así, no como "intervalo de confianza" a secas. La caída de la democracia liberal de 2023 a 2025 se ve con esas bandas: no se tocan.
@@ -421,3 +421,29 @@ Quedan para el autor la 2 (fuentes no nacionales), la 7 (cortes de método), la 
 - **Libertad de religión de V-Dem**: investigar por qué bajó de 2,5 en 2023 a 1,4 en 2024 (codebook e informe de V-Dem) y mostrarla aparte, en su propio gráfico y con su escala, en Mapa de creencias.
 
 Con esto quedan respondidas las diez decisiones. Lo que sigue: investigar la libertad de religión de V-Dem y leer los trabajos académicos, y después integrar las dos herramientas, una por vez.
+
+## La libertad de religión de V-Dem (28 de noviembre de 2026)
+
+En V-Dem v16 la libertad de religión de la Argentina (`v2clrelig`) baja de 2,55 en 2023 a 1,40 en 2024, y sigue en 1,40 en 2025. Parece una caída enorme, pero sale de un solo experto.
+
+**Qué mide.** La pregunta es "Is there freedom of religion?": si las personas y los grupos pueden elegir una religión, cambiarla, practicarla en privado o en público y hacer proselitismo en paz sin restricciones de las autoridades. Tiene cinco respuestas: 0 no se respeta, 1 poco, 2 en parte, 3 en general (restricciones menores, en pocos casos aislados) y 4 plenamente. Varios expertos contestan por país y por año. Un modelo estadístico junta sus respuestas y las lleva a una escala sin límites fijos: esa es `v2clrelig`. Por eso no se compara con los índices de 0 a 1.
+
+**Lo que pasó en 2024**, en la base completa (variables `_mean`, `_nr`, `_ord` y `_osp`):
+
+- contestaron nueve expertos, los mismos nueve desde 2021;
+- en 2023 los nueve respondieron 4, "plenamente": el promedio da 4,00;
+- en 2024 el promedio da 3,89, que con nueve respuestas solo puede ser ocho 4 y un 3. Un experto bajó su respuesta un escalón, de "plenamente" a "en general";
+- la categoría del medio de los expertos (`v2clrelig_ord`) sigue en 4, "plenamente", como todos los años desde 2010;
+- en la escala de la pregunta (`v2clrelig_osp`), el valor baja de 3,93 a 3,57, con una banda de 3,37 a 3,83: entre "en general" y "plenamente".
+
+**Por qué en la escala del modelo cae tanto.** Cerca del techo casi no hay diferencias entre países, y con pocos expertos un solo cambio de respuesta mueve mucho la estimación. Lo mismo pasa con Uruguay, que también baja en 2024 (de 2,33 a 1,60). Los valores además se repiten en tramos de varios años (2018 a 2023 son iguales): los expertos cambian su respuesta pocas veces.
+
+**El dato no dice por qué** ese experto cambió su respuesta: V-Dem no publica las respuestas una por una ni sus motivos. El informe de V-Dem de 2026 (Democracy Report), cuando habla de la Argentina, nombra la libertad de expresión, los medios y las organizaciones de la sociedad civil, no la religión: la caída de la libertad de religión que comenta es la de Estados Unidos. La lectura correcta es que la libertad de religión sigue "plenamente" respetada según la mayoría de los expertos, con una de nueve respuestas que la puso un escalón abajo desde 2024.
+
+**Cómo se muestra en Mapa de creencias** (decisión del autor: aparte, en su propio gráfico y con su escala):
+
+- la línea en la escala de la pregunta (`v2clrelig_osp`, de 0 a 4), con su banda y los nombres de las cinco respuestas en el eje, no la escala del modelo;
+- junto al último año, la nota: "nueve expertos: en 2024 uno pasó de 'plenamente' a 'en general'. La mayoría sigue en 'plenamente'";
+- en Salud democrática no va, porque no está en la escala de los índices.
+
+`democracia_vdem.py` guarda ahora también `v2clrelig_osp` (con su banda), `v2clrelig_mean` y `v2clrelig_nr`, y frena si el promedio de 2023 o de 2024, la cantidad de expertos de 2024 o `v2clrelig` de esos dos años no dan lo esperado. La base de V-Dem quedó en `C:\Users\GCBA\Downloads\datina-encuestas\vdem`, fuera del repositorio.

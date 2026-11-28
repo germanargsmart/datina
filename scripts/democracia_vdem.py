@@ -51,7 +51,12 @@ VARIABLES = {
     "v2x_jucon": "Límites judiciales al Poder Ejecutivo",
     "v2xlg_legcon": "Límites legislativos al Poder Ejecutivo",
     "v2x_civlib": "Libertades civiles",
-    "v2clrelig": "Libertad de religión",
+    "v2clrelig": "Libertad de religión (escala del modelo de V-Dem, sin límites fijos: no se compara con los índices de 0 a 1)",
+    # la misma libertad de religión en la escala de la pregunta, y lo que contestaron los expertos sin el modelo: hacen falta para
+    # explicar su caída de 2024 (docs/roadmap/DEMOCRACIA_RELIGION.md, "La libertad de religión de V-Dem")
+    "v2clrelig_osp": "Libertad de religión en la escala de la pregunta: 0 no se respeta, 1 poco, 2 en parte, 3 en general y 4 plenamente",
+    "v2clrelig_mean": "Libertad de religión: promedio de las respuestas de los expertos, de 0 a 4, sin el modelo",
+    "v2clrelig_nr": "Libertad de religión: cantidad de expertos que contestaron",
     "v2mecenefm": "Censura del gobierno a los medios (más alto, menos censura)",
     "v2xca_academ": "Libertad académica",
     "v2x_gender": "Participación política de las mujeres",
@@ -64,7 +69,8 @@ VARIABLES = {
 CONTROLES = [
     (1983, "v2x_polyarchy", 0.267), (1984, "v2x_polyarchy", 0.830), (2023, "v2x_polyarchy", 0.838),
     (2025, "v2x_polyarchy", 0.690), (2023, "v2x_libdem", 0.695), (2024, "v2x_libdem", 0.558), (2025, "v2x_libdem", 0.524),
-    (1977, "v2x_libdem", 0.047),
+    (1977, "v2x_libdem", 0.047), (2023, "v2clrelig_mean", 4.0), (2024, "v2clrelig_mean", 3.889), (2024, "v2clrelig_nr", 9),
+    (2023, "v2clrelig", 2.548), (2024, "v2clrelig", 1.401),
 ]
 
 

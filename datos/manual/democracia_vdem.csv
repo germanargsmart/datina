@@ -8,6 +8,9 @@ anio,variable,valor,bajo,alto
 1789,v2x_jucon,0.585,0.421,0.751
 1789,v2x_civlib,0.283,0.222,0.332
 1789,v2clrelig,-2.341,-2.971,-1.464
+1789,v2clrelig_osp,0.622,0.058,0.89
+1789,v2clrelig_mean,0.5,,
+1789,v2clrelig_nr,2.0,,
 1789,v2mecenefm,0.279,-0.846,1.091
 1789,v2x_gender,0.102,0.049,0.135
 1789,v2x_corr,0.324,0.256,0.392
@@ -21,6 +24,9 @@ anio,variable,valor,bajo,alto
 1790,v2x_jucon,0.585,0.421,0.751
 1790,v2x_civlib,0.283,0.222,0.332
 1790,v2clrelig,-2.341,-2.971,-1.464
+1790,v2clrelig_osp,0.622,0.058,0.89
+1790,v2clrelig_mean,0.5,,
+1790,v2clrelig_nr,2.0,,
 1790,v2mecenefm,0.279,-0.846,1.091
 1790,v2x_gender,0.102,0.049,0.135
 1790,v2x_corr,0.324,0.256,0.392
@@ -34,6 +40,9 @@ anio,variable,valor,bajo,alto
 1791,v2x_jucon,0.585,0.421,0.751
 1791,v2x_civlib,0.283,0.222,0.332
 1791,v2clrelig,-2.341,-2.971,-1.464
+1791,v2clrelig_osp,0.622,0.058,0.89
+1791,v2clrelig_mean,0.5,,
+1791,v2clrelig_nr,2.0,,
 1791,v2mecenefm,0.279,-0.846,1.091
 1791,v2x_gender,0.102,0.049,0.135
 1791,v2x_corr,0.324,0.256,0.392
@@ -47,6 +56,9 @@ anio,variable,valor,bajo,alto
 1792,v2x_jucon,0.585,0.421,0.751
 1792,v2x_civlib,0.283,0.222,0.332
 1792,v2clrelig,-2.341,-2.971,-1.464
+1792,v2clrelig_osp,0.622,0.058,0.89
+1792,v2clrelig_mean,0.5,,
+1792,v2clrelig_nr,2.0,,
 1792,v2mecenefm,0.279,-0.846,1.091
 1792,v2x_gender,0.102,0.049,0.135
 1792,v2x_corr,0.324,0.256,0.392
@@ -60,6 +72,9 @@ anio,variable,valor,bajo,alto
 1793,v2x_jucon,0.585,0.421,0.751
 1793,v2x_civlib,0.283,0.222,0.332
 1793,v2clrelig,-2.341,-2.971,-1.464
+1793,v2clrelig_osp,0.622,0.058,0.89
+1793,v2clrelig_mean,0.5,,
+1793,v2clrelig_nr,2.0,,
 1793,v2mecenefm,0.279,-0.846,1.091
 1793,v2x_gender,0.102,0.049,0.135
 1793,v2x_corr,0.324,0.256,0.392
@@ -73,6 +88,9 @@ anio,variable,valor,bajo,alto
 1794,v2x_jucon,0.585,0.421,0.751
 1794,v2x_civlib,0.283,0.222,0.332
 1794,v2clrelig,-2.341,-2.971,-1.464
+1794,v2clrelig_osp,0.622,0.058,0.89
+1794,v2clrelig_mean,0.5,,
+1794,v2clrelig_nr,2.0,,
 1794,v2mecenefm,0.279,-0.846,1.091
 1794,v2x_gender,0.102,0.049,0.135
 1794,v2x_corr,0.324,0.256,0.392
@@ -86,6 +104,9 @@ anio,variable,valor,bajo,alto
 1795,v2x_jucon,0.585,0.421,0.751
 1795,v2x_civlib,0.283,0.222,0.332
 1795,v2clrelig,-2.341,-2.971,-1.464
+1795,v2clrelig_osp,0.622,0.058,0.89
+1795,v2clrelig_mean,0.5,,
+1795,v2clrelig_nr,2.0,,
 1795,v2mecenefm,0.279,-0.846,1.091
 1795,v2x_gender,0.102,0.049,0.135
 1795,v2x_corr,0.324,0.256,0.392
@@ -99,6 +120,9 @@ anio,variable,valor,bajo,alto
 1796,v2x_jucon,0.585,0.421,0.751
 1796,v2x_civlib,0.283,0.222,0.332
 1796,v2clrelig,-2.341,-2.971,-1.464
+1796,v2clrelig_osp,0.622,0.058,0.89
+1796,v2clrelig_mean,0.5,,
+1796,v2clrelig_nr,2.0,,
 1796,v2mecenefm,0.279,-0.846,1.091
 1796,v2x_gender,0.102,0.049,0.135
 1796,v2x_corr,0.324,0.256,0.392
@@ -112,6 +136,9 @@ anio,variable,valor,bajo,alto
 1797,v2x_jucon,0.585,0.421,0.751
 1797,v2x_civlib,0.283,0.222,0.332
 1797,v2clrelig,-2.341,-2.971,-1.464
+1797,v2clrelig_osp,0.622,0.058,0.89
+1797,v2clrelig_mean,0.5,,
+1797,v2clrelig_nr,2.0,,
 1797,v2mecenefm,0.279,-0.846,1.091
 1797,v2x_gender,0.102,0.049,0.135
 1797,v2x_corr,0.324,0.256,0.392
@@ -125,6 +152,9 @@ anio,variable,valor,bajo,alto
 1798,v2x_jucon,0.585,0.421,0.751
 1798,v2x_civlib,0.283,0.222,0.332
 1798,v2clrelig,-2.341,-2.971,-1.464
+1798,v2clrelig_osp,0.622,0.058,0.89
+1798,v2clrelig_mean,0.5,,
+1798,v2clrelig_nr,2.0,,
 1798,v2mecenefm,0.279,-0.846,1.091
 1798,v2x_gender,0.102,0.049,0.135
 1798,v2x_corr,0.324,0.256,0.392
@@ -138,6 +168,9 @@ anio,variable,valor,bajo,alto
 1799,v2x_jucon,0.585,0.421,0.751
 1799,v2x_civlib,0.283,0.222,0.332
 1799,v2clrelig,-2.341,-2.971,-1.464
+1799,v2clrelig_osp,0.622,0.058,0.89
+1799,v2clrelig_mean,0.5,,
+1799,v2clrelig_nr,2.0,,
 1799,v2mecenefm,0.279,-0.846,1.091
 1799,v2x_gender,0.102,0.049,0.135
 1799,v2x_corr,0.324,0.256,0.392
@@ -151,6 +184,9 @@ anio,variable,valor,bajo,alto
 1800,v2x_jucon,0.585,0.421,0.751
 1800,v2x_civlib,0.283,0.222,0.332
 1800,v2clrelig,-2.341,-2.971,-1.464
+1800,v2clrelig_osp,0.622,0.058,0.89
+1800,v2clrelig_mean,0.5,,
+1800,v2clrelig_nr,2.0,,
 1800,v2mecenefm,0.279,-0.846,1.091
 1800,v2x_gender,0.102,0.049,0.135
 1800,v2x_corr,0.324,0.256,0.392
@@ -164,6 +200,9 @@ anio,variable,valor,bajo,alto
 1801,v2x_jucon,0.585,0.421,0.751
 1801,v2x_civlib,0.283,0.222,0.332
 1801,v2clrelig,-2.341,-2.971,-1.464
+1801,v2clrelig_osp,0.622,0.058,0.89
+1801,v2clrelig_mean,0.5,,
+1801,v2clrelig_nr,2.0,,
 1801,v2mecenefm,0.279,-0.846,1.091
 1801,v2x_gender,0.102,0.049,0.135
 1801,v2x_corr,0.324,0.256,0.392
@@ -177,6 +216,9 @@ anio,variable,valor,bajo,alto
 1802,v2x_jucon,0.585,0.421,0.751
 1802,v2x_civlib,0.283,0.222,0.332
 1802,v2clrelig,-2.341,-2.971,-1.464
+1802,v2clrelig_osp,0.622,0.058,0.89
+1802,v2clrelig_mean,0.5,,
+1802,v2clrelig_nr,2.0,,
 1802,v2mecenefm,0.279,-0.846,1.091
 1802,v2x_gender,0.102,0.049,0.135
 1802,v2x_corr,0.324,0.256,0.392
@@ -190,6 +232,9 @@ anio,variable,valor,bajo,alto
 1803,v2x_jucon,0.585,0.421,0.751
 1803,v2x_civlib,0.283,0.222,0.332
 1803,v2clrelig,-2.341,-2.971,-1.464
+1803,v2clrelig_osp,0.622,0.058,0.89
+1803,v2clrelig_mean,0.5,,
+1803,v2clrelig_nr,2.0,,
 1803,v2mecenefm,0.279,-0.846,1.091
 1803,v2x_gender,0.102,0.049,0.135
 1803,v2x_corr,0.324,0.256,0.392
@@ -203,6 +248,9 @@ anio,variable,valor,bajo,alto
 1804,v2x_jucon,0.585,0.421,0.751
 1804,v2x_civlib,0.283,0.222,0.332
 1804,v2clrelig,-2.341,-2.971,-1.464
+1804,v2clrelig_osp,0.622,0.058,0.89
+1804,v2clrelig_mean,0.5,,
+1804,v2clrelig_nr,2.0,,
 1804,v2mecenefm,0.279,-0.846,1.091
 1804,v2x_gender,0.102,0.049,0.135
 1804,v2x_corr,0.324,0.256,0.392
@@ -216,6 +264,9 @@ anio,variable,valor,bajo,alto
 1805,v2x_jucon,0.585,0.421,0.751
 1805,v2x_civlib,0.283,0.222,0.332
 1805,v2clrelig,-2.341,-2.971,-1.464
+1805,v2clrelig_osp,0.622,0.058,0.89
+1805,v2clrelig_mean,0.5,,
+1805,v2clrelig_nr,2.0,,
 1805,v2mecenefm,0.279,-0.846,1.091
 1805,v2x_gender,0.102,0.049,0.135
 1805,v2x_corr,0.324,0.256,0.392
@@ -229,6 +280,9 @@ anio,variable,valor,bajo,alto
 1806,v2x_jucon,0.585,0.421,0.751
 1806,v2x_civlib,0.283,0.222,0.332
 1806,v2clrelig,-2.341,-2.971,-1.464
+1806,v2clrelig_osp,0.622,0.058,0.89
+1806,v2clrelig_mean,0.5,,
+1806,v2clrelig_nr,2.0,,
 1806,v2mecenefm,0.279,-0.846,1.091
 1806,v2x_gender,0.102,0.049,0.135
 1806,v2x_corr,0.324,0.256,0.392
@@ -242,6 +296,9 @@ anio,variable,valor,bajo,alto
 1807,v2x_jucon,0.585,0.421,0.751
 1807,v2x_civlib,0.283,0.222,0.332
 1807,v2clrelig,-2.341,-2.971,-1.464
+1807,v2clrelig_osp,0.622,0.058,0.89
+1807,v2clrelig_mean,0.5,,
+1807,v2clrelig_nr,2.0,,
 1807,v2mecenefm,0.279,-0.846,1.091
 1807,v2x_gender,0.102,0.049,0.135
 1807,v2x_corr,0.324,0.256,0.392
@@ -255,6 +312,9 @@ anio,variable,valor,bajo,alto
 1808,v2x_jucon,0.585,0.421,0.751
 1808,v2x_civlib,0.283,0.222,0.332
 1808,v2clrelig,-2.341,-2.971,-1.464
+1808,v2clrelig_osp,0.622,0.058,0.89
+1808,v2clrelig_mean,0.5,,
+1808,v2clrelig_nr,2.0,,
 1808,v2mecenefm,0.279,-0.846,1.091
 1808,v2x_gender,0.102,0.049,0.135
 1808,v2x_corr,0.324,0.256,0.392
@@ -268,6 +328,9 @@ anio,variable,valor,bajo,alto
 1809,v2x_jucon,0.585,0.421,0.751
 1809,v2x_civlib,0.283,0.222,0.332
 1809,v2clrelig,-2.341,-2.971,-1.464
+1809,v2clrelig_osp,0.622,0.058,0.89
+1809,v2clrelig_mean,0.5,,
+1809,v2clrelig_nr,2.0,,
 1809,v2mecenefm,0.279,-0.846,1.091
 1809,v2x_gender,0.102,0.049,0.135
 1809,v2x_corr,0.324,0.256,0.392
@@ -281,6 +344,9 @@ anio,variable,valor,bajo,alto
 1810,v2x_jucon,0.585,0.421,0.751
 1810,v2x_civlib,0.301,0.245,0.353
 1810,v2clrelig,-2.341,-2.971,-1.464
+1810,v2clrelig_osp,0.622,0.058,0.89
+1810,v2clrelig_mean,0.5,,
+1810,v2clrelig_nr,2.0,,
 1810,v2mecenefm,2.158,1.137,2.983
 1810,v2x_gender,0.102,0.049,0.135
 1810,v2x_corr,0.324,0.256,0.392
@@ -295,6 +361,9 @@ anio,variable,valor,bajo,alto
 1811,v2xlg_legcon,0.233,0.036,0.355
 1811,v2x_civlib,0.39,0.326,0.444
 1811,v2clrelig,-2.341,-2.971,-1.464
+1811,v2clrelig_osp,0.622,0.058,0.89
+1811,v2clrelig_mean,1.0,,
+1811,v2clrelig_nr,1.0,,
 1811,v2mecenefm,2.158,1.137,2.983
 1811,v2x_gender,0.159,0.097,0.215
 1811,v2x_corr,0.317,0.245,0.38
@@ -309,6 +378,9 @@ anio,variable,valor,bajo,alto
 1812,v2xlg_legcon,0.233,0.036,0.355
 1812,v2x_civlib,0.39,0.326,0.444
 1812,v2clrelig,-2.341,-2.971,-1.464
+1812,v2clrelig_osp,0.622,0.058,0.89
+1812,v2clrelig_mean,1.0,,
+1812,v2clrelig_nr,1.0,,
 1812,v2mecenefm,2.158,1.137,2.983
 1812,v2x_gender,0.159,0.097,0.215
 1812,v2x_corr,0.317,0.245,0.38
@@ -323,6 +395,9 @@ anio,variable,valor,bajo,alto
 1813,v2xlg_legcon,0.233,0.036,0.355
 1813,v2x_civlib,0.39,0.326,0.444
 1813,v2clrelig,-2.341,-2.971,-1.464
+1813,v2clrelig_osp,0.622,0.058,0.89
+1813,v2clrelig_mean,1.0,,
+1813,v2clrelig_nr,1.0,,
 1813,v2mecenefm,2.158,1.137,2.983
 1813,v2x_gender,0.159,0.097,0.215
 1813,v2x_corr,0.317,0.245,0.38
@@ -338,6 +413,9 @@ anio,variable,valor,bajo,alto
 1814,v2xlg_legcon,0.233,0.036,0.355
 1814,v2x_civlib,0.39,0.326,0.444
 1814,v2clrelig,-2.341,-2.971,-1.464
+1814,v2clrelig_osp,0.622,0.058,0.89
+1814,v2clrelig_mean,1.0,,
+1814,v2clrelig_nr,1.0,,
 1814,v2mecenefm,2.158,1.137,2.983
 1814,v2x_gender,0.159,0.097,0.215
 1814,v2x_corr,0.317,0.245,0.38
@@ -353,6 +431,9 @@ anio,variable,valor,bajo,alto
 1815,v2xlg_legcon,0.233,0.036,0.355
 1815,v2x_civlib,0.39,0.326,0.444
 1815,v2clrelig,-2.341,-2.971,-1.464
+1815,v2clrelig_osp,0.622,0.058,0.89
+1815,v2clrelig_mean,1.0,,
+1815,v2clrelig_nr,1.0,,
 1815,v2mecenefm,2.158,1.137,2.983
 1815,v2x_gender,0.159,0.097,0.215
 1815,v2x_corr,0.317,0.245,0.38
@@ -368,6 +449,9 @@ anio,variable,valor,bajo,alto
 1816,v2xlg_legcon,0.233,0.036,0.355
 1816,v2x_civlib,0.39,0.326,0.444
 1816,v2clrelig,-2.341,-2.971,-1.464
+1816,v2clrelig_osp,0.622,0.058,0.89
+1816,v2clrelig_mean,1.0,,
+1816,v2clrelig_nr,1.0,,
 1816,v2mecenefm,2.158,1.137,2.983
 1816,v2x_gender,0.159,0.097,0.215
 1816,v2x_corr,0.317,0.245,0.38
@@ -383,6 +467,9 @@ anio,variable,valor,bajo,alto
 1817,v2xlg_legcon,0.233,0.036,0.355
 1817,v2x_civlib,0.39,0.326,0.444
 1817,v2clrelig,-2.341,-2.971,-1.464
+1817,v2clrelig_osp,0.622,0.058,0.89
+1817,v2clrelig_mean,1.0,,
+1817,v2clrelig_nr,1.0,,
 1817,v2mecenefm,2.158,1.137,2.983
 1817,v2x_gender,0.159,0.097,0.215
 1817,v2x_corr,0.317,0.245,0.38
@@ -398,6 +485,9 @@ anio,variable,valor,bajo,alto
 1818,v2xlg_legcon,0.233,0.036,0.355
 1818,v2x_civlib,0.39,0.326,0.444
 1818,v2clrelig,-2.341,-2.971,-1.464
+1818,v2clrelig_osp,0.622,0.058,0.89
+1818,v2clrelig_mean,1.0,,
+1818,v2clrelig_nr,1.0,,
 1818,v2mecenefm,2.158,1.137,2.983
 1818,v2x_gender,0.159,0.097,0.215
 1818,v2x_corr,0.317,0.245,0.38
@@ -413,6 +503,9 @@ anio,variable,valor,bajo,alto
 1819,v2xlg_legcon,0.233,0.036,0.355
 1819,v2x_civlib,0.39,0.326,0.444
 1819,v2clrelig,-2.341,-2.971,-1.464
+1819,v2clrelig_osp,0.622,0.058,0.89
+1819,v2clrelig_mean,1.0,,
+1819,v2clrelig_nr,1.0,,
 1819,v2mecenefm,2.158,1.137,2.983
 1819,v2x_gender,0.159,0.097,0.215
 1819,v2x_corr,0.317,0.245,0.38
@@ -428,6 +521,9 @@ anio,variable,valor,bajo,alto
 1820,v2xlg_legcon,0.233,0.036,0.355
 1820,v2x_civlib,0.393,0.332,0.451
 1820,v2clrelig,-2.341,-2.971,-1.464
+1820,v2clrelig_osp,0.622,0.058,0.89
+1820,v2clrelig_mean,1.0,,
+1820,v2clrelig_nr,1.0,,
 1820,v2mecenefm,2.158,1.137,2.983
 1820,v2x_gender,0.159,0.097,0.215
 1820,v2x_corr,0.317,0.245,0.38
@@ -442,6 +538,9 @@ anio,variable,valor,bajo,alto
 1821,v2x_jucon,0.64,0.456,0.852
 1821,v2x_civlib,0.393,0.332,0.451
 1821,v2clrelig,-2.341,-2.971,-1.464
+1821,v2clrelig_osp,0.622,0.058,0.89
+1821,v2clrelig_mean,1.0,,
+1821,v2clrelig_nr,1.0,,
 1821,v2mecenefm,2.158,1.137,2.983
 1821,v2x_gender,0.159,0.097,0.215
 1821,v2x_corr,0.317,0.245,0.38
@@ -456,6 +555,9 @@ anio,variable,valor,bajo,alto
 1822,v2x_jucon,0.64,0.456,0.852
 1822,v2x_civlib,0.393,0.332,0.451
 1822,v2clrelig,-2.341,-2.971,-1.464
+1822,v2clrelig_osp,0.622,0.058,0.89
+1822,v2clrelig_mean,1.0,,
+1822,v2clrelig_nr,1.0,,
 1822,v2mecenefm,2.158,1.137,2.983
 1822,v2x_gender,0.159,0.097,0.215
 1822,v2x_corr,0.317,0.245,0.38
@@ -470,6 +572,9 @@ anio,variable,valor,bajo,alto
 1823,v2x_jucon,0.64,0.456,0.852
 1823,v2x_civlib,0.393,0.332,0.451
 1823,v2clrelig,-2.341,-2.971,-1.464
+1823,v2clrelig_osp,0.622,0.058,0.89
+1823,v2clrelig_mean,1.0,,
+1823,v2clrelig_nr,1.0,,
 1823,v2mecenefm,2.158,1.137,2.983
 1823,v2x_gender,0.159,0.097,0.215
 1823,v2x_corr,0.317,0.245,0.38
@@ -485,6 +590,9 @@ anio,variable,valor,bajo,alto
 1824,v2xlg_legcon,0.236,0.022,0.353
 1824,v2x_civlib,0.393,0.332,0.451
 1824,v2clrelig,-2.341,-2.971,-1.464
+1824,v2clrelig_osp,0.622,0.058,0.89
+1824,v2clrelig_mean,1.0,,
+1824,v2clrelig_nr,1.0,,
 1824,v2mecenefm,2.158,1.137,2.983
 1824,v2x_gender,0.159,0.097,0.215
 1824,v2x_corr,0.317,0.245,0.38
@@ -500,6 +608,9 @@ anio,variable,valor,bajo,alto
 1825,v2xlg_legcon,0.236,0.022,0.353
 1825,v2x_civlib,0.393,0.332,0.451
 1825,v2clrelig,-2.341,-2.971,-1.464
+1825,v2clrelig_osp,0.622,0.058,0.89
+1825,v2clrelig_mean,1.0,,
+1825,v2clrelig_nr,1.0,,
 1825,v2mecenefm,2.158,1.137,2.983
 1825,v2x_gender,0.159,0.097,0.215
 1825,v2x_corr,0.317,0.245,0.38
@@ -515,6 +626,9 @@ anio,variable,valor,bajo,alto
 1826,v2xlg_legcon,0.236,0.022,0.353
 1826,v2x_civlib,0.393,0.332,0.451
 1826,v2clrelig,-2.341,-2.971,-1.464
+1826,v2clrelig_osp,0.622,0.058,0.89
+1826,v2clrelig_mean,1.0,,
+1826,v2clrelig_nr,1.0,,
 1826,v2mecenefm,2.158,1.137,2.983
 1826,v2x_gender,0.159,0.097,0.215
 1826,v2x_corr,0.317,0.245,0.38
@@ -530,6 +644,9 @@ anio,variable,valor,bajo,alto
 1827,v2xlg_legcon,0.236,0.022,0.353
 1827,v2x_civlib,0.393,0.332,0.451
 1827,v2clrelig,-2.341,-2.971,-1.464
+1827,v2clrelig_osp,0.622,0.058,0.89
+1827,v2clrelig_mean,1.0,,
+1827,v2clrelig_nr,1.0,,
 1827,v2mecenefm,2.158,1.137,2.983
 1827,v2x_gender,0.159,0.097,0.215
 1827,v2x_corr,0.317,0.245,0.38
@@ -545,6 +662,9 @@ anio,variable,valor,bajo,alto
 1828,v2xlg_legcon,0.236,0.022,0.353
 1828,v2x_civlib,0.393,0.332,0.451
 1828,v2clrelig,-2.341,-2.971,-1.464
+1828,v2clrelig_osp,0.622,0.058,0.89
+1828,v2clrelig_mean,1.0,,
+1828,v2clrelig_nr,1.0,,
 1828,v2mecenefm,2.158,1.137,2.983
 1828,v2x_gender,0.159,0.097,0.215
 1828,v2x_corr,0.317,0.245,0.38
@@ -559,6 +679,9 @@ anio,variable,valor,bajo,alto
 1829,v2x_jucon,0.64,0.456,0.852
 1829,v2x_civlib,0.384,0.326,0.444
 1829,v2clrelig,-2.341,-2.971,-1.464
+1829,v2clrelig_osp,0.622,0.058,0.89
+1829,v2clrelig_mean,1.0,,
+1829,v2clrelig_nr,1.0,,
 1829,v2mecenefm,2.158,1.137,2.983
 1829,v2x_gender,0.159,0.097,0.215
 1829,v2x_corr,0.317,0.245,0.38
@@ -573,6 +696,9 @@ anio,variable,valor,bajo,alto
 1830,v2x_jucon,0.64,0.456,0.852
 1830,v2x_civlib,0.322,0.269,0.381
 1830,v2clrelig,-2.341,-2.971,-1.464
+1830,v2clrelig_osp,0.622,0.058,0.89
+1830,v2clrelig_mean,1.0,,
+1830,v2clrelig_nr,1.0,,
 1830,v2mecenefm,-0.883,-1.921,0.006
 1830,v2x_gender,0.159,0.097,0.215
 1830,v2x_corr,0.317,0.245,0.38
@@ -587,6 +713,9 @@ anio,variable,valor,bajo,alto
 1831,v2x_jucon,0.64,0.456,0.852
 1831,v2x_civlib,0.322,0.269,0.381
 1831,v2clrelig,-2.341,-2.971,-1.464
+1831,v2clrelig_osp,0.622,0.058,0.89
+1831,v2clrelig_mean,1.0,,
+1831,v2clrelig_nr,1.0,,
 1831,v2mecenefm,-0.883,-1.921,0.006
 1831,v2x_gender,0.159,0.097,0.215
 1831,v2x_corr,0.317,0.245,0.38
@@ -601,6 +730,9 @@ anio,variable,valor,bajo,alto
 1832,v2x_jucon,0.64,0.456,0.852
 1832,v2x_civlib,0.322,0.269,0.381
 1832,v2clrelig,-2.341,-2.971,-1.464
+1832,v2clrelig_osp,0.622,0.058,0.89
+1832,v2clrelig_mean,1.0,,
+1832,v2clrelig_nr,1.0,,
 1832,v2mecenefm,-0.883,-1.921,0.006
 1832,v2x_gender,0.159,0.097,0.215
 1832,v2x_corr,0.317,0.245,0.38
@@ -615,6 +747,9 @@ anio,variable,valor,bajo,alto
 1833,v2x_jucon,0.64,0.456,0.852
 1833,v2x_civlib,0.322,0.269,0.381
 1833,v2clrelig,-2.341,-2.971,-1.464
+1833,v2clrelig_osp,0.622,0.058,0.89
+1833,v2clrelig_mean,1.0,,
+1833,v2clrelig_nr,1.0,,
 1833,v2mecenefm,-0.883,-1.921,0.006
 1833,v2x_gender,0.159,0.097,0.215
 1833,v2x_corr,0.317,0.245,0.38
@@ -629,6 +764,9 @@ anio,variable,valor,bajo,alto
 1834,v2x_jucon,0.64,0.456,0.852
 1834,v2x_civlib,0.322,0.269,0.381
 1834,v2clrelig,-2.341,-2.971,-1.464
+1834,v2clrelig_osp,0.622,0.058,0.89
+1834,v2clrelig_mean,1.0,,
+1834,v2clrelig_nr,1.0,,
 1834,v2mecenefm,-0.883,-1.921,0.006
 1834,v2x_gender,0.159,0.097,0.215
 1834,v2x_corr,0.317,0.245,0.38
@@ -643,6 +781,9 @@ anio,variable,valor,bajo,alto
 1835,v2x_jucon,0.64,0.456,0.852
 1835,v2x_civlib,0.322,0.269,0.381
 1835,v2clrelig,-2.341,-2.971,-1.464
+1835,v2clrelig_osp,0.622,0.058,0.89
+1835,v2clrelig_mean,1.0,,
+1835,v2clrelig_nr,1.0,,
 1835,v2mecenefm,-0.883,-1.921,0.006
 1835,v2x_gender,0.159,0.097,0.215
 1835,v2x_corr,0.317,0.245,0.38
@@ -657,6 +798,9 @@ anio,variable,valor,bajo,alto
 1836,v2x_jucon,0.64,0.456,0.852
 1836,v2x_civlib,0.322,0.269,0.381
 1836,v2clrelig,-2.341,-2.971,-1.464
+1836,v2clrelig_osp,0.622,0.058,0.89
+1836,v2clrelig_mean,1.0,,
+1836,v2clrelig_nr,1.0,,
 1836,v2mecenefm,-0.883,-1.921,0.006
 1836,v2x_gender,0.159,0.097,0.215
 1836,v2x_corr,0.317,0.245,0.38
@@ -671,6 +815,9 @@ anio,variable,valor,bajo,alto
 1837,v2x_jucon,0.64,0.456,0.852
 1837,v2x_civlib,0.322,0.269,0.381
 1837,v2clrelig,-2.341,-2.971,-1.464
+1837,v2clrelig_osp,0.622,0.058,0.89
+1837,v2clrelig_mean,1.0,,
+1837,v2clrelig_nr,1.0,,
 1837,v2mecenefm,-0.883,-1.921,0.006
 1837,v2x_gender,0.159,0.097,0.215
 1837,v2x_corr,0.317,0.245,0.38
@@ -685,6 +832,9 @@ anio,variable,valor,bajo,alto
 1838,v2x_jucon,0.64,0.456,0.852
 1838,v2x_civlib,0.322,0.269,0.381
 1838,v2clrelig,-2.341,-2.971,-1.464
+1838,v2clrelig_osp,0.622,0.058,0.89
+1838,v2clrelig_mean,1.0,,
+1838,v2clrelig_nr,1.0,,
 1838,v2mecenefm,-0.883,-1.921,0.006
 1838,v2x_gender,0.159,0.097,0.215
 1838,v2x_corr,0.317,0.245,0.38
@@ -699,6 +849,9 @@ anio,variable,valor,bajo,alto
 1839,v2x_jucon,0.64,0.456,0.852
 1839,v2x_civlib,0.322,0.269,0.381
 1839,v2clrelig,-2.341,-2.971,-1.464
+1839,v2clrelig_osp,0.622,0.058,0.89
+1839,v2clrelig_mean,1.0,,
+1839,v2clrelig_nr,1.0,,
 1839,v2mecenefm,-0.883,-1.921,0.006
 1839,v2x_gender,0.159,0.097,0.215
 1839,v2x_corr,0.317,0.245,0.38
@@ -713,6 +866,9 @@ anio,variable,valor,bajo,alto
 1840,v2x_jucon,0.528,0.317,0.742
 1840,v2x_civlib,0.322,0.269,0.381
 1840,v2clrelig,-2.341,-2.971,-1.464
+1840,v2clrelig_osp,0.622,0.058,0.89
+1840,v2clrelig_mean,1.0,,
+1840,v2clrelig_nr,1.0,,
 1840,v2mecenefm,-0.883,-1.921,0.006
 1840,v2x_gender,0.159,0.097,0.215
 1840,v2x_corr,0.317,0.245,0.38
@@ -727,6 +883,9 @@ anio,variable,valor,bajo,alto
 1841,v2x_jucon,0.528,0.317,0.742
 1841,v2x_civlib,0.322,0.269,0.381
 1841,v2clrelig,-2.341,-2.971,-1.464
+1841,v2clrelig_osp,0.622,0.058,0.89
+1841,v2clrelig_mean,1.0,,
+1841,v2clrelig_nr,1.0,,
 1841,v2mecenefm,-0.883,-1.921,0.006
 1841,v2x_gender,0.159,0.097,0.215
 1841,v2x_corr,0.317,0.245,0.38
@@ -741,6 +900,9 @@ anio,variable,valor,bajo,alto
 1842,v2x_jucon,0.528,0.317,0.742
 1842,v2x_civlib,0.322,0.269,0.381
 1842,v2clrelig,-2.341,-2.971,-1.464
+1842,v2clrelig_osp,0.622,0.058,0.89
+1842,v2clrelig_mean,1.0,,
+1842,v2clrelig_nr,1.0,,
 1842,v2mecenefm,-0.883,-1.921,0.006
 1842,v2x_gender,0.159,0.097,0.215
 1842,v2x_corr,0.317,0.245,0.38
@@ -755,6 +917,9 @@ anio,variable,valor,bajo,alto
 1843,v2x_jucon,0.528,0.317,0.742
 1843,v2x_civlib,0.322,0.269,0.381
 1843,v2clrelig,-2.341,-2.971,-1.464
+1843,v2clrelig_osp,0.622,0.058,0.89
+1843,v2clrelig_mean,1.0,,
+1843,v2clrelig_nr,1.0,,
 1843,v2mecenefm,-0.883,-1.921,0.006
 1843,v2x_gender,0.159,0.097,0.215
 1843,v2x_corr,0.317,0.245,0.38
@@ -769,6 +934,9 @@ anio,variable,valor,bajo,alto
 1844,v2x_jucon,0.528,0.317,0.742
 1844,v2x_civlib,0.322,0.269,0.381
 1844,v2clrelig,-2.341,-2.971,-1.464
+1844,v2clrelig_osp,0.622,0.058,0.89
+1844,v2clrelig_mean,1.0,,
+1844,v2clrelig_nr,1.0,,
 1844,v2mecenefm,-0.883,-1.921,0.006
 1844,v2x_gender,0.159,0.097,0.215
 1844,v2x_corr,0.317,0.245,0.38
@@ -783,6 +951,9 @@ anio,variable,valor,bajo,alto
 1845,v2x_jucon,0.528,0.317,0.742
 1845,v2x_civlib,0.322,0.269,0.381
 1845,v2clrelig,-2.341,-2.971,-1.464
+1845,v2clrelig_osp,0.622,0.058,0.89
+1845,v2clrelig_mean,1.0,,
+1845,v2clrelig_nr,1.0,,
 1845,v2mecenefm,-0.883,-1.921,0.006
 1845,v2x_gender,0.159,0.097,0.215
 1845,v2x_corr,0.317,0.245,0.38
@@ -797,6 +968,9 @@ anio,variable,valor,bajo,alto
 1846,v2x_jucon,0.528,0.317,0.742
 1846,v2x_civlib,0.322,0.269,0.381
 1846,v2clrelig,-2.341,-2.971,-1.464
+1846,v2clrelig_osp,0.622,0.058,0.89
+1846,v2clrelig_mean,1.0,,
+1846,v2clrelig_nr,1.0,,
 1846,v2mecenefm,-0.883,-1.921,0.006
 1846,v2x_gender,0.159,0.097,0.215
 1846,v2x_corr,0.317,0.245,0.38
@@ -811,6 +985,9 @@ anio,variable,valor,bajo,alto
 1847,v2x_jucon,0.528,0.317,0.742
 1847,v2x_civlib,0.322,0.269,0.381
 1847,v2clrelig,-2.341,-2.971,-1.464
+1847,v2clrelig_osp,0.622,0.058,0.89
+1847,v2clrelig_mean,1.0,,
+1847,v2clrelig_nr,1.0,,
 1847,v2mecenefm,-0.883,-1.921,0.006
 1847,v2x_gender,0.159,0.097,0.215
 1847,v2x_corr,0.317,0.245,0.38
@@ -825,6 +1002,9 @@ anio,variable,valor,bajo,alto
 1848,v2x_jucon,0.528,0.317,0.742
 1848,v2x_civlib,0.322,0.269,0.381
 1848,v2clrelig,-2.341,-2.971,-1.464
+1848,v2clrelig_osp,0.622,0.058,0.89
+1848,v2clrelig_mean,1.0,,
+1848,v2clrelig_nr,1.0,,
 1848,v2mecenefm,-0.883,-1.921,0.006
 1848,v2x_gender,0.159,0.097,0.215
 1848,v2x_corr,0.317,0.245,0.38
@@ -839,6 +1019,9 @@ anio,variable,valor,bajo,alto
 1849,v2x_jucon,0.528,0.317,0.742
 1849,v2x_civlib,0.322,0.269,0.381
 1849,v2clrelig,-2.341,-2.971,-1.464
+1849,v2clrelig_osp,0.622,0.058,0.89
+1849,v2clrelig_mean,1.0,,
+1849,v2clrelig_nr,1.0,,
 1849,v2mecenefm,-0.883,-1.921,0.006
 1849,v2x_gender,0.159,0.097,0.215
 1849,v2x_corr,0.317,0.245,0.38
@@ -853,6 +1036,9 @@ anio,variable,valor,bajo,alto
 1850,v2x_jucon,0.528,0.317,0.742
 1850,v2x_civlib,0.34,0.283,0.397
 1850,v2clrelig,-0.632,-1.394,0.279
+1850,v2clrelig_osp,2.002,1.331,2.803
+1850,v2clrelig_mean,2.0,,
+1850,v2clrelig_nr,1.0,,
 1850,v2mecenefm,-0.883,-1.921,0.006
 1850,v2x_gender,0.159,0.097,0.215
 1850,v2x_corr,0.317,0.245,0.38
@@ -867,6 +1053,9 @@ anio,variable,valor,bajo,alto
 1851,v2x_jucon,0.528,0.317,0.742
 1851,v2x_civlib,0.34,0.283,0.397
 1851,v2clrelig,-0.632,-1.394,0.279
+1851,v2clrelig_osp,2.002,1.331,2.803
+1851,v2clrelig_mean,2.0,,
+1851,v2clrelig_nr,1.0,,
 1851,v2mecenefm,-0.883,-1.921,0.006
 1851,v2x_gender,0.159,0.097,0.215
 1851,v2x_corr,0.317,0.245,0.38
@@ -881,6 +1070,9 @@ anio,variable,valor,bajo,alto
 1852,v2x_jucon,0.528,0.317,0.742
 1852,v2x_civlib,0.361,0.305,0.426
 1852,v2clrelig,1.406,0.765,1.885
+1852,v2clrelig_osp,3.569,3.362,3.897
+1852,v2clrelig_mean,3.0,,
+1852,v2clrelig_nr,1.0,,
 1852,v2mecenefm,-0.883,-1.921,0.006
 1852,v2x_gender,0.159,0.097,0.215
 1852,v2x_corr,0.317,0.245,0.38
@@ -896,6 +1088,9 @@ anio,variable,valor,bajo,alto
 1853,v2xlg_legcon,0.485,0.317,0.648
 1853,v2x_civlib,0.436,0.367,0.49
 1853,v2clrelig,1.406,0.765,1.885
+1853,v2clrelig_osp,3.569,3.362,3.897
+1853,v2clrelig_mean,3.5,,
+1853,v2clrelig_nr,2.0,,
 1853,v2mecenefm,-0.883,-1.921,0.006
 1853,v2x_corr,0.297,0.232,0.352
 1853,v2elsnlsff,-1.562,-2.108,-0.887
@@ -910,6 +1105,9 @@ anio,variable,valor,bajo,alto
 1854,v2xlg_legcon,0.485,0.317,0.648
 1854,v2x_civlib,0.436,0.367,0.49
 1854,v2clrelig,1.406,0.765,1.885
+1854,v2clrelig_osp,3.569,3.362,3.897
+1854,v2clrelig_mean,3.5,,
+1854,v2clrelig_nr,2.0,,
 1854,v2mecenefm,-0.883,-1.921,0.006
 1854,v2x_corr,0.297,0.232,0.352
 1854,v2elsnlsff,-1.562,-2.108,-0.887
@@ -924,6 +1122,9 @@ anio,variable,valor,bajo,alto
 1855,v2xlg_legcon,0.485,0.317,0.648
 1855,v2x_civlib,0.436,0.367,0.49
 1855,v2clrelig,1.406,0.765,1.885
+1855,v2clrelig_osp,3.569,3.362,3.897
+1855,v2clrelig_mean,3.5,,
+1855,v2clrelig_nr,2.0,,
 1855,v2mecenefm,-0.883,-1.921,0.006
 1855,v2x_corr,0.297,0.232,0.352
 1855,v2elsnlsff,-1.562,-2.108,-0.887
@@ -938,6 +1139,9 @@ anio,variable,valor,bajo,alto
 1856,v2xlg_legcon,0.485,0.317,0.648
 1856,v2x_civlib,0.436,0.367,0.49
 1856,v2clrelig,1.406,0.765,1.885
+1856,v2clrelig_osp,3.569,3.362,3.897
+1856,v2clrelig_mean,3.5,,
+1856,v2clrelig_nr,2.0,,
 1856,v2mecenefm,-0.883,-1.921,0.006
 1856,v2x_corr,0.297,0.232,0.352
 1856,v2elsnlsff,-1.562,-2.108,-0.887
@@ -952,6 +1156,9 @@ anio,variable,valor,bajo,alto
 1857,v2xlg_legcon,0.485,0.317,0.648
 1857,v2x_civlib,0.436,0.367,0.49
 1857,v2clrelig,1.406,0.765,1.885
+1857,v2clrelig_osp,3.569,3.362,3.897
+1857,v2clrelig_mean,3.5,,
+1857,v2clrelig_nr,2.0,,
 1857,v2mecenefm,-0.883,-1.921,0.006
 1857,v2x_corr,0.297,0.232,0.352
 1857,v2elsnlsff,-1.562,-2.108,-0.887
@@ -966,6 +1173,9 @@ anio,variable,valor,bajo,alto
 1858,v2xlg_legcon,0.485,0.317,0.648
 1858,v2x_civlib,0.436,0.367,0.49
 1858,v2clrelig,1.406,0.765,1.885
+1858,v2clrelig_osp,3.569,3.362,3.897
+1858,v2clrelig_mean,3.5,,
+1858,v2clrelig_nr,2.0,,
 1858,v2mecenefm,-0.883,-1.921,0.006
 1858,v2x_corr,0.297,0.232,0.352
 1858,v2elsnlsff,-1.562,-2.108,-0.887
@@ -980,6 +1190,9 @@ anio,variable,valor,bajo,alto
 1859,v2xlg_legcon,0.485,0.317,0.648
 1859,v2x_civlib,0.436,0.367,0.49
 1859,v2clrelig,1.406,0.765,1.885
+1859,v2clrelig_osp,3.569,3.362,3.897
+1859,v2clrelig_mean,3.5,,
+1859,v2clrelig_nr,2.0,,
 1859,v2mecenefm,-0.883,-1.921,0.006
 1859,v2x_corr,0.297,0.232,0.352
 1859,v2elsnlsff,-1.562,-2.108,-0.887
@@ -994,6 +1207,9 @@ anio,variable,valor,bajo,alto
 1860,v2xlg_legcon,0.485,0.317,0.648
 1860,v2x_civlib,0.514,0.449,0.574
 1860,v2clrelig,1.406,0.765,1.885
+1860,v2clrelig_osp,3.569,3.362,3.897
+1860,v2clrelig_mean,3.5,,
+1860,v2clrelig_nr,2.0,,
 1860,v2mecenefm,0.887,0.311,1.439
 1860,v2x_corr,0.297,0.232,0.352
 1860,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1008,6 +1224,9 @@ anio,variable,valor,bajo,alto
 1861,v2xlg_legcon,0.485,0.317,0.648
 1861,v2x_civlib,0.544,0.482,0.604
 1861,v2clrelig,1.406,0.765,1.885
+1861,v2clrelig_osp,3.569,3.362,3.897
+1861,v2clrelig_mean,3.5,,
+1861,v2clrelig_nr,2.0,,
 1861,v2mecenefm,0.887,0.311,1.439
 1861,v2x_corr,0.297,0.232,0.352
 1861,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1022,6 +1241,9 @@ anio,variable,valor,bajo,alto
 1862,v2xlg_legcon,0.485,0.317,0.648
 1862,v2x_civlib,0.548,0.498,0.623
 1862,v2clrelig,1.406,0.765,1.885
+1862,v2clrelig_osp,3.569,3.362,3.897
+1862,v2clrelig_mean,3.5,,
+1862,v2clrelig_nr,2.0,,
 1862,v2mecenefm,0.887,0.311,1.439
 1862,v2x_corr,0.269,0.216,0.329
 1862,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1036,6 +1258,9 @@ anio,variable,valor,bajo,alto
 1863,v2xlg_legcon,0.485,0.317,0.648
 1863,v2x_civlib,0.678,0.63,0.728
 1863,v2clrelig,1.406,0.765,1.885
+1863,v2clrelig_osp,3.569,3.362,3.897
+1863,v2clrelig_mean,3.5,,
+1863,v2clrelig_nr,2.0,,
 1863,v2mecenefm,0.887,0.311,1.439
 1863,v2x_corr,0.269,0.216,0.329
 1863,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1050,6 +1275,9 @@ anio,variable,valor,bajo,alto
 1864,v2xlg_legcon,0.485,0.317,0.648
 1864,v2x_civlib,0.678,0.63,0.728
 1864,v2clrelig,1.406,0.765,1.885
+1864,v2clrelig_osp,3.569,3.362,3.897
+1864,v2clrelig_mean,3.5,,
+1864,v2clrelig_nr,2.0,,
 1864,v2mecenefm,0.887,0.311,1.439
 1864,v2x_corr,0.269,0.216,0.329
 1864,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1064,6 +1292,9 @@ anio,variable,valor,bajo,alto
 1865,v2xlg_legcon,0.485,0.317,0.648
 1865,v2x_civlib,0.678,0.63,0.728
 1865,v2clrelig,1.406,0.765,1.885
+1865,v2clrelig_osp,3.569,3.362,3.897
+1865,v2clrelig_mean,3.5,,
+1865,v2clrelig_nr,2.0,,
 1865,v2mecenefm,0.887,0.311,1.439
 1865,v2x_corr,0.269,0.216,0.329
 1865,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1078,6 +1309,9 @@ anio,variable,valor,bajo,alto
 1866,v2xlg_legcon,0.485,0.317,0.648
 1866,v2x_civlib,0.678,0.63,0.728
 1866,v2clrelig,1.406,0.765,1.885
+1866,v2clrelig_osp,3.569,3.362,3.897
+1866,v2clrelig_mean,3.5,,
+1866,v2clrelig_nr,2.0,,
 1866,v2mecenefm,0.887,0.311,1.439
 1866,v2x_corr,0.269,0.216,0.329
 1866,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1092,6 +1326,9 @@ anio,variable,valor,bajo,alto
 1867,v2xlg_legcon,0.485,0.317,0.648
 1867,v2x_civlib,0.678,0.63,0.728
 1867,v2clrelig,1.406,0.765,1.885
+1867,v2clrelig_osp,3.569,3.362,3.897
+1867,v2clrelig_mean,3.5,,
+1867,v2clrelig_nr,2.0,,
 1867,v2mecenefm,0.887,0.311,1.439
 1867,v2x_corr,0.269,0.216,0.329
 1867,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1106,6 +1343,9 @@ anio,variable,valor,bajo,alto
 1868,v2xlg_legcon,0.485,0.317,0.648
 1868,v2x_civlib,0.678,0.63,0.728
 1868,v2clrelig,1.406,0.765,1.885
+1868,v2clrelig_osp,3.569,3.362,3.897
+1868,v2clrelig_mean,3.5,,
+1868,v2clrelig_nr,2.0,,
 1868,v2mecenefm,0.887,0.311,1.439
 1868,v2x_corr,0.269,0.216,0.329
 1868,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1120,6 +1360,9 @@ anio,variable,valor,bajo,alto
 1869,v2xlg_legcon,0.485,0.317,0.648
 1869,v2x_civlib,0.678,0.63,0.728
 1869,v2clrelig,1.406,0.765,1.885
+1869,v2clrelig_osp,3.569,3.362,3.897
+1869,v2clrelig_mean,3.5,,
+1869,v2clrelig_nr,2.0,,
 1869,v2mecenefm,0.887,0.311,1.439
 1869,v2x_corr,0.269,0.216,0.329
 1869,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1134,6 +1377,9 @@ anio,variable,valor,bajo,alto
 1870,v2xlg_legcon,0.485,0.317,0.648
 1870,v2x_civlib,0.678,0.63,0.728
 1870,v2clrelig,1.406,0.765,1.885
+1870,v2clrelig_osp,3.569,3.362,3.897
+1870,v2clrelig_mean,3.5,,
+1870,v2clrelig_nr,2.0,,
 1870,v2mecenefm,0.887,0.311,1.439
 1870,v2x_corr,0.269,0.216,0.329
 1870,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1148,6 +1394,9 @@ anio,variable,valor,bajo,alto
 1871,v2xlg_legcon,0.485,0.317,0.648
 1871,v2x_civlib,0.678,0.63,0.728
 1871,v2clrelig,1.406,0.765,1.885
+1871,v2clrelig_osp,3.569,3.362,3.897
+1871,v2clrelig_mean,3.5,,
+1871,v2clrelig_nr,2.0,,
 1871,v2mecenefm,0.887,0.311,1.439
 1871,v2x_corr,0.269,0.216,0.329
 1871,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1162,6 +1411,9 @@ anio,variable,valor,bajo,alto
 1872,v2xlg_legcon,0.485,0.317,0.648
 1872,v2x_civlib,0.678,0.63,0.728
 1872,v2clrelig,1.406,0.765,1.885
+1872,v2clrelig_osp,3.569,3.362,3.897
+1872,v2clrelig_mean,3.5,,
+1872,v2clrelig_nr,2.0,,
 1872,v2mecenefm,0.887,0.311,1.439
 1872,v2x_corr,0.269,0.216,0.329
 1872,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1176,6 +1428,9 @@ anio,variable,valor,bajo,alto
 1873,v2xlg_legcon,0.485,0.317,0.648
 1873,v2x_civlib,0.678,0.63,0.728
 1873,v2clrelig,1.406,0.765,1.885
+1873,v2clrelig_osp,3.569,3.362,3.897
+1873,v2clrelig_mean,3.5,,
+1873,v2clrelig_nr,2.0,,
 1873,v2mecenefm,0.887,0.311,1.439
 1873,v2x_corr,0.269,0.216,0.329
 1873,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1190,6 +1445,9 @@ anio,variable,valor,bajo,alto
 1874,v2xlg_legcon,0.485,0.317,0.648
 1874,v2x_civlib,0.696,0.653,0.749
 1874,v2clrelig,1.406,0.765,1.885
+1874,v2clrelig_osp,3.569,3.362,3.897
+1874,v2clrelig_mean,3.5,,
+1874,v2clrelig_nr,2.0,,
 1874,v2mecenefm,0.887,0.311,1.439
 1874,v2x_corr,0.269,0.216,0.329
 1874,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1204,6 +1462,9 @@ anio,variable,valor,bajo,alto
 1875,v2xlg_legcon,0.485,0.317,0.648
 1875,v2x_civlib,0.696,0.653,0.749
 1875,v2clrelig,1.406,0.765,1.885
+1875,v2clrelig_osp,3.569,3.362,3.897
+1875,v2clrelig_mean,3.5,,
+1875,v2clrelig_nr,2.0,,
 1875,v2mecenefm,0.887,0.311,1.439
 1875,v2x_corr,0.269,0.216,0.329
 1875,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1218,6 +1479,9 @@ anio,variable,valor,bajo,alto
 1876,v2xlg_legcon,0.485,0.317,0.648
 1876,v2x_civlib,0.696,0.653,0.749
 1876,v2clrelig,1.406,0.765,1.885
+1876,v2clrelig_osp,3.569,3.362,3.897
+1876,v2clrelig_mean,3.5,,
+1876,v2clrelig_nr,2.0,,
 1876,v2mecenefm,0.887,0.311,1.439
 1876,v2x_corr,0.269,0.216,0.329
 1876,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1232,6 +1496,9 @@ anio,variable,valor,bajo,alto
 1877,v2xlg_legcon,0.485,0.317,0.648
 1877,v2x_civlib,0.696,0.653,0.749
 1877,v2clrelig,1.406,0.765,1.885
+1877,v2clrelig_osp,3.569,3.362,3.897
+1877,v2clrelig_mean,3.5,,
+1877,v2clrelig_nr,2.0,,
 1877,v2mecenefm,0.887,0.311,1.439
 1877,v2x_corr,0.269,0.216,0.329
 1877,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1246,6 +1513,9 @@ anio,variable,valor,bajo,alto
 1878,v2xlg_legcon,0.485,0.317,0.648
 1878,v2x_civlib,0.696,0.653,0.749
 1878,v2clrelig,1.406,0.765,1.885
+1878,v2clrelig_osp,3.569,3.362,3.897
+1878,v2clrelig_mean,3.5,,
+1878,v2clrelig_nr,2.0,,
 1878,v2mecenefm,0.887,0.311,1.439
 1878,v2x_corr,0.269,0.216,0.329
 1878,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1260,6 +1530,9 @@ anio,variable,valor,bajo,alto
 1879,v2xlg_legcon,0.485,0.317,0.648
 1879,v2x_civlib,0.696,0.653,0.749
 1879,v2clrelig,1.406,0.765,1.885
+1879,v2clrelig_osp,3.569,3.362,3.897
+1879,v2clrelig_mean,3.5,,
+1879,v2clrelig_nr,2.0,,
 1879,v2mecenefm,0.887,0.311,1.439
 1879,v2x_corr,0.269,0.216,0.329
 1879,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1274,6 +1547,9 @@ anio,variable,valor,bajo,alto
 1880,v2xlg_legcon,0.485,0.317,0.648
 1880,v2x_civlib,0.696,0.653,0.749
 1880,v2clrelig,1.406,0.765,1.885
+1880,v2clrelig_osp,3.569,3.362,3.897
+1880,v2clrelig_mean,3.5,,
+1880,v2clrelig_nr,2.0,,
 1880,v2mecenefm,0.887,0.311,1.439
 1880,v2x_corr,0.269,0.216,0.329
 1880,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1288,6 +1564,9 @@ anio,variable,valor,bajo,alto
 1881,v2xlg_legcon,0.485,0.317,0.648
 1881,v2x_civlib,0.696,0.653,0.749
 1881,v2clrelig,1.406,0.765,1.885
+1881,v2clrelig_osp,3.569,3.362,3.897
+1881,v2clrelig_mean,3.5,,
+1881,v2clrelig_nr,2.0,,
 1881,v2mecenefm,0.887,0.311,1.439
 1881,v2x_corr,0.269,0.216,0.329
 1881,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1302,6 +1581,9 @@ anio,variable,valor,bajo,alto
 1882,v2xlg_legcon,0.485,0.317,0.648
 1882,v2x_civlib,0.696,0.653,0.749
 1882,v2clrelig,1.406,0.765,1.885
+1882,v2clrelig_osp,3.569,3.362,3.897
+1882,v2clrelig_mean,3.5,,
+1882,v2clrelig_nr,2.0,,
 1882,v2mecenefm,0.887,0.311,1.439
 1882,v2x_corr,0.269,0.216,0.329
 1882,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1316,6 +1598,9 @@ anio,variable,valor,bajo,alto
 1883,v2xlg_legcon,0.485,0.317,0.648
 1883,v2x_civlib,0.696,0.653,0.749
 1883,v2clrelig,1.406,0.765,1.885
+1883,v2clrelig_osp,3.569,3.362,3.897
+1883,v2clrelig_mean,3.5,,
+1883,v2clrelig_nr,2.0,,
 1883,v2mecenefm,0.887,0.311,1.439
 1883,v2x_corr,0.269,0.216,0.329
 1883,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1330,6 +1615,9 @@ anio,variable,valor,bajo,alto
 1884,v2xlg_legcon,0.485,0.317,0.648
 1884,v2x_civlib,0.696,0.653,0.749
 1884,v2clrelig,1.406,0.765,1.885
+1884,v2clrelig_osp,3.569,3.362,3.897
+1884,v2clrelig_mean,3.5,,
+1884,v2clrelig_nr,2.0,,
 1884,v2mecenefm,0.887,0.311,1.439
 1884,v2x_corr,0.269,0.216,0.329
 1884,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1344,6 +1632,9 @@ anio,variable,valor,bajo,alto
 1885,v2xlg_legcon,0.485,0.317,0.648
 1885,v2x_civlib,0.696,0.653,0.749
 1885,v2clrelig,1.406,0.765,1.885
+1885,v2clrelig_osp,3.569,3.362,3.897
+1885,v2clrelig_mean,3.5,,
+1885,v2clrelig_nr,2.0,,
 1885,v2mecenefm,0.887,0.311,1.439
 1885,v2x_corr,0.269,0.216,0.329
 1885,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1358,6 +1649,9 @@ anio,variable,valor,bajo,alto
 1886,v2xlg_legcon,0.485,0.317,0.648
 1886,v2x_civlib,0.696,0.653,0.749
 1886,v2clrelig,1.406,0.765,1.885
+1886,v2clrelig_osp,3.569,3.362,3.897
+1886,v2clrelig_mean,3.5,,
+1886,v2clrelig_nr,2.0,,
 1886,v2mecenefm,0.887,0.311,1.439
 1886,v2x_corr,0.269,0.216,0.329
 1886,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1372,6 +1666,9 @@ anio,variable,valor,bajo,alto
 1887,v2xlg_legcon,0.485,0.317,0.648
 1887,v2x_civlib,0.696,0.653,0.749
 1887,v2clrelig,1.406,0.765,1.885
+1887,v2clrelig_osp,3.569,3.362,3.897
+1887,v2clrelig_mean,3.5,,
+1887,v2clrelig_nr,2.0,,
 1887,v2mecenefm,0.887,0.311,1.439
 1887,v2x_corr,0.269,0.216,0.329
 1887,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1386,6 +1683,9 @@ anio,variable,valor,bajo,alto
 1888,v2xlg_legcon,0.485,0.317,0.648
 1888,v2x_civlib,0.696,0.653,0.749
 1888,v2clrelig,1.406,0.765,1.885
+1888,v2clrelig_osp,3.569,3.362,3.897
+1888,v2clrelig_mean,3.5,,
+1888,v2clrelig_nr,2.0,,
 1888,v2mecenefm,0.887,0.311,1.439
 1888,v2x_corr,0.269,0.216,0.329
 1888,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1400,6 +1700,9 @@ anio,variable,valor,bajo,alto
 1889,v2xlg_legcon,0.485,0.317,0.648
 1889,v2x_civlib,0.696,0.653,0.749
 1889,v2clrelig,1.406,0.765,1.885
+1889,v2clrelig_osp,3.569,3.362,3.897
+1889,v2clrelig_mean,3.5,,
+1889,v2clrelig_nr,2.0,,
 1889,v2mecenefm,0.887,0.311,1.439
 1889,v2x_corr,0.269,0.216,0.329
 1889,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1414,6 +1717,9 @@ anio,variable,valor,bajo,alto
 1890,v2xlg_legcon,0.485,0.317,0.648
 1890,v2x_civlib,0.692,0.647,0.742
 1890,v2clrelig,1.406,0.765,1.885
+1890,v2clrelig_osp,3.569,3.362,3.897
+1890,v2clrelig_mean,3.5,,
+1890,v2clrelig_nr,2.0,,
 1890,v2mecenefm,0.887,0.311,1.439
 1890,v2x_corr,0.269,0.216,0.329
 1890,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1428,6 +1734,9 @@ anio,variable,valor,bajo,alto
 1891,v2xlg_legcon,0.485,0.317,0.648
 1891,v2x_civlib,0.692,0.647,0.742
 1891,v2clrelig,1.406,0.765,1.885
+1891,v2clrelig_osp,3.569,3.362,3.897
+1891,v2clrelig_mean,3.5,,
+1891,v2clrelig_nr,2.0,,
 1891,v2mecenefm,0.887,0.311,1.439
 1891,v2x_corr,0.269,0.216,0.329
 1891,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1442,6 +1751,9 @@ anio,variable,valor,bajo,alto
 1892,v2xlg_legcon,0.485,0.317,0.648
 1892,v2x_civlib,0.692,0.647,0.742
 1892,v2clrelig,1.406,0.765,1.885
+1892,v2clrelig_osp,3.569,3.362,3.897
+1892,v2clrelig_mean,3.5,,
+1892,v2clrelig_nr,2.0,,
 1892,v2mecenefm,0.887,0.311,1.439
 1892,v2x_corr,0.269,0.216,0.329
 1892,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1456,6 +1768,9 @@ anio,variable,valor,bajo,alto
 1893,v2xlg_legcon,0.485,0.317,0.648
 1893,v2x_civlib,0.692,0.647,0.742
 1893,v2clrelig,1.406,0.765,1.885
+1893,v2clrelig_osp,3.569,3.362,3.897
+1893,v2clrelig_mean,3.5,,
+1893,v2clrelig_nr,2.0,,
 1893,v2mecenefm,0.887,0.311,1.439
 1893,v2x_corr,0.269,0.216,0.329
 1893,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1470,6 +1785,9 @@ anio,variable,valor,bajo,alto
 1894,v2xlg_legcon,0.485,0.317,0.648
 1894,v2x_civlib,0.692,0.647,0.742
 1894,v2clrelig,1.406,0.765,1.885
+1894,v2clrelig_osp,3.569,3.362,3.897
+1894,v2clrelig_mean,3.5,,
+1894,v2clrelig_nr,2.0,,
 1894,v2mecenefm,0.887,0.311,1.439
 1894,v2x_corr,0.269,0.216,0.329
 1894,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1484,6 +1802,9 @@ anio,variable,valor,bajo,alto
 1895,v2xlg_legcon,0.485,0.317,0.648
 1895,v2x_civlib,0.692,0.647,0.742
 1895,v2clrelig,1.406,0.765,1.885
+1895,v2clrelig_osp,3.569,3.362,3.897
+1895,v2clrelig_mean,3.5,,
+1895,v2clrelig_nr,2.0,,
 1895,v2mecenefm,0.887,0.311,1.439
 1895,v2x_corr,0.269,0.216,0.329
 1895,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1498,6 +1819,9 @@ anio,variable,valor,bajo,alto
 1896,v2xlg_legcon,0.485,0.317,0.648
 1896,v2x_civlib,0.692,0.647,0.742
 1896,v2clrelig,1.406,0.765,1.885
+1896,v2clrelig_osp,3.569,3.362,3.897
+1896,v2clrelig_mean,3.5,,
+1896,v2clrelig_nr,2.0,,
 1896,v2mecenefm,0.887,0.311,1.439
 1896,v2x_corr,0.269,0.216,0.329
 1896,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1512,6 +1836,9 @@ anio,variable,valor,bajo,alto
 1897,v2xlg_legcon,0.485,0.317,0.648
 1897,v2x_civlib,0.692,0.647,0.742
 1897,v2clrelig,1.406,0.765,1.885
+1897,v2clrelig_osp,3.569,3.362,3.897
+1897,v2clrelig_mean,3.5,,
+1897,v2clrelig_nr,2.0,,
 1897,v2mecenefm,0.887,0.311,1.439
 1897,v2x_corr,0.269,0.216,0.329
 1897,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1526,6 +1853,9 @@ anio,variable,valor,bajo,alto
 1898,v2xlg_legcon,0.485,0.317,0.648
 1898,v2x_civlib,0.692,0.647,0.742
 1898,v2clrelig,1.406,0.765,1.885
+1898,v2clrelig_osp,3.569,3.362,3.897
+1898,v2clrelig_mean,3.5,,
+1898,v2clrelig_nr,2.0,,
 1898,v2mecenefm,0.887,0.311,1.439
 1898,v2x_corr,0.269,0.216,0.329
 1898,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1540,6 +1870,9 @@ anio,variable,valor,bajo,alto
 1899,v2xlg_legcon,0.485,0.317,0.648
 1899,v2x_civlib,0.692,0.647,0.742
 1899,v2clrelig,1.406,0.765,1.885
+1899,v2clrelig_osp,3.569,3.362,3.897
+1899,v2clrelig_mean,3.5,,
+1899,v2clrelig_nr,2.0,,
 1899,v2mecenefm,0.887,0.311,1.439
 1899,v2x_corr,0.269,0.216,0.329
 1899,v2elsnlsff,-1.562,-2.108,-0.887
@@ -1558,6 +1891,9 @@ anio,variable,valor,bajo,alto
 1900,v2xlg_legcon,0.562,0.414,0.708
 1900,v2x_civlib,0.683,0.641,0.739
 1900,v2clrelig,1.406,0.765,1.885
+1900,v2clrelig_osp,3.569,3.362,3.897
+1900,v2clrelig_mean,3.429,,
+1900,v2clrelig_nr,7.0,,
 1900,v2mecenefm,0.887,0.311,1.439
 1900,v2xca_academ,0.47,0.362,0.581
 1900,v2x_gender,0.318,0.246,0.387
@@ -1578,6 +1914,9 @@ anio,variable,valor,bajo,alto
 1901,v2xlg_legcon,0.562,0.414,0.708
 1901,v2x_civlib,0.683,0.641,0.739
 1901,v2clrelig,1.406,0.765,1.885
+1901,v2clrelig_osp,3.569,3.362,3.897
+1901,v2clrelig_mean,3.429,,
+1901,v2clrelig_nr,7.0,,
 1901,v2mecenefm,0.887,0.311,1.439
 1901,v2xca_academ,0.47,0.362,0.581
 1901,v2x_gender,0.318,0.246,0.387
@@ -1598,6 +1937,9 @@ anio,variable,valor,bajo,alto
 1902,v2xlg_legcon,0.562,0.414,0.708
 1902,v2x_civlib,0.678,0.626,0.729
 1902,v2clrelig,1.406,0.765,1.885
+1902,v2clrelig_osp,3.569,3.362,3.897
+1902,v2clrelig_mean,3.429,,
+1902,v2clrelig_nr,7.0,,
 1902,v2mecenefm,0.887,0.311,1.439
 1902,v2xca_academ,0.47,0.362,0.581
 1902,v2x_gender,0.318,0.246,0.387
@@ -1618,6 +1960,9 @@ anio,variable,valor,bajo,alto
 1903,v2xlg_legcon,0.562,0.414,0.708
 1903,v2x_civlib,0.678,0.626,0.729
 1903,v2clrelig,1.406,0.765,1.885
+1903,v2clrelig_osp,3.569,3.362,3.897
+1903,v2clrelig_mean,3.429,,
+1903,v2clrelig_nr,7.0,,
 1903,v2mecenefm,0.887,0.311,1.439
 1903,v2xca_academ,0.47,0.362,0.581
 1903,v2x_gender,0.318,0.246,0.387
@@ -1638,6 +1983,9 @@ anio,variable,valor,bajo,alto
 1904,v2xlg_legcon,0.562,0.414,0.708
 1904,v2x_civlib,0.678,0.626,0.729
 1904,v2clrelig,1.406,0.765,1.885
+1904,v2clrelig_osp,3.569,3.362,3.897
+1904,v2clrelig_mean,3.429,,
+1904,v2clrelig_nr,7.0,,
 1904,v2mecenefm,0.887,0.311,1.439
 1904,v2xca_academ,0.47,0.362,0.581
 1904,v2x_gender,0.318,0.246,0.387
@@ -1658,6 +2006,9 @@ anio,variable,valor,bajo,alto
 1905,v2xlg_legcon,0.557,0.408,0.712
 1905,v2x_civlib,0.679,0.628,0.726
 1905,v2clrelig,1.406,0.765,1.885
+1905,v2clrelig_osp,3.569,3.362,3.897
+1905,v2clrelig_mean,3.429,,
+1905,v2clrelig_nr,7.0,,
 1905,v2mecenefm,0.887,0.311,1.439
 1905,v2xca_academ,0.47,0.362,0.581
 1905,v2x_gender,0.318,0.246,0.387
@@ -1678,6 +2029,9 @@ anio,variable,valor,bajo,alto
 1906,v2xlg_legcon,0.557,0.408,0.712
 1906,v2x_civlib,0.679,0.628,0.726
 1906,v2clrelig,1.406,0.765,1.885
+1906,v2clrelig_osp,3.569,3.362,3.897
+1906,v2clrelig_mean,3.429,,
+1906,v2clrelig_nr,7.0,,
 1906,v2mecenefm,0.887,0.311,1.439
 1906,v2xca_academ,0.47,0.362,0.581
 1906,v2x_gender,0.318,0.246,0.387
@@ -1698,6 +2052,9 @@ anio,variable,valor,bajo,alto
 1907,v2xlg_legcon,0.566,0.433,0.738
 1907,v2x_civlib,0.679,0.628,0.726
 1907,v2clrelig,1.406,0.765,1.885
+1907,v2clrelig_osp,3.569,3.362,3.897
+1907,v2clrelig_mean,3.429,,
+1907,v2clrelig_nr,7.0,,
 1907,v2mecenefm,0.887,0.311,1.439
 1907,v2xca_academ,0.47,0.362,0.581
 1907,v2x_gender,0.318,0.246,0.387
@@ -1718,6 +2075,9 @@ anio,variable,valor,bajo,alto
 1908,v2xlg_legcon,0.566,0.433,0.738
 1908,v2x_civlib,0.679,0.628,0.726
 1908,v2clrelig,1.406,0.765,1.885
+1908,v2clrelig_osp,3.569,3.362,3.897
+1908,v2clrelig_mean,3.429,,
+1908,v2clrelig_nr,7.0,,
 1908,v2mecenefm,0.887,0.311,1.439
 1908,v2xca_academ,0.47,0.362,0.581
 1908,v2x_gender,0.318,0.246,0.387
@@ -1738,6 +2098,9 @@ anio,variable,valor,bajo,alto
 1909,v2xlg_legcon,0.566,0.433,0.738
 1909,v2x_civlib,0.679,0.628,0.726
 1909,v2clrelig,1.406,0.765,1.885
+1909,v2clrelig_osp,3.569,3.362,3.897
+1909,v2clrelig_mean,3.429,,
+1909,v2clrelig_nr,7.0,,
 1909,v2mecenefm,0.887,0.311,1.439
 1909,v2xca_academ,0.47,0.362,0.581
 1909,v2x_gender,0.318,0.246,0.387
@@ -1758,6 +2121,9 @@ anio,variable,valor,bajo,alto
 1910,v2xlg_legcon,0.566,0.433,0.738
 1910,v2x_civlib,0.679,0.631,0.73
 1910,v2clrelig,1.406,0.765,1.885
+1910,v2clrelig_osp,3.569,3.362,3.897
+1910,v2clrelig_mean,3.429,,
+1910,v2clrelig_nr,7.0,,
 1910,v2mecenefm,0.887,0.311,1.439
 1910,v2xca_academ,0.47,0.362,0.581
 1910,v2x_gender,0.321,0.236,0.387
@@ -1778,6 +2144,9 @@ anio,variable,valor,bajo,alto
 1911,v2xlg_legcon,0.566,0.433,0.738
 1911,v2x_civlib,0.679,0.631,0.73
 1911,v2clrelig,1.406,0.765,1.885
+1911,v2clrelig_osp,3.569,3.362,3.897
+1911,v2clrelig_mean,3.429,,
+1911,v2clrelig_nr,7.0,,
 1911,v2mecenefm,0.887,0.311,1.439
 1911,v2xca_academ,0.47,0.362,0.581
 1911,v2x_gender,0.321,0.236,0.387
@@ -1798,6 +2167,9 @@ anio,variable,valor,bajo,alto
 1912,v2xlg_legcon,0.566,0.433,0.738
 1912,v2x_civlib,0.684,0.639,0.737
 1912,v2clrelig,1.406,0.765,1.885
+1912,v2clrelig_osp,3.569,3.362,3.897
+1912,v2clrelig_mean,3.429,,
+1912,v2clrelig_nr,7.0,,
 1912,v2mecenefm,0.887,0.311,1.439
 1912,v2xca_academ,0.47,0.362,0.581
 1912,v2x_gender,0.321,0.236,0.387
@@ -1818,6 +2190,9 @@ anio,variable,valor,bajo,alto
 1913,v2xlg_legcon,0.612,0.482,0.775
 1913,v2x_civlib,0.684,0.639,0.737
 1913,v2clrelig,1.406,0.765,1.885
+1913,v2clrelig_osp,3.569,3.362,3.897
+1913,v2clrelig_mean,3.429,,
+1913,v2clrelig_nr,7.0,,
 1913,v2mecenefm,0.887,0.311,1.439
 1913,v2xca_academ,0.49,0.378,0.602
 1913,v2x_gender,0.321,0.236,0.387
@@ -1838,6 +2213,9 @@ anio,variable,valor,bajo,alto
 1914,v2xlg_legcon,0.612,0.482,0.775
 1914,v2x_civlib,0.684,0.639,0.737
 1914,v2clrelig,1.406,0.765,1.885
+1914,v2clrelig_osp,3.569,3.362,3.897
+1914,v2clrelig_mean,3.429,,
+1914,v2clrelig_nr,7.0,,
 1914,v2mecenefm,0.887,0.311,1.439
 1914,v2xca_academ,0.49,0.378,0.602
 1914,v2x_gender,0.321,0.236,0.387
@@ -1858,6 +2236,9 @@ anio,variable,valor,bajo,alto
 1915,v2xlg_legcon,0.612,0.482,0.775
 1915,v2x_civlib,0.684,0.639,0.737
 1915,v2clrelig,1.406,0.765,1.885
+1915,v2clrelig_osp,3.569,3.362,3.897
+1915,v2clrelig_mean,3.429,,
+1915,v2clrelig_nr,7.0,,
 1915,v2mecenefm,0.887,0.311,1.439
 1915,v2xca_academ,0.49,0.378,0.602
 1915,v2x_gender,0.32,0.251,0.395
@@ -1878,6 +2259,9 @@ anio,variable,valor,bajo,alto
 1916,v2xlg_legcon,0.698,0.587,0.845
 1916,v2x_civlib,0.724,0.68,0.773
 1916,v2clrelig,1.406,0.765,1.885
+1916,v2clrelig_osp,3.569,3.362,3.897
+1916,v2clrelig_mean,3.429,,
+1916,v2clrelig_nr,7.0,,
 1916,v2mecenefm,1.278,0.679,1.809
 1916,v2xca_academ,0.502,0.394,0.627
 1916,v2x_gender,0.334,0.272,0.41
@@ -1898,6 +2282,9 @@ anio,variable,valor,bajo,alto
 1917,v2xlg_legcon,0.71,0.6,0.854
 1917,v2x_civlib,0.738,0.697,0.788
 1917,v2clrelig,1.406,0.765,1.885
+1917,v2clrelig_osp,3.569,3.362,3.897
+1917,v2clrelig_mean,3.429,,
+1917,v2clrelig_nr,7.0,,
 1917,v2mecenefm,2.276,1.371,2.873
 1917,v2xca_academ,0.551,0.436,0.657
 1917,v2x_gender,0.364,0.286,0.425
@@ -1918,6 +2305,9 @@ anio,variable,valor,bajo,alto
 1918,v2xlg_legcon,0.684,0.564,0.827
 1918,v2x_civlib,0.738,0.697,0.788
 1918,v2clrelig,1.406,0.765,1.885
+1918,v2clrelig_osp,3.569,3.362,3.897
+1918,v2clrelig_mean,3.429,,
+1918,v2clrelig_nr,7.0,,
 1918,v2mecenefm,2.276,1.371,2.873
 1918,v2xca_academ,0.61,0.518,0.737
 1918,v2x_gender,0.364,0.286,0.425
@@ -1938,6 +2328,9 @@ anio,variable,valor,bajo,alto
 1919,v2xlg_legcon,0.684,0.564,0.827
 1919,v2x_civlib,0.73,0.683,0.774
 1919,v2clrelig,1.406,0.765,1.885
+1919,v2clrelig_osp,3.569,3.362,3.897
+1919,v2clrelig_mean,3.429,,
+1919,v2clrelig_nr,7.0,,
 1919,v2mecenefm,1.27,0.732,1.871
 1919,v2xca_academ,0.666,0.564,0.773
 1919,v2x_gender,0.364,0.286,0.425
@@ -1958,6 +2351,9 @@ anio,variable,valor,bajo,alto
 1920,v2xlg_legcon,0.684,0.564,0.827
 1920,v2x_civlib,0.734,0.684,0.785
 1920,v2clrelig,1.406,0.765,1.885
+1920,v2clrelig_osp,3.569,3.362,3.897
+1920,v2clrelig_mean,3.429,,
+1920,v2clrelig_nr,7.0,,
 1920,v2mecenefm,2.302,1.525,2.93
 1920,v2xca_academ,0.666,0.564,0.773
 1920,v2x_gender,0.358,0.294,0.439
@@ -1978,6 +2374,9 @@ anio,variable,valor,bajo,alto
 1921,v2xlg_legcon,0.684,0.564,0.827
 1921,v2x_civlib,0.734,0.684,0.785
 1921,v2clrelig,1.406,0.765,1.885
+1921,v2clrelig_osp,3.569,3.362,3.897
+1921,v2clrelig_mean,3.4,,
+1921,v2clrelig_nr,5.0,,
 1921,v2mecenefm,2.302,1.525,2.93
 1921,v2xca_academ,0.666,0.564,0.773
 1921,v2x_gender,0.358,0.294,0.439
@@ -1998,6 +2397,9 @@ anio,variable,valor,bajo,alto
 1922,v2xlg_legcon,0.65,0.523,0.8
 1922,v2x_civlib,0.735,0.694,0.793
 1922,v2clrelig,1.674,0.861,2.245
+1922,v2clrelig_osp,3.693,3.539,3.999
+1922,v2clrelig_mean,3.6,,
+1922,v2clrelig_nr,5.0,,
 1922,v2mecenefm,2.302,1.525,2.93
 1922,v2xca_academ,0.666,0.564,0.773
 1922,v2x_gender,0.358,0.294,0.439
@@ -2018,6 +2420,9 @@ anio,variable,valor,bajo,alto
 1923,v2xlg_legcon,0.65,0.523,0.8
 1923,v2x_civlib,0.741,0.685,0.782
 1923,v2clrelig,1.674,0.861,2.245
+1923,v2clrelig_osp,3.693,3.539,3.999
+1923,v2clrelig_mean,3.6,,
+1923,v2clrelig_nr,5.0,,
 1923,v2mecenefm,2.302,1.525,2.93
 1923,v2xca_academ,0.686,0.589,0.793
 1923,v2x_gender,0.366,0.292,0.436
@@ -2038,6 +2443,9 @@ anio,variable,valor,bajo,alto
 1924,v2xlg_legcon,0.65,0.523,0.8
 1924,v2x_civlib,0.754,0.707,0.796
 1924,v2clrelig,1.674,0.861,2.245
+1924,v2clrelig_osp,3.693,3.539,3.999
+1924,v2clrelig_mean,3.6,,
+1924,v2clrelig_nr,5.0,,
 1924,v2mecenefm,2.302,1.525,2.93
 1924,v2xca_academ,0.686,0.589,0.793
 1924,v2x_gender,0.4,0.33,0.467
@@ -2058,6 +2466,9 @@ anio,variable,valor,bajo,alto
 1925,v2xlg_legcon,0.65,0.523,0.8
 1925,v2x_civlib,0.754,0.707,0.796
 1925,v2clrelig,1.674,0.861,2.245
+1925,v2clrelig_osp,3.693,3.539,3.999
+1925,v2clrelig_mean,3.6,,
+1925,v2clrelig_nr,5.0,,
 1925,v2mecenefm,2.302,1.525,2.93
 1925,v2xca_academ,0.686,0.589,0.793
 1925,v2x_gender,0.4,0.33,0.467
@@ -2078,6 +2489,9 @@ anio,variable,valor,bajo,alto
 1926,v2xlg_legcon,0.65,0.523,0.8
 1926,v2x_civlib,0.754,0.707,0.796
 1926,v2clrelig,1.674,0.861,2.245
+1926,v2clrelig_osp,3.693,3.539,3.999
+1926,v2clrelig_mean,3.6,,
+1926,v2clrelig_nr,5.0,,
 1926,v2mecenefm,2.302,1.525,2.93
 1926,v2xca_academ,0.686,0.589,0.793
 1926,v2x_gender,0.4,0.33,0.467
@@ -2098,6 +2512,9 @@ anio,variable,valor,bajo,alto
 1927,v2xlg_legcon,0.65,0.523,0.8
 1927,v2x_civlib,0.754,0.707,0.796
 1927,v2clrelig,1.674,0.861,2.245
+1927,v2clrelig_osp,3.693,3.539,3.999
+1927,v2clrelig_mean,3.6,,
+1927,v2clrelig_nr,5.0,,
 1927,v2mecenefm,2.302,1.525,2.93
 1927,v2xca_academ,0.686,0.589,0.793
 1927,v2x_gender,0.4,0.33,0.467
@@ -2118,6 +2535,9 @@ anio,variable,valor,bajo,alto
 1928,v2xlg_legcon,0.65,0.523,0.8
 1928,v2x_civlib,0.75,0.708,0.798
 1928,v2clrelig,1.377,0.688,1.924
+1928,v2clrelig_osp,3.555,3.375,3.959
+1928,v2clrelig_mean,3.4,,
+1928,v2clrelig_nr,5.0,,
 1928,v2mecenefm,2.302,1.525,2.93
 1928,v2xca_academ,0.686,0.589,0.793
 1928,v2x_gender,0.4,0.33,0.467
@@ -2138,6 +2558,9 @@ anio,variable,valor,bajo,alto
 1929,v2xlg_legcon,0.665,0.549,0.808
 1929,v2x_civlib,0.749,0.704,0.795
 1929,v2clrelig,1.377,0.688,1.924
+1929,v2clrelig_osp,3.555,3.375,3.959
+1929,v2clrelig_mean,3.4,,
+1929,v2clrelig_nr,5.0,,
 1929,v2mecenefm,2.302,1.525,2.93
 1929,v2xca_academ,0.674,0.576,0.793
 1929,v2x_gender,0.4,0.33,0.467
@@ -2158,6 +2581,9 @@ anio,variable,valor,bajo,alto
 1930,v2xlg_legcon,0.665,0.549,0.808
 1930,v2x_civlib,0.631,0.579,0.681
 1930,v2clrelig,1.377,0.688,1.924
+1930,v2clrelig_osp,3.555,3.375,3.959
+1930,v2clrelig_mean,3.4,,
+1930,v2clrelig_nr,5.0,,
 1930,v2mecenefm,1.542,0.848,2.197
 1930,v2xca_academ,0.605,0.497,0.717
 1930,v2x_gender,0.385,0.334,0.453
@@ -2178,6 +2604,9 @@ anio,variable,valor,bajo,alto
 1931,v2xlg_legcon,0.659,0.543,0.805
 1931,v2x_civlib,0.433,0.378,0.484
 1931,v2clrelig,1.086,0.494,1.564
+1931,v2clrelig_osp,3.388,3.069,3.716
+1931,v2clrelig_mean,3.0,,
+1931,v2clrelig_nr,5.0,,
 1931,v2mecenefm,-1.502,-2.155,-0.758
 1931,v2xca_academ,0.404,0.281,0.501
 1931,v2x_gender,0.343,0.271,0.404
@@ -2198,6 +2627,9 @@ anio,variable,valor,bajo,alto
 1932,v2xlg_legcon,0.626,0.504,0.786
 1932,v2x_civlib,0.456,0.401,0.512
 1932,v2clrelig,1.086,0.494,1.564
+1932,v2clrelig_osp,3.388,3.069,3.716
+1932,v2clrelig_mean,3.0,,
+1932,v2clrelig_nr,5.0,,
 1932,v2mecenefm,-1.128,-1.763,-0.444
 1932,v2xca_academ,0.447,0.316,0.551
 1932,v2x_gender,0.35,0.285,0.421
@@ -2218,6 +2650,9 @@ anio,variable,valor,bajo,alto
 1933,v2xlg_legcon,0.626,0.504,0.786
 1933,v2x_civlib,0.566,0.515,0.619
 1933,v2clrelig,1.388,0.677,1.893
+1933,v2clrelig_osp,3.559,3.347,3.936
+1933,v2clrelig_mean,3.4,,
+1933,v2clrelig_nr,5.0,,
 1933,v2mecenefm,0.169,-0.32,0.802
 1933,v2xca_academ,0.462,0.345,0.571
 1933,v2x_gender,0.397,0.341,0.465
@@ -2238,6 +2673,9 @@ anio,variable,valor,bajo,alto
 1934,v2xlg_legcon,0.626,0.504,0.786
 1934,v2x_civlib,0.569,0.517,0.62
 1934,v2clrelig,1.388,0.677,1.893
+1934,v2clrelig_osp,3.559,3.347,3.936
+1934,v2clrelig_mean,3.4,,
+1934,v2clrelig_nr,5.0,,
 1934,v2mecenefm,0.49,-0.048,1.029
 1934,v2xca_academ,0.551,0.421,0.656
 1934,v2x_gender,0.397,0.341,0.465
@@ -2258,6 +2696,9 @@ anio,variable,valor,bajo,alto
 1935,v2xlg_legcon,0.626,0.504,0.786
 1935,v2x_civlib,0.574,0.53,0.634
 1935,v2clrelig,1.388,0.677,1.893
+1935,v2clrelig_osp,3.559,3.347,3.936
+1935,v2clrelig_mean,3.4,,
+1935,v2clrelig_nr,5.0,,
 1935,v2mecenefm,0.946,0.375,1.476
 1935,v2xca_academ,0.534,0.416,0.639
 1935,v2x_gender,0.397,0.341,0.465
@@ -2278,6 +2719,9 @@ anio,variable,valor,bajo,alto
 1936,v2xlg_legcon,0.626,0.504,0.786
 1936,v2x_civlib,0.576,0.522,0.626
 1936,v2clrelig,1.388,0.677,1.893
+1936,v2clrelig_osp,3.559,3.347,3.936
+1936,v2clrelig_mean,3.4,,
+1936,v2clrelig_nr,5.0,,
 1936,v2mecenefm,0.946,0.375,1.476
 1936,v2xca_academ,0.534,0.416,0.639
 1936,v2x_gender,0.399,0.333,0.453
@@ -2298,6 +2742,9 @@ anio,variable,valor,bajo,alto
 1937,v2xlg_legcon,0.626,0.504,0.786
 1937,v2x_civlib,0.583,0.542,0.646
 1937,v2clrelig,1.388,0.677,1.893
+1937,v2clrelig_osp,3.559,3.347,3.936
+1937,v2clrelig_mean,3.4,,
+1937,v2clrelig_nr,5.0,,
 1937,v2mecenefm,1.762,1.073,2.417
 1937,v2xca_academ,0.534,0.416,0.639
 1937,v2x_gender,0.395,0.343,0.462
@@ -2318,6 +2765,9 @@ anio,variable,valor,bajo,alto
 1938,v2xlg_legcon,0.603,0.445,0.739
 1938,v2x_civlib,0.583,0.542,0.646
 1938,v2clrelig,1.388,0.677,1.893
+1938,v2clrelig_osp,3.559,3.347,3.936
+1938,v2clrelig_mean,3.4,,
+1938,v2clrelig_nr,5.0,,
 1938,v2mecenefm,1.762,1.073,2.417
 1938,v2xca_academ,0.534,0.416,0.639
 1938,v2x_gender,0.396,0.34,0.458
@@ -2338,6 +2788,9 @@ anio,variable,valor,bajo,alto
 1939,v2xlg_legcon,0.603,0.445,0.739
 1939,v2x_civlib,0.583,0.542,0.646
 1939,v2clrelig,1.388,0.677,1.893
+1939,v2clrelig_osp,3.559,3.347,3.936
+1939,v2clrelig_mean,3.4,,
+1939,v2clrelig_nr,5.0,,
 1939,v2mecenefm,1.762,1.073,2.417
 1939,v2xca_academ,0.534,0.416,0.639
 1939,v2x_gender,0.396,0.34,0.458
@@ -2358,6 +2811,9 @@ anio,variable,valor,bajo,alto
 1940,v2xlg_legcon,0.603,0.445,0.739
 1940,v2x_civlib,0.584,0.532,0.64
 1940,v2clrelig,1.388,0.677,1.893
+1940,v2clrelig_osp,3.559,3.347,3.936
+1940,v2clrelig_mean,3.4,,
+1940,v2clrelig_nr,5.0,,
 1940,v2mecenefm,1.762,1.073,2.417
 1940,v2xca_academ,0.534,0.416,0.639
 1940,v2x_gender,0.396,0.34,0.458
@@ -2378,6 +2834,9 @@ anio,variable,valor,bajo,alto
 1941,v2xlg_legcon,0.616,0.473,0.777
 1941,v2x_civlib,0.584,0.532,0.64
 1941,v2clrelig,1.388,0.677,1.893
+1941,v2clrelig_osp,3.559,3.347,3.936
+1941,v2clrelig_mean,3.4,,
+1941,v2clrelig_nr,5.0,,
 1941,v2mecenefm,1.762,1.073,2.417
 1941,v2xca_academ,0.534,0.416,0.639
 1941,v2x_gender,0.396,0.34,0.458
@@ -2398,6 +2857,9 @@ anio,variable,valor,bajo,alto
 1942,v2xlg_legcon,0.616,0.473,0.777
 1942,v2x_civlib,0.584,0.532,0.64
 1942,v2clrelig,1.388,0.677,1.893
+1942,v2clrelig_osp,3.559,3.347,3.936
+1942,v2clrelig_mean,3.4,,
+1942,v2clrelig_nr,5.0,,
 1942,v2mecenefm,1.762,1.073,2.417
 1942,v2xca_academ,0.534,0.416,0.639
 1942,v2x_gender,0.396,0.34,0.458
@@ -2418,6 +2880,9 @@ anio,variable,valor,bajo,alto
 1943,v2xlg_legcon,0.616,0.473,0.777
 1943,v2x_civlib,0.433,0.385,0.494
 1943,v2clrelig,0.901,0.374,1.347
+1943,v2clrelig_osp,3.264,2.919,3.572
+1943,v2clrelig_mean,2.8,,
+1943,v2clrelig_nr,5.0,,
 1943,v2mecenefm,-0.418,-0.96,0.128
 1943,v2xca_academ,0.518,0.4,0.627
 1943,v2x_gender,0.34,0.285,0.415
@@ -2437,6 +2902,9 @@ anio,variable,valor,bajo,alto
 1944,v2x_jucon,0.738,0.635,0.871
 1944,v2x_civlib,0.402,0.347,0.45
 1944,v2clrelig,0.901,0.374,1.347
+1944,v2clrelig_osp,3.264,2.919,3.572
+1944,v2clrelig_mean,2.8,,
+1944,v2clrelig_nr,5.0,,
 1944,v2mecenefm,-1.518,-2.083,-0.728
 1944,v2xca_academ,0.51,0.396,0.622
 1944,v2x_gender,0.337,0.274,0.402
@@ -2456,6 +2924,9 @@ anio,variable,valor,bajo,alto
 1945,v2x_jucon,0.758,0.659,0.885
 1945,v2x_civlib,0.416,0.369,0.469
 1945,v2clrelig,1.032,0.431,1.514
+1945,v2clrelig_osp,3.356,3.067,3.738
+1945,v2clrelig_mean,3.0,,
+1945,v2clrelig_nr,5.0,,
 1945,v2mecenefm,-1.395,-2.029,-0.835
 1945,v2xca_academ,0.523,0.399,0.628
 1945,v2x_gender,0.359,0.303,0.429
@@ -2476,6 +2947,9 @@ anio,variable,valor,bajo,alto
 1946,v2xlg_legcon,0.397,0.232,0.511
 1946,v2x_civlib,0.551,0.502,0.611
 1946,v2clrelig,1.032,0.431,1.514
+1946,v2clrelig_osp,3.356,3.067,3.738
+1946,v2clrelig_mean,3.0,,
+1946,v2clrelig_nr,5.0,,
 1946,v2mecenefm,-0.085,-0.562,0.432
 1946,v2xca_academ,0.587,0.481,0.703
 1946,v2x_gender,0.478,0.412,0.548
@@ -2496,6 +2970,9 @@ anio,variable,valor,bajo,alto
 1947,v2xlg_legcon,0.397,0.232,0.511
 1947,v2x_civlib,0.585,0.529,0.633
 1947,v2clrelig,1.032,0.431,1.514
+1947,v2clrelig_osp,3.356,3.067,3.738
+1947,v2clrelig_mean,3.0,,
+1947,v2clrelig_nr,5.0,,
 1947,v2mecenefm,-0.616,-1.103,-0.123
 1947,v2xca_academ,0.587,0.481,0.703
 1947,v2x_gender,0.483,0.416,0.552
@@ -2516,6 +2993,9 @@ anio,variable,valor,bajo,alto
 1948,v2xlg_legcon,0.372,0.217,0.497
 1948,v2x_civlib,0.582,0.528,0.635
 1948,v2clrelig,1.032,0.431,1.514
+1948,v2clrelig_osp,3.356,3.067,3.738
+1948,v2clrelig_mean,3.0,,
+1948,v2clrelig_nr,5.0,,
 1948,v2mecenefm,-0.616,-1.103,-0.123
 1948,v2xca_academ,0.587,0.481,0.703
 1948,v2x_gender,0.483,0.416,0.552
@@ -2536,6 +3016,9 @@ anio,variable,valor,bajo,alto
 1949,v2xlg_legcon,0.364,0.213,0.485
 1949,v2x_civlib,0.573,0.521,0.63
 1949,v2clrelig,1.032,0.431,1.514
+1949,v2clrelig_osp,3.356,3.067,3.738
+1949,v2clrelig_mean,3.0,,
+1949,v2clrelig_nr,5.0,,
 1949,v2mecenefm,-0.616,-1.103,-0.123
 1949,v2xca_academ,0.587,0.481,0.703
 1949,v2x_gender,0.483,0.416,0.552
@@ -2556,6 +3039,9 @@ anio,variable,valor,bajo,alto
 1950,v2xlg_legcon,0.364,0.213,0.485
 1950,v2x_civlib,0.562,0.51,0.614
 1950,v2clrelig,1.032,0.431,1.514
+1950,v2clrelig_osp,3.356,3.067,3.738
+1950,v2clrelig_mean,3.0,,
+1950,v2clrelig_nr,5.0,,
 1950,v2mecenefm,-1.206,-1.779,-0.631
 1950,v2xca_academ,0.573,0.48,0.703
 1950,v2x_gender,0.473,0.415,0.549
@@ -2576,6 +3062,9 @@ anio,variable,valor,bajo,alto
 1951,v2xlg_legcon,0.364,0.213,0.485
 1951,v2x_civlib,0.556,0.502,0.607
 1951,v2clrelig,1.032,0.431,1.514
+1951,v2clrelig_osp,3.356,3.067,3.738
+1951,v2clrelig_mean,3.0,,
+1951,v2clrelig_nr,5.0,,
 1951,v2mecenefm,-1.717,-2.302,-1.028
 1951,v2xca_academ,0.569,0.463,0.685
 1951,v2x_gender,0.572,0.515,0.647
@@ -2596,6 +3085,9 @@ anio,variable,valor,bajo,alto
 1952,v2xlg_legcon,0.364,0.213,0.485
 1952,v2x_civlib,0.556,0.502,0.607
 1952,v2clrelig,1.032,0.431,1.514
+1952,v2clrelig_osp,3.356,3.067,3.738
+1952,v2clrelig_mean,3.0,,
+1952,v2clrelig_nr,5.0,,
 1952,v2mecenefm,-1.717,-2.302,-1.028
 1952,v2xca_academ,0.569,0.463,0.685
 1952,v2x_gender,0.572,0.515,0.647
@@ -2616,6 +3108,9 @@ anio,variable,valor,bajo,alto
 1953,v2xlg_legcon,0.364,0.213,0.485
 1953,v2x_civlib,0.543,0.492,0.597
 1953,v2clrelig,1.032,0.431,1.514
+1953,v2clrelig_osp,3.356,3.067,3.738
+1953,v2clrelig_mean,3.0,,
+1953,v2clrelig_nr,5.0,,
 1953,v2mecenefm,-1.717,-2.302,-1.028
 1953,v2xca_academ,0.569,0.463,0.685
 1953,v2x_gender,0.572,0.515,0.647
@@ -2636,6 +3131,9 @@ anio,variable,valor,bajo,alto
 1954,v2xlg_legcon,0.364,0.213,0.485
 1954,v2x_civlib,0.543,0.492,0.597
 1954,v2clrelig,1.032,0.431,1.514
+1954,v2clrelig_osp,3.356,3.067,3.738
+1954,v2clrelig_mean,3.0,,
+1954,v2clrelig_nr,5.0,,
 1954,v2mecenefm,-1.717,-2.302,-1.028
 1954,v2xca_academ,0.569,0.463,0.685
 1954,v2x_gender,0.572,0.515,0.647
@@ -2656,6 +3154,9 @@ anio,variable,valor,bajo,alto
 1955,v2xlg_legcon,0.364,0.213,0.485
 1955,v2x_civlib,0.512,0.467,0.569
 1955,v2clrelig,1.032,0.431,1.514
+1955,v2clrelig_osp,3.356,3.067,3.738
+1955,v2clrelig_mean,3.0,,
+1955,v2clrelig_nr,5.0,,
 1955,v2mecenefm,-1.65,-2.245,-0.988
 1955,v2xca_academ,0.569,0.463,0.685
 1955,v2x_gender,0.422,0.355,0.498
@@ -2675,6 +3176,9 @@ anio,variable,valor,bajo,alto
 1956,v2x_jucon,0.551,0.424,0.712
 1956,v2x_civlib,0.476,0.426,0.532
 1956,v2clrelig,1.188,0.562,1.656
+1956,v2clrelig_osp,3.45,3.182,3.812
+1956,v2clrelig_mean,3.2,,
+1956,v2clrelig_nr,5.0,,
 1956,v2mecenefm,-1.737,-2.36,-1.071
 1956,v2xca_academ,0.353,0.237,0.451
 1956,v2x_gender,0.404,0.322,0.475
@@ -2694,6 +3198,9 @@ anio,variable,valor,bajo,alto
 1957,v2x_jucon,0.551,0.424,0.712
 1957,v2x_civlib,0.516,0.469,0.576
 1957,v2clrelig,1.188,0.562,1.656
+1957,v2clrelig_osp,3.45,3.182,3.812
+1957,v2clrelig_mean,3.2,,
+1957,v2clrelig_nr,5.0,,
 1957,v2mecenefm,-1.737,-2.36,-1.071
 1957,v2xca_academ,0.353,0.237,0.451
 1957,v2x_gender,0.416,0.345,0.497
@@ -2714,6 +3221,9 @@ anio,variable,valor,bajo,alto
 1958,v2xlg_legcon,0.55,0.363,0.729
 1958,v2x_civlib,0.671,0.623,0.725
 1958,v2clrelig,1.369,0.727,1.919
+1958,v2clrelig_osp,3.55,3.355,3.934
+1958,v2clrelig_mean,3.4,,
+1958,v2clrelig_nr,5.0,,
 1958,v2mecenefm,0.873,0.392,1.344
 1958,v2xca_academ,0.566,0.463,0.689
 1958,v2x_gender,0.465,0.391,0.535
@@ -2734,6 +3244,9 @@ anio,variable,valor,bajo,alto
 1959,v2xlg_legcon,0.617,0.492,0.77
 1959,v2x_civlib,0.73,0.68,0.778
 1959,v2clrelig,1.369,0.727,1.919
+1959,v2clrelig_osp,3.55,3.355,3.934
+1959,v2clrelig_mean,3.4,,
+1959,v2clrelig_nr,5.0,,
 1959,v2mecenefm,1.821,1.238,2.459
 1959,v2xca_academ,0.574,0.455,0.679
 1959,v2x_gender,0.518,0.444,0.586
@@ -2754,6 +3267,9 @@ anio,variable,valor,bajo,alto
 1960,v2xlg_legcon,0.617,0.492,0.77
 1960,v2x_civlib,0.744,0.697,0.792
 1960,v2clrelig,1.369,0.727,1.919
+1960,v2clrelig_osp,3.55,3.355,3.934
+1960,v2clrelig_mean,3.4,,
+1960,v2clrelig_nr,5.0,,
 1960,v2mecenefm,1.821,1.238,2.459
 1960,v2xca_academ,0.534,0.425,0.639
 1960,v2x_gender,0.507,0.429,0.568
@@ -2774,6 +3290,9 @@ anio,variable,valor,bajo,alto
 1961,v2xlg_legcon,0.617,0.492,0.77
 1961,v2x_civlib,0.744,0.697,0.792
 1961,v2clrelig,1.369,0.727,1.919
+1961,v2clrelig_osp,3.55,3.355,3.934
+1961,v2clrelig_mean,3.4,,
+1961,v2clrelig_nr,5.0,,
 1961,v2mecenefm,1.821,1.238,2.459
 1961,v2xca_academ,0.534,0.425,0.639
 1961,v2x_gender,0.507,0.429,0.568
@@ -2794,6 +3313,9 @@ anio,variable,valor,bajo,alto
 1962,v2xlg_legcon,0.617,0.492,0.77
 1962,v2x_civlib,0.707,0.659,0.758
 1962,v2clrelig,1.369,0.727,1.919
+1962,v2clrelig_osp,3.55,3.355,3.934
+1962,v2clrelig_mean,3.4,,
+1962,v2clrelig_nr,5.0,,
 1962,v2mecenefm,0.512,-0.027,0.96
 1962,v2xca_academ,0.463,0.344,0.572
 1962,v2x_gender,0.5,0.423,0.561
@@ -2814,6 +3336,9 @@ anio,variable,valor,bajo,alto
 1963,v2xlg_legcon,0.674,0.566,0.825
 1963,v2x_civlib,0.733,0.694,0.787
 1963,v2clrelig,1.369,0.727,1.919
+1963,v2clrelig_osp,3.55,3.355,3.934
+1963,v2clrelig_mean,3.4,,
+1963,v2clrelig_nr,5.0,,
 1963,v2mecenefm,1.827,1.274,2.477
 1963,v2xca_academ,0.468,0.362,0.576
 1963,v2x_gender,0.511,0.436,0.582
@@ -2834,6 +3359,9 @@ anio,variable,valor,bajo,alto
 1964,v2xlg_legcon,0.734,0.63,0.876
 1964,v2x_civlib,0.785,0.746,0.835
 1964,v2clrelig,1.369,0.727,1.919
+1964,v2clrelig_osp,3.55,3.355,3.934
+1964,v2clrelig_mean,3.4,,
+1964,v2clrelig_nr,5.0,,
 1964,v2mecenefm,1.827,1.274,2.477
 1964,v2xca_academ,0.509,0.405,0.62
 1964,v2x_gender,0.534,0.46,0.607
@@ -2854,6 +3382,9 @@ anio,variable,valor,bajo,alto
 1965,v2xlg_legcon,0.756,0.648,0.887
 1965,v2x_civlib,0.778,0.726,0.819
 1965,v2clrelig,1.369,0.727,1.919
+1965,v2clrelig_osp,3.55,3.355,3.934
+1965,v2clrelig_mean,3.4,,
+1965,v2clrelig_nr,5.0,,
 1965,v2mecenefm,1.827,1.274,2.477
 1965,v2xca_academ,0.509,0.405,0.62
 1965,v2x_gender,0.544,0.47,0.616
@@ -2874,6 +3405,9 @@ anio,variable,valor,bajo,alto
 1966,v2xlg_legcon,0.756,0.648,0.887
 1966,v2x_civlib,0.569,0.519,0.615
 1966,v2clrelig,1.369,0.727,1.919
+1966,v2clrelig_osp,3.55,3.355,3.934
+1966,v2clrelig_mean,3.4,,
+1966,v2clrelig_nr,5.0,,
 1966,v2mecenefm,0.064,-0.457,0.564
 1966,v2xca_academ,0.537,0.431,0.652
 1966,v2x_gender,0.467,0.402,0.54
@@ -2893,6 +3427,9 @@ anio,variable,valor,bajo,alto
 1967,v2x_jucon,0.496,0.355,0.637
 1967,v2x_civlib,0.396,0.354,0.443
 1967,v2clrelig,1.369,0.727,1.919
+1967,v2clrelig_osp,3.55,3.355,3.934
+1967,v2clrelig_mean,3.4,,
+1967,v2clrelig_nr,5.0,,
 1967,v2mecenefm,-0.239,-0.711,0.316
 1967,v2xca_academ,0.288,0.179,0.379
 1967,v2x_gender,0.411,0.342,0.481
@@ -2912,6 +3449,9 @@ anio,variable,valor,bajo,alto
 1968,v2x_jucon,0.496,0.355,0.637
 1968,v2x_civlib,0.36,0.316,0.398
 1968,v2clrelig,1.369,0.727,1.919
+1968,v2clrelig_osp,3.55,3.355,3.934
+1968,v2clrelig_mean,3.4,,
+1968,v2clrelig_nr,5.0,,
 1968,v2mecenefm,-0.239,-0.711,0.316
 1968,v2xca_academ,0.272,0.173,0.36
 1968,v2x_gender,0.411,0.342,0.481
@@ -2931,6 +3471,9 @@ anio,variable,valor,bajo,alto
 1969,v2x_jucon,0.496,0.355,0.637
 1969,v2x_civlib,0.346,0.308,0.39
 1969,v2clrelig,1.369,0.727,1.919
+1969,v2clrelig_osp,3.55,3.355,3.934
+1969,v2clrelig_mean,3.4,,
+1969,v2clrelig_nr,5.0,,
 1969,v2mecenefm,-0.239,-0.711,0.316
 1969,v2xca_academ,0.272,0.173,0.36
 1969,v2x_gender,0.411,0.342,0.481
@@ -2950,6 +3493,9 @@ anio,variable,valor,bajo,alto
 1970,v2x_jucon,0.542,0.416,0.704
 1970,v2x_civlib,0.36,0.324,0.407
 1970,v2clrelig,1.369,0.727,1.919
+1970,v2clrelig_osp,3.55,3.355,3.934
+1970,v2clrelig_mean,3.4,,
+1970,v2clrelig_nr,5.0,,
 1970,v2mecenefm,-0.239,-0.711,0.316
 1970,v2xca_academ,0.33,0.212,0.413
 1970,v2x_gender,0.421,0.352,0.489
@@ -2969,6 +3515,9 @@ anio,variable,valor,bajo,alto
 1971,v2x_jucon,0.542,0.416,0.704
 1971,v2x_civlib,0.366,0.324,0.408
 1971,v2clrelig,1.369,0.727,1.919
+1971,v2clrelig_osp,3.55,3.355,3.934
+1971,v2clrelig_mean,3.4,,
+1971,v2clrelig_nr,5.0,,
 1971,v2mecenefm,0.331,-0.154,0.758
 1971,v2xca_academ,0.33,0.212,0.413
 1971,v2x_gender,0.421,0.352,0.489
@@ -2988,6 +3537,9 @@ anio,variable,valor,bajo,alto
 1972,v2x_jucon,0.542,0.416,0.704
 1972,v2x_civlib,0.361,0.321,0.406
 1972,v2clrelig,1.369,0.727,1.919
+1972,v2clrelig_osp,3.55,3.355,3.934
+1972,v2clrelig_mean,3.4,,
+1972,v2clrelig_nr,5.0,,
 1972,v2mecenefm,0.331,-0.154,0.758
 1972,v2xca_academ,0.338,0.231,0.436
 1972,v2x_gender,0.415,0.342,0.482
@@ -3008,6 +3560,9 @@ anio,variable,valor,bajo,alto
 1973,v2xlg_legcon,0.496,0.326,0.634
 1973,v2x_civlib,0.485,0.435,0.538
 1973,v2clrelig,1.369,0.727,1.919
+1973,v2clrelig_osp,3.55,3.355,3.934
+1973,v2clrelig_mean,3.4,,
+1973,v2clrelig_nr,5.0,,
 1973,v2mecenefm,1.343,0.738,1.867
 1973,v2xca_academ,0.585,0.48,0.717
 1973,v2x_gender,0.541,0.469,0.612
@@ -3028,6 +3583,9 @@ anio,variable,valor,bajo,alto
 1974,v2xlg_legcon,0.505,0.351,0.645
 1974,v2x_civlib,0.503,0.456,0.551
 1974,v2clrelig,1.369,0.727,1.919
+1974,v2clrelig_osp,3.55,3.355,3.934
+1974,v2clrelig_mean,3.4,,
+1974,v2clrelig_nr,5.0,,
 1974,v2mecenefm,1.826,1.17,2.445
 1974,v2xca_academ,0.381,0.262,0.48
 1974,v2x_gender,0.567,0.492,0.646
@@ -3048,6 +3606,9 @@ anio,variable,valor,bajo,alto
 1975,v2xlg_legcon,0.505,0.351,0.645
 1975,v2x_civlib,0.444,0.4,0.494
 1975,v2clrelig,1.369,0.727,1.919
+1975,v2clrelig_osp,3.55,3.355,3.934
+1975,v2clrelig_mean,3.4,,
+1975,v2clrelig_nr,5.0,,
 1975,v2mecenefm,0.547,0.024,0.982
 1975,v2xca_academ,0.325,0.214,0.425
 1975,v2x_gender,0.564,0.496,0.642
@@ -3068,6 +3629,9 @@ anio,variable,valor,bajo,alto
 1976,v2xlg_legcon,0.505,0.351,0.645
 1976,v2x_civlib,0.255,0.212,0.299
 1976,v2clrelig,1.209,0.587,1.703
+1976,v2clrelig_osp,3.46,3.22,3.847
+1976,v2clrelig_mean,3.2,,
+1976,v2clrelig_nr,5.0,,
 1976,v2mecenefm,-1.404,-1.907,-0.702
 1976,v2xca_academ,0.102,0.046,0.143
 1976,v2x_gender,0.33,0.254,0.406
@@ -3087,6 +3651,9 @@ anio,variable,valor,bajo,alto
 1977,v2x_jucon,0.389,0.242,0.515
 1977,v2x_civlib,0.233,0.194,0.276
 1977,v2clrelig,1.209,0.587,1.703
+1977,v2clrelig_osp,3.46,3.22,3.847
+1977,v2clrelig_mean,3.2,,
+1977,v2clrelig_nr,5.0,,
 1977,v2mecenefm,-2.577,-3.425,-1.839
 1977,v2xca_academ,0.098,0.046,0.14
 1977,v2x_gender,0.33,0.254,0.406
@@ -3106,6 +3673,9 @@ anio,variable,valor,bajo,alto
 1978,v2x_jucon,0.389,0.242,0.515
 1978,v2x_civlib,0.235,0.197,0.278
 1978,v2clrelig,1.209,0.587,1.703
+1978,v2clrelig_osp,3.46,3.22,3.847
+1978,v2clrelig_mean,3.2,,
+1978,v2clrelig_nr,5.0,,
 1978,v2mecenefm,-2.577,-3.425,-1.839
 1978,v2xca_academ,0.098,0.046,0.14
 1978,v2x_gender,0.33,0.254,0.406
@@ -3125,6 +3695,9 @@ anio,variable,valor,bajo,alto
 1979,v2x_jucon,0.389,0.242,0.515
 1979,v2x_civlib,0.235,0.197,0.278
 1979,v2clrelig,1.209,0.587,1.703
+1979,v2clrelig_osp,3.46,3.22,3.847
+1979,v2clrelig_mean,3.2,,
+1979,v2clrelig_nr,5.0,,
 1979,v2mecenefm,-2.577,-3.425,-1.839
 1979,v2xca_academ,0.098,0.046,0.14
 1979,v2x_gender,0.33,0.254,0.406
@@ -3144,6 +3717,9 @@ anio,variable,valor,bajo,alto
 1980,v2x_jucon,0.404,0.256,0.54
 1980,v2x_civlib,0.235,0.197,0.278
 1980,v2clrelig,1.209,0.587,1.703
+1980,v2clrelig_osp,3.46,3.22,3.847
+1980,v2clrelig_mean,3.2,,
+1980,v2clrelig_nr,5.0,,
 1980,v2mecenefm,-2.577,-3.425,-1.839
 1980,v2xca_academ,0.098,0.046,0.14
 1980,v2x_gender,0.341,0.268,0.418
@@ -3163,6 +3739,9 @@ anio,variable,valor,bajo,alto
 1981,v2x_jucon,0.404,0.256,0.54
 1981,v2x_civlib,0.235,0.197,0.278
 1981,v2clrelig,1.209,0.587,1.703
+1981,v2clrelig_osp,3.46,3.22,3.847
+1981,v2clrelig_mean,3.2,,
+1981,v2clrelig_nr,5.0,,
 1981,v2mecenefm,-2.577,-3.425,-1.839
 1981,v2xca_academ,0.138,0.063,0.187
 1981,v2x_gender,0.341,0.268,0.418
@@ -3182,6 +3761,9 @@ anio,variable,valor,bajo,alto
 1982,v2x_jucon,0.404,0.256,0.54
 1982,v2x_civlib,0.242,0.203,0.286
 1982,v2clrelig,1.209,0.587,1.703
+1982,v2clrelig_osp,3.46,3.22,3.847
+1982,v2clrelig_mean,3.2,,
+1982,v2clrelig_nr,5.0,,
 1982,v2mecenefm,-1.311,-1.769,-0.717
 1982,v2xca_academ,0.138,0.063,0.187
 1982,v2x_gender,0.341,0.268,0.418
@@ -3202,6 +3784,9 @@ anio,variable,valor,bajo,alto
 1983,v2xlg_legcon,0.615,0.486,0.77
 1983,v2x_civlib,0.459,0.398,0.505
 1983,v2clrelig,1.651,0.861,2.217
+1983,v2clrelig_osp,3.683,3.534,4.0
+1983,v2clrelig_mean,3.6,,
+1983,v2clrelig_nr,5.0,,
 1983,v2mecenefm,-0.264,-0.768,0.237
 1983,v2xca_academ,0.505,0.411,0.624
 1983,v2x_gender,0.551,0.488,0.637
@@ -3222,6 +3807,9 @@ anio,variable,valor,bajo,alto
 1984,v2xlg_legcon,0.683,0.557,0.826
 1984,v2x_civlib,0.929,0.904,0.952
 1984,v2clrelig,2.29,1.594,2.809
+1984,v2clrelig_osp,3.883,3.81,4.0
+1984,v2clrelig_mean,3.8,,
+1984,v2clrelig_nr,5.0,,
 1984,v2mecenefm,2.281,1.601,2.971
 1984,v2xca_academ,0.89,0.842,0.95
 1984,v2x_gender,0.702,0.637,0.758
@@ -3242,6 +3830,9 @@ anio,variable,valor,bajo,alto
 1985,v2xlg_legcon,0.683,0.557,0.826
 1985,v2x_civlib,0.929,0.904,0.952
 1985,v2clrelig,2.29,1.594,2.809
+1985,v2clrelig_osp,3.883,3.81,4.0
+1985,v2clrelig_mean,3.8,,
+1985,v2clrelig_nr,5.0,,
 1985,v2mecenefm,2.281,1.601,2.971
 1985,v2xca_academ,0.89,0.842,0.95
 1985,v2x_gender,0.711,0.66,0.779
@@ -3262,6 +3853,9 @@ anio,variable,valor,bajo,alto
 1986,v2xlg_legcon,0.683,0.557,0.826
 1986,v2x_civlib,0.929,0.904,0.952
 1986,v2clrelig,2.29,1.594,2.809
+1986,v2clrelig_osp,3.883,3.81,4.0
+1986,v2clrelig_mean,3.8,,
+1986,v2clrelig_nr,5.0,,
 1986,v2mecenefm,2.281,1.601,2.971
 1986,v2xca_academ,0.912,0.874,0.968
 1986,v2x_gender,0.712,0.66,0.775
@@ -3282,6 +3876,9 @@ anio,variable,valor,bajo,alto
 1987,v2xlg_legcon,0.683,0.557,0.826
 1987,v2x_civlib,0.929,0.904,0.952
 1987,v2clrelig,2.29,1.594,2.809
+1987,v2clrelig_osp,3.883,3.81,4.0
+1987,v2clrelig_mean,3.8,,
+1987,v2clrelig_nr,5.0,,
 1987,v2mecenefm,2.281,1.601,2.971
 1987,v2xca_academ,0.912,0.874,0.968
 1987,v2x_gender,0.717,0.661,0.777
@@ -3302,6 +3899,9 @@ anio,variable,valor,bajo,alto
 1988,v2xlg_legcon,0.683,0.557,0.826
 1988,v2x_civlib,0.929,0.904,0.952
 1988,v2clrelig,2.29,1.594,2.809
+1988,v2clrelig_osp,3.883,3.81,4.0
+1988,v2clrelig_mean,3.8,,
+1988,v2clrelig_nr,5.0,,
 1988,v2mecenefm,2.281,1.601,2.971
 1988,v2xca_academ,0.912,0.874,0.968
 1988,v2x_gender,0.72,0.662,0.777
@@ -3322,6 +3922,9 @@ anio,variable,valor,bajo,alto
 1989,v2xlg_legcon,0.713,0.604,0.869
 1989,v2x_civlib,0.909,0.888,0.944
 1989,v2clrelig,2.29,1.594,2.809
+1989,v2clrelig_osp,3.883,3.81,4.0
+1989,v2clrelig_mean,3.8,,
+1989,v2clrelig_nr,5.0,,
 1989,v2mecenefm,1.355,0.807,1.84
 1989,v2xca_academ,0.912,0.874,0.968
 1989,v2x_gender,0.728,0.678,0.798
@@ -3342,6 +3945,9 @@ anio,variable,valor,bajo,alto
 1990,v2xlg_legcon,0.655,0.527,0.802
 1990,v2x_civlib,0.911,0.888,0.943
 1990,v2clrelig,2.29,1.594,2.809
+1990,v2clrelig_osp,3.883,3.81,4.0
+1990,v2clrelig_mean,3.8,,
+1990,v2clrelig_nr,5.0,,
 1990,v2mecenefm,2.009,1.445,2.691
 1990,v2xca_academ,0.912,0.874,0.968
 1990,v2x_gender,0.727,0.664,0.786
@@ -3362,6 +3968,9 @@ anio,variable,valor,bajo,alto
 1991,v2xlg_legcon,0.683,0.554,0.823
 1991,v2x_civlib,0.921,0.898,0.949
 1991,v2clrelig,2.29,1.594,2.809
+1991,v2clrelig_osp,3.883,3.81,4.0
+1991,v2clrelig_mean,3.8,,
+1991,v2clrelig_nr,5.0,,
 1991,v2mecenefm,2.009,1.445,2.691
 1991,v2xca_academ,0.909,0.87,0.963
 1991,v2x_gender,0.763,0.705,0.817
@@ -3382,6 +3991,9 @@ anio,variable,valor,bajo,alto
 1992,v2xlg_legcon,0.683,0.554,0.823
 1992,v2x_civlib,0.921,0.896,0.946
 1992,v2clrelig,2.29,1.594,2.809
+1992,v2clrelig_osp,3.883,3.81,4.0
+1992,v2clrelig_mean,3.8,,
+1992,v2clrelig_nr,5.0,,
 1992,v2mecenefm,2.009,1.445,2.691
 1992,v2xca_academ,0.909,0.87,0.963
 1992,v2x_gender,0.766,0.714,0.828
@@ -3402,6 +4014,9 @@ anio,variable,valor,bajo,alto
 1993,v2xlg_legcon,0.683,0.554,0.823
 1993,v2x_civlib,0.921,0.896,0.946
 1993,v2clrelig,2.29,1.594,2.809
+1993,v2clrelig_osp,3.883,3.81,4.0
+1993,v2clrelig_mean,3.8,,
+1993,v2clrelig_nr,5.0,,
 1993,v2mecenefm,2.009,1.445,2.691
 1993,v2xca_academ,0.909,0.87,0.963
 1993,v2x_gender,0.81,0.764,0.869
@@ -3422,6 +4037,9 @@ anio,variable,valor,bajo,alto
 1994,v2xlg_legcon,0.683,0.554,0.823
 1994,v2x_civlib,0.921,0.896,0.946
 1994,v2clrelig,2.29,1.594,2.809
+1994,v2clrelig_osp,3.883,3.81,4.0
+1994,v2clrelig_mean,3.8,,
+1994,v2clrelig_nr,5.0,,
 1994,v2mecenefm,2.009,1.445,2.691
 1994,v2xca_academ,0.909,0.87,0.963
 1994,v2x_gender,0.809,0.757,0.868
@@ -3442,6 +4060,9 @@ anio,variable,valor,bajo,alto
 1995,v2xlg_legcon,0.726,0.625,0.872
 1995,v2x_civlib,0.921,0.896,0.946
 1995,v2clrelig,2.29,1.594,2.809
+1995,v2clrelig_osp,3.883,3.81,4.0
+1995,v2clrelig_mean,3.8,,
+1995,v2clrelig_nr,5.0,,
 1995,v2mecenefm,2.009,1.445,2.691
 1995,v2xca_academ,0.909,0.87,0.963
 1995,v2x_gender,0.833,0.791,0.901
@@ -3462,6 +4083,9 @@ anio,variable,valor,bajo,alto
 1996,v2xlg_legcon,0.699,0.589,0.852
 1996,v2x_civlib,0.92,0.9,0.95
 1996,v2clrelig,2.29,1.594,2.809
+1996,v2clrelig_osp,3.883,3.81,4.0
+1996,v2clrelig_mean,3.8,,
+1996,v2clrelig_nr,5.0,,
 1996,v2mecenefm,1.661,1.096,2.255
 1996,v2xca_academ,0.909,0.87,0.963
 1996,v2x_gender,0.833,0.791,0.901
@@ -3482,6 +4106,9 @@ anio,variable,valor,bajo,alto
 1997,v2xlg_legcon,0.699,0.589,0.852
 1997,v2x_civlib,0.92,0.9,0.95
 1997,v2clrelig,2.29,1.594,2.809
+1997,v2clrelig_osp,3.883,3.81,4.0
+1997,v2clrelig_mean,3.8,,
+1997,v2clrelig_nr,5.0,,
 1997,v2mecenefm,1.661,1.096,2.255
 1997,v2xca_academ,0.92,0.882,0.971
 1997,v2x_gender,0.846,0.804,0.913
@@ -3502,6 +4129,9 @@ anio,variable,valor,bajo,alto
 1998,v2xlg_legcon,0.699,0.589,0.852
 1998,v2x_civlib,0.92,0.9,0.95
 1998,v2clrelig,2.29,1.594,2.809
+1998,v2clrelig_osp,3.883,3.81,4.0
+1998,v2clrelig_mean,3.8,,
+1998,v2clrelig_nr,5.0,,
 1998,v2mecenefm,1.661,1.096,2.255
 1998,v2xca_academ,0.92,0.882,0.971
 1998,v2x_gender,0.846,0.804,0.913
@@ -3522,6 +4152,9 @@ anio,variable,valor,bajo,alto
 1999,v2xlg_legcon,0.699,0.589,0.852
 1999,v2x_civlib,0.935,0.918,0.961
 1999,v2clrelig,2.29,1.594,2.809
+1999,v2clrelig_osp,3.883,3.81,4.0
+1999,v2clrelig_mean,3.8,,
+1999,v2clrelig_nr,5.0,,
 1999,v2mecenefm,1.661,1.096,2.255
 1999,v2xca_academ,0.92,0.882,0.971
 1999,v2x_gender,0.842,0.798,0.908
@@ -3542,6 +4175,9 @@ anio,variable,valor,bajo,alto
 2000,v2xlg_legcon,0.727,0.63,0.871
 2000,v2x_civlib,0.937,0.92,0.964
 2000,v2clrelig,2.29,1.594,2.809
+2000,v2clrelig_osp,3.883,3.81,4.0
+2000,v2clrelig_mean,3.8,,
+2000,v2clrelig_nr,5.0,,
 2000,v2mecenefm,2.03,1.323,2.58
 2000,v2xca_academ,0.92,0.882,0.971
 2000,v2x_gender,0.852,0.795,0.904
@@ -3562,6 +4198,9 @@ anio,variable,valor,bajo,alto
 2001,v2xlg_legcon,0.763,0.666,0.897
 2001,v2x_civlib,0.93,0.912,0.957
 2001,v2clrelig,2.29,1.594,2.809
+2001,v2clrelig_osp,3.883,3.81,4.0
+2001,v2clrelig_mean,3.8,,
+2001,v2clrelig_nr,5.0,,
 2001,v2mecenefm,1.815,1.202,2.434
 2001,v2xca_academ,0.92,0.882,0.971
 2001,v2x_gender,0.862,0.821,0.923
@@ -3582,6 +4221,9 @@ anio,variable,valor,bajo,alto
 2002,v2xlg_legcon,0.755,0.649,0.877
 2002,v2x_civlib,0.921,0.902,0.947
 2002,v2clrelig,2.29,1.594,2.809
+2002,v2clrelig_osp,3.883,3.81,4.0
+2002,v2clrelig_mean,3.8,,
+2002,v2clrelig_nr,5.0,,
 2002,v2mecenefm,1.815,1.202,2.434
 2002,v2xca_academ,0.956,0.934,0.99
 2002,v2x_gender,0.844,0.803,0.914
@@ -3602,6 +4244,9 @@ anio,variable,valor,bajo,alto
 2003,v2xlg_legcon,0.755,0.649,0.877
 2003,v2x_civlib,0.912,0.892,0.935
 2003,v2clrelig,2.29,1.594,2.809
+2003,v2clrelig_osp,3.883,3.81,4.0
+2003,v2clrelig_mean,3.8,,
+2003,v2clrelig_nr,5.0,,
 2003,v2mecenefm,0.26,-0.176,0.741
 2003,v2xca_academ,0.95,0.926,0.986
 2003,v2x_gender,0.844,0.803,0.914
@@ -3622,6 +4267,9 @@ anio,variable,valor,bajo,alto
 2004,v2xlg_legcon,0.755,0.649,0.877
 2004,v2x_civlib,0.914,0.895,0.938
 2004,v2clrelig,2.29,1.594,2.809
+2004,v2clrelig_osp,3.883,3.81,4.0
+2004,v2clrelig_mean,3.8,,
+2004,v2clrelig_nr,5.0,,
 2004,v2mecenefm,1.371,1.042,1.742
 2004,v2xca_academ,0.95,0.926,0.986
 2004,v2x_gender,0.851,0.811,0.919
@@ -3642,6 +4290,9 @@ anio,variable,valor,bajo,alto
 2005,v2xlg_legcon,0.745,0.665,0.881
 2005,v2x_civlib,0.914,0.895,0.938
 2005,v2clrelig,2.29,1.594,2.809
+2005,v2clrelig_osp,3.883,3.81,4.0
+2005,v2clrelig_mean,3.889,,
+2005,v2clrelig_nr,18.0,,
 2005,v2mecenefm,1.371,1.042,1.742
 2005,v2xca_academ,0.95,0.926,0.986
 2005,v2x_gender,0.851,0.811,0.919
@@ -3662,6 +4313,9 @@ anio,variable,valor,bajo,alto
 2006,v2xlg_legcon,0.745,0.665,0.881
 2006,v2x_civlib,0.911,0.893,0.937
 2006,v2clrelig,2.29,1.594,2.809
+2006,v2clrelig_osp,3.883,3.81,4.0
+2006,v2clrelig_mean,3.889,,
+2006,v2clrelig_nr,18.0,,
 2006,v2mecenefm,1.371,1.042,1.742
 2006,v2xca_academ,0.95,0.926,0.986
 2006,v2x_gender,0.849,0.801,0.911
@@ -3682,6 +4336,9 @@ anio,variable,valor,bajo,alto
 2007,v2xlg_legcon,0.729,0.611,0.849
 2007,v2x_civlib,0.908,0.885,0.931
 2007,v2clrelig,2.29,1.594,2.809
+2007,v2clrelig_osp,3.883,3.81,4.0
+2007,v2clrelig_mean,3.889,,
+2007,v2clrelig_nr,18.0,,
 2007,v2mecenefm,1.371,1.042,1.742
 2007,v2xca_academ,0.95,0.926,0.986
 2007,v2x_gender,0.845,0.795,0.908
@@ -3702,6 +4359,9 @@ anio,variable,valor,bajo,alto
 2008,v2xlg_legcon,0.734,0.633,0.868
 2008,v2x_civlib,0.901,0.882,0.93
 2008,v2clrelig,2.29,1.594,2.809
+2008,v2clrelig_osp,3.883,3.81,4.0
+2008,v2clrelig_mean,3.889,,
+2008,v2clrelig_nr,18.0,,
 2008,v2mecenefm,0.971,0.603,1.212
 2008,v2xca_academ,0.95,0.926,0.986
 2008,v2x_gender,0.849,0.8,0.91
@@ -3722,6 +4382,9 @@ anio,variable,valor,bajo,alto
 2009,v2xlg_legcon,0.734,0.633,0.868
 2009,v2x_civlib,0.901,0.881,0.928
 2009,v2clrelig,2.29,1.594,2.809
+2009,v2clrelig_osp,3.883,3.81,4.0
+2009,v2clrelig_mean,3.889,,
+2009,v2clrelig_nr,18.0,,
 2009,v2mecenefm,0.904,0.588,1.17
 2009,v2xca_academ,0.95,0.926,0.986
 2009,v2x_gender,0.851,0.801,0.911
@@ -3742,6 +4405,9 @@ anio,variable,valor,bajo,alto
 2010,v2xlg_legcon,0.749,0.652,0.877
 2010,v2x_civlib,0.898,0.877,0.925
 2010,v2clrelig,2.29,1.594,2.809
+2010,v2clrelig_osp,3.883,3.81,4.0
+2010,v2clrelig_mean,3.889,,
+2010,v2clrelig_nr,18.0,,
 2010,v2mecenefm,0.825,0.509,1.096
 2010,v2xca_academ,0.946,0.923,0.988
 2010,v2x_gender,0.843,0.79,0.905
@@ -3762,6 +4428,9 @@ anio,variable,valor,bajo,alto
 2011,v2xlg_legcon,0.711,0.601,0.842
 2011,v2x_civlib,0.896,0.872,0.922
 2011,v2clrelig,2.29,1.594,2.809
+2011,v2clrelig_osp,3.883,3.81,4.0
+2011,v2clrelig_mean,3.889,,
+2011,v2clrelig_nr,18.0,,
 2011,v2mecenefm,0.825,0.509,1.096
 2011,v2xca_academ,0.946,0.923,0.988
 2011,v2x_gender,0.845,0.793,0.905
@@ -3782,6 +4451,9 @@ anio,variable,valor,bajo,alto
 2012,v2xlg_legcon,0.703,0.596,0.846
 2012,v2x_civlib,0.89,0.867,0.918
 2012,v2clrelig,2.29,1.594,2.809
+2012,v2clrelig_osp,3.883,3.81,4.0
+2012,v2clrelig_mean,3.889,,
+2012,v2clrelig_nr,18.0,,
 2012,v2mecenefm,0.773,0.485,1.055
 2012,v2xca_academ,0.947,0.921,0.985
 2012,v2x_gender,0.846,0.801,0.911
@@ -3802,6 +4474,9 @@ anio,variable,valor,bajo,alto
 2013,v2xlg_legcon,0.702,0.594,0.842
 2013,v2x_civlib,0.89,0.869,0.919
 2013,v2clrelig,2.29,1.594,2.809
+2013,v2clrelig_osp,3.883,3.81,4.0
+2013,v2clrelig_mean,3.933,,
+2013,v2clrelig_nr,15.0,,
 2013,v2mecenefm,0.773,0.485,1.055
 2013,v2xca_academ,0.947,0.921,0.985
 2013,v2x_gender,0.842,0.787,0.9
@@ -3822,6 +4497,9 @@ anio,variable,valor,bajo,alto
 2014,v2xlg_legcon,0.708,0.585,0.835
 2014,v2x_civlib,0.893,0.869,0.919
 2014,v2clrelig,2.29,1.594,2.809
+2014,v2clrelig_osp,3.883,3.81,4.0
+2014,v2clrelig_mean,3.933,,
+2014,v2clrelig_nr,15.0,,
 2014,v2mecenefm,0.992,0.644,1.276
 2014,v2xca_academ,0.947,0.921,0.985
 2014,v2x_gender,0.846,0.795,0.9
@@ -3842,6 +4520,9 @@ anio,variable,valor,bajo,alto
 2015,v2xlg_legcon,0.751,0.638,0.867
 2015,v2x_civlib,0.875,0.85,0.899
 2015,v2clrelig,2.29,1.594,2.809
+2015,v2clrelig_osp,3.883,3.81,4.0
+2015,v2clrelig_mean,3.933,,
+2015,v2clrelig_nr,15.0,,
 2015,v2mecenefm,0.992,0.644,1.276
 2015,v2xca_academ,0.944,0.917,0.985
 2015,v2x_gender,0.84,0.792,0.909
@@ -3862,6 +4543,9 @@ anio,variable,valor,bajo,alto
 2016,v2xlg_legcon,0.833,0.761,0.938
 2016,v2x_civlib,0.887,0.865,0.914
 2016,v2clrelig,2.29,1.594,2.809
+2016,v2clrelig_osp,3.883,3.81,4.0
+2016,v2clrelig_mean,3.933,,
+2016,v2clrelig_nr,15.0,,
 2016,v2mecenefm,1.582,1.184,1.959
 2016,v2xca_academ,0.871,0.818,0.938
 2016,v2x_gender,0.832,0.779,0.897
@@ -3882,6 +4566,9 @@ anio,variable,valor,bajo,alto
 2017,v2xlg_legcon,0.826,0.749,0.934
 2017,v2x_civlib,0.87,0.846,0.898
 2017,v2clrelig,2.29,1.594,2.809
+2017,v2clrelig_osp,3.883,3.81,4.0
+2017,v2clrelig_mean,3.933,,
+2017,v2clrelig_nr,15.0,,
 2017,v2mecenefm,1.582,1.184,1.959
 2017,v2xca_academ,0.871,0.818,0.938
 2017,v2x_gender,0.848,0.803,0.915
@@ -3902,6 +4589,9 @@ anio,variable,valor,bajo,alto
 2018,v2xlg_legcon,0.8,0.722,0.922
 2018,v2x_civlib,0.888,0.868,0.917
 2018,v2clrelig,2.548,1.744,3.166
+2018,v2clrelig_osp,3.927,3.864,4.0
+2018,v2clrelig_mean,4.0,,
+2018,v2clrelig_nr,13.0,,
 2018,v2mecenefm,1.411,1.012,1.774
 2018,v2xca_academ,0.871,0.818,0.938
 2018,v2x_gender,0.866,0.812,0.921
@@ -3922,6 +4612,9 @@ anio,variable,valor,bajo,alto
 2019,v2xlg_legcon,0.77,0.675,0.889
 2019,v2x_civlib,0.873,0.851,0.902
 2019,v2clrelig,2.548,1.744,3.166
+2019,v2clrelig_osp,3.927,3.864,4.0
+2019,v2clrelig_mean,4.0,,
+2019,v2clrelig_nr,11.0,,
 2019,v2mecenefm,1.411,1.012,1.774
 2019,v2xca_academ,0.873,0.818,0.943
 2019,v2x_gender,0.857,0.807,0.922
@@ -3942,6 +4635,9 @@ anio,variable,valor,bajo,alto
 2020,v2xlg_legcon,0.708,0.6,0.849
 2020,v2x_civlib,0.886,0.86,0.921
 2020,v2clrelig,2.548,1.744,3.166
+2020,v2clrelig_osp,3.927,3.864,4.0
+2020,v2clrelig_mean,4.0,,
+2020,v2clrelig_nr,11.0,,
 2020,v2mecenefm,1.972,1.455,2.382
 2020,v2xca_academ,0.943,0.919,0.987
 2020,v2x_gender,0.84,0.779,0.9
@@ -3962,6 +4658,9 @@ anio,variable,valor,bajo,alto
 2021,v2xlg_legcon,0.751,0.658,0.888
 2021,v2x_civlib,0.869,0.844,0.912
 2021,v2clrelig,2.548,1.744,3.166
+2021,v2clrelig_osp,3.927,3.864,4.0
+2021,v2clrelig_mean,4.0,,
+2021,v2clrelig_nr,9.0,,
 2021,v2mecenefm,1.458,1.075,1.819
 2021,v2xca_academ,0.954,0.935,0.991
 2021,v2x_gender,0.834,0.779,0.897
@@ -3982,6 +4681,9 @@ anio,variable,valor,bajo,alto
 2022,v2xlg_legcon,0.725,0.607,0.846
 2022,v2x_civlib,0.871,0.846,0.906
 2022,v2clrelig,2.548,1.744,3.166
+2022,v2clrelig_osp,3.927,3.864,4.0
+2022,v2clrelig_mean,4.0,,
+2022,v2clrelig_nr,9.0,,
 2022,v2mecenefm,1.816,1.377,2.29
 2022,v2xca_academ,0.943,0.918,0.985
 2022,v2x_gender,0.848,0.796,0.915
@@ -4002,6 +4704,9 @@ anio,variable,valor,bajo,alto
 2023,v2xlg_legcon,0.81,0.735,0.926
 2023,v2x_civlib,0.906,0.888,0.938
 2023,v2clrelig,2.548,1.744,3.166
+2023,v2clrelig_osp,3.927,3.864,4.0
+2023,v2clrelig_mean,4.0,,
+2023,v2clrelig_nr,9.0,,
 2023,v2mecenefm,1.816,1.377,2.29
 2023,v2xca_academ,0.965,0.947,0.992
 2023,v2x_gender,0.861,0.811,0.92
@@ -4022,6 +4727,9 @@ anio,variable,valor,bajo,alto
 2024,v2xlg_legcon,0.804,0.724,0.921
 2024,v2x_civlib,0.859,0.828,0.897
 2024,v2clrelig,1.401,0.886,1.817
+2024,v2clrelig_osp,3.568,3.367,3.826
+2024,v2clrelig_mean,3.889,,
+2024,v2clrelig_nr,9.0,,
 2024,v2mecenefm,1.009,0.607,1.323
 2024,v2xca_academ,0.702,0.623,0.804
 2024,v2x_gender,0.845,0.794,0.908
@@ -4042,6 +4750,9 @@ anio,variable,valor,bajo,alto
 2025,v2xlg_legcon,0.8,0.717,0.918
 2025,v2x_civlib,0.821,0.783,0.86
 2025,v2clrelig,1.401,0.886,1.817
+2025,v2clrelig_osp,3.568,3.367,3.826
+2025,v2clrelig_mean,3.889,,
+2025,v2clrelig_nr,9.0,,
 2025,v2mecenefm,0.554,0.239,0.83
 2025,v2xca_academ,0.625,0.528,0.724
 2025,v2x_gender,0.832,0.776,0.896

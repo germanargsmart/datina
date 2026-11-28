@@ -12,7 +12,10 @@ v2xel_frefair,Elecciones limpias,1789,2025,si,v16
 v2x_jucon,Límites judiciales al Poder Ejecutivo,1789,2025,si,v16
 v2xlg_legcon,Límites legislativos al Poder Ejecutivo,1811,2025,si,v16
 v2x_civlib,Libertades civiles,1789,2025,si,v16
-v2clrelig,Libertad de religión,1789,2025,si,v16
+v2clrelig,"Libertad de religión (escala del modelo de V-Dem, sin límites fijos: no se compara con los índices de 0 a 1)",1789,2025,si,v16
+v2clrelig_osp,"Libertad de religión en la escala de la pregunta: 0 no se respeta, 1 poco, 2 en parte, 3 en general y 4 plenamente",1789,2025,si,v16
+v2clrelig_mean,"Libertad de religión: promedio de las respuestas de los expertos, de 0 a 4, sin el modelo",1789,2025,no,v16
+v2clrelig_nr,Libertad de religión: cantidad de expertos que contestaron,1789,2025,no,v16
 v2mecenefm,"Censura del gobierno a los medios (más alto, menos censura)",1789,2025,si,v16
 v2xca_academ,Libertad académica,1900,2025,si,v16
 v2x_gender,Participación política de las mujeres,1789,2025,si,v16
