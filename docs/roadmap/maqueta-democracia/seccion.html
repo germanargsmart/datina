@@ -1,0 +1,43 @@
+<section class="tema herramienta" id="democracia">
+    <nav class="migas" aria-label="Ubicación"><ol><li><a href="./">Datina</a></li><li><span>Herramientas</span></li></ol></nav>
+    <p class="dc-propuesta" id="dc-propuesta"></p>
+    <h1>Democracia y creencias</h1>
+    <div class="tema-intro">
+      <p class="pregunta">¿Qué piensan los argentinos de la democracia?</p>
+      <p id="dc-intro"></p>
+    </div>
+    <div class="rt dc" id="dc" aria-busy="true">
+      <div class="rt-barra dc-barra">
+        <div class="conmutador dc-vistas" role="group" aria-label="Qué se muestra" data-propio style="--n:3">
+          <button type="button" data-vista="expertos" aria-pressed="false">Expertos</button>
+          <button type="button" data-vista="encuestas" aria-pressed="true">Encuestas</button>
+          <button type="button" data-vista="creencias" aria-pressed="false">Creencias</button>
+        </div>
+        <label class="selector-ficha dc-sel"><span class="solo-lector">Pregunta</span><select id="dc-ind"></select></label>
+      </div>
+      <div class="rt-tablero dc-tablero">
+        <div class="rt-kpis dc-kpis" id="dc-kpis"></div>
+        <section class="rt-card dc-graf-card" aria-labelledby="dc-graf-tit">
+          <div class="rt-mapa-cab"><div><h2 class="rt-card-tit" id="dc-graf-tit"></h2><p class="rt-card-sub" id="dc-graf-sub"></p></div></div>
+          <div class="dc-graf" id="dc-graf"></div>
+          <div class="rt-tip" id="dc-tip" aria-hidden="true" hidden></div>
+        </section>
+        <section class="rt-card rt-lado dc-lado" aria-labelledby="dc-lado-tit">
+          <h2 class="rt-card-tit" id="dc-lado-tit"></h2><p class="rt-card-sub" id="dc-lado-sub"></p>
+          <div class="conmutador dc-fuentes" id="dc-fuentes" role="group" aria-label="Encuesta" data-propio style="--n:3"></div>
+          <div class="dc-mapa" id="dc-mapa"></div>
+          <ol class="rt-barras dc-zonas" id="dc-zonas"></ol>
+          <p class="dc-nota-lado" id="dc-nota-lado"></p>
+        </section>
+      </div>
+      <p class="rt-ayuda" id="dc-ayuda"></p>
+      <div class="rt-frase dc-frase" id="dc-frase"></div>
+      <div class="dc-fila">
+        <section class="rt-card dc-reg-card" aria-labelledby="dc-reg-tit"><h2 class="rt-card-tit" id="dc-reg-tit"></h2><p class="rt-card-sub" id="dc-reg-sub"></p><div id="dc-reg"></div></section>
+        <section class="rt-card dc-notas-card" aria-labelledby="dc-notas-tit"><h2 class="rt-card-tit" id="dc-notas-tit">Qué dicen los trabajos académicos</h2><div id="dc-notas"></div></section>
+      </div>
+      <p><button type="button" class="boton chico">Ver tabla</button></p>
+      <div class="dc-fuentes-pie" id="dc-pie"></div>
+      <details class="dc-limites"><summary>Límites de estos datos</summary><p>Ver docs/roadmap/DEMOCRACIA_RELIGION.md.</p></details>
+    </div>
+</section>

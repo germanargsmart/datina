@@ -361,3 +361,41 @@ Pedido del autor del 28 de noviembre de 2026: un mapa común para las tres encue
 - **Las tres se comparan entre zonas, no en nivel.** Cada encuesta tiene otra pregunta, otro año y otra base (Latinobarómetro y Pew dejan "no sabe" en el denominador, LAPOP no). El mapa común compara cómo se ordenan las zonas dentro de cada encuesta, no el porcentaje de una contra el de otra.
 
 `prueba_democracia.py` controla las dos tablas nuevas como las regiones: las cuatro zonas y el país en cada período y pregunta, el mínimo de casos, que las zonas y los casos sin región den los del país, y que cada zona traiga el país en sus mismos años.
+
+## Las maquetas (28 de noviembre de 2026)
+
+`docs/roadmap/maqueta-democracia/` tiene dos propuestas sobre un mismo esqueleto, con datos de verdad, y sus capturas en 1440 y 390 píxeles (`capturas/`):
+
+- `maqueta.py` toma `sitio/rutas.html`, con la barra, el pie y el CSS de verdad, y le cambia la sección por `seccion.html`;
+- los datos salen de las tablas de `datos/manual/`, sin ninguna cifra ni año escrito a mano;
+- no toca `sitio/`: la maqueta se sirve aparte.
+
+Se borra al integrar la herramienta.
+
+**El esqueleto**, el de Rutas comerciales y Migración interna:
+
+- un conmutador con tres vistas de una palabra (Expertos, Encuestas y Creencias) y un selector de pregunta;
+- la tira de cuatro tarjetas;
+- el gráfico grande y, al costado, el panel por zona;
+- la frase que interpreta;
+- abajo, las seis regiones de Latinobarómetro por período y las notas académicas;
+- "Ver tabla", las fuentes y "Límites de estos datos".
+
+En Encuestas, cada encuesta va en su propio panel, con su pregunta y su base, y nunca en una línea con otra. Las notas académicas son recuadros pendientes, porque ningún trabajo está leído entero. La condición del autor sobre 1997-2002 se ve en la tabla de regiones: el Noreste y la Patagonia dicen "solo 2001 y 2002" y el país en esos años.
+
+**Lo que cambia entre las propuestas** (las decisiones 5, 6 y 8):
+
+| | A | B |
+|---|---|---|
+| Tarjetas | con cifras ("73%") | con frases ("Casi igual en 2026") |
+| Encuestas | un color por encuesta (Latinobarómetro celeste, LAPOP gris, Pew amarillo del sol) | un solo color, con una forma por encuesta (círculo, cuadrado, rombo) |
+| Margen | en cada punto y en las zonas | solo en las zonas |
+| Mapa de zonas | geográfico, con el AMBA ampliado al costado | cuatro cuadros en su lugar aproximado |
+
+En las dos, una zona que se separa del país menos que el margen va rayada, como el signo indeterminado de Migración interna. Latinobarómetro y Pew no tienen margen con el diseño de la muestra: el suyo es el de muestreo simple, un piso, y la nota lo dice.
+
+**Lo que apareció al armarlas:**
+
+- **Latinobarómetro 2020 da 41% de católicos**, contra 65% en 2018 y 68% en 2023, con 31% sin religión y 11% que no contesta. Es la misma oleada en la que la región y la ciudad no coinciden. En la maqueta va hueca, con su nota. Hay que decidir si entra en la serie de religión.
+- **La libertad de religión de V-Dem (`v2clrelig`) no está en una escala de 0 a 1**, como los índices: es una medida sin límites fijos. No se puede poner en la misma lista que los componentes, y queda fuera de la maqueta hasta revisar su caída.
+- **Desde 1900, V-Dem nunca clasifica a la Argentina como democracia liberal**: 46 años de democracia electoral, 64 de autocracia electoral y 16 de autocracia cerrada.
