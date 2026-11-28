@@ -32,7 +32,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     </div>
     <nav class="temas" aria-label="Temas principales">
       <!--TEMAS-BARRA-->
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">Menú<svg class="mas-flecha" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">Menú<svg class="hamburguesa" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="h1" d="M3 6h14"/><path class="h2" d="M3 10h14"/><path class="h3" d="M3 14h14"/></svg></button>
     </nav>
     <div class="barra-der">
       <!-- provincia elegida: la muestra y la borra, pero no la elige (eso se hace solo en provincia.html) -->
@@ -40,10 +40,12 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <a class="chip-prov" id="chip-prov" href="provincia"><img class="bandera" id="chip-bandera" alt="" width="24" height="16"><span class="chip-nom" id="chip-nom"></span></a>
         <button type="button" class="chip-borrar" id="chip-borrar" title="Ver todo el país"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg><span class="chip-txt">Ver todo el país</span></button>
       </div>
-      <button type="button" class="lupa-btn" id="lupa-btn" aria-expanded="false" aria-controls="buscador" aria-label="Buscar en Datina" title="Buscar (tecla /)"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></button>
+      <!-- la lupa (rediseño de la navegación, 28 de noviembre de 2026): desde 1081 píxeles se ve como un campo, con el atajo del teclado
+           (Ctrl K, o ⌘K en una Mac: lo cambia datina.js). Abre el mismo buscador de siempre, que también se abre con la tecla / -->
+      <button type="button" class="lupa-btn" id="lupa-btn" aria-expanded="false" aria-controls="buscador" aria-label="Buscar en Datina" aria-keyshortcuts="Control+K /"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="lupa-txt" aria-hidden="true">Buscar datos, temas, provincias</span><kbd class="lupa-atajo" aria-hidden="true">Ctrl K</kbd></button>
     </div>
   </div>
-  <div class="buscador" id="buscador" hidden>
+  <div class="buscador" id="buscador" role="dialog" aria-label="Buscar en Datina" hidden>
     <div class="buscador-caja">
       <label class="buscador-lab" for="busca">Buscar en Datina</label>
       <input type="search" id="busca" placeholder="Tema, provincia o pregunta" autocomplete="off" spellcheck="false">

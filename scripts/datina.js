@@ -4676,8 +4676,8 @@ const menuBarra = (btn, panel) => {
   const raiz = document.documentElement;
   let t;
   const abierto = () => btn.getAttribute("aria-expanded") === "true";
-  // en "Menú" las partes empiezan plegadas: lo primero que se ve es el nombre de una parte (summary)
-  const primero = () => [...panel.querySelectorAll("a, summary")].find(a => a.offsetParent);
+  // en "Menú" las partes empiezan plegadas: lo primero que se ve es el nombre de una parte (summary). En Provincias, el campo que filtra
+  const primero = () => [...panel.querySelectorAll("input, a, summary, button")].find(a => a.offsetParent);
   // alineada con el botón, sin pasarse del borde derecho del contenido. Temas ocupa todo el ancho del contenido, con sus bordes sobre los de la página
   const ubicar = () => {
     const b = btn.getBoundingClientRect(), caja = btn.closest(".envoltura"), c = caja.getBoundingClientRect(), m = parseFloat(getComputedStyle(caja).paddingLeft);
@@ -4686,11 +4686,21 @@ const menuBarra = (btn, panel) => {
     panel.style.setProperty("--menu-izq", Math.round(Math.max(12, Math.min(b.left - 12, der - (panel.offsetWidth || 0)))) + "px");
   };
   // los botones de la barra están fijos arriba: sin preventScroll, Chrome corre la página para "mostrarlos" al darles el foco
-  const abrir = () => {
+  const abrir = (foco = true) => {
     MENUS.forEach(m => m !== yo && m.abierto() && m.cerrar(false));
     clearTimeout(t); panel.hidden = false; ubicar(); btn.setAttribute("aria-expanded", "true"); raiz.classList.add("menu-abierto");
-    requestAnimationFrame(() => panel.classList.add("abierto")); primero().focus({preventScroll: true});
+    requestAnimationFrame(() => panel.classList.add("abierto")); if (foco) primero().focus({preventScroll: true});
   };
+  // con el mouse (rediseño de la navegación, 28 de noviembre de 2026): con un menú de la barra abierto, apoyar el puntero 160 ms sobre otro
+  // lo abre en su lugar, sin mover el foco. Nunca abre uno con todo cerrado: abrir es siempre un clic o un toque
+  let tPaso;
+  if (btn.classList.contains("grupo-btn")) {
+    btn.addEventListener("pointerenter", ev => {
+      if (ev.pointerType !== "mouse" || abierto() || !MENUS.some(m => m.abierto() && m.barra)) return;
+      tPaso = setTimeout(() => abrir(false), 160);
+    });
+    btn.addEventListener("pointerleave", () => clearTimeout(tPaso));
+  }
   const cerrar = (volver) => {
     panel.classList.remove("abierto"); btn.setAttribute("aria-expanded", "false"); raiz.classList.remove("menu-abierto");
     t = setTimeout(() => panel.hidden = true, 160); if (volver) btn.focus({preventScroll: true});
@@ -4705,9 +4715,80 @@ const menuBarra = (btn, panel) => {
   panel.addEventListener("keydown", ev => { if (ev.key === "Tab" && ev.shiftKey && document.activeElement === primero()) { ev.preventDefault(); btn.focus({preventScroll: true}); } });
   panel.addEventListener("focusout", ev => { const a = ev.relatedTarget; if (abierto() && a && !panel.contains(a) && a !== btn) cerrar(false); });
   addEventListener("resize", () => { if (abierto()) ubicar(); });
-  const yo = {abierto, cerrar};
+  const yo = {abierto, cerrar, barra: btn.classList.contains("grupo-btn")};
   MENUS.push(yo);
 };
+/* el filtro de Provincias (rediseño de la navegación, 28 de noviembre de 2026): esconde las jurisdicciones que no coinciden con lo escrito,
+   sin mirar tildes ni mayúsculas ("rio" da Río Negro). Enter abre la primera que queda y la flecha hacia abajo pasa a la lista. Un aviso
+   para lectores de pantalla dice cuántas quedan */
+document.querySelectorAll(".prov-filtro").forEach(caja => {
+  const ent = caja.querySelector("input"), lista = document.getElementById(ent.getAttribute("aria-controls")), aviso = caja.querySelector(".prov-vacio");
+  const st = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const visibles = () => [...lista.querySelectorAll("li")].filter(li => !li.hidden).map(li => li.querySelector("a"));
+  caja.hidden = false;
+  ent.addEventListener("input", () => {
+    const q = st(ent.value);
+    lista.querySelectorAll("li").forEach(li => { li.hidden = !!q && !st(li.textContent).includes(q); });
+    const n = visibles().length;
+    lista.classList.toggle("filtrada", !!q);
+    aviso.textContent = !q ? "" : n ? `${n === 1 ? "Queda 1 jurisdicción" : `Quedan ${n} jurisdicciones`}` : "Ninguna jurisdicción coincide";
+    caja.classList.toggle("sin-nada", !!q && !n);
+  });
+  ent.addEventListener("keydown", ev => {
+    if (ev.key === "Enter") { ev.preventDefault(); visibles()[0]?.click(); }
+    else if (ev.key === "ArrowDown") { ev.preventDefault(); visibles()[0]?.focus(); }
+  });
+  // arriba y abajo recorren la lista filtrada, y desde la primera se vuelve al campo
+  lista.addEventListener("keydown", ev => {
+    if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
+    const v = visibles(), i = v.indexOf(document.activeElement);
+    if (i < 0) return;
+    ev.preventDefault();
+    if (ev.key === "ArrowUp" && i === 0) ent.focus(); else v[Math.max(0, Math.min(v.length - 1, i + (ev.key === "ArrowDown" ? 1 : -1)))].focus();
+  });
+});
+/* la barra lateral de las páginas de tema (a prueba en Trabajo, rediseño de la navegación, 28 de noviembre de 2026; la escribe lateral() en
+   03). Acá: "En esta página" con las preguntas de las fichas tal como se leen (solo anclas que existen), la ficha que se está leyendo
+   marcada al bajar, y el botón que la pliega, con la preferencia guardada en el navegador (clave con versión, por si cambia) */
+(() => {
+  const lat = document.getElementById("lateral");
+  if (!lat) return;
+  const sec = lat.closest("section"), btn = lat.querySelector(".lat-btn"), toc = lat.querySelector(".lat-toc"), lista = toc.querySelector("ul");
+  const fichas = [...sec.querySelectorAll("article.ficha[id]")].filter(f => f.querySelector("h2"));
+  lista.innerHTML = fichas.map(f => `<li><a href="#${f.id}">${esc(f.querySelector("h2").textContent.trim())}</a></li>`).join("");
+  toc.hidden = !fichas.length;
+  const enlaces = [...lista.querySelectorAll("a")];
+  const marcar = a => enlaces.forEach(x => x === a ? x.setAttribute("aria-current", "location") : x.removeAttribute("aria-current"));
+  const adentro = new Set();
+  const vigia = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) adentro.add(e.target); else adentro.delete(e.target); });
+    const i = fichas.findIndex(f => adentro.has(f));
+    if (i >= 0) marcar(enlaces[i]);
+  }, {rootMargin: "-25% 0px -60% 0px"});
+  fichas.forEach(f => vigia.observe(f));
+  const CLAVE_LAT = "datina.lateral.v1";
+  const plegar = (no, guardar) => {
+    sec.classList.toggle("lateral-plegada", no);
+    btn.setAttribute("aria-expanded", String(!no));
+    btn.querySelector(".lat-btn-txt").textContent = no ? "Mostrar el índice" : "Ocultar el índice";
+    if (guardar) try { localStorage.setItem(CLAVE_LAT, no ? "plegada" : "abierta"); } catch (_) {}
+  };
+  let guardada = null;
+  try { guardada = localStorage.getItem(CLAVE_LAT); } catch (_) {}
+  plegar(guardada === "plegada", false);
+  btn.addEventListener("click", () => plegar(btn.getAttribute("aria-expanded") === "true", true));
+})();
+/* un botón que abre un menú de la barra (el de "Las 24 jurisdicciones" en el costado de la provincia, a prueba) */
+document.querySelectorAll("[data-abre]").forEach(b => b.addEventListener("click", ev => { ev.stopPropagation(); document.getElementById(b.dataset.abre)?.click(); }));
+/* "Menú": una parte abierta por vez (el atributo name de details lo hace solo en los navegadores nuevos), y el buscador de arriba abre la
+   lupa, el mismo buscador de la barra */
+document.querySelectorAll("details[name]").forEach(d => d.addEventListener("toggle", () => {
+  if (d.open) document.querySelectorAll(`details[name="${d.getAttribute("name")}"]`).forEach(o => { if (o !== d) o.open = false; });
+}));
+document.querySelector("[data-abre-lupa]")?.addEventListener("click", () => {
+  MENUS.forEach(m => m.abierto() && m.cerrar(false));
+  document.getElementById("lupa-btn")?.click();
+});
 menuBarra(document.getElementById("menu-btn"), document.getElementById("menu-panel"));
 document.querySelectorAll(".grupo-btn").forEach(b => menuBarra(b, document.getElementById(b.getAttribute("aria-controls"))));
 
@@ -5556,8 +5637,25 @@ if (PAGINA !== "inicio") {
     SITIO.articulos.forEach(([id, titulo, , sec, dek]) => IDX.push({t: titulo, g: "Historias", sm: "Artículo", u: urlPagina(id), x: `${dek}  ${nombreSec(sec)}`, sec: 1}));
     IDX.forEach(d => { d.tt = st(d.t); d.xx = st(d.x); });
   };
+  // lo escrito, marcado en cada resultado (rediseño de la navegación, 28 de noviembre de 2026): sin mirar tildes ni mayúsculas, como la
+  // búsqueda, así "energia" marca "Energía". Cada letra del título se compara por su forma sin tilde y se marca la original
+  let PAL = [];
+  const resaltar = t => {
+    const ws = PAL.filter(w => w.length > 1);
+    if (!ws.length) return esc(t);
+    const letras = [...t], base = letras.map(c => st(c)).join(""), marca = new Array(letras.length).fill(false);
+    // st() deja una letra por letra (las tildes son marcas que se van): las posiciones de base son las de letras
+    if (base.length !== letras.length) return esc(t);
+    ws.forEach(w => { for (let i = base.indexOf(w); i >= 0; i = base.indexOf(w, i + 1)) for (let k = i; k < i + w.length; k++) marca[k] = true; });
+    let sale = "", dentro = false;
+    letras.forEach((c, k) => {
+      if (marca[k] !== dentro) { sale += marca[k] ? "<mark>" : "</mark>"; dentro = marca[k]; }
+      sale += esc(c);
+    });
+    return sale + (dentro ? "</mark>" : "");
+  };
   const opcion = (d, id) => `<a href="${d.u}" id="${id}" role="option" tabindex="-1" aria-selected="false"${d.r ? ' class="busca-resp"' : ""}>` +
-    (d.sm ? `<small>${esc(d.sm)}</small>` : "") + (d.r ? cuerpoResp(d.r) : d.c ? conBandera(d.c, d.t) : esc(d.t)) + "</a>";
+    (d.sm ? `<small>${esc(d.sm)}</small>` : "") + (d.r ? cuerpoResp(d.r) : d.c ? conBandera(d.c, d.t) : resaltar(d.t)) + "</a>";
   // respuesta rápida (26 de octubre de 2026, opción A de docs/ia/CONSULTAS.md): si lo escrito apunta a una ficha, arriba de los
   // resultados va la cifra que el sitio ya calcula, sin IA. Con una provincia nombrada, su valor del perfil provincial (INDP) y el del
   // país, con la aclaración del caso distorsionado si la tiene. Sin provincia, la cifra destacada de la ficha (CLAVE). Si la provincia
@@ -5641,6 +5739,7 @@ if (PAGINA !== "inicio") {
   const ejemplos = () => SITIO.ejemplos.filter(([id]) => paginaDe(id)).map(([id, q]) => ({t: q, g: "Preguntas de ejemplo", u: ir(id, "#" + id)}));
   const buscar = (ent, res, est, base) => {
     const texto = ent.value.trim(), pal = st(texto).split(/\s+/).filter(Boolean);
+    PAL = pal;
     if (!IDX) armar();
     if (!pal.length) {
       // sin texto, sugerencias: las preguntas de ejemplo y los artículos
@@ -5708,8 +5807,18 @@ if (PAGINA !== "inicio") {
   btn.addEventListener("click", () => btn.getAttribute("aria-expanded") === "true" ? cerrar(true) : abrir());
   ent.addEventListener("input", lupa.mostrar);
   res.addEventListener("click", ev => { if (ev.target.closest("a")) cerrar(false); });
+  // el atajo de la barra (rediseño de la navegación, 28 de noviembre de 2026): Ctrl K, y ⌘K en una Mac, abre y cierra el buscador desde
+  // cualquier lugar, también desde un campo. La barra lo muestra con la tecla que corresponde
+  const MAC = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform || "");
+  const atajo = btn.querySelector(".lupa-atajo");
+  if (atajo && MAC) atajo.textContent = "⌘K";
+  if (MAC) btn.setAttribute("aria-keyshortcuts", "Meta+K /");
   document.addEventListener("keydown", ev => {
-    if (ev.key === "Escape" && !caja.hidden) cerrar(true);
+    if ((MAC ? ev.metaKey : ev.ctrlKey) && !ev.altKey && !ev.shiftKey && ev.key.toLowerCase() === "k") {
+      ev.preventDefault();
+      if (caja.hidden) { MENUS.forEach(m => m.abierto() && m.cerrar(false)); abrir(); } else cerrar(true);
+    }
+    else if (ev.key === "Escape" && !caja.hidden) cerrar(true);
     else if (ev.key === "/" && caja.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) { ev.preventDefault(); abrir(); }
   });
   document.addEventListener("pointerdown", ev => { if (!caja.hidden && !caja.contains(ev.target) && !btn.contains(ev.target)) cerrar(false); });

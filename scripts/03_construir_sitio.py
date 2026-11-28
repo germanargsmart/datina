@@ -641,8 +641,9 @@ GRUPOS = [
 # el pie y cada tabla del Catálogo. Consultas con IA la ofrecen el Catálogo y la lupa, y sigue en el pie y en la portada (FUERA_DE_MENU)
 MENUS = [
     ("provincias", "Provincias", "Provincias", "provincia", ["provincia", "indice", "departamentos"]),
-    # Datos destacados, desde el 6 de noviembre de 2026 (segunda fase del brief de pulido de la portada: la página de "Ver todos los datos destacados")
-    ("historias", "Historias", "Historias con datos", "articulos", ["articulos", "datos-destacados", "laboratorio", "corte-suprema", "curiosidades"]),
+    # Datos destacados estuvo acá del 6 al 28 de noviembre de 2026. Desde el rediseño de la navegación (pedido del autor del 28 de noviembre de 2026:
+    # "Datos destacados va con el descubrimiento de datos, no con lo editorial") va al pie del menú Temas (TEMAS_EXTRA, abajo)
+    ("historias", "Historias", "Historias con datos", "articulos", ["articulos", "laboratorio", "corte-suprema", "curiosidades"]),
     # Elecciones por mesa, desde el 4 de noviembre de 2026 (decisión del autor: en Herramientas, con un enlace desde la ficha de elecciones de Política)
     ("herramientas", "Herramientas", "Herramientas", "./#herr-titulo", ["cruces", "mesas", "rutas", "migracion-interna", "catalogo"]),
 ]
@@ -651,6 +652,10 @@ CATEGORIA = {s: (it[0], it[1]) for _, _, items in GRUPOS for it in items if isin
 ORDEN_TEMAS = [s for _, _, items in GRUPOS for it in items for s in (it[1] if isinstance(it, tuple) else [it])]
 GRUPO_DE = {s: (g, n) for g, n, items in GRUPOS for s in _secs_de(items)}
 MENU_DE = {p: (m, completo) for m, _, completo, _, items in MENUS for p in _secs_de(items)}
+# las páginas de Temas que no son un tema (rediseño de la navegación, 28 de noviembre de 2026): van al pie del menú Temas, en la lupa con los
+# temas, en sus migas como "Temas" y en el pie del sitio, en la columna Datina, con lo que sirve para encontrar datos
+TEMAS_EXTRA = ["datos-destacados"]
+MENU_DE.update({p: ("temas", "Temas") for p in TEMAS_EXTRA})
 # las páginas que no están en ningún menú pero son de uno: van en su columna del pie y en la portada, y de ahí salen sus migas y su grupo
 # en la lupa
 FUERA_DE_MENU = {"consulta-ia": "herramientas"} if CONSULTA_IA else {}
@@ -1091,7 +1096,7 @@ TITULO_DE = {s[0]: s[1] for s in SECCIONES}
 
 # Recorrido de "Anterior / Siguiente", en el orden de la barra (Fase 2, 23 de octubre de 2026): los temas, Provincias, Historias con datos
 # y Herramientas, y Sobre nosotros. Hasta entonces empezaba por los artículos, el Laboratorio y Tu provincia
-ORDEN = ORDEN_TEMAS + PAGINAS_MENU + list(FUERA_DE_MENU) + ["nosotros"]
+ORDEN = ORDEN_TEMAS + TEMAS_EXTRA + PAGINAS_MENU + list(FUERA_DE_MENU) + ["nosotros"]
 TITULO_DE.update({"provincia": "Tu provincia", "nosotros": "Sobre nosotros", "usar-datos": "Usar los datos", "contacto": "Contacto", "laboratorio": "Laboratorio"})
 # piezas del Laboratorio: las cuenta la tarjeta que lleva a él en "Seguí explorando"
 LAB_PIEZAS = len(re.findall(r'<article class="lab-pieza', base))
@@ -1183,6 +1188,26 @@ def subsecciones(seccion):
         f'<a href="{url_pagina(s)}"{" aria-current=" + chr(34) + "page" + chr(34) if s == seccion else ""}>{e(TITULO_DE[s])}</a>' for s in subs) + "</nav>")
 
 
+# La barra lateral de las páginas de tema (rediseño de la navegación, 28 de noviembre de 2026). A prueba solo en Trabajo: el autor pidió ver
+# capturas de una página de tema y de una de provincia antes de pasarla a todas. Dos partes separadas: los temas de su grupo, con el actual
+# marcado (adónde ir), y "En esta página", las fichas de la página, que escribe datina.js con las preguntas tal como se leen (dónde estoy).
+# Desde 1200 píxeles va al costado, fija al bajar y plegable (la preferencia queda guardada). Más angosta no va: siguen las filas de siempre
+LATERAL_PRUEBA = {"trabajo"}
+LATERAL_PRUEBA_PROV = {"provincia-chaco"}
+_PANEL_ICO = ('<svg class="lat-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/>'
+              '<path d="M7.5 3.5v13"/><path class="lat-flecha" d="M13 8l-2 2 2 2"/></svg>')
+
+
+def lateral(pagina):
+    g, nombre = GRUPO_DE[pagina]
+    items = next(items for x, _, items in GRUPOS if x == g)
+    temas = _items_tema(items).replace(f'<a href="{url_menu(pagina)}">', f'<a href="{url_menu(pagina)}" aria-current="page">', 1)
+    return (f'<aside class="lateral" id="lateral" aria-label="Navegación de {e(nombre)}">'
+            f'<div class="lat-pega"><button type="button" class="lat-btn" aria-expanded="true" aria-controls="lat-cont">{_PANEL_ICO}<span class="lat-btn-txt">Ocultar el índice</span></button>'
+            f'<div class="lat-cont" id="lat-cont"><nav class="lat-grupo" aria-labelledby="lat-g"><p class="lat-tit" id="lat-g">{e(nombre)}</p><ul>{temas}</ul></nav>'
+            f'<nav class="lat-toc" aria-labelledby="lat-t" hidden><p class="lat-tit" id="lat-t">En esta página</p><ul></ul></nav></div></div></aside>')
+
+
 def navegacion(h, pagina):
     """Piezas que dependen de la página: la fila de secciones del celular, las migas y "Anterior / Siguiente"."""
     if pagina.startswith("a-"):
@@ -1222,7 +1247,7 @@ def navegacion(h, pagina):
         if pagina in CATEGORIA and CATEGORIA[pagina][1][0] != pagina:
             partes.append((url_pagina(CATEGORIA[pagina][1][0]), CATEGORIA[pagina][0]))
     elif pagina in MENU_DE:
-        partes.append(("", MENU_DE[pagina][1]))
+        partes.append(("./#secciones" if MENU_DE[pagina][0] == "temas" else "", MENU_DE[pagina][1]))
     blo = blo.replace("<h2", migas(*partes, prov=pagina not in ("nosotros", "usar-datos", "contacto")) + "<h2", 1)
     # la fila de la categoría, después de la entrada (datina.js pone "En cifras" después de ella)
     if pagina in CATEGORIA:
@@ -1236,6 +1261,11 @@ def navegacion(h, pagina):
         indice = ('<nav class="capitulos" aria-label="Capítulos de esta página"><span class="sub-cat">Capítulos</span>' +
                   "".join(f'<a href="#{i}">{t}</a>' for i, t in caps) + "</nav>")
         blo = re.sub(r'(<div class="tema-intro">.*?</div>(?:<nav class="subsecciones".*?</nav>)?)', lambda m: m.group(1) + indice, blo, count=1, flags=re.S)
+    # la barra lateral, a prueba en una página (rediseño de la navegación, 28 de noviembre de 2026: el autor pidió verla en una página de tema
+    # y en una de provincia antes de pasarla a todas)
+    if pagina in LATERAL_PRUEBA:
+        blo = re.sub(r'^<section class="([^"]*)"', lambda m: f'<section class="{m.group(1)} con-lateral"', blo, count=1)
+        blo = re.sub(r"^(<section[^>]*>)", lambda m: m.group(1) + lateral(pagina), blo, count=1)
     # transición entre páginas: el título viaja desde su tarjeta de la portada (mismo nombre en las dos páginas)
     if pagina in [x[0] for x in SECCIONES]:
         blo = re.sub(r"<h2>", f'<h2 style="view-transition-name:t-{pagina}">', blo, count=1)
@@ -1268,7 +1298,8 @@ MAPA = ("".join(_col(n, [(url_pagina(s), TITULO_DE[s]) for s in _secs_de(items)]
         + "".join(_col(completo, [(url_menu(p), nombre_menu(p)) for p in _secs_de(items) + [q for q, d in FUERA_DE_MENU.items() if d == m]])
                   for m, _, completo, _, items in MENUS)
         + _col("Datina", [("nosotros", "Sobre nosotros"), ("nosotros#como-se-hace", "Cómo se hace"),
-                          ("nosotros#fuentes", "De dónde salen los datos"), ("usar-datos", "Usar los datos"), ("relaciones", "Explorador de relaciones"),
+                          ("nosotros#fuentes", "De dónde salen los datos"), ("usar-datos", "Usar los datos"),
+                          *[(url_menu(p), nombre_menu(p)) for p in TEMAS_EXTRA], ("relaciones", "Explorador de relaciones"),
                           ("contacto", "Contacto")]))
 assert "<!--MAPA-->" in base
 base = base.replace("<!--MAPA-->", MAPA)
@@ -1279,7 +1310,7 @@ base = base.replace("<!--MAPA-->", MAPA)
 _FLECHA = '<svg class="mas-flecha" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>'
 _boton = lambda m, nombre, secs, ir: (f'<button type="button" class="menu-btn grupo-btn" id="gb-{m}" aria-expanded="false" aria-controls="gm-{m}" '
                                      f'data-secs="{" ".join(secs)}" data-ir="{ir}">{e(nombre)}{_FLECHA}</button>')
-_barra = _boton("temas", "Temas", ORDEN_TEMAS, "./#secciones") + "".join(_boton(m, corto, _secs_de(items), ir) for m, corto, _, ir, items in MENUS)
+_barra = _boton("temas", "Temas", ORDEN_TEMAS + TEMAS_EXTRA, "./#secciones") + "".join(_boton(m, corto, _secs_de(items), ir) for m, corto, _, ir, items in MENUS)
 _li = lambda p, cls="": f'<li{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}><a href="{url_menu(p)}">{e(nombre_menu(p))}</a></li>'
 
 
@@ -1309,23 +1340,83 @@ _li_prov = lambda c: (f'<li><a class="con-bandera" href="{PAG_PROV[c]}"><img cla
                       f'width="24" height="16" loading="lazy" decoding="async">{e(NOMBRE_PROV[c])}</a></li>')
 
 
+def _preg_pagina(p):
+    """La pregunta de entrada de una página (la corta, si tiene): la misma que se lee al llegar a ella"""
+    m = re.search(rf'<section[^>]*\sid="{re.escape(p)}"[^>]*>.*?<p class="pregunta"(?: data-corta="([^"]*)")?>(.*?)</p>', base, re.S)
+    assert m, f"{p}: el menú necesita la pregunta de entrada de la página"
+    return html.unescape(m.group(1)) if m.group(1) else texto(m.group(2))
+
+
+def _enlace_desc(p, desc, cls="mp-item", ico=None):
+    """Un enlace con su nombre y una línea que dice qué hay (Historias y Herramientas): la misma letra, la descripción en gris"""
+    i = icono_svg(ico).replace('class="iso ', 'class="iso mp-ico ', 1) if ico else ""
+    return (f'<a class="{cls}" href="{url_menu(p)}">{i}<span class="mp-txt"><span class="mp-tit">{e(nombre_menu(p))}</span>'
+            f'<span class="mp-desc">{e(desc)}</span></span></a>')
+
+
+# el artículo que destaca el menú Historias: el primero de la lista de Artículos (el mismo orden de esa página: los del país en el tiempo
+# primero), con su ícono, su título y su bajada. Nada inventado: si el artículo cambia, cambia solo
+_ART_BLOQUE = dict(re.findall(r'<article class="nota" id="(a-[\w-]+)"[^>]*? data-bloque="(\w+)"', base))
+_ART_MENU = next(i for b in ("pais", "provincias") for i, *_ in _ARTS_JS if _ART_BLOQUE.get(i) == b)
+
+
 def contenido_menu(m, pre):
-    """Lo que lleva cada menú: el de la barra y la parte del menú del celular son iguales"""
+    """Lo que lleva cada menú (rediseño de la navegación, 28 de noviembre de 2026). El de la barra (pre "mc") y la parte del menú del
+    celular (pre "mp") llevan los mismos enlaces en el mismo orden: en el celular, los grupos de Temas se pliegan y en Provincias los atajos
+    van antes de la lista, para no quedar debajo de 24 nombres"""
+    movil = pre == "mp"
     if m == "temas":
-        return "".join(_grupo(pre, g, n, _items_tema(items)) for g, n, items in GRUPOS)
+        if movil:
+            cols = "".join(f'<details class="menu-sub" name="{pre}-temas"><summary>{e(n)}{_FLECHA}</summary><ul>{_items_tema(items)}</ul></details>'
+                           for g, n, items in GRUPOS)
+        else:
+            cols = '<div class="mp-cols">' + "".join(_grupo(pre, g, n, _items_tema(items)) for g, n, items in GRUPOS) + "</div>"
+        # el pie del menú: la cifra clave de cada tema (Datos destacados) y la entrada de Temas en la portada
+        return cols + ('<div class="mp-pie">' + "".join(_enlace_desc(p, "La cifra clave de cada ficha, tema por tema", "mp-pie-a") for p in TEMAS_EXTRA)
+                       + _enlace_desc_url("./#secciones", "Todos los temas", "Los cuatro grupos en la portada", "mp-pie-a") + "</div>")
     items = next(x[4] for x in MENUS if x[0] == m)
-    sale = "<ul>" + "".join(_li(p) for p in items if not isinstance(p, tuple)) + "</ul>"
-    sale += "".join(_grupo(pre, f"{m}-{i}", t, "".join(_li(p) for p in subs)) for i, (t, subs) in enumerate(p for p in items if isinstance(p, tuple)))
     if m == "provincias":
-        sale += _grupo(pre, "24", "Las 24 jurisdicciones", "".join(_li_prov(c) for c in _PROVS), "prov-lista")
-    return sale
+        # un campo filtra la lista mientras se escribe (lo activa datina.js: sin JavaScript no se ve). La lista sigue en orden alfabético
+        filtro = (f'<div class="prov-filtro" hidden><label class="solo-lector" for="{pre}-prov-q">Buscar provincia</label>'
+                  f'<input type="search" id="{pre}-prov-q" placeholder="Buscar provincia" autocomplete="off" spellcheck="false" aria-controls="{pre}-24">'
+                  f'<p class="prov-vacio" role="status"></p></div>')
+        lista = (f'<div class="menu-grupo prov-grupo"><p class="menu-cab" id="{pre}-24-t">Las 24 jurisdicciones</p>{filtro}'
+                 f'<ul class="prov-lista" id="{pre}-24" aria-labelledby="{pre}-24-t">{"".join(_li_prov(c) for c in _PROVS)}</ul></div>')
+        atajos = '<ul class="mp-atajos" aria-label="Para comparar las provincias">' + "".join(_li(p) for p in items) + "</ul>"
+        return atajos + lista if movil else lista + atajos
+    if m == "historias":
+        cats = "".join(f'<li{" class=" + chr(34) + "sub" + chr(34) if p == "corte-suprema" else ""}>'
+                       + (_li(p)[4:-5] if p == "corte-suprema" else _enlace_desc(p, _preg_pagina(p))) + "</li>" for p in items)
+        i, ico, sec, t = _ART_MENU, *_NOTA_DE[_ART_MENU][:2], _NOTA_DE[_ART_MENU][2]
+        dek = next(d for x, _, d in _ARTS_JS if x == i)
+        destacada = (f'<a class="mp-destacada" href="{url_pagina(i)}"><span class="mp-dest-ico">{icono_svg(ico)}</span><span class="mp-txt">'
+                     f'<span class="mp-tipo">Artículo</span><span class="mp-tit">{e(t)}</span><span class="mp-desc">{e(dek)}</span></span></a>')
+        return f'<ul class="mp-cats">{cats}</ul>{destacada}'
+    if m == "herramientas":
+        # una tarjeta por herramienta, con su ícono y la pregunta de su página. El Catálogo, que no es una herramienta para explorar sino
+        # para bajar los datos, va abajo a todo el ancho
+        sec = {s[0]: s for s in SECCIONES}
+        tarjeta = lambda p, cls: f'<li class="{cls}">' + _enlace_desc(p, sec[p][7] or sec[p][2], "mp-herr", SEC_ICONO[p]) + "</li>"
+        return ('<ul class="mp-herrs">' + "".join(tarjeta(p, "") for p in items if p != "catalogo")
+                + "".join(tarjeta(p, "mp-ancha") for p in items if p == "catalogo") + "</ul>")
+    raise ValueError(m)
+
+
+def _enlace_desc_url(u, nombre, desc, cls):
+    return f'<a class="{cls}" href="{u}"><span class="mp-txt"><span class="mp-tit">{e(nombre)}</span><span class="mp-desc">{e(desc)}</span></span></a>'
 
 
 _PARTES = [("temas", "Temas")] + [(m, corto) for m, corto, *_ in MENUS]
 _grupos_menu = "".join(f'<nav class="menu-panel grupo-panel panel-{m}" id="gm-{m}" aria-labelledby="gb-{m}" hidden>{contenido_menu(m, "mc")}</nav>'
                        for m, _ in _PARTES)
 # hasta 1080 píxeles la barra no tiene lugar: un botón "Menú" con las mismas cuatro partes, plegables
-_menu = "".join(f'<details class="menu-parte"><summary>{e(n)}{_FLECHA}</summary>{contenido_menu(m, "mp")}</details>' for m, n in _PARTES)
+# Desde el rediseño de la navegación (28 de noviembre de 2026) es un panel propio, no una lista debajo del botón: arriba el buscador (abre la
+# lupa, el mismo buscador de toda la página) y las cuatro partes, de a una abierta por vez (name, y datina.js donde el navegador no lo entiende)
+_LUPA_ICO = ('<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31'
+             'l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>')
+_menu = (f'<button type="button" class="menu-buscar" data-abre-lupa>{_LUPA_ICO}<span>Buscar datos, temas, provincias</span></button>'
+         + "".join(f'<details class="menu-parte" name="mp-partes"><summary>{e(n)}{_FLECHA}</summary><div class="menu-parte-cont">{contenido_menu(m, "mp")}</div></details>'
+                   for m, n in _PARTES))
 # Los temas de la portada (etapa 36): cada grupo con sus secciones (ícono, nombre y pregunta corta), y debajo de una categoría sus otras
 # secciones. Desde la etapa 39 los escribe el constructor: van justo debajo de lo azul y, si los pusiera datina.js al llegar, Artículos saltaba
 # hacia abajo. Cada grupo es una columna (hasta el 11 de octubre de 2026, "Y además" iba debajo del grupo con menos secciones)
@@ -1752,6 +1843,17 @@ for _c, _a in PAG_PROV.items():
     _h = (_h.replace(_TIT_GENERAL, f'<span id="prov-titulo-txt">{e(_t)}</span>', 1)
           .replace(_HIST_TODAS, historia_prov(_c, HISTORIA[_c]).replace(" hidden>", ">", 1) if _c in HISTORIA else "", 1)
           .replace(_LINEA_TODAS, linea_prov(_c, HISTORIA.get(_c, {})).replace(" hidden>", ">", 1), 1))
+    # a prueba en una provincia (rediseño de la navegación, 28 de noviembre de 2026): arriba del menú del costado, aparte de "En esta página",
+    # la jurisdicción anterior y la siguiente en orden alfabético y el menú con las 24
+    if _a in LATERAL_PRUEBA_PROV:
+        _i = _PROVS.index(_c)
+        _ant, _sig = _PROVS[_i - 1], _PROVS[(_i + 1) % len(_PROVS)]
+        _otra = (f'<div class="pi-otra" role="group" aria-labelledby="pi-otra-t"><p class="pi-tit" id="pi-otra-t">Otra jurisdicción</p><ul>'
+                 + "".join(f'<li><a class="con-bandera" href="{PAG_PROV[x]}"><img class="bandera" src="datos/banderas/{x}.png" alt="" width="24" height="16" '
+                           f'loading="lazy" decoding="async"><span><span class="solo-lector">{q}: </span>{e(NOMBRE_PROV[x])}</span></a></li>' for x, q in ((_ant, "Anterior"), (_sig, "Siguiente")))
+                 + '<li><button type="button" class="pi-todas" data-abre="gb-provincias">Las 24 jurisdicciones</button></li></ul></div>')
+        assert _h.count('<p class="pi-tit">En esta página</p>') == 1
+        _h = _h.replace('<p class="pi-tit">En esta página</p>', _otra + '<p class="pi-tit">En esta página</p>', 1)
     _h = re.sub(r"<title>[^<]*</title>", f"<title>{e(_t)} | Datina</title>", _h, count=1)
     _h = re.sub(r'\n<script type="application/ld\+json" id="ld-tablas">.*?</script>', "", _h, count=1, flags=re.S)
     for _q, _v in [('name="description"', _d), ('property="og:description"', _d), ('name="twitter:description"', _d), ('property="og:title"', _t), ('name="twitter:title"', _t),

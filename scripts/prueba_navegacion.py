@@ -70,7 +70,7 @@ def revisar():
     for m in BARRA:
         if f'id="gm-{m}"' not in menus_ref:
             problemas.append(f"falta el menú de {m}")
-    partes = re.findall(r'<details class="menu-parte"><summary>([^<]+)<', menus_ref)
+    partes = re.findall(r'<details class="menu-parte"[^>]*><summary>([^<]+)<', menus_ref)
     if partes != NOMBRES:
         problemas.append(f'"Menú" no tiene las cuatro partes de la barra: {partes}')
     if not re.search(r'id="menu-btn"[^>]*>Menú<', barra_ref):
@@ -121,6 +121,19 @@ def revisar():
         for x in donde:
             if f'href="{d.removesuffix(".html")}' not in (pie_ref if x == "pie" else html.get(x, "")):
                 problemas.append(f"{d}: no lo enlaza {'el pie' if x == 'pie' else x}")
+    # el rediseño de la navegación (28 de noviembre de 2026): Datos destacados va en el pie del menú Temas, la Corte Suprema dentro del
+    # Laboratorio, en Historias, y Provincias y Temas tienen su entrada a la vista (Tu provincia, Todos los temas)
+    panel = lambda m: tramo(ref, f'<nav class="menu-panel grupo-panel panel-{m}"', "</nav>")
+    if 'href="datos-destacados"' not in tramo(panel("temas"), '<div class="mp-pie">', "</div>"):
+        problemas.append("Datos destacados no está en el pie del menú Temas")
+    if 'href="datos-destacados"' in panel("historias"):
+        problemas.append("Datos destacados sigue en Historias (desde el 28 de noviembre de 2026 va en Temas)")
+    if not re.search(r'href="laboratorio".*?<li class="sub"><a href="corte-suprema"', panel("historias"), re.S):
+        problemas.append("la Corte Suprema no va debajo del Laboratorio en Historias")
+    if 'href="./#secciones"' not in panel("temas") or 'href="provincia"' not in panel("provincias"):
+        problemas.append("Temas o Provincias no llevan a su página de entrada desde su menú")
+    if '<div class="prov-filtro" hidden>' not in panel("provincias"):
+        problemas.append("falta el campo que filtra las provincias en el menú Provincias")
     provincias = re.findall(r'href="provincia-([a-z-]+)"', tramo(ref, '<nav class="menu-panel grupo-panel panel-provincias"', "</nav>"))
     for x in provincias:
         if f"provincia-{x}.html" not in html:
