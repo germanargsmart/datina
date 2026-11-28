@@ -41,11 +41,19 @@ Las mismas ideas de `.claude/rules/redaccion.md`, pasadas al inglés. Van en una
 1. **Cada oración dice un dato**: una cifra, un lugar, un período o una fuente. Ninguna oración presenta lo que viene ("This chart shows...", "It's worth noting that..."). La excepción es la bajada de cada página, que dice qué hay en ella, como en castellano.
 2. **Palabras que no se usan**, controladas por la prueba en el texto visible: *delve, landscape, tapestry, crucial, pivotal, robust, vibrant, notably, underscore, showcase, testament, realm, multifaceted, navigate, key role, not only ... but also, in today's*. Tampoco la raya larga (—) en los textos que arma el código.
 3. **Títulos en pregunta concreta**, con mayúscula solo al comienzo: "Where do registered private-sector jobs pay the most?". Nunca "Discover", "Explore" ni "Uncover".
-4. **Números y fechas**: `1,234.5`, `7.5%`, "4,094,579 pesos", "July 2026", "the second quarter of 2026" en el texto y "Q2 2026" en rótulos, cuadros y descripciones largas, para no repetir "quarter".
-5. **Los menús**: Historias es *Stories* y Artículos, *Articles*, para que el menú no se nombre a sí mismo.
-6. **Términos fijos** (glosario, como `TERMINOS`): CABA es *Buenos Aires City*. La provincia de Buenos Aires es *Buenos Aires Province* donde puede confundirse. Aglomerados: *urban areas*. Partidos del Gran Buenos Aires: *Greater Buenos Aires suburbs*. Asalariados registrados: *registered employees*. Desocupación: *unemployment*. Las 24 jurisdicciones: *the 24 jurisdictions*. INDEC, EPH, SIPA y ANSES quedan con su sigla y su nombre en inglés la primera vez. Aguinaldo y coparticipación, con su explicación la primera vez.
+4. **Números y fechas**: `1,234.5`, `7.5%`, "4,094,579 pesos", "July 2026", "the second quarter of 2026" en el texto y "Q2 2026" en rótulos, cuadros y descripciones largas, para no repetir "quarter". "The four quarters through Q2 2026" (en Estados Unidos, *through* y no *to*). Desde 10, siempre en números ("12 months", nunca "twelve months"). Los salarios dicen que son por mes ("a month", "monthly"): en inglés, *salary* se lee como anual. "Adjusted for inflation", no "real".
+5. **Los menús**: Historias es *Stories* y Artículos, *Articles*, para que el menú no se nombre a sí mismo. Con la revisión del editor: Curiosidades, *Odd facts* (*curiosities* es un falso amigo). Departamentos, *Departments (counties)*. Justicia, *Justice*. Sector externo, *External sector* (*Trade* deja afuera la balanza de pagos y las reservas, y se confunde con *Trade routes*). Ordenar las 24, *Rank the 24 jurisdictions*. Cómo se hace, *How we make it*. Las migas, `aria-label="Breadcrumb"`.
+6. **Términos fijos** (glosario, como `TERMINOS`): CABA es *Buenos Aires City*. La provincia de Buenos Aires es *Buenos Aires Province* donde puede confundirse, y siempre en las listas y los gráficos de las 24, que llevan también a CABA. En los rótulos cortos, *Greater BA suburbs*. Aglomerados: *urban areas*. Partidos del Gran Buenos Aires: *Greater Buenos Aires suburbs*. Asalariados registrados: *registered employees*. Desocupación: *unemployment*. Las 24 jurisdicciones: *the 24 jurisdictions*. INDEC, EPH, SIPA y ANSES quedan con su sigla y su nombre en inglés la primera vez en cada ficha, que se puede leer sola (INDEC, *National Institute of Statistics and Censuses*. SIPA, *Integrated Argentine Pension System*, y en el texto, siempre *social security registry*, con un solo nombre). Aguinaldo (*a mandatory bonus of half a month's pay*) y coparticipación (*Argentina's federal revenue sharing*), con su explicación la primera vez en cada ficha.
 7. **Correlación no es causalidad**, igual que en castellano: "Cómo leer un cruce" y "Límites de estos datos" tienen su versión.
 8. **Revisión**: la prueba controla las palabras prohibidas, que no quede castellano a la vista (salvo los nombres propios) y que cada cifra de la página en inglés sea la misma que la de la página en castellano.
+
+### Primera revisión del editor (28 de noviembre de 2026)
+
+El agente `editor-ingles` revisó los 165 textos de la muestra y marcó 28 problemas: 128 textos quedaron bien. Lo que enseñó va en las reglas de arriba. Los más serios: una cifra destacada sin la medida ni el período, "por todo concepto" traducido como *from all sources* (que dice otra cosa), Buenos Aires al lado de *Buenos Aires City* en las barras, INDEC sin su nombre, el aguinaldo sin explicación en la vista inicial y *salary* sin decir que es por mes. Las correcciones se escriben en la etapa 1, en los textos de verdad: la muestra queda como estaba, como registro.
+
+Encontró también dos problemas del castellano, para arreglar aparte:
+- La nota de los salarios (`salarios-nota`, `scripts/partes/trabajo.js`) dice "antes de los aportes y las contribuciones". El salario bruto es antes de los aportes del trabajador, pero nunca incluye las contribuciones del empleador.
+- La bajada de Trabajo nombra el empleo, el salario, la antigüedad, el seguro de desempleo y las exportaciones, y no nombra la desocupación ni la informalidad.
 
 ## Pruebas nuevas
 
@@ -66,14 +74,16 @@ Un PR por vez, como siempre.
 4. **Los artículos**, de a varios por PR: son la parte más larga.
 5. **Las herramientas** (Cruces, Rutas comerciales, Migración interna, Elecciones por mesa), solo si el autor las quiere en inglés.
 
-## Decisiones del autor
+## Decisiones del autor (28 de noviembre de 2026)
 
-1. **Alcance.** Opciones: (a) todo el sitio, por etapas, (b) los temas, las provincias y Datos destacados, sin artículos ni herramientas por ahora, (c) solo la portada y las provincias. Recomendación: (b), y los artículos después.
-2. **Inglés de Estados Unidos o británico.** Recomendación: Estados Unidos (USAFacts, AP), que es el de la muestra.
-3. **El nombre de CABA.** *Buenos Aires City* (la muestra), *City of Buenos Aires* o *CABA*.
-4. **El lema.** *The 24 Argentinas in numbers* (la muestra) u otro.
-5. **Quién revisa el inglés.** El autor, una persona de habla inglesa antes de publicar cada etapa, o solo las pruebas y la lectura de Claude.
-6. **El botón.** Dónde va ("EN" junto a la lupa en la barra, o en el pie) y si se abre solo según el idioma del navegador (recomendación: no, siempre a mano).
-7. **Tablas, API, MCP y `llms.txt`.** En castellano (recomendación) o también en inglés.
-8. **Suicidio.** Las fichas de suicidio con las líneas de ayuda argentinas y la aclaración de que atienden en castellano (recomendación), o fuera de la edición en inglés.
-9. **El bot de Telegram**, que era la próxima tarea del plan (aprobado el 23 de noviembre de 2026): antes o después de la etapa 1 del inglés. Con la regla de un solo frente, no van a la vez.
+El autor contestó las nueve el mismo día:
+
+1. **Alcance**: los temas, las 24 provincias y Datos destacados. Los artículos y las herramientas, más adelante. Las etapas 4 y 5 quedan para después.
+2. **Inglés de Estados Unidos**, que va con la bandera del botón.
+3. **CABA** es *Buenos Aires City*.
+4. **El lema** es *Argentina, province by province* (la muestra decía otro).
+5. **Quién revisa**: un agente editor con el oficio de The New York Times y The New Yorker, que el autor pidió crear si no había uno. No había: es `.claude/agents/editor-ingles.md`, en solo lectura y con el modelo más fuerte. Compara cada texto con su original en castellano (fidelidad, cifras, "AI slop", estilo periodístico, glosario y lectores de afuera) y propone una reescritura que conserva las variables. Revisa cada etapa antes de unirla. Toma la disciplina de esos medios, no sus rarezas (sin diéresis, y las cifras siempre en números). No reemplaza a una persona de habla inglesa: si algún día hay una, lee antes de publicar.
+6. **El botón**: junto a la lupa, "ESP" con la bandera argentina y "EN" con la de Estados Unidos. Siempre a mano, sin cambiar solo según el idioma del navegador. Las banderas van con el texto al lado: el nombre del botón para lectores de pantalla es el idioma ("English", "Español"), no el país.
+7. **Tablas, API, MCP y `llms.txt`**: quedan en castellano. En inglés, "Ver tabla" muestra los encabezados en inglés.
+8. **Suicidio**: las fichas van en inglés con las mismas reglas, las líneas de ayuda argentinas y la aclaración de que atienden en castellano.
+9. **Primero el inglés**: el bot de Telegram espera a que se una la etapa 1 (regla de un solo frente).
