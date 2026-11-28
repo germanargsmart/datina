@@ -7,6 +7,7 @@
 - democracia_latinobarometro.csv: los porcentajes de la Argentina en cada oleada, que escribe scripts/democracia_latinobarometro.py.
 - democracia_latinobarometro_regiones.csv: el país y las seis regiones del INDEC por período, del mismo programa.
 - democracia_lapop.csv y democracia_lapop_regiones.csv: lo mismo de LAPOP, que escribe scripts/democracia_lapop.py.
+- democracia_pew.csv: la Argentina en cada encuesta de Pew, que escribe scripts/democracia_pew.py.
 
 Uso: python scripts/prueba_democracia.py (termina con 1 y dice qué falla).
 """
@@ -135,6 +136,28 @@ def controlar_lapop(filas):
     return problemas
 
 
+def controlar_pew(filas):
+    """Pew por encuesta: sin repetidas, la cifra publicada a menos de un punto y nada de composición religiosa en 2024 y 2025."""
+    problemas = []
+    claves = Counter((r["anio"], r["encuesta"], r["indicador"]) for r in filas)
+    problemas += [f"Pew repetida: {k}" for k, n in claves.items() if n > 1]
+    for r in filas:
+        donde = f"Pew {r['anio']} {r['encuesta']} {r['indicador']}"
+        if r["encuesta"] not in ("Global Attitudes", "Religion in Latin America") or r["territorio"] != "Argentina":
+            problemas.append(f"{donde}: encuesta o territorio desconocido")
+        if not 0 <= float(r["porcentaje"]) <= 100 or not int(r["casos"]) <= int(r["casos_encuesta"]):
+            problemas.append(f"{donde}: porcentaje o casos fuera de lugar")
+        if r["publicado"] and abs(float(r["porcentaje"]) - float(r["publicado"])) > 1:
+            problemas.append(f"{donde}: da {r['porcentaje']} y Pew publica {r['publicado']}")
+        if r["anio"] in ("2024", "2025") and r["indicador"] in ("religion_catolica", "religion_evangelica", "sin_religion"):
+            problemas.append(f"{donde}: Pew marca la religión de esa base como NOT FOR POINT ESTIMATES")
+        if not r["universo"] or not r["archivo"]:
+            problemas.append(f"{donde}: falta el universo o el archivo")
+    if sum(1 for r in filas if r["publicado"]) < 19:
+        problemas.append("Pew: hay menos de 19 cifras comparadas con lo publicado")
+    return problemas
+
+
 def controlar_regiones(filas, fuente="Latinobarómetro", periodos=PERIODOS_LB, indicadores=INDICADORES_LB, faltan=frozenset()):
     """Las seis regiones y el país en cada período y pregunta, con su mínimo de casos, y los casos que cierran con el país.
 
@@ -191,7 +214,7 @@ def main():
     problemas = (controlar_encuestas(leer("democracia_encuestas.csv")) + controlar_vdem(leer("democracia_vdem.csv"))
                  + controlar_latinobarometro(leer("democracia_latinobarometro.csv"))
                  + controlar_regiones(leer("democracia_latinobarometro_regiones.csv"))
-                 + controlar_lapop(leer("democracia_lapop.csv"))
+                 + controlar_lapop(leer("democracia_lapop.csv")) + controlar_pew(leer("democracia_pew.csv"))
                  + controlar_regiones(leer("democracia_lapop_regiones.csv"), "LAPOP", PERIODOS_LAPOP, INDICADORES_LAPOP, FALTAN_LAPOP))
     # el control tiene que marcar una tabla rota: una fila sin documento y una repetida
     rota = leer("democracia_encuestas.csv")
@@ -211,6 +234,13 @@ def main():
     rota[0] = dict(rota[0], margen="0")
     if len(controlar_lapop(rota)) < 2:
         problemas.append("el control de LAPOP no marca la ronda telefónica sin aviso ni un margen roto")
+    # y una de Pew con una cifra lejos de lo publicado y la religión de 2024
+    rota = leer("democracia_pew.csv")
+    con_publicado = next(i for i, r in enumerate(rota) if r["publicado"])
+    rota[con_publicado] = dict(rota[con_publicado], porcentaje=str(float(rota[con_publicado]["publicado"]) + 3))
+    rota.append(dict(rota[0], anio="2024", encuesta="Global Attitudes", indicador="sin_religion"))
+    if len(controlar_pew(rota)) < 2:
+        problemas.append("el control de Pew no marca una cifra lejos de lo publicado ni la religión de 2024")
     for p in problemas:
         print(p)
     print("Democracia y creencias:", "bien" if not problemas else f"{len(problemas)} problemas")

@@ -181,7 +181,7 @@ En V-Dem revisa los años seguidos y que cada valor quede dentro de su banda. Ta
 **Lo que se bajó el 28 de noviembre de 2026**, con la aprobación del autor, a una carpeta fuera del repositorio:
 
 - **LAPOP, nueve rondas de la Argentina.** Al bajar, se aceptó el acuerdo de uso de LAPOP: investigación sin fines comerciales, no pasar las bases completas a otros y citar cada ronda. Datina publica solo agregados. Las rondas 2008, 2010, 2012, 2014, 2016/17, 2018/19 y 2021 salen del repositorio viejo (`lapop.app.vanderbilt.edu/datasets/get/ARCHIVO`). La de 2023 y el archivo regional de 2026 (25.277 casos, 1.031 de la Argentina) salen del sitio nuevo del CGD, como usuario gratis ("Free User", `vanderbilt.edu/center-for-global-democracy/data/?lp_download=NÚMERO`). Cada archivo tiene su DOI en la página de la ronda. La de 2023 trae también su informe técnico y el cuestionario.
-- **Pew, desde la ARDA** (Association of Religion Data Archives), que publica las bases de Pew sin cuenta, con dos condiciones: citar a la ARDA y a quien hizo la encuesta, y no redistribuir los archivos. Se bajaron "Religion in Latin America, 2014" (RELLA13, 1.512 casos de la Argentina, con ponderador `weight`) y once encuestas de primavera de Global Attitudes con la Argentina: 2009, 2010, 2013, 2014, 2015, 2017, 2018, 2019, 2023, 2024 y 2025 (de 800 a 1.035 casos cada una). Pew pide además su descargo ("Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here").
+- **Pew, desde la ARDA** (Association of Religion Data Archives), que publica las bases de Pew sin cuenta. Al bajar se aceptan dos textos. El de la ARDA pide citarla junto a quien hizo la encuesta. El de Pew (la licencia de uso de las bases que Pew donó a la ARDA) es más estricto: da el uso solo para investigación o uso personal sin fines comerciales, no deja pasar los datos a nadie, y permite "incorporar porciones limitadas" de los datos en publicaciones de investigación o periodísticas, con la cita de Pew, sin atribuirle a Pew una posición política y, si hay recomendaciones de política, con su descargo. Datina publica solo porcentajes, sin fines comerciales, con la cita: es la lectura más cercana a "porciones limitadas". La licencia termina cuando termina el uso, y entonces hay que borrar las bases. Se bajaron "Religion in Latin America, 2014" (RELLA13, 1.512 casos de la Argentina, con ponderador `weight`) y once encuestas de primavera de Global Attitudes con la Argentina: 2009, 2010, 2013, 2014, 2015, 2017, 2018, 2019, 2023, 2024 y 2025 (de 800 a 1.035 casos cada una). Pew pide además su descargo ("Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here").
 - **Lo que falta de Pew**: 2002, 2007 y 2008 no están en la ARDA, y 2026 todavía no salió. Para esas hace falta la cuenta de Pew. El formulario de Pew tiene una verificación contra robots, que tiene que pasar el autor en su navegador.
 
 ## Latinobarómetro desde los microdatos (28 de noviembre de 2026)
@@ -266,7 +266,7 @@ Cada fila trae el porcentaje, el promedio de la escala, el margen, los casos, el
 - Los períodos se fijaron antes de mirar los resultados, de a tres rondas cara a cara: 2008-2012, 2014-2019 y 2023-2026.
 - **2021 queda fuera de las regiones**: fue telefónica, con otro marco, y la base no trae la provincia.
 - **La región sale de la provincia de cada persona, no del estrato de LAPOP**, que cambia entre rondas. La Pampa está en el estrato de Buenos Aires en 2012 y en el de Centro en 2014, y La Rioja en Cuyo en 2008. El estrato se usa como control: si no es compatible con la región, el programa frena.
-- En Buenos Aires, el municipio dice si es de los 24 partidos (`datos/manual/democracia_lapop_lugares.csv`, 76 filas: los partidos y las localidades que nombran algunas rondas, como Banfield o San Justo). En 2012 a 2019 la división de LAPOP entre "AMBA" y "Provincia de Buenos Aires" coincide con los 24 partidos. En 2008 y 2010, Pilar, Escobar, Campana, Zárate, La Plata y General Pueyrredón van a la Pampeana. En 2008 el municipio Avellaneda reúne también a los 127 casos de la Capital, que se separan por el tamaño del lugar ("Capital Nacional").
+- En Buenos Aires, el municipio dice si es de los 24 partidos (`datos/manual/democracia_lapop_lugares.csv`, 74 filas: los partidos y las localidades que nombran algunas rondas, como Banfield o San Justo). En 2012 a 2019 la división de LAPOP entre "AMBA" y "Provincia de Buenos Aires" coincide con los 24 partidos. En 2008 y 2010, Pilar, Escobar, Campana, Zárate, La Plata y General Pueyrredón van a la Pampeana. En 2008 el municipio Avellaneda reúne también a los 127 casos de la Capital, que se separan por el tamaño del lugar ("Capital Nacional").
 - Patagones va en la Pampeana, porque LAPOP lo anota en Buenos Aires. En Latinobarómetro va en Río Negro, porque esa encuesta lo anota así.
 - **La muestra de LAPOP sí está estratificada por región**, a diferencia de Latinobarómetro, pero no todas las provincias entran en cada ronda. Por ejemplo, la Patagonia de 2014-2019 es solo Neuquén y Río Negro. Cada fila dice de qué provincias salen sus casos.
 - Cuatro celdas quedan sin cifra por tener menos de 100 casos: la Patagonia en confianza en las elecciones de 2008-2012 (70 casos, solo de 2012) y en confianza en la Iglesia, católicos y sin religión de 2023-2026 (unos 72, solo de 2023).
@@ -281,3 +281,31 @@ Cada fila trae el porcentaje, el promedio de la escala, el margen, los casos, el
 - en las regiones, lo mismo que en Latinobarómetro, salvo las cuatro celdas sin cifra, anotadas en la prueba.
 
 También rompe la tabla a propósito y controla que lo marque.
+
+## Pew desde los microdatos (28 de noviembre de 2026)
+
+`scripts/democracia_pew.py --fuentes CARPETA` lee doce bases de Pew bajadas de la ARDA y deja `datos/manual/democracia_pew.csv`: 53 filas, una por encuesta y pregunta. Las bases son "Religion in Latin America" (2013-14) y las encuestas de primavera de Global Attitudes con la Argentina: 2009, 2010, 2013, 2014, 2015, 2017, 2018, 2019, 2023, 2024 y 2025.
+
+- **La base son todas las personas encuestadas**, con "no sabe" dentro del denominador y el ponderador de Pew, como en sus informes.
+- **Reproduce lo publicado.** Las 19 cifras que Pew publicó para la Argentina y que están en estas bases dan a menos de un punto: seis de religión de 2013-14, la satisfacción de 2017 a 2025, la libertad de prensa, de expresión y de internet de 2019 y 2024, y la importancia de la religión de 2024. Si una se separa más de un punto, el programa frena. La columna `publicado` dice cuál es.
+- **Cinco cifras publicadas no están en las bases de la ARDA**: la satisfacción de 2013 (57%) y las cuatro libertades de 2015. Quedan como cifras publicadas en `democracia_encuestas.csv`.
+- **Lo nuevo, que Pew no publicó para la Argentina**:
+  - la importancia de la religión en 2009, 2010, 2015, 2017, 2018, 2019, 2023 y 2025;
+  - los católicos y los sin religión de 2009 a 2023, y los evangélicos de 2014 a 2023;
+  - la libertad religiosa de 2019.
+- **La composición religiosa de 2024 y 2025 no se calcula.** Pew marca esas variables "NOT FOR POINT ESTIMATES" en la base pública. Para 2024 vale la cifra publicada (58% católicos, 24% sin religión).
+- **Cortes de pregunta** (decisión 7):
+  - de 2009 a 2013, Global Attitudes pregunta si la persona se considera católica, de otra religión cristiana, de otra religión o de ninguna;
+  - desde 2014 pregunta cuál es su religión actual, con una lista. Los sin religión son "ninguna" en la primera forma, y ateos, agnósticos y "nada en particular" en la segunda.
+- **Global Attitudes y "Religion in Latin America" no dan lo mismo el mismo año.** En 2013-14 los católicos son 71,5% en la de religión (1.512 casos) y entre 73,6% y 76,9% en las de primavera de 2013 y 2014. Los sin religión, 10,9% contra 13,9% y 11,7%. Son encuestas distintas, con otra pregunta y otra muestra: no se unen en una línea.
+- **Las muestras de cada año:**
+
+Todas son cara a cara, de 18 años o más. Lo que cambia es qué parte del país queda fuera, y cada fila lo dice en `universo`. De 2014 a 2025 sale de la base de métodos de Pew por país (`https://www.pewresearch.org/wp-json/prc-api/v2/interactive?slug=international-methodology-database`). Lo anterior sale de la metodología de cada informe: 2009 y 2010 del informe de cada año, 2013 de "Worldwide, many see belief in God as essential to morality" (2014) y "Religion in Latin America" de su apéndice A.
+  - 2009 y 2010: muestra nacional, sin exclusiones declaradas.
+  - 2013 a 2017: sin la población rural dispersa (8,8% en 2013 y 6,5% en 2014).
+  - 2018 y 2019: también sin la población en instituciones (2018) o las localidades menos pobladas (2019). La base de Pew da el mismo campo para los dos años (22 de mayo a 10 de julio), que puede ser un error de la base.
+  - 2023: además, sin el Gran Salta, por una emergencia sanitaria.
+  - 2025: sin los municipios poco poblados, las zonas fuera de un municipio y las viviendas colectivas.
+  - "Religion in Latin America": el 99% de la población adulta, sin Tierra del Fuego, zonas inaccesibles o poco pobladas ni pueblos de menos de 400 habitantes.
+
+`prueba_democracia.py` controla que no haya filas repetidas, que cada cifra publicada quede a menos de un punto, que no haya composición religiosa en 2024 ni 2025 y que cada fila diga su universo y su archivo. También rompe la tabla a propósito y controla que lo marque.
