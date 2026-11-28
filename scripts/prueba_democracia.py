@@ -7,6 +7,7 @@
 - democracia_latinobarometro.csv: los porcentajes de la Argentina en cada oleada, que escribe scripts/democracia_latinobarometro.py.
 - democracia_latinobarometro_regiones.csv: el país y las seis regiones del INDEC por período, del mismo programa.
 - democracia_lapop.csv y democracia_lapop_regiones.csv: lo mismo de LAPOP, que escribe scripts/democracia_lapop.py.
+- democracia_latinobarometro_zonas.csv y democracia_lapop_zonas.csv: las mismas dos encuestas en las cuatro zonas de Pew.
 - democracia_pew.csv y democracia_pew_regiones.csv: la Argentina en cada encuesta de Pew y sus cuatro zonas por período, que
   escribe scripts/democracia_pew.py.
 
@@ -233,6 +234,10 @@ def main():
                  + controlar_lapop(leer("democracia_lapop.csv")) + controlar_pew(leer("democracia_pew.csv"))
                  + controlar_regiones(leer("democracia_pew_regiones.csv"), "Pew", PERIODOS_PEW, INDICADORES_PEW_REG,
                                       regiones_esperadas=ZONAS_PEW, sin_datos=SIN_DATOS_PEW)
+                 + controlar_regiones(leer("democracia_latinobarometro_zonas.csv"), "Latinobarómetro por zona",
+                                      regiones_esperadas=ZONAS_PEW)
+                 + controlar_regiones(leer("democracia_lapop_zonas.csv"), "LAPOP por zona", PERIODOS_LAPOP, INDICADORES_LAPOP,
+                                      regiones_esperadas=ZONAS_PEW)
                  + controlar_regiones(leer("democracia_lapop_regiones.csv"), "LAPOP", PERIODOS_LAPOP, INDICADORES_LAPOP, FALTAN_LAPOP))
     # el control tiene que marcar una tabla rota: una fila sin documento y una repetida
     rota = leer("democracia_encuestas.csv")

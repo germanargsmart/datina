@@ -51,6 +51,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 MANUAL = RAIZ / "datos" / "manual"
 SALIDA = MANUAL / "democracia_latinobarometro.csv"
 SALIDA_REGIONES = MANUAL / "democracia_latinobarometro_regiones.csv"
+SALIDA_ZONAS = MANUAL / "democracia_latinobarometro_zonas.csv"
 LUGARES = MANUAL / "democracia_latinobarometro_lugares.csv"
 CORRECCIONES = MANUAL / "democracia_latinobarometro_correcciones.csv"
 PUBLICADAS = MANUAL / "democracia_encuestas.csv"
@@ -76,7 +77,14 @@ OLEADAS_SIN_REGION = {
           "anotadas en Cuyo o en Santa Cruz): con lo que trae la base no se pudo determinar cuál de las dos está bien",
 }
 MINIMO = 100
+ENCABEZADO_REGIONES = ["periodo", "oleadas", "territorio", "indicador", "porcentaje", "casos", "casos_territorio", "pais_mismas_oleadas",
+                       "provincias", "casos_sin_region"]
 REGIONES = ["Gran Buenos Aires", "Pampeana", "Noroeste", "Noreste", "Cuyo", "Patagonia"]
+# las cuatro zonas de Pew, para mostrar las tres encuestas en el mismo mapa (democracia_pew.py): el Norte junta el Noroeste y el
+# Noreste, y el Sur, Cuyo y la Patagonia
+ZONAS = ["AMBA", "Centro", "Norte", "Sur"]
+ZONA_DE_REGION = {"Gran Buenos Aires": "AMBA", "Pampeana": "Centro", "Noroeste": "Norte", "Noreste": "Norte", "Cuyo": "Sur",
+                  "Patagonia": "Sur"}
 # las regiones del INDEC (EPH). El Gran Buenos Aires es la CABA y los 24 partidos del conurbano: el resto de Buenos Aires es Pampeana
 REGION_DE = {"CABA": "Gran Buenos Aires", "Buenos Aires": "Pampeana", "Córdoba": "Pampeana", "Entre Ríos": "Pampeana", "La Pampa": "Pampeana",
              "Santa Fe": "Pampeana", "Catamarca": "Noroeste", "Jujuy": "Noroeste", "La Rioja": "Noroeste", "Salta": "Noroeste",
@@ -214,7 +222,7 @@ def asignar_regiones(datos, anio, lugares, correcciones, usadas):
     return regiones, provincias
 
 
-def por_region(oleadas):
+def por_region(oleadas, zonas=False):
     """Junta las oleadas de cada período: una fila por período, territorio y pregunta, con la proporción que la resume.
 
     Una región puede no tener casos en todas las oleadas de su período (el Noreste de 1997-2002 sale de 2001 y 2002). Por eso cada
@@ -224,6 +232,8 @@ def por_region(oleadas):
     filas, sin_cifra = [], []
     for periodo, anios in PERIODOS.items():
         todas = pd.concat([oleadas[a].assign(anio=a, peso=oleadas[a].peso / oleadas[a].peso.mean()) for a in anios])
+        if zonas:
+            todas = todas.assign(region=todas.region.map(lambda r: ZONA_DE_REGION.get(r, "")))
         for ind, (es, nombre) in RESUMEN.items():
             con = todas[todas.anio.isin([a for a in anios if ind in oleadas[a]])]
             if con.empty:
@@ -231,7 +241,7 @@ def por_region(oleadas):
             con = con.assign(si=con[ind].map(es))
             sin_region = int((con.region == "").sum())
             pais_oleada = {a: h.peso[h.si].sum() / h.peso.sum() for a, h in con.groupby("anio")}
-            for territorio in ["Argentina"] + REGIONES:
+            for territorio in ["Argentina"] + (ZONAS if zonas else REGIONES):
                 g = con if territorio == "Argentina" else con[con.region == territorio]
                 if len(g) < MINIMO:
                     sin_cifra.append(f"{periodo} {territorio} {nombre}: {len(g)} casos")
@@ -286,6 +296,7 @@ def main():
     if sobran:
         sys.exit(f"{CORRECCIONES.name} tiene filas que no corresponden a ningún caso: {sorted(sobran)}")
     regionales, sin_cifra = por_region(oleadas)
+    zonales, sin_cifra_zonas = por_region(oleadas, zonas=True)
 
     with open(SALIDA, "w", newline="\n", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -293,11 +304,17 @@ def main():
         w.writerows(filas)
     with open(SALIDA_REGIONES, "w", newline="\n", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["periodo", "oleadas", "territorio", "indicador", "porcentaje", "casos", "casos_territorio", "pais_mismas_oleadas",
-                    "provincias", "casos_sin_region"])
+        w.writerow(ENCABEZADO_REGIONES)
         w.writerows(regionales)
     print(f"{SALIDA.name}: {len(filas)} filas. Las 24 oleadas coinciden con el Informe 2024, salvo {len(DIFERENCIAS)} anotadas en DIFERENCIAS")
     print(f"{SALIDA_REGIONES.name}: {len(regionales)} filas en {len(PERIODOS)} períodos")
+    with open(SALIDA_ZONAS, "w", newline="\n", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(ENCABEZADO_REGIONES)
+        w.writerows(zonales)
+    print(f"{SALIDA_ZONAS.name}: {len(zonales)} filas, en las cuatro zonas de Pew")
+    for s in sin_cifra_zonas:
+        print(f"  zonas, sin cifra, menos de {MINIMO} casos: {s}")
     for s in sin_cifra:
         print(f"  sin cifra, menos de {MINIMO} casos: {s}")
 

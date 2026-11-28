@@ -51,6 +51,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 MANUAL = RAIZ / "datos" / "manual"
 SALIDA = MANUAL / "democracia_lapop.csv"
 SALIDA_REGIONES = MANUAL / "democracia_lapop_regiones.csv"
+SALIDA_ZONAS = MANUAL / "democracia_lapop_zonas.csv"
 LUGARES = MANUAL / "democracia_lapop_lugares.csv"
 PUBLICADAS = MANUAL / "democracia_encuestas.csv"
 ARGENTINA = 17
@@ -76,7 +77,14 @@ RONDAS_SIN_REGION = {
 # fijados el 28 de noviembre de 2026, de a tres rondas cara a cara (dos la última), sin mirar los resultados
 PERIODOS = {"2008-2012": [2008, 2010, 2012], "2014-2019": [2014, 2017, 2019], "2023-2026": [2023, 2026]}
 MINIMO = 100
+ENCABEZADO_REGIONES = ["periodo", "oleadas", "territorio", "indicador", "porcentaje", "margen", "casos", "casos_territorio",
+                       "pais_mismas_oleadas", "provincias", "casos_sin_region"]
 REGIONES = ["Gran Buenos Aires", "Pampeana", "Noroeste", "Noreste", "Cuyo", "Patagonia"]
+# las cuatro zonas de Pew, para mostrar las tres encuestas en el mismo mapa (democracia_pew.py): el Norte junta el Noroeste y el
+# Noreste, y el Sur, Cuyo y la Patagonia
+ZONAS = ["AMBA", "Centro", "Norte", "Sur"]
+ZONA_DE_REGION = {"Gran Buenos Aires": "AMBA", "Pampeana": "Centro", "Noroeste": "Norte", "Noreste": "Norte", "Cuyo": "Sur",
+                  "Patagonia": "Sur"}
 REGION_DE = {"CABA": "Gran Buenos Aires", "Buenos Aires": "Pampeana", "Córdoba": "Pampeana", "Entre Ríos": "Pampeana", "La Pampa": "Pampeana",
              "Santa Fe": "Pampeana", "Catamarca": "Noroeste", "Jujuy": "Noroeste", "La Rioja": "Noroeste", "Salta": "Noroeste",
              "Santiago del Estero": "Noroeste", "Tucumán": "Noroeste", "Chaco": "Noreste", "Corrientes": "Noreste", "Formosa": "Noreste",
@@ -255,13 +263,15 @@ def por_ronda(datos, anio, archivo):
     return filas, calc
 
 
-def por_region(rondas):
+def por_region(rondas, zonas=False):
     """Como en Latinobarómetro: una fila por período, territorio y pregunta, y cada región con el país en sus mismas rondas."""
     filas, sin_cifra = [], []
     for periodo, anios in PERIODOS.items():
         todas = pd.concat([rondas[a].assign(anio=a, peso=rondas[a].peso / rondas[a].peso.mean(),
                                             estrato=f"{a}-" + rondas[a].estrato, upm=f"{a}-" + rondas[a].upm) for a in anios],
                           ignore_index=True)
+        if zonas:
+            todas = todas.assign(region=todas.region.map(lambda r: ZONA_DE_REGION.get(r, "")))
         for var, (ind, es, _) in RESUMEN.items():
             if var not in todas:
                 continue
@@ -271,7 +281,7 @@ def por_region(rondas):
             con = con.assign(si=es(con[var]))
             sin_region = int((con.region == "").sum())
             pais_ronda = {a: h.peso[h.si].sum() / h.peso.sum() for a, h in con.groupby("anio")}
-            for territorio in ["Argentina"] + REGIONES:
+            for territorio in ["Argentina"] + (ZONAS if zonas else REGIONES):
                 dominio = (con.region == territorio) if territorio != "Argentina" else pd.Series(True, index=con.index)
                 g = con[dominio]
                 if len(g) < MINIMO:
@@ -323,7 +333,9 @@ def main():
     sobran = set(lugares) - usados
     if sobran:
         sys.exit(f"{LUGARES.name} tiene municipios sin casos: {sorted(sobran)}")
-    regionales, sin_cifra = por_region({a: rondas[a] for a in sorted({a for v in PERIODOS.values() for a in v})})
+    con_region = {a: rondas[a] for a in sorted({a for v in PERIODOS.values() for a in v})}
+    regionales, sin_cifra = por_region(con_region)
+    zonales, sin_cifra_zonas = por_region(con_region, zonas=True)
 
     with open(SALIDA, "w", newline="\n", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -332,11 +344,17 @@ def main():
         w.writerows(filas)
     with open(SALIDA_REGIONES, "w", newline="\n", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["periodo", "oleadas", "territorio", "indicador", "porcentaje", "margen", "casos", "casos_territorio",
-                    "pais_mismas_oleadas", "provincias", "casos_sin_region"])
+        w.writerow(ENCABEZADO_REGIONES)
         w.writerows(regionales)
     print(f"{SALIDA.name}: {len(filas)} filas. Las {sum(1 for k in publicadas if k[1] in PUBLICADO)} cifras publicadas por LAPOP coinciden")
     print(f"{SALIDA_REGIONES.name}: {len(regionales)} filas en {len(PERIODOS)} períodos")
+    with open(SALIDA_ZONAS, "w", newline="\n", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(ENCABEZADO_REGIONES)
+        w.writerows(zonales)
+    print(f"{SALIDA_ZONAS.name}: {len(zonales)} filas, en las cuatro zonas de Pew")
+    for s in sin_cifra_zonas:
+        print(f"  zonas, sin cifra, menos de {MINIMO} casos: {s}")
     for s in sin_cifra:
         print(f"  sin cifra, menos de {MINIMO} casos: {s}")
 

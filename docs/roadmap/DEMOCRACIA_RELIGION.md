@@ -334,6 +334,30 @@ Las cuatro zonas no se pueden llevar a las seis regiones, pero lo de antes sí s
 - **Ninguna celda queda debajo de 100 casos.** La más chica es el Sur en libertad de expresión de 2019, con 118.
 - **Sin margen**: las bases de Pew no traen las unidades primarias de todos los años. Con 120 a 350 casos por zona y año, el margen de muestreo simple va de 5 a 9 puntos en un año, y con el diseño es mayor.
 - **Lo que muestra**: el Norte es la zona más católica y la que da más importancia a la religión, y el AMBA la menos. En 2009-2015 el Norte tiene 84% de católicos y 4% sin religión, y el AMBA, 69% y 19%. La satisfacción con la democracia casi no cambia entre zonas: todas quedan a menos de 4 puntos del país. Coincide con Latinobarómetro y el CONICET en que el norte del país es lo más católico.
-- **Para mostrar las tres encuestas en el mismo mapa** hay que llevar Latinobarómetro y LAPOP a las cuatro zonas de Pew: Gran Buenos Aires, Pampeana, Noroeste y Noreste juntos, y Cuyo y Patagonia juntos. Se puede hacer con lo que ya está, si el autor lo quiere. No está hecho.
+- **Para mostrar las tres encuestas en el mismo mapa**, Latinobarómetro y LAPOP también están en las cuatro zonas ("Las tres encuestas en las cuatro zonas", más abajo).
 
 `prueba_democracia.py` controla las cuatro zonas como las regiones de las otras dos encuestas, salvo la satisfacción y la libertad de expresión de 2009-2015, que Pew no preguntó en esos años.
+
+## Las tres encuestas en las cuatro zonas (28 de noviembre de 2026)
+
+Pedido del autor del 28 de noviembre de 2026: un mapa común para las tres encuestas. Como Pew solo llega a cuatro zonas, Latinobarómetro y LAPOP se llevan a esas mismas zonas, juntando sus regiones del INDEC (`ZONA_DE_REGION`):
+
+- Gran Buenos Aires pasa a AMBA;
+- Pampeana pasa a Centro;
+- Noroeste y Noreste pasan a Norte;
+- Cuyo y Patagonia pasan a Sur.
+
+`democracia_latinobarometro.py` y `democracia_lapop.py` dejan `democracia_latinobarometro_zonas.csv` (100 filas) y `democracia_lapop_zonas.csv` (105 filas). Tienen las mismas columnas, períodos y reglas que sus tablas por región, que no cambian. Ninguna celda queda debajo de 100 casos: las cuatro celdas de la Patagonia de LAPOP que no tenían cifra la tienen en el Sur.
+
+**Dos diferencias de definición:**
+
+- **El AMBA de Pew puede no ser el mismo Gran Buenos Aires.** En 2018 Pew lo llama "AMBA - 25 Partidos", y aquí el Gran Buenos Aires es la CABA y los 24 partidos del INDEC.
+- **No está confirmado dónde pone Pew a La Pampa.** En 2009 y de 2013 a 2015 la pone en la Pampa, es decir en el Centro, igual que aquí.
+
+**Lo que dan las tres juntas:**
+
+- **Católicos.** El Norte es la zona más católica en las tres encuestas: entre 74% y 75%, contra 64% a 66% en el país, en Latinobarómetro 2017-2024, LAPOP 2014-2019 y Pew 2017-2019. El AMBA y el Sur quedan por debajo del país.
+- **Satisfacción con la democracia.** Ninguna zona se separa del país de la misma forma en las tres encuestas. En el último período el Norte da 4 puntos menos que el país en Latinobarómetro, 3 más en LAPOP y 1 menos en Pew. Esas diferencias caben dentro del margen: no hay una geografía de la satisfacción que las tres encuestas confirmen.
+- **Las tres se comparan entre zonas, no en nivel.** Cada encuesta tiene otra pregunta, otro año y otra base (Latinobarómetro y Pew dejan "no sabe" en el denominador, LAPOP no). El mapa común compara cómo se ordenan las zonas dentro de cada encuesta, no el porcentaje de una contra el de otra.
+
+`prueba_democracia.py` controla las dos tablas nuevas como las regiones: las cuatro zonas y el país en cada período y pregunta, el mínimo de casos, que las zonas y los casos sin región den los del país, y que cada zona traiga el país en sus mismos años.
