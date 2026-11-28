@@ -17,7 +17,7 @@ window.DATINA_PARTES.trabajo = () => {
     let m;
     if ((m = s.match(/^(\w+) de (\d{4})$/)) && MES_ES.includes(m[1])) return MES_EN[MES_ES.indexOf(m[1])] + " " + m[2];
     if ((m = s.match(/^(\w+) trimestre de (\d{4})$/))) return `the ${ORD_EN[ORD_ES[m[1]]]} quarter of ${m[2]}`;
-    if ((m = s.match(/^los cuatro trimestres hasta el (\w+) de (\d{4})$/))) return `the four quarters to the ${ORD_EN[ORD_ES[m[1]]]} quarter of ${m[2]}`;
+    if ((m = s.match(/^los cuatro trimestres hasta el (\w+) de (\d{4})$/))) return `the four quarters to Q${ORD_ES[m[1]]} ${m[2]}`;
     return s;
   };
   const perCorto = s => { const m = s.match(/(\w+) trimestre de (\d{4})$/) || s.match(/hasta el (\w+) de (\d{4})$/); return m ? `Q${ORD_ES[m[1]]} ${m[2]}` : per(s); };
@@ -67,7 +67,7 @@ window.DATINA_PARTES.trabajo = () => {
       `${pctE(DSO.pico[1])}, in ${per(DSO.pico[0])}, and the lowest ${pctE(DSO.piso[1])}, in ${per(DSO.piso[0])}. Hiring follows the seasons, ` +
       `so each quarter is best compared with the same quarter of other years.`
     : `On average over ${per(DSO.trimestres)}, ${pctE(DSO.pais)} of people working or looking for work in the 31 urban areas were unemployed: ` +
-      `they wanted a job and could not find one. The rate ranged from ${pctE(DSO.min[1])} in ${nom(DSO.min[0])} to ${pctE(DSO.max[1])} in ${nom(DSO.max[0])}.`;
+      `they were looking for work and had not found any. The rate ranged from ${pctE(DSO.min[1])} in ${nom(DSO.min[0])} to ${pctE(DSO.max[1])} in ${nom(DSO.max[0])}.`;
 
   const notaSalarios = `Average gross pay from all sources (before employee and employer contributions) of registered private-sector employees, counted per job: ` +
     `a person with two jobs counts twice. Each job is counted in the province where the worker is registered. It is an average, not a median, so a few very high ` +
@@ -90,8 +90,8 @@ window.DATINA_PARTES.trabajo = () => {
   const ENC = {
     empleo: {sub: `Registered private-sector employees by province, ${per(em.mes)}`, nota: notaEmpleo},
     salarios: {sub: `Average gross monthly salary of registered private-sector employees, by province, ${per(SA.mes)}`, nota: notaSalarios},
-    desocupacion: {sub: `Unemployment rate in the 31 urban areas of INDEC's household survey (EPH), average of ${per(DSO.trimestres)}, and for all 31 ` +
-      `combined, quarter by quarter, from ${per(DSO.ini)} to ${per(DSO.ultimo)}`, nota: notaDesoc},
+    desocupacion: {sub: `Unemployment rate in the 31 urban areas covered by INDEC's household survey (EPH): each area's average over ${per(DSO.trimestres)}, ` +
+      `and all 31 combined, quarter by quarter, ${perCorto(DSO.ini)} to ${perCorto(DSO.ultimo)}`, nota: notaDesoc},
   };
   Object.entries(ENC).forEach(([k, c]) => {
     const f = document.getElementById("f-" + k);
@@ -132,7 +132,7 @@ window.DATINA_PARTES.trabajo = () => {
       const filas = T.desocupacion_aglomerados.filter(r => r.aglomerado > 0).map(r => ({...r, codigo_indec: "a" + r.aglomerado, territorio: nom(r.nombre)}));
       barrasH(el, {anim: a, data: filas, k: "desocupacion", vf: pctE, af: v => n0(v) + "%", ref: DSO.pais, refLab: `31 urban areas ${pctE(DSO.pais)}`,
         marcar: new Set(), l: 220, lAngosto: 132, corto: d => nomCorto(d.nombre),
-        tip: d => `<b>${nom(d.nombre)}</b><br>${pctE(d.desocupacion)} unemployed, average of ${perCorto(DSO.trimestres).replace(/^Q/, "the four quarters to Q")}` +
+        tip: d => `<b>${nom(d.nombre)}</b><br>${pctE(d.desocupacion)} unemployed, average of ${per(DSO.trimestres)}` +
           (d.desocupacion_ultimo_trimestre != null ? `<br>${perCorto(DSO.ultimo)} alone: ${pctE(d.desocupacion_ultimo_trimestre)}` : `<br>No figure for ${perCorto(DSO.ultimo)}`) +
           `<br>Employment rate: ${pctE(d.empleo)}`});
       el.resaltar = null;
@@ -171,12 +171,16 @@ const UI = {"Sobre los datos": "About the data", "De dónde sale": "Where it com
   "cada 100": "Per 100 residents", "miles": "Employees (thousands)", "miles hace12": "Twelve months earlier (thousands)", "var 12m": "Change, 12 months (%)",
   "poblacion": "Population", "nombre": "Urban area", "desocupacion": "Unemployment (%)", "empleo": "Employment rate (%)", "CABA": "Buenos Aires City",
   "Ver más": "Show more", "Ver en el catálogo": "See it in the catalog", "EPH, 31 aglomerados": "EPH, 31 urban areas",
-  "OCDE: Tasa de desocupación, 2025": "OECD: unemployment rate, 2025",
   "La tabla completa está en el CSV. En cada columna de números, en azul y negrita el 20% de los valores más altos y en gris los que quedan debajo de la mitad.":
     "The full table is in the CSV. In each column of numbers, the top 20% of values are in bold blue and those below the median are in gray."};
+const PATRONES = [[/^OCDE: Tasa de desocupación, (\d{4})$/, "OECD: unemployment rate, $1"]];
+const ARIA = [[/^Gráfico: (.*)\. Los datos están en «Ver tabla», debajo$/, "Chart: $1 The data is under “Show table”, below."],
+  [/^Tabla: /, "Table: "], [/^Qué muestra el gráfico$/, "What the chart shows"], [/^Medida$/, "Measure"], [/^Vista$/, "View"]];
+const conPatron = (t, lista) => { for (const [re, en] of lista) if (re.test(t)) return t.replace(re, en); return null; };
 const interfaz = raiz => {
+  [raiz, ...raiz.querySelectorAll("[aria-label]")].forEach(e => { const a = e.getAttribute?.("aria-label"); const en = a && conPatron(a, ARIA); if (en) e.setAttribute("aria-label", en); });
   const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
-  for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (UI[t]) n.nodeValue = n.nodeValue.replace(t, UI[t]); }
+  for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(), en = UI[t] || conPatron(t, PATRONES); if (en) n.nodeValue = n.nodeValue.replace(t, en); }
   const CL = window.EN_CLAVE && window.EN_CLAVE();
   if (CL) document.querySelectorAll("article.ficha .clave").forEach(c => { const k = CL[c.closest("article").id]; if (k) c.querySelector(".txt").textContent = k[2]; });
 };
