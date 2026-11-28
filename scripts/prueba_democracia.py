@@ -131,7 +131,13 @@ def controlar_regiones(filas):
             problemas.append(f"{donde}: porcentaje o casos fuera de lugar")
         if int(r["casos_territorio"]) < MINIMO_LB:
             problemas.append(f"{donde}: menos de {MINIMO_LB} casos")
-        if r["territorio"] != "Argentina":
+        if r["territorio"] == "Argentina":
+            if r["pais_mismas_oleadas"]:
+                problemas.append(f"{donde}: el país no lleva comparación con el país")
+        else:
+            # la región se compara con el país en sus mismas oleadas: tiene que estar
+            if not r["pais_mismas_oleadas"] or not 0 <= float(r["pais_mismas_oleadas"]) <= 100:
+                problemas.append(f"{donde}: falta el país en las mismas oleadas")
             provincias = sum(int(p.rsplit(" ", 1)[1]) for p in r["provincias"].split(", "))
             if provincias != int(r["casos_territorio"]):
                 problemas.append(f"{donde}: las provincias suman {provincias} casos y la región tiene {r['casos_territorio']}")
@@ -157,8 +163,9 @@ def main():
     # y una tabla por región sin una región ni con una celda chica
     rota = [r for r in leer("democracia_latinobarometro_regiones.csv") if not (r["periodo"] == "2003-2006" and r["territorio"] == "Cuyo")]
     rota[0] = dict(rota[0], casos_territorio="12")
-    if len(controlar_regiones(rota)) < 2:
-        problemas.append("el control no marca una región que falta ni una celda con pocos casos")
+    rota[1] = dict(rota[1], pais_mismas_oleadas="")
+    if len(controlar_regiones(rota)) < 3:
+        problemas.append("el control no marca una región que falta, una celda con pocos casos ni una región sin su comparación")
     for p in problemas:
         print(p)
     print("Democracia y creencias:", "bien" if not problemas else f"{len(problemas)} problemas")

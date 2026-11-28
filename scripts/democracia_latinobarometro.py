@@ -12,8 +12,8 @@ sin ponderar de la respuesta y los del país: anio, territorio, indicador, respu
 
 democracia_latinobarometro_regiones.csv: las seis regiones del INDEC (Gran Buenos Aires, que es la CABA y los 24 partidos del
 conurbano, Pampeana, Noroeste, Noreste, Cuyo y Patagonia) y el país, en cinco períodos de cuatro o cinco oleadas fijados antes de
-mirar los resultados (PERIODOS): periodo, oleadas, territorio, indicador, porcentaje, casos, casos_territorio, provincias,
-casos_sin_region.
+mirar los resultados (PERIODOS): periodo, oleadas, territorio, indicador, porcentaje, casos, casos_territorio,
+pais_mismas_oleadas, provincias, casos_sin_region.
 - Cada persona va a la región de su provincia. La variable de región de la encuesta (REG) manda cuando nombra una región o una
   provincia. La ciudad (CIUDAD) separa el conurbano del resto de Buenos Aires, resuelve las etiquetas que no dicen región
   ("Capital Federal", "Interior del País") y da la provincia.
@@ -28,6 +28,8 @@ casos_sin_region.
   (muy y más bien satisfecho), católicos y confianza en la Iglesia (mucha y algo).
 - La muestra de Latinobarómetro no está diseñada por región, y las ciudades sorteadas cambian en cada oleada: cada fila dice de
   qué oleadas y de qué provincias salen sus casos.
+- Una región puede no tener casos en todas las oleadas de su período: pais_mismas_oleadas es el país en las oleadas de esa región,
+  con el mismo peso de cada oleada. Es la cifra contra la que se compara la región.
 
 Los microdatos no se suben al repositorio ni al sitio (decisión del autor del 28 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md):
 quedan en la carpeta de --fuentes, fuera del repositorio. Lo que sale de acá son agregados.
@@ -71,7 +73,7 @@ OLEADAS_SIN_REGION = {
     1995: "la base no trae región ni ciudad",
     1996: "la región y la ciudad dicen No documentado",
     2020: "la región y la ciudad no coinciden en 180 de los 1.200 casos, y en bloques enteros (personas del Gran Buenos Aires "
-          "anotadas en Cuyo o en Santa Cruz): no se puede saber cuál de las dos está bien",
+          "anotadas en Cuyo o en Santa Cruz): con lo que trae la base no se pudo determinar cuál de las dos está bien",
 }
 MINIMO = 100
 REGIONES = ["Gran Buenos Aires", "Pampeana", "Noroeste", "Noreste", "Cuyo", "Patagonia"]
@@ -213,25 +215,35 @@ def asignar_regiones(datos, anio, lugares, correcciones, usadas):
 
 
 def por_region(oleadas):
-    """Junta las oleadas de cada período: una fila por período, territorio y pregunta, con la proporción que la resume."""
+    """Junta las oleadas de cada período: una fila por período, territorio y pregunta, con la proporción que la resume.
+
+    Una región puede no tener casos en todas las oleadas de su período (el Noreste de 1997-2002 sale de 2001 y 2002). Por eso cada
+    región lleva también el país en las mismas oleadas y con el mismo peso de cada oleada que ella (pais_mismas_oleadas): la
+    comparación con el país se hace contra esa cifra, no contra la fila Argentina del período.
+    """
     filas, sin_cifra = [], []
     for periodo, anios in PERIODOS.items():
         todas = pd.concat([oleadas[a].assign(anio=a, peso=oleadas[a].peso / oleadas[a].peso.mean()) for a in anios])
-        sin_region = int((todas.region == "").sum())
         for ind, (es, nombre) in RESUMEN.items():
             con = todas[todas.anio.isin([a for a in anios if ind in oleadas[a]])]
             if con.empty:
                 continue
+            con = con.assign(si=con[ind].map(es))
+            sin_region = int((con.region == "").sum())
+            pais_oleada = {a: h.peso[h.si].sum() / h.peso.sum() for a, h in con.groupby("anio")}
             for territorio in ["Argentina"] + REGIONES:
                 g = con if territorio == "Argentina" else con[con.region == territorio]
                 if len(g) < MINIMO:
                     sin_cifra.append(f"{periodo} {territorio} {nombre}: {len(g)} casos")
                     continue
-                si = g[g[ind].map(es)]
-                provincias = "" if territorio == "Argentina" else ", ".join(
-                    f"{p} {n}" for p, n in sorted(g.provincia.replace("", "sin provincia").value_counts().items()))
+                provincias, comparacion = "", ""
+                if territorio != "Argentina":
+                    provincias = ", ".join(f"{p} {n}" for p, n in sorted(g.provincia.replace("", "sin provincia").value_counts().items()))
+                    pesos = g.groupby("anio").peso.sum()
+                    comparacion = round(100 * sum(pesos[a] * pais_oleada[a] for a in pesos.index) / pesos.sum(), 4)
                 filas.append([periodo, " ".join(str(a) for a in sorted(g.anio.unique())), territorio, nombre,
-                              round(100 * si.peso.sum() / g.peso.sum(), 4), len(si), len(g), provincias, sin_region])
+                              round(100 * g.peso[g.si].sum() / g.peso.sum(), 4), int(g.si.sum()), len(g), comparacion, provincias,
+                              sin_region])
     return filas, sin_cifra
 
 
@@ -281,7 +293,8 @@ def main():
         w.writerows(filas)
     with open(SALIDA_REGIONES, "w", newline="\n", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["periodo", "oleadas", "territorio", "indicador", "porcentaje", "casos", "casos_territorio", "provincias", "casos_sin_region"])
+        w.writerow(["periodo", "oleadas", "territorio", "indicador", "porcentaje", "casos", "casos_territorio", "pais_mismas_oleadas",
+                    "provincias", "casos_sin_region"])
         w.writerows(regionales)
     print(f"{SALIDA.name}: {len(filas)} filas. Las 24 oleadas coinciden con el Informe 2024, salvo {len(DIFERENCIAS)} anotadas en DIFERENCIAS")
     print(f"{SALIDA_REGIONES.name}: {len(regionales)} filas en {len(PERIODOS)} períodos")
