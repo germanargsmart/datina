@@ -430,7 +430,7 @@ En V-Dem v16 la libertad de religión de la Argentina (`v2clrelig`) baja de 2,55
 
 **Lo que pasó en 2024**, en la base completa (variables `_mean`, `_nr`, `_ord` y `_osp`):
 
-- contestaron nueve expertos, los mismos nueve desde 2021;
+- contestaron nueve expertos, la misma cantidad que desde 2021 (la base no dice si son las mismas personas);
 - en 2023 los nueve respondieron 4, "plenamente": el promedio da 4,00;
 - en 2024 el promedio da 3,89, que con nueve respuestas solo puede ser ocho 4 y un 3. Un experto bajó su respuesta un escalón, de "plenamente" a "en general";
 - la categoría del medio de los expertos (`v2clrelig_ord`) sigue en 4, "plenamente", como todos los años desde 2010;
