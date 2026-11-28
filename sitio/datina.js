@@ -1,4 +1,4 @@
-const parte = nombre => window.DATINA_PARTES?.[nombre]?.();
+const parte = nombre => { window.DATINA_PARTES?.[nombre]?.(); enIngles(nombre); };
 let arrancado = false;
 const SE_VA = new Error("datina: la página se va a otra dirección");
 addEventListener("error", ev => { if (ev.error === SE_VA) { ev.preventDefault(); return; } if (!arrancado) document.querySelectorAll("article.ficha").forEach(f => f.classList.add("visto", "sin-entrada")); });
@@ -9,6 +9,7 @@ if (r.height > 0 && r.bottom > 0 && r.top < innerHeight && +getComputedStyle(f).
 });
 document.documentElement.classList.add("listo");
 const IDIOMA = document.documentElement.lang === "en" ? "en" : "es", RAIZ = IDIOMA === "en" ? "../" : "";
+const enIngles = (momento, obj) => (window.DATINA_EN?.[momento] || []).forEach(f => { const r = f(); if (obj && r) Object.assign(obj, r); });
 const PAGINA = document.body.dataset.pagina || "inicio";
 const TITULO_INICIAL = document.title;
 const SECCION = PAGINA.startsWith("a-") ? "articulos" : document.querySelector("section.pieza") ? "laboratorio" : PAGINA;
@@ -88,7 +89,7 @@ dibujo(a);
 const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(f);
 }).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
 };
-const loc = d3.formatLocale({decimal:",", thousands:".", grouping:[3], currency:["$",""]});
+const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
 const n0 = loc.format(",.0f"), n1 = loc.format(",.1f"), n2 = loc.format(",.2f");
 const fuerza = r => { const a = Math.abs(Number(r.toFixed(2))); return a >= .6 ? "fuerte" : a >= .4 ? "moderada" : a >= .2 ? "débil" : "casi nula"; };
 const RESP = {"fuerte": "Sí.", "moderada": "En parte.", "débil": "Apenas.", "casi nula": "No hay un patrón claro."};
@@ -1289,6 +1290,7 @@ extranjeros: `El RENAPER registra ${n0(MG.renaper.personas)} personas nacidas en
 "mapa-dep-titulo": `¿Cómo varía cada indicador de un departamento a otro?`,
 "mapa-dep": `Cada provincia se divide en departamentos, que en Buenos Aires se llaman partidos y en CABA, comunas: son ${n0(R.departamentos.n)} en todo el país. El mapa reúne datos de varias fuentes: los homicidios, los robos y las muertes viales del Sistema Nacional de Información Criminal (SNIC), la edad de la población según el Registro Nacional de las Personas (RENAPER), el lugar de nacimiento, las viviendas y los hogares según el Censo 2022 del INDEC, las escuelas según el padrón oficial de la Secretaría de Educación y el crecimiento de la población que el INDEC estima hasta ${R.departamentos.pob_fin}. Tocá una provincia para acercarte.`
 };
+enIngles("TX", TX);
 document.querySelectorAll("[data-t]").forEach(el => { if (TX[el.dataset.t]) el.textContent = TX[el.dataset.t]; });
 const textosParte = tx => {
 Object.assign(TX, tx);
@@ -3089,6 +3091,7 @@ return [pct(s.p1), `de lo que importó la Argentina en ${H.anio} vino de ${s.lab
 "f-anios-congreso": [`${n1(AC.top[0].total)} años`, `sumó ${AC.top[0].nombre} en el Congreso desde 1983, más que cualquier otra persona`,
 `sumó ${AC.top[0].nombre}, más que cualquier otra persona`],
 };
+enIngles("CLAVE", CLAVE);
 const ELU = R.elecciones.filter(x => x.vuelta > 0).at(-1);
 const ESP_DIP = Object.keys(CG.dip).sort((a, b) => CG.dip[b] - CG.dip[a]);
 const masMenos = (v, mas, menos) => v < 0 ? menos : mas;
@@ -3367,7 +3370,7 @@ const conTabla = propia || nombre && DIFERIDAS[nombre] || Array.isArray(filas) &
 [...f.querySelectorAll(".panel-pestana[data-vieja]")].some(x => TABLA_PROPIA[x.dataset.vieja]);
 const desc = `aria-describedby="${tituloFicha.id || (tituloFicha.id = f.id + "-tit")}"`;
 const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>Cómo se calcula</a>` : "",
-!f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? "de" : "De"} dónde sale</a>` : ""]
+!f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? "de" : "De"} dónde sale</a>` : ""]
 .filter(Boolean);
 if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(" y ")}</span>`);
 acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">Ver tabla</span></button>` : "") +
@@ -3382,7 +3385,7 @@ const panel = acc.querySelector(".compartir-panel");
 const lbl = a.dataset.panel && a.textContent !== "Descargar tabla (CSV)" ? a.textContent : "Descargar CSV";
 a.className = "boton chico accion"; a.innerHTML = `<span class="lbl">${lbl}</span>`; panel.appendChild(a);
 });
-if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="catalogo#cat-${nombre}" ${desc}><span class="lbl">Ver en el catálogo</span></a>`);
+if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="${RAIZ}catalogo#cat-${nombre}" ${desc}><span class="lbl">Ver en el catálogo</span></a>`);
 pie.appendChild(acc);
 const tablaActiva = () => (([csv, ...otrosCsv].find(a => !a.hidden) || csv).getAttribute("href").match(/datos\/(\w+)\.csv/) || [])[1] || nombre;
 acc.querySelector(".ver-tabla")?.addEventListener("click", async ev => {
@@ -4317,7 +4320,7 @@ const lugar = conProv.size ? 5 - tarjetas.length : indp.length ? 4 : 5;
 const marca = conProv.size ? `<span class="c-lab">Todo el país</span>` : "";
 pais.slice(0, Math.max(0, lugar)).forEach(c => tarjetas.push(`<a class="tarjeta cifra" href="#${c.id}" data-k="${c.k}">${marca}<span class="c-num">${c.n}</span><span class="c-txt">${c.t}</span></a>`));
 if (!conProv.size && indp.length)
-tarjetas.push(`<a class="tarjeta cifra invita" href="provincia"><span class="c-lab">Tu provincia</span><span class="c-txt">Elegí una provincia para ver sus datos de esta sección junto a los del país.</span></a>`);
+tarjetas.push(`<a class="tarjeta cifra invita" href="${RAIZ}provincia"><span class="c-lab">Tu provincia</span><span class="c-txt">Elegí una provincia para ver sus datos de esta sección junto a los del país.</span></a>`);
 (intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>En cifras</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
 }
 };

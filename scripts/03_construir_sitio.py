@@ -187,6 +187,9 @@ def dato_resumen(m):
 # el último período de cada ficha, de su descripción con {{ruta}} (T3, frescura): se lee antes de completar las rutas
 PERIODO_FICHA = {i: frescura.periodos_de(sub, RESUMEN) for i, sub in re.findall(
     r'<article class="ficha[^"]*" id="(f-[^"]+)">(?:(?!</article>).)*?<p class="ficha-sub">(.*?)</p>', plantilla, re.S)}
+# la plantilla sin completar, para la edición en inglés (scripts/ingles.py): las claves y la huella del castellano salen de acá, así una
+# actualización de los datos no marca el inglés como viejo
+PLANTILLA_CRUDA = plantilla
 plantilla = re.sub(r"\{\{([\w.]+)\}\}", dato_resumen, plantilla)
 
 # Cada cuánto se actualiza el dato de cada ficha (etapa 27, pedido del autor, como USAFacts): una frase después de la fuente, en el pie, que
@@ -303,6 +306,15 @@ def aviso_atraso(ident):
     ATRASADAS.append(f"{ident} ({p[3]}, {meses} meses)")
     de = "del" if p[3].split()[0] in ("primer", "segundo", "tercer", "cuarto") or "º" in p[3].split()[0] else "de"
     return f" El último dato es {de} {p[3]}, más atrasado que lo habitual."
+
+
+def aviso_atraso_en(ident):
+    """La misma frase en inglés, para scripts/ingles.py (sin volver a anotar la ficha en ATRASADAS)."""
+    p = None if ident in SIN_FRESCURA else PERIODO_FICHA.get(ident)
+    if not frescura.atraso(p, FRECUENCIA[ident], RESUMEN["actualizado"], DEMORA_HABITUAL.get(ident, 0)):
+        return ""
+    import ingles
+    return f" The latest figure is for {ingles.periodo(p[3])}, later than usual."
 
 
 def con_frecuencia(m):
@@ -1835,13 +1847,14 @@ def lista_articulos(h):
 # las páginas que no muestran su pregunta (el autor sacó la de Datos destacados el 16 de noviembre de 2026) la llevan igual en la descripción
 # para buscadores y en la imagen al compartir
 PREG_SOLO_META = {"datos-destacados": "¿Cuál es la cifra clave de cada tema?"}
+HTML_ES = {}  # cada página de sección tal como la arma pagina(), para la edición en inglés (scripts/ingles.py)
 for id_, titulo, preg, _, es_herr, *_ in SECCIONES:
     preg = preg or PREG_SOLO_META.get(id_, "")
     cola = ("Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones." if es_herr else
             "Cada artículo cruza datos oficiales y dice sus fuentes y sus límites." if id_ == "articulos" else
             "Cada dato con su fuente, su período y su tabla para descargar.")
     descr = f"{titulo}: {preg} {cola}" if preg else f"{titulo} en Datina."
-    pagina(id_, titulo, descr, {id_}, lista_articulos if id_ == "articulos" else None, titulo_social=f"{titulo}: {preg}" if preg else None)
+    HTML_ES[id_] = pagina(id_, titulo, descr, {id_}, lista_articulos if id_ == "articulos" else None, titulo_social=f"{titulo}: {preg}" if preg else None)
 
 
 # Una pagina por articulo (a-....html): solo esa nota, sin el indice de articulos
@@ -2050,6 +2063,28 @@ except FileNotFoundError:
 if _txt.returncode:
     sys.exit("No se pudo escribir el texto en el HTML (scripts/texto_en_html.mjs): el sitio no se dio por armado.\n" + (_txt.stderr or _txt.stdout)[-3000:])
 print(_txt.stdout.strip())
+# La edición en inglés (docs/roadmap/INGLES.md, etapa 1, 28 de noviembre de 2026): sitio/en/, armada desde las páginas castellanas en memoria
+# (HTML_ES) por scripts/ingles.py, y después su texto en el HTML, como el castellano (texto_en_html.mjs --en). Va después de todo el castellano,
+# que ya quedó escrito y no cambia. Si falla, el armado frena, salvo con DATINA_INGLES_TOLERANTE (la actualización automática, actualizar.yml):
+# ahí sitio/en/ vuelve a como estaba y el castellano se publica igual. Con "ingles" apagado en datos/manual/sitio.json las páginas en inglés
+# se arman y se prueban, pero llevan noindex, ninguna página castellana las enlaza y no van al sitemap ni a llms.txt
+import ingles, os  # noqa: E402
+INGLES_PUBLICADO = SITIO_CONF.get("ingles", False)
+try:
+    _en_pags, _en_fichas, _en_viejos = ingles.armar(HTML_ES, PLANTILLA_CRUDA, RESUMEN, SITIO, frecuencia=FRECUENCIA,
+                                                    frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, publicar=INGLES_PUBLICADO)
+    _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD, "--en"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+    if _txt.returncode:
+        raise ingles.FallaIngles("el texto en el HTML (texto_en_html.mjs --en): " + (_txt.stderr or _txt.stdout)[-3000:])
+    print(_txt.stdout.strip())
+    print(f"Inglés: {len(_en_pags)} páginas ({', '.join(_en_pags)}), {_en_fichas} fichas" + ("" if INGLES_PUBLICADO else ", sin publicar (noindex)"))
+    if _en_viejos:
+        print("Inglés viejo (el castellano cambió después): " + ", ".join(_en_viejos))
+except Exception as _ex:  # cualquier falla del inglés: el castellano ya está escrito
+    if not os.environ.get("DATINA_INGLES_TOLERANTE"):
+        sys.exit(f"La edición en inglés no se pudo armar: el sitio no se dio por armado.\n{type(_ex).__name__}: {_ex}")
+    respaldo_sitio.reponer(SITIO, "en")
+    print(f"AVISO: la edición en inglés no se pudo armar y sitio/en/ quedó como estaba. El castellano se armó igual.\n{type(_ex).__name__}: {_ex}")
 # los datos de Elecciones por mesa (scripts/prueba_mesas.py): 03 no los arma, los arma scripts/elecciones_mesas.py, pero si no suman lo que tienen que sumar
 # el sitio no se da por armado
 import prueba_mesas

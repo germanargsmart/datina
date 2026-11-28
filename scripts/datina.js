@@ -2,7 +2,8 @@
 // queda a mano de las partes de cada página (scripts/partes/, que 03 pide solo en su página, antes de este archivo). Ninguno de sus nombres
 // choca con los del navegador, D3, topojson, Leaflet ni MapLibre (se controló con Chrome al partirlo). Cada parte se anota en
 // window.DATINA_PARTES y corre con parte() donde estaba su código, en el mismo orden de siempre. Sin la parte (no llegó), no corre nada
-const parte = nombre => window.DATINA_PARTES?.[nombre]?.();
+// En una página en inglés, después de cada parte corre lo suyo en inglés (enIngles, más abajo)
+const parte = nombre => { window.DATINA_PARTES?.[nombre]?.(); enIngles(nombre); };
 // Si el arranque se corta por un error (no llegó D3 o fichas.js, un dato roto), las fichas no pueden quedar invisibles: "listo", más
 // abajo, las oculta hasta que las ve el observador del final de este archivo, que en ese caso nunca se arma (plan de estabilización, P0-1)
 let arrancado = false;
@@ -26,6 +27,10 @@ document.documentElement.classList.add("listo");
 // <html lang="en">, y todo lo que piden (datos/, banderas, mapas) está un nivel más arriba, en RAIZ. En castellano, RAIZ es "" y nada cambia.
 // Va antes de loc, TX y LEAD, que se evalúan al cargar
 const IDIOMA = document.documentElement.lang === "en" ? "en" : "es", RAIZ = IDIOMA === "en" ? "../" : "";
+// Lo de cada página en inglés: su archivo de sitio/en/ (scripts/en/, que 03 pide antes de datina.js) anota en window.DATINA_EN, por momento
+// del arranque, funciones que devuelven lo que cambia: "TX" y "CLAVE" reemplazan entradas de esos objetos justo antes de usarse, y el nombre
+// de una parte corre después de esa parte (sus gráficos, en DIB). En castellano no hay nada anotado: no cambia nada
+const enIngles = (momento, obj) => (window.DATINA_EN?.[momento] || []).forEach(f => { const r = f(); if (obj && r) Object.assign(obj, r); });
 const PAGINA = document.body.dataset.pagina || "inicio";
 const TITULO_INICIAL = document.title;
 // sección a la que pertenece la página: en un artículo es "articulos"
@@ -140,7 +145,8 @@ const conTablas = (g, nombres, dibujo) => a => {
     const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(f);
   }).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
 };
-const loc = d3.formatLocale({decimal:",", thousands:".", grouping:[3], currency:["$",""]});
+// en inglés, 1,234.5 (docs/roadmap/INGLES.md, regla 4): todo lo que formatea con loc cambia solo
+const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
 const n0 = loc.format(",.0f"), n1 = loc.format(",.1f"), n2 = loc.format(",.2f");
 // fuerza de una correlación: una sola escala para todo el sitio (plan de mejora, E5, 27 de octubre de 2026), la que ya usaban los artículos
 // y el voto por provincia. Antes había cinco, y Cruces llamaba "fuerte" a un 0,52 que los artículos llamaban "moderada". Mide el valor que
@@ -1610,6 +1616,7 @@ const TX = {
   "mapa-dep-titulo": `¿Cómo varía cada indicador de un departamento a otro?`,
   "mapa-dep": `Cada provincia se divide en departamentos, que en Buenos Aires se llaman partidos y en CABA, comunas: son ${n0(R.departamentos.n)} en todo el país. El mapa reúne datos de varias fuentes: los homicidios, los robos y las muertes viales del Sistema Nacional de Información Criminal (SNIC), la edad de la población según el Registro Nacional de las Personas (RENAPER), el lugar de nacimiento, las viviendas y los hogares según el Censo 2022 del INDEC, las escuelas según el padrón oficial de la Secretaría de Educación y el crecimiento de la población que el INDEC estima hasta ${R.departamentos.pob_fin}. Tocá una provincia para acercarte.`
 };
+enIngles("TX", TX);
 document.querySelectorAll("[data-t]").forEach(el => { if (TX[el.dataset.t]) el.textContent = TX[el.dataset.t]; });
 // Los textos de las partes de cada página (plan técnico, fase 5, 25 de noviembre de 2026): cada parte suma a TX los suyos y los escribe en
 // su lugar, como la línea de arriba con los del núcleo. Solo los suyos: los demás ya están escritos
@@ -3768,6 +3775,7 @@ const CLAVE = {
   "f-anios-congreso": [`${n1(AC.top[0].total)} años`, `sumó ${AC.top[0].nombre} en el Congreso desde 1983, más que cualquier otra persona`,
     `sumó ${AC.top[0].nombre}, más que cualquier otra persona`],
 };
+enIngles("CLAVE", CLAVE);
 /* "En cifras" (etapa 15, pedido del autor: todas las secciones con la misma cantidad de tarjetas que Trabajo y finanzas, del mismo
    ancho y llenando la fila, "siempre con valores que agreguen valor, no solo de relleno"). Cinco tarjetas en cada sección.
    EN_CIFRAS lleva las candidatas de cada sección en orden de prioridad: un id de ficha usa su cifra destacada (CLAVE) y un id que
@@ -4110,7 +4118,7 @@ document.querySelectorAll("article.ficha").forEach(f => {
   // hasta seis botones en dos o tres filas en el celular)
   const desc = `aria-describedby="${tituloFicha.id || (tituloFicha.id = f.id + "-tit")}"`;
   const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>Cómo se calcula</a>` : "",
-    !f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? "de" : "De"} dónde sale</a>` : ""]
+    !f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? "de" : "De"} dónde sale</a>` : ""]
     .filter(Boolean);
   if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(" y ")}</span>`);
   acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">Ver tabla</span></button>` : "") +
@@ -4126,7 +4134,7 @@ document.querySelectorAll("article.ficha").forEach(f => {
     const lbl = a.dataset.panel && a.textContent !== "Descargar tabla (CSV)" ? a.textContent : "Descargar CSV";
     a.className = "boton chico accion"; a.innerHTML = `<span class="lbl">${lbl}</span>`; panel.appendChild(a);
   });
-  if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="catalogo#cat-${nombre}" ${desc}><span class="lbl">Ver en el catálogo</span></a>`);
+  if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="${RAIZ}catalogo#cat-${nombre}" ${desc}><span class="lbl">Ver en el catálogo</span></a>`);
   pie.appendChild(acc);
   const tablaActiva = () => (([csv, ...otrosCsv].find(a => !a.hidden) || csv).getAttribute("href").match(/datos\/(\w+)\.csv/) || [])[1] || nombre;
   acc.querySelector(".ver-tabla")?.addEventListener("click", async ev => {
@@ -5232,7 +5240,7 @@ const pintarCifras = () => {
     const marca = conProv.size ? `<span class="c-lab">Todo el país</span>` : "";
     pais.slice(0, Math.max(0, lugar)).forEach(c => tarjetas.push(`<a class="tarjeta cifra" href="#${c.id}" data-k="${c.k}">${marca}<span class="c-num">${c.n}</span><span class="c-txt">${c.t}</span></a>`));
     if (!conProv.size && indp.length)
-      tarjetas.push(`<a class="tarjeta cifra invita" href="provincia"><span class="c-lab">Tu provincia</span><span class="c-txt">Elegí una provincia para ver sus datos de esta sección junto a los del país.</span></a>`);
+      tarjetas.push(`<a class="tarjeta cifra invita" href="${RAIZ}provincia"><span class="c-lab">Tu provincia</span><span class="c-txt">Elegí una provincia para ver sus datos de esta sección junto a los del país.</span></a>`);
     // en una categoría (etapa 36), después de su fila de secciones, donde el constructor dejó las tarjetas vacías
     (intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>En cifras</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
   }
