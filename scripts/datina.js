@@ -4693,19 +4693,20 @@ const menuBarra = (btn, panel) => {
   };
   // con el mouse (rediseño de la navegación, 28 de noviembre de 2026): con un menú de la barra abierto, apoyar el puntero 160 ms sobre otro
   // lo abre en su lugar, sin mover el foco. Nunca abre uno con todo cerrado: abrir es siempre un clic o un toque
-  let tPaso;
+  // porPaso: lo abrió el mouse al pasar. El clic que suele seguir no lo cierra: lo deja abierto
+  let tPaso, porPaso = false;
   if (btn.classList.contains("grupo-btn")) {
     btn.addEventListener("pointerenter", ev => {
       if (ev.pointerType !== "mouse" || abierto() || !MENUS.some(m => m.abierto() && m.barra)) return;
-      tPaso = setTimeout(() => abrir(false), 160);
+      tPaso = setTimeout(() => { abrir(false); porPaso = true; }, 160);
     });
     btn.addEventListener("pointerleave", () => clearTimeout(tPaso));
   }
   const cerrar = (volver) => {
-    panel.classList.remove("abierto"); btn.setAttribute("aria-expanded", "false"); raiz.classList.remove("menu-abierto");
+    porPaso = false; panel.classList.remove("abierto"); btn.setAttribute("aria-expanded", "false"); raiz.classList.remove("menu-abierto");
     t = setTimeout(() => panel.hidden = true, 160); if (volver) btn.focus({preventScroll: true});
   };
-  btn.addEventListener("click", () => abierto() ? cerrar(true) : abrir());
+  btn.addEventListener("click", () => { if (porPaso && abierto()) { porPaso = false; return; } porPaso = false; abierto() ? cerrar(true) : abrir(); });
   panel.addEventListener("click", ev => { if (ev.target.closest("a")) cerrar(false); });
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && abierto()) cerrar(true); });
   document.addEventListener("pointerdown", ev => { if (abierto() && !panel.contains(ev.target) && !btn.contains(ev.target)) cerrar(false); });
@@ -5655,7 +5656,7 @@ if (PAGINA !== "inicio") {
     return sale + (dentro ? "</mark>" : "");
   };
   const opcion = (d, id) => `<a href="${d.u}" id="${id}" role="option" tabindex="-1" aria-selected="false"${d.r ? ' class="busca-resp"' : ""}>` +
-    (d.sm ? `<small>${esc(d.sm)}</small>` : "") + (d.r ? cuerpoResp(d.r) : d.c ? conBandera(d.c, d.t) : resaltar(d.t)) + "</a>";
+    (d.sm ? `<small>${esc(d.sm)}</small>` : "") + (d.r ? cuerpoResp(d.r) : d.c ? conBandera(d.c, d.t) : `<span>${resaltar(d.t)}</span>`) + "</a>";
   // respuesta rápida (26 de octubre de 2026, opción A de docs/ia/CONSULTAS.md): si lo escrito apunta a una ficha, arriba de los
   // resultados va la cifra que el sitio ya calcula, sin IA. Con una provincia nombrada, su valor del perfil provincial (INDP) y el del
   // país, con la aclaración del caso distorsionado si la tiene. Sin provincia, la cifra destacada de la ficha (CLAVE). Si la provincia

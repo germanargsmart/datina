@@ -8,7 +8,7 @@ Pedido del autor del 28 de noviembre de 2026: rediseñar la navegación entera (
 |---|---|
 | Modo oscuro (choca con "Solo modo claro" y hay unos 245 colores fijos en los gráficos) | En un PR aparte, después de la navegación. El botón aparece recién cuando todo el sitio, gráficos incluidos, esté adaptado |
 | Barra lateral (angosta las páginas de temas) | A prueba en una página de tema (Trabajo) y una de provincia (Chaco), con capturas, antes de pasarla a todas |
-| Movimientos del pedido que cambian decisiones anteriores | Mover Datos destacados a Temas y la Corte Suprema dentro del Laboratorio, sin rótulos en mayúscula ni flechas (sigue la regla del 4 de octubre de 2026: una letra, un tamaño, sin negrita) |
+| Movimientos del pedido que cambian decisiones anteriores | Mover Datos destacados a Temas y la Corte Suprema dentro del Laboratorio, sin rótulos en mayúscula ni flechas. Los nombres siguen con una letra y un tamaño, sin negrita. Las descripciones en gris, más chicas, quedan para confirmar (abajo) |
 | La edición en inglés a medio hacer | Seguir la navegación en su propia rama, sin tocar la del inglés |
 
 ## Lo que se conservó del pedido y lo que no
@@ -19,6 +19,16 @@ Pedido del autor del 28 de noviembre de 2026: rediseñar la navegación entera (
 - El texto de ayuda de los dos campos de búsqueda sigue siendo "Tema, provincia o pregunta" (el autor lo eligió midiendo que entrara en 360 y 768 píxeles). El botón de la barra, desde 1081 píxeles, dice "Buscar datos, temas, provincias".
 - Sin datos inventados: el artículo destacado de Historias es el primero de la lista de Artículos, con su ícono, su título y su bajada. La descripción de cada herramienta y de cada parte de Historias es la pregunta de entrada de su página.
 - "Comparar provincias" no se sumó al menú Provincias: no hay una página con ese nombre. Están los tres atajos que existen (Tu provincia, Ordenar las 24 y Departamentos).
+
+## Para confirmar con el autor
+
+- Las líneas grises de descripción, en un tamaño más chico, debajo de cada parte de Historias, de cada herramienta y del pie de Temas, y el rótulo "Artículo" en mono sobre el artículo destacado. La regla del 4 de octubre de 2026 pide un solo tamaño en los menús: si no las quiere, se sacan y quedan solo los nombres.
+- El fondo de los menús, blanco al 97% con un desenfoque leve, en lugar del vidrio al 72% que pidió el 11 de octubre de 2026 (con texto debajo, el vidrio se leía mal).
+- La barra lateral de prueba (Trabajo y Chaco): si se queda, se pasa a todas las páginas de temas y de provincias. Si no, se vacían `LATERAL_PRUEBA` y `LATERAL_PRUEBA_PROV`.
+
+## Para la edición en inglés
+
+Textos nuevos a la vista: en `03_construir_sitio.py` ("Buscar datos, temas, provincias", "Buscar provincia", "Las 24 jurisdicciones", "La cifra clave de cada ficha, tema por tema", "Todos los temas", "Los cuatro grupos en la portada", "Artículo", "Otra jurisdicción", "Ocultar el índice", "En esta página", "Navegación de…"), en la plantilla (el campo de la barra) y en `datina.js` ("Mostrar el índice", "Quedan N jurisdicciones", "Ninguna jurisdicción coincide").
 
 ## Inventario (sale de `GRUPOS`, `MENUS`, `TEMAS_EXTRA` y `PAG_PROV` en 03)
 

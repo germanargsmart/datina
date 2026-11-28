@@ -252,13 +252,13 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
    Más angosta, solo el ícono, como antes */
 .lupa-txt,.lupa-atajo{display:none}
 @media (min-width:1081px){
-  .lupa-btn{width:clamp(250px,22vw,320px);justify-content:flex-start;gap:var(--e-2);padding:0 var(--e-2) 0 var(--e-3);
+  .lupa-btn{width:clamp(250px,24vw,340px);justify-content:flex-start;gap:var(--e-2);padding:0 var(--e-2) 0 var(--e-3);
     font:400 var(--t-3)/1.2 var(--f);letter-spacing:normal;text-transform:none}
   .lupa-txt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--en-azul-texto)}
   .barra.clara .lupa-btn{background:#fff;border-color:var(--borde)}
   .barra.clara .lupa-txt{color:var(--faint-texto)}
   .lupa-atajo{display:block;flex:none;margin-left:auto;padding:2px var(--e-1);font:500 var(--t-1)/1.2 var(--mono);letter-spacing:.04em;
-    color:inherit;border:1px solid currentColor;border-radius:6px;opacity:.75}
+    color:inherit;border:1px solid currentColor;border-radius:6px}
   .barra.clara .lupa-atajo{color:var(--muted);border-color:var(--borde)}
   .lupa-btn[aria-expanded="true"] .lupa-txt,.barra.clara .lupa-btn[aria-expanded="true"] .lupa-txt,
   .barra.clara .lupa-btn[aria-expanded="true"] .lupa-atajo{color:inherit;border-color:currentColor}
@@ -389,12 +389,14 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
    velada detrás, y tocar el velo lo cierra sin tocar lo que hay debajo */
 #menu-panel{left:auto;right:0;top:0;bottom:0;width:min(440px,100vw);max-height:none;padding:calc(env(safe-area-inset-top,0px) + 80px) var(--e-4) calc(env(safe-area-inset-bottom,0px) + var(--e-8));
   background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:var(--sombra-panel);
-  transform:translateX(24px);translate:none;z-index:9}
+  transform:translateX(24px);translate:none;z-index:31}
 .barra.compacta ~ #menu-panel{translate:none}
 #menu-panel.abierto{transform:none}
 @media (max-width:1080px){
   html.menu-abierto{overflow:hidden}
-  html.menu-abierto body::after{content:"";position:fixed;inset:0;z-index:8;background:rgb(24 33 43 / .32)}
+  /* el velo va en body::before: body::after es el marco azul de la ventana */
+  html.menu-abierto body::before{content:"";position:fixed;inset:0;z-index:30;background:rgb(24 33 43 / .32)}
+  html.menu-abierto .barra{z-index:32}
 }
 .menu-buscar{display:flex;align-items:center;gap:var(--e-2);width:100%;min-height:48px;margin:0 0 var(--e-3);padding:0 var(--e-3);font:inherit;font-size:var(--t-4);
   color:var(--muted);background:var(--superficie);border:1px solid var(--borde);border-radius:var(--r-control);cursor:pointer;text-align:left}
@@ -456,6 +458,8 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
    "pasar el mouse" y una raya celeste a la izquierda, para que no dependa solo del color */
 .busca-grupo{margin:var(--e-3) var(--e-1) 2px;font-family:var(--mono);font-size:var(--t-1);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .busca-res [role="group"]:first-child .busca-grupo{margin-top:var(--e-1)}
+/* lo escrito, marcado en cada resultado (28 de noviembre de 2026): el celeste suave del sitio, sin negrita */
+.busca-res mark{color:inherit;background:var(--celeste-suave);border-radius:2px}
 .busca-res a.activo{background:var(--superficie-2);box-shadow:inset 3px 0 0 var(--celeste-fuerte)}
 @media (hover:hover) and (pointer:fine){.busca-res a:hover{background:var(--superficie-2)}}
 /* respuesta rápida del buscador (26 de octubre de 2026): la cifra que ya calcula el sitio, arriba de los resultados, con su fuente */
@@ -1162,6 +1166,8 @@ html:not(.js) .pi-listas{display:block;position:static;box-shadow:none;backgroun
 /* el mapa de Leaflet: su letra, sus créditos chicos y los botones de acercar del sitio arriba de sus capas */
 .est-mapa{height:clamp(340px,62vh,620px);border:1px solid var(--borde);border-radius:var(--r-interno)}
 /* leaflet.css llega después y trae Arial y su gris: estas reglas pesan más */
+/* el mapa de Leaflet trae capas con z-index 400: aislado, no tapa los menús de la barra ni el panel de "Menú" */
+.est-lienzo,.est-mapa{isolation:isolate}
 .est-mapa.leaflet-container{font:var(--t-2)/1.35 var(--f);background:var(--superficie)}
 .est-mapa:focus-visible{outline:3px solid var(--sol);outline-offset:1px}
 .est-mapa.leaflet-container .leaflet-control-attribution{font-size:var(--t-1);color:var(--muted)}
