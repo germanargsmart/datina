@@ -13,7 +13,7 @@ La investigación completa, con cada cifra, su fuente y si se leyó en el docume
 ## Lo que dice la investigación, en seis puntos
 
 1. **Latinobarómetro** tiene 24 oleadas con microdatos, de 1995 a 2024, y una medición de 2026 con informe y sin microdatos. El apoyo a la democracia y la satisfacción están publicados para todas, página por página (Informe 2024, pp. 34 y 42). La oleada 2000 aparece rotulada "1999" en una tabla. Por debajo del país hay una variable de región con muestras chicas (57 casos en la Patagonia en 2023). Juntando oleadas de a cuatro, cada una de las seis regiones del INDEC llega a 172 casos o más en cada período ("Las regiones de Latinobarómetro", más abajo). No hay datos por provincia.
-2. **Pew** tiene dos encuestas de religión (2013-14 y 2024). Según Pew, entre ellas se pueden comparar solo la identidad religiosa, la creencia en Dios y la reencarnación: los católicos pasan de 71% a 58% y los sin religión de 11% a 24%. Además tiene la satisfacción con la democracia en siete años (2013 a 2025) y la libertad de expresión en 2015, 2019 y 2024. Las proyecciones religiosas de Pew vienen en dos versiones que no empalman. Sus bases de Global Attitudes traen una variable de región para la Argentina (Q107ARG en 2009, Q142ARG en 2010, Q207ARG en 2013 y otras después), con unos mil casos por año: las regiones de Pew no están calculadas. Desde los microdatos se suma la serie de religión de 2009 a 2023 ("Pew desde los microdatos", más abajo). **La única fuente publicada con religión por región es el CONICET** (2008 y 2019, seis regiones), y tiene una inconsistencia entre sus tablas 5 y 7.
+2. **Pew** tiene dos encuestas de religión (2013-14 y 2024). Según Pew, entre ellas se pueden comparar solo la identidad religiosa, la creencia en Dios y la reencarnación: los católicos pasan de 71% a 58% y los sin religión de 11% a 24%. Además tiene la satisfacción con la democracia en siete años (2013 a 2025) y la libertad de expresión en 2015, 2019 y 2024. Las proyecciones religiosas de Pew vienen en dos versiones que no empalman. Sus bases de Global Attitudes traen la región de la Argentina, pero en cuatro zonas (AMBA, Centro, Norte y Sur), no en las seis del INDEC: están calculadas por período ("Las zonas de Pew", más abajo). Desde los microdatos se suma la serie de religión de 2009 a 2023 ("Pew desde los microdatos", más abajo). **La única fuente publicada con religión por región es el CONICET** (2008 y 2019, seis regiones), y tiene una inconsistencia entre sus tablas 5 y 7.
 3. **LAPOP** tiene nueve rondas con la Argentina, de 2008 a 2026. La de 2021 fue telefónica y la de 2026 tiene otro diseño. Lo único que LAPOP publicó año por año para la Argentina son dos series: derechos básicos protegidos (B3) y confianza en las elecciones (B47A). Del apoyo a la democracia no hay serie primaria. Es la mejor encuesta para regiones: seis regiones, juntando rondas. Desde los microdatos están calculadas las nueve rondas y las regiones en tres períodos ("LAPOP desde los microdatos", más abajo).
 4. **V-Dem v16** (marzo de 2026) cubre de 1789 a 2025, con bandas de incertidumbre. La democracia liberal llega a su máximo en 2023 (0,695) y cae a 0,524 en 2025, una caída mayor que las bandas. Lo que baja es la libertad de expresión, los medios, la libertad académica, la deliberación y los límites judiciales, no las elecciones. El Democracy Report 2026 pone a la Argentina entre los diez mayores procesos de autocratización del mundo. Los otros índices no coinciden en eso: Freedom House da 85 sobre 100 sin cambios y el Índice Léxico, "democracia plena". V-Dem no tiene datos por provincia.
 5. **El cruce que conecta todo** es una divergencia. En 2024 el apoyo de las encuestas sube (de 62% a 75% en Latinobarómetro) y los índices de expertos bajan. Hay dos lecturas: la de la "opinión termostática" de Claassen, discutida por Tai, Hu y Solt, y la de la alternancia, que da el propio Latinobarómetro. Ninguna está probada. Ninguna fuente publica el cruce de religión con actitudes democráticas: solo se puede calcular con los microdatos.
@@ -289,7 +289,7 @@ También rompe la tabla a propósito y controla que lo marque.
 - **La base son todas las personas encuestadas**, con "no sabe" dentro del denominador y el ponderador de Pew, como en sus informes.
 - **Reproduce lo publicado.** Las 19 cifras que Pew publicó para la Argentina y que están en estas bases dan a menos de un punto: seis de religión de 2013-14, la satisfacción de 2017 a 2025, la libertad de prensa, de expresión y de internet de 2019 y 2024, y la importancia de la religión de 2024. Si una se separa más de un punto, el programa frena. La columna `publicado` dice cuál es.
 - **Cinco cifras publicadas no están en las bases de la ARDA**: la satisfacción de 2013 (57%) y las cuatro libertades de 2015. Quedan como cifras publicadas en `democracia_encuestas.csv`.
-- **Falta: Pew por región.** Las bases de Global Attitudes traen la región de la Argentina, con unos mil casos por año. Se puede hacer como en Latinobarómetro, juntando años, si el autor lo quiere.
+- **Pew por zona**: ver "Las zonas de Pew", más abajo.
 - **Lo nuevo, que Pew no publicó para la Argentina**:
   - la importancia de la religión en 2009, 2010, 2015, 2017, 2018, 2019, 2023 y 2025;
   - los católicos y los sin religión de 2009 a 2023, y los evangélicos de 2014 a 2023;
@@ -310,3 +310,30 @@ Todas son cara a cara, de 18 años o más. Lo que cambia es qué parte del país
   - "Religion in Latin America": el 99% de la población adulta, sin Tierra del Fuego, zonas inaccesibles o poco pobladas ni pueblos de menos de 400 habitantes.
 
 `prueba_democracia.py` controla que no haya filas repetidas, que cada cifra publicada quede a menos de un punto, que no haya composición religiosa en 2024 ni 2025 y que cada fila diga su universo y su archivo. También rompe la tabla a propósito y controla que lo marque.
+
+## Las zonas de Pew (28 de noviembre de 2026)
+
+`scripts/democracia_pew.py` deja también `datos/manual/democracia_pew_regiones.csv`: 65 filas, con las mismas columnas y reglas que las regiones de Latinobarómetro (`pais_mismas_oleadas`, mínimo de 100 casos y de dónde sale cada celda).
+
+**Pew no usa las seis regiones del INDEC.** Desde 2017 divide la Argentina en cuatro zonas:
+
+- AMBA;
+- Centro;
+- Norte, que junta el Noroeste y el Noreste;
+- Sur, que junta Cuyo y la Patagonia (Gran Mendoza está en el Sur).
+
+Las cuatro zonas no se pueden llevar a las seis regiones, pero lo de antes sí se lleva a las cuatro (`ZONA_DE`):
+
+- de 2013 a 2015, Pew usa seis regiones (área metropolitana, Pampa, Noroeste, Noreste, Cuyo y Patagonia);
+- en 2009 trae la provincia: la Capital y el Gran Buenos Aires van al AMBA y el resto de Buenos Aires, al Centro.
+
+2010 y "Religion in Latin America" no traen la región y quedan fuera.
+
+- **Los períodos se fijaron antes de mirar los resultados**, con los años que tienen región: 2009-2015 (2009, 2013, 2014 y 2015), 2017-2019 y 2023-2025.
+- **Las preguntas**: satisfacción con la democracia (desde 2017), importancia de la religión, católicos, sin religión y libertad de expresión (2019 y 2024). Los católicos y los sin religión de 2023-2025 son solo de 2023, porque los de 2024 y 2025 no se calculan.
+- **Ninguna celda queda debajo de 100 casos.** La más chica es el Sur en libertad de expresión de 2019, con 118.
+- **Sin margen**: las bases de Pew no traen las unidades primarias de todos los años. Con unos 300 casos por zona y año, el margen de muestreo simple ronda los 6 puntos, y con el diseño es mayor.
+- **Lo que muestra**: el Norte es la zona más católica y la que da más importancia a la religión, y el AMBA la menos. En 2009-2015 el Norte tiene 84% de católicos y 4% sin religión, y el AMBA, 69% y 19%. La satisfacción con la democracia casi no cambia entre zonas: todas quedan a menos de 4 puntos del país. Coincide con Latinobarómetro y el CONICET en que el norte del país es lo más católico.
+- **Para mostrar las tres encuestas en el mismo mapa** hay que llevar Latinobarómetro y LAPOP a las cuatro zonas de Pew: Gran Buenos Aires, Pampeana, Noroeste y Noreste juntos, y Cuyo y Patagonia juntos. Se puede hacer con lo que ya está, si el autor lo quiere. No está hecho.
+
+`prueba_democracia.py` controla las cuatro zonas como las regiones de las otras dos encuestas, salvo la satisfacción y la libertad de expresión de 2009-2015, que Pew no preguntó en esos años.

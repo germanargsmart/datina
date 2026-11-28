@@ -1,0 +1,66 @@
+periodo,oleadas,territorio,indicador,porcentaje,casos,casos_territorio,pais_mismas_oleadas,provincias,casos_sin_region
+2009-2015,2009 2015,Argentina,religion_muy_importante,35.6711,653,1800,,,0
+2009-2015,2009 2015,AMBA,religion_muy_importante,25.7376,175,670,35.625,"Capital Federal 90, Gran Buenos Aires 210, Metropolitan Area 370",0
+2009-2015,2009 2015,Centro,religion_muy_importante,31.8565,196,580,35.7724,"Buenos Aires 120, Cordoba 40, Entre Rios 20, La Pampa 40, Pampa 300, Santa Fe 60",0
+2009-2015,2009 2015,Norte,religion_muy_importante,58.1088,205,350,35.6185,"Catamarca 20, Chaco 20, Corrientes 40, La Rioja 20, Northeast 110, Northwest 100, Tucuman 40",0
+2009-2015,2009 2015,Sur,religion_muy_importante,38.1069,77,200,35.6107,"Cuyo 70, Mendoza 20, Patagonia 50, Rio Negro 20, San Juan 20, San Luis 20",0
+2009-2015,2009 2013 2014 2015,Argentina,religion_catolica,74.2,2697,3619,,,0
+2009-2015,2009 2013 2014 2015,AMBA,religion_catolica,69.2388,929,1341,74.264,"Capital Federal 90, Gran Buenos Aires 210, Metropolitan Area 1041",0
+2009-2015,2009 2013 2014 2015,Centro,religion_catolica,73.4162,846,1132,74.0512,"Buenos Aires 120, Cordoba 40, Entre Rios 20, La Pampa 40, Pampa 852, Santa Fe 60",0
+2009-2015,2009 2013 2014 2015,Norte,religion_catolica,84.1414,617,735,74.2633,"Catamarca 20, Chaco 20, Corrientes 40, La Rioja 20, Northeast 318, Northwest 277, Tucuman 40",0
+2009-2015,2009 2013 2014 2015,Sur,religion_catolica,73.4407,305,411,74.3026,"Cuyo 189, Mendoza 20, Patagonia 142, Rio Negro 20, San Juan 20, San Luis 20",0
+2009-2015,2009 2013 2014 2015,Argentina,sin_religion,13.3974,481,3619,,,0
+2009-2015,2009 2013 2014 2015,AMBA,sin_religion,18.7702,252,1341,13.3332,"Capital Federal 90, Gran Buenos Aires 210, Metropolitan Area 1041",0
+2009-2015,2009 2013 2014 2015,Centro,sin_religion,13.8061,147,1132,13.5422,"Buenos Aires 120, Cordoba 40, Entre Rios 20, La Pampa 40, Pampa 852, Santa Fe 60",0
+2009-2015,2009 2013 2014 2015,Norte,sin_religion,4.4573,36,735,13.3346,"Catamarca 20, Chaco 20, Corrientes 40, La Rioja 20, Northeast 318, Northwest 277, Tucuman 40",0
+2009-2015,2009 2013 2014 2015,Sur,sin_religion,12.1679,46,411,13.3055,"Cuyo 189, Mendoza 20, Patagonia 142, Rio Negro 20, San Juan 20, San Luis 20",0
+2017-2019,2017 2018 2019,Argentina,satisfaccion_democracia,39.2453,1218,3047,,,0
+2017-2019,2017 2018 2019,AMBA,satisfaccion_democracia,36.0051,380,1046,39.3542,AMBA 1046,0
+2017-2019,2017 2018 2019,Centro,satisfaccion_democracia,41.9636,452,1061,39.2489,"Central 600, Centro 351, Centro- Gran Cordoba 40, Centro- Gran Rosario 30, Centro- La Plata 20, Centro- Mar del Plata 20",0
+2017-2019,2017 2018 2019,Norte,satisfaccion_democracia,39.8798,252,602,39.0546,"Norte 200, Norte- Gran Salta 20, Norte- San Miguel de Tucumán 20, North 362",0
+2017-2019,2017 2018 2019,Sur,satisfaccion_democracia,39.8049,134,338,39.2168,"South 208, Sur 110, Sur- Gran Mendoza 20",0
+2017-2019,2017 2018 2019,Argentina,religion_muy_importante,41.6938,1222,3047,,,0
+2017-2019,2017 2018 2019,AMBA,religion_muy_importante,35.4307,354,1046,41.6952,AMBA 1046,0
+2017-2019,2017 2018 2019,Centro,religion_muy_importante,37.1597,381,1061,41.7323,"Central 600, Centro 351, Centro- Gran Cordoba 40, Centro- Gran Rosario 30, Centro- La Plata 20, Centro- Mar del Plata 20",0
+2017-2019,2017 2018 2019,Norte,religion_muy_importante,60.749,357,602,41.6434,"Norte 200, Norte- Gran Salta 20, Norte- San Miguel de Tucumán 20, North 362",0
+2017-2019,2017 2018 2019,Sur,religion_muy_importante,43.1422,130,338,41.655,"South 208, Sur 110, Sur- Gran Mendoza 20",0
+2017-2019,2017 2018 2019,Argentina,religion_catolica,63.861,1973,3047,,,0
+2017-2019,2017 2018 2019,AMBA,religion_catolica,58.9998,607,1046,63.9445,AMBA 1046,0
+2017-2019,2017 2018 2019,Centro,religion_catolica,63.8301,683,1061,63.8403,"Central 600, Centro 351, Centro- Gran Cordoba 40, Centro- Gran Rosario 30, Centro- La Plata 20, Centro- Mar del Plata 20",0
+2017-2019,2017 2018 2019,Norte,religion_catolica,75.3926,468,602,63.744,"Norte 200, Norte- Gran Salta 20, Norte- San Miguel de Tucumán 20, North 362",0
+2017-2019,2017 2018 2019,Sur,religion_catolica,59.6722,215,338,63.8626,"South 208, Sur 110, Sur- Gran Mendoza 20",0
+2017-2019,2017 2018 2019,Argentina,sin_religion,16.1482,499,3047,,,0
+2017-2019,2017 2018 2019,AMBA,sin_religion,21.1473,234,1046,16.1214,AMBA 1046,0
+2017-2019,2017 2018 2019,Centro,sin_religion,16.6452,179,1061,16.1563,"Central 600, Centro 351, Centro- Gran Cordoba 40, Centro- Gran Rosario 30, Centro- La Plata 20, Centro- Mar del Plata 20",0
+2017-2019,2017 2018 2019,Norte,sin_religion,4.3688,27,602,16.184,"Norte 200, Norte- Gran Salta 20, Norte- San Miguel de Tucumán 20, North 362",0
+2017-2019,2017 2018 2019,Sur,sin_religion,18.8871,59,338,16.1463,"South 208, Sur 110, Sur- Gran Mendoza 20",0
+2017-2019,2019,Argentina,libertad_decir_muy_importante,87.3816,904,1035,,,0
+2017-2019,2019,AMBA,libertad_decir_muy_importante,88.2385,319,355,87.3816,AMBA 355,0
+2017-2019,2019,Centro,libertad_decir_muy_importante,88.5971,318,360,87.3816,Central 360,0
+2017-2019,2019,Norte,libertad_decir_muy_importante,82.3115,161,202,87.3816,North 202,0
+2017-2019,2019,Sur,libertad_decir_muy_importante,89.5964,106,118,87.3816,South 118,0
+2023-2025,2023 2024 2025,Argentina,satisfaccion_democracia,39.9432,1200,3010,,,0
+2023-2025,2023 2024 2025,AMBA,satisfaccion_democracia,40.4238,395,991,39.7214,AMBA 991,0
+2023-2025,2023 2024 2025,Centro,satisfaccion_democracia,40.8478,414,1023,39.8669,"Center 335, Central 688",0
+2023-2025,2023 2024 2025,Norte,satisfaccion_democracia,38.5192,238,611,40.4621,North 611,0
+2023-2025,2023 2024 2025,Sur,satisfaccion_democracia,38.3568,153,385,39.9341,South 385,0
+2023-2025,2023 2024 2025,Argentina,religion_muy_importante,38.5769,1135,3010,,,0
+2023-2025,2023 2024 2025,AMBA,religion_muy_importante,33.6389,315,991,38.6858,AMBA 991,0
+2023-2025,2023 2024 2025,Centro,religion_muy_importante,33.2848,337,1023,38.6141,"Center 335, Central 688",0
+2023-2025,2023 2024 2025,Norte,religion_muy_importante,52.5755,319,611,38.3237,North 611,0
+2023-2025,2023 2024 2025,Sur,religion_muy_importante,44.6177,164,385,38.58,South 385,0
+2023-2025,2023,Argentina,religion_catolica,56.4078,583,992,,,0
+2023-2025,2023,AMBA,religion_catolica,49.8578,181,342,56.4078,AMBA 342,0
+2023-2025,2023,Centro,religion_catolica,57.7219,199,340,56.4078,Central 340,0
+2023-2025,2023,Norte,religion_catolica,63.0044,128,183,56.4078,North 183,0
+2023-2025,2023,Sur,religion_catolica,61.7856,75,127,56.4078,South 127,0
+2023-2025,2023,Argentina,sin_religion,17.3349,180,992,,,0
+2023-2025,2023,AMBA,sin_religion,20.4014,76,342,17.3349,AMBA 342,0
+2023-2025,2023,Centro,sin_religion,17.7739,65,340,17.3349,Central 340,0
+2023-2025,2023,Norte,sin_religion,15.4085,22,183,17.3349,North 183,0
+2023-2025,2023,Sur,sin_religion,10.2098,17,127,17.3349,South 127,0
+2023-2025,2024,Argentina,libertad_decir_muy_importante,79.851,816,1017,,,0
+2023-2025,2024,AMBA,libertad_decir_muy_importante,80.2704,278,344,79.851,AMBA 344,0
+2023-2025,2024,Centro,libertad_decir_muy_importante,81.084,285,348,79.851,Central 348,0
+2023-2025,2024,Norte,libertad_decir_muy_importante,79.2976,153,198,79.851,North 198,0
+2023-2025,2024,Sur,libertad_decir_muy_importante,75.91,100,127,79.851,South 127,0

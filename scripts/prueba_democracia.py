@@ -7,7 +7,8 @@
 - democracia_latinobarometro.csv: los porcentajes de la Argentina en cada oleada, que escribe scripts/democracia_latinobarometro.py.
 - democracia_latinobarometro_regiones.csv: el país y las seis regiones del INDEC por período, del mismo programa.
 - democracia_lapop.csv y democracia_lapop_regiones.csv: lo mismo de LAPOP, que escribe scripts/democracia_lapop.py.
-- democracia_pew.csv: la Argentina en cada encuesta de Pew, que escribe scripts/democracia_pew.py.
+- democracia_pew.csv y democracia_pew_regiones.csv: la Argentina en cada encuesta de Pew y sus cuatro zonas por período, que
+  escribe scripts/democracia_pew.py.
 
 Uso: python scripts/prueba_democracia.py (termina con 1 y dice qué falla).
 """
@@ -31,6 +32,12 @@ REGIONES_LB = {"Gran Buenos Aires", "Pampeana", "Noroeste", "Noreste", "Cuyo", "
 PERIODOS_LB = {"1997-2002", "2003-2006", "2007-2010", "2011-2016", "2017-2024"}
 INDICADORES_LB = {"apoyo_democracia", "satisfaccion_democracia", "catolicos", "confianza_iglesia"}
 MINIMO_LB = 100
+# Pew por zona (scripts/democracia_pew.py): las cuatro zonas de Pew, no las regiones del INDEC
+ZONAS_PEW = ["AMBA", "Centro", "Norte", "Sur"]
+PERIODOS_PEW = {"2009-2015", "2017-2019", "2023-2025"}
+INDICADORES_PEW_REG = {"satisfaccion_democracia", "religion_muy_importante", "religion_catolica", "sin_religion",
+                       "libertad_decir_muy_importante"}
+SIN_DATOS_PEW = {("2009-2015", "satisfaccion_democracia"), ("2009-2015", "libertad_decir_muy_importante")}
 # LAPOP (scripts/democracia_lapop.py): las rondas, las preguntas, los períodos de las regiones y las celdas con menos de 100 casos
 RONDAS_LAPOP = {2008, 2010, 2012, 2014, 2017, 2019, 2021, 2023, 2026}
 INDICADORES_LAPOP = {"apoyo_democracia", "satisfaccion_democracia", "derechos_basicos_protegidos", "confianza_elecciones",
@@ -160,31 +167,38 @@ def controlar_pew(filas):
     return problemas
 
 
-def controlar_regiones(filas, fuente="Latinobarómetro", periodos=PERIODOS_LB, indicadores=INDICADORES_LB, faltan=frozenset()):
+def controlar_regiones(filas, fuente="Latinobarómetro", periodos=PERIODOS_LB, indicadores=INDICADORES_LB, faltan=frozenset(),
+                       regiones_esperadas=REGIONES_LB, sin_datos=frozenset()):
     """Las seis regiones y el país en cada período y pregunta, con su mínimo de casos, y los casos que cierran con el país.
 
     faltan: las celdas que el programa deja sin cifra por tener menos del mínimo de casos (período, pregunta, región). Una pregunta
-    que no está en ningún caso de un período (LAPOP no preguntó B47A en 2008 ni en 2010, pero sí en 2012) se controla igual."""
+    que no está en ningún caso de un período (LAPOP no preguntó B47A en 2008 ni en 2010, pero sí en 2012) se controla igual.
+    regiones_esperadas: las seis del INDEC, o las cuatro zonas de Pew. sin_datos: (período, pregunta) que la fuente no preguntó en
+    ningún año del período."""
     problemas = []
     celdas = {(r["periodo"], r["indicador"], r["territorio"]): r for r in filas}
     if len(celdas) != len(filas):
         problemas.append(f"{fuente} por región: hay filas repetidas")
     for periodo in periodos:
         for ind in indicadores:
+            if (periodo, ind) in sin_datos:
+                if any(k[:2] == (periodo, ind) for k in celdas):
+                    problemas.append(f"{fuente} por región: {periodo} {ind} no tendría que tener datos")
+                continue
             pais = celdas.get((periodo, ind, "Argentina"))
             if not pais:
                 problemas.append(f"{fuente} por región: falta la Argentina en {periodo} {ind}")
                 continue
-            esperadas = [t for t in REGIONES_LB if (periodo, ind, t) not in faltan]
+            esperadas = [t for t in regiones_esperadas if (periodo, ind, t) not in faltan]
             regiones = [celdas[(periodo, ind, t)] for t in esperadas if (periodo, ind, t) in celdas]
             if len(regiones) != len(esperadas):
                 problemas.append(f"{fuente} por región: {periodo} {ind} no tiene las seis regiones")
             suma = sum(int(r["casos_territorio"]) for r in regiones) + int(pais["casos_sin_region"])
-            if len(regiones) == len(REGIONES_LB) and suma != int(pais["casos_territorio"]):
+            if len(regiones) == len(regiones_esperadas) and suma != int(pais["casos_territorio"]):
                 problemas.append(f"{fuente} por región: {periodo} {ind}, las regiones y los casos sin región suman {suma} y el país tiene {pais['casos_territorio']}")
     for r in filas:
         donde = f"{fuente} por región {r['periodo']} {r['territorio']} {r['indicador']}"
-        if r["periodo"] not in periodos or r["indicador"] not in indicadores or r["territorio"] not in REGIONES_LB | {"Argentina"}:
+        if r["periodo"] not in periodos or r["indicador"] not in indicadores or r["territorio"] not in set(regiones_esperadas) | {"Argentina"}:
             problemas.append(f"{donde}: período, pregunta o territorio desconocido")
             continue
         if (r["periodo"], r["indicador"], r["territorio"]) in faltan:
@@ -217,6 +231,8 @@ def main():
                  + controlar_latinobarometro(leer("democracia_latinobarometro.csv"))
                  + controlar_regiones(leer("democracia_latinobarometro_regiones.csv"))
                  + controlar_lapop(leer("democracia_lapop.csv")) + controlar_pew(leer("democracia_pew.csv"))
+                 + controlar_regiones(leer("democracia_pew_regiones.csv"), "Pew", PERIODOS_PEW, INDICADORES_PEW_REG,
+                                      regiones_esperadas=ZONAS_PEW, sin_datos=SIN_DATOS_PEW)
                  + controlar_regiones(leer("democracia_lapop_regiones.csv"), "LAPOP", PERIODOS_LAPOP, INDICADORES_LAPOP, FALTAN_LAPOP))
     # el control tiene que marcar una tabla rota: una fila sin documento y una repetida
     rota = leer("democracia_encuestas.csv")

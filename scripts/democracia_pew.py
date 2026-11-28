@@ -16,6 +16,17 @@ campo, indicador, porcentaje, casos, casos_encuesta, universo, archivo, publicad
   religión o de ninguna?", y desde 2014 "¿Cuál es su religión actual?", con una lista. Los sin religión de la primera son "ninguna" y
   los de la segunda, ateos, agnósticos y "nada en particular". Los evangélicos se cuentan solo desde 2014.
 
+democracia_pew_regiones.csv: las cuatro zonas de Pew y el país, en tres períodos fijados antes de mirar los resultados
+(PERIODOS): periodo, oleadas, territorio, indicador, porcentaje, casos, casos_territorio, pais_mismas_oleadas, provincias,
+casos_sin_region. Mismas columnas y reglas que democracia_latinobarometro_regiones.csv.
+- Desde 2017 Pew divide la Argentina en cuatro zonas: AMBA, Centro, Norte (el Noroeste y el Noreste) y Sur (Cuyo y la Patagonia:
+  Gran Mendoza está en el Sur). No son las seis regiones del INDEC y no se pueden llevar a ellas. Las seis regiones de 2013 a 2015
+  (área metropolitana, Pampa, Noroeste, Noreste, Cuyo y Patagonia) y las provincias de 2009 sí se llevan a las cuatro (ZONA_DE).
+- 2010 y Religion in Latin America no traen la región: quedan fuera. Tampoco hay margen, porque las bases no traen las unidades
+  primarias de todos los años.
+- provincias: en 2009, la provincia de cada caso. Los demás años no la traen, y la columna dice de qué región o estrato de Pew
+  sale cada caso.
+
 Los microdatos no se suben al repositorio ni al sitio: quedan en la carpeta de --fuentes, fuera del repositorio. La ARDA pide
 citarla junto a quien hizo la encuesta, y Pew pide su descargo ("Pew Research Center bears no responsibility for the analyses or
 interpretations of the data presented here"). Lo que sale de acá son agregados.
@@ -35,6 +46,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parent.parent
 MANUAL = RAIZ / "datos" / "manual"
 SALIDA = MANUAL / "democracia_pew.csv"
+SALIDA_REGIONES = MANUAL / "democracia_pew_regiones.csv"
 PUBLICADAS = MANUAL / "democracia_encuestas.csv"
 TOLERANCIA = 1.0
 DIFERENCIAS = {}
@@ -124,6 +136,68 @@ PREGUNTAS = {
 }
 
 
+# la variable de región de la Argentina en cada base (2010 y Religion in Latin America no la traen)
+REGION_VAR = {(2009, GAP): "Q108ARG", (2013, GAP): "Q207ARG", (2014, GAP): "Q175ARG", (2015, GAP): "Q213ARG",
+              (2017, GAP): "QS5ARG", (2018, GAP): "QS5ARG", (2019, GAP): "QS5ARG", (2023, GAP): "REGION_ARGENTINA",
+              (2024, GAP): "REGION_ARGENTINA", (2025, GAP): "REGION_ARGENTINA"}
+ZONAS = ["AMBA", "Centro", "Norte", "Sur"]
+ETIQUETA = {}
+# la etiqueta de Pew (sin mayúsculas, espacios ni signos) -> zona. En 2009 son provincias: el "Gran Buenos Aires" y la Capital van
+# al AMBA, y "Buenos Aires" es el resto de la provincia. En 2018 algunas etiquetas nombran la zona y la ciudad ("Centro- Gran Cor")
+ZONA_DE = {
+    "capitalfederal": "AMBA", "granbuenosaires": "AMBA", "buenosaires": "Centro", "santafe": "Centro", "cordoba": "Centro",
+    "entrerios": "Centro", "lapampa": "Centro", "corrientes": "Norte", "tucuman": "Norte", "catamarca": "Norte", "chaco": "Norte",
+    "larioja": "Norte", "mendoza": "Sur", "sanjuan": "Sur", "sanluis": "Sur", "rionegro": "Sur",
+    "metropolitanarea": "AMBA", "pampa": "Centro", "northwest": "Norte", "northeast": "Norte", "cuyo": "Sur", "patagonia": "Sur",
+    "amba": "AMBA", "centro": "Centro", "central": "Centro", "center": "Centro", "norte": "Norte", "north": "Norte",
+    "sur": "Sur", "south": "Sur",
+}
+# fijados el 28 de noviembre de 2026, sin mirar los resultados: los años con región de Pew, en tres tramos
+PERIODOS = {"2009-2015": [2009, 2013, 2014, 2015], "2017-2019": [2017, 2018, 2019], "2023-2025": [2023, 2024, 2025]}
+MINIMO = 100
+EN_REGIONES = ["satisfaccion_democracia", "religion_muy_importante", "religion_catolica", "sin_religion",
+               "libertad_decir_muy_importante"]
+
+
+def zona(etiqueta):
+    n = norm(etiqueta)
+    if n in ZONA_DE:
+        return ZONA_DE[n]
+    previa = norm(str(etiqueta).split("-")[0])  # 2018: "Centro- Gran Cor", "Norte- San Migue"
+    if previa in ZONA_DE and previa != n:
+        return ZONA_DE[previa]
+    sys.exit(f"Región de Pew que no conozco: {etiqueta!r}")
+
+
+def por_region(anios_datos):
+    """Como en Latinobarómetro: una fila por período, territorio y pregunta, y cada zona con el país en sus mismos años."""
+    filas, sin_cifra = [], []
+    for periodo, anios in PERIODOS.items():
+        todas = pd.concat([anios_datos[a].assign(anio=a, peso=anios_datos[a].weight / anios_datos[a].weight.mean())
+                           for a in anios], ignore_index=True)
+        for ind in EN_REGIONES:
+            pregunta, cuenta = PREGUNTAS[ind]
+            partes = [todas[todas.anio == a].assign(si=todas.loc[todas.anio == a, pregunta[(a, GAP)]].map(cuenta))
+                      for a in anios if (a, GAP) in pregunta]
+            if not partes:
+                continue
+            con = pd.concat(partes)
+            pais_anio = {a: h.peso[h.si].sum() / h.peso.sum() for a, h in con.groupby("anio")}
+            for territorio in ["Argentina"] + ZONAS:
+                g = con if territorio == "Argentina" else con[con.zona == territorio]
+                if len(g) < MINIMO:
+                    sin_cifra.append(f"{periodo} {territorio} {ind}: {len(g)} casos")
+                    continue
+                provincias, comparacion = "", ""
+                if territorio != "Argentina":
+                    provincias = ", ".join(f"{p} {n}" for p, n in sorted(g.lugar.value_counts().items()))
+                    pesos = g.groupby("anio").peso.sum()
+                    comparacion = round(100 * sum(pesos[a] * pais_anio[a] for a in pesos.index) / pesos.sum(), 4)
+                filas.append([periodo, " ".join(str(a) for a in sorted(g.anio.unique())), territorio, ind,
+                              round(100 * g.peso[g.si].sum() / g.peso.sum(), 4), int(g.si.sum()), len(g), comparacion, provincias, 0])
+    return filas, sin_cifra
+
+
 # la composición religiosa que Pew no publicó para la Argentina: va con una nota en la tabla
 SIN_VALIDAR = {
     "religion_catolica": "La pregunta de 2009 a 2013 es otra que la de 2014 en adelante.",
@@ -137,7 +211,8 @@ def leer(carpeta: Path, clave):
     archivo = carpeta / ENCUESTAS[clave][0]
     it = pd.read_stata(archivo, iterator=True)
     nombres = {n.lower(): n for n in it.variable_labels()}
-    vars_ = sorted({v for ind, (anios, _) in PREGUNTAS.items() for k, v in anios.items() if k == clave})
+    vars_ = sorted({v for ind, (anios, _) in PREGUNTAS.items() for k, v in anios.items() if k == clave}
+                   | ({REGION_VAR[clave]} if clave in REGION_VAR else set()))
     faltan = [v for v in vars_ + ["country", "weight"] if v.lower() not in nombres]
     if faltan:
         sys.exit(f"{clave}: la base no trae {faltan}")
@@ -146,6 +221,10 @@ def leer(carpeta: Path, clave):
     d = d[d.country.astype(str) == "Argentina"]
     for v in vars_:
         d[v] = d[v].astype(str)
+    if clave in REGION_VAR:
+        # la misma etiqueta viene con otras mayúsculas según el año ("amba", "Amba"): se escribe como la primera vez que aparece
+        d["lugar"] = d[REGION_VAR[clave]].str.strip().map(lambda t: "AMBA" if t.lower() == "amba" else ETIQUETA.setdefault(t.lower(), t))
+        d["zona"] = d.lugar.map(zona)
     return d, archivo.name
 
 
@@ -162,9 +241,11 @@ def main():
             # 2013 con campo 2013-11/2014-01 es Religion in Latin America; los demás años, Global Attitudes
             encuesta = RLA if r["campo"].startswith("2013-11") else GAP
             publicadas[(int(r["anio"]), encuesta, r["indicador"])] = float(r["valor"])
-    filas, problemas = [], []
+    filas, problemas, con_region = [], [], {}
     for clave in ENCUESTAS:
         d, archivo = leer(carpeta, clave)
+        if clave in REGION_VAR:
+            con_region[clave[0]] = d
         anio, encuesta = clave
         total = d.weight.sum()
         resumen = []
@@ -192,6 +273,15 @@ def main():
                     "publicado", "nota"])
         w.writerows(filas)
     print(f"{SALIDA.name}: {len(filas)} filas, {sum(1 for f in filas if f[-2] != '')} con cifra publicada por Pew")
+    regionales, sin_cifra = por_region(con_region)
+    with open(SALIDA_REGIONES, "w", newline="\n", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["periodo", "oleadas", "territorio", "indicador", "porcentaje", "casos", "casos_territorio", "pais_mismas_oleadas",
+                    "provincias", "casos_sin_region"])
+        w.writerows(regionales)
+    print(f"{SALIDA_REGIONES.name}: {len(regionales)} filas en {len(PERIODOS)} períodos")
+    for s in sin_cifra:
+        print(f"  sin cifra, menos de {MINIMO} casos: {s}")
 
 
 if __name__ == "__main__":
