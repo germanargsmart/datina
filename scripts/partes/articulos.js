@@ -1364,7 +1364,7 @@ const ART_SERIE = [{
       xl: r => r.meses < 12 ? `${r.anio}, hasta ${MESES[r.meses - 1]}` : r.anio,
       series: [{k: "pct_jubilacion", lab: "Jubilación promedio", corto: "Promedio", c: NAR}, {k: "pct_minimo_adicionales", lab: "Mínimo con refuerzos", corto: "Con refuerzos", c: FRI}]}),
     "ap-real": (el, a) => lineas(el, {anim: a, data: T.haberes_previsionales.filter(r => r.jubilacion_promedio_real != null), x: "anio", y0: 0,
-      vf: v => n0(v / 1e3) + " mil", yf: v => v === 0 ? "0" : n1(v / 1e6).replace(/,0$/, "") + " M", xl: r => r.meses < 12 ? `${r.anio}, hasta ${MESES[r.meses - 1]}` : r.anio,
+      vf: v => n0(v / 1e3) + " mil", yf: v => v === 0 ? "0" : sin0(n1(v / 1e6)) + " M", xl: r => r.meses < 12 ? `${r.anio}, hasta ${MESES[r.meses - 1]}` : r.anio,
       series: [{k: "salario_promedio_real", lab: "Salario promedio", corto: "Salario", c: css("--azul-hondo")}, {k: "jubilacion_promedio_real", lab: "Jubilación promedio", corto: "Jubilación", c: NAR},
         {k: "haber_minimo_adicionales_real", lab: "Mínimo con refuerzos", corto: "Mínimo", c: FRI}]}),
   },
@@ -1579,11 +1579,11 @@ const ART_SERIE = [{
     ]};
   },
   dib: {
-    "peso-voto": (el, a) => barrasH(el, {anim: a, data: T.representacion_provincias, k: "peso_voto", vf: n2, af: v => n1(v).replace(/,0$/, ""),
+    "peso-voto": (el, a) => barrasH(el, {anim: a, data: T.representacion_provincias, k: "peso_voto", vf: n2, af: v => sin0(n1(v)),
       ref: 1, refLab: "Proporcional: 1", tip: d => `<b>${d.territorio}</b><br>Peso: ${n2(d.peso_voto)}<br>${d.diputados} diputados y 3 senadores`}),
     "peso-dip": (el, a) => {
       const rp = T.representacion_provincias, pob = d3.sum(rp, r => r.poblacion), dip = d3.sum(rp, r => r.diputados);
-      return barrasH(el, {anim: a, k: "p", vf: n2, af: v => n1(v).replace(/,0$/, ""), ref: 1, refLab: "Proporcional: 1",
+      return barrasH(el, {anim: a, k: "p", vf: n2, af: v => sin0(n1(v)), ref: 1, refLab: "Proporcional: 1",
         data: rp.map(r => ({...r, p: (r.diputados / dip) / (r.poblacion / pob)})), tip: d => `<b>${d.territorio}</b><br>Peso en Diputados: ${n2(d.p)}<br>${d.diputados} diputados`});
     },
     "peso-diputado": (el, a) => barrasH(el, {anim: a, data: T.representacion_provincias, k: "hab_por_diputado", vf: n0, af: ejeMil,
@@ -1599,7 +1599,7 @@ const ART_SERIE = [{
     "peso-atn": (el, a) => {
       const c = calcularArt({tabla: "cruces_provincias"}, {x: "peso_voto", y: "atn_hab"});
       dispersion(el, {anim: a, data: c.F, x: "peso_voto", y: "atn_hab", xLab: "Peso en el Congreso", yLab: "ATN por habitante",
-        marcar: [c.mas, c.menos, c.lejos].map(f => f.codigo_indec), fx: v => n1(v).replace(/,0$/, ""), fy: n0,
+        marcar: [c.mas, c.menos, c.lejos].map(f => f.codigo_indec), fx: v => sin0(n1(v)), fy: n0,
         vx: n2, vy: v => `${n0(v)} pesos de ${R.transferencias.ult} por habitante por año`});
     },
   },

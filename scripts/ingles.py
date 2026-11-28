@@ -140,10 +140,16 @@ def _completar(texto, resumen, donde):
     return re.sub(r"\{\{([\w.]+)(\|per|\|corto)?\}\}", dato, texto)
 
 
-def _js(nombre):
-    """Un archivo de scripts/en/, achicado como datina.js, con su huella."""
+def _js(nombre, marcas=None):
+    """Un archivo de scripts/en/, achicado como datina.js, con su huella. marcas: "__MARCA__" -> valor, que va escrito como JSON donde el
+    archivo tiene "__MARCA__" (las palabras de textos.json en nucleo.js)."""
     import achicar_js
-    t = achicar_js.achicar((JS_EN / nombre).read_text(encoding="utf-8"))
+    t = (JS_EN / nombre).read_text(encoding="utf-8")
+    for marca, valor in (marcas or {}).items():
+        if t.count(f'"{marca}"') != 1:
+            raise FallaIngles(f'{nombre} no tiene una sola vez "{marca}"')
+        t = t.replace(f'"{marca}"', json.dumps(valor, ensure_ascii=False, sort_keys=True))
+    t = achicar_js.achicar(t)
     return t, hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 
 
@@ -161,7 +167,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         import shutil
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
-    nucleo, v_nucleo = _js("nucleo.js")
+    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__VALORES__": T["valores"]})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
     hechas = []
     for pid, conf in T["paginas"].items():

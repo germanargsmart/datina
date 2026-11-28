@@ -31,6 +31,11 @@ const IDIOMA = document.documentElement.lang === "en" ? "en" : "es", RAIZ = IDIO
 // del arranque, funciones que devuelven lo que cambia: "TX" y "CLAVE" reemplazan entradas de esos objetos justo antes de usarse, y el nombre
 // de una parte corre después de esa parte (sus gráficos, en DIB). En castellano no hay nada anotado: no cambia nada
 const enIngles = (momento, obj) => (window.DATINA_EN?.[momento] || []).forEach(f => { const r = f(); if (obj && r) Object.assign(obj, r); });
+// los textos fijos de la interfaz que arma este archivo (el pie de cada ficha, "Ver tabla", los rótulos de los gráficos): en castellano, el
+// mismo texto, y en inglés, el de EN.UI (scripts/en/nucleo.js). Uno que falta es un error: la página en inglés no muestra castellano sin
+// avisar. Las frases con datos van en EN.f, y en castellano quedan como estaban
+const tr = s => IDIOMA !== "en" ? s : window.EN?.UI?.[s] ?? enFalta(s);
+const enFalta = s => { throw new Error(`datina, inglés: falta "${s}" en EN.UI (scripts/en/nucleo.js)`); };
 const PAGINA = document.body.dataset.pagina || "inicio";
 const TITULO_INICIAL = document.title;
 // sección a la que pertenece la página: en un artículo es "articulos"
@@ -148,6 +153,8 @@ const conTablas = (g, nombres, dibujo) => a => {
 // en inglés, 1,234.5 (docs/roadmap/INGLES.md, regla 4): todo lo que formatea con loc cambia solo
 const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
 const n0 = loc.format(",.0f"), n1 = loc.format(",.1f"), n2 = loc.format(",.2f");
+// sin el ",0" final ("2,0" da "2"), con el decimal de cada idioma
+const sin0 = s => s.replace(IDIOMA === "en" ? /\.0$/ : /,0$/, "");
 // fuerza de una correlación: una sola escala para todo el sitio (plan de mejora, E5, 27 de octubre de 2026), la que ya usaban los artículos
 // y el voto por provincia. Antes había cinco, y Cruces llamaba "fuerte" a un 0,52 que los artículos llamaban "moderada". Mide el valor que
 // se muestra, con dos decimales y el mismo redondeo que n2: un 0,395 se ve "0,40" y es "moderada". Prueba: scripts/prueba_escala.mjs
@@ -159,7 +166,7 @@ const respuestaR = r => RESP[fuerza(r)];
 const pct = v => n1(v) + "%";
 const kbdF = v => v >= 10 ? n0(v) : n1(v);
 // una cifra sobre otra, con un decimal y sin ",0": "2 veces", "2,3 veces"
-const veces = (a, b) => n1(a / b).replace(/,0$/, "");
+const veces = (a, b) => sin0(n1(a / b));
 // cuánto se aparta una provincia del país (etapa 21, como los perfiles del regulador de energía de Canadá): solo si llega a 1,5 veces o
 // queda por debajo de la mitad, y solo para valores por habitante, tasas y porcentajes, nunca para variaciones con signo. Con soloDebajo
 // (porcentajes que llegan a 100, como las cloacas), solo si queda muy por debajo
@@ -302,6 +309,7 @@ const fLarga = f => `${+f.slice(0, 2)} de ${MESES[+f.slice(3, 5) - 1]} de ${f.sl
 function citaFicha(f, url) {
   const hoy = new Date(), t = (f.querySelector("h2, h3")?.textContent || "").trim();
   const txt = f.querySelector(".pie > span")?.firstChild?.textContent || "";
+  if (IDIOMA === "en") return EN.f.cita(t, txt, url, hoy);
   const fuente = txt.replace(/^\s*Fuentes?:\s*/, "").replace(/\s*Se actualiza[^.]*\.?\s*$/, "").trim().replace(/\.$/, "");
   return `Datina (${hoy.getFullYear()}). ${t}${/[?!.]$/.test(t) ? "" : "."} ${fuente ? `Con datos de ${fuente}. ` : ""}${url}. ` +
     `Consultado el ${hoy.getDate()} de ${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`;
@@ -1741,7 +1749,8 @@ const desplegable = (() => {
 function nombreGrafico(el) {
   const ficha = el.closest("article.ficha"), caja = ficha || el.closest(".nota-graf, .lab-pieza, .breve, section");
   const tit = (caja?.querySelector("h3, h2")?.textContent || "").trim();
-  if (!tit) return "Gráfico";
+  if (!tit) return tr("Gráfico");
+  if (IDIOMA === "en") return EN.f.grafico(tit, ficha?.querySelector(".ver-tabla") ? "tabla" : el.closest(".nota-graf") ? "articulo" : el.closest(".breve") ? "breve" : "");
   return `Gráfico: ${tit}` + (ficha?.querySelector(".ver-tabla") ? ". Los datos están en «Ver tabla», debajo" : el.closest(".nota-graf") ? ". Los datos se descargan en CSV al final del artículo" :
     el.closest(".breve") ? ". Los datos están en su ficha" : "");
 }
@@ -1971,7 +1980,9 @@ const margenIzq = el => { const t = el.closest(".ficha"), s = el.querySelector("
 
 function barrasH(el, cfg) {
   // de mayor a menor, salvo que el orden importe (cfg.sinOrden, la cascada de las reservas netas)
-  const data = cfg.sinOrden ? [...cfg.data] : [...cfg.data].sort((a,b) => d3.descending(a[cfg.k], b[cfg.k]));
+  // en inglés, los nombres de los lugares en inglés (CABA es Buenos Aires City): los ven el gráfico, el cuadro y las anotaciones
+  const dat0 = IDIOMA === "en" ? cfg.data.map(d => d.territorio == null ? d : {...d, territorio: EN.nom(d.territorio)}) : cfg.data;
+  const data = cfg.sinOrden ? [...dat0] : [...dat0].sort((a,b) => d3.descending(a[cfg.k], b[cfg.k]));
   const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
   const izq = angosto ? (cfg.lAngosto || 118) : (cfg.l || 150);
   const C = lienzo(el, data.length * fila + 34 + (cfg.ref2 != null ? 14 : 0), {t:24, r:54, b:10, l: izq});
@@ -1996,7 +2007,7 @@ function barrasH(el, cfg) {
   const barras = filas.append("rect").attr("x", d => x(Math.min(0, d[cfg.k]))).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth()))
     .attr("width", d => Math.abs(x(d[cfg.k]) - x(0))).attr("fill", relleno).attr("opacity", opac);
   // el nombre se vuelve a poner (y a cortar si no entra) también al cambiar de provincia, porque en negrita ocupa más
-  const ponerNombre = function(d) { this.textContent = angosto && cfg.corto ? cfg.corto(d) : d.territorio; recortarEtq(this, izq - 10 + margenIzq(el)); };
+  const ponerNombre = function(d) { this.textContent = angosto && cfg.corto ? cfg.corto(d) : angosto && IDIOMA === "en" ? EN.corto(d.territorio) : d.territorio; recortarEtq(this, izq - 10 + margenIzq(el)); };
   const nombres = filas.append("text").attr("x", -10).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","end")
     .attr("class", d => claseProv(d, "etq")).each(ponerNombre);
   const valores = filas.append("text").attr("x", d => d[cfg.k] < 0 ? x(0) + 6 : x(d[cfg.k]) + 6).attr("y", y.bandwidth()/2).attr("dy",".35em")
@@ -2024,9 +2035,9 @@ function barrasH(el, cfg) {
     };
     const alta = data[0], mia = hayMarca && !cfg.marcar ? data.find(marca) : null, n = data.length;
     // si no entra todo, queda lo que la barra no dice: tu provincia ya se ve resaltada, la más alta o el puesto no
-    if (mia === alta) return poner(alta, ["tu provincia, la más alta", "la más alta"]);
-    poner(alta, ["la más alta"]);
-    if (mia) { const i = data.indexOf(mia) + 1; poner(mia, [`tu provincia, puesto ${i} de ${n}`, `puesto ${i} de ${n}`, `${i}.º de ${n}`]); }
+    if (mia === alta) return poner(alta, [tr("tu provincia, la más alta"), tr("la más alta")]);
+    poner(alta, [tr("la más alta")]);
+    if (mia) { const i = data.indexOf(mia) + 1; poner(mia, IDIOMA === "en" ? EN.f.puesto(i, n) : [`tu provincia, puesto ${i} de ${n}`, `puesto ${i} de ${n}`, `${i}.º de ${n}`]); }
   };
   anotar();
   // si los datos mismos cambian con la provincia (los nombres más frecuentes), se redibuja
@@ -2046,8 +2057,8 @@ function barrasH(el, cfg) {
   // (cfg.ref es la línea del país en el gráfico, cfg.pais el valor sin línea). Con cfg.dif = "puntos", también la diferencia en puntos.
   // Sin cuadro en el gráfico de suicidios (cfg.sinTip)
   const vf = cfg.vf || n1, pais = cfg.ref ?? cfg.pais, r1v = v => +(+v).toFixed(1);
-  const filaPais = d => pais == null ? "" : `<br><span class="tip-pais">${cfg.paisLab || "País"}: ${vf(pais)}` + (cfg.dif === "puntos" && r1v(d[cfg.k]) !== r1v(pais)
-    ? `, ${n1(Math.abs(r1v(d[cfg.k]) - r1v(pais)))} puntos ${r1v(d[cfg.k]) > r1v(pais) ? "más" : "menos"}` : "") + "</span>";
+  const filaPais = d => pais == null ? "" : `<br><span class="tip-pais">${cfg.paisLab || tr("País")}: ${vf(pais)}` + (cfg.dif === "puntos" && r1v(d[cfg.k]) !== r1v(pais)
+    ? (IDIOMA === "en" ? EN.f.puntos(n1(Math.abs(r1v(d[cfg.k]) - r1v(pais))), r1v(d[cfg.k]) > r1v(pais)) : `, ${n1(Math.abs(r1v(d[cfg.k]) - r1v(pais)))} puntos ${r1v(d[cfg.k]) > r1v(pais) ? "más" : "menos"}`) : "") + "</span>";
   const tipFila = cfg.sinTip ? null : cfg.tip ? (d => cfg.tip(d) + filaPais(d)) : pais != null ? (d => `<b>${d.territorio}</b><br>${vf(d[cfg.k])}` + filaPais(d)) : null;
   if (tipFila) {
     // toda la fila responde, no solo la barra, y el cuadro muestra los valores absolutos que la barra no dice
@@ -2442,7 +2453,7 @@ const textoCantidad = (filas, k, inicio, vista) => {
     `${ult.territorio} tenía la menor, ${n0(ult[k])}. La cantidad sigue sobre todo al tamaño de la población, así que para comparar provincias sirve más la vista ${vista}.`;
 };
 // el eje en mil y en millones ("1 millón", "1,5 millones", nunca "1.000 mil")
-const ejeMil = v => v >= 1e6 ? (v === 1e6 ? "1 millón" : n1(v / 1e6).replace(/,0$/, "") + " millones") : v >= 1000 ? n0(v / 1000) + " mil" : n0(v);
+const ejeMil = v => IDIOMA === "en" ? EN.f.ejeMil(v) : v >= 1e6 ? (v === 1e6 ? "1 millón" : sin0(n1(v / 1e6)) + " millones") : v >= 1000 ? n0(v / 1000) + " mil" : n0(v);
 /* Un error al dibujar un gráfico no corta los demás ni el resto de la página (estabilización, P2-17): se anota en la consola, así la
    prueba de páginas lo sigue viendo y frena la publicación, y en su lugar queda un aviso. Vale para todos los DIB, también los que se
    suman más abajo en el archivo (cada uno pasa por el set del Proxy) */
@@ -2866,7 +2877,7 @@ document.querySelectorAll(".tema:not(.herramienta) > article.ficha").forEach(f =
   const notas = f.querySelectorAll(":scope > .nota");
   if (!notas.length || NOTA_A_LA_VISTA.has(f.id)) return;
   const d = document.createElement("details"); d.className = "sobre";
-  d.innerHTML = `<summary>${ICONO_INFO}<span>Sobre los datos</span></summary><div class="sobre-panel"></div>`;
+  d.innerHTML = `<summary>${ICONO_INFO}<span>${tr("Sobre los datos")}</span></summary><div class="sobre-panel"></div>`;
   d.lastElementChild.append(...notas);
   f.querySelector(".pie").prepend(d);
   // el cuadro se abre arriba del pie, desde el ícono
@@ -2896,7 +2907,7 @@ Object.entries(OCDE_VISTA).forEach(([id, [g, propio, ks]]) => {
   VISTA[g] = null;
   // la línea que explica los colores (etapa 16) queda entre los botones y el gráfico
   const ancla = graf.previousElementSibling?.classList.contains("clave-color") ? graf.previousElementSibling : graf;
-  ancla.insertAdjacentHTML("beforebegin", `<div class="ocde-conm" role="group" aria-label="Qué muestra el gráfico">` +
+  ancla.insertAdjacentHTML("beforebegin", `<div class="ocde-conm" role="group" aria-label="${tr("Qué muestra el gráfico")}">` +
     `<button type="button" class="boton chico propio" aria-pressed="true">${propio}</button>` +
     ks.map(k => `<button type="button" class="boton chico${ocdeViejo(k) ? " viejo" : ""}" data-k="${k}" aria-pressed="false">OCDE: ${OCDE_BOTON[k]}, ${OC[k].anio}</button>`).join("") + `</div>`);
   graf.insertAdjacentHTML("afterend", `<p class="nota ocde-nota" hidden></p>`);
@@ -3472,7 +3483,7 @@ document.querySelectorAll(".pestanas").forEach(tl => {
       // la tabla abierta era la de la otra vista: se cierra
       art.querySelector(".tabla-datos")?.remove();
       const vt = art.querySelector(".ver-tabla");
-      if (vt) { vt.setAttribute("aria-expanded", "false"); vt.querySelector(".lbl").textContent = "Ver tabla"; }
+      if (vt) { vt.setAttribute("aria-expanded", "false"); vt.querySelector(".lbl").textContent = tr("Ver tabla"); }
     }
     if (foco) t.focus();
     // los gráficos de una pestaña oculta no tienen ancho: se dibujan al mostrarse
@@ -3877,14 +3888,16 @@ const TABLA_VISTA = {
 };
 // la tabla de una ficha de TABLA_PROPIA: puede no tener filas (por ejemplo, una votación del Senado sin acta nominal)
 function tablaPropia(filas, ficha) {
-  return filas.length ? tablaDatos(filas, ficha) : `<p class="tabla-nota">No hay filas para lo elegido en el gráfico.</p>`;
+  return filas.length ? tablaDatos(filas, ficha) : `<p class="tabla-nota">${tr("No hay filas para lo elegido en el gráfico.")}</p>`;
 }
 function tablaDatos(filas, ficha = "") {
   const MAX = 300, todas = Object.keys(filas[0]);
   const cols = todas.includes("territorio") ? ["territorio", ...todas.filter(c => c !== "territorio" && c !== "codigo_indec")] : todas;
   const anio = c => filas.every(r => r[c] == null || (Number.isInteger(r[c]) && r[c] >= 1800 && r[c] <= 2100));
   const num = Object.fromEntries(cols.map(c => [c, filas.some(r => typeof r[c] === "number")]));
-  const v = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];
+  const v0 = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];
+  // en inglés, los encabezados y los textos de las celdas pasan por EN.col y EN.celda (los números y los códigos quedan como están)
+  const v = IDIOMA === "en" ? (r, c) => typeof r[c] === "string" ? EN.celda(c, r[c]) : v0(r, c) : v0;
   // Resaltado (etapa 16, idea de un tablero que compartió el autor): en cada columna de números, el 20% más alto en azul y negrita y lo
   // que queda debajo de la mitad en gris, para leer la tabla sin el gráfico. Se calcula sobre las filas que se ven, sin el total del país.
   // No va en las fichas de suicidio (nada que se lea como ranking), en la de votos por espacio (paso 5: cuentas de leyes y espacios de
@@ -3897,12 +3910,12 @@ function tablaDatos(filas, ficha = "") {
     if (xs.length >= 6 && new Set(xs).size > 2) corte[c] = [d3.quantile(xs, .8), d3.quantile(xs, .5)];
   });
   const clase = (r, c) => !corte[c] || typeof r[c] !== "number" || esTotal(r) ? "" : r[c] >= corte[c][0] ? " q-alto" : r[c] < corte[c][1] ? " q-bajo" : "";
-  const nombreTabla = esc(document.getElementById(ficha)?.querySelector("h2, h3")?.textContent || "Datos");
-  return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="Tabla: ${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
+  const nombreTabla = esc(document.getElementById(ficha)?.querySelector("h2, h3")?.textContent || tr("Datos"));
+  return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${tr("Tabla: ")}${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(IDIOMA === "en" ? EN.col(c) : c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
     vistas.map(r => `<tr${prov && r.codigo_indec === prov ? ' class="elegida"' : ""}>${cols.map(c => `<td${num[c] ? ` class="n${clase(r, c)}"` : ""}>${
       c === "territorio" && (NOMBRES[r.codigo_indec] || r.codigo_indec === "00") ? conBandera(r.codigo_indec, v(r, c)) : esc(v(r, c))}</td>`).join("")}</tr>`).join("") +
-    `</tbody></table></div><p class="tabla-nota">${filas.length > MAX ? `Primeras ${MAX} filas de ${n0(filas.length)}. ` : ""}La tabla completa está en el CSV.` +
-    (Object.keys(corte).length ? ` En cada columna de números, en azul y negrita el 20% de los valores más altos y en gris los que quedan debajo de la mitad${filas.length > MAX ? " (entre las filas que se ven)" : ""}.` : "") + `</p>`;
+    `</tbody></table></div><p class="tabla-nota">${IDIOMA === "en" ? EN.f.notaTabla(filas.length, MAX, Object.keys(corte).length > 0) : (filas.length > MAX ? `Primeras ${MAX} filas de ${n0(filas.length)}. ` : "") + "La tabla completa está en el CSV." +
+    (Object.keys(corte).length ? ` En cada columna de números, en azul y negrita el 20% de los valores más altos y en gris los que quedan debajo de la mitad${filas.length > MAX ? " (entre las filas que se ven)" : ""}.` : "")}</p>`;
 }
 // Imagen de la ficha: título, cifra destacada, leyenda, gráfico, texto y fuente en un PNG de doble resolución (desde la etapa 37 el texto
 // va después del gráfico, como en la página, salvo en las fichas de suicidio)
@@ -4117,24 +4130,24 @@ document.querySelectorAll("article.ficha").forEach(f => {
   // porque dice de dónde vienen los datos. Al pie quedan "Ver tabla" y el menú "Compartir y descargar" con lo demás (hasta entonces,
   // hasta seis botones en dos o tres filas en el celular)
   const desc = `aria-describedby="${tituloFicha.id || (tituloFicha.id = f.id + "-tit")}"`;
-  const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>Cómo se calcula</a>` : "",
-    !f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? "de" : "De"} dónde sale</a>` : ""]
+  const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>${tr("Cómo se calcula")}</a>` : "",
+    !f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? tr("de dónde sale") : tr("De dónde sale")}</a>` : ""]
     .filter(Boolean);
-  if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(" y ")}</span>`);
-  acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">Ver tabla</span></button>` : "") +
-    `<details class="compartir"><summary class="boton chico accion"><span class="lbl">Compartir y descargar</span><span class="desp-signo" aria-hidden="true"></span></summary>` +
-    `<div class="compartir-panel"><button type="button" class="boton chico accion copiar"><span class="lbl">Copiar enlace</span></button>` +
-    `<button type="button" class="boton chico accion citar"><span class="lbl">Copiar cita</span></button>` +
-    (f.querySelector(".grafico[data-g]") ? `<button type="button" class="boton chico accion imagen" hidden><span class="lbl">Descargar imagen</span></button>` : "") +
-    (f.querySelector(".grafico[data-g]") && !NOTA_A_LA_VISTA.has(f.id) ? `<button type="button" class="boton chico accion insertar"><span class="lbl">Copiar código para insertar</span></button>` : "") +
+  if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(tr(" y "))}</span>`);
+  acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">${tr("Ver tabla")}</span></button>` : "") +
+    `<details class="compartir"><summary class="boton chico accion"><span class="lbl">${tr("Compartir y descargar")}</span><span class="desp-signo" aria-hidden="true"></span></summary>` +
+    `<div class="compartir-panel"><button type="button" class="boton chico accion copiar"><span class="lbl">${tr("Copiar enlace")}</span></button>` +
+    `<button type="button" class="boton chico accion citar"><span class="lbl">${tr("Copiar cita")}</span></button>` +
+    (f.querySelector(".grafico[data-g]") ? `<button type="button" class="boton chico accion imagen" hidden><span class="lbl">${tr("Descargar imagen")}</span></button>` : "") +
+    (f.querySelector(".grafico[data-g]") && !NOTA_A_LA_VISTA.has(f.id) ? `<button type="button" class="boton chico accion insertar"><span class="lbl">${tr("Copiar código para insertar")}</span></button>` : "") +
     `</div></details>`;
   const panel = acc.querySelector(".compartir-panel");
   // las de una ficha con vistas conservan su nombre si tienen uno propio ("Reservas por mes (CSV)")
   [csv, ...otrosCsv].forEach(a => {
-    const lbl = a.dataset.panel && a.textContent !== "Descargar tabla (CSV)" ? a.textContent : "Descargar CSV";
+    const lbl = a.dataset.panel && a.textContent !== tr("Descargar tabla (CSV)") ? a.textContent : tr("Descargar CSV");
     a.className = "boton chico accion"; a.innerHTML = `<span class="lbl">${lbl}</span>`; panel.appendChild(a);
   });
-  if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="${RAIZ}catalogo#cat-${nombre}" ${desc}><span class="lbl">Ver en el catálogo</span></a>`);
+  if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="${RAIZ}catalogo#cat-${nombre}" ${desc}><span class="lbl">${tr("Ver en el catálogo")}</span></a>`);
   pie.appendChild(acc);
   const tablaActiva = () => (([csv, ...otrosCsv].find(a => !a.hidden) || csv).getAttribute("href").match(/datos\/(\w+)\.csv/) || [])[1] || nombre;
   acc.querySelector(".ver-tabla")?.addEventListener("click", async ev => {
@@ -4149,7 +4162,7 @@ document.querySelectorAll("article.ficha").forEach(f => {
       try { t = await (pr ? pr() : cargarTabla(tablaActiva())); } catch {
         // sin datos (la red falló): un aviso que se anuncia, y el botón sigue para probar de nuevo
         f.querySelector(".tabla-error")?.remove();
-        pie.insertAdjacentHTML("beforebegin", `<p class="nota tabla-error" role="status">No se pudo cargar la tabla. Probá de nuevo.</p>`);
+        pie.insertAdjacentHTML("beforebegin", `<p class="nota tabla-error" role="status">${tr("No se pudo cargar la tabla. Probá de nuevo.")}</p>`);
         return;
       } finally { delete b.dataset.cargando; }
       f.querySelector(".tabla-error")?.remove();
@@ -4157,11 +4170,11 @@ document.querySelectorAll("article.ficha").forEach(f => {
       caja.innerHTML = pr ? tablaPropia(t, k) : tablaDatos(TABLA_VISTA[k] ? TABLA_VISTA[k](t) : t, k); pie.before(caja);
     }
     caja.hidden = abierta; b.setAttribute("aria-expanded", String(!abierta));
-    b.querySelector(".lbl").textContent = abierta ? "Ver tabla" : "Ocultar tabla";
+    b.querySelector(".lbl").textContent = abierta ? tr("Ver tabla") : tr("Ocultar tabla");
   });
   acc.querySelector(".imagen")?.addEventListener("click", ev => {
     const l = ev.currentTarget.querySelector(".lbl");
-    imagenFicha(f).catch(() => { l.textContent = "No se pudo"; clearTimeout(l._t); l._t = setTimeout(() => { l.textContent = "Descargar imagen"; }, 1800); });
+    imagenFicha(f).catch(() => { l.textContent = tr("No se pudo"); clearTimeout(l._t); l._t = setTimeout(() => { l.textContent = tr("Descargar imagen"); }, 1800); });
   });
   // con la provincia elegida, la vista de la ficha si no es la de llegada y, en una ficha con vistas, la pestaña a la vista (F1)
   const enlace = () => {
@@ -4180,18 +4193,18 @@ document.querySelectorAll("article.ficha").forEach(f => {
       try { ok = document.execCommand("copy"); } catch (_) {}
       ta.remove();
     }
-    cambiar(ok ? listo : "No se pudo copiar"); avisar(ok ? listo : "No se pudo copiar");
+    cambiar(ok ? listo : tr("No se pudo copiar")); avisar(ok ? listo : tr("No se pudo copiar"));
     clearTimeout(lbl._t); lbl._t = setTimeout(() => cambiar(normal), 1800);
   };
-  acc.querySelector(".copiar").addEventListener("click", () => copiar(enlace(), ".copiar", "Enlace copiado", "Copiar enlace"));
+  acc.querySelector(".copiar").addEventListener("click", () => copiar(enlace(), ".copiar", tr("Enlace copiado"), tr("Copiar enlace")));
   // F2 (plan de mejora, 31 de octubre de 2026): la cita de la ficha, con el año y el día de la consulta, la pregunta, la fuente del pie (sin
   // "Se actualiza…" ni los enlaces) y la dirección con la vista elegida. Como la propone "Usar los datos"
-  acc.querySelector(".citar").addEventListener("click", () => copiar(citaFicha(f, enlace()), ".citar", "Cita copiada", "Copiar cita"));
+  acc.querySelector(".citar").addEventListener("click", () => copiar(citaFicha(f, enlace()), ".citar", tr("Cita copiada"), tr("Copiar cita")));
   // F15: el código para mostrar la ficha en otro sitio, con la misma dirección que "Copiar enlace" y la marca para verla sola
   acc.querySelector(".insertar")?.addEventListener("click", () => {
     const e = enlace(), i = e.indexOf("#"), u = e.slice(0, i) + (e.slice(0, i).includes("?") ? "&" : "?") + "insertar" + e.slice(i);
     copiar(`<iframe src="${u}" title="${tituloFicha.textContent.replace(/"/g, "&quot;")} (Datina)" width="100%" height="900" style="border:0" loading="lazy"></iframe>`,
-      ".insertar", "Código copiado", "Copiar código para insertar");
+      ".insertar", tr("Código copiado"), tr("Copiar código para insertar"));
   });
 });
 
@@ -4300,7 +4313,7 @@ function revisarLargo(lead) {
   lead.classList.toggle("plegado", sobra);
   let b = lead.nextElementSibling?.classList.contains("ver-mas") ? lead.nextElementSibling : null;
   if (sobra && !b) {
-    b = document.createElement("button"); b.type = "button"; b.className = "enlace ver-mas"; b.textContent = "Ver más";
+    b = document.createElement("button"); b.type = "button"; b.className = "enlace ver-mas"; b.textContent = tr("Ver más");
     b.setAttribute("aria-expanded", "false");
     lead.after(b);
     b.addEventListener("click", () => alternarLargo(lead, b));
@@ -4310,7 +4323,7 @@ function revisarLargo(lead) {
 function alternarLargo(lead, b) {
   const abrir = !lead.classList.contains("abierto"), desde = lead.getBoundingClientRect().height;
   lead.classList.toggle("abierto", abrir); lead.classList.toggle("plegado", !abrir);
-  b.textContent = abrir ? "Ver menos" : "Ver más"; b.setAttribute("aria-expanded", String(abrir));
+  b.textContent = abrir ? tr("Ver menos") : tr("Ver más"); b.setAttribute("aria-expanded", String(abrir));
   if (REDUCIR) return;
   // la altura es lo único que se anima, solo acá: 250 ms
   const hasta = lead.getBoundingClientRect().height;
@@ -5237,12 +5250,12 @@ const pintarCifras = () => {
     const pais = orden.map(k => k.startsWith("x-") ? EXTRA[k] && {k, id: EXTRA[k][0], n: EXTRA[k][1], t: EXTRA[k][2], prov: EXTRA[k][3]} : CLAVE[k] && {k, id: k, n: CLAVE[k][0], t: CLAVE[k][1], prov: true})
       .filter(c => c && ids.has(c.id) && !(c.prov && conProv.has(c.id)));
     const lugar = conProv.size ? 5 - tarjetas.length : indp.length ? 4 : 5;
-    const marca = conProv.size ? `<span class="c-lab">Todo el país</span>` : "";
+    const marca = conProv.size ? `<span class="c-lab">${tr("Todo el país")}</span>` : "";
     pais.slice(0, Math.max(0, lugar)).forEach(c => tarjetas.push(`<a class="tarjeta cifra" href="#${c.id}" data-k="${c.k}">${marca}<span class="c-num">${c.n}</span><span class="c-txt">${c.t}</span></a>`));
     if (!conProv.size && indp.length)
-      tarjetas.push(`<a class="tarjeta cifra invita" href="${RAIZ}provincia"><span class="c-lab">Tu provincia</span><span class="c-txt">Elegí una provincia para ver sus datos de esta sección junto a los del país.</span></a>`);
+      tarjetas.push(`<a class="tarjeta cifra invita" href="${RAIZ}provincia"><span class="c-lab">${tr("Tu provincia")}</span><span class="c-txt">${tr("Elegí una provincia para ver sus datos de esta sección junto a los del país.")}</span></a>`);
     // en una categoría (etapa 36), después de su fila de secciones, donde el constructor dejó las tarjetas vacías
-    (intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>En cifras</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
+    (intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>${tr("En cifras")}</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
   }
 };
 /* Minigráfico de cada tarjeta de "En cifras" (etapa 16, idea de un tablero que compartió el autor). Resuelve lo que en octubre de 2026

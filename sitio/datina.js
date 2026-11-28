@@ -10,6 +10,8 @@ if (r.height > 0 && r.bottom > 0 && r.top < innerHeight && +getComputedStyle(f).
 document.documentElement.classList.add("listo");
 const IDIOMA = document.documentElement.lang === "en" ? "en" : "es", RAIZ = IDIOMA === "en" ? "../" : "";
 const enIngles = (momento, obj) => (window.DATINA_EN?.[momento] || []).forEach(f => { const r = f(); if (obj && r) Object.assign(obj, r); });
+const tr = s => IDIOMA !== "en" ? s : window.EN?.UI?.[s] ?? enFalta(s);
+const enFalta = s => { throw new Error(`datina, inglés: falta "${s}" en EN.UI (scripts/en/nucleo.js)`); };
 const PAGINA = document.body.dataset.pagina || "inicio";
 const TITULO_INICIAL = document.title;
 const SECCION = PAGINA.startsWith("a-") ? "articulos" : document.querySelector("section.pieza") ? "laboratorio" : PAGINA;
@@ -91,12 +93,13 @@ const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi)
 };
 const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
 const n0 = loc.format(",.0f"), n1 = loc.format(",.1f"), n2 = loc.format(",.2f");
+const sin0 = s => s.replace(IDIOMA === "en" ? /\.0$/ : /,0$/, "");
 const fuerza = r => { const a = Math.abs(Number(r.toFixed(2))); return a >= .6 ? "fuerte" : a >= .4 ? "moderada" : a >= .2 ? "débil" : "casi nula"; };
 const RESP = {"fuerte": "Sí.", "moderada": "En parte.", "débil": "Apenas.", "casi nula": "No hay un patrón claro."};
 const respuestaR = r => RESP[fuerza(r)];
 const pct = v => n1(v) + "%";
 const kbdF = v => v >= 10 ? n0(v) : n1(v);
-const veces = (a, b) => n1(a / b).replace(/,0$/, "");
+const veces = (a, b) => sin0(n1(a / b));
 const vecesPais = (v, pais, soloDebajo) => {
 if (!(v >= 0 && pais > 0)) return "";
 const r = v / pais;
@@ -207,6 +210,7 @@ const fLarga = f => `${+f.slice(0, 2)} de ${MESES[+f.slice(3, 5) - 1]} de ${f.sl
 function citaFicha(f, url) {
 const hoy = new Date(), t = (f.querySelector("h2, h3")?.textContent || "").trim();
 const txt = f.querySelector(".pie > span")?.firstChild?.textContent || "";
+if (IDIOMA === "en") return EN.f.cita(t, txt, url, hoy);
 const fuente = txt.replace(/^\s*Fuentes?:\s*/, "").replace(/\s*Se actualiza[^.]*\.?\s*$/, "").trim().replace(/\.$/, "");
 return `Datina (${hoy.getFullYear()}). ${t}${/[?!.]$/.test(t) ? "" : "."} ${fuente ? `Con datos de ${fuente}. ` : ""}${url}. ` +
 `Consultado el ${hoy.getDate()} de ${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`;
@@ -1388,7 +1392,8 @@ return {marcar};
 function nombreGrafico(el) {
 const ficha = el.closest("article.ficha"), caja = ficha || el.closest(".nota-graf, .lab-pieza, .breve, section");
 const tit = (caja?.querySelector("h3, h2")?.textContent || "").trim();
-if (!tit) return "Gráfico";
+if (!tit) return tr("Gráfico");
+if (IDIOMA === "en") return EN.f.grafico(tit, ficha?.querySelector(".ver-tabla") ? "tabla" : el.closest(".nota-graf") ? "articulo" : el.closest(".breve") ? "breve" : "");
 return `Gráfico: ${tit}` + (ficha?.querySelector(".ver-tabla") ? ". Los datos están en «Ver tabla», debajo" : el.closest(".nota-graf") ? ". Los datos se descargan en CSV al final del artículo" :
 el.closest(".breve") ? ". Los datos están en su ficha" : "");
 }
@@ -1577,7 +1582,8 @@ const margenIzq = el => { const t = el.closest(".ficha"), s = el.querySelector("
 const borde = s.getBoundingClientRect().left - t.getBoundingClientRect().left - 4;
 return Math.max(0, Math.min(borde, parseFloat(getComputedStyle(t).paddingLeft) || 0)); };
 function barrasH(el, cfg) {
-const data = cfg.sinOrden ? [...cfg.data] : [...cfg.data].sort((a,b) => d3.descending(a[cfg.k], b[cfg.k]));
+const dat0 = IDIOMA === "en" ? cfg.data.map(d => d.territorio == null ? d : {...d, territorio: EN.nom(d.territorio)}) : cfg.data;
+const data = cfg.sinOrden ? [...dat0] : [...dat0].sort((a,b) => d3.descending(a[cfg.k], b[cfg.k]));
 const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
 const izq = angosto ? (cfg.lAngosto || 118) : (cfg.l || 150);
 const C = lienzo(el, data.length * fila + 34 + (cfg.ref2 != null ? 14 : 0), {t:24, r:54, b:10, l: izq});
@@ -1597,7 +1603,7 @@ const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : mar
 const opac = d => hayMarca && !marca(d) ? .55 : 1;
 const barras = filas.append("rect").attr("x", d => x(Math.min(0, d[cfg.k]))).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth()))
 .attr("width", d => Math.abs(x(d[cfg.k]) - x(0))).attr("fill", relleno).attr("opacity", opac);
-const ponerNombre = function(d) { this.textContent = angosto && cfg.corto ? cfg.corto(d) : d.territorio; recortarEtq(this, izq - 10 + margenIzq(el)); };
+const ponerNombre = function(d) { this.textContent = angosto && cfg.corto ? cfg.corto(d) : angosto && IDIOMA === "en" ? EN.corto(d.territorio) : d.territorio; recortarEtq(this, izq - 10 + margenIzq(el)); };
 const nombres = filas.append("text").attr("x", -10).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","end")
 .attr("class", d => claseProv(d, "etq")).each(ponerNombre);
 const valores = filas.append("text").attr("x", d => d[cfg.k] < 0 ? x(0) + 6 : x(d[cfg.k]) + 6).attr("y", y.bandwidth()/2).attr("dy",".35em")
@@ -1620,9 +1626,9 @@ t.remove();
 }
 };
 const alta = data[0], mia = hayMarca && !cfg.marcar ? data.find(marca) : null, n = data.length;
-if (mia === alta) return poner(alta, ["tu provincia, la más alta", "la más alta"]);
-poner(alta, ["la más alta"]);
-if (mia) { const i = data.indexOf(mia) + 1; poner(mia, [`tu provincia, puesto ${i} de ${n}`, `puesto ${i} de ${n}`, `${i}.º de ${n}`]); }
+if (mia === alta) return poner(alta, [tr("tu provincia, la más alta"), tr("la más alta")]);
+poner(alta, [tr("la más alta")]);
+if (mia) { const i = data.indexOf(mia) + 1; poner(mia, IDIOMA === "en" ? EN.f.puesto(i, n) : [`tu provincia, puesto ${i} de ${n}`, `puesto ${i} de ${n}`, `${i}.º de ${n}`]); }
 };
 anotar();
 if (cfg.marcar) el.resaltar = () => {};
@@ -1638,8 +1644,8 @@ valores.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opa
 aparecer(notas, 150);
 }
 const vf = cfg.vf || n1, pais = cfg.ref ?? cfg.pais, r1v = v => +(+v).toFixed(1);
-const filaPais = d => pais == null ? "" : `<br><span class="tip-pais">${cfg.paisLab || "País"}: ${vf(pais)}` + (cfg.dif === "puntos" && r1v(d[cfg.k]) !== r1v(pais)
-? `, ${n1(Math.abs(r1v(d[cfg.k]) - r1v(pais)))} puntos ${r1v(d[cfg.k]) > r1v(pais) ? "más" : "menos"}` : "") + "</span>";
+const filaPais = d => pais == null ? "" : `<br><span class="tip-pais">${cfg.paisLab || tr("País")}: ${vf(pais)}` + (cfg.dif === "puntos" && r1v(d[cfg.k]) !== r1v(pais)
+? (IDIOMA === "en" ? EN.f.puntos(n1(Math.abs(r1v(d[cfg.k]) - r1v(pais))), r1v(d[cfg.k]) > r1v(pais)) : `, ${n1(Math.abs(r1v(d[cfg.k]) - r1v(pais)))} puntos ${r1v(d[cfg.k]) > r1v(pais) ? "más" : "menos"}`) : "") + "</span>";
 const tipFila = cfg.sinTip ? null : cfg.tip ? (d => cfg.tip(d) + filaPais(d)) : pais != null ? (d => `<b>${d.territorio}</b><br>${vf(d[cfg.k])}` + filaPais(d)) : null;
 if (tipFila) {
 filas.insert("rect", ":first-child").attr("x", -izq).attr("width", iw + izq + 54).attr("height", y.bandwidth()).attr("fill", "transparent");
@@ -1969,7 +1975,7 @@ const ord = [...filas].sort((p, q) => q[k] - p[k]), [p1, p2, p3] = ord, ult = or
 return `${inicio} ${p1.territorio} tenía la mayor cantidad, ${n0(p1[k])}, seguida por ${p2.territorio}, con ${n0(p2[k])}, ${yE(p3.territorio)}, con ${n0(p3[k])}. ` +
 `${ult.territorio} tenía la menor, ${n0(ult[k])}. La cantidad sigue sobre todo al tamaño de la población, así que para comparar provincias sirve más la vista ${vista}.`;
 };
-const ejeMil = v => v >= 1e6 ? (v === 1e6 ? "1 millón" : n1(v / 1e6).replace(/,0$/, "") + " millones") : v >= 1000 ? n0(v / 1000) + " mil" : n0(v);
+const ejeMil = v => IDIOMA === "en" ? EN.f.ejeMil(v) : v >= 1e6 ? (v === 1e6 ? "1 millón" : sin0(n1(v / 1e6)) + " millones") : v >= 1000 ? n0(v / 1000) + " mil" : n0(v);
 const protegerDib = base => Object.assign(new Proxy({}, {set(t, k, f) {
 t[k] = typeof f !== "function" ? f : (...a) => {
 try { return f(...a); } catch (e) {
@@ -2277,7 +2283,7 @@ document.querySelectorAll(".tema:not(.herramienta) > article.ficha").forEach(f =
 const notas = f.querySelectorAll(":scope > .nota");
 if (!notas.length || NOTA_A_LA_VISTA.has(f.id)) return;
 const d = document.createElement("details"); d.className = "sobre";
-d.innerHTML = `<summary>${ICONO_INFO}<span>Sobre los datos</span></summary><div class="sobre-panel"></div>`;
+d.innerHTML = `<summary>${ICONO_INFO}<span>${tr("Sobre los datos")}</span></summary><div class="sobre-panel"></div>`;
 d.lastElementChild.append(...notas);
 f.querySelector(".pie").prepend(d);
 d.addEventListener("toggle", () => {
@@ -2302,7 +2308,7 @@ Object.entries(OCDE_VISTA).forEach(([id, [g, propio, ks]]) => {
 const art = document.getElementById(id), graf = G(g); if (!art || !graf) return;
 VISTA[g] = null;
 const ancla = graf.previousElementSibling?.classList.contains("clave-color") ? graf.previousElementSibling : graf;
-ancla.insertAdjacentHTML("beforebegin", `<div class="ocde-conm" role="group" aria-label="Qué muestra el gráfico">` +
+ancla.insertAdjacentHTML("beforebegin", `<div class="ocde-conm" role="group" aria-label="${tr("Qué muestra el gráfico")}">` +
 `<button type="button" class="boton chico propio" aria-pressed="true">${propio}</button>` +
 ks.map(k => `<button type="button" class="boton chico${ocdeViejo(k) ? " viejo" : ""}" data-k="${k}" aria-pressed="false">OCDE: ${OCDE_BOTON[k]}, ${OC[k].anio}</button>`).join("") + `</div>`);
 graf.insertAdjacentHTML("afterend", `<p class="nota ocde-nota" hidden></p>`);
@@ -2812,7 +2818,7 @@ if (e.matches(".lead") && !e.hidden) revisarLargo(e); else if (vm) vm.hidden = t
 });
 art.querySelector(".tabla-datos")?.remove();
 const vt = art.querySelector(".ver-tabla");
-if (vt) { vt.setAttribute("aria-expanded", "false"); vt.querySelector(".lbl").textContent = "Ver tabla"; }
+if (vt) { vt.setAttribute("aria-expanded", "false"); vt.querySelector(".lbl").textContent = tr("Ver tabla"); }
 }
 if (foco) t.focus();
 document.getElementById(t.getAttribute("aria-controls")).querySelectorAll(".grafico[data-g]").forEach(gr => DIB[gr.dataset.g] && DIB[gr.dataset.g](!REDUCIR));
@@ -3175,14 +3181,15 @@ return filas.map(r => ({mes: r.mes, [`${v.n}, ${v.u}`]: bcrValor(r), ...Object.f
 }
 };
 function tablaPropia(filas, ficha) {
-return filas.length ? tablaDatos(filas, ficha) : `<p class="tabla-nota">No hay filas para lo elegido en el gráfico.</p>`;
+return filas.length ? tablaDatos(filas, ficha) : `<p class="tabla-nota">${tr("No hay filas para lo elegido en el gráfico.")}</p>`;
 }
 function tablaDatos(filas, ficha = "") {
 const MAX = 300, todas = Object.keys(filas[0]);
 const cols = todas.includes("territorio") ? ["territorio", ...todas.filter(c => c !== "territorio" && c !== "codigo_indec")] : todas;
 const anio = c => filas.every(r => r[c] == null || (Number.isInteger(r[c]) && r[c] >= 1800 && r[c] <= 2100));
 const num = Object.fromEntries(cols.map(c => [c, filas.some(r => typeof r[c] === "number")]));
-const v = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];
+const v0 = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];
+const v = IDIOMA === "en" ? (r, c) => typeof r[c] === "string" ? EN.celda(c, r[c]) : v0(r, c) : v0;
 const vistas = filas.slice(0, MAX), esTotal = r => r.codigo_indec === "00" || /^total/i.test(String(r.territorio || ""));
 const corte = {};
 if (!/suicid|f-muertes|f-edad|f-votaciones/.test(ficha)) cols.forEach(c => {
@@ -3191,12 +3198,12 @@ const xs = vistas.filter(r => !esTotal(r) && typeof r[c] === "number").map(r => 
 if (xs.length >= 6 && new Set(xs).size > 2) corte[c] = [d3.quantile(xs, .8), d3.quantile(xs, .5)];
 });
 const clase = (r, c) => !corte[c] || typeof r[c] !== "number" || esTotal(r) ? "" : r[c] >= corte[c][0] ? " q-alto" : r[c] < corte[c][1] ? " q-bajo" : "";
-const nombreTabla = esc(document.getElementById(ficha)?.querySelector("h2, h3")?.textContent || "Datos");
-return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="Tabla: ${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
+const nombreTabla = esc(document.getElementById(ficha)?.querySelector("h2, h3")?.textContent || tr("Datos"));
+return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${tr("Tabla: ")}${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(IDIOMA === "en" ? EN.col(c) : c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
 vistas.map(r => `<tr${prov && r.codigo_indec === prov ? ' class="elegida"' : ""}>${cols.map(c => `<td${num[c] ? ` class="n${clase(r, c)}"` : ""}>${
 c === "territorio" && (NOMBRES[r.codigo_indec] || r.codigo_indec === "00") ? conBandera(r.codigo_indec, v(r, c)) : esc(v(r, c))}</td>`).join("")}</tr>`).join("") +
-`</tbody></table></div><p class="tabla-nota">${filas.length > MAX ? `Primeras ${MAX} filas de ${n0(filas.length)}. ` : ""}La tabla completa está en el CSV.` +
-(Object.keys(corte).length ? ` En cada columna de números, en azul y negrita el 20% de los valores más altos y en gris los que quedan debajo de la mitad${filas.length > MAX ? " (entre las filas que se ven)" : ""}.` : "") + `</p>`;
+`</tbody></table></div><p class="tabla-nota">${IDIOMA === "en" ? EN.f.notaTabla(filas.length, MAX, Object.keys(corte).length > 0) : (filas.length > MAX ? `Primeras ${MAX} filas de ${n0(filas.length)}. ` : "") + "La tabla completa está en el CSV." +
+(Object.keys(corte).length ? ` En cada columna de números, en azul y negrita el 20% de los valores más altos y en gris los que quedan debajo de la mitad${filas.length > MAX ? " (entre las filas que se ven)" : ""}.` : "")}</p>`;
 }
 const svgUnico = f => { const v = [...f.querySelectorAll(".grafico svg")].filter(s => s.getBoundingClientRect().width > 0 && s.viewBox?.baseVal?.width); return v.length === 1 ? v[0] : null; };
 const LEY_IMG = ".pol-ley, .clave-color, .cx-leyenda, .ix-leyenda";
@@ -3369,23 +3376,23 @@ const nombre = (csv.getAttribute("href").match(/datos\/(\w+)\.csv/) || [])[1], f
 const conTabla = propia || nombre && DIFERIDAS[nombre] || Array.isArray(filas) && filas.length > 0 && typeof filas[0] === "object" ||
 [...f.querySelectorAll(".panel-pestana[data-vieja]")].some(x => TABLA_PROPIA[x.dataset.vieja]);
 const desc = `aria-describedby="${tituloFicha.id || (tituloFicha.id = f.id + "-tit")}"`;
-const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>Cómo se calcula</a>` : "",
-!f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? "de" : "De"} dónde sale</a>` : ""]
+const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>${tr("Cómo se calcula")}</a>` : "",
+!f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? tr("de dónde sale") : tr("De dónde sale")}</a>` : ""]
 .filter(Boolean);
-if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(" y ")}</span>`);
-acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">Ver tabla</span></button>` : "") +
-`<details class="compartir"><summary class="boton chico accion"><span class="lbl">Compartir y descargar</span><span class="desp-signo" aria-hidden="true"></span></summary>` +
-`<div class="compartir-panel"><button type="button" class="boton chico accion copiar"><span class="lbl">Copiar enlace</span></button>` +
-`<button type="button" class="boton chico accion citar"><span class="lbl">Copiar cita</span></button>` +
-(f.querySelector(".grafico[data-g]") ? `<button type="button" class="boton chico accion imagen" hidden><span class="lbl">Descargar imagen</span></button>` : "") +
-(f.querySelector(".grafico[data-g]") && !NOTA_A_LA_VISTA.has(f.id) ? `<button type="button" class="boton chico accion insertar"><span class="lbl">Copiar código para insertar</span></button>` : "") +
+if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(tr(" y "))}</span>`);
+acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">${tr("Ver tabla")}</span></button>` : "") +
+`<details class="compartir"><summary class="boton chico accion"><span class="lbl">${tr("Compartir y descargar")}</span><span class="desp-signo" aria-hidden="true"></span></summary>` +
+`<div class="compartir-panel"><button type="button" class="boton chico accion copiar"><span class="lbl">${tr("Copiar enlace")}</span></button>` +
+`<button type="button" class="boton chico accion citar"><span class="lbl">${tr("Copiar cita")}</span></button>` +
+(f.querySelector(".grafico[data-g]") ? `<button type="button" class="boton chico accion imagen" hidden><span class="lbl">${tr("Descargar imagen")}</span></button>` : "") +
+(f.querySelector(".grafico[data-g]") && !NOTA_A_LA_VISTA.has(f.id) ? `<button type="button" class="boton chico accion insertar"><span class="lbl">${tr("Copiar código para insertar")}</span></button>` : "") +
 `</div></details>`;
 const panel = acc.querySelector(".compartir-panel");
 [csv, ...otrosCsv].forEach(a => {
-const lbl = a.dataset.panel && a.textContent !== "Descargar tabla (CSV)" ? a.textContent : "Descargar CSV";
+const lbl = a.dataset.panel && a.textContent !== tr("Descargar tabla (CSV)") ? a.textContent : tr("Descargar CSV");
 a.className = "boton chico accion"; a.innerHTML = `<span class="lbl">${lbl}</span>`; panel.appendChild(a);
 });
-if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="${RAIZ}catalogo#cat-${nombre}" ${desc}><span class="lbl">Ver en el catálogo</span></a>`);
+if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="${RAIZ}catalogo#cat-${nombre}" ${desc}><span class="lbl">${tr("Ver en el catálogo")}</span></a>`);
 pie.appendChild(acc);
 const tablaActiva = () => (([csv, ...otrosCsv].find(a => !a.hidden) || csv).getAttribute("href").match(/datos\/(\w+)\.csv/) || [])[1] || nombre;
 acc.querySelector(".ver-tabla")?.addEventListener("click", async ev => {
@@ -3398,7 +3405,7 @@ let t;
 const k = vistaDe(f), pr = TABLA_PROPIA[k];
 try { t = await (pr ? pr() : cargarTabla(tablaActiva())); } catch {
 f.querySelector(".tabla-error")?.remove();
-pie.insertAdjacentHTML("beforebegin", `<p class="nota tabla-error" role="status">No se pudo cargar la tabla. Probá de nuevo.</p>`);
+pie.insertAdjacentHTML("beforebegin", `<p class="nota tabla-error" role="status">${tr("No se pudo cargar la tabla. Probá de nuevo.")}</p>`);
 return;
 } finally { delete b.dataset.cargando; }
 f.querySelector(".tabla-error")?.remove();
@@ -3406,11 +3413,11 @@ caja = document.createElement("div"); caja.className = "tabla-datos";
 caja.innerHTML = pr ? tablaPropia(t, k) : tablaDatos(TABLA_VISTA[k] ? TABLA_VISTA[k](t) : t, k); pie.before(caja);
 }
 caja.hidden = abierta; b.setAttribute("aria-expanded", String(!abierta));
-b.querySelector(".lbl").textContent = abierta ? "Ver tabla" : "Ocultar tabla";
+b.querySelector(".lbl").textContent = abierta ? tr("Ver tabla") : tr("Ocultar tabla");
 });
 acc.querySelector(".imagen")?.addEventListener("click", ev => {
 const l = ev.currentTarget.querySelector(".lbl");
-imagenFicha(f).catch(() => { l.textContent = "No se pudo"; clearTimeout(l._t); l._t = setTimeout(() => { l.textContent = "Descargar imagen"; }, 1800); });
+imagenFicha(f).catch(() => { l.textContent = tr("No se pudo"); clearTimeout(l._t); l._t = setTimeout(() => { l.textContent = tr("Descargar imagen"); }, 1800); });
 });
 const enlace = () => {
 const vista = vistaDeFicha(f), q = [prov ? "prov=" + prov : "", vista ? "vista=" + vista : ""].filter(Boolean).join("&");
@@ -3427,15 +3434,15 @@ ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta
 try { ok = document.execCommand("copy"); } catch (_) {}
 ta.remove();
 }
-cambiar(ok ? listo : "No se pudo copiar"); avisar(ok ? listo : "No se pudo copiar");
+cambiar(ok ? listo : tr("No se pudo copiar")); avisar(ok ? listo : tr("No se pudo copiar"));
 clearTimeout(lbl._t); lbl._t = setTimeout(() => cambiar(normal), 1800);
 };
-acc.querySelector(".copiar").addEventListener("click", () => copiar(enlace(), ".copiar", "Enlace copiado", "Copiar enlace"));
-acc.querySelector(".citar").addEventListener("click", () => copiar(citaFicha(f, enlace()), ".citar", "Cita copiada", "Copiar cita"));
+acc.querySelector(".copiar").addEventListener("click", () => copiar(enlace(), ".copiar", tr("Enlace copiado"), tr("Copiar enlace")));
+acc.querySelector(".citar").addEventListener("click", () => copiar(citaFicha(f, enlace()), ".citar", tr("Cita copiada"), tr("Copiar cita")));
 acc.querySelector(".insertar")?.addEventListener("click", () => {
 const e = enlace(), i = e.indexOf("#"), u = e.slice(0, i) + (e.slice(0, i).includes("?") ? "&" : "?") + "insertar" + e.slice(i);
 copiar(`<iframe src="${u}" title="${tituloFicha.textContent.replace(/"/g, "&quot;")} (Datina)" width="100%" height="900" style="border:0" loading="lazy"></iframe>`,
-".insertar", "Código copiado", "Copiar código para insertar");
+".insertar", tr("Código copiado"), tr("Copiar código para insertar"));
 });
 });
 document.querySelectorAll(".tema:not(.herramienta) > article.ficha:not(.ancha)").forEach(f => {
@@ -3524,7 +3531,7 @@ const sobra = lead.scrollHeight > (LINEAS_VER + 1.2) * linea;
 lead.classList.toggle("plegado", sobra);
 let b = lead.nextElementSibling?.classList.contains("ver-mas") ? lead.nextElementSibling : null;
 if (sobra && !b) {
-b = document.createElement("button"); b.type = "button"; b.className = "enlace ver-mas"; b.textContent = "Ver más";
+b = document.createElement("button"); b.type = "button"; b.className = "enlace ver-mas"; b.textContent = tr("Ver más");
 b.setAttribute("aria-expanded", "false");
 lead.after(b);
 b.addEventListener("click", () => alternarLargo(lead, b));
@@ -3534,7 +3541,7 @@ if (b) b.hidden = !sobra;
 function alternarLargo(lead, b) {
 const abrir = !lead.classList.contains("abierto"), desde = lead.getBoundingClientRect().height;
 lead.classList.toggle("abierto", abrir); lead.classList.toggle("plegado", !abrir);
-b.textContent = abrir ? "Ver menos" : "Ver más"; b.setAttribute("aria-expanded", String(abrir));
+b.textContent = abrir ? tr("Ver menos") : tr("Ver más"); b.setAttribute("aria-expanded", String(abrir));
 if (REDUCIR) return;
 const hasta = lead.getBoundingClientRect().height;
 lead.animate([{height: desde + "px"}, {height: hasta + "px"}], {duration: 250, easing: "cubic-bezier(.23,1,.32,1)"});
@@ -4317,11 +4324,11 @@ tarjetas.push(`<a class="tarjeta cifra prov" href="#${c.id}" data-k="p:${INDP.in
 const pais = orden.map(k => k.startsWith("x-") ? EXTRA[k] && {k, id: EXTRA[k][0], n: EXTRA[k][1], t: EXTRA[k][2], prov: EXTRA[k][3]} : CLAVE[k] && {k, id: k, n: CLAVE[k][0], t: CLAVE[k][1], prov: true})
 .filter(c => c && ids.has(c.id) && !(c.prov && conProv.has(c.id)));
 const lugar = conProv.size ? 5 - tarjetas.length : indp.length ? 4 : 5;
-const marca = conProv.size ? `<span class="c-lab">Todo el país</span>` : "";
+const marca = conProv.size ? `<span class="c-lab">${tr("Todo el país")}</span>` : "";
 pais.slice(0, Math.max(0, lugar)).forEach(c => tarjetas.push(`<a class="tarjeta cifra" href="#${c.id}" data-k="${c.k}">${marca}<span class="c-num">${c.n}</span><span class="c-txt">${c.t}</span></a>`));
 if (!conProv.size && indp.length)
-tarjetas.push(`<a class="tarjeta cifra invita" href="${RAIZ}provincia"><span class="c-lab">Tu provincia</span><span class="c-txt">Elegí una provincia para ver sus datos de esta sección junto a los del país.</span></a>`);
-(intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>En cifras</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
+tarjetas.push(`<a class="tarjeta cifra invita" href="${RAIZ}provincia"><span class="c-lab">${tr("Tu provincia")}</span><span class="c-txt">${tr("Elegí una provincia para ver sus datos de esta sección junto a los del país.")}</span></a>`);
+(intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>${tr("En cifras")}</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
 }
 };
 const semCorto = r => `${r.semestre === 1 ? "1.er" : "2.º"} sem. ${r.anio}`;
