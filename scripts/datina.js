@@ -5872,7 +5872,7 @@ const pintarChip = () => {
     chip.hidden = !nom;
     if (nom) {
       document.getElementById("chip-bandera").src = `${RAIZ}datos/banderas/${prov}.png`;
-      document.getElementById("chip-nom").textContent = IDIOMA === "en" ? EN.corto(EN.nom(nom)) : CORTO_CHIP[nom] || nom;
+      document.getElementById("chip-nom").textContent = CORTO_CHIP[nom] || (IDIOMA === "en" ? EN.corto(EN.nom(nom)) : nom);
       const a = document.getElementById("chip-prov");
       a.href = urlProv(prov);
       const nomL = IDIOMA === "en" ? EN.nom(nom) : nom;
