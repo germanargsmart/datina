@@ -235,3 +235,49 @@ Se miraron una por una las ciudades de las etiquetas que no dicen región, donde
 - que cada región traiga el país en sus mismas oleadas, y el país no.
 
 Además rompe la tabla a propósito, sacando una región, achicando una celda y borrando una comparación, y controla que lo marque.
+
+## LAPOP desde los microdatos (28 de noviembre de 2026)
+
+`scripts/democracia_lapop.py --fuentes CARPETA` lee las nueve rondas de la Argentina (2008, 2010, 2012, 2014, 2016/17, 2018/19, 2021, 2023 y 2026) y deja dos tablas en `datos/manual/`. Los microdatos quedan fuera del repositorio.
+
+**`democracia_lapop.csv`**, la Argentina por ronda: 52 filas, una por ronda y pregunta. Las preguntas son:
+
+- apoyo a la democracia (ING4, 5 a 7 en la escala de 1 a 7);
+- satisfacción (PN4, muy satisfecho y satisfecho);
+- derechos básicos protegidos (B3) y confianza en las elecciones (B47A), 5 a 7;
+- confianza en la Iglesia Católica (B20), 5 a 7;
+- católicos y sin religión (Q3C, Q3CN en 2019 y 2023).
+
+Cada fila trae el porcentaje, el promedio de la escala, el margen, los casos, el universo, el modo, el archivo y el DOI de la ronda.
+
+- **Reproduce lo publicado.** Las 13 cifras que LAPOP publicó para la Argentina (B3 de 2008 a 2021, B47A de 2012 a 2021 y el promedio de 5,39 de ING4 en 2026) dan exactas. Si una se separa más de 0,15, el programa frena.
+- **La base son las respuestas válidas**, como en los informes de LAPOP. Latinobarómetro, en cambio, deja "no sabe" y "no contesta" en el denominador. Por eso las dos fuentes no se comparan en nivel: cada una se lee contra sí misma.
+- **El margen sale del diseño de la muestra** (estratos y unidades primarias, por linealización), como pedía este plan. Va de 2 a 5 puntos en el país. Con un muestreo simple daría menos, porque la muestra está en conglomerados.
+- **Preguntas a media muestra.** En 2012 la satisfacción se preguntó a la mitad (735 casos), y en 2021, la satisfacción, B3 y B47A también (cerca de 1.450). Las mitades se reparten parejo entre los estratos, así que son al azar. La satisfacción de 2012 da 68,8%, bastante más que 45,9% en 2010 y 58,8% en 2014: es lo que da la base, y queda con su margen (4 puntos).
+- **Cortes de método** (decisión 7, pendiente):
+  - 2021 fue telefónica, a celulares, con otro marco muestral;
+  - la edad mínima pasa de 18 años (2008 y 2010) a 16;
+  - la pregunta de religión cambia de Q3C a Q3CN en 2019, con otras categorías. Los católicos bajan de 68,7% en 2017 a 56,8% en 2019, y los sin religión suben de 13,4% a 23,9%. Pew muestra un cambio parecido entre 2013-14 y 2024, pero el salto de una ronda a la otra puede venir en parte del cambio de pregunta;
+  - 2026 es una ronda más chica (1.031 casos), del archivo de los 21 países.
+- 2008 no tiene religión ni B47A. 2019, 2021 y 2026 no tienen B20.
+
+**`democracia_lapop_regiones.csv`**: las seis regiones del INDEC y el país en tres períodos, con las mismas columnas y reglas que Latinobarómetro (`pais_mismas_oleadas`, mínimo de 100 casos, provincias de cada celda) y además el margen.
+
+- Los períodos se fijaron antes de mirar los resultados, de a tres rondas cara a cara: 2008-2012, 2014-2019 y 2023-2026.
+- **2021 queda fuera de las regiones**: fue telefónica, con otro marco, y la base no trae la provincia.
+- **La región sale de la provincia de cada persona, no del estrato de LAPOP**, que cambia entre rondas. La Pampa está en el estrato de Buenos Aires en 2012 y en el de Centro en 2014, y La Rioja en Cuyo en 2008. El estrato se usa como control: si no es compatible con la región, el programa frena.
+- En Buenos Aires, el municipio dice si es de los 24 partidos (`datos/manual/democracia_lapop_lugares.csv`, 76 filas: los partidos y las localidades que nombran algunas rondas, como Banfield o San Justo). En 2012 a 2019 la división de LAPOP entre "AMBA" y "Provincia de Buenos Aires" coincide con los 24 partidos. En 2008 y 2010, Pilar, Escobar, Campana, Zárate, La Plata y General Pueyrredón van a la Pampeana. En 2008 el municipio Avellaneda reúne también a los 127 casos de la Capital, que se separan por el tamaño del lugar ("Capital Nacional").
+- Patagones va en la Pampeana, porque LAPOP lo anota en Buenos Aires. En Latinobarómetro va en Río Negro, porque esa encuesta lo anota así.
+- **La muestra de LAPOP sí está estratificada por región**, a diferencia de Latinobarómetro, pero no todas las provincias entran en cada ronda. Por ejemplo, la Patagonia de 2014-2019 es solo Neuquén y Río Negro. Cada fila dice de qué provincias salen sus casos.
+- Cuatro celdas quedan sin cifra por tener menos de 100 casos: la Patagonia en confianza en las elecciones de 2008-2012 (70 casos, solo de 2012) y en confianza en la Iglesia, católicos y sin religión de 2023-2026 (unos 72, solo de 2023).
+- Los márgenes de las regiones van de 2 a 12 puntos. La diferencia entre una región y el país muchas veces queda dentro del margen, y la herramienta tiene que mostrarlo.
+
+`prueba_democracia.py` controla las dos tablas:
+
+- las nueve rondas, sin filas repetidas;
+- los casos y los márgenes;
+- que cada fila diga su universo, su modo, su archivo y su DOI (2026 no tiene DOI propio);
+- que 2021 diga que fue telefónica;
+- en las regiones, lo mismo que en Latinobarómetro, salvo las cuatro celdas sin cifra, anotadas en la prueba.
+
+También rompe la tabla a propósito y controla que lo marque.

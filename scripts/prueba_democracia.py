@@ -6,6 +6,7 @@
 - democracia_vdem.csv: la Argentina de V-Dem, que escribe scripts/democracia_vdem.py.
 - democracia_latinobarometro.csv: los porcentajes de la Argentina en cada oleada, que escribe scripts/democracia_latinobarometro.py.
 - democracia_latinobarometro_regiones.csv: el país y las seis regiones del INDEC por período, del mismo programa.
+- democracia_lapop.csv y democracia_lapop_regiones.csv: lo mismo de LAPOP, que escribe scripts/democracia_lapop.py.
 
 Uso: python scripts/prueba_democracia.py (termina con 1 y dice qué falla).
 """
@@ -29,6 +30,13 @@ REGIONES_LB = {"Gran Buenos Aires", "Pampeana", "Noroeste", "Noreste", "Cuyo", "
 PERIODOS_LB = {"1997-2002", "2003-2006", "2007-2010", "2011-2016", "2017-2024"}
 INDICADORES_LB = {"apoyo_democracia", "satisfaccion_democracia", "catolicos", "confianza_iglesia"}
 MINIMO_LB = 100
+# LAPOP (scripts/democracia_lapop.py): las rondas, las preguntas, los períodos de las regiones y las celdas con menos de 100 casos
+RONDAS_LAPOP = {2008, 2010, 2012, 2014, 2017, 2019, 2021, 2023, 2026}
+INDICADORES_LAPOP = {"apoyo_democracia", "satisfaccion_democracia", "derechos_basicos_protegidos", "confianza_elecciones",
+                     "confianza_iglesia", "catolicos", "sin_religion"}
+PERIODOS_LAPOP = {"2008-2012", "2014-2019", "2023-2026"}
+FALTAN_LAPOP = {("2008-2012", "confianza_elecciones", "Patagonia"), ("2023-2026", "confianza_iglesia", "Patagonia"),
+                ("2023-2026", "catolicos", "Patagonia"), ("2023-2026", "sin_religion", "Patagonia")}
 # sumas de la tabla 7 del CONICET que pasan de 100 y se aceptan con su motivo (la fila lo dice en su nota)
 ACEPTADAS = {("2019", "Patagonia"): "51,3 + 24,4 + 24,4 = 100,1 en la tabla 7. La tabla 5 da 51,0 y 24,3. Se consulta a los autores"}
 
@@ -104,29 +112,58 @@ def controlar_latinobarometro(filas):
     return problemas
 
 
-def controlar_regiones(filas):
-    """Las seis regiones y el país en cada período y pregunta, con su mínimo de casos, y los casos que cierran con el país."""
+def controlar_lapop(filas):
+    """La Argentina de LAPOP por ronda: las nueve rondas, casos que cierran, margen y de dónde sale cada fila."""
+    problemas = []
+    claves = Counter((r["anio"], r["indicador"]) for r in filas)
+    problemas += [f"LAPOP repetida: {k}" for k, n in claves.items() if n > 1]
+    anios = {int(r["anio"]) for r in filas if r["indicador"] == "apoyo_democracia"}
+    if anios != RONDAS_LAPOP:
+        problemas.append(f"LAPOP: las rondas con apoyo a la democracia no son las nueve ({sorted(anios)})")
+    for r in filas:
+        donde = f"LAPOP {r['anio']} {r['indicador']}"
+        if r["indicador"] not in INDICADORES_LAPOP or r["territorio"] != "Argentina":
+            problemas.append(f"{donde}: pregunta o territorio desconocido")
+        if not 0 <= float(r["porcentaje"]) <= 100 or not int(r["casos"]) <= int(r["casos_validos"]) <= int(r["casos_ronda"]):
+            problemas.append(f"{donde}: porcentaje o casos fuera de lugar")
+        if not 0 < float(r["margen"]) < 15:
+            problemas.append(f"{donde}: el margen no es razonable ({r['margen']})")
+        if not r["universo"] or not r["modo"] or not r["archivo"] or (not r["doi"] and r["anio"] != "2026"):
+            problemas.append(f"{donde}: falta el universo, el modo, el archivo o el DOI")
+        if r["anio"] == "2021" and "telefónica" not in r["modo"]:
+            problemas.append(f"{donde}: 2021 fue telefónica y la fila no lo dice")
+    return problemas
+
+
+def controlar_regiones(filas, fuente="Latinobarómetro", periodos=PERIODOS_LB, indicadores=INDICADORES_LB, faltan=frozenset()):
+    """Las seis regiones y el país en cada período y pregunta, con su mínimo de casos, y los casos que cierran con el país.
+
+    faltan: las celdas que el programa deja sin cifra por tener menos del mínimo de casos (período, pregunta, región). Una pregunta
+    que no está en ningún caso de un período (LAPOP no preguntó B47A en 2008 ni en 2010, pero sí en 2012) se controla igual."""
     problemas = []
     celdas = {(r["periodo"], r["indicador"], r["territorio"]): r for r in filas}
     if len(celdas) != len(filas):
-        problemas.append("Latinobarómetro por región: hay filas repetidas")
-    for periodo in PERIODOS_LB:
-        for ind in INDICADORES_LB:
+        problemas.append(f"{fuente} por región: hay filas repetidas")
+    for periodo in periodos:
+        for ind in indicadores:
             pais = celdas.get((periodo, ind, "Argentina"))
             if not pais:
-                problemas.append(f"Latinobarómetro por región: falta la Argentina en {periodo} {ind}")
+                problemas.append(f"{fuente} por región: falta la Argentina en {periodo} {ind}")
                 continue
-            regiones = [celdas[(periodo, ind, t)] for t in REGIONES_LB if (periodo, ind, t) in celdas]
-            if len(regiones) != len(REGIONES_LB):
-                problemas.append(f"Latinobarómetro por región: {periodo} {ind} no tiene las seis regiones")
+            esperadas = [t for t in REGIONES_LB if (periodo, ind, t) not in faltan]
+            regiones = [celdas[(periodo, ind, t)] for t in esperadas if (periodo, ind, t) in celdas]
+            if len(regiones) != len(esperadas):
+                problemas.append(f"{fuente} por región: {periodo} {ind} no tiene las seis regiones")
             suma = sum(int(r["casos_territorio"]) for r in regiones) + int(pais["casos_sin_region"])
             if len(regiones) == len(REGIONES_LB) and suma != int(pais["casos_territorio"]):
-                problemas.append(f"Latinobarómetro por región: {periodo} {ind}, las regiones y los casos sin región suman {suma} y el país tiene {pais['casos_territorio']}")
+                problemas.append(f"{fuente} por región: {periodo} {ind}, las regiones y los casos sin región suman {suma} y el país tiene {pais['casos_territorio']}")
     for r in filas:
-        donde = f"Latinobarómetro por región {r['periodo']} {r['territorio']} {r['indicador']}"
-        if r["periodo"] not in PERIODOS_LB or r["indicador"] not in INDICADORES_LB or r["territorio"] not in REGIONES_LB | {"Argentina"}:
+        donde = f"{fuente} por región {r['periodo']} {r['territorio']} {r['indicador']}"
+        if r["periodo"] not in periodos or r["indicador"] not in indicadores or r["territorio"] not in REGIONES_LB | {"Argentina"}:
             problemas.append(f"{donde}: período, pregunta o territorio desconocido")
             continue
+        if (r["periodo"], r["indicador"], r["territorio"]) in faltan:
+            problemas.append(f"{donde}: tendría que estar sin cifra")
         if not 0 <= float(r["porcentaje"]) <= 100 or int(r["casos"]) > int(r["casos_territorio"]):
             problemas.append(f"{donde}: porcentaje o casos fuera de lugar")
         if int(r["casos_territorio"]) < MINIMO_LB:
@@ -153,7 +190,9 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     problemas = (controlar_encuestas(leer("democracia_encuestas.csv")) + controlar_vdem(leer("democracia_vdem.csv"))
                  + controlar_latinobarometro(leer("democracia_latinobarometro.csv"))
-                 + controlar_regiones(leer("democracia_latinobarometro_regiones.csv")))
+                 + controlar_regiones(leer("democracia_latinobarometro_regiones.csv"))
+                 + controlar_lapop(leer("democracia_lapop.csv"))
+                 + controlar_regiones(leer("democracia_lapop_regiones.csv"), "LAPOP", PERIODOS_LAPOP, INDICADORES_LAPOP, FALTAN_LAPOP))
     # el control tiene que marcar una tabla rota: una fila sin documento y una repetida
     rota = leer("democracia_encuestas.csv")
     rota[0] = dict(rota[0], documento="")
@@ -166,6 +205,12 @@ def main():
     rota[1] = dict(rota[1], pais_mismas_oleadas="")
     if len(controlar_regiones(rota)) < 3:
         problemas.append("el control no marca una región que falta, una celda con pocos casos ni una región sin su comparación")
+    # y una tabla de LAPOP sin la ronda telefónica marcada ni con un margen roto
+    rota = leer("democracia_lapop.csv")
+    rota = [dict(r, modo="cara a cara") if r["anio"] == "2021" else r for r in rota]
+    rota[0] = dict(rota[0], margen="0")
+    if len(controlar_lapop(rota)) < 2:
+        problemas.append("el control de LAPOP no marca la ronda telefónica sin aviso ni un margen roto")
     for p in problemas:
         print(p)
     print("Democracia y creencias:", "bien" if not problemas else f"{len(problemas)} problemas")

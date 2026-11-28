@@ -1,0 +1,53 @@
+anio,territorio,indicador,porcentaje,promedio,margen,casos,casos_validos,casos_ronda,universo,modo,archivo,doi
+2008,Argentina,apoyo_democracia,90.1146,6.2149,1.9597,1258,1396,1486,18 años o más,cara a cara,arg_2008_cy_spa_p_v10.dta,10.15695/lapop/CGD1211
+2008,Argentina,satisfaccion_democracia,53.7024,,4.7046,747,1391,1486,18 años o más,cara a cara,arg_2008_cy_spa_p_v10.dta,10.15695/lapop/CGD1211
+2008,Argentina,derechos_basicos_protegidos,24.6809,3.3447,3.7048,348,1410,1486,18 años o más,cara a cara,arg_2008_cy_spa_p_v10.dta,10.15695/lapop/CGD1211
+2008,Argentina,confianza_iglesia,45.5556,3.9771,5.2773,656,1440,1486,18 años o más,cara a cara,arg_2008_cy_spa_p_v10.dta,10.15695/lapop/CGD1211
+2010,Argentina,apoyo_democracia,79.3052,5.7775,4.4789,1073,1353,1410,18 años o más,cara a cara,arg_2010_cy_spa_p_v3.dta,10.15695/lapop/CGD1270
+2010,Argentina,satisfaccion_democracia,45.9041,,4.8309,622,1355,1410,18 años o más,cara a cara,arg_2010_cy_spa_p_v3.dta,10.15695/lapop/CGD1270
+2010,Argentina,derechos_basicos_protegidos,26.8366,3.3591,3.5861,358,1334,1410,18 años o más,cara a cara,arg_2010_cy_spa_p_v3.dta,10.15695/lapop/CGD1270
+2010,Argentina,confianza_iglesia,36.9231,3.5985,5.0129,504,1365,1410,18 años o más,cara a cara,arg_2010_cy_spa_p_v3.dta,10.15695/lapop/CGD1270
+2010,Argentina,catolicos,67.8598,,4.9545,910,1341,1410,18 años o más,cara a cara,arg_2010_cy_spa_p_v3.dta,10.15695/lapop/CGD1270
+2010,Argentina,sin_religion,19.3885,,4.2916,260,1341,1410,18 años o más,cara a cara,arg_2010_cy_spa_p_v3.dta,10.15695/lapop/CGD1270
+2012,Argentina,apoyo_democracia,84.7344,5.9906,2.5802,1260,1487,1512,17 años o más,cara a cara,arg_2012_cy_spa_p_v1.dta,10.15695/lapop/CGD1278
+2012,Argentina,satisfaccion_democracia,68.8435,,3.9569,506,735,1512,17 años o más,cara a cara,arg_2012_cy_spa_p_v1.dta,10.15695/lapop/CGD1278
+2012,Argentina,derechos_basicos_protegidos,38.7248,3.9,4.3488,577,1490,1512,17 años o más,cara a cara,arg_2012_cy_spa_p_v1.dta,10.15695/lapop/CGD1278
+2012,Argentina,confianza_elecciones,53.9554,4.4442,3.8388,798,1479,1512,17 años o más,cara a cara,arg_2012_cy_spa_p_v1.dta,10.15695/lapop/CGD1278
+2012,Argentina,confianza_iglesia,54.8103,4.4634,3.5723,809,1476,1512,17 años o más,cara a cara,arg_2012_cy_spa_p_v1.dta,10.15695/lapop/CGD1278
+2012,Argentina,catolicos,74.5946,,2.5873,1104,1480,1512,17 años o más,cara a cara,arg_2012_cy_spa_p_v1.dta,10.15695/lapop/CGD1278
+2012,Argentina,sin_religion,13.1757,,2.36,195,1480,1512,17 años o más,cara a cara,arg_2012_cy_spa_p_v1.dta,10.15695/lapop/CGD1278
+2014,Argentina,apoyo_democracia,82.0461,5.9031,2.523,1211,1476,1512,16 años o más,cara a cara,arg_2014_cy_spa-eng_p_v3-0.dta,10.15695/lapop/CGD1330
+2014,Argentina,satisfaccion_democracia,58.8435,,3.6307,865,1470,1512,16 años o más,cara a cara,arg_2014_cy_spa-eng_p_v3-0.dta,10.15695/lapop/CGD1330
+2014,Argentina,derechos_basicos_protegidos,41.3488,3.9782,3.4875,607,1468,1512,16 años o más,cara a cara,arg_2014_cy_spa-eng_p_v3-0.dta,10.15695/lapop/CGD1330
+2014,Argentina,confianza_elecciones,52.3938,4.3722,3.5866,777,1483,1512,16 años o más,cara a cara,arg_2014_cy_spa-eng_p_v3-0.dta,10.15695/lapop/CGD1330
+2014,Argentina,confianza_iglesia,61.2398,4.7861,2.7032,899,1468,1512,16 años o más,cara a cara,arg_2014_cy_spa-eng_p_v3-0.dta,10.15695/lapop/CGD1330
+2014,Argentina,catolicos,72.9084,,2.7599,1098,1506,1512,16 años o más,cara a cara,arg_2014_cy_spa-eng_p_v3-0.dta,10.15695/lapop/CGD1330
+2014,Argentina,sin_religion,13.3466,,2.1028,201,1506,1512,16 años o más,cara a cara,arg_2014_cy_spa-eng_p_v3-0.dta,10.15695/lapop/CGD1330
+2017,Argentina,apoyo_democracia,77.2237,5.659,2.3131,1146,1484,1528,16 años o más,cara a cara,arg_2017_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1369
+2017,Argentina,satisfaccion_democracia,47.7058,,3.2579,707,1482,1528,16 años o más,cara a cara,arg_2017_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1369
+2017,Argentina,derechos_basicos_protegidos,24.7817,3.2908,2.7201,369,1489,1528,16 años o más,cara a cara,arg_2017_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1369
+2017,Argentina,confianza_elecciones,42.4364,3.9726,2.5177,634,1494,1528,16 años o más,cara a cara,arg_2017_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1369
+2017,Argentina,confianza_iglesia,50.1002,4.2552,3.1036,750,1497,1528,16 años o más,cara a cara,arg_2017_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1369
+2017,Argentina,catolicos,68.6903,,2.909,1007,1466,1528,16 años o más,cara a cara,arg_2017_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1369
+2017,Argentina,sin_religion,13.4379,,1.81,197,1466,1528,16 años o más,cara a cara,arg_2017_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1369
+2019,Argentina,apoyo_democracia,71.1037,5.3478,2.7751,1063,1495,1528,16 años o más,cara a cara,arg_2019_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1389
+2019,Argentina,satisfaccion_democracia,35.4903,,3.1757,532,1499,1528,16 años o más,cara a cara,arg_2019_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1389
+2019,Argentina,derechos_basicos_protegidos,19.6547,3.0631,2.2303,296,1506,1528,16 años o más,cara a cara,arg_2019_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1389
+2019,Argentina,confianza_elecciones,38.3798,3.8293,2.8579,578,1506,1528,16 años o más,cara a cara,arg_2019_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1389
+2019,Argentina,catolicos,56.8442,,3.1958,843,1483,1528,16 años o más,cara a cara,arg_2019_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1389
+2019,Argentina,sin_religion,23.8705,,2.8703,354,1483,1528,16 años o más,cara a cara,arg_2019_cy_spa-eng_p_v1-0.dta,10.15695/lapop/CGD1389
+2021,Argentina,apoyo_democracia,68.8557,5.1191,2.0828,2159,2983,3011,"16 años o más, con celular","telefónica, a celulares",arg_2021_cy_spa-eng_p_v1-2.dta,10.15695/lapop/CGD1416
+2021,Argentina,satisfaccion_democracia,42.503,,3.1305,616,1450,3011,"16 años o más, con celular","telefónica, a celulares",arg_2021_cy_spa-eng_p_v1-2.dta,10.15695/lapop/CGD1416
+2021,Argentina,derechos_basicos_protegidos,29.9766,3.3425,2.9526,399,1456,3011,"16 años o más, con celular","telefónica, a celulares",arg_2021_cy_spa-eng_p_v1-2.dta,10.15695/lapop/CGD1416
+2021,Argentina,confianza_elecciones,47.6278,4.0543,3.1547,701,1460,3011,"16 años o más, con celular","telefónica, a celulares",arg_2021_cy_spa-eng_p_v1-2.dta,10.15695/lapop/CGD1416
+2023,Argentina,apoyo_democracia,67.7888,5.2429,2.7467,1027,1515,1540,16 años o más,cara a cara,ARG_2023_LAPOP_AmericasBarometer_v1.0_w.dta,10.15695/lapop/CGD1439
+2023,Argentina,satisfaccion_democracia,38.7971,,2.8639,587,1513,1540,16 años o más,cara a cara,ARG_2023_LAPOP_AmericasBarometer_v1.0_w.dta,10.15695/lapop/CGD1439
+2023,Argentina,derechos_basicos_protegidos,22.3168,3.1904,2.2732,341,1528,1540,16 años o más,cara a cara,ARG_2023_LAPOP_AmericasBarometer_v1.0_w.dta,10.15695/lapop/CGD1439
+2023,Argentina,confianza_elecciones,38.4868,3.7901,2.3971,585,1520,1540,16 años o más,cara a cara,ARG_2023_LAPOP_AmericasBarometer_v1.0_w.dta,10.15695/lapop/CGD1439
+2023,Argentina,confianza_iglesia,37.9356,3.6364,2.6748,577,1521,1540,16 años o más,cara a cara,ARG_2023_LAPOP_AmericasBarometer_v1.0_w.dta,10.15695/lapop/CGD1439
+2023,Argentina,catolicos,55.3177,,2.5434,827,1495,1540,16 años o más,cara a cara,ARG_2023_LAPOP_AmericasBarometer_v1.0_w.dta,10.15695/lapop/CGD1439
+2023,Argentina,sin_religion,25.8863,,2.3966,387,1495,1540,16 años o más,cara a cara,ARG_2023_LAPOP_AmericasBarometer_v1.0_w.dta,10.15695/lapop/CGD1439
+2026,Argentina,apoyo_democracia,72.0632,5.3899,2.8019,730,1013,1031,16 años o más,ver el informe técnico de la ronda,2026_merge_CGD_AmericasBarometer_v1.0p.dta,
+2026,Argentina,satisfaccion_democracia,50.5906,,3.7996,514,1016,1031,16 años o más,ver el informe técnico de la ronda,2026_merge_CGD_AmericasBarometer_v1.0p.dta,
+2026,Argentina,derechos_basicos_protegidos,29.1176,3.4686,2.6255,297,1020,1031,16 años o más,ver el informe técnico de la ronda,2026_merge_CGD_AmericasBarometer_v1.0p.dta,
+2026,Argentina,confianza_elecciones,42.1053,3.923,3.3305,432,1026,1031,16 años o más,ver el informe técnico de la ronda,2026_merge_CGD_AmericasBarometer_v1.0p.dta,
