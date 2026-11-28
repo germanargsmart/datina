@@ -332,7 +332,7 @@ Las cuatro zonas no se pueden llevar a las seis regiones, pero lo de antes sí s
 - **Los períodos se fijaron antes de mirar los resultados**, con los años que tienen región: 2009-2015 (2009, 2013, 2014 y 2015), 2017-2019 y 2023-2025.
 - **Las preguntas**: satisfacción con la democracia (desde 2017), importancia de la religión, católicos, sin religión y libertad de expresión (2019 y 2024). Los católicos y los sin religión de 2023-2025 son solo de 2023, porque los de 2024 y 2025 no se calculan.
 - **Ninguna celda queda debajo de 100 casos.** La más chica es el Sur en libertad de expresión de 2019, con 118.
-- **Sin margen**: las bases de Pew no traen las unidades primarias de todos los años. Con unos 300 casos por zona y año, el margen de muestreo simple ronda los 6 puntos, y con el diseño es mayor.
+- **Sin margen**: las bases de Pew no traen las unidades primarias de todos los años. Con 120 a 350 casos por zona y año, el margen de muestreo simple va de 5 a 9 puntos en un año, y con el diseño es mayor.
 - **Lo que muestra**: el Norte es la zona más católica y la que da más importancia a la religión, y el AMBA la menos. En 2009-2015 el Norte tiene 84% de católicos y 4% sin religión, y el AMBA, 69% y 19%. La satisfacción con la democracia casi no cambia entre zonas: todas quedan a menos de 4 puntos del país. Coincide con Latinobarómetro y el CONICET en que el norte del país es lo más católico.
 - **Para mostrar las tres encuestas en el mismo mapa** hay que llevar Latinobarómetro y LAPOP a las cuatro zonas de Pew: Gran Buenos Aires, Pampeana, Noroeste y Noreste juntos, y Cuyo y Patagonia juntos. Se puede hacer con lo que ya está, si el autor lo quiere. No está hecho.
 
