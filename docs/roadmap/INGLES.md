@@ -74,6 +74,31 @@ Un PR por vez, como siempre.
 4. **Los artículos**, de a varios por PR: son la parte más larga.
 5. **Las herramientas** (Cruces, Rutas comerciales, Migración interna, Elecciones por mesa), solo si el autor las quiere en inglés.
 
+## Etapa 1, en detalle (28 de noviembre de 2026)
+
+Preparada con un mapa del código (qué toca `/en/` en 03, `datina.js`, `texto_en_html.mjs` y las pruebas) y revisada por el asesor. Dos respuestas del autor de ese día: **el inglés no se publica hasta tener todo el alcance** (un interruptor `"ingles"` en `datos/manual/sitio.json`, como `consulta_ia`: las páginas se arman y se prueban, pero sin botón, sin `hreflang`, con `noindex` y fuera del sitemap y de `llms.txt`, y el autor las ve en `/en/`), y **las tarjetas de los artículos se ven en la portada en inglés**, con el título en inglés y la aclaración "In Spanish".
+
+**La regla de toda la etapa: el sitio en castellano sale del armado igual que antes.** Cada paso es un commit, con el armado en verde.
+
+1. **El idioma como parámetro de 03, solo en castellano.** `pagina()`, `metadatos()`, `navegacion()`, las migas, las píldoras, los menús y el pie reciben el idioma. Con eso solo, `git status sitio/` tiene que dar vacío.
+2. **El idioma en `datina.js`, solo en castellano.** Un `IDIOMA` que se lee de `<html lang>` antes de `loc`, el prefijo de las direcciones (`datos/`, banderas, mapas: 46 líneas en 13 archivos) y las funciones de palabras con su versión en inglés fuera del núcleo. Las páginas tienen que dar el mismo HTML, con la huella de estilos igual (`huella_estilos.mjs`), y el peso de las páginas en castellano no puede subir (`peso_paginas.mjs`): el inglés viaja en archivos que piden solo las páginas en inglés.
+3. **La barra, los menús, el pie y Trabajo entera en inglés, en `/en/trabajo`.** Las siete fichas y "Para entender los datos", con las 28 correcciones del editor en los textos de verdad. Los enlaces a páginas que todavía no están en inglés llevan a la página en castellano.
+4. **Las pruebas de `/en/`**: las que hoy miran solo la raíz de `sitio/` (navegación, metadatos, encabezados, páginas, 320 píxeles y peso) miran también `en/`, y se suman las de "Pruebas nuevas".
+5. **La portada en inglés**, al final: toma textos de todas las secciones (los doce datos destacados, la tarjeta del mapa, las preguntas de cada tema y los artículos).
+
+Lo que el mapa mostró que hay que cuidar:
+
+- **Las direcciones.** Hoy todas son relativas. Se elige el mecanismo que falla a la vista: un prefijo en lo que piden las páginas y `datina.js` (si falta uno, la página da 404 y el armado frena) y no una etiqueta `base`, que manda en silencio cada `href="#..."` armado por el código a la portada en castellano. Se enlaza siempre a `en/` con la barra final: `/en` sin barra da 404 en los servidores de las pruebas y no se sabe qué hace Cloudflare (se mira en la vista previa del PR).
+- **Lo que 03 lee de `datina.js`** con expresiones regulares (cada parte con su `parte("...")` y cada parte con su página), la única `fuerza()` que permite `prueba_escala.mjs` (las palabras en inglés pasan por ella) y los textos que busca `prueba_fallas.mjs`.
+- **Lo que va por id de página**: las imágenes al compartir, `PAGINA_INFO`, `INDEXADAS` y los Dataset. Las páginas en inglés llevan su propia clave y no repiten ningún Dataset.
+- **`texto_en_html.mjs`**: compara lo de los artículos por idioma y no escribe tarjetas en castellano en `en/index.html`.
+- **El inglés viejo**: la huella del castellano se toma antes de completar los `{{ruta}}`. Si no, cada actualización de datos marcaría todo como viejo.
+- **Los períodos**: 03 y `datina.js` los escriben en inglés igual. Una prueba controla que en `/en/` no quede ningún mes en castellano ni "trimestre". Si en lugar de leerlos de vuelta se cambia 02, va en su propio commit, con `correr_02_con_fecha.py` y el resumen comparado.
+- **Las pruebas de enlaces** resuelven todo contra `sitio/`: darían por buenos enlaces que en `/en/` están rotos. Tienen que resolver contra la carpeta de cada página.
+- **El botón con las banderas** es un cambio visual: va con capturas en 390 y 1440 y `prueba_320.mjs` antes de unirse (aunque con el interruptor apagado no se vea).
+
+Antes del PR: lo de "Plantilla, constructor, CSS o JS" y "Página o herramienta nueva" de `.claude/rules/pruebas.md`, dos armados seguidos con los mismos archivos, `/en/trabajo` sin ningún pedido fallido y el agente `editor-ingles` sobre los textos de verdad. Los dos arreglos del castellano que encontró el editor van en commits aparte y no frenan la etapa.
+
 ## Decisiones del autor (28 de noviembre de 2026)
 
 El autor contestó las nueve el mismo día:
