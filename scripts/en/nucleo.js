@@ -41,28 +41,56 @@ const NOM = {"CABA": "Buenos Aires City", "Ciudad de Buenos Aires": "Buenos Aire
 const nom = s => NOM[s] || String(s).replace(/^Gran /, "Greater ");
 // el nombre corto de las barras en el celular, donde el castellano no lo necesita: "Buenos Aires Province" no entra en 390 píxeles
 const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs"};
-// las palabras fijas (la interfaz, los encabezados de "Ver tabla" y los textos de las tablas) están en scripts/en/textos.json: 03 las
-// escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como en tr() de datina.js
-const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__";
+// las palabras fijas (la interfaz, los encabezados de "Ver tabla", los textos de las tablas y la comparación con la OCDE) están en
+// scripts/en/textos.json: 03 las escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como
+// en tr() de datina.js
+const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", OCDE = "__OCDE__";
 const falta = (que, s) => { throw new Error(`datina, inglés: falta "${s}" en "${que}" de scripts/en/textos.json`); };
 // los encabezados con un año o un período adentro ("promedio_2011") van por patrón, con su forma en inglés
-const COL_PATRON = [[/^promedio_(\d{4})$/, "$1 average"], [/^(\d{4})$/, "$1"]];
-const mesDe = d => ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][d.getMonth()];
+const COL_PATRON = [[/^promedio_(\d{4})$/, "$1 average"], [/^(\d{4})$/, "$1"], [/^millones_usd_1er_semestre_(\d{4})$/, "Millions of US dollars, first half of $1"],
+  [/^variacion_1er_semestre_(\d{4})_vs_(\d{4})$/, "Change, first half of $1 vs. $2 (%)"]];
+const mesN = n => MES_EN[n - 1];
+const mesDe = d => MES_EN[d.getMonth()];
+const val = v => VAL[v] ?? falta("valores", v);
+// "4,8 veces el valor del país" en inglés (vecesPais en datina.js), con las mismas fracciones
+const frente = (v, pais) => {
+  if (!(v >= 0 && pais > 0)) return "";
+  const r = v / pais;
+  const t = r >= 1.5 ? `${sin0(n1(r))} times the national figure` : r < .1 ? "less than a tenth of the national figure"
+    : r < .25 ? `about ${["a quarter", "a fifth", "a sixth", "a seventh", "an eighth", "a ninth", "a tenth"][Math.round(1 / r) - 4]} of the national figure`
+    : r < .5 ? "less than half the national figure" : "";
+  return t ? ` (${t})` : "";
+};
+const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+// lo que ya pasó al inglés en esta página, para el control de datina.js (EN.cubierto): "TX.empleo", "CLAVE.f-empleo"...
+const HECHO = new Set();
+const anotarHecho = (momento, r) => { if (r && typeof r === "object") Object.keys(r).forEach(k => HECHO.add(momento + "." + k)); return r; };
 window.EN = {
   per,
   nom,
   UI,
+  val,
+  frente,
+  mes: mesN,
   corto: s => CORTO[s] || s,
+  Mayus: s => s.charAt(0).toUpperCase() + s.slice(1),
+  lista: xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs.join(""),
+  // un trimestre que el resumen da como [año, trimestre]
+  trim: (t, corto = false) => trimestre(t[1], t[0], corto),
   // el encabezado de una columna de "Ver tabla"
   col: c => { if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
-  // el texto de una celda: los nombres de lugares con su nombre en inglés, los códigos y los números como están, y lo demás de "valores"
-  celda: (c, v) => /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : VAL[v] ?? falta("valores", v),
+  // el texto de una celda: los nombres de lugares con su nombre en inglés, los trimestres ("2T2016"), los códigos y los números como
+  // están, y lo demás de "valores"
+  celda: (c, v) => /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
+    : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : val(v),
+  // la comparación con la OCDE de una ficha (su botón propio) o de un indicador
+  ocde: k => OCDE[k] ?? falta("ocde", k),
   // las frases con datos del núcleo (EN.f en datina.js): en castellano siguen escritas allá
   f: {
     // el nombre del gráfico para los lectores de pantalla, con la puntuación de Estados Unidos (revisión del editor, 28 de noviembre de 2026)
     grafico: (tit, tipo) => `Chart: ${tit}${/[?!.]$/.test(tit) ? "" : "."}` + ({tabla: " The data is under “Show table,” below.",
       articulo: " The data can be downloaded as CSV at the end of the article.", breve: " The data is on its chart's page."}[tipo] || ""),
-    puesto: (i, n) => [`your province, ${i} of ${n}`, `${i} of ${n}`],
+    puesto: (i, n) => [`your province, ${ordinal(i)} of ${n}`, `${ordinal(i)} of ${n}`],
     puntos: (v, mas) => `, ${v} points ${mas ? "higher" : "lower"}`,
     ejeMil: v => v >= 1e6 ? (v === 1e6 ? "1 million" : sin0(n1(v / 1e6)) + " million") : n0(v),
     notaTabla: (n, max, resalta) => (n > max ? `First ${max} rows of ${n0(n)}. ` : "") + "The full table is in the CSV." +
@@ -73,13 +101,58 @@ window.EN = {
       return `Datina (${hoy.getFullYear()}). ${t}${/[?!.]$/.test(t) ? "" : "."} ${fuente ? `Data from ${fuente}. ` : ""}${url}. ` +
         `Accessed ${mesDe(hoy)} ${hoy.getDate()}, ${hoy.getFullYear()}.`;
     },
+    // "La 3.ª cifra más alta de las 24 jurisdicciones" (puestoTxt en datina.js)
+    puestoTxt: (orden, n) => `${orden === 1 ? "The highest figure" : orden === n ? "The lowest figure" : orden <= n / 2 ? `The ${ordinal(orden)} highest figure`
+      : `The ${ordinal(n - orden + 1)} lowest figure`} of the ${n} jurisdictions${n < 24 ? " with data" : ""}`,
+    // el pie del minigráfico de las 24 en "En cifras"
+    miniPie: (alto, va, bajo, vb, pais, linea, elegida, ve) => `Highest: ${alto} (${va}). Lowest: ${bajo} (${vb}).` +
+      (pais != null ? ` Argentina: ${pais}${linea ? ", the dotted line" : ""}.` : "") + (elegida ? ` In yellow, ${elegida} (${ve}).` : ""),
+    // la vista "Cantidad" de las fichas de seguridad social (textoCantidad en datina.js)
+    textoCantidad: (filas, k, inicio, vista) => {
+      const ord = [...filas].sort((p, q) => q[k] - p[k]), [p1, p2, p3] = ord.map(r => ({...r, territorio: nom(r.territorio)})), ult = nom(ord[ord.length - 1].territorio);
+      return `${inicio} ${p1.territorio} had the most, ${n0(p1[k])}, followed by ${p2.territorio}, with ${n0(p2[k])}, and ${p3.territorio}, with ${n0(p3[k])}. ` +
+        `${ult} had the fewest, ${n0(ord[ord.length - 1][k])}. The number mostly follows population size, so the ${vista} view is better for comparing provinces.`;
+    },
+    // la comparación con la OCDE: el texto (textoOCDE) y la nota, con las palabras de cada indicador en "ocde" de textos.json
+    ocdeTexto: (k, o, f, _, viejo) => {
+      const e = EN.ocde(k), pc = e.unidad.startsWith("%"), u = v => f(v) + (pc ? "%" : "");
+      const med = Math.abs(o.ocde - o.mediana) > Math.abs(o.mediana) * .25 ? ` The median was ${u(o.mediana)}: a few countries with extreme values move the average.` : "";
+      const alto = o.mas_alto === 0 ? `None of those ${o.n} countries had a higher value than Argentina.` : o.mas_alto === o.n ? `All ${o.n} countries had a higher value than Argentina.`
+        : `Of those ${o.n} countries, ${o.mas_alto} had a higher value than Argentina.`;
+      return `In the estimate by ${e.origen} for ${o.anio}, ${e.frase} was ${u(o.arg)}${pc ? e.unidad.slice(1) : " " + e.unidad} in Argentina and ${u(o.ocde)} in the simple ` +
+        `average of the ${o.n} OECD countries with data.${med} ${alto} In ${o.ini}, Argentina had ${u(o.arg_ini)} and the OECD average, ${u(o.ocde_ini)}.` +
+        (viejo ? " It is the latest year with data for this comparison." : "");
+    },
+    ocdeNota: (k, o, viejo, misma, raiz) => {
+      const e = EN.ocde(k);
+      return (viejo ? `<strong class="ocde-aviso">Data for ${o.anio}: more than three years old.</strong> ` : "") +
+        (misma ? `It is the same measure as the rest of this chart: ${e.frase}, ${e.medida}. ` : `It is not the same measure as the rest of this chart: it shows ${e.frase}, ${e.medida}. `) +
+        (e.nota ? e.nota + " " : "") + `The <span class="ocde-marca">OECD</span> line is the simple average of the member countries with data that year. The light purple band runs ` +
+        `from the 25th to the 75th percentile, where the middle half of the countries fall. Source: ${e.fuente || `World Bank, World Development Indicators (series ${o.serie}), ` +
+        `with data from ${e.origen}`}. These are harmonized estimates for comparing countries and can differ from the national figures in this chart. ` +
+        `<a href="${raiz}datos/ocde_comparacion.csv" download>Download the comparison (CSV)</a>`;
+    },
   },
-  // las filas de una tabla con los nombres en inglés, para los gráficos (los códigos no cambian)
-  conNombres: filas => filas.map(d => d.territorio == null ? d : {...d, territorio: nom(d.territorio)}),
   // "subió 2,2%" en inglés: "rose 2.2%", "fell 2.2%" o "was unchanged" (lo que se ve con un decimal)
   cambio: v => Math.round(Math.abs(v) * 10) === 0 ? "was unchanged" : `${v < 0 ? "fell" : "rose"} ${n1(Math.abs(v))}%`,
   // "en 3 de las 24 jurisdicciones"
   de24: n => n === 24 ? "in all 24 jurisdictions" : n === 0 ? "in none of the 24 jurisdictions" : `in ${n} of the 24 jurisdictions`,
-  anotar: (momento, f) => { const D = window.DATINA_EN = window.DATINA_EN || {}; (D[momento] = D[momento] || []).push(f); },
+  // lo que cada parte en inglés reemplaza: en un momento de datina.js ("TX", "CLAVE", "LEAD", "INDP", "SERIE_CIFRA" o el nombre de una parte)
+  anotar: (momento, f) => { const D = window.DATINA_EN = window.DATINA_EN || {}; (D[momento] = D[momento] || []).push(() => anotarHecho(momento, f())); },
+  // las notas de una parte (textosParte en datina.js), en inglés
+  notas: tx => { textosParte(tx); anotarHecho("TX", tx); },
+  // los textos de los gráficos de una parte (TXP en datina.js): tienen que ser los mismos, ni uno más ni uno menos
+  textos: (nombre, en) => {
+    const es = TXP[nombre];
+    if (!es) throw new Error(`datina, inglés: la parte ${nombre} no tiene TXP`);
+    const faltan = Object.keys(es).filter(k => !(k in en)), sobran = Object.keys(en).filter(k => !(k in es));
+    if (faltan.length || sobran.length) throw new Error(`datina, inglés: TXP.${nombre} no coincide: faltan ${faltan.join(", ") || "ninguno"} y sobran ${sobran.join(", ") || "ninguno"}`);
+    Object.assign(es, en);
+  },
+  // el control de datina.js: cada clave de la página tiene que haber pasado por el inglés
+  cubierto: (que, claves) => {
+    const faltan = claves.filter(k => !HECHO.has(`${que}.${k}`) && !(que === "TX" && HECHO.has(`LEAD.${k}`)));
+    if (faltan.length) throw new Error(`datina, inglés: sin inglés en ${que}: ${faltan.join(", ")}`);
+  },
 };
 })();

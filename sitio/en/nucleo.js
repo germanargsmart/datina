@@ -29,21 +29,43 @@ const NOM = {"CABA": "Buenos Aires City", "Ciudad de Buenos Aires": "Buenos Aire
 "31 aglomerados urbanos": "31 urban areas"};
 const nom = s => NOM[s] || String(s).replace(/^Gran /, "Greater ");
 const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs"};
-const UI = {" y ": " and ", "Cita copiada": "Citation copied", "Compartir y descargar": "Share and download", "Copiar cita": "Copy citation", "Copiar código para insertar": "Copy embed code", "Copiar enlace": "Copy link", "Código copiado": "Code copied", "Cómo se calcula": "How it is calculated", "Datos": "Data", "De dónde sale": "Where it comes from", "Descargar CSV": "Download CSV", "Descargar imagen": "Download image", "Descargar tabla (CSV)": "Download table (CSV)", "Elegí una provincia para ver sus datos de esta sección junto a los del país.": "Pick a province to see its figures for this page next to the national ones.", "En cifras": "In numbers", "Enlace copiado": "Link copied", "Gráfico": "Chart", "Medida": "Measure", "No hay filas para lo elegido en el gráfico.": "There are no rows for what is selected in the chart.", "No se pudo": "Could not do it", "No se pudo cargar la tabla. Probá de nuevo.": "The table could not be loaded. Try again.", "No se pudo copiar": "Could not copy", "Ocultar tabla": "Hide table", "País": "Argentina", "Qué muestra el gráfico": "What the chart shows", "Según": "By", "Sobre los datos": "About the data", "Tabla: ": "Table: ", "Todo el país": "Argentina", "Tu provincia": "Your province", "Ver en el catálogo": "See it in the Data catalog", "Ver menos": "Show less", "Ver más": "Show more", "Ver tabla": "Show table", "Vista": "View", "de dónde sale": "where it comes from", "la más alta": "highest", "tu provincia, la más alta": "your province, the highest"}, COL = {"cada_100": "Per 100 residents", "miles": "Employees (thousands)", "miles_hace12": "12 months earlier (thousands)", "poblacion": "Population", "salario": "Salary (pesos a month)", "salario_ant": "A year earlier (pesos, not adjusted for inflation)", "territorio": "Jurisdiction", "var_12m": "Change in 12 months (%)", "var_real_12m": "Change in 12 months, adjusted for inflation (%)"}, VAL = {};
+const UI = {" y ": " and ", ". Las 24 jurisdicciones, de mayor a menor": ". The 24 jurisdictions, from highest to lowest", "Cita copiada": "Citation copied", "Compartir y descargar": "Share and download", "Copiar cita": "Copy citation", "Copiar código para insertar": "Copy embed code", "Copiar enlace": "Copy link", "Código copiado": "Code copied", "Cómo se calcula": "How it is calculated", "Datos": "Data", "De dónde sale": "Where it comes from", "Del país, por año (CSV)": "Nationwide, by year (CSV)", "Descargar CSV": "Download CSV", "Descargar imagen": "Download image", "Descargar tabla (CSV)": "Download table (CSV)", "Elegí una provincia para ver sus datos de esta sección junto a los del país.": "Pick a province to see its figures for this page next to the national ones.", "En cifras": "In numbers", "Enlace copiado": "Link copied", "Gráfico": "Chart", "Medida": "Measure", "Mitad central OCDE": "Middle half of the OECD", "No hay filas para lo elegido en el gráfico.": "There are no rows for what is selected in the chart.", "No se pudo": "Could not do it", "No se pudo cargar la comparación con la OCDE.": "The OECD comparison could not be loaded.", "No se pudo cargar la tabla. Probá de nuevo.": "The table could not be loaded. Try again.", "No se pudo copiar": "Could not copy", "No se pudo dibujar este gráfico.": "This chart could not be drawn.", "OCDE": "OECD", "Ocultar tabla": "Hide table", "País": "Argentina", "Por aglomerado (CSV)": "By urban area (CSV)", "Por grupo (CSV)": "By group (CSV)", "Por provincia (CSV)": "By province (CSV)", "Qué muestra el gráfico": "What the chart shows", "Según": "By", "Sobre los datos": "About the data", "Tabla: ": "Table: ", "Todo el país": "Argentina", "Total de los 31, por trimestre (CSV)": "All 31 combined, by quarter (CSV)", "Tu provincia": "Your province", "Ver en el catálogo": "See it in the Data catalog", "Ver menos": "Show less", "Ver más": "Show more", "Ver tabla": "Show table", "Vista": "View", "de dónde sale": "where it comes from", "la más alta": "highest", "tu provincia, la más alta": "your province, the highest"}, COL = {"aglomerado": "Urban area code", "anio": "Year", "asalariados_privados": "Registered private-sector employees", "beneficiarios": "Beneficiaries", "cada_100": "Per 100 residents", "cada_1000_habitantes": "Per 1,000 residents", "cada_100_asalariados": "Per 100 private-sector employees", "casos": "Responses", "codigo_indec": "INDEC code", "combustibles_energia": "Fuel and energy (millions of US$)", "desocupacion": "Unemployment rate (%)", "desocupacion_ultimo_trimestre": "Unemployment rate, latest quarter (%)", "dimension": "Dimension", "empleo": "Employment rate (%)", "grupo": "Group", "informalidad": "Informal employment (%)", "informalidad_ultimo_trimestre": "Informal employment, latest quarter (%)", "manufacturas_agro": "Manufactures of agricultural origin (millions of US$)", "manufacturas_industriales": "Manufactures of industrial origin (millions of US$)", "meses": "Months with data", "miles": "Employees (thousands)", "miles_hace12": "12 months earlier (thousands)", "millones_usd": "Millions of US dollars", "nombre": "Urban area", "ocupados_encuestados": "Employed people surveyed", "orden": "Order", "pct_mas_de_cinco_anios": "More than five years in the job (%)", "pct_pais": "Share of the national total (%)", "pct_un_anio_o_menos": "A year or less in the job (%)", "periodo": "Period", "poblacion": "Population", "primarios": "Primary products (millions of US$)", "provincias": "Province codes", "rubro_principal": "Main category", "salario": "Salary (pesos a month)", "salario_ant": "A year earlier (pesos, not adjusted for inflation)", "salario_real": "Salary at latest prices (pesos a month)", "territorio": "Jurisdiction", "usd_por_habitante": "US dollars per resident", "var_12m": "Change in 12 months (%)", "var_real_12m": "Change in 12 months, adjusted for inflation (%)"}, VAL = {"1965 a 1980": "Born 1965 to 1980", "1981 a 1996": "Born 1981 to 1996", "25 a 34": "25 to 34", "35 a 44": "35 to 44", "45 a 54": "45 to 54", "55 a 64": "55 to 64", "65 y más": "65 and older", "Asalariados": "Employees", "Con descuento jubilatorio": "Pension contributions withheld", "Cuenta propia": "Self-employed", "De 6 a 40 personas": "6 to 40 people", "Desde 1997": "Born 1997 or later", "Estatal": "Public", "Hasta 24 años": "Under 25", "Hasta 5 personas": "Up to 5 people", "Hasta primaria completa": "Primary school or less", "Mujeres": "Women", "Más de 40 personas": "More than 40 people", "Nacidos antes de 1965": "Born before 1965", "No calificada": "Unskilled", "Operativa": "Operational", "Patrones": "Employers", "Privado": "Private", "Profesional": "Professional", "Quintil 1": "Quintile 1", "Quintil 2": "Quintile 2", "Quintil 3": "Quintile 3", "Quintil 4": "Quintile 4", "Quintil 5": "Quintile 5", "Secundaria completa": "Completed secondary school", "Secundaria incompleta": "Some secondary school", "Sin descuento jubilatorio": "No pension contributions withheld", "Superior completo": "Completed higher education", "Superior incompleto": "Some higher education", "Total de asalariados": "All employees", "Trabajadores familiares sin remuneración": "Unpaid family workers", "Técnica": "Technical", "Varones": "Men", "calificacion": "Skill level", "categoria": "Type of work", "combustibles_energia": "Fuel and energy", "edad": "Age", "educacion": "Education", "generacion": "Generation", "ingreso": "Household income", "manufacturas_agro": "Manufactures of agricultural origin", "manufacturas_industriales": "Manufactures of industrial origin", "primarios": "Primary products", "registro": "Registration", "sector": "Employer", "sexo": "Sex", "tamano": "Workplace size", "total": "Total"}, OCDE = {"desocupacion": {"boton": "OECD: unemployment rate", "frase": "the unemployment rate", "medida": "as a percentage of the labor force", "nota": "The International Labour Organization estimates it with a model built to compare countries, for the whole country and not only the 31 urban areas of the EPH, so it can differ from INDEC's figure.", "origen": "the International Labour Organization (ILO)", "unidad": "% of the labor force"}, "f-desocupacion": {"propio": "EPH, 31 urban areas"}};
 const falta = (que, s) => { throw new Error(`datina, inglés: falta "${s}" en "${que}" de scripts/en/textos.json`); };
-const COL_PATRON = [[/^promedio_(\d{4})$/, "$1 average"], [/^(\d{4})$/, "$1"]];
-const mesDe = d => ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][d.getMonth()];
+const COL_PATRON = [[/^promedio_(\d{4})$/, "$1 average"], [/^(\d{4})$/, "$1"], [/^millones_usd_1er_semestre_(\d{4})$/, "Millions of US dollars, first half of $1"],
+[/^variacion_1er_semestre_(\d{4})_vs_(\d{4})$/, "Change, first half of $1 vs. $2 (%)"]];
+const mesN = n => MES_EN[n - 1];
+const mesDe = d => MES_EN[d.getMonth()];
+const val = v => VAL[v] ?? falta("valores", v);
+const frente = (v, pais) => {
+if (!(v >= 0 && pais > 0)) return "";
+const r = v / pais;
+const t = r >= 1.5 ? `${sin0(n1(r))} times the national figure` : r < .1 ? "less than a tenth of the national figure"
+: r < .25 ? `about ${["a quarter", "a fifth", "a sixth", "a seventh", "an eighth", "a ninth", "a tenth"][Math.round(1 / r) - 4]} of the national figure`
+: r < .5 ? "less than half the national figure" : "";
+return t ? ` (${t})` : "";
+};
+const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+const HECHO = new Set();
+const anotarHecho = (momento, r) => { if (r && typeof r === "object") Object.keys(r).forEach(k => HECHO.add(momento + "." + k)); return r; };
 window.EN = {
 per,
 nom,
 UI,
+val,
+frente,
+mes: mesN,
 corto: s => CORTO[s] || s,
+Mayus: s => s.charAt(0).toUpperCase() + s.slice(1),
+lista: xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs.join(""),
+trim: (t, corto = false) => trimestre(t[1], t[0], corto),
 col: c => { if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
-celda: (c, v) => /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : VAL[v] ?? falta("valores", v),
+celda: (c, v) => /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
+: /^[\d\s.,;:\/+−-]*$/.test(v) ? v : val(v),
+ocde: k => OCDE[k] ?? falta("ocde", k),
 f: {
 grafico: (tit, tipo) => `Chart: ${tit}${/[?!.]$/.test(tit) ? "" : "."}` + ({tabla: " The data is under “Show table,” below.",
 articulo: " The data can be downloaded as CSV at the end of the article.", breve: " The data is on its chart's page."}[tipo] || ""),
-puesto: (i, n) => [`your province, ${i} of ${n}`, `${i} of ${n}`],
+puesto: (i, n) => [`your province, ${ordinal(i)} of ${n}`, `${ordinal(i)} of ${n}`],
 puntos: (v, mas) => `, ${v} points ${mas ? "higher" : "lower"}`,
 ejeMil: v => v >= 1e6 ? (v === 1e6 ? "1 million" : sin0(n1(v / 1e6)) + " million") : n0(v),
 notaTabla: (n, max, resalta) => (n > max ? `First ${max} rows of ${n0(n)}. ` : "") + "The full table is in the CSV." +
@@ -53,10 +75,48 @@ const fuente = txt.replace(/^\s*Sources?:\s*/, "").replace(/\s*Updated\b.*$/, ""
 return `Datina (${hoy.getFullYear()}). ${t}${/[?!.]$/.test(t) ? "" : "."} ${fuente ? `Data from ${fuente}. ` : ""}${url}. ` +
 `Accessed ${mesDe(hoy)} ${hoy.getDate()}, ${hoy.getFullYear()}.`;
 },
+puestoTxt: (orden, n) => `${orden === 1 ? "The highest figure" : orden === n ? "The lowest figure" : orden <= n / 2 ? `The ${ordinal(orden)} highest figure`
+: `The ${ordinal(n - orden + 1)} lowest figure`} of the ${n} jurisdictions${n < 24 ? " with data" : ""}`,
+miniPie: (alto, va, bajo, vb, pais, linea, elegida, ve) => `Highest: ${alto} (${va}). Lowest: ${bajo} (${vb}).` +
+(pais != null ? ` Argentina: ${pais}${linea ? ", the dotted line" : ""}.` : "") + (elegida ? ` In yellow, ${elegida} (${ve}).` : ""),
+textoCantidad: (filas, k, inicio, vista) => {
+const ord = [...filas].sort((p, q) => q[k] - p[k]), [p1, p2, p3] = ord.map(r => ({...r, territorio: nom(r.territorio)})), ult = nom(ord[ord.length - 1].territorio);
+return `${inicio} ${p1.territorio} had the most, ${n0(p1[k])}, followed by ${p2.territorio}, with ${n0(p2[k])}, and ${p3.territorio}, with ${n0(p3[k])}. ` +
+`${ult} had the fewest, ${n0(ord[ord.length - 1][k])}. The number mostly follows population size, so the ${vista} view is better for comparing provinces.`;
 },
-conNombres: filas => filas.map(d => d.territorio == null ? d : {...d, territorio: nom(d.territorio)}),
+ocdeTexto: (k, o, f, _, viejo) => {
+const e = EN.ocde(k), pc = e.unidad.startsWith("%"), u = v => f(v) + (pc ? "%" : "");
+const med = Math.abs(o.ocde - o.mediana) > Math.abs(o.mediana) * .25 ? ` The median was ${u(o.mediana)}: a few countries with extreme values move the average.` : "";
+const alto = o.mas_alto === 0 ? `None of those ${o.n} countries had a higher value than Argentina.` : o.mas_alto === o.n ? `All ${o.n} countries had a higher value than Argentina.`
+: `Of those ${o.n} countries, ${o.mas_alto} had a higher value than Argentina.`;
+return `In the estimate by ${e.origen} for ${o.anio}, ${e.frase} was ${u(o.arg)}${pc ? e.unidad.slice(1) : " " + e.unidad} in Argentina and ${u(o.ocde)} in the simple ` +
+`average of the ${o.n} OECD countries with data.${med} ${alto} In ${o.ini}, Argentina had ${u(o.arg_ini)} and the OECD average, ${u(o.ocde_ini)}.` +
+(viejo ? " It is the latest year with data for this comparison." : "");
+},
+ocdeNota: (k, o, viejo, misma, raiz) => {
+const e = EN.ocde(k);
+return (viejo ? `<strong class="ocde-aviso">Data for ${o.anio}: more than three years old.</strong> ` : "") +
+(misma ? `It is the same measure as the rest of this chart: ${e.frase}, ${e.medida}. ` : `It is not the same measure as the rest of this chart: it shows ${e.frase}, ${e.medida}. `) +
+(e.nota ? e.nota + " " : "") + `The <span class="ocde-marca">OECD</span> line is the simple average of the member countries with data that year. The light purple band runs ` +
+`from the 25th to the 75th percentile, where the middle half of the countries fall. Source: ${e.fuente || `World Bank, World Development Indicators (series ${o.serie}), ` +
+`with data from ${e.origen}`}. These are harmonized estimates for comparing countries and can differ from the national figures in this chart. ` +
+`<a href="${raiz}datos/ocde_comparacion.csv" download>Download the comparison (CSV)</a>`;
+},
+},
 cambio: v => Math.round(Math.abs(v) * 10) === 0 ? "was unchanged" : `${v < 0 ? "fell" : "rose"} ${n1(Math.abs(v))}%`,
 de24: n => n === 24 ? "in all 24 jurisdictions" : n === 0 ? "in none of the 24 jurisdictions" : `in ${n} of the 24 jurisdictions`,
-anotar: (momento, f) => { const D = window.DATINA_EN = window.DATINA_EN || {}; (D[momento] = D[momento] || []).push(f); },
+anotar: (momento, f) => { const D = window.DATINA_EN = window.DATINA_EN || {}; (D[momento] = D[momento] || []).push(() => anotarHecho(momento, f())); },
+notas: tx => { textosParte(tx); anotarHecho("TX", tx); },
+textos: (nombre, en) => {
+const es = TXP[nombre];
+if (!es) throw new Error(`datina, inglés: la parte ${nombre} no tiene TXP`);
+const faltan = Object.keys(es).filter(k => !(k in en)), sobran = Object.keys(en).filter(k => !(k in es));
+if (faltan.length || sobran.length) throw new Error(`datina, inglés: TXP.${nombre} no coincide: faltan ${faltan.join(", ") || "ninguno"} y sobran ${sobran.join(", ") || "ninguno"}`);
+Object.assign(es, en);
+},
+cubierto: (que, claves) => {
+const faltan = claves.filter(k => !HECHO.has(`${que}.${k}`) && !(que === "TX" && HECHO.has(`LEAD.${k}`)));
+if (faltan.length) throw new Error(`datina, inglés: sin inglés en ${que}: ${faltan.join(", ")}`);
+},
 };
 })();

@@ -167,7 +167,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         import shutil
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
-    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__VALORES__": T["valores"]})
+    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__VALORES__": T["valores"], "__OCDE__": T["ocde"]})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
     hechas = []
     for pid, conf in T["paginas"].items():

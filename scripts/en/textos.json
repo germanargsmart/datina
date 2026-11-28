@@ -4,7 +4,7 @@
     "trabajo": {
       "titulo": "Jobs",
       "descripcion": "Jobs: How much registered employment, the kind reported to social security, is there in each province, and how much does it pay? Every figure comes with its source, its period and a downloadable table.",
-      "fichas": ["f-empleo"]
+      "fichas": ["f-empleo", "f-salarios", "f-rotacion", "f-desocupacion", "f-informalidad", "f-desempleo", "f-exportaciones"]
     }
   },
   "ui": {
@@ -12,6 +12,11 @@
     "Vista": "View",
     "Según": "By",
     "Descargar tabla (CSV)": "Download table (CSV)",
+    "Del país, por año (CSV)": "Nationwide, by year (CSV)",
+    "Por aglomerado (CSV)": "By urban area (CSV)",
+    "Por grupo (CSV)": "By group (CSV)",
+    "Por provincia (CSV)": "By province (CSV)",
+    "Total de los 31, por trimestre (CSV)": "All 31 combined, by quarter (CSV)",
     " y ": " and ",
     "Cita copiada": "Citation copied",
     "Compartir y descargar": "Share and download",
@@ -45,7 +50,12 @@
     "Ver más": "Show more",
     "Ver tabla": "Show table",
     "la más alta": "highest",
-    "tu provincia, la más alta": "your province, the highest"
+    "tu provincia, la más alta": "your province, the highest",
+    "No se pudo dibujar este gráfico.": "This chart could not be drawn.",
+    "No se pudo cargar la comparación con la OCDE.": "The OECD comparison could not be loaded.",
+    "Mitad central OCDE": "Middle half of the OECD",
+    "OCDE": "OECD",
+    ". Las 24 jurisdicciones, de mayor a menor": ". The 24 jurisdictions, from highest to lowest"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -56,9 +66,94 @@
     "var_12m": "Change in 12 months (%)",
     "salario": "Salary (pesos a month)",
     "salario_ant": "A year earlier (pesos, not adjusted for inflation)",
-    "var_real_12m": "Change in 12 months, adjusted for inflation (%)"
+    "var_real_12m": "Change in 12 months, adjusted for inflation (%)",
+    "dimension": "Dimension",
+    "grupo": "Group",
+    "orden": "Order",
+    "casos": "Responses",
+    "pct_un_anio_o_menos": "A year or less in the job (%)",
+    "pct_mas_de_cinco_anios": "More than five years in the job (%)",
+    "aglomerado": "Urban area code",
+    "nombre": "Urban area",
+    "provincias": "Province codes",
+    "desocupacion": "Unemployment rate (%)",
+    "desocupacion_ultimo_trimestre": "Unemployment rate, latest quarter (%)",
+    "empleo": "Employment rate (%)",
+    "informalidad": "Informal employment (%)",
+    "informalidad_ultimo_trimestre": "Informal employment, latest quarter (%)",
+    "ocupados_encuestados": "Employed people surveyed",
+    "beneficiarios": "Beneficiaries",
+    "asalariados_privados": "Registered private-sector employees",
+    "cada_100_asalariados": "Per 100 private-sector employees",
+    "cada_1000_habitantes": "Per 1,000 residents",
+    "pct_pais": "Share of the national total (%)",
+    "anio": "Year",
+    "meses": "Months with data",
+    "periodo": "Period",
+    "codigo_indec": "INDEC code",
+    "salario_real": "Salary at latest prices (pesos a month)",
+    "millones_usd": "Millions of US dollars",
+    "usd_por_habitante": "US dollars per resident",
+    "rubro_principal": "Main category",
+    "primarios": "Primary products (millions of US$)",
+    "manufacturas_agro": "Manufactures of agricultural origin (millions of US$)",
+    "manufacturas_industriales": "Manufactures of industrial origin (millions of US$)",
+    "combustibles_energia": "Fuel and energy (millions of US$)"
   },
   "valores": {
+    "edad": "Age",
+    "generacion": "Generation",
+    "educacion": "Education",
+    "ingreso": "Household income",
+    "registro": "Registration",
+    "sector": "Employer",
+    "tamano": "Workplace size",
+    "calificacion": "Skill level",
+    "total": "Total",
+    "categoria": "Type of work",
+    "sexo": "Sex",
+    "Hasta 24 años": "Under 25",
+    "25 a 34": "25 to 34",
+    "35 a 44": "35 to 44",
+    "45 a 54": "45 to 54",
+    "55 a 64": "55 to 64",
+    "65 y más": "65 and older",
+    "Nacidos antes de 1965": "Born before 1965",
+    "1965 a 1980": "Born 1965 to 1980",
+    "1981 a 1996": "Born 1981 to 1996",
+    "Desde 1997": "Born 1997 or later",
+    "Hasta primaria completa": "Primary school or less",
+    "Secundaria incompleta": "Some secondary school",
+    "Secundaria completa": "Completed secondary school",
+    "Superior incompleto": "Some higher education",
+    "Superior completo": "Completed higher education",
+    "Quintil 1": "Quintile 1",
+    "Quintil 2": "Quintile 2",
+    "Quintil 3": "Quintile 3",
+    "Quintil 4": "Quintile 4",
+    "Quintil 5": "Quintile 5",
+    "Con descuento jubilatorio": "Pension contributions withheld",
+    "Sin descuento jubilatorio": "No pension contributions withheld",
+    "Estatal": "Public",
+    "Privado": "Private",
+    "Hasta 5 personas": "Up to 5 people",
+    "De 6 a 40 personas": "6 to 40 people",
+    "Más de 40 personas": "More than 40 people",
+    "Profesional": "Professional",
+    "Técnica": "Technical",
+    "Operativa": "Operational",
+    "No calificada": "Unskilled",
+    "Total de asalariados": "All employees",
+    "Asalariados": "Employees",
+    "Cuenta propia": "Self-employed",
+    "Patrones": "Employers",
+    "Trabajadores familiares sin remuneración": "Unpaid family workers",
+    "Mujeres": "Women",
+    "Varones": "Men",
+    "manufacturas_industriales": "Manufactures of industrial origin",
+    "primarios": "Primary products",
+    "manufacturas_agro": "Manufactures of agricultural origin",
+    "combustibles_energia": "Fuel and energy"
   },
   "frecuencia": {
     "mes": "Updated monthly.",
@@ -88,7 +183,65 @@
       "m.var_12m": ["d9dcd1c4", "12-month change"],
       "clave-color": ["51a83d13", "<span class=\"c-bueno\">Green</span> marks jurisdictions where employment rose, <span class=\"c-malo\">red</span> where it fell."],
       "nota": ["937e22cc", "SIPA (Integrated Argentine Pension System), the social security registry, counts each person in the province where their employer reports them, which may not be where they live. That is why the Buenos Aires City figure includes many people who live in the Greater Buenos Aires suburbs and work in the city. Population figures are INDEC (National Institute of Statistics and Censuses) projections for {{anio_pob_ficha.empleo_provincias}}, the same year as the employment data."],
-      "fuente": ["79a60b91", "Source: SIPA, published by the Undersecretariat of Macroeconomic Programming"]
+      "fuente": ["79a60b91", "Source: SIPA (Integrated Argentine Pension System), published by the Undersecretariat of Macroeconomic Programming"]
+    },
+    "f-salarios": {
+      "h2": ["061969f1", "Where do registered private-sector jobs pay the most?"],
+      "sub": ["78460e77", "Average gross monthly salary of registered private-sector employees, by province, {{salarios.mes|per}}"],
+      "m.prov": ["618acd59", "By province"],
+      "m.mes": ["7378680e", "Month by month"],
+      "fuente": ["6201afaf", "Source: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System) and the consumer price index of INDEC (National Institute of Statistics and Censuses)"]
+    },
+    "f-rotacion": {
+      "h2": ["a9e98885", "What share of employees have been in their job for a year or less?"],
+      "sub": ["382c4199", "Share of employees who have been in their current job for a year or less, in 31 urban areas, {{rotacion.periodo|corto}}"],
+      "o.edad": ["0e4333ef", "Age"],
+      "o.educacion": ["5cba9ed5", "Education"],
+      "o.ingreso": ["ef333504", "Household income per person"],
+      "o.registro": ["c2891c4c", "Registered or unregistered job"],
+      "o.sector": ["6dc4960d", "Public or private employer"],
+      "o.tamano": ["8325f40e", "Workplace size"],
+      "o.calificacion": ["8e03bf66", "Skill level of the task"],
+      "fuente": ["15029ef9", "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), quarterly microdata, processed by Datina"]
+    },
+    "f-desocupacion": {
+      "h2": ["a84e24cd", "How many people are looking for work and can't find it in each city?"],
+      "sub": ["1caedcb3", "Unemployment rate in the 31 urban areas covered by the EPH, INDEC's household survey: each area's average over {{desocupacion.trimestres|corto}}, and all 31 combined, quarter by quarter, {{desocupacion.ini|corto}} through {{desocupacion.ultimo|corto}}"],
+      "m.ciudad": ["9dfcc46f", "By city"],
+      "m.serie": ["31e1055c", "Over time"],
+      "fuente": ["99903740", "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), labor market rates and socioeconomic indicators"]
+    },
+    "f-informalidad": {
+      "h2": ["721ef9df", "What share of working people hold an informal job?"],
+      "sub": ["1cd6a2ba", "Employed people with an informal job in the 31 urban areas covered by the EPH, as a share of all employed people, {{informalidad.trimestres|corto}}, by city and by type of work, sex and age"],
+      "m.ciudad": ["9dfcc46f", "By city"],
+      "m.grupo": ["8d9b9e82", "By group"],
+      "fuente": ["b3757432", "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), quarterly microdata, with formal and informal status processed by Datina"]
+    },
+    "f-desempleo": {
+      "h2": ["f3a60db0", "How many people receive unemployment insurance in each province?"],
+      "sub": ["e5261aab", "People receiving unemployment insurance, by province in {{desempleo.prov_anio}} and nationwide since {{desempleo.ini}}"],
+      "m.habitantes": ["d1475d15", "Per 1,000"],
+      "m.asalariados": ["3fff7f23", "Relative to employment"],
+      "m.cantidad": ["b5b6f862", "Number"],
+      "m.serie": ["31e1055c", "Over time"],
+      "fuente": ["cd5897b5", "Source: Secretariat of Social Security, Social Security Statistical Bulletin (unemployment chapter and provincial edition), with data from ANSES (National Social Security Administration), SIPA (Integrated Argentine Pension System) and population projections by INDEC (National Institute of Statistics and Censuses)"]
+    },
+    "f-exportaciones": {
+      "h2": ["4ee5dddd", "How much does each province export per resident?"],
+      "sub": ["dbc67537", "Goods exports per resident, in US dollars, by province of origin, {{nuevos.ex_anio}}"],
+      "fuente": ["e0b38380", "Source: INDEC (National Institute of Statistics and Censuses), Provincial Origin of Exports (the latest year is provisional)"]
+    }
+  },
+  "ocde": {
+    "f-desocupacion": {"propio": "EPH, 31 urban areas"},
+    "desocupacion": {
+      "boton": "OECD: unemployment rate",
+      "frase": "the unemployment rate",
+      "unidad": "% of the labor force",
+      "medida": "as a percentage of the labor force",
+      "nota": "The International Labour Organization estimates it with a model built to compare countries, for the whole country and not only the 31 urban areas of the EPH, so it can differ from INDEC's figure.",
+      "origen": "the International Labour Organization (ILO)"
     }
   }
 }
