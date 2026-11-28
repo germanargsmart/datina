@@ -6,7 +6,7 @@ Pedido del autor del 28 de noviembre de 2026: tres grandes series longitudinales
 2. Pew Research, de la encuesta más antigua a la más nueva: confesionalidad, religión, libertad de expresión;
 3. V-Dem y LAPOP (Vanderbilt), sobre democracia y otros indicadores.
 
-Estado: plan y una investigación. Nada en el sitio todavía. El inglés va primero (decisión 9 de `INGLES.md`, un solo frente): esta herramienta empieza cuando se una la etapa 1 del inglés, salvo que el autor diga otra cosa.
+Estado: plan y una investigación. Nada en el sitio todavía. **El autor decidió el 28 de noviembre de 2026 que esta herramienta va antes que el inglés**, y respondió cuatro de las diez decisiones (al final, "Respuestas del autor"). Algunas partes de este plan quedan superadas por esas respuestas.
 
 La investigación completa, con cada cifra, su fuente y si se leyó en el documento original ("Primaria"), en la prensa ("Prensa") o en un resumen de buscador ("Fragmento"): `docs/investigacion/reports/Democracia y religión en Argentina.md`. Las notas de cada fuente están en `docs/investigacion/research_notes/Democracia y religión en Argentina/`. Este plan no repite las cifras: las toma de ahí.
 
@@ -131,3 +131,12 @@ Del repaso de Rutas y Migración del 28 de noviembre de 2026:
 8. **Incertidumbre**: ¿bandas en V-Dem y margen en cada punto de encuesta, o margen solo en las regiones?
 9. **Lo provincial**: ninguna encuesta llega a provincias. ¿Se suma más adelante el mapa de competencia y alternancia (parte 6), o la herramienta queda en el país y las regiones?
 10. **Nombre**: ¿"Democracia y creencias", "¿Qué piensan los argentinos de la democracia?" u otro? (El título de la página es una pregunta.)
+
+## Respuestas del autor (28 de noviembre de 2026)
+
+1. **Orden**: va **antes que el inglés**. Cambia la decisión 9 de `INGLES.md` (que ponía el inglés primero). El trabajo del inglés que había sin commit en la carpeta principal ese día quedó como estaba, en la rama `claude/ingles-plan`.
+3. **Permisos**: "usalos igual, no importa el tema acá somos open source y además buscamos llevar adelante la democratización de los datos, utilizando esta filosofía". No se piden permisos. Se calculan los porcentajes con los microdatos de Latinobarómetro y LAPOP, también por región y el cruce de religión con democracia, y van con su tabla descargable. El límite que queda, para no infringir lo que las condiciones sí prohíben de forma explícita: **nunca se publican los microdatos ni los archivos de las oleadas**. Se guardan fuera del repositorio, como las fuentes de Elecciones por mesa. En el sitio van solo los agregados (año, pregunta, respuesta, región, porcentaje, intervalo y casos), cada uno con la cita que pide cada organismo, el enlace a su sitio y, en Pew, su descargo. El `.metadata.json` de cada tabla dice de quién son los datos de base y cuáles son sus condiciones, como las tablas de COMNAP. Riesgo anotado: Latinobarómetro podría pedir que se saquen. Si lo pide, se sacan las tablas descargables y quedan los gráficos con su cita. Con esto, la "segunda parte" pasa a la primera y las partes 3 y 5 se juntan.
+4. **V-Dem**: se baja completo de v-dem.net una vez por año, en marzo, y se guarda solo la Argentina. La línea arranca en **1810**. La tabla sale con CC BY-SA 4.0, declarada como excepción.
+9. **Lo provincial**: **solo el país y las regiones**. Sin mapa provincial: la parte 6 sale del plan.
+
+Quedan para el autor la 2 (fuentes no nacionales), la 5 (colores), la 6 (tarjetas con cifras), la 7 (cortes de método), la 8 (incertidumbre) y la 10 (nombre). Las cuatro bajadas (V-Dem y los microdatos de Latinobarómetro, LAPOP y Pew) se hacen con la aprobación del autor para cada una, como pide `CLAUDE.md` para las descargas.
