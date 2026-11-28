@@ -408,3 +408,16 @@ En las dos, una zona que se separa del país menos que el margen va rayada, como
 - el mapa de la Argentina con el AMBA ampliado al costado.
 
 Quedan para el autor la 2 (fuentes no nacionales), la 7 (cortes de método), la 10 (nombre), si Latinobarómetro 2020 entra en la serie de religión y qué hacer con la libertad de religión de V-Dem.
+
+## Respuestas del autor sobre las maquetas (28 de noviembre de 2026)
+
+- **Dos herramientas, no una** (decisión 10): "una cosa es democracia y otra religión o creencias".
+  - **Salud democrática**, con la pregunta "¿Qué piensan los argentinos de la democracia?" debajo del título: V-Dem y las encuestas de apoyo y satisfacción, con las vistas Expertos y Encuestas. El nombre lo eligió el autor sabiendo que puede leerse como un juicio: los textos de la página siguen en tono neutro.
+  - **Mapa de creencias**, con la pregunta "¿En qué creen los argentinos?": la religión de las tres encuestas y del CONICET, por año y por zona, la libertad de religión de V-Dem y los índices de restricciones de Pew.
+  - Las dos usan el esqueleto y las decisiones de la propuesta A, y se enlazan entre sí.
+- **Cortes de método** (decisión 7): no se sacan ni cambian de forma. Se aclaran, con el mismo criterio en todas las fuentes: una nota junto al punto y en la tabla, que dice qué cambió (LAPOP 2021 por teléfono, LAPOP 2026 con muestra nueva, Pew 2013-14 contra 2024, la pregunta de religión de LAPOP desde 2019 y la de Pew desde 2014).
+- **Latinobarómetro 2020 en religión**: entra, hueco y con su nota. No es un cambio de método sino una oleada en duda (la región y la ciudad no coinciden, y 11% no contesta la religión): por eso va distinto de los cortes.
+- **Fuentes no nacionales** (decisión 2): se aceptan sin aviso en la página. Se citan como cualquier fuente.
+- **Libertad de religión de V-Dem**: investigar por qué bajó de 2,5 en 2023 a 1,4 en 2024 (codebook e informe de V-Dem) y mostrarla aparte, en su propio gráfico y con su escala, en Mapa de creencias.
+
+Con esto quedan respondidas las diez decisiones. Lo que sigue: investigar la libertad de religión de V-Dem y leer los trabajos académicos, y después integrar las dos herramientas, una por vez.
