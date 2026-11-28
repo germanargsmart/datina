@@ -48,9 +48,16 @@ Una sola página, `democracia.html` (nombre a decidir), en Herramientas, con la 
 
 | Vista | Qué muestra | Fuentes |
 |---|---|---|
-| **Lo que dicen los expertos** | La línea larga de 1810 (o 1900) a 2025 con su banda de incertidumbre: democracia electoral y liberal y, al elegirlos, los componentes (libertad de expresión, elecciones limpias, límites judiciales, libertad religiosa). Los golpes y las transiciones marcados en la línea, con el año del cambio junto al siguiente (1983 da 0,267 y 1984 0,830). Otros índices como puntos para comparar, sin la EIU (solo en el texto, con enlace) | V-Dem v16, Freedom House, Índice Léxico, BTI, RSF |
+| **Lo que dicen los expertos** | La línea larga de 1810 (o 1900) a 2025 con su banda de incertidumbre: democracia electoral y liberal y, al elegirlos, los componentes (libertad de expresión, elecciones limpias, límites judiciales, libertad religiosa). Los golpes y las transiciones marcados en la línea, con el año del cambio junto al siguiente (1983 da 0,267 y 1984 0,830). Otros índices como puntos para comparar, cada uno cuando su licencia esté leída (hoy, solo el BTI). La EIU va solo en el texto, con enlace | V-Dem v16, Freedom House, Índice Léxico, BTI, RSF |
 | **Lo que dice la gente** | Apoyo y satisfacción con la democracia desde 1995, con cada encuesta como puntos en su mes de campo (no como una línea que una fuentes distintas). La confianza en instituciones, de Latinobarómetro (la Iglesia, el Congreso, la Justicia, los partidos, las Fuerzas Armadas y la Policía) y LAPOP (B3, B47A), con un selector. La libertad de expresión de Pew en sus tres años | Latinobarómetro, Pew, LAPOP |
 | **Lo que se cree** | La identidad religiosa como puntos de cada encuesta, cada uno con su universo, nunca unidos en una línea. Las seis regiones del CONICET en un mapa chico de la Argentina por regiones, 2008 y 2019, con un deslizador entre los dos años, si el permiso llega | Pew, CONICET, Latinobarómetro |
+
+**La confesionalidad del Estado** (lo que el autor pidió primero de Pew) entra en "Lo que se cree" con dos datos de Pew, revisados aparte el 28 de noviembre de 2026:
+
+- **Los índices de restricciones a la religión**, de 0 a 10. En 2023 la Argentina tiene 2,8 en restricciones del gobierno y 2,4 en hostilidades sociales, las dos "moderadas". Los dos valores están leídos en los gráficos de Pew de junio de 2026. La base va de 2007 a 2022 (doi 10.58094/tecg-6392), pide una cuenta gratis y tiene sus propios términos, todavía sin leer. Los años de 2007 a 2022 de la Argentina no se extrajeron: están en el apéndice A de cada informe.
+- **La relación entre religión y Estado**: la clasificación de Pew de 2017 (situación de 2015, 199 países). La Argentina probablemente figura con "religión preferida", la católica, por el artículo 2 de la Constitución, pero no está confirmado: hay que leer el apéndice A de 2017.
+
+Las dos cosas van al primer paso de la parte 3, antes de diseñar esa parte de la vista, y los términos de la base van a la lista de permisos.
 
 Las tres vistas **se conectan** con una cuarta pieza, "Juntas" (o una tarjeta en cada vista), que pone la opinión y los expertos en el mismo tiempo, cada uno con su eje. Esa pieza cuenta la divergencia de 2024 sin explicar una cosa por la otra. "Cómo leer un cruce" queda a la vista y las dos lecturas de la literatura van en una nota, atribuidas.
 
@@ -63,7 +70,7 @@ De Rutas y Migración se usan (sin copiar código nuevo donde ya hay uno compart
 
 El JS va en su propio archivo, `scripts/democracia.js`, aparte de `datina.js`, como `rutas.js` y `mudanzas.js`, con D3, que ya está en el sitio. No hace falta MapLibre: el único mapa es por regiones.
 
-**Las notas académicas** van al lado de cada gráfico, una o dos oraciones con la cita completa, el enlace y el año: qué dice el trabajo y qué no. Van solo los trabajos leídos enteros. Hoy son los de la columna "Primaria" del informe, más los artículos y libros de V-Dem, Claassen, Tai, Hu y Solt, Carlin y Singer, Lupu y Mallimaci, Esquivel y Giménez Béliveau. Los dos sobre los votantes de Milei (Murillo y Oliveros 2024, Pasquettaz y Bastias 2026) entran recién después de leerlos: hoy salen de resúmenes de buscador y se contradicen.
+**Las notas académicas** van al lado de cada gráfico, una o dos oraciones con la cita completa, el enlace y el año: qué dice el trabajo y qué no. Van solo los trabajos leídos enteros, y **hoy ninguno lo está**: lo que la investigación dice de Claassen, Tai, Hu y Solt, Carlin y Singer, Lupu, Foa y Mounk, Booth y Seligson y los demás sale de sus resúmenes (OpenAlex), con las DOI controladas en Crossref. Leerlos es un paso antes de escribir cada nota (parte 4). Los únicos textos leídos en su documento son los informes de los organismos (Latinobarómetro, Pew, LAPOP, el Democracy Report de V-Dem) y el artículo del CONICET de 2020. Los dos sobre los votantes de Milei (Murillo y Oliveros 2024, Pasquettaz y Bastias 2026) se contradicen y salen de resúmenes de buscador: necesitan la misma lectura.
 
 **Los hechos de la línea de tiempo** (1989, 2001-2002, 2008, 2015, 2018, 2020, 2023 y 2025) llevan fuente oficial o académica, no la Wikipedia. Marcan el momento sin decir que movieron la serie.
 
@@ -86,7 +93,7 @@ El JS va en su propio archivo, `scripts/democracia.js`, aparte de `datina.js`, c
 
 0. **Permisos y V-Dem**. El autor manda los cuatro pedidos. Con su aprobación, la bajada de V-Dem y el extracto argentino. Se confirma el nivel de las bandas.
 1. **Maqueta**. Dos o tres maquetas de la página entera en 1440 y 390 píxeles, con datos de verdad, antes de escribir código de la herramienta (regla: cambios visuales con aprobación). El autor elige.
-2. **Lo que dicen los expertos**. V-Dem y los otros índices, con su tabla, su catálogo y sus pruebas. Es la vista que no depende de ningún permiso.
+2. **Lo que dicen los expertos**. V-Dem y el BTI, con su tabla, su catálogo y sus pruebas: son los dos índices con licencia verificada, y por eso esta vista es la que menos depende de los permisos. Freedom House, el Índice Léxico y RSF no tienen la licencia verificada: van en el texto, citados y con enlace, hasta leer sus condiciones (RSF no declara una licencia de datos).
 3. **Lo que dice la gente y lo que se cree**, con las cifras publicadas. Sin tablas descargables de Latinobarómetro ni de LAPOP hasta que respondan.
 4. **Juntas** y las notas académicas.
 5. **Segunda parte**: microdatos, regiones y el cruce de religión con democracia, solo con permisos.
