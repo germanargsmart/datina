@@ -2,7 +2,7 @@
 
 Fecha de lectura: 28 de noviembre de 2026. Todas las páginas citadas son de la versión que se indica en cada caso. Las paráfrasis son propias. Las citas textuales son pocas y de menos de 15 palabras.
 
-Aviso de método: las herramientas de scite (lectura de texto completo) no estaban disponibles (piden un plan pago). Todo se bajó de fuentes legítimas de acceso abierto: Cambridge Core en acceso abierto, repositorios universitarios (Glasgow, Cambridge Apollo, Mannheim), OSF, GitHub y Dataverse de los autores. Los PDF quedaron en `scratchpad/papers/`.
+Aviso de método: las herramientas de scite (lectura de texto completo) no estaban disponibles (piden un plan pago). Todo se bajó de fuentes legítimas de acceso abierto: Cambridge Core en acceso abierto, repositorios universitarios (Glasgow, Cambridge Apollo, Mannheim), OSF, GitHub y Dataverse de los autores. Los PDF quedaron fuera del repositorio.
 
 **Estado de cada lectura:**
 - Claassen 2020 (APSR): leído entero, versión publicada, con su corrección de 2023 leída entera. Argentina en la muestra (figura 2).
