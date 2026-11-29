@@ -51,7 +51,7 @@ const JUNTAR = `(() => {
   const t = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !fuera(n.parentElement) && n.parentElement.getClientRects().length) t.push(s); }
-  document.querySelectorAll("[aria-label],[title],[placeholder],[alt]").forEach(e => { if (!fuera(e)) ["aria-label", "title", "placeholder", "alt"].forEach(a => e.getAttribute(a) && t.push(e.getAttribute(a))); });
+  document.querySelectorAll("[aria-label],[aria-roledescription],[title],[placeholder],[alt]").forEach(e => { if (!fuera(e)) ["aria-label", "aria-roledescription", "title", "placeholder", "alt"].forEach(a => e.getAttribute(a) && t.push(e.getAttribute(a))); });
   return t;
 })()`;
 // las cifras de la vista inicial de una ficha: la destacada, los rótulos del gráfico y las celdas de "Ver tabla"

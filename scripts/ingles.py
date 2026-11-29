@@ -476,7 +476,12 @@ def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
     tarjetas, n = re.subn(r'(?P<pre>href="(?P<id>[\w-]+)">.*?<b[^>]*>)(?P<tit>[^<]*)</b><small>(?P<chico>[^<]*)</small>', tarjeta, m[1], flags=re.S)
     if not n:
         raise FallaIngles("portada: las tarjetas de artículos no tienen la forma de siempre")
-    return h.replace('<div class="art-grid" id="art-grid-home">', '<div class="art-grid" id="art-grid-home">' + tarjetas, 1)
+    # todo lo de la grilla sale de la portada castellana ya escrita: lo que 03 dejó adentro (la pieza de la Corte Suprema) iría repetido
+    h2, n = re.subn(r'(<div class="art-grid" id="art-grid-home">).*?((?:<!--HISTORIAS-HOME-->)?</div>\s*<p class="hist-mas">)',
+                    lambda x: x[1] + tarjetas + x[2], h, count=1, flags=re.S)
+    if n != 1:
+        raise FallaIngles("portada: no se encontró dónde van las tarjetas de artículos")
+    return h2
 
 
 EXPLICADORES = RAIZ / "datos" / "manual" / "explicadores.json"
@@ -559,7 +564,7 @@ def _resto(h, pid, conf, T, cruda, viejos):
     def atributo(m):
         en = ingles(m[2], m[1])
         return m[0] if en is None else f'{m[1]}="{html.escape(en)}"'
-    cuerpo = re.sub(r'\b(aria-label|title|placeholder|alt|data-corta)="([^"]+)"', atributo, cuerpo)
+    cuerpo = re.sub(r'\b(aria-label|aria-roledescription|title|placeholder|alt|data-corta)="([^"]+)"', atributo, cuerpo)
     if faltan:
         raise FallaIngles(f"{pid}: textos sin inglés fuera de las fichas ({len(faltan)}): " + "; ".join(faltan[:80]) +
                           ' (van en "comun" de textos.json, o en "textos" de la página con su huella: python scripts/ingles.py --pagina ' + pid + ")")

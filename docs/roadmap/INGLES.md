@@ -161,6 +161,24 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
   - **Siguen mirando solo el castellano**: `linea_base.mjs`, `prueba_fallas.mjs` y `prueba_cifras.mjs`.
   - **Nada de esto corrió en Linux**: los pasos nuevos de `pruebas.yml` se ven recién cuando la rama se sube a GitHub.
 
+**Cómo quedó armado (paso 5, 28 de noviembre de 2026)**: la portada en inglés, `sitio/en/index.html`. Revisada por el asesor antes de empezar.
+
+- **03** guarda la portada en memoria (`HTML_ES["inicio"]`). `ingles.py` la arma como las demás, con su nombre (`index.html`). Desde las páginas en inglés, los enlaces a la portada (`../`, `../#tg-…`) llevan a la inglesa.
+- **Lo que leen varias páginas va en `scripts/en/comun.js`**, que piden todas las páginas en inglés: las cifras destacadas (`CLAVE`), los indicadores por provincia (`INDP`) y los títulos de los minigráficos. Sus huellas van en `"js_comun"`. Las cifras de los diez datos destacados de otras secciones ya están en inglés, aunque sus fichas todavía no.
+- **`textosDe(nombre, {...})`** en `datina.js`: una parte, o el núcleo, guarda sus textos en `TXP` y, en inglés, su parte en inglés los reemplaza en ese momento, antes de usarlos. Hace falta para el código que dibuja apenas corre, como el mapa de la portada.
+- **Los datos destacados**: los textos en `TXP.destacados` (títulos, nombres de las filas, frases, rótulos del carrusel) y los datos en `RANGO_DEST` y `FILAS_DEST`, separados. Las frases de `APOYO_DEST` tienen su gancho. En inglés, el carrusel frena si una cifra destacada o una frase no pasó por el inglés.
+- **El mapa** (`scripts/partes/inicio.js`): sus textos en `TXP.inicio`. Los cuatro indicadores de la tarjeta se buscan por "id|medida" y no por su nombre, que en inglés es otro.
+- **Las aclaraciones de los datos distorsionados** (`datos/manual/distorsiones.json`) tienen su inglés en `"distorsiones"`, con la huella del castellano. Se ven en la tarjeta del mapa y en "En cifras" con una provincia elegida.
+- **El estado** ("181 charts…") va por patrón (`"comun_patrones"`), porque los números cambian.
+- **Las tarjetas de artículos**: cuáles van lo calcula el armado en la portada castellana, y se copian de ahí. Cada artículo tiene su título en inglés en `"articulos"`, con su huella, y la tarjeta dice "In Spanish.".
+- **La prueba en Chrome** recorre también la portada: la tarjeta del mapa de CABA y de Neuquén (con sus aclaraciones), las cifras del carrusel y de la tarjeta comparadas con las castellanas, y el buscador. Con `?prov=`, la portada lleva al perfil de la provincia en los dos idiomas, así que ahí la provincia se elige como la deja el lector, guardada en el navegador. Mira también `aria-roledescription`.
+- **Comprobado**:
+  - La portada y el perfil de Neuquén en castellano dan los mismos textos que antes del paso 5: 620 y 460, comparados con una copia del repositorio.
+  - Pasaron las dos pruebas del inglés en las dos páginas y la de 320 píxeles (75 páginas).
+  - Capturas: `ingles/en_inicio_1440.jpg` y `ingles/en_inicio_390.jpg`.
+- **Cuarta revisión del editor** (`ingles/revision_editor_4.md`): unos 150 textos, 25 problemas, todos aplicados. Uno era del armado: la tarjeta de la Corte Suprema salía dos veces. Anotó ocho problemas del castellano.
+- **Falta para cerrar la etapa 1**: el botón ESP/EN junto a la lupa, que ya decidió el autor. Es un cambio visual: va con capturas en 390 y 1440, y en castellano no aparece mientras `"ingles"` esté apagado.
+
 Lo que el mapa mostró que hay que cuidar:
 
 - **Las direcciones.** Hoy todas son relativas. Se elige el mecanismo que falla a la vista: un prefijo en lo que piden las páginas y `datina.js` (si falta uno, la página da 404 y el armado frena) y no una etiqueta `base`, que manda en silencio cada `href="#..."` armado por el código a la portada en castellano. Se enlaza siempre a `en/` con la barra final: `/en` sin barra da 404 en los servidores de las pruebas y no se sabe qué hace Cloudflare (se mira en la vista previa del PR).

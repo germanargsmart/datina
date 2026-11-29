@@ -17,16 +17,17 @@ return {
 "f-nacimientos": [n0(R.nacimientos.n_ult), `births were registered in Argentina in ${R.nacimientos.anio_ult}`, `births in Argentina in ${R.nacimientos.anio_ult}`],
 "f-homicidios": [n1(R.seguridad.hom_tasa), `victims of intentional homicide per 100,000 residents in ${R.seguridad.anio}`,
 `victims per 100,000 residents nationwide in ${R.seguridad.anio}`],
-"f-petroleo": [n0(R.petroleo.kbd * 1000), `barrels of oil a day: Argentina's output in ${per(R.petroleo.mes)}${R.petroleo.record ? ", the highest on record" : ""}`,
-`barrels a day in ${per(R.petroleo.mes)}${R.petroleo.record ? ", the highest on record" : ""}`],
+"f-petroleo": [n0(Math.round(R.petroleo.kbd) * 1000), `barrels of oil a day were produced in Argentina in ${per(R.petroleo.mes)}` +
+`${R.petroleo.record ? `, the most since the series began in ${R.petroleo.anio_ini}` : ""}`,
+`barrels a day in ${per(R.petroleo.mes)}${R.petroleo.record ? ", a series high" : ""}`],
 "f-esperanza": [n1(R.nuevos.ev_pais), `years of life expectancy at birth nationwide in ${R.nuevos.ev_anio}`, "years nationwide, women and men together"],
-"f-inflacion": [pct(R.economia.ipc.interanual), `was the rise in consumer prices in the 12 months through ${per(R.economia.ipc.mes)}, according to INDEC`,
+"f-inflacion": [pct(R.economia.ipc.interanual), `rise in consumer prices in the 12 months through ${per(R.economia.ipc.mes)}, according to INDEC, the national statistics institute`,
 `nationwide, in the 12 months through ${per(R.economia.ipc.mes)}`],
 "f-sin-condena": [pct(R.seguridad.sn_sin), `of people held in the country's prisons had not been convicted as of December 31, ${R.seguridad.sn_anio}`,
 `not convicted nationwide as of December 31, ${R.seguridad.sn_anio}`],
 "f-ant-bases": [n0(R.antartida.arg), `bases in Antarctica belong to Argentina: ${R.antartida.arg_anual} operate year-round and ${R.antartida.arg_verano} only in summer`,
 `Argentine bases: ${R.antartida.arg_anual} operate year-round`],
-"f-pobreza": [pct(R.pobreza.pob), `of people in the 31 urban areas lived below the poverty line in ${per(R.pobreza.sem)}`,
+"f-pobreza": [pct(R.pobreza.pob), `of people in the 31 urban areas covered by INDEC's household survey lived below the poverty line in ${per(R.pobreza.sem)}`,
 `of people below the poverty line in ${per(R.pobreza.sem)}`],
 "f-jueces-federales": [pct(R.justicia.federal.pct_sin_titular), `of federal judgeships had no permanent judge in ${per(R.justicia.federal.fecha)}`,
 "of federal judgeships, without a permanent judge"],
@@ -43,8 +44,8 @@ return {
 "f-exportaciones|usd_por_habitante": {lab: "Exports", det: `US dollars per resident of goods produced in the province and exported, ${nv.ex_anio}`},
 ...(DS ? {"f-desempleo|cada_1000_habitantes": {lab: "Unemployment insurance", det: `beneficiaries per 1,000 residents, ${mes(DS.prov_mes)} ${DS.prov_anio}`}} : {}),
 "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
-"f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under one per 1,000 live births, average ${EN.anios(R.mortalidad.tri_act)}`},
-"f-aprender|mat_logra": {lab: "Aprender, math", det: `% of 6th-grade students at a satisfactory or advanced level in Argentina's national assessment, ${R.aprender.anio}`},
+"f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
+"f-aprender|mat_logra": {lab: "6th-grade math (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level in Argentina's national assessment, ${R.aprender.anio}`},
 };
 });
 EN.anotar("SERIE_CIFRA", () => ({

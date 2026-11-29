@@ -115,7 +115,7 @@ window.EN = {
     // la aclaración de una provincia con un dato distorsionado (notaDist en datina.js, datos/manual/distorsiones.json): "distorsiones" de
     // textos.json, por tabla.columna y código de jurisdicción, y el año si la provincia no publicó el último
     notaDist: (clave, cod, anio) => [clave ? (DIST[clave]?.[cod]?.[1] ?? falta("distorsiones", `${clave} ${cod}`)) : "",
-      anio ? `Figure for ${anio}, the latest it published.` : ""].filter(Boolean).join(" "),
+      anio ? `Figure for ${anio}, the latest the province has published.` : ""].filter(Boolean).join(" "),
     // lo que la lupa anuncia a los lectores de pantalla (los resultados siguen en castellano: docs/roadmap/INGLES.md)
     buscaEstado: (rapida, n) => (rapida ? `Quick answer: ${rapida}. ` : "") + (n === 1 ? "1 result. Press Enter to open it." : `${n} results. Use the arrow keys to move through them and Enter to open one.`),
     buscaNada: (g, ia) => `${g}. The list offers to search the Data catalog, ${ia ? "ask the data with AI, " : ""}see all topics or open an example question.`,
