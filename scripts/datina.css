@@ -106,6 +106,8 @@
   --sombra-panel:0 18px 30px rgba(24,33,43,.14);
   /* el vidrio de los menús desplegables (11 de octubre de 2026, pedido del autor: "pasar de fondo blanco a transparente"): traslúcido y
      desenfocado, para que el texto se siga leyendo sobre cualquier parte de la página */
+  --vidrio-temas:rgb(244 248 253 / .46); --vidrio-temas-brillo:linear-gradient(180deg,rgb(255 255 255 / .38),rgb(255 255 255 / 0) 45%);
+  --hilo-vidrio:rgb(44 116 181 / .14); --luz-vidrio:rgb(255 255 255 / .78);
   --vidrio-menu:rgba(246,248,251,.72); --vidrio-blur:blur(18px) saturate(1.4); --tarjeta-mapa:rgb(255 255 255 / .9);
   --sombra-boton:0 2px 0 rgba(24,33,43,.14);
   /* movimiento: curvas y duraciones. 150 ms respuesta al mouse, 200 menús, cuadros y cambios de vista, 250 fichas y barra, 300 páginas y gráficos.
@@ -304,8 +306,8 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 /* Menús de la barra (rediseño de la navegación, 28 de noviembre de 2026, pedido del autor: cada parte con la forma que le corresponde).
    Cuatro paneles: Temas en cuatro columnas con una línea fina entre ellas y un pie con Datos destacados, Provincias con un campo que
    filtra y las 24 jurisdicciones en orden alfabético, Historias con sus tres partes y un artículo destacado, y Herramientas en tarjetas
-   con su ícono. Siguen la regla del autor del 4 de octubre de 2026: la letra del texto, un solo tamaño para los nombres y sin negrita. La
-   línea que dice qué hay en cada parte va en gris y más chica, y los nombres de los grupos, en gris.
+   con su ícono. Siguen la regla del autor del 4 de octubre de 2026: la letra del texto, un solo tamaño para los nombres y sin negrita, salvo Temas,
+   que desde el 28 de noviembre de 2026 lleva jerarquía (abajo). La línea que dice qué hay en cada parte va en gris y más chica.
    Fondo blanco casi lleno (antes un vidrio al 72%, del 11 de octubre de 2026): con texto debajo, el vidrio se leía mal.
    Hasta 1080 píxeles, "Menú" abre un panel propio al costado (en el celular, toda la pantalla) con el buscador y las cuatro partes */
 .menu-panel{position:fixed;z-index:30;left:var(--menu-izq,var(--margen));top:calc(env(safe-area-inset-top,0px) + 66px);
@@ -346,6 +348,10 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
   .barra.clara .lupa-btn:hover,.barra.clara .chip-prov:hover,.barra.clara .chip-borrar:hover{background:var(--celeste-suave)}
   .menu-panel a:hover,.menu-parte > summary:hover,.menu-sub > summary:hover,.menu-buscar:hover{background:var(--superficie)}
   .menu-panel a[aria-current="true"]:hover{background:var(--sol-suave)}
+  .panel-temas a.tm-t:hover,.panel-temas a.tm-t[aria-current="true"]:hover{background:none;color:var(--azul)}
+  .panel-temas a.tm-t:active{transform:scale(.98)}
+  .panel-temas a.tm-cap:hover{color:var(--azul);background:rgb(255 255 255 / .6)}
+  .panel-temas .mp-pie-a:hover{background:rgb(255 255 255 / .6)}
   .menu-panel a.mp-herr:hover{background:var(--superficie);border-color:var(--borde-claro)}
 }
 @media (max-width:1180px){.barra .temas{gap:var(--e-4);font-size:var(--t-2)}}
@@ -353,9 +359,52 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 /* Temas: los cuatro grupos en columnas, en el orden de la portada, con una línea fina entre columnas. Ocupa el ancho del contenido, con sus
    bordes sobre los de la página (el ancho exacto lo pone ubicar(), en datina.js, que descuenta la barra de desplazamiento) */
 .panel-temas{width:min(var(--ancho-bloques),calc(100vw - 24px));padding:var(--e-4)}
-.mp-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.mp-cols .menu-grupo{padding:0 var(--e-3)}
-.mp-cols .menu-grupo + .menu-grupo{border-left:1px solid var(--line)}
+/* Temas (28 de noviembre de 2026, maqueta elegida por el autor entre once, "me encanta este"): un vidrio de verdad, más transparente que los
+   otros menús y con un brillo arriba, que deja ver la página desenfocada. Cada grupo con su nombre en celeste y seminegrita (el autor pidió
+   jerarquía: deja atrás, solo en este menú, la regla del 4 de octubre de un solo tamaño sin negrita). Tres rangos: la sección; la página que
+   cuelga de ella, con una línea fina; y, un paso más adentro y en gris, los capítulos. El grupo con más renglones va en dos columnas. Una luz
+   blanca sigue al mouse o al foco (datina.js) y el texto que toca se pone celeste. La página actual, con una raya recta del sol */
+.panel-temas{padding:var(--e-6) var(--e-2) var(--e-3);background:var(--vidrio-temas-brillo),var(--vidrio-temas);
+  -webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);border-color:rgb(255 255 255 / .7);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .85),var(--sombra-panel)}
+.tm-grupos{position:relative;z-index:1;display:grid;grid-template-columns:1fr 2.1fr 1fr 1fr}
+.tm-g{padding:0 var(--e-3)}
+.tm-g + .tm-g{border-left:1px solid var(--hilo-vidrio)}
+.panel-temas .tm-gt{margin:0 0 var(--e-3);padding:0 0 var(--e-2) var(--e-2);font-size:var(--t-5);line-height:1.2;font-weight:650;letter-spacing:-.005em;color:var(--azul);white-space:nowrap}
+.tm-ancho .tm-lista{columns:2;column-gap:var(--e-2)}
+.tm-lista > li,.tm-rama > li{break-inside:avoid}
+.panel-temas a.tm-t{position:relative;padding:var(--e-2);font-size:var(--t-3);font-weight:500;background:none;
+  transition:color var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out)}
+.panel-temas .tm-rama{margin:0 0 var(--e-2) calc(var(--e-3) + 1px);border-left:1px solid rgb(44 116 181 / .22)}
+.panel-temas .tm-rama a.tm-st{padding:var(--e-1) var(--e-2);font-size:var(--t-2);font-weight:400;color:var(--tinta-bajada);border-radius:0 var(--r-control) var(--r-control) 0}
+.panel-temas .tm-caps{margin:-2px 0 var(--e-1);padding-left:var(--e-4)}
+.panel-temas a.tm-cap{padding:2px var(--e-2);margin-left:calc(-1 * var(--e-2));border-radius:var(--r-control);font-size:var(--t-2);line-height:1.45;color:var(--muted);background:none;
+  transition:color var(--dur-1) var(--ease-out),background-color var(--dur-1) var(--ease-out)}
+.panel-temas a.tm-t[aria-current="true"],.panel-temas a.tm-cap[aria-current="true"]{background:none;color:var(--ink)}
+.panel-temas a.tm-t[aria-current="true"]::before{content:"";position:absolute;left:0;top:var(--e-2);bottom:var(--e-2);width:3px;border-radius:2px;background:var(--sol)}
+.panel-temas .tm-rama a.tm-st[aria-current="true"]::before{left:-2px;top:var(--e-1);bottom:var(--e-1)}
+.tm-luz{position:absolute;left:0;top:0;z-index:0;border-radius:var(--r-control);pointer-events:none;opacity:0;background:var(--luz-vidrio);
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(24,60,100,.08),0 8px 20px -10px rgba(24,60,100,.35);
+  transition:transform var(--dur-2) var(--ease-out),width var(--dur-2) var(--ease-out),height var(--dur-2) var(--ease-out),opacity var(--dur-1) var(--ease-out)}
+.tm-luz.prendida{opacity:1}
+.panel-temas .mp-pie{position:relative;z-index:1;display:grid;grid-template-columns:1fr 2.1fr 1fr 1fr;gap:0;margin-top:var(--e-4);padding:var(--e-2) 0 0;border-top-color:var(--hilo-vidrio)}
+.panel-temas .mp-pie-a{margin:0 var(--e-3);white-space:nowrap}
+.panel-temas .mp-pie-a:first-child{grid-column:span 2;justify-self:start}
+.panel-temas .mp-desc{color:var(--tinta-bajada)}
+/* desde 1280 píxeles, un paso más de letra en las secciones y en las páginas que cuelgan, y más aire entre columnas */
+@media (min-width:1280px){
+  .tm-g{padding:0 var(--e-4)}
+  .tm-ancho .tm-lista{column-gap:var(--e-4)}
+  .panel-temas a.tm-t{font-size:var(--t-4)}
+  .panel-temas .tm-rama a.tm-st{font-size:var(--t-3)}
+  .panel-temas .mp-pie-a{margin:0 var(--e-4)}
+}
+/* con movimiento reducido la luz no viaja: se apaga y se prende en su lugar */
+@media (prefers-reduced-motion:reduce){
+  .tm-luz{transition:opacity var(--dur-1) var(--ease-out)}
+  .panel-temas a.tm-t{transition:none}
+  .panel-temas a.tm-t:active{transform:none}
+}
 .mp-pie{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-6);margin-top:var(--e-3);padding:var(--e-3) var(--e-3) 0;border-top:1px solid var(--line)}
 /* Provincias: el campo, las 24 jurisdicciones en cuatro columnas que se leen de arriba abajo (el orden alfabético) y abajo los atajos */
 .panel-provincias{width:min(780px,calc(100vw - 24px));padding:var(--e-4)}

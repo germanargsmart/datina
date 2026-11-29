@@ -5926,6 +5926,27 @@ document.querySelectorAll(".lab-pieza").forEach(f => vistasL.observe(f));
 document.querySelectorAll(".menu-panel a, .pie-mapa a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === SECCION));
 // en la barra, el grupo de la página actual (etapa 39: en Sector privado, "Trabajo y economía")
 document.querySelectorAll(".grupo-btn").forEach(b => b.setAttribute("aria-current", b.dataset.secs.split(" ").includes(SECCION)));
+// el menú Temas (28 de noviembre de 2026, maqueta elegida por el autor): una luz, un vidrio más claro, sigue al mouse o al foco de renglón
+// en renglón, también de una columna a otra. La primera vez aparece en su lugar, sin viajar desde otro, y se apaga al salir de la lista.
+// Solo mueve transform y opacity (el ancho y el alto cambian sin animarse si hay movimiento reducido: lo resuelve el CSS)
+(() => {
+  const panel = document.getElementById("gm-temas"), luz = panel?.querySelector(".tm-luz"), caja = panel?.querySelector(".tm-grupos");
+  if (!luz || !caja) return;
+  let prendida = false;
+  const mostrar = a => {
+    const c = panel.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (!prendida) luz.style.transition = "none";
+    luz.style.width = r.width + "px"; luz.style.height = r.height + "px";
+    luz.style.transform = `translate(${r.left - c.left - panel.clientLeft + panel.scrollLeft}px,${r.top - c.top - panel.clientTop + panel.scrollTop}px)`;
+    if (!prendida) { luz.offsetWidth; luz.style.transition = ""; }
+    luz.classList.add("prendida"); prendida = true;
+  };
+  const apagar = () => { luz.classList.remove("prendida"); prendida = false; };
+  // con el foco, solo si es del teclado: al abrir con el mouse el foco cae en el primer renglón y la luz no tiene que aparecer ahí
+  caja.querySelectorAll(".tm-t").forEach(a => { a.addEventListener("pointerenter", () => mostrar(a)); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) mostrar(a); }); });
+  caja.addEventListener("pointerleave", apagar);
+  caja.addEventListener("focusout", ev => { if (!ev.relatedTarget?.classList?.contains("tm-t")) apagar(); });
+})();
 
 /* Provincia elegida: un indicador en la barra con su bandera, que lleva al perfil y la borra ("Ver todo el país").
    No la elige: eso se hace solo en provincia.html. También aparece al final de las migas. */

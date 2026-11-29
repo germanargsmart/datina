@@ -1328,6 +1328,38 @@ def _items_tema(items):
     return sale
 
 
+# Temas en la barra (rediseño de la navegación, maqueta elegida por el autor el 28 de noviembre de 2026: "me encanta este"): cada grupo con
+# su nombre en celeste, sus secciones, la página que cuelga de cada una con una línea fina (Migraciones de Población, Sector privado de
+# Precios y actividad: las categorías de GRUPOS, sin el rótulo "Economía") y, un paso más adentro y en gris, los capítulos de cada página,
+# los mismos de su nav.capitulos (dos o más h2.bloque-grupo con un id g-…). El grupo con más renglones va en dos columnas debajo de su nombre.
+# El menú del celular sigue con _items_tema, sin capítulos. Los grupos van en <div>, no en <section>: bloques() toma toda <section> de primer
+# nivel como un bloque de página y el armado la sacaba de las demás páginas
+_BLOQUE_TEMA = {b["id"]: b for b in bloques(base) if "tema" in b["clases"]}
+
+
+def _caps_de(p):
+    b = _BLOQUE_TEMA.get(p)
+    caps = re.findall(r'<h2 class="bloque-grupo" id="(g-[\w-]+)">([^<]+)</h2>', base[b["ini"]:b["fin"]]) if b else []
+    return caps if len(caps) >= 2 else []
+
+
+def _paginas_item(it):
+    return list(it[1]) if isinstance(it, tuple) else [it]
+
+
+def _tema_barra(it):
+    pags = _paginas_item(it)
+    caps = lambda p: ('<ul class="tm-caps">' + "".join(f'<li><a class="tm-cap" href="{url_menu(p)}#{i}">{e(t)}</a></li>' for i, t in _caps_de(p))
+                      + "</ul>") if _caps_de(p) else ""
+    rama = ('<ul class="tm-rama">' + "".join(f'<li><a class="tm-t tm-st" href="{url_menu(s)}">{e(nombre_menu(s))}</a>{caps(s)}</li>' for s in pags[1:])
+            + "</ul>") if len(pags) > 1 else ""
+    return f'<li class="tm-b"><a class="tm-t" href="{url_menu(pags[0])}">{e(nombre_menu(pags[0]))}</a>{caps(pags[0])}{rama}</li>'
+
+
+_renglones = lambda items: sum(1 + len(_caps_de(p)) for it in items for p in _paginas_item(it))
+_GRUPO_ANCHO = max(GRUPOS, key=lambda g: _renglones(g[2]))[0]
+
+
 def _grupo(pre, clave, nombre, lis, cls=""):
     """Un grupo de un menú, con su nombre a la vista y su lista (pre distingue los id del menú de la barra y los del celular)"""
     return (f'<div class="menu-grupo"><p class="menu-cab" id="{pre}-{clave}">{e(nombre)}</p>'
@@ -1370,7 +1402,10 @@ def contenido_menu(m, pre):
             cols = "".join(f'<details class="menu-sub" name="{pre}-temas"><summary>{e(n)}{_FLECHA}</summary><ul>{_items_tema(items)}</ul></details>'
                            for g, n, items in GRUPOS)
         else:
-            cols = '<div class="mp-cols">' + "".join(_grupo(pre, g, n, _items_tema(items)) for g, n, items in GRUPOS) + "</div>"
+            cols = ('<div class="tm-grupos">' + "".join(
+                f'<div class="tm-g{" tm-ancho" if g == _GRUPO_ANCHO else ""}" role="group" aria-labelledby="{pre}-{g}"><p class="tm-gt" id="{pre}-{g}">{e(n)}</p>'
+                f'<ul class="tm-lista">{"".join(_tema_barra(it) for it in items)}</ul></div>' for g, n, items in GRUPOS)
+                + '</div><span class="tm-luz" aria-hidden="true"></span>')
         # el pie del menú: la cifra clave de cada tema (Datos destacados) y la entrada de Temas en la portada
         return cols + ('<div class="mp-pie">' + "".join(_enlace_desc(p, "La cifra clave de cada ficha, tema por tema", "mp-pie-a") for p in TEMAS_EXTRA)
                        + _enlace_desc_url("./#secciones", "Todos los temas", "Los cuatro grupos en la portada", "mp-pie-a") + "</div>")

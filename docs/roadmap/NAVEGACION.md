@@ -8,7 +8,8 @@ Pedido del autor del 28 de noviembre de 2026: rediseñar la navegación entera (
 |---|---|
 | Modo oscuro (choca con "Solo modo claro" y hay unos 245 colores fijos en los gráficos) | En un PR aparte, después de la navegación. El botón aparece recién cuando todo el sitio, gráficos incluidos, esté adaptado |
 | Barra lateral (angosta las páginas de temas) | A prueba en una página de tema (Trabajo) y una de provincia (Chaco), con capturas, antes de pasarla a todas |
-| Movimientos del pedido que cambian decisiones anteriores | Mover Datos destacados a Temas y la Corte Suprema dentro del Laboratorio, sin rótulos en mayúscula ni flechas. Los nombres siguen con una letra y un tamaño, sin negrita. Las descripciones en gris, más chicas, quedan para confirmar (abajo) |
+| Movimientos del pedido que cambian decisiones anteriores | Mover Datos destacados a Temas y la Corte Suprema dentro del Laboratorio, sin rótulos en mayúscula ni flechas. Las descripciones en gris, más chicas, quedan para confirmar (abajo) |
+| El menú Temas ("sigue siendo feo, sin jerarquizar") | Después de cuatro rondas de maquetas (once opciones, con referencias de navbar.gallery, Our World in Data, The Guardian y Statistics Netherlands), eligió el vidrio con capítulos: "me encanta este". Ver "Menú Temas" abajo |
 | La edición en inglés a medio hacer | Seguir la navegación en su propia rama, sin tocar la del inglés |
 
 ## Lo que se conservó del pedido y lo que no
@@ -20,10 +21,24 @@ Pedido del autor del 28 de noviembre de 2026: rediseñar la navegación entera (
 - Sin datos inventados: el artículo destacado de Historias es el primero de la lista de Artículos, con su ícono, su título y su bajada. La descripción de cada herramienta y de cada parte de Historias es la pregunta de entrada de su página.
 - "Comparar provincias" no se sumó al menú Provincias: no hay una página con ese nombre. Están los tres atajos que existen (Tu provincia, Ordenar las 24 y Departamentos).
 
+## Menú Temas (28 de noviembre de 2026)
+
+- Un vidrio de verdad, más transparente que los otros menús, con un brillo arriba: deja ver la página desenfocada (el autor había pedido el vidrio el 11 de octubre de 2026). Sin desenfoque en el navegador o con transparencia reducida, blanco.
+- Los cuatro grupos con su nombre en celeste y seminegrita, cada uno en su columna. El grupo con más renglones (hoy Trabajo y economía) va en dos columnas debajo de su nombre (`_GRUPO_ANCHO` en 03).
+- Tres rangos: la sección; la página que cuelga de ella con una línea fina (las categorías de `GRUPOS`: Migraciones de Población, Sector privado de Precios y actividad, sin el rótulo "Economía"); y, un paso más adentro y en gris, los capítulos de cada página (los de su `nav.capitulos`, 26 en siete secciones, `_caps_de` en 03). Las otras 13 secciones no tienen capítulos.
+- Una luz blanca sigue al mouse o al foco de renglón en renglón, también de una columna a otra (datina.js), y el texto que toca se pone celeste. Con movimiento reducido se prende y se apaga en su lugar.
+- La página actual: una raya recta del sol a la izquierda (antes, el fondo amarillo).
+- Sin íconos: el autor los rechazó ("emojis").
+- Deja atrás, solo en este menú, la regla del 4 de octubre de 2026 (un tamaño, sin negrita). Siguen fuera los rótulos dorados en mayúscula, las flechas y los degradés en líneas.
+- El menú del celular no cambió y no lleva capítulos: queda para confirmar.
+- `prueba_navegacion.py` controla que cada capítulo de una sección esté en el menú y que cada capítulo del menú exista. Los capítulos no cuentan como otra entrada de su sección.
+
 ## Para confirmar con el autor
 
+- Si los capítulos van también al menú del celular.
+
 - Las líneas grises de descripción, en un tamaño más chico, debajo de cada parte de Historias, de cada herramienta y del pie de Temas, y el rótulo "Artículo" en mono sobre el artículo destacado. La regla del 4 de octubre de 2026 pide un solo tamaño en los menús: si no las quiere, se sacan y quedan solo los nombres.
-- El fondo de los menús, blanco al 97% con un desenfoque leve, en lugar del vidrio al 72% que pidió el 11 de octubre de 2026 (con texto debajo, el vidrio se leía mal).
+- El fondo de Provincias, Historias y Herramientas, blanco al 97% con un desenfoque leve. Temas ya lleva el vidrio que eligió el autor: si le gusta, los otros tres pueden seguirlo.
 - La barra lateral de prueba (Trabajo y Chaco): si se queda, se pasa a todas las páginas de temas y de provincias. Si no, se vacían `LATERAL_PRUEBA` y `LATERAL_PRUEBA_PROV`.
 
 ## Para la edición en inglés

@@ -101,7 +101,8 @@ def revisar():
     # 3. qué hay en los menús
     menus = "".join(tramo(ref, f'<nav class="menu-panel grupo-panel panel-{m}"', "</nav>") for m in BARRA)
     # desde el 16 de noviembre de 2026 los enlaces van sin el .html ("trabajo" es trabajo.html): se comparan como archivos
-    destinos = [archivo(d) for d in re.findall(r'<a(?: class="[^"]*")? href="([^"]+)"', menus)]
+    # los capítulos del menú Temas (28 de noviembre de 2026) llevan a una parte de su página (#g-…): no cuentan como otra entrada de la sección
+    destinos = [archivo(d) for d in re.findall(r'<a(?: class="[^"]*")? href="([^"]+)"', menus) if "#g-" not in d]
     en_temas = [s for g in indice["grupos"] for it in g[2] for s in (it[1] if isinstance(it, list) else [it])]
     temas = [s[0] for s in indice["secciones"] if (not s[4] or s[0] in en_temas) and s[0] != "articulos"]
     for s in temas:
@@ -130,6 +131,16 @@ def revisar():
         problemas.append("Datos destacados sigue en Historias (desde el 28 de noviembre de 2026 va en Temas)")
     if not re.search(r'href="laboratorio".*?<li class="sub"><a href="corte-suprema"', panel("historias"), re.S):
         problemas.append("la Corte Suprema no va debajo del Laboratorio en Historias")
+    # cada capítulo de una sección (nav.capitulos de su página) está en el menú Temas, debajo de ella, y cada capítulo del menú existe
+    caps_menu = re.findall(r'<a class="tm-cap" href="([\w-]+)#(g-[\w-]+)"', panel("temas"))
+    for pag, cap in caps_menu:
+        if f'id="{cap}"' not in html.get(f"{pag}.html", ""):
+            problemas.append(f"el menú Temas lleva a {pag}#{cap}, que no existe")
+    for s in temas:
+        idx = tramo(html.get(f"{s}.html", ""), '<nav class="capitulos"', "</nav>")
+        for cap in re.findall(r'href="#(g-[\w-]+)"', idx):
+            if (s, cap) not in caps_menu:
+                problemas.append(f"el capítulo {s}#{cap} no está en el menú Temas")
     if 'href="./#secciones"' not in panel("temas") or 'href="provincia"' not in panel("provincias"):
         problemas.append("Temas o Provincias no llevan a su página de entrada desde su menú")
     if '<div class="prov-filtro" hidden>' not in panel("provincias"):

@@ -4906,6 +4906,23 @@ f.querySelectorAll(".grafico[data-g]").forEach(gr => { if (gr.offsetParent) DIB[
 document.querySelectorAll(".lab-pieza").forEach(f => vistasL.observe(f));
 document.querySelectorAll(".menu-panel a, .pie-mapa a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === SECCION));
 document.querySelectorAll(".grupo-btn").forEach(b => b.setAttribute("aria-current", b.dataset.secs.split(" ").includes(SECCION)));
+(() => {
+const panel = document.getElementById("gm-temas"), luz = panel?.querySelector(".tm-luz"), caja = panel?.querySelector(".tm-grupos");
+if (!luz || !caja) return;
+let prendida = false;
+const mostrar = a => {
+const c = panel.getBoundingClientRect(), r = a.getBoundingClientRect();
+if (!prendida) luz.style.transition = "none";
+luz.style.width = r.width + "px"; luz.style.height = r.height + "px";
+luz.style.transform = `translate(${r.left - c.left - panel.clientLeft + panel.scrollLeft}px,${r.top - c.top - panel.clientTop + panel.scrollTop}px)`;
+if (!prendida) { luz.offsetWidth; luz.style.transition = ""; }
+luz.classList.add("prendida"); prendida = true;
+};
+const apagar = () => { luz.classList.remove("prendida"); prendida = false; };
+caja.querySelectorAll(".tm-t").forEach(a => { a.addEventListener("pointerenter", () => mostrar(a)); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) mostrar(a); }); });
+caja.addEventListener("pointerleave", apagar);
+caja.addEventListener("focusout", ev => { if (!ev.relatedTarget?.classList?.contains("tm-t")) apagar(); });
+})();
 const CORTO_CHIP = {"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego"};
 const pintarChip = () => {
 const chip = document.getElementById("prov-chip"), nom = NOMBRES[prov];
