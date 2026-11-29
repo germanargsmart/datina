@@ -147,7 +147,11 @@ window.EN = {
   // lo que cada parte en inglés reemplaza: en un momento de datina.js ("TX", "CLAVE", "LEAD", "INDP", "SERIE_CIFRA" o el nombre de una parte)
   anotar: (momento, f) => { const D = window.DATINA_EN = window.DATINA_EN || {}; (D[momento] = D[momento] || []).push(() => anotarHecho(momento, f())); },
   // las notas de una parte (textosParte en datina.js), en inglés
-  notas: tx => { textosParte(tx); anotarHecho("TX", tx); },
+  // (van como "NOTAS.": su castellano está en la parte, que tiene su propia huella en scripts/en/huellas.json)
+  notas: tx => { textosParte(tx); anotarHecho("NOTAS", tx); },
+  // lo que ya pasó al inglés, para la prueba de páginas: cada clave de TX, LEAD, CLAVE, INDP y SERIE_CIFRA tiene que estar en "js" de la
+  // página en textos.json, que lleva sus huellas
+  hechos: () => [...HECHO],
   // los textos de los gráficos de una parte (TXP en datina.js): tienen que ser los mismos, ni uno más ni uno menos
   textos: (nombre, en) => {
     const es = TXP[nombre];
@@ -158,7 +162,7 @@ window.EN = {
   },
   // el control de datina.js: cada clave de la página tiene que haber pasado por el inglés
   cubierto: (que, claves) => {
-    const faltan = claves.filter(k => !HECHO.has(`${que}.${k}`) && !(que === "TX" && HECHO.has(`LEAD.${k}`)));
+    const faltan = claves.filter(k => !HECHO.has(`${que}.${k}`) && !(que === "TX" && (HECHO.has(`LEAD.${k}`) || HECHO.has(`NOTAS.${k}`))));
     if (faltan.length) throw new Error(`datina, inglés: sin inglés en ${que}: ${faltan.join(", ")}`);
   },
 };

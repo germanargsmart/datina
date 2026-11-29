@@ -109,7 +109,8 @@ return (viejo ? `<strong class="ocde-aviso">Data for ${o.anio}: more than three 
 cambio: v => Math.round(Math.abs(v) * 10) === 0 ? "was unchanged" : `${v < 0 ? "fell" : "rose"} ${n1(Math.abs(v))}%`,
 de24: n => n === 24 ? "in all 24 jurisdictions" : n === 0 ? "in none of the 24 jurisdictions" : `in ${n} of the 24 jurisdictions`,
 anotar: (momento, f) => { const D = window.DATINA_EN = window.DATINA_EN || {}; (D[momento] = D[momento] || []).push(() => anotarHecho(momento, f())); },
-notas: tx => { textosParte(tx); anotarHecho("TX", tx); },
+notas: tx => { textosParte(tx); anotarHecho("NOTAS", tx); },
+hechos: () => [...HECHO],
 textos: (nombre, en) => {
 const es = TXP[nombre];
 if (!es) throw new Error(`datina, inglés: la parte ${nombre} no tiene TXP`);
@@ -118,7 +119,7 @@ if (faltan.length || sobran.length) throw new Error(`datina, inglés: TXP.${nomb
 Object.assign(es, en);
 },
 cubierto: (que, claves) => {
-const faltan = claves.filter(k => !HECHO.has(`${que}.${k}`) && !(que === "TX" && HECHO.has(`LEAD.${k}`)));
+const faltan = claves.filter(k => !HECHO.has(`${que}.${k}`) && !(que === "TX" && (HECHO.has(`LEAD.${k}`) || HECHO.has(`NOTAS.${k}`))));
 if (faltan.length) throw new Error(`datina, inglés: sin inglés en ${que}: ${faltan.join(", ")}`);
 },
 };

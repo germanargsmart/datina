@@ -119,7 +119,7 @@ async function recorrer(url, idioma, completo) {
   // los enlaces, también los de la lupa (que se arman al escribir): con lo último escrito, la lista de sugerencias
   const enlaces = await p.eval(`[...document.querySelectorAll("a[href]")].map(a => a.href)`);
   enlaces.filter(u => u.startsWith(B)).forEach(u => { const pth = decodeURIComponent(new URL(u).pathname); if (!existsSync(archivoDe(pth))) rotos.add(pth); });
-  const extra = idioma === "en" ? await p.eval(`({lang: document.documentElement.lang,
+  const extra = idioma === "en" ? await p.eval(`({lang: document.documentElement.lang, hechos: window.EN?.hechos?.() || [],
     sinNombre: [...document.querySelectorAll('svg[role="img"]')].filter(s => !/^(Chart|Map)\\b/.test(s.getAttribute("aria-label") || "")).length})`) : {};
   errores.push(...p.errores);
   return {vistos, rotos, errores, cifras, extra};
@@ -161,6 +161,10 @@ for (const pid of PAGS) {
     }
   }
   if (en.extra.lang !== "en") problemas.push(`${pid}: <html lang="${en.extra.lang}">`);
+  // lo que el inglés reemplaza en datina.js tiene que estar en "js" de la página, que guarda las huellas de su castellano (inglés viejo)
+  const js = new Set(TEXTOS.paginas[pid].js || []);
+  en.extra.hechos.filter(k => /^(TX|LEAD|CLAVE|INDP|SERIE_CIFRA)\./.test(k) && !js.has(k))
+    .forEach(k => problemas.push(`${pid}: el inglés reemplaza ${k}, que no está en "js" de la página en scripts/en/textos.json (sin huella, no avisaría si el castellano cambia)`));
   if (en.extra.sinNombre) problemas.push(`${pid}: ${en.extra.sinNombre} gráficos sin su nombre en inglés ("Chart: ...")`);
   es.errores.forEach(e => problemas.push(`${pid} (castellano): ${e.slice(0, 300)}`));
   // las mismas cifras

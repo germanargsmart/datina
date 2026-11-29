@@ -150,6 +150,16 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
   Cada control se probó rompiendo la página a propósito.
 - **03 y la actualización automática**: lo que navegación, metadatos y encabezados encuentran en el inglés frena el armado de los PR, pero en la actualización automática (`DATINA_INGLES_TOLERANTE`) queda como aviso: el castellano se publica igual. Las dos pruebas nuevas corren en cada PR (`pruebas.yml`) y no en la actualización.
 - `CLAUDE.md` y `.claude/rules/pruebas.md` nombran `scripts/ingles.py`, `scripts/en/` y las pruebas nuevas.
+- **Comprobado el camino de la actualización automática**:
+  - Con dos roturas a la vez (una descripción en inglés demasiado corta y una huella cambiada) y `DATINA_INGLES_TOLERANTE`, el armado termina bien, avisa las dos y no cambia nada del castellano.
+  - Sin la variable, cada rotura por separado frena el armado y `sitio/` vuelve a como estaba.
+- **La lista `"js"` de cada página se controla**: la prueba en Chrome lee lo que el inglés reemplazó en la página (`EN.hechos()`) y frena si una clave de `TX`, `LEAD`, `CLAVE`, `INDP` o `SERIE_CIFRA` no está en `"js"`. Sin eso, no tendría huella y no avisaría si cambia el castellano. Las notas de las partes van aparte (`NOTAS.`), cubiertas por la huella de la parte.
+- **Lo que hay que saber**:
+  - **El inglés viejo frena los PR.** Cada arreglo del castellano que tiene inglés lleva también el inglés al día y, si es un texto del código, `python scripts/ingles.py --anotar`. Los cinco problemas del castellano anotados en `ingles/revision_editor_3.md` van a necesitarlo.
+  - **`--anotar` solo anota**: no prueba que el inglés se haya puesto al día. Eso queda en el agente `editor-ingles`.
+  - **Sin huella todavía**: `OCDE_BOTON` y el botón propio de `OCDE_VISTA` (están en una línea con otros), y lo que `datina.js` arma con `tr()` (las palabras de `"ui"` se buscan por su castellano: si el castellano cambia, `tr()` falla en la página, y la prueba en Chrome lo ve).
+  - **Siguen mirando solo el castellano**: `linea_base.mjs`, `prueba_fallas.mjs` y `prueba_cifras.mjs`.
+  - **Nada de esto corrió en Linux**: los pasos nuevos de `pruebas.yml` se ven recién cuando la rama se sube a GitHub.
 
 Lo que el mapa mostró que hay que cuidar:
 

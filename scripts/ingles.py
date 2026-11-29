@@ -277,7 +277,7 @@ def _tablas(h, pid, T, sitio):
                 continue
             for fila in filas[1:]:
                 v = fila[i] if i < len(fila) else ""
-                if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}|True|False", v) or v in T["valores"]:
+                if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}", v) or v in T["valores"]:
                     continue
                 faltan.append(f'valor "{v}" ({n}.csv, {c}) en "valores"')
     if faltan:
