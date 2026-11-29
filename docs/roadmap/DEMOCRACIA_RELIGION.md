@@ -519,4 +519,8 @@ Antes de Mapa de creencias, lo que iba a repetirse pasó de `salud.js` a `script
 
 **Ícono**: "personas", porque no hay uno de religión y dibujar uno nuevo es un cambio visual que el autor no aprobó.
 
+**Color del CONICET**: celeste fuerte, el mismo que V-Dem, que va en la otra vista y nunca en el mismo gráfico.
+
+El autor aprobó el ícono y el color el 29 de noviembre de 2026.
+
 Con esto la maqueta de `docs/roadmap/maqueta-democracia/` se borró.
