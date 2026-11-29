@@ -367,10 +367,13 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .panel-temas{padding:var(--e-6) var(--e-2) var(--e-3);background:var(--vidrio-temas-brillo),var(--vidrio-temas);
   -webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);border-color:rgb(255 255 255 / .7);
   box-shadow:inset 0 1px 0 rgb(255 255 255 / .85),var(--sombra-panel)}
+/* contraste medido con la página detrás (28 de noviembre de 2026): sobre gráficos celestes el gris chico da 4,7 a 1 y el título 4 a 1, que
+   alcanza porque es letra grande en negrita (3 a 1). Sobre el azul de la portada no alcanzaba (2,9): ahí, con la barra azul, el vidrio va casi lleno */
+.barra:not(.clara) ~ .panel-temas{background:var(--vidrio-temas-brillo),rgb(246 249 253 / .93)}
 .tm-grupos{position:relative;z-index:1;display:grid;grid-template-columns:1fr 2.1fr 1fr 1fr}
 .tm-g{padding:0 var(--e-3)}
 .tm-g + .tm-g{border-left:1px solid var(--hilo-vidrio)}
-.panel-temas .tm-gt{margin:0 0 var(--e-3);padding:0 0 var(--e-2) var(--e-2);font-size:var(--t-5);line-height:1.2;font-weight:650;letter-spacing:-.005em;color:var(--azul);white-space:nowrap}
+.panel-temas .tm-gt{margin:0 0 var(--e-3);padding:0 0 var(--e-2) var(--e-2);font-size:var(--t-5);line-height:1.2;font-weight:700;letter-spacing:-.005em;color:var(--azul);white-space:nowrap}
 .tm-ancho .tm-lista{columns:2;column-gap:var(--e-2)}
 .tm-lista > li,.tm-rama > li{break-inside:avoid}
 .panel-temas a.tm-t{position:relative;padding:var(--e-2);font-size:var(--t-3);font-weight:500;background:none;

@@ -28,6 +28,7 @@ Pedido del autor del 28 de noviembre de 2026: rediseñar la navegación entera (
 - Tres rangos: la sección; la página que cuelga de ella con una línea fina (las categorías de `GRUPOS`: Migraciones de Población, Sector privado de Precios y actividad, sin el rótulo "Economía"); y, un paso más adentro y en gris, los capítulos de cada página (los de su `nav.capitulos`, 26 en siete secciones, `_caps_de` en 03). Las otras 13 secciones no tienen capítulos.
 - Una luz blanca sigue al mouse o al foco de renglón en renglón, también de una columna a otra (datina.js), y el texto que toca se pone celeste. Con movimiento reducido se prende y se apaga en su lugar.
 - La página actual: una raya recta del sol a la izquierda (antes, el fondo amarillo).
+- Contraste medido con la página detrás (portada arriba, Rutas, Elecciones por mesa, Trabajo con gráficos y al pie, Chaco): la letra chica da 4,7 a 1 o más y los títulos de grupo, en negrita (letra grande, piden 3 a 1), 4 a 1 o más. Sobre el azul de la portada el vidrio dejaba títulos y capítulos en 2,9 a 1: con la barra azul, el panel va casi lleno (93%).
 - Sin íconos: el autor los rechazó ("emojis").
 - Deja atrás, solo en este menú, la regla del 4 de octubre de 2026 (un tamaño, sin negrita). Siguen fuera los rótulos dorados en mayúscula, las flechas y los degradés en líneas.
 - El menú del celular no cambió y no lleva capítulos: queda para confirmar.
