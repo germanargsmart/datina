@@ -2858,7 +2858,7 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 .sd-sel-per{display:block;margin:0 0 var(--e-3)}
 .sd-mapa svg{display:block;width:100%;height:auto}
 .sd-zona{stroke:var(--bg);stroke-width:.8}
-.sd-zona.sube{fill:var(--sd-sube)}.sd-zona.baja{fill:var(--sd-baja)}.sd-zona.dentro{fill:url(#sd-rayado)}
+.sd-zona.sube{fill:var(--sd-sube)}.sd-zona.baja{fill:var(--sd-baja)}
 .sd-guia{stroke:var(--faint);stroke-width:.8}
 .sd-inserto{fill:var(--bg);stroke:var(--borde)}
 .sd-mapa-etq{font:600 var(--t-1) var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}

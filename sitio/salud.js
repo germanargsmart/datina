@@ -117,7 +117,8 @@ fs.forEach((f, i) => {
 const s = serie(f, E.ind), [, , q, base] = pregunta(f, E.ind), ult = i === fs.length - 1;
 const caja = d3.select(graf).append("div").attr("class", "sd-panel");
 const svg = caja.append("svg").attr("viewBox", `0 0 ${W} ${h + (ult ? 22 : 0)}`).attr("role", "group").attr("aria-label", `${f}: ${q}, ${base}`);
-svg.append("text").attr("class", "sd-panel-tit").attr("x", m.l).attr("y", 14).attr("fill", COLOR[f]).text(f);
+svg.append("circle").attr("cx", m.l + 4).attr("cy", 10).attr("r", 5).attr("fill", COLOR[f]);
+svg.append("text").attr("class", "sd-panel-tit").attr("x", m.l + 14).attr("y", 14).text(f);
 const corta = chico ? 56 : 120, qt = svg.append("text").attr("class", "sd-panel-q").attr("x", m.l).attr("y", 30);
 qt.text(q.length > corta ? q.slice(0, corta - 2).replace(/\s\S*$/, "") + "…" : q).append("title").text(q);
 svg.append("text").attr("class", "sd-panel-q").attr("x", m.l).attr("y", 45).text(base);
@@ -197,13 +198,14 @@ const W = 320, H = 330, svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).
 svg.append("defs").html('<pattern id="sd-rayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="sd-rayado-fondo"/><line x1="0" y1="0" x2="0" y2="6" class="sd-rayado-linea"/></pattern>');
 const proj = d3.geoMercator().fitExtent([[4, 4], [W * .62, H - 4]], {type: "FeatureCollection", features: ZONAS.map(z => ({type: "Feature", geometry: formas[z]}))});
 const path = d3.geoPath(proj);
-zs.forEach(r => svg.append("path").attr("d", path(formas[r.t])).attr("class", "sd-zona " + clase(r)));
+const relleno = r => clase(r) === "dentro" ? "url(#sd-rayado)" : null;
+zs.forEach(r => svg.append("path").attr("d", path(formas[r.t])).attr("class", "sd-zona " + clase(r)).attr("fill", relleno(r)));
 const c = path.centroid(formas.AMBA), ins = {x: W * .7, y: H * .42, w: W * .28, h: W * .28};
 const p2 = d3.geoMercator().fitExtent([[ins.x + 4, ins.y + 4], [ins.x + ins.w - 4, ins.y + ins.h - 4]], formas.AMBA);
 const amba = zs.find(z => z.t === "AMBA");
 svg.append("line").attr("class", "sd-guia").attr("x1", c[0]).attr("y1", c[1]).attr("x2", ins.x).attr("y2", ins.y + ins.h / 2);
 svg.append("rect").attr("class", "sd-inserto").attr("x", ins.x).attr("y", ins.y).attr("width", ins.w).attr("height", ins.h).attr("rx", 4);
-if (amba) svg.append("path").attr("d", d3.geoPath(p2)(formas.AMBA)).attr("class", "sd-zona " + clase(amba));
+if (amba) svg.append("path").attr("d", d3.geoPath(p2)(formas.AMBA)).attr("class", "sd-zona " + clase(amba)).attr("fill", relleno(amba));
 svg.append("text").attr("class", "sd-etq").attr("x", ins.x + ins.w).attr("y", ins.y - 6).attr("text-anchor", "end").text("AMBA, ampliado");
 zs.filter(r => r.t !== "AMBA").forEach(r => { const [x, y] = path.centroid(formas[r.t]); svg.append("text").attr("class", "sd-mapa-etq").attr("x", x).attr("y", y).attr("text-anchor", "middle").text(r.t); });
 $("sd-mapa").replaceChildren(svg.node());
@@ -238,11 +240,12 @@ $("sd-reg").innerHTML = `<div class="tabla-desliza" tabindex="0" role="region" a
 REGIONES.map(t => `<tr><th scope="row">${t}</th>${pers.map(p => celda(l.find(x => x[2] === t && x[0] === p))).join("")}</tr>`).join("") + "</tbody></table></div>";
 }
 function textos() {
-const lb = serie("Latinobarómetro", "apoyo_democracia"), u = ultimo(lb), p = lb[lb.length - 2], lib = vdem("v2x_libdem"), v = ultimo(lib), v2 = lib.find(r => r[0] === v[0] - 2);
+const lb = serie("Latinobarómetro", E.vista === "encuestas" ? E.ind : "apoyo_democracia"), u = ultimo(lb), p = lb[lb.length - 2], lib = vdem("v2x_libdem"), v = ultimo(lib), v2 = lib.find(r => r[0] === v[0] - 2);
 const sube = (a, b) => a > b ? "subió" : a < b ? "bajó" : "no cambió";
 let f;
 if (E.vista === "encuestas") {
-f = `En ${u.a} el ${pct(u.v)} eligió la democracia como preferible a cualquier otra forma de gobierno en Latinobarómetro, ${puntos(u.v - p.v)} ${u.v >= p.v ? "más" : "menos"} que en ${p.a}. ` +
+const dice = E.ind === "apoyo_democracia" ? "eligió la democracia como preferible a cualquier otra forma de gobierno" : "dijo estar muy o más bien satisfecho con cómo funciona la democracia";
+f = `En ${u.a} el ${pct(u.v)} ${dice} en Latinobarómetro, ${puntos(u.v - p.v)} ${u.v >= p.v ? "más" : "menos"} que en ${p.a}. ` +
 `En V-Dem, la democracia liberal ${sube(v[1], v2[1])} de ${dec(v2[1], 2)} en ${v2[0]} a ${dec(v[1], 2)} en ${v[0]}. Las encuestas miden lo que piensa la gente y V-Dem lo que ven los expertos en las instituciones: pueden ir en sentidos distintos.`;
 } else {
 const max = lib.reduce((a, b) => b[1] > a[1] ? b : a), reg = ultimo(vdem("v2x_regime"));
@@ -283,6 +286,6 @@ else if (b.id === "sd-ver-tabla") { E.tabla = !E.tabla; $("sd-tabla-caja").hidde
 });
 $("sd-ind").addEventListener("change", ev => { E.ind = ev.target.value; pintar(); });
 $("sd-per").addEventListener("change", ev => { E.periodo = ev.target.value; costado(); });
-let t;
-addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => D && pintar(), 200); });
+let t, anchoAntes = innerWidth;
+addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (D && innerWidth !== anchoAntes) { anchoAntes = innerWidth; pintar(); } }, 200); });
 })();

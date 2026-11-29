@@ -38,13 +38,14 @@ En palabras propias, una o dos oraciones, con la cita y el enlace en la página.
 
 **Salud democrática, panel de las encuestas (apoyo):**
 
-1. **La opinión "termostática" y su discusión.** Claassen (2020) encontró, con datos de 135 países hasta 2017, que cuando la democracia liberal avanza el apoyo de la gente baja al año siguiente, y cuando retrocede sube, como un termostato (tabla 1, p. 47). Tai, Hu y Solt (2024) mostraron que, al tener en cuenta la incertidumbre de medir la opinión, ese efecto deja de ser significativo. Claassen respondió en un documento sin publicar, y el debate sigue abierto. Ninguno de los trabajos llega a 2024: usarlos para leer ese año es una interpretación, no un resultado.
+1. **La opinión "termostática" y su discusión.** Claassen (2020) encontró, con datos de 135 países hasta 2017, que cuando la democracia liberal avanza el apoyo de la gente baja enseguida, y cuando retrocede sube, como un termostato (tabla 1, p. 47). Tai, Hu y Solt (2024) mostraron que, al tener en cuenta la incertidumbre de medir la opinión, ese efecto deja de ser significativo. Claassen respondió en un documento sin publicar, y el debate sigue abierto. Ninguno de los trabajos llega a 2024: usarlos para leer ese año es una interpretación, no un resultado.
    - Comprobado en el texto: los 135 países y los 30 años (Claassen, resumen y p. 37), el -0,058 de la tabla 1 y el "no longer statistically significant" de Tai, Hu y Solt (preprint de OSF, sección de resultados).
 
 2. **La explicación de Latinobarómetro para 2024.** El informe 2024 atribuye la suba de trece puntos del apoyo en la Argentina a la alternancia en el poder, y señala lo mismo en Panamá. En la Argentina, además, bajó seis puntos la preferencia por un gobierno autoritario. Es la lectura del organismo, no una prueba.
    - Comprobado en el texto: páginas 30 y 33 del PDF del informe.
 
 3. **Los votantes de Milei y la democracia.** Murillo y Oliveros (2024) citan una encuesta de la semana anterior a la segunda vuelta de 2023 en la que los votantes de Milei de la primera vuelta estaban menos de acuerdo que los de Bullrich con que la democracia es mejor que cualquier otra forma de gobierno: 2,75 contra 3,2, en una escala de 1 a 7. El artículo no da la muestra de esa encuesta.
+   - La encuesta que citan (Calvo 2023, en El Dipló) está detrás de una suscripción y no se pudo leer: la nota del sitio no da sus cifras (2,75 contra 3,2, de 1 a 7) ni su fecha, solo la dirección de la diferencia, y dice que no se pudo leer.
    - Comprobado en el texto: p. 173. El mismo artículo cita LAPOP 2023 (39% de satisfacción y 68% de apoyo, contra 54% y 90% en 2008, p. 177 y nota 33), y esas cifras coinciden con las que calcula `democracia_lapop.py` desde los microdatos (38,8%, 67,8%, 53,7% y 90,1%).
    - Pasquettaz y Bastias (2026), que según su resumen no encuentra diferencias en la importancia de la democracia, no se leyó (ver "Lo que falta"). Si se lee, la nota pone los dos trabajos lado a lado, con la pregunta, la muestra y la fecha de cada uno, sin elegir.
 

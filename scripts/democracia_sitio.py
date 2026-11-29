@@ -38,12 +38,12 @@ NOTAS = {
 # las notas académicas, solo de trabajos leídos enteros (docs/investigacion/lecturas.md)
 NOTAS_ACADEMICAS = [
     {"titulo": "La opinión que reacciona como un termostato",
-     "texto": "Claassen (2020) encontró, con datos de 135 países hasta 2017, que cuando la democracia liberal avanza el apoyo de la gente baja al "
-              "año siguiente, y cuando retrocede sube. Tai, Hu y Solt (2024) mostraron que, al tener en cuenta la incertidumbre de medir la "
+     "texto": "Claassen (2020) encontró, con datos de 135 países hasta 2017, que cuando la democracia liberal avanza el apoyo de la gente baja "
+              "enseguida, y cuando retrocede sube. Tai, Hu y Solt (2024) mostraron que, al tener en cuenta la incertidumbre de medir la "
               "opinión, ese efecto deja de ser significativo, y el debate sigue abierto. Ninguno de los dos trabajos llega a 2024.",
-     "citas": [["Claassen, C. (2020). In the Mood for Democracy? Democratic Support as Thermostatic Opinion. American Political Science Review, 114(1).",
+     "citas": [["Claassen, C. (2020). In the Mood for Democracy? Democratic Support as Thermostatic Opinion. American Political Science Review, 114(1), 36-53.",
                 "https://doi.org/10.1017/S0003055419000558"],
-               ["Tai, Y., Hu, Y. y Solt, F. (2024). Democracy, Public Support, and Measurement Uncertainty. American Political Science Review, 118(1).",
+               ["Tai, Y., Hu, Y. y Solt, F. (2024). Democracy, Public Support, and Measurement Uncertainty. American Political Science Review, 118(1), 512-518.",
                 "https://doi.org/10.1017/S0003055422000429"]]},
     {"titulo": "La explicación de Latinobarómetro",
      "texto": "El informe 2024 de Latinobarómetro atribuye la suba de trece puntos del apoyo en la Argentina a la alternancia en el poder, y "
@@ -52,9 +52,9 @@ NOTAS_ACADEMICAS = [
      "citas": [["Corporación Latinobarómetro (2024). Informe 2024, pp. 30 y 33.",
                 "https://www.latinobarometro.org/documents/LAT-2024/latinobarometro-informe-2024.pdf"]]},
     {"titulo": "Los votantes de Milei y la democracia",
-     "texto": "Murillo y Oliveros (2024) citan una encuesta de la semana anterior a la segunda vuelta de 2023 en la que los votantes de Milei de "
-              "la primera vuelta estaban menos de acuerdo que los de Bullrich con que la democracia es mejor que cualquier otra forma de gobierno: "
-              "2,75 contra 3,2, en una escala de 1 a 7. El artículo no da la muestra de esa encuesta.",
+     "texto": "Murillo y Oliveros (2024) citan una encuesta de 2023 en la que los votantes de Milei de la primera vuelta estaban menos de acuerdo "
+              "que los de Bullrich con que la democracia es mejor que cualquier otra forma de gobierno. El artículo no da la muestra ni el detalle de "
+              "esa encuesta, que no se pudo leer.",
      "citas": [["Murillo, M. V. y Oliveros, V. (2024). Argentina 2023: la irrupción de Javier Milei en la política argentina. Revista de Ciencia Política, 44(2), p. 173.",
                 "https://doi.org/10.4067/S0718-090X2024005000116"]]},
 ]
@@ -96,24 +96,24 @@ def encuestas():
             p, n = sum(float(r["porcentaje"]) for r in rs if es[ind](r["respuesta"])), int(rs[0]["casos_territorio"])
             pub = publicadas.get((a, ind))
             nota = f"El informe de Latinobarómetro publica {str(pub).rstrip('0').rstrip('.')}%: esta cifra sale de los microdatos" if pub is not None and abs(pub - p) > 1 else ""
-            filas.append(["Latinobarómetro", a, ind, round(p, 2), margen_simple(p, n), n, "18 años o más", "cara a cara", nota])
+            filas.append(["Latinobarómetro", a, ind, round(p, 2), margen_simple(p, n), n, "18 años o más", "cara a cara", nota, ""])
         for (a, i), v in sorted(publicadas.items()):
             if i == ind and a > max(anios):
                 filas.append(["Latinobarómetro", a, ind, v, "", "", "18 años o más", "cara a cara",
-                              "Cifra del informe de Latinobarómetro: todavía no hay microdatos, y no tiene margen"])
+                              "Cifra del informe de Latinobarómetro: todavía no hay microdatos, y no tiene margen", ""])
     for r in leer("democracia_lapop.csv"):
         if r["indicador"] in INDICADORES:
             a = int(r["anio"])
             filas.append(["LAPOP", a, r["indicador"], round(float(r["porcentaje"]), 2), round(float(r["margen"]), 2), int(r["casos_validos"]),
-                          r["universo"], r["modo"].split(",")[0], NOTAS.get(("LAPOP", a), "")])
+                          r["universo"], r["modo"].split(",")[0], NOTAS.get(("LAPOP", a), ""), f"https://doi.org/{r['doi']}" if r["doi"] else ""])
     for r in leer("democracia_pew.csv"):
         if r["indicador"] == "satisfaccion_democracia":
             p, n = float(r["porcentaje"]), int(r["casos_encuesta"])
-            filas.append(["Pew", int(r["anio"]), r["indicador"], round(p, 2), margen_simple(p, n), n, "18 años o más", "cara a cara", NOTAS.get(("Pew", int(r["anio"])), "")])
+            filas.append(["Pew", int(r["anio"]), r["indicador"], round(p, 2), margen_simple(p, n), n, "18 años o más", "cara a cara", NOTAS.get(("Pew", int(r["anio"])), ""), ""])
     pew_anios = {f[1] for f in filas if f[0] == "Pew"}
     for r in leer("democracia_encuestas.csv"):
         if r["fuente"] == "Pew" and r["indicador"] == "satisfaccion_democracia" and int(r["anio"]) not in pew_anios:
-            filas.append(["Pew", int(r["anio"]), r["indicador"], float(r["valor"]), "", "", r["universo"], "cara a cara", NOTAS.get(("Pew", int(r["anio"])), "")])
+            filas.append(["Pew", int(r["anio"]), r["indicador"], float(r["valor"]), "", "", r["universo"], "cara a cara", NOTAS.get(("Pew", int(r["anio"])), ""), ""])
     return sorted(filas, key=lambda f: (f[0], f[2], f[1]))
 
 
@@ -139,7 +139,7 @@ def tablas():
     return {
         "salud_democratica_vdem": [{"anio": int(r["anio"]), "variable": r["variable"], "descripcion": nombres[r["variable"]], "valor": float(r["valor"]),
                                     "bajo": float(r["bajo"]) if r["bajo"] else None, "alto": float(r["alto"]) if r["alto"] else None} for r in vd],
-        "salud_democratica_encuestas": d(["fuente", "anio", "indicador", "porcentaje", "margen", "casos", "universo", "modo", "nota"], encuestas()),
+        "salud_democratica_encuestas": d(["fuente", "anio", "indicador", "porcentaje", "margen", "casos", "universo", "modo", "nota", "doi"], encuestas()),
         "salud_democratica_zonas": d(cols_t, territorios("democracia_latinobarometro_zonas.csv", "Latinobarómetro", ZONAS)
                                      + territorios("democracia_lapop_zonas.csv", "LAPOP", ZONAS) + territorios("democracia_pew_regiones.csv", "Pew", ZONAS)),
         "salud_democratica_regiones": d(cols_t, territorios("democracia_latinobarometro_regiones.csv", "Latinobarómetro", REGIONES)),

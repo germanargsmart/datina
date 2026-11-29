@@ -24672,6 +24672,11 @@
      "nombre": "nota",
      "tipo": "Texto",
      "valores": "7 valores distintos (63 celdas vacías)"
+    },
+    {
+     "nombre": "doi",
+     "tipo": "Texto",
+     "valores": "8 valores distintos (58 celdas vacías)"
     }
    ],
    "unidades": [],
