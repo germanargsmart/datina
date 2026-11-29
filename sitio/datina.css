@@ -2824,7 +2824,7 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 /* Salud democrática (28 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md): las tarjetas, el tablero y los controles de Rutas comerciales.
    Un color por encuesta (decisión 5 del autor): Latinobarómetro celeste, LAPOP gris, Pew el amarillo del sol y V-Dem celeste fuerte. Las zonas, por
    encima del país en celeste y por debajo en gris (no en amarillo, que es Pew), y rayadas si la diferencia es menor que el margen */
-:root{--sd-lb:var(--celeste);--sd-lapop:var(--muted);--sd-pew:var(--sol);--sd-vdem:var(--celeste-fuerte);--sd-sube:var(--celeste-fuerte);--sd-baja:var(--faint);
+:root{--sd-lb:var(--celeste);--sd-lapop:var(--muted);--sd-pew:var(--sol);--sd-vdem:var(--celeste-fuerte);--sd-conicet:var(--celeste-fuerte);--sd-sube:var(--celeste-fuerte);--sd-baja:var(--faint);
   --sd-rayado:repeating-linear-gradient(45deg,var(--borde) 0 2px,var(--superficie-2) 2px 5px);
   --sd-reg-0:var(--superficie-3);--sd-reg-1:var(--borde);--sd-reg-2:var(--celeste-suave-2);--sd-reg-3:var(--celeste)}
 .sd-barra{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-3);margin-bottom:var(--e-4)}
@@ -2891,3 +2891,5 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 @media (max-width:1080px){.sd-fila{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.sd-vistas,.sd-sel{flex:1 1 100%}}
 .sd-rayado-fondo{fill:var(--superficie-2)}.sd-rayado-linea{stroke:var(--borde);stroke-width:2}
+.sd-sub-reg{font-size:var(--t-3);margin:var(--e-4) 0 0}
+.sd-hueco{stroke-width:1.8}

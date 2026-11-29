@@ -1,0 +1,141 @@
+fuente,periodo,anios,territorio,indicador,porcentaje,margen,margen_calculo,casos,pais_mismos_anios,provincias
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Argentina,catolicos,81.72,0.98,simple,5996,,
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,catolicos,79.98,1.5,simple,2750,82.0,"Buenos Aires 1702, CABA 1048"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Pampeana,catolicos,83.61,1.57,simple,2122,81.6,"Buenos Aires 792, Córdoba 884, Santa Fe 446"
+Latinobarómetro,1997-2002,1998 2000 2001 2002,Noroeste,catolicos,89.88,3.02,simple,384,81.16,"Salta 50, Tucumán 334"
+Latinobarómetro,1997-2002,2001 2002,Noreste,catolicos,78.48,6.14,simple,172,80.39,Misiones 172
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Cuyo,catolicos,79.88,3.95,simple,395,81.57,Mendoza 395
+Latinobarómetro,1997-2002,2001 2002,Patagonia,catolicos,78.59,6.13,simple,172,80.39,"Neuquén 86, Río Negro 86"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Argentina,evangelicos,5.76,0.59,simple,5996,,
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,evangelicos,5.16,0.83,simple,2750,5.6,"Buenos Aires 1702, CABA 1048"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Pampeana,evangelicos,5.34,0.96,simple,2122,5.82,"Buenos Aires 792, Córdoba 884, Santa Fe 446"
+Latinobarómetro,1997-2002,1998 2000 2001 2002,Noroeste,evangelicos,4.08,1.98,simple,384,6.27,"Salta 50, Tucumán 334"
+Latinobarómetro,1997-2002,2001 2002,Noreste,evangelicos,13.38,5.09,simple,172,6.18,Misiones 172
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Cuyo,evangelicos,10.17,2.98,simple,395,5.87,Mendoza 395
+Latinobarómetro,1997-2002,2001 2002,Patagonia,evangelicos,10.95,4.67,simple,172,6.18,"Neuquén 86, Río Negro 86"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Argentina,sin_religion,7.82,0.68,simple,5996,,
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,sin_religion,9.62,1.1,simple,2750,7.65,"Buenos Aires 1702, CABA 1048"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Pampeana,sin_religion,7.25,1.1,simple,2122,7.91,"Buenos Aires 792, Córdoba 884, Santa Fe 446"
+Latinobarómetro,1997-2002,1998 2000 2001 2002,Noroeste,sin_religion,4.09,1.98,simple,384,8.13,"Salta 50, Tucumán 334"
+Latinobarómetro,1997-2002,2001 2002,Noreste,sin_religion,0.0,0.0,simple,172,8.49,Misiones 172
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Cuyo,sin_religion,3.9,1.91,simple,395,7.9,Mendoza 395
+Latinobarómetro,1997-2002,2001 2002,Patagonia,sin_religion,3.73,2.83,simple,172,8.49,"Neuquén 86, Río Negro 86"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Argentina,confianza_iglesia,58.23,1.25,simple,5996,,
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,confianza_iglesia,52.88,1.87,simple,2750,58.39,"Buenos Aires 1702, CABA 1048"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Pampeana,confianza_iglesia,60.76,2.08,simple,2122,58.25,"Buenos Aires 792, Córdoba 884, Santa Fe 446"
+Latinobarómetro,1997-2002,1998 2000 2001 2002,Noroeste,confianza_iglesia,74.61,4.35,simple,384,59.14,"Salta 50, Tucumán 334"
+Latinobarómetro,1997-2002,2001 2002,Noreste,confianza_iglesia,70.35,6.83,simple,172,54.95,Misiones 172
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Cuyo,confianza_iglesia,66.05,4.67,simple,395,58.31,Mendoza 395
+Latinobarómetro,1997-2002,2001 2002,Patagonia,confianza_iglesia,64.11,7.17,simple,172,54.95,"Neuquén 86, Río Negro 86"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Argentina,catolicos,80.6,1.12,simple,4800,,
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Gran Buenos Aires,catolicos,77.63,1.98,simple,1708,80.6,"Buenos Aires 1230, CABA 478"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Pampeana,catolicos,83.88,1.93,simple,1397,80.64,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noroeste,catolicos,87.57,2.66,simple,592,80.61,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noreste,catolicos,82.63,4.21,simple,311,80.25,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Cuyo,catolicos,83.22,3.68,simple,396,80.72,"Mendoza 362, San Luis 34"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Patagonia,catolicos,66.6,4.65,simple,396,80.53,"Chubut 14, Neuquén 216, Río Negro 166"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Argentina,evangelicos,6.47,0.7,simple,4800,,
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Gran Buenos Aires,evangelicos,5.35,1.07,simple,1708,6.52,"Buenos Aires 1230, CABA 478"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Pampeana,evangelicos,5.45,1.19,simple,1397,6.32,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noroeste,evangelicos,6.68,2.01,simple,592,6.53,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noreste,evangelicos,9.03,3.19,simple,311,6.72,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Cuyo,evangelicos,8.29,2.72,simple,396,6.29,"Mendoza 362, San Luis 34"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Patagonia,evangelicos,10.93,3.07,simple,396,6.73,"Chubut 14, Neuquén 216, Río Negro 166"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Argentina,sin_religion,7.76,0.76,simple,4800,,
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Gran Buenos Aires,sin_religion,10.93,1.48,simple,1708,7.73,"Buenos Aires 1230, CABA 478"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Pampeana,sin_religion,7.46,1.38,simple,1397,7.88,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noroeste,sin_religion,2.21,1.19,simple,592,7.72,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noreste,sin_religion,3.32,1.99,simple,311,7.59,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Cuyo,sin_religion,3.31,1.76,simple,396,7.87,"Mendoza 362, San Luis 34"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Patagonia,sin_religion,11.6,3.15,simple,396,7.56,"Chubut 14, Neuquén 216, Río Negro 166"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Argentina,confianza_iglesia,57.74,1.4,simple,4800,,
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Gran Buenos Aires,confianza_iglesia,47.38,2.37,simple,1708,57.83,"Buenos Aires 1230, CABA 478"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Pampeana,confianza_iglesia,61.44,2.55,simple,1397,57.82,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noroeste,confianza_iglesia,73.01,3.58,simple,592,57.81,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noreste,confianza_iglesia,76.39,4.72,simple,311,59.1,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Cuyo,confianza_iglesia,56.11,4.89,simple,396,56.38,"Mendoza 362, San Luis 34"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Patagonia,confianza_iglesia,53.74,4.91,simple,396,57.36,"Chubut 14, Neuquén 216, Río Negro 166"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Argentina,catolicos,76.87,1.19,simple,4800,,
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Gran Buenos Aires,catolicos,75.33,2.06,simple,1690,76.86,"Buenos Aires 1060, CABA 630"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Pampeana,catolicos,74.12,2.62,simple,1074,76.77,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noroeste,catolicos,85.44,2.61,simple,700,76.9,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noreste,catolicos,83.63,3.37,simple,463,76.93,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Cuyo,catolicos,77.95,3.59,simple,513,77.1,"Mendoza 337, San Juan 71, San Luis 105"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Patagonia,catolicos,65.39,4.91,simple,360,76.79,"Neuquén 105, Río Negro 255"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Argentina,evangelicos,7.38,0.74,simple,4800,,
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Gran Buenos Aires,evangelicos,3.86,0.92,simple,1690,7.4,"Buenos Aires 1060, CABA 630"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Pampeana,evangelicos,8.86,1.7,simple,1074,7.45,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noroeste,evangelicos,7.83,1.99,simple,700,7.35,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noreste,evangelicos,8.45,2.53,simple,463,7.38,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Cuyo,evangelicos,10.09,2.61,simple,513,7.3,"Mendoza 337, San Juan 71, San Luis 105"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Patagonia,evangelicos,13.27,3.5,simple,360,7.33,"Neuquén 105, Río Negro 255"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Argentina,sin_religion,12.31,0.93,simple,4800,,
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Gran Buenos Aires,sin_religion,17.05,1.79,simple,1690,12.32,"Buenos Aires 1060, CABA 630"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Pampeana,sin_religion,14.01,2.08,simple,1074,12.41,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noroeste,sin_religion,3.67,1.39,simple,700,12.31,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noreste,sin_religion,3.88,1.76,simple,463,12.2,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Cuyo,sin_religion,8.54,2.42,simple,513,12.09,"Mendoza 337, San Juan 71, San Luis 105"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Patagonia,sin_religion,18.14,3.98,simple,360,12.39,"Neuquén 105, Río Negro 255"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Argentina,confianza_iglesia,58.71,1.39,simple,4800,,
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Gran Buenos Aires,confianza_iglesia,43.56,2.36,simple,1690,58.59,"Buenos Aires 1060, CABA 630"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Pampeana,confianza_iglesia,54.15,2.98,simple,1074,57.99,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noroeste,confianza_iglesia,79.99,2.96,simple,700,59.35,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noreste,confianza_iglesia,79.13,3.7,simple,463,58.46,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Cuyo,confianza_iglesia,69.39,3.99,simple,513,60.42,"Mendoza 337, San Juan 71, San Luis 105"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Patagonia,confianza_iglesia,60.13,5.06,simple,360,58.04,"Neuquén 105, Río Negro 255"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Argentina,catolicos,75.3,1.22,simple,4800,,
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Gran Buenos Aires,catolicos,73.28,2.08,simple,1738,75.34,"Buenos Aires 1342, CABA 396"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Pampeana,catolicos,76.03,2.12,simple,1554,75.35,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noroeste,catolicos,82.78,3.17,simple,546,75.13,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noreste,catolicos,77.26,3.84,simple,457,75.04,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Cuyo,catolicos,80.08,4.44,simple,311,75.43,Mendoza 311
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Patagonia,catolicos,53.49,7.02,simple,194,75.4,"Neuquén 142, Río Negro 52"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Argentina,evangelicos,8.68,0.8,simple,4800,,
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Gran Buenos Aires,evangelicos,5.57,1.08,simple,1738,8.64,"Buenos Aires 1342, CABA 396"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Pampeana,evangelicos,10.02,1.49,simple,1554,8.59,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noroeste,evangelicos,8.5,2.34,simple,546,8.74,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noreste,evangelicos,12.5,3.03,simple,457,9.25,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Cuyo,evangelicos,7.89,3.0,simple,311,8.64,Mendoza 311
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Patagonia,evangelicos,16.77,5.26,simple,194,8.32,"Neuquén 142, Río Negro 52"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Argentina,sin_religion,12.57,0.94,simple,4800,,
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Gran Buenos Aires,sin_religion,17.83,1.8,simple,1738,12.56,"Buenos Aires 1342, CABA 396"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Pampeana,sin_religion,10.02,1.49,simple,1554,12.6,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noroeste,sin_religion,5.59,1.93,simple,546,12.7,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noreste,sin_religion,7.8,2.46,simple,457,12.3,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Cuyo,sin_religion,9.64,3.28,simple,311,12.47,Mendoza 311
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Patagonia,sin_religion,23.94,6.0,simple,194,12.82,"Neuquén 142, Río Negro 52"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Argentina,confianza_iglesia,63.28,1.36,simple,4800,,
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Gran Buenos Aires,confianza_iglesia,49.7,2.35,simple,1738,63.29,"Buenos Aires 1342, CABA 396"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Pampeana,confianza_iglesia,64.52,2.38,simple,1554,63.17,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noroeste,confianza_iglesia,81.24,3.27,simple,546,63.13,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noreste,confianza_iglesia,79.06,3.73,simple,457,63.9,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Cuyo,confianza_iglesia,72.91,4.94,simple,311,63.38,Mendoza 311
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Patagonia,confianza_iglesia,65.22,6.7,simple,194,62.89,"Neuquén 142, Río Negro 52"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Argentina,catolicos,65.33,1.34,simple,4810,,
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Gran Buenos Aires,catolicos,63.02,2.28,simple,1724,65.27,"Buenos Aires 934, CABA 790"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Pampeana,catolicos,63.97,2.35,simple,1607,65.28,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noroeste,catolicos,80.22,4.1,simple,362,65.5,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noreste,catolicos,70.55,4.57,simple,382,65.56,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Cuyo,catolicos,75.69,4.75,simple,313,65.41,"Mendoza 253, San Juan 40, San Luis 20"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Patagonia,catolicos,54.66,4.75,simple,422,65.31,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Argentina,evangelicos,8.87,0.8,simple,4810,,
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Gran Buenos Aires,evangelicos,7.09,1.21,simple,1724,8.89,"Buenos Aires 934, CABA 790"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Pampeana,evangelicos,7.81,1.31,simple,1607,8.99,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noroeste,evangelicos,6.23,2.49,simple,362,8.21,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noreste,evangelicos,15.52,3.63,simple,382,8.46,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Cuyo,evangelicos,7.17,2.86,simple,313,8.55,"Mendoza 253, San Juan 40, San Luis 20"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Patagonia,evangelicos,17.43,3.62,simple,422,9.47,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Argentina,sin_religion,22.9,1.19,simple,4810,,
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Gran Buenos Aires,sin_religion,26.82,2.09,simple,1724,22.93,"Buenos Aires 934, CABA 790"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Pampeana,sin_religion,25.61,2.13,simple,1607,22.83,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noroeste,sin_religion,11.43,3.28,simple,362,23.6,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noreste,sin_religion,10.84,3.12,simple,382,23.15,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Cuyo,sin_religion,15.08,3.96,simple,313,23.12,"Mendoza 253, San Juan 40, San Luis 20"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Patagonia,sin_religion,23.4,4.04,simple,422,22.02,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Argentina,confianza_iglesia,51.58,1.41,simple,4810,,
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Gran Buenos Aires,confianza_iglesia,46.16,2.35,simple,1724,51.57,"Buenos Aires 934, CABA 790"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Pampeana,confianza_iglesia,48.62,2.44,simple,1607,51.44,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noroeste,confianza_iglesia,60.51,5.04,simple,362,50.72,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noreste,confianza_iglesia,74.23,4.39,simple,382,51.24,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Cuyo,confianza_iglesia,56.02,5.5,simple,313,51.98,"Mendoza 253, San Juan 40, San Luis 20"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Patagonia,confianza_iglesia,52.89,4.76,simple,422,52.91,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10"

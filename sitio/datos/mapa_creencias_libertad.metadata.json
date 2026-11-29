@@ -1,0 +1,60 @@
+{
+ "tabla": "mapa_creencias_libertad.csv",
+ "titulo": "¿Hay libertad de religión en la Argentina?",
+ "descripcion": "Libertad de religión de V-Dem en la escala de la pregunta, de 0 a 4, por año, con su banda, el promedio de los expertos y cuántos contestaron, y los dos índices de restricciones a la religión de Pew",
+ "seccion": "Mapa de creencias",
+ "ficha": "https://datina.com.ar/mapa-de-creencias",
+ "fuente": "V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0, y Pew Research Center",
+ "organismos": [],
+ "actualizacion": "V-Dem publica una versión nueva cada marzo.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1810 a 2025",
+ "anio_desde": 1810,
+ "anio_hasta": 2025,
+ "filas": 650,
+ "columnas": [
+  {
+   "nombre": "fuente",
+   "tipo": "Texto",
+   "valores": "Pew, V-Dem"
+  },
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1810 a 2025"
+  },
+  {
+   "nombre": "variable",
+   "tipo": "Texto",
+   "valores": "hostilidades_sociales_religion, restricciones_gobierno_religion, v2clrelig_mean, v2clrelig_nr, v2clrelig_osp"
+  },
+  {
+   "nombre": "descripcion",
+   "tipo": "Texto",
+   "valores": "Hostilidades sociales por la religión, …, Libertad de religión en la escala de la…, Libertad de religión: cantidad de exper…, Libertad de religión: promedio de las r…, Restricciones del gobierno a la religió…"
+  },
+  {
+   "nombre": "valor",
+   "tipo": "Número",
+   "valores": "0,5 a 18"
+  },
+  {
+   "nombre": "bajo",
+   "tipo": "Número",
+   "valores": "0,06 a 3,86 (434 celdas vacías)"
+  },
+  {
+   "nombre": "alto",
+   "tipo": "Número",
+   "valores": "0,89 a 4 (434 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "v2clrelig_osp va de 0 (no se respeta) a 4 (plenamente). v2clrelig_mean es el promedio de las respuestas de los expertos sin el modelo, y v2clrelig_nr cuántos contestaron. Los índices de Pew van de 0 a 10 y son cifras leídas en sus gráficos.",
+ "origen": [],
+ "licencia": "Datos de V-Dem (Varieties of Democracy), versión 16, con licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0), citando a V-Dem. Los dos índices de restricciones a la religión son cifras publicadas por Pew Research Center, citadas como extracto",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Hay libertad de religión en la Argentina? Con datos de V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0, y Pew Research Center. https://datina.com.ar/mapa-de-creencias. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://v-dem.net/data/the-v-dem-dataset/",
+ "datos_actualizados": "23/11/2026"
+}

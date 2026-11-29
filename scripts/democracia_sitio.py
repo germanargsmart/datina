@@ -177,6 +177,198 @@ def armar_json(carpeta):
     return f"salud democrática: {len(datos['encuestas'])} mediciones, {len(vd)} variables de V-Dem, {len(datos['zonas'])} filas por zona"
 
 
+# ======================================================================================================================================
+# Mapa de creencias (mapa-de-creencias.html, 29 de noviembre de 2026). Decisiones del autor: un panel por encuesta, como Salud democrática;
+# cinco preguntas (católicos, sin religión, evangélicos, confianza en la Iglesia e importancia de la religión); la libertad de religión
+# de V-Dem en su propia vista, en la escala de la pregunta (0 a 4), con los dos índices de Pew en tarjetas. Latinobarómetro 2020 va hueco,
+# con su nota, en las preguntas de religión: la región y la ciudad no coinciden, y muchos no contestan.
+# Las series: "Pew" es Global Attitudes (las encuestas de primavera) y "Pew (religión)" las dos encuestas de religión (2013-14 y la de 2024,
+# publicada): son encuestas distintas, con otra pregunta y otra muestra, y van en paneles distintos. Los evangélicos de Global Attitudes no
+# sirven para el nivel (DEMOCRACIA_RELIGION.md) y quedan fuera.
+# ======================================================================================================================================
+CREENCIAS = ["catolicos", "sin_religion", "evangelicos", "confianza_iglesia", "religion_muy_importante"]
+# los nombres de Pew y del CONICET, llevados a los de la herramienta
+NOMBRE_IND = {"religion_catolica": "catolicos", "religion_evangelica": "evangelicos"}
+SERIES = ["Latinobarómetro", "LAPOP", "Pew", "Pew (religión)", "CONICET"]
+VDEM_RELIGION = ["v2clrelig_osp", "v2clrelig_mean", "v2clrelig_nr"]
+# las aclaraciones: (serie, indicador o None para todas, año) -> texto. Un cambio de método se aclara igual en todas las fuentes
+NOTAS_CREENCIAS = {
+    ("LAPOP", None, 2014): NOTAS[("LAPOP", 2014)],
+    ("LAPOP", None, 2021): NOTAS[("LAPOP", 2021)],
+    ("LAPOP", None, 2026): NOTAS[("LAPOP", 2026)],
+    ("LAPOP", "catolicos", 2019): "Desde esta ronda, otra pregunta de religión, con otra lista de respuestas",
+    ("LAPOP", "sin_religion", 2019): "Desde esta ronda, otra pregunta de religión, con otra lista de respuestas",
+    ("Pew", "catolicos", 2014): "Desde este año, otra pregunta: la religión actual, con una lista. Antes, si se consideraba católico, de otra religión o de ninguna",
+    ("Pew", "sin_religion", 2014): "Desde este año, otra pregunta: la religión actual, con una lista. Antes, si se consideraba católico, de otra religión o de ninguna",
+    ("Pew (religión)", "religion_muy_importante", 2024): "Pew dice que esta pregunta no se compara con la de 2013-14: los dos puntos no se unen",
+}
+# las series de dos puntos que no se unen en una línea, porque la fuente dice que no se comparan
+SIN_LINEA = {("Pew (religión)", "religion_muy_importante")}
+LB_EN_DUDA = 2020
+PREGUNTAS_CREENCIAS = {
+    ("Latinobarómetro", "catolicos"): ("Se declara católico cuando le preguntan su religión", "con \"no sabe\" en la base"),
+    ("Latinobarómetro", "sin_religion"): ("Dice no tener religión, o ser ateo o agnóstico", "con \"no sabe\" en la base"),
+    ("Latinobarómetro", "evangelicos"): ("Se declara de una iglesia evangélica (sin especificar, bautista, metodista o pentecostal)", "con \"no sabe\" en la base"),
+    ("Latinobarómetro", "confianza_iglesia"): ("Mucha o algo de confianza en la Iglesia", "con \"no sabe\" en la base"),
+    ("LAPOP", "catolicos"): ("Se declara católico cuando le preguntan su religión", "solo respuestas válidas"),
+    ("LAPOP", "sin_religion"): ("Dice no tener religión, o ser ateo o agnóstico", "solo respuestas válidas"),
+    ("LAPOP", "confianza_iglesia"): ("Confía en la Iglesia católica (5 a 7 en una escala de 1 a 7)", "solo respuestas válidas"),
+    ("Pew", "catolicos"): ("Se declara católico (encuestas de primavera, Global Attitudes)", "con \"no sabe\" en la base"),
+    ("Pew", "sin_religion"): ("Ateo, agnóstico o de ninguna religión en particular (encuestas de primavera)", "con \"no sabe\" en la base"),
+    ("Pew", "religion_muy_importante"): ("La religión es muy importante en su vida (encuestas de primavera)", "con \"no sabe\" en la base"),
+    ("Pew (religión)", "catolicos"): ("Se declara católico (encuestas de religión de Pew)", "con \"no sabe\" en la base"),
+    ("Pew (religión)", "sin_religion"): ("Ateo, agnóstico o de ninguna religión en particular (encuestas de religión)", "con \"no sabe\" en la base"),
+    ("Pew (religión)", "evangelicos"): ("Evangélico o protestante (encuestas de religión de Pew)", "con \"no sabe\" en la base"),
+    ("Pew (religión)", "religion_muy_importante"): ("La religión es muy importante en su vida (encuestas de religión)", "con \"no sabe\" en la base"),
+    ("CONICET", "catolicos"): ("Se declara católico (Encuesta sobre Creencias y Actitudes Religiosas)", "localidades de 5.000 habitantes o más"),
+    ("CONICET", "sin_religion"): ("Sin filiación religiosa (Encuesta sobre Creencias y Actitudes Religiosas)", "localidades de 5.000 habitantes o más"),
+    ("CONICET", "evangelicos"): ("Evangélico (Encuesta sobre Creencias y Actitudes Religiosas)", "localidades de 5.000 habitantes o más"),
+}
+# las notas académicas de Mapa de creencias, solo de trabajos leídos enteros (docs/investigacion/lecturas.md, notas 4 y 5)
+_CEIL = ["Mallimaci, F., Esquivel, J. C. y Giménez Béliveau, V. (2020). Creencias religiosas en Argentina 2019: cambios y continuidades. Sociedad y Religión, 30(55).",
+         "https://www.redalyc.org/journal/3872/387266813004/387266813004.pdf"]
+NOTAS_ACADEMICAS_CREENCIAS = [
+    {"titulo": "El cambio religioso entre 2008 y 2019",
+     "texto": "Según las dos encuestas del CEIL-CONICET, los católicos bajaron de 76,5% a 62,9%, los sin religión subieron de 11,3% a 18,9% y los "
+              "evangélicos, de 9% a 15,3%. En el Noroeste y el Noreste creció sobre todo lo evangélico, y en el AMBA, el Centro, Cuyo y la "
+              "Patagonia, sobre todo la falta de religión. La encuesta cubre localidades de 5.000 habitantes o más y no da márgenes por región.",
+     "citas": [_CEIL]},
+    {"titulo": "Creer por cuenta propia",
+     "texto": "En la encuesta de 2019 del CEIL-CONICET, el 59,9% dice relacionarse con Dios por su cuenta, sin pasar por una institución. Los "
+              "autores lo llaman \"cuentapropismo religioso\": es su interpretación, no algo que la encuesta mida con ese nombre.",
+     "citas": [_CEIL]},
+]
+# los dos índices de restricciones a la religión de Pew: cifras leídas en sus gráficos (democracia_encuestas.csv)
+RESTRICCIONES = {"restricciones_gobierno_religion": "Restricciones del gobierno a la religión", "hostilidades_sociales_religion": "Hostilidades sociales por la religión"}
+
+
+def _nota(serie, ind, a, extra=""):
+    partes = [NOTAS_CREENCIAS.get((serie, None, a), ""), NOTAS_CREENCIAS.get((serie, ind, a), ""), extra]
+    return ". ".join(p for p in partes if p)
+
+
+def creencias_encuestas():
+    """Una fila por serie, año y pregunta, el país: serie, anio, indicador, porcentaje, margen, casos, universo, modo, nota, doi, hueco."""
+    import democracia_latinobarometro as dlb
+    filas = []
+    lb = leer("democracia_latinobarometro.csv")
+    publicadas = {(int(r["anio"]), NOMBRE_IND.get(r["indicador"], r["indicador"])): float(r["valor"]) for r in leer("democracia_encuestas.csv")
+                  if r["fuente"] == "Latinobarómetro" and r["territorio"] == "Argentina"}
+    es = {"catolicos": dlb.es_catolico, "evangelicos": dlb.es_evangelico, "sin_religion": dlb.es_sin_religion, "confianza_iglesia": dlb.confia}
+    for ind, f in es.items():
+        col = "confianza_iglesia" if ind == "confianza_iglesia" else "religion"
+        for a in sorted({int(r["anio"]) for r in lb if r["indicador"] == col}):
+            rs = [r for r in lb if r["indicador"] == col and int(r["anio"]) == a]
+            p, n = sum(float(r["porcentaje"]) for r in rs if f(r["respuesta"])), int(rs[0]["casos_territorio"])
+            hueco = a == LB_EN_DUDA and col == "religion"
+            extra = ""
+            if hueco:
+                nc = sum(float(r["porcentaje"]) for r in rs if dlb.clase_religion(r["respuesta"]) == "no_contesta")
+                extra = f"Oleada en duda: el {round(nc)}% no contesta o no sabe, y la región y la ciudad de la encuesta no coinciden"
+            pub = publicadas.get((a, ind))
+            if pub is not None and abs(pub - p) > 1:
+                extra = (extra + ". " if extra else "") + f"El informe de Latinobarómetro publica {str(pub).rstrip('0').rstrip('.')}%" + (
+                    ": cuenta solo \"ninguna\", y esta cifra suma ateos y agnósticos, como LAPOP y Pew" if ind == "sin_religion" else ": esta cifra sale de los microdatos")
+            filas.append(["Latinobarómetro", a, ind, round(p, 2), margen_simple(p, n), n, "18 años o más", "cara a cara", _nota("Latinobarómetro", ind, a, extra), "", hueco])
+    for r in leer("democracia_lapop.csv"):
+        if r["indicador"] in CREENCIAS:
+            a = int(r["anio"])
+            filas.append(["LAPOP", a, r["indicador"], round(float(r["porcentaje"]), 2), round(float(r["margen"]), 2), int(r["casos_validos"]),
+                          r["universo"], r["modo"].split(",")[0], _nota("LAPOP", r["indicador"], a), f"https://doi.org/{r['doi']}" if r["doi"] else "", False])
+    for r in leer("democracia_pew.csv"):
+        ind = NOMBRE_IND.get(r["indicador"], r["indicador"])
+        serie = "Pew (religión)" if r["encuesta"].startswith("Religion") else "Pew"
+        if ind not in CREENCIAS or (serie, ind) not in PREGUNTAS_CREENCIAS:
+            continue
+        p, n, a = float(r["porcentaje"]), int(r["casos_encuesta"]), int(r["anio"])
+        filas.append([serie, a, ind, round(p, 2), margen_simple(p, n), n, r["universo"], "cara a cara", _nota(serie, ind, a), "", False])
+    hechas = {(f[0], f[1], f[2]) for f in filas}
+    for r in leer("democracia_encuestas.csv"):
+        ind, a = NOMBRE_IND.get(r["indicador"], r["indicador"]), int(r["anio"])
+        if r["territorio"] != "Argentina" or ind not in CREENCIAS:
+            continue
+        if r["fuente"] == "CONICET":
+            filas.append(["CONICET", a, ind, float(r["valor"]), "", "", r["universo"], "cara a cara", _nota("CONICET", ind, a), "", False])
+        elif r["fuente"] == "Pew" and ("Pew (religión)", a, ind) not in hechas and "Religion in Latin America" in r["documento"]:
+            filas.append(["Pew (religión)", a, ind, float(r["valor"]), "", "", r["universo"], "cara a cara",
+                          _nota("Pew (religión)", ind, a, "Cifra publicada por Pew en su informe, sin margen"), "", False])
+    return sorted(filas, key=lambda f: (SERIES.index(f[0]), f[2], f[1]))
+
+
+def creencias_territorios(nombre, fuente, lista):
+    filas = []
+    for r in leer(nombre):
+        ind = NOMBRE_IND.get(r["indicador"], r["indicador"])
+        if ind not in CREENCIAS:
+            continue
+        p, n = float(r["porcentaje"]), int(r["casos_territorio"])
+        m = float(r["margen"]) if r.get("margen") else margen_simple(p, n)
+        filas.append([fuente, r["periodo"], r["oleadas"], r["territorio"], ind, round(p, 2), round(m, 2), "diseño" if r.get("margen") else "simple", n,
+                      round(float(r["pais_mismas_oleadas"]), 2) if r["pais_mismas_oleadas"] else "", r["provincias"]])
+    assert {f[3] for f in filas} == set(lista) | {"Argentina"}, f"{nombre}: territorios inesperados"
+    return filas
+
+
+def creencias_tablas():
+    """Las cinco tablas de Mapa de creencias que se descargan (02 las escribe en sitio/datos/)."""
+    d = lambda cols, filas: [dict(zip(cols, f)) for f in filas]
+    cols_t = ["fuente", "periodo", "anios", "territorio", "indicador", "porcentaje", "margen", "margen_calculo", "casos", "pais_mismos_anios", "provincias"]
+    nombres = {r["variable"]: r["descripcion"] for r in leer("democracia_vdem_variables.csv")}
+    libertad = [{"fuente": "V-Dem", "anio": int(r["anio"]), "variable": r["variable"], "descripcion": nombres[r["variable"]], "valor": float(r["valor"]),
+                 "bajo": float(r["bajo"]) if r["bajo"] else None, "alto": float(r["alto"]) if r["alto"] else None}
+                for r in leer("democracia_vdem.csv") if r["variable"] in VDEM_RELIGION and int(r["anio"]) >= DESDE_VDEM]
+    libertad += [{"fuente": "Pew", "anio": int(r["anio"]), "variable": r["indicador"], "descripcion": f"{RESTRICCIONES[r['indicador']]}, de 0 a 10 ({r['nota'].rstrip('.').lower()}, según Pew)",
+                  "valor": float(r["valor"]), "bajo": None, "alto": None} for r in leer("democracia_encuestas.csv") if r["indicador"] in RESTRICCIONES]
+    conicet = [{"anio": int(r["anio"]), "region": r["territorio"], "indicador": NOMBRE_IND.get(r["indicador"], r["indicador"]), "porcentaje": float(r["valor"]),
+                "lugar": r["lugar"], "nota": r["nota"]} for r in leer("democracia_encuestas.csv") if r["fuente"] == "CONICET"]
+    return {
+        "mapa_creencias_encuestas": d(["serie", "anio", "indicador", "porcentaje", "margen", "casos", "universo", "modo", "nota", "doi", "en_duda"],
+                                      [f[:10] + ["sí" if f[10] else ""] for f in creencias_encuestas()]),
+        "mapa_creencias_zonas": d(cols_t, creencias_territorios("democracia_latinobarometro_zonas.csv", "Latinobarómetro", ZONAS)
+                                  + creencias_territorios("democracia_lapop_zonas.csv", "LAPOP", ZONAS) + creencias_territorios("democracia_pew_regiones.csv", "Pew", ZONAS)),
+        "mapa_creencias_regiones": d(cols_t, creencias_territorios("democracia_latinobarometro_regiones.csv", "Latinobarómetro", REGIONES)),
+        "mapa_creencias_conicet": sorted(conicet, key=lambda r: (r["indicador"], r["region"] != "Argentina", r["region"], r["anio"])),
+        "mapa_creencias_libertad": libertad,
+    }
+
+
+def creencias_resumen():
+    """Los años de Mapa de creencias, para la plantilla ({{mapa_creencias.…}})."""
+    t = creencias_tablas()
+    enc, lib = t["mapa_creencias_encuestas"], t["mapa_creencias_libertad"]
+    anios = lambda s: sorted({r["anio"] for r in enc if r["serie"] == s})
+    vd = [r["anio"] for r in lib if r["fuente"] == "V-Dem"]
+    return {"encuestas_desde": min(r["anio"] for r in enc), "encuestas_hasta": max(r["anio"] for r in enc), "lb_desde": anios("Latinobarómetro")[0],
+            "lb_hasta": anios("Latinobarómetro")[-1], "conicet_desde": anios("CONICET")[0], "conicet_hasta": anios("CONICET")[-1],
+            "vdem_desde": min(vd), "vdem_hasta": max(vd), "pew_restricciones": max(r["anio"] for r in lib if r["fuente"] == "Pew")}
+
+
+def creencias_json(carpeta):
+    t = creencias_tablas()
+    vd = {}
+    for r in t["mapa_creencias_libertad"]:
+        if r["fuente"] == "V-Dem":
+            vd.setdefault(r["variable"], []).append([r["anio"], r["valor"], r["bajo"], r["alto"]])
+    datos = {
+        "encuestas": [[r["serie"], r["anio"], r["indicador"], r["porcentaje"], r["margen"] if r["margen"] != "" else None, r["nota"], bool(r["en_duda"])]
+                      for r in t["mapa_creencias_encuestas"]],
+        "preguntas": [[s, i, q, b] for (s, i), (q, b) in PREGUNTAS_CREENCIAS.items()],
+        "sin_linea": [list(x) for x in sorted(SIN_LINEA)],
+        "zonas": [[r["fuente"], r["periodo"], r["anios"], r["territorio"], r["indicador"], r["porcentaje"], r["margen"], r["margen_calculo"], r["casos"],
+                   r["pais_mismos_anios"] if r["pais_mismos_anios"] != "" else None, r["provincias"]] for r in t["mapa_creencias_zonas"]],
+        "regiones": [[r["periodo"], r["anios"], r["territorio"], r["indicador"], r["porcentaje"], r["margen"], r["pais_mismos_anios"] if r["pais_mismos_anios"] != "" else None]
+                     for r in t["mapa_creencias_regiones"]],
+        "conicet": [[r["anio"], r["region"], r["indicador"], r["porcentaje"], r["nota"]] for r in t["mapa_creencias_conicet"]],
+        "vdem": vd,
+        "restricciones": [[r["variable"], r["anio"], r["valor"], r["descripcion"]] for r in t["mapa_creencias_libertad"] if r["fuente"] == "Pew"],
+        "notas": NOTAS_ACADEMICAS_CREENCIAS,
+    }
+    (carpeta / "mapa_creencias.json").write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    return f"mapa de creencias: {len(datos['encuestas'])} mediciones, {len(datos['zonas'])} filas por zona, {len(datos['conicet'])} del CONICET"
+
+
 if __name__ == "__main__":
     print(armar_json(RAIZ / "sitio" / "datos"))
     print(resumen())
+    print(creencias_json(RAIZ / "sitio" / "datos"))
+    print(creencias_resumen())

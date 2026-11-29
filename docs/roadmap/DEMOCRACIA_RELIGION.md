@@ -465,3 +465,50 @@ En V-Dem v16 la libertad de religión de la Argentina (`v2clrelig`) baja de 2,55
 - **Antes de Mapa de creencias**: el mapa de las zonas, los paneles por encuesta y las funciones de ayuda de `salud.js` pasan a un archivo compartido, para no copiarlos en la segunda herramienta.
 - **La nota de los votantes de Milei** no da las cifras ni la fecha de la encuesta que citan Murillo y Oliveros (Calvo 2023, en El Dipló): está detrás de una suscripción y no se pudo leer.
 - **Tai, Hu y Solt (2024)** se leyó entero en la versión de los autores (preprint de OSF y manuscrito de noviembre de 2023, el mismo texto). La diagramada de la revista está cerrada. El 29 de noviembre de 2026 el autor decidió que la versión de los autores cumple la regla de "leído entero".
+
+## Lo común de las dos herramientas (29 de noviembre de 2026)
+
+Antes de Mapa de creencias, lo que iba a repetirse pasó de `salud.js` a `scripts/encuestas.js` (`window.DatinaEncuestas`). Son las funciones de ayuda, los paneles de una encuesta por vez, el mapa de las cuatro zonas con el AMBA ampliado, la lista de zonas y la tabla de las seis regiones. Lo piden las dos páginas antes de su propio archivo. Salud democrática no cambió: la huella de estilos dio igual antes y después. Va en su propio commit en `claude/democracia-plan`.
+
+## Mapa de creencias, integrado (29 de noviembre de 2026)
+
+`mapa-de-creencias.html`, en Herramientas, después de Salud democrática, en la rama `claude/mapa-creencias` (sale de `claude/democracia-plan`: su PR va después del de Salud democrática). Las dos páginas se enlazan entre sí desde su texto de entrada.
+
+**Respuestas del autor de ese día:**
+
+- un panel por encuesta, como Salud democrática (no un gráfico con una línea por fuente, como la maqueta);
+- cinco preguntas: católicos, sin religión, evangélicos, confianza en la Iglesia e importancia de la religión;
+- la libertad de religión en una segunda vista (Encuestas y Libertad), con tarjetas.
+
+**Encuestas:**
+
+- **Las series.** Pew va en dos: "Pew" son las encuestas de primavera (Global Attitudes) y "Pew (religión)" las dos de religión (2013-14 desde los microdatos y la de 2024 con la cifra publicada). Son encuestas distintas: el mismo año dan cifras distintas. El CEIL-CONICET va en su propio panel, con 2008 y 2019, sin margen.
+- **Los evangélicos** salen de Latinobarómetro, las encuestas de religión de Pew y el CONICET. Los de Global Attitudes no sirven para el nivel y quedan fuera, y LAPOP no está calculado.
+- **Sin religión** es "ninguna", ateos y agnósticos en las tres encuestas. Es lo que ya hacían LAPOP (códigos 4 y 11) y Pew. El informe 2024 de Latinobarómetro cuenta solo "ninguna" (20%, contra 26% con ateos y agnósticos), y la nota del punto lo dice.
+- **Los grupos de religión de Latinobarómetro.** Las etiquetas cambian de oleada a oleada, así que `clase_religion()` en `democracia_latinobarometro.py` reparte cada una en un grupo, y una etiqueta nueva sin grupo frena el programa. Evangélicos son las iglesias evangélicas, sin protestantes, adventistas, mormones ni testigos de Jehová: da el 9% del informe 2024. Se volvió a correr el programa con los microdatos ya bajados. Las tablas por región y por zona suman evangélicos y sin religión, y las filas que ya había no cambiaron.
+- **Latinobarómetro 2020** va hueco en las tres preguntas de religión, con su nota calculada (el 16% no contesta o no sabe, y la región y la ciudad no coinciden). En confianza en la Iglesia va lleno. Las regiones y las zonas ya no tenían 2020.
+- **Las aclaraciones** van por serie, pregunta y año (`NOTAS_CREENCIAS`):
+  - el cambio de pregunta de LAPOP en 2019 y el de Pew en 2014;
+  - las de LAPOP de 2014, 2021 y 2026;
+  - las cifras publicadas sin margen.
+
+  La importancia de la religión de las dos encuestas de religión de Pew va sin línea entre sus dos puntos (`SIN_LINEA`), porque Pew dice que esa pregunta no se compara.
+- **Por región**: las seis del INDEC en Latinobarómetro y, abajo, las seis del CEIL-CONICET de 2008 y 2019, con las aclaraciones del artículo. La importancia de la religión no tiene regiones: la tarjeta se oculta.
+
+**Libertad:**
+
+- la línea de V-Dem en la escala de la pregunta (`v2clrelig_osp`, de 0 a 4), con su banda y los nombres de las cinco respuestas en el eje;
+- la aclaración de 2024 calculada con el promedio y la cantidad de expertos: con nueve, un escalón menos que "plenamente" es un experto;
+- al costado, los tramos de años con el mismo promedio y la misma cantidad de expertos;
+- en tarjetas, los dos índices de Pew de 2023, con la palabra que les da Pew ("moderado").
+
+**Notas académicas**: las dos del CEIL-CONICET de `docs/investigacion/lecturas.md` (`NOTAS_ACADEMICAS_CREENCIAS`).
+
+**Tablas**:
+
+- `mapa_creencias_encuestas`, `_zonas`, `_regiones`, `_conicet` y `_libertad`, todas en `TABLAS_SIN_LICENCIA_DATINA`;
+- la del CONICET con su licencia CC BY-NC-SA 4.0, y la de libertad con la de V-Dem y la cita de Pew.
+
+**Ícono**: "personas", porque no hay uno de religión y dibujar uno nuevo es un cambio visual que el autor no aprobó.
+
+Con esto la maqueta de `docs/roadmap/maqueta-democracia/` se borró.

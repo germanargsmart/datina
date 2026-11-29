@@ -24912,6 +24912,376 @@
    "uso_libre": false,
    "como_citar": "Datina (año de la consulta). ¿Cambia la opinión sobre la democracia entre las zonas del país? Con datos de Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno. https://datina.com.ar/salud-democratica. Consultado el día de la consulta.",
    "licencia_datos_de_base": "https://www.latinobarometro.org/"
+  },
+  {
+   "tabla": "mapa_creencias_conicet",
+   "csv": "https://datina.com.ar/datos/mapa_creencias_conicet.csv",
+   "metadatos": "https://datina.com.ar/datos/mapa_creencias_conicet.metadata.json",
+   "titulo": "¿Cómo cambió la religión en cada región según el CEIL-CONICET?",
+   "descripcion": "Católicos, evangélicos y sin filiación religiosa en el país y en seis regiones, en las encuestas del CEIL-CONICET de 2008 y 2019",
+   "seccion": "Mapa de creencias",
+   "ficha": "https://datina.com.ar/mapa-de-creencias",
+   "fuente": "CEIL-CONICET, Primera y Segunda Encuesta sobre Creencias y Actitudes Religiosas en la Argentina (Mallimaci, Esquivel y Giménez Béliveau, 2020, tablas 6 y 7)",
+   "organismos": [],
+   "actualizacion": "Se actualiza cuando el CEIL-CONICET publica una encuesta nueva.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2008 a 2019",
+   "anio_desde": 2008,
+   "anio_hasta": 2019,
+   "filas": 42,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2008 a 2019"
+    },
+    {
+     "nombre": "region",
+     "tipo": "Texto",
+     "valores": "7 valores distintos"
+    },
+    {
+     "nombre": "indicador",
+     "tipo": "Texto",
+     "valores": "catolicos, evangelicos, sin_religion"
+    },
+    {
+     "nombre": "porcentaje",
+     "tipo": "Número",
+     "valores": "1,8 a 91,7"
+    },
+    {
+     "nombre": "lugar",
+     "tipo": "Texto",
+     "valores": "tabla 6, tabla 7"
+    },
+    {
+     "nombre": "nota",
+     "tipo": "Texto",
+     "valores": "9 valores distintos (29 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "Cubre localidades de 5.000 habitantes o más y no da márgenes. Sus regiones (AMBA, Centro, NEA, NOA, Cuyo y Patagonia) no son las del INDEC ni las zonas de Pew. Donde la tabla 5 del artículo da otra cifra que la tabla 7, la columna nota lo dice.",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Cifras publicadas por el CEIL-CONICET (Mallimaci, Esquivel y Giménez Béliveau, 2020, Sociedad y Religión), con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0), citando a sus autores",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cómo cambió la religión en cada región según el CEIL-CONICET? Con datos de CEIL-CONICET, Primera y Segunda Encuesta sobre Creencias y Actitudes Religiosas en la Argentina (Mallimaci, Esquivel y Giménez Béliveau, 2020, tablas 6 y 7). https://datina.com.ar/mapa-de-creencias. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.redalyc.org/journal/3872/387266813004/387266813004.pdf"
+  },
+  {
+   "tabla": "mapa_creencias_encuestas",
+   "csv": "https://datina.com.ar/datos/mapa_creencias_encuestas.csv",
+   "metadatos": "https://datina.com.ar/datos/mapa_creencias_encuestas.metadata.json",
+   "titulo": "¿Cuántos argentinos se dicen católicos, evangélicos o sin religión?",
+   "descripcion": "Religión declarada, confianza en la Iglesia e importancia de la religión en Latinobarómetro, LAPOP, Pew y el CEIL-CONICET, por año, con su margen",
+   "seccion": "Mapa de creencias",
+   "ficha": "https://datina.com.ar/mapa-de-creencias",
+   "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno, y las cifras publicadas por el CEIL-CONICET y por Pew",
+   "organismos": [],
+   "actualizacion": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1995 a 2025",
+   "anio_desde": 1995,
+   "anio_hasta": 2025,
+   "filas": 155,
+   "columnas": [
+    {
+     "nombre": "serie",
+     "tipo": "Texto",
+     "valores": "CONICET, LAPOP, Latinobarómetro, Pew, Pew (religión)"
+    },
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1995 a 2025"
+    },
+    {
+     "nombre": "indicador",
+     "tipo": "Texto",
+     "valores": "catolicos, confianza_iglesia, evangelicos, religion_muy_importante, sin_religion"
+    },
+    {
+     "nombre": "porcentaje",
+     "tipo": "Número",
+     "valores": "3,17 a 86,58"
+    },
+    {
+     "nombre": "margen",
+     "tipo": "Número",
+     "valores": "0,99 a 5,28 (10 celdas vacías)"
+    },
+    {
+     "nombre": "casos",
+     "tipo": "Número",
+     "valores": "800 a 1.521 (10 celdas vacías)"
+    },
+    {
+     "nombre": "universo",
+     "tipo": "Texto",
+     "valores": "15 valores distintos"
+    },
+    {
+     "nombre": "modo",
+     "tipo": "Texto",
+     "valores": "cara a cara"
+    },
+    {
+     "nombre": "nota",
+     "tipo": "Texto",
+     "valores": "7 valores distintos (140 celdas vacías)"
+    },
+    {
+     "nombre": "doi",
+     "tipo": "Texto",
+     "valores": "7 valores distintos (137 celdas vacías)"
+    },
+    {
+     "nombre": "en_duda",
+     "tipo": "Texto",
+     "valores": "sí (152 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "Cada encuesta pregunta y cuenta distinto: no se comparan en nivel. La columna serie separa las encuestas de primavera de Pew, la serie Pew, de sus encuestas de religión, la serie Pew (religión). Sin religión es \"ninguna\", ateos y agnósticos en las tres encuestas. en_duda marca la oleada 2020 de Latinobarómetro en las preguntas de religión. La columna nota aclara cada cambio de método.",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Las cifras del CEIL-CONICET son las publicadas en Sociedad y Religión, con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cuántos argentinos se dicen católicos, evangélicos o sin religión? Con datos de Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno, y las cifras publicadas por el CEIL-CONICET y por Pew. https://datina.com.ar/mapa-de-creencias. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.latinobarometro.org/"
+  },
+  {
+   "tabla": "mapa_creencias_libertad",
+   "csv": "https://datina.com.ar/datos/mapa_creencias_libertad.csv",
+   "metadatos": "https://datina.com.ar/datos/mapa_creencias_libertad.metadata.json",
+   "titulo": "¿Hay libertad de religión en la Argentina?",
+   "descripcion": "Libertad de religión de V-Dem en la escala de la pregunta, de 0 a 4, por año, con su banda, el promedio de los expertos y cuántos contestaron, y los dos índices de restricciones a la religión de Pew",
+   "seccion": "Mapa de creencias",
+   "ficha": "https://datina.com.ar/mapa-de-creencias",
+   "fuente": "V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0, y Pew Research Center",
+   "organismos": [],
+   "actualizacion": "V-Dem publica una versión nueva cada marzo.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1810 a 2025",
+   "anio_desde": 1810,
+   "anio_hasta": 2025,
+   "filas": 650,
+   "columnas": [
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "Pew, V-Dem"
+    },
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1810 a 2025"
+    },
+    {
+     "nombre": "variable",
+     "tipo": "Texto",
+     "valores": "hostilidades_sociales_religion, restricciones_gobierno_religion, v2clrelig_mean, v2clrelig_nr, v2clrelig_osp"
+    },
+    {
+     "nombre": "descripcion",
+     "tipo": "Texto",
+     "valores": "Hostilidades sociales por la religión, …, Libertad de religión en la escala de la…, Libertad de religión: cantidad de exper…, Libertad de religión: promedio de las r…, Restricciones del gobierno a la religió…"
+    },
+    {
+     "nombre": "valor",
+     "tipo": "Número",
+     "valores": "0,5 a 18"
+    },
+    {
+     "nombre": "bajo",
+     "tipo": "Número",
+     "valores": "0,06 a 3,86 (434 celdas vacías)"
+    },
+    {
+     "nombre": "alto",
+     "tipo": "Número",
+     "valores": "0,89 a 4 (434 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "v2clrelig_osp va de 0 (no se respeta) a 4 (plenamente). v2clrelig_mean es el promedio de las respuestas de los expertos sin el modelo, y v2clrelig_nr cuántos contestaron. Los índices de Pew van de 0 a 10 y son cifras leídas en sus gráficos.",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Datos de V-Dem (Varieties of Democracy), versión 16, con licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0), citando a V-Dem. Los dos índices de restricciones a la religión son cifras publicadas por Pew Research Center, citadas como extracto",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Hay libertad de religión en la Argentina? Con datos de V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0, y Pew Research Center. https://datina.com.ar/mapa-de-creencias. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://v-dem.net/data/the-v-dem-dataset/"
+  },
+  {
+   "tabla": "mapa_creencias_regiones",
+   "csv": "https://datina.com.ar/datos/mapa_creencias_regiones.csv",
+   "metadatos": "https://datina.com.ar/datos/mapa_creencias_regiones.metadata.json",
+   "titulo": "¿Cambia la religión entre las regiones del país?",
+   "descripcion": "Católicos, sin religión, evangélicos y confianza en la Iglesia en las seis regiones del INDEC, por período, en Latinobarómetro",
+   "seccion": "Mapa de creencias",
+   "ficha": "https://datina.com.ar/mapa-de-creencias",
+   "fuente": "Latinobarómetro, calculado por Datina con los microdatos de cada oleada",
+   "organismos": [],
+   "actualizacion": "Se actualiza cuando Latinobarómetro publica una oleada nueva con microdatos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": null,
+   "anio_hasta": null,
+   "filas": 140,
+   "columnas": [
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "Latinobarómetro"
+    },
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "1997-2002, 2003-2006, 2007-2010, 2011-2016, 2017-2024"
+    },
+    {
+     "nombre": "anios",
+     "tipo": "Texto",
+     "valores": "7 valores distintos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "7 valores distintos"
+    },
+    {
+     "nombre": "indicador",
+     "tipo": "Texto",
+     "valores": "catolicos, confianza_iglesia, evangelicos, sin_religion"
+    },
+    {
+     "nombre": "porcentaje",
+     "tipo": "Número",
+     "valores": "0 a 89,88"
+    },
+    {
+     "nombre": "margen",
+     "tipo": "Número",
+     "valores": "0 a 7,17"
+    },
+    {
+     "nombre": "margen_calculo",
+     "tipo": "Texto",
+     "valores": "simple"
+    },
+    {
+     "nombre": "casos",
+     "tipo": "Número",
+     "valores": "172 a 5.996"
+    },
+    {
+     "nombre": "pais_mismos_anios",
+     "tipo": "Número",
+     "valores": "5,6 a 82 (20 celdas vacías)"
+    },
+    {
+     "nombre": "provincias",
+     "tipo": "Texto",
+     "valores": "30 valores distintos (20 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "La muestra de Latinobarómetro no está diseñada por región: se juntan oleadas y cada región se compara con el país en sus mismas oleadas. La oleada 2020 queda fuera de las regiones. La columna provincias dice de dónde salen los casos de cada celda.",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Las cifras del CEIL-CONICET son las publicadas en Sociedad y Religión, con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cambia la religión entre las regiones del país? Con datos de Latinobarómetro, calculado por Datina con los microdatos de cada oleada. https://datina.com.ar/mapa-de-creencias. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.latinobarometro.org/"
+  },
+  {
+   "tabla": "mapa_creencias_zonas",
+   "csv": "https://datina.com.ar/datos/mapa_creencias_zonas.csv",
+   "metadatos": "https://datina.com.ar/datos/mapa_creencias_zonas.metadata.json",
+   "titulo": "¿Cambia la religión entre las zonas del país?",
+   "descripcion": "Católicos, sin religión, evangélicos, confianza en la Iglesia e importancia de la religión en el AMBA, el Centro, el Norte y el Sur, por período, en tres encuestas",
+   "seccion": "Mapa de creencias",
+   "ficha": "https://datina.com.ar/mapa-de-creencias",
+   "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno",
+   "organismos": [],
+   "actualizacion": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": null,
+   "anio_hasta": null,
+   "filas": 190,
+   "columnas": [
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "LAPOP, Latinobarómetro, Pew"
+    },
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "11 valores distintos"
+    },
+    {
+     "nombre": "anios",
+     "tipo": "Texto",
+     "valores": "15 valores distintos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "AMBA, Argentina, Centro, Norte, Sur"
+    },
+    {
+     "nombre": "indicador",
+     "tipo": "Texto",
+     "valores": "catolicos, confianza_iglesia, evangelicos, religion_muy_importante, sin_religion"
+    },
+    {
+     "nombre": "porcentaje",
+     "tipo": "Número",
+     "valores": "2,58 a 87,06"
+    },
+    {
+     "nombre": "margen",
+     "tipo": "Número",
+     "valores": "0,59 a 8,45"
+    },
+    {
+     "nombre": "margen_calculo",
+     "tipo": "Texto",
+     "valores": "diseño, simple"
+    },
+    {
+     "nombre": "casos",
+     "tipo": "Número",
+     "valores": "127 a 5.996"
+    },
+    {
+     "nombre": "pais_mismos_anios",
+     "tipo": "Número",
+     "valores": "5,6 a 82 (38 celdas vacías)"
+    },
+    {
+     "nombre": "provincias",
+     "tipo": "Texto",
+     "valores": "64 valores distintos (38 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "Las zonas son las cuatro de Pew: el Norte junta el Noroeste y el Noreste, y el Sur, Cuyo y la Patagonia. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años (pais_mismos_anios).",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Las cifras del CEIL-CONICET son las publicadas en Sociedad y Religión, con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cambia la religión entre las zonas del país? Con datos de Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno. https://datina.com.ar/mapa-de-creencias. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.latinobarometro.org/"
   }
  ]
 }
