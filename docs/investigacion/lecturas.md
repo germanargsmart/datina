@@ -46,7 +46,7 @@ En palabras propias, una o dos oraciones, con la cita y el enlace en la página.
 
 3. **Los votantes de Milei y la democracia.** Murillo y Oliveros (2024) citan una encuesta de la semana anterior a la segunda vuelta de 2023 en la que los votantes de Milei de la primera vuelta estaban menos de acuerdo que los de Bullrich con que la democracia es mejor que cualquier otra forma de gobierno: 2,75 contra 3,2, en una escala de 1 a 7. El artículo no da la muestra de esa encuesta.
    - Comprobado en el texto: p. 173. El mismo artículo cita LAPOP 2023 (39% de satisfacción y 68% de apoyo, contra 54% y 90% en 2008, p. 177 y nota 33), y esas cifras coinciden con las que calcula `democracia_lapop.py` desde los microdatos (38,8%, 67,8%, 53,7% y 90,1%).
-   - Si se consigue Pasquettaz y Bastias (2026), que según su resumen no encuentra diferencias en la importancia de la democracia, la nota pone los dos trabajos lado a lado, con la pregunta, la muestra y la fecha de cada uno, sin elegir.
+   - Pasquettaz y Bastias (2026), que según su resumen no encuentra diferencias en la importancia de la democracia, no se leyó (ver "Lo que falta"). Si se lee, la nota pone los dos trabajos lado a lado, con la pregunta, la muestra y la fecha de cada uno, sin elegir.
 
 **Mapa de creencias:**
 
@@ -58,7 +58,7 @@ En palabras propias, una o dos oraciones, con la cita y el enlace en la página.
 
 ## Lo que falta
 
-- **Pasquettaz y Bastias (2026) y Kessler y Vommaro (2026).** Son de acceso abierto, pero sus revistas piden una verificación de "no soy un robot" que tiene que pasar el autor. Con los PDF, se leen y se completa la nota 3.
+- **Pasquettaz y Bastias (2026) y Kessler y Vommaro (2026).** Son de acceso abierto, pero sus revistas piden una verificación de "no soy un robot". El autor decidió el 28 de noviembre de 2026 seguir sin ellos: la nota 3 queda solo con Murillo y Oliveros, y no menciona el otro resultado, porque se conoce solo por un resumen. Si más adelante se consiguen, se leen y la nota pone los dos trabajos lado a lado.
 - **La fe de erratas de Claassen en la AJPS (2023)** no se consiguió. No afecta a las notas, porque ese trabajo no da ninguna.
 - **Carlin y Singer (2011) y Booth y Seligson (2009)** quedan fuera: no hay texto legítimo abierto.
 - **Las diferencias internas del CEIL-CONICET** de 2019, que ya estaban anotadas en el plan, siguen sin resolver: Cuyo (sin religión y evangélicos cruzados entre las tablas 5 y 7), la Patagonia (51,0 y 51,3 de católicos) y los evangélicos del Noroeste (16,7 y 16,9). Además, para 2008 el artículo de 2015 da 76,4% de católicos y el de 2020, 76,5%. Las notas usan el artículo de 2020 y su tabla 6 para el país.
