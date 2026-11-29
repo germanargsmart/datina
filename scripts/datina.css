@@ -250,6 +250,18 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
   font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
   color:#fff;background:transparent;border:1px solid var(--en-azul-borde);border-radius:var(--r-control);cursor:pointer;transition:background-color var(--dur-1) var(--ease-out),color var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out)}
 .lupa-btn{width:40px;padding:0}
+/* el idioma (docs/roadmap/INGLES.md, decisión del autor del 28 de noviembre de 2026): junto a la lupa, con la misma altura y el mismo borde, la
+   bandera del otro idioma (redonda, de img/paises/, como en Rutas comerciales) y su sigla. Lleva a la misma página en el otro idioma */
+.idioma-btn{min-height:40px;display:inline-flex;align-items:center;gap:var(--e-2);padding:0 var(--e-3);font:500 var(--t-1)/1 var(--mono);letter-spacing:.08em;
+  color:#fff;text-decoration:none;border:1px solid var(--en-azul-borde);border-radius:var(--r-control);white-space:nowrap;transition:background-color var(--dur-1) var(--ease-out)}
+.idioma-btn img{width:16px;height:16px;flex:none}
+.idioma-btn:active{transform:scale(.97)}
+/* en el celular, solo la bandera, en un cuadrado como la lupa: con la sigla, el nombre de la provincia elegida no entraba (el nombre del
+   botón para los lectores de pantalla sigue siendo el idioma) */
+/* hasta 760 píxeles la lupa mide 44 (rediseño de la navegación): el botón del idioma, igual */
+@media (max-width:760px){.idioma-btn{min-height:44px}}
+@media (max-width:520px){.idioma-btn{width:44px;padding:0;justify-content:center}.idioma-sigla{display:none}}
+.barra.clara .idioma-btn{color:var(--azul);border-color:var(--azul)}
 /* desde 1081 píxeles la lupa se ve como un campo (rediseño de la navegación, 28 de noviembre de 2026), con el atajo del teclado a la derecha.
    Más angosta, solo el ícono, como antes */
 .lupa-txt,.lupa-atajo{display:none}
@@ -344,8 +356,8 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
   .barra.clara .temas a:hover{color:var(--ink)}
   .barra .menu-btn:hover{color:#fff}
   .barra.clara .menu-btn:hover{color:var(--ink)}
-  .lupa-btn:hover,.chip-prov:hover,.chip-borrar:hover{background:var(--en-azul-velo)}
-  .barra.clara .lupa-btn:hover,.barra.clara .chip-prov:hover,.barra.clara .chip-borrar:hover{background:var(--celeste-suave)}
+  .lupa-btn:hover,.chip-prov:hover,.chip-borrar:hover,.idioma-btn:hover{background:var(--en-azul-velo)}
+  .barra.clara .lupa-btn:hover,.barra.clara .chip-prov:hover,.barra.clara .chip-borrar:hover,.barra.clara .idioma-btn:hover{background:var(--celeste-suave)}
   .menu-panel a:hover,.menu-parte > summary:hover,.menu-sub > summary:hover,.menu-buscar:hover{background:var(--superficie)}
   .menu-panel a[aria-current="true"]:hover{background:var(--sol-suave)}
   .panel-temas a.tm-t:hover,.panel-temas a.tm-t[aria-current="true"]:hover{background:none;color:var(--azul)}

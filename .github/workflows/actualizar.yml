@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-24.04
     # las corridas tardan de 18 a 51 minutos: si una se cuelga (una fuente que no responde), se corta a las dos horas
     timeout-minutes: 120
+    # si la edición en inglés (sitio/en/) no se puede armar, el castellano se publica igual y el inglés queda como estaba (docs/roadmap/INGLES.md)
+    env:
+      DATINA_INGLES_TOLERANTE: "1"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -105,7 +105,7 @@ function mapaAreas(anim) {
    Península queda arriba, apuntando a Ushuaia. La geometría (scripts/geometria_antartida.py) se pide recién al dibujar. Al pasar el mouse o al tocar, la
    instalación más cercana a menos de 14 píxeles. La alternativa a todo esto es "Ver tabla". */
 let TOPO_ANT = null;
-const cargarAnt = () => TOPO_ANT ? Promise.resolve(TOPO_ANT) : d3.json("datos/antartida.topo.json").then(t => (TOPO_ANT = t));
+const cargarAnt = () => TOPO_ANT ? Promise.resolve(TOPO_ANT) : d3.json(RAIZ + "datos/antartida.topo.json").then(t => (TOPO_ANT = t));
 const antProy = () => d3.geoStereographic().rotate([60, 90]);
 const antCapa = k => topojson.feature(TOPO_ANT, TOPO_ANT.objects[k]);
 // sin borde: el polígono de la tierra corta el globo por el meridiano 180, y con borde esa línea se ve en el Mar de Ross
@@ -134,7 +134,7 @@ function antEtiquetas(capa, puntos, w, h, nombre, clase, reservado = []) {
 // scripts/antartida_zonas_mapa.py. Si no llegan, el mapa se dibuja igual, sin ellas. d3 dibuja una figura con su contorno en el sentido de las
 // agujas del reloj: una al revés cubriría todo el globo menos la zona, así que las que vienen al revés se dan vuelta
 let ZONAS_ANT = null;
-const cargarZonasAnt = () => ZONAS_ANT ? Promise.resolve(ZONAS_ANT) : d3.json("datos/antartida_zonas.geo.json").then(z => {
+const cargarZonasAnt = () => ZONAS_ANT ? Promise.resolve(ZONAS_ANT) : d3.json(RAIZ + "datos/antartida_zonas.geo.json").then(z => {
   z.features.forEach(f => f.geometry.coordinates.forEach(pol => { if (d3.geoArea({type: "Polygon", coordinates: pol}) > 2 * Math.PI) pol.forEach(a => a.reverse()); }));
   return (ZONAS_ANT = z);
 }).catch(() => (ZONAS_ANT = {features: []}));
@@ -354,7 +354,7 @@ Object.assign(DIB, {
       `${pct(fp.pct_pais)} de la superficie del país. ` : `En ${NOMBRES[prov]} no se registró soja sembrada en la campaña ${SJ.campania}. `) : "") + TX.soja;
     if (v === "provincias")
       return barrasH(el, {anim: a, data: filas, k: "sembrada_ha", vf: v => v >= 1e6 ? n1(v / 1e6) + " M" : n0(v / 1e3) + " mil",
-        af: v => v >= 1e6 ? n1(v / 1e6).replace(/,0$/, "") + " M" : ejeMil(v),
+        af: v => v >= 1e6 ? sin0(n1(v / 1e6)) + " M" : ejeMil(v),
         tip: d => `<b>${d.territorio}</b><br>${n0(d.sembrada_ha)} hectáreas sembradas en ${SJ.campania}` + tipP(d)});
     const dep = Object.fromEntries(T.soja_departamentos.map(r => [r.codigo_dep, r]));
     mapaDep(el, {anim: a, filas: T.soja_departamentos, k: "sembrada_ha", nombre: "Hectáreas sembradas con soja", vf: ejeMil, tf: n0, sin: "no siembra soja", cero: "sin soja",
@@ -403,7 +403,7 @@ Object.assign(DIB, {
 });
 const cuPedidos = {};
 // el archivo de una cumbre: las alturas llegan como enteros de 16 bits en base64 (la altura menos la mínima del recuadro)
-const cuCargar = id => cuPedidos[id] ||= d3.json(`datos/relieve/${id}.json?v=${RELIEVE[id]}`).then(d => {
+const cuCargar = id => cuPedidos[id] ||= d3.json(`${RAIZ}datos/relieve/${id}.json?v=${RELIEVE[id]}`).then(d => {
   const n = d.n, bin = atob(d.z), z = new Float64Array(n * n);
   for (let i = 0; i < z.length; i++) z[i] = d.min + (bin.charCodeAt(2 * i) | bin.charCodeAt(2 * i + 1) << 8);
   return prepararCumbre(d, z);

@@ -1,4 +1,4 @@
-const parte = nombre => window.DATINA_PARTES?.[nombre]?.();
+const parte = nombre => { window.DATINA_PARTES?.[nombre]?.(); enIngles(nombre); };
 let arrancado = false;
 const SE_VA = new Error("datina: la página se va a otra dirección");
 addEventListener("error", ev => { if (ev.error === SE_VA) { ev.preventDefault(); return; } if (!arrancado) document.querySelectorAll("article.ficha").forEach(f => f.classList.add("visto", "sin-entrada")); });
@@ -8,6 +8,10 @@ const r = f.getBoundingClientRect();
 if (r.height > 0 && r.bottom > 0 && r.top < innerHeight && +getComputedStyle(f).opacity > .01) f.classList.add("visto", "sin-entrada");
 });
 document.documentElement.classList.add("listo");
+const IDIOMA = document.documentElement.lang === "en" ? "en" : "es", RAIZ = IDIOMA === "en" ? "../" : "";
+const enIngles = (momento, obj) => (window.DATINA_EN?.[momento] || []).forEach(f => { const r = f(); if (obj && r) Object.assign(obj, r); });
+const tr = s => IDIOMA !== "en" ? s : window.EN?.UI?.[s] ?? enFalta(s);
+const enFalta = s => { throw new Error(`datina, inglés: falta "${s}" en EN.UI (scripts/en/nucleo.js)`); };
 const PAGINA = document.body.dataset.pagina || "inicio";
 const TITULO_INICIAL = document.title;
 const SECCION = PAGINA.startsWith("a-") ? "articulos" : document.querySelector("section.pieza") ? "laboratorio" : PAGINA;
@@ -23,7 +27,9 @@ f.insertAdjacentHTML("beforeend", `<p class="ins-credito">De <a href="${location
 return f;
 })();
 const paginaDe = id => UBIC[id] || UBIC[(SITIO.alias || {})[id]];
-const urlPagina = (p, resto = "") => (p === "inicio" ? "./" : p) + resto;
+const enlaceIdioma = u => IDIOMA !== "en" || /^(#|[a-z][\w+.-]*:|\/|\.\.\/)/i.test(u) ? u
+: EN.paginas.includes(u.replace(/^\.\//, "").split(/[?#/]/)[0] || "inicio") ? u : RAIZ + u;
+const urlPagina = (p, resto = "") => enlaceIdioma((p === "inicio" ? "./" : p) + resto);
 const destinoDe = href => {
 const id = href.slice(1).split("?")[0], p = id && paginaDe(id);
 if (!p || p === PAGINA) return null;
@@ -66,7 +72,7 @@ if (!pre || pre !== huellaHTML(html)) el.innerHTML = html;
 const $ = id => document.getElementById(id) || document.createElement("div");
 const DIFERIDAS = D.diferidas || {}, pedidas = {};
 const deColumnas = t => Array.isArray(t) ? t : t.f.map(r => Object.fromEntries(t.c.map((k, i) => [k, r[i]])));
-const cargarTabla = n => T[n] ? Promise.resolve(T[n]) : (pedidas[n] ||= d3.json(`datos/${n}.json?v=${DIFERIDAS[n]}`).then(t => (T[n] = deColumnas(t)),
+const cargarTabla = n => T[n] ? Promise.resolve(T[n]) : (pedidas[n] ||= d3.json(`${RAIZ}datos/${n}.json?v=${DIFERIDAS[n]}`).then(t => (T[n] = deColumnas(t)),
 e => { delete pedidas[n]; throw e; }));
 const TABLA_PROPIA = {};
 const refrescarTabla = id => {
@@ -87,14 +93,15 @@ dibujo(a);
 const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(f);
 }).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
 };
-const loc = d3.formatLocale({decimal:",", thousands:".", grouping:[3], currency:["$",""]});
+const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
 const n0 = loc.format(",.0f"), n1 = loc.format(",.1f"), n2 = loc.format(",.2f");
+const sin0 = s => s.replace(IDIOMA === "en" ? /\.0$/ : /,0$/, "");
 const fuerza = r => { const a = Math.abs(Number(r.toFixed(2))); return a >= .6 ? "fuerte" : a >= .4 ? "moderada" : a >= .2 ? "débil" : "casi nula"; };
 const RESP = {"fuerte": "Sí.", "moderada": "En parte.", "débil": "Apenas.", "casi nula": "No hay un patrón claro."};
 const respuestaR = r => RESP[fuerza(r)];
 const pct = v => n1(v) + "%";
 const kbdF = v => v >= 10 ? n0(v) : n1(v);
-const veces = (a, b) => n1(a / b).replace(/,0$/, "");
+const veces = (a, b) => sin0(n1(a / b));
 const vecesPais = (v, pais, soloDebajo) => {
 if (!(v >= 0 && pais > 0)) return "";
 const r = v / pais;
@@ -103,7 +110,7 @@ return r >= 1.5 && !soloDebajo ? `${veces(v, pais)} veces el valor del país` : 
 : r < .5 ? "menos de la mitad del valor del país" : "";
 };
 const conVeces = (v, pais) => { const t = vecesPais(v, pais); return t ? ` (${t})` : ""; };
-const puestoTxt = (orden, n, que = n < 24 ? "jurisdicciones con dato" : "jurisdicciones") => `${orden === 1 ? "La cifra más alta" : orden === n ? "La cifra más baja"
+const puestoTxt = (orden, n, que = n < 24 ? "jurisdicciones con dato" : "jurisdicciones") => IDIOMA === "en" ? EN.f.puestoTxt(orden, n) : `${orden === 1 ? "La cifra más alta" : orden === n ? "La cifra más baja"
 : orden <= n / 2 ? `La ${orden}.ª cifra más alta` : `La ${n - orden + 1}.ª cifra más baja`} de las ${n} ${que}`;
 const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 const tip = document.getElementById("tip");
@@ -205,6 +212,7 @@ const fLarga = f => `${+f.slice(0, 2)} de ${MESES[+f.slice(3, 5) - 1]} de ${f.sl
 function citaFicha(f, url) {
 const hoy = new Date(), t = (f.querySelector("h2, h3")?.textContent || "").trim();
 const txt = f.querySelector(".pie > span")?.firstChild?.textContent || "";
+if (IDIOMA === "en") return EN.f.cita(t, txt, url, hoy);
 const fuente = txt.replace(/^\s*Fuentes?:\s*/, "").replace(/\s*Se actualiza[^.]*\.?\s*$/, "").trim().replace(/\.$/, "");
 return `Datina (${hoy.getFullYear()}). ${t}${/[?!.]$/.test(t) ? "" : "."} ${fuente ? `Con datos de ${fuente}. ` : ""}${url}. ` +
 `Consultado el ${hoy.getDate()} de ${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`;
@@ -959,10 +967,12 @@ insumos: v => v === "var_ytd"
 `El que más creció fue ${NOMBRE_INS([...T.isac_insumos].sort((a, b) => b.var_ytd - a.var_ytd)[0].territorio)} (${masPct(d3.max(T.isac_insumos, r => r.var_ytd))}) y el que más cayó, ${NOMBRE_INS([...T.isac_insumos].sort((a, b) => a.var_ytd - b.var_ytd)[0].territorio)} (${masPct(d3.min(T.isac_insumos, r => r.var_ytd))}).`
 : `En los doce meses hasta ${CN.ins_mes}, frente a los doce anteriores, el insumo que más creció fue ${NOMBRE_INS(CN.ins_top)} (${masPct(CN.ins_top_v)}) y el que más cayó, ${NOMBRE_INS(CN.ins_low)} (${masPct(CN.ins_low_v)}). El consumo aparente de cemento portland ${creceCae(CN.cemento_12m)}.`,
 };
+enIngles("LEAD", LEAD);
 const RO = R.rotacion, trim = t => `${["primer", "segundo", "tercer", "cuarto"][t[1] - 1]} trimestre de ${t[0]}`;
 const DIST = R.distorsiones || {};
 const aclara = (clave, terr) => DIST[clave]?.[terr]?.accion === "aclarar" ? ` (${DIST[clave][terr].motivo})` : "";
 const notaDist = (c, cod) => { const d = c.dist && DIST[c.dist]?.[NOMBRES[cod]], a = c.otroAnio?.[NOMBRES[cod]];
+if (IDIOMA === "en") return EN.f.notaDist(d ? c.dist : null, cod, a);
 return [d ? d.corto || d.motivo : "", a ? `Dato de ${a}, el último que publicó.` : ""].filter(Boolean).join(" "); };
 const sinContar = (clave, terrs) => terrs.length ? `, sin contar ${terrs.join(" y ")}: ${terrs.map(t => DIST[clave][t].motivo).join(". ")}` : "";
 const TX = {
@@ -1288,7 +1298,10 @@ extranjeros: `El RENAPER registra ${n0(MG.renaper.personas)} personas nacidas en
 "mapa-dep-titulo": `¿Cómo varía cada indicador de un departamento a otro?`,
 "mapa-dep": `Cada provincia se divide en departamentos, que en Buenos Aires se llaman partidos y en CABA, comunas: son ${n0(R.departamentos.n)} en todo el país. El mapa reúne datos de varias fuentes: los homicidios, los robos y las muertes viales del Sistema Nacional de Información Criminal (SNIC), la edad de la población según el Registro Nacional de las Personas (RENAPER), el lugar de nacimiento, las viviendas y los hogares según el Censo 2022 del INDEC, las escuelas según el padrón oficial de la Secretaría de Educación y el crecimiento de la población que el INDEC estima hasta ${R.departamentos.pob_fin}. Tocá una provincia para acercarte.`
 };
+enIngles("TX", TX);
 document.querySelectorAll("[data-t]").forEach(el => { if (TX[el.dataset.t]) el.textContent = TX[el.dataset.t]; });
+const TXP = {};
+const textosDe = (nombre, es) => { TXP[nombre] = es; enIngles("TXP:" + nombre); return es; };
 const textosParte = tx => {
 Object.assign(TX, tx);
 document.querySelectorAll("[data-t]").forEach(el => { if (tx[el.dataset.t]) el.textContent = tx[el.dataset.t]; });
@@ -1297,11 +1310,11 @@ const $t = k => document.querySelector(`[data-t="${k}"]`) || document.createElem
 const PROV = T.empleo_provincias.map(d => [d.codigo_indec, d.territorio]).sort((a,b) => a[1].localeCompare(b[1],"es"));
 const NOMBRES = Object.fromEntries(PROV);
 const bandera = (c, cls = "") => NOMBRES[c] || c === "00"
-? `<img class="bandera${cls ? " " + cls : ""}" src="datos/banderas/${c}.png" alt="" width="24" height="16" loading="lazy" decoding="async">`
+? `<img class="bandera${cls ? " " + cls : ""}" src="${RAIZ}datos/banderas/${c}.png" alt="" width="24" height="16" loading="lazy" decoding="async">`
 : `<span class="bandera vacia" aria-hidden="true"></span>`;
 const COD_PROV = Object.fromEntries([...PROV.map(([c, n]) => [n, c]), ["Ciudad Autónoma de Buenos Aires", "02"], ["Ciudad de Buenos Aires", "02"]]);
 const leerProv = () => new URLSearchParams(location.search).get("prov") || new URLSearchParams(location.hash.split("?")[1] || "").get("prov") || document.body.dataset.prov || "";
-const urlProv = c => SITIO.prov_pag[c];
+const urlProv = c => SITIO.prov_pag[c] && enlaceIdioma(SITIO.prov_pag[c]);
 let prov = "";
 try { prov = leerProv() || localStorage.getItem("prov") || ""; } catch(_) { prov = leerProv(); }
 if (!NOMBRES[prov]) prov = "";
@@ -1312,7 +1325,7 @@ prov = NOMBRES[c] ? c : "";
 desplegable.marcar();
 try { localStorage.setItem("prov", prov); } catch(_) {}
 if (!desdeHistorial && prov !== antes) {
-if (document.body.dataset.prov) { location.assign(prov ? urlProv(prov) : "provincia"); return; }
+if (document.body.dataset.prov) { location.assign(prov ? urlProv(prov) : enlaceIdioma("provincia")); return; }
 const u = new URL(location.href);
 if (prov) u.searchParams.set("prov", prov); else u.searchParams.delete("prov");
 history.pushState({...history.state, prov}, "", u);
@@ -1385,7 +1398,8 @@ return {marcar};
 function nombreGrafico(el) {
 const ficha = el.closest("article.ficha"), caja = ficha || el.closest(".nota-graf, .lab-pieza, .breve, section");
 const tit = (caja?.querySelector("h3, h2")?.textContent || "").trim();
-if (!tit) return "Gráfico";
+if (!tit) return tr("Gráfico");
+if (IDIOMA === "en") return EN.f.grafico(tit, ficha?.querySelector(".ver-tabla") ? "tabla" : el.closest(".nota-graf") ? "articulo" : el.closest(".breve") ? "breve" : "");
 return `Gráfico: ${tit}` + (ficha?.querySelector(".ver-tabla") ? ". Los datos están en «Ver tabla», debajo" : el.closest(".nota-graf") ? ". Los datos se descargan en CSV al final del artículo" :
 el.closest(".breve") ? ". Los datos están en su ficha" : "");
 }
@@ -1496,7 +1510,7 @@ const vf = cfg.vf || n0;
 const leer = d => `<b>${cfg.xl ? cfg.xl(d) : d[cfg.x]}</b>` +
 cfg.series.filter(s => d[s.k] != null).map(s => `<span><i style="background:${s.c}"></i>${s.lab} ${vf(d[s.k])}</span>`).join("") +
 (cfg.series.some(s => d[s.k] != null) ? "" : "<span>sin dato en la fuente</span>") +
-(cfg.banda && d[cfg.banda.lo] != null ? `<span><i style="background:${cfg.banda.c || css("--celeste-suave")}"></i>${cfg.banda.lab} ${vf(d[cfg.banda.lo])} a ${vf(d[cfg.banda.hi])}</span>` : "");
+(cfg.banda && d[cfg.banda.lo] != null ? `<span><i style="background:${cfg.banda.c || css("--celeste-suave")}"></i>${cfg.banda.lab} ${vf(d[cfg.banda.lo])}${tr(" a ")}${vf(d[cfg.banda.hi])}</span>` : "");
 const ult = [...data].reverse().find(d => cfg.series.some(s => d[s.k] != null));
 lec.html(ult ? leer(ult) : "");
 const regla = g.append("line").attr("y1",0).attr("y2",ih).attr("stroke",css("--faint")).attr("opacity",0);
@@ -1574,7 +1588,8 @@ const margenIzq = el => { const t = el.closest(".ficha"), s = el.querySelector("
 const borde = s.getBoundingClientRect().left - t.getBoundingClientRect().left - 4;
 return Math.max(0, Math.min(borde, parseFloat(getComputedStyle(t).paddingLeft) || 0)); };
 function barrasH(el, cfg) {
-const data = cfg.sinOrden ? [...cfg.data] : [...cfg.data].sort((a,b) => d3.descending(a[cfg.k], b[cfg.k]));
+const dat0 = IDIOMA === "en" ? cfg.data.map(d => d.territorio == null ? d : {...d, territorio: EN.nom(d.territorio)}) : cfg.data;
+const data = cfg.sinOrden ? [...dat0] : [...dat0].sort((a,b) => d3.descending(a[cfg.k], b[cfg.k]));
 const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
 const izq = angosto ? (cfg.lAngosto || 118) : (cfg.l || 150);
 const C = lienzo(el, data.length * fila + 34 + (cfg.ref2 != null ? 14 : 0), {t:24, r:54, b:10, l: izq});
@@ -1594,7 +1609,7 @@ const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : mar
 const opac = d => hayMarca && !marca(d) ? .55 : 1;
 const barras = filas.append("rect").attr("x", d => x(Math.min(0, d[cfg.k]))).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth()))
 .attr("width", d => Math.abs(x(d[cfg.k]) - x(0))).attr("fill", relleno).attr("opacity", opac);
-const ponerNombre = function(d) { this.textContent = angosto && cfg.corto ? cfg.corto(d) : d.territorio; recortarEtq(this, izq - 10 + margenIzq(el)); };
+const ponerNombre = function(d) { this.textContent = angosto && cfg.corto ? cfg.corto(d) : angosto && IDIOMA === "en" ? EN.corto(d.territorio) : d.territorio; recortarEtq(this, izq - 10 + margenIzq(el)); };
 const nombres = filas.append("text").attr("x", -10).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","end")
 .attr("class", d => claseProv(d, "etq")).each(ponerNombre);
 const valores = filas.append("text").attr("x", d => d[cfg.k] < 0 ? x(0) + 6 : x(d[cfg.k]) + 6).attr("y", y.bandwidth()/2).attr("dy",".35em")
@@ -1617,9 +1632,9 @@ t.remove();
 }
 };
 const alta = data[0], mia = hayMarca && !cfg.marcar ? data.find(marca) : null, n = data.length;
-if (mia === alta) return poner(alta, ["tu provincia, la más alta", "la más alta"]);
-poner(alta, ["la más alta"]);
-if (mia) { const i = data.indexOf(mia) + 1; poner(mia, [`tu provincia, puesto ${i} de ${n}`, `puesto ${i} de ${n}`, `${i}.º de ${n}`]); }
+if (mia === alta) return poner(alta, [tr("tu provincia, la más alta"), tr("la más alta")]);
+poner(alta, [tr("la más alta")]);
+if (mia) { const i = data.indexOf(mia) + 1; poner(mia, IDIOMA === "en" ? EN.f.puesto(i, n) : [`tu provincia, puesto ${i} de ${n}`, `puesto ${i} de ${n}`, `${i}.º de ${n}`]); }
 };
 anotar();
 if (cfg.marcar) el.resaltar = () => {};
@@ -1635,8 +1650,8 @@ valores.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opa
 aparecer(notas, 150);
 }
 const vf = cfg.vf || n1, pais = cfg.ref ?? cfg.pais, r1v = v => +(+v).toFixed(1);
-const filaPais = d => pais == null ? "" : `<br><span class="tip-pais">${cfg.paisLab || "País"}: ${vf(pais)}` + (cfg.dif === "puntos" && r1v(d[cfg.k]) !== r1v(pais)
-? `, ${n1(Math.abs(r1v(d[cfg.k]) - r1v(pais)))} puntos ${r1v(d[cfg.k]) > r1v(pais) ? "más" : "menos"}` : "") + "</span>";
+const filaPais = d => pais == null ? "" : `<br><span class="tip-pais">${cfg.paisLab || tr("País")}: ${vf(pais)}` + (cfg.dif === "puntos" && r1v(d[cfg.k]) !== r1v(pais)
+? (IDIOMA === "en" ? EN.f.puntos(n1(Math.abs(r1v(d[cfg.k]) - r1v(pais))), r1v(d[cfg.k]) > r1v(pais)) : `, ${n1(Math.abs(r1v(d[cfg.k]) - r1v(pais)))} puntos ${r1v(d[cfg.k]) > r1v(pais) ? "más" : "menos"}`) : "") + "</span>";
 const tipFila = cfg.sinTip ? null : cfg.tip ? (d => cfg.tip(d) + filaPais(d)) : pais != null ? (d => `<b>${d.territorio}</b><br>${vf(d[cfg.k])}` + filaPais(d)) : null;
 if (tipFila) {
 filas.insert("rect", ":first-child").attr("x", -izq).attr("width", iw + izq + 54).attr("height", y.bandwidth()).attr("fill", "transparent");
@@ -1760,7 +1775,7 @@ if (typeof v === "number") {
 s.append("rect").attr("class", "bandera-grupo").attr("x", -34).attr("y", y0).attr("width", 24).attr("height", 16).attr("rx", 3);
 s.append("text").attr("class", "bandera-grupo-n").attr("x", -22).attr("y", y0 + 8).attr("dy", ".35em").attr("text-anchor", "middle").text(v);
 } else if (NOMBRES[v]) {
-s.append("image").attr("href", `datos/banderas/${v}.png`).attr("x", -34).attr("y", y0).attr("width", 24).attr("height", 16).attr("preserveAspectRatio", "none")
+s.append("image").attr("href", `${RAIZ}datos/banderas/${v}.png`).attr("x", -34).attr("y", y0).attr("width", 24).attr("height", 16).attr("preserveAspectRatio", "none")
 .attr("clip-path", `url(#${esquinas})`);
 s.append("rect").attr("class", "bandera-borde").attr("x", -33.5).attr("y", y0 + .5).attr("width", 23).attr("height", 15).attr("rx", 2.5);
 }
@@ -1814,7 +1829,7 @@ mostrarTip(el, `<b>${d.periodo || d.anio}</b>, ${(cfg.vf || (v => v))(tot(d))} $
 .on("pointerleave", ocultarSiMouse);
 }
 let GEO = null;
-const cargarGeo = () => GEO ? Promise.resolve(GEO) : fetch("datos/provincias.geojson").then(r => r.json()).then(j => (GEO = j));
+const cargarGeo = () => GEO ? Promise.resolve(GEO) : fetch(RAIZ + "datos/provincias.geojson").then(r => r.json()).then(j => (GEO = j));
 function mapaProv(el, cfg) {
 if (!GEO) {
 if (!el.querySelector("svg")) esperando(el);
@@ -1853,7 +1868,7 @@ COLORES_DEP.forEach((c, i) => ley.append("rect").attr("x", i * paso).attr("width
 .attr("text-anchor", i ? "middle" : "start").text(t));
 }
 let TOPO_DEP = null;
-const cargarTopoDep = () => TOPO_DEP ? Promise.resolve(TOPO_DEP) : d3.json("datos/departamentos.topo.json").then(t => (TOPO_DEP = t));
+const cargarTopoDep = () => TOPO_DEP ? Promise.resolve(TOPO_DEP) : d3.json(RAIZ + "datos/departamentos.topo.json").then(t => (TOPO_DEP = t));
 const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
 function mapaDep(el, cfg) {
 if (!TOPO_DEP) {
@@ -1893,7 +1908,7 @@ COLORES_DEP.forEach((c, i) => ley.append("rect").attr("x", x0 + i * paso).attr("
 .attr("text-anchor", i ? "middle" : "start").text(t));
 }
 let TOPO_CONC = null;
-const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json("datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
+const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json(RAIZ + "datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
 const PROV_CUENCA = new Set(["Neuquén", "Rio Negro", "Mendoza", "La Pampa"]);
 function mapaPozos(el, cfg) {
 if (!GEO || !TOPO_CONC) {
@@ -1962,16 +1977,17 @@ return (k === "sin_cobertura"
 : `En el Censo 2022, el ${pct(pais)} de los hogares del país ${CENSO_FRASE[k]}.`) + ` El valor más alto fue el de ${ta} (${pct(tv)}) y el más bajo, el de ${la} (${pct(lv)}).`;
 }
 const textoCantidad = (filas, k, inicio, vista) => {
+if (IDIOMA === "en") return EN.f.textoCantidad(filas, k, inicio, vista);
 const ord = [...filas].sort((p, q) => q[k] - p[k]), [p1, p2, p3] = ord, ult = ord[ord.length - 1];
 return `${inicio} ${p1.territorio} tenía la mayor cantidad, ${n0(p1[k])}, seguida por ${p2.territorio}, con ${n0(p2[k])}, ${yE(p3.territorio)}, con ${n0(p3[k])}. ` +
 `${ult.territorio} tenía la menor, ${n0(ult[k])}. La cantidad sigue sobre todo al tamaño de la población, así que para comparar provincias sirve más la vista ${vista}.`;
 };
-const ejeMil = v => v >= 1e6 ? (v === 1e6 ? "1 millón" : n1(v / 1e6).replace(/,0$/, "") + " millones") : v >= 1000 ? n0(v / 1000) + " mil" : n0(v);
+const ejeMil = v => IDIOMA === "en" ? EN.f.ejeMil(v) : v >= 1e6 ? (v === 1e6 ? "1 millón" : sin0(n1(v / 1e6)) + " millones") : v >= 1000 ? n0(v / 1000) + " mil" : n0(v);
 const protegerDib = base => Object.assign(new Proxy({}, {set(t, k, f) {
 t[k] = typeof f !== "function" ? f : (...a) => {
 try { return f(...a); } catch (e) {
 console.error(`Datina: no se pudo dibujar el gráfico ${k}.`, e);
-const el = G(k); if (el) sinDatos(el, "No se pudo dibujar este gráfico.");
+const el = G(k); if (el) sinDatos(el, tr("No se pudo dibujar este gráfico."));
 }
 };
 return true;
@@ -2037,7 +2053,7 @@ const CRU_META = Object.fromEntries(R.cruces.map(m => [m.id, m]));
 TX["lab-cruces"] = $t("lab-cruces").textContent = `Cada línea es una jurisdicción: va de su natalidad y su mortalidad infantil en ${LAB_A0} a las de ${LAB_A1}. ` +
 `En Cruces se ven año por año, con este par de indicadores o con cualquier otro que tenga serie.`;
 let SERIES_CRU = null;
-const cargarSeriesCru = () => SERIES_CRU ? Promise.resolve(SERIES_CRU) : d3.csv("datos/cruces_series.csv", d3.autoType).then(filas => {
+const cargarSeriesCru = () => SERIES_CRU ? Promise.resolve(SERIES_CRU) : d3.csv(RAIZ + "datos/cruces_series.csv", d3.autoType).then(filas => {
 const s = {};
 filas.forEach(r => { const c = String(r.codigo_indec).padStart(2, "0"); ((s[r.id] ||= {})[c] ||= {})[r.anio] = r.valor; });
 return (SERIES_CRU = s);
@@ -2201,6 +2217,7 @@ parte("turismo");
 parte("justicia");
 parte("seguridad");
 parte("curiosidades");
+if (IDIOMA === "en") EN.cubierto("TX", [...document.querySelectorAll("[data-t]")].map(el => el.dataset.t));
 const VT_TIPOS = typeof ViewTransition !== "undefined" && "types" in ViewTransition.prototype;
 function cambiarVista(g, dibujar = () => DIB[g](false)) {
 const el = G(g);
@@ -2259,6 +2276,7 @@ const ANIO_DATOS = +R.actualizado.slice(-4), ocdeViejo = k => OC[k].anio < ANIO_
 const deOrganismo = t => (/^(Grupo|Banco|Programa|Fondo|Sistema|Instituto)\b/.test(t) ? "del " : /^(ONU|Ember)\b/.test(t) ? "de " : "de la ") + t;
 const conUnidad = (k, v) => OC[k].unidad.startsWith("%") ? fOC(k)(v) + OC[k].unidad : `${fOC(k)(v)} ${OC[k].unidad}`;
 function textoOCDE(k) {
+if (IDIOMA === "en") return EN.f.ocdeTexto(k, OC[k], fOC(k), conUnidad(k, OC[k].arg), ocdeViejo(k));
 const o = OC[k], f = fOC(k);
 const med = Math.abs(o.ocde - o.mediana) > Math.abs(o.mediana) * .25
 ? ` La mediana fue ${f(o.mediana)}: unos pocos países con valores extremos mueven el promedio.` : "";
@@ -2274,7 +2292,7 @@ document.querySelectorAll(".tema:not(.herramienta) > article.ficha").forEach(f =
 const notas = f.querySelectorAll(":scope > .nota");
 if (!notas.length || NOTA_A_LA_VISTA.has(f.id)) return;
 const d = document.createElement("details"); d.className = "sobre";
-d.innerHTML = `<summary>${ICONO_INFO}<span>Sobre los datos</span></summary><div class="sobre-panel"></div>`;
+d.innerHTML = `<summary>${ICONO_INFO}<span>${tr("Sobre los datos")}</span></summary><div class="sobre-panel"></div>`;
 d.lastElementChild.append(...notas);
 f.querySelector(".pie").prepend(d);
 d.addEventListener("toggle", () => {
@@ -2299,9 +2317,9 @@ Object.entries(OCDE_VISTA).forEach(([id, [g, propio, ks]]) => {
 const art = document.getElementById(id), graf = G(g); if (!art || !graf) return;
 VISTA[g] = null;
 const ancla = graf.previousElementSibling?.classList.contains("clave-color") ? graf.previousElementSibling : graf;
-ancla.insertAdjacentHTML("beforebegin", `<div class="ocde-conm" role="group" aria-label="Qué muestra el gráfico">` +
-`<button type="button" class="boton chico propio" aria-pressed="true">${propio}</button>` +
-ks.map(k => `<button type="button" class="boton chico${ocdeViejo(k) ? " viejo" : ""}" data-k="${k}" aria-pressed="false">OCDE: ${OCDE_BOTON[k]}, ${OC[k].anio}</button>`).join("") + `</div>`);
+ancla.insertAdjacentHTML("beforebegin", `<div class="ocde-conm" role="group" aria-label="${tr("Qué muestra el gráfico")}">` +
+`<button type="button" class="boton chico propio" aria-pressed="true">${IDIOMA === "en" ? EN.ocde(id).propio : propio}</button>` +
+ks.map(k => `<button type="button" class="boton chico${ocdeViejo(k) ? " viejo" : ""}" data-k="${k}" aria-pressed="false">${IDIOMA === "en" ? EN.ocde(k).boton : "OCDE: " + OCDE_BOTON[k]}, ${OC[k].anio}</button>`).join("") + `</div>`);
 graf.insertAdjacentHTML("afterend", `<p class="nota ocde-nota" hidden></p>`);
 const conm = ancla.previousElementSibling, nota = graf.nextElementSibling, lead = art.querySelector(".lead");
 const propios = [...art.querySelectorAll(".sobre, .nota:not(.ocde-nota), .selector-ficha, .conmutador:not(.pestanas), .aviso-serie, .clave-color, .pol-ley")];
@@ -2319,16 +2337,16 @@ if (lead && lead.dataset.propio != null) { lead.textContent = lead.dataset.propi
 propios.forEach(e => e.style.display = ""); nota.hidden = true;
 return orig(a);
 }
-if (!T.ocde_comparacion) { d3.csv("datos/ocde_comparacion.csv", d3.autoType).then(f => { T.ocde_comparacion = f; DIB[g](a); },
-() => { const el = G(g); if (el) sinDatos(el, "No se pudo cargar la comparación con la OCDE."); }); return; }
+if (!T.ocde_comparacion) { d3.csv(RAIZ + "datos/ocde_comparacion.csv", d3.autoType).then(f => { T.ocde_comparacion = f; DIB[g](a); },
+() => { const el = G(g); if (el) sinDatos(el, tr("No se pudo cargar la comparación con la OCDE.")); }); return; }
 const o = OC[k];
 if (lead) { if (lead.dataset.propio == null) lead.dataset.propio = lead.textContent; lead.textContent = textoOCDE(k); }
 propios.forEach(e => e.style.display = "none"); nota.hidden = false;
-nota.innerHTML = (ocdeViejo(k) ? `<strong class="ocde-aviso">Dato de ${o.anio}: tiene más de tres años.</strong> ` : "") + (OCDE_MISMA.has(k) ? `Es la misma medida que la del resto de la ficha, ${o.frase}, en ${o.unidad}. ` : `No es la misma medida que la del resto de la ficha: muestra ${o.frase}${o.unidad.startsWith("por ") ? " " : ", en "}${o.unidad}. `) + `${OCDE_NOTA[k] ? OCDE_NOTA[k] + " " : ""}La línea <span class="ocde-marca">OCDE</span> es el promedio simple de los países miembros con dato ese año. La franja violeta clara va del percentil 25 al 75: ahí está la mitad central de los países. ` +
-`Fuente: ${o.fuente || `Banco Mundial, Indicadores del Desarrollo Mundial (serie ${o.serie}), con datos de ${o.origen}`}. Son estimaciones armonizadas para comparar países y pueden diferir de las cifras nacionales de esta ficha. <a href="datos/ocde_comparacion.csv" download>Descargar la comparación (CSV)</a>`;
+nota.innerHTML = IDIOMA === "en" ? EN.f.ocdeNota(k, o, ocdeViejo(k), OCDE_MISMA.has(k), RAIZ) : (ocdeViejo(k) ? `<strong class="ocde-aviso">Dato de ${o.anio}: tiene más de tres años.</strong> ` : "") + (OCDE_MISMA.has(k) ? `Es la misma medida que la del resto de la ficha, ${o.frase}, en ${o.unidad}. ` : `No es la misma medida que la del resto de la ficha: muestra ${o.frase}${o.unidad.startsWith("por ") ? " " : ", en "}${o.unidad}. `) + `${OCDE_NOTA[k] ? OCDE_NOTA[k] + " " : ""}La línea <span class="ocde-marca">OCDE</span> es el promedio simple de los países miembros con dato ese año. La franja violeta clara va del percentil 25 al 75: ahí está la mitad central de los países. ` +
+`Fuente: ${o.fuente || `Banco Mundial, Indicadores del Desarrollo Mundial (serie ${o.serie}), con datos de ${o.origen}`}. Son estimaciones armonizadas para comparar países y pueden diferir de las cifras nacionales de esta ficha. <a href="${RAIZ}datos/ocde_comparacion.csv" download>Descargar la comparación (CSV)</a>`;
 lineas(graf, {anim: a, data: T.ocde_comparacion.filter(d => d.indicador === k), x: "anio", y0: OCDE_Y0[k] ?? 0,
-vf: fOC(k), yf: v => loc.format(",")(v), banda: {lo: "ocde_p25", hi: "ocde_p75", lab: "Mitad central OCDE", c: css("--ocde-suave")},
-series: [{k: "argentina", lab: "Argentina", c: NAR, w: 3}, {k: "ocde_promedio", lab: "OCDE", c: css("--ocde"), w: 2.6}]});
+vf: fOC(k), yf: v => loc.format(",")(v), banda: {lo: "ocde_p25", hi: "ocde_p75", lab: tr("Mitad central OCDE"), c: css("--ocde-suave")},
+series: [{k: "argentina", lab: "Argentina", c: NAR, w: 3}, {k: "ocde_promedio", lab: tr("OCDE"), c: css("--ocde"), w: 2.6}]});
 };
 });
 const CX = (() => {
@@ -2432,7 +2450,7 @@ let SER = null, cargando = null, reloj = null;
 st.anio = null;
 const conSerie = () => SR[st.x] && SR[st.y] && Math.max(SR[st.x][0], SR[st.y][0]) < Math.min(SR[st.x][1], SR[st.y][1]);
 const anios = () => d3.range(Math.max(SR[st.x][0], SR[st.y][0]), Math.min(SR[st.x][1], SR[st.y][1]) + 1);
-const cargar = () => cargando || (cargando = d3.csv("datos/cruces_series.csv", d3.autoType).then(filas => {
+const cargar = () => cargando || (cargando = d3.csv(RAIZ + "datos/cruces_series.csv", d3.autoType).then(filas => {
 SER = {};
 filas.forEach(r => { const c = String(r.codigo_indec).padStart(2, "0"); ((SER[r.id] ||= {})[c] ||= {})[r.anio] = r.valor; });
 }, e => { cargando = null; avisar("No se pudieron cargar los datos de cada año."); throw e; }));
@@ -2809,7 +2827,7 @@ if (e.matches(".lead") && !e.hidden) revisarLargo(e); else if (vm) vm.hidden = t
 });
 art.querySelector(".tabla-datos")?.remove();
 const vt = art.querySelector(".ver-tabla");
-if (vt) { vt.setAttribute("aria-expanded", "false"); vt.querySelector(".lbl").textContent = "Ver tabla"; }
+if (vt) { vt.setAttribute("aria-expanded", "false"); vt.querySelector(".lbl").textContent = tr("Ver tabla"); }
 }
 if (foco) t.focus();
 document.getElementById(t.getAttribute("aria-controls")).querySelectorAll(".grafico[data-g]").forEach(gr => DIB[gr.dataset.g] && DIB[gr.dataset.g](!REDUCIR));
@@ -3088,6 +3106,8 @@ return [pct(s.p1), `de lo que importó la Argentina en ${H.anio} vino de ${s.lab
 "f-anios-congreso": [`${n1(AC.top[0].total)} años`, `sumó ${AC.top[0].nombre} en el Congreso desde 1983, más que cualquier otra persona`,
 `sumó ${AC.top[0].nombre}, más que cualquier otra persona`],
 };
+enIngles("CLAVE", CLAVE);
+if (IDIOMA === "en") EN.cubierto("CLAVE", [...document.querySelectorAll("article.ficha")].map(f => f.id).filter(id => CLAVE[id]));
 const ELU = R.elecciones.filter(x => x.vuelta > 0).at(-1);
 const ESP_DIP = Object.keys(CG.dip).sort((a, b) => CG.dip[b] - CG.dip[a]);
 const masMenos = (v, mas, menos) => v < 0 ? menos : mas;
@@ -3171,14 +3191,15 @@ return filas.map(r => ({mes: r.mes, [`${v.n}, ${v.u}`]: bcrValor(r), ...Object.f
 }
 };
 function tablaPropia(filas, ficha) {
-return filas.length ? tablaDatos(filas, ficha) : `<p class="tabla-nota">No hay filas para lo elegido en el gráfico.</p>`;
+return filas.length ? tablaDatos(filas, ficha) : `<p class="tabla-nota">${tr("No hay filas para lo elegido en el gráfico.")}</p>`;
 }
 function tablaDatos(filas, ficha = "") {
 const MAX = 300, todas = Object.keys(filas[0]);
 const cols = todas.includes("territorio") ? ["territorio", ...todas.filter(c => c !== "territorio" && c !== "codigo_indec")] : todas;
 const anio = c => filas.every(r => r[c] == null || (Number.isInteger(r[c]) && r[c] >= 1800 && r[c] <= 2100));
 const num = Object.fromEntries(cols.map(c => [c, filas.some(r => typeof r[c] === "number")]));
-const v = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];
+const v0 = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];
+const v = IDIOMA === "en" ? (r, c) => typeof r[c] === "string" ? EN.celda(c, r[c]) : v0(r, c) : v0;
 const vistas = filas.slice(0, MAX), esTotal = r => r.codigo_indec === "00" || /^total/i.test(String(r.territorio || ""));
 const corte = {};
 if (!/suicid|f-muertes|f-edad|f-votaciones/.test(ficha)) cols.forEach(c => {
@@ -3187,12 +3208,12 @@ const xs = vistas.filter(r => !esTotal(r) && typeof r[c] === "number").map(r => 
 if (xs.length >= 6 && new Set(xs).size > 2) corte[c] = [d3.quantile(xs, .8), d3.quantile(xs, .5)];
 });
 const clase = (r, c) => !corte[c] || typeof r[c] !== "number" || esTotal(r) ? "" : r[c] >= corte[c][0] ? " q-alto" : r[c] < corte[c][1] ? " q-bajo" : "";
-const nombreTabla = esc(document.getElementById(ficha)?.querySelector("h2, h3")?.textContent || "Datos");
-return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="Tabla: ${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
+const nombreTabla = esc(document.getElementById(ficha)?.querySelector("h2, h3")?.textContent || tr("Datos"));
+return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${tr("Tabla: ")}${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(IDIOMA === "en" ? EN.col(c) : c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
 vistas.map(r => `<tr${prov && r.codigo_indec === prov ? ' class="elegida"' : ""}>${cols.map(c => `<td${num[c] ? ` class="n${clase(r, c)}"` : ""}>${
 c === "territorio" && (NOMBRES[r.codigo_indec] || r.codigo_indec === "00") ? conBandera(r.codigo_indec, v(r, c)) : esc(v(r, c))}</td>`).join("")}</tr>`).join("") +
-`</tbody></table></div><p class="tabla-nota">${filas.length > MAX ? `Primeras ${MAX} filas de ${n0(filas.length)}. ` : ""}La tabla completa está en el CSV.` +
-(Object.keys(corte).length ? ` En cada columna de números, en azul y negrita el 20% de los valores más altos y en gris los que quedan debajo de la mitad${filas.length > MAX ? " (entre las filas que se ven)" : ""}.` : "") + `</p>`;
+`</tbody></table></div><p class="tabla-nota">${IDIOMA === "en" ? EN.f.notaTabla(filas.length, MAX, Object.keys(corte).length > 0) : (filas.length > MAX ? `Primeras ${MAX} filas de ${n0(filas.length)}. ` : "") + "La tabla completa está en el CSV." +
+(Object.keys(corte).length ? ` En cada columna de números, en azul y negrita el 20% de los valores más altos y en gris los que quedan debajo de la mitad${filas.length > MAX ? " (entre las filas que se ven)" : ""}.` : "")}</p>`;
 }
 const svgUnico = f => { const v = [...f.querySelectorAll(".grafico svg")].filter(s => s.getBoundingClientRect().width > 0 && s.viewBox?.baseVal?.width); return v.length === 1 ? v[0] : null; };
 const LEY_IMG = ".pol-ley, .clave-color, .cx-leyenda, .ix-leyenda";
@@ -3365,23 +3386,23 @@ const nombre = (csv.getAttribute("href").match(/datos\/(\w+)\.csv/) || [])[1], f
 const conTabla = propia || nombre && DIFERIDAS[nombre] || Array.isArray(filas) && filas.length > 0 && typeof filas[0] === "object" ||
 [...f.querySelectorAll(".panel-pestana[data-vieja]")].some(x => TABLA_PROPIA[x.dataset.vieja]);
 const desc = `aria-describedby="${tituloFicha.id || (tituloFicha.id = f.id + "-tit")}"`;
-const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>Cómo se calcula</a>` : "",
-!f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? "de" : "De"} dónde sale</a>` : ""]
+const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>${tr("Cómo se calcula")}</a>` : "",
+!f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? tr("de dónde sale") : tr("De dónde sale")}</a>` : ""]
 .filter(Boolean);
-if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(" y ")}</span>`);
-acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">Ver tabla</span></button>` : "") +
-`<details class="compartir"><summary class="boton chico accion"><span class="lbl">Compartir y descargar</span><span class="desp-signo" aria-hidden="true"></span></summary>` +
-`<div class="compartir-panel"><button type="button" class="boton chico accion copiar"><span class="lbl">Copiar enlace</span></button>` +
-`<button type="button" class="boton chico accion citar"><span class="lbl">Copiar cita</span></button>` +
-(f.querySelector(".grafico[data-g]") ? `<button type="button" class="boton chico accion imagen" hidden><span class="lbl">Descargar imagen</span></button>` : "") +
-(f.querySelector(".grafico[data-g]") && !NOTA_A_LA_VISTA.has(f.id) ? `<button type="button" class="boton chico accion insertar"><span class="lbl">Copiar código para insertar</span></button>` : "") +
+if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(tr(" y "))}</span>`);
+acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">${tr("Ver tabla")}</span></button>` : "") +
+`<details class="compartir"><summary class="boton chico accion"><span class="lbl">${tr("Compartir y descargar")}</span><span class="desp-signo" aria-hidden="true"></span></summary>` +
+`<div class="compartir-panel"><button type="button" class="boton chico accion copiar"><span class="lbl">${tr("Copiar enlace")}</span></button>` +
+`<button type="button" class="boton chico accion citar"><span class="lbl">${tr("Copiar cita")}</span></button>` +
+(f.querySelector(".grafico[data-g]") ? `<button type="button" class="boton chico accion imagen" hidden><span class="lbl">${tr("Descargar imagen")}</span></button>` : "") +
+(f.querySelector(".grafico[data-g]") && !NOTA_A_LA_VISTA.has(f.id) ? `<button type="button" class="boton chico accion insertar"><span class="lbl">${tr("Copiar código para insertar")}</span></button>` : "") +
 `</div></details>`;
 const panel = acc.querySelector(".compartir-panel");
 [csv, ...otrosCsv].forEach(a => {
-const lbl = a.dataset.panel && a.textContent !== "Descargar tabla (CSV)" ? a.textContent : "Descargar CSV";
+const lbl = a.dataset.panel && a.textContent !== tr("Descargar tabla (CSV)") ? a.textContent : tr("Descargar CSV");
 a.className = "boton chico accion"; a.innerHTML = `<span class="lbl">${lbl}</span>`; panel.appendChild(a);
 });
-if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="catalogo#cat-${nombre}" ${desc}><span class="lbl">Ver en el catálogo</span></a>`);
+if (EN_CATALOGO.has(nombre)) panel.insertAdjacentHTML("beforeend", `<a class="boton chico accion" href="${RAIZ}catalogo#cat-${nombre}" ${desc}><span class="lbl">${tr("Ver en el catálogo")}</span></a>`);
 pie.appendChild(acc);
 const tablaActiva = () => (([csv, ...otrosCsv].find(a => !a.hidden) || csv).getAttribute("href").match(/datos\/(\w+)\.csv/) || [])[1] || nombre;
 acc.querySelector(".ver-tabla")?.addEventListener("click", async ev => {
@@ -3394,7 +3415,7 @@ let t;
 const k = vistaDe(f), pr = TABLA_PROPIA[k];
 try { t = await (pr ? pr() : cargarTabla(tablaActiva())); } catch {
 f.querySelector(".tabla-error")?.remove();
-pie.insertAdjacentHTML("beforebegin", `<p class="nota tabla-error" role="status">No se pudo cargar la tabla. Probá de nuevo.</p>`);
+pie.insertAdjacentHTML("beforebegin", `<p class="nota tabla-error" role="status">${tr("No se pudo cargar la tabla. Probá de nuevo.")}</p>`);
 return;
 } finally { delete b.dataset.cargando; }
 f.querySelector(".tabla-error")?.remove();
@@ -3402,11 +3423,11 @@ caja = document.createElement("div"); caja.className = "tabla-datos";
 caja.innerHTML = pr ? tablaPropia(t, k) : tablaDatos(TABLA_VISTA[k] ? TABLA_VISTA[k](t) : t, k); pie.before(caja);
 }
 caja.hidden = abierta; b.setAttribute("aria-expanded", String(!abierta));
-b.querySelector(".lbl").textContent = abierta ? "Ver tabla" : "Ocultar tabla";
+b.querySelector(".lbl").textContent = abierta ? tr("Ver tabla") : tr("Ocultar tabla");
 });
 acc.querySelector(".imagen")?.addEventListener("click", ev => {
 const l = ev.currentTarget.querySelector(".lbl");
-imagenFicha(f).catch(() => { l.textContent = "No se pudo"; clearTimeout(l._t); l._t = setTimeout(() => { l.textContent = "Descargar imagen"; }, 1800); });
+imagenFicha(f).catch(() => { l.textContent = tr("No se pudo"); clearTimeout(l._t); l._t = setTimeout(() => { l.textContent = tr("Descargar imagen"); }, 1800); });
 });
 const enlace = () => {
 const vista = vistaDeFicha(f), q = [prov ? "prov=" + prov : "", vista ? "vista=" + vista : ""].filter(Boolean).join("&");
@@ -3423,15 +3444,15 @@ ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta
 try { ok = document.execCommand("copy"); } catch (_) {}
 ta.remove();
 }
-cambiar(ok ? listo : "No se pudo copiar"); avisar(ok ? listo : "No se pudo copiar");
+cambiar(ok ? listo : tr("No se pudo copiar")); avisar(ok ? listo : tr("No se pudo copiar"));
 clearTimeout(lbl._t); lbl._t = setTimeout(() => cambiar(normal), 1800);
 };
-acc.querySelector(".copiar").addEventListener("click", () => copiar(enlace(), ".copiar", "Enlace copiado", "Copiar enlace"));
-acc.querySelector(".citar").addEventListener("click", () => copiar(citaFicha(f, enlace()), ".citar", "Cita copiada", "Copiar cita"));
+acc.querySelector(".copiar").addEventListener("click", () => copiar(enlace(), ".copiar", tr("Enlace copiado"), tr("Copiar enlace")));
+acc.querySelector(".citar").addEventListener("click", () => copiar(citaFicha(f, enlace()), ".citar", tr("Cita copiada"), tr("Copiar cita")));
 acc.querySelector(".insertar")?.addEventListener("click", () => {
 const e = enlace(), i = e.indexOf("#"), u = e.slice(0, i) + (e.slice(0, i).includes("?") ? "&" : "?") + "insertar" + e.slice(i);
 copiar(`<iframe src="${u}" title="${tituloFicha.textContent.replace(/"/g, "&quot;")} (Datina)" width="100%" height="900" style="border:0" loading="lazy"></iframe>`,
-".insertar", "Código copiado", "Copiar código para insertar");
+".insertar", tr("Código copiado"), tr("Copiar código para insertar"));
 });
 });
 document.querySelectorAll(".tema:not(.herramienta) > article.ficha:not(.ancha)").forEach(f => {
@@ -3520,7 +3541,7 @@ const sobra = lead.scrollHeight > (LINEAS_VER + 1.2) * linea;
 lead.classList.toggle("plegado", sobra);
 let b = lead.nextElementSibling?.classList.contains("ver-mas") ? lead.nextElementSibling : null;
 if (sobra && !b) {
-b = document.createElement("button"); b.type = "button"; b.className = "enlace ver-mas"; b.textContent = "Ver más";
+b = document.createElement("button"); b.type = "button"; b.className = "enlace ver-mas"; b.textContent = tr("Ver más");
 b.setAttribute("aria-expanded", "false");
 lead.after(b);
 b.addEventListener("click", () => alternarLargo(lead, b));
@@ -3530,7 +3551,7 @@ if (b) b.hidden = !sobra;
 function alternarLargo(lead, b) {
 const abrir = !lead.classList.contains("abierto"), desde = lead.getBoundingClientRect().height;
 lead.classList.toggle("abierto", abrir); lead.classList.toggle("plegado", !abrir);
-b.textContent = abrir ? "Ver menos" : "Ver más"; b.setAttribute("aria-expanded", String(abrir));
+b.textContent = abrir ? tr("Ver menos") : tr("Ver más"); b.setAttribute("aria-expanded", String(abrir));
 if (REDUCIR) return;
 const hasta = lead.getBoundingClientRect().height;
 lead.animate([{height: desde + "px"}, {height: hasta + "px"}], {duration: 250, easing: "cubic-bezier(.23,1,.32,1)"});
@@ -3663,6 +3684,7 @@ d:T.auh_provincias.filter(r => r.codigo_indec !== "00"), k:"cada_100_menores", p
 ...(DS ? [{id:"f-desempleo", g:"social", lab:"Seguro de desempleo", veces:true, det:`beneficiarios cada 1.000 habitantes, ${MESES[DS.prov_mes - 1]} de ${DS.prov_anio}`,
 d:T.prestacion_desempleo_provincias.filter(r => r.codigo_indec !== "00"), k:"cada_1000_habitantes", pais:DS.pais_1000, f:n1}] : []),
 ];
+if (IDIOMA === "en") { const m = {}; enIngles("INDP", m); INDP.forEach(c => { const e = m[c.id + "|" + c.k]; if (e) Object.assign(c, e, {en: true}); }); }
 const PERFIL_PROV = {tiras() {}, pintar() {}};
 parte("provincia");
 const PREG = [
@@ -3919,7 +3941,7 @@ const q = st(ent.value);
 lista.querySelectorAll("li").forEach(li => { li.hidden = !!q && !st(li.textContent).includes(q); });
 const n = visibles().length;
 lista.classList.toggle("filtrada", !!q);
-aviso.textContent = !q ? "" : n ? `${n === 1 ? "Queda 1 jurisdicción" : `Quedan ${n} jurisdicciones`}` : "Ninguna jurisdicción coincide";
+aviso.textContent = !q ? "" : n ? (n === 1 ? tr("Queda 1 jurisdicción") : tr("Quedan {n} jurisdicciones").replace("{n}", n)) : tr("Ninguna jurisdicción coincide");
 caja.classList.toggle("sin-nada", !!q && !n);
 });
 ent.addEventListener("keydown", ev => {
@@ -3954,7 +3976,7 @@ const CLAVE_LAT = "datina.lateral.v1";
 const plegar = (no, guardar) => {
 sec.classList.toggle("lateral-plegada", no);
 btn.setAttribute("aria-expanded", String(!no));
-btn.querySelector(".lat-btn-txt").textContent = no ? "Mostrar el índice" : "Ocultar el índice";
+btn.querySelector(".lat-btn-txt").textContent = no ? tr("Mostrar el índice") : tr("Ocultar el índice");
 if (guardar) try { localStorage.setItem(CLAVE_LAT, no ? "plegada" : "abierta"); } catch (_) {}
 };
 let guardada = null;
@@ -4009,18 +4031,18 @@ return `<span class="c-ico anillo" aria-hidden="true" data-e="${e}"><svg viewBox
 };
 document.querySelectorAll(".destacado[data-clave], .dd-dato[data-clave]").forEach(a => {
 const id = a.dataset.clave, c = CLAVE[id];
+if (IDIOMA === "en" && c) EN.cubierto("CLAVE", [id]);
 if (!c) { if (a.classList.contains("dd-dato")) a.hidden = true; return; }
-const [, num, resto] = String(c[0]).match(/^((?:N\.º )?[+\u2212-]?[\d.,]+%?(?: mil millones| millones| mil)?)\s*(.*)$/) || [, c[0], ""];
+const [, num, resto] = String(c[0]).match(/^((?:N\.º |US\$)?[+\u2212-]?[\d.,]+%?(?: mil millones| millones| mil| thousand| million| billion)?)\s*(.*)$/) || [, c[0], ""];
 const fecha = a.classList.contains("dd-dato") && FECHA_DD[id];
 a.querySelector(".c-num").innerHTML = a.classList.contains("destacado") ? icoDest(id) + `<span class="c-cifra">${num}</span>` : num;
 a.querySelector(".c-txt").innerHTML = (resto ? resto + " " : "") + c[1] + (fecha ? `. ${fecha()}` : "");
 });
 const RANGO_DEST = {
-"f-esperanza": [() => T.esperanza_vida_provincias, "total", v => n1(v), " años", "Por provincia", () => "Por provincia, en años"],
-"f-salarios": [() => T.salarios_provincias, "salario", v => n2(v / 1e6), " millones de pesos", "Por provincia", () => "Por provincia, millones de pesos"],
-"f-homicidios": [() => T.homicidios_provincias, "tasa_3", n1, "", `Por provincia, en promedio de ${SG.hom3_desde} a ${SG.anio}`,
-() => `Promedio de ${SG.hom3_desde} a ${SG.anio}`],
-"f-combustibles": [() => T.combustibles_provincias, "nafta", n0, " pesos", "Por provincia", () => "Por provincia, pesos por litro"],
+"f-esperanza": [() => T.esperanza_vida_provincias, "total", v => n1(v)],
+"f-salarios": [() => T.salarios_provincias, "salario", v => n2(v / 1e6)],
+"f-homicidios": [() => T.homicidios_provincias, "tasa_3", n1],
+"f-combustibles": [() => T.combustibles_provincias, "nafta", n0],
 };
 const APOYO_DEST = {
 "f-desocupacion": () => `En el ${DSO.ultimo}, ${pct(DSO.pais_ultimo)}` + (DSO.pais_anio_antes != null ? `, contra ${pct(DSO.pais_anio_antes)} un año antes.` : "."),
@@ -4031,32 +4053,50 @@ const APOYO_DEST = {
 "f-sin-condena": () => `En ${SG.sn_ini} era ${pct(SG.sn_sin_ini)}.`,
 "f-ant-bases": () => `Según COMNAP, en ${ANT.comnap_fecha}${ANT.anual_top === "Argentina" ? ", ningún otro país tenía tantas abiertas todo el año" : ""}.`,
 };
+enIngles("APOYO_DEST", APOYO_DEST);
 const destSem = t => String(t).replace(/^primer semestre de /, "1.er sem. ").replace(/^segundo semestre de /, "2.º sem. ");
 const destTrim = t => String(t).replace(/^(primer|segundo|tercer|cuarto) trimestre de /, (m, o) => ({primer: "1.er", segundo: "2.º", tercer: "3.er", cuarto: "4.º"})[o] + " trim. ");
 const destMes = t => String(t).replace(/^([a-zé]+) de (\d{4})$/, (m, mes, a) => `${mes.slice(0, 3)}. ${a}`);
+const TXD = textosDe("destacados", {
+rango: {"f-esperanza": [" años", "Por provincia", () => "Por provincia, en años"],
+"f-salarios": [" millones de pesos", "Por provincia", () => "Por provincia, millones de pesos"],
+"f-homicidios": ["", `Por provincia, en promedio de ${SG.hom3_desde} a ${SG.anio}`, () => `Promedio de ${SG.hom3_desde} a ${SG.anio}`],
+"f-combustibles": [" pesos", "Por provincia", () => "Por provincia, pesos por litro"]},
+nom: s => s,
+nacimientos: "Nacimientos registrados", pobreza: "Personas bajo la línea de pobreza", desocupacion: "Desocupación en un trimestre",
+jueces: "Cargos sin juez titular", sinCondena: "Personas presas sin condena", bases: "Cuándo funcionan", todoElAnio: "Todo el año", verano: "Solo en verano",
+resto: "Resto del país", sem: destSem, trim: destTrim, fecha: mayus, maximo: s => `${s}, el máximo`,
+petroleoTit: (desde, hasta) => `De ${destMes(desde)} a ${destMes(hasta)}`,
+petroleo: fp => `El ${pct(PG.top_pct)} salió de ${PG.top} entre ${PG.v_desde} y ${PG.v_hasta}.` + (!NOMBRES[prov] || fp?.territorio === PG.top ? "" :
+fp && fp.pct_pet_pais > 0 ? ` ${NOMBRES[prov]}: ${pct(fp.pct_pet_pais)}.` : ` ${NOMBRES[prov]} no produce petróleo.`),
+rango_frase: (ini, u, f, k, lo, hi, fp) => `${ini}, de ${f(lo[k])}${u} en ${lo.territorio} a ${f(hi[k])} en ${hi.territorio}.` +
+(fp && fp !== lo && fp !== hi ? ` ${fp.territorio}: ${f(fp[k])}.` : ""),
+rotulo: (i, n, total) => n === 1 ? `Dato ${i + 1} de ${total}` : `Datos ${i + 1} a ${Math.min(i + n, total)} de ${total}`,
+cuenta: (i, total) => `${i + 1} de ${total}`,
+});
 const FILAS_DEST = {
-"f-nacimientos": () => ({tit: "Nacimientos registrados", filas: [{n: String(nac.anio_pico), v: nac.pico, x: n0(nac.pico)}, {n: String(nac.anio_ult), v: nac.n_ult, x: n0(nac.n_ult)}]}),
-"f-pobreza": () => ({tit: "Personas bajo la línea de pobreza", filas: [{n: `${destSem(R.pobreza.max_sem)}, el máximo`, v: R.pobreza.max, x: pct(R.pobreza.max)},
-{n: destSem(R.pobreza.sem_prev), v: R.pobreza.pob_prev, x: pct(R.pobreza.pob_prev)}]}),
-"f-desocupacion": () => ({tit: "Desocupación en un trimestre", filas: [
-...(DSO.pais_anio_antes != null ? [{n: destTrim(DSO.ultimo.replace(/\d{4}$/, a => a - 1)), v: DSO.pais_anio_antes, x: pct(DSO.pais_anio_antes)}] : []),
-{n: destTrim(DSO.ultimo), v: DSO.pais_ultimo, x: pct(DSO.pais_ultimo)}]}),
-"f-jueces-federales": () => ({tit: "Cargos sin juez titular", filas: [{n: mayus(R.justicia.federal.fecha_ant), v: R.justicia.federal.pct_sin_titular_ant, x: pct(R.justicia.federal.pct_sin_titular_ant)},
-{n: mayus(R.justicia.federal.fecha), v: R.justicia.federal.pct_sin_titular, x: pct(R.justicia.federal.pct_sin_titular)}]}),
-"f-sin-condena": () => ({tit: "Personas presas sin condena", filas: [{n: String(SG.sn_ini), v: SG.sn_sin_ini, x: pct(SG.sn_sin_ini)}, {n: String(SG.sn_anio), v: SG.sn_sin, x: pct(SG.sn_sin)}]}),
-"f-ant-bases": () => ({tit: "Cuándo funcionan", filas: [{e: "❄️", n: "Todo el año", v: ANT.arg_anual, x: n0(ANT.arg_anual)}, {e: "☀️", n: "Solo en verano", v: ANT.arg_verano, x: n0(ANT.arg_verano)}]}),
+"f-nacimientos": () => ({tit: TXD.nacimientos, filas: [{n: String(nac.anio_pico), v: nac.pico, x: n0(nac.pico)}, {n: String(nac.anio_ult), v: nac.n_ult, x: n0(nac.n_ult)}]}),
+"f-pobreza": () => ({tit: TXD.pobreza, filas: [{n: TXD.maximo(TXD.sem(R.pobreza.max_sem)), v: R.pobreza.max, x: pct(R.pobreza.max)},
+{n: TXD.sem(R.pobreza.sem_prev), v: R.pobreza.pob_prev, x: pct(R.pobreza.pob_prev)}]}),
+"f-desocupacion": () => ({tit: TXD.desocupacion, filas: [
+...(DSO.pais_anio_antes != null ? [{n: TXD.trim(DSO.ultimo.replace(/\d{4}$/, a => a - 1)), v: DSO.pais_anio_antes, x: pct(DSO.pais_anio_antes)}] : []),
+{n: TXD.trim(DSO.ultimo), v: DSO.pais_ultimo, x: pct(DSO.pais_ultimo)}]}),
+"f-jueces-federales": () => ({tit: TXD.jueces, filas: [{n: TXD.fecha(R.justicia.federal.fecha_ant), v: R.justicia.federal.pct_sin_titular_ant, x: pct(R.justicia.federal.pct_sin_titular_ant)},
+{n: TXD.fecha(R.justicia.federal.fecha), v: R.justicia.federal.pct_sin_titular, x: pct(R.justicia.federal.pct_sin_titular)}]}),
+"f-sin-condena": () => ({tit: TXD.sinCondena, filas: [{n: String(SG.sn_ini), v: SG.sn_sin_ini, x: pct(SG.sn_sin_ini)}, {n: String(SG.sn_anio), v: SG.sn_sin, x: pct(SG.sn_sin)}]}),
+"f-ant-bases": () => ({tit: TXD.bases, filas: [{e: "❄️", n: TXD.todoElAnio, v: ANT.arg_anual, x: n0(ANT.arg_anual)}, {e: "☀️", n: TXD.verano, v: ANT.arg_verano, x: n0(ANT.arg_verano)}]}),
 "f-petroleo": () => {
 const fp = NOMBRES[prov] && prov !== COD_PROV[PG.top] && T.hidrocarburos_provincias.find(x => x.codigo_indec === prov);
-return {tit: `De ${destMes(PG.v_desde)} a ${destMes(PG.v_hasta)}`, filas: [{c: COD_PROV[PG.top], n: PG.top, v: PG.top_pct, x: pct(PG.top_pct)},
-...(fp && fp.pct_pet_pais > 0 ? [{c: prov, n: NOMBRES[prov], v: fp.pct_pet_pais, x: pct(fp.pct_pet_pais), elegida: true}] : []),
-{c: "00", n: "Resto del país", v: 100 - PG.top_pct - (fp && fp.pct_pet_pais > 0 ? fp.pct_pet_pais : 0),
+return {tit: TXD.petroleoTit(PG.v_desde, PG.v_hasta), filas: [{c: COD_PROV[PG.top], n: TXD.nom(PG.top), v: PG.top_pct, x: pct(PG.top_pct)},
+...(fp && fp.pct_pet_pais > 0 ? [{c: prov, n: TXD.nom(NOMBRES[prov]), v: fp.pct_pet_pais, x: pct(fp.pct_pet_pais), elegida: true}] : []),
+{c: "00", n: TXD.resto, v: 100 - PG.top_pct - (fp && fp.pct_pet_pais > 0 ? fp.pct_pet_pais : 0),
 x: pct(100 - PG.top_pct - (fp && fp.pct_pet_pais > 0 ? fp.pct_pet_pais : 0))}]};
 },
 };
 const filasRango = id => {
-const [tabla, k, f, , , tit] = RANGO_DEST[id], filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
+const [tabla, k, f] = RANGO_DEST[id], tit = TXD.rango[id][2], filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
 const lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
-return {tit: tit(), filas: [lo, ...(fp && fp !== lo && fp !== hi ? [fp] : []), hi].map(x => ({c: x.codigo_indec, n: x.territorio, v: x[k], x: f(x[k]), elegida: x === fp}))};
+return {tit: tit(), filas: [lo, ...(fp && fp !== lo && fp !== hi ? [fp] : []), hi].map(x => ({c: x.codigo_indec, n: TXD.nom(x.territorio), v: x[k], x: f(x[k]), elegida: x === fp}))};
 };
 const filasHTML = o => {
 const max = Math.max(...o.filas.map(f => f.v));
@@ -4075,18 +4115,16 @@ if (o && o.filas.length > 1 && o.filas.every(f => f.v != null && isFinite(f.v)) 
 el.innerHTML = filasHTML(o); el.classList.add("con-filas"); return;
 }
 el.classList.remove("con-filas");
-if (APOYO_DEST[id]) { el.textContent = APOYO_DEST[id](); return; }
+if (APOYO_DEST[id]) { if (IDIOMA === "en") EN.cubierto("APOYO_DEST", [id]); el.textContent = APOYO_DEST[id](); return; }
 if (id === "f-petroleo") {
 const fp = NOMBRES[prov] && T.hidrocarburos_provincias.find(x => x.codigo_indec === prov);
-el.textContent = `El ${pct(PG.top_pct)} salió de ${PG.top} entre ${PG.v_desde} y ${PG.v_hasta}.` + (!NOMBRES[prov] || fp?.territorio === PG.top ? "" :
-fp && fp.pct_pet_pais > 0 ? ` ${NOMBRES[prov]}: ${pct(fp.pct_pet_pais)}.` : ` ${NOMBRES[prov]} no produce petróleo.`);
+el.textContent = TXD.petroleo(fp);
 return;
 }
 if (!r) return;
-const [tabla, k, f, u, ini] = r, filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
+const [tabla, k, f] = r, [u, ini] = TXD.rango[id], filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
 const lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
-el.textContent = `${ini}, de ${f(lo[k])}${u} en ${lo.territorio} a ${f(hi[k])} en ${hi.territorio}.` +
-(fp && fp !== lo && fp !== hi ? ` ${fp.territorio}: ${f(fp[k])}.` : "");
+el.textContent = TXD.rango_frase(ini, u, f, k, lo, hi, fp);
 });
 }
 if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarProv.push(pintarRangos); }
@@ -4098,13 +4136,13 @@ let actual = 0, moviendo = false, reubicando = 0;
 const porVez = () => { const paso = datos[1].offsetLeft - datos[0].offsetLeft; return paso > 0 ? Math.max(1, Math.round(pista.clientWidth / paso)) : 1; };
 const tandas = () => Math.ceil(datos.length / porVez());
 const posicion = i => Math.min(datos[i].offsetLeft - datos[0].offsetLeft, pista.scrollWidth - pista.clientWidth);
-const rotulo = i => porVez() === 1 ? `Dato ${i + 1} de ${datos.length}` : `Datos ${i + 1} a ${Math.min(i + porVez(), datos.length)} de ${datos.length}`;
+const rotulo = i => TXD.rotulo(i, porVez(), datos.length);
 const marcar = (i, avisar) => {
 const n = porVez(); actual = i;
 [...puntos.children].forEach((b, t) => b.setAttribute("aria-current", String(t === Math.floor(i / n))));
 datos.forEach((d, k) => { const ve = k >= i && k < i + n; d.tabIndex = ve ? 0 : -1; if (ve) d.removeAttribute("aria-hidden"); else d.setAttribute("aria-hidden", "true"); });
 if (document.activeElement?.closest?.(".destacado")?.getAttribute("aria-hidden")) datos[i].focus({preventScroll: true});
-cuenta.textContent = `${i + 1} de ${datos.length}`;
+cuenta.textContent = TXD.cuenta(i, datos.length);
 if (avisar) estado.textContent = `${rotulo(i)}: ${datos.slice(i, i + n).map(d => d.querySelector(".c-preg").textContent).join(" ")}`;
 };
 const ir = n => {
@@ -4350,7 +4388,12 @@ setInterval(() => { if (document.visibilityState === "visible") pedir(); }, 6000
 }
 }
 const estado = document.getElementById("estado");
-if (estado) estado.innerHTML = [`${NFICHAS} fichas`, "24 jurisdicciones", `${SITIO.articulos.length} artículos`].map(t => `<span>${t}</span>`).join(" ");
+if (estado) estado.innerHTML = (IDIOMA === "en" ? EN.f.estado(NFICHAS, SITIO.articulos.length) : [`${NFICHAS} fichas`, "24 jurisdicciones", `${SITIO.articulos.length} artículos`])
+.map(t => `<span>${t}</span>`).join(" ");
+document.querySelectorAll("a.idioma-btn").forEach(a => {
+const base = a.getAttribute("href").split(/[?#]/)[0], poner = () => { a.href = base + location.search + location.hash; };
+["pointerdown", "focus", "click"].forEach(ev => a.addEventListener(ev, poner));
+});
 document.querySelectorAll('a[href^="#"]').forEach(a => { const u = destinoDe(a.getAttribute("href")); if (u) a.href = u; });
 document.addEventListener("click", ev => {
 const a = ev.target.closest?.('a[href^="#"]');
@@ -4373,20 +4416,21 @@ const ids = new Set([...sec.querySelectorAll("article.ficha")].map(f => f.id)), 
 const indp = INDP.filter(c => ids.has(c.id));
 if (prov && NOMBRES[prov]) indp.forEach(c => {
 const fila = ids.has(c.id) && c.d.find(d => d.codigo_indec === prov); if (!fila) return;
+if (IDIOMA === "en" && !c.en) enFalta(`INDP ${c.id}|${c.k}`);
 conProv.add(c.id);
 const orden = [...c.d].sort((a, b) => b[c.k] - a[c.k]).findIndex(d => d.codigo_indec === prov) + 1;
-tarjetas.push(`<a class="tarjeta cifra prov" href="#${c.id}" data-k="p:${INDP.indexOf(c)}"><span class="c-lab">${NOMBRES[prov]}</span><span class="c-num">${c.f(fila[c.k])}</span>` +
-`<span class="c-txt">${c.lab}: ${c.det}.${c.pais == null ? "" : ` País: ${c.f(c.pais)}.`} ${puestoTxt(orden, c.d.length)}.</span>` +
+tarjetas.push(`<a class="tarjeta cifra prov" href="#${c.id}" data-k="p:${INDP.indexOf(c)}"><span class="c-lab">${IDIOMA === "en" ? EN.nom(NOMBRES[prov]) : NOMBRES[prov]}</span><span class="c-num">${c.f(fila[c.k])}</span>` +
+`<span class="c-txt">${c.lab}: ${c.det}.${c.pais == null ? "" : ` ${tr("País")}: ${c.f(c.pais)}.`} ${puestoTxt(orden, c.d.length)}.</span>` +
 (notaDist(c, prov) ? `<span class="c-aclara">${notaDist(c, prov)}</span>` : "") + `</a>`);
 });
 const pais = orden.map(k => k.startsWith("x-") ? EXTRA[k] && {k, id: EXTRA[k][0], n: EXTRA[k][1], t: EXTRA[k][2], prov: EXTRA[k][3]} : CLAVE[k] && {k, id: k, n: CLAVE[k][0], t: CLAVE[k][1], prov: true})
 .filter(c => c && ids.has(c.id) && !(c.prov && conProv.has(c.id)));
 const lugar = conProv.size ? 5 - tarjetas.length : indp.length ? 4 : 5;
-const marca = conProv.size ? `<span class="c-lab">Todo el país</span>` : "";
+const marca = conProv.size ? `<span class="c-lab">${tr("Todo el país")}</span>` : "";
 pais.slice(0, Math.max(0, lugar)).forEach(c => tarjetas.push(`<a class="tarjeta cifra" href="#${c.id}" data-k="${c.k}">${marca}<span class="c-num">${c.n}</span><span class="c-txt">${c.t}</span></a>`));
 if (!conProv.size && indp.length)
-tarjetas.push(`<a class="tarjeta cifra invita" href="provincia"><span class="c-lab">Tu provincia</span><span class="c-txt">Elegí una provincia para ver sus datos de esta sección junto a los del país.</span></a>`);
-(intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>En cifras</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
+tarjetas.push(`<a class="tarjeta cifra invita" href="${RAIZ}provincia"><span class="c-lab">${tr("Tu provincia")}</span><span class="c-txt">${tr("Elegí una provincia para ver sus datos de esta sección junto a los del país.")}</span></a>`);
+(intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>${tr("En cifras")}</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
 }
 };
 const semCorto = r => `${r.semestre === 1 ? "1.er" : "2.º"} sem. ${r.anio}`;
@@ -4506,6 +4550,8 @@ T.envejecimiento_pais.filter(r => (r.anio - T.envejecimiento_pais[0].anio) % 2 =
 "f-yerba": () => serieM("Yerba mate que despacharon los molinos, en millones de kilos por año", T.yerba_molino.map(r => [r.anio, r.millones_kg]), n1),
 "f-clima": () => serieM("Desvío de la temperatura media anual respecto del promedio de 1991 a 2020, en °C", T.clima_desvio.map(r => [r.anio, r.desvio_temperatura]), grados, 10, cu.cl_max_anio),
 };
+if (IDIOMA === "en") { const m = {}; enIngles("SERIE_CIFRA", m); Object.keys(SERIE_CIFRA).forEach(id => { const f = SERIE_CIFRA[id];
+SERIE_CIFRA[id] = () => { const o = f(); if (!o) return o; if (!(id in m)) enFalta(`SERIE_CIFRA ${id}`); return {...o, tit: m[id]}; }; }); }
 const miniIndp = i => { const c = INDP[i]; return c && provM(`${c.lab}: ${c.det}`, c.d, c.k, c.pais, c.f); };
 function htmlMini(o) {
 const W = 252, H = 92, top = 16, base = H - 16, esc2 = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
@@ -4516,9 +4562,11 @@ const y = v => base - (v - lo + pad) / (hi - lo + 2 * pad) * (base - top);
 const barras = d.map((x, i) => `<circle cx="${(6 + i * paso).toFixed(1)}" cy="${y(x.v).toFixed(1)}" r="${x.c === prov ? 4.5 : 3}" class="${x.c === prov ? "mini-hl" : "mini-b"}"/>`).join("");
 const linea = o.pais == null ? "" : `<line x1="0" x2="${W}" y1="${y(o.pais).toFixed(1)}" y2="${y(o.pais).toFixed(1)}" class="mini-pais"/>`;
 const elegida = prov && d.find(x => x.c === prov);
-const pie = `Más alto: ${esc2(NOMBRES[d[0].c])} (${o.f(d[0].v)}). Más bajo: ${esc2(NOMBRES[d[n - 1].c])} (${o.f(d[n - 1].v)}).` +
+const pie = IDIOMA === "en" ? esc2(EN.f.miniPie(EN.nom(NOMBRES[d[0].c]), o.f(d[0].v), EN.nom(NOMBRES[d[n - 1].c]), o.f(d[n - 1].v), o.pais != null ? o.f(o.pais) : null, !!linea,
+elegida ? EN.nom(NOMBRES[prov]) : null, elegida ? o.f(elegida.v) : null))
+: `Más alto: ${esc2(NOMBRES[d[0].c])} (${o.f(d[0].v)}). Más bajo: ${esc2(NOMBRES[d[n - 1].c])} (${o.f(d[n - 1].v)}).` +
 (o.pais != null ? ` País: ${o.f(o.pais)}${linea ? ", la línea punteada" : ""}.` : "") + (elegida ? ` En amarillo, ${esc2(NOMBRES[prov])} (${o.f(elegida.v)}).` : "");
-return `<span class="mini-tit">${esc2(o.tit)}. Las 24 jurisdicciones, de mayor a menor</span><svg class="mini" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${barras}${linea}</svg><span class="mini-pie">${pie}</span>`;
+return `<span class="mini-tit">${esc2(o.tit)}${tr(". Las 24 jurisdicciones, de mayor a menor")}</span><svg class="mini" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${barras}${linea}</svg><span class="mini-pie">${pie}</span>`;
 }
 const d = o.d, n = d.length, g = 4, bw = (W - g * (n - 1)) / n, hi = o.hl != null ? Math.max(0, d.findIndex(x => String(x[0]) === String(o.hl))) : n - 1;
 const max = Math.max(0, d3.max(d, x => x[1])), min = Math.min(0, d3.min(d, x => x[1])), y = v => base - (v - min) / (max - min || 1) * (base - top);
@@ -4686,7 +4734,7 @@ sale += esc(c);
 });
 return sale + (dentro ? "</mark>" : "");
 };
-const opcion = (d, id) => `<a href="${d.u}" id="${id}" role="option" tabindex="-1" aria-selected="false"${d.r ? ' class="busca-resp"' : ""}>` +
+const opcion = (d, id) => `<a href="${enlaceIdioma(d.u)}" id="${id}" role="option" tabindex="-1" aria-selected="false"${d.r ? ' class="busca-resp"' : ""}>` +
 (d.sm ? `<small>${esc(d.sm)}</small>` : "") + (d.r ? cuerpoResp(d.r) : d.c ? conBandera(d.c, d.t) : `<span>${resaltar(d.t)}</span>`) + "</a>";
 const ALIAS_PROV = [["caba", "02"], ["capital federal", "02"], ["ciudad de buenos aires", "02"], ["ciudad autonoma", "02"],
 ["provincia de buenos aires", "06"], ["pba", "06"]];
@@ -4737,14 +4785,14 @@ if (!d) d = IDX.filter(sirve).map(x => ({x, p: pun(x)})).filter(r => r.p).sort((
 if (!d && sirve(hall[0]) && tema.some(w => hall[0].tt.includes(w))) d = hall[0];
 if (!d) return null;
 const fuente = FUENTE[d.f] || "";
-if (!c) return {t: CLAVE[d.f][0] + " " + CLAVE[d.f][1], g: "Respuesta rápida", sm: d.sm, u: d.u, r: {cifra: CLAVE[d.f][0], texto: CLAVE[d.f][1] + ".", fuente}};
+if (!c) return {t: CLAVE[d.f][0] + " " + CLAVE[d.f][1], g: tr("Respuesta rápida"), sm: d.sm, u: d.u, r: {cifra: CLAVE[d.f][0], texto: CLAVE[d.f][1] + ".", fuente}};
 const parecido = e => tema.filter(w => st(e.lab + " " + e.det).includes(w)).length;
 const e = INDP.filter(x => x.id === d.f && x.d).reduce((a, b) => parecido(b) > parecido(a) ? b : a);
 const v = e.d.find(r => r.codigo_indec === c)?.[e.k];
 if (v == null) return null;
 const cifra = e.f(v), det = cifra.endsWith("%") ? e.det.replace(/^%\s*/, "") : e.det, nota = notaDist(e, c).replace(/\.$/, "");
-return {t: `${NOMBRES[c]}: ${cifra} ${det}`, g: "Respuesta rápida", sm: e.lab, u: d.u,
-r: {c, cifra, texto: `${det}${nota ? ` (${nota})` : ""}. País: ${e.f(e.pais)}.`, fuente}};
+return {t: `${IDIOMA === "en" ? EN.nom(NOMBRES[c]) : NOMBRES[c]}: ${cifra} ${det}`, g: tr("Respuesta rápida"), sm: e.lab, u: d.u,
+r: {c, cifra, texto: `${det}${nota ? ` (${nota})` : ""}. ${tr("País")}: ${e.f(e.pais)}.`, fuente}};
 };
 const cuerpoResp = r => `<span>${r.c ? conBandera(r.c, NOMBRES[r.c]) + ": " : ""}<b>${esc(r.cifra)}</b> ${esc(r.texto)}</span>` +
 (r.fuente ? `<span class="busca-fuente">${esc(r.fuente)}</span>` : "");
@@ -4753,15 +4801,15 @@ const grupos = [];
 ds.forEach(d => { let g = grupos.find(x => x.n === d.g); if (!g) grupos.push(g = {n: d.g, ds: []}); g.ds.push(d); });
 let i = 0;
 res.innerHTML = grupos.map((g, k) => `<div role="group" aria-labelledby="${base}-g${k}"><p class="busca-grupo" id="${base}-g${k}" role="presentation">` +
-`${esc(g.n)}</p>` + g.ds.map(d => opcion(d, `${base}-o${i++}`)).join("") + "</div>").join("");
+`${esc(IDIOMA === "en" ? EN.UI[g.n] || g.n : g.n)}</p>` + g.ds.map(d => opcion(d, `${base}-o${i++}`)).join("") + "</div>").join("");
 };
-const ejemplos = () => SITIO.ejemplos.filter(([id]) => paginaDe(id)).map(([id, q]) => ({t: q, g: "Preguntas de ejemplo", u: ir(id, "#" + id)}));
+const ejemplos = () => SITIO.ejemplos.filter(([id]) => paginaDe(id)).map(([id, q]) => ({t: q, g: tr("Preguntas de ejemplo"), u: ir(id, "#" + id)}));
 const buscar = (ent, res, est, base) => {
 const texto = ent.value.trim(), pal = st(texto).split(/\s+/).filter(Boolean);
 PAL = pal;
 if (!IDX) armar();
 if (!pal.length) {
-pintar(res, [...ejemplos(), ...IDX.filter(d => d.sm === "Artículo").slice(0, 4).map(d => ({...d, g: "Para empezar"}))], base);
+pintar(res, [...ejemplos(), ...IDX.filter(d => d.sm === "Artículo").slice(0, 4).map(d => ({...d, g: tr("Para empezar")}))], base);
 est.textContent = "";
 return;
 }
@@ -4773,24 +4821,24 @@ return en.length * 3 + 2 * pal.filter(w => d.tt.includes(w)).length + (d.sec || 
 let hall = IDX.map(d => ({d, p: puntaje(d, true)})).filter(r => r.p);
 if (!hall.length) hall = IDX.map(d => ({d, p: puntaje(d, false)})).filter(r => r.p);
 hall = hall.sort((a, b) => b.p - a.p).slice(0, 8).map(r => r.d);
-const aIA = g => ({t: `Preguntarles a los datos: «${texto}»`, g, u: "consulta-ia?q=" + encodeURIComponent(texto.slice(0, 400))});
-if (SITIO.ia && hall.length && pal.length >= 3) hall.push(aIA("Consultas con IA"));
+const aIA = g => ({t: IDIOMA === "en" ? `Ask the data: “${texto}”` : `Preguntarles a los datos: «${texto}»`, g, u: "consulta-ia?q=" + encodeURIComponent(texto.slice(0, 400))});
+if (SITIO.ia && hall.length && pal.length >= 3) hall.push(aIA(tr("Consultas con IA")));
 const rr = respuesta(texto, hall);
 if (rr) hall.unshift(rr);
 if (hall.length) {
 pintar(res, hall, base);
-est.textContent = (rr ? `Respuesta rápida: ${rr.t}. ` : "") +
+est.textContent = IDIOMA === "en" ? EN.f.buscaEstado(rr && rr.t, hall.length) : (rr ? `Respuesta rápida: ${rr.t}. ` : "") +
 (hall.length === 1 ? "1 resultado. Enter para abrirlo." : `${hall.length} resultados. Flechas para recorrerlos, Enter para abrir.`);
 } else {
-const g = `Nada coincide con «${texto}»`;
-pintar(res, [{t: `Buscar «${texto}» en el catálogo de datos`, g, u: "catalogo?q=" + encodeURIComponent(texto)},
-...(SITIO.ia ? [aIA(g)] : []), {t: "Ver todos los temas", g, u: "./#secciones"}, ...ejemplos()], base);
-est.textContent = `${g}. La lista ofrece buscar en el catálogo de datos, ${SITIO.ia ? "preguntarles a los datos con IA, " : ""}ver los temas o abrir una pregunta de ejemplo.`;
+const g = IDIOMA === "en" ? `Nothing matches “${texto}”` : `Nada coincide con «${texto}»`;
+pintar(res, [{t: IDIOMA === "en" ? `Search for “${texto}” in the Data catalog` : `Buscar «${texto}» en el catálogo de datos`, g, u: "catalogo?q=" + encodeURIComponent(texto)},
+...(SITIO.ia ? [aIA(g)] : []), {t: tr("Ver todos los temas"), g, u: "./#secciones"}, ...ejemplos()], base);
+est.textContent = IDIOMA === "en" ? EN.f.buscaNada(g, SITIO.ia) : `${g}. La lista ofrece buscar en el catálogo de datos, ${SITIO.ia ? "preguntarles a los datos con IA, " : ""}ver los temas o abrir una pregunta de ejemplo.`;
 }
 };
 const combo = (ent, res, est, base) => {
 Object.entries({role: "combobox", "aria-autocomplete": "list", "aria-controls": res.id, "aria-expanded": "false"}).forEach(([k, v]) => ent.setAttribute(k, v));
-res.setAttribute("role", "listbox"); res.setAttribute("aria-label", "Resultados de la búsqueda"); res.setAttribute("tabindex", "-1");
+res.setAttribute("role", "listbox"); res.setAttribute("aria-label", tr("Resultados de la búsqueda")); res.setAttribute("tabindex", "-1");
 let activo = -1;
 const ops = () => [...res.querySelectorAll('[role="option"]')];
 const marcar = i => {
@@ -4929,16 +4977,17 @@ const chip = document.getElementById("prov-chip"), nom = NOMBRES[prov];
 if (chip) {
 chip.hidden = !nom;
 if (nom) {
-document.getElementById("chip-bandera").src = `datos/banderas/${prov}.png`;
-document.getElementById("chip-nom").textContent = CORTO_CHIP[nom] || nom;
+document.getElementById("chip-bandera").src = `${RAIZ}datos/banderas/${prov}.png`;
+document.getElementById("chip-nom").textContent = CORTO_CHIP[nom] || (IDIOMA === "en" ? EN.corto(EN.nom(nom)) : nom);
 const a = document.getElementById("chip-prov");
 a.href = urlProv(prov);
-a.setAttribute("aria-label", `Provincia elegida: ${nom}. Ver su perfil`);
-a.title = `${nom}: ver su perfil`;
-document.getElementById("chip-borrar").setAttribute("aria-label", `Ver todo el país en lugar de ${nom}`);
+const nomL = IDIOMA === "en" ? EN.nom(nom) : nom;
+a.setAttribute("aria-label", IDIOMA === "en" ? `Selected province: ${nomL}. See its profile` : `Provincia elegida: ${nom}. Ver su perfil`);
+a.title = IDIOMA === "en" ? `${nomL}: see its profile` : `${nom}: ver su perfil`;
+document.getElementById("chip-borrar").setAttribute("aria-label", IDIOMA === "en" ? `Show all of Argentina instead of ${nomL}` : `Ver todo el país en lugar de ${nom}`);
 }
 }
-document.querySelectorAll(".migas-prov").forEach(li => { li.hidden = !nom; li.textContent = nom || ""; });
+document.querySelectorAll(".migas-prov").forEach(li => { li.hidden = !nom; li.textContent = nom ? (IDIOMA === "en" ? EN.nom(nom) : nom) : ""; });
 };
 pintarChip(); alCambiarProv.push(pintarChip);
 document.getElementById("chip-borrar")?.addEventListener("click", () => {

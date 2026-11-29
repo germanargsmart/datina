@@ -173,6 +173,41 @@ def revisar():
         for href, txt in re.findall(r'<a href="([^"]*)">([^<]*)</a>', tramo(h, '<nav class="migas"', "</nav>")):
             if len(txt.strip()) < 3 or (href.startswith("./#tg-") and href[len("./#tg-"):] not in grupos):
                 problemas.append(f"{nombre}: un paso de las migas está mal ({href} «{txt}»)")
+    problemas += revisar_ingles(html)
+    return problemas
+
+
+def revisar_ingles(html_es):
+    """Las páginas en inglés (sitio/en/, desde el 28 de noviembre de 2026): la barra, los menús y el pie llevan a los mismos lugares que en su
+    gemela castellana, en el mismo orden. Desde sitio/en/, "../trabajo" es la castellana y "trabajo" la inglesa: las dos son "trabajo"."""
+    problemas = []
+    carpeta = SITIO / "en"
+    if not carpeta.exists():
+        return problemas
+
+    def enlaces(h, desde_en):
+        partes = [tramo(h, '<header class="barra', "</header>"), tramo(h, '<nav class="menu-panel" id="menu-panel"', "</nav>"),
+                  *re.findall(r'<nav class="menu-panel grupo-panel.*?</nav>', h, re.S), tramo(h, '<nav class="pie-mapa"', "</nav>")]
+        out = []
+        for parte in partes:
+            # el botón del idioma no es parte de los menús: lleva a la otra versión de la misma página
+            parte = re.sub(r'<a class="idioma-btn".*?</a>', "", parte, flags=re.S)
+            for u in re.findall(r'href="([^"]*)"', parte):
+                if desde_en and u.startswith("../"):
+                    u = u[3:] or "./"
+                    u = "./" + u if u.startswith("#") else u
+                out.append(u)
+        return out
+    for p in sorted(carpeta.glob("*.html")):
+        h = p.read_text(encoding="utf-8")
+        gemela = html_es.get(p.name)
+        if gemela is None:
+            problemas.append(f"en/{p.name}: no tiene su página en castellano")
+            continue
+        a, b = enlaces(gemela, False), enlaces(h, True)
+        if not a or a != b:
+            dif = [f"{x} / {y}" for x, y in zip(a, b) if x != y][:4]
+            problemas.append(f"en/{p.name}: la barra, los menús o el pie no llevan a lo mismo que en castellano ({len(a)} y {len(b)} enlaces: {dif})")
     return problemas
 
 

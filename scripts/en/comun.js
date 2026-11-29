@@ -1,0 +1,67 @@
+// Lo que en inglés leen varias páginas (docs/roadmap/INGLES.md, paso 5, 28 de noviembre de 2026): las cifras destacadas (CLAVE), los
+// indicadores por provincia (INDP) y los títulos de los minigráficos de "En cifras" (SERIE_CIFRA). En castellano están en el núcleo de
+// datina.js, porque las leen la ficha, "En cifras", la portada (el carrusel y el mapa), la lupa y el perfil de cada provincia: acá van todos
+// juntos, y 03 publica este archivo en sitio/en/comun.js y lo pide cada página en inglés, después de nucleo.js. Sus huellas son las de
+// "js_comun" en scripts/en/textos.json. Cada texto se lee en varios lugares: la cifra destacada, por ejemplo, va en la ficha, en "In numbers"
+// y en el carrusel de la portada.
+(() => {
+const {per, nom, mes, trim} = EN;
+// la cifra destacada (CLAVE en datina.js): [cifra, texto completo, leyenda corta]
+EN.anotar("CLAVE", () => {
+  const em = R.empleo, SA = R.salarios, INF = R.informalidad, DSO = R.desocupacion, DS = R.desempleo, nv = R.nuevos, RO = R.rotacion;
+  return {
+    "f-empleo": [n1(em.cada_100_pais), `registered private-sector employees per 100 residents in ${per(em.mes)}`, "per 100 residents nationwide"],
+    "f-salarios": [`${n0(SA.pais)} pesos`, `was the average gross monthly salary of registered private-sector employees in ${per(SA.mes)}`, "national gross monthly average"],
+    "f-informalidad": [pct(INF.pais), `of employed people in the 31 urban areas held an informal job, on average, over ${per(INF.trimestres)}, according to ` +
+      `INDEC's EPH household survey`, `of employed people held an informal job, average over ${per(INF.trimestres)}`],
+    "f-desocupacion": [pct(DSO.pais), `of people working or looking for work in the 31 urban areas were unemployed, on average, over ${per(DSO.trimestres)}`,
+      `unemployment in the 31 urban areas, average over ${per(DSO.trimestres)}`],
+    ...(DS ? {"f-desempleo": [n1(DS.pais_1000), `people per 1,000 residents nationwide received unemployment insurance in ${mes(DS.prov_mes)} ${DS.prov_anio}`,
+      "per 1,000 residents nationwide"]} : {}),
+    "f-exportaciones": [n0(nv.ex_pc_pais), `US dollars in goods exports per resident nationwide in ${nv.ex_anio}`, "US dollars per resident, national average"],
+    "f-rotacion": [pct(RO.total), `of employees in the 31 urban areas had been in their job for a year or less, between ${trim(RO.desde)} and ${trim(RO.hasta)}`,
+      "of employees in 31 urban areas had been in their job for a year or less"],
+    // las de los datos destacados de la portada (paso 5): sus fichas todavía no están en inglés, pero su cifra sí
+    "f-nacimientos": [n0(R.nacimientos.n_ult), `births were registered in Argentina in ${R.nacimientos.anio_ult}`, `births in Argentina in ${R.nacimientos.anio_ult}`],
+    "f-homicidios": [n1(R.seguridad.hom_tasa), `victims of intentional homicide per 100,000 residents in ${R.seguridad.anio}`,
+      `victims per 100,000 residents nationwide in ${R.seguridad.anio}`],
+    "f-petroleo": [n0(Math.round(R.petroleo.kbd) * 1000), `barrels of oil a day were produced in Argentina in ${per(R.petroleo.mes)}` +
+      `${R.petroleo.record ? `, the most since the series began in ${R.petroleo.anio_ini}` : ""}`,
+      `barrels a day in ${per(R.petroleo.mes)}${R.petroleo.record ? ", a series high" : ""}`],
+    "f-esperanza": [n1(R.nuevos.ev_pais), `years of life expectancy at birth nationwide in ${R.nuevos.ev_anio}`, "years nationwide, women and men together"],
+    "f-inflacion": [pct(R.economia.ipc.interanual), `rise in consumer prices in the 12 months through ${per(R.economia.ipc.mes)}, according to INDEC, the national statistics institute`,
+      `nationwide, in the 12 months through ${per(R.economia.ipc.mes)}`],
+    "f-sin-condena": [pct(R.seguridad.sn_sin), `of people held in the country's prisons had not been convicted as of December 31, ${R.seguridad.sn_anio}`,
+      `not convicted nationwide as of December 31, ${R.seguridad.sn_anio}`],
+    "f-ant-bases": [n0(R.antartida.arg), `bases in Antarctica belong to Argentina: ${R.antartida.arg_anual} operate year-round and ${R.antartida.arg_verano} only in summer`,
+      `Argentine bases: ${R.antartida.arg_anual} operate year-round`],
+    "f-pobreza": [pct(R.pobreza.pob), `of people in the 31 urban areas covered by INDEC's household survey lived below the poverty line in ${per(R.pobreza.sem)}`,
+      `of people below the poverty line in ${per(R.pobreza.sem)}`],
+    "f-jueces-federales": [pct(R.justicia.federal.pct_sin_titular), `of federal judgeships had no permanent judge in ${per(R.justicia.federal.fecha)}`,
+      "of federal judgeships, without a permanent judge"],
+    "f-combustibles": [`${n0(R.combustibles.nafta)} pesos`, `a liter was the median price of regular gasoline at the pump in ${per(R.combustibles.mes)}`,
+      `a liter of regular gasoline, national median in ${per(R.combustibles.mes)}`],
+  };
+});
+// los indicadores por provincia de esta página (INDP en datina.js), por "id|medida": "En cifras" con una provincia elegida
+EN.anotar("INDP", () => {
+  const em = R.empleo, SA = R.salarios, DS = R.desempleo, nv = R.nuevos;
+  return {
+    "f-empleo|cada_100": {lab: "Registered private-sector employment", det: `employees per 100 residents, ${per(em.mes)}`},
+    "f-empleo|var_12m": {lab: "Change in registered private-sector employment", det: `% in the 12 months through ${per(em.mes)}`},
+    "f-salarios|salario": {lab: "Registered private-sector salary", det: `gross pesos a month, average of registered private-sector employees, ${per(SA.mes)}`},
+    "f-exportaciones|usd_por_habitante": {lab: "Exports", det: `US dollars per resident of goods produced in the province and exported, ${nv.ex_anio}`},
+    ...(DS ? {"f-desempleo|cada_1000_habitantes": {lab: "Unemployment insurance", det: `beneficiaries per 1,000 residents, ${mes(DS.prov_mes)} ${DS.prov_anio}`}} : {}),
+    // los de la tarjeta del mapa de la portada (paso 5)
+    "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
+    "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
+    "f-aprender|mat_logra": {lab: "6th-grade math (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level in Argentina's national assessment, ${R.aprender.anio}`},
+  };
+});
+// el título del minigráfico de cada tarjeta de "En cifras" (SERIE_CIFRA en datina.js)
+EN.anotar("SERIE_CIFRA", () => ({
+  "f-salarios": `Average gross monthly salary, pesos, ${per(R.salarios.mes)}`,
+  "f-empleo": "Registered private-sector employees per 100 residents",
+  "f-exportaciones": "US dollars exported per resident",
+}));
+})();

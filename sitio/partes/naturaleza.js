@@ -90,7 +90,7 @@ ley.append("text").attr("x", i * paso).attr("y", 26).text(et[i]);
 ley.append("text").attr("x", 0).attr("y", -6).text("% del territorio protegido");
 }
 let TOPO_ANT = null;
-const cargarAnt = () => TOPO_ANT ? Promise.resolve(TOPO_ANT) : d3.json("datos/antartida.topo.json").then(t => (TOPO_ANT = t));
+const cargarAnt = () => TOPO_ANT ? Promise.resolve(TOPO_ANT) : d3.json(RAIZ + "datos/antartida.topo.json").then(t => (TOPO_ANT = t));
 const antProy = () => d3.geoStereographic().rotate([60, 90]);
 const antCapa = k => topojson.feature(TOPO_ANT, TOPO_ANT.objects[k]);
 function antFondo(svg, camino, detalle) {
@@ -113,7 +113,7 @@ t.remove();
 return ocupado;
 }
 let ZONAS_ANT = null;
-const cargarZonasAnt = () => ZONAS_ANT ? Promise.resolve(ZONAS_ANT) : d3.json("datos/antartida_zonas.geo.json").then(z => {
+const cargarZonasAnt = () => ZONAS_ANT ? Promise.resolve(ZONAS_ANT) : d3.json(RAIZ + "datos/antartida_zonas.geo.json").then(z => {
 z.features.forEach(f => f.geometry.coordinates.forEach(pol => { if (d3.geoArea({type: "Polygon", coordinates: pol}) > 2 * Math.PI) pol.forEach(a => a.reverse()); }));
 return (ZONAS_ANT = z);
 }).catch(() => (ZONAS_ANT = {features: []}));
@@ -318,7 +318,7 @@ $t("soja").textContent = (NOMBRES[prov] ? (fp ? `En ${fp.territorio} se sembraro
 `${pct(fp.pct_pais)} de la superficie del país. ` : `En ${NOMBRES[prov]} no se registró soja sembrada en la campaña ${SJ.campania}. `) : "") + TX.soja;
 if (v === "provincias")
 return barrasH(el, {anim: a, data: filas, k: "sembrada_ha", vf: v => v >= 1e6 ? n1(v / 1e6) + " M" : n0(v / 1e3) + " mil",
-af: v => v >= 1e6 ? n1(v / 1e6).replace(/,0$/, "") + " M" : ejeMil(v),
+af: v => v >= 1e6 ? sin0(n1(v / 1e6)) + " M" : ejeMil(v),
 tip: d => `<b>${d.territorio}</b><br>${n0(d.sembrada_ha)} hectáreas sembradas en ${SJ.campania}` + tipP(d)});
 const dep = Object.fromEntries(T.soja_departamentos.map(r => [r.codigo_dep, r]));
 mapaDep(el, {anim: a, filas: T.soja_departamentos, k: "sembrada_ha", nombre: "Hectáreas sembradas con soja", vf: ejeMil, tf: n0, sin: "no siembra soja", cero: "sin soja",
@@ -363,7 +363,7 @@ lb: String(MBS.fin), uDif: " puntos", pais: v === "bosque" ? [MBS.bos_ini, MBS.b
 },
 });
 const cuPedidos = {};
-const cuCargar = id => cuPedidos[id] ||= d3.json(`datos/relieve/${id}.json?v=${RELIEVE[id]}`).then(d => {
+const cuCargar = id => cuPedidos[id] ||= d3.json(`${RAIZ}datos/relieve/${id}.json?v=${RELIEVE[id]}`).then(d => {
 const n = d.n, bin = atob(d.z), z = new Float64Array(n * n);
 for (let i = 0; i < z.length; i++) z[i] = d.min + (bin.charCodeAt(2 * i) | bin.charCodeAt(2 * i + 1) << 8);
 return prepararCumbre(d, z);
