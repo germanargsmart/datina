@@ -1124,11 +1124,13 @@ await q.tamano(1280, 900);
   const elegir = async v => { await q.eval(`(() => { const s = document.getElementById("mc-ind"); s.value = ${JSON.stringify(v)}; s.dispatchEvent(new Event("change")); })()`); await espera(600); };
   await q.ir(B + "mapa-de-creencias", 2500);
   let r = await mc();
-  if (r.vista !== "encuestas" || r.kpis !== 4 || r.paneles !== 5 || r.puntos < 40 || r.huecos !== 1 || r.ocupado !== "false" || !/se declaró católico/.test(r.frase) || r.notas !== 2 || !r.salud)
+  if (r.vista !== "encuestas" || r.kpis !== 4 || r.paneles !== 5 || r.puntos < 40 || r.huecos !== 1 || r.ocupado !== "false" || !/se declaró católico/.test(r.frase) || !/también baja .* más que el margen/.test(r.frase) || r.notas !== 2 || !r.salud)
     problemas.push(`${P}: la vista inicial sin sus tarjetas, sus cinco paneles, el punto hueco, su texto, sus notas o el enlace a Salud democrática (${JSON.stringify(r).slice(0, 240)})`);
   if (r.zonas !== 4 || r.mapa !== 5 || r.fuentes !== 3 || r.regiones !== 14) problemas.push(`${P}: las zonas, el mapa, las encuestas o las regiones del INDEC y del CEIL-CONICET no están (${r.zonas}, ${r.mapa}, ${r.fuentes}, ${r.regiones})`);
   await elegir("religion_muy_importante"); r = await mc();
   if (r.paneles !== 2 || r.kpis !== 4 || r.fuentes !== 1 || !r.regOculta || r.dir !== "?pregunta=religion_muy_importante") problemas.push(`${P}: la importancia de la religión no trae los dos paneles de Pew o deja las regiones (${r.paneles}, ${r.kpis}, ${r.fuentes}, ${r.regOculta}, ${r.dir})`);
+  // la frase no da dirección a una serie de un solo punto (la encuesta de religión de Pew de 2013-14, que Pew dice que no se compara)
+  if (/Pew \(religión\)/.test(r.frase)) problemas.push(`${P}: la frase da una dirección a la serie de un solo punto (${r.frase})`);
   await elegir("confianza_iglesia"); r = await mc();
   if (r.paneles !== 2 || r.fuentes !== 2 || r.regiones !== 7) problemas.push(`${P}: la confianza en la Iglesia no trae Latinobarómetro y LAPOP (${r.paneles}, ${r.fuentes}, ${r.regiones})`);
   await elegir("catolicos"); await tocar('#mc-fuentes [data-f="Pew"]'); r = await mc();

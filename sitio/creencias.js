@@ -84,8 +84,8 @@ const ss = seriesDe(E.ind), top = [...ss].sort((a, b) => ultimo(serie(b, E.ind))
 const faltan = FUENTES.filter(f => !ss.some(s => fuenteDe(s) === f));
 $("mc-kpis").innerHTML = top.map(s => {
 const l = serie(s, E.ind), u = ultimo(l), p = l[l.length - 2];
-return kpi(`${s}, ${u.a}`, pct(u.v), (p ? `${masMenos(u.v - p.v)} frente a ${p.a}` : "") + (u.m ? `. Margen: ${puntos(u.m)}` : ". Sin margen"));
-}).join("") + (ss.length < 3 ? kpi("No lo preguntan", lista(faltan), "en sus encuestas") : "") +
+return kpi(`${s}, ${u.a}`, pct(u.v), [p ? `${masMenos(u.v - p.v)} frente a ${p.a}` : "", u.m ? `Margen: ${puntos(u.m)}` : "Sin margen"].filter(Boolean).join(". "));
+}).join("") + (ss.length < 3 ? kpi("Encuestas sin esta pregunta acá", String(faltan.length), `${lista(faltan)}: puede estar en sus cuestionarios, pero no está calculada en esta herramienta`) : "") +
 kpi("Mediciones en el gráfico", String(ss.reduce((n, s) => n + serie(s, E.ind).length, 0)),
 `de ${ss.length} ${ss.length === 1 ? "serie" : "series"}, desde ${Math.min(...ss.map(s => serie(s, E.ind)[0].a))}`);
 }
@@ -197,11 +197,19 @@ function textos() {
 let f;
 if (E.vista === "encuestas") {
 const ss = seriesDe(E.ind), base = ss[0], l = serie(base, E.ind), u = ultimo(l), p0 = l.find(d => !d.hueco) || l[0];
-const signo = s => { const x = serie(s, E.ind).filter(d => !d.hueco); return Math.sign(Math.round(ultimo(x).v - x[0].v)); };
-const dir = signo(base), igual = ss.slice(1).filter(s => serie(s, E.ind).length > 1 && signo(s) === dir), otra = ss.slice(1).filter(s => serie(s, E.ind).length > 1 && signo(s) !== dir);
-f = `En ${base}, el ${pct(u.v)} ${DICE[E.ind]} en ${u.a}, contra el ${pct(p0.v)} en ${p0.a}.` +
-(igual.length ? ` ${lista(igual)} ${igual.length > 1 ? "van" : "va"} en la misma dirección entre su primera y su última medición.` : "") +
-(otra.length ? ` ${lista(otra)} no.` : "") + " Cada encuesta pregunta distinto: se compara cada una consigo misma.";
+const cambio = s => {
+const x = serie(s, E.ind).filter(d => !d.hueco);
+if (x.length < 2 || sinLinea(s, E.ind)) return null;
+const d = ultimo(x).v - x[0].v;
+return Math.abs(d) <= Math.hypot(x[0].m || 0, ultimo(x).m || 0) || Math.round(d) === 0 ? 0 : Math.sign(d);
+};
+const dir = cambio(base), otras = ss.slice(1).filter(s => cambio(s) !== null);
+const igual = otras.filter(s => dir && cambio(s) === dir), contra = otras.filter(s => dir && cambio(s) === -dir), dentro = otras.filter(s => cambio(s) === 0);
+f = `En ${base}, el ${pct(u.v)} ${DICE[E.ind]} en ${u.a}, contra el ${pct(p0.v)} en ${p0.a}${dir === 0 ? ": una diferencia menor que el margen" : ""}.` +
+(igual.length ? ` En ${lista(igual)} también ${dir < 0 ? "baja" : "sube"} entre la primera y la última medición, más que el margen.` : "") +
+(contra.length ? ` En ${lista(contra)} va en sentido contrario.` : "") +
+(dentro.length ? ` En ${lista(dentro)} el cambio es menor que el margen.` : "") +
+" Cada encuesta pregunta distinto: se compara cada una consigo misma, con los cambios de pregunta que aclara su panel.";
 } else {
 const s = ultimo(vdem("v2clrelig_osp")), r = D.restricciones;
 f = `Según los expertos de V-Dem, la libertad de religión en la Argentina está en ${dec(s[1], 2)} de 4 en ${s[0]}, ${enEscala(s[1])}. ${expertos().texto}.` +

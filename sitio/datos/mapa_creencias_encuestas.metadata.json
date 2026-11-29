@@ -11,7 +11,7 @@
  "periodo": "1995 a 2025",
  "anio_desde": 1995,
  "anio_hasta": 2025,
- "filas": 155,
+ "filas": 154,
  "columnas": [
   {
    "nombre": "serie",
@@ -36,12 +36,12 @@
   {
    "nombre": "margen",
    "tipo": "Número",
-   "valores": "0,99 a 5,28 (10 celdas vacías)"
+   "valores": "0,99 a 5,28 (9 celdas vacías)"
   },
   {
    "nombre": "casos",
    "tipo": "Número",
-   "valores": "800 a 1.521 (10 celdas vacías)"
+   "valores": "800 a 1.521 (9 celdas vacías)"
   },
   {
    "nombre": "universo",
@@ -56,17 +56,17 @@
   {
    "nombre": "nota",
    "tipo": "Texto",
-   "valores": "7 valores distintos (140 celdas vacías)"
+   "valores": "7 valores distintos (139 celdas vacías)"
   },
   {
    "nombre": "doi",
    "tipo": "Texto",
-   "valores": "7 valores distintos (137 celdas vacías)"
+   "valores": "7 valores distintos (136 celdas vacías)"
   },
   {
    "nombre": "en_duda",
    "tipo": "Texto",
-   "valores": "sí (152 celdas vacías)"
+   "valores": "sí (151 celdas vacías)"
   }
  ],
  "unidades": [],

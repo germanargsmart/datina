@@ -182,9 +182,11 @@ def armar_json(carpeta):
 # cinco preguntas (católicos, sin religión, evangélicos, confianza en la Iglesia e importancia de la religión); la libertad de religión
 # de V-Dem en su propia vista, en la escala de la pregunta (0 a 4), con los dos índices de Pew en tarjetas. Latinobarómetro 2020 va hueco,
 # con su nota, en las preguntas de religión: la región y la ciudad no coinciden, y muchos no contestan.
-# Las series: "Pew" es Global Attitudes (las encuestas de primavera) y "Pew (religión)" las dos encuestas de religión (2013-14 y la de 2024,
-# publicada): son encuestas distintas, con otra pregunta y otra muestra, y van en paneles distintos. Los evangélicos de Global Attitudes no
-# sirven para el nivel (DEMOCRACIA_RELIGION.md) y quedan fuera.
+# Las series: "Pew" son las encuestas de primavera (Global Attitudes), calculadas con sus bases, y "Pew (religión)" la comparación que publica
+# Pew entre "Religion in Latin America" (2013-14, desde su base) y las preguntas de religión de la encuesta de primavera de 2024 (la cifra
+# publicada en el informe de enero de 2026: la base pública de 2024 marca la religión "NOT FOR POINT ESTIMATES"). Por eso la importancia de la
+# religión de 2024 va solo en "Pew", calculada, y en "Pew (religión)" queda la de 2013-14, que Pew dice que no se compara con la de 2024. Los
+# evangélicos de Global Attitudes no sirven para el nivel (DEMOCRACIA_RELIGION.md) y quedan fuera.
 # ======================================================================================================================================
 CREENCIAS = ["catolicos", "sin_religion", "evangelicos", "confianza_iglesia", "religion_muy_importante"]
 # los nombres de Pew y del CONICET, llevados a los de la herramienta
@@ -200,10 +202,10 @@ NOTAS_CREENCIAS = {
     ("LAPOP", "sin_religion", 2019): "Desde esta ronda, otra pregunta de religión, con otra lista de respuestas",
     ("Pew", "catolicos", 2014): "Desde este año, otra pregunta: la religión actual, con una lista. Antes, si se consideraba católico, de otra religión o de ninguna",
     ("Pew", "sin_religion", 2014): "Desde este año, otra pregunta: la religión actual, con una lista. Antes, si se consideraba católico, de otra religión o de ninguna",
-    ("Pew (religión)", "religion_muy_importante", 2024): "Pew dice que esta pregunta no se compara con la de 2013-14: los dos puntos no se unen",
+    ("Pew (religión)", "religion_muy_importante", 2013): "Pew dice que esta pregunta no se compara con la de su encuesta de 2024, que va en el panel de las encuestas de primavera",
 }
 # las series de dos puntos que no se unen en una línea, porque la fuente dice que no se comparan
-SIN_LINEA = {("Pew (religión)", "religion_muy_importante")}
+SIN_LINEA = set()
 LB_EN_DUDA = 2020
 PREGUNTAS_CREENCIAS = {
     ("Latinobarómetro", "catolicos"): ("Se declara católico cuando le preguntan su religión", "con \"no sabe\" en la base"),
@@ -216,10 +218,10 @@ PREGUNTAS_CREENCIAS = {
     ("Pew", "catolicos"): ("Se declara católico (encuestas de primavera, Global Attitudes)", "con \"no sabe\" en la base"),
     ("Pew", "sin_religion"): ("Ateo, agnóstico o de ninguna religión en particular (encuestas de primavera)", "con \"no sabe\" en la base"),
     ("Pew", "religion_muy_importante"): ("La religión es muy importante en su vida (encuestas de primavera)", "con \"no sabe\" en la base"),
-    ("Pew (religión)", "catolicos"): ("Se declara católico (encuestas de religión de Pew)", "con \"no sabe\" en la base"),
-    ("Pew (religión)", "sin_religion"): ("Ateo, agnóstico o de ninguna religión en particular (encuestas de religión)", "con \"no sabe\" en la base"),
-    ("Pew (religión)", "evangelicos"): ("Evangélico o protestante (encuestas de religión de Pew)", "con \"no sabe\" en la base"),
-    ("Pew (religión)", "religion_muy_importante"): ("La religión es muy importante en su vida (encuestas de religión)", "con \"no sabe\" en la base"),
+    ("Pew (religión)", "catolicos"): ("Se declara católico (la comparación de religión de Pew)", "con \"no sabe\" en la base"),
+    ("Pew (religión)", "sin_religion"): ("Ateo, agnóstico o de ninguna religión en particular (la comparación de religión de Pew)", "con \"no sabe\" en la base"),
+    ("Pew (religión)", "evangelicos"): ("Evangélico o protestante (la comparación de religión de Pew)", "con \"no sabe\" en la base"),
+    ("Pew (religión)", "religion_muy_importante"): ("La religión es muy importante en su vida (Religion in Latin America)", "con \"no sabe\" en la base"),
     ("CONICET", "catolicos"): ("Se declara católico (Encuesta sobre Creencias y Actitudes Religiosas)", "localidades de 5.000 habitantes o más"),
     ("CONICET", "sin_religion"): ("Sin filiación religiosa (Encuesta sobre Creencias y Actitudes Religiosas)", "localidades de 5.000 habitantes o más"),
     ("CONICET", "evangelicos"): ("Evangélico (Encuesta sobre Creencias y Actitudes Religiosas)", "localidades de 5.000 habitantes o más"),
@@ -289,9 +291,10 @@ def creencias_encuestas():
             continue
         if r["fuente"] == "CONICET":
             filas.append(["CONICET", a, ind, float(r["valor"]), "", "", r["universo"], "cara a cara", _nota("CONICET", ind, a), "", False])
-        elif r["fuente"] == "Pew" and ("Pew (religión)", a, ind) not in hechas and "Religion in Latin America" in r["documento"]:
+        elif (r["fuente"] == "Pew" and ("Pew (religión)", a, ind) not in hechas and "Religion in Latin America" in r["documento"]
+              and ("Pew", a, ind) not in hechas):  # lo que ya está calculado de la misma encuesta de primavera no se repite
             filas.append(["Pew (religión)", a, ind, float(r["valor"]), "", "", r["universo"], "cara a cara",
-                          _nota("Pew (religión)", ind, a, "Cifra publicada por Pew en su informe, sin margen"), "", False])
+                          _nota("Pew (religión)", ind, a, "Cifra publicada por Pew, de su encuesta de primavera de " + str(a) + ", que compara con la de 2013-14. La base pública no permite calcularla, y no tiene margen"), "", False])
     return sorted(filas, key=lambda f: (SERIES.index(f[0]), f[2], f[1]))
 
 

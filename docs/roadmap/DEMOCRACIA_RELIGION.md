@@ -482,7 +482,11 @@ Antes de Mapa de creencias, lo que iba a repetirse pasó de `salud.js` a `script
 
 **Encuestas:**
 
-- **Las series.** Pew va en dos: "Pew" son las encuestas de primavera (Global Attitudes) y "Pew (religión)" las dos de religión (2013-14 desde los microdatos y la de 2024 con la cifra publicada). Son encuestas distintas: el mismo año dan cifras distintas. El CEIL-CONICET va en su propio panel, con 2008 y 2019, sin margen.
+- **Las series.** Pew va en dos paneles:
+  - "Pew" son las encuestas de primavera (Global Attitudes), calculadas con sus bases;
+  - "Pew (religión)" es la comparación que publica Pew entre "Religion in Latin America" (2013-14, desde su base) y las preguntas de religión de la encuesta de primavera de 2024, con la cifra del informe de enero de 2026, porque la base pública de 2024 no permite calcularla.
+
+  En 2013 las dos dan cifras distintas, porque son encuestas distintas. La importancia de la religión de 2024 va solo en "Pew", calculada. En "Pew (religión)" queda solo la de 2013-14, que Pew dice que no se compara con la de 2024. El CEIL-CONICET va en su propio panel, con 2008 y 2019, sin margen.
 - **Los evangélicos** salen de Latinobarómetro, las encuestas de religión de Pew y el CONICET. Los de Global Attitudes no sirven para el nivel y quedan fuera, y LAPOP no está calculado.
 - **Sin religión** es "ninguna", ateos y agnósticos en las tres encuestas. Es lo que ya hacían LAPOP (códigos 4 y 11) y Pew. El informe 2024 de Latinobarómetro cuenta solo "ninguna" (20%, contra 26% con ateos y agnósticos), y la nota del punto lo dice.
 - **Los grupos de religión de Latinobarómetro.** Las etiquetas cambian de oleada a oleada, así que `clase_religion()` en `democracia_latinobarometro.py` reparte cada una en un grupo, y una etiqueta nueva sin grupo frena el programa. Evangélicos son las iglesias evangélicas, sin protestantes, adventistas, mormones ni testigos de Jehová: da el 9% del informe 2024. Se volvió a correr el programa con los microdatos ya bajados. Las tablas por región y por zona suman evangélicos y sin religión, y las filas que ya había no cambiaron.
@@ -492,8 +496,12 @@ Antes de Mapa de creencias, lo que iba a repetirse pasó de `salud.js` a `script
   - las de LAPOP de 2014, 2021 y 2026;
   - las cifras publicadas sin margen.
 
-  La importancia de la religión de las dos encuestas de religión de Pew va sin línea entre sus dos puntos (`SIN_LINEA`), porque Pew dice que esa pregunta no se compara.
+  `SIN_LINEA` (dos puntos que no se unen) queda vacío: la importancia de la religión de 2024 se repetía en los dos paneles de Pew y se sacó de "Pew (religión)".
 - **Por región**: las seis del INDEC en Latinobarómetro y, abajo, las seis del CEIL-CONICET de 2008 y 2019, con las aclaraciones del artículo. La importancia de la religión no tiene regiones: la tarjeta se oculta.
+
+**La frase** dice la dirección de cada serie entre su primera y su última medición solo si la diferencia pasa el margen, y deja fuera las series de un punto. Los cambios de pregunta van aclarados en cada panel.
+
+**La tarjeta de las encuestas que faltan** dice que la pregunta no está calculada en la herramienta, no que la encuesta no la tenga: LAPOP pregunta la importancia de la religión, por ejemplo.
 
 **Libertad:**
 
