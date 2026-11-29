@@ -261,7 +261,7 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
 - **En 390 píxeles se miran también las vistas que no se abren solas** (los botones, las pestañas y la OCDE): los ejes en miles van "600K" y "1.2M", como "600 mil".
 - **Visto en el castellano, no lo trae el inglés**: en 390 píxeles, la vista "En chicos" de los chicos de 5 a 14 años corta la cifra de la provincia de Buenos Aires ("−1.037.595") contra el borde derecho.
 
-**Migraciones (29 de noviembre de 2026)**: `sitio/en/migraciones` entera en inglés, con sus siete fichas, sus tres mapas por departamento, "En cifras" con y sin provincia y "Para entender los datos". Lo que se sumó:
+**Migraciones (29 de noviembre de 2026)**: `sitio/en/migraciones` entera en inglés, con sus siete fichas, sus dos mapas por departamento, "En cifras" con y sin provincia y "Para entender los datos". Lo que se sumó:
 
 - **Países y nacionalidades en diccionarios separados**: los países van en `"valores"` y las nacionalidades en `"nacionalidades"` (nuevo), porque "China" es un país en una tabla y una nacionalidad en otra. `EN.celda` y el control de tablas de `ingles.py` usan `"nacionalidades"` para la columna `nacionalidad`. En una oración, `EN.art` pone el artículo ("the United States").
 - **Las interpretaciones del núcleo que están en `LEAD`** se reemplazan con `EN.anotar("LEAD")`: TX las toma de ahí, así que no hace falta repetirlas en TX. La página las anota como `"LEAD.<clave>"` en `"js"`.

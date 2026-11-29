@@ -15,12 +15,12 @@ Unos 270 textos de la página Migraciones en inglés: 31 que escribe el código,
 13. **"Other Americas"** parecía un lugar: "Others from the Americas (14 nationalities)".
 14. **La leyenda de dónde nacieron**: "Same province", "Another province", "Another country", y "Born in the same province" en las columnas.
 15. y 16. **"The nationalities granted the most residence permits"**: los permisos los reciben las personas. Y "the year of the pandemic" va junto al año.
-17. **Un solo nombre**: "born in another country" en todos lados (no "foreign-born" ni "born abroad" para lo mismo), "asylum seeker" como en el gráfico y "not reported" como en el resto.
+17. **Un solo nombre** donde se mezclaban en la misma ficha: "born in another country" en las interpretaciones del país y de los mapas, y en los rótulos (no "foreign-born"). "Born abroad" queda donde se habla de las personas nacidas afuera como grupo ("among people born abroad"). "Asylum seeker" como en el gráfico y "not reported" como en el resto.
 18. a 22. "The figure", "Argentina's first de jure census", "a much larger share", los cinco grupos con la misma cantidad de departamentos y qué es un departamento en los textos de los mapas.
 
 No se tomaron:
 
-- **El botón "Origin"** de la ficha del refugio: "Nationality" no entra en 390 píxeles con los otros dos botones (el castellano ya corta "Nacionalidad").
+- **El botón "Origin"** de la ficha del refugio: "Nationality" no entra en 390 píxeles con los otros dos botones (el castellano ya corta "Nacionalidad"). En las residencias, con dos botones, dice "Nationality" (sin "By": "By nationality" también se cortaba).
 - **Malvinas** (punto 23): la nota dice "the Malvinas Islands", provisorio. Lo decide el autor. El editor señala que la lista de las Naciones Unidas lo llama "Falkland Islands (Malvinas)", y que un lector de afuera puede no reconocer el nombre.
 
 ## Lo que vio del castellano (para el autor, no se cambió)

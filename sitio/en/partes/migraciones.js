@@ -145,7 +145,7 @@ mapaOtraProv: "Born in another province",
 enLaProvincia: "Same province", enOtraProvincia: "Another province", enOtroPais: "Another country",
 internaProv: fp => ` In ${nom(fp.territorio)}, ${pct(fp.pct_otra_provincia)} had been born in another province and ${pct(fp.pct_otro_pais)} in another country.`,
 todoElPais: "Argentina",
-otroPais: "Born in another country", otroPaisCorto: "Foreign-born", limitrofes: "Born in neighboring countries", limitrofesCorto: "Neighboring",
+otroPais: "Born in another country", otroPaisCorto: "Other country", limitrofes: "Born in neighboring countries", limitrofesCorto: "Neighboring",
 permanentes: "Permanent", temporarias: "Temporary",
 radTip: d => `<b>${d.territorio}</b><br>${n0(d.total)} residence permits in ${MGD.anio}<br>${n0(d.permanentes)} permanent and ` +
 `${n0(d.temporarias)} temporary<br>${pct(d.pct)} of the total`,
