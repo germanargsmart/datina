@@ -4,6 +4,18 @@
 // mismo orden que cuando era un solo archivo. Lo que se declara acá adentro queda para esta parte.
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["inicio"] = () => {
+// los textos del mapa (paso 5 del inglés, 28 de noviembre de 2026): la portada en inglés los reemplaza con los suyos (scripts/en/partes/inicio.js),
+// antes de dibujar
+const L = textosDe("inicio", {
+  clic: "Hacé clic en una provincia para ver sus datos",
+  todas: "Las 24 jurisdicciones",
+  nom: s => s,
+  verDatos: n => `${n}: ver sus datos`,
+  lado: (ev, mouse) => `${ev ? `Esperanza de vida: ${ev}. ` : ""}${mouse ? "Hacé clic" : "Tocá"} para ver más datos.`,
+  datosDe: n => `Datos de ${n}`,
+  cerrar: "Cerrar",
+  perfil: "Ver perfil completo",
+});
 /* ---------- portada: el mundo visto desde la Argentina y las 24 provincias ----------
    Proyección azimutal equidistante centrada en la Argentina, ajustada para que el país llene su lugar en la portada
    (a la derecha del texto, o debajo en el celular). Los anillos marcan distancias iguales desde el centro del país.
@@ -44,7 +56,7 @@ async function mapa() {
     vuelo = setTimeout(soltar, (piezas.length - 1) * PASO_P + DUR_P * .7);
   };
   let mundo;
-  try { [mundo] = await Promise.all([fetch("datos/mundo-110m.json").then(r => r.json()), cargarGeo()]); } catch (_) { soltar(); return; }
+  try { [mundo] = await Promise.all([fetch(RAIZ + "datos/mundo-110m.json").then(r => r.json()), cargarGeo()]); } catch (_) { soltar(); return; }
   // la Argentina y las Malvinas del mapa del mundo no se dibujan: van las provincias, con su contorno oficial
   const paises = topojson.feature(mundo, mundo.objects.countries).features.filter(d => d.id !== "032" && d.id !== "238");
   // Las Malvinas son parte de la provincia en el archivo (código 94, los polígonos al este de los 62 grados oeste). Se dibujan aparte para que
@@ -57,15 +69,15 @@ async function mapa() {
   const provMapa = GEO.features.map(f => f === conMalvinas ? sinMalvinas : f);
   // con mouse se hace clic, en el celular se toca
   const CON_MOUSE = matchMedia("(hover:hover) and (pointer:fine)").matches;
-  const AYUDA = CON_MOUSE ? "Hacé clic en una provincia para ver sus datos" : ayuda.textContent;
+  const AYUDA = CON_MOUSE ? L.clic : ayuda.textContent;
   ayuda.textContent = AYUDA;
   // al costado del país, en pantallas anchas: la instrucción y, al pasar el mouse, el nombre con un dato explicado
-  const lado = document.getElementById("mapa-lado"), EV_LADO = INDP.find(x => x.lab === "Esperanza de vida");
-  LADO_REPOSO = `<p class="ml-tit">Las 24 jurisdicciones</p><p class="ml-txt">${AYUDA}</p>`;
+  const lado = document.getElementById("mapa-lado"), EV_LADO = INDP.find(x => x.id === "f-esperanza" && x.k === "total");
+  LADO_REPOSO = `<p class="ml-tit">${L.todas}</p><p class="ml-txt">${AYUDA}</p>`;
   lado.innerHTML = LADO_REPOSO;
   const ladoProv = c => {
     const f = EV_LADO?.d.find(d => d.codigo_indec === c);
-    lado.innerHTML = `<p class="ml-tit">${conBandera(c, NOMBRES[c])}</p><p class="ml-txt">${f ? `Esperanza de vida: ${EV_LADO.f(f[EV_LADO.k])} ${EV_LADO.det}. ` : ""}${CON_MOUSE ? "Hacé clic" : "Tocá"} para ver más datos.</p>`;
+    lado.innerHTML = `<p class="ml-tit">${conBandera(c, L.nom(NOMBRES[c]))}</p><p class="ml-txt">${L.lado(f ? `${EV_LADO.f(f[EV_LADO.k])} ${EV_LADO.det}` : null, CON_MOUSE)}</p>`;
   };
   const dibujar = (armar = false) => {
     const W = por.clientWidth, H = por.clientHeight, angosto = W < 760;
@@ -91,7 +103,7 @@ async function mapa() {
     const g = svg.append("g").attr("class", "provs");
     const enlaces = g.selectAll("a").data(provMapa).join("a")
       // el nombre de la provincia para los lectores de pantalla (accesibilidad de Lighthouse, 23 de noviembre de 2026): con el teclado se llega por la lista de provincias
-      .attr("href", d => urlProv(d.properties.codigo_indec)).attr("tabindex", -1).attr("aria-label", d => `${NOMBRES[d.properties.codigo_indec]}: ver sus datos`)
+      .attr("href", d => urlProv(d.properties.codigo_indec)).attr("tabindex", -1).attr("aria-label", d => L.verDatos(L.nom(NOMBRES[d.properties.codigo_indec])))
       .attr("data-c", d => d.properties.codigo_indec);
     enlaces.append("path").attr("d", camino);
     g.append("path").attr("class", "malvinas").attr("aria-hidden", "true").attr("d", camino(soloIslas));
@@ -102,7 +114,7 @@ async function mapa() {
     if (vuelo) soltar();
     if (armar && pendiente) rompecabezas(enlaces, camino, proy, bp);
     else if (pendiente) g.style("opacity", 0);
-    enlaces.on("pointerenter", (ev, d) => { const c = d.properties.codigo_indec; ayuda.innerHTML = conBandera(c, `${NOMBRES[c]}: ver sus datos`); ladoProv(c); })
+    enlaces.on("pointerenter", (ev, d) => { const c = d.properties.codigo_indec; ayuda.innerHTML = conBandera(c, L.verDatos(L.nom(NOMBRES[c]))); ladoProv(c); })
       .on("pointerleave", () => { ayuda.textContent = AYUDA; lado.innerHTML = LADO_REPOSO; })
       // tocar una provincia abre una tarjeta con datos de su perfil (pedido del autor, octubre de 2026). No la elige: eso se hace
       // solo en provincia.html, al que lleva el botón de la tarjeta
@@ -123,7 +135,8 @@ async function mapa() {
 // Tarjeta del mapa: cuatro indicadores del perfil con su posición entre las 24 y el enlace al perfil completo.
 // Al lado del país en pantallas anchas y debajo del mapa en el celular. Se cierra con Escape, con "Cerrar" o tocando afuera
 let ZONA_MAPA = null, tarjetaM = null, LADO_REPOSO = "";
-const MAPA_IND = ["Empleo privado registrado", "Esperanza de vida", "Mortalidad infantil", "Aprender, matemática"];
+// los cuatro indicadores de la tarjeta, por "id|medida" (hasta el 28 de noviembre de 2026 iban por su nombre, que en inglés es otro)
+const MAPA_IND = ["f-empleo|cada_100", "f-esperanza|total", "f-mortalidad|tmi_actual", "f-aprender|mat_logra"];
 function tarjetaMapa(c) {
   const caja = document.getElementById("portada-mapa");
   if (!tarjetaM) {
@@ -133,15 +146,16 @@ function tarjetaMapa(c) {
     document.addEventListener("keydown", ev => { if (ev.key === "Escape") cerrarTarjetaMapa(); });
     document.addEventListener("pointerdown", ev => { if (tarjetaM.classList.contains("abierta") && !tarjetaM.contains(ev.target) && !ev.target.closest("#mapa .provs")) cerrarTarjetaMapa(); });
   }
-  const filas = INDP.filter(x => MAPA_IND.includes(x.lab)).map(x => {
+  const filas = INDP.filter(x => MAPA_IND.includes(x.id + "|" + x.k)).map(x => {
+    if (IDIOMA === "en" && !x.en) enFalta(`INDP ${x.id}|${x.k}`);
     const f = x.d.find(d => d.codigo_indec === c); if (!f) return "";
     const pos = [...x.d].sort((a, b) => b[x.k] - a[x.k]).findIndex(d => d.codigo_indec === c) + 1;
-    return `<li><span class="mt-lab">${x.lab}</span><b>${x.f(f[x.k])}</b><small>${puestoTxt(pos, x.d.length)}. País: ${x.f(x.pais)}</small>` +
+    return `<li><span class="mt-lab">${x.lab}</span><b>${x.f(f[x.k])}</b><small>${puestoTxt(pos, x.d.length)}. ${tr("País")}: ${x.f(x.pais)}</small>` +
       (notaDist(x, c) ? `<small class="mt-aclara">${notaDist(x, c)}</small>` : "") + `</li>`;
   }).join("");
-  tarjetaM.setAttribute("aria-label", `Datos de ${NOMBRES[c]}`);
-  tarjetaM.innerHTML = `<div class="mt-cab">${conBandera(c, NOMBRES[c])}<button type="button" class="mt-cerrar" aria-label="Cerrar"><span aria-hidden="true">×</span></button></div>` +
-    `<ul>${filas}</ul><a class="boton principal chico" href="${urlProv(c)}">Ver perfil completo</a>`;
+  tarjetaM.setAttribute("aria-label", L.datosDe(L.nom(NOMBRES[c])));
+  tarjetaM.innerHTML = `<div class="mt-cab">${conBandera(c, L.nom(NOMBRES[c]))}<button type="button" class="mt-cerrar" aria-label="${L.cerrar}"><span aria-hidden="true">×</span></button></div>` +
+    `<ul>${filas}</ul><a class="boton principal chico" href="${urlProv(c)}">${L.perfil}</a>`;
   // desde 1200 píxeles la ubica datina.css, debajo del sol y en lugar de la descripción
   document.getElementById("mapa-lado").hidden = true;
   if (ZONA_MAPA && innerWidth >= 760 && innerWidth < 1200) { tarjetaM.style.left = `${ZONA_MAPA.der + 20}px`; tarjetaM.style.top = `${Math.max(0, ZONA_MAPA.arr + 40)}px`; }

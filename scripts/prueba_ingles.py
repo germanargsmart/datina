@@ -1,0 +1,190 @@
+"""
+Prueba de la edición en inglés sin Chrome (docs/roadmap/INGLES.md, etapa 1, paso 4, 28 de noviembre de 2026). Con el sitio armado y sin red:
+
+1. Los períodos: periodo() de scripts/ingles.py y EN.per de scripts/en/nucleo.js dan lo mismo con cada período del resumen, en su forma
+   larga y en la corta.
+2. Los controles que ingles.py hace al armar frenan cuando tienen que frenar: un rubro y una columna nuevos en una tabla de la página, un
+   período con una forma nueva y un texto castellano del código que cambió (inglés viejo). Y con los datos de hoy pasan.
+3. Los textos en inglés (scripts/en/textos.json y lo que escriben scripts/en/*.js): ninguna de las palabras de la regla 2 de INGLES.md
+   ("AI slop"), ninguna raya larga y los términos del glosario (regla 6): CABA es Buenos Aires City, "12 months" y no "twelve months",
+   "adjusted for inflation" y no "real".
+
+Uso: python scripts/prueba_ingles.py   (termina con 1 si algo falla). La prueba en Chrome de las páginas es scripts/prueba_ingles_paginas.mjs.
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "scripts"))
+import ingles  # noqa: E402
+
+SITIO = RAIZ / "sitio"
+# regla 2 de INGLES.md: palabras y giros que no se usan
+PROHIBIDAS = ["delve", "landscape", "tapestry", "crucial", "pivotal", "robust", "vibrant", "notably", "underscore", "showcase", "testament",
+              "realm", "multifaceted", "navigate", "key role", "in today's", "it's worth noting", "this chart shows"]
+# regla 6: términos fijos. Cada uno: (expresión, qué se usa en su lugar)
+GLOSARIO = [(r"\bCABA\b", "Buenos Aires City"), (r"\btwelve months\b", "12 months"), (r"\breal (change|salary|wages?)\b", "adjusted for inflation"),
+            (r"\bcuriosities\b", "Odd facts"), (r"—", "sin raya larga"), (r"\bH[12] \d{4}\b", "January through June / July through December")]
+
+
+def resumen():
+    t = (SITIO / "datos" / "fichas.js").read_text(encoding="utf-8")
+    return json.loads(t[t.index("{"):t.rindex("}") + 1])["resumen"]
+
+
+def periodos(problemas):
+    vals = set()
+
+    def mirar(v):
+        if isinstance(v, dict):
+            [mirar(x) for x in v.values()]
+        elif isinstance(v, list):
+            [mirar(x) for x in v]
+        elif isinstance(v, str) and ingles._CON_PERIODO.search(v):
+            vals.add(v)
+    mirar(resumen())
+    py = {}
+    for v in sorted(vals):
+        for c in (False, True):
+            try:
+                py[f"{str(c).lower()}|{v}"] = ingles.periodo(v, c)
+            except ingles.FallaIngles:
+                py[f"{str(c).lower()}|{v}"] = None
+    # nucleo.js con sus marcas vacías, como lo escribe ingles.py
+    nucleo = (RAIZ / "scripts" / "en" / "nucleo.js").read_text(encoding="utf-8")
+    nucleo = re.sub(r'"__(COL_PATRONES|PAGINAS)__"', "[]", nucleo)
+    nucleo = re.sub(r'"__\w+__"', "{}", nucleo)
+    # node lee lo mismo dos veces de la entrada: va junto, separado por un carácter nulo
+    js = ("const fs = require('fs'); const [src, v] = fs.readFileSync(0, 'utf8').split('\\u0000'); global.window = {}; eval(src);"
+          "const out = {}; for (const s of JSON.parse(v)) for (const c of [false, true]) { try { out[c + '|' + s] = window.EN.per(s, c); }"
+          " catch (e) { out[c + '|' + s] = null; } } console.log(JSON.stringify(out));")
+    r = subprocess.run(["node", "-e", js], input=nucleo + "\u0000" + json.dumps(sorted(vals)), capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        problemas.append("EN.per no se pudo correr: " + r.stderr[-500:])
+        return 0
+    J = json.loads(r.stdout)
+    for k, v in J.items():
+        if py.get(k) != v:
+            problemas.append(f"periodo() y EN.per no dan lo mismo con {k!r}: {py.get(k)!r} y {v!r}")
+    return len(vals)
+
+
+def controles(problemas):
+    T = json.loads(ingles.TEXTOS.read_text(encoding="utf-8"))
+    R = resumen()
+    hechos = 0
+
+    def debe_frenar(nombre, f):
+        nonlocal hechos
+        try:
+            f()
+            problemas.append(f"el control de {nombre} no frenó")
+        except ingles.FallaIngles:
+            hechos += 1
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        for pid, conf in T["paginas"].items():
+            # la portada es index.html ("inicio" en textos.json)
+            h = (SITIO / ("index.html" if pid == "inicio" else f"{pid}.html")).read_text(encoding="utf-8")
+            try:
+                ingles._tablas(h, pid, T, SITIO, conf)
+                ingles._periodos(R, pid, conf, T)
+                hechos += 2
+            except ingles.FallaIngles as e:
+                problemas.append(f"con los datos de hoy, {pid} no pasa: {e}")
+            # una tabla de la página, con un valor y una columna que no existen en inglés (una página sin tablas, como la portada, no tiene)
+            tablas = sorted(conf["tablas"]) if "tablas" in conf else \
+                sorted({n for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
+            if not tablas:
+                continue
+            (tmp / "datos").mkdir(exist_ok=True)
+            for n in tablas:
+                shutil.copy(SITIO / "datos" / f"{n}.csv", tmp / "datos" / f"{n}.csv")
+            p = tmp / "datos" / f"{tablas[0]}.csv"
+            filas = p.read_text(encoding="utf-8").splitlines()
+            p.write_text("\n".join([filas[0] + ",columna_que_no_existe"] + [f + ",1" for f in filas[1:]]) + "\n", encoding="utf-8")
+            debe_frenar(f"columnas ({pid})", lambda: ingles._tablas(h, pid, T, tmp))
+            p.write_text("\n".join([filas[0] + ",rubro_nuevo"] + [f + ",valor_que_no_existe" for f in filas[1:]]) + "\n", encoding="utf-8")
+            T2 = json.loads(json.dumps(T))
+            T2["columnas"]["rubro_nuevo"] = "New category"
+            debe_frenar(f"valores ({pid})", lambda: ingles._tablas(h, pid, T2, tmp))
+            # un período con una forma nueva en lo que lee la página
+            parte = next(x for x in conf["resumen"] if "." not in x)
+            R2 = json.loads(json.dumps(R))
+            R2[parte] = {"periodo_nuevo": "primera quincena de mayo de 2026"}
+            debe_frenar(f"períodos ({pid})", lambda: ingles._periodos(R2, pid, conf, T))
+        # el inglés viejo de lo que escribe el código: un texto de una cifra destacada que cambia
+        if ingles._js_viejos(T):
+            problemas.append("con el castellano de hoy hay inglés viejo: " + ", ".join(ingles._js_viejos(T)))
+        # las cifras destacadas están en "js_comun" desde el paso 5 (las leen varias páginas)
+        clave = next(k for k in T.get("js_comun", []) if k.startswith("CLAVE."))
+        texto = ingles._entradas_js(ingles.DATINA.read_text(encoding="utf-8"))[clave]
+        d = tmp / "datina.js"
+        d.write_text(ingles.DATINA.read_text(encoding="utf-8").replace(texto, texto.replace("`", "` ", 1), 1), encoding="utf-8")
+        orig = ingles.DATINA
+        try:
+            ingles.DATINA = d
+            if not any(v.endswith(clave) for v in ingles._js_viejos(T)):
+                problemas.append(f"el control del inglés viejo no vio el cambio de {clave}")
+            else:
+                hechos += 1
+        finally:
+            ingles.DATINA = orig
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return hechos
+
+
+def palabras(problemas):
+    T = json.loads(ingles.TEXTOS.read_text(encoding="utf-8"))
+    textos = []
+
+    def juntar(v, ruta, clave_es=False):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k != "_":
+                    juntar(x, f"{ruta}.{k}")
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                juntar(x, f"{ruta}.{i}")
+        elif isinstance(v, str) and not re.fullmatch(r"[0-9a-f]{8}", v):
+            textos.append((ruta, v))
+    # en "ui", "comun", "valores" y "columnas" las claves son castellano: solo se miran los valores
+    juntar(T, "textos.json")
+    for f in sorted((RAIZ / "scripts" / "en").rglob("*.js")):
+        t = f.read_text(encoding="utf-8")
+        # solo los textos entre comillas o acentos graves de las líneas que no son comentarios (los comentarios están en castellano)
+        for i, linea in enumerate(t.splitlines(), 1):
+            if linea.lstrip().startswith("//"):
+                continue
+            for m in re.finditer(r'`([^`]*)`|"([^"\\]*)"', linea):
+                textos.append((f"{f.relative_to(RAIZ)}:{i}", m[1] or m[2] or ""))
+    for ruta, s in textos:
+        bajo = s.lower()
+        for p in PROHIBIDAS:
+            if re.search(rf"\b{re.escape(p)}\b", bajo):
+                problemas.append(f'{ruta}: "{p}" (regla 2 de INGLES.md): {s[:90]}')
+        if re.search(r"\bnot only\b.*\bbut also\b", bajo):
+            problemas.append(f'{ruta}: "not only ... but also" (regla 2 de INGLES.md): {s[:90]}')
+        for exp, usar in GLOSARIO:
+            # los nombres de CABA en castellano son claves de los diccionarios de nombres de nucleo.js, no texto
+            if re.search(exp, s) and not (exp == r"\bCABA\b" and re.fullmatch(r"CABA", s)):
+                problemas.append(f'{ruta}: "{re.search(exp, s)[0]}" (glosario, va {usar}): {s[:90]}')
+    return len(textos)
+
+
+if __name__ == "__main__":
+    problemas = []
+    n_per = periodos(problemas)
+    n_con = controles(problemas)
+    n_pal = palabras(problemas)
+    if problemas:
+        print("Problemas de la edición en inglés:\n" + "\n".join("  " + p for p in problemas))
+        sys.exit(1)
+    print(f"Inglés: {n_per} períodos iguales en Python y en la página, {n_con} controles del armado que frenan o pasan como deben, "
+          f"y {n_pal} textos sin las palabras de la regla 2 ni términos fuera del glosario.")

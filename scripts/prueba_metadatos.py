@@ -221,7 +221,68 @@ def revisar(url_sitio=None):
                     continue
                 if frase != "El formulario de contacto todavía no está disponible":
                     problemas.append(f"{nombre}: habla de formularios que están apagados: «{frase}»")
+    problemas += revisar_ingles(textos)
     return sorted(set(problemas))
+
+
+def revisar_ingles(textos_es):
+    """Las páginas en inglés (sitio/en/, docs/roadmap/INGLES.md, desde el 28 de noviembre de 2026), aparte de las castellanas: su idioma, su
+    título y su descripción propios, y los enlaces internos resueltos desde su carpeta. Con "ingles" apagado en datos/manual/sitio.json:
+    noindex, sin etiquetas para compartir ni canonical ni JSON-LD, y nada del sitio que las nombre (el sitemap, llms.txt ni un enlace de una
+    página castellana)."""
+    problemas = []
+    carpeta = SITIO / "en"
+    if not carpeta.exists():
+        return problemas
+    publicado = json.loads((RAIZ / "datos" / "manual" / "sitio.json").read_text(encoding="utf-8")).get("ingles", False)
+    tit_es = {m.group(1) for h in textos_es.values() if (m := re.search(r"<title>(.*?)</title>", h, re.S))}
+    des_es = {m.group(1) for h in textos_es.values() if (m := re.search(r'<meta name="description" content="([^"]*)"', h))}
+    for p in sorted(carpeta.glob("*.html")):
+        nombre, h = f"en/{p.name}", p.read_text(encoding="utf-8")
+        if '<html lang="en">' not in h:
+            problemas.append(f'{nombre}: sin <html lang="en">')
+        t = re.search(r"<title>(.*?)</title>", h, re.S)
+        if not t or not t.group(1).strip() or t.group(1) in tit_es:
+            problemas.append(f"{nombre}: sin <title> propio en inglés")
+        d = re.search(r'<meta name="description" content="([^"]*)"', h)
+        if not d or len(d.group(1)) < 20 or d.group(1) in des_es:
+            problemas.append(f"{nombre}: sin descripción propia en inglés")
+        if not publicado:
+            if not re.search(r'<meta name="robots" content="[^"]*noindex', h):
+                problemas.append(f"{nombre}: sin noindex con el inglés sin publicar")
+            if re.search(r'property="og:|name="twitter:|rel="canonical"|application/ld\+json', h):
+                problemas.append(f"{nombre}: con etiquetas para compartir, canonical o JSON-LD con el inglés sin publicar")
+        # el botón del idioma: uno, junto a la lupa, a su gemela castellana
+        gemela = "../" + ("" if p.name == "index.html" else p.stem)
+        if re.findall(r'<a class="idioma-btn" href="([^"]*)"', h) != [gemela]:
+            problemas.append(f"{nombre}: sin el botón del idioma a {gemela}, o con más de uno")
+        ids = set(re.findall(r'\bid="([^"]+)"', h))
+        for attr, u in re.findall(r'\b(href|src)="([^"]+)"', h):
+            if u.startswith(("http:", "https:", "mailto:", "tel:", "data:", "javascript:", "//")) or "${" in u:
+                continue
+            partes = urlsplit(u)
+            if not partes.path:
+                if partes.fragment and partes.fragment not in ids:
+                    problemas.append(f"{nombre}: el ancla #{partes.fragment} no existe en la página")
+                continue
+            ruta = unquote(partes.path)
+            destino = (SITIO / ruta.lstrip("/")) if ruta.startswith("/") else (carpeta / ruta).resolve()
+            if ruta.endswith("/"):
+                destino = destino / "index.html"
+            elif not destino.suffix:
+                destino = destino.with_name(destino.name + ".html")
+            if not destino.exists():
+                problemas.append(f"{nombre}: {attr} a {u}, que no existe (desde sitio/en/)")
+    if not publicado:
+        for f in ("sitemap.xml", "llms.txt"):
+            if (SITIO / f).exists() and re.search(r"/en/", (SITIO / f).read_text(encoding="utf-8")):
+                problemas.append(f"{f}: nombra páginas en inglés con el inglés sin publicar")
+        for nombre, h in textos_es.items():
+            if 'class="idioma-btn"' in h:
+                problemas.append(f"{nombre}: tiene el botón del idioma con el inglés sin publicar")
+            if re.search(r'\bhref="(?:\./|/)?en/', h):
+                problemas.append(f"{nombre}: enlaza una página en inglés con el inglés sin publicar")
+    return problemas
 
 
 if __name__ == "__main__":

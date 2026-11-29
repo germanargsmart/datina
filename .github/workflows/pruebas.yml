@@ -51,6 +51,11 @@ jobs:
       - run: node scripts/prueba_paginas.mjs
       # la cifra destacada de cada ficha, en su vista inicial (plan de mejora, E11 y T7): poco más de un minuto
       - run: node scripts/prueba_cifras.mjs
+      # la edicion en ingles (docs/roadmap/INGLES.md, 28 de noviembre de 2026): sin Chrome (periodos, controles del armado, palabras) y en Chrome
+      # (cada pagina en ingles y su gemela en castellano: castellano a la vista, cifras, errores y enlaces), unos 2 minutos por pagina.
+      # No las corre la actualizacion automatica: ahi un problema del ingles no frena el castellano
+      - run: python scripts/prueba_ingles.py
+      - run: node scripts/prueba_ingles_paginas.mjs
       - run: node scripts/prueba_fallas.mjs
       - run: node scripts/prueba_consulta_ia.mjs
       # el MCP y la API de datos (functions/_datos, plan tecnico, fase 3, 14 de noviembre de 2026): contra el sitio recien armado, sin red.

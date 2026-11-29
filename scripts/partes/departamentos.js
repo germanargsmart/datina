@@ -47,7 +47,7 @@ const MAPA_DEP = (() => {
   buscar.addEventListener("input", () => elegirDep(false));
   buscar.addEventListener("change", () => elegirDep(true));
   buscar.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); elegirDep(true); } });
-  const cargar = () => cargando || (cargando = Promise.all([d3.json("datos/departamentos.topo.json"), d3.csv("datos/departamentos.csv", d3.autoType)])
+  const cargar = () => cargando || (cargando = Promise.all([d3.json(RAIZ + "datos/departamentos.topo.json"), d3.csv(RAIZ + "datos/departamentos.csv", d3.autoType)])
     .then(([t, f]) => { topo = t; filas = Object.fromEntries(f.map(r => [String(r.id).padStart(5, "0"), r])); }, e => { cargando = null; throw e; }));
   const MIN_POB = 10000, MIN_HOG = 3000;  // las listas del censo se cortan por hogares, las demás por personas identificadas
   // las escuelas privadas (24 de noviembre de 2026), por cantidad de escuelas: con pocas, una sola escuela mueve mucho la parte

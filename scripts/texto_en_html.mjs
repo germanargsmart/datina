@@ -15,7 +15,10 @@
 //   respuesta de cada artículo en la página Artículos y "Artículos con este dato" en el pie de cada ficha. Lo calcula, con el código de los
 //   artículos, window.DATINA_ARMADO_ARTICULOS() en cada página que lo tiene: todas tienen que dar lo mismo (si no, el armado frena), así que el
 //   resultado no depende de qué página se abre primero. Se escribe en todas las páginas cuando ya se leyeron todas.
-// Uso: node scripts/texto_en_html.mjs 2026-11-15   (Node 22 o más y Google Chrome: otra ruta, variable CHROME)
+// - la edición en inglés (docs/roadmap/INGLES.md, 28 de noviembre de 2026) va en una corrida aparte, con --en: solo las páginas de sitio/en/,
+//   después de todo el castellano (03 la corre al final, y si falla, el castellano ya está escrito). Sin lo de los artículos: sus páginas
+//   están en castellano y lo calculan ellas
+// Uso: node scripts/texto_en_html.mjs 2026-11-15 [--en]   (Node 22 o más y Google Chrome: otra ruta, variable CHROME)
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
@@ -23,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
-const fecha = process.argv[2] || "";
+const fecha = process.argv[2] || "", EN = process.argv.includes("--en"), CARPETA = EN ? "en/" : "";
 if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) { console.error("Uso: node scripts/texto_en_html.mjs AAAA-MM-DD (la fecha de los datos)"); process.exit(2); }
 const [a, m, d] = fecha.split("-").map(Number);
 // las 12 del mediodía de la Argentina
@@ -47,7 +50,7 @@ const B = `http://127.0.0.1:${servidor.address().port}/`;
 // las páginas con algo para escribir: un artículo, un párrafo calculado, una ficha (sus artículos), las tarjetas de la portada o las respuestas
 // de la página Artículos. Sin las redirecciones ni la 404
 const leer = f => readFileSync(join(SITIO, f), "utf8");
-const PAGINAS = readdirSync(SITIO).filter(f => f.endsWith(".html") && f !== "404.html").filter(f => {
+const PAGINAS = readdirSync(join(SITIO, CARPETA)).filter(f => f.endsWith(".html") && f !== "404.html").map(f => CARPETA + f).filter(f => {
   const h = leer(f);
   return !h.includes("Esta página se mudó") && (/<article class="nota"/.test(h) || /\sdata-t="/.test(h) || /<body[^>]*\sdata-prov="/.test(h) ||
     /<article class="ficha/.test(h) || /\sid="art-grid-home"/.test(h) || /<span class="art-resp"/.test(h));
@@ -114,8 +117,8 @@ servidor.close();
 if (problemas.length) { console.error("Errores en las páginas al tomar su texto: el texto no se escribió.\n" + problemas.join("\n")); process.exit(1); }
 // lo de los artículos: el mismo en todas las páginas que lo calculan
 const conArts = PAGINAS.filter(f => resultado[f].arts);
-if (!conArts.length) { console.error("Ninguna página calculó lo de los artículos (DATINA_ARMADO_ARTICULOS): el texto no se escribió."); process.exit(1); }
-const ARTS = resultado[conArts[0]].arts, artsJSON = JSON.stringify(ARTS);
+if (!conArts.length && !EN) { console.error("Ninguna página calculó lo de los artículos (DATINA_ARMADO_ARTICULOS): el texto no se escribió."); process.exit(1); }
+const ARTS = EN ? {portada: "", respuestas: {}, pies: {}} : resultado[conArts[0]].arts, artsJSON = JSON.stringify(ARTS);
 const artsDistintas = conArts.filter(f => JSON.stringify(resultado[f].arts) !== artsJSON);
 if (artsDistintas.length) { console.error(`Lo de los artículos sale distinto en ${artsDistintas.join(", ")} que en ${conArts[0]}: el texto no se escribió.`); process.exit(1); }
 
@@ -163,10 +166,12 @@ for (const f of PAGINAS) {
   let h = leer(f);
   // lo de los artículos (DATINA_ARMADO_ARTICULOS): las tarjetas de la portada antes de las piezas del Laboratorio, la respuesta de cada
   // tarjeta de Artículos (sin respuesta, la tarjeta va sin su lugar, como cuando la escribía datina.js) y los pies de las fichas
-  h = h.replace(/(<div class="art-grid" id="art-grid-home">)/, (_, a) => { nPortada++; return a + ARTS.portada; });
-  h = h.replace(/<span class="art-resp" data-art="(a-[\w-]+)"><\/span>/g, (_, id) => { nResp++;
-    return ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`; });
-  for (const [id, html] of Object.entries(ARTS.pies)) { const h2 = pieArts(h, id, html); if (h2 !== h) nPies++; h = h2; }
+  if (!EN) {
+    h = h.replace(/(<div class="art-grid" id="art-grid-home">)/, (_, a) => { nPortada++; return a + ARTS.portada; });
+    h = h.replace(/<span class="art-resp" data-art="(a-[\w-]+)"><\/span>/g, (_, id) => { nResp++;
+      return ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`; });
+    for (const [id, html] of Object.entries(ARTS.pies)) { const h2 = pieArts(h, id, html); if (h2 !== h) nPies++; h = h2; }
+  }
   const {notas, secciones, dt, prov} = resultado[f];
   for (const [id, {html, oculto}] of Object.entries(prov)) {
     const nuevo = reemplazarTodo(h, id, html, oculto, secciones[id]);
@@ -187,5 +192,5 @@ for (const f of PAGINAS) {
   }
   writeFileSync(join(SITIO, f), h);
 }
-console.log(`Texto en el HTML: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados y ${nProv} secciones de las provincias. ` +
+console.log(`Texto en el HTML${EN ? " (inglés)" : ""}: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados y ${nProv} secciones de las provincias. ` +
   `De los artículos (calculado en ${conArts.length} páginas): ${nPortada} portada, ${nResp} respuestas y ${nPies} pies de fichas.`);

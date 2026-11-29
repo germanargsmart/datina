@@ -299,7 +299,7 @@ function estCargar() {
   const p = EST.prov, caja = $("prov-establecimientos");
   if (!p || EST.cargando === p) return;
   EST.cargando = p;
-  Promise.all([cargarTopoDep(), d3.text(`datos/establecimientos/${p}.csv?v=${caja.dataset.v || ""}`)]).then(([topo, txt]) => {
+  Promise.all([cargarTopoDep(), d3.text(`${RAIZ}datos/establecimientos/${p}.csv?v=${caja.dataset.v || ""}`)]).then(([topo, txt]) => {
     if (EST.prov !== p) return null;
     const num = v => v === "" || v == null ? null : +v;
     // k: un orden de dibujo mezclado y siempre el mismo para cada escuela, así ningún color tapa a los otros donde hay muchas juntas
@@ -378,7 +378,7 @@ function estArmar() {
     (corr ? `, Datina corrigió a mano ${corr} con Georef (IGN)` : "") +
     (sinConf ? ` y ${sinConf === 1 ? "una no se dibuja" : `${n0(sinConf)} no se dibujan`} porque ninguna fuente oficial confirma dónde ${sinConf === 1 ? "está" : "están"}` : "") +
     `. Mapa de fondo: Instituto Geográfico Nacional. Imagen satelital: Esri, Maxar y Earthstar Geographics. ` +
-    `<a class="enlace" href="datos/establecimientos/${EST.prov}.csv" download>Descargar la tabla de ${esc(nombre)} (CSV)</a>`;
+    `<a class="enlace" href="${RAIZ}datos/establecimientos/${EST.prov}.csv" download>Descargar la tabla de ${esc(nombre)} (CSV)</a>`;
 }
 // el mapa, una sola vez: los tres fondos, sin los botones de Leaflet (van los del sitio) y sin que la rueda ni un dedo le roben la página
 function estCrearMapa() {
@@ -476,7 +476,7 @@ function estElegir(r, acercar) {
 (() => {
   const nav = document.getElementById("perfil-indice"), contenido = document.querySelector(".prov-contenido");
   if (!nav || !contenido) return;
-  const btn = nav.querySelector(".pi-btn"), actual = nav.querySelector(".pi-actual"), listas = nav.querySelector(".pi-listas"), enlaces = [...nav.querySelectorAll("a")];
+  const btn = nav.querySelector(".pi-btn"), actual = nav.querySelector(".pi-actual"), listas = nav.querySelector(".pi-listas"), enlaces = [...nav.querySelectorAll(".pi-listas a")];
   const destino = a => document.getElementById(a.getAttribute("href").slice(1));
   // la historia no se esconde entera: están las de las 24, y se ve la de la provincia elegida
   const titulo = d => !d || d.hidden ? null : d.id === "prov-historia" ? d.querySelector(".ph:not([hidden]) h2") : d.querySelector("h2");
