@@ -464,4 +464,4 @@ En V-Dem v16 la libertad de religión de la Argentina (`v2clrelig`) baja de 2,55
 - La maqueta de `docs/roadmap/maqueta-democracia/` queda hasta integrar Mapa de creencias, que usa su vista de Creencias.
 - **Antes de Mapa de creencias**: el mapa de las zonas, los paneles por encuesta y las funciones de ayuda de `salud.js` pasan a un archivo compartido, para no copiarlos en la segunda herramienta.
 - **La nota de los votantes de Milei** no da las cifras ni la fecha de la encuesta que citan Murillo y Oliveros (Calvo 2023, en El Dipló): está detrás de una suscripción y no se pudo leer.
-- **Tai, Hu y Solt (2024)** se leyó entero en la versión de los autores (preprint de OSF y manuscrito de noviembre de 2023, el mismo texto). La diagramada de la revista está cerrada. Queda para el autor si eso cumple la regla de "leído entero".
+- **Tai, Hu y Solt (2024)** se leyó entero en la versión de los autores (preprint de OSF y manuscrito de noviembre de 2023, el mismo texto). La diagramada de la revista está cerrada. El 29 de noviembre de 2026 el autor decidió que la versión de los autores cumple la regla de "leído entero".

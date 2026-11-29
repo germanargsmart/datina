@@ -14,7 +14,7 @@ Los PDF quedan fuera del repositorio. Las lecturas las hicieron tres agentes en 
 |---|---|---|---|---|
 | Claassen 2020, APSR, "In the Mood for Democracy?" (10.1017/S0003055419000558), con su corrección de 2023 | Leído entero | La publicada | Está en el panel (figura 2, p. 43), sin comentario en el texto. Datos hasta 2017 | Sí, junto con Tai, Hu y Solt |
 | Claassen 2020, AJPS, "Does Public Support Help Democracy Survive?" (10.1111/ajps.12452) | Leído entero | Manuscrito aceptado. Su fe de erratas de 2023 no se consiguió | Solo en los datos de réplica | No: su tema es si el apoyo sostiene la democracia, que la herramienta no muestra |
-| Tai, Hu y Solt 2024, APSR, "Democracy, Public Support, and Measurement Uncertainty" (10.1017/S0003055422000429), con su corrección | Leído entero | La versión de los autores (preprint de OSF y manuscrito de noviembre de 2023, mismo texto). La diagramada de la revista está cerrada | No aparece | Sí, junto con Claassen |
+| Tai, Hu y Solt 2024, APSR, "Democracy, Public Support, and Measurement Uncertainty" (10.1017/S0003055422000429), con su corrección | Leído entero | La versión de los autores (preprint de OSF y manuscrito de noviembre de 2023, mismo texto). La diagramada de la revista está cerrada. El autor la dio por leída el 29 de noviembre de 2026 | No aparece | Sí, junto con Claassen |
 | Claassen, documento de trabajo de noviembre de 2022 (respuesta a Tai, Hu y Solt, sin publicar) | Leído entero | La del autor | No | Se menciona en la nota: el debate sigue |
 | Hu, Tai y Solt 2025, PSRM (otra crítica) | Leído entero | La publicada | No | No hace falta: refuerza lo mismo |
 | Foa y Mounk 2016, Journal of Democracy | Leído entero | Gratuita del sitio de la revista | No | No |
