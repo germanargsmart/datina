@@ -185,7 +185,7 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
   - en las castellanas que tienen versión en inglés, "EN" con la de Estados Unidos, solo con `"ingles"` prendido.
 - **Para los lectores de pantalla** se llama como el idioma ("Español", "English") y lleva `lang` y `hreflang`.
 - **Al tocarlo**, `datina.js` le suma la ficha (`#`) y la provincia elegida (`?prov=`) de la página: se llega al mismo lugar en el otro idioma.
-- **En el celular** (hasta 520 píxeles) queda solo la bandera, en un cuadrado como el de la lupa. Con la sigla, el nombre de la provincia elegida quedaba ilegible: de 0 a 29 píxeles, contra 35 a 78 en castellano. Así queda de 13 a 62. Es una decisión de diseño que el autor puede cambiar.
+- **En el celular** (hasta 520 píxeles) queda solo la bandera, en un cuadrado como el de la lupa. Con la sigla, el nombre de la provincia elegida quedaba ilegible: de 0 a 29 píxeles, contra 35 a 78 en castellano. Así queda de 13 a 62. El autor lo aprobó el 29 de noviembre de 2026, con las capturas.
 - **Con `"ingles"` prendido** se suman también los `hreflang` en las dos versiones, con la dirección completa de `datos/manual/sitio.json`, como piden los buscadores. Se probó en un armado de prueba, sin guardar.
 - **Con `"ingles"` apagado** (hoy), el castellano no tiene el botón. La prueba de metadatos lo controla, y también que cada página en inglés tenga uno solo, a su gemela. Navegación y la prueba en Chrome no lo cuentan como parte de los menús.
 - **Comprobado**:
