@@ -1,7 +1,7 @@
 // Prueba de las páginas en inglés en Chrome (docs/roadmap/INGLES.md, etapa 1, paso 4, 28 de noviembre de 2026). Para cada página de "paginas"
 // en scripts/en/textos.json, con el sitio armado y sin red:
 //
-// - La recorre en inglés en 1440 píxeles, sin provincia y con una elegida (?prov=06, Buenos Aires), y su gemela en castellano sin provincia: cada
+// - La recorre en inglés en 1440 píxeles, sin provincia y con una elegida (?prov=02, CABA: un nombre que no pasa por EN.nom queda "CABA" y lo marca el control de CABA), y su gemela en castellano sin provincia: cada
 //   vista de cada ficha (botones, opciones y OCDE), su "Ver tabla", el cuadro de la primera fila de cada gráfico, "Sobre los datos",
 //   "Compartir y descargar", los minigráficos de "En cifras" y la lupa (con resultados, sin resultados y vacía). Con movimiento reducido, para
 //   no esperar las animaciones.
@@ -159,7 +159,7 @@ for (const pid of PAGS) {
   const ruta = pid === "inicio" ? "" : pid;
   const en = await recorrer(`${B}en/${ruta}`, "en", "completo");
   // con ?prov= la portada lleva al perfil de la provincia (también en castellano): ahí la provincia queda elegida como la deja el lector, guardada
-  const enProv = pid === "inicio" ? await recorrer(`${B}en/`, "en", "sin-cifras", "06") : await recorrer(`${B}en/${ruta}?prov=06`, "en", "sin-cifras");
+  const enProv = pid === "inicio" ? await recorrer(`${B}en/`, "en", "sin-cifras", "02") : await recorrer(`${B}en/${ruta}?prov=02`, "en", "sin-cifras");
   const es = await recorrer(`${B}${ruta}`, "es", "completo");
   const html = readFileSync(join(SITIO, "en", `${pid === "inicio" ? "index" : pid}.html`), "utf8");
   // los lugares de las tablas de la página (sus fichas): las palabras de sus nombres pueden quedar como están

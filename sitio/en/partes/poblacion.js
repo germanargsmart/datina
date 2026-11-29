@@ -106,7 +106,7 @@ totalPais: "Argentina",
 nombreProv: c => nom(NOMBRES[c]),
 nacTip: d => `${d.anio}<br><span class="suave">Argentina: ${n0(d.nacimientos)} births${d.nacimientos_ocde ? `<br>OECD: ${n1(d.nacimientos_ocde / 1e6)} million` : ""}</span>`,
 ocde: "OECD",
-ejeMil: v => n0(v),
+ejeMil: v => v === 0 ? "0" : Math.abs(v) >= 1e6 ? sin0(n1(v / 1e6)) + "M" : n0(v / 1000) + "K",
 paisRef: v => `Argentina ${conSigno(v)}`,
 proyTip: d => `<b>${d.territorio}</b><br>${n0(d.personas_hoy)} residents in ${PPY.anio}<br>${n0(d.personas_2040)} in ${PPY.anio_fin}<br>${signo(d.var_personas)} people, ${conSigno(d.var_pct)}`,
 escTip: d => `<b>${d.territorio}</b><br>${n0(d.chicos_hoy)} children ages 5 to 14 in ${ESC.anio}<br>${n0(d.chicos_fin)} in ${ESC.anio_fin}<br>` +

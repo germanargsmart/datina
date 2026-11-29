@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay dos páginas en inglés, Trabajo y la portada.
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay tres páginas en inglés: la portada, Trabajo y Población (la etapa 2 sigue con las demás secciones).
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -257,6 +257,9 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
 - **El control de TX** mira solo los párrafos con texto en TX: los que escribe solo un dibujo pasan por los textos de su parte.
 - **Una medida de `INDP` que lleva el año del dato** (`k:ADO_ULT`) se anota con el nombre de su constante, así su huella no cambia cada año.
 - **La prueba en Chrome** también busca las palabras de fuerza en castellano y acepta "de facto" y "de jure".
+- **La prueba en Chrome elige CABA** (`?prov=02`) y no Buenos Aires: un nombre que no pasa por `EN.nom` queda "CABA" y lo marca el control. Así se vio el título de la pirámide.
+- **En 390 píxeles se miran también las vistas que no se abren solas** (los botones, las pestañas y la OCDE): los ejes en miles van "600K" y "1.2M", como "600 mil".
+- **Visto en el castellano, no lo trae el inglés**: en 390 píxeles, la vista "En chicos" de los chicos de 5 a 14 años corta la cifra de la provincia de Buenos Aires ("−1.037.595") contra el borde derecho.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 
