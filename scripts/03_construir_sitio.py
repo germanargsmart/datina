@@ -2073,7 +2073,8 @@ import ingles, os  # noqa: E402
 INGLES_PUBLICADO = SITIO_CONF.get("ingles", False)
 try:
     _en_pags, _en_fichas, _en_viejos = ingles.armar(HTML_ES, PLANTILLA_CRUDA, RESUMEN, SITIO, frecuencia=FRECUENCIA,
-                                                    frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, publicar=INGLES_PUBLICADO)
+                                                    frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, publicar=INGLES_PUBLICADO,
+                                                    url_sitio=URL_SITIO or "")
     _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD, "--en"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
     if _txt.returncode:
         raise ingles.FallaIngles("el texto en el HTML (texto_en_html.mjs --en): " + (_txt.stderr or _txt.stdout)[-3000:])

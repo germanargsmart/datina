@@ -166,6 +166,8 @@ def revisar_ingles(html_es):
                   *re.findall(r'<nav class="menu-panel grupo-panel.*?</nav>', h, re.S), tramo(h, '<nav class="pie-mapa"', "</nav>")]
         out = []
         for parte in partes:
+            # el botón del idioma no es parte de los menús: lleva a la otra versión de la misma página
+            parte = re.sub(r'<a class="idioma-btn".*?</a>', "", parte, flags=re.S)
             for u in re.findall(r'href="([^"]*)"', parte):
                 if desde_en and u.startswith("../"):
                     u = u[3:] or "./"

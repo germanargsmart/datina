@@ -5237,6 +5237,11 @@ const estado = document.getElementById("estado");
 if (estado) estado.innerHTML = (IDIOMA === "en" ? EN.f.estado(NFICHAS, SITIO.articulos.length) : [`${NFICHAS} fichas`, "24 jurisdicciones", `${SITIO.articulos.length} artículos`])
   .map(t => `<span>${t}</span>`).join(" ");
 
+// el botón del idioma (docs/roadmap/INGLES.md): lleva a la misma página en el otro idioma, con la ficha (#) y lo elegido (?prov=) de esta
+document.querySelectorAll("a.idioma-btn").forEach(a => {
+  const base = a.getAttribute("href").split(/[?#]/)[0], poner = () => { a.href = base + location.search + location.hash; };
+  ["pointerdown", "focus", "click"].forEach(ev => a.addEventListener(ev, poner));
+});
 /* Enlaces a fichas que viven en otra página (perfil provincial, preguntas, cruces): llevan a esa página */
 document.querySelectorAll('a[href^="#"]').forEach(a => { const u = destinoDe(a.getAttribute("href")); if (u) a.href = u; });
 document.addEventListener("click", ev => {

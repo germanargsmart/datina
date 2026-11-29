@@ -249,6 +249,10 @@ def revisar_ingles(textos_es):
                 problemas.append(f"{nombre}: sin noindex con el inglés sin publicar")
             if re.search(r'property="og:|name="twitter:|rel="canonical"|application/ld\+json', h):
                 problemas.append(f"{nombre}: con etiquetas para compartir, canonical o JSON-LD con el inglés sin publicar")
+        # el botón del idioma: uno, junto a la lupa, a su gemela castellana
+        gemela = "../" + ("" if p.name == "index.html" else p.stem)
+        if re.findall(r'<a class="idioma-btn" href="([^"]*)"', h) != [gemela]:
+            problemas.append(f"{nombre}: sin el botón del idioma a {gemela}, o con más de uno")
         ids = set(re.findall(r'\bid="([^"]+)"', h))
         for attr, u in re.findall(r'\b(href|src)="([^"]+)"', h):
             if u.startswith(("http:", "https:", "mailto:", "tel:", "data:", "javascript:", "//")) or "${" in u:
@@ -271,6 +275,8 @@ def revisar_ingles(textos_es):
             if (SITIO / f).exists() and re.search(r"/en/", (SITIO / f).read_text(encoding="utf-8")):
                 problemas.append(f"{f}: nombra páginas en inglés con el inglés sin publicar")
         for nombre, h in textos_es.items():
+            if 'class="idioma-btn"' in h:
+                problemas.append(f"{nombre}: tiene el botón del idioma con el inglés sin publicar")
             if re.search(r'\bhref="(?:\./|/)?en/', h):
                 problemas.append(f"{nombre}: enlaza una página en inglés con el inglés sin publicar")
     return problemas

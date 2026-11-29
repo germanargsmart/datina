@@ -177,7 +177,30 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
   - Pasaron las dos pruebas del inglés en las dos páginas y la de 320 píxeles (75 páginas).
   - Capturas: `ingles/en_inicio_1440.jpg` y `ingles/en_inicio_390.jpg`.
 - **Cuarta revisión del editor** (`ingles/revision_editor_4.md`): unos 150 textos, 25 problemas, todos aplicados. Uno era del armado: la tarjeta de la Corte Suprema salía dos veces. Anotó ocho problemas del castellano.
-- **Falta para cerrar la etapa 1**: el botón ESP/EN junto a la lupa, que ya decidió el autor. Es un cambio visual: va con capturas en 390 y 1440, y en castellano no aparece mientras `"ingles"` esté apagado.
+
+**El botón del idioma (cierra la etapa 1, 29 de noviembre de 2026)**:
+
+- **Dónde va**: junto a la lupa, con la misma altura y el mismo borde. Lleva la bandera redonda del otro idioma (`img/paises/`, las mismas de Rutas comerciales, porque Windows no dibuja las banderas emoji) y su sigla:
+  - en las páginas en inglés, "ESP" con la bandera argentina, a la gemela castellana;
+  - en las castellanas que tienen versión en inglés, "EN" con la de Estados Unidos, solo con `"ingles"` prendido.
+- **Para los lectores de pantalla** se llama como el idioma ("Español", "English") y lleva `lang` y `hreflang`.
+- **Al tocarlo**, `datina.js` le suma la ficha (`#`) y la provincia elegida (`?prov=`) de la página: se llega al mismo lugar en el otro idioma.
+- **En el celular** (hasta 520 píxeles) queda solo la bandera, en un cuadrado como el de la lupa. Con la sigla, el nombre de la provincia elegida quedaba ilegible: de 0 a 29 píxeles, contra 35 a 78 en castellano. Así queda de 13 a 62. Es una decisión de diseño que el autor puede cambiar.
+- **Con `"ingles"` prendido** se suman también los `hreflang` en las dos versiones, con la dirección completa de `datos/manual/sitio.json`, como piden los buscadores. Se probó en un armado de prueba, sin guardar.
+- **Con `"ingles"` apagado** (hoy), el castellano no tiene el botón. La prueba de metadatos lo controla, y también que cada página en inglés tenga uno solo, a su gemela. Navegación y la prueba en Chrome no lo cuentan como parte de los menús.
+- **Comprobado**:
+  - El castellano solo cambia en las huellas, y la huella de estilos es la misma.
+  - Ninguna página se corre de costado en 320, 360 ni 390 píxeles.
+  - Capturas de las dos versiones (arriba el castellano, con el inglés prendido): `ingles/boton_idioma_1440.png` y `ingles/boton_idioma_390.png`.
+
+**Para publicar** (cuando el autor lo decida):
+
+- Poner `"ingles": true` en `datos/manual/sitio.json`.
+- Antes, hay que resolver tres cosas:
+  - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
+  - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
+  - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay dos páginas en inglés, Trabajo y la portada.
 
 Lo que el mapa mostró que hay que cuidar:
 

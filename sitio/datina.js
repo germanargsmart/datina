@@ -4321,6 +4321,10 @@ setInterval(() => { if (document.visibilityState === "visible") pedir(); }, 6000
 const estado = document.getElementById("estado");
 if (estado) estado.innerHTML = (IDIOMA === "en" ? EN.f.estado(NFICHAS, SITIO.articulos.length) : [`${NFICHAS} fichas`, "24 jurisdicciones", `${SITIO.articulos.length} artículos`])
 .map(t => `<span>${t}</span>`).join(" ");
+document.querySelectorAll("a.idioma-btn").forEach(a => {
+const base = a.getAttribute("href").split(/[?#]/)[0], poner = () => { a.href = base + location.search + location.hash; };
+["pointerdown", "focus", "click"].forEach(ev => a.addEventListener(ev, poner));
+});
 document.querySelectorAll('a[href^="#"]').forEach(a => { const u = destinoDe(a.getAttribute("href")); if (u) a.href = u; });
 document.addEventListener("click", ev => {
 const a = ev.target.closest?.('a[href^="#"]');

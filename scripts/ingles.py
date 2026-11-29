@@ -153,7 +153,7 @@ def _js(nombre, marcas=None):
     return t, hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 
 
-def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, atraso_en, publicar=False):
+def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, atraso_en, publicar=False, url_sitio=""):
     """Escribe sitio/en/. paginas_es: id -> HTML castellano en memoria. cruda: plantilla.html sin completar. frecuencia: FRECUENCIA de 03.
     frase_frecuencia: las claves de FRASE_FRECUENCIA. atraso_en(ident): la frase en inglés del dato atrasado, o "". Devuelve
     (páginas, fichas, avisos de inglés viejo)."""
@@ -249,8 +249,39 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         # con la portada en inglés, los enlaces a la portada ("../", "../#tg-economia") llevan a la inglesa
         if "inicio" in ids:
             h = re.sub(r'href="\.\./(?=["#?])', 'href="./', h)
+        # el botón del idioma, ya con su dirección final (no pasa por las reglas de arriba): a la gemela castellana
+        h = _boton_idioma(h, "../" + ("" if pid == "inicio" else pid), "es", "Español", "../img/paises/ar.svg", "ESP")
+        if publicar:
+            h = _hreflang(h, pid, "../", url_sitio)
         (en / ("index.html" if pid == "inicio" else f"{pid}.html")).write_text(h, encoding="utf-8", newline="\n")
+    # con "ingles" prendido, las gemelas castellanas llevan el botón a la inglesa y los hreflang. Apagado, el castellano no cambia
+    if publicar:
+        for pid, _ in hechas:
+            f = sitio / ("index.html" if pid == "inicio" else f"{pid}.html")
+            h = f.read_text(encoding="utf-8")
+            h = _boton_idioma(h, "en/" + ("" if pid == "inicio" else pid), "en", "English", "img/paises/us.svg", "EN")
+            f.write_text(_hreflang(h, pid, "", url_sitio), encoding="utf-8", newline="\n")
     return [p for p, _ in hechas], n_fichas, viejos
+
+
+def _boton_idioma(h, href, lang, nombre, bandera, sigla):
+    """El botón del idioma, junto a la lupa (decisión del autor del 28 de noviembre de 2026): la bandera y la sigla a la vista, y el nombre del
+    idioma para los lectores de pantalla ("English", "Español"), en ese idioma."""
+    a = (f'<a class="idioma-btn" href="{href}" hreflang="{lang}" lang="{lang}" aria-label="{nombre}">'
+         f'<img src="{bandera}" alt="" width="16" height="16"><span class="idioma-sigla">{sigla}</span></a>\n      ')
+    if h.count('<button type="button" class="lupa-btn"') != 1:
+        raise FallaIngles("no se encontró la lupa, junto a la que va el botón del idioma")
+    return h.replace('<button type="button" class="lupa-btn"', a + '<button type="button" class="lupa-btn"', 1)
+
+
+def _hreflang(h, pid, raiz, url_sitio=""):
+    """Las dos versiones de la página, para los buscadores (solo con "ingles" prendido), con la dirección completa ("url" de
+    datos/manual/sitio.json), como piden los buscadores. Sin dirección definitiva, relativas: raiz es "" desde la castellana y "../" desde la inglesa."""
+    base = url_sitio.rstrip("/") + "/" if url_sitio else raiz
+    es = base + ("" if pid == "inicio" else pid) or "./"
+    en = base + "en/" + ("" if pid == "inicio" else pid)
+    links = f'<link rel="alternate" hreflang="es" href="{es}">\n<link rel="alternate" hreflang="en" href="{en}">\n'
+    return h.replace("</head>", links + "</head>", 1)
 
 
 # ---- lo que solo fallaría en el navegador del lector, controlado al armar (paso 4, 28 de noviembre de 2026) ----
