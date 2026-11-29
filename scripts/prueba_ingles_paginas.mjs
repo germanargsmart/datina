@@ -1,0 +1,185 @@
+// Prueba de las páginas en inglés en Chrome (docs/roadmap/INGLES.md, etapa 1, paso 4, 28 de noviembre de 2026). Para cada página de "paginas"
+// en scripts/en/textos.json, con el sitio armado y sin red:
+//
+// - La recorre en inglés en 1440 píxeles, sin provincia y con una elegida (?prov=06, Buenos Aires), y su gemela en castellano sin provincia: cada
+//   vista de cada ficha (botones, opciones y OCDE), su "Ver tabla", el cuadro de la primera fila de cada gráfico, "Sobre los datos",
+//   "Compartir y descargar", los minigráficos de "En cifras" y la lupa (con resultados, sin resultados y vacía). Con movimiento reducido, para
+//   no esperar las animaciones.
+// - Ningún error, ningún pedido fallido y ningún enlace a un archivo que no existe (resuelto desde la carpeta de cada página).
+// - Nada en castellano a la vista: un texto que es igual en las dos páginas, o uno de la página en inglés con palabras que solo son castellanas,
+//   es castellano que quedó, salvo los nombres de lugares de las tablas de la página y las siglas. Quedan afuera, por decisión del autor, los
+//   resultados de la lupa y los nombres de los documentos de las fuentes (enlaces que abren otra pestaña).
+// - Las mismas cifras en las dos páginas, en la vista inicial de cada ficha: la cifra destacada, los rótulos del gráfico y las celdas de "Ver
+//   tabla", leídos con el formato de cada idioma (1.234,5 y 1,234.5; "50 mil" y "50,000").
+// - En inglés: html lang="en", cada gráfico con su nombre ("Chart: ...") y CABA siempre como Buenos Aires City.
+//
+// El ancho de 320 a 390 píxeles lo mira prueba_320.mjs, que recorre también sitio/en/. Las palabras prohibidas y el glosario de los textos
+// fuente, scripts/prueba_ingles.py. Unos 2 minutos por página. Uso: node scripts/prueba_ingles_paginas.mjs [página...]
+// Node 22 o más y Google Chrome (otra ruta: variable CHROME). Termina con 1 si algo falla.
+import { createServer } from "node:http";
+import { readFileSync, existsSync } from "node:fs";
+import { join, extname, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+import { abrirChrome, espera } from "./cdp.mjs";
+
+const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
+const TEXTOS = JSON.parse(readFileSync(fileURLToPath(new URL("./en/textos.json", import.meta.url)), "utf8"));
+const PAGS = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TEXTOS.paginas);
+const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+  ".json": "application/json", ".geojson": "application/json", ".csv": "text/csv; charset=utf-8", ".png": "image/png", ".webp": "image/webp",
+  ".svg": "image/svg+xml", ".woff2": "font/woff2", ".jpg": "image/jpeg"};
+const archivoDe = ruta => {
+  if (ruta.endsWith("/")) ruta += "index.html";
+  else if (!/\.[a-z0-9]+$/i.test(ruta)) ruta += ".html";
+  return normalize(join(SITIO, ruta));
+};
+const fallidos = [];
+const servidor = createServer((req, res) => {
+  const ruta = decodeURIComponent(new URL(req.url, "http://local").pathname), archivo = archivoDe(ruta);
+  if (!archivo.startsWith(SITIO)) { res.writeHead(403); res.end(); return; }
+  try { const d = readFileSync(archivo); res.writeHead(200, {"Content-Type": TIPOS[extname(archivo)] || "application/octet-stream"}); res.end(d); }
+  catch { fallidos.push(ruta); res.writeHead(404); res.end(); }
+});
+await new Promise(r => servidor.listen(0, "127.0.0.1", r));
+const B = `http://127.0.0.1:${servidor.address().port}/`;
+const ch = await abrirChrome(9700 + Math.floor(Math.random() * 200)), p = await ch.pestana();
+await p.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-motion", value: "reduce"}]});
+
+// lo que se ve: los textos (sin los resultados de la lupa ni los nombres de los documentos de las fuentes), los cuadros y los atributos
+const JUNTAR = `(() => {
+  const fuera = e => e.closest && e.closest('a[target="_blank"], #busca-res [role="option"], script, style');
+  const t = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !fuera(n.parentElement) && n.parentElement.getClientRects().length) t.push(s); }
+  document.querySelectorAll("[aria-label],[title],[placeholder],[alt]").forEach(e => { if (!fuera(e)) ["aria-label", "title", "placeholder", "alt"].forEach(a => e.getAttribute(a) && t.push(e.getAttribute(a))); });
+  return t;
+})()`;
+// las cifras de la vista inicial de una ficha: la destacada, los rótulos del gráfico y las celdas de "Ver tabla"
+const CIFRAS = id => `(async () => {
+  const f = document.getElementById("${id}"), b = f.querySelector(".ver-tabla");
+  if (b && b.getAttribute("aria-expanded") !== "true") { b.click(); await new Promise(r => setTimeout(r, 700)); }
+  const r = {clave: f.querySelector(".clave .num")?.textContent || "", graf: [...f.querySelectorAll(".grafico svg text:not(.etq)")].map(t => t.textContent),
+    tabla: [...f.querySelectorAll(".tabla-datos td.n")].map(t => t.textContent)};
+  if (b && b.getAttribute("aria-expanded") === "true") b.click();
+  f.querySelector(".tabla-datos")?.remove();
+  return r;
+})()`;
+// los números de un texto, con el formato de cada idioma
+const numeros = (s, idioma) => [...String(s).matchAll(/[−-]?\d[\d.,]*(\s*(?:mil\b|millones\b|millón\b|million\b))?/g)].map(m => {
+  let t = m[0].replace(/\s*(mil|millones|millón|million)$/, "").replace("−", "-");
+  t = idioma === "es" ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
+  let v = parseFloat(t);
+  if (/mil$/.test(m[0])) v *= 1000;
+  if (/(millones|millón|million)$/.test(m[0])) v *= 1e6;
+  return Math.round(v * 1e4) / 1e4;
+}).filter(v => !Number.isNaN(v));
+
+async function recorrer(url, idioma, completo) {
+  const vistos = new Set(), rotos = new Set(), errores = [];
+  await p.tamano(1440, 900);
+  await p.ir(url, 2000);
+  // la provincia elegida queda guardada en el navegador: sin ?prov=, la página se abre sin ninguna
+  if (!url.includes("prov=")) { await p.eval("localStorage.clear()"); await p.ir(url, 2000); }
+  await p.recorrer(900, 60); await espera(600);
+  const juntar = async () => (await p.eval(JUNTAR)).forEach(s => vistos.add(s.normalize("NFC")));
+  await juntar();
+  const fichas = await p.eval(`[...document.querySelectorAll("article.ficha")].map(f => f.id)`);
+  const cifras = {};
+  for (const id of fichas) {
+    await p.eval(`document.getElementById("${id}").scrollIntoView({block: "center"})`); await espera(500);
+    if (completo !== "sin-cifras") cifras[id] = await p.eval(CIFRAS(id));
+    const n = await p.eval(`document.querySelectorAll("#${id} .conmutador button, #${id} .ocde-conm button").length`);
+    const sel = await p.eval(`[...document.querySelectorAll("#${id} select")].map(s => s.options.length)`);
+    const pasos = [["nada"], ...[...Array(n).keys()].map(i => ["b", i])];
+    sel.forEach((k, s) => { for (let o = 0; o < k; o++) pasos.push(["s", s, o]); });
+    for (const paso of pasos) {
+      if (paso[0] === "b") await p.eval(`document.querySelectorAll("#${id} .conmutador button, #${id} .ocde-conm button")[${paso[1]}].click()`);
+      if (paso[0] === "s") await p.eval(`(() => { const s = document.querySelectorAll("#${id} select")[${paso[1]}]; s.selectedIndex = ${paso[2]}; s.dispatchEvent(new Event("change", {bubbles: true})); })()`);
+      await espera(350);
+      await p.eval(`(() => { const g = document.querySelector("#${id} .grafico"); const f = g?.querySelector("g.f");
+        f?.dispatchEvent(new PointerEvent("pointerenter", {bubbles: true, pointerType: "mouse"}));
+        const r = g?.querySelector("svg rect[fill=transparent]"); if (r) { const b = r.getBoundingClientRect();
+          r.dispatchEvent(new PointerEvent("pointermove", {bubbles: true, pointerType: "mouse", clientX: b.x + b.width / 2, clientY: b.y + b.height / 2})); }
+        const b = document.querySelector("#${id} .ver-tabla"); if (b && b.getAttribute("aria-expanded") !== "true") b.click();
+        document.querySelectorAll("#${id} details").forEach(d => d.open = true); })()`);
+      await espera(450);
+      await juntar();
+      await p.eval(`(() => { const b = document.querySelector("#${id} .ver-tabla"); if (b && b.getAttribute("aria-expanded") === "true") b.click();
+        document.querySelector("#${id} .tabla-datos")?.remove(); document.querySelectorAll("#${id} details").forEach(d => d.open = false); })()`);
+    }
+  }
+  const nt = await p.eval(`document.querySelectorAll(".en-cifras .cifra").length`);
+  for (let i = 0; i < nt; i++) { await p.eval(`document.querySelectorAll(".en-cifras .cifra")[${i}].focus()`); await espera(150); await juntar(); }
+  for (const q of ["salario", "zzqx", ""]) {
+    await p.eval(`(() => { document.getElementById("lupa-btn")?.click(); const e = document.getElementById("busca"); if (!e) return; e.value = ${JSON.stringify(q)};
+      e.dispatchEvent(new Event("input", {bubbles: true})); })()`);
+    await espera(300); await juntar();
+    await p.eval(`document.getElementById("busca")?.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}))`);
+  }
+  // los enlaces, también los de la lupa (que se arman al escribir): con lo último escrito, la lista de sugerencias
+  const enlaces = await p.eval(`[...document.querySelectorAll("a[href]")].map(a => a.href)`);
+  enlaces.filter(u => u.startsWith(B)).forEach(u => { const pth = decodeURIComponent(new URL(u).pathname); if (!existsSync(archivoDe(pth))) rotos.add(pth); });
+  const extra = idioma === "en" ? await p.eval(`({lang: document.documentElement.lang,
+    sinNombre: [...document.querySelectorAll('svg[role="img"]')].filter(s => !/^(Chart|Map)\\b/.test(s.getAttribute("aria-label") || "")).length})`) : {};
+  errores.push(...p.errores);
+  return {vistos, rotos, errores, cifras, extra};
+}
+
+// los nombres que pueden quedar igual: los lugares de las tablas de la página, las siglas y la marca
+const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4"]);
+// nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado)
+const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
+  "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Greater Buenos Aires suburbs", "Greater BA suburbs"];
+const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})/iu;
+const problemas = [];
+for (const pid of PAGS) {
+  const t0 = Date.now();
+  const en = await recorrer(`${B}en/${pid}`, "en", "completo");
+  const enProv = await recorrer(`${B}en/${pid}?prov=06`, "en", "sin-cifras");
+  const es = await recorrer(`${B}${pid}`, "es", "completo");
+  const html = readFileSync(join(SITIO, "en", `${pid}.html`), "utf8");
+  // los lugares de las tablas de la página (sus fichas): las palabras de sus nombres pueden quedar como están
+  const lugares = new Set();
+  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]))) {
+    const filas = readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8").split(/\r?\n/);
+    const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia)$/.test(c) ? i : -1).filter(i => i >= 0);
+    filas.slice(1).forEach(f => { const c = f.split(","); cols.forEach(i => c[i] && c[i] !== "CABA" && lugares.add(c[i].normalize("NFC"))); });
+  }
+  // también con su nombre en inglés (EN.nom: "Gran" es "Greater"), y los nombres propios que aparecen en los textos sin estar en las tablas
+  for (const l of [...lugares]) if (l.startsWith("Gran ")) lugares.add("Greater " + l.slice(5));
+  PROPIOS.forEach(l => lugares.add(l));
+  const sinLugares = s => [...lugares].sort((a, b) => b.length - a.length).reduce((t, l) => t.split(l).join(" "), s);
+  const quedan = s => sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w && !SIGLAS.has(w) && /\p{L}/u.test(w));
+  for (const r of [en, enProv]) {
+    r.errores.forEach(e => problemas.push(`${pid}: ${e.slice(0, 300)}`));
+    r.rotos.forEach(x => problemas.push(`${pid}: enlace a un archivo que no existe: ${x}`));
+    for (const s of r.vistos) {
+      if (es.vistos.has(s) && quedan(s).length) problemas.push(`${pid}: igual que en castellano: «${s.slice(0, 120)}»`);
+      else if (ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
+        problemas.push(`${pid}: parece castellano («…${sl.slice(Math.max(0, i - 40), i + 20)}…»): «${s.slice(0, 120)}»`); }
+      if (/\bCABA\b/.test(s)) problemas.push(`${pid}: CABA en inglés (va Buenos Aires City): «${s.slice(0, 120)}»`);
+    }
+  }
+  if (en.extra.lang !== "en") problemas.push(`${pid}: <html lang="${en.extra.lang}">`);
+  if (en.extra.sinNombre) problemas.push(`${pid}: ${en.extra.sinNombre} gráficos sin su nombre en inglés ("Chart: ...")`);
+  es.errores.forEach(e => problemas.push(`${pid} (castellano): ${e.slice(0, 300)}`));
+  // las mismas cifras
+  for (const [id, c] of Object.entries(es.cifras)) {
+    const e = en.cifras[id];
+    if (!e) { problemas.push(`${pid}: la ficha ${id} no está en inglés`); continue; }
+    for (const k of ["clave", "graf", "tabla"]) {
+      const a = (Array.isArray(c[k]) ? c[k] : [c[k]]).flatMap(x => numeros(x, "es")).sort((x, y) => x - y);
+      const b = (Array.isArray(e[k]) ? e[k] : [e[k]]).flatMap(x => numeros(x, "en")).sort((x, y) => x - y);
+      if (JSON.stringify(a) !== JSON.stringify(b)) { const sa = a.filter(x => !b.includes(x)), sb = b.filter(x => !a.includes(x)); problemas.push(`${pid}: ${id}, ${k}: las cifras no son las mismas (solo en castellano: ${sa.slice(0, 8).join(" ") || "-"}; solo en inglés: ${sb.slice(0, 8).join(" ") || "-"}; ${a.length} y ${b.length} cifras)`); }
+    }
+  }
+  console.log(`${pid}: ${en.vistos.size + enProv.vistos.size} textos en inglés, ${Object.keys(en.cifras).length} fichas con sus cifras, ${Math.round((Date.now() - t0) / 1000)} s`);
+}
+fallidos.forEach(f => problemas.push(`pedido fallido: ${f}`));
+await ch.cerrar(); servidor.close();
+const unicos = [...new Set(problemas)];
+if (unicos.length) {
+  console.log(`\n${unicos.length} problemas en las páginas en inglés:\n` + unicos.slice(0, 80).map(x => "  " + x).join("\n"));
+  process.exit(1);
+}
+console.log(`Inglés en Chrome: ${PAGS.length} páginas sin errores, sin pedidos fallidos ni enlaces rotos, sin castellano a la vista y con las mismas cifras que en castellano.`);
