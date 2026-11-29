@@ -168,15 +168,19 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
     nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_PATRONES__": T["columnas_patrones"],
-                                         "__VALORES__": T["valores"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"])})
+                                         "__VALORES__": T["valores"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"]), "__DIST__": T["distorsiones"]})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
+    # lo que leen varias páginas en inglés (las cifras destacadas, los indicadores por provincia y los minigráficos): en todas
+    comun, v_comun = _js("comun.js")
+    (en / "comun.js").write_text(comun, encoding="utf-8", newline="\n")
     viejos += _js_viejos(T)
+    viejos += _dist_viejos(T)
     hechas = []
     for pid, conf in T["paginas"].items():
         if pid not in paginas_es:
             raise FallaIngles(f"textos.json tiene la página {pid}, que 03 no armó")
         h = paginas_es[pid]
-        _tablas(h, pid, T, sitio)
+        _tablas(h, pid, T, sitio, conf)
         _periodos(resumen, pid, conf, T)
         for ident in conf["fichas"]:
             fe = T["fichas"].get(ident)
@@ -223,11 +227,13 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         if sorted(en_pagina) != sorted(conf["fichas"]):
             raise FallaIngles(f"{pid}: la página tiene las fichas {en_pagina} y textos.json, {conf['fichas']}: una página en inglés va entera")
         h = _resto(h, pid, conf, T, cruda, viejos)
+        if pid == "inicio":
+            h = _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos)
         h = _cabeza(h, conf, publicar)
         h = _a_la_raiz(h)
         # sus partes en inglés, después de las castellanas y antes de datina.js
         partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()]
-        guion = [f'<script src="nucleo.js?v={v_nucleo}" defer></script>']
+        guion = [f'<script src="nucleo.js?v={v_nucleo}" defer></script>', f'<script src="comun.js?v={v_comun}" defer></script>']
         for p in partes:
             t, v = _js(f"partes/{p}.js")
             (en / "partes" / f"{p}.js").write_text(t, encoding="utf-8", newline="\n")
@@ -240,7 +246,10 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
     ids = {p for p, _ in hechas}
     for pid, h in hechas:
         h = re.sub(r'href="\.\./([\w-]+)(?=["#?])', lambda m: f'href="{m[1]}' if m[1] in ids else m[0], h)
-        (en / f"{pid}.html").write_text(h, encoding="utf-8", newline="\n")
+        # con la portada en inglés, los enlaces a la portada ("../", "../#tg-economia") llevan a la inglesa
+        if "inicio" in ids:
+            h = re.sub(r'href="\.\./(?=["#?])', 'href="./', h)
+        (en / ("index.html" if pid == "inicio" else f"{pid}.html")).write_text(h, encoding="utf-8", newline="\n")
     return [p for p, _ in hechas], n_fichas, viejos
 
 
@@ -257,10 +266,12 @@ def _columna_en(c, T):
     return any(re.fullmatch(pat, c) for pat, _ in T["columnas_patrones"])
 
 
-def _tablas(h, pid, T, sitio):
+def _tablas(h, pid, T, sitio, conf=None):
     import csv
-    nombres = sorted({n for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
-    if not nombres:
+    # una página sin fichas (la portada) dice en "tablas" cuáles mira
+    nombres = sorted(conf["tablas"]) if conf and "tablas" in conf else \
+        sorted({n for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
+    if not nombres and not (conf and "tablas" in conf):
         raise FallaIngles(f"{pid}: no se encontraron las tablas de sus fichas (los CSV del pie)")
     faltan = []
     for n in nombres:
@@ -282,7 +293,7 @@ def _tablas(h, pid, T, sitio):
                 faltan.append(f'valor "{v}" ({n}.csv, {c}) en "valores"')
     if faltan:
         faltan = list(dict.fromkeys(faltan))
-        raise FallaIngles(f"{pid}: las tablas de sus fichas tienen {len(faltan)} textos sin inglés: " + "; ".join(faltan[:12]))
+        raise FallaIngles(f"{pid}: las tablas de sus fichas tienen {len(faltan)} textos sin inglés: " + "; ".join(faltan[:80]))
 
 
 # los períodos del resumen que usa la página en inglés (el pie, las descripciones, los textos del código) tienen que entenderse: uno con
@@ -313,9 +324,12 @@ def _periodos(resumen, pid, conf, T):
                 if k.startswith(pref[:-1]):
                     mirar(x, f"{base}.{k}")
         else:
-            if parte not in resumen:
-                raise FallaIngles(f'{pid}: "resumen" nombra {parte}, que no está en el resumen')
-            mirar(resumen[parte], parte)
+            v = resumen
+            for k in parte.split("."):
+                if not isinstance(v, dict) or k not in v:
+                    raise FallaIngles(f'{pid}: "resumen" nombra {parte}, que no está en el resumen')
+                v = v[k]
+            mirar(v, parte)
     if malos:
         raise FallaIngles(f"{pid}: períodos del resumen que el inglés no entiende (periodo() y EN.per): " + "; ".join(malos[:10]))
 
@@ -335,7 +349,8 @@ def _bloques(lineas):
     rangos, abierto = [], None
     for i, l in enumerate(lineas):
         if abierto is None:
-            m = re.match(r"const (\w+) = (?:protegerDib\()?[\{\[]\s*$", l) or re.match(r"Object\.assign\((\w+), \{\s*$", l)
+            m = (re.match(r"const (\w+) = (?:protegerDib\()?[\{\[]\s*$", l) or re.match(r"Object\.assign\((\w+), \{\s*$", l)
+                 or re.match(r'const \w+ = textosDe\("(\w+)", \{\s*$', l))
             if m:
                 abierto = (m[1], i)
         elif re.match(r"^[\}\]]\)?\)?;", l):
@@ -384,7 +399,11 @@ def _entradas_js(texto):
 def huellas_js(T):
     """Las huellas actuales: {"nucleo": {...}, página: {...}}."""
     ent = _entradas_js(DATINA.read_text(encoding="utf-8"))
-    out = {"nucleo": {}}
+    out = {"nucleo": {}, "comun": {}}
+    for k in T.get("js_comun", []):
+        if k not in ent:
+            raise FallaIngles(f'"js_comun" nombra {k}, que no está en datina.js')
+        out["comun"][k] = huella(ent[k])
     for f in NUCLEO_FUNCIONES:
         if f"fn.{f}" not in ent:
             raise FallaIngles(f"no se encontró la función {f} en datina.js (NUCLEO_FUNCIONES en ingles.py)")
@@ -406,6 +425,58 @@ def _js_viejos(T):
     ahora = huellas_js(T)
     anotadas = json.loads(HUELLAS.read_text(encoding="utf-8")) if HUELLAS.exists() else {}
     return [f"{g}.{k}" for g, hs in ahora.items() for k, v in hs.items() if anotadas.get(g, {}).get(k) != v]
+
+
+def _dist_viejos(T):
+    """Las aclaraciones de las provincias con un dato distorsionado (datos/manual/distorsiones.json): cada una con su inglés en "distorsiones"
+    de textos.json y la huella de su castellano (la versión corta, si tiene)."""
+    es = json.loads((RAIZ / "datos" / "manual" / "distorsiones.json").read_text(encoding="utf-8"))
+    viejos = []
+    for clave, provs in es.items():
+        if clave.startswith("_"):
+            continue
+        for cod, x in provs.items():
+            en = T["distorsiones"].get(clave, {}).get(cod)
+            if en is None:
+                raise FallaIngles(f'falta la aclaración de {clave} {cod} en "distorsiones" de textos.json')
+            if en[0] != huella(x.get("corto") or x["motivo"]):
+                viejos.append(f"distorsiones.{clave}.{cod}")
+    return viejos
+
+
+def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
+    """Las tarjetas de artículos de la portada (paso 5, 28 de noviembre de 2026). Cuáles van lo calcula texto_en_html.mjs, que las escribe
+    en la portada castellana antes de este paso: se toman de ahí, con el título en inglés de "articulos" de textos.json (por artículo, con la
+    huella del castellano), la sección y la frecuencia en inglés y "In Spanish", porque los artículos todavía no están en inglés (decisión
+    del autor del 28 de noviembre de 2026). Cada artículo del sitio tiene que tener su título: cuáles se ven cambia solo."""
+    es = (sitio / "index.html").read_text(encoding="utf-8")
+    m = re.search(r'<div class="art-grid" id="art-grid-home">(.*?)(?:<!--HISTORIAS-HOME-->)?</div>\s*<p class="hist-mas">', es, re.S)
+    if not m or h.count('<div class="art-grid" id="art-grid-home">') != 1:
+        raise FallaIngles("portada: no se encontraron las tarjetas de artículos")
+    frases = {v.rstrip("."): k for k, v in frase_frecuencia.items()}
+
+    def tarjeta(c):
+        aid, titulo, chico = c["id"], html.unescape(c["tit"]), html.unescape(c["chico"])
+        # una pieza del Laboratorio (la Corte Suprema) en lugar de un artículo: su título y su rótulo están en "comun"
+        if not aid.startswith("a-"):
+            if titulo not in T["comun"] or chico not in T["comun"]:
+                raise FallaIngles(f'portada: falta en "comun" el título o el rótulo de la tarjeta de {aid}: "{titulo}", "{chico}"')
+            en_chico = f'{T["comun"][chico]}. {T["ui"]["En castellano."]}'
+            return f'{c["pre"]}{html.escape(T["comun"][titulo], quote=False)}</b><small>{html.escape(en_chico, quote=False)}</small>'
+        if aid not in T["articulos"]:
+            raise FallaIngles(f'portada: falta el título en inglés del artículo {aid} en "articulos" de textos.json')
+        hu, en_tit = T["articulos"][aid]
+        if hu != huella(titulo):
+            viejos.append(f"articulos.{aid}")
+        sec, _, frase = chico.partition(". ")
+        if sec not in T["comun"] or frase.rstrip(".") not in frases:
+            raise FallaIngles(f'portada: no se entiende "{chico}" en la tarjeta de {aid} (sección en "comun" y frecuencia de FRASE_FRECUENCIA)')
+        en_chico = f'{T["comun"][sec]}. {frec_en[frases[frase.rstrip(".")]]} {T["ui"]["En castellano."]}'
+        return f'{c["pre"]}{html.escape(en_tit, quote=False)}</b><small>{html.escape(en_chico, quote=False)}</small>'
+    tarjetas, n = re.subn(r'(?P<pre>href="(?P<id>[\w-]+)">.*?<b[^>]*>)(?P<tit>[^<]*)</b><small>(?P<chico>[^<]*)</small>', tarjeta, m[1], flags=re.S)
+    if not n:
+        raise FallaIngles("portada: las tarjetas de artículos no tienen la forma de siempre")
+    return h.replace('<div class="art-grid" id="art-grid-home">', '<div class="art-grid" id="art-grid-home">' + tarjetas, 1)
 
 
 EXPLICADORES = RAIZ / "datos" / "manual" / "explicadores.json"
@@ -470,6 +541,10 @@ def _resto(h, pid, conf, T, cruda, viejos):
             return propios[huella(t)]
         if t in comun:
             return comun[t]
+        # los textos con un número que cambia con los datos ("181 fichas"): por patrón ("comun_patrones", con $1 para lo que se copia)
+        for pat, en in T.get("comun_patrones", []):
+            if re.fullmatch(pat, t):
+                return re.sub(pat, en.replace("$", "\\"), t)
         faltan.append(f"{donde} \"{t[:70]}\"")
         return None
 
@@ -486,7 +561,7 @@ def _resto(h, pid, conf, T, cruda, viejos):
         return m[0] if en is None else f'{m[1]}="{html.escape(en)}"'
     cuerpo = re.sub(r'\b(aria-label|title|placeholder|alt|data-corta)="([^"]+)"', atributo, cuerpo)
     if faltan:
-        raise FallaIngles(f"{pid}: textos sin inglés fuera de las fichas ({len(faltan)}): " + "; ".join(faltan[:12]) +
+        raise FallaIngles(f"{pid}: textos sin inglés fuera de las fichas ({len(faltan)}): " + "; ".join(faltan[:80]) +
                           ' (van en "comun" de textos.json, o en "textos" de la página con su huella: python scripts/ingles.py --pagina ' + pid + ")")
     cuerpo = re.sub(r"<\x00(\d+)\x00>", lambda m: guardado[int(m[1])], cuerpo)
     return cabeza + cuerpo

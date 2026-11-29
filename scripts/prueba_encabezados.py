@@ -84,7 +84,7 @@ def revisar():
             continue
         enc = Encabezados()
         enc.feed(h)
-        if nombre == "index.html":
+        if nombre in ("index.html", "en/index.html"):
             if enc.h1_total != 1:
                 problemas.append(f"{nombre}: {enc.h1_total} h1 (la portada debe tener uno, el de Datina)")
             else:

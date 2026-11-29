@@ -1,5 +1,15 @@
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["inicio"] = () => {
+const L = textosDe("inicio", {
+clic: "Hacé clic en una provincia para ver sus datos",
+todas: "Las 24 jurisdicciones",
+nom: s => s,
+verDatos: n => `${n}: ver sus datos`,
+lado: (ev, mouse) => `${ev ? `Esperanza de vida: ${ev}. ` : ""}${mouse ? "Hacé clic" : "Tocá"} para ver más datos.`,
+datosDe: n => `Datos de ${n}`,
+cerrar: "Cerrar",
+perfil: "Ver perfil completo",
+});
 async function mapa() {
 const el = document.getElementById("mapa"), por = document.querySelector(".portada");
 const caja = document.getElementById("portada-mapa"), ayuda = document.getElementById("mapa-ayuda");
@@ -36,14 +46,14 @@ const soloIslas = {type: "MultiPolygon", coordinates: conMalvinas.geometry.coord
 const sinMalvinas = {...conMalvinas, geometry: {type: "MultiPolygon", coordinates: conMalvinas.geometry.coordinates.filter(p => !esMalvinas(p))}};
 const provMapa = GEO.features.map(f => f === conMalvinas ? sinMalvinas : f);
 const CON_MOUSE = matchMedia("(hover:hover) and (pointer:fine)").matches;
-const AYUDA = CON_MOUSE ? "Hacé clic en una provincia para ver sus datos" : ayuda.textContent;
+const AYUDA = CON_MOUSE ? L.clic : ayuda.textContent;
 ayuda.textContent = AYUDA;
-const lado = document.getElementById("mapa-lado"), EV_LADO = INDP.find(x => x.lab === "Esperanza de vida");
-LADO_REPOSO = `<p class="ml-tit">Las 24 jurisdicciones</p><p class="ml-txt">${AYUDA}</p>`;
+const lado = document.getElementById("mapa-lado"), EV_LADO = INDP.find(x => x.id === "f-esperanza" && x.k === "total");
+LADO_REPOSO = `<p class="ml-tit">${L.todas}</p><p class="ml-txt">${AYUDA}</p>`;
 lado.innerHTML = LADO_REPOSO;
 const ladoProv = c => {
 const f = EV_LADO?.d.find(d => d.codigo_indec === c);
-lado.innerHTML = `<p class="ml-tit">${conBandera(c, NOMBRES[c])}</p><p class="ml-txt">${f ? `Esperanza de vida: ${EV_LADO.f(f[EV_LADO.k])} ${EV_LADO.det}. ` : ""}${CON_MOUSE ? "Hacé clic" : "Tocá"} para ver más datos.</p>`;
+lado.innerHTML = `<p class="ml-tit">${conBandera(c, L.nom(NOMBRES[c]))}</p><p class="ml-txt">${L.lado(f ? `${EV_LADO.f(f[EV_LADO.k])} ${EV_LADO.det}` : null, CON_MOUSE)}</p>`;
 };
 const dibujar = (armar = false) => {
 const W = por.clientWidth, H = por.clientHeight, angosto = W < 760;
@@ -65,7 +75,7 @@ svg.append("path").attr("class","anillo").attr("d", camino(d3.geoCircle().center
 svg.append("g").selectAll("path").data(paises).join("path").attr("class", "tierra").attr("d", camino);
 const g = svg.append("g").attr("class", "provs");
 const enlaces = g.selectAll("a").data(provMapa).join("a")
-.attr("href", d => urlProv(d.properties.codigo_indec)).attr("tabindex", -1).attr("aria-label", d => `${NOMBRES[d.properties.codigo_indec]}: ver sus datos`)
+.attr("href", d => urlProv(d.properties.codigo_indec)).attr("tabindex", -1).attr("aria-label", d => L.verDatos(L.nom(NOMBRES[d.properties.codigo_indec])))
 .attr("data-c", d => d.properties.codigo_indec);
 enlaces.append("path").attr("d", camino);
 g.append("path").attr("class", "malvinas").attr("aria-hidden", "true").attr("d", camino(soloIslas));
@@ -74,7 +84,7 @@ g.select('a[data-c="02"]').raise().append("circle").attr("cx", cx).attr("cy", cy
 if (vuelo) soltar();
 if (armar && pendiente) rompecabezas(enlaces, camino, proy, bp);
 else if (pendiente) g.style("opacity", 0);
-enlaces.on("pointerenter", (ev, d) => { const c = d.properties.codigo_indec; ayuda.innerHTML = conBandera(c, `${NOMBRES[c]}: ver sus datos`); ladoProv(c); })
+enlaces.on("pointerenter", (ev, d) => { const c = d.properties.codigo_indec; ayuda.innerHTML = conBandera(c, L.verDatos(L.nom(NOMBRES[c]))); ladoProv(c); })
 .on("pointerleave", () => { ayuda.textContent = AYUDA; lado.innerHTML = LADO_REPOSO; })
 .on("click", (ev, d) => { ev.preventDefault(); tarjetaMapa(d.properties.codigo_indec); });
 marcarMapa();
@@ -89,7 +99,7 @@ let ancho = por.clientWidth, t;
 new ResizeObserver(() => { if (por.clientWidth === ancho) return; ancho = por.clientWidth; clearTimeout(t); t = setTimeout(dibujar, 150); }).observe(por);
 }
 let ZONA_MAPA = null, tarjetaM = null, LADO_REPOSO = "";
-const MAPA_IND = ["Empleo privado registrado", "Esperanza de vida", "Mortalidad infantil", "Aprender, matemática"];
+const MAPA_IND = ["f-empleo|cada_100", "f-esperanza|total", "f-mortalidad|tmi_actual", "f-aprender|mat_logra"];
 function tarjetaMapa(c) {
 const caja = document.getElementById("portada-mapa");
 if (!tarjetaM) {
@@ -99,15 +109,16 @@ tarjetaM.addEventListener("click", ev => { if (ev.target.closest(".mt-cerrar")) 
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") cerrarTarjetaMapa(); });
 document.addEventListener("pointerdown", ev => { if (tarjetaM.classList.contains("abierta") && !tarjetaM.contains(ev.target) && !ev.target.closest("#mapa .provs")) cerrarTarjetaMapa(); });
 }
-const filas = INDP.filter(x => MAPA_IND.includes(x.lab)).map(x => {
+const filas = INDP.filter(x => MAPA_IND.includes(x.id + "|" + x.k)).map(x => {
+if (IDIOMA === "en" && !x.en) enFalta(`INDP ${x.id}|${x.k}`);
 const f = x.d.find(d => d.codigo_indec === c); if (!f) return "";
 const pos = [...x.d].sort((a, b) => b[x.k] - a[x.k]).findIndex(d => d.codigo_indec === c) + 1;
-return `<li><span class="mt-lab">${x.lab}</span><b>${x.f(f[x.k])}</b><small>${puestoTxt(pos, x.d.length)}. País: ${x.f(x.pais)}</small>` +
+return `<li><span class="mt-lab">${x.lab}</span><b>${x.f(f[x.k])}</b><small>${puestoTxt(pos, x.d.length)}. ${tr("País")}: ${x.f(x.pais)}</small>` +
 (notaDist(x, c) ? `<small class="mt-aclara">${notaDist(x, c)}</small>` : "") + `</li>`;
 }).join("");
-tarjetaM.setAttribute("aria-label", `Datos de ${NOMBRES[c]}`);
-tarjetaM.innerHTML = `<div class="mt-cab">${conBandera(c, NOMBRES[c])}<button type="button" class="mt-cerrar" aria-label="Cerrar"><span aria-hidden="true">×</span></button></div>` +
-`<ul>${filas}</ul><a class="boton principal chico" href="${urlProv(c)}">Ver perfil completo</a>`;
+tarjetaM.setAttribute("aria-label", L.datosDe(L.nom(NOMBRES[c])));
+tarjetaM.innerHTML = `<div class="mt-cab">${conBandera(c, L.nom(NOMBRES[c]))}<button type="button" class="mt-cerrar" aria-label="${L.cerrar}"><span aria-hidden="true">×</span></button></div>` +
+`<ul>${filas}</ul><a class="boton principal chico" href="${urlProv(c)}">${L.perfil}</a>`;
 document.getElementById("mapa-lado").hidden = true;
 if (ZONA_MAPA && innerWidth >= 760 && innerWidth < 1200) { tarjetaM.style.left = `${ZONA_MAPA.der + 20}px`; tarjetaM.style.top = `${Math.max(0, ZONA_MAPA.arr + 40)}px`; }
 else { tarjetaM.style.left = ""; tarjetaM.style.top = ""; }

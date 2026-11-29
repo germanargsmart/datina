@@ -1738,8 +1738,8 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
     return h
 
 
-# Portada: la grilla que lleva a cada seccion
-pagina("inicio", None, None, {"inicio"})
+# Portada: la grilla que lleva a cada seccion. Queda en memoria para la edición en inglés (HTML_ES, más abajo)
+_h_inicio = pagina("inicio", None, None, {"inicio"})
 # Tu provincia: el perfil de la provincia elegida, en su propia pagina (se entra desde el primer destacado)
 _h_prov = pagina("provincia", "Tu provincia",
                  "El perfil de cada provincia: sus indicadores frente al total del país, su posición entre las 24 jurisdicciones, su historia y las provincias que más se le parecen.",
@@ -1848,6 +1848,7 @@ def lista_articulos(h):
 # para buscadores y en la imagen al compartir
 PREG_SOLO_META = {"datos-destacados": "¿Cuál es la cifra clave de cada tema?"}
 HTML_ES = {}  # cada página de sección tal como la arma pagina(), para la edición en inglés (scripts/ingles.py)
+HTML_ES["inicio"] = _h_inicio
 for id_, titulo, preg, _, es_herr, *_ in SECCIONES:
     preg = preg or PREG_SOLO_META.get(id_, "")
     cola = ("Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones." if es_herr else

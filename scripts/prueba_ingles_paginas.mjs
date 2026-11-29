@@ -47,7 +47,7 @@ await p.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-m
 
 // lo que se ve: los textos (sin los resultados de la lupa ni los nombres de los documentos de las fuentes), los cuadros y los atributos
 const JUNTAR = `(() => {
-  const fuera = e => e.closest && e.closest('a[target="_blank"], #busca-res [role="option"], script, style');
+  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], script, style');
   const t = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !fuera(n.parentElement) && n.parentElement.getClientRects().length) t.push(s); }
@@ -74,12 +74,12 @@ const numeros = (s, idioma) => [...String(s).matchAll(/[−-]?\d[\d.,]*(\s*(?:mi
   return Math.round(v * 1e4) / 1e4;
 }).filter(v => !Number.isNaN(v));
 
-async function recorrer(url, idioma, completo) {
+async function recorrer(url, idioma, completo, provGuardada = null) {
   const vistos = new Set(), rotos = new Set(), errores = [];
   await p.tamano(1440, 900);
   await p.ir(url, 2000);
   // la provincia elegida queda guardada en el navegador: sin ?prov=, la página se abre sin ninguna
-  if (!url.includes("prov=")) { await p.eval("localStorage.clear()"); await p.ir(url, 2000); }
+  if (!url.includes("prov=")) { await p.eval(`localStorage.clear(); ${provGuardada ? `localStorage.setItem("prov", "${provGuardada}")` : ""}`); await p.ir(url, 2000); }
   await p.recorrer(900, 60); await espera(600);
   const juntar = async () => (await p.eval(JUNTAR)).forEach(s => vistos.add(s.normalize("NFC")));
   await juntar();
@@ -108,6 +108,25 @@ async function recorrer(url, idioma, completo) {
         document.querySelector("#${id} .tabla-datos")?.remove(); document.querySelectorAll("#${id} details").forEach(d => d.open = false); })()`);
     }
   }
+  // la portada: la tarjeta del mapa de dos provincias con una aclaración por un dato distorsionado (CABA y Neuquén), con sus cifras, las cifras
+  // de los datos destacados (la de arriba y las de las filas) y el buscador del encabezado
+  if (await p.eval(`!!document.querySelector("#mapa .provs a")`)) {
+    for (const c of ["02", "58"]) {
+      await p.eval(`(() => { const a = document.querySelector('#mapa .provs a[data-c="${c}"]'); a.dispatchEvent(new PointerEvent("pointerenter", {bubbles: true}));
+        a.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true})); })()`);
+      await espera(400); await juntar();
+      if (completo !== "sin-cifras") cifras["mapa-" + c] = await p.eval(`({clave: "", graf: [...document.querySelectorAll(".mapa-tarjeta li b")].map(b => b.textContent), tabla: []})`);
+      await p.eval(`document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}))`);
+    }
+  }
+  if (completo !== "sin-cifras" && await p.eval(`!!document.querySelector(".destacado .c-cifra")`))
+    cifras.destacados = await p.eval(`({clave: "", graf: [...document.querySelectorAll(".destacado .c-cifra, .destacado .c-fila-x")].map(t => t.textContent), tabla: []})`);
+  if (await p.eval(`!!document.getElementById("busca-portada")`)) {
+    for (const q of ["salario", "zzqx"]) {
+      await p.eval(`(() => { const e = document.getElementById("busca-portada"); e.focus(); e.value = ${JSON.stringify(q)}; e.dispatchEvent(new Event("input", {bubbles: true})); })()`);
+      await espera(300); await juntar();
+    }
+  }
   const nt = await p.eval(`document.querySelectorAll(".en-cifras .cifra").length`);
   for (let i = 0; i < nt; i++) { await p.eval(`document.querySelectorAll(".en-cifras .cifra")[${i}].focus()`); await espera(150); await juntar(); }
   for (const q of ["salario", "zzqx", ""]) {
@@ -117,10 +136,11 @@ async function recorrer(url, idioma, completo) {
     await p.eval(`document.getElementById("busca")?.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}))`);
   }
   // los enlaces, también los de la lupa (que se arman al escribir): con lo último escrito, la lista de sugerencias
-  const enlaces = await p.eval(`[...document.querySelectorAll("a[href]")].map(a => a.href)`);
+  // los del mapa son SVG: su href no es texto, se resuelve desde la página
+  const enlaces = await p.eval(`[...document.querySelectorAll("a[href]")].map(a => new URL(a.getAttribute("href"), location.href).href)`);
   enlaces.filter(u => u.startsWith(B)).forEach(u => { const pth = decodeURIComponent(new URL(u).pathname); if (!existsSync(archivoDe(pth))) rotos.add(pth); });
   const extra = idioma === "en" ? await p.eval(`({lang: document.documentElement.lang, hechos: window.EN?.hechos?.() || [],
-    sinNombre: [...document.querySelectorAll('svg[role="img"]')].filter(s => !/^(Chart|Map)\\b/.test(s.getAttribute("aria-label") || "")).length})`) : {};
+    sinNombre: [...document.querySelectorAll('svg[role="img"]')].filter(s => !s.getAttribute("aria-label") || /^(Gráfico|Mapa)\\b/.test(s.getAttribute("aria-label"))).length})`) : {};
   errores.push(...p.errores);
   return {vistos, rotos, errores, cifras, extra};
 }
@@ -134,13 +154,17 @@ const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|añ
 const problemas = [];
 for (const pid of PAGS) {
   const t0 = Date.now();
-  const en = await recorrer(`${B}en/${pid}`, "en", "completo");
-  const enProv = await recorrer(`${B}en/${pid}?prov=06`, "en", "sin-cifras");
-  const es = await recorrer(`${B}${pid}`, "es", "completo");
-  const html = readFileSync(join(SITIO, "en", `${pid}.html`), "utf8");
+  // la portada es index.html ("inicio" en textos.json)
+  const ruta = pid === "inicio" ? "" : pid;
+  const en = await recorrer(`${B}en/${ruta}`, "en", "completo");
+  // con ?prov= la portada lleva al perfil de la provincia (también en castellano): ahí la provincia queda elegida como la deja el lector, guardada
+  const enProv = pid === "inicio" ? await recorrer(`${B}en/`, "en", "sin-cifras", "06") : await recorrer(`${B}en/${ruta}?prov=06`, "en", "sin-cifras");
+  const es = await recorrer(`${B}${ruta}`, "es", "completo");
+  const html = readFileSync(join(SITIO, "en", `${pid === "inicio" ? "index" : pid}.html`), "utf8");
   // los lugares de las tablas de la página (sus fichas): las palabras de sus nombres pueden quedar como están
   const lugares = new Set();
-  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]))) {
+  // siempre, las 24 jurisdicciones y los 31 aglomerados (la portada no tiene tablas en el pie)
+  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados"]))) {
     const filas = readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8").split(/\r?\n/);
     const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia)$/.test(c) ? i : -1).filter(i => i >= 0);
     filas.slice(1).forEach(f => { const c = f.split(","); cols.forEach(i => c[i] && c[i] !== "CABA" && lugares.add(c[i].normalize("NFC"))); });
@@ -162,10 +186,10 @@ for (const pid of PAGS) {
   }
   if (en.extra.lang !== "en") problemas.push(`${pid}: <html lang="${en.extra.lang}">`);
   // lo que el inglés reemplaza en datina.js tiene que estar en "js" de la página, que guarda las huellas de su castellano (inglés viejo)
-  const js = new Set(TEXTOS.paginas[pid].js || []);
+  const js = new Set([...(TEXTOS.paginas[pid].js || []), ...(TEXTOS.js_comun || [])]);
   en.extra.hechos.filter(k => /^(TX|LEAD|CLAVE|INDP|SERIE_CIFRA)\./.test(k) && !js.has(k))
     .forEach(k => problemas.push(`${pid}: el inglés reemplaza ${k}, que no está en "js" de la página en scripts/en/textos.json (sin huella, no avisaría si el castellano cambia)`));
-  if (en.extra.sinNombre) problemas.push(`${pid}: ${en.extra.sinNombre} gráficos sin su nombre en inglés ("Chart: ...")`);
+  if (en.extra.sinNombre) problemas.push(`${pid}: ${en.extra.sinNombre} gráficos o dibujos sin su nombre en inglés (sin nombre, o con "Gráfico" o "Mapa")`);
   es.errores.forEach(e => problemas.push(`${pid} (castellano): ${e.slice(0, 300)}`));
   // las mismas cifras
   for (const [id, c] of Object.entries(es.cifras)) {
@@ -183,7 +207,7 @@ fallidos.forEach(f => problemas.push(`pedido fallido: ${f}`));
 await ch.cerrar(); servidor.close();
 const unicos = [...new Set(problemas)];
 if (unicos.length) {
-  console.log(`\n${unicos.length} problemas en las páginas en inglés:\n` + unicos.slice(0, 80).map(x => "  " + x).join("\n"));
+  console.log(`\n${unicos.length} problemas en las páginas en inglés:\n` + unicos.slice(0, +(process.env.MOSTRAR || 80)).map(x => "  " + x).join("\n"));
   process.exit(1);
 }
 console.log(`Inglés en Chrome: ${PAGS.length} páginas sin errores, sin pedidos fallidos ni enlaces rotos, sin castellano a la vista y con las mismas cifras que en castellano.`);

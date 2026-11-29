@@ -44,7 +44,7 @@ const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Ai
 // las palabras fijas (la interfaz, los encabezados de "Ver tabla", los textos de las tablas y la comparación con la OCDE) están en
 // scripts/en/textos.json: 03 las escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como
 // en tr() de datina.js
-const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__";
+const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__", DIST = "__DIST__";
 const falta = (que, s) => { throw new Error(`datina, inglés: falta "${s}" en "${que}" de scripts/en/textos.json`); };
 // los encabezados con un año o un período adentro ("promedio_2011") van por patrón, con su forma en inglés ("columnas_patrones" de
 // textos.json, que ingles.py también usa para controlar las tablas al armar)
@@ -79,6 +79,8 @@ window.EN = {
   corto: s => CORTO[s] || s,
   Mayus: s => s.charAt(0).toUpperCase() + s.slice(1),
   lista: xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs.join(""),
+  // "2022 a 2024" en inglés (un promedio de años que el resumen da escrito): cualquier otra forma es un error
+  anios: s => { const m = String(s).match(/^(\d{4}) a (\d{4})$/); if (!m) throw new Error(`datina, inglés: "${s}" no es "año a año" (EN.anios)`); return `${m[1]} through ${m[2]}`; },
   // un trimestre que el resumen da como [año, trimestre]
   trim: (t, corto = false) => trimestre(t[1], t[0], corto),
   // el encabezado de una columna de "Ver tabla"
@@ -108,6 +110,12 @@ window.EN = {
     // "La 3.ª cifra más alta de las 24 jurisdicciones" (puestoTxt en datina.js)
     puestoTxt: (orden, n) => `${orden === 1 ? "The highest figure" : orden === n ? "The lowest figure" : orden <= n / 2 ? `The ${ordinalP(orden)}-highest figure`
       : `The ${ordinalP(n - orden + 1)}-lowest figure`} among the ${n} jurisdictions${n < 24 ? " with data" : ""}`,
+    // el estado de la portada: cuántas fichas, jurisdicciones y artículos
+    estado: (fichas, arts) => [`${fichas} charts`, "24 jurisdictions", `${arts} articles`],
+    // la aclaración de una provincia con un dato distorsionado (notaDist en datina.js, datos/manual/distorsiones.json): "distorsiones" de
+    // textos.json, por tabla.columna y código de jurisdicción, y el año si la provincia no publicó el último
+    notaDist: (clave, cod, anio) => [clave ? (DIST[clave]?.[cod]?.[1] ?? falta("distorsiones", `${clave} ${cod}`)) : "",
+      anio ? `Figure for ${anio}, the latest it published.` : ""].filter(Boolean).join(" "),
     // lo que la lupa anuncia a los lectores de pantalla (los resultados siguen en castellano: docs/roadmap/INGLES.md)
     buscaEstado: (rapida, n) => (rapida ? `Quick answer: ${rapida}. ` : "") + (n === 1 ? "1 result. Press Enter to open it." : `${n} results. Use the arrow keys to move through them and Enter to open one.`),
     buscaNada: (g, ia) => `${g}. The list offers to search the Data catalog, ${ia ? "ask the data with AI, " : ""}see all topics or open an example question.`,

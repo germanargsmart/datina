@@ -51,37 +51,6 @@ desocupacion: v => v === "serie"
 `${en(nom(DSO.max[0]))}.`,
 };
 });
-EN.anotar("CLAVE", () => {
-const em = R.empleo, SA = R.salarios, INF = R.informalidad, DSO = R.desocupacion, DS = R.desempleo, nv = R.nuevos, RO = R.rotacion;
-return {
-"f-empleo": [n1(em.cada_100_pais), `registered private-sector employees per 100 residents in ${per(em.mes)}`, "per 100 residents nationwide"],
-"f-salarios": [`${n0(SA.pais)} pesos`, `was the average gross monthly salary of registered private-sector employees in ${per(SA.mes)}`, "national gross monthly average"],
-"f-informalidad": [pct(INF.pais), `of employed people in the 31 urban areas held an informal job, on average, over ${per(INF.trimestres)}, according to ` +
-`INDEC's EPH household survey`, `of employed people held an informal job, average over ${per(INF.trimestres)}`],
-"f-desocupacion": [pct(DSO.pais), `of people working or looking for work in the 31 urban areas were unemployed, on average, over ${per(DSO.trimestres)}`,
-`unemployment in the 31 urban areas, average over ${per(DSO.trimestres)}`],
-...(DS ? {"f-desempleo": [n1(DS.pais_1000), `people per 1,000 residents nationwide received unemployment insurance in ${mes(DS.prov_mes)} ${DS.prov_anio}`,
-"per 1,000 residents nationwide"]} : {}),
-"f-exportaciones": [n0(nv.ex_pc_pais), `US dollars in goods exports per resident nationwide in ${nv.ex_anio}`, "US dollars per resident, national average"],
-"f-rotacion": [pct(RO.total), `of employees in the 31 urban areas had been in their job for a year or less, between ${trim(RO.desde)} and ${trim(RO.hasta)}`,
-"of employees in 31 urban areas had been in their job for a year or less"],
-};
-});
-EN.anotar("INDP", () => {
-const em = R.empleo, SA = R.salarios, DS = R.desempleo, nv = R.nuevos;
-return {
-"f-empleo|cada_100": {lab: "Registered private-sector employment", det: `employees per 100 residents, ${per(em.mes)}`},
-"f-empleo|var_12m": {lab: "Change in registered private-sector employment", det: `% in the 12 months through ${per(em.mes)}`},
-"f-salarios|salario": {lab: "Registered private-sector salary", det: `gross pesos a month, average of registered private-sector employees, ${per(SA.mes)}`},
-"f-exportaciones|usd_por_habitante": {lab: "Exports", det: `US dollars per resident of goods produced in the province and exported, ${nv.ex_anio}`},
-...(DS ? {"f-desempleo|cada_1000_habitantes": {lab: "Unemployment insurance", det: `beneficiaries per 1,000 residents, ${mes(DS.prov_mes)} ${DS.prov_anio}`}} : {}),
-};
-});
-EN.anotar("SERIE_CIFRA", () => ({
-"f-salarios": `Average gross monthly salary, pesos, ${per(R.salarios.mes)}`,
-"f-empleo": "Registered private-sector employees per 100 residents",
-"f-exportaciones": "US dollars exported per resident",
-}));
 EN.anotar("trabajo", () => {
 const SA = R.salarios, DS = R.desempleo, INF = R.informalidad, DSO = R.desocupacion, RO = R.rotacion, nv = R.nuevos;
 EN.notas({

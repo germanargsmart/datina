@@ -89,15 +89,19 @@ def controles(problemas):
     tmp = Path(tempfile.mkdtemp())
     try:
         for pid, conf in T["paginas"].items():
-            h = (SITIO / f"{pid}.html").read_text(encoding="utf-8")
+            # la portada es index.html ("inicio" en textos.json)
+            h = (SITIO / ("index.html" if pid == "inicio" else f"{pid}.html")).read_text(encoding="utf-8")
             try:
-                ingles._tablas(h, pid, T, SITIO)
+                ingles._tablas(h, pid, T, SITIO, conf)
                 ingles._periodos(R, pid, conf, T)
                 hechos += 2
             except ingles.FallaIngles as e:
                 problemas.append(f"con los datos de hoy, {pid} no pasa: {e}")
-            # una tabla de la página, con un valor y una columna que no existen en inglés
-            tablas = sorted({n for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
+            # una tabla de la página, con un valor y una columna que no existen en inglés (una página sin tablas, como la portada, no tiene)
+            tablas = sorted(conf["tablas"]) if "tablas" in conf else \
+                sorted({n for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
+            if not tablas:
+                continue
             (tmp / "datos").mkdir(exist_ok=True)
             for n in tablas:
                 shutil.copy(SITIO / "datos" / f"{n}.csv", tmp / "datos" / f"{n}.csv")
@@ -117,7 +121,8 @@ def controles(problemas):
         # el inglés viejo de lo que escribe el código: un texto de una cifra destacada que cambia
         if ingles._js_viejos(T):
             problemas.append("con el castellano de hoy hay inglés viejo: " + ", ".join(ingles._js_viejos(T)))
-        clave = next(k for conf in T["paginas"].values() for k in conf.get("js", []) if k.startswith("CLAVE."))
+        # las cifras destacadas están en "js_comun" desde el paso 5 (las leen varias páginas)
+        clave = next(k for k in T.get("js_comun", []) if k.startswith("CLAVE."))
         texto = ingles._entradas_js(ingles.DATINA.read_text(encoding="utf-8"))[clave]
         d = tmp / "datina.js"
         d.write_text(ingles.DATINA.read_text(encoding="utf-8").replace(texto, texto.replace("`", "` ", 1), 1), encoding="utf-8")
