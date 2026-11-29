@@ -1332,7 +1332,7 @@ def _items_tema(items):
 # su nombre en celeste, sus secciones, la página que cuelga de cada una con una línea fina (Migraciones de Población, Sector privado de
 # Precios y actividad: las categorías de GRUPOS, sin el rótulo "Economía") y, un paso más adentro y en gris, los capítulos de cada página,
 # los mismos de su nav.capitulos (dos o más h2.bloque-grupo con un id g-…). El grupo con más renglones va en dos columnas debajo de su nombre.
-# El menú del celular sigue con _items_tema, sin capítulos. Los grupos van en <div>, no en <section>: bloques() toma toda <section> de primer
+# Desde el mismo día (respuesta del autor: "sí, también") el menú del celular lleva lo mismo, cada grupo plegable. Los grupos van en <div>, no en <section>: bloques() toma toda <section> de primer
 # nivel como un bloque de página y el armado la sacaba de las demás páginas
 _BLOQUE_TEMA = {b["id"]: b for b in bloques(base) if "tema" in b["clases"]}
 
@@ -1399,7 +1399,7 @@ def contenido_menu(m, pre):
     movil = pre == "mp"
     if m == "temas":
         if movil:
-            cols = "".join(f'<details class="menu-sub" name="{pre}-temas"><summary>{e(n)}{_FLECHA}</summary><ul>{_items_tema(items)}</ul></details>'
+            cols = "".join(f'<details class="menu-sub" name="{pre}-temas"><summary>{e(n)}{_FLECHA}</summary><ul class="tm-lista">{"".join(_tema_barra(it) for it in items)}</ul></details>'
                            for g, n, items in GRUPOS)
         else:
             cols = ('<div class="tm-grupos">' + "".join(

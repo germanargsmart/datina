@@ -465,6 +465,12 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .menu-sub ul{padding-bottom:var(--e-2)}
 #menu-panel a{padding:var(--e-3);font-size:var(--t-4);line-height:1.3}
 #menu-panel .sub a{padding-left:calc(var(--e-3) + var(--e-4))}
+/* Temas en el celular (28 de noviembre de 2026, respuesta del autor): lo mismo que en la barra, dentro de cada grupo plegable. La página que
+   cuelga de una sección, con su línea fina, y los capítulos un paso más adentro, en gris y un tamaño menos, con lugar para el dedo */
+#menu-panel .tm-rama{margin:0 0 var(--e-1) calc(var(--e-3) + 1px);border-left:1px solid var(--borde)}
+#menu-panel .tm-rama a.tm-st{color:var(--tinta-bajada);border-radius:0 var(--r-control) var(--r-control) 0}
+#menu-panel .tm-caps{margin:calc(-1 * var(--e-1)) 0 var(--e-1);padding-left:var(--e-4)}
+#menu-panel a.tm-cap{padding:var(--e-2) var(--e-3);font-size:var(--t-3);color:var(--muted)}
 #menu-panel .mp-pie{flex-direction:column;gap:0;margin-top:var(--e-2);padding:var(--e-2) 0 0}
 #menu-panel .mp-atajos{flex-direction:column;gap:0;margin:0 0 var(--e-2);padding:0 0 var(--e-2);border-top:0;border-bottom:1px solid var(--line)}
 #menu-panel .prov-lista{columns:1}

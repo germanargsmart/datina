@@ -31,12 +31,11 @@ Pedido del autor del 28 de noviembre de 2026: rediseñar la navegación entera (
 - Contraste medido con la página detrás (portada arriba, Rutas, Elecciones por mesa, Trabajo con gráficos y al pie, Chaco): la letra chica da 4,7 a 1 o más y los títulos de grupo, en negrita (letra grande, piden 3 a 1), 4 a 1 o más. Sobre el azul de la portada el vidrio dejaba títulos y capítulos en 2,9 a 1: con la barra azul, el panel va casi lleno (93%).
 - Sin íconos: el autor los rechazó ("emojis").
 - Deja atrás, solo en este menú, la regla del 4 de octubre de 2026 (un tamaño, sin negrita). Siguen fuera los rótulos dorados en mayúscula, las flechas y los degradés en líneas.
-- El menú del celular no cambió y no lleva capítulos: queda para confirmar.
+- El menú del celular lleva lo mismo (respuesta del autor del mismo día: "sí, también"): cada grupo plegable, con las páginas que cuelgan de cada sección y sus capítulos, sin el vidrio ni la luz.
 - `prueba_navegacion.py` controla que cada capítulo de una sección esté en el menú y que cada capítulo del menú exista. Los capítulos no cuentan como otra entrada de su sección.
 
 ## Para confirmar con el autor
 
-- Si los capítulos van también al menú del celular.
 
 - Las líneas grises de descripción, en un tamaño más chico, debajo de cada parte de Historias, de cada herramienta y del pie de Temas, y el rótulo "Artículo" en mono sobre el artículo destacado. La regla del 4 de octubre de 2026 pide un solo tamaño en los menús: si no las quiere, se sacan y quedan solo los nombres.
 - El fondo de Provincias, Historias y Herramientas, blanco al 97% con un desenfoque leve. Temas ya lleva el vidrio que eligió el autor: si le gusta, los otros tres pueden seguirlo.
