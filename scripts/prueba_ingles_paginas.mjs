@@ -47,7 +47,7 @@ await p.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-m
 
 // lo que se ve: los textos (sin los resultados de la lupa ni los nombres de los documentos de las fuentes), los cuadros y los atributos
 const JUNTAR = `(() => {
-  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, script, style');
+  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, script, style');
   const t = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !fuera(n.parentElement) && n.parentElement.getClientRects().length) t.push(s); }
@@ -147,9 +147,10 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
 
 // los nombres que pueden quedar igual: los lugares de las tablas de la página, las siglas y la marca
 const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4"]);
-// nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado)
+// nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
+// el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
-  "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Greater Buenos Aires suburbs", "Greater BA suburbs"];
+  "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Comodoro Rivadavia", "Greater Buenos Aires suburbs", "Greater BA suburbs"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {

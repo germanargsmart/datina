@@ -193,6 +193,8 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
   - Ninguna página se corre de costado en 320, 360 ni 390 píxeles.
   - Capturas de las dos versiones (arriba el castellano, con el inglés prendido): `ingles/boton_idioma_1440.png` y `ingles/boton_idioma_390.png`.
 
+**La navegación nueva (PR #199, unido el 29 de noviembre de 2026)** entró en la rama antes de unir la etapa 1. El armado frenó, como debía, por los 76 textos nuevos sin inglés (el campo de la lupa, los capítulos de cada tema en el menú Temas, el filtro de Provincias, el artículo destacado de Historias y la barra lateral de Trabajo): van en `"comun"`, y lo que escribe `datina.js` (el aviso del filtro y el botón de la barra lateral) pasa por `tr()`. La prueba en Chrome deja afuera el atajo de la lupa ("Ctrl K" es igual en los dos idiomas) y suma Comodoro Rivadavia a los nombres propios. En el celular el botón del idioma mide 44 píxeles, como la lupa nueva.
+
 **Para publicar** (cuando el autor lo decida):
 
 - Poner `"ingles": true` en `datos/manual/sitio.json`.

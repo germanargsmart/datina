@@ -6,57 +6,249 @@
       "descripcion": "Datina: Argentina, province by province. Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them.",
       "fichas": [],
       "tablas": [],
-      "resumen": ["nacimientos", "seguridad", "petroleo", "economia.ipc", "antartida", "pobreza", "justicia", "combustibles", "mortalidad", "aprender", "desocupacion"],
-      "js": ["APOYO_DEST.f-ant-bases", "APOYO_DEST.f-desocupacion", "APOYO_DEST.f-inflacion", "APOYO_DEST.f-jueces-federales", "APOYO_DEST.f-nacimientos", "APOYO_DEST.f-pobreza", "APOYO_DEST.f-sin-condena", "FILAS_DEST.f-ant-bases", "FILAS_DEST.f-desocupacion", "FILAS_DEST.f-jueces-federales", "FILAS_DEST.f-nacimientos", "FILAS_DEST.f-petroleo", "FILAS_DEST.f-pobreza", "FILAS_DEST.f-sin-condena", "RANGO_DEST.f-combustibles", "RANGO_DEST.f-esperanza", "RANGO_DEST.f-homicidios", "RANGO_DEST.f-salarios", "destacados.cuenta", "destacados.jueces", "destacados.nacimientos", "destacados.nom", "destacados.petroleo", "destacados.petroleoTit", "destacados.rango", "destacados.rango_frase", "destacados.resto", "destacados.rotulo"],
+      "resumen": [
+        "nacimientos",
+        "seguridad",
+        "petroleo",
+        "economia.ipc",
+        "antartida",
+        "pobreza",
+        "justicia",
+        "combustibles",
+        "mortalidad",
+        "aprender",
+        "desocupacion"
+      ],
+      "js": [
+        "APOYO_DEST.f-ant-bases",
+        "APOYO_DEST.f-desocupacion",
+        "APOYO_DEST.f-inflacion",
+        "APOYO_DEST.f-jueces-federales",
+        "APOYO_DEST.f-nacimientos",
+        "APOYO_DEST.f-pobreza",
+        "APOYO_DEST.f-sin-condena",
+        "FILAS_DEST.f-ant-bases",
+        "FILAS_DEST.f-desocupacion",
+        "FILAS_DEST.f-jueces-federales",
+        "FILAS_DEST.f-nacimientos",
+        "FILAS_DEST.f-petroleo",
+        "FILAS_DEST.f-pobreza",
+        "FILAS_DEST.f-sin-condena",
+        "RANGO_DEST.f-combustibles",
+        "RANGO_DEST.f-esperanza",
+        "RANGO_DEST.f-homicidios",
+        "RANGO_DEST.f-salarios",
+        "destacados.cuenta",
+        "destacados.jueces",
+        "destacados.nacimientos",
+        "destacados.nom",
+        "destacados.petroleo",
+        "destacados.petroleoTit",
+        "destacados.rango",
+        "destacados.rango_frase",
+        "destacados.resto",
+        "destacados.rotulo"
+      ],
       "textos": [
-        ["7f1516d2", "Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them."]
+        [
+          "7f1516d2",
+          "Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them."
+        ]
       ]
     },
     "trabajo": {
       "titulo": "Jobs",
       "descripcion": "Jobs: How much registered employment does each province have, and what does it pay? Every figure comes with its source, its period and a downloadable table.",
-      "fichas": ["f-empleo", "f-salarios", "f-rotacion", "f-desocupacion", "f-informalidad", "f-desempleo", "f-exportaciones"],
-      "resumen": ["empleo", "salarios", "desocupacion", "informalidad", "desempleo", "rotacion", "nuevos.ex_*"],
-      "js": ["TX.empleo", "TX.rotacion", "TX.desempleo", "TX.informalidad", "TX.exportaciones", "LEAD.salarios", "LEAD.desocupacion", "DIB.exportaciones", "OCDE_NOTA.desocupacion"],
+      "fichas": [
+        "f-empleo",
+        "f-salarios",
+        "f-rotacion",
+        "f-desocupacion",
+        "f-informalidad",
+        "f-desempleo",
+        "f-exportaciones"
+      ],
+      "resumen": [
+        "empleo",
+        "salarios",
+        "desocupacion",
+        "informalidad",
+        "desempleo",
+        "rotacion",
+        "nuevos.ex_*"
+      ],
+      "js": [
+        "TX.empleo",
+        "TX.rotacion",
+        "TX.desempleo",
+        "TX.informalidad",
+        "TX.exportaciones",
+        "LEAD.salarios",
+        "LEAD.desocupacion",
+        "DIB.exportaciones",
+        "OCDE_NOTA.desocupacion"
+      ],
       "textos": [
-        ["8d434812", "How much registered employment does each province have, and what does it pay?"],
-        ["b7ec1d42", "How much registered employment is there?"],
-        ["f735b76c", "The page opens with registered private-sector employment in each province, counted every month in the social security registry. Next come the average salary, how long employees have been in their jobs, the number of people receiving unemployment insurance and what each province exports per resident. Each province's finances are under"]
+        [
+          "8d434812",
+          "How much registered employment does each province have, and what does it pay?"
+        ],
+        [
+          "b7ec1d42",
+          "How much registered employment is there?"
+        ],
+        [
+          "f735b76c",
+          "The page opens with registered private-sector employment in each province, counted every month in the social security registry. Next come the average salary, how long employees have been in their jobs, the number of people receiving unemployment insurance and what each province exports per resident. Each province's finances are under"
+        ]
       ]
     }
   },
-  "js_comun": ["CLAVE.f-empleo", "CLAVE.f-salarios", "CLAVE.f-informalidad", "CLAVE.f-desocupacion", "CLAVE.f-desempleo", "CLAVE.f-exportaciones", "CLAVE.f-rotacion", "INDP.f-empleo|cada_100", "INDP.f-empleo|var_12m", "INDP.f-salarios|salario", "INDP.f-exportaciones|usd_por_habitante", "INDP.f-desempleo|cada_1000_habitantes", "SERIE_CIFRA.f-salarios", "SERIE_CIFRA.f-empleo", "SERIE_CIFRA.f-exportaciones", "CLAVE.f-nacimientos", "CLAVE.f-homicidios", "CLAVE.f-petroleo", "CLAVE.f-esperanza", "CLAVE.f-inflacion", "CLAVE.f-sin-condena", "CLAVE.f-ant-bases", "CLAVE.f-pobreza", "CLAVE.f-jueces-federales", "CLAVE.f-combustibles", "INDP.f-esperanza|total", "INDP.f-mortalidad|tmi_actual", "INDP.f-aprender|mat_logra"],
+  "js_comun": [
+    "CLAVE.f-empleo",
+    "CLAVE.f-salarios",
+    "CLAVE.f-informalidad",
+    "CLAVE.f-desocupacion",
+    "CLAVE.f-desempleo",
+    "CLAVE.f-exportaciones",
+    "CLAVE.f-rotacion",
+    "INDP.f-empleo|cada_100",
+    "INDP.f-empleo|var_12m",
+    "INDP.f-salarios|salario",
+    "INDP.f-exportaciones|usd_por_habitante",
+    "INDP.f-desempleo|cada_1000_habitantes",
+    "SERIE_CIFRA.f-salarios",
+    "SERIE_CIFRA.f-empleo",
+    "SERIE_CIFRA.f-exportaciones",
+    "CLAVE.f-nacimientos",
+    "CLAVE.f-homicidios",
+    "CLAVE.f-petroleo",
+    "CLAVE.f-esperanza",
+    "CLAVE.f-inflacion",
+    "CLAVE.f-sin-condena",
+    "CLAVE.f-ant-bases",
+    "CLAVE.f-pobreza",
+    "CLAVE.f-jueces-federales",
+    "CLAVE.f-combustibles",
+    "INDP.f-esperanza|total",
+    "INDP.f-mortalidad|tmi_actual",
+    "INDP.f-aprender|mat_logra"
+  ],
   "articulos": {
-    "a-alquiler-pobreza": ["efc88ecf", "Do more households rent in the provincial capitals with less poverty?"],
-    "a-aportantes": ["69e26800", "How many workers pay into the pension system for each retirement benefit?"],
-    "a-atn-presupuesto": ["6e9455c5", "Do legislators from provinces that receive more National Treasury Contributions (ATN) vote for the budget more often?"],
-    "a-canasta-regiones": ["8dd63515", "How much does a family need to earn to stay out of poverty in each region?"],
-    "a-cloacas-mortalidad": ["e9c843f1", "Do more babies die where fewer households have sewer connections?"],
-    "a-cobertura-esperanza": ["3cd22b04", "Is life expectancy lower and are there more teenage mothers where fewer people have health insurance?"],
-    "a-compras-dolares": ["0e93aba3", "How many dollars do people and companies buy each year?"],
-    "a-coparticipacion": ["4d6baa78", "What is coparticipación, Argentina's federal revenue sharing, and how much does each province get?"],
-    "a-dolar-inversion": ["25d9b4fc", "Is there more investment in construction when building is cheap in dollars?"],
-    "a-empleo-mujeres": ["13e98800", "Where do women have the most jobs?"],
-    "a-exportaciones-dolar": ["9fa86bb0", "Does Argentina export more when the dollar is expensive?"],
-    "a-exportaciones-empleo": ["ed6d455d", "Do the provinces that export the most per resident have more registered private-sector jobs?"],
-    "a-ganador-provincias": ["5e92cf75", "Which candidate won each province in each presidential election?"],
-    "a-internet-aprender": ["e9547d55", "Do children learn more math in the provinces with more home internet?"],
-    "a-inversion-aprender": ["6ba2a794", "Do children do better in math in the provinces that spend more per student?"],
-    "a-madres-adolescentes": ["9ffd8bad", "How much did teenage motherhood fall in each province?"],
-    "a-migracion-interna": ["a38d3be1", "Which provinces do people move to from other provinces?"],
-    "a-nafta-dolares": ["34e7a8d6", "Does the price of gasoline in dollars follow the price of oil?"],
-    "a-nombres-provincias": ["1fe4d946", "What names do parents give their babies in each province?"],
-    "a-peso-voto": ["c4f9394d", "How much does one resident's vote weigh in Congress, province by province?"],
-    "a-pobreza-desocupacion": ["2d18b8c5", "Is there more poverty in the provincial capitals with more unemployment or fewer jobs?"],
-    "a-salario-real": ["0380d946", "How much does a salary buy today compared with other years?"],
-    "a-turismo-dolar": ["0c1e1a5f", "Do more tourists arrive and fewer residents travel abroad when the dollar is expensive?"],
-    "a-vaca-muerta": ["bd8ca695", "How much has the Vaca Muerta shale formation grown, and how much does Neuquén get from it?"],
-    "a-viviendas-alquiler": ["9eb3954f", "Do more households rent in the provincial capitals with more apartments?"]
+    "a-alquiler-pobreza": [
+      "efc88ecf",
+      "Do more households rent in the provincial capitals with less poverty?"
+    ],
+    "a-aportantes": [
+      "69e26800",
+      "How many workers pay into the pension system for each retirement benefit?"
+    ],
+    "a-atn-presupuesto": [
+      "6e9455c5",
+      "Do legislators from provinces that receive more National Treasury Contributions (ATN) vote for the budget more often?"
+    ],
+    "a-canasta-regiones": [
+      "8dd63515",
+      "How much does a family need to earn to stay out of poverty in each region?"
+    ],
+    "a-cloacas-mortalidad": [
+      "e9c843f1",
+      "Do more babies die where fewer households have sewer connections?"
+    ],
+    "a-cobertura-esperanza": [
+      "3cd22b04",
+      "Is life expectancy lower and are there more teenage mothers where fewer people have health insurance?"
+    ],
+    "a-compras-dolares": [
+      "0e93aba3",
+      "How many dollars do people and companies buy each year?"
+    ],
+    "a-coparticipacion": [
+      "4d6baa78",
+      "What is coparticipación, Argentina's federal revenue sharing, and how much does each province get?"
+    ],
+    "a-dolar-inversion": [
+      "25d9b4fc",
+      "Is there more investment in construction when building is cheap in dollars?"
+    ],
+    "a-empleo-mujeres": [
+      "13e98800",
+      "Where do women have the most jobs?"
+    ],
+    "a-exportaciones-dolar": [
+      "9fa86bb0",
+      "Does Argentina export more when the dollar is expensive?"
+    ],
+    "a-exportaciones-empleo": [
+      "ed6d455d",
+      "Do the provinces that export the most per resident have more registered private-sector jobs?"
+    ],
+    "a-ganador-provincias": [
+      "5e92cf75",
+      "Which candidate won each province in each presidential election?"
+    ],
+    "a-internet-aprender": [
+      "e9547d55",
+      "Do children learn more math in the provinces with more home internet?"
+    ],
+    "a-inversion-aprender": [
+      "6ba2a794",
+      "Do children do better in math in the provinces that spend more per student?"
+    ],
+    "a-madres-adolescentes": [
+      "9ffd8bad",
+      "How much did teenage motherhood fall in each province?"
+    ],
+    "a-migracion-interna": [
+      "a38d3be1",
+      "Which provinces do people move to from other provinces?"
+    ],
+    "a-nafta-dolares": [
+      "34e7a8d6",
+      "Does the price of gasoline in dollars follow the price of oil?"
+    ],
+    "a-nombres-provincias": [
+      "1fe4d946",
+      "What names do parents give their babies in each province?"
+    ],
+    "a-peso-voto": [
+      "c4f9394d",
+      "How much does one resident's vote weigh in Congress, province by province?"
+    ],
+    "a-pobreza-desocupacion": [
+      "2d18b8c5",
+      "Is there more poverty in the provincial capitals with more unemployment or fewer jobs?"
+    ],
+    "a-salario-real": [
+      "0380d946",
+      "How much does a salary buy today compared with other years?"
+    ],
+    "a-turismo-dolar": [
+      "0c1e1a5f",
+      "Do more tourists arrive and fewer residents travel abroad when the dollar is expensive?"
+    ],
+    "a-vaca-muerta": [
+      "bd8ca695",
+      "How much has the Vaca Muerta shale formation grown, and how much does Neuquén get from it?"
+    ],
+    "a-viviendas-alquiler": [
+      "9eb3954f",
+      "Do more households rent in the provincial capitals with more apartments?"
+    ]
   },
   "comun_patrones": [
-    ["(\\d+) fichas", "$1 charts"],
-    ["(\\d+) jurisdicciones", "$1 jurisdictions"],
-    ["(\\d+) artículos", "$1 articles"]
+    [
+      "(\\d+) fichas",
+      "$1 charts"
+    ],
+    [
+      "(\\d+) jurisdicciones",
+      "$1 jurisdictions"
+    ],
+    [
+      "(\\d+) artículos",
+      "$1 articles"
+    ]
   ],
   "comun": {
     "Elegí tu provincia": "Pick your province",
@@ -204,7 +396,46 @@
     "Tema, provincia o pregunta": "Topic, province or question",
     "Secciones": "Sections",
     "Ubicación": "Breadcrumb",
-    "Mapa del sitio": "Site map"
+    "Mapa del sitio": "Site map",
+    "Buscar datos, temas, provincias": "Search figures, topics, provinces",
+    "Ctrl K": "Ctrl K",
+    "Precios": "Prices",
+    "Ingresos": "Income",
+    "Actividad": "Activity",
+    "El dólar y el dinero": "The dollar and money",
+    "Empleo": "Jobs",
+    "Costo y crédito": "Costs and credit",
+    "Vivienda": "Housing",
+    "Exportaciones": "Exports",
+    "Importaciones": "Imports",
+    "Socios comerciales": "Trading partners",
+    "Cuentas y reservas": "Accounts and reserves",
+    "Elecciones y presidencia": "Elections and the presidency",
+    "El Congreso": "Congress",
+    "Cómo vota el Congreso": "How Congress votes",
+    "Nación y provincias": "The nation and the provinces",
+    "Electricidad": "Electricity",
+    "Generación": "Power generation",
+    "Gas en los hogares": "Household gas",
+    "Subsidios a la energía": "Energy subsidies",
+    "Producción": "Production",
+    "Vaca Muerta y los pozos": "Vaca Muerta and its wells",
+    "Lo que deja": "What it brings in",
+    "Reservas y lugar en el mundo": "Reserves and global rank",
+    "Ambiente y recursos": "Environment and resources",
+    "Antártida": "Antarctica",
+    "La cifra clave de cada ficha, tema por tema": "The key figure from every chart, topic by topic",
+    "Los cuatro grupos en la portada": "The four groups on the home page",
+    "Buscar provincia": "Find a province",
+    "Para comparar las provincias": "To compare provinces",
+    "¿Qué cuentan los datos cuando se los cruza?": "What do the figures show side by side?",
+    "Muchos datos en un solo gráfico.": "Many figures in a single chart.",
+    "¿Cuánta carne y yerba consumimos?": "How much beef and yerba mate does Argentina consume?",
+    "Cuánto petróleo y cuánto gas salen de Vaca Muerta frente al resto del país, año por año, de qué cuencas sale la producción, cuánto rinde cada pozo, y cuánto pesan las regalías en los ingresos de Neuquén y de las otras provincias petroleras.": "How much oil and gas comes out of Vaca Muerta compared with the rest of the country, year by year, which basins the output comes from, how much each well yields, and how much royalties weigh in the revenue of Neuquén and the other oil provinces.",
+    "Ocultar el índice": "Hide the index",
+    "En esta página": "On this page",
+    "¿Cuánto creció Vaca Muerta y cuánto le deja a Neuquén?": "How much has the Vaca Muerta shale formation grown, and how much does Neuquén get from it?",
+    "Navegación de Trabajo y economía": "Work and the economy: navigation"
   },
   "ui": {
     "Medida": "Measure",
@@ -268,7 +499,12 @@
     "No se pudo cargar la comparación con la OCDE.": "The OECD comparison could not be loaded.",
     "Mitad central OCDE": "Middle half of the OECD",
     "OCDE": "OECD",
-    ". Las 24 jurisdicciones, de mayor a menor": ". The 24 jurisdictions, from highest to lowest"
+    ". Las 24 jurisdicciones, de mayor a menor": ". The 24 jurisdictions, from highest to lowest",
+    "Queda 1 jurisdicción": "1 jurisdiction left",
+    "Quedan {n} jurisdicciones": "{n} jurisdictions left",
+    "Ninguna jurisdicción coincide": "No jurisdiction matches",
+    "Mostrar el índice": "Show the index",
+    "Ocultar el índice": "Hide the index"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -314,10 +550,22 @@
     "combustibles_energia": "Fuel and energy (millions of US$)"
   },
   "columnas_patrones": [
-    ["promedio_(\\d{4})", "$1 average"],
-    ["(\\d{4})", "$1"],
-    ["millones_usd_1er_semestre_(\\d{4})", "Millions of US dollars, first half of $1"],
-    ["variacion_1er_semestre_(\\d{4})_vs_(\\d{4})", "Change, first half of $1 vs. $2 (%)"]
+    [
+      "promedio_(\\d{4})",
+      "$1 average"
+    ],
+    [
+      "(\\d{4})",
+      "$1"
+    ],
+    [
+      "millones_usd_1er_semestre_(\\d{4})",
+      "Millions of US dollars, first half of $1"
+    ],
+    [
+      "variacion_1er_semestre_(\\d{4})_vs_(\\d{4})",
+      "Change, first half of $1 vs. $2 (%)"
+    ]
   ],
   "valores": {
     "Alimentos y bebidas no alcohólicas": "Food and non-alcoholic beverages",
@@ -408,95 +656,336 @@
   },
   "fichas": {
     "f-empleo": {
-      "h2": ["61e8b446", "How much registered private-sector employment does each province have?"],
-      "sub": ["813d641e", "Registered private-sector employees by province, {{empleo.mes|per}}"],
-      "m.cada_100": ["301f435b", "Per 100 residents"],
-      "m.var_12m": ["d9dcd1c4", "12-month change"],
-      "clave-color": ["51a83d13", "<span class=\"c-bueno\">Green</span> marks jurisdictions where employment rose, <span class=\"c-malo\">red</span> where it fell."],
-      "nota": ["937e22cc", "SIPA (Integrated Argentine Pension System), the social security registry, counts each person in the province where their employer reports them, which may not be where they live. That is why the Buenos Aires City figure includes many people who live in the Greater Buenos Aires suburbs and work in the city. Population figures are INDEC (National Institute of Statistics and Censuses) projections for {{anio_pob_ficha.empleo_provincias}}, the same year as the employment data."],
-      "fuente": ["79a60b91", "Source: SIPA (Integrated Argentine Pension System), published by the Undersecretariat of Macroeconomic Programming"]
+      "h2": [
+        "61e8b446",
+        "How much registered private-sector employment does each province have?"
+      ],
+      "sub": [
+        "813d641e",
+        "Registered private-sector employees by province, {{empleo.mes|per}}"
+      ],
+      "m.cada_100": [
+        "301f435b",
+        "Per 100 residents"
+      ],
+      "m.var_12m": [
+        "d9dcd1c4",
+        "12-month change"
+      ],
+      "clave-color": [
+        "51a83d13",
+        "<span class=\"c-bueno\">Green</span> marks jurisdictions where employment rose, <span class=\"c-malo\">red</span> where it fell."
+      ],
+      "nota": [
+        "937e22cc",
+        "SIPA (Integrated Argentine Pension System), the social security registry, counts each person in the province where their employer reports them, which may not be where they live. That is why the Buenos Aires City figure includes many people who live in the Greater Buenos Aires suburbs and work in the city. Population figures are INDEC (National Institute of Statistics and Censuses) projections for {{anio_pob_ficha.empleo_provincias}}, the same year as the employment data."
+      ],
+      "fuente": [
+        "79a60b91",
+        "Source: SIPA (Integrated Argentine Pension System), published by the Undersecretariat of Macroeconomic Programming"
+      ]
     },
     "f-salarios": {
-      "h2": ["061969f1", "Where do registered private-sector jobs pay the most?"],
-      "sub": ["78460e77", "Average gross monthly salary of registered private-sector employees, by province, {{salarios.mes|per}}"],
-      "m.prov": ["618acd59", "By province"],
-      "m.mes": ["7378680e", "Month by month"],
-      "fuente": ["6201afaf", "Source: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System) and the consumer price index of INDEC (National Institute of Statistics and Censuses)"]
+      "h2": [
+        "061969f1",
+        "Where do registered private-sector jobs pay the most?"
+      ],
+      "sub": [
+        "78460e77",
+        "Average gross monthly salary of registered private-sector employees, by province, {{salarios.mes|per}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "fuente": [
+        "6201afaf",
+        "Source: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System) and the consumer price index of INDEC (National Institute of Statistics and Censuses)"
+      ]
     },
     "f-rotacion": {
-      "h2": ["a9e98885", "What share of employees have been in their job for a year or less?"],
-      "sub": ["382c4199", "Share of employees who have been in their current job for a year or less, in 31 urban areas, {{rotacion.periodo|corto}}"],
-      "o.edad": ["0e4333ef", "Age"],
-      "o.educacion": ["5cba9ed5", "Education"],
-      "o.ingreso": ["ef333504", "Household income per person"],
-      "o.registro": ["c2891c4c", "Registered or unregistered job"],
-      "o.sector": ["6dc4960d", "Public or private employer"],
-      "o.tamano": ["8325f40e", "Workplace size"],
-      "o.calificacion": ["8e03bf66", "Skill level of the task"],
-      "fuente": ["15029ef9", "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), quarterly microdata, processed by Datina"]
+      "h2": [
+        "a9e98885",
+        "What share of employees have been in their job for a year or less?"
+      ],
+      "sub": [
+        "382c4199",
+        "Share of employees who have been in their current job for a year or less, in 31 urban areas, {{rotacion.periodo|corto}}"
+      ],
+      "o.edad": [
+        "0e4333ef",
+        "Age"
+      ],
+      "o.educacion": [
+        "5cba9ed5",
+        "Education"
+      ],
+      "o.ingreso": [
+        "ef333504",
+        "Household income per person"
+      ],
+      "o.registro": [
+        "c2891c4c",
+        "Registered or unregistered job"
+      ],
+      "o.sector": [
+        "6dc4960d",
+        "Public or private employer"
+      ],
+      "o.tamano": [
+        "8325f40e",
+        "Workplace size"
+      ],
+      "o.calificacion": [
+        "8e03bf66",
+        "Skill level of the task"
+      ],
+      "fuente": [
+        "15029ef9",
+        "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), quarterly microdata, processed by Datina"
+      ]
     },
     "f-desocupacion": {
-      "h2": ["a84e24cd", "How many people are looking for work and can't find it in each city?"],
-      "sub": ["1caedcb3", "Unemployment rate in the 31 urban areas covered by the Permanent Household Survey (EPH) of INDEC, the national statistics institute: each area's average over {{desocupacion.trimestres|corto}}, and all 31 combined, quarter by quarter, {{desocupacion.ini|corto}} through {{desocupacion.ultimo|corto}}"],
-      "m.ciudad": ["9dfcc46f", "By city"],
-      "m.serie": ["31e1055c", "Over time"],
-      "fuente": ["99903740", "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), labor market rates and socioeconomic indicators"]
+      "h2": [
+        "a84e24cd",
+        "How many people are looking for work and can't find it in each city?"
+      ],
+      "sub": [
+        "1caedcb3",
+        "Unemployment rate in the 31 urban areas covered by the Permanent Household Survey (EPH) of INDEC, the national statistics institute: each area's average over {{desocupacion.trimestres|corto}}, and all 31 combined, quarter by quarter, {{desocupacion.ini|corto}} through {{desocupacion.ultimo|corto}}"
+      ],
+      "m.ciudad": [
+        "9dfcc46f",
+        "By city"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "99903740",
+        "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), labor market rates and socioeconomic indicators"
+      ]
     },
     "f-informalidad": {
-      "h2": ["721ef9df", "What share of working people hold an informal job?"],
-      "sub": ["1cd6a2ba", "Employed people with an informal job in the 31 urban areas covered by INDEC's Permanent Household Survey (EPH), as a share of all employed people, {{informalidad.trimestres|corto}}, by city and by type of work, sex and age"],
-      "m.ciudad": ["9dfcc46f", "By city"],
-      "m.grupo": ["8d9b9e82", "By group"],
-      "fuente": ["b3757432", "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), quarterly microdata, with formal and informal status processed by Datina"]
+      "h2": [
+        "721ef9df",
+        "What share of working people hold an informal job?"
+      ],
+      "sub": [
+        "1cd6a2ba",
+        "Employed people with an informal job in the 31 urban areas covered by INDEC's Permanent Household Survey (EPH), as a share of all employed people, {{informalidad.trimestres|corto}}, by city and by type of work, sex and age"
+      ],
+      "m.ciudad": [
+        "9dfcc46f",
+        "By city"
+      ],
+      "m.grupo": [
+        "8d9b9e82",
+        "By group"
+      ],
+      "fuente": [
+        "b3757432",
+        "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), quarterly microdata, with formal and informal status processed by Datina"
+      ]
     },
     "f-desempleo": {
-      "h2": ["f3a60db0", "How many people receive unemployment insurance in each province?"],
-      "sub": ["e5261aab", "People receiving unemployment insurance, by province in {{desempleo.prov_anio}} and nationwide since {{desempleo.ini}}"],
-      "m.habitantes": ["d1475d15", "Per 1,000"],
-      "m.asalariados": ["3fff7f23", "Relative to employment"],
-      "m.cantidad": ["b5b6f862", "Number"],
-      "m.serie": ["31e1055c", "Over time"],
-      "fuente": ["cd5897b5", "Source: Secretariat of Social Security, Social Security Statistical Bulletin (unemployment chapter and provincial edition), with data from ANSES (National Social Security Administration), SIPA (Integrated Argentine Pension System) and population projections by INDEC (National Institute of Statistics and Censuses)"]
+      "h2": [
+        "f3a60db0",
+        "How many people receive unemployment insurance in each province?"
+      ],
+      "sub": [
+        "e5261aab",
+        "People receiving unemployment insurance, by province in {{desempleo.prov_anio}} and nationwide since {{desempleo.ini}}"
+      ],
+      "m.habitantes": [
+        "d1475d15",
+        "Per 1,000"
+      ],
+      "m.asalariados": [
+        "3fff7f23",
+        "Relative to employment"
+      ],
+      "m.cantidad": [
+        "b5b6f862",
+        "Number"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "cd5897b5",
+        "Source: Secretariat of Social Security, Social Security Statistical Bulletin (unemployment chapter and provincial edition), with data from ANSES (National Social Security Administration), SIPA (Integrated Argentine Pension System) and population projections by INDEC (National Institute of Statistics and Censuses)"
+      ]
     },
     "f-exportaciones": {
-      "h2": ["4ee5dddd", "How much does each province export per resident?"],
-      "sub": ["dbc67537", "Goods exports per resident, in US dollars, by province of origin, {{nuevos.ex_anio}}"],
-      "fuente": ["e0b38380", "Source: INDEC (National Institute of Statistics and Censuses), Provincial Origin of Exports (the latest year is provisional)"]
+      "h2": [
+        "4ee5dddd",
+        "How much does each province export per resident?"
+      ],
+      "sub": [
+        "dbc67537",
+        "Goods exports per resident, in US dollars, by province of origin, {{nuevos.ex_anio}}"
+      ],
+      "fuente": [
+        "e0b38380",
+        "Source: INDEC (National Institute of Statistics and Censuses), Provincial Origin of Exports (the latest year is provisional)"
+      ]
     }
   },
   "explicadores": {
     "trabajo": {
       "bloques": [
-        ["de42a3fd", "What is measured", "b8184ac5", "The first chart counts registered private-sector employees in each province, with monthly data that the Secretariat of Labor publishes from the social security registry. The next ones show their average salary, how long employees have been in their jobs according to the Permanent Household Survey, and how many people receive unemployment insurance. The last one shows how much each province exports by the origin of the goods sold abroad, an INDEC (National Institute of Statistics and Censuses) statistic called OPEX."],
-        ["b376572d", "Since when", "4457cb37", "The social security registry used today to measure registered employment rests on Law 24,241, passed on September 23, 1993, which created the Integrated Retirement and Pension System. In 2008, Law 26,425 merged that system into a single public plan called the Integrated Argentine Pension System, SIPA. The series of private-sector employees by province used on this site starts in 2009. The statistics on exports by province of origin have data since 1993."],
-        ["f521f7a8", "How registered employment is counted", "72e91acd", "The data does not come from a survey but from social security administrative records. A registered private-sector employee is anyone identified by their Labor Identification Code (CUIL) who holds at least one job. People are counted, not jobs, and someone who appears in more than one category is classified in just one. For the provincial figure, each worker is assigned to the area where the company reports them. That is why a province's figure shows where companies report their staff, which is not necessarily where those people live."],
-        ["f58e7c12", "Activity, unemployment and informality", "efd8816b", "SIPA records only declared employment. To see the whole labor market, including informal work, INDEC uses the Permanent Household Survey (EPH), which publishes quarterly rates for 31 urban areas. A person counts as employed if they worked at least one hour in the reference week. The labor force brings together people who have a job and people who are actively looking for one. The activity rate compares it with the total population. The employment rate is employed people as a share of the total population. The unemployment rate is people without a job who are looking for work and available to start, as a share of the labor force. Informality is approximated by employees without pension contributions withheld. On this page, the EPH is the source of the charts on job tenure, unemployment and informality: the activity and employment rates do not have a chart of their own."],
-        ["81dc4e5d", "Each province's exports", "c315ccf2", "In the export figures, part of the total is not assigned to any province and appears as Undetermined or as Foreign and continental shelf. INDEC reviews the assignment periodically."],
-        ["712e6633", "The salary of registered employees", "27ed0733", "The Observatory of Employment and Business Dynamics of the Secretariat of Labor (Ministry of Human Capital) calculates the average pay of registered private-sector employees every month from the social security registry. It counts each employment relationship between a company and a worker, so a person with two jobs appears twice. It is what the company reports before employee and employer contributions, including every pay item: overtime, travel allowances, the aguinaldo (a mandatory bonus of half a month's pay) and vacation pay, which is why June and December are higher. Each job is counted in the province where the worker is registered, not in the province of the company's tax address. Because many companies file their returns late, the figures for the last two years are provisional."]
+        [
+          "de42a3fd",
+          "What is measured",
+          "b8184ac5",
+          "The first chart counts registered private-sector employees in each province, with monthly data that the Secretariat of Labor publishes from the social security registry. The next ones show their average salary, how long employees have been in their jobs according to the Permanent Household Survey, and how many people receive unemployment insurance. The last one shows how much each province exports by the origin of the goods sold abroad, an INDEC (National Institute of Statistics and Censuses) statistic called OPEX."
+        ],
+        [
+          "b376572d",
+          "Since when",
+          "4457cb37",
+          "The social security registry used today to measure registered employment rests on Law 24,241, passed on September 23, 1993, which created the Integrated Retirement and Pension System. In 2008, Law 26,425 merged that system into a single public plan called the Integrated Argentine Pension System, SIPA. The series of private-sector employees by province used on this site starts in 2009. The statistics on exports by province of origin have data since 1993."
+        ],
+        [
+          "f521f7a8",
+          "How registered employment is counted",
+          "72e91acd",
+          "The data does not come from a survey but from social security administrative records. A registered private-sector employee is anyone identified by their Labor Identification Code (CUIL) who holds at least one job. People are counted, not jobs, and someone who appears in more than one category is classified in just one. For the provincial figure, each worker is assigned to the area where the company reports them. That is why a province's figure shows where companies report their staff, which is not necessarily where those people live."
+        ],
+        [
+          "f58e7c12",
+          "Activity, unemployment and informality",
+          "efd8816b",
+          "SIPA records only declared employment. To see the whole labor market, including informal work, INDEC uses the Permanent Household Survey (EPH), which publishes quarterly rates for 31 urban areas. A person counts as employed if they worked at least one hour in the reference week. The labor force brings together people who have a job and people who are actively looking for one. The activity rate compares it with the total population. The employment rate is employed people as a share of the total population. The unemployment rate is people without a job who are looking for work and available to start, as a share of the labor force. Informality is approximated by employees without pension contributions withheld. On this page, the EPH is the source of the charts on job tenure, unemployment and informality: the activity and employment rates do not have a chart of their own."
+        ],
+        [
+          "81dc4e5d",
+          "Each province's exports",
+          "c315ccf2",
+          "In the export figures, part of the total is not assigned to any province and appears as Undetermined or as Foreign and continental shelf. INDEC reviews the assignment periodically."
+        ],
+        [
+          "712e6633",
+          "The salary of registered employees",
+          "27ed0733",
+          "The Observatory of Employment and Business Dynamics of the Secretariat of Labor (Ministry of Human Capital) calculates the average pay of registered private-sector employees every month from the social security registry. It counts each employment relationship between a company and a worker, so a person with two jobs appears twice. It is what the company reports before employee and employer contributions, including every pay item: overtime, travel allowances, the aguinaldo (a mandatory bonus of half a month's pay) and vacation pay, which is why June and December are higher. Each job is counted in the province where the worker is registered, not in the province of the company's tax address. Because many companies file their returns late, the figures for the last two years are provisional."
+        ]
       ],
       "glosario": [
-        ["69c477c6", "SIPA", "cf67019b", "Integrated Argentine Pension System. The single public pension system, created in 2008 when the previous system was unified into one public plan. Its records are the source of the statistics on registered employment."],
-        ["29046c15", "Registered private-sector employee", "6af87ffc", "A person identified by their CUIL (Labor Identification Code) who holds at least one job reported by a private company to social security."],
-        ["6a0507c1", "Activity rate", "149b7fb0", "Share of the population that works or is actively looking for work, out of the total reference population."],
-        ["17180435", "Unemployment rate", "fc220103", "Share of people without a job who are actively looking for work and available to start, out of the labor force."],
-        ["2ea8192a", "Employees without pension contributions withheld", "240db969", "Employees whose job has no contributions to the pension system. It is the classic indicator of labor informality in the EPH."],
-        ["05293580", "OPEX", "3d5af7b6", "INDEC statistic on the provincial origin of goods exports. It details how much each region and province contributes to total exports."],
-        ["f57fcc4a", "Annual supplementary salary (aguinaldo)", "b525e73b", "The aguinaldo, a mandatory bonus of half a month's pay, paid twice a year, in June and December. That is why pay in those months is higher."]
+        [
+          "69c477c6",
+          "SIPA",
+          "cf67019b",
+          "Integrated Argentine Pension System. The single public pension system, created in 2008 when the previous system was unified into one public plan. Its records are the source of the statistics on registered employment."
+        ],
+        [
+          "29046c15",
+          "Registered private-sector employee",
+          "6af87ffc",
+          "A person identified by their CUIL (Labor Identification Code) who holds at least one job reported by a private company to social security."
+        ],
+        [
+          "6a0507c1",
+          "Activity rate",
+          "149b7fb0",
+          "Share of the population that works or is actively looking for work, out of the total reference population."
+        ],
+        [
+          "17180435",
+          "Unemployment rate",
+          "fc220103",
+          "Share of people without a job who are actively looking for work and available to start, out of the labor force."
+        ],
+        [
+          "2ea8192a",
+          "Employees without pension contributions withheld",
+          "240db969",
+          "Employees whose job has no contributions to the pension system. It is the classic indicator of labor informality in the EPH."
+        ],
+        [
+          "05293580",
+          "OPEX",
+          "3d5af7b6",
+          "INDEC statistic on the provincial origin of goods exports. It details how much each region and province contributes to total exports."
+        ],
+        [
+          "f57fcc4a",
+          "Annual supplementary salary (aguinaldo)",
+          "b525e73b",
+          "The aguinaldo, a mandatory bonus of half a month's pay, paid twice a year, in June and December. That is why pay in those months is higher."
+        ]
       ]
     }
   },
   "distorsiones": {
-    "empleo_provincias.cada_100": {"02": ["833c1266", "Each employee is counted where the employer reports them, so the figure includes many people who live in the Greater Buenos Aires suburbs."]},
-    "robos_provincias.robos": {"02": ["eb2d15a1", "The rate is calculated on the people who live in Buenos Aires City, which receives many people from other jurisdictions every day."]},
-    "internet_fijo_provincias.accesos_100_hogares": {"02": ["74c275e8", "ENACOM, the communications regulator, also counts connections of companies and organizations, so there can be more connections than households"], "74": ["74c275e8", "ENACOM, the communications regulator, also counts connections of companies and organizations, so there can be more connections than households"], "42": ["74c275e8", "ENACOM, the communications regulator, also counts connections of companies and organizations, so there can be more connections than households"]},
-    "patentamientos_provincias.motos_1000": {"94": ["648d4e1d", "its 2025 figure from DNRPA, the vehicle registry, is dozens of times larger than in the years before and after, and industry groups did not record that increase, so it is probably an error in the open data"]},
-    "empleo_construccion_provincias.construccion_cada_1000": {"02": ["4f7035b2", "Each employee is counted where the employer reports them, not where the construction site is."]},
-    "aprender_provincias.mat_logra": {"58": ["e2c1a6df", "For reference only: fewer students than needed for a representative result took part in Aprender."]},
-    "aprender_provincias.len_logra": {"58": ["e2c1a6df", "For reference only: fewer students than needed for a representative result took part in Aprender."]},
-    "sociedades_provincias.cada_100000": {"02": ["8726bd54", "Each company is counted by its tax address, which may not be where it operates."]}
+    "empleo_provincias.cada_100": {
+      "02": [
+        "833c1266",
+        "Each employee is counted where the employer reports them, so the figure includes many people who live in the Greater Buenos Aires suburbs."
+      ]
+    },
+    "robos_provincias.robos": {
+      "02": [
+        "eb2d15a1",
+        "The rate is calculated on the people who live in Buenos Aires City, which receives many people from other jurisdictions every day."
+      ]
+    },
+    "internet_fijo_provincias.accesos_100_hogares": {
+      "02": [
+        "74c275e8",
+        "ENACOM, the communications regulator, also counts connections of companies and organizations, so there can be more connections than households"
+      ],
+      "74": [
+        "74c275e8",
+        "ENACOM, the communications regulator, also counts connections of companies and organizations, so there can be more connections than households"
+      ],
+      "42": [
+        "74c275e8",
+        "ENACOM, the communications regulator, also counts connections of companies and organizations, so there can be more connections than households"
+      ]
+    },
+    "patentamientos_provincias.motos_1000": {
+      "94": [
+        "648d4e1d",
+        "its 2025 figure from DNRPA, the vehicle registry, is dozens of times larger than in the years before and after, and industry groups did not record that increase, so it is probably an error in the open data"
+      ]
+    },
+    "empleo_construccion_provincias.construccion_cada_1000": {
+      "02": [
+        "4f7035b2",
+        "Each employee is counted where the employer reports them, not where the construction site is."
+      ]
+    },
+    "aprender_provincias.mat_logra": {
+      "58": [
+        "e2c1a6df",
+        "For reference only: fewer students than needed for a representative result took part in Aprender."
+      ]
+    },
+    "aprender_provincias.len_logra": {
+      "58": [
+        "e2c1a6df",
+        "For reference only: fewer students than needed for a representative result took part in Aprender."
+      ]
+    },
+    "sociedades_provincias.cada_100000": {
+      "02": [
+        "8726bd54",
+        "Each company is counted by its tax address, which may not be where it operates."
+      ]
+    }
   },
   "ocde": {
-    "f-desocupacion": {"propio": "EPH, 31 urban areas"},
+    "f-desocupacion": {
+      "propio": "EPH, 31 urban areas"
+    },
     "desocupacion": {
       "boton": "OECD: unemployment rate",
       "frase": "the unemployment rate",

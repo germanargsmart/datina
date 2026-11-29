@@ -476,7 +476,7 @@ function estElegir(r, acercar) {
 (() => {
   const nav = document.getElementById("perfil-indice"), contenido = document.querySelector(".prov-contenido");
   if (!nav || !contenido) return;
-  const btn = nav.querySelector(".pi-btn"), actual = nav.querySelector(".pi-actual"), listas = nav.querySelector(".pi-listas"), enlaces = [...nav.querySelectorAll("a")];
+  const btn = nav.querySelector(".pi-btn"), actual = nav.querySelector(".pi-actual"), listas = nav.querySelector(".pi-listas"), enlaces = [...nav.querySelectorAll(".pi-listas a")];
   const destino = a => document.getElementById(a.getAttribute("href").slice(1));
   // la historia no se esconde entera: están las de las 24, y se ve la de la provincia elegida
   const titulo = d => !d || d.hidden ? null : d.id === "prov-historia" ? d.querySelector(".ph:not([hidden]) h2") : d.querySelector("h2");
