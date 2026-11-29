@@ -72,6 +72,8 @@ scripts/salud.js              desde el 28 de noviembre de 2026, la herramienta S
                                agregados que dejan en datos/manual/ los programas de cada fuente (democracia_vdem.py, democracia_latinobarometro.py,
                                democracia_lapop.py y democracia_pew.py), que se corren a mano con los microdatos fuera del repositorio. Sus tablas
                                no tienen la licencia de Datina: quedan fuera de los Dataset, llms.txt, el MCP y la API. docs/roadmap/DEMOCRACIA_RELIGION.md
+scripts/encuestas.js           desde el 29 de noviembre de 2026, lo común de las herramientas de encuestas (window.DatinaEncuestas: las funciones de ayuda,
+                               los paneles de una encuesta por vez, el mapa de las cuatro zonas y la tabla de las regiones). Lo pide cada una antes de su archivo
 scripts/establecimientos.py    desde el 9 de noviembre de 2026, las escuelas primarias y secundarias y los hospitales públicos con internación de cada
                                provincia (padrón, Mapa Educativo, REFES y Georef) en datos/manual/establecimientos/. Se corre a mano con un padrón nuevo.
                                03 publica una tabla por provincia con scripts/establecimientos_sitio.py para la sección de la página de provincia (Leaflet

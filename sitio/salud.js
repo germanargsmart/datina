@@ -3,16 +3,9 @@
 const raiz = document.getElementById("sd");
 if (!raiz) return;
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const dec = (v, n) => (Math.sign(v) * Math.round(Math.abs(v) * 10 ** n + 1e-9) / 10 ** n).toLocaleString("es-AR", {minimumFractionDigits: n, maximumFractionDigits: n});
-const pct = v => dec(v, 0) + "%";
-const puntos = v => { const r = Math.round(Math.abs(v)); return `${r} ${r === 1 ? "punto" : "puntos"}`; };
-const masMenos = v => (Math.round(v) > 0 ? "+" : Math.round(v) < 0 ? "−" : "") + puntos(v);
-const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(s) ? "e " : "y ") + s;
-const lista = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " " + yE(a[a.length - 1]);
-const ultimo = l => l[l.length - 1];
-const mayus = s => s[0].toUpperCase() + s.slice(1);
-const COLOR = {"Latinobarómetro": "var(--sd-lb)", "LAPOP": "var(--sd-lapop)", "Pew": "var(--sd-pew)", "V-Dem": "var(--sd-vdem)"};
+if (!window.DatinaEncuestas) { raiz.setAttribute("aria-busy", "false"); $("sd-falla").hidden = false; $("sd-estado").textContent = ""; return; }
+const {esc, dec, pct, puntos, masMenos, lista, ultimo, mayus, bajar, formasDe, kpi, paneles, zonasDe, mapaZonas, listaZonas, notaZonas,
+tablaRegiones, notasHtml} = window.DatinaEncuestas;
 const FUENTES = ["Latinobarómetro", "LAPOP", "Pew"];
 const IND = {
 encuestas: [["apoyo_democracia", "Apoyo a la democracia"], ["satisfaccion_democracia", "Satisfacción con la democracia"]],
@@ -21,29 +14,16 @@ expertos: [["v2x_libdem", "Democracia liberal"], ["v2x_polyarchy", "Democracia e
 ["v2x_civlib", "Libertades civiles"], ["v2xca_academ", "Libertad académica"]],
 };
 const REGIMEN = ["autocracia cerrada", "autocracia electoral", "democracia electoral", "democracia liberal"];
-const ZONAS = ["AMBA", "Centro", "Norte", "Sur"];
-const REGIONES = ["Gran Buenos Aires", "Pampeana", "Noroeste", "Noreste", "Cuyo", "Patagonia"];
-const AMBA = new Set(["06028", "06035", "06091", "06260", "06270", "06274", "06371", "06408", "06410", "06412", "06427", "06434", "06490", "06515",
-"06539", "06560", "06568", "06658", "06749", "06756", "06760", "06805", "06840", "06861"]);
-const ZONA_PROV = {"06": "Centro", "14": "Centro", "30": "Centro", "42": "Centro", "82": "Centro", "10": "Norte", "38": "Norte", "46": "Norte", "66": "Norte",
-"86": "Norte", "90": "Norte", "18": "Norte", "22": "Norte", "34": "Norte", "54": "Norte", "50": "Sur", "70": "Sur", "74": "Sur", "26": "Sur", "58": "Sur",
-"62": "Sur", "78": "Sur", "94": "Sur"};
-const zonaDe = p => p.prov === "02" || AMBA.has(p.id) ? "AMBA" : ZONA_PROV[p.prov];
 let D, formas = null;
 const E = {vista: "encuestas", ind: "", fuente: "Latinobarómetro", periodo: "", tabla: false};
 const q = new URLSearchParams(location.search);
 if (["encuestas", "expertos"].includes(q.get("vista"))) E.vista = q.get("vista");
 if (q.get("pregunta")) E.ind = q.get("pregunta");
 if (FUENTES.includes(q.get("encuesta"))) E.fuente = q.get("encuesta");
-const bajar = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 const mapa = bajar("datos/departamentos.topo.json").catch(() => null);
 bajar("datos/salud_democratica.json").then(async d => {
 D = d;
-const t = await mapa;
-if (t && window.topojson) {
-const g = t.objects.departamentos.geometries;
-formas = Object.fromEntries(ZONAS.map(z => [z, topojson.merge(t, g.filter(x => zonaDe(x.properties) === z))]));
-}
+formas = formasDe(await mapa);
 raiz.setAttribute("aria-busy", "false");
 $("sd-estado").textContent = "Datos cargados.";
 pintar();
@@ -71,7 +51,6 @@ if (E.ind !== IND[E.vista][0][0]) u.searchParams.set("pregunta", E.ind);
 if (E.vista === "encuestas" && E.fuente !== "Latinobarómetro") u.searchParams.set("encuesta", E.fuente);
 history.replaceState(history.state, "", u);
 }
-const kpi = (t, cifra, sub) => `<div class="rt-kpi"><p class="rt-k-tit">${t}</p><p class="rt-k-cifra${/^\d|^−|^\+/.test(cifra) ? "" : " rt-k-txt"}">${cifra}</p><p class="rt-k-sub">${sub}</p></div>`;
 function tarjetas() {
 if (E.vista === "expertos") {
 const s = vdem(E.ind), u = ultimo(s), a = s.find(r => r[0] === u[0] - 2), max = s.reduce((x, y) => y[1] > x[1] ? y : x), reg = ultimo(vdem("v2x_regime"));
@@ -93,44 +72,12 @@ kpi("Mediciones en el gráfico", String(fuentesDe(E.ind).reduce((n, f) => n + se
 const graf = $("sd-graf"), notaPunto = $("sd-nota-punto");
 const ancho = () => graf.clientWidth || 600;
 function mostrar(t) { notaPunto.textContent = t; }
-function marcas(g, s, x, y, f) {
-const c = COLOR[f];
-if (s.length > 1) g.append("path").attr("class", "sd-linea").attr("stroke", c).attr("d", d3.line().x(d => x(d.a)).y(d => y(d.v))(s));
-g.selectAll(null).data(s.filter(d => d.m)).join("line").attr("class", "sd-margen").attr("stroke", c)
-.attr("x1", d => x(d.a)).attr("x2", d => x(d.a)).attr("y1", d => y(Math.min(100, d.v + d.m))).attr("y2", d => y(Math.max(0, d.v - d.m)));
-const texto = d => `${f}, ${d.a}: ${pct(d.v)}${d.m ? `, con un margen de ${puntos(d.m)}` : ""}.${d.nota ? " " + d.nota + "." : ""}`;
-const p = g.selectAll(null).data(s).join("circle").attr("class", "sd-punto").attr("cx", d => x(d.a)).attr("cy", d => y(d.v)).attr("r", 4)
-.attr("fill", c).attr("stroke", c).attr("tabindex", 0).attr("role", "img").attr("aria-label", texto);
-p.on("mouseenter focus click", (ev, d) => mostrar(texto(d))).on("mouseleave blur", () => mostrar(""));
-g.selectAll(null).data(s.filter(d => d.nota)).join("text").attr("class", "sd-ast").attr("x", d => x(d.a) + 5).attr("y", d => y(d.v) - 7).text("*");
-const u = ultimo(s);
-g.append("text").attr("class", "sd-etq").attr("x", x(u.a) + 8).attr("y", y(u.v) + 4).text(pct(u.v));
-}
 function graficoEncuestas() {
-const fs = fuentesDe(E.ind), W = ancho(), chico = W < 520, h = 190, m = {l: 36, r: 42, t: 58, b: 8};
+const fs = fuentesDe(E.ind);
 const todas = fs.flatMap(f => serie(f, E.ind)), desde = d3.min(todas, d => d.a), hasta = d3.max(todas, d => d.a);
-const x = d3.scaleLinear([desde, hasta], [m.l, W - m.r]), y = d3.scaleLinear([0, 100], [h - m.b, m.t]);
 $("sd-graf-tit").textContent = E.ind === "apoyo_democracia" ? "¿Cuántos prefieren la democracia?" : "¿Cuántos están satisfechos con cómo funciona la democracia?";
 $("sd-graf-sub").textContent = `Porcentaje de la población, ${desde} a ${hasta}. Cada encuesta en su panel, con su pregunta: no se unen entre sí`;
-graf.innerHTML = "";
-fs.forEach((f, i) => {
-const s = serie(f, E.ind), [, , q, base] = pregunta(f, E.ind), ult = i === fs.length - 1;
-const caja = d3.select(graf).append("div").attr("class", "sd-panel");
-const svg = caja.append("svg").attr("viewBox", `0 0 ${W} ${h + (ult ? 22 : 0)}`).attr("role", "group").attr("aria-label", `${f}: ${q}, ${base}`);
-svg.append("circle").attr("cx", m.l + 4).attr("cy", 10).attr("r", 5).attr("fill", COLOR[f]);
-svg.append("text").attr("class", "sd-panel-tit").attr("x", m.l + 14).attr("y", 14).text(f);
-const corta = chico ? 56 : 120, qt = svg.append("text").attr("class", "sd-panel-q").attr("x", m.l).attr("y", 30);
-qt.text(q.length > corta ? q.slice(0, corta - 2).replace(/\s\S*$/, "") + "…" : q).append("title").text(q);
-svg.append("text").attr("class", "sd-panel-q").attr("x", m.l).attr("y", 45).text(base);
-[0, 50, 100].forEach(v => {
-svg.append("line").attr("class", "sd-reja").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v));
-svg.append("text").attr("class", "sd-eje").attr("x", m.l - 6).attr("y", y(v) + 4).attr("text-anchor", "end").text(v + "%");
-});
-marcas(svg.append("g"), s, x, y, f);
-if (ult) svg.append("g").attr("class", "sd-eje").attr("transform", `translate(0,${h + 4})`).call(d3.axisBottom(x).ticks(chico ? 4 : 8).tickFormat(d3.format("d")).tickSize(0)).call(g => g.select(".domain").remove());
-const notas = s.filter(d => d.nota);
-if (notas.length) caja.append("p").attr("class", "sd-notas-panel").text(notas.map(d => `* ${d.a}: ${d.nota}.`).join(" "));
-});
+paneles(graf, fs.map(f => { const [, , q, base] = pregunta(f, E.ind); return {f, s: serie(f, E.ind), q, base}; }), mostrar);
 if (fs.length < 3) graf.insertAdjacentHTML("beforeend", `<p class="sd-sin-panel">Pew no pregunta por el apoyo a la democracia: su pregunta es la satisfacción.</p>`);
 }
 function graficoExpertos() {
@@ -186,37 +133,13 @@ const filas = D.zonas.filter(r => r[0] === E.fuente && r[4] === E.ind), pers = [
 if (!pers.includes(E.periodo)) E.periodo = ultimo(pers);
 $("sd-per-caja").hidden = false;
 $("sd-per").innerHTML = pers.map(p => `<option value="${p}"${p === E.periodo ? " selected" : ""}>${p.replace("-", " a ")}</option>`).join("");
-const l = filas.filter(r => r[1] === E.periodo), pais = l.find(r => r[3] === "Argentina");
-const zs = ZONAS.map(z => l.find(r => r[3] === z)).filter(Boolean).map(([, , anios, t, , p, mg, calc, n, pa]) => ({t, p, m: mg, calc, n, pa, anios, dif: p - pa}));
-const dentro = r => Math.abs(r.dif) <= r.m;
+const l = filas.filter(r => r[1] === E.periodo), pais = l.find(r => r[3] === "Argentina"), zs = zonasDe(l);
 $("sd-lado-tit").textContent = "Por zona";
 $("sd-lado-sub").textContent = `${E.fuente}, ${pais[2].split(" ").length > 1 ? lista(pais[2].split(" ")) : pais[2]}. Cada zona contra el país en sus mismos años`;
-const clase = r => dentro(r) ? "dentro" : r.dif > 0 ? "sube" : "baja";
-if (formas && window.d3) {
-const W = 320, H = 330, svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
-.attr("aria-label", `Mapa de las cuatro zonas: ${zs.map(r => `${r.t} ${pct(r.p)}`).join(", ")}`);
-svg.append("defs").html('<pattern id="sd-rayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="sd-rayado-fondo"/><line x1="0" y1="0" x2="0" y2="6" class="sd-rayado-linea"/></pattern>');
-const proj = d3.geoMercator().fitExtent([[4, 4], [W * .62, H - 4]], {type: "FeatureCollection", features: ZONAS.map(z => ({type: "Feature", geometry: formas[z]}))});
-const path = d3.geoPath(proj);
-const relleno = r => clase(r) === "dentro" ? "url(#sd-rayado)" : null;
-zs.forEach(r => svg.append("path").attr("d", path(formas[r.t])).attr("class", "sd-zona " + clase(r)).attr("fill", relleno(r)));
-const c = path.centroid(formas.AMBA), ins = {x: W * .7, y: H * .42, w: W * .28, h: W * .28};
-const p2 = d3.geoMercator().fitExtent([[ins.x + 4, ins.y + 4], [ins.x + ins.w - 4, ins.y + ins.h - 4]], formas.AMBA);
-const amba = zs.find(z => z.t === "AMBA");
-svg.append("line").attr("class", "sd-guia").attr("x1", c[0]).attr("y1", c[1]).attr("x2", ins.x).attr("y2", ins.y + ins.h / 2);
-svg.append("rect").attr("class", "sd-inserto").attr("x", ins.x).attr("y", ins.y).attr("width", ins.w).attr("height", ins.h).attr("rx", 4);
-if (amba) svg.append("path").attr("d", d3.geoPath(p2)(formas.AMBA)).attr("class", "sd-zona " + clase(amba)).attr("fill", relleno(amba));
-svg.append("text").attr("class", "sd-etq").attr("x", ins.x + ins.w).attr("y", ins.y - 6).attr("text-anchor", "end").text("AMBA, ampliado");
-zs.filter(r => r.t !== "AMBA").forEach(r => { const [x, y] = path.centroid(formas[r.t]); svg.append("text").attr("class", "sd-mapa-etq").attr("x", x).attr("y", y).attr("text-anchor", "middle").text(r.t); });
-$("sd-mapa").replaceChildren(svg.node());
-} else $("sd-mapa").innerHTML = "";
-const max = Math.max(...zs.map(r => Math.abs(r.dif) + r.m), 1);
-$("sd-zonas").innerHTML = zs.map(r => `<li><span class="rt-b-n">${r.t}</span><span class="rt-b-x">${pct(r.p)}</span>
-      <span class="sd-doble" aria-hidden="true"><i class="${clase(r)}" style="${r.dif < 0 ? "right" : "left"}:50%;width:${Math.abs(r.dif) / max * 50}%"></i><b style="left:${50 - r.m / max * 50}%;width:${r.m / max * 100}%"></b></span>
-      <small>${masMenos(r.dif)} frente al país${dentro(r) ? ", dentro del margen" : ""}. ${r.n.toLocaleString("es-AR")} casos</small></li>`).join("");
-const disenio = zs.length && zs[0].calc === "diseño";
-$("sd-nota-lado").textContent = `País en esos años: ${pct(pais[5])}. Celeste: por encima del país. Gris: por debajo. Rayado: la diferencia es menor que el margen (${disenio ? "con el diseño de la muestra" : "de una muestra simple, un piso: el real es mayor"}). ` +
-"Norte: Noroeste y Noreste. Sur: Cuyo y Patagonia. AMBA: la CABA y los 24 partidos.";
+const m = mapaZonas(formas, zs);
+if (m) $("sd-mapa").replaceChildren(m); else $("sd-mapa").innerHTML = "";
+$("sd-zonas").innerHTML = listaZonas(zs);
+$("sd-nota-lado").textContent = notaZonas(pais[5], zs);
 }
 function abajo() {
 if (E.vista === "expertos") {
@@ -227,17 +150,9 @@ vdem("v2x_regime").forEach(r => c[r[1]]++);
 $("sd-reg").innerHTML = `<ol class="rt-barras sd-zonas">${REGIMEN.map((n, i) => `<li><span class="rt-b-n">${mayus(n)}</span><span class="rt-b-x">${c[i]} años</span><span class="sd-doble sd-simple" aria-hidden="true"><i class="sube" style="left:0;width:${c[i] / Math.max(...c) * 100}%"></i></span></li>`).join("")}</ol>`;
 return;
 }
-const l = D.regiones.filter(r => r[3] === E.ind), pers = [...new Set(l.map(r => r[0]))];
 $("sd-reg-tit").textContent = "Las seis regiones del INDEC, Latinobarómetro";
 $("sd-reg-sub").textContent = "Por período. Debajo, la diferencia con el país en los mismos años de cada región";
-const celda = r => {
-if (!r) return "<td>—</td>";
-const [per, anios, , , p, mg, pa] = r, dif = p - pa, dentro = Math.abs(dif) <= mg, todas = l.find(x => x[2] === "Argentina" && x[0] === per)[1].split(" "), suyas = anios.split(" ");
-return `<td class="${dentro ? "dentro" : dif > 0 ? "sube" : "baja"}"><b>${pct(p)}</b><small>${masMenos(dif)}</small>${suyas.length < todas.length ? `<em>solo ${lista(suyas)}, país ${pct(pa)}</em>` : ""}</td>`;
-};
-$("sd-reg").innerHTML = `<div class="tabla-desliza" tabindex="0" role="region" aria-label="Las seis regiones por período"><table class="sd-tabla-reg"><thead><tr><th scope="col">Región</th>${pers.map(p => `<th scope="col">${p.replace("-", "–")}</th>`).join("")}</tr></thead><tbody>` +
-`<tr class="pais"><th scope="row">Argentina</th>${pers.map(p => `<td><b>${pct(l.find(x => x[2] === "Argentina" && x[0] === p)[4])}</b></td>`).join("")}</tr>` +
-REGIONES.map(t => `<tr><th scope="row">${t}</th>${pers.map(p => celda(l.find(x => x[2] === t && x[0] === p))).join("")}</tr>`).join("") + "</tbody></table></div>";
+$("sd-reg").innerHTML = tablaRegiones(D.regiones.filter(r => r[3] === E.ind));
 }
 function textos() {
 const lb = serie("Latinobarómetro", E.vista === "encuestas" ? E.ind : "apoyo_democracia"), u = ultimo(lb), p = lb[lb.length - 2], lib = vdem("v2x_libdem"), v = ultimo(lib), v2 = lib.find(r => r[0] === v[0] - 2);
@@ -258,7 +173,7 @@ f = `V-Dem clasifica a la Argentina como ${REGIMEN[reg[1]]} en ${reg[0]}. Su ín
 $("sd-frase").innerHTML = `<p>${esc(f)}</p>`;
 $("sd-ayuda").textContent = E.vista === "expertos" ? "Tocá el gráfico, o usá las flechas del teclado sobre él, para ver el valor de cada año."
 : "Tocá un punto, o pasá por los puntos con Tab, para ver su cifra y su margen. Las líneas verticales son el margen. Un asterisco marca una aclaración, que va debajo del panel.";
-$("sd-notas").innerHTML = D.notas.map(n => `<div class="sd-nota"><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p><p class="sd-citas">${n.citas.map(([c, u]) => `<a href="${esc(u)}" rel="noopener">${esc(c)}</a>`).join("<br>")}</p></div>`).join("");
+$("sd-notas").innerHTML = notasHtml(D.notas);
 }
 function tabla() {
 const t = $("sd-tabla");

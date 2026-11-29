@@ -12,6 +12,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /salud.js
   Cache-Control: public, max-age=31536000, immutable
+/encuestas.js
+  Cache-Control: public, max-age=31536000, immutable
 /datos/fichas.js
   Cache-Control: public, max-age=31536000, immutable
 /datos/relieve/*

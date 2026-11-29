@@ -117,6 +117,9 @@ JS_MUDANZAS = (RAIZ / "scripts" / "mudanzas.js").read_text(encoding="utf-8")
 plantilla = plantilla.replace("__V_MUDANZAS_JS__", hashlib.sha1(JS_MUDANZAS.encode("utf-8")).hexdigest()[:10])
 # Salud democrática (28 de noviembre de 2026): lo mismo, lo pide solo salud-democratica.html
 JS_SALUD = (RAIZ / "scripts" / "salud.js").read_text(encoding="utf-8")
+# lo común de las herramientas de encuestas (29 de noviembre de 2026): lo piden Salud democrática y Mapa de creencias, antes de su archivo
+JS_ENCUESTAS = (RAIZ / "scripts" / "encuestas.js").read_text(encoding="utf-8")
+plantilla = plantilla.replace("__V_ENCUESTAS_JS__", hashlib.sha1(JS_ENCUESTAS.encode("utf-8")).hexdigest()[:10])
 plantilla = plantilla.replace("__V_SALUD_JS__", hashlib.sha1(JS_SALUD.encode("utf-8")).hexdigest()[:10])
 # Cada id una sola vez en la plantilla (etapa 25): una ficha nueva repitió el id de otra (f-actividad) y, como sus claves en datina.js salen
 # del id, sus textos, su gráfico y su cifra pisaron los de la otra sin dar ningún error
@@ -161,7 +164,7 @@ def anios_a_mano(nombre, fuente):
 
 malos = anios_a_mano("plantilla.html", plantilla) + anios_a_mano("datina.js", (RAIZ / "scripts" / "datina.js").read_text(encoding="utf-8"))
 # también la página del Explorador de relaciones, que no sale de la plantilla
-malos += [m for n in ("relaciones.html", "relaciones.js", "mesas.js", "rutas.js", "mudanzas.js", "salud.js") for m in anios_a_mano(n, (RAIZ / "scripts" / n).read_text(encoding="utf-8"))]
+malos += [m for n in ("relaciones.html", "relaciones.js", "mesas.js", "rutas.js", "mudanzas.js", "salud.js", "encuestas.js") for m in anios_a_mano(n, (RAIZ / "scripts" / n).read_text(encoding="utf-8"))]
 # y las partes de datina.js de cada página (fase 5)
 malos += [m for f in sorted((RAIZ / "scripts" / "partes").glob("*.js")) for m in anios_a_mano("partes/" + f.name, f.read_text(encoding="utf-8"))]
 if malos:
@@ -996,6 +999,7 @@ _pd = subprocess.run([sys.executable, str(RAIZ / "scripts" / "prueba_democracia.
 if _pd.returncode:
     sys.exit("La prueba de Democracia y creencias falla (scripts/prueba_democracia.py): el sitio no se armó.\n" + _pd.stdout)
 (SITIO / "salud.js").write_text(achicar_js.achicar(JS_SALUD), encoding="utf-8", newline="\n")
+(SITIO / "encuestas.js").write_text(achicar_js.achicar(JS_ENCUESTAS), encoding="utf-8", newline="\n")
 import democracia_sitio  # noqa: E402
 print(democracia_sitio.armar_json(SITIO / "datos"))
 # los datos de Rutas comerciales: la tabla que publica 02 con las líneas de sus caminos (scripts/rutas_sitio.py)
@@ -2050,7 +2054,7 @@ if URL_SITIO:
 # Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
 # netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
 # cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
-CACHE_LARGO = (["/datina.css", "/datina.js", "/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
+CACHE_LARGO = (["/datina.css", "/datina.js", "/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
                + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
 # Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
 # texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download
