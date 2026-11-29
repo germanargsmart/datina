@@ -37,7 +37,23 @@
     "CLAVE.f-combustibles": "1bee63b9",
     "INDP.f-esperanza|total": "40147bd8",
     "INDP.f-mortalidad|tmi_actual": "e38e192d",
-    "INDP.f-aprender|mat_logra": "6fe68f46"
+    "INDP.f-aprender|mat_logra": "6fe68f46",
+    "CLAVE.f-adolescentes": "d6dbba7a",
+    "CLAVE.f-chicos-escuela": "e63e9c81",
+    "CLAVE.f-poblacion-proy": "df4e6a49",
+    "CLAVE.f-envejecimiento": "25f04305",
+    "CLAVE.f-haberes": "c83e6c8a",
+    "EXTRA.x-nacimientos": "9e002b34",
+    "EXTRA.x-edad-mediana": "eba01b4f",
+    "EXTRA.x-vejez": "6cfe6b96",
+    "EXTRA.x-jubilaciones": "d3b4c894",
+    "SERIE_CIFRA.x-nacimientos": "4e785e16",
+    "SERIE_CIFRA.f-adolescentes": "d21a36eb",
+    "SERIE_CIFRA.f-poblacion-proy": "697f2beb",
+    "SERIE_CIFRA.x-vejez": "288ba162",
+    "SERIE_CIFRA.x-jubilaciones": "d4e18fe8",
+    "INDP.f-adolescentes|ADO_ULT": "633e4e11",
+    "INDP.f-poblacion-proy|var_pct": "f83c6c25"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -81,5 +97,14 @@
     "LEAD.desocupacion": "cb4930cb",
     "DIB.exportaciones": "cb189403",
     "OCDE_NOTA.desocupacion": "d62742a5"
+  },
+  "poblacion": {
+    "parte": "6c7ac68a",
+    "TX.chicos-escuela": "097583c3",
+    "TX.poblacion-proy": "c346146a",
+    "TX.piramide": "259f136a",
+    "TX.haberes": "073a8d9a",
+    "TX.nacimientos": "b1b551d0",
+    "TX.adolescentes": "971b6845"
   }
 }

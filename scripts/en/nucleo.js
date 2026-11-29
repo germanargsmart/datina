@@ -91,6 +91,8 @@ window.EN = {
     : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : val(v),
   // la comparación con la OCDE de una ficha (su botón propio) o de un indicador
   ocde: k => OCDE[k] ?? falta("ocde", k),
+  // la fuerza de una correlación: la misma escala del castellano (fuerza() en datina.js, la única, que controla prueba_escala.mjs) con su palabra en inglés
+  fuerza: r => ({"fuerte": "strong", "moderada": "moderate", "débil": "weak", "casi nula": "nearly nonexistent"})[fuerza(r)],
   // las frases con datos del núcleo (EN.f en datina.js): en castellano siguen escritas allá
   f: {
     // el nombre del gráfico para los lectores de pantalla, con la puntuación de Estados Unidos (revisión del editor, 28 de noviembre de 2026)

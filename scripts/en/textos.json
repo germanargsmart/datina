@@ -102,6 +102,56 @@
           "The page opens with registered private-sector employment in each province, counted every month in the social security registry. Next come the average salary, how long employees have been in their jobs, the number of people receiving unemployment insurance and what each province exports per resident. Each province's finances are under"
         ]
       ]
+    },
+    "poblacion": {
+      "titulo": "Population",
+      "descripcion": "Population: How many babies are born, and how fast is the population aging? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-nacimientos",
+        "f-chicos-escuela",
+        "f-poblacion-proy",
+        "f-piramide",
+        "f-envejecimiento",
+        "f-haberes",
+        "f-adolescentes",
+        "f-adolescentes-nse"
+      ],
+      "resumen": [
+        "nacimientos",
+        "chicos_escuela",
+        "poblacion_proy",
+        "piramide",
+        "envejecimiento",
+        "jubilaciones",
+        "haberes",
+        "ado_nse"
+      ],
+      "js": [
+        "TX.chicos-escuela",
+        "TX.poblacion-proy",
+        "TX.piramide",
+        "TX.haberes",
+        "TX.nacimientos",
+        "TX.adolescentes"
+      ],
+      "textos": [
+        [
+          "37240bc6",
+          "How many babies are born, and how fast is the population aging?"
+        ],
+        [
+          "a9134724",
+          "Fewer births today mean fewer students in a few years and, later on, fewer working-age people for each older person. People who move here from other countries or from other provinces are covered in"
+        ],
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -132,7 +182,23 @@
     "CLAVE.f-combustibles",
     "INDP.f-esperanza|total",
     "INDP.f-mortalidad|tmi_actual",
-    "INDP.f-aprender|mat_logra"
+    "INDP.f-aprender|mat_logra",
+    "CLAVE.f-adolescentes",
+    "CLAVE.f-chicos-escuela",
+    "CLAVE.f-poblacion-proy",
+    "CLAVE.f-envejecimiento",
+    "CLAVE.f-haberes",
+    "EXTRA.x-nacimientos",
+    "EXTRA.x-edad-mediana",
+    "EXTRA.x-vejez",
+    "EXTRA.x-jubilaciones",
+    "SERIE_CIFRA.x-nacimientos",
+    "SERIE_CIFRA.f-adolescentes",
+    "SERIE_CIFRA.f-poblacion-proy",
+    "SERIE_CIFRA.x-vejez",
+    "SERIE_CIFRA.x-jubilaciones",
+    "INDP.f-adolescentes|ADO_ULT",
+    "INDP.f-poblacion-proy|var_pct"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -435,7 +501,8 @@
     "Ocultar el índice": "Hide the sidebar",
     "En esta página": "On this page",
     "¿Cuánto creció Vaca Muerta y cuánto le deja a Neuquén?": "How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it?",
-    "Navegación de Trabajo y economía": "Navigation for Work and the economy"
+    "Navegación de Trabajo y economía": "Navigation for Work and the economy",
+    "Portada": "Home"
   },
   "ui": {
     "Medida": "Measure",
@@ -504,7 +571,12 @@
     "Quedan {n} jurisdicciones": "{n} jurisdictions match",
     "Ninguna jurisdicción coincide": "No jurisdiction matches",
     "Mostrar el índice": "Show the sidebar",
-    "Ocultar el índice": "Hide the sidebar"
+    "Ocultar el índice": "Hide the sidebar",
+    "Indicador del Censo 2022": "2022 census indicator",
+    "Sin cambio": "No change",
+    "Bajó": "Down",
+    "Subió": "Up",
+    "y": "and"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -547,9 +619,60 @@
     "primarios": "Primary products (millions of US$)",
     "manufacturas_agro": "Manufactures of agricultural origin (millions of US$)",
     "manufacturas_industriales": "Manufactures of industrial origin (millions of US$)",
-    "combustibles_energia": "Fuel and energy (millions of US$)"
+    "combustibles_energia": "Fuel and energy (millions of US$)",
+    "chicos_hoy": "Children ages 5 to 14, current year",
+    "chicos_fin": "Children ages 5 to 14, 2040",
+    "var_chicos": "Change (children)",
+    "var_pct": "Change (%)",
+    "pct_poblacion_hoy": "Share of the population, current year (%)",
+    "pct_poblacion_fin": "Share of the population, 2040 (%)",
+    "vejez_hoy": "People 65+ per 100 ages 15 to 64, current year",
+    "vejez_2040": "People 65+ per 100 ages 15 to 64, 2040",
+    "mayores_chicos_hoy": "People 65+ per 100 under 15, current year",
+    "mayores_chicos_2040": "People 65+ per 100 under 15, 2040",
+    "anio_cruce": "First year with more people 65+ than under 15",
+    "haber_minimo": "Minimum pension (pesos a month)",
+    "haber_minimo_adicionales": "Minimum pension with supplements (pesos a month)",
+    "jubilacion_promedio": "Average retirement pension (pesos a month)",
+    "pension_promedio": "Average survivor pension (pesos a month)",
+    "haber_promedio": "Average benefit (pesos a month)",
+    "salario_promedio": "Average salary of registered employees (pesos a month)",
+    "pct_minimo": "Minimum pension (% of salary)",
+    "pct_minimo_adicionales": "Minimum with supplements (% of salary)",
+    "pct_jubilacion": "Average retirement pension (% of salary)",
+    "pct_pension": "Average survivor pension (% of salary)",
+    "pct_haber": "Average benefit (% of salary)",
+    "haber_minimo_real": "Minimum pension, adjusted for inflation (pesos a month)",
+    "haber_minimo_adicionales_real": "Minimum with supplements, adjusted for inflation (pesos a month)",
+    "jubilacion_promedio_real": "Average retirement pension, adjusted for inflation (pesos a month)",
+    "haber_promedio_real": "Average benefit, adjusted for inflation (pesos a month)",
+    "salario_promedio_real": "Average salary, adjusted for inflation (pesos a month)",
+    "mes": "Month",
+    "aportantes": "Contributors",
+    "beneficios": "Benefits",
+    "aportantes_por_beneficio": "Contributors per benefit",
+    "pct_pob_solo_cobertura_publica": "People covered only by the public health system (%)",
+    "pct_hog_nbi_2022": "Households with unmet basic needs, 2022 (%)",
+    "pct_25mas_secundario_completo_o_mas": "Adults 25+ who finished secondary school (%)",
+    "pct_hog_cloaca": "Households connected to the sewer system (%)",
+    "nacimientos": "Births",
+    "madres_menores_20": "Births to mothers under 20",
+    "pct_madres_menores_20": "Births to mothers under 20 (%)",
+    "idx_argentina": "Argentina (index)",
+    "idx_ocde": "OECD (index)",
+    "nacimientos_ocde": "OECD births",
+    "sexo": "Sex",
+    "edad": "Age (start of five-year group)",
+    "personas_hoy": "People, current year",
+    "personas_2040": "People, 2040",
+    "var_personas": "Change (people)",
+    "anio_maximo": "Year of largest population"
   },
   "columnas_patrones": [
+    [
+      "pct_(\\d{4})",
+      "$1 (%)"
+    ],
     [
       "promedio_(\\d{4})",
       "$1 average"
@@ -632,7 +755,13 @@
     "manufacturas_industriales": "Manufactures of industrial origin",
     "primarios": "Primary products",
     "manufacturas_agro": "Manufactures of agricultural origin",
-    "combustibles_energia": "Fuel and energy"
+    "combustibles_energia": "Fuel and energy",
+    "Población sin obra social, prepaga ni plan estatal": "People covered only by the public health system",
+    "Hogares con necesidades básicas insatisfechas": "Households with unmet basic needs",
+    "Adultos de 25 años o más con secundario completo": "Adults 25 and older who finished secondary school",
+    "Hogares con desagüe a red cloacal": "Households connected to the sewer system",
+    "mujeres": "Women",
+    "varones": "Men"
   },
   "frecuencia": {
     "mes": "Updated monthly.",
@@ -836,6 +965,166 @@
         "e0b38380",
         "Source: INDEC (National Institute of Statistics and Censuses), Provincial Origin of Exports (the latest year is provisional)"
       ]
+    },
+    "f-nacimientos": {
+      "h2": [
+        "b9a57639",
+        "How many babies are born each year?"
+      ],
+      "sub": [
+        "659ecfcf",
+        "Births per year in Argentina and the OECD, index {{nacimientos.anio_ini}} = 100, {{nacimientos.anio_ini}} to {{nacimientos.anio_ult}}"
+      ],
+      "nota": [
+        "0fcbdbd1",
+        "Index with {{nacimientos.anio_ini}} = 100: each line shows how many births there were each year relative to {{nacimientos.anio_ini}}. Argentina: registered live births in the vital statistics compiled by DEIS, the Ministry of Health's statistics office, the official total for each year. Until October 2026, the site used births recorded by RENAPER, the National Registry of Persons, which counts fewer births than the vital statistics. <span class=\"ocde-marca\">OECD</span>: total births in the 38 member countries, estimated from the World Bank's crude birth rate and population figures."
+      ],
+      "fuente": [
+        "c45f30ca",
+        "Source: DEIS, the Ministry of Health's statistics office, vital statistics"
+      ]
+    },
+    "f-chicos-escuela": {
+      "h2": [
+        "96145f15",
+        "How many children ages 5 to 14 will each province have?"
+      ],
+      "sub": [
+        "79b1fed2",
+        "Projected change in the population ages 5 to 14 by province between {{chicos_escuela.anio}} and {{chicos_escuela.anio_fin}}"
+      ],
+      "m.var_pct": [
+        "3743bec5",
+        "Percent"
+      ],
+      "m.var_chicos": [
+        "9716b8f6",
+        "Children"
+      ],
+      "fuente": [
+        "b14d2348",
+        "Sources: INDEC (National Institute of Statistics and Censuses), population projections by province, sex and age for 2022 to 2040, based on the 2022 census, and DEIS, the Ministry of Health's statistics office, vital statistics"
+      ]
+    },
+    "f-poblacion-proy": {
+      "h2": [
+        "bace9d70",
+        "How much will each province's population grow?"
+      ],
+      "sub": [
+        "d9487e19",
+        "Projected population change by province between {{poblacion_proy.anio}} and {{poblacion_proy.anio_fin}}"
+      ],
+      "m.var_pct": [
+        "3743bec5",
+        "Percent"
+      ],
+      "m.var_personas": [
+        "a2dd9cdd",
+        "People"
+      ],
+      "fuente": [
+        "d80bf515",
+        "Source: INDEC (National Institute of Statistics and Censuses), population projections by province for 2022 to 2040, based on the 2022 census"
+      ]
+    },
+    "f-piramide": {
+      "h2": [
+        "d4d7101e",
+        "How many children and how many older people will there be?"
+      ],
+      "sub": [
+        "d84c7176",
+        "Share of the population by age and sex, {{piramide.anio}} and {{piramide.anio_fin}}, according to INDEC projections"
+      ],
+      "fuente": [
+        "ffac24dd",
+        "Source: INDEC (National Institute of Statistics and Censuses), population projections by province, sex and age for 2022 to 2040, based on the 2022 census"
+      ]
+    },
+    "f-envejecimiento": {
+      "h2": [
+        "95ffcb86",
+        "How many older people are there for every 100 of working age, and how many workers pay in for each retirement benefit?"
+      ],
+      "sub": [
+        "5ddb4d53",
+        "By province, people 65 and older per 100 people ages 15 to 64 and per 100 children under 15, {{envejecimiento.anio}} and {{envejecimiento.anio_fin}}, and contributors per retirement or survivor benefit paid by ANSES, {{jubilaciones.ini}} to {{jubilaciones.anio}}"
+      ],
+      "tab.1": [
+        "618acd59",
+        "By province"
+      ],
+      "tab.2": [
+        "5ca71187",
+        "Contributors"
+      ],
+      "tab.3": [
+        "bad4e074",
+        "Children"
+      ],
+      "fuente": [
+        "c1fc3521",
+        "Sources: INDEC (National Institute of Statistics and Censuses), population projections by province for 2022 to 2040, based on the 2022 census, and Social Security Secretariat, Social Security Statistical Bulletin (table 4.1.1.1), with data from ARCA, the federal tax and customs agency, and ANSES (National Social Security Administration)"
+      ]
+    },
+    "f-haberes": {
+      "h2": [
+        "0154f375",
+        "How does a retiree's pension compare with a salary?"
+      ],
+      "sub": [
+        "704b61d2",
+        "ANSES minimum pension and average pension compared with the average salary of registered employees, {{haberes.ini}} to {{haberes.anio}}"
+      ],
+      "m.pct": [
+        "7ee25707",
+        "% of salary"
+      ],
+      "m.real": [
+        "c4d90f2e",
+        "Adjusted for inflation"
+      ],
+      "fuente": [
+        "f5709ffa",
+        "Source: Social Security Secretariat, Social Security Statistical Bulletin (table 4.1.1.3), with data from ANSES (National Social Security Administration), and the consumer price index of INDEC (National Institute of Statistics and Censuses)"
+      ]
+    },
+    "f-adolescentes": {
+      "h2": [
+        "d09848f9",
+        "What share of births are to mothers under 20?"
+      ],
+      "sub": [
+        "b6466a9e",
+        "Share of births to mothers under 20 by province, {{nacimientos.anio_ini}} and {{nacimientos.anio_ult}}"
+      ],
+      "clave-color": [
+        "49e54d38",
+        "<span class=\"c-bueno\">Green</span> marks provinces where the share fell, <span class=\"c-malo\">red</span> where it rose."
+      ],
+      "nota": [
+        "430421bf",
+        "Share of live births in each province to mothers under 20. Each birth is assigned to the province where the mother lives. The light circle marks {{nacimientos.anio_ini}} and the dark one {{nacimientos.anio_ult}}."
+      ],
+      "fuente": [
+        "c45f30ca",
+        "Source: DEIS, the Ministry of Health's statistics office, vital statistics"
+      ]
+    },
+    "f-adolescentes-nse": {
+      "h2": [
+        "72a6b5c0",
+        "Are teenage births more common in provinces with more deprivation?"
+      ],
+      "sub": [
+        "aa55869b",
+        "Births to mothers under 20 in {{ado_nse.anio}} and social indicators from the 2022 census, by province"
+      ],
+      "fuente": [
+        "e968c20d",
+        "Sources: DEIS, the Ministry of Health's statistics office, and INDEC (National Institute of Statistics and Censuses), 2022 census"
+      ]
     }
   },
   "explicadores": {
@@ -922,6 +1211,84 @@
           "The aguinaldo, a mandatory bonus of half a month's pay, paid twice a year, in June and December. That is why pay in those months is higher."
         ]
       ]
+    },
+    "poblacion": {
+      "bloques": [
+        [
+          "8f08e6e2",
+          "The national censuses",
+          "33ae9b85",
+          "Argentina's first national population census was taken in 1869 and covered, at the same time, everyone living in the provinces that then made up the country. Censuses show how many people there are, how they live and how they are spread across the territory. Censuses before 2022 were de facto: they counted each person where they had spent the previous night. The 2022 census, with May 18 as its reference date, was the first de jure census, which records people at their usual place of residence. It was also the first to offer two ways to respond, online as well as through the door-to-door paper questionnaire."
+        ],
+        [
+          "09a6803e",
+          "Population projections and the cohort-component method",
+          "e2cce205",
+          "Between censuses, the population is estimated with projections. In October 2025, INDEC published its estimates and projections for 2022 to 2040, based on the 2022 census. First, it rebuilds the population year by year with a balancing equation: it starts from an initial population, adds births, subtracts deaths and adds net migration. From 2022 on, it uses the cohort-component method, which projects mortality, fertility and migration separately and then combines them by sex and age. Projections are the denominator of many rates, so a revision can change indicators that have already been published."
+        ],
+        [
+          "5b0108d4",
+          "Fertility and aging",
+          "2d3452e3",
+          "The total fertility rate is the average number of children a woman would have over her reproductive years if she had them at the age-specific rates observed in a given year. Replacement level is the lowest fertility at which a population, leaving migration aside, keeps its size over time. When fertility falls and people live longer, the population ages. One way to measure this is the old-age dependency ratio, which compares people 65 and older with those 15 to 64, per 100. Some official reports use 60 as the cutoff, so it is worth checking which ages each source uses."
+        ],
+        [
+          "3fca1329",
+          "Vital statistics, RENAPER and censuses",
+          "bd1309ca",
+          "Births and deaths are known through vital statistics. Health workers certify each event and civil registries record it. DEIS, part of the Ministry of Health, compiles these statistics on behalf of INDEC, within a system built in the late 1960s through agreements signed with the provinces in 1968. RENAPER, the National Registry of Persons, governed by Law 17,671 of 1968, registers and identifies people. Unlike the census, which counts the population on a given date, registries add up events over the year and can miss some or record them late."
+        ],
+        [
+          "315b2e52",
+          "Births and the mother's age",
+          "fa59d46e",
+          "Vital statistics classify births by the mother's age. DEIS considers mothers under 20 high risk, because maternal age is associated with the likelihood that the child dies or falls ill in its first year. The crude birth rate, by contrast, relates all births in a year to the total population and cannot be used to compare fertility across places with different age structures. INDEC reports a decline in fertility at every age, and among women under 20 it was already visible in 2022."
+        ]
+      ],
+      "glosario": [
+        [
+          "c129bfc8",
+          "Total fertility rate",
+          "12f4ff09",
+          "Average number of children a woman would have if, throughout her reproductive life, she had them at a given year's age-specific rates."
+        ],
+        [
+          "5e78ce9f",
+          "Replacement fertility",
+          "8afbe58b",
+          "Lowest fertility at which a population, leaving migration aside, keeps its size over the long run."
+        ],
+        [
+          "29b5dbb9",
+          "Cohort-component method",
+          "c8049f56",
+          "Projection technique that estimates mortality, fertility and migration separately and combines them by sex and age."
+        ],
+        [
+          "76d65dc4",
+          "Dependency ratio",
+          "fca5032c",
+          "Number of people at ages when they are potentially not working for every 100 people of working age. The old-age version compares people 65 and older with those 15 to 64."
+        ],
+        [
+          "422a4fc3",
+          "De jure census",
+          "16cecdf1",
+          "Census that records each person at their usual place of residence. Argentina's 2022 census was the first of this kind."
+        ],
+        [
+          "583784ef",
+          "Registered live births",
+          "18bd5735",
+          "Births that occurred in the registration year plus those from the previous year recorded during the reference year."
+        ],
+        [
+          "7cba0501",
+          "Crude birth rate",
+          "cdafe308",
+          "Births in a year relative to the total population. It cannot be used to compare fertility across populations with different age structures."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -993,6 +1360,26 @@
       "medida": "as a percentage of the labor force",
       "nota": "The International Labour Organization estimates it with a model built to compare countries, for the whole country and not only the 31 urban areas of the EPH, so it can differ from INDEC's figure.",
       "origen": "the International Labour Organization (ILO)"
+    },
+    "f-nacimientos": {
+      "propio": "Births"
+    },
+    "fecundidad": {
+      "boton": "OECD: children per woman",
+      "frase": "the total fertility rate",
+      "unidad": "children per woman",
+      "medida": "in children per woman",
+      "origen": "the United Nations Population Division"
+    },
+    "f-adolescentes": {
+      "propio": "By province"
+    },
+    "fecundidad_adolescente": {
+      "boton": "OECD: births per 1,000 teenagers",
+      "frase": "the adolescent fertility rate",
+      "unidad": "births per 1,000 women ages 15 to 19",
+      "medida": "in births per 1,000 women ages 15 to 19",
+      "origen": "the United Nations Population Division"
     }
   }
 }

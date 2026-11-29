@@ -21,6 +21,20 @@ EN.anotar("CLAVE", () => {
     "f-exportaciones": [n0(nv.ex_pc_pais), `US dollars in goods exports per resident nationwide in ${nv.ex_anio}`, "US dollars per resident, national average"],
     "f-rotacion": [pct(RO.total), `of employees in the 31 urban areas had been in their job for a year or less, between ${trim(RO.desde)} and ${trim(RO.hasta)}`,
       "of employees in 31 urban areas had been in their job for a year or less"],
+    // Población (etapa 2)
+    "f-adolescentes": [n1(R.nacimientos.pct_ult), `of every 100 births in ${R.nacimientos.anio_ult} were to mothers under 20. In ${R.nacimientos.anio_ini}, ` +
+      `the figure was ${n1(R.nacimientos.pct_ini)}`, `of every 100 births nationwide in ${R.nacimientos.anio_ult}`],
+    "f-chicos-escuela": [conSigno(R.chicos_escuela.var_pct), `is the projected change in the number of children ages ` +
+      `5 to 14 nationwide between ${R.chicos_escuela.anio} and ${R.chicos_escuela.anio_fin}, according to INDEC projections`,
+      `nationwide between ${R.chicos_escuela.anio} and ${R.chicos_escuela.anio_fin}`],
+    "f-poblacion-proy": [conSigno(R.poblacion_proy.var_pct), `is how much Argentina's population will grow between ${R.poblacion_proy.anio} and ` +
+      `${R.poblacion_proy.anio_fin}, from ${n1(R.poblacion_proy.hoy / 1e6)} million to ${n1(R.poblacion_proy.fin / 1e6)} million people, according to INDEC projections`,
+      `nationwide, from ${n1(R.poblacion_proy.hoy / 1e6)} million to ${n1(R.poblacion_proy.fin / 1e6)} million people`],
+    "f-envejecimiento": [n1(R.envejecimiento.hoy), `people 65 and older for every 100 people ages 15 to 64 nationwide in ${R.envejecimiento.anio}`,
+      `people 65 and older per 100 people ages 15 to 64 nationwide, ${R.envejecimiento.anio}`],
+    ...(R.haberes ? {"f-haberes": [pct(R.haberes.pct_min_ad), `was the minimum pension with supplements as a share of the average salary of registered employees ` +
+      `in ${R.haberes.anio}${R.haberes.meses < 12 ? `, through ${mes(R.haberes.meses)}` : ""}`,
+      `of the average salary of registered employees: the minimum pension with supplements in ${R.haberes.anio}${R.haberes.meses < 12 ? `, through ${mes(R.haberes.meses)}` : ""}`]} : {}),
     // las de los datos destacados de la portada (paso 5): sus fichas todavía no están en inglés, pero su cifra sí
     "f-nacimientos": [n0(R.nacimientos.n_ult), `births were registered in Argentina in ${R.nacimientos.anio_ult}`, `births in Argentina in ${R.nacimientos.anio_ult}`],
     "f-homicidios": [n1(R.seguridad.hom_tasa), `victims of intentional homicide per 100,000 residents in ${R.seguridad.anio}`,
@@ -52,14 +66,34 @@ EN.anotar("INDP", () => {
     "f-salarios|salario": {lab: "Registered private-sector salary", det: `gross pesos a month, average of registered private-sector employees, ${per(SA.mes)}`},
     "f-exportaciones|usd_por_habitante": {lab: "Exports", det: `US dollars per resident of goods produced in the province and exported, ${nv.ex_anio}`},
     ...(DS ? {"f-desempleo|cada_1000_habitantes": {lab: "Unemployment insurance", det: `beneficiaries per 1,000 residents, ${mes(DS.prov_mes)} ${DS.prov_anio}`}} : {}),
+    // Población (etapa 2). La medida de la maternidad adolescente lleva el año del dato ("pct_2024")
+    [`f-adolescentes|pct_${R.nacimientos.anio_ult}`]: {lab: "Teenage motherhood", det: `% of ${R.nacimientos.anio_ult} births to mothers under 20`},
+    "f-poblacion-proy|var_pct": {lab: "Population growth", det: `projected population change between ${R.poblacion_proy.anio} and ${R.poblacion_proy.anio_fin}`},
     // los de la tarjeta del mapa de la portada (paso 5)
     "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
     "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
     "f-aprender|mat_logra": {lab: "6th-grade math (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level in Argentina's national assessment, ${R.aprender.anio}`},
   };
 });
+// las tarjetas extra de "En cifras" (EXTRA en datina.js): [ficha a la que lleva, cifra, texto, y true si es la versión del país de un indicador provincial]
+EN.anotar("EXTRA", () => {
+  const nac = R.nacimientos, PI = R.piramide, EV = R.envejecimiento, JU = R.jubilaciones;
+  return {
+    "x-nacimientos": ["f-nacimientos", n0(nac.n_ult), `births were registered in ${nac.anio_ult}, ${pct(Math.abs(nac.caida))} fewer than in ${nac.anio_pico}`],
+    "x-edad-mediana": ["f-piramide", `${PI.edad_mediana_hoy} years`, `is the median age of the population in ${PI.anio}. By ${PI.anio_fin}, it will be ` +
+      `${PI.edad_mediana_fin}, according to INDEC projections`],
+    "x-vejez": ["f-envejecimiento", n1(EV.hoy), `people 65 and older per 100 people ages 15 to 64 in ${EV.anio}. By ${EV.anio_fin}, there will be ${n1(EV.fin)}`],
+    "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors for each ANSES retirement or survivor benefit in ${JU.mes ? mes(JU.mes) + " " : ""}${JU.anio}. ` +
+      `In ${JU.max_anio}, there were ${n2(JU.max)}`],
+  };
+});
 // el título del minigráfico de cada tarjeta de "En cifras" (SERIE_CIFRA en datina.js)
 EN.anotar("SERIE_CIFRA", () => ({
+  "x-nacimientos": "Births per year",
+  "f-adolescentes": "Births to mothers under 20 per 100 births, by year",
+  "f-poblacion-proy": `Projected population change between ${R.poblacion_proy.anio} and ${R.poblacion_proy.anio_fin}, %`,
+  "x-vejez": "People 65 and older per 100 people ages 15 to 64, INDEC projections",
+  "x-jubilaciones": "Contributors per ANSES retirement or survivor benefit, by year",
   "f-salarios": `Average gross monthly salary, pesos, ${per(R.salarios.mes)}`,
   "f-empleo": "Registered private-sector employees per 100 residents",
   "f-exportaciones": "US dollars exported per resident",

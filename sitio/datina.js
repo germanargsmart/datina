@@ -1587,8 +1587,9 @@ d3.select(nodo).append("title").text(completo);
 const margenIzq = el => { const t = el.closest(".ficha"), s = el.querySelector("svg"); if (!t || !s) return 0;
 const borde = s.getBoundingClientRect().left - t.getBoundingClientRect().left - 4;
 return Math.max(0, Math.min(borde, parseFloat(getComputedStyle(t).paddingLeft) || 0)); };
+const enNombres = data => IDIOMA === "en" ? data.map(d => d.territorio == null ? d : {...d, territorio: EN.nom(d.territorio)}) : data;
 function barrasH(el, cfg) {
-const dat0 = IDIOMA === "en" ? cfg.data.map(d => d.territorio == null ? d : {...d, territorio: EN.nom(d.territorio)}) : cfg.data;
+const dat0 = enNombres(cfg.data);
 const data = cfg.sinOrden ? [...dat0] : [...dat0].sort((a,b) => d3.descending(a[cfg.k], b[cfg.k]));
 const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
 const izq = angosto ? (cfg.lAngosto || 118) : (cfg.l || 150);
@@ -1673,7 +1674,7 @@ notas.raise();
 }
 function pesas(el, cfg) {
 const {a, b, la, lb} = cfg, vf = cfg.vf || (v => n1(v) + "%");
-const data = [...cfg.data].sort((p,q) => d3.descending(p[b], q[b]));
+const data = [...enNombres(cfg.data)].sort((p,q) => d3.descending(p[b], q[b]));
 const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
 const C = lienzo(el, data.length * fila + 34 + (cfg.ref != null ? 12 : 0), {t:24, r:44, b:10, l: angosto ? 118 : 150});
 const {g, iw} = C;
@@ -1695,7 +1696,7 @@ const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `transl
 const tramo = f.append("line").attr("x1", d => x(d[b])).attr("x2", d => x(d[a])).attr("stroke", d => cfg.mejor ? tono(d, true) : css("--celeste-suave")).attr("stroke-width", 5).attr("stroke-linecap","round");
 f.append("circle").attr("cx", d => x(d[a])).attr("r", 5).attr("fill", css("--bg")).attr("stroke", css(cfg.mejor ? "--faint" : "--celeste")).attr("stroke-width", 2);
 const punto = f.append("circle").attr("cx", d => x(d[b])).attr("r", 5.5).attr("fill", relleno);
-const nombres = f.append("text").attr("x", -10).attr("dy",".35em").attr("text-anchor","end").attr("class", d => claseProv(d, "etq")).text(d => d.territorio);
+const nombres = f.append("text").attr("x", -10).attr("dy",".35em").attr("text-anchor","end").attr("class", d => claseProv(d, "etq")).text(d => angosto && IDIOMA === "en" ? EN.corto(d.territorio) : d.territorio);
 el.resaltar = () => { pasar(f).attr("opacity", opac); pasar(punto).attr("fill", relleno); nombres.attr("class", d => claseProv(d, "etq")); };
 const valor = f.append("text").attr("x", d => x(Math.max(d[a], d[b])) + 10).attr("dy",".35em").attr("class","etq-suave").text(d => vf(d[b]));
 if (cfg.mejor) valor.style("fill", d => d[b] === d[a] ? null : css(mejoro(d) ? "--bueno-texto" : "--malo-texto"));
@@ -1705,9 +1706,9 @@ punto.attr("cx", d => x(d[a])).transition().delay(escalon).duration(DUR_G).ease(
 valor.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opacity", 1);
 }
 const r1v = v => +(+v).toFixed(1);
-const cambioTxt = d => { const c = r1v(r1v(d[b]) - r1v(d[a])); return c === 0 ? "Sin cambio" : `${c < 0 ? "Bajó" : "Subió"} ${n1(Math.abs(c))}${cfg.uDif || ""}`; };
+const cambioTxt = d => { const c = r1v(r1v(d[b]) - r1v(d[a])); return c === 0 ? tr("Sin cambio") : `${c < 0 ? tr("Bajó") : tr("Subió")} ${n1(Math.abs(c))}${cfg.uDif || ""}`; };
 f.on("pointerenter", function(ev, d) { const yy = y(d.codigo_indec) + 24; mostrarTip(el, `<b>${d.territorio}</b><br>${la}: ${vf(d[a])}<br>${lb}: ${vf(d[b])}` +
-(cfg.mejor ? `<br>${cambioTxt(d)}` : "") + (cfg.pais ? `<br><span class="tip-pais">País: ${vf(cfg.pais[0])} y ${vf(cfg.pais[1])}</span>` : ""), x(d[b]) + (angosto?118:150), yy); })
+(cfg.mejor ? `<br>${cambioTxt(d)}` : "") + (cfg.pais ? `<br><span class="tip-pais">${tr("País")}: ${vf(cfg.pais[0])} ${tr("y")} ${vf(cfg.pais[1])}</span>` : ""), x(d[b]) + (angosto?118:150), yy); })
 .on("pointerleave", ocultarSiMouse);
 }
 function columnas(el, cfg) {
@@ -2130,7 +2131,7 @@ return t + (faltan.length ? ` No figuran los presupuestos ${tramosAnios(faltan)}
 }
 TX["presupuesto"] = $t("presupuesto").textContent = textoPresupuesto("Diputados");
 function dispersion(el, cfg) {
-const data = cfg.data.filter(d => d[cfg.x] != null && d[cfg.y] != null), angosto = el.clientWidth < 520;
+const data = enNombres(cfg.data).filter(d => d[cfg.x] != null && d[cfg.y] != null), angosto = el.clientWidth < 520;
 const C = lienzo(el, angosto ? 320 : 380, {t:34, r:16, b:44, l:46});
 const {g, iw, ih} = C;
 const x = d3.scaleLinear().domain(d3.extent(data, d => d[cfg.x])).nice().range([8, iw]);
@@ -2163,7 +2164,7 @@ pt.on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.territorio}</b><br>${cfg
 .on("pointerleave", ocultarSiMouse);
 }
 const AN = R.ado_nse, MC = R.mi_causas;
-$("adonse-sel").innerHTML = AN.indicadores.map(i => `<option value="${i.k}">${i.lab}</option>`).join("");
+$("adonse-sel").innerHTML = AN.indicadores.map(i => `<option value="${i.k}">${IDIOMA === "en" ? EN.val(i.lab) : i.lab}</option>`).join("");
 MED.adonse = AN.indicadores[0].k;
 $("adonse-sel").addEventListener("change", ev => { MED.adonse = ev.target.value; cambiarVista("adonse"); });
 $("cm-sel").innerHTML = `<option value="total">Todas las causas</option>` + CM.grupos.map(g => `<option value="${g.k}">${g.lab}</option>`).join("");
@@ -2217,7 +2218,7 @@ parte("turismo");
 parte("justicia");
 parte("seguridad");
 parte("curiosidades");
-if (IDIOMA === "en") EN.cubierto("TX", [...document.querySelectorAll("[data-t]")].map(el => el.dataset.t));
+if (IDIOMA === "en") EN.cubierto("TX", [...document.querySelectorAll("[data-t]")].map(el => el.dataset.t).filter(k => TX[k] != null));
 const VT_TIPOS = typeof ViewTransition !== "undefined" && "types" in ViewTransition.prototype;
 function cambiarVista(g, dibujar = () => DIB[g](false)) {
 const el = G(g);
@@ -3152,6 +3153,7 @@ const EXTRA = {
 "x-turistas-doce": ["f-receptivo", pct(Math.abs(tu.doce_var)), `${masMenos(tu.doce_var, "más", "menos")} turistas no residentes llegaron en los doce meses hasta ${tu.doce_hasta} que en los doce anteriores${tu.provisorio ? ". Datos provisorios" : ""}`],
 "x-hoteles-nr": ["f-hoteles", pct(tu.eoh_nr_pct), `de los viajeros hospedados en hoteles y parahoteles en ${tu.eoh_anio} no residía en el país`],
 };
+enIngles("EXTRA", EXTRA);
 const EN_CIFRAS = {
 construccion: ["f-isac", "f-empleo-construccion", "f-costo", "f-vivienda", "x-construccion-ytd", "x-ocupados-construccion", "x-viviendas-construccion", "f-insumos"],
 trabajo: ["f-empleo", "f-salarios", "f-rotacion", "f-exportaciones"],
@@ -4410,6 +4412,7 @@ destino.focus();
 const SEC_ICONO = {"articulos": "periodico", "provincia": "pin", "trabajo": "maletin", "empresas": "tienda", "pobreza": "casa", "salud": "botiquin", "educacion": "birrete", "poblacion": "personas", "politica": "congreso", "justicia": "balanza", "movilidad": "colectivo", "construccion": "grua", "energia": "rayo", "petroleo": "ciguena", "seguridad": "escudo", "economia": "carrito", "migraciones": "globo", "gobierno": "mastil", "externo": "buque", "turismo": "valija", "naturaleza": "andes", "curiosidades": "mate", "cruces": "dispersion", "indice": "podio", "departamentos": "mosaico", "diagnostico": "portapapeles", "catalogo": "planilla", "laboratorio": "matraz", "mesas": "urna", "rutas": "buque", "migracion-interna": "valija", "datos-destacados": "mosaico", "consulta-ia": "dialogo", "a-empleo-mujeres": "maletin", "a-nombres-provincias": "mosaico", "a-vaca-muerta": "rayo", "a-migracion-interna": "pin", "a-ganador-provincias": "podio", "a-salario-real": "billetes", "a-aportantes": "personas", "a-madres-adolescentes": "mamadera", "a-peso-voto": "congreso", "a-coparticipacion": "balanza", "a-canasta-regiones": "carrito", "a-dolar-inversion": "billetes", "a-compras-dolares": "monedas", "a-turismo-dolar": "valija", "a-nafta-dolares": "ciguena", "a-exportaciones-dolar": "buque", "a-pobreza-desocupacion": "maletin", "a-alquiler-pobreza": "casa", "a-atn-presupuesto": "monedas", "a-viviendas-alquiler": "casa", "a-exportaciones-empleo": "buque", "a-cloacas-mortalidad": "gota", "a-cobertura-esperanza": "reloj", "a-internet-aprender": "laptop", "a-inversion-aprender": "birrete", "corte-suprema": "balanza"};
 const pintarCifras = () => {
 const sec = document.getElementById(PAGINA), intro = sec?.querySelector(".tema-intro"), orden = EN_CIFRAS[PAGINA];
+if (IDIOMA === "en" && orden) EN.cubierto("EXTRA", orden.filter(k => k.startsWith("x-") && EXTRA[k]));
 if (sec && intro && orden && !sec.classList.contains("herramienta")) {
 sec.querySelector(".en-cifras")?.remove();
 const ids = new Set([...sec.querySelectorAll("article.ficha")].map(f => f.id)), conProv = new Set(), tarjetas = [];

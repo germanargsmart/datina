@@ -85,13 +85,17 @@ _PIEZAS = [
     ("h2", r"<h2>(.*?)</h2>", False),
     ("sub", r'<p class="ficha-sub">(.*?)</p>', False),
     ("m.", r'<button type="button" data-m="([\w-]+)"[^>]*>(.*?)</button>', False),
+    # las pestañas de una ficha con varias vistas (f-envejecimiento): su número completa la clave ("tab.2")
+    ("tab.", r'<button type="button" role="tab" id="tab-[\w-]+?-(\d+)"[^>]*>(.*?)</button>', False),
     ("o.", r'<option value="([\w-]+)"[^>]*>(.*?)</option>', False),
     ("clave-color", r'<p class="clave-color"[^>]*>(.*?)</p>', False),
     ("nota", r'<p class="nota">(.*?)</p>', False),
     ("fuente", r'<div class="pie"><span>(.*?)</span>', False),
     ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"', True),
+    ("pestanas", r'<div class="conmutador pestanas" role="tablist" aria-label="([^"]*)"', True),
     ("selector", r'<label class="selector-ficha"><span>(.*?)</span>', True),
-    ("descarga", r'<a href="[^"]*" download>(.*?)</a>', True),
+    # con pestañas, cada descarga lleva su data-panel y hidden antes de download
+    ("descarga", r'<a href="[^"]*"[^>]*\sdownload>(.*?)</a>', True),
 ]
 
 
@@ -405,7 +409,8 @@ def _entradas_js(texto):
                 seg = "\n".join(buf)
                 k = actual
                 if nombre == "INDP":
-                    m = re.search(r'\bk:"(\w+)"', seg)
+                    # la medida con su nombre, o el de la constante que la tiene (k:ADO_ULT es "pct_" y el año del dato)
+                    m = re.search(r'\bk:\s*"?(\w+)"?', seg)
                     k = f"{actual}|{m[1] if m else ''}"
                 out.setdefault(f"{nombre}.{k}", seg)
         for l in lineas[ini:fin]:
@@ -641,6 +646,36 @@ if __name__ == "__main__":
         print(f"Huellas anotadas en {HUELLAS.relative_to(RAIZ)}: " + (", ".join(cambio) if cambio else "ninguna cambió"))
         sys.exit(0)
     plantilla = (RAIZ / "scripts" / "plantilla.html").read_text(encoding="utf-8")
+    if sys.argv[1:2] == ["--pagina"] and len(sys.argv) == 3:
+        # lo que le falta en inglés a una página, leído de su HTML castellano ya armado (sitio/<página>.html), como JSON (etapa 2, 29 de
+        # noviembre de 2026): sus fichas, los textos fuera de las fichas que no están en "comun" ni en sus patrones (con su huella, para
+        # "textos" de la página), "Para entender los datos" con sus huellas y las claves de cada ficha con su castellano
+        pid = sys.argv[2]
+        T = json.loads(TEXTOS.read_text(encoding="utf-8"))
+        h = (RAIZ / "sitio" / f"{pid}.html").read_text(encoding="utf-8")
+        ex = json.loads(EXPLICADORES.read_text(encoding="utf-8")).get(pid, {})
+        TIPOS = [("bloques", "titulo", "texto"), ("glosario", "termino", "definicion")]
+        explic = {x[c] for tipo, a, b in TIPOS for x in ex.get(tipo, []) for c in (a, b)}
+        fichas = re.findall(r'<article class="ficha[^"]*" id="([\w-]+)"', h)
+        cuerpo = h[h.index("<body"):]
+        cuerpo = re.sub(r'<article class="ficha.*?</article>|<script.*?</script>|<style.*?</style>|<!--.*?-->', "<x>", cuerpo, flags=re.S)
+        cuerpo = re.sub(r'(<div class="explicador" id="para-entender">.*?)(?=<nav class="pasos"|</section>)',
+                        lambda m: re.sub(r'<a [^>]*target="_blank"[^>]*>.*?</a>', "<x>", m[1], flags=re.S), cuerpo, count=1, flags=re.S)
+        faltan = {}
+        for s in re.findall(r">([^<]+)<", cuerpo) + re.findall(r'\b(?:aria-label|aria-roledescription|title|placeholder|alt|data-corta)="([^"]+)"', cuerpo):
+            t = html.unescape(s.strip())
+            if t and not re.fullmatch(r"[\W\d_]*", t) and t not in _COMO_ESTA and t not in explic and t not in T["comun"] \
+                    and huella(t) not in {hu for hu, _ in T["paginas"].get(pid, {}).get("textos", [])} and not any(re.fullmatch(p, t) for p, _ in T.get("comun_patrones", [])):
+                faltan[huella(t)] = t
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(json.dumps({
+            "fichas": fichas,
+            "textos": [[k, v] for k, v in faltan.items()],
+            "explicador": {tipo: [[huella(x[a]), x[a], huella(x[b]), x[b]] for x in ex.get(tipo, [])] for tipo, a, b in TIPOS},
+            "claves": {f: {k: [hu, t] for k, t, hu in claves_ficha(plantilla, f)} for f in fichas},
+            "sobra": {f: s for f in fichas if (s := _sin_piezas(_ficha(plantilla, f)[1]))},
+        }, ensure_ascii=False, indent=1))
+        sys.exit(0)
     for ident in sys.argv[1:]:
         sobra = _sin_piezas(_ficha(plantilla, ident)[1])
         print(f"== {ident}" + (f"  (textos sin clave: {sobra})" if sobra else ""))

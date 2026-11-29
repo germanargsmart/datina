@@ -227,6 +227,37 @@ Lo que el mapa mostró que hay que cuidar:
 
 Antes del PR: lo de "Plantilla, constructor, CSS o JS" y "Página o herramienta nueva" de `.claude/rules/pruebas.md`, dos armados seguidos con los mismos archivos, `/en/trabajo` sin ningún pedido fallido y el agente `editor-ingles` sobre los textos de verdad. Los dos arreglos del castellano que encontró el editor van en commits aparte y no frenan la etapa.
 
+## Etapa 2: las secciones (desde el 29 de noviembre de 2026)
+
+Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Personas y bienestar (Población, Migraciones, Salud, Educación y Pobreza y hogares), Trabajo y economía, Estado y sociedad, Territorio y recursos. El Diagnóstico educativo, que es una herramienta, va al final del grupo y se pregunta antes.
+
+**Población, la sección piloto (29 de noviembre de 2026)**: `sitio/en/poblacion` entera en inglés: ocho fichas, "Para entender los datos", "En cifras" con y sin provincia, la comparación con la OCDE de la natalidad y "Ver tabla" con los encabezados en inglés.
+
+**Cómo se pasa una sección** (lo que aprendió el piloto):
+
+1. `python scripts/ingles.py --pagina <página>` (con el sitio armado) da en JSON lo que le falta: las fichas, los textos de la página fuera de las fichas con su huella, "Para entender los datos" con sus huellas y las claves de cada ficha con su castellano.
+2. En `scripts/en/textos.json`:
+   - la página en `"paginas"`: título, descripción, fichas, las partes del resumen con períodos, la lista `"js"` y los textos;
+   - las fichas en `"fichas"`;
+   - el explicador en `"explicadores"`.
+3. En la parte castellana (`scripts/partes/<página>.js`), los rótulos, los cuadros y los textos que escribe un dibujo pasan a `const L = TXP.<página> = {...}`, sin cambiar el castellano. En inglés, `scripts/en/partes/<página>.js` da lo mismo con `EN.textos`, junto con las interpretaciones del núcleo (`EN.anotar("TX")`) y las notas de la parte (`EN.notas`).
+4. En `scripts/en/comun.js`, lo que leen varias páginas: las cifras destacadas (`CLAVE`), las tarjetas extra de "En cifras" (`EXTRA`), los indicadores por provincia (`INDP`) y los títulos de los minigráficos (`SERIE_CIFRA`). Cada una se suma a `"js_comun"`.
+5. Después, `python scripts/ingles.py --anotar`, y armar. El armado dice qué falta:
+   - las columnas y los valores de las tablas;
+   - un rótulo de la interfaz en `"ui"`;
+   - la OCDE en `"ocde"`.
+6. Para terminar, `node scripts/prueba_ingles_paginas.mjs <página>`, capturas de algunas fichas en 1440 y 390 píxeles, y el editor.
+
+**Lo que se sumó al mecanismo con el piloto**:
+
+- `ingles.py` reconoce las pestañas de una ficha (`tab.1`, `tab.2`...) y los enlaces de descarga de cada pestaña.
+- **`EXTRA`** (las tarjetas "x-" de "En cifras") tiene su gancho para el inglés y su control: `pintarCifras` frena si una tarjeta de la página no tiene inglés.
+- **Las pesas y la dispersión** pasan los nombres de los lugares al inglés, como las barras: CABA salía como "CABA". En el celular, las pesas usan el nombre corto ("Buenos Aires Prov."). El cuadro de las pesas ("Sin cambio", "Bajó", "País") pasa por `tr()`.
+- **`EN.fuerza`** da la palabra en inglés de la misma escala de `fuerza()`, que sigue siendo una sola.
+- **El control de TX** mira solo los párrafos con texto en TX: los que escribe solo un dibujo pasan por los textos de su parte.
+- **Una medida de `INDP` que lleva el año del dato** (`k:ADO_ULT`) se anota con el nombre de su constante, así su huella no cambia cada año.
+- **La prueba en Chrome** también busca las palabras de fuerza en castellano y acepta "de facto" y "de jure".
+
 ## Decisiones del autor (28 de noviembre de 2026)
 
 El autor contestó las nueve el mismo día:

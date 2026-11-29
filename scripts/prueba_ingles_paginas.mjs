@@ -150,8 +150,8 @@ const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANS
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
-  "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Comodoro Rivadavia", "Greater Buenos Aires suburbs", "Greater BA suburbs"];
-const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})/iu;
+  "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Comodoro Rivadavia", "de facto", "de jure", "De jure", "Greater Buenos Aires suburbs", "Greater BA suburbs"];
+const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {
   const t0 = Date.now();
@@ -188,7 +188,9 @@ for (const pid of PAGS) {
   if (en.extra.lang !== "en") problemas.push(`${pid}: <html lang="${en.extra.lang}">`);
   // lo que el inglés reemplaza en datina.js tiene que estar en "js" de la página, que guarda las huellas de su castellano (inglés viejo)
   const js = new Set([...(TEXTOS.paginas[pid].js || []), ...(TEXTOS.js_comun || [])]);
-  en.extra.hechos.filter(k => /^(TX|LEAD|CLAVE|INDP|SERIE_CIFRA)\./.test(k) && !js.has(k))
+  // una medida que lleva el año del dato se anota con el nombre de su constante en datina.js (k:ADO_ULT, "pct_" y el año: _entradas_js de ingles.py)
+  const anotada = k => k.replace(/^INDP\.f-adolescentes\|pct_\d{4}$/, "INDP.f-adolescentes|ADO_ULT");
+  en.extra.hechos.filter(k => /^(TX|LEAD|CLAVE|INDP|SERIE_CIFRA|EXTRA)\./.test(k) && !js.has(anotada(k)))
     .forEach(k => problemas.push(`${pid}: el inglés reemplaza ${k}, que no está en "js" de la página en scripts/en/textos.json (sin huella, no avisaría si el castellano cambia)`));
   if (en.extra.sinNombre) problemas.push(`${pid}: ${en.extra.sinNombre} gráficos o dibujos sin su nombre en inglés (sin nombre, o con "Gráfico" o "Mapa")`);
   es.errores.forEach(e => problemas.push(`${pid} (castellano): ${e.slice(0, 300)}`));
