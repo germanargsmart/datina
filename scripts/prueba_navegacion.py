@@ -70,7 +70,7 @@ def revisar():
     for m in BARRA:
         if f'id="gm-{m}"' not in menus_ref:
             problemas.append(f"falta el menú de {m}")
-    partes = re.findall(r'<details class="menu-parte"><summary>([^<]+)<', menus_ref)
+    partes = re.findall(r'<details class="menu-parte"[^>]*><summary>([^<]+)<', menus_ref)
     if partes != NOMBRES:
         problemas.append(f'"Menú" no tiene las cuatro partes de la barra: {partes}')
     if not re.search(r'id="menu-btn"[^>]*>Menú<', barra_ref):
@@ -101,7 +101,8 @@ def revisar():
     # 3. qué hay en los menús
     menus = "".join(tramo(ref, f'<nav class="menu-panel grupo-panel panel-{m}"', "</nav>") for m in BARRA)
     # desde el 16 de noviembre de 2026 los enlaces van sin el .html ("trabajo" es trabajo.html): se comparan como archivos
-    destinos = [archivo(d) for d in re.findall(r'<a(?: class="[^"]*")? href="([^"]+)"', menus)]
+    # los capítulos del menú Temas (28 de noviembre de 2026) llevan a una parte de su página (#g-…): no cuentan como otra entrada de la sección
+    destinos = [archivo(d) for d in re.findall(r'<a(?: class="[^"]*")? href="([^"]+)"', menus) if "#g-" not in d]
     en_temas = [s for g in indice["grupos"] for it in g[2] for s in (it[1] if isinstance(it, list) else [it])]
     temas = [s[0] for s in indice["secciones"] if (not s[4] or s[0] in en_temas) and s[0] != "articulos"]
     for s in temas:
@@ -121,6 +122,29 @@ def revisar():
         for x in donde:
             if f'href="{d.removesuffix(".html")}' not in (pie_ref if x == "pie" else html.get(x, "")):
                 problemas.append(f"{d}: no lo enlaza {'el pie' if x == 'pie' else x}")
+    # el rediseño de la navegación (28 de noviembre de 2026): Datos destacados va en el pie del menú Temas, la Corte Suprema dentro del
+    # Laboratorio, en Historias, y Provincias y Temas tienen su entrada a la vista (Tu provincia, Todos los temas)
+    panel = lambda m: tramo(ref, f'<nav class="menu-panel grupo-panel panel-{m}"', "</nav>")
+    if 'href="datos-destacados"' not in tramo(panel("temas"), '<div class="mp-pie">', "</div>"):
+        problemas.append("Datos destacados no está en el pie del menú Temas")
+    if 'href="datos-destacados"' in panel("historias"):
+        problemas.append("Datos destacados sigue en Historias (desde el 28 de noviembre de 2026 va en Temas)")
+    if not re.search(r'href="laboratorio".*?<li class="sub"><a href="corte-suprema"', panel("historias"), re.S):
+        problemas.append("la Corte Suprema no va debajo del Laboratorio en Historias")
+    # cada capítulo de una sección (nav.capitulos de su página) está en el menú Temas, debajo de ella, y cada capítulo del menú existe
+    caps_menu = re.findall(r'<a class="tm-cap" href="([\w-]+)#(g-[\w-]+)"', panel("temas"))
+    for pag, cap in caps_menu:
+        if f'id="{cap}"' not in html.get(f"{pag}.html", ""):
+            problemas.append(f"el menú Temas lleva a {pag}#{cap}, que no existe")
+    for s in temas:
+        idx = tramo(html.get(f"{s}.html", ""), '<nav class="capitulos"', "</nav>")
+        for cap in re.findall(r'href="#(g-[\w-]+)"', idx):
+            if (s, cap) not in caps_menu:
+                problemas.append(f"el capítulo {s}#{cap} no está en el menú Temas")
+    if 'href="./#secciones"' not in panel("temas") or 'href="provincia"' not in panel("provincias"):
+        problemas.append("Temas o Provincias no llevan a su página de entrada desde su menú")
+    if '<div class="prov-filtro" hidden>' not in panel("provincias"):
+        problemas.append("falta el campo que filtra las provincias en el menú Provincias")
     provincias = re.findall(r'href="provincia-([a-z-]+)"', tramo(ref, '<nav class="menu-panel grupo-panel panel-provincias"', "</nav>"))
     for x in provincias:
         if f"provincia-{x}.html" not in html:
