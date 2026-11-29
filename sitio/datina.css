@@ -3005,3 +3005,74 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
   .ficha[data-direccion]::after{content:attr(data-direccion);display:block;grid-column:1/-1;margin-top:var(--e-2);font-family:var(--mono);
     font-size:var(--t-1);color:var(--muted);word-break:break-all}
 }
+
+/* Salud democrática (28 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md): las tarjetas, el tablero y los controles de Rutas comerciales.
+   Un color por encuesta (decisión 5 del autor): Latinobarómetro celeste, LAPOP gris, Pew el amarillo del sol y V-Dem celeste fuerte. Las zonas, por
+   encima del país en celeste y por debajo en gris (no en amarillo, que es Pew), y rayadas si la diferencia es menor que el margen */
+:root{--sd-lb:var(--celeste);--sd-lapop:var(--muted);--sd-pew:var(--sol);--sd-vdem:var(--celeste-fuerte);--sd-sube:var(--celeste-fuerte);--sd-baja:var(--faint);
+  --sd-rayado:repeating-linear-gradient(45deg,var(--borde) 0 2px,var(--superficie-2) 2px 5px);
+  --sd-reg-0:var(--superficie-3);--sd-reg-1:var(--borde);--sd-reg-2:var(--celeste-suave-2);--sd-reg-3:var(--celeste)}
+.sd-barra{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-3);margin-bottom:var(--e-4)}
+.sd-barra .conmutador{margin:0}
+.sd-vistas{flex:0 1 320px}
+.sd-sel{margin:0;flex:0 1 300px}
+.sd-sel select,.sd-sel-per select{width:100%;min-height:40px}
+.sd-graf-card{grid-area:mapa;min-width:0}
+@media (min-width:1081px){.sd-tablero{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+.sd-graf svg{display:block;width:100%;height:auto;overflow:visible}
+.sd-panel + .sd-panel{margin-top:var(--e-3);padding-top:var(--e-3);border-top:1px solid var(--line)}
+.sd-panel-tit{font:600 var(--t-3) var(--f)}
+.sd-panel-q{font:400 var(--t-2) var(--f);fill:var(--muted)}
+.sd-reja{stroke:var(--line)}
+.sd-eje,.sd-eje text{font:400 var(--t-1) var(--mono);fill:var(--muted)}
+.sd-linea{fill:none;stroke-width:1.6;opacity:.6}
+.sd-linea-vdem{stroke:var(--sd-vdem);stroke-width:2.2;opacity:1}
+.sd-banda{fill:var(--celeste-suave)}
+.sd-margen{stroke-width:1.2;opacity:.6}
+.sd-punto{stroke-width:1.5;cursor:pointer}
+.sd-punto:focus-visible{outline:none;stroke:var(--ink);stroke-width:3}
+.sd-punto-vdem{fill:var(--sd-vdem)}
+.sd-ast{font:700 var(--t-2) var(--f);fill:var(--ink)}
+.sd-etq{font:600 var(--t-2) var(--f);fill:var(--ink)}
+.sd-notas-panel,.sd-sin-panel,.sd-nota-punto,.sd-nota-lado{font-size:var(--t-2);line-height:var(--i-chico);color:var(--muted);margin:var(--e-2) 0 0}
+.sd-nota-punto{min-height:calc(var(--t-2) * 2.8);color:var(--ink)}
+.sd-ley-reg{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-3);font-size:var(--t-1);color:var(--muted);margin:var(--e-2) 0 0}
+.sd-ley-reg i{display:inline-block;width:12px;height:8px;margin-right:var(--e-1);border-radius:2px;vertical-align:middle}
+.sd-fuentes{margin:var(--e-2) 0 var(--e-3)}
+.sd-fuentes button{padding:0 var(--e-2)}
+.sd-sel-per{display:block;margin:0 0 var(--e-3)}
+.sd-mapa svg{display:block;width:100%;height:auto}
+.sd-zona{stroke:var(--bg);stroke-width:.8}
+.sd-zona.sube{fill:var(--sd-sube)}.sd-zona.baja{fill:var(--sd-baja)}
+.sd-guia{stroke:var(--faint);stroke-width:.8}
+.sd-inserto{fill:var(--bg);stroke:var(--borde)}
+.sd-mapa-etq{font:600 var(--t-1) var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.sd-zonas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--e-2);padding:var(--e-2) 0;border-bottom:1px solid var(--line)}
+.sd-zonas small{grid-column:1/-1;color:var(--muted);font-size:var(--t-1)}
+.sd-doble{grid-column:1/-1;position:relative;height:8px;background:var(--superficie-2);border-radius:4px}
+.sd-doble::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--faint)}
+.sd-simple::after{display:none}
+.sd-doble i{position:absolute;top:0;bottom:0;border-radius:4px}
+.sd-doble i.sube{background:var(--sd-sube)}.sd-doble i.baja{background:var(--sd-baja)}.sd-doble i.dentro{background:var(--sd-rayado)}
+.sd-doble b{position:absolute;top:3px;height:2px;background:var(--muted);opacity:.45}
+.sd-cruce{font-size:var(--t-2);color:var(--muted);margin:var(--e-2) 0 0}
+.sd-fila{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--e-4);margin:var(--e-6) 0 var(--e-4);align-items:start}
+.sd-tabla-reg{border-collapse:collapse;width:100%;min-width:560px;font-size:var(--t-2)}
+.sd-tabla-reg :is(th,td){padding:var(--e-2);text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.sd-tabla-reg thead th{font:500 var(--t-1) var(--mono);color:var(--muted)}
+.sd-tabla-reg td b{display:block;font-size:var(--t-3)}
+.sd-tabla-reg td small{display:block;color:var(--muted)}
+.sd-tabla-reg td em{display:block;font-style:normal;font-size:var(--t-1);color:var(--ink);background:var(--superficie-2);border-radius:4px;padding:1px var(--e-1);margin-top:2px}
+.sd-tabla-reg td.sube small{color:var(--celeste-fuerte);font-weight:600}
+.sd-tabla-reg td.baja small{color:var(--ink);font-weight:600}
+.sd-tabla-reg tr.pais :is(th,td){background:var(--superficie)}
+.sd-reg-card .tabla-desliza{max-height:none;margin-top:var(--e-3)}
+.sd-nota{border:1px solid var(--line);border-radius:var(--r-interno);padding:var(--e-3);margin-top:var(--e-3)}
+.sd-nota h3{font-size:var(--t-3);margin:0 0 var(--e-1)}
+.sd-nota p{font-size:var(--t-2);line-height:var(--i-chico);margin:0}
+.sd-citas{margin-top:var(--e-2) !important;color:var(--muted)}
+.sd-tabla-caja .tabla-desliza{margin-top:var(--e-2)}
+#sd-ver-tabla{margin-top:var(--e-4)}
+@media (max-width:1080px){.sd-fila{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.sd-vistas,.sd-sel{flex:1 1 100%}}
+.sd-rayado-fondo{fill:var(--superficie-2)}.sd-rayado-linea{stroke:var(--borde);stroke-width:2}

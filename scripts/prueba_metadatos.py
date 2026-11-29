@@ -23,6 +23,9 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+# el comienzo de la licencia de Datina (LICENCIA en 03): una tabla con otra licencia no lleva Dataset ni va en llms.txt
+LICENCIA_DATINA = "Creative Commons Atribución 4.0 (CC BY 4.0)"
+
 RAIZ = Path(__file__).resolve().parent.parent
 SITIO = RAIZ / "sitio"
 OG = ("og:title", "og:description", "og:type", "og:site_name", "og:locale")
@@ -137,7 +140,7 @@ def revisar(url_sitio=None):
         if not url_sitio and existe:
             problemas.append(f"{f} existe sin dirección definitiva en datos/manual/sitio.json")
     # Dataset de cada tabla del Catálogo (plan técnico, fase 1, 11 de noviembre de 2026): uno solo en todo el sitio, con su CSV, salvo las
-    # tablas sensibles (decisión 5 del autor) y las de COMNAP, cuya licencia no es la de Datina, que no llevan. La regla de lo sensible se
+    # tablas sensibles (decisión 5 del autor) y las que no tienen la licencia de Datina (COMNAP y Salud democrática), que no llevan. La regla de lo sensible se
     # escribe acá otra vez a propósito: la prueba no usa la de 03
     if url_sitio:
         sens = re.compile(r"suicid|autoinflig|autolesi|muertes_violentas", re.I)
@@ -157,7 +160,7 @@ def revisar(url_sitio=None):
                 problemas.append(f"el nombre de Dataset «{n}» se repite {k} veces")
         for p in sorted((SITIO / "datos").glob("*.metadata.json")):
             md = json.loads(p.read_text(encoding="utf-8"))
-            no_va = sens.search(f'{md["tabla"]} {md["titulo"]} {md["descripcion"]}') or "COMNAP" in md["licencia"]
+            no_va = sens.search(f'{md["tabla"]} {md["titulo"]} {md["descripcion"]}') or not md["licencia"].startswith(LICENCIA_DATINA)
             k = por_csv["datos/" + md["tabla"]]
             if no_va and k:
                 problemas.append(f"{md['tabla']}: no tiene que tener Dataset (tema sensible o licencia de COMNAP)")
@@ -188,7 +191,7 @@ def revisar(url_sitio=None):
         for p in sorted((SITIO / "datos").glob("*.metadata.json")):
             md = json.loads(p.read_text(encoding="utf-8"))
             sensible = re.search(r"suicid|autoinflig|autolesi|muertes_violentas", f'{md["tabla"]} {md["titulo"]} {md["descripcion"]}', re.I)
-            if not sensible and "COMNAP" not in md["licencia"] and f'{url_sitio}/datos/{md["tabla"]}' not in enlaces:
+            if not sensible and md["licencia"].startswith(LICENCIA_DATINA) and f'{url_sitio}/datos/{md["tabla"]}' not in enlaces:
                 problemas.append(f"llms.txt: falta la tabla {md['tabla']}")
     # lastmod (plan técnico, fase 1, 11 de noviembre de 2026): cada dirección del sitemap lleva la fecha de la última actualización de los
     # datos, la misma que dicen los metadatos de las tablas (no la del día del armado)

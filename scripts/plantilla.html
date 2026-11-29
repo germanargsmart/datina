@@ -3593,6 +3593,66 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <script src="mudanzas.js?v=__V_MUDANZAS_JS__" defer></script>
   </section>
 
+  <section class="tema herramienta" id="salud-democratica">
+    <h2>Salud democrática</h2>
+    <div class="tema-intro">
+      <p class="pregunta">¿Qué piensan los argentinos de la democracia?</p>
+      <p>Lo que dicen los expertos de V-Dem desde {{salud_democratica.vdem_desde}} y lo que contestan los argentinos en tres encuestas: Latinobarómetro desde {{salud_democratica.lb_desde}}, LAPOP desde {{salud_democratica.lapop_desde}} y Pew desde {{salud_democratica.pew_desde}}.</p>
+    </div>
+    <!-- 28 de noviembre de 2026 (pedido del autor, propuesta A de las maquetas): docs/roadmap/DEMOCRACIA_RELIGION.md. Usa las tarjetas y los
+         controles de Rutas comerciales. Lo que cambia con los datos lo escribe salud.js, desde datos/salud_democratica.json -->
+    <div class="rt sd" id="sd" aria-busy="true">
+      <div class="rt-barra sd-barra">
+        <div class="conmutador sd-vistas" role="group" aria-label="Qué se muestra" data-propio style="--n:2">
+          <button type="button" data-vista="encuestas" aria-pressed="true">Encuestas</button>
+          <button type="button" data-vista="expertos" aria-pressed="false">Expertos</button>
+        </div>
+        <label class="selector-ficha sd-sel"><span class="solo-lector">Pregunta</span><select id="sd-ind"></select></label>
+      </div>
+      <p class="solo-lector" id="sd-estado" role="status">Cargando los datos.</p>
+      <div class="rt-falla" id="sd-falla" role="alert" hidden><p>No se pudieron cargar los datos. Las tablas se pueden descargar abajo.</p></div>
+      <div class="rt-tablero sd-tablero">
+        <div class="rt-kpis sd-kpis" id="sd-kpis"></div>
+        <section class="rt-card sd-graf-card" aria-labelledby="sd-graf-tit">
+          <h2 class="rt-card-tit" id="sd-graf-tit"></h2><p class="rt-card-sub" id="sd-graf-sub"></p>
+          <div class="sd-graf" id="sd-graf"></div>
+          <p class="sd-nota-punto" id="sd-nota-punto" aria-live="polite"></p>
+        </section>
+        <section class="rt-card rt-lado sd-lado" aria-labelledby="sd-lado-tit">
+          <h2 class="rt-card-tit" id="sd-lado-tit"></h2><p class="rt-card-sub" id="sd-lado-sub"></p>
+          <div class="conmutador sd-fuentes" id="sd-fuentes" role="group" aria-label="Encuesta" data-propio></div>
+          <label class="selector-ficha sd-sel-per" id="sd-per-caja"><span class="solo-lector">Período</span><select id="sd-per"></select></label>
+          <div class="sd-mapa" id="sd-mapa"></div>
+          <ol class="rt-barras sd-zonas" id="sd-zonas"></ol>
+          <p class="sd-nota-lado" id="sd-nota-lado"></p>
+        </section>
+      </div>
+      <p class="rt-ayuda" id="sd-ayuda"></p>
+      <div class="rt-frase sd-frase" id="sd-frase"></div>
+      <p class="sd-cruce">Cómo leer un cruce: dos datos que se mueven juntos, o en sentido contrario, no prueban que uno cause el otro.</p>
+      <div class="sd-fila">
+        <section class="rt-card sd-reg-card" aria-labelledby="sd-reg-tit"><h2 class="rt-card-tit" id="sd-reg-tit"></h2><p class="rt-card-sub" id="sd-reg-sub"></p><div id="sd-reg"></div></section>
+        <section class="rt-card sd-notas-card" aria-labelledby="sd-notas-tit"><h2 class="rt-card-tit" id="sd-notas-tit">Qué dicen los trabajos académicos</h2><div id="sd-notas"></div></section>
+      </div>
+      <p><button type="button" class="boton chico" id="sd-ver-tabla" aria-expanded="false" aria-controls="sd-tabla-caja">Ver tabla</button></p>
+      <div class="sd-tabla-caja" id="sd-tabla-caja" hidden><div class="tabla-desliza" tabindex="0" role="region" aria-label="Los datos del gráfico"><table class="sd-tabla" id="sd-tabla"></table></div></div>
+      <div class="pie rt-pie"><span>Fuentes: V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0. Latinobarómetro, {{salud_democratica.lb_desde}} a {{salud_democratica.lb_hasta}}, calculado con los microdatos de cada oleada. LAPOP, Barómetro de las Américas, {{salud_democratica.lapop_desde}} a {{salud_democratica.lapop_hasta}}, Vanderbilt University, calculado con los microdatos de cada ronda (cada una con su DOI en la tabla). Pew Research Center, Global Attitudes, {{salud_democratica.pew_desde}} a {{salud_democratica.pew_hasta}}, con las bases de la ARDA (Association of Religion Data Archives). Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Mapa: IGN</span>
+        <span class="sd-descargas"><a href="datos/salud_democratica_encuestas.csv" download>Encuestas (CSV)</a> <a href="datos/salud_democratica_zonas.csv" download>Zonas (CSV)</a> <a href="datos/salud_democratica_regiones.csv" download>Regiones (CSV)</a> <a href="datos/salud_democratica_vdem.csv" download>V-Dem (CSV)</a></span></div>
+      <details class="nota-calculo nota-limites rt-limites">
+        <summary>Límites de estos datos</summary>
+        <ul>
+          <li>Cada encuesta pregunta distinto y cuenta distinto: Latinobarómetro y Pew dejan "no sabe" en la base, LAPOP no. Por eso cada una va en su panel y no se comparan en nivel, sino cada una contra sí misma.</li>
+          <li>El margen de LAPOP sale del diseño de su muestra. El de Latinobarómetro y Pew es el de una muestra simple, un piso: el real es mayor.</li>
+          <li>Las zonas son las cuatro de Pew, las únicas en las que entran las tres encuestas. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años.</li>
+          <li>V-Dem es una encuesta a expertos, no a la población, y sus índices tienen una incertidumbre que la banda muestra.</li>
+          <li>Que la opinión y los índices de expertos se muevan en sentido contrario no dice que uno cause el otro.</li>
+        </ul>
+      </details>
+    </div>
+    <script src="encuestas.js?v=__V_ENCUESTAS_JS__" defer></script>
+    <script src="salud.js?v=__V_SALUD_JS__" defer></script>
+  </section>
+
   <!-- Catálogo de datos (11 de octubre de 2026, propuesta aprobada por el autor: docs/roadmap/PROPUESTA_CATALOGO.md). La lista, los filtros y
        el diccionario de cada tabla los escribe scripts/catalogo.py en lugar de la marca de abajo, desde la plantilla, datina.js, el catálogo
        del Explorador de relaciones y datos/manual/catalogo.json. datina.js filtra, guarda la búsqueda en el enlace y muestra la vista previa -->
