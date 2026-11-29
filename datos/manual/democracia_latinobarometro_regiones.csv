@@ -1,0 +1,141 @@
+periodo,oleadas,territorio,indicador,porcentaje,casos,casos_territorio,pais_mismas_oleadas,provincias,casos_sin_region
+1997-2002,1997 1998 2000 2001 2002,Argentina,apoyo_democracia,67.9767,4062,5996,,,1
+1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,apoyo_democracia,70.9645,1951,2750,68.9234,"Buenos Aires 1702, CABA 1048",1
+1997-2002,1997 1998 2000 2001 2002,Pampeana,apoyo_democracia,65.7547,1386,2122,67.7836,"Buenos Aires 792, Córdoba 884, Santa Fe 446",1
+1997-2002,1998 2000 2001 2002,Noroeste,apoyo_democracia,72.0806,293,384,66.5681,"Salta 50, Tucumán 334",1
+1997-2002,2001 2002,Noreste,apoyo_democracia,51.7399,89,172,61.2433,Misiones 172,1
+1997-2002,1997 1998 2000 2001 2002,Cuyo,apoyo_democracia,64.4413,257,395,67.5356,Mendoza 395,1
+1997-2002,2001 2002,Patagonia,apoyo_democracia,49.5144,86,172,61.2434,"Neuquén 86, Río Negro 86",1
+1997-2002,1997 1998 2000 2001 2002,Argentina,satisfaccion_democracia,33.2284,1977,5996,,,1
+1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,satisfaccion_democracia,35.086,953,2750,35.3445,"Buenos Aires 1702, CABA 1048",1
+1997-2002,1997 1998 2000 2001 2002,Pampeana,satisfaccion_democracia,35.5,744,2122,32.674,"Buenos Aires 792, Córdoba 884, Santa Fe 446",1
+1997-2002,1998 2000 2001 2002,Noroeste,satisfaccion_democracia,23.6497,99,384,33.2464,"Salta 50, Tucumán 334",1
+1997-2002,2001 2002,Noreste,satisfaccion_democracia,21.5315,37,172,14.2702,Misiones 172,1
+1997-2002,1997 1998 2000 2001 2002,Cuyo,satisfaccion_democracia,27.9164,126,395,32.6935,Mendoza 395,1
+1997-2002,2001 2002,Patagonia,satisfaccion_democracia,10.009,17,172,14.2701,"Neuquén 86, Río Negro 86",1
+1997-2002,1997 1998 2000 2001 2002,Argentina,catolicos,81.7188,4920,5996,,,1
+1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,catolicos,79.9792,2194,2750,81.9988,"Buenos Aires 1702, CABA 1048",1
+1997-2002,1997 1998 2000 2001 2002,Pampeana,catolicos,83.6123,1779,2122,81.6025,"Buenos Aires 792, Córdoba 884, Santa Fe 446",1
+1997-2002,1998 2000 2001 2002,Noroeste,catolicos,89.8811,355,384,81.1583,"Salta 50, Tucumán 334",1
+1997-2002,2001 2002,Noreste,catolicos,78.4823,135,172,80.3859,Misiones 172,1
+1997-2002,1997 1998 2000 2001 2002,Cuyo,catolicos,79.8847,320,395,81.5744,Mendoza 395,1
+1997-2002,2001 2002,Patagonia,catolicos,78.592,136,172,80.3859,"Neuquén 86, Río Negro 86",1
+1997-2002,1997 1998 2000 2001 2002,Argentina,confianza_iglesia,58.2317,3529,5996,,,1
+1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,confianza_iglesia,52.8816,1455,2750,58.3945,"Buenos Aires 1702, CABA 1048",1
+1997-2002,1997 1998 2000 2001 2002,Pampeana,confianza_iglesia,60.7579,1286,2122,58.2493,"Buenos Aires 792, Córdoba 884, Santa Fe 446",1
+1997-2002,1998 2000 2001 2002,Noroeste,confianza_iglesia,74.6133,292,384,59.1373,"Salta 50, Tucumán 334",1
+1997-2002,2001 2002,Noreste,confianza_iglesia,70.3497,121,172,54.9505,Misiones 172,1
+1997-2002,1997 1998 2000 2001 2002,Cuyo,confianza_iglesia,66.0504,261,395,58.31,Mendoza 395,1
+1997-2002,2001 2002,Patagonia,confianza_iglesia,64.1142,113,172,54.9505,"Neuquén 86, Río Negro 86",1
+2003-2006,2003 2004 2005 2006,Argentina,apoyo_democracia,68.1561,3261,4800,,,0
+2003-2006,2003 2004 2005 2006,Gran Buenos Aires,apoyo_democracia,72.206,1236,1708,68.0102,"Buenos Aires 1230, CABA 478",0
+2003-2006,2003 2004 2005 2006,Pampeana,apoyo_democracia,66.0092,921,1397,68.4243,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158",0
+2003-2006,2003 2004 2005 2006,Noroeste,apoyo_democracia,66.7169,393,592,67.9971,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325",0
+2003-2006,2003 2004 2005 2006,Noreste,apoyo_democracia,62.6932,192,311,67.0075,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50",0
+2003-2006,2003 2004 2005 2006,Cuyo,apoyo_democracia,66.0271,258,396,69.1976,"Mendoza 362, San Luis 34",0
+2003-2006,2003 2004 2005 2006,Patagonia,apoyo_democracia,66.8338,261,396,67.8368,"Chubut 14, Neuquén 216, Río Negro 166",0
+2003-2006,2003 2004 2005 2006,Argentina,satisfaccion_democracia,37.8879,1830,4800,,,0
+2003-2006,2003 2004 2005 2006,Gran Buenos Aires,satisfaccion_democracia,37.6897,644,1708,37.5896,"Buenos Aires 1230, CABA 478",0
+2003-2006,2003 2004 2005 2006,Pampeana,satisfaccion_democracia,42.0143,594,1397,38.7391,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158",0
+2003-2006,2003 2004 2005 2006,Noroeste,satisfaccion_democracia,35.851,211,592,37.6042,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325",0
+2003-2006,2003 2004 2005 2006,Noreste,satisfaccion_democracia,38.2307,120,311,34.266,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50",0
+2003-2006,2003 2004 2005 2006,Cuyo,satisfaccion_democracia,28.4688,113,396,40.3112,"Mendoza 362, San Luis 34",0
+2003-2006,2003 2004 2005 2006,Patagonia,satisfaccion_democracia,36.5734,148,396,36.7254,"Chubut 14, Neuquén 216, Río Negro 166",0
+2003-2006,2003 2004 2005 2006,Argentina,catolicos,80.5978,3883,4800,,,0
+2003-2006,2003 2004 2005 2006,Gran Buenos Aires,catolicos,77.6326,1332,1708,80.6008,"Buenos Aires 1230, CABA 478",0
+2003-2006,2003 2004 2005 2006,Pampeana,catolicos,83.8825,1180,1397,80.6435,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158",0
+2003-2006,2003 2004 2005 2006,Noroeste,catolicos,87.5731,517,592,80.6131,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325",0
+2003-2006,2003 2004 2005 2006,Noreste,catolicos,82.6328,261,311,80.2504,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50",0
+2003-2006,2003 2004 2005 2006,Cuyo,catolicos,83.2245,328,396,80.716,"Mendoza 362, San Luis 34",0
+2003-2006,2003 2004 2005 2006,Patagonia,catolicos,66.598,265,396,80.5342,"Chubut 14, Neuquén 216, Río Negro 166",0
+2003-2006,2003 2004 2005 2006,Argentina,confianza_iglesia,57.7389,2779,4800,,,0
+2003-2006,2003 2004 2005 2006,Gran Buenos Aires,confianza_iglesia,47.3769,804,1708,57.8283,"Buenos Aires 1230, CABA 478",0
+2003-2006,2003 2004 2005 2006,Pampeana,confianza_iglesia,61.4396,862,1397,57.8151,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158",0
+2003-2006,2003 2004 2005 2006,Noroeste,confianza_iglesia,73.0078,435,592,57.8147,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325",0
+2003-2006,2003 2004 2005 2006,Noreste,confianza_iglesia,76.3874,238,311,59.1024,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50",0
+2003-2006,2003 2004 2005 2006,Cuyo,confianza_iglesia,56.1131,224,396,56.3753,"Mendoza 362, San Luis 34",0
+2003-2006,2003 2004 2005 2006,Patagonia,confianza_iglesia,53.74,216,396,57.3599,"Chubut 14, Neuquén 216, Río Negro 166",0
+2007-2010,2007 2008 2009 2010,Argentina,apoyo_democracia,63.1772,3035,4800,,,0
+2007-2010,2007 2008 2009 2010,Gran Buenos Aires,apoyo_democracia,74.4393,1258,1690,63.2019,"Buenos Aires 1060, CABA 630",0
+2007-2010,2007 2008 2009 2010,Pampeana,apoyo_democracia,58.6539,633,1074,63.3457,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130",0
+2007-2010,2007 2008 2009 2010,Noroeste,apoyo_democracia,50.8944,356,700,63.2428,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314",0
+2007-2010,2007 2008 2009 2010,Noreste,apoyo_democracia,63.0574,290,463,62.9373,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22",0
+2007-2010,2007 2008 2009 2010,Cuyo,apoyo_democracia,54.4548,278,513,63.0237,"Mendoza 337, San Juan 71, San Luis 105",0
+2007-2010,2007 2008 2009 2010,Patagonia,apoyo_democracia,60.6753,220,360,62.959,"Neuquén 105, Río Negro 255",0
+2007-2010,2007 2008 2009 2010,Argentina,satisfaccion_democracia,38.1538,1824,4800,,,0
+2007-2010,2007 2008 2009 2010,Gran Buenos Aires,satisfaccion_democracia,45.5938,773,1690,38.3092,"Buenos Aires 1060, CABA 630",0
+2007-2010,2007 2008 2009 2010,Pampeana,satisfaccion_democracia,31.308,329,1074,39.1438,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130",0
+2007-2010,2007 2008 2009 2010,Noroeste,satisfaccion_democracia,40.8179,284,700,37.8347,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314",0
+2007-2010,2007 2008 2009 2010,Noreste,satisfaccion_democracia,34.7174,161,463,37.7084,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22",0
+2007-2010,2007 2008 2009 2010,Cuyo,satisfaccion_democracia,29.7589,150,513,36.4277,"Mendoza 337, San Juan 71, San Luis 105",0
+2007-2010,2007 2008 2009 2010,Patagonia,satisfaccion_democracia,35.3979,127,360,38.1357,"Neuquén 105, Río Negro 255",0
+2007-2010,2007 2008 2009 2010,Argentina,catolicos,76.8739,3691,4800,,,0
+2007-2010,2007 2008 2009 2010,Gran Buenos Aires,catolicos,75.3278,1273,1690,76.8618,"Buenos Aires 1060, CABA 630",0
+2007-2010,2007 2008 2009 2010,Pampeana,catolicos,74.123,794,1074,76.7705,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130",0
+2007-2010,2007 2008 2009 2010,Noroeste,catolicos,85.4437,598,700,76.9015,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314",0
+2007-2010,2007 2008 2009 2010,Noreste,catolicos,83.6323,388,463,76.9309,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22",0
+2007-2010,2007 2008 2009 2010,Cuyo,catolicos,77.9478,403,513,77.0997,"Mendoza 337, San Juan 71, San Luis 105",0
+2007-2010,2007 2008 2009 2010,Patagonia,catolicos,65.3926,235,360,76.7865,"Neuquén 105, Río Negro 255",0
+2007-2010,2007 2008 2009 2010,Argentina,confianza_iglesia,58.7078,2810,4800,,,0
+2007-2010,2007 2008 2009 2010,Gran Buenos Aires,confianza_iglesia,43.5624,736,1690,58.5858,"Buenos Aires 1060, CABA 630",0
+2007-2010,2007 2008 2009 2010,Pampeana,confianza_iglesia,54.1463,579,1074,57.9861,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130",0
+2007-2010,2007 2008 2009 2010,Noroeste,confianza_iglesia,79.9894,559,700,59.3543,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314",0
+2007-2010,2007 2008 2009 2010,Noreste,confianza_iglesia,79.1331,366,463,58.4642,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22",0
+2007-2010,2007 2008 2009 2010,Cuyo,confianza_iglesia,69.3866,356,513,60.4184,"Mendoza 337, San Juan 71, San Luis 105",0
+2007-2010,2007 2008 2009 2010,Patagonia,confianza_iglesia,60.135,214,360,58.0383,"Neuquén 105, Río Negro 255",0
+2011-2016,2011 2013 2015 2016,Argentina,apoyo_democracia,70.6515,3406,4800,,,0
+2011-2016,2011 2013 2015 2016,Gran Buenos Aires,apoyo_democracia,77.7168,1351,1738,70.6777,"Buenos Aires 1342, CABA 396",0
+2011-2016,2011 2013 2015 2016,Pampeana,apoyo_democracia,65.4848,1021,1554,70.6685,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454",0
+2011-2016,2011 2013 2015 2016,Noroeste,apoyo_democracia,70.606,385,546,70.6358,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161",0
+2011-2016,2011 2013 2015 2016,Noreste,apoyo_democracia,62.7832,288,457,70.4461,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70",0
+2011-2016,2011 2013 2015 2016,Cuyo,apoyo_democracia,80.6026,251,311,70.6567,Mendoza 311,0
+2011-2016,2011 2013 2015 2016,Patagonia,apoyo_democracia,55.9546,110,194,70.8298,"Neuquén 142, Río Negro 52",0
+2011-2016,2011 2013 2015 2016,Argentina,satisfaccion_democracia,54.8834,2646,4800,,,0
+2011-2016,2011 2013 2015 2016,Gran Buenos Aires,satisfaccion_democracia,63.2041,1098,1738,54.841,"Buenos Aires 1342, CABA 396",0
+2011-2016,2011 2013 2015 2016,Pampeana,satisfaccion_democracia,49.2713,769,1554,54.8859,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454",0
+2011-2016,2011 2013 2015 2016,Noroeste,satisfaccion_democracia,50.3352,278,546,54.9789,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161",0
+2011-2016,2011 2013 2015 2016,Noreste,satisfaccion_democracia,53.0073,240,457,55.0,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70",0
+2011-2016,2011 2013 2015 2016,Cuyo,satisfaccion_democracia,58.5743,181,311,54.8234,Mendoza 311,0
+2011-2016,2011 2013 2015 2016,Patagonia,satisfaccion_democracia,40.8139,80,194,54.768,"Neuquén 142, Río Negro 52",0
+2011-2016,2011 2013 2015 2016,Argentina,catolicos,75.299,3615,4800,,,0
+2011-2016,2011 2013 2015 2016,Gran Buenos Aires,catolicos,73.2787,1264,1738,75.3429,"Buenos Aires 1342, CABA 396",0
+2011-2016,2011 2013 2015 2016,Pampeana,catolicos,76.0302,1179,1554,75.3524,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454",0
+2011-2016,2011 2013 2015 2016,Noroeste,catolicos,82.7846,456,546,75.1311,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161",0
+2011-2016,2011 2013 2015 2016,Noreste,catolicos,77.2594,358,457,75.0382,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70",0
+2011-2016,2011 2013 2015 2016,Cuyo,catolicos,80.0796,254,311,75.4258,Mendoza 311,0
+2011-2016,2011 2013 2015 2016,Patagonia,catolicos,53.4883,104,194,75.4004,"Neuquén 142, Río Negro 52",0
+2011-2016,2011 2013 2015 2016,Argentina,confianza_iglesia,63.2832,2982,4800,,,0
+2011-2016,2011 2013 2015 2016,Gran Buenos Aires,confianza_iglesia,49.701,844,1738,63.2939,"Buenos Aires 1342, CABA 396",0
+2011-2016,2011 2013 2015 2016,Pampeana,confianza_iglesia,64.5159,990,1554,63.1671,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454",0
+2011-2016,2011 2013 2015 2016,Noroeste,confianza_iglesia,81.2364,441,546,63.1337,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161",0
+2011-2016,2011 2013 2015 2016,Noreste,confianza_iglesia,79.0643,355,457,63.8972,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70",0
+2011-2016,2011 2013 2015 2016,Cuyo,confianza_iglesia,72.9129,226,311,63.3809,Mendoza 311,0
+2011-2016,2011 2013 2015 2016,Patagonia,confianza_iglesia,65.2217,126,194,62.8911,"Neuquén 142, Río Negro 52",0
+2017-2024,2017 2018 2023 2024,Argentina,apoyo_democracia,65.1846,3195,4810,,,0
+2017-2024,2017 2018 2023 2024,Gran Buenos Aires,apoyo_democracia,69.705,1223,1724,65.3277,"Buenos Aires 934, CABA 790",0
+2017-2024,2017 2018 2023 2024,Pampeana,apoyo_democracia,65.1287,1072,1607,64.733,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60",0
+2017-2024,2017 2018 2023 2024,Noroeste,apoyo_democracia,62.7014,226,362,66.3754,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128",0
+2017-2024,2017 2018 2023 2024,Noreste,apoyo_democracia,57.7742,222,382,65.4726,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90",0
+2017-2024,2017 2018 2023 2024,Cuyo,apoyo_democracia,62.378,196,313,66.5983,"Mendoza 253, San Juan 40, San Luis 20",0
+2017-2024,2017 2018 2023 2024,Patagonia,apoyo_democracia,58.2482,256,422,64.0072,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10",0
+2017-2024,2017 2018 2023 2024,Argentina,satisfaccion_democracia,36.5341,1794,4810,,,0
+2017-2024,2017 2018 2023 2024,Gran Buenos Aires,satisfaccion_democracia,37.5356,659,1724,36.6247,"Buenos Aires 934, CABA 790",0
+2017-2024,2017 2018 2023 2024,Pampeana,satisfaccion_democracia,38.0632,631,1607,35.9431,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60",0
+2017-2024,2017 2018 2023 2024,Noroeste,satisfaccion_democracia,30.913,113,362,38.4858,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128",0
+2017-2024,2017 2018 2023 2024,Noreste,satisfaccion_democracia,35.0304,132,382,37.3524,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90",0
+2017-2024,2017 2018 2023 2024,Cuyo,satisfaccion_democracia,36.3986,113,313,38.2874,"Mendoza 253, San Juan 40, San Luis 20",0
+2017-2024,2017 2018 2023 2024,Patagonia,satisfaccion_democracia,32.854,146,422,34.7126,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10",0
+2017-2024,2017 2018 2023 2024,Argentina,catolicos,65.3288,3122,4810,,,0
+2017-2024,2017 2018 2023 2024,Gran Buenos Aires,catolicos,63.0165,1071,1724,65.2748,"Buenos Aires 934, CABA 790",0
+2017-2024,2017 2018 2023 2024,Pampeana,catolicos,63.9744,1017,1607,65.2797,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60",0
+2017-2024,2017 2018 2023 2024,Noroeste,catolicos,80.2193,292,362,65.4996,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128",0
+2017-2024,2017 2018 2023 2024,Noreste,catolicos,70.5537,271,382,65.565,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90",0
+2017-2024,2017 2018 2023 2024,Cuyo,catolicos,75.687,236,313,65.4132,"Mendoza 253, San Juan 40, San Luis 20",0
+2017-2024,2017 2018 2023 2024,Patagonia,catolicos,54.6591,235,422,65.3079,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10",0
+2017-2024,2017 2018 2023 2024,Argentina,confianza_iglesia,51.5805,2435,4810,,,0
+2017-2024,2017 2018 2023 2024,Gran Buenos Aires,confianza_iglesia,46.1579,791,1724,51.5723,"Buenos Aires 934, CABA 790",0
+2017-2024,2017 2018 2023 2024,Pampeana,confianza_iglesia,48.6208,758,1607,51.4372,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60",0
+2017-2024,2017 2018 2023 2024,Noroeste,confianza_iglesia,60.5099,215,362,50.7228,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128",0
+2017-2024,2017 2018 2023 2024,Noreste,confianza_iglesia,74.2339,282,382,51.2371,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90",0
+2017-2024,2017 2018 2023 2024,Cuyo,confianza_iglesia,56.0187,175,313,51.9773,"Mendoza 253, San Juan 40, San Luis 20",0
+2017-2024,2017 2018 2023 2024,Patagonia,confianza_iglesia,52.891,214,422,52.9086,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10",0

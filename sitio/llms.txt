@@ -115,6 +115,7 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 - [Elecciones por mesa: ¿Cómo se votó en cada circuito y en cada mesa?](https://datina.com.ar/mesas): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
 - [Rutas comerciales: ¿Qué le vende y qué le compra la Argentina al mundo?](https://datina.com.ar/rutas): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
 - [Migración interna: ¿Cómo nos movemos los argentinos?](https://datina.com.ar/migracion-interna): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
+- [Salud democrática: ¿Qué piensan los argentinos de la democracia?](https://datina.com.ar/salud-democratica): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
 - [Catálogo de datos: ¿Qué datos puedo bajar?](https://datina.com.ar/catalogo): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
 
 ## Sobre Datina

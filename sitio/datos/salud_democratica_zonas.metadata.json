@@ -1,0 +1,80 @@
+{
+ "tabla": "salud_democratica_zonas.csv",
+ "titulo": "¿Cambia la opinión sobre la democracia entre las zonas del país?",
+ "descripcion": "Apoyo y satisfacción con la democracia en el AMBA, el Centro, el Norte y el Sur, por período, en tres encuestas",
+ "seccion": "Salud democrática",
+ "ficha": "https://datina.com.ar/salud-democratica",
+ "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno",
+ "organismos": [],
+ "actualizacion": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": null,
+ "anio_hasta": null,
+ "filas": 90,
+ "columnas": [
+  {
+   "nombre": "fuente",
+   "tipo": "Texto",
+   "valores": "LAPOP, Latinobarómetro, Pew"
+  },
+  {
+   "nombre": "periodo",
+   "tipo": "Texto",
+   "valores": "10 valores distintos"
+  },
+  {
+   "nombre": "anios",
+   "tipo": "Texto",
+   "valores": "11 valores distintos"
+  },
+  {
+   "nombre": "territorio",
+   "tipo": "Texto",
+   "valores": "AMBA, Argentina, Centro, Norte, Sur"
+  },
+  {
+   "nombre": "indicador",
+   "tipo": "Texto",
+   "valores": "apoyo_democracia, satisfaccion_democracia"
+  },
+  {
+   "nombre": "porcentaje",
+   "tipo": "Número",
+   "valores": "22,64 a 85,99"
+  },
+  {
+   "nombre": "margen",
+   "tipo": "Número",
+   "valores": "1,18 a 7,77"
+  },
+  {
+   "nombre": "margen_calculo",
+   "tipo": "Texto",
+   "valores": "diseño, simple"
+  },
+  {
+   "nombre": "casos",
+   "tipo": "Número",
+   "valores": "316 a 5.996"
+  },
+  {
+   "nombre": "pais_mismos_anios",
+   "tipo": "Número",
+   "valores": "27,26 a 84,93 (18 celdas vacías)"
+  },
+  {
+   "nombre": "provincias",
+   "tipo": "Texto",
+   "valores": "51 valores distintos (18 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Las zonas son las cuatro de Pew: el Norte junta el Noroeste y el Noreste, y el Sur, Cuyo y la Patagonia. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años (pais_mismos_anios).",
+ "origen": [],
+ "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cambia la opinión sobre la democracia entre las zonas del país? Con datos de Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno. https://datina.com.ar/salud-democratica. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.latinobarometro.org/",
+ "datos_actualizados": "23/11/2026"
+}

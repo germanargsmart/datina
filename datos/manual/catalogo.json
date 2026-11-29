@@ -621,6 +621,62 @@
     "archivo": "scripts/mudanzas_sitio.py",
     "contiene": "return {\"mudanzas_matriz\": matriz, \"mudanzas_provincias\": provs, \"mudanzas_departamentos\": deps}"
    }
+  },
+  "salud_democratica_encuestas": {
+   "en": [
+    "salud-democratica"
+   ],
+   "titulo": "¿Cuántos argentinos apoyan la democracia y cuántos están satisfechos con cómo funciona?",
+   "sub": "Apoyo y satisfacción con la democracia en Latinobarómetro, LAPOP y Pew, por año, con su margen",
+   "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno",
+   "frecuencia": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+   "nota": "Cada encuesta pregunta y cuenta distinto: Latinobarómetro y Pew dejan \"no sabe\" en la base, LAPOP no. No se comparan en nivel. El margen de LAPOP sale del diseño de su muestra y el de las otras dos es el de una muestra simple, un piso. La columna nota aclara cada cambio de método.",
+   "evidencia": {
+    "archivo": "scripts/democracia_sitio.py",
+    "contiene": "\"salud_democratica_encuestas\": d("
+   }
+  },
+  "salud_democratica_zonas": {
+   "en": [
+    "salud-democratica"
+   ],
+   "titulo": "¿Cambia la opinión sobre la democracia entre las zonas del país?",
+   "sub": "Apoyo y satisfacción con la democracia en el AMBA, el Centro, el Norte y el Sur, por período, en tres encuestas",
+   "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno",
+   "frecuencia": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+   "nota": "Las zonas son las cuatro de Pew: el Norte junta el Noroeste y el Noreste, y el Sur, Cuyo y la Patagonia. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años (pais_mismos_anios).",
+   "evidencia": {
+    "archivo": "scripts/democracia_sitio.py",
+    "contiene": "\"salud_democratica_zonas\": d("
+   }
+  },
+  "salud_democratica_regiones": {
+   "en": [
+    "salud-democratica"
+   ],
+   "titulo": "¿Cambia la opinión sobre la democracia entre las regiones del país?",
+   "sub": "Apoyo y satisfacción con la democracia en las seis regiones del INDEC, por período, en Latinobarómetro",
+   "fuente": "Latinobarómetro, calculado por Datina con los microdatos de cada oleada",
+   "frecuencia": "Se actualiza cuando Latinobarómetro publica una oleada nueva con microdatos.",
+   "nota": "La muestra de Latinobarómetro no está diseñada por región: se juntan oleadas y cada región se compara con el país en sus mismas oleadas. La columna provincias dice de dónde salen los casos de cada celda.",
+   "evidencia": {
+    "archivo": "scripts/democracia_sitio.py",
+    "contiene": "\"salud_democratica_regiones\": d("
+   }
+  },
+  "salud_democratica_vdem": {
+   "en": [
+    "salud-democratica"
+   ],
+   "titulo": "¿Qué dicen los expertos de la democracia argentina?",
+   "sub": "Índices y componentes de V-Dem para la Argentina, por año, con su banda de incertidumbre",
+   "fuente": "V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0",
+   "frecuencia": "V-Dem publica una versión nueva cada marzo.",
+   "nota": "Los índices van de 0 a 1. bajo y alto son los límites de la banda de incertidumbre de V-Dem. v2x_regime es la clasificación de cada año: 0 autocracia cerrada, 1 autocracia electoral, 2 democracia electoral y 3 democracia liberal.",
+   "evidencia": {
+    "archivo": "scripts/democracia_sitio.py",
+    "contiene": "\"salud_democratica_vdem\": [{"
+   }
   }
  }
 }

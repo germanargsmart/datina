@@ -35,7 +35,7 @@ await p.tamano(1440, 900);
 // qué hacer con cada pedido: fallar (los que contienen un texto de FALLAR) o cambiar datina.js (CAMBIOS: [texto, reemplazo] o, para una parte
 // de datina.js, desde el 25 de noviembre de 2026, [texto, reemplazo, "partes/articulos.js"] o la de otra página)
 let FALLAR = [], CAMBIOS = [], CORTAR = [];
-await p.send("Fetch.enable", {patterns: [{urlPattern: "*datina.js*"}, {urlPattern: "*/partes/*"}, {urlPattern: "*/lib/*"}, {urlPattern: "*/datos/*"}]});
+await p.send("Fetch.enable", {patterns: [{urlPattern: "*datina.js*"}, {urlPattern: "*/partes/*"}, {urlPattern: "*/lib/*"}, {urlPattern: "*/datos/*"}, {urlPattern: "*/encuestas.js*"}]});
 p.on("Fetch.requestPaused", ev => {
   const u = ev.request.url;
   if (FALLAR.some(f => u.includes(f))) return p.send("Fetch.failRequest", {requestId: ev.requestId, errorReason: "Failed"});
@@ -230,6 +230,25 @@ for (const [que, f] of [["sin el mapa de los departamentos", "departamentos.topo
   await p.ir(BASE + "migracion-interna.html", 1500);
   r = JSON.parse(await p.eval(MU)); caso(`Migración interna ${que}: las listas y las tablas quedan y avisa que no hay mapa`, r.lado === 24 && r.filas === 24 && r.sinMapa && !r.falla, JSON.stringify(r));
 }
+FALLAR = [];
+
+// Salud democrática (28 de noviembre de 2026): sin sus datos lo dice, sin el mapa quedan las zonas en la lista, y sin D3 quedan las tarjetas y la tabla
+const SD = `JSON.stringify({kpis: document.querySelectorAll("#sd-kpis .rt-kpi").length, zonas: document.querySelectorAll("#sd-zonas li").length,
+  mapa: document.querySelectorAll("#sd-mapa path").length, filas: document.querySelectorAll("#sd-tabla tbody tr").length,
+  falla: !document.getElementById("sd-falla").hidden, ocupado: document.getElementById("sd").getAttribute("aria-busy")})`;
+FALLAR = ["datos/salud_democratica.json"];
+await p.ir(BASE + "salud-democratica.html", 1500);
+r = JSON.parse(await p.eval(SD)); caso("Salud democrática sin sus datos: aviso", r.falla && !r.kpis && r.ocupado === "false", JSON.stringify(r));
+FALLAR = ["departamentos.topo.json"];
+await p.ir(BASE + "salud-democratica.html", 1500);
+r = JSON.parse(await p.eval(SD)); caso("Salud democrática sin el mapa: las zonas quedan en la lista", r.kpis === 4 && r.zonas === 4 && !r.mapa && !r.falla, JSON.stringify(r));
+FALLAR = ["lib/d3"];
+await p.ir(BASE + "salud-democratica.html", 1500);
+r = JSON.parse(await p.eval(SD)); caso("Salud democrática sin D3: las tarjetas y la tabla quedan", r.kpis === 4 && r.filas > 20 && !r.falla, JSON.stringify(r));
+// sin lo común de las herramientas de encuestas (encuestas.js, 29 de noviembre de 2026): el aviso, no una página que queda cargando
+FALLAR = ["/encuestas.js"];
+await p.ir(BASE + "salud-democratica.html", 1500);
+r = JSON.parse(await p.eval(SD)); caso("Salud democrática sin encuestas.js: aviso", r.falla && !r.kpis && r.ocupado === "false", JSON.stringify(r));
 FALLAR = [];
 
 // 8. Escuelas y hospitales de cada provincia (9 de noviembre de 2026): sin la tabla de la provincia o con la tabla cortada a la mitad, la sección

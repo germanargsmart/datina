@@ -1,0 +1,55 @@
+{
+ "tabla": "salud_democratica_vdem.csv",
+ "titulo": "¿Qué dicen los expertos de la democracia argentina?",
+ "descripcion": "Índices y componentes de V-Dem para la Argentina, por año, con su banda de incertidumbre",
+ "seccion": "Salud democrática",
+ "ficha": "https://datina.com.ar/salud-democratica",
+ "fuente": "V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0",
+ "organismos": [],
+ "actualizacion": "V-Dem publica una versión nueva cada marzo.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1810 a 2025",
+ "anio_desde": 1810,
+ "anio_hasta": 2025,
+ "filas": 1720,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1810 a 2025"
+  },
+  {
+   "nombre": "variable",
+   "tipo": "Texto",
+   "valores": "9 valores distintos"
+  },
+  {
+   "nombre": "descripcion",
+   "tipo": "Texto",
+   "valores": "9 valores distintos"
+  },
+  {
+   "nombre": "valor",
+   "tipo": "Número",
+   "valores": "0 a 2"
+  },
+  {
+   "nombre": "bajo",
+   "tipo": "Número",
+   "valores": "0 a 0,95 (126 celdas vacías)"
+  },
+  {
+   "nombre": "alto",
+   "tipo": "Número",
+   "valores": "0 a 0,99 (126 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Los índices van de 0 a 1. bajo y alto son los límites de la banda de incertidumbre de V-Dem. v2x_regime es la clasificación de cada año: 0 autocracia cerrada, 1 autocracia electoral, 2 democracia electoral y 3 democracia liberal.",
+ "origen": [],
+ "licencia": "Datos de V-Dem (Varieties of Democracy), versión 16, con licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0), citando a V-Dem",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Qué dicen los expertos de la democracia argentina? Con datos de V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0. https://datina.com.ar/salud-democratica. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://v-dem.net/data/the-v-dem-dataset/",
+ "datos_actualizados": "23/11/2026"
+}

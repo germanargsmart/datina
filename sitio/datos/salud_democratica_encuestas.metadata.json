@@ -1,0 +1,75 @@
+{
+ "tabla": "salud_democratica_encuestas.csv",
+ "titulo": "¿Cuántos argentinos apoyan la democracia y cuántos están satisfechos con cómo funciona?",
+ "descripcion": "Apoyo y satisfacción con la democracia en Latinobarómetro, LAPOP y Pew, por año, con su margen",
+ "seccion": "Salud democrática",
+ "ficha": "https://datina.com.ar/salud-democratica",
+ "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno",
+ "organismos": [],
+ "actualizacion": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1995 a 2026",
+ "anio_desde": 1995,
+ "anio_hasta": 2026,
+ "filas": 74,
+ "columnas": [
+  {
+   "nombre": "fuente",
+   "tipo": "Texto",
+   "valores": "LAPOP, Latinobarómetro, Pew"
+  },
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1995 a 2026"
+  },
+  {
+   "nombre": "indicador",
+   "tipo": "Texto",
+   "valores": "apoyo_democracia, satisfaccion_democracia"
+  },
+  {
+   "nombre": "porcentaje",
+   "tipo": "Número",
+   "valores": "8,3 a 90,11"
+  },
+  {
+   "nombre": "margen",
+   "tipo": "Número",
+   "valores": "1,56 a 4,83 (2 celdas vacías)"
+  },
+  {
+   "nombre": "casos",
+   "tipo": "Número",
+   "valores": "735 a 2.983 (2 celdas vacías)"
+  },
+  {
+   "nombre": "universo",
+   "tipo": "Texto",
+   "valores": "16 años o más, 16 años o más, con celular, 18 años o más"
+  },
+  {
+   "nombre": "modo",
+   "tipo": "Texto",
+   "valores": "cara a cara, telefónica"
+  },
+  {
+   "nombre": "nota",
+   "tipo": "Texto",
+   "valores": "7 valores distintos (63 celdas vacías)"
+  },
+  {
+   "nombre": "doi",
+   "tipo": "Texto",
+   "valores": "8 valores distintos (58 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Cada encuesta pregunta y cuenta distinto: Latinobarómetro y Pew dejan \"no sabe\" en la base, LAPOP no. No se comparan en nivel. El margen de LAPOP sale del diseño de su muestra y el de las otras dos es el de una muestra simple, un piso. La columna nota aclara cada cambio de método.",
+ "origen": [],
+ "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántos argentinos apoyan la democracia y cuántos están satisfechos con cómo funciona? Con datos de Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno. https://datina.com.ar/salud-democratica. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.latinobarometro.org/",
+ "datos_actualizados": "23/11/2026"
+}

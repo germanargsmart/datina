@@ -24610,6 +24610,308 @@
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
    "como_citar": "Datina (año de la consulta). ¿Cuánta gente llegó y cuánta se fue de cada provincia? Con datos de INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados definitivos, y Censo 2010. https://datina.com.ar/migracion-interna. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "salud_democratica_encuestas",
+   "csv": "https://datina.com.ar/datos/salud_democratica_encuestas.csv",
+   "metadatos": "https://datina.com.ar/datos/salud_democratica_encuestas.metadata.json",
+   "titulo": "¿Cuántos argentinos apoyan la democracia y cuántos están satisfechos con cómo funciona?",
+   "descripcion": "Apoyo y satisfacción con la democracia en Latinobarómetro, LAPOP y Pew, por año, con su margen",
+   "seccion": "Salud democrática",
+   "ficha": "https://datina.com.ar/salud-democratica",
+   "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno",
+   "organismos": [],
+   "actualizacion": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1995 a 2026",
+   "anio_desde": 1995,
+   "anio_hasta": 2026,
+   "filas": 74,
+   "columnas": [
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "LAPOP, Latinobarómetro, Pew"
+    },
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1995 a 2026"
+    },
+    {
+     "nombre": "indicador",
+     "tipo": "Texto",
+     "valores": "apoyo_democracia, satisfaccion_democracia"
+    },
+    {
+     "nombre": "porcentaje",
+     "tipo": "Número",
+     "valores": "8,3 a 90,11"
+    },
+    {
+     "nombre": "margen",
+     "tipo": "Número",
+     "valores": "1,56 a 4,83 (2 celdas vacías)"
+    },
+    {
+     "nombre": "casos",
+     "tipo": "Número",
+     "valores": "735 a 2.983 (2 celdas vacías)"
+    },
+    {
+     "nombre": "universo",
+     "tipo": "Texto",
+     "valores": "16 años o más, 16 años o más, con celular, 18 años o más"
+    },
+    {
+     "nombre": "modo",
+     "tipo": "Texto",
+     "valores": "cara a cara, telefónica"
+    },
+    {
+     "nombre": "nota",
+     "tipo": "Texto",
+     "valores": "7 valores distintos (63 celdas vacías)"
+    },
+    {
+     "nombre": "doi",
+     "tipo": "Texto",
+     "valores": "8 valores distintos (58 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "Cada encuesta pregunta y cuenta distinto: Latinobarómetro y Pew dejan \"no sabe\" en la base, LAPOP no. No se comparan en nivel. El margen de LAPOP sale del diseño de su muestra y el de las otras dos es el de una muestra simple, un piso. La columna nota aclara cada cambio de método.",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cuántos argentinos apoyan la democracia y cuántos están satisfechos con cómo funciona? Con datos de Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno. https://datina.com.ar/salud-democratica. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.latinobarometro.org/"
+  },
+  {
+   "tabla": "salud_democratica_regiones",
+   "csv": "https://datina.com.ar/datos/salud_democratica_regiones.csv",
+   "metadatos": "https://datina.com.ar/datos/salud_democratica_regiones.metadata.json",
+   "titulo": "¿Cambia la opinión sobre la democracia entre las regiones del país?",
+   "descripcion": "Apoyo y satisfacción con la democracia en las seis regiones del INDEC, por período, en Latinobarómetro",
+   "seccion": "Salud democrática",
+   "ficha": "https://datina.com.ar/salud-democratica",
+   "fuente": "Latinobarómetro, calculado por Datina con los microdatos de cada oleada",
+   "organismos": [],
+   "actualizacion": "Se actualiza cuando Latinobarómetro publica una oleada nueva con microdatos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": null,
+   "anio_hasta": null,
+   "filas": 70,
+   "columnas": [
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "Latinobarómetro"
+    },
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "1997-2002, 2003-2006, 2007-2010, 2011-2016, 2017-2024"
+    },
+    {
+     "nombre": "anios",
+     "tipo": "Texto",
+     "valores": "7 valores distintos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "7 valores distintos"
+    },
+    {
+     "nombre": "indicador",
+     "tipo": "Texto",
+     "valores": "apoyo_democracia, satisfaccion_democracia"
+    },
+    {
+     "nombre": "porcentaje",
+     "tipo": "Número",
+     "valores": "10,01 a 80,6"
+    },
+    {
+     "nombre": "margen",
+     "tipo": "Número",
+     "valores": "1,18 a 7,47"
+    },
+    {
+     "nombre": "margen_calculo",
+     "tipo": "Texto",
+     "valores": "simple"
+    },
+    {
+     "nombre": "casos",
+     "tipo": "Número",
+     "valores": "172 a 5.996"
+    },
+    {
+     "nombre": "pais_mismos_anios",
+     "tipo": "Número",
+     "valores": "14,27 a 70,83 (10 celdas vacías)"
+    },
+    {
+     "nombre": "provincias",
+     "tipo": "Texto",
+     "valores": "30 valores distintos (10 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "La muestra de Latinobarómetro no está diseñada por región: se juntan oleadas y cada región se compara con el país en sus mismas oleadas. La columna provincias dice de dónde salen los casos de cada celda.",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cambia la opinión sobre la democracia entre las regiones del país? Con datos de Latinobarómetro, calculado por Datina con los microdatos de cada oleada. https://datina.com.ar/salud-democratica. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.latinobarometro.org/"
+  },
+  {
+   "tabla": "salud_democratica_vdem",
+   "csv": "https://datina.com.ar/datos/salud_democratica_vdem.csv",
+   "metadatos": "https://datina.com.ar/datos/salud_democratica_vdem.metadata.json",
+   "titulo": "¿Qué dicen los expertos de la democracia argentina?",
+   "descripcion": "Índices y componentes de V-Dem para la Argentina, por año, con su banda de incertidumbre",
+   "seccion": "Salud democrática",
+   "ficha": "https://datina.com.ar/salud-democratica",
+   "fuente": "V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0",
+   "organismos": [],
+   "actualizacion": "V-Dem publica una versión nueva cada marzo.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1810 a 2025",
+   "anio_desde": 1810,
+   "anio_hasta": 2025,
+   "filas": 1720,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1810 a 2025"
+    },
+    {
+     "nombre": "variable",
+     "tipo": "Texto",
+     "valores": "9 valores distintos"
+    },
+    {
+     "nombre": "descripcion",
+     "tipo": "Texto",
+     "valores": "9 valores distintos"
+    },
+    {
+     "nombre": "valor",
+     "tipo": "Número",
+     "valores": "0 a 2"
+    },
+    {
+     "nombre": "bajo",
+     "tipo": "Número",
+     "valores": "0 a 0,95 (126 celdas vacías)"
+    },
+    {
+     "nombre": "alto",
+     "tipo": "Número",
+     "valores": "0 a 0,99 (126 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "Los índices van de 0 a 1. bajo y alto son los límites de la banda de incertidumbre de V-Dem. v2x_regime es la clasificación de cada año: 0 autocracia cerrada, 1 autocracia electoral, 2 democracia electoral y 3 democracia liberal.",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Datos de V-Dem (Varieties of Democracy), versión 16, con licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0), citando a V-Dem",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Qué dicen los expertos de la democracia argentina? Con datos de V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0. https://datina.com.ar/salud-democratica. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://v-dem.net/data/the-v-dem-dataset/"
+  },
+  {
+   "tabla": "salud_democratica_zonas",
+   "csv": "https://datina.com.ar/datos/salud_democratica_zonas.csv",
+   "metadatos": "https://datina.com.ar/datos/salud_democratica_zonas.metadata.json",
+   "titulo": "¿Cambia la opinión sobre la democracia entre las zonas del país?",
+   "descripcion": "Apoyo y satisfacción con la democracia en el AMBA, el Centro, el Norte y el Sur, por período, en tres encuestas",
+   "seccion": "Salud democrática",
+   "ficha": "https://datina.com.ar/salud-democratica",
+   "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno",
+   "organismos": [],
+   "actualizacion": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": null,
+   "anio_hasta": null,
+   "filas": 90,
+   "columnas": [
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "LAPOP, Latinobarómetro, Pew"
+    },
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "10 valores distintos"
+    },
+    {
+     "nombre": "anios",
+     "tipo": "Texto",
+     "valores": "11 valores distintos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "AMBA, Argentina, Centro, Norte, Sur"
+    },
+    {
+     "nombre": "indicador",
+     "tipo": "Texto",
+     "valores": "apoyo_democracia, satisfaccion_democracia"
+    },
+    {
+     "nombre": "porcentaje",
+     "tipo": "Número",
+     "valores": "22,64 a 85,99"
+    },
+    {
+     "nombre": "margen",
+     "tipo": "Número",
+     "valores": "1,18 a 7,77"
+    },
+    {
+     "nombre": "margen_calculo",
+     "tipo": "Texto",
+     "valores": "diseño, simple"
+    },
+    {
+     "nombre": "casos",
+     "tipo": "Número",
+     "valores": "316 a 5.996"
+    },
+    {
+     "nombre": "pais_mismos_anios",
+     "tipo": "Número",
+     "valores": "27,26 a 84,93 (18 celdas vacías)"
+    },
+    {
+     "nombre": "provincias",
+     "tipo": "Texto",
+     "valores": "51 valores distintos (18 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "Las zonas son las cuatro de Pew: el Norte junta el Noroeste y el Noreste, y el Sur, Cuyo y la Patagonia. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años (pais_mismos_anios).",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cambia la opinión sobre la democracia entre las zonas del país? Con datos de Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno. https://datina.com.ar/salud-democratica. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.latinobarometro.org/"
   }
  ]
 }

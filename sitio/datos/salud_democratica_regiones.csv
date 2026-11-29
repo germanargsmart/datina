@@ -1,0 +1,71 @@
+fuente,periodo,anios,territorio,indicador,porcentaje,margen,margen_calculo,casos,pais_mismos_anios,provincias
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Argentina,apoyo_democracia,67.98,1.18,simple,5996,,
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,apoyo_democracia,70.96,1.7,simple,2750,68.92,"Buenos Aires 1702, CABA 1048"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Pampeana,apoyo_democracia,65.75,2.02,simple,2122,67.78,"Buenos Aires 792, Córdoba 884, Santa Fe 446"
+Latinobarómetro,1997-2002,1998 2000 2001 2002,Noroeste,apoyo_democracia,72.08,4.49,simple,384,66.57,"Salta 50, Tucumán 334"
+Latinobarómetro,1997-2002,2001 2002,Noreste,apoyo_democracia,51.74,7.47,simple,172,61.24,Misiones 172
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Cuyo,apoyo_democracia,64.44,4.72,simple,395,67.54,Mendoza 395
+Latinobarómetro,1997-2002,2001 2002,Patagonia,apoyo_democracia,49.51,7.47,simple,172,61.24,"Neuquén 86, Río Negro 86"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Argentina,satisfaccion_democracia,33.23,1.19,simple,5996,,
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Gran Buenos Aires,satisfaccion_democracia,35.09,1.78,simple,2750,35.34,"Buenos Aires 1702, CABA 1048"
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Pampeana,satisfaccion_democracia,35.5,2.04,simple,2122,32.67,"Buenos Aires 792, Córdoba 884, Santa Fe 446"
+Latinobarómetro,1997-2002,1998 2000 2001 2002,Noroeste,satisfaccion_democracia,23.65,4.25,simple,384,33.25,"Salta 50, Tucumán 334"
+Latinobarómetro,1997-2002,2001 2002,Noreste,satisfaccion_democracia,21.53,6.14,simple,172,14.27,Misiones 172
+Latinobarómetro,1997-2002,1997 1998 2000 2001 2002,Cuyo,satisfaccion_democracia,27.92,4.42,simple,395,32.69,Mendoza 395
+Latinobarómetro,1997-2002,2001 2002,Patagonia,satisfaccion_democracia,10.01,4.49,simple,172,14.27,"Neuquén 86, Río Negro 86"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Argentina,apoyo_democracia,68.16,1.32,simple,4800,,
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Gran Buenos Aires,apoyo_democracia,72.21,2.12,simple,1708,68.01,"Buenos Aires 1230, CABA 478"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Pampeana,apoyo_democracia,66.01,2.48,simple,1397,68.42,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noroeste,apoyo_democracia,66.72,3.8,simple,592,68.0,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noreste,apoyo_democracia,62.69,5.38,simple,311,67.01,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Cuyo,apoyo_democracia,66.03,4.66,simple,396,69.2,"Mendoza 362, San Luis 34"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Patagonia,apoyo_democracia,66.83,4.64,simple,396,67.84,"Chubut 14, Neuquén 216, Río Negro 166"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Argentina,satisfaccion_democracia,37.89,1.37,simple,4800,,
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Gran Buenos Aires,satisfaccion_democracia,37.69,2.3,simple,1708,37.59,"Buenos Aires 1230, CABA 478"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Pampeana,satisfaccion_democracia,42.01,2.59,simple,1397,38.74,"Buenos Aires 738, Córdoba 359, Entre Ríos 101, La Pampa 41, Santa Fe 158"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noroeste,satisfaccion_democracia,35.85,3.86,simple,592,37.6,"Jujuy 94, Salta 155, Santiago del Estero 18, Tucumán 325"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Noreste,satisfaccion_democracia,38.23,5.4,simple,311,34.27,"Chaco 126, Corrientes 70, Misiones 65, sin provincia 50"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Cuyo,satisfaccion_democracia,28.47,4.44,simple,396,40.31,"Mendoza 362, San Luis 34"
+Latinobarómetro,2003-2006,2003 2004 2005 2006,Patagonia,satisfaccion_democracia,36.57,4.74,simple,396,36.73,"Chubut 14, Neuquén 216, Río Negro 166"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Argentina,apoyo_democracia,63.18,1.36,simple,4800,,
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Gran Buenos Aires,apoyo_democracia,74.44,2.08,simple,1690,63.2,"Buenos Aires 1060, CABA 630"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Pampeana,apoyo_democracia,58.65,2.95,simple,1074,63.35,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noroeste,apoyo_democracia,50.89,3.7,simple,700,63.24,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noreste,apoyo_democracia,63.06,4.4,simple,463,62.94,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Cuyo,apoyo_democracia,54.45,4.31,simple,513,63.02,"Mendoza 337, San Juan 71, San Luis 105"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Patagonia,apoyo_democracia,60.68,5.05,simple,360,62.96,"Neuquén 105, Río Negro 255"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Argentina,satisfaccion_democracia,38.15,1.37,simple,4800,,
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Gran Buenos Aires,satisfaccion_democracia,45.59,2.37,simple,1690,38.31,"Buenos Aires 1060, CABA 630"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Pampeana,satisfaccion_democracia,31.31,2.77,simple,1074,39.14,"Buenos Aires 521, Córdoba 328, Entre Ríos 45, La Pampa 50, Santa Fe 130"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noroeste,satisfaccion_democracia,40.82,3.64,simple,700,37.83,"Jujuy 121, Salta 185, Santiago del Estero 80, Tucumán 314"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Noreste,satisfaccion_democracia,34.72,4.34,simple,463,37.71,"Chaco 204, Corrientes 185, Formosa 52, Misiones 22"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Cuyo,satisfaccion_democracia,29.76,3.96,simple,513,36.43,"Mendoza 337, San Juan 71, San Luis 105"
+Latinobarómetro,2007-2010,2007 2008 2009 2010,Patagonia,satisfaccion_democracia,35.4,4.94,simple,360,38.14,"Neuquén 105, Río Negro 255"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Argentina,apoyo_democracia,70.65,1.29,simple,4800,,
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Gran Buenos Aires,apoyo_democracia,77.72,1.96,simple,1738,70.68,"Buenos Aires 1342, CABA 396"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Pampeana,apoyo_democracia,65.48,2.36,simple,1554,70.67,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noroeste,apoyo_democracia,70.61,3.82,simple,546,70.64,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noreste,apoyo_democracia,62.78,4.43,simple,457,70.45,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Cuyo,apoyo_democracia,80.6,4.39,simple,311,70.66,Mendoza 311
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Patagonia,apoyo_democracia,55.95,6.99,simple,194,70.83,"Neuquén 142, Río Negro 52"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Argentina,satisfaccion_democracia,54.88,1.41,simple,4800,,
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Gran Buenos Aires,satisfaccion_democracia,63.2,2.27,simple,1738,54.84,"Buenos Aires 1342, CABA 396"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Pampeana,satisfaccion_democracia,49.27,2.49,simple,1554,54.89,"Buenos Aires 554, Córdoba 355, Entre Ríos 108, La Pampa 83, Santa Fe 454"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noroeste,satisfaccion_democracia,50.34,4.19,simple,546,54.98,"Jujuy 93, La Rioja 36, Salta 210, Santiago del Estero 46, Tucumán 161"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Noreste,satisfaccion_democracia,53.01,4.58,simple,457,55.0,"Chaco 220, Corrientes 132, Formosa 35, Misiones 70"
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Cuyo,satisfaccion_democracia,58.57,5.47,simple,311,54.82,Mendoza 311
+Latinobarómetro,2011-2016,2011 2013 2015 2016,Patagonia,satisfaccion_democracia,40.81,6.92,simple,194,54.77,"Neuquén 142, Río Negro 52"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Argentina,apoyo_democracia,65.18,1.35,simple,4810,,
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Gran Buenos Aires,apoyo_democracia,69.7,2.17,simple,1724,65.33,"Buenos Aires 934, CABA 790"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Pampeana,apoyo_democracia,65.13,2.33,simple,1607,64.73,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noroeste,apoyo_democracia,62.7,4.98,simple,362,66.38,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noreste,apoyo_democracia,57.77,4.95,simple,382,65.47,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Cuyo,apoyo_democracia,62.38,5.37,simple,313,66.6,"Mendoza 253, San Juan 40, San Luis 20"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Patagonia,apoyo_democracia,58.25,4.71,simple,422,64.01,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Argentina,satisfaccion_democracia,36.53,1.36,simple,4810,,
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Gran Buenos Aires,satisfaccion_democracia,37.54,2.29,simple,1724,36.62,"Buenos Aires 934, CABA 790"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Pampeana,satisfaccion_democracia,38.06,2.37,simple,1607,35.94,"Buenos Aires 659, Córdoba 349, Entre Ríos 71, La Pampa 71, Santa Fe 397, sin provincia 60"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noroeste,satisfaccion_democracia,30.91,4.76,simple,362,38.49,"Catamarca 20, Jujuy 40, La Rioja 20, Salta 94, Santiago del Estero 60, Tucumán 128"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Noreste,satisfaccion_democracia,35.03,4.78,simple,382,37.35,"Chaco 135, Corrientes 81, Formosa 76, Misiones 90"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Cuyo,satisfaccion_democracia,36.4,5.33,simple,313,38.29,"Mendoza 253, San Juan 40, San Luis 20"
+Latinobarómetro,2017-2024,2017 2018 2023 2024,Patagonia,satisfaccion_democracia,32.85,4.48,simple,422,34.71,"Chubut 50, Neuquén 121, Río Negro 221, Santa Cruz 20, Tierra del Fuego 10"
