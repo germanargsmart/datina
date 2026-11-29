@@ -65,12 +65,14 @@ const CIFRAS = id => `(async () => {
   return r;
 })()`;
 // los números de un texto, con el formato de cada idioma
-const numeros = (s, idioma) => [...String(s).matchAll(/[−-]?\d[\d.,]*(\s*(?:mil\b|millones\b|millón\b|million\b))?/g)].map(m => {
-  let t = m[0].replace(/\s*(mil|millones|millón|million)$/, "").replace("−", "-");
+// los ejes cortos del inglés ("600K", "1.2M") valen lo mismo que "600 mil" y "1,2 M"
+const numeros = (s, idioma) => [...String(s).matchAll(/[−-]?\d[\d.,]*(\s*(?:mil\b|millones\b|millón\b|million\b)|\s?[KM](?![\p{L}\d]))?/gu)].map(m => {
+  let t = m[0].replace(/\s*(mil|millones|millón|million|K|M)$/, "").replace("−", "-");
   t = idioma === "es" ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
   let v = parseFloat(t);
   if (/mil$/.test(m[0])) v *= 1000;
-  if (/(millones|millón|million)$/.test(m[0])) v *= 1e6;
+  if (/(millones|millón|million|M)$/.test(m[0])) v *= 1e6;
+  if (/K$/.test(m[0])) v *= 1000;
   return Math.round(v * 1e4) / 1e4;
 }).filter(v => !Number.isNaN(v));
 
@@ -164,15 +166,18 @@ for (const pid of PAGS) {
   const html = readFileSync(join(SITIO, "en", `${pid === "inicio" ? "index" : pid}.html`), "utf8");
   // los lugares de las tablas de la página (sus fichas): las palabras de sus nombres pueden quedar como están
   const lugares = new Set();
-  // siempre, las 24 jurisdicciones y los 31 aglomerados (la portada no tiene tablas en el pie)
-  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados"]))) {
+  // siempre, las 24 jurisdicciones, los 31 aglomerados y los 527 departamentos (la portada no tiene tablas en el pie, y los mapas por
+  // departamento bajan su tabla al dibujarse)
+  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados", "migraciones_departamentos"]))) {
     const filas = readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8").split(/\r?\n/);
-    const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia)$/.test(c) ? i : -1).filter(i => i >= 0);
+    const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia|departamento)$/.test(c) ? i : -1).filter(i => i >= 0);
     filas.slice(1).forEach(f => { const c = f.split(","); cols.forEach(i => c[i] && c[i] !== "CABA" && lugares.add(c[i].normalize("NFC"))); });
   }
   // también con su nombre en inglés (EN.nom: "Gran" es "Greater"), y los nombres propios que aparecen en los textos sin estar en las tablas
   for (const l of [...lugares]) if (l.startsWith("Gran ")) lugares.add("Greater " + l.slice(5));
   PROPIOS.forEach(l => lugares.add(l));
+  // los países que se escriben igual en los dos idiomas ("Paraguay", "Chile"), de "valores" de textos.json
+  Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && lugares.add(k));
   const sinLugares = s => [...lugares].sort((a, b) => b.length - a.length).reduce((t, l) => t.split(l).join(" "), s);
   const quedan = s => sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w && !SIGLAS.has(w) && /\p{L}/u.test(w));
   for (const r of [en, enProv]) {

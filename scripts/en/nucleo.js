@@ -44,7 +44,7 @@ const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Ai
 // las palabras fijas (la interfaz, los encabezados de "Ver tabla", los textos de las tablas y la comparación con la OCDE) están en
 // scripts/en/textos.json: 03 las escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como
 // en tr() de datina.js
-const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__", DIST = "__DIST__";
+const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", NAC = "__NACIONALIDADES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__", DIST = "__DIST__";
 const falta = (que, s) => { throw new Error(`datina, inglés: falta "${s}" en "${que}" de scripts/en/textos.json`); };
 // los encabezados con un año o un período adentro ("promedio_2011") van por patrón, con su forma en inglés ("columnas_patrones" de
 // textos.json, que ingles.py también usa para controlar las tablas al armar)
@@ -52,6 +52,8 @@ const COL_PATRON = "__COL_PATRONES__".map(([p, en]) => [new RegExp(`^(?:${p})$`)
 const mesN = n => MES_EN[n - 1];
 const mesDe = d => MES_EN[d.getMonth()];
 const val = v => VAL[v] ?? falta("valores", v);
+// las nacionalidades ("Venezolana", "China") van aparte de los países: "China" es un país en una tabla y una nacionalidad en otra
+const nac = v => NAC[v] ?? falta("nacionalidades", v);
 // "4,8 veces el valor del país" en inglés (vecesPais en datina.js), con las mismas fracciones
 const frente = (v, pais) => {
   if (!(v >= 0 && pais > 0)) return "";
@@ -74,9 +76,12 @@ window.EN = {
   // las páginas que ya están en inglés (enlaceIdioma en datina.js): las demás direcciones llevan a la castellana
   paginas: PAGINAS,
   val,
+  nac,
   frente,
   mes: mesN,
   corto: s => CORTO[s] || s,
+  // un país en una oración, con su artículo: "the United States", "the Dominican Republic"
+  art: s => /^(United States|Dominican Republic|Bahamas|Cayman Islands|Netherlands|United Kingdom|Czech Republic|Philippines|Central African Republic|United Arab Emirates)$/.test(s) ? "the " + s : s,
   Mayus: s => s.charAt(0).toUpperCase() + s.slice(1),
   lista: xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs.join(""),
   // "2022 a 2024" en inglés (un promedio de años que el resumen da escrito): cualquier otra forma es un error
@@ -88,7 +93,7 @@ window.EN = {
   // el texto de una celda: los nombres de lugares con su nombre en inglés, los trimestres ("2T2016"), los códigos y los números como
   // están, y lo demás de "valores"
   celda: (c, v) => /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
-    : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : val(v),
+    : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : val(v),
   // la comparación con la OCDE de una ficha (su botón propio) o de un indicador
   ocde: k => OCDE[k] ?? falta("ocde", k),
   // la fuerza de una correlación: la misma escala del castellano (fuerza() en datina.js, la única, que controla prueba_escala.mjs) con su palabra en inglés

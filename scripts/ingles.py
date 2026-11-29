@@ -172,7 +172,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
     nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_PATRONES__": T["columnas_patrones"],
-                                         "__VALORES__": T["valores"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"]), "__DIST__": T["distorsiones"]})
+                                         "__VALORES__": T["valores"], "__NACIONALIDADES__": T["nacionalidades"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"]), "__DIST__": T["distorsiones"]})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
     # lo que leen varias páginas en inglés (las cifras destacadas, los indicadores por provincia y los minigráficos): en todas
     comun, v_comun = _js("comun.js")
@@ -323,9 +323,10 @@ def _tablas(h, pid, T, sitio, conf=None):
                 continue
             for fila in filas[1:]:
                 v = fila[i] if i < len(fila) else ""
-                if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}", v) or v in T["valores"]:
+                dic = "nacionalidades" if c == "nacionalidad" else "valores"
+                if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}", v) or v in T[dic]:
                     continue
-                faltan.append(f'valor "{v}" ({n}.csv, {c}) en "valores"')
+                faltan.append(f'valor "{v}" ({n}.csv, {c}) en "{dic}"')
     if faltan:
         faltan = list(dict.fromkeys(faltan))
         raise FallaIngles(f"{pid}: las tablas de sus fichas tienen {len(faltan)} textos sin inglés: " + "; ".join(faltan[:80]))
@@ -376,7 +377,7 @@ def _periodos(resumen, pid, conf, T):
 # día el inglés: python scripts/ingles.py --anotar
 HUELLAS = JS_EN / "huellas.json"
 DATINA = RAIZ / "scripts" / "datina.js"
-NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "citaFicha", "nombreGrafico", "htmlMini", "tablaDatos"]
+NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "depsTop", "citaFicha", "nombreGrafico", "htmlMini", "tablaDatos"]
 
 
 def _bloques(lineas):

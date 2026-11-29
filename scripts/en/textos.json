@@ -152,6 +152,50 @@
           "How many workers pay into the pension system for each retirement benefit?"
         ]
       ]
+    },
+    "migraciones": {
+      "titulo": "Migration",
+      "descripcion": "Migration: How many people born in other countries live in Argentina, and how many Argentines live abroad? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-nacidos-otro-pais",
+        "f-migracion-interna",
+        "f-migracion-historia",
+        "f-extranjeros",
+        "f-radicaciones",
+        "f-refugio",
+        "f-argentinos-exterior"
+      ],
+      "resumen": [
+        "migraciones",
+        "nuevos.xt_corte"
+      ],
+      "js": [
+        "LEAD.refugio",
+        "LEAD.nacidos-otro-pais",
+        "LEAD.migracion-interna",
+        "LEAD.migracion-historia",
+        "LEAD.radicaciones",
+        "LEAD.argentinos-exterior",
+        "TX.extranjeros"
+      ],
+      "textos": [
+        [
+          "b8212baf",
+          "How many people born in other countries live in Argentina, and how many Argentines live abroad?"
+        ],
+        [
+          "c2935b8d",
+          "The 2022 census counts people born in other countries and people who live in a province other than the one where they were born. Earlier censuses show how immigration has changed since the first one, in 1869. RENAPER, the National Registry of Persons, counts people born abroad who hold an Argentine national ID card (DNI). The National Migration Directorate and the National Commission for Refugees report the residence permits granted and the applications for refugee status filed each year. The United Nations estimates how many Argentines live in other countries."
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "4c223b35",
+          "How many were born abroad?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -198,7 +242,23 @@
     "SERIE_CIFRA.x-vejez",
     "SERIE_CIFRA.x-jubilaciones",
     "INDP.f-adolescentes|ADO_ULT",
-    "INDP.f-poblacion-proy|var_pct"
+    "INDP.f-poblacion-proy|var_pct",
+    "CLAVE.f-nacidos-otro-pais",
+    "CLAVE.f-migracion-interna",
+    "CLAVE.f-migracion-historia",
+    "CLAVE.f-radicaciones",
+    "CLAVE.f-argentinos-exterior",
+    "CLAVE.f-refugio",
+    "CLAVE.f-extranjeros",
+    "EXTRA.x-primer-pais",
+    "SERIE_CIFRA.f-nacidos-otro-pais",
+    "SERIE_CIFRA.f-migracion-interna",
+    "SERIE_CIFRA.f-migracion-historia",
+    "SERIE_CIFRA.f-radicaciones",
+    "SERIE_CIFRA.f-argentinos-exterior",
+    "SERIE_CIFRA.f-extranjeros",
+    "INDP.f-nacidos-otro-pais|pct_otro_pais",
+    "INDP.f-migracion-interna|pct_otra_provincia"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -576,7 +636,10 @@
     "Sin cambio": "No change",
     "Bajó": "Down",
     "Subió": "Up",
-    "y": "and"
+    "y": "and",
+    "No se pudo cargar el mapa.": "The map could not be loaded.",
+    "sin dato": "no data",
+    "Mapa por departamento": "Map by department"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -666,7 +729,30 @@
     "personas_hoy": "People, current year",
     "personas_2040": "People, 2040",
     "var_personas": "Change (people)",
-    "anio_maximo": "Year of largest population"
+    "anio_maximo": "Year of largest population",
+    "pais": "Country",
+    "personas": "People",
+    "personas_inicio": "People in the first year of the series",
+    "pct": "Share of the total (%)",
+    "nacidos_otro_pais_pct": "Born in another country (%)",
+    "limitrofes_pct": "Born in neighboring countries (%)",
+    "en_otro_pais": "Born in another country (people)",
+    "pct_otro_pais": "Born in another country (%)",
+    "en_otra_provincia": "Born in another province (people)",
+    "pct_otra_provincia": "Born in another province (%)",
+    "en_la_provincia": "Born in the same province (people)",
+    "pct_la_provincia": "Born in the same province (%)",
+    "primer_pais": "Most common country of birth",
+    "pct_primer_pais": "Most common country (% of those who reported their country of birth)",
+    "pct_pais_no_declarado": "Country of birth not reported (%)",
+    "nacionalidad": "Nationality",
+    "permanentes": "Permanent",
+    "temporarias": "Temporary",
+    "total": "Total",
+    "solicitudes": "Applications",
+    "mujeres": "Women",
+    "varones": "Men",
+    "reconocidas": "Recognized as refugees"
   },
   "columnas_patrones": [
     [
@@ -761,7 +847,117 @@
     "Adultos de 25 años o más con secundario completo": "Adults 25 and older who finished secondary school",
     "Hogares con desagüe a red cloacal": "Households connected to the sewer system",
     "mujeres": "Women",
-    "varones": "Men"
+    "varones": "Men",
+    "Alemania": "Germany",
+    "Andorra": "Andorra",
+    "Australia": "Australia",
+    "Bahamas": "Bahamas",
+    "Belarús": "Belarus",
+    "Bélgica": "Belgium",
+    "Bolivia": "Bolivia",
+    "Brasil": "Brazil",
+    "Bulgaria": "Bulgaria",
+    "Cabo Verde": "Cape Verde",
+    "Canadá": "Canada",
+    "Chile": "Chile",
+    "China": "China",
+    "Chipre": "Cyprus",
+    "Colombia": "Colombia",
+    "Costa Rica": "Costa Rica",
+    "Croacia": "Croatia",
+    "Cuba": "Cuba",
+    "Curazao": "Curaçao",
+    "Dinamarca": "Denmark",
+    "Ecuador": "Ecuador",
+    "El Salvador": "El Salvador",
+    "Eslovaquia": "Slovakia",
+    "Eslovenia": "Slovenia",
+    "España": "Spain",
+    "Estados Unidos": "United States",
+    "Estonia": "Estonia",
+    "Finlandia": "Finland",
+    "Georgia": "Georgia",
+    "Grecia": "Greece",
+    "Guatemala": "Guatemala",
+    "Guinea": "Guinea",
+    "Haití": "Haiti",
+    "Honduras": "Honduras",
+    "Hungría": "Hungary",
+    "Islandia": "Iceland",
+    "Islas Caimán": "Cayman Islands",
+    "Israel": "Israel",
+    "Italia": "Italy",
+    "Japón": "Japan",
+    "Letonia": "Latvia",
+    "Liechtenstein": "Liechtenstein",
+    "Lituania": "Lithuania",
+    "Luxemburgo": "Luxembourg",
+    "Malta": "Malta",
+    "Mauritania": "Mauritania",
+    "México": "Mexico",
+    "Namibia": "Namibia",
+    "Nicaragua": "Nicaragua",
+    "Noruega": "Norway",
+    "Nueva Zelanda": "New Zealand",
+    "Panamá": "Panama",
+    "Paraguay": "Paraguay",
+    "Perú": "Peru",
+    "Polonia": "Poland",
+    "Portugal": "Portugal",
+    "Puerto Rico": "Puerto Rico",
+    "República Dominicana": "Dominican Republic",
+    "San Marino": "San Marino",
+    "Serbia": "Serbia",
+    "Sudáfrica": "South Africa",
+    "Suiza": "Switzerland",
+    "Uruguay": "Uruguay",
+    "Venezuela": "Venezuela",
+    "País no declarado": "Country not reported",
+    "Asia": "Asia",
+    "otros países de América": "other countries in the Americas"
+  },
+  "nacionalidades": {
+    "Alemana": "German",
+    "Armenia": "Armenian",
+    "Bielorrusa": "Belarusian",
+    "Boliviana": "Bolivian",
+    "Brasileña": "Brazilian",
+    "Britanica": "British",
+    "Chilena": "Chilean",
+    "China": "Chinese",
+    "Colombiana": "Colombian",
+    "Cubana": "Cuban",
+    "Dominicana": "Dominican",
+    "Ecuatoriana": "Ecuadorian",
+    "Española": "Spanish",
+    "Estadounidense": "American",
+    "Francesa": "French",
+    "Guatemalteca": "Guatemalan",
+    "Haitiana": "Haitian",
+    "Hondureña": "Honduran",
+    "Italiana": "Italian",
+    "Japonesa": "Japanese",
+    "Marroquí": "Moroccan",
+    "Mexicana": "Mexican",
+    "Otra": "Other",
+    "Otras nacionalidades": "Other nationalities",
+    "Palestina": "Palestinian",
+    "Paraguaya": "Paraguayan",
+    "Peruana": "Peruvian",
+    "Portuguesa": "Portuguese",
+    "Rusa": "Russian",
+    "Salvadoreña": "Salvadoran",
+    "Senegalesa": "Senegalese",
+    "Siria": "Syrian",
+    "Surcoreana": "South Korean",
+    "Turca": "Turkish",
+    "Ucraniana": "Ukrainian",
+    "Uruguaya": "Uruguayan",
+    "Venezolana": "Venezuelan",
+    "Otras de América (14 nacionalidades)": "Others from the Americas (14 nationalities)",
+    "Otras de Asia (20 nacionalidades)": "Others from Asia (20 nationalities)",
+    "Otras de Europa (12 nacionalidades)": "Others from Europe (12 nationalities)",
+    "Otras de África (23 nacionalidades)": "Others from Africa (23 nationalities)"
   },
   "frecuencia": {
     "mes": "Updated monthly.",
@@ -1125,6 +1321,156 @@
         "e968c20d",
         "Sources: DEIS, the Ministry of Health's statistics office, and INDEC (National Institute of Statistics and Censuses), 2022 census"
       ]
+    },
+    "f-nacidos-otro-pais": {
+      "h2": [
+        "5bbc9f9c",
+        "Where do people born in other countries live?"
+      ],
+      "sub": [
+        "30b84625",
+        "Share of each province's population born in another country, percent, 2022 census"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.pais": [
+        "26ff49c2",
+        "By country"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "fuente": [
+        "6187a1ef",
+        "Source: INDEC, 2022 National Population, Household and Housing Census"
+      ]
+    },
+    "f-migracion-interna": {
+      "h2": [
+        "0d3a3f91",
+        "How many people live in a province other than the one where they were born?"
+      ],
+      "sub": [
+        "b7151125",
+        "Population of each province by place of birth: the same province, another province or another country, 2022 census"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "nota": [
+        "5b3d539f",
+        "Who moved between provinces in the five years before the census, and from where to where: <a href=\"migracion-interna\">Internal migration</a>, in Spanish."
+      ],
+      "fuente": [
+        "6187a1ef",
+        "Source: INDEC, 2022 National Population, Household and Housing Census"
+      ]
+    },
+    "f-migracion-historia": {
+      "h2": [
+        "611cc359",
+        "How many people born in other countries did each census count?"
+      ],
+      "sub": [
+        "ba385b52",
+        "Share of the population born in another country in each national census, percent, {{migraciones.historia.ini}} to 2022"
+      ],
+      "fuente": [
+        "85768661",
+        "Source: INDEC, national population censuses"
+      ]
+    },
+    "f-extranjeros": {
+      "h2": [
+        "925762ca",
+        "How many people born in other countries hold an Argentine ID card?"
+      ],
+      "sub": [
+        "13120076",
+        "People born in another country with an Argentine national ID card (DNI) per 100 residents, by province, {{nuevos.xt_corte|per}}"
+      ],
+      "fuente": [
+        "ee07382c",
+        "Source: RENAPER, National Registry of Persons, foreign-born population identified by province"
+      ]
+    },
+    "f-radicaciones": {
+      "h2": [
+        "56e2a2f5",
+        "How many residence permits does the National Migration Directorate grant each year?"
+      ],
+      "sub": [
+        "e89283d5",
+        "Permanent and temporary residence permits granted by the National Migration Directorate, {{migraciones.dnm.desde}} to {{migraciones.dnm.anio}}"
+      ],
+      "m.anio": [
+        "bc2a6615",
+        "By year"
+      ],
+      "m.nacionalidad": [
+        "f4dc71f4",
+        "By nationality"
+      ],
+      "fuente": [
+        "9b59ee12",
+        "Source: National Migration Directorate, residence applications resolved"
+      ]
+    },
+    "f-refugio": {
+      "h2": [
+        "ed405389",
+        "How many people apply for refugee status in Argentina?"
+      ],
+      "sub": [
+        "5cedc1b5",
+        "Applications for refugee status per year, {{migraciones.refugio.ini}} to {{migraciones.refugio.anio}}, and refugees living in the country"
+      ],
+      "m.anio": [
+        "bc2a6615",
+        "By year"
+      ],
+      "m.nacionalidad": [
+        "d85654e3",
+        "Origin"
+      ],
+      "m.acnur": [
+        "f539cf9f",
+        "Refugees"
+      ],
+      "fuente": [
+        "ea3cff28",
+        "Sources: CONARE, Argentina's National Commission for Refugees, and UNHCR"
+      ]
+    },
+    "f-argentinos-exterior": {
+      "h2": [
+        "47c6ec5b",
+        "How many Argentines live in other countries?"
+      ],
+      "sub": [
+        "60204196",
+        "People born in Argentina who live in another country, {{migraciones.onu.desde}} to {{migraciones.onu.anio}}"
+      ],
+      "m.anio": [
+        "bc2a6615",
+        "By year"
+      ],
+      "m.pais": [
+        "26ff49c2",
+        "By country"
+      ],
+      "fuente": [
+        "1e8b3e05",
+        "Source: United Nations Population Division, International Migrant Stock (CC BY 3.0 IGO)"
+      ]
     }
   },
   "explicadores": {
@@ -1287,6 +1633,90 @@
           "Crude birth rate",
           "cdafe308",
           "Births in a year relative to the total population. It cannot be used to compare fertility across populations with different age structures."
+        ]
+      ]
+    },
+    "migraciones": {
+      "bloques": [
+        [
+          "d94f01e0",
+          "Who the 2022 census counts",
+          "03bca15c",
+          "INDEC's 2022 census counted each person at their usual place of residence: it was the country's first de jure census. It asked each person where they were born, in the same province, in another province or in another country, and in that case which one. The migration results cover the population in private households. When a person born in another country did not say which one, the census records the country of birth as not reported."
+        ],
+        [
+          "48d63a48",
+          "Immigration in the censuses since 1869",
+          "f065f2f4",
+          "National censuses have recorded how many people were born in another country since the first one, in 1869. That share of the population peaked in the 1895 and 1914 censuses, with the arrival of immigrants from Europe, and has declined since the mid-20th century. Through the 1980 census, Europe was the main place of origin, and since the 1991 census most people born abroad have come from neighboring countries. Censuses before 2022 counted each person where they spent census night."
+        ],
+        [
+          "11889d3f",
+          "RENAPER and the census count differently",
+          "e0285d83",
+          "RENAPER, the National Registry of Persons, is in charge of registering and identifying people: it records those who hold an Argentine national ID card (DNI), with the address they declared, which they must update when they move. So it does not count people who live in the country without an Argentine ID card, and it does count people who have left the country or moved without updating their address. The census, by contrast, counts the people who live in each home. That is why the two give different numbers of people born in another country."
+        ],
+        [
+          "86a9f76a",
+          "Residence permits granted by the National Migration Directorate",
+          "2e0dd175",
+          "Argentina's migration law distinguishes permanent residence, for people who want to settle in the country, from temporary residence, for those who come for a time and a purpose, such as work or study. People born in Mercosur countries (the South American trade bloc), Chile and Bolivia can apply for temporary residence based on their nationality. The National Migration Directorate publishes each year how many residence applications it approved, by category and nationality, but not by province."
+        ],
+        [
+          "9c5d38b1",
+          "Argentines abroad",
+          "538bc032",
+          "The United Nations Population Division estimates how many people live in a country other than the one where they were born, using each destination country's censuses, surveys and registries. In most countries it counts people born abroad and in some, people of another nationality, and the figures are as of mid-year. It is an estimate, not a count, and it is not comparable with Argentina's censuses."
+        ],
+        [
+          "60640fe8",
+          "Refugee status",
+          "ec375fe8",
+          "A refugee is a person who is outside their country because of a well-founded fear of persecution or because their life, safety or freedom is threatened by generalized violence, conflict or massive human rights violations. In Argentina, the National Commission for Refugees (CONARE) decides who is recognized as a refugee. While a claim is pending, the person is an asylum seeker. UNHCR, the UN refugee agency, compiles the figures each government reports."
+        ]
+      ],
+      "glosario": [
+        [
+          "422a4fc3",
+          "De jure census",
+          "247d66bb",
+          "A census that counts each person at their usual place of residence, not where they are on census day."
+        ],
+        [
+          "449c4826",
+          "Population in private households",
+          "9b9ebd4d",
+          "People who live in houses and apartments, excluding those in group quarters such as nursing homes, barracks or prisons."
+        ],
+        [
+          "c8b0565c",
+          "Neighboring countries",
+          "ac04081e",
+          "The countries that share a border with Argentina: Bolivia, Brazil, Chile, Paraguay and Uruguay."
+        ],
+        [
+          "498113c4",
+          "Permanent residence",
+          "4b5f15f8",
+          "Residence granted to people who want to settle in the country."
+        ],
+        [
+          "5ce123be",
+          "Temporary residence",
+          "6cd23bbe",
+          "Residence granted to people who come for a time and a purpose, such as work or study."
+        ],
+        [
+          "97e112d8",
+          "International migrant",
+          "6897d754",
+          "For the United Nations, a person who lives in a country other than the one where they were born."
+        ],
+        [
+          "80d989f8",
+          "Refugee",
+          "418d51ff",
+          "A person recognized as such because they cannot return to their country without facing danger from persecution, violence or conflict."
         ]
       ]
     }

@@ -2193,7 +2193,7 @@ function franjas(el, cfg) {
 
 /* Barras horizontales apiladas al 100%: una fila por provincia (elecciones) */
 function apiladasH(el, cfg) {
-  const data = cfg.data, angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
+  const data = enNombres(cfg.data), angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
   // con banderas, el lugar de los nombres crece lo que ocupa la bandera y un poco más ("Fernández de Kirchner" entra entero en el celular)
   const izq = cfg.izq ? cfg.izq(angosto) : cfg.bandera ? (angosto ? 172 : 190) : (angosto ? 112 : 150), xNom = cfg.bandera ? -40 : -10;
   // a la derecha, lugar para que el "100%" del eje no se corte
@@ -2207,7 +2207,7 @@ function apiladasH(el, cfg) {
   const clase = d => (cfg.fuerte ? cfg.fuerte(d) : d.codigo_indec === prov || d.codigo_indec === "00") ? "etq-fuerte" : "etq";
   // con cfg.sinProv, las filas no son provincias (personas, años) y la provincia elegida no aclara las demás
   const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov && d.codigo_indec !== "00" ? .55 : 1;
-  const nombres = f.append("text").attr("x", xNom).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","end").attr("class", clase).text(d => d.territorio);
+  const nombres = f.append("text").attr("x", xNom).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","end").attr("class", clase).text(d => angosto && IDIOMA === "en" ? EN.corto(d.territorio) : d.territorio);
   // nombres largos (personas): se cortan con puntos suspensivos y el completo queda en el cuadro
   if (cfg.recortar) nombres.each(function() { recortarEtq(this, izq + xNom - 4); });
   // banderas con las esquinas redondeadas como en el resto del sitio: un recorte para todas (en proporción a cada imagen)
@@ -2343,16 +2343,17 @@ const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
 function mapaDep(el, cfg) {
   if (!TOPO_DEP) {
     if (!el.querySelector("svg")) esperando(el);
-    cargarTopoDep().then(() => mapaDep(el, cfg)).catch(() => sinDatos(el, "No se pudo cargar el mapa."));
+    cargarTopoDep().then(() => mapaDep(el, cfg)).catch(() => sinDatos(el, tr("No se pudo cargar el mapa.")));
     return;
   }
+  const nomP = c => IDIOMA === "en" ? EN.nom(NOMBRES[c]) : NOMBRES[c];
   const obj = TOPO_DEP.objects.departamentos, todos = topojson.feature(TOPO_DEP, obj).features;
   const val = Object.fromEntries(cfg.filas.map(r => [r.codigo_dep, r[cfg.k]]));
   const enProv = NOMBRES[prov] ? todos.filter(f => f.properties.prov === prov) : todos;
   const w = Math.min(560, Math.max(220, el.clientWidth)), h = NOMBRES[prov] ? Math.round(w * 1.1) : Math.round(w * 1.55);
   el.innerHTML = ""; el.removeAttribute("aria-busy"); el.resaltar = null;
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h + 44}`).attr("role", "img")
-    .attr("aria-label", `Mapa por departamento: ${cfg.nombre.toLowerCase()}${NOMBRES[prov] ? ", " + NOMBRES[prov] : ""}`);
+    .attr("aria-label", `${tr("Mapa por departamento")}: ${cfg.nombre.toLowerCase()}${NOMBRES[prov] ? ", " + nomP(prov) : ""}`);
   const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 6]], {type: "FeatureCollection", features: enProv}), camino = d3.geoPath(proy);
   const vals = todos.map(f => val[f.properties.id]).filter(v => v != null).sort(d3.ascending);
   const cortes = [.2, .4, .6, .8].map(q => d3.quantile(vals, q));
@@ -2364,7 +2365,7 @@ function mapaDep(el, cfg) {
   svg.append("path").attr("class", "limite").attr("d", camino(topojson.mesh(TOPO_DEP, geoms, (a, b) => a.properties.prov !== b.properties.prov || a === b)));
   deps.on("pointermove pointerdown", (ev, f) => {
     const v = val[f.properties.id], [mx, my] = d3.pointer(ev, el);
-    mostrarTip(el, `<b>${f.properties.nombre}</b>, ${NOMBRES[f.properties.prov] || ""}<br>${cfg.nombre}: ${v == null ? cfg.sin || "sin dato" : (cfg.tf || cfg.vf)(v)}` +
+    mostrarTip(el, `<b>${f.properties.nombre}</b>, ${NOMBRES[f.properties.prov] ? nomP(f.properties.prov) : ""}<br>${cfg.nombre}: ${v == null ? cfg.sin || tr("sin dato") : (cfg.tf || cfg.vf)(v)}` +
       (cfg.extra ? cfg.extra(f.properties.id) : ""), mx, my);
   }).on("pointerleave", ocultarSiMouse);
   // leyenda: los cinco grupos con sus cortes. Con cfg.cero, antes va el gris de los departamentos sin valor, con su nombre (la soja: los

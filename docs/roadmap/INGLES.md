@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay tres páginas en inglés: la portada, Trabajo y Población (la etapa 2 sigue con las demás secciones).
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay cuatro páginas en inglés: la portada, Trabajo, Población y Migraciones (la etapa 2 sigue con las demás secciones).
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -260,6 +260,16 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
 - **La prueba en Chrome elige CABA** (`?prov=02`) y no Buenos Aires: un nombre que no pasa por `EN.nom` queda "CABA" y lo marca el control. Así se vio el título de la pirámide.
 - **En 390 píxeles se miran también las vistas que no se abren solas** (los botones, las pestañas y la OCDE): los ejes en miles van "600K" y "1.2M", como "600 mil".
 - **Visto en el castellano, no lo trae el inglés**: en 390 píxeles, la vista "En chicos" de los chicos de 5 a 14 años corta la cifra de la provincia de Buenos Aires ("−1.037.595") contra el borde derecho.
+
+**Migraciones (29 de noviembre de 2026)**: `sitio/en/migraciones` entera en inglés, con sus siete fichas, sus tres mapas por departamento, "En cifras" con y sin provincia y "Para entender los datos". Lo que se sumó:
+
+- **Países y nacionalidades en diccionarios separados**: los países van en `"valores"` y las nacionalidades en `"nacionalidades"` (nuevo), porque "China" es un país en una tabla y una nacionalidad en otra. `EN.celda` y el control de tablas de `ingles.py` usan `"nacionalidades"` para la columna `nacionalidad`. En una oración, `EN.art` pone el artículo ("the United States").
+- **Las interpretaciones del núcleo que están en `LEAD`** se reemplazan con `EN.anotar("LEAD")`: TX las toma de ahí, así que no hace falta repetirlas en TX. La página las anota como `"LEAD.<clave>"` en `"js"`.
+- **El mapa por departamento** (`mapaDep`) y las barras apiladas (`apiladasH`) pasan los nombres de las provincias al inglés, y su aviso, su nombre para lectores de pantalla y "sin dato" van por `tr()`. En el celular, las barras apiladas usan el nombre corto.
+- **`depsTop`** (los tres departamentos más altos) tiene su copia en inglés en la parte, y su huella en `"nucleo"`.
+- **La prueba en Chrome** acepta los nombres de los 527 departamentos y los países que se escriben igual en los dos idiomas (los de `"valores"` con el mismo texto), y lee los ejes cortos ("50K", "1.2M").
+- **El límite de la revisión de cada PR** (`pruebas.yml`) pasa de 30 a 45 minutos: cada página en inglés suma unos 2 minutos.
+- Revisión del editor: `ingles/revision_editor_7.md`. **Pendiente del autor**: cómo se nombran las Malvinas en inglés (hoy "the Malvinas Islands", provisorio, en la nota de los argentinos en el exterior).
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

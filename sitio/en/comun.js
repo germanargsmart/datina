@@ -27,6 +27,21 @@ return {
 ...(R.haberes ? {"f-haberes": [pct(R.haberes.pct_min_ad), `was the minimum pension with supplements as a share of the average salary of registered employees ` +
 `in ${R.haberes.anio}${R.haberes.meses < 12 ? `, through ${mes(R.haberes.meses)}` : ""}`,
 `of the average salary of registered employees: the minimum pension with supplements in ${R.haberes.anio}${R.haberes.meses < 12 ? `, through ${mes(R.haberes.meses)}` : ""}`]} : {}),
+"f-nacidos-otro-pais": [pct(R.migraciones.censo.pct), "of people living in Argentina in 2022 had been born in another country, according to the census",
+"of the national population, according to the census"],
+"f-migracion-interna": [pct(R.migraciones.censo.otra_pct), "of people living in Argentina in 2022 had been born in another province, according to the census",
+"of the national population had been born in another province, according to the census"],
+"f-migracion-historia": [pct(R.migraciones.historia.max_pct), `of the population had been born in another country in the ${R.migraciones.historia.max_anio} ` +
+`census, the highest share of any census since the first, in ${R.migraciones.historia.ini}`,
+`of the population in the ${R.migraciones.historia.max_anio} census, the highest of any census`],
+"f-radicaciones": [n0(R.migraciones.dnm.total), `residence permits were granted by the National Migration Directorate in ${R.migraciones.dnm.anio}`,
+`permits in ${R.migraciones.dnm.anio}`],
+"f-argentinos-exterior": [n0(R.migraciones.onu.personas), `people born in Argentina were living in another country in mid-${R.migraciones.onu.anio}, ` +
+"according to the United Nations", `people in mid-${R.migraciones.onu.anio}, according to the United Nations`],
+"f-refugio": [n0(R.migraciones.refugio.solicitudes), `applications for refugee status were filed in Argentina in ${R.migraciones.refugio.anio}, ` +
+"according to CONARE, Argentina's National Commission for Refugees", `applications in ${R.migraciones.refugio.anio}, according to CONARE`],
+"f-extranjeros": [n1(R.nuevos.xt_pais), `people born in another country with an Argentine ID card per 100 residents, ${per(R.nuevos.xt_corte)}`,
+"per 100 residents nationwide"],
 "f-nacimientos": [n0(R.nacimientos.n_ult), `births were registered in Argentina in ${R.nacimientos.anio_ult}`, `births in Argentina in ${R.nacimientos.anio_ult}`],
 "f-homicidios": [n1(R.seguridad.hom_tasa), `victims of intentional homicide per 100,000 residents in ${R.seguridad.anio}`,
 `victims per 100,000 residents nationwide in ${R.seguridad.anio}`],
@@ -58,6 +73,8 @@ return {
 ...(DS ? {"f-desempleo|cada_1000_habitantes": {lab: "Unemployment insurance", det: `beneficiaries per 1,000 residents, ${mes(DS.prov_mes)} ${DS.prov_anio}`}} : {}),
 [`f-adolescentes|pct_${R.nacimientos.anio_ult}`]: {lab: "Teenage motherhood", det: `% of ${R.nacimientos.anio_ult} births to mothers under 20`},
 "f-poblacion-proy|var_pct": {lab: "Population growth", det: `projected population change between ${R.poblacion_proy.anio} and ${R.poblacion_proy.anio_fin}`},
+"f-nacidos-otro-pais|pct_otro_pais": {lab: "Born in another country", det: "% of the population in private households, 2022 census"},
+"f-migracion-interna|pct_otra_provincia": {lab: "Born in another province", det: "% of the population in private households, 2022 census"},
 "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
 "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
 "f-aprender|mat_logra": {lab: "6th-grade math (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level in Argentina's national assessment, ${R.aprender.anio}`},
@@ -70,6 +87,8 @@ return {
 "x-edad-mediana": ["f-piramide", `${PI.edad_mediana_hoy} years`, `is the median age of the population in ${PI.anio}. By ${PI.anio_fin}, it will be ` +
 `${PI.edad_mediana_fin}, according to INDEC projections`],
 "x-vejez": ["f-envejecimiento", n1(EV.hoy), `people 65 and older per 100 people ages 15 to 64 in ${EV.anio}. By ${EV.anio_fin}, there will be ${n1(EV.fin)}`],
+"x-primer-pais": ["f-nacidos-otro-pais", pct(R.migraciones.censo.paises[0][2]), "of people born abroad who were living in Argentina in 2022 " +
+`had been born in ${EN.art(EN.val(R.migraciones.censo.paises[0][0]))}`],
 "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors for each ANSES retirement or survivor benefit in ${JU.mes ? mes(JU.mes) + " " : ""}${JU.anio}. ` +
 `In ${JU.max_anio}, there were ${n2(JU.max)}`],
 };
@@ -80,6 +99,12 @@ EN.anotar("SERIE_CIFRA", () => ({
 "f-poblacion-proy": `Projected population change between ${R.poblacion_proy.anio} and ${R.poblacion_proy.anio_fin}, %`,
 "x-vejez": "People 65 and older per 100 people ages 15 to 64, INDEC projections",
 "x-jubilaciones": "Contributors per ANSES retirement or survivor benefit, by year",
+"f-nacidos-otro-pais": "People born in another country, % of the population, 2022",
+"f-migracion-interna": "People born in another province, % of the population, 2022",
+"f-migracion-historia": "People born in another country, % of the population in each census",
+"f-radicaciones": "Residence permits granted per year",
+"f-argentinos-exterior": "People born in Argentina living in another country",
+"f-extranjeros": "People born in another country with an Argentine ID card, per 100 residents",
 "f-salarios": `Average gross monthly salary, pesos, ${per(R.salarios.mes)}`,
 "f-empleo": "Registered private-sector employees per 100 residents",
 "f-exportaciones": "US dollars exported per resident",

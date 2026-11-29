@@ -15,8 +15,9 @@ jobs:
   pruebas:
     # la misma maquina y las mismas versiones que la actualizacion mensual (actualizar.yml)
     runs-on: ubuntu-24.04
-    # las pruebas tardan unos 10 minutos: si algo se cuelga, se corta a la media hora
-    timeout-minutes: 30
+    # las pruebas tardaban unos 10 minutos. Con la edición en inglés, cada página en inglés suma unos 2 minutos (prueba_ingles_paginas.mjs:
+    # 17 minutos y medio con dos páginas, el 29 de noviembre de 2026): si algo se cuelga, se corta a los 45
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

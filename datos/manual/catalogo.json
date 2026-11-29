@@ -444,7 +444,7 @@
    ],
    "evidencia": {
     "archivo": "scripts/partes/migraciones.js",
-    "contiene": "columnasApiladas(el, {anim: a, data: T.radicaciones_anual, vf: n0, af: v => n0(v / 1e3)"
+    "contiene": "columnasApiladas(el, {anim: a, data: T.radicaciones_anual, vf: n0, af: L.radEje"
    }
   },
   "recaudacion_anual": {

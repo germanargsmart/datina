@@ -4,6 +4,7 @@
     "textoCantidad": "7d1c5ded",
     "puestoTxt": "1e65d195",
     "vecesPais": "72d4528d",
+    "depsTop": "3462b20b",
     "citaFicha": "4f6b3afb",
     "nombreGrafico": "5aaec0de",
     "htmlMini": "748fc716",
@@ -53,7 +54,23 @@
     "SERIE_CIFRA.x-vejez": "288ba162",
     "SERIE_CIFRA.x-jubilaciones": "d4e18fe8",
     "INDP.f-adolescentes|ADO_ULT": "633e4e11",
-    "INDP.f-poblacion-proy|var_pct": "f83c6c25"
+    "INDP.f-poblacion-proy|var_pct": "f83c6c25",
+    "CLAVE.f-nacidos-otro-pais": "b9e53576",
+    "CLAVE.f-migracion-interna": "e6f42ac3",
+    "CLAVE.f-migracion-historia": "b2f8c854",
+    "CLAVE.f-radicaciones": "32a8b649",
+    "CLAVE.f-argentinos-exterior": "bbb26e68",
+    "CLAVE.f-refugio": "325026c6",
+    "CLAVE.f-extranjeros": "6ba2de78",
+    "EXTRA.x-primer-pais": "1db3b247",
+    "SERIE_CIFRA.f-nacidos-otro-pais": "2798d02a",
+    "SERIE_CIFRA.f-migracion-interna": "c8f49ac0",
+    "SERIE_CIFRA.f-migracion-historia": "6c023478",
+    "SERIE_CIFRA.f-radicaciones": "a6dfd6d1",
+    "SERIE_CIFRA.f-argentinos-exterior": "5dd28415",
+    "SERIE_CIFRA.f-extranjeros": "7d985d1d",
+    "INDP.f-nacidos-otro-pais|pct_otro_pais": "8f5d17f7",
+    "INDP.f-migracion-interna|pct_otra_provincia": "d0d79c96"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -106,5 +123,15 @@
     "TX.haberes": "073a8d9a",
     "TX.nacimientos": "b1b551d0",
     "TX.adolescentes": "971b6845"
+  },
+  "migraciones": {
+    "parte": "7b15352d",
+    "LEAD.refugio": "fa1af7f0",
+    "LEAD.nacidos-otro-pais": "bbf6b42d",
+    "LEAD.migracion-interna": "5fd72ede",
+    "LEAD.migracion-historia": "a85dc92c",
+    "LEAD.radicaciones": "4625ae9e",
+    "LEAD.argentinos-exterior": "016c1a52",
+    "TX.extranjeros": "68eb8e31"
   }
 }
