@@ -5,7 +5,7 @@
 // No la corre la actualización mensual: se corre a mano después de un cambio de diseño (datina.css, la plantilla o textos largos nuevos).
 // Uso: node scripts/prueba_320.mjs [ancho1,ancho2]   (Node 22 o más y Google Chrome. Otra ruta de Chrome: variable CHROME)
 import { createServer } from "node:http";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome } from "./cdp.mjs";
@@ -27,7 +27,9 @@ const servidor = createServer((req, res) => {
 await new Promise(r => servidor.listen(0, "127.0.0.1", r));
 const B = `http://127.0.0.1:${servidor.address().port}/`;
 // de las 24 páginas fijas de las provincias (D3) se mide una: son la misma página
-const PAGINAS = [...readdirSync(SITIO).filter(f => f.endsWith(".html") && f !== "emprendedores.html" && (!f.startsWith("provincia-") || f === "provincia-neuquen.html")).sort(), "relaciones.html?v=tabla", "pobreza/index.html"];
+const PAGINAS = [...readdirSync(SITIO).filter(f => f.endsWith(".html") && f !== "emprendedores.html" && (!f.startsWith("provincia-") || f === "provincia-neuquen.html")).sort(), "relaciones.html?v=tabla", "pobreza/index.html",
+  // las páginas en inglés (docs/roadmap/INGLES.md), desde el 28 de noviembre de 2026
+  ...(existsSync(join(SITIO, "en")) ? readdirSync(join(SITIO, "en")).filter(f => f.endsWith(".html")).sort().map(f => "en/" + f) : [])];
 // los elementos que corren la página: los que pasan el borde derecho sin estar dentro de algo con su propio desplazamiento o recortado
 const MEDIR = `(() => { const d = document.documentElement, fuera = [];
   if (d.scrollWidth <= d.clientWidth + 1) return JSON.stringify({sobra: 0, fuera});

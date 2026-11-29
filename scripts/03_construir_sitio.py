@@ -2097,19 +2097,30 @@ _mes = prueba_mesas.revisar()
 if _mes:
     sys.exit("Elecciones por mesa con problemas: el sitio no se dio por armado.\n" + "\n".join(_mes[:20]))
 # metadatos y enlaces internos (scripts/prueba_metadatos.py): si algo falla, el sitio no se da por armado
+# lo que estas pruebas encuentran en las páginas en inglés (en/..., o que nombra el inglés) no frena el castellano en la actualización
+# automática (DATINA_INGLES_TOLERANTE): queda como aviso, como cuando el inglés no se arma. Fuera de ella, frena como todo lo demás
+def _aviso_ingles(problemas, que):
+    if not os.environ.get("DATINA_INGLES_TOLERANTE"):
+        return problemas
+    en = [x for x in problemas if x.startswith("en/") or "en inglés" in x]
+    if en:
+        print(f"AVISO: {que} con problemas en las páginas en inglés (el castellano se publica igual):\n  " + "\n  ".join(en))
+    return [x for x in problemas if x not in en]
+
 import prueba_metadatos
-_met = prueba_metadatos.revisar(URL_SITIO)
+_met = _aviso_ingles(prueba_metadatos.revisar(URL_SITIO), "metadatos")
 if _met:
     sys.exit("Metadatos o enlaces con problemas: el sitio no se dio por armado.\n" + "\n".join(_met))
 # un h1 por página (scripts/prueba_encabezados.py): si una página lo pierde, el sitio no se da por armado
 import prueba_encabezados
 _enc, _, _, _ = prueba_encabezados.revisar()
+_enc = _aviso_ingles(_enc, "encabezados")
 if _enc:
     sys.exit("Encabezados con problemas: el sitio no se dio por armado.\n" + "\n".join(_enc))
 # la navegación (scripts/prueba_navegacion.py, Fase 2): la misma barra, los mismos menús y el mismo pie en todas las páginas, todas las
 # direcciones de antes y ninguna página sin enlaces que lleguen a ella
 import prueba_navegacion  # noqa: E402
-_nav = prueba_navegacion.revisar()
+_nav = _aviso_ingles(prueba_navegacion.revisar(), "navegación")
 if _nav:
     sys.exit("Navegación con problemas: el sitio no se dio por armado.\n" + "\n".join(_nav))
 # Cloudflare Pages rechaza la publicación entera si un archivo pasa de 25 MiB (docs/deploy/CLOUDFLARE.md): la actualización mensual lo

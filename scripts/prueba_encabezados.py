@@ -71,7 +71,8 @@ def revisar():
     # la Corte Suprema está en sitio/partes/corte.js)
     js = "\n".join(f.read_text(encoding="utf-8") for f in [SITIO / "datina.js", *sorted((SITIO / "partes").glob("*.js"))])
     js_titulo_h1 = len(re.findall(r'<h1 class="nota-tit"', js)) >= 2 and '<h2 class="nota-tit"' not in js
-    paginas = sorted(SITIO.glob("*.html")) + sorted((SITIO / "pobreza").glob("*.html"))
+    # desde el 28 de noviembre de 2026, también las páginas en inglés (sitio/en/, docs/roadmap/INGLES.md)
+    paginas = sorted(SITIO.glob("*.html")) + sorted((SITIO / "pobreza").glob("*.html")) + sorted((SITIO / "en").glob("*.html"))
     for p in paginas:
         nombre = p.relative_to(SITIO).as_posix()
         h = p.read_text(encoding="utf-8")
