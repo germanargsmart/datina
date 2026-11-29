@@ -1066,6 +1066,46 @@ await q.tamano(1280, 900);
   await q.tamano(1280, 900);
   q.errores.slice(antes).forEach(e => problemas.push(`Migración interna: ${e}`));
 }
+// Salud democrática (28 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md): las dos vistas, las dos preguntas, cada encuesta en su panel, las
+// zonas de cada encuesta con su mapa, un punto con el teclado, "Ver tabla", la dirección con lo elegido, las flechas en V-Dem y 390 píxeles
+{
+  const antes = q.errores.length, P = "salud-democratica.html";
+  const SD = `JSON.stringify({vista: document.getElementById("sd").dataset.vista, kpis: document.querySelectorAll("#sd-kpis .rt-kpi").length,
+    paneles: document.querySelectorAll("#sd-graf .sd-panel").length, puntos: document.querySelectorAll("#sd-graf .sd-punto").length, fuentes: document.querySelectorAll("#sd-fuentes button").length,
+    zonas: document.querySelectorAll("#sd-zonas li").length, mapa: document.querySelectorAll("#sd-mapa path.sd-zona").length, sub: document.getElementById("sd-lado-sub").textContent,
+    frase: document.getElementById("sd-frase").innerText, nota: document.getElementById("sd-nota-punto").textContent, regiones: document.querySelectorAll("#sd-reg tbody tr").length,
+    banda: document.querySelectorAll("#sd-graf .sd-banda").length, tabla: !document.getElementById("sd-tabla-caja").hidden, filas: document.querySelectorAll("#sd-tabla tbody tr").length,
+    notas: document.querySelectorAll("#sd-notas .sd-nota").length, ast: document.querySelectorAll("#sd-graf .sd-ast").length, dir: location.search,
+    ocupado: document.getElementById("sd").getAttribute("aria-busy"), ancho: document.documentElement.scrollWidth - document.documentElement.clientWidth})`;
+  const sd = async () => JSON.parse((await q.eval(SD)).replace(/\\u00a0| /g, " "));
+  const tocar = async s => { await q.eval(`document.querySelector(${JSON.stringify(s)}).click()`); await espera(450); };
+  const elegir = async v => { await q.eval(`(() => { const s = document.getElementById("sd-ind"); s.value = ${JSON.stringify(v)}; s.dispatchEvent(new Event("change")); })()`); await espera(600); };
+  await q.ir(B + "salud-democratica", 2500);
+  let r = await sd();
+  if (r.vista !== "encuestas" || r.kpis !== 4 || r.paneles !== 2 || r.puntos < 30 || r.ocupado !== "false" || !/eligió la democracia como preferible/.test(r.frase) || r.notas !== 3)
+    problemas.push(`${P}: la vista inicial sin sus tarjetas, sus dos paneles, su texto o sus notas (${JSON.stringify(r).slice(0, 200)})`);
+  if (r.zonas !== 4 || r.mapa !== 5 || r.fuentes !== 2 || r.regiones !== 7 || !r.ast) problemas.push(`${P}: las zonas, el mapa con el AMBA ampliado, las regiones o las aclaraciones no están (${r.zonas}, ${r.mapa}, ${r.fuentes}, ${r.regiones}, ${r.ast})`);
+  await elegir("satisfaccion_democracia"); r = await sd();
+  if (r.paneles !== 3 || r.fuentes !== 3 || r.dir !== "?pregunta=satisfaccion_democracia") problemas.push(`${P}: la satisfacción no trae los tres paneles y las tres encuestas (${r.paneles}, ${r.fuentes}, ${r.dir})`);
+  await tocar('#sd-fuentes [data-f="Pew"]'); r = await sd();
+  if (!/^Pew/.test(r.sub) || r.zonas !== 4 || r.dir !== "?pregunta=satisfaccion_democracia&encuesta=Pew") problemas.push(`${P}: elegir Pew no cambia las zonas o la dirección (${r.sub}, ${r.dir})`);
+  // con el teclado: el foco en un punto dice su cifra (en Chrome sin ventana la página no tiene el foco hasta traerla al frente, y sin eso no
+  // llega el evento de foco)
+  await q.send("Page.bringToFront");
+  await q.eval(`document.querySelector("#sd-graf .sd-punto").focus()`); await espera(200); r = await sd();
+  if (!/%/.test(r.nota)) problemas.push(`${P}: el foco en un punto no dice su cifra (${r.nota})`);
+  await tocar("#sd-ver-tabla"); r = await sd();
+  if (!r.tabla || r.filas < 20) problemas.push(`${P}: "Ver tabla" no abre la tabla del gráfico (${r.tabla}, ${r.filas})`);
+  await tocar('[data-vista="expertos"]'); r = await sd();
+  if (r.vista !== "expertos" || r.kpis !== 4 || r.banda !== 1 || r.zonas !== 8 || r.dir !== "?vista=expertos" || !/V-Dem clasifica a la Argentina como/.test(r.frase))
+    problemas.push(`${P}: la vista de V-Dem sin su línea, su banda, sus componentes o su texto (${JSON.stringify(r).slice(0, 200)})`);
+  await q.eval(`document.querySelector("#sd-graf rect[tabindex]").focus()`); await tecla("ArrowLeft"); await espera(200); r = await sd();
+  if (!/^\d{4}: /.test(r.nota)) problemas.push(`${P}: las flechas sobre el gráfico de V-Dem no dicen el valor del año (${r.nota})`);
+  await q.tamano(390, 844); await q.ir(B + "salud-democratica?pregunta=satisfaccion_democracia", 2500); r = await sd();
+  if (r.ancho > 0 || r.paneles !== 3) problemas.push(`${P} en 390 píxeles: se corre de costado o no abre lo que dice la dirección (${r.ancho}, ${r.paneles})`);
+  await q.tamano(1280, 900);
+  q.errores.slice(antes).forEach(e => problemas.push(`Salud democrática: ${e}`));
+}
 // "Límites de estos datos" (pedido del autor del 26 de noviembre de 2026: "Qué no dice este dato" no se entendía y llevaba a confusión): un
 // desplegable cerrado al llegar, con su nombre, que se abre con el teclado, en los siete lugares donde está armado distinto: artículo, cruce,
 // Corte Suprema, Elecciones por mesa, Diagnóstico, Rutas comerciales y Migración interna. En los artículos y la Corte va en "Fuentes y metodología", y en el
@@ -1079,7 +1119,7 @@ const LIMITES = `(() => {
 })()`;
 const LIMITES_PAG = {"a-salario-real.html": "Límites de estos datos", "a-alquiler-pobreza.html": "Límites de estos datos", "corte-suprema.html": "Límites de estos datos",
   "mesas.html": "Límites de estos datos", "diagnostico.html": "Límites de este diagnóstico", "rutas.html": "Límites de estos datos",
-  "migracion-interna.html": "Límites de estos datos"};
+  "migracion-interna.html": "Límites de estos datos", "salud-democratica.html": "Límites de estos datos"};
 await q.tamano(1280, 900);
 for (const [pag, nombre] of Object.entries(LIMITES_PAG)) {
   await q.ir(B + pag, 1500);

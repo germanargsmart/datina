@@ -67,6 +67,11 @@ scripts/rutas.js               desde el 23 de noviembre de 2026, la herramienta 
                                (rutas_exportaciones.csv: lo exportado por subrubro y país, de la API del INDEC, con la salida y el camino de cada fila) y 03
                                arma sitio/datos/rutas.json con scripts/rutas_sitio.py. Los recorridos por mar los calculó una vez scripts/rutas_mar.py:
                                docs/roadmap/RUTAS_COMERCIALES.md
+scripts/salud.js              desde el 28 de noviembre de 2026, la herramienta Salud democrática (salud-democratica.html), aparte de datina.js.
+                               02 publica sus cuatro tablas y 03 arma sitio/datos/salud_democratica.json con scripts/democracia_sitio.py, desde los
+                               agregados que dejan en datos/manual/ los programas de cada fuente (democracia_vdem.py, democracia_latinobarometro.py,
+                               democracia_lapop.py y democracia_pew.py), que se corren a mano con los microdatos fuera del repositorio. Sus tablas
+                               no tienen la licencia de Datina: quedan fuera de los Dataset, llms.txt, el MCP y la API. docs/roadmap/DEMOCRACIA_RELIGION.md
 scripts/establecimientos.py    desde el 9 de noviembre de 2026, las escuelas primarias y secundarias y los hospitales públicos con internación de cada
                                provincia (padrón, Mapa Educativo, REFES y Georef) en datos/manual/establecimientos/. Se corre a mano con un padrón nuevo.
                                03 publica una tabla por provincia con scripts/establecimientos_sitio.py para la sección de la página de provincia (Leaflet

@@ -1,0 +1,80 @@
+{
+ "tabla": "salud_democratica_regiones.csv",
+ "titulo": "¿Cambia la opinión sobre la democracia entre las regiones del país?",
+ "descripcion": "Apoyo y satisfacción con la democracia en las seis regiones del INDEC, por período, en Latinobarómetro",
+ "seccion": "Salud democrática",
+ "ficha": "https://datina.com.ar/salud-democratica",
+ "fuente": "Latinobarómetro, calculado por Datina con los microdatos de cada oleada",
+ "organismos": [],
+ "actualizacion": "Se actualiza cuando Latinobarómetro publica una oleada nueva con microdatos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": null,
+ "anio_hasta": null,
+ "filas": 70,
+ "columnas": [
+  {
+   "nombre": "fuente",
+   "tipo": "Texto",
+   "valores": "Latinobarómetro"
+  },
+  {
+   "nombre": "periodo",
+   "tipo": "Texto",
+   "valores": "1997-2002, 2003-2006, 2007-2010, 2011-2016, 2017-2024"
+  },
+  {
+   "nombre": "anios",
+   "tipo": "Texto",
+   "valores": "7 valores distintos"
+  },
+  {
+   "nombre": "territorio",
+   "tipo": "Texto",
+   "valores": "7 valores distintos"
+  },
+  {
+   "nombre": "indicador",
+   "tipo": "Texto",
+   "valores": "apoyo_democracia, satisfaccion_democracia"
+  },
+  {
+   "nombre": "porcentaje",
+   "tipo": "Número",
+   "valores": "10,01 a 80,6"
+  },
+  {
+   "nombre": "margen",
+   "tipo": "Número",
+   "valores": "1,18 a 7,47"
+  },
+  {
+   "nombre": "margen_calculo",
+   "tipo": "Texto",
+   "valores": "simple"
+  },
+  {
+   "nombre": "casos",
+   "tipo": "Número",
+   "valores": "172 a 5.996"
+  },
+  {
+   "nombre": "pais_mismos_anios",
+   "tipo": "Número",
+   "valores": "14,27 a 70,83 (10 celdas vacías)"
+  },
+  {
+   "nombre": "provincias",
+   "tipo": "Texto",
+   "valores": "30 valores distintos (10 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "La muestra de Latinobarómetro no está diseñada por región: se juntan oleadas y cada región se compara con el país en sus mismas oleadas. La columna provincias dice de dónde salen los casos de cada celda.",
+ "origen": [],
+ "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cambia la opinión sobre la democracia entre las regiones del país? Con datos de Latinobarómetro, calculado por Datina con los microdatos de cada oleada. https://datina.com.ar/salud-democratica. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.latinobarometro.org/",
+ "datos_actualizados": "23/11/2026"
+}

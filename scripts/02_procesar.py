@@ -7732,6 +7732,13 @@ MG_RES["mudanzas"] = {"desde": 2017, "anio": 2022, "censo_antes": 2010, "persona
 for _mud_c, _mud_v in (("llegaron", "mudanzas_llegaron_de_otra_jurisdiccion"), ("se_fueron", "mudanzas_se_fueron_a_otra_jurisdiccion"), ("saldo", "mudanzas_saldo"),
                        ("llegaron_sin_decir_provincia", "mudanzas_llegaron_sin_decir_de_que_jurisdiccion")):
     agregar(_mud_p.assign(periodo="2022", valor=_mud_p[_mud_c]), _mud_v, "personas", "INDEC, Censo 2022")
+# Salud democrática (herramienta, 28 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md): V-Dem y las tres encuestas (Latinobarómetro,
+# LAPOP y Pew), que dejan en datos/manual/ los programas de cada fuente, con los microdatos fuera del repositorio. Las arma
+# scripts/democracia_sitio.py. Las tablas van aparte de las de las fichas: las baja solo quien las descarga
+import democracia_sitio
+for _sd_k, _sd_v in democracia_sitio.tablas().items():
+    pd.DataFrame(_sd_v).to_csv(SITIO / f"{_sd_k}.csv", index=False, lineterminator="\n")
+SD_RES = democracia_sitio.resumen()
 
 # ---------------------------------------------------------------- gobierno (etapa 25)
 # Las cuentas del Sector Público Nacional no Financiero (Informe Mensual de Ingresos y Gastos de la Secretaría de Hacienda, base caja, desde
@@ -9509,6 +9516,7 @@ resumen["coparticipacion"] = cpa_res
 resumen["deuda_provincias"] = DP_RES
 resumen["abandono"] = ABN_RES
 resumen["telefonia"] = TF_RES
+resumen["salud_democratica"] = SD_RES
 resumen["tv_paga"] = TVP_RES
 resumen["cobertura_suelo"] = MB_RES
 resumen["medicos"] = MEDI_RES

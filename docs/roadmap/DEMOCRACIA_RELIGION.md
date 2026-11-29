@@ -447,3 +447,18 @@ En V-Dem v16 la libertad de religión de la Argentina (`v2clrelig`) baja de 2,55
 - en Salud democrática no va, porque no está en la escala de los índices.
 
 `democracia_vdem.py` guarda ahora también `v2clrelig_osp` (con su banda), `v2clrelig_mean` y `v2clrelig_nr`, y frena si el promedio de 2023 o de 2024, la cantidad de expertos de 2024 o `v2clrelig` de esos dos años no dan lo esperado. La base de V-Dem quedó en `C:\Users\GCBA\Downloads\datina-encuestas\vdem`, fuera del repositorio.
+
+## Salud democrática, integrada (28 de noviembre de 2026)
+
+`salud-democratica.html`, en Herramientas, después de Migración interna. Sigue la propuesta A de las maquetas, con lo que decidió el autor después:
+
+- **Dos vistas**: Encuestas (apoyo y satisfacción) y Expertos (V-Dem, con ocho índices y componentes). La religión va en Mapa de creencias.
+- **Encuestas**: cada encuesta en su panel, con su pregunta y su base. El punto de cada medición va siempre igual. Un cambio de método lleva un asterisco y su aclaración debajo del panel, con el mismo criterio en las tres (`NOTAS` en `scripts/democracia_sitio.py`).
+- **Las cifras de Latinobarómetro** son las de los microdatos, que tienen casos y margen. Las tres oleadas que se separan del informe en más de un punto lo dicen en su aclaración. La de 2026 es la del informe, sin margen.
+- **El margen**: el de LAPOP sale del diseño de la muestra. El de Latinobarómetro y Pew es el de una muestra simple, un piso, y la página lo dice.
+- **Las zonas** son las cuatro de Pew, con el mapa y el AMBA ampliado. Por encima del país van en celeste y por debajo en gris, no en amarillo, que es el color de Pew (decisión del autor). Van rayadas si la diferencia es menor que el margen. Debajo, las seis regiones del INDEC de Latinobarómetro.
+- **Las notas académicas** son las tres de `docs/investigacion/lecturas.md`, con la cita y el enlace. Están en `NOTAS_ACADEMICAS` de `democracia_sitio.py`, no en la plantilla, porque llevan años de publicación.
+- **El teclado**: Tab recorre los puntos y cada uno dice su cifra, su margen y su aclaración. Sobre el gráfico de V-Dem, las flechas recorren los años. "Ver tabla" abre los datos del gráfico de la vista.
+- **Las tablas que se descargan** son `salud_democratica_encuestas`, `_zonas`, `_regiones` y `_vdem`. No tienen la licencia de Datina: V-Dem tiene la suya (CC BY-SA 4.0) y las encuestas se publican como agregados con la cita de cada una. Por eso quedan fuera de los Dataset, de `llms.txt`, del MCP y de la API, como las de COMNAP (`TABLAS_SIN_LICENCIA_DATINA` en 03, que reemplaza a `TABLAS_COMNAP`). `prueba_metadatos.py` reconoce una tabla sin la licencia de Datina por el comienzo de su licencia.
+- **Cómo se arma**: 02 escribe las cuatro tablas y el resumen (`salud_democratica`: los años de cada fuente, para la plantilla). 03 corre `prueba_democracia.py`, copia `salud.js` y escribe `sitio/datos/salud_democratica.json`. Los programas de cada fuente se corren a mano, con los microdatos fuera del repositorio.
+- La maqueta de `docs/roadmap/maqueta-democracia/` queda hasta integrar Mapa de creencias, que usa su vista de Creencias.

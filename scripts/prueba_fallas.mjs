@@ -232,6 +232,21 @@ for (const [que, f] of [["sin el mapa de los departamentos", "departamentos.topo
 }
 FALLAR = [];
 
+// Salud democrática (28 de noviembre de 2026): sin sus datos lo dice, sin el mapa quedan las zonas en la lista, y sin D3 quedan las tarjetas y la tabla
+const SD = `JSON.stringify({kpis: document.querySelectorAll("#sd-kpis .rt-kpi").length, zonas: document.querySelectorAll("#sd-zonas li").length,
+  mapa: document.querySelectorAll("#sd-mapa path").length, filas: document.querySelectorAll("#sd-tabla tbody tr").length,
+  falla: !document.getElementById("sd-falla").hidden, ocupado: document.getElementById("sd").getAttribute("aria-busy")})`;
+FALLAR = ["datos/salud_democratica.json"];
+await p.ir(BASE + "salud-democratica.html", 1500);
+r = JSON.parse(await p.eval(SD)); caso("Salud democrática sin sus datos: aviso", r.falla && !r.kpis && r.ocupado === "false", JSON.stringify(r));
+FALLAR = ["departamentos.topo.json"];
+await p.ir(BASE + "salud-democratica.html", 1500);
+r = JSON.parse(await p.eval(SD)); caso("Salud democrática sin el mapa: las zonas quedan en la lista", r.kpis === 4 && r.zonas === 4 && !r.mapa && !r.falla, JSON.stringify(r));
+FALLAR = ["lib/d3"];
+await p.ir(BASE + "salud-democratica.html", 1500);
+r = JSON.parse(await p.eval(SD)); caso("Salud democrática sin D3: las tarjetas y la tabla quedan", r.kpis === 4 && r.filas > 20 && !r.falla, JSON.stringify(r));
+FALLAR = [];
+
 // 8. Escuelas y hospitales de cada provincia (9 de noviembre de 2026): sin la tabla de la provincia o con la tabla cortada a la mitad, la sección
 // lo dice (una tabla cortada no es una provincia con menos escuelas) y vuelve a intentar sin recargar. Sin Leaflet, quedan el texto y la tabla
 const EST_IR = async () => { await p.ir(BASE + "provincia-chaco.html", 1200); await p.eval(`document.getElementById("prov-establecimientos").scrollIntoView()`); await espera(2500); };
