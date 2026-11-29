@@ -29,7 +29,9 @@ PROHIBIDAS = ["delve", "landscape", "tapestry", "crucial", "pivotal", "robust", 
               "realm", "multifaceted", "navigate", "key role", "in today's", "it's worth noting", "this chart shows"]
 # regla 6: términos fijos. Cada uno: (expresión, qué se usa en su lugar)
 GLOSARIO = [(r"\bCABA\b", "Buenos Aires City"), (r"\btwelve months\b", "12 months"), (r"\breal (change|salary|wages?)\b", "adjusted for inflation"),
-            (r"\bcuriosities\b", "Odd facts"), (r"—", "sin raya larga"), (r"\bH[12] \d{4}\b", "January through June / July through December")]
+            (r"\bcuriosities\b", "Odd facts"), (r"—", "sin raya larga"), (r"\bH[12] \d{4}\b", "January through June / July through December"),
+            # decisión del autor del 29 de noviembre de 2026
+            (r"\bFalklands?\b", "Malvinas Islands")]
 
 
 def resumen():

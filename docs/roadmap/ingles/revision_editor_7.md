@@ -21,7 +21,7 @@ Unos 270 textos de la página Migraciones en inglés: 31 que escribe el código,
 No se tomaron:
 
 - **El botón "Origin"** de la ficha del refugio: "Nationality" no entra en 390 píxeles con los otros dos botones (el castellano ya corta "Nacionalidad"). En las residencias, con dos botones, dice "Nationality" (sin "By": "By nationality" también se cortaba).
-- **Malvinas** (punto 23): la nota dice "the Malvinas Islands", provisorio. Lo decide el autor. El editor señala que la lista de las Naciones Unidas lo llama "Falkland Islands (Malvinas)", y que un lector de afuera puede no reconocer el nombre.
+- **Malvinas** (punto 23): la nota dice "the Malvinas Islands", decisión del autor del 29 de noviembre de 2026. El editor señalaba que la lista de las Naciones Unidas lo llama "Falkland Islands (Malvinas)", y que un lector de afuera puede no reconocer el nombre.
 
 ## Lo que vio del castellano (para el autor, no se cambió)
 

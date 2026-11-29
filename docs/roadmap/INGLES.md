@@ -269,7 +269,7 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
 - **`depsTop`** (los tres departamentos más altos) tiene su copia en inglés en la parte, y su huella en `"nucleo"`.
 - **La prueba en Chrome** acepta los nombres de los 527 departamentos y los países que se escriben igual en los dos idiomas (los de `"valores"` con el mismo texto), y lee los ejes cortos ("50K", "1.2M").
 - **El límite de la revisión de cada PR** (`pruebas.yml`) pasa de 30 a 45 minutos: cada página en inglés suma unos 2 minutos.
-- Revisión del editor: `ingles/revision_editor_7.md`. **Pendiente del autor**: cómo se nombran las Malvinas en inglés (hoy "the Malvinas Islands", provisorio, en la nota de los argentinos en el exterior).
+- Revisión del editor: `ingles/revision_editor_7.md`. **Las Malvinas son *Malvinas Islands*** (decisión del autor del 29 de noviembre de 2026, entre esa forma y "Falkland Islands (Malvinas)", la de la lista de las Naciones Unidas). `prueba_ingles.py` frena un texto en inglés que diga "Falkland".
 
 ## Decisiones del autor (28 de noviembre de 2026)
 
