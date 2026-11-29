@@ -120,12 +120,36 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
   - "Artículos con este dato" no va en inglés.
 - **Nombres en inglés de las secciones y los menús**, en `"comun"` de `textos.json`. Algunos: Trabajo es *Jobs*, Precios y actividad *Prices and output*, Seguridad *Public safety*, Movilidad *Transportation*, Cruces *Correlations*, Datos destacados *Key figures*, Curiosidades *Odd facts* y Explorador de relaciones *Relationship explorer*. La tarjeta de un artículo dice *Article in Spanish*.
 - **Tercera revisión del editor** (`ingles/revision_editor_3.md`): unos 420 textos, 23 problemas, todos aplicados. Uno era del castellano y se arregló en los dos idiomas: los cuadros de desocupación e informalidad decían "País" para el total de los 31 aglomerados. Encontró además cinco problemas del castellano para arreglar aparte, anotados ahí.
-- **Pendiente para el paso 4**:
-  - Las pruebas de `/en/`: las semanales y las de navegación, metadatos y encabezados leen solo la raíz de `sitio/`. Hay que convertir en prueba el recorrido de arriba.
-  - `CLAUDE.md` y `.claude/rules/pruebas.md`, con `scripts/ingles.py` y `scripts/en/`.
-  - La ficha de la provincia elegida en la barra corta "Buenos Aires Prov." en el celular, como el castellano corta los nombres largos.
-  - **Lo que solo falla en el navegador del lector**: `EN.col`, `EN.celda`, `val()`, `SERIE_CIFRA` e `INDP` frenan cuando se abre la tabla, la vista o la tarjeta, y `texto_en_html.mjs` no toca nada. Una columna nueva, un rubro nuevo o un grupo nuevo después de una actualización romperían "Show table" o un gráfico en inglés con el armado en verde. Hay que controlar en `ingles.py`, al armar, cada encabezado y cada texto de las tablas de la página contra `columnas` y `valores`, donde el modo tolerante lo maneja.
-  - Lo que el recorrido no abrió: el contenido de "Download image", la hoja de impresión, los mensajes de falla, el teclado y el movimiento reducido en `/en/`.
+- **Pendiente** (después del paso 4): la ficha de la provincia elegida en la barra corta "Buenos Aires Prov." en el celular, como el castellano corta los nombres largos. Lo que ninguna prueba abre todavía en `/en/`: el contenido de "Download image", la hoja de impresión, los mensajes de falla, el teclado y el movimiento reducido.
+
+**Cómo quedó armado (paso 4, 28 de noviembre de 2026)**: las pruebas de `/en/`. Revisado por el asesor antes de empezar.
+
+- **Al armar, en `ingles.py`**: lo que antes solo fallaba en el navegador del lector se controla al armar.
+  - Cada columna y cada texto de las tablas de las fichas de la página (los CSV de su pie) tiene que tener su inglés. Los patrones de las columnas con un año ("promedio_2011") pasaron a `"columnas_patrones"` de `textos.json`, los mismos para Python y para la página.
+  - Cada período del resumen que lee la página (`"resumen"` de la página, con `"nuevos.ex_*"` para leer solo esas claves) tiene que entenderse.
+  - El inglés viejo de lo que escribe el código: `scripts/en/huellas.json` guarda la huella del castellano de la parte de cada página, de cada entrada de `datina.js` que el inglés reemplaza (`"js"` de la página) y de las funciones del núcleo que copia `EN.f`. Si el castellano cambia, hay inglés viejo. Después de poner al día el inglés, `python scripts/ingles.py --anotar` anota las huellas nuevas.
+  - **El inglés viejo ahora frena el armado** (antes era un aviso al final), salvo en la actualización automática.
+- **`scripts/prueba_ingles.py`**, sin Chrome y en segundos:
+  - Los 97 períodos del resumen dan lo mismo en `periodo()` y en `EN.per`.
+  - Rompe a propósito cada control del armado (una columna, un valor, un período y un castellano que cambió) y mira que frene, y que con los datos de hoy pase.
+  - Busca las palabras de la regla 2 y los términos fuera del glosario (regla 6) en los textos fuente: `textos.json` y los textos de `scripts/en/*.js`. Así cubre también las vistas que nadie abre.
+- **`scripts/prueba_ingles_paginas.mjs`**, en Chrome, unos 2 minutos por página. Recorre cada página en inglés, sin provincia y con Buenos Aires, y su gemela en castellano: cada vista, "Ver tabla", los cuadros, "En cifras" y la lupa, con movimiento reducido. Frena con:
+  - un error, un pedido fallido o un enlace a un archivo que no existe;
+  - castellano a la vista: un texto igual en las dos páginas, o uno con palabras que solo son castellanas, sacando los lugares de las tablas, las siglas y los nombres propios de `PROPIOS`;
+  - cifras distintas en la vista inicial de cada ficha (la destacada, los rótulos del gráfico y "Ver tabla", leídas con el formato de cada idioma);
+  - CABA, `lang` que no es `en` o un gráfico sin su nombre en inglés.
+
+  Probada contra la página mezclada de antes del paso 3: frena con 355 problemas. Con 55 páginas tardaría casi dos horas: cuando el alcance crezca, conviene repartirla en varias máquinas del flujo o recorrer las vistas de a una ficha por página.
+- **Las pruebas que ya había miran también `sitio/en/`**:
+  - Navegación: la barra, los menús y el pie llevan a los mismos lugares que en la gemela castellana, en el mismo orden.
+  - Metadatos: `lang`, título y descripción propios, y los enlaces resueltos desde `sitio/en/`. Con `"ingles"` apagado, también `noindex`, nada para compartir y ninguna mención en el sitemap, en `llms.txt` ni en una página castellana.
+  - Encabezados: un h1.
+  - 320 píxeles.
+  - Peso: `--guardar-nuevas` anota solo las páginas nuevas, sin tocar lo anotado.
+
+  Cada control se probó rompiendo la página a propósito.
+- **03 y la actualización automática**: lo que navegación, metadatos y encabezados encuentran en el inglés frena el armado de los PR, pero en la actualización automática (`DATINA_INGLES_TOLERANTE`) queda como aviso: el castellano se publica igual. Las dos pruebas nuevas corren en cada PR (`pruebas.yml`) y no en la actualización.
+- `CLAUDE.md` y `.claude/rules/pruebas.md` nombran `scripts/ingles.py`, `scripts/en/` y las pruebas nuevas.
 
 Lo que el mapa mostró que hay que cuidar:
 

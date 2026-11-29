@@ -40,6 +40,12 @@ scripts/partes/                desde el 24 de noviembre de 2026 (plan técnico, 
                                TX en textosParte, que las escribe en su lugar). Los textos de TX que lee la lupa y los de LEAD quedan en datina.js
 scripts/imagen_social.py       la imagen al compartir de cada página (og:image, sitio/og/): 03 la dibuja con Pillow y Roboto Flex (scripts/fuentes/), solo si cambió lo que lleva
 scripts/pruebas_datos.py       pruebas de los datos: si fallan, no se arma ni se publica
+scripts/ingles.py              desde el 28 de noviembre de 2026, la edición en inglés (docs/roadmap/INGLES.md): 03 la llama al final y arma sitio/en/ desde
+                               las páginas castellanas en memoria. Los textos fijos en inglés están en scripts/en/textos.json (con la huella del castellano),
+                               lo que escribe el código en scripts/en/nucleo.js y scripts/en/partes/<página>.js, y las huellas del castellano de lo que
+                               escribe el código en scripts/en/huellas.json (python scripts/ingles.py --anotar). Apagada para el público ("ingles": false
+                               en datos/manual/sitio.json: noindex y sin enlaces). Si falla en la actualización automática, el castellano se publica igual.
+                               En castellano, los textos fijos de la interfaz de datina.js pasan por tr() y dan el mismo texto
 scripts/relaciones.py          arma el Explorador de relaciones (relaciones.html) desde datos/manual/relaciones.json y lo valida
 scripts/catalogo.py            arma la lista del Catálogo de datos (catalogo.html) y valida que cada tabla publicada tenga dónde se usa (datos/manual/catalogo.json).
                                Desde el 13 de noviembre de 2026 da también lo de sitio/datos/catalogo.json (03 lo escribe): una entrada por tabla con sus
