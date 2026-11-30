@@ -1135,6 +1135,51 @@ await q.tamano(1280, 900);
   await q.tamano(1280, 900);
   q.errores.slice(antes).forEach(e => problemas.push(`Salud democrática: ${e}`));
 }
+// Mapa de creencias (29 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md): las dos vistas, las cinco preguntas, cada encuesta en su
+// panel (Pew en dos), Latinobarómetro 2020 hueco y con su nota, las zonas con su mapa, las regiones del INDEC y del CEIL-CONICET, "Ver tabla",
+// la dirección, las flechas en V-Dem, el enlace a Salud democrática y 390 píxeles
+{
+  const antes = q.errores.length, P = "mapa-de-creencias.html";
+  const MC = `JSON.stringify({vista: document.getElementById("mc").dataset.vista, kpis: document.querySelectorAll("#mc-kpis .rt-kpi").length,
+    paneles: document.querySelectorAll("#mc-graf .sd-panel").length, puntos: document.querySelectorAll("#mc-graf .sd-punto").length, huecos: document.querySelectorAll("#mc-graf .sd-hueco").length,
+    fuentes: document.querySelectorAll("#mc-fuentes button").length, zonas: document.querySelectorAll("#mc-zonas li").length, mapa: document.querySelectorAll("#mc-mapa path.sd-zona").length,
+    sub: document.getElementById("mc-lado-sub").textContent, frase: document.getElementById("mc-frase").innerText, nota: document.getElementById("mc-nota-punto").textContent,
+    regiones: document.querySelectorAll("#mc-reg tbody tr").length, regOculta: document.getElementById("mc-reg").closest("section").hidden, banda: document.querySelectorAll("#mc-graf .sd-banda").length,
+    tabla: !document.getElementById("mc-tabla-caja").hidden, filas: document.querySelectorAll("#mc-tabla tbody tr").length, notas: document.querySelectorAll("#mc-notas .sd-nota").length,
+    selOculto: document.getElementById("mc-ind-caja").hidden, salud: !!document.querySelector('#mapa-de-creencias a[href="salud-democratica"]'), dir: location.search,
+    ocupado: document.getElementById("mc").getAttribute("aria-busy"), ancho: document.documentElement.scrollWidth - document.documentElement.clientWidth})`;
+  const mc = async () => JSON.parse((await q.eval(MC)).replace(/\\u00a0| /g, " "));
+  const tocar = async s => { await q.eval(`document.querySelector(${JSON.stringify(s)}).click()`); await espera(450); };
+  const elegir = async v => { await q.eval(`(() => { const s = document.getElementById("mc-ind"); s.value = ${JSON.stringify(v)}; s.dispatchEvent(new Event("change")); })()`); await espera(600); };
+  await q.ir(B + "mapa-de-creencias", 2500);
+  let r = await mc();
+  if (r.vista !== "encuestas" || r.kpis !== 4 || r.paneles !== 5 || r.puntos < 40 || r.huecos !== 1 || r.ocupado !== "false" || !/se declaró católico/.test(r.frase) || !/también baja .* más que el margen/.test(r.frase) || r.notas !== 2 || !r.salud)
+    problemas.push(`${P}: la vista inicial sin sus tarjetas, sus cinco paneles, el punto hueco, su texto, sus notas o el enlace a Salud democrática (${JSON.stringify(r).slice(0, 240)})`);
+  if (r.zonas !== 4 || r.mapa !== 5 || r.fuentes !== 3 || r.regiones !== 14) problemas.push(`${P}: las zonas, el mapa, las encuestas o las regiones del INDEC y del CEIL-CONICET no están (${r.zonas}, ${r.mapa}, ${r.fuentes}, ${r.regiones})`);
+  await elegir("religion_muy_importante"); r = await mc();
+  if (r.paneles !== 2 || r.kpis !== 4 || r.fuentes !== 1 || !r.regOculta || r.dir !== "?pregunta=religion_muy_importante") problemas.push(`${P}: la importancia de la religión no trae los dos paneles de Pew o deja las regiones (${r.paneles}, ${r.kpis}, ${r.fuentes}, ${r.regOculta}, ${r.dir})`);
+  // la frase no da dirección a una serie de un solo punto (la encuesta de religión de Pew de 2013-14, que Pew dice que no se compara)
+  if (/Pew \(religión\)/.test(r.frase)) problemas.push(`${P}: la frase da una dirección a la serie de un solo punto (${r.frase})`);
+  await elegir("confianza_iglesia"); r = await mc();
+  if (r.paneles !== 2 || r.fuentes !== 2 || r.regiones !== 7) problemas.push(`${P}: la confianza en la Iglesia no trae Latinobarómetro y LAPOP (${r.paneles}, ${r.fuentes}, ${r.regiones})`);
+  await elegir("catolicos"); await tocar('#mc-fuentes [data-f="Pew"]'); r = await mc();
+  if (!/^Pew/.test(r.sub) || r.zonas !== 4 || r.dir !== "?encuesta=Pew") problemas.push(`${P}: elegir Pew no cambia las zonas o la dirección (${r.sub}, ${r.dir})`);
+  // con el teclado: el punto hueco dice su cifra y por qué está en duda (el foco necesita la página al frente en Chrome sin ventana)
+  await q.send("Page.bringToFront");
+  await q.eval(`document.querySelector("#mc-graf .sd-hueco").focus()`); await espera(200); r = await mc();
+  if (!/%/.test(r.nota) || !/en duda/.test(r.nota)) problemas.push(`${P}: el foco en el punto hueco no dice su cifra ni por qué está en duda (${r.nota})`);
+  await tocar("#mc-ver-tabla"); r = await mc();
+  if (!r.tabla || r.filas < 40) problemas.push(`${P}: "Ver tabla" no abre la tabla del gráfico (${r.tabla}, ${r.filas})`);
+  await tocar('#mapa-de-creencias [data-vista="libertad"]'); r = await mc();
+  if (r.vista !== "libertad" || r.kpis !== 4 || r.banda !== 1 || r.zonas < 2 || !r.selOculto || r.dir !== "?vista=libertad" || !/libertad de religión/.test(r.frase) || !/Pew ubica/.test(r.frase))
+    problemas.push(`${P}: la vista de libertad sin su línea, su banda, los expertos, las tarjetas de Pew o su texto (${JSON.stringify(r).slice(0, 240)})`);
+  await q.eval(`document.querySelector("#mc-graf rect[tabindex]").focus()`); await tecla("ArrowLeft"); await espera(200); r = await mc();
+  if (!/^\d{4}: .*expertos/.test(r.nota)) problemas.push(`${P}: las flechas sobre el gráfico de V-Dem no dicen el valor y los expertos del año (${r.nota})`);
+  await q.tamano(390, 844); await q.ir(B + "mapa-de-creencias?pregunta=sin_religion", 2500); r = await mc();
+  if (r.ancho > 0 || r.paneles !== 5) problemas.push(`${P} en 390 píxeles: se corre de costado o no abre lo que dice la dirección (${r.ancho}, ${r.paneles})`);
+  await q.tamano(1280, 900);
+  q.errores.slice(antes).forEach(e => problemas.push(`Mapa de creencias: ${e}`));
+}
 // "Límites de estos datos" (pedido del autor del 26 de noviembre de 2026: "Qué no dice este dato" no se entendía y llevaba a confusión): un
 // desplegable cerrado al llegar, con su nombre, que se abre con el teclado, en los siete lugares donde está armado distinto: artículo, cruce,
 // Corte Suprema, Elecciones por mesa, Diagnóstico, Rutas comerciales y Migración interna. En los artículos y la Corte va en "Fuentes y metodología", y en el
@@ -1148,7 +1193,7 @@ const LIMITES = `(() => {
 })()`;
 const LIMITES_PAG = {"a-salario-real.html": "Límites de estos datos", "a-alquiler-pobreza.html": "Límites de estos datos", "corte-suprema.html": "Límites de estos datos",
   "mesas.html": "Límites de estos datos", "diagnostico.html": "Límites de este diagnóstico", "rutas.html": "Límites de estos datos",
-  "migracion-interna.html": "Límites de estos datos", "salud-democratica.html": "Límites de estos datos"};
+  "migracion-interna.html": "Límites de estos datos", "salud-democratica.html": "Límites de estos datos", "mapa-de-creencias.html": "Límites de estos datos"};
 await q.tamano(1280, 900);
 for (const [pag, nombre] of Object.entries(LIMITES_PAG)) {
   await q.ir(B + pag, 1500);

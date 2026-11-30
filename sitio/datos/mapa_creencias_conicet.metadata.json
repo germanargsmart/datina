@@ -1,0 +1,55 @@
+{
+ "tabla": "mapa_creencias_conicet.csv",
+ "titulo": "¿Cómo cambió la religión en cada región según el CEIL-CONICET?",
+ "descripcion": "Católicos, evangélicos y sin filiación religiosa en el país y en seis regiones, en las encuestas del CEIL-CONICET de 2008 y 2019",
+ "seccion": "Mapa de creencias",
+ "ficha": "https://datina.com.ar/mapa-de-creencias",
+ "fuente": "CEIL-CONICET, Primera y Segunda Encuesta sobre Creencias y Actitudes Religiosas en la Argentina (Mallimaci, Esquivel y Giménez Béliveau, 2020, tablas 6 y 7)",
+ "organismos": [],
+ "actualizacion": "Se actualiza cuando el CEIL-CONICET publica una encuesta nueva.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "2008 a 2019",
+ "anio_desde": 2008,
+ "anio_hasta": 2019,
+ "filas": 42,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "2008 a 2019"
+  },
+  {
+   "nombre": "region",
+   "tipo": "Texto",
+   "valores": "7 valores distintos"
+  },
+  {
+   "nombre": "indicador",
+   "tipo": "Texto",
+   "valores": "catolicos, evangelicos, sin_religion"
+  },
+  {
+   "nombre": "porcentaje",
+   "tipo": "Número",
+   "valores": "1,8 a 91,7"
+  },
+  {
+   "nombre": "lugar",
+   "tipo": "Texto",
+   "valores": "tabla 6, tabla 7"
+  },
+  {
+   "nombre": "nota",
+   "tipo": "Texto",
+   "valores": "9 valores distintos (29 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Cubre localidades de 5.000 habitantes o más y no da márgenes. Sus regiones (AMBA, Centro, NEA, NOA, Cuyo y Patagonia) no son las del INDEC ni las zonas de Pew. Donde la tabla 5 del artículo da otra cifra que la tabla 7, la columna nota lo dice.",
+ "origen": [],
+ "licencia": "Cifras publicadas por el CEIL-CONICET (Mallimaci, Esquivel y Giménez Béliveau, 2020, Sociedad y Religión), con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0), citando a sus autores",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cómo cambió la religión en cada región según el CEIL-CONICET? Con datos de CEIL-CONICET, Primera y Segunda Encuesta sobre Creencias y Actitudes Religiosas en la Argentina (Mallimaci, Esquivel y Giménez Béliveau, 2020, tablas 6 y 7). https://datina.com.ar/mapa-de-creencias. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.redalyc.org/journal/3872/387266813004/387266813004.pdf",
+ "datos_actualizados": "23/11/2026"
+}

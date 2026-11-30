@@ -677,6 +677,76 @@
     "archivo": "scripts/democracia_sitio.py",
     "contiene": "\"salud_democratica_vdem\": [{"
    }
+  },
+  "mapa_creencias_encuestas": {
+   "en": [
+    "mapa-de-creencias"
+   ],
+   "titulo": "¿Cuántos argentinos se dicen católicos, evangélicos o sin religión?",
+   "sub": "Religión declarada, confianza en la Iglesia e importancia de la religión en Latinobarómetro, LAPOP, Pew y el CEIL-CONICET, por año, con su margen",
+   "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno, y las cifras publicadas por el CEIL-CONICET y por Pew",
+   "frecuencia": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+   "nota": "Cada encuesta pregunta y cuenta distinto: no se comparan en nivel. La columna serie separa las encuestas de primavera de Pew, la serie Pew, de sus encuestas de religión, la serie Pew (religión). Sin religión es \"ninguna\", ateos y agnósticos en las tres encuestas. en_duda marca la oleada 2020 de Latinobarómetro en las preguntas de religión. La columna nota aclara cada cambio de método.",
+   "evidencia": {
+    "archivo": "scripts/democracia_sitio.py",
+    "contiene": "\"mapa_creencias_encuestas\": d("
+   }
+  },
+  "mapa_creencias_zonas": {
+   "en": [
+    "mapa-de-creencias"
+   ],
+   "titulo": "¿Cambia la religión entre las zonas del país?",
+   "sub": "Católicos, sin religión, evangélicos, confianza en la Iglesia e importancia de la religión en el AMBA, el Centro, el Norte y el Sur, por período, en tres encuestas",
+   "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno",
+   "frecuencia": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+   "nota": "Las zonas son las cuatro de Pew: el Norte junta el Noroeste y el Noreste, y el Sur, Cuyo y la Patagonia. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años (pais_mismos_anios).",
+   "evidencia": {
+    "archivo": "scripts/democracia_sitio.py",
+    "contiene": "\"mapa_creencias_zonas\": d("
+   }
+  },
+  "mapa_creencias_regiones": {
+   "en": [
+    "mapa-de-creencias"
+   ],
+   "titulo": "¿Cambia la religión entre las regiones del país?",
+   "sub": "Católicos, sin religión, evangélicos y confianza en la Iglesia en las seis regiones del INDEC, por período, en Latinobarómetro",
+   "fuente": "Latinobarómetro, calculado por Datina con los microdatos de cada oleada",
+   "frecuencia": "Se actualiza cuando Latinobarómetro publica una oleada nueva con microdatos.",
+   "nota": "La muestra de Latinobarómetro no está diseñada por región: se juntan oleadas y cada región se compara con el país en sus mismas oleadas. La oleada 2020 queda fuera de las regiones. La columna provincias dice de dónde salen los casos de cada celda.",
+   "evidencia": {
+    "archivo": "scripts/democracia_sitio.py",
+    "contiene": "\"mapa_creencias_regiones\": d("
+   }
+  },
+  "mapa_creencias_conicet": {
+   "en": [
+    "mapa-de-creencias"
+   ],
+   "titulo": "¿Cómo cambió la religión en cada región según el CEIL-CONICET?",
+   "sub": "Católicos, evangélicos y sin filiación religiosa en el país y en seis regiones, en las encuestas del CEIL-CONICET de 2008 y 2019",
+   "fuente": "CEIL-CONICET, Primera y Segunda Encuesta sobre Creencias y Actitudes Religiosas en la Argentina (Mallimaci, Esquivel y Giménez Béliveau, 2020, tablas 6 y 7)",
+   "frecuencia": "Se actualiza cuando el CEIL-CONICET publica una encuesta nueva.",
+   "nota": "Cubre localidades de 5.000 habitantes o más y no da márgenes. Sus regiones (AMBA, Centro, NEA, NOA, Cuyo y Patagonia) no son las del INDEC ni las zonas de Pew. Donde la tabla 5 del artículo da otra cifra que la tabla 7, la columna nota lo dice.",
+   "evidencia": {
+    "archivo": "scripts/democracia_sitio.py",
+    "contiene": "\"mapa_creencias_conicet\": sorted("
+   }
+  },
+  "mapa_creencias_libertad": {
+   "en": [
+    "mapa-de-creencias"
+   ],
+   "titulo": "¿Hay libertad de religión en la Argentina?",
+   "sub": "Libertad de religión de V-Dem en la escala de la pregunta, de 0 a 4, por año, con su banda, el promedio de los expertos y cuántos contestaron, y los dos índices de restricciones a la religión de Pew",
+   "fuente": "V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0, y Pew Research Center",
+   "frecuencia": "V-Dem publica una versión nueva cada marzo.",
+   "nota": "v2clrelig_osp va de 0 (no se respeta) a 4 (plenamente). v2clrelig_mean es el promedio de las respuestas de los expertos sin el modelo, y v2clrelig_nr cuántos contestaron. Los índices de Pew van de 0 a 10 y son cifras leídas en sus gráficos.",
+   "evidencia": {
+    "archivo": "scripts/democracia_sitio.py",
+    "contiene": "\"mapa_creencias_libertad\": libertad"
+   }
   }
  }
 }

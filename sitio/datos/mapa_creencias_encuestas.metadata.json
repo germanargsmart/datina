@@ -1,0 +1,80 @@
+{
+ "tabla": "mapa_creencias_encuestas.csv",
+ "titulo": "¿Cuántos argentinos se dicen católicos, evangélicos o sin religión?",
+ "descripcion": "Religión declarada, confianza en la Iglesia e importancia de la religión en Latinobarómetro, LAPOP, Pew y el CEIL-CONICET, por año, con su margen",
+ "seccion": "Mapa de creencias",
+ "ficha": "https://datina.com.ar/mapa-de-creencias",
+ "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno, y las cifras publicadas por el CEIL-CONICET y por Pew",
+ "organismos": [],
+ "actualizacion": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1995 a 2025",
+ "anio_desde": 1995,
+ "anio_hasta": 2025,
+ "filas": 154,
+ "columnas": [
+  {
+   "nombre": "serie",
+   "tipo": "Texto",
+   "valores": "CONICET, LAPOP, Latinobarómetro, Pew, Pew (religión)"
+  },
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1995 a 2025"
+  },
+  {
+   "nombre": "indicador",
+   "tipo": "Texto",
+   "valores": "catolicos, confianza_iglesia, evangelicos, religion_muy_importante, sin_religion"
+  },
+  {
+   "nombre": "porcentaje",
+   "tipo": "Número",
+   "valores": "3,17 a 86,58"
+  },
+  {
+   "nombre": "margen",
+   "tipo": "Número",
+   "valores": "0,99 a 5,28 (9 celdas vacías)"
+  },
+  {
+   "nombre": "casos",
+   "tipo": "Número",
+   "valores": "800 a 1.521 (9 celdas vacías)"
+  },
+  {
+   "nombre": "universo",
+   "tipo": "Texto",
+   "valores": "15 valores distintos"
+  },
+  {
+   "nombre": "modo",
+   "tipo": "Texto",
+   "valores": "cara a cara"
+  },
+  {
+   "nombre": "nota",
+   "tipo": "Texto",
+   "valores": "7 valores distintos (139 celdas vacías)"
+  },
+  {
+   "nombre": "doi",
+   "tipo": "Texto",
+   "valores": "7 valores distintos (136 celdas vacías)"
+  },
+  {
+   "nombre": "en_duda",
+   "tipo": "Texto",
+   "valores": "sí (151 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Cada encuesta pregunta y cuenta distinto: no se comparan en nivel. La columna serie separa las encuestas de primavera de Pew, la serie Pew, de sus encuestas de religión, la serie Pew (religión). Sin religión es \"ninguna\", ateos y agnósticos en las tres encuestas. en_duda marca la oleada 2020 de Latinobarómetro en las preguntas de religión. La columna nota aclara cada cambio de método.",
+ "origen": [],
+ "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Las cifras del CEIL-CONICET son las publicadas en Sociedad y Religión, con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántos argentinos se dicen católicos, evangélicos o sin religión? Con datos de Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno, y las cifras publicadas por el CEIL-CONICET y por Pew. https://datina.com.ar/mapa-de-creencias. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.latinobarometro.org/",
+ "datos_actualizados": "23/11/2026"
+}

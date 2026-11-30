@@ -36,9 +36,10 @@
   const kpi = (t, cifra, sub) => `<div class="rt-kpi"><p class="rt-k-tit">${t}</p><p class="rt-k-cifra${/^\d|^−|^\+/.test(cifra) ? "" : " rt-k-txt"}">${cifra}</p><p class="rt-k-sub">${sub}</p></div>`;
 
   // ---- los puntos de una encuesta: el margen en cada uno, el asterisco de la aclaración y la cifra del último
-  function marcas(g, s, x, y, f, mostrar, nombre = f) {
+  // sinLinea: dos mediciones que la fuente dice que no se comparan van sin la línea que las une
+  function marcas(g, s, x, y, f, mostrar, nombre = f, sinLinea = false) {
     const c = COLOR[f];
-    if (s.length > 1) g.append("path").attr("class", "sd-linea").attr("stroke", c).attr("d", d3.line().x(d => x(d.a)).y(d => y(d.v))(s));
+    if (s.length > 1 && !sinLinea) g.append("path").attr("class", "sd-linea").attr("stroke", c).attr("d", d3.line().x(d => x(d.a)).y(d => y(d.v))(s));
     g.selectAll(null).data(s.filter(d => d.m)).join("line").attr("class", "sd-margen").attr("stroke", c)
       .attr("x1", d => x(d.a)).attr("x2", d => x(d.a)).attr("y1", d => y(Math.min(100, d.v + d.m))).attr("y2", d => y(Math.max(0, d.v - d.m)));
     const texto = d => `${nombre}, ${d.a}: ${pct(d.v)}${d.m ? `, con un margen de ${puntos(d.m)}` : ""}.${d.nota ? " " + d.nota + "." : ""}`;
@@ -50,7 +51,7 @@
     const u = ultimo(s);
     g.append("text").attr("class", "sd-etq").attr("x", x(u.a) + 8).attr("y", y(u.v) + 4).text(pct(u.v));
   }
-  // ---- un panel por encuesta, con el mismo eje de años: cada item es {f (el color), nombre, s (la serie), q (la pregunta), base}
+  // ---- un panel por encuesta, con el mismo eje de años: cada item es {f (el color), nombre, s (la serie), q (la pregunta), base, sinLinea}
   function paneles(graf, items, mostrar) {
     const W = graf.clientWidth || 600, chico = W < 520, h = 190, m = {l: 36, r: 42, t: 58, b: 8};
     const todas = items.flatMap(it => it.s), desde = d3.min(todas, d => d.a), hasta = d3.max(todas, d => d.a);
@@ -70,7 +71,7 @@
         svg.append("line").attr("class", "sd-reja").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v));
         svg.append("text").attr("class", "sd-eje").attr("x", m.l - 6).attr("y", y(v) + 4).attr("text-anchor", "end").text(v + "%");
       });
-      marcas(svg.append("g"), s, x, y, f, mostrar, nombre);
+      marcas(svg.append("g"), s, x, y, f, mostrar, nombre, it.sinLinea);
       if (ult) svg.append("g").attr("class", "sd-eje").attr("transform", `translate(0,${h + 4})`).call(d3.axisBottom(x).ticks(chico ? 4 : 8).tickFormat(d3.format("d")).tickSize(0)).call(g => g.select(".domain").remove());
       const notas = s.filter(d => d.nota);
       if (notas.length) caja.append("p").attr("class", "sd-notas-panel").text(notas.map(d => `* ${d.a}: ${d.nota}.`).join(" "));
