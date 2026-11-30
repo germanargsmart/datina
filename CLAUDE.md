@@ -69,6 +69,10 @@ scripts/elecciones_jurisdiccion.py desde el 7 de noviembre de 2026, los gobernad
                                se corre después de los cinco anteriores (docs/roadmap/ELECCIONES_PROVINCIAS.md)
 scripts/elecciones_oficiales.py desde el 15 de noviembre de 2026, 03 lo corre en cada armado: los resultados oficiales por jurisdicción de esa herramienta,
                                en cinco tablas del Catálogo (elecciones_oficiales_*) para el MCP y la API. Qué entra y qué no: docs/ia/MCP.md
+scripts/sepa_captura.py        desde el 29 de noviembre de 2026, la captura de los precios de supermercados de SEPA (Precios Claros): baja los siete ZIP
+                               de la última semana y guarda de cada día un resumen reducido. El portal bloquea a GitHub Actions: lo corre scripts/sepa_local.py
+                               desde la computadora del autor, con la tarea programada de scripts/sepa_tarea.ps1, y lo sube a una release de GitHub por semana
+                               (sepa-AAAA-Www). Nada de eso queda en el repositorio: docs/roadmap/SEPA.md
 scripts/rutas.js               desde el 23 de noviembre de 2026, la herramienta Rutas comerciales (rutas.html), aparte de datina.js. 02 publica su tabla
                                (rutas_exportaciones.csv: lo exportado por subrubro y país, de la API del INDEC, con la salida y el camino de cada fila) y 03
                                arma sitio/datos/rutas.json con scripts/rutas_sitio.py. Los recorridos por mar los calculó una vez scripts/rutas_mar.py:
