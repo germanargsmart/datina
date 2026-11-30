@@ -1,0 +1,151 @@
+"""
+Prueba de la captura de SEPA (scripts/sepa_captura.py, 29 de noviembre de 2026), sin red: arma ZIP de juguete con la misma forma que los
+del portal (una carpeta con la fecha, un ZIP por comercio adentro, uno vacío, BOM, la línea final de "Última actualización" y un salto
+de línea dentro de la latitud) y controla lo que se guarda. Uso: python scripts/prueba_sepa_captura.py. La corre pruebas.yml.
+"""
+import io, json, pathlib, sys, tempfile, zipfile
+
+import pandas as pd
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import sepa_captura as sc
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+BOM = "﻿"
+ENC_COM = "id_comercio|id_bandera|comercio_cuit|comercio_razon_social|comercio_bandera_nombre|comercio_bandera_url|comercio_ultima_actualizacion|comercio_version_sepa"
+ENC_SUC = ("id_comercio|id_bandera|id_sucursal|sucursales_nombre|sucursales_tipo|sucursales_calle|sucursales_numero|sucursales_latitud|"
+           "sucursales_longitud|sucursales_observaciones|sucursales_barrio|sucursales_codigo_postal|sucursales_localidad|sucursales_provincia|"
+           "sucursales_lunes_horario_atencion")
+ENC_PROD = ("id_comercio|id_bandera|id_sucursal|id_producto|productos_ean|productos_descripcion|productos_cantidad_presentacion|"
+            "productos_unidad_medida_presentacion|productos_marca|productos_precio_lista|productos_precio_referencia|productos_cantidad_referencia|"
+            "productos_unidad_medida_referencia|productos_precio_unitario_promo1|productos_leyenda_promo1|productos_precio_unitario_promo2|"
+            "productos_leyenda_promo2")
+PIE = "\n \nÚltima actualización: 2026-11-29T09:30:00-03:00\n"
+
+
+def csv(enc, filas, bom=True, pie=PIE):
+    return ((BOM if bom else "") + enc + "\n" + "\n".join(filas) + pie).encode("utf-8")
+
+
+def interno(com, suc, prod):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("comercio.csv", com)
+        z.writestr("sucursales.csv", suc)
+        z.writestr("productos.csv", prod)
+    return b.getvalue()
+
+
+def comercio6(precio_coca="6518.65"):
+    """Comercio 6: dos sucursales en Jujuy (una con la latitud partida en dos líneas) y una en Salta."""
+    com = csv(ENC_COM, ["6|1|30578411174|Alberdi S.A.|Supermercados Comodin|http://x|2026-11-29T09:30:00-03:00|1.0"])
+    suc = csv(ENC_SUC, ["6|1|1|Comodin 1|Hipermercado|Necochea|445|-24.183838\n|-65.304235\n| |Centro|4600|San Salvador de Jujuy|AR-Y|08:00 a 22:00",
+                        "6|1|2|Comodin 2|Supermercado|Güemes|1178|-24.18|-65.30||Centro|4600|San Salvador de Jujuy|ar-y|08:00 a 22:00",
+                        "6|1|3|Comodin 3|Supermercado|Belgrano|10|-24.79|-65.41||Centro|4400|Salta|AR-A|08:00 a 22:00",
+                        "6|1|4|Comodin 4|Supermercado|X|1|0|0||||Ninguna|ZZ|08:00 a 22:00"])
+    prod = csv(ENC_PROD, [f"6|1|1|7790895006418|1|Gaseosa Coca Cola x 3 Lt|3|L|COCA COLA|{precio_coca}|2172.88|1|L||||",
+                          "6|1|2|7790895006418|1|Gaseosa Coca Cola x 3 Lt|3|L|COCA COLA|7000.00|2333.33|1|L|5000.00|2x1|4000|Tarjeta",
+                          "6|1|3|7790895006418|1|Gaseosa Coca Cola x 3 Lt|3|L|COCA COLA|6800.00|2266.66|1|L||||",
+                          "6|1|1|0000000023897|0|AFEITADORA BIC\nCOMFORT 3|1.00|unidad| |820.00|820.00|1|unidad||||",
+                          "6|1|1|7791293043814|1|Deo Axe Apollo x 97 Gr|97|GR|AXE|0|0|1|KG||||",
+                          "6|1|4|7791293043814|1|Deo Axe Apollo x 97 Gr|97|GR|AXE|3799.99|39175.15|1|KG||||",
+                          "6|1|1|7791293043814|1|fila con un campo de más|97|GR|AXE|1|1|1|KG|||||||"])
+    return interno(com, suc, prod)
+
+
+def comercio4(precio="5000.00", hora="09"):
+    com = csv(ENC_COM, [f"4|1|30537679855|ESTACION LIMA S.A.|ESTACION LIMA S.A.||2026-11-28T{hora}:00:04-03:00|1.0"], pie="\n \nUltima actualizacion: x\n")
+    suc = csv(ENC_SUC, ["4|1|289|LIMA|Autoservicio|LIMA|899|-34.617902|-58.38147||Monserrat|C1073AAQ|CAPITAL FEDERAL|AR-C|00:00 a 24:00"], bom=False)
+    prod = csv(ENC_PROD, [f"4|1|289|7791813434412|1|7UP FREE PET X 1.5L|1.00|unidad| |{precio}|{precio}|1|unidad||||"])
+    return interno(com, suc, prod)
+
+
+def dia(ruta, fecha, internos):
+    with zipfile.ZipFile(ruta, "w", zipfile.ZIP_STORED) as z:
+        z.writestr(f"{fecha}/", b"")
+        for nombre, datos in internos:
+            z.writestr(f"{fecha}/{nombre}", datos)
+
+
+fallas = []
+
+
+def control(cond, que):
+    print(("ok    " if cond else "FALLA ") + que)
+    if not cond:
+        fallas.append(que)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    # día bueno: un ZIP vacío, el comercio 6 y el comercio 4 dos veces (vale el último archivo, que trae otro precio)
+    dia(t / "domingo.zip", "2026-11-29", [("sepa_2_comercio-sepa-36_2026-11-29_01-05-07.zip", b""),
+                                          ("sepa_2_comercio-sepa-6_2026-11-29_01-05-07.zip", comercio6()),
+                                          ("sepa_1_comercio-sepa-4_2026-11-29_08-05-10.zip", comercio4("4000.00", "08")),
+                                          ("sepa_1_comercio-sepa-4_2026-11-29_09-05-10.zip", comercio4("5000.00", "09"))])
+    dia(t / "sabado.zip", "2026-11-28", [("sepa_2_comercio-sepa-6_2026-11-28_01-05-07.zip", comercio6("6000.00")),
+                                         ("sepa_1_comercio-sepa-4_2026-11-28_09-05-10.zip", comercio4())])
+    # día corto: solo el comercio 4 (una fila contra las nueve de los otros dos días)
+    dia(t / "viernes.zip", "2026-11-27", [("sepa_1_comercio-sepa-4_2026-11-27_09-05-10.zip", comercio4())])
+
+    salida = t / "salida"
+    codigo = sc.main(["--salida", str(salida), "--zip", str(t / "domingo.zip"), "--zip", str(t / "sabado.zip"),
+                      "--zip", str(t / "viernes.zip")])
+    control(codigo == 1, "un día corto deja la corrida en rojo")
+    control(not (salida / "precios_2026-11-27.parquet").exists(), "el día corto no se guarda")
+    control((salida / "precios_2026-11-28.parquet").exists(), "los días buenos se guardan aunque haya uno corto")
+
+    p = pd.read_parquet(salida / "precios_2026-11-29.parquet")
+    coca = p[(p.id_producto == "7790895006418") & (p.codigo_indec == "38")]
+    control(len(coca) == 1 and abs(coca.precio_lista.iloc[0] - (6518.65 + 7000) / 2) < 1e-6,
+            "la mediana de las sucursales de Jujuy (AR-Y y ar-y son Jujuy, 38)")
+    control(len(coca) == 1 and coca.precio_lista_min.iloc[0] == 6518.65 and coca.precio_lista_max.iloc[0] == 7000 and coca.sucursales.iloc[0] == 2,
+            "el mínimo, el máximo y las sucursales")
+    control(len(coca) == 1 and coca.promo1.iloc[0] == 5000 and coca.sucursales_promo1.iloc[0] == 1, "promo1 solo donde la hay")
+    control(set(p.columns) >= {"precio_lista", "promo1"} and "promo2" not in " ".join(p.columns), "promo2 no se guarda")
+    control(p[(p.id_producto == "7790895006418") & (p.codigo_indec == "66")].precio_lista.tolist() == [6800.0], "Salta (AR-A) es 66")
+    bic = p[p.id_producto == "0000000023897"]
+    control(len(bic) == 1 and not bic.es_ean.iloc[0], "un código propio del comercio queda con es_ean falso")
+    control(p[p.id_producto == "7791293043814"].empty, "un precio 0 y una sucursal sin provincia conocida no entran")
+    lima = p[p.id_comercio == "4"]
+    control(lima.codigo_indec.tolist() == ["02"] and lima.precio_lista.tolist() == [5000.0], "CABA es 02 y vale el último archivo del comercio")
+    control(not p.duplicated(sc.CLAVE).any(), "ninguna clave repetida")
+
+    s = pd.read_parquet(salida / "sucursales_2026-11-29.parquet")
+    uno = s[(s.id_comercio == "6") & (s.id_sucursal == "1")]
+    control(len(uno) == 1 and abs(uno.sucursales_latitud.iloc[0] + 24.183838) < 1e-9 and abs(uno.sucursales_longitud.iloc[0] + 65.304235) < 1e-9,
+            "la latitud partida en dos líneas se une y la longitud queda en su columna")
+    prods = pd.read_parquet(salida / "productos_2026-11-29.parquet")
+    control(prods[prods.id_producto == "0000000023897"].descripcion.tolist() == ["AFEITADORA BICCOMFORT 3"],
+            "una descripción partida queda en una sola fila")
+    control(not prods.descripcion.str.contains("ltima actualizaci").any(), "la línea final no entra como producto")
+    com = pd.read_parquet(salida / "comercios_2026-11-29.parquet")
+    control(sorted(com.id_comercio) == ["4", "6"] and not com.id_comercio.str.startswith(sc.BOM if hasattr(sc, "BOM") else BOM).any(),
+            "los comercios, sin BOM en la primera columna")
+
+    cob = json.loads((salida / "cobertura_2026-11-29.json").read_text(encoding="utf-8"))
+    control(cob["zips_vacios"] == 1 and cob["zips_internos"] == 4, "la cobertura cuenta el ZIP vacío")
+    control(cob["provincias_sin_codigo"] == ["ZZ"], "la cobertura dice qué provincia no se reconoció")
+    control(set(cob["por_jurisdiccion"]) == {"02", "38", "66"} and cob["por_jurisdiccion"]["38"]["sucursales"] == 2, "la cobertura por jurisdicción")
+    control(cob["filas_descartadas"] == 3, f"las filas descartadas: precio 0, sin provincia y un campo de más (dio {cob['filas_descartadas']})")
+
+    # un día ya guardado se cuenta para el control de filas pero no se vuelve a escribir
+    otra = t / "otra"
+    (t / "ya.txt").write_text("2026-11-29\n", encoding="utf-8")
+    codigo = sc.main(["--salida", str(otra), "--ya", str(t / "ya.txt"), "--zip", str(t / "domingo.zip"), "--zip", str(t / "sabado.zip")])
+    control(codigo == 0 and not (otra / "precios_2026-11-29.parquet").exists() and (otra / "precios_2026-11-28.parquet").exists(),
+            "un día ya guardado no se vuelve a escribir")
+
+    # dos archivos con la misma fecha: no se guarda ninguno de los dos
+    otra2 = t / "otra2"
+    codigo = sc.main(["--salida", str(otra2), "--zip", str(t / "domingo.zip"), "--zip", str(t / "domingo.zip")])
+    control(codigo == 1 and not list(otra2.glob("precios_*")), "dos días con la misma fecha frenan")
+
+# el código de cada provincia: 24 distintos, los del INDEC
+INDEC = {"02", "06", "10", "14", "18", "22", "26", "30", "34", "38", "42", "46", "50", "54", "58", "62", "66", "70", "74", "78", "82", "86",
+         "90", "94"}
+control(set(sc.ISO_INDEC.values()) == INDEC and len(sc.ISO_INDEC) == 24, "las 24 jurisdicciones, cada una con su código INDEC")
+
+print(f"\n{len(fallas)} fallas" if fallas else "\nTodo bien")
+sys.exit(1 if fallas else 0)

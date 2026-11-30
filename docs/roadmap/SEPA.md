@@ -1,0 +1,137 @@
+# Precios de supermercados con SEPA (Precios Claros)
+
+Plan aprobado por el autor el 29 de noviembre de 2026. **Estado**: la fase 0 (la captura) está en la rama `claude/sepa-captura`, en un PR propio de infraestructura que revisa el autor. Las demás fases esperan a que haya semanas guardadas y a que se una el PR #200.
+
+## Contexto
+
+El autor mandó el tuit de @Marangus77 ("Nowcast IPC Noviembre: fuerte desaceleración en supermercados (< 1% m/m). Estimado 1.7% m/m", del que solo se pudo leer el título) y el conjunto [Precios Claros - Base SEPA](https://datos.produccion.gob.ar/dataset/sepa-precios). Pidió las tres cosas que se le propusieron:
+
+1. Un índice de precios de supermercado por provincia (semanal y mensual).
+2. Un comparador: cuánto cuesta una canasta fija en cada provincia y cadena.
+3. Una estimación anticipada del IPC, como la del tuit.
+
+Respuestas del autor del 29 de noviembre de 2026: empezar a guardar ya, aunque esté abierto el PR #200; guardar en Releases de GitHub; usar solo la fuente oficial, sin historia de terceros.
+
+### Lo que se averiguó
+
+- **Quién lo publica.** La Secretaría de Comercio Interior (Dirección de Evaluación y Monitoreo de Precios), con licencia CC BY 4.0. Los comercios están obligados a informar por la Res. 12/2016 y su Anexo II (Res. 678/2020).
+- **Qué se publica.** Siete ZIP, uno por día de la semana: `sepa_lunes.zip` a `sepa_domingo.zip`, de unos 310 a 320 MB cada uno. Cada archivo se pisa a los siete días, así que solo existe la última semana y **la historia que no se guarda se pierde**.
+- **El servidor no acepta pedidos por rangos** (siempre responde 200 con el archivo entero). Para leer un archivo hay que bajarlo completo.
+- **Cómo está armado cada ZIP.** Adentro hay una carpeta con la fecha y un ZIP por comercio (`sepa_<n>_comercio-sepa-<id>_<fecha>_<hora>.zip`). Algunos vienen vacíos. Cada uno trae tres CSV separados por `|`, con BOM y una última línea "Última actualización: ...":
+  - `comercio.csv`: id_comercio, id_bandera, cuit, razón social, nombre de la bandera.
+  - `sucursales.csv`: id_sucursal, tipo, dirección, latitud y longitud, localidad, `sucursales_provincia` en código ISO (`AR-C` es CABA, `AR-Y` es Jujuy) y horarios.
+  - `productos.csv`: id_producto, `productos_ean` (1 si id_producto es un EAN o UPC, 0 si es un código propio del comercio), descripción, cantidad, unidad, marca, `precio_lista`, `precio_referencia` (por kg o por litro) y dos promociones.
+- **Qué significa cada precio, según el Anexo II.**
+  - `precio_lista` es el precio sin ningún descuento.
+  - `promo1` es una promoción de alcance general (por producto, categoría, marca o cantidad).
+  - `promo2` incluye descuentos por tarjeta, medio de pago o tipo de cliente.
+- **Lo que falta en los datos.** No hay columna de categoría ni cantidades vendidas.
+- **Suciedad vista en la muestra.**
+  - Saltos de línea dentro de los campos de latitud y longitud.
+  - Unidades mezcladas: "GR", "unidad", "UN".
+  - Marcas vacías.
+  - ZIP internos vacíos.
+- **Antecedentes que no se duplican.**
+  - El CECN de la Universidad de San Andrés publica cada semana con SEPA un Índice de Competencia de Precios y precios por región. Advierte que en septiembre de 2026 se sumaron cadenas, lo que mete un efecto de composición.
+  - Consultoras privadas publican estimaciones semanales.
+  - Lo propio de Datina: las 24 jurisdicciones, la ficha con su tabla y el cruce con el IPC del INDEC, que Datina ya baja (`indec_ipc_divisiones.csv`, `indec_ipc_aperturas.csv` e `indec_ipc_precios_promedio.xls` en `scripts/01_descargar.py`).
+
+## Orden de trabajo
+
+La captura va primero y sola: es lo único urgente. Lo demás espera a que haya semanas guardadas, y cada fase es su propio PR, después de que se una el #200 y siguiendo la regla de un solo frente.
+
+### Fase 0: captura (ya, un PR chico de infraestructura, revisado por el autor)
+
+- **`scripts/sepa_captura.py` (nuevo).**
+  - Baja de a uno los siete ZIP a una carpeta temporal y los borra al terminar. Usa las URL de la API CKAN (`package_show?id=sepa-precios`), no URL fijas, por si cambian los recursos.
+  - Recorre los ZIP internos.
+  - Limpia el BOM, la línea final y los saltos de línea dentro de los campos.
+  - Pasa el código ISO de provincia al código INDEC de dos dígitos con una tabla fija. La prueba controla que estén las 24 jurisdicciones con su código. Falta compararla con `maestro-provincias.xlsx` del mismo conjunto en la primera corrida.
+  - Escribe por cada día:
+    - `precios_<fecha>.parquet`: fecha, id_comercio, id_bandera, codigo_indec, id_producto y es_ean, más la mediana, el mínimo y el máximo de `precio_lista` y de `promo1` entre las sucursales, y la cantidad de sucursales.
+    - `productos_<fecha>.parquet`: id_producto, descripción, marca, cantidad, unidad, precio_referencia y unidad de referencia.
+    - `sucursales_<fecha>.parquet` y `comercios_<fecha>.parquet`: las sucursales, con su jurisdicción y su ubicación, y las banderas.
+    - `cobertura_<fecha>.json`: comercios, banderas, sucursales y filas por provincia, y lo que se descartó.
+  - Frena si un día trae menos del 70% de las filas de la mediana de la semana. Ese día no se guarda y el flujo queda en rojo con aviso.
+  - Una fila con un `|` de más o de menos (por ejemplo, una descripción con una barra) no entra, porque correría las columnas. Lo descartado queda contado en la cobertura.
+- **`.github/workflows/sepa.yml` (nuevo).**
+  - Corre los martes y los viernes a las 23:30 UTC (20:30 en la Argentina), después de que el portal sube el día. Cada archivo dura siete días, así que cada día queda al alcance de dos corridas, y si una falla la otra lo rescata. También corre al unirse a `main` un cambio de la captura, y se puede lanzar a mano (`workflow_dispatch`).
+  - Instala `requirements.txt`, que suma `pyarrow` con versión fija.
+  - Sube los Parquet a una release por semana (`sepa-AAAA-Www`) con `gh release upload --clobber`. Un día que ya está en una release no se vuelve a subir.
+  - No hace commit en ninguna rama, así que no choca con el PR abierto ni con `actualizar.yml`.
+  - Permiso `contents: write`, con el `GITHUB_TOKEN` del flujo, sin secretos nuevos.
+- **`scripts/prueba_sepa_captura.py` (nuevo, sin red).** Usa un ZIP de juguete con la misma forma: ZIP adentro de ZIP, uno vacío, BOM, línea final, salto de línea en la latitud, un `es_ean=0` y una provincia ISO. Controla:
+  - las medianas;
+  - el paso de ISO a INDEC;
+  - que un día corto frene;
+  - que un día ya subido no se repita.
+
+  La corre `pruebas.yml`.
+- **Al cierre de la fase.** Medir el peso real de una semana en Parquet: se estimó entre 10 y 60 MB, sin medirlo. Anotar en `docs/roadmap/SEPA.md` (nuevo) qué se guarda y por qué, y en "Trabajo en curso" de `ESTADO.md` que el flujo `sepa.yml` corre aparte del PR #200.
+
+### Fase 1: método (documento, sin cambios en el sitio, mientras se juntan semanas)
+
+En `docs/roadmap/SEPA.md`:
+
+- **Leer la metodología del CECN.** Ver qué hacen y qué no, para no duplicarlo.
+- **Unidad de precio.** Mediana de `precio_lista` por producto, cadena y provincia, solo con EAN válido. `promo1` va como variante. `promo2` no se usa, porque depende de tarjetas y tipos de cliente.
+- **Índice.** Modelo emparejado y encadenado: el mismo producto, en la misma cadena y la misma provincia, de una semana a la otra. Se calcula con la media geométrica de las relaciones (Jevons) dentro de cada categoría. Cuando una cadena entra o sale, no mueve el índice.
+- **Agregación.** Se pondera con los pesos regionales del IPC del INDEC por división y grupo. Cada provincia toma los de su región del IPC.
+- **Clasificador de productos.** Como no hay categoría, se arma `datos/manual/sepa_categorias.csv`, que lleva cada EAN a una clase del IPC. Se hace a mano para los productos con más cobertura, ayudado por reglas sobre la descripción. Se mide qué parte de las filas queda clasificada y se pone un mínimo para publicar.
+- **Criterio para aceptar el índice.** Cuando el INDEC publique el IPC de diciembre de 2026 y el de enero de 2027, comparar "Alimentos y bebidas no alcohólicas" de cada región con el índice SEPA de la misma región. La diferencia y la correlación se anotan. Si no se parecen, no se publica y se revisa el método. Se consulta al asesor antes de cerrar el método.
+
+### Fase 2: índice por provincia (ficha en Economía, desde enero de 2027, con unas cinco semanas guardadas)
+
+- **`02_procesar.py`.** Un bloque con prefijo propio (`_sepa_`) baja las releases que falten a `datos/crudo/sepa/`, fuera de git, y calcula `sepa_indice.csv`: semana, codigo_indec, categoria, indice, variación semanal y variación de cuatro semanas, con cuatro decimales. Usa `pob_anio()` solo si hace falta.
+- **La ficha.**
+  - Pregunta: "¿Cuánto suben los precios del supermercado en cada provincia?".
+  - Descripción con su período por `{{ruta}}`.
+  - La cifra destacada sale de `CLAVE`.
+  - La interpretación se genera desde `resumen`.
+  - "Límites de estos datos": no son cantidades vendidas, solo grandes cadenas, no es el IPC, y la cobertura cambia.
+- **Lo que pide toda ficha nueva.**
+  - Su origen en `datos/manual/relaciones.json`.
+  - Su tabla en el Catálogo.
+  - El par en `mismo_dato.json`, si corresponde.
+  - `DEMORA_HABITUAL` para el aviso de dato atrasado, en `03_construir_sitio.py`.
+  - El inglés en `scripts/en/` (`textos.json` y la parte de Economía).
+- **Publicación.** Sale con las actualizaciones de los días 5, 15 y 23, siempre con semanas cerradas. Nada de "hoy": el armado tiene que dar los mismos archivos dos veces seguidas.
+
+### Fase 3: comparador de canasta (herramienta nueva, con maquetas aprobadas antes)
+
+- **La canasta.** Una canasta fija de productos con EAN, de entre 40 y 80, elegidos por el autor entre los que están en las 24 jurisdicciones. Sigue lo más cerca posible los rubros de la canasta básica alimentaria del INDEC. Se guarda en `datos/manual/sepa_canasta.csv`.
+- **Lo que muestra.** El costo de la canasta por provincia y por cadena, su dispersión y cómo cambió. Con tono neutro: describir, no adjetivar ("la canasta cuesta X en ...").
+- **Cómo se arma.** Igual que Rutas comerciales y Migración interna:
+  - `scripts/precios.js` aparte de `datina.js`;
+  - `scripts/precios_sitio.py`, que escribe `sitio/datos/precios.json`, cada archivo por debajo de 25 MB;
+  - entrada en `GRUPOS` y `MENUS` de 03 (Herramientas), con `prueba_navegacion.py`.
+- **Pruebas.** Las de una página nueva:
+  - `prueba_paginas.mjs`, con teclado, movimiento reducido y "Ver tabla";
+  - `prueba_fallas.mjs`: sin datos y sin D3;
+  - `prueba_320.mjs`;
+  - `peso_paginas.mjs --guardar-nuevas`;
+  - la edición en inglés.
+
+### Fase 4: estimación anticipada del IPC (desde unos tres meses de datos)
+
+- **Una decisión del autor que hay que anotar.** Es un pronóstico de Datina, no un dato oficial, y va contra "una fuente por indicador, la nacional". Se anota en `DECISIONES.md` con la fecha, y la página lo dice a la vista.
+- **4a.** Estimar la división "Alimentos y bebidas no alcohólicas" de cada región del IPC con la variación SEPA del mes, calibrada contra los meses ya publicados por el INDEC. Al lado, una tabla con cada estimación pasada y el dato del INDEC que salió después.
+- **4b, solo si el autor lo pide después de ver 4a.** El IPC entero, sumando lo que Datina ya tiene de otras divisiones (combustibles, tarifas) con los pesos del INDEC. SEPA no cubre alquileres, servicios ni educación, y eso se dice.
+
+## Riesgos
+
+- **El portal.** Puede cambiar los nombres o la forma de los archivos, o caerse. La captura usa la API CKAN y frena con aviso, sin guardar un día malo. Con dos corridas por semana, un día perdido se rescata.
+- **La cobertura.** Cambia (entran cadenas), igual que advierte el CECN. El índice emparejado lo aísla, y `cobertura_<fecha>.json` lo documenta.
+- **Lo que se baja.** Cada corrida baja unos 2,2 GB al runner de GitHub. Es gratis en un repositorio público y tarda unos minutos, pero hay que medirlo en la primera corrida.
+- **Las releases son públicas.** La licencia CC BY 4.0 lo permite, citando la fuente en la descripción de cada release.
+- **Sin verificar.** La cantidad de cadenas y sucursales (se sabrá con la primera corrida) y si Preciazo o el dataset de Kaggle guardan historia (no se usan, por decisión del autor).
+
+## Verificación
+
+- **Fase 0.**
+  - `python scripts/prueba_sepa_captura.py`.
+  - `python scripts/sepa_captura.py --salida CARPETA_TEMPORAL --solo domingo` en la computadora: un solo día, unos 320 MB que se borran al terminar. Esta descarga necesita la aprobación del autor.
+  - Lanzar `sepa.yml` a mano desde la rama del PR y mirar que la release `sepa-2026-W48` tenga sus siete días, con filas y pesos razonables.
+  - Comparar las medianas de un producto conocido (por ejemplo, Coca Cola de 3 litros en Jujuy) con lo que muestra preciosclaros.gob.ar.
+- **Fases 2 y 3.** Lo de `.claude/rules/pruebas.md` para datos, para plantilla, CSS y JS, y para una página o herramienta nueva, más capturas en 390 y 1440 píxeles.
+- **Fase 4.** Antes de publicar, la tabla de estimaciones contra el INDEC tiene que existir con al menos dos meses.

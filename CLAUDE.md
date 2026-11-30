@@ -69,6 +69,9 @@ scripts/elecciones_jurisdiccion.py desde el 7 de noviembre de 2026, los gobernad
                                se corre después de los cinco anteriores (docs/roadmap/ELECCIONES_PROVINCIAS.md)
 scripts/elecciones_oficiales.py desde el 15 de noviembre de 2026, 03 lo corre en cada armado: los resultados oficiales por jurisdicción de esa herramienta,
                                en cinco tablas del Catálogo (elecciones_oficiales_*) para el MCP y la API. Qué entra y qué no: docs/ia/MCP.md
+scripts/sepa_captura.py        desde el 29 de noviembre de 2026, la captura de los precios de supermercados de SEPA (Precios Claros): baja los siete ZIP
+                               de la última semana y guarda de cada día un resumen reducido. La corre .github/workflows/sepa.yml, que lo sube a una release
+                               de GitHub por semana (sepa-AAAA-Www). Nada de eso queda en el repositorio: docs/roadmap/SEPA.md
 scripts/rutas.js               desde el 23 de noviembre de 2026, la herramienta Rutas comerciales (rutas.html), aparte de datina.js. 02 publica su tabla
                                (rutas_exportaciones.csv: lo exportado por subrubro y país, de la API del INDEC, con la salida y el camino de cada fila) y 03
                                arma sitio/datos/rutas.json con scripts/rutas_sitio.py. Los recorridos por mar los calculó una vez scripts/rutas_mar.py:
@@ -100,6 +103,7 @@ sitio/                         lo único que se publica (Cloudflare Pages, _head
 docs/roadmap/                  plan vigente, estado, decisiones, criterios de aceptación e inventario
 .github/workflows/actualizar.yml  actualización automática, los días 5, 15 y 23 de cada mes (desde el 14 de noviembre de 2026): descarga, procesa, prueba, arma y publica
 .github/workflows/pruebas.yml     en cada PR: arma sin descargar y corre las pruebas (un PR en rojo no se une)
+.github/workflows/sepa.yml        desde el 29 de noviembre de 2026, martes y viernes: la captura de SEPA (scripts/sepa_captura.py), sin commit en ninguna rama
 .github/workflows/semanal.yml     desde el 24 de noviembre de 2026 (T2), los lunes sobre main: prueba_320.mjs, peso_paginas.mjs y linea_base.mjs
 ```
 
