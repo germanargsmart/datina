@@ -11,6 +11,8 @@ pdfplumber==0.11.10
 # pandas.read_html la usa para leer los cuadros tarifarios del ENRE (02, tarifa de luz, 14 de noviembre de 2026). Faltaba y la actualización
 # del 15 de noviembre de 2026 se cortó en 02: la sesión que armó la ficha la tenía instalada
 lxml==6.1.3
+# la captura de SEPA (scripts/sepa_captura.py, .github/workflows/sepa.yml, 29 de noviembre de 2026) guarda Parquet, y su prueba corre en cada PR
+pyarrow==25.0.1
 # Lo que traen esos paquetes, también fijo
 narwhals==2.27.1
 python-dateutil==2.9.0.post0
