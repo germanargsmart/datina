@@ -524,3 +524,26 @@ Antes de Mapa de creencias, lo que iba a repetirse pasó de `salud.js` a `script
 El autor aprobó el ícono y el color el 29 de noviembre de 2026.
 
 Con esto la maqueta de `docs/roadmap/maqueta-democracia/` se borró.
+
+## Un solo gráfico y la cifra junto al punto (29 de noviembre de 2026)
+
+Con las dos herramientas unidas (PR #201 y #202), el autor pidió cambios de diseño para las dos, "aplica para todos":
+
+- **Un solo gráfico.** "Prefiero además que todo sea en un solo gráfico con tres líneas de latinobarómetro lapop, pew". Revierte la decisión del 28 de noviembre, un panel por encuesta.
+  - Cada encuesta sigue en su propia línea, nunca unida a otra.
+  - La bajada del gráfico, la ayuda y "Límites de estos datos" siguen diciendo que los niveles no se comparan entre encuestas.
+  - El nombre de cada encuesta va al final de su línea, con su última cifra. En el celular, la lista de las preguntas, con el color de cada una, hace de referencia.
+  - En Mapa de creencias se distinguen dos pares que comparten color: "Pew (religión)" lleva rombos y el CEIL-CONICET, guiones.
+- **Líneas más suaves.** Con `d3.curveMonotoneX`, que pasa por cada medición sin pasarse. Lo mismo en las líneas y las bandas de V-Dem.
+  - La línea une solo las mediciones firmes. El punto hueco (Latinobarómetro 2020 en religión, una medición en duda) queda suelto: con la curva suave, pasar por él dibujaba una caída que no es real.
+- **La cifra, junto al punto.** Aparece con el mouse, tocando o con el teclado, en el mismo cuadro de Migración interna (`.rt-tip`). Antes iba escrita debajo del gráfico.
+  - En las encuestas, el cuadro va arriba del punto. En V-Dem va al costado, con una guía y una marca en el año: arriba tapaba la línea.
+  - El párrafo de antes queda solo para los lectores de pantalla.
+- **Las preguntas y las aclaraciones, debajo del gráfico**, más chicas, a todo el ancho de su columna.
+  - Ocupan el espacio que dejaba el panel por zona, más alto que el gráfico. Probé igualar el alto de las dos tarjetas y quedaba un hueco grande dentro de la del gráfico. En el celular van justo después del gráfico.
+  - Cada aclaración lleva el nombre de su encuesta, porque ya no está debajo de su panel.
+- **"Qué dicen los trabajos académicos", al fondo**, después de "Ver tabla". Las regiones pasan a todo el ancho.
+- **La escala de 0 a 4 de la libertad de religión, como una regla** con la Argentina marcada. Las cinco respuestas van debajo, cada una con lo que dice el codebook de V-Dem v16 (`v2clrelig`, "responses"), resumido. La lista de antes le pareció "desbalanceada".
+- **Las fuentes, una por fila**, y las descargas aparte. El aviso de Pew queda igual, en inglés.
+- **Más aire entre los bloques**, todo dentro de `.sd`, para que Rutas comerciales y Migración interna no cambien.
+- **Textos de ayuda y de la libertad de religión, reescritos.** La frase de la libertad dice ahora que Pew mide otra cosa, las restricciones.

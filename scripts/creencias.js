@@ -1,11 +1,13 @@
 /* Mapa de creencias (29 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md). Pedido del autor: la religión de las encuestas
    (Latinobarómetro, LAPOP, Pew y el CEIL-CONICET), por año y por zona, y la libertad de religión de V-Dem con los índices de restricciones de
-   Pew. Decisiones del autor: un panel por encuesta, como Salud democrática; cinco preguntas; la libertad de religión en su propia vista, con
-   la escala de la pregunta (0 a 4) y los dos índices de Pew en tarjetas.
+   Pew. Decisiones del autor: cinco preguntas, y la libertad de religión en su propia vista, con la escala de la pregunta (0 a 4) y los dos
+   índices de Pew en tarjetas. Desde el 29 de noviembre de 2026, como Salud democrática, un solo gráfico con una línea por encuesta (antes, un
+   panel por encuesta).
    Lo copia 03_construir_sitio.py a sitio/creencias.js y lo pide solo mapa-de-creencias.html, después de encuestas.js (lo común con Salud
    democrática: las reglas de las dos herramientas están al comienzo de ese archivo). Lee datos/mapa_creencias.json (scripts/democracia_sitio.py)
    y datos/departamentos.topo.json. Dibuja con D3 y topojson-client, sin otra biblioteca. Pew tiene dos series: "Pew" son las encuestas de
-   primavera (Global Attitudes) y "Pew (religión)" sus encuestas de religión, con otra pregunta y otra muestra: van en paneles distintos. */
+   primavera (Global Attitudes) y "Pew (religión)" sus encuestas de religión, con otra pregunta y otra muestra: van en líneas distintas, la
+   segunda con rombos, porque tienen el mismo color. */
 (() => {
   "use strict";
   const raiz = document.getElementById("mc");
@@ -13,7 +15,7 @@
   const $ = id => document.getElementById(id);
   const falla = () => { raiz.setAttribute("aria-busy", "false"); $("mc-falla").hidden = false; $("mc-estado").textContent = ""; };
   if (!window.DatinaEncuestas) { falla(); return; }
-  const {esc, dec, pct, puntos, masMenos, lista, ultimo, mayus, bajar, formasDe, kpi, paneles, zonasDe, mapaZonas, listaZonas, notaZonas,
+  const {esc, dec, pct, puntos, masMenos, lista, ultimo, mayus, bajar, formasDe, kpi, grafico, detalle, lineaVdem, zonasDe, mapaZonas, listaZonas, notaZonas,
     tablaRegiones, notasHtml} = window.DatinaEncuestas;
   const SERIES = ["Latinobarómetro", "LAPOP", "Pew", "Pew (religión)", "CONICET"];
   const FUENTES = ["Latinobarómetro", "LAPOP", "Pew", "CONICET"];
@@ -25,8 +27,14 @@
     confianza_iglesia: "¿Cuántos confían en la Iglesia?", religion_muy_importante: "¿Para cuántos la religión es muy importante?"};
   const DICE = {catolicos: "se declaró católico", sin_religion: "dijo no tener religión o ser ateo o agnóstico", evangelicos: "se declaró evangélico",
     confianza_iglesia: "dijo tener mucha o algo de confianza en la Iglesia", religion_muy_importante: "dijo que la religión es muy importante en su vida"};
-  // las cinco respuestas de la pregunta de V-Dem ("Is there freedom of religion?"), de 0 a 4
+  // las cinco respuestas de la pregunta de V-Dem ("Is there freedom of religion?"), de 0 a 4, y lo que dice de cada una el codebook de la
+  // versión 16 (v2clrelig, "responses"), resumido
   const ESCALA = ["no se respeta", "poco", "en parte", "en general", "plenamente"];
+  const ESCALA_DICE = ["Casi no hay libertad de religión: el gobierno prohíbe toda práctica religiosa o la controla.",
+    "Hay prácticas religiosas reconocidas, pero se reprime o se prohíbe a comunidades importantes, y la discriminación por la religión es común.",
+    "Las prácticas religiosas están reconocidas, pero se reprime a comunidades menores o hay discriminación por la religión de vez en cuando.",
+    "Restricciones menores, en pocos casos aislados.",
+    "Cada uno practica la religión que elige, y los grupos religiosos se organizan sin interferencias indebidas."];
   const CONICET_REG = ["Argentina", "AMBA", "Centro", "NOA", "NEA", "Cuyo", "Patagonia"];
   const NOMBRE_REG = {NOA: "Noroeste", NEA: "Noreste"};
 
@@ -64,7 +72,7 @@
     for (let i = m.length - 1; i >= 0 && m[i][1] === u[1]; i--) desde = m[i][0];
     const antes = m.find(r => r[0] === desde - 1);
     if (falta === 0) return {u, nr, desde, falta, texto: `Los ${nr} expertos contestaron "plenamente"`};
-    if (falta === 1) return {u, nr, desde, falta, texto: `Desde ${desde}, uno de los ${nr} expertos contestó "en general" y los demás "plenamente"${antes && antes[1] === 4 ? `. En ${antes[0]} todos habían contestado "plenamente"` : ""}`};
+    if (falta === 1) return {u, nr, desde, falta, texto: `Desde ${desde}, uno de los ${nr} expertos contesta "en general" y los demás, "plenamente"${antes && antes[1] === 4 ? `. Hasta ${antes[0]}, todos contestaban "plenamente"` : ""}`};
     return {u, nr, desde, falta, texto: `El promedio de las respuestas de los ${nr} expertos es ${dec(u[1], 2)} de 4`};
   }
   const pewEtq = r => (r[3].match(/\((\w+), según Pew\)/) || [])[1] || "";
@@ -117,8 +125,11 @@
     const ss = seriesDe(E.ind);
     const todas = ss.flatMap(s => serie(s, E.ind)), desde = d3.min(todas, d => d.a), hasta = d3.max(todas, d => d.a);
     $("mc-graf-tit").textContent = TIT[E.ind];
-    $("mc-graf-sub").textContent = `Porcentaje de la población, ${desde} a ${hasta}. Cada encuesta en su panel, con su pregunta: no se unen entre sí`;
-    paneles(graf, ss.map(s => { const [, , qq, base] = pregunta(s, E.ind); return {f: color(s), nombre: s, s: serie(s, E.ind), q: qq, base, sinLinea: sinLinea(s, E.ind)}; }), mostrar);
+    $("mc-graf-sub").textContent = `Porcentaje de la población, ${desde} a ${hasta}. Una línea por encuesta: cada una pregunta distinto, así que se compara cada una consigo misma`;
+    const items = ss.map(s => { const [, , qq, base] = pregunta(s, E.ind); return {f: color(s), nombre: s, s: serie(s, E.ind), q: qq, base, sinLinea: sinLinea(s, E.ind),
+      forma: s === "Pew (religión)" ? "rombo" : "", guiones: s === "CONICET"}; });
+    grafico(graf, items, mostrar);
+    $("mc-detalle").innerHTML = detalle(items);
   }
   function graficoLibertad() {
     const s = vdem("v2clrelig_osp"), W = graf.clientWidth || 600, chico = W < 520, h = chico ? 260 : 320, m = {l: chico ? 78 : 92, r: 46, t: 14, b: 30};
@@ -132,26 +143,20 @@
       svg.append("text").attr("class", "sd-eje").attr("x", m.l - 6).attr("y", y(v) + 4).attr("text-anchor", "end").text(mayus(n));
     });
     svg.append("g").attr("class", "sd-eje").attr("transform", `translate(0,${h - m.b + 6})`).call(d3.axisBottom(x).ticks(chico ? 4 : 10).tickFormat(d3.format("d")).tickSize(0)).call(g => g.select(".domain").remove());
-    svg.append("path").attr("class", "sd-banda").attr("d", d3.area().x(d => x(d[0])).y0(d => y(d[2] ?? d[1])).y1(d => y(d[3] ?? d[1]))(s));
-    svg.append("path").attr("class", "sd-linea sd-linea-vdem").attr("d", d3.line().x(d => x(d[0])).y(d => y(d[1]))(s));
+    const media = vdem("v2clrelig_mean"), nr = vdem("v2clrelig_nr");
+    // la cifra del año, junto al punto: con el mouse, tocando o con las flechas del teclado
+    lineaVdem(graf, svg, s, x, y, {l: m.l, r: W - m.r, t: m.t, b: h - m.b}, k => {
+      const r = s[k], me = media.find(z => z[0] === r[0]), n = nr.find(z => z[0] === r[0]), banda = r[2] != null ? `banda de ${dec(r[2], 2)} a ${dec(r[3], 2)}` : "";
+      const exp = me && n ? `${n[1]} ${n[1] === 1 ? "experto" : "expertos"}, con un promedio de ${dec(me[1], 2)}` : "";
+      return {html: `<strong>${r[0]}</strong><span><b>${dec(r[1], 2)}</b> de 4: ${esc(enEscala(r[1]))}</span>${banda ? `<span>${mayus(banda)}</span>` : ""}${exp ? `<span>${exp}</span>` : ""}`,
+        plano: `${r[0]}: ${dec(r[1], 2)}, ${enEscala(r[1])}${banda ? ` (${banda})` : ""}.${exp ? ` ${exp}.` : ""}`};
+    }, mostrar);
     const u = ultimo(s);
     svg.append("circle").attr("cx", x(u[0])).attr("cy", y(u[1])).attr("r", 3.5).attr("class", "sd-punto-vdem");
     svg.append("text").attr("class", "sd-etq").attr("x", x(u[0]) + 6).attr("y", y(u[1]) + 4).text(dec(u[1], 2) + " *");
-    // con el teclado o tocando: el valor de cada año
-    const capa = svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", h - m.t - m.b).attr("fill", "transparent").attr("tabindex", 0)
-      .attr("aria-label", "Valores por año: usá las flechas");
-    const media = vdem("v2clrelig_mean"), nr = vdem("v2clrelig_nr");
-    let i = s.length - 1;
-    const decir = () => {
-      const r = s[i], me = media.find(z => z[0] === r[0]), n = nr.find(z => z[0] === r[0]);
-      mostrar(`${r[0]}: ${dec(r[1], 2)}, ${enEscala(r[1])}${r[2] != null ? ` (banda de ${dec(r[2], 2)} a ${dec(r[3], 2)})` : ""}.${me && n ? ` ${n[1]} ${n[1] === 1 ? "experto" : "expertos"}, con un promedio de ${dec(me[1], 2)}.` : ""}`);
-    };
-    capa.on("mousemove click", ev => { const a = Math.round(x.invert(d3.pointer(ev)[0])); i = Math.max(0, Math.min(s.length - 1, s.findIndex(r => r[0] === a))); decir(); })
-      .on("mouseleave blur", () => mostrar("")).on("focus", decir)
-      .on("keydown", ev => { if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { ev.preventDefault(); i = Math.max(0, Math.min(s.length - 1, i + (ev.key === "ArrowRight" ? 1 : -1))); decir(); } });
     // cada escalón que falta para "plenamente" es a lo sumo un experto: si faltan menos que la mitad, la mayoría contestó "plenamente"
     const ex = expertos();
-    graf.insertAdjacentHTML("beforeend", `<p class="sd-notas-panel">* ${esc(ex.texto)}.${ex.falta * 2 < ex.nr ? ' La mayoría de los expertos contesta "plenamente".' : ""} Contestan pocos: un solo cambio de respuesta mueve mucho el valor.</p>`);
+    $("mc-detalle").innerHTML = detalle([], [`${ex.texto}.${ex.falta * 2 < ex.nr ? ' La mayoría de los expertos contesta "plenamente".' : ""} Contestan pocos: un solo cambio de respuesta mueve mucho el valor.`]);
   }
 
   // ---- el costado: las zonas, o lo que contestaron los expertos
@@ -202,10 +207,17 @@
     const card = $("mc-reg").closest("section");
     card.hidden = false;
     if (E.vista === "libertad") {
-      $("mc-reg-tit").textContent = "La pregunta de V-Dem";
-      $("mc-reg-sub").textContent = "Qué contestan los expertos cada año";
-      $("mc-reg").innerHTML = `<p class="sd-nota-lado">¿Hay libertad de religión? Si las personas y los grupos pueden elegir una religión, cambiarla, practicarla en privado o en público y difundirla en paz, sin restricciones de las autoridades. Un modelo estadístico junta las respuestas de los expertos y las lleva a la escala de la pregunta, con su incertidumbre.</p>` +
-        `<ol class="rt-barras sd-zonas">${ESCALA.map((n, v) => `<li><span class="rt-b-n">${mayus(n)}</span><span class="rt-b-x">${v}</span>${v === 3 ? "<small>Restricciones menores, en pocos casos aislados</small>" : ""}</li>`).join("")}</ol>`;
+      // la escala de la pregunta (pedido del autor del 29 de noviembre de 2026: la lista de antes estaba "desbalanceada"): una regla de 0 a 4
+      // con la Argentina marcada, y debajo las cinco respuestas, cada una con lo que dice el codebook. Las dos que rodean el valor, resaltadas
+      const u = ultimo(vdem("v2clrelig_osp")), pos = v => `${10 + v / 4 * 80}%`, cerca = v => Math.abs(v - u[1]) < 1;
+      $("mc-reg-tit").textContent = "La escala de la pregunta";
+      $("mc-reg-sub").textContent = `Las cinco respuestas que pueden dar los expertos, de 0 a 4, y dónde está la Argentina en ${u[0]}`;
+      $("mc-reg").innerHTML = `<div class="mc-escala"><div class="mc-regla" aria-hidden="true"><span class="mc-relleno" style="width:${u[1] / 4 * 80}%"></span>` +
+        ESCALA.map((n, v) => `<span class="mc-tic" style="left:${pos(v)}" data-n="${v}"></span>`).join("") +
+        // el rótulo, a la izquierda del punto si el valor está cerca del borde derecho: no se sale de la tarjeta en el celular
+        `<span class="mc-punto" style="left:${pos(u[1])}"></span><span class="mc-valor${u[1] > 2.8 ? " izq" : ""}" style="left:${pos(u[1])}"><b>${dec(u[1], 2)}</b> Argentina, ${u[0]}</span></div>` +
+        `<dl class="mc-pasos">${ESCALA.map((n, v) => `<div${cerca(v) ? ' class="cerca"' : ""}><dt><span class="mc-n">${v}</span>${mayus(n)}</dt><dd>${ESCALA_DICE[v]}</dd></div>`).join("")}</dl></div>` +
+        `<p class="sd-nota-lado mc-esc-nota">La pregunta es "¿Hay libertad de religión?": si las personas y los grupos pueden elegir una religión, cambiarla, practicarla en privado o en público y difundirla en paz, sin restricciones de las autoridades. Un modelo estadístico junta las respuestas de los expertos y las lleva a esta escala, con su incertidumbre.</p>`;
       return;
     }
     const lb = D.regiones.filter(r => r[3] === E.ind), con = D.conicet.filter(r => r[2] === E.ind);
@@ -242,15 +254,19 @@
         (igual.length ? ` En ${lista(igual)} también ${dir < 0 ? "baja" : "sube"} entre la primera y la última medición, más que el margen.` : "") +
         (contra.length ? ` En ${lista(contra)} va en sentido contrario.` : "") +
         (dentro.length ? ` En ${lista(dentro)} el cambio es menor que el margen.` : "") +
-        " Cada encuesta pregunta distinto: se compara cada una consigo misma, con los cambios de pregunta que aclara su panel.";
+        " Cada encuesta pregunta distinto: se compara cada una consigo misma, con los cambios de pregunta que van en las aclaraciones, debajo del gráfico.";
     } else {
       const s = ultimo(vdem("v2clrelig_osp")), r = D.restricciones;
-      f = `Según los expertos de V-Dem, la libertad de religión en la Argentina está en ${dec(s[1], 2)} de 4 en ${s[0]}, ${enEscala(s[1])}. ${expertos().texto}.` +
-        (r.length ? ` Pew ubica a la Argentina en ${lista(r.map(x => `${dec(x[2], 1)} de 10 en ${pewNombre(x).toLowerCase()}`))} en ${r[0][1]}${pewEtq(r[0]) ? `, en la categoría que Pew llama "${pewEtq(r[0])}"` : ""}.` : "");
+      // Pew mide otra cosa, las restricciones: su categoría va una vez si es la misma en los dos índices
+      const etqs = [...new Set(r.map(pewEtq).filter(Boolean))];
+      f = `En ${s[0]}, la libertad de religión en la Argentina está en ${dec(s[1], 2)} sobre 4 para los expertos de V-Dem: ${enEscala(s[1])}. ${expertos().texto}.` +
+        (r.length ? ` Pew mide otra cosa, las restricciones a la religión. En ${r[0][1]} da ${lista(r.map(x => `${dec(x[2], 1)} sobre 10 en ${pewNombre(x).toLowerCase()}` +
+          (etqs.length > 1 && pewEtq(x) ? ` ("${pewEtq(x)}")` : "")))}` +
+          (etqs.length === 1 ? `, ${r.length > 1 ? "los dos " : ""}en el nivel que Pew llama "${etqs[0]}"` : "") + "." : "");
     }
     $("mc-frase").innerHTML = `<p>${esc(f)}</p>`;
-    $("mc-ayuda").textContent = E.vista === "libertad" ? "Tocá el gráfico, o usá las flechas del teclado sobre él, para ver el valor de cada año."
-      : "Tocá un punto, o pasá por los puntos con Tab, para ver su cifra y su margen. Las líneas verticales son el margen. Un asterisco marca una aclaración, que va debajo del panel, y un punto hueco, una medición en duda.";
+    $("mc-ayuda").textContent = E.vista === "libertad" ? "Pasá el mouse por la línea, o tocala, para ver cada año. Con el teclado: Tab hasta el gráfico y las flechas."
+      : "Pasá el mouse por un punto, o tocalo, para ver su cifra. Con el teclado, Tab recorre los puntos. La raya vertical de cada punto es su margen, el asterisco, una aclaración que está debajo del gráfico, y un punto hueco, una medición en duda.";
     $("mc-notas").innerHTML = notasHtml(D.notas);
   }
 
@@ -271,7 +287,7 @@
   function pintar() {
     controles(); tarjetas();
     mostrar("");
-    if (window.d3) { E.vista === "encuestas" ? graficoEncuestas() : graficoLibertad(); } else graf.innerHTML = `<p class="sd-sin-panel">Este navegador no puede dibujar el gráfico. "Ver tabla" tiene los mismos datos.</p>`;
+    if (window.d3) { E.vista === "encuestas" ? graficoEncuestas() : graficoLibertad(); } else { graf.innerHTML = `<p class="sd-sin-panel">Este navegador no puede dibujar el gráfico. "Ver tabla" tiene los mismos datos.</p>`; $("mc-detalle").innerHTML = ""; }
     costado(); abajo(); textos(); tabla(); enlace();
   }
   raiz.addEventListener("click", ev => {
