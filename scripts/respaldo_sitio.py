@@ -22,6 +22,15 @@ def terminado():
     _estado["listo"] = True
 
 
+def reponer(sitio, carpeta):
+    """Una sola carpeta de sitio/ vuelve a como estaba antes de empezar (la edición en inglés, sitio/en/, cuando su paso falla): si no
+    existía, se borra."""
+    destino, origen = pathlib.Path(sitio) / carpeta, _estado["copia"] / "sitio" / carpeta
+    shutil.rmtree(destino, ignore_errors=True)
+    if origen.exists():
+        shutil.copytree(origen, destino)
+
+
 def al_salir():
     if not _estado:
         return

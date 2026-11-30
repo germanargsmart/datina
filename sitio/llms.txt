@@ -80,7 +80,6 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 ## Historias con datos
 
 - [Artículos: ¿Qué cuentan los datos cuando se los cruza?](https://datina.com.ar/articulos): Cada artículo cruza datos oficiales y dice sus fuentes y sus límites.
-- [Datos destacados: ¿Cuál es la cifra clave de cada tema?](https://datina.com.ar/datos-destacados): Cada dato con su fuente, su período y su tabla para descargar.
 - [Laboratorio](https://datina.com.ar/laboratorio): Piezas visuales con datos públicos: cada juez de la Corte Suprema, cada pozo de Vaca Muerta y las 24 jurisdicciones año por año, con sus fuentes.
 - [¿Qué gobierno designó a cada juez de la Corte Suprema?](https://datina.com.ar/corte-suprema): Cada juez de la Corte Suprema de Justicia de la Nación desde 1863, cuánto estuvo en el cargo y qué gobierno lo designó, con la composición de cada año y las leyes que fijaron cuántos jueces tiene.
 - [Curiosidades: ¿Qué nombres se eligen para los bebés y cuánta carne, vino y yerba consumimos?](https://datina.com.ar/curiosidades): Cada dato con su fuente, su período y su tabla para descargar.
@@ -124,6 +123,7 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 
 - [Sobre nosotros](https://datina.com.ar/nosotros): Qué es Datina, para qué existe, de dónde salen sus datos y cómo se hace. Estadísticas públicas de las 24 jurisdicciones de la Argentina.
 - [Contacto](https://datina.com.ar/contacto): Para avisar de un error en un dato, sugerir una fuente o una pregunta, o contar cómo usás Datina.
+- [Datos destacados: ¿Cuál es la cifra clave de cada tema?](https://datina.com.ar/datos-destacados): Cada dato con su fuente, su período y su tabla para descargar.
 - [Consultas con IA: ¿Qué querés saber de los datos?](https://datina.com.ar/consulta-ia): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
 
 ## Optional

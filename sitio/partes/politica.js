@@ -76,7 +76,7 @@ const LG_PER = CG.periodos, LG_ULT = LG_PER[LG_PER.length - 1];
 $("lg-per").innerHTML = [...LG_PER].reverse().map(a => `<option value="${a}">${a} a ${a + 2}${a === LG_ULT ? " (el actual)" : ""}</option>`).join("");
 MED.legisladores = null; MED.lgPer = LG_ULT;
 let LGP = null, lgCargando = null;
-const lgCargar = () => lgCargando || (lgCargando = d3.json("datos/legisladores_por_periodo.json").then(j => { LGP = j; }, e => { lgCargando = null; throw e; }));
+const lgCargar = () => lgCargando || (lgCargando = d3.json(RAIZ + "datos/legisladores_por_periodo.json").then(j => { LGP = j; }, e => { lgCargando = null; throw e; }));
 ["lg-sel", "lg-per"].forEach(id => $(id).addEventListener("change", ev => {
 if (id === "lg-sel") MED.legisladores = ev.target.value; else MED.lgPer = +ev.target.value;
 DIB.legisladores();
@@ -228,7 +228,7 @@ DIB.vtmatriz(false);
 document.getElementById("f-votaciones").scrollIntoView({behavior: REDUCIR ? "auto" : "smooth", block: "start"});
 };
 let VTJ = null, vtCargando = null;
-const vtCargar = () => vtCargando || (vtCargando = d3.json("datos/votaciones_leyes_clave.json").then(j => { VTJ = j; }, e => { vtCargando = null; throw e; }));
+const vtCargar = () => vtCargando || (vtCargando = d3.json(RAIZ + "datos/votaciones_leyes_clave.json").then(j => { VTJ = j; }, e => { vtCargando = null; throw e; }));
 TABLA_PROPIA["f-votaciones"] = () => vtCargar().then(() => (VTJ.votos[`${MED.vtLey}|${MED.votaciones}`] || [])
 .map(x => ({codigo_indec: x[3], territorio: NOMBRES[x[3]] || "Sin provincia", legislador: nomVt(VTJ.nombres[x[0]]), bloque: VTJ.bloques[x[1]],
 espacio: VT.espacios[x[2]], voto: VOTO_LAB[x[4]]}))
@@ -729,7 +729,7 @@ document.getElementById("pr-lista").innerHTML = P.map(d => `<li><i style="backgr
 };
 MED.ministros = "gobierno";
 let miTabla = null;
-TABLA_PROPIA["f-ministros"] = () => miTabla ||= d3.csv("datos/ministros_nacionales.csv").catch(e => { miTabla = null; throw e; });
+TABLA_PROPIA["f-ministros"] = () => miTabla ||= d3.csv(RAIZ + "datos/ministros_nacionales.csv").catch(e => { miTabla = null; throw e; });
 DIB.ministros = a => {
 document.querySelector('[data-t="ministros"]').textContent = `De las ${GBR.personas} personas que fueron ministros o jefes de gabinete desde 1983, se conoce el lugar de nacimiento de ${GBR.con_dato}. ` +
 `El ${pct(GBR.pct_amba)} nació en el Área Metropolitana de Buenos Aires (AMBA), donde vive el ${pct(PRR.amba_pob)} de la población. En CABA nacieron ${GBR.caba}. ` +

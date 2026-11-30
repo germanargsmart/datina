@@ -270,7 +270,7 @@ await p.ir(`${B}provincia-neuquen.html`, 1200);
 await p.ir(`${B}provincia-chaco.html`, 1500);
 {
   const r = await p.eval(`(() => {
-    const cajas = [...document.querySelectorAll(".perfil-tarjetas")], enlaces = [...document.querySelectorAll("#perfil-indice a")];
+    const cajas = [...document.querySelectorAll(".perfil-tarjetas")], enlaces = [...document.querySelectorAll("#perfil-indice .pi-listas a")];
     const alto = c => Math.round(c.getBoundingClientRect().height), ancho = c => Math.round(c.getBoundingClientRect().width);
     return {
       viejos: /más parecidas|fuera un país/.test(document.querySelector(".prov-contenido").innerText),
@@ -608,6 +608,24 @@ if (!(await q.eval(`!document.getElementById("gm-temas").hidden && document.getE
   problemas.push(`trabajo.html: Enter en "Temas" no abre su menú con el foco adentro (${await enFoco()})`);
 await tecla("Escape");
 if (!(await enFoco()).startsWith("gb-temas")) problemas.push(`trabajo.html: Escape no devuelve el foco a "Temas" (${await enFoco()})`);
+// rediseño de la navegación (28 de noviembre de 2026): Ctrl K abre y cierra el buscador, el menú Provincias filtra las 24 jurisdicciones mientras se
+// escribe y Enter abre la primera que queda, y Datos destacados está en el pie de Temas
+await q.send("Input.dispatchKeyEvent", {type: "keyDown", key: "k", code: "KeyK", windowsVirtualKeyCode: 75, modifiers: 2});
+await q.send("Input.dispatchKeyEvent", {type: "keyUp", key: "k", code: "KeyK", windowsVirtualKeyCode: 75, modifiers: 2});
+await espera(200);
+if (!(await q.eval(`!document.getElementById("buscador").hidden && document.activeElement.id === "busca"`))) problemas.push(`trabajo.html: Ctrl K no abre el buscador (${await enFoco()})`);
+await tecla("Escape");
+await q.eval(`document.getElementById("gb-provincias").click()`);
+await espera(250);
+if ((await enFoco()).split("|")[0] !== "mc-prov-q") problemas.push(`trabajo.html: el menú Provincias no abre con el foco en el campo que filtra (${await enFoco()})`);
+await q.send("Input.insertText", {text: "rio"});
+await espera(150);
+const filtro = await q.eval(`[...document.querySelectorAll("#mc-24 li")].filter(li => !li.hidden).map(li => li.textContent.trim()).join(",")`);
+if (filtro !== "Entre Ríos,La Rioja,Río Negro") problemas.push(`trabajo.html: el filtro de Provincias con «rio» no deja Entre Ríos, La Rioja y Río Negro (${filtro})`);
+await tecla("Enter");
+await espera(900);
+if (!(await q.eval("location.pathname")).endsWith("provincia-entre-rios")) problemas.push(`trabajo.html: Enter en el filtro de Provincias no abre la primera que queda (${await q.eval("location.pathname")})`);
+await q.ir(B + "trabajo.html", 1000);
 // El buscador de la lupa (Fase 2, paso 3): las flechas marcan una opción sin sacar el foco del campo y Enter la abre. Sin coincidencias,
 // la primera opción lleva al catálogo con lo escrito y el aviso para lectores de pantalla lo dice
 const lupa = async txt => {
@@ -678,7 +696,18 @@ await q.tamano(390, 844);
 await q.ir(B + "trabajo.html", 1000);
 await q.eval(`document.getElementById("menu-btn").focus()`);
 await tecla("Enter");
-if (!(await enFoco()).endsWith("|Temas")) problemas.push(`trabajo.html en 390 píxeles: "Menú" no abre con el foco en "Temas" (${await enFoco()})`);
+// desde el rediseño de la navegación (28 de noviembre de 2026) lo primero del panel es el buscador, y después las cuatro partes
+if (!(await enFoco()).endsWith("|Buscar datos, temas, provincia")) problemas.push(`trabajo.html en 390 píxeles: "Menú" no abre con el foco en el buscador (${await enFoco()})`);
+if (!(await q.eval(`[...document.querySelectorAll("#menu-panel details.menu-parte > summary")].map(s => s.textContent.trim()).join(",") === "Temas,Provincias,Historias,Herramientas"`)))
+  problemas.push("trabajo.html en 390 píxeles: \"Menú\" no tiene Temas, Provincias, Historias y Herramientas");
+// una parte abierta por vez, y el buscador del panel abre la lupa
+const unaSola = await q.eval(`(() => { const d = [...document.querySelectorAll("#menu-panel details.menu-parte")]; d[0].open = true; d[1].open = true;
+  return new Promise(r => setTimeout(() => r(d.filter(x => x.open).length), 100)); })()`);
+if (unaSola !== 1) problemas.push(`trabajo.html en 390 píxeles: \"Menú\" deja abiertas ${unaSola} partes a la vez`);
+await q.eval(`document.querySelector("[data-abre-lupa]").click()`);
+await espera(250);
+if (!(await q.eval(`!document.getElementById("buscador").hidden && document.getElementById("menu-panel").hidden !== false && document.activeElement.id === "busca"`)))
+  problemas.push(`trabajo.html en 390 píxeles: el buscador del menú no abre la lupa (${await enFoco()})`);
 // pulido (paso 7): el texto de ayuda de la lupa y el del buscador de la portada entran enteros en su campo en 360 y 768 píxeles (los
 // anchos donde antes se cortaban), y la descripción debajo de cada pregunta va alineada a la izquierda (los textos de la ficha siguen
 // justificados). Se mide poniendo el texto en el campo: medirlo aparte no cuenta el lugar que el campo de búsqueda reserva a la derecha
