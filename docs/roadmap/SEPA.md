@@ -1,6 +1,6 @@
 # Precios de supermercados con SEPA (Precios Claros)
 
-Plan aprobado por el autor el 29 de noviembre de 2026. **Estado**: la fase 0 (la captura) está en la rama `claude/sepa-captura`, en un PR propio de infraestructura que revisa el autor. Las demás fases esperan a que haya semanas guardadas y a que se una el PR #200.
+Plan aprobado por el autor el 29 de noviembre de 2026. **Estado**: la fase 0 (la captura) está en la rama `claude/sepa-captura` (PR #203) y corre desde la computadora del autor. Las demás fases esperan a que haya semanas guardadas y a que se una el PR #200.
 
 ## Contexto
 
@@ -57,13 +57,10 @@ La captura va primero y sola: es lo único urgente. Lo demás espera a que haya 
   - Un comercio con 1000 filas o más que conserva menos de la mitad deja la corrida en rojo. El día se guarda igual, con la alerta en la cobertura.
   - Frena si un día trae menos del 70% de las filas de la mediana de la semana. Ese día no se guarda y el flujo queda en rojo con aviso.
   - Una fila con un `|` de más o de menos (por ejemplo, una descripción con una barra) no entra, porque correría las columnas. Lo descartado queda contado en la cobertura.
-- **`.github/workflows/sepa.yml` (nuevo).**
-  - Corre los martes y los viernes a las 23:30 UTC (20:30 en la Argentina), después de que el portal sube el día. Cada archivo dura siete días, así que cada día queda al alcance de dos corridas, y si una falla la otra lo rescata. También corre al unirse a `main` un cambio de la captura, y se puede lanzar a mano (`workflow_dispatch`).
-  - Instala `requirements.txt`, que suma `pyarrow` con versión fija.
-  - Sube los Parquet a una release por semana (`sepa-AAAA-Www`) con `gh release upload --clobber`. Un día que ya tiene su `cobertura_<fecha>.json` en una release (es lo último que se sube) no se vuelve a escribir.
-  - En un PR que cambia la captura corre un ensayo con los archivos de verdad: no sube nada, mide cuánto pesaría guardar la tabla por sucursal (`bytes_tabla_por_sucursal` en la cobertura) y deja lo capturado en los archivos de la corrida durante siete días. El flujo no se puede lanzar a mano desde una rama hasta que esté en `main`: GitHub pide que el archivo exista ahí.
-  - No hace commit en ninguna rama, así que no choca con el PR abierto ni con `actualizar.yml`.
-  - Permiso `contents: write`, con el `GITHUB_TOKEN` del flujo, sin secretos nuevos.
+- **Dónde corre: en la computadora del autor (decisión del 30 de noviembre de 2026).** El primer plan era un flujo de GitHub Actions (`sepa.yml`), pero en el ensayo del PR #203 el portal le contestó 403 a la máquina de GitHub, con la página genérica "403 | Forbidden" y con cualquier encabezado, mientras que a la conexión del autor le contesta bien: frena por la dirección de la máquina (un centro de datos fuera del país). El flujo se sacó. Se le presentaron al autor otras opciones (un servidor alquilado en la Argentina, un Worker de Cloudflare con R2, la computadora como máquina de GitHub) y eligió la suya. No quiso, por ahora, escribirle a soportesepa@comercio.gob.ar.
+  - `scripts/sepa_local.py`: pregunta a GitHub (con `gh`) qué días ya tienen su `cobertura_<fecha>.json` en una release, corre la captura con los días que faltan y sube cada día nuevo a la release de su semana (`sepa-AAAA-Www`). Como la fecha de cada archivo viene en la descripción del portal, solo baja lo que falta: unos 320 MB por día nuevo. La carpeta `C:\Users\<usuario>\datina-sepa\captura` queda como copia de todo lo capturado, y el control de filas compara cada día nuevo con los últimos 14 guardados ahí.
+  - `scripts/sepa_tarea.ps1`: se corre una vez y crea la tarea programada "Datina - captura de SEPA". Corre todos los días a las 21 y, si la computadora estaba apagada, apenas se prende. Cada archivo dura siete días en el portal, así que alcanza con que la computadora esté prendida alguna vez por semana. Usa `pythonw` (sin ventana) desde una copia mínima del repositorio en `datina-sepa\repo`, que se pone al día sola con la rama de `datina-sepa\rama.txt` (o `main`), y anota cada corrida en `datina-sepa\registros`. No pide permisos de administrador.
+  - No hace commit en ninguna rama, así que no choca con los PR abiertos ni con `actualizar.yml`.
 - **`scripts/prueba_sepa_captura.py` (nuevo, sin red).** Usa un ZIP de juguete con la misma forma: ZIP adentro de ZIP, uno vacío, BOM, línea final, salto de línea en la latitud, un `es_ean=0` y una provincia ISO. Controla:
   - las medianas;
   - el paso de ISO a INDEC;
@@ -71,7 +68,7 @@ La captura va primero y sola: es lo único urgente. Lo demás espera a que haya 
   - que un día ya subido no se repita.
 
   La corre `pruebas.yml`.
-- **Al cierre de la fase.** Medir el peso real de una semana en Parquet: se estimó entre 10 y 60 MB, sin medirlo. Anotar en `docs/roadmap/SEPA.md` (nuevo) qué se guarda y por qué, y en "Trabajo en curso" de `ESTADO.md` que el flujo `sepa.yml` corre aparte del PR #200.
+- **Al cierre de la fase.** Anotar el peso real de cada día (ver "Primera captura").
 
 ### Fase 1: método (documento, sin cambios en el sitio, mientras se juntan semanas)
 
@@ -126,7 +123,7 @@ En `docs/roadmap/SEPA.md`:
 
 - **El portal.** Puede cambiar los nombres o la forma de los archivos, o caerse. La captura usa la API CKAN y frena con aviso, sin guardar un día malo. Con dos corridas por semana, un día perdido se rescata.
 - **La cobertura.** Cambia (entran cadenas), igual que advierte el CECN. El índice emparejado lo aísla, y `cobertura_<fecha>.json` lo documenta.
-- **Lo que se baja.** Cada corrida baja unos 2,2 GB al runner de GitHub. Es gratis en un repositorio público y tarda unos minutos, pero hay que medirlo en la primera corrida.
+- **Lo que se baja.** Unos 320 MB por día nuevo, en la conexión del autor. Si la computadora queda apagada más de siete días seguidos, esos días se pierden.
 - **Las releases son públicas.** La licencia CC BY 4.0 lo permite, citando la fuente en la descripción de cada release.
 - **Sin verificar.** La cantidad de cadenas y sucursales (se sabrá con la primera corrida) y si Preciazo o el dataset de Kaggle guardan historia (no se usan, por decisión del autor).
 
@@ -135,8 +132,8 @@ En `docs/roadmap/SEPA.md`:
 - **Fase 0.**
   - `python scripts/prueba_sepa_captura.py`.
   - `python scripts/sepa_captura.py --salida CARPETA_TEMPORAL --solo domingo` en la computadora: un solo día, unos 320 MB que se borran al terminar. Esta descarga necesita la aprobación del autor.
-  - El ensayo del PR: mirar en su registro y en su cobertura las filas leídas y las que quedan de cada comercio, `provincias_sin_codigo`, las sucursales sin ubicar, el peso de cada día y el de la tabla por sucursal.
-  - Después de unirlo, la corrida de `main`: que la release de la semana tenga sus días.
+  - La primera captura, desde la computadora del autor: mirar en su registro y en su cobertura las filas leídas y las que quedan de cada comercio, `provincias_sin_codigo`, las sucursales sin ubicar, el peso de cada día y el de la tabla por sucursal.
+  - Que la release de la semana tenga sus días, y que la tarea programada deje su registro.
   - Comparar las medianas de un producto conocido (por ejemplo, Coca Cola de 3 litros en Jujuy) con lo que muestra preciosclaros.gob.ar.
 - **Fases 2 y 3.** Lo de `.claude/rules/pruebas.md` para datos, para plantilla, CSS y JS, y para una página o herramienta nueva, más capturas en 390 y 1440 píxeles.
 - **Fase 4.** Antes de publicar, la tabla de estimaciones contra el INDEC tiene que existir con al menos dos meses.

@@ -194,6 +194,17 @@ with tempfile.TemporaryDirectory() as tmp:
     cob = json.loads((otra5 / "cobertura_2026-11-28.json").read_text(encoding="utf-8"))
     control(cob.get("bytes_tabla_por_sucursal", 0) > 0 and not list(otra5.glob("medida_*")), "la tabla por sucursal se mide y no queda")
 
+    # la referencia: un solo día nuevo se compara con las coberturas de los días ya guardados
+    ref = t / "ref"
+    ref.mkdir()
+    for f in ("2026-11-20", "2026-11-21"):
+        (ref / f"cobertura_{f}.json").write_text(json.dumps({"fecha": f, "filas_productos": 100}), encoding="utf-8")
+    otra6 = t / "otra6"
+    codigo = sc.main(["--salida", str(otra6), "--zip", str(t / "viernes.zip"), "--referencia", str(ref)])
+    control(codigo == 1 and not list(otra6.glob("precios_*")), "un día nuevo y corto frente a los ya guardados no se guarda")
+    codigo = sc.main(["--salida", str(otra6), "--zip", str(t / "viernes.zip")])
+    control(codigo == 0 and (otra6 / "precios_2026-11-27.parquet").exists(), "sin referencia, un solo día no tiene con qué compararse")
+
 # el código de cada provincia: 24 distintos, los del INDEC
 INDEC = {"02", "06", "10", "14", "18", "22", "26", "30", "34", "38", "42", "46", "50", "54", "58", "62", "66", "70", "74", "78", "82", "86",
          "90", "94"}

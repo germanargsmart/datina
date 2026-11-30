@@ -4,7 +4,7 @@ Plan y decisiones del autor: docs/roadmap/SEPA.md.
 
 SEPA publica en datos.produccion.gob.ar siete ZIP, uno por día de la semana (sepa_lunes.zip ... sepa_domingo.zip, unos 320 MB cada uno),
 y cada uno se pisa a los siete días: la historia que no se guarda se pierde. Este programa baja los siete, los lee y guarda de cada día
-un resumen reducido, que el flujo .github/workflows/sepa.yml sube a una release de GitHub por semana (sepa-AAAA-Www). En el repositorio
+un resumen reducido, que scripts/sepa_local.py sube a una release de GitHub por semana (sepa-AAAA-Www). En el repositorio
 no queda nada de esto: los ZIP se borran al terminar.
 
 Qué guarda de cada día (fecha = la de la carpeta de adentro del ZIP):
@@ -20,7 +20,8 @@ separados por "|", con BOM, una última línea "Última actualización: ..." y, 
 
 Uso:
   python scripts/sepa_captura.py --salida CARPETA [--ya FECHAS.txt] [--solo domingo] [--zip ARCHIVO.zip ...]
---ya: un archivo con las fechas ya guardadas (una por línea): esos días se cuentan, para el control de filas, pero no se escriben.
+--ya: un archivo con las fechas ya guardadas (una por línea): esos días no se bajan ni se escriben.
+--referencia: una carpeta con las coberturas de días anteriores, que entran en la mediana del control de filas.
 --zip: lee ZIP de la computadora en lugar de bajarlos (lo usa scripts/prueba_sepa_captura.py).
 Termina con 1 si algún día quedó sin guardar (trajo menos del 70% de las filas de la mediana de los días leídos, o no se pudo bajar).
 """
@@ -322,7 +323,8 @@ def leer_dia(ruta, deptos, gba, medir_sucursales=None):
 
 
 def recursos():
-    """Los siete ZIP de SEPA según la API del portal: [(dia, url, bytes)]."""
+    """Los siete ZIP de SEPA según la API del portal: [(dia, url, bytes, fecha)]. La fecha sale de la descripción de cada uno
+    ("2026-11-23"): sirve para no bajar un día ya guardado, y después se controla contra la carpeta de adentro del ZIP."""
     try:
         with urllib.request.urlopen(urllib.request.Request(CKAN, headers=AGENTE), timeout=60) as r:
             paquete = json.load(r)["result"]
@@ -339,8 +341,9 @@ def recursos():
     for rec in paquete["resources"]:
         dia = rec.get("name", "").strip().lower().translate(sin_tilde)
         if dia in DIAS and rec.get("url", "").lower().endswith(".zip"):
-            salida.append((dia, rec["url"], int(rec.get("size") or 0)))
-    faltan = set(DIAS) - {d for d, _, _ in salida}
+            m = FECHA.search(rec.get("description") or "")
+            salida.append((dia, rec["url"], int(rec.get("size") or 0), m.group(1) if m else None))
+    faltan = set(DIAS) - {r[0] for r in salida}
     if faltan:
         print(f"Aviso: el portal no tiene los días {sorted(faltan)}")
     return sorted(salida, key=lambda r: DIAS.index(r[0]))
@@ -388,6 +391,7 @@ def main(argv=None):
     ap.add_argument("--solo", action="append", choices=DIAS, help="solo estos días (para probar)")
     ap.add_argument("--zip", action="append", type=pathlib.Path, help="ZIP de la computadora en lugar de bajarlos")
     ap.add_argument("--medir-sucursales", action="store_true", help="medir cuánto pesaría guardar la tabla por sucursal")
+    ap.add_argument("--referencia", type=pathlib.Path, help="carpeta con coberturas de días anteriores, para el control de filas")
     a = ap.parse_args(argv)
     a.salida.mkdir(parents=True, exist_ok=True)
     ya = set(a.ya.read_text(encoding="utf-8").split()) if a.ya and a.ya.exists() else set()
@@ -395,9 +399,12 @@ def main(argv=None):
     gba = ids_gba(deptos)
     leidos, fallas, alertas = [], [], []
     with tempfile.TemporaryDirectory(prefix="sepa_") as tmp:
-        fuentes = [(p.stem, p, None) for p in a.zip] if a.zip else [(d, u, t) for d, u, t in recursos() if not a.solo or d in a.solo]
-        for nombre, origen, tam in fuentes:
+        fuentes = [(p.stem, p, None, None) for p in a.zip] if a.zip else [r for r in recursos() if not a.solo or r[0] in a.solo]
+        for nombre, origen, tam, fecha_portal in fuentes:
             print(f"{nombre}:", flush=True)
+            if fecha_portal in ya:
+                print(f"  {fecha_portal}: ya guardado, no se baja", flush=True)
+                continue
             ruta = origen if isinstance(origen, pathlib.Path) else pathlib.Path(tmp) / f"sepa_{nombre}.zip"
             # cada día por separado: un día que no se puede bajar o leer no frena a los demás
             try:
@@ -405,13 +412,12 @@ def main(argv=None):
                     fallas.append(f"{nombre}: no se pudo bajar")
                     continue
                 fecha = fecha_de(ruta)
-                t0 = time.time()
+                if fecha_portal and fecha != fecha_portal:
+                    print(f"  Aviso: el portal dice {fecha_portal} y la carpeta del ZIP, {fecha}: vale la carpeta")
                 if fecha in ya:
-                    with zipfile.ZipFile(ruta) as z:
-                        filas = sum(contar_interno(z.read(i)) for i in z.infolist() if i.filename.lower().endswith(".zip") and i.file_size)
-                    leidos.append({"nombre": nombre, "fecha": fecha, "filas": filas, "archivos": []})
-                    print(f"  {fecha}: {filas:,} filas (ya guardado, solo se cuenta) en {time.time() - t0:.0f} s", flush=True)
+                    print(f"  {fecha}: ya guardado", flush=True)
                     continue
+                t0 = time.time()
                 dia = leer_dia(ruta, deptos, gba, medir_sucursales=tmp if a.medir_sucursales else None)
                 archivos = escribir(dia, a.salida)
                 cob = dia["cobertura"]
@@ -433,7 +439,15 @@ def main(argv=None):
     repetidas = {f for f in fechas if fechas.count(f) > 1}
     if repetidas:
         fallas.append(f"dos archivos con la misma fecha: {sorted(repetidas)}")
-    mediana = statistics.median(d["filas"] for d in leidos) if len(leidos) > 1 else 0
+    # la mediana de las filas de los días leídos y de los últimos 14 ya guardados (si hay una carpeta de referencia)
+    previas = []
+    if a.referencia and a.referencia.exists():
+        for f in sorted(a.referencia.glob("cobertura_*.json"))[-14:]:
+            c = json.loads(f.read_text(encoding="utf-8"))
+            if c["fecha"] not in fechas:
+                previas.append(c["filas_productos"])
+    cuentas = [d["filas"] for d in leidos] + previas
+    mediana = statistics.median(cuentas) if len(cuentas) > 1 else 0
     escritos = []
     for d in leidos:
         if not d["archivos"]:
