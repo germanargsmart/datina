@@ -278,6 +278,173 @@
           "Is life expectancy lower and teenage motherhood more common where fewer people have health insurance?"
         ]
       ]
+    },
+    "educacion": {
+      "titulo": "Education",
+      "descripcion": "Education: How many children learn what they are expected to, and how much is invested in their education? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-escolarizacion",
+        "f-abandono",
+        "f-aprender",
+        "f-pisa",
+        "f-salario-docente",
+        "f-inversion-educativa",
+        "f-escuelas-primarias",
+        "f-escuelas-secundarias",
+        "f-privadas-aprender"
+      ],
+      "resumen": [
+        "escolarizacion",
+        "aprender",
+        "pisa",
+        "docentes",
+        "inversion_edu",
+        "escuelas_primarias",
+        "escuelas_secundarias",
+        "privadas_aprender",
+        "abandono"
+      ],
+      "js": [
+        "LEAD.salario-docente",
+        "LEAD.inversion-educativa",
+        "LEAD.escuelas-primarias",
+        "LEAD.escuelas-secundarias",
+        "LEAD.abandono",
+        "TX.pisa",
+        "TX.escolarizacion",
+        "TX.aprender",
+        "TX.privadas-aprender"
+      ],
+      "textos": [
+        [
+          "4532e4ff",
+          "How many children learn what they are expected to, and how much is invested in their education?"
+        ],
+        [
+          "3aceda1a",
+          "This page follows children through school: how many teenagers attend secondary school, how many 6th-grade students reach the expected level in language and math, and how Argentina does on the international PISA tests. It also shows how much a primary school teacher earns in each province, how much the government invests per student in public (state-run) schools and how many primary schools there are per child."
+        ],
+        [
+          "2e076ce8",
+          "Programs with an official evaluation"
+        ],
+        [
+          "8037f2df",
+          "Education programs with an evaluation published by a public agency. For each one: what it does, what its evaluation measured and what the evaluation cannot tell us. This is not a list of recommendations: many programs were never evaluated or did not publish their evaluation, so they are not here."
+        ],
+        [
+          "8f95146a",
+          "Secundaria del Futuro"
+        ],
+        [
+          "0ef1783c",
+          "Buenos Aires City, public (state-run) secondary schools"
+        ],
+        [
+          "484b0b49",
+          "Changes how secondary school is organized: it combines subjects into broader areas, adds tutoring, reorganizes the school cycle and assessment, and makes more use of technology."
+        ],
+        [
+          "da3e0e37",
+          "Evaluation"
+        ],
+        [
+          "ebc409da",
+          "Impact evaluation: compares first-year learning in schools that applied the program with learning in traditional secondary schools, before and after."
+        ],
+        [
+          "e9cc4642",
+          "Unit for the Comprehensive Evaluation of Educational Quality and Equity, Buenos Aires City Ministry of Education, 2023"
+        ],
+        [
+          "e7a37b2e",
+          "What it found"
+        ],
+        [
+          "ddc11704",
+          "In schools with the program, students improved more in language and literature than students in traditional secondary schools did. In math, there was no difference."
+        ],
+        [
+          "c7291c16",
+          "What it cannot tell us"
+        ],
+        [
+          "fb6da8c5",
+          "It measures first-year students in a sample of public schools in Buenos Aires City. The effect appeared in schools that began the program with in-person classes, not in those that began it during the pandemic."
+        ],
+        [
+          "54d6749f",
+          "Read the evaluation (in Spanish)"
+        ],
+        [
+          "74972b98",
+          "Plan FinEs 2"
+        ],
+        [
+          "5d923220",
+          "A national program for young people and adults to finish school (FinEs stands for Finalización de Estudios), created in 2008. The evaluation studied how it works in Buenos Aires Province"
+        ],
+        [
+          "9404fa70",
+          "Lets people finish secondary school, or the subjects they still need to pass, in classes held at neighborhood sites and organized with unions, community organizations, parishes, nonprofits and government offices."
+        ],
+        [
+          "d8724221",
+          "Qualitative: questionnaires and interviews with students, teachers and site coordinators."
+        ],
+        [
+          "5cf4eb88",
+          "National Pedagogical University, commissioned by the Education Evaluation Secretariat of the national Ministry of Education, 2018"
+        ],
+        [
+          "808b1e61",
+          "According to the evaluation, the model, which combines the government with community organizations, benefits both. For most students, the diploma is a step toward higher education rather than the end of the road."
+        ],
+        [
+          "4d554631",
+          "It is an exploratory study in six municipalities of Greater Buenos Aires and does not compare students with people who did not take the program, so it does not measure its effect."
+        ],
+        [
+          "29899462",
+          "Conectar Igualdad"
+        ],
+        [
+          "c210f15e",
+          "Nationwide, public secondary schools, special education schools and teacher training institutes"
+        ],
+        [
+          "8c85f728",
+          "Gave laptops to students to expand access to and use of technology at school."
+        ],
+        [
+          "311d6f89",
+          "Outcome evaluation, mostly qualitative: interviews and surveys with officials, principals, teachers, students and families."
+        ],
+        [
+          "3befa189",
+          "National Ministry of Education, with studies by national universities across the country, 2012"
+        ],
+        [
+          "f64deba3",
+          "Every group interviewed valued the program, especially students and their families. Most teachers and principals said it raises the standing of public schools."
+        ],
+        [
+          "4f635c2a",
+          "It measures opinions and expectations during the program's first years. It does not measure whether learning changed."
+        ],
+        [
+          "4a52eced",
+          "Read the official summary of the evaluation (in Spanish)"
+        ],
+        [
+          "e9547d55",
+          "Do children learn more math in provinces where more homes have internet?"
+        ],
+        [
+          "6ba2a794",
+          "Do children do better in math in the provinces that invest more per student?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -360,7 +527,28 @@
     "SERIE_CIFRA.f-transito",
     "SERIE_CIFRA.f-causas-muerte",
     "SERIE_CIFRA.x-ev-brecha",
-    "SERIE_CIFRA.f-mortalidad"
+    "SERIE_CIFRA.f-mortalidad",
+    "CLAVE.f-salario-docente",
+    "CLAVE.f-inversion-educativa",
+    "CLAVE.f-escuelas-secundarias",
+    "CLAVE.f-escuelas-primarias",
+    "CLAVE.f-abandono",
+    "CLAVE.f-pisa",
+    "CLAVE.f-escolarizacion",
+    "CLAVE.f-aprender",
+    "INDP.f-escolarizacion|tasa_final",
+    "INDP.f-aprender|len_logra",
+    "INDP.f-salario-docente|bruto",
+    "INDP.f-inversion-educativa|gasto_por_alumno",
+    "EXTRA.x-aprender-len",
+    "EXTRA.x-aprender-debajo",
+    "SERIE_CIFRA.f-salario-docente",
+    "SERIE_CIFRA.f-inversion-educativa",
+    "SERIE_CIFRA.f-aprender",
+    "SERIE_CIFRA.x-aprender-len",
+    "SERIE_CIFRA.x-aprender-debajo",
+    "SERIE_CIFRA.f-escolarizacion",
+    "SERIE_CIFRA.f-pisa"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -499,7 +687,7 @@
     "Explorá la Argentina por tema": "Argentina by topic",
     "¿Qué tan rápido envejece la población?": "How fast is the population aging?",
     "¿Cuánto se vive y de qué se muere?": "How long do people live, and what do they die of?",
-    "¿Cuántos chicos aprenden lo esperado?": "How many children learn what is expected?",
+    "¿Cuántos chicos aprenden lo esperado?": "How many children learn what they are expected to?",
     "¿Cuántos no llegan a cubrir lo básico?": "How many people can't cover the basics?",
     "¿Cuánto empleo registrado hay?": "How much registered employment is there?",
     "Economía:": "Economy:",
@@ -754,7 +942,9 @@
     "Del país, por temporada (CSV)": "Nationwide, by season (CSV)",
     "Mediana por año (CSV)": "Median by year (CSV)",
     "Por tipo (CSV)": "By type (CSV)",
-    "Sin cobertura (CSV)": "No coverage (CSV)"
+    "Sin cobertura (CSV)": "No coverage (CSV)",
+    "Del país, por ciclo (CSV)": "Nationwide, by school year (CSV)",
+    "Área evaluada": "Subject assessed"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -955,7 +1145,52 @@
     "muertes_mal_definidas": "Ill-defined causes, deaths",
     "tasa_otras": "Other causes, age-adjusted rate per 100,000",
     "muertes_otras": "Other causes, deaths",
-    "año": "Year"
+    "año": "Year",
+    "ciclo": "School years compared",
+    "abandono": "Dropout (%)",
+    "repitencia": "Repetition (%)",
+    "abandono_anterior": "Dropout, previous year (%)",
+    "regimen_nuevo": "New academic rules",
+    "mat_logra": "Math, satisfactory or advanced (%)",
+    "mat_debajo": "Math, below basic (%)",
+    "len_logra": "Language, satisfactory or advanced (%)",
+    "len_debajo": "Language, below basic (%)",
+    "tasa_inicio": "Net enrollment rate, earliest year (%)",
+    "tasa_final": "Net enrollment rate, latest year (%)",
+    "escuelas_primarias": "Primary schools",
+    "estatales": "Public (state-run)",
+    "privadas": "Private",
+    "gestion_social": "Community or cooperative-run",
+    "rurales": "Rural",
+    "chicos_5_14": "Children ages 5 to 14",
+    "primarias_cada_1000_chicos": "Primary schools per 1,000 children",
+    "pct_rurales": "Rural (%)",
+    "escuelas_secundarias": "Secondary schools",
+    "chicos_12_17": "Children ages 12 to 17",
+    "secundarias_cada_1000_chicos": "Secondary schools per 1,000 children",
+    "secundarias_por_primaria": "Secondary schools per primary school",
+    "gasto_por_alumno": "Spending per public school student (pesos)",
+    "pct_gasto": "Education's share of public spending (%)",
+    "arg_mat": "Argentina, math",
+    "arg_lec": "Argentina, reading",
+    "arg_cie": "Argentina, science",
+    "ocde_mat": "OECD average, math",
+    "ocde_lec": "OECD average, reading",
+    "ocde_cie": "OECD average, science",
+    "arg_comparable": "Argentina's result comparable",
+    "arg_mat_grafico": "Argentina, math (as charted, without 2015)",
+    "arg_lec_grafico": "Argentina, reading (as charted, without 2015)",
+    "arg_cie_grafico": "Argentina, science (as charted, without 2015)",
+    "provincia": "Province",
+    "codigo_dep": "Department code",
+    "departamento": "Department",
+    "primarias": "Primary schools",
+    "primarias_privadas": "Private primary schools",
+    "pct_privadas": "Private primary schools (%)",
+    "alumnos": "Students assessed",
+    "bruto": "Gross monthly salary (pesos)",
+    "extra": "One-time payment (pesos)",
+    "bruto_ant": "Gross monthly salary a year earlier (pesos)"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -1031,6 +1266,10 @@
     [
       "muertes_(\\d{4})",
       "Deaths, $1"
+    ],
+    [
+      "abandono_(\\d{4})",
+      "Dropout, $1 (%)"
     ]
   ],
   "valores": {
@@ -1186,7 +1425,9 @@
     "Malformaciones congénitas": "Congenital malformations",
     "Menos de 15": "Under 15",
     "80 y más": "80 and older",
-    "2022/23 a 2025/26": "2022/23 through 2025/26"
+    "2022/23 a 2025/26": "2022/23 through 2025/26",
+    "True": "Yes",
+    "False": "No"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -1889,7 +2130,7 @@
       ],
       "m.serie": [
         "31e1055c",
-        "Trend"
+        "Over time"
       ],
       "fuente": [
         "ff4e691f",
@@ -2008,6 +2249,192 @@
       "fuente": [
         "bc008bc8",
         "Source: Suicide Early Warning System, National Criminal Information System (SNIC)"
+      ]
+    },
+    "f-escolarizacion": {
+      "h2": [
+        "5a061e3e",
+        "How many teenagers attend secondary school?"
+      ],
+      "sub": [
+        "73f607ff",
+        "Net secondary school enrollment rate by province, {{escolarizacion.ini}} and {{escolarizacion.fin}}"
+      ],
+      "clave-color": [
+        "39ae4e1c",
+        "<span class=\"c-bueno\">In green</span>, where the rate rose. <span class=\"c-malo\">In red</span>, where it fell."
+      ],
+      "aviso": [
+        "e82878fc",
+        "Break in the series in 2022: from that year on, the reference population comes from the 2022 census."
+      ],
+      "fuente": [
+        "23d0356a",
+        "Source: Education Secretariat, National Directorate of Educational Information and Statistics, Annual Survey"
+      ]
+    },
+    "f-abandono": {
+      "h2": [
+        "661a112a",
+        "Where are students most likely to drop out of secondary school?"
+      ],
+      "sub": [
+        "932711ed",
+        "Secondary school students who did not re-enroll the following year and students who repeated a grade, as a % of each province's students, {{abandono.anio}} to {{abandono.sig}}, and Argentina since {{abandono.ini}}"
+      ],
+      "m.ab": [
+        "51880270",
+        "Dropout"
+      ],
+      "m.rep": [
+        "8becccbb",
+        "Repetition"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "426cf1cc",
+        "Source: Education Secretariat, National Directorate of Educational Information and Statistics, Annual Surveys"
+      ]
+    },
+    "f-aprender": {
+      "h2": [
+        "5588a839",
+        "How many 6th graders reach a satisfactory level in Aprender?"
+      ],
+      "sub": [
+        "79cbf6be",
+        "6th-grade students at a satisfactory or advanced level in Aprender, the national learning assessment, by province, {{aprender.anio}}"
+      ],
+      "m.mat": [
+        "6eb05f3a",
+        "Math"
+      ],
+      "m.len": [
+        "3b5fc8b8",
+        "Language"
+      ],
+      "fuente": [
+        "00eaed4c",
+        "Source: Education Secretariat, Aprender assessment, aggregated data"
+      ]
+    },
+    "f-pisa": {
+      "h2": [
+        "b20cee84",
+        "How does Argentina score on the PISA tests?"
+      ],
+      "sub": [
+        "6f2c6811",
+        "Average score of Argentina and of OECD countries on the PISA tests, 2000 to {{pisa.anio}}"
+      ],
+      "m.mat": [
+        "6eb05f3a",
+        "Math"
+      ],
+      "m.lec": [
+        "b7df428c",
+        "Reading"
+      ],
+      "m.cie": [
+        "b0d83f55",
+        "Science"
+      ],
+      "fuente": [
+        "528552d9",
+        "Source: OECD, Programme for International Student Assessment (PISA), via Our World in Data"
+      ]
+    },
+    "f-salario-docente": {
+      "h2": [
+        "d1242c93",
+        "How much does a primary school teacher earn in each province?"
+      ],
+      "sub": [
+        "393608d8",
+        "Gross monthly salary of a primary school teacher with 10 years of seniority, by province, {{docentes.trim|per}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "d7ded2cd",
+        "Quarter by quarter"
+      ],
+      "fuente": [
+        "a1ccd0b4",
+        "Source: Coordination Office for Education System Cost Studies (CGECSE), Education Secretariat, teacher salary series, and INDEC, the national statistics institute, consumer price index"
+      ]
+    },
+    "f-inversion-educativa": {
+      "h2": [
+        "d3e569c7",
+        "How much is invested per public school student in each province?"
+      ],
+      "sub": [
+        "ce2f3f91",
+        "Public spending on education per student in public (state-run) schools, in pesos, by province, {{inversion_edu.anio}}"
+      ],
+      "m.alumno": [
+        "73dc97ad",
+        "Per student"
+      ],
+      "m.pct": [
+        "f186eb20",
+        "% of spending"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "5d8b9d90",
+        "Source: Coordination Office for Education System Cost Studies (CGECSE), Education Secretariat, education investment indicators, and World Bank, GDP deflator"
+      ]
+    },
+    "f-escuelas-primarias": {
+      "h2": [
+        "b17911b1",
+        "Where are there the most primary schools per child?"
+      ],
+      "sub": [
+        "fa82b7cf",
+        "Primary schools per 1,000 children ages 5 to 14, by province, {{escuelas_primarias.fecha|per}}"
+      ],
+      "fuente": [
+        "c15de361",
+        "Sources: Official Registry of Schools, Education Secretariat, and INDEC, the national statistics institute, population projections"
+      ]
+    },
+    "f-escuelas-secundarias": {
+      "h2": [
+        "9438dc2a",
+        "Where are there the most secondary schools per child?"
+      ],
+      "sub": [
+        "1c71defc",
+        "Secondary schools per 1,000 children ages 12 to 17, by province, {{escuelas_secundarias.fecha|per}}"
+      ],
+      "fuente": [
+        "c15de361",
+        "Sources: Official Registry of Schools, Education Secretariat, and INDEC, the national statistics institute, population projections"
+      ]
+    },
+    "f-privadas-aprender": {
+      "h2": [
+        "f353bda0",
+        "Do departments with more private schools score higher in Aprender?"
+      ],
+      "sub": [
+        "ec4407af",
+        "Private primary schools ({{privadas_aprender.fecha|per}}) and 6th-grade students at a satisfactory or advanced level in math (Aprender {{privadas_aprender.anio}}), by department"
+      ],
+      "fuente": [
+        "c0cffe86",
+        "Sources: Official Registry of Schools and Aprender assessment, aggregated data, Education Secretariat"
       ]
     }
   },
@@ -2345,6 +2772,114 @@
           "Reducible deaths",
           "86a41e55",
           "Deaths of children under 1 whose frequency could fall with current scientific knowledge and with action, mainly by health services."
+        ]
+      ]
+    },
+    "educacion": {
+      "bloques": [
+        [
+          "b3b6c62c",
+          "What Aprender is",
+          "2687731a",
+          "Aprender is Argentina's national assessment of what primary and secondary school students learn in the core subjects. It has been given since 2016 and continues the Operativos Nacionales de Evaluación (ONE), the national assessments that the national Ministry of Education began in 1993. It is a standardized test: all students in the same grade or year answer the same questions under the same conditions. It is criterion-referenced, because it measures mastery of a framework defined by the Núcleos de Aprendizaje Prioritarios (NAP), Argentina's national core curriculum, each jurisdiction's curriculum and federal agreements. Depending on the year and the subject, it is given to every student or to a probability sample."
+        ],
+        [
+          "283aa5c3",
+          "Performance levels",
+          "ba171b95",
+          "Aprender does not report only a score. It places each student in one of four performance levels: below basic, basic, satisfactory and advanced. The cutoffs between levels were set with the Bookmark method, in workshops with classroom teachers chosen at random across the jurisdictions. So that results can be compared across years, the tests repeat a set of common questions, the anchor block, and the 2016 edition serves as the reference scale. Because the levels were defined on the content of Argentine schools, the ministry warns that they cannot be compared directly with other assessments."
+        ],
+        [
+          "9b60e686",
+          "PISA",
+          "7efb4f31",
+          "PISA is the OECD's Programme for International Student Assessment. It has been given every three years since 2000 to 15-year-old students and measures their achievement in reading, math and science. It is a sample-based assessment: a set of schools and students is chosen to represent the whole population being assessed. Argentina committed to taking part in 2000. According to the OECD, Argentina's 2015 results cannot be compared with earlier years or with 2018, because an incomplete sampling frame was used. For that reason, that year is left out of the series."
+        ],
+        [
+          "c8aa959a",
+          "Net enrollment rate",
+          "e40fe169",
+          "The net enrollment rate measures what share of the people of the official age for a school level actually attend that level. It is calculated by dividing the students who are the official age for the level by the entire population of that age. The numerator comes from the Annual Survey, a census of enrollment conducted since 1996. The denominator comes from the population projections of INDEC, the national statistics institute. The rest are not necessarily out of school: they include students enrolled in a level that does not match their age. Because it combines two different sources, enrollment sometimes exceeds the projected population and the rate goes above its theoretical maximum."
+        ],
+        [
+          "8b6e4566",
+          "Compulsory education",
+          "5e9ed8ad",
+          "National Education Law 26,206, passed on December 14, 2006, made schooling compulsory from age 5 through the end of secondary school. On December 3, 2014, Law 27,045 made preschool compulsory from age 4 and amended Law 26,206. Since then, compulsory education has covered the last two years of preschool, primary school and secondary school. In addition, the national government, the provinces and Buenos Aires City must make education services available to all 3-year-olds."
+        ],
+        [
+          "718ba82e",
+          "The salary of a primary school teacher",
+          "5c3926f5",
+          "Each quarter, the Education Secretariat tracks the salary of a set of reference teaching positions in each jurisdiction. The site shows the salary of a primary school teacher on a half-day schedule with 10 years of seniority. It is what each province pays for that position, not the average of what all teachers earn. The gross salary includes the supplements that come with the position, such as the remote-area or residence supplement where it is paid, and each quarter's one-time payments. The National Teacher Incentive Fund, created by Law 25,053, was extended for two years from January 1, 2022, and from 2024 the national government stopped paying it, along with the connectivity component: the series has that break."
+        ],
+        [
+          "b9f038fe",
+          "Investment in education per student",
+          "f4c685d7",
+          "Each year, the Education Secretariat uses each province's budget execution data to calculate how much the government spends on education per student in public (state-run) schools. It adds what the province spends and the non-automatic transfers it receives from the national government, and subtracts what goes to privately run schools. Education's share of each province's public spending does not count national transfers for schools or people, or those delivered as goods."
+        ]
+      ],
+      "glosario": [
+        [
+          "c87aa1e8",
+          "Aprender",
+          "8b512205",
+          "Argentina's national standardized assessment of learning in primary and secondary school, given since 2016."
+        ],
+        [
+          "e5f95e70",
+          "Criterion-referenced test",
+          "1909a3df",
+          "A test that measures mastery of a defined set of knowledge and skills, rather than comparing students with one another."
+        ],
+        [
+          "283aa5c3",
+          "Performance levels",
+          "70a27458",
+          "The four categories into which Aprender groups results: below basic, basic, satisfactory and advanced."
+        ],
+        [
+          "86100069",
+          "Anchor block",
+          "16362af6",
+          "A set of questions repeated across editions of Aprender so that results can be compared over time."
+        ],
+        [
+          "9b60e686",
+          "PISA",
+          "f8f3d418",
+          "The OECD's international assessment, given every three years to 15-year-old students."
+        ],
+        [
+          "c8aa959a",
+          "Net enrollment rate",
+          "a6d131ef",
+          "Students who are the official age for a level, divided by the entire population of that age and multiplied by 100."
+        ],
+        [
+          "7986f4a3",
+          "Gross enrollment rate",
+          "8df41f46",
+          "All students in a level, whatever their age, divided by the population of the official age to attend it."
+        ],
+        [
+          "7b822c46",
+          "Annual Survey",
+          "53d7b787",
+          "A census of the education system that records enrollment and other data for every school each year. It has been conducted since 1996."
+        ],
+        [
+          "59e58676",
+          "Reference position",
+          "71dbb828",
+          "A teaching position used as a benchmark, such as a primary school teacher with 10 years of seniority, to compare salaries across provinces and over time."
+        ],
+        [
+          "9d8105f9",
+          "FONID",
+          "60963aff",
+          "The National Teacher Incentive Fund (Fondo Nacional de Incentivo Docente), created by Law 25,053: a part of teacher salaries that the national government paid."
         ]
       ]
     }

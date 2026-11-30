@@ -96,7 +96,7 @@ window.EN = {
   col: (c, ficha) => { if (COL_FICHA[ficha]?.[c]) return COL_FICHA[ficha][c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
   // el texto de una celda: los nombres de lugares con su nombre en inglés, los trimestres ("2T2016"), los códigos y los números como
   // están, y lo demás de "valores"
-  celda: (c, v) => /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
+  celda: (c, v) => c === "departamento" ? v : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
     : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : val(v),
   // la comparación con la OCDE de una ficha (su botón propio) o de un indicador
   ocde: k => OCDE[k] ?? falta("ocde", k),

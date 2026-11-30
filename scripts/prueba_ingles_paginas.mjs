@@ -148,13 +148,16 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
 }
 
 // los nombres que pueden quedar igual: los lugares de las tablas de la página, las siglas y la marca
-const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4"]);
+const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4", "PISA"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
   "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Comodoro Rivadavia", "de facto", "de jure", "De jure", "Greater Buenos Aires suburbs", "Greater BA suburbs",
   // Salud: el nombre del centro de las líneas de ayuda y el del informe de los médicos, con su traducción al lado
-  "Centro de Asistencia al Suicida", "Médicos activos en Argentina"];
+  "Centro de Asistencia al Suicida", "Médicos activos en Argentina",
+  // Educación: los nombres de los programas evaluados
+  "Secundaria del Futuro", "Plan FinEs 2", "Conectar Igualdad", "Finalización de Estudios", "Operativos Nacionales de Evaluación",
+  "Núcleos de Aprendizaje Prioritarios"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {

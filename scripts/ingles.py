@@ -92,6 +92,8 @@ _PIEZAS = [
     ("tab.", r'<button type="button" role="tab" id="tab-[\w-]+?-(\d+)"[^>]*>(.*?)</button>', False),
     ("o.", r'<option value="([\w-]+)"[^>]*>(.*?)</option>', False),
     ("clave-color", r'<p class="clave-color"[^>]*>(.*?)</p>', False),
+    # el aviso de un quiebre de serie (f-escolarizacion)
+    ("aviso", r'<p class="aviso-serie">(.*?)</p>', False),
     ("nota", r'<p class="nota">(.*?)</p>', False),
     ("fuente", r'<div class="pie"><span>(.*?)</span>', False),
     ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"', True),
@@ -296,7 +298,8 @@ def _hreflang(h, pid, raiz, url_sitio=""):
 # "Ver tabla" en inglés (EN.col y EN.celda en nucleo.js) y los rótulos que salen de las tablas (val()) frenan con una columna o un valor sin
 # inglés. Eso pasa al abrir la tabla, no al armar: una columna o un rubro nuevo después de una actualización rompería la página en inglés con
 # el armado en verde. Acá se revisan al armar las tablas de cada ficha (los CSV de su pie), con las mismas reglas que nucleo.js.
-_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion"}
+# los nombres propios de las tablas: quedan como son (los departamentos, desde Educación, etapa 2)
+_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento"}
 
 
 def _columna_en(c, T):

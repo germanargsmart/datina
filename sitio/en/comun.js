@@ -68,6 +68,24 @@ return {"f-causas-muerte": [pct(g.pct), `of deaths nationwide from ${CM.desde} t
 `${R.dengue.temp} seasons combined`, "dengue cases per 100,000 residents nationwide"],
 "f-vacunas": [String(R.vacunas.bajo95_1), `of the 24 jurisdictions gave the first dose of the MMR vaccine to less than 95% of 1-year-olds in ` +
 `${R.vacunas.anio}`, "of the 24 jurisdictions, below 95% for the first dose"],
+"f-salario-docente": [`${n0(R.docentes.pais)} pesos`, `was the average gross monthly salary of a primary school teacher with 10 years ` +
+`of seniority in ${per(R.docentes.trim)}`, "a month, national average"],
+"f-inversion-educativa": [`${n0(R.inversion_edu.pais)} pesos`, `was the government's investment per student in public (state-run) ` +
+`schools in ${R.inversion_edu.anio}`, "per student, national average"],
+"f-escuelas-secundarias": [n1(R.escuelas_secundarias.pais), `secondary schools per 1,000 children ages 12 to 17 nationwide in ` +
+`${per(R.escuelas_secundarias.fecha)}`, `secondary schools per 1,000 children ages 12 to 17, ${per(R.escuelas_secundarias.fecha)}`],
+"f-escuelas-primarias": [n1(R.escuelas_primarias.pais), `primary schools per 1,000 children ages 5 to 14 nationwide in ` +
+`${per(R.escuelas_primarias.fecha)}`, `primary schools per 1,000 children ages 5 to 14, ${per(R.escuelas_primarias.fecha)}`],
+"f-abandono": [pct(R.abandono.pais), `of secondary school students in ${R.abandono.anio} did not re-enroll in ${R.abandono.sig}, nationwide`,
+`secondary school dropout, ${R.abandono.anio} to ${R.abandono.sig}`],
+"f-pisa": [String(R.pisa.mat), `points was Argentina's math score in PISA ${R.pisa.anio}, the OECD's test for 15-year-olds. The OECD ` +
+`average was ${R.pisa.ocde_mat}`,
+`math points in ${R.pisa.anio}, versus an OECD average of ${R.pisa.ocde_mat}`],
+"f-escolarizacion": [pct(R.escolarizacion.pais_fin), `of teenagers of secondary school age were enrolled at that level in ` +
+`${R.escolarizacion.fin}`, `of teenagers nationwide of secondary school age, in ${R.escolarizacion.fin}`],
+"f-aprender": [pct(R.aprender.mat), `of 6th-grade students reached a satisfactory or advanced level in math in Aprender ` +
+`${R.aprender.anio}, the national learning assessment`,
+"in math, nationwide"],
 "f-nacimientos": [n0(R.nacimientos.n_ult), `births were registered in Argentina in ${R.nacimientos.anio_ult}`, `births in Argentina in ${R.nacimientos.anio_ult}`],
 "f-homicidios": [n1(R.seguridad.hom_tasa), `victims of intentional homicide per 100,000 residents in ${R.seguridad.anio}`,
 `victims per 100,000 residents nationwide in ${R.seguridad.anio}`],
@@ -105,6 +123,12 @@ return {
 `age structure, average for ${R.causas_muerte.desde} to ${R.causas_muerte.hasta}`},
 "f-cobertura|sin_cobertura": {lab: "No health coverage", det: "% of people without health insurance or a government health plan, 2022 census"},
 "f-vacunas|dosis1": {lab: "MMR vaccine", det: `% of 1-year-olds given the first dose, ${R.vacunas.anio}`},
+"f-escolarizacion|tasa_final": {lab: "Secondary school enrollment", det: `% of teenagers of secondary school age attending that level ` +
+`(net rate), ${R.escolarizacion.fin}`},
+"f-aprender|len_logra": {lab: "6th-grade language (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level, ${R.aprender.anio}`},
+"f-salario-docente|bruto": {lab: "Primary school teacher salary", det: `gross pesos a month, with 10 years of seniority on a half-day ` +
+`schedule, ${per(R.docentes.trim)}`},
+"f-inversion-educativa|gasto_por_alumno": {lab: "Education investment per student", det: `pesos per public school student, ${R.inversion_edu.anio}`},
 "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
 "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
 "f-aprender|mat_logra": {lab: "6th-grade math (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level in Argentina's national assessment, ${R.aprender.anio}`},
@@ -125,6 +149,10 @@ return {
 `${R.mi_causas.reducibles.anio} were reducible with timely prevention, diagnosis or treatment`],
 "x-mi-inicio": ["f-mortalidad", n1(R.mortalidad.tasa_inicio), `deaths of children under 1 per 1,000 live births in ${R.mortalidad.anio_inicio}. ` +
 `In ${R.mortalidad.anio}, ${n1(R.mortalidad.tasa)}`],
+"x-aprender-len": ["f-aprender", pct(R.aprender.len), `of 6th-grade students reached a satisfactory or advanced level in language in ` +
+`Aprender ${R.aprender.anio}`, true],
+"x-aprender-debajo": ["f-aprender", pct(R.aprender.mat_debajo), `of 6th-grade students scored below the basic level in math in Aprender ` +
+`${R.aprender.anio}`],
 "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors for each ANSES retirement or survivor benefit in ${JU.mes ? mes(JU.mes) + " " : ""}${JU.anio}. ` +
 `In ${JU.max_anio}, there were ${n2(JU.max)}`],
 };
@@ -149,5 +177,12 @@ EN.anotar("SERIE_CIFRA", () => ({
 "f-causas-muerte": `Deaths per 100,000 residents a year, age-adjusted, ${R.causas_muerte.desde} to ${R.causas_muerte.hasta}`,
 "x-ev-brecha": `Years by which women's life expectancy exceeds men's, ${R.nuevos.ev_anio}`,
 "f-mortalidad": `Infant mortality per 1,000 live births, average for ${per(R.mortalidad.tri_act)}`,
+"f-salario-docente": `Gross monthly salary of a primary school teacher, pesos, ${per(R.docentes.trim)}`,
+"f-inversion-educativa": `Investment per public school student, pesos in ${R.inversion_edu.anio}`,
+"f-aprender": `6th-grade math: % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
+"x-aprender-len": `6th-grade language: % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
+"x-aprender-debajo": `6th-grade math: % below the basic level, Aprender ${R.aprender.anio}`,
+"f-escolarizacion": `Secondary school enrollment, %, ${R.escolarizacion.fin}`,
+"f-pisa": "Argentina's PISA math score, by round (without 2015, which is not comparable)",
 }));
 })();

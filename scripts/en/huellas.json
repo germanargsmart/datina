@@ -8,7 +8,7 @@
     "citaFicha": "4f6b3afb",
     "nombreGrafico": "5aaec0de",
     "htmlMini": "748fc716",
-    "tablaDatos": "7fad6cdf",
+    "tablaDatos": "045061b6",
     "textoCenso": "f7ad3d3b",
     "CM_FRASE": "cba06710",
     "dgJuntas": "59861a6e"
@@ -93,7 +93,28 @@
     "SERIE_CIFRA.f-transito": "b8596c20",
     "SERIE_CIFRA.f-causas-muerte": "9620537f",
     "SERIE_CIFRA.x-ev-brecha": "f1ba7113",
-    "SERIE_CIFRA.f-mortalidad": "b758978d"
+    "SERIE_CIFRA.f-mortalidad": "b758978d",
+    "CLAVE.f-salario-docente": "933c2a35",
+    "CLAVE.f-inversion-educativa": "fbbdc787",
+    "CLAVE.f-escuelas-secundarias": "8318c04d",
+    "CLAVE.f-escuelas-primarias": "91859f7f",
+    "CLAVE.f-abandono": "1ed1351f",
+    "CLAVE.f-pisa": "f7d66724",
+    "CLAVE.f-escolarizacion": "1c17bbe1",
+    "CLAVE.f-aprender": "8a9476c3",
+    "INDP.f-escolarizacion|tasa_final": "c7368a93",
+    "INDP.f-aprender|len_logra": "94408f06",
+    "INDP.f-salario-docente|bruto": "8f9dab2c",
+    "INDP.f-inversion-educativa|gasto_por_alumno": "c59e6739",
+    "EXTRA.x-aprender-len": "bf4eab5d",
+    "EXTRA.x-aprender-debajo": "6a6ca0ce",
+    "SERIE_CIFRA.f-salario-docente": "32a7120f",
+    "SERIE_CIFRA.f-inversion-educativa": "d77fad77",
+    "SERIE_CIFRA.f-aprender": "844c7382",
+    "SERIE_CIFRA.x-aprender-len": "aaa4566f",
+    "SERIE_CIFRA.x-aprender-debajo": "002e1ae6",
+    "SERIE_CIFRA.f-escolarizacion": "ad9b9083",
+    "SERIE_CIFRA.f-pisa": "6ff2b03f"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -177,5 +198,17 @@
     "TX.vacunas-serie": "cd4d53b0",
     "TX.esperanza": "e8a2e221",
     "TX.cobertura": "445b0fdc"
+  },
+  "educacion": {
+    "parte": "0787fcad",
+    "LEAD.salario-docente": "6027ee97",
+    "LEAD.inversion-educativa": "7297f606",
+    "LEAD.escuelas-primarias": "d3aa7ee7",
+    "LEAD.escuelas-secundarias": "23be610d",
+    "LEAD.abandono": "b4d99bd8",
+    "TX.pisa": "ad102ee5",
+    "TX.escolarizacion": "da1f9739",
+    "TX.aprender": "d74265b9",
+    "TX.privadas-aprender": "ed57e27d"
   }
 }

@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay cinco páginas en inglés: la portada, Trabajo, Población, Migraciones y Salud (la etapa 2 sigue con las demás secciones).
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay seis páginas en inglés: la portada, Trabajo, Población, Migraciones, Salud y Educación (la etapa 2 sigue con las demás secciones).
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -281,6 +281,17 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
 - **La prueba en Chrome** toma como espacio común el que no corta de `sinViuda()` (al final de un párrafo, "Tierra del Fuego" no se reconocía) y acepta "Centro de Asistencia al Suicida" y "Médicos activos en Argentina", que van con su traducción al lado.
 - **Suicidio en "Male" y "Female"** (cuenta desde los 5 años): la parte castellana suma `varonesSui` y `mujeresSui`, con el mismo castellano.
 - Revisión del editor: `ingles/revision_editor_8.md`, con lo que vio del castellano (el eje del dengue de la temporada que recién empieza, la temporada 2025/26 contra la semana 39 de 2026, la terapia intensiva más baja que comparten siete jurisdicciones y la comparación de la OCDE en suicidio).
+
+**Educación (30 de noviembre de 2026)**: `sitio/en/educacion` entera en inglés: sus nueve fichas, "En cifras", "Para entender los datos" y el bloque "Programas con evaluación oficial", con sus tres programas (los nombres quedan en castellano y los enlaces dicen "in Spanish"). Lo que se sumó:
+
+- **El aviso de quiebre de serie** (`p.aviso-serie`, en f-escolarizacion) es una pieza más de la ficha en `ingles.py` ("aviso").
+- **Los departamentos quedan como son**: `departamento` está entre los nombres propios del control de tablas y de `EN.celda`, como las provincias.
+- **Los sí y no de "Ver tabla"** dicen "Yes" y "No" en inglés (en castellano siguen saliendo "true" y "false": anotado para el autor).
+- **La aclaración de Aprender en Neuquén** sale de `"distorsiones"`, con su huella.
+- **La dispersión de escuelas privadas** pasa a su rótulo si el gráfico es angosto: en inglés, "Comuna 13 (BA City)".
+- **"Evolución" es "Over time"** en todas las secciones.
+- La prueba en Chrome acepta los nombres de los tres programas y la sigla PISA.
+- Revisión del editor: `ingles/revision_editor_9.md`, con lo que vio del castellano.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 
