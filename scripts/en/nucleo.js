@@ -104,9 +104,9 @@ window.EN = {
   col: (c, ficha) => { if (COL_YA.has(c)) return c; if (COL_FICHA[ficha]?.[c]) return COL_FICHA[ficha][c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
   // el texto de una celda: los nombres de lugares con su nombre en inglés, los trimestres ("2T2016"), los códigos y los números como
   // están, y lo demás de "valores"
-  // (un "nombre" que está en "valores" no es un lugar: las asignaciones familiares de la AUH. "aglomerados" es una lista de lugares, "clave"
+  // (un "nombre" o un "territorio" que está en "valores" no es un lugar: las asignaciones familiares de la AUH, los insumos de la construcción. "aglomerados" es una lista de lugares, "clave"
   // un código, y "1S2026" un semestre, como en las series cortas: "Jan.–June 2026")
-  celda: (c, v) => c === "departamento" || c === "clave" ? v : c === "nombre" && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
+  celda: (c, v) => c === "departamento" || c === "clave" ? v : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
     : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
     : /^[12]S\d{4}$/.test(v) ? `${v[0] === "1" ? "Jan.–June" : "July–Dec."} ${v.slice(2)}`
     : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : val(v),

@@ -102,6 +102,29 @@ return {"f-causas-muerte": [pct(g.pct), `of deaths nationwide from ${CM.desde} t
 "f-pobreza": [pct(R.pobreza.pob), `of people in the 31 urban areas covered by INDEC's household survey lived below the poverty line in ${per(R.pobreza.sem)}`,
 `of people below the poverty line in ${per(R.pobreza.sem)}`],
 ...(() => {
+const CN = R.construccion, VV = CN.viv;
+const masMenos = (v, mas, menos) => `${pct(Math.abs(v))} ${v < 0 ? menos : mas}`;
+return {
+"f-permisos": [`${n0(CN.per_m2 / 1000)} thousand m²`, `were approved in building permits in ${CN.per_municipios} municipalities in ` +
+`${per(CN.per_mes)}` + (CN.per_var != null ? `, ${masMenos(CN.per_var, "more", "less")} than a year earlier` : ""),
+`approved in ${per(CN.per_mes)} in ${CN.per_municipios} municipalities` + (CN.per_var != null ? `, ${masMenos(CN.per_var, "more", "less")} ` +
+`than a year earlier` : "")],
+"f-hipotecas": [`${n0(CN.hip_ult)} billion`, `pesos in UVA mortgage loans were granted by banks in ${per(CN.hip_mes)}`, `pesos in ${per(CN.hip_mes)}`],
+"f-obra-publica": [`${n0(CN.op_total)} billion`, `pesos were invested by the national government in public works in ${CN.op_ult}, compared ` +
+`with ${n0(CN.op_max)} billion in ${CN.op_max_anio}, the highest since ${CN.op_desde}, all in ${CN.op_ult} pesos`],
+"f-isac": [pct(Math.abs(CN.isac_var)), `${CN.isac_var < 0 ? "drop" : "rise"} in construction activity in ${per(CN.isac_mes)} from the same ` +
+`month a year earlier`, `${CN.isac_var < 0 ? "drop" : "rise"} in ${per(CN.isac_mes)} from the same month a year earlier`],
+"f-insumos": [`${CN.ins_suben} of ${CN.ins_n}`, `building materials had higher apparent consumption in the 12 months through ` +
+`${per(CN.ins_mes)} than in the previous 12`, `materials with higher consumption in the 12 months through ${per(CN.ins_mes)} than in the ` +
+`previous 12`],
+"f-empleo-construccion": [n0(CN.emp_total), `registered jobs in private construction in ${per(CN.emp_trim)}`, "registered jobs nationwide"],
+"f-costo": [pct(Math.abs(CN.icc_real)), `${CN.icc_real < 0 ? "less" : "more"} does it cost to build in Greater Buenos Aires than in ` +
+`${per(CN.costo_desde)}, adjusted for inflation`, `${CN.icc_real < 0 ? "less" : "more"} to build than in ${per(CN.costo_desde)}, ` +
+`adjusted for inflation`],
+"f-vivienda": [pct(VV.pct_alquila), "of households rented their home in the 2022 census", "of households nationwide rented their home"],
+};
+})(),
+...(() => {
 const EM = R.empresas, SOC = R.sociedades;
 return {
 "f-empresas": [n0(EM.total_pais), `private companies with employees nationwide in ${EM.anio}, each counted only once ` +
@@ -111,7 +134,7 @@ return {
 "f-dinamica-empresas": [n0(EM.ap), `companies with employees opened in ${EM.ult}, and ${n0(EM.ci)} closed`, `opened in ${EM.ult}, and ` +
 `${n0(EM.ci)} closed`],
 "f-sociedades": [n1(SOC.pais), `business corporations per 100,000 residents were formed nationwide in ${SOC.anio}`,
-`new companies per 100,000 residents, ${SOC.anio}`],
+`new business corporations per 100,000 residents, ${SOC.anio}`],
 };
 })(),
 ...(() => {
@@ -211,6 +234,10 @@ return {
 `1,000 residents, ${mes(R.pensiones_invalidez.prov_mes)} ${R.pensiones_invalidez.prov_anio}`}} : {}),
 ...(R.auh ? {"f-auh|cada_100_menores": {lab: "Universal Child Allowance", det: `children with the AUH per 100 people under 18, ` +
 `${mes(R.auh.mes)} ${R.auh.anio}`}} : {}),
+"f-vivienda|pct_alquila": {lab: "Households that rent", det: "% of households, 2022 census"},
+"f-obra-publica|total_hab": {lab: "National public works", det: `pesos per resident in projects with a province assigned, ${R.construccion.op_ult}`},
+"f-empleo-construccion|construccion_cada_1000": {lab: "Registered employment in construction", det: `private-sector employees per 1,000 ` +
+`residents, ${per(R.construccion.emp_trim)}`},
 "f-supermercados|var_12m": {lab: "Supermarket sales", det: `change adjusted for inflation, in the 12 months through ${per(R.economia.super.mes)}`},
 "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
 "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
@@ -236,12 +263,19 @@ return {
 `Aprender ${R.aprender.anio}`, true],
 "x-aprender-debajo": ["f-aprender", pct(R.aprender.mat_debajo), `of 6th-grade students scored below the basic level in math in Aprender ` +
 `${R.aprender.anio}`],
+"x-construccion-ytd": ["f-isac", pct(Math.abs(R.construccion.isac_ytd.var)), `${R.construccion.isac_ytd.var < 0 ? "drop" : "rise"} in ` +
+`construction activity from January through ${mes(R.construccion.isac_ytd.mes)} ${R.construccion.isac_ytd.anio}, compared with the same ` +
+`months a year earlier`],
+"x-viviendas-construccion": ["f-vivienda", n0(R.construccion.viv_abs.en_construccion), `homes were under construction on the day of the 2022 ` +
+`census, ${n1(R.construccion.viv.construccion_cada_1000)} per 1,000`],
+"x-ocupados-construccion": ["f-empleo-construccion", pct(R.construccion.viv.pct_ocupados_construccion), `of employed people worked in ` +
+`construction in the 2022 census, registered or not`],
 "x-emp-top": ["f-empresas", n1(R.empresas.top_v), `private companies with employees per 1,000 residents in ${nom(R.empresas.top)} in ` +
 `${R.empresas.anio}, the most of any jurisdiction. ${nom(R.empresas.low)} had ${n1(R.empresas.low_v)}`],
 "x-emp-saldo": ["f-dinamica-empresas", `${R.empresas.positivas} of 24`, `jurisdictions had more companies open than close in ` +
-`${R.empresas.ult}. Nationwide, ${n1(R.empresas.te)} opened and ${n1(R.empresas.ts)} closed per 100`],
-"x-emp-negativos": ["f-dinamica-empresas", n0(R.empresas.anios_negativos), `years with more closures than openings since ` +
-`${R.empresas.ini}, including ${EN.lista(R.empresas.ultimos_negativos.map(String))}`],
+`${R.empresas.ult}. Nationwide, ${n1(R.empresas.te)} opened and ${n1(R.empresas.ts)} closed for every 100 active companies`],
+"x-emp-negativos": ["f-dinamica-empresas", n0(R.empresas.anios_negativos), `${R.empresas.anios_negativos === 1 ? "year" : "years"} with more ` +
+`closures than openings since ${R.empresas.ini}` + (R.empresas.ultimos_negativos.length ? `, including ${EN.lista(R.empresas.ultimos_negativos.map(String))}` : "")],
 "x-inflacion-mes": ["f-inflacion", pct(R.economia.ipc.mensual), `rise in consumer prices in ${per(R.economia.ipc.mes)} from the previous ` +
 `month, according to INDEC`],
 "x-indigencia": ["f-pobreza", pct(R.pobreza.ind), `of people in the 31 urban areas lived below the extreme poverty line in ${per(R.pobreza.sem)}`],
@@ -277,6 +311,13 @@ EN.anotar("SERIE_CIFRA", () => ({
 "x-aprender-debajo": `6th-grade math: % below the basic level, Aprender ${R.aprender.anio}`,
 "f-escolarizacion": `Secondary school enrollment, %, ${R.escolarizacion.fin}`,
 "f-pisa": "Argentina's PISA math score, by round (without 2015, which is not comparable)",
+"f-isac": "Construction activity, annual average, index 2004 = 100",
+"x-construccion-ytd": "Construction activity, annual average, index 2004 = 100",
+"f-empleo-construccion": "Registered construction employees per 1,000 residents",
+"x-ocupados-construccion": "People employed in construction, % of employed people, 2022 census",
+"f-costo": "Construction cost divided by consumer prices, December of each year and the latest month",
+"f-vivienda": "Households that rent, %, 2022 census",
+"x-viviendas-construccion": "Homes under construction per 1,000 homes, 2022 census",
 "f-empresas": "Private companies with employees per 1,000 residents",
 "x-emp-top": "Private companies with employees per 1,000 residents",
 "f-dinamica-empresas": "Net change in companies per year: entry rate minus exit rate",

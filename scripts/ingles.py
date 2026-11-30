@@ -331,7 +331,8 @@ def _tablas(h, pid, T, sitio, conf=None):
             if not _columna_en(c, T):
                 faltan.append(f'columna "{c}" ({n}.csv) en "columnas"')
         for i, c in enumerate(cab):
-            if c in _NOMBRES:
+            # (el código de la jurisdicción no se ve en "Ver tabla" cuando la tabla tiene el nombre: los insumos de la construcción)
+            if c in _NOMBRES or (c == "codigo_indec" and "territorio" in cab):
                 continue
             for fila in filas[1:]:
                 v = fila[i] if i < len(fila) else ""

@@ -165,7 +165,28 @@
     "SERIE_CIFRA.x-emp-top": "2fed0984",
     "SERIE_CIFRA.f-dinamica-empresas": "ecb497a8",
     "SERIE_CIFRA.x-emp-saldo": "fd238873",
-    "SERIE_CIFRA.x-emp-negativos": "dff726f9"
+    "SERIE_CIFRA.x-emp-negativos": "dff726f9",
+    "CLAVE.f-permisos": "aa46767d",
+    "CLAVE.f-hipotecas": "8ddc7eec",
+    "CLAVE.f-obra-publica": "53ec2454",
+    "CLAVE.f-isac": "6dc82d39",
+    "CLAVE.f-insumos": "5ed8741a",
+    "CLAVE.f-empleo-construccion": "99ae975b",
+    "CLAVE.f-costo": "65496c9d",
+    "CLAVE.f-vivienda": "fb34490d",
+    "EXTRA.x-construccion-ytd": "80a10fcf",
+    "EXTRA.x-viviendas-construccion": "9863ac3e",
+    "EXTRA.x-ocupados-construccion": "93d8bdca",
+    "INDP.f-vivienda|pct_alquila": "d78b8c9a",
+    "INDP.f-obra-publica|total_hab": "3511d6ef",
+    "INDP.f-empleo-construccion|construccion_cada_1000": "25adcdaf",
+    "SERIE_CIFRA.f-isac": "570f401b",
+    "SERIE_CIFRA.x-construccion-ytd": "f9d011e0",
+    "SERIE_CIFRA.f-empleo-construccion": "116b4c85",
+    "SERIE_CIFRA.x-ocupados-construccion": "9accda2e",
+    "SERIE_CIFRA.f-costo": "54762373",
+    "SERIE_CIFRA.f-vivienda": "fb16a90b",
+    "SERIE_CIFRA.x-viviendas-construccion": "781a6fd9"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -294,5 +315,15 @@
     "LEAD.sociedades": "d03a0a29",
     "TX.empresas": "f3a716c7",
     "TX.dinamica": "9301d08a"
+  },
+  "construccion": {
+    "parte": "e0a44801",
+    "LEAD.obra-publica": "b26d6e64",
+    "LEAD.insumos": "a6b5044d",
+    "TX.isac": "73dba7a7",
+    "TX.permisos": "127b6995",
+    "TX.hipotecas": "59984a2b",
+    "TX.costo": "c81b34b9",
+    "TX.vivienda": "fb8c0ec4"
   }
 }

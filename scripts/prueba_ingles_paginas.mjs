@@ -65,14 +65,16 @@ const CIFRAS = id => `(async () => {
   return r;
 })()`;
 // los números de un texto, con el formato de cada idioma
-// los ejes cortos del inglés ("600K", "1.2M") valen lo mismo que "600 mil" y "1,2 M"
-const numeros = (s, idioma) => [...String(s).matchAll(/[−-]?\d[\d.,]*(\s*(?:mil\b|millones\b|millón\b|million\b)|\s?[KM](?![\p{L}\d]))?/gu)].map(m => {
-  let t = m[0].replace(/\s*(mil|millones|millón|million|K|M)$/, "").replace("−", "-");
+// los ejes cortos del inglés ("600K", "1.2M") valen lo mismo que "600 mil" y "1,2 M", y las palabras de cada idioma ("737 mil millones" y
+// "737 billion", "1.292 mil" y "1,292 thousand", "2,5 billones" y "2.5 trillion") valen lo mismo
+const numeros = (s, idioma) => [...String(s).matchAll(/[−-]?\d[\d.,]*(\s*(?:mil millones\b|mil\b|millones\b|millón\b|billones\b|billón\b|million\b|billion\b|trillion\b|thousand\b)|\s?[KM](?![\p{L}\d]))?/gu)].map(m => {
+  let t = m[0].replace(/\s*(mil millones|mil|millones|millón|billones|billón|million|billion|trillion|thousand|K|M)$/, "").replace("−", "-");
   t = idioma === "es" ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
   let v = parseFloat(t);
-  if (/mil$/.test(m[0])) v *= 1000;
-  if (/(millones|millón|million|M)$/.test(m[0])) v *= 1e6;
-  if (/K$/.test(m[0])) v *= 1000;
+  if (/mil millones$|billion$/.test(m[0])) v *= 1e9;
+  else if (/billones$|billón$|trillion$/.test(m[0])) v *= 1e12;
+  else if (/(mil|thousand|K)$/.test(m[0])) v *= 1000;
+  else if (/(millones|millón|million|M)$/.test(m[0])) v *= 1e6;
   return Math.round(v * 1e4) / 1e4;
 }).filter(v => !Number.isNaN(v));
 
@@ -148,7 +150,7 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
 }
 
 // los nombres que pueden quedar igual: los lugares de las tablas de la página, las siglas y la marca
-const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4", "PISA", "Mbps", "SAS", "Micro"]);
+const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4", "PISA", "Mbps", "SAS", "Micro", "Original"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",

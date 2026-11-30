@@ -10,13 +10,33 @@ window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["construccion"] = () => {
 // en el celular, los nombres largos de los insumos van abreviados (el nombre completo está en la tabla)
 const CORTO_INS = {"Mosaicos graníticos y calcáreos": "Mosaicos", "Pisos y revestimientos cerámicos": "Pisos cerámicos", "Resto (grifería, tubos y vidrio)": "Grifería, tubos, vidrio"};
-const NOTA_VIV = k => `Datos del Censo 2022 sumados desde los radios censales. Un hogar son las personas que comparten la vivienda y los gastos de comida. ` +
+// los textos de los gráficos de esta página (rótulos, cuadros, la nota de la vivienda y los indicadores del censo): en inglés,
+// scripts/en/partes/construccion.js los reemplaza por los suyos, con las mismas claves (docs/roadmap/INGLES.md). Los nombres de los insumos se
+// comparan en castellano, como vienen en la tabla
+const L = TXP.construccion = {
+  pais: v => `País ${v}`,
+  mesPer, ejeMil: v => n0(v / 1000) + " mil",
+  insumo: n => n, cortoIns: d => CORTO_INS[d.territorio] || d.territorio,
+  notaViv: k => `Datos del Censo 2022 sumados desde los radios censales. Un hogar son las personas que comparten la vivienda y los gastos de comida. ` +
   (k === "pct_materiales_4" ? `La calidad de los materiales es una clasificación del INDEC según el material de los pisos y los techos y la presencia de cielorraso: la calidad IV es la de materiales de baja calidad tanto en el piso como en el techo. Se calcula sobre los hogares con dato. ` : "") +
   `El día del censo, el ${pct(VV.pct_sin_personas)} de las viviendas particulares no tenía personas presentes, y el INDEC registró el motivo: uso temporal, oficina o comercio, alquiler o venta, construcción, residentes que no estaban ese día u otra situación. ` +
   `Por eso el selector muestra motivos por separado y no un total de viviendas vacías: una parte de las viviendas sin personas presentes tiene residentes habituales. ` +
   `En el mapa, el color divide a los departamentos en cinco grupos del mismo tamaño. Si elegís una provincia en Tu provincia, el mapa se acerca a ella. ` +
   // los precios de la vivienda (pedido del autor del 26 de noviembre de 2026): solo hay fuentes privadas, descriptas en "Para entender los datos"
-  `Los precios de la vivienda no tienen una estadística oficial por capital: qué fuentes privadas los miden y qué cubre cada una está en Para entender los datos, al final de la página.`;
+  `Los precios de la vivienda no tienen una estadística oficial por capital: qué fuentes privadas los miden y qué cubre cada una está en Para entender los datos, al final de la página.`,
+  porMes: "Por mes", promedio12: "Promedio de doce meses",
+  obrasNacion: "Obras de la Nación", transferencias: "Transferencias de capital a provincias y municipios",
+  opUnidad: () => `miles de millones de pesos de ${CN.op_ult}`,
+  opTip: d => `<b>${d.territorio}</b><br>${n0(d.total_hab)} pesos por habitante<br>Obras de la Nación: ${n0(d.obras_hab)}<br>Transferencias de capital: ${n0(d.transf_hab)}`,
+  original: "Original", sinEstacionalidad: "Sin estacionalidad",
+  paisSerie: "País", trim: r => `${TRIM_N[r.trimestre - 1]} trimestre de ${r.anio}`,
+  empTip: d => `<b>${d.territorio}</b><br>${n0(d.construccion)} puestos asalariados registrados<br>${n1(d.construccion_cada_1000)} cada 1.000 habitantes<br>${pct(d.pct_construccion)} del empleo privado registrado`,
+  trabMapa: "Personas ocupadas en la construcción",
+  costoTotal: "Costo total", materiales: "Materiales", manoObra: "Mano de obra",
+  // los indicadores de la vivienda del censo (VIV_IND en datina.js): nombre, formato y texto
+  vivInd: k => VIV_IND[k],
+};
+const NOTA_VIV = k => L.notaViv(k);
 Object.assign(LEAD, {
   // la cifra destacada ya dice los puestos: el texto empieza por cuánto pesan
   "empleo-construccion": v => `Los puestos asalariados registrados en la construcción privada eran el ${pct(CN.emp_pct)} del empleo privado registrado y ${n1(CN.emp_cada_1000)} cada 1.000 habitantes en el ${CN.emp_trim}. ` +
@@ -66,55 +86,56 @@ Object.assign(MED, {
 });
 Object.assign(DIB, {
   permisos: a => lineas(G("permisos"), {anim: a, data: T.permisos_mensual.map(r => ({...r, m2: r.superficie_m2 / 1000, m2_12: r.m2_12m == null ? null : r.m2_12m / 1000, t: tPer(r.periodo)})),
-    x: "t", series: [{k: "m2", lab: "Por mes", c: css("--celeste"), w: 1.6}, {k: "m2_12", lab: "Promedio de doce meses", c: NAR}], y0: 0, vf: n0, yf: n0, xl: r => mesPer(r.periodo)}),
+    x: "t", series: [{k: "m2", lab: L.porMes, c: css("--celeste"), w: 1.6}, {k: "m2_12", lab: L.promedio12, c: NAR}], y0: 0, vf: n0, yf: n0, xl: r => L.mesPer(r.periodo)}),
   hipotecas: a => lineas(G("hipotecas"), {anim: a, data: T.hipotecas_mensual.map(r => ({...r, t: tPer(r.periodo)})), x: "t",
-    series: [{k: "miles_millones", lab: "Por mes", c: NAR}], y0: 0, vf: n0, yf: n0, xl: r => mesPer(r.periodo)}),
+    series: [{k: "miles_millones", lab: L.porMes, c: NAR}], y0: 0, vf: n0, yf: n0, xl: r => L.mesPer(r.periodo)}),
   "obra-publica": a => {
     const k = MED["obra-publica"];
     $t("obra-publica").textContent = LEAD["obra-publica"](k);
-    const cl = [{k: "obras", lab: "Obras de la Nación", c: "#1F5E97"}, {k: "transf", lab: "Transferencias de capital a provincias y municipios", c: "#74ACDF", texto: "#18212B"}];
+    const cl = [{k: "obras", lab: L.obrasNacion, c: "#1F5E97"}, {k: "transf", lab: L.transferencias, c: "#74ACDF", texto: "#18212B"}];
     $("obra-publica-ley").hidden = k !== "serie";
     if (k === "serie") {
       leyenda("obra-publica-ley", cl);
-      return columnasApiladas(G("obra-publica"), {anim: a, claves: cl, cadaTick: 5, vf: n0, af: n0, l: 46, unidad: `miles de millones de pesos de ${CN.op_ult}`, data: T.obra_publica_serie});
+      return columnasApiladas(G("obra-publica"), {anim: a, claves: cl, cadaTick: 5, vf: n0, af: n0, l: 46, unidad: L.opUnidad(), data: T.obra_publica_serie});
     }
-    barrasH(G("obra-publica"), {anim: a, data: T.obra_publica_provincias, k: "total_hab", vf: n0, af: v => n0(v / 1000) + " mil", ref: CN.op_hab_pais, refLab: `País ${n0(CN.op_hab_pais)}`,
-      tip: d => `<b>${d.territorio}</b><br>${n0(d.total_hab)} pesos por habitante<br>Obras de la Nación: ${n0(d.obras_hab)}<br>Transferencias de capital: ${n0(d.transf_hab)}`});
+    barrasH(G("obra-publica"), {anim: a, data: T.obra_publica_provincias, k: "total_hab", vf: n0, af: L.ejeMil, ref: CN.op_hab_pais, refLab: L.pais(n0(CN.op_hab_pais)),
+      tip: L.opTip});
   },
   isac: conTablas("isac", ["isac_mensual"], a => lineas(G("isac"), {anim: a, data: T.isac_mensual.map(r => ({...r, t: tPer(r.periodo)})), x: "t",
     y0: Math.floor(d3.min(T.isac_mensual, r => Math.min(r.original, r.desestacionalizada)) / 20) * 20,
-    series: [{k: "original", lab: "Original", c: css("--celeste"), w: 1.6}, {k: "desestacionalizada", lab: "Sin estacionalidad", c: NAR}], vf: n1, yf: n0, xl: r => mesPer(r.periodo)})),
+    series: [{k: "original", lab: L.original, c: css("--celeste"), w: 1.6}, {k: "desestacionalizada", lab: L.sinEstacionalidad, c: NAR}], vf: n1, yf: n0, xl: r => L.mesPer(r.periodo)})),
   insumos: a => {
     const k = MED.insumos;
     $t("insumos").textContent = LEAD.insumos(k);
-    barrasH(G("insumos"), {anim: a, data: T.isac_insumos, k, vf: masPct, af: v => v + "%", l: 210, lAngosto: 152, corto: d => CORTO_INS[d.territorio] || d.territorio});
+    barrasH(G("insumos"), {anim: a, data: T.isac_insumos.map(r => ({...r, territorio: L.insumo(r.territorio)})), k, vf: masPct, af: v => v + "%", l: 210, lAngosto: 152,
+      corto: L.cortoIns});
   },
   "empleo-construccion": conTablas("empleo-construccion", () => MED["empleo-construccion"] === "serie" ? ["empleo_construccion_serie"] : [], a => {
     const k = MED["empleo-construccion"];
     $t("empleo-construccion").textContent = LEAD["empleo-construccion"](k);
     $("clave-empleo-construccion").hidden = k !== "var_construccion";
     if (k === "serie") return lineas(G("empleo-construccion"), {anim: a, data: T.empleo_construccion_serie.map(r => ({...r, t: r.anio + (r.trimestre - 1) / 4})), x: "t",
-      series: [{k: "construccion", lab: "País", c: NAR}], y0: 0, vf: n0, yf: v => n0(v / 1000) + " mil", xl: r => `${TRIM_N[r.trimestre - 1]} trimestre de ${r.anio}`});
-    const tip = d => `<b>${d.territorio}</b><br>${n0(d.construccion)} puestos asalariados registrados<br>${n1(d.construccion_cada_1000)} cada 1.000 habitantes<br>${pct(d.pct_construccion)} del empleo privado registrado`;
+      series: [{k: "construccion", lab: L.paisSerie, c: NAR}], y0: 0, vf: n0, yf: L.ejeMil, xl: L.trim});
+    const tip = L.empTip;
     if (k === "var_construccion") return barrasH(G("empleo-construccion"), {anim: a, data: T.empleo_construccion_provincias, k, vf: masPct, af: v => v + "%", mejor: "sube", pais: CN.emp_var, tip});
-    barrasH(G("empleo-construccion"), {anim: a, data: T.empleo_construccion_provincias, k, vf: n1, af: n0, ref: CN.emp_cada_1000, refLab: `País ${n1(CN.emp_cada_1000)}`, tip});
+    barrasH(G("empleo-construccion"), {anim: a, data: T.empleo_construccion_provincias, k, vf: n1, af: n0, ref: CN.emp_cada_1000, refLab: L.pais(n1(CN.emp_cada_1000)), tip});
   }),
   trabajadores: conTablas("trabajadores", () => MED["trabajadores-vista"] === "mapa" ? ["vivienda_departamentos"] : [], a => MED["trabajadores-vista"] === "mapa"
-    ? mapaDep(G("trabajadores"), {anim: a, filas: T.vivienda_departamentos, k: "pct_ocupados_construccion", nombre: "Personas ocupadas en la construcción", vf: pct})
+    ? mapaDep(G("trabajadores"), {anim: a, filas: T.vivienda_departamentos, k: "pct_ocupados_construccion", nombre: L.trabMapa, vf: pct})
     : barrasH(G("trabajadores"), {anim: a, data: T.vivienda_provincias, k: "pct_ocupados_construccion", ref: VV.pct_ocupados_construccion,
-        refLab: `País ${pct(VV.pct_ocupados_construccion)}`, vf: v => n1(v) + "%", af: v => v + "%", dif: "puntos"})),
+        refLab: L.pais(pct(VV.pct_ocupados_construccion)), vf: v => n1(v) + "%", af: v => v + "%", dif: "puntos"})),
   costo: conTablas("costo", ["costo_construccion"], a => lineas(G("costo"), {anim: a, data: T.costo_construccion.map(r => ({...r, t: tPer(r.periodo)})), x: "t",
     y0: Math.floor(d3.min(T.costo_construccion, r => Math.min(r.icc_real, r.materiales_real, r.mano_obra_real)) / 10) * 10,
     ref: 100,
-    series: [{k: "icc_real", lab: "Costo total", c: NAR}, {k: "materiales_real", lab: "Materiales", c: css("--celeste"), w: 1.8}, {k: "mano_obra_real", lab: "Mano de obra", c: FRI, w: 1.8}],
-    vf: n1, yf: n0, xl: r => mesPer(r.periodo)})),
+    series: [{k: "icc_real", lab: L.costoTotal, c: NAR}, {k: "materiales_real", lab: L.materiales, c: css("--celeste"), w: 1.8}, {k: "mano_obra_real", lab: L.manoObra, c: FRI, w: 1.8}],
+    vf: n1, yf: n0, xl: r => L.mesPer(r.periodo)})),
   vivienda: conTablas("vivienda", () => MED["vivienda-vista"] === "mapa" ? ["vivienda_departamentos"] : [], a => {
-    const k = MED.vivienda, ind = VIV_IND[k];
+    const k = MED.vivienda, ind = L.vivInd(k);
     $t("vivienda").textContent = ind.t();
     $t("vivienda-nota").textContent = NOTA_VIV(k);
     if (MED["vivienda-vista"] === "mapa") return mapaDep(G("vivienda"), {anim: a, filas: T.vivienda_departamentos, k, nombre: ind.nombre, vf: ind.f});
     const pc = k.startsWith("pct");
-    barrasH(G("vivienda"), {anim: a, data: T.vivienda_provincias, k, ref: VV[k], refLab: `País ${pc ? pct(VV[k]) : n1(VV[k])}`,
+    barrasH(G("vivienda"), {anim: a, data: T.vivienda_provincias, k, ref: VV[k], refLab: L.pais(pc ? pct(VV[k]) : n1(VV[k])),
       vf: pc ? (v => n1(v) + "%") : n1, af: pc ? (v => v + "%") : n0, dif: pc ? "puntos" : null});
   }),
 });
