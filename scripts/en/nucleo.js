@@ -38,8 +38,10 @@ const per = (s, corto = false) => {
 // Los nombres (docs/roadmap/INGLES.md, regla 6): las provincias quedan como son. CABA es Buenos Aires City, y la provincia, Buenos Aires
 // Province en las listas de las 24, que llevan también a CABA
 const NOM = {"CABA": "Buenos Aires City", "Ciudad de Buenos Aires": "Buenos Aires City", "Buenos Aires": "Buenos Aires Province",
-  "Partidos del Gran Buenos Aires": "Greater Buenos Aires suburbs", "Todo el país": "Argentina", "Total del país": "Argentina", "País": "Argentina",
-  "31 aglomerados urbanos": "31 urban areas"};
+  "Partidos del Gran Buenos Aires": "Greater Buenos Aires suburbs", "Partidos del GBA": "Greater Buenos Aires suburbs", "Todo el país": "Argentina", "Total del país": "Argentina", "País": "Argentina",
+  "31 aglomerados urbanos": "31 urban areas",
+  // las regiones de la EPH (Pobreza y hogares), en las barras y las tablas: dentro de una oración llevan artículo (scripts/en/partes/pobreza.js)
+  "Noreste": "Northeast", "Noroeste": "Northwest", "Pampeana": "Pampas"};
 const nom = s => NOM[s] || String(s).replace(/^Gran /, "Greater ");
 // el nombre corto de las barras en el celular, donde el castellano no lo necesita: "Buenos Aires Province" no entra en 390 píxeles
 const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs"};
@@ -84,6 +86,9 @@ window.EN = {
   frente,
   mes: mesN,
   corto: s => CORTO[s] || s,
+  // una región de la EPH dentro de una oración (REG_ART en datina.js): en las barras y las tablas va sin artículo (nom)
+  reg: r => ({"Gran Buenos Aires": "Greater Buenos Aires", "Pampeana": "the Pampas region", "Noreste": "the Northeast", "Noroeste": "the Northwest",
+    "Cuyo": "Cuyo", "Patagonia": "Patagonia"})[r] ?? falta("regiones de la EPH (EN.reg en nucleo.js)", r),
   // un país en una oración, con su artículo: "the United States", "the Dominican Republic"
   art: s => /^(United States|Dominican Republic|Bahamas|Cayman Islands|Netherlands|United Kingdom|Czech Republic|Philippines|Central African Republic|United Arab Emirates)$/.test(s) ? "the " + s : s,
   Mayus: s => s.charAt(0).toUpperCase() + s.slice(1),
@@ -96,7 +101,11 @@ window.EN = {
   col: (c, ficha) => { if (COL_FICHA[ficha]?.[c]) return COL_FICHA[ficha][c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
   // el texto de una celda: los nombres de lugares con su nombre en inglés, los trimestres ("2T2016"), los códigos y los números como
   // están, y lo demás de "valores"
-  celda: (c, v) => c === "departamento" ? v : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
+  // (un "nombre" que está en "valores" no es un lugar: las asignaciones familiares de la AUH. "aglomerados" es una lista de lugares, "clave"
+  // un código, y "1S2026" un semestre, como en las series cortas: "Jan.–June 2026")
+  celda: (c, v) => c === "departamento" || c === "clave" ? v : c === "nombre" && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
+    : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
+    : /^[12]S\d{4}$/.test(v) ? `${v[0] === "1" ? "Jan.–June" : "July–Dec."} ${v.slice(2)}`
     : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : val(v),
   // la comparación con la OCDE de una ficha (su botón propio) o de un indicador
   ocde: k => OCDE[k] ?? falta("ocde", k),
@@ -139,7 +148,7 @@ window.EN = {
     textoCantidad: (filas, k, inicio, vista) => {
       const ord = [...filas].sort((p, q) => q[k] - p[k]), [p1, p2, p3] = ord.map(r => ({...r, territorio: nom(r.territorio)})), ult = nom(ord[ord.length - 1].territorio);
       return `${inicio} ${p1.territorio} had the most, ${n0(p1[k])}, followed by ${p2.territorio}, with ${n0(p2[k])}, and ${p3.territorio}, with ${n0(p3[k])}. ` +
-        `${ult} had the fewest, ${n0(ord[ord.length - 1][k])}. The number mostly follows population size, so the ${vista} view is better for comparing provinces.`;
+        `${ult} had the fewest, ${n0(ord[ord.length - 1][k])}. The number mostly follows population size, so the “${vista}” view is better for comparing provinces.`;
     },
     // la comparación con la OCDE: el texto (textoOCDE) y la nota, con las palabras de cada indicador en "ocde" de textos.json
     ocdeTexto: (k, o, f, _, viejo) => {

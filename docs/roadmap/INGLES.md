@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay seis páginas en inglés: la portada, Trabajo, Población, Migraciones, Salud y Educación (la etapa 2 sigue con las demás secciones).
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay siete páginas en inglés: la portada, Trabajo, Población, Migraciones, Salud, Educación y Pobreza y hogares (la etapa 2 sigue con las demás secciones).
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -292,6 +292,19 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
 - **"Evolución" es "Over time"** en todas las secciones.
 - La prueba en Chrome acepta los nombres de los tres programas y la sigla PISA.
 - Revisión del editor: `ingles/revision_editor_9.md`, con lo que vio del castellano.
+
+**Pobreza y hogares (30 de noviembre de 2026)**: `sitio/en/pobreza` entera en inglés: sus diez fichas, "En cifras", "Para entender los datos" y la comparación con la OCDE (la pobreza relativa). Con eso queda completo el grupo Personas y bienestar, salvo el Diagnóstico educativo, que se pregunta antes. Lo que se sumó:
+
+- **El botón al consultor de pobreza** (`p.ir-consultas`) es una pieza más de la ficha en `ingles.py` ("consultar"). Lleva al consultor castellano y dice "(in Spanish)".
+- **Las regiones de la EPH**: en las barras y las tablas, `EN.nom` ("Northeast", "Pampas"), y dentro de una oración, con su artículo, `EN.reg` ("the Northeast", "the Pampas region"), que también usa la cifra destacada en `comun.js`. "Partidos del GBA", como lo escribe la tabla de ingresos, también es "Greater Buenos Aires suburbs".
+- **"Ver tabla"**: los semestres ("1S2026") salen como los cortos de la portada ("Jan.–June 2026"), la columna `clave` es un código y queda como está, `aglomerados` es una lista de lugares, y un `nombre` que está en "valores" no es un lugar (las asignaciones familiares de la AUH). Las mismas reglas en `EN.celda` y en el control de tablas de `ingles.py`.
+- **El semestre corto de los minigráficos de "En cifras"** (`semCorto` en `datina.js`) sale en inglés ("Jan.–June 2026"): decía "1.er sem. 2026".
+- **El texto del censo** de cada vista pasa por `TXP.pobreza` (`censo`), y en la parte castellana sigue siendo `textoCenso`.
+- **La línea de los 31 aglomerados** en el cuadro de las barras dice "31 urban areas" (`paisLab`): en castellano sigue diciendo "País" (anotado para el autor).
+- **El nombre de un mapa de provincias para los lectores de pantalla**, en inglés, conserva las mayúsculas de las siglas ("AUH"). En castellano no cambia.
+- **El nombre de una vista en el texto de "Cantidad" va entre comillas** ("the “Per 1,000” view"), también en Trabajo.
+- La prueba en Chrome acepta los códigos de la columna `clave`, "Mbps" y los tres programas que no publican datos por provincia (Volver al Trabajo, Acompañamiento Social y Prestación Alimentar), que van con su explicación al lado.
+- Revisión del editor: `ingles/revision_editor_10.md`, con lo que vio del castellano.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

@@ -148,7 +148,7 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
 }
 
 // los nombres que pueden quedar igual: los lugares de las tablas de la página, las siglas y la marca
-const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4", "PISA"]);
+const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4", "PISA", "Mbps"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
@@ -157,7 +157,9 @@ const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-L
   "Centro de Asistencia al Suicida", "Médicos activos en Argentina",
   // Educación: los nombres de los programas evaluados
   "Secundaria del Futuro", "Plan FinEs 2", "Conectar Igualdad", "Finalización de Estudios", "Operativos Nacionales de Evaluación",
-  "Núcleos de Aprendizaje Prioritarios"];
+  "Núcleos de Aprendizaje Prioritarios",
+  // Pobreza y hogares: los programas sociales sin datos por provincia
+  "Volver al Trabajo", "Acompañamiento Social", "Prestación Alimentar"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {
@@ -171,11 +173,12 @@ for (const pid of PAGS) {
   const html = readFileSync(join(SITIO, "en", `${pid === "inicio" ? "index" : pid}.html`), "utf8");
   // los lugares de las tablas de la página (sus fichas): las palabras de sus nombres pueden quedar como están
   const lugares = new Set();
+  // (la columna "clave" de la pobreza son códigos: "gba", "a32")
   // siempre, las 24 jurisdicciones, los 31 aglomerados y los 527 departamentos (la portada no tiene tablas en el pie, y los mapas por
   // departamento bajan su tabla al dibujarse)
   for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados", "migraciones_departamentos"]))) {
     const filas = readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8").split(/\r?\n/);
-    const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia|departamento)$/.test(c) ? i : -1).filter(i => i >= 0);
+    const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia|departamento|clave)$/.test(c) ? i : -1).filter(i => i >= 0);
     filas.slice(1).forEach(f => { const c = f.split(","); cols.forEach(i => c[i] && c[i] !== "CABA" && lugares.add(c[i].normalize("NFC"))); });
   }
   // también con su nombre en inglés (EN.nom: "Gran" es "Greater"), y los nombres propios que aparecen en los textos sin estar en las tablas

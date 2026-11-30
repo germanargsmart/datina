@@ -94,6 +94,8 @@ _PIEZAS = [
     ("clave-color", r'<p class="clave-color"[^>]*>(.*?)</p>', False),
     # el aviso de un quiebre de serie (f-escolarizacion)
     ("aviso", r'<p class="aviso-serie">(.*?)</p>', False),
+    # el botón a una herramienta que no está en inglés (f-pobreza, al consultor de pobreza): el texto en inglés dice "(in Spanish)"
+    ("consultar", r'<p class="ir-consultas"><a class="boton principal" href="[^"]*">(.*?)</a></p>', False),
     ("nota", r'<p class="nota">(.*?)</p>', False),
     ("fuente", r'<div class="pie"><span>(.*?)</span>', False),
     ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"', True),
@@ -299,7 +301,8 @@ def _hreflang(h, pid, raiz, url_sitio=""):
 # inglés. Eso pasa al abrir la tabla, no al armar: una columna o un rubro nuevo después de una actualización rompería la página en inglés con
 # el armado en verde. Acá se revisan al armar las tablas de cada ficha (los CSV de su pie), con las mismas reglas que nucleo.js.
 # los nombres propios de las tablas: quedan como son (los departamentos, desde Educación, etapa 2)
-_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento"}
+# ("clave" es un código: los aglomerados y las regiones de la pobreza)
+_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento", "aglomerados", "clave"}
 
 
 def _columna_en(c, T):
@@ -331,7 +334,7 @@ def _tablas(h, pid, T, sitio, conf=None):
             for fila in filas[1:]:
                 v = fila[i] if i < len(fila) else ""
                 dic = "nacionalidades" if c == "nacionalidad" else "valores"
-                if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}", v) or v in T[dic]:
+                if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}|[12]S\d{4}", v) or v in T[dic]:
                     continue
                 faltan.append(f'valor "{v}" ({n}.csv, {c}) en "{dic}"')
     if faltan:

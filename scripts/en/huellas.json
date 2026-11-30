@@ -114,7 +114,27 @@
     "SERIE_CIFRA.x-aprender-len": "aaa4566f",
     "SERIE_CIFRA.x-aprender-debajo": "002e1ae6",
     "SERIE_CIFRA.f-escolarizacion": "ad9b9083",
-    "SERIE_CIFRA.f-pisa": "6ff2b03f"
+    "SERIE_CIFRA.f-pisa": "6ff2b03f",
+    "CLAVE.f-pobreza-aglomerados": "085cd597",
+    "CLAVE.f-pobreza-ninez": "f2523d8d",
+    "CLAVE.f-tv-paga": "d7110a6e",
+    "CLAVE.f-telefonia": "b029a51c",
+    "CLAVE.f-ingresos-aglomerados": "67387093",
+    "CLAVE.f-pensiones-invalidez": "907569f9",
+    "CLAVE.f-auh": "dd68a0e6",
+    "CLAVE.f-censo": "f7f2110f",
+    "CLAVE.f-internet": "db25b783",
+    "INDP.f-censo|cloaca": "e77d0b4e",
+    "INDP.f-censo|internet": "da3898fc",
+    "INDP.f-pobreza-aglomerados|pobreza": "ad56259a",
+    "INDP.f-pensiones-invalidez|cada_1000": "8c17f722",
+    "INDP.f-auh|cada_100_menores": "83578bf8",
+    "EXTRA.x-indigencia": "7410f2fa",
+    "SERIE_CIFRA.f-pobreza-ninez": "19407dea",
+    "SERIE_CIFRA.f-pobreza": "d0b16cb6",
+    "SERIE_CIFRA.x-indigencia": "7d1c3001",
+    "SERIE_CIFRA.f-censo": "25c83eb6",
+    "SERIE_CIFRA.f-internet": "85c024ff"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -210,5 +230,17 @@
     "TX.escolarizacion": "da1f9739",
     "TX.aprender": "d74265b9",
     "TX.privadas-aprender": "ed57e27d"
+  },
+  "pobreza": {
+    "parte": "22c77585",
+    "LEAD.pobreza-aglomerados": "488755fb",
+    "LEAD.telefonia": "a05f0bc2",
+    "LEAD.tv-paga": "cf5ebd22",
+    "TX.pobreza": "370a814b",
+    "TX.pobreza-ninez": "fef415c6",
+    "TX.pobreza-ninez-edad": "439e6124",
+    "TX.pensiones-invalidez": "9dd36c9b",
+    "TX.auh": "37586de2",
+    "TX.internet": "2c5a0eea"
   }
 }

@@ -2305,7 +2305,7 @@ function mapaProv(el, cfg) {
   const w = Math.min(cfg.max || 560, Math.max(220, el.clientWidth)), h = Math.round(w * 1.55);
   el.innerHTML = ""; el.removeAttribute("aria-busy");
   const svg = d3.select(el).append("svg").attr("class", "mapa-prov").attr("viewBox", `0 0 ${w} ${h + 44}`).style("max-width", w + "px").attr("role", "img")
-    .attr("aria-label", `${tr("Mapa de las provincias")}: ${cfg.nombre.toLowerCase()}`);
+    .attr("aria-label", `${tr("Mapa de las provincias")}: ${IDIOMA === "en" ? cfg.nombre.charAt(0).toLowerCase() + cfg.nombre.slice(1) : cfg.nombre.toLowerCase()}`);
   const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 6]], GEO), camino = d3.geoPath(proy);
   const vals = Object.values(val).map(r => r[cfg.k]).filter(v => v != null).sort(d3.ascending);
   const cortes = cfg.cortes || [.2, .4, .6, .8].map(q => d3.quantile(vals, q));
@@ -5407,7 +5407,8 @@ const pintarCifras = () => {
    teclado, un cuadro más grande muestra la serie del país de esa cifra (hasta diez datos, con el de la tarjeta resaltado en amarillo) o,
    si la ficha solo tiene datos por provincia, las 24 jurisdicciones ordenadas con la línea del país. En las pantallas táctiles no aparece:
    tocar la tarjeta lleva a la ficha. Las tarjetas sin datos para eso (por ejemplo las de Política, salvo los ATN) no muestran nada. */
-const semCorto = r => `${r.semestre === 1 ? "1.er" : "2.º"} sem. ${r.anio}`;
+// (en inglés, como los semestres cortos de la portada: "Jan.–June 2026")
+const semCorto = r => IDIOMA === "en" ? `${r.semestre === 1 ? "Jan.–June" : "July–Dec."} ${r.anio}` : `${r.semestre === 1 ? "1.er" : "2.º"} sem. ${r.anio}`;
 const mesCorto = p => { const [y, m] = p.split("-"); return `${MESES[+m - 1].slice(0, 3)} ${y}`; };
 const serieM = (tit, d, f, n = 10, hl = null) => ({tit, d: d.filter(x => x[1] != null && isFinite(x[1])).slice(-n), f, hl});
 const provM = (tit, filas, k, pais, f) => ({tit, prov: filas.filter(r => r[k] != null && NOMBRES[r.codigo_indec]).map(r => ({c: r.codigo_indec, v: r[k]})), pais, f});

@@ -114,6 +114,33 @@ EN.anotar("CLAVE", () => {
       `Argentine bases: ${R.antartida.arg_anual} operate year-round`],
     "f-pobreza": [pct(R.pobreza.pob), `of people in the 31 urban areas covered by INDEC's household survey lived below the poverty line in ${per(R.pobreza.sem)}`,
       `of people below the poverty line in ${per(R.pobreza.sem)}`],
+    // Pobreza y hogares (etapa 2)
+    ...(() => {
+      const PZA = R.pobreza_aglomerados, PNZ = R.pobreza_ninez, TF = R.telefonia, TVP = R.tv_paga, IA = R.ingresos_aglomerados,
+        PIN = R.pensiones_invalidez, AU = R.auh;
+      return {
+        "f-pobreza-aglomerados": [pct(PZA.reg_max[1]), `of people in the urban areas of ${EN.reg(PZA.reg_max[0])} lived below the poverty line in ` +
+          `${per(PZA.semestre)}, the highest share of any region`, `of people in the urban areas of ${EN.reg(PZA.reg_max[0])}, the highest of ` +
+          `any region, ${per(PZA.semestre)}`],
+        "f-pobreza-ninez": [pct(PNZ.p0_17), `of people ages 0 to 17 in the 31 urban areas lived in poor households in ${per(PNZ.fin)}`,
+          `of children, in poor households in ${per(PNZ.fin)}`],
+        "f-tv-paga": [n1(TVP.pais), `subscription TV accounts per 100 households nationwide in ${per(TVP.trim)}`,
+          `subscription TV accounts per 100 households, ${per(TVP.trim, true)}`],
+        "f-telefonia": [n1(TF.pais), `fixed telephone lines per 100 households nationwide in ${per(TF.trim)}`,
+          `fixed telephone lines per 100 households, ${per(TF.trim, true)}`],
+        ...(IA ? {"f-ingresos-aglomerados": [`${n0(Math.round(IA.ipcf.pais / 1000) * 1000)} pesos`, `a month per household member was the median ` +
+          `income in the 31 urban areas in ${per(IA.trimestres)}, in ${per(IA.trimestre, true)} pesos`, `a month per household member, median ` +
+          `for the 31 urban areas, in ${per(IA.trimestre, true)} pesos`]} : {}),
+        ...(PIN ? {"f-pensiones-invalidez": [n1(PIN.pais_cada_1000), `non-contributory disability pensions per 1,000 residents nationwide in ` +
+          `${mes(PIN.prov_mes)} ${PIN.prov_anio}`, "disability pensions per 1,000 residents nationwide"]} : {}),
+        ...(AU ? {"f-auh": [n1(AU.pais_100), `children received the Universal Child Allowance (AUH) per 100 people under 18 nationwide in ` +
+          `${mes(AU.mes)} ${AU.anio}`, "per 100 people under 18 nationwide"]} : {}),
+        "f-censo": [pct(nv.censo.cloaca), "of households had a toilet draining to the public sewer system in the 2022 census",
+          "of households nationwide had a sewer connection"],
+        "f-internet": [n1(nv.in_pais), `fixed internet connections per 100 households nationwide in ${per(nv.in_trim)}`,
+          "fixed internet connections per 100 households nationwide"],
+      };
+    })(),
     "f-jueces-federales": [pct(R.justicia.federal.pct_sin_titular), `of federal judgeships had no permanent judge in ${per(R.justicia.federal.fecha)}`,
       "of federal judgeships, without a permanent judge"],
     "f-combustibles": [`${n0(R.combustibles.nafta)} pesos`, `a liter was the median price of regular gasoline at the pump in ${per(R.combustibles.mes)}`,
@@ -147,6 +174,15 @@ EN.anotar("INDP", () => {
     "f-salario-docente|bruto": {lab: "Primary school teacher salary", det: `gross pesos a month, with 10 years of seniority on a half-day ` +
       `schedule, ${per(R.docentes.trim)}`},
     "f-inversion-educativa|gasto_por_alumno": {lab: "Education investment per student", det: `pesos per public school student, ${R.inversion_edu.anio}`},
+    // Pobreza y hogares (etapa 2)
+    "f-censo|cloaca": {lab: "Sewer connection", det: "% of households with a toilet draining to the public sewer system, 2022 census"},
+    "f-censo|internet": {lab: "Internet at home", det: "% of households with internet at home, 2022 census"},
+    "f-pobreza-aglomerados|pobreza": {lab: "Poverty", det: `% of people below the poverty line in the province's urban areas, ` +
+      `${per(R.pobreza_aglomerados.semestre, true)}`},
+    ...(R.pensiones_invalidez ? {"f-pensiones-invalidez|cada_1000": {lab: "Disability pensions", det: `non-contributory disability pensions per ` +
+      `1,000 residents, ${mes(R.pensiones_invalidez.prov_mes)} ${R.pensiones_invalidez.prov_anio}`}} : {}),
+    ...(R.auh ? {"f-auh|cada_100_menores": {lab: "Universal Child Allowance", det: `children with the AUH per 100 people under 18, ` +
+      `${mes(R.auh.mes)} ${R.auh.anio}`}} : {}),
     // los de la tarjeta del mapa de la portada (paso 5)
     "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
     "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
@@ -175,7 +211,10 @@ EN.anotar("EXTRA", () => {
       `Aprender ${R.aprender.anio}`, true],
     "x-aprender-debajo": ["f-aprender", pct(R.aprender.mat_debajo), `of 6th-grade students scored below the basic level in math in Aprender ` +
       `${R.aprender.anio}`],
-    "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors for each ANSES retirement or survivor benefit in ${JU.mes ? mes(JU.mes) + " " : ""}${JU.anio}. ` +
+    // Pobreza y hogares (etapa 2)
+    "x-indigencia": ["f-pobreza", pct(R.pobreza.ind), `of people in the 31 urban areas lived below the extreme poverty line in ${per(R.pobreza.sem)}`],
+    "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors to the pension system for each retirement or survivor benefit paid by ANSES, the national social security agency, in ` +
+      `${JU.mes ? mes(JU.mes) + " " : ""}${JU.anio}. ` +
       `In ${JU.max_anio}, there were ${n2(JU.max)}`],
   };
 });
@@ -209,5 +248,11 @@ EN.anotar("SERIE_CIFRA", () => ({
   "x-aprender-debajo": `6th-grade math: % below the basic level, Aprender ${R.aprender.anio}`,
   "f-escolarizacion": `Secondary school enrollment, %, ${R.escolarizacion.fin}`,
   "f-pisa": "Argentina's PISA math score, by round (without 2015, which is not comparable)",
+  // Pobreza y hogares (etapa 2)
+  "f-pobreza-ninez": "Poverty among people ages 0 to 17 in the 31 urban areas, by half-year",
+  "f-pobreza": "Poverty in the 31 urban areas, by half-year",
+  "x-indigencia": "Extreme poverty in the 31 urban areas, by half-year",
+  "f-censo": "Households with a sewer connection, %, 2022 census",
+  "f-internet": "Fixed internet connections per 100 households",
 }));
 })();

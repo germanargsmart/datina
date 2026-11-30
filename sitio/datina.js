@@ -1842,7 +1842,7 @@ const val = Object.fromEntries(cfg.filas.filter(r => r.codigo_indec !== "00").ma
 const w = Math.min(cfg.max || 560, Math.max(220, el.clientWidth)), h = Math.round(w * 1.55);
 el.innerHTML = ""; el.removeAttribute("aria-busy");
 const svg = d3.select(el).append("svg").attr("class", "mapa-prov").attr("viewBox", `0 0 ${w} ${h + 44}`).style("max-width", w + "px").attr("role", "img")
-.attr("aria-label", `${tr("Mapa de las provincias")}: ${cfg.nombre.toLowerCase()}`);
+.attr("aria-label", `${tr("Mapa de las provincias")}: ${IDIOMA === "en" ? cfg.nombre.charAt(0).toLowerCase() + cfg.nombre.slice(1) : cfg.nombre.toLowerCase()}`);
 const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 6]], GEO), camino = d3.geoPath(proy);
 const vals = Object.values(val).map(r => r[cfg.k]).filter(v => v != null).sort(d3.ascending);
 const cortes = cfg.cortes || [.2, .4, .6, .8].map(q => d3.quantile(vals, q));
@@ -4440,7 +4440,7 @@ tarjetas.push(`<a class="tarjeta cifra invita" href="${RAIZ}provincia"><span cla
 (intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>${tr("En cifras")}</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
 }
 };
-const semCorto = r => `${r.semestre === 1 ? "1.er" : "2.º"} sem. ${r.anio}`;
+const semCorto = r => IDIOMA === "en" ? `${r.semestre === 1 ? "Jan.–June" : "July–Dec."} ${r.anio}` : `${r.semestre === 1 ? "1.er" : "2.º"} sem. ${r.anio}`;
 const mesCorto = p => { const [y, m] = p.split("-"); return `${MESES[+m - 1].slice(0, 3)} ${y}`; };
 const serieM = (tit, d, f, n = 10, hl = null) => ({tit, d: d.filter(x => x[1] != null && isFinite(x[1])).slice(-n), f, hl});
 const provM = (tit, filas, k, pais, f) => ({tit, prov: filas.filter(r => r[k] != null && NOMBRES[r.codigo_indec]).map(r => ({c: r.codigo_indec, v: r[k]})), pais, f});

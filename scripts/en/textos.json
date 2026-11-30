@@ -445,6 +445,62 @@
           "Do children do better in math in the provinces that invest more per student?"
         ]
       ]
+    },
+    "pobreza": {
+      "titulo": "Poverty and households",
+      "descripcion": "Poverty and households: How many people can't cover the basics, and what services do households have? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-pobreza",
+        "f-pobreza-aglomerados",
+        "f-pobreza-ninez",
+        "f-ingresos-aglomerados",
+        "f-censo",
+        "f-internet",
+        "f-telefonia",
+        "f-tv-paga",
+        "f-pensiones-invalidez",
+        "f-auh"
+      ],
+      "resumen": [
+        "pobreza",
+        "pobreza_aglomerados",
+        "pobreza_ninez",
+        "ingresos_aglomerados",
+        "telefonia",
+        "tv_paga",
+        "pensiones_invalidez",
+        "auh",
+        "nuevos.in_*"
+      ],
+      "js": [
+        "LEAD.pobreza-aglomerados",
+        "LEAD.telefonia",
+        "LEAD.tv-paga",
+        "TX.pobreza",
+        "TX.pobreza-ninez",
+        "TX.pobreza-ninez-edad",
+        "TX.pensiones-invalidez",
+        "TX.auh",
+        "TX.internet"
+      ],
+      "textos": [
+        [
+          "50a0389d",
+          "How many people can't cover the basics, and what services do households have?"
+        ],
+        [
+          "02a3883a",
+          "Income poverty moves quickly with prices and wages. The household survey that measures it also shows how much households earn in each city. The census shows what changes more slowly: housing, utilities and home internet. Non-contributory pensions and the Universal Child Allowance are part of what the government transfers to households."
+        ],
+        [
+          "8dd63515",
+          "How much does a family need to earn to stay out of poverty in each region?"
+        ],
+        [
+          "2d18b8c5",
+          "Is there more poverty in the provincial capitals with more unemployment or fewer jobs?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -548,7 +604,27 @@
     "SERIE_CIFRA.x-aprender-len",
     "SERIE_CIFRA.x-aprender-debajo",
     "SERIE_CIFRA.f-escolarizacion",
-    "SERIE_CIFRA.f-pisa"
+    "SERIE_CIFRA.f-pisa",
+    "CLAVE.f-pobreza-aglomerados",
+    "CLAVE.f-pobreza-ninez",
+    "CLAVE.f-tv-paga",
+    "CLAVE.f-telefonia",
+    "CLAVE.f-ingresos-aglomerados",
+    "CLAVE.f-pensiones-invalidez",
+    "CLAVE.f-auh",
+    "CLAVE.f-censo",
+    "CLAVE.f-internet",
+    "INDP.f-censo|cloaca",
+    "INDP.f-censo|internet",
+    "INDP.f-pobreza-aglomerados|pobreza",
+    "INDP.f-pensiones-invalidez|cada_1000",
+    "INDP.f-auh|cada_100_menores",
+    "EXTRA.x-indigencia",
+    "SERIE_CIFRA.f-pobreza-ninez",
+    "SERIE_CIFRA.f-pobreza",
+    "SERIE_CIFRA.x-indigencia",
+    "SERIE_CIFRA.f-censo",
+    "SERIE_CIFRA.f-internet"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -944,7 +1020,11 @@
     "Por tipo (CSV)": "By type (CSV)",
     "Sin cobertura (CSV)": "No coverage (CSV)",
     "Del país, por ciclo (CSV)": "Nationwide, by school year (CSV)",
-    "Área evaluada": "Subject assessed"
+    "Área evaluada": "Subject assessed",
+    "Por región y ciudad (CSV)": "By region and city (CSV)",
+    "Del país, por trimestre (CSV)": "Nationwide, by quarter (CSV)",
+    "Asignaciones de los menores del país (CSV)": "Allowances for children nationwide (CSV)",
+    "Indicador": "Indicator"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -1190,7 +1270,60 @@
     "alumnos": "Students assessed",
     "bruto": "Gross monthly salary (pesos)",
     "extra": "One-time payment (pesos)",
-    "bruto_ant": "Gross monthly salary a year earlier (pesos)"
+    "bruto_ant": "Gross monthly salary a year earlier (pesos)",
+    "semestre": "Half-year",
+    "t": "Decimal year",
+    "x": "Decimal year",
+    "pobreza_personas": "Poverty, people (%)",
+    "indigencia_personas": "Extreme poverty, people (%)",
+    "pobreza_hogares": "Poverty, households (%)",
+    "indigencia_hogares": "Extreme poverty, households (%)",
+    "tipo": "Type",
+    "clave": "Code",
+    "pobreza": "Poverty (%)",
+    "indigencia": "Extreme poverty (%)",
+    "cv_pobreza": "Coefficient of variation, poverty (%)",
+    "cv_indigencia": "Coefficient of variation, extreme poverty (%)",
+    "aglomerados": "Urban areas",
+    "n_aglomerados": "Number of urban areas",
+    "personas_aglomerados": "People represented in its urban areas",
+    "cv_pobreza_max": "Highest coefficient of variation among its urban areas (%)",
+    "pobreza_0_17": "Poverty, ages 0 to 17 (%)",
+    "pobreza_0_5": "Poverty, ages 0 to 5 (%)",
+    "pobreza_6_11": "Poverty, ages 6 to 11 (%)",
+    "pobreza_12_17": "Poverty, ages 12 to 17 (%)",
+    "pobreza_65_y_mas": "Poverty, ages 65 and older (%)",
+    "pobreza_total": "Poverty, total population (%)",
+    "indigencia_0_17": "Extreme poverty, ages 0 to 17 (%)",
+    "indigencia_0_5": "Extreme poverty, ages 0 to 5 (%)",
+    "indigencia_6_11": "Extreme poverty, ages 6 to 11 (%)",
+    "indigencia_12_17": "Extreme poverty, ages 12 to 17 (%)",
+    "indigencia_65_y_mas": "Extreme poverty, ages 65 and older (%)",
+    "indigencia_total": "Extreme poverty, total population (%)",
+    "ipcf_pesos": "Median income per person, pesos a month",
+    "ipcf_pct_pais": "Income per person, % of the 31-area median",
+    "ipcf_casos": "People surveyed",
+    "ipcf_pesos_ultimo_trimestre": "Median income per person, latest quarter only, pesos",
+    "ocupacion_pesos": "Median income from the main job, pesos a month",
+    "ocupacion_pct_pais": "Income from work, % of the 31-area median",
+    "ocupacion_casos": "Employed people surveyed",
+    "ocupacion_pesos_ultimo_trimestre": "Median income from the main job, latest quarter only, pesos",
+    "accesos_100_hogares": "Connections per 100 households",
+    "accesos_100_habitantes": "Connections per 100 residents",
+    "mbps": "Average download speed (Mbps)",
+    "suscripcion_100_hogares": "Subscription TV accounts per 100 households",
+    "satelital_100_hogares": "Satellite TV accounts per 100 households",
+    "pensiones": "Pensions",
+    "pensiones_no_suspendidas": "Pensions, excluding suspended ones",
+    "cada_1000": "Per 1,000 residents",
+    "pensiones_anio_ant": "Monthly average, previous year",
+    "var_anio_ant": "Change from previous year (%)",
+    "hijo": "Benefits, child without a disability",
+    "hijo_discapacidad": "Benefits for a child with a disability",
+    "menores": "People under 18 (estimated)",
+    "cada_100_menores": "Per 100 people under 18",
+    "via": "Allowance code",
+    "pct_menores": "% of people under 18"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -1232,6 +1365,14 @@
     },
     "f-dengue": {
       "cada_100000": "Cases per 100,000 residents"
+    },
+    "f-telefonia": {
+      "accesos_100_hogares": "Lines per 100 households",
+      "accesos_100_habitantes": "Lines per 100 residents"
+    },
+    "f-tv-paga": {
+      "accesos_100_hogares": "Subscription TV accounts per 100 households",
+      "accesos_100_habitantes": "Subscription TV accounts per 100 residents"
     }
   },
   "columnas_patrones": [
@@ -1270,6 +1411,10 @@
     [
       "abandono_(\\d{4})",
       "Dropout, $1 (%)"
+    ],
+    [
+      "accesos_100_hogares_(\\d{4})",
+      "Per 100 households, $1"
     ]
   ],
   "valores": {
@@ -1427,7 +1572,23 @@
     "80 y más": "80 and older",
     "2022/23 a 2025/26": "2022/23 through 2025/26",
     "True": "Yes",
-    "False": "No"
+    "False": "No",
+    "region": "Region",
+    "aglomerado": "Urban area",
+    "RD": "Registered employee",
+    "Monotributo": "Simplified tax regime",
+    "Desempleo": "Unemployment insurance",
+    "AUH": "AUH",
+    "SIPA": "Retirement or survivor benefit",
+    "PNC": "Non-contributory pension",
+    "ninguna": "None",
+    "Padre o madre asalariado registrado": "Parent who is a registered employee",
+    "Padre o madre monotributista": "Parent in the simplified tax regime",
+    "Padre o madre con seguro de desempleo": "Parent on unemployment insurance",
+    "Asignación Universal por Hijo": "Universal Child Allowance (AUH)",
+    "Padre o madre jubilado o pensionado": "Parent with a retirement or survivor benefit",
+    "Padre o madre con pensión no contributiva": "Parent with a non-contributory pension",
+    "Ninguna asignación familiar": "No family allowance"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -2436,6 +2597,254 @@
         "c0cffe86",
         "Sources: Official Registry of Schools and Aprender assessment, aggregated data, Education Secretariat"
       ]
+    },
+    "f-pobreza": {
+      "h2": [
+        "1bc3a11c",
+        "How many people live below the poverty line?"
+      ],
+      "sub": [
+        "fd17f0d3",
+        "Share of people below the poverty and extreme poverty lines in the 31 urban areas, by half-year, {{pobreza.ini}} through {{pobreza.fin}}"
+      ],
+      "consultar": [
+        "10583a26",
+        "Look up poverty by urban area, suburban municipality and Buenos Aires City district (in Spanish)"
+      ],
+      "fuente": [
+        "efe7fcbc",
+        "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH)"
+      ]
+    },
+    "f-pobreza-aglomerados": {
+      "h2": [
+        "1732c941",
+        "How much poverty is there in each region, each province and each city?"
+      ],
+      "sub": [
+        "8a68cd8f",
+        "People below the poverty line in the six regions, in the urban areas of each province and in the 31 urban areas of INDEC's household survey (EPH), {{pobreza_aglomerados.semestre|per}}"
+      ],
+      "m.region": [
+        "3099ff44",
+        "By region"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.ciudad": [
+        "9dfcc46f",
+        "By city"
+      ],
+      "fuente": [
+        "f2f2f617",
+        "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), incidence of poverty and extreme poverty"
+      ]
+    },
+    "f-pobreza-ninez": {
+      "h2": [
+        "b43bd4a2",
+        "How many children live in poor households?"
+      ],
+      "sub": [
+        "0c5481e5",
+        "Share of people ages 0 to 17 below the poverty and extreme poverty lines in the 31 urban areas, by half-year and by age, {{pobreza_ninez.ini|per}} through {{pobreza_ninez.fin|per}}"
+      ],
+      "m.serie": [
+        "1a90b09c",
+        "By half-year"
+      ],
+      "m.edad": [
+        "2dff7b6c",
+        "By age"
+      ],
+      "fuente": [
+        "a40fd0f8",
+        "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), incidence of poverty and extreme poverty by age"
+      ]
+    },
+    "f-ingresos-aglomerados": {
+      "h2": [
+        "74fb02ba",
+        "How much income per person do households have in each city?"
+      ],
+      "sub": [
+        "5c4fb814",
+        "Median household income per person and median income from the main job in the 31 urban areas, {{ingresos_aglomerados.trimestres|corto}}, in {{ingresos_aglomerados.trimestre|corto}} pesos"
+      ],
+      "m.ipcf": [
+        "af8c1997",
+        "Per person"
+      ],
+      "m.ocupacion": [
+        "2e350c4a",
+        "From work"
+      ],
+      "fuente": [
+        "15029ef9",
+        "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), quarterly microdata, processed by Datina"
+      ]
+    },
+    "f-censo": {
+      "h2": [
+        "9864f2ec",
+        "How many households have sewers, piped water, internet and a computer?"
+      ],
+      "sub": [
+        "804a15cc",
+        "Households with each utility or item and with unmet basic needs, as a percentage, by province, 2022 census"
+      ],
+      "o.cloaca": [
+        "6b563625",
+        "Sewer connection"
+      ],
+      "o.agua_red": [
+        "cc082e7c",
+        "Piped water"
+      ],
+      "o.internet": [
+        "eb432f7d",
+        "Internet at home"
+      ],
+      "o.computadora": [
+        "42e0d311",
+        "Computer or tablet"
+      ],
+      "o.nbi": [
+        "da7743ce",
+        "Unmet basic needs"
+      ],
+      "fuente": [
+        "22ec8637",
+        "Source: INDEC (National Institute of Statistics and Censuses), 2022 National Census of Population, Households and Dwellings, results by census tract"
+      ]
+    },
+    "f-internet": {
+      "h2": [
+        "740f7ddf",
+        "How many fixed internet connections are there per 100 households?"
+      ],
+      "sub": [
+        "ea8bf236",
+        "Fixed internet connections per 100 households and average download speed, by province, {{nuevos.in_trim|per}}"
+      ],
+      "m.accesos_100_hogares": [
+        "6dd1cd7c",
+        "Connections"
+      ],
+      "m.mbps": [
+        "c9a5638a",
+        "Speed"
+      ],
+      "fuente": [
+        "21353d4a",
+        "Source: ENACOM (National Communications Agency)"
+      ]
+    },
+    "f-telefonia": {
+      "h2": [
+        "e6d9e70a",
+        "How many fixed telephone lines are there per 100 households?"
+      ],
+      "sub": [
+        "1d129242",
+        "Fixed telephone lines per 100 households, by province, {{telefonia.trim|per}}, and nationwide since {{telefonia.ini}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "21353d4a",
+        "Source: ENACOM (National Communications Agency)"
+      ]
+    },
+    "f-tv-paga": {
+      "h2": [
+        "8e25c965",
+        "How many subscription TV accounts are there per 100 households?"
+      ],
+      "sub": [
+        "81e02ed2",
+        "Subscription TV accounts per 100 households, by province, {{tv_paga.trim|per}}, and nationwide since {{tv_paga.ini}}, with satellite TV"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "21353d4a",
+        "Source: ENACOM (National Communications Agency)"
+      ]
+    },
+    "f-pensiones-invalidez": {
+      "h2": [
+        "fb00e1e1",
+        "How many people receive a disability pension?"
+      ],
+      "sub": [
+        "d7fca12b",
+        "Non-contributory disability pensions paid by ANSES, by province and nationwide, {{pensiones_invalidez.ini}} through {{pensiones_invalidez.anio}}"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "m.provincias": [
+        "d1475d15",
+        "Per 1,000"
+      ],
+      "m.cantidad": [
+        "b5b6f862",
+        "Number"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "0b9d92d1",
+        "Source: Secretariat of Social Security, Social Security Statistical Bulletin (chapter III and provincial edition), with data from ANSES (National Social Security Administration)"
+      ]
+    },
+    "f-auh": {
+      "h2": [
+        "f7bf2afe",
+        "How many children receive the Universal Child Allowance?"
+      ],
+      "sub": [
+        "93e58229",
+        "Children receiving the Universal Child Allowance (AUH) per 100 people under 18, by province, and the family allowances received by people under 18 nationwide, {{auh.anio}}"
+      ],
+      "m.provincias": [
+        "f13a0180",
+        "Per 100"
+      ],
+      "m.cantidad": [
+        "b5b6f862",
+        "Number"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "m.cobertura": [
+        "94ec2b29",
+        "Coverage"
+      ],
+      "fuente": [
+        "076a1d59",
+        "Source: Secretariat of Social Security, Social Security Statistical Bulletin (chapter VI and provincial edition), with data from ANSES (National Social Security Administration), and population projections by INDEC (National Institute of Statistics and Censuses)"
+      ]
     }
   },
   "explicadores": {
@@ -2882,6 +3291,96 @@
           "The National Teacher Incentive Fund (Fondo Nacional de Incentivo Docente), created by Law 25,053: a part of teacher salaries that the national government paid."
         ]
       ]
+    },
+    "pobreza": {
+      "bloques": [
+        [
+          "de42a3fd",
+          "What is measured",
+          "c501afbf",
+          "This page combines several sources. Income poverty and extreme poverty come from the Permanent Household Survey (EPH) of INDEC, the national statistics institute. They show what share of households and people lack the income to buy a basket of goods and services. The 2022 census provides data on every household in the country about housing, utilities, health and education, which are used to calculate, among other things, access to sewers and piped water and unmet basic needs. ENACOM, the national communications agency, reports every quarter how many fixed internet connections there are per 100 households in each province. Non-contributory disability pensions and the Universal Child Allowance come from the Social Security Statistical Bulletin, with data from ANSES, the national social security agency."
+        ],
+        [
+          "b376572d",
+          "Since when",
+          "0a5f59b7",
+          "The EPH has been conducted in Argentina since 1973. In its original form, it was carried out twice a year, in May and October. In 1984, INDEC published La pobreza en la Argentina (Poverty in Argentina), which measured unmet basic needs with the 1980 census. Income-based measurement took shape with the Investigación de la Pobreza en la Argentina (Poverty in Argentina Study) of 1988, and official series for Greater Buenos Aires have existed since that year. Since 2003, the EPH has been continuous and has provided poverty data every half-year. In January 2016, the national statistical system was placed under an administrative emergency, and that year INDEC resumed publishing poverty and extreme poverty figures."
+        ],
+        [
+          "3099112f",
+          "How it is calculated",
+          "6952544d",
+          "The measurement uses the indirect method, also called the poverty line method. First, INDEC builds the basic food basket (CBA), a set of foods that meets minimum nutritional requirements. Then it derives the total basic basket (CBT), which adds nonfood goods and services. To go from one to the other, the CBA is multiplied by the inverse of the Engel coefficient, the ratio of food spending to total spending in a reference population. Because each household has a different makeup, the baskets are expressed in adult equivalents. Finally, each household's basket is compared with its total family income, as reported in the EPH."
+        ],
+        [
+          "9f042a70",
+          "Poverty and extreme poverty",
+          "ff364689",
+          "A household is in extreme poverty if its income cannot buy the basic food basket that corresponds to its makeup. It is poor if its income cannot buy the total basic basket, so households in extreme poverty are also counted as poor. The classification is made by household and then extended to each person who lives in it. That is why two percentages are published, one for households and one for people. The EPH is an urban survey. Its continuous version began in the urban areas the earlier survey already covered and, as more were gradually added, reached 31 urban areas."
+        ],
+        [
+          "a6824254",
+          "Unmet basic needs",
+          "bb93168d",
+          "Unmet basic needs (NBI) measure poverty through material deprivation rather than income. A household has unmet basic needs if it has at least one of five deprivations: more than three people per room, inadequate housing such as a room in a tenement or a makeshift dwelling, housing without a toilet, a school-age child who does not attend school, or four or more people for each employed member, with a head of household who did not complete third grade. They are calculated with censuses, which cover the whole country. The 2022 census was Argentina's first de jure census: it counted people at their usual place of residence."
+        ],
+        [
+          "71a2613e",
+          "Keep in mind",
+          "464436d1",
+          "Income poverty and unmet basic needs do not measure the same thing. The first compares income with the cost of a basket, and the second looks at shortcomings in housing and the household, so their results are not interchangeable. The baskets vary by region, to reflect the spending patterns of households with similar purchasing power. Since 2016, the ratio of food spending to total spending has come from the 2004/05 National Household Expenditure Survey. ENACOM's indicator counts fixed internet connections per 100 households, that is, connections rather than connected households. The provincial series it publishes begins in 2014."
+        ]
+      ],
+      "glosario": [
+        [
+          "ec31b3f0",
+          "Basic food basket (CBA)",
+          "2129c1d3",
+          "A set of foods that meets minimum nutritional requirements. Its cost sets the extreme poverty line."
+        ],
+        [
+          "c4d800b9",
+          "Total basic basket (CBT)",
+          "125f3964",
+          "The CBA expanded with nonfood goods and services. Its cost sets the poverty line."
+        ],
+        [
+          "f771ffbc",
+          "Inverse of the Engel coefficient",
+          "f6aa67b9",
+          "The Engel coefficient is food spending divided by total spending. Its inverse is the factor by which the CBA is multiplied to obtain the CBT."
+        ],
+        [
+          "dfcc34cf",
+          "Adult equivalent",
+          "4bb238e9",
+          "A unit that expresses each person's needs relative to those of an adult man with moderate activity, by age and sex. It makes it possible to calculate a specific basket for each household."
+        ],
+        [
+          "66836b96",
+          "Household in extreme poverty",
+          "2a40d6ae",
+          "A household whose income does not exceed the cost of the basic food basket that corresponds to it. Every household in extreme poverty is also poor."
+        ],
+        [
+          "e859dabf",
+          "Household with unmet basic needs",
+          "83d326e0",
+          "A household with at least one of five deprivations: critical overcrowding, inadequate housing, sanitation, school attendance or capacity to support the household."
+        ],
+        [
+          "c1ca1fdf",
+          "Critical overcrowding",
+          "b43841e4",
+          "The situation of households with more than three people per room. It is one of the five indicators of unmet basic needs."
+        ],
+        [
+          "422a4fc3",
+          "De jure census",
+          "56a8f7ef",
+          "A census that records each person at their usual place of residence rather than where they were on census day. The 2022 census was Argentina's first of this kind."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -2900,15 +3399,15 @@
     "internet_fijo_provincias.accesos_100_hogares": {
       "02": [
         "74c275e8",
-        "ENACOM, the communications regulator, also counts connections of companies and organizations, so there can be more connections than households"
+        "ENACOM, the national communications agency, also counts connections of companies and organizations, so there can be more connections than households"
       ],
       "74": [
         "74c275e8",
-        "ENACOM, the communications regulator, also counts connections of companies and organizations, so there can be more connections than households"
+        "ENACOM, the national communications agency, also counts connections of companies and organizations, so there can be more connections than households"
       ],
       "42": [
         "74c275e8",
-        "ENACOM, the communications regulator, also counts connections of companies and organizations, so there can be more connections than households"
+        "ENACOM, the national communications agency, also counts connections of companies and organizations, so there can be more connections than households"
       ]
     },
     "patentamientos_provincias.motos_1000": {
@@ -3001,6 +3500,17 @@
       "unidad": "per 100,000 residents",
       "medida": "per 100,000 residents",
       "origen": "the World Health Organization (WHO)"
+    },
+    "f-pobreza": {
+      "propio": "Poverty and extreme poverty"
+    },
+    "pobreza_relativa": {
+      "boton": "OECD: relative poverty",
+      "frase": "the share of people with incomes below half the median income",
+      "unidad": "% of the population",
+      "medida": "as a percentage of the population",
+      "nota": "It is the relative poverty measure the OECD uses, which differs from INDEC's basket-based poverty. In Argentina, the World Bank calculates it with the EPH, which covers only the urban areas.",
+      "origen": "the World Bank's Poverty and Inequality Platform"
     }
   }
 }
