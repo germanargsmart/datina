@@ -123,8 +123,8 @@ EN.anotar("CLAVE", () => {
           `in the 12 months through ${per(EMY.mes)}`],
         "f-inflacion-rubros": [pct(EIP.div_max[1]), `rise in the prices of ${low(EN.val(EIP.div_max[0]))} in the 12 months through ${per(EIP.mes)}, ` +
           `the category that rose the most`, `${low(EN.val(EIP.div_max[0]))}, the category that rose the most`],
-        "f-salario-minimo": [pct(ESM.pct), `of the total basic basket of a four-person household in Greater Buenos Aires was covered by the ` +
-          `minimum wage in ${per(ESM.mes)}`, `of a four-person household's total basic basket, covered by the minimum wage in ${per(ESM.mes)}`],
+        "f-salario-minimo": [pct(ESM.pct), `is the share of a four-person Greater Buenos Aires household's total basic basket that the minimum wage ` +
+          `covered in ${per(ESM.mes)}`, `of a four-person household's total basic basket, covered by the minimum wage in ${per(ESM.mes)}`],
         "f-canastas": [`${n0(ECB.cbt_hogar)} pesos`, `a month was what a four-person household in Greater Buenos Aires needed in ${per(ECB.mes)} to ` +
           `stay above the poverty line`, `a month, the total basic basket of a four-person household in Greater Buenos Aires in ${per(ECB.mes)}`],
         "f-industria": [pct(Math.abs(IND.ia)), `${IND.ia < 0 ? "drop" : "rise"} in manufacturing output in ${per(IND.mes)} from ${per(IND.mes_ant)}, ` +
@@ -141,8 +141,8 @@ EN.anotar("CLAVE", () => {
           const VS = R.externo.bcra.variables, INI = VS[0], PF = VS.find(x => x.id === 12) || VS[0];
           const fecha = f => `${mes(+f.slice(3, 5))} ${+f.slice(0, 2)}, ${f.slice(6)}`;
           return {"f-bcra": INI.t === "dolar"
-            ? [`${n0(INI.v)} pesos`, `was the ${low(EN.val(INI.n))} on ${fecha(INI.f)}, according to the Central Bank`,
-              `the ${low(EN.val(INI.n))} on ${fecha(INI.f)}`]
+            ? [`${n0(INI.v)} pesos`, `was the price of one US dollar (${low(EN.val(INI.n))}) on ${fecha(INI.f)}, according to the Central Bank`,
+              `per dollar (${low(EN.val(INI.n))}), ${fecha(INI.f)}`]
             : [pct(PF.v), `nominal annual rate paid on average by 30-day fixed-term deposits on ${fecha(PF.f)}`,
               `nominal annual rate on 30-day fixed-term deposits, ${fecha(PF.f)}`]};
         })(),

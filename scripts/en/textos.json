@@ -503,8 +503,8 @@
       ]
     },
     "economia": {
-      "titulo": "Prices and activity",
-      "descripcion": "Prices and activity: How fast are prices rising, and how is the economy doing? Every figure comes with its source, its period and a downloadable table.",
+      "titulo": "Prices and output",
+      "descripcion": "Prices and output: How fast are prices rising, and how much is economic activity changing? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-inflacion",
         "f-inflacion-rubros",
@@ -543,7 +543,7 @@
       "textos": [
         [
           "432e694e",
-          "How fast are prices rising, and how is the economy doing?"
+          "How fast are prices rising, and how much is economic activity changing?"
         ],
         [
           "bebd3a50",
@@ -1585,6 +1585,10 @@
     "f-tv-paga": {
       "accesos_100_hogares": "Subscription TV accounts per 100 households",
       "accesos_100_habitantes": "Subscription TV accounts per 100 residents"
+    },
+    "f-supermercados": {
+      "var_mes": "Latest month, change from a year earlier (%)",
+      "var_12m": "Last 12 months, change from the previous 12 (%)"
     }
   },
   "columnas_patrones": [
@@ -1815,16 +1819,16 @@
     "Dólar mayorista de referencia (A3500)": "Reference wholesale dollar (A3500)",
     "Banda cambiaria, límite inferior": "Exchange rate band, lower limit",
     "Banda cambiaria, límite superior": "Exchange rate band, upper limit",
-    "Plazo fijo a 30 días": "30-day fixed-term deposit",
-    "Plazo fijo en dólares": "Fixed-term deposit in dollars",
+    "Plazo fijo a 30 días": "30-day fixed-term deposit rate",
+    "Plazo fijo en dólares": "Dollar fixed-term deposit rate",
     "BADLAR de bancos privados, nominal anual": "BADLAR at private banks, nominal annual",
     "BADLAR de bancos privados, efectiva anual": "BADLAR at private banks, effective annual",
     "TAMAR de bancos privados, nominal anual": "TAMAR at private banks, nominal annual",
     "TAMAR de bancos privados, efectiva anual": "TAMAR at private banks, effective annual",
     "TM20 de bancos privados": "TM20 at private banks",
     "Préstamos entre bancos privados (BAIBAR)": "Loans between private banks (BAIBAR)",
-    "Adelantos en cuenta corriente": "Overdrafts",
-    "Préstamos personales": "Personal loans",
+    "Adelantos en cuenta corriente": "Overdraft rate",
+    "Préstamos personales": "Personal loan rate",
     "Base monetaria": "Monetary base",
     "Circulación monetaria": "Currency in circulation",
     "Billetes y monedas en poder del público": "Bills and coins held by the public",
@@ -1857,9 +1861,9 @@
     "UVA (unidad de valor adquisitivo)": "UVA (purchasing power unit)",
     "UVI (unidad de vivienda)": "UVI (housing unit)",
     "ICL (índice para contratos de alquiler)": "ICL (rental contract index)",
-    "Tasa pasiva para uso de la justicia (Comunicación P 14.290)": "Deposit rate for use by the courts (Communication P 14.290)",
+    "Tasa pasiva para uso de la justicia (Comunicación P 14.290)": "Deposit rate for use by the courts (Communication P 14290)",
     "Intereses moratorios del Código Civil y Comercial (art. 768 c)": "Late-payment interest under the Civil and Commercial Code (art. 768 c)",
-    "Tasa pasiva de la Ley 27.802 (art. 55 a)": "Deposit rate under Law 27.802 (art. 55 a)",
+    "Tasa pasiva de la Ley 27.802 (art. 55 a)": "Deposit rate under Law 27,802 (art. 55 a)",
     "dolar": "dollar",
     "tna": "nominal annual rate",
     "tasa_usd": "dollar rate",
@@ -1909,13 +1913,13 @@
     "M3 en moneda local y extranjera": "M3 in local and foreign currency",
     "Cálculo de Datina: (M3 en pesos y en moneda extranjera - M3 en pesos) / M3 en pesos y en moneda extranjera": "Datina's calculation: (M3 in pesos and foreign currency - M3 in pesos) / M3 in pesos and foreign currency",
     "Mediana de la variación interanual próximos 12 meses del índice de precios al consumidor del relevamiento de expectativas de mercado": "Median expected change in the consumer price index over the next 12 months, market expectations survey",
-    "Coeficiente de estabilización de referencia (base 2.2.02=1)": "Reference stabilization coefficient (base 2/2/02 = 1)",
-    "Unidad de valor adquisitivo (base 31.3.16=14.05)": "Purchasing power unit (base 3/31/16 = 14.05)",
-    "Unidad de vivienda (base 31.3.16=14.05)": "Housing unit (base 3/31/16 = 14.05)",
-    "Índice para Contratos de Locación (base 30.6.20=1)": "Rental contract index (base 6/30/20 = 1)",
-    "Tasa de interés Comunicado P 14.290 (Uso de justicia)": "Interest rate, Communication P 14.290 (for use by the courts)",
+    "Coeficiente de estabilización de referencia (base 2.2.02=1)": "Reference stabilization coefficient (base February 2, 2002 = 1)",
+    "Unidad de valor adquisitivo (base 31.3.16=14.05)": "Purchasing power unit (base March 31, 2016 = 14.05)",
+    "Unidad de vivienda (base 31.3.16=14.05)": "Housing unit (base March 31, 2016 = 14.05)",
+    "Índice para Contratos de Locación (base 30.6.20=1)": "Rental contract index (base June 30, 2020 = 1)",
+    "Tasa de interés Comunicado P 14.290 (Uso de justicia)": "Interest rate, Communication P 14290 (for use by the courts)",
     "Tasa de Intereses Moratorios (TIM) CCC, art. 768(c)": "Late-payment interest rate (TIM), Civil and Commercial Code, art. 768(c)",
-    "Tasa pasiva Ley 27.802, art. 55(a)": "Deposit rate, Law 27.802, art. 55(a)",
+    "Tasa pasiva Ley 27.802, art. 55(a)": "Deposit rate, Law 27,802, art. 55(a)",
     "pesos por dólar": "pesos per dollar",
     "% nominal anual": "% nominal annual",
     "% efectivo anual": "% effective annual",
@@ -1994,7 +1998,7 @@
     "Verduras, tubérculos y legumbres": "Vegetables, tubers and legumes",
     "Azúcar, dulces, chocolate, golosinas, etc.": "Sugar, sweets, chocolate, candy, etc.",
     "Aguas minerales, bebidas gaseosas y jugos": "Mineral water, soft drinks and juices",
-    "Prendas de vestir y materiales": "Clothing and materials",
+    "Prendas de vestir y materiales": "Clothing and fabrics",
     "Mantenimiento y reparación de la vivienda": "Home maintenance and repair",
     "Electricidad, gas y otros combustibles": "Electricity, gas and other fuels",
     "Bienes y servicios para la conservación del hogar": "Goods and services for household upkeep",
@@ -3499,7 +3503,7 @@
       ],
       "sub": [
         "c3000ccf",
-        "Child-rearing basket by age, in pesos a month, {{economia.crianza.mes|per}}, month by month adjusted for inflation since {{economia.crianza.mes_ini|per}}, and compared with each province's registered salary, {{economia.crianza.salario.mes|per}}"
+        "Child-rearing basket by age, in pesos a month, {{economia.crianza.mes|per}}, month by month adjusted for inflation since {{economia.crianza.mes_ini|per}}, and compared with each province's average registered monthly salary, {{economia.crianza.salario.mes|per}}"
       ],
       "m.edad": [
         "2dff7b6c",
@@ -3579,7 +3583,7 @@
     "f-industria": {
       "h2": [
         "bd9d9694",
-        "How much has industrial and mining output changed?"
+        "How much has manufacturing and mining output changed?"
       ],
       "sub": [
         "cb575230",
@@ -4216,7 +4220,7 @@
           "4bc10966",
           "The index's regions and price types",
           "4b96910e",
-          "Besides the national index, INDEC publishes one for each of its six statistical regions: Greater Buenos Aires, Pampas, Northeast, Northwest, Cuyo and Patagonia. They are groups of cities where prices are collected, not provinces: Greater Buenos Aires is Buenos Aires City and the 24 surrounding municipalities, and the rest of Buenos Aires Province is in the Pampas region. INDEC also groups prices by type: regulated prices, which are subject to regulation or carry a large tax component, seasonal prices, which change with the season, and all the rest, which make up core inflation. It also separates goods from services."
+          "Besides the national index, INDEC publishes one for each of its six statistical regions: Greater Buenos Aires, Pampas, Northeast, Northwest, Cuyo and Patagonia. They are groups of cities where prices are collected, not provinces: Greater Buenos Aires is Buenos Aires City and the 24 municipalities of the suburbs around it, and the rest of Buenos Aires Province is in the Pampas region. INDEC also groups prices by type: regulated prices, which are subject to regulation or carry a large tax component, seasonal prices, which change with the season, and all the rest, which make up core inflation. It also separates goods from services."
         ],
         [
           "878c77d1",

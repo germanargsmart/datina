@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay siete páginas en inglés: la portada, Trabajo, Población, Migraciones, Salud, Educación y Pobreza y hogares (la etapa 2 sigue con las demás secciones).
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay ocho páginas en inglés: la portada, Trabajo, Población, Migraciones, Salud, Educación, Pobreza y hogares y Precios y actividad (la etapa 2 sigue con las demás secciones).
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -305,6 +305,17 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
 - **El nombre de una vista en el texto de "Cantidad" va entre comillas** ("the “Per 1,000” view"), también en Trabajo.
 - La prueba en Chrome acepta los códigos de la columna `clave`, "Mbps" y los tres programas que no publican datos por provincia (Volver al Trabajo, Acompañamiento Social y Prestación Alimentar), que van con su explicación al lado.
 - Revisión del editor: `ingles/revision_editor_10.md`, con lo que vio del castellano.
+
+**Precios y actividad, Economía (30 de noviembre de 2026)**: el primer tema del grupo Trabajo y economía (Trabajo ya estaba). `sitio/en/economia` entera en inglés: catorce fichas, "En cifras", "Para entender los datos", las dos calculadoras (actualizar un monto y tu inflación), el detalle del IPC por región y las 49 variables del BCRA con sus vistas. Lo que se sumó:
+
+- **Las calculadoras y el detalle del IPC** se dibujan en `datina.js` (`calcInflacion`, `calcInflacionPersonal` e `ipcDetalle`), pero sus textos están en `TXP.economia`, la parte de la página, como los de los gráficos.
+- **Las variables del BCRA**: sus nombres, grupos y unidades van en "valores" (el selector se arma en `datina.js`, en todas las páginas, con `EN.val`). Los textos de cada vista (`bcrTxt`) y los formatos de los montos (un "billón" castellano es un "trillion") pasan a `TXP.economia`. La tabla de "Ver tabla" arma sus encabezados con el nombre de la variable: en inglés los marca `EN.colYa`, las columnas que ya vienen en inglés.
+- **El conmutador del BCRA** lleva más atributos que el nombre (`data-vistas`, el estado de los botones, que la parte rehace en inglés): la pieza "conmutador" de `ingles.py` los acepta.
+- **"periodos_no" acepta comodines**: las unidades de las variables del BCRA ("índice, 2 de febrero de 2002 = 1") no son períodos (`externo.bcra.variables.*.u`).
+- **El mes corto de los minigráficos** (`mesCorto` en `datina.js`) sale en inglés como en los diarios de Estados Unidos ("Oct. 2026", "June 2026").
+- **Un error viejo del gráfico del BCRA, arreglado en los dos idiomas**: con el efectivo en los bancos (montos de 1984 que redondean a cero, en escala logarítmica) el gráfico no se dibujaba. Ahora empieza en el primer mes con un valor mayor que cero.
+- La prueba en Chrome no toma como nombres de lugar las letras sueltas de "valores" (los códigos de los sectores), que borraban la letra de "By" o "Do".
+- Revisión del editor: `ingles/revision_editor_11.md`, con lo que vio del castellano.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 
