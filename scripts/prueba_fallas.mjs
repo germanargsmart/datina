@@ -251,6 +251,20 @@ await p.ir(BASE + "salud-democratica.html", 1500);
 r = JSON.parse(await p.eval(SD)); caso("Salud democrática sin encuestas.js: aviso", r.falla && !r.kpis && r.ocupado === "false", JSON.stringify(r));
 FALLAR = [];
 
+// Mapa de creencias (29 de noviembre de 2026): lo mismo que Salud democrática
+const MC = `JSON.stringify({kpis: document.querySelectorAll("#mc-kpis .rt-kpi").length, zonas: document.querySelectorAll("#mc-zonas li").length,
+  mapa: document.querySelectorAll("#mc-mapa path").length, filas: document.querySelectorAll("#mc-tabla tbody tr").length,
+  falla: !document.getElementById("mc-falla").hidden, ocupado: document.getElementById("mc").getAttribute("aria-busy")})`;
+for (const [que, f, ok] of [["sin sus datos: aviso", "datos/mapa_creencias.json", r => r.falla && !r.kpis && r.ocupado === "false"],
+  ["sin el mapa: las zonas quedan en la lista", "departamentos.topo.json", r => r.kpis === 4 && r.zonas === 4 && !r.mapa && !r.falla],
+  ["sin D3: las tarjetas y la tabla quedan", "lib/d3", r => r.kpis === 4 && r.filas > 40 && !r.falla],
+  ["sin encuestas.js: aviso", "/encuestas.js", r => r.falla && !r.kpis && r.ocupado === "false"]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "mapa-de-creencias.html", 1500);
+  r = JSON.parse(await p.eval(MC)); caso(`Mapa de creencias ${que}`, ok(r), JSON.stringify(r));
+}
+FALLAR = [];
+
 // 8. Escuelas y hospitales de cada provincia (9 de noviembre de 2026): sin la tabla de la provincia o con la tabla cortada a la mitad, la sección
 // lo dice (una tabla cortada no es una provincia con menos escuelas) y vuelve a intentar sin recargar. Sin Leaflet, quedan el texto y la tabla
 const EST_IR = async () => { await p.ir(BASE + "provincia-chaco.html", 1200); await p.eval(`document.getElementById("prov-establecimientos").scrollIntoView()`); await espera(2500); };

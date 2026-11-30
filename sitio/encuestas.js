@@ -21,9 +21,9 @@ const zonaDe = p => p.prov === "02" || AMBA.has(p.id) ? "AMBA" : ZONA_PROV[p.pro
 const bajar = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 const formasDe = t => t && window.topojson ? Object.fromEntries(ZONAS.map(z => [z, topojson.merge(t, t.objects.departamentos.geometries.filter(x => zonaDe(x.properties) === z))])) : null;
 const kpi = (t, cifra, sub) => `<div class="rt-kpi"><p class="rt-k-tit">${t}</p><p class="rt-k-cifra${/^\d|^−|^\+/.test(cifra) ? "" : " rt-k-txt"}">${cifra}</p><p class="rt-k-sub">${sub}</p></div>`;
-function marcas(g, s, x, y, f, mostrar, nombre = f) {
+function marcas(g, s, x, y, f, mostrar, nombre = f, sinLinea = false) {
 const c = COLOR[f];
-if (s.length > 1) g.append("path").attr("class", "sd-linea").attr("stroke", c).attr("d", d3.line().x(d => x(d.a)).y(d => y(d.v))(s));
+if (s.length > 1 && !sinLinea) g.append("path").attr("class", "sd-linea").attr("stroke", c).attr("d", d3.line().x(d => x(d.a)).y(d => y(d.v))(s));
 g.selectAll(null).data(s.filter(d => d.m)).join("line").attr("class", "sd-margen").attr("stroke", c)
 .attr("x1", d => x(d.a)).attr("x2", d => x(d.a)).attr("y1", d => y(Math.min(100, d.v + d.m))).attr("y2", d => y(Math.max(0, d.v - d.m)));
 const texto = d => `${nombre}, ${d.a}: ${pct(d.v)}${d.m ? `, con un margen de ${puntos(d.m)}` : ""}.${d.nota ? " " + d.nota + "." : ""}`;
@@ -52,7 +52,7 @@ svg.append("text").attr("class", "sd-panel-q").attr("x", m.l).attr("y", 45).text
 svg.append("line").attr("class", "sd-reja").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v));
 svg.append("text").attr("class", "sd-eje").attr("x", m.l - 6).attr("y", y(v) + 4).attr("text-anchor", "end").text(v + "%");
 });
-marcas(svg.append("g"), s, x, y, f, mostrar, nombre);
+marcas(svg.append("g"), s, x, y, f, mostrar, nombre, it.sinLinea);
 if (ult) svg.append("g").attr("class", "sd-eje").attr("transform", `translate(0,${h + 4})`).call(d3.axisBottom(x).ticks(chico ? 4 : 8).tickFormat(d3.format("d")).tickSize(0)).call(g => g.select(".domain").remove());
 const notas = s.filter(d => d.nota);
 if (notas.length) caja.append("p").attr("class", "sd-notas-panel").text(notas.map(d => `* ${d.a}: ${d.nota}.`).join(" "));
