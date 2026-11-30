@@ -131,8 +131,9 @@ def revisar():
         problemas.append("Datos destacados sigue en Historias (desde el 28 de noviembre de 2026 va en Temas)")
     if not re.search(r'href="laboratorio".*?<li class="sub"><a href="corte-suprema"', panel("historias"), re.S):
         problemas.append("la Corte Suprema no va debajo del Laboratorio en Historias")
-    # cada capítulo de una sección (nav.capitulos de su página) está en el menú Temas, debajo de ella, y cada capítulo del menú existe
-    caps_menu = re.findall(r'<a class="tm-cap" href="([\w-]+)#(g-[\w-]+)"', panel("temas"))
+    # cada capítulo de una sección (nav.capitulos de su página) está en el menú Temas del celular ("Menú"), debajo de ella, y cada capítulo
+    # del menú existe. Desde los menús en cajas (30 de noviembre de 2026, elegidos por el autor) el menú Temas de la barra no lleva capítulos
+    caps_menu = re.findall(r'<a class="tm-cap" href="([\w-]+)#(g-[\w-]+)"', tramo(ref, '<nav class="menu-panel" id="menu-panel"', "</nav>"))
     for pag, cap in caps_menu:
         if f'id="{cap}"' not in html.get(f"{pag}.html", ""):
             problemas.append(f"el menú Temas lleva a {pag}#{cap}, que no existe")
@@ -140,11 +141,12 @@ def revisar():
         idx = tramo(html.get(f"{s}.html", ""), '<nav class="capitulos"', "</nav>")
         for cap in re.findall(r'href="#(g-[\w-]+)"', idx):
             if (s, cap) not in caps_menu:
-                problemas.append(f"el capítulo {s}#{cap} no está en el menú Temas")
+                problemas.append(f"el capítulo {s}#{cap} no está en el menú Temas del celular")
     if 'href="./#secciones"' not in panel("temas") or 'href="provincia"' not in panel("provincias"):
         problemas.append("Temas o Provincias no llevan a su página de entrada desde su menú")
-    if '<div class="prov-filtro" hidden>' not in panel("provincias"):
-        problemas.append("falta el campo que filtra las provincias en el menú Provincias")
+    # desde los menús en cajas (30 de noviembre de 2026) las 24 van por región, con el mapa, y el campo que las filtra queda en el menú del celular
+    if '<div class="prov-filtro" hidden>' not in tramo(ref, '<nav class="menu-panel" id="menu-panel"', "</nav>"):
+        problemas.append("falta el campo que filtra las provincias en el menú del celular")
     provincias = re.findall(r'href="provincia-([a-z-]+)"', tramo(ref, '<nav class="menu-panel grupo-panel panel-provincias"', "</nav>"))
     for x in provincias:
         if f"provincia-{x}.html" not in html:

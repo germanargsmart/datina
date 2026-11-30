@@ -360,69 +360,97 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
   .barra.clara .lupa-btn:hover,.barra.clara .chip-prov:hover,.barra.clara .chip-borrar:hover,.barra.clara .idioma-btn:hover{background:var(--celeste-suave)}
   .menu-panel a:hover,.menu-parte > summary:hover,.menu-sub > summary:hover,.menu-buscar:hover{background:var(--superficie)}
   .menu-panel a[aria-current="true"]:hover{background:var(--sol-suave)}
-  .panel-temas a.tm-t:hover,.panel-temas a.tm-t[aria-current="true"]:hover{background:none;color:var(--azul)}
-  .panel-temas a.tm-t:active{transform:scale(.98)}
-  .panel-temas a.tm-cap:hover{color:var(--azul);background:rgb(255 255 255 / .6)}
-  .panel-temas .mp-pie-a:hover{background:rgb(255 255 255 / .6)}
   .menu-panel a.mp-herr:hover{background:var(--superficie);border-color:var(--borde-claro)}
 }
 @media (max-width:1180px){.barra .temas{gap:var(--e-4);font-size:var(--t-2)}}
 @media (max-width:1080px){.barra .temas a,.barra .temas .grupo-btn,.grupo-panel{display:none}}
-/* Temas: los cuatro grupos en columnas, en el orden de la portada, con una línea fina entre columnas. Ocupa el ancho del contenido, con sus
-   bordes sobre los de la página (el ancho exacto lo pone ubicar(), en datina.js, que descuenta la barra de desplazamiento) */
-.panel-temas{width:min(var(--ancho-bloques),calc(100vw - 24px));padding:var(--e-4)}
-/* Temas (28 de noviembre de 2026, maqueta elegida por el autor entre once, "me encanta este"): un vidrio de verdad, más transparente que los
-   otros menús y con un brillo arriba, que deja ver la página desenfocada. Cada grupo con su nombre en celeste y seminegrita (el autor pidió
-   jerarquía: deja atrás, solo en este menú, la regla del 4 de octubre de un solo tamaño sin negrita). Tres rangos: la sección; la página que
-   cuelga de ella, con una línea fina; y, un paso más adentro y en gris, los capítulos. El grupo con más renglones va en dos columnas. Una luz
-   blanca sigue al mouse o al foco (datina.js) y el texto que toca se pone celeste. La página actual, con una raya recta del sol */
-.panel-temas{padding:var(--e-6) var(--e-2) var(--e-3);background:var(--vidrio-temas-brillo),var(--vidrio-temas);
-  -webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);border-color:rgb(255 255 255 / .7);
-  box-shadow:inset 0 1px 0 rgb(255 255 255 / .85),var(--sombra-panel)}
-/* contraste medido con la página detrás (28 de noviembre de 2026): sobre gráficos celestes el gris chico da 4,7 a 1 y el título 4 a 1, que
-   alcanza porque es letra grande en negrita (3 a 1). Sobre el azul de la portada no alcanzaba (2,9): ahí, con la barra azul, el vidrio va casi lleno */
-.barra:not(.clara) ~ .panel-temas{background:var(--vidrio-temas-brillo),rgb(246 249 253 / .93)}
-.tm-grupos{position:relative;z-index:1;display:grid;grid-template-columns:1fr 2.1fr 1fr 1fr}
-.tm-g{padding:0 var(--e-3)}
-.tm-g + .tm-g{border-left:1px solid var(--hilo-vidrio)}
-.panel-temas .tm-gt{margin:0 0 var(--e-3);padding:0 0 var(--e-2) var(--e-2);font-size:var(--t-5);line-height:1.2;font-weight:700;letter-spacing:-.005em;color:var(--azul);white-space:nowrap}
-.tm-ancho .tm-lista{columns:2;column-gap:var(--e-2)}
-.tm-lista > li,.tm-rama > li{break-inside:avoid}
-.panel-temas a.tm-t{position:relative;padding:var(--e-2);font-size:var(--t-3);font-weight:500;background:none;
-  transition:color var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out)}
-.panel-temas .tm-rama{margin:0 0 var(--e-2) calc(var(--e-3) + 1px);border-left:1px solid rgb(44 116 181 / .22)}
-.panel-temas .tm-rama a.tm-st{padding:var(--e-1) var(--e-2);font-size:var(--t-2);font-weight:400;color:var(--tinta-bajada);border-radius:0 var(--r-control) var(--r-control) 0}
-.panel-temas .tm-caps{margin:-2px 0 var(--e-1);padding-left:var(--e-4)}
-.panel-temas a.tm-cap{padding:2px var(--e-2);margin-left:calc(-1 * var(--e-2));border-radius:var(--r-control);font-size:var(--t-2);line-height:1.45;color:var(--muted);background:none;
-  transition:color var(--dur-1) var(--ease-out),background-color var(--dur-1) var(--ease-out)}
-.panel-temas a.tm-t[aria-current="true"],.panel-temas a.tm-cap[aria-current="true"]{background:none;color:var(--ink)}
-.panel-temas a.tm-t[aria-current="true"]::before{content:"";position:absolute;left:0;top:var(--e-2);bottom:var(--e-2);width:3px;border-radius:2px;background:var(--sol)}
-.panel-temas .tm-rama a.tm-st[aria-current="true"]::before{left:-2px;top:var(--e-1);bottom:var(--e-1)}
-.tm-luz{position:absolute;left:0;top:0;z-index:0;border-radius:var(--r-control);pointer-events:none;opacity:0;background:var(--luz-vidrio);
-  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(24,60,100,.08),0 8px 20px -10px rgba(24,60,100,.35);
-  transition:transform var(--dur-2) var(--ease-out),width var(--dur-2) var(--ease-out),height var(--dur-2) var(--ease-out),opacity var(--dur-1) var(--ease-out)}
-.tm-luz.prendida{opacity:1}
-.panel-temas .mp-pie{position:relative;z-index:1;display:grid;grid-template-columns:1fr 2.1fr 1fr 1fr;gap:0;margin-top:var(--e-4);padding:var(--e-2) 0 0;border-top-color:var(--hilo-vidrio)}
-.panel-temas .mp-pie-a{margin:0 var(--e-3);white-space:nowrap}
-.panel-temas .mp-pie-a:first-child{grid-column:span 2;justify-self:start}
-.panel-temas .mp-desc{color:var(--tinta-bajada)}
-/* desde 1280 píxeles, un paso más de letra en las secciones y en las páginas que cuelgan, y más aire entre columnas */
-@media (min-width:1280px){
-  .tm-g{padding:0 var(--e-4)}
-  .tm-ancho .tm-lista{column-gap:var(--e-4)}
-  .panel-temas a.tm-t{font-size:var(--t-4)}
-  .panel-temas .tm-rama a.tm-st{font-size:var(--t-3)}
-  .panel-temas .mp-pie-a{margin:0 var(--e-4)}
+/* Temas en cajas (30 de noviembre de 2026, maqueta del autor: "es la que más me gusta"; reemplaza al vidrio con capítulos del 28 de noviembre).
+   Un panel blanco del ancho del contenido (el ancho exacto lo pone ubicar(), en datina.js): los cuatro grupos en dos filas de dos cajas, cada
+   una con su ícono de línea en un cuadrado celeste, su nombre en azul hondo y sus páginas en renglones con borde fino y › a la derecha. La
+   página actual, en celeste (aria-current, de datina.js). A la derecha, la tarjeta de Rutas comerciales con el mapa del mundo y, abajo, una
+   fila de cuatro accesos. Si la ventana es baja, el panel se desplaza adentro (max-height de .menu-panel) */
+.grupo-panel{width:min(var(--ancho-bloques),calc(100vw - 24px));padding:var(--e-6) var(--e-7) var(--e-4);background:var(--bg);border-color:var(--borde);border-radius:var(--r-tarjeta)}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,300px);column-gap:var(--e-6)}
+.mx-caja{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 var(--e-4);align-content:start;padding:0 var(--e-6) var(--e-4) 0}
+.mx-temas .mx-caja:nth-child(odd){border-right:1px solid var(--line)}
+.mx-temas .mx-caja:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.mx-temas .mx-caja:nth-child(n+3){padding-top:var(--e-4)}
+.mx-cuad{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-icono);background:var(--celeste-suave);color:var(--azul)}
+.mx-li{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mx-gt{margin:var(--e-1) 0 var(--e-3);font-size:var(--t-6);line-height:var(--i-titulo);font-weight:700;letter-spacing:-.005em;color:var(--azul-hondo)}
+.mx-lista{display:grid;gap:var(--e-1);margin:0;padding:0;list-style:none}
+.grupo-panel .mx-lista a{display:flex;align-items:center;justify-content:space-between;gap:var(--e-3);min-height:32px;padding:var(--e-1) var(--e-3);
+  border:1px solid var(--line);border-radius:var(--r-control);background:var(--bg);font-size:var(--t-3);font-weight:500;line-height:1.25;color:var(--ink);text-decoration:none;
+  transition:background-color var(--dur-1) var(--ease-out),border-color var(--dur-1) var(--ease-out)}
+.mx-chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--azul-hondo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-1) var(--ease-out)}
+.grupo-panel .mx-lista a[aria-current="true"]{background:var(--celeste-suave);border-color:var(--celeste-suave);color:var(--azul-hondo);font-weight:650}
+.mx-tarj{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;gap:var(--e-2);padding:var(--e-4) var(--e-6) var(--e-6);border-radius:var(--r-tarjeta);
+  background:var(--superficie-2);color:var(--ink);text-decoration:none;transition:transform var(--dur-2) var(--ease-out)}
+.grupo-panel a.mx-tarj{display:flex;padding:var(--e-4) var(--e-6) var(--e-6);border-radius:var(--r-tarjeta)}
+.grupo-panel a.mx-tarj[aria-current="true"]{background:var(--superficie-2)}
+.mx-mundo{display:block;width:100%;height:auto;margin-bottom:auto}
+.mx-tarj-t{margin-top:var(--e-3);font-size:var(--t-6);line-height:var(--i-titulo);font-weight:700;color:var(--azul-hondo)}
+.mx-tarj-d{font-size:var(--t-3);line-height:var(--i-chico);color:var(--tinta-bajada)}
+.mx-partes{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-3);font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
+.mx-partes-t{flex-basis:100%}
+.mx-partes b{font-weight:650;color:var(--azul-hondo)}
+.mx-tarj .boton{align-self:flex-start;margin-top:var(--e-2);gap:var(--e-2)}
+.mx-ir-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grupo-panel .mp-pie{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin-top:var(--e-4);padding:var(--e-4) 0 0;border-top:1px solid var(--line)}
+.grupo-panel a.mx-acc{display:flex;align-items:flex-start;gap:var(--e-4);padding:var(--e-1) var(--e-6);border-left:1px solid var(--line);border-radius:0;text-decoration:none}
+.grupo-panel a.mx-acc:first-child{border-left:0;padding-left:0}
+.grupo-panel a.mx-acc[aria-current="true"]{background:none}
+.mx-acc .mx-cuad{width:44px;height:44px}
+.mx-acc .mx-li{width:22px;height:22px}
+.mx-acc-t{display:block;font-size:var(--t-4);line-height:var(--i-tarjeta);font-weight:700;color:var(--azul-hondo);transition:color var(--dur-1) var(--ease-out)}
+.mx-acc-d{display:block;margin-top:2px;font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
+@media (hover:hover){
+  .grupo-panel .mx-lista a:hover{background:var(--superficie);border-color:var(--borde-claro)}
+  .grupo-panel .mx-lista a[aria-current="true"]:hover{background:var(--celeste-suave)}
+  .mx-lista a:hover .mx-chev{transform:translateX(2px)}
+  .grupo-panel a.mx-tarj:hover{background:var(--superficie-2);transform:translateY(-2px)}
+  .mx-tarj:hover .boton{background:var(--azul);color:#fff}
+  .grupo-panel a.mx-acc:hover{background:none}
+  .mx-acc:hover .mx-acc-t{color:var(--celeste-fuerte)}
 }
-/* con movimiento reducido la luz no viaja: se apaga y se prende en su lugar */
-@media (prefers-reduced-motion:reduce){
-  .tm-luz{transition:opacity var(--dur-1) var(--ease-out)}
-  .panel-temas a.tm-t{transition:none}
-  .panel-temas a.tm-t:active{transform:none}
-}
+@media (prefers-reduced-motion:reduce){.mx-chev,.mx-tarj{transition:none}.mx-lista a:hover .mx-chev,.grupo-panel a.mx-tarj:hover{transform:none}}
+/* Provincias, Historias y Herramientas en cajas (aprobados por el autor el 30 de noviembre de 2026 con las maquetas): el mismo panel, las
+   mismas cajas y la misma fila de abajo. Provincias en tres columnas (cinco regiones y "Para comparar las provincias"), con el mapa grande que
+   pinta la jurisdicción que toca el mouse o el foco (datina.js). El ícono de cada región es el mismo mapa con su región en azul */
+.mx-prov{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(220px,260px)}
+.mx-prov .mx-caja{grid-template-columns:40px minmax(0,1fr);gap:0 var(--e-3);padding:0 var(--e-3) var(--e-4) 0}
+.mx-prov .mx-cuad{width:40px;height:40px}
+.mx-prov .mx-gt{font-size:var(--t-5)}
+.mx-prov .mx-tarj{grid-column:4}
+.mx-reg{width:24px;height:40px}
+/* las copias de un <use> no toman las reglas de .mx-arg path: el color va en el <use> y lo heredan */
+.mx-reg use{fill:var(--celeste-suave-2);stroke:none}
+.mx-reg use.si{fill:var(--azul)}
+.mx-ban{display:flex;align-items:center;gap:var(--e-2);min-width:0}
+.mx-arg{display:block;width:132px;height:auto;margin:0 auto auto;overflow:visible}
+.mx-arg path{fill:var(--bg);stroke:var(--celeste);stroke-width:.7;transition:fill var(--dur-1) var(--ease-out)}
+.mx-arg path.on{fill:var(--sol);stroke:var(--sol-hondo)}
+.mx-herr .mx-arg use{fill:var(--celeste-suave-2);stroke:var(--bg);stroke-width:.7}
+/* Historias: dos cajas arriba, los artículos en dos columnas abajo y las respuestas a la derecha */
+.mx-hist .mx-caja:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.mx-hist .mx-caja:nth-child(1){border-right:1px solid var(--line)}
+.mx-hist .mx-caja:nth-child(3){grid-column:1 / span 2;padding-top:var(--e-4)}
+.mx-hist .mx-caja:nth-child(3) .mx-lista{grid-template-columns:1fr 1fr;column-gap:var(--e-3)}
+.grupo-panel .mx-lista a.mx-largo{font-size:var(--t-2);line-height:var(--i-chico);padding-block:var(--e-1)}
+.mx-tarj-resp{gap:var(--e-3)}
+.mx-resp-cab{font-size:var(--t-3);font-weight:650;color:var(--azul-hondo)}
+.mx-resp{display:grid;gap:var(--e-1);padding-bottom:var(--e-3);border-bottom:1px solid var(--borde)}
+.mx-resp .art-resp{font-size:var(--t-4);line-height:var(--i-tarjeta);font-weight:650;color:var(--azul-hondo)}
+.mx-resp .art-resp:empty{display:none}
+.mx-resp-t{font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
+/* Herramientas: dos cajas de tres herramientas, cada una con su pregunta debajo del nombre */
+.mx-herr .mx-caja:nth-child(1){border-right:1px solid var(--line)}
+.grupo-panel .mx-lista a.mx-dos{padding-block:var(--e-2)}
+.mx-dos-t{display:grid;gap:2px;min-width:0}
+.mx-dos-n{font-weight:600}
+.mx-dos-d{font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada);font-weight:400}
 .mp-pie{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-6);margin-top:var(--e-3);padding:var(--e-3) var(--e-3) 0;border-top:1px solid var(--line)}
 /* Provincias: el campo, las 24 jurisdicciones en cuatro columnas que se leen de arriba abajo (el orden alfabético) y abajo los atajos */
-.panel-provincias{width:min(780px,calc(100vw - 24px));padding:var(--e-4)}
 .prov-grupo .menu-cab{padding-bottom:var(--e-1)}
 .prov-filtro{margin:var(--e-1) var(--e-3) var(--e-3)}
 .prov-filtro input{box-sizing:border-box;width:100%;min-height:40px;padding:var(--e-2) var(--e-3);font:inherit;font-size:var(--t-3);color:var(--ink);background:#fff;
@@ -436,13 +464,11 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .menu-panel a.con-bandera{display:flex;align-items:center;gap:var(--e-2)}
 .menu-panel .mp-atajos{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-2);margin-top:var(--e-3);padding-top:var(--e-3);border-top:1px solid var(--line)}
 /* Historias: Artículos, el Laboratorio (con la Corte Suprema, una de sus piezas) y Curiosidades, y al costado un artículo */
-.panel-historias{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e-3);width:min(720px,calc(100vw - 24px));padding:var(--e-4)}
 .menu-panel a.mp-destacada{display:flex;flex-direction:column;gap:var(--e-3);padding:var(--e-4);background:var(--superficie);border-radius:var(--r-interno)}
 .mp-dest-ico .iso{width:48px;height:48px}
 .mp-tipo{font-family:var(--mono);font-size:var(--t-1);letter-spacing:.08em;text-transform:uppercase;color:var(--celeste-fuerte)}
 .mp-destacada .mp-tit{text-wrap:balance}
 /* Herramientas: una tarjeta por herramienta, con su ícono, de a dos, y el Catálogo abajo a todo el ancho */
-.panel-herramientas{width:min(660px,calc(100vw - 24px));padding:var(--e-4)}
 .mp-herrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e-2)}
 .mp-herrs li{display:flex}
 .mp-herrs .mp-ancha{grid-column:1/-1}
