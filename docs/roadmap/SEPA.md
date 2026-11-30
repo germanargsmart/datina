@@ -49,7 +49,8 @@ La captura va primero y sola: es lo único urgente. Lo demás espera a que haya 
   - Pasa el código ISO de provincia al código INDEC de dos dígitos con una tabla fija. Se comparó el 29 de noviembre de 2026 con `maestro-provincias.xlsx` del mismo conjunto: coinciden las 24.
   - Escribe por cada día:
     - `precios_<fecha>.parquet`: id_comercio, id_bandera, codigo_indec, zona, id_producto y es_ean, más la mediana, el mínimo y el máximo de `precio_lista` entre las sucursales, la mediana de `promo1` y la cantidad de sucursales.
-    - `zona` parte Buenos Aires en `gba` (los 24 partidos del Gran Buenos Aires, los mismos de `PARTIDOS_GBA` en 02) y `resto`, porque el IPC del INDEC los pone en regiones distintas: el Gran Buenos Aires va con CABA y el resto de la provincia, en Pampeana. Sin esa división no se podría comparar con el IPC por región. Sale de ubicar cada sucursal, por su latitud y su longitud, en el mapa de departamentos del sitio (`sitio/datos/departamentos.topo.json`). Una sucursal de Buenos Aires sin ubicación queda con la zona vacía y se cuenta.
+    - `codigo_indec` es la provincia de la ubicación de la sucursal, según Georef (`apis.datos.gob.ar/georef/api/ubicacion`, con los límites completos del IGN). Si falta, vale la que informa la cadena. Las cadenas a veces informan otra: Carrefour informa con el código de CABA unas 55 sucursales que están en Córdoba. Otras veces no informan ninguna, o la escriben con su nombre. Lo que contesta Georef se guarda en `datina-sepa\ubicaciones.json`, así que solo se pregunta por las sucursales nuevas. Sin Georef, se usa el mapa del sitio, y un punto que no cae en ningún departamento (en la costa) va al más cercano a menos de 10 km. La cobertura cuenta las provincias corregidas y las que no se informaron.
+    - `zona` parte Buenos Aires en `gba` (los 24 partidos del Gran Buenos Aires, los mismos de `PARTIDOS_GBA` en 02) y `resto`, porque el IPC del INDEC los pone en regiones distintas: el Gran Buenos Aires va con CABA y el resto de la provincia, en Pampeana. Sin esa división no se podría comparar con el IPC por región. Sale del departamento de Georef de cada sucursal. El mapa del sitio (`sitio/datos/departamentos.topo.json`) no alcanza: está tan simplificado que Vicente López tiene 4 puntos y la costa del río queda afuera. Con ese mapa, 86 sucursales de Buenos Aires quedaban sin zona, y con Georef queda 1. Una sucursal de Buenos Aires sin ubicación queda con la zona vacía y se cuenta.
     - `productos_<fecha>.parquet`: id_producto, descripción, marca, cantidad, unidad, precio_referencia y unidad de referencia.
     - `sucursales_<fecha>.parquet` y `comercios_<fecha>.parquet`: las sucursales, con su jurisdicción, su departamento, su zona y su ubicación, y las banderas.
     - `cobertura_<fecha>.json`: comercios, banderas, sucursales y filas por provincia, las filas leídas y las que quedaron de cada archivo de comercio, lo que se descartó y los comercios que vinieron en dos archivos (vale el de hora más tarde).
@@ -118,6 +119,27 @@ En `docs/roadmap/SEPA.md`:
 - **Una decisión del autor que hay que anotar.** Es un pronóstico de Datina, no un dato oficial, y va contra "una fuente por indicador, la nacional". Se anota en `DECISIONES.md` con la fecha, y la página lo dice a la vista.
 - **4a.** Estimar la división "Alimentos y bebidas no alcohólicas" de cada región del IPC con la variación SEPA del mes, calibrada contra los meses ya publicados por el INDEC. Al lado, una tabla con cada estimación pasada y el dato del INDEC que salió después.
 - **4b, solo si el autor lo pide después de ver 4a.** El IPC entero, sumando lo que Datina ya tiene de otras divisiones (combustibles, tarifas) con los pesos del INDEC. SEPA no cubre alquileres, servicios ni educación, y eso se dice.
+
+## Primera captura (29 y 30 de noviembre de 2026, desde la computadora del autor)
+
+La semana del 23 al 29 de noviembre está entera en la release `sepa-2026-W48`.
+
+| | Cada día |
+|---|---|
+| Filas leídas | De 13,4 a 15,0 millones |
+| Descartadas | 0,38% (precio vacío o 0, una fila con un campo de más o de menos) |
+| Precios guardados | Unos 2,3 millones (producto, bandera, jurisdicción y zona) |
+| Comercios y sucursales | De 15 a 17 comercios, de 2.400 a 3.000 sucursales, en las 24 jurisdicciones |
+| Sucursales de Buenos Aires | Unas 560 en el Gran Buenos Aires, unas 400 en el resto y 1 sin ubicar |
+| Peso de lo que se sube | Unos 19,5 MB por día (137 MB por semana, unos 7 GB por año) |
+| Tabla por sucursal, solo en la computadora | Unos 45 MB por día (unos 16 GB por año) |
+| Tiempo | De 2 a 7 minutos por día, más la descarga (unos 320 MB por minuto) |
+
+Los comercios con más filas son DIA, Carrefour, Changomás, Disco, Jumbo y Vea, Coto, La Anónima, la Cooperativa Obrera y Farmacity. Ninguno perdió más de la mitad de sus filas y ninguno vino en dos archivos el mismo día.
+
+Una sucursal de Carrefour que dice estar en Córdoba tiene coordenadas en Mendoza: con esta regla queda en Mendoza.
+
+Una primera versión, con el mapa del sitio en lugar de Georef, quedó en `datina-sepa\captura_primera_version` y no se subió.
 
 ## Riesgos
 
