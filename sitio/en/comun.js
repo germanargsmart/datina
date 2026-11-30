@@ -102,6 +102,19 @@ return {"f-causas-muerte": [pct(g.pct), `of deaths nationwide from ${CM.desde} t
 "f-pobreza": [pct(R.pobreza.pob), `of people in the 31 urban areas covered by INDEC's household survey lived below the poverty line in ${per(R.pobreza.sem)}`,
 `of people below the poverty line in ${per(R.pobreza.sem)}`],
 ...(() => {
+const EM = R.empresas, SOC = R.sociedades;
+return {
+"f-empresas": [n0(EM.total_pais), `private companies with employees nationwide in ${EM.anio}, each counted only once ` +
+`(${n1(EM.pais_1000)} per 1,000 residents)`, `nationwide, ${n1(EM.pais_1000)} per 1,000 residents`],
+"f-empresas-tamano": [pct(EM.tam_micro), `of private manufacturing, trade and services companies nationwide were microenterprises in ` +
+`${EM.anio}`, `of manufacturing, trade and services companies nationwide were microenterprises in ${EM.anio}`],
+"f-dinamica-empresas": [n0(EM.ap), `companies with employees opened in ${EM.ult}, and ${n0(EM.ci)} closed`, `opened in ${EM.ult}, and ` +
+`${n0(EM.ci)} closed`],
+"f-sociedades": [n1(SOC.pais), `business corporations per 100,000 residents were formed nationwide in ${SOC.anio}`,
+`new companies per 100,000 residents, ${SOC.anio}`],
+};
+})(),
+...(() => {
 const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,
 ESR = E.salarios, EMA = E.actividad, ESU = E.super, low = s => s.charAt(0).toLowerCase() + s.slice(1);
 return {
@@ -223,6 +236,12 @@ return {
 `Aprender ${R.aprender.anio}`, true],
 "x-aprender-debajo": ["f-aprender", pct(R.aprender.mat_debajo), `of 6th-grade students scored below the basic level in math in Aprender ` +
 `${R.aprender.anio}`],
+"x-emp-top": ["f-empresas", n1(R.empresas.top_v), `private companies with employees per 1,000 residents in ${nom(R.empresas.top)} in ` +
+`${R.empresas.anio}, the most of any jurisdiction. ${nom(R.empresas.low)} had ${n1(R.empresas.low_v)}`],
+"x-emp-saldo": ["f-dinamica-empresas", `${R.empresas.positivas} of 24`, `jurisdictions had more companies open than close in ` +
+`${R.empresas.ult}. Nationwide, ${n1(R.empresas.te)} opened and ${n1(R.empresas.ts)} closed per 100`],
+"x-emp-negativos": ["f-dinamica-empresas", n0(R.empresas.anios_negativos), `years with more closures than openings since ` +
+`${R.empresas.ini}, including ${EN.lista(R.empresas.ultimos_negativos.map(String))}`],
 "x-inflacion-mes": ["f-inflacion", pct(R.economia.ipc.mensual), `rise in consumer prices in ${per(R.economia.ipc.mes)} from the previous ` +
 `month, according to INDEC`],
 "x-indigencia": ["f-pobreza", pct(R.pobreza.ind), `of people in the 31 urban areas lived below the extreme poverty line in ${per(R.pobreza.sem)}`],
@@ -258,6 +277,11 @@ EN.anotar("SERIE_CIFRA", () => ({
 "x-aprender-debajo": `6th-grade math: % below the basic level, Aprender ${R.aprender.anio}`,
 "f-escolarizacion": `Secondary school enrollment, %, ${R.escolarizacion.fin}`,
 "f-pisa": "Argentina's PISA math score, by round (without 2015, which is not comparable)",
+"f-empresas": "Private companies with employees per 1,000 residents",
+"x-emp-top": "Private companies with employees per 1,000 residents",
+"f-dinamica-empresas": "Net change in companies per year: entry rate minus exit rate",
+"x-emp-saldo": "Net change in companies per year: entry rate minus exit rate",
+"x-emp-negativos": "Net change in companies per year: entry rate minus exit rate",
 "f-inflacion": "Inflation over 12 months, month by month",
 "x-inflacion-mes": "Inflation each month",
 "f-salario-minimo": "Minimum wage, % of the total basic basket of a four-person household in Greater Buenos Aires",

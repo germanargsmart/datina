@@ -153,7 +153,19 @@
     "SERIE_CIFRA.f-salario-real": "5ab9354b",
     "SERIE_CIFRA.f-emae": "494eb19d",
     "SERIE_CIFRA.f-supermercados": "251373d3",
-    "CLAVE.f-bcra": "2ab45be8"
+    "CLAVE.f-bcra": "2ab45be8",
+    "CLAVE.f-empresas": "508655bd",
+    "CLAVE.f-empresas-tamano": "75d05c4c",
+    "CLAVE.f-dinamica-empresas": "3557680e",
+    "CLAVE.f-sociedades": "c5b30202",
+    "EXTRA.x-emp-top": "9b480491",
+    "EXTRA.x-emp-saldo": "0a994d8e",
+    "EXTRA.x-emp-negativos": "9fe9219b",
+    "SERIE_CIFRA.f-empresas": "bfef18db",
+    "SERIE_CIFRA.x-emp-top": "2fed0984",
+    "SERIE_CIFRA.f-dinamica-empresas": "ecb497a8",
+    "SERIE_CIFRA.x-emp-saldo": "fd238873",
+    "SERIE_CIFRA.x-emp-negativos": "dff726f9"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -275,5 +287,12 @@
     "LEAD.sectores-empleo": "5501ed55",
     "LEAD.emae": "0262f208",
     "TX.salario-minimo": "606ebd44"
+  },
+  "empresas": {
+    "parte": "cb9d0c32",
+    "LEAD.empresas-tamano": "17e2ef22",
+    "LEAD.sociedades": "d03a0a29",
+    "TX.empresas": "f3a716c7",
+    "TX.dinamica": "9301d08a"
   }
 }

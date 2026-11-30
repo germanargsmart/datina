@@ -570,6 +570,40 @@
           "Chapters on this page"
         ]
       ]
+    },
+    "empresas": {
+      "titulo": "Private sector",
+      "descripcion": "Private sector: How many private companies are there in each province, and how many open and close? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-empresas",
+        "f-empresas-tamano",
+        "f-dinamica-empresas",
+        "f-sociedades"
+      ],
+      "resumen": [
+        "empresas",
+        "sociedades"
+      ],
+      "js": [
+        "LEAD.empresas-tamano",
+        "LEAD.sociedades",
+        "TX.empresas",
+        "TX.dinamica"
+      ],
+      "textos": [
+        [
+          "616143ca",
+          "How many private companies are there in each province, and how many open and close?"
+        ],
+        [
+          "84c2fe07",
+          "The charts count private companies that report employees to the social security system: how many there are in each province relative to its population, and how many open and close each year nationwide since 1996. By province, they also show the balance between openings and closures in the latest year. They do not include people who work on their own without employees."
+        ],
+        [
+          "7cab9584",
+          "How many companies open and close?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -712,7 +746,19 @@
     "SERIE_CIFRA.f-salario-real",
     "SERIE_CIFRA.f-emae",
     "SERIE_CIFRA.f-supermercados",
-    "CLAVE.f-bcra"
+    "CLAVE.f-bcra",
+    "CLAVE.f-empresas",
+    "CLAVE.f-empresas-tamano",
+    "CLAVE.f-dinamica-empresas",
+    "CLAVE.f-sociedades",
+    "EXTRA.x-emp-top",
+    "EXTRA.x-emp-saldo",
+    "EXTRA.x-emp-negativos",
+    "SERIE_CIFRA.f-empresas",
+    "SERIE_CIFRA.x-emp-top",
+    "SERIE_CIFRA.f-dinamica-empresas",
+    "SERIE_CIFRA.x-emp-saldo",
+    "SERIE_CIFRA.x-emp-negativos"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -1530,12 +1576,42 @@
     "indice_inicio": "Index at the start",
     "indice_final": "Index at the end",
     "doce_meses": "Change over 12 months vs. previous 12 (%)",
-    "industria": "Manufacturing (index)",
-    "mineria": "Mining (index)",
+    "industria": "Manufacturing",
+    "mineria": "Mining",
     "pct_men1": "Under 1 year, % of salary",
     "pct_1a3": "Ages 1 to 3, % of salary",
     "pct_4a5": "Ages 4 and 5, % of salary",
-    "pct_6a12": "Ages 6 to 12, % of salary"
+    "pct_6a12": "Ages 6 to 12, % of salary",
+    "empresas": "Companies",
+    "cada_1000_hab": "Per 1,000 residents",
+    "aperturas": "Openings",
+    "cierres": "Closures",
+    "tasa_entrada": "Entry rate (%)",
+    "tasa_salida": "Exit rate (%)",
+    "tasa_neta": "Net change (percentage points)",
+    "agro": "Agriculture and fishing",
+    "energia": "Electricity, gas and water",
+    "construccion": "Construction",
+    "comercio": "Trade",
+    "servicios": "Services",
+    "micro": "Micro",
+    "pequenas": "Small",
+    "medianas": "Medium",
+    "grandes": "Large",
+    "con_tamano": "Classified by size",
+    "pct_micro": "Micro (%)",
+    "pct_pequenas": "Small (%)",
+    "pct_medianas": "Medium (%)",
+    "pct_grandes": "Large (%)",
+    "pct_agro": "Agriculture and fishing (%)",
+    "pct_industria_mineria_energia": "Manufacturing, mining and energy (%)",
+    "pct_construccion": "Construction (%)",
+    "pct_comercio": "Trade (%)",
+    "pct_servicios": "Services (%)",
+    "sociedades": "Business corporations",
+    "sas": "Simplified joint-stock companies (SAS)",
+    "sociedades_anterior": "Business corporations, previous year",
+    "pct_sas": "SAS (%)"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -1631,6 +1707,30 @@
     [
       "accesos_100_hogares_(\\d{4})",
       "Per 100 households, $1"
+    ],
+    [
+      "aperturas_(\\d{4})",
+      "Openings, $1"
+    ],
+    [
+      "cierres_(\\d{4})",
+      "Closures, $1"
+    ],
+    [
+      "tasa_entrada_(\\d{4})",
+      "Entry rate, $1 (%)"
+    ],
+    [
+      "tasa_salida_(\\d{4})",
+      "Exit rate, $1 (%)"
+    ],
+    [
+      "tasa_neta_(\\d{4})",
+      "Net change, $1 (percentage points)"
+    ],
+    [
+      "tasa_neta_(\\d{4})_(\\d{4})",
+      "Net change, $1 through $2 (percentage points)"
     ]
   ],
   "valores": {
@@ -3671,6 +3771,90 @@
         "366ab8cf",
         "Sources: Central Bank of Argentina (BCRA), Monetary Statistics API, and INDEC (National Institute of Statistics and Censuses), consumer price index"
       ]
+    },
+    "f-empresas": {
+      "h2": [
+        "3144e237",
+        "How many private companies are there in each province?"
+      ],
+      "sub": [
+        "322f9851",
+        "Private companies with employees, per 1,000 residents, by province, {{empresas.anio}}"
+      ],
+      "fuente": [
+        "2193e4ff",
+        "Source: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System)"
+      ]
+    },
+    "f-empresas-tamano": {
+      "h2": [
+        "0d5f0275",
+        "What sectors are each province's companies in, and how big are they?"
+      ],
+      "sub": [
+        "a4121b32",
+        "Private companies with employees by size (manufacturing, trade and services) and by sector, as a % of each province's companies, {{empresas.anio}}"
+      ],
+      "m.tam": [
+        "95c4ebbc",
+        "By size"
+      ],
+      "m.sec": [
+        "a14a9840",
+        "By sector"
+      ],
+      "fuente": [
+        "2193e4ff",
+        "Source: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System)"
+      ]
+    },
+    "f-dinamica-empresas": {
+      "h2": [
+        "eb5faaa9",
+        "How many companies open, and how many close?"
+      ],
+      "sub": [
+        "1285e2c3",
+        "Private companies that opened and that closed each year, as a % of active companies, {{empresas.ini}} through {{empresas.ult}}"
+      ],
+      "m.pais": [
+        "ec28500f",
+        "Nationwide series"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "clave-color": [
+        "3ed5297e",
+        "<span class=\"c-bueno\">In green</span>, where more companies opened than closed. <span class=\"c-malo\">In red</span>, where more closed."
+      ],
+      "fuente": [
+        "2193e4ff",
+        "Source: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System)"
+      ]
+    },
+    "f-sociedades": {
+      "h2": [
+        "6866f15a",
+        "Where are the most companies formed?"
+      ],
+      "sub": [
+        "3cdd4008",
+        "Business corporations formed per 100,000 residents, by province of tax address, {{sociedades.anio}}, and nationwide since {{sociedades.ini}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "0834482e",
+        "Sources: National Registry of Companies, Ministry of Justice, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
     }
   },
   "explicadores": {
@@ -4295,6 +4479,60 @@
           "Store",
           "89ed076c",
           "Each retail location of a supermarket company."
+        ]
+      ]
+    },
+    "empresas": {
+      "bloques": [
+        [
+          "de42a3fd",
+          "What is measured",
+          "6f22fec5",
+          "The charts count private companies with at least one employee. The data come from the Observatory of Employment and Business Dynamics (OEDE), which uses the monthly returns each company files with the social security system to pay its employees' contributions. The unit is the company as a legal entity, identified by its tax ID (CUIT), not each store or branch. People who work on their own without employees are not in this registry."
+        ],
+        [
+          "b376572d",
+          "Since when",
+          "cb64f4e4",
+          "The Observatory was created in May 2003 within the Employment Secretariat of the Ministry of Labor. It rebuilt the series of companies and registered employment back to 1996, with a database that follows each company over time. That makes it possible to know not only how many companies there are, but how many open, how many close and how many jobs they create or destroy."
+        ],
+        [
+          "39c30b5c",
+          "When a company opens and when it closes",
+          "c39b256d",
+          "A company opens when its first returns reporting employees appear. It is considered closed when four consecutive quarters, a year, go by without it reporting employees: the same criterion the U.S. Bureau of Labor Statistics uses. The closure is dated to the first of those quarters without employment. The entry and exit rates divide openings and closures by all companies active during the period, including those that closed. The net change is the difference between the two rates."
+        ],
+        [
+          "35ae45ed",
+          "Local companies and companies in several provinces",
+          "71a0c80e",
+          "A company with employees in several provinces appears in each of them, which is why the provinces add up to more than the number of companies nationwide. The key figure in the first chart is the national total, which counts each company only once. For that total and to study openings and closures, the Observatory uses local companies: each company is local in the province where it reports most of its employment. Openings and closures of non-local companies are more volatile and say less about how each region's business base is growing."
+        ]
+      ],
+      "glosario": [
+        [
+          "6eb94b7d",
+          "Company",
+          "6502beda",
+          "An independent legal entity identified by its tax ID (CUIT). It can have several stores or plants."
+        ],
+        [
+          "4f18d627",
+          "Entry rate",
+          "4e01e4f1",
+          "Companies that opened during the period as a share of all companies active during that period, including those that closed."
+        ],
+        [
+          "c2441ef5",
+          "Exit rate",
+          "c4a6ce89",
+          "Companies that closed during the period as a share of the same total."
+        ],
+        [
+          "b46f1923",
+          "Local company",
+          "e302caad",
+          "A company counted in the province where it reports most of its employees."
         ]
       ]
     }
