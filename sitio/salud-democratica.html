@@ -34,7 +34,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
      mismas versiones que daban cdnjs y jsDelivr): si una de esas CDN fallaba o estaba bloqueada, las páginas quedaban vacías -->
 <script src="lib/d3-7.8.5.min.js?v=a029baa963" defer></script>
 <script src="lib/topojson-client-3.1.0.min.js?v=bc057598e8" defer></script>
-<link rel="stylesheet" href="datina.css?v=977647b082">
+<link rel="stylesheet" href="datina.css?v=877876726d">
 </head>
 <body data-pagina="salud-democratica">
 <!-- "Saltar al contenido" (Fase 2, paso 6, respuesta del autor del 23 de octubre de 2026): la primera parada del teclado, que solo se ve
@@ -210,7 +210,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <section class="rt-card sd-graf-card" aria-labelledby="sd-graf-tit">
           <h2 class="rt-card-tit" id="sd-graf-tit"></h2><p class="rt-card-sub" id="sd-graf-sub"></p>
           <div class="sd-graf" id="sd-graf"></div>
-          <p class="sd-nota-punto" id="sd-nota-punto" aria-live="polite"></p>
+          <p class="solo-lector" id="sd-nota-punto" aria-live="polite"></p>
+          <p class="rt-ayuda sd-ayuda" id="sd-ayuda"></p>
         </section>
         <section class="rt-card rt-lado sd-lado" aria-labelledby="sd-lado-tit">
           <h2 class="rt-card-tit" id="sd-lado-tit"></h2><p class="rt-card-sub" id="sd-lado-sub"></p>
@@ -220,22 +221,32 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
           <ol class="rt-barras sd-zonas" id="sd-zonas"></ol>
           <p class="sd-nota-lado" id="sd-nota-lado"></p>
         </section>
+        <div class="sd-detalle" id="sd-detalle"></div>
       </div>
-      <p class="rt-ayuda" id="sd-ayuda"></p>
       <div class="rt-frase sd-frase" id="sd-frase"></div>
       <p class="sd-cruce">Cómo leer un cruce: dos datos que se mueven juntos, o en sentido contrario, no prueban que uno cause el otro.</p>
-      <div class="sd-fila">
-        <section class="rt-card sd-reg-card" aria-labelledby="sd-reg-tit"><h2 class="rt-card-tit" id="sd-reg-tit"></h2><p class="rt-card-sub" id="sd-reg-sub"></p><div id="sd-reg"></div></section>
-        <section class="rt-card sd-notas-card" aria-labelledby="sd-notas-tit"><h2 class="rt-card-tit" id="sd-notas-tit">Qué dicen los trabajos académicos</h2><div id="sd-notas"></div></section>
-      </div>
+      <section class="rt-card sd-reg-card" aria-labelledby="sd-reg-tit"><h2 class="rt-card-tit" id="sd-reg-tit"></h2><p class="rt-card-sub" id="sd-reg-sub"></p><div id="sd-reg"></div></section>
       <p><button type="button" class="boton chico" id="sd-ver-tabla" aria-expanded="false" aria-controls="sd-tabla-caja">Ver tabla</button></p>
       <div class="sd-tabla-caja" id="sd-tabla-caja" hidden><div class="tabla-desliza" tabindex="0" role="region" aria-label="Los datos del gráfico"><table class="sd-tabla" id="sd-tabla"></table></div></div>
-      <div class="pie rt-pie"><span>Fuentes: V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0. Latinobarómetro, 1995 a 2026, calculado con los microdatos de cada oleada. LAPOP, Barómetro de las Américas, 2008 a 2026, Vanderbilt University, calculado con los microdatos de cada ronda (cada una con su DOI en la tabla). Pew Research Center, Global Attitudes, 2013 a 2025, con las bases de la ARDA (Association of Religion Data Archives). Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Mapa: IGN</span>
-        <span class="sd-descargas"><a href="datos/salud_democratica_encuestas.csv" download>Encuestas (CSV)</a> <a href="datos/salud_democratica_zonas.csv" download>Zonas (CSV)</a> <a href="datos/salud_democratica_regiones.csv" download>Regiones (CSV)</a> <a href="datos/salud_democratica_vdem.csv" download>V-Dem (CSV)</a></span></div>
+      <section class="rt-card sd-notas-card" aria-labelledby="sd-notas-tit"><h2 class="rt-card-tit" id="sd-notas-tit">Qué dicen los trabajos académicos</h2><div id="sd-notas"></div></section>
+      <div class="pie rt-pie sd-pie">
+        <div><p class="sd-pie-tit">Fuentes</p>
+          <dl class="sd-pie-lista">
+            <div><dt>V-Dem</dt><dd>Varieties of Democracy, versión 16, con licencia CC BY-SA 4.0.</dd></div>
+            <div><dt>Latinobarómetro</dt><dd>1995 a 2026, calculado con los microdatos de cada oleada.</dd></div>
+            <div><dt>LAPOP</dt><dd>Barómetro de las Américas, 2008 a 2026, Vanderbilt University, calculado con los microdatos de cada ronda (cada una con su DOI en la tabla).</dd></div>
+            <div><dt>Pew Research Center</dt><dd>Global Attitudes, 2013 a 2025, con las bases de la ARDA (Association of Religion Data Archives). Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</dd></div>
+            <div><dt>Mapa</dt><dd>IGN.</dd></div>
+          </dl>
+        </div>
+        <div class="sd-pie-bajar"><p class="sd-pie-tit">Descargar los datos</p>
+          <p class="sd-descargas"><a href="datos/salud_democratica_encuestas.csv" download>Encuestas (CSV)</a> <a href="datos/salud_democratica_zonas.csv" download>Zonas (CSV)</a> <a href="datos/salud_democratica_regiones.csv" download>Regiones (CSV)</a> <a href="datos/salud_democratica_vdem.csv" download>V-Dem (CSV)</a></p>
+        </div>
+      </div>
       <details class="nota-calculo nota-limites rt-limites">
         <summary>Límites de estos datos</summary>
         <ul>
-          <li>Cada encuesta pregunta distinto y cuenta distinto: Latinobarómetro y Pew dejan "no sabe" en la base, LAPOP no. Por eso cada una va en su panel y no se comparan en nivel, sino cada una contra sí misma.</li>
+          <li>Cada encuesta pregunta distinto y cuenta distinto: Latinobarómetro y Pew dejan "no sabe" en la base, LAPOP no. Por eso cada una va en su propia línea y no se comparan en nivel, sino cada una contra sí misma.</li>
           <li>El margen de LAPOP sale del diseño de su muestra. El de Latinobarómetro y Pew es el de una muestra simple, un piso: el real es mayor.</li>
           <li>Las zonas son las cuatro de Pew, las únicas en las que entran las tres encuestas. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años.</li>
           <li>V-Dem es una encuesta a expertos, no a la población, y sus índices tienen una incertidumbre que la banda muestra.</li>
@@ -243,8 +254,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         </ul>
       </details>
     </div>
-    <script src="encuestas.js?v=884a56b6f5" defer></script>
-    <script src="salud.js?v=0abe93daa9" defer></script>
+    <script src="encuestas.js?v=5f8e6cbc6c" defer></script>
+    <script src="salud.js?v=ed38f7d878" defer></script>
   <nav class="pasos" aria-labelledby="pasos-tit"><div class="pasos-cab"><h2 class="bloque-grupo" id="pasos-tit">Seguí explorando</h2><a class="enlace" href="./#secciones">Todos los temas</a></div><div class="pasos-grid"><a class="tarjeta explora" href="migracion-interna"><span class="explora-ico"><svg class="iso tono-azul" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g transform="translate(60 60) scale(1.137) translate(-18.2 8.3)"><ellipse class="s" cx="21.8" cy="21" rx="32.3" ry="7.6"/><path class="s" d="M-14.1 11.4A3.7 2.1 0 0 0 -6.7 11.4L-6.7 8.1A3.7 2.1 0 0 1 -14.1 8.1Z"/><path class="s" d="M7.8 24A3.7 2.1 0 0 0 15.1 24L15.1 20.7A3.7 2.1 0 0 1 7.8 20.7Z"/><path class="l" d="M-17.7 6.9L14.5 25.5L14.5 -16.5L-17.7 -35.1Z"/><path class="s" d="M32.2 15.3L14.5 25.5L14.5 -16.5L32.2 -26.7Z"/><path class="l" d="M0 -45.3L32.2 -26.7L14.5 -16.5L-17.7 -35.1Z"/><path class="s" d="M-10.9 10.8L-7.8 12.6L-7.8 -29.4L-10.9 -31.2Z"/><path class="s" d="M4.7 19.8L7.8 21.6L7.8 -20.4L4.7 -22.2Z"/><path class="s" d="M6.2 -38.7L6.2 -33.3L3.1 -31.5L3.1 -36.9Z"/><path class="s" d="M3.1 -44.1L14.5 -37.5L11.4 -35.7L0 -42.3Z"/><path class="s" d="M14.5 -37.5L14.5 -28.5L11.4 -26.7L11.4 -35.7Z"/><path class="s" d="M0 -33.3L0 -42.3L11.4 -35.7L11.4 -26.7L8.3 -28.5L8.3 -33.9L3.1 -36.9L3.1 -31.5Z"/></g></svg></span><span class="explora-txt"><b style="view-transition-name:t-migracion-interna">Migración interna</b><small>Anterior</small></span></a><a class="tarjeta explora" href="mapa-de-creencias"><span class="explora-ico"><svg class="iso tono-azul" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g transform="translate(60 60) scale(1.204) translate(-0 -16.4)"><path class="s" d="M-36.6 24.6A10.7 6.2 0 0 0 -15.3 24.6L-15.3 10.2A10.7 6.2 0 0 1 -36.6 10.2Z"/><path class="l" d="M-36.6 10.2A10.7 10.7 0 0 1 -15.3 10.2A10.7 6.2 0 0 1 -36.6 10.2Z"/><path class="s" d="M-26 -0.5A10.7 10.7 0 0 1 -15.3 10.2A10.7 6.2 0 0 1 -26 16.4Z"/><circle class="l" cx="-26" cy="-3.9" r="7"/><path class="s" d="M-26 -10.9A7 7 0 0 1 -26 3.1Z"/><path class="s" d="M15.3 24.6A10.7 6.2 0 0 0 36.6 24.6L36.6 10.2A10.7 6.2 0 0 1 15.3 10.2Z"/><path class="l" d="M15.3 10.2A10.7 10.7 0 0 1 36.6 10.2A10.7 6.2 0 0 1 15.3 10.2Z"/><path class="s" d="M26 -0.5A10.7 10.7 0 0 1 36.6 10.2A10.7 6.2 0 0 1 26 16.4Z"/><circle class="l" cx="26" cy="-3.9" r="7"/><path class="s" d="M26 -10.9A7 7 0 0 1 26 3.1Z"/><path class="s" d="M-13.2 36A13.2 7.6 0 0 0 13.2 36L13.2 18A13.2 7.6 0 0 1 -13.2 18Z"/><path class="l" d="M-13.2 18A13.2 13.2 0 0 1 13.2 18A13.2 7.6 0 0 1 -13.2 18Z"/><path class="s" d="M0 4.8A13.2 13.2 0 0 1 13.2 18A13.2 7.6 0 0 1 0 25.6Z"/><circle class="l" cx="0" cy="0.5" r="8.7"/><path class="s" d="M0 -8.2A8.7 8.7 0 0 1 0 9.2Z"/></g></svg></span><span class="explora-txt"><b style="view-transition-name:t-mapa-de-creencias">Mapa de creencias</b><small>Siguiente</small></span></a><a class="tarjeta explora" href="provincia"><span class="explora-ico"><svg class="iso tono-azul" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g transform="translate(60 60) scale(1.123) translate(-6.5 -22.3)"><path class="s" d="M0 0L18.2 5.1L-23.4 29.1L-41.6 24Z"/><path class="l" d="M18.2 5.1L36.4 21L-5.2 45L-23.4 29.1Z"/><path class="s" d="M36.4 21L54.6 26.1L13 50.1L-5.2 45Z"/><path class="wl" d="M-30.1 21L-9.4 15.2L0.5 15.3"/><path class="k" d="M0.5 15.3L12.5 19.7L24.9 27.6"/><path class="s" d="M27 33.5L16.6 10.6L37.4 10.6Z"/><circle class="s" cx="27" cy="5.9" r="11.4"/><circle class="w" cx="27" cy="5.9" r="4.8"/></g></svg></span><span class="explora-txt"><b>Tu provincia</b><small>Cada provincia frente al país</small></span></a><a class="tarjeta explora" href="cruces"><span class="explora-ico"><svg class="iso tono-azul" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g transform="translate(60 60) scale(1.083) translate(-0 -27.1)"><path class="s" d="M-49.9 28.8L0 57.6L0 54.3L-49.9 25.5Z"/><path class="s" d="M49.9 28.8L0 57.6L0 54.3L49.9 25.5Z"/><path class="l" d="M0 -3.3L49.9 25.5L0 54.3L-49.9 25.5Z"/><path class="s" d="M-23.1 25L-17.1 28.5L-17.1 19.5L-23.1 16Z"/><path class="s" d="M-11.2 25L-17.1 28.5L-17.1 19.5L-11.2 16Z"/><path class="l" d="M-17.1 12.6L-11.2 16L-17.1 19.5L-23.1 16Z"/><path class="s" d="M23.1 25.3L29.1 28.8L29.1 8.4L23.1 4.9Z"/><path class="s" d="M35.1 25.3L29.1 28.8L29.1 8.4L35.1 4.9Z"/><path class="l" d="M29.1 1.5L35.1 4.9L29.1 8.4L23.1 4.9Z"/><path class="s" d="M-40.8 25.6L-34.8 29.1L-34.8 24.3L-40.8 20.8Z"/><path class="s" d="M-28.8 25.6L-34.8 29.1L-34.8 24.3L-28.8 20.8Z"/><path class="l" d="M-34.8 17.4L-28.8 20.8L-34.8 24.3L-40.8 20.8Z"/><path class="s" d="M-1.3 25.6L4.7 29.1L4.7 14.7L-1.3 11.2Z"/><path class="s" d="M10.7 25.6L4.7 29.1L4.7 14.7L10.7 11.2Z"/><path class="l" d="M4.7 7.8L10.7 11.2L4.7 14.7L-1.3 11.2Z"/><path class="s" d="M-21 33.4L-15.1 36.9L-15.1 30.3L-21 26.8Z"/><path class="s" d="M-9.1 33.4L-15.1 36.9L-15.1 30.3L-9.1 26.8Z"/><path class="l" d="M-15.1 23.4L-9.1 26.8L-15.1 30.3L-21 26.8Z"/><path class="s" d="M18.4 33.4L24.4 36.9L24.4 19.5L18.4 16Z"/><path class="s" d="M30.4 33.4L24.4 36.9L24.4 19.5L30.4 16Z"/><path class="l" d="M24.4 12.6L30.4 16L24.4 19.5L18.4 16Z"/><path class="s" d="M1.8 34.6L7.8 38.1L7.8 26.1L1.8 22.6Z"/><path class="s" d="M13.8 34.6L7.8 38.1L7.8 26.1L13.8 22.6Z"/><path class="l" d="M7.8 19.2L13.8 22.6L7.8 26.1L1.8 22.6Z"/></g></svg></span><span class="explora-txt"><b style="view-transition-name:t-cruces">Cruces</b><small>Herramienta</small></span></a></div></nav></section>
 
   
@@ -285,7 +296,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="datos/fichas.js?v=7bc92a014f" defer></script>
+<script src="datos/fichas.js?v=7f94b355ae" defer></script>
 <script src="datina.js?v=c9e83c261b" defer></script>
 </body>
 </html>

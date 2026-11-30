@@ -3616,7 +3616,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <section class="rt-card sd-graf-card" aria-labelledby="sd-graf-tit">
           <h2 class="rt-card-tit" id="sd-graf-tit"></h2><p class="rt-card-sub" id="sd-graf-sub"></p>
           <div class="sd-graf" id="sd-graf"></div>
-          <p class="sd-nota-punto" id="sd-nota-punto" aria-live="polite"></p>
+          <p class="solo-lector" id="sd-nota-punto" aria-live="polite"></p>
+          <p class="rt-ayuda sd-ayuda" id="sd-ayuda"></p>
         </section>
         <section class="rt-card rt-lado sd-lado" aria-labelledby="sd-lado-tit">
           <h2 class="rt-card-tit" id="sd-lado-tit"></h2><p class="rt-card-sub" id="sd-lado-sub"></p>
@@ -3626,22 +3627,32 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
           <ol class="rt-barras sd-zonas" id="sd-zonas"></ol>
           <p class="sd-nota-lado" id="sd-nota-lado"></p>
         </section>
+        <div class="sd-detalle" id="sd-detalle"></div>
       </div>
-      <p class="rt-ayuda" id="sd-ayuda"></p>
       <div class="rt-frase sd-frase" id="sd-frase"></div>
       <p class="sd-cruce">Cómo leer un cruce: dos datos que se mueven juntos, o en sentido contrario, no prueban que uno cause el otro.</p>
-      <div class="sd-fila">
-        <section class="rt-card sd-reg-card" aria-labelledby="sd-reg-tit"><h2 class="rt-card-tit" id="sd-reg-tit"></h2><p class="rt-card-sub" id="sd-reg-sub"></p><div id="sd-reg"></div></section>
-        <section class="rt-card sd-notas-card" aria-labelledby="sd-notas-tit"><h2 class="rt-card-tit" id="sd-notas-tit">Qué dicen los trabajos académicos</h2><div id="sd-notas"></div></section>
-      </div>
+      <section class="rt-card sd-reg-card" aria-labelledby="sd-reg-tit"><h2 class="rt-card-tit" id="sd-reg-tit"></h2><p class="rt-card-sub" id="sd-reg-sub"></p><div id="sd-reg"></div></section>
       <p><button type="button" class="boton chico" id="sd-ver-tabla" aria-expanded="false" aria-controls="sd-tabla-caja">Ver tabla</button></p>
       <div class="sd-tabla-caja" id="sd-tabla-caja" hidden><div class="tabla-desliza" tabindex="0" role="region" aria-label="Los datos del gráfico"><table class="sd-tabla" id="sd-tabla"></table></div></div>
-      <div class="pie rt-pie"><span>Fuentes: V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0. Latinobarómetro, {{salud_democratica.lb_desde}} a {{salud_democratica.lb_hasta}}, calculado con los microdatos de cada oleada. LAPOP, Barómetro de las Américas, {{salud_democratica.lapop_desde}} a {{salud_democratica.lapop_hasta}}, Vanderbilt University, calculado con los microdatos de cada ronda (cada una con su DOI en la tabla). Pew Research Center, Global Attitudes, {{salud_democratica.pew_desde}} a {{salud_democratica.pew_hasta}}, con las bases de la ARDA (Association of Religion Data Archives). Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Mapa: IGN</span>
-        <span class="sd-descargas"><a href="datos/salud_democratica_encuestas.csv" download>Encuestas (CSV)</a> <a href="datos/salud_democratica_zonas.csv" download>Zonas (CSV)</a> <a href="datos/salud_democratica_regiones.csv" download>Regiones (CSV)</a> <a href="datos/salud_democratica_vdem.csv" download>V-Dem (CSV)</a></span></div>
+      <section class="rt-card sd-notas-card" aria-labelledby="sd-notas-tit"><h2 class="rt-card-tit" id="sd-notas-tit">Qué dicen los trabajos académicos</h2><div id="sd-notas"></div></section>
+      <div class="pie rt-pie sd-pie">
+        <div><p class="sd-pie-tit">Fuentes</p>
+          <dl class="sd-pie-lista">
+            <div><dt>V-Dem</dt><dd>Varieties of Democracy, versión 16, con licencia CC BY-SA 4.0.</dd></div>
+            <div><dt>Latinobarómetro</dt><dd>{{salud_democratica.lb_desde}} a {{salud_democratica.lb_hasta}}, calculado con los microdatos de cada oleada.</dd></div>
+            <div><dt>LAPOP</dt><dd>Barómetro de las Américas, {{salud_democratica.lapop_desde}} a {{salud_democratica.lapop_hasta}}, Vanderbilt University, calculado con los microdatos de cada ronda (cada una con su DOI en la tabla).</dd></div>
+            <div><dt>Pew Research Center</dt><dd>Global Attitudes, {{salud_democratica.pew_desde}} a {{salud_democratica.pew_hasta}}, con las bases de la ARDA (Association of Religion Data Archives). Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</dd></div>
+            <div><dt>Mapa</dt><dd>IGN.</dd></div>
+          </dl>
+        </div>
+        <div class="sd-pie-bajar"><p class="sd-pie-tit">Descargar los datos</p>
+          <p class="sd-descargas"><a href="datos/salud_democratica_encuestas.csv" download>Encuestas (CSV)</a> <a href="datos/salud_democratica_zonas.csv" download>Zonas (CSV)</a> <a href="datos/salud_democratica_regiones.csv" download>Regiones (CSV)</a> <a href="datos/salud_democratica_vdem.csv" download>V-Dem (CSV)</a></p>
+        </div>
+      </div>
       <details class="nota-calculo nota-limites rt-limites">
         <summary>Límites de estos datos</summary>
         <ul>
-          <li>Cada encuesta pregunta distinto y cuenta distinto: Latinobarómetro y Pew dejan "no sabe" en la base, LAPOP no. Por eso cada una va en su panel y no se comparan en nivel, sino cada una contra sí misma.</li>
+          <li>Cada encuesta pregunta distinto y cuenta distinto: Latinobarómetro y Pew dejan "no sabe" en la base, LAPOP no. Por eso cada una va en su propia línea y no se comparan en nivel, sino cada una contra sí misma.</li>
           <li>El margen de LAPOP sale del diseño de su muestra. El de Latinobarómetro y Pew es el de una muestra simple, un piso: el real es mayor.</li>
           <li>Las zonas son las cuatro de Pew, las únicas en las que entran las tres encuestas. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años.</li>
           <li>V-Dem es una encuesta a expertos, no a la población, y sus índices tienen una incertidumbre que la banda muestra.</li>
@@ -3676,7 +3687,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <section class="rt-card sd-graf-card" aria-labelledby="mc-graf-tit">
           <h2 class="rt-card-tit" id="mc-graf-tit"></h2><p class="rt-card-sub" id="mc-graf-sub"></p>
           <div class="sd-graf" id="mc-graf"></div>
-          <p class="sd-nota-punto" id="mc-nota-punto" aria-live="polite"></p>
+          <p class="solo-lector" id="mc-nota-punto" aria-live="polite"></p>
+          <p class="rt-ayuda sd-ayuda" id="mc-ayuda"></p>
         </section>
         <section class="rt-card rt-lado sd-lado" aria-labelledby="mc-lado-tit">
           <h2 class="rt-card-tit" id="mc-lado-tit"></h2><p class="rt-card-sub" id="mc-lado-sub"></p>
@@ -3686,22 +3698,33 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
           <ol class="rt-barras sd-zonas" id="mc-zonas"></ol>
           <p class="sd-nota-lado" id="mc-nota-lado"></p>
         </section>
+        <div class="sd-detalle" id="mc-detalle"></div>
       </div>
-      <p class="rt-ayuda" id="mc-ayuda"></p>
       <div class="rt-frase sd-frase" id="mc-frase"></div>
-      <div class="sd-fila">
-        <section class="rt-card sd-reg-card" aria-labelledby="mc-reg-tit"><h2 class="rt-card-tit" id="mc-reg-tit"></h2><p class="rt-card-sub" id="mc-reg-sub"></p><div id="mc-reg"></div></section>
-        <section class="rt-card sd-notas-card" aria-labelledby="mc-notas-tit"><h2 class="rt-card-tit" id="mc-notas-tit">Qué dicen los trabajos académicos</h2><div id="mc-notas"></div></section>
-      </div>
+      <section class="rt-card sd-reg-card" aria-labelledby="mc-reg-tit"><h2 class="rt-card-tit" id="mc-reg-tit"></h2><p class="rt-card-sub" id="mc-reg-sub"></p><div id="mc-reg"></div></section>
       <p><button type="button" class="boton chico" id="mc-ver-tabla" aria-expanded="false" aria-controls="mc-tabla-caja">Ver tabla</button></p>
       <div class="sd-tabla-caja" id="mc-tabla-caja" hidden><div class="tabla-desliza" tabindex="0" role="region" aria-label="Los datos del gráfico"><table class="sd-tabla" id="mc-tabla"></table></div></div>
-      <div class="pie rt-pie"><span>Fuentes: Latinobarómetro, {{mapa_creencias.lb_desde}} a {{mapa_creencias.lb_hasta}}, calculado con los microdatos de cada oleada. LAPOP, Barómetro de las Américas, Vanderbilt University, calculado con los microdatos de cada ronda (cada una con su DOI en la tabla). Pew Research Center, Global Attitudes y Religion in Latin America, con las bases de la ARDA (Association of Religion Data Archives), y las cifras publicadas de su encuesta de religión más reciente y de sus índices de restricciones a la religión de {{mapa_creencias.pew_restricciones}}. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. CEIL-CONICET, Encuestas sobre Creencias y Actitudes Religiosas de {{mapa_creencias.conicet_desde}} y {{mapa_creencias.conicet_hasta}} (Mallimaci, Esquivel y Giménez Béliveau, Sociedad y Religión, con licencia CC BY-NC-SA 4.0). V-Dem (Varieties of Democracy), versión 16, con licencia CC BY-SA 4.0. Mapa: IGN</span>
-        <span class="sd-descargas"><a href="datos/mapa_creencias_encuestas.csv" download>Encuestas (CSV)</a> <a href="datos/mapa_creencias_zonas.csv" download>Zonas (CSV)</a> <a href="datos/mapa_creencias_regiones.csv" download>Regiones (CSV)</a> <a href="datos/mapa_creencias_conicet.csv" download>CEIL-CONICET (CSV)</a> <a href="datos/mapa_creencias_libertad.csv" download>Libertad de religión (CSV)</a></span></div>
+      <section class="rt-card sd-notas-card" aria-labelledby="mc-notas-tit"><h2 class="rt-card-tit" id="mc-notas-tit">Qué dicen los trabajos académicos</h2><div id="mc-notas"></div></section>
+      <div class="pie rt-pie sd-pie">
+        <div><p class="sd-pie-tit">Fuentes</p>
+          <dl class="sd-pie-lista">
+            <div><dt>Latinobarómetro</dt><dd>{{mapa_creencias.lb_desde}} a {{mapa_creencias.lb_hasta}}, calculado con los microdatos de cada oleada.</dd></div>
+            <div><dt>LAPOP</dt><dd>Barómetro de las Américas, Vanderbilt University, calculado con los microdatos de cada ronda (cada una con su DOI en la tabla).</dd></div>
+            <div><dt>Pew Research Center</dt><dd>Global Attitudes y Religion in Latin America, con las bases de la ARDA (Association of Religion Data Archives), y las cifras publicadas de su encuesta de religión más reciente y de sus índices de restricciones a la religión de {{mapa_creencias.pew_restricciones}}. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</dd></div>
+            <div><dt>CEIL-CONICET</dt><dd>Encuestas sobre Creencias y Actitudes Religiosas de {{mapa_creencias.conicet_desde}} y {{mapa_creencias.conicet_hasta}} (Mallimaci, Esquivel y Giménez Béliveau, Sociedad y Religión, con licencia CC BY-NC-SA 4.0).</dd></div>
+            <div><dt>V-Dem</dt><dd>Varieties of Democracy, versión 16, con licencia CC BY-SA 4.0.</dd></div>
+            <div><dt>Mapa</dt><dd>IGN.</dd></div>
+          </dl>
+        </div>
+        <div class="sd-pie-bajar"><p class="sd-pie-tit">Descargar los datos</p>
+          <p class="sd-descargas"><a href="datos/mapa_creencias_encuestas.csv" download>Encuestas (CSV)</a> <a href="datos/mapa_creencias_zonas.csv" download>Zonas (CSV)</a> <a href="datos/mapa_creencias_regiones.csv" download>Regiones (CSV)</a> <a href="datos/mapa_creencias_conicet.csv" download>CEIL-CONICET (CSV)</a> <a href="datos/mapa_creencias_libertad.csv" download>Libertad de religión (CSV)</a></p>
+        </div>
+      </div>
       <details class="nota-calculo nota-limites rt-limites">
         <summary>Límites de estos datos</summary>
         <ul>
-          <li>Cada encuesta pregunta distinto y cuenta distinto: Latinobarómetro y Pew dejan "no sabe" en la base, LAPOP no. Por eso cada una va en su panel y no se comparan en nivel, sino cada una contra sí misma.</li>
-          <li>Pew va en dos paneles. Uno son sus encuestas de primavera (Global Attitudes), una por año. El otro, "Pew (religión)", es la comparación que publica Pew entre su encuesta de religión, con otra pregunta y otra muestra, y las preguntas de religión de una de sus encuestas de primavera. El mismo año, las dos encuestas pueden dar cifras distintas.</li>
+          <li>Cada encuesta pregunta distinto y cuenta distinto: Latinobarómetro y Pew dejan "no sabe" en la base, LAPOP no. Por eso cada una va en su propia línea y no se comparan en nivel, sino cada una contra sí misma.</li>
+          <li>Pew va en dos líneas, del mismo color. Una son sus encuestas de primavera (Global Attitudes), una por año. La otra, con rombos, "Pew (religión)", es la comparación que publica Pew entre su encuesta de religión, con otra pregunta y otra muestra, y las preguntas de religión de una de sus encuestas de primavera. El mismo año, las dos encuestas pueden dar cifras distintas.</li>
           <li>Sin religión es "ninguna", ateos y agnósticos en las tres encuestas. El informe de Latinobarómetro cuenta solo "ninguna".</li>
           <li>La oleada 2020 de Latinobarómetro va hueca en las preguntas de religión: muchos no contestan, y la región y la ciudad de la encuesta no coinciden.</li>
           <li>El margen de LAPOP sale del diseño de su muestra. El de Latinobarómetro y Pew es el de una muestra simple, un piso: el real es mayor. Las cifras publicadas por Pew y por el CEIL-CONICET no tienen margen.</li>

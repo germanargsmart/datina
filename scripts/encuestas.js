@@ -1,9 +1,10 @@
 /* Lo común de las herramientas de encuestas (29 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md): Salud democrática (salud.js) y
    Mapa de creencias (creencias.js). Lo copia 03_construir_sitio.py a sitio/encuestas.js y lo piden esas dos páginas, antes de su propio archivo.
    Deja todo en window.DatinaEncuestas: las funciones de ayuda, los colores de cada encuesta, las cuatro zonas de Pew con su mapa (el AMBA
-   ampliado al costado), los paneles de una encuesta por vez, la lista de zonas y la tabla de las seis regiones del INDEC.
-   Reglas de las dos herramientas (decisiones del autor del 28 de noviembre de 2026): cada encuesta en su panel, nunca unida a otra en una línea,
-   porque cada una pregunta y cuenta distinto. Un cambio de método no cambia la forma del punto: lleva una aclaración, igual en todas las fuentes.
+   ampliado al costado), el gráfico de las encuestas, la línea de V-Dem, la lista de zonas y la tabla de las seis regiones del INDEC.
+   Reglas de las dos herramientas (decisiones del autor del 28 de noviembre de 2026): cada encuesta en su línea, nunca unida a otra, porque cada
+   una pregunta y cuenta distinto. Desde el 29 de noviembre de 2026 (pedido del autor) van todas en un solo gráfico, en lugar de un panel por
+   encuesta, con la cifra junto al punto. Un cambio de método no cambia la forma del punto: lleva una aclaración, igual en todas las fuentes.
    Un punto hueco es una medición en duda (Latinobarómetro 2020 en religión), con su aclaración. Una zona por encima del país va en celeste y una
    por debajo en gris (no en el amarillo, que es el color de Pew), y rayada si la diferencia es menor que el margen.
    Los textos no llevan cifras ni años escritos a mano: salen de los datos. */
@@ -35,48 +36,124 @@
   const formasDe = t => t && window.topojson ? Object.fromEntries(ZONAS.map(z => [z, topojson.merge(t, t.objects.departamentos.geometries.filter(x => zonaDe(x.properties) === z))])) : null;
   const kpi = (t, cifra, sub) => `<div class="rt-kpi"><p class="rt-k-tit">${t}</p><p class="rt-k-cifra${/^\d|^−|^\+/.test(cifra) ? "" : " rt-k-txt"}">${cifra}</p><p class="rt-k-sub">${sub}</p></div>`;
 
-  // ---- los puntos de una encuesta: el margen en cada uno, el asterisco de la aclaración y la cifra del último
-  // sinLinea: dos mediciones que la fuente dice que no se comparan van sin la línea que las une
-  function marcas(g, s, x, y, f, mostrar, nombre = f, sinLinea = false) {
-    const c = COLOR[f];
-    if (s.length > 1 && !sinLinea) g.append("path").attr("class", "sd-linea").attr("stroke", c).attr("d", d3.line().x(d => x(d.a)).y(d => y(d.v))(s));
-    g.selectAll(null).data(s.filter(d => d.m)).join("line").attr("class", "sd-margen").attr("stroke", c)
-      .attr("x1", d => x(d.a)).attr("x2", d => x(d.a)).attr("y1", d => y(Math.min(100, d.v + d.m))).attr("y2", d => y(Math.max(0, d.v - d.m)));
-    const texto = d => `${nombre}, ${d.a}: ${pct(d.v)}${d.m ? `, con un margen de ${puntos(d.m)}` : ""}.${d.nota ? " " + d.nota + "." : ""}`;
-    const p = g.selectAll(null).data(s).join("circle").attr("class", d => "sd-punto" + (d.hueco ? " sd-hueco" : "")).attr("cx", d => x(d.a)).attr("cy", d => y(d.v)).attr("r", 4)
-      .attr("fill", d => d.hueco ? "var(--bg)" : c).attr("stroke", c).attr("tabindex", 0).attr("role", "img").attr("aria-label", texto);
-    p.on("mouseenter focus click", (ev, d) => mostrar(texto(d))).on("mouseleave blur", () => mostrar(""));
-    // la aclaración, junto al punto: un asterisco, y la nota debajo del panel
-    g.selectAll(null).data(s.filter(d => d.nota)).join("text").attr("class", "sd-ast").attr("x", d => x(d.a) + 5).attr("y", d => y(d.v) - 7).text("*");
-    const u = ultimo(s);
-    g.append("text").attr("class", "sd-etq").attr("x", x(u.a) + 8).attr("y", y(u.v) + 4).text(pct(u.v));
+  // ---- el cuadro junto al punto (pedido del autor del 29 de noviembre de 2026: la cifra al apoyar el mouse en el punto, no escrita abajo). El
+  // mismo cuadro de Migración interna y Rutas comerciales (.rt-tip), dentro del gráfico y sin pasar sus bordes. Sin html, se esconde.
+  // Arriba del punto, o al costado (al costado: en una línea de muchos años, arriba tapaba la línea)
+  function cartel(caja, html, x, y, costado = false) {
+    let t = caja.querySelector(".sd-tip");
+    if (!t) { t = document.createElement("div"); t.className = "rt-tip sd-tip"; t.setAttribute("aria-hidden", "true"); caja.appendChild(t); }
+    if (!html) { t.hidden = true; return; }
+    t.innerHTML = html; t.hidden = false;
+    // x e y son del dibujo: si algo va arriba de él (la referencia del celular), se corre lo mismo
+    const sv = caja.querySelector("svg");
+    y += sv ? sv.getBoundingClientRect().top - caja.getBoundingClientRect().top : 0;
+    const W = caja.clientWidth, w = t.offsetWidth, h = t.offsetHeight;
+    if (costado) {
+      t.style.left = (x + 18 + w <= W ? x + 18 : Math.max(0, x - w - 18)) + "px";
+      t.style.top = Math.max(0, Math.min(caja.clientHeight - h, y - h / 2)) + "px";
+      return;
+    }
+    t.style.left = Math.max(0, Math.min(W - w, x - w / 2)) + "px";
+    t.style.top = (y - h - 14 < 0 ? y + 14 : y - h - 14) + "px";
   }
-  // ---- un panel por encuesta, con el mismo eje de años: cada item es {f (el color), nombre, s (la serie), q (la pregunta), base, sinLinea}
-  function paneles(graf, items, mostrar) {
-    const W = graf.clientWidth || 600, chico = W < 520, h = 190, m = {l: 36, r: 42, t: 58, b: 8};
+  // la marca de cada encuesta: un círculo, o un rombo para la segunda serie de una misma fuente (Pew y su encuesta de religión, del mismo color)
+  const simbolo = (forma, tam = 64) => d3.symbol(forma === "rombo" ? d3.symbolDiamond : d3.symbolCircle, tam)();
+  const muestra = (f, forma) => `<i class="sd-muestra${forma === "rombo" ? " rombo" : ""}" style="--c:${COLOR[f]}" aria-hidden="true"></i>`;
+
+  // ---- un solo gráfico, con una línea por encuesta (pedido del autor del 29 de noviembre de 2026: "todo en un solo gráfico", en lugar de un
+  // panel por encuesta). Cada línea une solo las mediciones de su encuesta, nunca las de otra. Cada item es {f (el color), nombre, s (la serie),
+  // q (la pregunta), base, sinLinea (dos mediciones que la fuente dice que no se comparan: sin la línea que las une), forma, guiones}.
+  // Las curvas son monótonas: pasan por cada medición sin pasarse de ella
+  function grafico(graf, items, mostrar) {
+    const W = graf.clientWidth || 600, chico = W < 520, h = chico ? 280 : 340, m = {l: 40, r: chico ? 16 : 176, t: 16, b: 30};
     const todas = items.flatMap(it => it.s), desde = d3.min(todas, d => d.a), hasta = d3.max(todas, d => d.a);
     const x = d3.scaleLinear([desde, hasta], [m.l, W - m.r]), y = d3.scaleLinear([0, 100], [h - m.b, m.t]);
-    graf.innerHTML = "";
-    items.forEach((it, i) => {
-      const {f, s, q, base} = it, nombre = it.nombre || f, ult = i === items.length - 1;
-      const caja = d3.select(graf).append("div").attr("class", "sd-panel");
-      const svg = caja.append("svg").attr("viewBox", `0 0 ${W} ${h + (ult ? 22 : 0)}`).attr("role", "group").attr("aria-label", `${nombre}: ${q}, ${base}`);
-      svg.append("circle").attr("cx", m.l + 4).attr("cy", 10).attr("r", 5).attr("fill", COLOR[f]);
-      svg.append("text").attr("class", "sd-panel-tit").attr("x", m.l + 14).attr("y", 14).text(nombre);
-      // la pregunta en una línea (cortada en el celular: entera en el cuadro del panel y en "Ver tabla") y la base debajo
-      const corta = chico ? 56 : 120, qt = svg.append("text").attr("class", "sd-panel-q").attr("x", m.l).attr("y", 30);
-      qt.text(q.length > corta ? q.slice(0, corta - 2).replace(/\s\S*$/, "") + "…" : q).append("title").text(q);
-      svg.append("text").attr("class", "sd-panel-q").attr("x", m.l).attr("y", 45).text(base);
-      [0, 50, 100].forEach(v => {
-        svg.append("line").attr("class", "sd-reja").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v));
-        svg.append("text").attr("class", "sd-eje").attr("x", m.l - 6).attr("y", y(v) + 4).attr("text-anchor", "end").text(v + "%");
-      });
-      marcas(svg.append("g"), s, x, y, f, mostrar, nombre, it.sinLinea);
-      if (ult) svg.append("g").attr("class", "sd-eje").attr("transform", `translate(0,${h + 4})`).call(d3.axisBottom(x).ticks(chico ? 4 : 8).tickFormat(d3.format("d")).tickSize(0)).call(g => g.select(".domain").remove());
-      const notas = s.filter(d => d.nota);
-      if (notas.length) caja.append("p").attr("class", "sd-notas-panel").text(notas.map(d => `* ${d.a}: ${d.nota}.`).join(" "));
+    // en el celular no entran los nombres al final de cada línea: van arriba del gráfico, cada encuesta con su color y su marca
+    graf.innerHTML = chico ? `<p class="sd-ley" aria-hidden="true">${items.map(it => `<span>${muestra(it.f, it.forma)}${esc(it.nombre || it.f)}</span>`).join("")}</p>` : "";
+    const svg = d3.select(graf).append("svg").attr("viewBox", `0 0 ${W} ${h}`).attr("role", "group")
+      .attr("aria-label", `${items.length === 1 ? "Una encuesta" : `${items.length} encuestas`} por año: ${lista(items.map(it => it.nombre || it.f))}`);
+    [0, 25, 50, 75, 100].forEach(v => {
+      svg.append("line").attr("class", "sd-reja").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v));
+      svg.append("text").attr("class", "sd-eje").attr("x", m.l - 8).attr("y", y(v) + 4).attr("text-anchor", "end").text(v + "%");
     });
+    svg.append("g").attr("class", "sd-eje").attr("transform", `translate(0,${h - m.b + 8})`).call(d3.axisBottom(x).ticks(chico ? 4 : 8).tickFormat(d3.format("d")).tickSize(0)).call(g => g.select(".domain").remove());
+    const curva = d3.line().curve(d3.curveMonotoneX).x(d => x(d.a)).y(d => y(d.v));
+    const texto = (nombre, d) => `${nombre}, ${d.a}: ${pct(d.v)}${d.m ? `, con un margen de ${puntos(d.m)}` : ""}.${d.nota ? " " + d.nota + "." : ""}`;
+    const html = (p) => `<strong>${muestra(p.it.f, p.it.forma)}${esc(p.nombre)}, ${p.d.a}</strong><span><b>${pct(p.d.v)}</b>${p.d.m ? `, margen de ${puntos(p.d.m)}` : ", sin margen"}</span>` +
+      (p.d.nota ? `<span>${esc(p.d.nota)}</span>` : "");
+    const todos = [];
+    let activo = null;
+    const apagar = () => { if (activo) activo.el.classList.remove("activo"); activo = null; cartel(graf, ""); mostrar(""); };
+    const senalar = p => { if (activo) activo.el.classList.remove("activo"); activo = p; p.el.classList.add("activo"); cartel(graf, html(p), p.px, p.py); mostrar(texto(p.nombre, p.d)); };
+    items.forEach(it => {
+      const c = COLOR[it.f], nombre = it.nombre || it.f, g = svg.append("g").attr("class", "sd-serie").attr("data-serie", nombre);
+      // la línea une las mediciones firmes: un punto hueco (una medición en duda) queda suelto, sin torcer la curva
+      const firmes = it.s.filter(d => !d.hueco);
+      if (firmes.length > 1 && !it.sinLinea) g.append("path").attr("class", "sd-linea" + (it.guiones ? " sd-guiones" : "")).attr("stroke", c).attr("d", curva(firmes));
+      g.selectAll(null).data(it.s.filter(d => d.m)).join("line").attr("class", "sd-margen").attr("stroke", c)
+        .attr("x1", d => x(d.a)).attr("x2", d => x(d.a)).attr("y1", d => y(Math.min(100, d.v + d.m))).attr("y2", d => y(Math.max(0, d.v - d.m)));
+      g.selectAll(null).data(it.s).join("path").attr("class", d => "sd-punto" + (d.hueco ? " sd-hueco" : "")).attr("d", simbolo(it.forma))
+        .attr("transform", d => `translate(${x(d.a)},${y(d.v)})`).attr("fill", d => d.hueco ? "var(--bg)" : c).attr("stroke", c)
+        .attr("tabindex", 0).attr("role", "img").attr("aria-label", d => texto(nombre, d))
+        .each(function (d) { todos.push({el: this, d, it, nombre, px: x(d.a), py: y(d.v)}); })
+        .on("focus", function () { senalar(todos.find(p => p.el === this)); }).on("blur", apagar);
+      // la aclaración, junto al punto: un asterisco, y el texto debajo del gráfico, con el nombre de la encuesta
+      g.selectAll(null).data(it.s.filter(d => d.nota)).join("text").attr("class", "sd-ast").attr("x", d => x(d.a) + 6).attr("y", d => y(d.v) - 8).text("*");
+    });
+    // el nombre de cada encuesta al final de su línea, con su última cifra, sin pisarse con las otras
+    if (!chico) {
+      const etq = items.map(it => { const u = ultimo(it.s); return {it, u, y: y(u.v) + 4}; }).sort((p, r) => p.y - r.y);
+      for (let i = 1; i < etq.length; i++) etq[i].y = Math.max(etq[i].y, etq[i - 1].y + 17);
+      for (let i = etq.length - 1; i >= 0; i--) etq[i].y = Math.min(etq[i].y, i === etq.length - 1 ? h - m.b : etq[i + 1].y - 17);
+      const xe = W - m.r + 24;
+      etq.forEach(({it, u, y: ye}) => {
+        const nombre = it.nombre || it.f;
+        svg.append("path").attr("class", "sd-lider").attr("d", `M${x(u.a) + (u.nota ? 14 : 7)},${y(u.v)}L${xe - 6},${ye - 4}`);
+        const t = svg.append("text").attr("class", "sd-etq-serie").attr("x", xe).attr("y", ye);
+        t.append("tspan").attr("class", "sd-etq-cifra").text(pct(u.v) + " ");
+        t.append("tspan").text(nombre);
+      });
+    }
+    // con el mouse o tocando: la medición más cercana, si está a menos de 40 píxeles. Con el teclado, Tab pasa por los puntos
+    svg.on("pointermove pointerdown", ev => {
+      const [px, py] = d3.pointer(ev), p = d3.least(todos, q => Math.hypot(q.px - px, q.py - py));
+      if (p && Math.hypot(p.px - px, p.py - py) < 40) senalar(p); else if (ev.type === "pointerdown" || activo) apagar();
+    }).on("pointerleave", () => { if (activo && document.activeElement !== activo.el) apagar(); });
     return {desde, hasta};
+  }
+  // ---- debajo del gráfico, a todo el ancho: qué pregunta cada encuesta y sobre qué base, y las aclaraciones de cada medición
+  function detalle(items, extra = []) {
+    const notas = items.flatMap(it => it.s.filter(d => d.nota).map(d => ({it, d}))).sort((p, r) => p.d.a - r.d.a);
+    const filas = items.map(it => `<div><dt>${muestra(it.f, it.forma)}${esc(it.nombre || it.f)}</dt><dd>${esc(it.q)}</dd><dd class="sd-base">${esc(it.base)}</dd></div>`).join("");
+    const acl = [...notas.map(({it, d}) => `<li><span class="sd-ast-m" aria-hidden="true">*</span><span><b>${esc(it.nombre || it.f)}, ${d.a}.</b> ${esc(d.nota)}.</span></li>`),
+      ...extra.map(t => `<li><span class="sd-ast-m" aria-hidden="true">*</span><span>${esc(t)}</span></li>`)].join("");
+    return (filas ? `<div class="sd-det-bloque"><h3 class="sd-det-tit">Qué pregunta cada encuesta</h3><dl class="sd-preguntas">${filas}</dl></div>` : "") +
+      (acl ? `<div class="sd-det-bloque"><h3 class="sd-det-tit">Aclaraciones</h3><ul class="sd-aclaraciones">${acl}</ul></div>` : "");
+  }
+  // ---- una línea de V-Dem con su banda, las dos suaves, y la cifra del año junto al punto: s es [[año, valor, bajo, alto]] y texto(i) da
+  // {html, plano} del año i. La capa de encima recibe el foco: las flechas pasan de año en año
+  function lineaVdem(graf, svg, s, x, y, zona, texto, mostrar) {
+    svg.append("path").attr("class", "sd-banda").attr("d", d3.area().curve(d3.curveMonotoneX).x(d => x(d[0])).y0(d => y(d[2] ?? d[1])).y1(d => y(d[3] ?? d[1]))(s));
+    svg.append("path").attr("class", "sd-linea sd-linea-vdem").attr("d", d3.line().curve(d3.curveMonotoneX).x(d => x(d[0])).y(d => y(d[1]))(s));
+    const guia = svg.append("line").attr("class", "sd-guia-v").attr("y1", zona.t).attr("y2", zona.b).attr("visibility", "hidden");
+    const marca = svg.append("circle").attr("class", "sd-marca").attr("r", 5).attr("visibility", "hidden");
+    const capa = svg.append("rect").attr("class", "sd-capa").attr("x", zona.l).attr("y", zona.t).attr("width", zona.r - zona.l).attr("height", zona.b - zona.t)
+      .attr("fill", "transparent").attr("tabindex", 0).attr("aria-label", "Valores por año: usá las flechas");
+    let i = s.length - 1;
+    const decir = () => {
+      const r = s[i], t = texto(i);
+      guia.attr("x1", x(r[0])).attr("x2", x(r[0])).attr("visibility", "visible");
+      marca.attr("cx", x(r[0])).attr("cy", y(r[1])).attr("visibility", "visible");
+      cartel(graf, t.html, x(r[0]), y(r[1]), true); mostrar(t.plano);
+    };
+    const apagar = () => { guia.attr("visibility", "hidden"); marca.attr("visibility", "hidden"); cartel(graf, ""); mostrar(""); };
+    capa.on("pointermove pointerdown", ev => { const px = d3.pointer(ev)[0]; i = d3.leastIndex(s, r => Math.abs(x(r[0]) - px)); decir(); })
+      .on("pointerleave", () => { if (document.activeElement !== capa.node()) apagar(); }).on("blur", apagar).on("focus", decir)
+      .on("keydown", ev => {
+        const paso = {ArrowLeft: -1, ArrowRight: 1}[ev.key], fin = {Home: 0, End: s.length - 1}[ev.key];
+        if (paso == null && fin == null) return;
+        ev.preventDefault(); i = fin ?? Math.max(0, Math.min(s.length - 1, i + paso)); decir();
+      });
   }
 
   // ---- las zonas: cada una contra el país en sus mismos años. zs: [{t, p, m, calc, n, pa, anios, dif}]
@@ -131,6 +208,6 @@
   }
   const notasHtml = notas => notas.map(n => `<div class="sd-nota"><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p><p class="sd-citas">${n.citas.map(([c, u]) => `<a href="${esc(u)}" rel="noopener">${esc(c)}</a>`).join("<br>")}</p></div>`).join("");
 
-  window.DatinaEncuestas = {esc, dec, pct, puntos, masMenos, yE, lista, ultimo, mayus, COLOR, ZONAS, REGIONES, bajar, formasDe, kpi, marcas, paneles,
+  window.DatinaEncuestas = {esc, dec, pct, puntos, masMenos, yE, lista, ultimo, mayus, COLOR, ZONAS, REGIONES, bajar, formasDe, kpi, cartel, grafico, detalle, lineaVdem,
     dentro, clase, zonasDe, mapaZonas, listaZonas, notaZonas, tablaRegiones, notasHtml};
 })();
