@@ -21,7 +21,21 @@ Pedido del autor del 28 de noviembre de 2026: rediseñar la navegación entera (
 - Sin datos inventados: el artículo destacado de Historias es el primero de la lista de Artículos, con su ícono, su título y su bajada. La descripción de cada herramienta y de cada parte de Historias es la pregunta de entrada de su página.
 - "Comparar provincias" no se sumó al menú Provincias: no hay una página con ese nombre. Están los tres atajos que existen (Tu provincia, Ordenar las 24 y Departamentos).
 
-## Menú Temas (28 de noviembre de 2026)
+## Menús en cajas (30 de noviembre de 2026)
+
+Pedido del autor: "portadas" de cada menú con las características de una referencia (un menú de una agencia con íconos en cuadrados, renglones y tarjetas). Se le mostraron seis direcciones por menú, después maquetó él mismo dos opciones con un generador de imágenes y eligió la primera ("es la que más me gusta"). Aprobó también los otros tres menús con el mismo estilo, con las regiones y los nombres de las cajas ("Sí, quedan así"), y pidió hacerlo en su propio PR aunque el del inglés (#200) siguiera abierto ("Hacerlo ya, aparte").
+
+- Un panel blanco del ancho del contenido. Cada grupo va en su caja, con un ícono de línea en un cuadrado celeste (`LINEA` en 03), su nombre en azul hondo y sus páginas en renglones con borde fino y › a la derecha. La página actual va en celeste (aria-current, de `datina.js`). A la derecha, una tarjeta con datos de verdad, y abajo una fila de accesos con ícono.
+- **Temas:** las cuatro cajas de `GRUPOS`, con las páginas que cuelgan de cada sección en el mismo nivel. La tarjeta de Rutas comerciales lleva el mapa del mundo (`scripts/menu_mundo.py`, un SVG fijo que arma 03 en cada armado, `sitio/img/menu-mundo.svg`) con el recorrido principal de los cinco destinos con más exportaciones del último año, y la parte de los cuatro primeros con el año, de `rutas.json`. Abajo: Datos destacados, Todos los temas, el Catálogo y Ordenar las 24. Los capítulos ya no van en este menú: quedan en cada página y en el menú del celular.
+- **Provincias:** las 24 por región estadística del INDEC (`REGIONES` en 03), con CABA junto a la región pampeana porque la región Gran Buenos Aires del INDEC parte la provincia de Buenos Aires. El ícono de cada región es el mapa con su región en azul (con `<use>`, sin repetir las formas). A la derecha, el mapa de las 24 (`provincias.geojson` simplificado), que pinta y nombra la jurisdicción que toca el mouse o el foco, y la tarjeta lleva a su página. El campo que filtraba la lista quedó solo en el menú del celular.
+- **Historias:** Historias con datos (Artículos, Laboratorio, Curiosidades), el Laboratorio con sus tres piezas (la de la Corte Suprema como `li.sub`), ocho artículos en dos columnas y, a la derecha, lo que responden tres artículos (`span.art-resp`, que escribe `texto_en_html.mjs` en cada página, también en la 404). En inglés la respuesta va vacía y la tarjeta queda con los títulos.
+- **Herramientas:** "Mapas" (Elecciones por mesa, Rutas comerciales, Migración interna) y "Encuestas y cruces" (Salud democrática, Mapa de creencias, Cruces), cada una con la pregunta de su página, la tarjeta de Elecciones por mesa con el mapa y abajo el Catálogo, Ordenar las 24 y Departamentos.
+- Cada tema va una sola vez en los menús (`prueba_navegacion.py`): por eso el Diagnóstico educativo no está en la fila de Herramientas. Las herramientas sí se repiten entre menús.
+- El menú del celular ("Menú") no cambió en este paso.
+- Contra lo decidido antes y por pedido del autor: vuelven los íconos (el 28/11 los había llamado "emojis") y las flechas ›.
+- Alto: Temas 664 píxeles, Provincias 676, Historias 657, Herramientas 612. En 1366 x 768 entran enteros. En 1081 x 768, Historias se desplaza adentro (alto máximo de `.menu-panel`).
+
+## Menú Temas (28 de noviembre de 2026, reemplazado por los menús en cajas del 30 de noviembre)
 
 - Un vidrio de verdad, más transparente que los otros menús, con un brillo arriba: deja ver la página desenfocada (el autor había pedido el vidrio el 11 de octubre de 2026). Sin desenfoque en el navegador o con transparencia reducida, blanco.
 - Los cuatro grupos con su nombre en celeste y seminegrita, cada uno en su columna. El grupo con más renglones (hoy Trabajo y economía) va en dos columnas debajo de su nombre (`_GRUPO_ANCHO` en 03).
