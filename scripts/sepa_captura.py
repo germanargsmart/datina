@@ -185,12 +185,116 @@ def ids_gba(deptos):
     return {nombres[n] for n in PARTIDOS_GBA}
 
 
-def ubicar(suc, deptos, gba):
-    """Suma a las sucursales su código INDEC, su departamento y, en Buenos Aires, su zona."""
-    suc = suc.assign(codigo_indec=suc.sucursales_provincia.str.upper().map(ISO_INDEC).fillna(""),
-                     sucursales_latitud=numero(suc.sucursales_latitud), sucursales_longitud=numero(suc.sucursales_longitud))
-    suc["codigo_depto"] = [departamento(deptos, p, la, lo) for p, la, lo in
-                           zip(suc.codigo_indec, suc.sucursales_latitud, suc.sucursales_longitud)]
+def _sin_tildes(t):
+    return str(t).strip().lower().translate(str.maketrans("áéíóúü", "aeiouu"))
+
+
+# la provincia escrita con su nombre en lugar del código ISO (pasa: "Buenos Aires"). Los nombres, de maestro-provincias.xlsx
+NOMBRE_INDEC = {_sin_tildes(n): c for n, c in {
+    "CABA": "02", "Ciudad Autónoma de Buenos Aires": "02", "Capital Federal": "02", "Buenos Aires": "06", "Catamarca": "10",
+    "Córdoba": "14", "Corrientes": "18", "Chaco": "22", "Chubut": "26", "Entre Ríos": "30", "Formosa": "34", "Jujuy": "38",
+    "La Pampa": "42", "La Rioja": "46", "Mendoza": "50", "Misiones": "54", "Neuquén": "58", "Río Negro": "62", "Salta": "66",
+    "San Juan": "70", "San Luis": "74", "Santa Cruz": "78", "Santa Fe": "82", "Santiago del Estero": "86", "Tucumán": "90",
+    "Tierra del Fuego": "94"}.items()}
+GEOREF = "https://apis.datos.gob.ar/georef/api/ubicacion"
+LOTE_GEOREF = 1000
+CERCA_KM = 10  # el mapa del sitio está simplificado (la costa puede quedar a más de 5 km). Un punto que no cae en ningún departamento (en el río, en la costa) va al más cercano si está a menos de esto
+
+
+def _km(lat, lon, a, b):
+    """Distancia aproximada en km del punto al segmento a-b (coordenadas en grados, lon y lat)."""
+    import math
+    k = math.cos(math.radians(lat))
+    px, py = lon * k, lat
+    ax, ay, bx, by = a[0] * k, a[1], b[0] * k, b[1]
+    dx, dy = bx - ax, by - ay
+    t = 0 if dx == dy == 0 else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - ax - t * dx, py - ay - t * dy) * 111.2
+
+
+def cercano(deptos, prov, lat, lon, km=CERCA_KM):
+    """El departamento de la jurisdicción más cercano al punto, si está a menos de km, o ""."""
+    margen = km / 80
+    mejor, dist = "", km
+    for id_, _, (x0, y0, x1, y1), anillos in deptos.get(prov, []):
+        if not (x0 - margen <= lon <= x1 + margen and y0 - margen <= lat <= y1 + margen):
+            continue
+        for a in anillos:
+            for p1, p2 in zip(a, a[1:] + a[:1]):
+                d = _km(lat, lon, p1, p2)
+                if d < dist:
+                    mejor, dist = id_, d
+    return mejor
+
+
+class Ubicador:
+    """Dónde está cada sucursal: la provincia y el departamento de su latitud y su longitud, según Georef (con los límites completos
+    del IGN), guardados en un archivo para no volver a preguntar. Sin Georef, con el mapa simplificado del sitio."""
+
+    def __init__(self, deptos, archivo=None, red=True):
+        self.deptos, self.archivo, self.red = deptos, archivo, red
+        self.cache = json.loads(archivo.read_text(encoding="utf-8")) if archivo and archivo.exists() else {}
+        self.consultas = 0
+
+    @staticmethod
+    def clave(lat, lon):
+        return f"{lat:.6f},{lon:.6f}"
+
+    def preparar(self, puntos):
+        """Pregunta a Georef por los puntos que no están en el archivo."""
+        faltan = sorted({self.clave(la, lo) for la, lo in puntos if la == la and lo == lo and not (la == 0 and lo == 0)} - set(self.cache))
+        if not faltan or not self.red:
+            return
+        for i in range(0, len(faltan), LOTE_GEOREF):
+            lote = faltan[i:i + LOTE_GEOREF]
+            cuerpo = json.dumps({"ubicaciones": [{"lat": float(k.split(",")[0]), "lon": float(k.split(",")[1]), "aplanar": True,
+                                                  "campos": "provincia.id,departamento.id"} for k in lote]}).encode()
+            for intento in range(4):  # Georef contesta 429 si se le pide mucho seguido
+                try:
+                    req = urllib.request.Request(GEOREF, data=cuerpo, headers={**AGENTE, "Content-Type": "application/json"})
+                    with urllib.request.urlopen(req, timeout=120) as r:
+                        resultados = json.load(r)["resultados"]
+                    break
+                except Exception as e:  # noqa: BLE001
+                    print(f"  Georef, intento {intento + 1}: {e}")
+                    resultados = None
+                    time.sleep(10 * (intento + 1))
+            if resultados is None:
+                print("  Georef no contestó: esas sucursales se ubican con el mapa del sitio y se vuelve a preguntar la próxima vez")
+                return
+            for k, r in zip(lote, resultados):
+                u = r.get("ubicacion") or {}
+                self.cache[k] = [u.get("provincia_id") or "", u.get("departamento_id") or ""]
+            self.consultas += len(lote)
+            time.sleep(1)
+        if self.archivo:
+            self.archivo.write_text(json.dumps(self.cache, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+
+    def donde(self, prov_informada, lat, lon):
+        """(provincia, departamento, cómo): Georef, o el mapa del sitio dentro de la provincia informada, o nada."""
+        if not (lat == lat and lon == lon) or (lat == 0 and lon == 0):
+            return prov_informada, "", "sin_ubicacion"
+        prov, depto = self.cache.get(self.clave(lat, lon), ["", ""])
+        if prov and depto:
+            return prov, depto, "georef"
+        if prov_informada:
+            d = departamento(self.deptos, prov_informada, lat, lon) or cercano(self.deptos, prov_informada, lat, lon)
+            return prov_informada, d, "mapa" if d else "fuera"
+        return prov or "", "", "fuera"
+
+
+def ubicar(suc, ubicador, gba):
+    """Suma a las sucursales su código INDEC, su departamento y, en Buenos Aires, su zona.
+    La provincia es la de su ubicación cuando se la conoce (las cadenas a veces informan otra, o ninguna), y si no, la informada."""
+    suc = suc.assign(sucursales_latitud=numero(suc.sucursales_latitud), sucursales_longitud=numero(suc.sucursales_longitud))
+    informada = suc.sucursales_provincia.str.upper().map(ISO_INDEC)
+    informada = informada.fillna(suc.sucursales_provincia.map(lambda t: NOMBRE_INDEC.get(_sin_tildes(t), ""))).fillna("")
+    ubicador.preparar(zip(suc.sucursales_latitud, suc.sucursales_longitud))
+    donde = [ubicador.donde(p, la, lo) for p, la, lo in zip(informada, suc.sucursales_latitud, suc.sucursales_longitud)]
+    suc["provincia_informada"] = informada
+    suc["codigo_indec"] = [d[0] for d in donde]
+    suc["codigo_depto"] = [d[1] for d in donde]
+    suc["ubicada_con"] = [d[2] for d in donde]
     suc["zona"] = ""
     ba = suc.codigo_indec.eq("06") & suc.codigo_depto.ne("")
     suc.loc[ba, "zona"] = suc.loc[ba, "codigo_depto"].map(lambda d: "gba" if d in gba else "resto")
@@ -236,9 +340,10 @@ def fecha_de(ruta):
     return fechas.pop()
 
 
-def leer_dia(ruta, deptos, gba, medir_sucursales=None):
+def leer_dia(ruta, ubicador, gba, por_sucursal=False):
     """Lee el ZIP de un día. Devuelve un dict con la fecha, las filas crudas, las tablas y la cobertura.
-    medir_sucursales: una carpeta donde escribir, medir y borrar la tabla por sucursal (para saber cuánto pesaría guardarla)."""
+    por_sucursal: devolver también la tabla por sucursal (un precio por producto y sucursal), que no se sube: queda en la computadora
+    para poder rehacer el resumen si cambia cómo se ubican las sucursales."""
     fecha = fecha_de(ruta)
     z = zipfile.ZipFile(ruta)
     internos = sorted((i for i in z.infolist() if i.filename.lower().endswith(".zip")), key=orden_archivo)
@@ -257,7 +362,7 @@ def leer_dia(ruta, deptos, gba, medir_sucursales=None):
             continue
         com, suc, prod, crudas = leido
         filas += crudas
-        suc = ubicar(suc, deptos, gba)
+        suc = ubicar(suc, ubicador, gba)
         pr, pd_, desc, ps = resumir(suc, prod)
         validas = len(prod) - desc
         descartadas += desc + (crudas - len(prod))
@@ -272,7 +377,7 @@ def leer_dia(ruta, deptos, gba, medir_sucursales=None):
         productos.append(pd_.assign(_orden=orden))
         sucursales.append(suc.assign(_orden=orden))
         comercios.append(com.assign(_orden=orden))
-        if medir_sucursales is not None:
+        if por_sucursal:
             sueltos.append(ps.assign(_orden=orden))
     z.close()
 
@@ -291,14 +396,8 @@ def leer_dia(ruta, deptos, gba, medir_sucursales=None):
     productos = unir(productos, ["id_comercio", "id_producto"])
     sucursales = unir(sucursales, ["id_comercio", "id_bandera", "id_sucursal"])
     comercios = unir(comercios, ["id_comercio", "id_bandera"])
-    bytes_sucursal = None
-    if medir_sucursales is not None and sueltos:
-        d = unir(sueltos, ["id_comercio", "id_bandera", "id_sucursal", "id_producto"])
-        prueba = pathlib.Path(medir_sucursales) / f"medida_{fecha}.parquet"
-        d.to_parquet(prueba, index=False, compression="zstd")
-        bytes_sucursal = prueba.stat().st_size
-        prueba.unlink()
-        del d, sueltos
+    tabla_sucursal = unir(sueltos, ["id_comercio", "id_bandera", "id_sucursal", "id_producto"]) if por_sucursal and sueltos else None
+    del sueltos
     por_prov = {}
     if len(sucursales):
         for cod, s in sucursales[sucursales.codigo_indec.ne("")].groupby("codigo_indec"):
@@ -316,10 +415,13 @@ def leer_dia(ruta, deptos, gba, medir_sucursales=None):
                  "productos_ean": int(precios.es_ean.sum()) if len(precios) else 0,
                  "provincias_sin_codigo": sin_prov, "comercios_repetidos": repetidos, "alertas": alertas,
                  "por_jurisdiccion": por_prov, "por_archivo": por_archivo}
-    if bytes_sucursal is not None:
-        cobertura["bytes_tabla_por_sucursal"] = bytes_sucursal
+    if len(sucursales):
+        cobertura["sucursales_ubicadas_con"] = {k: int(v) for k, v in sucursales.ubicada_con.value_counts().sort_index().items()}
+        otra = sucursales[sucursales.provincia_informada.ne("") & sucursales.codigo_indec.ne(sucursales.provincia_informada)]
+        cobertura["provincia_por_ubicacion"] = int(len(otra))
+        cobertura["provincia_sin_informar_ubicada"] = int((sucursales.provincia_informada.eq("") & sucursales.codigo_indec.ne("")).sum())
     return {"fecha": fecha, "filas": filas, "precios": precios, "productos": productos, "sucursales": sucursales,
-            "comercios": comercios, "cobertura": cobertura}
+            "comercios": comercios, "cobertura": cobertura, "por_sucursal": tabla_sucursal}
 
 
 def recursos():
@@ -375,13 +477,16 @@ def escribir(dia, salida):
     parcial.mkdir(exist_ok=True)
     for nombre in ARCHIVOS:
         dia[nombre].to_parquet(parcial / f"{nombre}_{f}.parquet", index=False, compression="zstd")
+    if dia.get("por_sucursal") is not None:
+        dia["por_sucursal"].to_parquet(parcial / f"por_sucursal_{f}.parquet", index=False, compression="zstd")
     with open(parcial / f"cobertura_{f}.json", "w", encoding="utf-8", newline="\n") as fh:
         json.dump(dia["cobertura"], fh, ensure_ascii=False, indent=1, sort_keys=True)
         fh.write("\n")
     for archivo in parcial.iterdir():
         archivo.replace(salida / archivo.name)
     parcial.rmdir()
-    return [salida / f"{n}_{f}.parquet" for n in ARCHIVOS] + [salida / f"cobertura_{f}.json"]
+    escritos = [salida / f"{n}_{f}.parquet" for n in ARCHIVOS] + [salida / f"cobertura_{f}.json"]
+    return escritos + ([salida / f"por_sucursal_{f}.parquet"] if dia.get("por_sucursal") is not None else [])
 
 
 def main(argv=None):
@@ -390,13 +495,16 @@ def main(argv=None):
     ap.add_argument("--ya", type=pathlib.Path, help="fechas ya guardadas, una por línea")
     ap.add_argument("--solo", action="append", choices=DIAS, help="solo estos días (para probar)")
     ap.add_argument("--zip", action="append", type=pathlib.Path, help="ZIP de la computadora en lugar de bajarlos")
-    ap.add_argument("--medir-sucursales", action="store_true", help="medir cuánto pesaría guardar la tabla por sucursal")
+    ap.add_argument("--por-sucursal", action="store_true", help="guardar también la tabla por sucursal (no se sube)")
+    ap.add_argument("--ubicaciones", type=pathlib.Path, help="archivo donde guardar lo que contesta Georef de cada sucursal")
+    ap.add_argument("--sin-georef", action="store_true", help="ubicar las sucursales solo con el mapa del sitio (sin red)")
     ap.add_argument("--referencia", type=pathlib.Path, help="carpeta con coberturas de días anteriores, para el control de filas")
     a = ap.parse_args(argv)
     a.salida.mkdir(parents=True, exist_ok=True)
     ya = set(a.ya.read_text(encoding="utf-8").split()) if a.ya and a.ya.exists() else set()
     deptos = cargar_departamentos()
     gba = ids_gba(deptos)
+    ubicador = Ubicador(deptos, a.ubicaciones, red=not a.sin_georef)
     leidos, fallas, alertas = [], [], []
     with tempfile.TemporaryDirectory(prefix="sepa_") as tmp:
         fuentes = [(p.stem, p, None, None) for p in a.zip] if a.zip else [r for r in recursos() if not a.solo or r[0] in a.solo]
@@ -418,7 +526,7 @@ def main(argv=None):
                     print(f"  {fecha}: ya guardado", flush=True)
                     continue
                 t0 = time.time()
-                dia = leer_dia(ruta, deptos, gba, medir_sucursales=tmp if a.medir_sucursales else None)
+                dia = leer_dia(ruta, ubicador, gba, por_sucursal=a.por_sucursal)
                 archivos = escribir(dia, a.salida)
                 cob = dia["cobertura"]
                 leidos.append({"nombre": nombre, "fecha": fecha, "filas": dia["filas"], "archivos": archivos})
@@ -426,7 +534,7 @@ def main(argv=None):
                 peso = sum(p.stat().st_size for p in archivos)
                 print(f"  {fecha}: {dia['filas']:,} filas, {cob['precios']:,} precios, {cob['comercios']} comercios, "
                       f"{cob['sucursales']:,} sucursales, {peso / 1e6:.1f} MB"
-                      + (f", la tabla por sucursal pesaría {cob['bytes_tabla_por_sucursal'] / 1e6:.1f} MB" if "bytes_tabla_por_sucursal" in cob else "")
+                      + f", ubicadas: {cob.get('sucursales_ubicadas_con', {})}"
                       + f" en {time.time() - t0:.0f} s", flush=True)
                 del dia
             except Exception as e:  # noqa: BLE001 (cualquier error de un día queda anotado y la corrida sigue)

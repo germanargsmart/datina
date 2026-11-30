@@ -7,6 +7,8 @@ Qué hace:
 1. Pregunta a GitHub (con gh, la sesión del autor) qué días ya están en las releases sepa-AAAA-Www: los que tienen su cobertura_<fecha>.json.
 2. Corre scripts/sepa_captura.py, que baja del portal solo los días que faltan, a la carpeta local (CARPETA/captura). Esa carpeta queda
    como copia de todo lo capturado.
+   Guarda además, solo ahí, la tabla por sucursal (por_sucursal_<fecha>.parquet, unos 45 MB por día) y lo que contestó Georef de cada
+   sucursal (ubicaciones.json), para no volver a preguntarlo.
 3. Sube a la release de su semana cada día de la carpeta local que todavía no esté en GitHub (la cobertura al final).
 4. Con --registro, anota todo en CARPETA/registros/<fecha>_<hora>.log (la tarea corre con pythonw, sin consola).
 
@@ -111,7 +113,9 @@ def main(argv=None):
     locales = {f.stem.removeprefix("cobertura_") for f in captura.glob("cobertura_*.json")}
     ya = a.carpeta / "ya.txt"
     ya.write_text("\n".join(sorted(locales | (subidas or set()))) + "\n", encoding="utf-8")
-    codigo |= sc.main(["--salida", str(captura), "--ya", str(ya), "--referencia", str(captura)])
+    # la tabla por sucursal queda solo acá (no se sube): sirve para rehacer el resumen si cambia cómo se ubican las sucursales
+    codigo |= sc.main(["--salida", str(captura), "--ya", str(ya), "--referencia", str(captura), "--por-sucursal",
+                       "--ubicaciones", str(a.carpeta / "ubicaciones.json")])
     if subidas is None or a.sin_subir:
         return codigo
     faltan = sorted({f.stem.removeprefix("cobertura_") for f in captura.glob("cobertura_*.json")} - subidas)

@@ -111,7 +111,7 @@ with tempfile.TemporaryDirectory() as tmp:
     dia(t / "viernes.zip", "2026-11-27", [("sepa_1_comercio-sepa-4_2026-11-27_09-05-10.zip", comercio4())])
 
     salida = t / "salida"
-    codigo = sc.main(["--salida", str(salida), "--zip", str(t / "domingo.zip"), "--zip", str(t / "sabado.zip"),
+    codigo = sc.main(["--sin-georef", "--salida", str(salida), "--zip", str(t / "domingo.zip"), "--zip", str(t / "sabado.zip"),
                       "--zip", str(t / "viernes.zip")])
     control(codigo == 1, "un día corto deja la corrida en rojo")
     control(not (salida / "precios_2026-11-27.parquet").exists(), "el día corto no se guarda")
@@ -163,20 +163,20 @@ with tempfile.TemporaryDirectory() as tmp:
     # un día ya guardado se cuenta para el control de filas pero no se vuelve a escribir
     otra = t / "otra"
     (t / "ya.txt").write_text("2026-11-29\n", encoding="utf-8")
-    codigo = sc.main(["--salida", str(otra), "--ya", str(t / "ya.txt"), "--zip", str(t / "domingo.zip"), "--zip", str(t / "sabado.zip")])
+    codigo = sc.main(["--sin-georef", "--salida", str(otra), "--ya", str(t / "ya.txt"), "--zip", str(t / "domingo.zip"), "--zip", str(t / "sabado.zip")])
     control(codigo == 0 and not (otra / "precios_2026-11-29.parquet").exists() and (otra / "precios_2026-11-28.parquet").exists(),
             "un día ya guardado no se vuelve a escribir")
 
     # dos archivos con la misma fecha: no se guarda ninguno de los dos
     otra2 = t / "otra2"
-    codigo = sc.main(["--salida", str(otra2), "--zip", str(t / "domingo.zip"), "--zip", str(t / "domingo.zip")])
+    codigo = sc.main(["--sin-georef", "--salida", str(otra2), "--zip", str(t / "domingo.zip"), "--zip", str(t / "domingo.zip")])
     control(codigo == 1 and not list(otra2.glob("precios_*")), "dos días con la misma fecha frenan")
 
     # un comercio que pierde casi todas sus filas: el día se guarda, pero la corrida queda en rojo
     dia(t / "lunes.zip", "2026-11-23", [("sepa_1_comercio-sepa-8_2026-11-23_09-05-10.zip", comercio8()),
                                         ("sepa_1_comercio-sepa-4_2026-11-23_09-05-10.zip", comercio4())])
     otra3 = t / "otra3"
-    codigo = sc.main(["--salida", str(otra3), "--zip", str(t / "lunes.zip")])
+    codigo = sc.main(["--sin-georef", "--salida", str(otra3), "--zip", str(t / "lunes.zip")])
     cob = json.loads((otra3 / "cobertura_2026-11-23.json").read_text(encoding="utf-8"))
     control(codigo == 1 and (otra3 / "precios_2026-11-23.parquet").exists() and len(cob["alertas"]) == 1,
             "un comercio que pierde más de la mitad de sus filas deja la corrida en rojo y se guarda igual")
@@ -184,15 +184,37 @@ with tempfile.TemporaryDirectory() as tmp:
     # un ZIP roto no frena a los demás días
     (t / "martes.zip").write_bytes(b"no es un zip")
     otra4 = t / "otra4"
-    codigo = sc.main(["--salida", str(otra4), "--zip", str(t / "martes.zip"), "--zip", str(t / "sabado.zip")])
+    codigo = sc.main(["--sin-georef", "--salida", str(otra4), "--zip", str(t / "martes.zip"), "--zip", str(t / "sabado.zip")])
     control(codigo == 1 and (otra4 / "precios_2026-11-28.parquet").exists() and not list(otra4.glob(".parcial_*")),
             "un día roto no frena a los demás ni deja nada a medio escribir")
 
-    # la tabla por sucursal se mide y no se guarda
+    # la tabla por sucursal, si se pide
     otra5 = t / "otra5"
-    sc.main(["--salida", str(otra5), "--zip", str(t / "sabado.zip"), "--medir-sucursales"])
-    cob = json.loads((otra5 / "cobertura_2026-11-28.json").read_text(encoding="utf-8"))
-    control(cob.get("bytes_tabla_por_sucursal", 0) > 0 and not list(otra5.glob("medida_*")), "la tabla por sucursal se mide y no queda")
+    sc.main(["--sin-georef", "--salida", str(otra5), "--zip", str(t / "sabado.zip"), "--por-sucursal"])
+    ps = pd.read_parquet(otra5 / "por_sucursal_2026-11-28.parquet")
+    control(len(ps) == 5 and set(ps.id_sucursal) == {"1", "2", "3", "289"}, "la tabla por sucursal: un precio por producto y sucursal")
+
+    # la ubicación: con lo que contestó Georef (guardado en el archivo, sin red) y, sin eso, con el mapa del sitio
+    ubic = t / "ubicaciones.json"
+    ubic.write_text(json.dumps({"-36.610397,-64.281612": ["42", "42021"], "-31.418132,-64.192626": ["14", "14014"]}), encoding="utf-8")
+    com9 = csv(ENC_COM, ["9|1|30000000009|Nueve S.A.|Nueve|http://x|2026-11-29T09:30:00-03:00|1.0"])
+    suc9 = csv(ENC_SUC, ["9|1|1|Santa Rosa|Super|X|1|-36.610397|-64.281612||||La Pampa|AR-B|08:00 a 22:00",
+                         "9|1|2|Córdoba|Super|X|1|-31.418132|-64.192626||||CORDOBA||08:00 a 22:00",
+                         "9|1|3|Olivos|Super|X|1|-34.505|-58.470||||Olivos|Buenos Aires|08:00 a 22:00",
+                         "9|1|4|Sin nada|Super|X|1||||||||08:00 a 22:00"])
+    prod9 = csv(ENC_PROD, [f"9|1|{i}|7790895006418|1|Coca Cola x 3 Lt|3|L|COCA COLA|{6000 + i}|2000|1|L||||" for i in range(1, 5)])
+    dia(t / "jueves.zip", "2026-11-26", [("sepa_1_comercio-sepa-9_2026-11-26_09-05-10.zip", interno(com9, suc9, prod9))])
+    otra7 = t / "otra7"
+    sc.main(["--sin-georef", "--salida", str(otra7), "--zip", str(t / "jueves.zip"), "--ubicaciones", str(ubic)])
+    s9 = pd.read_parquet(otra7 / "sucursales_2026-11-26.parquet").set_index("id_sucursal")
+    control(s9.loc["1", "codigo_indec"] == "42" and s9.loc["1", "provincia_informada"] == "06",
+            "una sucursal que dice Buenos Aires pero está en La Pampa va a La Pampa")
+    control(s9.loc["2", "codigo_indec"] == "14" and s9.loc["2", "codigo_depto"] == "14014", "una sucursal sin provincia se ubica por sus coordenadas")
+    control(s9.loc["3", "codigo_indec"] == "06" and s9.loc["3", "zona"] == "gba" and s9.loc["3", "ubicada_con"] == "mapa",
+            "la provincia escrita con su nombre, y un punto en la costa de Olivos va al partido más cercano (Gran Buenos Aires)")
+    control(s9.loc["4", "codigo_indec"] == "" and s9.loc["4", "ubicada_con"] == "sin_ubicacion", "sin provincia ni coordenadas no entra")
+    cob = json.loads((otra7 / "cobertura_2026-11-26.json").read_text(encoding="utf-8"))
+    control(cob["provincia_por_ubicacion"] == 1 and cob["provincia_sin_informar_ubicada"] == 1, "la cobertura cuenta las provincias corregidas")
 
     # la referencia: un solo día nuevo se compara con las coberturas de los días ya guardados
     ref = t / "ref"
@@ -200,9 +222,9 @@ with tempfile.TemporaryDirectory() as tmp:
     for f in ("2026-11-20", "2026-11-21"):
         (ref / f"cobertura_{f}.json").write_text(json.dumps({"fecha": f, "filas_productos": 100}), encoding="utf-8")
     otra6 = t / "otra6"
-    codigo = sc.main(["--salida", str(otra6), "--zip", str(t / "viernes.zip"), "--referencia", str(ref)])
+    codigo = sc.main(["--sin-georef", "--salida", str(otra6), "--zip", str(t / "viernes.zip"), "--referencia", str(ref)])
     control(codigo == 1 and not list(otra6.glob("precios_*")), "un día nuevo y corto frente a los ya guardados no se guarda")
-    codigo = sc.main(["--salida", str(otra6), "--zip", str(t / "viernes.zip")])
+    codigo = sc.main(["--sin-georef", "--salida", str(otra6), "--zip", str(t / "viernes.zip")])
     control(codigo == 0 and (otra6 / "precios_2026-11-27.parquet").exists(), "sin referencia, un solo día no tiene con qué compararse")
 
 # el código de cada provincia: 24 distintos, los del INDEC
