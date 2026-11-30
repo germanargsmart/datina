@@ -18,6 +18,8 @@ const per = (s, corto = false) => {
   s = String(s).trim();
   let m;
   if (/^\d{4}(\/\d{2})?$/.test(s)) return s;
+  // dos años o dos temporadas ("2012 a 2014", "2022/23 a 2025/26")
+  if ((m = s.match(/^(\d{4}(?:\/\d{2})?) a (\d{4}(?:\/\d{2})?)$/))) return `${m[1]} through ${m[2]}`;
   if ((m = s.match(new RegExp(`^(\\d{1,2}) de ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[2])]} ${+m[1]}, ${m[3]}`;
   if ((m = s.match(new RegExp(`^${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} ${m[2]}`;
   if ((m = s.match(new RegExp(`^${MES} a ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} through ${MES_EN[MES_ES.indexOf(m[2])]} ${m[3]}`;
@@ -44,6 +46,8 @@ const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Ai
 // las palabras fijas (la interfaz, los encabezados de "Ver tabla", los textos de las tablas y la comparación con la OCDE) están en
 // scripts/en/textos.json: 03 las escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como
 // en tr() de datina.js
+// "columnas_ficha": el nombre de una columna en la tabla de una ficha, cuando no es el de todo el sitio ("casos" son "Responses" en la rotación)
+const COL_FICHA = "__COL_FICHA__";
 const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", NAC = "__NACIONALIDADES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__", DIST = "__DIST__";
 const falta = (que, s) => { throw new Error(`datina, inglés: falta "${s}" en "${que}" de scripts/en/textos.json`); };
 // los encabezados con un año o un período adentro ("promedio_2011") van por patrón, con su forma en inglés ("columnas_patrones" de
@@ -89,7 +93,7 @@ window.EN = {
   // un trimestre que el resumen da como [año, trimestre]
   trim: (t, corto = false) => trimestre(t[1], t[0], corto),
   // el encabezado de una columna de "Ver tabla"
-  col: c => { if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
+  col: (c, ficha) => { if (COL_FICHA[ficha]?.[c]) return COL_FICHA[ficha][c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
   // el texto de una celda: los nombres de lugares con su nombre en inglés, los trimestres ("2T2016"), los códigos y los números como
   // están, y lo demás de "valores"
   celda: (c, v) => /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
@@ -117,6 +121,8 @@ window.EN = {
     // "La 3.ª cifra más alta de las 24 jurisdicciones" (puestoTxt en datina.js)
     puestoTxt: (orden, n) => `${orden === 1 ? "The highest figure" : orden === n ? "The lowest figure" : orden <= n / 2 ? `The ${ordinalP(orden)}-highest figure`
       : `The ${ordinalP(n - orden + 1)}-lowest figure`} among the ${n} jurisdictions${n < 24 ? " with data" : ""}`,
+    // las temporadas juntas en el selector del dengue (dgJuntas en datina.js)
+    dgJuntas: () => `${R.dengue.prov_desde} through ${R.dengue.temp} combined`,
     // el estado de la portada: cuántas fichas, jurisdicciones y artículos
     estado: (fichas, arts) => [`${fichas} charts`, "24 jurisdictions", `${arts} articles`],
     // la aclaración de una provincia con un dato distorsionado (notaDist en datina.js, datos/manual/distorsiones.json): "distorsiones" de

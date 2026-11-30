@@ -6,6 +6,10 @@
 // y en el carrusel de la portada.
 (() => {
 const {per, nom, mes, trim} = EN;
+// las causas de muerte dichas en una oración (CM_FRASE en datina.js): las leen la cifra destacada y el texto de la ficha de Salud
+EN.cmFrase = {circulatorias: "heart and circulatory diseases", tumores: "tumors", respiratorias: "respiratory diseases",
+  infecciosas: "infectious and parasitic diseases", covid: "COVID-19", endocrinas: "diabetes and other endocrine and metabolic diseases",
+  digestivas: "digestive diseases", externas: "external causes"};
 // la cifra destacada (CLAVE en datina.js): [cifra, texto completo, leyenda corta]
 EN.anotar("CLAVE", () => {
   const em = R.empleo, SA = R.salarios, INF = R.informalidad, DSO = R.desocupacion, DS = R.desempleo, nv = R.nuevos, RO = R.rotacion;
@@ -51,6 +55,30 @@ EN.anotar("CLAVE", () => {
       "according to CONARE, Argentina's National Commission for Refugees", `applications in ${R.migraciones.refugio.anio}, according to CONARE`],
     "f-extranjeros": [n1(R.nuevos.xt_pais), `people born in another country with an Argentine ID card per 100 residents, ${per(R.nuevos.xt_corte)}`,
       "per 100 residents nationwide"],
+    // Salud (etapa 2). Las fichas de suicidio y de muertes violentas no llevan cifra destacada
+    "f-distancia-hospital": [n1(R.distancia_hospital.pais), `km or more, in a straight line, separate half of the country's rural schools from ` +
+      `the nearest public hospital with inpatient care, as of ${per(R.distancia_hospital.fecha)}`,
+      `km, the median distance from rural schools to the nearest public hospital, ${per(R.distancia_hospital.fecha)}`],
+    "f-hospitales": [n1(R.establecimientos.pais), `public hospitals with inpatient care per 100,000 residents nationwide in ${per(R.establecimientos.fecha)}`,
+      `public hospitals with inpatient care per 100,000 residents, ${per(R.establecimientos.fecha)}`],
+    "f-medicos": [n1(R.medicos.pais), `active doctors per 10,000 residents nationwide at the end of ${R.medicos.anio}`,
+      `active doctors per 10,000 residents, ${R.medicos.anio}`],
+    "f-mortalidad": [n1(R.mortalidad.tasa), `deaths of children under 1 per 1,000 live births in ${R.mortalidad.anio}. In ${R.mortalidad.anio - 1}, ` +
+      `${n1(R.mortalidad.tasa_prev)}`, `per 1,000 live births nationwide in ${R.mortalidad.anio}. In ${R.mortalidad.anio - 1}, ${n1(R.mortalidad.tasa_prev)}`],
+    "f-transito": [n1(R.transito.max_v), `traffic deaths per 100,000 residents a year in ${EN.lista(R.transito.max.map(nom))} from ${R.transito.desde} ` +
+      `to ${R.transito.hasta}, ${R.transito.max.length > 1 ? "the highest rates" : "the highest rate"}`,
+      `traffic deaths per 100,000 residents a year in ${EN.lista(R.transito.max.map(nom))}, ${R.transito.max.length > 1 ? "the highest rates" : "the highest rate"}`],
+    ...(() => {
+      const CM = R.causas_muerte, g = CM.grupos.filter(x => EN.cmFrase[x.k]).sort((a, b) => b.pct - a.pct)[0];
+      return {"f-causas-muerte": [pct(g.pct), `of deaths nationwide from ${CM.desde} to ${CM.hasta} were caused by ${EN.cmFrase[g.k]}, the leading cause`,
+        `of deaths nationwide, from ${EN.cmFrase[g.k]}, the leading cause`]};
+    })(),
+    "f-cobertura": [pct(nv.censo.sin_cobertura), "of people had no health insurance or government health plan in the 2022 census",
+      "of people nationwide had no health insurance or government health plan in the 2022 census"],
+    "f-dengue": [fDg(R.dengue.pais_100000_juntas), `confirmed dengue cases per 100,000 residents nationwide in the ${R.dengue.prov_desde} through ` +
+      `${R.dengue.temp} seasons combined`, "dengue cases per 100,000 residents nationwide"],
+    "f-vacunas": [String(R.vacunas.bajo95_1), `of the 24 jurisdictions gave the first dose of the MMR vaccine to less than 95% of 1-year-olds in ` +
+      `${R.vacunas.anio}`, "of the 24 jurisdictions, below 95% for the first dose"],
     // las de los datos destacados de la portada (paso 5): sus fichas todavía no están en inglés, pero su cifra sí
     "f-nacimientos": [n0(R.nacimientos.n_ult), `births were registered in Argentina in ${R.nacimientos.anio_ult}`, `births in Argentina in ${R.nacimientos.anio_ult}`],
     "f-homicidios": [n1(R.seguridad.hom_tasa), `victims of intentional homicide per 100,000 residents in ${R.seguridad.anio}`,
@@ -88,6 +116,11 @@ EN.anotar("INDP", () => {
     // Migraciones (etapa 2)
     "f-nacidos-otro-pais|pct_otro_pais": {lab: "Born in another country", det: "% of the population in private households, 2022 census"},
     "f-migracion-interna|pct_otra_provincia": {lab: "Born in another province", det: "% of the population in private households, 2022 census"},
+    // Salud (etapa 2)
+    "f-causas-muerte|tasa_total": {lab: "Age-adjusted mortality", det: `deaths per 100,000 residents a year, adjusted for the population's ` +
+      `age structure, average for ${R.causas_muerte.desde} to ${R.causas_muerte.hasta}`},
+    "f-cobertura|sin_cobertura": {lab: "No health coverage", det: "% of people without health insurance or a government health plan, 2022 census"},
+    "f-vacunas|dosis1": {lab: "MMR vaccine", det: `% of 1-year-olds given the first dose, ${R.vacunas.anio}`},
     // los de la tarjeta del mapa de la portada (paso 5)
     "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
     "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
@@ -104,6 +137,13 @@ EN.anotar("EXTRA", () => {
     "x-vejez": ["f-envejecimiento", n1(EV.hoy), `people 65 and older per 100 people ages 15 to 64 in ${EV.anio}. By ${EV.anio_fin}, there will be ${n1(EV.fin)}`],
     "x-primer-pais": ["f-nacidos-otro-pais", pct(R.migraciones.censo.paises[0][2]), "of people born abroad who were living in Argentina in 2022 " +
       `had been born in ${EN.art(EN.val(R.migraciones.censo.paises[0][0]))}`],
+    // Salud (etapa 2)
+    "x-ev-brecha": ["f-esperanza", `${n1(R.nuevos.ev_m - R.nuevos.ev_v)} years`, `is how much longer women's life expectancy at birth was ` +
+      `than men's: ${n1(R.nuevos.ev_m)} versus ${n1(R.nuevos.ev_v)} years in ${R.nuevos.ev_anio}`],
+    "x-mi-reducibles": ["f-causas-infantiles", pct(R.mi_causas.reducibles.neonatal), `of deaths of babies under 28 days old in ` +
+      `${R.mi_causas.reducibles.anio} were reducible with timely prevention, diagnosis or treatment`],
+    "x-mi-inicio": ["f-mortalidad", n1(R.mortalidad.tasa_inicio), `deaths of children under 1 per 1,000 live births in ${R.mortalidad.anio_inicio}. ` +
+      `In ${R.mortalidad.anio}, ${n1(R.mortalidad.tasa)}`],
     "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors for each ANSES retirement or survivor benefit in ${JU.mes ? mes(JU.mes) + " " : ""}${JU.anio}. ` +
       `In ${JU.max_anio}, there were ${n2(JU.max)}`],
   };
@@ -124,5 +164,11 @@ EN.anotar("SERIE_CIFRA", () => ({
   "f-salarios": `Average gross monthly salary, pesos, ${per(R.salarios.mes)}`,
   "f-empleo": "Registered private-sector employees per 100 residents",
   "f-exportaciones": "US dollars exported per resident",
+  // Salud (etapa 2)
+  "f-esperanza": `Life expectancy at birth, years, ${R.nuevos.ev_anio}`,
+  "f-transito": `Traffic deaths per 100,000 residents a year, ${R.transito.desde} to ${R.transito.hasta}`,
+  "f-causas-muerte": `Deaths per 100,000 residents a year, age-adjusted, ${R.causas_muerte.desde} to ${R.causas_muerte.hasta}`,
+  "x-ev-brecha": `Years by which women's life expectancy exceeds men's, ${R.nuevos.ev_anio}`,
+  "f-mortalidad": `Infant mortality per 1,000 live births, average for ${per(R.mortalidad.tri_act)}`,
 }));
 })();

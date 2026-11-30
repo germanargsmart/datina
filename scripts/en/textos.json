@@ -196,6 +196,88 @@
           "How many were born abroad?"
         ]
       ]
+    },
+    "salud": {
+      "titulo": "Health",
+      "descripcion": "Health: How long do people live in each province, and what do they die of? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-esperanza",
+        "f-causas-muerte",
+        "f-transito",
+        "f-mortalidad",
+        "f-causas-infantiles",
+        "f-cobertura",
+        "f-dengue",
+        "f-vacunas",
+        "f-medicos",
+        "f-hospitales",
+        "f-distancia-hospital",
+        "f-muertes",
+        "f-suicidio",
+        "f-suicidio-prov",
+        "f-edad"
+      ],
+      "resumen": [
+        "nuevos.ev_anio",
+        "causas_muerte",
+        "transito",
+        "mortalidad",
+        "mi_causas",
+        "cobertura_tipo",
+        "dengue",
+        "vacunas",
+        "medicos",
+        "establecimientos",
+        "distancia_hospital",
+        "suicidio",
+        "femicidios"
+      ],
+      "js": [
+        "LEAD.distancia-hospital",
+        "LEAD.hospitales",
+        "LEAD.medicos",
+        "TX.transito",
+        "TX.transito-serie",
+        "TX.causas-muerte",
+        "TX.suicidio",
+        "TX.suicidio-prov",
+        "TX.edad",
+        "TX.muertes",
+        "TX.mortalidad",
+        "TX.dengue",
+        "TX.dengue-serie",
+        "TX.vacunas",
+        "TX.vacunas-2",
+        "TX.vacunas-serie",
+        "TX.esperanza",
+        "TX.cobertura"
+      ],
+      "textos": [
+        [
+          "faad1291",
+          "How long do people live in each province, and what do they die of?"
+        ],
+        [
+          "75fabb9b",
+          "Life expectancy and infant mortality are two common measures for comparing the health of a population. They depend on the health system and also on living conditions. Vaccination and dengue epidemics show another side of prevention. Deaths from external causes, such as traffic crashes, homicides and suicides, point to problems that can be prevented."
+        ],
+        [
+          "d3a276f0",
+          "If you are going through a difficult time, you can ask for help."
+        ],
+        [
+          "62f5a12f",
+          "The Centro de Asistencia al Suicida, a free suicide prevention helpline, answers at 135 from Buenos Aires City and the Greater Buenos Aires suburbs, and at (011) 5275-1135 from anywhere in Argentina. In an emergency, call 107, the medical emergency number, or go to the nearest emergency room. All three numbers are answered in Spanish."
+        ],
+        [
+          "e9c843f1",
+          "Do more babies die where fewer households have sewer connections?"
+        ],
+        [
+          "3cd22b04",
+          "Is life expectancy lower and teenage motherhood more common where fewer people have health insurance?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -258,7 +340,27 @@
     "SERIE_CIFRA.f-argentinos-exterior",
     "SERIE_CIFRA.f-extranjeros",
     "INDP.f-nacidos-otro-pais|pct_otro_pais",
-    "INDP.f-migracion-interna|pct_otra_provincia"
+    "INDP.f-migracion-interna|pct_otra_provincia",
+    "CLAVE.f-distancia-hospital",
+    "CLAVE.f-hospitales",
+    "CLAVE.f-medicos",
+    "CLAVE.f-mortalidad",
+    "CLAVE.f-transito",
+    "CLAVE.f-causas-muerte",
+    "CLAVE.f-cobertura",
+    "CLAVE.f-dengue",
+    "CLAVE.f-vacunas",
+    "INDP.f-causas-muerte|tasa_total",
+    "INDP.f-cobertura|sin_cobertura",
+    "INDP.f-vacunas|dosis1",
+    "EXTRA.x-ev-brecha",
+    "EXTRA.x-mi-reducibles",
+    "EXTRA.x-mi-inicio",
+    "SERIE_CIFRA.f-esperanza",
+    "SERIE_CIFRA.f-transito",
+    "SERIE_CIFRA.f-causas-muerte",
+    "SERIE_CIFRA.x-ev-brecha",
+    "SERIE_CIFRA.f-mortalidad"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -641,7 +743,16 @@
     "y": "and",
     "No se pudo cargar el mapa.": "The map could not be loaded.",
     "sin dato": "no data",
-    "Mapa por departamento": "Map by department"
+    "Mapa por departamento": "Map by department",
+    "Todas las causas": "All causes",
+    "Causa": "Cause",
+    "Temporada": "Season",
+    "CABA": "BA City",
+    "Mapa de las provincias": "Map of the 24 jurisdictions",
+    "Del país, por temporada (CSV)": "Nationwide, by season (CSV)",
+    "Mediana por año (CSV)": "Median by year (CSV)",
+    "Por tipo (CSV)": "By type (CSV)",
+    "Sin cobertura (CSV)": "No coverage (CSV)"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -656,7 +767,7 @@
     "dimension": "Dimension",
     "grupo": "Group",
     "orden": "Order",
-    "casos": "Responses",
+    "casos": "Cases",
     "pct_un_anio_o_menos": "A year or less in the job (%)",
     "pct_mas_de_cinco_anios": "More than five years in the job (%)",
     "aglomerado": "Urban area code",
@@ -727,7 +838,7 @@
     "idx_ocde": "OECD (index)",
     "nacimientos_ocde": "OECD births",
     "sexo": "Sex",
-    "edad": "Age (start of five-year group)",
+    "edad": "Age",
     "personas_hoy": "People, current year",
     "personas_2040": "People, 2040",
     "var_personas": "Change (people)",
@@ -754,7 +865,137 @@
     "solicitudes": "Applications",
     "mujeres": "Women",
     "varones": "Men",
-    "reconocidas": "Recognized as refugees"
+    "reconocidas": "Recognized as refugees",
+    "tasa": "Rate",
+    "tasa_varones": "Rate, men",
+    "tasa_mujeres": "Rate, women",
+    "pct_varones": "Men (%)",
+    "pct_mujeres": "Women (%)",
+    "homicidios": "Intentional homicides",
+    "siniestros_viales": "Traffic deaths",
+    "suicidios": "Suicides",
+    "femicidios": "Femicides",
+    "muertes_por_anio": "Deaths per year (average)",
+    "cada_100000": "Per 100,000 residents",
+    "muertes": "Deaths",
+    "dosis1": "First dose (%)",
+    "dosis2": "Second dose (%)",
+    "mediana_dosis1": "First dose, median of the 24 jurisdictions (%)",
+    "mediana_dosis2": "Second dose, median of the 24 jurisdictions (%)",
+    "bajo_95_dosis1": "Jurisdictions below 95%, first dose",
+    "bajo_95_dosis2": "Jurisdictions below 95%, second dose",
+    "jurisdicciones_dosis1": "Jurisdictions with data, first dose",
+    "jurisdicciones_dosis2": "Jurisdictions with data, second dose",
+    "agua_red": "Households with piped water (%)",
+    "cloaca": "Households connected to a sewer (%)",
+    "internet": "Households with internet (%)",
+    "computadora": "Households with a computer or tablet (%)",
+    "nbi": "Households with at least one unmet basic need (%)",
+    "sin_cobertura": "No health insurance or government health plan (%)",
+    "obra_social_prepaga": "Health insurance, obra social or private plan (%)",
+    "plan_estatal": "Government health plan only (%)",
+    "temporada": "Season",
+    "anio_inicio": "Year the season starts",
+    "habilitados": "Licensed doctors",
+    "activos": "Active doctors",
+    "activos_cada_10000": "Active doctors per 10,000 residents",
+    "habilitados_cada_10000": "Licensed doctors per 10,000 residents",
+    "pct_activos": "Licensed doctors who are active (%)",
+    "hospitales": "Public hospitals with inpatient care",
+    "con_terapia_intensiva": "With intensive care",
+    "hospitales_cada_100000": "Public hospitals with inpatient care per 100,000 residents",
+    "terapia_cada_100000": "With intensive care per 100,000 residents",
+    "pct_terapia": "With intensive care (% of public hospitals with inpatient care)",
+    "escuelas_rurales": "Rural schools",
+    "mediana_km_hospital": "Median distance to a public hospital with inpatient care (km)",
+    "mediana_km_terapia": "Median distance to a public hospital with intensive care (km)",
+    "pct_mas_20_km": "Rural schools more than 20 km from a public hospital with inpatient care (%)",
+    "pct_terapia_mas_100_km": "Rural schools more than 100 km from a public hospital with intensive care (%)",
+    "tasa_total": "All causes, age-adjusted rate per 100,000",
+    "tasa_bruta": "All causes, unadjusted rate per 100,000",
+    "pct_mal_definidas": "Ill-defined causes (% of deaths)",
+    "perinatales": "Perinatal conditions (% of deaths)",
+    "malformaciones": "Congenital malformations (% of deaths)",
+    "respiratorias": "Respiratory diseases (% of deaths)",
+    "infecciosas": "Infectious and parasitic diseases (% of deaths)",
+    "externas": "External causes (% of deaths)",
+    "mal_definidas": "Ill-defined causes (% of deaths)",
+    "otras": "Other causes (% of deaths)",
+    "tasa_perinatales": "Perinatal conditions, rate per 1,000 live births",
+    "tasa_malformaciones": "Congenital malformations, rate per 1,000 live births",
+    "tmi_base": "Infant mortality rate, earlier three-year average",
+    "tmi_actual": "Infant mortality rate, latest three-year average",
+    "tmi_ultimo_anio": "Infant mortality rate, latest year",
+    "casos cada 100.000 habitantes": "Cases per 100,000 residents",
+    "primera dosis, mediana (%)": "First dose, median (%)",
+    "segunda dosis, mediana (%)": "Second dose, median (%)",
+    "jurisdicciones debajo del 95%, primera dosis": "Jurisdictions below 95%, first dose",
+    "jurisdicciones debajo del 95%, segunda dosis": "Jurisdictions below 95%, second dose",
+    "primera dosis (%)": "First dose (%)",
+    "segunda dosis (%)": "Second dose (%)",
+    "tasa_circulatorias": "Heart and circulatory diseases, age-adjusted rate per 100,000",
+    "muertes_circulatorias": "Heart and circulatory diseases, deaths",
+    "tasa_tumores": "Tumors, age-adjusted rate per 100,000",
+    "muertes_tumores": "Tumors, deaths",
+    "tasa_respiratorias": "Respiratory diseases, age-adjusted rate per 100,000",
+    "muertes_respiratorias": "Respiratory diseases, deaths",
+    "tasa_infecciosas": "Infectious and parasitic diseases, age-adjusted rate per 100,000",
+    "muertes_infecciosas": "Infectious and parasitic diseases, deaths",
+    "tasa_covid": "COVID-19, age-adjusted rate per 100,000",
+    "muertes_covid": "COVID-19, deaths",
+    "tasa_endocrinas": "Diabetes and other endocrine and metabolic diseases, age-adjusted rate per 100,000",
+    "muertes_endocrinas": "Diabetes and other endocrine and metabolic diseases, deaths",
+    "tasa_digestivas": "Digestive diseases, age-adjusted rate per 100,000",
+    "muertes_digestivas": "Digestive diseases, deaths",
+    "tasa_externas": "External causes, age-adjusted rate per 100,000",
+    "muertes_externas": "External causes, deaths",
+    "tasa_mal_definidas": "Ill-defined causes, age-adjusted rate per 100,000",
+    "muertes_mal_definidas": "Ill-defined causes, deaths",
+    "tasa_otras": "Other causes, age-adjusted rate per 100,000",
+    "muertes_otras": "Other causes, deaths",
+    "año": "Year"
+  },
+  "columnas_ficha": {
+    "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
+    "f-rotacion": {
+      "casos": "Responses"
+    },
+    "f-piramide": {
+      "edad": "Age (start of five-year group)"
+    },
+    "f-edad": {
+      "edad": "Age group",
+      "mujeres": "Female (cases)",
+      "varones": "Male (cases)",
+      "pct_mujeres": "Female (%)",
+      "pct_varones": "Male (%)"
+    },
+    "f-causas-infantiles": {
+      "tasa": "Infant mortality rate per 1,000 live births",
+      "muertes": "Deaths of children under 1",
+      "tasa_respiratorias": "Respiratory diseases, rate per 1,000 live births",
+      "tasa_infecciosas": "Infectious and parasitic diseases, rate per 1,000 live births",
+      "tasa_externas": "External causes, rate per 1,000 live births",
+      "tasa_mal_definidas": "Ill-defined causes, rate per 1,000 live births",
+      "tasa_otras": "Other causes, rate per 1,000 live births"
+    },
+    "f-suicidio": {
+      "tasa": "Rate per 100,000 residents ages 5 and older",
+      "tasa_varones": "Rate, males",
+      "tasa_mujeres": "Rate, females"
+    },
+    "f-suicidio-prov": {
+      "tasa": "Rate per 100,000 residents ages 5 and older"
+    },
+    "f-causas-muerte": {
+      "muertes": "Deaths in the period"
+    },
+    "f-transito": {
+      "cada_100000": "Deaths per 100,000 residents a year"
+    },
+    "f-dengue": {
+      "cada_100000": "Cases per 100,000 residents"
+    }
   },
   "columnas_patrones": [
     [
@@ -776,6 +1017,18 @@
     [
       "variacion_1er_semestre_(\\d{4})_vs_(\\d{4})",
       "Change, first half of $1 vs. $2 (%)"
+    ],
+    [
+      "dosis1_(\\d{4})",
+      "First dose, $1 (%)"
+    ],
+    [
+      "dosis2_(\\d{4})",
+      "Second dose, $1 (%)"
+    ],
+    [
+      "muertes_(\\d{4})",
+      "Deaths, $1"
     ]
   ],
   "valores": {
@@ -916,7 +1169,22 @@
     "Venezuela": "Venezuela",
     "País no declarado": "Country not reported",
     "Asia": "Asia",
-    "otros países de América": "other countries in the Americas"
+    "otros países de América": "other countries in the Americas",
+    "Enfermedades del corazón y la circulación": "Heart and circulatory diseases",
+    "Tumores": "Tumors",
+    "Enfermedades respiratorias": "Respiratory diseases",
+    "Enfermedades infecciosas y parasitarias": "Infectious and parasitic diseases",
+    "COVID-19": "COVID-19",
+    "Diabetes y otras endocrinas y metabólicas": "Diabetes and other endocrine and metabolic diseases",
+    "Enfermedades digestivas": "Digestive diseases",
+    "Causas externas": "External causes",
+    "Mal definidas": "Ill-defined causes",
+    "Otras causas": "Other causes",
+    "Afecciones perinatales": "Perinatal conditions",
+    "Malformaciones congénitas": "Congenital malformations",
+    "Menos de 15": "Under 15",
+    "80 y más": "80 and older",
+    "2022/23 a 2025/26": "2022/23 through 2025/26"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -1473,6 +1741,272 @@
         "1e8b3e05",
         "Source: United Nations Population Division, International Migrant Stock (CC BY 3.0 IGO)"
       ]
+    },
+    "f-esperanza": {
+      "h2": [
+        "5fb8d24a",
+        "How long do people live in each province?"
+      ],
+      "sub": [
+        "16d9de5a",
+        "Life expectancy at birth by province and sex, {{nuevos.ev_anio}}"
+      ],
+      "fuente": [
+        "e834b0eb",
+        "Source: INDEC, the national statistics institute, life tables by jurisdiction"
+      ]
+    },
+    "f-causas-muerte": {
+      "h2": [
+        "1e861206",
+        "How many people die in each province, and from what causes?"
+      ],
+      "sub": [
+        "04d768a5",
+        "Deaths per 100,000 residents a year, age-adjusted, by province and cause, {{causas_muerte.desde}} to {{causas_muerte.hasta}}"
+      ],
+      "fuente": [
+        "0afd4a84",
+        "Sources: DEIS, the Ministry of Health's statistics office, vital statistics, and INDEC, the national statistics institute, population projections for 2022 to 2040, based on the 2022 census"
+      ]
+    },
+    "f-transito": {
+      "h2": [
+        "0f6ffe27",
+        "Where do the most people die in traffic crashes?"
+      ],
+      "sub": [
+        "92273fc4",
+        "Traffic deaths per 100,000 residents a year by province, average for {{transito.desde}} to {{transito.hasta}}, and deaths nationwide per year since {{transito.serie_desde}}"
+      ],
+      "m.prov": [
+        "a97b5ab3",
+        "Provinces"
+      ],
+      "m.serie": [
+        "49812f2a",
+        "Argentina, by year"
+      ],
+      "fuente": [
+        "02eeb0ff",
+        "Sources: Ministry of National Security, National Criminal Information System (SNIC), and INDEC, the national statistics institute, population projections for 2022 to 2040, based on the 2022 census"
+      ]
+    },
+    "f-mortalidad": {
+      "h2": [
+        "9cdb2bea",
+        "How many babies die before their first birthday in each province?"
+      ],
+      "sub": [
+        "b45e6da5",
+        "Deaths of children under 1 per 1,000 live births by province, averages for {{mortalidad.tri_base|per}} and {{mortalidad.tri_act|per}}"
+      ],
+      "clave-color": [
+        "cd89d452",
+        "<span class=\"c-bueno\">In green</span>, where the rate fell. <span class=\"c-malo\">In red</span>, where it rose."
+      ],
+      "fuente": [
+        "78d9775b",
+        "Source: Health Statistics and Information Directorate (DEIS), Ministry of Health"
+      ]
+    },
+    "f-causas-infantiles": {
+      "h2": [
+        "bead367d",
+        "What do babies die of before their first birthday?"
+      ],
+      "sub": [
+        "7063f2c1",
+        "Deaths of children under 1 by cause group and province, {{mi_causas.desde}} to {{mi_causas.hasta}}"
+      ],
+      "fuente": [
+        "56c552cf",
+        "Sources: Health Statistics and Information Directorate (DEIS), Ministry of Health, deaths by cause and live births, and INDEC, the national statistics institute, 2022 census"
+      ]
+    },
+    "f-cobertura": {
+      "h2": [
+        "0af3bc3d",
+        "How many people have no health insurance or government health plan?"
+      ],
+      "sub": [
+        "8058b893",
+        "People without health insurance (an obra social, which is employment-based, or a private plan) or a government health plan, and each type of coverage, as a % of each province's population, 2022 census"
+      ],
+      "m.sin": [
+        "10c069c1",
+        "No coverage"
+      ],
+      "m.tipo": [
+        "75337501",
+        "By type"
+      ],
+      "fuente": [
+        "6187a1ef",
+        "Source: INDEC, 2022 National Population, Household and Housing Census"
+      ]
+    },
+    "f-dengue": {
+      "h2": [
+        "2bf555b1",
+        "Where were there the most dengue cases?"
+      ],
+      "sub": [
+        "2e0840d3",
+        "Confirmed dengue cases per 100,000 residents by province, {{dengue.prov_desde}} through {{dengue.temp}} seasons, and cases nationwide per season since the {{dengue.ini}} season"
+      ],
+      "m.provincias": [
+        "a97b5ab3",
+        "Provinces"
+      ],
+      "m.serie": [
+        "4e3c98e4",
+        "Seasons"
+      ],
+      "fuente": [
+        "aa8df5e2",
+        "Sources: Ministry of Health, National Health Surveillance System, and INDEC, the national statistics institute, population projections for 2022 to 2040, based on the 2022 census"
+      ]
+    },
+    "f-vacunas": {
+      "h2": [
+        "e5387506",
+        "Where are fewer children vaccinated?"
+      ],
+      "sub": [
+        "6a1794db",
+        "MMR vaccine coverage (measles, mumps and rubella) by province, as a % of children of that age, first dose at age 1 and second dose at school entry, {{vacunas.anio}}, and the trend since {{vacunas.ini}}"
+      ],
+      "m.dosis1": [
+        "751caa3f",
+        "First dose"
+      ],
+      "m.dosis2": [
+        "5294e361",
+        "Second dose"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Trend"
+      ],
+      "fuente": [
+        "ff4e691f",
+        "Source: Directorate for the Control of Vaccine-Preventable Diseases (DICEI), Ministry of Health"
+      ]
+    },
+    "f-medicos": {
+      "h2": [
+        "a64d176e",
+        "Where are there the most doctors per resident?"
+      ],
+      "sub": [
+        "a7a2869b",
+        "Active and licensed doctors per 10,000 residents, by province of residence, {{medicos.anio}}"
+      ],
+      "m.activos": [
+        "5203471a",
+        "Active"
+      ],
+      "m.habilitados": [
+        "d479d5d2",
+        "Licensed"
+      ],
+      "fuente": [
+        "cb0d63ea",
+        "Sources: Federal Health Workforce Observatory (OFETHuS), Ministry of Health, report Médicos activos en Argentina, and INDEC, the national statistics institute, population projections"
+      ]
+    },
+    "f-hospitales": {
+      "h2": [
+        "8b0ae7e9",
+        "Where are there the most public hospitals per resident?"
+      ],
+      "sub": [
+        "be54f27a",
+        "Public hospitals with inpatient care and, among them, those with intensive care, per 100,000 residents, by province, {{establecimientos.fecha|per}}"
+      ],
+      "m.hospitales": [
+        "e4a3dc42",
+        "Inpatient care"
+      ],
+      "m.terapia": [
+        "bf3fc7d2",
+        "Intensive care"
+      ],
+      "fuente": [
+        "d8033a2b",
+        "Sources: Federal Registry of Health Facilities (REFES), Ministry of Health, and INDEC, the national statistics institute, population projections"
+      ]
+    },
+    "f-distancia-hospital": {
+      "h2": [
+        "9b6b9820",
+        "How far are rural schools from a public hospital?"
+      ],
+      "sub": [
+        "9f0eabce",
+        "Median straight-line distance from rural primary and secondary schools to the nearest public hospital with inpatient care and to the nearest one with intensive care, by province, {{distancia_hospital.fecha|per}}"
+      ],
+      "m.hospital": [
+        "e4a3dc42",
+        "Inpatient care"
+      ],
+      "m.terapia": [
+        "bf3fc7d2",
+        "Intensive care"
+      ],
+      "fuente": [
+        "24143275",
+        "Sources: Official Registry of Schools and National Education Map, Education Secretariat, and Federal Registry of Health Facilities (REFES), Ministry of Health"
+      ]
+    },
+    "f-muertes": {
+      "h2": [
+        "b0b03c64",
+        "Deaths from suicide, homicide, traffic crashes and femicide, {{suicidio.serie_ini}} to {{suicidio.anio}}"
+      ],
+      "fuente": [
+        "2aed488f",
+        "Sources: National Criminal Information System (SNIC), Ministry of National Security, and National Registry of Femicides of the Argentine Judiciary, Supreme Court"
+      ]
+    },
+    "f-suicidio": {
+      "h2": [
+        "365d1cb7",
+        "Suicide rate per 100,000 residents ages 5 and older, {{suicidio.serie_ini}} to {{suicidio.anio}}"
+      ],
+      "nota": [
+        "96d0cdc5",
+        "The SNIC records cases based on police and judicial reports. Part of the change from one year to the next may reflect changes in how complete the registry is. The Ministry of Health's statistics office (DEIS) counts deaths with a different method, and its figures do not exactly match the SNIC's. The SNIC calculates this rate for people ages 5 and older, following the Pan American Health Organization and the World Health Organization, and the homicide rate for the entire population. For that reason, the two rates are not compared with each other: the numbers of deaths are. Rates by sex are available from 2017."
+      ],
+      "fuente": [
+        "30a33b39",
+        "Source: National Criminal Information System (SNIC), Ministry of National Security"
+      ]
+    },
+    "f-suicidio-prov": {
+      "h2": [
+        "253b6a2c",
+        "Suicide rate by province, {{suicidio.anio}}"
+      ],
+      "fuente": [
+        "73bea17e",
+        "Source: National Criminal Information System (SNIC), Ministry of National Security"
+      ]
+    },
+    "f-edad": {
+      "h2": [
+        "1ea41fe7",
+        "Distribution of suicides by age and sex, {{suicidio.sat_desde}} to {{suicidio.sat_hasta}}"
+      ],
+      "nota": [
+        "f8034c73",
+        "Percentage of all cases in the period with age and sex recorded. Cases without that information are excluded. People under 15 and those 80 and older are grouped. This SNIC database, from its Early Warning System, runs through {{suicidio.sat_hasta}}."
+      ],
+      "fuente": [
+        "bc008bc8",
+        "Source: Suicide Early Warning System, National Criminal Information System (SNIC)"
+      ]
     }
   },
   "explicadores": {
@@ -1721,6 +2255,96 @@
           "A person recognized as such because they cannot return to their country without facing danger from persecution, violence or conflict."
         ]
       ]
+    },
+    "salud": {
+      "bloques": [
+        [
+          "6c31de0c",
+          "Life expectancy at birth",
+          "7529e0cb",
+          "Life expectancy at birth sums up a period's mortality conditions in a single number. It does not predict how long any particular person will live. It shows how many years a newborn would live on average if, at each age, they faced the risks of dying observed in that period. INDEC derives it from life tables, which start from mortality rates by sex and age and calculate, age by age, the probability of dying before reaching the next age. The most recent provincial tables cover 2019 and the years 2020 to 2022, and the values for 2020 and 2021 show the effect of the COVID-19 pandemic."
+        ],
+        [
+          "8d63fcc5",
+          "Infant, neonatal and postneonatal mortality",
+          "0748b35d",
+          "The infant mortality rate compares the deaths of children under 1 in a year with the live births registered that same year, and is expressed per 1,000 live births. It is divided into two stages. Neonatal mortality covers the first 27 days of life and depends mainly on congenital conditions and on care during pregnancy and birth and care of the newborn. Postneonatal mortality runs from day 28 to the first birthday and responds more to environmental and socioeconomic conditions. Deaths of children under 1 are assigned to the province where the mother lived, not to the place where the death occurred."
+        ],
+        [
+          "58f4b0cb",
+          "Causes of death and the ICD-10",
+          "8d6f1946",
+          "Each death is classified by its underlying cause, that is, the disease or injury that started the chain of events leading to death, or the circumstances of the accident or violence that caused the injury. It is coded with the International Statistical Classification of Diseases and Related Health Problems, Tenth Revision, known as the ICD-10. Its predecessor is the International List of Causes of Death, formalized in 1893. Argentina's health statistics system has applied the ICD-10 to causes of death since January 1, 1997. For children under 1, DEIS, the Ministry of Health's statistics office, uses a tabulation list that groups the codes into chapters, such as perinatal conditions or congenital malformations."
+        ],
+        [
+          "be702101",
+          "Reducible deaths",
+          "25ee23d5",
+          "Since 1985, Argentina has classified the deaths of children under 1 by how reducible they are, to identify problems and guide decisions. Deaths are considered reducible when their frequency could fall with current scientific knowledge and with various actions, mainly by health services. Deaths that are hard to reduce are those that cannot be prevented today. The cause groups differ for the neonatal and postneonatal periods. The classification was revised in 1996 and in 2011, when a category for unclassifiable deaths was added. In 2017, it was updated to include the codes of the ICD-10 edition in use since 2016."
+        ],
+        [
+          "da6c64e6",
+          "The SNIC and why it differs from DEIS",
+          "16a0262c",
+          "The National Criminal Information System (SNIC), run by the Ministry of National Security, was created in 2000 by Law 25,266. It compiles the presumed crimes recorded by provincial police forces, federal security forces and other agencies that take complaints in every jurisdiction. Its early warning modules record intentional homicides, traffic deaths and suicides case by case, even though the last two are not crimes. Because it relies on the first police reports, its figures may differ from those of other agencies. DEIS, by contrast, starts from deaths certified by health personnel and assigns them to the place where the person who died lived."
+        ],
+        [
+          "2c44539d",
+          "Femicides: the judicial registry",
+          "6d20d93d",
+          "The National Registry of Femicides of the Argentine Judiciary is compiled by the Supreme Court's Office of Women. It gathers data from court cases investigating violent deaths of cisgender women and of transgender women and travestis (a gender identity used in Latin America) for reasons of gender. The first report was published in 2015 and covered 2014. The method became consistent nationwide in 2017, so the data for 2014 to 2016 should be read with caution. Rates are calculated with INDEC's projections of the female population. Because those projections do not distinguish between cisgender and transgender women, killings of travestis and trans women are included in the same calculation."
+        ]
+      ],
+      "glosario": [
+        [
+          "6c31de0c",
+          "Life expectancy at birth",
+          "6fd6249a",
+          "The number of years a newborn would live on average if, throughout their life, they faced the mortality conditions by age of the period studied."
+        ],
+        [
+          "ae047d34",
+          "Life table",
+          "e49dc22e",
+          "A tool that, starting from mortality rates by age, calculates the probability of dying at each age and the average number of years left to live for those who reach it."
+        ],
+        [
+          "4acad6c3",
+          "Live birth",
+          "23217e77",
+          "Any product of conception that, once separated from the mother's body, breathes or shows another sign of life, regardless of how long the pregnancy lasted."
+        ],
+        [
+          "578883c3",
+          "Infant mortality",
+          "b23aa125",
+          "Deaths of children under 1. The rate is calculated on the live births registered in the same year and expressed per 1,000 live births."
+        ],
+        [
+          "ef9aa9b1",
+          "Neonatal and postneonatal mortality",
+          "a215071f",
+          "Neonatal mortality covers the first 27 days of life. Postneonatal mortality runs from day 28 to the first birthday."
+        ],
+        [
+          "18427626",
+          "Underlying cause of death",
+          "4a5c9eac",
+          "The disease or injury that started the chain of events that ended in death, or the circumstances of the accident or violence that caused the injury."
+        ],
+        [
+          "8130ed1a",
+          "ICD-10",
+          "fef47568",
+          "The International Statistical Classification of Diseases and Related Health Problems, Tenth Revision. Argentina has used it to code causes of death since 1997."
+        ],
+        [
+          "be702101",
+          "Reducible deaths",
+          "86a41e55",
+          "Deaths of children under 1 whose frequency could fall with current scientific knowledge and with action, mainly by health services."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -1812,6 +2436,34 @@
       "unidad": "births per 1,000 women ages 15 to 19",
       "medida": "in births per 1,000 women ages 15 to 19",
       "origen": "the United Nations Population Division"
+    },
+    "f-suicidio": {
+      "propio": "SNIC records"
+    },
+    "suicidio": {
+      "boton": "OECD: WHO estimated rate",
+      "frase": "the age-standardized suicide rate",
+      "unidad": "per 100,000 residents",
+      "medida": "per 100,000 residents",
+      "nota": "These are WHO estimates, which differ from the SNIC and DEIS records used in this section.",
+      "origen": "the World Health Organization (WHO)"
+    },
+    "f-muertes": {
+      "propio": "Number per year"
+    },
+    "homicidios": {
+      "boton": "OECD: homicide rate",
+      "frase": "the intentional homicide rate",
+      "unidad": "per 100,000 residents",
+      "medida": "per 100,000 residents",
+      "origen": "the United Nations Office on Drugs and Crime (UNODC)"
+    },
+    "viales": {
+      "boton": "OECD: traffic death rate",
+      "frase": "the traffic death rate",
+      "unidad": "per 100,000 residents",
+      "medida": "per 100,000 residents",
+      "origen": "the World Health Organization (WHO)"
     }
   }
 }

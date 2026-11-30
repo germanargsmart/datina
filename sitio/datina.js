@@ -1834,21 +1834,22 @@ const cargarGeo = () => GEO ? Promise.resolve(GEO) : fetch(RAIZ + "datos/provinc
 function mapaProv(el, cfg) {
 if (!GEO) {
 if (!el.querySelector("svg")) esperando(el);
-cargarGeo().then(() => mapaProv(el, cfg)).catch(() => sinDatos(el, "No se pudo cargar el mapa."));
+cargarGeo().then(() => mapaProv(el, cfg)).catch(() => sinDatos(el, tr("No se pudo cargar el mapa.")));
 return;
 }
+const nomP = s => IDIOMA === "en" ? EN.nom(s) : s;
 const val = Object.fromEntries(cfg.filas.filter(r => r.codigo_indec !== "00").map(r => [r.codigo_indec, r]));
 const w = Math.min(cfg.max || 560, Math.max(220, el.clientWidth)), h = Math.round(w * 1.55);
 el.innerHTML = ""; el.removeAttribute("aria-busy");
 const svg = d3.select(el).append("svg").attr("class", "mapa-prov").attr("viewBox", `0 0 ${w} ${h + 44}`).style("max-width", w + "px").attr("role", "img")
-.attr("aria-label", `Mapa de las provincias: ${cfg.nombre.toLowerCase()}`);
+.attr("aria-label", `${tr("Mapa de las provincias")}: ${cfg.nombre.toLowerCase()}`);
 const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 6]], GEO), camino = d3.geoPath(proy);
 const vals = Object.values(val).map(r => r[cfg.k]).filter(v => v != null).sort(d3.ascending);
 const cortes = cfg.cortes || [.2, .4, .6, .8].map(q => d3.quantile(vals, q));
 const escala = d3.scaleThreshold().domain(cortes).range(COLORES_DEP);
 const color = c => val[c]?.[cfg.k] == null ? css("--line") : escala(val[c][cfg.k]);
 const tipo = c => { const r = val[c];
-return `<b>${r ? r.territorio : NOMBRES[c]}</b><br>${cfg.nombre}: ${r && r[cfg.k] != null ? cfg.vf(r[cfg.k]) : "sin dato"}` + (cfg.extra && r ? cfg.extra(r) : ""); };
+return `<b>${nomP(r ? r.territorio : NOMBRES[c])}</b><br>${cfg.nombre}: ${r && r[cfg.k] != null ? cfg.vf(r[cfg.k]) : tr("sin dato")}` + (cfg.extra && r ? cfg.extra(r) : ""); };
 const provs = svg.append("g").selectAll("path").data(GEO.features).join("path").attr("class", "prov").attr("d", camino)
 .attr("fill", f => color(f.properties.codigo_indec));
 const [cx, cy] = proy([-58.44, -34.61]), lado = Math.max(16, Math.round(w * .045)), bx = Math.min(w - lado - 4, cx + 24), by = cy - lado - 16;
@@ -1856,7 +1857,7 @@ const caba = svg.append("g").attr("class", "caba-aparte");
 caba.append("line").attr("x1", cx).attr("y1", cy).attr("x2", bx).attr("y2", by + lado / 2);
 caba.append("rect").datum({properties: {codigo_indec: "02"}}).attr("class", "prov").attr("x", bx).attr("y", by).attr("width", lado).attr("height", lado)
 .attr("rx", 2).attr("fill", color("02"));
-caba.append("text").attr("class", "mp-ley").attr("x", bx + lado / 2).attr("y", by - 4).attr("text-anchor", "middle").text("CABA");
+caba.append("text").attr("class", "mp-ley").attr("x", bx + lado / 2).attr("y", by - 4).attr("text-anchor", "middle").text(tr("CABA"));
 const todas = svg.selectAll(".prov");
 const marcar = () => { todas.classed("elegida", d => d.properties.codigo_indec === prov); provs.filter(".elegida").raise(); };
 marcar(); el.resaltar = marcar;
@@ -2168,7 +2169,8 @@ const AN = R.ado_nse, MC = R.mi_causas;
 $("adonse-sel").innerHTML = AN.indicadores.map(i => `<option value="${i.k}">${IDIOMA === "en" ? EN.val(i.lab) : i.lab}</option>`).join("");
 MED.adonse = AN.indicadores[0].k;
 $("adonse-sel").addEventListener("change", ev => { MED.adonse = ev.target.value; cambiarVista("adonse"); });
-$("cm-sel").innerHTML = `<option value="total">Todas las causas</option>` + CM.grupos.map(g => `<option value="${g.k}">${g.lab}</option>`).join("");
+$("cm-sel").innerHTML = `<option value="total">${tr("Todas las causas")}</option>` +
+CM.grupos.map(g => `<option value="${g.k}">${IDIOMA === "en" ? EN.val(g.lab) : g.lab}</option>`).join("");
 MED["causas-muerte"] = "total";
 $("cm-sel").addEventListener("change", ev => { MED["causas-muerte"] = ev.target.value; cambiarVista("causas-muerte"); });
 parte("externo");
@@ -2176,7 +2178,8 @@ const IA = R.ingresos_aglomerados;
 const IA_CORTO = {"Ciudad de Buenos Aires": "CABA", "Comodoro Rivadavia-Rada Tilly": "Comodoro Rivadavia", "Viedma-Carmen de Patagones": "Viedma-Patagones",
 "San Nicolás-Villa Constitución": "San Nicolás-V. Const.", "Gran Tucumán-Tafí Viejo": "Gran Tucumán", "Santiago del Estero-La Banda": "Santiago-La Banda"};
 MED["dengue-temp"] = DG.juntas;
-$("dg-sel").innerHTML = [[DG.juntas, `De la ${DG.prov_desde} a la ${DG.temp}, juntas`], ...[...DG.temps_prov].reverse().map(t => [t, t])]
+const dgJuntas = () => IDIOMA === "en" ? EN.f.dgJuntas() : `De la ${DG.prov_desde} a la ${DG.temp}, juntas`;
+$("dg-sel").innerHTML = [[DG.juntas, dgJuntas()], ...[...DG.temps_prov].reverse().map(t => [t, t])]
 .map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
 $("ant-pais").addEventListener("change", ev => { MED["ant-pais"] = ev.target.value; cambiarVista("ant-mapa"); });
 $("ant-base").addEventListener("change", ev => { MED["ant-temperatura"] = ev.target.value; cambiarVista("ant-temperatura"); });
@@ -3212,7 +3215,7 @@ if (xs.length >= 6 && new Set(xs).size > 2) corte[c] = [d3.quantile(xs, .8), d3.
 });
 const clase = (r, c) => !corte[c] || typeof r[c] !== "number" || esTotal(r) ? "" : r[c] >= corte[c][0] ? " q-alto" : r[c] < corte[c][1] ? " q-bajo" : "";
 const nombreTabla = esc(document.getElementById(ficha)?.querySelector("h2, h3")?.textContent || tr("Datos"));
-return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${tr("Tabla: ")}${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(IDIOMA === "en" ? EN.col(c) : c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
+return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${tr("Tabla: ")}${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(IDIOMA === "en" ? EN.col(c, ficha) : c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
 vistas.map(r => `<tr${prov && r.codigo_indec === prov ? ' class="elegida"' : ""}>${cols.map(c => `<td${num[c] ? ` class="n${clase(r, c)}"` : ""}>${
 c === "territorio" && (NOMBRES[r.codigo_indec] || r.codigo_indec === "00") ? conBandera(r.codigo_indec, v(r, c)) : esc(v(r, c))}</td>`).join("")}</tr>`).join("") +
 `</tbody></table></div><p class="tabla-nota">${IDIOMA === "en" ? EN.f.notaTabla(filas.length, MAX, Object.keys(corte).length > 0) : (filas.length > MAX ? `Primeras ${MAX} filas de ${n0(filas.length)}. ` : "") + "La tabla completa está en el CSV." +

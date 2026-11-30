@@ -50,6 +50,9 @@ def periodo(s, corto=False):
     s = str(s).strip()
     if re.fullmatch(r"\d{4}(/\d{2})?", s):
         return s
+    # dos años o dos temporadas ("2012 a 2014", "2022/23 a 2025/26": Salud, etapa 2)
+    if m := re.fullmatch(r"(\d{4}(?:/\d{2})?) a (\d{4}(?:/\d{2})?)", s):
+        return f"{m[1]} through {m[2]}"
     if m := re.fullmatch(rf"(\d{{1,2}}) de {_MES} de (\d{{4}})", s):
         return f"{MES_EN[MES_ES.index(m[2])]} {int(m[1])}, {m[3]}"
     if m := re.fullmatch(rf"{_MES} de (\d{{4}})", s):
@@ -93,7 +96,8 @@ _PIEZAS = [
     ("fuente", r'<div class="pie"><span>(.*?)</span>', False),
     ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"', True),
     ("pestanas", r'<div class="conmutador pestanas" role="tablist" aria-label="([^"]*)"', True),
-    ("selector", r'<label class="selector-ficha"><span>(.*?)</span>', True),
+    # el rótulo de un selector, con o sin id en la etiqueta (dg-elige, en el dengue)
+    ("selector", r'<label class="selector-ficha"[^>]*><span>(.*?)</span>', True),
     # con pestañas, cada descarga lleva su data-panel y hidden antes de download
     ("descarga", r'<a href="[^"]*"[^>]*\sdownload>(.*?)</a>', True),
 ]
@@ -171,7 +175,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         import shutil
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
-    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_PATRONES__": T["columnas_patrones"],
+    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_FICHA__": T["columnas_ficha"], "__COL_PATRONES__": T["columnas_patrones"],
                                          "__VALORES__": T["valores"], "__NACIONALIDADES__": T["nacionalidades"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"]), "__DIST__": T["distorsiones"]})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
     # lo que leen varias páginas en inglés (las cifras destacadas, los indicadores por provincia y los minigráficos): en todas
@@ -377,7 +381,9 @@ def _periodos(resumen, pid, conf, T):
 # día el inglés: python scripts/ingles.py --anotar
 HUELLAS = JS_EN / "huellas.json"
 DATINA = RAIZ / "scripts" / "datina.js"
-NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "depsTop", "citaFicha", "nombreGrafico", "htmlMini", "tablaDatos"]
+NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "depsTop", "citaFicha", "nombreGrafico", "htmlMini", "tablaDatos",
+                    # Salud (etapa 2): el texto del censo sin cobertura, las causas de muerte dichas en una oración y las temporadas del dengue
+                    "textoCenso", "CM_FRASE", "dgJuntas"]
 
 
 def _bloques(lineas):

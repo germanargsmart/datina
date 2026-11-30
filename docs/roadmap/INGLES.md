@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay cuatro páginas en inglés: la portada, Trabajo, Población y Migraciones (la etapa 2 sigue con las demás secciones).
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay cinco páginas en inglés: la portada, Trabajo, Población, Migraciones y Salud (la etapa 2 sigue con las demás secciones).
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -270,6 +270,17 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
 - **La prueba en Chrome** acepta los nombres de los 527 departamentos y los países que se escriben igual en los dos idiomas (los de `"valores"` con el mismo texto), y lee los ejes cortos ("50K", "1.2M").
 - **El límite de la revisión de cada PR** (`pruebas.yml`) pasa de 30 a 45 minutos: cada página en inglés suma unos 2 minutos.
 - Revisión del editor: `ingles/revision_editor_7.md`. **Las Malvinas son *Malvinas Islands*** (decisión del autor del 29 de noviembre de 2026, entre esa forma y "Falkland Islands (Malvinas)", la de la lista de las Naciones Unidas). `prueba_ingles.py` frena un texto en inglés que diga "Falkland".
+
+**Salud (29 de noviembre de 2026)**: `sitio/en/salud` entera en inglés: sus quince fichas, con las cuatro de suicidio y muertes violentas, "En cifras" con y sin provincia, "Para entender los datos", la comparación con la OCDE del suicidio, los homicidios y las muertes viales, y las líneas de ayuda argentinas, con los mismos números y la aclaración de que atienden en castellano (decisión del autor). Las fichas de suicidio siguen las reglas del castellano: título descriptivo, sin ranking ni cifra destacada. Lo que se sumó:
+
+- **Los períodos de dos años o dos temporadas** ("2012 a 2014", "2022/23 a 2025/26") pasan a "2012 through 2014" en `periodo()` y en `EN.per`.
+- **El mapa de provincias** (`mapaProv`, el de suicidio) pasa los nombres al inglés, y su nombre para lectores de pantalla, "sin dato" y el error van por `tr()`. El rótulo del cuadrado de CABA dice "BA City": "Buenos Aires City" tapaba Entre Ríos en 390 píxeles.
+- **El selector de causas de muerte** usa `tr()` y los grupos de `"valores"`, y **el de las temporadas del dengue**, `dgJuntas()` (en inglés, `EN.f.dgJuntas`). `ingles.py` reconoce el rótulo de un selector que tiene id (`dg-elige`).
+- **Tres funciones del núcleo con su huella** (`NUCLEO_FUNCIONES`): `textoCenso` (el texto del censo sin cobertura, que en inglés es `TX.cobertura`), `CM_FRASE` (las causas de muerte en una oración, en inglés `EN.cmFrase` de `comun.js`) y `dgJuntas`.
+- **El nombre de una columna por ficha** (`"columnas_ficha"` de `textos.json`, que lee `EN.col(c, ficha)` en "Ver tabla"): "casos" es "Cases" en todo el sitio y "Responses" en la rotación de Trabajo, "edad" es "Age" y en la pirámide de Población "Age (start of five-year group)", y en Salud la tasa de las causas de los bebés es cada 1.000 nacidos vivos y la de suicidio, cada 100.000 habitantes de 5 años y más. `ingles.py` sigue pidiendo el nombre de todo el sitio para cada columna.
+- **La prueba en Chrome** toma como espacio común el que no corta de `sinViuda()` (al final de un párrafo, "Tierra del Fuego" no se reconocía) y acepta "Centro de Asistencia al Suicida" y "Médicos activos en Argentina", que van con su traducción al lado.
+- **Suicidio en "Male" y "Female"** (cuenta desde los 5 años): la parte castellana suma `varonesSui` y `mujeresSui`, con el mismo castellano.
+- Revisión del editor: `ingles/revision_editor_8.md`, con lo que vio del castellano (el eje del dengue de la temporada que recién empieza, la temporada 2025/26 contra la semana 39 de 2026, la terapia intensiva más baja que comparten siete jurisdicciones y la comparación de la OCDE en suicidio).
 
 ## Decisiones del autor (28 de noviembre de 2026)
 
