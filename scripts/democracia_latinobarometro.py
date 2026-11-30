@@ -25,7 +25,7 @@ pais_mismas_oleadas, provincias, casos_sin_region.
 - Al juntar oleadas, el ponderador de cada una se divide por su promedio en la Argentina: cada oleada pesa por sus casos.
 - Una celda con menos de MINIMO casos sin ponderar no lleva cifra.
 - Cada pregunta se resume en una sola proporción, igual en todas las oleadas: apoyo (la democracia es preferible), satisfacción
-  (muy y más bien satisfecho), católicos y confianza en la Iglesia (mucha y algo).
+  (muy y más bien satisfecho), católicos, evangélicos y sin religión (clase_religion) y confianza en la Iglesia (mucha y algo).
 - La muestra de Latinobarómetro no está diseñada por región, y las ciudades sorteadas cambian en cada oleada: cada fila dice de
   qué oleadas y de qué provincias salen sus casos.
 - Una región puede no tener casos en todas las oleadas de su período: pais_mismas_oleadas es el país en las oleadas de esa región,
@@ -120,17 +120,46 @@ def es_satisfecho(t):
     return "satisf" in t and not re.search(r"no muy|nada|insatisf|no satisf|no est|no sabe|no contesta|no responde", t)
 
 
+def clase_religion(t):
+    """El grupo de cada respuesta de religión (29 de noviembre de 2026, Mapa de creencias). Las etiquetas cambian de una oleada a otra:
+    una que no esté acá frena el programa. Sin religión es "ninguna", ateos y agnósticos, como en LAPOP (códigos 4 y 11) y en Pew (ateos,
+    agnósticos y "nada en particular"). El informe 2024 de Latinobarómetro cuenta solo "ninguna" (20%): la tabla del sitio lo aclara.
+    Evangélicos son las iglesias evangélicas de cada oleada (sin especificar, bautista, metodista y pentecostal), sin los protestantes, los
+    adventistas, los mormones ni los testigos de Jehová, que van en otras: da el 9% que publica el informe 2024."""
+    n = norm(t)
+    if n.startswith("catol"):
+        return "catolica"
+    if n.startswith("evang"):
+        return "evangelica"
+    if n.startswith(("ningun", "ateo", "agnost")):
+        return "sin_religion"
+    if n.startswith(("nocontesta", "noresponde", "nosabe", "nan")):
+        return "no_contesta"
+    if n.startswith(("adventista", "creyente", "cultos", "judi", "mormon", "otra", "otro", "protestante", "tdejehova", "testigos")):
+        return "otra"
+    return None
+
+
 def es_catolico(t):
-    return norm(t).startswith("catol")
+    return clase_religion(t) == "catolica"
+
+
+def es_evangelico(t):
+    return clase_religion(t) == "evangelica"
+
+
+def es_sin_religion(t):
+    return clase_religion(t) == "sin_religion"
 
 
 def confia(t):
     return bool(re.match(r"(mucha|mucho|algo)", t.lower()))
 
 
-# la proporción que resume cada pregunta en las regiones, y su nombre en la tabla
-RESUMEN = {"apoyo_democracia": (es_apoyo, "apoyo_democracia"), "satisfaccion_democracia": (es_satisfecho, "satisfaccion_democracia"),
-           "religion": (es_catolico, "catolicos"), "confianza_iglesia": (confia, "confianza_iglesia")}
+# la proporción que resume cada pregunta en las regiones, y su nombre en la tabla: (variable, qué cuenta como sí, indicador)
+RESUMEN = [("apoyo_democracia", es_apoyo, "apoyo_democracia"), ("satisfaccion_democracia", es_satisfecho, "satisfaccion_democracia"),
+           ("religion", es_catolico, "catolicos"), ("religion", es_evangelico, "evangelicos"), ("religion", es_sin_religion, "sin_religion"),
+           ("confianza_iglesia", confia, "confianza_iglesia")]
 
 
 def leer_oleada(carpeta: Path, anio: int, diccionario):
@@ -234,7 +263,7 @@ def por_region(oleadas, zonas=False):
         todas = pd.concat([oleadas[a].assign(anio=a, peso=oleadas[a].peso / oleadas[a].peso.mean()) for a in anios])
         if zonas:
             todas = todas.assign(region=todas.region.map(lambda r: ZONA_DE_REGION.get(r, "")))
-        for ind, (es, nombre) in RESUMEN.items():
+        for ind, es, nombre in RESUMEN:
             con = todas[todas.anio.isin([a for a in anios if ind in oleadas[a]])]
             if con.empty:
                 continue
@@ -290,6 +319,9 @@ def main():
         sin = (datos.region == "").sum()
         print(f"{anio} {archivo}: {len(datos)} casos ({sin} sin región), apoyo {calc['apoyo_democracia']:.1f}, "
               f"satisfacción {calc['satisfaccion_democracia']:.1f}")
+    sin_clase = sorted({f[3] for f in filas if f[2] == "religion" and clase_religion(f[3]) is None})
+    if sin_clase:
+        problemas.append(f"Respuestas de religión sin grupo en clase_religion: {sin_clase}")
     if problemas:
         sys.exit("No coincide con lo publicado:\n" + "\n".join(problemas))
     sobran = set(correcciones) - usadas

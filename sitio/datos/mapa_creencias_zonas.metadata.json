@@ -1,0 +1,80 @@
+{
+ "tabla": "mapa_creencias_zonas.csv",
+ "titulo": "¿Cambia la religión entre las zonas del país?",
+ "descripcion": "Católicos, sin religión, evangélicos, confianza en la Iglesia e importancia de la religión en el AMBA, el Centro, el Norte y el Sur, por período, en tres encuestas",
+ "seccion": "Mapa de creencias",
+ "ficha": "https://datina.com.ar/mapa-de-creencias",
+ "fuente": "Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno",
+ "organismos": [],
+ "actualizacion": "Se actualiza cuando cada encuesta publica una oleada nueva con microdatos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": null,
+ "anio_hasta": null,
+ "filas": 190,
+ "columnas": [
+  {
+   "nombre": "fuente",
+   "tipo": "Texto",
+   "valores": "LAPOP, Latinobarómetro, Pew"
+  },
+  {
+   "nombre": "periodo",
+   "tipo": "Texto",
+   "valores": "11 valores distintos"
+  },
+  {
+   "nombre": "anios",
+   "tipo": "Texto",
+   "valores": "15 valores distintos"
+  },
+  {
+   "nombre": "territorio",
+   "tipo": "Texto",
+   "valores": "AMBA, Argentina, Centro, Norte, Sur"
+  },
+  {
+   "nombre": "indicador",
+   "tipo": "Texto",
+   "valores": "catolicos, confianza_iglesia, evangelicos, religion_muy_importante, sin_religion"
+  },
+  {
+   "nombre": "porcentaje",
+   "tipo": "Número",
+   "valores": "2,58 a 87,06"
+  },
+  {
+   "nombre": "margen",
+   "tipo": "Número",
+   "valores": "0,59 a 8,45"
+  },
+  {
+   "nombre": "margen_calculo",
+   "tipo": "Texto",
+   "valores": "diseño, simple"
+  },
+  {
+   "nombre": "casos",
+   "tipo": "Número",
+   "valores": "127 a 5.996"
+  },
+  {
+   "nombre": "pais_mismos_anios",
+   "tipo": "Número",
+   "valores": "5,6 a 82 (38 celdas vacías)"
+  },
+  {
+   "nombre": "provincias",
+   "tipo": "Texto",
+   "valores": "64 valores distintos (38 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Las zonas son las cuatro de Pew: el Norte junta el Noroeste y el Noreste, y el Sur, Cuyo y la Patagonia. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años (pais_mismos_anios).",
+ "origen": [],
+ "licencia": "Porcentajes calculados por Datina con los microdatos de Latinobarómetro, LAPOP (Vanderbilt University) y Pew Research Center (bases de la ARDA), que se rigen por las condiciones de cada uno: citar la fuente y no redistribuir los microdatos. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Las cifras del CEIL-CONICET son las publicadas en Sociedad y Religión, con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0)",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cambia la religión entre las zonas del país? Con datos de Latinobarómetro, LAPOP (Barómetro de las Américas, Vanderbilt University) y Pew Research Center, calculado por Datina con los microdatos de cada uno. https://datina.com.ar/mapa-de-creencias. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.latinobarometro.org/",
+ "datos_actualizados": "23/11/2026"
+}

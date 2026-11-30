@@ -10,6 +10,9 @@
 - democracia_latinobarometro_zonas.csv y democracia_lapop_zonas.csv: las mismas dos encuestas en las cuatro zonas de Pew.
 - democracia_pew.csv y democracia_pew_regiones.csv: la Argentina en cada encuesta de Pew y sus cuatro zonas por período, que
   escribe scripts/democracia_pew.py.
+- Las tablas de Mapa de creencias que arma scripts/democracia_sitio.py (desde el 29 de noviembre de 2026): cada serie con su pregunta,
+  sin filas repetidas, Latinobarómetro 2020 hueco solo en religión y con su nota, las cifras del informe 2024 de Latinobarómetro, todas
+  las respuestas de religión con su grupo, las seis regiones del CONICET y la libertad de religión de V-Dem en la escala de 0 a 4.
 
 Uso: python scripts/prueba_democracia.py (termina con 1 y dice qué falla).
 """
@@ -31,7 +34,7 @@ PEW_RELIGION = PEW_COMPARABLES | {"religion_muy_importante", "reza_a_diario"}
 # las regiones de democracia_latinobarometro_regiones.csv, sus períodos y el mínimo de casos (los de scripts/democracia_latinobarometro.py)
 REGIONES_LB = {"Gran Buenos Aires", "Pampeana", "Noroeste", "Noreste", "Cuyo", "Patagonia"}
 PERIODOS_LB = {"1997-2002", "2003-2006", "2007-2010", "2011-2016", "2017-2024"}
-INDICADORES_LB = {"apoyo_democracia", "satisfaccion_democracia", "catolicos", "confianza_iglesia"}
+INDICADORES_LB = {"apoyo_democracia", "satisfaccion_democracia", "catolicos", "evangelicos", "sin_religion", "confianza_iglesia"}
 MINIMO_LB = 100
 # Pew por zona (scripts/democracia_pew.py): las cuatro zonas de Pew, no las regiones del INDEC
 ZONAS_PEW = ["AMBA", "Centro", "Norte", "Sur"]
@@ -221,6 +224,55 @@ def controlar_regiones(filas, fuente="Latinobarómetro", periodos=PERIODOS_LB, i
     return problemas
 
 
+def controlar_creencias(enc, lb, conicet, libertad):
+    """Las tablas de Mapa de creencias (democracia_sitio.creencias_tablas): enc, conicet y libertad son las del sitio, lb la de oleadas."""
+    import democracia_latinobarometro as dlb
+    import democracia_sitio as ds
+    problemas = []
+    claves = Counter((r["serie"], r["anio"], r["indicador"]) for r in enc)
+    problemas += [f"Mapa de creencias repetida: {k}" for k, n in claves.items() if n > 1]
+    for r in enc:
+        donde = f"Mapa de creencias {r['serie']} {r['anio']} {r['indicador']}"
+        if (r["serie"], r["indicador"]) not in ds.PREGUNTAS_CREENCIAS:
+            problemas.append(f"{donde}: la serie no tiene su pregunta en PREGUNTAS_CREENCIAS")
+        if not 0 <= r["porcentaje"] <= 100:
+            problemas.append(f"{donde}: porcentaje fuera de lugar")
+        duda = r["serie"] == "Latinobarómetro" and r["anio"] == ds.LB_EN_DUDA and r["indicador"] in ("catolicos", "evangelicos", "sin_religion")
+        if bool(r["en_duda"]) != duda:
+            problemas.append(f"{donde}: {'tendría que ir hueco' if duda else 'no tendría que ir hueco'}")
+        if r["en_duda"] and "en duda" not in r["nota"]:
+            problemas.append(f"{donde}: un punto hueco tiene que decir por qué en su nota")
+        if r["margen"] == "" and r["serie"] not in ("CONICET", "Pew (religión)"):
+            problemas.append(f"{donde}: sin margen")
+        if ";" in r["nota"]:
+            problemas.append(f"{donde}: la nota tiene punto y coma")
+    # lo que publicó el informe 2024 de Latinobarómetro: a menos de un punto, o la nota lo dice
+    pub = {"catolicos": 63, "evangelicos": 9, "confianza_iglesia": 49}
+    for ind, v in pub.items():
+        r = next((x for x in enc if x["serie"] == "Latinobarómetro" and x["anio"] == 2024 and x["indicador"] == ind), None)
+        if not r or (abs(r["porcentaje"] - v) > 1 and "informe" not in r["nota"]):
+            problemas.append(f"Mapa de creencias Latinobarómetro 2024 {ind}: no da {v}% ni lo aclara")
+    sin = next((x for x in enc if x["serie"] == "Latinobarómetro" and x["anio"] == 2024 and x["indicador"] == "sin_religion"), None)
+    if not sin or "ninguna" not in sin["nota"]:
+        problemas.append("Mapa de creencias: Latinobarómetro 2024 sin religión tiene que aclarar que el informe cuenta solo \"ninguna\"")
+    sin_grupo = sorted({r["respuesta"] for r in lb if r["indicador"] == "religion" and dlb.clase_religion(r["respuesta"]) is None})
+    if sin_grupo:
+        problemas.append(f"Latinobarómetro: respuestas de religión sin grupo en clase_religion: {sin_grupo}")
+    # el CONICET: el país y las seis regiones en cada año y pregunta
+    for a in (2008, 2019):
+        for ind in ("catolicos", "evangelicos", "sin_religion"):
+            t = {r["region"] for r in conicet if r["anio"] == a and r["indicador"] == ind}
+            if t != REGIONES_CONICET | {"Argentina"}:
+                problemas.append(f"Mapa de creencias CONICET {a} {ind}: no tiene el país y las seis regiones")
+    # la libertad de religión de V-Dem en la escala de la pregunta, de 0 a 4, y los dos índices de Pew
+    for r in libertad:
+        if r["variable"] == "v2clrelig_osp" and not (0 <= r["bajo"] <= r["valor"] <= r["alto"] <= 4):
+            problemas.append(f"Mapa de creencias V-Dem {r['anio']}: fuera de la escala de 0 a 4 o de su banda")
+    if {r["variable"] for r in libertad if r["fuente"] == "Pew"} != set(ds.RESTRICCIONES):
+        problemas.append("Mapa de creencias: faltan los dos índices de restricciones de Pew")
+    return problemas
+
+
 def leer(nombre):
     with open(MANUAL / nombre, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -239,6 +291,17 @@ def main():
                  + controlar_regiones(leer("democracia_lapop_zonas.csv"), "LAPOP por zona", PERIODOS_LAPOP, INDICADORES_LAPOP,
                                       regiones_esperadas=ZONAS_PEW)
                  + controlar_regiones(leer("democracia_lapop_regiones.csv"), "LAPOP", PERIODOS_LAPOP, INDICADORES_LAPOP, FALTAN_LAPOP))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import democracia_sitio as ds
+    t = ds.creencias_tablas()
+    cr = (t["mapa_creencias_encuestas"], leer("democracia_latinobarometro.csv"), t["mapa_creencias_conicet"], t["mapa_creencias_libertad"])
+    problemas += controlar_creencias(*cr)
+    # el control de Mapa de creencias tiene que marcar un hueco sin nota, una respuesta de religión sin grupo y una región del CONICET que falta
+    enc = [dict(r, nota="") if r["en_duda"] else r for r in cr[0]]
+    lb = cr[1] + [dict(cr[1][0], indicador="religion", respuesta="Espiritista")]
+    con = [r for r in cr[2] if r["region"] != "NOA"]
+    if len(controlar_creencias(enc, lb, con, cr[3])) < 3:
+        problemas.append("el control de Mapa de creencias no marca un hueco sin nota, una respuesta sin grupo ni una región que falta")
     # el control tiene que marcar una tabla rota: una fila sin documento y una repetida
     rota = leer("democracia_encuestas.csv")
     rota[0] = dict(rota[0], documento="")

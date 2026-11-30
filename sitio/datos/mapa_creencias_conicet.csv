@@ -1,0 +1,43 @@
+anio,region,indicador,porcentaje,lugar,nota
+2008,Argentina,catolicos,76.5,tabla 6,"Primera Encuesta sobre Creencias y Actitudes Religiosas, primer semestre de 2008."
+2019,Argentina,catolicos,62.9,tabla 6,Segunda Encuesta sobre Creencias y Actitudes Religiosas.
+2008,AMBA,catolicos,69.1,tabla 7,
+2019,AMBA,catolicos,56.4,tabla 7,
+2008,Centro,catolicos,79.2,tabla 7,
+2019,Centro,catolicos,65.7,tabla 7,
+2008,Cuyo,catolicos,82.6,tabla 7,
+2019,Cuyo,catolicos,69.7,tabla 7,"La tabla 5 da 69,6."
+2008,NEA,catolicos,84.8,tabla 7,
+2019,NEA,catolicos,67.4,tabla 7,
+2008,NOA,catolicos,91.7,tabla 7,
+2019,NOA,catolicos,76.0,tabla 7,
+2008,Patagonia,catolicos,61.5,tabla 7,
+2019,Patagonia,catolicos,51.3,tabla 7,"La tabla 5 da 51,0."
+2008,Argentina,evangelicos,9.0,tabla 6,"Primera Encuesta sobre Creencias y Actitudes Religiosas, primer semestre de 2008."
+2019,Argentina,evangelicos,15.3,tabla 6,Segunda Encuesta sobre Creencias y Actitudes Religiosas.
+2008,AMBA,evangelicos,9.1,tabla 7,
+2019,AMBA,evangelicos,15.0,tabla 7,
+2008,Centro,evangelicos,8.3,tabla 7,
+2019,Centro,evangelicos,11.3,tabla 7,
+2008,Cuyo,evangelicos,5.3,tabla 7,
+2019,Cuyo,evangelicos,13.2,tabla 7,"La tabla 5 da 14,5. Sin filiación y evangélicos aparecen invertidos entre las tablas 5 y 7."
+2008,NEA,evangelicos,10.8,tabla 7,
+2019,NEA,evangelicos,23.1,tabla 7,
+2008,NOA,evangelicos,3.7,tabla 7,
+2019,NOA,evangelicos,16.9,tabla 7,"La tabla 5 da 16,7."
+2008,Patagonia,evangelicos,21.6,tabla 7,
+2019,Patagonia,evangelicos,24.4,tabla 7,"Con los católicos y los sin filiación de la tabla 7 suma 100,1: no deja lugar a otras religiones. Revisar con los autores."
+2008,Argentina,sin_religion,11.3,tabla 6,"Primera Encuesta sobre Creencias y Actitudes Religiosas, primer semestre de 2008."
+2019,Argentina,sin_religion,18.9,tabla 6,Segunda Encuesta sobre Creencias y Actitudes Religiosas.
+2008,AMBA,sin_religion,18.0,tabla 7,
+2019,AMBA,sin_religion,26.2,tabla 7,
+2008,Centro,sin_religion,9.4,tabla 7,
+2019,Centro,sin_religion,18.6,tabla 7,
+2008,Cuyo,sin_religion,10.0,tabla 7,
+2019,Cuyo,sin_religion,14.5,tabla 7,"La tabla 5 da 13,2. Sin filiación y evangélicos aparecen invertidos entre las tablas 5 y 7."
+2008,NEA,sin_religion,3.2,tabla 7,
+2019,NEA,sin_religion,7.0,tabla 7,
+2008,NOA,sin_religion,1.8,tabla 7,
+2019,NOA,sin_religion,5.0,tabla 7,
+2008,Patagonia,sin_religion,11.7,tabla 7,
+2019,Patagonia,sin_religion,24.4,tabla 7,"La tabla 5 da 24,3."
