@@ -16,6 +16,7 @@ Los {{ruta}} de los textos en inglés pasan por periodo(): {{ruta|per}} da "May 
 Sola, lista las claves de una ficha con su castellano y su huella, para escribir textos.json:
     python scripts/ingles.py f-empleo
 """
+import fnmatch
 import hashlib
 import html
 import json
@@ -98,7 +99,8 @@ _PIEZAS = [
     ("consultar", r'<p class="ir-consultas"><a class="boton principal" href="[^"]*">(.*?)</a></p>', False),
     ("nota", r'<p class="nota">(.*?)</p>', False),
     ("fuente", r'<div class="pie"><span>(.*?)</span>', False),
-    ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"', True),
+    # (con más atributos después del nombre, como el del BCRA: su data-vistas es el estado de los botones, que la parte rehace en inglés)
+    ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"[^>]*>', True),
     ("pestanas", r'<div class="conmutador pestanas" role="tablist" aria-label="([^"]*)"', True),
     # el rótulo de un selector, con o sin id en la etiqueta (dg-elige, en el dengue)
     ("selector", r'<label class="selector-ficha"[^>]*><span>(.*?)</span>', True),
@@ -344,7 +346,8 @@ def _tablas(h, pid, T, sitio, conf=None):
 
 # los períodos del resumen que usa la página en inglés (el pie, las descripciones, los textos del código) tienen que entenderse: uno con
 # una forma nueva haría fallar EN.per en el navegador. "resumen" de la página dice qué partes del resumen lee ("nuevos.ex_*": solo esas
-# claves), y "periodos_no" de textos.json, las rutas con un mes que no son períodos (frases)
+# claves), y "periodos_no" de textos.json, las rutas con un mes que no son períodos (frases, o las unidades de las variables del BCRA:
+# "índice, 2 de febrero de 2002 = 1"), con comodines ("externo.bcra.variables.*.u")
 _CON_PERIODO = re.compile(r"\b(" + "|".join(MES_ES) + r"|trimestre|semestre)\b")
 
 
@@ -358,7 +361,7 @@ def _periodos(resumen, pid, conf, T):
         elif isinstance(v, list):
             for i, x in enumerate(v):
                 mirar(x, f"{ruta}.{i}")
-        elif isinstance(v, str) and _CON_PERIODO.search(v) and ruta not in T.get("periodos_no", []):
+        elif isinstance(v, str) and _CON_PERIODO.search(v) and not any(fnmatch.fnmatchcase(ruta, x) for x in T.get("periodos_no", [])):
             try:
                 periodo(v)
             except FallaIngles:

@@ -2754,7 +2754,9 @@ const BV = SX.bcra;
 const bcrVar = () => BV.variables.find(x => String(x.id) === MED["bcra-id"]) || BV.variables[0];
 // los valores ínfimos de las series desde 1940 vienen también como logaritmo, porque con cuatro decimales serían cero
 const bcrValor = r => r.log10_valor != null ? 10 ** r.log10_valor : r.valor;
-$("bcra-sel").innerHTML = d3.groups(BV.variables, x => x.g).map(([g, vs]) => `<optgroup label="${g}">${vs.map(x => `<option value="${x.id}">${x.n}</option>`).join("")}</optgroup>`).join("");
+// (en inglés, los grupos y los nombres de las variables salen de "valores" de scripts/en/textos.json)
+const bvTx = s => IDIOMA === "en" ? EN.val(s) : s;
+$("bcra-sel").innerHTML = d3.groups(BV.variables, x => x.g).map(([g, vs]) => `<optgroup label="${bvTx(g)}">${vs.map(x => `<option value="${x.id}">${bvTx(x.n)}</option>`).join("")}</optgroup>`).join("");
 MED["bcra-id"] = String(BV.variables[0].id);
 MED["bcra-m"] = "nominal";
 $("bcra-sel").addEventListener("change", ev => { MED["bcra-id"] = ev.target.value; cambiarVista("bcra"); });
@@ -3906,12 +3908,10 @@ const TABLA_VISTA = {
   // f-cumbres: la tabla del IGN como la publica, sin los ids del dibujo
   "f-cumbres": t => t.map(r => ({cumbre: r.nombre_ign, provincia: r.provincia, altura_m: r.altura_m})),
   "f-bcra": t => {
-    const v = bcrVar(), filas = t.filter(r => r.id === v.id).reverse();
-    const NOM = {valor_real: v.t === "dolar" ? `a precios de ${mesPer(BV.tcr_mes)}` : `en pesos de ${mesPer(BV.ipc_mes)}`, pct_pbi: "en % del PBI",
-      tasa_real_mensual: "tasa real a 30 días, %", inflacion_mes_siguiente: "inflación del mes siguiente, %", variacion_12m: "variación en 12 meses, %",
-      variacion_real_12m: "variación sin inflación, %", inflacion_12m: "inflación de los mismos 12 meses, %", inflacion_12m_siguientes: "inflación de los 12 meses siguientes, %"};
+    // los encabezados llevan el nombre de la variable: los arma la parte de la página (TXP.economia, en inglés con EN.colYa)
+    const v = bcrVar(), filas = t.filter(r => r.id === v.id).reverse(), L = TXP.economia, NOM = L.bcrCols(v);
     const cols = Object.keys(NOM).filter(c => filas.some(r => r[c] != null));
-    return filas.map(r => ({mes: r.mes, [`${v.n}, ${v.u}`]: bcrValor(r), ...Object.fromEntries(cols.map(c => [NOM[c], r[c]]))}));
+    return filas.map(r => ({mes: r.mes, [L.bcrColValor(v)]: bcrValor(r), ...Object.fromEntries(cols.map(c => [NOM[c], r[c]]))}));
   }
 };
 // la tabla de una ficha de TABLA_PROPIA: puede no tener filas (por ejemplo, una votación del Senado sin acta nominal)
@@ -5104,27 +5104,23 @@ if (nosCifras) {
 /* F8 (plan de mejora, 1 de noviembre de 2026): actualizar un monto por la inflación del país o de una región. El índice de cada región se arma
    encadenando sus variaciones mensuales desde diciembre de 2016 (= 100), como el del país. Lo que se escribe no se guarda ni se envía */
 function calcInflacion(el) {
-  const filas = T.inflacion_mensual, REGS = [["pais", "Todo el país"], ["gba", "Gran Buenos Aires"], ["pampeana", "Pampeana"], ["noreste", "Noreste"],
-    ["noroeste", "Noroeste"], ["cuyo", "Cuyo"], ["patagonia", "Patagonia"]];
+  const L = TXP.economia, filas = T.inflacion_mensual, REGS = L.ciRegs;
   const idx = {pais: filas.map(r => r.indice)};
   REGS.slice(1).forEach(([k]) => { let v = 100; idx[k] = filas.map((r, i) => i === 0 ? 100 : (v *= 1 + (r[`mensual_${k}`] || 0) / 100)); });
-  const mesTx = p => `${MESES[+p.slice(5, 7) - 1]} de ${p.slice(0, 4)}`, ult = filas.length - 1;
+  const mesTx = L.mesTx, ult = filas.length - 1;
   // como lienzo(): sin la silueta de "cargando" y sin el resaltado del gráfico anterior
   el.removeAttribute("aria-busy"); el.resaltar = null;
-  el.innerHTML = `<div class="calc calc-inflacion"><label class="selector-ficha"><span>Monto en pesos</span><input type="number" min="0" step="1000" ` +
-    `inputmode="numeric" class="ci-monto" value="100000"></label><label class="selector-ficha"><span>Del mes</span><select class="ci-mes">` +
+  el.innerHTML = `<div class="calc calc-inflacion"><label class="selector-ficha"><span>${L.ciMonto}</span><input type="number" min="0" step="1000" ` +
+    `inputmode="numeric" class="ci-monto" value="100000"></label><label class="selector-ficha"><span>${L.ciMes}</span><select class="ci-mes">` +
     filas.slice(0, ult).map((r, i) => `<option value="${i}">${mesTx(r.periodo)}</option>`).reverse().join("") + `</select></label>` +
-    `<label class="selector-ficha"><span>En</span><select class="ci-reg">${REGS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>` +
+    `<label class="selector-ficha"><span>${L.ciEn}</span><select class="ci-reg">${REGS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>` +
     `<p class="calc-res" aria-live="polite"></p></div>`;
   const m = el.querySelector(".ci-monto"), mes = el.querySelector(".ci-mes"), reg = el.querySelector(".ci-reg"), res = el.querySelector(".calc-res");
   mes.value = String(Math.max(0, ult - 60));
   reg.value = (REG_IPC[prov] || ["pais"])[0];
   const calcular = () => {
     const k = reg.value, i = +mes.value, v = +m.value, x = idx[k][ult] / idx[k][i], n = REGS.find(r => r[0] === k)[1];
-    const donde = k === "pais" ? "en todo el país" : `en ${REG_ART[n] || n}`;
-    res.innerHTML = !(v > 0) ? "Escribí un monto en pesos." : `${n0(v)} pesos de ${mesTx(filas[i].periodo)} ${donde} equivalen a <b>${n0(v * x)} pesos de ` +
-      `${mesTx(filas[ult].periodo)}</b>: ${x >= 2 ? `los precios se multiplicaron por ${n1(x)}` : `los precios subieron ${pct((x - 1) * 100)}`} en ese tiempo, ` +
-      `según el índice de precios al consumidor del INDEC.`;
+    res.innerHTML = !(v > 0) ? L.ciVacio : L.ciRes(v, x, n, k, filas[i].periodo, filas[ult].periodo);
   };
   el.querySelector(".calc").addEventListener("input", calcular);
   el.querySelector(".calc").addEventListener("change", calcular);
@@ -5137,43 +5133,37 @@ function calcInflacion(el) {
 // IPC con más detalle (fuentes nuevas aprobadas por el autor el 14 de noviembre de 2026): los grupos y las clases de una región en los doce
 // meses hasta el último mes. El INDEC no publica este nivel para el país entero, por eso se elige la región
 function ipcDetalle(a) {
-  const el = G("inflacion-rubros"), r = MED["ipc-reg"], ED = EIP.detalle, n = $("ipd-sel").selectedOptions[0].textContent, gen = ED.general[r];
+  const el = G("inflacion-rubros"), r = MED["ipc-reg"], ED = EIP.detalle, n = $("ipd-sel").selectedOptions[0].textContent, gen = ED.general[r], L = TXP.economia;
   // dos aperturas el INDEC las publica solo en el Gran Buenos Aires
-  const data = T.inflacion_detalle.filter(d => d["interanual_" + r] != null).map(d => ({codigo_indec: "d" + d.codigo, territorio: d.rubro, corto: d.rubro, ia: d["interanual_" + r], m: d["mensual_" + r],
-    desc: d.descripcion_indec}));
+  const data = T.inflacion_detalle.filter(d => d["interanual_" + r] != null).map(d => ({codigo_indec: "d" + d.codigo, territorio: L.rubro(d.rubro), corto: L.rubro(d.rubro), ia: d["interanual_" + r], m: d["mensual_" + r],
+    desc: L.rubro(d.descripcion_indec)}));
   const ord = [...data].sort((x, y) => y.ia - x.ia), max = ord[0], min = ord[ord.length - 1];
-  $t("inflacion-rubros").textContent = `En ${REG_ART[n] || n}, en los doce meses hasta ${ED.mes}, el aumento más grande fue el de ${inicialMin(max.territorio)}, ` +
-    `${pct(max.ia)}, según el INDEC. ` + (min.ia < 0 ? `En cambio, ${inicialMin(min.territorio)} costaba ${pct(-min.ia)} menos que un año antes. ` :
-    `El más chico, el de ${inicialMin(min.territorio)}, ${pct(min.ia)}. `) + `El nivel general de la región, ${pct(gen)}. El INDEC publica este detalle ` +
-    `por región y no para el país entero.`;
+  $t("inflacion-rubros").textContent = L.ipdTexto(r, n, max, min, gen, ED);
   refrescarTabla("f-inflacion-rubros");
-  barrasH(el, {anim: a, data, k: "ia", vf: pct, af: v => n0(v) + "%", ref: gen, refLab: `Nivel general ${pct(gen)}`, paisLab: "Nivel general",
-    l: 190, lAngosto: 150, corto: d => d.corto,
-    tip: d => `<b>${d.territorio}</b><br>${d.desc}<br>${pct(d.ia)} en los doce meses hasta ${ED.mes}<br>${pct(d.m)} en el mes`});
+  barrasH(el, {anim: a, data, k: "ia", vf: pct, af: v => n0(v) + "%", ref: gen, refLab: L.nivelRef(pct(gen)), paisLab: L.nivelGeneral,
+    l: 190, lAngosto: 150, corto: d => d.corto, tip: d => L.ipdTip(d, ED)});
 }
 function calcInflacionPersonal(el) {
-  const filas = T.inflacion_personal, REGS = [["gba", "Gran Buenos Aires"], ["pampeana", "Pampeana"], ["noreste", "Noreste"], ["noroeste", "Noroeste"],
-    ["cuyo", "Cuyo"], ["patagonia", "Patagonia"]];
+  const L = TXP.economia, filas = T.inflacion_personal, REGS = L.cpRegs;
   el.removeAttribute("aria-busy"); el.resaltar = null;
-  el.innerHTML = `<div class="calc calc-inflacion"><label class="selector-ficha"><span>Región</span><select class="cp-reg">` +
-    REGS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("") + `</select></label><fieldset class="calc-personas"><legend>Cuánto de tu gasto va a ` +
-    `cada rubro, en %</legend><div class="cp-rubros"></div><button type="button" class="boton chico cp-volver">Volver a los pesos del INDEC</button></fieldset>` +
+  el.innerHTML = `<div class="calc calc-inflacion"><label class="selector-ficha"><span>${L.cpRegion}</span><select class="cp-reg">` +
+    REGS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("") + `</select></label><fieldset class="calc-personas"><legend>${L.cpLeyenda}` +
+    `</legend><div class="cp-rubros"></div><button type="button" class="boton chico cp-volver">${L.cpVolver}</button></fieldset>` +
     `<p class="calc-res" aria-live="polite"></p></div>`;
   const reg = el.querySelector(".cp-reg"), caja = el.querySelector(".cp-rubros"), res = el.querySelector(".calc-res");
   reg.value = (REG_IPC[prov] || ["gba"])[0];
   const deReg = () => filas.filter(r => r.region === reg.value);
   const llenar = () => {
-    caja.innerHTML = deReg().map(r => `<label class="selector-ficha"><span>${r.rubro}</span><input type="number" min="0" max="100" step="0.1" ` +
+    caja.innerHTML = deReg().map(r => `<label class="selector-ficha"><span>${L.rubro(r.rubro)}</span><input type="number" min="0" max="100" step="0.1" ` +
       `inputmode="decimal" data-d="${r.division}" value="${n1(r.peso_efectivo).replace(",", ".")}"></label>`).join("");
   };
   const calcular = () => {
     const var12 = Object.fromEntries(deReg().map(r => [r.division, r.variacion_12m])), n = REGS.find(x => x[0] === reg.value)[1];
     const pesos = [...caja.querySelectorAll("input")].map(i => [i.dataset.d, Math.max(0, +i.value || 0)]), tot = pesos.reduce((s, [, w]) => s + w, 0);
     const ofi = deReg().reduce((s, r) => s + r.peso_efectivo * r.variacion_12m, 0) / 100;
-    if (!(tot > 0)) { res.textContent = "Escribí un porcentaje en al menos un rubro."; return; }
+    if (!(tot > 0)) { res.textContent = L.cpVacio; return; }
     const tu = pesos.reduce((s, [d, w]) => s + w * var12[d], 0) / tot;
-    res.innerHTML = `Con esos pesos, tus precios subieron <b>${pct(tu)}</b> en los doce meses hasta ${EIP.mes} en ${REG_ART[n] || n}. Con los del INDEC, ` +
-      `${pct(ofi)}.` + (Math.abs(tot - 100) > 0.5 ? ` Tus porcentajes suman ${n1(tot)} y se reparten en proporción.` : "");
+    res.innerHTML = L.cpRes(tu, n, ofi, tot);
   };
   reg.addEventListener("change", () => { llenar(); calcular(); });
   el.querySelector(".cp-volver").addEventListener("click", () => { llenar(); calcular(); caja.querySelector("input").focus(); });
@@ -5409,7 +5399,9 @@ const pintarCifras = () => {
    tocar la tarjeta lleva a la ficha. Las tarjetas sin datos para eso (por ejemplo las de Política, salvo los ATN) no muestran nada. */
 // (en inglés, como los semestres cortos de la portada: "Jan.–June 2026")
 const semCorto = r => IDIOMA === "en" ? `${r.semestre === 1 ? "Jan.–June" : "July–Dec."} ${r.anio}` : `${r.semestre === 1 ? "1.er" : "2.º"} sem. ${r.anio}`;
-const mesCorto = p => { const [y, m] = p.split("-"); return `${MESES[+m - 1].slice(0, 3)} ${y}`; };
+// (en inglés, como los diarios de Estados Unidos: "Oct. 2026", "June 2026")
+const mesCorto = p => { const [y, m] = p.split("-"); return IDIOMA === "en" ? `${["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.",
+  "Oct.", "Nov.", "Dec."][+m - 1]} ${y}` : `${MESES[+m - 1].slice(0, 3)} ${y}`; };
 const serieM = (tit, d, f, n = 10, hl = null) => ({tit, d: d.filter(x => x[1] != null && isFinite(x[1])).slice(-n), f, hl});
 const provM = (tit, filas, k, pais, f) => ({tit, prov: filas.filter(r => r[k] != null && NOMBRES[r.codigo_indec]).map(r => ({c: r.codigo_indec, v: r[k]})), pais, f});
 const TOT_DIP = (() => { const r = T.representacion_provincias || []; return r.length ? d3.sum(r, x => x.poblacion) / d3.sum(r, x => x.diputados) : null; })();

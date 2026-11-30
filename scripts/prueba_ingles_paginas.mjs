@@ -185,10 +185,11 @@ for (const pid of PAGS) {
   for (const l of [...lugares]) if (l.startsWith("Gran ")) lugares.add("Greater " + l.slice(5));
   PROPIOS.forEach(l => lugares.add(l));
   // los países que se escriben igual en los dos idiomas ("Paraguay", "Chile"), de "valores" de textos.json
-  Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && lugares.add(k));
+  // (no las letras sueltas, como los códigos de los sectores: "B" borraría la letra de "By")
+  Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && k.length > 1 && lugares.add(k));
   // con los espacios que no cortan de sinViuda() (la última palabra de un párrafo) como espacios comunes: "Tierra del Fuego" al final
   const sinLugares = s => [...lugares].sort((a, b) => b.length - a.length).reduce((t, l) => t.split(l).join(" "), s.replace(/\u00a0/g, " "));
-  const quedan = s => sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w && !SIGLAS.has(w) && /\p{L}/u.test(w));
+  const quedan = s => sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w.length > 1 && !SIGLAS.has(w) && /\p{L}/u.test(w));
   for (const r of [en, enProv]) {
     r.errores.forEach(e => problemas.push(`${pid}: ${e.slice(0, 300)}`));
     r.rotos.forEach(x => problemas.push(`${pid}: enlace a un archivo que no existe: ${x}`));

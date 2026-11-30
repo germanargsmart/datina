@@ -501,6 +501,75 @@
           "Is there more poverty in the provincial capitals with more unemployment or fewer jobs?"
         ]
       ]
+    },
+    "economia": {
+      "titulo": "Prices and activity",
+      "descripcion": "Prices and activity: How fast are prices rising, and how is the economy doing? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-inflacion",
+        "f-inflacion-rubros",
+        "f-mayoristas",
+        "f-expectativas",
+        "f-canastas",
+        "f-salario-minimo",
+        "f-crianza",
+        "f-salario-real",
+        "f-emae",
+        "f-sectores-empleo",
+        "f-industria",
+        "f-supermercados",
+        "f-confianza-consumidor",
+        "f-bcra"
+      ],
+      "resumen": [
+        "economia",
+        "expectativas_inflacion",
+        "confianza_consumidor",
+        "externo.bcra*"
+      ],
+      "js": [
+        "LEAD.supermercados",
+        "LEAD.inflacion",
+        "LEAD.inflacion-rubros",
+        "LEAD.canastas",
+        "LEAD.industria",
+        "LEAD.crianza",
+        "LEAD.salario-real",
+        "LEAD.mayoristas",
+        "LEAD.sectores-empleo",
+        "LEAD.emae",
+        "TX.salario-minimo"
+      ],
+      "textos": [
+        [
+          "432e694e",
+          "How fast are prices rising, and how is the economy doing?"
+        ],
+        [
+          "bebd3a50",
+          "Prices come first: inflation nationwide, in each region and for each category, the inflation people expect and the cost of the basket that sets the poverty line. Next come wages adjusted for inflation, economic activity, supermarket sales and consumer confidence. The page ends with the dollar, interest rates and money, with data from the Central Bank. Salaries in each province are under"
+        ],
+        [
+          "577aa70a",
+          ", and how many people are poor, under"
+        ],
+        [
+          "b6bb5d15",
+          "Chapters"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "0e93aba3",
+          "How many dollars do people and companies buy each year?"
+        ],
+        [
+          "79544b98",
+          "Chapters on this page"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -624,7 +693,26 @@
     "SERIE_CIFRA.f-pobreza",
     "SERIE_CIFRA.x-indigencia",
     "SERIE_CIFRA.f-censo",
-    "SERIE_CIFRA.f-internet"
+    "SERIE_CIFRA.f-internet",
+    "CLAVE.f-mayoristas",
+    "CLAVE.f-inflacion-rubros",
+    "CLAVE.f-salario-minimo",
+    "CLAVE.f-canastas",
+    "CLAVE.f-industria",
+    "CLAVE.f-crianza",
+    "CLAVE.f-salario-real",
+    "CLAVE.f-emae",
+    "CLAVE.f-supermercados",
+    "INDP.f-supermercados|var_12m",
+    "EXTRA.x-inflacion-mes",
+    "SERIE_CIFRA.f-inflacion",
+    "SERIE_CIFRA.x-inflacion-mes",
+    "SERIE_CIFRA.f-salario-minimo",
+    "SERIE_CIFRA.f-canastas",
+    "SERIE_CIFRA.f-salario-real",
+    "SERIE_CIFRA.f-emae",
+    "SERIE_CIFRA.f-supermercados",
+    "CLAVE.f-bcra"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -1024,7 +1112,16 @@
     "Por región y ciudad (CSV)": "By region and city (CSV)",
     "Del país, por trimestre (CSV)": "Nationwide, by quarter (CSV)",
     "Asignaciones de los menores del país (CSV)": "Allowances for children nationwide (CSV)",
-    "Indicador": "Indicator"
+    "Indicador": "Indicator",
+    "Detalle por región (CSV)": "Detail by region (CSV)",
+    "Lista de variables (CSV)": "List of variables (CSV)",
+    "Período": "Period",
+    "Región": "Region",
+    "Rubros y categorías (CSV)": "Categories and price types (CSV)",
+    "Valores por mes (CSV)": "Values by month (CSV)",
+    "Variable": "Variable",
+    "No se pudieron cargar los datos. Probá recargar la página.": "The data could not be loaded. Try reloading the page.",
+    "No hay datos de esta variable.": "There is no data for this variable."
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -1323,7 +1420,122 @@
     "menores": "People under 18 (estimated)",
     "cada_100_menores": "Per 100 people under 18",
     "via": "Allowance code",
-    "pct_menores": "% of people under 18"
+    "pct_menores": "% of people under 18",
+    "original": "Original series",
+    "interanual": "Change over 12 months (%)",
+    "desestacionalizada": "Seasonally adjusted",
+    "mensual_desest": "Monthly change, seasonally adjusted (%)",
+    "id": "ID",
+    "valor": "Value",
+    "valor_real": "Value adjusted for inflation",
+    "pct_pbi": "% of GDP",
+    "tasa_real_mensual": "Real monthly rate (%)",
+    "inflacion_mes_siguiente": "Inflation in the following month (%)",
+    "variacion_12m": "Change over 12 months (%)",
+    "variacion_real_12m": "Change over 12 months, adjusted for inflation (%)",
+    "inflacion_12m": "Inflation over the same 12 months (%)",
+    "inflacion_12m_siguientes": "Inflation over the following 12 months (%)",
+    "log10_valor": "Value (base-10 logarithm)",
+    "nombre_bcra": "Name used by the Central Bank",
+    "unidad": "Unit",
+    "ultimo_dato": "Latest figure",
+    "bys_men1": "Goods and services, under 1 year (pesos)",
+    "cuid_men1": "Care, under 1 year (pesos)",
+    "tot_men1": "Total, under 1 year (pesos)",
+    "bys_1a3": "Goods and services, ages 1 to 3 (pesos)",
+    "cuid_1a3": "Care, ages 1 to 3 (pesos)",
+    "tot_1a3": "Total, ages 1 to 3 (pesos)",
+    "bys_4a5": "Goods and services, ages 4 and 5 (pesos)",
+    "cuid_4a5": "Care, ages 4 and 5 (pesos)",
+    "tot_4a5": "Total, ages 4 and 5 (pesos)",
+    "bys_6a12": "Goods and services, ages 6 to 12 (pesos)",
+    "cuid_6a12": "Care, ages 6 to 12 (pesos)",
+    "tot_6a12": "Total, ages 6 to 12 (pesos)",
+    "real_men1": "Total adjusted for inflation, under 1 year (pesos)",
+    "real_1a3": "Total adjusted for inflation, ages 1 to 3 (pesos)",
+    "real_4a5": "Total adjusted for inflation, ages 4 and 5 (pesos)",
+    "real_6a12": "Total adjusted for inflation, ages 6 to 12 (pesos)",
+    "cba": "Basic food basket per adult equivalent (pesos)",
+    "cbt": "Total basic basket per adult equivalent (pesos)",
+    "cba_hogar": "Basic food basket, four-person household (pesos)",
+    "cbt_hogar": "Total basic basket, four-person household (pesos)",
+    "mensual_cba": "Food basket, monthly change (%)",
+    "interanual_cba": "Food basket, change over 12 months (%)",
+    "mensual_cbt": "Total basket, monthly change (%)",
+    "interanual_cbt": "Total basket, change over 12 months (%)",
+    "interanual_ipc_gba": "Greater Buenos Aires prices, change over 12 months (%)",
+    "nacional": "Nationwide",
+    "personal": "Personal situation",
+    "macro": "Macroeconomic situation",
+    "bienes": "Durable goods and real estate",
+    "capital": "Buenos Aires City",
+    "gba": "Greater Buenos Aires",
+    "interior": "Rest of the country",
+    "mediana": "Median (%)",
+    "promedio": "Average (%)",
+    "inflacion_12m_anteriores": "Inflation over the previous 12 months (%)",
+    "sector": "Sector",
+    "rama": "Branch",
+    "descripcion": "Description",
+    "codigo": "Code",
+    "division": "Division",
+    "rubro": "Category",
+    "descripcion_indec": "INDEC description",
+    "interanual_gba": "Greater Buenos Aires, change over 12 months (%)",
+    "interanual_pampeana": "Pampas, change over 12 months (%)",
+    "interanual_noreste": "Northeast, change over 12 months (%)",
+    "interanual_noroeste": "Northwest, change over 12 months (%)",
+    "interanual_cuyo": "Cuyo, change over 12 months (%)",
+    "interanual_patagonia": "Patagonia, change over 12 months (%)",
+    "mensual_gba": "Greater Buenos Aires, monthly change (%)",
+    "mensual_pampeana": "Pampas, monthly change (%)",
+    "mensual_noreste": "Northeast, monthly change (%)",
+    "mensual_noroeste": "Northwest, monthly change (%)",
+    "mensual_cuyo": "Cuyo, monthly change (%)",
+    "mensual_patagonia": "Patagonia, monthly change (%)",
+    "indice": "Index",
+    "mensual": "Monthly change (%)",
+    "corto": "Short name",
+    "ipim": "Wholesale prices (index)",
+    "nacionales": "Domestic products (index)",
+    "importados": "Imported products (index)",
+    "ipc": "Consumer prices (index)",
+    "dolar": "Dollar (index)",
+    "ia_ipim": "Wholesale prices, change over 12 months (%)",
+    "ia_nacionales": "Domestic products, change over 12 months (%)",
+    "ia_importados": "Imported products, change over 12 months (%)",
+    "ia_ipc": "Consumer prices, change over 12 months (%)",
+    "ia_dolar": "Dollar, change over 12 months (%)",
+    "salario_minimo": "Minimum wage (pesos)",
+    "pct_canasta_total": "% of the total basic basket",
+    "pct_canasta_alimentaria": "% of the basic food basket",
+    "privado": "Registered private sector (index)",
+    "publico": "Public sector (index)",
+    "registrado": "All registered workers (index)",
+    "interanual_real_privado": "Registered private sector, change over 12 months adjusted for inflation (%)",
+    "interanual_real_publico": "Public sector, change over 12 months adjusted for inflation (%)",
+    "interanual_real_registrado": "All registered workers, change over 12 months adjusted for inflation (%)",
+    "letra": "Section letter",
+    "actividad_1": "Activity, past year (%)",
+    "empleo_1": "Employment, past year (%)",
+    "actividad_10": "Activity, 10 years (%)",
+    "empleo_10": "Employment, 10 years (%)",
+    "region": "Region",
+    "var_mes": "Monthly change (%)",
+    "en_el_anio": "Year to date (%)",
+    "veces_desde_dic_2016": "Times December 2016 prices",
+    "cbt_anio_anterior": "Total basic basket a year earlier (pesos)",
+    "ponderacion_2016": "2016 weight (%)",
+    "peso_efectivo": "Effective weight (%)",
+    "indice_inicio": "Index at the start",
+    "indice_final": "Index at the end",
+    "doce_meses": "Change over 12 months vs. previous 12 (%)",
+    "industria": "Manufacturing (index)",
+    "mineria": "Mining (index)",
+    "pct_men1": "Under 1 year, % of salary",
+    "pct_1a3": "Ages 1 to 3, % of salary",
+    "pct_4a5": "Ages 4 and 5, % of salary",
+    "pct_6a12": "Ages 6 to 12, % of salary"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -1588,7 +1800,285 @@
     "Asignación Universal por Hijo": "Universal Child Allowance (AUH)",
     "Padre o madre jubilado o pensionado": "Parent with a retirement or survivor benefit",
     "Padre o madre con pensión no contributiva": "Parent with a non-contributory pension",
-    "Ninguna asignación familiar": "No family allowance"
+    "Ninguna asignación familiar": "No family allowance",
+    "Tipo de cambio": "Exchange rate",
+    "Tasas de interés": "Interest rates",
+    "Dinero": "Money",
+    "Depósitos y préstamos": "Deposits and loans",
+    "Préstamos por tipo": "Loans by type",
+    "Dólares en los bancos": "Dollars in banks",
+    "Dinero, serie histórica": "Money, historical series",
+    "Precios": "Prices",
+    "Índices de actualización": "Adjustment indexes",
+    "Tasas acumuladas para juicios": "Accumulated rates for court cases",
+    "Dólar minorista, promedio vendedor": "Retail dollar, average selling rate",
+    "Dólar mayorista de referencia (A3500)": "Reference wholesale dollar (A3500)",
+    "Banda cambiaria, límite inferior": "Exchange rate band, lower limit",
+    "Banda cambiaria, límite superior": "Exchange rate band, upper limit",
+    "Plazo fijo a 30 días": "30-day fixed-term deposit",
+    "Plazo fijo en dólares": "Fixed-term deposit in dollars",
+    "BADLAR de bancos privados, nominal anual": "BADLAR at private banks, nominal annual",
+    "BADLAR de bancos privados, efectiva anual": "BADLAR at private banks, effective annual",
+    "TAMAR de bancos privados, nominal anual": "TAMAR at private banks, nominal annual",
+    "TAMAR de bancos privados, efectiva anual": "TAMAR at private banks, effective annual",
+    "TM20 de bancos privados": "TM20 at private banks",
+    "Préstamos entre bancos privados (BAIBAR)": "Loans between private banks (BAIBAR)",
+    "Adelantos en cuenta corriente": "Overdrafts",
+    "Préstamos personales": "Personal loans",
+    "Base monetaria": "Monetary base",
+    "Circulación monetaria": "Currency in circulation",
+    "Billetes y monedas en poder del público": "Bills and coins held by the public",
+    "Efectivo en los bancos": "Cash in banks",
+    "Cuentas corrientes de los bancos en el BCRA": "Banks' current accounts at the Central Bank",
+    "M2 privado, variación interanual": "Private M2, change over 12 months",
+    "Depósitos en los bancos": "Bank deposits",
+    "Depósitos en cuenta corriente": "Checking account deposits",
+    "Depósitos en caja de ahorro": "Savings account deposits",
+    "Depósitos a plazo": "Time deposits",
+    "Préstamos al sector privado": "Loans to the private sector",
+    "Personales en pesos": "Personal loans in pesos",
+    "Tarjetas de crédito en pesos": "Credit cards in pesos",
+    "Hipotecarios en pesos": "Mortgages in pesos",
+    "Prendarios en pesos": "Secured loans in pesos (vehicles and other goods)",
+    "Adelantos en cuenta corriente en pesos": "Overdrafts in pesos",
+    "Documentos a sola firma en pesos": "Unsecured promissory notes in pesos",
+    "Depósitos en dólares del sector privado": "Private-sector dollar deposits",
+    "Cajas de ahorro en dólares del sector privado": "Private-sector dollar savings accounts",
+    "Plazos fijos en dólares del sector privado": "Private-sector dollar fixed-term deposits",
+    "Préstamos en dólares al sector privado": "Dollar loans to the private sector",
+    "Base monetaria, serie histórica": "Monetary base, historical series",
+    "M1 en pesos (efectivo y cuentas a la vista)": "M1 in pesos (cash and demand deposits)",
+    "M2 en pesos (M1 y cajas de ahorro)": "M2 in pesos (M1 and savings accounts)",
+    "M3 en pesos (todos los depósitos y el efectivo)": "M3 in pesos (all deposits and cash)",
+    "M3 en pesos y en moneda extranjera": "M3 in pesos and foreign currency",
+    "Parte del M3 en moneda extranjera": "Share of M3 in foreign currency",
+    "Inflación esperada para los próximos 12 meses (REM)": "Expected inflation for the next 12 months (REM)",
+    "CER (coeficiente de estabilización de referencia)": "CER (reference stabilization coefficient)",
+    "UVA (unidad de valor adquisitivo)": "UVA (purchasing power unit)",
+    "UVI (unidad de vivienda)": "UVI (housing unit)",
+    "ICL (índice para contratos de alquiler)": "ICL (rental contract index)",
+    "Tasa pasiva para uso de la justicia (Comunicación P 14.290)": "Deposit rate for use by the courts (Communication P 14.290)",
+    "Intereses moratorios del Código Civil y Comercial (art. 768 c)": "Late-payment interest under the Civil and Commercial Code (art. 768 c)",
+    "Tasa pasiva de la Ley 27.802 (art. 55 a)": "Deposit rate under Law 27.802 (art. 55 a)",
+    "dolar": "dollar",
+    "tna": "nominal annual rate",
+    "tasa_usd": "dollar rate",
+    "tea": "effective annual rate",
+    "millones": "millions of pesos",
+    "var": "change",
+    "usd": "millions of dollars",
+    "pct": "percentage",
+    "rem": "expectations survey",
+    "indice": "index",
+    "pesos": "pesos",
+    "acum": "accumulated",
+    "Tipo de cambio minorista (promedio vendedor)": "Retail exchange rate (average selling rate)",
+    "Tipo de cambio mayorista de referencia": "Reference wholesale exchange rate",
+    "Régimen de bandas cambiarias. Límite inferior": "Exchange rate band regime. Lower limit",
+    "Régimen de bandas cambiarias. Límite superior": "Exchange rate band regime. Upper limit",
+    "Tasa de interés de depósitos a 30 días de plazo en entidades financieras": "Interest rate on 30-day time deposits at financial institutions",
+    "Tasa de interés de depósitos a plazo fijo en dólares": "Interest rate on dollar fixed-term deposits",
+    "Tasa de interés BADLAR de bancos privados": "BADLAR interest rate at private banks",
+    "Tasa de interes TAMAR de bancos privados": "TAMAR interest rate at private banks",
+    "Tasa de interés TAMAR de bancos privados": "TAMAR interest rate at private banks",
+    "Tasa de interés TM20 de bancos privados": "TM20 interest rate at private banks",
+    "Tasa de interés de préstamos entre entidades financiera privadas (BAIBAR)": "Interest rate on loans between private financial institutions (BAIBAR)",
+    "Tasa de interés por adelantos en cuenta corriente": "Interest rate on overdrafts",
+    "Tasa de interés de préstamos personales": "Interest rate on personal loans",
+    "Efectivo en entidades financieras": "Cash at financial institutions",
+    "Depósitos de las entidades financieras en cuenta corriente en el BCRA": "Financial institutions' current account deposits at the Central Bank",
+    "Variación interanual del promedio móvil de 30 días del M2 privado": "Change over 12 months in the 30-day moving average of private M2",
+    "Depósitos en efectivo en las entidades financieras": "Cash deposits at financial institutions",
+    "Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO)": "Cash deposits at financial institutions in checking accounts (net of FUCO use)",
+    "Depósitos en efectivo en las entidades financieras en cajas de ahorro": "Cash deposits at financial institutions in savings accounts",
+    "Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs)": "Cash time deposits at financial institutions (including investments and excluding CEDROs)",
+    "Préstamos de las entidades financieras al sector privado": "Financial institutions' loans to the private sector",
+    "Préstamos personales otorgados al sector privado": "Personal loans to the private sector",
+    "Financiaciones mediante tarjetas de crédito al sector privado": "Credit card financing to the private sector",
+    "Préstamos hipotecarios otorgados al sector privado": "Mortgage loans to the private sector",
+    "Préstamos prendarios otorgados al sector privado": "Secured loans to the private sector",
+    "Adelantos en cuenta corriente otorgados al sector privado": "Overdrafts to the private sector",
+    "Documentos a sola firma otorgados al sector privado": "Unsecured promissory notes to the private sector",
+    "Depósitos totales de efectivo del sector privado no financiero": "Total cash deposits of the nonfinancial private sector",
+    "Cajas de ahorro del sector privado no financiero": "Savings accounts of the nonfinancial private sector",
+    "Plazo fijo del sector privado no financiero": "Fixed-term deposits of the nonfinancial private sector",
+    "Total de préstamos totales de efectivo otorgados al sector privado": "Total cash loans to the private sector",
+    "M1 en moneda local": "M1 in local currency",
+    "M2 en moneda local": "M2 in local currency",
+    "M3 en moneda local": "M3 in local currency",
+    "M3 en moneda local y extranjera": "M3 in local and foreign currency",
+    "Cálculo de Datina: (M3 en pesos y en moneda extranjera - M3 en pesos) / M3 en pesos y en moneda extranjera": "Datina's calculation: (M3 in pesos and foreign currency - M3 in pesos) / M3 in pesos and foreign currency",
+    "Mediana de la variación interanual próximos 12 meses del índice de precios al consumidor del relevamiento de expectativas de mercado": "Median expected change in the consumer price index over the next 12 months, market expectations survey",
+    "Coeficiente de estabilización de referencia (base 2.2.02=1)": "Reference stabilization coefficient (base 2/2/02 = 1)",
+    "Unidad de valor adquisitivo (base 31.3.16=14.05)": "Purchasing power unit (base 3/31/16 = 14.05)",
+    "Unidad de vivienda (base 31.3.16=14.05)": "Housing unit (base 3/31/16 = 14.05)",
+    "Índice para Contratos de Locación (base 30.6.20=1)": "Rental contract index (base 6/30/20 = 1)",
+    "Tasa de interés Comunicado P 14.290 (Uso de justicia)": "Interest rate, Communication P 14.290 (for use by the courts)",
+    "Tasa de Intereses Moratorios (TIM) CCC, art. 768(c)": "Late-payment interest rate (TIM), Civil and Commercial Code, art. 768(c)",
+    "Tasa pasiva Ley 27.802, art. 55(a)": "Deposit rate, Law 27.802, art. 55(a)",
+    "pesos por dólar": "pesos per dollar",
+    "% nominal anual": "% nominal annual",
+    "% efectivo anual": "% effective annual",
+    "millones de pesos": "millions of pesos",
+    "%": "%",
+    "millones de dólares": "millions of dollars",
+    "% del M3 total": "% of total M3",
+    "índice, 2 de febrero de 2002 = 1": "index, February 2, 2002 = 1",
+    "índice, 30 de junio de 2020 = 1": "index, June 30, 2020 = 1",
+    "acumulado, en %": "accumulated, in %",
+    "industria": "manufacturing",
+    "mineria": "mining",
+    "Alimentos y bebidas": "Food and beverages",
+    "Tabaco": "Tobacco",
+    "Textiles": "Textiles",
+    "Ropa, cuero y calzado": "Clothing, leather and footwear",
+    "Madera, papel e impresión": "Wood, paper and printing",
+    "Refinación del petróleo": "Oil refining",
+    "Químicos": "Chemicals",
+    "Caucho y plástico": "Rubber and plastics",
+    "Minerales no metálicos": "Nonmetallic minerals",
+    "Metales básicos": "Basic metals",
+    "Productos de metal": "Metal products",
+    "Maquinaria y equipo": "Machinery and equipment",
+    "Equipos e instrumentos": "Equipment and instruments",
+    "Autos y autopartes": "Cars and auto parts",
+    "Otro equipo de transporte": "Other transportation equipment",
+    "Muebles y otras": "Furniture and other",
+    "Minerales no metalíferos y rocas": "Nonmetallic minerals and rocks",
+    "Petróleo y gas": "Oil and gas",
+    "Minerales metalíferos": "Metal ores",
+    "Productos de tabaco": "Tobacco products",
+    "Productos textiles": "Textile products",
+    "Prendas de vestir, cuero y calzado": "Apparel, leather and footwear",
+    "Madera, papel, edición e impresión": "Wood, paper, publishing and printing",
+    "Refinación del petróleo, coque y combustible nuclear": "Oil refining, coke and nuclear fuel",
+    "Sustancias y productos químicos": "Chemicals and chemical products",
+    "Productos de caucho y plástico": "Rubber and plastic products",
+    "Productos minerales no metálicos": "Nonmetallic mineral products",
+    "Industrias metálicas básicas": "Basic metal industries",
+    "Otros equipos, aparatos e instrumentos": "Other equipment, appliances and instruments",
+    "Vehículos automotores, carrocerías, remolques y autopartes": "Motor vehicles, bodies, trailers and auto parts",
+    "Muebles y colchones, y otras industrias manufactureras": "Furniture and mattresses, and other manufacturing",
+    "Extracción de minerales no metalíferos y rocas de aplicación": "Extraction of nonmetallic minerals and industrial rocks",
+    "Extracción de petróleo crudo y gas natural y servicios de apoyo": "Extraction of crude oil and natural gas, and support services",
+    "Extracción de minerales metalíferos": "Extraction of metal ores",
+    "Pan y cereales": "Bread and cereals",
+    "Carnes": "Meat",
+    "Leche, lácteos y huevos": "Milk, dairy and eggs",
+    "Aceites y grasas": "Oils and fats",
+    "Frutas": "Fruit",
+    "Verduras y legumbres": "Vegetables and legumes",
+    "Azúcar y golosinas": "Sugar and sweets",
+    "Café, té, yerba y cacao": "Coffee, tea, yerba mate and cocoa",
+    "Aguas, gaseosas y jugos": "Water, soft drinks and juices",
+    "Bebidas alcohólicas": "Alcoholic beverages",
+    "Ropa": "Clothing",
+    "Calzado": "Footwear",
+    "Alquiler de la vivienda": "Rent",
+    "Arreglos de la vivienda": "Home repairs",
+    "Luz, gas y combustibles": "Electricity, gas and fuels",
+    "Cuidado del hogar": "Household upkeep",
+    "Medicamentos": "Medicines",
+    "Prepagas": "Private health insurance",
+    "Compra de vehículos": "Vehicle purchases",
+    "Combustible del auto": "Car fuel",
+    "Transporte público": "Public transportation",
+    "Teléfono e internet": "Phone and internet",
+    "Electrónica": "Electronics",
+    "Libros y papelería": "Books and stationery",
+    "Comer afuera": "Eating out",
+    "Cuidado personal": "Personal care",
+    "Carnes y derivados": "Meat and meat products",
+    "Leche, productos lácteos y huevos": "Milk, dairy products and eggs",
+    "Aceites, grasas y manteca": "Oils, fats and butter",
+    "Verduras, tubérculos y legumbres": "Vegetables, tubers and legumes",
+    "Azúcar, dulces, chocolate, golosinas, etc.": "Sugar, sweets, chocolate, candy, etc.",
+    "Aguas minerales, bebidas gaseosas y jugos": "Mineral water, soft drinks and juices",
+    "Prendas de vestir y materiales": "Clothing and materials",
+    "Mantenimiento y reparación de la vivienda": "Home maintenance and repair",
+    "Electricidad, gas y otros combustibles": "Electricity, gas and other fuels",
+    "Bienes y servicios para la conservación del hogar": "Goods and services for household upkeep",
+    "Productos medicinales, artefactos y equipos para la salud": "Medical products, appliances and equipment",
+    "Gastos de prepagas": "Private health insurance costs",
+    "Adquisición de vehículos": "Purchase of vehicles",
+    "Combustibles y lubricantes para vehículos de uso del hogar": "Fuels and lubricants for household vehicles",
+    "Servicios de telefonía e internet": "Telephone and internet services",
+    "Equipos audiovisuales, fotográficos y de procesamiento de la información": "Audiovisual, photographic and information processing equipment",
+    "Servicios recreativos y culturales": "Recreational and cultural services",
+    "Periódicos, diarios, revistas, libros y artículos de papelería": "Newspapers, magazines, books and stationery",
+    "Restaurantes y comidas fuera del hogar": "Restaurants and meals away from home",
+    "Estacional": "Seasonal",
+    "Núcleo": "Core",
+    "Regulados": "Regulated",
+    "B": "B",
+    "S": "S",
+    "division": "division",
+    "bienes_servicios": "goods and services",
+    "Estacionales": "Seasonal",
+    "Bienes": "Goods",
+    "Servicios": "Services",
+    "Alimentos": "Food",
+    "Alcohol y tabaco": "Alcohol and tobacco",
+    "Ropa y calzado": "Clothing and footwear",
+    "Vivienda, agua, luz y gas": "Housing, water, electricity and gas",
+    "Equipamiento del hogar": "Household goods",
+    "Otros bienes y servicios": "Other goods and services",
+    "A": "A",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H",
+    "I": "I",
+    "J": "J",
+    "K": "K",
+    "L": "L",
+    "M": "M",
+    "N": "N",
+    "O": "O",
+    "Agricultura, ganadería, caza y silvicultura": "Agriculture, livestock, hunting and forestry",
+    "Pesca": "Fishing",
+    "Explotación de minas y canteras": "Mining and quarrying",
+    "Industria manufacturera": "Manufacturing",
+    "Electricidad, gas y agua": "Electricity, gas and water",
+    "Construcción": "Construction",
+    "Comercio mayorista, minorista y reparaciones": "Wholesale and retail trade and repairs",
+    "Hoteles y restaurantes": "Hotels and restaurants",
+    "Transporte y comunicaciones": "Transportation and communications",
+    "Intermediación financiera": "Financial intermediation",
+    "Actividades inmobiliarias, empresariales y de alquiler": "Real estate, business and rental activities",
+    "Enseñanza": "Education",
+    "Servicios sociales y de salud": "Social and health services",
+    "Otros servicios comunitarios, sociales y personales": "Other community, social and personal services",
+    "Agro": "Agriculture",
+    "Minas y canteras": "Mining",
+    "Industria": "Manufacturing",
+    "Comercio": "Trade",
+    "Finanzas": "Finance",
+    "Inmobiliarias": "Real estate",
+    "Otros servicios": "Other services",
+    "Administración pública, defensa y seguridad social obligatoria": "Public administration, defense and compulsory social security",
+    "Administración pública": "Public administration",
+    "Gran Buenos Aires": "Greater Buenos Aires",
+    "Gran Buenos Aires y Pampeana": "Greater Buenos Aires and Pampas",
+    "Noroeste": "Northwest",
+    "Pampeana": "Pampas",
+    "Noreste": "Northeast",
+    "Patagonia": "Patagonia",
+    "Cuyo": "Cuyo",
+    "Todo el país": "Argentina",
+    "nacional": "nationwide",
+    "gba": "gba",
+    "pampeana": "pampeana",
+    "noreste": "noreste",
+    "noroeste": "noroeste",
+    "cuyo": "cuyo",
+    "patagonia": "patagonia",
+    "Menores de 1 año": "Under 1 year",
+    "De 1 a 3 años": "Ages 1 to 3",
+    "De 4 y 5 años": "Ages 4 and 5",
+    "De 6 a 12 años": "Ages 6 to 12"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -2845,6 +3335,338 @@
         "076a1d59",
         "Source: Secretariat of Social Security, Social Security Statistical Bulletin (chapter VI and provincial edition), with data from ANSES (National Social Security Administration), and population projections by INDEC (National Institute of Statistics and Censuses)"
       ]
+    },
+    "f-inflacion": {
+      "h2": [
+        "6412f888",
+        "How fast are prices rising in each region?"
+      ],
+      "sub": [
+        "dae763b4",
+        "Change in consumer prices nationwide and in INDEC's six regions, {{economia.ipc.anio_ini}} through {{economia.ipc.anio}}"
+      ],
+      "m.doce": [
+        "0b92e575",
+        "12 months"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.region": [
+        "3099ff44",
+        "By region"
+      ],
+      "m.monto": [
+        "ccce86bd",
+        "Update an amount"
+      ],
+      "fuente": [
+        "38e01bc4",
+        "Source: INDEC (National Institute of Statistics and Censuses), consumer price index"
+      ]
+    },
+    "f-inflacion-rubros": {
+      "h2": [
+        "8c0d8360",
+        "Which categories rose the most in the past 12 months?"
+      ],
+      "sub": [
+        "bdd28969",
+        "Inflation by category in the 12 months through {{economia.ipc.mes|per}}"
+      ],
+      "m.division": [
+        "21d40375",
+        "Categories"
+      ],
+      "m.categoria": [
+        "941a1528",
+        "Price types"
+      ],
+      "m.detalle": [
+        "be605b5a",
+        "Detail"
+      ],
+      "m.tu": [
+        "e8d53511",
+        "Your inflation"
+      ],
+      "o.gba": [
+        "d8e6a961",
+        "Greater Buenos Aires"
+      ],
+      "o.pampeana": [
+        "186eceb9",
+        "Pampas"
+      ],
+      "o.noreste": [
+        "bfd7d228",
+        "Northeast"
+      ],
+      "o.noroeste": [
+        "5e7351ea",
+        "Northwest"
+      ],
+      "o.cuyo": [
+        "f3981b07",
+        "Cuyo"
+      ],
+      "o.patagonia": [
+        "7fd99fb8",
+        "Patagonia"
+      ],
+      "fuente": [
+        "38e01bc4",
+        "Source: INDEC (National Institute of Statistics and Censuses), consumer price index"
+      ]
+    },
+    "f-mayoristas": {
+      "h2": [
+        "4ab8cf2a",
+        "Do wholesale prices rise before consumer prices?"
+      ],
+      "sub": [
+        "1b47c383",
+        "Wholesale prices (IPIM), consumer prices (IPC) and the wholesale dollar, change over 12 months and level with {{economia.mayoristas.desde|per}} = 100, through {{economia.mayoristas.mes|per}}"
+      ],
+      "m.doce": [
+        "593895e8",
+        "Over 12 months"
+      ],
+      "m.nivel": [
+        "ada9db57",
+        "Level"
+      ],
+      "fuente": [
+        "9d6e43d2",
+        "Sources: INDEC (National Institute of Statistics and Censuses), domestic wholesale price index and consumer price index, and the Central Bank, reference wholesale exchange rate"
+      ]
+    },
+    "f-expectativas": {
+      "h2": [
+        "0a6431bf",
+        "How much inflation do people expect over the next 12 months?"
+      ],
+      "sub": [
+        "1ccf87da",
+        "Median and average inflation people expect for the following 12 months, and the inflation that followed, month by month since {{expectativas_inflacion.desde_anio}}"
+      ],
+      "fuente": [
+        "a1c7538a",
+        "Sources: Torcuato Di Tella University, Center for Research in Finance, Inflation Expectations Survey, and INDEC (National Institute of Statistics and Censuses), consumer price index"
+      ]
+    },
+    "f-canastas": {
+      "h2": [
+        "da69b39d",
+        "How much does a household need each month to stay above the poverty line?"
+      ],
+      "sub": [
+        "05e99232",
+        "Total basic basket and basic food basket, in pesos per adult equivalent in each region ({{economia.canasta.reg_mes|per}}) and month by month in Greater Buenos Aires, {{economia.canasta.anio_ini}} through {{economia.canasta.anio}}"
+      ],
+      "m.region": [
+        "3099ff44",
+        "By region"
+      ],
+      "m.precios": [
+        "7378680e",
+        "Month by month"
+      ],
+      "fuente": [
+        "c7c4dcb0",
+        "Source: INDEC (National Institute of Statistics and Censuses), basic food basket and total basic basket, and poverty and extreme poverty report"
+      ]
+    },
+    "f-salario-minimo": {
+      "h2": [
+        "4606b34d",
+        "What share of a family's basic basket does the minimum wage cover?"
+      ],
+      "sub": [
+        "67c98250",
+        "The minimum wage as a percentage of the total basic basket and the basic food basket of a four-person household in Greater Buenos Aires, month by month, {{economia.salario_minimo.anio_ini}} through {{economia.salario_minimo.anio}}"
+      ],
+      "fuente": [
+        "781458fe",
+        "Sources: National Council for Employment, Productivity and the Minimum Wage (series from the Undersecretariat of Macroeconomic Programming, Time Series API), and INDEC (National Institute of Statistics and Censuses), basic food basket and total basic basket"
+      ]
+    },
+    "f-crianza": {
+      "h2": [
+        "1dc209df",
+        "How much does it cost each month to raise a child?"
+      ],
+      "sub": [
+        "c3000ccf",
+        "Child-rearing basket by age, in pesos a month, {{economia.crianza.mes|per}}, month by month adjusted for inflation since {{economia.crianza.mes_ini|per}}, and compared with each province's registered salary, {{economia.crianza.salario.mes|per}}"
+      ],
+      "m.edad": [
+        "2dff7b6c",
+        "By age"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.salario": [
+        "65c90c4d",
+        "Versus salary"
+      ],
+      "fuente": [
+        "86c52a64",
+        "Sources: INDEC (National Institute of Statistics and Censuses), child-rearing basket (INDEC API catalog) and consumer price index, and the Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System)"
+      ]
+    },
+    "f-salario-real": {
+      "h2": [
+        "01c68e3b",
+        "How much has the purchasing power of registered wages changed?"
+      ],
+      "sub": [
+        "b32b0231",
+        "Wage index for registered private-sector and public-sector workers, adjusted for inflation ({{economia.salarios.base|per}} = 100), {{economia.salarios.anio_ini}} through {{economia.salarios.anio}}"
+      ],
+      "fuente": [
+        "79972095",
+        "Source: INDEC (National Institute of Statistics and Censuses), wage index and consumer price index"
+      ]
+    },
+    "f-emae": {
+      "h2": [
+        "53a82d58",
+        "How much is economic activity growing or shrinking?"
+      ],
+      "sub": [
+        "f33547cb",
+        "INDEC's Monthly Economic Activity Estimator (index 2004 = 100) and its sectors, {{economia.actividad.desde}} through {{economia.actividad.anio}}"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.sector": [
+        "a14a9840",
+        "By sector"
+      ],
+      "fuente": [
+        "efc0e9fa",
+        "Source: INDEC (National Institute of Statistics and Censuses), Monthly Economic Activity Estimator"
+      ]
+    },
+    "f-sectores-empleo": {
+      "h2": [
+        "30042d79",
+        "Is registered employment keeping pace with activity in each sector?"
+      ],
+      "sub": [
+        "221c6874",
+        "Change in economic activity and in registered private-sector employees by sector, {{economia.sectores_empleo.desde|per}} through {{economia.sectores_empleo.hasta|per}}, compared with the previous 12 months and with 10 years earlier"
+      ],
+      "m.uno": [
+        "94ba16c5",
+        "Past year"
+      ],
+      "m.diez": [
+        "8753404b",
+        "10 years"
+      ],
+      "fuente": [
+        "bb62be8d",
+        "Sources: INDEC (National Institute of Statistics and Censuses), Monthly Economic Activity Estimator, and the Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System)"
+      ]
+    },
+    "f-industria": {
+      "h2": [
+        "bd9d9694",
+        "How much has industrial and mining output changed?"
+      ],
+      "sub": [
+        "cb575230",
+        "INDEC's manufacturing and mining production indexes, by branch compared with the same month a year earlier, {{economia.industria.mes|per}}, and month by month since {{economia.industria.base|per}}"
+      ],
+      "m.industria": [
+        "9c1c6f04",
+        "Manufacturing"
+      ],
+      "m.mineria": [
+        "457d0241",
+        "Mining"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "fuente": [
+        "df56524a",
+        "Source: INDEC (National Institute of Statistics and Censuses), manufacturing and mining production indexes (INDEC API catalog)"
+      ]
+    },
+    "f-supermercados": {
+      "h2": [
+        "0197b059",
+        "How much have supermarket sales changed in each province?"
+      ],
+      "sub": [
+        "c3d532fd",
+        "Supermarket sales adjusted for inflation, by province and month by month, {{economia.super.desde}} through {{economia.super.anio}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "fuente": [
+        "fdfc4984",
+        "Source: INDEC (National Institute of Statistics and Censuses), Supermarket Survey and consumer price index"
+      ]
+    },
+    "f-confianza-consumidor": {
+      "h2": [
+        "9df34ce8",
+        "How confident are consumers about the economy?"
+      ],
+      "sub": [
+        "2e4f742d",
+        "Torcuato Di Tella University's Consumer Confidence Index, from 0 to 100, month by month since {{confianza_consumidor.desde_anio}}"
+      ],
+      "m.partes": [
+        "86701995",
+        "The index and its parts"
+      ],
+      "m.regiones": [
+        "3099ff44",
+        "By region"
+      ],
+      "fuente": [
+        "0390ff69",
+        "Source: Torcuato Di Tella University, Center for Research in Finance, Consumer Confidence Index"
+      ]
+    },
+    "f-bcra": {
+      "h2": [
+        "d288217e",
+        "How have the dollar, interest rates and money changed?"
+      ],
+      "sub": [
+        "b61070ce",
+        "Key Central Bank variables, last figure of each month, since {{externo.bcra_inicio}} or since each series begins"
+      ],
+      "m.nominal": [
+        "5b38b2ce",
+        "In pesos"
+      ],
+      "m.real": [
+        "c4d90f2e",
+        "Adjusted for inflation"
+      ],
+      "fuente": [
+        "366ab8cf",
+        "Sources: Central Bank of Argentina (BCRA), Monetary Statistics API, and INDEC (National Institute of Statistics and Censuses), consumer price index"
+      ]
     }
   },
   "explicadores": {
@@ -3381,6 +4203,96 @@
           "A census that records each person at their usual place of residence rather than where they were on census day. The 2022 census was Argentina's first of this kind."
         ]
       ]
+    },
+    "economia": {
+      "bloques": [
+        [
+          "a62be35b",
+          "The consumer price index",
+          "ba9a594f",
+          "INDEC measures inflation with the consumer price index: every month it records the prices of a fixed basket of goods and services bought by urban households across the country and compares its cost with the cost in the base month, December 2016. What goes into the basket, and how much each item weighs, comes from the 2004-05 household expenditure survey. The national index begins in December 2016, so there is no earlier national series to compare it with."
+        ],
+        [
+          "4bc10966",
+          "The index's regions and price types",
+          "4b96910e",
+          "Besides the national index, INDEC publishes one for each of its six statistical regions: Greater Buenos Aires, Pampas, Northeast, Northwest, Cuyo and Patagonia. They are groups of cities where prices are collected, not provinces: Greater Buenos Aires is Buenos Aires City and the 24 surrounding municipalities, and the rest of Buenos Aires Province is in the Pampas region. INDEC also groups prices by type: regulated prices, which are subject to regulation or carry a large tax component, seasonal prices, which change with the season, and all the rest, which make up core inflation. It also separates goods from services."
+        ],
+        [
+          "878c77d1",
+          "The basic baskets and the poverty lines",
+          "e029a900",
+          "The basic food basket contains the foods that meet a person's energy and protein needs, and the total basic basket adds other goods and services, such as clothing, transportation, education and health care. INDEC calculates them for an adult man with moderate activity, the adult equivalent, and uses a table of equivalences by age and sex to derive each household's baskets. A household is in extreme poverty if its income does not cover its food basket, and poor if it does not cover the total basket. The foods in the basket are priced every month with the prices in the consumer price index."
+        ],
+        [
+          "010ceafc",
+          "The wage index",
+          "3a6c82fb",
+          "INDEC's wage index estimates how much wages change from one month to the next for registered private-sector workers, public-sector workers and unregistered private-sector workers, with October 2016 as the base. The unregistered-sector index comes from the Permanent Household Survey and arrives with a lag. To see whether wages rise faster or slower than prices, the site divides the wage index by the consumer price index. The chart shows registered private-sector and public-sector workers."
+        ],
+        [
+          "5887dab1",
+          "The Monthly Economic Activity Estimator",
+          "9c5581b3",
+          "INDEC's EMAE is a provisional indicator of how the economy's output, gross domestic product, changes from month to month at constant prices. It is built from partial information, and INDEC revises the whole series with each release. The seasonally adjusted series removes the effect of the time of year, such as harvests or vacations, so each month can be compared with the previous one."
+        ],
+        [
+          "bb0c252f",
+          "Supermarket sales",
+          "27ae54bf",
+          "INDEC's Supermarket Survey records the monthly sales of a fixed panel of supermarket companies that have at least one store of 200 square meters or more, or that reach that size across all their stores. It is not a random sample, so it does not represent all retailers. Sales include VAT. INDEC publishes the national index at constant prices, which adjusts the prices of each group of items with the consumer price index, and each province's sales at current prices. To compare them, the site adjusts them for inflation with the goods price index of their region."
+        ]
+      ],
+      "glosario": [
+        [
+          "e03871e1",
+          "Inflation",
+          "dd8b19f1",
+          "The general rise in prices. On this site, the change in INDEC's consumer price index."
+        ],
+        [
+          "670a1311",
+          "12-month change",
+          "8c1b89c0",
+          "How much a value changed from the same month a year earlier. Also called the year-over-year change."
+        ],
+        [
+          "30b035a8",
+          "Core inflation",
+          "a8b66482",
+          "Inflation in prices that are neither regulated nor seasonal."
+        ],
+        [
+          "dfcc34cf",
+          "Adult equivalent",
+          "b60068e9",
+          "The needs of an adult man with moderate activity: the unit used to calculate each person's basket and each household's."
+        ],
+        [
+          "f253573f",
+          "Poverty line",
+          "fe7ce8d0",
+          "A household's total basic basket: if its income does not cover it, the household is poor."
+        ],
+        [
+          "cc90cc06",
+          "Adjusted for inflation",
+          "13f1888a",
+          "Amounts from different months brought to the prices of a single month with the consumer price index, so they can be compared."
+        ],
+        [
+          "1ba9bc49",
+          "Seasonally adjusted series",
+          "db3a8b15",
+          "A series with the effect of the time of year removed, so each month can be compared with the previous one."
+        ],
+        [
+          "2f708bb2",
+          "Store",
+          "89ed076c",
+          "Each retail location of a supermarket company."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -3512,5 +4424,8 @@
       "nota": "It is the relative poverty measure the OECD uses, which differs from INDEC's basket-based poverty. In Argentina, the World Bank calculates it with the EPH, which covers only the urban areas.",
       "origen": "the World Bank's Poverty and Inequality Platform"
     }
-  }
+  },
+  "periodos_no": [
+    "externo.bcra.variables.*.u"
+  ]
 }

@@ -114,6 +114,43 @@ EN.anotar("CLAVE", () => {
       `Argentine bases: ${R.antartida.arg_anual} operate year-round`],
     "f-pobreza": [pct(R.pobreza.pob), `of people in the 31 urban areas covered by INDEC's household survey lived below the poverty line in ${per(R.pobreza.sem)}`,
       `of people below the poverty line in ${per(R.pobreza.sem)}`],
+    // Precios y actividad (etapa 2)
+    ...(() => {
+      const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,
+        ESR = E.salarios, EMA = E.actividad, ESU = E.super, low = s => s.charAt(0).toLowerCase() + s.slice(1);
+      return {
+        "f-mayoristas": [pct(EMY.ia_ipim), `rise in wholesale prices in the 12 months through ${per(EMY.mes)}, according to INDEC`,
+          `in the 12 months through ${per(EMY.mes)}`],
+        "f-inflacion-rubros": [pct(EIP.div_max[1]), `rise in the prices of ${low(EN.val(EIP.div_max[0]))} in the 12 months through ${per(EIP.mes)}, ` +
+          `the category that rose the most`, `${low(EN.val(EIP.div_max[0]))}, the category that rose the most`],
+        "f-salario-minimo": [pct(ESM.pct), `of the total basic basket of a four-person household in Greater Buenos Aires was covered by the ` +
+          `minimum wage in ${per(ESM.mes)}`, `of a four-person household's total basic basket, covered by the minimum wage in ${per(ESM.mes)}`],
+        "f-canastas": [`${n0(ECB.cbt_hogar)} pesos`, `a month was what a four-person household in Greater Buenos Aires needed in ${per(ECB.mes)} to ` +
+          `stay above the poverty line`, `a month, the total basic basket of a four-person household in Greater Buenos Aires in ${per(ECB.mes)}`],
+        "f-industria": [pct(Math.abs(IND.ia)), `${IND.ia < 0 ? "drop" : "rise"} in manufacturing output in ${per(IND.mes)} from ${per(IND.mes_ant)}, ` +
+          `according to INDEC`, `${IND.ia < 0 ? "drop" : "rise"} in manufacturing output in ${per(IND.mes)} from ${per(IND.mes_ant)}`],
+        "f-crianza": [`${n0(ECR.edades.at(-1).tot)} pesos`, `a month was the cost of raising a child ages 6 to 12 in ${per(ECR.mes)}, according to ` +
+          `INDEC's child-rearing basket`, `a month, the child-rearing basket for ages 6 to 12 in ${per(ECR.mes)}`],
+        "f-salario-real": [pct(Math.abs(ESR.real_priv)), `${ESR.real_priv < 0 ? "drop" : "rise"} in registered private-sector wages in the 12 months ` +
+          `through ${per(ESR.mes)}, adjusted for inflation`, `${ESR.real_priv < 0 ? "drop" : "rise"} in registered private-sector wages in the ` +
+          `12 months through ${per(ESR.mes)}, adjusted for inflation`],
+        "f-emae": [pct(Math.abs(EMA.interanual)), `${EMA.interanual < 0 ? "drop" : "rise"} in economic activity in ${per(EMA.mes)} from ` +
+          `${per(EMA.mes_ant)}, according to INDEC`, `${EMA.interanual < 0 ? "drop" : "rise"} in ${per(EMA.mes)} from ${per(EMA.mes_ant)}`],
+        // la del BCRA: el primer dólar de la lista o, si no es un dólar, el plazo fijo a 30 días (BCR_INI y BCR_PF en datina.js)
+        ...(() => {
+          const VS = R.externo.bcra.variables, INI = VS[0], PF = VS.find(x => x.id === 12) || VS[0];
+          const fecha = f => `${mes(+f.slice(3, 5))} ${+f.slice(0, 2)}, ${f.slice(6)}`;
+          return {"f-bcra": INI.t === "dolar"
+            ? [`${n0(INI.v)} pesos`, `was the ${low(EN.val(INI.n))} on ${fecha(INI.f)}, according to the Central Bank`,
+              `the ${low(EN.val(INI.n))} on ${fecha(INI.f)}`]
+            : [pct(PF.v), `nominal annual rate paid on average by 30-day fixed-term deposits on ${fecha(PF.f)}`,
+              `nominal annual rate on 30-day fixed-term deposits, ${fecha(PF.f)}`]};
+        })(),
+        "f-supermercados": [pct(Math.abs(ESU.prov.pais)), `${ESU.prov.pais < 0 ? "drop" : "rise"} in supermarket sales nationwide, adjusted for each ` +
+          `region's inflation, in the 12 months through ${per(ESU.mes)} from the previous 12`, `${ESU.prov.pais < 0 ? "drop" : "rise"} in ` +
+          `sales nationwide in the 12 months through ${per(ESU.mes)}`],
+      };
+    })(),
     // Pobreza y hogares (etapa 2)
     ...(() => {
       const PZA = R.pobreza_aglomerados, PNZ = R.pobreza_ninez, TF = R.telefonia, TVP = R.tv_paga, IA = R.ingresos_aglomerados,
@@ -183,6 +220,8 @@ EN.anotar("INDP", () => {
       `1,000 residents, ${mes(R.pensiones_invalidez.prov_mes)} ${R.pensiones_invalidez.prov_anio}`}} : {}),
     ...(R.auh ? {"f-auh|cada_100_menores": {lab: "Universal Child Allowance", det: `children with the AUH per 100 people under 18, ` +
       `${mes(R.auh.mes)} ${R.auh.anio}`}} : {}),
+    // Precios y actividad (etapa 2)
+    "f-supermercados|var_12m": {lab: "Supermarket sales", det: `change adjusted for inflation, in the 12 months through ${per(R.economia.super.mes)}`},
     // los de la tarjeta del mapa de la portada (paso 5)
     "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
     "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
@@ -211,6 +250,9 @@ EN.anotar("EXTRA", () => {
       `Aprender ${R.aprender.anio}`, true],
     "x-aprender-debajo": ["f-aprender", pct(R.aprender.mat_debajo), `of 6th-grade students scored below the basic level in math in Aprender ` +
       `${R.aprender.anio}`],
+    // Precios y actividad (etapa 2)
+    "x-inflacion-mes": ["f-inflacion", pct(R.economia.ipc.mensual), `rise in consumer prices in ${per(R.economia.ipc.mes)} from the previous ` +
+      `month, according to INDEC`],
     // Pobreza y hogares (etapa 2)
     "x-indigencia": ["f-pobreza", pct(R.pobreza.ind), `of people in the 31 urban areas lived below the extreme poverty line in ${per(R.pobreza.sem)}`],
     "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors to the pension system for each retirement or survivor benefit paid by ANSES, the national social security agency, in ` +
@@ -248,6 +290,14 @@ EN.anotar("SERIE_CIFRA", () => ({
   "x-aprender-debajo": `6th-grade math: % below the basic level, Aprender ${R.aprender.anio}`,
   "f-escolarizacion": `Secondary school enrollment, %, ${R.escolarizacion.fin}`,
   "f-pisa": "Argentina's PISA math score, by round (without 2015, which is not comparable)",
+  // Precios y actividad (etapa 2)
+  "f-inflacion": "Inflation over 12 months, month by month",
+  "x-inflacion-mes": "Inflation each month",
+  "f-salario-minimo": "Minimum wage, % of the total basic basket of a four-person household in Greater Buenos Aires",
+  "f-canastas": "Total basic basket of a four-person household in Greater Buenos Aires, pesos",
+  "f-salario-real": "Registered private-sector wages adjusted for inflation, change over 12 months",
+  "f-emae": "Economic activity, change from the same month a year earlier",
+  "f-supermercados": "Supermarket sales, change from the same month a year earlier",
   // Pobreza y hogares (etapa 2)
   "f-pobreza-ninez": "Poverty among people ages 0 to 17 in the 31 urban areas, by half-year",
   "f-pobreza": "Poverty in the 31 urban areas, by half-year",

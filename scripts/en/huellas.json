@@ -134,7 +134,26 @@
     "SERIE_CIFRA.f-pobreza": "d0b16cb6",
     "SERIE_CIFRA.x-indigencia": "7d1c3001",
     "SERIE_CIFRA.f-censo": "25c83eb6",
-    "SERIE_CIFRA.f-internet": "85c024ff"
+    "SERIE_CIFRA.f-internet": "85c024ff",
+    "CLAVE.f-mayoristas": "d12639ec",
+    "CLAVE.f-inflacion-rubros": "b329d607",
+    "CLAVE.f-salario-minimo": "9bc61acc",
+    "CLAVE.f-canastas": "a4c6ce31",
+    "CLAVE.f-industria": "3f7c7bd0",
+    "CLAVE.f-crianza": "c3a9ee94",
+    "CLAVE.f-salario-real": "4589b1a2",
+    "CLAVE.f-emae": "9aeda3a5",
+    "CLAVE.f-supermercados": "fa58388a",
+    "INDP.f-supermercados|var_12m": "e2ad1183",
+    "EXTRA.x-inflacion-mes": "f6576dc0",
+    "SERIE_CIFRA.f-inflacion": "1d290e1b",
+    "SERIE_CIFRA.x-inflacion-mes": "c51cc08e",
+    "SERIE_CIFRA.f-salario-minimo": "a9f68ad5",
+    "SERIE_CIFRA.f-canastas": "bcc8aab5",
+    "SERIE_CIFRA.f-salario-real": "5ab9354b",
+    "SERIE_CIFRA.f-emae": "494eb19d",
+    "SERIE_CIFRA.f-supermercados": "251373d3",
+    "CLAVE.f-bcra": "2ab45be8"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -242,5 +261,19 @@
     "TX.pensiones-invalidez": "9dd36c9b",
     "TX.auh": "37586de2",
     "TX.internet": "2c5a0eea"
+  },
+  "economia": {
+    "parte": "8ecd9224",
+    "LEAD.supermercados": "09f5473f",
+    "LEAD.inflacion": "3a8172e5",
+    "LEAD.inflacion-rubros": "d0afc81b",
+    "LEAD.canastas": "85bfda21",
+    "LEAD.industria": "3e54aa48",
+    "LEAD.crianza": "fbf2a8ea",
+    "LEAD.salario-real": "a91e8e7d",
+    "LEAD.mayoristas": "efd251cd",
+    "LEAD.sectores-empleo": "5501ed55",
+    "LEAD.emae": "0262f208",
+    "TX.salario-minimo": "606ebd44"
   }
 }
