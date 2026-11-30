@@ -13,6 +13,10 @@ on:
   push:
     branches: [main]
     paths: [".github/workflows/sepa.yml", "scripts/sepa_captura.py"]
+  # en un PR que la cambia, un ensayo con los archivos de verdad: no sube nada a las releases, mide cuánto pesaría guardar la tabla por
+  # sucursal y deja lo capturado en los archivos de la corrida (Actions, la corrida, "Artifacts") durante siete días
+  pull_request:
+    paths: [".github/workflows/sepa.yml", "scripts/sepa_captura.py"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,16 +39,27 @@ jobs:
         run: |
           gh release list --limit 1000 --json tagName -q '.[].tagName' | { grep '^sepa-' || true; } | while read -r tag; do
             gh release view "$tag" --json assets -q '.assets[].name'
-          done | sed -n 's/^precios_\([0-9-]*\)\.parquet$/\1/p' | sort > ya.txt
+          done | sed -n 's/^cobertura_\([0-9-]*\)\.json$/\1/p' | sort > ya.txt
           echo "Ya guardados: $(wc -l < ya.txt) días"
       # si un día no se puede bajar o viene corto, la captura termina con 1: los demás días se suben igual y la corrida queda en rojo
       - name: Captura
         id: captura
         run: |
           set +e
-          python scripts/sepa_captura.py --salida captura --ya ya.txt
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python scripts/sepa_captura.py --salida captura --medir-sucursales
+          else
+            python scripts/sepa_captura.py --salida captura --ya ya.txt
+          fi
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: sepa-ensayo
+          path: captura/
+          retention-days: 7
       - name: Subir a la release de cada semana
+        if: github.event_name != 'pull_request'
         run: |
           shopt -s nullglob
           for cob in captura/cobertura_*.json; do
@@ -54,7 +69,7 @@ jobs:
               gh release create "$tag" --latest=false --title "SEPA, semana $(date -u -d "$fecha" +%G-W%V)" --notes \
                 "Resumen diario de los precios de SEPA (Precios Claros - Base SEPA, Secretaría de Comercio Interior, datos.produccion.gob.ar/dataset/sepa-precios, licencia CC BY 4.0), reducido por Datina a un precio por producto, cadena y jurisdicción. Cómo se arma: docs/roadmap/SEPA.md."
             fi
-            # los parquet primero y la cobertura al final: un día cuenta como guardado cuando está su precios_<fecha>.parquet
+            # los parquet primero y la cobertura al final: un día cuenta como guardado cuando está su cobertura_<fecha>.json
             gh release upload "$tag" captura/productos_"$fecha".parquet captura/sucursales_"$fecha".parquet \
               captura/comercios_"$fecha".parquet captura/precios_"$fecha".parquet captura/cobertura_"$fecha".json --clobber
             echo "$fecha -> $tag"

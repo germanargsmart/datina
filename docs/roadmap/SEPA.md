@@ -46,18 +46,22 @@ La captura va primero y sola: es lo único urgente. Lo demás espera a que haya 
   - Baja de a uno los siete ZIP a una carpeta temporal y los borra al terminar. Usa las URL de la API CKAN (`package_show?id=sepa-precios`), no URL fijas, por si cambian los recursos.
   - Recorre los ZIP internos.
   - Limpia el BOM, la línea final y los saltos de línea dentro de los campos.
-  - Pasa el código ISO de provincia al código INDEC de dos dígitos con una tabla fija. La prueba controla que estén las 24 jurisdicciones con su código. Falta compararla con `maestro-provincias.xlsx` del mismo conjunto en la primera corrida.
+  - Pasa el código ISO de provincia al código INDEC de dos dígitos con una tabla fija. Se comparó el 29 de noviembre de 2026 con `maestro-provincias.xlsx` del mismo conjunto: coinciden las 24.
   - Escribe por cada día:
-    - `precios_<fecha>.parquet`: fecha, id_comercio, id_bandera, codigo_indec, id_producto y es_ean, más la mediana, el mínimo y el máximo de `precio_lista` y de `promo1` entre las sucursales, y la cantidad de sucursales.
+    - `precios_<fecha>.parquet`: id_comercio, id_bandera, codigo_indec, zona, id_producto y es_ean, más la mediana, el mínimo y el máximo de `precio_lista` entre las sucursales, la mediana de `promo1` y la cantidad de sucursales.
+    - `zona` parte Buenos Aires en `gba` (los 24 partidos del Gran Buenos Aires, los mismos de `PARTIDOS_GBA` en 02) y `resto`, porque el IPC del INDEC los pone en regiones distintas: el Gran Buenos Aires va con CABA y el resto de la provincia, en Pampeana. Sin esa división no se podría comparar con el IPC por región. Sale de ubicar cada sucursal, por su latitud y su longitud, en el mapa de departamentos del sitio (`sitio/datos/departamentos.topo.json`). Una sucursal de Buenos Aires sin ubicación queda con la zona vacía y se cuenta.
     - `productos_<fecha>.parquet`: id_producto, descripción, marca, cantidad, unidad, precio_referencia y unidad de referencia.
-    - `sucursales_<fecha>.parquet` y `comercios_<fecha>.parquet`: las sucursales, con su jurisdicción y su ubicación, y las banderas.
-    - `cobertura_<fecha>.json`: comercios, banderas, sucursales y filas por provincia, y lo que se descartó.
+    - `sucursales_<fecha>.parquet` y `comercios_<fecha>.parquet`: las sucursales, con su jurisdicción, su departamento, su zona y su ubicación, y las banderas.
+    - `cobertura_<fecha>.json`: comercios, banderas, sucursales y filas por provincia, las filas leídas y las que quedaron de cada archivo de comercio, lo que se descartó y los comercios que vinieron en dos archivos (vale el de hora más tarde).
+  - Cada día se lee y se escribe por separado: un día que no se puede bajar o leer no frena a los demás.
+  - Un comercio con 1000 filas o más que conserva menos de la mitad deja la corrida en rojo. El día se guarda igual, con la alerta en la cobertura.
   - Frena si un día trae menos del 70% de las filas de la mediana de la semana. Ese día no se guarda y el flujo queda en rojo con aviso.
   - Una fila con un `|` de más o de menos (por ejemplo, una descripción con una barra) no entra, porque correría las columnas. Lo descartado queda contado en la cobertura.
 - **`.github/workflows/sepa.yml` (nuevo).**
   - Corre los martes y los viernes a las 23:30 UTC (20:30 en la Argentina), después de que el portal sube el día. Cada archivo dura siete días, así que cada día queda al alcance de dos corridas, y si una falla la otra lo rescata. También corre al unirse a `main` un cambio de la captura, y se puede lanzar a mano (`workflow_dispatch`).
   - Instala `requirements.txt`, que suma `pyarrow` con versión fija.
-  - Sube los Parquet a una release por semana (`sepa-AAAA-Www`) con `gh release upload --clobber`. Un día que ya está en una release no se vuelve a subir.
+  - Sube los Parquet a una release por semana (`sepa-AAAA-Www`) con `gh release upload --clobber`. Un día que ya tiene su `cobertura_<fecha>.json` en una release (es lo último que se sube) no se vuelve a escribir.
+  - En un PR que cambia la captura corre un ensayo con los archivos de verdad: no sube nada, mide cuánto pesaría guardar la tabla por sucursal (`bytes_tabla_por_sucursal` en la cobertura) y deja lo capturado en los archivos de la corrida durante siete días. El flujo no se puede lanzar a mano desde una rama hasta que esté en `main`: GitHub pide que el archivo exista ahí.
   - No hace commit en ninguna rama, así que no choca con el PR abierto ni con `actualizar.yml`.
   - Permiso `contents: write`, con el `GITHUB_TOKEN` del flujo, sin secretos nuevos.
 - **`scripts/prueba_sepa_captura.py` (nuevo, sin red).** Usa un ZIP de juguete con la misma forma: ZIP adentro de ZIP, uno vacío, BOM, línea final, salto de línea en la latitud, un `es_ean=0` y una provincia ISO. Controla:
@@ -131,7 +135,8 @@ En `docs/roadmap/SEPA.md`:
 - **Fase 0.**
   - `python scripts/prueba_sepa_captura.py`.
   - `python scripts/sepa_captura.py --salida CARPETA_TEMPORAL --solo domingo` en la computadora: un solo día, unos 320 MB que se borran al terminar. Esta descarga necesita la aprobación del autor.
-  - Lanzar `sepa.yml` a mano desde la rama del PR y mirar que la release `sepa-2026-W48` tenga sus siete días, con filas y pesos razonables.
+  - El ensayo del PR: mirar en su registro y en su cobertura las filas leídas y las que quedan de cada comercio, `provincias_sin_codigo`, las sucursales sin ubicar, el peso de cada día y el de la tabla por sucursal.
+  - Después de unirlo, la corrida de `main`: que la release de la semana tenga sus días.
   - Comparar las medianas de un producto conocido (por ejemplo, Coca Cola de 3 litros en Jujuy) con lo que muestra preciosclaros.gob.ar.
 - **Fases 2 y 3.** Lo de `.claude/rules/pruebas.md` para datos, para plantilla, CSS y JS, y para una página o herramienta nueva, más capturas en 390 y 1440 píxeles.
 - **Fase 4.** Antes de publicar, la tabla de estimaciones contra el INDEC tiene que existir con al menos dos meses.

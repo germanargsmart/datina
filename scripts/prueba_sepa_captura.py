@@ -61,6 +61,26 @@ def comercio4(precio="5000.00", hora="09"):
     return interno(com, suc, prod)
 
 
+def comercio7():
+    """Comercio 7: una sucursal en La Matanza (Gran Buenos Aires), una en Mar del Plata (resto de la provincia) y una sin ubicación."""
+    com = csv(ENC_COM, ["7|1|30000000007|Siete S.A.|Siete|http://x|2026-11-29T09:30:00-03:00|1.0"])
+    suc = csv(ENC_SUC, ["7|1|1|San Justo|Supermercado|Arieta|3000|-34.6833|-58.5615||San Justo|1754|San Justo|AR-B|08:00 a 22:00",
+                        "7|1|2|Mar del Plata|Supermercado|Colón|2000|-38.0055|-57.5426||Centro|7600|Mar del Plata|AR-B|08:00 a 22:00",
+                        "7|1|3|Sin ubicar|Supermercado|X|1|||||||AR-B|08:00 a 22:00"])
+    prod = csv(ENC_PROD, ["7|1|1|7790895006418|1|Coca Cola x 3 Lt|3|L|COCA COLA|6000|2000|1|L||||",
+                          "7|1|2|7790895006418|1|Coca Cola x 3 Lt|3|L|COCA COLA|6600|2200|1|L||||",
+                          "7|1|3|7790895006418|1|Coca Cola x 3 Lt|3|L|COCA COLA|6900|2300|1|L||||"])
+    return interno(com, suc, prod)
+
+
+def comercio8():
+    """Comercio 8: 1200 filas, todas con precio 0 (pierde todo: alerta)."""
+    com = csv(ENC_COM, ["8|1|30000000008|Ocho S.A.|Ocho|http://x|2026-11-29T09:30:00-03:00|1.0"])
+    suc = csv(ENC_SUC, ["8|1|1|Ocho|Supermercado|X|1|-34.6037|-58.3816||||CABA|AR-C|08:00 a 22:00"])
+    prod = csv(ENC_PROD, [f"8|1|1|77900000{i:05d}|1|Producto {i}|1|UN|X|0|0|1|UN||||" for i in range(1200)])
+    return interno(com, suc, prod)
+
+
 def dia(ruta, fecha, internos):
     with zipfile.ZipFile(ruta, "w", zipfile.ZIP_STORED) as z:
         z.writestr(f"{fecha}/", b"")
@@ -82,8 +102,9 @@ with tempfile.TemporaryDirectory() as tmp:
     # día bueno: un ZIP vacío, el comercio 6 y el comercio 4 dos veces (vale el último archivo, que trae otro precio)
     dia(t / "domingo.zip", "2026-11-29", [("sepa_2_comercio-sepa-36_2026-11-29_01-05-07.zip", b""),
                                           ("sepa_2_comercio-sepa-6_2026-11-29_01-05-07.zip", comercio6()),
-                                          ("sepa_1_comercio-sepa-4_2026-11-29_08-05-10.zip", comercio4("4000.00", "08")),
-                                          ("sepa_1_comercio-sepa-4_2026-11-29_09-05-10.zip", comercio4("5000.00", "09"))])
+                                          ("sepa_2_comercio-sepa-4_2026-11-29_08-05-10.zip", comercio4("4000.00", "08")),
+                                          ("sepa_1_comercio-sepa-4_2026-11-29_09-05-10.zip", comercio4("5000.00", "09")),
+                                          ("sepa_1_comercio-sepa-7_2026-11-29_09-05-10.zip", comercio7())])
     dia(t / "sabado.zip", "2026-11-28", [("sepa_2_comercio-sepa-6_2026-11-28_01-05-07.zip", comercio6("6000.00")),
                                          ("sepa_1_comercio-sepa-4_2026-11-28_09-05-10.zip", comercio4())])
     # día corto: solo el comercio 4 (una fila contra las nueve de los otros dos días)
@@ -109,7 +130,12 @@ with tempfile.TemporaryDirectory() as tmp:
     control(len(bic) == 1 and not bic.es_ean.iloc[0], "un código propio del comercio queda con es_ean falso")
     control(p[p.id_producto == "7791293043814"].empty, "un precio 0 y una sucursal sin provincia conocida no entran")
     lima = p[p.id_comercio == "4"]
-    control(lima.codigo_indec.tolist() == ["02"] and lima.precio_lista.tolist() == [5000.0], "CABA es 02 y vale el último archivo del comercio")
+    control(lima.codigo_indec.tolist() == ["02"] and lima.precio_lista.tolist() == [5000.0],
+            "CABA es 02 y, con un comercio en dos archivos, vale el de hora más tarde aunque su nombre vaya antes")
+    siete = p[p.id_comercio == "7"].set_index("zona").precio_lista.to_dict()
+    control(siete == {"gba": 6000.0, "resto": 6600.0, "": 6900.0},
+            f"Buenos Aires se parte en el Gran Buenos Aires, el resto y sin ubicar (dio {siete})")
+    control(set(p.zona[p.codigo_indec != "06"]) == {""}, "las demás jurisdicciones no llevan zona")
     control(not p.duplicated(sc.CLAVE).any(), "ninguna clave repetida")
 
     s = pd.read_parquet(salida / "sucursales_2026-11-29.parquet")
@@ -121,13 +147,17 @@ with tempfile.TemporaryDirectory() as tmp:
             "una descripción partida queda en una sola fila")
     control(not prods.descripcion.str.contains("ltima actualizaci").any(), "la línea final no entra como producto")
     com = pd.read_parquet(salida / "comercios_2026-11-29.parquet")
-    control(sorted(com.id_comercio) == ["4", "6"] and not com.id_comercio.str.startswith(sc.BOM if hasattr(sc, "BOM") else BOM).any(),
+    control(sorted(com.id_comercio) == ["4", "6", "7"] and not com.id_comercio.str.startswith(BOM).any(),
             "los comercios, sin BOM en la primera columna")
 
     cob = json.loads((salida / "cobertura_2026-11-29.json").read_text(encoding="utf-8"))
-    control(cob["zips_vacios"] == 1 and cob["zips_internos"] == 4, "la cobertura cuenta el ZIP vacío")
+    control(cob["zips_vacios"] == 1 and cob["zips_internos"] == 5, "la cobertura cuenta el ZIP vacío")
+    control(cob["comercios_repetidos"] == ["4-1"], "la cobertura dice qué comercio vino en dos archivos")
+    control(cob["por_jurisdiccion"]["06"]["sucursales_por_zona"] == {"gba": 1, "resto": 1, "sin_ubicar": 1}, "la cobertura cuenta las zonas de Buenos Aires")
+    control(cob["por_archivo"]["sepa_2_comercio-sepa-6_2026-11-29_01-05-07.zip"]["filas"] == 7, "la cobertura cuenta las filas de cada archivo")
+    control(uno.codigo_depto.iloc[0] == "38021", "cada sucursal con su departamento")
     control(cob["provincias_sin_codigo"] == ["ZZ"], "la cobertura dice qué provincia no se reconoció")
-    control(set(cob["por_jurisdiccion"]) == {"02", "38", "66"} and cob["por_jurisdiccion"]["38"]["sucursales"] == 2, "la cobertura por jurisdicción")
+    control(set(cob["por_jurisdiccion"]) == {"02", "06", "38", "66"} and cob["por_jurisdiccion"]["38"]["sucursales"] == 2, "la cobertura por jurisdicción")
     control(cob["filas_descartadas"] == 3, f"las filas descartadas: precio 0, sin provincia y un campo de más (dio {cob['filas_descartadas']})")
 
     # un día ya guardado se cuenta para el control de filas pero no se vuelve a escribir
@@ -141,6 +171,28 @@ with tempfile.TemporaryDirectory() as tmp:
     otra2 = t / "otra2"
     codigo = sc.main(["--salida", str(otra2), "--zip", str(t / "domingo.zip"), "--zip", str(t / "domingo.zip")])
     control(codigo == 1 and not list(otra2.glob("precios_*")), "dos días con la misma fecha frenan")
+
+    # un comercio que pierde casi todas sus filas: el día se guarda, pero la corrida queda en rojo
+    dia(t / "lunes.zip", "2026-11-23", [("sepa_1_comercio-sepa-8_2026-11-23_09-05-10.zip", comercio8()),
+                                        ("sepa_1_comercio-sepa-4_2026-11-23_09-05-10.zip", comercio4())])
+    otra3 = t / "otra3"
+    codigo = sc.main(["--salida", str(otra3), "--zip", str(t / "lunes.zip")])
+    cob = json.loads((otra3 / "cobertura_2026-11-23.json").read_text(encoding="utf-8"))
+    control(codigo == 1 and (otra3 / "precios_2026-11-23.parquet").exists() and len(cob["alertas"]) == 1,
+            "un comercio que pierde más de la mitad de sus filas deja la corrida en rojo y se guarda igual")
+
+    # un ZIP roto no frena a los demás días
+    (t / "martes.zip").write_bytes(b"no es un zip")
+    otra4 = t / "otra4"
+    codigo = sc.main(["--salida", str(otra4), "--zip", str(t / "martes.zip"), "--zip", str(t / "sabado.zip")])
+    control(codigo == 1 and (otra4 / "precios_2026-11-28.parquet").exists() and not list(otra4.glob(".parcial_*")),
+            "un día roto no frena a los demás ni deja nada a medio escribir")
+
+    # la tabla por sucursal se mide y no se guarda
+    otra5 = t / "otra5"
+    sc.main(["--salida", str(otra5), "--zip", str(t / "sabado.zip"), "--medir-sucursales"])
+    cob = json.loads((otra5 / "cobertura_2026-11-28.json").read_text(encoding="utf-8"))
+    control(cob.get("bytes_tabla_por_sucursal", 0) > 0 and not list(otra5.glob("medida_*")), "la tabla por sucursal se mide y no queda")
 
 # el código de cada provincia: 24 distintos, los del INDEC
 INDEC = {"02", "06", "10", "14", "18", "22", "26", "30", "34", "38", "42", "46", "50", "54", "58", "62", "66", "70", "74", "78", "82", "86",
