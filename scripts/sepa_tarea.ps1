@@ -1,4 +1,4 @@
-# Crea (o rehace) la tarea programada de Windows que captura SEPA todos los días desde la computadora del autor (30 de noviembre de 2026).
+﻿# Crea (o rehace) la tarea programada de Windows que captura SEPA todos los días desde la computadora del autor (30 de noviembre de 2026).
 # Por qué en la computadora y no en GitHub: el portal de SEPA contesta 403 a las máquinas de GitHub Actions (docs/roadmap/SEPA.md).
 # Se corre una sola vez, desde la raíz del repositorio:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sepa_tarea.ps1            (la rama main)
