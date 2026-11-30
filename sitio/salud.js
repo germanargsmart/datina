@@ -4,7 +4,7 @@ const raiz = document.getElementById("sd");
 if (!raiz) return;
 const $ = id => document.getElementById(id);
 if (!window.DatinaEncuestas) { raiz.setAttribute("aria-busy", "false"); $("sd-falla").hidden = false; $("sd-estado").textContent = ""; return; }
-const {esc, dec, pct, puntos, masMenos, lista, ultimo, mayus, bajar, formasDe, kpi, paneles, zonasDe, mapaZonas, listaZonas, notaZonas,
+const {esc, dec, pct, puntos, masMenos, lista, ultimo, mayus, bajar, formasDe, kpi, grafico, detalle, lineaVdem, zonasDe, mapaZonas, listaZonas, notaZonas,
 tablaRegiones, notasHtml} = window.DatinaEncuestas;
 const FUENTES = ["Latinobarómetro", "LAPOP", "Pew"];
 const IND = {
@@ -76,9 +76,10 @@ function graficoEncuestas() {
 const fs = fuentesDe(E.ind);
 const todas = fs.flatMap(f => serie(f, E.ind)), desde = d3.min(todas, d => d.a), hasta = d3.max(todas, d => d.a);
 $("sd-graf-tit").textContent = E.ind === "apoyo_democracia" ? "¿Cuántos prefieren la democracia?" : "¿Cuántos están satisfechos con cómo funciona la democracia?";
-$("sd-graf-sub").textContent = `Porcentaje de la población, ${desde} a ${hasta}. Cada encuesta en su panel, con su pregunta: no se unen entre sí`;
-paneles(graf, fs.map(f => { const [, , q, base] = pregunta(f, E.ind); return {f, s: serie(f, E.ind), q, base}; }), mostrar);
-if (fs.length < 3) graf.insertAdjacentHTML("beforeend", `<p class="sd-sin-panel">Pew no pregunta por el apoyo a la democracia: su pregunta es la satisfacción.</p>`);
+$("sd-graf-sub").textContent = `Porcentaje de la población, ${desde} a ${hasta}. Una línea por encuesta: cada una pregunta distinto, así que se compara cada una consigo misma`;
+const items = fs.map(f => { const [, , q, base] = pregunta(f, E.ind); return {f, s: serie(f, E.ind), q, base}; });
+grafico(graf, items, mostrar);
+$("sd-detalle").innerHTML = detalle(items, fs.length < 3 ? ["Pew no pregunta por el apoyo a la democracia: su pregunta es la satisfacción."] : []);
 }
 function graficoExpertos() {
 const s = vdem(E.ind), reg = vdem("v2x_regime"), W = ancho(), h = W < 520 ? 260 : 330, m = {l: 36, r: 46, t: 14, b: 44};
@@ -94,19 +95,16 @@ svg.append("line").attr("class", "sd-reja").attr("x1", m.l).attr("x2", W - m.r).
 svg.append("text").attr("class", "sd-eje").attr("x", m.l - 6).attr("y", y(v) + 4).attr("text-anchor", "end").text(dec(v, 1));
 });
 svg.append("g").attr("class", "sd-eje").attr("transform", `translate(0,${h - m.b + 6})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 10).tickFormat(d3.format("d")).tickSize(0)).call(g => g.select(".domain").remove());
-svg.append("path").attr("class", "sd-banda").attr("d", d3.area().x(d => x(d[0])).y0(d => y(d[2] ?? d[1])).y1(d => y(d[3] ?? d[1]))(s));
-svg.append("path").attr("class", "sd-linea sd-linea-vdem").attr("d", d3.line().x(d => x(d[0])).y(d => y(d[1]))(s));
+lineaVdem(graf, svg, s, x, y, {l: m.l, r: W - m.r, t: m.t, b: h - m.b}, k => {
+const r = s[k], c = reg.find(z => z[0] === r[0]), banda = r[2] != null ? `banda de ${dec(r[2], 2)} a ${dec(r[3], 2)}` : "";
+return {html: `<strong>${r[0]}</strong><span><b>${dec(r[1], 2)}</b> de 1${banda ? `, ${banda}` : ""}</span>${c ? `<span>${mayus(REGIMEN[c[1]])}</span>` : ""}`,
+plano: `${r[0]}: ${dec(r[1], 2)}${banda ? ` (${banda})` : ""}${c ? `. Clasificación: ${REGIMEN[c[1]]}` : ""}.`};
+}, mostrar);
 const u = ultimo(s), max = s.reduce((a, b) => b[1] > a[1] ? b : a);
 svg.append("circle").attr("cx", x(u[0])).attr("cy", y(u[1])).attr("r", 3.5).attr("class", "sd-punto-vdem");
 svg.append("text").attr("class", "sd-etq").attr("x", x(u[0]) + 6).attr("y", y(u[1]) + 4).text(dec(u[1], 2));
 if (max[0] !== u[0]) svg.append("text").attr("class", "sd-etq").attr("x", x(max[0])).attr("y", y(max[1]) - 8).attr("text-anchor", "end").text(`${dec(max[1], 2)} en ${max[0]}`);
-const capa = svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", h - m.t - m.b).attr("fill", "transparent").attr("tabindex", 0)
-.attr("aria-label", "Valores por año: usá las flechas");
-let i = s.length - 1;
-const decir = () => { const r = s[i], c = reg.find(z => z[0] === r[0]); mostrar(`${r[0]}: ${dec(r[1], 2)}${r[2] != null ? ` (banda de ${dec(r[2], 2)} a ${dec(r[3], 2)})` : ""}${c ? `. Clasificación: ${REGIMEN[c[1]]}` : ""}.`); };
-capa.on("mousemove click", ev => { const a = Math.round(x.invert(d3.pointer(ev)[0])); i = Math.max(0, Math.min(s.length - 1, s.findIndex(r => r[0] === a))); decir(); })
-.on("mouseleave blur", () => mostrar("")).on("focus", decir)
-.on("keydown", ev => { if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { ev.preventDefault(); i = Math.max(0, Math.min(s.length - 1, i + (ev.key === "ArrowRight" ? 1 : -1))); decir(); } });
+$("sd-detalle").innerHTML = "";
 graf.insertAdjacentHTML("beforeend", `<p class="sd-ley-reg">${REGIMEN.map((n, k) => `<span><i style="background:${TONO[k]}"></i>${mayus(n)}</span>`).join("")}<span>La franja de abajo es la clasificación de V-Dem de cada año, desde ${reg[0][0]}</span></p>`);
 }
 function costado() {
@@ -171,8 +169,8 @@ f = `V-Dem clasifica a la Argentina como ${REGIMEN[reg[1]]} en ${reg[0]}. Su ín
 (no.length ? ` Cambiaron menos que ella: ${lista(no)}.` : "");
 }
 $("sd-frase").innerHTML = `<p>${esc(f)}</p>`;
-$("sd-ayuda").textContent = E.vista === "expertos" ? "Tocá el gráfico, o usá las flechas del teclado sobre él, para ver el valor de cada año."
-: "Tocá un punto, o pasá por los puntos con Tab, para ver su cifra y su margen. Las líneas verticales son el margen. Un asterisco marca una aclaración, que va debajo del panel.";
+$("sd-ayuda").textContent = E.vista === "expertos" ? "Pasá el mouse por la línea, o tocala, para ver cada año. Con el teclado: Tab hasta el gráfico y las flechas."
+: "Pasá el mouse por un punto, o tocalo, para ver su cifra. Con el teclado, Tab recorre los puntos. La raya vertical de cada punto es su margen y el asterisco, una aclaración que está debajo del gráfico.";
 $("sd-notas").innerHTML = notasHtml(D.notas);
 }
 function tabla() {
@@ -189,7 +187,7 @@ filas.map(r => `<tr><th scope="row">${r.f}</th><td>${r.a}</td><td>${dec(r.v, 1)}
 function pintar() {
 controles(); tarjetas();
 mostrar("");
-if (window.d3) { E.vista === "encuestas" ? graficoEncuestas() : graficoExpertos(); } else graf.innerHTML = `<p class="sd-sin-panel">Este navegador no puede dibujar el gráfico. "Ver tabla" tiene los mismos datos.</p>`;
+if (window.d3) { E.vista === "encuestas" ? graficoEncuestas() : graficoExpertos(); } else { graf.innerHTML = `<p class="sd-sin-panel">Este navegador no puede dibujar el gráfico. "Ver tabla" tiene los mismos datos.</p>`; $("sd-detalle").innerHTML = ""; }
 costado(); abajo(); textos(); tabla(); enlace();
 }
 raiz.addEventListener("click", ev => {

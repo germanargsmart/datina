@@ -1095,16 +1095,17 @@ await q.tamano(1280, 900);
   await q.tamano(1280, 900);
   q.errores.slice(antes).forEach(e => problemas.push(`Migración interna: ${e}`));
 }
-// Salud democrática (28 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md): las dos vistas, las dos preguntas, cada encuesta en su panel, las
+// Salud democrática (28 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md): las dos vistas, las dos preguntas, cada encuesta en su línea de un solo gráfico (desde el 29 de noviembre de 2026), la cifra en el cuadro junto al punto, los trabajos académicos al fondo, las
 // zonas de cada encuesta con su mapa, un punto con el teclado, "Ver tabla", la dirección con lo elegido, las flechas en V-Dem y 390 píxeles
 {
   const antes = q.errores.length, P = "salud-democratica.html";
   const SD = `JSON.stringify({vista: document.getElementById("sd").dataset.vista, kpis: document.querySelectorAll("#sd-kpis .rt-kpi").length,
-    paneles: document.querySelectorAll("#sd-graf .sd-panel").length, puntos: document.querySelectorAll("#sd-graf .sd-punto").length, fuentes: document.querySelectorAll("#sd-fuentes button").length,
+    paneles: document.querySelectorAll("#sd-graf .sd-serie").length, puntos: document.querySelectorAll("#sd-graf .sd-punto").length, fuentes: document.querySelectorAll("#sd-fuentes button").length,
     zonas: document.querySelectorAll("#sd-zonas li").length, mapa: document.querySelectorAll("#sd-mapa path.sd-zona").length, sub: document.getElementById("sd-lado-sub").textContent,
     frase: document.getElementById("sd-frase").innerText, nota: document.getElementById("sd-nota-punto").textContent, regiones: document.querySelectorAll("#sd-reg tbody tr").length,
     banda: document.querySelectorAll("#sd-graf .sd-banda").length, tabla: !document.getElementById("sd-tabla-caja").hidden, filas: document.querySelectorAll("#sd-tabla tbody tr").length,
-    notas: document.querySelectorAll("#sd-notas .sd-nota").length, ast: document.querySelectorAll("#sd-graf .sd-ast").length, dir: location.search,
+    notas: document.querySelectorAll("#sd-notas .sd-nota").length, tip: (() => { const t = document.querySelector("#sd-graf .sd-tip"), g = document.getElementById("sd-graf"); if (!t || t.hidden) return ""; const a = t.getBoundingClientRect(), b = g.getBoundingClientRect(); return a.left >= b.left - 1 && a.right <= b.right + 1 ? t.textContent : "fuera"; })(),
+    alFondo: !!(document.getElementById("sd-ver-tabla").compareDocumentPosition(document.getElementById("sd-notas")) & Node.DOCUMENT_POSITION_FOLLOWING) && !document.getElementById("sd-notas").closest(".sd").querySelector(".sd-notas-card ~ .sd-reg-card"), ast: document.querySelectorAll("#sd-graf .sd-ast").length, dir: location.search,
     ocupado: document.getElementById("sd").getAttribute("aria-busy"), ancho: document.documentElement.scrollWidth - document.documentElement.clientWidth})`;
   const sd = async () => JSON.parse((await q.eval(SD)).replace(/\\u00a0| /g, " "));
   const tocar = async s => { await q.eval(`document.querySelector(${JSON.stringify(s)}).click()`); await espera(450); };
@@ -1123,29 +1124,32 @@ await q.tamano(1280, 900);
   await q.send("Page.bringToFront");
   await q.eval(`document.querySelector("#sd-graf .sd-punto").focus()`); await espera(200); r = await sd();
   if (!/%/.test(r.nota)) problemas.push(`${P}: el foco en un punto no dice su cifra (${r.nota})`);
+  if (!/%/.test(r.tip)) problemas.push(`${P}: el foco en un punto no muestra su cifra en el cuadro, junto al punto y dentro del gráfico (${r.tip})`);
+  if (!r.alFondo) problemas.push(`${P}: "Qué dicen los trabajos académicos" no va al fondo, después de "Ver tabla"`);
   await tocar("#sd-ver-tabla"); r = await sd();
   if (!r.tabla || r.filas < 20) problemas.push(`${P}: "Ver tabla" no abre la tabla del gráfico (${r.tabla}, ${r.filas})`);
   await tocar('[data-vista="expertos"]'); r = await sd();
   if (r.vista !== "expertos" || r.kpis !== 4 || r.banda !== 1 || r.zonas !== 8 || r.dir !== "?vista=expertos" || !/V-Dem clasifica a la Argentina como/.test(r.frase))
     problemas.push(`${P}: la vista de V-Dem sin su línea, su banda, sus componentes o su texto (${JSON.stringify(r).slice(0, 200)})`);
   await q.eval(`document.querySelector("#sd-graf rect[tabindex]").focus()`); await tecla("ArrowLeft"); await espera(200); r = await sd();
-  if (!/^\d{4}: /.test(r.nota)) problemas.push(`${P}: las flechas sobre el gráfico de V-Dem no dicen el valor del año (${r.nota})`);
+  if (!/^\d{4}: /.test(r.nota) || !/^\d{4}/.test(r.tip)) problemas.push(`${P}: las flechas sobre el gráfico de V-Dem no dicen el valor del año, o no lo muestran junto al punto (${r.nota}, ${r.tip})`);
   await q.tamano(390, 844); await q.ir(B + "salud-democratica?pregunta=satisfaccion_democracia", 2500); r = await sd();
   if (r.ancho > 0 || r.paneles !== 3) problemas.push(`${P} en 390 píxeles: se corre de costado o no abre lo que dice la dirección (${r.ancho}, ${r.paneles})`);
   await q.tamano(1280, 900);
   q.errores.slice(antes).forEach(e => problemas.push(`Salud democrática: ${e}`));
 }
 // Mapa de creencias (29 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md): las dos vistas, las cinco preguntas, cada encuesta en su
-// panel (Pew en dos), Latinobarómetro 2020 hueco y con su nota, las zonas con su mapa, las regiones del INDEC y del CEIL-CONICET, "Ver tabla",
+// línea, en un solo gráfico (Pew en dos), la cifra en el cuadro junto al punto, los trabajos académicos al fondo, Latinobarómetro 2020 hueco y con su nota, las zonas con su mapa, las regiones del INDEC y del CEIL-CONICET, "Ver tabla",
 // la dirección, las flechas en V-Dem, el enlace a Salud democrática y 390 píxeles
 {
   const antes = q.errores.length, P = "mapa-de-creencias.html";
   const MC = `JSON.stringify({vista: document.getElementById("mc").dataset.vista, kpis: document.querySelectorAll("#mc-kpis .rt-kpi").length,
-    paneles: document.querySelectorAll("#mc-graf .sd-panel").length, puntos: document.querySelectorAll("#mc-graf .sd-punto").length, huecos: document.querySelectorAll("#mc-graf .sd-hueco").length,
+    paneles: document.querySelectorAll("#mc-graf .sd-serie").length, puntos: document.querySelectorAll("#mc-graf .sd-punto").length, huecos: document.querySelectorAll("#mc-graf .sd-hueco").length,
     fuentes: document.querySelectorAll("#mc-fuentes button").length, zonas: document.querySelectorAll("#mc-zonas li").length, mapa: document.querySelectorAll("#mc-mapa path.sd-zona").length,
     sub: document.getElementById("mc-lado-sub").textContent, frase: document.getElementById("mc-frase").innerText, nota: document.getElementById("mc-nota-punto").textContent,
     regiones: document.querySelectorAll("#mc-reg tbody tr").length, regOculta: document.getElementById("mc-reg").closest("section").hidden, banda: document.querySelectorAll("#mc-graf .sd-banda").length,
-    tabla: !document.getElementById("mc-tabla-caja").hidden, filas: document.querySelectorAll("#mc-tabla tbody tr").length, notas: document.querySelectorAll("#mc-notas .sd-nota").length,
+    tabla: !document.getElementById("mc-tabla-caja").hidden, filas: document.querySelectorAll("#mc-tabla tbody tr").length, notas: document.querySelectorAll("#mc-notas .sd-nota").length, tip: (() => { const t = document.querySelector("#mc-graf .sd-tip"), g = document.getElementById("mc-graf"); if (!t || t.hidden) return ""; const a = t.getBoundingClientRect(), b = g.getBoundingClientRect(); return a.left >= b.left - 1 && a.right <= b.right + 1 ? t.textContent : "fuera"; })(),
+    alFondo: !!(document.getElementById("mc-ver-tabla").compareDocumentPosition(document.getElementById("mc-notas")) & Node.DOCUMENT_POSITION_FOLLOWING) && !document.getElementById("mc-notas").closest(".sd").querySelector(".sd-notas-card ~ .sd-reg-card"),
     selOculto: document.getElementById("mc-ind-caja").hidden, salud: !!document.querySelector('#mapa-de-creencias a[href="salud-democratica"]'), dir: location.search,
     ocupado: document.getElementById("mc").getAttribute("aria-busy"), ancho: document.documentElement.scrollWidth - document.documentElement.clientWidth})`;
   const mc = async () => JSON.parse((await q.eval(MC)).replace(/\\u00a0| /g, " "));
@@ -1168,13 +1172,15 @@ await q.tamano(1280, 900);
   await q.send("Page.bringToFront");
   await q.eval(`document.querySelector("#mc-graf .sd-hueco").focus()`); await espera(200); r = await mc();
   if (!/%/.test(r.nota) || !/en duda/.test(r.nota)) problemas.push(`${P}: el foco en el punto hueco no dice su cifra ni por qué está en duda (${r.nota})`);
+  if (!/%/.test(r.tip)) problemas.push(`${P}: el foco en el punto hueco no muestra su cifra en el cuadro, dentro del gráfico (${r.tip})`);
+  if (!r.alFondo) problemas.push(`${P}: "Qué dicen los trabajos académicos" no va al fondo, después de "Ver tabla"`);
   await tocar("#mc-ver-tabla"); r = await mc();
   if (!r.tabla || r.filas < 40) problemas.push(`${P}: "Ver tabla" no abre la tabla del gráfico (${r.tabla}, ${r.filas})`);
   await tocar('#mapa-de-creencias [data-vista="libertad"]'); r = await mc();
-  if (r.vista !== "libertad" || r.kpis !== 4 || r.banda !== 1 || r.zonas < 2 || !r.selOculto || r.dir !== "?vista=libertad" || !/libertad de religión/.test(r.frase) || !/Pew ubica/.test(r.frase))
+  if (r.vista !== "libertad" || r.kpis !== 4 || r.banda !== 1 || r.zonas < 2 || !r.selOculto || r.dir !== "?vista=libertad" || !/libertad de religión/.test(r.frase) || !/Pew mide otra cosa/.test(r.frase))
     problemas.push(`${P}: la vista de libertad sin su línea, su banda, los expertos, las tarjetas de Pew o su texto (${JSON.stringify(r).slice(0, 240)})`);
   await q.eval(`document.querySelector("#mc-graf rect[tabindex]").focus()`); await tecla("ArrowLeft"); await espera(200); r = await mc();
-  if (!/^\d{4}: .*expertos/.test(r.nota)) problemas.push(`${P}: las flechas sobre el gráfico de V-Dem no dicen el valor y los expertos del año (${r.nota})`);
+  if (!/^\d{4}: .*expertos/.test(r.nota) || !/^\d{4}/.test(r.tip)) problemas.push(`${P}: las flechas sobre el gráfico de V-Dem no dicen el valor y los expertos del año (${r.nota})`);
   await q.tamano(390, 844); await q.ir(B + "mapa-de-creencias?pregunta=sin_religion", 2500); r = await mc();
   if (r.ancho > 0 || r.paneles !== 5) problemas.push(`${P} en 390 píxeles: se corre de costado o no abre lo que dice la dirección (${r.ancho}, ${r.paneles})`);
   await q.tamano(1280, 900);
