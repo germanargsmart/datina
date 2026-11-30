@@ -29,7 +29,8 @@ $pythonw = Join-Path (Split-Path $python) "pythonw.exe"
 if (-not (Test-Path $pythonw)) { $pythonw = $python }
 $programa = Join-Path $repo "scripts\sepa_local.py"
 $accion = New-ScheduledTaskAction -Execute $pythonw -Argument "`"$programa`" --carpeta `"$carpeta`" --actualizar --registro" -WorkingDirectory $carpeta
-$cuando = New-ScheduledTaskTrigger -Daily -At $Hora
+# desde mañana: si la primera hora ya pasó hoy, Windows la correría apenas se crea la tarea
+$cuando = New-ScheduledTaskTrigger -Daily -At ([datetime]::Today.AddDays(1) + [timespan]::Parse($Hora))
 $opciones = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -ExecutionTimeLimit (New-TimeSpan -Hours 3) -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName "Datina - captura de SEPA" -Action $accion -Trigger $cuando -Settings $opciones -Force `
