@@ -24,13 +24,14 @@ Uso:
 --zip: lee ZIP de la computadora en lugar de bajarlos (lo usa scripts/prueba_sepa_captura.py).
 Termina con 1 si algún día quedó sin guardar (trajo menos del 70% de las filas de la mediana de los días leídos, o no se pudo bajar).
 """
-import argparse, csv, io, json, pathlib, re, statistics, sys, tempfile, time, traceback, urllib.request, zipfile
+import argparse, csv, io, json, pathlib, re, statistics, sys, tempfile, time, traceback, urllib.error, urllib.request, zipfile
 
 import pandas as pd
 
 CKAN = "https://datos.produccion.gob.ar/api/3/action/package_show?id=sepa-precios"
 DIAS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
-AGENTE = {"User-Agent": "datina-sepa/1.0 (datos abiertos)"}
+# el mismo que usa 01_descargar.py para los demás portales del Estado
+AGENTE = {"User-Agent": "Mozilla/5.0 (argentina-en-datos)", "Accept": "*/*"}
 MINIMO = 0.7  # un día con menos del 70% de las filas de la mediana no se guarda
 REINTENTOS, ESPERA = 3, 30
 
@@ -322,8 +323,17 @@ def leer_dia(ruta, deptos, gba, medir_sucursales=None):
 
 def recursos():
     """Los siete ZIP de SEPA según la API del portal: [(dia, url, bytes)]."""
-    with urllib.request.urlopen(urllib.request.Request(CKAN, headers=AGENTE), timeout=60) as r:
-        paquete = json.load(r)["result"]
+    try:
+        with urllib.request.urlopen(urllib.request.Request(CKAN, headers=AGENTE), timeout=60) as r:
+            paquete = json.load(r)["result"]
+    except urllib.error.HTTPError as e:
+        # quién contesta y con qué, para saber si el portal frena por la dirección de la máquina o por el pedido
+        print(f"El portal contestó {e.code} a {CKAN}")
+        for k in ("Server", "Via", "X-Cache", "CF-RAY", "X-Iinfo", "Content-Type"):
+            if e.headers.get(k):
+                print(f"  {k}: {e.headers[k]}")
+        print("  " + e.read(400).decode("utf-8", "replace").replace("\n", " "))
+        raise
     sin_tilde = str.maketrans("áéíóú", "aeiou")
     salida = []
     for rec in paquete["resources"]:
