@@ -95,7 +95,7 @@ window.EN = {
   reg: r => ({"Gran Buenos Aires": "Greater Buenos Aires", "Pampeana": "the Pampas region", "Noreste": "the Northeast", "Noroeste": "the Northwest",
     "Cuyo": "Cuyo", "Patagonia": "Patagonia"})[r] ?? falta("regiones de la EPH (EN.reg en nucleo.js)", r),
   // un país en una oración, con su artículo: "the United States", "the Dominican Republic"
-  art: s => /^(United States|Dominican Republic|Bahamas|Cayman Islands|Netherlands|United Kingdom|Czech Republic|Philippines|Central African Republic|United Arab Emirates)$/.test(s) ? "the " + s : s,
+  art: s => /^(United States|Dominican Republic|Bahamas|Cayman Islands|Netherlands|United Kingdom|Czech Republic|Philippines|Central African Republic|United Arab Emirates|European Union|Middle East|Democratic Republic of the Congo|Republic of the Congo|Solomon Islands|Marshall Islands|Maldives|Seychelles|Comoros|Northern Mariana Islands|Holy See \(Vatican City\))$/.test(s) ? "the " + s : s,
   Mayus: s => s.charAt(0).toUpperCase() + s.slice(1),
   lista: xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs.join(""),
   // "2022 a 2024" en inglés (un promedio de años que el resumen da escrito): cualquier otra forma es un error
@@ -109,7 +109,7 @@ window.EN = {
   // están, y lo demás de "valores"
   // (un "nombre" o un "territorio" que está en "valores" no es un lugar: las asignaciones familiares de la AUH, los insumos de la construcción. "aglomerados" es una lista de lugares, "clave"
   // un código, y "1S2026" un semestre, como en las series cortas: "Jan.–June 2026")
-  celda: (c, v) => c === "departamento" || c === "clave" ? v : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
+  celda: (c, v) => /^(departamento|clave|codigo|destino|origen)$/.test(c) ? v : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
     : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
     : /^[12]S\d{4}$/.test(v) ? `${v[0] === "1" ? "Jan.–June" : "July–Dec."} ${v.slice(2)}`
     : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : val(v),

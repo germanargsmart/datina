@@ -123,10 +123,17 @@ def _ficha(h, ident):
 
 def piezas(cuerpo):
     """Las piezas con texto del cuerpo de una ficha: [(clave, patrón, es_ui, match)], en orden."""
-    out = []
+    out, vistas = [], {}
     for clave, patron, ui in _PIEZAS:
         for m in re.finditer(patron, cuerpo, re.S):
-            out.append((clave + m[1] if clave.endswith(".") else clave, patron, ui, m))
+            k = clave + m[1] if clave.endswith(".") else clave
+            # la misma clave dos veces en una ficha con otro texto (dos pestañas con un botón "serie" cada una: f-reservas-bcra): la segunda
+            # es "m.serie#2". Con el mismo texto, la misma clave
+            vistas.setdefault(k, [])
+            if not ui and m[m.lastindex] not in vistas[k]:
+                vistas[k].append(m[m.lastindex])
+            n = vistas[k].index(m[m.lastindex]) + 1 if not ui else 1
+            out.append((k if n == 1 else f"{k}#{n}", patron, ui, m))
     return out
 
 
@@ -232,9 +239,11 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
             for k, _, es_ui, m in sorted(armadas, key=lambda x: -x[3].start(x[3].lastindex)):
                 g = m.lastindex
                 if es_ui:
-                    if m[g] not in ui:
+                    # una palabra que en esta pieza dice otra cosa que en el resto de la interfaz va con la pieza adelante: "selector:País"
+                    # es "Country", y "País" a secas, el rótulo del país en los gráficos, "Argentina" (Sector externo, etapa 2)
+                    if f"{k}:{m[g]}" not in ui and m[g] not in ui:
                         raise FallaIngles(f'{ident}: falta "{m[g]}" en "ui" de textos.json')
-                    nuevo = ui[m[g]]
+                    nuevo = ui.get(f"{k}:{m[g]}", ui.get(m[g]))
                 else:
                     nuevo = _completar(fe[k][1], resumen, f"{ident}.{k}")
                     if k == "fuente":
@@ -309,7 +318,8 @@ def _hreflang(h, pid, raiz, url_sitio=""):
 # el armado en verde. Acá se revisan al armar las tablas de cada ficha (los CSV de su pie), con las mismas reglas que nucleo.js.
 # los nombres propios de las tablas: quedan como son (los departamentos, desde Educación, etapa 2)
 # ("clave" es un código: los aglomerados y las regiones de la pobreza)
-_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento", "aglomerados", "clave"}
+# ("codigo", "destino" y "origen" son las claves de los países y las zonas de las tablas del comercio exterior: Sector externo, etapa 2)
+_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento", "aglomerados", "clave", "codigo", "destino", "origen"}
 
 
 def _columna_en(c, T):

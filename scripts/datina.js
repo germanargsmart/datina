@@ -3920,7 +3920,9 @@ function tablaPropia(filas, ficha) {
 }
 function tablaDatos(filas, ficha = "") {
   const MAX = 300, todas = Object.keys(filas[0]);
-  const cols = todas.includes("territorio") ? ["territorio", ...todas.filter(c => c !== "territorio" && c !== "codigo_indec")] : todas;
+  const cols0 = todas.includes("territorio") ? ["territorio", ...todas.filter(c => c !== "territorio" && c !== "codigo_indec")] : todas;
+  // en inglés, sin la clave de un país o de una zona cuando la tabla trae su nombre al lado ("brasil" junto a "Brazil": Sector externo)
+  const cols = IDIOMA === "en" ? cols0.filter(c => !todas.includes(c + "_nombre")) : cols0;
   const anio = c => filas.every(r => r[c] == null || (Number.isInteger(r[c]) && r[c] >= 1800 && r[c] <= 2100));
   const num = Object.fromEntries(cols.map(c => [c, filas.some(r => typeof r[c] === "number")]));
   const v0 = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];

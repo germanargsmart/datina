@@ -8,7 +8,7 @@
     "citaFicha": "4f6b3afb",
     "nombreGrafico": "5aaec0de",
     "htmlMini": "748fc716",
-    "tablaDatos": "045061b6",
+    "tablaDatos": "62bab986",
     "textoCenso": "f7ad3d3b",
     "CM_FRASE": "cba06710",
     "dgJuntas": "59861a6e"
@@ -202,7 +202,36 @@
     "SERIE_CIFRA.f-deuda": "54962922",
     "SERIE_CIFRA.f-empleo-publico": "6070fb28",
     "SERIE_CIFRA.f-impuestos-provinciales": "f11f85cb",
-    "SERIE_CIFRA.f-fiscal": "9e2f0ef4"
+    "SERIE_CIFRA.f-fiscal": "9e2f0ef4",
+    "CLAVE.f-balanza": "7f9551c5",
+    "CLAVE.f-exporta-rubros": "eede62bf",
+    "CLAVE.f-complejos": "21fad901",
+    "CLAVE.f-destinos": "cbe55d7d",
+    "CLAVE.f-exporta-provincias": "40e012cf",
+    "CLAVE.f-importaciones": "ec23e008",
+    "CLAVE.f-origen": "87c879f0",
+    "CLAVE.f-socios": "a6cc96c7",
+    "CLAVE.f-socios-hist": "86ccbe20",
+    "CLAVE.f-valor-kilo": "5a2b2241",
+    "CLAVE.f-cuenta-corriente": "542087e8",
+    "CLAVE.f-reservas-bcra": "7b42b1bf",
+    "SERIE_CIFRA.f-exporta-rubros": "2c46d87a",
+    "SERIE_CIFRA.f-balanza": "d9aa2bcf",
+    "SERIE_CIFRA.f-importaciones": "b945d512",
+    "SERIE_CIFRA.f-cuenta-corriente": "31bceb8b",
+    "SERIE_CIFRA.f-reservas-bcra": "fba831dd",
+    "SERIE_CIFRA.f-exporta-provincias": "8d28f33a",
+    "CLAVE.f-receptivo": "76cf0fdb",
+    "CLAVE.f-hoteles": "fa89534d",
+    "CLAVE.f-eti": "501512a3",
+    "EXTRA.x-turistas-doce": "c71d7613",
+    "EXTRA.x-hoteles-nr": "6d7b8683",
+    "INDP.f-eti|cada_1000": "1597bd8a",
+    "SERIE_CIFRA.f-receptivo": "df981ca9",
+    "SERIE_CIFRA.x-turistas-doce": "27ee672f",
+    "SERIE_CIFRA.f-hoteles": "60533a07",
+    "SERIE_CIFRA.x-hoteles-nr": "26ee8bd5",
+    "SERIE_CIFRA.f-eti": "cc5a924d"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -351,5 +380,25 @@
     "LEAD.impuestos-provinciales": "29583abf",
     "LEAD.coparticipacion": "32837e11",
     "LEAD.deuda-provincias": "e7f3ef5c"
+  },
+  "externo": {
+    "parte": "7c905b2a",
+    "LEAD.socios": "e67f8069",
+    "LEAD.socios-hist": "ef8d4a0d",
+    "LEAD.socios-que": "01aaffe0",
+    "LEAD.valor-kilo": "4c67612f",
+    "TX.exporta-rubros": "df7066ba",
+    "TX.complejos": "18a2cf06",
+    "TX.exprov": "6b2b9c34",
+    "TX.balanza": "15b45ea1",
+    "TX.importaciones": "bf65a23d",
+    "TX.origen": "691d8603",
+    "TX.cuenta-corriente": "e7a8b0ce"
+  },
+  "turismo": {
+    "parte": "1b803296",
+    "TX.receptivo": "4521544e",
+    "TX.hoteles": "7c6d74b3",
+    "TX.eti": "b2519bec"
   }
 }

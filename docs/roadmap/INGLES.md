@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay ocho páginas en inglés: la portada, Trabajo, Población, Migraciones, Salud, Educación, Pobreza y hogares y Precios y actividad (la etapa 2 sigue con las demás secciones).
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay trece páginas en inglés: la portada y los dos primeros grupos de temas, Personas y bienestar (Población, Migraciones, Salud, Educación y Pobreza y hogares) y Trabajo y economía (Trabajo, Precios y actividad, Sector privado, Construcción, Cuentas públicas, Sector externo y Turismo). La etapa 2 sigue con Estado y sociedad y Territorio y recursos.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -316,6 +316,20 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
 - **Un error viejo del gráfico del BCRA, arreglado en los dos idiomas**: con el efectivo en los bancos (montos de 1984 que redondean a cero, en escala logarítmica) el gráfico no se dibujaba. Ahora empieza en el primer mes con un valor mayor que cero.
 - La prueba en Chrome no toma como nombres de lugar las letras sueltas de "valores" (los códigos de los sectores), que borraban la letra de "By" o "Do".
 - Revisión del editor: `ingles/revision_editor_11.md`, con lo que vio del castellano.
+
+**Sector privado, Construcción, Cuentas públicas, Sector externo y Turismo (30 de noviembre y 1 de diciembre de 2026)**: con ellos queda en inglés el grupo Trabajo y economía entero. Cada página con sus fichas, "En cifras" y "Para entender los datos", y el castellano igual en todas las vistas, con y sin provincia elegida (los textos de los gráficos de cada parte pasaron a `TXP.<página>`). Lo que se sumó:
+
+- **Construcción**: la parte suma una interpretación a `LEAD` después del momento del inglés (el empleo en la construcción), así que la parte en inglés la reemplaza con `Object.assign(LEAD, …)` en el momento de la parte.
+- **Cuentas públicas**: el año de una ficha con jurisdicciones que todavía no lo publicaron ("2025 (La Pampa, 2024)") es un período más, en `periodo()` y en `EN.per`, y la prueba del inglés lo controla con CABA y Buenos Aires. El minigráfico de la deuda rotula los trimestres "Q2 2026".
+- **Sector externo**:
+  - Unos 160 países y territorios del INDEC y 56 complejos exportadores van en "valores".
+  - Las claves de los países ("codigo", "destino" y "origen": "BR", "brasil") quedan como están, y en inglés "Ver tabla" no muestra la clave cuando la tabla trae el nombre al lado (`tablaDatos`).
+  - Las opciones del selector de países y los rótulos de los rubros se escriben al dibujar la ficha, no al cargar la página: así salen en el idioma de la página.
+  - Dos botones con la misma clave y distinto texto en una ficha (las dos pestañas de las reservas) llevan "m.serie" y "m.serie#2".
+  - Un rótulo de selector que en inglés dice otra cosa que la misma palabra en la interfaz va con la pieza adelante en "ui": "selector:País" es *Country*, y "País", el rótulo del país en los gráficos, *Argentina*.
+- **Turismo**: las regiones de la Encuesta de Ocupación Hotelera llevan artículo dentro de una oración ("the North").
+- **Términos de esta ronda** (regla 6): *overall balance*, *own-source revenue*, *gross receipts tax*, *positions*, *non-automatic transfers* (la prueba frena *discretionary transfers*), *US$474,198 million*, *From X through Y, the highest…*.
+- Revisiones del editor: `ingles/revision_editor_12.md` (Sector privado), `13` (Construcción), `14` (Cuentas públicas), `15` (Sector externo) y `16` (Turismo), cada una con lo que vio del castellano.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

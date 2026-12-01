@@ -164,6 +164,48 @@ Object.keys(CPA.atrasadas).length ? "per resident, average of the jurisdictions 
 };
 })(),
 ...(() => {
+const SX = R.externo, VK = SX.valor_kilo, B = SX.balanza, BY = B.ytd_anio > B.anio, BS = BY ? B.ytd_saldo : B.saldo,
+BP = BY ? `from January through ${mes(B.ytd_mes)} ${B.ytd_anio}` : `in ${B.anio}`;
+const P = n => EN.art(EN.val(n)), low = s => s.charAt(0).toLowerCase() + s.slice(1), usd = v => `US$${n0(v)} million`;
+const saldoEn = v => v >= 0 ? `a surplus of ${usd(v)}` : `a deficit of ${usd(-v)}`;
+const H = SX.socios_hist, s = H.importa.reduce((m, x) => x.p1 - x.p0 > m.p1 - m.p0 ? x : m), CC = SX.cuenta_corriente;
+const fR = per(fLarga(SX.reservas.fecha)), cx = low(EN.val(SX.complejos.top[0].n));
+return {
+"f-exporta-rubros": [`US$${n1(SX.rubros.total / 1000)} billion`, `in goods exported by Argentina in ${SX.rubros.anio}`,
+`in goods exports in ${SX.rubros.anio}`],
+"f-complejos": [pct(SX.complejos.top[0].pct), `of exports in ${per(SX.complejos.periodo)} came from the ${cx}, the largest`,
+`from the ${cx}, the largest`],
+"f-destinos": [pct(SX.destinos.top[0].pct), `of exports in ${per(SX.destinos.periodo)} went to ${P(SX.destinos.top[0].n)}, the top ` +
+`destination country`, `to ${P(SX.destinos.top[0].n)}, the top destination country`],
+"f-exporta-provincias": [pct(SX.provincias.top3_pct), `of the country's exports in ${SX.provincias.anio} came from ` +
+`${EN.lista(SX.provincias.top3.map(nom))}`, `of the country's exports came from ${EN.lista(SX.provincias.top3.map(nom))}`],
+"f-balanza": [usd(Math.abs(BS)), `trade ${BS >= 0 ? "surplus" : "deficit"} ${BP}` + (BY ? `, compared with ` +
+`${saldoEn(B.ytd_saldo_ant)} in the same months a year earlier` : ""), `trade ${BS >= 0 ? "surplus" : "deficit"} ${BP}`],
+"f-importaciones": [`US$${n1(SX.importaciones.total / 1000)} billion`, `in goods imported by Argentina in ${SX.importaciones.anio}`,
+`in goods imports in ${SX.importaciones.anio}`],
+"f-socios": [usd(Math.abs(SX.socios.def[1])), `trade deficit with ${P(SX.socios.def[0])} from ${per(SX.socios.desde)} through ` +
+`${per(SX.socios.hasta)}, the largest among the ${SX.socios.n} countries with the most trade`, `deficit with ` +
+`${P(SX.socios.def[0])}, the largest among the main partners`],
+"f-valor-kilo": [`US$${n2(VK.expo)}`, `was the value of an exported kilogram in ${VK.anio}, according to INDEC (National Institute of ` +
+`Statistics and Censuses)`, `per exported kilogram in ${VK.anio}`],
+"f-socios-hist": [pct(s.p1), `of Argentina's imports in ${H.anio} came from ${P(s.lab)}, compared with ${pct(s.p0)} in ${H.desde}`,
+`of imports came from ${P(s.lab)} in ${H.anio}`],
+"f-origen": [pct(SX.origen.top[0].pct), `of imports from ${per(SX.origen.periodo)} came from ${P(SX.origen.top[0].n)}, the top source`,
+`from ${P(SX.origen.top[0].n)}, the top source`],
+"f-cuenta-corriente": [usd(Math.abs(CC.total)), `current account ${CC.total < 0 ? "deficit" : "surplus"} in ${CC.anio}: counting goods, ` +
+`services, income and transfers, ${CC.total < 0 ? "more dollars left the country than came in" : "more dollars came into the country " +
+"than left"}`, `${CC.total < 0 ? "deficit" : "surplus"} in ${CC.anio}`],
+"f-reservas-bcra": [`US$${n1(SX.reservas.valor / 1000)} billion`, `in gross reserves held by the Central Bank on ${fR}`, `on ${fR}`],
+};
+})(),
+"f-receptivo": [n1(R.turismo.turistas / 1e6), `million nonresident tourists arrived in Argentina in ${R.turismo.anio}`,
+`million in ${R.turismo.anio}, through all border crossings`],
+"f-hoteles": [n1(R.turismo.eoh_total), `million travelers stayed in hotels and other lodging establishments in ${R.turismo.eoh_anio}`,
+`million in ${R.turismo.eoh_anio}, in the surveyed towns`],
+"f-eti": [n1(R.turismo.eti_pc_top_v), `tourists from abroad per 1,000 residents visited ${nom(R.turismo.eti_pc_top)} in ` +
+`${R.turismo.eti_anio}, the highest rate of any jurisdiction, among those who left the country through Ezeiza or Aeroparque`,
+`tourists per 1,000 residents visited ${nom(R.turismo.eti_pc_top)}, the highest rate of any jurisdiction`],
+...(() => {
 const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,
 ESR = E.salarios, EMA = E.actividad, ESU = E.super, low = s => s.charAt(0).toLowerCase() + s.slice(1);
 return {
@@ -269,6 +311,8 @@ return {
 "f-empleo-publico|cada_1000": {lab: "Provincial administration positions", det: `positions per 1,000 residents, excluding municipalities and ` +
 `provincial companies, ${R.gobierno.empleo.anio}`},
 "f-impuestos-provinciales|por_habitante": {lab: "Provincial taxes", det: `pesos collected per resident, ${R.gobierno.provincial.anio}`},
+"f-eti|cada_1000": {lab: "Foreign tourists", det: `tourists who visited the province per 1,000 residents, among those who left the country ` +
+`through Ezeiza or Aeroparque, ${R.turismo.eti_anio}`},
 "f-supermercados|var_12m": {lab: "Supermarket sales", det: `change adjusted for inflation, in the 12 months through ${per(R.economia.super.mes)}`},
 "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
 "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
@@ -307,6 +351,11 @@ return {
 `${R.empresas.ult}. Nationwide, ${n1(R.empresas.te)} opened and ${n1(R.empresas.ts)} closed for every 100 active companies`],
 "x-emp-negativos": ["f-dinamica-empresas", n0(R.empresas.anios_negativos), `${R.empresas.anios_negativos === 1 ? "year" : "years"} with more ` +
 `closures than openings since ${R.empresas.ini}` + (R.empresas.ultimos_negativos.length ? `, including ${EN.lista(R.empresas.ultimos_negativos.map(String))}` : "")],
+"x-turistas-doce": ["f-receptivo", pct(Math.abs(R.turismo.doce_var)), `${R.turismo.doce_var < 0 ? "fewer" : "more"} nonresident tourists ` +
+`arrived in the 12 months through ${per(R.turismo.doce_hasta)} than in the previous 12 months` +
+`${R.turismo.provisorio ? ". The figures are provisional" : ""}`],
+"x-hoteles-nr": ["f-hoteles", pct(R.turismo.eoh_nr_pct), `of the travelers staying in hotels and other lodging establishments in ` +
+`${R.turismo.eoh_anio} did not live in Argentina`],
 "x-inflacion-mes": ["f-inflacion", pct(R.economia.ipc.mensual), `rise in consumer prices in ${per(R.economia.ipc.mes)} from the previous ` +
 `month, according to INDEC`],
 "x-indigencia": ["f-pobreza", pct(R.pobreza.ind), `of people in the 31 urban areas lived below the extreme poverty line in ${per(R.pobreza.sem)}`],
@@ -359,6 +408,17 @@ EN.anotar("SERIE_CIFRA", () => ({
 "f-empleo-publico": `Provincial administration positions per 1,000 residents, ${R.gobierno.empleo.anio}`,
 "f-impuestos-provinciales": `Provincial taxes, pesos per resident, ${R.gobierno.provincial.anio}`,
 "f-fiscal": "Own-source revenue, % of each province's revenue",
+"f-exporta-rubros": "Goods exports per year, billions of dollars",
+"f-balanza": "Goods trade balance per year, millions of dollars",
+"f-importaciones": "Goods imports per year, billions of dollars",
+"f-cuenta-corriente": "Current account balance per year, millions of dollars",
+"f-reservas-bcra": "Central Bank reserves, billions of dollars, December of each year and the latest month",
+"f-exporta-provincias": `Exports by province of origin, millions of dollars, ${R.externo.provincias.anio}`,
+"f-receptivo": "Nonresident tourists per year, millions",
+"x-turistas-doce": "Nonresident tourists per year, millions",
+"f-hoteles": "Travelers in hotels and other lodging establishments per year, millions",
+"x-hoteles-nr": "Hotel travelers who do not live in Argentina, % of the total",
+"f-eti": "Tourists from abroad per 1,000 residents",
 "f-inflacion": "Inflation over 12 months, month by month",
 "x-inflacion-mes": "Inflation each month",
 "f-salario-minimo": "Minimum wage, % of the total basic basket of a four-person household in Greater Buenos Aires",

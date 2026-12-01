@@ -7,6 +7,7 @@ todoElPais: "Todo el país",
 mesPer: p => mesPer(p),
 mUsd: v => n0(v) + " M",
 ejeMil: v => n0(v / 1000) + " mil",
+ejeSocios: x => x ? n0(x / 1000) + " mil" : "0",
 unidad: "millones de dólares",
 rubro: k => k.lab,
 rubroCorto: k => k.corto,
@@ -131,6 +132,7 @@ Object.assign(MED, {
 "valor-kilo": "anual",
 });
 DIB["socios-que"] = conTablas("socios-que", () => ["comercio_rubro_pais"], a => {
+sqLlenar();
 const v = MED["socios-que"] || "vende", vende = v === "vende", p = vende ? "e_" : "i_", tabla = T.comercio_rubro_pais, fila = c => tabla.find(r => r.codigo === c);
 const A = fila($("sq-a").value), B = fila($("sq-b").value), M = fila("00");
 $t("socios-que").textContent = LEAD["socios-que"](v, [A, B, M]);
@@ -154,15 +156,17 @@ barrasH(el, {anim: a, data: filas.filter(d => d.v != null).map((d, i) => ({codig
 tip: L.vkTip});
 el.resaltar = null;
 });
-if (document.getElementById("sq-a")) for (const [id, c] of [["sq-a", SQ.a], ["sq-b", SQ.b]]) {
+const sqLlenar = () => { for (const [id, c] of [["sq-a", SQ.a], ["sq-b", SQ.b]]) if (!$(id).options.length) {
 $(id).innerHTML = SQ.paises.map(([k, n]) => `<option value="${k}">${L.pais(n)}</option>`).join("");
 $(id).value = c;
-$(id).addEventListener("change", () => cambiarVista("socios-que"));
+} };
+if (document.getElementById("sq-a")) {
+for (const id of ["sq-a", "sq-b"]) $(id).addEventListener("change", () => cambiarVista("socios-que"));
+queueMicrotask(sqLlenar);
 }
-const RUB_EX = [["moa", L.rubEx.moa, "#1F5E97"], ["moi", L.rubEx.moi, "#F6B40E", "--sol-texto"], ["primarios", L.rubEx.primarios, "#74ACDF", "--celeste-fuerte"],
-["combustibles", L.rubEx.combustibles, "#C3CAD2", "--muted"]];
+const RUB_EX = [["moa", "#1F5E97"], ["moi", "#F6B40E", "--sol-texto"], ["primarios", "#74ACDF", "--celeste-fuerte"], ["combustibles", "#C3CAD2", "--muted"]];
 DIB["exporta-rubros"] = a => areasApiladas(G("exporta-rubros"), {anim: a, data: T.exportaciones_rubros_anual, x: "anio",
-series: RUB_EX.map(([k, lab, c, ct]) => ({k, lab, c, ct})), vf: n0, yf: L.ejeMil, unidad: L.unidad});
+series: RUB_EX.map(([k, c, ct]) => ({k, lab: L.rubEx[k], c, ct})), vf: n0, yf: L.ejeMil, unidad: L.unidad});
 DIB.complejos = a => {
 const T5 = T.exportaciones_complejos, partes = d3.group(T5.filter(r => r.nivel === 2), r => r.grupo);
 barrasH(G("complejos"), {anim: a, data: T5.filter(r => r.nivel === 1).map(r => ({...r, codigo_indec: r.complejo, territorio: L.complejo(r.complejo)})), k: "pct",
@@ -217,7 +221,7 @@ const data = S.top.map(r => ({codigo_indec: r.k, territorio: L.pais(r.n), v: r[k
 const sp = T.comercio_socios.find(r => r.tipo === "sin_pais");
 if (v !== "saldo" && sp) data.push({codigo_indec: "sin_pais", territorio: L.sinPais, v: v === "exporta" ? sp.exportaciones : sp.importaciones,
 e: sp.exportaciones, i: sp.importaciones, sinPais: true});
-barrasH(el, {anim: a, data, k: "v", vf: n0, af: x => x ? n0(x / 1000) + " mil" : "0", marcar: new Set(), l: 150, lAngosto: 118,
+barrasH(el, {anim: a, data, k: "v", vf: n0, af: L.ejeSocios, marcar: new Set(), l: 150, lAngosto: 118,
 color: d => d.sinPais ? css("--faint") : v === "saldo" && d.v < 0 ? css("--sol") : css("--celeste"),
 tip: L.sociosTip});
 el.resaltar = null;

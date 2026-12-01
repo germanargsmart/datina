@@ -711,6 +711,98 @@
           "How much does the government collect and spend?"
         ]
       ]
+    },
+    "externo": {
+      "titulo": "External sector",
+      "descripcion": "External sector: What does Argentina sell to and buy from the world? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-balanza",
+        "f-exporta-rubros",
+        "f-complejos",
+        "f-destinos",
+        "f-exporta-provincias",
+        "f-importaciones",
+        "f-origen",
+        "f-socios",
+        "f-socios-hist",
+        "f-socios-que",
+        "f-valor-kilo",
+        "f-cuenta-corriente",
+        "f-reservas-bcra"
+      ],
+      "resumen": [
+        "externo"
+      ],
+      "js": [
+        "LEAD.socios",
+        "LEAD.socios-hist",
+        "LEAD.socios-que",
+        "LEAD.valor-kilo",
+        "TX.exporta-rubros",
+        "TX.complejos",
+        "TX.exprov",
+        "TX.balanza",
+        "TX.importaciones",
+        "TX.origen",
+        "TX.cuenta-corriente"
+      ],
+      "textos": [
+        [
+          "c45c8b9a",
+          "Each chart answers part of the question: what Argentina exports and imports, which countries it trades with and which provinces its sales come from. At the end are the balance of its accounts with the rest of the world and the Central Bank's reserves. The exchange rate, interest rates and the money supply are in"
+        ],
+        [
+          "1e51180b",
+          ". Each province's exports per resident are in"
+        ],
+        [
+          "b6bb5d15",
+          "Chapters"
+        ],
+        [
+          "9fa86bb0",
+          "Does Argentina export more when the peso is weak?"
+        ],
+        [
+          "ed6d455d",
+          "Do the provinces that export the most per resident have more registered private-sector jobs?"
+        ],
+        [
+          "79544b98",
+          "Chapters on this page"
+        ]
+      ]
+    },
+    "turismo": {
+      "titulo": "Tourism",
+      "descripcion": "Tourism: How many tourists come from abroad and which provinces do they visit? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-receptivo",
+        "f-hoteles",
+        "f-eti"
+      ],
+      "resumen": [
+        "turismo"
+      ],
+      "js": [
+        "TX.receptivo",
+        "TX.hoteles",
+        "TX.eti"
+      ],
+      "textos": [
+        [
+          "a19a3b6c",
+          "How many tourists come from abroad and which provinces do they visit?"
+        ],
+        [
+          "173b17c8",
+          "Records of the National Migration Directorate show how many tourists from abroad arrive in the country. Two surveys that INDEC (National Institute of Statistics and Censuses) conducts with the national tourism office count how many travelers stay in hotels and which provinces travelers visit before they leave through Ezeiza or Aeroparque airports. Both are on hold while INDEC redesigns them."
+        ],
+        [
+          "0c1e1a5f",
+          "Do more tourists arrive and fewer residents travel abroad when the peso is weak?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -902,7 +994,36 @@
     "SERIE_CIFRA.f-deuda",
     "SERIE_CIFRA.f-empleo-publico",
     "SERIE_CIFRA.f-impuestos-provinciales",
-    "SERIE_CIFRA.f-fiscal"
+    "SERIE_CIFRA.f-fiscal",
+    "CLAVE.f-balanza",
+    "CLAVE.f-exporta-rubros",
+    "CLAVE.f-complejos",
+    "CLAVE.f-destinos",
+    "CLAVE.f-exporta-provincias",
+    "CLAVE.f-importaciones",
+    "CLAVE.f-origen",
+    "CLAVE.f-socios",
+    "CLAVE.f-socios-hist",
+    "CLAVE.f-valor-kilo",
+    "CLAVE.f-cuenta-corriente",
+    "CLAVE.f-reservas-bcra",
+    "SERIE_CIFRA.f-exporta-rubros",
+    "SERIE_CIFRA.f-balanza",
+    "SERIE_CIFRA.f-importaciones",
+    "SERIE_CIFRA.f-cuenta-corriente",
+    "SERIE_CIFRA.f-reservas-bcra",
+    "SERIE_CIFRA.f-exporta-provincias",
+    "CLAVE.f-receptivo",
+    "CLAVE.f-hoteles",
+    "CLAVE.f-eti",
+    "EXTRA.x-turistas-doce",
+    "EXTRA.x-hoteles-nr",
+    "INDP.f-eti|cada_1000",
+    "SERIE_CIFRA.f-receptivo",
+    "SERIE_CIFRA.x-turistas-doce",
+    "SERIE_CIFRA.f-hoteles",
+    "SERIE_CIFRA.x-hoteles-nr",
+    "SERIE_CIFRA.f-eti"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -947,7 +1068,7 @@
     ],
     "a-exportaciones-dolar": [
       "9fa86bb0",
-      "Does Argentina export more when the dollar is expensive?"
+      "Does Argentina export more when the peso is weak?"
     ],
     "a-exportaciones-empleo": [
       "ed6d455d",
@@ -995,7 +1116,7 @@
     ],
     "a-turismo-dolar": [
       "0c1e1a5f",
-      "Do more tourists arrive and fewer residents travel abroad when the dollar is expensive?"
+      "Do more tourists arrive and fewer residents travel abroad when the peso is weak?"
     ],
     "a-vaca-muerta": [
       "bd8ca695",
@@ -1045,7 +1166,7 @@
     "¿Cuántos no llegan a cubrir lo básico?": "How many people can't cover the basics?",
     "¿Cuánto empleo registrado hay?": "How much registered employment is there?",
     "Economía:": "Economy:",
-    "¿Qué le vende y qué le compra al mundo?": "What does Argentina sell abroad, and what does it buy?",
+    "¿Qué le vende y qué le compra al mundo?": "What does Argentina sell and buy abroad?",
     "¿Cuántos turistas llegan?": "How many tourists arrive?",
     "¿Cómo se reparten bancas y fondos?": "How are seats in Congress and federal funds divided?",
     "¿Cuántos jueces hay?": "How many judges are there?",
@@ -1311,7 +1432,12 @@
     "Valores por mes (CSV)": "Values by month (CSV)",
     "Variable": "Variable",
     "No se pudieron cargar los datos. Probá recargar la página.": "The data could not be loaded. Try reloading the page.",
-    "No hay datos de esta variable.": "There is no data for this variable."
+    "No hay datos de esta variable.": "There is no data for this variable.",
+    "Sentido": "Direction",
+    "selector:País": "Country",
+    "Comparar con": "Compare with",
+    "Reservas por mes (CSV)": "Reserves by month (CSV)",
+    "Qué las movió, por año (CSV)": "What moved them, by year (CSV)"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -1351,10 +1477,10 @@
     "millones_usd": "Millions of US dollars",
     "usd_por_habitante": "US dollars per resident",
     "rubro_principal": "Main category",
-    "primarios": "Primary products (millions of US$)",
-    "manufacturas_agro": "Manufactures of agricultural origin (millions of US$)",
-    "manufacturas_industriales": "Manufactures of industrial origin (millions of US$)",
-    "combustibles_energia": "Fuel and energy (millions of US$)",
+    "primarios": "Primary products (millions of dollars)",
+    "manufacturas_agro": "Manufactures of agricultural origin (millions of dollars)",
+    "manufacturas_industriales": "Manufactures of industrial origin (millions of dollars)",
+    "combustibles_energia": "Fuels and energy (millions of dollars)",
     "chicos_hoy": "Children ages 5 to 14, current year",
     "chicos_fin": "Children ages 5 to 14, 2040",
     "var_chicos": "Change (children)",
@@ -1834,7 +1960,77 @@
     "bonos": "Bonds",
     "cargos": "Positions",
     "autonomia": "Own-source revenue (%)",
-    "resultado": "Balance (%)"
+    "resultado": "Balance (%)",
+    "exportaciones": "Exports (millions of dollars)",
+    "importaciones": "Imports (millions of dollars)",
+    "saldo": "Balance (millions of dollars)",
+    "intercambio": "Total trade (millions of dollars)",
+    "kilo_expo": "Exports, dollars per kilogram",
+    "kilo_impo": "Imports, dollars per kilogram",
+    "e_pp": "Exports: primary products (%)",
+    "e_moa": "Exports: manufactures of agricultural origin (%)",
+    "e_moi": "Exports: manufactures of industrial origin (%)",
+    "e_ce": "Exports: fuels and energy (%)",
+    "e_otro": "Exports: no category reported (%)",
+    "i_bi": "Imports: intermediate goods (%)",
+    "i_pa": "Imports: parts and accessories (%)",
+    "i_bk": "Imports: capital goods (%)",
+    "i_bc": "Imports: consumer goods (%)",
+    "i_cl": "Imports: fuels and lubricants (%)",
+    "i_va": "Imports: passenger cars (%)",
+    "i_otro": "Imports: other (%)",
+    "pct_exportaciones": "Share of exports (%)",
+    "pct_importaciones": "Share of imports (%)",
+    "expo_total": "Exports, total (dollars per kilogram)",
+    "expo_pp": "Exports: primary products (dollars per kilogram)",
+    "expo_moa": "Exports: manufactures of agricultural origin (dollars per kilogram)",
+    "expo_moi": "Exports: manufactures of industrial origin (dollars per kilogram)",
+    "expo_ce": "Exports: fuels and energy (dollars per kilogram)",
+    "impo_total": "Imports, total (dollars per kilogram)",
+    "impo_bi": "Imports: intermediate goods (dollars per kilogram)",
+    "impo_pa": "Imports: parts and accessories (dollars per kilogram)",
+    "impo_bk": "Imports: capital goods (dollars per kilogram)",
+    "impo_bc": "Imports: consumer goods (dollars per kilogram)",
+    "impo_cl": "Imports: fuels and lubricants (dollars per kilogram)",
+    "impo_va": "Imports: passenger cars (dollars per kilogram)",
+    "primario": "Primary income (millions of dollars)",
+    "secundario": "Secondary income (millions of dollars)",
+    "cuenta_corriente": "Current account (millions of dollars)",
+    "complejo": "Export complex",
+    "variacion": "Change from a year earlier (%)",
+    "nivel": "Level",
+    "destino": "Destination code",
+    "destino_nombre": "Destination",
+    "millones_usd_anterior": "Same period a year earlier (millions of dollars)",
+    "moa": "Manufactures of agricultural origin (millions of dollars)",
+    "moi": "Manufactures of industrial origin (millions of dollars)",
+    "combustibles": "Fuels (millions of dollars)",
+    "origen": "Origin code",
+    "origen_nombre": "Origin",
+    "intermedios": "Intermediate goods (millions of dollars)",
+    "piezas": "Parts and accessories (millions of dollars)",
+    "consumo": "Consumer goods (millions of dollars)",
+    "vehiculos": "Passenger vehicles (millions of dollars)",
+    "resto": "Other (millions of dollars)",
+    "meses_importaciones": "Months of imports",
+    "compras": "Foreign currency purchases (millions of dollars)",
+    "organismos": "International organizations (millions of dollars)",
+    "sector_publico": "Other public sector operations (millions of dollars)",
+    "efectivo_minimo": "Reserve requirements (millions of dollars)",
+    "brutas": "Gross reserves (millions of dollars)",
+    "divisas": "Foreign currency and securities (millions of dollars)",
+    "oro": "Gold (millions of dollars)",
+    "deg": "SDRs (millions of dollars)",
+    "otros_activos": "Other assets (millions of dollars)",
+    "depositos_y_deudas": "Deposits and other debts due within a year (millions of dollars)",
+    "canje_china": "Currency swap with China (millions of dollars)",
+    "pases_y_otros": "Repos with foreign banks (millions of dollars)",
+    "depositos_bancos": "Banks' dollar deposits (millions of dollars)",
+    "depositos_tesoro": "Treasury deposits (millions of dollars)",
+    "netas": "Net reserves (millions of dollars)",
+    "turistas": "Tourists",
+    "no_residentes": "Nonresidents",
+    "residentes": "Residents"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -1932,6 +2128,21 @@
     },
     "f-recaudacion": {
       "millones": "Millions of pesos"
+    },
+    "f-importaciones": {
+      "capital": "Capital goods (millions of dollars)",
+      "combustibles": "Fuels and lubricants (millions of dollars)"
+    },
+    "f-cuenta-corriente": {
+      "bienes": "Goods (millions of dollars)",
+      "servicios": "Services (millions of dollars)"
+    },
+    "f-reservas-bcra": {
+      "otras": "Other operations (millions of dollars)"
+    },
+    "f-exporta-rubros": {
+      "total": "Total exports (millions of dollars)",
+      "combustibles": "Fuels and energy (millions of dollars)"
     }
   },
   "columnas_patrones": [
@@ -2480,7 +2691,244 @@
     "Universidades": "Universities",
     "Gasto de capital": "Capital spending",
     "Transferencias corrientes a las provincias": "Current transfers to the provinces",
-    "Otros gastos corrientes": "Other current spending"
+    "Otros gastos corrientes": "Other current spending",
+    "Afganistán": "Afghanistan",
+    "Albania": "Albania",
+    "Angola": "Angola",
+    "Antigua y Barbuda": "Antigua and Barbuda",
+    "Antillas Holandesas (territorio vinculado a Países Bajos)": "Netherlands Antilles (Dutch territory)",
+    "Arabia Saudita": "Saudi Arabia",
+    "Argelia": "Algeria",
+    "Argentina": "Argentina",
+    "Armenia": "Armenia",
+    "Aruba": "Aruba",
+    "Austria": "Austria",
+    "Azerbaiyán": "Azerbaijan",
+    "Bahrein": "Bahrain",
+    "Bangladesh": "Bangladesh",
+    "Barbados": "Barbados",
+    "Belice": "Belize",
+    "Benin": "Benin",
+    "Bonaire, San Eustaquio y Saba": "Bonaire, Sint Eustatius and Saba",
+    "Bosnia y Herzegovina": "Bosnia and Herzegovina",
+    "Botswana": "Botswana",
+    "Brunei Darussalam": "Brunei",
+    "Burkina Faso": "Burkina Faso",
+    "Burundi": "Burundi",
+    "Bután": "Bhutan",
+    "Camboya": "Cambodia",
+    "Camerún": "Cameroon",
+    "Chad": "Chad",
+    "Comoras": "Comoros",
+    "Congo": "Republic of the Congo",
+    "Corea del Norte": "North Korea",
+    "Corea del Sur": "South Korea",
+    "Costa de Marfil": "Ivory Coast",
+    "Djibouti": "Djibouti",
+    "Dominica": "Dominica",
+    "Egipto": "Egypt",
+    "Emiratos Árabes Unidos": "United Arab Emirates",
+    "Eritrea": "Eritrea",
+    "Eswatini (ex Swazilandia hasta abril de 2018)": "Eswatini (Swaziland until April 2018)",
+    "Etiopia": "Ethiopia",
+    "Exportaciones e Importaciones Simplificadas": "Simplified exports and imports",
+    "Fiji": "Fiji",
+    "Filipinas": "Philippines",
+    "Francia": "France",
+    "Gabón": "Gabon",
+    "Gambia": "Gambia",
+    "Ghana": "Ghana",
+    "Granada": "Grenada",
+    "Guinea Bissau": "Guinea-Bissau",
+    "Guinea Ecuatorial": "Equatorial Guinea",
+    "Guyana": "Guyana",
+    "Hong Kong": "Hong Kong",
+    "Indeterminado ( Asia )": "Undetermined (Asia)",
+    "Indeterminado (América)": "Undetermined (Americas)",
+    "Indeterminado (Continente)": "Undetermined (continent)",
+    "Indeterminado (Europa)": "Undetermined (Europe)",
+    "Indeterminado (África)": "Undetermined (Africa)",
+    "India": "India",
+    "Indonesia": "Indonesia",
+    "Iraq": "Iraq",
+    "Irlanda": "Ireland",
+    "Irán": "Iran",
+    "Islas Marianas Septentrionales": "Northern Mariana Islands",
+    "Islas Marshall": "Marshall Islands",
+    "Islas Salomón": "Solomon Islands",
+    "Jamaica": "Jamaica",
+    "Jordania": "Jordan",
+    "Kazajstán": "Kazakhstan",
+    "Kenya": "Kenya",
+    "Kirguistán": "Kyrgyzstan",
+    "Kiribati": "Kiribati",
+    "Kuwait": "Kuwait",
+    "Laos": "Laos",
+    "Lesotho": "Lesotho",
+    "Liberia": "Liberia",
+    "Libia": "Libya",
+    "Líbano": "Lebanon",
+    "Macao": "Macau",
+    "Macedonia del Norte": "North Macedonia",
+    "Madagascar": "Madagascar",
+    "Magreb y Egipto": "Maghreb and Egypt",
+    "Malasia": "Malaysia",
+    "Malawi": "Malawi",
+    "Maldivas": "Maldives",
+    "Malí": "Mali",
+    "Marruecos": "Morocco",
+    "Mauricio": "Mauritius",
+    "Medio Oriente": "Middle East",
+    "Micronesia": "Micronesia",
+    "Moldavia": "Moldova",
+    "Mongolia": "Mongolia",
+    "Montenegro": "Montenegro",
+    "Mozambique": "Mozambique",
+    "Myanmar": "Myanmar",
+    "México y Canadá": "Mexico and Canada",
+    "Mónaco": "Monaco",
+    "Nauru": "Nauru",
+    "Nepal": "Nepal",
+    "Nigeria": "Nigeria",
+    "Nueva Zelandia": "New Zealand",
+    "Níger": "Niger",
+    "Oceanía": "Oceania",
+    "Omán": "Oman",
+    "Palau": "Palau",
+    "Palestina": "Palestine",
+    "Papua Nueva Guinea": "Papua New Guinea",
+    "Paquistán": "Pakistan",
+    "Países Bajos": "Netherlands",
+    "Puerto Rico (Estado Asociado)": "Puerto Rico (US commonwealth)",
+    "Qatar": "Qatar",
+    "Reino Unido": "United Kingdom",
+    "República Centroafricana": "Central African Republic",
+    "República Checa": "Czech Republic",
+    "República Democrática del Congo": "Democratic Republic of the Congo",
+    "Resto de América Latina": "Rest of Latin America",
+    "Resto de la Unión Europea": "Rest of the European Union",
+    "Resto del Mercosur": "Rest of Mercosur",
+    "Resto del Sudeste Asiático": "Rest of Southeast Asia",
+    "Resto del mundo": "Rest of the world",
+    "Rumania": "Romania",
+    "Rusia": "Russia",
+    "Rwanda": "Rwanda",
+    "Samoa Occidental": "Samoa",
+    "San Cristóbal y Nieves": "Saint Kitts and Nevis",
+    "San Martin (Parte holandesa)": "Sint Maarten (Dutch part)",
+    "San Vicente y Las Granadinas": "Saint Vincent and the Grenadines",
+    "Santa Lucía": "Saint Lucia",
+    "Santa Sede (Vaticano)": "Holy See (Vatican City)",
+    "Santo Tomé y Príncipe": "São Tomé and Príncipe",
+    "Senegal": "Senegal",
+    "Seychelles": "Seychelles",
+    "Sierra Leona": "Sierra Leone",
+    "Sin detalle por secreto estadístico": "No detail (statistical confidentiality)",
+    "Sin país informado": "No country reported",
+    "Singapur": "Singapore",
+    "Siria": "Syria",
+    "Somalia": "Somalia",
+    "Sri Lanka": "Sri Lanka",
+    "Sudan del Sur": "South Sudan",
+    "Sudán": "Sudan",
+    "Suecia": "Sweden",
+    "Suriname": "Suriname",
+    "Tailandia": "Thailand",
+    "Taiwán": "Taiwan",
+    "Tanzania, República Unida de": "Tanzania",
+    "Tayikistán": "Tajikistan",
+    "Teritorios vinculados a Australia": "Australian territories",
+    "Teritorios vinculados a Estados Unidos": "US territories",
+    "Teritorios vinculados a Nueva Zelanda": "New Zealand territories",
+    "Teritorios vinculados al Reino Unido": "British territories",
+    "Territorios Holandeses": "Dutch territories",
+    "Territorios Vinculados a España": "Spanish territories",
+    "Territorios Vinculados al Reino Unido de Gran Bretaña e Irlanda del No": "British territories (United Kingdom of Great Britain and Northern Ireland)",
+    "Territorios vinculados a Dinamarca": "Danish territories",
+    "Territorios vinculados a Estados Unidos": "US territories",
+    "Territorios vinculados a Francia (América)": "French territories (Americas)",
+    "Territorios vinculados a Francia (Oceanía)": "French territories (Oceania)",
+    "Territorios vinculados a Francia (África)": "French territories (Africa)",
+    "Territorios vinculados al Reino Unido (América)": "British territories (Americas)",
+    "Territorios vinculados al Reino Unido (Europa)": "British territories (Europe)",
+    "Timor Oriental": "East Timor",
+    "Todo el mundo": "All countries",
+    "Togo": "Togo",
+    "Tonga": "Tonga",
+    "Trinidad y Tobago": "Trinidad and Tobago",
+    "Turkmenistán": "Turkmenistan",
+    "Turquía": "Turkey",
+    "Tuvalu": "Tuvalu",
+    "Túnez": "Tunisia",
+    "Ucrania": "Ukraine",
+    "Uganda": "Uganda",
+    "Unión Europea": "European Union",
+    "Uzbekistán": "Uzbekistan",
+    "Vanuatu": "Vanuatu",
+    "Vietnam": "Vietnam",
+    "Yemen": "Yemen",
+    "Zambia": "Zambia",
+    "Zimbabwe": "Zimbabwe",
+    "África austral (SACU)": "Southern Africa (Southern African Customs Union)",
+    "Chasis, partes y neumáticos": "Chassis, parts and tires",
+    "Complejo ajo": "Garlic complex",
+    "Complejo aluminio": "Aluminum complex",
+    "Complejo arrocero": "Rice complex",
+    "Complejo arándanos y frutos similares": "Blueberry and similar fruit complex",
+    "Complejo automotriz": "Automotive complex",
+    "Complejo avícola": "Poultry complex",
+    "Complejo azucarero": "Sugar complex",
+    "Complejo carne y cuero bovinos": "Beef and cattle hide complex",
+    "Complejo cebada": "Barley complex",
+    "Complejo cítricos, excluído el limón": "Citrus complex, excluding lemons",
+    "Complejo equino": "Horse complex",
+    "Complejo farmacéutico": "Pharmaceutical complex",
+    "Complejo forestal": "Forestry complex",
+    "Complejo garbanzos": "Chickpea complex",
+    "Complejo girasol": "Sunflower complex",
+    "Complejo limón": "Lemon complex",
+    "Complejo litio": "Lithium complex",
+    "Complejo lácteo": "Dairy complex",
+    "Complejo maicero": "Corn complex",
+    "Complejo maní": "Peanut complex",
+    "Complejo miel": "Honey complex",
+    "Complejo olivícola": "Olive complex",
+    "Complejo oro y plata": "Gold and silver complex",
+    "Complejo otros minerales metalíferos": "Other metal ores complex",
+    "Complejo papa": "Potato complex",
+    "Complejo peras y manzanas": "Pear and apple complex",
+    "Complejo pesquero": "Fishing complex",
+    "Complejo petrolero-petroquímico": "Oil and petrochemical complex",
+    "Complejo plomo": "Lead complex",
+    "Complejo porotos": "Dry bean complex",
+    "Complejo resto del sector frutícola": "Other fruit complex",
+    "Complejo resto del sector horticola": "Other vegetable complex",
+    "Complejo siderúrgico": "Steel complex",
+    "Complejo soja": "Soybean complex",
+    "Complejo tabacalero": "Tobacco complex",
+    "Complejo textil": "Textile complex",
+    "Complejo triguero": "Wheat complex",
+    "Complejo té": "Tea complex",
+    "Complejo uva": "Grape complex",
+    "Complejo yerba mate": "Yerba mate complex",
+    "Crustáceos y moluscos": "Crustaceans and mollusks",
+    "Gas": "Gas",
+    "Harinas y conservas de pescados, crustáceos y moluscos": "Fish, crustacean and mollusk meal and preserves",
+    "Pescados frescos y congelados": "Fresh and frozen fish",
+    "Petroquímico": "Petrochemicals",
+    "Petróleo": "Oil",
+    "Resto de exportaciones": "Other exports",
+    "Sector bovino": "Cattle sector",
+    "Sector cerealero": "Grain sector",
+    "Sector frutícola": "Fruit sector",
+    "Sector hortícola": "Vegetable sector",
+    "Sector minero metalífero y litio": "Metal mining and lithium sector",
+    "Sector oleaginoso": "Oilseed sector",
+    "Vehículos para transporte de mercancías": "Freight vehicles",
+    "Vehículos para transporte de personas": "Passenger vehicles",
+    "otro": "Other",
+    "pais": "Country",
+    "sin_pais": "No country reported"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -4509,6 +4957,314 @@
         "b54dc1c0",
         "Sources: Undersecretariat of Provincial Fiscal Coordination, Ministry of Economy, provincial debt stock, and INDEC, population projections"
       ]
+    },
+    "f-balanza": {
+      "h2": [
+        "6e065631",
+        "How much does Argentina export and import in goods, and what is the balance?"
+      ],
+      "sub": [
+        "239c125d",
+        "Goods exports and imports and their balance, millions of dollars per year, {{externo.balanza_desde}} through {{externo.balanza_anio}}"
+      ],
+      "fuente": [
+        "1febe721",
+        "Source: INDEC (National Institute of Statistics and Censuses), Argentine merchandise trade, through the Time Series API"
+      ]
+    },
+    "f-exporta-rubros": {
+      "h2": [
+        "8ee0b031",
+        "What does Argentina export?"
+      ],
+      "sub": [
+        "d0ea4fe5",
+        "Goods exports by major category, millions of dollars per year, {{externo.rubros_desde}} through {{externo.rubros_anio}}"
+      ],
+      "fuente": [
+        "1febe721",
+        "Source: INDEC (National Institute of Statistics and Censuses), Argentine merchandise trade, through the Time Series API"
+      ]
+    },
+    "f-complejos": {
+      "h2": [
+        "231aaa41",
+        "Which supply chains export the most?"
+      ],
+      "sub": [
+        "bf4cab2e",
+        "Goods exports by export complex, % of the total, {{externo.complejos_periodo|corto}}"
+      ],
+      "fuente": [
+        "bd3f845b",
+        "Source: INDEC (National Institute of Statistics and Censuses), export complexes (annex to the Provincial Origin of Exports, provisional)"
+      ]
+    },
+    "f-destinos": {
+      "h2": [
+        "1258b9a1",
+        "Where do Argentina and each province export to?"
+      ],
+      "sub": [
+        "875bfe45",
+        "Goods exports by destination, for the country or the selected province, % of the total, {{externo.destinos_periodo|corto}}"
+      ],
+      "fuente": [
+        "53f3b574",
+        "Source: INDEC (National Institute of Statistics and Censuses), Provincial Origin of Exports, by economic region and country (provisional)"
+      ]
+    },
+    "f-exporta-provincias": {
+      "h2": [
+        "52637dc6",
+        "What does each province export?"
+      ],
+      "sub": [
+        "b2de421c",
+        "Goods exports by province of origin and major category, {{externo.provincias_anio}}"
+      ],
+      "m.rubro": [
+        "ff404f17",
+        "By category"
+      ],
+      "m.usd": [
+        "de3a7042",
+        "In dollars"
+      ],
+      "fuente": [
+        "e0b38380",
+        "Source: INDEC (National Institute of Statistics and Censuses), Provincial Origin of Exports (the latest year is provisional)"
+      ]
+    },
+    "f-importaciones": {
+      "h2": [
+        "bf386969",
+        "What does Argentina buy?"
+      ],
+      "sub": [
+        "a12e9abd",
+        "Goods imports by economic use, millions of dollars per year, {{externo.imp_desde}} through {{externo.imp_anio}}"
+      ],
+      "fuente": [
+        "1febe721",
+        "Source: INDEC (National Institute of Statistics and Censuses), Argentine merchandise trade, through the Time Series API"
+      ]
+    },
+    "f-origen": {
+      "h2": [
+        "c7422c64",
+        "Where do imports come from?"
+      ],
+      "sub": [
+        "d3aa15dc",
+        "Goods imports by origin, % of the total, {{externo.origen_periodo|per}}"
+      ],
+      "fuente": [
+        "65eb78af",
+        "Source: INDEC (National Institute of Statistics and Censuses), Argentine merchandise trade, imports by economic region and country (provisional)"
+      ]
+    },
+    "f-socios": {
+      "h2": [
+        "00cf1066",
+        "Which countries does Argentina sell more to than it buys from?"
+      ],
+      "sub": [
+        "e91894e2",
+        "Goods exports and imports and their balance with the {{externo.socios.n}} countries with the most trade, millions of dollars, {{externo.socios.desde|per}} through {{externo.socios.hasta|per}}"
+      ],
+      "m.saldo": [
+        "8b0fcd0c",
+        "Balance"
+      ],
+      "m.exporta": [
+        "80cebd2d",
+        "Exports"
+      ],
+      "m.importa": [
+        "80cfe896",
+        "Imports"
+      ],
+      "fuente": [
+        "2b0a3689",
+        "Source: INDEC (National Institute of Statistics and Censuses), goods exports and imports by country, through the INDEC API catalog"
+      ]
+    },
+    "f-socios-hist": {
+      "h2": [
+        "8ff3e9fd",
+        "How have Argentina's main trading partners changed?"
+      ],
+      "sub": [
+        "256db023",
+        "Each country's share of goods imports or exports, % of each year's total, {{externo.socios_hist.desde}} through {{externo.socios_hist.anio}}"
+      ],
+      "m.importa": [
+        "80cfe896",
+        "Imports"
+      ],
+      "m.exporta": [
+        "80cebd2d",
+        "Exports"
+      ],
+      "fuente": [
+        "2b0a3689",
+        "Source: INDEC (National Institute of Statistics and Censuses), goods exports and imports by country, through the INDEC API catalog"
+      ]
+    },
+    "f-socios-que": {
+      "h2": [
+        "49320ff9",
+        "What does Argentina sell to and buy from each country?"
+      ],
+      "sub": [
+        "2db5a036",
+        "Exports by major category and imports by economic use, % of the total with each country, comparing two countries, {{externo.socios_rubro.anio}}"
+      ],
+      "m.vende": [
+        "72d3eb20",
+        "Sells to"
+      ],
+      "m.compra": [
+        "a82bb58c",
+        "Buys from"
+      ],
+      "fuente": [
+        "a406c10d",
+        "Source: INDEC (National Institute of Statistics and Censuses), exports by category and imports by economic use and country, through the INDEC API catalog"
+      ]
+    },
+    "f-valor-kilo": {
+      "h2": [
+        "a805ae62",
+        "How much is a kilogram of what Argentina exports and imports worth?"
+      ],
+      "sub": [
+        "bfaf451f",
+        "Dollars per kilogram of goods exports and imports, {{externo.valor_kilo.desde}} through {{externo.valor_kilo.anio}}, and by category and use in {{externo.valor_kilo.anio}}"
+      ],
+      "m.anual": [
+        "bc2a6615",
+        "By year"
+      ],
+      "m.rubro": [
+        "ff404f17",
+        "By category"
+      ],
+      "fuente": [
+        "a8c90408",
+        "Source: INDEC (National Institute of Statistics and Censuses), value and weight of goods exports and imports, through the INDEC API catalog"
+      ]
+    },
+    "f-cuenta-corriente": {
+      "h2": [
+        "dd7332ed",
+        "What is Argentina's balance with the rest of the world in goods, services and income?"
+      ],
+      "sub": [
+        "c824bf0c",
+        "Current account of the balance of payments and its components, millions of dollars per year, {{externo.cc_desde}} through {{externo.cc_anio}}"
+      ],
+      "fuente": [
+        "a18099f6",
+        "Source: INDEC (National Institute of Statistics and Censuses), balance of payments, through the Time Series API"
+      ]
+    },
+    "f-reservas-bcra": {
+      "h2": [
+        "6d03a210",
+        "How much does the Central Bank hold in reserves?"
+      ],
+      "sub": [
+        "75e695b6",
+        "Gross international reserves of the Central Bank (BCRA) at the end of each month, since {{externo.reservas_desde}}, and net reserves, since {{externo.reservas_netas.desde_anio}}, millions of dollars"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "m.meses": [
+        "eca260ab",
+        "Months of imports"
+      ],
+      "m.factores": [
+        "97e0b9c8",
+        "What moved them"
+      ],
+      "m.cascada": [
+        "bc7a1c48",
+        "From gross to net"
+      ],
+      "m.composicion": [
+        "d8f5561f",
+        "What they are made of"
+      ],
+      "tab.1": [
+        "7d50cfc0",
+        "Gross"
+      ],
+      "tab.2": [
+        "0ed6be0d",
+        "Net"
+      ],
+      "fuente": [
+        "6304b8ad",
+        "Sources: Central Bank of Argentina (BCRA), Monetary Statistics API and international reserves and foreign currency liquidity report (IMF format), monthly"
+      ],
+      "m.serie#2": [
+        "0fe5564a",
+        "Gross and net"
+      ]
+    },
+    "f-receptivo": {
+      "h2": [
+        "d14c463f",
+        "How many tourists from abroad arrive in the country?"
+      ],
+      "sub": [
+        "bf418478",
+        "Nonresident tourists who arrived in Argentina, {{turismo.anio_ini}} through {{turismo.anio}}"
+      ],
+      "fuente": [
+        "f6fec1fd",
+        "Source: Secretariat of Tourism and Environment, Argentine Tourism Information System (SINTA), international tourism estimate"
+      ]
+    },
+    "f-hoteles": {
+      "h2": [
+        "ce0fba19",
+        "How many travelers stay in hotels?"
+      ],
+      "sub": [
+        "5feac2cc",
+        "Travelers staying in hotels and other lodging establishments, {{turismo.eoh_ini}} through {{turismo.eoh_anio}}"
+      ],
+      "fuente": [
+        "de4c2cd3",
+        "Source: INDEC (National Institute of Statistics and Censuses) and Secretariat of Tourism and Environment, Hotel Occupancy Survey"
+      ]
+    },
+    "f-eti": {
+      "h2": [
+        "0a85db9d",
+        "Which provinces do tourists from abroad visit?"
+      ],
+      "sub": [
+        "833d9e20",
+        "Tourists from abroad who visited each province and left the country through Ezeiza or Aeroparque, {{turismo.eti_anio}}"
+      ],
+      "m.cada_1000": [
+        "ce0c738f",
+        "Per 1,000 residents"
+      ],
+      "m.turistas": [
+        "42761ea3",
+        "Number of tourists"
+      ],
+      "fuente": [
+        "067bd531",
+        "Source: INDEC (National Institute of Statistics and Censuses) and Secretariat of Tourism and Environment, International Tourism Survey"
+      ]
     }
   },
   "explicadores": {
@@ -5423,6 +6179,144 @@
           "What the Ministry of Economy's provincial accounts cover: central administration, decentralized agencies, trust funds and social security institutions."
         ]
       ]
+    },
+    "externo": {
+      "bloques": [
+        [
+          "67d8624d",
+          "Where export and import figures come from",
+          "4865a189",
+          "Goods trade figures come from customs records processed by INDEC (National Institute of Statistics and Censuses). Exports are valued free on board (FOB), at the port or place of shipment, and imports at CIF prices, which add freight and insurance to the first port of arrival in Argentina. So the trade balance compares exports without freight with imports with freight. The figures for the latest months are provisional: when they are published, part of the export paperwork is still missing, and the values are corrected in the following months."
+        ],
+        [
+          "9ec26e70",
+          "Major categories and economic uses",
+          "df61484c",
+          "Exports are grouped into four major categories: primary products, manufactures of agricultural origin, manufactures of industrial origin, and fuels and energy. Imports are grouped by their use: capital goods, intermediate goods, fuels, parts and accessories for capital goods, consumer goods and passenger vehicles."
+        ],
+        [
+          "915633ee",
+          "Export complexes",
+          "e0d37ba3",
+          "Export complexes group what a single supply chain sells abroad, from the raw material to the finished product. The soybean complex, for example, brings together beans, oil, meal and pellets, and biodiesel. That shows which activities generate exports, regardless of how much each product was processed."
+        ],
+        [
+          "57390746",
+          "What each province exports",
+          "d0de2ad0",
+          "INDEC's Provincial Origin of Exports (OPEX) assigns each sale abroad to the province where the good was produced, not to the province of the port it leaves from. Manufactures and fuels are assigned by the location of the exporting companies' plants. Primary products and crude oil are assigned by each province's share of production, as reported by the agriculture and energy secretariats. Part of exports is not assigned to any province: INDEC publishes it separately, as undetermined or as coming from abroad and the continental shelf."
+        ],
+        [
+          "270f0902",
+          "The current account",
+          "3a5bb245",
+          "The current account of the balance of payments adds up everything Argentina sells to and buys from the rest of the world in goods and services, the income paid and received (mainly interest and profits on investments) and current transfers. It is recorded when each transaction accrues, not when it is paid. A negative balance means the country spent more abroad than it took in through those transactions."
+        ],
+        [
+          "dbe9e3f9",
+          "Gross and net reserves",
+          "1b3c39d0",
+          "International reserves are the foreign assets the Central Bank has immediately available, for example to intervene in the foreign exchange market. Gross reserves are the total, before subtracting what the Central Bank has to pay in foreign currency in the short term. There is no official figure for net reserves: those on this page subtract from gross reserves what the Central Bank (BCRA) has to pay or return in foreign currency within a year, according to the reserves report it publishes every month in the IMF format. Other estimates subtract other items and give other numbers."
+        ]
+      ],
+      "glosario": [
+        [
+          "4b36fc65",
+          "FOB",
+          "9eb12327",
+          "Free on board: the value of goods delivered at the port or place of shipment, without freight or insurance to the destination. Exports are valued this way."
+        ],
+        [
+          "e11ca2a2",
+          "CIF",
+          "47c78e34",
+          "Cost, insurance and freight: the FOB value plus freight and insurance to the first port of arrival. Imports are valued this way."
+        ],
+        [
+          "a589c220",
+          "Export complex",
+          "c7969d78",
+          "The exports of a single supply chain, from the raw material to the finished product."
+        ],
+        [
+          "fdb9689a",
+          "Balance of payments",
+          "874bf800",
+          "The record of all economic transactions between the country's residents and the rest of the world."
+        ],
+        [
+          "02a0aebe",
+          "Gross reserves",
+          "c33c80a9",
+          "All of the Central Bank's reserve assets, before subtracting what it has to pay in foreign currency in the short term."
+        ]
+      ]
+    },
+    "turismo": {
+      "bloques": [
+        [
+          "d2edd033",
+          "Tourists and same-day visitors",
+          "1fd4c5f3",
+          "Tourism statistics follow the definitions of the World Tourism Organization (UN Tourism). A visitor is someone who travels outside their usual environment for less than a year, for any main purpose. If the trip includes at least one night, the visitor is a tourist. If they return the same day, they are a same-day visitor, or excursionist. The charts on this page count tourists, that is, people who spent at least one night in the place."
+        ],
+        [
+          "fe8e8055",
+          "Nonresident tourists",
+          "f235043f",
+          "The international tourism series counts trips by nonresidents who enter the country (inbound tourism) and by residents who leave (outbound tourism), by every means of transportation: air, land, river and sea. It is built from the records of the National Migration Directorate and published every month by the National Directorate of Markets and Statistics, part of the Secretariat of Tourism and Environment. A nonresident is someone who lives in another country, whether or not they are Argentine."
+        ],
+        [
+          "d877d0cf",
+          "International Tourism Survey (ETI)",
+          "d27a9b6d",
+          "The ETI is a continuous survey that INDEC (National Institute of Statistics and Censuses) and the Secretariat of Tourism and Environment have conducted since 2004. It asks people entering and leaving the country about the purpose and length of their trip, their lodging, their spending and the places they visited. It does not cover every crossing: it is conducted at the Ezeiza, Aeroparque, Córdoba and Mendoza airports, at the Port of Buenos Aires and at the Cristo Redentor pass. That is why the breakdown by province visited mainly reflects people who travel by air. The chart by province uses only those who leave through Ezeiza and Aeroparque. The survey is currently on hold while INDEC redesigns it."
+        ],
+        [
+          "0985514c",
+          "Hotel Occupancy Survey (EOH)",
+          "0bee38a9",
+          "The EOH is another continuous survey by INDEC and the Secretariat of Tourism and Environment, which also began in 2004. It looks at tourism from the side of those who provide lodging: hotels and other lodging establishments report how many travelers they hosted, how many nights they stayed and how many rooms and beds were occupied, separating residents from nonresidents. Results are published by destination region and by town. It does not include staying with relatives or private short-term rentals. The survey is currently on hold while INDEC redesigns it."
+        ],
+        [
+          "57ca6dac",
+          "What SINTA is",
+          "e2e8a84e",
+          "The Argentine Tourism Information System (SINTA) brings together official tourism statistics in one place. It is run by the statistics office of the Secretariat of Tourism and Environment. It includes technical and methodological reports, an open data portal, interactive dashboards and the microdata of the Household Travel and Tourism Survey. The EOH, the ETI, the international tourism series and the national park visits used on this site all come from there."
+        ]
+      ],
+      "glosario": [
+        [
+          "6b44334b",
+          "Visitor",
+          "9631cc14",
+          "Someone who travels to a destination outside their usual environment, for less than a year and for any main purpose."
+        ],
+        [
+          "1e8c27b0",
+          "Tourist",
+          "92000b66",
+          "A visitor whose trip includes at least one night."
+        ],
+        [
+          "d195593c",
+          "Same-day visitor",
+          "443996af",
+          "A visitor who does not spend the night at the destination. Also called an excursionist."
+        ],
+        [
+          "ce538333",
+          "Inbound and outbound tourism",
+          "543a0195",
+          "Trips by nonresidents who enter the country and by residents who leave."
+        ],
+        [
+          "d15195e6",
+          "Overnight stay",
+          "6fdf0d84",
+          "Each night a traveler spends in an establishment. The EOH reports it along with the number of travelers hosted."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -5553,6 +6447,17 @@
       "medida": "as a percentage of the population",
       "nota": "It is the relative poverty measure the OECD uses, which differs from INDEC's basket-based poverty. In Argentina, the World Bank calculates it with the EPH, which covers only the urban areas.",
       "origen": "the World Bank's Poverty and Inequality Platform"
+    },
+    "f-receptivo": {
+      "propio": "Tourists per year"
+    },
+    "turistas": {
+      "boton": "OECD: tourists per 100 residents",
+      "frase": "international tourist arrivals",
+      "unidad": "tourists per 100 residents",
+      "medida": "per 100 residents",
+      "nota": "These are international tourist arrivals divided by each country's population. The World Bank does not publish this series for any year after the latest one shown.",
+      "origen": "UN Tourism"
     }
   },
   "periodos_no": [
