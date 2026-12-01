@@ -576,6 +576,21 @@ for (const W of [1440, 1200]) {
     return malas.slice(0, 6).join(", "); })()`);
   if (costado) problemas.push(`index.html en ${W} píxeles: datos de la provincia: ${costado}`);
 }
+// de 761 a 1199 píxeles la tarjeta va encima del mapa (1 de diciembre de 2026, revisión de la portada): en cada una de las 24 entra en lo azul,
+// que la recorta, y "Ver perfil completo" se ve y se puede tocar. Antes, en una tableta, el botón quedaba afuera
+for (const W of [1199, 1024, 800]) {
+  await q.tamano(W, 900);
+  await q.ir(B + "index.html", 4000);
+  const encima = await q.eval(`(() => { const malas = [], por = document.querySelector(".portada").getBoundingClientRect();
+    document.querySelectorAll("#mapa .provs a").forEach(a => { a.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true}));
+      const t = document.querySelector(".mapa-tarjeta"), r = t.getBoundingClientRect(), b = t.querySelector(".boton").getBoundingClientRect();
+      if (r.bottom > por.bottom) malas.push(a.dataset.c + " se corta " + Math.round(r.bottom - por.bottom));
+      const e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      if (b.bottom > por.bottom || !e || !e.closest(".mapa-tarjeta .boton")) malas.push(a.dataset.c + " sin su botón a la vista"); });
+    document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape"}));
+    return malas.slice(0, 6).join(", "); })()`);
+  if (encima) problemas.push(`index.html en ${W} píxeles: tarjeta de la provincia: ${encima}`);
+}
 // los controles de las fichas anchas y de las herramientas, desde 1080 píxeles al costado del texto (24 de noviembre de 2026): en el mapa de
 // Departamentos el buscador tapaba el selector de indicador, porque la grilla ponía los dos en la misma celda. Ningún control tapa a otro
 for (const W of [1440, 1100]) {
