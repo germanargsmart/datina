@@ -432,10 +432,12 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .mx-reg use{fill:var(--celeste-suave-2);stroke:none}
 .mx-reg use.si{fill:var(--azul)}
 .mx-ban{display:flex;align-items:center;gap:var(--e-2);min-width:0}
-.mx-arg{display:block;width:132px;height:auto;margin:0 auto auto;overflow:visible}
-.mx-arg path{fill:var(--bg);stroke:var(--celeste);stroke-width:.7;transition:fill var(--dur-1) var(--ease-out)}
+/* 1 de diciembre de 2026, pedido del autor ("ponele un poco más de color a los mapas"): las 24 en celeste lleno con el borde blanco (antes
+   blancas con un hilo celeste, y en Herramientas un celeste casi blanco). Un solo color para todas: un tono por región se leería como un dato */
+.mx-arg{display:block;width:116px;height:auto;margin:0 auto auto;overflow:visible}
+.mx-arg path{fill:var(--celeste);stroke:var(--bg);stroke-width:.8;transition:fill var(--dur-1) var(--ease-out)}
 .mx-arg path.on{fill:var(--sol);stroke:var(--sol-hondo)}
-.mx-herr .mx-arg use{fill:var(--celeste-suave-2);stroke:var(--bg);stroke-width:.7}
+.mx-herr .mx-arg use{fill:var(--celeste);stroke:var(--bg);stroke-width:.8}
 /* Historias: dos cajas arriba, los artículos en dos columnas abajo y las respuestas a la derecha */
 .mx-hist .mx-caja:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .mx-hist .mx-caja:nth-child(1){border-right:1px solid var(--line)}

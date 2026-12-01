@@ -76,8 +76,20 @@ def armar(mundo_json, rutas_json, destino):
     topo = json.loads(mundo_json.read_text(encoding="utf-8"))
     arcos = _arcos(topo)
     pr = _escala()
+    # los cinco países con más exportaciones del último año y el camino que más pesa de cada uno
+    r = json.loads(rutas_json.read_text(encoding="utf-8"))
+    total, por, lin = 0.0, defaultdict(float), defaultdict(lambda: defaultdict(float))
+    for i, v in r["valores"][str(r["anio"])]:
+        c = r["caminos"][i]
+        total += v
+        por[c[0]] += v
+        if c[6]:
+            lin[c[0]][c[6]] += v
+    top = [k for k, _ in sorted(por.items(), key=lambda x: -x[1]) if k in lin][:5]
+    # los cinco destinos se pintan con el amarillo del sol (1 de diciembre de 2026, pedido del autor: "más color a los mapas")
+    destinos = {r["iso"][k] for k in top if k in r["iso"]}
     fuera = lambda pts: all(lon < CAJA[0] - 5 or lon > CAJA[1] + 5 or lat < CAJA[2] - 2 for lon, lat in pts)
-    suelo, argentina = [], []
+    suelo, argentina, pintados = [], [], []
     for g in topo["objects"]["countries"]["geometries"]:
         if g.get("id") == ANTARTIDA or g["type"] not in ("Polygon", "MultiPolygon"):
             continue
@@ -89,17 +101,7 @@ def armar(mundo_json, rutas_json, destino):
                 continue
             d = _camino(pts, pr, True)
             if d:
-                (argentina if g.get("id") in ARG else suelo).append(d)
-    # los cinco países con más exportaciones del último año y el camino que más pesa de cada uno
-    r = json.loads(rutas_json.read_text(encoding="utf-8"))
-    total, por, lin = 0.0, defaultdict(float), defaultdict(lambda: defaultdict(float))
-    for i, v in r["valores"][str(r["anio"])]:
-        c = r["caminos"][i]
-        total += v
-        por[c[0]] += v
-        if c[6]:
-            lin[c[0]][c[6]] += v
-    top = [k for k, _ in sorted(por.items(), key=lambda x: -x[1]) if k in lin][:5]
+                (argentina if g.get("id") in ARG else pintados if g.get("id") in destinos else suelo).append(d)
     rutas, puntos = [], []
     for k in top:
         linea = r["lineas"][max(lin[k].items(), key=lambda x: x[1])[0]]
@@ -107,10 +109,13 @@ def armar(mundo_json, rutas_json, destino):
         x, y = pr(*linea[-1])
         puntos.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6"/>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO} {ALTO}" width="{ANCHO}" height="{ALTO}">'
-           f'<path fill="#C9DEF2" stroke="#EAF3FB" stroke-width=".4" d="{"".join(suelo)}"/>'
+           # los colores de :root en datina.css: la tierra entre --celeste-suave-2 y --celeste, los destinos en --sol, la Argentina en --azul
+           # y los recorridos en --azul-hondo
+           f'<path fill="#B3D2EF" stroke="#EAF3FB" stroke-width=".4" d="{"".join(suelo)}"/>'
+           f'<path fill="#F6B40E" stroke="#EAF3FB" stroke-width=".4" d="{"".join(pintados)}"/>'
            f'<path fill="#2C74B5" d="{"".join(argentina)}"/>'
-           f'<path fill="none" stroke="#2C74B5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="{"".join(rutas)}"/>'
-           f'<g fill="#fff" stroke="#2C74B5" stroke-width="1.4">{"".join(puntos)}</g></svg>\n')
+           f'<path fill="none" stroke="#1F5E97" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="{"".join(rutas)}"/>'
+           f'<g fill="#fff" stroke="#1F5E97" stroke-width="1.4">{"".join(puntos)}</g></svg>\n')
     destino.write_text(svg, encoding="utf-8", newline="\n")
     partes = [(k, r["paises"][k], 100 * por[k] / total) for k in top[:4]]
-    return r["anio"], partes, f"{destino.name}: {len(suelo)} tierras, {len(top)} recorridos, {destino.stat().st_size // 1024} KB"
+    return r["anio"], partes, f"{destino.name}: {len(suelo) + len(pintados)} tierras, {len(top)} recorridos y {len(destinos)} destinos pintados, {destino.stat().st_size // 1024} KB"
