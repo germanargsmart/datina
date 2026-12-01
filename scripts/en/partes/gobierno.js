@@ -16,7 +16,7 @@ const milDeuda = v => v >= 1e6 ? `${n2(v / 1e6)} million` : v >= 1000 ? n0(Math.
 const pesosDeuda = v => `${milDeuda(v)} pesos`;
 const millonesM = v => n2(v / 1e6) + "M", ejeM = v => v === 0 ? "0" : n1(v / 1e6) + "M";
 // la jurisdicción que todavía no publicó el año de la ficha
-const atrasada = (p, anio, a) => ` ${nom(p)} has not yet published its ${anio} data: it is shown with ${a}.`;
+const atrasada = (p, anio, a) => ` ${nom(p)} has not yet published its ${anio} data and is shown with its ${a} figures.`;
 // las interpretaciones de las fichas que están en el núcleo (LEAD en datina.js: TX las toma de ahí y las lee también la lupa)
 EN.anotar("LEAD", () => {
   const GBN = R.gobierno.nacion, GRT = R.gobierno.recaudacion, GBD = R.gobierno.deuda, GBC = R.gobierno.empleo, GBP = R.gobierno.provincial,
@@ -26,18 +26,18 @@ EN.anotar("LEAD", () => {
       const t = GBN.gasto_tipos;
       if (v === "gasto") return `In ${GBN.anio}, ${pct(t[0][1])} of the national government's primary spending, which excludes interest on the debt, went ` +
         `to ${low(val(t[0][0]))}, ${pct(t[1][1])} to ${low(val(t[1][0]))} and ${pct(t[2][1])} to ${low(val(t[2][0]))}, according to the Secretariat ` +
-        `of the Treasury. The national government's discretionary transfers to each province are on the Political institutions page, and energy ` +
+        `of the Treasury. The national government's non-automatic transfers to each province are on the Political institutions page, and energy ` +
         `subsidies are on the Energy page, both in Spanish.`;
       // la cifra destacada ya dice el resultado primario: el texto empieza por los ingresos y el gasto que lo forman
       return `In ${GBN.anio}, national public sector revenue equaled ${pct(GBN.ingresos)} of GDP, and spending excluding interest on the debt, ` +
         `${pct(GBN.gasto)}. After interest payments (${pct(GBN.intereses)} of GDP), the overall balance was a ${saldo(GBN.financiero)} of ` +
-        `${pct(Math.abs(GBN.financiero))} of GDP, according to the Secretariat of the Treasury. Since ${GBN.desde}, the largest overall ` +
-        `${saldo(GBN.fin_min)} was in ${GBN.fin_min_anio}, ${pct(Math.abs(GBN.fin_min))} of GDP.` +
+        `${pct(Math.abs(GBN.financiero))} of GDP, according to the Secretariat of the Treasury. From ${GBN.desde} through ${GBN.anio}, the largest ` +
+        `${saldo(GBN.fin_min)} in the overall balance was in ${GBN.fin_min_anio}, ${pct(Math.abs(GBN.fin_min))} of GDP.` +
         (GBN.en_el_anio ? ` Through ${per(GBN.mes)}, the primary balance for the year was a ${saldo(GBN.ytd_primario)} of ` +
           `${corrientes(Math.abs(GBN.ytd_primario))}, and the overall balance a ${saldo(GBN.ytd_financiero)} of ${corrientes(Math.abs(GBN.ytd_financiero))}.` : "");
     },
     recaudacion: v => {
-      if (v === "anio") return `In ${GRT.anio}, national tax revenue equaled ${pct(GRT.pbi)} of GDP. Since ${GRT.desde}, the highest share was in ` +
+      if (v === "anio") return `In ${GRT.anio}, national tax revenue equaled ${pct(GRT.pbi)} of GDP. From ${GRT.desde} through ${GRT.anio}, the highest share was in ` +
         `${GRT.pbi_max_anio}, ${pct(GRT.pbi_max)}, and the lowest in ${GRT.pbi_min_anio}, ${pct(GRT.pbi_min)}. Part of the revenue is shared ` +
         `automatically with the provinces through federal revenue sharing.`;
       // la cifra destacada ya dice la parte del IVA: el texto sigue con el total y los otros impuestos
@@ -47,14 +47,14 @@ EN.anotar("LEAD", () => {
         `from the same months a year earlier.`;
     },
     // la cifra destacada ya dice la deuda como parte del PBI: el texto empieza por su monto en dólares
-    deuda: () => `The central government's gross debt totaled ${n0(GBD.usd_millones)} million dollars as of ${per(GBD.fecha)}, according to the ` +
-      `Secretariat of Finance, including debt held by other government agencies. At the end of ${GBD.anio}, it equaled ${pct(GBD.pct_anio)} of GDP. ` +
-      `Since ${GBD.desde}, the highest share was in ${GBD.max_anio}, ${pct(GBD.max)}, and the lowest in ${GBD.min_anio}, ${pct(GBD.min)}. Because ` +
+    deuda: () => `The central government's gross debt, including debt held by other government agencies, totaled ` +
+      `US$${n0(GBD.usd_millones)} million as of ${per(GBD.fecha)}, according to the Secretariat of Finance. At the end of ${GBD.anio}, it equaled ` +
+      `${pct(GBD.pct_anio)} of GDP. From ${GBD.desde} through ${GBD.anio}, the highest share was in ${GBD.max_anio}, ${pct(GBD.max)}, and the lowest in ${GBD.min_anio}, ${pct(GBD.min)}. Because ` +
       `much of the debt is in foreign currency, the share rises when the peso is devalued, even if the debt in dollars does not change.`,
     "empleo-publico": v => {
       if (v === "nacion") return `In ${per(GBC.dot_mes)}, ${n0(GBC.dot_total)} people worked in the national public administration and in ` +
-        `state-owned companies, according to INDEC: ${n0(GBC.dot_adm)} in the administration and ${n0(GBC.dot_emp)} in the companies. Since ` +
-        `${per(GBC.dot_desde)}, the first month of the series, the number ${cambio(GBC.dot_var)}, from ${n0(GBC.dot_total_ini)}.`;
+        `state-owned companies, according to INDEC (National Institute of Statistics and Censuses): ${n0(GBC.dot_adm)} in the administration and ${n0(GBC.dot_emp)} in ` +
+        `the companies. The number ${cambio(GBC.dot_var)} from ${n0(GBC.dot_total_ini)} in ${per(GBC.dot_desde)}, the first month of the series.`;
       // la cifra destacada ya dice los cargos cada 1.000 habitantes del país: el texto empieza por el total
       return `In total, the administrations of the provinces and Buenos Aires City had ${n0(GBC.cargos)} filled positions in ${GBC.anio}, ` +
         `according to the National Directorate of Provincial Affairs. Per 1,000 residents, they ranged from ${n1(GBC.bajo[1])} in ` +
@@ -76,28 +76,29 @@ EN.anotar("LEAD", () => {
       const mill = v => `${n2(v / 1e6)} million`, at = Object.entries(CPA.atrasadas),
         sin = at.length ? `, not counting ${lista(at.map(([p]) => nom(p)))}` : "";
       if (v === "pct") return `In ${CPA.anio}, federal revenue sharing and the other national taxes shared by law made up ${pct(CPA.pct_pais)} ` +
-        `of the combined revenue of the provinces and Buenos Aires City${sin}, compared with ${pct(CPA.pct_pais_ini)} in ${CPA.ini}. In ` +
-        `${CPA.mas_mitad} of the 24 jurisdictions, they were more than half of all revenue. The highest share was in ${nom(CPA.top_pct[0])}, ` +
+        `of the combined revenue of the provinces and Buenos Aires City${sin}, compared with ${pct(CPA.pct_pais_ini)} in ${CPA.ini}. ` +
+        `${EN.Mayus(EN.de24(CPA.mas_mitad))}, they were more than half of their revenue. The highest share was in ${nom(CPA.top_pct[0])}, ` +
         `${pct(CPA.top_pct[1])}, and the lowest in ${nom(CPA.bajo_pct[0])}, ${pct(CPA.bajo_pct[1])}.` + at.map(([p, a]) => atrasada(p, CPA.anio, a)).join("");
       return `In ${CPA.anio}, the provinces and Buenos Aires City received ${billones(CPA.millones)} through federal revenue sharing and other ` +
         `national taxes shared by law${sin}: ${mill(CPA.pais_hab)} pesos per resident. Federal revenue sharing accounted for ${pct(CPA.federal)}. ` +
-        `Per resident, it ranged from ${mill(CPA.bajo_hab[1])} pesos in ${nom(CPA.bajo_hab[0])} to ${mill(CPA.top_hab[1])} in ` +
+        `Per resident, the total ranged from ${mill(CPA.bajo_hab[1])} pesos in ${nom(CPA.bajo_hab[0])} to ${mill(CPA.top_hab[1])} in ` +
         `${nom(CPA.top_hab[0])}${frente(CPA.top_hab[1], CPA.pais_hab)}.` +
-        at.map(([p, a]) => ` ${nom(p)} has not yet published its ${CPA.anio} data: it appears in the view as a share of revenue, with ${a}, but ` +
-          `not in this one, because pesos from ${a} cannot be compared with pesos from ${CPA.anio}.`).join("");
+        at.map(([p, a]) => ` ${nom(p)} has not yet published its ${CPA.anio} data: it appears in the “% of revenue” view with its ${a} ` +
+          `figures, but not in this one, because ${a} pesos cannot be compared with ${CPA.anio} pesos.`).join("");
     },
     // por habitante, o por acreedor en % de la deuda. La que no informó su deuda queda afuera de las dos vistas y el texto lo dice
     "deuda-provincias": v => {
       const f = DPR.faltan, n = 24 - f.length, nm = DPR.nacion_mitad;
       const sin = f.length ? `, not counting ${lista(f.map(nom))}, which did not report ${f.length > 1 ? "their" : "its"} debt` : "";
-      if (v === "acreedor") return `As of ${per(DPR.fecha_txt)}, ${pct(DPR.pct_bonos)} of the debt of the provinces and Buenos Aires ` +
-        `City${sin ? sin + "," : ""} was in bonds, ${pct(DPR.pct_organismos)} was owed to international lending agencies, ${pct(DPR.pct_nacion)} ` +
-        `to the national government and its trust funds, and ${pct(DPR.pct_bancos_otros)} to banks and other creditors. In ${DPR.bonos_mitad} ` +
-        `of the ${n} jurisdictions with data, bonds made up more than half of the debt.` +
+      if (v === "acreedor") return `As of ${per(DPR.fecha_txt)}, bonds made up ${pct(DPR.pct_bonos)} of the debt of the provinces and ` +
+        `Buenos Aires City${sin}. International lending agencies held ${pct(DPR.pct_organismos)}, the national government and its trust funds ` +
+        `${pct(DPR.pct_nacion)}, and banks and other creditors ${pct(DPR.pct_bancos_otros)}. In ${DPR.bonos_mitad} of the ${n} jurisdictions ` +
+        `with data, bonds made up more than half of their debt.` +
         (nm.length ? ` ${lista(nm.map(nom))} owed more than half of ${nm.length > 1 ? "their" : "its"} debt to the national government.` : "");
-      return `As of ${per(DPR.fecha_txt)}, the provinces and Buenos Aires City owed ${billones(DPR.millones)}${sin}: ${pesosDeuda(DPR.pais_hab)} ` +
-        `per resident. Debt per resident ranged from ${pesosDeuda(DPR.bajo[1])} in ${nom(DPR.bajo[0])} to ${pesosDeuda(DPR.top[1])} in ` +
-        `${nom(DPR.top[0])}${frente(DPR.top[1], DPR.pais_hab)}, followed by ${nom(DPR.top2[0])}. ${nom(DPR.mayor[0])} accounted for ` +
+      return `As of ${per(DPR.fecha_txt)}, the provinces and Buenos Aires City owed ${billones(DPR.millones)}, or ` +
+        `${pesosDeuda(DPR.pais_hab)} per resident${sin}. Debt per resident ranged from ${pesosDeuda(DPR.bajo[1])} in ${nom(DPR.bajo[0])} to ` +
+        `${pesosDeuda(DPR.top[1])} in ${nom(DPR.top[0])}${frente(DPR.top[1], DPR.pais_hab)}. ${nom(DPR.top2[0])} was second. ` +
+        `${nom(DPR.mayor[0])} accounted for ` +
         `${pct(DPR.mayor[1])} of the total. High debt per resident does not by itself show whether it is a heavy burden for the province: that ` +
         `depends on its revenue and on how long it has to repay.`;
     },
@@ -113,48 +114,50 @@ EN.anotar("gobierno", () => {
       `Treasury, on a cash basis: what actually comes in and goes out each month. As a share of each full year's GDP at current prices, from INDEC ` +
       `(National Institute of Statistics and Censuses). GDP for the latest years is provisional. Revenue is what the national government keeps: ` +
       `the share distributed automatically to the provinces through federal revenue sharing is not included. Profits transferred by the Central ` +
-      `Bank do not count as revenue, and interest is net of what the government pays to itself. Current transfers to the provinces are the ` +
-      `discretionary ones, not the automatic ones. Revenue in January 2026 includes the sale of the government's shares in hydroelectric plants.`,
-    "recaudacion-nota": `National tax revenue, from the National Directorate of Fiscal Research and Analysis: what the tax agency (ARCA) and ` +
-      `other national agencies collect, before it is divided between the national government and the provinces. As a share of each full year's ` +
-      `GDP at current prices, from INDEC. The year-to-date change is adjusted for inflation with INDEC's consumer price index. The revenue-sharing ` +
-      `law divides almost all national taxes with the provinces, but not export and import duties.`,
+      `Bank do not count as revenue, and interest is net of what the government pays to itself. Current transfers to the provinces include ` +
+      `only the non-automatic ones. Revenue in January 2026 includes the sale of the government's shares in hydroelectric plants.`,
+    "recaudacion-nota": `National tax revenue, from the National Directorate of Fiscal Research and Analysis: what the federal tax and customs ` +
+      `agency (ARCA) and other national agencies collect, before it is divided between the national government and the provinces. As a share ` +
+      `of each full year's GDP at current prices, from INDEC (National Institute of Statistics and Censuses). The year-to-date change is adjusted for inflation ` +
+      `with INDEC's consumer price index. The revenue-sharing law shares almost all national taxes with the provinces, but not export and ` +
+      `import duties.`,
     "deuda-nota": `Gross debt of the central government, according to the Secretariat of Finance: debt being serviced normally, arrears and debt ` +
-      `that has not yet entered the restructurings, including debt held by other government agencies. As a share of GDP, as the Secretariat ` +
+      `still pending restructuring, including debt held by other government agencies. As a share of GDP, as the Secretariat ` +
       `publishes it for the end of each year and for each quarter of the current year. It does not include the debt of the provinces or of the ` +
       `Central Bank.`,
     "empleo-publico-nota": `Filled positions in provincial public administrations (central administration, decentralized agencies and special ` +
-      `accounts), for permanent and temporary staff, according to the National Directorate of Provincial Affairs, with INDEC's population ` +
-      `projection for the same year. It counts positions, not people: one person may hold two positions. Each province reports its own` +
+      `accounts), for permanent and temporary staff, according to the National Directorate of Provincial Affairs, with the population ` +
+      `projection of INDEC (National Institute of Statistics and Censuses) for the same year. It counts positions, not people: one person may hold two ` +
+      `positions. Each province reports its own figures` +
       (pre.length ? `, and ${lista(pre.map(nom))} ${pre.length > 1 ? "report" : "reports"} budgeted positions instead of filled ones` : "") +
-      `. The national view shows the staff of the national public administration and of state-owned companies, published by INDEC: it does ` +
+      `. The “National” view shows the staff of the national public administration and of state-owned companies, published by INDEC: it does ` +
       `not include universities, the science and technology system, the foreign service, or military and security personnel, and some months ` +
       `are INDEC estimates.`,
     "impuestos-provinciales-nota": `Taxes collected by the provinces themselves: the gross receipts tax, property tax, stamp tax, vehicle tax and ` +
       `others, according to the National Directorate of Provincial Affairs, which reproduces what each province's tax agency publishes. Per ` +
-      `resident, with INDEC's population projection for the same year. Not all provinces levy the same taxes: in some, the vehicle tax is ` +
+      `resident, with the population projection of INDEC (National Institute of Statistics and Censuses) for the same year. Not all provinces levy the same taxes: in some, the vehicle tax is ` +
       `collected by municipalities. Each province's finances, including what it receives from the national government, are in the next chart.`,
-    "coparticipacion-nota": `Taxes of national origin in each province's savings-investment-financing accounts, according to the Ministry of ` +
-      `Economy: federal revenue sharing (Law 23,548, including the share Law 26,075 allocates to education) and other national taxes shared by ` +
-      `law. It does not include what goes through the national budget, such as National Treasury Contributions (ATN) and other discretionary ` +
+    "coparticipacion-nota": `Taxes of national origin in each province's accounts in the savings-investment-financing format, the ` +
+      `standard presentation of Argentina's public accounts, according to the Ministry of Economy: federal revenue sharing (Law 23,548, including the share Law 26,075 allocates to education) and other national taxes shared by ` +
+      `law. It does not include what goes through the national budget, such as National Treasury Contributions (ATN) and other non-automatic ` +
       `transfers, which are on the Political institutions page, in Spanish. The division among provinces does not follow population: Law 23,548, ` +
       `from 1988, sets a percentage for each one. Buenos Aires City and Tierra del Fuego, which were not provinces in 1988, receive their share ` +
-      `from the national government's portion, with percentages set by other rules: Buenos Aires City's changed in 2016 and in 2020. In pesos ` +
-      `of each year. Per resident, with INDEC's population for that year.`,
+      `from the national government's portion, with percentages set by other rules: Buenos Aires City's changed in 2016 and in 2020. In ` +
+      `current pesos of each year. Per resident, with the population of INDEC (National Institute of Statistics and Censuses) for that year.`,
     "deuda-provincias-nota": `Stock of public debt of each province and of Buenos Aires City as of ${per(DPR.fecha_txt)}, in pesos, according to ` +
       `the Ministry of Economy's Undersecretariat of Provincial Fiscal Coordination. The data are preliminary and may be revised. It does not ` +
-      `include floating or contingent debt, and bonds are counted at their residual value, as the source notes. The national government ` +
-      `includes two national trust funds, the Federal Regional Infrastructure Trust Fund and the Provincial Development Trust Fund. Banks and ` +
-      `others includes what the source calls consolidated debt. Per resident, with INDEC's population for ${DPR.anio}.` +
+      `include floating or contingent debt, and bonds are counted at their residual value, as the source notes. The “National government ` +
+      `and trust funds” category includes the Federal Regional Infrastructure Trust Fund and the Provincial Development Trust Fund. “Banks and ` +
+      `others” includes what the source calls consolidated debt. Per resident, with the population of INDEC (National Institute of Statistics and Censuses) for ` +
+      `${DPR.anio}.` +
       (DPR.faltan.length ? ` ${lista(DPR.faltan.map(nom))} did not report ${DPR.faltan.length > 1 ? "their" : "its"} debt for that date and ` +
         `${DPR.faltan.length > 1 ? "have" : "has"} no data.` : ""),
     "fiscal-nota": `Non-financial public administration of each province, full-year execution, according to the Ministry of Economy. Own-source ` +
       `revenue: current revenue minus taxes of national origin, such as federal revenue sharing, and minus transfers, plus own capital revenue, as ` +
       `a share of total revenue. It includes provincial taxes and royalties. Overall balance: total revenue minus total spending, as a share of ` +
-      `total revenue. Payroll: salaries and payroll taxes as a share of total spending. The series since ${FZ.ini} is in the cross-data ` +
-      `explorer.` + Object.entries(FZ.atrasadas).map(([p, a]) => atrasada(p, FZ.anio, a)).join(""),
+      `total revenue. Payroll: salaries and payroll taxes as a share of total spending. The series since ${FZ.ini} is on the Correlations ` +
+      `page, in Spanish.` + Object.entries(FZ.atrasadas).map(([p, a]) => atrasada(p, FZ.anio, a)).join(""),
   });
-  const j = n => n === 1 ? "one jurisdiction" : `${n} jurisdictions`;
   const gasto = {"Jubilaciones, pensiones y otras prestaciones sociales": "Social benefits", "Transferencias corrientes a las provincias": "To provinces",
     "Otros gastos de funcionamiento": "Other operating"};
   const imp = {"Aportes y contribuciones a la seguridad social": "Social security", "Derechos de importación y tasa de estadística": "Import duties",
@@ -174,7 +177,7 @@ EN.anotar("gobierno", () => {
           `jurisdictions with ${fz.anio} data`} was ${pct(fz.mediana)}, compared with ${pct(fz.mediana_ini)} in ${fz.ini}. The rest of their ` +
           `revenue comes from the national government, through federal revenue sharing and other transfers.`
         : k === "resultado"
-        ? `In ${fz.anio}, ${j(fz.superavit)} ended the year with an overall surplus and ${fz.deficit} with a deficit. Relative to revenue, the ` +
+        ? `In ${fz.anio}, ${fz.superavit} ${fz.superavit === 1 ? "jurisdiction" : "jurisdictions"} ended the year with an overall surplus and ${fz.deficit} with a deficit. Relative to revenue, the ` +
           `largest surplus was in ${nom(ord[0].territorio)} (${sg(ord[0].resultado)}) and the largest deficit in ${nom(u.territorio)} (${sg(u.resultado)}).`
         : `In ${fz.anio}, salaries and payroll taxes made up ${pct(ord[0].personal)} of spending in ${nom(ord[0].territorio)} and ` +
           `${pct(u.personal)} in ${nom(u.territorio)}.`) + Object.entries(fz.atrasadas).map(([p, a]) => atrasada(p, fz.anio, a)).join("");
@@ -187,7 +190,8 @@ EN.anotar("gobierno", () => {
     copaTipPct: d => `<b>${d.territorio}</b><br>${pct(d.pct_ingresos)} of its revenue in ${d.anio}<br>In ${CPA.ini}, ${pct(d.pct_ingresos_ini)}`,
     acreedores: [["pct_bonos", "Bonds"], ["pct_organismos", "International lending agencies"], ["pct_nacion", "National government and trust funds"],
       ["pct_bancos_otros", "Banks and others"]],
-    dprProvAcr: fp => ` In ${nom(fp.territorio)}, ${pct(fp.pct_bonos)} was in bonds and ${pct(fp.pct_nacion)} was owed to the national government.`,
+    dprProvAcr: fp => ` In ${nom(fp.territorio)}, ${pct(fp.pct_bonos)} of the debt was in bonds and ${pct(fp.pct_nacion)} was owed to the ` +
+      `national government and its trust funds.`,
     dprProvHab: fp => ` ${nom(fp.territorio)} owed ${pesosDeuda(fp.por_habitante)} per resident${frente(fp.por_habitante, DPR.pais_hab)}.`,
     dprTip: d => `<b>${d.territorio}</b><br>${pesosDeuda(d.por_habitante)} per resident as of ${per(DPR.fecha_txt)}<br>${billones(d.millones)} ` +
       `in total<br>${pct(d.pct_bonos)} in bonds`,
@@ -196,13 +200,13 @@ EN.anotar("gobierno", () => {
     primario: "Primary balance", primarioCorto: "Primary", financiero: "Overall balance", financieroCorto: "Overall",
     recaudacion: "National tax revenue", recaudacionCorto: "Revenue",
     impCorto: t => imp[t] || val(t),
-    impTip: d => `<b>${d.territorio}</b><br>${pct(d.pct)} of revenue<br>${billones(d.millones)} over 12 months`,
+    impTip: d => `<b>${d.territorio}</b><br>${pct(d.pct)} of national tax revenue<br>${billones(d.millones)} over 12 months`,
     deudaXl: r => r.periodo.includes("T") ? `Q${r.periodo[0]} ${r.periodo.slice(2)}` : `end of ${r.periodo}`,
     deuda: "Gross debt", deudaCorto: "Debt",
     dotEje: v => v === 0 ? "0" : n0(v / 1e3) + "K",
     dotTotal: "Total", dotAdm: "National public administration", dotAdmCorto: "Administration", dotEmp: "State-owned companies",
     dotEmpCorto: "Companies",
-    empProv: fp => ` ${nom(fp.territorio)} had ${n1(fp.cada_1000)} per 1,000 residents${frente(fp.cada_1000, GBC.cada_1000)}: ${n0(fp.cargos)} positions.`,
+    empProv: fp => ` ${nom(fp.territorio)} had ${n0(fp.cargos)} positions, ${n1(fp.cada_1000)} per 1,000 residents${frente(fp.cada_1000, GBC.cada_1000)}.`,
     empTip: d => `<b>${d.territorio}</b><br>${n1(d.cada_1000)} positions per 1,000 residents<br>${n0(d.cargos)} positions in ${GBC.anio}<br>` +
       `In ${GBC.inicio}, ${n0(d.cargos_inicio)}`,
     impProv: fp => ` ${nom(fp.territorio)} collected ${n0(fp.por_habitante)} pesos per resident${frente(fp.por_habitante, GBP.pais)}, ` +

@@ -149,15 +149,15 @@ return {
 "f-recaudacion": [pct(GRT.iva), `of national tax revenue in the 12 months through ${per(GRT.doce_hasta)} came from the value-added tax (VAT)`],
 "f-deuda": [pct(GBD.pct), `of GDP was the central government's gross debt as of ${per(GBD.fecha)}`, `of GDP as of ${per(GBD.fecha)}`],
 "f-empleo-publico": [n1(GBC.cada_1000), `filled positions per 1,000 residents in provincial administrations in ${GBC.anio}`,
-"positions per 1,000 residents nationwide"],
+"provincial positions per 1,000 residents, all 24 jurisdictions"],
 "f-coparticipacion": [`${n2(CPA.pais_hab / 1e6)} million pesos`, `per resident went to the provinces and Buenos Aires City in ${CPA.anio} ` +
 `through federal revenue sharing and other national taxes shared by law` + sinAt(Object.keys(CPA.atrasadas)),
 Object.keys(CPA.atrasadas).length ? "per resident, average of the jurisdictions with data" : "per resident, national average"],
 "f-deuda-provincias": [pesosDeuda(DPR.pais_hab), `per resident was the debt of the provinces and Buenos Aires City as of ` +
 `${per(DPR.fecha_txt)}` + sinAt(DPR.faltan), DPR.faltan.length ? "of debt per resident, average of the jurisdictions with data" :
 "of debt per resident, national average"],
-"f-impuestos-provinciales": [`${n0(GBP.pais)} pesos`, `per resident was collected in their own taxes by the provinces and Buenos Aires ` +
-`City in ${GBP.anio}` + sinAt(GBP.faltan), GBP.faltan.length ? "per resident, average of the jurisdictions with data" :
+"f-impuestos-provinciales": [`${n0(GBP.pais)} pesos`, `per resident was what the provinces and Buenos Aires City collected in their ` +
+`own taxes in ${GBP.anio}` + sinAt(GBP.faltan), GBP.faltan.length ? "per resident, average of the jurisdictions with data" :
 "per resident, national average"],
 "f-fiscal": [pct(FZ.mediana), `was the median share of revenue that the provinces and Buenos Aires City collected on their own in ` +
 `${FZ.anio}` + sinAt(Object.keys(FZ.atrasadas)) + `: half were below it and half above`],

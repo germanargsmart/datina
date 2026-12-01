@@ -696,7 +696,7 @@
         ],
         [
           "0fb46193",
-          "First, the national government's accounts: how much revenue it takes in, what it spends on and whether it runs a surplus or a deficit, as a share of GDP. Then, how much each national tax brings in and how much the national government owes. For the provinces, how many positions their administrations have, how much they collect in their own taxes and what their finances look like: how much of their revenue they raise on their own, whether they run a surplus or a deficit and how much they spend on payroll, how much they receive through federal revenue sharing and how much they owe. Two pages in Spanish cover related data: the national government's discretionary transfers to the provinces are in"
+          "First, the national government's accounts: how much revenue it takes in, what it spends on and whether it runs a surplus or a deficit, as a share of GDP. Then, how much each national tax brings in and how much the national government owes. For the provinces, how many positions their administrations have, how much they collect in their own taxes and what their finances look like: how much of their revenue they raise on their own, whether they run a surplus or a deficit and how much they spend on payroll, how much they receive through federal revenue sharing and how much they owe. Two pages in Spanish cover related data: the national government's non-automatic transfers to the provinces are in"
         ],
         [
           "9a8d03a0",
@@ -1820,8 +1820,8 @@
     "pct_bancos_otros": "Banks and others (%)",
     "cargos_inicio": "Positions in the first year",
     "gasto_medio_mensual": "Average monthly payroll spending per position (pesos)",
-    "presupuestados": "Budgeted positions reported",
-    "pct_ingresos_brutos": "Gross receipts tax (%)",
+    "presupuestados": "Reports budgeted positions instead of filled ones",
+    "pct_ingresos_brutos": "Gross receipts tax (% of own taxes)",
     "impuesto": "Tax",
     "millones_12_meses": "Last 12 months (millions of pesos)",
     "pct_gasto_primario": "Share of primary spending (%)",
@@ -1902,7 +1902,8 @@
     },
     "f-coparticipacion": {
       "millones": "Received (millions of pesos)",
-      "por_habitante": "Per resident (pesos)"
+      "por_habitante": "Per resident (pesos)",
+      "pct_ingresos": "National taxes received (% of total revenue)"
     },
     "f-deuda-provincias": {
       "fecha": "Date",
@@ -2467,7 +2468,7 @@
     "Débitos y créditos bancarios": "Tax on bank transactions",
     "Derechos de exportación": "Export duties",
     "Combustibles": "Fuel taxes",
-    "Derechos de importación y tasa de estadística": "Import duties and statistics fee",
+    "Derechos de importación y tasa de estadística": "Import duties and statistical fee",
     "Impuestos internos": "Excise taxes",
     "Bienes personales": "Personal assets tax",
     "Otros": "Other",
@@ -4221,7 +4222,7 @@
       ],
       "fuente": [
         "0957eb09",
-        "Source: Presupuesto Abierto (open budget portal), Treasury Secretariat, Ministry of Economy, spending by the National Public Administration (accrued spending)"
+        "Source: Presupuesto Abierto (open budget portal), Secretariat of the Treasury, Ministry of Economy, spending by the National Public Administration (accrued spending)"
       ]
     },
     "f-empleo-construccion": {
@@ -4445,7 +4446,7 @@
       ],
       "sub": [
         "5a5693a6",
-        "Own-source revenue and fiscal balance as a % of revenue, and payroll as a % of spending, by province, {{fiscal.anio_txt|per}}"
+        "Own-source revenue and overall balance as a % of revenue, and payroll as a % of spending, by province, {{fiscal.anio_txt|per}}"
       ],
       "m.autonomia": [
         "257a496b",
@@ -5338,13 +5339,13 @@
           "c40936ba",
           "National taxes and revenue sharing",
           "6c4b7209",
-          "National taxes are collected by the tax agency (ARCA) and other national agencies. The revenue-sharing law automatically divides what almost all national taxes bring in between the national government and the provinces. Import and export duties, among others, are left out. That is why the national government's revenue is smaller than what is collected."
+          "National taxes are collected by the federal tax and customs agency (ARCA) and other national agencies. The revenue-sharing law automatically divides what almost all national taxes bring in between the national government and the provinces. Import and export duties, among others, are left out. That is why the national government's revenue is smaller than what is collected."
         ],
         [
           "69576ccf",
           "The central government's debt",
           "7bf2296c",
-          "The central government's gross debt includes debt being serviced normally, arrears and debt that has not yet entered the restructurings, as well as debt held by other government agencies. The Secretariat of Finance publishes it every quarter in dollars, so that debts in different currencies can be compared, and as a share of GDP."
+          "The central government's gross debt includes debt being serviced normally, arrears and debt still pending restructuring, as well as debt held by other government agencies. The Secretariat of Finance publishes it every quarter in dollars, so that debts in different currencies can be compared, and as a share of GDP."
         ],
         [
           "4f76f61c",
@@ -5362,13 +5363,13 @@
           "9404741c",
           "Revenue sharing and own-source revenue",
           "1a7b58e2",
-          "The provinces are funded by taxes they collect themselves and by revenue the national government collects and transfers to them. The main channel is federal revenue sharing, governed by Law 23,548, which set up a transitional system starting January 1, 1988. The law was to remain in force until the end of 1989, with automatic extension as long as no new system replaced it. Banco de la Nación automatically transfers to each province what it is owed. The 1994 constitutional reform called for a new law agreed between the national government and the provinces, to be passed before the end of 1996. In the chart, own-source revenue is what the province collects on its own."
+          "The provinces are funded by taxes they collect themselves and by revenue the national government collects and transfers to them. The main channel is federal revenue sharing, governed by Law 23,548, which set up a transitional system starting January 1, 1988. The law was to remain in force until the end of 1989, with automatic extension as long as no new system replaced it. Banco de la Nación Argentina, the state-owned national bank, automatically transfers to each province what it is owed. The 1994 constitutional reform called for a new law agreed between the national government and the provinces, to be passed before the end of 1996. In the chart, own-source revenue is what the province collects on its own."
         ],
         [
           "c06879b7",
           "Provincial finances",
           "94160374",
-          "The Ministry of Economy describes each province's public accounts using the savings, investment and financing framework: how much of its revenue the province raises itself, whether it ended the year with a surplus or a deficit, and how much of its spending goes to payroll. The provincial accounts cover the non-financial public administration: central administration, decentralized agencies, trust funds and social security institutions. They record revenue received and spending accrued. The overall balance is, in general terms, the difference between current and capital revenue and spending for the period: if it is positive, there is a surplus, and if it is negative, a deficit. The Fiscal Responsibility Law (Law 25,917), from 2004, uses that logic to measure fiscal balance. The Ministry of Economy has published provincial accounts in the current format since 2005 and keeps earlier records, from 1983, for central administrations and decentralized agencies."
+          "The Ministry of Economy describes each province's public accounts using the savings, investment and financing framework: how much of its revenue the province raises itself, whether it ended the year with a surplus or a deficit, and how much of its spending goes to payroll. The provincial accounts cover the non-financial public administration: central administration, decentralized agencies, trust funds and social security institutions. They record revenue received and spending accrued. The overall balance is, in general terms, the difference between current and capital revenue and spending for the period: if it is positive, there is a surplus, and if it is negative, a deficit. The Fiscal Responsibility Law (Law 25,917), from 2004, uses that definition to measure whether a province's budget is balanced. The Ministry of Economy has published provincial accounts in the current format since 2005 and keeps earlier records, from 1983, for central administrations and decentralized agencies."
         ],
         [
           "b56ddb83",

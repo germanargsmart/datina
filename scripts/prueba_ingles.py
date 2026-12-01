@@ -31,7 +31,9 @@ PROHIBIDAS = ["delve", "landscape", "tapestry", "crucial", "pivotal", "robust", 
 GLOSARIO = [(r"\bCABA\b", "Buenos Aires City"), (r"\btwelve months\b", "12 months"), (r"\breal (change|salary|wages?)\b", "adjusted for inflation"),
             (r"\bcuriosities\b", "Odd facts"), (r"—", "sin raya larga"), (r"\bH[12] \d{4}\b", "January through June / July through December"),
             # decisión del autor del 29 de noviembre de 2026
-            (r"\bFalklands?\b", "Malvinas Islands")]
+            (r"\bFalklands?\b", "Malvinas Islands"),
+            # "transferencias no automáticas", nunca "discrecionales" (.claude/rules/redaccion.md): revisión del editor del 1 de diciembre de 2026
+            (r"\bdiscretionary transfers?\b", "non-automatic transfers")]
 
 
 def resumen():
