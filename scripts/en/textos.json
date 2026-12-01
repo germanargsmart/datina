@@ -2359,6 +2359,9 @@
       "ministros": "Sitting high court justices"
     }
   },
+  "tal_cual": {
+    "_": "Las columnas de una ficha con nombres propios (personas, partidos, bloques, lugares), que en \"Ver tabla\" quedan como están."
+  },
   "columnas_patrones": [
     [
       "pct_(\\d{4})",

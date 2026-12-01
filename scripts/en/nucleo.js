@@ -53,6 +53,9 @@ const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Ai
 // en tr() de datina.js
 // "columnas_ficha": el nombre de una columna en la tabla de una ficha, cuando no es el de todo el sitio ("casos" son "Responses" en la rotación)
 const COL_FICHA = "__COL_FICHA__";
+// "tal_cual": las columnas de una ficha con nombres propios, que quedan como están (los legisladores, los bloques y los partidos de
+// Instituciones políticas: etapa 3)
+const TAL_CUAL = "__TAL_CUAL__";
 // las columnas que una tabla armada por el código ya trae en inglés (EN.colYa: la del BCRA lleva el nombre de la variable)
 const COL_YA = new Set();
 const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", NAC = "__NACIONALIDADES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__", DIST = "__DIST__";
@@ -109,7 +112,7 @@ window.EN = {
   // están, y lo demás de "valores"
   // (un "nombre" o un "territorio" que está en "valores" no es un lugar: las asignaciones familiares de la AUH, los insumos de la construcción. "aglomerados" es una lista de lugares, "clave"
   // un código, y "1S2026" un semestre, como en las series cortas: "Jan.–June 2026")
-  celda: (c, v) => /^(departamento|clave|codigo)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
+  celda: (c, v, ficha) => (TAL_CUAL[ficha] || []).includes(c) ? v : /^(departamento|clave|codigo)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
     : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
     : /^[12]S\d{4}$/.test(v) ? `${v[0] === "1" ? "Jan.–June" : "July–Dec."} ${v.slice(2)}`
     : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : val(v),

@@ -3204,7 +3204,7 @@ const cols = IDIOMA === "en" ? cols0.filter(c => !todas.includes(c + "_nombre"))
 const anio = c => filas.every(r => r[c] == null || (Number.isInteger(r[c]) && r[c] >= 1800 && r[c] <= 2100));
 const num = Object.fromEntries(cols.map(c => [c, filas.some(r => typeof r[c] === "number")]));
 const v0 = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];
-const v = IDIOMA === "en" ? (r, c) => typeof r[c] === "string" ? EN.celda(c, r[c]) : typeof r[c] === "boolean" ? EN.val(r[c] ? "True" : "False") : v0(r, c) : v0;
+const v = IDIOMA === "en" ? (r, c) => typeof r[c] === "string" ? EN.celda(c, r[c], ficha) : typeof r[c] === "boolean" ? EN.val(r[c] ? "True" : "False") : v0(r, c) : v0;
 const vistas = filas.slice(0, MAX), esTotal = r => r.codigo_indec === "00" || /^total/i.test(String(r.territorio || ""));
 const corte = {};
 if (!/suicid|f-muertes|f-edad|f-votaciones/.test(ficha)) cols.forEach(c => {

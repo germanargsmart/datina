@@ -193,7 +193,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         import shutil
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
-    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_FICHA__": T["columnas_ficha"], "__COL_PATRONES__": T["columnas_patrones"],
+    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_FICHA__": T["columnas_ficha"], "__TAL_CUAL__": T.get("tal_cual", {}), "__COL_PATRONES__": T["columnas_patrones"],
                                          "__VALORES__": T["valores"], "__NACIONALIDADES__": T["nacionalidades"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"]), "__DIST__": T["distorsiones"]})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
     # lo que leen varias páginas en inglés (las cifras destacadas, los indicadores por provincia y los minigráficos): en todas
@@ -332,24 +332,32 @@ def _columna_en(c, T):
 
 def _tablas(h, pid, T, sitio, conf=None):
     import csv
-    # una página sin fichas (la portada) dice en "tablas" cuáles mira
-    nombres = sorted(conf["tablas"]) if conf and "tablas" in conf else \
-        sorted({n for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
-    if not nombres and not (conf and "tablas" in conf):
+    # una página sin fichas (la portada) dice en "tablas" cuáles mira. Cada tabla va con su ficha: "columnas_ficha" y "tal_cual" van por ficha
+    # (las columnas con nombres propios, como los legisladores y los bloques de Instituciones políticas, quedan como están en esa ficha)
+    if conf and "tablas" in conf:
+        pares = [("", n) for n in sorted(conf["tablas"])]
+    else:
+        pares = sorted({(fid, n) for fid, cuerpo in re.findall(r'<article class="ficha[^"]*" id="([\w-]+)">(.*?)</article>', h, re.S)
+                        for pie in re.findall(r'<div class="pie">(.*?)</div>', cuerpo, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
+        con_ficha = {n for _, n in pares}
+        pares += sorted({("", n) for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)
+                         if n not in con_ficha})
+    if not pares and not (conf and "tablas" in conf):
         raise FallaIngles(f"{pid}: no se encontraron las tablas de sus fichas (los CSV del pie)")
     faltan = []
-    for n in nombres:
+    for fid, n in pares:
+        tal_cual = set(T.get("tal_cual", {}).get(fid, []))
         with open(sitio / "datos" / f"{n}.csv", encoding="utf-8", newline="") as f:
             filas = list(csv.reader(f))
         cab = filas[0]
         for c in cab:
             if c == "codigo_indec" and "territorio" in cab:
                 continue
-            if not _columna_en(c, T):
+            if not _columna_en(c, T) and c not in T["columnas_ficha"].get(fid, {}):
                 faltan.append(f'columna "{c}" ({n}.csv) en "columnas"')
         for i, c in enumerate(cab):
             # (el código de la jurisdicción no se ve en "Ver tabla" cuando la tabla tiene el nombre: los insumos de la construcción)
-            if c in _NOMBRES or (c == "codigo_indec" and "territorio" in cab) or (c in _CLAVE_CON_NOMBRE and c + "_nombre" in cab):
+            if c in _NOMBRES or c in tal_cual or (c == "codigo_indec" and "territorio" in cab) or (c in _CLAVE_CON_NOMBRE and c + "_nombre" in cab):
                 continue
             for fila in filas[1:]:
                 v = fila[i] if i < len(fila) else ""
