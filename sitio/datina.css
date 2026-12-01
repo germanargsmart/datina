@@ -104,6 +104,14 @@
   /* sombra de las tarjetas: apenas las separa del fondo, teñida del azul de la marca (nunca negra) */
   --sombra-tarjeta:0 1px 2px rgba(31,94,151,.06),0 10px 28px -16px rgba(31,94,151,.24);
   --sombra-panel:0 18px 30px rgba(24,33,43,.14);
+  /* los menús en cajas (maqueta combinada, 1 de diciembre de 2026): el hilo, el relieve de los íconos, el relleno celeste de sus dibujos,
+     el degradé de las tarjetas, la flecha de los renglones, los puntos y el halo de los gráficos chicos y la sombra del panel */
+  --mx-linea:#E6EEF7; --mx-chev:#9DBEDD; --mx-eje:rgb(31 94 151 / .2); --mx-punto:#9DC3E8; --mx-halo:#E8F1FA; --ic-relleno:#C7DEF4;
+  --mx-relieve:linear-gradient(180deg,#F7FAFE 0%,#E9F1FA 100%);
+  --mx-tarjeta:linear-gradient(165deg,#F2F7FD 0%,#DDEBF8 100%); --mx-tarjeta-sobre:linear-gradient(165deg,#F2F7FD 0%,#D3E5F6 100%);
+  --sombra-icono:inset 0 0 0 1px rgb(44 116 181 / .09),0 3px 8px -4px rgb(31 94 151 / .2); --sombra-icono-adentro:inset 0 0 0 1px rgb(44 116 181 / .08);
+  --sombra-menu:0 24px 48px -20px rgb(31 94 151 / .22),0 2px 8px rgb(31 94 151 / .06);
+  --r-pildora:999px;
   /* el vidrio de los menús desplegables (11 de octubre de 2026, pedido del autor: "pasar de fondo blanco a transparente"): traslúcido y
      desenfocado, para que el texto se siga leyendo sobre cualquier parte de la página */
   --vidrio-temas:rgb(244 248 253 / .46); --vidrio-temas-brillo:linear-gradient(180deg,rgb(255 255 255 / .38),rgb(255 255 255 / 0) 45%);
@@ -364,94 +372,134 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 }
 @media (max-width:1180px){.barra .temas{gap:var(--e-4);font-size:var(--t-2)}}
 @media (max-width:1080px){.barra .temas a,.barra .temas .grupo-btn,.grupo-panel{display:none}}
-/* Temas en cajas (30 de noviembre de 2026, maqueta del autor: "es la que más me gusta"; reemplaza al vidrio con capítulos del 28 de noviembre).
-   Un panel blanco del ancho del contenido (el ancho exacto lo pone ubicar(), en datina.js): los cuatro grupos en dos filas de dos cajas, cada
-   una con su ícono de línea en un cuadrado celeste, su nombre en azul hondo y sus páginas en renglones con borde fino y › a la derecha. La
-   página actual, en celeste (aria-current, de datina.js). A la derecha, la tarjeta de Rutas comerciales con el mapa del mundo y, abajo, una
-   fila de cuatro accesos. Si la ventana es baja, el panel se desplaza adentro (max-height de .menu-panel) */
-.grupo-panel{width:min(var(--ancho-bloques),calc(100vw - 24px));padding:var(--e-6) var(--e-7) var(--e-4);background:var(--bg);border-color:var(--borde);border-radius:var(--r-tarjeta)}
-.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,300px);column-gap:var(--e-6)}
-.mx-caja{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 var(--e-4);align-content:start;padding:0 var(--e-6) var(--e-4) 0}
-.mx-temas .mx-caja:nth-child(odd){border-right:1px solid var(--line)}
-.mx-temas .mx-caja:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.mx-temas .mx-caja:nth-child(n+3){padding-top:var(--e-4)}
-.mx-cuad{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-icono);background:var(--celeste-suave);color:var(--azul)}
-.mx-li{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.mx-gt{margin:var(--e-1) 0 var(--e-3);font-size:var(--t-6);line-height:var(--i-titulo);font-weight:700;letter-spacing:-.005em;color:var(--azul-hondo)}
-.mx-lista{display:grid;gap:var(--e-1);margin:0;padding:0;list-style:none}
-.grupo-panel .mx-lista a{display:flex;align-items:center;justify-content:space-between;gap:var(--e-3);min-height:32px;padding:var(--e-1) var(--e-3);
-  border:1px solid var(--line);border-radius:var(--r-control);background:var(--bg);font-size:var(--t-3);font-weight:500;line-height:1.25;color:var(--ink);text-decoration:none;
-  transition:background-color var(--dur-1) var(--ease-out),border-color var(--dur-1) var(--ease-out)}
-.mx-chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--azul-hondo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-1) var(--ease-out)}
-.grupo-panel .mx-lista a[aria-current="true"]{background:var(--celeste-suave);border-color:var(--celeste-suave);color:var(--azul-hondo);font-weight:650}
-.mx-tarj{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;gap:var(--e-2);padding:var(--e-4) var(--e-6) var(--e-6);border-radius:var(--r-tarjeta);
-  background:var(--superficie-2);color:var(--ink);text-decoration:none;transition:transform var(--dur-2) var(--ease-out)}
-.grupo-panel a.mx-tarj{display:flex;padding:var(--e-4) var(--e-6) var(--e-6);border-radius:var(--r-tarjeta)}
-.grupo-panel a.mx-tarj[aria-current="true"]{background:var(--superficie-2)}
+/* Menús en cajas (30 de noviembre de 2026, maqueta del autor: "es la que más me gusta"; reemplaza al vidrio con capítulos del 28 de noviembre).
+   Un panel blanco del ancho del contenido (el ancho exacto lo pone ubicar(), en datina.js) con los grupos en cajas, cada una con su ícono en un
+   cuadrado, su nombre y sus páginas en renglones con › a la derecha, una tarjeta a la derecha y una fila de accesos abajo. Si la ventana es
+   baja, el panel se desplaza adentro (max-height de .menu-panel).
+   Desde el 1 de diciembre de 2026, la maqueta combinada (elegida por el autor después de una prueba de usabilidad con dos lotes): el aspecto
+   de la maqueta con el estilo de su imagen sobre los renglones y todos los destinos de los menús en cajas. El panel con su sombra azulada,
+   los íconos de dos tonos en un cuadrado con relieve, los renglones sin caja (un velo celeste al pasar y la página actual con la raya del
+   sol), el nombre del grupo como enlace en azul con su flecha o como rótulo en tinta, y una tarjeta distinta en cada menú: el mapa del mundo
+   de Rutas (Temas), un buscador (Provincias), el último artículo con su gráfico (Historias) y la línea de V-Dem (Herramientas). Antes, el
+   mismo día, todo un paso más chico (pedido del autor: "siento que todo está demasiado grande") */
+.grupo-panel{width:min(var(--ancho-bloques),calc(100vw - 24px));padding:var(--e-6) var(--e-6) var(--e-4);background:var(--bg);border-color:var(--mx-linea);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-menu)}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(230px,260px);column-gap:var(--e-6)}
+.mx-caja{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 var(--e-3);align-content:start;padding:0 var(--e-4) var(--e-3) 0}
+.mx-temas .mx-caja:nth-child(odd){border-right:1px solid var(--mx-linea)}
+.mx-temas .mx-caja:nth-child(-n+2){border-bottom:1px solid var(--mx-linea)}
+.mx-temas .mx-caja:nth-child(n+3){padding-top:var(--e-3)}
+/* el cuadrado del ícono, con relieve, y el ícono de dos tonos: la línea en azul hondo, el relleno celeste, el detalle del sol y el blanco */
+.mx-cuad{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-icono);background:var(--mx-relieve);box-shadow:var(--sombra-icono)}
+.mx-li{width:24px;height:24px;fill:none;stroke:var(--azul-hondo);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mx-li .ic-r{fill:var(--ic-relleno)}
+.mx-li .ic-s{fill:var(--sol)}
+.mx-li .ic-b{fill:var(--bg)}
+/* el nombre del grupo: un enlace en azul con su flecha (más marcada al pasar) o, si no lleva a ningún lado, un rótulo en tinta */
+.mx-gt{margin:var(--e-2) 0;font-size:var(--t-4);line-height:var(--i-titulo);font-weight:700;letter-spacing:-.005em;color:var(--azul-hondo)}
+.mx-gt-rot{color:var(--ink)}
+.grupo-panel a.mx-gt-a{display:inline-flex;align-items:center;gap:var(--e-1);min-height:24px;padding:0;border-radius:var(--r-control);font:inherit;color:inherit;text-decoration:none}
+.mx-gt-a .mx-ir-ico{width:14px;height:14px;opacity:.4;transition:opacity var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out)}
+.mx-lista{display:grid;gap:1px;margin:0;padding:0;list-style:none}
+.grupo-panel .mx-lista a{display:flex;align-items:center;justify-content:space-between;gap:var(--e-3);min-height:28px;padding:2px var(--e-2);
+  border-radius:var(--r-control);background:none;font-size:var(--t-3);font-weight:500;line-height:1.25;color:var(--ink);text-decoration:none;
+  transition:background-color var(--dur-1) var(--ease-out)}
+.mx-chev{width:14px;height:14px;flex:none;fill:none;stroke:var(--mx-chev);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-1) var(--ease-out),stroke var(--dur-1) var(--ease-out)}
+/* la página actual: la raya del sol a la izquierda, sin fondo (el fondo amarillo de .menu-panel no va en estas cajas) */
+.grupo-panel .mx-lista a[aria-current="true"]{background:none;color:var(--azul-hondo);font-weight:650;border-radius:0 var(--r-control) var(--r-control) 0;box-shadow:inset 3px 0 0 var(--sol)}
+/* las tarjetas: un degradé celeste, sin moverse al pasar */
+.mx-tarj{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;gap:var(--e-2);padding:var(--e-4);border-radius:var(--r-panel);
+  background:var(--mx-tarjeta);box-shadow:var(--sombra-icono-adentro);color:var(--ink);text-decoration:none}
+.grupo-panel a.mx-tarj{display:flex;padding:var(--e-4);border-radius:var(--r-panel)}
+.grupo-panel a.mx-tarj[aria-current="true"]{background:var(--mx-tarjeta)}
 .mx-mundo{display:block;width:100%;height:auto;margin-bottom:auto}
-.mx-tarj-t{margin-top:var(--e-3);font-size:var(--t-6);line-height:var(--i-titulo);font-weight:700;color:var(--azul-hondo)}
-.mx-tarj-d{font-size:var(--t-3);line-height:var(--i-chico);color:var(--tinta-bajada)}
+.mx-rot{margin:0;font-size:var(--t-2);line-height:1.3;font-weight:600;color:var(--tinta-bajada)}
+.mx-tarj-t{margin:var(--e-2) 0 0;font-size:var(--t-5);line-height:var(--i-titulo);font-weight:700;color:var(--azul-hondo)}
+.mx-tarj-d{margin:0;font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
 .mx-partes{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-3);font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
 .mx-partes-t{flex-basis:100%}
 .mx-partes b{font-weight:650;color:var(--azul-hondo)}
-.mx-tarj .boton{align-self:flex-start;margin-top:var(--e-2);gap:var(--e-2)}
-.mx-ir-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.grupo-panel .mp-pie{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin-top:var(--e-4);padding:var(--e-4) 0 0;border-top:1px solid var(--line)}
-.grupo-panel a.mx-acc{display:flex;align-items:flex-start;gap:var(--e-4);padding:var(--e-1) var(--e-6);border-left:1px solid var(--line);border-radius:0;text-decoration:none}
+/* el botón de las tarjetas: el secundario del sitio, redondeado, en la letra del texto y sin mayúsculas */
+.boton.mx-pill{--b-tinta:var(--azul-hondo);--b-borde:var(--azul-hondo);--b-fondo:rgb(255 255 255 / .6);align-self:flex-start;min-height:32px;margin-top:var(--e-2);
+  padding:var(--e-1) var(--e-4);border-width:1.5px;border-radius:var(--r-pildora);font:650 var(--t-2)/1.2 var(--f);letter-spacing:normal;text-transform:none}
+/* como enlace, en una tarjeta que no es enlace (Provincias), le gana a las reglas generales de .menu-panel a (color, fondo y la marca amarilla) */
+.grupo-panel a.boton.mx-pill,.grupo-panel a.boton.mx-pill[aria-current="true"]{display:inline-flex;padding:var(--e-1) var(--e-4);border-radius:var(--r-pildora);color:var(--b-tinta);background:var(--b-fondo)}
+.grupo-panel a.mx-gt-a[aria-current="true"]{background:none}
+.mx-ir-ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* la fila de abajo */
+.grupo-panel .mp-pie{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin-top:var(--e-3);padding:var(--e-3) 0 0;border-top:1px solid var(--mx-linea)}
+.grupo-panel a.mx-acc{display:flex;align-items:center;gap:var(--e-3);padding:0 var(--e-4);border-left:1px solid var(--mx-linea);border-radius:0;text-decoration:none}
 .grupo-panel a.mx-acc:first-child{border-left:0;padding-left:0}
 .grupo-panel a.mx-acc[aria-current="true"]{background:none}
-.mx-acc .mx-cuad{width:44px;height:44px}
-.mx-acc .mx-li{width:22px;height:22px}
-.mx-acc-t{display:block;font-size:var(--t-4);line-height:var(--i-tarjeta);font-weight:700;color:var(--azul-hondo);transition:color var(--dur-1) var(--ease-out)}
+.mx-acc .mx-cuad{width:36px;height:36px;border-radius:var(--r-control)}
+.mx-acc .mx-li{width:21px;height:21px}
+.mx-acc-t{display:block;font-size:var(--t-3);line-height:var(--i-tarjeta);font-weight:700;color:var(--azul-hondo);transition:color var(--dur-1) var(--ease-out)}
 .mx-acc-d{display:block;margin-top:2px;font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
 @media (hover:hover){
-  .grupo-panel .mx-lista a:hover{background:var(--superficie);border-color:var(--borde-claro)}
-  .grupo-panel .mx-lista a[aria-current="true"]:hover{background:var(--celeste-suave)}
-  .mx-lista a:hover .mx-chev{transform:translateX(2px)}
-  .grupo-panel a.mx-tarj:hover{background:var(--superficie-2);transform:translateY(-2px)}
-  .mx-tarj:hover .boton{background:var(--azul);color:#fff}
+  .grupo-panel .mx-lista a:hover{background:var(--celeste-velo)}
+  .mx-lista a:hover .mx-chev{stroke:var(--azul-hondo);transform:translateX(2px)}
+  .grupo-panel a.mx-gt-a:hover{background:none;color:var(--azul);text-decoration:underline;text-decoration-color:var(--celeste);text-underline-offset:4px}
+  .mx-gt-a:hover .mx-ir-ico{opacity:1;transform:translateX(2px)}
+  .grupo-panel a.mx-tarj:hover{background:var(--mx-tarjeta-sobre)}
+  .mx-tarj:hover .mx-pill,.grupo-panel a.boton.mx-pill:hover{--b-fondo:var(--azul-hondo);--b-tinta:#fff;background:var(--azul-hondo);color:#fff}
   .grupo-panel a.mx-acc:hover{background:none}
+  .grupo-panel a.mx-acc:hover .mx-cuad{background:var(--bg)}
   .mx-acc:hover .mx-acc-t{color:var(--celeste-fuerte)}
 }
-@media (prefers-reduced-motion:reduce){.mx-chev,.mx-tarj{transition:none}.mx-lista a:hover .mx-chev,.grupo-panel a.mx-tarj:hover{transform:none}}
-/* Provincias, Historias y Herramientas en cajas (aprobados por el autor el 30 de noviembre de 2026 con las maquetas): el mismo panel, las
-   mismas cajas y la misma fila de abajo. Provincias en tres columnas (cinco regiones y "Para comparar las provincias"), con el mapa grande que
-   pinta la jurisdicción que toca el mouse o el foco (datina.js). El ícono de cada región es el mismo mapa con su región en azul */
+@media (prefers-reduced-motion:reduce){.mx-chev,.mx-gt-a .mx-ir-ico{transition:none}.mx-lista a:hover .mx-chev,.mx-gt-a:hover .mx-ir-ico{transform:none}}
+/* Provincias: tres columnas (cinco regiones, cada una con su ícono, y "Para comparar las provincias") y la tarjeta con el buscador */
 .mx-prov{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(220px,260px)}
-.mx-prov .mx-caja{grid-template-columns:40px minmax(0,1fr);gap:0 var(--e-3);padding:0 var(--e-3) var(--e-4) 0}
-.mx-prov .mx-cuad{width:40px;height:40px}
-.mx-prov .mx-gt{font-size:var(--t-5)}
-.mx-prov .mx-tarj{grid-column:4}
-/* hasta 1279 píxeles las regiones necesitan todo el ancho: el mapa grande no va (la lista y los íconos de región siguen) */
-@media (max-width:1279px){.mx-prov{grid-template-columns:repeat(3,minmax(0,1fr))}.grupo-panel .mx-prov a.mx-tarj{display:none}}
-.mx-reg{width:24px;height:40px}
-/* las copias de un <use> no toman las reglas de .mx-arg path: el color va en el <use> y lo heredan */
-.mx-reg use{fill:var(--celeste-suave-2);stroke:none}
-.mx-reg use.si{fill:var(--azul)}
+.mx-prov .mx-caja{grid-template-columns:36px minmax(0,1fr);gap:0 var(--e-2);padding:0 var(--e-3) var(--e-3) 0}
+.mx-prov .mx-cuad{width:36px;height:36px;border-radius:var(--r-control)}
+.mx-prov .mx-li{width:22px;height:22px}
+.mx-prov .mx-gt{margin-top:var(--e-2);font-size:var(--t-3)}
+.mx-prov .mx-tarj{grid-column:4;align-self:start}
+/* hasta 1279 píxeles las regiones necesitan todo el ancho: la tarjeta no va (la lista sigue) */
+@media (max-width:1279px){.mx-prov{grid-template-columns:repeat(3,minmax(0,1fr))}.grupo-panel .mx-prov .mx-tarj{display:none}}
 .mx-ban{display:flex;align-items:center;gap:var(--e-2);min-width:0}
-.mx-arg{display:block;width:132px;height:auto;margin:0 auto auto;overflow:visible}
-.mx-arg path{fill:var(--bg);stroke:var(--celeste);stroke-width:.7;transition:fill var(--dur-1) var(--ease-out)}
-.mx-arg path.on{fill:var(--sol);stroke:var(--sol-hondo)}
-.mx-herr .mx-arg use{fill:var(--celeste-suave-2);stroke:var(--bg);stroke-width:.7}
-/* Historias: dos cajas arriba, los artículos en dos columnas abajo y las respuestas a la derecha */
-.mx-hist .mx-caja:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.mx-hist .mx-caja:nth-child(1){border-right:1px solid var(--line)}
+.mx-ban .bandera{filter:saturate(.8);opacity:.9;transition:filter var(--dur-1) var(--ease-out),opacity var(--dur-1) var(--ease-out)}
+.mx-lista a:hover .bandera,.mx-lista a:focus-visible .bandera{filter:none;opacity:1}
+.mx-lista li.mx-fuera a{opacity:.28}
+.prov-filtro.mx-filtro{display:flex;align-items:center;gap:var(--e-2);margin:var(--e-1) 0 var(--e-2);padding:0 var(--e-3);min-height:40px;border-radius:var(--r-pildora);
+  background:var(--bg);box-shadow:inset 0 0 0 1px var(--borde-claro),var(--sombra-icono);color:var(--azul-hondo)}
+.prov-filtro.mx-filtro[hidden]{display:none}
+.prov-filtro.mx-filtro:focus-within{box-shadow:inset 0 0 0 2px var(--celeste-fuerte)}
+.prov-filtro.mx-filtro input{flex:1;width:auto;min-width:0;min-height:0;padding:0;border:0;outline:0;background:none;font:inherit;font-size:var(--t-3);color:var(--ink)}
+.prov-filtro.mx-filtro input::placeholder{color:var(--faint-texto)}
+/* Historias: dos cajas arriba, los artículos en dos columnas abajo y el último artículo a la derecha */
+.mx-hist .mx-caja:nth-child(-n+2){border-bottom:1px solid var(--mx-linea)}
+.mx-hist .mx-caja:nth-child(1){border-right:1px solid var(--mx-linea)}
 .mx-hist .mx-caja:nth-child(3){grid-column:1 / span 2;padding-top:var(--e-4)}
 .mx-hist .mx-caja:nth-child(3) .mx-lista{grid-template-columns:1fr 1fr;column-gap:var(--e-3)}
-.grupo-panel .mx-lista a.mx-largo{font-size:var(--t-2);line-height:var(--i-chico);padding-block:var(--e-1)}
-.mx-tarj-resp{gap:var(--e-3)}
-.mx-resp-cab{font-size:var(--t-3);font-weight:650;color:var(--azul-hondo)}
-.mx-resp{display:grid;gap:var(--e-1);padding-bottom:var(--e-3);border-bottom:1px solid var(--borde)}
-/* la respuesta entera: en la lista de Artículos se corta a dos líneas, acá perdía el año y lo que mide */
-.mx-resp .art-resp{display:block;min-height:0;overflow:visible;-webkit-line-clamp:none;font-size:var(--t-3);line-height:var(--i-chico);font-weight:650;color:var(--azul-hondo)}
-.mx-resp .art-resp:empty{display:none}
-.mx-resp-t{font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
-/* Herramientas: dos cajas de tres herramientas, cada una con su pregunta debajo del nombre */
-.mx-herr .mx-caja:nth-child(1){border-right:1px solid var(--line)}
-.grupo-panel .mx-lista a.mx-dos{padding-block:var(--e-2)}
-.mx-dos-t{display:grid;gap:2px;min-width:0}
-.mx-dos-n{font-weight:600}
+.grupo-panel .mx-lista a.mx-largo{font-size:var(--t-2);font-weight:400;line-height:var(--i-chico);padding-block:var(--e-1);color:var(--tinta-bajada)}
+/* los dos renglones de una misma fila de artículos, del mismo alto aunque uno ocupe una línea y el otro dos (1 de diciembre de 2026) */
+.mx-hist .mx-lista li{display:flex}
+.mx-hist .mx-lista li > a{flex:1}
+.mx-tarj-art .mx-tarj-t{font-size:var(--t-4);line-height:var(--i-tarjeta)}
+/* la respuesta entera: en la lista de Artículos se corta a dos líneas, acá perdía el año y lo que mide (en inglés va vacía) */
+.mx-tarj-art .art-resp{display:block;min-height:0;overflow:visible;-webkit-line-clamp:none;font-size:var(--t-2);line-height:var(--i-chico);font-weight:400;color:var(--tinta-bajada)}
+.mx-tarj-art .art-resp:empty{display:none}
+.mx-eje{padding-top:var(--e-1);border-top:1px solid var(--mx-eje);font-size:var(--t-1);line-height:1.3;color:var(--tinta-bajada)}
+/* los gráficos chicos de las tarjetas (el último artículo y V-Dem), dibujados por 03 */
+.mx-graf{display:block;width:100%;height:auto;margin-top:var(--e-2);overflow:visible}
+.mx-graf circle{fill:var(--mx-punto);stroke:var(--bg);stroke-width:1}
+.mx-graf circle.ext{fill:var(--azul-hondo)}
+.mx-graf .pais{stroke:var(--azul-hondo);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.mx-graf text{font:500 var(--t-1) var(--f);fill:var(--tinta-bajada);paint-order:stroke;stroke:var(--mx-halo);stroke-width:3px;stroke-linejoin:round}
+.mx-graf .val,.mx-graf text.val{font-weight:700;font-size:var(--t-2);fill:var(--azul-hondo)}
+.mx-serie .area{fill:var(--ic-relleno);opacity:.7}
+.mx-serie .lin{fill:none;stroke:var(--azul);stroke-width:1.6;stroke-linejoin:round}
+.mx-serie .eje{stroke:var(--mx-eje);stroke-width:1}
+.mx-serie circle.ext{fill:var(--sol);stroke:var(--azul-hondo);stroke-width:1.5}
+.mx-serie text{font-family:var(--mono)}
+.mx-serie text.val{font-family:var(--f)}
+/* Herramientas: dos cajas de tres herramientas, cada una con su ícono chico, su nombre y su pregunta */
+.mx-herr .mx-caja:nth-child(1){border-right:1px solid var(--mx-linea)}
+.grupo-panel .mx-lista a.mx-dos{justify-content:flex-start;padding-block:var(--e-1)}
+.mx-dos-t{display:grid;flex:1;gap:2px;min-width:0}
+.mx-dos-n{font-weight:650;color:var(--azul-hondo)}
 .mx-dos-d{font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada);font-weight:400}
+.mx-mini{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:var(--r-control);background:var(--mx-relieve);box-shadow:var(--sombra-icono-adentro)}
+.mx-mini .mx-li{width:19px;height:19px}
 .mp-pie{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-6);margin-top:var(--e-3);padding:var(--e-3) var(--e-3) 0;border-top:1px solid var(--line)}
 /* Provincias: el campo, las 24 jurisdicciones en cuatro columnas que se leen de arriba abajo (el orden alfabético) y abajo los atajos */
 .prov-grupo .menu-cab{padding-bottom:var(--e-1)}
@@ -460,6 +508,8 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
   border:1px solid var(--borde);border-radius:var(--r-control)}
 .prov-filtro input::placeholder{color:var(--faint-texto)}
 .prov-filtro input:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:0;border-color:var(--celeste-fuerte)}
+/* en la tarjeta del menú Provincias el anillo es el de la píldora (:focus-within): el campo no dibuja otro adentro */
+.prov-filtro.mx-filtro input:focus-visible{outline:0}
 .prov-vacio{margin:var(--e-2) 0 0;font-size:var(--t-2);color:var(--muted)}
 .prov-vacio:empty{display:none}
 .menu-panel .prov-lista{columns:4;column-gap:var(--e-2)}
