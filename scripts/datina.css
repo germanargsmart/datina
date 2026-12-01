@@ -369,40 +369,43 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
    una con su ícono de línea en un cuadrado celeste, su nombre en azul hondo y sus páginas en renglones con borde fino y › a la derecha. La
    página actual, en celeste (aria-current, de datina.js). A la derecha, la tarjeta de Rutas comerciales con el mapa del mundo y, abajo, una
    fila de cuatro accesos. Si la ventana es baja, el panel se desplaza adentro (max-height de .menu-panel) */
-.grupo-panel{width:min(var(--ancho-bloques),calc(100vw - 24px));padding:var(--e-6) var(--e-7) var(--e-4);background:var(--bg);border-color:var(--borde);border-radius:var(--r-tarjeta)}
-.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,300px);column-gap:var(--e-6)}
-.mx-caja{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 var(--e-4);align-content:start;padding:0 var(--e-6) var(--e-4) 0}
+.grupo-panel{width:min(var(--ancho-bloques),calc(100vw - 24px));padding:var(--e-4) var(--e-6) var(--e-3);background:var(--bg);border-color:var(--borde);border-radius:var(--r-tarjeta)}
+/* 1 de diciembre de 2026, pedido del autor ("siento que todo está demasiado grande"): letras, íconos, cajas y espacios un paso más chicos
+   (los nombres de los grupos de 24 a 20 píxeles, los cuadrados de 48 a 36, los renglones de 32 a 28 de alto). Los cuatro paneles pasan de
+   610 a 680 píxeles de alto a 510 a 600, y entran sin desplazarse en una notebook de 1366 x 768 */
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(230px,260px);column-gap:var(--e-6)}
+.mx-caja{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 var(--e-3);align-content:start;padding:0 var(--e-4) var(--e-3) 0}
 .mx-temas .mx-caja:nth-child(odd){border-right:1px solid var(--line)}
 .mx-temas .mx-caja:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.mx-temas .mx-caja:nth-child(n+3){padding-top:var(--e-4)}
-.mx-cuad{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-icono);background:var(--celeste-suave);color:var(--azul)}
-.mx-li{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.mx-gt{margin:var(--e-1) 0 var(--e-3);font-size:var(--t-6);line-height:var(--i-titulo);font-weight:700;letter-spacing:-.005em;color:var(--azul-hondo)}
+.mx-temas .mx-caja:nth-child(n+3){padding-top:var(--e-3)}
+.mx-cuad{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-interno);background:var(--celeste-suave);color:var(--azul)}
+.mx-li{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mx-gt{margin:var(--e-2) 0 var(--e-2);font-size:var(--t-5);line-height:var(--i-titulo);font-weight:700;letter-spacing:-.005em;color:var(--azul-hondo)}
 .mx-lista{display:grid;gap:var(--e-1);margin:0;padding:0;list-style:none}
-.grupo-panel .mx-lista a{display:flex;align-items:center;justify-content:space-between;gap:var(--e-3);min-height:32px;padding:var(--e-1) var(--e-3);
+.grupo-panel .mx-lista a{display:flex;align-items:center;justify-content:space-between;gap:var(--e-3);min-height:28px;padding:2px var(--e-3);
   border:1px solid var(--line);border-radius:var(--r-control);background:var(--bg);font-size:var(--t-3);font-weight:500;line-height:1.25;color:var(--ink);text-decoration:none;
   transition:background-color var(--dur-1) var(--ease-out),border-color var(--dur-1) var(--ease-out)}
-.mx-chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--azul-hondo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-1) var(--ease-out)}
+.mx-chev{width:14px;height:14px;flex:none;fill:none;stroke:var(--azul-hondo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-1) var(--ease-out)}
 .grupo-panel .mx-lista a[aria-current="true"]{background:var(--celeste-suave);border-color:var(--celeste-suave);color:var(--azul-hondo);font-weight:650}
-.mx-tarj{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;gap:var(--e-2);padding:var(--e-4) var(--e-6) var(--e-6);border-radius:var(--r-tarjeta);
+.mx-tarj{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;gap:var(--e-2);padding:var(--e-4);border-radius:var(--r-tarjeta);
   background:var(--superficie-2);color:var(--ink);text-decoration:none;transition:transform var(--dur-2) var(--ease-out)}
-.grupo-panel a.mx-tarj{display:flex;padding:var(--e-4) var(--e-6) var(--e-6);border-radius:var(--r-tarjeta)}
+.grupo-panel a.mx-tarj{display:flex;padding:var(--e-4);border-radius:var(--r-tarjeta)}
 .grupo-panel a.mx-tarj[aria-current="true"]{background:var(--superficie-2)}
 .mx-mundo{display:block;width:100%;height:auto;margin-bottom:auto}
-.mx-tarj-t{margin-top:var(--e-3);font-size:var(--t-6);line-height:var(--i-titulo);font-weight:700;color:var(--azul-hondo)}
-.mx-tarj-d{font-size:var(--t-3);line-height:var(--i-chico);color:var(--tinta-bajada)}
+.mx-tarj-t{margin-top:var(--e-2);font-size:var(--t-5);line-height:var(--i-titulo);font-weight:700;color:var(--azul-hondo)}
+.mx-tarj-d{font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
 .mx-partes{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-3);font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
 .mx-partes-t{flex-basis:100%}
 .mx-partes b{font-weight:650;color:var(--azul-hondo)}
-.mx-tarj .boton{align-self:flex-start;margin-top:var(--e-2);gap:var(--e-2)}
-.mx-ir-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.grupo-panel .mp-pie{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin-top:var(--e-4);padding:var(--e-4) 0 0;border-top:1px solid var(--line)}
-.grupo-panel a.mx-acc{display:flex;align-items:flex-start;gap:var(--e-4);padding:var(--e-1) var(--e-6);border-left:1px solid var(--line);border-radius:0;text-decoration:none}
+.mx-tarj .boton{align-self:flex-start;min-height:32px;margin-top:var(--e-1);gap:var(--e-2)}
+.mx-ir-ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grupo-panel .mp-pie{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin-top:var(--e-3);padding:var(--e-3) 0 0;border-top:1px solid var(--line)}
+.grupo-panel a.mx-acc{display:flex;align-items:flex-start;gap:var(--e-3);padding:0 var(--e-4);border-left:1px solid var(--line);border-radius:0;text-decoration:none}
 .grupo-panel a.mx-acc:first-child{border-left:0;padding-left:0}
 .grupo-panel a.mx-acc[aria-current="true"]{background:none}
-.mx-acc .mx-cuad{width:44px;height:44px}
-.mx-acc .mx-li{width:22px;height:22px}
-.mx-acc-t{display:block;font-size:var(--t-4);line-height:var(--i-tarjeta);font-weight:700;color:var(--azul-hondo);transition:color var(--dur-1) var(--ease-out)}
+.mx-acc .mx-cuad{width:32px;height:32px}
+.mx-acc .mx-li{width:18px;height:18px}
+.mx-acc-t{display:block;font-size:var(--t-3);line-height:var(--i-tarjeta);font-weight:700;color:var(--azul-hondo);transition:color var(--dur-1) var(--ease-out)}
 .mx-acc-d{display:block;margin-top:2px;font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
 @media (hover:hover){
   .grupo-panel .mx-lista a:hover{background:var(--superficie);border-color:var(--borde-claro)}
@@ -418,13 +421,13 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
    mismas cajas y la misma fila de abajo. Provincias en tres columnas (cinco regiones y "Para comparar las provincias"), con el mapa grande que
    pinta la jurisdicción que toca el mouse o el foco (datina.js). El ícono de cada región es el mismo mapa con su región en azul */
 .mx-prov{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(220px,260px)}
-.mx-prov .mx-caja{grid-template-columns:40px minmax(0,1fr);gap:0 var(--e-3);padding:0 var(--e-3) var(--e-4) 0}
-.mx-prov .mx-cuad{width:40px;height:40px}
-.mx-prov .mx-gt{font-size:var(--t-5)}
+.mx-prov .mx-caja{grid-template-columns:32px minmax(0,1fr);gap:0 var(--e-2);padding:0 var(--e-3) var(--e-3) 0}
+.mx-prov .mx-cuad{width:32px;height:32px}
+.mx-prov .mx-gt{margin-top:var(--e-1);font-size:var(--t-4)}
 .mx-prov .mx-tarj{grid-column:4}
 /* hasta 1279 píxeles las regiones necesitan todo el ancho: el mapa grande no va (la lista y los íconos de región siguen) */
 @media (max-width:1279px){.mx-prov{grid-template-columns:repeat(3,minmax(0,1fr))}.grupo-panel .mx-prov a.mx-tarj{display:none}}
-.mx-reg{width:24px;height:40px}
+.mx-reg{width:20px;height:32px}
 /* las copias de un <use> no toman las reglas de .mx-arg path: el color va en el <use> y lo heredan */
 .mx-reg use{fill:var(--celeste-suave-2);stroke:none}
 .mx-reg use.si{fill:var(--azul)}
