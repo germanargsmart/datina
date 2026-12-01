@@ -6018,7 +6018,8 @@ document.querySelectorAll(".grupo-btn").forEach(b => b.setAttribute("aria-curren
     tarj.setAttribute("href", a ? a.getAttribute("href") : ir);
   };
   const enlaces = [...panel.querySelectorAll("a[data-cod]")];
-  enlaces.forEach(a => { a.addEventListener("pointerenter", () => marcar(a)); a.addEventListener("focus", () => marcar(a)); });
+  // con el foco, solo si es del teclado: al abrir el menú el foco cae en el primer renglón y el mapa no tiene que arrancar en CABA
+  enlaces.forEach(a => { a.addEventListener("pointerenter", () => marcar(a)); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) marcar(a); }); });
   tarj.querySelectorAll("path").forEach(p => p.addEventListener("pointerenter", () => marcar(enlaces.find(a => a.dataset.cod === p.dataset.cod))));
   panel.querySelector(".mx").addEventListener("pointerleave", () => marcar(null));
 })();

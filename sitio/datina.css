@@ -422,6 +422,8 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .mx-prov .mx-cuad{width:40px;height:40px}
 .mx-prov .mx-gt{font-size:var(--t-5)}
 .mx-prov .mx-tarj{grid-column:4}
+/* hasta 1279 píxeles las regiones necesitan todo el ancho: el mapa grande no va (la lista y los íconos de región siguen) */
+@media (max-width:1279px){.mx-prov{grid-template-columns:repeat(3,minmax(0,1fr))}.grupo-panel .mx-prov a.mx-tarj{display:none}}
 .mx-reg{width:24px;height:40px}
 /* las copias de un <use> no toman las reglas de .mx-arg path: el color va en el <use> y lo heredan */
 .mx-reg use{fill:var(--celeste-suave-2);stroke:none}
@@ -440,7 +442,8 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .mx-tarj-resp{gap:var(--e-3)}
 .mx-resp-cab{font-size:var(--t-3);font-weight:650;color:var(--azul-hondo)}
 .mx-resp{display:grid;gap:var(--e-1);padding-bottom:var(--e-3);border-bottom:1px solid var(--borde)}
-.mx-resp .art-resp{font-size:var(--t-4);line-height:var(--i-tarjeta);font-weight:650;color:var(--azul-hondo)}
+/* la respuesta entera: en la lista de Artículos se corta a dos líneas, acá perdía el año y lo que mide */
+.mx-resp .art-resp{display:block;min-height:0;overflow:visible;-webkit-line-clamp:none;font-size:var(--t-3);line-height:var(--i-chico);font-weight:650;color:var(--azul-hondo)}
 .mx-resp .art-resp:empty{display:none}
 .mx-resp-t{font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
 /* Herramientas: dos cajas de tres herramientas, cada una con su pregunta debajo del nombre */

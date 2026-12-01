@@ -4965,7 +4965,7 @@ nombre.textContent = a ? a.textContent.trim() : base;
 tarj.setAttribute("href", a ? a.getAttribute("href") : ir);
 };
 const enlaces = [...panel.querySelectorAll("a[data-cod]")];
-enlaces.forEach(a => { a.addEventListener("pointerenter", () => marcar(a)); a.addEventListener("focus", () => marcar(a)); });
+enlaces.forEach(a => { a.addEventListener("pointerenter", () => marcar(a)); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) marcar(a); }); });
 tarj.querySelectorAll("path").forEach(p => p.addEventListener("pointerenter", () => marcar(enlaces.find(a => a.dataset.cod === p.dataset.cod))));
 panel.querySelector(".mx").addEventListener("pointerleave", () => marcar(null));
 })();

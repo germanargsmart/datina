@@ -603,6 +603,8 @@ def _resto(h, pid, conf, T, cruda, viejos):
     if faltan:
         raise FallaIngles(f"{pid}: textos sin inglés fuera de las fichas ({len(faltan)}): " + "; ".join(faltan[:80]) +
                           ' (van en "comun" de textos.json, o en "textos" de la página con su huella: python scripts/ingles.py --pagina ' + pid + ")")
+    # las partes de los destinos de Rutas en el menú Temas (menús en cajas, 30 de noviembre de 2026): 03 las escribe con coma decimal
+    cuerpo = re.sub(r'<span class="mx-partes">.*?</span></span>', lambda m: re.sub(r"<b>(\d+),(\d)%</b>", r"<b>\1.\2%</b>", m[0]), cuerpo, flags=re.S)
     cuerpo = re.sub(r"<\x00(\d+)\x00>", lambda m: guardado[int(m[1])], cuerpo)
     return cabeza + cuerpo
 

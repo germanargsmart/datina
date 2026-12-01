@@ -32,8 +32,9 @@ Pedido del autor: "portadas" de cada menú con las características de una refer
 - **Herramientas:** "Mapas" (Elecciones por mesa, Rutas comerciales, Migración interna) y "Encuestas y cruces" (Salud democrática, Mapa de creencias, Cruces), cada una con la pregunta de su página, la tarjeta de Elecciones por mesa con el mapa y abajo el Catálogo, Ordenar las 24 y Departamentos.
 - Cada tema va una sola vez en los menús (`prueba_navegacion.py`): por eso el Diagnóstico educativo no está en la fila de Herramientas. Las herramientas sí se repiten entre menús.
 - El menú del celular ("Menú") no cambió en este paso.
+- El mapa de Provincias sigue al mouse y al foco del teclado, no al foco que pone el menú al abrirse (arranca en "Las 24 jurisdicciones"). En inglés, las partes de los destinos de Rutas van con punto decimal (`ingles.py`).
 - Contra lo decidido antes y por pedido del autor: vuelven los íconos (el 28/11 los había llamado "emojis") y las flechas ›.
-- Alto: Temas 664 píxeles, Provincias 676, Historias 657, Herramientas 612. En 1366 x 768 entran enteros. En 1081 x 768, Historias se desplaza adentro (alto máximo de `.menu-panel`).
+- Alto: Temas 664 píxeles, Provincias 676, Historias 672, Herramientas 612. Con una ventana de 768 de alto sin el marco del navegador entran enteros. Con menos (1366 x 650, medido), el panel se desplaza adentro (alto máximo de `.menu-panel`). Hasta 1279 píxeles de ancho Provincias va sin el mapa grande, en tres columnas: con cuatro, los nombres de dos palabras partían en dos renglones.
 
 ## Menú Temas (28 de noviembre de 2026, reemplazado por los menús en cajas del 30 de noviembre)
 
