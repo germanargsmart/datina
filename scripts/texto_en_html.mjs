@@ -192,5 +192,15 @@ for (const f of PAGINAS) {
   }
   writeFileSync(join(SITIO, f), h);
 }
+// la 404 no se abre en Chrome, pero lleva los mismos menús de la barra: el menú Historias en cajas (30 de noviembre de 2026) tiene respuestas de
+// artículos (span.art-resp), que van escritas igual que en las demás páginas
+if (!EN) {
+  const f404 = CARPETA + "404.html";
+  try {
+    const h = leer(f404).replace(/<span class="art-resp" data-art="(a-[\w-]+)"><\/span>/g, (_, id) =>
+      ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`);
+    writeFileSync(join(SITIO, f404), h);
+  } catch (err) { if (err.code !== "ENOENT") throw err; }
+}
 console.log(`Texto en el HTML${EN ? " (inglés)" : ""}: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados y ${nProv} secciones de las provincias. ` +
   `De los artículos (calculado en ${conArts.length} páginas): ${nPortada} portada, ${nResp} respuestas y ${nPies} pies de fichas.`);
