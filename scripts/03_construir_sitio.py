@@ -267,7 +267,7 @@ FRECUENCIA = {
     # Naturaleza
     "f-protegida": "anio", "f-parques": "anio", "f-visitas": "mes", "f-especies": "anio", "f-pesca": "anio",
     "f-pesca-rio": "anio",
-    "f-soja": "anio", "f-cobertura-suelo": "anio", "f-emisiones": "anio",
+    "f-soja": "anio", "f-cobertura-suelo": "anio", "f-emisiones": "inventario",
     # las cumbres más altas: la tabla del IGN y el relieve los arma scripts/cumbres_relieve.py, fuera de la descarga del día 5
     "f-cumbres": "a_mano",
     # Curiosidades
@@ -290,7 +290,6 @@ DEMORA_HABITUAL = {
     "f-sectores-empleo": 1,        # el mismo dato, todas las secciones (3 de noviembre de 2026)
     "f-vacunas": 6,                # la cobertura de 2024 se publicó en abril de 2026 (16 meses)
     "f-deuda-provincias": 2,       # el stock al 30 de junio de 2026 estaba publicado en octubre de 2026 (4 meses)
-    "f-emisiones": 30,             # el inventario de gases sale cada dos años: el de 2022 se publicó en marzo de 2025 (1 de diciembre de 2026)
 }
 SIN_FRESCURA = {
     "f-parques": "el año de la descripción es el de creación del último parque, no el del dato",

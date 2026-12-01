@@ -4204,6 +4204,22 @@
     ]
    },
    {
+    "titulo": "El inventario de gases de efecto invernadero",
+    "texto": "El Inventario Nacional de Gases de Efecto Invernadero estima las emisiones del país con las directrices del Panel Intergubernamental sobre Cambio Climático (IPCC). Suma el dióxido de carbono, el metano, el óxido nitroso y los gases fluorados, y cada uno se pasa a CO₂ equivalente: la cantidad de dióxido de carbono que calentaría lo mismo en cien años. Son emisiones netas: el uso de la tierra resta lo que absorben los bosques y los suelos. La desagregación por jurisdicción pone cada emisión donde ocurre, con los datos que se pueden ubicar: una central eléctrica cuenta en la provincia donde está, aunque la electricidad se use en otra. Lo que no se puede ubicar, o es del Estado nacional, queda sin asignar a ninguna provincia.",
+    "fuentes": [
+     {
+      "nombre": "Subsecretaría de Ambiente, Asignación del INGEI por jurisdicción (metodología)",
+      "url": "https://inventariogei.ambiente.gob.ar/files/Metodologia_INGEI_por_jurisdiccion-new.pdf",
+      "cita": "Si el dato de base no se encontraba desagregado y/o correspondía a la jurisdicción del Estado nacional, las emisiones han sido asignadas dentro de \"0_Sin Asignar\"."
+     },
+     {
+      "nombre": "Subsecretaría de Ambiente, Asignación del INGEI por jurisdicción (metodología)",
+      "url": "https://inventariogei.ambiente.gob.ar/files/Metodologia_INGEI_por_jurisdiccion-new.pdf",
+      "cita": "Se realizó una identificación de centrales por jurisdicción para asignar los consumos."
+     }
+    ]
+   },
+   {
     "titulo": "Qué es el Tratado Antártico",
     "texto": "Lo firmaron doce países en Washington el 1 de diciembre de 1959 y empezó a regir el 23 de junio de 1961. Dice que la Antártida se usa solo con fines pacíficos y que hay libertad para investigar. El artículo IV congela los reclamos territoriales: el Tratado no implica renunciar a un reclamo ni reconocerlo, lo que se haga mientras esté en vigor no sirve para afirmarlo ni para negarlo, y no se admiten reclamos nuevos ni ampliaciones. El Protocolo de protección del medio ambiente, firmado en Madrid en 1991 y vigente desde 1998, prohíbe la actividad minera salvo la investigación científica. No vence en 2048, como a veces se dice: desde ese año, una parte consultiva puede pedir una conferencia para revisarlo. La Secretaría del Tratado funciona en Buenos Aires desde 2004.",
     "fuentes": [

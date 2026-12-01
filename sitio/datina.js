@@ -1271,7 +1271,9 @@ clima: (cu.cl_fin === cu.cl_max_anio ? "" : `En ${cu.cl_fin}, la temperatura med
 emisiones: `La energía explica el ${pct(GEI.sector_pct.energia)} de las emisiones del país, la agricultura y la ganadería el ${pct(GEI.sector_pct.agro)} y el uso ` +
 `de la tierra el ${pct(GEI.sector_pct.tierra)}. Por habitante, las provincias que más emitieron en ${GEI.anio} fueron ${GEI.top[0][0]}, con ` +
 `${n1(GEI.top[0][1])} toneladas, sobre todo por ${GEI_FRASE[GEI.top[0][2]]}, ${GEI.top[1][0]} (${n1(GEI.top[1][1])}) ${yE(GEI.top[2][0])} ` +
-`(${n1(GEI.top[2][1])}), y las que menos, ${GEI.bajo[0][0]} (${n1(GEI.bajo[0][1])}) ${yE(GEI.bajo[1][0])} (${n1(GEI.bajo[1][1])}).`,
+`(${n1(GEI.top[2][1])}), y las que menos, ${GEI.bajo[0][0]} (${n1(GEI.bajo[0][1])}) ${yE(GEI.bajo[1][0])} (${n1(GEI.bajo[1][1])}). Cada emisión ` +
+`cuenta donde ocurre: el petróleo y el gas, donde se extraen, y la electricidad, donde se genera. La línea del país incluye el ` +
+`${pct(GEI.sin_pct)} que no se asigna a ninguna provincia.`,
 pesca: `En ${pe.anio}, las especies más desembarcadas en los puertos del país fueron ${pe.top[0].toLowerCase()} (${n0(pe.top_t[0])} toneladas), ${pe.top[1].toLowerCase()} (${n0(pe.top_t[1])}) ${yE(pe.top[2].toLowerCase())} (${n0(pe.top_t[2])}). La primera representó el ${pct(pe.top_pct)} del total.`,
 "pesca-rio": `En ${pe.rio_anio}, la pesca comercial en ríos y lagunas registró ${n0(pe.rio_total)} toneladas. Las capturas se concentraron en ${lista(pe.rio_provs)}, sobre todo en ${pe.rio_prov_top} (${pct(pe.rio_prov_top_pct)}). ` +
 `Solo cuentan las provincias que informan datos, y no entran la pesca deportiva ni la de subsistencia.`,
