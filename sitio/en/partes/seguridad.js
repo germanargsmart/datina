@@ -2,24 +2,25 @@
 const {nom, lista, val, frente, Mayus, de24} = EN;
 const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 const masMenos = (v, mas, menos) => `${pct(Math.abs(v))} ${v < 0 ? menos : mas}`;
-const deDia = t => t === "CABA" ? " Buenos Aires City takes in many people every day who live in other jurisdictions, but the rate is calculated " +
-"only with the people who live there." : "";
-const CORTO = {"Other crimes against property": "Other property crimes", "Negligent injuries in road crashes": "Road crash injuries",
-"Violations of the drug law": "Drug law violations", "Crimes under other special laws": "Other special laws",
-"Crimes against public administration": "Public administration", "Other crimes against persons": "Other against persons",
-"Other crimes against sexual integrity": "Other sexual offenses", "Sexual abuse with penetration": "Sexual abuse (penetration)",
-"Crimes against public safety": "Public safety", "Other crimes against liberty": "Other against liberty",
-"Negligent injuries in other incidents": "Other negligent injuries", "Attempted intentional homicide": "Attempted homicide",
-"Deaths in road crashes": "Road crash deaths"};
+const deDia = t => t === "CABA" ? " Many people who live in other jurisdictions come into Buenos Aires City every day, but the rate is " +
+"calculated on its residents only." : "";
+const CORTO = {"Other crimes against property": "Other property crimes", "Negligent injuries in traffic crashes": "Traffic crash injuries",
+"Drug law violations": "Drug law violations", "Crimes under other special laws": "Other special laws",
+"Crimes against public administration": "Public administration", "Other crimes against persons": "Other vs. persons",
+"Other sexual offenses": "Other sexual offenses", "Sexual assault with penetration": "Sexual assault (penetration)",
+"Crimes against public safety": "Public safety crimes", "Other crimes against liberty": "Other vs. liberty",
+"Negligent injuries in other incidents": "Other negligent injuries", "Attempted intentional homicides": "Attempted homicides",
+"Traffic deaths": "Traffic deaths"};
 EN.anotar("LEAD", () => {
 const SG = R.seguridad;
 return {
 delitos: v => {
 const t = SG.total_tasa / SG.total_tasa_ant * 100 - 100;
 if (v === "serie") return `From ${SG.anio_ini} through ${SG.anio}, the national robbery rate was highest in ${SG.robos_max_anio}, at ` +
-`${n0(SG.robos_max)} per 100,000 residents, and in ${SG.anio} it was ${n0(SG.robos)}. Theft went from ${n0(SG.hurtos_ini)} in ` +
-`${SG.anio_ini} to ${n0(SG.hurtos)} in ${SG.anio}. Online fraud, which the SNIC has counted separately since ${SG.estafas_ini}, went ` +
-`from ${n0(SG.estafas_tasa_ini)} to ${n0(SG.estafas_tasa)} per 100,000 residents.`;
+`${n0(SG.robos_max)} per 100,000 residents, and in ${SG.anio} it was ${n0(SG.robos)}. The theft rate went from ${n0(SG.hurtos_ini)} in ` +
+`${SG.anio_ini} to ${n0(SG.hurtos)} in ${SG.anio}. Online fraud, which the National Criminal Information System (SNIC) has counted ` +
+`separately since ${SG.estafas_ini}, went from ${n0(SG.estafas_tasa_ini)} in ${SG.estafas_ini} to ${n0(SG.estafas_tasa)} in ${SG.anio} ` +
+`per 100,000 residents.`;
 return `In ${SG.anio}, police and security forces recorded ${n0(SG.total)} crimes nationwide. The rate per 100,000 residents was ` +
 `${masMenos(t, "higher", "lower")} than in ${SG.anio - 1}. The most frequent, as a share of the total, were ` +
 `${lista(SG.tipos.map(([d, , p]) => `${low(val(d))} (${pct(p)})`))}.`;
@@ -27,13 +28,13 @@ return `In ${SG.anio}, police and security forces recorded ${n0(SG.total)} crime
 robos: v => {
 const r = SG.robos / SG.robos_ant * 100 - 100, h = SG.hurtos / SG.hurtos_ant * 100 - 100;
 if (v === "serie") return `From ${SG.anio_ini} through ${SG.anio}, the national robbery rate was highest in ${SG.robos_max_anio}, at ` +
-`${n0(SG.robos_max)} per 100,000 residents. In ${SG.anio} it was ${n0(SG.robos)}, and the theft rate ${n0(SG.hurtos)} (in ` +
-`${SG.anio_ini}, ${n0(SG.robos_ini)} and ${n0(SG.hurtos_ini)}).`;
-if (v === "hurtos") return `In ${SG.anio}, ${n0(SG.hurtos)} thefts per 100,000 residents were recorded nationwide, ` +
+`${n0(SG.robos_max)} per 100,000 residents. In ${SG.anio} the robbery rate was ${n0(SG.robos)} and the theft rate ${n0(SG.hurtos)}, ` +
+`compared with ${n0(SG.robos_ini)} and ${n0(SG.hurtos_ini)} in ${SG.anio_ini}.`;
+if (v === "hurtos") return `Police and security forces recorded ${n0(SG.hurtos)} thefts per 100,000 residents nationwide in ${SG.anio}, ` +
 `${masMenos(h, "more", "fewer")} than in ${SG.anio - 1}. The highest rate was in ${nom(SG.hurtos_top[0])}, at ` +
 `${n0(SG.hurtos_top[1])}${frente(SG.hurtos_top[1], SG.hurtos)}, and the lowest in ${nom(SG.hurtos_bajo[0])}, at ` +
 `${n0(SG.hurtos_bajo[1])}${frente(SG.hurtos_bajo[1], SG.hurtos)}.${deDia(SG.hurtos_top[0])}`;
-return `In ${SG.anio}, the national robbery rate ${r < 0 ? "fell" : "rose"} ${pct(Math.abs(r))} from ${SG.anio - 1}. It fell ` +
+return `In ${SG.anio}, the national robbery rate ${r < 0 ? "fell" : "rose"} ${pct(Math.abs(r))} from ${SG.anio - 1}. The rate fell ` +
 `${de24(SG.n_robos_bajan)}. The highest rate was in ${nom(SG.robos_top[0])}, at ${n0(SG.robos_top[1])}` +
 `${frente(SG.robos_top[1], SG.robos)}, and the lowest in ${nom(SG.robos_bajo[0])}, at ${n0(SG.robos_bajo[1])}` +
 `${frente(SG.robos_bajo[1], SG.robos)}.${deDia(SG.robos_top[0])}`;
@@ -42,8 +43,8 @@ homicidios: v => {
 if (v === "serie") return `From ${SG.anio_ini} through ${SG.anio}, the national rate of victims of intentional homicide was highest in ` +
 `${SG.hom_max_anio}, at ${n1(SG.hom_max)} per 100,000 residents. In ${SG.anio_ini} it was ${n1(SG.hom_ini)}` +
 (SG.hom_min_anio === SG.anio ? `, and the ${SG.anio} rate is the lowest in the series.` : `, and in ${SG.anio}, ${n1(SG.hom_tasa)}.`);
-return `In ${SG.anio}, ${n0(SG.hom_victimas)} people were victims of intentional homicide nationwide` +
-(SG.hom_min_anio === SG.anio ? `, and the rate was the lowest since ${SG.anio_ini}` : "") + `. Men made up ${pct(SG.hom_varones)} ` +
+return `There were ${n0(SG.hom_victimas)} victims of intentional homicide nationwide in ${SG.anio}` +
+(SG.hom_min_anio === SG.anio ? `, the lowest rate of any year from ${SG.anio_ini} through ${SG.anio}` : "") + `. Men made up ${pct(SG.hom_varones)} ` +
 `of the victims. From ${SG.hom3_desde} through ${SG.anio}, the country averaged ${n1(SG.hom3_pais)} victims per 100,000 residents a ` +
 `year. The highest rate was in ${nom(SG.hom3_top[0])}, at ${n1(SG.hom3_top[1])}${frente(SG.hom3_top[1], SG.hom3_pais)}, and the ` +
 `lowest in ${nom(SG.hom3_bajo[0])}, at ${n1(SG.hom3_bajo[1])}${frente(SG.hom3_bajo[1], SG.hom3_pais)}.`;
@@ -51,22 +52,22 @@ return `In ${SG.anio}, ${n0(SG.hom_victimas)} people were victims of intentional
 carceles: v => {
 if (v === "prov") return `As of December 31, ${SG.sn_anio}, the highest rate among the provincial prison services was in ` +
 `${nom(SG.sn_top[0])}, with ${n0(SG.sn_top[1])} people deprived of liberty per 100,000 residents of the province, and the lowest in ` +
-`${nom(SG.sn_bajo[0])}, with ${n0(SG.sn_bajo[1])}. Federal Penitentiary Service prisons, which are counted separately, held ` +
+`${nom(SG.sn_bajo[0])}, with ${n0(SG.sn_bajo[1])}. Federal Penitentiary Service prisons, which are not assigned to any province, held ` +
 `${n0(SG.sn_spf)} people. Buenos Aires City does not have its own prison service. People held in police stations or under house ` +
 `arrest are not counted.`;
-return `As of December 31, ${SG.sn_anio}, ${n0(SG.sn_personas)} people were deprived of liberty in the country's prisons. In ` +
-`${SG.sn_ini} there were ${n0(SG.sn_personas_ini)}, ${n0(SG.sn_tasa_ini)} per 100,000 residents. Of the total, ${pct(SG.sn_condenados)} ` +
-`had been convicted. The rest were awaiting trial, with their cases still open, or in another situation. People held in police ` +
-`stations or under house arrest are not counted.`;
+return `The country's prisons held ${n0(SG.sn_personas)} people deprived of liberty as of December 31, ${SG.sn_anio}. In ` +
+`${SG.sn_ini} there were ${n0(SG.sn_personas_ini)}, or ${n0(SG.sn_tasa_ini)} per 100,000 residents. Of the total, ` +
+`${pct(SG.sn_condenados)} had been convicted. The rest had been charged and their cases were still open, or were in another ` +
+`situation. People held in police stations or under house arrest are not counted.`;
 },
 "sin-condena": v => {
-if (v === "serie") return `In ${SG.sn_ini}, ${pct(SG.sn_sin_ini)} of the people deprived of liberty in the country's prisons had not ` +
-`been convicted. In ${SG.sn_anio} the share was ${pct(SG.sn_sin)}${SG.sn_sin < 50 ? ", so most had been convicted" : ""}. In the ` +
-`Federal Penitentiary Service, it was ${pct(SG.sn_sin_spf)}.`;
+if (v === "serie") return `The share of people deprived of liberty in the country's prisons who had not been convicted was ` +
+`${pct(SG.sn_sin_ini)} in ${SG.sn_ini} and ${pct(SG.sn_sin)} in ${SG.sn_anio}${SG.sn_sin < 50 ? ", so most had been convicted" : ""}. ` +
+`In the Federal Penitentiary Service, it was ${pct(SG.sn_sin_spf)}.`;
 return `As of December 31, ${SG.sn_anio}, ` + (SG.sn_sin_mitad ? `in ${SG.sn_sin_mitad} of the ${SG.sn_n_prov} provincial prison ` +
 `services, more than half of the people held had not been convicted. ` : `in none of the ${SG.sn_n_prov} provincial prison services ` +
-`had more than half of the people held not been convicted. `) +
-`The highest share was in ${nom(SG.sn_sin_top[0])}, ${pct(SG.sn_sin_top[1])}, and the lowest in ${nom(SG.sn_sin_bajo[0])}, ` +
+`were more than half of the people held without a conviction. `) +
+`The highest share was in ${nom(SG.sn_sin_top[0])}, at ${pct(SG.sn_sin_top[1])}, and the lowest in ${nom(SG.sn_sin_bajo[0])}, at ` +
 `${pct(SG.sn_sin_bajo[1])}. In the Federal Penitentiary Service, which is counted separately, it was ${pct(SG.sn_sin_spf)}. The share ` +
 `also depends on where each province holds people awaiting trial: those held in a police station are not counted, so a low share does ` +
 `not by itself mean that fewer people are held without a conviction.`;
@@ -80,24 +81,25 @@ EN.notas({
 `some provinces by the prosecutor's office, in their first reports: crimes that no one reports or detects are not included, and some of ` +
 `those recorded may not be confirmed later. Each incident counts as one crime. The total adds up all types of crime except minor ` +
 `offenses, and the chart shows the 14 most frequent (the table has all of them). Rates per 100,000 residents use the population ` +
-`projections of INDEC (National Institute of Statistics and Censuses) in force at each time (since 2022, based on the 2022 census). ` +
-`From 2009 through 2013, the SNIC completed the national total because data for Buenos Aires Province and Córdoba are missing.`,
+`projections of INDEC (National Institute of Statistics and Censuses) in use at the time (since 2022, based on the 2022 census). ` +
+`From 2009 through 2013, the SNIC filled in the national total because data for Buenos Aires Province and Córdoba are missing.`,
 "robos-nota": `Incidents recorded by police and security forces, per 100,000 residents. Robbery is taking something that belongs to ` +
-`someone else with force against things or violence against people, and theft is doing so without force or violence. Robberies do not ` +
+`someone else with force on property or violence against people, and theft is doing so without force or violence. Robberies do not ` +
 `include attempts or aggravated robberies resulting in injury or death, which the National Criminal Information System (SNIC) counts ` +
 `separately. Differences between provinces also depend on how much is reported and on how each force records incidents.`,
 "homicidios-nota": `Victims of intentional homicide recorded by police and security forces. A homicide is intentional when someone ` +
 `takes another person's life on purpose. By province, the rate adds up the victims from ${SG.hom3_desde} through ${SG.anio} and divides ` +
 `them by the population for those years from INDEC (National Institute of Statistics and Censuses), because where there are few cases ` +
-`the rate for a single year changes a lot. Deaths in road crashes and femicides are in the deaths chart on the Health page.`,
-"sin-condena-nota": `Without a conviction means the person was awaiting trial, with the case still open, or in another legal situation. ` +
-`Each province is its own prison service: Buenos Aires City does not have one, and the Federal Penitentiary Service is counted ` +
-`separately. The national line adds them all up, including the federal service. People held in police stations or under house arrest ` +
+`the rate for a single year changes a lot. Traffic deaths and femicides are in the deaths chart on the Health page.`,
+"sin-condena-nota": `“Without a conviction” means the person had been charged and the case was still open, or was in another legal ` +
+`situation. Each province's figure covers its own prison service: Buenos Aires City does not have one, and the Federal Penitentiary ` +
+`Service is counted separately. The national line adds them all up, including the federal service. People held in police stations or under house arrest ` +
 `are not counted.`,
 "carceles-nota": `A census of the people held in prisons on December 31 of each year. It does not include people held in police ` +
 `stations or under house arrest. By province, each provincial prison service is measured against the population of its province ` +
 `projected by INDEC (National Institute of Statistics and Censuses) for the same year: federal prisons are counted separately, and a ` +
-`prison may hold people detained by the courts of another province. The national figure uses the population the SNIC uses. The jump in ` +
+`prison may hold people detained by the courts of another province. The national rate uses the population figures of the National ` +
+`Criminal Information System (SNIC). The jump in ` +
 `2004 comes from that year's figure for Buenos Aires Province, much higher than in the years around it.`,
 });
 EN.textos("seguridad", {
@@ -122,7 +124,8 @@ carcelesProv: fp => ` ${nom(fp.territorio)} had ${n0(fp.tasa)} per 100,000 resid
 `of them convicted.`,
 carcelesTip: d => `<b>${d.territorio}</b><br>${n0(d.personas)} people in the provincial prison service as of December 31, ${SG.sn_anio}<br>` +
 `${n0(d.tasa)} per 100,000 residents<br>${pct(d.pct_condenados)} convicted`,
-sinCondenaProv: fp => ` In ${nom(fp.territorio)}, ${pct(fp.pct_sin_condena)}: ${n0(fp.personas - fp.condenados)} of ${n0(fp.personas)} people.`,
+sinCondenaProv: fp => ` In ${nom(fp.territorio)}, ${pct(fp.pct_sin_condena)} had not been convicted: ${n0(fp.personas - fp.condenados)} ` +
+`of ${n0(fp.personas)} people.`,
 sinCondenaTip: d => `<b>${d.territorio}</b><br>${pct(d.pct_sin_condena)} not convicted as of December 31, ${SG.sn_anio}<br>` +
 `${n0(d.personas - d.condenados)} of ${n0(d.personas)} people in the provincial prison service`,
 });

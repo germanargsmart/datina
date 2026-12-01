@@ -831,11 +831,11 @@
         ],
         [
           "884074b5",
-          "How many crimes police and security forces record, and which are the most frequent. How many robberies, thefts and homicides there are in each province, and how many people are in prison. These are records of crimes that were reported or detected: crimes no one reports are not included. Homicides and robberies by department are in"
+          "How many crimes police and security forces record, and which are the most frequent. How many robberies, thefts and homicides there are in each province, and how many people are in prison. These are records of incidents that were reported or detected: crimes no one reports are not included. Homicides and robberies by department are in"
         ],
         [
           "f2d83c31",
-          ". The series of deaths from homicide, road crashes and femicide is in"
+          ". The series of deaths from homicide, traffic crashes and femicide is in"
         ]
       ]
     },
@@ -3137,14 +3137,14 @@
     "otro": "Other",
     "pais": "Country",
     "sin_pais": "No country reported",
-    "Abusos sexuales con acceso carnal": "Sexual abuse with penetration",
+    "Abusos sexuales con acceso carnal": "Sexual assault with penetration",
     "Amenazas": "Threats",
     "Delitos contra el estado civil": "Crimes against civil status",
     "Delitos contra el honor": "Crimes against honor",
     "Delitos contra el orden económico y financiero": "Crimes against the economic and financial order",
     "Delitos contra el orden público": "Crimes against public order",
     "Delitos contra la administración pública": "Crimes against public administration",
-    "Delitos contra la fe pública": "Crimes against public trust",
+    "Delitos contra la fe pública": "Crimes against public trust (forgery and counterfeiting)",
     "Delitos contra la seguridad de la nación": "Crimes against national security",
     "Delitos contra la seguridad pública": "Crimes against public safety",
     "Delitos contra los poderes públicos": "Crimes against the branches of government",
@@ -3152,18 +3152,18 @@
     "Homicidios culposos por otros hechos": "Negligent homicides in other incidents",
     "Homicidios dolosos": "Intentional homicides",
     "Hurtos": "Thefts",
-    "Infracciones a la ley de estupefacientes": "Violations of the drug law",
-    "Lesiones culposas en siniestros viales": "Negligent injuries in road crashes",
+    "Infracciones a la ley de estupefacientes": "Drug law violations",
+    "Lesiones culposas en siniestros viales": "Negligent injuries in traffic crashes",
     "Lesiones culposas por otros hechos": "Negligent injuries in other incidents",
     "Lesiones dolosas": "Intentional injuries",
-    "Muertes en siniestros viales": "Deaths in road crashes",
-    "Otros delitos contra la integridad sexual": "Other crimes against sexual integrity",
+    "Muertes en siniestros viales": "Traffic deaths",
+    "Otros delitos contra la integridad sexual": "Other sexual offenses",
     "Otros delitos contra la libertad": "Other crimes against liberty",
     "Otros delitos contra la propiedad": "Other crimes against property",
     "Otros delitos contra las personas": "Other crimes against persons",
     "Robos": "Robberies",
     "Robos agravados por lesiones o muertes": "Aggravated robberies resulting in injury or death",
-    "Tentativas de homicidio doloso": "Attempted intentional homicide",
+    "Tentativas de homicidio doloso": "Attempted intentional homicides",
     "Tentativas de hurto": "Attempted thefts",
     "Tentativas de robo": "Attempted robberies",
     "Tentativas de robos agravados": "Attempted aggravated robberies",
@@ -6779,25 +6779,25 @@
           "0ea19738",
           "What the SNIC records",
           "d29b8eb2",
-          "The National Criminal Information System (SNIC), of the Ministry of National Security, compiles the incidents recorded by police and security forces, and in some provinces by other agencies that take complaints, in their first reports. That is why it counts alleged crimes: some may not be confirmed later, and those that no one reports or detects are not included. Each incident counts as a single crime."
+          "The National Criminal Information System (SNIC), of the Ministry of National Security, compiles the incidents recorded by police and security forces, and in some provinces by other agencies that take crime reports, in their first reports. That is why it counts alleged crimes: some may not be confirmed later, and those that no one reports or detects are not included. Each incident counts as a single crime."
         ],
         [
           "b22ebc7e",
           "Intentional homicide, robbery and theft",
           "ddd1000b",
-          "A homicide is intentional when someone takes another person's life on purpose. Robbery is taking something that belongs to someone else using force against things or violence against people, and theft is doing so without force or violence. Homicides are counted by victim, and robberies and thefts by incident."
+          "A homicide is intentional when someone takes another person's life on purpose. Robbery is taking something that belongs to someone else using force on property or violence against people, and theft is doing so without force or violence. Homicides are counted by victim, and robberies and thefts by incident."
         ],
         [
           "50885328",
           "Rates per 100,000 residents",
           "86863786",
-          "The rate divides the incidents or victims in a year by the population of the place and multiplies the result by 100,000, so that places with different numbers of residents can be compared. Since 2022 the SNIC has used the population projections of INDEC (National Institute of Statistics and Censuses) based on the 2022 census, and before that, the projections in force at each time."
+          "The rate divides the incidents or victims in a year by the population of the place and multiplies the result by 100,000, so that places with different numbers of residents can be compared. Since 2022 the SNIC has used the population projections of INDEC (National Institute of Statistics and Censuses) based on the 2022 census, and before that, the projections in use at the time."
         ],
         [
           "5829a2b4",
           "Comparing provinces",
           "5135b4ba",
-          "Differences between provinces also depend on how much is reported in each place and on how each force records incidents. The SNIC itself warns that they do not necessarily reflect differences in the number of crimes. In addition, the rate is calculated on the people who live in each province, and Buenos Aires City takes in many people every day who live in other jurisdictions."
+          "Differences between provinces also depend on how much is reported in each place and on how each force records incidents. The SNIC itself warns that they do not necessarily reflect differences in the number of crimes. In addition, the rate is calculated on the people who live in each province, and many people who live in other jurisdictions come into Buenos Aires City every day."
         ],
         [
           "c6cdaeef",
@@ -6809,7 +6809,7 @@
           "d4df2c8d",
           "People deprived of liberty",
           "86c47c2d",
-          "The National Statistics System on the Execution of Sentences, of the Ministry of Justice, is a census of the people held in the country's prisons on December 31 of each year. It does not count people held in police stations or under house arrest. It distinguishes people who have been convicted from those awaiting trial, whose cases are still open."
+          "The National Statistics System on the Execution of Sentences, of the Ministry of Justice, is a census of the people held in the country's prisons on December 31 of each year. It does not count people held in police stations or under house arrest. It distinguishes people who have been convicted from those who have been charged and whose cases are still open."
         ]
       ],
       "glosario": [
@@ -6829,7 +6829,7 @@
           "fcfcfa96",
           "Robbery",
           "fd1e563b",
-          "Taking something that belongs to someone else with force against things or violence against people."
+          "Taking something that belongs to someone else with force on property or violence against people."
         ],
         [
           "64ce4266",
@@ -6934,7 +6934,7 @@
     "robos_provincias.robos": {
       "02": [
         "eb2d15a1",
-        "The rate is calculated on the people who live in Buenos Aires City, which receives many people from other jurisdictions every day."
+        "The rate is calculated on the people who live in Buenos Aires City, and many people who live in other jurisdictions come into it every day."
       ]
     },
     "internet_fijo_provincias.accesos_100_hogares": {

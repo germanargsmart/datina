@@ -108,7 +108,7 @@ EN.anotar("CLAVE", () => {
     "f-esperanza": [n1(R.nuevos.ev_pais), `years of life expectancy at birth nationwide in ${R.nuevos.ev_anio}`, "years nationwide, women and men together"],
     "f-inflacion": [pct(R.economia.ipc.interanual), `rise in consumer prices in the 12 months through ${per(R.economia.ipc.mes)}, according to INDEC, the national statistics institute`,
       `nationwide, in the 12 months through ${per(R.economia.ipc.mes)}`],
-    "f-sin-condena": [pct(R.seguridad.sn_sin), `of people held in the country's prisons had not been convicted as of December 31, ${R.seguridad.sn_anio}`,
+    "f-sin-condena": [pct(R.seguridad.sn_sin), `of people deprived of liberty in the country's prisons had not been convicted as of December 31, ${R.seguridad.sn_anio}`,
       `not convicted nationwide as of December 31, ${R.seguridad.sn_anio}`],
     "f-ant-bases": [n0(R.antartida.arg), `bases in Antarctica belong to Argentina: ${R.antartida.arg_anual} operate year-round and ${R.antartida.arg_verano} only in summer`,
       `Argentine bases: ${R.antartida.arg_anual} operate year-round`],
@@ -229,7 +229,7 @@ EN.anotar("CLAVE", () => {
     "f-robos": [n0(R.seguridad.robos), `robberies recorded per 100,000 residents in ${R.seguridad.anio}`,
       `robberies per 100,000 residents nationwide in ${R.seguridad.anio}`],
     "f-carceles": [n0(R.seguridad.sn_tasa), `people deprived of liberty in prisons per 100,000 residents as of December 31, ${R.seguridad.sn_anio}`,
-      `per 100,000 residents nationwide as of December 31, ${R.seguridad.sn_anio}`],
+      `people per 100,000 residents nationwide as of December 31, ${R.seguridad.sn_anio}`],
     // Justicia (etapa 3)
     "f-corte-casos": [n0(R.justicia.corte.resueltos), `cases were resolved by the Supreme Court in ${R.justicia.corte.hasta}, with ` +
       `${n0(R.justicia.corte.fallos)} rulings: a single ruling can close several identical cases at once`, `cases resolved in ${R.justicia.corte.hasta}`],
@@ -358,10 +358,10 @@ EN.anotar("INDP", () => {
       `provincial companies, ${R.gobierno.empleo.anio}`},
     "f-impuestos-provinciales|por_habitante": {lab: "Provincial taxes", det: `pesos collected per resident, ${R.gobierno.provincial.anio}`},
     // Turismo (etapa 2)
-    "f-eti|cada_1000": {lab: "Foreign tourists", det: `tourists who visited the province per 1,000 residents, among those who left the country ` +
+    "f-eti|cada_1000": {lab: "Tourists from abroad", det: `tourists who visited the province per 1,000 residents, among those who left the country ` +
       `through Ezeiza or Aeroparque, ${R.turismo.eti_anio}`},
     // Seguridad (etapa 3)
-    "f-homicidios|tasa_3": {lab: "Intentional homicide", det: `victims a year per 100,000 residents, average for ${R.seguridad.hom3_desde} ` +
+    "f-homicidios|tasa_3": {lab: "Intentional homicides", det: `victims a year per 100,000 residents, average for ${R.seguridad.hom3_desde} ` +
       `through ${R.seguridad.anio}`},
     "f-robos|robos": {lab: "Recorded robberies", det: `incidents recorded per 100,000 residents, ${R.seguridad.anio}`},
     // Precios y actividad (etapa 2)
