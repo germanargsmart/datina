@@ -239,7 +239,7 @@
   "comun_patrones": [
     [
       "De lo exportado en (\\d{4}):",
-      "Exports in $1:"
+      "Share of exports in $1:"
     ],
     [
       "(\\d+) fichas",
@@ -440,12 +440,12 @@
     "Cuyo": "Cuyo",
     "Patagonia": "Patagonia",
     "Ver la provincia": "See the province",
-    "Lo que responden los artículos": "What the articles answer",
+    "Lo que responden los artículos": "Questions the articles answer",
     "Mapas": "Maps",
     "Encuestas y cruces": "Surveys and correlations",
-    "¿Dónde está cada pozo de Vaca Muerta y cuándo empezó a producir?": "Where is each Vaca Muerta well, and when did it start producing?",
-    "¿Cómo cambiaron la natalidad y la mortalidad infantil en cada provincia?": "How have births and infant deaths changed in each province?",
-    "¿Qué diferencias hay entre los departamentos de una misma provincia?": "How much do departments differ within the same province?",
+    "¿Dónde está cada pozo de Vaca Muerta y cuándo empezó a producir?": "Where is each Vaca Muerta shale well, and when did it start producing?",
+    "¿Cómo cambiaron la natalidad y la mortalidad infantil en cada provincia?": "How have birth rates and infant mortality changed in each province?",
+    "¿Qué diferencias hay entre los departamentos de una misma provincia?": "How much do departments (counties) differ within the same province?",
     "¿Dónde está cada provincia en educación?": "Where does each province stand in education?",
     "Ver el mapa": "See the map",
     "¿Qué provincia está mejor para vos?": "Which province is best for you?",
