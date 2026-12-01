@@ -607,7 +607,7 @@
     },
     "construccion": {
       "titulo": "Construction",
-      "descripcion": "Construction: How much is being built, how much does it cost to build, and how many households rent? Every figure comes with its source, its period and a downloadable table.",
+      "descripcion": "Construction: How much is being built, how much does it cost to build and how many households rent? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-isac",
         "f-permisos",
@@ -633,11 +633,11 @@
       "textos": [
         [
           "637778b2",
-          "How much is being built, how much does it cost to build, and how many households rent?"
+          "How much is being built, how much does it cost to build and how many households rent?"
         ],
         [
           "6d34d469",
-          "Construction activity is tracked month by month with INDEC's index, building permits and the consumption of building materials. The page also shows national public works, employment in the sector in each province, how much it costs to build, how much is lent in mortgages and what homes are like according to the 2022 census."
+          "Construction activity is tracked month by month with three measures: the index of INDEC, Argentina's national statistics institute, building permits and the consumption of building materials. The page also shows national public works, employment in the sector in each province, how much it costs to build, how much is lent in mortgages and what homes are like according to the 2022 census."
         ],
         [
           "b6bb5d15",
@@ -653,7 +653,7 @@
         ],
         [
           "b8b06e44",
-          "How much is being built, and how much does it cost?"
+          "How much is being built and how much does it cost?"
         ],
         [
           "79544b98",
@@ -1771,14 +1771,14 @@
     "var_interanual": "Change from a year earlier (%)",
     "obras": "National government projects",
     "transf": "Capital transfers",
-    "obras_hab": "National projects per resident (pesos)",
+    "obras_hab": "National government projects per resident (pesos)",
     "transf_hab": "Capital transfers per resident (pesos)",
     "total_hab": "Total per resident (pesos)",
     "superficie_m2": "Approved floor area (m²)",
-    "m2_12m": "12-month average (m²)",
+    "m2_12m": "Moving average (m²)",
     "permisos": "Permits",
     "hogares": "Households",
-    "viviendas": "Dwellings",
+    "viviendas": "Homes",
     "pct_gas_red": "Cook with piped gas (%)",
     "pct_garrafa": "Cook with bottled gas (%)",
     "pct_zeppelin": "Cook with bulk or tank gas (%)",
@@ -1788,7 +1788,7 @@
     "pct_propia": "Own their home (%)",
     "pct_hacinamiento": "Critical overcrowding (%)",
     "pct_materiales_4": "Quality IV housing (%)",
-    "pct_sin_personas": "Dwellings with no one present (%)",
+    "pct_sin_personas": "Homes with no one present (%)",
     "pct_uso_temporal": "Temporary use (%)",
     "pct_alquiler_venta": "For rent or sale (%)",
     "pct_ocupados_construccion": "Employed in construction (%)",
@@ -1891,10 +1891,11 @@
     },
     "f-empleo-construccion": {
       "construccion_cada_1000": "Construction jobs per 1,000 residents",
-      "construccion": "Construction jobs"
+      "construccion": "Construction jobs",
+      "pct_construccion": "Share of registered private-sector employment (%)"
     },
     "f-vivienda": {
-      "construccion_cada_1000": "Homes under construction per 1,000 dwellings"
+      "construccion_cada_1000": "Homes under construction per 1,000 homes"
     },
     "f-sociedades": {
       "otras": "Other business corporations (not SAS)"
@@ -2453,11 +2454,11 @@
     "Ladrillos huecos": "Hollow bricks",
     "Asfalto": "Asphalt",
     "Pinturas": "Paint",
-    "Placas de yeso": "Plasterboard",
+    "Placas de yeso": "Drywall",
     "Yeso": "Gypsum plaster",
     "Cales": "Lime",
     "Pisos y revestimientos cerámicos": "Ceramic floor and wall tiles",
-    "Sanitarios de cerámica": "Ceramic sanitary ware",
+    "Sanitarios de cerámica": "Ceramic bathroom fixtures",
     "Mosaicos graníticos y calcáreos": "Terrazzo and cement tiles",
     "Resto (grifería, tubos y vidrio)": "Other (faucets, tubes and glass)",
     "IVA": "Value-added tax (VAT)",
@@ -4230,7 +4231,7 @@
       ],
       "sub": [
         "419e312e",
-        "Registered employees in private construction, by province, {{construccion.emp_trim|per}}, and the percentage of employed people who work in construction, registered or not, by province and department, 2022 census"
+        "Registered private-sector construction employees, by province, {{construccion.emp_trim|corto}}, and the percentage of employed people who work in construction, registered or not, by province and department, 2022 census"
       ],
       "m.construccion_cada_1000": [
         "ce0c738f",
@@ -4266,7 +4267,7 @@
       ],
       "fuente": [
         "b3ebf43b",
-        "Sources: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System), and INDEC, 2022 National Census of Population, Households and Dwellings, results by census tract"
+        "Sources: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System), and INDEC (National Institute of Statistics and Censuses), 2022 National Census of Population, Households and Dwellings, results by census tract"
       ]
     },
     "f-costo": {
@@ -5193,7 +5194,7 @@
           "21166c71",
           "How activity is measured",
           "0eb03837",
-          "INDEC's Construction Activity Index (ISAC) tracks the sector every month through the apparent consumption of the materials construction uses: shipments of national production to the domestic market plus imports. It covers asphalt, lime, portland cement, faucets, rebar and steel, ready-mix concrete, hollow bricks, tiles, paint, ceramic floor and wall tiles, plasterboard, ceramic sanitary ware, seamless steel tubes, flat glass and gypsum plaster, measured in physical volume. It is an index with 2004 equal to 100. INDEC publishes the original series and a seasonally adjusted one, without the movements that repeat every year in the same months. In the materials chart, faucets, seamless steel tubes and flat glass go together, as INDEC publishes them."
+          "INDEC's Construction Activity Index (ISAC) tracks the sector every month through the apparent consumption of the materials construction uses: shipments of national production to the domestic market plus imports. It covers asphalt, lime, portland cement, faucets, rebar and steel, ready-mix concrete, hollow bricks, terrazzo and cement tiles, paint, ceramic floor and wall tiles, drywall, ceramic bathroom fixtures, seamless steel tubes, flat glass and gypsum plaster, measured in physical volume. It is an index with 2004 equal to 100. INDEC publishes the original series and a seasonally adjusted one, without the movements that repeat every year in the same months. In the materials chart, faucets, seamless steel tubes and flat glass go together, as INDEC publishes them."
         ],
         [
           "f04fa8b6",
@@ -5217,13 +5218,13 @@
           "b22a22eb",
           "Two ways of counting employment",
           "7594e74e",
-          "The Observatory of Employment and Business Dynamics counts registered private-sector employees in construction every quarter, with SIPA records. Each job is counted in the province where the company reports its workers, which may not be where the work site is. The 2022 census, by contrast, counted each person where they usually live and treated as employed anyone who worked at least one hour the previous week, registered or not and in any category. It asked each one about the activity of their workplace. That is why the two figures do not match and cannot be subtracted from each other."
+          "The Observatory of Employment and Business Dynamics counts registered private-sector employees in construction every quarter, with records from the social security registry (SIPA). Each job is counted in the province where the company reports its workers, which may not be where the work site is. The 2022 census, by contrast, counted each person where they usually live and treated as employed anyone who worked at least one hour the previous week, registered or not and in any category. It asked each one about the activity of their workplace. That is why the two figures do not match and cannot be subtracted from each other."
         ],
         [
           "ff08847d",
           "Mortgage lending",
           "9f0d58a1",
-          "A mortgage loan is a loan secured by a mortgage on a property. The chart shows those granted in purchasing power units (UVA), whose value is adjusted by the reference stabilization coefficient (CER). The Central Bank publishes the amounts granted every month, but not by province: its statistics on loans by locality assign each loan to the branch that grants it."
+          "A mortgage loan is a loan secured by a mortgage on a property. The chart shows those granted in purchasing power units (UVA), whose value is adjusted by the reference stabilization coefficient (CER), an index that follows consumer prices. The Central Bank publishes the amounts granted every month, but not by province: its statistics on loans by locality assign each loan to the branch that grants it."
         ],
         [
           "6b026192",
@@ -5241,7 +5242,7 @@
           "21e0e2f7",
           "Home prices",
           "472be60e",
-          "There is no official statistic on home prices in each provincial capital. The sources that exist are private, none covers all 24 capitals and none has a license that allows its figures to be republished: that is why this page does not show them. Reporte Inmobiliario has surveyed rents for used two- and three-room apartments every quarter since 2009 in eleven cities, seven of them capitals: Córdoba, Mendoza, Neuquén, Posadas, Salta, Santa Fe and San Miguel de Tucumán. The indexes of Universidad de San Andrés and Mercado Libre have tracked, every month since 2018, the sale and rental prices of listings on that platform in the Buenos Aires metropolitan area, Córdoba, Rosario and other provincial capitals. Zonaprop publishes reports with the listing prices on its portal in Buenos Aires City, the Greater Buenos Aires suburbs, Córdoba and Rosario. Almost all of them measure the asking price, not the price at which a sale closes. The exception is the M2 Real index of Universidad del CEMA, RE/MAX and Reporte Inmobiliario, which tracks the closing price of apartments in Buenos Aires City every month. Because they measure different things (listings or inquiries, sale or rent, dollars or pesos, a fixed sample or all listings), the same city can show very different values depending on the source, and their figures cannot be compared."
+          "There is no official statistic on home prices in each provincial capital. The sources that exist are private, none covers all 24 capitals and none has a license that allows its figures to be republished: that is why this page does not show them. Reporte Inmobiliario has surveyed rents for used two- and three-room apartments every quarter since 2009 in 11 cities, seven of them capitals: Córdoba, Mendoza, Neuquén, Posadas, Salta, Santa Fe and San Miguel de Tucumán. The indexes of Universidad de San Andrés and Mercado Libre have tracked, every month since 2018, the sale and rental prices of listings on that platform in the Buenos Aires metropolitan area, Córdoba, Rosario and other provincial capitals. Zonaprop publishes reports with the listing prices on its portal in Buenos Aires City, the Greater Buenos Aires suburbs, Córdoba and Rosario. Almost all of them measure the asking price, not the price at which a sale closes. The exception is the M2 Real index of Universidad del CEMA, RE/MAX and Reporte Inmobiliario, which tracks the closing price of apartments in Buenos Aires City every month. Because they measure different things (listings or inquiries, sale or rent, dollars or pesos, a fixed sample or all listings), the same city can show very different values depending on the source, and their figures cannot be compared."
         ]
       ],
       "glosario": [
@@ -5265,13 +5266,13 @@
         ],
         [
           "14b1bce2",
-          "12-month change",
+          "Year-over-year change",
           "34b648b9",
           "Change from the same month a year earlier."
         ],
         [
           "2f96984c",
-          "Real value",
+          "Inflation-adjusted value",
           "57a69435",
           "A value in pesos divided by a price index, to remove the effect of inflation."
         ],

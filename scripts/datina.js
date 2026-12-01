@@ -2355,7 +2355,7 @@ function mapaDep(el, cfg) {
   const w = Math.min(560, Math.max(220, el.clientWidth)), h = NOMBRES[prov] ? Math.round(w * 1.1) : Math.round(w * 1.55);
   el.innerHTML = ""; el.removeAttribute("aria-busy"); el.resaltar = null;
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h + 44}`).attr("role", "img")
-    .attr("aria-label", `${tr("Mapa por departamento")}: ${cfg.nombre.toLowerCase()}${NOMBRES[prov] ? ", " + nomP(prov) : ""}`);
+    .attr("aria-label", `${tr("Mapa por departamento")}: ${IDIOMA === "en" ? cfg.nombre.charAt(0).toLowerCase() + cfg.nombre.slice(1) : cfg.nombre.toLowerCase()}${NOMBRES[prov] ? ", " + nomP(prov) : ""}`);
   const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 6]], {type: "FeatureCollection", features: enProv}), camino = d3.geoPath(proy);
   const vals = todos.map(f => val[f.properties.id]).filter(v => v != null).sort(d3.ascending);
   const cortes = [.2, .4, .6, .8].map(q => d3.quantile(vals, q));

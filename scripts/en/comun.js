@@ -123,17 +123,18 @@ EN.anotar("CLAVE", () => {
           `${per(CN.per_mes)}` + (CN.per_var != null ? `, ${masMenos(CN.per_var, "more", "less")} than a year earlier` : ""),
           `approved in ${per(CN.per_mes)} in ${CN.per_municipios} municipalities` + (CN.per_var != null ? `, ${masMenos(CN.per_var, "more", "less")} ` +
             `than a year earlier` : "")],
-        "f-hipotecas": [`${n0(CN.hip_ult)} billion`, `pesos in UVA mortgage loans were granted by banks in ${per(CN.hip_mes)}`, `pesos in ${per(CN.hip_mes)}`],
-        "f-obra-publica": [`${n0(CN.op_total)} billion`, `pesos were invested by the national government in public works in ${CN.op_ult}, compared ` +
-          `with ${n0(CN.op_max)} billion in ${CN.op_max_anio}, the highest since ${CN.op_desde}, all in ${CN.op_ult} pesos`],
+        "f-hipotecas": [`${n0(CN.hip_ult)} billion`, `pesos in inflation-indexed UVA mortgage loans granted by banks in ${per(CN.hip_mes)}`,
+          `pesos in ${per(CN.hip_mes)}`],
+        "f-obra-publica": [`${n0(CN.op_total)} billion`, `pesos invested by the national government in public works in ${CN.op_ult}, compared ` +
+          `with ${n0(CN.op_max)} billion in ${CN.op_max_anio}, the highest since the series began in ${CN.op_desde}, all in ${CN.op_ult} pesos`],
         "f-isac": [pct(Math.abs(CN.isac_var)), `${CN.isac_var < 0 ? "drop" : "rise"} in construction activity in ${per(CN.isac_mes)} from the same ` +
           `month a year earlier`, `${CN.isac_var < 0 ? "drop" : "rise"} in ${per(CN.isac_mes)} from the same month a year earlier`],
         "f-insumos": [`${CN.ins_suben} of ${CN.ins_n}`, `building materials had higher apparent consumption in the 12 months through ` +
           `${per(CN.ins_mes)} than in the previous 12`, `materials with higher consumption in the 12 months through ${per(CN.ins_mes)} than in the ` +
           `previous 12`],
-        "f-empleo-construccion": [n0(CN.emp_total), `registered jobs in private construction in ${per(CN.emp_trim)}`, "registered jobs nationwide"],
-        "f-costo": [pct(Math.abs(CN.icc_real)), `${CN.icc_real < 0 ? "less" : "more"} does it cost to build in Greater Buenos Aires than in ` +
-          `${per(CN.costo_desde)}, adjusted for inflation`, `${CN.icc_real < 0 ? "less" : "more"} to build than in ${per(CN.costo_desde)}, ` +
+        "f-empleo-construccion": [n0(CN.emp_total), `registered private-sector construction jobs in ${per(CN.emp_trim)}`, "registered jobs nationwide"],
+        "f-costo": [pct(Math.abs(CN.icc_real)), `${CN.icc_real < 0 ? "drop" : "rise"} in the cost of building in Greater Buenos Aires since ` +
+          `${per(CN.costo_desde)}, adjusted for inflation`, `${CN.icc_real < 0 ? "drop" : "rise"} in building costs since ${per(CN.costo_desde)}, ` +
           `adjusted for inflation`],
         "f-vivienda": [pct(VV.pct_alquila), "of households rented their home in the 2022 census", "of households nationwide rented their home"],
       };
@@ -288,7 +289,7 @@ EN.anotar("INDP", () => {
     "f-vivienda|pct_alquila": {lab: "Households that rent", det: "% of households, 2022 census"},
     "f-obra-publica|total_hab": {lab: "National public works", det: `pesos per resident in projects with a province assigned, ${R.construccion.op_ult}`},
     "f-empleo-construccion|construccion_cada_1000": {lab: "Registered employment in construction", det: `private-sector employees per 1,000 ` +
-      `residents, ${per(R.construccion.emp_trim)}`},
+      `residents, ${per(R.construccion.emp_trim, true)}`},
     // Cuentas públicas (etapa 2)
     "f-fiscal|autonomia": {lab: "Own-source revenue", det: `% of the province's total revenue, ${R.fiscal.anio}. The national figure adds up ` +
       `the accounts of all the provinces and Buenos Aires City${R.fiscal.pais_sin.length ? `, not counting ${EN.lista(R.fiscal.pais_sin.map(nom))}` : ""}`},
@@ -330,7 +331,7 @@ EN.anotar("EXTRA", () => {
       `construction activity from January through ${mes(R.construccion.isac_ytd.mes)} ${R.construccion.isac_ytd.anio}, compared with the same ` +
       `months a year earlier`],
     "x-viviendas-construccion": ["f-vivienda", n0(R.construccion.viv_abs.en_construccion), `homes were under construction on the day of the 2022 ` +
-      `census, ${n1(R.construccion.viv.construccion_cada_1000)} per 1,000`],
+      `census, ${n1(R.construccion.viv.construccion_cada_1000)} per 1,000 homes`],
     "x-ocupados-construccion": ["f-empleo-construccion", pct(R.construccion.viv.pct_ocupados_construccion), `of employed people worked in ` +
       `construction in the 2022 census, registered or not`],
     // Empresas (etapa 2)
