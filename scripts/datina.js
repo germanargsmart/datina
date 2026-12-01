@@ -1591,13 +1591,11 @@ const TX = {
     `En pesos de ${ANT.gasto_anio}, el máximo fue en ${ANT.gasto_max_anio}, con ${n1(ANT.gasto_max)} mil millones, cuando también se pagaba la reparación del rompehielos Almirante Irízar.`,
   // la cifra destacada ya dice el año más cálido: el texto empieza por el último año (si no es el más cálido)
   clima: (cu.cl_fin === cu.cl_max_anio ? "" : `En ${cu.cl_fin}, la temperatura media del país estuvo ${n2(Math.abs(cu.cl_ult))} °C ${cu.cl_ult < 0 ? "por debajo" : "por encima"} del promedio de 1991 a 2020. `) + `De los ${cu.cl_n_desde2000} años desde 2000, ${cu.cl_pos_desde2000} fueron más cálidos que el promedio de 1991 a 2020. El año más frío de la serie fue ${cu.cl_min_anio} (${grados(cu.cl_min)}).`,
-  // la cifra destacada ya dice las emisiones por habitante del país: el texto empieza por los sectores
-  emisiones: `La energía explica el ${pct(GEI.sector_pct.energia)} de las emisiones del país, la agricultura y la ganadería el ${pct(GEI.sector_pct.agro)} y el uso ` +
-    `de la tierra el ${pct(GEI.sector_pct.tierra)}. Por habitante, las provincias que más emitieron en ${GEI.anio} fueron ${GEI.top[0][0]}, con ` +
-    `${n1(GEI.top[0][1])} toneladas, sobre todo por ${GEI_FRASE[GEI.top[0][2]]}, ${GEI.top[1][0]} (${n1(GEI.top[1][1])}) ${yE(GEI.top[2][0])} ` +
-    `(${n1(GEI.top[2][1])}), y las que menos, ${GEI.bajo[0][0]} (${n1(GEI.bajo[0][1])}) ${yE(GEI.bajo[1][0])} (${n1(GEI.bajo[1][1])}). Cada emisión ` +
-    `cuenta donde ocurre: el petróleo y el gas, donde se extraen, y la electricidad, donde se genera. La línea del país incluye el ` +
-    `${pct(GEI.sin_pct)} que no se asigna a ninguna provincia.`,
+  // la cifra destacada ya dice las emisiones por habitante del país: el texto empieza por las provincias. Corto, para que la aclaración de
+  // dónde cuenta cada emisión entre sin "Ver más" (plan de mejora, R3): los sectores van en la evolución y en la nota
+  emisiones: `Por habitante, las que más emitieron en ${GEI.anio} fueron ${GEI.top[0][0]} (${n1(GEI.top[0][1])} toneladas), ${GEI.top[1][0]} ` +
+    `(${n1(GEI.top[1][1])}) ${yE(GEI.top[2][0])} (${n1(GEI.top[2][1])}). Cada emisión cuenta donde ocurre: el petróleo y el gas, donde se extraen, ` +
+    `y la electricidad, donde se genera. La línea del país incluye el ${pct(GEI.sin_pct)} sin provincia asignada.`,
   // la cifra destacada ya dice el total desembarcado: el texto empieza por las especies principales
   pesca: `En ${pe.anio}, las especies más desembarcadas en los puertos del país fueron ${pe.top[0].toLowerCase()} (${n0(pe.top_t[0])} toneladas), ${pe.top[1].toLowerCase()} (${n0(pe.top_t[1])}) ${yE(pe.top[2].toLowerCase())} (${n0(pe.top_t[2])}). La primera representó el ${pct(pe.top_pct)} del total.`,
   // la cifra destacada ya dice la parte del sábalo: el texto da el total y las provincias, sin repetirla

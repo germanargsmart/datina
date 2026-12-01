@@ -1268,12 +1268,9 @@ glaciares: `${cu.gl_top} tiene ${n0(cu.gl_top_v)} glaciares inventariados ${yE(c
 "ant-presupuesto": `En ${ANT.gasto_anio}, la Nación gastó ${n1(ANT.gasto)} mil millones de pesos en programas antárticos, el ${ANT.gasto_pct.toLocaleString("es-AR")}% de todo su gasto. El ${pct(ANT.gasto_sosten_pct)} fue el Sostén Logístico Antártico del Estado Mayor Conjunto, que paga la campaña y las bases. ` +
 `En pesos de ${ANT.gasto_anio}, el máximo fue en ${ANT.gasto_max_anio}, con ${n1(ANT.gasto_max)} mil millones, cuando también se pagaba la reparación del rompehielos Almirante Irízar.`,
 clima: (cu.cl_fin === cu.cl_max_anio ? "" : `En ${cu.cl_fin}, la temperatura media del país estuvo ${n2(Math.abs(cu.cl_ult))} °C ${cu.cl_ult < 0 ? "por debajo" : "por encima"} del promedio de 1991 a 2020. `) + `De los ${cu.cl_n_desde2000} años desde 2000, ${cu.cl_pos_desde2000} fueron más cálidos que el promedio de 1991 a 2020. El año más frío de la serie fue ${cu.cl_min_anio} (${grados(cu.cl_min)}).`,
-emisiones: `La energía explica el ${pct(GEI.sector_pct.energia)} de las emisiones del país, la agricultura y la ganadería el ${pct(GEI.sector_pct.agro)} y el uso ` +
-`de la tierra el ${pct(GEI.sector_pct.tierra)}. Por habitante, las provincias que más emitieron en ${GEI.anio} fueron ${GEI.top[0][0]}, con ` +
-`${n1(GEI.top[0][1])} toneladas, sobre todo por ${GEI_FRASE[GEI.top[0][2]]}, ${GEI.top[1][0]} (${n1(GEI.top[1][1])}) ${yE(GEI.top[2][0])} ` +
-`(${n1(GEI.top[2][1])}), y las que menos, ${GEI.bajo[0][0]} (${n1(GEI.bajo[0][1])}) ${yE(GEI.bajo[1][0])} (${n1(GEI.bajo[1][1])}). Cada emisión ` +
-`cuenta donde ocurre: el petróleo y el gas, donde se extraen, y la electricidad, donde se genera. La línea del país incluye el ` +
-`${pct(GEI.sin_pct)} que no se asigna a ninguna provincia.`,
+emisiones: `Por habitante, las que más emitieron en ${GEI.anio} fueron ${GEI.top[0][0]} (${n1(GEI.top[0][1])} toneladas), ${GEI.top[1][0]} ` +
+`(${n1(GEI.top[1][1])}) ${yE(GEI.top[2][0])} (${n1(GEI.top[2][1])}). Cada emisión cuenta donde ocurre: el petróleo y el gas, donde se extraen, ` +
+`y la electricidad, donde se genera. La línea del país incluye el ${pct(GEI.sin_pct)} sin provincia asignada.`,
 pesca: `En ${pe.anio}, las especies más desembarcadas en los puertos del país fueron ${pe.top[0].toLowerCase()} (${n0(pe.top_t[0])} toneladas), ${pe.top[1].toLowerCase()} (${n0(pe.top_t[1])}) ${yE(pe.top[2].toLowerCase())} (${n0(pe.top_t[2])}). La primera representó el ${pct(pe.top_pct)} del total.`,
 "pesca-rio": `En ${pe.rio_anio}, la pesca comercial en ríos y lagunas registró ${n0(pe.rio_total)} toneladas. Las capturas se concentraron en ${lista(pe.rio_provs)}, sobre todo en ${pe.rio_prov_top} (${pct(pe.rio_prov_top_pct)}). ` +
 `Solo cuentan las provincias que informan datos, y no entran la pesca deportiva ni la de subsistencia.`,

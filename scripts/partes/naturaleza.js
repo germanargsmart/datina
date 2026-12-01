@@ -19,11 +19,10 @@ const textoGeiProv = (fp, filas) => {
   const orden = [...filas].sort((p, q) => q.t_hab - p.t_hab), pu = orden.indexOf(fp) + 1;
   const sp = GEI_SEC.reduce((m, s) => fp[s.k + "_mt"] > fp[m.k + "_mt"] ? s : m);
   const comp = n1(fp.t_hab) === n1(GEI.pais_t_hab) ? "lo mismo que" : fp.t_hab > GEI.pais_t_hab ? "más que" : "menos que";
-  return `En ${GEI.anio}, ${fp.territorio} emitió ${n1(fp.t_hab)} toneladas de CO₂ equivalente por habitante, ${comp} el país (${n1(GEI.pais_t_hab)}), y ` +
-    `quedó en el puesto ${pu} de 24, de mayor a menor. El sector que más emitió fue ${GEI_FRASE[sp.k]}, con ${n1(fp[sp.k + "_mt"])} millones de toneladas.` +
-    (fp.tierra_mt < 0 ? ` El uso de la tierra absorbió ${n1(-fp.tierra_mt)} millones de toneladas más de las que emitió.` : "") +
-    ` Cada emisión cuenta donde ocurre: el petróleo y el gas, donde se extraen, y la electricidad, donde se genera. El promedio del país incluye ` +
-    `el ${pct(GEI.sin_pct)} que no se asigna a ninguna provincia.`;
+  // corto, y con la aclaración de dónde cuenta cada emisión en la segunda oración: en el celular queda arriba del "Ver más"
+  return `En ${GEI.anio}, ${fp.territorio} emitió ${n1(fp.t_hab)} toneladas por habitante, ${comp} el país (${n1(GEI.pais_t_hab)}), el puesto ` +
+    `${pu} de 24. Cada emisión cuenta donde ocurre: el petróleo y el gas, donde se extraen, y la electricidad, donde se genera. Su sector ` +
+    `principal fue ${GEI_FRASE[sp.k]}` + (fp.tierra_mt < 0 ? `, y el uso de la tierra absorbió más de lo que emitió` : "") + `.`;
 };
 textosParte({
   "protegida-nota": `Superficie terrestre dentro de áreas protegidas de jurisdicción nacional o provincial y de sitios con designación internacional, como reservas de biosfera y sitios Ramsar. La fuente suma la superficie de cada designación, así que una misma zona puede contarse más de una vez. No incluye las áreas marinas. Los metros cuadrados por habitante usan la población que proyecta el INDEC para ${R.anio_pob_ficha.areas_protegidas_provincias}, el mismo año. La línea punteada violeta marca el promedio simple de los países de la OCDE en ${OC.protegida.anio} según el Banco Mundial, que usa otra base (la Base Mundial de Áreas Protegidas) y no suma superposiciones.`,
