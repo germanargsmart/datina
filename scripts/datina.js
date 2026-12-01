@@ -4766,15 +4766,25 @@ const menuBarra = (btn, panel) => {
 /* el filtro de Provincias (rediseño de la navegación, 28 de noviembre de 2026): esconde las jurisdicciones que no coinciden con lo escrito,
    sin mirar tildes ni mayúsculas ("rio" da Río Negro). Enter abre la primera que queda y la flecha hacia abajo pasa a la lista. Un aviso
    para lectores de pantalla dice cuántas quedan */
+// En el men\u00fa Provincias de la barra (1 de diciembre de 2026, maqueta combinada) el campo va en la tarjeta de la derecha (.mx-filtro): las que no
+// coinciden se apagan en lugar de esconderse (las cinco regiones no se mueven), y si queda una, la tarjeta dice su nombre y el bot\u00f3n lleva a ella
 document.querySelectorAll(".prov-filtro").forEach(caja => {
   const ent = caja.querySelector("input"), lista = document.getElementById(ent.getAttribute("aria-controls")), aviso = caja.querySelector(".prov-vacio");
   const st = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  const visibles = () => [...lista.querySelectorAll("li")].filter(li => !li.hidden).map(li => li.querySelector("a"));
+  const apaga = caja.classList.contains("mx-filtro"), tarj = caja.closest(".mx-tarj"), base = tarj?.querySelector(".mx-tarj-t").textContent;
+  const filas = () => [...lista.querySelectorAll("li")].filter(li => !apaga || li.querySelector("a[data-cod]"));
+  const fuera = li => apaga ? li.classList.contains("mx-fuera") : li.hidden;
+  const visibles = () => filas().filter(li => !fuera(li)).map(li => li.querySelector("a"));
   caja.hidden = false;
   ent.addEventListener("input", () => {
     const q = st(ent.value);
-    lista.querySelectorAll("li").forEach(li => { li.hidden = !!q && !st(li.textContent).includes(q); });
+    filas().forEach(li => { const no = !!q && !st(li.textContent).includes(q); if (apaga) li.classList.toggle("mx-fuera", no); else li.hidden = no; });
     const n = visibles().length;
+    if (apaga) {
+      const tit = tarj.querySelector(".mx-tarj-t"), btn = tarj.querySelector(".mx-pill"), una = q && n === 1 ? visibles()[0] : null;
+      tit.textContent = una ? una.textContent.trim() : base;
+      btn.setAttribute("href", una ? una.getAttribute("href") : btn.dataset.ir);
+    }
     lista.classList.toggle("filtrada", !!q);
     aviso.textContent = !q ? "" : n ? (n === 1 ? tr("Queda 1 jurisdicción") : tr("Quedan {n} jurisdicciones").replace("{n}", n)) : tr("Ninguna jurisdicción coincide");
     caja.classList.toggle("sin-nada", !!q && !n);
@@ -6005,25 +6015,6 @@ document.querySelectorAll(".lab-pieza").forEach(f => vistasL.observe(f));
 document.querySelectorAll(".menu-panel a, .pie-mapa a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === SECCION));
 // en la barra, el grupo de la página actual (etapa 39: en Sector privado, "Trabajo y economía")
 document.querySelectorAll(".grupo-btn").forEach(b => b.setAttribute("aria-current", b.dataset.secs.split(" ").includes(SECCION)));
-// el mapa del menú Provincias (menús en cajas, 30 de noviembre de 2026): pinta la jurisdicción que toca el mouse o el foco, en la lista o en el
-// mapa, escribe su nombre y la tarjeta lleva a su página. Al salir vuelve a las 24 y a Tu provincia
-(() => {
-  const panel = document.getElementById("gm-provincias"), tarj = panel?.querySelector(".mx-tarj-arg");
-  if (!tarj) return;
-  const nombre = tarj.querySelector(".mx-tarj-t"), base = nombre.textContent, ir = tarj.getAttribute("href");
-  const marcar = a => {
-    const c = a?.dataset.cod;
-    tarj.querySelectorAll("path").forEach(p => p.classList.toggle("on", p.dataset.cod === c));
-    nombre.textContent = a ? a.textContent.trim() : base;
-    tarj.setAttribute("href", a ? a.getAttribute("href") : ir);
-  };
-  const enlaces = [...panel.querySelectorAll("a[data-cod]")];
-  // con el foco, solo si es del teclado: al abrir el menú el foco cae en el primer renglón y el mapa no tiene que arrancar en CABA
-  enlaces.forEach(a => { a.addEventListener("pointerenter", () => marcar(a)); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) marcar(a); }); });
-  tarj.querySelectorAll("path").forEach(p => p.addEventListener("pointerenter", () => marcar(enlaces.find(a => a.dataset.cod === p.dataset.cod))));
-  panel.querySelector(".mx").addEventListener("pointerleave", () => marcar(null));
-})();
-
 /* Provincia elegida: un indicador en la barra con su bandera, que lleva al perfil y la borra ("Ver todo el país").
    No la elige: eso se hace solo en provincia.html. También aparece al final de las migas. */
 const CORTO_CHIP = {"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego"};

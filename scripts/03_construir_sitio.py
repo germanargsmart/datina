@@ -1453,31 +1453,46 @@ _ART_MENU = next(i for b in ("pais", "provincias") for i, *_ in _ARTS_JS if _ART
 
 
 # Menús en cajas (elegidos por el autor el 30 de noviembre de 2026 entre sus propias maquetas: "es la que más me gusta"). Reemplaza en la
-# barra al vidrio con capítulos del 28 de noviembre: cada grupo en su caja, con un ícono de línea en un cuadrado celeste y su nombre en azul,
-# sus páginas en renglones con › a la derecha (la de la página actual, en celeste: lo marca datina.js con aria-current), una tarjeta a la
-# derecha con datos de verdad y una fila de accesos abajo. Los capítulos de cada tema quedan en su página y en el menú del celular, que no
-# cambia. Los íconos son dibujos de línea propios, del mismo trazo en todos (el autor los trajo en sus maquetas)
+# barra al vidrio con capítulos del 28 de noviembre: cada grupo en su caja, con un ícono en un cuadrado celeste y su nombre en azul, sus
+# páginas en renglones con › a la derecha (la de la página actual marcada: lo hace datina.js con aria-current), una tarjeta a la derecha con
+# datos de verdad y una fila de accesos abajo. Los capítulos de cada tema quedan en su página y en el menú del celular, que no cambia.
+# Desde el 1 de diciembre de 2026 (maqueta combinada, elegida por el autor después de una prueba de usabilidad con dos lotes): el aspecto de
+# la maqueta con el estilo de su imagen (íconos de dos tonos, el cuadrado con relieve, una tarjeta distinta en cada menú y el botón redondeado)
+# con los renglones y todos los destinos de los menús en cajas. Los íconos son dibujos propios de dos tonos: la línea en azul hondo, un
+# relleno celeste (ic-r), a veces un detalle en el amarillo del sol (ic-s) o en blanco (ic-b). Nada de mapas de la Argentina ni estrellas
+# (pedidos del autor: "parece demasiado IA")
 LINEA = {
-    "personas": '<circle cx="9" cy="7.5" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17.3" cy="8.5" r="2.5"/><path d="M15.8 13.7c.5-.1 1-.2 1.5-.2 2.6 0 4.7 2.1 4.7 4.8"/>',
-    "economia": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.3A1.8 1.8 0 0 1 10.3 3.5h3.4a1.8 1.8 0 0 1 1.8 1.8V7"/><path d="M3 12.5h18"/><path d="M10.5 12.5v2h3v-2"/>',
-    "estado": '<path d="M12 3.5v17"/><path d="M7 20.5h10"/><path d="M4.5 7h15"/><path d="M7 7l-3 6.5a3 3 0 0 0 6 0z"/><path d="M17 7l-3 6.5a3 3 0 0 0 6 0z"/>',
-    "territorio": '<path d="M12 21s-7-6.2-7-11.2a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.6"/>',
-    "barras": '<path d="M6 20v-7"/><path d="M12 20V5"/><path d="M18 20v-10"/>',
-    "capas": '<path d="M12 3.5l8.5 4.6-8.5 4.6-8.5-4.6z"/><path d="M3.5 12.2l8.5 4.6 8.5-4.6"/><path d="M3.5 16.2l8.5 4.6 8.5-4.6"/>',
-    "tabla": '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17"/><path d="M3.5 15h17"/><path d="M9.5 10v9.5"/>',
-    "podio": '<path d="M3 20.5h18"/><path d="M4.5 20.5v-6h5v6"/><path d="M9.5 20.5V9h5v11.5"/><path d="M14.5 20.5v-4h5v4"/>',
-    "diario": '<rect x="3.5" y="4.5" width="14" height="15" rx="1.5"/><path d="M17.5 8.5h3v9a2 2 0 0 1-2 2h-1"/><path d="M7 8.5h7"/><path d="M7 12h7"/><path d="M7 15.5h4"/>',
-    "matraz": '<path d="M9.5 3.5h5"/><path d="M10.5 3.5v5.2L5 18.2a1.5 1.5 0 0 0 1.3 2.3h11.4a1.5 1.5 0 0 0 1.3-2.3l-5.5-9.5V3.5"/><path d="M7.5 14.5h9"/>',
-    "pregunta": '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><path d="M12 17h.01"/>',
-    "mapa": '<path d="M3.5 6.5l5.5-2.5 6 2.5 5.5-2.5v13.5l-5.5 2.5-6-2.5-5.5 2.5z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/>',
-    "dialogo": '<path d="M4 5.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 14V7A1.5 1.5 0 0 1 4 5.5z"/><path d="M20.5 9.5V17a1.5 1.5 0 0 1-1.5 1.5h-1v2.5l-3-2.5"/>',
-    "mosaico": '<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>',
-    "birrete": '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8V11"/><path d="M21.5 9v5"/>',
-    "puntos": '<path d="M4 4v16h16"/><circle cx="9" cy="14" r="1.4"/><circle cx="12.5" cy="11" r="1.4"/><circle cx="16.5" cy="8" r="1.4"/><circle cx="14" cy="14.5" r="1.4"/>',
+    "personas": '<circle class="ic-r" cx="9" cy="8" r="3.5"/><path class="ic-r" d="M3 20a6 6 0 0 1 12 0z"/><path d="M15.5 4.7a3.3 3.3 0 0 1 0 6.6"/><path d="M17.5 14.3a5.6 5.6 0 0 1 3.5 5.7"/>',
+    "economia": '<rect class="ic-r" x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"/><path d="M3 12.5h18"/><rect class="ic-s" x="10.5" y="11" width="3" height="3" rx=".8"/>',
+    "estado": '<path d="M12 3.5v16"/><path d="M7.5 20h9"/><path d="M5 7h14"/><path d="M5 7l-2.5 6"/><path d="M5 7l2.5 6"/><path class="ic-r" d="M2.5 13a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6"/><path d="M19 7l2.5 6"/><path class="ic-r" d="M16.5 13a2.5 2.5 0 0 0 5 0z"/><circle class="ic-s" cx="12" cy="4" r="1.3"/>',
+    "territorio": '<circle class="ic-s" cx="17" cy="6.5" r="2.5"/><path class="ic-r" d="M2.5 19.5l6-10 4 6.5 2.5-3.5 6.5 7z"/><path d="M6.5 13l2 1.2 1.6-1.4"/>',
+    "barras": '<path d="M3.5 20.5h17"/><rect class="ic-r" x="5" y="12" width="3.5" height="6.5" rx="1"/><rect class="ic-r" x="10.25" y="7.5" width="3.5" height="11" rx="1"/><rect class="ic-s" x="15.5" y="4" width="3.5" height="14.5" rx="1"/>',
+    "capas": '<path class="ic-r" d="M12 3.5l8.5 4.6-8.5 4.6-8.5-4.6z"/><path d="M3.5 12.2l8.5 4.6 8.5-4.6"/><path d="M3.5 16.2l8.5 4.6 8.5-4.6"/>',
+    "tabla": '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path class="ic-r" d="M5.5 4h13a2 2 0 0 1 2 2v3h-17V6a2 2 0 0 1 2-2z"/><path d="M3.5 14.5h17"/><path d="M9.5 9v11"/>',
+    "podio": '<path d="M2.5 20.5h19"/><rect class="ic-r" x="4" y="13" width="5" height="7.5" rx=".8"/><rect class="ic-s" x="9.5" y="8" width="5" height="12.5" rx=".8"/><rect class="ic-r" x="15" y="15" width="5" height="5.5" rx=".8"/>',
+    "diario": '<rect class="ic-r" x="3" y="4" width="14" height="16" rx="1.5"/><path d="M17 8h3.5v10a2 2 0 0 1-2 2H17"/><path d="M6.5 8h7"/><path d="M6.5 11.5h7"/><path d="M6.5 15h4"/>',
+    "matraz": '<path class="ic-r" d="M7.4 14.5h9.2l2.4 3.8a1.5 1.5 0 0 1-1.3 2.2H6.3A1.5 1.5 0 0 1 5 18.3z"/><path d="M9.5 3.5h5"/><path d="M10.5 3.5v5.5L5 18.3a1.5 1.5 0 0 0 1.3 2.2h11.4a1.5 1.5 0 0 0 1.3-2.2L13.5 9V3.5"/><circle class="ic-s" cx="10.5" cy="17.3" r="1"/>',
+    "escribir": '<rect class="ic-r" x="3.5" y="3.5" width="13" height="17" rx="2"/><path d="M7 8h6"/><path d="M7 11.5h6"/><path d="M7 15h2.5"/><path class="ic-b" d="M13.5 19.5l7-7-2-2-7 7-.5 2.5z"/>',
+    "mapa": '<path class="ic-r" d="M3.5 6.5l5.5-2.5 6 2.5 5.5-2.5v13.5l-5.5 2.5-6-2.5-5.5 2.5z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/><circle class="ic-s" cx="12" cy="10" r="1.6"/>',
+    "encuesta": '<rect class="ic-r" x="4.5" y="4.5" width="15" height="16" rx="2"/><rect class="ic-b" x="8.5" y="2.8" width="7" height="3.4" rx="1"/><path d="M8 11l1.3 1.3L11.5 10"/><path d="M13.5 11.3h3"/><path d="M8 16l1.3 1.3L11.5 15"/><path d="M13.5 16.3h3"/>',
+    "urna": '<path class="ic-r" d="M4 11h16v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z"/><rect class="ic-b" x="8" y="3.5" width="8" height="9.5" rx="1"/><path d="M10 6.5h4"/><path d="M10 9h2.5"/><path d="M4 13h16"/>',
+    "barco": '<path class="ic-r" d="M3 14h18l-2.5 5h-13z"/><path d="M6.5 14V10h11v4"/><path class="ic-s" d="M10 10V6.5h4V10"/><path d="M2.5 21.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/>',
+    "mudanza": '<path class="ic-r" d="M2.5 13l4.5-4 4.5 4v7.5h-9z"/><path d="M13 16l3.75-3.25L20.5 16v4.5H13z"/><path d="M8 5.5c3.5-2 8-1.5 10.5 2.5"/><path d="M18.8 4.5v3.8H15"/>',
+    "dialogo": '<path class="ic-r" d="M3.5 5h11A1.5 1.5 0 0 1 16 6.5v6a1.5 1.5 0 0 1-1.5 1.5H8.5L5 17v-3H3.5A1.5 1.5 0 0 1 2 12.5v-6A1.5 1.5 0 0 1 3.5 5z"/><path d="M18.5 9h2A1.5 1.5 0 0 1 22 10.5v6a1.5 1.5 0 0 1-1.5 1.5H20v3l-3.5-3h-4"/>',
+    "torta": '<circle cx="12" cy="12" r="8.5"/><path class="ic-r" d="M12 3.5a8.5 8.5 0 0 1 8.1 11.1L12 12z"/><path class="ic-s" d="M20.1 14.6a8.5 8.5 0 0 1-6 5.7L12 12z"/>',
+    "puntos": '<path d="M3.5 3.5v17h17"/><path d="M6.5 17.5L19.5 6" stroke-dasharray="1.5 2.3"/><circle class="ic-r" cx="8" cy="14.5" r="1.6"/><circle class="ic-r" cx="11.5" cy="13" r="1.6"/><circle class="ic-r" cx="12.5" cy="9" r="1.6"/><circle class="ic-s" cx="17" cy="8" r="1.6"/><circle class="ic-r" cx="16" cy="13.5" r="1.6"/>',
+    "mosaico": '<rect class="ic-r" x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect class="ic-s" x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    # las cinco regiones, con algo propio de cada una (pedido del autor: "dibujá otro ícono", en lugar del mapa con la región pintada)
+    "molino": '<path d="M2.5 21.5h19"/><path d="M8 21.5l2.6-11"/><path d="M14 21.5l-2.6-11"/><path d="M9 17.5h4"/><path d="M9.8 14h2.4"/><circle class="ic-r" cx="11" cy="7.5" r="5"/><path d="M11 2.5v10"/><path d="M6 7.5h10"/><path d="M7.5 4l7 7"/><path d="M14.5 4l-7 7"/><circle class="ic-b" cx="11" cy="7.5" r="1.3"/><path class="ic-s" d="M16 6.4h4l1-1.9v6l-1-1.9h-4z"/>',
+    "cardon": '<path d="M3 21h18"/><circle class="ic-s" cx="19" cy="4.5" r="1.7"/><rect class="ic-r" x="10.25" y="3.5" width="3.5" height="17.5" rx="1.75"/><path class="ic-r" d="M10.25 15H7.5a2.25 2.25 0 0 1-2.25-2.25v-3.5a1.25 1.25 0 0 1 2.5 0v3.25h2.5z"/><path class="ic-r" d="M13.75 12h2.5V7.75a1.25 1.25 0 0 1 2.5 0v3.75A2.75 2.75 0 0 1 16 14.25h-2.25z"/>',
+    "cataratas": '<path class="ic-r" d="M2.5 21.5V11h8.5v10.5"/><path class="ic-b" d="M2.5 6.5h8.5c2.6 0 4 1.8 4 4.5v8h-4v-8H2.5z"/><path d="M13 12.5v4.5"/><path d="M11 21.5c1.3-1 2.7-1 4 0s2.7 1 4 0 1.8-.7 2.5-.3"/><path d="M17.5 15.5h.01"/><path d="M19.5 17.5h.01"/><path d="M18 12.5h.01"/><circle class="ic-s" cx="19" cy="5" r="1.7"/>',
+    "uvas": '<path d="M12 7V3.5"/><path class="ic-s" d="M12 5.2c1.4-1.9 4.3-2.4 6-1.6-1 2-3.9 3-6 1.6z"/><circle class="ic-r" cx="8.2" cy="9.3" r="2.1"/><circle class="ic-r" cx="12" cy="9.3" r="2.1"/><circle class="ic-r" cx="15.8" cy="9.3" r="2.1"/><circle class="ic-r" cx="10.1" cy="12.9" r="2.1"/><circle class="ic-r" cx="13.9" cy="12.9" r="2.1"/><circle class="ic-r" cx="12" cy="16.5" r="2.1"/>',
+    "fitzroy": '<path class="ic-r" d="M2.5 19.5l5-8 2 2 3.5-9.5 3 6.5 2-2 3.5 11z"/><path class="ic-b" d="M11.4 8.8L13 4l1.9 4.2-1.6-.7z"/><path d="M2 21.5h20"/>',
 }
 linea_svg = lambda n: f'<svg class="mx-li" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{LINEA[n]}</svg>'
 _MX_CHEV = '<svg class="mx-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>'
 _MX_IR = '<svg class="mx-ir-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'
+_MX_LUPA = '<svg class="mx-ir-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>'
 
 
 def _r1(v):
@@ -1485,10 +1500,13 @@ def _r1(v):
     return str(decimal.Decimal(str(v)).quantize(decimal.Decimal("0.1"), decimal.ROUND_HALF_UP)).replace(".", ",")
 
 
-def _mx_caja(pre, clave, nombre, icono, renglones):
-    """Una caja de un menú en cajas: el ícono, el nombre del grupo y sus renglones (enlaces con › a la derecha)"""
+def _mx_caja(pre, clave, nombre, icono, renglones, href=None):
+    """Una caja de un menú en cajas: el ícono, el nombre del grupo y sus renglones (enlaces con › a la derecha). El nombre es un enlace, en azul y
+    con una flecha, cuando hay adónde ir (los grupos de Temas, a su lugar en la portada, el Laboratorio y Artículos), y si no, un rótulo en tinta
+    (en la prueba de usabilidad del 1 de diciembre de 2026, un nombre que parecía enlace y no lo era confundía)"""
+    t = (f'<a class="mx-gt-a" href="{href}">{e(nombre)}{_MX_IR}</a>' if href else e(nombre))
     return (f'<div class="mx-caja" role="group" aria-labelledby="{pre}-{clave}"><span class="mx-cuad">{icono}</span><div class="mx-cuerpo">'
-            f'<p class="mx-gt" id="{pre}-{clave}">{e(nombre)}</p><ul class="mx-lista">{renglones}</ul></div></div>')
+            f'<p class="mx-gt{"" if href else " mx-gt-rot"}" id="{pre}-{clave}">{t}</p><ul class="mx-lista">{renglones}</ul></div></div>')
 
 
 def _mx_renglon(p, nombre=None):
@@ -1503,20 +1521,24 @@ def _mx_pie(items):
             + "</div>")
 
 
+# el botón de las tarjetas: el secundario del sitio, redondeado y sin mayúsculas (boton mx-pill, maqueta combinada del 1 de diciembre de 2026)
+_mx_boton = lambda t: f'<span class="boton mx-pill">{e(t)}{_MX_IR}</span>'
+
+
 def _mx_rutas():
     """La tarjeta de Rutas comerciales: el mapa del mundo con los recorridos y la parte de los cuatro destinos principales, del último año"""
     partes = "".join(f'<span>{e(n)} <b>{_r1(v)}%</b></span>' for _, n, v in MUNDO_PARTES)
     return (f'<a class="mx-tarj" href="{url_menu("rutas")}"><img class="mx-mundo" src="img/menu-mundo.svg?v={V_MUNDO}" width="280" height="170" alt="" '
             f'loading="lazy" decoding="async"><span class="mx-tarj-t">{e(nombre_menu("rutas"))}</span><span class="mx-tarj-d">{e(_SEC_PREG("rutas"))}</span>'
-            f'<span class="mx-partes"><span class="mx-partes-t">De lo exportado en {MUNDO_ANIO}:</span>{partes}</span>'
-            f'<span class="boton">Ver el mapa{_MX_IR}</span></a>')
+            f'<span class="mx-partes"><span class="mx-partes-t">De lo exportado en {MUNDO_ANIO}:</span>{partes}</span>{_mx_boton("Ver el mapa")}</a>')
 
 
 _SEC_PREG = lambda p: next(s[7] or s[2] for s in SECCIONES if s[0] == p)
 
 
 def _temas_cajas(pre):
-    cajas = "".join(_mx_caja(pre, g, n, linea_svg(g), "".join(_mx_renglon(p) for it in items for p in _paginas_item(it))) for g, n, items in GRUPOS)
+    cajas = "".join(_mx_caja(pre, g, n, linea_svg(g), "".join(_mx_renglon(p) for it in items for p in _paginas_item(it)), f"./#tg-{g}")
+                    for g, n, items in GRUPOS)
     pie = _mx_pie([*[(url_menu(p), "barras", nombre_menu(p), "La cifra clave de cada ficha, tema por tema") for p in TEMAS_EXTRA],
                    ("./#secciones", "capas", "Todos los temas", "Los cuatro grupos en la portada"),
                    (url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
@@ -1531,70 +1553,91 @@ def _preg_o(p):
     except AssertionError:
         return _SEC_PREG(p)
 
-def _mx_renglon2(p, linea):
-    """Un renglón de dos líneas: el nombre y la pregunta de su página (Herramientas)"""
-    return (f'<li><a class="mx-dos" href="{url_menu(p)}"><span class="mx-dos-t"><span class="mx-dos-n">{e(nombre_menu(p))}</span>'
+
+def _mx_renglon2(p, linea, ico=None):
+    """Un renglón de dos líneas: el nombre y la pregunta de su página (Historias y Herramientas). En Herramientas, con el ícono de cada una"""
+    i = f'<span class="mx-mini">{linea_svg(ico)}</span>' if ico else ""
+    return (f'<li><a class="mx-dos" href="{url_menu(p)}">{i}<span class="mx-dos-t"><span class="mx-dos-n">{e(nombre_menu(p))}</span>'
             f'<span class="mx-dos-d">{e(linea)}</span></span>{_MX_CHEV}</a></li>')
 
 
 # Provincias: las 24 jurisdicciones por región estadística del INDEC, con CABA junto a la pampeana (la región Gran Buenos Aires del INDEC parte
-# la provincia de Buenos Aires en dos), aprobadas por el autor el 30 de noviembre de 2026. El mapa de la tarjeta es el de provincias.geojson,
-# simplificado al tamaño de la tarjeta: datina.js pinta la jurisdicción que toca el mouse o el foco. El ícono de cada región es el mismo mapa
-# (con <use>, sin repetir las formas) con su región pintada
-REGIONES = [("pampeana", "CABA y región pampeana", ["02", "06", "14", "30", "42", "82"]), ("noroeste", "Noroeste", ["10", "38", "46", "66", "86", "90"]),
-            ("noreste", "Noreste", ["22", "18", "34", "54"]), ("cuyo", "Cuyo", ["50", "70", "74"]), ("patagonia", "Patagonia", ["26", "58", "62", "78", "94"])]
-assert sorted(c for _, _, cs in REGIONES for c in cs) == sorted(c for c in NOMBRE_PROV if c != "00"), "las regiones no tienen las 24 jurisdicciones"
-
-
-def _formas_provincias():
-    geo = json.loads((SITIO / "datos" / "provincias.geojson").read_text(encoding="utf-8"))
-    k = math.cos(math.radians(38))
-    formas = {}
-    for f in geo["features"]:
-        g = f["geometry"]
-        d = ""
-        for pol in (g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]):
-            pts = []
-            for lon, lat in pol[0]:
-                if lat < -56:
-                    continue
-                x, y = (lon + 74) * k * 10, (-lat - 21) * 10
-                if not pts or abs(x - pts[-1][0]) + abs(y - pts[-1][1]) >= 1.2:
-                    pts.append((x, y))
-            if len(pts) >= 4:
-                d += "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z"
-        formas[f["properties"]["codigo_indec"]] = d
-    return formas
-
-
-_FORMAS_PROV = _formas_provincias()
-_MAPA_ARG = ('<svg class="mx-arg" viewBox="0 0 170 352" aria-hidden="true" focusable="false"><g id="mx-arg">'
-             + "".join(f'<path id="mx-p{c}" data-cod="{c}" d="{_FORMAS_PROV[c]}"/>' for c in sorted(_FORMAS_PROV)) + "</g></svg>")
-_mini_region = lambda cods: ('<svg class="mx-reg" viewBox="0 0 170 352" aria-hidden="true" focusable="false">'
-                             + "".join(f'<use href="#mx-p{c}"{" class=" + chr(34) + "si" + chr(34) if c in cods else ""}/>' for c in sorted(_FORMAS_PROV)) + "</svg>")
+# la provincia de Buenos Aires en dos), aprobadas por el autor el 30 de noviembre de 2026. Cada región con su ícono. A la derecha, desde el 1 de
+# diciembre de 2026, un buscador en lugar del mapa: las banderas ya están en los renglones. datina.js apaga las que no coinciden con lo escrito
+# y, si queda una, la tarjeta lleva a su página (sin JavaScript, el campo no se ve y la tarjeta lleva a la página de provincia)
+REGIONES = [("pampeana", "CABA y región pampeana", ["02", "06", "14", "30", "42", "82"], "molino"),
+            ("noroeste", "Noroeste", ["10", "38", "46", "66", "86", "90"], "cardon"),
+            ("noreste", "Noreste", ["22", "18", "34", "54"], "cataratas"), ("cuyo", "Cuyo", ["50", "70", "74"], "uvas"),
+            ("patagonia", "Patagonia", ["26", "58", "62", "78", "94"], "fitzroy")]
+assert sorted(c for _, _, cs, _ in REGIONES for c in cs) == sorted(c for c in NOMBRE_PROV if c != "00"), "las regiones no tienen las 24 jurisdicciones"
 
 
 def _provincias_cajas(pre):
     fila = lambda c: (f'<li><a class="con-bandera" href="{PAG_PROV[c]}" data-cod="{c}"><span class="mx-ban"><img class="bandera" src="datos/banderas/{c}.png" alt="" '
                       f'width="24" height="16" loading="lazy" decoding="async">{e(NOMBRE_PROV[c])}</span>{_MX_CHEV}</a></li>')
-    cajas = "".join(_mx_caja(pre, f"r-{k}", n, _mini_region(cs), "".join(fila(c) for c in cs)) for k, n, cs in REGIONES)
+    cajas = "".join(_mx_caja(pre, f"r-{k}", n, linea_svg(ico), "".join(fila(c) for c in cs)) for k, n, cs, ico in REGIONES)
     items = next(x[4] for x in MENUS if x[0] == "provincias")
     comparar = _mx_caja(pre, "comparar", "Para comparar las provincias", linea_svg("podio"), "".join(_mx_renglon(p) for p in items))
-    tarjeta = (f'<a class="mx-tarj mx-tarj-arg" href="{url_menu("provincia")}" data-ir="{url_menu("provincia")}">{_MAPA_ARG}'
-               f'<span class="mx-tarj-t">Las 24 jurisdicciones</span>'
-               f'<span class="mx-tarj-d">Cada provincia frente al país</span><span class="boton">Ver la provincia{_MX_IR}</span></a>')
-    pie = _mx_pie([(url_menu("mesas"), "mapa", nombre_menu("mesas"), _SEC_PREG("mesas")),
-                   (url_menu("migracion-interna"), "personas", nombre_menu("migracion-interna"), _SEC_PREG("migracion-interna")),
+    ir = url_menu("provincia")
+    tarjeta = (f'<div class="mx-tarj mx-tarj-busca"><p class="mx-rot">Las 24 jurisdicciones</p>'
+               f'<div class="prov-filtro mx-filtro" hidden><label class="solo-lector" for="{pre}-prov-q">Buscar provincia</label>{_MX_LUPA}'
+               f'<input type="search" id="{pre}-prov-q" placeholder="Buscar provincia" autocomplete="off" spellcheck="false" aria-controls="{pre}-prov-cajas">'
+               f'<p class="prov-vacio solo-lector" role="status"></p></div>'
+               f'<p class="mx-tarj-t">Cada provincia frente al país</p>'
+               f'<p class="mx-tarj-d">Sus datos, su puesto entre las 24 y cómo cambió.</p>'
+               f'<a class="boton mx-pill" href="{ir}" data-ir="{ir}">Ver la provincia{_MX_IR}</a></div>')
+    pie = _mx_pie([(url_menu("mesas"), "urna", nombre_menu("mesas"), _SEC_PREG("mesas")),
+                   (url_menu("migracion-interna"), "mudanza", nombre_menu("migracion-interna"), _SEC_PREG("migracion-interna")),
                    (url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
                    ("./#secciones", "capas", "Todos los temas", "Los cuatro grupos en la portada")])
-    return f'<div class="mx mx-prov">{cajas}{comparar}{tarjeta}</div>{pie}'
+    return f'<div class="mx mx-prov" id="{pre}-prov-cajas">{cajas}{comparar}{tarjeta}</div>{pie}'
 
 
 # Historias: las partes de Historias con datos, el Laboratorio con sus piezas (la de la Corte Suprema, con página propia, como li.sub debajo
-# del Laboratorio), ocho artículos en dos columnas y, a la derecha, lo que responden tres artículos: la respuesta la escribe en cada página
-# scripts/texto_en_html.mjs (span.art-resp, la misma de la lista de Artículos). En la edición en inglés va vacía y la tarjeta queda con los títulos
-# la pieza de la Corte Suprema, con página propia: el mismo título que en el Laboratorio
+# del Laboratorio), ocho artículos en dos columnas y, a la derecha, el último artículo (1 de diciembre de 2026, decisión del autor: "siempre el
+# más nuevo"): su pregunta, un gráfico chico de su tabla y su respuesta, que escribe en cada página scripts/texto_en_html.mjs (span.art-resp, la
+# misma de la lista de Artículos; en la edición en inglés va vacía). El más nuevo es el primero de la lista de artículos (ART_SERIE de
+# scripts/partes/articulos.js), que tiene que ser también el primero de la plantilla. Cada artículo que pueda quedar primero declara su gráfico
+# en MINI_ART: "provincias" (las 24 de mayor a menor, con la línea del país), sacado de su tabla en sitio/datos/. El gráfico tiene que medir
+# lo mismo que la respuesta del artículo. Si el primero no tiene gráfico, el armado frena
 _TITULO_CORTE = texto(re.search(r'<article class="lab-pieza[^"]*" id="l-corte-lab".*?<h2[^>]*>(.*?)</h2>', base, re.S).group(1))
+MINI_ART = {
+    "a-empleo-mujeres": {"tipo": "provincias", "tabla": "empleo_mujeres_provincias", "valor": "pct_mujeres",
+                         "rotulo": lambda: f"Mujeres de 25 a 54 años con empleo en {RESUMEN['empleo_mujeres']['anio']}, por provincia, en %"},
+}
+_ART_NUEVO = _ARTS_JS[0][0]
+assert NOTAS[0][0] == _ART_NUEVO, (f"el artículo más nuevo es el primero de la lista de scripts/partes/articulos.js ({_ART_NUEVO}) y tiene que ser "
+                                   f"también el primero de la plantilla ({NOTAS[0][0]})")
+assert _ART_NUEVO in MINI_ART, (f"el artículo más nuevo ({_ART_NUEVO}) va en la tarjeta del menú Historias y necesita su gráfico en MINI_ART "
+                                "(03_construir_sitio.py): qué tabla y qué columna, que midan lo mismo que su respuesta")
+
+
+def _mx_mini_provincias(m):
+    """Las 24 jurisdicciones de mayor a menor como puntos, con la más alta y la más baja nombradas y la línea del país (la fila "00" de la tabla)"""
+    with open(SITIO / "datos" / f"{m['tabla']}.csv", encoding="utf-8", newline="") as f:
+        filas = list(csv.DictReader(f))
+    pais = next(float(r[m["valor"]]) for r in filas if r["codigo_indec"] == "00")
+    v = sorted(((r["codigo_indec"], float(r[m["valor"]])) for r in filas if r["codigo_indec"] != "00"), key=lambda x: -x[1])
+    assert len(v) == 24, f"{m['tabla']}: la tarjeta del menú Historias necesita las 24 jurisdicciones"
+    W, H = 240, 124
+    lo, hi = math.floor((v[-1][1] - 5) / 5) * 5, math.ceil((v[0][1] + 4) / 5) * 5
+    X = lambda i: 6 + i * (W - 12) / 23
+    Y = lambda p: H - (p - lo) / (hi - lo) * H
+    puntos = "".join(f'<circle{" class=" + chr(34) + "ext" + chr(34) if i in (0, 23) else ""} cx="{X(i):.1f}" cy="{Y(p):.1f}" r="{4.5 if i in (0, 23) else 3.5}"/>'
+                     for i, (_, p) in enumerate(v))
+    nom = lambda c: e(NOMBRE_PROV[c])
+    return (f'<svg class="mx-graf" viewBox="0 0 {W} {H + 6}" aria-hidden="true" focusable="false">'
+            f'<path class="pais" d="M0,{Y(pais):.1f}H{W}"/><text class="p" x="{W}" y="{Y(pais) - 5:.1f}" text-anchor="end">País <tspan class="val">{_r1(pais)}%</tspan></text>{puntos}'
+            f'<text x="{X(0) + 9:.1f}" y="{Y(v[0][1]) + 4:.1f}">{nom(v[0][0])} <tspan class="val">{_r1(v[0][1])}%</tspan></text>'
+            f'<text x="{X(23) - 9:.1f}" y="{Y(v[23][1]) + 4:.1f}" text-anchor="end">{nom(v[23][0])} <tspan class="val">{_r1(v[23][1])}%</tspan></text></svg>')
+
+
+def _mx_ultimo():
+    m = MINI_ART[_ART_NUEVO]
+    graf = {"provincias": _mx_mini_provincias}[m["tipo"]](m)
+    return (f'<a class="mx-tarj mx-tarj-art" href="{url_pagina(_ART_NUEVO)}"><span class="mx-rot">El último artículo</span>'
+            f'<span class="mx-tarj-t">{e(_NOTA_DE[_ART_NUEVO][2])}</span>{graf}<span class="mx-eje">{e(m["rotulo"]())}</span>'
+            f'<span class="art-resp" data-art="{_ART_NUEVO}"></span>{_mx_boton("Leer el artículo")}</a>')
 
 
 def _historias_cajas(pre):
@@ -1605,29 +1648,45 @@ def _historias_cajas(pre):
                       "".join(_mx_renglon2(p, _preg_pagina(p)) for p in items if p != "corte-suprema"))
     lab = _mx_caja(pre, "h-lab", nombre_menu("laboratorio"), linea_svg("matraz"),
                    f'<li class="sub"><a href="{url_menu("corte-suprema")}" class="mx-largo">{e(_TITULO_CORTE)}{_MX_CHEV}</a></li>'
-                   + "".join(f'<li><a class="mx-largo" href="{url_menu("laboratorio")}#{i}">{e(t)}{_MX_CHEV}</a></li>' for i, t in LAB_PIEZAS_IDX))
+                   + "".join(f'<li><a class="mx-largo" href="{url_menu("laboratorio")}#{i}">{e(t)}{_MX_CHEV}</a></li>' for i, t in LAB_PIEZAS_IDX),
+                   url_menu("laboratorio"))
     arts = [i for i, *_ in _ARTS_JS]
-    lista = _mx_caja(pre, "h-arts", nombre_menu("articulos"), linea_svg("pregunta"),
-                     "".join(f'<li><a class="mx-largo" href="{url_pagina(i)}">{e(_NOTA_DE[i][2])}{_MX_CHEV}</a></li>' for i in arts[:8]))
-    resp = "".join(f'<span class="mx-resp"><span class="art-resp" data-art="{i}"></span><span class="mx-resp-t">{e(_NOTA_DE[i][2])}</span></span>' for i in arts[1:4])
-    tarjeta = (f'<a class="mx-tarj mx-tarj-resp" href="{url_menu("articulos")}"><span class="mx-resp-cab">Lo que responden los artículos</span>{resp}'
-               f'<span class="boton">{e(nombre_menu("articulos"))}{_MX_IR}</span></a>')
+    lista = _mx_caja(pre, "h-arts", nombre_menu("articulos"), linea_svg("escribir"),
+                     "".join(f'<li><a class="mx-largo" href="{url_pagina(i)}">{e(_NOTA_DE[i][2])}{_MX_CHEV}</a></li>' for i in arts[:8]), url_menu("articulos"))
     pie = _mx_pie([(url_menu("cruces"), "puntos", nombre_menu("cruces"), _SEC_PREG("cruces")),
                    (url_menu("salud-democratica"), "dialogo", nombre_menu("salud-democratica"), _SEC_PREG("salud-democratica")),
                    (url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
                    ("./#secciones", "capas", "Todos los temas", "Los cuatro grupos en la portada")])
-    return f'<div class="mx mx-hist">{partes}{lab}{lista}{tarjeta}</div>{pie}'
+    return f'<div class="mx mx-hist">{partes}{lab}{lista}{_mx_ultimo()}</div>{pie}'
 
 
-# Herramientas: dos cajas de tres herramientas, con la pregunta de su página, la tarjeta de Elecciones por mesa con el mapa de la Argentina
-# (el de Provincias, con <use>) y abajo el Catálogo y las herramientas de las provincias y de educación
+# Herramientas: dos cajas de tres herramientas, cada una con su ícono y la pregunta de su página, y abajo el Catálogo y las herramientas de las
+# provincias. A la derecha, desde el 1 de diciembre de 2026, la línea de la democracia electoral de V-Dem desde 1810 (Salud democrática) en
+# lugar del mapa de la Argentina, de salud_democratica_vdem.csv
+def _mx_vdem():
+    with open(SITIO / "datos" / "salud_democratica_vdem.csv", encoding="utf-8", newline="") as f:
+        v = [(int(r["anio"]), float(r["valor"])) for r in csv.DictReader(f) if r["variable"] == "v2x_polyarchy"]
+    assert len(v) > 100, "salud_democratica_vdem.csv: falta la serie de v2x_polyarchy"
+    W, H = 240, 84
+    (x0, _), (x1, ult) = v[0], v[-1]
+    X = lambda a: (a - x0) / (x1 - x0) * (W - 8) + 4
+    Y = lambda p: H - 4 - p * (H - 12)
+    d = "".join(f'{"L" if i else "M"}{X(a):.1f},{Y(p):.1f}' for i, (a, p) in enumerate(v))
+    val = str(decimal.Decimal(str(ult)).quantize(decimal.Decimal("0.01"), decimal.ROUND_HALF_UP)).replace(".", ",")
+    return (f'<svg class="mx-graf mx-serie" viewBox="0 0 {W} {H + 16}" aria-hidden="true" focusable="false">'
+            f'<path class="area" d="{d}L{X(x1):.1f},{H - 4}L{X(x0):.1f},{H - 4}Z"/><path class="eje" d="M4,{H - 4}H{W - 4}"/><path class="lin" d="{d}"/>'
+            f'<circle class="ext" cx="{X(x1):.1f}" cy="{Y(ult):.1f}" r="3.5"/><text x="4" y="{H + 12}">{x0}</text><text x="{W - 4}" y="{H + 12}" text-anchor="end">{x1}</text>'
+            f'<text class="val" x="{X(x1) - 10:.1f}" y="{Y(ult) + 16:.1f}" text-anchor="end">{val}</text></svg>')
+
+
 def _herramientas_cajas(pre):
-    mapas = _mx_caja(pre, "t-mapas", "Mapas", linea_svg("mapa"), "".join(_mx_renglon2(p, _SEC_PREG(p)) for p in ["mesas", "rutas", "migracion-interna"]))
-    opinion = _mx_caja(pre, "t-opinion", "Encuestas y cruces", linea_svg("dialogo"),
-                       "".join(_mx_renglon2(p, _SEC_PREG(p)) for p in ["salud-democratica", "mapa-de-creencias", "cruces"]))
-    tarjeta = (f'<a class="mx-tarj mx-tarj-arg" href="{url_menu("mesas")}"><svg class="mx-arg" viewBox="0 0 170 352" aria-hidden="true" focusable="false">'
-               f'<use href="#mx-arg"/></svg><span class="mx-tarj-t">{e(nombre_menu("mesas"))}</span><span class="mx-tarj-d">{e(_SEC_PREG("mesas"))}</span>'
-               f'<span class="boton">Ver el mapa{_MX_IR}</span></a>')
+    mapas = _mx_caja(pre, "t-mapas", "Mapas", linea_svg("mapa"),
+                     "".join(_mx_renglon2(p, _SEC_PREG(p), i) for p, i in [("mesas", "urna"), ("rutas", "barco"), ("migracion-interna", "mudanza")]))
+    opinion = _mx_caja(pre, "t-opinion", "Encuestas y cruces", linea_svg("encuesta"),
+                       "".join(_mx_renglon2(p, _SEC_PREG(p), i) for p, i in [("salud-democratica", "dialogo"), ("mapa-de-creencias", "torta"), ("cruces", "puntos")]))
+    tarjeta = (f'<a class="mx-tarj mx-tarj-dem" href="{url_menu("salud-democratica")}"><span class="mx-rot">Índice de democracia electoral de V‑Dem, de 0 a 1</span>'
+               f'{_mx_vdem()}<span class="mx-tarj-t">{e(nombre_menu("salud-democratica"))}</span><span class="mx-tarj-d">{e(_SEC_PREG("salud-democratica"))}</span>'
+               f'{_mx_boton("Ver la herramienta")}</a>')
     pie = _mx_pie([(url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
                    (url_menu("indice"), "podio", nombre_menu("indice"), _preg_pagina("indice")),
                    (url_menu("departamentos"), "mosaico", nombre_menu("departamentos"), _preg_o("departamentos"))])

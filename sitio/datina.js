@@ -3934,12 +3934,20 @@ MENUS.push(yo);
 document.querySelectorAll(".prov-filtro").forEach(caja => {
 const ent = caja.querySelector("input"), lista = document.getElementById(ent.getAttribute("aria-controls")), aviso = caja.querySelector(".prov-vacio");
 const st = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-const visibles = () => [...lista.querySelectorAll("li")].filter(li => !li.hidden).map(li => li.querySelector("a"));
+const apaga = caja.classList.contains("mx-filtro"), tarj = caja.closest(".mx-tarj"), base = tarj?.querySelector(".mx-tarj-t").textContent;
+const filas = () => [...lista.querySelectorAll("li")].filter(li => !apaga || li.querySelector("a[data-cod]"));
+const fuera = li => apaga ? li.classList.contains("mx-fuera") : li.hidden;
+const visibles = () => filas().filter(li => !fuera(li)).map(li => li.querySelector("a"));
 caja.hidden = false;
 ent.addEventListener("input", () => {
 const q = st(ent.value);
-lista.querySelectorAll("li").forEach(li => { li.hidden = !!q && !st(li.textContent).includes(q); });
+filas().forEach(li => { const no = !!q && !st(li.textContent).includes(q); if (apaga) li.classList.toggle("mx-fuera", no); else li.hidden = no; });
 const n = visibles().length;
+if (apaga) {
+const tit = tarj.querySelector(".mx-tarj-t"), btn = tarj.querySelector(".mx-pill"), una = q && n === 1 ? visibles()[0] : null;
+tit.textContent = una ? una.textContent.trim() : base;
+btn.setAttribute("href", una ? una.getAttribute("href") : btn.dataset.ir);
+}
 lista.classList.toggle("filtrada", !!q);
 aviso.textContent = !q ? "" : n ? (n === 1 ? tr("Queda 1 jurisdicción") : tr("Quedan {n} jurisdicciones").replace("{n}", n)) : tr("Ninguna jurisdicción coincide");
 caja.classList.toggle("sin-nada", !!q && !n);
@@ -4954,21 +4962,6 @@ f.querySelectorAll(".grafico[data-g]").forEach(gr => { if (gr.offsetParent) DIB[
 document.querySelectorAll(".lab-pieza").forEach(f => vistasL.observe(f));
 document.querySelectorAll(".menu-panel a, .pie-mapa a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === SECCION));
 document.querySelectorAll(".grupo-btn").forEach(b => b.setAttribute("aria-current", b.dataset.secs.split(" ").includes(SECCION)));
-(() => {
-const panel = document.getElementById("gm-provincias"), tarj = panel?.querySelector(".mx-tarj-arg");
-if (!tarj) return;
-const nombre = tarj.querySelector(".mx-tarj-t"), base = nombre.textContent, ir = tarj.getAttribute("href");
-const marcar = a => {
-const c = a?.dataset.cod;
-tarj.querySelectorAll("path").forEach(p => p.classList.toggle("on", p.dataset.cod === c));
-nombre.textContent = a ? a.textContent.trim() : base;
-tarj.setAttribute("href", a ? a.getAttribute("href") : ir);
-};
-const enlaces = [...panel.querySelectorAll("a[data-cod]")];
-enlaces.forEach(a => { a.addEventListener("pointerenter", () => marcar(a)); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) marcar(a); }); });
-tarj.querySelectorAll("path").forEach(p => p.addEventListener("pointerenter", () => marcar(enlaces.find(a => a.dataset.cod === p.dataset.cod))));
-panel.querySelector(".mx").addEventListener("pointerleave", () => marcar(null));
-})();
 const CORTO_CHIP = {"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego"};
 const pintarChip = () => {
 const chip = document.getElementById("prov-chip"), nom = NOMBRES[prov];

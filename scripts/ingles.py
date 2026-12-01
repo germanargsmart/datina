@@ -605,6 +605,8 @@ def _resto(h, pid, conf, T, cruda, viejos):
                           ' (van en "comun" de textos.json, o en "textos" de la página con su huella: python scripts/ingles.py --pagina ' + pid + ")")
     # las partes de los destinos de Rutas en el menú Temas (menús en cajas, 30 de noviembre de 2026): 03 las escribe con coma decimal
     cuerpo = re.sub(r'<span class="mx-partes">.*?</span></span>', lambda m: re.sub(r"<b>(\d+),(\d)%</b>", r"<b>\1.\2%</b>", m[0]), cuerpo, flags=re.S)
+    # y los gráficos chicos de las tarjetas de los menús (el último artículo y V-Dem, 1 de diciembre de 2026): las cifras con coma decimal
+    cuerpo = re.sub(r'<svg class="mx-graf.*?</svg>', lambda m: re.sub(r">(\d+),(\d+)(%?)<", r">\1.\2\3<", m[0]), cuerpo, flags=re.S)
     cuerpo = re.sub(r"<\x00(\d+)\x00>", lambda m: guardado[int(m[1])], cuerpo)
     return cabeza + cuerpo
 
