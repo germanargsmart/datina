@@ -55,7 +55,8 @@ scripts/texto_en_html.mjs      desde el 16 de noviembre de 2026 (plan técnico, 
                                en la fecha de los datos, y deja escrito en el HTML el texto de los artículos y de cada interpretación (data-t), que antes
                                escribía solo datina.js al cargar. Por eso 03 necesita Node 22 o más y Chrome, como la prueba de páginas. Desde el 25 de
                                noviembre de 2026 escribe también lo de los artículos fuera de sus páginas (las tarjetas de la portada, las respuestas de
-                               Artículos y "Artículos con este dato" de cada ficha), que calcula DATINA_ARMADO_ARTICULOS, en scripts/partes/articulos.js
+                               Artículos y "Artículos con este dato" de cada ficha), que calcula DATINA_ARMADO_ARTICULOS, en scripts/partes/articulos.js. Desde el 1 de diciembre de 2026, también
+                               los doce datos destacados de la portada
 scripts/elecciones_mesas.py    desde el 4 de noviembre de 2026, arma sitio/datos/mesas/ (resultados por mesa y circuito, 87 MB), que 03 no toca. Se corre una vez por
                                elección. La página es scripts/mesas.js, aparte de datina.js, y la prueba scripts/prueba_mesas.py: docs/roadmap/MESAS.md
 scripts/elecciones_mapa.py     desde el 5 de noviembre de 2026, el mapa de esa herramienta: une la cartografía de los circuitos con los resultados (sitio/datos/mesas/geo/ y mapa/). Los colores de
