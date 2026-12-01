@@ -569,7 +569,7 @@ UNIDADES = {"%", "% de los chicos de la edad", "% de estudiantes de 6 grado", "%
             "pesos corrientes por mes, promedio por puesto, con aguinaldo en junio y diciembre", "pesos de AAAA por habitante",
             "pesos por habitante", "pesos por litro, mediana de las estaciones", "por 1.000 nacidos vivos",
             "por 100.000 habitantes de 5 años y más", "por cada 100.000 habitantes", "pozos terminados por año", "puntos",
-            "solicitudes", "tarjetas", "toneladas", "toneladas por año", "trámites", "turistas", "turistas por cada 100 habitantes",
+            "solicitudes", "tarjetas", "toneladas", "toneladas por año", "millones de toneladas de CO2 equivalente", "toneladas de CO2 equivalente por habitante", "trámites", "turistas", "turistas por cada 100 habitantes",
             "vehículos", "viajeros", "viajes de turistas", "viajes por mes", "visitas", "víctimas cada 100.000 habitantes",
             "índice de 0 a 100", "índice de 0 a 5", "índice, 17 de diciembre de AAAA = 100", "índice, AAAA = 100",
             "índice, diciembre de AAAA = 100"}
@@ -652,6 +652,7 @@ ANIO_DATO = {  # tabla -> dónde dice el resumen el año del dato (None: sin añ
     "medicos_provincias": ("medicos", "anio"), "hospitales_provincias": ("establecimientos", "anio"),
     "deuda_provincias": ("deuda_provincias", "anio"), "sociedades_provincias": ("sociedades", "anio"),
     "representacion_provincias": None, "ministros_provincias": None, "cruces_provincias": None,
+    "emisiones_provincias": ("emisiones", "anio"),
 }
 TASAS_POB = {  # tabla -> [(numerador, multiplicador del numerador, tasa publicada, cada cuántos habitantes)]
     "empleo_provincias": [("miles", 1000, "cada_100", 100)], "empresas_provincias": [("empresas", 1, "cada_1000_hab", 1000)],
@@ -665,6 +666,7 @@ TASAS_POB = {  # tabla -> [(numerador, multiplicador del numerador, tasa publica
     "patentamientos_provincias": [("autos", 1, "autos_1000", 1000)], "exportaciones_provincias": [("millones_usd", 1e6, "usd_por_habitante", 1)],
     "empleo_publico_provincias": [("cargos", 1, "cada_1000", 1000)], "impuestos_provinciales": [("millones", 1e6, "por_habitante", 1)],
     "regalias_provincias": [("usd_crudo_millones", 1e6, "usd_crudo_hab", 1)],
+    "emisiones_provincias": [("total_mt", 1e6, "t_hab", 1)],
 }
 
 

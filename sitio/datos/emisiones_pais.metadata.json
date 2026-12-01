@@ -1,0 +1,71 @@
+{
+ "tabla": "emisiones_pais.csv",
+ "titulo": "¿Cuántas toneladas de gases de efecto invernadero emite cada provincia?",
+ "descripcion": "Emisiones netas en CO₂ equivalente, por habitante y en total, de cada provincia en 2022, y por sector desde 1990",
+ "seccion": "Naturaleza y ambiente",
+ "ficha": "https://datina.com.ar/naturaleza#f-emisiones",
+ "fuente": "Subsecretaría de Ambiente, Inventario Nacional de Gases de Efecto Invernadero (serie del país y desagregación por jurisdicción), y proyecciones de población del INDEC.",
+ "organismos": [
+  "INGEI (Inventario Nacional de Gases de Efecto Invernadero)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1990 a 2022",
+ "anio_desde": 1990,
+ "anio_hasta": 2022,
+ "filas": 33,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1990 a 2022"
+  },
+  {
+   "nombre": "total_mt",
+   "tipo": "Número",
+   "valores": "273,82 a 450,09"
+  },
+  {
+   "nombre": "energia_mt",
+   "tipo": "Número",
+   "valores": "102,32 a 205,13"
+  },
+  {
+   "nombre": "agro_mt",
+   "tipo": "Número",
+   "valores": "93,3 a 105,09"
+  },
+  {
+   "nombre": "tierra_mt",
+   "tipo": "Número",
+   "valores": "10,9 a 124,4"
+  },
+  {
+   "nombre": "procesos_mt",
+   "tipo": "Número",
+   "valores": "7,89 a 23,64"
+  },
+  {
+   "nombre": "residuos_mt",
+   "tipo": "Número",
+   "valores": "11,8 a 23,31"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/ingei_pais.xlsx",
+   "nombre": "Emisiones y absorciones de gases de efecto invernadero del país por sector, actividad y gas, desde 1990",
+   "organismo": "INGEI",
+   "descargado": "2026-12-01",
+   "ultimo_intento": "2026-12-01",
+   "estado": "ok",
+   "url": "https://inventariogei.ambiente.gob.ar/files/inventario-nacional-gei-emisiones_hasta_2022.xlsx"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántas toneladas de gases de efecto invernadero emite cada provincia? Con datos de Subsecretaría de Ambiente, Inventario Nacional de Gases de Efecto Invernadero (serie del país y desagregación por jurisdicción), y proyecciones de población del INDEC. https://datina.com.ar/naturaleza#f-emisiones. Consultado el día de la consulta.",
+ "datos_actualizados": "23/11/2026"
+}

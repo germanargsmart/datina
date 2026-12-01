@@ -267,7 +267,7 @@ FRECUENCIA = {
     # Naturaleza
     "f-protegida": "anio", "f-parques": "anio", "f-visitas": "mes", "f-especies": "anio", "f-pesca": "anio",
     "f-pesca-rio": "anio",
-    "f-soja": "anio", "f-cobertura-suelo": "anio",
+    "f-soja": "anio", "f-cobertura-suelo": "anio", "f-emisiones": "anio",
     # las cumbres más altas: la tabla del IGN y el relieve los arma scripts/cumbres_relieve.py, fuera de la descarga del día 5
     "f-cumbres": "a_mano",
     # Curiosidades
@@ -290,6 +290,7 @@ DEMORA_HABITUAL = {
     "f-sectores-empleo": 1,        # el mismo dato, todas las secciones (3 de noviembre de 2026)
     "f-vacunas": 6,                # la cobertura de 2024 se publicó en abril de 2026 (16 meses)
     "f-deuda-provincias": 2,       # el stock al 30 de junio de 2026 estaba publicado en octubre de 2026 (4 meses)
+    "f-emisiones": 30,             # el inventario de gases sale cada dos años: el de 2022 se publicó en marzo de 2025 (1 de diciembre de 2026)
 }
 SIN_FRESCURA = {
     "f-parques": "el año de la descripción es el de creación del último parque, no el del dato",
@@ -755,7 +756,7 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "exportaciones_dolar_trimestral", "exportaciones_cantidades_anual",
              "inflacion_mensual", "inflacion_detalle", "transito_pais", "mujeres_congreso", "tarifa_luz", "canasta_mensual", "salario_minimo_canasta", "salario_real_mensual", "actividad_mensual",
              "nacidos_otro_pais_paises", "radicaciones_nacionalidad", "argentinos_exterior_destinos",
-             "migraciones_departamentos", "soja_departamentos", "supermercados_mensual", "corte_jueces", "corte_composicion", "corte_presidentes", "bcra_variables",
+             "migraciones_departamentos", "soja_departamentos", "emisiones_provincias_serie", "supermercados_mensual", "corte_jueces", "corte_composicion", "corte_presidentes", "bcra_variables",
              # D2 del plan de mejora (28 de octubre de 2026): las tablas más pesadas que solo usa el dibujo de su ficha
              "exportaciones_destinos", "reservas_netas", "combustibles_anual", "confianza_consumidor", "expectativas_inflacion", "confianza_gobierno",
              # D2, segunda parte (4 de noviembre de 2026): más tablas que solo usa su ficha o el perfil de una provincia. nombres_top y censos_provincias no

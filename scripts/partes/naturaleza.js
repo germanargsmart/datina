@@ -8,6 +8,21 @@
 // que usan) y lo que leen otras páginas. Lo que se declara acá adentro queda para esta parte.
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["naturaleza"] = () => {
+// los cinco sectores del inventario de gases y, en la evolución, cuatro líneas: procesos industriales y residuos van juntos (sus líneas se pisaban)
+const GEI_SEC = [{k: "energia", lab: "Energía"}, {k: "agro", lab: "Agricultura y ganadería"}, {k: "tierra", lab: "Uso de la tierra"},
+  {k: "procesos", lab: "Procesos industriales"}, {k: "residuos", lab: "Residuos"}];
+const GEI_SEC4 = [{k: "energia", lab: "Energía", corto: "Energía", frase: "la energía", c: () => NAR, w: 2.6},
+  {k: "agro", lab: "Agricultura y ganadería", corto: "Agro", frase: "la agricultura y la ganadería", c: () => FRI, w: 2.4},
+  {k: "tierra", lab: "Uso de la tierra", corto: "Uso de la tierra", frase: "el uso de la tierra", c: () => css("--ink"), w: 2.2},
+  {k: "ind", lab: "Procesos industriales y residuos", corto: "Industria y residuos", frase: "lo que emiten los procesos industriales y los residuos", c: () => GRIS, ct: "--muted", w: 2.2}];
+const textoGeiProv = (fp, filas) => {
+  const orden = [...filas].sort((p, q) => q.t_hab - p.t_hab), pu = orden.indexOf(fp) + 1;
+  const sp = GEI_SEC.reduce((m, s) => fp[s.k + "_mt"] > fp[m.k + "_mt"] ? s : m);
+  const comp = n1(fp.t_hab) === n1(GEI.pais_t_hab) ? "lo mismo que" : fp.t_hab > GEI.pais_t_hab ? "más que" : "menos que";
+  return `En ${GEI.anio}, ${fp.territorio} emitió ${n1(fp.t_hab)} toneladas de CO₂ equivalente por habitante, ${comp} el país (${n1(GEI.pais_t_hab)}), y ` +
+    `quedó en el puesto ${pu} de 24, de mayor a menor. El sector que más emitió fue ${GEI_FRASE[sp.k]}, con ${n1(fp[sp.k + "_mt"])} millones de toneladas.` +
+    (fp.tierra_mt < 0 ? ` El uso de la tierra absorbió ${n1(-fp.tierra_mt)} millones de toneladas más de las que emitió.` : "");
+};
 textosParte({
   "protegida-nota": `Superficie terrestre dentro de áreas protegidas de jurisdicción nacional o provincial y de sitios con designación internacional, como reservas de biosfera y sitios Ramsar. La fuente suma la superficie de cada designación, así que una misma zona puede contarse más de una vez. No incluye las áreas marinas. Los metros cuadrados por habitante usan la población que proyecta el INDEC para ${R.anio_pob_ficha.areas_protegidas_provincias}, el mismo año. La línea punteada violeta marca el promedio simple de los países de la OCDE en ${OC.protegida.anio} según el Banco Mundial, que usa otra base (la Base Mundial de Áreas Protegidas) y no suma superposiciones.`,
   "parques-nota": `Superficie acumulada según el año de creación de cada área, con su superficie actual. No refleja ampliaciones posteriores ni cambios de categoría.`,
@@ -43,6 +58,14 @@ textosParte({
   "ant-presupuesto-nota": `Suma lo devengado en los programas y actividades que el presupuesto rotula como antárticos, más la reparación del Irízar, que terminó de pagarse en ${ANT.irizar_ult}. Lo que las fuerzas gastan en la Antártida sin ese rótulo queda afuera. Desde ${ANT.fuerzas_desde}, el Alistamiento Antártico de cada fuerza aparece con su nombre: ese salto es en parte de rótulo y no de gasto. ` +
     `El Sostén Logístico aparece con ese nombre desde ${ANT.sosten_desde}. Los montos van en pesos de ${ANT.gasto_anio}, con el deflactor del PBI, como la obra pública por provincia.`,
   "glaciares-nota": `Cantidad de glaciares y cuerpos de hielo inventariados por el Instituto Argentino de Nivología, Glaciología y Ciencias Ambientales (IANIGLA). Las provincias que no aparecen no tienen glaciares inventariados. La cifra de Tierra del Fuego, Antártida e Islas del Atlántico Sur suma la Isla Grande y las islas Georgias del Sur y Sandwich del Sur.`,
+  "emisiones-nota": `Inventario Nacional de Gases de Efecto Invernadero. Suma el dióxido de carbono, el metano, el óxido nitroso y los gases ` +
+    `fluorados, cada uno pasado a CO₂ equivalente con su potencial de calentamiento a 100 años (Quinto Informe del IPCC). Son emisiones netas: el uso ` +
+    `de la tierra suma lo que se emite al desmontar y resta lo que absorben los bosques y los suelos` +
+    (GEI.absorben.length ? `, y en ${lista(GEI.absorben)} absorbió más de lo que emitió` : "") + `. Cada emisión cuenta en la provincia donde ` +
+    `ocurre: una central eléctrica, donde está, aunque la electricidad se use en otra, y el petróleo y el gas, donde se extraen. El ` +
+    `${pct(GEI.sin_pct)} de las emisiones del país (${n1(GEI.sin_mt)} millones de toneladas) no se asigna a ninguna provincia, porque el dato no se ` +
+    `puede ubicar o es del Estado nacional, y por eso las provincias suman menos que el país. La línea del país incluye esa parte. Población: ` +
+    `proyecciones del INDEC de ${GEI.anio}.`,
   "clima-nota": `Desvío de la temperatura media anual del país respecto del promedio de 1991 a 2020, el período de referencia que usa hoy el Servicio Meteorológico Nacional (SMN). Cada franja es un año: celeste, más frío que la referencia, y rojo, más cálido. Pasá el cursor o tocá para ver el valor.`,
   // la cifra destacada ya dice las visitas al parque más visitado: el texto empieza por su parte del total
   "visitas-parque": `En ${vpq.ult}, ${vpq.top} (${vpq.top_lugar}) concentró el ${pct(vpq.pct_top)} de las visitas a los parques nacionales. Le siguió ${vpq.dos}, con ${n0(vpq.dos_v)} visitas. En 2019, antes de la pandemia, ${vpq.top} había recibido ${n0(vpq.top_2019)}.` +
@@ -384,6 +407,39 @@ Object.assign(DIB, {
   "ant-presupuesto": conTablas("ant-presupuesto", ["antartida_presupuesto"], a => lineas(G("ant-presupuesto"), {anim:a, data: T.antartida_presupuesto, x:"anio", y0:0, vf: n1, yf: n0,
     series: [{k:"total", lab:"En total", c:NAR, w:3}, {k:"sosten_logistico", lab:"Sostén logístico", corto:"Sostén", c:FRI, w:2.2}, {k:"plan_antartico", lab:"Plan Antártico", corto:"Plan", c:GRIS, w:2, ct:"--muted"}]})),
   clima: a => franjas(G("clima"), {anim:a, data: T.clima_desvio, k:"desvio_temperatura"}),
+  // las emisiones de gases de efecto invernadero (docs/roadmap/ARGENDATA.md, lista corta 1, 1 de diciembre de 2026): por habitante y en total por
+  // provincia, el mapa y la evolución por sector, la del país desde el primer año del inventario o la de la provincia elegida. Sin barras
+  // apiladas: el uso de la tierra es negativo en algunas jurisdicciones, y la evolución lo dibuja debajo del cero
+  // la serie de cada provincia (25 jurisdicciones por 13 años) se baja recién al pedir la evolución con una provincia elegida
+  emisiones: conTablas("emisiones", () => MED.emisiones === "serie" && NOMBRES[prov] ? ["emisiones_provincias_serie"] : [], a => {
+    const v = MED.emisiones, el = G("emisiones"), filas = T.emisiones_provincias.filter(r => r.codigo_indec !== "00"), fp = filas.find(r => r.codigo_indec === prov);
+    const tip = d => `<b>${d.territorio}</b><br>${n1(d.t_hab)} toneladas por habitante<br>${n1(d.total_mt)} millones de toneladas, el ${pct(d.pct_pais)} del país` +
+      GEI_SEC.map(s => `<br>${s.lab}: ${n1(d[s.k + "_mt"])}`).join("");
+    if (v === "serie") {
+      const S = fp ? T.emisiones_provincias_serie.filter(r => r.codigo_indec === prov) : T.emisiones_pais;
+      const d = S.map(r => ({anio: r.anio, total: r.total_mt, energia: r.energia_mt, agro: r.agro_mt, tierra: r.tierra_mt, ind: r.procesos_mt + r.residuos_mt}));
+      const p0 = d[0], pu = d[d.length - 1], lugar = fp ? `de ${fp.territorio}` : "del país";
+      const cambio = GEI_SEC4.map(s => ({...s, dif: pu[s.k] - p0[s.k]})).sort((p, q) => Math.abs(q.dif) - Math.abs(p.dif))[0];
+      $t("emisiones").textContent = `De ${p0.anio} a ${pu.anio}, las emisiones ${lugar} pasaron de ${n1(p0.total)} a ${n1(pu.total)} millones de toneladas ` +
+        `de CO₂ equivalente.` + (fp ? "" : ` El máximo fue en ${GEI.max_anio}, con ${n1(GEI.max_mt)}.`) + ` Lo que más cambió fue ${cambio.frase}, de ` +
+        `${n1(p0[cambio.k])} a ${n1(pu[cambio.k])} millones.` + (fp ? "" : ` Con una provincia elegida, el gráfico muestra la suya desde ${GEI.ini_prov}.`);
+      return lineas(el, {anim: a, data: d, x: "anio", conNegativos: true, ref: d.some(r => r.tierra < 0) ? 0 : null, vf: n1, yf: n0,
+        series: GEI_SEC4.map(s => ({k: s.k, lab: s.lab, corto: s.corto, c: s.c(), ct: s.ct, w: s.w}))});
+    }
+    if (v === "total") {
+      const top = [...filas].sort((p, q) => q.total_mt - p.total_mt);
+      $t("emisiones").textContent = (fp ? `En ${GEI.anio}, ${fp.territorio} emitió ${n1(fp.total_mt)} millones de toneladas de CO₂ equivalente, el ` +
+        `${pct(fp.pct_pais)} del total del país. ` : `En ${GEI.anio}, el país emitió ${n1(GEI.pais_mt)} millones de toneladas de CO₂ equivalente. `) +
+        `Las provincias que más emitieron fueron ${top[0].territorio} (${n1(top[0].total_mt)} millones, el ${pct(top[0].pct_pais)} del país), ` +
+        `${top[1].territorio} (${n1(top[1].total_mt)}) ${yE(top[2].territorio)} (${n1(top[2].total_mt)}). El ${pct(GEI.sin_pct)} del total del país, ` +
+        `${n1(GEI.sin_mt)} millones, no se asigna a ninguna provincia.`;
+      return barrasH(el, {anim: a, data: filas, k: "total_mt", vf: n1, af: n0, tip});
+    }
+    $t("emisiones").textContent = fp ? textoGeiProv(fp, filas) : TX.emisiones;
+    if (v === "mapa") return mapaProv(el, {anim: a, filas, k: "t_hab", nombre: "Toneladas de CO₂ equivalente por habitante", vf: n1, max: 380,
+      extra: r => `<br>${n1(r.total_mt)} millones de toneladas, el ${pct(r.pct_pais)} del país`});
+    barrasH(el, {anim: a, data: filas, k: "t_hab", vf: n1, af: n0, ref: GEI.pais_t_hab, refLab: `País ${n1(GEI.pais_t_hab)}`, tip});
+  }),
 });
 Object.assign(MED, {
   "cobertura-suelo": "natural",
@@ -639,6 +695,19 @@ DIB.cumbres = a => {
   if (a && !REDUCIR && st.t === 1 && !st.vuelta) { st.t = 0; cuCargar(st.id).then(() => inclinar(1), () => { st.t = 1; }); }
 };
 MED.soja = "mapa";
+MED.emisiones = "habitante";
+// "Ver tabla" de las emisiones: las provincias, el país y lo que no se asigna a ninguna, o la evolución que muestra la vista elegida
+TABLA_PROPIA["f-emisiones"] = () => {
+  const sec = r => Object.fromEntries(GEI_SEC.map(s => [`${s.lab}, millones de toneladas`, r[s.k + "_mt"]]));
+  if (MED.emisiones === "serie") {
+    const fp = T.emisiones_provincias.find(r => r.codigo_indec === prov && r.codigo_indec !== "00");
+    return (fp ? cargarTabla("emisiones_provincias_serie").then(t => t.filter(r => r.codigo_indec === prov)) : Promise.resolve(T.emisiones_pais))
+      .then(S => S.map(r => ({año: r.anio, "total, millones de toneladas": r.total_mt, ...sec(r)})));
+  }
+  return Promise.resolve([...T.emisiones_provincias.map(r => ({codigo_indec: r.codigo_indec, territorio: r.territorio, "toneladas por habitante": r.t_hab,
+    "millones de toneladas": r.total_mt, "% del país": r.pct_pais, ...sec(r)})),
+    {codigo_indec: "", territorio: "Sin asignar a ninguna provincia", "toneladas por habitante": null, "millones de toneladas": GEI.sin_mt, "% del país": GEI.sin_pct}]);
+};
 // "Ver tabla" de la soja: lo que muestra la vista elegida (los departamentos, las provincias o el país)
 TABLA_PROPIA["f-soja"] = () => {
   const v = MED.soja, cols = r => ({"hectáreas sembradas": r.sembrada_ha, "% del país": r.pct_pais, toneladas: r.produccion_t,

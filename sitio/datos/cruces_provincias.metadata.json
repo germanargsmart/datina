@@ -104,6 +104,11 @@
    "valores": "1,72 a 36,72"
   },
   {
+   "nombre": "emisiones_hab",
+   "tipo": "Número",
+   "valores": "0,56 a 35,34"
+  },
+  {
    "nombre": "turistas_eti",
    "tipo": "Número",
    "valores": "0,95 a 875,64"

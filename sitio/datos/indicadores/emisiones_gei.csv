@@ -1,0 +1,346 @@
+codigo_indec,territorio,periodo,valor
+02,CABA,2010,19.0274
+02,CABA,2011,21.2319
+02,CABA,2012,20.8416
+02,CABA,2013,19.6542
+02,CABA,2014,18.5108
+02,CABA,2015,19.2421
+02,CABA,2016,18.9638
+02,CABA,2017,18.2161
+02,CABA,2018,16.3614
+02,CABA,2019,14.8849
+02,CABA,2020,13.3289
+02,CABA,2021,13.7502
+02,CABA,2022,15.1357
+06,Buenos Aires,2010,89.6077
+06,Buenos Aires,2011,82.8883
+06,Buenos Aires,2012,92.2575
+06,Buenos Aires,2013,97.0446
+06,Buenos Aires,2014,95.7205
+06,Buenos Aires,2015,93.0289
+06,Buenos Aires,2016,98.2089
+06,Buenos Aires,2017,90.1925
+06,Buenos Aires,2018,98.5815
+06,Buenos Aires,2019,89.0665
+06,Buenos Aires,2020,89.6417
+06,Buenos Aires,2021,95.0137
+06,Buenos Aires,2022,101.4227
+10,Catamarca,2010,1.3316
+10,Catamarca,2011,1.9711
+10,Catamarca,2012,2.0323
+10,Catamarca,2013,2.2127
+10,Catamarca,2014,1.1633
+10,Catamarca,2015,1.1792
+10,Catamarca,2016,1.6508
+10,Catamarca,2017,1.7295
+10,Catamarca,2018,0.9085
+10,Catamarca,2019,1.3406
+10,Catamarca,2020,2.5394
+10,Catamarca,2021,1.3369
+10,Catamarca,2022,1.9879
+14,Córdoba,2010,29.2693
+14,Córdoba,2011,25.9794
+14,Córdoba,2012,23.5151
+14,Córdoba,2013,17.3758
+14,Córdoba,2014,23.9322
+14,Córdoba,2015,23.5892
+14,Córdoba,2016,22.0827
+14,Córdoba,2017,23.0178
+14,Córdoba,2018,27.2827
+14,Córdoba,2019,22.5552
+14,Córdoba,2020,31.8997
+14,Córdoba,2021,25.7494
+14,Córdoba,2022,26.1262
+18,Corrientes,2010,-0.4168
+18,Corrientes,2011,-0.815
+18,Corrientes,2012,3.4788
+18,Corrientes,2013,3.2547
+18,Corrientes,2014,3.0271
+18,Corrientes,2015,1.5807
+18,Corrientes,2016,0.2617
+18,Corrientes,2017,1.7343
+18,Corrientes,2018,0.1352
+18,Corrientes,2019,-1.5796
+18,Corrientes,2020,-0.492
+18,Corrientes,2021,2.1782
+18,Corrientes,2022,2.579
+22,Chaco,2010,26.0881
+22,Chaco,2011,26.3496
+22,Chaco,2012,32.0023
+22,Chaco,2013,32.8293
+22,Chaco,2014,21.1582
+22,Chaco,2015,21.4617
+22,Chaco,2016,19.8144
+22,Chaco,2017,23.0912
+22,Chaco,2018,20.7142
+22,Chaco,2019,13.4761
+22,Chaco,2020,19.104
+22,Chaco,2021,17.6852
+22,Chaco,2022,21.105
+26,Chubut,2010,10.6057
+26,Chubut,2011,11.3225
+26,Chubut,2012,10.7801
+26,Chubut,2013,10.8733
+26,Chubut,2014,20.1358
+26,Chubut,2015,20.8701
+26,Chubut,2016,20.6077
+26,Chubut,2017,19.9731
+26,Chubut,2018,9.9568
+26,Chubut,2019,11.48
+26,Chubut,2020,10.2543
+26,Chubut,2021,19.793
+26,Chubut,2022,9.9399
+30,Entre Ríos,2010,15.0172
+30,Entre Ríos,2011,14.7432
+30,Entre Ríos,2012,14.7174
+30,Entre Ríos,2013,14.9489
+30,Entre Ríos,2014,13.7137
+30,Entre Ríos,2015,12.4778
+30,Entre Ríos,2016,11.05
+30,Entre Ríos,2017,11.1092
+30,Entre Ríos,2018,10.7203
+30,Entre Ríos,2019,10.6483
+30,Entre Ríos,2020,13.1342
+30,Entre Ríos,2021,14.3079
+30,Entre Ríos,2022,12.8657
+34,Formosa,2010,17.0776
+34,Formosa,2011,10.7458
+34,Formosa,2012,16.0706
+34,Formosa,2013,16.0567
+34,Formosa,2014,10.3505
+34,Formosa,2015,9.1418
+34,Formosa,2016,10.9232
+34,Formosa,2017,9.775
+34,Formosa,2018,10.3647
+34,Formosa,2019,9.6449
+34,Formosa,2020,15.0006
+34,Formosa,2021,12.4865
+34,Formosa,2022,10.2753
+38,Jujuy,2010,3.373
+38,Jujuy,2011,3.0438
+38,Jujuy,2012,2.9018
+38,Jujuy,2013,3.2844
+38,Jujuy,2014,2.0775
+38,Jujuy,2015,2.0347
+38,Jujuy,2016,1.6024
+38,Jujuy,2017,2.0864
+38,Jujuy,2018,2.0028
+38,Jujuy,2019,2.6735
+38,Jujuy,2020,12.7976
+38,Jujuy,2021,2.7069
+38,Jujuy,2022,2.0331
+42,La Pampa,2010,6.4199
+42,La Pampa,2011,3.7984
+42,La Pampa,2012,4.6198
+42,La Pampa,2013,5.5098
+42,La Pampa,2014,11.0383
+42,La Pampa,2015,7.006
+42,La Pampa,2016,5.5401
+42,La Pampa,2017,12.4364
+42,La Pampa,2018,16.4881
+42,La Pampa,2019,7.3587
+42,La Pampa,2020,6.6648
+42,La Pampa,2021,6.0906
+42,La Pampa,2022,8.9895
+46,La Rioja,2010,1.9558
+46,La Rioja,2011,1.9768
+46,La Rioja,2012,3.298
+46,La Rioja,2013,2.6258
+46,La Rioja,2014,2.1411
+46,La Rioja,2015,2.7335
+46,La Rioja,2016,2.9023
+46,La Rioja,2017,1.4693
+46,La Rioja,2018,1.2963
+46,La Rioja,2019,1.2427
+46,La Rioja,2020,1.2358
+46,La Rioja,2021,1.9095
+46,La Rioja,2022,2.8911
+50,Mendoza,2010,9.7347
+50,Mendoza,2011,9.7075
+50,Mendoza,2012,9.7719
+50,Mendoza,2013,10.2586
+50,Mendoza,2014,10.0049
+50,Mendoza,2015,10.596
+50,Mendoza,2016,10.2533
+50,Mendoza,2017,10.5431
+50,Mendoza,2018,9.594
+50,Mendoza,2019,9.439
+50,Mendoza,2020,8.1054
+50,Mendoza,2021,8.9259
+50,Mendoza,2022,9.2144
+54,Misiones,2010,-0.5117
+54,Misiones,2011,-0.1663
+54,Misiones,2012,-2.2676
+54,Misiones,2013,-1.8175
+54,Misiones,2014,-6.189
+54,Misiones,2015,-4.7002
+54,Misiones,2016,-2.8167
+54,Misiones,2017,-1.9509
+54,Misiones,2018,-2.0252
+54,Misiones,2019,0.1025
+54,Misiones,2020,0.2036
+54,Misiones,2021,-1.1722
+54,Misiones,2022,0.7319
+58,Neuquén,2010,18.1948
+58,Neuquén,2011,18.4977
+58,Neuquén,2012,17.5486
+58,Neuquén,2013,16.2528
+58,Neuquén,2014,16.4311
+58,Neuquén,2015,16.8224
+58,Neuquén,2016,18.4048
+58,Neuquén,2017,18.5676
+58,Neuquén,2018,20.3459
+58,Neuquén,2019,21.5528
+58,Neuquén,2020,19.5097
+58,Neuquén,2021,23.1674
+58,Neuquén,2022,24.3557
+62,Río Negro,2010,4.8065
+62,Río Negro,2011,5.0059
+62,Río Negro,2012,5.1326
+62,Río Negro,2013,5.3117
+62,Río Negro,2014,5.4545
+62,Río Negro,2015,5.5894
+62,Río Negro,2016,5.6725
+62,Río Negro,2017,5.6962
+62,Río Negro,2018,6.2485
+62,Río Negro,2019,6.4438
+62,Río Negro,2020,6.2061
+62,Río Negro,2021,14.8071
+62,Río Negro,2022,9.874
+66,Salta,2010,20.0316
+66,Salta,2011,20.4218
+66,Salta,2012,39.4269
+66,Salta,2013,39.4491
+66,Salta,2014,24.6286
+66,Salta,2015,19.7968
+66,Salta,2016,16.2009
+66,Salta,2017,14.8253
+66,Salta,2018,14.2349
+66,Salta,2019,12.3497
+66,Salta,2020,28.4472
+66,Salta,2021,11.0028
+66,Salta,2022,12.9231
+70,San Juan,2010,1.6861
+70,San Juan,2011,2.0458
+70,San Juan,2012,1.9638
+70,San Juan,2013,1.9721
+70,San Juan,2014,1.8946
+70,San Juan,2015,2.0261
+70,San Juan,2016,1.9013
+70,San Juan,2017,1.9482
+70,San Juan,2018,2.0016
+70,San Juan,2019,1.9598
+70,San Juan,2020,1.7948
+70,San Juan,2021,1.9386
+70,San Juan,2022,2.2063
+74,San Luis,2010,6.8853
+74,San Luis,2011,5.5644
+74,San Luis,2012,5.8923
+74,San Luis,2013,3.6922
+74,San Luis,2014,8.5064
+74,San Luis,2015,6.205
+74,San Luis,2016,6.006
+74,San Luis,2017,10.3948
+74,San Luis,2018,10.1828
+74,San Luis,2019,9.9495
+74,San Luis,2020,9.4904
+74,San Luis,2021,7.4817
+74,San Luis,2022,9.3396
+78,Santa Cruz,2010,8.2402
+78,Santa Cruz,2011,7.807
+78,Santa Cruz,2012,8.2344
+78,Santa Cruz,2013,8.1801
+78,Santa Cruz,2014,8.2371
+78,Santa Cruz,2015,8.3293
+78,Santa Cruz,2016,8.1992
+78,Santa Cruz,2017,7.9297
+78,Santa Cruz,2018,7.8423
+78,Santa Cruz,2019,7.9583
+78,Santa Cruz,2020,6.949
+78,Santa Cruz,2021,6.5967
+78,Santa Cruz,2022,6.71
+82,Santa Fe,2010,27.066
+82,Santa Fe,2011,28.8008
+82,Santa Fe,2012,28.5844
+82,Santa Fe,2013,30.6913
+82,Santa Fe,2014,29.5007
+82,Santa Fe,2015,29.132
+82,Santa Fe,2016,29.2907
+82,Santa Fe,2017,28.3101
+82,Santa Fe,2018,27.9246
+82,Santa Fe,2019,27.3522
+82,Santa Fe,2020,25.7421
+82,Santa Fe,2021,29.7059
+82,Santa Fe,2022,30.5007
+86,Santiago del Estero,2010,31.0241
+86,Santiago del Estero,2011,30.631
+86,Santiago del Estero,2012,31.2761
+86,Santiago del Estero,2013,30.2987
+86,Santiago del Estero,2014,21.5934
+86,Santiago del Estero,2015,18.94
+86,Santiago del Estero,2016,16.8088
+86,Santiago del Estero,2017,18.8147
+86,Santiago del Estero,2018,16.7582
+86,Santiago del Estero,2019,13.2244
+86,Santiago del Estero,2020,20.3686
+86,Santiago del Estero,2021,23.3686
+86,Santiago del Estero,2022,20.6508
+90,Tucumán,2010,6.4241
+90,Tucumán,2011,6.3184
+90,Tucumán,2012,7.1287
+90,Tucumán,2013,7.0365
+90,Tucumán,2014,6.7996
+90,Tucumán,2015,7.1845
+90,Tucumán,2016,6.1101
+90,Tucumán,2017,6.0241
+90,Tucumán,2018,5.9908
+90,Tucumán,2019,5.4065
+90,Tucumán,2020,5.8466
+90,Tucumán,2021,6.9338
+90,Tucumán,2022,6.2769
+94,Tierra del Fuego,2010,5.6811
+94,Tierra del Fuego,2011,5.5479
+94,Tierra del Fuego,2012,5.6288
+94,Tierra del Fuego,2013,5.4739
+94,Tierra del Fuego,2014,3.6467
+94,Tierra del Fuego,2015,3.5493
+94,Tierra del Fuego,2016,3.7653
+94,Tierra del Fuego,2017,3.8251
+94,Tierra del Fuego,2018,3.6129
+94,Tierra del Fuego,2019,4.0052
+94,Tierra del Fuego,2020,3.5652
+94,Tierra del Fuego,2021,3.6227
+94,Tierra del Fuego,2022,3.8718
+00,Argentina,1990,273.821
+00,Argentina,1991,304.2637
+00,Argentina,1992,312.1203
+00,Argentina,1993,309.5922
+00,Argentina,1994,315.8579
+00,Argentina,1995,321.8158
+00,Argentina,1996,355.5042
+00,Argentina,1997,352.4811
+00,Argentina,1998,376.5575
+00,Argentina,1999,368.0593
+00,Argentina,2000,369.4758
+00,Argentina,2001,367.3133
+00,Argentina,2002,371.511
+00,Argentina,2003,386.6314
+00,Argentina,2004,404.0984
+00,Argentina,2005,399.7502
+00,Argentina,2006,428.3267
+00,Argentina,2007,450.0929
+00,Argentina,2008,430.422
+00,Argentina,2009,386.0978
+00,Argentina,2010,400.3758
+00,Argentina,2011,386.1652
+00,Argentina,2012,426.5037
+00,Argentina,2013,428.3009
+00,Argentina,2014,399.8731
+00,Argentina,2015,384.2135
+00,Argentina,2016,379.1367
+00,Argentina,2017,386.8342
+00,Argentina,2018,386.2736
+00,Argentina,2019,346.9974
+00,Argentina,2020,392.9617
+00,Argentina,2021,398.3517
+00,Argentina,2022,400.9206
