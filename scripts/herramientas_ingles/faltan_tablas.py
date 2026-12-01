@@ -22,7 +22,7 @@ for n in nombres:
         if not ingles._columna_en(c, T):
             cols.setdefault(c, set()).add(n)
     for i, c in enumerate(cab):
-        if c in ingles._NOMBRES or (c == "codigo_indec" and "territorio" in cab):
+        if c in ingles._NOMBRES or (c == "codigo_indec" and "territorio" in cab) or (c in ingles._CLAVE_CON_NOMBRE and c + "_nombre" in cab):
             continue
         for fila in filas[1:]:
             v = fila[i] if i < len(fila) else ""

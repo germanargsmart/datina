@@ -318,8 +318,10 @@ def _hreflang(h, pid, raiz, url_sitio=""):
 # el armado en verde. Acá se revisan al armar las tablas de cada ficha (los CSV de su pie), con las mismas reglas que nucleo.js.
 # los nombres propios de las tablas: quedan como son (los departamentos, desde Educación, etapa 2)
 # ("clave" es un código: los aglomerados y las regiones de la pobreza)
-# ("codigo", "destino" y "origen" son las claves de los países y las zonas de las tablas del comercio exterior: Sector externo, etapa 2)
-_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento", "aglomerados", "clave", "codigo", "destino", "origen"}
+# ("codigo" es la clave de los países de las tablas del comercio exterior: Sector externo, etapa 2. "destino" y "origen" también, pero solo
+# cuando la tabla trae al lado su nombre, "destino_nombre" u "origen_nombre", y en inglés "Ver tabla" no las muestra: _CLAVE_CON_NOMBRE)
+_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento", "aglomerados", "clave", "codigo"}
+_CLAVE_CON_NOMBRE = {"destino", "origen"}
 
 
 def _columna_en(c, T):
@@ -347,7 +349,7 @@ def _tablas(h, pid, T, sitio, conf=None):
                 faltan.append(f'columna "{c}" ({n}.csv) en "columnas"')
         for i, c in enumerate(cab):
             # (el código de la jurisdicción no se ve en "Ver tabla" cuando la tabla tiene el nombre: los insumos de la construcción)
-            if c in _NOMBRES or (c == "codigo_indec" and "territorio" in cab):
+            if c in _NOMBRES or (c == "codigo_indec" and "territorio" in cab) or (c in _CLAVE_CON_NOMBRE and c + "_nombre" in cab):
                 continue
             for fila in filas[1:]:
                 v = fila[i] if i < len(fila) else ""
