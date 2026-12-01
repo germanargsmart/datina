@@ -444,11 +444,15 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .mx-hist .mx-caja:nth-child(3){grid-column:1 / span 2;padding-top:var(--e-4)}
 .mx-hist .mx-caja:nth-child(3) .mx-lista{grid-template-columns:1fr 1fr;column-gap:var(--e-3)}
 .grupo-panel .mx-lista a.mx-largo{font-size:var(--t-2);line-height:var(--i-chico);padding-block:var(--e-1)}
-.mx-tarj-resp{gap:var(--e-3)}
-.mx-resp-cab{font-size:var(--t-3);font-weight:650;color:var(--azul-hondo)}
-.mx-resp{display:grid;gap:var(--e-1);padding-bottom:var(--e-3);border-bottom:1px solid var(--borde)}
-/* la respuesta entera: en la lista de Artículos se corta a dos líneas, acá perdía el año y lo que mide */
-.mx-resp .art-resp{display:block;min-height:0;overflow:visible;-webkit-line-clamp:none;font-size:var(--t-3);line-height:var(--i-chico);font-weight:650;color:var(--azul-hondo)}
+/* los dos renglones de una misma fila de artículos, del mismo alto aunque uno ocupe una línea y el otro dos (1 de diciembre de 2026) */
+.mx-hist .mx-lista li{display:flex}
+.mx-hist .mx-lista li > a{flex:1}
+.mx-tarj-resp{gap:var(--e-2)}
+.mx-resp-cab{font-size:var(--t-2);font-weight:650;color:var(--azul-hondo)}
+.mx-resp{display:grid;gap:var(--e-1);padding-bottom:var(--e-2);border-bottom:1px solid var(--borde)}
+/* la respuesta entera: en la lista de Artículos se corta a dos líneas, acá perdía el año y lo que mide. Desde el 1 de diciembre de 2026 en
+   letra chica, para que la tarjeta no pese más que las cajas */
+.mx-resp .art-resp{display:block;min-height:0;overflow:visible;-webkit-line-clamp:none;font-size:var(--t-2);line-height:var(--i-chico);font-weight:650;color:var(--azul-hondo)}
 .mx-resp .art-resp:empty{display:none}
 .mx-resp-t{font-size:var(--t-2);line-height:var(--i-chico);color:var(--tinta-bajada)}
 /* Herramientas: dos cajas de tres herramientas, cada una con su pregunta debajo del nombre */

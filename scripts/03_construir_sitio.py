@@ -1599,7 +1599,10 @@ _TITULO_CORTE = texto(re.search(r'<article class="lab-pieza[^"]*" id="l-corte-la
 
 def _historias_cajas(pre):
     items = next(x[4] for x in MENUS if x[0] == "historias")
-    partes = _mx_caja(pre, "h-partes", "Historias con datos", linea_svg("diario"), "".join(_mx_renglon(p) for p in items if p != "corte-suprema"))
+    # cada parte con la pregunta de su página debajo, como en Herramientas (1 de diciembre de 2026, pedido del autor: el menú "quedó feo",
+    # con tres renglones cortos al lado de las tres piezas largas del Laboratorio). Las dos cajas de arriba quedan del mismo alto
+    partes = _mx_caja(pre, "h-partes", "Historias con datos", linea_svg("diario"),
+                      "".join(_mx_renglon2(p, _preg_pagina(p)) for p in items if p != "corte-suprema"))
     lab = _mx_caja(pre, "h-lab", nombre_menu("laboratorio"), linea_svg("matraz"),
                    f'<li class="sub"><a href="{url_menu("corte-suprema")}" class="mx-largo">{e(_TITULO_CORTE)}{_MX_CHEV}</a></li>'
                    + "".join(f'<li><a class="mx-largo" href="{url_menu("laboratorio")}#{i}">{e(t)}{_MX_CHEV}</a></li>' for i, t in LAB_PIEZAS_IDX))
