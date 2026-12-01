@@ -231,7 +231,18 @@
     "SERIE_CIFRA.x-turistas-doce": "27ee672f",
     "SERIE_CIFRA.f-hoteles": "60533a07",
     "SERIE_CIFRA.x-hoteles-nr": "26ee8bd5",
-    "SERIE_CIFRA.f-eti": "cc5a924d"
+    "SERIE_CIFRA.f-eti": "cc5a924d",
+    "CLAVE.f-delitos": "e384b74f",
+    "CLAVE.f-robos": "d7450294",
+    "CLAVE.f-carceles": "049d23cc",
+    "EXTRA.x-hurtos": "80cd3628",
+    "INDP.f-homicidios|tasa_3": "ab9a4eb8",
+    "INDP.f-robos|robos": "0f7ea5a4",
+    "SERIE_CIFRA.f-homicidios": "716b9506",
+    "SERIE_CIFRA.f-robos": "b8235e08",
+    "SERIE_CIFRA.x-hurtos": "1fb0ade9",
+    "SERIE_CIFRA.f-delitos": "6e6b25aa",
+    "SERIE_CIFRA.f-carceles": "27b22501"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -400,5 +411,13 @@
     "TX.receptivo": "4521544e",
     "TX.hoteles": "7c6d74b3",
     "TX.eti": "b2519bec"
+  },
+  "seguridad": {
+    "parte": "38f08e86",
+    "LEAD.delitos": "1e5a144e",
+    "LEAD.robos": "4a3e914d",
+    "LEAD.homicidios": "dc87d78d",
+    "LEAD.carceles": "cde53385",
+    "LEAD.sin-condena": "91c0dc0f"
   }
 }

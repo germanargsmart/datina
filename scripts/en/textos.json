@@ -803,6 +803,41 @@
           "Do more tourists arrive and fewer residents travel abroad when the peso is weak?"
         ]
       ]
+    },
+    "seguridad": {
+      "titulo": "Public safety",
+      "descripcion": "Public safety: How many crimes are recorded in each province, and how many people are in prison? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-delitos",
+        "f-robos",
+        "f-homicidios",
+        "f-carceles",
+        "f-sin-condena"
+      ],
+      "resumen": [
+        "seguridad"
+      ],
+      "js": [
+        "LEAD.delitos",
+        "LEAD.robos",
+        "LEAD.homicidios",
+        "LEAD.carceles",
+        "LEAD.sin-condena"
+      ],
+      "textos": [
+        [
+          "d746df0f",
+          "How many crimes are recorded in each province, and how many people are in prison?"
+        ],
+        [
+          "884074b5",
+          "How many crimes police and security forces record, and which are the most frequent. How many robberies, thefts and homicides there are in each province, and how many people are in prison. These are records of crimes that were reported or detected: crimes no one reports are not included. Homicides and robberies by department are in"
+        ],
+        [
+          "f2d83c31",
+          ". The series of deaths from homicide, road crashes and femicide is in"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -1023,7 +1058,18 @@
     "SERIE_CIFRA.x-turistas-doce",
     "SERIE_CIFRA.f-hoteles",
     "SERIE_CIFRA.x-hoteles-nr",
-    "SERIE_CIFRA.f-eti"
+    "SERIE_CIFRA.f-eti",
+    "CLAVE.f-delitos",
+    "CLAVE.f-robos",
+    "CLAVE.f-carceles",
+    "EXTRA.x-hurtos",
+    "INDP.f-homicidios|tasa_3",
+    "INDP.f-robos|robos",
+    "SERIE_CIFRA.f-homicidios",
+    "SERIE_CIFRA.f-robos",
+    "SERIE_CIFRA.x-hurtos",
+    "SERIE_CIFRA.f-delitos",
+    "SERIE_CIFRA.f-carceles"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -2082,7 +2128,19 @@
     "netas": "Net reserves (millions of dollars)",
     "turistas": "Tourists",
     "no_residentes": "Nonresidents",
-    "residentes": "Residents"
+    "residentes": "Residents",
+    "condenados": "Convicted",
+    "pct_condenados": "Convicted (%)",
+    "pct_sin_condena": "Not convicted (%)",
+    "delito": "Crime",
+    "hechos": "Incidents",
+    "victimas_3": "Victims in the three years",
+    "tasa_3": "Victims per 100,000 residents a year, three-year average",
+    "victimas": "Victims in the latest year",
+    "robos": "Robberies per 100,000 residents",
+    "robos_ant": "Robberies per 100,000 residents, previous year",
+    "hurtos": "Thefts per 100,000 residents",
+    "hurtos_ant": "Thefts per 100,000 residents, previous year"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -2201,6 +2259,22 @@
     },
     "f-complejos": {
       "grupo": "Sector"
+    },
+    "f-delitos": {
+      "tasa": "Per 100,000 residents",
+      "pct": "Share of recorded crimes (%)"
+    },
+    "f-carceles": {
+      "tasa": "Per 100,000 residents",
+      "personas": "People deprived of liberty"
+    },
+    "f-sin-condena": {
+      "tasa": "Per 100,000 residents",
+      "personas": "People deprived of liberty"
+    },
+    "f-homicidios": {
+      "tasa": "Victims per 100,000 residents in the latest year",
+      "pct_varones": "Men (% of victims)"
     }
   },
   "columnas_patrones": [
@@ -2986,7 +3060,37 @@
     "Vehículos para transporte de personas": "Passenger vehicles",
     "otro": "Other",
     "pais": "Country",
-    "sin_pais": "No country reported"
+    "sin_pais": "No country reported",
+    "Abusos sexuales con acceso carnal": "Sexual abuse with penetration",
+    "Amenazas": "Threats",
+    "Delitos contra el estado civil": "Crimes against civil status",
+    "Delitos contra el honor": "Crimes against honor",
+    "Delitos contra el orden económico y financiero": "Crimes against the economic and financial order",
+    "Delitos contra el orden público": "Crimes against public order",
+    "Delitos contra la administración pública": "Crimes against public administration",
+    "Delitos contra la fe pública": "Crimes against public trust",
+    "Delitos contra la seguridad de la nación": "Crimes against national security",
+    "Delitos contra la seguridad pública": "Crimes against public safety",
+    "Delitos contra los poderes públicos": "Crimes against the branches of government",
+    "Delitos de otras leyes especiales": "Crimes under other special laws",
+    "Homicidios culposos por otros hechos": "Negligent homicides in other incidents",
+    "Homicidios dolosos": "Intentional homicides",
+    "Hurtos": "Thefts",
+    "Infracciones a la ley de estupefacientes": "Violations of the drug law",
+    "Lesiones culposas en siniestros viales": "Negligent injuries in road crashes",
+    "Lesiones culposas por otros hechos": "Negligent injuries in other incidents",
+    "Lesiones dolosas": "Intentional injuries",
+    "Muertes en siniestros viales": "Deaths in road crashes",
+    "Otros delitos contra la integridad sexual": "Other crimes against sexual integrity",
+    "Otros delitos contra la libertad": "Other crimes against liberty",
+    "Otros delitos contra la propiedad": "Other crimes against property",
+    "Otros delitos contra las personas": "Other crimes against persons",
+    "Robos": "Robberies",
+    "Robos agravados por lesiones o muertes": "Aggravated robberies resulting in injury or death",
+    "Tentativas de homicidio doloso": "Attempted intentional homicide",
+    "Tentativas de hurto": "Attempted thefts",
+    "Tentativas de robo": "Attempted robberies",
+    "Tentativas de robos agravados": "Attempted aggravated robberies"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -5323,6 +5427,120 @@
         "067bd531",
         "Source: INDEC (National Institute of Statistics and Censuses) and Secretariat of Tourism and Environment, International Tourism Survey"
       ]
+    },
+    "f-delitos": {
+      "h2": [
+        "a2e2b80b",
+        "How many crimes are recorded nationwide, and of what type?"
+      ],
+      "sub": [
+        "98dadd72",
+        "Crimes recorded nationwide per 100,000 residents, by type, {{seguridad.anio_ini}} through {{seguridad.anio}}"
+      ],
+      "m.tipo": [
+        "75337501",
+        "By type"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "30a33b39",
+        "Source: National Criminal Information System (SNIC), Ministry of National Security"
+      ]
+    },
+    "f-robos": {
+      "h2": [
+        "7cd01f99",
+        "How many robberies and thefts are recorded in each province?"
+      ],
+      "sub": [
+        "f4ec6689",
+        "Robberies and thefts recorded per 100,000 residents by province, {{seguridad.anio_ini}} through {{seguridad.anio}}"
+      ],
+      "m.robos": [
+        "683007fa",
+        "Robbery"
+      ],
+      "m.hurtos": [
+        "62705a5d",
+        "Theft"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "30a33b39",
+        "Source: National Criminal Information System (SNIC), Ministry of National Security"
+      ]
+    },
+    "f-homicidios": {
+      "h2": [
+        "04dbd946",
+        "How many homicide victims are there in each province?"
+      ],
+      "sub": [
+        "531bcbcb",
+        "Victims of intentional homicide per 100,000 residents a year: by province, average for {{seguridad.hom3_desde}} through {{seguridad.anio}}, and nationwide, {{seguridad.anio_ini}} through {{seguridad.anio}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "90b43b9c",
+        "Sources: National Criminal Information System (SNIC), Ministry of National Security, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-carceles": {
+      "h2": [
+        "a2b32ee8",
+        "How many people are in prison nationwide and in each province?"
+      ],
+      "sub": [
+        "dacf71b5",
+        "People deprived of liberty in prisons per 100,000 residents, as of December 31 of each year, {{seguridad.sn_ini}} through {{seguridad.sn_anio}}"
+      ],
+      "m.serie": [
+        "6ffd849e",
+        "Nationwide"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "fuente": [
+        "ffb8f737",
+        "Sources: National Statistics System on the Execution of Sentences (SNEEP), Ministry of Justice, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-sin-condena": {
+      "h2": [
+        "0b5bba8c",
+        "What share of people in prison have not been convicted?"
+      ],
+      "sub": [
+        "620fe624",
+        "People deprived of liberty without a conviction, as a % of the total in each prison service, as of December 31 of each year, {{seguridad.sn_ini}} through {{seguridad.sn_anio}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "6ffd849e",
+        "Nationwide"
+      ],
+      "fuente": [
+        "41ddd431",
+        "Source: National Statistics System on the Execution of Sentences (SNEEP), Ministry of Justice"
+      ]
     }
   },
   "explicadores": {
@@ -6373,6 +6591,90 @@
           "Overnight stay",
           "6fdf0d84",
           "Each night a traveler spends in an establishment. The EOH reports it along with the number of travelers hosted."
+        ]
+      ]
+    },
+    "seguridad": {
+      "bloques": [
+        [
+          "0ea19738",
+          "What the SNIC records",
+          "d29b8eb2",
+          "The National Criminal Information System (SNIC), of the Ministry of National Security, compiles the incidents recorded by police and security forces, and in some provinces by other agencies that take complaints, in their first reports. That is why it counts alleged crimes: some may not be confirmed later, and those that no one reports or detects are not included. Each incident counts as a single crime."
+        ],
+        [
+          "b22ebc7e",
+          "Intentional homicide, robbery and theft",
+          "ddd1000b",
+          "A homicide is intentional when someone takes another person's life on purpose. Robbery is taking something that belongs to someone else using force against things or violence against people, and theft is doing so without force or violence. Homicides are counted by victim, and robberies and thefts by incident."
+        ],
+        [
+          "50885328",
+          "Rates per 100,000 residents",
+          "86863786",
+          "The rate divides the incidents or victims in a year by the population of the place and multiplies the result by 100,000, so that places with different numbers of residents can be compared. Since 2022 the SNIC has used the population projections of INDEC (National Institute of Statistics and Censuses) based on the 2022 census, and before that, the projections in force at each time."
+        ],
+        [
+          "5829a2b4",
+          "Comparing provinces",
+          "5135b4ba",
+          "Differences between provinces also depend on how much is reported in each place and on how each force records incidents. The SNIC itself warns that they do not necessarily reflect differences in the number of crimes. In addition, the rate is calculated on the people who live in each province, and Buenos Aires City takes in many people every day who live in other jurisdictions."
+        ],
+        [
+          "c6cdaeef",
+          "What goes unreported",
+          "09e9fc20",
+          "In 2017, INDEC and the Ministry of Security conducted the National Victimization Survey, which asked people whether they had been victims of a crime and whether they had reported it. Surveys of this kind try to measure the so-called dark figure of crime: crimes that are not reported or that the police do not record. The main source on crime is still the records of the police and the courts."
+        ],
+        [
+          "d4df2c8d",
+          "People deprived of liberty",
+          "86c47c2d",
+          "The National Statistics System on the Execution of Sentences, of the Ministry of Justice, is a census of the people held in the country's prisons on December 31 of each year. It does not count people held in police stations or under house arrest. It distinguishes people who have been convicted from those awaiting trial, whose cases are still open."
+        ]
+      ],
+      "glosario": [
+        [
+          "33f1a9da",
+          "Criminal incident",
+          "79487cf7",
+          "Each alleged crime recorded by a police or security force: it counts as one crime."
+        ],
+        [
+          "20ecce36",
+          "Intentional homicide",
+          "f7e27127",
+          "Taking another person's life on purpose."
+        ],
+        [
+          "fcfcfa96",
+          "Robbery",
+          "fd1e563b",
+          "Taking something that belongs to someone else with force against things or violence against people."
+        ],
+        [
+          "64ce4266",
+          "Theft",
+          "312f54b0",
+          "Taking something that belongs to someone else without force or violence."
+        ],
+        [
+          "2718df93",
+          "Rate per 100,000 residents",
+          "9b9cffb4",
+          "The incidents or victims in a year divided by the population and multiplied by 100,000."
+        ],
+        [
+          "782b8885",
+          "Dark figure of crime",
+          "7700d284",
+          "Crimes that are not reported or that the police do not record."
+        ],
+        [
+          "51d25c8a",
+          "SNEEP",
+          "21417099",
+          "National Statistics System on the Execution of Sentences: the country's official prison statistics."
         ]
       ]
     }

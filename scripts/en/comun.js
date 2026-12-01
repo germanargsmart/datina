@@ -223,6 +223,13 @@ EN.anotar("CLAVE", () => {
     "f-eti": [n1(R.turismo.eti_pc_top_v), `tourists from abroad per 1,000 residents visited ${nom(R.turismo.eti_pc_top)} in ` +
       `${R.turismo.eti_anio}, the highest rate of any jurisdiction, among those who left the country through Ezeiza or Aeroparque`,
       `tourists per 1,000 residents visited ${nom(R.turismo.eti_pc_top)}, the highest rate of any jurisdiction`],
+    // Seguridad (etapa 3)
+    "f-delitos": [n0(R.seguridad.total_tasa), `crimes recorded per 100,000 residents in ${R.seguridad.anio}`,
+      `crimes per 100,000 residents in ${R.seguridad.anio}`],
+    "f-robos": [n0(R.seguridad.robos), `robberies recorded per 100,000 residents in ${R.seguridad.anio}`,
+      `robberies per 100,000 residents nationwide in ${R.seguridad.anio}`],
+    "f-carceles": [n0(R.seguridad.sn_tasa), `people deprived of liberty in prisons per 100,000 residents as of December 31, ${R.seguridad.sn_anio}`,
+      `per 100,000 residents nationwide as of December 31, ${R.seguridad.sn_anio}`],
     // Precios y actividad (etapa 2)
     ...(() => {
       const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,
@@ -343,6 +350,10 @@ EN.anotar("INDP", () => {
     // Turismo (etapa 2)
     "f-eti|cada_1000": {lab: "Foreign tourists", det: `tourists who visited the province per 1,000 residents, among those who left the country ` +
       `through Ezeiza or Aeroparque, ${R.turismo.eti_anio}`},
+    // Seguridad (etapa 3)
+    "f-homicidios|tasa_3": {lab: "Intentional homicide", det: `victims a year per 100,000 residents, average for ${R.seguridad.hom3_desde} ` +
+      `through ${R.seguridad.anio}`},
+    "f-robos|robos": {lab: "Recorded robberies", det: `incidents recorded per 100,000 residents, ${R.seguridad.anio}`},
     // Precios y actividad (etapa 2)
     "f-supermercados|var_12m": {lab: "Supermarket sales", det: `change adjusted for inflation, in the 12 months through ${per(R.economia.super.mes)}`},
     // los de la tarjeta del mapa de la portada (paso 5)
@@ -394,6 +405,9 @@ EN.anotar("EXTRA", () => {
       `${R.turismo.provisorio ? ". The figures are provisional" : ""}`],
     "x-hoteles-nr": ["f-hoteles", pct(R.turismo.eoh_nr_pct), `of the travelers staying in hotels and other lodging establishments in ` +
       `${R.turismo.eoh_anio} did not live in Argentina`],
+    // Seguridad (etapa 3)
+    "x-hurtos": ["f-robos", n0(R.seguridad.hurtos), `thefts recorded per 100,000 residents in ${R.seguridad.anio}. In ` +
+      `${R.seguridad.anio - 1}, ${n0(R.seguridad.hurtos_ant)}`],
     // Precios y actividad (etapa 2)
     "x-inflacion-mes": ["f-inflacion", pct(R.economia.ipc.mensual), `rise in consumer prices in ${per(R.economia.ipc.mes)} from the previous ` +
       `month, according to INDEC`],
@@ -467,6 +481,12 @@ EN.anotar("SERIE_CIFRA", () => ({
   "f-hoteles": "Travelers in hotels and other lodging establishments per year, millions",
   "x-hoteles-nr": "Hotel travelers who do not live in Argentina, % of the total",
   "f-eti": "Tourists from abroad per 1,000 residents",
+  // Seguridad (etapa 3)
+  "f-homicidios": "Victims of intentional homicide per 100,000 residents",
+  "f-robos": "Robberies recorded per 100,000 residents",
+  "x-hurtos": "Thefts recorded per 100,000 residents",
+  "f-delitos": "Crimes recorded per 100,000 residents",
+  "f-carceles": "People deprived of liberty per 100,000 residents",
   // Precios y actividad (etapa 2)
   "f-inflacion": "Inflation over 12 months, month by month",
   "x-inflacion-mes": "Inflation each month",
