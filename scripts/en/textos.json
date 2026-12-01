@@ -1133,6 +1133,10 @@
       "Share of exports in $1:"
     ],
     [
+      "Mujeres de 25 a 54 años con empleo en (\\d{4}), por provincia, en %",
+      "Share of women aged 25 to 54 who were employed in $1, by province (%)"
+    ],
+    [
       "(\\d+) fichas",
       "$1 charts"
     ],
@@ -1332,6 +1336,12 @@
     "Patagonia": "Patagonia",
     "Ver la provincia": "See the province",
     "Lo que responden los artículos": "Questions the articles answer",
+    "País": "Argentina",
+    "El último artículo": "The latest article",
+    "Leer el artículo": "Read the article in Spanish",
+    "Ver la herramienta": "Open the tool",
+    "Sus datos, su puesto entre las 24 y cómo cambió.": "Its figures, its rank among the 24 jurisdictions and how that rank has changed.",
+    "Índice de democracia electoral de V‑Dem, de 0 a 1": "V‑Dem electoral democracy index, 0 to 1",
     "Mapas": "Maps",
     "Encuestas y cruces": "Surveys and correlations",
     "¿Dónde está cada pozo de Vaca Muerta y cuándo empezó a producir?": "Where is each Vaca Muerta shale well, and when did it start producing?",

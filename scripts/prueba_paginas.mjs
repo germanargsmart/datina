@@ -615,13 +615,28 @@ await q.send("Input.dispatchKeyEvent", {type: "keyUp", key: "k", code: "KeyK", w
 await espera(200);
 if (!(await q.eval(`!document.getElementById("buscador").hidden && document.activeElement.id === "busca"`))) problemas.push(`trabajo.html: Ctrl K no abre el buscador (${await enFoco()})`);
 await tecla("Escape");
-// el menú Provincias en cajas (30 de noviembre de 2026): las 24 por región y el mapa, que pinta la que tiene el foco, la nombra y lleva a ella
+// el menú Provincias en cajas (30 de noviembre de 2026): las 24 por región. Desde el 1 de diciembre de 2026 la tarjeta es un buscador: al
+// escribir "cha" quedan encendidas solo las que coinciden (Chaco), la tarjeta la nombra y su botón lleva a ella, y al borrar vuelve todo
 await q.eval(`document.getElementById("gb-provincias").click()`);
 await espera(250);
-const mapaProv = await q.eval(`(() => { document.querySelector('#gm-provincias a[data-cod="22"]').focus(); const t = document.querySelector("#gm-provincias .mx-tarj-arg");
-  return [...t.querySelectorAll("path.on")].map(p => p.dataset.cod).join(",") + "|" + t.querySelector(".mx-tarj-t").textContent + "|" + t.getAttribute("href"); })()`);
-if (mapaProv !== "22|Chaco|provincia-chaco") problemas.push(`trabajo.html: el mapa del menú Provincias no sigue al foco en Chaco (${mapaProv})`);
+const buscaProv = await q.eval(`(() => { const i = document.querySelector("#gm-provincias .mx-filtro input"); if (!i || i.closest("[hidden]")) return "sin campo";
+  i.value = "cha"; i.dispatchEvent(new Event("input")); const t = i.closest(".mx-tarj");
+  const encendidas = [...document.querySelectorAll("#gm-provincias li:not(.mx-fuera) a[data-cod]")].map(a => a.dataset.cod).join(",");
+  const r = encendidas + "|" + t.querySelector(".mx-tarj-t").textContent + "|" + t.querySelector(".mx-pill").getAttribute("href");
+  i.value = ""; i.dispatchEvent(new Event("input"));
+  return r + "|" + document.querySelectorAll("#gm-provincias li.mx-fuera").length + "|" + t.querySelector(".mx-pill").getAttribute("href"); })()`);
+if (buscaProv !== "22|Chaco|provincia-chaco|0|provincia") problemas.push(`trabajo.html: el buscador del menú Provincias no encuentra Chaco o no vuelve atrás (${buscaProv})`);
+// con "san", la flecha hacia abajo lleva a la primera que queda (Santa Fe), no a la segunda
+const flechaProv = await q.eval(`(() => { const i = document.querySelector("#gm-provincias .mx-filtro input"); i.value = "san"; i.dispatchEvent(new Event("input")); i.focus();
+  i.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true, cancelable: true})); const r = document.activeElement.textContent.trim();
+  i.value = ""; i.dispatchEvent(new Event("input")); return r; })()`);
+if (flechaProv !== "Santa Fe") problemas.push(`trabajo.html: en el buscador del menú Provincias la flecha hacia abajo no lleva a la primera que queda (${flechaProv})`);
 if ((await q.eval(`document.querySelectorAll("#gm-provincias a[data-cod]").length`)) !== 24) problemas.push("trabajo.html: el menú Provincias no tiene las 24 jurisdicciones");
+// los nombres de los grupos de Temas llevan a su lugar en la portada, y el último artículo de Historias es el primero de la lista
+const enlacesGrupo = await q.eval(`[...document.querySelectorAll("#gm-temas a.mx-gt-a")].map(a => a.getAttribute("href")).join(",")`);
+if (enlacesGrupo !== "./#tg-personas,./#tg-economia,./#tg-estado,./#tg-territorio") problemas.push(`trabajo.html: los grupos del menú Temas no llevan a la portada (${enlacesGrupo})`);
+const ultimoArt = await q.eval(`[document.querySelector("#gm-historias .mx-tarj-art")?.getAttribute("href"), document.querySelector("#gm-historias .mx-caja:nth-child(3) .mx-lista a")?.getAttribute("href"), document.querySelectorAll("#gm-historias .mx-tarj-art .mx-graf circle").length].join("|")`);
+if (!/^(a-[\w-]+)\|\1\|24$/.test(ultimoArt)) problemas.push(`trabajo.html: la tarjeta de Historias no es el último artículo con sus 24 jurisdicciones (${ultimoArt})`);
 await tecla("Escape");
 await q.ir(B + "trabajo.html", 1000);
 // El buscador de la lupa (Fase 2, paso 3): las flechas marcan una opción sin sacar el foco del campo y Enter la abre. Sin coincidencias,
