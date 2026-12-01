@@ -186,7 +186,23 @@
     "SERIE_CIFRA.x-ocupados-construccion": "9accda2e",
     "SERIE_CIFRA.f-costo": "54762373",
     "SERIE_CIFRA.f-vivienda": "fb16a90b",
-    "SERIE_CIFRA.x-viviendas-construccion": "781a6fd9"
+    "SERIE_CIFRA.x-viviendas-construccion": "781a6fd9",
+    "CLAVE.f-cuentas-nacion": "265ba94a",
+    "CLAVE.f-recaudacion": "10661e37",
+    "CLAVE.f-deuda": "c01b56d5",
+    "CLAVE.f-empleo-publico": "55f5e823",
+    "CLAVE.f-coparticipacion": "598f2ea3",
+    "CLAVE.f-deuda-provincias": "fb649975",
+    "CLAVE.f-impuestos-provinciales": "b247ace0",
+    "CLAVE.f-fiscal": "d93dab27",
+    "INDP.f-fiscal|autonomia": "b9fa0fbc",
+    "INDP.f-empleo-publico|cada_1000": "9a567bb8",
+    "INDP.f-impuestos-provinciales|por_habitante": "66998a92",
+    "SERIE_CIFRA.f-cuentas-nacion": "9a539956",
+    "SERIE_CIFRA.f-deuda": "54962922",
+    "SERIE_CIFRA.f-empleo-publico": "6070fb28",
+    "SERIE_CIFRA.f-impuestos-provinciales": "f11f85cb",
+    "SERIE_CIFRA.f-fiscal": "9e2f0ef4"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -325,5 +341,15 @@
     "TX.hipotecas": "59984a2b",
     "TX.costo": "c81b34b9",
     "TX.vivienda": "fb8c0ec4"
+  },
+  "gobierno": {
+    "parte": "07a2f98c",
+    "LEAD.cuentas-nacion": "b6d2ead8",
+    "LEAD.recaudacion": "a1e4f0fc",
+    "LEAD.deuda": "c35ab1c1",
+    "LEAD.empleo-publico": "6e448777",
+    "LEAD.impuestos-provinciales": "29583abf",
+    "LEAD.coparticipacion": "32837e11",
+    "LEAD.deuda-provincias": "e7f3ef5c"
   }
 }

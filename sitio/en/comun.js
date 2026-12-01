@@ -138,6 +138,31 @@ return {
 };
 })(),
 ...(() => {
+const GBN = R.gobierno.nacion, GRT = R.gobierno.recaudacion, GBD = R.gobierno.deuda, GBC = R.gobierno.empleo, GBP = R.gobierno.provincial,
+CPA = R.coparticipacion, DPR = R.deuda_provincias, FZ = R.fiscal, saldo = v => v < 0 ? "deficit" : "surplus";
+const sinAt = xs => xs.length ? `, not counting ${EN.lista(xs.map(nom))}` : "";
+const pesosDeuda = v => `${v >= 1e6 ? `${n2(v / 1e6)} million` : v >= 1000 ? n0(Math.round(v / 1000) * 1000) : n0(v)} pesos`;
+return {
+"f-cuentas-nacion": [pct(Math.abs(GBN.primario)), `of GDP was the national public sector's primary ${saldo(GBN.primario)} in ${GBN.anio}, ` +
+`before interest payments on the debt`, `of GDP was the primary ${saldo(GBN.primario)} in ${GBN.anio}, before interest payments on the debt`],
+"f-recaudacion": [pct(GRT.iva), `of national tax revenue in the 12 months through ${per(GRT.doce_hasta)} came from the value-added tax (VAT)`],
+"f-deuda": [pct(GBD.pct), `of GDP was the central government's gross debt as of ${per(GBD.fecha)}`, `of GDP as of ${per(GBD.fecha)}`],
+"f-empleo-publico": [n1(GBC.cada_1000), `filled positions per 1,000 residents in provincial administrations in ${GBC.anio}`,
+"positions per 1,000 residents nationwide"],
+"f-coparticipacion": [`${n2(CPA.pais_hab / 1e6)} million pesos`, `per resident went to the provinces and Buenos Aires City in ${CPA.anio} ` +
+`through federal revenue sharing and other national taxes shared by law` + sinAt(Object.keys(CPA.atrasadas)),
+Object.keys(CPA.atrasadas).length ? "per resident, average of the jurisdictions with data" : "per resident, national average"],
+"f-deuda-provincias": [pesosDeuda(DPR.pais_hab), `per resident was the debt of the provinces and Buenos Aires City as of ` +
+`${per(DPR.fecha_txt)}` + sinAt(DPR.faltan), DPR.faltan.length ? "of debt per resident, average of the jurisdictions with data" :
+"of debt per resident, national average"],
+"f-impuestos-provinciales": [`${n0(GBP.pais)} pesos`, `per resident was collected in their own taxes by the provinces and Buenos Aires ` +
+`City in ${GBP.anio}` + sinAt(GBP.faltan), GBP.faltan.length ? "per resident, average of the jurisdictions with data" :
+"per resident, national average"],
+"f-fiscal": [pct(FZ.mediana), `was the median share of revenue that the provinces and Buenos Aires City collected on their own in ` +
+`${FZ.anio}` + sinAt(Object.keys(FZ.atrasadas)) + `: half were below it and half above`],
+};
+})(),
+...(() => {
 const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,
 ESR = E.salarios, EMA = E.actividad, ESU = E.super, low = s => s.charAt(0).toLowerCase() + s.slice(1);
 return {
@@ -238,6 +263,11 @@ return {
 "f-obra-publica|total_hab": {lab: "National public works", det: `pesos per resident in projects with a province assigned, ${R.construccion.op_ult}`},
 "f-empleo-construccion|construccion_cada_1000": {lab: "Registered employment in construction", det: `private-sector employees per 1,000 ` +
 `residents, ${per(R.construccion.emp_trim)}`},
+"f-fiscal|autonomia": {lab: "Own-source revenue", det: `% of the province's total revenue, ${R.fiscal.anio}. The national figure adds up ` +
+`the accounts of all the provinces and Buenos Aires City${R.fiscal.pais_sin.length ? `, not counting ${EN.lista(R.fiscal.pais_sin.map(nom))}` : ""}`},
+"f-empleo-publico|cada_1000": {lab: "Provincial administration positions", det: `positions per 1,000 residents, excluding municipalities and ` +
+`provincial companies, ${R.gobierno.empleo.anio}`},
+"f-impuestos-provinciales|por_habitante": {lab: "Provincial taxes", det: `pesos collected per resident, ${R.gobierno.provincial.anio}`},
 "f-supermercados|var_12m": {lab: "Supermarket sales", det: `change adjusted for inflation, in the 12 months through ${per(R.economia.super.mes)}`},
 "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
 "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
@@ -323,6 +353,11 @@ EN.anotar("SERIE_CIFRA", () => ({
 "f-dinamica-empresas": "Net change in companies per year: entry rate minus exit rate",
 "x-emp-saldo": "Net change in companies per year: entry rate minus exit rate",
 "x-emp-negativos": "Net change in companies per year: entry rate minus exit rate",
+"f-cuentas-nacion": "National public sector primary balance, % of GDP",
+"f-deuda": "Central government gross debt, % of GDP",
+"f-empleo-publico": `Provincial administration positions per 1,000 residents, ${R.gobierno.empleo.anio}`,
+"f-impuestos-provinciales": `Provincial taxes, pesos per resident, ${R.gobierno.provincial.anio}`,
+"f-fiscal": "Own-source revenue, % of each province's revenue",
 "f-inflacion": "Inflation over 12 months, month by month",
 "x-inflacion-mes": "Inflation each month",
 "f-salario-minimo": "Minimum wage, % of the total basic basket of a four-person household in Greater Buenos Aires",

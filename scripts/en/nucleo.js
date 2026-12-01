@@ -33,6 +33,9 @@ const per = (s, corto = false) => {
   }
   if ((m = s.match(new RegExp(`^del ${NORD} trimestre de (\\d{4}) al ${NORD} trimestre de (\\d{4})$`))))
     return `${trimestre(ORD[m[1]], m[2], corto)} through ${trimestre(ORD[m[3]], m[4], corto)}`;
+  // el año de una ficha con las jurisdicciones que todavía no lo publicaron ("2025 (La Pampa, 2024)": Cuentas públicas, etapa 2)
+  if ((m = s.match(/^(\d{4}) \((.+)\)$/)) && /^[^,()]+, \d{4}(, [^,()]+, \d{4})*$/.test(m[2]))
+    return `${m[1]} (` + [...m[2].matchAll(/([^,()]+), (\d{4})/g)].map(x => `${nom(x[1].trim())}, ${x[2]}`).join(", ") + ")";
   throw new Error(`datina, inglés: el período "${s}" no se entiende (EN.per en scripts/en/nucleo.js)`);
 };
 // Los nombres (docs/roadmap/INGLES.md, regla 6): las provincias quedan como son. CABA es Buenos Aires City, y la provincia, Buenos Aires

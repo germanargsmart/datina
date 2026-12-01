@@ -76,6 +76,11 @@ def periodo(s, corto=False):
                 else f"the four quarters through Q{n} {a}")
     if m := re.fullmatch(rf"del {_NORD} trimestre de (\d{{4}}) al {_NORD} trimestre de (\d{{4}})", s):
         return f"{_trim(ORD[m[1]], m[2], corto)} through {_trim(ORD[m[3]], m[4], corto)}"
+    # el año de una ficha con las jurisdicciones que todavía no lo publicaron ("2025 (La Pampa, 2024)": Cuentas públicas, etapa 2)
+    if (m := re.fullmatch(r"(\d{4}) \((.+)\)", s)) and re.fullmatch(r"[^,()]+, \d{4}(, [^,()]+, \d{4})*", m[2]):
+        pares = re.findall(r"([^,()]+), (\d{4})", m[2])
+        nombres = {"CABA": "Buenos Aires City", "Buenos Aires": "Buenos Aires Province"}
+        return f"{m[1]} (" + ", ".join(f"{nombres.get(p.strip(), p.strip())}, {a}" for p, a in pares) + ")"
     raise FallaIngles(f'el período "{s}" no se entiende (periodo() en scripts/ingles.py y EN.per en scripts/en/nucleo.js)')
 
 

@@ -660,6 +660,57 @@
           "Chapters on this page"
         ]
       ]
+    },
+    "gobierno": {
+      "titulo": "Public finances",
+      "descripcion": "Public finances: How much does the government collect, spend and owe? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-cuentas-nacion",
+        "f-recaudacion",
+        "f-deuda",
+        "f-empleo-publico",
+        "f-impuestos-provinciales",
+        "f-fiscal",
+        "f-coparticipacion",
+        "f-deuda-provincias"
+      ],
+      "resumen": [
+        "gobierno",
+        "fiscal",
+        "coparticipacion",
+        "deuda_provincias"
+      ],
+      "js": [
+        "LEAD.cuentas-nacion",
+        "LEAD.recaudacion",
+        "LEAD.deuda",
+        "LEAD.empleo-publico",
+        "LEAD.impuestos-provinciales",
+        "LEAD.coparticipacion",
+        "LEAD.deuda-provincias"
+      ],
+      "textos": [
+        [
+          "5dc56e8a",
+          "How much does the government collect, spend and owe?"
+        ],
+        [
+          "0fb46193",
+          "First, the national government's accounts: how much revenue it takes in, what it spends on and whether it runs a surplus or a deficit, as a share of GDP. Then, how much each national tax brings in and how much the national government owes. For the provinces, how many positions their administrations have, how much they collect in their own taxes and what their finances look like: how much of their revenue they raise on their own, whether they run a surplus or a deficit and how much they spend on payroll, how much they receive through federal revenue sharing and how much they owe. Two pages in Spanish cover related data: the national government's discretionary transfers to the provinces are in"
+        ],
+        [
+          "9a8d03a0",
+          ", and energy subsidies are in"
+        ],
+        [
+          "4d6baa78",
+          "What is federal revenue sharing, and how much does each province receive?"
+        ],
+        [
+          "a356c6e2",
+          "How much does the government collect and spend?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -835,7 +886,23 @@
     "SERIE_CIFRA.x-ocupados-construccion",
     "SERIE_CIFRA.f-costo",
     "SERIE_CIFRA.f-vivienda",
-    "SERIE_CIFRA.x-viviendas-construccion"
+    "SERIE_CIFRA.x-viviendas-construccion",
+    "CLAVE.f-cuentas-nacion",
+    "CLAVE.f-recaudacion",
+    "CLAVE.f-deuda",
+    "CLAVE.f-empleo-publico",
+    "CLAVE.f-coparticipacion",
+    "CLAVE.f-deuda-provincias",
+    "CLAVE.f-impuestos-provinciales",
+    "CLAVE.f-fiscal",
+    "INDP.f-fiscal|autonomia",
+    "INDP.f-empleo-publico|cada_1000",
+    "INDP.f-impuestos-provinciales|por_habitante",
+    "SERIE_CIFRA.f-cuentas-nacion",
+    "SERIE_CIFRA.f-deuda",
+    "SERIE_CIFRA.f-empleo-publico",
+    "SERIE_CIFRA.f-impuestos-provinciales",
+    "SERIE_CIFRA.f-fiscal"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -1728,7 +1795,46 @@
     "pct_ocupados_minas": "Employed in mining (%)",
     "pct_sin_rama": "Industry not reported (%)",
     "obras_sin_provincia": "Projects with no province assigned",
-    "trimestre": "Quarter"
+    "trimestre": "Quarter",
+    "ingresos_totales_millones": "Total revenue (millions of pesos)",
+    "pct_ingresos": "Share of revenue (%)",
+    "pct_coparticipacion_federal": "Federal revenue sharing (% of the total received)",
+    "pct_ingresos_ini": "Share of revenue in the first year (%)",
+    "ingresos_pbi": "Revenue (% of GDP)",
+    "gasto_primario_pbi": "Primary spending (% of GDP)",
+    "intereses_netos_pbi": "Net interest (% of GDP)",
+    "resultado_primario_pbi": "Primary balance (% of GDP)",
+    "resultado_financiero_pbi": "Overall balance (% of GDP)",
+    "ingresos_millones": "Revenue (millions of pesos)",
+    "gasto_primario_millones": "Primary spending (millions of pesos)",
+    "resultado_primario_millones": "Primary balance (millions of pesos)",
+    "resultado_financiero_millones": "Overall balance (millions of pesos)",
+    "gobierno_nacional": "National government (millions of pesos)",
+    "fffir": "Federal Regional Infrastructure Trust Fund (millions of pesos)",
+    "ffdp": "Provincial Development Trust Fund (millions of pesos)",
+    "deuda_consolidada": "Consolidated debt (millions of pesos)",
+    "organismos_internacionales": "International lending agencies (millions of pesos)",
+    "pct_bonos": "Bonds (%)",
+    "pct_organismos": "International lending agencies (%)",
+    "pct_nacion": "National government and trust funds (%)",
+    "pct_bancos_otros": "Banks and others (%)",
+    "cargos_inicio": "Positions in the first year",
+    "gasto_medio_mensual": "Average monthly payroll spending per position (pesos)",
+    "presupuestados": "Budgeted positions reported",
+    "pct_ingresos_brutos": "Gross receipts tax (%)",
+    "impuesto": "Tax",
+    "millones_12_meses": "Last 12 months (millions of pesos)",
+    "pct_gasto_primario": "Share of primary spending (%)",
+    "total_pbi": "Tax revenue (% of GDP)",
+    "administracion": "National public administration",
+    "millones": "Millions of pesos",
+    "por_habitante": "Per resident",
+    "fecha": "Date",
+    "bancos": "Banks",
+    "bonos": "Bonds",
+    "cargos": "Positions",
+    "autonomia": "Own-source revenue (%)",
+    "resultado": "Balance (%)"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -1792,6 +1898,37 @@
     },
     "f-sociedades": {
       "otras": "Other business corporations (not SAS)"
+    },
+    "f-coparticipacion": {
+      "millones": "Received (millions of pesos)",
+      "por_habitante": "Per resident (pesos)"
+    },
+    "f-deuda-provincias": {
+      "fecha": "Date",
+      "millones": "Total debt (millions of pesos)",
+      "bancos": "Banks (millions of pesos)",
+      "bonos": "Bonds (millions of pesos)",
+      "por_habitante": "Debt per resident (pesos)"
+    },
+    "f-empleo-publico": {
+      "cargos": "Filled positions",
+      "cada_1000": "Positions per 1,000 residents"
+    },
+    "f-fiscal": {
+      "autonomia": "Own-source revenue (% of revenue)",
+      "resultado": "Overall balance (% of revenue)",
+      "personal": "Payroll (% of spending)"
+    },
+    "f-impuestos-provinciales": {
+      "millones": "Collected (millions of pesos)",
+      "por_habitante": "Per resident (pesos)"
+    },
+    "f-cuentas-nacion": {
+      "tipo": "Spending item",
+      "millones": "Millions of pesos"
+    },
+    "f-recaudacion": {
+      "millones": "Millions of pesos"
     }
   },
   "columnas_patrones": [
@@ -2322,7 +2459,25 @@
     "Pisos y revestimientos cerámicos": "Ceramic floor and wall tiles",
     "Sanitarios de cerámica": "Ceramic sanitary ware",
     "Mosaicos graníticos y calcáreos": "Terrazzo and cement tiles",
-    "Resto (grifería, tubos y vidrio)": "Other (faucets, tubes and glass)"
+    "Resto (grifería, tubos y vidrio)": "Other (faucets, tubes and glass)",
+    "IVA": "Value-added tax (VAT)",
+    "Aportes y contribuciones a la seguridad social": "Social security contributions",
+    "Ganancias": "Income tax",
+    "Débitos y créditos bancarios": "Tax on bank transactions",
+    "Derechos de exportación": "Export duties",
+    "Combustibles": "Fuel taxes",
+    "Derechos de importación y tasa de estadística": "Import duties and statistics fee",
+    "Impuestos internos": "Excise taxes",
+    "Bienes personales": "Personal assets tax",
+    "Otros": "Other",
+    "Jubilaciones, pensiones y otras prestaciones sociales": "Pensions and other social benefits",
+    "Salarios": "Salaries",
+    "Subsidios económicos": "Economic subsidies",
+    "Otros gastos de funcionamiento": "Other operating expenses",
+    "Universidades": "Universities",
+    "Gasto de capital": "Capital spending",
+    "Transferencias corrientes a las provincias": "Current transfers to the provinces",
+    "Otros gastos corrientes": "Other current spending"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -4187,6 +4342,170 @@
         "22ec8637",
         "Source: INDEC (National Institute of Statistics and Censuses), 2022 National Census of Population, Households and Dwellings, results by census tract"
       ]
+    },
+    "f-cuentas-nacion": {
+      "h2": [
+        "d72857b2",
+        "How much does the national government take in and spend?"
+      ],
+      "sub": [
+        "350e7d1e",
+        "Revenue, spending and balance of the national public sector as a share of GDP, {{gobierno.nacion.desde}} through {{gobierno.nacion.anio}}"
+      ],
+      "m.resultado": [
+        "c7589dbf",
+        "Balance"
+      ],
+      "m.gasto": [
+        "f086ca4b",
+        "What it spends on"
+      ],
+      "fuente": [
+        "752d8f24",
+        "Sources: Secretariat of the Treasury, monthly report on revenue and spending of the non-financial national public sector, and INDEC (National Institute of Statistics and Censuses)"
+      ]
+    },
+    "f-recaudacion": {
+      "h2": [
+        "bcb40bd2",
+        "How much does each national tax bring in?"
+      ],
+      "sub": [
+        "77ffab93",
+        "National tax revenue, by tax and as a share of GDP, {{gobierno.recaudacion.desde}} through {{gobierno.recaudacion.anio}}"
+      ],
+      "m.impuesto": [
+        "133e2eed",
+        "By tax"
+      ],
+      "m.anio": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "1743ff3c",
+        "Sources: National Directorate of Fiscal Research and Analysis, Ministry of Economy, and INDEC"
+      ]
+    },
+    "f-deuda": {
+      "h2": [
+        "4ac51742",
+        "How much does the national government owe?"
+      ],
+      "sub": [
+        "e24d8155",
+        "Central government gross debt as a share of GDP, {{gobierno.deuda.desde}} through {{gobierno.deuda.anio}} and the latest quarter"
+      ],
+      "fuente": [
+        "728e421c",
+        "Source: Secretariat of Finance, Ministry of Economy, quarterly public debt data"
+      ]
+    },
+    "f-empleo-publico": {
+      "h2": [
+        "84588a4c",
+        "How many public positions does each province have?"
+      ],
+      "sub": [
+        "146adbc1",
+        "Filled positions in provincial administrations per 1,000 residents, {{gobierno.empleo.anio}}, and people working in the national administration, month by month"
+      ],
+      "m.prov": [
+        "a97b5ab3",
+        "Provinces"
+      ],
+      "m.nacion": [
+        "cef5f863",
+        "National"
+      ],
+      "fuente": [
+        "7222aa06",
+        "Sources: National Directorate of Provincial Affairs, Ministry of Economy, and INDEC"
+      ]
+    },
+    "f-impuestos-provinciales": {
+      "h2": [
+        "12d8fcdd",
+        "How much does each province collect in its own taxes per resident?"
+      ],
+      "sub": [
+        "a78b1117",
+        "Provincial taxes per resident, {{gobierno.provincial.anio}}"
+      ],
+      "fuente": [
+        "4251c23e",
+        "Sources: National Directorate of Provincial Affairs, Ministry of Economy, and INDEC, population projections"
+      ]
+    },
+    "f-fiscal": {
+      "h2": [
+        "bb3c6919",
+        "How much of its revenue does each province raise on its own?"
+      ],
+      "sub": [
+        "5a5693a6",
+        "Own-source revenue and fiscal balance as a % of revenue, and payroll as a % of spending, by province, {{fiscal.anio_txt|per}}"
+      ],
+      "m.autonomia": [
+        "257a496b",
+        "Own-source revenue"
+      ],
+      "m.resultado": [
+        "c7589dbf",
+        "Balance"
+      ],
+      "m.personal": [
+        "40f07323",
+        "Payroll"
+      ],
+      "fuente": [
+        "adbdeac1",
+        "Source: Ministry of Economy, National Directorate of Provincial Affairs, savings-investment-financing accounts"
+      ]
+    },
+    "f-coparticipacion": {
+      "h2": [
+        "44202314",
+        "How much does each province receive through federal revenue sharing?"
+      ],
+      "sub": [
+        "b56993e8",
+        "Federal revenue sharing and other national taxes shared by law, per resident and as a % of each province's revenue, {{coparticipacion.anio_txt|per}}"
+      ],
+      "m.hab": [
+        "ed81e2f7",
+        "Per resident"
+      ],
+      "m.pct": [
+        "bf310315",
+        "% of revenue"
+      ],
+      "fuente": [
+        "26938834",
+        "Sources: Ministry of Economy, National Directorate of Provincial Affairs, savings-investment-financing accounts, and INDEC, population projections"
+      ]
+    },
+    "f-deuda-provincias": {
+      "h2": [
+        "bda53d82",
+        "Which provinces owe the most per resident?"
+      ],
+      "sub": [
+        "b603c166",
+        "Stock of public debt of each province, per resident and by creditor, as of {{deuda_provincias.fecha_txt|per}}"
+      ],
+      "m.hab": [
+        "ed81e2f7",
+        "Per resident"
+      ],
+      "m.acreedor": [
+        "29d64171",
+        "By creditor"
+      ],
+      "fuente": [
+        "b54dc1c0",
+        "Sources: Undersecretariat of Provincial Fiscal Coordination, Ministry of Economy, provincial debt stock, and INDEC, population projections"
+      ]
     }
   },
   "explicadores": {
@@ -5003,6 +5322,102 @@
           "UVA",
           "f3d6d4a2",
           "Purchasing power unit: a unit adjusted by the reference stabilization coefficient (CER), used in loans and deposits."
+        ]
+      ]
+    },
+    "gobierno": {
+      "bloques": [
+        [
+          "64174631",
+          "The national government's accounts",
+          "7f8dea57",
+          "Every month, the Secretariat of the Treasury publishes the revenue and spending of the non-financial national public sector using the savings, investment and financing framework, on a cash basis: what actually comes in and goes out. The primary balance is what is left of revenue after spending, not counting interest on the debt. The overall balance is what is left after paying interest as well: when it is negative, it is the deficit that has to be financed. Interest is counted net of what the government pays to itself."
+        ],
+        [
+          "c40936ba",
+          "National taxes and revenue sharing",
+          "6c4b7209",
+          "National taxes are collected by the tax agency (ARCA) and other national agencies. The revenue-sharing law automatically divides what almost all national taxes bring in between the national government and the provinces. Import and export duties, among others, are left out. That is why the national government's revenue is smaller than what is collected."
+        ],
+        [
+          "69576ccf",
+          "The central government's debt",
+          "7bf2296c",
+          "The central government's gross debt includes debt being serviced normally, arrears and debt that has not yet entered the restructurings, as well as debt held by other government agencies. The Secretariat of Finance publishes it every quarter in dollars, so that debts in different currencies can be compared, and as a share of GDP."
+        ],
+        [
+          "4f76f61c",
+          "Public employment",
+          "382855d1",
+          "Every year, the National Directorate of Provincial Affairs publishes the filled positions in the administrations of the provinces and Buenos Aires City, permanent and temporary staff, as reported by each province. For the national government, INDEC publishes every month the staff of the national public administration and of state-owned companies: everyone who works in each agency."
+        ],
+        [
+          "f20e9aac",
+          "Provincial taxes",
+          "1cce3493",
+          "Each province levies its own taxes, such as the gross receipts tax, property tax, stamp tax and vehicle tax, through its tax agency. The National Directorate of Provincial Affairs compiles what each one publishes without changing it, and its annual series may not match the monthly one, because the sources and criteria are different."
+        ],
+        [
+          "9404741c",
+          "Revenue sharing and own-source revenue",
+          "1a7b58e2",
+          "The provinces are funded by taxes they collect themselves and by revenue the national government collects and transfers to them. The main channel is federal revenue sharing, governed by Law 23,548, which set up a transitional system starting January 1, 1988. The law was to remain in force until the end of 1989, with automatic extension as long as no new system replaced it. Banco de la Nación automatically transfers to each province what it is owed. The 1994 constitutional reform called for a new law agreed between the national government and the provinces, to be passed before the end of 1996. In the chart, own-source revenue is what the province collects on its own."
+        ],
+        [
+          "c06879b7",
+          "Provincial finances",
+          "94160374",
+          "The Ministry of Economy describes each province's public accounts using the savings, investment and financing framework: how much of its revenue the province raises itself, whether it ended the year with a surplus or a deficit, and how much of its spending goes to payroll. The provincial accounts cover the non-financial public administration: central administration, decentralized agencies, trust funds and social security institutions. They record revenue received and spending accrued. The overall balance is, in general terms, the difference between current and capital revenue and spending for the period: if it is positive, there is a surplus, and if it is negative, a deficit. The Fiscal Responsibility Law (Law 25,917), from 2004, uses that logic to measure fiscal balance. The Ministry of Economy has published provincial accounts in the current format since 2005 and keeps earlier records, from 1983, for central administrations and decentralized agencies."
+        ],
+        [
+          "b56ddb83",
+          "Provincial debt",
+          "5c7f2681",
+          "Every quarter, the Undersecretariat of Provincial Fiscal Coordination, part of the Ministry of Economy, publishes the stock of public debt of the 24 jurisdictions, in millions of pesos and by creditor. The chart groups it into four creditors: bonds issued by the province, international lending agencies, the national government together with national trust funds, and banks and consolidated debt. The data are preliminary and may be corrected in later releases. They do not include floating or contingent debt, which the Ministry reports separately, and bonds are counted at their residual value, what is left to pay. Debt per resident divides the stock by INDEC's population projection for the same year. A province that did not report its stock has no data."
+        ]
+      ],
+      "glosario": [
+        [
+          "9d7a6aaf",
+          "Primary balance",
+          "754c1fe2",
+          "Revenue minus spending, not counting interest on the debt."
+        ],
+        [
+          "40706ddf",
+          "Overall balance",
+          "69e4d282",
+          "What is left after paying interest as well: the fiscal surplus or deficit."
+        ],
+        [
+          "b045dbd7",
+          "Cash basis",
+          "25a8942c",
+          "Counts revenue and spending when they are actually collected and paid."
+        ],
+        [
+          "c07c61c7",
+          "Federal revenue sharing (coparticipación)",
+          "e2069cd1",
+          "The automatic division of national taxes between the national government and the provinces, set by law."
+        ],
+        [
+          "94abcc49",
+          "Gross debt",
+          "288be5ed",
+          "All the central government's debt, including debt held by government agencies."
+        ],
+        [
+          "ba7e79f5",
+          "Staff",
+          "9986c848",
+          "Everyone who works in an agency."
+        ],
+        [
+          "59f4ed18",
+          "Non-financial public administration",
+          "91fe36d2",
+          "What the Ministry of Economy's provincial accounts cover: central administration, decentralized agencies, trust funds and social security institutions."
         ]
       ]
     }
