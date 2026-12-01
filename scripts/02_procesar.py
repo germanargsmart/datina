@@ -8962,8 +8962,15 @@ MPD_RES = {
            "frente_1900": r1(mpd_arg[1900] / _mpd_rg[("Latin America", 1900)][0] * 100),
            "frente_ultimo": r1(mpd_arg[MPD_ULT] / _mpd_rg[("Latin America", MPD_ULT)][0] * 100),
            "peso_1940": r1(mpd_peso("Latin America", 1940)), "peso_ultimo": r1(mpd_peso("Latin America", MPD_ULT)),
-           "frente_al7_1900": r1(maddison_argentina.set_index("anio").at[1900, "argentina_frente_america_latina"]),
-           "frente_al7_ultimo": r1(maddison_argentina.set_index("anio").at[MPD_ULT, "argentina_frente_america_latina"])},
+           # frente a los siete países grandes, con promedios de tres años: 1900 es el año en que cambia la fuente argentina
+           "frente_al7_inicio": r1(mpd_prom(mpd_arg, 1911, 1913) / mpd_prom(MPD_REFS["america_latina"], 1911, 1913) * 100),
+           "frente_al7_final": r1(mpd_prom(mpd_arg, MPD_ULT - 2, MPD_ULT) / mpd_prom(MPD_REFS["america_latina"], MPD_ULT - 2, MPD_ULT) * 100)},
+    # el pico de la Argentina frente a Europa occidental después de la Segunda Guerra Mundial: Europa cayó y la Argentina creció
+    "guerra": {"eu_caida": r1((MPD_REFS["europa_occidental"].loc[1940:1950].min() / MPD_REFS["europa_occidental"][1939] - 1) * 100),
+               "eu_anio": int(MPD_REFS["europa_occidental"].loc[1940:1950].idxmin()),
+               "arg_suba": r1((mpd_arg.loc[1940:1950].max() / mpd_arg[1939] - 1) * 100), "arg_anio": int(mpd_arg.loc[1940:1950].idxmax()),
+               "pico": r1(maddison_argentina.set_index("anio").argentina_frente_europa_occidental.loc[1940:1950].max()),
+               "pico_anio": int(maddison_argentina.set_index("anio").argentina_frente_europa_occidental.loc[1940:1950].idxmax())},
     "mundo": {"peso_1950": round(mpd_peso("World", 1950), 2), "peso_ultimo": round(mpd_peso("World", MPD_ULT), 2)},
     "llegaron": [[n, _mpd_llego(s)] for n, s in (("Estados Unidos", MPD_REFS["estados_unidos"]), ("Europa occidental", MPD_REFS["europa_occidental"]),
                                                  ("Italia", MPD_REFS["italia"]), ("España", MPD_REFS["espana"]), ("Chile", MPD_REFS["chile"]))],

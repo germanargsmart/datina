@@ -473,7 +473,7 @@ const respuesta = `Del ${p0(P["1911-1913"].eu)} del PBI por habitante de Europa 
 const bajada = `Frente a Estados Unidos, pasó del ${p0(P["1911-1913"].usa)} al ${p0(P[F].usa)}. En ${U}, el PBI por habitante de la Argentina fue de ` +
 `${n0(M.pbi_ultimo)} dólares de 2011, ${n1(Math.abs(M.cambio_max))}% ${M.cambio_max < 0 ? "menos" : "más"} que en ${M.anio_max}, el año más alto de la serie.`;
 const contexto = "Para comparar el PBI por habitante de la Argentina con el de otros países a lo largo de dos siglos no hay una estadística oficial. " +
-"La que se usa en el mundo es la Maddison Project Database, una base académica de la Universidad de Groningen que reúne estimaciones históricas " +
+"Una de las más usadas es la Maddison Project Database, una base académica de la Universidad de Groningen que reúne estimaciones históricas " +
 "de cada país: para los años recientes toma las cuentas nacionales, y para los viejos, reconstrucciones de historiadores económicos. " +
 "Datina la usa solo para esa comparación. Las cifras de la economía argentina de cada año son las del INDEC, en las fichas de cada tema.";
 const medimos = ["El PBI por habitante es todo lo que produce un país en un año dividido por su población. Acá está en dólares internacionales de 2011: " +
@@ -482,7 +482,10 @@ const medimos = ["El PBI por habitante es todo lo que produce un país en un añ
 const s1 = `Entre 1911 y 1913, antes de la Primera Guerra Mundial, el PBI por habitante de la Argentina fue el ${p0(P["1911-1913"].eu)} del promedio de 12 países ` +
 `de Europa occidental y el ${p0(P["1911-1913"].usa)} del de Estados Unidos. Estaba en el puesto ${P["1911-1913"].puesto} entre los ${M.paises_panel} países ` +
 `que tienen datos en todos los períodos de esta comparación. En ${F} fue el ${p0(P[F].eu)} y el ${p0(P[F].usa)}, en el puesto ${P[F].puesto}.`;
-const s1b = `En 1948-1952 todavía era el ${p0(P["1948-1952"].eu)} de Europa occidental. En 1973-1977 era el ${p0(P["1973-1977"].eu)}, y en 1998-2002, el ${p0(P["1998-2002"].eu)}.`;
+const G = M.guerra;
+const s1b = `El pico de ${G.pico_anio}, cuando llegó al ${p0(G.pico)}, tiene dos partes: de 1939 a ${G.eu_anio} el PBI por habitante de Europa occidental ` +
+`${G.eu_caida < 0 ? "bajó" : "subió"} ${n1(Math.abs(G.eu_caida))}%, con la Segunda Guerra Mundial, y de 1939 a ${G.arg_anio} el de la Argentina ${G.arg_suba < 0 ? "bajó" : "creció"} ${n1(Math.abs(G.arg_suba))}%. ` +
+`En 1948-1952 todavía era el ${p0(P["1948-1952"].eu)} de Europa occidental. En 1973-1977 era el ${p0(P["1973-1977"].eu)}, y en 1998-2002, el ${p0(P["1998-2002"].eu)}.`;
 const dos = (k) => {
 const a = frente(e(k).argentina, e(k).europa_occidental), b = frente(e(k).argentina, e(k).estados_unidos);
 return `${a} Europa occidental (${n1(e(k).europa_occidental)}%) y ${a === b ? "que" : b} Estados Unidos (${n1(e(k).estados_unidos)}%)`;
@@ -494,39 +497,41 @@ const s2 = `De 1870 a 1913 el PBI por habitante de la Argentina ${ritmo(e("1870-
 const s2b = `De 1990 a 2010 ${ritmo(e("1990-2010").argentina)}, ${frente(e("1990-2010").argentina, e("1990-2010").europa_occidental)} Europa occidental, ` +
 `y de 2010 a ${U}, ${ritmo(e(`2010-${U}`).argentina)}. ` +
 `El PBI por habitante que la Argentina tuvo en ${U} lo alcanzaron ${listaY(M.llegaron.map(([n, a]) => `${n} en ${a}`))}.`;
-const grandes = M.crisis.filter(c => c[0] >= 1913 && c[2] <= -15).map(c => `De ${c[0]} a ${c[1]} bajó ${n1(-c[2])}%` +
+const grandesC = M.crisis.filter(c => c[1] >= 1913 && c[2] <= -15);
+const grandes = grandesC.map(c => `De ${c[0]} a ${c[1]} bajó ${n1(-c[2])}%` +
 (c[3] ? ` y volvió a ese nivel en ${c[3]}.` : ` y en ${U} seguía debajo.`));
-const s3 = `Entre 1951 y ${U} el PBI por habitante de la Argentina bajó en ${C.arg} años. Entre los ${C.paises} países con datos de todos esos años, ` +
-`la mitad tuvo ${n0(C.mediana)} o menos, y la Argentina quedó en el puesto ${C.puesto}` +
+const s3 = `Entre 1951 y ${U} hubo ${C.arg} años en que el PBI por habitante de la Argentina bajó frente al año anterior. Entre los ${C.paises} países con datos de todos esos años, ` +
+`la mitad tuvo ${n0(C.mediana)} años con caída o menos, y la Argentina quedó en el puesto ${C.puesto}` +
 (C.empatados > 1 ? `, con la misma cantidad que otros ${C.empatados - 1}. ` : ". ") +
 `En ${C.debajo} de esos años estuvo debajo de su máximo anterior, frente a una mediana de ${n0(C.mediana_debajo)}.`;
-const s3b = `Desde 1913 el PBI por habitante cayó 15% o más ${grandes.length} veces, medido del año más alto al más bajo. ${grandes.join(" ")}`;
+const s3b = `Desde ${grandesC[0][0]} el PBI por habitante cayó 15% o más ${grandes.length} veces, medido del año más alto al más bajo. ${grandes.join(" ")}`;
 const ab = M.pasaron.abajo;
 const s4 = `De los ${M.pasaron.paises} países con datos en 1950-1952 y en ${F}, ${M.pasaron.n} tenían menos PBI por habitante que la Argentina al principio ` +
 `y más al final. Corea del Sur tenía el ${p0(K["Corea del Sur"][0])} del argentino y llegó al ${p0(K["Corea del Sur"][1])}. ` +
 `España pasó del ${p0(K["España"][0])} al ${p0(K["España"][1])}, e Italia, del ${p0(K["Italia"][0])} al ${p0(K["Italia"][1])}.` +
 (ab.length ? ` En el camino contrario, ${listaY(ab)} ${ab.length > 1 ? "tenían" : "tenía"} más PBI por habitante que la Argentina en 1950-1952 y menos en ${F}.` : "");
 const ch = AL.pasaron.find(p => p[0] === "Chile"), uy = AL.pasaron.find(p => p[0] === "Uruguay");
-const s5 = `En 1900 el PBI por habitante de la Argentina era el ${p0(AL.frente_al7_1900)} del de siete países grandes de la región juntos: Brasil, Chile, ` +
-`Colombia, México, Perú, Uruguay y Venezuela. En ${U} era el ${p0(AL.frente_al7_ultimo)}.` +
+const s5 = `En 1911-1913 el PBI por habitante de la Argentina era el ${p0(AL.frente_al7_inicio)} del de siete países grandes de la región juntos: Brasil, Chile, ` +
+`Colombia, México, Perú, Uruguay y Venezuela. En ${F} era el ${p0(AL.frente_al7_final)}.` +
 (ch ? ` Chile tiene más PBI por habitante que la Argentina desde ${ch[1]}` + (uy ? `, y Uruguay, desde ${uy[1]}.` : ".") : "");
 const s5b = `En 1940 la Argentina producía el ${n1(AL.peso_1940)}% del PBI de América Latina y el Caribe. En ${U}, el ${n1(AL.peso_ultimo)}%.`;
 const s6 = `En ${U} la Argentina quedó en el puesto ${AL.puesto} entre ${AL.paises} países de América Latina y el Caribe. Los que tienen más PBI por habitante, ` +
 `con el año desde el que quedaron arriba, son ${listaY(AL.pasaron.map(p => p[1] ? `${p[0]} (${p[1]})` : p[0]))}.`;
 const sintesis = [`En 1911-1913 el PBI por habitante de la Argentina fue el ${p0(P["1911-1913"].eu)} del de Europa occidental. En ${F}, el ${p0(P[F].eu)}.`,
 `De 1973 a 1990 su PBI por habitante ${ritmo(e("1973-1990").argentina)}, mientras Europa occidental ${ritmo(e("1973-1990").europa_occidental)}.`,
-`Entre 1951 y ${U} bajó en ${C.arg} años: la mitad de los ${C.paises} países con datos bajó en ${n0(C.mediana)} o menos.`,
+`Entre 1951 y ${U} tuvo ${C.arg} años con caída del PBI por habitante: la mitad de los ${C.paises} países con datos tuvo ${n0(C.mediana)} o menos.`,
 `En ${U} quedó en el puesto ${AL.puesto} de América Latina y el Caribe.`];
 const lim = ["La Maddison Project Database es una base académica, no una estadística oficial. Para la Argentina no reemplaza las cuentas nacionales del INDEC: sirve para compararla con otros países en el largo plazo.",
 "Antes de 1913 son estimaciones históricas con mucho margen. La serie argentina salta de un año a otro y en 1900 cambia de fuente.",
 "Las hojas de fuentes de la base no dicen de dónde salen los datos argentinos de 1950 a 2008. Desde 2008 usa la Total Economy Database de The Conference Board o las cuentas nacionales de las Naciones Unidas, sin decir cuál para la Argentina.",
 "Comparar a paridad de poder adquisitivo entre países y a lo largo de dos siglos es una medida aproximada del nivel de vida, no del bienestar.",
 "Los puestos dependen de cuántos países tienen dato en cada año. Por eso el puesto del texto compara los mismos países en todos los períodos.",
-"Rafael Guthmann, en la Revista de la CEPAL n.° 145 (2025), sostiene que las series de Maddison exageran el crecimiento posterior a 1950 frente al anterior.",
+"Rafael Guthmann, en la Revista de la CEPAL n.° 145 (2025), sostiene que las series de Maddison (2010) y de la versión 2020 de esta base parecen exagerar el crecimiento posterior a 1950 frente al anterior.",
 "El artículo muestra cuándo cambió la distancia con otros países, no por qué cambió."];
 const notas = ["PBI por habitante y población: Maddison Project Database 2023 (Bolt y van Zanden, 2024, Journal of Economic Surveys), en dólares internacionales de 2011, con licencia CC BY 4.0. La base pide citar los trabajos originales de cada país que se grafica: están en el CSV de las fuentes.",
 "Europa occidental: Alemania, Austria, Bélgica, Dinamarca, Finlandia, Francia, Italia, Noruega, Países Bajos, el Reino Unido, Suecia y Suiza, pesados por población, en los años con datos de los 12. Siete países de la región: Brasil, Chile, Colombia, México, Perú, Uruguay y Venezuela, desde 1900.",
-"Puestos y comparaciones por período: promedios de cada período. Sin la URSS, Yugoslavia ni Checoslovaquia, que la base mantiene junto a los países que salieron de ellas. Quién pasó a la Argentina en la región: con promedios de tres años, para que un año malo no cuente como un cruce."];
+"Puestos y comparaciones por período: promedios de cada período. Sin la URSS, Yugoslavia ni Checoslovaquia, que la base mantiene junto a los países que salieron de ellas. Quién pasó a la Argentina en la región: con promedios de tres años, para que un año malo no cuente como un cruce.",
+"Parte de la Argentina en el PBI de América Latina y el Caribe: con los promedios regionales de la base, que antes de 1950 se arman con menos países."];
 return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
 {preg: "¿Qué tan cerca estuvo de los países ricos?", g: "mpd-ricos", forma: "lineas",
 tit: `Del ${p0(P["1911-1913"].eu)} de Europa occidental en 1911-1913 al ${p0(P[F].eu)} en ${F}`,
@@ -541,7 +546,7 @@ pie: `Años en que el PBI por habitante bajó frente al año anterior, de 1951 a
 tit: `${M.pasaron.n} países tenían menos PBI por habitante en 1950-1952 y más en ${F}`,
 pie: `PBI por habitante de cada país como % del argentino: el punto vacío es 1950-1952 y el lleno, ${F}. La línea es la Argentina (100).`, txt: [s4]},
 {preg: "¿Y frente a sus vecinos?", g: "mpd-vecinos", forma: "lineas",
-tit: `Del ${p0(AL.frente_al7_1900)} de siete países grandes de la región en 1900 al ${p0(AL.frente_al7_ultimo)} en ${U}`,
+tit: `Del ${p0(AL.frente_al7_inicio)} de siete países grandes de la región en 1911-1913 al ${p0(AL.frente_al7_final)} en ${F}`,
 pie: "PBI por habitante de la Argentina como % del de cada país o grupo, en dólares de 2011. Siete países: Brasil, Chile, Colombia, México, Perú, Uruguay y Venezuela, pesados por población.", txt: [s5, s5b]},
 {preg: "¿Qué puesto ocupa en América Latina?", g: "mpd-region", forma: "barras",
 tit: `En ${U}, el puesto ${AL.puesto} entre ${AL.paises} países de América Latina y el Caribe`,

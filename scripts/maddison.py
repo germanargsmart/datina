@@ -47,7 +47,8 @@ def bajar(cache):
     destino = cache / ARCHIVO
     if not destino.exists():
         print(f"Bajando {URL} ...")
-        req = urllib.request.Request(URL, headers={"User-Agent": "datina-maddison/1.0"})
+        # el mismo User-Agent que 01_descargar.py
+        req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (argentina-en-datos)"})
         with urllib.request.urlopen(req, timeout=120) as r:
             destino.write_bytes(r.read())
     huella = hashlib.sha1(destino.read_bytes()).hexdigest()
