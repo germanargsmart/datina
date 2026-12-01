@@ -1,4 +1,4 @@
-const parte = nombre => { window.DATINA_PARTES?.[nombre]?.(); enIngles(nombre); };
+const parte = nombre => { window.DATINA_PARTES?.[nombre]?.(); enIngles(nombre); window.DATINA_DESPUES?.[nombre]?.(); };
 let arrancado = false;
 const SE_VA = new Error("datina: la página se va a otra dirección");
 addEventListener("error", ev => { if (ev.error === SE_VA) { ev.preventDefault(); return; } if (!arrancado) document.querySelectorAll("article.ficha").forEach(f => f.classList.add("visto", "sin-entrada")); });

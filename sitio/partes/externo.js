@@ -162,7 +162,7 @@ $(id).value = c;
 } };
 if (document.getElementById("sq-a")) {
 for (const id of ["sq-a", "sq-b"]) $(id).addEventListener("change", () => cambiarVista("socios-que"));
-queueMicrotask(sqLlenar);
+(window.DATINA_DESPUES = window.DATINA_DESPUES || {}).externo = sqLlenar;
 }
 const RUB_EX = [["moa", "#1F5E97"], ["moi", "#F6B40E", "--sol-texto"], ["primarios", "#74ACDF", "--celeste-fuerte"], ["combustibles", "#C3CAD2", "--muted"]];
 DIB["exporta-rubros"] = a => areasApiladas(G("exporta-rubros"), {anim: a, data: T.exportaciones_rubros_anual, x: "anio",

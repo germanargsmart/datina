@@ -180,15 +180,15 @@ DIB["valor-kilo"] = conTablas("valor-kilo", () => ["comercio_valor_kilo"], a => 
 });
 
 // los dos países de "¿Qué le vende y qué le compra la Argentina a cada país?": de entrada, los dos con más intercambio. Las opciones se
-// escriben apenas termina el arranque (queueMicrotask), no mientras corre esta parte: así llevan los nombres del idioma de la página (en
-// inglés, TXP.externo cambia justo después de esta parte). El dibujo las escribe si todavía no están
+// escriben después de esta parte y de su inglés (DATINA_DESPUES, que corre parte() en datina.js), no mientras corre esta parte: así llevan
+// los nombres del idioma de la página, y están antes de que datina.js lea la vista de la dirección (?vista=sq-a:AO)
 const sqLlenar = () => { for (const [id, c] of [["sq-a", SQ.a], ["sq-b", SQ.b]]) if (!$(id).options.length) {
   $(id).innerHTML = SQ.paises.map(([k, n]) => `<option value="${k}">${L.pais(n)}</option>`).join("");
   $(id).value = c;
 } };
 if (document.getElementById("sq-a")) {
   for (const id of ["sq-a", "sq-b"]) $(id).addEventListener("change", () => cambiarVista("socios-que"));
-  queueMicrotask(sqLlenar);
+  (window.DATINA_DESPUES = window.DATINA_DESPUES || {}).externo = sqLlenar;
 }
 
 /* ---------- sector externo (etapa 41) ---------- */

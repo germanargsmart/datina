@@ -2185,6 +2185,12 @@
     "f-exporta-rubros": {
       "total": "Total exports (millions of dollars)",
       "combustibles": "Fuels and energy (millions of dollars)"
+    },
+    "f-hipotecas": {
+      "tasa": "Average interest rate, % a year plus the UVA adjustment"
+    },
+    "f-complejos": {
+      "grupo": "Sector"
     }
   },
   "columnas_patrones": [

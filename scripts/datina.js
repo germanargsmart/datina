@@ -3,7 +3,9 @@
 // choca con los del navegador, D3, topojson, Leaflet ni MapLibre (se controló con Chrome al partirlo). Cada parte se anota en
 // window.DATINA_PARTES y corre con parte() donde estaba su código, en el mismo orden de siempre. Sin la parte (no llegó), no corre nada
 // En una página en inglés, después de cada parte corre lo suyo en inglés (enIngles, más abajo)
-const parte = nombre => { window.DATINA_PARTES?.[nombre]?.(); enIngles(nombre); };
+// después del inglés, lo que la parte dejó para cuando sus textos ya están en el idioma de la página (DATINA_DESPUES: el selector de países de
+// Sector externo, que tiene que estar lleno antes de que se lea la vista de la dirección, más abajo)
+const parte = nombre => { window.DATINA_PARTES?.[nombre]?.(); enIngles(nombre); window.DATINA_DESPUES?.[nombre]?.(); };
 // Si el arranque se corta por un error (no llegó D3 o fichas.js, un dato roto), las fichas no pueden quedar invisibles: "listo", más
 // abajo, las oculta hasta que las ve el observador del final de este archivo, que en ese caso nunca se arma (plan de estabilización, P0-1)
 let arrancado = false;
