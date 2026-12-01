@@ -626,6 +626,11 @@ const buscaProv = await q.eval(`(() => { const i = document.querySelector("#gm-p
   i.value = ""; i.dispatchEvent(new Event("input"));
   return r + "|" + document.querySelectorAll("#gm-provincias li.mx-fuera").length + "|" + t.querySelector(".mx-pill").getAttribute("href"); })()`);
 if (buscaProv !== "22|Chaco|provincia-chaco|0|provincia") problemas.push(`trabajo.html: el buscador del menú Provincias no encuentra Chaco o no vuelve atrás (${buscaProv})`);
+// con "san", la flecha hacia abajo lleva a la primera que queda (Santa Fe), no a la segunda
+const flechaProv = await q.eval(`(() => { const i = document.querySelector("#gm-provincias .mx-filtro input"); i.value = "san"; i.dispatchEvent(new Event("input")); i.focus();
+  i.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true, cancelable: true})); const r = document.activeElement.textContent.trim();
+  i.value = ""; i.dispatchEvent(new Event("input")); return r; })()`);
+if (flechaProv !== "Santa Fe") problemas.push(`trabajo.html: en el buscador del menú Provincias la flecha hacia abajo no lleva a la primera que queda (${flechaProv})`);
 if ((await q.eval(`document.querySelectorAll("#gm-provincias a[data-cod]").length`)) !== 24) problemas.push("trabajo.html: el menú Provincias no tiene las 24 jurisdicciones");
 // los nombres de los grupos de Temas llevan a su lugar en la portada, y el último artículo de Historias es el primero de la lista
 const enlacesGrupo = await q.eval(`[...document.querySelectorAll("#gm-temas a.mx-gt-a")].map(a => a.getAttribute("href")).join(",")`);

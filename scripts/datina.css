@@ -508,6 +508,8 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
   border:1px solid var(--borde);border-radius:var(--r-control)}
 .prov-filtro input::placeholder{color:var(--faint-texto)}
 .prov-filtro input:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:0;border-color:var(--celeste-fuerte)}
+/* en la tarjeta del menú Provincias el anillo es el de la píldora (:focus-within): el campo no dibuja otro adentro */
+.prov-filtro.mx-filtro input:focus-visible{outline:0}
 .prov-vacio{margin:var(--e-2) 0 0;font-size:var(--t-2);color:var(--muted)}
 .prov-vacio:empty{display:none}
 .menu-panel .prov-lista{columns:4;column-gap:var(--e-2)}

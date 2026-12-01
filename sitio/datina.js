@@ -3945,7 +3945,7 @@ filas().forEach(li => { const no = !!q && !st(li.textContent).includes(q); if (a
 const n = visibles().length;
 if (apaga) {
 const tit = tarj.querySelector(".mx-tarj-t"), btn = tarj.querySelector(".mx-pill"), una = q && n === 1 ? visibles()[0] : null;
-tit.textContent = una ? una.textContent.trim() : base;
+tit.textContent = una ? una.textContent.trim() : q && !n ? tr("Ninguna jurisdicción coincide") : base;
 btn.setAttribute("href", una ? una.getAttribute("href") : btn.dataset.ir);
 }
 lista.classList.toggle("filtrada", !!q);
@@ -3953,8 +3953,8 @@ aviso.textContent = !q ? "" : n ? (n === 1 ? tr("Queda 1 jurisdicción") : tr("Q
 caja.classList.toggle("sin-nada", !!q && !n);
 });
 ent.addEventListener("keydown", ev => {
-if (ev.key === "Enter") { ev.preventDefault(); visibles()[0]?.click(); }
-else if (ev.key === "ArrowDown") { ev.preventDefault(); visibles()[0]?.focus(); }
+if (ev.key === "Enter") { ev.preventDefault(); ev.stopPropagation(); visibles()[0]?.click(); }
+else if (ev.key === "ArrowDown") { ev.preventDefault(); ev.stopPropagation(); visibles()[0]?.focus(); }
 });
 lista.addEventListener("keydown", ev => {
 if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;

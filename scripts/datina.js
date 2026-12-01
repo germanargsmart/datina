@@ -4766,8 +4766,9 @@ const menuBarra = (btn, panel) => {
 /* el filtro de Provincias (rediseño de la navegación, 28 de noviembre de 2026): esconde las jurisdicciones que no coinciden con lo escrito,
    sin mirar tildes ni mayúsculas ("rio" da Río Negro). Enter abre la primera que queda y la flecha hacia abajo pasa a la lista. Un aviso
    para lectores de pantalla dice cuántas quedan */
-// En el men\u00fa Provincias de la barra (1 de diciembre de 2026, maqueta combinada) el campo va en la tarjeta de la derecha (.mx-filtro): las que no
-// coinciden se apagan en lugar de esconderse (las cinco regiones no se mueven), y si queda una, la tarjeta dice su nombre y el bot\u00f3n lleva a ella
+// En el menú Provincias de la barra (1 de diciembre de 2026, maqueta combinada) el campo va en la tarjeta de la derecha (.mx-filtro): las que no
+// coinciden se apagan en lugar de esconderse (las cinco regiones no se mueven). Si queda una, la tarjeta dice su nombre y el botón lleva a ella,
+// y si no queda ninguna, la tarjeta lo dice con el mismo aviso que leen los lectores de pantalla
 document.querySelectorAll(".prov-filtro").forEach(caja => {
   const ent = caja.querySelector("input"), lista = document.getElementById(ent.getAttribute("aria-controls")), aviso = caja.querySelector(".prov-vacio");
   const st = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -4782,7 +4783,7 @@ document.querySelectorAll(".prov-filtro").forEach(caja => {
     const n = visibles().length;
     if (apaga) {
       const tit = tarj.querySelector(".mx-tarj-t"), btn = tarj.querySelector(".mx-pill"), una = q && n === 1 ? visibles()[0] : null;
-      tit.textContent = una ? una.textContent.trim() : base;
+      tit.textContent = una ? una.textContent.trim() : q && !n ? tr("Ninguna jurisdicción coincide") : base;
       btn.setAttribute("href", una ? una.getAttribute("href") : btn.dataset.ir);
     }
     lista.classList.toggle("filtrada", !!q);
@@ -4790,8 +4791,9 @@ document.querySelectorAll(".prov-filtro").forEach(caja => {
     caja.classList.toggle("sin-nada", !!q && !n);
   });
   ent.addEventListener("keydown", ev => {
-    if (ev.key === "Enter") { ev.preventDefault(); visibles()[0]?.click(); }
-    else if (ev.key === "ArrowDown") { ev.preventDefault(); visibles()[0]?.focus(); }
+    // en la barra el campo está dentro de la lista (#mc-prov-cajas): sin stopPropagation, la lista volvía a mover el foco y salteaba la primera
+    if (ev.key === "Enter") { ev.preventDefault(); ev.stopPropagation(); visibles()[0]?.click(); }
+    else if (ev.key === "ArrowDown") { ev.preventDefault(); ev.stopPropagation(); visibles()[0]?.focus(); }
   });
   // arriba y abajo recorren la lista filtrada, y desde la primera se vuelve al campo
   lista.addEventListener("keydown", ev => {
