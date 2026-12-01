@@ -73,7 +73,7 @@ anios: s => { const m = String(s).match(/^(\d{4}) a (\d{4})$/); if (!m) throw ne
 trim: (t, corto = false) => trimestre(t[1], t[0], corto),
 colYa: c => (COL_YA.add(c), c),
 col: (c, ficha) => { if (COL_YA.has(c)) return c; if (COL_FICHA[ficha]?.[c]) return COL_FICHA[ficha][c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
-celda: (c, v) => /^(departamento|clave|codigo|destino|origen)$/.test(c) ? v : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
+celda: (c, v) => /^(departamento|clave|codigo|destino|origen)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
 : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
 : /^[12]S\d{4}$/.test(v) ? `${v[0] === "1" ? "Jan.–June" : "July–Dec."} ${v.slice(2)}`
 : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : val(v),

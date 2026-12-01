@@ -587,6 +587,7 @@ def _resto(h, pid, conf, T, cruda, viejos):
     data-corta) pasa al inglés: los de la página, por la huella del castellano ("textos" de la página en textos.json), los de todas, por su
     castellano ("comun"), y los de "Para entender los datos", por _explicador. Uno que no tiene inglés frena el armado."""
     comun = T["comun"]
+    titulos_art = {hu: en for hu, en in T.get("articulos", {}).values()}
     propios = {}
     for hu, txt in conf.get("textos", []):
         propios[hu] = txt
@@ -614,6 +615,9 @@ def _resto(h, pid, conf, T, cruda, viejos):
             return propios[huella(t)]
         if t in comun:
             return comun[t]
+        # los títulos de los artículos (el menú Historias en cajas lista ocho, 30 de noviembre de 2026): los de "articulos", por la huella
+        if huella(t) in titulos_art:
+            return titulos_art[huella(t)]
         # los textos con un número que cambia con los datos ("181 fichas"): por patrón ("comun_patrones", con $1 para lo que se copia)
         for pat, en in T.get("comun_patrones", []):
             if re.fullmatch(pat, t):
@@ -636,6 +640,8 @@ def _resto(h, pid, conf, T, cruda, viejos):
     if faltan:
         raise FallaIngles(f"{pid}: textos sin inglés fuera de las fichas ({len(faltan)}): " + "; ".join(faltan[:80]) +
                           ' (van en "comun" de textos.json, o en "textos" de la página con su huella: python scripts/ingles.py --pagina ' + pid + ")")
+    # las partes de los destinos de Rutas en el menú Temas (menús en cajas, 30 de noviembre de 2026): 03 las escribe con coma decimal
+    cuerpo = re.sub(r'<span class="mx-partes">.*?</span></span>', lambda m: re.sub(r"<b>(\d+),(\d)%</b>", r"<b>\1.\2%</b>", m[0]), cuerpo, flags=re.S)
     cuerpo = re.sub(r"<\x00(\d+)\x00>", lambda m: guardado[int(m[1])], cuerpo)
     return cabeza + cuerpo
 

@@ -3905,7 +3905,7 @@ const primero = () => [...panel.querySelectorAll("input, a, summary, button")].f
 const ubicar = () => {
 const b = btn.getBoundingClientRect(), caja = btn.closest(".envoltura"), c = caja.getBoundingClientRect(), m = parseFloat(getComputedStyle(caja).paddingLeft);
 const izq = c.left + m, der = c.right - m;
-if (panel.classList.contains("panel-temas")) { panel.style.width = `${der - izq}px`; panel.style.setProperty("--menu-izq", Math.round(izq) + "px"); return; }
+if (panel.classList.contains("grupo-panel")) { panel.style.width = `${der - izq}px`; panel.style.setProperty("--menu-izq", Math.round(izq) + "px"); return; }
 panel.style.setProperty("--menu-izq", Math.round(Math.max(12, Math.min(b.left - 12, der - (panel.offsetWidth || 0)))) + "px");
 };
 const abrir = (foco = true) => {
@@ -4952,21 +4952,19 @@ document.querySelectorAll(".lab-pieza").forEach(f => vistasL.observe(f));
 document.querySelectorAll(".menu-panel a, .pie-mapa a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === SECCION));
 document.querySelectorAll(".grupo-btn").forEach(b => b.setAttribute("aria-current", b.dataset.secs.split(" ").includes(SECCION)));
 (() => {
-const panel = document.getElementById("gm-temas"), luz = panel?.querySelector(".tm-luz"), caja = panel?.querySelector(".tm-grupos");
-if (!luz || !caja) return;
-let prendida = false;
-const mostrar = a => {
-const c = panel.getBoundingClientRect(), r = a.getBoundingClientRect();
-if (!prendida) luz.style.transition = "none";
-luz.style.width = r.width + "px"; luz.style.height = r.height + "px";
-luz.style.transform = `translate(${r.left - c.left - panel.clientLeft + panel.scrollLeft}px,${r.top - c.top - panel.clientTop + panel.scrollTop}px)`;
-if (!prendida) { luz.offsetWidth; luz.style.transition = ""; }
-luz.classList.add("prendida"); prendida = true;
+const panel = document.getElementById("gm-provincias"), tarj = panel?.querySelector(".mx-tarj-arg");
+if (!tarj) return;
+const nombre = tarj.querySelector(".mx-tarj-t"), base = nombre.textContent, ir = tarj.getAttribute("href");
+const marcar = a => {
+const c = a?.dataset.cod;
+tarj.querySelectorAll("path").forEach(p => p.classList.toggle("on", p.dataset.cod === c));
+nombre.textContent = a ? a.textContent.trim() : base;
+tarj.setAttribute("href", a ? a.getAttribute("href") : ir);
 };
-const apagar = () => { luz.classList.remove("prendida"); prendida = false; };
-caja.querySelectorAll(".tm-t").forEach(a => { a.addEventListener("pointerenter", () => mostrar(a)); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) mostrar(a); }); });
-caja.addEventListener("pointerleave", apagar);
-caja.addEventListener("focusout", ev => { if (!ev.relatedTarget?.classList?.contains("tm-t")) apagar(); });
+const enlaces = [...panel.querySelectorAll("a[data-cod]")];
+enlaces.forEach(a => { a.addEventListener("pointerenter", () => marcar(a)); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) marcar(a); }); });
+tarj.querySelectorAll("path").forEach(p => p.addEventListener("pointerenter", () => marcar(enlaces.find(a => a.dataset.cod === p.dataset.cod))));
+panel.querySelector(".mx").addEventListener("pointerleave", () => marcar(null));
 })();
 const CORTO_CHIP = {"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego"};
 const pintarChip = () => {

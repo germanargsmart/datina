@@ -615,16 +615,14 @@ await q.send("Input.dispatchKeyEvent", {type: "keyUp", key: "k", code: "KeyK", w
 await espera(200);
 if (!(await q.eval(`!document.getElementById("buscador").hidden && document.activeElement.id === "busca"`))) problemas.push(`trabajo.html: Ctrl K no abre el buscador (${await enFoco()})`);
 await tecla("Escape");
+// el menú Provincias en cajas (30 de noviembre de 2026): las 24 por región y el mapa, que pinta la que tiene el foco, la nombra y lleva a ella
 await q.eval(`document.getElementById("gb-provincias").click()`);
 await espera(250);
-if ((await enFoco()).split("|")[0] !== "mc-prov-q") problemas.push(`trabajo.html: el menú Provincias no abre con el foco en el campo que filtra (${await enFoco()})`);
-await q.send("Input.insertText", {text: "rio"});
-await espera(150);
-const filtro = await q.eval(`[...document.querySelectorAll("#mc-24 li")].filter(li => !li.hidden).map(li => li.textContent.trim()).join(",")`);
-if (filtro !== "Entre Ríos,La Rioja,Río Negro") problemas.push(`trabajo.html: el filtro de Provincias con «rio» no deja Entre Ríos, La Rioja y Río Negro (${filtro})`);
-await tecla("Enter");
-await espera(900);
-if (!(await q.eval("location.pathname")).endsWith("provincia-entre-rios")) problemas.push(`trabajo.html: Enter en el filtro de Provincias no abre la primera que queda (${await q.eval("location.pathname")})`);
+const mapaProv = await q.eval(`(() => { document.querySelector('#gm-provincias a[data-cod="22"]').focus(); const t = document.querySelector("#gm-provincias .mx-tarj-arg");
+  return [...t.querySelectorAll("path.on")].map(p => p.dataset.cod).join(",") + "|" + t.querySelector(".mx-tarj-t").textContent + "|" + t.getAttribute("href"); })()`);
+if (mapaProv !== "22|Chaco|provincia-chaco") problemas.push(`trabajo.html: el mapa del menú Provincias no sigue al foco en Chaco (${mapaProv})`);
+if ((await q.eval(`document.querySelectorAll("#gm-provincias a[data-cod]").length`)) !== 24) problemas.push("trabajo.html: el menú Provincias no tiene las 24 jurisdicciones");
+await tecla("Escape");
 await q.ir(B + "trabajo.html", 1000);
 // El buscador de la lupa (Fase 2, paso 3): las flechas marcan una opción sin sacar el foco del campo y Enter la abre. Sin coincidencias,
 // la primera opción lleva al catálogo con lo escrito y el aviso para lectores de pantalla lo dice
