@@ -242,7 +242,11 @@
     "SERIE_CIFRA.f-robos": "b8235e08",
     "SERIE_CIFRA.x-hurtos": "1fb0ade9",
     "SERIE_CIFRA.f-delitos": "6e6b25aa",
-    "SERIE_CIFRA.f-carceles": "27b22501"
+    "SERIE_CIFRA.f-carceles": "27b22501",
+    "CLAVE.f-corte-casos": "1027d6f5",
+    "CLAVE.f-fiscalias-federales": "b4b0d4ef",
+    "CLAVE.f-cortes-provinciales": "7bbec8c4",
+    "CLAVE.f-justicia-provincial": "2d6a3448"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -419,5 +423,13 @@
     "LEAD.homicidios": "dc87d78d",
     "LEAD.carceles": "cde53385",
     "LEAD.sin-condena": "91c0dc0f"
+  },
+  "justicia": {
+    "parte": "fc7b1bb7",
+    "TX.corte-casos": "fc15fbdf",
+    "TX.jueces-federales": "b98374b4",
+    "TX.fiscalias-federales": "597c2c72",
+    "TX.cortes-provinciales": "0d9ffb82",
+    "TX.justicia-provincial": "d9c6015f"
   }
 }

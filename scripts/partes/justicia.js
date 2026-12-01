@@ -8,6 +8,21 @@
 // que usan) y lo que leen otras páginas. Lo que se declara acá adentro queda para esta parte.
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["justicia"] = () => {
+// los textos de los gráficos de esta página: en inglés, scripts/en/partes/justicia.js los reemplaza por los suyos, con las mismas claves
+// (docs/roadmap/INGLES.md). Se leen al dibujar, no al cargar: los rótulos de las leyendas salen de acá en cada dibujo
+const L = TXP.justicia = {
+  llegaron: "Llegaron", resueltos: "Resueltos", ejeMil: v => n0(v / 1000) + " mil",
+  corteXl: d => `${d.anio}` + (d.fallos ? `<br><span class="suave">${n0(d.fallos)} fallos en ${d.acuerdos} acuerdos</span>` : ""),
+  titular: "Con juez titular", subrogante: "Sin titular, con subrogante", sinCubrir: "Sin titular ni subrogante",
+  fiscalias: "Fiscalías", defensorias: "Defensorías", ministros: "Ministras y ministros", vacantesLey: "Lugares vacantes según la ley",
+  pais: v => `País ${v}`,
+  juecesTip: d => `<b>${d.territorio}</b><br>${n1(d.cargos_cada_100mil)} cargos cada 100.000 habitantes<br>${n0(d.cargos)} cargos de juez federal`,
+  cortesFin: d => d.miembros_ley != null ? `${n0(d.ministros)} de ${n0(d.miembros_ley)}` : n0(d.ministros),
+  cortesTip: d => `<br>${d.tribunal}` + (d.miembros_ley != null ? `<br>La ley fija ${d.miembros_ley}` : "<br>Sin verificar en la ley cuántos lugares tiene"),
+  jpNombre: {magistratura: "jueces", fiscales: "fiscales", defensores: "defensores"},
+  jpTip: (d, m, k, P) => `<b>${d.territorio}</b><br>${n1(d[k])} ${L.jpNombre[m]} cada 100.000 habitantes<br>${n0(d[m])} en total` +
+    (d[m + "_anio"] !== P.anio ? `<br>Dato de ${d[m + "_anio"]}` : ""),
+};
 textosParte({
   "corte-casos-nota": `Un caso es un expediente que llega a la Corte. La mayoría son recursos contra sentencias de otros tribunales. Un caso resuelto es el que ` +
     `tuvo en el año la decisión que lo cierra en la Corte, aunque el asunto siga en otra instancia. Un fallo puede cerrar muchos casos iguales a la vez: en ` +
@@ -52,13 +67,13 @@ Object.assign(MED, {
 });
 /* La justicia (24 de octubre de 2026): los casos de la Corte Suprema por año, y los jueces, las fiscalías y las defensorías federales por
    provincia. Las cantidades van en barras apiladas con el total al final, y la vista por habitante de los jueces, con la línea del país */
-DIB["corte-casos"] = a => lineas(G("corte-casos"), {anim: a, data: T.corte_casos, x: "anio", y0: 0, vf: n0, yf: v => n0(v / 1000) + " mil",
-  series: [{k: "ingresados", lab: "Llegaron", c: FRI, w: 3}, {k: "resueltos", lab: "Resueltos", c: NAR, w: 3}],
-  xl: d => `${d.anio}` + (d.fallos ? `<br><span class="suave">${n0(d.fallos)} fallos en ${d.acuerdos} acuerdos</span>` : "")});
-const JUS_CLAVES = {
-  jueces: [{k: "titular", lab: "Con juez titular", c: "#2C74B5"}, {k: "subrogante", lab: "Sin titular, con subrogante", c: "#74ACDF", texto: "#18212B"},
-    {k: "sin_cubrir", lab: "Sin titular ni subrogante", c: "#C3CAD2", texto: "#18212B"}],
-  mp: [{k: "fiscalias", lab: "Fiscalías", c: "#2C74B5"}, {k: "defensorias", lab: "Defensorías", c: "#F6B40E", texto: "#18212B"}]};
+DIB["corte-casos"] = a => lineas(G("corte-casos"), {anim: a, data: T.corte_casos, x: "anio", y0: 0, vf: n0, yf: L.ejeMil,
+  series: [{k: "ingresados", lab: L.llegaron, c: FRI, w: 3}, {k: "resueltos", lab: L.resueltos, c: NAR, w: 3}],
+  xl: L.corteXl});
+const JUS_CLAVES = () => ({
+  jueces: [{k: "titular", lab: L.titular, c: "#2C74B5"}, {k: "subrogante", lab: L.subrogante, c: "#74ACDF", texto: "#18212B"},
+    {k: "sin_cubrir", lab: L.sinCubrir, c: "#C3CAD2", texto: "#18212B"}],
+  mp: [{k: "fiscalias", lab: L.fiscalias, c: "#2C74B5"}, {k: "defensorias", lab: L.defensorias, c: "#F6B40E", texto: "#18212B"}]});
 const jusLeyenda = (id, claves, ver) => { const l = $(id); l.innerHTML = claves.map(k => `<span><i style="background:${k.c}"></i>${k.lab}</span>`).join("");
   l.style.display = ver ? "" : "none"; };
 // barras apiladas de mayor a menor, con lugar a la derecha para el total
@@ -70,30 +85,28 @@ const jusApiladas = (g, filas, claves, f, a, fin = null, tipExtra, sinValores = 
 };
 DIB["jueces-federales"] = a => {
   const F = R.justicia.federal, filas = T.justicia_federal_provincias, porHab = MED["jueces-federales"] !== "cargos";
-  jusLeyenda("jf-ley", JUS_CLAVES.jueces, !porHab);
-  if (!porHab) return jusApiladas("jueces-federales", filas, JUS_CLAVES.jueces, n0, a);
-  barrasH(G("jueces-federales"), {anim: a, data: filas, k: "cargos_cada_100mil", ref: F.cada_100mil, refLab: `País ${n1(F.cada_100mil)}`, vf: n1, af: n1,
-    tip: d => `<b>${d.territorio}</b><br>${n1(d.cargos_cada_100mil)} cargos cada 100.000 habitantes<br>${n0(d.cargos)} cargos de juez federal`});
+  jusLeyenda("jf-ley", JUS_CLAVES().jueces, !porHab);
+  if (!porHab) return jusApiladas("jueces-federales", filas, JUS_CLAVES().jueces, n0, a);
+  barrasH(G("jueces-federales"), {anim: a, data: filas, k: "cargos_cada_100mil", ref: F.cada_100mil, refLab: L.pais(n1(F.cada_100mil)), vf: n1, af: n1,
+    tip: L.juecesTip});
 };
 DIB["fiscalias-federales"] = a => {
   const porHab = MED["fiscalias-federales"] !== "cantidad";
-  jusLeyenda("mpf-ley", JUS_CLAVES.mp, true);
+  const mp = JUS_CLAVES().mp;
+  jusLeyenda("mpf-ley", mp, true);
   jusApiladas("fiscalias-federales", T.fiscalias_defensorias_federales,
-    porHab ? JUS_CLAVES.mp.map(k => ({...k, k: k.k + "_cada_100mil"})) : JUS_CLAVES.mp, porHab ? n1 : n0, a);
+    porHab ? mp.map(k => ({...k, k: k.k + "_cada_100mil"})) : mp, porHab ? n1 : n0, a);
 };
-const CP_CLAVES = [{k: "ministros", lab: "Ministras y ministros", c: "#2C74B5"}, {k: "vacantes_ley", lab: "Lugares vacantes según la ley", c: "#C3CAD2", texto: "#18212B"}];
+const CP_CLAVES = () => [{k: "ministros", lab: L.ministros, c: "#2C74B5"}, {k: "vacantes_ley", lab: L.vacantesLey, c: "#C3CAD2", texto: "#18212B"}];
 DIB["cortes-provinciales"] = conTablas("cortes-provinciales", ["justicia_provincias"], a => {
-  jusLeyenda("cp-ley", CP_CLAVES, true);
+  jusLeyenda("cp-ley", CP_CLAVES(), true);
   // los lugares vacantes, solo donde se leyó en la ley cuántos miembros tiene la corte
   const filas = T.justicia_provincias.map(d => ({...d, vacantes_ley: d.miembros_ley != null ? Math.max(0, d.miembros_ley - d.ministros) : null}));
-  jusApiladas("cortes-provinciales", filas, CP_CLAVES, n0, a, d => d.miembros_ley != null ? `${n0(d.ministros)} de ${n0(d.miembros_ley)}` : n0(d.ministros),
-    d => `<br>${d.tribunal}` + (d.miembros_ley != null ? `<br>La ley fija ${d.miembros_ley}` : "<br>Sin verificar en la ley cuántos lugares tiene"), true);
+  jusApiladas("cortes-provinciales", filas, CP_CLAVES(), n0, a, L.cortesFin, L.cortesTip, true);
 });
-const JP_NOMBRE = {magistratura: "jueces", fiscales: "fiscales", defensores: "defensores"};
 DIB["justicia-provincial"] = conTablas("justicia-provincial", ["justicia_provincias"], a => {
   const m = MED["justicia-provincial"], P = R.justicia.prov, k = m + "_cada_100mil";
-  barrasH(G("justicia-provincial"), {anim: a, data: T.justicia_provincias.filter(d => d[k] != null), k, ref: P.pais[m], refLab: `País ${n1(P.pais[m])}`,
-    vf: n1, af: n0, tip: d => `<b>${d.territorio}</b><br>${n1(d[k])} ${JP_NOMBRE[m]} cada 100.000 habitantes<br>${n0(d[m])} en total` +
-      (d[m + "_anio"] !== P.anio ? `<br>Dato de ${d[m + "_anio"]}` : "")});
+  barrasH(G("justicia-provincial"), {anim: a, data: T.justicia_provincias.filter(d => d[k] != null), k, ref: P.pais[m], refLab: L.pais(n1(P.pais[m])),
+    vf: n1, af: n0, tip: d => L.jpTip(d, m, k, P)});
 });
 };

@@ -230,6 +230,16 @@ EN.anotar("CLAVE", () => {
       `robberies per 100,000 residents nationwide in ${R.seguridad.anio}`],
     "f-carceles": [n0(R.seguridad.sn_tasa), `people deprived of liberty in prisons per 100,000 residents as of December 31, ${R.seguridad.sn_anio}`,
       `per 100,000 residents nationwide as of December 31, ${R.seguridad.sn_anio}`],
+    // Justicia (etapa 3)
+    "f-corte-casos": [n0(R.justicia.corte.resueltos), `cases were resolved by the Supreme Court in ${R.justicia.corte.hasta}, with ` +
+      `${n0(R.justicia.corte.fallos)} rulings: a single ruling can close several identical cases at once`, `cases resolved in ${R.justicia.corte.hasta}`],
+    "f-fiscalias-federales": [n0(R.justicia.mp.fiscalias), `federal prosecutors' offices were in operation in ${per(R.justicia.mp.fecha)}, along ` +
+      `with ${n0(R.justicia.mp.defensorias)} public defenders' offices`, `federal prosecutors' offices in ${per(R.justicia.mp.fecha)}`],
+    "f-cortes-provinciales": [n0(R.justicia.prov.ministros), `justices sat on the high courts of the provinces and Buenos Aires City as of ` +
+      `October 31, ${R.justicia.prov.anio}`, "justices on the high courts of the provinces and Buenos Aires City"],
+    "f-justicia-provincial": [n1(R.justicia.prov.pais.magistratura), `judges per 100,000 residents served in the courts of the provinces and ` +
+      `Buenos Aires City as of October 31, ${R.justicia.prov.anio}, including justices of the peace`, "judges per 100,000 residents, including " +
+      "justices of the peace"],
     // Precios y actividad (etapa 2)
     ...(() => {
       const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,

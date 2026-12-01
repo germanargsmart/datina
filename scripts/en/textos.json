@@ -838,6 +838,37 @@
           ". The series of deaths from homicide, road crashes and femicide is in"
         ]
       ]
+    },
+    "justicia": {
+      "titulo": "Justice",
+      "descripcion": "Justice: How many cases does the Supreme Court resolve, and how many judges, prosecutors and public defenders does each province have? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-corte-casos",
+        "f-jueces-federales",
+        "f-fiscalias-federales",
+        "f-cortes-provinciales",
+        "f-justicia-provincial"
+      ],
+      "resumen": [
+        "justicia"
+      ],
+      "js": [
+        "TX.corte-casos",
+        "TX.jueces-federales",
+        "TX.fiscalias-federales",
+        "TX.cortes-provinciales",
+        "TX.justicia-provincial"
+      ],
+      "textos": [
+        [
+          "d4e826f0",
+          "How many cases does the Supreme Court resolve, and how many judges, prosecutors and public defenders does each province have?"
+        ],
+        [
+          "5be5a1fa",
+          "The cases that reach the Supreme Court and the ones it resolves, the federal judgeships in each province and how many have a permanent judge, the federal prosecutors' and public defenders' offices, the justices of each province's high court, and the judges, prosecutors and public defenders of each provincial judiciary."
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -1069,7 +1100,11 @@
     "SERIE_CIFRA.f-robos",
     "SERIE_CIFRA.x-hurtos",
     "SERIE_CIFRA.f-delitos",
-    "SERIE_CIFRA.f-carceles"
+    "SERIE_CIFRA.f-carceles",
+    "CLAVE.f-corte-casos",
+    "CLAVE.f-fiscalias-federales",
+    "CLAVE.f-cortes-provinciales",
+    "CLAVE.f-justicia-provincial"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -1535,7 +1570,8 @@
     "selector:País": "Country",
     "Comparar con": "Compare with",
     "Reservas por mes (CSV)": "Reserves by month (CSV)",
-    "Qué las movió, por año (CSV)": "What moved them, by year (CSV)"
+    "Qué las movió, por año (CSV)": "What moved them, by year (CSV)",
+    "Cargo": "Position"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -2140,7 +2176,44 @@
     "robos": "Robberies per 100,000 residents",
     "robos_ant": "Robberies per 100,000 residents, previous year",
     "hurtos": "Thefts per 100,000 residents",
-    "hurtos_ant": "Thefts per 100,000 residents, previous year"
+    "hurtos_ant": "Thefts per 100,000 residents, previous year",
+    "ingresados": "Cases received",
+    "resueltos": "Cases resolved",
+    "fallos": "Rulings",
+    "acuerdos": "Sessions",
+    "ingresados_previsional_pct": "Social security cases (% of cases received)",
+    "fiscalias": "Prosecutors' offices",
+    "fiscalias_cargos": "Prosecutor positions",
+    "fiscalias_cargos_sin_titular": "Prosecutor positions without a permanent holder",
+    "defensorias": "Public defenders' offices",
+    "defensorias_cargos": "Public defender positions",
+    "defensorias_cargos_sin_titular": "Public defender positions without a permanent holder",
+    "fiscalias_cada_100mil": "Prosecutors' offices per 100,000 residents",
+    "defensorias_cada_100mil": "Public defenders' offices per 100,000 residents",
+    "titular": "With a permanent judge",
+    "subrogante": "Without a permanent judge, with a substitute",
+    "sin_cubrir": "Without a permanent judge or substitute",
+    "organos": "Courts in operation",
+    "juzgados": "Trial courts",
+    "camaras": "Appeals courts",
+    "tribunales_orales": "Oral criminal courts",
+    "cargos_sin_funcionar": "Judgeships in courts not yet in operation",
+    "cargos_cada_100mil": "Judgeships per 100,000 residents",
+    "pct_sin_titular": "Without a permanent judge (%)",
+    "tribunal": "High court",
+    "miembros_ley": "Seats set by law",
+    "ministros": "Sitting justices",
+    "ministros_anio": "Year of the justices figure",
+    "magistratura": "Judges",
+    "magistratura_anio": "Year of the judges figure",
+    "fiscales": "Prosecutors",
+    "fiscales_anio": "Year of the prosecutors figure",
+    "defensores": "Public defenders",
+    "defensores_anio": "Year of the public defenders figure",
+    "ministerio_publico_unico": "Single public ministry",
+    "magistratura_cada_100mil": "Judges per 100,000 residents",
+    "fiscales_cada_100mil": "Prosecutors per 100,000 residents",
+    "defensores_cada_100mil": "Public defenders per 100,000 residents"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -2275,6 +2348,9 @@
     "f-homicidios": {
       "tasa": "Victims per 100,000 residents in the latest year",
       "pct_varones": "Men (% of victims)"
+    },
+    "f-jueces-federales": {
+      "cargos": "Judgeships"
     }
   },
   "columnas_patrones": [
@@ -3090,7 +3166,12 @@
     "Tentativas de homicidio doloso": "Attempted intentional homicide",
     "Tentativas de hurto": "Attempted thefts",
     "Tentativas de robo": "Attempted robberies",
-    "Tentativas de robos agravados": "Attempted aggravated robberies"
+    "Tentativas de robos agravados": "Attempted aggravated robberies",
+    "Corte Suprema de Justicia": "Supreme Court of Justice",
+    "Corte de Justicia": "Court of Justice",
+    "Superior Tribunal de Justicia": "Superior Tribunal of Justice",
+    "Suprema Corte de Justicia": "Supreme Court of Justice",
+    "Tribunal Superior de Justicia": "Superior Court of Justice"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -5541,6 +5622,104 @@
         "41ddd431",
         "Source: National Statistics System on the Execution of Sentences (SNEEP), Ministry of Justice"
       ]
+    },
+    "f-corte-casos": {
+      "h2": [
+        "fc719212",
+        "How many cases reach the Supreme Court, and how many does it resolve?"
+      ],
+      "sub": [
+        "f7d5b81c",
+        "Cases that reached the Supreme Court of Justice of the Nation and cases it resolved, by year, {{justicia.corte.desde}} through {{justicia.corte.hasta}}"
+      ],
+      "fuente": [
+        "993ae796",
+        "Source: Supreme Court of Justice of the Nation, Statistics Office, Statistical Yearbook"
+      ]
+    },
+    "f-jueces-federales": {
+      "h2": [
+        "c1702605",
+        "How many federal judgeships are there in each province, and how many have a permanent judge?"
+      ],
+      "sub": [
+        "ae731a50",
+        "Federal court judgeships by province, with and without a permanent judge, {{justicia.federal.fecha|per}}"
+      ],
+      "m.cargos": [
+        "46a9c723",
+        "Judgeships"
+      ],
+      "m.cargos_cada_100mil": [
+        "9bb2e341",
+        "Per 100,000 residents"
+      ],
+      "fuente": [
+        "b2039dd5",
+        "Sources: Ministry of Justice, roster of federal and national judges, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-fiscalias-federales": {
+      "h2": [
+        "c443dbb1",
+        "How many federal prosecutors' and public defenders' offices are there in each province?"
+      ],
+      "sub": [
+        "aa722031",
+        "Federal prosecutors' and public defenders' offices by province, {{justicia.mp.fecha|per}}, the latest roster that includes prosecutors and public defenders"
+      ],
+      "m.cantidad": [
+        "b5b6f862",
+        "Number"
+      ],
+      "m.cada_100mil": [
+        "9bb2e341",
+        "Per 100,000 residents"
+      ],
+      "fuente": [
+        "b2039dd5",
+        "Sources: Ministry of Justice, roster of federal and national judges, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-cortes-provinciales": {
+      "h2": [
+        "757de5af",
+        "How many justices does each province's high court have, and how many seats are vacant?"
+      ],
+      "sub": [
+        "9e2b81bb",
+        "Justices of the high court of each province and Buenos Aires City as of October 31, {{justicia.prov.anio}}, and seats set by law"
+      ],
+      "fuente": [
+        "982adf87",
+        "Sources: Supreme Court of Justice of the Nation, Women's Office, Gender Map of the Argentine Judiciary, and each province's constitution and organic laws"
+      ]
+    },
+    "f-justicia-provincial": {
+      "h2": [
+        "892ad437",
+        "How many judges, prosecutors and public defenders does each province have?"
+      ],
+      "sub": [
+        "85e09a36",
+        "Judges (including justices of the peace), prosecutors and public defenders of the courts of each province and Buenos Aires City, per 100,000 residents, as of October 31, {{justicia.prov.anio}}"
+      ],
+      "m.magistratura": [
+        "8ab748fa",
+        "Judges"
+      ],
+      "m.fiscales": [
+        "0319a76e",
+        "Prosecutors"
+      ],
+      "m.defensores": [
+        "624348b0",
+        "Public defenders"
+      ],
+      "fuente": [
+        "8e53b70e",
+        "Sources: Supreme Court of Justice of the Nation, Women's Office, Gender Map of the Argentine Judiciary, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
     }
   },
   "explicadores": {
@@ -6675,6 +6854,72 @@
           "SNEEP",
           "21417099",
           "National Statistics System on the Execution of Sentences: the country's official prison statistics."
+        ]
+      ]
+    },
+    "justicia": {
+      "bloques": [
+        [
+          "7e7ab3b6",
+          "Federal and provincial courts",
+          "c8beedd4",
+          "The Constitution divides the judiciary into two levels. The national judiciary, with the Supreme Court and the lower courts created by Congress, hears cases governed by the Constitution and national laws, cases in which the national government is a party and those between two provinces. Each province organizes its own courts, which hear all other cases. In Buenos Aires City, in addition to its own courts, the National Courts, its ordinary courts, still operate under the national judiciary. That is why the charts on this page show the federal courts and the provincial courts, and give the figures for the National Courts separately."
+        ],
+        [
+          "20e8a6e9",
+          "The Supreme Court",
+          "3173bafc",
+          "It is the highest court of the national judiciary. The number of justices is set by law: five since Law 26,183, of 2006. The president appoints them with the consent of two-thirds of the senators present. The Court reviews rulings of other courts on appeal, and in some matters, such as those in which a province is a party, it hears the case from the start. Its Statistics Office counts a case as resolved when it received the decision that closes it at the Court, even if the matter remains open in another court."
+        ],
+        [
+          "6f7d58de",
+          "How a federal judge is appointed",
+          "92e22140",
+          "The Council of the Judiciary selects candidates through a public competition and proposes a shortlist of three to the president. The president appoints one of the three with the consent of the Senate. Judges keep their posts during good behavior, and at 75 they need a new appointment, with the same consent, to continue. Until that process is complete, the judgeship has no permanent judge."
+        ],
+        [
+          "6f735bda",
+          "Judgeships without a permanent judge and substitutes",
+          "40962324",
+          "A judgeship without a permanent judge is not always a court without a judge. When the permanent judge is absent, because of a vacancy, a leave or a suspension, the appeals court of that jurisdiction appoints a substitute: first another judge with the same jurisdiction in the same place and, if there is none, an associate judge from a list. The federal judges chart separates the judgeships covered by a substitute from those with no one appointed. The Ministry of Justice roster it comes from does not include the Supreme Court, the Attorney General's Office or the Public Defender General's Office."
+        ],
+        [
+          "3dc4c337",
+          "Prosecutors and public defenders",
+          "2adf2888",
+          "Prosecutors and public defenders are not judges. They make up the Public Ministry, which the Constitution defines as an independent body, headed by the Attorney General and the Public Defender General. Prosecutors promote the action of the courts in defense of legality and the interests of society, and public defenders guarantee access to justice and legal assistance for those who need it. Each province also has its own public ministry."
+        ],
+        [
+          "6b126883",
+          "The provincial courts",
+          "d5e3f506",
+          "The provincial figures come from the Gender Map of the Argentine Judiciary, coordinated by the Supreme Court's Women's Office. Once a year, each judiciary enters the people in each position, as of October 31. That is why it counts people and not positions: a vacant court does not add up. Each province organizes its courts under its own constitution and laws, and the number of judges also depends on how many justice of the peace courts it has, which are many in some provinces and few in others."
+        ]
+      ],
+      "glosario": [
+        [
+          "8e45f050",
+          "Substitute judge",
+          "2b762d41",
+          "A judge or associate judge who temporarily fills a judgeship whose permanent judge is absent because of a vacancy, leave, suspension or another impediment."
+        ],
+        [
+          "6e6a1544",
+          "Shortlist (terna)",
+          "e12aa7c2",
+          "A list of three candidates that the Council of the Judiciary proposes to the president to fill a federal judgeship. The president must choose among them."
+        ],
+        [
+          "031a6ca2",
+          "National Courts",
+          "83b5c171",
+          "The ordinary courts of Buenos Aires City (civil, commercial, labor and criminal) that are still run by the national judiciary. They are not federal courts."
+        ],
+        [
+          "6aaf42ef",
+          "Public Ministry",
+          "23481e11",
+          "Prosecutors and public defenders. At the national level, a body independent of the courts, headed by the Attorney General and the Public Defender General."
         ]
       ]
     }
