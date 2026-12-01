@@ -525,6 +525,12 @@ await q.eval("scrollTo(0, 0)");
 if (await q.eval(`document.querySelectorAll("#art-grid-home .art-dek").length`)) problemas.push("index.html: las tarjetas de artículos llevan bajada (va solo en Artículos)");
 // sin ventana, Chrome no avisa que el campo recibió el foco si la pestaña no está al frente: se lo simula mientras se prueba el buscador
 await q.send("Emulation.setFocusEmulationEnabled", {enabled: true});
+// un solo buscador a la vista (1 de diciembre de 2026, decisión del autor): desde 1081 píxeles la lupa de la barra ya es un campo y el de la
+// portada no se ve. Más angosto, la barra muestra solo la lupa y el de la portada sigue: se prueba en 1024
+if (await q.eval(`getComputedStyle(document.querySelector(".busca-portada")).display !== "none"`))
+  problemas.push("index.html en 1280 píxeles: se ven dos buscadores, el de la barra y el de la portada");
+await q.tamano(1024, 900);
+await q.ir(B + "index.html", 1000);
 const anchoBusca = () => q.eval(`document.querySelector(".busca-portada").getBoundingClientRect().width`);
 if ((await anchoBusca()) > 160) problemas.push(`index.html: el buscador de la portada no arranca compacto (${await anchoBusca()} píxeles)`);
 await q.eval(`document.getElementById("busca-portada").focus()`);
@@ -547,6 +553,8 @@ if (tapados) problemas.push(`index.html: ${tapados} resultados del buscador de l
 await tecla("Escape");
 if ((await anchoBusca()) > 160 || await q.eval(`document.getElementById("busca-portada").value !== "" || !document.getElementById("busca-portada-res").hidden`))
   problemas.push("index.html: Escape no cierra el buscador de la portada");
+await q.tamano(1280, 900);
+await q.ir(B + "index.html", 1000);
 // las Malvinas son un dibujo: el puntero pasa de largo, no hay enlace y Tierra del Fuego ya no llega hasta ellas (noviembre de 2026)
 const malvinas = await q.eval(`(() => { const m = document.querySelector("#mapa .malvinas"), a = document.querySelector('#mapa .provs a[data-c="94"]');
   if (!m) return "no se dibujan"; const r = m.getBoundingClientRect(), t = a.getBoundingClientRect();
