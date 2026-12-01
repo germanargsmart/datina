@@ -2194,7 +2194,7 @@
     "subrogante": "Without a permanent judge, with a substitute",
     "sin_cubrir": "Without a permanent judge or substitute",
     "organos": "Courts in operation",
-    "juzgados": "Trial courts",
+    "juzgados": "First-instance courts",
     "camaras": "Appeals courts",
     "tribunales_orales": "Oral criminal courts",
     "cargos_sin_funcionar": "Judgeships in courts not yet in operation",
@@ -2202,7 +2202,7 @@
     "pct_sin_titular": "Without a permanent judge (%)",
     "tribunal": "High court",
     "miembros_ley": "Seats set by law",
-    "ministros": "Sitting justices",
+    "ministros": "Ministers",
     "ministros_anio": "Year of the justices figure",
     "magistratura": "Judges",
     "magistratura_anio": "Year of the judges figure",
@@ -2210,7 +2210,7 @@
     "fiscales_anio": "Year of the prosecutors figure",
     "defensores": "Public defenders",
     "defensores_anio": "Year of the public defenders figure",
-    "ministerio_publico_unico": "Single public ministry",
+    "ministerio_publico_unico": "Prosecutors and public defenders in a single office",
     "magistratura_cada_100mil": "Judges per 100,000 residents",
     "fiscales_cada_100mil": "Prosecutors per 100,000 residents",
     "defensores_cada_100mil": "Public defenders per 100,000 residents"
@@ -2351,6 +2351,12 @@
     },
     "f-jueces-federales": {
       "cargos": "Judgeships"
+    },
+    "f-cortes-provinciales": {
+      "ministros": "Sitting justices"
+    },
+    "f-justicia-provincial": {
+      "ministros": "Sitting high court justices"
     }
   },
   "columnas_patrones": [
@@ -5656,7 +5662,7 @@
       ],
       "fuente": [
         "b2039dd5",
-        "Sources: Ministry of Justice, roster of federal and national judges, and INDEC (National Institute of Statistics and Censuses), population projections"
+        "Sources: Ministry of Justice, roster of judges of the federal courts and the National Courts, and INDEC (National Institute of Statistics and Censuses), population projections"
       ]
     },
     "f-fiscalias-federales": {
@@ -5678,7 +5684,7 @@
       ],
       "fuente": [
         "b2039dd5",
-        "Sources: Ministry of Justice, roster of federal and national judges, and INDEC (National Institute of Statistics and Censuses), population projections"
+        "Sources: Ministry of Justice, roster of judges, prosecutors and public defenders of the federal courts and the National Courts, and INDEC (National Institute of Statistics and Censuses), population projections"
       ]
     },
     "f-cortes-provinciales": {
@@ -5702,7 +5708,7 @@
       ],
       "sub": [
         "85e09a36",
-        "Judges (including justices of the peace), prosecutors and public defenders of the courts of each province and Buenos Aires City, per 100,000 residents, as of October 31, {{justicia.prov.anio}}"
+        "Judges (including justices of the peace), prosecutors and public defenders in the judicial system of each province and Buenos Aires City, per 100,000 residents, as of October 31, {{justicia.prov.anio}}"
       ],
       "m.magistratura": [
         "8ab748fa",
@@ -6869,7 +6875,7 @@
           "20e8a6e9",
           "The Supreme Court",
           "3173bafc",
-          "It is the highest court of the national judiciary. The number of justices is set by law: five since Law 26,183, of 2006. The president appoints them with the consent of two-thirds of the senators present. The Court reviews rulings of other courts on appeal, and in some matters, such as those in which a province is a party, it hears the case from the start. Its Statistics Office counts a case as resolved when it received the decision that closes it at the Court, even if the matter remains open in another court."
+          "It is the highest court of the national judiciary. The number of justices is set by law: five since Law 26,183, of 2006. The president appoints them with the consent of two-thirds of the senators present. The Court reviews rulings of other courts on appeal, and in some matters, such as those in which a province is a party, it hears the case from the start. Its Statistics Office counts a case as resolved when it has received the decision that closes it at the Court, even if the matter remains open in another court."
         ],
         [
           "6f7d58de",
@@ -6881,19 +6887,19 @@
           "6f735bda",
           "Judgeships without a permanent judge and substitutes",
           "40962324",
-          "A judgeship without a permanent judge is not always a court without a judge. When the permanent judge is absent, because of a vacancy, a leave or a suspension, the appeals court of that jurisdiction appoints a substitute: first another judge with the same jurisdiction in the same place and, if there is none, an associate judge from a list. The federal judges chart separates the judgeships covered by a substitute from those with no one appointed. The Ministry of Justice roster it comes from does not include the Supreme Court, the Attorney General's Office or the Public Defender General's Office."
+          "A judgeship without a permanent judge is not always a court without a judge. When the permanent judge is absent, because of a vacancy, a leave or a suspension, the corresponding appeals court appoints a substitute: first another judge who hears the same type of cases in the same place and, if there is none, an ad hoc judge (conjuez) from a list. The federal judges chart separates the judgeships covered by a substitute from those with no one appointed. The Ministry of Justice roster it comes from does not include the Supreme Court, the Attorney General's Office or the Public Defender General's Office."
         ],
         [
           "3dc4c337",
           "Prosecutors and public defenders",
           "2adf2888",
-          "Prosecutors and public defenders are not judges. They make up the Public Ministry, which the Constitution defines as an independent body, headed by the Attorney General and the Public Defender General. Prosecutors promote the action of the courts in defense of legality and the interests of society, and public defenders guarantee access to justice and legal assistance for those who need it. Each province also has its own public ministry."
+          "Prosecutors and public defenders are not judges. They make up the Public Ministry (Ministerio Público), the prosecution and public defense service, which the Constitution defines as an independent body, headed by the Attorney General and the Public Defender General. Prosecutors promote the action of the courts in defense of legality and the interests of society, and public defenders guarantee access to justice and legal assistance for those who need it. Each province also has its own public ministry."
         ],
         [
           "6b126883",
           "The provincial courts",
           "d5e3f506",
-          "The provincial figures come from the Gender Map of the Argentine Judiciary, coordinated by the Supreme Court's Women's Office. Once a year, each judiciary enters the people in each position, as of October 31. That is why it counts people and not positions: a vacant court does not add up. Each province organizes its courts under its own constitution and laws, and the number of judges also depends on how many justice of the peace courts it has, which are many in some provinces and few in others."
+          "The provincial figures come from the Gender Map of the Argentine Judiciary, coordinated by the Supreme Court's Women's Office. Once a year, each judiciary enters the people in each position, as of October 31. That is why it counts people and not positions: a vacant court is not counted. Each province organizes its courts under its own constitution and laws, and the number of judges also depends on how many justice of the peace courts it has, which are many in some provinces and few in others."
         ]
       ],
       "glosario": [
@@ -6901,7 +6907,7 @@
           "8e45f050",
           "Substitute judge",
           "2b762d41",
-          "A judge or associate judge who temporarily fills a judgeship whose permanent judge is absent because of a vacancy, leave, suspension or another impediment."
+          "A judge or ad hoc judge (conjuez) who temporarily fills a judgeship whose permanent judge is absent because of a vacancy, leave, suspension or another impediment."
         ],
         [
           "6e6a1544",
@@ -6917,7 +6923,7 @@
         ],
         [
           "6aaf42ef",
-          "Public Ministry",
+          "Public Ministry (Ministerio Público)",
           "23481e11",
           "Prosecutors and public defenders. At the national level, a body independent of the courts, headed by the Attorney General and the Public Defender General."
         ]
