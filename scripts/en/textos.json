@@ -1914,7 +1914,8 @@
     },
     "f-empleo-publico": {
       "cargos": "Filled positions",
-      "cada_1000": "Positions per 1,000 residents"
+      "cada_1000": "Positions per 1,000 residents",
+      "empresas": "State-owned companies"
     },
     "f-fiscal": {
       "autonomia": "Own-source revenue (% of revenue)",

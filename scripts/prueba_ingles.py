@@ -52,6 +52,8 @@ def periodos(problemas):
         elif isinstance(v, str) and ingles._CON_PERIODO.search(v):
             vals.add(v)
     mirar(resumen())
+    # las formas que el resumen de hoy puede no traer: el año de una ficha con jurisdicciones atrasadas (Cuentas públicas, etapa 2)
+    vals |= {"2025 (La Pampa, 2024)", "2025 (CABA, 2024, Buenos Aires, 2023)"}
     py = {}
     for v in sorted(vals):
         for c in (False, True):
