@@ -2105,8 +2105,10 @@ function pesas(el, cfg) {
   const {g, iw} = C;
   const x = d3.scaleLinear().domain([cfg.x0 ?? 0, d3.max(data, d => Math.max(d[a], d[b])) * 1.02]).nice().range([0, iw]);
   const y = d3.scaleBand().domain(data.map(d => d.codigo_indec)).range([0, data.length*fila]).padding(.3);
-  g.append("g").attr("class","grilla").call(d3.axisTop(x).ticks(5).tickSize(-data.length*fila).tickFormat("")).call(s => s.select(".domain").remove());
-  g.append("g").attr("class","eje").call(d3.axisTop(x).ticks(5).tickFormat(cfg.af || (v => v + "%")).tickSize(0).tickPadding(6)).call(s => s.select(".domain").remove());
+  // cfg.ntAngosto: menos marcas en el celular, si los rótulos son largos ("300%", artículo de los países ricos)
+  const nt = angosto && cfg.ntAngosto ? cfg.ntAngosto : 5;
+  g.append("g").attr("class","grilla").call(d3.axisTop(x).ticks(nt).tickSize(-data.length*fila).tickFormat("")).call(s => s.select(".domain").remove());
+  g.append("g").attr("class","eje").call(d3.axisTop(x).ticks(nt).tickFormat(cfg.af || (v => v + "%")).tickSize(0).tickPadding(6)).call(s => s.select(".domain").remove());
   if (cfg.ref != null) {
     // la línea de referencia es la de la OCDE salvo que cfg.refC diga otro color (el violeta es solo para la OCDE)
     g.append("line").attr("x1",x(cfg.ref)).attr("x2",x(cfg.ref)).attr("y1",-4).attr("y2",data.length*fila).attr("stroke",css(cfg.refC || "--ocde")).attr("stroke-dasharray","4 3").attr("stroke-width",2);
@@ -2118,7 +2120,8 @@ function pesas(el, cfg) {
   // provincia elegida se distingue solo por la opacidad de las demás y su nombre en negrita
   const mejoro = d => cfg.mejor === "baja" ? d[b] < d[a] : d[b] > d[a];
   const tono = (d, suave) => d[b] === d[a] ? css("--faint") : css(`--${mejoro(d) ? "bueno" : "malo"}${suave ? "-suave" : ""}`);
-  const opac = d => prov && d.codigo_indec !== prov ? .45 : 1;
+  // con cfg.sinProv (países, no provincias), nada sigue a la provincia elegida
+  const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? .45 : 1;
   const relleno = d => cfg.mejor ? tono(d) : d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste");
   const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `translate(0,${y(d.codigo_indec) + y.bandwidth()/2})`)
     .attr("opacity", opac);

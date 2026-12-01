@@ -538,6 +538,135 @@ const dosRel = (r1, r2) => fz(r1) === fz(r2) ? `las dos relaciones son ${PLURAL[
 // como en FIJOS de 03). Los años enteros que abarcaron los calcula 02
 const LIMITES = "septiembre de 2019 y abril de 2025";
 const ART_SERIE = [{
+  // 1 de diciembre de 2026 (pedido del autor: "un artículo en Historias", después de ver los informes con la versión 2023 de Maddison): cuánto se
+  // alejó la Argentina de los países ricos, con la Maddison Project Database, una base académica (excepción declarada a la fuente nacional,
+  // .claude/rules/pipeline-datos.md). El texto usa solo R.maddison (02_procesar.py), y los gráficos, las tablas maddison_*, que se bajan aparte
+  id: "a-paises-ricos", frec: "Se actualiza a mano, cuando la fuente publica datos nuevos", tablas: ["maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes"],
+  dek: "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.",
+  fichas: [],
+  csv: [["maddison_argentina", "Descargar CSV de la Argentina frente a otros países"], ["maddison_paises", "Descargar CSV de cada país"],
+    ["maddison_crisis", "Descargar CSV de las caídas"], ["maddison_fuentes", "Descargar CSV de las fuentes de cada país"]],
+  fuentes: "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), " +
+    "con los trabajos originales de cada país que reúne",
+  texto: () => {
+    const M = R.maddison, P = M.per, F = M.periodo_final, U = M.ultimo, E = M.etapas, C = M.caidas, AL = M.al, K = M.pasaron.casos;
+    const p0 = v => n0(v) + "%";
+    // el ritmo de una etapa en palabras, y si fue más rápido o más lento que otro (la diferencia que no llega a una décima es el mismo ritmo)
+    const ritmo = v => v < 0 ? `bajó ${n1(-v)}% por año` : `creció ${n1(v)}% por año`;
+    const frente = (a, b) => Math.abs(a - b) < .1 ? (n1(a) === n1(b) ? "al mismo ritmo que" : "casi al mismo ritmo que") : a > b ? "más rápido que" : "más lento que";
+    // dos ritmos: "2,0% por año cada uno" si se ven iguales
+    const ambos = (x, y) => n1(x) === n1(y) ? `${n1(x)}% por año cada uno` : `${n1(x)}% y ${n1(y)}% por año`;
+    const e = k => E[k];
+    const respuesta = `Del ${p0(P["1911-1913"].eu)} del PBI por habitante de Europa occidental en 1911-1913 al ${p0(P[F].eu)} en ${F}.`;
+    const bajada = `Frente a Estados Unidos, pasó del ${p0(P["1911-1913"].usa)} al ${p0(P[F].usa)}. En ${U}, el PBI por habitante de la Argentina fue de ` +
+      `${n0(M.pbi_ultimo)} dólares de 2011, ${n1(Math.abs(M.cambio_max))}% ${M.cambio_max < 0 ? "menos" : "más"} que en ${M.anio_max}, el año más alto de la serie.`;
+    const contexto = "Para comparar el PBI por habitante de la Argentina con el de otros países a lo largo de dos siglos no hay una estadística oficial. " +
+      "La que se usa en el mundo es la Maddison Project Database, una base académica de la Universidad de Groningen que reúne estimaciones históricas " +
+      "de cada país: para los años recientes toma las cuentas nacionales, y para los viejos, reconstrucciones de historiadores económicos. " +
+      "Datina la usa solo para esa comparación. Las cifras de la economía argentina de cada año son las del INDEC, en las fichas de cada tema.";
+    const medimos = ["El PBI por habitante es todo lo que produce un país en un año dividido por su población. Acá está en dólares internacionales de 2011: " +
+      "se compara por lo que alcanza a comprar en cada país, no al tipo de cambio.",
+      "Cuando el texto dice que la Argentina tuvo el 50% de otro país, quiere decir que su PBI por habitante fue la mitad del de ese país."];
+    // 1. los países ricos
+    const s1 = `Entre 1911 y 1913, antes de la Primera Guerra Mundial, el PBI por habitante de la Argentina fue el ${p0(P["1911-1913"].eu)} del promedio de 12 países ` +
+      `de Europa occidental y el ${p0(P["1911-1913"].usa)} del de Estados Unidos. Estaba en el puesto ${P["1911-1913"].puesto} entre los ${M.paises_panel} países ` +
+      `que tienen datos en todos los períodos de esta comparación. En ${F} fue el ${p0(P[F].eu)} y el ${p0(P[F].usa)}, en el puesto ${P[F].puesto}.`;
+    const s1b = `En 1948-1952 todavía era el ${p0(P["1948-1952"].eu)} de Europa occidental. En 1973-1977 era el ${p0(P["1973-1977"].eu)}, y en 1998-2002, el ${p0(P["1998-2002"].eu)}.`;
+    // 2. las etapas
+    // "más rápido que Europa occidental (1,2%) y que Estados Unidos (1,8%)", o cada comparación con su palabra si son distintas
+    const dos = (k) => {
+      const a = frente(e(k).argentina, e(k).europa_occidental), b = frente(e(k).argentina, e(k).estados_unidos);
+      return `${a} Europa occidental (${n1(e(k).europa_occidental)}%) y ${a === b ? "que" : b} Estados Unidos (${n1(e(k).estados_unidos)}%)`;
+    };
+    const s2 = `De 1870 a 1913 el PBI por habitante de la Argentina ${ritmo(e("1870-1913").argentina)}, ${dos("1870-1913")}. ` +
+      `De 1913 a 1950 ${ritmo(e("1913-1950").argentina)}, ${frente(e("1913-1950").argentina, e("1913-1950").europa_occidental)} Europa occidental (${n1(e("1913-1950").europa_occidental)}%). ` +
+      `De 1950 a 1973 ${ritmo(e("1950-1973").argentina)}, y Europa occidental, ${n1(e("1950-1973").europa_occidental)}%. ` +
+      `De 1973 a 1990 ${ritmo(e("1973-1990").argentina)}, mientras Europa occidental y Estados Unidos crecieron ${ambos(e("1973-1990").europa_occidental, e("1973-1990").estados_unidos)}.`;
+    const s2b = `De 1990 a 2010 ${ritmo(e("1990-2010").argentina)}, ${frente(e("1990-2010").argentina, e("1990-2010").europa_occidental)} Europa occidental, ` +
+      `y de 2010 a ${U}, ${ritmo(e(`2010-${U}`).argentina)}. ` +
+      `El PBI por habitante que la Argentina tuvo en ${U} lo alcanzaron ${listaY(M.llegaron.map(([n, a]) => `${n} en ${a}`))}.`;
+    // 3. las caídas
+    const grandes = M.crisis.filter(c => c[0] >= 1913 && c[2] <= -15).map(c => `De ${c[0]} a ${c[1]} bajó ${n1(-c[2])}%` +
+      (c[3] ? ` y volvió a ese nivel en ${c[3]}.` : ` y en ${U} seguía debajo.`));
+    const s3 = `Entre 1951 y ${U} el PBI por habitante de la Argentina bajó en ${C.arg} años. Entre los ${C.paises} países con datos de todos esos años, ` +
+      `la mitad tuvo ${n0(C.mediana)} o menos, y la Argentina quedó en el puesto ${C.puesto}` +
+      (C.empatados > 1 ? `, con la misma cantidad que otros ${C.empatados - 1}. ` : ". ") +
+      `En ${C.debajo} de esos años estuvo debajo de su máximo anterior, frente a una mediana de ${n0(C.mediana_debajo)}.`;
+    const s3b = `Desde 1913 el PBI por habitante cayó 15% o más ${grandes.length} veces, medido del año más alto al más bajo. ${grandes.join(" ")}`;
+    // 4. los que la pasaron
+    const ab = M.pasaron.abajo;
+    const s4 = `De los ${M.pasaron.paises} países con datos en 1950-1952 y en ${F}, ${M.pasaron.n} tenían menos PBI por habitante que la Argentina al principio ` +
+      `y más al final. Corea del Sur tenía el ${p0(K["Corea del Sur"][0])} del argentino y llegó al ${p0(K["Corea del Sur"][1])}. ` +
+      `España pasó del ${p0(K["España"][0])} al ${p0(K["España"][1])}, e Italia, del ${p0(K["Italia"][0])} al ${p0(K["Italia"][1])}.` +
+      (ab.length ? ` En el camino contrario, ${listaY(ab)} ${ab.length > 1 ? "tenían" : "tenía"} más PBI por habitante que la Argentina en 1950-1952 y menos en ${F}.` : "");
+    // 5. los vecinos
+    const ch = AL.pasaron.find(p => p[0] === "Chile"), uy = AL.pasaron.find(p => p[0] === "Uruguay");
+    const s5 = `En 1900 el PBI por habitante de la Argentina era el ${p0(AL.frente_al7_1900)} del de siete países grandes de la región juntos: Brasil, Chile, ` +
+      `Colombia, México, Perú, Uruguay y Venezuela. En ${U} era el ${p0(AL.frente_al7_ultimo)}.` +
+      (ch ? ` Chile tiene más PBI por habitante que la Argentina desde ${ch[1]}` + (uy ? `, y Uruguay, desde ${uy[1]}.` : ".") : "");
+    const s5b = `En 1940 la Argentina producía el ${n1(AL.peso_1940)}% del PBI de América Latina y el Caribe. En ${U}, el ${n1(AL.peso_ultimo)}%.`;
+    // 6. el puesto en la región
+    const s6 = `En ${U} la Argentina quedó en el puesto ${AL.puesto} entre ${AL.paises} países de América Latina y el Caribe. Los que tienen más PBI por habitante, ` +
+      `con el año desde el que quedaron arriba, son ${listaY(AL.pasaron.map(p => p[1] ? `${p[0]} (${p[1]})` : p[0]))}.`;
+    const sintesis = [`En 1911-1913 el PBI por habitante de la Argentina fue el ${p0(P["1911-1913"].eu)} del de Europa occidental. En ${F}, el ${p0(P[F].eu)}.`,
+      `De 1973 a 1990 su PBI por habitante ${ritmo(e("1973-1990").argentina)}, mientras Europa occidental ${ritmo(e("1973-1990").europa_occidental)}.`,
+      `Entre 1951 y ${U} bajó en ${C.arg} años: la mitad de los ${C.paises} países con datos bajó en ${n0(C.mediana)} o menos.`,
+      `En ${U} quedó en el puesto ${AL.puesto} de América Latina y el Caribe.`];
+    const lim = ["La Maddison Project Database es una base académica, no una estadística oficial. Para la Argentina no reemplaza las cuentas nacionales del INDEC: sirve para compararla con otros países en el largo plazo.",
+      "Antes de 1913 son estimaciones históricas con mucho margen. La serie argentina salta de un año a otro y en 1900 cambia de fuente.",
+      "Las hojas de fuentes de la base no dicen de dónde salen los datos argentinos de 1950 a 2008. Desde 2008 usa la Total Economy Database de The Conference Board o las cuentas nacionales de las Naciones Unidas, sin decir cuál para la Argentina.",
+      "Comparar a paridad de poder adquisitivo entre países y a lo largo de dos siglos es una medida aproximada del nivel de vida, no del bienestar.",
+      "Los puestos dependen de cuántos países tienen dato en cada año. Por eso el puesto del texto compara los mismos países en todos los períodos.",
+      "Rafael Guthmann, en la Revista de la CEPAL n.° 145 (2025), sostiene que las series de Maddison exageran el crecimiento posterior a 1950 frente al anterior.",
+      "El artículo muestra cuándo cambió la distancia con otros países, no por qué cambió."];
+    const notas = ["PBI por habitante y población: Maddison Project Database 2023 (Bolt y van Zanden, 2024, Journal of Economic Surveys), en dólares internacionales de 2011, con licencia CC BY 4.0. La base pide citar los trabajos originales de cada país que se grafica: están en el CSV de las fuentes.",
+      "Europa occidental: Alemania, Austria, Bélgica, Dinamarca, Finlandia, Francia, Italia, Noruega, Países Bajos, el Reino Unido, Suecia y Suiza, pesados por población, en los años con datos de los 12. Siete países de la región: Brasil, Chile, Colombia, México, Perú, Uruguay y Venezuela, desde 1900.",
+      "Puestos y comparaciones por período: promedios de cada período. Sin la URSS, Yugoslavia ni Checoslovaquia, que la base mantiene junto a los países que salieron de ellas. Quién pasó a la Argentina en la región: con promedios de tres años, para que un año malo no cuente como un cruce."];
+    return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
+      {preg: "¿Qué tan cerca estuvo de los países ricos?", g: "mpd-ricos", forma: "lineas",
+        tit: `Del ${p0(P["1911-1913"].eu)} de Europa occidental en 1911-1913 al ${p0(P[F].eu)} en ${F}`,
+        pie: "PBI por habitante de la Argentina como % del de cada país o grupo, en dólares de 2011. En la línea de 100, el mismo nivel. Arriba del gráfico, cada año. El título y el texto usan promedios de cada período.", txt: [s1, s1b]},
+      {preg: "¿En qué etapas se alejó?", g: "mpd-niveles", forma: "lineas",
+        tit: `De 1973 a 1990 su PBI por habitante ${ritmo(e("1973-1990").argentina)}`,
+        pie: "PBI por habitante en dólares de 2011, en escala logarítmica: una misma pendiente es un mismo ritmo de crecimiento.", txt: [s2, s2b]},
+      {preg: "¿Cuántas veces cayó el PBI por habitante?", g: "mpd-caidas", forma: "barras",
+        tit: `${C.arg} años con caída entre 1951 y ${U}, el puesto ${C.puesto} entre ${C.paises} países`,
+        pie: `Años en que el PBI por habitante bajó frente al año anterior, de 1951 a ${U}. Países elegidos de la región y de fuera.`, txt: [s3, s3b]},
+      {preg: "¿Qué países la pasaron desde 1950?", g: "mpd-pasaron", forma: "barras",
+        tit: `${M.pasaron.n} países tenían menos PBI por habitante en 1950-1952 y más en ${F}`,
+        pie: `PBI por habitante de cada país como % del argentino: el punto vacío es 1950-1952 y el lleno, ${F}. La línea es la Argentina (100).`, txt: [s4]},
+      {preg: "¿Y frente a sus vecinos?", g: "mpd-vecinos", forma: "lineas",
+        tit: `Del ${p0(AL.frente_al7_1900)} de siete países grandes de la región en 1900 al ${p0(AL.frente_al7_ultimo)} en ${U}`,
+        pie: "PBI por habitante de la Argentina como % del de cada país o grupo, en dólares de 2011. Siete países: Brasil, Chile, Colombia, México, Perú, Uruguay y Venezuela, pesados por población.", txt: [s5, s5b]},
+      {preg: "¿Qué puesto ocupa en América Latina?", g: "mpd-region", forma: "barras",
+        tit: `En ${U}, el puesto ${AL.puesto} entre ${AL.paises} países de América Latina y el Caribe`,
+        pie: `PBI por habitante en dólares de 2011, ${U}. América Latina y el Caribe, como los agrupa la base.`, txt: [s6]},
+    ]};
+  },
+  dib: {
+    "mpd-ricos": (el, a) => lineas(el, {anim: a, data: T.maddison_argentina.filter(r => r.anio >= 1875), x: "anio", y0: 0, huecos: true, ref: 100, vf: v => n0(v) + "%", yf: v => n0(v) + "%",
+      series: [{k: "argentina_frente_europa_occidental", lab: "Europa occidental", c: NAR}, {k: "argentina_frente_estados_unidos", lab: "Estados Unidos", c: FRI},
+        {k: "argentina_frente_australia", lab: "Australia", c: GRIS}]}),
+    "mpd-niveles": (el, a) => lineas(el, {anim: a, data: T.maddison_argentina.filter(r => r.anio >= 1875), x: "anio", log: true, vf: n0, yf: n0,
+      series: [{k: "pbi_argentina", lab: "Argentina", c: NAR}, {k: "pbi_europa_occidental", lab: "Europa occidental", c: FRI},
+        {k: "pbi_estados_unidos", lab: "Estados Unidos", c: GRIS}]}),
+    "mpd-caidas": (el, a) => {
+      const ELEG = ["ARG", "URY", "CHL", "BRA", "MEX", "PER", "COL", "ESP", "ITA", "USA", "AUS", "CAN", "KOR", "JPN"];
+      return barrasH(el, {anim: a, k: "v", vf: n0, af: n0, l: 130, lAngosto: 110, marcar: new Set(["ARG"]),
+        data: T.maddison_paises.filter(r => ELEG.includes(r.codigo) && r.anios_con_caida != null).map(r => ({codigo_indec: r.codigo, territorio: r.pais, v: r.anios_con_caida})),
+        tip: d => `<b>${d.territorio}</b><br>${d.v} años con caída de 1951 a ${R.maddison.ultimo}`});
+    },
+    "mpd-pasaron": (el, a) => pesas(el, {anim: a, a: "a", b: "b", la: "1950-1952", lb: R.maddison.periodo_final, vf: v => n0(v) + "%", ref: 100,
+      refLab: "Argentina", refC: "--ink", sinProv: true, ntAngosto: 3,
+      data: T.maddison_paises.filter(r => r.grupo === "La pasaron").map(r => ({codigo_indec: r.codigo, territorio: r.pais, a: r.frente_argentina_inicio, b: r.frente_argentina_final}))}),
+    "mpd-vecinos": (el, a) => lineas(el, {anim: a, data: T.maddison_argentina.filter(r => r.anio >= 1875), x: "anio", y0: 0, huecos: true, ref: 100, vf: v => n0(v) + "%", yf: v => n0(v) + "%",
+      series: [{k: "argentina_frente_america_latina", lab: "Siete países", c: NAR}, {k: "argentina_frente_chile", lab: "Chile", c: FRI},
+        {k: "argentina_frente_uruguay", lab: "Uruguay", c: GRIS}]}),
+    "mpd-region": (el, a) => barrasH(el, {anim: a, k: "v", vf: n0, af: n0, l: 150, lAngosto: 118, marcar: new Set(["ARG"]),
+      data: T.maddison_paises.filter(r => r.region === "América Latina" && r.pbi_ultimo != null).map(r => ({codigo_indec: r.codigo, territorio: r.pais, v: r.pbi_ultimo})),
+      tip: d => `<b>${d.territorio}</b><br>${n0(d.v)} dólares de 2011 por habitante en ${R.maddison.ultimo}`}),
+  },
+}, {
   // 25 de noviembre de 2026 (pedido del autor, la versión argentina de un mapa de Guadalajara): qué parte de las mujeres de 25 a 54 años está
   // ocupada en cada provincia y en cada departamento, con el Censo. El texto usa solo R.empleo_mujeres (02_procesar.py)
   id: "a-empleo-mujeres", frec: "Se actualiza con cada censo", tablas: ["empleo_mujeres_provincias", "empleo_mujeres_departamentos", "empleo_mujeres_edad"],

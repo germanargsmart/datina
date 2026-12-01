@@ -211,6 +211,10 @@
       "1fe4d946",
       "What names do parents give their babies in each province?"
     ],
+    "a-paises-ricos": [
+      "6ec9f2e9",
+      "How far has Argentina fallen behind the rich countries?"
+    ],
     "a-peso-voto": [
       "c4f9394d",
       "How much does one resident's vote weigh in Congress, province by province?"
@@ -237,6 +241,10 @@
     ]
   },
   "comun_patrones": [
+    [
+      "PBI por habitante de la Argentina como % del de Europa occidental, (\\d{4}) a (\\d{4})",
+      "Argentina's GDP per person as a percentage of Western Europe's, $1 through $2"
+    ],
     [
       "De lo exportado en (\\d{4}):",
       "Share of exports in $1:"
@@ -491,6 +499,8 @@
     "Ocultar el índice": "Hide the sidebar",
     "En esta página": "On this page",
     "¿Cuánto creció Vaca Muerta y cuánto le deja a Neuquén?": "How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it?",
+    "¿Cuánto se alejó la Argentina de los países ricos?": "How far has Argentina fallen behind the rich countries?",
+    "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.": "Argentina's GDP per person compared with Western Europe's, the United States' and Australia's since 1875, the periods in which it grew faster or slower than theirs, how often it fell, which countries have overtaken it since 1950 and where it stands in Latin America and the Caribbean, based on historical estimates from the Maddison Project Database.",
     "Navegación de Trabajo y economía": "Navigation for Work and the economy"
   },
   "ui": {

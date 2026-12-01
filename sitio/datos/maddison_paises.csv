@@ -1,0 +1,167 @@
+codigo,pais,region,pbi_ultimo,frente_argentina_inicio,frente_argentina_final,anios_con_caida,anios_debajo_del_maximo,grupo
+QAT,Qatar,Medio Oriente y norte de África,149171.1057,615.9421,842.2268,30,51,Siguen arriba
+NOR,Noruega,Europa occidental,88366.2193,114.4604,499.1297,5,6,Siguen arriba
+SGP,Singapur,Asia del Sur y del Sudeste,80320.0872,39.4073,444.9854,10,17,La pasaron
+ARE,Emiratos Árabes Unidos,Medio Oriente y norte de África,77203.6702,336.6986,424.9264,,,Siguen arriba
+KWT,Kuwait,Medio Oriente y norte de África,71533.5139,600.1146,394.902,33,61,Siguen arriba
+CHE,Suiza,Europa occidental,63323.2528,150.4426,360.3479,7,9,Siguen arriba
+IRL,Irlanda,Europa occidental,60257.0837,71.9963,333.7345,9,15,La pasaron
+USA,Estados Unidos,"Estados Unidos, Canadá, Australia y Nueva Zelandia",58487.4659,202.9761,329.3259,12,15,Siguen arriba
+LUX,Luxemburgo,Europa occidental,55484.7781,165.0548,317.5966,14,27,Siguen arriba
+SAU,Arabia Saudita,Medio Oriente y norte de África,53516.909,47.8772,290.0761,15,27,La pasaron
+TWN,Taiwán,Asia oriental,53142.983,19.5805,297.3903,3,3,La pasaron
+AUS,Australia,"Estados Unidos, Canadá, Australia y Nueva Zelandia",52049.428,151.1633,291.8954,9,10,Siguen arriba
+DNK,Dinamarca,Europa occidental,50689.6799,140.9909,284.3502,10,14,Siguen arriba
+NLD,Países Bajos,Europa occidental,49669.8686,122.5737,277.7144,9,14,Siguen arriba
+HKG,Hong Kong,Asia oriental,48289.3823,49.3165,279.956,11,17,La pasaron
+OMN,Omán,Medio Oriente y norte de África,47988.6477,13.1952,271.9339,17,24,La pasaron
+SWE,Suecia,Europa occidental,47126.1271,139.9805,265.7211,11,15,Siguen arriba
+DEU,Alemania,Europa occidental,46647.7919,85.5354,266.344,6,8,La pasaron
+CAN,Canadá,"Estados Unidos, Canadá, Australia y Nueva Zelandia",45529.6456,153.3285,255.9062,11,15,Siguen arriba
+AUT,Austria,Europa occidental,43792.8564,78.717,244.4597,7,10,La pasaron
+ISL,Islandia,Europa occidental,42145.5935,107.8416,235.6578,19,32,Siguen arriba
+BEL,Bélgica,Europa occidental,41872.3928,114.2141,235.0394,8,10,Siguen arriba
+KOR,Corea del Sur,Asia oriental,41320.8978,12.8509,232.3319,7,7,La pasaron
+FIN,Finlandia,Europa occidental,40701.466,91.3433,231.0663,13,24,La pasaron
+FRA,Francia,Europa occidental,39065.7096,109.7054,218.833,6,12,Siguen arriba
+BHR,Bahrein,Medio Oriente y norte de África,38651.601,44.3704,218.1441,12,22,La pasaron
+GBR,Reino Unido,Europa occidental,38406.5319,143.1519,212.9774,11,19,Siguen arriba
+JPN,Japón,Asia oriental,38268.7883,43.1986,217.9672,10,15,La pasaron
+NZL,Nueva Zelandia,"Estados Unidos, Canadá, Australia y Nueva Zelandia",38250.1224,161.7772,216.3583,17,26,Siguen arriba
+ISR,Israel,Medio Oriente y norte de África,36648.917,60.9366,201.6838,13,17,La pasaron
+ITA,Italia,Europa occidental,36224.2937,76.0423,199.9209,8,17,La pasaron
+PRI,Puerto Rico,América Latina,35280.6664,45.262,199.3929,8,12,La pasaron
+MLT,Malta,Europa occidental,34496.3384,20.8712,187.9271,7,11,La pasaron
+ESP,España,Europa occidental,34123.3867,48.1651,188.4676,10,15,La pasaron
+SVN,Eslovenia,Europa del Este,32673.7608,,178.6414,,,
+POL,Polonia,Europa del Este,32468.4027,50.6029,177.3005,11,20,La pasaron
+CZE,República Checa,Europa del Este,32247.3952,,181.8079,,,
+CYP,Chipre,Europa del Este,31523.4972,36.8685,174.7435,15,23,La pasaron
+SYC,Seychelles,África subsahariana,31055.3903,34.9452,175.5525,16,24,La pasaron
+LTU,Lituania,Europa del Este,30863.321,,174.7086,,,
+EST,Estonia,Europa del Este,30067.3954,,171.6856,,,
+HUN,Hungría,Europa del Este,29451.8558,53.7149,161.6372,13,20,La pasaron
+PRT,Portugal,Europa occidental,28992.0583,43.4151,158.1613,12,18,La pasaron
+SVK,República Eslovaca,Europa del Este,27519.2879,,157.2382,,,
+TUR,Turquía,Medio Oriente y norte de África,27361.9877,29.2944,149.3265,10,12,La pasaron
+LVA,Letonia,Europa del Este,27220.3036,,153.4862,,,
+HRV,Croacia,Europa del Este,26986.7513,,142.4832,,,
+MYS,Malasia,Asia del Sur y del Sudeste,26628.7076,30.2496,146.2589,13,21,La pasaron
+KAZ,Kazajstán,Europa del Este,26491.8568,,149.8927,,,
+ROU,Rumania,Europa del Este,26197.905,25.5174,149.018,16,21,La pasaron
+TTO,Trinidad y Tobago,América Latina,25773.005,77.8849,147.9724,20,33,La pasaron
+RUS,Rusia,Europa del Este,25437.108,44.3832,147.2442,16,23,La pasaron
+GRC,Grecia,Europa occidental,25283.9069,40.8041,136.8089,15,22,La pasaron
+PAN,Panamá,América Latina,23557.0196,32.3724,123.5761,11,17,La pasaron
+CHL,Chile,América Latina,22740.7214,76.9848,126.1558,16,29,La pasaron
+GNQ,Guinea Ecuatorial,África subsahariana,22707.2203,10.4823,132.4828,24,36,La pasaron
+MNE,Montenegro,Europa del Este,20941.8046,,112.0125,,,
+MUS,Mauricio,África subsahariana,20643.094,50.8024,112.4071,14,26,La pasaron
+BGR,Bulgaria,Europa del Este,20592.4552,37.4416,113.165,17,30,La pasaron
+URY,Uruguay,América Latina,20181.9397,93.0458,111.8391,20,42,La pasaron
+CHN,China,Asia oriental,19238.1788,11.8706,106.5558,12,17,La pasaron
+BLR,Belarús,Europa del Este,18699.7982,,110.7386,,,
+IRN,Irán,Medio Oriente y norte de África,18473.0655,33.9942,104.0257,24,42,La pasaron
+ARG,Argentina,América Latina,18292.3178,100.0,100.0,27,46,
+DOM,República Dominicana,América Latina,17713.5203,22.4378,96.8051,13,22,Siguen abajo
+AZE,Azerbaiyán,Europa del Este,17682.9402,,98.2708,,,
+TKM,Turkmenistán,Europa del Este,17234.5556,,98.5419,,,
+SRB,Serbia,Europa del Este,17097.6859,,94.5478,,,
+THA,Tailandia,Asia del Sur y del Sudeste,16421.073,17.1521,93.2694,8,15,Siguen abajo
+BWA,Botswana,África subsahariana,16351.9104,6.3259,89.1529,4,6,Siguen abajo
+MEX,México,América Latina,16235.4554,46.2299,91.5029,12,23,Siguen abajo
+GAB,Gabón,África subsahariana,15720.9011,38.8469,90.9654,16,38,Siguen abajo
+CRI,Costa Rica,América Latina,15496.8206,40.7956,85.8642,14,21,Siguen abajo
+BRA,Brasil,América Latina,14640.0761,29.2604,82.3732,13,24,Siguen abajo
+COL,Colombia,América Latina,14468.9639,44.1029,78.0835,8,14,Siguen abajo
+GEO,Georgia,Europa del Este,14360.3597,,75.6219,,,
+MKD,Macedonia del Norte,Europa del Este,14050.9952,,78.9907,,,
+ARM,Armenia,Europa del Este,13837.5776,,72.7234,,,
+DZA,Argelia,Medio Oriente y norte de África,13506.4444,27.6641,77.1761,17,30,Siguen abajo
+MNG,Mongolia,Asia del Sur y del Sudeste,13442.9062,8.886,76.2008,5,10,Siguen abajo
+EGY,Egipto,Medio Oriente y norte de África,13205.4064,18.3789,74.0414,11,14,Siguen abajo
+IRQ,Iraq,Medio Oriente y norte de África,13071.9401,29.5449,71.7931,24,47,Siguen abajo
+ALB,Albania,Europa del Este,12978.1007,20.9264,71.1391,4,9,Siguen abajo
+IDN,Indonesia,Asia del Sur y del Sudeste,12801.6709,17.1393,71.3791,12,21,Siguen abajo
+PER,Perú,América Latina,12762.9668,48.8664,70.4508,17,34,Siguen abajo
+LBY,Libia,Medio Oriente y norte de África,12755.2038,8.4274,75.9471,20,38,Siguen abajo
+UZB,Uzbekistán,Europa del Este,12559.4015,,69.5366,,,
+BIH,Bosnia y Herzegovina,Europa del Este,12142.8632,,66.5511,,,
+BRB,Barbados,América Latina,11545.8473,44.8247,62.6604,23,42,Siguen abajo
+ZAF,Sudáfrica,África subsahariana,11415.8869,52.4157,64.8027,21,34,Siguen abajo
+TUN,Túnez,Medio Oriente y norte de África,10913.8455,23.2869,61.8381,13,18,Siguen abajo
+LKA,Sri Lanka,Asia del Sur y del Sudeste,10705.4815,26.1145,65.5304,16,26,Siguen abajo
+LCA,Santa Lucía,América Latina,10452.1646,16.0185,53.5087,9,16,Siguen abajo
+LBN,Líbano,Medio Oriente y norte de África,10341.1594,60.9196,60.1051,22,53,Siguen abajo
+ECU,Ecuador,América Latina,10124.0766,38.6219,57.4188,16,28,Siguen abajo
+SLV,El Salvador,América Latina,9218.9055,30.602,50.9758,16,24,Siguen abajo
+JOR,Jordania,Medio Oriente y norte de África,9151.4788,34.406,52.3161,24,44,Siguen abajo
+DMA,Dominica,América Latina,8879.6458,13.4457,48.8481,11,20,Siguen abajo
+PRY,Paraguay,América Latina,8762.7715,29.876,50.6612,20,36,Siguen abajo
+SWZ,Eswatini,África subsahariana,8522.4497,7.8755,49.1234,12,14,Siguen abajo
+MAR,Marruecos,Medio Oriente y norte de África,8400.127,29.5916,47.625,16,26,Siguen abajo
+PHL,Filipinas,Asia del Sur y del Sudeste,8370.6661,23.0577,46.1728,8,20,Siguen abajo
+VNM,Viet Nam,Asia del Sur y del Sudeste,8050.3588,13.7259,44.3641,11,21,Siguen abajo
+NAM,Namibia,África subsahariana,7979.3282,51.4265,45.4397,24,48,Siguen abajo
+GTM,Guatemala,América Latina,7969.4312,41.6575,44.5381,16,36,Siguen abajo
+IND,India,Asia del Sur y del Sudeste,7765.593,12.6645,42.1565,10,14,Siguen abajo
+UKR,Ucrania,Europa del Este,7749.0994,,53.4469,,,
+CUB,Cuba,América Latina,7648.7042,34.5844,43.485,19,39,Siguen abajo
+JAM,Jamaica,América Latina,7481.6684,28.7127,41.6617,20,41,Siguen abajo
+CPV,Cabo Verde,África subsahariana,7202.7672,12.9744,37.1249,10,21,Siguen abajo
+LAO,República Democrática Popular Lao,Asia del Sur y del Sudeste,7168.1906,8.9879,40.4985,6,6,Siguen abajo
+MDA,República de Moldova,Europa del Este,6674.8713,,40.1884,,,
+BOL,Bolivia,América Latina,6481.3904,40.1503,36.5278,18,43,Siguen abajo
+AGO,Angola,África subsahariana,6118.9049,21.8519,35.8258,28,47,Siguen abajo
+PAK,Pakistán,Asia del Sur y del Sudeste,5531.723,12.4989,31.3849,9,13,Siguen abajo
+TJK,Tayikistán,Europa del Este,5507.5452,,30.0384,,,
+KGZ,Kirguistán,Europa del Este,5304.8407,,29.4553,,,
+VEN,Venezuela,América Latina,5267.1753,113.8236,29.2169,31,48,Quedaron abajo
+HND,Honduras,América Latina,5186.5303,26.1824,28.6372,18,41,Siguen abajo
+MMR,Myanmar,Asia del Sur y del Sudeste,5177.4328,8.7374,32.0332,11,23,Siguen abajo
+NIC,Nicaragua,América Latina,5092.8412,34.975,28.3092,25,56,Siguen abajo
+NGA,Nigeria,África subsahariana,5070.4929,16.0695,29.1385,21,43,Siguen abajo
+BGD,Bangladesh,Asia del Sur y del Sudeste,4925.7212,11.0257,27.1144,16,31,Siguen abajo
+PSE,Ribera Occidental y Gaza,Medio Oriente y norte de África,4775.2021,20.4891,26.9911,24,42,Siguen abajo
+GHA,Ghana,África subsahariana,4242.4107,22.6034,24.1641,19,46,Siguen abajo
+COG,Congo (Brazzaville),África subsahariana,4187.507,21.9793,24.2731,22,36,Siguen abajo
+CIV,Côte d'Ivoire,África subsahariana,4011.7123,21.4783,22.3179,26,44,Siguen abajo
+KHM,Camboya,Asia del Sur y del Sudeste,3944.2468,9.9601,22.167,20,32,Siguen abajo
+STP,Santo Tomé y Príncipe,África subsahariana,3751.6428,16.235,22.0318,24,47,Siguen abajo
+MRT,Mauritania,África subsahariana,3680.3662,8.8902,20.7583,23,34,Siguen abajo
+DJI,Djibouti,África subsahariana,3623.0602,45.0454,20.4707,33,59,Siguen abajo
+KEN,Kenya,África subsahariana,3403.9238,14.1377,18.9921,19,31,Siguen abajo
+ZMB,Zambia,África subsahariana,3342.4213,13.9721,19.2015,27,48,Siguen abajo
+TZA,Tanzanía,África subsahariana,3057.3287,9.1662,17.4219,17,32,Siguen abajo
+NPL,Nepal,Asia del Sur y del Sudeste,3013.5178,10.4144,16.9088,12,17,Siguen abajo
+CMR,Camerún,África subsahariana,2812.2147,13.9552,16.1838,12,34,Siguen abajo
+SEN,Senegal,África subsahariana,2660.6817,26.0083,15.0606,25,54,Siguen abajo
+SYR,República Árabe Siria,Medio Oriente y norte de África,2494.7613,50.4713,15.6185,42,57,Siguen abajo
+BEN,Benin,África subsahariana,2477.0902,20.332,13.8581,27,53,Siguen abajo
+SDN,Sudán,África subsahariana,2405.275,17.0077,14.544,28,51,Siguen abajo
+LSO,Lesotho,África subsahariana,2312.9582,8.2958,13.3792,20,34,Siguen abajo
+ETH,Etiopía,África subsahariana,2289.409,8.0156,12.7601,19,39,Siguen abajo
+RWA,Rwanda,África subsahariana,2198.0663,13.3693,12.0612,20,47,Siguen abajo
+UGA,Uganda,África subsahariana,2122.0279,13.4839,12.0569,23,51,Siguen abajo
+GMB,Gambia,África subsahariana,2010.5322,12.8174,11.3826,29,49,Siguen abajo
+YEM,Yemen,Medio Oriente y norte de África,1959.3195,18.6295,11.5251,17,26,Siguen abajo
+COM,Comoras,África subsahariana,1900.3983,6.9882,10.9326,18,26,Siguen abajo
+GIN,Guinea,África subsahariana,1809.2666,6.8438,10.2547,16,25,Siguen abajo
+BFA,Burkina Faso,África subsahariana,1704.9659,9.8879,9.762,25,44,Siguen abajo
+ZWE,Zimbabwe,África subsahariana,1703.5294,14.5283,9.619,32,52,Siguen abajo
+SLE,Sierra Leona,África subsahariana,1690.4982,11.8961,9.6471,20,44,Siguen abajo
+MLI,Malí,África subsahariana,1651.9413,9.4252,9.5361,23,37,Siguen abajo
+GNB,Guinea-Bissau,África subsahariana,1625.3876,6.2282,9.1817,17,45,Siguen abajo
+TGO,Togo,África subsahariana,1586.5888,11.2677,8.8989,19,52,Siguen abajo
+PRK,Corea del Norte,Asia oriental,1568.847,,9.1428,,,
+HTI,Haití,América Latina,1546.4222,23.0874,9.2386,35,67,Siguen abajo
+TCD,Chad,África subsahariana,1393.5634,10.6139,8.2332,35,54,Siguen abajo
+MDG,Madagascar,África subsahariana,1367.0938,19.7249,7.7526,30,59,Siguen abajo
+AFG,Afganistán,Asia del Sur y del Sudeste,1357.9878,14.9232,9.2232,37,56,Siguen abajo
+MWI,Malawi,África subsahariana,1190.0508,6.7292,6.9347,25,41,Siguen abajo
+MOZ,Mozambique,África subsahariana,1087.836,23.4567,6.2585,34,55,Siguen abajo
+NER,Níger,África subsahariana,1007.7209,12.7791,5.6278,30,58,Siguen abajo
+COD,Congo (Kinshasa),África subsahariana,844.172,12.6051,4.7467,33,60,Siguen abajo
+LBR,Liberia,África subsahariana,811.2146,41.1183,4.5805,34,54,Siguen abajo
+BDI,Burundi,África subsahariana,717.2284,7.8076,4.1765,27,50,Siguen abajo
+CAF,República Centroafricana,África subsahariana,596.393,17.0459,3.5119,36,62,Siguen abajo

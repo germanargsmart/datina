@@ -6,8 +6,7 @@
  "ficha": "https://datina.com.ar/a-compras-dolares",
  "fuente": "Banco Central de la República Argentina, balance cambiario, vía API de Series de Tiempo, e índice de tipo de cambio real multilateral",
  "organismos": [
-  "BCRA (Banco Central de la República Argentina)",
-  "SE (Secretaría de Energía)"
+  "BCRA (Banco Central de la República Argentina)"
  ],
  "actualizacion": "Se actualiza cada mes.",
  "cobertura": "Sin desglose territorial",

@@ -134,10 +134,12 @@ assert not _rep, f"ids repetidos en la plantilla: {_rep}"
 # (ver abajo) y en datina.js salen del resumen (R). Solo pueden quedar escritos los hechos fijos de FIJOS, reconocidos por el texto
 # que los rodea. Un año reciente escrito a mano en otro lugar hace que el sitio no se arme.
 # (la SUBE desde diciembre de 2024 y mayo de 2025, la encuesta que el INDEC reformula desde 2026, el cambio de fuente de los nacimientos,
-# el nombre de las proyecciones de población del INDEC y los límites para comprar dólares que rigieron hasta abril de 2025)
+# el nombre de las proyecciones de población del INDEC, los límites para comprar dólares que rigieron hasta abril de 2025 y, desde el 1 de
+# diciembre de 2026, el año de publicación de las dos citas del artículo de los países ricos: Bolt y van Zanden (2024) y Guthmann (2025))
 FIJOS = ["en 2024 se anunció el pase", "diciembre de 2024 el subte", "diciembre de 2024 parte de los viajes", "mayo de 2025 pagos con qr", "desde 2026 el indec reformula",
          "hasta octubre de 2026 el sitio", "2022 a 2040, base censo", "septiembre de 2019 y abril de 2025",
-         "enero de 2026 incluyen la venta", "internet archive de septiembre de 2024"]
+         "enero de 2026 incluyen la venta", "internet archive de septiembre de 2024",
+         "la revista de la cepal n.° 145 (2025)", "bolt y van zanden, 2024, journal of economic surveys"]
 
 
 def anios_a_mano(nombre, fuente):
@@ -763,7 +765,8 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "puestos_provincias", "reservas_bcra", "voto_legisladores_y_provincia", "dengue_provincias", "inflacion_personal",
              "empresas_tamano_sector", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
              "mortalidad_infantil_causas", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "cobertura_tipo_provincias",
-             "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad"]
+             "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad",
+             "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes"]
 D = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))
 D["diferidas"] = {}
 for nombre in DIFERIDAS:
@@ -1598,10 +1601,13 @@ def _provincias_cajas(pre):
 # más nuevo"): su pregunta, un gráfico chico de su tabla y su respuesta, que escribe en cada página scripts/texto_en_html.mjs (span.art-resp, la
 # misma de la lista de Artículos; en la edición en inglés va vacía). El más nuevo es el primero de la lista de artículos (ART_SERIE de
 # scripts/partes/articulos.js), que tiene que ser también el primero de la plantilla. Cada artículo que pueda quedar primero declara su gráfico
-# en MINI_ART: "provincias" (las 24 de mayor a menor, con la línea del país), sacado de su tabla en sitio/datos/. El gráfico tiene que medir
+# en MINI_ART: "provincias" (las 24 de mayor a menor, con la línea del país) o, desde el 1 de diciembre de 2026, "serie" (una línea por año,
+# como la de V-Dem en Herramientas), sacado de su tabla en sitio/datos/. El gráfico tiene que medir
 # lo mismo que la respuesta del artículo. Si el primero no tiene gráfico, el armado frena
 _TITULO_CORTE = texto(re.search(r'<article class="lab-pieza[^"]*" id="l-corte-lab".*?<h2[^>]*>(.*?)</h2>', base, re.S).group(1))
 MINI_ART = {
+    "a-paises-ricos": {"tipo": "serie", "tabla": "maddison_argentina", "x": "anio", "valor": "argentina_frente_europa_occidental", "desde": 1875,
+                       "rotulo": lambda: f"PBI por habitante de la Argentina como % del de Europa occidental, 1875 a {RESUMEN['maddison']['ultimo']}"},
     "a-empleo-mujeres": {"tipo": "provincias", "tabla": "empleo_mujeres_provincias", "valor": "pct_mujeres",
                          "rotulo": lambda: f"Mujeres de 25 a 54 años con empleo en {RESUMEN['empleo_mujeres']['anio']}, por provincia, en %"},
 }
@@ -1632,9 +1638,26 @@ def _mx_mini_provincias(m):
             f'<text x="{X(23) - 9:.1f}" y="{Y(v[23][1]) + 4:.1f}" text-anchor="end">{nom(v[23][0])} <tspan class="val">{_r1(v[23][1])}%</tspan></text></svg>')
 
 
+def _mx_mini_serie(m):
+    """Una línea por año desde m["desde"], con el primer y el último año abajo, como la de V-Dem. Sin el último valor escrito: la respuesta del
+    artículo, justo debajo, da las cifras (en el de los países ricos, promedios de tres años, que no son el punto del último año)"""
+    with open(SITIO / "datos" / f"{m['tabla']}.csv", encoding="utf-8", newline="") as f:
+        v = [(int(r[m["x"]]), float(r[m["valor"]])) for r in csv.DictReader(f) if r[m["valor"]] and int(r[m["x"]]) >= m["desde"]]
+    assert len(v) > 100 and all(b[0] - a[0] == 1 for a, b in zip(v, v[1:])), f"{m['tabla']}: la tarjeta del menú Historias necesita {m['valor']} de todos los años"
+    W, H = 240, 84
+    (x0, _), (x1, ult) = v[0], v[-1]
+    tope = max(p for _, p in v)
+    X = lambda a: (a - x0) / (x1 - x0) * (W - 8) + 4
+    Y = lambda p: H - 4 - p / tope * (H - 12)
+    d = "".join(f'{"L" if i else "M"}{X(a):.1f},{Y(p):.1f}' for i, (a, p) in enumerate(v))
+    return (f'<svg class="mx-graf mx-serie" viewBox="0 0 {W} {H + 16}" aria-hidden="true" focusable="false">'
+            f'<path class="area" d="{d}L{X(x1):.1f},{H - 4}L{X(x0):.1f},{H - 4}Z"/><path class="eje" d="M4,{H - 4}H{W - 4}"/><path class="lin" d="{d}"/>'
+            f'<circle class="ext" cx="{X(x1):.1f}" cy="{Y(ult):.1f}" r="3.5"/><text x="4" y="{H + 12}">{x0}</text><text x="{W - 4}" y="{H + 12}" text-anchor="end">{x1}</text></svg>')
+
+
 def _mx_ultimo():
     m = MINI_ART[_ART_NUEVO]
-    graf = {"provincias": _mx_mini_provincias}[m["tipo"]](m)
+    graf = {"provincias": _mx_mini_provincias, "serie": _mx_mini_serie}[m["tipo"]](m)
     return (f'<a class="mx-tarj mx-tarj-art" href="{url_pagina(_ART_NUEVO)}"><span class="mx-rot">El último artículo</span>'
             f'<span class="mx-tarj-t">{e(_NOTA_DE[_ART_NUEVO][2])}</span>{graf}<span class="mx-eje">{e(m["rotulo"]())}</span>'
             f'<span class="art-resp" data-art="{_ART_NUEVO}"></span>{_mx_boton("Leer el artículo")}</a>')
@@ -2282,7 +2305,7 @@ HTML_ES["inicio"] = _h_inicio
 for id_, titulo, preg, _, es_herr, *_ in SECCIONES:
     preg = preg or PREG_SOLO_META.get(id_, "")
     cola = ("Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones." if es_herr else
-            "Cada artículo cruza datos oficiales y dice sus fuentes y sus límites." if id_ == "articulos" else
+            "Cada artículo cruza datos públicos y dice sus fuentes y sus límites." if id_ == "articulos" else
             "Cada dato con su fuente, su período y su tabla para descargar.")
     descr = f"{titulo}: {preg} {cola}" if preg else f"{titulo} en Datina."
     HTML_ES[id_] = pagina(id_, titulo, descr, {id_}, lista_articulos if id_ == "articulos" else None, titulo_social=f"{titulo}: {preg}" if preg else None)
@@ -2312,7 +2335,10 @@ ART_CAPITALES = set(re.findall(r'\{id: "(a-[\w-]+)", tabla: "capitales', bloque_
 assert ART_SERIES and ART_CAPITALES, "no se encontraron los artículos de series o de las capitales en datina.js"
 # el de empleo de las mujeres no es de series: son los departamentos del último censo
 ART_DEPTOS = {"a-empleo-mujeres"}
+# el de los países ricos (1 de diciembre de 2026) compara estimaciones académicas de muchos países, no series oficiales del país
+ART_MADDISON = {"a-paises-ricos"}
 CRUZA = lambda id_: ("datos oficiales de las 24 jurisdicciones y sus departamentos" if id_ in ART_DEPTOS else
+                     "estimaciones históricas de la Argentina y de otros países, de la base de Maddison" if id_ in ART_MADDISON else
                      "series oficiales del país" if id_ in ART_SERIES else
                      "datos oficiales de las 23 capitales de provincia y de CABA" if id_ in ART_CAPITALES else "datos oficiales de las 24 jurisdicciones")
 for id_, _, _, titulo in NOTAS:

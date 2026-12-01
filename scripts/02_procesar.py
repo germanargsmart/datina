@@ -8789,6 +8789,192 @@ EMJ_RES = {
             "gba": [_emj_te(_emj_gba), float(_emj_eph["Partidos del Gran Buenos Aires"])]},
 }
 
+# ---------------------------------------------------------------- la Argentina y los países ricos (artículo a-paises-ricos)
+# Pedido del autor del 1 de diciembre de 2026 ("un artículo en Historias", después de ver los informes con la versión 2023). Maddison Project
+# Database 2023 (Bolt y van Zanden, 2024, CC BY 4.0), que scripts/maddison.py deja en datos/manual una vez por versión: el PBI por habitante en
+# dólares internacionales de 2011 y la población de 169 países desde 1800. Es una base académica, la única que compara casi todos los países
+# desde 1820: excepción declarada a la fuente nacional (.claude/rules/pipeline-datos.md), solo para comparar la Argentina con otros países en
+# el largo plazo. No entra en la tabla larga. Prefijo del bloque: mpd_
+mpd_ = pd.read_csv(RAIZ / "datos" / "manual" / "maddison_2023.csv", keep_default_na=False, na_values=[""])
+mpd_rg = pd.read_csv(RAIZ / "datos" / "manual" / "maddison_2023_regiones.csv")
+mpd_fu = pd.read_csv(RAIZ / "datos" / "manual" / "maddison_2023_fuentes.csv", keep_default_na=False)
+# la URSS, Yugoslavia y Checoslovaquia siguen en la base hasta 2022 junto a los países que salieron de ellas: se contarían dos veces
+MPD_FUERA = {"SUN", "YUG", "CSK"}
+mpd_g = mpd_.pivot(index="anio", columns="codigo", values="pbi_por_habitante")
+mpd_p = mpd_.pivot(index="anio", columns="codigo", values="poblacion_miles")
+mpd_region = mpd_.drop_duplicates("codigo").set_index("codigo").region
+MPD_PAISES = [c for c in mpd_g.columns if c not in MPD_FUERA]
+MPD_REG = {"Latin America": "América Latina", "Western Europe": "Europa occidental", "Western Offshoots": "Estados Unidos, Canadá, Australia y Nueva Zelandia",
+           "Eastern Europe": "Europa del Este", "East Asia": "Asia oriental", "South and South East Asia": "Asia del Sur y del Sudeste",
+           "Middle East and North Africa": "Medio Oriente y norte de África", "Sub Saharan Africa": "África subsahariana", "World": "Mundo"}
+# nombres del Banco Mundial (NOMBRE_PAIS_ES, arriba), sin lo que va entre paréntesis, y los que faltan o se repiten ("Corea", "Congo")
+MPD_NOM = {c: re.sub(r"\s*\(.*\)$", "", n) for c, n in NOMBRE_PAIS_ES.items()}
+MPD_NOM.update({"KOR": "Corea del Sur", "PRK": "Corea del Norte", "TWN": "Taiwán", "COD": "Congo (Kinshasa)", "COG": "Congo (Brazzaville)",
+                "SUN": "URSS", "YUG": "Yugoslavia", "CSK": "Checoslovaquia"})
+mpd_nom = lambda c: MPD_NOM.get(c) or mpd_.loc[mpd_.codigo == c, "pais_maddison"].iloc[0]
+assert len({mpd_nom(c) for c in MPD_PAISES}) == len(MPD_PAISES), "Maddison: dos países con el mismo nombre"
+# los mismos 12 de Europa occidental que la versión 2013 de la base, y siete países grandes de América Latina sin la Argentina
+MPD_EU12 = "AUT BEL DNK FIN FRA DEU ITA NLD NOR SWE CHE GBR".split()
+MPD_AL7 = "BRA CHL COL MEX PER URY VEN".split()
+
+
+def mpd_grupo(cods, desde):
+    """PBI por habitante de un grupo: su PBI total sobre su población total, solo en los años con dato de todos sus países"""
+    g, p = mpd_g.loc[desde:, cods], mpd_p.loc[desde:, cods]
+    ok = g.notna().all(axis=1) & p.notna().all(axis=1)
+    return ((g * p).sum(axis=1) / p.sum(axis=1))[ok]
+
+
+def mpd_prom(s, a, b):
+    """promedio de un período, solo si tiene todos sus años"""
+    v = s.reindex(range(a, b + 1))
+    return float(v.mean()) if v.notna().all() else None
+
+
+def mpd_tasa(s, a, b):
+    """crecimiento anual acumulativo, en %"""
+    return (s[b] / s[a]) ** (1 / (b - a)) * 100 - 100 if a in s.index and b in s.index and pd.notna(s[a]) and pd.notna(s[b]) else None
+
+
+mpd_arg = mpd_g["ARG"].dropna()
+MPD_ULT = int(mpd_arg.index.max())
+assert MPD_ULT == int(mpd_g.index.max()), "Maddison: la Argentina no llega al último año de la base"
+MPD_REFS = {"estados_unidos": mpd_g["USA"].dropna(), "europa_occidental": mpd_grupo(MPD_EU12, 1870), "australia": mpd_g["AUS"].dropna(),
+            "canada": mpd_g["CAN"].dropna(), "espana": mpd_g["ESP"].dropna(), "italia": mpd_g["ITA"].dropna(), "chile": mpd_g["CHL"].dropna(),
+            "uruguay": mpd_g["URY"].dropna(), "america_latina": mpd_grupo(MPD_AL7, 1900)}
+maddison_argentina = pd.DataFrame({"anio": mpd_arg.index.astype(int), "pbi_argentina": mpd_arg.values})
+for _mpd_k, _mpd_s in MPD_REFS.items():
+    maddison_argentina[f"pbi_{_mpd_k}"] = maddison_argentina.anio.map(_mpd_s)
+for _mpd_k in MPD_REFS:
+    maddison_argentina[f"argentina_frente_{_mpd_k}"] = maddison_argentina.pbi_argentina / maddison_argentina[f"pbi_{_mpd_k}"] * 100
+maddison_argentina["poblacion_argentina"] = maddison_argentina.anio.map(mpd_p["ARG"])
+assert maddison_argentina.anio.is_unique and (maddison_argentina.anio >= 1875).sum() == MPD_ULT - 1875 + 1, "Maddison: faltan años de la Argentina"
+
+# Crecimiento por etapa: los cortes de Maddison hasta 1973 y después años redondos, para no empezar ni terminar en un pico o un piso argentino
+MPD_ETAPAS = [(1820, 1870), (1870, 1913), (1913, 1950), (1950, 1973), (1973, 1990), (1990, 2010), (2010, MPD_ULT)]
+mpd_etapas = {f"{a}-{b}": {"argentina": mpd_tasa(mpd_arg, a, b), **{k: mpd_tasa(MPD_REFS[k], a, b) for k in ("europa_occidental", "estados_unidos", "america_latina")}}
+              for a, b in MPD_ETAPAS}
+
+# Caídas de 5% o más, desde el año más alto hasta el más bajo antes de volver a ese nivel, desde 1875 (antes hay años sueltos)
+mpd_ep, _mpd_pico, _mpd_piso = [], None, None
+for _mpd_a, _mpd_v in mpd_arg.loc[1875:].items():
+    if _mpd_pico is None or _mpd_v >= _mpd_pico[1]:
+        if _mpd_piso and _mpd_piso[1] / _mpd_pico[1] <= .95:
+            mpd_ep.append([_mpd_pico[0], _mpd_piso[0], (_mpd_piso[1] / _mpd_pico[1] - 1) * 100, int(_mpd_a)])
+        _mpd_pico, _mpd_piso = (int(_mpd_a), _mpd_v), None
+    elif _mpd_piso is None or _mpd_v < _mpd_piso[1]:
+        _mpd_piso = (int(_mpd_a), _mpd_v)
+if _mpd_piso and _mpd_piso[1] / _mpd_pico[1] <= .95:
+    mpd_ep.append([_mpd_pico[0], _mpd_piso[0], (_mpd_piso[1] / _mpd_pico[1] - 1) * 100, None])
+maddison_crisis = pd.DataFrame(mpd_ep, columns=["pico", "piso", "caida", "recupera"])
+maddison_crisis.insert(0, "periodo", maddison_crisis.pico.astype(str) + "-" + maddison_crisis.piso.astype(str))
+maddison_crisis["anios_hasta_recuperar"] = (maddison_crisis.recupera - maddison_crisis.pico).astype("Int64")
+maddison_crisis["recupera"] = maddison_crisis.recupera.astype("Int64")
+maddison_crisis["antes_de_1913"] = maddison_crisis.pico < 1913
+
+# Años con caída del PBI por habitante de 1951 al último año, en los países con todos los años desde 1950
+_mpd_50 = mpd_g.loc[1950:MPD_ULT, MPD_PAISES]
+_mpd_c = [c for c in _mpd_50.columns if _mpd_50[c].notna().all()]
+_mpd_var = _mpd_50[_mpd_c].pct_change().iloc[1:]
+mpd_caidas = (_mpd_var < 0).sum()
+mpd_debajo = (_mpd_50[_mpd_c] < _mpd_50[_mpd_c].cummax()).iloc[1:].sum()
+
+# Cada país frente a la Argentina, con promedios de tres años al principio (1950-1952, muchos países empiezan en 1950) y al final
+_mpd_a50 = {c: mpd_prom(mpd_g[c], 1950, 1952) for c in MPD_PAISES}
+_mpd_a22 = {c: mpd_prom(mpd_g[c], MPD_ULT - 2, MPD_ULT) for c in MPD_PAISES}
+_mpd_arg50, _mpd_arg22 = _mpd_a50["ARG"], _mpd_a22["ARG"]
+
+
+def mpd_grupo_de(c):
+    if not (_mpd_a50[c] and _mpd_a22[c]) or c == "ARG":
+        return None
+    antes, ahora = _mpd_a50[c] > _mpd_arg50, _mpd_a22[c] > _mpd_arg22
+    return {(False, True): "La pasaron", (True, False): "Quedaron abajo", (True, True): "Siguen arriba", (False, False): "Siguen abajo"}[(antes, ahora)]
+
+
+maddison_paises = pd.DataFrame([{"codigo": c, "pais": mpd_nom(c), "region": MPD_REG[mpd_region[c]], "pbi_ultimo": mpd_g.at[MPD_ULT, c],
+                                 "frente_argentina_inicio": _mpd_a50[c] / _mpd_arg50 * 100 if _mpd_a50[c] else None,
+                                 "frente_argentina_final": _mpd_a22[c] / _mpd_arg22 * 100 if _mpd_a22[c] else None,
+                                 "anios_con_caida": int(mpd_caidas[c]) if c in mpd_caidas else None,
+                                 "anios_debajo_del_maximo": int(mpd_debajo[c]) if c in mpd_debajo else None, "grupo": mpd_grupo_de(c)}
+                                for c in MPD_PAISES])
+maddison_paises["anios_con_caida"] = maddison_paises.anios_con_caida.astype("Int64")
+maddison_paises["anios_debajo_del_maximo"] = maddison_paises.anios_debajo_del_maximo.astype("Int64")
+maddison_paises = maddison_paises.sort_values("pbi_ultimo", ascending=False).reset_index(drop=True)
+
+# La Argentina en el mundo, período por período: frente a Estados Unidos, Europa occidental y Chile, y su puesto entre los mismos países en
+# todos los períodos y entre todos los que tienen dato en cada uno
+MPD_PER = [(1870, 1870), (1911, 1913), (1927, 1929), (1948, 1952), (1973, 1977), (1998, 2002), (2008, 2010), (MPD_ULT - 2, MPD_ULT)]
+_mpd_panel = [c for c in MPD_PAISES if all(mpd_prom(mpd_g[c], a, b) is not None for a, b in MPD_PER)]
+_mpd_per = []
+for _mpd_a0, _mpd_b0 in MPD_PER:
+    _mpd_v = {c: mpd_prom(mpd_g[c], _mpd_a0, _mpd_b0) for c in MPD_PAISES}
+    _mpd_v = {c: v for c, v in _mpd_v.items() if v is not None}
+    _mpd_ar = _mpd_v["ARG"]
+    _mpd_per.append({"periodo": f"{_mpd_a0}" if _mpd_a0 == _mpd_b0 else f"{_mpd_a0}-{_mpd_b0}", "pbi_argentina": _mpd_ar,
+                     **{f"argentina_frente_{k}": _mpd_ar / mpd_prom(MPD_REFS[k], _mpd_a0, _mpd_b0) * 100 for k in ("estados_unidos", "europa_occidental", "chile")},
+                     "puesto": sum(_mpd_v[c] > _mpd_ar for c in _mpd_panel) + 1, "paises": len(_mpd_panel),
+                     "puesto_todos": sum(v > _mpd_ar for v in _mpd_v.values()) + 1, "paises_todos": len(_mpd_v)})
+maddison_periodos = pd.DataFrame(_mpd_per)
+
+# Los trabajos originales de cada país, que la base pide citar cuando los datos se grafican: primero la Argentina y las notas generales
+# (la hoja de fuentes tiene países que la base ya no trae: van con el nombre de la hoja)
+maddison_fuentes = mpd_fu.assign(pais=[(MPD_NOM.get(c) or pm) if c else "Todos los países" for c, pm in zip(mpd_fu.codigo, mpd_fu.pais_maddison)])
+maddison_fuentes["orden"] = maddison_fuentes.codigo.map(lambda c: 0 if c == "ARG" else 1 if c == "" else 2)
+maddison_fuentes = maddison_fuentes.sort_values(["orden", "pais"], kind="stable")[["codigo", "pais", "periodo", "fuente", "hoja"]].reset_index(drop=True)
+
+# Peso de la Argentina en América Latina y en el mundo, en los años en que la base da la población de cada región
+_mpd_rg = {(r.region, int(r.anio)): (r.pbi_por_habitante, r.poblacion_miles) for r in mpd_rg.itertuples()}
+mpd_peso = lambda reg, a: mpd_arg[a] * mpd_p.at[a, "ARG"] / (_mpd_rg[(reg, a)][0] * _mpd_rg[(reg, a)][1]) * 100
+
+# América Latina: el puesto en el último año, y quién pasó a la Argentina y desde cuándo (promedios de tres años, para que un año malo no cuente)
+_mpd_lat = [c for c in MPD_PAISES if mpd_region[c] == "Latin America"]
+_mpd_l22 = mpd_g.loc[MPD_ULT, _mpd_lat].dropna().sort_values(ascending=False)
+_mpd_g3 = mpd_g.rolling(3).mean()
+_mpd_pasaron_al = []
+for c in _mpd_lat:
+    d = (_mpd_g3[c] - _mpd_g3["ARG"]).loc[1880:].dropna()
+    if c != "ARG" and len(d) and d.iloc[-1] > 0:
+        _mpd_pasaron_al.append([mpd_nom(c), int(d[d <= 0].index.max()) + 1 if (d <= 0).any() else None, r1(mpd_g.at[MPD_ULT, c] / mpd_arg[MPD_ULT] * 100)])
+_mpd_pasaron_al.sort(key=lambda x: x[1] or 0)
+
+# En qué año otros llegaron al PBI por habitante que la Argentina tuvo en el último año
+_mpd_llego = lambda s: int(s[s >= mpd_arg[MPD_ULT]].index.min())
+
+_mpd_pp = maddison_periodos.set_index("periodo")
+_mpd_cm = maddison_paises.dropna(subset=["anios_con_caida"])
+MPD_RES = {
+    "ultimo": MPD_ULT, "periodo_final": f"{MPD_ULT - 2}-{MPD_ULT}", "pbi_ultimo": r1(mpd_arg[MPD_ULT]),
+    "anio_max": int(mpd_arg.idxmax()), "pbi_max": r1(mpd_arg.max()), "cambio_max": r1((mpd_arg[MPD_ULT] / mpd_arg.max() - 1) * 100),
+    "anio_mismo_nivel": int(mpd_arg[(mpd_arg.index < mpd_arg.idxmax()) & (mpd_arg >= mpd_arg[MPD_ULT])].index.min()),
+    "veces_1820": r1(mpd_arg[MPD_ULT] / mpd_arg[1820]), "veces_mundo": r1(_mpd_rg[("World", MPD_ULT)][0] / _mpd_rg[("World", 1820)][0]),
+    "per": {p: {"eu": r1(f.argentina_frente_europa_occidental), "usa": r1(f.argentina_frente_estados_unidos), "chile": r1(f.argentina_frente_chile),
+                "puesto": int(f.puesto), "puesto_todos": int(f.puesto_todos), "paises_todos": int(f.paises_todos)} for p, f in _mpd_pp.iterrows()},
+    "paises_panel": len(_mpd_panel),
+    "etapas": {p: {k: (round(v, 2) if v is not None else None) for k, v in d.items()} for p, d in mpd_etapas.items()},
+    "caidas": {"arg": int(mpd_caidas["ARG"]), "puesto": int((mpd_caidas > mpd_caidas["ARG"]).sum() + 1), "empatados": int((mpd_caidas == mpd_caidas["ARG"]).sum()),
+               "paises": len(_mpd_c), "mediana": r1(mpd_caidas.median()), "debajo": int(mpd_debajo["ARG"]), "mediana_debajo": r1(mpd_debajo.median())},
+    "crisis": [[int(f.pico), int(f.piso), r1(f.caida), None if pd.isna(f.recupera) else int(f.recupera)] for f in maddison_crisis.itertuples()],
+    "pasaron": {"n": int((maddison_paises.grupo == "La pasaron").sum()), "paises": int(maddison_paises.grupo.notna().sum()),
+                "abajo": maddison_paises[maddison_paises.grupo == "Quedaron abajo"].pais.tolist(),
+                "casos": {mpd_nom(c): [r1(_mpd_a50[c] / _mpd_arg50 * 100), r1(_mpd_a22[c] / _mpd_arg22 * 100)] for c in ("KOR", "ESP", "ITA", "IRL", "JPN")}},
+    "al": {"puesto": int(list(_mpd_l22.index).index("ARG") + 1), "paises": int(len(_mpd_l22)), "pasaron": _mpd_pasaron_al,
+           "frente_1900": r1(mpd_arg[1900] / _mpd_rg[("Latin America", 1900)][0] * 100),
+           "frente_ultimo": r1(mpd_arg[MPD_ULT] / _mpd_rg[("Latin America", MPD_ULT)][0] * 100),
+           "peso_1940": r1(mpd_peso("Latin America", 1940)), "peso_ultimo": r1(mpd_peso("Latin America", MPD_ULT)),
+           "frente_al7_1900": r1(maddison_argentina.set_index("anio").at[1900, "argentina_frente_america_latina"]),
+           "frente_al7_ultimo": r1(maddison_argentina.set_index("anio").at[MPD_ULT, "argentina_frente_america_latina"])},
+    "mundo": {"peso_1950": round(mpd_peso("World", 1950), 2), "peso_ultimo": round(mpd_peso("World", MPD_ULT), 2)},
+    "llegaron": [[n, _mpd_llego(s)] for n, s in (("Estados Unidos", MPD_REFS["estados_unidos"]), ("Europa occidental", MPD_REFS["europa_occidental"]),
+                                                 ("Italia", MPD_REFS["italia"]), ("España", MPD_REFS["espana"]), ("Chile", MPD_REFS["chile"]))],
+    "paises_base": len(MPD_PAISES),
+}
+# controles: lo que se leyó de la versión 2023 el 1 de diciembre de 2026 (informes de esa fecha). Si cambia la versión, revisarlos
+assert MPD_RES["pbi_ultimo"] == 18292.3 and MPD_RES["anio_max"] == 2011, MPD_RES["pbi_ultimo"]
+assert MPD_RES["per"]["1911-1913"]["eu"] == 104.6 and MPD_RES["per"]["1911-1913"]["usa"] == 61.2, MPD_RES["per"]["1911-1913"]
+assert MPD_RES["caidas"]["arg"] == 27 and MPD_RES["caidas"]["paises"] == 142, MPD_RES["caidas"]
+assert len(_mpd_panel) == 38 and MPD_RES["pasaron"]["n"] == 36, (len(_mpd_panel), MPD_RES["pasaron"]["n"])
+
 # ---------------------------------------------------------------- puestos a lo largo del tiempo (F14)
 # F14 (plan de mejora, aprobado por el autor el 28 de octubre de 2026): el puesto de cada provincia entre las 24, en los indicadores del
 # perfil que tienen una serie anual por provincia en la tabla larga. Sin los suicidios (temas sensibles: no entran en el perfil).
@@ -9228,6 +9414,11 @@ tablas = {
     "empleo_mujeres_departamentos": empleo_mujeres_departamentos,
     "empleo_mujeres_provincias": empleo_mujeres_provincias,
     "empleo_mujeres_edad": empleo_mujeres_edad,
+    "maddison_argentina": maddison_argentina,
+    "maddison_paises": maddison_paises,
+    "maddison_crisis": maddison_crisis,
+    "maddison_periodos": maddison_periodos,
+    "maddison_fuentes": maddison_fuentes,
     "refugio_solicitudes": refugio_solicitudes,
     "refugio_nacionalidades": refugio_nacionalidades,
     "refugio_acnur": refugio_acnur,
@@ -9748,6 +9939,7 @@ resumen["desocupacion"] = dso_res
 resumen["informalidad"] = inf_res
 resumen["cobertura_tipo"] = cbs_res
 resumen["empleo_mujeres"] = EMJ_RES
+resumen["maddison"] = MPD_RES
 resumen["pobreza_aglomerados"] = pza_res
 resumen["pobreza_ninez"] = PNZ_RES
 resumen["capitales_eph"] = [{"id": k, "nombre": v[0], "unidad": v[1], "periodo": v[2], "tema": v[3], "fuente": v[4], "ficha": v[5], "dec": v[6]}

@@ -4058,8 +4058,7 @@
    "organismos": [
     "Secretaría de Educación",
     "INDEC (Instituto Nacional de Estadística y Censos)",
-    "OCDE (Organización para la Cooperación y el Desarrollo Económicos)",
-    "SE (Secretaría de Energía)"
+    "OCDE (Organización para la Cooperación y el Desarrollo Económicos)"
    ],
    "actualizacion": "",
    "cobertura": "Las 24 jurisdicciones y el total del país",
@@ -4255,8 +4254,7 @@
    "organismos": [
     "Secretaría de Educación",
     "INDEC (Instituto Nacional de Estadística y Censos)",
-    "OCDE (Organización para la Cooperación y el Desarrollo Económicos)",
-    "SE (Secretaría de Energía)"
+    "OCDE (Organización para la Cooperación y el Desarrollo Económicos)"
    ],
    "actualizacion": "",
    "cobertura": "Departamentos",
@@ -4325,9 +4323,7 @@
    "ficha": "https://datina.com.ar/a-canasta-regiones",
    "fuente": "INDEC, canasta básica alimentaria y canasta básica total (valores por región del informe de pobreza, serie mensual del Gran Buenos Aires y tabla de adulto equivalente), e incidencia de la pobreza y la indigencia, Encuesta Permanente de Hogares",
    "organismos": [
-    "BAS (British Antarctic Survey)",
-    "INDEC (Instituto Nacional de Estadística y Censos)",
-    "SE (Secretaría de Energía)"
+    "INDEC (Instituto Nacional de Estadística y Censos)"
    ],
    "actualizacion": "Se actualiza cada semestre.",
    "cobertura": "Sin desglose territorial",
@@ -7074,6 +7070,396 @@
    "como_citar": "Datina (año de la consulta). ¿Cuánto exporta cada provincia por habitante? Con datos de INDEC, Origen Provincial de las Exportaciones (el último año es provisorio). https://datina.com.ar/trabajo#f-exportaciones. Consultado el día de la consulta."
   },
   {
+   "tabla": "maddison_argentina",
+   "csv": "https://datina.com.ar/datos/maddison_argentina.csv",
+   "metadatos": "https://datina.com.ar/datos/maddison_argentina.metadata.json",
+   "titulo": "¿Cuánto se alejó la Argentina de los países ricos?",
+   "descripcion": "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.",
+   "seccion": "Precios y actividad",
+   "ficha": "https://datina.com.ar/a-paises-ricos",
+   "fuente": "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne",
+   "organismos": [],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1800 a 2022",
+   "anio_desde": 1800,
+   "anio_hasta": 2022,
+   "filas": 153,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1800 a 2022"
+    },
+    {
+     "nombre": "pbi_argentina",
+     "tipo": "Número",
+     "valores": "1.484 a 20.003"
+    },
+    {
+     "nombre": "pbi_estados_unidos",
+     "tipo": "Número",
+     "valores": "2.545,49 a 58.487,47"
+    },
+    {
+     "nombre": "pbi_europa_occidental",
+     "tipo": "Número",
+     "valores": "3.527,46 a 42.829,32 (4 celdas vacías)"
+    },
+    {
+     "nombre": "pbi_australia",
+     "tipo": "Número",
+     "valores": "826 a 52.049,43 (1 celda vacía)"
+    },
+    {
+     "nombre": "pbi_canada",
+     "tipo": "Número",
+     "valores": "1.441 a 45.529,65 (1 celda vacía)"
+    },
+    {
+     "nombre": "pbi_espana",
+     "tipo": "Número",
+     "valores": "1.317,91 a 34.957,47"
+    },
+    {
+     "nombre": "pbi_italia",
+     "tipo": "Número",
+     "valores": "2.522,57 a 36.310,73 (1 celda vacía)"
+    },
+    {
+     "nombre": "pbi_chile",
+     "tipo": "Número",
+     "valores": "824 a 22.740,72"
+    },
+    {
+     "nombre": "pbi_uruguay",
+     "tipo": "Número",
+     "valores": "1.838 a 20.181,94"
+    },
+    {
+     "nombre": "pbi_america_latina",
+     "tipo": "Número",
+     "valores": "1.459,47 a 15.395,22 (30 celdas vacías)"
+    },
+    {
+     "nombre": "argentina_frente_estados_unidos",
+     "tipo": "Número",
+     "valores": "26,14 a 83,01"
+    },
+    {
+     "nombre": "argentina_frente_europa_occidental",
+     "tipo": "Número",
+     "valores": "34,53 a 124,91 (4 celdas vacías)"
+    },
+    {
+     "nombre": "argentina_frente_australia",
+     "tipo": "Número",
+     "valores": "31,36 a 192,62 (1 celda vacía)"
+    },
+    {
+     "nombre": "argentina_frente_canada",
+     "tipo": "Número",
+     "valores": "31,72 a 156,73 (1 celda vacía)"
+    },
+    {
+     "nombre": "argentina_frente_espana",
+     "tipo": "Número",
+     "valores": "42,06 a 248,1"
+    },
+    {
+     "nombre": "argentina_frente_italia",
+     "tipo": "Número",
+     "valores": "35,8 a 245,25 (1 celda vacía)"
+    },
+    {
+     "nombre": "argentina_frente_chile",
+     "tipo": "Número",
+     "valores": "77,98 a 193,08"
+    },
+    {
+     "nombre": "argentina_frente_uruguay",
+     "tipo": "Número",
+     "valores": "63,64 a 163,71"
+    },
+    {
+     "nombre": "argentina_frente_america_latina",
+     "tipo": "Número",
+     "valores": "111,32 a 353,04 (30 celdas vacías)"
+    },
+    {
+     "nombre": "poblacion_argentina",
+     "tipo": "Número",
+     "valores": "534 a 46.736,25 (26 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánto se alejó la Argentina de los países ricos? Con datos de Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne. https://datina.com.ar/a-paises-ricos. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "maddison_crisis",
+   "csv": "https://datina.com.ar/datos/maddison_crisis.csv",
+   "metadatos": "https://datina.com.ar/datos/maddison_crisis.metadata.json",
+   "titulo": "¿Cuánto se alejó la Argentina de los países ricos?",
+   "descripcion": "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.",
+   "seccion": "Precios y actividad",
+   "ficha": "https://datina.com.ar/a-paises-ricos",
+   "fuente": "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne",
+   "organismos": [],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 1950,
+   "anio_hasta": 1950,
+   "filas": 12,
+   "columnas": [
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "12 valores distintos"
+    },
+    {
+     "nombre": "pico",
+     "tipo": "Número",
+     "valores": "1.877 a 2.011"
+    },
+    {
+     "nombre": "piso",
+     "tipo": "Número",
+     "valores": "1.881 a 2.020"
+    },
+    {
+     "nombre": "caida",
+     "tipo": "Número",
+     "valores": "-28,54 a -6,43"
+    },
+    {
+     "nombre": "recupera",
+     "tipo": "Número",
+     "valores": "1.882 a 2.010 (1 celda vacía)"
+    },
+    {
+     "nombre": "anios_hasta_recuperar",
+     "tipo": "Número",
+     "valores": "2 a 20 (1 celda vacía)"
+    },
+    {
+     "nombre": "antes_de_1913",
+     "tipo": "Texto",
+     "valores": "False, True"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánto se alejó la Argentina de los países ricos? Con datos de Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne. https://datina.com.ar/a-paises-ricos. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "maddison_fuentes",
+   "csv": "https://datina.com.ar/datos/maddison_fuentes.csv",
+   "metadatos": "https://datina.com.ar/datos/maddison_fuentes.metadata.json",
+   "titulo": "¿Cuánto se alejó la Argentina de los países ricos?",
+   "descripcion": "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.",
+   "seccion": "Precios y actividad",
+   "ficha": "https://datina.com.ar/a-paises-ricos",
+   "fuente": "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne",
+   "organismos": [],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 1950,
+   "anio_hasta": 1950,
+   "filas": 182,
+   "columnas": [
+    {
+     "nombre": "codigo",
+     "tipo": "Código",
+     "valores": "79 códigos (3 celdas vacías)"
+    },
+    {
+     "nombre": "pais",
+     "tipo": "Texto",
+     "valores": "80 valores distintos"
+    },
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "137 valores distintos (3 celdas vacías)"
+    },
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "130 valores distintos"
+    },
+    {
+     "nombre": "hoja",
+     "tipo": "Texto",
+     "valores": "Maddison original sources, Sources"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánto se alejó la Argentina de los países ricos? Con datos de Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne. https://datina.com.ar/a-paises-ricos. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "maddison_paises",
+   "csv": "https://datina.com.ar/datos/maddison_paises.csv",
+   "metadatos": "https://datina.com.ar/datos/maddison_paises.metadata.json",
+   "titulo": "¿Cuánto se alejó la Argentina de los países ricos?",
+   "descripcion": "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.",
+   "seccion": "Precios y actividad",
+   "ficha": "https://datina.com.ar/a-paises-ricos",
+   "fuente": "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne",
+   "organismos": [],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 1950,
+   "anio_hasta": 1950,
+   "filas": 166,
+   "columnas": [
+    {
+     "nombre": "codigo",
+     "tipo": "Código",
+     "valores": "166 códigos"
+    },
+    {
+     "nombre": "pais",
+     "tipo": "Texto",
+     "valores": "166 valores distintos"
+    },
+    {
+     "nombre": "region",
+     "tipo": "Texto",
+     "valores": "8 valores distintos"
+    },
+    {
+     "nombre": "pbi_ultimo",
+     "tipo": "Número",
+     "valores": "596,39 a 149.171,11"
+    },
+    {
+     "nombre": "frente_argentina_inicio",
+     "tipo": "Número",
+     "valores": "6,23 a 615,94 (23 celdas vacías)"
+    },
+    {
+     "nombre": "frente_argentina_final",
+     "tipo": "Número",
+     "valores": "3,51 a 842,23"
+    },
+    {
+     "nombre": "anios_con_caida",
+     "tipo": "Número",
+     "valores": "3 a 42 (24 celdas vacías)"
+    },
+    {
+     "nombre": "anios_debajo_del_maximo",
+     "tipo": "Número",
+     "valores": "3 a 67 (24 celdas vacías)"
+    },
+    {
+     "nombre": "grupo",
+     "tipo": "Texto",
+     "valores": "La pasaron, Quedaron abajo, Siguen abajo, Siguen arriba (24 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánto se alejó la Argentina de los países ricos? Con datos de Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne. https://datina.com.ar/a-paises-ricos. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "maddison_periodos",
+   "csv": "https://datina.com.ar/datos/maddison_periodos.csv",
+   "metadatos": "https://datina.com.ar/datos/maddison_periodos.metadata.json",
+   "titulo": "¿Cuánto se alejó la Argentina de los países ricos?",
+   "descripcion": "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.",
+   "seccion": "Precios y actividad",
+   "ficha": "https://datina.com.ar/a-paises-ricos",
+   "fuente": "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne",
+   "organismos": [],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 1950,
+   "anio_hasta": 1950,
+   "filas": 8,
+   "columnas": [
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "8 valores distintos"
+    },
+    {
+     "nombre": "pbi_argentina",
+     "tipo": "Número",
+     "valores": "2.340 a 18.276,42"
+    },
+    {
+     "nombre": "argentina_frente_estados_unidos",
+     "tipo": "Número",
+     "valores": "30,37 a 61,19"
+    },
+    {
+     "nombre": "argentina_frente_europa_occidental",
+     "tipo": "Número",
+     "valores": "41,6 a 104,62"
+    },
+    {
+     "nombre": "argentina_frente_chile",
+     "tipo": "Número",
+     "valores": "79,27 a 176,21"
+    },
+    {
+     "nombre": "puesto",
+     "tipo": "Número",
+     "valores": "10 a 28"
+    },
+    {
+     "nombre": "paises",
+     "tipo": "Número",
+     "valores": "38"
+    },
+    {
+     "nombre": "puesto_todos",
+     "tipo": "Número",
+     "valores": "10 a 64"
+    },
+    {
+     "nombre": "paises_todos",
+     "tipo": "Número",
+     "valores": "49 a 166"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánto se alejó la Argentina de los países ricos? Con datos de Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne. https://datina.com.ar/a-paises-ricos. Consultado el día de la consulta."
+  },
+  {
    "tabla": "compras_dolares_anual",
    "csv": "https://datina.com.ar/datos/compras_dolares_anual.csv",
    "metadatos": "https://datina.com.ar/datos/compras_dolares_anual.metadata.json",
@@ -7083,8 +7469,7 @@
    "ficha": "https://datina.com.ar/a-compras-dolares",
    "fuente": "Banco Central de la República Argentina, balance cambiario, vía API de Series de Tiempo, e índice de tipo de cambio real multilateral",
    "organismos": [
-    "BCRA (Banco Central de la República Argentina)",
-    "SE (Secretaría de Energía)"
+    "BCRA (Banco Central de la República Argentina)"
    ],
    "actualizacion": "Se actualiza cada mes.",
    "cobertura": "Sin desglose territorial",
@@ -9665,8 +10050,7 @@
    "fuente": "Banco Central de la República Argentina, índice de tipo de cambio real multilateral, e INDEC y Banco Central vía API de Series de Tiempo: inversión bruta interna fija (oferta y demanda globales) y tipo de cambio de referencia (Comunicación \\",
    "organismos": [
     "BCRA (Banco Central de la República Argentina)",
-    "INDEC (Instituto Nacional de Estadística y Censos)",
-    "SE (Secretaría de Energía)"
+    "INDEC (Instituto Nacional de Estadística y Censos)"
    ],
    "actualizacion": "Se actualiza cada trimestre.",
    "cobertura": "Sin desglose territorial",
@@ -11680,8 +12064,7 @@
    "fuente": "INDEC, índices de valor, precio y cantidad de las exportaciones de bienes e intercambio comercial argentino, vía API de Series de Tiempo, y Banco Central de la República Argentina, índices de tipo de cambio real multilateral y bilateral con Brasil",
    "organismos": [
     "BCRA (Banco Central de la República Argentina)",
-    "INDEC (Instituto Nacional de Estadística y Censos)",
-    "SE (Secretaría de Energía)"
+    "INDEC (Instituto Nacional de Estadística y Censos)"
    ],
    "actualizacion": "Se actualiza cada trimestre.",
    "cobertura": "Sin desglose territorial",
@@ -11741,8 +12124,7 @@
    "fuente": "INDEC, índices de valor, precio y cantidad de las exportaciones de bienes e intercambio comercial argentino, vía API de Series de Tiempo, y Banco Central de la República Argentina, índices de tipo de cambio real multilateral y bilateral con Brasil",
    "organismos": [
     "BCRA (Banco Central de la República Argentina)",
-    "INDEC (Instituto Nacional de Estadística y Censos)",
-    "SE (Secretaría de Energía)"
+    "INDEC (Instituto Nacional de Estadística y Censos)"
    ],
    "actualizacion": "Se actualiza cada trimestre.",
    "cobertura": "Sin desglose territorial",
@@ -13035,7 +13417,6 @@
    "organismos": [
     "BCRA (Banco Central de la República Argentina)",
     "CIAM (Centro de Información Ambiental)",
-    "SE (Secretaría de Energía)",
     "SINTA (Sistema de Información Turística de la Argentina)"
    ],
    "actualizacion": "Se actualiza cada mes.",
@@ -22369,7 +22750,6 @@
     "IGN (Instituto Geográfico Nacional)",
     "INDEC (Instituto Nacional de Estadística y Censos)",
     "RENAPER (Registro Nacional de las Personas)",
-    "SE (Secretaría de Energía)",
     "SNIC (Sistema Nacional de Información Criminal)"
    ],
    "actualizacion": "",
@@ -23294,13 +23674,11 @@
    "fuente": "las de cada indicador, que figuran debajo del gráfico",
    "organismos": [
     "Banco Mundial",
-    "CIAM (Centro de Información Ambiental)",
     "DEIS (Dirección de Estadísticas e Información en Salud)",
     "Secretaría de Hacienda",
     "INDEC (Instituto Nacional de Estadística y Censos)",
     "OCDE (Organización para la Cooperación y el Desarrollo Económicos)",
     "Presupuesto Abierto",
-    "SE (Secretaría de Energía)",
     "SSPM (Subsecretaría de Programación Macroeconómica)"
    ],
    "actualizacion": "",
