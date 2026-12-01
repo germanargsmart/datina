@@ -36,6 +36,16 @@ Pedido del autor: "portadas" de cada menú con las características de una refer
 - Contra lo decidido antes y por pedido del autor: vuelven los íconos (el 28/11 los había llamado "emojis") y las flechas ›.
 - Alto: Temas 664 píxeles, Provincias 676, Historias 672, Herramientas 612. Con una ventana de 768 de alto sin el marco del navegador entran enteros. Con menos (1366 x 650, medido), el panel se desplaza adentro (alto máximo de `.menu-panel`). Hasta 1279 píxeles de ancho Provincias va sin el mapa grande, en tres columnas: con cuatro, los nombres de dos palabras partían en dos renglones.
 
+### Más chicos, con más color y Historias balanceado (1 de diciembre de 2026)
+
+Pedido del autor el mismo día en que se unió el #205: "me gustó cómo quedó el menú, pero siento que todo está demasiado grande", "ponele un poco más de color a los mapas" y el de Historias "quedó feo", con los componentes de cada caja desparejos. Rama `claude/menus-compactos`, desde `main`, aparte del #200 como el #205.
+
+- **Más chicos:** los nombres de los grupos de 24 a 20 píxeles (Provincias, de 20 a 17), los cuadrados de los íconos de 48 a 36 (los de abajo, de 44 a 32), los renglones de 32 a 28 de alto, la tarjeta de la derecha más angosta (230 a 260 píxeles) con su título de 24 a 20, y menos relleno en el panel y entre las cajas. La letra de los renglones queda en 15 (bajarla a 13 la igualaba con las descripciones grises). Alto en 1440: Temas 569 píxeles, Provincias 560, Historias 605, Herramientas 511 (antes de 612 a 676). Ninguno se desplaza adentro en 1366 x 768 ni en 1100 x 760.
+- **Más color en los mapas:** las 24 jurisdicciones en celeste lleno con borde blanco en Provincias y Herramientas (antes blancas con un hilo celeste o en un celeste casi blanco), y la que toca el mouse sigue en el amarillo del sol. Un solo tono para todas: un tono por región se leería como un dato. En el mapa del mundo de Temas, la tierra un poco más celeste, los cinco destinos con más exportaciones (los mismos de los recorridos) en el amarillo del sol y los recorridos en azul hondo (`scripts/menu_mundo.py`).
+- **Historias balanceado:** Artículos, Laboratorio y Curiosidades con la pregunta de su página debajo, como en Herramientas, y las dos cajas de arriba quedan del mismo alto. Los dos artículos de una misma fila, del mismo alto aunque uno ocupe una línea y el otro dos. La tarjeta de respuestas en letra de 13 (antes 15 en negrita): ya no pesa más que las cajas. El contenido es el mismo que aprobó el autor el 30 de noviembre (tres partes, tres piezas, ocho artículos y tres respuestas).
+- Capturas de antes y después: `maquetas/menus-compactos/` (fuera de git).
+
+
 ## Menú Temas (28 de noviembre de 2026, reemplazado por los menús en cajas del 30 de noviembre)
 
 - Un vidrio de verdad, más transparente que los otros menús, con un brillo arriba: deja ver la página desenfocada (el autor había pedido el vidrio el 11 de octubre de 2026). Sin desenfoque en el navegador o con transparencia reducida, blanco.
