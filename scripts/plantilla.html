@@ -2913,6 +2913,22 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuente: Servicio Meteorológico Nacional, vía Secretaría de Turismo y Ambiente (CIAM)</span><a href="datos/clima_desvio.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
+    <!-- las emisiones de gases de efecto invernadero (docs/roadmap/ARGENDATA.md, lista corta 1, aprobada por el autor el 1 de diciembre de 2026) -->
+    <article class="ficha" id="f-emisiones">
+      <h2>¿Cuántas toneladas de gases de efecto invernadero emite cada provincia?</h2>
+      <p class="ficha-sub">Emisiones netas en CO₂ equivalente, por habitante y en total, de cada provincia en {{emisiones.anio}}, y por sector desde {{emisiones.ini}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="emisiones" style="--n:4">
+        <button type="button" data-m="habitante" aria-pressed="true">Por habitante</button>
+        <button type="button" data-m="total" aria-pressed="false">Total</button>
+        <button type="button" data-m="mapa" aria-pressed="false">Mapa</button>
+        <button type="button" data-m="serie" aria-pressed="false">Evolución</button>
+      </div>
+      <div class="grafico" data-g="emisiones" data-forma="barras"></div>
+      <p class="lead" data-t="emisiones"></p>
+      <p class="nota" data-t="emisiones-nota"></p>
+      <div class="pie"><span>Fuente: Subsecretaría de Ambiente, Inventario Nacional de Gases de Efecto Invernadero (serie del país y desagregación por jurisdicción), y proyecciones de población del INDEC</span><a href="datos/emisiones_provincias.csv" download>Por provincia (CSV)</a><a href="datos/emisiones_provincias_serie.csv" download>Por provincia y año (CSV)</a><a href="datos/emisiones_pais.csv" download>Del país, por sector (CSV)</a></div>
+    </article>
+
     <h2 class="bloque-grupo" id="g-antartida">Antártida</h2>
 
     <article class="ficha" id="f-ant-mapa">

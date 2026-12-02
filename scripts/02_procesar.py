@@ -1774,6 +1774,103 @@ for _mb_k, _mb_v in (("natural", "vegetacion_natural_pct_superficie"), ("bosque"
     agregar(cobertura_suelo_pais.assign(periodo=cobertura_suelo_pais.anio.astype(str), valor=cobertura_suelo_pais[f"pct_{_mb_k}"], codigo_indec="00",
                                         territorio="Argentina"), _mb_v, "% de la superficie continental", "MapBiomas Argentina")
 
+# Emisiones de gases de efecto invernadero (Inventario Nacional de Gases de Efecto Invernadero, Subsecretaría de Ambiente), aprobadas por el
+# autor el 1 de diciembre de 2026 (docs/roadmap/ARGENDATA.md, lista corta 1). Dos archivos: la serie del país desde 1990 en formato largo
+# (año, sector, actividad, categoría, gas y valor) y la desagregación por jurisdicción desde 2010, una hoja por jurisdicción con los cinco
+# sectores y sus categorías. Todo en millones de toneladas de CO2 equivalente, con los potenciales de calentamiento a 100 años del Quinto
+# Informe del IPCC. Son emisiones netas: el uso de la tierra resta lo que absorben los bosques y los suelos, y en algunas jurisdicciones da
+# negativo. Cada emisión cuenta donde ocurre (una central eléctrica, en la provincia donde está), y lo que no se puede ubicar o es del Estado
+# nacional queda en la hoja "0_Sin Asignar": las provincias suman menos que el país. Por habitante, solo el último año del inventario, con
+# la población de las proyecciones del INDEC de ese año (pob_anio)
+GEI_SECTORES = ["energia", "agro", "tierra", "procesos", "residuos"]
+GEI_DE_NUMERO = {"1": "energia", "2": "procesos", "3": "agro", "4": "tierra", "5": "residuos"}
+GEI_FUENTE = "Subsecretaría de Ambiente, Inventario Nacional de Gases de Efecto Invernadero"
+_gei_px = pd.ExcelFile(CRUDO / "ingei_provincias.xlsx")
+_gei_f = []  # (jurisdicción, año, total o sector, millones de toneladas)
+for _gei_h in _gei_px.sheet_names:
+    _gei_d = _gei_px.parse(_gei_h, header=None)
+    _gei_c0 = _gei_d.iloc[:, 0].astype(str).map(norm)
+    _gei_cab = _gei_d.index[_gei_c0.isin(["sector / categoria", "jurisdiccion"])]
+    assert len(_gei_cab) == 1, f"INGEI por jurisdicción: la hoja {_gei_h} no tiene la fila de los años"
+    _gei_anios = {j: int(v) for j, v in _gei_d.loc[_gei_cab[0]].items() if j > 0 and pd.notna(v)}
+    if norm(_gei_h) == "total pais":
+        _gei_fi = _gei_d.index[_gei_c0 == "total pais"]
+        assert len(_gei_fi) == 1, "INGEI por jurisdicción: falta el total del país"
+        _gei_f += [("00", a, "total", float(_gei_d.at[_gei_fi[0], j])) for j, a in _gei_anios.items()]
+        continue
+    _gei_j = _gei_h.split("_")[0].zfill(2)
+    _gei_j = "sin" if _gei_j == "00" else _gei_j  # la hoja "0_Sin Asignar": no es el país
+    for _gei_i, _gei_t in _gei_c0.items():
+        _gei_m = re.match(r"(\d)\. sector", _gei_t)
+        if _gei_t.startswith("total jurisdiccion") or _gei_m:
+            _gei_k = "total" if not _gei_m else GEI_DE_NUMERO[_gei_m.group(1)]
+            _gei_f += [(_gei_j, a, _gei_k, float(_gei_d.at[_gei_i, j])) for j, a in _gei_anios.items()]
+_gei = pd.DataFrame(_gei_f, columns=["codigo_indec", "anio", "k", "mt"]).pivot_table(index=["codigo_indec", "anio"], columns="k", values="mt").reset_index()
+assert set(_gei.codigo_indec) - {"00", "sin"} == set(POB), f"INGEI por jurisdicción: las hojas no son las 24 jurisdicciones ({sorted(set(_gei.codigo_indec))})"
+_gei_j = _gei[_gei.codigo_indec != "00"]
+assert _gei_j[GEI_SECTORES].notna().all().all(), "INGEI por jurisdicción: falta un sector en alguna hoja"
+# la fuente tiene una diferencia chica: en CABA 2012 los sectores suman 0,009 millones de toneladas menos que el total (el inventario del 26/3/2025)
+assert (_gei_j[GEI_SECTORES].sum(axis=1) - _gei_j.total).abs().max() < 1e-2, "INGEI por jurisdicción: los cinco sectores no suman el total de una jurisdicción"
+_gei_tp = _gei[_gei.codigo_indec == "00"].set_index("anio").total
+assert (_gei_j.groupby("anio").total.sum() - _gei_tp).abs().max() < 1e-3, "INGEI por jurisdicción: las 24 y lo sin asignar no suman el total del país"
+# los sectores del país, sumando las 24 jurisdicciones y lo sin asignar (dan su total, controlado arriba)
+_gei = pd.concat([_gei_j, _gei_j.groupby("anio")[GEI_SECTORES + ["total"]].sum().reset_index().assign(codigo_indec="00")], ignore_index=True)
+GEI_ANIO, GEI_INI_PROV = int(_gei.anio.max()), int(_gei.anio.min())
+# la serie del país desde 1990, del archivo nacional en formato largo
+_gei_n = pd.read_excel(CRUDO / "ingei_pais.xlsx", sheet_name=0, header=1)
+_gei_n.columns = [norm(c) for c in _gei_n.columns]
+_gei_sec = {norm(s): next((k for p, k in [("energia", "energia"), ("procesos", "procesos"), ("agricultura", "agro"), ("usos de la tierra", "tierra"),
+                                          ("residuos", "residuos")] if norm(s).startswith(p)), None) for s in _gei_n.sector.dropna().unique()}
+assert all(_gei_sec.values()) and set(_gei_sec.values()) == set(GEI_SECTORES), f"INGEI del país: sectores que no se conocen ({_gei_sec})"
+assert set(_gei_n["u.m."].dropna().unique()) == {"MtCO2e"}, "INGEI del país: el archivo no viene en millones de toneladas de CO2 equivalente"
+_gei_n = _gei_n.dropna(subset=["ano", "valor"]).assign(anio=lambda t: t.ano.astype(int), k=lambda t: t.sector.map(norm).map(_gei_sec))
+emisiones_pais = _gei_n.pivot_table(index="anio", columns="k", values="valor", aggfunc="sum").reset_index()
+emisiones_pais["total"] = emisiones_pais[GEI_SECTORES].sum(axis=1)
+emisiones_pais = emisiones_pais[["anio", "total"] + GEI_SECTORES].rename(columns={k: f"{k}_mt" for k in ["total"] + GEI_SECTORES})
+emisiones_pais.columns.name = None
+GEI_INI = int(emisiones_pais.anio.min())
+_gei_cmp = emisiones_pais.set_index("anio").total_mt.reindex(_gei_tp.index)
+if int(emisiones_pais.anio.max()) == GEI_ANIO:
+    assert (_gei_cmp - _gei_tp).abs().max() < 1e-2, "INGEI: el total del país del archivo nacional no es el de la desagregación por jurisdicción"
+else:  # salió el inventario de un año más en un solo archivo: cada tabla queda con el suyo
+    print(f"  aviso: el inventario del país llega a {int(emisiones_pais.anio.max())} y el de las jurisdicciones a {GEI_ANIO}")
+_gei_cols = {k: f"{k}_mt" for k in ["total"] + GEI_SECTORES}
+emisiones_provincias_serie = (_gei[_gei.codigo_indec.isin(POB)].assign(territorio=lambda t: t.codigo_indec.map(CORTO)).rename(columns=_gei_cols)
+                              [["codigo_indec", "territorio", "anio"] + list(_gei_cols.values())].sort_values(["codigo_indec", "anio"]).reset_index(drop=True))
+emisiones_provincias_serie.columns.name = None
+_gei_u = _gei[_gei.anio == GEI_ANIO].set_index("codigo_indec")
+_gei_pob = pob_anio(GEI_ANIO, "emisiones_provincias")
+emisiones_provincias = pd.DataFrame({"codigo_indec": ["00"] + sorted(POB)})
+emisiones_provincias["territorio"] = emisiones_provincias.codigo_indec.map({**CORTO, "00": "Argentina"})
+emisiones_provincias["anio"] = GEI_ANIO
+emisiones_provincias["poblacion"] = emisiones_provincias.codigo_indec.map({**_gei_pob, "00": sum(_gei_pob.values())})
+for _gei_k, _gei_c in _gei_cols.items():
+    emisiones_provincias[_gei_c] = emisiones_provincias.codigo_indec.map(_gei_u[_gei_k])
+emisiones_provincias["t_hab"] = emisiones_provincias.total_mt * 1e6 / emisiones_provincias.poblacion
+emisiones_provincias["pct_pais"] = emisiones_provincias.total_mt / _gei_u.at["00", "total"] * 100
+_gei_pr = emisiones_provincias[emisiones_provincias.codigo_indec != "00"].sort_values("t_hab", ascending=False)
+_gei_pa = emisiones_provincias.iloc[0]
+_gei_sin = _gei_u.loc["sin"]
+_gei_principal = lambda r: max(GEI_SECTORES, key=lambda k: r[f"{k}_mt"])
+_gei_p0, _gei_pmax = emisiones_pais.iloc[0], emisiones_pais.loc[emisiones_pais.total_mt.idxmax()]
+GEI_RES = {
+    "anio": GEI_ANIO, "ini": GEI_INI, "ini_prov": GEI_INI_PROV, "anio_pais": int(emisiones_pais.anio.max()),
+    "pais_mt": r1(_gei_pa.total_mt), "pais_t_hab": r1(_gei_pa.t_hab),
+    "sin_mt": r1(_gei_sin.total), "sin_pct": r1(_gei_sin.total / _gei_pa.total_mt * 100),
+    "sector_pct": {k: r1(_gei_pa[f"{k}_mt"] / _gei_pa.total_mt * 100) for k in GEI_SECTORES},
+    "ini_mt": r1(_gei_p0.total_mt), "max_anio": int(_gei_pmax.anio), "max_mt": r1(_gei_pmax.total_mt),
+    "top": [[r["territorio"], r1(r["t_hab"]), _gei_principal(r)] for _, r in _gei_pr.head(3).iterrows()],
+    "bajo": [[r["territorio"], r1(r["t_hab"])] for _, r in _gei_pr.tail(2).iloc[::-1].iterrows()],
+    "n_arriba": int((_gei_pr.t_hab.map(r1) > r1(_gei_pa.t_hab)).sum()),
+    "absorben": [r["territorio"] for _, r in _gei_pr.sort_values("territorio").iterrows() if r["tierra_mt"] < 0],
+}
+agregar(emisiones_provincias_serie.assign(periodo=emisiones_provincias_serie.anio.astype(str), valor=emisiones_provincias_serie.total_mt), "emisiones_gei",
+        "millones de toneladas de CO2 equivalente", GEI_FUENTE)
+agregar(emisiones_pais.assign(periodo=emisiones_pais.anio.astype(str), valor=emisiones_pais.total_mt, codigo_indec="00", territorio="Argentina"), "emisiones_gei",
+        "millones de toneladas de CO2 equivalente", GEI_FUENTE)
+agregar(emisiones_provincias.assign(periodo=str(GEI_ANIO), valor=emisiones_provincias.t_hab), "emisiones_gei_por_habitante",
+        "toneladas de CO2 equivalente por habitante", GEI_FUENTE)
+
 # Diferencia de la temperatura media anual del pais con el valor de referencia (SMN, via CIAM)
 cl = pd.read_csv(CRUDO / "ciam_anomalia_temperatura.csv", sep=";", dtype=str).dropna(how="all").drop_duplicates()
 cl.columns = ["anio", "desvio_temperatura", "desvio_precipitacion"]
@@ -8228,6 +8325,7 @@ cru["aprender_len"] = columna(ap_prov, "len_logra")
 cru["empleo_privado"] = columna(emp, "cada_100")
 cru["empleo_var"] = columna(emp, "var_12m")
 cru["protegida"] = columna(area, "pct_territorio")
+cru["emisiones_hab"] = columna(emisiones_provincias, "t_hab")
 cru["turistas_eti"] = columna(etp, "cada_1000")
 cru["autos"] = columna(pat_prov, "autos_1000")
 cru["motos"] = columna(pat_prov, "motos_1000")
@@ -8298,6 +8396,8 @@ CRUCES_META = {
                      "CGECSE, Secretaría de Educación", "f-inversion-educativa", 0),
     "viales": ("Muertes viales", "víctimas cada 100.000 habitantes", str(ANIO_SNIC), "Seguridad", "SNIC, Ministerio de Seguridad Nacional", "f-muertes", 1),
     "protegida": ("Territorio protegido", "% de la superficie", str(anio_ap), "Naturaleza y ambiente", "Secretaría de Turismo y Ambiente, CIAM", "f-protegida", 1),
+    "emisiones_hab": ("Emisiones de gases de efecto invernadero", "toneladas de CO2 equivalente por habitante", str(GEI_ANIO), "Naturaleza y ambiente",
+                      GEI_FUENTE, "f-emisiones", 1),
     "turistas_eti": ("Turistas extranjeros", "cada 1.000 habitantes, salidos por Ezeiza o Aeroparque", str(ANIO_ETI), "Turismo", "Encuesta de Turismo Internacional", "f-eti", 1),
     "autos": ("Autos nuevos", "cada 1.000 habitantes", str(ANIO_AU), "Movilidad", "DNRPA", "f-patentes-prov", 1),
     "motos": ("Motos nuevas", "cada 1.000 habitantes", str(ANIO_AU), "Movilidad", "DNRPA", "f-patentes-prov", 1),
@@ -9271,6 +9371,9 @@ tablas = {
     "tv_paga_pais": tv_paga_pais,
     "cobertura_suelo_provincias": cobertura_suelo_provincias,
     "cobertura_suelo_pais": cobertura_suelo_pais,
+    "emisiones_provincias": emisiones_provincias,
+    "emisiones_provincias_serie": emisiones_provincias_serie,
+    "emisiones_pais": emisiones_pais,
     "medicos_provincias": medicos_provincias,
     "hospitales_provincias": hospitales_provincias,
     "distancia_hospital_provincias": distancia_hospital_provincias,
@@ -9723,6 +9826,7 @@ resumen["salud_democratica"] = SD_RES
 resumen["mapa_creencias"] = MC_RES
 resumen["tv_paga"] = TVP_RES
 resumen["cobertura_suelo"] = MB_RES
+resumen["emisiones"] = GEI_RES
 resumen["medicos"] = MEDI_RES
 resumen["establecimientos"] = HOSP_RES
 resumen["distancia_hospital"] = DIST_RES
