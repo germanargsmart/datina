@@ -1780,8 +1780,9 @@ _LUPA_ICO = ('<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hi
 _menu = (f'<button type="button" class="menu-buscar" data-abre-lupa>{_LUPA_ICO}<span>Buscar datos, temas, provincias</span></button>'
          + "".join(f'<details class="menu-parte" name="mp-partes"><summary>{e(n)}{_FLECHA}</summary><div class="menu-parte-cont">{contenido_menu(m, "mp")}</div></details>'
                    for m, n in _PARTES))
-# Los temas de la portada (etapa 36): cada grupo con sus secciones (ícono, nombre y pregunta corta), y debajo de una categoría sus otras
-# secciones. Desde la etapa 39 los escribe el constructor: van justo debajo de lo azul y, si los pusiera datina.js al llegar, Artículos saltaba
+# Los temas de la portada (etapa 36): cada grupo con sus secciones (ícono, nombre y pregunta corta). Hasta el 2 de diciembre de 2026, debajo de
+# una categoría iban sus otras secciones (Migraciones, Sector privado, Petróleo y gas...): ese día el autor pidió sacarlas de la portada, y siguen
+# en los menús, en el pie y en la fila de su categoría. Desde la etapa 39 los escribe el constructor: van justo debajo de lo azul y, si los pusiera datina.js al llegar, Artículos saltaba
 # hacia abajo. Cada grupo es una columna (hasta el 11 de octubre de 2026, "Y además" iba debajo del grupo con menos secciones)
 _SEC = {s[0]: s for s in SECCIONES}
 
@@ -1790,12 +1791,11 @@ def _tema_portada(it):
     nom, subs = it if isinstance(it, tuple) else (None, [it])
     s = _SEC[subs[0]]
     ico = icono_svg(SEC_ICONO[s[0]]).replace('class="iso ', 'class="iso tg-ico ', 1)
-    # Fase 2, paso 2: si la entrada de la categoría no se llama como ella (Economía: Precios y actividad), la tarjeta lleva el nombre de su
-    # página y la categoría queda como rótulo de las demás, como en los menús
-    cat = f'<span class="tg-cat">{e(nom)}:</span> ' if nom and nom != s[1] else ""
-    otras = ('<p class="tg-subs">' + cat + "".join(f'<a href="{url_pagina(x)}">{e(TITULO_DE[x])}</a>' for x in subs[1:]) + "</p>") if len(subs) > 1 else ""
+    # Fase 2, paso 2: si la entrada de la categoría no se llama como ella (Economía: Precios y actividad), el tema lleva el nombre de su
+    # página, como en los menús
+    cat = bool(nom and nom != s[1])
     return (f'<li class="tg-item"><a class="tg-link" href="{url_pagina(s[0])}">{ico}<span class="tg-txt">'
-            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span class="tg-preg">{e(s[7] or s[2])}</span></span></a>{otras}</li>')
+            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span class="tg-preg">{e(s[7] or s[2])}</span></span></a></li>')
 
 
 _grupo_portada = lambda g, n, items: (f'<section class="tg tg-{g}" aria-labelledby="tg-{g}"><h3 class="tg-tit" id="tg-{g}">{e(n)}</h3>'
@@ -1866,9 +1866,15 @@ _datos_destacados = (f'<div class="conmutador dd-grupos" role="group" aria-label
 # Provincias: las 24 jurisdicciones con su bandera, cada una a su perfil. Es también la forma de llegar con el teclado a lo que muestra
 # el mapa de la portada, que el teclado saltea. Sin bajada desde el 10 de noviembre de 2026 (pedido del autor, como Historias y Herramientas):
 # Departamentos y Ordenar las 24 están en el menú Provincias y en el pie
-_provincias_home = ('<ul class="prov-home">'
-                    + "".join(f'<li><a href="{PAG_PROV[c]}"><img class="bandera" src="datos/banderas/{c}.png" alt="" width="24" height="16" '
-                              f'loading="lazy" decoding="async">{e(NOMBRE_PROV[c])}</a></li>' for c in _PROVS) + "</ul>")
+# Desde el 2 de diciembre de 2026 (decisión del autor, modelo 3 de la revisión de la portada) por región, con los nombres y el orden del menú
+# Provincias (REGIONES): cada región en su panel, en las cuatro columnas de la portada, con Noreste y Cuyo en la tercera
+_REG_PORTADA = {k: (n, cs) for k, n, cs, _ in REGIONES}
+_prov_home_li = lambda c: (f'<li><a href="{PAG_PROV[c]}"><img class="bandera" src="datos/banderas/{c}.png" alt="" width="24" height="16" '
+                           f'loading="lazy" decoding="async">{e(NOMBRE_PROV[c])}</a></li>')
+_prov_home_reg = lambda k: (f'<section class="prov-reg" aria-labelledby="pr-{k}"><h3 class="prov-reg-tit" id="pr-{k}">{e(_REG_PORTADA[k][0])}</h3>'
+                            '<ul class="prov-reg-lista">' + "".join(_prov_home_li(c) for c in _REG_PORTADA[k][1]) + "</ul></section>")
+_provincias_home = ('<div class="prov-home">' + "".join('<div class="prov-col">' + "".join(_prov_home_reg(k) for k in col) + "</div>"
+                                                     for col in (["pampeana"], ["noroeste"], ["noreste", "cuyo"], ["patagonia"])) + "</div>")
 # Historias con datos: los tres artículos los agrega datina.js (el de la relación más marcada primero, regla aprobada el 5 de octubre de
 # 2026) antes de las piezas del Laboratorio con página propia, que escribe el constructor
 _historias_home = "".join(f'<a class="tarjeta art-card" href="{i}"><span class="art-ico">{icono_svg(ico)}</span><span class="art-txt">'
