@@ -1,0 +1,49 @@
+{
+ "tabla": "maddison_fuentes.csv",
+ "titulo": "¿Cuánto se alejó la Argentina de los países ricos?",
+ "descripcion": "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.",
+ "seccion": "Precios y actividad",
+ "ficha": "https://datina.com.ar/a-paises-ricos",
+ "fuente": "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne",
+ "organismos": [],
+ "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 1950,
+ "anio_hasta": 1950,
+ "filas": 182,
+ "columnas": [
+  {
+   "nombre": "codigo",
+   "tipo": "Código",
+   "valores": "79 códigos (3 celdas vacías)"
+  },
+  {
+   "nombre": "pais",
+   "tipo": "Texto",
+   "valores": "80 valores distintos"
+  },
+  {
+   "nombre": "periodo",
+   "tipo": "Texto",
+   "valores": "137 valores distintos (3 celdas vacías)"
+  },
+  {
+   "nombre": "fuente",
+   "tipo": "Texto",
+   "valores": "130 valores distintos"
+  },
+  {
+   "nombre": "hoja",
+   "tipo": "Texto",
+   "valores": "Maddison original sources, Sources"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuánto se alejó la Argentina de los países ricos? Con datos de Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne. https://datina.com.ar/a-paises-ricos. Consultado el día de la consulta.",
+ "datos_actualizados": "23/11/2026"
+}

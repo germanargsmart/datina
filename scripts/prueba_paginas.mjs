@@ -658,8 +658,11 @@ if ((await q.eval(`document.querySelectorAll("#gm-provincias a[data-cod]").lengt
 // los nombres de los grupos de Temas llevan a su lugar en la portada, y el último artículo de Historias es el primero de la lista
 const enlacesGrupo = await q.eval(`[...document.querySelectorAll("#gm-temas a.mx-gt-a")].map(a => a.getAttribute("href")).join(",")`);
 if (enlacesGrupo !== "./#tg-personas,./#tg-economia,./#tg-estado,./#tg-territorio") problemas.push(`trabajo.html: los grupos del menú Temas no llevan a la portada (${enlacesGrupo})`);
-const ultimoArt = await q.eval(`[document.querySelector("#gm-historias .mx-tarj-art")?.getAttribute("href"), document.querySelector("#gm-historias .mx-caja:nth-child(3) .mx-lista a")?.getAttribute("href"), document.querySelectorAll("#gm-historias .mx-tarj-art .mx-graf circle").length].join("|")`);
-if (!/^(a-[\w-]+)\|\1\|24$/.test(ultimoArt)) problemas.push(`trabajo.html: la tarjeta de Historias no es el último artículo con sus 24 jurisdicciones (${ultimoArt})`);
+// el gráfico es el que declara el artículo en MINI_ART (03): las 24 jurisdicciones o, desde el 1 de diciembre de 2026, una serie por año con su línea
+const ultimoArt = await q.eval(`(() => { const g = document.querySelector("#gm-historias .mx-tarj-art .mx-graf");
+  const graf = !g ? "sin gráfico" : g.classList.contains("mx-serie") ? (g.querySelector("path.lin") ? "serie" : "serie sin línea") : g.querySelectorAll("circle").length;
+  return [document.querySelector("#gm-historias .mx-tarj-art")?.getAttribute("href"), document.querySelector("#gm-historias .mx-caja:nth-child(3) .mx-lista a")?.getAttribute("href"), graf].join("|"); })()`);
+if (!/^(a-[\w-]+)\|\1\|(24|serie)$/.test(ultimoArt)) problemas.push(`trabajo.html: la tarjeta de Historias no es el último artículo con su gráfico (las 24 jurisdicciones o su serie) (${ultimoArt})`);
 await tecla("Escape");
 await q.ir(B + "trabajo.html", 1000);
 // El buscador de la lupa (Fase 2, paso 3): las flechas marcan una opción sin sacar el foco del campo y Enter la abre. Sin coincidencias,
