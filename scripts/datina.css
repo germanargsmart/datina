@@ -827,7 +827,7 @@ html:not(.js) .busca-portada{display:none}
    datina.js: se reserva el alto medido en cada ancho, para que la portada casi no salte cuando llegan */
 .destacados{position:relative}
 .dest-carrusel{display:flex;flex-direction:column}
-.destacados-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--e-4)) / 4);grid-template-rows:repeat(4,auto);column-gap:var(--e-4);min-height:384px;margin-top:var(--e-3);
+.destacados-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--e-4)) / 4);grid-template-rows:repeat(4,auto);column-gap:var(--e-4);min-height:312px;margin-top:var(--e-3);
   overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .destacados-grid::-webkit-scrollbar{display:none}
 .destacado{grid-row:span 4;display:grid;grid-template-rows:subgrid;gap:0;padding:var(--e-4)}
@@ -855,23 +855,22 @@ html:not(.js) .dest-control{display:none}
 .dest-punto:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
 @media (hover:hover) and (pointer:fine){.dest-punto:not([aria-current="true"]):hover::before{background:var(--celeste)}}
 .dest-cuenta{display:none;font-size:var(--t-2);color:var(--muted);white-space:nowrap}
-/* las alturas reservadas, medidas el 10 de noviembre de 2026 con los doce datos y otra vez el 27 de noviembre de 2026 con las tarjetas nuevas (con los 16 píxeles de la sombra), en el ancho de los aparatos de cada tramo: 1280 a 1920, 1180, 1024, 950,
-   768 y 820, 744, 390 y 412, 360 */
-@media (max-width:1180px){.destacados-grid{grid-auto-columns:calc((100% - 2 * var(--e-4)) / 3);min-height:366px}.destacado:nth-child(4n+1){scroll-snap-align:none}.destacado:nth-child(3n+1){scroll-snap-align:start}}
-@media (max-width:1080px){.destacados-grid{min-height:366px}}
-@media (max-width:1000px){.destacados-grid{grid-auto-columns:calc((100% - 2 * var(--e-3)) / 3);column-gap:var(--e-3)}.destacado{padding:var(--e-3) var(--e-4) var(--e-4)}.destacados-grid{min-height:362px}}
-@media (max-width:900px){.destacados-grid{min-height:421px}}
+/* las alturas reservadas: la mayor de cada tramo de ancho, con una provincia elegida (que suma una fila). Medidas otra vez el 2 de diciembre de 2026
+   con las tarjetas grises chicas del modelo 3: 312 desde 1181 píxeles, 294 de 1001 a 1180, 312 de 901 a 1000, 350 de 761 a 900, 294 en el celular y
+   331 hasta 360. Con más alto, las tarjetas se estiran y dejan aire adentro */
+@media (max-width:1180px){.destacados-grid{grid-auto-columns:calc((100% - 2 * var(--e-4)) / 3);min-height:294px}.destacado:nth-child(4n+1){scroll-snap-align:none}.destacado:nth-child(3n+1){scroll-snap-align:start}}
+@media (max-width:1000px){.destacados-grid{grid-auto-columns:calc((100% - 2 * var(--e-3)) / 3);column-gap:var(--e-3)}.destacado{padding:var(--e-3) var(--e-4) var(--e-4)}.destacados-grid{min-height:312px}}
+@media (max-width:900px){.destacados-grid{min-height:350px}}
 /* en el celular, de a uno, con el siguiente asomando, y los controles debajo: "1 de 12", porque doce redondeles no entran */
 @media (max-width:760px){
-  .destacados-grid{order:1;grid-auto-columns:84%;column-gap:var(--e-3);min-height:302px;margin-right:calc(-1 * var(--margen))}
+  .destacados-grid{order:1;grid-auto-columns:84%;column-gap:var(--e-3);min-height:294px;margin-right:calc(-1 * var(--margen))}
   .destacado:nth-child(n){scroll-snap-align:start}
   .dest-control{position:static;order:2;justify-content:space-between;margin-top:var(--e-3);padding-top:var(--e-3);border-top:1px solid var(--borde)}
   .dest-puntos{display:none}
   .dest-cuenta{display:block}
   .dest-control .boton.chico{padding:var(--e-1) var(--e-3)}
 }
-@media (max-width:430px){.destacados-grid{min-height:360px}}
-@media (max-width:360px){.destacados-grid{min-height:360px}}
+@media (max-width:360px){.destacados-grid{min-height:331px}}
 @media print{.destacados-grid{display:block;overflow:visible;min-height:0}.dest-control{display:none}.destacado{display:block;break-inside:avoid;margin-bottom:var(--e-4)}}
 /* Desde el 16 de noviembre de 2026 (pedido del autor, después de ver las cuatro columnas del 15: "dejalo en formato carrusel como estaba, solo agregá la
    card y el formato") el carrusel vuelve, con la tarjeta del 15: blanca con un hilo en lugar del gris suave, la cifra con el color de su grupo, sin la línea
@@ -913,6 +912,20 @@ html:not(.js) .dest-control{display:none}
 .c-fila-n{min-width:0;font-weight:500;line-height:1.25;color:var(--ink)}
 .c-fila-x{font-weight:600;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
 .c-fila-b{grid-column:2/-1;height:4px;border-radius:2px;background:var(--superficie-2);overflow:hidden}
+/* Datos destacados en gris y más chicas (2 de diciembre de 2026, decisión del autor, modelo 3 de la revisión de la portada): el gris de los demás
+   paneles, sin borde ni sombra, sin el nombre del grupo (lo dicen el color de la cifra y su lugar en la tanda), menos relleno, la pregunta en 15 y la
+   cifra en 24. El emoji va en un círculo blanco y las barras sobre blanco. Hasta ese día, la tarjeta blanca con borde y sombra del 27 de noviembre */
+.tarjeta.destacado{background:var(--superficie-2);border-color:transparent;box-shadow:none;padding:var(--e-3) var(--e-4)}
+@media (hover:hover) and (pointer:fine){.tarjeta.destacado:hover{background:var(--superficie-3);border-color:transparent;box-shadow:none}}
+.destacado .c-lab{display:none}
+.destacado .c-preg{margin:0 0 var(--e-3);font-size:var(--t-3)}
+.destacado .c-num{font-size:var(--t-6);gap:var(--e-2)}
+.destacado .c-ico{width:30px;height:30px;background:var(--bg)}
+.destacado .c-ico svg{stroke:var(--bg)}
+.destacado .c-txt{margin:var(--e-1) 0 var(--e-3)}
+.destacado .c-rango{padding-top:var(--e-2);border-top-color:var(--bg)}
+.destacado .c-rango.con-filas{gap:var(--e-1)}
+.destacado .c-fila-b,.destacado .c-fila-e{background:var(--bg)}
 .c-fila.sin-ico .c-fila-b{grid-column:1/-1}
 .c-fila-b i{display:block;height:100%;min-width:3px;border-radius:2px;background:var(--dg-color)}
 .c-fila.elegida{margin:0 calc(-1 * var(--e-1));padding:2px var(--e-1);border-radius:var(--r-control);background:var(--celeste-velo)}
@@ -965,22 +978,31 @@ html:not(.js) .dest-control{display:none}
 @media (min-width:761px){.dd-grilla{grid-auto-rows:1fr}}
 @media (max-width:760px){.dd-grilla{grid-template-columns:1fr}.dd-dato .c-txt{min-height:0}}
 @media print{.dd-grupos{display:none}.dd-grupo[hidden]{display:block}.dd-dato{break-inside:avoid}.dd-mini{opacity:1}}
-/* Provincias en la portada: las 24 jurisdicciones con su bandera */
-.prov-home{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--e-1) var(--e-4);margin:0;padding:0;list-style:none}
-@media (max-width:1080px){.prov-home{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:760px){.prov-home{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--e-3)}}
-.prov-home a{display:flex;align-items:center;gap:var(--e-2);min-height:44px;padding:0 var(--e-2);border-radius:var(--r-control);color:var(--azul);text-decoration:none}
-/* un nombre largo ("Santiago del Estero", "Tierra del Fuego") va en dos renglones parejos sin agrandar su fila (1 de diciembre de 2026): con el
-   interlineado del texto, dos renglones medían más que los 44 píxeles de las otras */
-.prov-home a{line-height:var(--i-tarjeta);text-wrap:balance}
-.prov-home a:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
-@media (hover:hover) and (pointer:fine){.prov-home a:hover{background:var(--superficie-2)}}
+/* Provincias en la portada: las 24 jurisdicciones con su bandera, por región (2 de diciembre de 2026, decisión del autor, modelo 3 de la revisión de la
+   portada): las regiones, los nombres y el orden del menú Provincias (REGIONES en 03), cada región en su panel gris, en las cuatro columnas de la
+   portada, con Noreste y Cuyo en la tercera. Hasta ese día, una lista de seis columnas en orden alfabético */
+/* balanceadas (2 de diciembre de 2026, pedido del autor): las columnas de una fila miden lo mismo y, en la que tiene dos regiones, la de abajo se
+   estira hasta el final. Los nombres en azul hondo: el azul daba 4,37 a 1 sobre el gris */
+.prov-home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e-4);align-items:stretch}
+.prov-col{display:flex;flex-direction:column;gap:var(--e-4)}
+.prov-col .prov-reg:last-child{flex:1 1 auto}
+.prov-reg{background:var(--superficie-2);border-radius:var(--r-tarjeta);padding:var(--e-4)}
+.prov-reg-tit{margin:0 0 var(--e-1);font-size:var(--t-5);line-height:1.2;font-weight:600;color:var(--azul-hondo)}
+.prov-reg-lista{margin:0;padding:0;list-style:none}
+/* un nombre largo ("Santiago del Estero", "Tierra del Fuego") va en dos renglones parejos sin agrandar su renglón */
+.prov-reg-lista a{display:flex;align-items:center;gap:var(--e-2);min-height:36px;padding:0 var(--e-2);margin:0 calc(-1 * var(--e-2));border-radius:var(--r-control);
+  color:var(--azul-hondo);text-decoration:none;line-height:var(--i-tarjeta);text-wrap:balance}
+.prov-reg-lista a:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){.prov-reg-lista a:hover{background:var(--superficie-3)}}
+@media (max-width:1079px){.prov-home{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* en el celular, cada región con sus provincias en dos columnas, y el renglón de 44 para el dedo, como era la lista */
+@media (max-width:640px){.prov-home{grid-template-columns:1fr;gap:var(--e-3)}.prov-col{gap:var(--e-3)}.prov-reg-lista{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--e-4)}
+  .prov-reg-lista a{min-height:44px}}
 /* Historias con datos: los enlaces a todos los artículos, el Laboratorio y Curiosidades, debajo de las tarjetas */
 .hist-mas{display:flex;flex-wrap:wrap;gap:var(--e-3);margin:var(--e-6) 0 0}
 /* en el celular los botones llenan cada renglón: "Curiosidades" quedaba sola y corta debajo de los otros dos (1 de diciembre de 2026) */
 @media (max-width:760px){.hist-mas .boton{flex:1 1 auto}}
 /* en la portada, el rótulo de una categoría cuya entrada se llama distinto (Economía: Precios y actividad) */
-.tg-cat{color:var(--muted)}
 
 /* el Sol de Mayo chico de "Seguí explorando", que gira al pasar el mouse */
 .sol-ir{width:32px;height:32px;transition:transform var(--dur-4) var(--ease-out)}
@@ -990,6 +1012,11 @@ html:not(.js) .dest-control{display:none}
 .art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));grid-auto-rows:1fr;gap:var(--e-4)}
 .art-card{display:grid;grid-template-columns:96px 1fr;gap:var(--e-4);align-items:center;padding:var(--e-4)}
 .art-ico{display:grid;place-items:center;width:96px;height:96px;background:#fff;border-radius:var(--r-icono)}
+/* en la portada, el ícono de 64 en su caja (2 de diciembre de 2026, modelo 3 de la revisión de la portada): con 96 la tarjeta pesaba más que los
+   paneles de al lado. En Artículos sigue de 96 */
+.articulos-home .art-card{grid-template-columns:64px minmax(0,1fr)}
+.articulos-home .art-ico{width:64px;height:64px}
+.articulos-home .art-ico svg{width:52px;height:52px}
 .art-ico .iso{width:78px;height:78px;--trazo:1.5px}
 .art-txt{display:flex;flex-direction:column;gap:var(--e-2)}
 .art-txt b{font-size:var(--t-4);line-height:var(--i-tarjeta);font-weight:600}
@@ -1018,16 +1045,30 @@ html:not(.js) .dest-control{display:none}
 /* Los temas de la portada (etapa 36): cuatro grupos con sus secciones una debajo de otra y una línea fina entre ellas. Cuatro columnas,
    dos en pantallas medianas y una en el celular. Desde el 10 de octubre de 2026, sin panel gris (el grupo más corto dejaba un panel medio
    vacío): cada grupo es una columna con su nombre sobre una línea, y Curiosidades va debajo de la columna más corta */
-#secciones-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:var(--e-6) var(--e-7)}
+/* las columnas, con la separación de las tarjetas de arriba y de abajo (2 de diciembre de 2026, revisión "bloque contra bloque", decisión del autor):
+   con 32 se corrían hasta 12 píxeles respecto de Datos destacados y Herramientas */
+#secciones-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:var(--e-4)}
 @media (max-width:1079px){#secciones-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){#secciones-grid{grid-template-columns:1fr;gap:var(--e-7)}.tg-col{gap:var(--e-7)}}
-.tg-col{display:flex;flex-direction:column;gap:var(--e-7)}
+@media (max-width:640px){#secciones-grid{grid-template-columns:1fr;gap:var(--e-3)}.tg-col{gap:var(--e-3)}}
+.tg-col{display:flex;flex-direction:column;gap:var(--e-4)}
 /* sin la raya azul arriba de cada grupo desde el 16 de noviembre de 2026 (pedido del autor: "sin línea, pero que tenga un espacio definido"): del título del
    bloque a los grupos van 24 píxeles (el margen de la grilla, que se junta con los 8 del título), del nombre del grupo a su primer tema 8, y en el celular, entre un grupo y el
    siguiente, 32 en lugar de 24, porque ya no hay una raya que los separe */
 .tg{padding-top:0;border-top:0}
+/* cada grupo en un panel gris (2 de diciembre de 2026, decisión del autor, modelo 3 de la revisión de la portada: en la portada, el gris es lo que se
+   toca). El 10 de octubre se habían sacado porque el grupo más corto dejaba un panel medio vacío: desde el 2 de diciembre los de una misma fila
+   miden lo mismo (abajo), y el más corto queda con aire al pie, que es lo que eligió el autor */
+#secciones .tg{background:var(--superficie-2);border-radius:var(--r-tarjeta);padding:var(--e-4)}
+/* balanceados (pedido del autor del 2 de diciembre de 2026: "que todas las cards queden perfectamente balanceadas"): los paneles de una fila miden
+   lo mismo, el del grupo más largo, y el nombre del grupo en azul hondo, porque el azul daba 4,37 a 1 sobre el gris (lo mismo que en Herramientas
+   el 23 de noviembre) */
+#secciones-grid{align-items:stretch}
+#secciones .tg{flex:1 1 auto}
+#secciones .tg-tit{color:var(--azul-hondo)}
+#secciones .tg-item+.tg-item{border-top-color:var(--bg)}
 #secciones-grid{margin-top:var(--e-6)}
-/* Jerarquía (pedido del autor, noviembre de 2026): primero se leen los cuatro grupos y después sus temas, más chicos, sin negrita y en gris. Hasta
+/* Jerarquía (pedido del autor, noviembre de 2026): primero se leen los cuatro grupos y después sus temas, más chicos, sin negrita y en gris (desde
+   el 2 de diciembre de 2026, en negro y medio: ver .tg-txt b). Hasta
    entonces era al revés: el grupo en letra mono de 11 píxeles y el tema en condensada de 24, en celeste. El bloque también se achicó */
 .tg-tit{margin:0 0 var(--e-2);font-size:var(--t-5);line-height:1.2;font-weight:600;color:var(--azul)}
 .tg-lista{margin:0;padding:0;list-style:none}
@@ -1043,25 +1084,27 @@ html:not(.js) .dest-control{display:none}
 .tg-link:focus-visible::after{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
 .tg-ico{width:32px;height:32px;color:var(--azul);--trazo:1.2px}
 .tg-txt{display:flex;flex-direction:column;gap:2px}
-.tg-txt b{font-size:var(--t-3);line-height:1.25;font-weight:400;color:var(--muted)}
+/* el nombre del tema en negro y un punto más firme (2 de diciembre de 2026, decisión del autor): en gris y sin peso no se distinguía de su
+   pregunta. Sigue más liviano que el nombre del grupo */
+.tg-txt b{font-size:var(--t-3);line-height:1.25;font-weight:500;color:var(--ink)}
 .tg-preg{font-size:var(--t-2);line-height:var(--i-chico);color:var(--muted);text-wrap:pretty}
-.tg-subs{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-3);margin:calc(-1 * var(--e-1)) 0 var(--e-2) calc(32px + var(--e-3));font-size:var(--t-2)}
-/* el área que se toca llega a 24 píxeles de alto (WCAG 2.5.8, 23 de noviembre de 2026, aprobado por el autor): el relleno se compensa con el margen
-   y los renglones van 2 píxeles más separados, para que un enlace no tape al de abajo */
-.tg-subs a{position:relative;padding-block:2px;margin-block:-2px;color:var(--azul);text-decoration:underline;text-decoration-color:var(--celeste);text-underline-offset:3px}
 @media (hover:hover) and (pointer:fine){
   .tg-item:hover::before{background:var(--superficie-3)}
   .tg-item:hover .tg-ico{transform:translateY(-2px) rotate(-4deg)}
-  .tg-subs a:hover{text-decoration-color:var(--azul)}
 }
 .tg-ico{transition:transform var(--dur-4) var(--ease-out)}
 @media (prefers-reduced-motion:reduce){.tg-item:hover .tg-ico{transform:none}}
-/* herramientas: todas en una fila en la computadora (pedido del autor, 22/10/2026: eran cinco, desde la Fase 2 son seis), de a tres o de
-   a dos en pantallas medianas y una debajo de la otra en el celular. Las filas se reparten parejas (datina.js, "Grillas parejas") */
-#herramientas-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-@media (max-width:1079px){#herramientas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){#herramientas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){#herramientas-grid{grid-template-columns:1fr}}
+/* herramientas en tarjetas grises chicas (2 de diciembre de 2026, decisión del autor, modelo 3 de la revisión de la portada): su ícono de 40 a la
+   izquierda, el nombre y la pregunta, sin el rótulo "Herramienta". Cuatro columnas, dos desde 1079 y una desde 640, como Explorá, y las filas parejas
+   (datina.js, "Grillas parejas"). Hasta ese día, el nombre en condensada de 28 debajo del ícono, de a cuatro, y de a tres en la tableta (3 + 3 + 2) */
+#herramientas-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--e-4)}
+#herramientas-grid .herr{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;gap:2px var(--e-3);align-content:center;padding:var(--e-4)}
+#herramientas-grid .sec-ico{grid-row:1 / 3;align-self:center;width:40px;height:40px;margin:0}
+#herramientas-grid .sec-tipo{display:none}
+#herramientas-grid .herr b{grid-column:2;font:500 var(--t-3)/1.25 var(--f);font-variation-settings:normal;color:var(--ink)}
+#herramientas-grid .sec-preg{grid-column:2;font-size:var(--t-2);line-height:var(--i-chico);color:var(--muted)}
+@media (max-width:1079px){#herramientas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){#herramientas-grid{grid-template-columns:1fr;gap:var(--e-3)}}
 /* Historias con datos en la portada (Fase 2, paso 2): tres artículos y la pieza de la Corte Suprema, en dos columnas, o una en el celular
    (nunca una sola tarjeta en la última fila) */
 #art-grid-home{grid-template-columns:repeat(2,minmax(0,1fr))}
