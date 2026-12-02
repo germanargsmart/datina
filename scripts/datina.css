@@ -1018,7 +1018,9 @@ html:not(.js) .dest-control{display:none}
 /* Los temas de la portada (etapa 36): cuatro grupos con sus secciones una debajo de otra y una línea fina entre ellas. Cuatro columnas,
    dos en pantallas medianas y una en el celular. Desde el 10 de octubre de 2026, sin panel gris (el grupo más corto dejaba un panel medio
    vacío): cada grupo es una columna con su nombre sobre una línea, y Curiosidades va debajo de la columna más corta */
-#secciones-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:var(--e-6) var(--e-7)}
+/* las columnas, con la separación de las tarjetas de arriba y de abajo (2 de diciembre de 2026, revisión "bloque contra bloque", decisión del autor):
+   con 32 se corrían hasta 12 píxeles respecto de Datos destacados y Herramientas */
+#secciones-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:var(--e-6) var(--e-4)}
 @media (max-width:1079px){#secciones-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){#secciones-grid{grid-template-columns:1fr;gap:var(--e-7)}.tg-col{gap:var(--e-7)}}
 .tg-col{display:flex;flex-direction:column;gap:var(--e-7)}
@@ -1027,7 +1029,8 @@ html:not(.js) .dest-control{display:none}
    siguiente, 32 en lugar de 24, porque ya no hay una raya que los separe */
 .tg{padding-top:0;border-top:0}
 #secciones-grid{margin-top:var(--e-6)}
-/* Jerarquía (pedido del autor, noviembre de 2026): primero se leen los cuatro grupos y después sus temas, más chicos, sin negrita y en gris. Hasta
+/* Jerarquía (pedido del autor, noviembre de 2026): primero se leen los cuatro grupos y después sus temas, más chicos, sin negrita y en gris (desde
+   el 2 de diciembre de 2026, en negro y medio: ver .tg-txt b). Hasta
    entonces era al revés: el grupo en letra mono de 11 píxeles y el tema en condensada de 24, en celeste. El bloque también se achicó */
 .tg-tit{margin:0 0 var(--e-2);font-size:var(--t-5);line-height:1.2;font-weight:600;color:var(--azul)}
 .tg-lista{margin:0;padding:0;list-style:none}
@@ -1043,7 +1046,9 @@ html:not(.js) .dest-control{display:none}
 .tg-link:focus-visible::after{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
 .tg-ico{width:32px;height:32px;color:var(--azul);--trazo:1.2px}
 .tg-txt{display:flex;flex-direction:column;gap:2px}
-.tg-txt b{font-size:var(--t-3);line-height:1.25;font-weight:400;color:var(--muted)}
+/* el nombre del tema en negro y un punto más firme (2 de diciembre de 2026, decisión del autor): en gris y sin peso no se distinguía de su
+   pregunta. Sigue más liviano que el nombre del grupo */
+.tg-txt b{font-size:var(--t-3);line-height:1.25;font-weight:500;color:var(--ink)}
 .tg-preg{font-size:var(--t-2);line-height:var(--i-chico);color:var(--muted);text-wrap:pretty}
 .tg-subs{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-3);margin:calc(-1 * var(--e-1)) 0 var(--e-2) calc(32px + var(--e-3));font-size:var(--t-2)}
 /* el área que se toca llega a 24 píxeles de alto (WCAG 2.5.8, 23 de noviembre de 2026, aprobado por el autor): el relleno se compensa con el margen
@@ -1056,12 +1061,26 @@ html:not(.js) .dest-control{display:none}
 }
 .tg-ico{transition:transform var(--dur-4) var(--ease-out)}
 @media (prefers-reduced-motion:reduce){.tg-item:hover .tg-ico{transform:none}}
-/* herramientas: todas en una fila en la computadora (pedido del autor, 22/10/2026: eran cinco, desde la Fase 2 son seis), de a tres o de
-   a dos en pantallas medianas y una debajo de la otra en el celular. Las filas se reparten parejas (datina.js, "Grillas parejas") */
-#herramientas-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-@media (max-width:1079px){#herramientas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){#herramientas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){#herramientas-grid{grid-template-columns:1fr}}
+/* herramientas en renglones, como los temas de Explorá (2 de diciembre de 2026, decisión del autor después de la revisión "bloque contra bloque"):
+   la tarjeta blanca es un dato, la gris una historia y el renglón un lugar al que ir. Sin tarjeta ni rótulo, con su ícono de 32 a la izquierda,
+   el nombre y la pregunta. Cuatro columnas, dos desde 1079 y una desde 640, como Explorá, y las filas parejas (datina.js, "Grillas parejas").
+   Hasta ese día eran tarjetas grises con el nombre en condensada de 28, de a cuatro, y de a tres en la tableta (3 + 3 + 2) */
+#herramientas-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:0 var(--e-4)}
+#herramientas-grid .herr{position:relative;isolation:isolate;display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;gap:2px var(--e-3);
+  align-content:center;padding:var(--e-2) 0;background:none;border:0;border-radius:0}
+#herramientas-grid .herr::before{content:"";position:absolute;inset:0 calc(-1 * var(--e-2));z-index:-1;border-radius:var(--r-control);transition:background-color var(--dur-1) var(--ease-out)}
+#herramientas-grid .herr:nth-child(n+5){border-top:1px solid var(--borde)}
+#herramientas-grid .sec-ico{grid-row:1 / 3;align-self:center;width:32px;height:32px;margin:0;--trazo:1.2px}
+#herramientas-grid .sec-tipo{display:none}
+#herramientas-grid .herr b{grid-column:2;font:500 var(--t-3)/1.25 var(--f);font-variation-settings:normal;color:var(--ink)}
+#herramientas-grid .sec-preg{grid-column:2;font-size:var(--t-2);line-height:var(--i-chico);color:var(--muted)}
+@media (hover:hover) and (pointer:fine){
+  #herramientas-grid .herr:hover{background:none}
+  #herramientas-grid .herr:hover::before{background:var(--superficie-3)}
+  #herramientas-grid .herr:hover .iso{transform:translateY(-2px) rotate(-4deg)}
+}
+@media (max-width:1079px){#herramientas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#herramientas-grid .herr:nth-child(n+3){border-top:1px solid var(--borde)}}
+@media (max-width:640px){#herramientas-grid{grid-template-columns:1fr}#herramientas-grid .herr:nth-child(n+2){border-top:1px solid var(--borde)}}
 /* Historias con datos en la portada (Fase 2, paso 2): tres artículos y la pieza de la Corte Suprema, en dos columnas, o una en el celular
    (nunca una sola tarjeta en la última fila) */
 #art-grid-home{grid-template-columns:repeat(2,minmax(0,1fr))}

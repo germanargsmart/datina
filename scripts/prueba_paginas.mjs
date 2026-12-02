@@ -520,6 +520,16 @@ const temasMal = await q.eval(`[...document.querySelectorAll("#secciones .tg-ite
   const subs = [...i.querySelectorAll(".tg-subs a")].every(a => { const b = a.getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === a; });
   return (f.position !== "absolute" || !alBorde) ? t + ": el enlace no cubre el tema" : !subs ? t + ": un subtema no se puede tocar" : ""; }).filter(Boolean).join(", ")`);
 if (temasMal) problemas.push(`index.html: ${temasMal}`);
+// una sola grilla en la portada (2 de diciembre de 2026, revisión "bloque contra bloque", decisión del autor): Explorá y Herramientas empiezan sus
+// columnas donde las tarjetas de los datos destacados, y Herramientas va en renglones, sin fondo de tarjeta ni rótulo
+const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width).map(e => Math.round(e.getBoundingClientRect().left)))].filter(x => x >= 0).sort((a, b) => a - b);
+  const d = L(".destacado").slice(0, 4).join(","), e = L("#secciones .tg").join(","), h = L("#herramientas-grid .herr").join(","), herr = [...document.querySelectorAll("#herramientas-grid .herr")], mal = [];
+  if (e !== d) mal.push("Explorá en " + e + " y los datos destacados en " + d);
+  if (h !== d) mal.push("Herramientas en " + h + " y los datos destacados en " + d);
+  if (herr.some(a => getComputedStyle(a).backgroundColor !== "rgba(0, 0, 0, 0)")) mal.push("Herramientas con fondo de tarjeta");
+  if (herr.some(a => { const t = a.querySelector(".sec-tipo"); return t && getComputedStyle(t).display !== "none"; })) mal.push("Herramientas con el rótulo");
+  return mal.join(", "); })()`);
+if (grilla) problemas.push(`index.html en 1280 píxeles: ${grilla}`);
 await q.eval("scrollTo(0, 0)");
 // la bajada de cada artículo va en su tarjeta solo en la lista de Artículos, no en la portada (paso 4)
 if (await q.eval(`document.querySelectorAll("#art-grid-home .art-dek").length`)) problemas.push("index.html: las tarjetas de artículos llevan bajada (va solo en Artículos)");
