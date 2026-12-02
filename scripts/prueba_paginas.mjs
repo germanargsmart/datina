@@ -530,6 +530,21 @@ const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.qu
   const pc = L(".prov-home .prov-col").join(","), regs = document.querySelectorAll(".prov-home .prov-reg").length, enl = document.querySelectorAll(".prov-home .prov-reg a[href]").length;
   if (pc !== d) mal.push("Provincias en " + pc + " y los datos destacados en " + d);
   if (regs !== 5 || enl !== 24) mal.push("Provincias con " + regs + " regiones y " + enl + " enlaces");
+  // tarjetas balanceadas (pedido del autor del 2 de diciembre de 2026): en cada bloque, las de una misma fila miden lo mismo (2 píxeles de margen),
+  // y en Provincias la región de abajo de cada columna llega hasta el final
+  const fila = sel => { const g = {}; [...document.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width && r.left >= 0 && r.right <= innerWidth)
+    .forEach(r => { const t = Math.round(r.top + scrollY); (g[t] = g[t] || []).push(r.height); }); return Object.values(g).some(hs => Math.max(...hs) - Math.min(...hs) > 2); };
+  for (const [n, sel] of [["Datos destacados", ".destacado"], ["Explorá", "#secciones .tg"], ["Provincias", ".prov-home .prov-col"], ["Historias", "#art-grid-home .art-card"], ["Herramientas", "#herramientas-grid .herr"]])
+    if (fila(sel)) mal.push(n + " con tarjetas de distinto alto en una fila");
+  if ([...document.querySelectorAll(".prov-home .prov-col")].some(c => Math.abs(c.lastElementChild.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom) > 1))
+    mal.push("Provincias con una región que no llega al final de su columna");
+  // el texto sobre el gris de los paneles, con 4,5 a 1 de contraste (el azul daba 4,37: los nombres van en azul hondo)
+  const lum = c => c.match(/[\\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+  const fondoDe = e => { for (let x = e; x; x = x.parentElement) { const f = getComputedStyle(x).backgroundColor; if (f !== "rgba(0, 0, 0, 0)") return f; } return "rgb(255, 255, 255)"; };
+  const bajos = [...document.querySelectorAll("#secciones .tg *, .prov-home *, #herramientas-grid *, #art-grid-home *, .destacado *")]
+    .filter(e => e.getBoundingClientRect().width && [...e.childNodes].some(t => t.nodeType === 3 && t.textContent.trim()))
+    .filter(e => { const cs = getComputedStyle(e); if (parseFloat(cs.fontSize) >= 24) return false; const a = lum(cs.color), b = lum(fondoDe(e)); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 4.5; });
+  if (bajos.length) mal.push("texto con poco contraste sobre el gris: " + [...new Set(bajos.map(e => e.getAttribute("class") || e.tagName))].slice(0, 4).join(", "));
   if (herr.some(a => { const t = a.querySelector(".sec-tipo"); return t && getComputedStyle(t).display !== "none"; })) mal.push("Herramientas con el rótulo");
   // sin subtemas en Explorá (pedido del autor del 2 de diciembre de 2026): siguen en los menús y en el pie
   if (document.querySelector("#secciones .tg-subs, #secciones .tg-item a + a")) mal.push("Explorá con subtemas");
