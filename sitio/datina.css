@@ -293,6 +293,11 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .mas-flecha{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-2) var(--ease-out)}
 .menu-btn[aria-expanded="true"] .mas-flecha{transform:rotate(180deg)}
 .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+/* el foco de la lupa, la provincia elegida y el idioma sobre la barra azul (1 de diciembre de 2026, revisión de la portada): el anillo celeste no se
+   veía sobre el azul. Blanco, como el de los menús, y fijo: va afuera del control, sobre la barra, y la lupa abierta cambia su texto a azul.
+   Los dos botones de la provincia van adentro de su recuadro, que recorta lo que sale */
+.barra:not(.clara) :is(.lupa-btn,.chip-prov,.chip-borrar,.idioma-btn):focus-visible{outline-color:#fff}
+.chip-prov:focus-visible,.chip-borrar:focus-visible{outline-offset:-3px}
 .lupa-btn .ico{width:19px;height:19px}
 .chip-borrar .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .lupa-btn:active{transform:scale(.97)}
@@ -322,7 +327,8 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .chip-txt{display:none}
 .barra.clara .prov-chip{color:var(--azul);border-color:var(--azul)}
 .barra.clara .chip-borrar{border-left-color:var(--borde-claro)}
-@media (min-width:1320px){.chip-txt{display:inline}}
+/* "Ver todo el país" queda solo como nombre del botón (su title), también desde 1320 píxeles (1 de diciembre de 2026, revisión de la portada): con la
+   lupa como campo, la barra no pasa de 1180 de ancho, y el texto iba en dos renglones y cortaba el nombre de la provincia ("Neuq…") */
 /* Menús de la barra (rediseño de la navegación, 28 de noviembre de 2026, pedido del autor: cada parte con la forma que le corresponde).
    Cuatro paneles: Temas en cuatro columnas con una línea fina entre ellas y un pie con Datos destacados, Provincias con un campo que
    filtra y las 24 jurisdicciones en orden alfabético, Historias con sus tres partes y un artículo destacado, y Herramientas en tarjetas
@@ -649,9 +655,10 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .atajos{display:flex;flex-wrap:wrap;gap:var(--e-3)}
 /* cifras del sitio: texto simple, no se tocan */
 /* información secundaria: más chica y más tenue que los botones (octubre de 2026) */
-.estado{margin:var(--e-4) 0 0;font:400 var(--t-1)/1.5 var(--mono);letter-spacing:.04em;color:#fff}
-.estado span{white-space:nowrap}
-.estado span+span{margin-left:var(--e-1);padding-left:var(--e-3);border-left:1px solid rgba(255,255,255,.55)}
+/* la raya va antes de cada cifra y la primera de cada renglón queda afuera, recortada (1 de diciembre de 2026: en 768 y 320 píxeles el segundo
+   renglón empezaba con la raya). El margen negativo deja el texto donde estaba */
+.estado{display:flex;flex-wrap:wrap;overflow:hidden;margin:var(--e-4) 0 0 calc(-1 * var(--e-3));font:400 var(--t-1)/1.5 var(--mono);letter-spacing:.04em;color:#fff}
+.estado span{white-space:nowrap;margin:0 calc(var(--e-3) + 1px) 0 -1px;padding-left:var(--e-3);border-left:1px solid rgba(255,255,255,.55)}
 /* "Elegí tu provincia" y el buscador en una fila. El buscador (pedido del autor, noviembre de 2026; antes, un campo blanco a lo ancho, que
    cortaba la vista del mapa) es compacto hasta que se hace clic o se llega con el teclado, y entonces se abre con el texto de ayuda. Donde
    no entra al lado del botón, se abre encima de la fila: nada se mueve. Sin JavaScript el buscador no se ve */
@@ -659,6 +666,12 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .busca-portada{position:relative;flex:none;width:124px;height:44px;transition:width var(--dur-3) var(--ease-out)}
 .busca-portada.abierta{width:310px}
 @media (max-width:1199px){.busca-portada.abierta{position:absolute;inset:0;z-index:1;width:auto}}
+/* un solo buscador a la vista (1 de diciembre de 2026, decisión del autor después de la revisión de la portada): desde 1081 píxeles la lupa de la
+   barra ya es un campo, justo arriba, y este no se ve. Más angosto la barra muestra solo la lupa, y este sigue */
+@media (min-width:1081px){.busca-portada{display:none}}
+/* "Elegí tu provincia" en un renglón (1 de diciembre de 2026): hasta 360 píxeles no entraban los dos en la fila, y el buscador queda solo con la lupa */
+.atajos .boton{white-space:nowrap}
+@media (max-width:360px){.busca-portada:not(.abierta){width:44px}.busca-rotulo{display:none}}
 /* entra sin moverse, solo con opacidad: un elemento con una animación de transform es la referencia de lo fijo que lleva adentro, y la
    lista de resultados quedaba corrida y recortada por la portada */
 .portada-texto>.portada-acciones{z-index:2;animation-name:aparece-quieto}
@@ -709,7 +722,9 @@ html:not(.js) .busca-portada{display:none}
 /* en el celular, un panel fijo abajo de la pantalla: el mapa sigue a la vista */
 /* entre 761 y 1199 píxeles la tarjeta va encima del mapa: más clara y sin borde ni sombra (decisión del autor del 14 de noviembre de 2026, con
    capturas). Sin recuadro el texto no se leería sobre el mapa */
-@media (min-width:761px) and (max-width:1199px){.mapa-tarjeta{border:0;box-shadow:none;background:var(--tarjeta-mapa)}}
+@media (min-width:761px) and (max-width:1199px){.mapa-tarjeta{border:0;box-shadow:none;background:var(--tarjeta-mapa)}
+  /* si no entra en lo azul, que la recorta, se desplaza la lista y el nombre y "Ver perfil completo" quedan a la vista (datina.js le da el alto) */
+  .mapa-tarjeta ul{overflow-y:auto;overscroll-behavior:contain}}
 @media (max-width:760px){.mapa-tarjeta{position:fixed;left:12px;right:12px;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;z-index:30}}
 /* Desde 1200 píxeles, donde hay lugar (pedido del autor, noviembre de 2026), todo va al costado del país y debajo del sol, sobre el azul, sin recuadro: al pasar
    el mouse, el nombre y una descripción, en letra legible (antes, una línea de 11 píxeles abajo del mapa), y al hacer clic, los datos de la
@@ -955,10 +970,15 @@ html:not(.js) .dest-control{display:none}
 @media (max-width:1080px){.prov-home{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){.prov-home{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--e-3)}}
 .prov-home a{display:flex;align-items:center;gap:var(--e-2);min-height:44px;padding:0 var(--e-2);border-radius:var(--r-control);color:var(--azul);text-decoration:none}
+/* un nombre largo ("Santiago del Estero", "Tierra del Fuego") va en dos renglones parejos sin agrandar su fila (1 de diciembre de 2026): con el
+   interlineado del texto, dos renglones medían más que los 44 píxeles de las otras */
+.prov-home a{line-height:var(--i-tarjeta);text-wrap:balance}
 .prov-home a:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
 @media (hover:hover) and (pointer:fine){.prov-home a:hover{background:var(--superficie-2)}}
 /* Historias con datos: los enlaces a todos los artículos, el Laboratorio y Curiosidades, debajo de las tarjetas */
 .hist-mas{display:flex;flex-wrap:wrap;gap:var(--e-3);margin:var(--e-6) 0 0}
+/* en el celular los botones llenan cada renglón: "Curiosidades" quedaba sola y corta debajo de los otros dos (1 de diciembre de 2026) */
+@media (max-width:760px){.hist-mas .boton{flex:1 1 auto}}
 /* en la portada, el rótulo de una categoría cuya entrada se llama distinto (Economía: Precios y actividad) */
 .tg-cat{color:var(--muted)}
 

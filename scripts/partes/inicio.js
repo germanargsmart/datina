@@ -158,11 +158,19 @@ function tarjetaMapa(c) {
     `<ul>${filas}</ul><a class="boton principal chico" href="${urlProv(c)}">${L.perfil}</a>`;
   // desde 1200 píxeles la ubica datina.css, debajo del sol y en lugar de la descripción
   document.getElementById("mapa-lado").hidden = true;
-  if (ZONA_MAPA && innerWidth >= 760 && innerWidth < 1200) { tarjetaM.style.left = `${ZONA_MAPA.der + 20}px`; tarjetaM.style.top = `${Math.max(0, ZONA_MAPA.arr + 40)}px`; }
-  else { tarjetaM.style.left = ""; tarjetaM.style.top = ""; }
+  // entre 761 y 1199 píxeles va encima del mapa, al lado del país (datina.css; hasta 760 es el panel de abajo). La parte azul la recorta: si no
+  // entra a la altura del país, sube, y si igual no entra, su lista se desplaza adentro y el nombre y "Ver perfil completo" quedan a la vista
+  // (1 de diciembre de 2026, revisión de la portada: en una tableta el botón quedaba afuera)
+  const encima = ZONA_MAPA && innerWidth > 760 && innerWidth < 1200, lista = tarjetaM.querySelector("ul");
+  tarjetaM.style.left = encima ? `${ZONA_MAPA.der + 20}px` : ""; tarjetaM.style.top = ""; lista.style.maxHeight = "";
   document.querySelectorAll("#mapa .provs a").forEach(a => a.classList.toggle("tocada", a.dataset.c === c));
   const nueva = !tarjetaM.classList.contains("abierta");
   tarjetaM.classList.add("abierta");
+  if (encima) {
+    const techo = document.querySelector(".portada").getBoundingClientRect().bottom - caja.getBoundingClientRect().top - 12, alto = tarjetaM.offsetHeight;
+    tarjetaM.style.top = `${Math.max(0, Math.min(ZONA_MAPA.arr + 40, techo - alto))}px`;
+    if (alto > techo) lista.style.maxHeight = `${Math.max(96, lista.offsetHeight - (alto - techo))}px`;
+  }
   if (nueva) tarjetaM.animate(REDUCIR ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: "translateY(6px)"}, {opacity: 1, transform: "none"}], {duration: 200, easing: "cubic-bezier(.23,1,.32,1)"});
 }
 function cerrarTarjetaMapa() {
