@@ -528,6 +528,8 @@ const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.qu
   if (h !== d) mal.push("Herramientas en " + h + " y los datos destacados en " + d);
   if (herr.some(a => getComputedStyle(a).backgroundColor !== "rgba(0, 0, 0, 0)")) mal.push("Herramientas con fondo de tarjeta");
   if (herr.some(a => { const t = a.querySelector(".sec-tipo"); return t && getComputedStyle(t).display !== "none"; })) mal.push("Herramientas con el rótulo");
+  // sin subtemas en Explorá (pedido del autor del 2 de diciembre de 2026): siguen en los menús y en el pie
+  if (document.querySelector("#secciones .tg-subs, #secciones .tg-item a + a")) mal.push("Explorá con subtemas");
   return mal.join(", "); })()`);
 if (grilla) problemas.push(`index.html en 1280 píxeles: ${grilla}`);
 await q.eval("scrollTo(0, 0)");

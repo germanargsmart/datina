@@ -1757,8 +1757,9 @@ _LUPA_ICO = ('<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hi
 _menu = (f'<button type="button" class="menu-buscar" data-abre-lupa>{_LUPA_ICO}<span>Buscar datos, temas, provincias</span></button>'
          + "".join(f'<details class="menu-parte" name="mp-partes"><summary>{e(n)}{_FLECHA}</summary><div class="menu-parte-cont">{contenido_menu(m, "mp")}</div></details>'
                    for m, n in _PARTES))
-# Los temas de la portada (etapa 36): cada grupo con sus secciones (ícono, nombre y pregunta corta), y debajo de una categoría sus otras
-# secciones. Desde la etapa 39 los escribe el constructor: van justo debajo de lo azul y, si los pusiera datina.js al llegar, Artículos saltaba
+# Los temas de la portada (etapa 36): cada grupo con sus secciones (ícono, nombre y pregunta corta). Hasta el 2 de diciembre de 2026, debajo de
+# una categoría iban sus otras secciones (Migraciones, Sector privado, Petróleo y gas...): ese día el autor pidió sacarlas de la portada, y siguen
+# en los menús, en el pie y en la fila de su categoría. Desde la etapa 39 los escribe el constructor: van justo debajo de lo azul y, si los pusiera datina.js al llegar, Artículos saltaba
 # hacia abajo. Cada grupo es una columna (hasta el 11 de octubre de 2026, "Y además" iba debajo del grupo con menos secciones)
 _SEC = {s[0]: s for s in SECCIONES}
 
@@ -1767,12 +1768,11 @@ def _tema_portada(it):
     nom, subs = it if isinstance(it, tuple) else (None, [it])
     s = _SEC[subs[0]]
     ico = icono_svg(SEC_ICONO[s[0]]).replace('class="iso ', 'class="iso tg-ico ', 1)
-    # Fase 2, paso 2: si la entrada de la categoría no se llama como ella (Economía: Precios y actividad), la tarjeta lleva el nombre de su
-    # página y la categoría queda como rótulo de las demás, como en los menús
-    cat = f'<span class="tg-cat">{e(nom)}:</span> ' if nom and nom != s[1] else ""
-    otras = ('<p class="tg-subs">' + cat + "".join(f'<a href="{url_pagina(x)}">{e(TITULO_DE[x])}</a>' for x in subs[1:]) + "</p>") if len(subs) > 1 else ""
+    # Fase 2, paso 2: si la entrada de la categoría no se llama como ella (Economía: Precios y actividad), el tema lleva el nombre de su
+    # página, como en los menús
+    cat = bool(nom and nom != s[1])
     return (f'<li class="tg-item"><a class="tg-link" href="{url_pagina(s[0])}">{ico}<span class="tg-txt">'
-            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span class="tg-preg">{e(s[7] or s[2])}</span></span></a>{otras}</li>')
+            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span class="tg-preg">{e(s[7] or s[2])}</span></span></a></li>')
 
 
 _grupo_portada = lambda g, n, items: (f'<section class="tg tg-{g}" aria-labelledby="tg-{g}"><h3 class="tg-tit" id="tg-{g}">{e(n)}</h3>'

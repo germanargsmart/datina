@@ -980,7 +980,6 @@ html:not(.js) .dest-control{display:none}
 /* en el celular los botones llenan cada renglón: "Curiosidades" quedaba sola y corta debajo de los otros dos (1 de diciembre de 2026) */
 @media (max-width:760px){.hist-mas .boton{flex:1 1 auto}}
 /* en la portada, el rótulo de una categoría cuya entrada se llama distinto (Economía: Precios y actividad) */
-.tg-cat{color:var(--muted)}
 
 /* el Sol de Mayo chico de "Seguí explorando", que gira al pasar el mouse */
 .sol-ir{width:32px;height:32px;transition:transform var(--dur-4) var(--ease-out)}
@@ -1050,14 +1049,9 @@ html:not(.js) .dest-control{display:none}
    pregunta. Sigue más liviano que el nombre del grupo */
 .tg-txt b{font-size:var(--t-3);line-height:1.25;font-weight:500;color:var(--ink)}
 .tg-preg{font-size:var(--t-2);line-height:var(--i-chico);color:var(--muted);text-wrap:pretty}
-.tg-subs{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-3);margin:calc(-1 * var(--e-1)) 0 var(--e-2) calc(32px + var(--e-3));font-size:var(--t-2)}
-/* el área que se toca llega a 24 píxeles de alto (WCAG 2.5.8, 23 de noviembre de 2026, aprobado por el autor): el relleno se compensa con el margen
-   y los renglones van 2 píxeles más separados, para que un enlace no tape al de abajo */
-.tg-subs a{position:relative;padding-block:2px;margin-block:-2px;color:var(--azul);text-decoration:underline;text-decoration-color:var(--celeste);text-underline-offset:3px}
 @media (hover:hover) and (pointer:fine){
   .tg-item:hover::before{background:var(--superficie-3)}
   .tg-item:hover .tg-ico{transform:translateY(-2px) rotate(-4deg)}
-  .tg-subs a:hover{text-decoration-color:var(--azul)}
 }
 .tg-ico{transition:transform var(--dur-4) var(--ease-out)}
 @media (prefers-reduced-motion:reduce){.tg-item:hover .tg-ico{transform:none}}
