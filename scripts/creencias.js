@@ -229,7 +229,7 @@
       const anios = [...new Set(con.map(r => r[0]))].sort(), v = (t, a) => con.find(r => r[1] === t && r[0] === a);
       const notas = con.filter(r => r[4] && r[1] !== "Argentina").map(r => `${NOMBRE_REG[r[1]] || r[1]} ${r[0]}: ${r[4]}`);
       h += `<h3 class="sd-sub-reg">Las seis regiones del CEIL-CONICET, ${lista(anios.map(String))}</h3><div class="tabla-desliza" tabindex="0" role="region" aria-label="Las regiones del CEIL-CONICET"><table class="sd-tabla-reg"><thead><tr><th scope="col">Región</th>${anios.map(a => `<th scope="col">${a}</th>`).join("")}<th scope="col">Cambio</th></tr></thead><tbody>` +
-        CONICET_REG.map(t => { const a = v(t, anios[0]), b = v(t, ultimo(anios)); return `<tr${t === "Argentina" ? ' class="pais"' : ""}><th scope="row">${NOMBRE_REG[t] || t}</th>${anios.map(x => `<td><b>${v(t, x) ? dec(v(t, x)[3], 1) + "%" : "—"}</b></td>`).join("")}<td><small>${a && b ? masMenos(b[3] - a[3]) : ""}</small></td></tr>`; }).join("") +
+        CONICET_REG.map(t => { const a = v(t, anios[0]), b = v(t, ultimo(anios)); return `<tr${t === "Argentina" ? ' class="pais"' : ""}><th scope="row">${NOMBRE_REG[t] || t}</th>${anios.map(x => `<td><b>${v(t, x) ? dec(v(t, x)[3], 1).replace(/,0$/, "") + "%" : "—"}</b></td>`).join("")}<td><small>${a && b ? masMenos(b[3] - a[3]) : ""}</small></td></tr>`; }).join("") +
         `</tbody></table></div>${notas.length ? `<p class="sd-nota-lado">Aclaraciones del artículo: ${esc(notas.join(" "))}</p>` : ""}<p class="sd-nota-lado">Localidades de 5.000 habitantes o más, sin margen publicado. Sus regiones no son las del INDEC ni las zonas de Pew.</p>`;
     }
     $("mc-reg").innerHTML = h;
@@ -281,7 +281,7 @@
     }
     const filas = seriesDe(E.ind).flatMap(s => serie(s, E.ind).map(r => ({s, ...r})));
     t.innerHTML = `<caption>${esc(nombreInd())}, por encuesta y año</caption><thead><tr><th scope="col">Encuesta</th><th scope="col">Año</th><th scope="col">Porcentaje</th><th scope="col">Margen</th><th scope="col">Aclaración</th></tr></thead><tbody>` +
-      filas.map(r => `<tr><th scope="row">${r.s}</th><td>${r.a}</td><td>${dec(r.v, 1)}%</td><td>${r.m ? "±" + dec(r.m, 1) : ""}</td><td>${esc(r.nota || "")}</td></tr>`).join("") + "</tbody>";
+      filas.map(r => `<tr><th scope="row">${r.s}</th><td>${r.a}</td><td>${dec(r.v, 1).replace(/,0$/, "")}%</td><td>${r.m ? "±" + dec(r.m, 1) : ""}</td><td>${esc(r.nota || "")}</td></tr>`).join("") + "</tbody>";
   }
 
   function pintar() {

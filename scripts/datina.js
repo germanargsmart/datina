@@ -159,8 +159,8 @@ const conTablas = (g, nombres, dibujo) => a => {
 // en inglés, 1,234.5 (docs/roadmap/INGLES.md, regla 4): todo lo que formatea con loc cambia solo
 const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
 const n0 = loc.format(",.0f"), n1 = loc.format(",.1f"), n2 = loc.format(",.2f");
-// sin el ",0" final ("2,0" da "2"), con el decimal de cada idioma
-const sin0 = s => s.replace(IDIOMA === "en" ? /\.0$/ : /,0$/, "");
+// sin el ",0" final ("2,0" y "2,00" dan "2"), con el decimal de cada idioma
+const sin0 = s => s.replace(IDIOMA === "en" ? /\.0+$/ : /,0+$/, "");
 // fuerza de una correlación: una sola escala para todo el sitio (plan de mejora, E5, 27 de octubre de 2026), la que ya usaban los artículos
 // y el voto por provincia. Antes había cinco, y Cruces llamaba "fuerte" a un 0,52 que los artículos llamaban "moderada". Mide el valor que
 // se muestra, con dos decimales y el mismo redondeo que n2: un 0,395 se ve "0,40" y es "moderada". Prueba: scripts/prueba_escala.mjs
@@ -169,7 +169,9 @@ const fuerza = r => { const a = Math.abs(Number(r.toFixed(2))); return a >= .6 ?
 // "Sí, en general" desde 0,40, la nafta desde 0,60 y el turismo pedía las dos relaciones. Con 24 casos, el azar llega a 0,41 una vez de 20
 const RESP = {"fuerte": "Sí.", "moderada": "En parte.", "débil": "Apenas.", "casi nula": "No hay un patrón claro."};
 const respuestaR = r => RESP[fuerza(r)];
-const pct = v => n1(v) + "%";
+// todo porcentaje pasa por acá: un decimal (dos con pct2) y sin el ",0" si es redondo, "10%" y no "10,0%" (pedido del autor del 2 de
+// diciembre de 2026: "para todos y cada uno de los porcentajes")
+const pct = v => sin0(n1(v)) + "%", pct2 = v => sin0(n2(v)) + "%";
 const kbdF = v => v >= 10 ? n0(v) : n1(v);
 // una cifra sobre otra, con un decimal y sin ",0": "2 veces", "2,3 veces"
 const veces = (a, b) => sin0(n1(a / b));
@@ -299,10 +301,10 @@ const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " " + yE(xs[xs.
 const grados = v => (v > 0 ? "+" : "") + n2(v) + " °C";
 const e = R.energia, nac = R.nacimientos, s = R.suicidio, em = R.empleo, mo = R.mortalidad, su = R.sube,
   pz = R.pisa, es = R.escolarizacion, ap = R.aprender, nt = R.naturaleza, tu = R.turismo, ANT = R.antartida;
-const movio = v => `${v < 0 ? "bajaron" : "subieron"} ${n1(Math.abs(v))}%`;
+const movio = v => `${v < 0 ? "bajaron" : "subieron"} ${pct(Math.abs(v))}`;
 const cambio = v => v === 0 ? "no cambió" : `${v < 0 ? "bajó" : "subió"} ${Math.abs(v)} ${Math.abs(v) === 1 ? "punto" : "puntos"}`;
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const signo = v => v < 0 ? `cayó ${n1(Math.abs(v))}%` : `creció ${n1(v)}%`;
+const signo = v => v < 0 ? `cayó ${pct(Math.abs(v))}` : `creció ${pct(v)}`;
 const enLoQueVa = (o, ultimo, que, sube, baja) => o && o.anio > ultimo
   ? ` Entre enero y ${MESES[o.mes - 1]} de ${o.anio}, ${que} ${o.var >= 0 ? sube : baja} ${pct(Math.abs(o.var))} respecto de los mismos meses de ${o.anio - 1}.` : "";
 const EV = R.envejecimiento, PPY = R.poblacion_proy, CM = R.causas_muerte, SX = R.externo, TRN = R.transito, PNZ = R.pobreza_ninez, MJC = R.mujeres_congreso, ENR = R.tarifa_luz;
@@ -1175,7 +1177,7 @@ const LEAD = {
   },
   // subsidios económicos a la energía (etapa 21): la serie oficial de la Secretaría de Hacienda
   subsidios: v => {
-    const pbi = x => n2(x) + "%", y = e.sub_ytd;
+    const pbi = pct2, y = e.sub_ytd;
     const ytd = y ? ` Entre enero y ${MESES[y.mes - 1]} de ${y.anio}, descontada la inflación, sumaron un ${pct(Math.abs(y.var))} ${y.var < 0 ? "menos" : "más"} que en los mismos meses de ${y.anio - 1}.` : "";
     // el año del dato contra el máximo y el mínimo de la serie, sin repetir un año que ya se nombró
     const extremos = (a, maxA, maxV, minA, minV, f) => maxA !== a ? ` El más alto fue el de ${maxA}${maxA === e.sub_ini ? ", el primer año con dato" : ""}, con ${f(maxV)}` +
@@ -1255,7 +1257,7 @@ const TX = {
   // la cifra destacada ya dice lo prestado en el último mes: el texto empieza por cómo se compara con un año antes
   hipotecas: (CN.hip_var != null ? `Descontada la inflación, los créditos hipotecarios UVA de ${CN.hip_mes} fueron ${pct(Math.abs(CN.hip_var))} ` +
     `${CN.hip_var < 0 ? "menos" : "más"} que los del mismo mes del año anterior. ` : "") +
-    `La tasa promedio fue de ${n1(CN.hip_tasa)}% anual más la actualización de la UVA. El mes con más créditos fue ${CN.hip_max_mes}, con ${n0(CN.hip_max)} mil millones en pesos de ${CN.hip_mes}. ` +
+    `La tasa promedio fue de ${pct(CN.hip_tasa)} anual más la actualización de la UVA. El mes con más créditos fue ${CN.hip_max_mes}, con ${n0(CN.hip_max)} mil millones en pesos de ${CN.hip_mes}. ` +
     `En todo ${CN.hip_anio} sumaron ${n0(CN.hip_anual)} mil millones` + (CN.hip_anual_max_anio !== CN.hip_anio ? `, contra ${n0(CN.hip_anual_max)} mil millones en ${CN.hip_anual_max_anio}, el año con más créditos,` : `, el año con más créditos,`) +
     ` y ${n0(CN.hip_anual_min)} mil millones en ${CN.hip_anual_min_anio}, el año con menos.`,
   "obra-publica": LEAD["obra-publica"]("prov"),
@@ -2110,7 +2112,7 @@ function barrasH(el, cfg) {
 
 function pesas(el, cfg) {
   // Dos momentos por provincia: círculo claro = a (antes), círculo lleno = b (después)
-  const {a, b, la, lb} = cfg, vf = cfg.vf || (v => n1(v) + "%");
+  const {a, b, la, lb} = cfg, vf = cfg.vf || pct;
   const data = [...enNombres(cfg.data)].sort((p,q) => d3.descending(p[b], q[b]));
   const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
   const C = lienzo(el, data.length * fila + 34 + (cfg.ref != null ? 12 : 0), {t:24, r:44, b:10, l: angosto ? 118 : 150});
@@ -2896,7 +2898,7 @@ const fOC = k => loc.format(`,.${OC[k].dec}f`);
 const ANIO_DATOS = +R.actualizado.slice(-4), ocdeViejo = k => OC[k].anio < ANIO_DATOS - 3;
 // "de la División de Población...", "del Grupo Interinstitucional...": el organismo que estima cada serie, con su artículo
 const deOrganismo = t => (/^(Grupo|Banco|Programa|Fondo|Sistema|Instituto)\b/.test(t) ? "del " : /^(ONU|Ember)\b/.test(t) ? "de " : "de la ") + t;
-const conUnidad = (k, v) => OC[k].unidad.startsWith("%") ? fOC(k)(v) + OC[k].unidad : `${fOC(k)(v)} ${OC[k].unidad}`;
+const conUnidad = (k, v) => OC[k].unidad.startsWith("%") ? sin0(fOC(k)(v)) + OC[k].unidad : `${fOC(k)(v)} ${OC[k].unidad}`;
 function textoOCDE(k) {
   if (IDIOMA === "en") return EN.f.ocdeTexto(k, OC[k], fOC(k), conUnidad(k, OC[k].arg), ocdeViejo(k));
   const o = OC[k], f = fOC(k);
@@ -3676,7 +3678,7 @@ const CLAVE = {
     "de la electricidad del país la usaron las industrias y los grandes comercios"],
   "f-combustibles": [`${n0(CB.nafta)} pesos`, `por litro fue el precio mediano de la nafta súper en el surtidor en ${CB.mes}`,
     `por litro de nafta súper, mediana del país en ${CB.mes}`],
-  "f-subsidios": [n2(e.sub_pbi) + "%", `del producto interno bruto fueron los subsidios económicos a la energía en ${e.sub_pbi_anio}, según la Secretaría de Hacienda`,
+  "f-subsidios": [pct2(e.sub_pbi), `del producto interno bruto fueron los subsidios económicos a la energía en ${e.sub_pbi_anio}, según la Secretaría de Hacienda`,
     `del producto interno bruto en ${e.sub_pbi_anio}`],
   "f-centrales": [pct(e.pot_pct_renov_ult), `de la potencia eléctrica instalada del país era eólica o solar en ${e.pot_anio}, contra ${pct(e.pot_pct_renov_ini)} en ${e.pot_ini}`],
   "f-mundo-petroleo": [`N.º ${PG.mundo.crudo_kbd.puesto}`, `entre los productores de petróleo del mundo fue la Argentina en ${PG.mundo.crudo_kbd.anio}, según la EIA`,
@@ -4521,6 +4523,8 @@ const INDP = [
   ...(DS ? [{id:"f-desempleo", g:"social", lab:"Seguro de desempleo", veces:true, det:`beneficiarios cada 1.000 habitantes, ${MESES[DS.prov_mes - 1]} de ${DS.prov_anio}`,
     d:T.prestacion_desempleo_provincias.filter(r => r.codigo_indec !== "00"), k:"cada_1000_habitantes", pais:DS.pais_1000, f:n1}] : []),
 ];
+// un indicador en porcentaje (la cifra y "% de la población" van aparte) va sin ",0" si es redondo, como todo porcentaje del sitio
+INDP.forEach(c => { if (c.det.startsWith("%")) { const f = c.f; c.f = v => sin0(f(v)); } });
 // en inglés, el nombre y la descripción de cada indicador, por "id|medida" ("f-empleo|cada_100"): uno que se usa sin inglés frena
 if (IDIOMA === "en") { const m = {}; enIngles("INDP", m); INDP.forEach(c => { const e = m[c.id + "|" + c.k]; if (e) Object.assign(c, e, {en: true}); }); }
 // El resto del perfil está en scripts/partes/provincia.js (plan técnico, fase 5): los temas con sus tarjetas y sus tiras (PERFIL_GRUPOS,
@@ -4655,7 +4659,7 @@ const PREG = [
   ["¿Cuánto cuesta un litro de nafta?",
    `En ${CB.mes}, la mitad de las estaciones del país vendía la nafta súper a más de ${n0(CB.nafta)} pesos por litro. La mediana fue de ${n0(CB.nafta_alto[1])} en ${CB.nafta_alto[0]} y de ${n0(CB.nafta_bajo[1])} en ${CB.nafta_bajo[0]}.`, "#f-combustibles"],
   ["¿Cuánto se destina a subsidiar la energía?",
-   `Según la Secretaría de Hacienda, en ${e.sub_pbi_anio} los subsidios económicos a la energía fueron el ${n2(e.sub_pbi)}% del producto interno bruto. En ${e.sub_pbi_max_anio}, el ${n2(e.sub_pbi_max)}%.`, "#f-subsidios"],
+   `Según la Secretaría de Hacienda, en ${e.sub_pbi_anio} los subsidios económicos a la energía fueron el ${pct2(e.sub_pbi)} del producto interno bruto. En ${e.sub_pbi_max_anio}, el ${pct2(e.sub_pbi_max)}.`, "#f-subsidios"],
   ["¿Cuánto gas consume por año un usuario residencial?",
    `${n0(e.gas_pais)} metros cúbicos en promedio en ${e.gas_anio}. En ${e.gas_top[0][0]}, ${n0(e.gas_top[0][1])}, ${veces(e.gas_top[0][1], e.gas_pais)} veces el promedio del país.`, "#f-gas-consumo"],
   ["¿Cuántos hogares alquilan su vivienda?",
@@ -5473,7 +5477,7 @@ const SERIE_CIFRA = {
   "f-emae": () => serieM("Actividad económica, cambio frente al mismo mes del año anterior", EMA.mini.map(([p, v]) => [mesCorto(p), v]), pct),
   "f-supermercados": () => serieM("Ventas en supermercados, cambio frente al mismo mes del año anterior", ESU.mini.map(([p, v]) => [mesCorto(p), v]), pct),
   "f-electricidad-provincias": () => provM(`Electricidad de los hogares, kWh por habitante en ${e.el_ult}`, T.electricidad_provincias, "kwh_hab", e.el_pais, n0),
-  "f-subsidios": () => serieM("Subsidios económicos a la energía, % del PBI de cada año", T.subsidios_energia.map(r => [r.anio, r.pct_pbi]), v => n2(v) + "%"),
+  "f-subsidios": () => serieM("Subsidios económicos a la energía, % del PBI de cada año", T.subsidios_energia.map(r => [r.anio, r.pct_pbi]), pct2),
   "f-hidro-provincias": () => provM("Petróleo, miles de barriles por día, doce meses más recientes", T.hidrocarburos_provincias, "pet_kbd", null, n0),
   "x-vaca-muerta": () => SERIE_CIFRA["f-hidro-provincias"](),
   "f-reservas": () => serieM("Reservas comprobadas de petróleo, años de producción", T.reservas_hidrocarburos.map(r => [r.anio, r.horizonte_pet]), n1),

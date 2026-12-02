@@ -55,7 +55,9 @@ const TERMINOS = `(() => {
   const MAL = [[/balotaje/i, "segunda vuelta"], [/pesos (de igual|del mismo) valor|a precios de hoy/i, "descontada la inflación"],
     [/transferencias discrecionales/i, "transferencias no automáticas"], [/las 24 provincias/i, "las 24 jurisdicciones"],
     [/pensi[oó]n(es)? (no contributivas? )?por discapacidad/i, "pensión por invalidez"], [/\\bleyes clave\\b/i, "leyes y proyectos clave"], [/efecto directo/i, "vida diaria"], [/qué no dice este/i, "Límites de estos datos"],
-    [/\\b[Ll]a Ciudad\\b|Ciudad (Autónoma )?de Buenos Aires/, "CABA"]];
+    [/\\b[Ll]a Ciudad\\b|Ciudad (Autónoma )?de Buenos Aires/, "CABA"],
+    // un porcentaje redondo va sin ",0" (pedido del autor del 2 de diciembre de 2026)
+    [/\\d,0+ ?%/, "un porcentaje redondo sin decimales (10%)"]];
   return MAL.flatMap(([rx, bien]) => [...t.matchAll(new RegExp(".{0,40}(" + rx.source + ").{0,30}", rx.flags + "g"))].slice(0, 2).map(m => [m[0].trim(), bien]));
 })()`;
 
