@@ -3352,6 +3352,11 @@ const img = new Image();
 await new Promise((ok, mal) => { img.onload = ok; img.onerror = mal; img.src = url; });
 return {img, w, h};
 }
+const leyesDeBloque = fu => {
+if (!fu.svgs || fu.svgs.length < 2) return [];
+const bloque = fu.svgs[0].closest("figure").parentElement;
+return [...bloque.querySelectorAll(LEY_IMG)].filter(e => e.getClientRects().length && e.textContent.trim());
+};
 async function graficoImagen(fu, urls) {
 if (fu.canvas) {
 const c = fu.canvas, E = c.width / c.clientWidth, px = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
@@ -3367,7 +3372,8 @@ return {img: r, w: c.clientWidth, h: r.height / E};
 if (fu.svgs.length === 1) return svgImagen(fu.svgs[0], urls);
 const caja = e => e.getBoundingClientRect();
 const piezas = await Promise.all(fu.svgs.map(async s => ({r: caja(s), cab: s.closest("figure").querySelector("h2, h3, h4, figcaption"), ...(await svgImagen(s, urls))})));
-const rects = piezas.flatMap(p => [p.r, p.cab ? caja(p.cab) : null]).filter(Boolean);
+const leys = leyesDeBloque(fu);
+const rects = piezas.flatMap(p => [p.r, p.cab ? caja(p.cab) : null]).concat(leys.map(caja)).filter(Boolean);
 const x0 = d3.min(rects, r => r.left), y0 = d3.min(rects, r => r.top), w = d3.max(rects, r => r.right) - x0, h = d3.max(rects, r => r.bottom) - y0;
 const E = 2, cv = document.createElement("canvas"); cv.width = Math.ceil(w * E); cv.height = Math.ceil(h * E);
 const ctx = cv.getContext("2d"); ctx.scale(E, E); ctx.textBaseline = "top";
@@ -3379,6 +3385,8 @@ const al = c.textAlign === "center" ? "center" : ["right", "end"].includes(c.tex
 ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; ctx.fillStyle = c.color; ctx.textAlign = al;
 ctx.fillText(p.cab.textContent.trim(), (al === "center" ? rc.left + rc.width / 2 : al === "right" ? rc.right : rc.left) - x0, rc.top - y0 + (lh - fs) / 2);
 });
+const med = document.createElement("canvas").getContext("2d");
+leys.forEach(e => { const r = caja(e); ctx.textAlign = "left"; dibujarLey(ctx, leyendaImg(med, e, r.width), r.left - x0, r.top - y0); });
 return {img: cv, w, h};
 }
 async function imagenFicha(f) {
@@ -3400,7 +3408,8 @@ const sub = envolver(f.querySelector(".ficha-sub")?.textContent || "", fS);
 const fuente = f.querySelector(".pie > span")?.cloneNode(true);
 fuente?.querySelector(".pie-enlaces")?.remove();
 const pieL = envolver(`${(fuente?.textContent || "").trim().replace(/\.$/, "")}. Datina, ${location.host}${location.pathname}#${f.id}`, fP);
-const leyes = [...f.querySelectorAll(LEY_IMG)].filter(e => e.getClientRects().length && e.textContent.trim()).map(e => leyendaImg(med, e, W - pad * 2))
+const enBloque = leyesDeBloque(fu);
+const leyes = [...f.querySelectorAll(LEY_IMG)].filter(e => e.getClientRects().length && e.textContent.trim() && !enBloque.includes(e)).map(e => leyendaImg(med, e, W - pad * 2))
 .filter(l => l.ops.length), eLey = parseFloat(css("--e-3")), altoLey = d3.sum(leyes, l => l.alto + eLey);
 const ce = f.querySelector(".clave"), clave = ce?.getClientRects().length && !(gr && VISTA[gr.dataset.g]) ? claveImg(med, ce, W - pad * 2) : null;
 const altoClave = clave ? clave.alto + eLey : 0;

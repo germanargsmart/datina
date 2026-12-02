@@ -1503,6 +1503,11 @@ def _r1(v):
     return str(decimal.Decimal(str(v)).quantize(decimal.Decimal("0.1"), decimal.ROUND_HALF_UP)).replace(".", ",")
 
 
+def _pct1(v):
+    """Un porcentaje como pct() de datina.js: un decimal y sin ",0" si es redondo ("10%", no "10,0%", pedido del autor del 2 de diciembre de 2026)"""
+    return re.sub(r",0$", "", _r1(v)) + "%"
+
+
 def _mx_caja(pre, clave, nombre, icono, renglones, href=None):
     """Una caja de un menú en cajas: el ícono, el nombre del grupo y sus renglones (enlaces con › a la derecha). El nombre es un enlace, en azul y
     con una flecha, cuando hay adónde ir (los grupos de Temas, a su lugar en la portada, el Laboratorio y Artículos), y si no, un rótulo en tinta
@@ -1530,7 +1535,7 @@ _mx_boton = lambda t: f'<span class="boton mx-pill">{e(t)}{_MX_IR}</span>'
 
 def _mx_rutas():
     """La tarjeta de Rutas comerciales: el mapa del mundo con los recorridos y la parte de los cuatro destinos principales, del último año"""
-    partes = "".join(f'<span>{e(n)} <b>{_r1(v)}%</b></span>' for _, n, v in MUNDO_PARTES)
+    partes = "".join(f'<span>{e(n)} <b>{_pct1(v)}</b></span>' for _, n, v in MUNDO_PARTES)
     return (f'<a class="mx-tarj" href="{url_menu("rutas")}"><img class="mx-mundo" src="img/menu-mundo.svg?v={V_MUNDO}" width="280" height="170" alt="" '
             f'loading="lazy" decoding="async"><span class="mx-tarj-t">{e(nombre_menu("rutas"))}</span><span class="mx-tarj-d">{e(_SEC_PREG("rutas"))}</span>'
             f'<span class="mx-partes"><span class="mx-partes-t">De lo exportado en {MUNDO_ANIO}:</span>{partes}</span>{_mx_boton("Ver el mapa")}</a>')
@@ -1633,9 +1638,9 @@ def _mx_mini_provincias(m):
                      for i, (_, p) in enumerate(v))
     nom = lambda c: e(NOMBRE_PROV[c])
     return (f'<svg class="mx-graf" viewBox="0 0 {W} {H + 6}" aria-hidden="true" focusable="false">'
-            f'<path class="pais" d="M0,{Y(pais):.1f}H{W}"/><text class="p" x="{W}" y="{Y(pais) - 5:.1f}" text-anchor="end">País <tspan class="val">{_r1(pais)}%</tspan></text>{puntos}'
-            f'<text x="{X(0) + 9:.1f}" y="{Y(v[0][1]) + 4:.1f}">{nom(v[0][0])} <tspan class="val">{_r1(v[0][1])}%</tspan></text>'
-            f'<text x="{X(23) - 9:.1f}" y="{Y(v[23][1]) + 4:.1f}" text-anchor="end">{nom(v[23][0])} <tspan class="val">{_r1(v[23][1])}%</tspan></text></svg>')
+            f'<path class="pais" d="M0,{Y(pais):.1f}H{W}"/><text class="p" x="{W}" y="{Y(pais) - 5:.1f}" text-anchor="end">País <tspan class="val">{_pct1(pais)}</tspan></text>{puntos}'
+            f'<text x="{X(0) + 9:.1f}" y="{Y(v[0][1]) + 4:.1f}">{nom(v[0][0])} <tspan class="val">{_pct1(v[0][1])}</tspan></text>'
+            f'<text x="{X(23) - 9:.1f}" y="{Y(v[23][1]) + 4:.1f}" text-anchor="end">{nom(v[23][0])} <tspan class="val">{_pct1(v[23][1])}</tspan></text></svg>')
 
 
 def _mx_mini_serie(m):

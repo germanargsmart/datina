@@ -4115,6 +4115,12 @@ async function svgImagen(svg, urls) {
   await new Promise((ok, mal) => { img.onload = ok; img.onerror = mal; img.src = url; });
   return {img, w, h};
 }
+// las leyendas que están en el mismo bloque que varios SVG (las de los hemiciclos de legisladores)
+const leyesDeBloque = fu => {
+  if (!fu.svgs || fu.svgs.length < 2) return [];
+  const bloque = fu.svgs[0].closest("figure").parentElement;
+  return [...bloque.querySelectorAll(LEY_IMG)].filter(e => e.getClientRects().length && e.textContent.trim());
+};
 // el gráfico de la ficha en una sola imagen: el SVG, el canvas, o varios SVG en el lugar que ocupan en la página con el título de cada uno
 async function graficoImagen(fu, urls) {
   if (fu.canvas) {
@@ -4132,7 +4138,9 @@ async function graficoImagen(fu, urls) {
   if (fu.svgs.length === 1) return svgImagen(fu.svgs[0], urls);
   const caja = e => e.getBoundingClientRect();
   const piezas = await Promise.all(fu.svgs.map(async s => ({r: caja(s), cab: s.closest("figure").querySelector("h2, h3, h4, figcaption"), ...(await svgImagen(s, urls))})));
-  const rects = piezas.flatMap(p => [p.r, p.cab ? caja(p.cab) : null]).filter(Boolean);
+  // las leyendas de ese bloque (la de cada hemiciclo, debajo del suyo) van en su lugar, y no todas juntas arriba del gráfico
+  const leys = leyesDeBloque(fu);
+  const rects = piezas.flatMap(p => [p.r, p.cab ? caja(p.cab) : null]).concat(leys.map(caja)).filter(Boolean);
   const x0 = d3.min(rects, r => r.left), y0 = d3.min(rects, r => r.top), w = d3.max(rects, r => r.right) - x0, h = d3.max(rects, r => r.bottom) - y0;
   const E = 2, cv = document.createElement("canvas"); cv.width = Math.ceil(w * E); cv.height = Math.ceil(h * E);
   const ctx = cv.getContext("2d"); ctx.scale(E, E); ctx.textBaseline = "top";
@@ -4144,6 +4152,8 @@ async function graficoImagen(fu, urls) {
     ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; ctx.fillStyle = c.color; ctx.textAlign = al;
     ctx.fillText(p.cab.textContent.trim(), (al === "center" ? rc.left + rc.width / 2 : al === "right" ? rc.right : rc.left) - x0, rc.top - y0 + (lh - fs) / 2);
   });
+  const med = document.createElement("canvas").getContext("2d");
+  leys.forEach(e => { const r = caja(e); ctx.textAlign = "left"; dibujarLey(ctx, leyendaImg(med, e, r.width), r.left - x0, r.top - y0); });
   return {img: cv, w, h};
 }
 async function imagenFicha(f) {
@@ -4171,7 +4181,8 @@ async function imagenFicha(f) {
   fuente?.querySelector(".pie-enlaces")?.remove();
   const pieL = envolver(`${(fuente?.textContent || "").trim().replace(/\.$/, "")}. Datina, ${location.host}${location.pathname}#${f.id}`, fP);
   // las leyendas que se ven en la ficha, leídas después de volver a dibujar el gráfico: así quedan al día con la medida elegida
-  const leyes = [...f.querySelectorAll(LEY_IMG)].filter(e => e.getClientRects().length && e.textContent.trim()).map(e => leyendaImg(med, e, W - pad * 2))
+  const enBloque = leyesDeBloque(fu);
+  const leyes = [...f.querySelectorAll(LEY_IMG)].filter(e => e.getClientRects().length && e.textContent.trim() && !enBloque.includes(e)).map(e => leyendaImg(med, e, W - pad * 2))
     .filter(l => l.ops.length), eLey = parseFloat(css("--e-3")), altoLey = d3.sum(leyes, l => l.alto + eLey);
   // la cifra destacada, debajo de la descripción como en la página. Las fichas de suicidio no tienen, y con la vista OCDE no va porque el
   // gráfico ya no muestra lo que dice la cifra (pedido del autor, 14/10/2026)
