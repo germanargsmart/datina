@@ -7,8 +7,7 @@
  "fuente": "Banco Central de la República Argentina, índice de tipo de cambio real multilateral, e INDEC y Banco Central vía API de Series de Tiempo: inversión bruta interna fija (oferta y demanda globales) y tipo de cambio de referencia (Comunicación \\",
  "organismos": [
   "BCRA (Banco Central de la República Argentina)",
-  "INDEC (Instituto Nacional de Estadística y Censos)",
-  "SE (Secretaría de Energía)"
+  "INDEC (Instituto Nacional de Estadística y Censos)"
  ],
  "actualizacion": "Se actualiza cada trimestre.",
  "cobertura": "Sin desglose territorial",
