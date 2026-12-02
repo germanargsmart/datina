@@ -1,7 +1,7 @@
 // Prueba de las páginas en inglés en Chrome (docs/roadmap/INGLES.md, etapa 1, paso 4, 28 de noviembre de 2026). Para cada página de "paginas"
 // en scripts/en/textos.json, con el sitio armado y sin red:
 //
-// - La recorre en inglés en 1440 píxeles, sin provincia y con una elegida (?prov=06, Buenos Aires), y su gemela en castellano sin provincia: cada
+// - La recorre en inglés en 1440 píxeles, sin provincia y con una elegida (?prov=02, CABA: un nombre que no pasa por EN.nom queda "CABA" y lo marca el control de CABA), y su gemela en castellano sin provincia: cada
 //   vista de cada ficha (botones, opciones y OCDE), su "Ver tabla", el cuadro de la primera fila de cada gráfico, "Sobre los datos",
 //   "Compartir y descargar", los minigráficos de "En cifras" y la lupa (con resultados, sin resultados y vacía). Con movimiento reducido, para
 //   no esperar las animaciones.
@@ -65,12 +65,16 @@ const CIFRAS = id => `(async () => {
   return r;
 })()`;
 // los números de un texto, con el formato de cada idioma
-const numeros = (s, idioma) => [...String(s).matchAll(/[−-]?\d[\d.,]*(\s*(?:mil\b|millones\b|millón\b|million\b))?/g)].map(m => {
-  let t = m[0].replace(/\s*(mil|millones|millón|million)$/, "").replace("−", "-");
+// los ejes cortos del inglés ("600K", "1.2M") valen lo mismo que "600 mil" y "1,2 M", y las palabras de cada idioma ("737 mil millones" y
+// "737 billion", "1.292 mil" y "1,292 thousand", "2,5 billones" y "2.5 trillion") valen lo mismo
+const numeros = (s, idioma) => [...String(s).matchAll(/[−-]?\d[\d.,]*(\s*(?:mil millones\b|mil\b|millones\b|millón\b|billones\b|billón\b|million\b|billion\b|trillion\b|thousand\b)|\s?[KM](?![\p{L}\d]))?/gu)].map(m => {
+  let t = m[0].replace(/\s*(mil millones|mil|millones|millón|billones|billón|million|billion|trillion|thousand|K|M)$/, "").replace("−", "-");
   t = idioma === "es" ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
   let v = parseFloat(t);
-  if (/mil$/.test(m[0])) v *= 1000;
-  if (/(millones|millón|million)$/.test(m[0])) v *= 1e6;
+  if (/mil millones$|billion$/.test(m[0])) v *= 1e9;
+  else if (/billones$|billón$|trillion$/.test(m[0])) v *= 1e12;
+  else if (/(mil|thousand|K)$/.test(m[0])) v *= 1000;
+  else if (/(millones|millón|million|M)$/.test(m[0])) v *= 1e6;
   return Math.round(v * 1e4) / 1e4;
 }).filter(v => !Number.isNaN(v));
 
@@ -146,12 +150,21 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
 }
 
 // los nombres que pueden quedar igual: los lugares de las tablas de la página, las siglas y la marca
-const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4"]);
+const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4", "PISA", "Mbps", "SAS", "Micro", "Original",
+  // la yerba mate se llama así también en inglés (el complejo exportador de Sector externo)
+  "Yerba", "mate"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
-  "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Comodoro Rivadavia", "Greater Buenos Aires suburbs", "Greater BA suburbs"];
-const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})/iu;
+  "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Comodoro Rivadavia", "de facto", "de jure", "De jure", "Greater Buenos Aires suburbs", "Greater BA suburbs",
+  // Salud: el nombre del centro de las líneas de ayuda y el del informe de los médicos, con su traducción al lado
+  "Centro de Asistencia al Suicida", "Médicos activos en Argentina",
+  // Educación: los nombres de los programas evaluados
+  "Secundaria del Futuro", "Plan FinEs 2", "Conectar Igualdad", "Finalización de Estudios", "Operativos Nacionales de Evaluación",
+  "Núcleos de Aprendizaje Prioritarios",
+  // Pobreza y hogares: los programas sociales sin datos por provincia
+  "Volver al Trabajo", "Acompañamiento Social", "Prestación Alimentar"];
+const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {
   const t0 = Date.now();
@@ -159,22 +172,28 @@ for (const pid of PAGS) {
   const ruta = pid === "inicio" ? "" : pid;
   const en = await recorrer(`${B}en/${ruta}`, "en", "completo");
   // con ?prov= la portada lleva al perfil de la provincia (también en castellano): ahí la provincia queda elegida como la deja el lector, guardada
-  const enProv = pid === "inicio" ? await recorrer(`${B}en/`, "en", "sin-cifras", "06") : await recorrer(`${B}en/${ruta}?prov=06`, "en", "sin-cifras");
+  const enProv = pid === "inicio" ? await recorrer(`${B}en/`, "en", "sin-cifras", "02") : await recorrer(`${B}en/${ruta}?prov=02`, "en", "sin-cifras");
   const es = await recorrer(`${B}${ruta}`, "es", "completo");
   const html = readFileSync(join(SITIO, "en", `${pid === "inicio" ? "index" : pid}.html`), "utf8");
   // los lugares de las tablas de la página (sus fichas): las palabras de sus nombres pueden quedar como están
   const lugares = new Set();
-  // siempre, las 24 jurisdicciones y los 31 aglomerados (la portada no tiene tablas en el pie)
-  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados"]))) {
+  // (la columna "clave" de la pobreza son códigos: "gba", "a32")
+  // siempre, las 24 jurisdicciones, los 31 aglomerados y los 527 departamentos (la portada no tiene tablas en el pie, y los mapas por
+  // departamento bajan su tabla al dibujarse)
+  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados", "migraciones_departamentos"]))) {
     const filas = readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8").split(/\r?\n/);
-    const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia)$/.test(c) ? i : -1).filter(i => i >= 0);
+    const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia|departamento|clave)$/.test(c) ? i : -1).filter(i => i >= 0);
     filas.slice(1).forEach(f => { const c = f.split(","); cols.forEach(i => c[i] && c[i] !== "CABA" && lugares.add(c[i].normalize("NFC"))); });
   }
   // también con su nombre en inglés (EN.nom: "Gran" es "Greater"), y los nombres propios que aparecen en los textos sin estar en las tablas
   for (const l of [...lugares]) if (l.startsWith("Gran ")) lugares.add("Greater " + l.slice(5));
   PROPIOS.forEach(l => lugares.add(l));
-  const sinLugares = s => [...lugares].sort((a, b) => b.length - a.length).reduce((t, l) => t.split(l).join(" "), s);
-  const quedan = s => sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w && !SIGLAS.has(w) && /\p{L}/u.test(w));
+  // los países que se escriben igual en los dos idiomas ("Paraguay", "Chile"), de "valores" de textos.json
+  // (no las letras sueltas, como los códigos de los sectores: "B" borraría la letra de "By")
+  Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && k.length > 1 && lugares.add(k));
+  // con los espacios que no cortan de sinViuda() (la última palabra de un párrafo) como espacios comunes: "Tierra del Fuego" al final
+  const sinLugares = s => [...lugares].sort((a, b) => b.length - a.length).reduce((t, l) => t.split(l).join(" "), s.replace(/\u00a0/g, " "));
+  const quedan = s => sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w.length > 1 && !SIGLAS.has(w) && /\p{L}/u.test(w));
   for (const r of [en, enProv]) {
     r.errores.forEach(e => problemas.push(`${pid}: ${e.slice(0, 300)}`));
     r.rotos.forEach(x => problemas.push(`${pid}: enlace a un archivo que no existe: ${x}`));
@@ -188,7 +207,9 @@ for (const pid of PAGS) {
   if (en.extra.lang !== "en") problemas.push(`${pid}: <html lang="${en.extra.lang}">`);
   // lo que el inglés reemplaza en datina.js tiene que estar en "js" de la página, que guarda las huellas de su castellano (inglés viejo)
   const js = new Set([...(TEXTOS.paginas[pid].js || []), ...(TEXTOS.js_comun || [])]);
-  en.extra.hechos.filter(k => /^(TX|LEAD|CLAVE|INDP|SERIE_CIFRA)\./.test(k) && !js.has(k))
+  // una medida que lleva el año del dato se anota con el nombre de su constante en datina.js (k:ADO_ULT, "pct_" y el año: _entradas_js de ingles.py)
+  const anotada = k => k.replace(/^INDP\.f-adolescentes\|pct_\d{4}$/, "INDP.f-adolescentes|ADO_ULT");
+  en.extra.hechos.filter(k => /^(TX|LEAD|CLAVE|INDP|SERIE_CIFRA|EXTRA)\./.test(k) && !js.has(anotada(k)))
     .forEach(k => problemas.push(`${pid}: el inglés reemplaza ${k}, que no está en "js" de la página en scripts/en/textos.json (sin huella, no avisaría si el castellano cambia)`));
   if (en.extra.sinNombre) problemas.push(`${pid}: ${en.extra.sinNombre} gráficos o dibujos sin su nombre en inglés (sin nombre, o con "Gráfico" o "Mapa")`);
   es.errores.forEach(e => problemas.push(`${pid} (castellano): ${e.slice(0, 300)}`));

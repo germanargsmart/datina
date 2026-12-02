@@ -8,6 +8,52 @@
 // que usan) y lo que leen otras páginas. Lo que se declara acá adentro queda para esta parte.
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["educacion"] = () => {
+// los textos de los gráficos de esta página (rótulos, cuadros al pasar el mouse y los textos que escribe un dibujo): en inglés,
+// scripts/en/partes/educacion.js los reemplaza por los suyos, con las mismas claves (docs/roadmap/INGLES.md). Los nombres de las provincias
+// se comparan en castellano, como vienen en las tablas
+const L = TXP.educacion = {
+  argentina: "Argentina", promedioOcde: "Promedio OCDE",
+  uDif: " puntos",
+  pais: v => `País ${v}`,
+  millones: millonesM, ejeM,
+  // el nombre de una provincia en una serie o en un rótulo
+  nomProv: t => t,
+  // el trimestre de la serie del salario docente ("junio de 2026")
+  mesPer,
+  // salario docente
+  sdSerieProv: fp => ` En ${fp.territorio}, descontada la inflación, el salario de ${DC.trim} ${cambioPct(fp.var_real_12m)} frente a ${DC.ant}.`,
+  promedioPais: "Promedio del país",
+  sdProv: fp => ` En ${fp.territorio}, ${n0(fp.bruto)} pesos${conVeces(fp.bruto, DC.pais)}.`,
+  sdTip: d => `<b>${d.territorio}</b><br>${n0(d.bruto)} pesos brutos en ${DC.trim}` + (d.extra > 0 ? `<br>Incluye una suma extraordinaria de ${n0(d.extra)}` : "") +
+    `<br>Descontada la inflación, ${cambioPct(d.var_real_12m)} frente a ${DC.ant}`,
+  // inversión educativa
+  ieSerieProv: fp => ` En ${fp.territorio}, ${n0(fp.gasto_por_alumno)} pesos por alumno en ${IE.anio}.`,
+  todoElPais: "Todo el país",
+  iePctProv: fp => ` En ${fp.territorio}, el ${pct(fp.pct_gasto)}.`,
+  ieProv: fp => ` En ${fp.territorio}, ${n0(fp.gasto_por_alumno)} pesos por alumno${conVeces(fp.gasto_por_alumno, IE.pais)}.`,
+  ieTip: d => `<b>${d.territorio}</b><br>${n0(d.gasto_por_alumno)} pesos por alumno de gestión estatal<br>La educación, ${pct(d.pct_gasto)} del gasto público, ${IE.anio}`,
+  // escuelas primarias y secundarias
+  espProv: fp => ` En ${fp.territorio}, ${n1(fp.primarias_cada_1000_chicos)} cada 1.000 chicos (${n0(fp.escuelas_primarias)} escuelas, el ` +
+    `${pct(fp.pct_rurales)} rurales).`,
+  espTip: d => `<b>${d.territorio}</b><br>${n1(d.primarias_cada_1000_chicos)} escuelas primarias cada 1.000 chicos de 5 a 14 años<br>` +
+    `${n0(d.escuelas_primarias)} escuelas (${pct(d.pct_rurales)} rurales) y ${n0(d.chicos_5_14)} chicos`,
+  essProv: fp => ` En ${fp.territorio}, ${n1(fp.secundarias_cada_1000_chicos)} cada 1.000 chicos (${n0(fp.escuelas_secundarias)} escuelas, el ` +
+    `${pct(fp.pct_rurales)} rurales).`,
+  essTip: d => `<b>${d.territorio}</b><br>${n1(d.secundarias_cada_1000_chicos)} escuelas secundarias cada 1.000 chicos de 12 a 17 años<br>` +
+    `${n0(d.escuelas_secundarias)} escuelas (${pct(d.pct_rurales)} rurales) y ${n0(d.chicos_12_17)} chicos<br>` +
+    `${n2(d.secundarias_por_primaria)} secundarias por cada primaria`,
+  // las escuelas privadas y Aprender por departamento: el departamento con su provincia y los ejes
+  // (el segundo dato dice si el gráfico es angosto: el castellano no lo usa, el inglés acorta la provincia)
+  depProv: (d, angosto) => `${d.departamento} (${d.provincia})`,
+  papX: `Escuelas primarias privadas, ${PAP.fecha}`, papY: `Satisfactorio o avanzado en matemática, ${PAP.anio}`,
+  // abandono y repitencia
+  ciclo: r => `de ${r.anio} a ${r.anio + 1}`,
+  abandono: "Abandono", repitencia: "Repitencia",
+  abProv: (fp, k) => ` En ${fp.territorio}, el ${pct(fp[k])}.`,
+  regimen: t => `${t} (régimen nuevo)`, regimenCorto: "Bs. As. (rég. nuevo)",
+  abTip: d => `<b>${d.territorio}</b><br>Abandono: ${pct(d.abandono)} de ${ABN.anio} a ${ABN.sig}<br>Repitencia: ${pct(d.repitencia)} de ` +
+    `${ABN.rep_anio} a ${ABN.rep_sig}<br>Abandono de ${ABN.ini} a ${ABN.ini + 1}: ${pct(d[`abandono_${ABN.ini}`])}`,
+};
 textosParte({
   "pisa-nota": `Puntaje promedio de los estudiantes de 15 años escolarizados que rindieron la prueba. La OCDE excluyó de las comparaciones el resultado nacional de 2015 por problemas de cobertura de la muestra. Por eso ese año no aparece en el gráfico, aunque figura en la tabla descargable. En 2000 esta fuente solo tiene el puntaje de lectura. El promedio OCDE es el promedio simple de los países miembros en cada ciclo.`,
   "escolarizacion-nota": `Alumnos de 12 a 17 años (13 a 17 en las provincias con secundaria de cinco años) matriculados en el nivel secundario, incluidas la educación especial y la de jóvenes y adultos, sobre la población de esa edad. Desde 2022 la población de referencia son las proyecciones del INDEC basadas en el Censo 2022, así que parte del cambio entre 2021 y 2022 responde al cambio de denominador. Algunos valores superan el 100% por diferencias entre la matrícula y la proyección de población. El círculo claro marca ${es.ini} y el lleno ${es.fin}.`,
@@ -54,11 +100,11 @@ Object.assign(MED, {
 });
 Object.assign(DIB, {
   pisa: a => lineas(G("pisa"), {anim:a, data: T.pisa_argentina_ocde, x:"anio", y0:340, yf: v => v,
-    series:[{k:`arg_${MED.pisa}_grafico`, lab:"Argentina", c:NAR, w:3}, {k:`ocde_${MED.pisa}`, lab:"Promedio OCDE", c:css("--ocde"), w:2.6}]}),
+    series:[{k:`arg_${MED.pisa}_grafico`, lab:L.argentina, c:NAR, w:3}, {k:`ocde_${MED.pisa}`, lab:L.promedioOcde, c:css("--ocde"), w:2.6}]}),
   escolarizacion: a => pesas(G("escolarizacion"), {anim:a, data: T.escolarizacion_secundaria_provincias, a:"tasa_inicio", b:"tasa_final",
-    la: String(es.ini), lb: String(es.fin), x0: 50, mejor: "sube", uDif: " puntos", pais: [es.pais_ini, es.pais_fin]}),
+    la: String(es.ini), lb: String(es.fin), x0: 50, mejor: "sube", uDif: L.uDif, pais: [es.pais_ini, es.pais_fin]}),
   aprender: a => barrasH(G("aprender"), {anim:a, data: T.aprender_provincias, k:`${MED.aprender}_logra`,
-    ref: MED.aprender === "mat" ? ap.mat : ap.len, refLab: `País ${pct(MED.aprender === "mat" ? ap.mat : ap.len)}`,
+    ref: MED.aprender === "mat" ? ap.mat : ap.len, refLab: L.pais(pct(MED.aprender === "mat" ? ap.mat : ap.len)),
     vf: v => n1(v) + "%", af: v => v + "%", dif: "puntos"}),
 });
 Object.assign(MED, {
@@ -74,16 +120,15 @@ Object.assign(DIB, {
     if (MED["salario-docente"] === "serie") {
       const suya = fp ? new Map(T.salario_docente_serie.filter(r => r.codigo_indec === prov).map(r => [r.periodo, r.bruto_real])) : null;
       const data = T.salario_docente_serie.filter(r => r.codigo_indec === "00").map(r => ({periodo: r.periodo, t: tPer(r.periodo), pais: r.bruto_real, prov: suya ? suya.get(r.periodo) ?? null : null}));
-      if (fp) txt += ` En ${fp.territorio}, descontada la inflación, el salario de ${DC.trim} ${cambioPct(fp.var_real_12m)} frente a ${DC.ant}.`;
+      if (fp) txt += L.sdSerieProv(fp);
       $t("salario-docente").textContent = txt;
-      return lineas(el, {anim: a, data, x: "t", y0: 0, vf: millonesM, yf: ejeM, xl: r => mesPer(r.periodo),
-        series: [{k: "pais", lab: "Promedio del país", c: NAR}, ...(fp ? [{k: "prov", lab: fp.territorio, c: FRI}] : [])]});
+      return lineas(el, {anim: a, data, x: "t", y0: 0, vf: L.millones, yf: L.ejeM, xl: r => L.mesPer(r.periodo),
+        series: [{k: "pais", lab: L.promedioPais, c: NAR}, ...(fp ? [{k: "prov", lab: L.nomProv(fp.territorio), c: FRI}] : [])]});
     }
-    if (fp && fp.territorio !== DC.top[0] && fp.territorio !== DC.bajo[0]) txt += ` En ${fp.territorio}, ${n0(fp.bruto)} pesos${conVeces(fp.bruto, DC.pais)}.`;
+    if (fp && fp.territorio !== DC.top[0] && fp.territorio !== DC.bajo[0]) txt += L.sdProv(fp);
     $t("salario-docente").textContent = txt;
-    barrasH(el, {anim: a, data: T.salario_docente.filter(r => r.codigo_indec !== "00"), k: "bruto", vf: millonesM, af: ejeM, ref: DC.pais, refLab: `País ${millonesM(DC.pais)}`,
-      tip: d => `<b>${d.territorio}</b><br>${n0(d.bruto)} pesos brutos en ${DC.trim}` + (d.extra > 0 ? `<br>Incluye una suma extraordinaria de ${n0(d.extra)}` : "") +
-        `<br>Descontada la inflación, ${cambioPct(d.var_real_12m)} frente a ${DC.ant}`});
+    barrasH(el, {anim: a, data: T.salario_docente.filter(r => r.codigo_indec !== "00"), k: "bruto", vf: L.millones, af: L.ejeM, ref: DC.pais, refLab: L.pais(L.millones(DC.pais)),
+      tip: L.sdTip});
   }),
   // inversión en educación (etapa 23): por alumno, como parte del gasto público o año por año en pesos del último año
   "inversion-educativa": conTablas("inversion-educativa", () => MED["inversion-educativa"] === "serie" ? ["inversion_educativa_serie"] : [], a => {
@@ -92,17 +137,16 @@ Object.assign(DIB, {
     if (k === "serie") {
       const suya = fp ? new Map(T.inversion_educativa_serie.filter(r => r.codigo_indec === prov).map(r => [r.anio, r.por_alumno_real])) : null;
       const data = T.inversion_educativa_serie.filter(r => r.codigo_indec === "00").map(r => ({anio: r.anio, pais: r.por_alumno_real, prov: suya ? suya.get(r.anio) ?? null : null}));
-      if (fp) txt += ` En ${fp.territorio}, ${n0(fp.gasto_por_alumno)} pesos por alumno en ${IE.anio}.`;
+      if (fp) txt += L.ieSerieProv(fp);
       $t("inversion-educativa").textContent = txt;
-      return lineas(el, {anim: a, data, x: "anio", y0: 0, vf: millonesM, yf: ejeM,
-        series: [{k: "pais", lab: "Todo el país", c: NAR}, ...(fp ? [{k: "prov", lab: fp.territorio, c: FRI}] : [])]});
+      return lineas(el, {anim: a, data, x: "anio", y0: 0, vf: L.millones, yf: L.ejeM,
+        series: [{k: "pais", lab: L.todoElPais, c: NAR}, ...(fp ? [{k: "prov", lab: L.nomProv(fp.territorio), c: FRI}] : [])]});
     }
-    const pctV = k === "pct", col = pctV ? "pct_gasto" : "gasto_por_alumno", ref = pctV ? IE.pct_pais : IE.pais, f = pctV ? pct : millonesM;
+    const pctV = k === "pct", col = pctV ? "pct_gasto" : "gasto_por_alumno", ref = pctV ? IE.pct_pais : IE.pais, f = pctV ? pct : L.millones;
     const nombradas = pctV ? [IE.pct_top[0], IE.pct_bajo[0]] : [IE.top[0], IE.bajo[0]];
-    if (fp && !nombradas.includes(fp.territorio)) txt += pctV ? ` En ${fp.territorio}, el ${pct(fp.pct_gasto)}.` : ` En ${fp.territorio}, ${n0(fp.gasto_por_alumno)} pesos por alumno${conVeces(fp.gasto_por_alumno, IE.pais)}.`;
+    if (fp && !nombradas.includes(fp.territorio)) txt += pctV ? L.iePctProv(fp) : L.ieProv(fp);
     $t("inversion-educativa").textContent = txt;
-    barrasH(el, {anim: a, data: T.inversion_educativa.filter(r => r.codigo_indec !== "00"), k: col, vf: f, af: pctV ? f : ejeM, ref, refLab: `País ${f(ref)}`, anota: true,
-      tip: d => `<b>${d.territorio}</b><br>${n0(d.gasto_por_alumno)} pesos por alumno de gestión estatal<br>La educación, ${pct(d.pct_gasto)} del gasto público, ${IE.anio}`});
+    barrasH(el, {anim: a, data: T.inversion_educativa.filter(r => r.codigo_indec !== "00"), k: col, vf: f, af: pctV ? f : L.ejeM, ref, refLab: L.pais(f(ref)), anota: true, tip: L.ieTip});
   }),
   // los médicos por provincia (plan de mejora, sección 10, 31 de octubre de 2026): cada provincia con la línea del país
   // las escuelas primarias cada 1.000 chicos de 5 a 14 años (fase 3 de docs/roadmap/ESTABLECIMIENTOS.md, 9 de noviembre de 2026): cada
@@ -112,34 +156,28 @@ Object.assign(DIB, {
     const nombrados = [ESP.top[0], ESP.top2[0], ESP.bajo[0], ESP.bajo2[0], ESP.rural_top[0], ESP.rural_bajo[0]];
     let txt = LEAD["escuelas-primarias"]();
     if (fp && !nombrados.includes(fp.territorio))
-      txt += ` En ${fp.territorio}, ${n1(fp.primarias_cada_1000_chicos)} cada 1.000 chicos (${n0(fp.escuelas_primarias)} escuelas, el ` +
-        `${pct(fp.pct_rurales)} rurales).`;
+      txt += L.espProv(fp);
     $t("escuelas-primarias").textContent = txt;
     barrasH(G("escuelas-primarias"), {anim: a, data: T.escuelas_primarias_provincias, k: "primarias_cada_1000_chicos", vf: n1, af: n0,
-      ref: ESP.pais, refLab: `País ${n1(ESP.pais)}`,
-      tip: d => `<b>${d.territorio}</b><br>${n1(d.primarias_cada_1000_chicos)} escuelas primarias cada 1.000 chicos de 5 a 14 años<br>` +
-        `${n0(d.escuelas_primarias)} escuelas (${pct(d.pct_rurales)} rurales) y ${n0(d.chicos_5_14)} chicos`});
+      ref: ESP.pais, refLab: L.pais(n1(ESP.pais)), tip: L.espTip});
   },
   "escuelas-secundarias": a => {
     const fp = T.escuelas_secundarias_provincias.find(r => r.codigo_indec === prov);
     const nombrados = [ESS.top[0], ESS.top2[0], ESS.bajo[0], ESS.bajo2[0], ESS.por_primaria_min[0], ESS.por_primaria_max[0]];
     let txt = LEAD["escuelas-secundarias"]();
     if (fp && !nombrados.includes(fp.territorio))
-      txt += ` En ${fp.territorio}, ${n1(fp.secundarias_cada_1000_chicos)} cada 1.000 chicos (${n0(fp.escuelas_secundarias)} escuelas, el ` +
-        `${pct(fp.pct_rurales)} rurales).`;
+      txt += L.essProv(fp);
     $t("escuelas-secundarias").textContent = txt;
     barrasH(G("escuelas-secundarias"), {anim: a, data: T.escuelas_secundarias_provincias, k: "secundarias_cada_1000_chicos", vf: n1, af: n0,
-      ref: ESS.pais, refLab: `País ${n1(ESS.pais)}`,
-      tip: d => `<b>${d.territorio}</b><br>${n1(d.secundarias_cada_1000_chicos)} escuelas secundarias cada 1.000 chicos de 12 a 17 años<br>` +
-        `${n0(d.escuelas_secundarias)} escuelas (${pct(d.pct_rurales)} rurales) y ${n0(d.chicos_12_17)} chicos<br>` +
-        `${n2(d.secundarias_por_primaria)} secundarias por cada primaria`});
+      ref: ESS.pais, refLab: L.pais(n1(ESS.pais)), tip: L.essTip});
   },
   // las escuelas primarias privadas y Aprender por departamento: cada punto es un departamento, con su provincia en el nombre (dispersion() nombra
   // y separa los puntos por codigo_indec, así que va el código del departamento). Los de la provincia elegida se nombran primero
   "privadas-aprender": conTablas("privadas-aprender", ["privadas_aprender_departamentos"], a => {
-    const datos = T.privadas_aprender_departamentos.map(d => ({...d, codigo_indec: d.codigo_dep, prov: d.codigo_indec, territorio: `${d.departamento} (${d.provincia})`}));
+    const angosto = G("privadas-aprender").clientWidth < 520;
+    const datos = T.privadas_aprender_departamentos.map(d => ({...d, codigo_indec: d.codigo_dep, prov: d.codigo_indec, territorio: L.depProv(d, angosto)}));
     dispersion(G("privadas-aprender"), {anim: a, data: datos, x: "pct_privadas", y: "mat_logra",
-      xLab: `Escuelas primarias privadas, ${PAP.fecha}`, yLab: `Satisfactorio o avanzado en matemática, ${PAP.anio}`});
+      xLab: L.papX, yLab: L.papY});
   }),
   // el abandono y la repitencia en la secundaria (plan de mejora, sección 10, 31 de octubre de 2026): cada provincia con la línea del país, la
   // que tiene el régimen académico nuevo con la aclaración al lado del nombre, o la evolución del país
@@ -148,18 +186,17 @@ Object.assign(DIB, {
     let txt = LEAD.abandono(v);
     if (v === "serie") {
       $t("abandono").textContent = txt;
-      return lineas(el, {anim: a, data: T.abandono_pais, x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%", xl: r => `de ${r.anio} a ${r.anio + 1}`,
-        series: [{k: "abandono", lab: "Abandono", corto: "Abandono", c: NAR}, {k: "repitencia", lab: "Repitencia", corto: "Repitencia", c: FRI}]});
+      return lineas(el, {anim: a, data: T.abandono_pais, x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%", xl: L.ciclo,
+        series: [{k: "abandono", lab: L.abandono, corto: L.abandono, c: NAR}, {k: "repitencia", lab: L.repitencia, corto: L.repitencia, c: FRI}]});
     }
     const k = v === "rep" ? "repitencia" : "abandono", pais = v === "rep" ? ABN.rep_pais : ABN.pais;
     const ext = v === "rep" ? [ABN.rep_top[0], ABN.rep_bajo[0]] : [ABN.top[0], ABN.top2[0], ABN.bajo[0]];
-    if (fp && !fp.regimen_nuevo && !ext.includes(fp.territorio)) txt += ` En ${fp.territorio}, el ${pct(fp[k])}.`;
+    if (fp && !fp.regimen_nuevo && !ext.includes(fp.territorio)) txt += L.abProv(fp, k);
     $t("abandono").textContent = txt;
     // con lugar para "Buenos Aires (régimen nuevo)" entero, y en el celular "Bs. As. (rég. nuevo)"
-    barrasH(el, {anim: a, data: T.abandono_provincias.map(r => r.regimen_nuevo ? {...r, territorio: `${r.territorio} (régimen nuevo)`} : r), k,
-      l: 196, lAngosto: 140, corto: d => d.regimen_nuevo ? "Bs. As. (rég. nuevo)" : d.territorio, vf: pct, af: v => n0(v) + "%", ref: pais, refLab: `País ${pct(pais)}`,
-      tip: d => `<b>${d.territorio}</b><br>Abandono: ${pct(d.abandono)} de ${ABN.anio} a ${ABN.sig}<br>Repitencia: ${pct(d.repitencia)} de ` +
-        `${ABN.rep_anio} a ${ABN.rep_sig}<br>Abandono de ${ABN.ini} a ${ABN.ini + 1}: ${pct(d[`abandono_${ABN.ini}`])}`});
+    barrasH(el, {anim: a, data: T.abandono_provincias.map(r => r.regimen_nuevo ? {...r, territorio: L.regimen(r.territorio)} : r), k,
+      l: 196, lAngosto: 140, corto: d => d.regimen_nuevo ? L.regimenCorto : d.territorio, vf: pct, af: v => n0(v) + "%", ref: pais, refLab: L.pais(pct(pais)),
+      tip: L.abTip});
   },
 });
 };

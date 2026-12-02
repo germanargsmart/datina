@@ -8,6 +8,22 @@
 // que usan) y lo que leen otras páginas. Lo que se declara acá adentro queda para esta parte.
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["empresas"] = () => {
+// los textos de los gráficos de esta página (rótulos, cuadros al pasar el mouse y lo que suma el texto con una provincia elegida): en
+// inglés, scripts/en/partes/empresas.js los reemplaza por los suyos, con las mismas claves (docs/roadmap/INGLES.md)
+const L = TXP.empresas = {
+  pais: v => `País ${v}`,
+  empTip: d => `<b>${d.territorio}</b><br>${n1(d.cada_1000_hab)} cada 1.000 habitantes<br>${n0(d.empresas)} empresas con empleados`,
+  aperturas: "Aperturas", cierres: "Cierres",
+  sectores: [["pct_servicios", "Servicios"], ["pct_comercio", "Comercio"], ["pct_industria_mineria_energia", "Industria, minería y energía"],
+    ["pct_construccion", "Construcción"], ["pct_agro", "Agro y pesca"]],
+  tamanos: [["pct_micro", "Micro"], ["pct_pequenas", "Pequeñas"], ["pct_medianas", "Medianas"], ["pct_grandes", "Grandes"]],
+  provSec: fp => ` En ${fp.territorio}, el ${pct(fp.pct_servicios)} eran de servicios y el ${pct(fp.pct_agro)} del agro y la pesca.`,
+  provTam: fp => ` En ${fp.territorio}, el ${pct(fp.pct_micro)} eran microempresas y el ${pct(fp.pct_grandes)}, grandes.`,
+  socTodas: "Sociedades comerciales", socTodasCorto: "Todas", sas: "SAS",
+  socProv: fp => ` En ${fp.territorio}, ${n1(fp.cada_100000)} cada 100.000 habitantes (${n0(fp.sociedades)} sociedades).`,
+  socTip: d => `<b>${d.territorio}</b><br>${n0(d.sociedades)} sociedades nuevas en ${SOC.anio}<br>${n1(d.cada_100000)} cada 100.000 habitantes<br>` +
+    `${pct(d.pct_sas)} SAS<br>${n0(d.sociedades_anterior)} en ${SOC.anio - 1}`,
+};
 textosParte({
   "empresas-nota": `Empresas privadas que declaran personal en relación de dependencia ante la seguridad social (el SIPA), cada una identificada por su CUIT. No incluye a quienes trabajan solos como monotributistas o autónomos sin empleados, ni el trabajo en casas particulares. Una empresa con personal en varias provincias se cuenta en cada una: por eso la suma de las provincias es mayor que el total del país, que cuenta a cada empresa una sola vez, en la provincia donde tiene más empleo. La población es la proyección del INDEC para ${R.anio_pob_ficha.empresas_provincias}, el año de la cantidad de empresas.`,
   "dinamica-nota": `Se cuentan las empresas locales: cada empresa es local en la provincia donde declara la mayor parte de su personal, así que las provincias suman el total del país. Una empresa abre cuando declara personal por primera vez. Se considera que cerró cuando pasan cuatro trimestres seguidos, un año, sin que declare personal ocupado, y el cierre se fecha en el primero de esos trimestres: por eso la serie termina un año antes que la del empleo. El OEDE no marca ese último año como provisorio. ` +
@@ -30,11 +46,11 @@ Object.assign(MED, {
 });
 Object.assign(DIB, {
   empresas: a => barrasH(G("empresas"), {anim:a, data: T.empresas_provincias, k:"cada_1000_hab", ref: EM.pais_1000,
-    tip: d => `<b>${d.territorio}</b><br>${n1(d.cada_1000_hab)} cada 1.000 habitantes<br>${n0(d.empresas)} empresas con empleados`, refLab: `País ${n1(EM.pais_1000)}`}),
+    tip: L.empTip, refLab: L.pais(n1(EM.pais_1000))}),
   dinamica: a => ($("clave-dinamica").hidden = MED.dinamica === "pais") ? lineas(G("dinamica"), {anim:a, data: T.empresas_serie_pais, x:"anio", y0:0, vf: v => n1(v) + "%", yf: v => v + "%",
-        series: [{k:"tasa_entrada", c: css("--celeste-fuerte"), lab:"Aperturas"}, {k:"tasa_salida", c: css("--sol-fuerte"), lab:"Cierres"}]})
+        series: [{k:"tasa_entrada", c: css("--celeste-fuerte"), lab: L.aperturas}, {k:"tasa_salida", c: css("--sol-fuerte"), lab: L.cierres}]})
     : barrasH(G("dinamica"), {anim:a, data: T.empresas_provincias, k:`tasa_neta_${EM.ult}`, vf: v => (v > 0 ? "+" : "") + n1(v) + "%", af: v => v + "%",
-        ref: EM.neta, refLab: `País ${n1(EM.neta)}%`, mejor: "sube"}),
+        ref: EM.neta, refLab: L.pais(n1(EM.neta) + "%"), mejor: "sube"}),
 });
 Object.assign(MED, {
   sociedades: "prov",
@@ -44,16 +60,17 @@ Object.assign(DIB, {
   // las empresas por tamaño o por sector (plan de mejora, etapa 4): barras apiladas, el país arriba y las provincias por la primera parte
   "empresas-tamano": conTablas("empresas-tamano", ["empresas_tamano_sector"], a => {
     const v = MED["empresas-tamano"], el = G("empresas-tamano"), fp = T.empresas_tamano_sector.find(r => r.codigo_indec === prov);
+    // los nombres de cada parte salen de L (sectores y tamanos), en el mismo orden
+    const lab = (lista, k) => Object.fromEntries(L[lista])[k];
     const cl = v === "sec"
-      ? [{k: "pct_servicios", lab: "Servicios", c: "#2C74B5"}, {k: "pct_comercio", lab: "Comercio", c: "#74ACDF", texto: "#18212B"},
-        {k: "pct_industria_mineria_energia", lab: "Industria, minería y energía", c: "#1F5E97"},
-        {k: "pct_construccion", lab: "Construcción", c: "#C3CAD2", texto: "#18212B"}, {k: "pct_agro", lab: "Agro y pesca", c: "#F6B40E", texto: "#18212B"}]
-      : [{k: "pct_micro", lab: "Micro", c: "#C6DCF1", texto: "#18212B"}, {k: "pct_pequenas", lab: "Pequeñas", c: "#74ACDF", texto: "#18212B"},
-        {k: "pct_medianas", lab: "Medianas", c: "#2C74B5"}, {k: "pct_grandes", lab: "Grandes", c: "#1F5E97"}];
+      ? [{k: "pct_servicios", lab: lab("sectores", "pct_servicios"), c: "#2C74B5"}, {k: "pct_comercio", lab: lab("sectores", "pct_comercio"), c: "#74ACDF", texto: "#18212B"},
+        {k: "pct_industria_mineria_energia", lab: lab("sectores", "pct_industria_mineria_energia"), c: "#1F5E97"},
+        {k: "pct_construccion", lab: lab("sectores", "pct_construccion"), c: "#C3CAD2", texto: "#18212B"}, {k: "pct_agro", lab: lab("sectores", "pct_agro"), c: "#F6B40E", texto: "#18212B"}]
+      : [{k: "pct_micro", lab: lab("tamanos", "pct_micro"), c: "#C6DCF1", texto: "#18212B"}, {k: "pct_pequenas", lab: lab("tamanos", "pct_pequenas"), c: "#74ACDF", texto: "#18212B"},
+        {k: "pct_medianas", lab: lab("tamanos", "pct_medianas"), c: "#2C74B5"}, {k: "pct_grandes", lab: lab("tamanos", "pct_grandes"), c: "#1F5E97"}];
     leyenda("empresas-tamano-ley", cl);
     let txt = LEAD["empresas-tamano"](v);
-    if (fp) txt += v === "sec" ? ` En ${fp.territorio}, el ${pct(fp.pct_servicios)} eran de servicios y el ${pct(fp.pct_agro)} del agro y la pesca.`
-      : ` En ${fp.territorio}, el ${pct(fp.pct_micro)} eran microempresas y el ${pct(fp.pct_grandes)}, grandes.`;
+    if (fp) txt += v === "sec" ? L.provSec(fp) : L.provTam(fp);
     $t("empresas-tamano").textContent = txt;
     const pais = T.empresas_tamano_sector.find(r => r.codigo_indec === "00");
     // los valores con un decimal, como el texto y la cifra destacada
@@ -67,14 +84,12 @@ Object.assign(DIB, {
     if (v === "serie") {
       $t("sociedades").textContent = txt;
       return lineas(el, {anim: a, data: T.sociedades_pais, x: "anio", y0: 0, vf: n0, yf: ejeMil, xl: r => String(r.anio),
-        series: [{k: "sociedades", lab: "Sociedades comerciales", corto: "Todas", c: NAR}, {k: "sas", lab: "SAS", corto: "SAS", c: FRI}]});
+        series: [{k: "sociedades", lab: L.socTodas, corto: L.socTodasCorto, c: NAR}, {k: "sas", lab: L.sas, corto: L.sas, c: FRI}]});
     }
     if (fp && ![SOC.top[0], SOC.top2[0], SOC.bajo[0]].includes(fp.territorio))
-      txt += ` En ${fp.territorio}, ${n1(fp.cada_100000)} cada 100.000 habitantes (${n0(fp.sociedades)} sociedades).`;
+      txt += L.socProv(fp);
     $t("sociedades").textContent = txt;
-    barrasH(el, {anim: a, data: T.sociedades_provincias, k: "cada_100000", vf: n1, af: n0, ref: SOC.pais, refLab: `País ${n1(SOC.pais)}`,
-      tip: d => `<b>${d.territorio}</b><br>${n0(d.sociedades)} sociedades nuevas en ${SOC.anio}<br>${n1(d.cada_100000)} cada 100.000 habitantes<br>` +
-        `${pct(d.pct_sas)} SAS<br>${n0(d.sociedades_anterior)} en ${SOC.anio - 1}`});
+    barrasH(el, {anim: a, data: T.sociedades_provincias, k: "cada_100000", vf: n1, af: n0, ref: SOC.pais, refLab: L.pais(n1(SOC.pais)), tip: L.socTip});
   },
 });
 };

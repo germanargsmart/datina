@@ -18,6 +18,8 @@ const per = (s, corto = false) => {
   s = String(s).trim();
   let m;
   if (/^\d{4}(\/\d{2})?$/.test(s)) return s;
+  // dos años o dos temporadas ("2012 a 2014", "2022/23 a 2025/26")
+  if ((m = s.match(/^(\d{4}(?:\/\d{2})?) a (\d{4}(?:\/\d{2})?)$/))) return `${m[1]} through ${m[2]}`;
   if ((m = s.match(new RegExp(`^(\\d{1,2}) de ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[2])]} ${+m[1]}, ${m[3]}`;
   if ((m = s.match(new RegExp(`^${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} ${m[2]}`;
   if ((m = s.match(new RegExp(`^${MES} a ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} through ${MES_EN[MES_ES.indexOf(m[2])]} ${m[3]}`;
@@ -31,20 +33,29 @@ const per = (s, corto = false) => {
   }
   if ((m = s.match(new RegExp(`^del ${NORD} trimestre de (\\d{4}) al ${NORD} trimestre de (\\d{4})$`))))
     return `${trimestre(ORD[m[1]], m[2], corto)} through ${trimestre(ORD[m[3]], m[4], corto)}`;
+  // el año de una ficha con las jurisdicciones que todavía no lo publicaron ("2025 (La Pampa, 2024)": Cuentas públicas, etapa 2)
+  if ((m = s.match(/^(\d{4}) \((.+)\)$/)) && /^[^,()]+, \d{4}(, [^,()]+, \d{4})*$/.test(m[2]))
+    return `${m[1]} (` + [...m[2].matchAll(/([^,()]+), (\d{4})/g)].map(x => `${nom(x[1].trim())}, ${x[2]}`).join(", ") + ")";
   throw new Error(`datina, inglés: el período "${s}" no se entiende (EN.per en scripts/en/nucleo.js)`);
 };
 // Los nombres (docs/roadmap/INGLES.md, regla 6): las provincias quedan como son. CABA es Buenos Aires City, y la provincia, Buenos Aires
 // Province en las listas de las 24, que llevan también a CABA
 const NOM = {"CABA": "Buenos Aires City", "Ciudad de Buenos Aires": "Buenos Aires City", "Buenos Aires": "Buenos Aires Province",
-  "Partidos del Gran Buenos Aires": "Greater Buenos Aires suburbs", "Todo el país": "Argentina", "Total del país": "Argentina", "País": "Argentina",
-  "31 aglomerados urbanos": "31 urban areas"};
+  "Partidos del Gran Buenos Aires": "Greater Buenos Aires suburbs", "Partidos del GBA": "Greater Buenos Aires suburbs", "Todo el país": "Argentina", "Total del país": "Argentina", "País": "Argentina",
+  "31 aglomerados urbanos": "31 urban areas",
+  // las regiones de la EPH (Pobreza y hogares), en las barras y las tablas: dentro de una oración llevan artículo (scripts/en/partes/pobreza.js)
+  "Noreste": "Northeast", "Noroeste": "Northwest", "Pampeana": "Pampas"};
 const nom = s => NOM[s] || String(s).replace(/^Gran /, "Greater ");
 // el nombre corto de las barras en el celular, donde el castellano no lo necesita: "Buenos Aires Province" no entra en 390 píxeles
 const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs"};
 // las palabras fijas (la interfaz, los encabezados de "Ver tabla", los textos de las tablas y la comparación con la OCDE) están en
 // scripts/en/textos.json: 03 las escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como
 // en tr() de datina.js
-const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__", DIST = "__DIST__";
+// "columnas_ficha": el nombre de una columna en la tabla de una ficha, cuando no es el de todo el sitio ("casos" son "Responses" en la rotación)
+const COL_FICHA = "__COL_FICHA__";
+// las columnas que una tabla armada por el código ya trae en inglés (EN.colYa: la del BCRA lleva el nombre de la variable)
+const COL_YA = new Set();
+const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", NAC = "__NACIONALIDADES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__", DIST = "__DIST__";
 const falta = (que, s) => { throw new Error(`datina, inglés: falta "${s}" en "${que}" de scripts/en/textos.json`); };
 // los encabezados con un año o un período adentro ("promedio_2011") van por patrón, con su forma en inglés ("columnas_patrones" de
 // textos.json, que ingles.py también usa para controlar las tablas al armar)
@@ -52,6 +63,8 @@ const COL_PATRON = "__COL_PATRONES__".map(([p, en]) => [new RegExp(`^(?:${p})$`)
 const mesN = n => MES_EN[n - 1];
 const mesDe = d => MES_EN[d.getMonth()];
 const val = v => VAL[v] ?? falta("valores", v);
+// las nacionalidades ("Venezolana", "China") van aparte de los países: "China" es un país en una tabla y una nacionalidad en otra
+const nac = v => NAC[v] ?? falta("nacionalidades", v);
 // "4,8 veces el valor del país" en inglés (vecesPais en datina.js), con las mismas fracciones
 const frente = (v, pais) => {
   if (!(v >= 0 && pais > 0)) return "";
@@ -74,9 +87,15 @@ window.EN = {
   // las páginas que ya están en inglés (enlaceIdioma en datina.js): las demás direcciones llevan a la castellana
   paginas: PAGINAS,
   val,
+  nac,
   frente,
   mes: mesN,
   corto: s => CORTO[s] || s,
+  // una región de la EPH dentro de una oración (REG_ART en datina.js): en las barras y las tablas va sin artículo (nom)
+  reg: r => ({"Gran Buenos Aires": "Greater Buenos Aires", "Pampeana": "the Pampas region", "Noreste": "the Northeast", "Noroeste": "the Northwest",
+    "Cuyo": "Cuyo", "Patagonia": "Patagonia"})[r] ?? falta("regiones de la EPH (EN.reg en nucleo.js)", r),
+  // un país en una oración, con su artículo: "the United States", "the Dominican Republic"
+  art: s => /^(United States|Dominican Republic|Bahamas|Cayman Islands|Netherlands|United Kingdom|Czech Republic|Philippines|Central African Republic|United Arab Emirates|European Union|Middle East|Democratic Republic of the Congo|Republic of the Congo|Solomon Islands|Marshall Islands|Maldives|Seychelles|Comoros|Northern Mariana Islands|Holy See \(Vatican City\))$/.test(s) ? "the " + s : s,
   Mayus: s => s.charAt(0).toUpperCase() + s.slice(1),
   lista: xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs.join(""),
   // "2022 a 2024" en inglés (un promedio de años que el resumen da escrito): cualquier otra forma es un error
@@ -84,13 +103,20 @@ window.EN = {
   // un trimestre que el resumen da como [año, trimestre]
   trim: (t, corto = false) => trimestre(t[1], t[0], corto),
   // el encabezado de una columna de "Ver tabla"
-  col: c => { if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
+  colYa: c => (COL_YA.add(c), c),
+  col: (c, ficha) => { if (COL_YA.has(c)) return c; if (COL_FICHA[ficha]?.[c]) return COL_FICHA[ficha][c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
   // el texto de una celda: los nombres de lugares con su nombre en inglés, los trimestres ("2T2016"), los códigos y los números como
   // están, y lo demás de "valores"
-  celda: (c, v) => /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
-    : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : val(v),
+  // (un "nombre" o un "territorio" que está en "valores" no es un lugar: las asignaciones familiares de la AUH, los insumos de la construcción. "aglomerados" es una lista de lugares, "clave"
+  // un código, y "1S2026" un semestre, como en las series cortas: "Jan.–June 2026")
+  celda: (c, v) => /^(departamento|clave|codigo|destino|origen)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
+    : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
+    : /^[12]S\d{4}$/.test(v) ? `${v[0] === "1" ? "Jan.–June" : "July–Dec."} ${v.slice(2)}`
+    : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : val(v),
   // la comparación con la OCDE de una ficha (su botón propio) o de un indicador
   ocde: k => OCDE[k] ?? falta("ocde", k),
+  // la fuerza de una correlación: la misma escala del castellano (fuerza() en datina.js, la única, que controla prueba_escala.mjs) con su palabra en inglés
+  fuerza: r => ({"fuerte": "strong", "moderada": "moderate", "débil": "weak", "casi nula": "nearly nonexistent"})[fuerza(r)],
   // las frases con datos del núcleo (EN.f en datina.js): en castellano siguen escritas allá
   f: {
     // el nombre del gráfico para los lectores de pantalla, con la puntuación de Estados Unidos (revisión del editor, 28 de noviembre de 2026)
@@ -110,6 +136,8 @@ window.EN = {
     // "La 3.ª cifra más alta de las 24 jurisdicciones" (puestoTxt en datina.js)
     puestoTxt: (orden, n) => `${orden === 1 ? "The highest figure" : orden === n ? "The lowest figure" : orden <= n / 2 ? `The ${ordinalP(orden)}-highest figure`
       : `The ${ordinalP(n - orden + 1)}-lowest figure`} among the ${n} jurisdictions${n < 24 ? " with data" : ""}`,
+    // las temporadas juntas en el selector del dengue (dgJuntas en datina.js)
+    dgJuntas: () => `${R.dengue.prov_desde} through ${R.dengue.temp} combined`,
     // el estado de la portada: cuántas fichas, jurisdicciones y artículos
     estado: (fichas, arts) => [`${fichas} charts`, "24 jurisdictions", `${arts} articles`],
     // la aclaración de una provincia con un dato distorsionado (notaDist en datina.js, datos/manual/distorsiones.json): "distorsiones" de
@@ -126,7 +154,7 @@ window.EN = {
     textoCantidad: (filas, k, inicio, vista) => {
       const ord = [...filas].sort((p, q) => q[k] - p[k]), [p1, p2, p3] = ord.map(r => ({...r, territorio: nom(r.territorio)})), ult = nom(ord[ord.length - 1].territorio);
       return `${inicio} ${p1.territorio} had the most, ${n0(p1[k])}, followed by ${p2.territorio}, with ${n0(p2[k])}, and ${p3.territorio}, with ${n0(p3[k])}. ` +
-        `${ult} had the fewest, ${n0(ord[ord.length - 1][k])}. The number mostly follows population size, so the ${vista} view is better for comparing provinces.`;
+        `${ult} had the fewest, ${n0(ord[ord.length - 1][k])}. The number mostly follows population size, so the “${vista}” view is better for comparing provinces.`;
     },
     // la comparación con la OCDE: el texto (textoOCDE) y la nota, con las palabras de cada indicador en "ocde" de textos.json
     ocdeTexto: (k, o, f, _, viejo) => {
