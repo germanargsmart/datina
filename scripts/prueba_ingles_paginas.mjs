@@ -24,6 +24,10 @@ import { abrirChrome, espera } from "./cdp.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
 const TEXTOS = JSON.parse(readFileSync(fileURLToPath(new URL("./en/textos.json", import.meta.url)), "utf8"));
+// el resumen de los datos (sitio/datos/fichas.js), y las filas de un CSV con sus comillas ("Allegrone de Fonte, Norma")
+const RESUMEN = (t => JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)).resumen)(readFileSync(join(SITIO, "datos", "fichas.js"), "utf8"));
+const filasCsv = t => t.split(/\r?\n/).filter(Boolean).map(l => [...l.matchAll(/("([^"]|"")*"|[^,]*)(,|$)/g)].slice(0, -1)
+  .map(m => m[1].startsWith('"') ? m[1].slice(1, -1).replace(/""/g, '"') : m[1]));
 const PAGS = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TEXTOS.paginas);
 const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".geojson": "application/json", ".csv": "text/csv; charset=utf-8", ".png": "image/png", ".webp": "image/webp",
@@ -188,6 +192,23 @@ for (const pid of PAGS) {
   // también con su nombre en inglés (EN.nom: "Gran" es "Greater"), y los nombres propios que aparecen en los textos sin estar en las tablas
   for (const l of [...lugares]) if (l.startsWith("Gran ")) lugares.add("Greater " + l.slice(5));
   PROPIOS.forEach(l => lugares.add(l));
+  // los nombres propios que quedan como están ("tal_cual" de textos.json: personas, partidos, bloques y lugares de nacimiento de Instituciones
+  // políticas), de las tablas de la página, y los candidatos, las fuerzas y las listas de las elecciones presidenciales del resumen
+  const talCual = new Set(Object.values(TEXTOS.tal_cual || {}).filter(Array.isArray).flat());
+  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]))) {
+    const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8"));
+    const cols = cab.map((c, i) => talCual.has(c) ? i : -1).filter(i => i >= 0);
+    // (no los que tienen su inglés en "valores": "Militar" es "Military")
+    filas.forEach(f => cols.forEach(i => f[i] && !(f[i] in TEXTOS.valores && TEXTOS.valores[f[i]] !== f[i]) && lugares.add(f[i].normalize("NFC"))));
+  }
+  if (pid === "politica") RESUMEN.elecciones.forEach(e => e.candidatos.forEach(c => [c.c, c.fuerza, ...(c.listas || []).map(l => l.n)]
+    .forEach(x => x && lugares.add(x.normalize("NFC")))));
+  // los presidentes: sus apellidos (en los textos) y sus iniciales (en la línea de tiempo, como iniciales() en scripts/partes/politica.js)
+  if (pid === "politica") filasCsv(readFileSync(join(SITIO, "datos", "presidentes.csv"), "utf8")).slice(1).forEach(([n]) => {
+    const w = n.split(" ").filter(x => /^[A-ZÁÉÍÓÚÑ]/.test(x));
+    w.forEach(x => x.length > 2 && lugares.add(x));
+    SIGLAS.add(w.map(x => x[0]).join(""));
+  });
   // los países que se escriben igual en los dos idiomas ("Paraguay", "Chile"), de "valores" de textos.json
   // (no las letras sueltas, como los códigos de los sectores: "B" borraría la letra de "By")
   Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && k.length > 1 && lugares.add(k));

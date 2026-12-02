@@ -230,6 +230,11 @@ EN.anotar("CLAVE", () => {
       `robberies per 100,000 residents nationwide in ${R.seguridad.anio}`],
     "f-carceles": [n0(R.seguridad.sn_tasa), `people deprived of liberty in prisons per 100,000 residents as of December 31, ${R.seguridad.sn_anio}`,
       `people per 100,000 residents nationwide as of December 31, ${R.seguridad.sn_anio}`],
+    // Instituciones políticas (etapa 3)
+    "f-mujeres-congreso": [pct(R.mujeres_congreso.total), `of the seats in Congress were held by women as of ${per(R.mujeres_congreso.fecha)}: ` +
+      `${pct(R.mujeres_congreso.dip)} in the Chamber of Deputies and ${pct(R.mujeres_congreso.sen)} in the Senate`, "of the seats in Congress, held by women"],
+    "f-anios-congreso": [`${n1(R.anios_congreso.top[0].total)} years`, `in Congress since 1983 for ${R.anios_congreso.top[0].nombre}, more than anyone else`,
+      `for ${R.anios_congreso.top[0].nombre}, more than anyone else`],
     // Justicia (etapa 3)
     "f-corte-casos": [n0(R.justicia.corte.resueltos), `cases were resolved by the Supreme Court in ${R.justicia.corte.hasta}, with ` +
       `${n0(R.justicia.corte.fallos)} rulings: a single ruling can close several identical cases at once`, `cases resolved in ${R.justicia.corte.hasta}`],
@@ -373,6 +378,10 @@ EN.anotar("INDP", () => {
   };
 });
 // las tarjetas extra de "En cifras" (EXTRA en datina.js): [ficha a la que lleva, cifra, texto, y true si es la versión del país de un indicador provincial]
+// los espacios políticos dentro de una oración (ESP_TXT en datina.js), para "En cifras" de Instituciones políticas
+const ESP_FRASE = {"Peronismo": "Peronism", "UCR y aliados": "the UCR and its allies", "PRO": "PRO", "Cambiemos y Juntos por el Cambio":
+  "Cambiemos and Juntos por el Cambio", "La Libertad Avanza": "La Libertad Avanza", "Izquierda": "the left", "Fuerzas provinciales":
+  "provincial parties", "Otras fuerzas": "other parties"};
 EN.anotar("EXTRA", () => {
   const nac = R.nacimientos, PI = R.piramide, EV = R.envejecimiento, JU = R.jubilaciones;
   return {
@@ -426,6 +435,19 @@ EN.anotar("EXTRA", () => {
     "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors to the pension system for each retirement or survivor benefit paid by ANSES, the national social security agency, in ` +
       `${JU.mes ? mes(JU.mes) + " " : ""}${JU.anio}. ` +
       `In ${JU.max_anio}, there were ${n2(JU.max)}`],
+    // Instituciones políticas (etapa 3): los espacios políticos, con los mismos nombres que scripts/en/partes/politica.js
+    "x-balotaje": ["f-elecciones", pct(ELU.pct_ganador), `of the votes cast for candidates went to the ticket headed by ${ELU.ganador} in the ` +
+      `${ELU.vuelta === 2 ? "runoff" : "first round"} of ${ELU.anio}` + (ELU.vuelta === 2 ? `, and ${pct(100 - ELU.pct_ganador)} to that of ` +
+      `${ELU.candidatos.find(c => c.c !== ELU.ganador).c}` : "") + (ELU.provisorio ? ". Provisional count results" : "")],
+    "x-representacion": ["f-representacion", `${n1(CG.rep_max_v / CG.rep_min_v)} times`, `as many residents per deputy seat in ` +
+      `${nom(CG.rep_max)} (${n0(CG.rep_max_v)}) as in ${nom(CG.rep_min)} (${n0(CG.rep_min_v)}), with the ${CG.anio} population`],
+    "x-congreso": ["f-congreso", `${CG.dip[ESP_DIP[0]]} of ${CG.n_dip}`, `seats in the Chamber of Deputies were held by ` +
+      `${ESP_FRASE[ESP_DIP[0]]} as of ${per(fLarga(CG.fecha))}, more than any other political group. Next came ${ESP_FRASE[ESP_DIP[1]]}, ` +
+      `with ${CG.dip[ESP_DIP[1]]}`],
+    "x-atn": ["f-atn", n0(TRR.n_atn_ult), `provinces received National Treasury Contributions (ATN) in ${TRR.ult}, totaling ` +
+      `${TRR.atn_ult >= 10 ? n0(TRR.atn_ult) : n1(TRR.atn_ult)} billion pesos. The law does not set a formula for distributing them`],
+    "x-presidentes": ["f-presidentes", `${PRR.amba} of ${PRR.n}`, `presidents since 1983, counting the 2001 interim presidents, were born in the ` +
+      `Buenos Aires Metropolitan Area (AMBA), home to ${pct(PRR.amba_pob)} of the population`],
   };
 });
 // el título del minigráfico de cada tarjeta de "En cifras" (SERIE_CIFRA en datina.js)
@@ -495,6 +517,9 @@ EN.anotar("SERIE_CIFRA", () => ({
   "f-homicidios": "Victims of intentional homicide per 100,000 residents",
   "f-robos": "Robberies recorded per 100,000 residents",
   "x-hurtos": "Thefts recorded per 100,000 residents",
+  // Instituciones políticas (etapa 3)
+  "x-representacion": "Residents per deputy seat",
+  "x-atn": `National Treasury Contributions (ATN) by year, billions of ${TRR.ult} pesos`,
   "f-delitos": "Crimes recorded per 100,000 residents",
   "f-carceles": "People deprived of liberty per 100,000 residents",
   // Precios y actividad (etapa 2)

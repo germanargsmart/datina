@@ -246,7 +246,16 @@
     "CLAVE.f-corte-casos": "1027d6f5",
     "CLAVE.f-fiscalias-federales": "b4b0d4ef",
     "CLAVE.f-cortes-provinciales": "7bbec8c4",
-    "CLAVE.f-justicia-provincial": "2d6a3448"
+    "CLAVE.f-justicia-provincial": "2d6a3448",
+    "CLAVE.f-mujeres-congreso": "9a857264",
+    "EXTRA.x-balotaje": "2c7df480",
+    "EXTRA.x-representacion": "f4425d88",
+    "EXTRA.x-congreso": "dd7754e6",
+    "EXTRA.x-atn": "44c2f562",
+    "EXTRA.x-presidentes": "2fb731de",
+    "SERIE_CIFRA.x-representacion": "49287834",
+    "SERIE_CIFRA.x-atn": "437c390a",
+    "CLAVE.f-anios-congreso": "26360268"
   },
   "inicio": {
     "parte": "35461a5c",
@@ -431,5 +440,12 @@
     "TX.fiscalias-federales": "597c2c72",
     "TX.cortes-provinciales": "0d9ffb82",
     "TX.justicia-provincial": "d9c6015f"
+  },
+  "politica": {
+    "parte": "f91ea1c5",
+    "TX.mujeres-congreso": "950518bb",
+    "TX.mujeres-congreso-serie": "401ff227",
+    "TX.anioscong": "bb77713c",
+    "TX.presupuesto": "a3078230"
   }
 }

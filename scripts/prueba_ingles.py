@@ -80,6 +80,34 @@ def periodos(problemas):
     return len(vals)
 
 
+def listas(problemas):
+    """Instituciones políticas: los tramos de años y las listas de espacios o de provincias de "Ver tabla". ingles.py decide qué valores se
+    pasan con la regla (_TRAMOS y _sep_y) y la página los escribe (EN.tramos y EN.sepY): los dos tienen que separar y reconocer lo mismo."""
+    casos = ["1983 a 1985", "1993 a 2001 y desde 2023", "1987 y 1989 a 1993", "1993 a 1997, 2001 a 2003, 2013 a 2015 y desde 2026", "2001",
+             "Otras fuerzas, UCR y aliados, Cambiemos y Juntos por el Cambio y Fuerzas provinciales", "Otras fuerzas e Izquierda",
+             "Buenos Aires y CABA", "Cambiemos y Juntos por el Cambio", "UCR y aliados", "mayo de 2026", "1983 a"]
+    esperado = {"1993 a 2001 y desde 2023": "1993–2001, since 2023", "1987 y 1989 a 1993": "1987, 1989–1993"}
+    nucleo = (RAIZ / "scripts" / "en" / "nucleo.js").read_text(encoding="utf-8")
+    nucleo = re.sub(r'"__(COL_PATRONES|PAGINAS)__"', "[]", nucleo)
+    nucleo = re.sub(r'"__\w+__"', "{}", nucleo)
+    js = ("const fs = require('fs'); const [src, v] = fs.readFileSync(0, 'utf8').split('\\u0000'); global.window = {}; eval(src);"
+          "const out = {}; for (const s of JSON.parse(v)) out[s] = {tramo: window.EN.esTramo(s), en: window.EN.esTramo(s) ? window.EN.tramos(s) : null,"
+          " sep: window.EN.sepY(s)}; console.log(JSON.stringify(out));")
+    r = subprocess.run(["node", "-e", js], input=nucleo + "\u0000" + json.dumps(casos), capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        problemas.append("EN.tramos y EN.sepY no se pudieron correr: " + r.stderr[-500:])
+        return 0
+    J = json.loads(r.stdout)
+    for s in casos:
+        if bool(ingles._TRAMOS.fullmatch(s)) != J[s]["tramo"]:
+            problemas.append(f"_TRAMOS y TRAMOS no reconocen igual {s!r}")
+        if ingles._sep_y(s) != J[s]["sep"]:
+            problemas.append(f"_sep_y y EN.sepY no separan igual {s!r}: {ingles._sep_y(s)} y {J[s]['sep']}")
+        if s in esperado and J[s]["en"] != esperado[s]:
+            problemas.append(f"EN.tramos da {J[s]['en']!r} con {s!r}, y tendría que dar {esperado[s]!r}")
+    return len(casos)
+
+
 def controles(problemas):
     T = json.loads(ingles.TEXTOS.read_text(encoding="utf-8"))
     R = resumen()
@@ -187,10 +215,12 @@ def palabras(problemas):
 if __name__ == "__main__":
     problemas = []
     n_per = periodos(problemas)
+    n_lis = listas(problemas)
     n_con = controles(problemas)
     n_pal = palabras(problemas)
     if problemas:
         print("Problemas de la edición en inglés:\n" + "\n".join("  " + p for p in problemas))
         sys.exit(1)
-    print(f"Inglés: {n_per} períodos iguales en Python y en la página, {n_con} controles del armado que frenan o pasan como deben, "
+    print(f"Inglés: {n_per} períodos y {n_lis} tramos y listas iguales en Python y en la página, {n_con} controles del armado que frenan o pasan "
+          f"como deben, "
           f"y {n_pal} textos sin las palabras de la regla 2 ni términos fuera del glosario.")
