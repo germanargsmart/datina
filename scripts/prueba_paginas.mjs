@@ -521,12 +521,15 @@ const temasMal = await q.eval(`[...document.querySelectorAll("#secciones .tg-ite
   return (f.position !== "absolute" || !alBorde) ? t + ": el enlace no cubre el tema" : !subs ? t + ": un subtema no se puede tocar" : ""; }).filter(Boolean).join(", ")`);
 if (temasMal) problemas.push(`index.html: ${temasMal}`);
 // una sola grilla en la portada (2 de diciembre de 2026, revisión "bloque contra bloque", decisión del autor): Explorá y Herramientas empiezan sus
-// columnas donde las tarjetas de los datos destacados, y Herramientas va en renglones, sin fondo de tarjeta ni rótulo
+// columnas donde las tarjetas de los datos destacados, y Herramientas va sin el rótulo (modelo 3, paneles grises)
 const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width).map(e => Math.round(e.getBoundingClientRect().left)))].filter(x => x >= 0).sort((a, b) => a - b);
   const d = L(".destacado").slice(0, 4).join(","), e = L("#secciones .tg").join(","), h = L("#herramientas-grid .herr").join(","), herr = [...document.querySelectorAll("#herramientas-grid .herr")], mal = [];
   if (e !== d) mal.push("Explorá en " + e + " y los datos destacados en " + d);
   if (h !== d) mal.push("Herramientas en " + h + " y los datos destacados en " + d);
-  if (herr.some(a => getComputedStyle(a).backgroundColor !== "rgba(0, 0, 0, 0)")) mal.push("Herramientas con fondo de tarjeta");
+  // Provincias por región (modelo 3): las cinco regiones del menú Provincias, con las 24 jurisdicciones, en las mismas columnas
+  const pc = L(".prov-home .prov-col").join(","), regs = document.querySelectorAll(".prov-home .prov-reg").length, enl = document.querySelectorAll(".prov-home .prov-reg a[href]").length;
+  if (pc !== d) mal.push("Provincias en " + pc + " y los datos destacados en " + d);
+  if (regs !== 5 || enl !== 24) mal.push("Provincias con " + regs + " regiones y " + enl + " enlaces");
   if (herr.some(a => { const t = a.querySelector(".sec-tipo"); return t && getComputedStyle(t).display !== "none"; })) mal.push("Herramientas con el rótulo");
   // sin subtemas en Explorá (pedido del autor del 2 de diciembre de 2026): siguen en los menús y en el pie
   if (document.querySelector("#secciones .tg-subs, #secciones .tg-item a + a")) mal.push("Explorá con subtemas");
