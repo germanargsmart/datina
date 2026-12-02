@@ -15,6 +15,9 @@
 //   respuesta de cada artículo en la página Artículos y "Artículos con este dato" en el pie de cada ficha. Lo calcula, con el código de los
 //   artículos, window.DATINA_ARMADO_ARTICULOS() en cada página que lo tiene: todas tienen que dar lo mismo (si no, el armado frena), así que el
 //   resultado no depende de qué página se abre primero. Se escribe en todas las páginas cuando ya se leyeron todas.
+// - los doce datos destacados de la portada (1 de diciembre de 2026, revisión de la portada, pedido del autor): la cifra, qué mide y sus filas,
+//   sin provincia elegida. Sin esto, sin JavaScript las tarjetas quedaban vacías y la portada no tenía ninguna cifra escrita. Si una tarjeta
+//   no se puede escribir, el armado frena. datina.js las vuelve a escribir al cargar (con una provincia guardada, con la suya)
 // - la edición en inglés (docs/roadmap/INGLES.md, 28 de noviembre de 2026) va en una corrida aparte, con --en: solo las páginas de sitio/en/,
 //   después de todo el castellano (03 la corre al final, y si falla, el castellano ya está escrito). Sin lo de los artículos: sus páginas
 //   están en castellano y lo calculan ellas
@@ -74,6 +77,8 @@ const ANTES = `{
 // las secciones de la página fija de cada provincia que arma datina.js con sus datos
 const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos"];
 const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt: [...document.querySelectorAll("[data-t]")].map(e => [e.dataset.t, e.textContent]),
+  dest: [...document.querySelectorAll(".destacado[data-clave]")].map(a => [a.dataset.clave, a.querySelector(".c-num")?.innerHTML || "",
+    a.querySelector(".c-txt")?.innerHTML || "", a.querySelector(".c-rango")?.innerHTML || "", !!a.querySelector(".c-rango.con-filas")]),
   arts: window.DATINA_ARMADO_ARTICULOS ? window.DATINA_ARMADO_ARTICULOS() : null,
   prov: document.body.dataset.prov ? Object.fromEntries(${JSON.stringify(PROV)}.map(id => document.getElementById(id)).filter(Boolean).map(e => {
     const c = e.cloneNode(true); c.querySelectorAll("svg").forEach(s => s.replaceChildren());
@@ -161,7 +166,7 @@ function pieArts(h, id, html) {
   if (n || x.index > fin) { console.error(`${id}: no se encontró dónde termina el pie de la ficha`); process.exit(1); }
   return h.slice(0, x.index) + html + h.slice(x.index);
 }
-let nArt = 0, nPar = 0, nProv = 0, nPies = 0, nResp = 0, nPortada = 0;
+let nArt = 0, nPar = 0, nProv = 0, nPies = 0, nResp = 0, nPortada = 0, nDest = 0;
 for (const f of PAGINAS) {
   let h = leer(f);
   // lo de los artículos (DATINA_ARMADO_ARTICULOS): las tarjetas de la portada antes de las piezas del Laboratorio, la respuesta de cada
@@ -172,7 +177,16 @@ for (const f of PAGINAS) {
       return ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`; });
     for (const [id, html] of Object.entries(ARTS.pies)) { const h2 = pieArts(h, id, html); if (h2 !== h) nPies++; h = h2; }
   }
-  const {notas, secciones, dt, prov} = resultado[f];
+  const {notas, secciones, dt, prov, dest} = resultado[f];
+  // los datos destacados: cada tarjeta, en su lugar vacío de la plantilla. Las doce tienen que quedar escritas, con su cifra
+  for (const [id, num, txt, rango, filas] of dest) {
+    const re = new RegExp(`(<a class="tarjeta destacado"[^>]*\\sdata-clave="${reEsc(id)}"[^>]*>(?:(?!</a>)[\\s\\S])*?<span class="c-num">)</span>` +
+      `<span class="c-pie"><span class="c-txt"></span><span class="c-rango"></span>`);
+    const h2 = num.trim() ? h.replace(re, (_, a) => `${a}${num}</span><span class="c-pie"><span class="c-txt">${txt}</span>` +
+      `<span class="c-rango${filas ? " con-filas" : ""}">${rango}</span>`) : h;
+    if (h2 === h) { console.error(`${f}: el dato destacado ${id} no se pudo escribir (${num.trim() ? "no está su lugar vacío en la plantilla" : "sin cifra"})`); process.exit(1); }
+    h = h2; nDest++;
+  }
   for (const [id, {html, oculto}] of Object.entries(prov)) {
     const nuevo = reemplazarTodo(h, id, html, oculto, secciones[id]);
     if (nuevo == null) { console.error(`${f}: no se encontró dónde termina #${id}`); process.exit(1); }
@@ -202,5 +216,9 @@ if (!EN) {
     writeFileSync(join(SITIO, f404), h);
   } catch (err) { if (err.code !== "ENOENT") throw err; }
 }
-console.log(`Texto en el HTML${EN ? " (inglés)" : ""}: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados y ${nProv} secciones de las provincias. ` +
+// la portada tiene que quedar con sus doce datos destacados escritos (en castellano y en inglés)
+const conDest = PAGINAS.filter(f => /<a class="tarjeta destacado"/.test(leer(f)));
+const vacias = conDest.filter(f => (leer(f).match(/<span class="c-cifra">[^<]+<\/span>/g) || []).length < (leer(f).match(/<a class="tarjeta destacado"/g) || []).length);
+if (vacias.length) { console.error(`Datos destacados sin su cifra escrita en ${vacias.join(", ")}: el texto no quedó completo.`); process.exit(1); }
+console.log(`Texto en el HTML${EN ? " (inglés)" : ""}: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados, ${nProv} secciones de las provincias y ${nDest} datos destacados. ` +
   `De los artículos (calculado en ${conArts.length} páginas): ${nPortada} portada, ${nResp} respuestas y ${nPies} pies de fichas.`);

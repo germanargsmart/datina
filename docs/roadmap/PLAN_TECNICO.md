@@ -180,6 +180,8 @@ Lo que explica los números (de los informes de Lighthouse de la portada y de Ne
 
 Los 24 artículos y Corte Suprema se leen enteros sin JavaScript. Quedan: el texto propio de cada provincia en su página fija (la tercera parte: hoy las 24 muestran sin JavaScript el mismo texto, sin sus cifras, y su párrafo de escuelas y hospitales vacío), los 12 párrafos de los capítulos de Instituciones políticas que no están a la vista y unos pocos de Precios y actividad, Sector externo, Cuentas públicas, Población, Pobreza y hogares y Salud, que se escriben cuando se dibuja su gráfico.
 
+Agregado del 1 de diciembre de 2026 (revisión de la portada): los doce datos destacados de la portada tampoco tenían su cifra sin JavaScript, y no figuraban en esta lista. `texto_en_html.mjs` los escribe desde ese día, en castellano y en inglés.
+
 #### Tercera parte, hecha el mismo día
 
 En las 24 páginas fijas, `texto_en_html.mjs` escribe también las tarjetas del perfil, "Dónde se destaca", "Cómo cambió su puesto" y los censos, ya completos y sin sus gráficos (cada `svg` queda vacío), con los enlaces a las fichas de otra página resueltos como lo hace `destinoDe`. "Comparar con otra provincia" no entra: es un selector. Y 03 escribe en cada página fija su título ("Neuquén en números"), su línea de habitantes y su historia, a la vista: antes llevaba el título de la página general y las historias de las 24, ocultas, así que un buscador leía el mismo texto en las 24 páginas. Las otras 23 ya no van (cada página pasa de 226 KB a 84 KB).
