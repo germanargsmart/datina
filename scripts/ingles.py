@@ -16,6 +16,7 @@ Los {{ruta}} de los textos en inglés pasan por periodo(): {{ruta|per}} da "May 
 Sola, lista las claves de una ficha con su castellano y su huella, para escribir textos.json:
     python scripts/ingles.py f-empleo
 """
+import fnmatch
 import hashlib
 import html
 import json
@@ -50,6 +51,9 @@ def periodo(s, corto=False):
     s = str(s).strip()
     if re.fullmatch(r"\d{4}(/\d{2})?", s):
         return s
+    # dos años o dos temporadas ("2012 a 2014", "2022/23 a 2025/26": Salud, etapa 2)
+    if m := re.fullmatch(r"(\d{4}(?:/\d{2})?) a (\d{4}(?:/\d{2})?)", s):
+        return f"{m[1]} through {m[2]}"
     if m := re.fullmatch(rf"(\d{{1,2}}) de {_MES} de (\d{{4}})", s):
         return f"{MES_EN[MES_ES.index(m[2])]} {int(m[1])}, {m[3]}"
     if m := re.fullmatch(rf"{_MES} de (\d{{4}})", s):
@@ -72,6 +76,11 @@ def periodo(s, corto=False):
                 else f"the four quarters through Q{n} {a}")
     if m := re.fullmatch(rf"del {_NORD} trimestre de (\d{{4}}) al {_NORD} trimestre de (\d{{4}})", s):
         return f"{_trim(ORD[m[1]], m[2], corto)} through {_trim(ORD[m[3]], m[4], corto)}"
+    # el año de una ficha con las jurisdicciones que todavía no lo publicaron ("2025 (La Pampa, 2024)": Cuentas públicas, etapa 2)
+    if (m := re.fullmatch(r"(\d{4}) \((.+)\)", s)) and re.fullmatch(r"[^,()]+, \d{4}(, [^,()]+, \d{4})*", m[2]):
+        pares = re.findall(r"([^,()]+), (\d{4})", m[2])
+        nombres = {"CABA": "Buenos Aires City", "Buenos Aires": "Buenos Aires Province"}
+        return f"{m[1]} (" + ", ".join(f"{nombres.get(p.strip(), p.strip())}, {a}" for p, a in pares) + ")"
     raise FallaIngles(f'el período "{s}" no se entiende (periodo() en scripts/ingles.py y EN.per en scripts/en/nucleo.js)')
 
 
@@ -85,13 +94,23 @@ _PIEZAS = [
     ("h2", r"<h2>(.*?)</h2>", False),
     ("sub", r'<p class="ficha-sub">(.*?)</p>', False),
     ("m.", r'<button type="button" data-m="([\w-]+)"[^>]*>(.*?)</button>', False),
+    # las pestañas de una ficha con varias vistas (f-envejecimiento): su número completa la clave ("tab.2")
+    ("tab.", r'<button type="button" role="tab" id="tab-[\w-]+?-(\d+)"[^>]*>(.*?)</button>', False),
     ("o.", r'<option value="([\w-]+)"[^>]*>(.*?)</option>', False),
     ("clave-color", r'<p class="clave-color"[^>]*>(.*?)</p>', False),
+    # el aviso de un quiebre de serie (f-escolarizacion)
+    ("aviso", r'<p class="aviso-serie">(.*?)</p>', False),
+    # el botón a una herramienta que no está en inglés (f-pobreza, al consultor de pobreza): el texto en inglés dice "(in Spanish)"
+    ("consultar", r'<p class="ir-consultas"><a class="boton principal" href="[^"]*">(.*?)</a></p>', False),
     ("nota", r'<p class="nota">(.*?)</p>', False),
     ("fuente", r'<div class="pie"><span>(.*?)</span>', False),
-    ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"', True),
-    ("selector", r'<label class="selector-ficha"><span>(.*?)</span>', True),
-    ("descarga", r'<a href="[^"]*" download>(.*?)</a>', True),
+    # (con más atributos después del nombre, como el del BCRA: su data-vistas es el estado de los botones, que la parte rehace en inglés)
+    ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"[^>]*>', True),
+    ("pestanas", r'<div class="conmutador pestanas" role="tablist" aria-label="([^"]*)"', True),
+    # el rótulo de un selector, con o sin id en la etiqueta (dg-elige, en el dengue)
+    ("selector", r'<label class="selector-ficha"[^>]*><span>(.*?)</span>', True),
+    # con pestañas, cada descarga lleva su data-panel y hidden antes de download
+    ("descarga", r'<a href="[^"]*"[^>]*\sdownload>(.*?)</a>', True),
 ]
 
 
@@ -104,10 +123,17 @@ def _ficha(h, ident):
 
 def piezas(cuerpo):
     """Las piezas con texto del cuerpo de una ficha: [(clave, patrón, es_ui, match)], en orden."""
-    out = []
+    out, vistas = [], {}
     for clave, patron, ui in _PIEZAS:
         for m in re.finditer(patron, cuerpo, re.S):
-            out.append((clave + m[1] if clave.endswith(".") else clave, patron, ui, m))
+            k = clave + m[1] if clave.endswith(".") else clave
+            # la misma clave dos veces en una ficha con otro texto (dos pestañas con un botón "serie" cada una: f-reservas-bcra): la segunda
+            # es "m.serie#2". Con el mismo texto, la misma clave
+            vistas.setdefault(k, [])
+            if not ui and m[m.lastindex] not in vistas[k]:
+                vistas[k].append(m[m.lastindex])
+            n = vistas[k].index(m[m.lastindex]) + 1 if not ui else 1
+            out.append((k if n == 1 else f"{k}#{n}", patron, ui, m))
     return out
 
 
@@ -167,8 +193,8 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         import shutil
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
-    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_PATRONES__": T["columnas_patrones"],
-                                         "__VALORES__": T["valores"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"]), "__DIST__": T["distorsiones"]})
+    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_FICHA__": T["columnas_ficha"], "__COL_PATRONES__": T["columnas_patrones"],
+                                         "__VALORES__": T["valores"], "__NACIONALIDADES__": T["nacionalidades"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"]), "__DIST__": T["distorsiones"]})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
     # lo que leen varias páginas en inglés (las cifras destacadas, los indicadores por provincia y los minigráficos): en todas
     comun, v_comun = _js("comun.js")
@@ -213,9 +239,11 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
             for k, _, es_ui, m in sorted(armadas, key=lambda x: -x[3].start(x[3].lastindex)):
                 g = m.lastindex
                 if es_ui:
-                    if m[g] not in ui:
+                    # una palabra que en esta pieza dice otra cosa que en el resto de la interfaz va con la pieza adelante: "selector:País"
+                    # es "Country", y "País" a secas, el rótulo del país en los gráficos, "Argentina" (Sector externo, etapa 2)
+                    if f"{k}:{m[g]}" not in ui and m[g] not in ui:
                         raise FallaIngles(f'{ident}: falta "{m[g]}" en "ui" de textos.json')
-                    nuevo = ui[m[g]]
+                    nuevo = ui.get(f"{k}:{m[g]}", ui.get(m[g]))
                 else:
                     nuevo = _completar(fe[k][1], resumen, f"{ident}.{k}")
                     if k == "fuente":
@@ -288,7 +316,10 @@ def _hreflang(h, pid, raiz, url_sitio=""):
 # "Ver tabla" en inglés (EN.col y EN.celda en nucleo.js) y los rótulos que salen de las tablas (val()) frenan con una columna o un valor sin
 # inglés. Eso pasa al abrir la tabla, no al armar: una columna o un rubro nuevo después de una actualización rompería la página en inglés con
 # el armado en verde. Acá se revisan al armar las tablas de cada ficha (los CSV de su pie), con las mismas reglas que nucleo.js.
-_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion"}
+# los nombres propios de las tablas: quedan como son (los departamentos, desde Educación, etapa 2)
+# ("clave" es un código: los aglomerados y las regiones de la pobreza)
+# ("codigo", "destino" y "origen" son las claves de los países y las zonas de las tablas del comercio exterior: Sector externo, etapa 2)
+_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento", "aglomerados", "clave", "codigo", "destino", "origen"}
 
 
 def _columna_en(c, T):
@@ -315,13 +346,15 @@ def _tablas(h, pid, T, sitio, conf=None):
             if not _columna_en(c, T):
                 faltan.append(f'columna "{c}" ({n}.csv) en "columnas"')
         for i, c in enumerate(cab):
-            if c in _NOMBRES:
+            # (el código de la jurisdicción no se ve en "Ver tabla" cuando la tabla tiene el nombre: los insumos de la construcción)
+            if c in _NOMBRES or (c == "codigo_indec" and "territorio" in cab):
                 continue
             for fila in filas[1:]:
                 v = fila[i] if i < len(fila) else ""
-                if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}", v) or v in T["valores"]:
+                dic = "nacionalidades" if c == "nacionalidad" else "valores"
+                if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}|[12]S\d{4}", v) or v in T[dic]:
                     continue
-                faltan.append(f'valor "{v}" ({n}.csv, {c}) en "valores"')
+                faltan.append(f'valor "{v}" ({n}.csv, {c}) en "{dic}"')
     if faltan:
         faltan = list(dict.fromkeys(faltan))
         raise FallaIngles(f"{pid}: las tablas de sus fichas tienen {len(faltan)} textos sin inglés: " + "; ".join(faltan[:80]))
@@ -329,7 +362,8 @@ def _tablas(h, pid, T, sitio, conf=None):
 
 # los períodos del resumen que usa la página en inglés (el pie, las descripciones, los textos del código) tienen que entenderse: uno con
 # una forma nueva haría fallar EN.per en el navegador. "resumen" de la página dice qué partes del resumen lee ("nuevos.ex_*": solo esas
-# claves), y "periodos_no" de textos.json, las rutas con un mes que no son períodos (frases)
+# claves), y "periodos_no" de textos.json, las rutas con un mes que no son períodos (frases, o las unidades de las variables del BCRA:
+# "índice, 2 de febrero de 2002 = 1"), con comodines ("externo.bcra.variables.*.u")
 _CON_PERIODO = re.compile(r"\b(" + "|".join(MES_ES) + r"|trimestre|semestre)\b")
 
 
@@ -343,7 +377,7 @@ def _periodos(resumen, pid, conf, T):
         elif isinstance(v, list):
             for i, x in enumerate(v):
                 mirar(x, f"{ruta}.{i}")
-        elif isinstance(v, str) and _CON_PERIODO.search(v) and ruta not in T.get("periodos_no", []):
+        elif isinstance(v, str) and _CON_PERIODO.search(v) and not any(fnmatch.fnmatchcase(ruta, x) for x in T.get("periodos_no", [])):
             try:
                 periodo(v)
             except FallaIngles:
@@ -372,7 +406,9 @@ def _periodos(resumen, pid, conf, T):
 # día el inglés: python scripts/ingles.py --anotar
 HUELLAS = JS_EN / "huellas.json"
 DATINA = RAIZ / "scripts" / "datina.js"
-NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "citaFicha", "nombreGrafico", "htmlMini", "tablaDatos"]
+NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "depsTop", "citaFicha", "nombreGrafico", "htmlMini", "tablaDatos",
+                    # Salud (etapa 2): el texto del censo sin cobertura, las causas de muerte dichas en una oración y las temporadas del dengue
+                    "textoCenso", "CM_FRASE", "dgJuntas"]
 
 
 def _bloques(lineas):
@@ -405,7 +441,8 @@ def _entradas_js(texto):
                 seg = "\n".join(buf)
                 k = actual
                 if nombre == "INDP":
-                    m = re.search(r'\bk:"(\w+)"', seg)
+                    # la medida con su nombre, o el de la constante que la tiene (k:ADO_ULT es "pct_" y el año del dato)
+                    m = re.search(r'\bk:\s*"?(\w+)"?', seg)
                     k = f"{actual}|{m[1] if m else ''}"
                 out.setdefault(f"{nombre}.{k}", seg)
         for l in lineas[ini:fin]:
@@ -649,6 +686,36 @@ if __name__ == "__main__":
         print(f"Huellas anotadas en {HUELLAS.relative_to(RAIZ)}: " + (", ".join(cambio) if cambio else "ninguna cambió"))
         sys.exit(0)
     plantilla = (RAIZ / "scripts" / "plantilla.html").read_text(encoding="utf-8")
+    if sys.argv[1:2] == ["--pagina"] and len(sys.argv) == 3:
+        # lo que le falta en inglés a una página, leído de su HTML castellano ya armado (sitio/<página>.html), como JSON (etapa 2, 29 de
+        # noviembre de 2026): sus fichas, los textos fuera de las fichas que no están en "comun" ni en sus patrones (con su huella, para
+        # "textos" de la página), "Para entender los datos" con sus huellas y las claves de cada ficha con su castellano
+        pid = sys.argv[2]
+        T = json.loads(TEXTOS.read_text(encoding="utf-8"))
+        h = (RAIZ / "sitio" / f"{pid}.html").read_text(encoding="utf-8")
+        ex = json.loads(EXPLICADORES.read_text(encoding="utf-8")).get(pid, {})
+        TIPOS = [("bloques", "titulo", "texto"), ("glosario", "termino", "definicion")]
+        explic = {x[c] for tipo, a, b in TIPOS for x in ex.get(tipo, []) for c in (a, b)}
+        fichas = re.findall(r'<article class="ficha[^"]*" id="([\w-]+)"', h)
+        cuerpo = h[h.index("<body"):]
+        cuerpo = re.sub(r'<article class="ficha.*?</article>|<script.*?</script>|<style.*?</style>|<!--.*?-->', "<x>", cuerpo, flags=re.S)
+        cuerpo = re.sub(r'(<div class="explicador" id="para-entender">.*?)(?=<nav class="pasos"|</section>)',
+                        lambda m: re.sub(r'<a [^>]*target="_blank"[^>]*>.*?</a>', "<x>", m[1], flags=re.S), cuerpo, count=1, flags=re.S)
+        faltan = {}
+        for s in re.findall(r">([^<]+)<", cuerpo) + re.findall(r'\b(?:aria-label|aria-roledescription|title|placeholder|alt|data-corta)="([^"]+)"', cuerpo):
+            t = html.unescape(s.strip())
+            if t and not re.fullmatch(r"[\W\d_]*", t) and t not in _COMO_ESTA and t not in explic and t not in T["comun"] \
+                    and huella(t) not in {hu for hu, _ in T["paginas"].get(pid, {}).get("textos", [])} and not any(re.fullmatch(p, t) for p, _ in T.get("comun_patrones", [])):
+                faltan[huella(t)] = t
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(json.dumps({
+            "fichas": fichas,
+            "textos": [[k, v] for k, v in faltan.items()],
+            "explicador": {tipo: [[huella(x[a]), x[a], huella(x[b]), x[b]] for x in ex.get(tipo, [])] for tipo, a, b in TIPOS},
+            "claves": {f: {k: [hu, t] for k, t, hu in claves_ficha(plantilla, f)} for f in fichas},
+            "sobra": {f: s for f in fichas if (s := _sin_piezas(_ficha(plantilla, f)[1]))},
+        }, ensure_ascii=False, indent=1))
+        sys.exit(0)
     for ident in sys.argv[1:]:
         sobra = _sin_piezas(_ficha(plantilla, ident)[1])
         print(f"== {ident}" + (f"  (textos sin clave: {sobra})" if sobra else ""))

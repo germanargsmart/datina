@@ -381,7 +381,7 @@
    ],
    "evidencia": {
     "archivo": "scripts/partes/construccion.js",
-    "contiene": "pesos de ${CN.op_ult}`, data: T.obra_publica_serie});"
+    "contiene": "unidad: L.opUnidad(), data: T.obra_publica_serie});"
    }
   },
   "parques_nacionales_lista": {
@@ -444,7 +444,7 @@
    ],
    "evidencia": {
     "archivo": "scripts/partes/migraciones.js",
-    "contiene": "columnasApiladas(el, {anim: a, data: T.radicaciones_anual, vf: n0, af: v => n0(v / 1e3)"
+    "contiene": "columnasApiladas(el, {anim: a, data: T.radicaciones_anual, vf: n0, af: L.radEje"
    }
   },
   "recaudacion_anual": {

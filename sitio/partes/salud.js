@@ -1,5 +1,59 @@
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["salud"] = () => {
+const L = TXP.salud = {
+varones: "Varones", mujeres: "Mujeres", total: "Total",
+varonesSui: "Varones", mujeresSui: "Mujeres",
+tri: t => t,
+ocdeRef: (anio, v) => `Promedio OCDE ${anio}: ${n1(v)}`,
+pais: v => `País ${v}`,
+anios: v => n1(v) + " años",
+suiNombre: "Suicidios por cada 100.000 habitantes de 5 años y más",
+suiExtra: r => `<br>${n0(r.casos)} ${r.casos === 1 ? "caso" : "casos"} en ${R.suicidio.anio}`,
+suicidios: "Suicidios", viales: "Viales", homicidios: "Homicidios", femicidios: "Femicidios",
+osPrepaga: "Obra social o prepaga", planEstatal: "Plan estatal de salud", ninguna: "Ninguna", todoElPais: "Todo el país",
+coberturaTipo: (P, CT, ft) => `En el Censo 2022, el ${pct(P.obra_social_prepaga)} de las personas tenía obra social o prepaga, incluido el PAMI, ` +
+`el ${pct(P.plan_estatal)} solo un programa o plan estatal de salud y el ${pct(P.sin_cobertura)} ninguna de las dos. La obra social o prepaga ` +
+`iba del ${pct(CT.os_min[1])} en ${CT.os_min[0]} al ${pct(CT.os_max[1])} en ${CT.os_max[0]}, y el plan estatal, del ${pct(CT.plan_min[1])} en ` +
+`${CT.plan_min[0]} al ${pct(CT.plan_max[1])} en ${CT.plan_max[0]}.` + (ft ? ` En ${ft.territorio}, ${pct(ft.obra_social_prepaga)}, ${pct(ft.plan_estatal)} ` +
+`y ${pct(ft.sin_cobertura)}.` : ""),
+coberturaProv: fp => ` En ${fp.territorio}, el ${pct(fp.sin_cobertura)}.`,
+dhProv: (fp, k) => ` En ${fp.territorio}, la mitad de sus ${n0(fp.escuelas_rurales)} escuelas rurales queda a más de ${n1(fp[k])} km.`,
+dhCaba: " CABA no tiene escuelas rurales.",
+dhTip: d => `<b>${d.territorio}</b><br>${n0(d.escuelas_rurales)} escuelas rurales<br>La mitad, a más de ${n1(d.mediana_km_hospital)} km de un hospital ` +
+`público con internación (${pct(d.pct_mas_20_km)} a más de 20 km)<br>La mitad, a más de ${n1(d.mediana_km_terapia)} km de uno con terapia ` +
+`intensiva (${pct(d.pct_terapia_mas_100_km)} a más de 100 km)`,
+hspProv: (fp, k, ti) => ` En ${fp.territorio}, ${n1(fp[k])} cada 100.000 habitantes (${n0(ti ? fp.con_terapia_intensiva : fp.hospitales)}).`,
+hspTip: d => `<b>${d.territorio}</b><br>${n1(d.hospitales_cada_100000)} hospitales públicos con internación cada 100.000 habitantes (${n0(d.hospitales)})<br>` +
+`${n1(d.terapia_cada_100000)} con terapia intensiva cada 100.000 (${n0(d.con_terapia_intensiva)})`,
+mdcProv: (fp, k) => ` En ${fp.territorio}, ${n1(fp[k])} cada 10.000 habitantes.`,
+mdcTip: d => `<b>${d.territorio}</b><br>${n1(d.activos_cada_10000)} médicos activos cada 10.000 habitantes (${n0(d.activos)})<br>` +
+`${n1(d.habilitados_cada_10000)} habilitados cada 10.000 (${n0(d.habilitados)})<br>${pct(d.pct_activos)} de los habilitados, activos`,
+cmTip: (d, f, k, g, mk) => `<b>${d.territorio}</b><br>${f(d[k])} muertes por año cada 100.000 habitantes, ajustada por edad` +
+(g === "total" ? `<br>${n0(d.tasa_bruta)} sin ajustar` : `<br>${pct(d[mk] / d.muertes * 100)} de las muertes de la provincia`) +
+`<br>${n0(d[mk])} muertes de ${CM.desde} a ${CM.hasta}`,
+trnSerieTip: d => `<b>${d.territorio}</b><br>${n0(d.muertes)} muertes en siniestros viales`,
+trnTip: d => `<b>${d.territorio}</b><br>${n1(d.cada_100000)} muertes por año cada 100.000 habitantes<br>${n0(d.muertes_por_anio)} muertes por año, ` +
+`promedio de ${TRN.desde} a ${TRN.hasta}`,
+causaLab: x => x.lab,
+causas: (gk, sumaVida, fuertes) => {
+const causasSentido = (l, s) => l.length ? `la mortalidad por ${listaY(l.map(x => `${x.lab.toLowerCase()} (correlación de ${n2(x.r_cobertura)})`))} tiende a ser más ${s}` : "";
+return `Entre ${MC.anios[0]} y ${MC.anios[1]} murieron en el país ${n0(MC.muertes)} bebés antes de cumplir un año. ` +
+`El ${pct(gk.perinatales.pct)} murió por afecciones perinatales, como la prematurez y las complicaciones del embarazo y el parto, y el ${pct(gk.malformaciones.pct)}, por malformaciones congénitas. ` +
+`Las enfermedades respiratorias, las infecciosas y las causas externas, que suelen estar más ligadas a las condiciones de vida, sumaron el ${pct(sumaVida)}. ` +
+(fuertes.length ? `En las provincias con más población sin obra social, prepaga ni plan estatal de salud, ${listaY([causasSentido(fuertes.filter(x => x.r_cobertura > 0), "alta"), causasSentido(fuertes.filter(x => x.r_cobertura < 0), "baja")].filter(Boolean))}. ${fuertes.length > 1 ? "Esas relaciones no se ven en el gráfico y no prueban" : "Esa relación no se ve en el gráfico y no prueba"} que una cosa cause la otra.` : "");
+},
+dgSerieTip: d => `<b>Temporada ${d.territorio}</b><br>${n0(d.casos)} casos confirmados` + (d.cada_100000 == null ? "" : `<br>${fDg(d.cada_100000)} cada 100.000 habitantes`),
+dgTemp: (t, pp, top, sin) => `En la temporada ${t} se confirmaron ${n0(pp.casos)} casos de dengue en el país, ${fDg(pp.cada_100000)} cada 100.000 habitantes. ` +
+`La tasa más alta fue la de ${top.territorio}, con ${fDg(top.cada_100000)}.` + (sin ? ` En ${sin === 1 ? "una jurisdicción" : `${sin} jurisdicciones`} no hubo casos confirmados.` : ""),
+dgProv: (fp, t) => `En ${fp.territorio} se confirmaron ${n0(fp.casos)} casos ${t === DG.juntas ? `de la temporada ${DG.prov_desde} a la ${DG.temp}` : `en la ${t}`}, ` +
+`${fDg(fp.cada_100000)} cada 100.000 habitantes. `,
+dgTip: d => `<b>${d.territorio}</b><br>${fDg(d.cada_100000)} casos cada 100.000 habitantes<br>${n0(d.casos)} casos confirmados`,
+ops: "95%, lo que recomienda la OPS", opsCorto: "95%", opsPais: "Lo que recomienda la OPS",
+dosis1: "Primera dosis", dosis2: "Segunda dosis",
+vcProv: fp => `En ${fp.territorio}, la primera dosis llegó al ${pct(fp.dosis1)} de los chicos de un año y la segunda, al ${pct(fp.dosis2)} ` +
+`de los que entraban a la escuela, en ${VC.anio}. `,
+vcTip: d => `<b>${d.territorio}</b><br>Primera dosis: ${pct(d.dosis1)}<br>Segunda dosis: ${pct(d.dosis2)}`,
+};
 textosParte({
 "causas-nota": `Porcentaje de las muertes de menores de un año de cada provincia según el grupo de causa (capítulos de la CIE-10), sumando ${R.mi_causas.anios[0]} a ${R.mi_causas.anios[1]} porque en las provincias chicas hay pocas muertes por año. Las provincias están ordenadas por su tasa de mortalidad infantil del período, de mayor a menor. ` +
 `Según la DEIS, en ${R.mi_causas.reducibles.anio} el ${pct(R.mi_causas.reducibles.neonatal)} de las muertes de menores de 28 días y el ${pct(R.mi_causas.reducibles.posneonatal)} de las de 28 días a 11 meses del país eran reducibles con prevención, diagnóstico o tratamiento oportunos. Ese dato no se publica por provincia y no se puede calcular con los datos abiertos, que traen solo los tres primeros caracteres del código de cada causa. ` +
@@ -53,8 +107,8 @@ const {g, iw} = C, centro = iw / 2, gap = angosto ? 34 : 44;
 const mx = d3.max(data, d => Math.max(d.pct_varones, d.pct_mujeres));
 const x = d3.scaleLinear().domain([0, mx]).range([0, centro - gap - 34]);
 const y = d3.scaleBand().domain(data.map(d => d.edad).reverse()).range([0, data.length*fila]).padding(.2);
-g.append("text").attr("x", centro - gap).attr("y", -12).attr("text-anchor","end").attr("class","etq-fuerte").attr("fill",css("--celeste-fuerte")).text("Varones");
-g.append("text").attr("x", centro + gap).attr("y", -12).attr("class","etq-fuerte").attr("fill",css("--sol-fuerte")).text("Mujeres");
+g.append("text").attr("x", centro - gap).attr("y", -12).attr("text-anchor","end").attr("class","etq-fuerte").attr("fill",css("--celeste-fuerte")).text(L.varonesSui);
+g.append("text").attr("x", centro + gap).attr("y", -12).attr("class","etq-fuerte").attr("fill",css("--sol-fuerte")).text(L.mujeresSui);
 const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `translate(0,${y(d.edad)})`);
 const v = f.append("rect").attr("x", d => centro - gap - x(d.pct_varones)).attr("width", d => x(d.pct_varones)).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth())).attr("fill", css("--celeste"));
 const m = f.append("rect").attr("x", centro + gap).attr("width", d => x(d.pct_mujeres)).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth())).attr("fill", css("--sol"));
@@ -69,41 +123,36 @@ aparecer(tv, 500); aparecer(tm, 500);
 }
 }
 Object.assign(DIB, {
-mortalidad: a => pesas(G("mortalidad"), {anim:a, data: T.mortalidad_infantil_provincias, a:"tmi_base", b:"tmi_actual", la: mo.tri_base, lb: mo.tri_act,
+mortalidad: a => pesas(G("mortalidad"), {anim:a, data: T.mortalidad_infantil_provincias, a:"tmi_base", b:"tmi_actual", la: L.tri(mo.tri_base), lb: L.tri(mo.tri_act),
 mejor: "baja", pais: [mo.pais_base, mo.pais_act],
-vf: n1, af: v => v, ref: OC.mortalidad_infantil.ocde, refLab: `Promedio OCDE ${OC.mortalidad_infantil.anio}: ${n1(OC.mortalidad_infantil.ocde)}`}),
+vf: n1, af: v => v, ref: OC.mortalidad_infantil.ocde, refLab: L.ocdeRef(OC.mortalidad_infantil.anio, OC.mortalidad_infantil.ocde)}),
 suicidio: a => lineas(G("suicidio"), {anim:a, data: T.suicidio_serie, x:"anio", y0:0, vf: n1, yf: v => v,
-series:[{k:"tasa_varones", lab:"Varones", c:NAR, w:2}, {k:"tasa", lab:"Total", c:css("--ink"), w:2.6}, {k:"tasa_mujeres", lab:"Mujeres", c:FRI, w:2}]}),
-"suicidio-prov": a => mapaProv(G("suicidio-prov"), {anim: a, filas: T.suicidio_provincias, k: "tasa", nombre: "Suicidios por cada 100.000 habitantes de 5 años y más", vf: n1,
-extra: r => `<br>${n0(r.casos)} ${r.casos === 1 ? "caso" : "casos"} en ${R.suicidio.anio}`}),
+series:[{k:"tasa_varones", lab:L.varonesSui, c:NAR, w:2}, {k:"tasa", lab:L.total, c:css("--ink"), w:2.6}, {k:"tasa_mujeres", lab:L.mujeresSui, c:FRI, w:2}]}),
+"suicidio-prov": a => mapaProv(G("suicidio-prov"), {anim: a, filas: T.suicidio_provincias, k: "tasa", nombre: L.suiNombre, vf: n1, extra: L.suiExtra}),
 edad: a => piramide(G("edad"), {anim:a, data: T.suicidio_edad_sexo}),
 muertes: a => lineas(G("muertes"), {anim:a, data: T.muertes_violentas, x:"anio", y0:0,
-series:[{k:"suicidios", lab:"Suicidios", c:NAR, w:3}, {k:"siniestros_viales", lab:"Viales", c:FRI}, {k:"homicidios", lab:"Homicidios", c:GRIS},
-{k:"femicidios", lab:"Femicidios", c:css("--rojo"), w:2.4}]}),
-esperanza: a => pesas(G("esperanza"), {anim:a, data: T.esperanza_vida_provincias, a:"varones", b:"mujeres", la:"Varones", lb:"Mujeres",
-vf: v => n1(v) + " años", af: v => v, x0: 66, ref: OC.esperanza_vida.ocde, refLab: `Promedio OCDE ${OC.esperanza_vida.anio}: ${n1(OC.esperanza_vida.ocde)}`,
+series:[{k:"suicidios", lab:L.suicidios, c:NAR, w:3}, {k:"siniestros_viales", lab:L.viales, c:FRI}, {k:"homicidios", lab:L.homicidios, c:GRIS},
+{k:"femicidios", lab:L.femicidios, c:css("--rojo"), w:2.4}]}),
+esperanza: a => pesas(G("esperanza"), {anim:a, data: T.esperanza_vida_provincias, a:"varones", b:"mujeres", la:L.varones, lb:L.mujeres,
+vf: L.anios, af: v => v, x0: 66, ref: OC.esperanza_vida.ocde, refLab: L.ocdeRef(OC.esperanza_vida.anio, OC.esperanza_vida.ocde),
 pais: [nv.ev_v, nv.ev_m]}),
 cobertura: a => {
 $("cobertura-ley").hidden = MED.cobertura !== "tipo";
 if (MED.cobertura === "tipo") return conTablas("cobertura", ["cobertura_tipo_provincias"], b => {
 const CT = R.cobertura_tipo, P = CT.pais, ft = T.cobertura_tipo_provincias.find(r => r.codigo_indec === prov);
-const cl = [{k: "obra_social_prepaga", lab: "Obra social o prepaga", c: css("--celeste-fuerte")},
-{k: "plan_estatal", lab: "Plan estatal de salud", c: css("--sol"), texto: css("--ink")},
-{k: "sin_cobertura", lab: "Ninguna", c: css("--celeste"), texto: css("--ink")}];
+const cl = [{k: "obra_social_prepaga", lab: L.osPrepaga, c: css("--celeste-fuerte")},
+{k: "plan_estatal", lab: L.planEstatal, c: css("--sol"), texto: css("--ink")},
+{k: "sin_cobertura", lab: L.ninguna, c: css("--celeste"), texto: css("--ink")}];
 leyenda("cobertura-ley", cl);
-$t("cobertura").textContent = `En el Censo 2022, el ${pct(P.obra_social_prepaga)} de las personas tenía obra social o prepaga, incluido el PAMI, ` +
-`el ${pct(P.plan_estatal)} solo un programa o plan estatal de salud y el ${pct(P.sin_cobertura)} ninguna de las dos. La obra social o prepaga ` +
-`iba del ${pct(CT.os_min[1])} en ${CT.os_min[0]} al ${pct(CT.os_max[1])} en ${CT.os_max[0]}, y el plan estatal, del ${pct(CT.plan_min[1])} en ` +
-`${CT.plan_min[0]} al ${pct(CT.plan_max[1])} en ${CT.plan_max[0]}.` + (ft ? ` En ${ft.territorio}, ${pct(ft.obra_social_prepaga)}, ${pct(ft.plan_estatal)} ` +
-`y ${pct(ft.sin_cobertura)}.` : "");
-apiladasH(G("cobertura"), {anim: b, claves: cl, valF: n1, data: [{...P, codigo_indec: "00", territorio: "Todo el país"}, ...T.cobertura_tipo_provincias]});
+$t("cobertura").textContent = L.coberturaTipo(P, CT, ft);
+apiladasH(G("cobertura"), {anim: b, claves: cl, valF: n1, data: [{...P, codigo_indec: "00", territorio: L.todoElPais}, ...T.cobertura_tipo_provincias]});
 G("cobertura").resaltar = null;
 })(a);
 const fp = T.censo2022_provincias.find(r => r.codigo_indec === prov);
-let txt = textoCenso("sin_cobertura");
-if (fp && fp.territorio !== nv.censo_top.sin_cobertura[0] && fp.territorio !== nv.censo_low.sin_cobertura[0]) txt += ` En ${fp.territorio}, el ${pct(fp.sin_cobertura)}.`;
+let txt = TX.cobertura;
+if (fp && fp.territorio !== nv.censo_top.sin_cobertura[0] && fp.territorio !== nv.censo_low.sin_cobertura[0]) txt += L.coberturaProv(fp);
 $t("cobertura").textContent = txt;
-barrasH(G("cobertura"), {anim: a, data: T.censo2022_provincias, k: "sin_cobertura", ref: nv.censo.sin_cobertura, refLab: `País ${pct(nv.censo.sin_cobertura)}`,
+barrasH(G("cobertura"), {anim: a, data: T.censo2022_provincias, k: "sin_cobertura", ref: nv.censo.sin_cobertura, refLab: L.pais(pct(nv.censo.sin_cobertura)),
 vf: pct, af: v => n0(v) + "%"});
 },
 });
@@ -119,13 +168,10 @@ const fp = T.distancia_hospital_provincias.find(r => r.codigo_indec === prov);
 const nombrados = ti ? [DHO.top_ti[0], DHO.top2_ti[0], DHO.bajo_ti[0]] : [DHO.top[0], DHO.top2[0], DHO.bajo[0], ...DHO.pocas.map(x => x[0])];
 let txt = LEAD["distancia-hospital"](v);
 if (fp && !nombrados.includes(fp.territorio))
-txt += ` En ${fp.territorio}, la mitad de sus ${n0(fp.escuelas_rurales)} escuelas rurales queda a más de ${n1(fp[k])} km.`;
-else if (prov === "02") txt += " CABA no tiene escuelas rurales.";
+txt += L.dhProv(fp, k);
+else if (prov === "02") txt += L.dhCaba;
 $t("distancia-hospital").textContent = txt;
-barrasH(G("distancia-hospital"), {anim: a, data: T.distancia_hospital_provincias, k, vf: n1, af: n0, ref: pais, refLab: `País ${n1(pais)} km`,
-tip: d => `<b>${d.territorio}</b><br>${n0(d.escuelas_rurales)} escuelas rurales<br>La mitad, a más de ${n1(d.mediana_km_hospital)} km de un hospital ` +
-`público con internación (${pct(d.pct_mas_20_km)} a más de 20 km)<br>La mitad, a más de ${n1(d.mediana_km_terapia)} km de uno con terapia ` +
-`intensiva (${pct(d.pct_terapia_mas_100_km)} a más de 100 km)`});
+barrasH(G("distancia-hospital"), {anim: a, data: T.distancia_hospital_provincias, k, vf: n1, af: n0, ref: pais, refLab: L.pais(`${n1(pais)} km`), tip: L.dhTip});
 },
 hospitales: a => {
 const v = MED.hospitales, ti = v === "terapia", k = `${v}_cada_100000`, pais = ti ? HSP.pais_ti : HSP.pais;
@@ -133,31 +179,25 @@ const fp = T.hospitales_provincias.find(r => r.codigo_indec === prov);
 const nombrados = ti ? [HSP.top_ti[0], HSP.bajo_ti[0]] : [HSP.top[0], HSP.top2[0], HSP.bajo[0], HSP.bajo2[0]];
 let txt = LEAD.hospitales(v);
 if (fp && !nombrados.includes(fp.territorio))
-txt += ` En ${fp.territorio}, ${n1(fp[k])} cada 100.000 habitantes (${n0(ti ? fp.con_terapia_intensiva : fp.hospitales)}).`;
+txt += L.hspProv(fp, k, ti);
 $t("hospitales").textContent = txt;
-barrasH(G("hospitales"), {anim: a, data: T.hospitales_provincias, k, vf: n1, af: ti ? n1 : n0, ref: pais, refLab: `País ${n1(pais)}`,
-tip: d => `<b>${d.territorio}</b><br>${n1(d.hospitales_cada_100000)} hospitales públicos con internación cada 100.000 habitantes (${n0(d.hospitales)})<br>` +
-`${n1(d.terapia_cada_100000)} con terapia intensiva cada 100.000 (${n0(d.con_terapia_intensiva)})`});
+barrasH(G("hospitales"), {anim: a, data: T.hospitales_provincias, k, vf: n1, af: ti ? n1 : n0, ref: pais, refLab: L.pais(n1(pais)), tip: L.hspTip});
 },
 medicos: a => {
 const v = MED.medicos, k = `${v}_cada_10000`, pais = v === "habilitados" ? MDC.pais_hab : MDC.pais;
 const fp = T.medicos_provincias.find(r => r.codigo_indec === prov);
 let txt = LEAD.medicos(v);
 if (fp && ![MDC.top[0], MDC.top2[0], MDC.bajo[0], MDC.bajo2[0], MDC.inactivos_max[0]].includes(fp.territorio))
-txt += ` En ${fp.territorio}, ${n1(fp[k])} cada 10.000 habitantes.`;
+txt += L.mdcProv(fp, k);
 $t("medicos").textContent = txt;
-barrasH(G("medicos"), {anim: a, data: T.medicos_provincias, k, vf: n1, af: n0, ref: pais, refLab: `País ${n1(pais)}`,
-tip: d => `<b>${d.territorio}</b><br>${n1(d.activos_cada_10000)} médicos activos cada 10.000 habitantes (${n0(d.activos)})<br>` +
-`${n1(d.habilitados_cada_10000)} habilitados cada 10.000 (${n0(d.habilitados)})<br>${pct(d.pct_activos)} de los habilitados, activos`});
+barrasH(G("medicos"), {anim: a, data: T.medicos_provincias, k, vf: n1, af: n0, ref: pais, refLab: L.pais(n1(pais)), tip: L.mdcTip});
 },
 });
 DIB["causas-muerte"] = a => {
 const g = MED["causas-muerte"], k = "tasa_" + g, filas = T.causas_muerte_provincias, pais = filas.find(r => r.codigo_indec === "00");
 const f = v => v >= 100 ? n0(v) : n1(v), mk = g === "total" ? "muertes" : "muertes_" + g;
-barrasH(G("causas-muerte"), {anim: a, data: filas.filter(r => r.codigo_indec !== "00"), k, vf: f, af: n0, ref: pais[k], refLab: `País ${f(pais[k])}`,
-tip: d => `<b>${d.territorio}</b><br>${f(d[k])} muertes por año cada 100.000 habitantes, ajustada por edad` +
-(g === "total" ? `<br>${n0(d.tasa_bruta)} sin ajustar` : `<br>${pct(d[mk] / d.muertes * 100)} de las muertes de la provincia`) +
-`<br>${n0(d[mk])} muertes de ${CM.desde} a ${CM.hasta}`});
+barrasH(G("causas-muerte"), {anim: a, data: filas.filter(r => r.codigo_indec !== "00"), k, vf: f, af: n0, ref: pais[k], refLab: L.pais(f(pais[k])),
+tip: d => L.cmTip(d, f, k, g, mk)});
 };
 MED.transito = "prov";
 DIB.transito = conTablas("transito", () => MED.transito === "serie" ? ["transito_pais"] : [], a => {
@@ -165,24 +205,18 @@ const el = G("transito");
 $t("transito").textContent = MED.transito === "serie" ? TX["transito-serie"] : TX.transito;
 if (MED.transito === "serie") return barrasH(el, {anim: a, sinOrden: true, vf: n0, af: ejeMil, l: 60, lAngosto: 48, k: "muertes",
 data: T.transito_pais.map(r => ({codigo_indec: "a" + r.anio, territorio: String(r.anio), muertes: r.muertes})),
-tip: d => `<b>${d.territorio}</b><br>${n0(d.muertes)} muertes en siniestros viales`});
+tip: L.trnSerieTip});
 const filas = T.transito_provincias, pais = filas.find(r => r.codigo_indec === "00");
 barrasH(el, {anim: a, data: filas.filter(r => r.codigo_indec !== "00"), k: "cada_100000", vf: n1, af: n0, ref: pais.cada_100000,
-refLab: `País ${n1(pais.cada_100000)}`,
-tip: d => `<b>${d.territorio}</b><br>${n1(d.cada_100000)} muertes por año cada 100.000 habitantes<br>${n0(d.muertes_por_anio)} muertes por año, ` +
-`promedio de ${TRN.desde} a ${TRN.hasta}`});
+refLab: L.pais(n1(pais.cada_100000)), tip: L.trnTip});
 });
 const CAUSA_COL = {perinatales: "#2C74B5", malformaciones: "#74ACDF", respiratorias: "#F6B40E", infecciosas: "#D9453B", externas: "#7A1F2B", mal_definidas: "#C3CAD2", otras: "#E4E9EF"};
 DIB.causas = conTablas("causas", ["mortalidad_infantil_causas"], a => {
 const gr = MC.grupos, gk = Object.fromEntries(gr.map(x => [x.k, x]));
 const vida = ["respiratorias", "infecciosas", "externas"], sumaVida = d3.sum(vida, k => gk[k].pct);
 const fuertes = gr.filter(x => Math.abs(x.r_cobertura) >= .4).sort((p, q) => Math.abs(q.r_cobertura) - Math.abs(p.r_cobertura));
-const causasSentido = (l, s) => l.length ? `la mortalidad por ${listaY(l.map(x => `${x.lab.toLowerCase()} (correlación de ${n2(x.r_cobertura)})`))} tiende a ser más ${s}` : "";
-document.querySelector('[data-t="causas"]').textContent = `Entre ${MC.anios[0]} y ${MC.anios[1]} murieron en el país ${n0(MC.muertes)} bebés antes de cumplir un año. ` +
-`El ${pct(gk.perinatales.pct)} murió por afecciones perinatales, como la prematurez y las complicaciones del embarazo y el parto, y el ${pct(gk.malformaciones.pct)}, por malformaciones congénitas. ` +
-`Las enfermedades respiratorias, las infecciosas y las causas externas, que suelen estar más ligadas a las condiciones de vida, sumaron el ${pct(sumaVida)}. ` +
-(fuertes.length ? `En las provincias con más población sin obra social, prepaga ni plan estatal de salud, ${listaY([causasSentido(fuertes.filter(x => x.r_cobertura > 0), "alta"), causasSentido(fuertes.filter(x => x.r_cobertura < 0), "baja")].filter(Boolean))}. ${fuertes.length > 1 ? "Esas relaciones no se ven en el gráfico y no prueban" : "Esa relación no se ve en el gráfico y no prueba"} que una cosa cause la otra.` : "");
-const cl = gr.map(x => ({k: x.k, lab: x.lab, c: CAUSA_COL[x.k], texto: ["#F6B40E", "#74ACDF", "#C3CAD2", "#E4E9EF"].includes(CAUSA_COL[x.k]) ? "#18212B" : "#fff"}));
+document.querySelector('[data-t="causas"]').textContent = L.causas(gk, sumaVida, fuertes);
+const cl = gr.map(x => ({k: x.k, lab: L.causaLab(x), c: CAUSA_COL[x.k], texto: ["#F6B40E", "#74ACDF", "#C3CAD2", "#E4E9EF"].includes(CAUSA_COL[x.k]) ? "#18212B" : "#fff"}));
 document.getElementById("causas-ley").innerHTML = cl.map(k => `<span><i style="background:${k.c}"></i>${k.lab}</span>`).join("");
 const filas = T.mortalidad_infantil_causas, pais = filas.find(d => d.codigo_indec === "00");
 apiladasH(G("causas"), {anim: a, claves: cl, data: [pais, ...filas.filter(d => d.codigo_indec !== "00").sort((p, q) => q.tasa - p.tasa)]});
@@ -197,17 +231,14 @@ if (v === "serie") {
 $t("dengue").textContent = TX["dengue-serie"];
 return barrasH(el, {anim: a, data: T.dengue_pais.map(r => ({codigo_indec: r.temporada, territorio: r.temporada, casos: r.casos, cada_100000: r.cada_100000})),
 k: "casos", sinOrden: true, vf: n0, af: ejeMil, l: 90, lAngosto: 72,
-tip: d => `<b>Temporada ${d.territorio}</b><br>${n0(d.casos)} casos confirmados` + (d.cada_100000 == null ? "" : `<br>${fDg(d.cada_100000)} cada 100.000 habitantes`)});
+tip: L.dgSerieTip});
 }
 const t = MED["dengue-temp"], filas = dgFilas(), fp = filas.find(r => r.codigo_indec === prov);
 const pp = T.dengue_pais.find(r => r.temporada === t), pais = t === DG.juntas ? DG.pais_100000_juntas : pp.cada_100000;
 const top = [...filas].sort((x, y) => y.cada_100000 - x.cada_100000)[0], sin = filas.filter(r => r.casos === 0).length;
-const txt = t === DG.juntas ? TX.dengue : `En la temporada ${t} se confirmaron ${n0(pp.casos)} casos de dengue en el país, ${fDg(pp.cada_100000)} cada 100.000 habitantes. ` +
-`La tasa más alta fue la de ${top.territorio}, con ${fDg(top.cada_100000)}.` + (sin ? ` En ${sin === 1 ? "una jurisdicción" : `${sin} jurisdicciones`} no hubo casos confirmados.` : "");
-$t("dengue").textContent = (fp ? `En ${fp.territorio} se confirmaron ${n0(fp.casos)} casos ${t === DG.juntas ? `de la temporada ${DG.prov_desde} a la ${DG.temp}` : `en la ${t}`}, ` +
-`${fDg(fp.cada_100000)} cada 100.000 habitantes. ` : "") + txt;
-barrasH(el, {anim: a, data: filas, k: "cada_100000", vf: fDg, af: n0, ref: pais, refLab: `País ${fDg(pais)}`,
-tip: d => `<b>${d.territorio}</b><br>${fDg(d.cada_100000)} casos cada 100.000 habitantes<br>${n0(d.casos)} casos confirmados`});
+const txt = t === DG.juntas ? TX.dengue : L.dgTemp(t, pp, top, sin);
+$t("dengue").textContent = (fp ? L.dgProv(fp, t) : "") + txt;
+barrasH(el, {anim: a, data: filas, k: "cada_100000", vf: fDg, af: n0, ref: pais, refLab: L.pais(fDg(pais)), tip: L.dgTip});
 });
 TABLA_PROPIA["f-dengue"] = () => cargarTabla("dengue_provincias").then(() => MED.dengue === "serie"
 ? T.dengue_pais.map(r => ({temporada: r.temporada, casos: r.casos, "casos cada 100.000 habitantes": r.cada_100000}))
@@ -218,13 +249,11 @@ const v = MED.vacunas, el = G("vacunas"), fp = T.vacunas_provincias.find(r => r.
 refrescarTabla("f-vacunas");
 if (v === "serie") {
 $t("vacunas").textContent = TX["vacunas-serie"];
-return lineas(el, {anim: a, data: T.vacunas_serie, x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%", ref: 95, refLab: "95%, lo que recomienda la OPS", refLabCorto: "95%",
-series: [{k: "mediana_dosis1", lab: "Primera dosis", c: css("--celeste-fuerte"), w: 3}, {k: "mediana_dosis2", lab: "Segunda dosis", c: FRI, w: 2.4}]});
+return lineas(el, {anim: a, data: T.vacunas_serie, x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%", ref: 95, refLab: L.ops, refLabCorto: L.opsCorto,
+series: [{k: "mediana_dosis1", lab: L.dosis1, c: css("--celeste-fuerte"), w: 3}, {k: "mediana_dosis2", lab: L.dosis2, c: FRI, w: 2.4}]});
 }
-$t("vacunas").textContent = (fp ? `En ${fp.territorio}, la primera dosis llegó al ${pct(fp.dosis1)} de los chicos de un año y la segunda, al ${pct(fp.dosis2)} ` +
-`de los que entraban a la escuela, en ${VC.anio}. ` : "") + TX[v === "dosis1" ? "vacunas" : "vacunas-2"];
-barrasH(el, {anim: a, data: T.vacunas_provincias, k: v, vf: pct, af: v => n0(v) + "%", ref: 95, refLab: "95%, lo que recomienda la OPS",
-paisLab: "Lo que recomienda la OPS", tip: d => `<b>${d.territorio}</b><br>Primera dosis: ${pct(d.dosis1)}<br>Segunda dosis: ${pct(d.dosis2)}`});
+$t("vacunas").textContent = (fp ? L.vcProv(fp) : "") + TX[v === "dosis1" ? "vacunas" : "vacunas-2"];
+barrasH(el, {anim: a, data: T.vacunas_provincias, k: v, vf: pct, af: v => n0(v) + "%", ref: 95, refLab: L.ops, paisLab: L.opsPais, tip: L.vcTip});
 };
 TABLA_PROPIA["f-vacunas"] = () => Promise.resolve(MED.vacunas === "serie"
 ? T.vacunas_serie.map(r => ({año: r.anio, "primera dosis, mediana (%)": r.mediana_dosis1, "segunda dosis, mediana (%)": r.mediana_dosis2,

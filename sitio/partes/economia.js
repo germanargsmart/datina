@@ -1,12 +1,133 @@
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["economia"] = () => {
+const L = TXP.economia = {
+pais: v => `País ${v}`,
+todoElPais: "Todo el país",
+nivelGeneral: "Nivel general", nivelRef: v => `Nivel general ${v}`,
+mesPer, mesTx: p => `${MESES[+p.slice(5, 7) - 1]} de ${p.slice(0, 4)}`,
+reg: n => n, rubro: n => n,
+enDosRegiones: (gba, pamp) => ` La provincia de Buenos Aires está en dos regiones: los 24 partidos, en el Gran Buenos Aires, con ${gba}, y el resto, ` +
+`en la región Pampeana, con ${pamp}.`,
+enSuRegion: (region, x) => ` ${NOMBRES[prov]} está en ${REG_ART[region]}: ${x}.`,
+infRegTip: d => `<b>${d.territorio}</b><br>${pct(d.ia)} en los doce meses hasta ${EIP.mes}<br>${pct(d.m)} en el mes<br>${pct(d.anio)} en lo que va del año`,
+rubroTip: d => `<b>${d.territorio}</b><br>${pct(d.ia)} en los doce meses hasta ${EIP.mes}<br>${pct(d.m)} en el mes`,
+smRef: "100%: la canasta entera", smRefCorto: "100%", smAlim: "Canasta alimentaria", smAlimCorto: "Alimentaria", smTot: "Canasta total", smTotCorto: "Total",
+canCbt: "Canasta básica total", canCbtCorto: "Total", canCba: "Canasta básica alimentaria", canCbaCorto: "Alimentaria", canIpc: "Precios del Gran Buenos Aires",
+canIpcCorto: "Precios",
+porAdulto: v => n0(v) + " pesos por adulto equivalente",
+ejeMil: v => n0(v / 1000) + " mil",
+canTip: d => `<b>${d.territorio}</b><br>Canasta básica total: ${n0(d.cbt)} pesos por adulto equivalente<br>Canasta básica alimentaria: ${n0(d.cba)} pesos` +
+(d.ia != null ? `<br>La total, en doce meses: ${cambioPct(d.ia)}` : ""),
+industria: "Industria", mineria: "Minería", todaMineria: "Toda la minería", todaIndustria: "Toda la industria", todoRef: (todo, v) => `${todo} ${v}`,
+indTip: d => `<b>${d.desc}</b><br>${pct(d.v)} en ${IND.mes}, frente a ${IND.mes_ant}`,
+edad: lab => lab,
+criSalTip: d => `<b>${d.territorio}</b><br>Salario bruto promedio: ${n0(d.salario)} pesos<br>Canasta de 6 a 12 años: ${pct(d.pct_6a12)} del salario<br>` +
+`De 1 a 3 años: ${pct(d.pct_1a3)}`,
+criTip: d => `<b>${d.territorio}</b><br>Total: ${n0(d.tot)} pesos por mes<br>Bienes y servicios: ${n0(d.bys)}<br>Cuidado: ${n0(d.cuid)}`,
+privado: "Privado registrado", publico: "Público",
+mayoristas: "Mayoristas", consumidor: "Al consumidor", dolar: "Dólar",
+actividad: "Actividad", empleoRegistrado: "Empleo registrado", sinCambio: "Sin cambio",
+sinEstacionalidad: "Sin estacionalidad", toda: "Toda la economía", todaRef: v => `Toda la economía ${v}`,
+emaeTip: d => `<b>${d.territorio}</b><br>${pct(d.v)} en los doce meses hasta ${EMA.mes}, frente a los doce anteriores<br>${pct(d.ia)} en el mes, frente a ${EMA.mes_ant}`,
+ventas: "Ventas",
+superProv: fp => ` En ${fp.territorio}, ${conSigno(fp.var_12m)}.`,
+superTip: d => `<b>${d.territorio}</b><br>${conSigno(d.var_12m)} en los doce meses hasta ${ESU.mes}, ` +
+`frente a los doce anteriores<br>${conSigno(d.var_mes)} en ${ESU.mes}, frente a ${ESU.mes_ant}<br>Con la inflación de la región ${d.region}`,
+expTexto: E => `En ${mesPer(E.mes)}, la mitad de las personas encuestadas esperaba una inflación de hasta ${pct(E.mediana)} para los doce meses siguientes ` +
+`y el promedio de las respuestas fue ${pct(E.promedio)}. En los doce meses hasta ${mesPer(E.ipc_mes)}, la inflación del INDEC fue ${pct(E.ipc_12m)}. De los ${E.comp_n} meses ` +
+`entre ${mesPer(E.comp_desde)} y ${mesPer(E.comp_hasta)}, en ${E.comp_debajo} la mediana de lo esperado quedó por debajo de la inflación que hubo después.`,
+expHubo: "La que hubo en los doce meses siguientes", expHuboCorto: "La que hubo", expProm: "Esperada, promedio", expPromCorto: "Promedio",
+expMed: "Esperada, mediana", expMedCorto: "Mediana",
+confRegiones: C => `En ${mesPer(C.mes)} el índice era ${n1(C.capital)} en CABA, ${n1(C.gba)} en el Gran Buenos Aires ${yE(n1(C.interior))} en el interior del país, ` +
+`con ${n1(C.nacional)} para el total.`,
+confTexto: C => `En ${mesPer(C.mes)} el Índice de Confianza del Consumidor fue ${n1(C.nacional)} en una escala de 0 a 100` +
+(C.hace_un_anio == null ? "" : `, contra ${n1(C.hace_un_anio)} un año antes`) + `. De sus partes, la situación macroeconómica ` +
+`estaba en ${n1(C.macro)}, la situación personal en ${n1(C.personal)} y el momento para comprar bienes durables e inmuebles en ${n1(C.bienes)}. Desde ${mesPer(C.desde)}, ` +
+`el valor más alto fue ${n1(C.max.v)}, en ${mesPer(C.max.mes)}, y el más bajo, ${n1(C.min.v)}, en ${mesPer(C.min.mes)}.`,
+confCaba: "CABA", confGba: "Gran Buenos Aires", confGbaCorto: "GBA", confInterior: "Interior", confTotal: "Total",
+confMacro: "Situación macroeconómica", confMacroCorto: "Macro", confPersonal: "Situación personal", confPersonalCorto: "Personal",
+confBienes: "Bienes durables e inmuebles", confBienesCorto: "Bienes", confIndice: "Índice",
+bvNom: v => v.n, bvUnidad: v => v.u.replace(/^%\s*/, ""),
+bCorto: x => Number.isInteger(x) ? n0(x) : (Math.abs(x) < 1 ? n2(x) : n1(x)).replace(/,0+$/, ""),
+bInfimo: new Intl.NumberFormat("es-AR", {maximumSignificantDigits: 2}),
+bMonto: v => v >= 1e6 ? `${n1(v / 1e6)} billones` : v >= 1e3 ? `${n1(v / 1e3)} mil millones` : v >= 1 ? `${n0(v)} millones` : `${L.bInfimo.format(v * 1e6)} pesos`,
+bMontoEje: v => v === 0 ? "0" : v >= 1e6 ? L.bCorto(v / 1e6) + " bill." : v >= 1e3 ? L.bCorto(v / 1e3) + " mil M" : v >= 1 ? L.bCorto(v) + " M" : "$ " + L.bInfimo.format(v * 1e6),
+bUsd: v => v >= 1e3 ? `${n1(v / 1e3)} mil millones de dólares` : `${n0(v)} millones de dólares`,
+bUsdEje: v => v === 0 ? "0" : v >= 1e3 ? L.bCorto(v / 1e3) + " mil M" : L.bCorto(v) + " M",
+bPbi: x => pct(x) + " del PBI", bDePesos: x => L.bMonto(x) + " de pesos", bPesos: x => x + " pesos", bAcum: x => n1(x) + "% acumulado",
+bcrVistas: {millones: [["nominal", "En pesos"], ["real", "Sin inflación"], ["pbi", "% del PBI"]], dolar: [["nominal", "En pesos"], ["real", "Sin inflación"]],
+tna: [["nominal", "Tasa"], ["real", "Tasa real"]], tea: [["nominal", "Tasa"], ["real", "Tasa real"]], var: [["nominal", "Con inflación"], ["real", "Sin inflación"]],
+indice: [["nominal", "Valor"], ["var", "En 12 meses"]], pesos: [["nominal", "Valor"], ["var", "En 12 meses"]], acum: [["nominal", "Valor"], ["var", "En 12 meses"]],
+usd: [["nominal", "En dólares"], ["pbi", "% del PBI"]]},
+bcrValor: [["nominal", "Valor"]],
+bcrColValor: v => `${v.n}, ${v.u}`,
+bcrCols: v => ({valor_real: v.t === "dolar" ? `a precios de ${mesPer(BV.tcr_mes)}` : `en pesos de ${mesPer(BV.ipc_mes)}`, pct_pbi: "en % del PBI",
+tasa_real_mensual: "tasa real a 30 días, %", inflacion_mes_siguiente: "inflación del mes siguiente, %", variacion_12m: "variación en 12 meses, %",
+variacion_real_12m: "variación sin inflación, %", inflacion_12m: "inflación de los mismos 12 meses, %", inflacion_12m_siguientes: "inflación de los 12 meses siguientes, %"}),
+inf12: "Inflación de los mismos 12 meses", inf12Corto: "Inflación", tasaReal: "Tasa real a 30 días", tasaRealCorto: "Tasa real", tasa: "Tasa",
+sinLaInflacion: "Sin la inflación", sinInflacion: "Sin inflación", var12: n => `${n}, variación en 12 meses`, varCorto: n => n.split(" (")[0],
+esperada: "Inflación esperada", esperadaCorto: "Esperada", huboRem: "Inflación que hubo en esos 12 meses", huboRemCorto: "La que hubo", ultimoDato: "Último dato",
+bcrTxt: (v, m, c, filas) => {
+const k = c.k, con = filas.filter(r => r[k] != null), u = con[con.length - 1], mes = r => mesPer(r.mes);
+const ant = con.find(r => r.mes === `${+u.mes.slice(0, 4) - 1}${u.mes.slice(4)}`);
+const mx = con.reduce((a, r) => r[k] > a[k] ? r : a), mn = con.reduce((a, r) => r[k] < a[k] ? r : a);
+const rango = f => ` Desde ${mes(con[0])}, el valor más alto fue de ${f(mx[k])}, en ${mes(mx)}, y el más bajo, de ${f(mn[k])}, en ${mes(mn)}.`;
+const doce = ant ? `, ${conSigno((u[k] / ant[k] - 1) * 100)} en doce meses` : "";
+const ambos = c.extra ? filas.filter(r => r[k] != null && r[c.extra.k] != null) : [];
+const b = ambos[ambos.length - 1];
+if (v.t === "millones") return m === "nominal"
+? `${v.n}: ${c.f(u[k])} en ${mes(u)}${doce}. En pesos de cada mes, la serie sube sobre todo por la inflación: para comparar en el tiempo están las vistas sin la inflación, ` +
+`desde ${mesPer(BV.ipc_desde)}, y en % del PBI, desde ${BV.pib_desde}.`
+: m === "real" ? `${v.n}, en pesos de ${mesPer(BV.ipc_mes)}: ${L.bMonto(u[k])} en ${mes(u)}${doce}.` + rango(L.bMonto)
+: `${v.n}: ${c.f(u[k])} en ${mes(u)}.` + rango(c.f);
+if (v.t === "dolar") return m === "real"
+? `${v.n}, descontada la inflación de la Argentina y la de los Estados Unidos: ${c.f(u[k])} por dólar en ${mes(u)}.` + rango(c.f) + ` Todos los valores están en pesos de ${mesPer(BV.tcr_mes)}.`
+: `${v.n}: ${c.f(u[k])} por dólar en ${mes(u)}${doce}. La vista «Sin inflación» descuenta la inflación de la Argentina y la de los Estados Unidos.`;
+if (v.t === "tna" || v.t === "tea") {
+if (m === "nominal") return `${v.n}: ${c.f(u[k])} en ${mes(u)}` + (ant ? `, contra ${pct(ant[k])} un año antes` : "") + `. El valor más alto desde ${mes(con[0])} fue de ${pct(mx[k])}, en ${mes(mx)}.`;
+const ult = con.slice(-12), pos = ult.filter(r => r[k] > 0).length;
+return `${v.n}: tasa real a 30 días de ${conSigno(u[k])} en ${mes(u)}, con una inflación de ${pct(u.inflacion_mes_siguiente)} en el mes siguiente.` +
+(ult.length === 12 ? ` En los últimos doce meses con dato fue positiva en ${pos} y negativa en ${12 - pos}.` : "") +
+` Desde ${mes(con[0])}, el promedio fue de ${conSigno(d3.mean(con, r => r[k]))} por mes.`;
+}
+if (v.t === "var") return m === "real" ? `${v.n}, descontada la inflación: ${conSigno(u[k])} en ${mes(u)}.` + rango(conSigno)
+: `${v.n}: ${pct(u[k])} en ${mes(u)}.` + (b ? ` En ${mes(b)}, el último mes con inflación publicada, fue de ${pct(b[k])}, con una inflación de ${pct(b[c.extra.k])} en los mismos doce meses.` : "");
+if (["indice", "pesos", "acum"].includes(v.t)) return m === "var"
+? (b ? `${v.n}: ${conSigno(b[k])} en los doce meses hasta ${mes(b)}, contra una inflación de ${pct(b[c.extra.k])}.` : `${v.n}: ${conSigno(u[k])} en los doce meses hasta ${mes(u)}.`)
+: `${v.n}: ${c.f(u[k])} en ${mes(u)}` + (v.t === "acum" ? `, lo que suman los intereses desde ${mes(con[0])}` : "") + `. La vista en 12 meses compara su variación con la inflación.`;
+if (v.t === "usd") return m === "pbi" ? `${v.n}: ${c.f(u[k])} en ${mes(u)}, pasado a pesos con el dólar mayorista de fin de mes.` + rango(c.f)
+: `${v.n}: ${c.f(u[k])} en ${mes(u)}${doce}.` + rango(c.f);
+if (v.t === "rem") {
+const mas = ambos.filter(r => r[c.extra.k] > r[k]).length;
+return `En ${mes(u)}, quienes responden el Relevamiento de Expectativas de Mercado del BCRA esperaban ${pct(u[k])} de inflación para los doce meses siguientes.` +
+(b ? ` La última expectativa que ya se puede comparar, la de ${mes(b)}, fue de ${pct(b[k])}, y la inflación de esos doce meses resultó de ${pct(b[c.extra.k])}.` +
+` En ${mas} de los ${ambos.length} meses comparables, la inflación fue mayor que la esperada.` : "");
+}
+return `${v.n}: ${c.f(u[k])} en ${mes(u)}.` + rango(c.f);
+},
+ipdTexto: (r, n, max, min, gen, ED) => `En ${REG_ART[n] || n}, en los doce meses hasta ${ED.mes}, el aumento más grande fue el de ${inicialMin(max.territorio)}, ` +
+`${pct(max.ia)}, según el INDEC. ` + (min.ia < 0 ? `En cambio, ${inicialMin(min.territorio)} costaba ${pct(-min.ia)} menos que un año antes. ` :
+`El más chico, el de ${inicialMin(min.territorio)}, ${pct(min.ia)}. `) + `El nivel general de la región, ${pct(gen)}. El INDEC publica este detalle ` +
+`por región y no para el país entero.`,
+ipdTip: (d, ED) => `<b>${d.territorio}</b><br>${d.desc}<br>${pct(d.ia)} en los doce meses hasta ${ED.mes}<br>${pct(d.m)} en el mes`,
+ciRegs: [["pais", "Todo el país"], ["gba", "Gran Buenos Aires"], ["pampeana", "Pampeana"], ["noreste", "Noreste"], ["noroeste", "Noroeste"],
+["cuyo", "Cuyo"], ["patagonia", "Patagonia"]],
+ciMonto: "Monto en pesos", ciMes: "Del mes", ciEn: "En", ciVacio: "Escribí un monto en pesos.",
+ciRes: (v, x, n, k, desde, hasta) => `${n0(v)} pesos de ${L.mesTx(desde)} ${k === "pais" ? "en todo el país" : `en ${REG_ART[n] || n}`} equivalen a <b>${n0(v * x)} pesos de ` +
+`${L.mesTx(hasta)}</b>: ${x >= 2 ? `los precios se multiplicaron por ${n1(x)}` : `los precios subieron ${pct((x - 1) * 100)}`} en ese tiempo, ` +
+`según el índice de precios al consumidor del INDEC.`,
+cpRegs: [["gba", "Gran Buenos Aires"], ["pampeana", "Pampeana"], ["noreste", "Noreste"], ["noroeste", "Noroeste"], ["cuyo", "Cuyo"], ["patagonia", "Patagonia"]],
+cpRegion: "Región", cpLeyenda: "Cuánto de tu gasto va a cada rubro, en %", cpVolver: "Volver a los pesos del INDEC",
+cpVacio: "Escribí un porcentaje en al menos un rubro.",
+cpRes: (tu, n, ofi, tot) => `Con esos pesos, tus precios subieron <b>${pct(tu)}</b> en los doce meses hasta ${EIP.mes} en ${REG_ART[n] || n}. Con los del INDEC, ` +
+`${pct(ofi)}.` + (Math.abs(tot - 100) > 0.5 ? ` Tus porcentajes suman ${n1(tot)} y se reparten en proporción.` : ""),
+};
 const mesTx = p => `${MESES[+p.slice(5, 7) - 1]} de ${p.slice(0, 4)}`;
 const enSuRegion = (filas, k, f) => {
 const regs = REG_IPC[prov]; if (!regs) return "";
 const v = r => filas.find(x => x.codigo === r);
-if (regs.length === 2) return ` La provincia de Buenos Aires está en dos regiones: los 24 partidos, en el Gran Buenos Aires, con ${f(v("gba")[k])}, y el resto, ` +
-`en la región Pampeana, con ${f(v("pampeana")[k])}.`;
-return ` ${NOMBRES[prov]} está en ${REG_ART[v(regs[0]).region]}: ${f(v(regs[0])[k])}.`;
+if (regs.length === 2) return L.enDosRegiones(f(v("gba")[k]), f(v("pampeana")[k]));
+return L.enSuRegion(v(regs[0]).region, f(v(regs[0])[k]));
 };
 textosParte({
 "expectativas-nota": R.expectativas_inflacion ? `Encuesta mensual de la Universidad Torcuato Di Tella a personas de todo el país: cada una dice cuánta inflación espera ` +
@@ -114,41 +235,39 @@ if (v === "monto") { $t("inflacion").textContent = txt; return calcInflacion(el)
 if (v === "region") {
 txt += enSuRegion(T.inflacion_regiones, "interanual", pct);
 $t("inflacion").textContent = txt;
-const data = T.inflacion_regiones.filter(r => r.codigo !== "nacional").map(r => ({codigo_indec: "r-" + r.codigo, territorio: r.region, ia: r.interanual,
+const data = T.inflacion_regiones.filter(r => r.codigo !== "nacional").map(r => ({codigo_indec: "r-" + r.codigo, territorio: L.reg(r.region), ia: r.interanual,
 m: r.mensual, anio: r.en_el_anio}));
-barrasH(el, {anim: a, data, k: "ia", vf: pct, af: v => n0(v) + "%", ref: EIP.interanual, refLab: `País ${pct(EIP.interanual)}`, l: 150, lAngosto: 128,
-marcar: new Set(regs.map(r => "r-" + r)),
-tip: d => `<b>${d.territorio}</b><br>${pct(d.ia)} en los doce meses hasta ${EIP.mes}<br>${pct(d.m)} en el mes<br>${pct(d.anio)} en lo que va del año`});
+barrasH(el, {anim: a, data, k: "ia", vf: pct, af: v => n0(v) + "%", ref: EIP.interanual, refLab: L.pais(pct(EIP.interanual)), l: 150, lAngosto: 128,
+marcar: new Set(regs.map(r => "r-" + r)), tip: L.infRegTip});
 el.resaltar = null;
 return;
 }
 const k = v === "mes" ? "mensual" : "interanual";
 txt += enSuRegion(T.inflacion_regiones, v === "mes" ? "mensual" : "interanual", pct);
 $t("inflacion").textContent = txt;
-const nom = Object.fromEntries(T.inflacion_regiones.map(r => [r.codigo, r.region]));
+const nom = Object.fromEntries(T.inflacion_regiones.map(r => [r.codigo, L.reg(r.region)]));
 const data = T.inflacion_mensual.filter(r => r[k] != null).map(r => ({periodo: r.periodo, t: tPer(r.periodo), pais: r[k],
 ...Object.fromEntries(regs.map(g => [g, r[k + "_" + g]]))}));
-lineas(el, {anim: a, data, x: "t", y0: 0, vf: pct, yf: v => n0(v) + "%", xl: r => mesPer(r.periodo), mensual: true,
-series: [{k: "pais", lab: "Todo el país", c: NAR}, ...regs.map((g, i) => ({k: g, lab: nom[g], c: i ? css("--sol-borde") : FRI}))]});
+lineas(el, {anim: a, data, x: "t", y0: 0, vf: pct, yf: v => n0(v) + "%", xl: r => L.mesPer(r.periodo), mensual: true,
+series: [{k: "pais", lab: L.todoElPais, c: NAR}, ...regs.map((g, i) => ({k: g, lab: nom[g], c: i ? css("--sol-borde") : FRI}))]});
 }),
 "inflacion-rubros": a => {
 const g = MED["inflacion-rubros"];
 $t("inflacion-rubros").textContent = LEAD["inflacion-rubros"](g);
 $("ipd-elige").hidden = g !== "detalle";
 if (g === "tu") return cargarTabla("inflacion_personal").then(() => calcInflacionPersonal(G("inflacion-rubros")),
-() => sinDatos(G("inflacion-rubros"), "No se pudieron cargar los datos. Probá recargar la página."));
+() => sinDatos(G("inflacion-rubros"), tr("No se pudieron cargar los datos. Probá recargar la página.")));
 if (g === "detalle") return cargarTabla("inflacion_detalle").then(() => ipcDetalle(a),
-() => sinDatos(G("inflacion-rubros"), "No se pudieron cargar los datos. Probá recargar la página."));
-const data = T.inflacion_rubros.filter(r => r.grupo === g).map(r => ({codigo_indec: "i" + r.codigo, territorio: r.rubro, corto: r.corto, ia: r.interanual, m: r.mensual}));
-barrasH(G("inflacion-rubros"), {anim: a, data, k: "ia", vf: pct, af: v => n0(v) + "%", ref: EIP.interanual, refLab: `Nivel general ${pct(EIP.interanual)}`,
-paisLab: "Nivel general", l: g === "division" ? 236 : 150, lAngosto: 150, corto: d => d.corto,
-tip: d => `<b>${d.territorio}</b><br>${pct(d.ia)} en los doce meses hasta ${EIP.mes}<br>${pct(d.m)} en el mes`});
+() => sinDatos(G("inflacion-rubros"), tr("No se pudieron cargar los datos. Probá recargar la página.")));
+const data = T.inflacion_rubros.filter(r => r.grupo === g).map(r => ({codigo_indec: "i" + r.codigo, territorio: L.rubro(r.rubro), corto: L.rubro(r.corto), ia: r.interanual, m: r.mensual}));
+barrasH(G("inflacion-rubros"), {anim: a, data, k: "ia", vf: pct, af: v => n0(v) + "%", ref: EIP.interanual, refLab: L.nivelRef(pct(EIP.interanual)),
+paisLab: L.nivelGeneral, l: g === "division" ? 236 : 150, lAngosto: 150, corto: d => d.corto, tip: L.rubroTip});
 },
 "salario-minimo": conTablas("salario-minimo", ["salario_minimo_canasta"], a => lineas(G("salario-minimo"), {anim: a, mensual: true,
-data: T.salario_minimo_canasta.map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0, vf: pct, yf: v => n0(v) + "%", xl: r => mesPer(r.periodo),
-ref: 100, refLab: "100%: la canasta entera", refLabCorto: "100%",
-series: [{k: "pct_canasta_alimentaria", lab: "Canasta alimentaria", corto: "Alimentaria", c: FRI},
-{k: "pct_canasta_total", lab: "Canasta total", corto: "Total", c: NAR, w: 3}]})),
+data: T.salario_minimo_canasta.map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0, vf: pct, yf: v => n0(v) + "%", xl: r => L.mesPer(r.periodo),
+ref: 100, refLab: L.smRef, refLabCorto: L.smRefCorto,
+series: [{k: "pct_canasta_alimentaria", lab: L.smAlim, corto: L.smAlimCorto, c: FRI},
+{k: "pct_canasta_total", lab: L.smTot, corto: L.smTotCorto, c: NAR, w: 3}]})),
 canastas: conTablas("canastas", () => MED.canastas === "precios" ? ["canasta_mensual"] : [], a => {
 const v = MED.canastas, el = G("canastas"), regs = REG_IPC[prov] || [];
 let txt = LEAD.canastas(v);
@@ -156,73 +275,67 @@ if (v === "precios") {
 $t("canastas").textContent = txt;
 const data = T.canasta_mensual.filter(r => r.interanual_cbt != null).map(r => ({periodo: r.periodo, t: tPer(r.periodo), cbt: r.interanual_cbt,
 cba: r.interanual_cba, ipc: r.interanual_ipc_gba}));
-return lineas(el, {anim: a, data, x: "t", y0: 0, vf: pct, yf: v => n0(v) + "%", xl: r => mesPer(r.periodo), mensual: true,
-series: [{k: "cbt", lab: "Canasta básica total", corto: "Total", c: NAR}, {k: "cba", lab: "Canasta básica alimentaria", corto: "Alimentaria", c: FRI},
-{k: "ipc", lab: "Precios del Gran Buenos Aires", corto: "Precios", c: css("--muted"), dash: "4 3"}]});
+return lineas(el, {anim: a, data, x: "t", y0: 0, vf: pct, yf: v => n0(v) + "%", xl: r => L.mesPer(r.periodo), mensual: true,
+series: [{k: "cbt", lab: L.canCbt, corto: L.canCbtCorto, c: NAR}, {k: "cba", lab: L.canCba, corto: L.canCbaCorto, c: FRI},
+{k: "ipc", lab: L.canIpc, corto: L.canIpcCorto, c: css("--muted"), dash: "4 3"}]});
 }
-txt += enSuRegion(T.canasta_regiones, "cbt", v => n0(v) + " pesos por adulto equivalente");
+txt += enSuRegion(T.canasta_regiones, "cbt", L.porAdulto);
 $t("canastas").textContent = txt;
-const data = T.canasta_regiones.map(r => ({codigo_indec: "r-" + r.codigo, territorio: r.region, cbt: r.cbt, cba: r.cba, ia: r.interanual_cbt}));
-barrasH(el, {anim: a, data, k: "cbt", vf: n0, af: v => n0(v / 1000) + " mil", l: 150, lAngosto: 128, marcar: new Set(regs.map(r => "r-" + r)),
-tip: d => `<b>${d.territorio}</b><br>Canasta básica total: ${n0(d.cbt)} pesos por adulto equivalente<br>Canasta básica alimentaria: ${n0(d.cba)} pesos` +
-(d.ia != null ? `<br>La total, en doce meses: ${cambioPct(d.ia)}` : "")});
+const data = T.canasta_regiones.map(r => ({codigo_indec: "r-" + r.codigo, territorio: L.reg(r.region), cbt: r.cbt, cba: r.cba, ia: r.interanual_cbt}));
+barrasH(el, {anim: a, data, k: "cbt", vf: n0, af: L.ejeMil, l: 150, lAngosto: 128, marcar: new Set(regs.map(r => "r-" + r)), tip: L.canTip});
 el.resaltar = null;
 }),
 industria: conTablas("industria", () => MED.industria === "mes" ? ["produccion_mensual"] : [], a => {
 const v = MED.industria || "industria", el = G("industria");
 $t("industria").textContent = LEAD.industria(v);
 if (v === "mes") return lineas(el, {anim: a, data: T.produccion_mensual.map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0, vf: n1, yf: n0,
-xl: r => mesPer(r.periodo), mensual: true, series: [{k: "industria", lab: "Industria", c: NAR}, {k: "mineria", lab: "Minería", c: FRI}]});
-const min = v === "mineria", ref = min ? IND.min_ia : IND.ia, todo = min ? "Toda la minería" : "Toda la industria";
+xl: r => L.mesPer(r.periodo), mensual: true, series: [{k: "industria", lab: L.industria, c: NAR}, {k: "mineria", lab: L.mineria, c: FRI}]});
+const min = v === "mineria", ref = min ? IND.min_ia : IND.ia, todo = min ? L.todaMineria : L.todaIndustria;
 const data = T.industria_ramas.filter(r => r.sector === (min ? "mineria" : "industria"))
-.map((r, i) => ({codigo_indec: "i" + i, territorio: r.rama, v: r.interanual, desc: r.descripcion}));
-barrasH(el, {anim: a, data, k: "v", vf: pct, af: x => n0(x) + "%", ref, refLab: `${todo} ${pct(ref)}`, paisLab: todo, l: 176, lAngosto: 140,
-tip: d => `<b>${d.desc}</b><br>${pct(d.v)} en ${IND.mes}, frente a ${IND.mes_ant}`});
+.map((r, i) => ({codigo_indec: "i" + i, territorio: L.rubro(r.rama), v: r.interanual, desc: L.rubro(r.descripcion)}));
+barrasH(el, {anim: a, data, k: "v", vf: pct, af: x => n0(x) + "%", ref, refLab: L.todoRef(todo, pct(ref)), paisLab: todo, l: 176, lAngosto: 140,
+tip: L.indTip});
 el.resaltar = null;
 }),
 crianza: conTablas("crianza", () => MED.crianza === "mes" ? ["canasta_crianza"] : [], a => {
 const v = MED.crianza, el = G("crianza");
 $t("crianza").textContent = LEAD.crianza(v);
 if (v === "mes") return lineas(el, {anim: a, data: T.canasta_crianza.filter(r => r.real_6a12 != null).map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0,
-vf: n0, yf: x => n0(x / 1000) + " mil", xl: r => mesPer(r.periodo), mensual: true,
-series: ECR.edades.map((e, i) => ({k: "real_" + e.k, lab: e.lab, c: [css("--faint"), css("--celeste"), FRI, NAR][i]}))});
+vf: n0, yf: L.ejeMil, xl: r => L.mesPer(r.periodo), mensual: true,
+series: ECR.edades.map((e, i) => ({k: "real_" + e.k, lab: L.edad(e.lab), c: [css("--faint"), css("--celeste"), FRI, NAR][i]}))});
 if (v === "salario") return barrasH(el, {anim: a, data: T.crianza_salario.filter(r => r.codigo_indec !== "00"), k: "pct_6a12", vf: pct, af: x => n0(x) + "%",
-ref: ECR.salario.pais, refLab: `País ${pct(ECR.salario.pais)}`,
-tip: d => `<b>${d.territorio}</b><br>Salario bruto promedio: ${n0(d.salario)} pesos<br>Canasta de 6 a 12 años: ${pct(d.pct_6a12)} del salario<br>` +
-`De 1 a 3 años: ${pct(d.pct_1a3)}`});
-barrasH(el, {anim: a, data: ECR.edades.map(e => ({codigo_indec: "c-" + e.k, territorio: e.lab, tot: e.tot, bys: e.bys, cuid: e.cuid})), k: "tot",
-vf: n0, af: x => n0(x / 1000) + " mil", l: 150, lAngosto: 128,
-tip: d => `<b>${d.territorio}</b><br>Total: ${n0(d.tot)} pesos por mes<br>Bienes y servicios: ${n0(d.bys)}<br>Cuidado: ${n0(d.cuid)}`});
+ref: ECR.salario.pais, refLab: L.pais(pct(ECR.salario.pais)), tip: L.criSalTip});
+barrasH(el, {anim: a, data: ECR.edades.map(e => ({codigo_indec: "c-" + e.k, territorio: L.edad(e.lab), tot: e.tot, bys: e.bys, cuid: e.cuid})), k: "tot",
+vf: n0, af: L.ejeMil, l: 150, lAngosto: 128, tip: L.criTip});
 el.resaltar = null;
 }),
 "salario-real": conTablas("salario-real", () => ["salario_real_mensual"], a => {
 $t("salario-real").textContent = LEAD["salario-real"]();
 lineas(G("salario-real"), {anim: a, data: T.salario_real_mensual.map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0, vf: n1, yf: n0,
-xl: r => mesPer(r.periodo), mensual: true, series: [{k: "privado", lab: "Privado registrado", c: NAR}, {k: "publico", lab: "Público", c: FRI}]});
+xl: r => L.mesPer(r.periodo), mensual: true, series: [{k: "privado", lab: L.privado, c: NAR}, {k: "publico", lab: L.publico, c: FRI}]});
 }),
 mayoristas: conTablas("mayoristas", () => ["mayoristas_mensual"], a => {
 const v = MED.mayoristas || "doce", doce = v === "doce", el = G("mayoristas"), p = doce ? "ia_" : "";
 $t("mayoristas").textContent = LEAD.mayoristas(v);
 lineas(el, {anim: a, data: T.mayoristas_mensual.filter(r => r.ia_ipc != null || !doce).map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0,
-vf: doce ? pct : n0, yf: doce ? (x => n0(x) + "%") : n0, xl: r => mesPer(r.periodo), mensual: true,
-series: [{k: p + "ipim", lab: "Mayoristas", c: NAR}, {k: p + "ipc", lab: "Al consumidor", c: FRI, ct: css("--sol-texto")}, {k: p + "dolar", lab: "Dólar", c: css("--ink")}]});
+vf: doce ? pct : n0, yf: doce ? (x => n0(x) + "%") : n0, xl: r => L.mesPer(r.periodo), mensual: true,
+series: [{k: p + "ipim", lab: L.mayoristas, c: NAR}, {k: p + "ipc", lab: L.consumidor, c: FRI, ct: css("--sol-texto")}, {k: p + "dolar", lab: L.dolar, c: css("--ink")}]});
 }),
 "sectores-empleo": a => {
 const v = MED["sectores-empleo"] || "uno", k = v === "uno" ? "1" : "10";
 $t("sectores-empleo").textContent = LEAD["sectores-empleo"](v);
-const data = T.sectores_empleo.map((r, i) => ({codigo_indec: "s" + i, territorio: r.corto, act: r["actividad_" + k], emp: r["empleo_" + k], sector: r.sector}));
-pesas(G("sectores-empleo"), {anim: false, data, a: "act", b: "emp", la: "Actividad", lb: "Empleo registrado", vf: conSigno, af: x => x + "%",
-x0: Math.min(0, d3.min(data, d => Math.min(d.act, d.emp)) * 1.1), ref: 0, refLab: "Sin cambio", refC: "--muted"});
+const data = T.sectores_empleo.map((r, i) => ({codigo_indec: "s" + i, territorio: L.rubro(r.corto), act: r["actividad_" + k], emp: r["empleo_" + k], sector: L.rubro(r.sector)}));
+pesas(G("sectores-empleo"), {anim: false, data, a: "act", b: "emp", la: L.actividad, lb: L.empleoRegistrado, vf: conSigno, af: x => x + "%",
+x0: Math.min(0, d3.min(data, d => Math.min(d.act, d.emp)) * 1.1), ref: 0, refLab: L.sinCambio, refC: "--muted"});
 },
 emae: conTablas("emae", () => MED.emae === "mes" ? ["actividad_mensual"] : [], a => {
 const v = MED.emae, el = G("emae");
 $t("emae").textContent = LEAD.emae(v);
 if (v === "mes") return lineas(el, {anim: a, data: T.actividad_mensual.map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0, vf: n1, yf: n0,
-xl: r => mesPer(r.periodo), mensual: true, series: [{k: "desestacionalizada", lab: "Sin estacionalidad", corto: "Actividad", c: NAR}]});
-const data = T.actividad_sectores.map(r => ({codigo_indec: "s" + r.letra, territorio: r.sector, corto: r.corto, v: r.doce_meses, ia: r.interanual}));
-barrasH(el, {anim: a, data, k: "v", vf: pct, af: v => n0(v) + "%", ref: EMA.doce, refLab: `Toda la economía ${pct(EMA.doce)}`, paisLab: "Toda la economía",
-l: 236, lAngosto: 150, corto: d => d.corto,
-tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} en los doce meses hasta ${EMA.mes}, frente a los doce anteriores<br>${pct(d.ia)} en el mes, frente a ${EMA.mes_ant}`});
+xl: r => L.mesPer(r.periodo), mensual: true, series: [{k: "desestacionalizada", lab: L.sinEstacionalidad, corto: L.actividad, c: NAR}]});
+const data = T.actividad_sectores.map(r => ({codigo_indec: "s" + r.letra, territorio: L.rubro(r.sector), corto: L.rubro(r.corto), v: r.doce_meses, ia: r.interanual}));
+barrasH(el, {anim: a, data, k: "v", vf: pct, af: v => n0(v) + "%", ref: EMA.doce, refLab: L.todaRef(pct(EMA.doce)), paisLab: L.toda,
+l: 236, lAngosto: 150, corto: d => d.corto, tip: L.emaeTip});
 }),
 supermercados: conTablas("supermercados", () => MED.supermercados === "mes" ? ["supermercados_mensual"] : [], a => {
 const v = MED.supermercados, el = G("supermercados"), fp = T.supermercados_provincias.find(r => r.codigo_indec === prov);
@@ -230,75 +343,57 @@ let txt = LEAD.supermercados(v);
 if (v === "mes") {
 $t("supermercados").textContent = txt;
 return lineas(el, {anim: a, data: T.supermercados_mensual.map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0, vf: n1, yf: n0,
-xl: r => mesPer(r.periodo), mensual: true, series: [{k: "desestacionalizada", lab: "Sin estacionalidad", corto: "Ventas", c: NAR}]});
+xl: r => L.mesPer(r.periodo), mensual: true, series: [{k: "desestacionalizada", lab: L.sinEstacionalidad, corto: L.ventas, c: NAR}]});
 }
-if (fp && fp.territorio !== ESU.prov.top[0] && fp.territorio !== ESU.prov.bajo[0]) txt += ` En ${fp.territorio}, ${conSigno(fp.var_12m)}.`;
+if (fp && fp.territorio !== ESU.prov.top[0] && fp.territorio !== ESU.prov.bajo[0]) txt += L.superProv(fp);
 $t("supermercados").textContent = txt;
 barrasH(el, {anim: a, data: T.supermercados_provincias, k: "var_12m", vf: conSigno, af: v => n0(v) + "%", ref: ESU.prov.pais,
-refLab: `País ${conSigno(ESU.prov.pais)}`, tip: d => `<b>${d.territorio}</b><br>${conSigno(d.var_12m)} en los doce meses hasta ${ESU.mes}, ` +
-`frente a los doce anteriores<br>${conSigno(d.var_mes)} en ${ESU.mes}, frente a ${ESU.mes_ant}<br>Con la inflación de la región ${d.region}`});
+refLab: L.pais(conSigno(ESU.prov.pais)), tip: L.superTip});
 }),
 });
 DIB.expectativas = conTablas("expectativas", ["expectativas_inflacion"], a => {
 const E = R.expectativas_inflacion, d = T.expectativas_inflacion.map(r => ({...r, t: tPer(r.mes)}));
-$t("expectativas").textContent = `En ${mesPer(E.mes)}, la mitad de las personas encuestadas esperaba una inflación de hasta ${pct(E.mediana)} para los doce meses siguientes ` +
-`y el promedio de las respuestas fue ${pct(E.promedio)}. En los doce meses hasta ${mesPer(E.ipc_mes)}, la inflación del INDEC fue ${pct(E.ipc_12m)}. De los ${E.comp_n} meses ` +
-`entre ${mesPer(E.comp_desde)} y ${mesPer(E.comp_hasta)}, en ${E.comp_debajo} la mediana de lo esperado quedó por debajo de la inflación que hubo después.`;
-lineas(G("expectativas"), {anim: a, data: d, x: "t", y0: 0, mensual: true, vf: pct, yf: v => n0(v) + "%", xl: r => mesPer(r.mes),
-series: [{k: "inflacion_12m_siguientes", lab: "La que hubo en los doce meses siguientes", corto: "La que hubo", c: GRIS, w: 2},
-{k: "promedio", lab: "Esperada, promedio", corto: "Promedio", c: FRI, w: 1.8}, {k: "mediana", lab: "Esperada, mediana", corto: "Mediana", c: css("--celeste-fuerte"), w: 2.6}]});
+$t("expectativas").textContent = L.expTexto(E);
+lineas(G("expectativas"), {anim: a, data: d, x: "t", y0: 0, mensual: true, vf: pct, yf: v => n0(v) + "%", xl: r => L.mesPer(r.mes),
+series: [{k: "inflacion_12m_siguientes", lab: L.expHubo, corto: L.expHuboCorto, c: GRIS, w: 2},
+{k: "promedio", lab: L.expProm, corto: L.expPromCorto, c: FRI, w: 1.8}, {k: "mediana", lab: L.expMed, corto: L.expMedCorto, c: css("--celeste-fuerte"), w: 2.6}]});
 });
 MED["confianza-consumidor"] = "partes";
 DIB["confianza-consumidor"] = conTablas("confianza-consumidor", ["confianza_consumidor"], a => {
 const C = R.confianza_consumidor, reg = MED["confianza-consumidor"] === "regiones";
-const comp = C.hace_un_anio == null ? "" : `, contra ${n1(C.hace_un_anio)} un año antes`;
-$t("confianza-consumidor").textContent = reg
-? `En ${mesPer(C.mes)} el índice era ${n1(C.capital)} en CABA, ${n1(C.gba)} en el Gran Buenos Aires ${yE(n1(C.interior))} en el interior del país, ` +
-`con ${n1(C.nacional)} para el total.`
-: `En ${mesPer(C.mes)} el Índice de Confianza del Consumidor fue ${n1(C.nacional)} en una escala de 0 a 100${comp}. De sus partes, la situación macroeconómica ` +
-`estaba en ${n1(C.macro)}, la situación personal en ${n1(C.personal)} y el momento para comprar bienes durables e inmuebles en ${n1(C.bienes)}. Desde ${mesPer(C.desde)}, ` +
-`el valor más alto fue ${n1(C.max.v)}, en ${mesPer(C.max.mes)}, y el más bajo, ${n1(C.min.v)}, en ${mesPer(C.min.mes)}.`;
-lineas(G("confianza-consumidor"), {anim: a, data: T.confianza_consumidor.map(r => ({...r, t: tPer(r.mes)})), x: "t", y0: 0, mensual: true, vf: n1, yf: n0, xl: r => mesPer(r.mes),
+$t("confianza-consumidor").textContent = reg ? L.confRegiones(C) : L.confTexto(C);
+lineas(G("confianza-consumidor"), {anim: a, data: T.confianza_consumidor.map(r => ({...r, t: tPer(r.mes)})), x: "t", y0: 0, mensual: true, vf: n1, yf: n0, xl: r => L.mesPer(r.mes),
 series: reg
-? [{k: "capital", lab: "CABA", corto: "CABA", c: css("--muted"), w: 1.8}, {k: "gba", lab: "Gran Buenos Aires", corto: "GBA", c: FRI, w: 1.8},
-{k: "interior", lab: "Interior", c: GRIS, w: 1.8}, {k: "nacional", lab: "Total", c: css("--celeste-fuerte"), w: 2.6}]
-: [{k: "macro", lab: "Situación macroeconómica", corto: "Macro", c: FRI, w: 1.6}, {k: "personal", lab: "Situación personal", corto: "Personal", c: css("--muted"), w: 1.6},
-{k: "bienes", lab: "Bienes durables e inmuebles", corto: "Bienes", c: GRIS, w: 1.6}, {k: "nacional", lab: "Índice", c: css("--celeste-fuerte"), w: 2.6}]});
+? [{k: "capital", lab: L.confCaba, corto: L.confCaba, c: css("--muted"), w: 1.8}, {k: "gba", lab: L.confGba, corto: L.confGbaCorto, c: FRI, w: 1.8},
+{k: "interior", lab: L.confInterior, c: GRIS, w: 1.8}, {k: "nacional", lab: L.confTotal, c: css("--celeste-fuerte"), w: 2.6}]
+: [{k: "macro", lab: L.confMacro, corto: L.confMacroCorto, c: FRI, w: 1.6}, {k: "personal", lab: L.confPersonal, corto: L.confPersonalCorto, c: css("--muted"), w: 1.6},
+{k: "bienes", lab: L.confBienes, corto: L.confBienesCorto, c: GRIS, w: 1.6}, {k: "nacional", lab: L.confIndice, c: css("--celeste-fuerte"), w: 2.6}]});
 });
-const bCorto = x => Number.isInteger(x) ? n0(x) : (Math.abs(x) < 1 ? n2(x) : n1(x)).replace(/,0+$/, "");
-const bInfimo = new Intl.NumberFormat("es-AR", {maximumSignificantDigits: 2});
-const bMonto = v => v >= 1e6 ? `${n1(v / 1e6)} billones` : v >= 1e3 ? `${n1(v / 1e3)} mil millones` : v >= 1 ? `${n0(v)} millones` : `${bInfimo.format(v * 1e6)} pesos`;
-const bMontoEje = v => v === 0 ? "0" : v >= 1e6 ? bCorto(v / 1e6) + " bill." : v >= 1e3 ? bCorto(v / 1e3) + " mil M" : v >= 1 ? bCorto(v) + " M" : "$ " + bInfimo.format(v * 1e6);
-const bUsd = v => v >= 1e3 ? `${n1(v / 1e3)} mil millones de dólares` : `${n0(v)} millones de dólares`;
-const bUsdEje = v => v === 0 ? "0" : v >= 1e3 ? bCorto(v / 1e3) + " mil M" : bCorto(v) + " M";
+const bCorto = x => L.bCorto(x), bMonto = v => L.bMonto(v), bMontoEje = v => L.bMontoEje(v), bUsd = v => L.bUsd(v), bUsdEje = v => L.bUsdEje(v);
 const bDolar = v => v >= 100 ? n0(v) : n2(v);
 const bIndice = v => v >= 1000 ? n0(v) : v >= 100 ? n1(v) : n2(v);
 const ejePct = x => n0(x) + "%";
-const BCR_VISTAS = {millones: [["nominal", "En pesos"], ["real", "Sin inflación"], ["pbi", "% del PBI"]], dolar: [["nominal", "En pesos"], ["real", "Sin inflación"]],
-tna: [["nominal", "Tasa"], ["real", "Tasa real"]], tea: [["nominal", "Tasa"], ["real", "Tasa real"]], var: [["nominal", "Con inflación"], ["real", "Sin inflación"]],
-indice: [["nominal", "Valor"], ["var", "En 12 meses"]], pesos: [["nominal", "Valor"], ["var", "En 12 meses"]], acum: [["nominal", "Valor"], ["var", "En 12 meses"]],
-usd: [["nominal", "En dólares"], ["pbi", "% del PBI"]]};
 const bcrCfg = (v, m) => {
-const inf12 = {k: "inflacion_12m", lab: "Inflación de los mismos 12 meses", corto: "Inflación", c: FRI};
-if (v.t === "millones") return m === "pbi" ? {k: "pct_pbi", f: x => pct(x) + " del PBI", yf: ejePct}
-: m === "real" ? {k: "valor_real", f: x => bMonto(x) + " de pesos", yf: bMontoEje} : {k: "valor", f: x => bMonto(x) + " de pesos", yf: bMontoEje, log: true};
-if (v.t === "dolar") return {k: m === "real" ? "valor_real" : "valor", f: x => bDolar(x) + " pesos", yf: bCorto, log: m !== "real"};
-if (v.t === "tna" || v.t === "tea") return m === "real" ? {k: "tasa_real_mensual", f: conSigno, yf: ejePct, ref: 0, lab: "Tasa real a 30 días", corto: "Tasa real"}
-: {k: "valor", f: x => `${pct(x)} ${v.u.replace(/^%\s*/, "")}`, yf: ejePct, corto: "Tasa", logAuto: true};
-if (v.t === "tasa_usd") return {k: "valor", f: x => `${pct(x)} ${v.u.replace(/^%\s*/, "")}`, yf: ejePct, corto: "Tasa"};
+const inf12 = {k: "inflacion_12m", lab: L.inf12, corto: L.inf12Corto, c: FRI}, n = L.bvNom(v);
+if (v.t === "millones") return m === "pbi" ? {k: "pct_pbi", f: L.bPbi, yf: ejePct}
+: m === "real" ? {k: "valor_real", f: L.bDePesos, yf: bMontoEje} : {k: "valor", f: L.bDePesos, yf: bMontoEje, log: true};
+if (v.t === "dolar") return {k: m === "real" ? "valor_real" : "valor", f: x => L.bPesos(bDolar(x)), yf: bCorto, log: m !== "real"};
+if (v.t === "tna" || v.t === "tea") return m === "real" ? {k: "tasa_real_mensual", f: conSigno, yf: ejePct, ref: 0, lab: L.tasaReal, corto: L.tasaRealCorto}
+: {k: "valor", f: x => `${pct(x)} ${L.bvUnidad(v)}`, yf: ejePct, corto: L.tasa, logAuto: true};
+if (v.t === "tasa_usd") return {k: "valor", f: x => `${pct(x)} ${L.bvUnidad(v)}`, yf: ejePct, corto: L.tasa};
 if (v.t === "pct") return {k: "valor", f: pct, yf: ejePct};
-if (v.t === "usd") return m === "pbi" ? {k: "pct_pbi", f: x => pct(x) + " del PBI", yf: ejePct} : {k: "valor", f: bUsd, yf: bUsdEje};
-if (v.t === "var") return m === "real" ? {k: "variacion_real_12m", f: conSigno, yf: ejePct, ref: 0, lab: "Sin la inflación", corto: "Sin inflación"}
+if (v.t === "usd") return m === "pbi" ? {k: "pct_pbi", f: L.bPbi, yf: ejePct} : {k: "valor", f: bUsd, yf: bUsdEje};
+if (v.t === "var") return m === "real" ? {k: "variacion_real_12m", f: conSigno, yf: ejePct, ref: 0, lab: L.sinLaInflacion, corto: L.sinInflacion}
 : {k: "valor", f: pct, yf: ejePct, corto: "M2", extra: inf12};
 if (["indice", "pesos", "acum"].includes(v.t)) return m === "var"
-? {k: "variacion_12m", f: pct, yf: ejePct, lab: `${v.n}, variación en 12 meses`, corto: v.t === "acum" ? "Tasa" : v.n.split(" (")[0], extra: inf12}
-: {k: "valor", f: v.t === "acum" ? (x => n1(x) + "% acumulado") : v.t === "pesos" ? (x => n2(x) + " pesos") : bIndice, yf: bCorto, log: true};
-if (v.t === "rem") return {k: "valor", f: pct, yf: ejePct, lab: "Inflación esperada", corto: "Esperada",
-extra: {k: "inflacion_12m_siguientes", lab: "Inflación que hubo en esos 12 meses", corto: "La que hubo", c: FRI}};
+? {k: "variacion_12m", f: pct, yf: ejePct, lab: L.var12(n), corto: v.t === "acum" ? L.tasa : L.varCorto(n), extra: inf12}
+: {k: "valor", f: v.t === "acum" ? L.bAcum : v.t === "pesos" ? (x => L.bPesos(n2(x))) : bIndice, yf: bCorto, log: true};
+if (v.t === "rem") return {k: "valor", f: pct, yf: ejePct, lab: L.esperada, corto: L.esperadaCorto,
+extra: {k: "inflacion_12m_siguientes", lab: L.huboRem, corto: L.huboRemCorto, c: FRI}};
 return {k: "valor", f: n2, yf: bCorto};
 };
 const bcrConm = v => {
-const conm = $("bcra-conm"), vistas = BCR_VISTAS[v.t] || [["nominal", "Valor"]];
+const conm = $("bcra-conm"), vistas = L.bcrVistas[v.t] || L.bcrValor;
 if (!vistas.some(([m]) => m === MED["bcra-m"])) MED["bcra-m"] = vistas[0][0];
 if (conm.dataset.vistas !== vistas.join()) {
 conm.dataset.vistas = vistas.join();
@@ -309,56 +404,19 @@ conm.style.setProperty("--n", vistas.length);
 conm.style.setProperty("--i", vistas.findIndex(([m]) => m === MED["bcra-m"]));
 conm.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === MED["bcra-m"])));
 };
-const bcrTxt = (v, m, c, filas) => {
-const k = c.k, con = filas.filter(r => r[k] != null), u = con[con.length - 1], mes = r => mesPer(r.mes);
-const ant = con.find(r => r.mes === `${+u.mes.slice(0, 4) - 1}${u.mes.slice(4)}`);
-const mx = con.reduce((a, r) => r[k] > a[k] ? r : a), mn = con.reduce((a, r) => r[k] < a[k] ? r : a);
-const rango = f => ` Desde ${mes(con[0])}, el valor más alto fue de ${f(mx[k])}, en ${mes(mx)}, y el más bajo, de ${f(mn[k])}, en ${mes(mn)}.`;
-const doce = ant ? `, ${conSigno((u[k] / ant[k] - 1) * 100)} en doce meses` : "";
-const ambos = c.extra ? filas.filter(r => r[k] != null && r[c.extra.k] != null) : [];
-const b = ambos[ambos.length - 1];
-if (v.t === "millones") return m === "nominal"
-? `${v.n}: ${c.f(u[k])} en ${mes(u)}${doce}. En pesos de cada mes, la serie sube sobre todo por la inflación: para comparar en el tiempo están las vistas sin la inflación, ` +
-`desde ${mesPer(BV.ipc_desde)}, y en % del PBI, desde ${BV.pib_desde}.`
-: m === "real" ? `${v.n}, en pesos de ${mesPer(BV.ipc_mes)}: ${bMonto(u[k])} en ${mes(u)}${doce}.` + rango(bMonto)
-: `${v.n}: ${c.f(u[k])} en ${mes(u)}.` + rango(c.f);
-if (v.t === "dolar") return m === "real"
-? `${v.n}, descontada la inflación de la Argentina y la de los Estados Unidos: ${c.f(u[k])} por dólar en ${mes(u)}.` + rango(c.f) + ` Todos los valores están en pesos de ${mesPer(BV.tcr_mes)}.`
-: `${v.n}: ${c.f(u[k])} por dólar en ${mes(u)}${doce}. La vista «Sin inflación» descuenta la inflación de la Argentina y la de los Estados Unidos.`;
-if (v.t === "tna" || v.t === "tea") {
-if (m === "nominal") return `${v.n}: ${c.f(u[k])} en ${mes(u)}` + (ant ? `, contra ${pct(ant[k])} un año antes` : "") + `. El valor más alto desde ${mes(con[0])} fue de ${pct(mx[k])}, en ${mes(mx)}.`;
-const ult = con.slice(-12), pos = ult.filter(r => r[k] > 0).length;
-return `${v.n}: tasa real a 30 días de ${conSigno(u[k])} en ${mes(u)}, con una inflación de ${pct(u.inflacion_mes_siguiente)} en el mes siguiente.` +
-(ult.length === 12 ? ` En los últimos doce meses con dato fue positiva en ${pos} y negativa en ${12 - pos}.` : "") +
-` Desde ${mes(con[0])}, el promedio fue de ${conSigno(d3.mean(con, r => r[k]))} por mes.`;
-}
-if (v.t === "var") return m === "real" ? `${v.n}, descontada la inflación: ${conSigno(u[k])} en ${mes(u)}.` + rango(conSigno)
-: `${v.n}: ${pct(u[k])} en ${mes(u)}.` + (b ? ` En ${mes(b)}, el último mes con inflación publicada, fue de ${pct(b[k])}, con una inflación de ${pct(b[c.extra.k])} en los mismos doce meses.` : "");
-if (["indice", "pesos", "acum"].includes(v.t)) return m === "var"
-? (b ? `${v.n}: ${conSigno(b[k])} en los doce meses hasta ${mes(b)}, contra una inflación de ${pct(b[c.extra.k])}.` : `${v.n}: ${conSigno(u[k])} en los doce meses hasta ${mes(u)}.`)
-: `${v.n}: ${c.f(u[k])} en ${mes(u)}` + (v.t === "acum" ? `, lo que suman los intereses desde ${mes(con[0])}` : "") + `. La vista en 12 meses compara su variación con la inflación.`;
-if (v.t === "usd") return m === "pbi" ? `${v.n}: ${c.f(u[k])} en ${mes(u)}, pasado a pesos con el dólar mayorista de fin de mes.` + rango(c.f)
-: `${v.n}: ${c.f(u[k])} en ${mes(u)}${doce}.` + rango(c.f);
-if (v.t === "rem") {
-const mas = ambos.filter(r => r[c.extra.k] > r[k]).length;
-return `En ${mes(u)}, quienes responden el Relevamiento de Expectativas de Mercado del BCRA esperaban ${pct(u[k])} de inflación para los doce meses siguientes.` +
-(b ? ` La última expectativa que ya se puede comparar, la de ${mes(b)}, fue de ${pct(b[k])}, y la inflación de esos doce meses resultó de ${pct(b[c.extra.k])}.` +
-` En ${mas} de los ${ambos.length} meses comparables, la inflación fue mayor que la esperada.` : "");
-}
-return `${v.n}: ${c.f(u[k])} en ${mes(u)}.` + rango(c.f);
-};
 DIB.bcra = conTablas("bcra", ["bcra_variables"], a => {
 const v = bcrVar(), el = G("bcra");
 bcrConm(v);
 const m = MED["bcra-m"], c = bcrCfg(v, m);
 const filas = T.bcra_variables.filter(r => r.id === v.id && (r[c.k] != null || (c.extra && r[c.extra.k] != null)))
 .map(r => ({...r, valor: bcrValor(r), t: tPer(r.mes)}));
-if (!filas.some(r => r[c.k] != null)) return sinDatos(el, "No hay datos de esta variable.");
-$t("bcra").textContent = bcrTxt(v, m, c, filas);
+if (!filas.some(r => r[c.k] != null)) return sinDatos(el, tr("No hay datos de esta variable."));
+$t("bcra").textContent = L.bcrTxt(v, m, c, filas);
 const vals = filas.flatMap(r => [r[c.k], c.extra ? r[c.extra.k] : null]).filter(x => x != null);
 const log = c.log || (c.logAuto && d3.min(vals) > 0 && d3.max(vals) > 300);
-lineas(el, {anim: a, data: filas, x: "t", log, y0: Math.min(0, d3.min(vals)), ref: c.ref, vf: c.f, yf: c.yf, xl: r => mesPer(r.mes), mensual: true,
-series: [{k: c.k, lab: c.lab || v.n, corto: c.corto || "Último dato", c: NAR}, ...(c.extra ? [c.extra] : [])]});
+const dib = log ? filas.filter(r => !(r[c.k] <= 0)) : filas;
+lineas(el, {anim: a, data: dib, x: "t", log, y0: Math.min(0, d3.min(vals)), ref: c.ref, vf: c.f, yf: c.yf, xl: r => L.mesPer(r.mes), mensual: true,
+series: [{k: c.k, lab: c.lab || L.bvNom(v), corto: c.corto || L.ultimoDato, c: NAR}, ...(c.extra ? [c.extra] : [])]});
 const caja = document.querySelector("#f-bcra .tabla-datos"); if (caja) caja.innerHTML = tablaDatos(TABLA_VISTA["f-bcra"](T.bcra_variables), "f-bcra");
 });
 };
