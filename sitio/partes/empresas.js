@@ -37,10 +37,10 @@ dinamica: "pais",
 Object.assign(DIB, {
 empresas: a => barrasH(G("empresas"), {anim:a, data: T.empresas_provincias, k:"cada_1000_hab", ref: EM.pais_1000,
 tip: L.empTip, refLab: L.pais(n1(EM.pais_1000))}),
-dinamica: a => ($("clave-dinamica").hidden = MED.dinamica === "pais") ? lineas(G("dinamica"), {anim:a, data: T.empresas_serie_pais, x:"anio", y0:0, vf: v => n1(v) + "%", yf: v => v + "%",
+dinamica: a => ($("clave-dinamica").hidden = MED.dinamica === "pais") ? lineas(G("dinamica"), {anim:a, data: T.empresas_serie_pais, x:"anio", y0:0, vf: pct, yf: v => v + "%",
 series: [{k:"tasa_entrada", c: css("--celeste-fuerte"), lab: L.aperturas}, {k:"tasa_salida", c: css("--sol-fuerte"), lab: L.cierres}]})
-: barrasH(G("dinamica"), {anim:a, data: T.empresas_provincias, k:`tasa_neta_${EM.ult}`, vf: v => (v > 0 ? "+" : "") + n1(v) + "%", af: v => v + "%",
-ref: EM.neta, refLab: L.pais(n1(EM.neta) + "%"), mejor: "sube"}),
+: barrasH(G("dinamica"), {anim:a, data: T.empresas_provincias, k:`tasa_neta_${EM.ult}`, vf: v => (v > 0 ? "+" : "") + pct(v), af: v => v + "%",
+ref: EM.neta, refLab: L.pais(pct(EM.neta)), mejor: "sube"}),
 });
 Object.assign(MED, {
 sociedades: "prov",

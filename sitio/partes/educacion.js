@@ -86,7 +86,7 @@ escolarizacion: a => pesas(G("escolarizacion"), {anim:a, data: T.escolarizacion_
 la: String(es.ini), lb: String(es.fin), x0: 50, mejor: "sube", uDif: L.uDif, pais: [es.pais_ini, es.pais_fin]}),
 aprender: a => barrasH(G("aprender"), {anim:a, data: T.aprender_provincias, k:`${MED.aprender}_logra`,
 ref: MED.aprender === "mat" ? ap.mat : ap.len, refLab: L.pais(pct(MED.aprender === "mat" ? ap.mat : ap.len)),
-vf: v => n1(v) + "%", af: v => v + "%", dif: "puntos"}),
+vf: pct, af: v => v + "%", dif: "puntos"}),
 });
 Object.assign(MED, {
 "salario-docente": "prov",

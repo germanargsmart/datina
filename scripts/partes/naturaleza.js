@@ -244,7 +244,7 @@ function mapaAntartida(anim) {
   };
   svg.append("rect").attr("width", w).attr("height", h).attr("fill", "transparent").style("touch-action", "pan-y")
     .on("pointermove", ver).on("pointerdown", ver).on("pointerleave", () => { anillo.attr("opacity", 0); ocultarTip(); });
-  const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(fi);
+  const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(fi);
 }
 /* Los siete reclamos. Hasta el paralelo 60, cada sector es una porción: las superpuestas se ven más oscuras. Afuera, una banda por país con su nombre,
    en tres renglones arriba, donde se superponen la Argentina, Chile y el Reino Unido. Se dibujan como figuras en la pantalla y no como polígonos del globo,
@@ -308,7 +308,7 @@ function mapaReclamos(anim) {
     mostrarTip(el, `<b>${mer}</b><br>` + (l.length ? `Lo reclama${l.length > 1 ? "n" : ""} ${lista([...new Set(l.map(t => t.pais))])}` : "Ningún país lo reclama"), ex, ey);
   };
   svg.append("rect").attr("width", w).attr("height", h).attr("fill", "transparent").style("touch-action", "pan-y").on("pointermove", ver).on("pointerdown", ver).on("pointerleave", ocultarTip);
-  const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(fi);
+  const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(fi);
 }
 /* Las bases argentinas: una fila por base, de la más vieja a la más nueva, con una línea desde el año en que se fundó hasta hoy. Llena si funciona todo el año y
    punteada si funciona solo en verano. La línea dice desde cuándo existe, no que haya funcionado sin pausa: lo aclara la nota */

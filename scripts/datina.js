@@ -153,7 +153,7 @@ const conTablas = (g, nombres, dibujo) => a => {
   Promise.all(faltan.map(cargarTabla)).then(() => {
     dibujo(a);
     // "Descargar imagen" se muestra solo si la ficha tiene un gráfico: ahora que está dibujado, se vuelve a mirar
-    const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(f);
+    const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
   }).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
 };
 // en inglés, 1,234.5 (docs/roadmap/INGLES.md, regla 4): todo lo que formatea con loc cambia solo
@@ -2459,7 +2459,7 @@ function mapaPozos(el, cfg) {
   svg.append("rect").attr("width", w).attr("height", h).attr("fill", "transparent").style("touch-action", "pan-y")
     .on("pointermove", ver).on("pointerdown", ver).on("pointerleave", () => { anillo.attr("opacity", 0); borde.attr("opacity", 0); ocultarTip(); });
   // el mapa termina de dibujarse después de bajar la geometría: recién ahí se sabe si va "Descargar imagen"
-  const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(fi);
+  const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(fi);
 }
 
 /* ---------- fichas ---------- */
@@ -3968,6 +3968,20 @@ function tablaDatos(filas, ficha = "") {
 // Imagen de la ficha: título, cifra destacada, leyenda, gráfico, texto y fuente en un PNG de doble resolución (desde la etapa 37 el texto
 // va después del gráfico, como en la página, salvo en las fichas de suicidio)
 const svgUnico = f => { const v = [...f.querySelectorAll(".grafico svg")].filter(s => s.getBoundingClientRect().width > 0 && s.viewBox?.baseVal?.width); return v.length === 1 ? v[0] : null; };
+// lo que entra en "Descargar imagen": el SVG del gráfico o, si no hay uno solo, varios SVG con su título (los dos hemiciclos de los
+// legisladores) o un canvas (el relieve de las cumbres). Hasta el 2 de diciembre de 2026 era solo el SVG, y esas fichas no tenían imagen
+// (pedido del autor: "quiero que las imágenes de los gráficos se puedan descargar"). El mapa de suicidios por provincia no se descarga: se
+// lee como un ranking (temas sensibles, CLAUDE.md)
+const SIN_IMAGEN = new Set(["f-suicidio-prov"]);
+const fuenteImagen = f => {
+  if (SIN_IMAGEN.has(f.id)) return null;
+  const s = svgUnico(f); if (s) return {svgs: [s]};
+  const vis = e => e.getBoundingClientRect().width > 0;
+  const svgs = [...f.querySelectorAll(".grafico svg")].filter(x => vis(x) && x.viewBox?.baseVal?.width);
+  if (svgs.length > 1 && svgs.every(x => x.closest(".grafico figure"))) return {svgs};
+  const cvs = [...f.querySelectorAll(".grafico canvas")].filter(vis);
+  return !svgs.length && cvs.length === 1 ? {canvas: cvs[0]} : null;
+};
 // Leyendas de la imagen: las claves de color que la ficha muestra en HTML, fuera del SVG (.pol-ley y las de Cruces y del índice), y las
 // líneas "En verde…, en rojo…" (.clave-color). Van justo arriba del gráfico, con la letra, los colores y las separaciones de la página
 const LEY_IMG = ".pol-ley, .clave-color, .cx-leyenda, .ix-leyenda";
@@ -4083,11 +4097,8 @@ function claveImg(med, el, ancho) {
   cerrar();
   return {ops, cuad: [], alto: y - gy};
 }
-async function imagenFicha(f) {
-  // se vuelve a dibujar sin animación para no capturar barras o líneas a medio camino
-  const gr = svgUnico(f)?.closest(".grafico[data-g]");
-  if (gr && DIB[gr.dataset.g]) DIB[gr.dataset.g](false);
-  const svg = svgUnico(f); if (!svg) return;
+// un SVG de la página como imagen, con los estilos que se ven escritos en cada elemento (la hoja de estilos no viaja con él)
+async function svgImagen(svg, urls) {
   const vb = svg.viewBox.baseVal, w = vb.width, h = vb.height;
   const clon = svg.cloneNode(true), orig = [svg, ...svg.querySelectorAll("*")], copia = [clon, ...clon.querySelectorAll("*")];
   const P = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray", "stroke-opacity", "stroke-linejoin", "stroke-linecap", "paint-order",
@@ -4099,8 +4110,50 @@ async function imagenFicha(f) {
     im.setAttribute("href", await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }));
   }));
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clon)], {type: "image/svg+xml;charset=utf-8"}));
+  urls.push(url);
   const img = new Image();
   await new Promise((ok, mal) => { img.onload = ok; img.onerror = mal; img.src = url; });
+  return {img, w, h};
+}
+// el gráfico de la ficha en una sola imagen: el SVG, el canvas, o varios SVG en el lugar que ocupan en la página con el título de cada uno
+async function graficoImagen(fu, urls) {
+  if (fu.canvas) {
+    // sin las filas vacías de arriba y de abajo: el relieve de las cumbres reserva lugar para girar y quedaba un hueco en blanco
+    const c = fu.canvas, E = c.width / c.clientWidth, px = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+    const llena = y => { for (let i = y * c.width * 4 + 3, fin = i + c.width * 4; i < fin; i += 4) if (px[i] > 8) return true; return false; };
+    let y0 = 0, y1 = c.height - 1;
+    while (y0 < y1 && !llena(y0)) y0++;
+    while (y1 > y0 && !llena(y1)) y1--;
+    y0 = Math.max(0, y0 - Math.round(8 * E)); y1 = Math.min(c.height - 1, y1 + Math.round(8 * E));
+    const r = document.createElement("canvas"); r.width = c.width; r.height = y1 - y0 + 1;
+    r.getContext("2d").drawImage(c, 0, y0, c.width, r.height, 0, 0, c.width, r.height);
+    return {img: r, w: c.clientWidth, h: r.height / E};
+  }
+  if (fu.svgs.length === 1) return svgImagen(fu.svgs[0], urls);
+  const caja = e => e.getBoundingClientRect();
+  const piezas = await Promise.all(fu.svgs.map(async s => ({r: caja(s), cab: s.closest("figure").querySelector("h2, h3, h4, figcaption"), ...(await svgImagen(s, urls))})));
+  const rects = piezas.flatMap(p => [p.r, p.cab ? caja(p.cab) : null]).filter(Boolean);
+  const x0 = d3.min(rects, r => r.left), y0 = d3.min(rects, r => r.top), w = d3.max(rects, r => r.right) - x0, h = d3.max(rects, r => r.bottom) - y0;
+  const E = 2, cv = document.createElement("canvas"); cv.width = Math.ceil(w * E); cv.height = Math.ceil(h * E);
+  const ctx = cv.getContext("2d"); ctx.scale(E, E); ctx.textBaseline = "top";
+  piezas.forEach(p => {
+    ctx.drawImage(p.img, p.r.left - x0, p.r.top - y0, p.r.width, p.r.height);
+    if (!p.cab) return;
+    const c = getComputedStyle(p.cab), rc = caja(p.cab), fs = parseFloat(c.fontSize), lh = parseFloat(c.lineHeight) || fs * 1.2;
+    const al = c.textAlign === "center" ? "center" : ["right", "end"].includes(c.textAlign) ? "right" : "left";
+    ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; ctx.fillStyle = c.color; ctx.textAlign = al;
+    ctx.fillText(p.cab.textContent.trim(), (al === "center" ? rc.left + rc.width / 2 : al === "right" ? rc.right : rc.left) - x0, rc.top - y0 + (lh - fs) / 2);
+  });
+  return {img: cv, w, h};
+}
+async function imagenFicha(f) {
+  // se vuelve a dibujar sin animación para no capturar barras o líneas a medio camino. Un canvas (el relieve de las cumbres) no: al
+  // volver a armarlo, su relieve llega después
+  const fu0 = fuenteImagen(f); if (!fu0) return;
+  const gr = fu0.svgs?.[0].closest(".grafico[data-g]");
+  if (gr && DIB[gr.dataset.g]) DIB[gr.dataset.g](false);
+  const fu = fuenteImagen(f); if (!fu) return;
+  const urls = [], {img, w, h} = await graficoImagen(fu, urls);
   const E = 2, pad = 32, W = Math.max(w, 600) + pad * 2, F = css("--f") || "Roboto, Verdana, sans-serif";
   const med = document.createElement("canvas").getContext("2d");
   const envolver = (t, font) => {
@@ -4142,7 +4195,7 @@ async function imagenFicha(f) {
   yy += 12;
   ctx.strokeStyle = css("--azul"); ctx.setLineDash([1, 3]); ctx.beginPath(); ctx.moveTo(pad, yy); ctx.lineTo(W - pad, yy); ctx.stroke(); yy += 10;
   ctx.fillStyle = css("--muted"); ctx.font = fP; pieL.forEach(l => { ctx.fillText(l, pad, yy); yy += 17; });
-  URL.revokeObjectURL(url);
+  urls.forEach(u => URL.revokeObjectURL(u));
   cv.toBlob(b => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `datina-${f.id.slice(2)}.png`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -4187,6 +4240,7 @@ document.querySelectorAll("article.ficha").forEach(f => {
     `<div class="compartir-panel"><button type="button" class="boton chico accion copiar"><span class="lbl">${tr("Copiar enlace")}</span></button>` +
     `<button type="button" class="boton chico accion citar"><span class="lbl">${tr("Copiar cita")}</span></button>` +
     (f.querySelector(".grafico[data-g]") ? `<button type="button" class="boton chico accion imagen" hidden><span class="lbl">${tr("Descargar imagen")}</span></button>` : "") +
+    `<a class="boton chico accion x" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer"><span class="lbl">${tr("Compartir en X")}</span><span class="solo-lector">${tr(" (se abre en otra pestaña)")}</span></a>` +
     (f.querySelector(".grafico[data-g]") && !NOTA_A_LA_VISTA.has(f.id) ? `<button type="button" class="boton chico accion insertar"><span class="lbl">${tr("Copiar código para insertar")}</span></button>` : "") +
     `</div></details>`;
   const panel = acc.querySelector(".compartir-panel");
@@ -4253,6 +4307,25 @@ document.querySelectorAll("article.ficha").forEach(f => {
     const e = enlace(), i = e.indexOf("#"), u = e.slice(0, i) + (e.slice(0, i).includes("?") ? "&" : "?") + "insertar" + e.slice(i);
     copiar(`<iframe src="${u}" title="${tituloFicha.textContent.replace(/"/g, "&quot;")} (Datina)" width="100%" height="900" style="border:0" loading="lazy"></iframe>`,
       ".insertar", tr("Código copiado"), tr("Copiar código para insertar"));
+  });
+  // "Compartir en X" (pedido del autor del 2 de diciembre de 2026): el formulario de X con la pregunta, la cifra destacada que se ve y la
+  // dirección de "Copiar enlace". Es un enlace, sin código de X. Un enlace no puede adjuntar la imagen: X muestra la imagen al compartir de
+  // la página. Las fichas sin cifra (las de suicidio, entre otras) van solo con la pregunta
+  const aX = acc.querySelector(".accion.x");
+  const alX = () => {
+    const c = f.querySelector(".clave"), cifra = c?.getClientRects().length ? [...c.children].map(e => e.textContent.trim()).filter(Boolean).join(" ") : "";
+    let t = tituloFicha.textContent.trim() + (cifra ? "\n" + cifra : "");
+    // X cuenta 23 caracteres por el enlace: con 240 de texto queda lugar de sobra en los 280
+    if (t.length > 240) t = t.slice(0, 239).replace(/\s+\S*$/, "") + "…";
+    aX.href = "https://x.com/intent/post?" + new URLSearchParams({text: t, url: enlace()});
+  };
+  aX.addEventListener("click", alX); aX.addEventListener("focus", alX); aX.addEventListener("pointerenter", alX);
+  // al abrir el menú, "Descargar imagen" se vuelve a mirar (un gráfico que se dibuja después de llegar su tabla, como el mapa de
+  // departamentos, no lo mostraba) y el enlace a X queda al día con lo elegido
+  acc.querySelector(".compartir").addEventListener("toggle", ev => {
+    if (!ev.currentTarget.open) return;
+    const bi = acc.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
+    alX();
   });
 });
 
@@ -5990,7 +6063,7 @@ const vistas = new IntersectionObserver(es => {
     setTimeout(() => {
       f.querySelectorAll(".grafico[data-g]").forEach(gr => { if (gr.offsetParent) DIB[gr.dataset.g](!REDUCIR && !LLEGADA.activa); });
       // "Descargar imagen" solo si la ficha tiene un gráfico: se mira después de dibujarlo
-      const bi = f.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(f);
+      const bi = f.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
     }, retraso);
   });
 }, {threshold: .12, rootMargin: "0px 0px -8% 0px"});

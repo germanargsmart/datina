@@ -174,7 +174,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pol-ley" id="causas-ley" aria-hidden="true"></div>
       <div class="grafico" data-g="causas" data-forma="barras" style="--filas:25;--extra:-4px"></div>
       <p class="lead" data-t="causas"></p>
-      <p class="nota" data-t="causas-nota">Share of deaths of children under 1 in each province by cause group (chapters of the ICD-10, the international classification of diseases), adding up 2022 to 2024 because small provinces have few deaths each year. Provinces are ordered by their infant mortality rate for the period, from highest to lowest. According to DEIS, in 2023, 68.4% of deaths of babies under 28 days old and 68.0% of deaths of babies 28 days to 11 months old nationwide were reducible with timely prevention, diagnosis or treatment. That figure is not published by province and cannot be calculated from the open data, which include only the first three characters of each cause's code. The correlations compare each cause group's rate with the share of the population without health insurance or a government health plan in the 2022 census.</p>
+      <p class="nota" data-t="causas-nota">Share of deaths of children under 1 in each province by cause group (chapters of the ICD-10, the international classification of diseases), adding up 2022 to 2024 because small provinces have few deaths each year. Provinces are ordered by their infant mortality rate for the period, from highest to lowest. According to DEIS, in 2023, 68.4% of deaths of babies under 28 days old and 68% of deaths of babies 28 days to 11 months old nationwide were reducible with timely prevention, diagnosis or treatment. That figure is not published by province and cannot be calculated from the open data, which include only the first three characters of each cause's code. The correlations compare each cause group's rate with the share of the population without health insurance or a government health plan in the 2022 census.</p>
       <div class="pie"><span>Sources: Health Statistics and Information Directorate (DEIS), Ministry of Health, deaths by cause and live births, and INDEC, the national statistics institute, 2022 census. Updated yearly.</span><a href="../datos/mortalidad_infantil_causas.csv" download>Download table (CSV)</a></div>
     </article>
 
@@ -188,7 +188,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       </div>
       <div class="pol-ley" id="cobertura-ley" aria-hidden="true" hidden></div>
       <div class="grafico" data-g="cobertura" data-forma="barras"></div>
-      <p class="lead" data-t="cobertura">In the 2022 census, 35.8% of people nationwide had no health insurance or government health plan, so they relied only on the public health system. The highest share was in Santiago del Estero (56.0%) and the lowest in Tierra del Fuego (15.3%).</p>
+      <p class="lead" data-t="cobertura">In the 2022 census, 35.8% of people nationwide had no health insurance or government health plan, so they relied only on the public health system. The highest share was in Santiago del Estero (56%) and the lowest in Tierra del Fuego (15.3%).</p>
       <p class="nota" data-t="cobertura-nota">People in private households, according to the 2022 census, who had no obra social (employment-based health insurance, including PAMI, the program for retirees), no private plan and no government health program or plan: they relied only on public hospitals and health centers, which serve everyone. INDEC does not publish these provincial totals in a file of their own: they are added up from the results by census tract, so they may differ slightly from its tables.</p>
       <div class="pie"><span>Source: INDEC, 2022 National Population, Household and Housing Census. Updated with each census.</span><a href="../datos/censo2022_provincias.csv" download>No coverage (CSV)</a><a href="../datos/cobertura_tipo_provincias.csv" download>By type (CSV)</a></div>
     </article>
@@ -399,10 +399,10 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
 <script src="../datos/fichas.js?v=befe0e8e1a" defer></script>
-<script src="../partes/salud.js?v=9fcc398747" defer></script>
-<script src="nucleo.js?v=c36c4445cc" defer></script>
+<script src="../partes/salud.js?v=81923db503" defer></script>
+<script src="nucleo.js?v=4a9a5accda" defer></script>
 <script src="comun.js?v=e117ceceb7" defer></script>
 <script src="partes/salud.js?v=ca40c14f77" defer></script>
-<script src="../datina.js?v=ab5b36ddd5" defer></script>
+<script src="../datina.js?v=4282bfb001" defer></script>
 </body>
 </html>

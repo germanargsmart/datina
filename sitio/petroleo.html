@@ -193,7 +193,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <button type="button" data-m="cuenca" aria-pressed="false">Por cuenca</button>
       </div>
       <div class="grafico" data-g="gas" data-forma="lineas"></div>
-      <p class="lead" data-t="gas">Entre enero y agosto de 2026, la producción de gas natural creció 0,2% frente a los mismos meses de 2025. En agosto de 2026, el 71,0% salió de pozos no convencionales. El promedio de 2025 fue de 141,4 millones de metros cúbicos por día, y el promedio anual más bajo de la serie, el de 2014, con 113,7.</p>
+      <p class="lead" data-t="gas">Entre enero y agosto de 2026, la producción de gas natural creció 0,2% frente a los mismos meses de 2025. En agosto de 2026, el 71% salió de pozos no convencionales. El promedio de 2025 fue de 141,4 millones de metros cúbicos por día, y el promedio anual más bajo de la serie, el de 2014, con 113,7.</p>
       <p class="nota" data-t="gas-nota">Millones de metros cúbicos por día: la producción de cada mes, que la Secretaría de Energía publica en miles de metros cúbicos, dividida por sus días. El tight gas es el que sale de areniscas compactas y el shale gas, de formaciones de esquisto o pizarra (Ley 27.007). El último mes puede cambiar cuando lleguen declaraciones atrasadas.</p>
       <div class="pie"><span>Fuente: Secretaría de Energía, producción que declaran las empresas según el Capítulo IV de la Resolución SE 319/1993, por cuenca y tipo de recurso. Se actualiza cada mes.</span><a href="datos/hidrocarburos_mensual.csv" download>Descargar tabla (CSV)</a></div>
     </article>
@@ -221,7 +221,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <label class="selector-ficha"><span>Área</span><select id="ar-sel"><option value="">Las 15 que más producen</option></select></label>
       <div class="pol-ley" id="areas-hidro-ley" aria-hidden="true" hidden></div>
       <div class="grafico" data-g="areas-hidro" data-forma="barras" style="--filas:15"></div>
-      <p class="lead" data-t="areas-hidro">En 2025, 256 áreas de concesión produjeron petróleo o gas. La mitad del petróleo del país salió de 8 de ellas. La primera fue Loma Campana, en Neuquén, con 89 mil barriles de petróleo por día, el 11,0% del país, casi todo de formaciones no convencionales. En 2015 producía 22 mil barriles de petróleo por día.</p>
+      <p class="lead" data-t="areas-hidro">En 2025, 256 áreas de concesión produjeron petróleo o gas. La mitad del petróleo del país salió de 8 de ellas. La primera fue Loma Campana, en Neuquén, con 89 mil barriles de petróleo por día, el 11% del país, casi todo de formaciones no convencionales. En 2015 producía 22 mil barriles de petróleo por día.</p>
       <p class="nota" data-t="areas-hidro-nota">Promedio de cada año en miles de barriles de petróleo y en millones de metros cúbicos de gas por día, según lo que declaran las empresas para cada área de concesión en el Capítulo IV. La empresa de cada área es la que declaró la mayor parte de su producción en 2025. No convencional es lo que sale de formaciones de shale y tight, y convencional, el resto. "Mar argentino" son las áreas del mar a más de doce millas de la costa, que son del Estado nacional. En 2007, 2015, 2019 y 2024 la fuente tiene algún mes que no llega al 99% del total del país: en esos años, lo que produjo cada área puede quedar algo por debajo. Elegí un área en la lista para ver lo que produjo cada año desde 2006. Si elegiste una provincia en Tu provincia, sus áreas se resaltan entre las 15 que más producen.</p>
       <div class="pie"><span>Fuente: Secretaría de Energía, producción que declaran las empresas (Capítulo IV), agrupada por yacimiento y formación productiva. Se actualiza cada año.</span><a href="datos/areas_produccion.csv" download>Descargar tabla (CSV)</a></div>
     </article>
@@ -367,7 +367,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       </div>
       <div class="pol-ley" id="reservas-ley" aria-hidden="true"></div>
       <div class="grafico" data-g="reservas" data-forma="columnas" style="--alto:340px;--alto-c:300px"></div>
-      <p class="lead" data-t="reservas">Al 31 de diciembre de 2025, las reservas comprobadas de petróleo eran de 625 millones de metros cúbicos, unos 3.900 millones de barriles. Crecieron 27,0% frente a 2024. El 66,4% era no convencional y el 66,5% estaba en Neuquén. Las de gas alcanzaban para 11,3 años de producción.</p>
+      <p class="lead" data-t="reservas">Al 31 de diciembre de 2025, las reservas comprobadas de petróleo eran de 625 millones de metros cúbicos, unos 3.900 millones de barriles. Crecieron 27% frente a 2024. El 66,4% era no convencional y el 66,5% estaba en Neuquén. Las de gas alcanzaban para 11,3 años de producción.</p>
       <p class="nota" data-t="reservas-nota">Reservas comprobadas al 31 de diciembre que las empresas declaran a la Secretaría de Energía según la Resolución SE 324/2006, hasta el final de la vida útil de los yacimientos: lo que se puede extraer con razonable certeza con la técnica y los precios de ese momento. Desde 2017 la Secretaría separa las convencionales de las no convencionales. Los años de producción dividen las reservas por la producción de ese año: no son un pronóstico, porque las reservas cambian con la exploración, la tecnología y los precios.</p>
       <div class="pie"><span>Fuente: Secretaría de Energía, reservas de petróleo y gas al 31 de diciembre (Resolución SE 324/2006). Se actualiza cada año.</span><a href="datos/reservas_hidrocarburos.csv" download>Descargar tabla (CSV)</a></div>
     </article>
@@ -452,7 +452,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
 <script src="datos/fichas.js?v=befe0e8e1a" defer></script>
-<script src="partes/petroleo.js?v=301aaae859" defer></script>
-<script src="datina.js?v=ab5b36ddd5" defer></script>
+<script src="partes/petroleo.js?v=53becffeaf" defer></script>
+<script src="datina.js?v=4282bfb001" defer></script>
 </body>
 </html>

@@ -159,7 +159,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
           <option value="calificacion">Skill level of the task</option>
         </select></label>
       <div class="grafico" data-g="rotacion" data-forma="barras" style="--alto:232px;--alto-c:232px"></div>
-      <p class="lead" data-t="rotacion">Between the third quarter of 2025 and the second quarter of 2026, 50.6% of employees had been in their job for more than five years. A year or less in the job is more common among people under 25 (42.5%), in jobs without pension contributions withheld (33.0%, compared with 8.3% in registered jobs) and in households in the lowest income quintile (31.3%, compared with 10.1% in the highest). By type of work, it is more common in private employment (19.9%) than in public employment (5.8%), in workplaces with up to five people (28.7%, compared with 9.1% where more than 40 work) and in unskilled tasks (29.3%, compared with 9.6% in professional ones).</p>
+      <p class="lead" data-t="rotacion">Between the third quarter of 2025 and the second quarter of 2026, 50.6% of employees had been in their job for more than five years. A year or less in the job is more common among people under 25 (42.5%), in jobs without pension contributions withheld (33%, compared with 8.3% in registered jobs) and in households in the lowest income quintile (31.3%, compared with 10.1% in the highest). By type of work, it is more common in private employment (19.9%) than in public employment (5.8%), in workplaces with up to five people (28.7%, compared with 9.1% where more than 40 work) and in unskilled tasks (29.3%, compared with 9.6% in professional ones).</p>
       <p class="nota" data-t="rotacion-nota">Datina's own processing of the microdata of INDEC's Permanent Household Survey (EPH), with 50,667 responses from the latest four quarters published. It uses the question on how long the person has worked continuously in that job, which is asked of all employees except domestic workers. A short tenure does not always mean turnover: it also includes people who found their first job or returned to work. Generation is calculated from the age people report. Workplace size is the number of people who work there, in the brackets INDEC uses. Skill level refers to the task, not the person, according to INDEC's National Classification of Occupations: it measures how complex the work in that job is. Quintiles rank people by their household income per person and use INDEC's income weights. The survey covers only urban areas and does not give reliable results by province at this level of detail.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), quarterly microdata, processed by Datina. Updated quarterly.</span><a href="../datos/rotacion_laboral.csv" download>Download table (CSV)</a></div>
     </article>
@@ -187,7 +187,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <button type="button" data-m="grupo" aria-pressed="false">By group</button>
       </div>
       <div class="grafico" data-g="informalidad" data-forma="barras" style="--filas:32"></div>
-      <p class="lead" data-t="informalidad">The share of employed people with an informal job ranged from 20.0% in Ushuaia-Río Grande to 61.5% in Greater San Juan. In the second quarter of 2026 alone, it was 45.0% across all 31 urban areas.</p>
+      <p class="lead" data-t="informalidad">The share of employed people with an informal job ranged from 20% in Ushuaia-Río Grande to 61.5% in Greater San Juan. In the second quarter of 2026 alone, it was 45% across all 31 urban areas.</p>
       <p class="nota" data-t="informalidad-nota">A job is informal when it lacks social security protection. For employees, that means no pension contributions are withheld. For employers and the self-employed, it means their business is not registered, under INDEC's criteria. Unpaid family workers are informal by definition. INDEC added this classification to the Permanent Household Survey starting with the third quarter of 2025, and it is the one behind INDEC's formal and informal employment rates: Datina's calculation from the microdata gives INDEC's figure for the total. In small cities a single quarter has few respondents, so the four quarters are pooled (the urban area with the fewest cases has 1,175 employed respondents). The EPH covers 31 urban areas, not whole provinces or the countryside. This figure does not say how much people earn or whether their work is enough to live on.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), quarterly microdata, with formal and informal status processed by Datina. Updated quarterly.</span><a href="../datos/informalidad_aglomerados.csv" download>By urban area (CSV)</a><a href="../datos/informalidad_grupos.csv" download>By group (CSV)</a></div>
     </article>
@@ -212,7 +212,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="ficha-sub">Goods exports per resident, in US dollars, by province of origin, 2025</p>
       <div class="grafico" data-g="exportaciones" data-forma="barras"></div>
       <p class="lead" data-t="exportaciones">Exports of goods produced in Neuquén came to US$8,965 per resident (4.8 times the national figure), and those from Formosa to US$47 (less than a tenth of the national figure). In total, Argentina exported US$87.1 billion in goods in 2025. In the first half of 2026, with provisional data, exports came to US$49.5 billion, 24.6% more than in the first half of 2025, and they rose in 23 of the 24 jurisdictions.</p>
-      <p class="nota" data-t="exportaciones-nota">Free-on-board (FOB) value, meaning goods placed at the port or the border without freight or insurance, of exported goods, by the province where they were produced. Of the total, 98.0% has an identified province of origin. The rest comes from the continental shelf, is foreign merchandise or has an undetermined origin. The downloadable table separates primary products, manufactures of agricultural origin, manufactures of industrial origin, and fuel and energy. Population figures are INDEC projections for 2025, the same year.</p>
+      <p class="nota" data-t="exportaciones-nota">Free-on-board (FOB) value, meaning goods placed at the port or the border without freight or insurance, of exported goods, by the province where they were produced. Of the total, 98% has an identified province of origin. The rest comes from the continental shelf, is foreign merchandise or has an undetermined origin. The downloadable table separates primary products, manufactures of agricultural origin, manufactures of industrial origin, and fuel and energy. Population figures are INDEC projections for 2025, the same year.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), Provincial Origin of Exports (the latest year is provisional). Updated every six months.</span><a href="../datos/exportaciones_provincias.csv" download>Download table (CSV)</a></div>
     </article>
 
@@ -321,10 +321,10 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
 <script src="../datos/fichas.js?v=befe0e8e1a" defer></script>
-<script src="../partes/trabajo.js?v=0e12622b22" defer></script>
-<script src="nucleo.js?v=c36c4445cc" defer></script>
+<script src="../partes/trabajo.js?v=b6f55c6dc4" defer></script>
+<script src="nucleo.js?v=4a9a5accda" defer></script>
 <script src="comun.js?v=e117ceceb7" defer></script>
 <script src="partes/trabajo.js?v=7d577f3828" defer></script>
-<script src="../datina.js?v=ab5b36ddd5" defer></script>
+<script src="../datina.js?v=4282bfb001" defer></script>
 </body>
 </html>

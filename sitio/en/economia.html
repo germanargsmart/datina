@@ -148,7 +148,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       </div>
       <label class="selector-ficha" id="ipd-elige" hidden><span>Region</span><select id="ipd-sel"><option value="gba">Greater Buenos Aires</option><option value="pampeana">Pampas</option><option value="noreste">Northeast</option><option value="noroeste">Northwest</option><option value="cuyo">Cuyo</option><option value="patagonia">Patagonia</option></select></label>
       <div class="grafico" data-g="inflacion-rubros" data-forma="barras" style="--filas:12"></div>
-      <p class="lead" data-t="inflacion-rubros">The category with the smallest increase was clothing and footwear, 10.0%, according to INDEC. Food and non-alcoholic beverages rose 34.6%. The index for all items rose 33.1%.</p>
+      <p class="lead" data-t="inflacion-rubros">The category with the smallest increase was clothing and footwear, 10%, according to INDEC. Food and non-alcoholic beverages rose 34.6%. The index for all items rose 33.1%.</p>
       <p class="nota" data-t="inflacion-rubros-nota">Change in the prices of each category in the 12 months through October 2026, nationwide, according to INDEC. The categories are the 12 divisions of the consumption classification the index uses. Regulated prices are those of household fuels, electricity, water, health insurance, public transportation, vehicle operation and maintenance, including gasoline, mail, telephone, formal education and cigarettes. Seasonal prices are those of fruit, vegetables, outerwear, tourist transportation and lodging. Core inflation covers the rest. The table also has each category's change in the six regions. In “Your inflation,” the starting weights are each region's weights in the index (from the 2004-05 National Household Expenditure Survey, the one INDEC uses), adjusted by how much each category rose up to the start of the 12 months: with them, the calculation gives the region's official rate, within 0.3 percentage point. It is an approximation: INDEC calculates each category in more detail. What you enter in the calculator is not saved or sent.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), consumer price index. Updated monthly.</span><a href="../datos/inflacion_rubros.csv" download>Categories and price types (CSV)</a><a href="../datos/inflacion_detalle.csv" download>Detail by region (CSV)</a></div>
     </article>
@@ -161,7 +161,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <button type="button" data-m="nivel" aria-pressed="false">Level</button>
       </div>
       <div class="grafico" data-g="mayoristas" data-forma="lineas"></div>
-      <p class="lead" data-t="mayoristas">Over the same 12 months, consumer prices rose 33.1% and the wholesale dollar 6.5%. Within wholesale prices, domestic products rose 31.0% and imported products 14.4%. An increase in wholesale prices in one month goes with an increase in consumer prices 3 months later (correlation of 0.68, strong). In the other direction the link is weaker: an increase in consumer prices goes less closely with an increase in wholesale prices 3 months later (0.44, moderate). That they move together does not prove that one causes the other: both may respond to the same general inflation.</p>
+      <p class="lead" data-t="mayoristas">Over the same 12 months, consumer prices rose 33.1% and the wholesale dollar 6.5%. Within wholesale prices, domestic products rose 31% and imported products 14.4%. An increase in wholesale prices in one month goes with an increase in consumer prices 3 months later (correlation of 0.68, strong). In the other direction the link is weaker: an increase in consumer prices goes less closely with an increase in wholesale prices 3 months later (0.44, moderate). That they move together does not prove that one causes the other: both may respond to the same general inflation.</p>
       <p class="nota" data-t="mayoristas-nota">INDEC's domestic wholesale price index (IPIM) measures the prices of domestic and imported products sold in the domestic market. The consumer price index (IPC) measures what households pay, including services, which the IPIM does not count. The dollar is the Central Bank's reference wholesale rate, the last value of each month. Level: each series with December 2016 = 100, the first month of the national IPC. The correlation is a rank correlation between monthly increases, over 118 months since 2017: in the same month, it is 0.74. That one increase comes before another does not prove that it causes it.</p>
       <div class="pie"><span>Sources: INDEC (National Institute of Statistics and Censuses), domestic wholesale price index and consumer price index, and the Central Bank, reference wholesale exchange rate. Updated monthly.</span><a href="../datos/mayoristas_mensual.csv" download>Download table (CSV)</a></div>
     </article>
@@ -219,7 +219,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <h2>How much has the purchasing power of registered wages changed?</h2>
       <p class="ficha-sub">Wage index for registered private-sector and public-sector workers, adjusted for inflation (December 2016 = 100), 2016 through 2026</p>
       <div class="grafico" data-g="salario-real" data-forma="lineas"></div>
-      <p class="lead" data-t="salario-real">In the public sector, the registered wage fell 1.6% in the 12 months through September 2026, adjusted for inflation. Before adjusting for inflation, according to INDEC's wage index, private-sector wages rose 31.2% and public-sector wages 31.2%, while prices rose 33.4%. Adjusted for inflation, compared with December 2016, private-sector wages are 19.6% lower and public-sector wages 34.0% lower. Adjusted for inflation, registered private-sector wages peaked in August 2017 and were lowest in March 2024.</p>
+      <p class="lead" data-t="salario-real">In the public sector, the registered wage fell 1.6% in the 12 months through September 2026, adjusted for inflation. Before adjusting for inflation, according to INDEC's wage index, private-sector wages rose 31.2% and public-sector wages 31.2%, while prices rose 33.4%. Adjusted for inflation, compared with December 2016, private-sector wages are 19.6% lower and public-sector wages 34% lower. Adjusted for inflation, registered private-sector wages peaked in August 2017 and were lowest in March 2024.</p>
       <p class="nota" data-t="salario-real-nota">INDEC's wage index divided by the national consumer price index, with December 2016 = 100, the first month of the national price index. The wage index has fixed weights: it measures how much wages change, not how much each person earns on average. INDEC also publishes one for the unregistered private sector, which the chart does not show: it comes from the Permanent Household Survey and arrives five months late, so it cannot be compared with prices in the same month. Average monthly salaries in each province are under Jobs: they are a different measure, the average per job from OEDE, and they can move differently.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), wage index and consumer price index. Updated monthly.</span><a href="../datos/salario_real_mensual.csv" download>Download table (CSV)</a></div>
     </article>
@@ -262,7 +262,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <button type="button" data-m="mes" aria-pressed="false">Month by month</button>
       </div>
       <div class="grafico" data-g="industria" data-forma="barras" style="--filas:16"></div>
-      <p class="lead" data-t="industria">Of the 16 manufacturing branches, 6 produced more in September 2026 than in September 2025. The one that grew the most was other transportation equipment, 11.0%, and the one that fell the most, machinery and equipment, 26.8%. Year to date, manufacturing output fell 2.6% from the same months a year earlier.</p>
+      <p class="lead" data-t="industria">Of the 16 manufacturing branches, 6 produced more in September 2026 than in September 2025. The one that grew the most was other transportation equipment, 11%, and the one that fell the most, machinery and equipment, 26.8%. Year to date, manufacturing output fell 2.6% from the same months a year earlier.</p>
       <p class="nota" data-t="industria-nota">INDEC's industrial production indexes measure how much the branches of manufacturing and mining produce, in quantities rather than pesos. By branch, the change from the same month a year earlier, with the original series. Month by month, the seasonally adjusted series, which removes the effect of the time of year, with the first month both indexes have in common = 100. Mining includes oil and gas extraction: its output in cubic meters, with data from the Energy Secretariat, is under Oil and gas.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), manufacturing and mining production indexes (INDEC API catalog). Updated monthly.</span><a href="../datos/industria_ramas.csv" download>Download table (CSV)</a></div>
     </article>
@@ -412,10 +412,10 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
 <script src="../datos/fichas.js?v=befe0e8e1a" defer></script>
-<script src="../partes/economia.js?v=4b56343866" defer></script>
-<script src="nucleo.js?v=c36c4445cc" defer></script>
+<script src="../partes/economia.js?v=4ea3276139" defer></script>
+<script src="nucleo.js?v=4a9a5accda" defer></script>
 <script src="comun.js?v=e117ceceb7" defer></script>
-<script src="partes/economia.js?v=523779562d" defer></script>
-<script src="../datina.js?v=ab5b36ddd5" defer></script>
+<script src="partes/economia.js?v=5f91db8d97" defer></script>
+<script src="../datina.js?v=4282bfb001" defer></script>
 </body>
 </html>

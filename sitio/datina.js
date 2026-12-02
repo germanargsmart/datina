@@ -90,16 +90,16 @@ const el = G(g); if (!el) return;
 if (!el.querySelector("svg")) esperando(el);
 Promise.all(faltan.map(cargarTabla)).then(() => {
 dibujo(a);
-const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(f);
+const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
 }).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
 };
 const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
 const n0 = loc.format(",.0f"), n1 = loc.format(",.1f"), n2 = loc.format(",.2f");
-const sin0 = s => s.replace(IDIOMA === "en" ? /\.0$/ : /,0$/, "");
+const sin0 = s => s.replace(IDIOMA === "en" ? /\.0+$/ : /,0+$/, "");
 const fuerza = r => { const a = Math.abs(Number(r.toFixed(2))); return a >= .6 ? "fuerte" : a >= .4 ? "moderada" : a >= .2 ? "débil" : "casi nula"; };
 const RESP = {"fuerte": "Sí.", "moderada": "En parte.", "débil": "Apenas.", "casi nula": "No hay un patrón claro."};
 const respuestaR = r => RESP[fuerza(r)];
-const pct = v => n1(v) + "%";
+const pct = v => sin0(n1(v)) + "%", pct2 = v => sin0(n2(v)) + "%";
 const kbdF = v => v >= 10 ? n0(v) : n1(v);
 const veces = (a, b) => sin0(n1(a / b));
 const vecesPais = (v, pais, soloDebajo) => {
@@ -200,10 +200,10 @@ const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " " + yE(xs[xs.
 const grados = v => (v > 0 ? "+" : "") + n2(v) + " °C";
 const e = R.energia, nac = R.nacimientos, s = R.suicidio, em = R.empleo, mo = R.mortalidad, su = R.sube,
 pz = R.pisa, es = R.escolarizacion, ap = R.aprender, nt = R.naturaleza, tu = R.turismo, ANT = R.antartida;
-const movio = v => `${v < 0 ? "bajaron" : "subieron"} ${n1(Math.abs(v))}%`;
+const movio = v => `${v < 0 ? "bajaron" : "subieron"} ${pct(Math.abs(v))}`;
 const cambio = v => v === 0 ? "no cambió" : `${v < 0 ? "bajó" : "subió"} ${Math.abs(v)} ${Math.abs(v) === 1 ? "punto" : "puntos"}`;
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const signo = v => v < 0 ? `cayó ${n1(Math.abs(v))}%` : `creció ${n1(v)}%`;
+const signo = v => v < 0 ? `cayó ${pct(Math.abs(v))}` : `creció ${pct(v)}`;
 const enLoQueVa = (o, ultimo, que, sube, baja) => o && o.anio > ultimo
 ? ` Entre enero y ${MESES[o.mes - 1]} de ${o.anio}, ${que} ${o.var >= 0 ? sube : baja} ${pct(Math.abs(o.var))} respecto de los mismos meses de ${o.anio - 1}.` : "";
 const EV = R.envejecimiento, PPY = R.poblacion_proy, CM = R.causas_muerte, SX = R.externo, TRN = R.transito, PNZ = R.pobreza_ninez, MJC = R.mujeres_congreso, ENR = R.tarifa_luz;
@@ -918,7 +918,7 @@ return `En ${CB.mes}, el precio mediano ${nomDe} en el surtidor fue ${pct(Math.a
 `Las estaciones declaran con demora: ${CB.mes} es el último mes en el que declararon casi todas.`;
 },
 subsidios: v => {
-const pbi = x => n2(x) + "%", y = e.sub_ytd;
+const pbi = pct2, y = e.sub_ytd;
 const ytd = y ? ` Entre enero y ${MESES[y.mes - 1]} de ${y.anio}, descontada la inflación, sumaron un ${pct(Math.abs(y.var))} ${y.var < 0 ? "menos" : "más"} que en los mismos meses de ${y.anio - 1}.` : "";
 const extremos = (a, maxA, maxV, minA, minV, f) => maxA !== a ? ` El más alto fue el de ${maxA}${maxA === e.sub_ini ? ", el primer año con dato" : ""}, con ${f(maxV)}` +
 (minA !== a ? `, y el más bajo, el de ${minA}, con ${f(minV)}.` : ".") : minA !== a ? ` El más bajo fue el de ${minA}, con ${f(minV)}.` : "";
@@ -985,7 +985,7 @@ permisos: `Entre enero y ${MESES[CN.per_ytd.mes - 1]} de ${CN.per_ytd.anio}, la 
 `y en los últimos doce meses, con ${n1(CN.per_12m)} millones de metros cuadrados, ${creceCae(CN.per_12m_var)} contra los doce anteriores.`,
 hipotecas: (CN.hip_var != null ? `Descontada la inflación, los créditos hipotecarios UVA de ${CN.hip_mes} fueron ${pct(Math.abs(CN.hip_var))} ` +
 `${CN.hip_var < 0 ? "menos" : "más"} que los del mismo mes del año anterior. ` : "") +
-`La tasa promedio fue de ${n1(CN.hip_tasa)}% anual más la actualización de la UVA. El mes con más créditos fue ${CN.hip_max_mes}, con ${n0(CN.hip_max)} mil millones en pesos de ${CN.hip_mes}. ` +
+`La tasa promedio fue de ${pct(CN.hip_tasa)} anual más la actualización de la UVA. El mes con más créditos fue ${CN.hip_max_mes}, con ${n0(CN.hip_max)} mil millones en pesos de ${CN.hip_mes}. ` +
 `En todo ${CN.hip_anio} sumaron ${n0(CN.hip_anual)} mil millones` + (CN.hip_anual_max_anio !== CN.hip_anio ? `, contra ${n0(CN.hip_anual_max)} mil millones en ${CN.hip_anual_max_anio}, el año con más créditos,` : `, el año con más créditos,`) +
 ` y ${n0(CN.hip_anual_min)} mil millones en ${CN.hip_anual_min_anio}, el año con menos.`,
 "obra-publica": LEAD["obra-publica"]("prov"),
@@ -1678,7 +1678,7 @@ g.append("text").attr("x", x(cfg.ref2) + (der ? 5 : -5)).attr("y", data.length*f
 notas.raise();
 }
 function pesas(el, cfg) {
-const {a, b, la, lb} = cfg, vf = cfg.vf || (v => n1(v) + "%");
+const {a, b, la, lb} = cfg, vf = cfg.vf || pct;
 const data = [...enNombres(cfg.data)].sort((p,q) => d3.descending(p[b], q[b]));
 const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
 const C = lienzo(el, data.length * fila + 34 + (cfg.ref != null ? 12 : 0), {t:24, r:44, b:10, l: angosto ? 118 : 150});
@@ -1970,7 +1970,7 @@ borde.attr("opacity", 0); ocultarTip();
 };
 svg.append("rect").attr("width", w).attr("height", h).attr("fill", "transparent").style("touch-action", "pan-y")
 .on("pointermove", ver).on("pointerdown", ver).on("pointerleave", () => { anillo.attr("opacity", 0); borde.attr("opacity", 0); ocultarTip(); });
-const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(fi);
+const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(fi);
 }
 const MED = {"ant-mapa": "continente", "ant-pais": "Argentina", "ant-temperatura": "orcadas"};
 const M = v => n1(v / 1e6) + " M";
@@ -2286,7 +2286,7 @@ protegida: "Mide la superficie terrestre dentro de áreas protegidas sin contar 
 const fOC = k => loc.format(`,.${OC[k].dec}f`);
 const ANIO_DATOS = +R.actualizado.slice(-4), ocdeViejo = k => OC[k].anio < ANIO_DATOS - 3;
 const deOrganismo = t => (/^(Grupo|Banco|Programa|Fondo|Sistema|Instituto)\b/.test(t) ? "del " : /^(ONU|Ember)\b/.test(t) ? "de " : "de la ") + t;
-const conUnidad = (k, v) => OC[k].unidad.startsWith("%") ? fOC(k)(v) + OC[k].unidad : `${fOC(k)(v)} ${OC[k].unidad}`;
+const conUnidad = (k, v) => OC[k].unidad.startsWith("%") ? sin0(fOC(k)(v)) + OC[k].unidad : `${fOC(k)(v)} ${OC[k].unidad}`;
 function textoOCDE(k) {
 if (IDIOMA === "en") return EN.f.ocdeTexto(k, OC[k], fOC(k), conUnidad(k, OC[k].arg), ocdeViejo(k));
 const o = OC[k], f = fOC(k);
@@ -2976,7 +2976,7 @@ Object.keys(CPA.atrasadas).length ? "por habitante, promedio de las jurisdiccion
 "de la electricidad del país la usaron las industrias y los grandes comercios"],
 "f-combustibles": [`${n0(CB.nafta)} pesos`, `por litro fue el precio mediano de la nafta súper en el surtidor en ${CB.mes}`,
 `por litro de nafta súper, mediana del país en ${CB.mes}`],
-"f-subsidios": [n2(e.sub_pbi) + "%", `del producto interno bruto fueron los subsidios económicos a la energía en ${e.sub_pbi_anio}, según la Secretaría de Hacienda`,
+"f-subsidios": [pct2(e.sub_pbi), `del producto interno bruto fueron los subsidios económicos a la energía en ${e.sub_pbi_anio}, según la Secretaría de Hacienda`,
 `del producto interno bruto en ${e.sub_pbi_anio}`],
 "f-centrales": [pct(e.pot_pct_renov_ult), `de la potencia eléctrica instalada del país era eólica o solar en ${e.pot_anio}, contra ${pct(e.pot_pct_renov_ini)} en ${e.pot_ini}`],
 "f-mundo-petroleo": [`N.º ${PG.mundo.crudo_kbd.puesto}`, `entre los productores de petróleo del mundo fue la Argentina en ${PG.mundo.crudo_kbd.anio}, según la EIA`,
@@ -3229,6 +3229,16 @@ c === "territorio" && (NOMBRES[r.codigo_indec] || r.codigo_indec === "00") ? con
 (Object.keys(corte).length ? ` En cada columna de números, en azul y negrita el 20% de los valores más altos y en gris los que quedan debajo de la mitad${filas.length > MAX ? " (entre las filas que se ven)" : ""}.` : "")}</p>`;
 }
 const svgUnico = f => { const v = [...f.querySelectorAll(".grafico svg")].filter(s => s.getBoundingClientRect().width > 0 && s.viewBox?.baseVal?.width); return v.length === 1 ? v[0] : null; };
+const SIN_IMAGEN = new Set(["f-suicidio-prov"]);
+const fuenteImagen = f => {
+if (SIN_IMAGEN.has(f.id)) return null;
+const s = svgUnico(f); if (s) return {svgs: [s]};
+const vis = e => e.getBoundingClientRect().width > 0;
+const svgs = [...f.querySelectorAll(".grafico svg")].filter(x => vis(x) && x.viewBox?.baseVal?.width);
+if (svgs.length > 1 && svgs.every(x => x.closest(".grafico figure"))) return {svgs};
+const cvs = [...f.querySelectorAll(".grafico canvas")].filter(vis);
+return !svgs.length && cvs.length === 1 ? {canvas: cvs[0]} : null;
+};
 const LEY_IMG = ".pol-ley, .clave-color, .cx-leyenda, .ix-leyenda";
 const ESTIRAR = {"ultra-condensed": 50, "extra-condensed": 62.5, condensed: 75, "semi-condensed": 87.5, normal: 100, "semi-expanded": 112.5,
 expanded: 125, "extra-expanded": 150, "ultra-expanded": 200};
@@ -3325,10 +3335,7 @@ p.ren = renglonesLey(med, p.tr, x, x, Math.min(ancho, x + p.tope), p.lh); fila.p
 cerrar();
 return {ops, cuad: [], alto: y - gy};
 }
-async function imagenFicha(f) {
-const gr = svgUnico(f)?.closest(".grafico[data-g]");
-if (gr && DIB[gr.dataset.g]) DIB[gr.dataset.g](false);
-const svg = svgUnico(f); if (!svg) return;
+async function svgImagen(svg, urls) {
 const vb = svg.viewBox.baseVal, w = vb.width, h = vb.height;
 const clon = svg.cloneNode(true), orig = [svg, ...svg.querySelectorAll("*")], copia = [clon, ...clon.querySelectorAll("*")];
 const P = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray", "stroke-opacity", "stroke-linejoin", "stroke-linecap", "paint-order",
@@ -3340,8 +3347,46 @@ const b = await (await fetch(im.getAttribute("href"))).blob();
 im.setAttribute("href", await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }));
 }));
 const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clon)], {type: "image/svg+xml;charset=utf-8"}));
+urls.push(url);
 const img = new Image();
 await new Promise((ok, mal) => { img.onload = ok; img.onerror = mal; img.src = url; });
+return {img, w, h};
+}
+async function graficoImagen(fu, urls) {
+if (fu.canvas) {
+const c = fu.canvas, E = c.width / c.clientWidth, px = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+const llena = y => { for (let i = y * c.width * 4 + 3, fin = i + c.width * 4; i < fin; i += 4) if (px[i] > 8) return true; return false; };
+let y0 = 0, y1 = c.height - 1;
+while (y0 < y1 && !llena(y0)) y0++;
+while (y1 > y0 && !llena(y1)) y1--;
+y0 = Math.max(0, y0 - Math.round(8 * E)); y1 = Math.min(c.height - 1, y1 + Math.round(8 * E));
+const r = document.createElement("canvas"); r.width = c.width; r.height = y1 - y0 + 1;
+r.getContext("2d").drawImage(c, 0, y0, c.width, r.height, 0, 0, c.width, r.height);
+return {img: r, w: c.clientWidth, h: r.height / E};
+}
+if (fu.svgs.length === 1) return svgImagen(fu.svgs[0], urls);
+const caja = e => e.getBoundingClientRect();
+const piezas = await Promise.all(fu.svgs.map(async s => ({r: caja(s), cab: s.closest("figure").querySelector("h2, h3, h4, figcaption"), ...(await svgImagen(s, urls))})));
+const rects = piezas.flatMap(p => [p.r, p.cab ? caja(p.cab) : null]).filter(Boolean);
+const x0 = d3.min(rects, r => r.left), y0 = d3.min(rects, r => r.top), w = d3.max(rects, r => r.right) - x0, h = d3.max(rects, r => r.bottom) - y0;
+const E = 2, cv = document.createElement("canvas"); cv.width = Math.ceil(w * E); cv.height = Math.ceil(h * E);
+const ctx = cv.getContext("2d"); ctx.scale(E, E); ctx.textBaseline = "top";
+piezas.forEach(p => {
+ctx.drawImage(p.img, p.r.left - x0, p.r.top - y0, p.r.width, p.r.height);
+if (!p.cab) return;
+const c = getComputedStyle(p.cab), rc = caja(p.cab), fs = parseFloat(c.fontSize), lh = parseFloat(c.lineHeight) || fs * 1.2;
+const al = c.textAlign === "center" ? "center" : ["right", "end"].includes(c.textAlign) ? "right" : "left";
+ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; ctx.fillStyle = c.color; ctx.textAlign = al;
+ctx.fillText(p.cab.textContent.trim(), (al === "center" ? rc.left + rc.width / 2 : al === "right" ? rc.right : rc.left) - x0, rc.top - y0 + (lh - fs) / 2);
+});
+return {img: cv, w, h};
+}
+async function imagenFicha(f) {
+const fu0 = fuenteImagen(f); if (!fu0) return;
+const gr = fu0.svgs?.[0].closest(".grafico[data-g]");
+if (gr && DIB[gr.dataset.g]) DIB[gr.dataset.g](false);
+const fu = fuenteImagen(f); if (!fu) return;
+const urls = [], {img, w, h} = await graficoImagen(fu, urls);
 const E = 2, pad = 32, W = Math.max(w, 600) + pad * 2, F = css("--f") || "Roboto, Verdana, sans-serif";
 const med = document.createElement("canvas").getContext("2d");
 const envolver = (t, font) => {
@@ -3377,7 +3422,7 @@ if (NOTA_A_LA_VISTA.has(f.id)) { texto(); yy += 18; grafico(); } else { grafico(
 yy += 12;
 ctx.strokeStyle = css("--azul"); ctx.setLineDash([1, 3]); ctx.beginPath(); ctx.moveTo(pad, yy); ctx.lineTo(W - pad, yy); ctx.stroke(); yy += 10;
 ctx.fillStyle = css("--muted"); ctx.font = fP; pieL.forEach(l => { ctx.fillText(l, pad, yy); yy += 17; });
-URL.revokeObjectURL(url);
+urls.forEach(u => URL.revokeObjectURL(u));
 cv.toBlob(b => {
 const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `datina-${f.id.slice(2)}.png`;
 document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -3408,6 +3453,7 @@ acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver
 `<div class="compartir-panel"><button type="button" class="boton chico accion copiar"><span class="lbl">${tr("Copiar enlace")}</span></button>` +
 `<button type="button" class="boton chico accion citar"><span class="lbl">${tr("Copiar cita")}</span></button>` +
 (f.querySelector(".grafico[data-g]") ? `<button type="button" class="boton chico accion imagen" hidden><span class="lbl">${tr("Descargar imagen")}</span></button>` : "") +
+`<a class="boton chico accion x" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer"><span class="lbl">${tr("Compartir en X")}</span><span class="solo-lector">${tr(" (se abre en otra pestaña)")}</span></a>` +
 (f.querySelector(".grafico[data-g]") && !NOTA_A_LA_VISTA.has(f.id) ? `<button type="button" class="boton chico accion insertar"><span class="lbl">${tr("Copiar código para insertar")}</span></button>` : "") +
 `</div></details>`;
 const panel = acc.querySelector(".compartir-panel");
@@ -3466,6 +3512,19 @@ acc.querySelector(".insertar")?.addEventListener("click", () => {
 const e = enlace(), i = e.indexOf("#"), u = e.slice(0, i) + (e.slice(0, i).includes("?") ? "&" : "?") + "insertar" + e.slice(i);
 copiar(`<iframe src="${u}" title="${tituloFicha.textContent.replace(/"/g, "&quot;")} (Datina)" width="100%" height="900" style="border:0" loading="lazy"></iframe>`,
 ".insertar", tr("Código copiado"), tr("Copiar código para insertar"));
+});
+const aX = acc.querySelector(".accion.x");
+const alX = () => {
+const c = f.querySelector(".clave"), cifra = c?.getClientRects().length ? [...c.children].map(e => e.textContent.trim()).filter(Boolean).join(" ") : "";
+let t = tituloFicha.textContent.trim() + (cifra ? "\n" + cifra : "");
+if (t.length > 240) t = t.slice(0, 239).replace(/\s+\S*$/, "") + "…";
+aX.href = "https://x.com/intent/post?" + new URLSearchParams({text: t, url: enlace()});
+};
+aX.addEventListener("click", alX); aX.addEventListener("focus", alX); aX.addEventListener("pointerenter", alX);
+acc.querySelector(".compartir").addEventListener("toggle", ev => {
+if (!ev.currentTarget.open) return;
+const bi = acc.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
+alX();
 });
 });
 document.querySelectorAll(".tema:not(.herramienta) > article.ficha:not(.ancha)").forEach(f => {
@@ -3697,6 +3756,7 @@ d:T.auh_provincias.filter(r => r.codigo_indec !== "00"), k:"cada_100_menores", p
 ...(DS ? [{id:"f-desempleo", g:"social", lab:"Seguro de desempleo", veces:true, det:`beneficiarios cada 1.000 habitantes, ${MESES[DS.prov_mes - 1]} de ${DS.prov_anio}`,
 d:T.prestacion_desempleo_provincias.filter(r => r.codigo_indec !== "00"), k:"cada_1000_habitantes", pais:DS.pais_1000, f:n1}] : []),
 ];
+INDP.forEach(c => { if (c.det.startsWith("%")) { const f = c.f; c.f = v => sin0(f(v)); } });
 if (IDIOMA === "en") { const m = {}; enIngles("INDP", m); INDP.forEach(c => { const e = m[c.id + "|" + c.k]; if (e) Object.assign(c, e, {en: true}); }); }
 const PERFIL_PROV = {tiras() {}, pintar() {}};
 parte("provincia");
@@ -3820,7 +3880,7 @@ const PREG = [
 ["¿Cuánto cuesta un litro de nafta?",
 `En ${CB.mes}, la mitad de las estaciones del país vendía la nafta súper a más de ${n0(CB.nafta)} pesos por litro. La mediana fue de ${n0(CB.nafta_alto[1])} en ${CB.nafta_alto[0]} y de ${n0(CB.nafta_bajo[1])} en ${CB.nafta_bajo[0]}.`, "#f-combustibles"],
 ["¿Cuánto se destina a subsidiar la energía?",
-`Según la Secretaría de Hacienda, en ${e.sub_pbi_anio} los subsidios económicos a la energía fueron el ${n2(e.sub_pbi)}% del producto interno bruto. En ${e.sub_pbi_max_anio}, el ${n2(e.sub_pbi_max)}%.`, "#f-subsidios"],
+`Según la Secretaría de Hacienda, en ${e.sub_pbi_anio} los subsidios económicos a la energía fueron el ${pct2(e.sub_pbi)} del producto interno bruto. En ${e.sub_pbi_max_anio}, el ${pct2(e.sub_pbi_max)}.`, "#f-subsidios"],
 ["¿Cuánto gas consume por año un usuario residencial?",
 `${n0(e.gas_pais)} metros cúbicos en promedio en ${e.gas_anio}. En ${e.gas_top[0][0]}, ${n0(e.gas_top[0][1])}, ${veces(e.gas_top[0][1], e.gas_pais)} veces el promedio del país.`, "#f-gas-consumo"],
 ["¿Cuántos hogares alquilan su vivienda?",
@@ -4487,7 +4547,7 @@ pct, 11, MGH.max_anio),
 "f-emae": () => serieM("Actividad económica, cambio frente al mismo mes del año anterior", EMA.mini.map(([p, v]) => [mesCorto(p), v]), pct),
 "f-supermercados": () => serieM("Ventas en supermercados, cambio frente al mismo mes del año anterior", ESU.mini.map(([p, v]) => [mesCorto(p), v]), pct),
 "f-electricidad-provincias": () => provM(`Electricidad de los hogares, kWh por habitante en ${e.el_ult}`, T.electricidad_provincias, "kwh_hab", e.el_pais, n0),
-"f-subsidios": () => serieM("Subsidios económicos a la energía, % del PBI de cada año", T.subsidios_energia.map(r => [r.anio, r.pct_pbi]), v => n2(v) + "%"),
+"f-subsidios": () => serieM("Subsidios económicos a la energía, % del PBI de cada año", T.subsidios_energia.map(r => [r.anio, r.pct_pbi]), pct2),
 "f-hidro-provincias": () => provM("Petróleo, miles de barriles por día, doce meses más recientes", T.hidrocarburos_provincias, "pet_kbd", null, n0),
 "x-vaca-muerta": () => SERIE_CIFRA["f-hidro-provincias"](),
 "f-reservas": () => serieM("Reservas comprobadas de petróleo, años de producción", T.reservas_hidrocarburos.map(r => [r.anio, r.horizonte_pet]), n1),
@@ -4928,7 +4988,7 @@ if (LLEGADA.activa) f.classList.add("sin-entrada"); else f.style.setProperty("--
 f.classList.add("visto"); vistas.unobserve(f);
 setTimeout(() => {
 f.querySelectorAll(".grafico[data-g]").forEach(gr => { if (gr.offsetParent) DIB[gr.dataset.g](!REDUCIR && !LLEGADA.activa); });
-const bi = f.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(f);
+const bi = f.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
 }, retraso);
 });
 }, {threshold: .12, rootMargin: "0px 0px -8% 0px"});

@@ -158,7 +158,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <h2>How much is construction growing or shrinking?</h2>
       <p class="ficha-sub">INDEC's Construction Activity Index (ISAC, index 2004 = 100), by month, 2012 through 2026</p>
       <div class="grafico" data-g="isac" data-forma="lineas"></div>
-      <p class="lead" data-t="isac">Between January and September 2026, construction activity as measured by the ISAC rose 1.3% from the same months of 2025. Seasonally adjusted, it rose 7.8% from the previous month and fell 2.0% between July and September 2026 compared with the previous three months. The seasonally adjusted index is 26.9% below its series high, reached in November 2017.</p>
+      <p class="lead" data-t="isac">Between January and September 2026, construction activity as measured by the ISAC rose 1.3% from the same months of 2025. Seasonally adjusted, it rose 7.8% from the previous month and fell 2% between July and September 2026 compared with the previous three months. The seasonally adjusted index is 26.9% below its series high, reached in November 2017.</p>
       <p class="nota" data-t="isac-nota">INDEC's ISAC tracks construction activity through the apparent consumption of a set of inputs, such as cement, steel, bricks, asphalt and paint: what is shipped to the domestic market from national production plus imports. It is an index with 2004 = 100. The seasonally adjusted series removes the movements that repeat every year in the same months, such as vacations, and is used to compare a month with the previous one. Because a single month can move a lot, the text adds the comparison of the last three months with the previous three, the one the UK Office for National Statistics uses for construction. Since 2012, the highest annual average was in 2015 and the lowest in 2024. In 2025, the average was 144.5, compared with 136.0 the year before.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), Construction Activity Index (ISAC), published on datos.gob.ar. Updated monthly.</span><a href="../datos/isac_mensual.csv" download>Download table (CSV)</a></div>
     </article>
@@ -180,7 +180,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <button type="button" data-m="var_ytd" aria-pressed="false">Year to date</button>
       </div>
       <div class="grafico" data-g="insumos" data-forma="barras" style="--filas:13"></div>
-      <p class="lead" data-t="insumos">In the 12 months through September 2026, compared with the previous 12, the material that grew the most was the group of faucets, seamless steel tubes and flat glass (+20.2%) and the one that fell the most, gypsum plaster (−12.2%). Apparent consumption of portland cement fell 2.0%.</p>
+      <p class="lead" data-t="insumos">In the 12 months through September 2026, compared with the previous 12, the material that grew the most was the group of faucets, seamless steel tubes and flat glass (+20.2%) and the one that fell the most, gypsum plaster (−12.2%). Apparent consumption of portland cement fell 2%.</p>
       <p class="nota" data-t="insumos-nota">Change in the apparent consumption of each material (what is shipped to the domestic market from national production plus imports), measured with its ISAC index (2004 = 100): the 12 months through September 2026 compared with the previous 12, or the year to date compared with the same months a year earlier. INDEC publishes faucets, seamless steel tubes and flat glass together because statistical confidentiality rules prevent it from releasing their changes separately.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), ISAC inputs, published on datos.gob.ar. Updated monthly.</span><a href="../datos/isac_insumos.csv" download>Download table (CSV)</a></div>
     </article>
@@ -225,7 +225,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         </div>
         <div class="grafico mp-mapa" data-g="trabajadores" data-forma="barras"></div>
       </div>
-      <p data-panel="pan-f-empleo-construccion-1" class="lead" data-t="empleo-construccion">In the first quarter of 2026, construction accounted for 6.0% of registered private-sector jobs, or 8.6 jobs per 1,000 residents. Compared with the first quarter of 2025, the number of jobs rose 0.8%. Neuquén had 34.8 per 1,000 residents (4 times the national figure) and La Rioja had 2.5 (less than half the national figure).</p>
+      <p data-panel="pan-f-empleo-construccion-1" class="lead" data-t="empleo-construccion">In the first quarter of 2026, construction accounted for 6% of registered private-sector jobs, or 8.6 jobs per 1,000 residents. Compared with the first quarter of 2025, the number of jobs rose 0.8%. Neuquén had 34.8 per 1,000 residents (4 times the national figure) and La Rioja had 2.5 (less than half the national figure).</p>
       <p data-panel="pan-f-empleo-construccion-1" class="nota" data-t="empleo-construccion-nota">Registered private-sector employees in construction (code 45 of the industry classification), according to the social security registry (SIPA), quarterly average. The registry assigns each job to the province where the employer reports it, not where the work site is: a company based in Buenos Aires City that builds in another province counts in Buenos Aires City. It does not include the self-employed or unregistered employment: the 2022 census counted 1,783,260 people employed in construction, registered or not (in the other tab). The population is INDEC's projection for 2026, the year of the data. The figure for Buenos Aires Province combines the Greater Buenos Aires suburbs and the rest of the province, which the Secretariat of Labor's employment observatory (OEDE) publishes separately.</p>
       <p data-panel="pan-f-empleo-construccion-2" hidden class="lead" data-t="trabajadores">In the 2022 census, 1,783,260 people said they worked in construction. The percentage is calculated out of employed people who reported their industry. The share ranges from 16.8% in Entre Ríos to 3.9% in Buenos Aires City. The census counts each person where they live, and the registered employment in the other tab counts each job where the employer reports it: that is why the two views rank the provinces differently.</p>
       <p data-panel="pan-f-empleo-construccion-2" hidden class="nota" data-t="trabajadores-nota">Employed people by the activity of the company, business or institution where they work, counted where they live and not where the work site is. It includes registered and unregistered employees, the self-employed and employers. The percentage is calculated out of employed people whose industry was reported: 23.4% did not answer, or their answer was not enough to classify it. On the map, the colors split the departments into five groups of the same size. If you choose a province under “Your province,” the map zooms in on it.</p>
@@ -347,10 +347,10 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
 <script src="../datos/fichas.js?v=befe0e8e1a" defer></script>
-<script src="../partes/construccion.js?v=ffdb8759c6" defer></script>
-<script src="nucleo.js?v=c36c4445cc" defer></script>
+<script src="../partes/construccion.js?v=d7383562fe" defer></script>
+<script src="nucleo.js?v=4a9a5accda" defer></script>
 <script src="comun.js?v=e117ceceb7" defer></script>
-<script src="partes/construccion.js?v=e82e3c2963" defer></script>
-<script src="../datina.js?v=ab5b36ddd5" defer></script>
+<script src="partes/construccion.js?v=34e8ba1728" defer></script>
+<script src="../datina.js?v=4282bfb001" defer></script>
 </body>
 </html>
