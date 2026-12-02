@@ -1,4 +1,4 @@
-const parte = nombre => { window.DATINA_PARTES?.[nombre]?.(); enIngles(nombre); };
+const parte = nombre => { window.DATINA_PARTES?.[nombre]?.(); enIngles(nombre); window.DATINA_DESPUES?.[nombre]?.(); };
 let arrancado = false;
 const SE_VA = new Error("datina: la página se va a otra dirección");
 addEventListener("error", ev => { if (ev.error === SE_VA) { ev.preventDefault(); return; } if (!arrancado) document.querySelectorAll("article.ficha").forEach(f => f.classList.add("visto", "sin-entrada")); });
@@ -1587,8 +1587,9 @@ d3.select(nodo).append("title").text(completo);
 const margenIzq = el => { const t = el.closest(".ficha"), s = el.querySelector("svg"); if (!t || !s) return 0;
 const borde = s.getBoundingClientRect().left - t.getBoundingClientRect().left - 4;
 return Math.max(0, Math.min(borde, parseFloat(getComputedStyle(t).paddingLeft) || 0)); };
+const enNombres = data => IDIOMA === "en" ? data.map(d => d.territorio == null ? d : {...d, territorio: EN.nom(d.territorio)}) : data;
 function barrasH(el, cfg) {
-const dat0 = IDIOMA === "en" ? cfg.data.map(d => d.territorio == null ? d : {...d, territorio: EN.nom(d.territorio)}) : cfg.data;
+const dat0 = enNombres(cfg.data);
 const data = cfg.sinOrden ? [...dat0] : [...dat0].sort((a,b) => d3.descending(a[cfg.k], b[cfg.k]));
 const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
 const izq = angosto ? (cfg.lAngosto || 118) : (cfg.l || 150);
@@ -1673,7 +1674,7 @@ notas.raise();
 }
 function pesas(el, cfg) {
 const {a, b, la, lb} = cfg, vf = cfg.vf || (v => n1(v) + "%");
-const data = [...cfg.data].sort((p,q) => d3.descending(p[b], q[b]));
+const data = [...enNombres(cfg.data)].sort((p,q) => d3.descending(p[b], q[b]));
 const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
 const C = lienzo(el, data.length * fila + 34 + (cfg.ref != null ? 12 : 0), {t:24, r:44, b:10, l: angosto ? 118 : 150});
 const {g, iw} = C;
@@ -1695,7 +1696,7 @@ const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `transl
 const tramo = f.append("line").attr("x1", d => x(d[b])).attr("x2", d => x(d[a])).attr("stroke", d => cfg.mejor ? tono(d, true) : css("--celeste-suave")).attr("stroke-width", 5).attr("stroke-linecap","round");
 f.append("circle").attr("cx", d => x(d[a])).attr("r", 5).attr("fill", css("--bg")).attr("stroke", css(cfg.mejor ? "--faint" : "--celeste")).attr("stroke-width", 2);
 const punto = f.append("circle").attr("cx", d => x(d[b])).attr("r", 5.5).attr("fill", relleno);
-const nombres = f.append("text").attr("x", -10).attr("dy",".35em").attr("text-anchor","end").attr("class", d => claseProv(d, "etq")).text(d => d.territorio);
+const nombres = f.append("text").attr("x", -10).attr("dy",".35em").attr("text-anchor","end").attr("class", d => claseProv(d, "etq")).text(d => angosto && IDIOMA === "en" ? EN.corto(d.territorio) : d.territorio);
 el.resaltar = () => { pasar(f).attr("opacity", opac); pasar(punto).attr("fill", relleno); nombres.attr("class", d => claseProv(d, "etq")); };
 const valor = f.append("text").attr("x", d => x(Math.max(d[a], d[b])) + 10).attr("dy",".35em").attr("class","etq-suave").text(d => vf(d[b]));
 if (cfg.mejor) valor.style("fill", d => d[b] === d[a] ? null : css(mejoro(d) ? "--bueno-texto" : "--malo-texto"));
@@ -1705,9 +1706,9 @@ punto.attr("cx", d => x(d[a])).transition().delay(escalon).duration(DUR_G).ease(
 valor.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opacity", 1);
 }
 const r1v = v => +(+v).toFixed(1);
-const cambioTxt = d => { const c = r1v(r1v(d[b]) - r1v(d[a])); return c === 0 ? "Sin cambio" : `${c < 0 ? "Bajó" : "Subió"} ${n1(Math.abs(c))}${cfg.uDif || ""}`; };
+const cambioTxt = d => { const c = r1v(r1v(d[b]) - r1v(d[a])); return c === 0 ? tr("Sin cambio") : `${c < 0 ? tr("Bajó") : tr("Subió")} ${n1(Math.abs(c))}${cfg.uDif || ""}`; };
 f.on("pointerenter", function(ev, d) { const yy = y(d.codigo_indec) + 24; mostrarTip(el, `<b>${d.territorio}</b><br>${la}: ${vf(d[a])}<br>${lb}: ${vf(d[b])}` +
-(cfg.mejor ? `<br>${cambioTxt(d)}` : "") + (cfg.pais ? `<br><span class="tip-pais">País: ${vf(cfg.pais[0])} y ${vf(cfg.pais[1])}</span>` : ""), x(d[b]) + (angosto?118:150), yy); })
+(cfg.mejor ? `<br>${cambioTxt(d)}` : "") + (cfg.pais ? `<br><span class="tip-pais">${tr("País")}: ${vf(cfg.pais[0])} ${tr("y")} ${vf(cfg.pais[1])}</span>` : ""), x(d[b]) + (angosto?118:150), yy); })
 .on("pointerleave", ocultarSiMouse);
 }
 function columnas(el, cfg) {
@@ -1751,7 +1752,7 @@ mostrarTip(el, `<b>${d.anio}</b><br>${fmt(d[cfg.k])}`, x(d.anio) + x.bandwidth()
 .on("pointerleave", function() { d3.select(this).attr("stroke", null); ocultarTip(); });
 }
 function apiladasH(el, cfg) {
-const data = cfg.data, angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
+const data = enNombres(cfg.data), angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
 const izq = cfg.izq ? cfg.izq(angosto) : cfg.bandera ? (angosto ? 172 : 190) : (angosto ? 112 : 150), xNom = cfg.bandera ? -40 : -10;
 const C = lienzo(el, data.length * fila + 30, {t:22, r:18, b:6, l: izq});
 const {g, iw} = C;
@@ -1761,7 +1762,7 @@ g.append("g").attr("class","eje").call(d3.axisTop(x).tickValues(cfg.ticks || [0,
 const f = g.selectAll("g.f").data(data).join("g").attr("class","f").attr("transform", d => `translate(0,${y(d.codigo_indec)})`);
 const clase = d => (cfg.fuerte ? cfg.fuerte(d) : d.codigo_indec === prov || d.codigo_indec === "00") ? "etq-fuerte" : "etq";
 const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov && d.codigo_indec !== "00" ? .55 : 1;
-const nombres = f.append("text").attr("x", xNom).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","end").attr("class", clase).text(d => d.territorio);
+const nombres = f.append("text").attr("x", xNom).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","end").attr("class", clase).text(d => angosto && IDIOMA === "en" ? EN.corto(d.territorio) : d.territorio);
 if (cfg.recortar) nombres.each(function() { recortarEtq(this, izq + xNom - 4); });
 let esquinas = "";
 if (cfg.bandera) {
@@ -1833,21 +1834,22 @@ const cargarGeo = () => GEO ? Promise.resolve(GEO) : fetch(RAIZ + "datos/provinc
 function mapaProv(el, cfg) {
 if (!GEO) {
 if (!el.querySelector("svg")) esperando(el);
-cargarGeo().then(() => mapaProv(el, cfg)).catch(() => sinDatos(el, "No se pudo cargar el mapa."));
+cargarGeo().then(() => mapaProv(el, cfg)).catch(() => sinDatos(el, tr("No se pudo cargar el mapa.")));
 return;
 }
+const nomP = s => IDIOMA === "en" ? EN.nom(s) : s;
 const val = Object.fromEntries(cfg.filas.filter(r => r.codigo_indec !== "00").map(r => [r.codigo_indec, r]));
 const w = Math.min(cfg.max || 560, Math.max(220, el.clientWidth)), h = Math.round(w * 1.55);
 el.innerHTML = ""; el.removeAttribute("aria-busy");
 const svg = d3.select(el).append("svg").attr("class", "mapa-prov").attr("viewBox", `0 0 ${w} ${h + 44}`).style("max-width", w + "px").attr("role", "img")
-.attr("aria-label", `Mapa de las provincias: ${cfg.nombre.toLowerCase()}`);
+.attr("aria-label", `${tr("Mapa de las provincias")}: ${IDIOMA === "en" ? cfg.nombre.charAt(0).toLowerCase() + cfg.nombre.slice(1) : cfg.nombre.toLowerCase()}`);
 const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 6]], GEO), camino = d3.geoPath(proy);
 const vals = Object.values(val).map(r => r[cfg.k]).filter(v => v != null).sort(d3.ascending);
 const cortes = cfg.cortes || [.2, .4, .6, .8].map(q => d3.quantile(vals, q));
 const escala = d3.scaleThreshold().domain(cortes).range(COLORES_DEP);
 const color = c => val[c]?.[cfg.k] == null ? css("--line") : escala(val[c][cfg.k]);
 const tipo = c => { const r = val[c];
-return `<b>${r ? r.territorio : NOMBRES[c]}</b><br>${cfg.nombre}: ${r && r[cfg.k] != null ? cfg.vf(r[cfg.k]) : "sin dato"}` + (cfg.extra && r ? cfg.extra(r) : ""); };
+return `<b>${nomP(r ? r.territorio : NOMBRES[c])}</b><br>${cfg.nombre}: ${r && r[cfg.k] != null ? cfg.vf(r[cfg.k]) : tr("sin dato")}` + (cfg.extra && r ? cfg.extra(r) : ""); };
 const provs = svg.append("g").selectAll("path").data(GEO.features).join("path").attr("class", "prov").attr("d", camino)
 .attr("fill", f => color(f.properties.codigo_indec));
 const [cx, cy] = proy([-58.44, -34.61]), lado = Math.max(16, Math.round(w * .045)), bx = Math.min(w - lado - 4, cx + 24), by = cy - lado - 16;
@@ -1855,7 +1857,7 @@ const caba = svg.append("g").attr("class", "caba-aparte");
 caba.append("line").attr("x1", cx).attr("y1", cy).attr("x2", bx).attr("y2", by + lado / 2);
 caba.append("rect").datum({properties: {codigo_indec: "02"}}).attr("class", "prov").attr("x", bx).attr("y", by).attr("width", lado).attr("height", lado)
 .attr("rx", 2).attr("fill", color("02"));
-caba.append("text").attr("class", "mp-ley").attr("x", bx + lado / 2).attr("y", by - 4).attr("text-anchor", "middle").text("CABA");
+caba.append("text").attr("class", "mp-ley").attr("x", bx + lado / 2).attr("y", by - 4).attr("text-anchor", "middle").text(tr("CABA"));
 const todas = svg.selectAll(".prov");
 const marcar = () => { todas.classed("elegida", d => d.properties.codigo_indec === prov); provs.filter(".elegida").raise(); };
 marcar(); el.resaltar = marcar;
@@ -1873,16 +1875,17 @@ const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
 function mapaDep(el, cfg) {
 if (!TOPO_DEP) {
 if (!el.querySelector("svg")) esperando(el);
-cargarTopoDep().then(() => mapaDep(el, cfg)).catch(() => sinDatos(el, "No se pudo cargar el mapa."));
+cargarTopoDep().then(() => mapaDep(el, cfg)).catch(() => sinDatos(el, tr("No se pudo cargar el mapa.")));
 return;
 }
+const nomP = c => IDIOMA === "en" ? EN.nom(NOMBRES[c]) : NOMBRES[c];
 const obj = TOPO_DEP.objects.departamentos, todos = topojson.feature(TOPO_DEP, obj).features;
 const val = Object.fromEntries(cfg.filas.map(r => [r.codigo_dep, r[cfg.k]]));
 const enProv = NOMBRES[prov] ? todos.filter(f => f.properties.prov === prov) : todos;
 const w = Math.min(560, Math.max(220, el.clientWidth)), h = NOMBRES[prov] ? Math.round(w * 1.1) : Math.round(w * 1.55);
 el.innerHTML = ""; el.removeAttribute("aria-busy"); el.resaltar = null;
 const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h + 44}`).attr("role", "img")
-.attr("aria-label", `Mapa por departamento: ${cfg.nombre.toLowerCase()}${NOMBRES[prov] ? ", " + NOMBRES[prov] : ""}`);
+.attr("aria-label", `${tr("Mapa por departamento")}: ${IDIOMA === "en" ? cfg.nombre.charAt(0).toLowerCase() + cfg.nombre.slice(1) : cfg.nombre.toLowerCase()}${NOMBRES[prov] ? ", " + nomP(prov) : ""}`);
 const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 6]], {type: "FeatureCollection", features: enProv}), camino = d3.geoPath(proy);
 const vals = todos.map(f => val[f.properties.id]).filter(v => v != null).sort(d3.ascending);
 const cortes = [.2, .4, .6, .8].map(q => d3.quantile(vals, q));
@@ -1894,7 +1897,7 @@ const geoms = NOMBRES[prov] ? {type: "GeometryCollection", geometries: obj.geome
 svg.append("path").attr("class", "limite").attr("d", camino(topojson.mesh(TOPO_DEP, geoms, (a, b) => a.properties.prov !== b.properties.prov || a === b)));
 deps.on("pointermove pointerdown", (ev, f) => {
 const v = val[f.properties.id], [mx, my] = d3.pointer(ev, el);
-mostrarTip(el, `<b>${f.properties.nombre}</b>, ${NOMBRES[f.properties.prov] || ""}<br>${cfg.nombre}: ${v == null ? cfg.sin || "sin dato" : (cfg.tf || cfg.vf)(v)}` +
+mostrarTip(el, `<b>${f.properties.nombre}</b>, ${NOMBRES[f.properties.prov] ? nomP(f.properties.prov) : ""}<br>${cfg.nombre}: ${v == null ? cfg.sin || tr("sin dato") : (cfg.tf || cfg.vf)(v)}` +
 (cfg.extra ? cfg.extra(f.properties.id) : ""), mx, my);
 }).on("pointerleave", ocultarSiMouse);
 const paso = Math.min(50, (w - 12) / (cfg.cero ? 6 : 5)), x0 = cfg.cero ? paso + 4 : 0;
@@ -2130,7 +2133,7 @@ return t + (faltan.length ? ` No figuran los presupuestos ${tramosAnios(faltan)}
 }
 TX["presupuesto"] = $t("presupuesto").textContent = textoPresupuesto("Diputados");
 function dispersion(el, cfg) {
-const data = cfg.data.filter(d => d[cfg.x] != null && d[cfg.y] != null), angosto = el.clientWidth < 520;
+const data = enNombres(cfg.data).filter(d => d[cfg.x] != null && d[cfg.y] != null), angosto = el.clientWidth < 520;
 const C = lienzo(el, angosto ? 320 : 380, {t:34, r:16, b:44, l:46});
 const {g, iw, ih} = C;
 const x = d3.scaleLinear().domain(d3.extent(data, d => d[cfg.x])).nice().range([8, iw]);
@@ -2163,10 +2166,11 @@ pt.on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.territorio}</b><br>${cfg
 .on("pointerleave", ocultarSiMouse);
 }
 const AN = R.ado_nse, MC = R.mi_causas;
-$("adonse-sel").innerHTML = AN.indicadores.map(i => `<option value="${i.k}">${i.lab}</option>`).join("");
+$("adonse-sel").innerHTML = AN.indicadores.map(i => `<option value="${i.k}">${IDIOMA === "en" ? EN.val(i.lab) : i.lab}</option>`).join("");
 MED.adonse = AN.indicadores[0].k;
 $("adonse-sel").addEventListener("change", ev => { MED.adonse = ev.target.value; cambiarVista("adonse"); });
-$("cm-sel").innerHTML = `<option value="total">Todas las causas</option>` + CM.grupos.map(g => `<option value="${g.k}">${g.lab}</option>`).join("");
+$("cm-sel").innerHTML = `<option value="total">${tr("Todas las causas")}</option>` +
+CM.grupos.map(g => `<option value="${g.k}">${IDIOMA === "en" ? EN.val(g.lab) : g.lab}</option>`).join("");
 MED["causas-muerte"] = "total";
 $("cm-sel").addEventListener("change", ev => { MED["causas-muerte"] = ev.target.value; cambiarVista("causas-muerte"); });
 parte("externo");
@@ -2174,7 +2178,8 @@ const IA = R.ingresos_aglomerados;
 const IA_CORTO = {"Ciudad de Buenos Aires": "CABA", "Comodoro Rivadavia-Rada Tilly": "Comodoro Rivadavia", "Viedma-Carmen de Patagones": "Viedma-Patagones",
 "San Nicolás-Villa Constitución": "San Nicolás-V. Const.", "Gran Tucumán-Tafí Viejo": "Gran Tucumán", "Santiago del Estero-La Banda": "Santiago-La Banda"};
 MED["dengue-temp"] = DG.juntas;
-$("dg-sel").innerHTML = [[DG.juntas, `De la ${DG.prov_desde} a la ${DG.temp}, juntas`], ...[...DG.temps_prov].reverse().map(t => [t, t])]
+const dgJuntas = () => IDIOMA === "en" ? EN.f.dgJuntas() : `De la ${DG.prov_desde} a la ${DG.temp}, juntas`;
+$("dg-sel").innerHTML = [[DG.juntas, dgJuntas()], ...[...DG.temps_prov].reverse().map(t => [t, t])]
 .map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
 $("ant-pais").addEventListener("change", ev => { MED["ant-pais"] = ev.target.value; cambiarVista("ant-mapa"); });
 $("ant-base").addEventListener("change", ev => { MED["ant-temperatura"] = ev.target.value; cambiarVista("ant-temperatura"); });
@@ -2185,7 +2190,8 @@ $("ipd-sel").addEventListener("change", ev => { MED["ipc-reg"] = ev.target.value
 const BV = SX.bcra;
 const bcrVar = () => BV.variables.find(x => String(x.id) === MED["bcra-id"]) || BV.variables[0];
 const bcrValor = r => r.log10_valor != null ? 10 ** r.log10_valor : r.valor;
-$("bcra-sel").innerHTML = d3.groups(BV.variables, x => x.g).map(([g, vs]) => `<optgroup label="${g}">${vs.map(x => `<option value="${x.id}">${x.n}</option>`).join("")}</optgroup>`).join("");
+const bvTx = s => IDIOMA === "en" ? EN.val(s) : s;
+$("bcra-sel").innerHTML = d3.groups(BV.variables, x => x.g).map(([g, vs]) => `<optgroup label="${bvTx(g)}">${vs.map(x => `<option value="${x.id}">${bvTx(x.n)}</option>`).join("")}</optgroup>`).join("");
 MED["bcra-id"] = String(BV.variables[0].id);
 MED["bcra-m"] = "nominal";
 $("bcra-sel").addEventListener("change", ev => { MED["bcra-id"] = ev.target.value; cambiarVista("bcra"); });
@@ -2217,7 +2223,7 @@ parte("turismo");
 parte("justicia");
 parte("seguridad");
 parte("curiosidades");
-if (IDIOMA === "en") EN.cubierto("TX", [...document.querySelectorAll("[data-t]")].map(el => el.dataset.t));
+if (IDIOMA === "en") EN.cubierto("TX", [...document.querySelectorAll("[data-t]")].map(el => el.dataset.t).filter(k => TX[k] != null));
 const VT_TIPOS = typeof ViewTransition !== "undefined" && "types" in ViewTransition.prototype;
 function cambiarVista(g, dibujar = () => DIB[g](false)) {
 const el = G(g);
@@ -3152,6 +3158,7 @@ const EXTRA = {
 "x-turistas-doce": ["f-receptivo", pct(Math.abs(tu.doce_var)), `${masMenos(tu.doce_var, "más", "menos")} turistas no residentes llegaron en los doce meses hasta ${tu.doce_hasta} que en los doce anteriores${tu.provisorio ? ". Datos provisorios" : ""}`],
 "x-hoteles-nr": ["f-hoteles", pct(tu.eoh_nr_pct), `de los viajeros hospedados en hoteles y parahoteles en ${tu.eoh_anio} no residía en el país`],
 };
+enIngles("EXTRA", EXTRA);
 const EN_CIFRAS = {
 construccion: ["f-isac", "f-empleo-construccion", "f-costo", "f-vivienda", "x-construccion-ytd", "x-ocupados-construccion", "x-viviendas-construccion", "f-insumos"],
 trabajo: ["f-empleo", "f-salarios", "f-rotacion", "f-exportaciones"],
@@ -3182,12 +3189,9 @@ const nTabla = loc.format(",.2~f");
 const TABLA_VISTA = {
 "f-cumbres": t => t.map(r => ({cumbre: r.nombre_ign, provincia: r.provincia, altura_m: r.altura_m})),
 "f-bcra": t => {
-const v = bcrVar(), filas = t.filter(r => r.id === v.id).reverse();
-const NOM = {valor_real: v.t === "dolar" ? `a precios de ${mesPer(BV.tcr_mes)}` : `en pesos de ${mesPer(BV.ipc_mes)}`, pct_pbi: "en % del PBI",
-tasa_real_mensual: "tasa real a 30 días, %", inflacion_mes_siguiente: "inflación del mes siguiente, %", variacion_12m: "variación en 12 meses, %",
-variacion_real_12m: "variación sin inflación, %", inflacion_12m: "inflación de los mismos 12 meses, %", inflacion_12m_siguientes: "inflación de los 12 meses siguientes, %"};
+const v = bcrVar(), filas = t.filter(r => r.id === v.id).reverse(), L = TXP.economia, NOM = L.bcrCols(v);
 const cols = Object.keys(NOM).filter(c => filas.some(r => r[c] != null));
-return filas.map(r => ({mes: r.mes, [`${v.n}, ${v.u}`]: bcrValor(r), ...Object.fromEntries(cols.map(c => [NOM[c], r[c]]))}));
+return filas.map(r => ({mes: r.mes, [L.bcrColValor(v)]: bcrValor(r), ...Object.fromEntries(cols.map(c => [NOM[c], r[c]]))}));
 }
 };
 function tablaPropia(filas, ficha) {
@@ -3195,11 +3199,12 @@ return filas.length ? tablaDatos(filas, ficha) : `<p class="tabla-nota">${tr("No
 }
 function tablaDatos(filas, ficha = "") {
 const MAX = 300, todas = Object.keys(filas[0]);
-const cols = todas.includes("territorio") ? ["territorio", ...todas.filter(c => c !== "territorio" && c !== "codigo_indec")] : todas;
+const cols0 = todas.includes("territorio") ? ["territorio", ...todas.filter(c => c !== "territorio" && c !== "codigo_indec")] : todas;
+const cols = IDIOMA === "en" ? cols0.filter(c => !todas.includes(c + "_nombre")) : cols0;
 const anio = c => filas.every(r => r[c] == null || (Number.isInteger(r[c]) && r[c] >= 1800 && r[c] <= 2100));
 const num = Object.fromEntries(cols.map(c => [c, filas.some(r => typeof r[c] === "number")]));
 const v0 = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];
-const v = IDIOMA === "en" ? (r, c) => typeof r[c] === "string" ? EN.celda(c, r[c]) : v0(r, c) : v0;
+const v = IDIOMA === "en" ? (r, c) => typeof r[c] === "string" ? EN.celda(c, r[c]) : typeof r[c] === "boolean" ? EN.val(r[c] ? "True" : "False") : v0(r, c) : v0;
 const vistas = filas.slice(0, MAX), esTotal = r => r.codigo_indec === "00" || /^total/i.test(String(r.territorio || ""));
 const corte = {};
 if (!/suicid|f-muertes|f-edad|f-votaciones/.test(ficha)) cols.forEach(c => {
@@ -3209,7 +3214,7 @@ if (xs.length >= 6 && new Set(xs).size > 2) corte[c] = [d3.quantile(xs, .8), d3.
 });
 const clase = (r, c) => !corte[c] || typeof r[c] !== "number" || esTotal(r) ? "" : r[c] >= corte[c][0] ? " q-alto" : r[c] < corte[c][1] ? " q-bajo" : "";
 const nombreTabla = esc(document.getElementById(ficha)?.querySelector("h2, h3")?.textContent || tr("Datos"));
-return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${tr("Tabla: ")}${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(IDIOMA === "en" ? EN.col(c) : c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
+return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${tr("Tabla: ")}${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(IDIOMA === "en" ? EN.col(c, ficha) : c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
 vistas.map(r => `<tr${prov && r.codigo_indec === prov ? ' class="elegida"' : ""}>${cols.map(c => `<td${num[c] ? ` class="n${clase(r, c)}"` : ""}>${
 c === "territorio" && (NOMBRES[r.codigo_indec] || r.codigo_indec === "00") ? conBandera(r.codigo_indec, v(r, c)) : esc(v(r, c))}</td>`).join("")}</tr>`).join("") +
 `</tbody></table></div><p class="tabla-nota">${IDIOMA === "en" ? EN.f.notaTabla(filas.length, MAX, Object.keys(corte).length > 0) : (filas.length > MAX ? `Primeras ${MAX} filas de ${n0(filas.length)}. ` : "") + "La tabla completa está en el CSV." +
@@ -4201,68 +4206,58 @@ nosCifras.innerHTML = [[NFICHAS, "fichas con su tabla"], [24, "jurisdicciones"],
 [temas, "secciones temáticas"], [SITIO.articulos.length, "artículos"]].map(([n, t]) => `<div class="nos-cifra"><b>${n}</b><span>${t}</span></div>`).join("");
 }
 function calcInflacion(el) {
-const filas = T.inflacion_mensual, REGS = [["pais", "Todo el país"], ["gba", "Gran Buenos Aires"], ["pampeana", "Pampeana"], ["noreste", "Noreste"],
-["noroeste", "Noroeste"], ["cuyo", "Cuyo"], ["patagonia", "Patagonia"]];
+const L = TXP.economia, filas = T.inflacion_mensual, REGS = L.ciRegs;
 const idx = {pais: filas.map(r => r.indice)};
 REGS.slice(1).forEach(([k]) => { let v = 100; idx[k] = filas.map((r, i) => i === 0 ? 100 : (v *= 1 + (r[`mensual_${k}`] || 0) / 100)); });
-const mesTx = p => `${MESES[+p.slice(5, 7) - 1]} de ${p.slice(0, 4)}`, ult = filas.length - 1;
+const mesTx = L.mesTx, ult = filas.length - 1;
 el.removeAttribute("aria-busy"); el.resaltar = null;
-el.innerHTML = `<div class="calc calc-inflacion"><label class="selector-ficha"><span>Monto en pesos</span><input type="number" min="0" step="1000" ` +
-`inputmode="numeric" class="ci-monto" value="100000"></label><label class="selector-ficha"><span>Del mes</span><select class="ci-mes">` +
+el.innerHTML = `<div class="calc calc-inflacion"><label class="selector-ficha"><span>${L.ciMonto}</span><input type="number" min="0" step="1000" ` +
+`inputmode="numeric" class="ci-monto" value="100000"></label><label class="selector-ficha"><span>${L.ciMes}</span><select class="ci-mes">` +
 filas.slice(0, ult).map((r, i) => `<option value="${i}">${mesTx(r.periodo)}</option>`).reverse().join("") + `</select></label>` +
-`<label class="selector-ficha"><span>En</span><select class="ci-reg">${REGS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>` +
+`<label class="selector-ficha"><span>${L.ciEn}</span><select class="ci-reg">${REGS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>` +
 `<p class="calc-res" aria-live="polite"></p></div>`;
 const m = el.querySelector(".ci-monto"), mes = el.querySelector(".ci-mes"), reg = el.querySelector(".ci-reg"), res = el.querySelector(".calc-res");
 mes.value = String(Math.max(0, ult - 60));
 reg.value = (REG_IPC[prov] || ["pais"])[0];
 const calcular = () => {
 const k = reg.value, i = +mes.value, v = +m.value, x = idx[k][ult] / idx[k][i], n = REGS.find(r => r[0] === k)[1];
-const donde = k === "pais" ? "en todo el país" : `en ${REG_ART[n] || n}`;
-res.innerHTML = !(v > 0) ? "Escribí un monto en pesos." : `${n0(v)} pesos de ${mesTx(filas[i].periodo)} ${donde} equivalen a <b>${n0(v * x)} pesos de ` +
-`${mesTx(filas[ult].periodo)}</b>: ${x >= 2 ? `los precios se multiplicaron por ${n1(x)}` : `los precios subieron ${pct((x - 1) * 100)}`} en ese tiempo, ` +
-`según el índice de precios al consumidor del INDEC.`;
+res.innerHTML = !(v > 0) ? L.ciVacio : L.ciRes(v, x, n, k, filas[i].periodo, filas[ult].periodo);
 };
 el.querySelector(".calc").addEventListener("input", calcular);
 el.querySelector(".calc").addEventListener("change", calcular);
 calcular();
 }
 function ipcDetalle(a) {
-const el = G("inflacion-rubros"), r = MED["ipc-reg"], ED = EIP.detalle, n = $("ipd-sel").selectedOptions[0].textContent, gen = ED.general[r];
-const data = T.inflacion_detalle.filter(d => d["interanual_" + r] != null).map(d => ({codigo_indec: "d" + d.codigo, territorio: d.rubro, corto: d.rubro, ia: d["interanual_" + r], m: d["mensual_" + r],
-desc: d.descripcion_indec}));
+const el = G("inflacion-rubros"), r = MED["ipc-reg"], ED = EIP.detalle, n = $("ipd-sel").selectedOptions[0].textContent, gen = ED.general[r], L = TXP.economia;
+const data = T.inflacion_detalle.filter(d => d["interanual_" + r] != null).map(d => ({codigo_indec: "d" + d.codigo, territorio: L.rubro(d.rubro), corto: L.rubro(d.rubro), ia: d["interanual_" + r], m: d["mensual_" + r],
+desc: L.rubro(d.descripcion_indec)}));
 const ord = [...data].sort((x, y) => y.ia - x.ia), max = ord[0], min = ord[ord.length - 1];
-$t("inflacion-rubros").textContent = `En ${REG_ART[n] || n}, en los doce meses hasta ${ED.mes}, el aumento más grande fue el de ${inicialMin(max.territorio)}, ` +
-`${pct(max.ia)}, según el INDEC. ` + (min.ia < 0 ? `En cambio, ${inicialMin(min.territorio)} costaba ${pct(-min.ia)} menos que un año antes. ` :
-`El más chico, el de ${inicialMin(min.territorio)}, ${pct(min.ia)}. `) + `El nivel general de la región, ${pct(gen)}. El INDEC publica este detalle ` +
-`por región y no para el país entero.`;
+$t("inflacion-rubros").textContent = L.ipdTexto(r, n, max, min, gen, ED);
 refrescarTabla("f-inflacion-rubros");
-barrasH(el, {anim: a, data, k: "ia", vf: pct, af: v => n0(v) + "%", ref: gen, refLab: `Nivel general ${pct(gen)}`, paisLab: "Nivel general",
-l: 190, lAngosto: 150, corto: d => d.corto,
-tip: d => `<b>${d.territorio}</b><br>${d.desc}<br>${pct(d.ia)} en los doce meses hasta ${ED.mes}<br>${pct(d.m)} en el mes`});
+barrasH(el, {anim: a, data, k: "ia", vf: pct, af: v => n0(v) + "%", ref: gen, refLab: L.nivelRef(pct(gen)), paisLab: L.nivelGeneral,
+l: 190, lAngosto: 150, corto: d => d.corto, tip: d => L.ipdTip(d, ED)});
 }
 function calcInflacionPersonal(el) {
-const filas = T.inflacion_personal, REGS = [["gba", "Gran Buenos Aires"], ["pampeana", "Pampeana"], ["noreste", "Noreste"], ["noroeste", "Noroeste"],
-["cuyo", "Cuyo"], ["patagonia", "Patagonia"]];
+const L = TXP.economia, filas = T.inflacion_personal, REGS = L.cpRegs;
 el.removeAttribute("aria-busy"); el.resaltar = null;
-el.innerHTML = `<div class="calc calc-inflacion"><label class="selector-ficha"><span>Región</span><select class="cp-reg">` +
-REGS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("") + `</select></label><fieldset class="calc-personas"><legend>Cuánto de tu gasto va a ` +
-`cada rubro, en %</legend><div class="cp-rubros"></div><button type="button" class="boton chico cp-volver">Volver a los pesos del INDEC</button></fieldset>` +
+el.innerHTML = `<div class="calc calc-inflacion"><label class="selector-ficha"><span>${L.cpRegion}</span><select class="cp-reg">` +
+REGS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("") + `</select></label><fieldset class="calc-personas"><legend>${L.cpLeyenda}` +
+`</legend><div class="cp-rubros"></div><button type="button" class="boton chico cp-volver">${L.cpVolver}</button></fieldset>` +
 `<p class="calc-res" aria-live="polite"></p></div>`;
 const reg = el.querySelector(".cp-reg"), caja = el.querySelector(".cp-rubros"), res = el.querySelector(".calc-res");
 reg.value = (REG_IPC[prov] || ["gba"])[0];
 const deReg = () => filas.filter(r => r.region === reg.value);
 const llenar = () => {
-caja.innerHTML = deReg().map(r => `<label class="selector-ficha"><span>${r.rubro}</span><input type="number" min="0" max="100" step="0.1" ` +
+caja.innerHTML = deReg().map(r => `<label class="selector-ficha"><span>${L.rubro(r.rubro)}</span><input type="number" min="0" max="100" step="0.1" ` +
 `inputmode="decimal" data-d="${r.division}" value="${n1(r.peso_efectivo).replace(",", ".")}"></label>`).join("");
 };
 const calcular = () => {
 const var12 = Object.fromEntries(deReg().map(r => [r.division, r.variacion_12m])), n = REGS.find(x => x[0] === reg.value)[1];
 const pesos = [...caja.querySelectorAll("input")].map(i => [i.dataset.d, Math.max(0, +i.value || 0)]), tot = pesos.reduce((s, [, w]) => s + w, 0);
 const ofi = deReg().reduce((s, r) => s + r.peso_efectivo * r.variacion_12m, 0) / 100;
-if (!(tot > 0)) { res.textContent = "Escribí un porcentaje en al menos un rubro."; return; }
+if (!(tot > 0)) { res.textContent = L.cpVacio; return; }
 const tu = pesos.reduce((s, [d, w]) => s + w * var12[d], 0) / tot;
-res.innerHTML = `Con esos pesos, tus precios subieron <b>${pct(tu)}</b> en los doce meses hasta ${EIP.mes} en ${REG_ART[n] || n}. Con los del INDEC, ` +
-`${pct(ofi)}.` + (Math.abs(tot - 100) > 0.5 ? ` Tus porcentajes suman ${n1(tot)} y se reparten en proporción.` : "");
+res.innerHTML = L.cpRes(tu, n, ofi, tot);
 };
 reg.addEventListener("change", () => { llenar(); calcular(); });
 el.querySelector(".cp-volver").addEventListener("click", () => { llenar(); calcular(); caja.querySelector("input").focus(); });
@@ -4418,6 +4413,7 @@ destino.focus();
 const SEC_ICONO = {"articulos": "periodico", "provincia": "pin", "trabajo": "maletin", "empresas": "tienda", "pobreza": "casa", "salud": "botiquin", "educacion": "birrete", "poblacion": "personas", "politica": "congreso", "justicia": "balanza", "movilidad": "colectivo", "construccion": "grua", "energia": "rayo", "petroleo": "ciguena", "seguridad": "escudo", "economia": "carrito", "migraciones": "globo", "gobierno": "mastil", "externo": "buque", "turismo": "valija", "naturaleza": "andes", "curiosidades": "mate", "cruces": "dispersion", "indice": "podio", "departamentos": "mosaico", "diagnostico": "portapapeles", "catalogo": "planilla", "laboratorio": "matraz", "mesas": "urna", "rutas": "buque", "migracion-interna": "valija", "salud-democratica": "congreso", "mapa-de-creencias": "personas", "datos-destacados": "mosaico", "consulta-ia": "dialogo", "a-empleo-mujeres": "maletin", "a-nombres-provincias": "mosaico", "a-vaca-muerta": "rayo", "a-migracion-interna": "pin", "a-ganador-provincias": "podio", "a-salario-real": "billetes", "a-aportantes": "personas", "a-madres-adolescentes": "mamadera", "a-peso-voto": "congreso", "a-coparticipacion": "balanza", "a-canasta-regiones": "carrito", "a-dolar-inversion": "billetes", "a-compras-dolares": "monedas", "a-turismo-dolar": "valija", "a-nafta-dolares": "ciguena", "a-exportaciones-dolar": "buque", "a-pobreza-desocupacion": "maletin", "a-alquiler-pobreza": "casa", "a-atn-presupuesto": "monedas", "a-viviendas-alquiler": "casa", "a-exportaciones-empleo": "buque", "a-cloacas-mortalidad": "gota", "a-cobertura-esperanza": "reloj", "a-internet-aprender": "laptop", "a-inversion-aprender": "birrete", "corte-suprema": "balanza"};
 const pintarCifras = () => {
 const sec = document.getElementById(PAGINA), intro = sec?.querySelector(".tema-intro"), orden = EN_CIFRAS[PAGINA];
+if (IDIOMA === "en" && orden) EN.cubierto("EXTRA", orden.filter(k => k.startsWith("x-") && EXTRA[k]));
 if (sec && intro && orden && !sec.classList.contains("herramienta")) {
 sec.querySelector(".en-cifras")?.remove();
 const ids = new Set([...sec.querySelectorAll("article.ficha")].map(f => f.id)), conProv = new Set(), tarjetas = [];
@@ -4441,8 +4437,9 @@ tarjetas.push(`<a class="tarjeta cifra invita" href="${RAIZ}provincia"><span cla
 (intro.nextElementSibling?.matches(".subsecciones") ? intro.nextElementSibling : intro).insertAdjacentHTML("afterend", `<div class="en-cifras"><h2>${tr("En cifras")}</h2><div class="cifras-grid">${tarjetas.slice(0, 5).join("")}</div></div>`);
 }
 };
-const semCorto = r => `${r.semestre === 1 ? "1.er" : "2.º"} sem. ${r.anio}`;
-const mesCorto = p => { const [y, m] = p.split("-"); return `${MESES[+m - 1].slice(0, 3)} ${y}`; };
+const semCorto = r => IDIOMA === "en" ? `${r.semestre === 1 ? "Jan.–June" : "July–Dec."} ${r.anio}` : `${r.semestre === 1 ? "1.er" : "2.º"} sem. ${r.anio}`;
+const mesCorto = p => { const [y, m] = p.split("-"); return IDIOMA === "en" ? `${["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.",
+"Oct.", "Nov.", "Dec."][+m - 1]} ${y}` : `${MESES[+m - 1].slice(0, 3)} ${y}`; };
 const serieM = (tit, d, f, n = 10, hl = null) => ({tit, d: d.filter(x => x[1] != null && isFinite(x[1])).slice(-n), f, hl});
 const provM = (tit, filas, k, pais, f) => ({tit, prov: filas.filter(r => r[k] != null && NOMBRES[r.codigo_indec]).map(r => ({c: r.codigo_indec, v: r[k]})), pais, f});
 const TOT_DIP = (() => { const r = T.representacion_provincias || []; return r.length ? d3.sum(r, x => x.poblacion) / d3.sum(r, x => x.diputados) : null; })();
@@ -4462,7 +4459,7 @@ const SERIE_CIFRA = {
 "f-delitos": () => serieM("Delitos registrados cada 100.000 habitantes", T.delitos_serie.map(r => [r.anio, r.total]), n0),
 "f-carceles": () => serieM("Personas privadas de libertad cada 100.000 habitantes", T.carceles_serie.map(r => [r.anio, r.tasa]), n0),
 "f-cuentas-nacion": () => serieM("Resultado primario del Sector Público Nacional, % del PBI", GBN.mini, pct),
-"f-deuda": () => serieM("Deuda bruta de la Administración Central, % del PBI", T.deuda_pbi.map(r => [r.periodo.includes("T") ? `${r.periodo[0]}T ${r.periodo.slice(2)}` : r.periodo, r.pct_pbi]), pct),
+"f-deuda": () => serieM("Deuda bruta de la Administración Central, % del PBI", T.deuda_pbi.map(r => [r.periodo.includes("T") ? (IDIOMA === "en" ? `Q${r.periodo[0]} ` : `${r.periodo[0]}T `) + r.periodo.slice(2) : r.periodo, r.pct_pbi]), pct),
 "f-empleo-publico": () => provM(`Cargos en la administración provincial cada 1.000 habitantes, ${GBC.anio}`, T.empleo_publico_provincias, "cada_1000", GBC.cada_1000, n1),
 "f-impuestos-provinciales": () => provM(`Impuestos provinciales, pesos por habitante, ${GBP.anio}`, T.impuestos_provinciales, "por_habitante", GBP.pais, n0),
 "f-nacidos-otro-pais": () => provM("Personas nacidas en otro país, % de la población, 2022", T.nacidos_otro_pais_provincias, "pct_otro_pais", MGC.pct, pct),
@@ -4490,7 +4487,7 @@ pct, 11, MGH.max_anio),
 "x-construccion-ytd": () => SERIE_CIFRA["f-isac"](),
 "f-empleo-construccion": () => provM("Asalariados registrados en la construcción cada 1.000 habitantes", T.empleo_construccion_provincias, "construccion_cada_1000", CN.emp_cada_1000, n1),
 "x-ocupados-construccion": () => provM("Personas ocupadas en la construcción, % de las ocupadas, Censo 2022", T.vivienda_provincias, "pct_ocupados_construccion", VV.pct_ocupados_construccion, pct),
-"f-costo": () => serieM("Costo de la construcción dividido por los precios al consumidor, diciembre de cada año y el último mes", T.costo_anual.map(r => [r.periodo.endsWith("-12") ? r.periodo.slice(0, 4) : MESES[+r.periodo.slice(5, 7) - 1].slice(0, 3) + " " + r.periodo.slice(2, 4), r.icc_real]), n1),
+"f-costo": () => serieM("Costo de la construcción dividido por los precios al consumidor, diciembre de cada año y el último mes", T.costo_anual.map(r => [r.periodo.endsWith("-12") ? r.periodo.slice(0, 4) : IDIOMA === "en" ? mesCorto(r.periodo) : MESES[+r.periodo.slice(5, 7) - 1].slice(0, 3) + " " + r.periodo.slice(2, 4), r.icc_real]), n1),
 "f-vivienda": () => provM("Hogares que alquilan, en %, Censo 2022", T.vivienda_provincias, "pct_alquila", VV.pct_alquila, pct),
 "x-viviendas-construccion": () => provM("Viviendas en construcción cada 1.000 viviendas, Censo 2022", T.vivienda_provincias, "construccion_cada_1000", VV.construccion_cada_1000, n1),
 "f-empleo": () => provM("Asalariados privados registrados cada 100 habitantes", T.empleo_provincias, "cada_100", R.empleo.cada_100_pais, n1),

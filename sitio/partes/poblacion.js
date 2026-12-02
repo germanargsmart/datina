@@ -39,6 +39,43 @@ jubilaciones: `En ${JU.mes ? MESES[JU.mes - 1] + " de " : ""}${JU.anio} había $
 "envejecimiento-nota": `Relación de dependencia de la vejez: personas de 65 años o más sobre personas de 15 a 64, por 100. No todas las personas de 15 a 64 trabajan ni todas las mayores están jubiladas, pero es la medida habitual para anticipar la presión sobre el sistema previsional y la demanda de cuidados. ` +
 `Las personas mayores pasan de ser el ${pct(EV.pct_mayores_hoy)} de la población en ${EV.anio} al ${pct(EV.pct_mayores_fin)} en ${EV.anio_fin}. El círculo claro marca ${EV.anio} y el oscuro ${EV.anio_fin}.`,
 });
+const L = TXP.poblacion = {
+varones: "Varones",
+mujeres: "Mujeres",
+pirTip: (d, anio) => `<b>${d.lab} años</b><br>Varones: ${n1(d.vh)}% en ${anio} y ${n1(d.vf)}% en ${PI.anio_fin}<br>Mujeres: ${n1(d.mh)}% en ${anio} y ${n1(d.mf)}% en ${PI.anio_fin}`,
+totalPais: "Total del país",
+nombreProv: c => NOMBRES[c],
+nacTip: d => `${d.anio}<br><span class="suave">Argentina: ${n0(d.nacimientos)} nacimientos${d.nacimientos_ocde ? `<br>OCDE: ${n1(d.nacimientos_ocde / 1e6)} millones` : ""}</span>`,
+ocde: "OCDE",
+ejeMil: v => n0(v / 1000) + " mil",
+paisRef: v => `País ${conSigno(v)}`,
+proyTip: d => `<b>${d.territorio}</b><br>${n0(d.personas_hoy)} habitantes en ${PPY.anio}<br>${n0(d.personas_2040)} en ${PPY.anio_fin}<br>${(d.var_personas > 0 ? "+" : "") + n0(d.var_personas)} personas, ${conSigno(d.var_pct)}`,
+escTip: d => `<b>${d.territorio}</b><br>${n0(d.chicos_hoy)} chicos de 5 a 14 años en ${ESC.anio}<br>${n0(d.chicos_fin)} en ${ESC.anio_fin}<br>` +
+`${(d.var_chicos > 0 ? "+" : "") + n0(d.var_chicos)} chicos, ${conSigno(d.var_pct)}`,
+tantos: "Tantos mayores como chicos",
+puntos: " puntos",
+haberesReal: () => {
+const cae = v => v < 0 ? `cayó ${pct(-v)}` : `subió ${pct(v)}`;
+return `Descontada la inflación, en pesos de ${mesPer(HB.mes_real)}, el haber mínimo con refuerzos promedió ${n0(HB.min_ad_real)} pesos por mes en ${HB.anio}, ${pct(Math.abs(HB.var_real_min_ad))} ` +
+`${HB.var_real_min_ad < 0 ? "menos" : "más"} que en ${HB.ini_real}. En el mismo período la jubilación promedio ${cae(HB.var_real_jub)} y el salario promedio registrado ${cae(HB.var_real_sal)}.`;
+},
+haberesAnio: r => r.meses < 12 ? `${r.anio}, hasta ${MESES[r.meses - 1]}` : r.anio,
+jubPromedio: "Jubilación promedio", promedio: "Promedio",
+minimoCon: "Mínimo con refuerzos", conRefuerzos: "Con refuerzos",
+minimoSin: "Mínimo sin refuerzos", sinRefuerzos: "Sin refuerzos",
+pesos: v => "$ " + n0(v),
+porBeneficio: "Por beneficio",
+jubAnio: d => d.mes ? `${MESES[d.mes - 1]} de ${d.anio}` : d.anio,
+indicador: x => x.lab,
+adonse: (i, otros) => {
+const rel = x => `${fuerza(x.r)}${x.r < 0 ? " e inversa" : ""}`;
+return `Las provincias con más nacimientos de madres menores de 20 años suelen tener también peores indicadores socioeconómicos. ` +
+`Con ${L.indicador(i).toLowerCase()}, la relación es ${rel(i)} (correlación de ${n2(i.r)}): donde ese indicador es más alto, la proporción de madres adolescentes tiende a ser ${i.r > 0 ? "más alta" : "más baja"}. ` +
+`Con los otros indicadores del Censo, la relación es ${listaY(otros.map(o => `${rel(o)} con ${L.indicador(o).toLowerCase()} (${n2(o.r)})`))}. Que dos datos vayan juntos no prueba que uno cause el otro.`;
+},
+adonseX: i => `${L.indicador(i)}, 2022`,
+adonseY: () => `Nacimientos de madres menores de 20, ${AN.anio}`,
+};
 function piramidePob(el, cfg) {
 const filas = cfg.data.filter(d => d.codigo_indec === cfg.cod);
 const th = d3.sum(filas, d => d.personas_hoy), tf = d3.sum(filas, d => d.personas_2040);
@@ -56,8 +93,8 @@ const y = d3.scaleBand().domain(data.map(d => d.edad).reverse()).range([0, data.
 const antes = !cfg.anim && !REDUCIR && el.pir && el.pir.cod !== cfg.cod ? el.pir : null;
 el.pir = {cod: cfg.cod, mx, d: Object.fromEntries(data.map(d => [d.edad, d]))};
 const titulo = g.append("text").attr("x", centro).attr("y", -30).attr("text-anchor","middle").attr("class","etq-fuerte").text(cfg.nombre);
-g.append("text").attr("x", centro - gap).attr("y", -12).attr("text-anchor","end").attr("class","etq-fuerte").attr("fill",css("--celeste-fuerte")).text("Varones");
-g.append("text").attr("x", centro + gap).attr("y", -12).attr("class","etq-fuerte").attr("fill",css("--sol-fuerte")).text("Mujeres");
+g.append("text").attr("x", centro - gap).attr("y", -12).attr("text-anchor","end").attr("class","etq-fuerte").attr("fill",css("--celeste-fuerte")).text(L.varones);
+g.append("text").attr("x", centro + gap).attr("y", -12).attr("class","etq-fuerte").attr("fill",css("--sol-fuerte")).text(L.mujeres);
 const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `translate(0,${y(d.edad)})`);
 const rx = rBarra(y.bandwidth());
 const v = f.append("rect").attr("x", d => centro - gap - x(d.vh)).attr("width", d => x(d.vh)).attr("height", y.bandwidth()).attr("rx", rx).attr("fill", css("--celeste"));
@@ -66,7 +103,7 @@ const ov = f.append("rect").attr("x", d => centro - gap - x(d.vf)).attr("width",
 const om = f.append("rect").attr("x", centro + gap).attr("width", d => x(d.mf)).attr("height", y.bandwidth()).attr("rx", rx).attr("fill","none").attr("stroke", css("--ink")).attr("stroke-width", 1.2);
 f.append("text").attr("x", centro).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","middle").attr("class","etq-suave").style("font-size", angosto ? "10px" : null).text(d => d.lab);
 f.append("rect").attr("x", 0).attr("width", iw).attr("height", y.bandwidth()).attr("fill","transparent")
-.on("pointermove pointerdown", (ev, d) => mostrarTip(el, `<b>${d.lab} años</b><br>Varones: ${n1(d.vh)}% en ${cfg.anio} y ${n1(d.vf)}% en ${PI.anio_fin}<br>Mujeres: ${n1(d.mh)}% en ${cfg.anio} y ${n1(d.mf)}% en ${PI.anio_fin}`, centro, y(d.edad) + 48))
+.on("pointermove pointerdown", (ev, d) => mostrarTip(el, L.pirTip(d, cfg.anio), centro, y(d.edad) + 48))
 .on("pointerleave", ocultarSiMouse);
 const ley = g.append("g").attr("transform", `translate(${centro - 56},${data.length * fila + 8})`);
 ley.append("rect").attr("width", 12).attr("height", 9).attr("fill", css("--celeste"));
@@ -95,51 +132,44 @@ Object.assign(MED, {
 Object.assign(DIB, {
 nacimientos: a => {
 lineas(G("nacimientos"), {anim:a, data: T.nacimientos, x:"anio", y0:40, ref:100, refLab: `${T.nacimientos[0].anio} = 100`, yf: v => v, vf: n0,
-xl: d => `${d.anio}<br><span class="suave">Argentina: ${n0(d.nacimientos)} nacimientos${d.nacimientos_ocde ? `<br>OCDE: ${n1(d.nacimientos_ocde / 1e6)} millones` : ""}</span>`,
-series:[{k:"idx_argentina", lab:"Argentina", c:NAR, w:3}, {k:"idx_ocde", lab:"OCDE", c:css("--ocde"), w:2.6}]}); },
+xl: L.nacTip,
+series:[{k:"idx_argentina", lab:"Argentina", c:NAR, w:3}, {k:"idx_ocde", lab:L.ocde, c:css("--ocde"), w:2.6}]}); },
 "poblacion-proy": a => { const pc = MED["poblacion-proy"] === "var_pct";
 return barrasH(G("poblacion-proy"), {anim: a, data: T.poblacion_proyectada_provincias.filter(r => r.codigo_indec !== "00"), k: MED["poblacion-proy"],
-vf: pc ? conSigno : v => (v > 0 ? "+" : "") + n0(v), af: pc ? (v => v + "%") : (v => n0(v / 1000) + " mil"),
-...(pc ? {ref: PPY.var_pct, refLab: `País ${conSigno(PPY.var_pct)}`} : {}),
-tip: d => `<b>${d.territorio}</b><br>${n0(d.personas_hoy)} habitantes en ${PPY.anio}<br>${n0(d.personas_2040)} en ${PPY.anio_fin}<br>${(d.var_personas > 0 ? "+" : "") + n0(d.var_personas)} personas, ${conSigno(d.var_pct)}`}); },
+vf: pc ? conSigno : v => (v > 0 ? "+" : "") + n0(v), af: pc ? (v => v + "%") : L.ejeMil,
+...(pc ? {ref: PPY.var_pct, refLab: L.paisRef(PPY.var_pct)} : {}),
+tip: L.proyTip}); },
 "chicos-escuela": a => { const pc = MED["chicos-escuela"] === "var_pct";
 return barrasH(G("chicos-escuela"), {anim: a, data: T.chicos_escuela_provincias.filter(r => r.codigo_indec !== "00"), k: MED["chicos-escuela"],
-vf: pc ? conSigno : v => (v > 0 ? "+" : "") + n0(v), af: pc ? (v => v + "%") : (v => n0(v / 1000) + " mil"),
-...(pc ? {ref: ESC.var_pct, refLab: `País ${conSigno(ESC.var_pct)}`} : {}),
-tip: d => `<b>${d.territorio}</b><br>${n0(d.chicos_hoy)} chicos de 5 a 14 años en ${ESC.anio}<br>${n0(d.chicos_fin)} en ${ESC.anio_fin}<br>` +
-`${(d.var_chicos > 0 ? "+" : "") + n0(d.var_chicos)} chicos, ${conSigno(d.var_pct)}`}); },
+vf: pc ? conSigno : v => (v > 0 ? "+" : "") + n0(v), af: pc ? (v => v + "%") : L.ejeMil,
+...(pc ? {ref: ESC.var_pct, refLab: L.paisRef(ESC.var_pct)} : {}),
+tip: L.escTip}); },
 "envejecimiento-mch": a => pesas(G("envejecimiento-mch"), {anim:a, data: T.envejecimiento_provincias, a:"mayores_chicos_hoy", b:"mayores_chicos_2040",
-la: String(EV.anio), lb: String(EV.anio_fin), vf: n0, af: v => v, ref: 100, refLab: "Tantos mayores como chicos", refC: "--muted", pais: [EV.mch_hoy, EV.mch_fin]}),
+la: String(EV.anio), lb: String(EV.anio_fin), vf: n0, af: v => v, ref: 100, refLab: L.tantos, refC: "--muted", pais: [EV.mch_hoy, EV.mch_fin]}),
 envejecimiento: a => pesas(G("envejecimiento"), {anim:a, data: T.envejecimiento_provincias, a:"vejez_hoy", b:"vejez_2040", la: String(EV.anio), lb: String(EV.anio_fin), vf: n1, af: v => v,
 pais: [EV.hoy, EV.fin]}),
 adolescentes: a => pesas(G("adolescentes"), {anim:a, data: T.madres_adolescentes_provincias, a: ADO_INI, b: ADO_ULT, la: String(nac.anio_ini), lb: String(nac.anio_ult),
-mejor: "baja", uDif: " puntos", pais: [nac.pct_ini, nac.pct_ult]}),
-piramide: conTablas("piramide", ["piramide_poblacion"], a => piramidePob(G("piramide"), {anim:a, data: T.piramide_poblacion, cod: prov || "00", nombre: prov ? NOMBRES[prov] : "Total del país", anio: PI.anio})),
+mejor: "baja", uDif: L.puntos, pais: [nac.pct_ini, nac.pct_ult]}),
+piramide: conTablas("piramide", ["piramide_poblacion"], a => piramidePob(G("piramide"), {anim:a, data: T.piramide_poblacion, cod: prov || "00", nombre: prov ? L.nombreProv(prov) : L.totalPais, anio: PI.anio})),
 haberes: a => {
-const real = MED.haberes === "real", cae = v => v < 0 ? `cayó ${pct(-v)}` : `subió ${pct(v)}`;
-$t("haberes").textContent = real
-? `Descontada la inflación, en pesos de ${mesPer(HB.mes_real)}, el haber mínimo con refuerzos promedió ${n0(HB.min_ad_real)} pesos por mes en ${HB.anio}, ${pct(Math.abs(HB.var_real_min_ad))} ` +
-`${HB.var_real_min_ad < 0 ? "menos" : "más"} que en ${HB.ini_real}. En el mismo período la jubilación promedio ${cae(HB.var_real_jub)} y el salario promedio registrado ${cae(HB.var_real_sal)}.`
-: TX.haberes;
-const xl = r => r.meses < 12 ? `${r.anio}, hasta ${MESES[r.meses - 1]}` : r.anio;
+const real = MED.haberes === "real";
+$t("haberes").textContent = real ? L.haberesReal() : TX.haberes;
+const xl = L.haberesAnio;
 const series = real
-? [{k: "jubilacion_promedio_real", lab: "Jubilación promedio", corto: "Promedio", c: css("--celeste-fuerte")}, {k: "haber_minimo_adicionales_real", lab: "Mínimo con refuerzos", corto: "Con refuerzos", c: FRI},
-{k: "haber_minimo_real", lab: "Mínimo sin refuerzos", corto: "Sin refuerzos", c: GRIS}]
-: [{k: "pct_jubilacion", lab: "Jubilación promedio", corto: "Promedio", c: css("--celeste-fuerte")}, {k: "pct_minimo_adicionales", lab: "Mínimo con refuerzos", corto: "Con refuerzos", c: FRI},
-{k: "pct_minimo", lab: "Mínimo sin refuerzos", corto: "Sin refuerzos", c: GRIS}];
+? [{k: "jubilacion_promedio_real", lab: L.jubPromedio, corto: L.promedio, c: css("--celeste-fuerte")}, {k: "haber_minimo_adicionales_real", lab: L.minimoCon, corto: L.conRefuerzos, c: FRI},
+{k: "haber_minimo_real", lab: L.minimoSin, corto: L.sinRefuerzos, c: GRIS}]
+: [{k: "pct_jubilacion", lab: L.jubPromedio, corto: L.promedio, c: css("--celeste-fuerte")}, {k: "pct_minimo_adicionales", lab: L.minimoCon, corto: L.conRefuerzos, c: FRI},
+{k: "pct_minimo", lab: L.minimoSin, corto: L.sinRefuerzos, c: GRIS}];
 lineas(G("haberes"), {anim: a, data: T.haberes_previsionales.filter(r => !real || r.haber_minimo_adicionales_real != null), x: "anio", y0: 0, xl, series,
-vf: real ? v => "$ " + n0(v) : v => pct(v), yf: real ? v => n0(v / 1000) + " mil" : v => n0(v) + "%"});
+vf: real ? L.pesos : v => pct(v), yf: real ? L.ejeMil : v => n0(v) + "%"});
 },
 jubilaciones: a => lineas(G("jubilaciones"), {anim:a, data: T.jubilaciones_aportantes, x:"anio", y0:0, vf: n2, yf: v => n1(v),
-series: [{k:"aportantes_por_beneficio", c: css("--celeste-fuerte"), lab:"Por beneficio"}], xl: d => d.mes ? `${MESES[d.mes - 1]} de ${d.anio}` : d.anio}),
+series: [{k:"aportantes_por_beneficio", c: css("--celeste-fuerte"), lab:L.porBeneficio}], xl: L.jubAnio}),
 });
 DIB.adonse = a => {
 const i = AN.indicadores.find(x => x.k === MED.adonse), otros = AN.indicadores.filter(x => x !== i);
-const rel = x => `${fuerza(x.r)}${x.r < 0 ? " e inversa" : ""}`;
-document.querySelector('[data-t="adonse"]').textContent = `Las provincias con más nacimientos de madres menores de 20 años suelen tener también peores indicadores socioeconómicos. ` +
-`Con ${i.lab.toLowerCase()}, la relación es ${rel(i)} (correlación de ${n2(i.r)}): donde ese indicador es más alto, la proporción de madres adolescentes tiende a ser ${i.r > 0 ? "más alta" : "más baja"}. ` +
-`Con los otros indicadores del Censo, la relación es ${listaY(otros.map(o => `${rel(o)} con ${o.lab.toLowerCase()} (${n2(o.r)})`))}. Que dos datos vayan juntos no prueba que uno cause el otro.`;
-dispersion(G("adonse"), {anim: a, data: T.madres_adolescentes_nse, x: i.k, y: ADO_ULT, xLab: `${i.lab}, 2022`, yLab: `Nacimientos de madres menores de 20, ${AN.anio}`});
+document.querySelector('[data-t="adonse"]').textContent = L.adonse(i, otros);
+dispersion(G("adonse"), {anim: a, data: T.madres_adolescentes_nse, x: i.k, y: ADO_ULT, xLab: L.adonseX(i), yLab: L.adonseY()});
 };
 MED.haberes = "pct";
 };

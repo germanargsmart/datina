@@ -6,6 +6,10 @@
 // y en el carrusel de la portada.
 (() => {
 const {per, nom, mes, trim} = EN;
+// las causas de muerte dichas en una oración (CM_FRASE en datina.js): las leen la cifra destacada y el texto de la ficha de Salud
+EN.cmFrase = {circulatorias: "heart and circulatory diseases", tumores: "tumors", respiratorias: "respiratory diseases",
+  infecciosas: "infectious and parasitic diseases", covid: "COVID-19", endocrinas: "diabetes and other endocrine and metabolic diseases",
+  digestivas: "digestive diseases", externas: "external causes"};
 // la cifra destacada (CLAVE en datina.js): [cifra, texto completo, leyenda corta]
 EN.anotar("CLAVE", () => {
   const em = R.empleo, SA = R.salarios, INF = R.informalidad, DSO = R.desocupacion, DS = R.desempleo, nv = R.nuevos, RO = R.rotacion;
@@ -21,6 +25,79 @@ EN.anotar("CLAVE", () => {
     "f-exportaciones": [n0(nv.ex_pc_pais), `US dollars in goods exports per resident nationwide in ${nv.ex_anio}`, "US dollars per resident, national average"],
     "f-rotacion": [pct(RO.total), `of employees in the 31 urban areas had been in their job for a year or less, between ${trim(RO.desde)} and ${trim(RO.hasta)}`,
       "of employees in 31 urban areas had been in their job for a year or less"],
+    // Población (etapa 2)
+    "f-adolescentes": [n1(R.nacimientos.pct_ult), `of every 100 births in ${R.nacimientos.anio_ult} were to mothers under 20. In ${R.nacimientos.anio_ini}, ` +
+      `the figure was ${n1(R.nacimientos.pct_ini)}`, `of every 100 births nationwide in ${R.nacimientos.anio_ult}`],
+    "f-chicos-escuela": [conSigno(R.chicos_escuela.var_pct), `is the projected change in the number of children ages ` +
+      `5 to 14 nationwide between ${R.chicos_escuela.anio} and ${R.chicos_escuela.anio_fin}, according to INDEC projections`,
+      `nationwide between ${R.chicos_escuela.anio} and ${R.chicos_escuela.anio_fin}`],
+    "f-poblacion-proy": [conSigno(R.poblacion_proy.var_pct), `is how much Argentina's population will grow between ${R.poblacion_proy.anio} and ` +
+      `${R.poblacion_proy.anio_fin}, from ${n1(R.poblacion_proy.hoy / 1e6)} million to ${n1(R.poblacion_proy.fin / 1e6)} million people, according to INDEC projections`,
+      `nationwide, from ${n1(R.poblacion_proy.hoy / 1e6)} million to ${n1(R.poblacion_proy.fin / 1e6)} million people`],
+    "f-envejecimiento": [n1(R.envejecimiento.hoy), `people 65 and older for every 100 people ages 15 to 64 nationwide in ${R.envejecimiento.anio}`,
+      `people 65 and older per 100 people ages 15 to 64 nationwide, ${R.envejecimiento.anio}`],
+    ...(R.haberes ? {"f-haberes": [pct(R.haberes.pct_min_ad), `was the minimum pension with supplements as a share of the average salary of registered employees ` +
+      `in ${R.haberes.anio}${R.haberes.meses < 12 ? `, through ${mes(R.haberes.meses)}` : ""}`,
+      `of the average salary of registered employees: the minimum pension with supplements in ${R.haberes.anio}${R.haberes.meses < 12 ? `, through ${mes(R.haberes.meses)}` : ""}`]} : {}),
+    // Migraciones (etapa 2)
+    "f-nacidos-otro-pais": [pct(R.migraciones.censo.pct), "of people living in Argentina in 2022 had been born in another country, according to the census",
+      "of the national population, according to the census"],
+    "f-migracion-interna": [pct(R.migraciones.censo.otra_pct), "of people living in Argentina in 2022 had been born in another province, according to the census",
+      "of the national population had been born in another province, according to the census"],
+    "f-migracion-historia": [pct(R.migraciones.historia.max_pct), `of the population had been born in another country in the ${R.migraciones.historia.max_anio} ` +
+      `census, the highest share of any census since the first, in ${R.migraciones.historia.ini}`,
+      `of the population in the ${R.migraciones.historia.max_anio} census, the highest of any census`],
+    "f-radicaciones": [n0(R.migraciones.dnm.total), `residence permits were granted by the National Migration Directorate in ${R.migraciones.dnm.anio}`,
+      `permits in ${R.migraciones.dnm.anio}`],
+    "f-argentinos-exterior": [n0(R.migraciones.onu.personas), `people born in Argentina were living in another country in mid-${R.migraciones.onu.anio}, ` +
+      "according to the United Nations", `people in mid-${R.migraciones.onu.anio}, according to the United Nations`],
+    "f-refugio": [n0(R.migraciones.refugio.solicitudes), `applications for refugee status were filed in Argentina in ${R.migraciones.refugio.anio}, ` +
+      "according to CONARE, Argentina's National Commission for Refugees", `applications in ${R.migraciones.refugio.anio}, according to CONARE`],
+    "f-extranjeros": [n1(R.nuevos.xt_pais), `people born in another country with an Argentine ID card per 100 residents, ${per(R.nuevos.xt_corte)}`,
+      "per 100 residents nationwide"],
+    // Salud (etapa 2). Las fichas de suicidio y de muertes violentas no llevan cifra destacada
+    "f-distancia-hospital": [n1(R.distancia_hospital.pais), `km or more, in a straight line, separate half of the country's rural schools from ` +
+      `the nearest public hospital with inpatient care, as of ${per(R.distancia_hospital.fecha)}`,
+      `km, the median distance from rural schools to the nearest public hospital, ${per(R.distancia_hospital.fecha)}`],
+    "f-hospitales": [n1(R.establecimientos.pais), `public hospitals with inpatient care per 100,000 residents nationwide in ${per(R.establecimientos.fecha)}`,
+      `public hospitals with inpatient care per 100,000 residents, ${per(R.establecimientos.fecha)}`],
+    "f-medicos": [n1(R.medicos.pais), `active doctors per 10,000 residents nationwide at the end of ${R.medicos.anio}`,
+      `active doctors per 10,000 residents, ${R.medicos.anio}`],
+    "f-mortalidad": [n1(R.mortalidad.tasa), `deaths of children under 1 per 1,000 live births in ${R.mortalidad.anio}. In ${R.mortalidad.anio - 1}, ` +
+      `${n1(R.mortalidad.tasa_prev)}`, `per 1,000 live births nationwide in ${R.mortalidad.anio}. In ${R.mortalidad.anio - 1}, ${n1(R.mortalidad.tasa_prev)}`],
+    "f-transito": [n1(R.transito.max_v), `traffic deaths per 100,000 residents a year in ${EN.lista(R.transito.max.map(nom))} from ${R.transito.desde} ` +
+      `to ${R.transito.hasta}, ${R.transito.max.length > 1 ? "the highest rates" : "the highest rate"}`,
+      `traffic deaths per 100,000 residents a year in ${EN.lista(R.transito.max.map(nom))}, ${R.transito.max.length > 1 ? "the highest rates" : "the highest rate"}`],
+    ...(() => {
+      const CM = R.causas_muerte, g = CM.grupos.filter(x => EN.cmFrase[x.k]).sort((a, b) => b.pct - a.pct)[0];
+      return {"f-causas-muerte": [pct(g.pct), `of deaths nationwide from ${CM.desde} to ${CM.hasta} were caused by ${EN.cmFrase[g.k]}, the leading cause`,
+        `of deaths nationwide, from ${EN.cmFrase[g.k]}, the leading cause`]};
+    })(),
+    "f-cobertura": [pct(nv.censo.sin_cobertura), "of people had no health insurance or government health plan in the 2022 census",
+      "of people nationwide had no health insurance or government health plan in the 2022 census"],
+    "f-dengue": [fDg(R.dengue.pais_100000_juntas), `confirmed dengue cases per 100,000 residents nationwide in the ${R.dengue.prov_desde} through ` +
+      `${R.dengue.temp} seasons combined`, "dengue cases per 100,000 residents nationwide"],
+    "f-vacunas": [String(R.vacunas.bajo95_1), `of the 24 jurisdictions gave the first dose of the MMR vaccine to less than 95% of 1-year-olds in ` +
+      `${R.vacunas.anio}`, "of the 24 jurisdictions, below 95% for the first dose"],
+    // Educación (etapa 2)
+    "f-salario-docente": [`${n0(R.docentes.pais)} pesos`, `was the average gross monthly salary of a primary school teacher with 10 years ` +
+      `of seniority in ${per(R.docentes.trim)}`, "a month, national average"],
+    "f-inversion-educativa": [`${n0(R.inversion_edu.pais)} pesos`, `was the government's investment per student in public (state-run) ` +
+      `schools in ${R.inversion_edu.anio}`, "per student, national average"],
+    "f-escuelas-secundarias": [n1(R.escuelas_secundarias.pais), `secondary schools per 1,000 children ages 12 to 17 nationwide in ` +
+      `${per(R.escuelas_secundarias.fecha)}`, `secondary schools per 1,000 children ages 12 to 17, ${per(R.escuelas_secundarias.fecha)}`],
+    "f-escuelas-primarias": [n1(R.escuelas_primarias.pais), `primary schools per 1,000 children ages 5 to 14 nationwide in ` +
+      `${per(R.escuelas_primarias.fecha)}`, `primary schools per 1,000 children ages 5 to 14, ${per(R.escuelas_primarias.fecha)}`],
+    "f-abandono": [pct(R.abandono.pais), `of secondary school students in ${R.abandono.anio} did not re-enroll in ${R.abandono.sig}, nationwide`,
+      `secondary school dropout, ${R.abandono.anio} to ${R.abandono.sig}`],
+    "f-pisa": [String(R.pisa.mat), `points was Argentina's math score in PISA ${R.pisa.anio}, the OECD's test for 15-year-olds. The OECD ` +
+      `average was ${R.pisa.ocde_mat}`,
+      `math points in ${R.pisa.anio}, versus an OECD average of ${R.pisa.ocde_mat}`],
+    "f-escolarizacion": [pct(R.escolarizacion.pais_fin), `of teenagers of secondary school age were enrolled at that level in ` +
+      `${R.escolarizacion.fin}`, `of teenagers nationwide of secondary school age, in ${R.escolarizacion.fin}`],
+    "f-aprender": [pct(R.aprender.mat), `of 6th-grade students reached a satisfactory or advanced level in math in Aprender ` +
+      `${R.aprender.anio}, the national learning assessment`,
+      "in math, nationwide"],
     // las de los datos destacados de la portada (paso 5): sus fichas todavía no están en inglés, pero su cifra sí
     "f-nacimientos": [n0(R.nacimientos.n_ult), `births were registered in Argentina in ${R.nacimientos.anio_ult}`, `births in Argentina in ${R.nacimientos.anio_ult}`],
     "f-homicidios": [n1(R.seguridad.hom_tasa), `victims of intentional homicide per 100,000 residents in ${R.seguridad.anio}`,
@@ -37,6 +114,179 @@ EN.anotar("CLAVE", () => {
       `Argentine bases: ${R.antartida.arg_anual} operate year-round`],
     "f-pobreza": [pct(R.pobreza.pob), `of people in the 31 urban areas covered by INDEC's household survey lived below the poverty line in ${per(R.pobreza.sem)}`,
       `of people below the poverty line in ${per(R.pobreza.sem)}`],
+    // Construcción (etapa 2)
+    ...(() => {
+      const CN = R.construccion, VV = CN.viv;
+      const masMenos = (v, mas, menos) => `${pct(Math.abs(v))} ${v < 0 ? menos : mas}`;
+      return {
+        "f-permisos": [`${n0(CN.per_m2 / 1000)} thousand m²`, `were approved in building permits in ${CN.per_municipios} municipalities in ` +
+          `${per(CN.per_mes)}` + (CN.per_var != null ? `, ${masMenos(CN.per_var, "more", "less")} than a year earlier` : ""),
+          `approved in ${per(CN.per_mes)} in ${CN.per_municipios} municipalities` + (CN.per_var != null ? `, ${masMenos(CN.per_var, "more", "less")} ` +
+            `than a year earlier` : "")],
+        "f-hipotecas": [`${n0(CN.hip_ult)} billion`, `pesos in inflation-indexed UVA mortgage loans granted by banks in ${per(CN.hip_mes)}`,
+          `pesos in ${per(CN.hip_mes)}`],
+        "f-obra-publica": [`${n0(CN.op_total)} billion`, `pesos invested by the national government in public works in ${CN.op_ult}, compared ` +
+          `with ${n0(CN.op_max)} billion in ${CN.op_max_anio}, the highest since the series began in ${CN.op_desde}, all in ${CN.op_ult} pesos`],
+        "f-isac": [pct(Math.abs(CN.isac_var)), `${CN.isac_var < 0 ? "drop" : "rise"} in construction activity in ${per(CN.isac_mes)} from the same ` +
+          `month a year earlier`, `${CN.isac_var < 0 ? "drop" : "rise"} in ${per(CN.isac_mes)} from the same month a year earlier`],
+        "f-insumos": [`${CN.ins_suben} of ${CN.ins_n}`, `building materials had higher apparent consumption in the 12 months through ` +
+          `${per(CN.ins_mes)} than in the previous 12`, `materials with higher consumption in the 12 months through ${per(CN.ins_mes)} than in the ` +
+          `previous 12`],
+        "f-empleo-construccion": [n0(CN.emp_total), `registered private-sector construction jobs in ${per(CN.emp_trim)}`, "registered jobs nationwide"],
+        "f-costo": [pct(Math.abs(CN.icc_real)), `${CN.icc_real < 0 ? "drop" : "rise"} in the cost of building in Greater Buenos Aires since ` +
+          `${per(CN.costo_desde)}, adjusted for inflation`, `${CN.icc_real < 0 ? "drop" : "rise"} in building costs since ${per(CN.costo_desde)}, ` +
+          `adjusted for inflation`],
+        "f-vivienda": [pct(VV.pct_alquila), "of households rented their home in the 2022 census", "of households nationwide rented their home"],
+      };
+    })(),
+    // Empresas (etapa 2)
+    ...(() => {
+      const EM = R.empresas, SOC = R.sociedades;
+      return {
+        "f-empresas": [n0(EM.total_pais), `private companies with employees nationwide in ${EM.anio}, each counted only once ` +
+          `(${n1(EM.pais_1000)} per 1,000 residents)`, `nationwide, ${n1(EM.pais_1000)} per 1,000 residents`],
+        "f-empresas-tamano": [pct(EM.tam_micro), `of private manufacturing, trade and services companies nationwide were microenterprises in ` +
+          `${EM.anio}`, `of manufacturing, trade and services companies nationwide were microenterprises in ${EM.anio}`],
+        "f-dinamica-empresas": [n0(EM.ap), `companies with employees opened in ${EM.ult}, and ${n0(EM.ci)} closed`, `opened in ${EM.ult}, and ` +
+          `${n0(EM.ci)} closed`],
+        "f-sociedades": [n1(SOC.pais), `business corporations per 100,000 residents were formed nationwide in ${SOC.anio}`,
+          `new business corporations per 100,000 residents, ${SOC.anio}`],
+      };
+    })(),
+    // Cuentas públicas (etapa 2)
+    ...(() => {
+      const GBN = R.gobierno.nacion, GRT = R.gobierno.recaudacion, GBD = R.gobierno.deuda, GBC = R.gobierno.empleo, GBP = R.gobierno.provincial,
+        CPA = R.coparticipacion, DPR = R.deuda_provincias, FZ = R.fiscal, saldo = v => v < 0 ? "deficit" : "surplus";
+      const sinAt = xs => xs.length ? `, not counting ${EN.lista(xs.map(nom))}` : "";
+      const pesosDeuda = v => `${v >= 1e6 ? `${n2(v / 1e6)} million` : v >= 1000 ? n0(Math.round(v / 1000) * 1000) : n0(v)} pesos`;
+      return {
+        "f-cuentas-nacion": [pct(Math.abs(GBN.primario)), `of GDP was the national public sector's primary ${saldo(GBN.primario)} in ${GBN.anio}, ` +
+          `before interest payments on the debt`, `of GDP was the primary ${saldo(GBN.primario)} in ${GBN.anio}, before interest payments on the debt`],
+        "f-recaudacion": [pct(GRT.iva), `of national tax revenue in the 12 months through ${per(GRT.doce_hasta)} came from the value-added tax (VAT)`],
+        "f-deuda": [pct(GBD.pct), `of GDP was the central government's gross debt as of ${per(GBD.fecha)}`, `of GDP as of ${per(GBD.fecha)}`],
+        "f-empleo-publico": [n1(GBC.cada_1000), `filled positions per 1,000 residents in provincial administrations in ${GBC.anio}`,
+          "provincial positions per 1,000 residents, all 24 jurisdictions"],
+        "f-coparticipacion": [`${n2(CPA.pais_hab / 1e6)} million pesos`, `per resident went to the provinces and Buenos Aires City in ${CPA.anio} ` +
+          `through federal revenue sharing and other national taxes shared by law` + sinAt(Object.keys(CPA.atrasadas)),
+          Object.keys(CPA.atrasadas).length ? "per resident, average of the jurisdictions with data" : "per resident, national average"],
+        "f-deuda-provincias": [pesosDeuda(DPR.pais_hab), `per resident was the debt of the provinces and Buenos Aires City as of ` +
+          `${per(DPR.fecha_txt)}` + sinAt(DPR.faltan), DPR.faltan.length ? "of debt per resident, average of the jurisdictions with data" :
+          "of debt per resident, national average"],
+        "f-impuestos-provinciales": [`${n0(GBP.pais)} pesos`, `per resident was what the provinces and Buenos Aires City collected in their ` +
+          `own taxes in ${GBP.anio}` + sinAt(GBP.faltan), GBP.faltan.length ? "per resident, average of the jurisdictions with data" :
+          "per resident, national average"],
+        "f-fiscal": [pct(FZ.mediana), `was the median share of revenue that the provinces and Buenos Aires City collected on their own in ` +
+          `${FZ.anio}` + sinAt(Object.keys(FZ.atrasadas)) + `: half were below it and half above`],
+      };
+    })(),
+    // Sector externo (etapa 2)
+    ...(() => {
+      const SX = R.externo, VK = SX.valor_kilo, B = SX.balanza, BY = B.ytd_anio > B.anio, BS = BY ? B.ytd_saldo : B.saldo,
+        BP = BY ? `from January through ${mes(B.ytd_mes)} ${B.ytd_anio}` : `in ${B.anio}`;
+      const P = n => EN.art(EN.val(n)), low = s => s.charAt(0).toLowerCase() + s.slice(1), usd = v => `US$${n0(v)} million`;
+      const saldoEn = v => v >= 0 ? `a surplus of ${usd(v)}` : `a deficit of ${usd(-v)}`;
+      const H = SX.socios_hist, s = H.importa.reduce((m, x) => x.p1 - x.p0 > m.p1 - m.p0 ? x : m), CC = SX.cuenta_corriente;
+      const fR = per(fLarga(SX.reservas.fecha)), cx = low(EN.val(SX.complejos.top[0].n));
+      return {
+        "f-exporta-rubros": [`US$${n1(SX.rubros.total / 1000)} billion`, `in goods exported by Argentina in ${SX.rubros.anio}`,
+          `in goods exports in ${SX.rubros.anio}`],
+        "f-complejos": [pct(SX.complejos.top[0].pct), `of exports in ${per(SX.complejos.periodo)} came from the ${cx}, the largest`,
+          `from the ${cx}, the largest`],
+        "f-destinos": [pct(SX.destinos.top[0].pct), `of exports in ${per(SX.destinos.periodo)} went to ${P(SX.destinos.top[0].n)}, the top ` +
+          `destination country`, `to ${P(SX.destinos.top[0].n)}, the top destination country`],
+        "f-exporta-provincias": [pct(SX.provincias.top3_pct), `of the country's exports in ${SX.provincias.anio} came from ` +
+          `${EN.lista(SX.provincias.top3.map(nom))}`, `of the country's exports came from ${EN.lista(SX.provincias.top3.map(nom))}`],
+        "f-balanza": [usd(Math.abs(BS)), `trade ${BS >= 0 ? "surplus" : "deficit"} ${BP}` + (BY ? `, compared with ` +
+          `${saldoEn(B.ytd_saldo_ant)} in the same months a year earlier` : ""), `trade ${BS >= 0 ? "surplus" : "deficit"} ${BP}`],
+        "f-importaciones": [`US$${n1(SX.importaciones.total / 1000)} billion`, `in goods imported by Argentina in ${SX.importaciones.anio}`,
+          `in goods imports in ${SX.importaciones.anio}`],
+        "f-socios": [usd(Math.abs(SX.socios.def[1])), `trade deficit with ${P(SX.socios.def[0])} from ${per(SX.socios.desde)} through ` +
+          `${per(SX.socios.hasta)}, the largest among the ${SX.socios.n} countries with the most trade`, `deficit with ` +
+          `${P(SX.socios.def[0])}, the largest among the main partners`],
+        "f-valor-kilo": [`US$${n2(VK.expo)}`, `was the value of an exported kilogram in ${VK.anio}, according to INDEC (National Institute of ` +
+          `Statistics and Censuses)`, `per exported kilogram in ${VK.anio}`],
+        "f-socios-hist": [pct(s.p1), `of Argentina's imports in ${H.anio} came from ${P(s.lab)}, compared with ${pct(s.p0)} in ${H.desde}`,
+          `of imports came from ${P(s.lab)} in ${H.anio}`],
+        "f-origen": [pct(SX.origen.top[0].pct), `of imports from ${per(SX.origen.periodo)} came from ${P(SX.origen.top[0].n)}, the top source`,
+          `from ${P(SX.origen.top[0].n)}, the top source`],
+        "f-cuenta-corriente": [usd(Math.abs(CC.total)), `current account ${CC.total < 0 ? "deficit" : "surplus"} in ${CC.anio}: counting goods, ` +
+          `services, income and transfers, ${CC.total < 0 ? "more dollars left the country than came in" : "more dollars came into the country " +
+          "than left"}`, `${CC.total < 0 ? "deficit" : "surplus"} in ${CC.anio}`],
+        "f-reservas-bcra": [`US$${n1(SX.reservas.valor / 1000)} billion`, `in gross reserves held by the Central Bank on ${fR}`, `on ${fR}`],
+      };
+    })(),
+    // Turismo (etapa 2)
+    "f-receptivo": [n1(R.turismo.turistas / 1e6), `million nonresident tourists arrived in Argentina in ${R.turismo.anio}`,
+      `million in ${R.turismo.anio}, through all border crossings`],
+    "f-hoteles": [n1(R.turismo.eoh_total), `million travelers stayed in hotels and other lodging establishments in ${R.turismo.eoh_anio}`,
+      `million in ${R.turismo.eoh_anio}, in the surveyed towns`],
+    "f-eti": [n1(R.turismo.eti_pc_top_v), `tourists from abroad per 1,000 residents visited ${nom(R.turismo.eti_pc_top)} in ` +
+      `${R.turismo.eti_anio}, the highest rate of any jurisdiction, among those who left the country through Ezeiza or Aeroparque`,
+      `tourists per 1,000 residents visited ${nom(R.turismo.eti_pc_top)}, the highest rate of any jurisdiction`],
+    // Precios y actividad (etapa 2)
+    ...(() => {
+      const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,
+        ESR = E.salarios, EMA = E.actividad, ESU = E.super, low = s => s.charAt(0).toLowerCase() + s.slice(1);
+      return {
+        "f-mayoristas": [pct(EMY.ia_ipim), `rise in wholesale prices in the 12 months through ${per(EMY.mes)}, according to INDEC`,
+          `in the 12 months through ${per(EMY.mes)}`],
+        "f-inflacion-rubros": [pct(EIP.div_max[1]), `rise in the prices of ${low(EN.val(EIP.div_max[0]))} in the 12 months through ${per(EIP.mes)}, ` +
+          `the category that rose the most`, `${low(EN.val(EIP.div_max[0]))}, the category that rose the most`],
+        "f-salario-minimo": [pct(ESM.pct), `is the share of a four-person Greater Buenos Aires household's total basic basket that the minimum wage ` +
+          `covered in ${per(ESM.mes)}`, `of a four-person household's total basic basket, covered by the minimum wage in ${per(ESM.mes)}`],
+        "f-canastas": [`${n0(ECB.cbt_hogar)} pesos`, `a month was what a four-person household in Greater Buenos Aires needed in ${per(ECB.mes)} to ` +
+          `stay above the poverty line`, `a month, the total basic basket of a four-person household in Greater Buenos Aires in ${per(ECB.mes)}`],
+        "f-industria": [pct(Math.abs(IND.ia)), `${IND.ia < 0 ? "drop" : "rise"} in manufacturing output in ${per(IND.mes)} from ${per(IND.mes_ant)}, ` +
+          `according to INDEC`, `${IND.ia < 0 ? "drop" : "rise"} in manufacturing output in ${per(IND.mes)} from ${per(IND.mes_ant)}`],
+        "f-crianza": [`${n0(ECR.edades.at(-1).tot)} pesos`, `a month was the cost of raising a child ages 6 to 12 in ${per(ECR.mes)}, according to ` +
+          `INDEC's child-rearing basket`, `a month, the child-rearing basket for ages 6 to 12 in ${per(ECR.mes)}`],
+        "f-salario-real": [pct(Math.abs(ESR.real_priv)), `${ESR.real_priv < 0 ? "drop" : "rise"} in registered private-sector wages in the 12 months ` +
+          `through ${per(ESR.mes)}, adjusted for inflation`, `${ESR.real_priv < 0 ? "drop" : "rise"} in registered private-sector wages in the ` +
+          `12 months through ${per(ESR.mes)}, adjusted for inflation`],
+        "f-emae": [pct(Math.abs(EMA.interanual)), `${EMA.interanual < 0 ? "drop" : "rise"} in economic activity in ${per(EMA.mes)} from ` +
+          `${per(EMA.mes_ant)}, according to INDEC`, `${EMA.interanual < 0 ? "drop" : "rise"} in ${per(EMA.mes)} from ${per(EMA.mes_ant)}`],
+        // la del BCRA: el primer dólar de la lista o, si no es un dólar, el plazo fijo a 30 días (BCR_INI y BCR_PF en datina.js)
+        ...(() => {
+          const VS = R.externo.bcra.variables, INI = VS[0], PF = VS.find(x => x.id === 12) || VS[0];
+          const fecha = f => `${mes(+f.slice(3, 5))} ${+f.slice(0, 2)}, ${f.slice(6)}`;
+          return {"f-bcra": INI.t === "dolar"
+            ? [`${n0(INI.v)} pesos`, `was the price of one US dollar (${low(EN.val(INI.n))}) on ${fecha(INI.f)}, according to the Central Bank`,
+              `per dollar (${low(EN.val(INI.n))}), ${fecha(INI.f)}`]
+            : [pct(PF.v), `nominal annual rate paid on average by 30-day fixed-term deposits on ${fecha(PF.f)}`,
+              `nominal annual rate on 30-day fixed-term deposits, ${fecha(PF.f)}`]};
+        })(),
+        "f-supermercados": [pct(Math.abs(ESU.prov.pais)), `${ESU.prov.pais < 0 ? "drop" : "rise"} in supermarket sales nationwide, adjusted for each ` +
+          `region's inflation, in the 12 months through ${per(ESU.mes)} from the previous 12`, `${ESU.prov.pais < 0 ? "drop" : "rise"} in ` +
+          `sales nationwide in the 12 months through ${per(ESU.mes)}`],
+      };
+    })(),
+    // Pobreza y hogares (etapa 2)
+    ...(() => {
+      const PZA = R.pobreza_aglomerados, PNZ = R.pobreza_ninez, TF = R.telefonia, TVP = R.tv_paga, IA = R.ingresos_aglomerados,
+        PIN = R.pensiones_invalidez, AU = R.auh;
+      return {
+        "f-pobreza-aglomerados": [pct(PZA.reg_max[1]), `of people in the urban areas of ${EN.reg(PZA.reg_max[0])} lived below the poverty line in ` +
+          `${per(PZA.semestre)}, the highest share of any region`, `of people in the urban areas of ${EN.reg(PZA.reg_max[0])}, the highest of ` +
+          `any region, ${per(PZA.semestre)}`],
+        "f-pobreza-ninez": [pct(PNZ.p0_17), `of people ages 0 to 17 in the 31 urban areas lived in poor households in ${per(PNZ.fin)}`,
+          `of children, in poor households in ${per(PNZ.fin)}`],
+        "f-tv-paga": [n1(TVP.pais), `subscription TV accounts per 100 households nationwide in ${per(TVP.trim)}`,
+          `subscription TV accounts per 100 households, ${per(TVP.trim, true)}`],
+        "f-telefonia": [n1(TF.pais), `fixed telephone lines per 100 households nationwide in ${per(TF.trim)}`,
+          `fixed telephone lines per 100 households, ${per(TF.trim, true)}`],
+        ...(IA ? {"f-ingresos-aglomerados": [`${n0(Math.round(IA.ipcf.pais / 1000) * 1000)} pesos`, `a month per household member was the median ` +
+          `income in the 31 urban areas in ${per(IA.trimestres)}, in ${per(IA.trimestre, true)} pesos`, `a month per household member, median ` +
+          `for the 31 urban areas, in ${per(IA.trimestre, true)} pesos`]} : {}),
+        ...(PIN ? {"f-pensiones-invalidez": [n1(PIN.pais_cada_1000), `non-contributory disability pensions per 1,000 residents nationwide in ` +
+          `${mes(PIN.prov_mes)} ${PIN.prov_anio}`, "disability pensions per 1,000 residents nationwide"]} : {}),
+        ...(AU ? {"f-auh": [n1(AU.pais_100), `children received the Universal Child Allowance (AUH) per 100 people under 18 nationwide in ` +
+          `${mes(AU.mes)} ${AU.anio}`, "per 100 people under 18 nationwide"]} : {}),
+        "f-censo": [pct(nv.censo.cloaca), "of households had a toilet draining to the public sewer system in the 2022 census",
+          "of households nationwide had a sewer connection"],
+        "f-internet": [n1(nv.in_pais), `fixed internet connections per 100 households nationwide in ${per(nv.in_trim)}`,
+          "fixed internet connections per 100 households nationwide"],
+      };
+    })(),
     "f-jueces-federales": [pct(R.justicia.federal.pct_sin_titular), `of federal judgeships had no permanent judge in ${per(R.justicia.federal.fecha)}`,
       "of federal judgeships, without a permanent judge"],
     "f-combustibles": [`${n0(R.combustibles.nafta)} pesos`, `a liter was the median price of regular gasoline at the pump in ${per(R.combustibles.mes)}`,
@@ -52,16 +302,184 @@ EN.anotar("INDP", () => {
     "f-salarios|salario": {lab: "Registered private-sector salary", det: `gross pesos a month, average of registered private-sector employees, ${per(SA.mes)}`},
     "f-exportaciones|usd_por_habitante": {lab: "Exports", det: `US dollars per resident of goods produced in the province and exported, ${nv.ex_anio}`},
     ...(DS ? {"f-desempleo|cada_1000_habitantes": {lab: "Unemployment insurance", det: `beneficiaries per 1,000 residents, ${mes(DS.prov_mes)} ${DS.prov_anio}`}} : {}),
+    // Población (etapa 2). La medida de la maternidad adolescente lleva el año del dato ("pct_2024")
+    [`f-adolescentes|pct_${R.nacimientos.anio_ult}`]: {lab: "Teenage motherhood", det: `% of ${R.nacimientos.anio_ult} births to mothers under 20`},
+    "f-poblacion-proy|var_pct": {lab: "Population growth", det: `projected population change between ${R.poblacion_proy.anio} and ${R.poblacion_proy.anio_fin}`},
+    // Migraciones (etapa 2)
+    "f-nacidos-otro-pais|pct_otro_pais": {lab: "Born in another country", det: "% of the population in private households, 2022 census"},
+    "f-migracion-interna|pct_otra_provincia": {lab: "Born in another province", det: "% of the population in private households, 2022 census"},
+    // Salud (etapa 2)
+    "f-causas-muerte|tasa_total": {lab: "Age-adjusted mortality", det: `deaths per 100,000 residents a year, adjusted for the population's ` +
+      `age structure, average for ${R.causas_muerte.desde} to ${R.causas_muerte.hasta}`},
+    "f-cobertura|sin_cobertura": {lab: "No health coverage", det: "% of people without health insurance or a government health plan, 2022 census"},
+    "f-vacunas|dosis1": {lab: "MMR vaccine", det: `% of 1-year-olds given the first dose, ${R.vacunas.anio}`},
+    // Educación (etapa 2)
+    "f-escolarizacion|tasa_final": {lab: "Secondary school enrollment", det: `% of teenagers of secondary school age attending that level ` +
+      `(net rate), ${R.escolarizacion.fin}`},
+    "f-aprender|len_logra": {lab: "6th-grade language (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level, ${R.aprender.anio}`},
+    "f-salario-docente|bruto": {lab: "Primary school teacher salary", det: `gross pesos a month, with 10 years of seniority on a half-day ` +
+      `schedule, ${per(R.docentes.trim)}`},
+    "f-inversion-educativa|gasto_por_alumno": {lab: "Education investment per student", det: `pesos per public school student, ${R.inversion_edu.anio}`},
+    // Pobreza y hogares (etapa 2)
+    "f-censo|cloaca": {lab: "Sewer connection", det: "% of households with a toilet draining to the public sewer system, 2022 census"},
+    "f-censo|internet": {lab: "Internet at home", det: "% of households with internet at home, 2022 census"},
+    "f-pobreza-aglomerados|pobreza": {lab: "Poverty", det: `% of people below the poverty line in the province's urban areas, ` +
+      `${per(R.pobreza_aglomerados.semestre, true)}`},
+    ...(R.pensiones_invalidez ? {"f-pensiones-invalidez|cada_1000": {lab: "Disability pensions", det: `non-contributory disability pensions per ` +
+      `1,000 residents, ${mes(R.pensiones_invalidez.prov_mes)} ${R.pensiones_invalidez.prov_anio}`}} : {}),
+    ...(R.auh ? {"f-auh|cada_100_menores": {lab: "Universal Child Allowance", det: `children with the AUH per 100 people under 18, ` +
+      `${mes(R.auh.mes)} ${R.auh.anio}`}} : {}),
+    // Construcción (etapa 2)
+    "f-vivienda|pct_alquila": {lab: "Households that rent", det: "% of households, 2022 census"},
+    "f-obra-publica|total_hab": {lab: "National public works", det: `pesos per resident in projects with a province assigned, ${R.construccion.op_ult}`},
+    "f-empleo-construccion|construccion_cada_1000": {lab: "Registered employment in construction", det: `private-sector employees per 1,000 ` +
+      `residents, ${per(R.construccion.emp_trim, true)}`},
+    // Cuentas públicas (etapa 2)
+    "f-fiscal|autonomia": {lab: "Own-source revenue", det: `% of the province's total revenue, ${R.fiscal.anio}. The national figure adds up ` +
+      `the accounts of all the provinces and Buenos Aires City${R.fiscal.pais_sin.length ? `, not counting ${EN.lista(R.fiscal.pais_sin.map(nom))}` : ""}`},
+    "f-empleo-publico|cada_1000": {lab: "Provincial administration positions", det: `positions per 1,000 residents, excluding municipalities and ` +
+      `provincial companies, ${R.gobierno.empleo.anio}`},
+    "f-impuestos-provinciales|por_habitante": {lab: "Provincial taxes", det: `pesos collected per resident, ${R.gobierno.provincial.anio}`},
+    // Turismo (etapa 2)
+    "f-eti|cada_1000": {lab: "Foreign tourists", det: `tourists who visited the province per 1,000 residents, among those who left the country ` +
+      `through Ezeiza or Aeroparque, ${R.turismo.eti_anio}`},
+    // Precios y actividad (etapa 2)
+    "f-supermercados|var_12m": {lab: "Supermarket sales", det: `change adjusted for inflation, in the 12 months through ${per(R.economia.super.mes)}`},
     // los de la tarjeta del mapa de la portada (paso 5)
     "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
     "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
     "f-aprender|mat_logra": {lab: "6th-grade math (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level in Argentina's national assessment, ${R.aprender.anio}`},
   };
 });
+// las tarjetas extra de "En cifras" (EXTRA en datina.js): [ficha a la que lleva, cifra, texto, y true si es la versión del país de un indicador provincial]
+EN.anotar("EXTRA", () => {
+  const nac = R.nacimientos, PI = R.piramide, EV = R.envejecimiento, JU = R.jubilaciones;
+  return {
+    "x-nacimientos": ["f-nacimientos", n0(nac.n_ult), `births were registered in ${nac.anio_ult}, ${pct(Math.abs(nac.caida))} fewer than in ${nac.anio_pico}`],
+    "x-edad-mediana": ["f-piramide", `${PI.edad_mediana_hoy} years`, `is the median age of the population in ${PI.anio}. By ${PI.anio_fin}, it will be ` +
+      `${PI.edad_mediana_fin}, according to INDEC projections`],
+    "x-vejez": ["f-envejecimiento", n1(EV.hoy), `people 65 and older per 100 people ages 15 to 64 in ${EV.anio}. By ${EV.anio_fin}, there will be ${n1(EV.fin)}`],
+    "x-primer-pais": ["f-nacidos-otro-pais", pct(R.migraciones.censo.paises[0][2]), "of people born abroad who were living in Argentina in 2022 " +
+      `had been born in ${EN.art(EN.val(R.migraciones.censo.paises[0][0]))}`],
+    // Salud (etapa 2)
+    "x-ev-brecha": ["f-esperanza", `${n1(R.nuevos.ev_m - R.nuevos.ev_v)} years`, `is how much longer women's life expectancy at birth was ` +
+      `than men's: ${n1(R.nuevos.ev_m)} versus ${n1(R.nuevos.ev_v)} years in ${R.nuevos.ev_anio}`],
+    "x-mi-reducibles": ["f-causas-infantiles", pct(R.mi_causas.reducibles.neonatal), `of deaths of babies under 28 days old in ` +
+      `${R.mi_causas.reducibles.anio} were reducible with timely prevention, diagnosis or treatment`],
+    "x-mi-inicio": ["f-mortalidad", n1(R.mortalidad.tasa_inicio), `deaths of children under 1 per 1,000 live births in ${R.mortalidad.anio_inicio}. ` +
+      `In ${R.mortalidad.anio}, ${n1(R.mortalidad.tasa)}`],
+    // Educación (etapa 2)
+    "x-aprender-len": ["f-aprender", pct(R.aprender.len), `of 6th-grade students reached a satisfactory or advanced level in language in ` +
+      `Aprender ${R.aprender.anio}`, true],
+    "x-aprender-debajo": ["f-aprender", pct(R.aprender.mat_debajo), `of 6th-grade students scored below the basic level in math in Aprender ` +
+      `${R.aprender.anio}`],
+    // Construcción (etapa 2)
+    "x-construccion-ytd": ["f-isac", pct(Math.abs(R.construccion.isac_ytd.var)), `${R.construccion.isac_ytd.var < 0 ? "drop" : "rise"} in ` +
+      `construction activity from January through ${mes(R.construccion.isac_ytd.mes)} ${R.construccion.isac_ytd.anio}, compared with the same ` +
+      `months a year earlier`],
+    "x-viviendas-construccion": ["f-vivienda", n0(R.construccion.viv_abs.en_construccion), `homes were under construction on the day of the 2022 ` +
+      `census, ${n1(R.construccion.viv.construccion_cada_1000)} per 1,000 homes`],
+    "x-ocupados-construccion": ["f-empleo-construccion", pct(R.construccion.viv.pct_ocupados_construccion), `of employed people worked in ` +
+      `construction in the 2022 census, registered or not`],
+    // Empresas (etapa 2)
+    "x-emp-top": ["f-empresas", n1(R.empresas.top_v), `private companies with employees per 1,000 residents in ${nom(R.empresas.top)} in ` +
+      `${R.empresas.anio}, the most of any jurisdiction. ${nom(R.empresas.low)} had ${n1(R.empresas.low_v)}`],
+    "x-emp-saldo": ["f-dinamica-empresas", `${R.empresas.positivas} of 24`, `jurisdictions had more companies open than close in ` +
+      `${R.empresas.ult}. Nationwide, ${n1(R.empresas.te)} opened and ${n1(R.empresas.ts)} closed for every 100 active companies`],
+    "x-emp-negativos": ["f-dinamica-empresas", n0(R.empresas.anios_negativos), `${R.empresas.anios_negativos === 1 ? "year" : "years"} with more ` +
+      `closures than openings since ${R.empresas.ini}` + (R.empresas.ultimos_negativos.length ? `, including ${EN.lista(R.empresas.ultimos_negativos.map(String))}` : "")],
+    // Turismo (etapa 2)
+    "x-turistas-doce": ["f-receptivo", pct(Math.abs(R.turismo.doce_var)), `${R.turismo.doce_var < 0 ? "fewer" : "more"} nonresident tourists ` +
+      `arrived in the 12 months through ${per(R.turismo.doce_hasta)} than in the previous 12 months` +
+      `${R.turismo.provisorio ? ". The figures are provisional" : ""}`],
+    "x-hoteles-nr": ["f-hoteles", pct(R.turismo.eoh_nr_pct), `of the travelers staying in hotels and other lodging establishments in ` +
+      `${R.turismo.eoh_anio} did not live in Argentina`],
+    // Precios y actividad (etapa 2)
+    "x-inflacion-mes": ["f-inflacion", pct(R.economia.ipc.mensual), `rise in consumer prices in ${per(R.economia.ipc.mes)} from the previous ` +
+      `month, according to INDEC`],
+    // Pobreza y hogares (etapa 2)
+    "x-indigencia": ["f-pobreza", pct(R.pobreza.ind), `of people in the 31 urban areas lived below the extreme poverty line in ${per(R.pobreza.sem)}`],
+    "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors to the pension system for each retirement or survivor benefit paid by ANSES, the national social security agency, in ` +
+      `${JU.mes ? mes(JU.mes) + " " : ""}${JU.anio}. ` +
+      `In ${JU.max_anio}, there were ${n2(JU.max)}`],
+  };
+});
 // el título del minigráfico de cada tarjeta de "En cifras" (SERIE_CIFRA en datina.js)
 EN.anotar("SERIE_CIFRA", () => ({
+  "x-nacimientos": "Births per year",
+  "f-adolescentes": "Births to mothers under 20 per 100 births, by year",
+  "f-poblacion-proy": `Projected population change between ${R.poblacion_proy.anio} and ${R.poblacion_proy.anio_fin}, %`,
+  "x-vejez": "People 65 and older per 100 people ages 15 to 64, INDEC projections",
+  "x-jubilaciones": "Contributors per ANSES retirement or survivor benefit, by year",
+  "f-nacidos-otro-pais": "People born in another country, % of the population, 2022",
+  "f-migracion-interna": "People born in another province, % of the population, 2022",
+  "f-migracion-historia": "People born in another country, % of the population in each census",
+  "f-radicaciones": "Residence permits granted per year",
+  "f-argentinos-exterior": "People born in Argentina living in another country",
+  "f-extranjeros": "People born in another country with an Argentine ID card, per 100 residents",
   "f-salarios": `Average gross monthly salary, pesos, ${per(R.salarios.mes)}`,
   "f-empleo": "Registered private-sector employees per 100 residents",
   "f-exportaciones": "US dollars exported per resident",
+  // Salud (etapa 2)
+  "f-esperanza": `Life expectancy at birth, years, ${R.nuevos.ev_anio}`,
+  "f-transito": `Traffic deaths per 100,000 residents a year, ${R.transito.desde} to ${R.transito.hasta}`,
+  "f-causas-muerte": `Deaths per 100,000 residents a year, age-adjusted, ${R.causas_muerte.desde} to ${R.causas_muerte.hasta}`,
+  "x-ev-brecha": `Years by which women's life expectancy exceeds men's, ${R.nuevos.ev_anio}`,
+  "f-mortalidad": `Infant mortality per 1,000 live births, average for ${per(R.mortalidad.tri_act)}`,
+  // Educación (etapa 2)
+  "f-salario-docente": `Gross monthly salary of a primary school teacher, pesos, ${per(R.docentes.trim)}`,
+  "f-inversion-educativa": `Investment per public school student, pesos in ${R.inversion_edu.anio}`,
+  "f-aprender": `6th-grade math: % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
+  "x-aprender-len": `6th-grade language: % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
+  "x-aprender-debajo": `6th-grade math: % below the basic level, Aprender ${R.aprender.anio}`,
+  "f-escolarizacion": `Secondary school enrollment, %, ${R.escolarizacion.fin}`,
+  "f-pisa": "Argentina's PISA math score, by round (without 2015, which is not comparable)",
+  // Construcción (etapa 2)
+  "f-isac": "Construction activity, annual average, index 2004 = 100",
+  "x-construccion-ytd": "Construction activity, annual average, index 2004 = 100",
+  "f-empleo-construccion": "Registered construction employees per 1,000 residents",
+  "x-ocupados-construccion": "People employed in construction, % of employed people, 2022 census",
+  "f-costo": "Construction cost divided by consumer prices, December of each year and the latest month",
+  "f-vivienda": "Households that rent, %, 2022 census",
+  "x-viviendas-construccion": "Homes under construction per 1,000 homes, 2022 census",
+  // Empresas (etapa 2)
+  "f-empresas": "Private companies with employees per 1,000 residents",
+  "x-emp-top": "Private companies with employees per 1,000 residents",
+  "f-dinamica-empresas": "Net change in companies per year: entry rate minus exit rate",
+  "x-emp-saldo": "Net change in companies per year: entry rate minus exit rate",
+  "x-emp-negativos": "Net change in companies per year: entry rate minus exit rate",
+  // Cuentas públicas (etapa 2)
+  "f-cuentas-nacion": "National public sector primary balance, % of GDP",
+  "f-deuda": "Central government gross debt, % of GDP",
+  "f-empleo-publico": `Provincial administration positions per 1,000 residents, ${R.gobierno.empleo.anio}`,
+  "f-impuestos-provinciales": `Provincial taxes, pesos per resident, ${R.gobierno.provincial.anio}`,
+  "f-fiscal": "Own-source revenue, % of each province's revenue",
+  // Sector externo (etapa 2)
+  "f-exporta-rubros": "Goods exports per year, billions of dollars",
+  "f-balanza": "Goods trade balance per year, millions of dollars",
+  "f-importaciones": "Goods imports per year, billions of dollars",
+  "f-cuenta-corriente": "Current account balance per year, millions of dollars",
+  "f-reservas-bcra": "Central Bank reserves, billions of dollars, December of each year and the latest month",
+  "f-exporta-provincias": `Exports by province of origin, millions of dollars, ${R.externo.provincias.anio}`,
+  // Turismo (etapa 2)
+  "f-receptivo": "Nonresident tourists per year, millions",
+  "x-turistas-doce": "Nonresident tourists per year, millions",
+  "f-hoteles": "Travelers in hotels and other lodging establishments per year, millions",
+  "x-hoteles-nr": "Hotel travelers who do not live in Argentina, % of the total",
+  "f-eti": "Tourists from abroad per 1,000 residents",
+  // Precios y actividad (etapa 2)
+  "f-inflacion": "Inflation over 12 months, month by month",
+  "x-inflacion-mes": "Inflation each month",
+  "f-salario-minimo": "Minimum wage, % of the total basic basket of a four-person household in Greater Buenos Aires",
+  "f-canastas": "Total basic basket of a four-person household in Greater Buenos Aires, pesos",
+  "f-salario-real": "Registered private-sector wages adjusted for inflation, change over 12 months",
+  "f-emae": "Economic activity, change from the same month a year earlier",
+  "f-supermercados": "Supermarket sales, change from the same month a year earlier",
+  // Pobreza y hogares (etapa 2)
+  "f-pobreza-ninez": "Poverty among people ages 0 to 17 in the 31 urban areas, by half-year",
+  "f-pobreza": "Poverty in the 31 urban areas, by half-year",
+  "x-indigencia": "Extreme poverty in the 31 urban areas, by half-year",
+  "f-censo": "Households with a sewer connection, %, 2022 census",
+  "f-internet": "Fixed internet connections per 100 households",
 }));
 })();
