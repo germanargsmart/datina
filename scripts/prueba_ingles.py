@@ -29,7 +29,11 @@ PROHIBIDAS = ["delve", "landscape", "tapestry", "crucial", "pivotal", "robust", 
               "realm", "multifaceted", "navigate", "key role", "in today's", "it's worth noting", "this chart shows"]
 # regla 6: términos fijos. Cada uno: (expresión, qué se usa en su lugar)
 GLOSARIO = [(r"\bCABA\b", "Buenos Aires City"), (r"\btwelve months\b", "12 months"), (r"\breal (change|salary|wages?)\b", "adjusted for inflation"),
-            (r"\bcuriosities\b", "Odd facts"), (r"—", "sin raya larga"), (r"\bH[12] \d{4}\b", "January through June / July through December")]
+            (r"\bcuriosities\b", "Odd facts"), (r"—", "sin raya larga"), (r"\bH[12] \d{4}\b", "January through June / July through December"),
+            # decisión del autor del 29 de noviembre de 2026
+            (r"\bFalklands?\b", "Malvinas Islands"),
+            # "transferencias no automáticas", nunca "discrecionales" (.claude/rules/redaccion.md): revisión del editor del 1 de diciembre de 2026
+            (r"\bdiscretionary transfers?\b", "non-automatic transfers")]
 
 
 def resumen():
@@ -48,6 +52,8 @@ def periodos(problemas):
         elif isinstance(v, str) and ingles._CON_PERIODO.search(v):
             vals.add(v)
     mirar(resumen())
+    # las formas que el resumen de hoy puede no traer: el año de una ficha con jurisdicciones atrasadas (Cuentas públicas, etapa 2)
+    vals |= {"2025 (La Pampa, 2024)", "2025 (CABA, 2024, Buenos Aires, 2023)"}
     py = {}
     for v in sorted(vals):
         for c in (False, True):

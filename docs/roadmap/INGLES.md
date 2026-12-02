@@ -43,7 +43,7 @@ Las mismas ideas de `.claude/rules/redaccion.md`, pasadas al inglés. Van en una
 3. **Títulos en pregunta concreta**, con mayúscula solo al comienzo: "Where do registered private-sector jobs pay the most?". Nunca "Discover", "Explore" ni "Uncover".
 4. **Números y fechas**: `1,234.5`, `7.5%`, "4,094,579 pesos", "July 2026", "the second quarter of 2026" en el texto y "Q2 2026" en rótulos, cuadros y descripciones largas, para no repetir "quarter". "The four quarters through Q2 2026" (en Estados Unidos, *through* y no *to*). Desde 10, siempre en números ("12 months", nunca "twelve months"). Los salarios dicen que son por mes ("a month", "monthly"): en inglés, *salary* se lee como anual. "Adjusted for inflation", no "real".
 5. **Los menús**: Historias es *Stories* y Artículos, *Articles*, para que el menú no se nombre a sí mismo. Con la revisión del editor: Curiosidades, *Odd facts* (*curiosities* es un falso amigo). Departamentos, *Departments (counties)*. Justicia, *Justice*. Sector externo, *External sector* (*Trade* deja afuera la balanza de pagos y las reservas, y se confunde con *Trade routes*). Ordenar las 24, *Rank the 24 jurisdictions*. Cómo se hace, *How we make it*. Las migas, `aria-label="Breadcrumb"`.
-6. **Términos fijos** (glosario, como `TERMINOS`): CABA es *Buenos Aires City*. La provincia de Buenos Aires es *Buenos Aires Province* donde puede confundirse, y siempre en las listas y los gráficos de las 24, que llevan también a CABA. En los rótulos cortos, *Greater BA suburbs*. Aglomerados: *urban areas*. Partidos del Gran Buenos Aires: *Greater Buenos Aires suburbs*. Asalariados registrados: *registered employees*. Desocupación: *unemployment*. Las 24 jurisdicciones: *the 24 jurisdictions*. INDEC, EPH, SIPA y ANSES quedan con su sigla y su nombre en inglés la primera vez en cada ficha, que se puede leer sola (INDEC, *National Institute of Statistics and Censuses*. SIPA, *Integrated Argentine Pension System*, y en el texto, siempre *social security registry*, con un solo nombre). Aguinaldo (*a mandatory bonus of half a month's pay*) y coparticipación (*Argentina's federal revenue sharing*), con su explicación la primera vez en cada ficha.
+6. **Términos fijos** (glosario, como `TERMINOS`): CABA es *Buenos Aires City*. La provincia de Buenos Aires es *Buenos Aires Province* donde puede confundirse, y siempre en las listas y los gráficos de las 24, que llevan también a CABA. En los rótulos cortos, *Greater BA suburbs*. Aglomerados: *urban areas*. Partidos del Gran Buenos Aires: *Greater Buenos Aires suburbs*. Asalariados registrados: *registered employees*. Desocupación: *unemployment*. Las 24 jurisdicciones: *the 24 jurisdictions*. INDEC, EPH, SIPA y ANSES quedan con su sigla y su nombre en inglés la primera vez en cada ficha, que se puede leer sola (INDEC, *National Institute of Statistics and Censuses*. SIPA, *Integrated Argentine Pension System*, y en el texto, siempre *social security registry*, con un solo nombre). Aguinaldo (*a mandatory bonus of half a month's pay*) y coparticipación (*Argentina's federal revenue sharing*), con su explicación la primera vez en cada ficha. Cuentas públicas (1 de diciembre de 2026): resultado financiero, *overall balance*, y resultado primario, *primary balance*. Recursos propios: *own-source revenue*. Ingresos brutos: *gross receipts tax*. Cargos: *positions*. Transferencias no automáticas: *non-automatic transfers*, nunca *discretionary*, que es la palabra que el castellano no usa (la prueba del inglés la frena). Secretaría de Hacienda: *Secretariat of the Treasury*. ARCA: *the federal tax and customs agency (ARCA)*. Los dólares, *US$474,198 million*. Los máximos de una serie, *From 2016 through 2025, the highest…* (no *Since 2016, the highest… was*). Sector externo y Turismo: *manufactures of agricultural origin* y *of industrial origin* (en los rótulos cortos, *Agro-industry* e *Industry*), *tourists from abroad* (no *foreign tourists*: la encuesta cuenta a los que viven afuera, también argentinos), *when the peso is weak* para "cuando el dólar está caro", *National Migration Directorate* para la Dirección Nacional de Migraciones.
 7. **Correlación no es causalidad**, igual que en castellano: "Cómo leer un cruce" y "Límites de estos datos" tienen su versión.
 8. **Revisión**: la prueba controla las palabras prohibidas, que no quede castellano a la vista (salvo los nombres propios) y que cada cifra de la página en inglés sea la misma que la de la página en castellano.
 
@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay dos páginas en inglés, Trabajo y la portada.
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay trece páginas en inglés: la portada y los dos primeros grupos de temas, Personas y bienestar (Población, Migraciones, Salud, Educación y Pobreza y hogares) y Trabajo y economía (Trabajo, Precios y actividad, Sector privado, Construcción, Cuentas públicas, Sector externo y Turismo). La etapa 2 sigue con Estado y sociedad y Territorio y recursos.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -226,6 +226,110 @@ Lo que el mapa mostró que hay que cuidar:
 - **El botón con las banderas** es un cambio visual: va con capturas en 390 y 1440 y `prueba_320.mjs` antes de unirse (aunque con el interruptor apagado no se vea).
 
 Antes del PR: lo de "Plantilla, constructor, CSS o JS" y "Página o herramienta nueva" de `.claude/rules/pruebas.md`, dos armados seguidos con los mismos archivos, `/en/trabajo` sin ningún pedido fallido y el agente `editor-ingles` sobre los textos de verdad. Los dos arreglos del castellano que encontró el editor van en commits aparte y no frenan la etapa.
+
+## Etapa 2: las secciones (desde el 29 de noviembre de 2026)
+
+Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Personas y bienestar (Población, Migraciones, Salud, Educación y Pobreza y hogares), Trabajo y economía, Estado y sociedad, Territorio y recursos. El Diagnóstico educativo, que es una herramienta, va al final del grupo y se pregunta antes.
+
+**Población, la sección piloto (29 de noviembre de 2026)**: `sitio/en/poblacion` entera en inglés: ocho fichas, "Para entender los datos", "En cifras" con y sin provincia, la comparación con la OCDE de la natalidad y "Ver tabla" con los encabezados en inglés.
+
+**Cómo se pasa una sección** (lo que aprendió el piloto):
+
+1. `python scripts/ingles.py --pagina <página>` (con el sitio armado) da en JSON lo que le falta: las fichas, los textos de la página fuera de las fichas con su huella, "Para entender los datos" con sus huellas y las claves de cada ficha con su castellano.
+2. En `scripts/en/textos.json`:
+   - la página en `"paginas"`: título, descripción, fichas, las partes del resumen con períodos, la lista `"js"` y los textos;
+   - las fichas en `"fichas"`;
+   - el explicador en `"explicadores"`.
+3. En la parte castellana (`scripts/partes/<página>.js`), los rótulos, los cuadros y los textos que escribe un dibujo pasan a `const L = TXP.<página> = {...}`, sin cambiar el castellano. En inglés, `scripts/en/partes/<página>.js` da lo mismo con `EN.textos`, junto con las interpretaciones del núcleo (`EN.anotar("TX")`) y las notas de la parte (`EN.notas`).
+4. En `scripts/en/comun.js`, lo que leen varias páginas: las cifras destacadas (`CLAVE`), las tarjetas extra de "En cifras" (`EXTRA`), los indicadores por provincia (`INDP`) y los títulos de los minigráficos (`SERIE_CIFRA`). Cada una se suma a `"js_comun"`.
+5. Después, `python scripts/ingles.py --anotar`, y armar. El armado dice qué falta:
+   - las columnas y los valores de las tablas;
+   - un rótulo de la interfaz en `"ui"`;
+   - la OCDE en `"ocde"`.
+6. Para terminar, `node scripts/prueba_ingles_paginas.mjs <página>`, capturas de algunas fichas en 1440 y 390 píxeles, y el editor.
+
+**Lo que se sumó al mecanismo con el piloto**:
+
+- `ingles.py` reconoce las pestañas de una ficha (`tab.1`, `tab.2`...) y los enlaces de descarga de cada pestaña.
+- **`EXTRA`** (las tarjetas "x-" de "En cifras") tiene su gancho para el inglés y su control: `pintarCifras` frena si una tarjeta de la página no tiene inglés.
+- **Las pesas y la dispersión** pasan los nombres de los lugares al inglés, como las barras: CABA salía como "CABA". En el celular, las pesas usan el nombre corto ("Buenos Aires Prov."). El cuadro de las pesas ("Sin cambio", "Bajó", "País") pasa por `tr()`.
+- **`EN.fuerza`** da la palabra en inglés de la misma escala de `fuerza()`, que sigue siendo una sola.
+- **El control de TX** mira solo los párrafos con texto en TX: los que escribe solo un dibujo pasan por los textos de su parte.
+- **Una medida de `INDP` que lleva el año del dato** (`k:ADO_ULT`) se anota con el nombre de su constante, así su huella no cambia cada año.
+- **La prueba en Chrome** también busca las palabras de fuerza en castellano y acepta "de facto" y "de jure".
+- **La prueba en Chrome elige CABA** (`?prov=02`) y no Buenos Aires: un nombre que no pasa por `EN.nom` queda "CABA" y lo marca el control. Así se vio el título de la pirámide.
+- **En 390 píxeles se miran también las vistas que no se abren solas** (los botones, las pestañas y la OCDE): los ejes en miles van "600K" y "1.2M", como "600 mil".
+- **Visto en el castellano, no lo trae el inglés**: en 390 píxeles, la vista "En chicos" de los chicos de 5 a 14 años corta la cifra de la provincia de Buenos Aires ("−1.037.595") contra el borde derecho.
+
+**Migraciones (29 de noviembre de 2026)**: `sitio/en/migraciones` entera en inglés, con sus siete fichas, sus dos mapas por departamento, "En cifras" con y sin provincia y "Para entender los datos". Lo que se sumó:
+
+- **Países y nacionalidades en diccionarios separados**: los países van en `"valores"` y las nacionalidades en `"nacionalidades"` (nuevo), porque "China" es un país en una tabla y una nacionalidad en otra. `EN.celda` y el control de tablas de `ingles.py` usan `"nacionalidades"` para la columna `nacionalidad`. En una oración, `EN.art` pone el artículo ("the United States").
+- **Las interpretaciones del núcleo que están en `LEAD`** se reemplazan con `EN.anotar("LEAD")`: TX las toma de ahí, así que no hace falta repetirlas en TX. La página las anota como `"LEAD.<clave>"` en `"js"`.
+- **El mapa por departamento** (`mapaDep`) y las barras apiladas (`apiladasH`) pasan los nombres de las provincias al inglés, y su aviso, su nombre para lectores de pantalla y "sin dato" van por `tr()`. En el celular, las barras apiladas usan el nombre corto.
+- **`depsTop`** (los tres departamentos más altos) tiene su copia en inglés en la parte, y su huella en `"nucleo"`.
+- **La prueba en Chrome** acepta los nombres de los 527 departamentos y los países que se escriben igual en los dos idiomas (los de `"valores"` con el mismo texto), y lee los ejes cortos ("50K", "1.2M").
+- **El límite de la revisión de cada PR** (`pruebas.yml`) pasa de 30 a 45 minutos: cada página en inglés suma unos 2 minutos.
+- Revisión del editor: `ingles/revision_editor_7.md`. **Las Malvinas son *Malvinas Islands*** (decisión del autor del 29 de noviembre de 2026, entre esa forma y "Falkland Islands (Malvinas)", la de la lista de las Naciones Unidas). `prueba_ingles.py` frena un texto en inglés que diga "Falkland".
+
+**Salud (29 de noviembre de 2026)**: `sitio/en/salud` entera en inglés: sus quince fichas, con las cuatro de suicidio y muertes violentas, "En cifras" con y sin provincia, "Para entender los datos", la comparación con la OCDE del suicidio, los homicidios y las muertes viales, y las líneas de ayuda argentinas, con los mismos números y la aclaración de que atienden en castellano (decisión del autor). Las fichas de suicidio siguen las reglas del castellano: título descriptivo, sin ranking ni cifra destacada. Lo que se sumó:
+
+- **Los períodos de dos años o dos temporadas** ("2012 a 2014", "2022/23 a 2025/26") pasan a "2012 through 2014" en `periodo()` y en `EN.per`.
+- **El mapa de provincias** (`mapaProv`, el de suicidio) pasa los nombres al inglés, y su nombre para lectores de pantalla, "sin dato" y el error van por `tr()`. El rótulo del cuadrado de CABA dice "BA City": "Buenos Aires City" tapaba Entre Ríos en 390 píxeles.
+- **El selector de causas de muerte** usa `tr()` y los grupos de `"valores"`, y **el de las temporadas del dengue**, `dgJuntas()` (en inglés, `EN.f.dgJuntas`). `ingles.py` reconoce el rótulo de un selector que tiene id (`dg-elige`).
+- **Tres funciones del núcleo con su huella** (`NUCLEO_FUNCIONES`): `textoCenso` (el texto del censo sin cobertura, que en inglés es `TX.cobertura`), `CM_FRASE` (las causas de muerte en una oración, en inglés `EN.cmFrase` de `comun.js`) y `dgJuntas`.
+- **El nombre de una columna por ficha** (`"columnas_ficha"` de `textos.json`, que lee `EN.col(c, ficha)` en "Ver tabla"): "casos" es "Cases" en todo el sitio y "Responses" en la rotación de Trabajo, "edad" es "Age" y en la pirámide de Población "Age (start of five-year group)", y en Salud la tasa de las causas de los bebés es cada 1.000 nacidos vivos y la de suicidio, cada 100.000 habitantes de 5 años y más. `ingles.py` sigue pidiendo el nombre de todo el sitio para cada columna.
+- **La prueba en Chrome** toma como espacio común el que no corta de `sinViuda()` (al final de un párrafo, "Tierra del Fuego" no se reconocía) y acepta "Centro de Asistencia al Suicida" y "Médicos activos en Argentina", que van con su traducción al lado.
+- **Suicidio en "Male" y "Female"** (cuenta desde los 5 años): la parte castellana suma `varonesSui` y `mujeresSui`, con el mismo castellano.
+- Revisión del editor: `ingles/revision_editor_8.md`, con lo que vio del castellano (el eje del dengue de la temporada que recién empieza, la temporada 2025/26 contra la semana 39 de 2026, la terapia intensiva más baja que comparten siete jurisdicciones y la comparación de la OCDE en suicidio).
+
+**Educación (30 de noviembre de 2026)**: `sitio/en/educacion` entera en inglés: sus nueve fichas, "En cifras", "Para entender los datos" y el bloque "Programas con evaluación oficial", con sus tres programas (los nombres quedan en castellano y los enlaces dicen "in Spanish"). Lo que se sumó:
+
+- **El aviso de quiebre de serie** (`p.aviso-serie`, en f-escolarizacion) es una pieza más de la ficha en `ingles.py` ("aviso").
+- **Los departamentos quedan como son**: `departamento` está entre los nombres propios del control de tablas y de `EN.celda`, como las provincias.
+- **Los sí y no de "Ver tabla"** dicen "Yes" y "No" en inglés (en castellano siguen saliendo "true" y "false": anotado para el autor).
+- **La aclaración de Aprender en Neuquén** sale de `"distorsiones"`, con su huella.
+- **La dispersión de escuelas privadas** pasa a su rótulo si el gráfico es angosto: en inglés, "Comuna 13 (BA City)".
+- **"Evolución" es "Over time"** en todas las secciones.
+- La prueba en Chrome acepta los nombres de los tres programas y la sigla PISA.
+- Revisión del editor: `ingles/revision_editor_9.md`, con lo que vio del castellano.
+
+**Pobreza y hogares (30 de noviembre de 2026)**: `sitio/en/pobreza` entera en inglés: sus diez fichas, "En cifras", "Para entender los datos" y la comparación con la OCDE (la pobreza relativa). Con eso queda completo el grupo Personas y bienestar, salvo el Diagnóstico educativo, que se pregunta antes. Lo que se sumó:
+
+- **El botón al consultor de pobreza** (`p.ir-consultas`) es una pieza más de la ficha en `ingles.py` ("consultar"). Lleva al consultor castellano y dice "(in Spanish)".
+- **Las regiones de la EPH**: en las barras y las tablas, `EN.nom` ("Northeast", "Pampas"), y dentro de una oración, con su artículo, `EN.reg` ("the Northeast", "the Pampas region"), que también usa la cifra destacada en `comun.js`. "Partidos del GBA", como lo escribe la tabla de ingresos, también es "Greater Buenos Aires suburbs".
+- **"Ver tabla"**: los semestres ("1S2026") salen como los cortos de la portada ("Jan.–June 2026"), la columna `clave` es un código y queda como está, `aglomerados` es una lista de lugares, y un `nombre` que está en "valores" no es un lugar (las asignaciones familiares de la AUH). Las mismas reglas en `EN.celda` y en el control de tablas de `ingles.py`.
+- **El semestre corto de los minigráficos de "En cifras"** (`semCorto` en `datina.js`) sale en inglés ("Jan.–June 2026"): decía "1.er sem. 2026".
+- **El texto del censo** de cada vista pasa por `TXP.pobreza` (`censo`), y en la parte castellana sigue siendo `textoCenso`.
+- **La línea de los 31 aglomerados** en el cuadro de las barras dice "31 urban areas" (`paisLab`): en castellano sigue diciendo "País" (anotado para el autor).
+- **El nombre de un mapa de provincias para los lectores de pantalla**, en inglés, conserva las mayúsculas de las siglas ("AUH"). En castellano no cambia.
+- **El nombre de una vista en el texto de "Cantidad" va entre comillas** ("the “Per 1,000” view"), también en Trabajo.
+- La prueba en Chrome acepta los códigos de la columna `clave`, "Mbps" y los tres programas que no publican datos por provincia (Volver al Trabajo, Acompañamiento Social y Prestación Alimentar), que van con su explicación al lado.
+- Revisión del editor: `ingles/revision_editor_10.md`, con lo que vio del castellano.
+
+**Precios y actividad, Economía (30 de noviembre de 2026)**: el primer tema del grupo Trabajo y economía (Trabajo ya estaba). `sitio/en/economia` entera en inglés: catorce fichas, "En cifras", "Para entender los datos", las dos calculadoras (actualizar un monto y tu inflación), el detalle del IPC por región y las 49 variables del BCRA con sus vistas. Lo que se sumó:
+
+- **Las calculadoras y el detalle del IPC** se dibujan en `datina.js` (`calcInflacion`, `calcInflacionPersonal` e `ipcDetalle`), pero sus textos están en `TXP.economia`, la parte de la página, como los de los gráficos.
+- **Las variables del BCRA**: sus nombres, grupos y unidades van en "valores" (el selector se arma en `datina.js`, en todas las páginas, con `EN.val`). Los textos de cada vista (`bcrTxt`) y los formatos de los montos (un "billón" castellano es un "trillion") pasan a `TXP.economia`. La tabla de "Ver tabla" arma sus encabezados con el nombre de la variable: en inglés los marca `EN.colYa`, las columnas que ya vienen en inglés.
+- **El conmutador del BCRA** lleva más atributos que el nombre (`data-vistas`, el estado de los botones, que la parte rehace en inglés): la pieza "conmutador" de `ingles.py` los acepta.
+- **"periodos_no" acepta comodines**: las unidades de las variables del BCRA ("índice, 2 de febrero de 2002 = 1") no son períodos (`externo.bcra.variables.*.u`).
+- **El mes corto de los minigráficos** (`mesCorto` en `datina.js`) sale en inglés como en los diarios de Estados Unidos ("Oct. 2026", "June 2026").
+- **Un error viejo del gráfico del BCRA, arreglado en los dos idiomas**: con el efectivo en los bancos (montos de 1984 que redondean a cero, en escala logarítmica) el gráfico no se dibujaba. Ahora empieza en el primer mes con un valor mayor que cero.
+- La prueba en Chrome no toma como nombres de lugar las letras sueltas de "valores" (los códigos de los sectores), que borraban la letra de "By" o "Do".
+- Revisión del editor: `ingles/revision_editor_11.md`, con lo que vio del castellano.
+
+**Sector privado, Construcción, Cuentas públicas, Sector externo y Turismo (30 de noviembre y 1 de diciembre de 2026)**: con ellos queda en inglés el grupo Trabajo y economía entero. Cada página con sus fichas, "En cifras" y "Para entender los datos", y el castellano igual en todas las vistas, con y sin provincia elegida (los textos de los gráficos de cada parte pasaron a `TXP.<página>`). Lo que se sumó:
+
+- **Construcción**: la parte suma una interpretación a `LEAD` después del momento del inglés (el empleo en la construcción), así que la parte en inglés la reemplaza con `Object.assign(LEAD, …)` en el momento de la parte.
+- **Cuentas públicas**: el año de una ficha con jurisdicciones que todavía no lo publicaron ("2025 (La Pampa, 2024)") es un período más, en `periodo()` y en `EN.per`, y la prueba del inglés lo controla con CABA y Buenos Aires. El minigráfico de la deuda rotula los trimestres "Q2 2026".
+- **Sector externo**:
+  - Unos 160 países y territorios del INDEC y 56 complejos exportadores van en "valores".
+  - Las claves de los países ("codigo", "destino" y "origen": "BR", "brasil") quedan como están, y en inglés "Ver tabla" no muestra la clave cuando la tabla trae el nombre al lado (`tablaDatos`). Cuidado con las páginas que siguen: en todas las tablas, el armado ya no controla los valores de esas tres columnas y `EN.celda` los deja como están (salvo "codigo" con inglés en "valores", como las categorías del IPC). Una tabla que use "origen" o "destino" para nombres de lugares (las mudanzas, los presidentes) los dejaría en castellano sin aviso: necesita otro nombre de columna o una regla propia.
+  - Los rótulos de los rubros se leen al dibujar, y las opciones del selector de países se escriben después de la parte y de su inglés, con `DATINA_DESPUES` (un paso nuevo de `parte()` en `datina.js`): así salen en el idioma de la página y están antes de que se lea la vista de la dirección (`?vista=sq-a:AO`).
+  - Dos botones con la misma clave y distinto texto en una ficha (las dos pestañas de las reservas) llevan "m.serie" y "m.serie#2".
+  - Un rótulo de selector que en inglés dice otra cosa que la misma palabra en la interfaz va con la pieza adelante en "ui": "selector:País" es *Country*, y "País", el rótulo del país en los gráficos, *Argentina*.
+- **Turismo**: las regiones de la Encuesta de Ocupación Hotelera llevan artículo dentro de una oración ("the North").
+- **Términos de esta ronda** (regla 6): *overall balance*, *own-source revenue*, *gross receipts tax*, *positions*, *non-automatic transfers* (la prueba frena *discretionary transfers*), *US$474,198 million*, *From X through Y, the highest…*.
+- Revisiones del editor: `ingles/revision_editor_12.md` (Sector privado), `13` (Construcción), `14` (Cuentas públicas), `15` (Sector externo) y `16` (Turismo), cada una con lo que vio del castellano.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 
