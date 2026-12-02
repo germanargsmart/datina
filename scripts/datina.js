@@ -395,6 +395,9 @@ const ABN = R.abandono;
 const TF = R.telefonia, TVP = R.tv_paga;
 // la cobertura del suelo de MapBiomas (plan de mejora, sección 10, 31 de octubre de 2026)
 const MBS = R.cobertura_suelo;
+// las emisiones de gases de efecto invernadero (docs/roadmap/ARGENDATA.md, lista corta 1, 1 de diciembre de 2026): el texto lo lee la lupa
+const GEI = R.emisiones;
+const GEI_FRASE = {energia: "la energía", agro: "la agricultura y la ganadería", tierra: "el uso de la tierra", procesos: "los procesos industriales", residuos: "los residuos"};
 // los médicos por provincia del OFETHuS (plan de mejora, sección 10, 31 de octubre de 2026)
 const MDC = R.medicos;
 const HSP = R.establecimientos;  // los hospitales públicos por provincia (fase 3 de docs/roadmap/ESTABLECIMIENTOS.md)
@@ -1590,6 +1593,11 @@ const TX = {
     `En pesos de ${ANT.gasto_anio}, el máximo fue en ${ANT.gasto_max_anio}, con ${n1(ANT.gasto_max)} mil millones, cuando también se pagaba la reparación del rompehielos Almirante Irízar.`,
   // la cifra destacada ya dice el año más cálido: el texto empieza por el último año (si no es el más cálido)
   clima: (cu.cl_fin === cu.cl_max_anio ? "" : `En ${cu.cl_fin}, la temperatura media del país estuvo ${n2(Math.abs(cu.cl_ult))} °C ${cu.cl_ult < 0 ? "por debajo" : "por encima"} del promedio de 1991 a 2020. `) + `De los ${cu.cl_n_desde2000} años desde 2000, ${cu.cl_pos_desde2000} fueron más cálidos que el promedio de 1991 a 2020. El año más frío de la serie fue ${cu.cl_min_anio} (${grados(cu.cl_min)}).`,
+  // la cifra destacada ya dice las emisiones por habitante del país: el texto empieza por las provincias. Corto, para que la aclaración de
+  // dónde cuenta cada emisión entre sin "Ver más" (plan de mejora, R3): los sectores van en la evolución y en la nota
+  emisiones: `Por habitante, las que más emitieron en ${GEI.anio} fueron ${GEI.top[0][0]} (${n1(GEI.top[0][1])} toneladas), ${GEI.top[1][0]} ` +
+    `(${n1(GEI.top[1][1])}) ${yE(GEI.top[2][0])} (${n1(GEI.top[2][1])}). Cada emisión cuenta donde ocurre: el petróleo y el gas, donde se extraen, ` +
+    `y la electricidad, donde se genera. La línea del país incluye el ${pct(GEI.sin_pct)} sin provincia asignada.`,
   // la cifra destacada ya dice el total desembarcado: el texto empieza por las especies principales
   pesca: `En ${pe.anio}, las especies más desembarcadas en los puertos del país fueron ${pe.top[0].toLowerCase()} (${n0(pe.top_t[0])} toneladas), ${pe.top[1].toLowerCase()} (${n0(pe.top_t[1])}) ${yE(pe.top[2].toLowerCase())} (${n0(pe.top_t[2])}). La primera representó el ${pct(pe.top_pct)} del total.`,
   // la cifra destacada ya dice la parte del sábalo: el texto da el total y las provincias, sin repetirla
@@ -3751,6 +3759,8 @@ const CLAVE = {
   "f-ant-presupuesto": [`${n1(ANT.gasto)} mil millones`, `de pesos gastó la Nación en programas antárticos en ${ANT.gasto_anio}, el ${ANT.gasto_pct.toLocaleString("es-AR")}% de todo su gasto`, `de pesos en programas antárticos en ${ANT.gasto_anio}`],
   "f-glaciares": [n0(cu.gl_total), `glaciares inventariados en ${cu.gl_n} provincias`, `inventariados en todo el país, en ${cu.gl_n} provincias`],
   "f-clima": [grados(cu.cl_max), `en ${cu.cl_max_anio} frente al promedio de 1991 a 2020, el año más cálido desde ${cu.cl_ini}`, `en ${cu.cl_max_anio}, el año más cálido de la serie`],
+  "f-emisiones": [n1(GEI.pais_t_hab), `toneladas de CO₂ equivalente por habitante emitió el país en ${GEI.anio}: ${n1(GEI.pais_mt)} millones de toneladas en total`,
+    `toneladas por habitante en el país, ${GEI.anio}`],
   "f-esperanza": [n1(nv.ev_pais), `años de esperanza de vida al nacer en el país en ${nv.ev_anio}`, "años en todo el país, mujeres y varones juntos"],
   "f-exporta-rubros": [`${n1(SX.rubros.total / 1000)} mil millones`, `de dólares en bienes exportó la Argentina en ${SX.rubros.anio}`, `de dólares en ${SX.rubros.anio}`],
   "f-complejos": [pct(SX.complejos.top[0].pct), `de lo exportado en el ${SX.complejos.periodo} salió del ${SX.complejos.top[0].n.toLowerCase()}, el primero`,
@@ -4711,6 +4721,9 @@ const PREG = [
    `${cu.gl_top}, con ${n0(cu.gl_top_v)}. Le sigue ${cu.gl_2}, con ${n0(cu.gl_2_v)}.`, "#f-glaciares"],
   [`¿Cuál fue el año más cálido desde ${cu.cl_ini}?`,
    `${cu.cl_max_anio}, con una temperatura media ${n2(cu.cl_max)} °C por encima del valor de referencia.`, "#f-clima"],
+  ["¿Cuántas toneladas de gases de efecto invernadero emite la Argentina?",
+   `En ${GEI.anio}, ${n1(GEI.pais_mt)} millones de toneladas de CO₂ equivalente, ${n1(GEI.pais_t_hab)} por habitante. La energía explica el ` +
+   `${pct(GEI.sector_pct.energia)}.`, "#f-emisiones"],
   ["¿Cómo cambió la maternidad adolescente?",
    `En ${nac.anio_ini}, ${n1(nac.pct_ini)} de cada 100 nacimientos eran de madres menores de 20 años. En ${nac.anio_ult}, ${n1(nac.pct_ult)}.`, "#f-adolescentes"],
   ["¿Quién estuvo más años en el Congreso desde 1983?",
@@ -5528,6 +5541,7 @@ const SERIE_CIFRA = {
   "x-hoteles-nr": () => serieM("Viajeros en hoteles que no residen en el país, en % del total", T.viajeros_hoteles_anual.map(r => [r.anio, r.no_residentes / r.total * 100]), pct),
   "f-eti": () => provM("Turistas del exterior cada 1.000 habitantes", T.turistas_extranjeros_provincias, "cada_1000", null, n1),
   "f-protegida": () => provM("Territorio dentro de áreas protegidas, en %", T.areas_protegidas_provincias, "pct_territorio", nt.pct, pct),
+  "f-emisiones": () => provM(`Emisiones por habitante, toneladas de CO₂ equivalente en ${GEI.anio}`, T.emisiones_provincias, "t_hab", GEI.pais_t_hab, n1),
   "f-parques": () => serieM("Superficie de las áreas protegidas nacionales, millones de hectáreas, por año", T.parques_nacionales_historia.map(r => [r.anio, (r.ha_terrestres + r.ha_marinas) / 1e6]), n1),
   "f-visitas": () => serieM("Visitas a parques nacionales por año, en millones", T.visitas_parques_nacionales.map(r => [r.anio, r.total / 1e6]), n1),
   "f-pesca": () => serieM("Pescados y mariscos desembarcados por año, en toneladas", T.desembarques_especies.map(r => [r.anio, r.Total]), n0),
@@ -5793,6 +5807,7 @@ if (PAGINA !== "inicio") {
     "f-distancia-hospital": ["distancia al hospital", "hospital mas cercano", "lejos del hospital", "escuelas rurales", "acceso a la salud"],
     "f-escuelas-primarias": ["escuelas primarias", "escuela primaria", "cantidad de escuelas", "cuantas escuelas", "escuelas por chico"], "f-escuelas-secundarias": ["escuelas secundarias", "escuela secundaria", "colegios secundarios", "secundarias por chico"],
     "f-cobertura-suelo": ["monte nativo", "monte natural", "bosques", "desmonte", "deforestacion", "mapbiomas", "vegetacion natural"],
+    "f-emisiones": ["emisiones", "gases de efecto invernadero", "efecto invernadero", "dioxido de carbono", "co2", "carbono", "metano", "huella de carbono"],
     "f-telefonia": ["telefono fijo", "telefonia fija", "linea fija", "telefonia"], "f-tv-paga": ["tv paga", "television paga", "cable", "tv por cable", "tv satelital"],
     "f-abandono": ["abandono escolar", "abandono", "repitencia", "repiten", "dejan la escuela", "desercion escolar"],
     "f-deuda-provincias": ["deuda provincial", "deuda de las provincias", "deuda por provincia", "bonos provinciales"],

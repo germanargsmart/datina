@@ -578,6 +578,36 @@
    "columna_periodo": "anio"
   },
   {
+   "variable": "emisiones_gei",
+   "tabla": "emisiones_pais",
+   "columna": "total_mt",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "emisiones_gei",
+   "tabla": "emisiones_provincias",
+   "columna": "total_mt",
+   "periodo": "ultimo"
+  },
+  {
+   "variable": "emisiones_gei",
+   "tabla": "emisiones_provincias_serie",
+   "columna": "total_mt",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "emisiones_gei_por_habitante",
+   "tabla": "cruces_provincias",
+   "columna": "emisiones_hab",
+   "periodo": "ultimo"
+  },
+  {
+   "variable": "emisiones_gei_por_habitante",
+   "tabla": "emisiones_provincias",
+   "columna": "t_hab",
+   "periodo": "ultimo"
+  },
+  {
    "variable": "empleo_construccion_cada_1000_hab",
    "tabla": "empleo_construccion_provincias",
    "columna": "construccion_cada_1000",

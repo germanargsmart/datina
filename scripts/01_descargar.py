@@ -369,6 +369,11 @@ FUENTES = {
     # sección 10, aprobada por el autor el 28 de octubre de 2026). Es una red de instituciones y organizaciones, no un organismo
     # oficial: no hay una serie nacional que la reemplace. Cada colección nueva sale con otra dirección, que hay que cambiar acá
     "mapbiomas_provincias.zip": "https://argentina.mapbiomas.org/wp-content/uploads/sites/8/2026/09/Estadisticas_por_Provincia.zip",
+    # Inventario Nacional de Gases de Efecto Invernadero (Subsecretaría de Ambiente), aprobado por el autor el 1 de diciembre de 2026
+    # (docs/roadmap/ARGENDATA.md, lista corta 1): la serie del país desde 1990 por sector, actividad y gas, y la desagregación por jurisdicción
+    # desde 2010. El nombre del archivo lleva el último año del inventario: SIGUIENTE prueba antes el de un año más
+    "ingei_pais.xlsx": "https://inventariogei.ambiente.gob.ar/files/inventario-nacional-gei-emisiones_hasta_2022.xlsx",
+    "ingei_provincias.xlsx": "https://inventariogei.ambiente.gob.ar/files/desagregacion-provincial_hasta_2022.xlsx",
     # Nombres mas frecuentes por provincia, anio y sexo (RENAPER)
     "renaper_nombres_frecuentes.csv": "https://datosabiertos.renaper.gob.ar/nombres_propios_frecuentes_anio_sexo_provincia_2012_2024.csv",
     # Glaciares por provincia (Inventario Nacional de Glaciares) y anomalia de temperatura desde 1961 (SMN), via CIAM
@@ -579,6 +584,8 @@ VALIDA = {
     "educ_escolarizacion.zip": lambda b: b[:2] == b"PK",
     "educ_abandono.zip": lambda b: b[:2] == b"PK",
     "mapbiomas_provincias.zip": lambda b: b[:2] == b"PK",
+    "ingei_pais.xlsx": lambda b: b[:2] == b"PK",
+    "ingei_provincias.xlsx": lambda b: b[:2] == b"PK",
     "educ_repitencia.zip": lambda b: b[:2] == b"PK",
     "pisa_owid.csv": lambda b: b.startswith(b"entity,"),
     "dnrpa_autos_nuevos.csv": lambda b: b"inscripcion" in b[:200],
@@ -736,6 +743,8 @@ def sspmi_buscar(nombre):
 SIGUIENTE = {
     "snic_sat_suicidios.csv": ("2017-2024", "2017-{}"),
     "renaper_nombres_frecuentes.csv": ("2012_2024", "2012_{}"),
+    "ingei_pais.xlsx": ("hasta_2022", "hasta_{}"),
+    "ingei_provincias.xlsx": ("hasta_2022", "hasta_{}"),
 }
 
 
