@@ -1868,18 +1868,18 @@ _datos_destacados = (f'<div class="conmutador dd-grupos" role="group" aria-label
                                          f'{e(TITULO_DE[f[1]])}</span><h3 class="dd-preg"><a href="{url_pagina(UBIC[f[0]])}#{f[0]}">{e(_PREG_DEST.get(f[0], f[2]))}</a></h3>'
                                          '<span class="c-num"></span><span class="c-txt"></span><span class="dd-mini"></span></li>' for f in fs) + "</ul></section>"
                                for g, n, fs in _dd_grupos))
-# Provincias: las 24 jurisdicciones con su bandera, cada una a su perfil. Es también la forma de llegar con el teclado a lo que muestra
+# Provincias: las 24 jurisdicciones, cada una a su perfil. Es también la forma de llegar con el teclado a lo que muestra
 # el mapa de la portada, que el teclado saltea. Sin bajada desde el 10 de noviembre de 2026 (pedido del autor, como Historias y Herramientas):
 # Departamentos y Ordenar las 24 están en el menú Provincias y en el pie
-# Desde el 2 de diciembre de 2026 (decisión del autor, modelo 3 de la revisión de la portada) por región, con los nombres y el orden del menú
-# Provincias (REGIONES): cada región en su panel, en las cuatro columnas de la portada, con Noreste y Cuyo en la tercera
-_REG_PORTADA = {k: (n, cs) for k, n, cs, _ in REGIONES}
-_prov_home_li = lambda c: (f'<li><a href="{PAG_PROV[c]}"><img class="bandera" src="datos/banderas/{c}.png" alt="" width="24" height="16" '
-                           f'loading="lazy" decoding="async">{e(NOMBRE_PROV[c])}</a></li>')
-_prov_home_reg = lambda k: (f'<section class="prov-reg" aria-labelledby="pr-{k}"><h3 class="prov-reg-tit" id="pr-{k}">{e(_REG_PORTADA[k][0])}</h3>'
-                            '<ul class="prov-reg-lista">' + "".join(_prov_home_li(c) for c in _REG_PORTADA[k][1]) + "</ul></section>")
-_provincias_home = ('<div class="prov-home">' + "".join('<div class="prov-col">' + "".join(_prov_home_reg(k) for k in col) + "</div>"
-                                                     for col in (["pampeana"], ["noroeste"], ["noreste", "cuyo"], ["patagonia"])) + "</div>")
+# Del 2 de diciembre de 2026 (modelo 3 de la revisión de la portada) al 3, por región, cada una en su panel. Desde el 3 de diciembre de 2026
+# (decisión del autor entre tres maquetas, "B: siluetas", después de "no me gusta nada" de las regiones): un solo panel gris, las 24 en orden
+# alfabético (también elegido por el autor), cada una con su silueta en lugar de la bandera, en los dos tonos de los íconos de los menús. Las
+# siluetas las arma scripts/siluetas_provincias.py desde el mapa de la portada. El menú Provincias de la barra sigue por región (REGIONES)
+import siluetas_provincias  # noqa: E402
+SILUETAS = siluetas_provincias.armar(SITIO / "datos" / "provincias.geojson")
+assert sorted(SILUETAS) == sorted(_PROVS), "las siluetas no tienen las 24 jurisdicciones"
+_provincias_home = ('<ul class="prov-home">' + "".join(f'<li><a href="{PAG_PROV[c]}"><span class="prov-sil">{SILUETAS[c]}</span>{e(NOMBRE_PROV[c])}</a></li>'
+                                                       for c in _PROVS) + "</ul>")
 # Historias con datos: los tres artículos los agrega datina.js (el de la relación más marcada primero, regla aprobada el 5 de octubre de
 # 2026) antes de las piezas del Laboratorio con página propia, que escribe el constructor
 _historias_home = "".join(f'<a class="tarjeta art-card" href="{i}"><span class="art-ico">{icono_svg(ico)}</span><span class="art-txt">'
