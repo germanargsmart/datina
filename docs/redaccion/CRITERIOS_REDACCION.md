@@ -52,6 +52,7 @@ Un mismo concepto se llama igual en todo el sitio.
 | Votaciones del Congreso que sigue el sitio | leyes y proyectos clave (incluye proyectos que no fueron ley) | leyes clave |
 | Las leyes y proyectos que llegan a la vida diaria de muchas personas o de muchos hogares | leyes y proyectos de la vida diaria ("Vida diaria" en el botón) | de efecto directo (decisión del autor del 24 de noviembre de 2026) |
 | La relación entre dos series | correlación (en "Cómo se calcula") y "van juntos" en el texto | "Spearman" en la primera oración |
+| Un porcentaje que da un número redondo | sin decimales: 10%, 2%. Los demás, con un decimal (10,5%). En el código, `pct()` (y `pct2()` con dos decimales) de `datina.js` | 10,0%, 2,0% (pedido del autor del 2 de diciembre de 2026: "para todos y cada uno de los porcentajes") |
 | Las aclaraciones de lo que un dato no permite afirmar | "Límites de estos datos", un desplegable ("Límites de este diagnóstico" en Diagnóstico) | Qué no dice este dato (decisión del autor del 26 de noviembre de 2026: no se entendía) |
 
 ## Lo que no se toca

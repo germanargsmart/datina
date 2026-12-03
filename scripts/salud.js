@@ -209,7 +209,7 @@
     }
     const filas = fuentesDe(E.ind).flatMap(f => serie(f, E.ind).map(r => ({f, ...r})));
     t.innerHTML = `<caption>${esc(nombreInd())}, por encuesta y año</caption><thead><tr><th scope="col">Encuesta</th><th scope="col">Año</th><th scope="col">Porcentaje</th><th scope="col">Margen</th><th scope="col">Aclaración</th></tr></thead><tbody>` +
-      filas.map(r => `<tr><th scope="row">${r.f}</th><td>${r.a}</td><td>${dec(r.v, 1)}%</td><td>${r.m ? "±" + dec(r.m, 1) : ""}</td><td>${esc(r.nota || "")}</td></tr>`).join("") + "</tbody>";
+      filas.map(r => `<tr><th scope="row">${r.f}</th><td>${r.a}</td><td>${dec(r.v, 1).replace(/,0$/, "")}%</td><td>${r.m ? "±" + dec(r.m, 1) : ""}</td><td>${esc(r.nota || "")}</td></tr>`).join("") + "</tbody>";
   }
 
   function pintar() {

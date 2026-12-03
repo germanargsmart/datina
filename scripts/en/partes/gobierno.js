@@ -196,7 +196,7 @@ EN.anotar("gobierno", () => {
     dprTip: d => `<b>${d.territorio}</b><br>${pesosDeuda(d.por_habitante)} per resident as of ${per(DPR.fecha_txt)}<br>${billones(d.millones)} ` +
       `in total<br>${pct(d.pct_bonos)} in bonds`,
     gastoCorto: t => gasto[t] || val(t),
-    gastoTip: d => `<b>${d.territorio}</b><br>${pct(d.pct)} of primary spending in ${GBN.anio}<br>${n2(d.pbi)}% of GDP<br>${billones(d.millones)}`,
+    gastoTip: d => `<b>${d.territorio}</b><br>${pct(d.pct)} of primary spending in ${GBN.anio}<br>${pct2(d.pbi)} of GDP<br>${billones(d.millones)}`,
     primario: "Primary balance", primarioCorto: "Primary", financiero: "Overall balance", financieroCorto: "Overall",
     recaudacion: "National tax revenue", recaudacionCorto: "Revenue",
     impCorto: t => imp[t] || val(t),

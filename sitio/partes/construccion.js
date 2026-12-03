@@ -107,7 +107,7 @@ barrasH(G("empleo-construccion"), {anim: a, data: T.empleo_construccion_provinci
 trabajadores: conTablas("trabajadores", () => MED["trabajadores-vista"] === "mapa" ? ["vivienda_departamentos"] : [], a => MED["trabajadores-vista"] === "mapa"
 ? mapaDep(G("trabajadores"), {anim: a, filas: T.vivienda_departamentos, k: "pct_ocupados_construccion", nombre: L.trabMapa, vf: pct})
 : barrasH(G("trabajadores"), {anim: a, data: T.vivienda_provincias, k: "pct_ocupados_construccion", ref: VV.pct_ocupados_construccion,
-refLab: L.pais(pct(VV.pct_ocupados_construccion)), vf: v => n1(v) + "%", af: v => v + "%", dif: "puntos"})),
+refLab: L.pais(pct(VV.pct_ocupados_construccion)), vf: pct, af: v => v + "%", dif: "puntos"})),
 costo: conTablas("costo", ["costo_construccion"], a => lineas(G("costo"), {anim: a, data: T.costo_construccion.map(r => ({...r, t: tPer(r.periodo)})), x: "t",
 y0: Math.floor(d3.min(T.costo_construccion, r => Math.min(r.icc_real, r.materiales_real, r.mano_obra_real)) / 10) * 10,
 ref: 100,
@@ -120,7 +120,7 @@ $t("vivienda-nota").textContent = NOTA_VIV(k);
 if (MED["vivienda-vista"] === "mapa") return mapaDep(G("vivienda"), {anim: a, filas: T.vivienda_departamentos, k, nombre: ind.nombre, vf: ind.f});
 const pc = k.startsWith("pct");
 barrasH(G("vivienda"), {anim: a, data: T.vivienda_provincias, k, ref: VV[k], refLab: L.pais(pc ? pct(VV[k]) : n1(VV[k])),
-vf: pc ? (v => n1(v) + "%") : n1, af: pc ? (v => v + "%") : n0, dif: pc ? "puntos" : null});
+vf: pc ? pct : n1, af: pc ? (v => v + "%") : n0, dif: pc ? "puntos" : null});
 }),
 });
 };

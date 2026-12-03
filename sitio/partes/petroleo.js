@@ -189,7 +189,7 @@ const k = MED.regalias, usd = k === "usd_crudo_hab";
 $t("regalias").textContent = LEAD.regalias(k);
 barrasH(G("regalias"), {anim: a, data: usd ? T.regalias_provincias.filter(d => d.usd_crudo_hab > 0)
 : T.regalias_provincias.map(d => PG.reg_atrasadas[d.territorio] ? {...d, territorio: `${d.territorio} (${PG.reg_atrasadas[d.territorio]})`} : d), k,
-vf: usd ? n0 : v => n1(v) + "%", af: usd ? n0 : v => v + "%",
+vf: usd ? n0 : pct, af: usd ? n0 : v => v + "%",
 tip: d => `<b>${d.territorio}</b><br>Regalías: ${pct(d.pct_regalias)} de los ingresos totales en ${d.anio_aif}` +
 (d.usd_crudo_hab > 0 ? `<br>Petróleo crudo: ${n1(d.usd_crudo_millones)} millones de dólares en ${PG.reg_usd_anio}, ${n0(d.usd_crudo_hab)} por habitante` : "")});
 },

@@ -54,7 +54,7 @@ bMonto: v => v >= 1e6 ? `${n1(v / 1e6)} billones` : v >= 1e3 ? `${n1(v / 1e3)} m
 bMontoEje: v => v === 0 ? "0" : v >= 1e6 ? L.bCorto(v / 1e6) + " bill." : v >= 1e3 ? L.bCorto(v / 1e3) + " mil M" : v >= 1 ? L.bCorto(v) + " M" : "$ " + L.bInfimo.format(v * 1e6),
 bUsd: v => v >= 1e3 ? `${n1(v / 1e3)} mil millones de dólares` : `${n0(v)} millones de dólares`,
 bUsdEje: v => v === 0 ? "0" : v >= 1e3 ? L.bCorto(v / 1e3) + " mil M" : L.bCorto(v) + " M",
-bPbi: x => pct(x) + " del PBI", bDePesos: x => L.bMonto(x) + " de pesos", bPesos: x => x + " pesos", bAcum: x => n1(x) + "% acumulado",
+bPbi: x => pct(x) + " del PBI", bDePesos: x => L.bMonto(x) + " de pesos", bPesos: x => x + " pesos", bAcum: x => pct(x) + " acumulado",
 bcrVistas: {millones: [["nominal", "En pesos"], ["real", "Sin inflación"], ["pbi", "% del PBI"]], dolar: [["nominal", "En pesos"], ["real", "Sin inflación"]],
 tna: [["nominal", "Tasa"], ["real", "Tasa real"]], tea: [["nominal", "Tasa"], ["real", "Tasa real"]], var: [["nominal", "Con inflación"], ["real", "Sin inflación"]],
 indice: [["nominal", "Valor"], ["var", "En 12 meses"]], pesos: [["nominal", "Valor"], ["var", "En 12 meses"]], acum: [["nominal", "Valor"], ["var", "En 12 meses"]],

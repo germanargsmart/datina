@@ -177,7 +177,7 @@ window.EN = {
     },
   },
   // "subió 2,2%" en inglés: "rose 2.2%", "fell 2.2%" o "was unchanged" (lo que se ve con un decimal)
-  cambio: v => Math.round(Math.abs(v) * 10) === 0 ? "was unchanged" : `${v < 0 ? "fell" : "rose"} ${n1(Math.abs(v))}%`,
+  cambio: v => Math.round(Math.abs(v) * 10) === 0 ? "was unchanged" : `${v < 0 ? "fell" : "rose"} ${pct(Math.abs(v))}`,
   // "en 3 de las 24 jurisdicciones"
   de24: n => n === 24 ? "in all 24 jurisdictions" : n === 0 ? "in none of the 24 jurisdictions" : `in ${n} of the 24 jurisdictions`,
   // lo que cada parte en inglés reemplaza: en un momento de datina.js ("TX", "CLAVE", "LEAD", "INDP", "SERIE_CIFRA" o el nombre de una parte)

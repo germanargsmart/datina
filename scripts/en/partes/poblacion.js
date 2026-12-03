@@ -109,7 +109,7 @@ EN.anotar("poblacion", () => {
   EN.textos("poblacion", {
     varones: "Men",
     mujeres: "Women",
-    pirTip: (d, anio) => `<b>Ages ${d.lab}</b><br>Men: ${n1(d.vh)}% in ${anio} and ${n1(d.vf)}% in ${PI.anio_fin}<br>Women: ${n1(d.mh)}% in ${anio} and ${n1(d.mf)}% in ${PI.anio_fin}`,
+    pirTip: (d, anio) => `<b>Ages ${d.lab}</b><br>Men: ${pct(d.vh)} in ${anio} and ${pct(d.vf)} in ${PI.anio_fin}<br>Women: ${pct(d.mh)} in ${anio} and ${pct(d.mf)} in ${PI.anio_fin}`,
     totalPais: "Argentina",
     nombreProv: c => nom(NOMBRES[c]),
     nacTip: d => `${d.anio}<br><span class="suave">Argentina: ${n0(d.nacimientos)} births${d.nacimientos_ocde ? `<br>OECD: ${n1(d.nacimientos_ocde / 1e6)} million` : ""}</span>`,

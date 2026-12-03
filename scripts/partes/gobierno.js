@@ -40,7 +40,7 @@ const L = TXP.gobierno = {
   // las cuentas de la Nación
   gastoCorto: t => t.replace("Jubilaciones, pensiones y otras prestaciones sociales", "Prestaciones sociales").replace("Transferencias corrientes a las provincias", "A provincias")
     .replace("Otros gastos de funcionamiento", "Otros de funcionamiento"),
-  gastoTip: d => `<b>${d.territorio}</b><br>${pct(d.pct)} del gasto primario de ${GBN.anio}<br>${n2(d.pbi)}% del PBI<br>${billones(d.millones)}`,
+  gastoTip: d => `<b>${d.territorio}</b><br>${pct(d.pct)} del gasto primario de ${GBN.anio}<br>${pct2(d.pbi)} del PBI<br>${billones(d.millones)}`,
   primario: "Resultado primario", primarioCorto: "Primario", financiero: "Resultado financiero", financieroCorto: "Financiero",
   // la recaudación
   recaudacion: "Recaudación nacional", recaudacionCorto: "Recaudación",
@@ -108,7 +108,7 @@ Object.assign(DIB, {
     const k = MED.fiscal, d = T.fiscal_provincias, fz = R.fiscal, ord = [...d].sort((p, q) => q[k] - p[k]);
     document.querySelector('[data-t="fiscal"]').textContent = L.fiscalTexto(k, fz, ord);
     // la jurisdicción que todavía no publicó el año de la ficha va con su año al lado del nombre (E12, 27 de octubre de 2026)
-    barrasH(G("fiscal"), {anim:a, data: d.map(r => fz.atrasadas[r.territorio] ? {...r, territorio: L.conAnio(r.territorio, fz.atrasadas[r.territorio])} : r), k, vf: v => (k === "resultado" && v > 0 ? "+" : "") + n1(v) + "%", af: v => v + "%",
+    barrasH(G("fiscal"), {anim:a, data: d.map(r => fz.atrasadas[r.territorio] ? {...r, territorio: L.conAnio(r.territorio, fz.atrasadas[r.territorio])} : r), k, vf: v => (k === "resultado" && v > 0 ? "+" : "") + pct(v), af: v => v + "%",
       color: k === "resultado" ? (r => r.resultado < 0 ? css("--sol") : css("--celeste")) : null});
   },
 });

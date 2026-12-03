@@ -332,7 +332,7 @@ EN.anotar("economia", () => {
       v >= 1 ? L.bCorto(v) + "M" : L.bInfimo.format(v * 1e6) + " pesos"; },
     bUsd: v => v >= 1e3 ? `US$${n1(v / 1e3)} billion` : `US$${n0(v)} million`,
     bUsdEje: v => { const L = TXP.economia; return v === 0 ? "0" : v >= 1e3 ? "US$" + L.bCorto(v / 1e3) + "B" : "US$" + L.bCorto(v) + "M"; },
-    bPbi: x => pct(x) + " of GDP", bDePesos: x => x >= 1 ? TXP.economia.bMonto(x) + " pesos" : TXP.economia.bMonto(x), bPesos: x => x + " pesos", bAcum: x => n1(x) + "% accumulated",
+    bPbi: x => pct(x) + " of GDP", bDePesos: x => x >= 1 ? TXP.economia.bMonto(x) + " pesos" : TXP.economia.bMonto(x), bPesos: x => x + " pesos", bAcum: x => pct(x) + " accumulated",
     bcrVistas: {millones: [["nominal", "In pesos"], ["real", "Adjusted for inflation"], ["pbi", "% of GDP"]],
       dolar: [["nominal", "In pesos"], ["real", "Adjusted for inflation"]], tna: [["nominal", "Rate"], ["real", "Real rate"]],
       tea: [["nominal", "Rate"], ["real", "Real rate"]], var: [["nominal", "Not adjusted"], ["real", "Adjusted for inflation"]],
@@ -380,7 +380,7 @@ EN.anotar("economia", () => {
       if (["indice", "pesos", "acum"].includes(v.t)) return m === "var"
         ? (b ? `${n}: ${conSigno(b[k])} in the 12 months through ${fm(b)}, compared with inflation of ${pct(b[c.extra.k])}.`
           : `${n}: ${conSigno(u[k])} in the 12 months through ${fm(u)}.`)
-        : (v.t === "acum" ? `${n}: interest accumulated since ${fm(con[0])} reached ${n1(u[k])}% in ${fm(u)}.` : `${n}: ${c.f(u[k])} in ${fm(u)}.`) +
+        : (v.t === "acum" ? `${n}: interest accumulated since ${fm(con[0])} reached ${pct(u[k])} in ${fm(u)}.` : `${n}: ${c.f(u[k])} in ${fm(u)}.`) +
           ` The “Over 12 months” view compares its change with inflation.`;
       if (v.t === "usd") return m === "pbi" ? `${n}: ${c.f(u[k])} in ${fm(u)}, converted to pesos at the end-of-month wholesale dollar.` + rango(c.f)
         : `${n}: ${c.f(u[k])} in ${fm(u)}${doce}.` + rango(c.f);

@@ -14,7 +14,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   // el mismo redondeo que el resto del sitio: mitad hacia arriba
   const dec = (v, n) => (Math.sign(v) * Math.round(Math.abs(v) * 10 ** n + 1e-9) / 10 ** n).toLocaleString("es-AR", {minimumFractionDigits: n, maximumFractionDigits: n});
-  const num = v => Math.round(v).toLocaleString("es-AR"), pct = v => dec(v, 1) + "%";
+  const num = v => Math.round(v).toLocaleString("es-AR"), pct = v => dec(v, 1).replace(/,0$/, "") + "%";
   const masMenos = (v, f) => (v > 0 ? "+" : v < 0 ? "−" : "") + f(Math.abs(v));
   const mil = v => Math.abs(v) >= 1e4 ? dec(v / 1000, 1) + " mil" : num(v);
   const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(s) ? "e " : "y ") + s;
