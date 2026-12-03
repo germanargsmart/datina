@@ -978,26 +978,26 @@ html:not(.js) .dest-control{display:none}
 @media (min-width:761px){.dd-grilla{grid-auto-rows:1fr}}
 @media (max-width:760px){.dd-grilla{grid-template-columns:1fr}.dd-dato .c-txt{min-height:0}}
 @media print{.dd-grupos{display:none}.dd-grupo[hidden]{display:block}.dd-dato{break-inside:avoid}.dd-mini{opacity:1}}
-/* Provincias en la portada: las 24 jurisdicciones con su bandera, por región (2 de diciembre de 2026, decisión del autor, modelo 3 de la revisión de la
-   portada): las regiones, los nombres y el orden del menú Provincias (REGIONES en 03), cada región en su panel gris, en las cuatro columnas de la
-   portada, con Noreste y Cuyo en la tercera. Hasta ese día, una lista de seis columnas en orden alfabético */
-/* balanceadas (2 de diciembre de 2026, pedido del autor): las columnas de una fila miden lo mismo y, en la que tiene dos regiones, la de abajo se
-   estira hasta el final. Los nombres en azul hondo: el azul daba 4,37 a 1 sobre el gris */
-.prov-home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e-4);align-items:stretch}
-.prov-col{display:flex;flex-direction:column;gap:var(--e-4)}
-.prov-col .prov-reg:last-child{flex:1 1 auto}
-.prov-reg{background:var(--superficie-2);border-radius:var(--r-tarjeta);padding:var(--e-4)}
-.prov-reg-tit{margin:0 0 var(--e-1);font-size:var(--t-5);line-height:1.2;font-weight:600;color:var(--azul-hondo)}
-.prov-reg-lista{margin:0;padding:0;list-style:none}
-/* un nombre largo ("Santiago del Estero", "Tierra del Fuego") va en dos renglones parejos sin agrandar su renglón */
-.prov-reg-lista a{display:flex;align-items:center;gap:var(--e-2);min-height:36px;padding:0 var(--e-2);margin:0 calc(-1 * var(--e-2));border-radius:var(--r-control);
+/* Provincias en la portada: las 24 jurisdicciones en orden alfabético, en un solo panel gris, cada una con su silueta (3 de diciembre de 2026, decisión
+   del autor entre tres maquetas, "B: siluetas"). Del 2 al 3 de diciembre fueron por región, cada región en su panel ("no me gusta nada"), y hasta el 2
+   una lista de seis columnas con banderas, sin panel. La silueta (scripts/siluetas_provincias.py, desde el mapa de la portada) va en los dos tonos de
+   los íconos de los menús: relleno celeste claro y borde azul hondo de 1,5 a cualquier escala. Seis columnas, tres desde 1079 y dos desde 640
+   píxeles: 24 entra justo en las tres, sin renglón a medias. Los nombres en azul hondo: el azul daba 4,37 a 1 sobre el gris */
+.prov-home{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--e-1) var(--e-4);margin:0;padding:var(--e-3) var(--e-4);list-style:none;
+  background:var(--superficie-2);border-radius:var(--r-tarjeta)}
+/* un nombre largo ("Santiago del Estero", "Tierra del Fuego") va en dos renglones parejos sin agrandar su renglón, de 48 para el dedo */
+.prov-home a{display:flex;align-items:center;gap:var(--e-3);min-height:var(--e-8);padding:var(--e-1) var(--e-2);margin:0 calc(-1 * var(--e-2));border-radius:var(--r-control);
   color:var(--azul-hondo);text-decoration:none;line-height:var(--i-tarjeta);text-wrap:balance}
-.prov-reg-lista a:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
-@media (hover:hover) and (pointer:fine){.prov-reg-lista a:hover{background:var(--superficie-3)}}
-@media (max-width:1079px){.prov-home{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* en el celular, cada región con sus provincias en dos columnas, y el renglón de 44 para el dedo, como era la lista */
-@media (max-width:640px){.prov-home{grid-template-columns:1fr;gap:var(--e-3)}.prov-col{gap:var(--e-3)}.prov-reg-lista{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--e-4)}
-  .prov-reg-lista a{min-height:44px}}
+.prov-home a:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
+/* la caja de la silueta, de 38 por 32: las angostas (Santa Fe, San Luis) van centradas y Tierra del Fuego, ancha por las Malvinas, usa el ancho */
+.prov-sil{flex:0 0 38px;min-width:0;height:32px;display:grid;place-items:center}
+.prov-sil svg{overflow:visible}
+.prov-sil path{fill:var(--ic-relleno);stroke:var(--azul-hondo);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@media (hover:hover) and (pointer:fine){.prov-home a:hover{background:var(--superficie-3)}.prov-home a:hover .prov-sil path{fill:var(--celeste)}}
+@media (max-width:1079px){.prov-home{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.prov-home{grid-template-columns:1fr 1fr;padding:var(--e-2) var(--e-4)}}
+/* hasta 360, la silueta un quinto más chica y menos relleno, para que "Santiago del Estero" no vaya en tres renglones */
+@media (max-width:360px){.prov-home{column-gap:var(--e-3);padding:var(--e-2) var(--e-3)}.prov-home a{gap:var(--e-2)}.prov-sil{flex-basis:30px}.prov-sil svg{transform:scale(.8)}}
 /* Historias con datos: los enlaces a todos los artículos, el Laboratorio y Curiosidades, debajo de las tarjetas */
 .hist-mas{display:flex;flex-wrap:wrap;gap:var(--e-3);margin:var(--e-6) 0 0}
 /* en el celular los botones llenan cada renglón: "Curiosidades" quedaba sola y corta debajo de los otros dos (1 de diciembre de 2026) */
