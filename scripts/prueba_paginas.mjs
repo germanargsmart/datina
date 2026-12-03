@@ -528,17 +528,9 @@ const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.qu
   const d = L(".destacado").slice(0, 4).join(","), e = L("#secciones .tg").join(","), h = L("#herramientas-grid .herr").join(","), herr = [...document.querySelectorAll("#herramientas-grid .herr")], mal = [];
   if (e !== d) mal.push("Explorá en " + e + " y los datos destacados en " + d);
   if (h !== d) mal.push("Herramientas en " + h + " y los datos destacados en " + d);
-  // Provincias (3 de diciembre de 2026, decisión del autor, "B: siluetas"): un solo panel del ancho de los datos destacados, sin regiones, con las
-  // 24 jurisdicciones en orden alfabético, cada una con su silueta
-  const ph = document.querySelector(".prov-home")?.getBoundingClientRect(), dr = [...document.querySelectorAll(".destacado")].map(e => e.getBoundingClientRect())
-    .filter(r => r.width && r.left >= 0 && r.right <= innerWidth).slice(0, 4);
-  if (!ph || !dr.length || Math.abs(ph.left - dr[0].left) > 1 || Math.abs(ph.right - Math.max(...dr.map(r => r.right))) > 1)
-    mal.push("Provincias fuera de las columnas de los datos destacados");
-  const pa = [...document.querySelectorAll(".prov-home a[href]")], pn = pa.map(a => a.textContent.trim());
-  if (pa.length !== 24 || document.querySelector(".prov-home .prov-reg, .prov-home h3")) mal.push("Provincias con " + pa.length + " enlaces o con regiones");
-  if (pn.some((n, i) => i && pn[i - 1].localeCompare(n, "es", { sensitivity: "base" }) > 0)) mal.push("Provincias fuera del orden alfabético: " + pn.join(", "));
-  if (pa.some(a => !a.querySelector(".prov-sil svg path")?.getAttribute("d") || a.querySelector(".prov-sil svg").getBoundingClientRect().width < 8))
-    mal.push("Provincias sin su silueta");
+  // sin la lista de Provincias (3 de diciembre de 2026, pedido del autor: "ya está en el mapa, queda muy redundante"): a cada provincia se
+  // llega desde el mapa y, con el teclado, desde el menú Provincias de la barra
+  if (document.querySelector(".prov-home, .provincias-home, #provh-tit")) mal.push("la portada con la lista de Provincias");
   // tarjetas balanceadas (pedido del autor del 2 de diciembre de 2026): en cada bloque, las de una misma fila miden lo mismo (2 píxeles de margen)
   const fila = sel => { const g = {}; [...document.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width && r.left >= 0 && r.right <= innerWidth)
     .forEach(r => { const t = Math.round(r.top + scrollY); (g[t] = g[t] || []).push(r.height); }); return Object.values(g).some(hs => Math.max(...hs) - Math.min(...hs) > 2); };
@@ -547,7 +539,7 @@ const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.qu
   // el texto sobre el gris de los paneles, con 4,5 a 1 de contraste (el azul daba 4,37: los nombres van en azul hondo)
   const lum = c => c.match(/[\\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
   const fondoDe = e => { for (let x = e; x; x = x.parentElement) { const f = getComputedStyle(x).backgroundColor; if (f !== "rgba(0, 0, 0, 0)") return f; } return "rgb(255, 255, 255)"; };
-  const bajos = [...document.querySelectorAll("#secciones .tg *, .prov-home *, #herramientas-grid *, #art-grid-home *, .destacado *")]
+  const bajos = [...document.querySelectorAll("#secciones .tg *, #herramientas-grid *, #art-grid-home *, .destacado *")]
     .filter(e => e.getBoundingClientRect().width && [...e.childNodes].some(t => t.nodeType === 3 && t.textContent.trim()))
     .filter(e => { const cs = getComputedStyle(e); if (parseFloat(cs.fontSize) >= 24) return false; const a = lum(cs.color), b = lum(fondoDe(e)); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 4.5; });
   if (bajos.length) mal.push("texto con poco contraste sobre el gris: " + [...new Set(bajos.map(e => e.getAttribute("class") || e.tagName))].slice(0, 4).join(", "));

@@ -565,7 +565,7 @@ def bloques(h):
 
 # página a la que pertenece cada bloque
 PAGINA_DE_BLOQUE = {"portada": "inicio", "secciones": "inicio", "articulos-home": "inicio", "herramientas-home": "inicio",
-                    "destacados": "inicio", "provincias-home": "inicio",
+                    "destacados": "inicio",
                     "provincias": "provincia", "nosotros": "nosotros", "usar-datos": "usar-datos", "contacto": "contacto", "no-encontrada": "404",
                     "laboratorio": "laboratorio"}
 def pagina_de(b):
@@ -1868,18 +1868,9 @@ _datos_destacados = (f'<div class="conmutador dd-grupos" role="group" aria-label
                                          f'{e(TITULO_DE[f[1]])}</span><h3 class="dd-preg"><a href="{url_pagina(UBIC[f[0]])}#{f[0]}">{e(_PREG_DEST.get(f[0], f[2]))}</a></h3>'
                                          '<span class="c-num"></span><span class="c-txt"></span><span class="dd-mini"></span></li>' for f in fs) + "</ul></section>"
                                for g, n, fs in _dd_grupos))
-# Provincias: las 24 jurisdicciones, cada una a su perfil. Es también la forma de llegar con el teclado a lo que muestra
-# el mapa de la portada, que el teclado saltea. Sin bajada desde el 10 de noviembre de 2026 (pedido del autor, como Historias y Herramientas):
-# Departamentos y Ordenar las 24 están en el menú Provincias y en el pie
-# Del 2 de diciembre de 2026 (modelo 3 de la revisión de la portada) al 3, por región, cada una en su panel. Desde el 3 de diciembre de 2026
-# (decisión del autor entre tres maquetas, "B: siluetas", después de "no me gusta nada" de las regiones): un solo panel gris, las 24 en orden
-# alfabético (también elegido por el autor), cada una con su silueta en lugar de la bandera, en los dos tonos de los íconos de los menús. Las
-# siluetas las arma scripts/siluetas_provincias.py desde el mapa de la portada. El menú Provincias de la barra sigue por región (REGIONES)
-import siluetas_provincias  # noqa: E402
-SILUETAS = siluetas_provincias.armar(SITIO / "datos" / "provincias.geojson")
-assert sorted(SILUETAS) == sorted(_PROVS), "las siluetas no tienen las 24 jurisdicciones"
-_provincias_home = ('<ul class="prov-home">' + "".join(f'<li><a href="{PAG_PROV[c]}"><span class="prov-sil">{SILUETAS[c]}</span>{e(NOMBRE_PROV[c])}</a></li>'
-                                                       for c in _PROVS) + "</ul>")
+# Provincias ya no va en la portada (3 de diciembre de 2026, pedido del autor: "ya está en el mapa, queda muy redundante"). Fue una
+# lista de las 24 jurisdicciones con su bandera, del 2 al 3 de diciembre por región y el 3 con la silueta de cada una. A cada perfil se
+# llega desde el mapa de la portada y, con el teclado (que saltea el mapa), desde el menú Provincias de la barra
 # Historias con datos: los tres artículos los agrega datina.js (el de la relación más marcada primero, regla aprobada el 5 de octubre de
 # 2026) antes de las piezas del Laboratorio con página propia, que escribe el constructor
 _historias_home = "".join(f'<a class="tarjeta art-card" href="{i}"><span class="art-ico">{icono_svg(ico)}</span><span class="art-txt">'
@@ -1896,7 +1887,7 @@ def _tarjeta_herr(p):
 _herramientas_home = "".join(_tarjeta_herr(p) for p in [q for q, m in FUERA_DE_MENU.items() if m == "herramientas"]
                              + _secs_de(next(x[4] for x in MENUS if x[0] == "herramientas")))
 for marca, valor in {"<!--TEMAS-BARRA-->": _barra, "<!--TEMAS-MENU-->": _menu, "<!--GRUPOS-MENU-->": _grupos_menu, "<!--CATALOGO-->": _catalogo,
-                     "<!--DESTACADOS-->": _destacados, "<!--DATOS-DESTACADOS-->": _datos_destacados, "<!--PROVINCIAS-HOME-->": _provincias_home,
+                     "<!--DESTACADOS-->": _destacados, "<!--DATOS-DESTACADOS-->": _datos_destacados,
                      "<!--HISTORIAS-HOME-->": _historias_home, "<!--HERRAMIENTAS-HOME-->": _herramientas_home,
                      '<div class="secciones-grid" id="secciones-grid"></div>': f'<div class="secciones-grid" id="secciones-grid">{_temas_portada}</div>'}.items():
     assert base.count(marca) == 1, marca

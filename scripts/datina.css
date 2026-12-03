@@ -816,7 +816,7 @@ html:not(.js) .busca-portada{display:none}
 .bloque-tit{margin:0 0 var(--e-2);font-size:var(--t-8);line-height:1;font-weight:500;letter-spacing:-.005em;color:var(--azul);font-variation-settings:"wdth" 55,"opsz" 144;font-family:var(--f-c55)}
 /* entre los bloques de la portada, el espacio de bloque y no el de capítulo (respuesta del autor del 23 de octubre de 2026, para
    compactar la portada de la Fase 2: de 48 a 72 píxeles pasaron a ser de 24 a 40) */
-.secciones,.articulos-home,.herramientas-home,.destacados,.provincias-home{padding-top:var(--bloque)}
+.secciones,.articulos-home,.herramientas-home,.destacados{padding-top:var(--bloque)}
 /* Datos destacados de la portada (pedido del autor, 6 de noviembre de 2026): datos fijos en tarjetas de fondo gris suave, sin borde ni sombra. Desde el 10 de
    noviembre de 2026 (pedido del autor) son doce, de a cuatro en la computadora, de a tres hasta 1180 píxeles (más angostas, de a cuatro crecían de alto) y de a uno en el celular.
    Un dato solo, a todo el ancho, quedaba desproporcionado. Una sola familia y cuatro tamaños, contando el título del bloque. Desde el 10 de noviembre de 2026
@@ -978,28 +978,6 @@ html:not(.js) .dest-control{display:none}
 @media (min-width:761px){.dd-grilla{grid-auto-rows:1fr}}
 @media (max-width:760px){.dd-grilla{grid-template-columns:1fr}.dd-dato .c-txt{min-height:0}}
 @media print{.dd-grupos{display:none}.dd-grupo[hidden]{display:block}.dd-dato{break-inside:avoid}.dd-mini{opacity:1}}
-/* Provincias en la portada: las 24 jurisdicciones en orden alfabético, en un solo panel gris, cada una con su silueta (3 de diciembre de 2026, decisión
-   del autor entre tres maquetas, "B: siluetas"). Del 2 al 3 de diciembre fueron por región, cada región en su panel ("no me gusta nada"), y hasta el 2
-   una lista de seis columnas con banderas, sin panel. La silueta (scripts/siluetas_provincias.py, desde el mapa de la portada) va en los dos tonos de
-   los íconos de los menús: relleno celeste claro y borde azul hondo de 1,5 a cualquier escala. Seis columnas, tres desde 1079 y dos desde 640
-   píxeles: 24 entra justo en las tres, sin renglón a medias. Los nombres en azul hondo: el azul daba 4,37 a 1 sobre el gris. El mismo día, el Chrome
-   del autor mostró la lista nueva con el CSS de las regiones (cuatro columnas, viñetas y siluetas negras): había guardado el archivo viejo con la
-   dirección nueva mientras se publicaba. Esta oración cambia la huella de datina.css para que todos lo bajen de nuevo (docs/deploy/CLOUDFLARE.md) */
-.prov-home{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--e-1) var(--e-4);margin:0;padding:var(--e-3) var(--e-4);list-style:none;
-  background:var(--superficie-2);border-radius:var(--r-tarjeta)}
-/* un nombre largo ("Santiago del Estero", "Tierra del Fuego") va en dos renglones parejos sin agrandar su renglón, de 48 para el dedo */
-.prov-home a{display:flex;align-items:center;gap:var(--e-3);min-height:var(--e-8);padding:var(--e-1) var(--e-2);margin:0 calc(-1 * var(--e-2));border-radius:var(--r-control);
-  color:var(--azul-hondo);text-decoration:none;line-height:var(--i-tarjeta);text-wrap:balance}
-.prov-home a:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
-/* la caja de la silueta, de 38 por 32: las angostas (Santa Fe, San Luis) van centradas y Tierra del Fuego, ancha por las Malvinas, usa el ancho */
-.prov-sil{flex:0 0 38px;min-width:0;height:32px;display:grid;place-items:center}
-.prov-sil svg{overflow:visible}
-.prov-sil path{fill:var(--ic-relleno);stroke:var(--azul-hondo);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-@media (hover:hover) and (pointer:fine){.prov-home a:hover{background:var(--superficie-3)}.prov-home a:hover .prov-sil path{fill:var(--celeste)}}
-@media (max-width:1079px){.prov-home{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.prov-home{grid-template-columns:1fr 1fr;padding:var(--e-2) var(--e-4)}}
-/* hasta 360, la silueta un quinto más chica y menos relleno, para que "Santiago del Estero" no vaya en tres renglones */
-@media (max-width:360px){.prov-home{column-gap:var(--e-3);padding:var(--e-2) var(--e-3)}.prov-home a{gap:var(--e-2)}.prov-sil{flex-basis:30px}.prov-sil svg{transform:scale(.8)}}
 /* Historias con datos: los enlaces a todos los artículos, el Laboratorio y Curiosidades, debajo de las tarjetas */
 .hist-mas{display:flex;flex-wrap:wrap;gap:var(--e-3);margin:var(--e-6) 0 0}
 /* en el celular los botones llenan cada renglón: "Curiosidades" quedaba sola y corta debajo de los otros dos (1 de diciembre de 2026) */
