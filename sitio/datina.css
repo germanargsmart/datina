@@ -982,7 +982,9 @@ html:not(.js) .dest-control{display:none}
    del autor entre tres maquetas, "B: siluetas"). Del 2 al 3 de diciembre fueron por región, cada región en su panel ("no me gusta nada"), y hasta el 2
    una lista de seis columnas con banderas, sin panel. La silueta (scripts/siluetas_provincias.py, desde el mapa de la portada) va en los dos tonos de
    los íconos de los menús: relleno celeste claro y borde azul hondo de 1,5 a cualquier escala. Seis columnas, tres desde 1079 y dos desde 640
-   píxeles: 24 entra justo en las tres, sin renglón a medias. Los nombres en azul hondo: el azul daba 4,37 a 1 sobre el gris */
+   píxeles: 24 entra justo en las tres, sin renglón a medias. Los nombres en azul hondo: el azul daba 4,37 a 1 sobre el gris. El mismo día, el Chrome
+   del autor mostró la lista nueva con el CSS de las regiones (cuatro columnas, viñetas y siluetas negras): había guardado el archivo viejo con la
+   dirección nueva mientras se publicaba. Esta oración cambia la huella de datina.css para que todos lo bajen de nuevo (docs/deploy/CLOUDFLARE.md) */
 .prov-home{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--e-1) var(--e-4);margin:0;padding:var(--e-3) var(--e-4);list-style:none;
   background:var(--superficie-2);border-radius:var(--r-tarjeta)}
 /* un nombre largo ("Santiago del Estero", "Tierra del Fuego") va en dos renglones parejos sin agrandar su renglón, de 48 para el dedo */
