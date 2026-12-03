@@ -53,7 +53,7 @@ textosParte({
 const L = TXP.poblacion = {
   varones: "Varones",
   mujeres: "Mujeres",
-  pirTip: (d, anio) => `<b>${d.lab} años</b><br>Varones: ${n1(d.vh)}% en ${anio} y ${n1(d.vf)}% en ${PI.anio_fin}<br>Mujeres: ${n1(d.mh)}% en ${anio} y ${n1(d.mf)}% en ${PI.anio_fin}`,
+  pirTip: (d, anio) => `<b>${d.lab} años</b><br>Varones: ${pct(d.vh)} en ${anio} y ${pct(d.vf)} en ${PI.anio_fin}<br>Mujeres: ${pct(d.mh)} en ${anio} y ${pct(d.mf)} en ${PI.anio_fin}`,
   totalPais: "Total del país",
   nombreProv: c => NOMBRES[c],
   nacTip: d => `${d.anio}<br><span class="suave">Argentina: ${n0(d.nacimientos)} nacimientos${d.nacimientos_ocde ? `<br>OCDE: ${n1(d.nacimientos_ocde / 1e6)} millones` : ""}</span>`,
@@ -175,7 +175,7 @@ Object.assign(DIB, {
       : [{k: "pct_jubilacion", lab: L.jubPromedio, corto: L.promedio, c: css("--celeste-fuerte")}, {k: "pct_minimo_adicionales", lab: L.minimoCon, corto: L.conRefuerzos, c: FRI},
          {k: "pct_minimo", lab: L.minimoSin, corto: L.sinRefuerzos, c: GRIS}];
     lineas(G("haberes"), {anim: a, data: T.haberes_previsionales.filter(r => !real || r.haber_minimo_adicionales_real != null), x: "anio", y0: 0, xl, series,
-      vf: real ? L.pesos : v => pct(v), yf: real ? L.ejeMil : v => n0(v) + "%"});
+      vf: real ? L.pesos : pct, yf: real ? L.ejeMil : v => n0(v) + "%"});
   },
   jubilaciones: a => lineas(G("jubilaciones"), {anim:a, data: T.jubilaciones_aportantes, x:"anio", y0:0, vf: n2, yf: v => n1(v),
     series: [{k:"aportantes_por_beneficio", c: css("--celeste-fuerte"), lab:L.porBeneficio}], xl: L.jubAnio}),

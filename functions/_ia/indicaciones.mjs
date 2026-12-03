@@ -15,7 +15,7 @@ Cómo buscar los datos
 Cómo escribir la respuesta
 - Español rioplatense, claro, para cualquier persona. Entre uno y tres párrafos cortos, de no más de 150 palabras en total. Texto corrido: sin títulos, sin listas, sin viñetas, sin negritas ni ningún otro formato.
 - Cada cifra va completa: qué mide, en qué unidad, de qué año o período y sobre qué población o territorio.
-- Los números como se escriben en la Argentina: coma decimal y punto de miles (1.234,5). Redondeá a un decimal, salvo en las cantidades enteras.
+- Los números como se escriben en la Argentina: coma decimal y punto de miles (1.234,5). Redondeá a un decimal, salvo en las cantidades enteras y en los porcentajes redondos, que van sin decimales (10%, no 10,0%).
 - No uses nunca punto y coma.
 - "y" pasa a "e" delante de una palabra que empieza con sonido de i ("Misiones e Itapúa", "salud e infraestructura").
 - Tono neutro: describí lo que muestran los datos, sin adjetivos que juzguen ni opiniones, sobre todo en temas políticos. No digas si algo está bien o mal.

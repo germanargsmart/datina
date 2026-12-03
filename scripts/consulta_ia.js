@@ -42,11 +42,13 @@
   const miles = t => t.replace(/(?<![\d.,])\d{5,}(?!\d|\.\d)/g, n => n.replace(/\B(?=(\d{3})+$)/g, "."));
   // "e" solo delante del sonido de la i, como yE() de datina.js: el modelo gratis escribió "en Neuquén e 0,17 en Jujuy"
   const yE = t => t.replace(/ e (?![iíIÍ]|h[iíIÍ](?![aeoáéó])|[yY](?![aeiouáéíóú]))/g, " y ");
+  // un porcentaje redondo sin ",0" ("10%", no "10,0%"), como en todo el sitio (pedido del autor del 2 de diciembre de 2026)
+  const sin0 = t => t.replace(/(\d),0+(\s?%)/g, "$1$2");
   const pintar = () => {
     pendiente = false;
     // sin marcas de formato: el modelo escribe párrafos, y si se le escapa un ** no se muestra
     // y sin espacios repetidos (el modelo gratis a veces deja dos alrededor de un número)
-    const parrafos = yE(miles(escrito.replace(/\*\*/g, "").replace(/[ \t]{2,}/g, " "))).split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+    const parrafos = sin0(yE(miles(escrito.replace(/\*\*/g, "").replace(/[ \t]{2,}/g, " ")))).split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
     const hay = texto.children;
     while (hay.length > parrafos.length) hay[hay.length - 1].remove();
     parrafos.forEach((p, i) => {

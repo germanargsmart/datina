@@ -15,7 +15,7 @@ if (el.fuera_j?.[p]) return el.fuera_j[p];
 return el.fuera || `No eligió ${NIVEL_NOMBRE[el.cargo]} en esta elección`;
 }
 const n0 = v => Number(v).toLocaleString("es-AR");
-const pct = v => (Math.round(v * 10 + 1e-9) / 10).toLocaleString("es-AR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%";
+const pct = v => (Math.round(v * 10 + 1e-9) / 10).toLocaleString("es-AR", {minimumFractionDigits: 0, maximumFractionDigits: 1}) + "%";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const natural = (a, b) => String(a).localeCompare(String(b), "es", {numeric: true, sensitivity: "base"});
 const ent = t => { const v = t === "" || t == null ? null : +t; return Number.isFinite(v) ? v : null; };

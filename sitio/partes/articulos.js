@@ -244,8 +244,8 @@ const META_CX = Object.fromEntries(R.cruces.map(m => [m.id, m]));
 const codA = f => String(f.codigo_indec).padStart(2, "0");
 const aprPais = () => {
 const d = (T.aprender_diagnostico || []).find(r => codA(r) === "00");
-return d ? `En el país, ${n1(d.mat_logra_privado)}% de los chicos de escuelas privadas llega al nivel satisfactorio o avanzado, frente a ${n1(d.mat_logra_estatal)}% en las ` +
-`estatales. En las escuelas rurales, ${n1(d.mat_logra_rural)}%.` : "";
+return d ? `En el país, ${pct(d.mat_logra_privado)} de los chicos de escuelas privadas llega al nivel satisfactorio o avanzado, frente a ${pct(d.mat_logra_estatal)} en las ` +
+`estatales. En las escuelas rurales, ${pct(d.mat_logra_rural)}.` : "";
 };
 const aprEstatal = (c, x) => {
 const D = new Map((T.aprender_diagnostico || []).map(r => [codA(r), r.mat_logra_estatal])), F = c.F.filter(f => D.get(codA(f)) != null);
@@ -281,8 +281,8 @@ const leerCruce = (c, U) => `Son ${c.n} ${U.pl}: con tan pocos casos, una o dos 
 `prueba que uno cause el otro: los dos pueden responder a otras cosas que el cruce no mide. ${U.prom}`;
 function textoArt(a, c, p = a, varias = false) {
 const Mx = META_TAB[tablaArt(a)][p.x], My = META_TAB[tablaArt(a)][p.y], U = CASOS_ART[tablaArt(a)];
-const fx = v => loc.format(`,.${Mx.dec}f`)(v), fy = v => loc.format(`,.${My.dec}f`)(v);
 const [px, rx] = partesU(p.ux), [py, ry] = partesU(p.uy);
+const fx = v => (px === "%" ? sin0 : String)(loc.format(`,.${Mx.dec}f`)(v)), fy = v => (py === "%" ? sin0 : String)(loc.format(`,.${My.dec}f`)(v));
 const vx = f => `${fx(f[p.x])}${px} ${rx}`, vy = f => `${fy(f[p.y])}${py} ${ry}`;
 const ab = Math.abs(c.rs), mismo = Math.sign(c.rs) === p.espera, entre = varias ? ` entre ${p.lx} y ${p.ly}` : "";
 const respuesta = ab >= .2 && !mismo ? "No: la relación va en sentido contrario." : respuestaR(c.rs);
@@ -331,7 +331,7 @@ const fichas = [...new Map(a.t.flatMap(t => [[t.Mx.ficha, t.Mx.nombre], [t.My.fi
 const fts = [...new Set(a.t.flatMap(t => [fuenteArt(t.Mx), fuenteArt(t.My)]))];
 const key = i => "art-" + a.id + (i ? "-" + i : "");
 const nota = document.getElementById(a.id); if (!nota) return;
-const vars = [], fmt = w => x => loc.format(`,.${w.M.dec}f`)(x) + w.pre;
+const vars = [], fmt = w => x => (w.pre === "%" ? sin0 : String)(loc.format(`,.${w.M.dec}f`)(x)) + w.pre;
 P.forEach((p, i) => [[p.x, a.t[i].Mx, a.t[i].vx, p.ux], [p.y, a.t[i].My, a.t[i].vy, p.uy]].forEach(([id, M, v, u]) => {
 if (vars.some(w => w.id === id)) return;
 const F = T[tabla].filter(f => f[id] != null), ord = [...F].sort((q, r) => r[id] - q[id]), med = d3.median(F, f => f[id]);
@@ -356,7 +356,7 @@ return {ini: S.la, fin: S.lb, m0: d3.median(F, f => f.a), m1: d3.median(F, f => 
 const M = R.cruces_series_med[S.clave || S.id];
 return {ini: M.ini, fin: M.fin, m0: M.med_ini, m1: M.med_fin, sube: M.sube, n: M.n};
 };
-const preS = (w, S) => S.pre ?? w.pre, fmtS = (w, S) => x => loc.format(`,.${S.dec ?? w.M.dec}f`)(x) + preS(w, S);
+const preS = (w, S) => S.pre ?? w.pre, fmtS = (w, S) => x => (preS(w, S) === "%" ? sin0 : String)(loc.format(`,.${S.dec ?? w.M.dec}f`)(x)) + preS(w, S);
 const secSerie = w => {
 const S = a.serie?.[w.id]; if (!S) return "";
 const r = resSerie(w, S), f = x => fmtS(w, S)(x) + (S.u ? " " + S.u : ""), k = S.baja ? r.n - r.sube : r.sube;
@@ -465,13 +465,13 @@ fuentes: "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden 
 texto: () => {
 const M = R.maddison, P = M.per, F = M.periodo_final, U = M.ultimo, E = M.etapas, C = M.caidas, AL = M.al, K = M.pasaron.casos;
 const p0 = v => n0(v) + "%";
-const ritmo = v => v < 0 ? `bajó ${n1(-v)}% por año` : `creció ${n1(v)}% por año`;
+const ritmo = v => v < 0 ? `bajó ${pct(-v)} por año` : `creció ${pct(v)} por año`;
 const frente = (a, b) => Math.abs(a - b) < .1 ? (n1(a) === n1(b) ? "al mismo ritmo que" : "casi al mismo ritmo que") : a > b ? "más rápido que" : "más lento que";
-const ambos = (x, y) => n1(x) === n1(y) ? `${n1(x)}% por año cada uno` : `${n1(x)}% y ${n1(y)}% por año`;
+const ambos = (x, y) => n1(x) === n1(y) ? `${pct(x)} por año cada uno` : `${pct(x)} y ${pct(y)} por año`;
 const e = k => E[k];
 const respuesta = `Del ${p0(P["1911-1913"].eu)} del PBI por habitante de Europa occidental en 1911-1913 al ${p0(P[F].eu)} en ${F}.`;
 const bajada = `Frente a Estados Unidos, pasó del ${p0(P["1911-1913"].usa)} al ${p0(P[F].usa)}. En ${U}, el PBI por habitante de la Argentina fue de ` +
-`${n0(M.pbi_ultimo)} dólares de 2011, ${n1(Math.abs(M.cambio_max))}% ${M.cambio_max < 0 ? "menos" : "más"} que en ${M.anio_max}, el año más alto de la serie.`;
+`${n0(M.pbi_ultimo)} dólares de 2011, ${pct(Math.abs(M.cambio_max))} ${M.cambio_max < 0 ? "menos" : "más"} que en ${M.anio_max}, el año más alto de la serie.`;
 const contexto = "Para comparar el PBI por habitante de la Argentina con el de otros países a lo largo de dos siglos no hay una estadística oficial. " +
 "Una de las más usadas es la Maddison Project Database, una base académica de la Universidad de Groningen que reúne estimaciones históricas " +
 "de cada país: para los años recientes toma las cuentas nacionales, y para los viejos, reconstrucciones de historiadores económicos. " +
@@ -484,21 +484,21 @@ const s1 = `Entre 1911 y 1913, antes de la Primera Guerra Mundial, el PBI por ha
 `que tienen datos en todos los períodos de esta comparación. En ${F} fue el ${p0(P[F].eu)} y el ${p0(P[F].usa)}, en el puesto ${P[F].puesto}.`;
 const G = M.guerra;
 const s1b = `El pico de ${G.pico_anio}, cuando llegó al ${p0(G.pico)}, tiene dos partes: de 1939 a ${G.eu_anio} el PBI por habitante de Europa occidental ` +
-`${G.eu_caida < 0 ? "bajó" : "subió"} ${n1(Math.abs(G.eu_caida))}%, con la Segunda Guerra Mundial, y de 1939 a ${G.arg_anio} el de la Argentina ${G.arg_suba < 0 ? "bajó" : "creció"} ${n1(Math.abs(G.arg_suba))}%. ` +
+`${G.eu_caida < 0 ? "bajó" : "subió"} ${pct(Math.abs(G.eu_caida))}, con la Segunda Guerra Mundial, y de 1939 a ${G.arg_anio} el de la Argentina ${G.arg_suba < 0 ? "bajó" : "creció"} ${pct(Math.abs(G.arg_suba))}. ` +
 `En 1948-1952 todavía era el ${p0(P["1948-1952"].eu)} de Europa occidental. En 1973-1977 era el ${p0(P["1973-1977"].eu)}, y en 1998-2002, el ${p0(P["1998-2002"].eu)}.`;
 const dos = (k) => {
 const a = frente(e(k).argentina, e(k).europa_occidental), b = frente(e(k).argentina, e(k).estados_unidos);
-return `${a} Europa occidental (${n1(e(k).europa_occidental)}%) y ${a === b ? "que" : b} Estados Unidos (${n1(e(k).estados_unidos)}%)`;
+return `${a} Europa occidental (${pct(e(k).europa_occidental)}) y ${a === b ? "que" : b} Estados Unidos (${pct(e(k).estados_unidos)})`;
 };
 const s2 = `De 1870 a 1913 el PBI por habitante de la Argentina ${ritmo(e("1870-1913").argentina)}, ${dos("1870-1913")}. ` +
-`De 1913 a 1950 ${ritmo(e("1913-1950").argentina)}, ${frente(e("1913-1950").argentina, e("1913-1950").europa_occidental)} Europa occidental (${n1(e("1913-1950").europa_occidental)}%). ` +
-`De 1950 a 1973 ${ritmo(e("1950-1973").argentina)}, y Europa occidental, ${n1(e("1950-1973").europa_occidental)}%. ` +
+`De 1913 a 1950 ${ritmo(e("1913-1950").argentina)}, ${frente(e("1913-1950").argentina, e("1913-1950").europa_occidental)} Europa occidental (${pct(e("1913-1950").europa_occidental)}). ` +
+`De 1950 a 1973 ${ritmo(e("1950-1973").argentina)}, y Europa occidental, ${pct(e("1950-1973").europa_occidental)}. ` +
 `De 1973 a 1990 ${ritmo(e("1973-1990").argentina)}, mientras Europa occidental y Estados Unidos crecieron ${ambos(e("1973-1990").europa_occidental, e("1973-1990").estados_unidos)}.`;
 const s2b = `De 1990 a 2010 ${ritmo(e("1990-2010").argentina)}, ${frente(e("1990-2010").argentina, e("1990-2010").europa_occidental)} Europa occidental, ` +
 `y de 2010 a ${U}, ${ritmo(e(`2010-${U}`).argentina)}. ` +
 `El PBI por habitante que la Argentina tuvo en ${U} lo alcanzaron ${listaY(M.llegaron.map(([n, a]) => `${n} en ${a}`))}.`;
 const grandesC = M.crisis.filter(c => c[1] >= 1913 && c[2] <= -15);
-const grandes = grandesC.map(c => `De ${c[0]} a ${c[1]} bajó ${n1(-c[2])}%` +
+const grandes = grandesC.map(c => `De ${c[0]} a ${c[1]} bajó ${pct(-c[2])}` +
 (c[3] ? ` y volvió a ese nivel en ${c[3]}.` : ` y en ${U} seguía debajo.`));
 const s3 = `Entre 1951 y ${U} hubo ${C.arg} años en que el PBI por habitante de la Argentina bajó frente al año anterior. Entre los ${C.paises} países con datos de todos esos años, ` +
 `la mitad tuvo ${n0(C.mediana)} años con caída o menos, y la Argentina quedó en el puesto ${C.puesto}` +
@@ -514,7 +514,7 @@ const ch = AL.pasaron.find(p => p[0] === "Chile"), uy = AL.pasaron.find(p => p[0
 const s5 = `En 1911-1913 el PBI por habitante de la Argentina era el ${p0(AL.frente_al7_inicio)} del de siete países grandes de la región juntos: Brasil, Chile, ` +
 `Colombia, México, Perú, Uruguay y Venezuela. En ${F} era el ${p0(AL.frente_al7_final)}.` +
 (ch ? ` Chile tiene más PBI por habitante que la Argentina desde ${ch[1]}` + (uy ? `, y Uruguay, desde ${uy[1]}.` : ".") : "");
-const s5b = `En 1940 la Argentina producía el ${n1(AL.peso_1940)}% del PBI de América Latina y el Caribe. En ${U}, el ${n1(AL.peso_ultimo)}%.`;
+const s5b = `En 1940 la Argentina producía el ${pct(AL.peso_1940)} del PBI de América Latina y el Caribe. En ${U}, el ${pct(AL.peso_ultimo)}.`;
 const s6 = `En ${U} la Argentina quedó en el puesto ${AL.puesto} entre ${AL.paises} países de América Latina y el Caribe. Los que tienen más PBI por habitante, ` +
 `con el año desde el que quedaron arriba, son ${listaY(AL.pasaron.map(p => p[1] ? `${p[0]} (${p[1]})` : p[0]))}.`;
 const sintesis = [`En 1911-1913 el PBI por habitante de la Argentina fue el ${p0(P["1911-1913"].eu)} del de Europa occidental. En ${F}, el ${p0(P[F].eu)}.`,

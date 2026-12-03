@@ -27,6 +27,8 @@ const TINTA = "#1d2733";
 const GRIS = "#9aa6b2";
 
 const num1 = (v) => v == null || Number.isNaN(v) ? "sin dato" : Number(v).toLocaleString("es-AR", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+// un porcentaje redondo va sin ",0" ("10%", no "10,0%"), como en todo Datina (pedido del autor del 2 de diciembre de 2026)
+const pct1 = (v) => num1(v).replace(/,0$/, "") + "%";
 const num0 = (v) => v == null ? "sin dato" : Number(v).toLocaleString("es-AR", {maximumFractionDigits: 0});
 // el semestre en palabras para los textos y el selector ("1S 2026" pasa a "Primer semestre de 2026"): los datos, las tablas y la
 // consulta SQL lo conservan como viene
@@ -331,7 +333,7 @@ function graficoGuiado(filas, width) {
         }),
         Plot.dot(filas.filter((d) => d[valor] != null), {
           x: "periodo", y: valor, fill: nombre && pocas ? nombre : CELESTE, r: 2.5,
-          tip: {format: {x: true, y: (v) => num1(v) + "%", fill: true, z: true}},
+          tip: {format: {x: true, y: (v) => pct1(v), fill: true, z: true}},
           channels: nombre ? {Nombre: nombre} : undefined
         }),
       ]
@@ -362,12 +364,12 @@ function graficoGuiado(filas, width) {
         x: valor, y: etiqueta,
         fill: (d) => cvAlto(d) ? SOL : CELESTE,
         fillOpacity: guiada.li ? 0.35 : 0.9,
-        tip: {format: {x: (v) => num1(v) + "%", y: true, fill: false}},
+        tip: {format: {x: (v) => pct1(v), y: true, fill: false}},
         channels: guiada.cv ? {"CV %": (d) => d[guiada.cv]} : undefined
       }),
       guiada.li ? Plot.ruleY(datos, {y: etiqueta, x1: guiada.li, x2: guiada.ls, stroke: TINTA, strokeWidth: 1.2}) : null,
       guiada.li ? Plot.dot(datos, {y: etiqueta, x: valor, fill: (d) => cvAlto(d) ? "#b07d00" : CELESTE, r: 3.5}) : null,
-      Plot.text(datos, {x: guiada.ls ?? valor, y: etiqueta, text: (d) => num1(d[valor]) + "%", dx: 6, textAnchor: "start", fill: TINTA}),
+      Plot.text(datos, {x: guiada.ls ?? valor, y: etiqueta, text: (d) => pct1(d[valor]), dx: 6, textAnchor: "start", fill: TINTA}),
       Plot.ruleX([0])
     ]
   });

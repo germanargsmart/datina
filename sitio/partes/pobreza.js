@@ -146,7 +146,7 @@ return barrasH(el, {anim: a, data: filas, k: "cada_1000", vf: n1, af: n0, ref: P
 tip: d => L.pinTip(d) + L.pinExtra(d)});
 mapaProv(el, {anim: a, filas, k: "cada_1000", nombre: L.pinMapa, vf: n1, extra: L.pinExtra, max: 380});
 },
-pobreza: a => lineas(G("pobreza"), {anim:a, data: T.pobreza_serie, x:"t", y0:0, mensual:true, vf: v => n1(v) + "%", yf: v => v + "%",
+pobreza: a => lineas(G("pobreza"), {anim:a, data: T.pobreza_serie, x:"t", y0:0, mensual:true, vf: pct, yf: v => v + "%",
 xl: L.semestre,
 series:[{k:"pobreza_personas", lab: L.pobreza, c:NAR, w:3}, {k:"indigencia_personas", lab: L.indigencia, c:FRI, w:2.4}]}),
 "pobreza-ninez": a => {
@@ -158,14 +158,14 @@ return barrasH(el, {anim: a, sinOrden: true, vf: pct, af: v => n0(v) + "%", l: 1
 data: L.edades.map(([k, n]) => ({codigo_indec: "e" + k, territorio: n, p: u["pobreza_" + k], i: u["indigencia_" + k]})),
 tip: L.edadTip});
 }
-return lineas(el, {anim: a, data: T.pobreza_ninez, x: "t", y0: 0, mensual: true, vf: v => n1(v) + "%", yf: v => v + "%",
+return lineas(el, {anim: a, data: T.pobreza_ninez, x: "t", y0: 0, mensual: true, vf: pct, yf: v => v + "%",
 xl: L.semestre,
 series: [{k: "pobreza_0_17", lab: L.ninez, corto: L.ninezCorto, c: NAR, w: 3}, {k: "pobreza_total", lab: L.total, corto: L.totalCorto, c: FRI, w: 2.4}]});
 },
 censo: a => {
 document.querySelector('[data-t="censo"]').textContent = L.censo(MED.censo);
 barrasH(G("censo"), {anim:a, data: T.censo2022_provincias, k: MED.censo, ref: nv.censo[MED.censo], refLab: L.pais(pct(nv.censo[MED.censo])),
-vf: v => n1(v) + "%", af: v => v + "%", dif: "puntos"});
+vf: pct, af: v => v + "%", dif: "puntos"});
 },
 internet: a => MED.internet === "mbps"
 ? barrasH(G("internet"), {anim:a, data: T.internet_fijo_provincias, k:"mbps", vf: v => n0(v) + " Mbps", af: n0})
