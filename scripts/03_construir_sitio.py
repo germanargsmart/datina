@@ -2144,6 +2144,47 @@ def metadatos(id_, titulo_social, descripcion, tipo):
     return "\n".join(m)
 
 
+# El título que ve Google (la pestaña y el resultado de búsqueda), con las palabras que la gente escribe (4 de diciembre de 2026, decisión del autor:
+# solo el <title>, la pregunta de cada página y el título al compartir quedan como están). Estrategia: docs/roadmap/SEO_Y_CONTACTO.md. Hasta unos 60
+# caracteres con " | Datina", que es lo que Google muestra entero. Una página que no está acá conserva su título de siempre
+TITULO_GOOGLE = {
+    "inicio": "Datina | Estadísticas de Argentina por provincia",
+    "trabajo": "Empleo y salarios por provincia en Argentina | Datina",
+    "economia": "Inflación, precios y actividad por provincia | Datina",
+    "empresas": "Empresas y sector privado en Argentina | Datina",
+    "pobreza": "Pobreza e indigencia por provincia en Argentina | Datina",
+    "salud": "Salud en Argentina: mortalidad y cobertura | Datina",
+    "seguridad": "Delitos y seguridad por provincia en Argentina | Datina",
+    "educacion": "Educación en Argentina: datos por provincia | Datina",
+    "poblacion": "Población de Argentina: natalidad y envejecimiento | Datina",
+    "migraciones": "Migraciones en Argentina: inmigrantes por provincia | Datina",
+    "politica": "Instituciones políticas de Argentina: Congreso y gobiernos | Datina",
+    "justicia": "Justicia en Argentina: datos por provincia | Datina",
+    "gobierno": "Cuentas públicas de Argentina por provincia | Datina",
+    "externo": "Exportaciones e importaciones de Argentina | Datina",
+    "movilidad": "Transporte y movilidad en Argentina | Datina",
+    "construccion": "Construcción y vivienda en Argentina | Datina",
+    "energia": "Energía en Argentina: producción y consumo | Datina",
+    "petroleo": "Petróleo y gas en Argentina por provincia | Datina",
+    "turismo": "Turismo en Argentina: viajeros por provincia | Datina",
+    "naturaleza": "Ambiente y naturaleza en Argentina | Datina",
+    "mesas": "Elecciones en Argentina por mesa y circuito | Datina",
+    "rutas": "Exportaciones argentinas por producto y destino | Datina",
+    "migracion-interna": "Migración interna en Argentina: a dónde se mudan | Datina",
+    "departamentos": "Datos por departamento de Argentina | Datina",
+    "catalogo": "Datos abiertos de Argentina en CSV | Datina",
+}
+
+
+def titulo_google(id_, titulo):
+    """El <title> de una página, o None si conserva el suyo. Las 24 páginas de provincia: «Chaco en números: pobreza, empleo y salarios»."""
+    if id_ in TITULO_GOOGLE:
+        return TITULO_GOOGLE[id_]
+    if id_.startswith("provincia-") and titulo and titulo.endswith(" en números"):
+        return f"{titulo}: pobreza, empleo y salarios | Datina"
+    return None
+
+
 def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, tipo="website"):
     """Arma una pagina con los bloques de `quedan` (paginas del indice) y saca el resto del marcado.
     `recorte` saca partes de los bloques que quedan (por ejemplo, el indice de articulos en la pagina de un articulo)."""
@@ -2163,6 +2204,9 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
     if titulo:
         h = h.replace(TITULO, f"<title>{e(titulo)} | Datina</title>", 1)
         h = h.replace(DESCR, f'<meta name="description" content="{e(descripcion)}">', 1)
+    _tg = titulo_google(id_, titulo)
+    if _tg:
+        h = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{e(_tg)}</title>", h, count=1)
     if id_ != "404":
         des = descripcion or html.unescape(re.search(r'content="([^"]*)"', DESCR).group(1))
         soc = titulo_social or titulo or "Datina: las 24 Argentinas en números"
@@ -2220,7 +2264,7 @@ for _c, _a in PAG_PROV.items():
                  + '<li><button type="button" class="pi-todas" data-abre="gb-provincias">Las 24 jurisdicciones</button></li></ul></div>')
         assert _h.count('<p class="pi-tit">En esta página</p>') == 1
         _h = _h.replace('<p class="pi-tit">En esta página</p>', _otra + '<p class="pi-tit">En esta página</p>', 1)
-    _h = re.sub(r"<title>[^<]*</title>", f"<title>{e(_t)} | Datina</title>", _h, count=1)
+    _h = re.sub(r"<title>[^<]*</title>", f"<title>{e(titulo_google(_a, _t))}</title>", _h, count=1)
     _h = re.sub(r'\n<script type="application/ld\+json" id="ld-tablas">.*?</script>', "", _h, count=1, flags=re.S)
     for _q, _v in [('name="description"', _d), ('property="og:description"', _d), ('name="twitter:description"', _d), ('property="og:title"', _t), ('name="twitter:title"', _t),
                    ('property="og:image:alt"', _t)]:
