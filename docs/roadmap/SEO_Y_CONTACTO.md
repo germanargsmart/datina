@@ -102,3 +102,4 @@ Este documento no abre PR ni toca código. Cuando el autor elija, cada punto sal
 - Títulos de Google: sí, solo el `<title>`. Hecho en la rama `claude/seo-titulos`: `TITULO_GOOGLE` y `titulo_google()` en `03_construir_sitio.py` (25 páginas y las 24 de provincia). La pregunta de cada página y el título al compartir no cambian.
 - Páginas por indicador y provincia: sí, prueba de 2 indicadores por 24 jurisdicciones (48 páginas). Pendiente: elegir los dos con Search Console y Google Trends.
 - Contacto: formulario real más "Avisar de un error" en cada ficha. Pendiente: canal de entrega (correo o Telegram) y secretos, con el autor.
+- Páginas por indicador y provincia: hechas en la misma rama (PR #214): `pobreza-en-<provincia>` y `salarios-en-<provincia>` (48 páginas, `scripts/seo_indicadores.py`), enlazadas desde cada perfil de provincia y entre sí. Falta decidir cuáles siguen (con Search Console y Google Trends).

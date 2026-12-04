@@ -2147,6 +2147,7 @@ def metadatos(id_, titulo_social, descripcion, tipo):
 # El título que ve Google (la pestaña y el resultado de búsqueda), con las palabras que la gente escribe (4 de diciembre de 2026, decisión del autor:
 # solo el <title>, la pregunta de cada página y el título al compartir quedan como están). Estrategia: docs/roadmap/SEO_Y_CONTACTO.md. Hasta unos 60
 # caracteres con " | Datina", que es lo que Google muestra entero. Una página que no está acá conserva su título de siempre
+TITULO_IND = {}  # los títulos de Google de las páginas de un indicador en una provincia (seo_indicadores.py), los llena el armado
 TITULO_GOOGLE = {
     "inicio": "Datina | Estadísticas de Argentina por provincia",
     "trabajo": "Empleo y salarios por provincia en Argentina | Datina",
@@ -2180,6 +2181,8 @@ def titulo_google(id_, titulo):
     """El <title> de una página, o None si conserva el suyo. Las 24 páginas de provincia: «Chaco en números: pobreza, empleo y salarios»."""
     if id_ in TITULO_GOOGLE:
         return TITULO_GOOGLE[id_]
+    if id_ in TITULO_IND:
+        return TITULO_IND[id_]
     if id_.startswith("provincia-") and titulo and titulo.endswith(" en números"):
         return f"{titulo}: pobreza, empleo y salarios | Datina"
     return None
@@ -2245,6 +2248,20 @@ assert all(_h_prov.count(x) == 1 for x in (_HIST_TODAS, _LINEA_TODAS, _TIT_GENER
 # las partes de datina.js de provincia.html (el perfil, plan técnico, fase 5): las 24 páginas fijas las piden igual, porque son copias de ella
 _PARTES_PROV = [f'<script src="partes/{_p}.js?v={PARTES_V[_p]}" defer></script>' for _p in PARTES_DE.get("provincia", [])]
 assert "provincia" in PARTES_DE.get("provincia", []) and all(_h_prov.count(_s) == 1 for _s in _PARTES_PROV), "provincia.html no pide la parte del perfil"
+import seo_indicadores  # noqa: E402
+
+
+def _ind_prov(c, n):
+    """Debajo de la línea de arriba del perfil, los enlaces a sus dos páginas de indicador (por dónde las encuentra Google y quien navega)."""
+    return (f'<p class="prov-ind">En números: <a href="{_pag_ind("pobreza", c)}">pobreza en {e(n)}</a>'
+            f' · <a href="{_pag_ind("salarios", c)}">salarios en {e(n)}</a></p>')
+
+
+def _pag_ind(tipo, c):
+    """La dirección de la página de un indicador en una jurisdicción: pobreza-en-chaco, salarios-en-chaco."""
+    return seo_indicadores.CLAVES[tipo] + PAG_PROV[c][len("provincia-"):]
+
+
 for _c, _a in PAG_PROV.items():
     _n = NOMBRE_PROV[_c]
     _t, _d = f"{_n} en números", (f"El perfil de {_n}: sus indicadores frente al total del país, su posición entre las 24 jurisdicciones, su historia y las jurisdicciones "
@@ -2252,7 +2269,7 @@ for _c, _a in PAG_PROV.items():
     _h = _h_prov.replace('<body data-pagina="provincia"', f'<body data-pagina="provincia" data-prov="{_c}"', 1)
     _h = (_h.replace(_TIT_GENERAL, f'<span id="prov-titulo-txt">{e(_t)}</span>', 1)
           .replace(_HIST_TODAS, historia_prov(_c, HISTORIA[_c]).replace(" hidden>", ">", 1) if _c in HISTORIA else "", 1)
-          .replace(_LINEA_TODAS, linea_prov(_c, HISTORIA.get(_c, {})).replace(" hidden>", ">", 1), 1))
+          .replace(_LINEA_TODAS, linea_prov(_c, HISTORIA.get(_c, {})).replace(" hidden>", ">", 1) + _ind_prov(_c, _n), 1))
     # a prueba en una provincia (rediseño de la navegación, 28 de noviembre de 2026): arriba del menú del costado, aparte de "En esta página",
     # la jurisdicción anterior y la siguiente en orden alfabético y el menú con las 24
     if _a in LATERAL_PRUEBA_PROV:
@@ -2280,6 +2297,28 @@ for _c, _a in PAG_PROV.items():
     (SITIO / f"{_a}.html").write_text(_h, encoding="utf-8", newline="\n")
     INDEXADAS.append(_a)
     PAGINA_INFO[_a] = (_t, _d)
+
+# Las páginas de un indicador en una provincia (4 de diciembre de 2026, estrategia de posicionamiento: docs/roadmap/SEO_Y_CONTACTO.md): la pobreza y los
+# salarios de cada jurisdicción, con su cifra, su puesto, la comparación con el país y la lista de las 24. Son la página de contacto sin su contenido:
+# conservan la barra, el pie y los metadatos, y todo el texto sale escrito en el HTML (seo_indicadores.py)
+_FD = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))["datos"]
+_IND_SECCION = {"pobreza": ("pobreza", "Pobreza y hogares"), "salarios": ("trabajo", "Trabajo")}
+for _tipo, _fn in (("pobreza", seo_indicadores.pobreza), ("salarios", seo_indicadores.salarios)):
+    _otro = "salarios" if _tipo == "pobreza" else "pobreza"
+    for _c in _PROVS:
+        _id, _n = _pag_ind(_tipo, _c), NOMBRE_PROV[_c]
+        _sec_id, _sec_nombre = _IND_SECCION[_tipo]
+        _ficha = "#f-pobreza-aglomerados" if _tipo == "pobreza" else "#f-salarios"
+        _enl = (f'<a href="{PAG_PROV[_c]}">el perfil de {e(_n)}</a>'
+                f' · <a href="{_pag_ind(_otro, _c)}">{"salarios" if _otro == "salarios" else "pobreza"} en {e(_n)}</a>'
+                f' · <a href="{url_pagina(_sec_id)}{_ficha}">la ficha de {e(_sec_nombre)}</a>'
+                + (' · <a href="pobreza/">el consultor de pobreza</a>' if _tipo == "pobreza" else ""))
+        _tit, _goog, _desc, _og, _sec = _fn(_c, _FD, RESUMEN, _pag_ind, _enl)
+        _sec = _sec.replace("<h2", migas((url_pagina(_sec_id), _sec_nombre), prov=False) + "<h2", 1)
+        TITULO_IND[_id] = _goog
+        OG_DATO[_id] = lambda og=_og: og
+        pagina(_id, _tit, _desc, {"contacto"},
+               recorte=lambda h, s=_sec: re.sub(r'<section class="contacto".*?</section>', lambda _: s, h, count=1, flags=re.S), titulo_social=_tit)
 # Sobre nosotros: proposito, principios y forma de trabajo de Datina
 pagina("nosotros", "Sobre nosotros",
        "Qué es Datina, para qué existe, de dónde salen sus datos y cómo se hace. Estadísticas públicas de las 24 jurisdicciones de la Argentina.",

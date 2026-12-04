@@ -1197,6 +1197,22 @@ html:not(.js) .dest-control{display:none}
 /* perfil: un indicador por tarjeta, con la tira de las 24, agrupados por tema (etapa 27) */
 .prov-grid{margin-top:var(--e-6)}
 .prov-linea{margin:var(--e-3) 0 0;font-size:var(--t-3);color:var(--muted)}
+.prov-ind{margin:var(--e-2) 0 0;font-size:var(--t-3);color:var(--muted)}
+.ind-pagina{max-width:46em}
+.ind-cifra{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--e-2) var(--e-4);margin:var(--e-4) 0}
+.ind-num{font-size:var(--t-8);font-weight:650;line-height:1.1;color:var(--celeste-fuerte)}
+.ind-que{font-size:var(--t-3);color:var(--muted);max-width:26em}
+.ind-aviso{margin:var(--e-4) 0;padding:var(--e-3) var(--e-4);border-left:3px solid var(--sol);background:var(--sol-suave);border-radius:var(--r-interno);font-size:var(--t-3)}
+.ind-sub{margin:var(--e-6) 0 var(--e-2);font-size:var(--t-3);font-weight:600}
+.ind-mas{margin:var(--e-4) 0 0;font-size:var(--t-3)}
+.rank-lista{list-style:none;margin:0;padding:0;font-size:var(--t-3);font-variant-numeric:tabular-nums}
+.rank-lista li{display:grid;grid-template-columns:minmax(7.5em,11em) 1fr 6.5em;align-items:center;gap:var(--e-3);padding:var(--e-1) var(--e-2);border-radius:var(--r-interno)}
+.rank-lista li.rank-actual{background:var(--sol-suave);font-weight:650}
+.rank-barra{display:block;height:10px;background:var(--superficie-2);border-radius:5px;overflow:hidden}
+.rank-barra i{display:block;height:100%;background:var(--celeste);border-radius:5px}
+.rank-actual .rank-barra i{background:var(--celeste-fuerte)}
+.rank-valor{text-align:right}
+@media (max-width:480px){.rank-lista li{grid-template-columns:minmax(6em,8.5em) 1fr 5.5em;gap:var(--e-2)}}
 .prov-destaca{margin-top:var(--e-6)}
 /* mientras llegan los datos, el lugar de "Dónde se destaca" queda reservado (lo abre el constructor si hay una provincia elegida): medido
    el 28 de octubre de 2026, de 336 a 356 píxeles en el celular y de 448 a 549 desde 768 */
