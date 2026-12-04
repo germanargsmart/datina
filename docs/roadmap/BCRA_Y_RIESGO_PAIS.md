@@ -30,7 +30,16 @@ Tiempos medidos: una serie de 26 años tarda 0,1 a 0,3 segundos. Bajar 549 serie
 - Depósitos por tipo de cuenta (corriente, caja de ahorros, plazo fijo) y utilización de fondos unificados.
 - Ejemplos de id: 320 y 321 (CABA), 323 y 324 (provincia de Buenos Aires).
 
-No todas las jurisdicciones tienen todas las series (hay 45, 44, 43 y 23 según la medida): **falta armar la matriz jurisdicción por medida** antes de prometer las 24. La variable 499 (San Luis) devolvió ceros en agosto y septiembre de 2026, y habría que ver cuántas series quedan en cero. Los valores son pesos corrientes: para comparar en el tiempo hay que deflactar (Datina ya tiene el IPC del INDEC para eso) o dividir por habitante.
+**Matriz armada el 4 de diciembre de 2026.** Cada total viene en dos monedas (campo `moneda`: ML pesos, ME moneda extranjera): 24 jurisdicciones por 2 medidas por 2 monedas, 96 series. Las de pesos (ML) cubren 322 meses, de 1999-12-31 a 2026-09-30. Los ids de pesos son 320 y 321 (CABA), 323 y 324 (Buenos Aires), 326 y 327 (Catamarca), 335 y 336 (Chaco), y siguen de a tres hasta 389 y 390 (Tucumán).
+
+**Unidad.** El rótulo del BCRA dice "miles de ARS", pero los valores están en millones de pesos: los préstamos de Tucumán dan 136.104 y la columna "Bancos" de la deuda provincial (Subsecretaría de Coordinación Fiscal Provincial, en millones) da 135.190. Salta (85.618 contra 92.349) y Entre Ríos (36.462 contra 43.039) también se parecen.
+
+**Por qué no se publicó.**
+- Los préstamos no sirven: Buenos Aires figura con 73 (la deuda provincial con bancos es 80.849) y Jujuy con 34 (contra 124.261). La serie no capta toda la deuda con bancos. Además tiene muchos ceros (San Luis, 309 de 322 meses, Santiago del Estero 278, Tierra del Fuego 255).
+- Los depósitos no tienen ceros, pero el BCRA no define de forma exhaustiva qué incluye "la provincia" como titular (en los boletines el sector público se divide en nacional, provincial, municipal y empresas y otros entes). San Luis queda en unos 5 millones de pesos por habitante, unas 7 veces Córdoba, sin explicación a la vista. Un ranking por habitante con ese valor atípico engañaría.
+- Pendiente para retomarlo: la definición de titular en las notas metodológicas del BCRA o una consulta al organismo, y deflactar con el IPC del INDEC.
+
+Los valores son pesos corrientes: para comparar en el tiempo hay que deflactar o dividir por habitante.
 
 Es el sector público provincial frente al sistema bancario, **no** los depósitos de las personas de cada provincia. Hoy no se usa ninguna de estas series.
 
@@ -64,7 +73,7 @@ Las secciones salen de `GRUPOS` en `03_construir_sitio.py`: Economía (`economia
 
 | Dato | Página | Cuidado |
 |---|---|---|
-| Depósitos y préstamos del sector público provincial, por jurisdicción | Gobierno (junto a la deuda provincial) y perfil provincial | Que no se lea como depósitos de las personas. Ceros a revisar. |
+| Depósitos y préstamos del sector público provincial, por jurisdicción | Gobierno (junto a la deuda provincial) y perfil provincial | Que no se lea como depósitos de las personas. Sin publicar: ver la sección 3 (definición de titular y San Luis). |
 | Tasas de préstamos | Precios y actividad (selector del BCRA) y Construcción (hipotecarios) | La inflación del BCRA no se repite: toda sale del INDEC. |
 | Riesgo país | Sector externo, junto a reservas | Fuente y fecha en cada cifra. Es un índice privado. |
 
