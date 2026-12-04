@@ -212,6 +212,8 @@ EN.anotar("CLAVE", () => {
         "f-cuenta-corriente": [usd(Math.abs(CC.total)), `current account ${CC.total < 0 ? "deficit" : "surplus"} in ${CC.anio}: counting goods, ` +
           `services, income and transfers, ${CC.total < 0 ? "more dollars left the country than came in" : "more dollars came into the country " +
           "than left"}`, `${CC.total < 0 ? "deficit" : "surplus"} in ${CC.anio}`],
+        "f-riesgo-pais": [`${n0(SX.riesgo_pais.mes_completo_valor)} basis points`, `was Argentina's average country risk in ${per(mesPer(SX.riesgo_pais.mes_completo))}`,
+          `basis points in ${per(mesPer(SX.riesgo_pais.mes_completo))}`],
         "f-reservas-bcra": [`US$${n1(SX.reservas.valor / 1000)} billion`, `in gross reserves held by the Central Bank on ${fR}`, `on ${fR}`],
       };
     })(),
@@ -460,6 +462,7 @@ EN.anotar("SERIE_CIFRA", () => ({
   "f-importaciones": "Goods imports per year, billions of dollars",
   "f-cuenta-corriente": "Current account balance per year, millions of dollars",
   "f-reservas-bcra": "Central Bank reserves, billions of dollars, December of each year and the latest month",
+  "f-riesgo-pais": "Country risk, monthly average in basis points, December of each year, the latest full month and the current month",
   "f-exporta-provincias": `Exports by province of origin, millions of dollars, ${R.externo.provincias.anio}`,
   // Turismo (etapa 2)
   "f-receptivo": "Nonresident tourists per year, millions",

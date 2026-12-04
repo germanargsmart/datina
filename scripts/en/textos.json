@@ -728,7 +728,8 @@
         "f-socios-que",
         "f-valor-kilo",
         "f-cuenta-corriente",
-        "f-reservas-bcra"
+        "f-reservas-bcra",
+        "f-riesgo-pais"
       ],
       "resumen": [
         "externo"
@@ -1007,11 +1008,13 @@
     "CLAVE.f-valor-kilo",
     "CLAVE.f-cuenta-corriente",
     "CLAVE.f-reservas-bcra",
+    "CLAVE.f-riesgo-pais",
     "SERIE_CIFRA.f-exporta-rubros",
     "SERIE_CIFRA.f-balanza",
     "SERIE_CIFRA.f-importaciones",
     "SERIE_CIFRA.f-cuenta-corriente",
     "SERIE_CIFRA.f-reservas-bcra",
+    "SERIE_CIFRA.f-riesgo-pais",
     "SERIE_CIFRA.f-exporta-provincias",
     "CLAVE.f-receptivo",
     "CLAVE.f-hoteles",
@@ -2094,7 +2097,10 @@
     "netas": "Net reserves (millions of dollars)",
     "turistas": "Tourists",
     "no_residentes": "Nonresidents",
-    "residentes": "Residents"
+    "residentes": "Residents",
+    "spread_pb": "Country risk (basis points)",
+    "dias": "Days with data",
+    "fuente": "Source"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -2998,7 +3004,9 @@
     "Vehículos para transporte de personas": "Passenger vehicles",
     "otro": "Other",
     "pais": "Country",
-    "sin_pais": "No country reported"
+    "sin_pais": "No country reported",
+    "BCRP": "Central Reserve Bank of Peru",
+    "ArgentinaDatos": "ArgentinaDatos"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -5334,6 +5342,20 @@
       "fuente": [
         "067bd531",
         "Source: INDEC (National Institute of Statistics and Censuses) and Secretariat of Tourism and Environment, International Tourism Survey"
+      ]
+    },
+    "f-riesgo-pais": {
+      "h2": [
+        "3e4ab89e",
+        "How much more do Argentine bonds yield than US Treasury bonds?"
+      ],
+      "sub": [
+        "a2a62b42",
+        "Country risk (EMBIG index spread), in basis points, monthly average, {{externo.riesgo_pais.desde}} to {{externo.riesgo_pais.hasta}}"
+      ],
+      "fuente": [
+        "f78782e8",
+        "Source: JP Morgan (EMBIG index), published by the Central Reserve Bank of Peru through the last day of its series and by ArgentinaDatos after that, monthly average"
       ]
     }
   },

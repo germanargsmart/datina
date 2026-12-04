@@ -2136,6 +2136,15 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuentes: BCRA, API de Estadísticas Monetarias y planilla de reservas internacionales y liquidez en moneda extranjera (formato del FMI), mensual</span><a href="datos/reservas_bcra.csv" data-panel="pan-f-reservas-bcra-1" download>Reservas por mes (CSV)</a><a href="datos/reservas_factores.csv" data-panel="pan-f-reservas-bcra-1" download>Qué las movió, por año (CSV)</a><a href="datos/reservas_netas.csv" data-panel="pan-f-reservas-bcra-2" hidden download>Descargar tabla (CSV)</a></div>
     </article>
 
+    <article class="ficha" id="f-riesgo-pais">
+      <h2>¿Cuánto más rinden los bonos argentinos que los del Tesoro de los Estados Unidos?</h2>
+      <p class="ficha-sub">Riesgo país (spread del índice EMBIG), en puntos básicos, promedio de cada mes, {{externo.riesgo_pais.desde}} a {{externo.riesgo_pais.hasta}}</p>
+      <div class="grafico" data-g="riesgo-pais" data-forma="lineas"></div>
+      <p class="lead" data-t="riesgo-pais"></p>
+      <p class="nota" data-t="riesgo-pais-nota"></p>
+      <div class="pie"><span>Fuente: JP Morgan (índice EMBIG), publicado por el Banco Central de Reserva del Perú hasta el último día de su serie y por ArgentinaDatos después, promedio mensual</span><a href="datos/riesgo_pais.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
   </section>
 
   <section class="tema con-pregunta" id="movilidad">

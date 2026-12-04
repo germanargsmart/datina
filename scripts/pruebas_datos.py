@@ -546,7 +546,7 @@ def prueba_errores(d, t):
 # (lg_texto). Cada unidad tiene que ser una de UNIDADES, y ninguna unidad ni fuente puede tener una de las palabras de SIN_TILDE. Los años de
 # una unidad ("pesos de 2025") no cuentan: cambian con los datos. Una unidad nueva se suma acá, después de revisar que no sea otra forma de
 # una que ya está
-UNIDADES = {"%", "% de los chicos de la edad", "% de estudiantes de 6 grado", "% de hogares", "% de la electricidad generada", "% de la población",
+UNIDADES = {"puntos básicos", "%", "% de los chicos de la edad", "% de estudiantes de 6 grado", "% de hogares", "% de la electricidad generada", "% de la población",
             "% de la población de 15 años o más", "% de la población económicamente activa", "% de la población en edad de terminarlo",
             "% de la población en viviendas particulares", "% de la producción de gas", "% de la producción de petróleo",
             "% de la superficie continental", "% de las empresas", "% de las mujeres de 25 a 54 años", "% de los varones de 25 a 54 años", "% de las personas privadas de libertad", "% de las personas ocupadas", "% de los electores", "% de los hogares",

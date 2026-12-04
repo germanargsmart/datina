@@ -37,6 +37,22 @@
    ]
   },
   {
+   "id": "org:bcrp",
+   "nombre": "Banco Central de Reserva del Perú",
+   "sigla": "BCRP",
+   "depende": "",
+   "url": "https://estadisticas.bcrp.gob.pe",
+   "alias": ["BCRP", "Banco Central de Reserva del Perú"]
+  },
+  {
+   "id": "org:argentinadatos",
+   "nombre": "ArgentinaDatos (API de datos abiertos)",
+   "sigla": "ArgentinaDatos",
+   "depende": "",
+   "url": "https://argentinadatos.com",
+   "alias": ["ArgentinaDatos"]
+  },
+  {
    "id": "org:bcra",
    "nombre": "Banco Central de la República Argentina",
    "sigla": "BCRA",
@@ -2627,6 +2643,28 @@
    "evidencia": {
     "archivo": "scripts/01_descargar.py",
     "contiene": "\"bess_provincias_aaff.xlsx\": \"boletin_provincias_aaff_\""
+   }
+  },
+  {
+   "id": "ds:riesgo_pais_bcrp.csv",
+   "nombre": "Riesgo país de la Argentina (spread del EMBIG de JP Morgan, en puntos básicos), serie diaria que republica el Banco Central de Reserva del Perú",
+   "fuente": "org:bcrp",
+   "ruta": "datos/crudo/riesgo_pais_bcrp.csv",
+   "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04710XD/json",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "with open(CRUDO / \"riesgo_pais_bcrp.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:"
+   }
+  },
+  {
+   "id": "ds:riesgo_pais_argentinadatos.csv",
+   "nombre": "Riesgo país de la Argentina (spread del EMBIG de JP Morgan, en puntos básicos), serie diaria de la API ArgentinaDatos sin fines de semana",
+   "fuente": "org:argentinadatos",
+   "ruta": "datos/crudo/riesgo_pais_argentinadatos.csv",
+   "url": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "with open(CRUDO / \"riesgo_pais_argentinadatos.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:"
    }
   },
   {
@@ -7312,6 +7350,38 @@
   },
   {
    "tipo": "alimenta",
+   "de": "ds:riesgo_pais_bcrp.csv",
+   "a": "f-riesgo-pais",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_rp_b = pd.read_csv(CRUDO / \"riesgo_pais_bcrp.csv\", parse_dates=[\"fecha\"])"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"riesgo_pais\": riesgo_pais"
+    }
+   ],
+   "tabla": "riesgo_pais"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:riesgo_pais_argentinadatos.csv",
+   "a": "f-riesgo-pais",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_rp_a = pd.read_csv(CRUDO / \"riesgo_pais_argentinadatos.csv\", parse_dates=[\"fecha\"])"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"riesgo_pais\": riesgo_pais"
+    }
+   ],
+   "tabla": "riesgo_pais"
+  },
+  {
+   "tipo": "alimenta",
    "de": "ds:bcra_series.csv",
    "a": "f-reservas-bcra",
    "evidencia": [
@@ -9450,6 +9520,11 @@
     "exportaciones_bienes_usd",
     "importaciones_bienes_usd",
     "saldo_comercial_usd"
+   ]
+  },
+  "f-riesgo-pais": {
+   "variables": [
+    "riesgo_pais_pb"
    ]
   },
   "f-cuenta-corriente": {

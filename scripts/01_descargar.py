@@ -1930,6 +1930,67 @@ def eia_brent():
     return url
 
 
+def riesgo_pais():
+    """Riesgo país de la Argentina, el spread del índice EMBIG de JP Morgan en puntos básicos sobre los bonos del Tesoro de los Estados Unidos
+    (4 de diciembre de 2026, decisión del autor: "Perú + ArgentinaDatos"). El índice es de JP Morgan y no tiene serie oficial abierta: se baja
+    de dos republicadores y cada uno queda en su archivo, tal como llega.
+    - riesgo_pais_bcrp.csv: la serie diaria del Banco Central de Reserva del Perú (API pública, código PD04710XD), desde el 2 de enero de 1998. Es
+      la fuente institucional y atrasa unos meses. Solo acepta un User-Agent genérico (Mozilla/5.0): con otro contesta 403.
+    - riesgo_pais_argentinadatos.csv: la API comunitaria ArgentinaDatos, que llega hasta el último día. Es la serie rellenada (trae sábados,
+      domingos y feriados): se descartan los fines de semana. 02 usa esta solo después del último día del BCRP.
+    Cada fuente se baja por su lado. Si una falla, queda su archivo anterior y la función avisa con un error, pero la otra ya se guardó."""
+    import json as _json
+    hoy = datetime.date.today()
+    errores = []
+
+    def _bcrp():
+        meses = {"Ene": 1, "Feb": 2, "Mar": 3, "Abr": 4, "May": 5, "Jun": 6, "Jul": 7, "Ago": 8, "Set": 9, "Sep": 9, "Oct": 10, "Nov": 11, "Dic": 12}
+        url = f"https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04710XD/json/1998-01-01/{hoy.isoformat()}"
+        abridor = urllib.request.build_opener()
+        abridor.addheaders = [("User-Agent", "Mozilla/5.0")]
+        with abridor.open(url, timeout=120) as r:
+            j = _json.loads(r.read().decode("utf-8", "replace"))
+        filas = []
+        for p in j["periods"]:
+            v = str(p["values"][0]).strip()
+            if v in ("", "n.d.", "None"):
+                continue
+            d, m, a = p["name"].split(".")
+            a = int(a)
+            filas.append((datetime.date(2000 + a if a < 50 else 1900 + a, meses[m], int(d)).isoformat(), float(v)))
+        filas.sort()
+        if len(filas) < 5000 or filas[0][0] > "1998-01-10" or len({f for f, _ in filas}) != len(filas):
+            raise ValueError(f"la serie del BCRP vino incompleta o repetida ({len(filas)} datos desde {filas[0][0] if filas else '-'})")
+        if filas[-1][0] < (hoy - datetime.timedelta(days=400)).isoformat():
+            raise ValueError(f"la serie del BCRP quedó vieja: llega hasta {filas[-1][0]}")
+        with open(CRUDO / "riesgo_pais_bcrp.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["fecha", "spread_pb"])
+            w.writerows(filas)
+
+    def _argentinadatos():
+        url = "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais"
+        j = _json.loads(leer(url, 120).decode("utf-8", "replace"))
+        filas = sorted({(x["fecha"], float(x["valor"])) for x in j if datetime.date.fromisoformat(x["fecha"]).weekday() < 5})
+        if len(filas) < 5000 or filas[0][0] > "1999-02-01" or len({f for f, _ in filas}) != len(filas):
+            raise ValueError(f"la serie de ArgentinaDatos vino incompleta o repetida ({len(filas)} datos)")
+        if filas[-1][0] < (hoy - datetime.timedelta(days=45)).isoformat():
+            raise ValueError(f"la serie de ArgentinaDatos quedó vieja: llega hasta {filas[-1][0]}")
+        with open(CRUDO / "riesgo_pais_argentinadatos.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["fecha", "spread_pb"])
+            w.writerows(filas)
+
+    for nombre, f in (("BCRP", _bcrp), ("ArgentinaDatos", _argentinadatos)):
+        try:
+            f()
+        except Exception as e:
+            errores.append(f"{nombre}: {e}")
+    if errores:
+        raise ValueError("; ".join(errores))
+    return "estadisticas.bcrp.gob.pe (PD04710XD) y api.argentinadatos.com"
+
+
 def tipo_cambio_real():
     """Índice de tipo de cambio real multilateral del BCRA (base 17 de diciembre de 2015 = 100), promedio de cada mes desde 1997 (etapa 22).
     La planilla trae los valores de cada día y los promedios de cada mes de todos los índices bilaterales y pesa unos 4 MB: se guardan solo el
@@ -2855,6 +2916,7 @@ TIPOS_SOCIEDAD = {"SOCIEDAD DE RESPONSABILIDAD LIMITADA", "SOCIEDAD POR ACCION S
 SOLO_FUNCIONES = {"jus_sociedades_resumen.csv": sociedades, "eph_poblacion_aglomerados.csv": eph_poblacion_sola,
                   "eph_informalidad.csv": eph_informalidad_sola,
                   "enre_cuadros.json.gz": enre_tarifas,
+                  "riesgo_pais_bcrp.csv": riesgo_pais, "riesgo_pais_argentinadatos.csv": riesgo_pais,
                   "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo}
 # las tablas de la API del INDEC (2 de noviembre de 2026, scripts/indec_api.py y docs/deploy/INDEC_API.md), una por una
 SOLO_FUNCIONES.update({indec_api.archivo(t): (lambda t=t: indec_api.bajar(CRUDO, [t])) for t in indec_api.TABLAS})
@@ -2928,6 +2990,7 @@ ARCHIVOS_DEL_REGISTRO = {
     "precios de los combustibles por estación (Res. 1104/2004)": ["se_precios_combustibles.csv"],
     "demanda eléctrica por provincia y tipo de usuario (CAMMESA)": ["cammesa_demanda_provincias.csv"],
     "tipo de cambio real multilateral (BCRA)": ["bcra_itcrm.csv"],
+    "riesgo_pais_bcrp.csv": ["riesgo_pais_argentinadatos.csv"],
     "remuneraciones por provincia (OEDE)": ["oede_remuneraciones_provincias.csv"],
     "salario docente por provincia (CECE)": ["cgecse_salario_docente.csv"],
     "inversión educativa por provincia (CECE)": ["cgecse_inversion_educativa.csv"],
@@ -2983,6 +3046,7 @@ for _nombre, _f in [("votaciones nominales", votaciones), ("exportaciones por se
                     ("series del sector externo (API de Series de Tiempo)", series_sector_externo),
                     ("estadísticas monetarias y reservas (API del BCRA)", bcra_monetarias),
                     ("planilla de reservas internacionales y liquidez (BCRA)", bcra_planilla_reservas),
+                    ("riesgo_pais_bcrp.csv", riesgo_pais),
                     ("índices de la Universidad Torcuato Di Tella", utdt_series),
                     ("sociedades constituidas por año y provincia (Registro Nacional de Sociedades)", sociedades),
                     ("calendario de difusión (INDEC)", indec_calendario),
