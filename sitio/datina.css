@@ -2459,6 +2459,9 @@ h3.ia-tit{font-size:var(--t-4)}
 .campo textarea{resize:vertical;min-height:140px}
 .campo input:focus-visible,.campo textarea:focus-visible{outline:3px solid var(--sol);outline-offset:1px}
 .form-nota{margin:0;font-size:var(--t-2);color:var(--muted)}
+.campo-web{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-estado{margin-left:var(--e-3)}
+.form-ficha{padding:var(--e-3) var(--e-4);border-left:3px solid var(--celeste);background:var(--celeste-velo);border-radius:var(--r-interno)}
 .form-contacto .boton{justify-self:start}
 /* Contacto con nombre y apellido (25 de noviembre de 2026): uno al lado del otro desde 560 píxeles, uno debajo del otro en el celular */
 .campos-dos{display:grid;gap:var(--e-4)}

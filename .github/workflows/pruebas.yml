@@ -67,6 +67,8 @@ jobs:
       - run: node scripts/prueba_datos_api.mjs
       # las búsquedas de Google (functions/_tendencias, 2 de noviembre de 2026): con un RSS de ejemplo, sin red
       - run: node scripts/prueba_tendencias.mjs
+      # los mensajes de Contacto y de «Avisar de un error» (functions/_contacto, 4 de diciembre de 2026): con Resend simulado, sin red ni clave
+      - run: node scripts/prueba_contacto.mjs
       # la descarga de la API del INDEC (scripts/indec_api.py, 2 de noviembre de 2026): con una API simulada, sin red ni token
       - run: python scripts/prueba_indec_api.py
       # las escuelas y los hospitales de cada provincia (scripts/establecimientos.py, 9 de noviembre de 2026): archivos de juguete y lo
