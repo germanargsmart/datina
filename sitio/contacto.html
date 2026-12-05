@@ -34,7 +34,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
      mismas versiones que daban cdnjs y jsDelivr): si una de esas CDN fallaba o estaba bloqueada, las páginas quedaban vacías -->
 <script src="lib/d3-7.8.5.min.js?v=a029baa963" defer></script>
 <script src="lib/topojson-client-3.1.0.min.js?v=bc057598e8" defer></script>
-<link rel="stylesheet" href="datina.css?v=2e02689185">
+<link rel="stylesheet" href="datina.css?v=04fab710ca">
 </head>
 <body data-pagina="contacto">
 <!-- "Saltar al contenido" (Fase 2, paso 6, respuesta del autor del 23 de octubre de 2026): la primera parada del teclado, que solo se ve
@@ -105,7 +105,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="contacto" id="contacto" aria-labelledby="contacto-tit">
     <nav class="migas" aria-label="Ubicación"><ol><li><a href="./">Datina</a></li></ol></nav><h1 id="contacto-tit">Contacto</h1>
     <p class="nos-bajada">Para avisar de un error en un dato, sugerir una fuente o una pregunta, o contar cómo usás Datina.</p>
-    <form class="form-contacto form-correo" id="form-correo" data-correo="ra.moc.anitad@otcatnoc" hidden><div class="campos-dos"><label class="campo"><span>Nombre</span><input type="text" name="nombre" autocomplete="given-name" required></label><label class="campo"><span>Apellido</span><input type="text" name="apellido" autocomplete="family-name" required></label></div><label class="campo"><span>Correo</span><input type="email" name="correo" autocomplete="email" required></label><label class="campo"><span>Mensaje</span><textarea name="mensaje" rows="6" required></textarea></label><p class="form-nota">Al tocar Enviar se abre tu programa de correo con el mensaje listo para mandar. Te respondemos al correo que pongas.</p><button type="submit" class="boton principal">Enviar</button><div class="form-respaldo" hidden><p class="form-nota" role="status">¿No se abrió tu programa de correo? Copiá el mensaje y mandalo a <a data-correo="ra.moc.anitad@otcatnoc" href="contacto">nuestro correo</a>.</p><button type="button" class="boton chico accion" data-copiar>Copiar mensaje</button></div></form><p class="form-nota contacto-correo">También podés escribirnos directo a <a data-correo="ra.moc.anitad@otcatnoc" href="contacto">nuestro correo</a>.<noscript> contacto arroba datina.com.ar</noscript></p>
+    <form class="form-contacto form-correo" id="form-correo" data-correo="ra.moc.anitad@otcatnoc" hidden><p class="form-ficha form-nota" hidden></p><label class="campo"><span>Mensaje</span><textarea name="mensaje" rows="6" required minlength="10" maxlength="4000" placeholder="Qué dato está mal y qué fuente muestra otro valor, qué te gustaría ver en Datina, o lo que quieras contarnos"></textarea></label><div class="campos-dos"><label class="campo"><span>Tu correo (opcional)</span><input type="email" name="correo" autocomplete="email"></label><label class="campo"><span>Tu nombre (opcional)</span><input type="text" name="nombre" autocomplete="name"></label></div><div class="campo-web" aria-hidden="true"><label>No completar este campo<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div><p class="form-nota">Solo hace falta el mensaje. Si dejás tu correo, te respondemos ahí.</p><button type="submit" class="boton principal">Enviar</button><span class="form-estado form-nota" role="status"></span><div class="form-respaldo" hidden><p class="form-nota">No pudimos enviarlo desde acá. Se abrió tu programa de correo con el mensaje listo. ¿No se abrió? Copiá el mensaje y mandalo a <a data-correo="ra.moc.anitad@otcatnoc" href="contacto">nuestro correo</a>.</p><button type="button" class="boton chico accion" data-copiar>Copiar mensaje</button></div></form><p class="form-gracias" id="correo-gracias" role="status" hidden>Gracias, recibimos tu mensaje. Si dejaste un correo, te respondemos ahí.</p><p class="form-nota contacto-correo">También podés escribirnos directo a <a data-correo="ra.moc.anitad@otcatnoc" href="contacto">nuestro correo</a>.<noscript> contacto arroba datina.com.ar</noscript></p>
   </section>
 
   
@@ -229,7 +229,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="datos/fichas.js?v=b8e8d7ec15" defer></script>
-<script src="datina.js?v=8588401fe7" defer></script>
+<script src="datos/fichas.js?v=873db940ed" defer></script>
+<script src="datina.js?v=ed79f2a2e0" defer></script>
 </body>
 </html>

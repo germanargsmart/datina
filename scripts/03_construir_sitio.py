@@ -1905,20 +1905,23 @@ if not FORMULARIOS:
     # lo arma al cargar, así los robots que juntan correos no lo leen. Sin JavaScript, escrito con "arroba"
     _correo = SITIO_CONF.get("correo_contacto", "").strip()
     assert not _correo or re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", _correo), 'datos/manual/sitio.json: "correo_contacto" no es un correo'
-    # desde el 25 de noviembre de 2026 (pedido del autor), con nombre, apellido, correo y mensaje: Enviar abre el programa de correo de quien escribe
-    # con el mensaje armado para esa dirección (datina.js). No pasa por ningún servidor. Sin JavaScript queda oculto y se ve solo la dirección.
-    # Los textos no dicen "formulario": la prueba de metadatos (E9) lo reserva para el aviso de cuando no hay correo
+    # desde el 4 de diciembre de 2026 (decisión del autor), con un solo dato obligatorio: el mensaje sale por /api/contacto (functions/_contacto/) y,
+    # si esa función no está configurada o no contesta, se abre el programa de correo de quien escribe con el mensaje armado (datina.js). Sin JavaScript
+    # queda oculto y se ve solo la dirección. Los textos no dicen "formulario": la prueba de metadatos (E9) lo reserva para el aviso de cuando no hay correo
     _c_rev = _correo[::-1]
     _contacto = (f'<form class="form-contacto form-correo" id="form-correo" data-correo="{_c_rev}" hidden>'
-                 '<div class="campos-dos"><label class="campo"><span>Nombre</span><input type="text" name="nombre" autocomplete="given-name" required></label>'
-                 '<label class="campo"><span>Apellido</span><input type="text" name="apellido" autocomplete="family-name" required></label></div>'
-                 '<label class="campo"><span>Correo</span><input type="email" name="correo" autocomplete="email" required></label>'
-                 '<label class="campo"><span>Mensaje</span><textarea name="mensaje" rows="6" required></textarea></label>'
-                 '<p class="form-nota">Al tocar Enviar se abre tu programa de correo con el mensaje listo para mandar. Te respondemos al correo que pongas.</p>'
-                 '<button type="submit" class="boton principal">Enviar</button>'
-                 '<div class="form-respaldo" hidden><p class="form-nota" role="status">¿No se abrió tu programa de correo? Copiá el mensaje y mandalo a '
-                 f'<a data-correo="{_c_rev}" href="contacto">nuestro correo</a>.</p>'
+                 '<p class="form-ficha form-nota" hidden></p>'
+                 '<label class="campo"><span>Mensaje</span><textarea name="mensaje" rows="6" required minlength="10" maxlength="4000" '
+                 'placeholder="Qué dato está mal y qué fuente muestra otro valor, qué te gustaría ver en Datina, o lo que quieras contarnos"></textarea></label>'
+                 '<div class="campos-dos"><label class="campo"><span>Tu correo (opcional)</span><input type="email" name="correo" autocomplete="email"></label>'
+                 '<label class="campo"><span>Tu nombre (opcional)</span><input type="text" name="nombre" autocomplete="name"></label></div>'
+                 '<div class="campo-web" aria-hidden="true"><label>No completar este campo<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>'
+                 '<p class="form-nota">Solo hace falta el mensaje. Si dejás tu correo, te respondemos ahí.</p>'
+                 '<button type="submit" class="boton principal">Enviar</button><span class="form-estado form-nota" role="status"></span>'
+                 '<div class="form-respaldo" hidden><p class="form-nota">No pudimos enviarlo desde acá. Se abrió tu programa de correo con el mensaje listo. '
+                 f'¿No se abrió? Copiá el mensaje y mandalo a <a data-correo="{_c_rev}" href="contacto">nuestro correo</a>.</p>'
                  '<button type="button" class="boton chico accion" data-copiar>Copiar mensaje</button></div></form>'
+                 '<p class="form-gracias" id="correo-gracias" role="status" hidden>Gracias, recibimos tu mensaje. Si dejaste un correo, te respondemos ahí.</p>'
                  f'<p class="form-nota contacto-correo">También podés escribirnos directo a <a data-correo="{_c_rev}" href="contacto">nuestro correo</a>.'
                  f'<noscript> {_correo.replace("@", " arroba ")}</noscript></p>' if _correo else
                  '<p class="form-nota">El formulario de contacto todavía no está disponible.</p>')
@@ -2144,6 +2147,50 @@ def metadatos(id_, titulo_social, descripcion, tipo):
     return "\n".join(m)
 
 
+# El título que ve Google (la pestaña y el resultado de búsqueda), con las palabras que la gente escribe (4 de diciembre de 2026, decisión del autor:
+# solo el <title>, la pregunta de cada página y el título al compartir quedan como están). Estrategia: docs/roadmap/SEO_Y_CONTACTO.md. Hasta unos 60
+# caracteres con " | Datina", que es lo que Google muestra entero. Una página que no está acá conserva su título de siempre
+TITULO_IND = {}  # los títulos de Google de las páginas de un indicador en una provincia (seo_indicadores.py), los llena el armado
+TITULO_GOOGLE = {
+    "inicio": "Datina | Estadísticas de Argentina por provincia",
+    "trabajo": "Empleo y salarios por provincia en Argentina | Datina",
+    "economia": "Inflación, precios y actividad por provincia | Datina",
+    "empresas": "Empresas y sector privado en Argentina | Datina",
+    "pobreza": "Pobreza e indigencia por provincia en Argentina | Datina",
+    "salud": "Salud en Argentina: mortalidad y cobertura | Datina",
+    "seguridad": "Delitos y seguridad por provincia en Argentina | Datina",
+    "educacion": "Educación en Argentina: datos por provincia | Datina",
+    "poblacion": "Población de Argentina: natalidad y envejecimiento | Datina",
+    "migraciones": "Migraciones en Argentina: inmigrantes por provincia | Datina",
+    "politica": "Instituciones políticas de Argentina: Congreso y gobiernos | Datina",
+    "justicia": "Justicia en Argentina: datos por provincia | Datina",
+    "gobierno": "Cuentas públicas de Argentina por provincia | Datina",
+    "externo": "Exportaciones e importaciones de Argentina | Datina",
+    "movilidad": "Transporte y movilidad en Argentina | Datina",
+    "construccion": "Construcción y vivienda en Argentina | Datina",
+    "energia": "Energía en Argentina: producción y consumo | Datina",
+    "petroleo": "Petróleo y gas en Argentina por provincia | Datina",
+    "turismo": "Turismo en Argentina: viajeros por provincia | Datina",
+    "naturaleza": "Ambiente y naturaleza en Argentina | Datina",
+    "mesas": "Elecciones en Argentina por mesa y circuito | Datina",
+    "rutas": "Exportaciones argentinas por producto y destino | Datina",
+    "migracion-interna": "Migración interna en Argentina: a dónde se mudan | Datina",
+    "departamentos": "Datos por departamento de Argentina | Datina",
+    "catalogo": "Datos abiertos de Argentina en CSV | Datina",
+}
+
+
+def titulo_google(id_, titulo):
+    """El <title> de una página, o None si conserva el suyo. Las 24 páginas de provincia: «Chaco en números: pobreza, empleo y salarios»."""
+    if id_ in TITULO_GOOGLE:
+        return TITULO_GOOGLE[id_]
+    if id_ in TITULO_IND:
+        return TITULO_IND[id_]
+    if id_.startswith("provincia-") and titulo and titulo.endswith(" en números"):
+        return f"{titulo}: pobreza, empleo y salarios | Datina"
+    return None
+
+
 def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, tipo="website"):
     """Arma una pagina con los bloques de `quedan` (paginas del indice) y saca el resto del marcado.
     `recorte` saca partes de los bloques que quedan (por ejemplo, el indice de articulos en la pagina de un articulo)."""
@@ -2163,6 +2210,9 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
     if titulo:
         h = h.replace(TITULO, f"<title>{e(titulo)} | Datina</title>", 1)
         h = h.replace(DESCR, f'<meta name="description" content="{e(descripcion)}">', 1)
+    _tg = titulo_google(id_, titulo)
+    if _tg:
+        h = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{e(_tg)}</title>", h, count=1)
     if id_ != "404":
         des = descripcion or html.unescape(re.search(r'content="([^"]*)"', DESCR).group(1))
         soc = titulo_social or titulo or "Datina: las 24 Argentinas en números"
@@ -2201,6 +2251,20 @@ assert all(_h_prov.count(x) == 1 for x in (_HIST_TODAS, _LINEA_TODAS, _TIT_GENER
 # las partes de datina.js de provincia.html (el perfil, plan técnico, fase 5): las 24 páginas fijas las piden igual, porque son copias de ella
 _PARTES_PROV = [f'<script src="partes/{_p}.js?v={PARTES_V[_p]}" defer></script>' for _p in PARTES_DE.get("provincia", [])]
 assert "provincia" in PARTES_DE.get("provincia", []) and all(_h_prov.count(_s) == 1 for _s in _PARTES_PROV), "provincia.html no pide la parte del perfil"
+import seo_indicadores  # noqa: E402
+
+
+def _ind_prov(c, n):
+    """Debajo de la línea de arriba del perfil, los enlaces a sus dos páginas de indicador (por dónde las encuentra Google y quien navega)."""
+    return (f'<p class="prov-ind">En números: <a href="{_pag_ind("pobreza", c)}">pobreza en {e(n)}</a>'
+            f' · <a href="{_pag_ind("salarios", c)}">salarios en {e(n)}</a></p>')
+
+
+def _pag_ind(tipo, c):
+    """La dirección de la página de un indicador en una jurisdicción: pobreza-en-chaco, salarios-en-chaco."""
+    return seo_indicadores.CLAVES[tipo] + PAG_PROV[c][len("provincia-"):]
+
+
 for _c, _a in PAG_PROV.items():
     _n = NOMBRE_PROV[_c]
     _t, _d = f"{_n} en números", (f"El perfil de {_n}: sus indicadores frente al total del país, su posición entre las 24 jurisdicciones, su historia y las jurisdicciones "
@@ -2208,7 +2272,7 @@ for _c, _a in PAG_PROV.items():
     _h = _h_prov.replace('<body data-pagina="provincia"', f'<body data-pagina="provincia" data-prov="{_c}"', 1)
     _h = (_h.replace(_TIT_GENERAL, f'<span id="prov-titulo-txt">{e(_t)}</span>', 1)
           .replace(_HIST_TODAS, historia_prov(_c, HISTORIA[_c]).replace(" hidden>", ">", 1) if _c in HISTORIA else "", 1)
-          .replace(_LINEA_TODAS, linea_prov(_c, HISTORIA.get(_c, {})).replace(" hidden>", ">", 1), 1))
+          .replace(_LINEA_TODAS, linea_prov(_c, HISTORIA.get(_c, {})).replace(" hidden>", ">", 1) + _ind_prov(_c, _n), 1))
     # a prueba en una provincia (rediseño de la navegación, 28 de noviembre de 2026): arriba del menú del costado, aparte de "En esta página",
     # la jurisdicción anterior y la siguiente en orden alfabético y el menú con las 24
     if _a in LATERAL_PRUEBA_PROV:
@@ -2220,7 +2284,7 @@ for _c, _a in PAG_PROV.items():
                  + '<li><button type="button" class="pi-todas" data-abre="gb-provincias">Las 24 jurisdicciones</button></li></ul></div>')
         assert _h.count('<p class="pi-tit">En esta página</p>') == 1
         _h = _h.replace('<p class="pi-tit">En esta página</p>', _otra + '<p class="pi-tit">En esta página</p>', 1)
-    _h = re.sub(r"<title>[^<]*</title>", f"<title>{e(_t)} | Datina</title>", _h, count=1)
+    _h = re.sub(r"<title>[^<]*</title>", f"<title>{e(titulo_google(_a, _t))}</title>", _h, count=1)
     _h = re.sub(r'\n<script type="application/ld\+json" id="ld-tablas">.*?</script>', "", _h, count=1, flags=re.S)
     for _q, _v in [('name="description"', _d), ('property="og:description"', _d), ('name="twitter:description"', _d), ('property="og:title"', _t), ('name="twitter:title"', _t),
                    ('property="og:image:alt"', _t)]:
@@ -2236,6 +2300,28 @@ for _c, _a in PAG_PROV.items():
     (SITIO / f"{_a}.html").write_text(_h, encoding="utf-8", newline="\n")
     INDEXADAS.append(_a)
     PAGINA_INFO[_a] = (_t, _d)
+
+# Las páginas de un indicador en una provincia (4 de diciembre de 2026, estrategia de posicionamiento: docs/roadmap/SEO_Y_CONTACTO.md): la pobreza y los
+# salarios de cada jurisdicción, con su cifra, su puesto, la comparación con el país y la lista de las 24. Son la página de contacto sin su contenido:
+# conservan la barra, el pie y los metadatos, y todo el texto sale escrito en el HTML (seo_indicadores.py)
+_FD = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))["datos"]
+_IND_SECCION = {"pobreza": ("pobreza", "Pobreza y hogares"), "salarios": ("trabajo", "Trabajo")}
+for _tipo, _fn in (("pobreza", seo_indicadores.pobreza), ("salarios", seo_indicadores.salarios)):
+    _otro = "salarios" if _tipo == "pobreza" else "pobreza"
+    for _c in _PROVS:
+        _id, _n = _pag_ind(_tipo, _c), NOMBRE_PROV[_c]
+        _sec_id, _sec_nombre = _IND_SECCION[_tipo]
+        _ficha = "#f-pobreza-aglomerados" if _tipo == "pobreza" else "#f-salarios"
+        _enl = (f'<a href="{PAG_PROV[_c]}">el perfil de {e(_n)}</a>'
+                f' · <a href="{_pag_ind(_otro, _c)}">{"salarios" if _otro == "salarios" else "pobreza"} en {e(_n)}</a>'
+                f' · <a href="{url_pagina(_sec_id)}{_ficha}">la ficha de {e(_sec_nombre)}</a>'
+                + (' · <a href="pobreza/">el consultor de pobreza</a>' if _tipo == "pobreza" else ""))
+        _tit, _goog, _desc, _og, _sec = _fn(_c, _FD, RESUMEN, _pag_ind, _enl)
+        _sec = _sec.replace("<h2", migas((url_pagina(_sec_id), _sec_nombre), prov=False) + "<h2", 1)
+        TITULO_IND[_id] = _goog
+        OG_DATO[_id] = lambda og=_og: og
+        pagina(_id, _tit, _desc, {"contacto"},
+               recorte=lambda h, s=_sec: re.sub(r'<section class="contacto".*?</section>', lambda _: s, h, count=1, flags=re.S), titulo_social=_tit)
 # Sobre nosotros: proposito, principios y forma de trabajo de Datina
 pagina("nosotros", "Sobre nosotros",
        "Qué es Datina, para qué existe, de dónde salen sus datos y cómo se hace. Estadísticas públicas de las 24 jurisdicciones de la Argentina.",

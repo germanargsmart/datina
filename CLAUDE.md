@@ -46,6 +46,9 @@ scripts/ingles.py              desde el 28 de noviembre de 2026, la edición en 
                                escribe el código en scripts/en/huellas.json (python scripts/ingles.py --anotar). Apagada para el público ("ingles": false
                                en datos/manual/sitio.json: noindex y sin enlaces). Si falla en la actualización automática, el castellano se publica igual.
                                En castellano, los textos fijos de la interfaz de datina.js pasan por tr() y dan el mismo texto
+scripts/seo_indicadores.py     desde el 4 de diciembre de 2026, las 48 páginas pobreza-en-<provincia> y salarios-en-<provincia> (estrategia de posicionamiento,
+                               docs/roadmap/SEO_Y_CONTACTO.md): el texto sale de fichas.json y 03 las arma sobre la página de Contacto. Se miden de muestra
+                               pobreza-en-chaco y salarios-en-neuquen en las pruebas de peso, de 320 píxeles y de páginas
 scripts/relaciones.py          arma el Explorador de relaciones (relaciones.html) desde datos/manual/relaciones.json y lo valida
 scripts/catalogo.py            arma la lista del Catálogo de datos (catalogo.html) y valida que cada tabla publicada tenga dónde se usa (datos/manual/catalogo.json).
                                Desde el 13 de noviembre de 2026 da también lo de sitio/datos/catalogo.json (03 lo escribe): una entrada por tabla con sus

@@ -226,27 +226,57 @@ const icono = (n, cls = "") => ICONOS[n] ? `<svg class="iso tono-${ICONOS[n].t} 
 document.querySelectorAll("[data-icono]").forEach(el => { el.innerHTML = icono(el.dataset.icono); });
 // el correo de Contacto (14 de noviembre de 2026): viene al revés en data-correo, así los robots que juntan correos de las páginas no lo leen
 document.querySelectorAll("a[data-correo]").forEach(a => { const c = [...a.dataset.correo].reverse().join(""); a.href = "mailto:" + c; a.textContent = c; });
-// Contacto con nombre, apellido, correo y mensaje (25 de noviembre de 2026, pedido del autor): Enviar abre el programa de correo de quien escribe con el
-// mensaje armado para esa dirección, sin pasar por ningún servidor. Si no se abre (una computadora sin programa de correo), aparece cómo copiarlo
+// Contacto (4 de diciembre de 2026, decisión del autor): un solo dato obligatorio, el mensaje, que sale por /api/contacto (functions/_contacto/). El
+// 25 de noviembre abría el programa de correo de quien escribe y fallaba en las computadoras sin uno configurado: ahora eso queda de respaldo, si la
+// función no está configurada (503) o no contesta, con el mensaje armado y la opción de copiarlo. «Avisar de un error» (pie de cada ficha) llega acá con
+// ?ficha=f-...&p=la pregunta de la ficha
 const formCorreo = document.getElementById("form-correo");
 if (formCorreo) {
   const dir = [...formCorreo.dataset.correo].reverse().join(""), respaldo = formCorreo.querySelector(".form-respaldo");
+  const aviso = formCorreo.querySelector(".form-ficha"), estado = formCorreo.querySelector(".form-estado"), boton = formCorreo.querySelector("button[type=submit]");
+  const gracias = document.getElementById("correo-gracias"), t0 = Date.now();
+  const q = new URLSearchParams(location.search);
+  const ficha = /^f-[\w-]{1,100}$/.test(q.get("ficha") || "") ? q.get("ficha") : "", pregunta = ficha ? (q.get("p") || "").slice(0, 300) : "";
+  if (ficha) { aviso.textContent = `Avisás de un error en esta ficha: ${pregunta || ficha}`; aviso.hidden = false; }
+  const campo = n => String(new FormData(formCorreo).get(n) || "").trim();
   const armar = () => {
-    const d = new FormData(formCorreo), nom = `${d.get("nombre")} ${d.get("apellido")}`.trim().replace(/\s+/g, " ");
+    const nom = campo("nombre").replace(/\s+/g, " ");
     // el correo va al pie del mensaje: es el que pone quien escribe, aunque mande el mensaje desde otra cuenta
-    return {asunto: `Contacto desde Datina: ${nom}`, cuerpo: `${String(d.get("mensaje")).trim()}\n\n${nom}\n${String(d.get("correo")).trim()}`};
+    return {asunto: ficha ? `Error en un dato: ${pregunta || ficha}` : `Contacto desde Datina${nom ? ": " + nom : ""}`,
+      cuerpo: [ficha ? `Ficha: ${ficha}` : "", campo("mensaje"), "", nom, campo("correo")].filter((x, i) => x || i === 2).join("\n").trim()};
   };
-  formCorreo.hidden = false;
-  formCorreo.addEventListener("submit", ev => {
-    ev.preventDefault();
+  const aMano = () => {
     const {asunto, cuerpo} = armar();
+    estado.textContent = "";
     location.href = `mailto:${dir}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
     respaldo.hidden = false;
+  };
+  const ERRORES = {mensaje_corto: "El mensaje es muy corto: contanos un poco más.", mensaje_largo: "El mensaje es demasiado largo.",
+    correo: "Revisá el correo: no parece una dirección.", demasiado_rapido: "Esperá un instante y tocá Enviar de nuevo."};
+  formCorreo.hidden = false;
+  formCorreo.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    boton.disabled = true; estado.textContent = "Enviando…";
+    try {
+      const r = await fetch("/api/contacto", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({mensaje: campo("mensaje"), correo: campo("correo"), nombre: campo("nombre"), ficha, pregunta, web: campo("web"), t: t0})});
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { formCorreo.hidden = true; gracias.hidden = false; gracias.tabIndex = -1; gracias.focus(); }
+      else if (r.status === 400 && ERRORES[j.error]) { estado.textContent = ERRORES[j.error]; boton.disabled = false; }
+      else { aMano(); boton.disabled = false; }
+    } catch { aMano(); boton.disabled = false; }
   });
   formCorreo.querySelector("[data-copiar]").addEventListener("click", async ev => {
     const {asunto, cuerpo} = armar(), b = ev.currentTarget;
     try { await navigator.clipboard.writeText(`Para: ${dir}\nAsunto: ${asunto}\n\n${cuerpo}`); b.textContent = "Mensaje copiado"; }
     catch { b.textContent = "No se pudo copiar"; }
+  });
+} else {
+  // «Avisar de un error» en el pie de cada ficha (4 de diciembre de 2026): lleva a Contacto con la ficha ya identificada
+  document.querySelectorAll("article.ficha[id] .pie").forEach(pie => {
+    const f = pie.closest("article.ficha"), tit = (f.querySelector("h2")?.textContent || "").trim().slice(0, 200), a = document.createElement("a");
+    a.className = "aviso-error"; a.href = `/contacto?ficha=${encodeURIComponent(f.id)}&p=${encodeURIComponent(tit)}`; a.textContent = tr("Avisar de un error");
+    pie.appendChild(a);
   });
 }
 
