@@ -32,10 +32,10 @@ Tiempos medidos: una serie de 26 años tarda 0,1 a 0,3 segundos. Bajar 549 serie
 
 **Matriz armada el 4 de diciembre de 2026.** Cada total viene en dos monedas (campo `moneda`: ML pesos, ME moneda extranjera): 24 jurisdicciones por 2 medidas por 2 monedas, 96 series. Las de pesos (ML) cubren 322 meses, de 1999-12-31 a 2026-09-30. Los ids de pesos son 320 y 321 (CABA), 323 y 324 (Buenos Aires), 326 y 327 (Catamarca), 335 y 336 (Chaco), y siguen de a tres hasta 389 y 390 (Tucumán).
 
-**Unidad.** El rótulo del BCRA dice "miles de ARS", pero los valores están en millones de pesos: los préstamos de Tucumán dan 136.104 y la columna "Bancos" de la deuda provincial (Subsecretaría de Coordinación Fiscal Provincial, en millones) da 135.190. Salta (85.618 contra 92.349) y Entre Ríos (36.462 contra 43.039) también se parecen.
+**Unidad.** El rótulo del BCRA dice "miles de ARS", pero los valores están en millones de pesos. Comparados al 30 de junio de 2026 con la columna "Bancos" de la deuda provincial (Subsecretaría de Coordinación Fiscal Provincial, en millones): Entre Ríos 43.040 contra 43.040, Tucumán 135.219 contra 135.191, Santa Fe 7.268 contra 7.250, Salta 92.415 contra 92.350 y Mendoza 112.469 contra 53.533.
 
 **Por qué no se publicó.**
-- Los préstamos no sirven: Buenos Aires figura con 73 (la deuda provincial con bancos es 80.849) y Jujuy con 34 (contra 124.261). La serie no capta toda la deuda con bancos. Además tiene muchos ceros (San Luis, 309 de 322 meses, Santiago del Estero 278, Tierra del Fuego 255).
+- Los préstamos no sirven. Al 30 de junio de 2026, en pesos más moneda extranjera: Buenos Aires 49 (la deuda provincial con bancos es 80.849), Córdoba 56 (117.869), CABA 3.870 (105.323) y Jujuy 879 (124.261). La serie coincide con la deuda en unas provincias y en otras no capta casi nada. Además tiene muchos ceros (San Luis, 309 de 322 meses, Santiago del Estero 278, Tierra del Fuego 255).
 - Los depósitos no tienen ceros, pero el BCRA no define de forma exhaustiva qué incluye "la provincia" como titular (en los boletines el sector público se divide en nacional, provincial, municipal y empresas y otros entes). San Luis queda en unos 5 millones de pesos por habitante, unas 7 veces Córdoba, sin explicación a la vista. Un ranking por habitante con ese valor atípico engañaría.
 - Pendiente para retomarlo: la definición de titular en las notas metodológicas del BCRA o una consulta al organismo, y deflactar con el IPC del INDEC.
 
