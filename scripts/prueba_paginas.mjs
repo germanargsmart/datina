@@ -126,7 +126,7 @@ async function revisarCifras(sec, prov) {
 }
 
 // de las 24 páginas fijas de las provincias (D3) se revisan dos: son la misma página, y el perfil de cada una se controla abajo con provincia.html?prov=
-const paginas = readdirSync(SITIO).filter(f => f.endsWith(".html") && !SALTEAR.has(f) && (!f.startsWith("provincia-") || ["provincia-neuquen.html", "provincia-caba.html"].includes(f))).sort();
+const paginas = readdirSync(SITIO).filter(f => f.endsWith(".html") && !SALTEAR.has(f) && (!f.startsWith("provincia-") || ["provincia-neuquen.html", "provincia-caba.html"].includes(f)) && (!/^(pobreza|salarios)-en-/.test(f) || ["pobreza-en-chaco.html", "salarios-en-neuquen.html"].includes(f))).sort();
 for (const pg of paginas) {
   await revisarPagina(pg);
   if (pg.startsWith("provincia-")) await p.eval(`localStorage.removeItem("prov")`);  // la página fija deja su provincia elegida: lo demás se revisa sin ella

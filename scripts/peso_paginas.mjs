@@ -22,7 +22,7 @@ const CRECE = 0.2, MINIMO = 50;  // un aviso: más de un 20% y más de 50 KB por
 const GUARDAR = process.argv.includes("--guardar"), NUEVAS = process.argv.includes("--guardar-nuevas");
 // sin la 404 ni las direcciones viejas que llevan a otra página. Las 24 provincias son la misma página con otros datos: va una sola
 const PAGINAS = readdirSync(SITIO).filter(f => f.endsWith(".html") && f !== "404.html"
-  && (!f.startsWith("provincia-") || f === "provincia-neuquen.html")
+  && (!f.startsWith("provincia-") || f === "provincia-neuquen.html") && (!/^(pobreza|salarios)-en-/.test(f) || ["pobreza-en-chaco.html", "salarios-en-neuquen.html"].includes(f))
   && !readFileSync(join(SITIO, f), "utf8").includes('http-equiv="refresh"')).sort()
   .concat(existsSync(join(SITIO, "en")) ? readdirSync(join(SITIO, "en")).filter(f => f.endsWith(".html")).sort().map(f => "en/" + f) : []);
 const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
