@@ -1,5 +1,5 @@
 {
- "datos_actualizados": "23/11/2026",
+ "datos_actualizados": "05/12/2026",
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "indicadores": [
@@ -1738,8 +1738,8 @@
    "unidad": "índice, 2004 = 100",
    "fuente": "INDEC, Estimador Mensual de Actividad Económica",
    "desde": "2004-01",
-   "hasta": "2026-08",
-   "filas": 272,
+   "hasta": "2026-09",
+   "filas": 273,
    "jurisdicciones": [
     "00"
    ],
@@ -2288,8 +2288,8 @@
    "unidad": "índice, 2017 = 100",
    "fuente": "INDEC, Encuesta de Supermercados",
    "desde": "2017-01",
-   "hasta": "2026-08",
-   "filas": 116,
+   "hasta": "2026-09",
+   "filas": 117,
    "jurisdicciones": [
     "00"
    ],
@@ -2312,8 +2312,8 @@
    "unidad": "% para los doce meses siguientes",
    "fuente": "Universidad Torcuato Di Tella, Centro de Investigación en Finanzas",
    "desde": "2006-08",
-   "hasta": "2026-10",
-   "filas": 243,
+   "hasta": "2026-11",
+   "filas": 244,
    "jurisdicciones": [
     "00"
    ],
@@ -3819,7 +3819,7 @@
    "fuente": "Coordinación General de Estudio de Costos del Sistema Educativo (CGECSE), Secretaría de Educación",
    "desde": "1T2017",
    "hasta": "4T2025",
-   "filas": 950,
+   "filas": 975,
    "jurisdicciones": [
     "00",
     "02",
@@ -3977,8 +3977,8 @@
    "unidad": "tarjetas",
    "fuente": "Secretaría de Transporte, datos abiertos",
    "desde": "2020-01",
-   "hasta": "2026-10",
-   "filas": 80,
+   "hasta": "2026-11",
+   "filas": 81,
    "jurisdicciones": [
     "00"
    ],
@@ -4418,8 +4418,8 @@
    "unidad": "miles de pesos",
    "fuente": "INDEC, Encuesta de Supermercados",
    "desde": "2017-01",
-   "hasta": "2026-08",
-   "filas": 2784,
+   "hasta": "2026-09",
+   "filas": 2808,
    "jurisdicciones": [
     "02",
     "06",

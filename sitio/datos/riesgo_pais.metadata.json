@@ -29,7 +29,7 @@
   {
    "nombre": "dias",
    "tipo": "Número",
-   "valores": "3 a 23"
+   "valores": "4 a 23"
   },
   {
    "nombre": "fuente",
@@ -45,8 +45,8 @@
    "nombre": "Riesgo país de la Argentina (spread del EMBIG de JP Morgan, en puntos básicos), serie diaria que republica el Banco Central de Reserva del Perú",
    "organismo": "BCRP",
    "descargado": "2026-12-04",
-   "ultimo_intento": "2026-12-04",
-   "estado": "ok",
+   "ultimo_intento": "2026-12-05",
+   "estado": "error: BCRP: HTTP Error 403: Forbidden",
    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04710XD/json"
   },
   {
@@ -54,13 +54,13 @@
    "nombre": "Riesgo país de la Argentina (spread del EMBIG de JP Morgan, en puntos básicos), serie diaria de la API ArgentinaDatos sin fines de semana",
    "organismo": "ArgentinaDatos",
    "descargado": "2026-12-04",
-   "ultimo_intento": "2026-12-04",
-   "estado": "ok",
+   "ultimo_intento": "2026-12-05",
+   "estado": "error: BCRP: HTTP Error 403: Forbidden",
    "url": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais"
   }
  ],
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cuánto más rinden los bonos argentinos que los del Tesoro de los Estados Unidos? Con datos de JP Morgan (índice EMBIG), publicado por el Banco Central de Reserva del Perú hasta el último día de su serie y por ArgentinaDatos después, promedio mensual. https://datina.com.ar/externo#f-riesgo-pais. Consultado el día de la consulta.",
- "datos_actualizados": "23/11/2026"
+ "datos_actualizados": "05/12/2026"
 }

@@ -69,8 +69,8 @@
    "archivo": "datos/crudo/ingei_provincias.xlsx",
    "nombre": "Emisiones y absorciones de gases de efecto invernadero por jurisdicción y sector, desde 2010",
    "organismo": "INGEI",
-   "descargado": "2026-12-01",
-   "ultimo_intento": "2026-12-01",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-05",
    "estado": "ok",
    "url": "https://inventariogei.ambiente.gob.ar/files/desagregacion-provincial_hasta_2022.xlsx"
   },
@@ -78,8 +78,8 @@
    "archivo": "datos/crudo/ingei_pais.xlsx",
    "nombre": "Emisiones y absorciones de gases de efecto invernadero del país por sector, actividad y gas, desde 1990",
    "organismo": "INGEI",
-   "descargado": "2026-12-01",
-   "ultimo_intento": "2026-12-01",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-05",
    "estado": "ok",
    "url": "https://inventariogei.ambiente.gob.ar/files/inventario-nacional-gei-emisiones_hasta_2022.xlsx"
   },
@@ -87,8 +87,8 @@
    "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
    "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
    "organismo": "INDEC",
-   "descargado": "2026-11-23",
-   "ultimo_intento": "2026-11-23",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-05",
    "estado": "ok",
    "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
   }
@@ -96,5 +96,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cuántas toneladas de gases de efecto invernadero emite cada provincia? Con datos de Subsecretaría de Ambiente, Inventario Nacional de Gases de Efecto Invernadero (serie del país y desagregación por jurisdicción), y proyecciones de población del INDEC. https://datina.com.ar/naturaleza#f-emisiones. Consultado el día de la consulta.",
- "datos_actualizados": "23/11/2026"
+ "datos_actualizados": "05/12/2026"
 }

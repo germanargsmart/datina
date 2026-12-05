@@ -11,7 +11,7 @@
  "periodo": "2015 a 2025",
  "anio_desde": 2015,
  "anio_hasta": 2025,
- "filas": 8179,
+ "filas": 15527,
  "columnas": [
   {
    "nombre": "anio",
@@ -30,23 +30,23 @@
   },
   {
    "nombre": "categoria_cod",
-   "tipo": "Texto",
-   "valores": "u1, u2, u3, u4, u5, u6 (1089 celdas vacías)"
+   "tipo": "Número",
+   "valores": "111 a 630 (1089 celdas vacías)"
   },
   {
    "nombre": "categoria",
    "tipo": "Texto",
-   "valores": "7 valores distintos"
+   "valores": "18 valores distintos"
   },
   {
    "nombre": "grupo",
    "tipo": "Texto",
-   "valores": "con, ene, ins, maq, otro, tra"
+   "valores": "7 valores distintos"
   },
   {
    "nombre": "entrada",
    "tipo": "Texto",
-   "valores": "Buenos Aires, Zárate-Campana (1089 celdas vacías)"
+   "valores": "Buenos Aires, Gran Rosario, Zárate-Campana (1089 celdas vacías)"
   },
   {
    "nombre": "firmeza_entrada",
@@ -56,22 +56,22 @@
   {
    "nombre": "modo",
    "tipo": "Texto",
-   "valores": "mar, tierra (5977 celdas vacías)"
+   "valores": "mar, tierra (9804 celdas vacías)"
   },
   {
    "nombre": "origen",
    "tipo": "Texto",
-   "valores": "39 valores distintos (5977 celdas vacías)"
+   "valores": "39 valores distintos (9804 celdas vacías)"
   },
   {
    "nombre": "millones_usd_cif",
    "tipo": "Número",
-   "valores": "0 a 8.541,47"
+   "valores": "0 a 5.812,68"
   },
   {
    "nombre": "toneladas",
    "tipo": "Número",
-   "valores": "0 a 11.290.567,39"
+   "valores": "0 a 6.811.035,81"
   }
  ],
  "unidades": [],
@@ -80,5 +80,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Qué le vende y qué le compra la Argentina al mundo? Con datos de INDEC, importaciones por categoría económica o uso económico y país de origen (API). La entrada de cada categoría, de organismos oficiales y prensa (datos/manual/rutas_entradas.csv), y el puerto o el paso de frontera de cada país (datos/manual/rutas_destinos.csv). https://datina.com.ar/rutas. Consultado el día de la consulta.",
- "datos_actualizados": "23/11/2026"
+ "datos_actualizados": "05/12/2026"
 }

@@ -1,7 +1,7 @@
 {
  "tabla": "salario_docente.csv",
  "titulo": "¿Cuánto cobra un maestro en cada provincia?",
- "descripcion": "Salario bruto de un maestro de grado con 10 años de antigüedad por provincia, junio de 2026",
+ "descripcion": "Salario bruto de un maestro de grado con 10 años de antigüedad por provincia, septiembre de 2026",
  "seccion": "Educación",
  "ficha": "https://datina.com.ar/educacion#f-salario-docente",
  "fuente": "Coordinación General de Estudio de Costos del Sistema Educativo (CGECSE), Secretaría de Educación, series del salario docente, e INDEC, índice de precios al consumidor.",
@@ -28,22 +28,22 @@
   {
    "nombre": "bruto",
    "tipo": "Número",
-   "valores": "935.449,89 a 2.521.569,91"
+   "valores": "1.089.087,57 a 3.054.407,28"
   },
   {
    "nombre": "extra",
    "tipo": "Número",
-   "valores": "0 a 600.000 (1 celda vacía)"
+   "valores": "0 a 644.817,72 (1 celda vacía)"
   },
   {
    "nombre": "bruto_ant",
    "tipo": "Número",
-   "valores": "717.038,5 a 1.878.666,07"
+   "valores": "828.378,24 a 2.001.906,71"
   },
   {
    "nombre": "var_real_12m",
    "tipo": "Número",
-   "valores": "-20,03 a 54,29"
+   "valores": "-17,28 a 14,41"
   }
  ],
  "unidades": [],
@@ -53,8 +53,8 @@
    "archivo": "datos/crudo/cgecse_salario_docente.csv",
    "nombre": "Salario docente por jurisdicción y trimestre (bruto y sumas adicionales)",
    "organismo": "Educación",
-   "descargado": "2026-11-23",
-   "ultimo_intento": "2026-11-23",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-05",
    "estado": "ok",
    "url": "https://www.argentina.gob.ar/capital-humano/educacion/informacion-y-evaluacion-educativa/series-salario-docente"
   }
@@ -62,5 +62,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cuánto cobra un maestro en cada provincia? Con datos de Coordinación General de Estudio de Costos del Sistema Educativo (CGECSE), Secretaría de Educación, series del salario docente, e INDEC, índice de precios al consumidor. https://datina.com.ar/educacion#f-salario-docente. Consultado el día de la consulta.",
- "datos_actualizados": "23/11/2026"
+ "datos_actualizados": "05/12/2026"
 }

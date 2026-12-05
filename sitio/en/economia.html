@@ -232,7 +232,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <button type="button" data-m="sector" aria-pressed="false">By sector</button>
       </div>
       <div class="grafico" data-g="emae" data-forma="lineas"></div>
-      <p class="lead" data-t="emae">Compared with the previous month and seasonally adjusted, activity rose 0.1%, according to INDEC's Monthly Economic Activity Estimator. Year to date, it rose 1.2% from the same months a year earlier, and over the past 12 months it rose 1.8%. In 2025, it rose 4.5%.</p>
+      <p class="lead" data-t="emae">Compared with the previous month and seasonally adjusted, activity rose 1.1%, according to INDEC's Monthly Economic Activity Estimator. Year to date, it rose 1% from the same months a year earlier, and over the past 12 months it rose 1.3%. In 2025, it rose 4.5%.</p>
       <p class="nota" data-t="emae-nota">INDEC's Monthly Economic Activity Estimator, base 2004 = 100: a provisional indicator of how gross domestic product changes at constant prices, built from partial information. INDEC revises the whole series with each release. The seasonally adjusted series removes the effect of the time of year, so each month can be compared with the previous one. By sector, the latest 12 months compared with the previous 12, because some sectors, such as fishing and agriculture, change a lot from one month to the next. The sector view does not include taxes net of subsidies, which INDEC adds to the total.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), Monthly Economic Activity Estimator. Updated monthly.</span><a href="../datos/actividad_mensual.csv" download>Download table (CSV)</a></div>
     </article>
@@ -262,7 +262,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="grafico" data-g="industria" data-forma="barras" style="--filas:16"></div>
       <p class="lead" data-t="industria">Of the 16 manufacturing branches, 6 produced more in September 2026 than in September 2025. The one that grew the most was other transportation equipment, 11%, and the one that fell the most, machinery and equipment, 26.8%. Year to date, manufacturing output fell 2.6% from the same months a year earlier.</p>
       <p class="nota" data-t="industria-nota">INDEC's industrial production indexes measure how much the branches of manufacturing and mining produce, in quantities rather than pesos. By branch, the change from the same month a year earlier, with the original series. Month by month, the seasonally adjusted series, which removes the effect of the time of year, with the first month both indexes have in common = 100. Mining includes oil and gas extraction: its output in cubic meters, with data from the Energy Secretariat, is under Oil and gas.</p>
-      <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), manufacturing and mining production indexes (INDEC API catalog). Updated monthly.</span><a href="../datos/industria_ramas.csv" download>Download table (CSV)</a></div>
+      <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), manufacturing and mining production indexes (INDEC API catalog). Updated monthly. The latest figure is for September 2026, more out of date than usual.</span><a href="../datos/industria_ramas.csv" download>Download table (CSV)</a></div>
     </article>
 
     <article class="ficha" id="f-supermercados">
@@ -273,8 +273,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <button type="button" data-m="mes" aria-pressed="false">Month by month</button>
       </div>
       <div class="grafico" data-g="supermercados" data-forma="barras"></div>
-      <p class="lead" data-t="supermercados">Adjusted for each region's inflation, with INDEC data, sales rose in 3 jurisdictions and fell in 21 in the 12 months through August 2026: the change ranged from +5.4% in Neuquén to −12.8% in Corrientes.</p>
-      <p class="nota" data-t="supermercados-nota">INDEC's Supermarket Survey: a fixed panel of supermarket companies with at least one store of 200 square meters or more, or that reach that size across all their stores. It is not a random sample. Sales include VAT. The month-by-month series is the national index INDEC publishes at constant prices, which adjusts the prices of each group of items with the national consumer price index. INDEC publishes each province's sales only at current prices: the site converts them to August 2026 pesos with the goods price index of its region (in Buenos Aires Province, the 24 municipalities of the Greater Buenos Aires suburbs with that region's index and the rest with the Pampas region's), so the national change in that chart differs slightly from INDEC's index. Sales per resident are not compared: they depend on how many stores in the panel each province has.</p>
+      <p class="lead" data-t="supermercados">Adjusted for each region's inflation, with INDEC data, sales rose in 3 jurisdictions and fell in 21 in the 12 months through September 2026: the change ranged from +5.9% in Neuquén to −14% in Corrientes.</p>
+      <p class="nota" data-t="supermercados-nota">INDEC's Supermarket Survey: a fixed panel of supermarket companies with at least one store of 200 square meters or more, or that reach that size across all their stores. It is not a random sample. Sales include VAT. The month-by-month series is the national index INDEC publishes at constant prices, which adjusts the prices of each group of items with the national consumer price index. INDEC publishes each province's sales only at current prices: the site converts them to September 2026 pesos with the goods price index of its region (in Buenos Aires Province, the 24 municipalities of the Greater Buenos Aires suburbs with that region's index and the rest with the Pampas region's), so the national change in that chart differs slightly from INDEC's index. Sales per resident are not compared: they depend on how many stores in the panel each province has.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), Supermarket Survey and consumer price index. Updated monthly.</span><a href="../datos/supermercados_provincias.csv" download>Download table (CSV)</a></div>
     </article>
 
@@ -409,7 +409,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="../datos/fichas.js?v=b8e8d7ec15" defer></script>
+<script src="../datos/fichas.js?v=7869fc2d87" defer></script>
 <script src="../partes/economia.js?v=4ea3276139" defer></script>
 <script src="nucleo.js?v=359e7c1e29" defer></script>
 <script src="comun.js?v=41ddbd73a3" defer></script>
