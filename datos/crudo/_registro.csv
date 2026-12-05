@@ -189,3 +189,4 @@ enacom_internet_pais.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/i
 indec_servicios_pais.csv,https://www.indec.gob.ar/ftp/cuadros/economia/Base_servicios_internacionales_pais_CABPS.csv,2026-11-26T12:56:39,ok,2026-11-26T12:56:39
 ingei_pais.xlsx,https://inventariogei.ambiente.gob.ar/files/inventario-nacional-gei-emisiones_hasta_2022.xlsx,2026-12-01T16:27:21,ok,2026-12-01T16:27:21
 ingei_provincias.xlsx,https://inventariogei.ambiente.gob.ar/files/desagregacion-provincial_hasta_2022.xlsx,2026-12-01T16:27:21,ok,2026-12-01T16:27:21
+riesgo_pais_bcrp.csv,estadisticas.bcrp.gob.pe (PD04710XD) y api.argentinadatos.com,2026-12-04T16:08:43,ok,2026-12-04T16:08:43

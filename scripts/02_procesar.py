@@ -2698,6 +2698,47 @@ SE_RES.update({k: v for k, v in {
     "cc_anio": SE_RES.get("cuenta_corriente", {}).get("anio"), "reservas_desde": SE_RES.get("reservas", {}).get("desde"),
     "reservas_fecha": SE_RES.get("reservas", {}).get("fecha")}.items() if v is not None})
 
+# Riesgo país (4 de diciembre de 2026, decisión del autor: BCRP de Perú y ArgentinaDatos). El spread del EMBIG de JP Morgan sobre los bonos del
+# Tesoro de los Estados Unidos, en puntos básicos. Se usa la serie diaria del BCRP (Perú) donde existe y la de ArgentinaDatos solo después del
+# último día del BCRP, que atrasa unos meses (el último día se calcula, no se escribe). Entre 2001 y 2005 las dos series difieren mucho (el BCRP
+# es la que se usa); desde 2013 son casi iguales. Control: en los últimos 60 días hábiles que comparten, la diferencia media tiene que ser de
+# hasta 15 puntos. Si no, solo se publica la serie del BCRP. Se publica el promedio de cada mes y el último día, no cada día (el índice es de
+# JP Morgan: ver docs/roadmap/BCRA_Y_RIESGO_PAIS.md). Prefijo propio: _rp_
+riesgo_pais = None
+if (CRUDO / "riesgo_pais_bcrp.csv").exists() and (CRUDO / "riesgo_pais_argentinadatos.csv").exists():
+    _rp_b = pd.read_csv(CRUDO / "riesgo_pais_bcrp.csv", parse_dates=["fecha"]).set_index("fecha").spread_pb
+    _rp_a = pd.read_csv(CRUDO / "riesgo_pais_argentinadatos.csv", parse_dates=["fecha"]).set_index("fecha").spread_pb
+    assert _rp_b.index.is_unique and _rp_a.index.is_unique and len(_rp_b) > 5000 and len(_rp_a) > 5000, "las series del riesgo país vinieron incompletas"
+    assert (_rp_b > 0).all() and (_rp_a > 0).all() and _rp_b.max() < 20000 and _rp_a.max() < 20000, "el riesgo país tiene valores imposibles"
+    _rp_comun = _rp_b.index.intersection(_rp_a.index)[-60:]
+    _rp_dif = float((_rp_b[_rp_comun] - _rp_a[_rp_comun]).abs().mean())
+    _rp_ok = len(_rp_comun) >= 30 and _rp_dif <= 15
+    _rp_diario = pd.concat([_rp_b.rename("v").to_frame().assign(fuente="BCRP")] +
+                           ([_rp_a[_rp_a.index > _rp_b.index.max()].rename("v").to_frame().assign(fuente="ArgentinaDatos")] if _rp_ok else []))
+    _rp_diario = _rp_diario.sort_index()
+    assert _rp_diario.index.is_unique and _rp_diario.index.max() >= pd.Timestamp.now().normalize() - pd.Timedelta(days=500), "el riesgo país quedó muy viejo"
+    _rp_m = _rp_diario.groupby(_rp_diario.index.strftime("%Y-%m")).agg(spread_pb=("v", "mean"), dias=("v", "size"), fuente=("fuente", "last"))
+    _rp_m.index.name = "mes"
+    riesgo_pais = _rp_m.reset_index().assign(spread_pb=lambda x: x.spread_pb.round(0).astype(int))[["mes", "spread_pb", "dias", "fuente"]]
+    _rp_u, _rp_mx = _rp_diario.iloc[-1], _rp_diario.v.idxmax()
+    _rp_ha = _rp_diario[_rp_diario.index <= _rp_diario.index[-1] - pd.DateOffset(years=1)].iloc[-1]
+    # el último mes completo: el del último día si ese día es el último hábil del mes, y si no el anterior (el mes en curso es un promedio parcial)
+    _rp_ult = _rp_diario.index[-1]
+    _rp_mc = _rp_ult.strftime("%Y-%m") if (_rp_ult + pd.offsets.BDay(1)).month != _rp_ult.month else (_rp_ult.replace(day=1) - pd.Timedelta(days=1)).strftime("%Y-%m")
+    _rp_mn = _rp_diario[_rp_diario.index >= "2007-01-01"].v
+    SE_RES["riesgo_pais"] = {"fecha": _rp_diario.index[-1].strftime("%d/%m/%Y"), "valor": round(float(_rp_u.v)), "fuente": _rp_u.fuente,
+                             "hace_un_anio": round(float(_rp_ha.v)), "fecha_hace_un_anio": _rp_ha.name.strftime("%d/%m/%Y"),
+                             "max": round(float(_rp_diario.v[_rp_mx])), "max_fecha": _rp_mx.strftime("%d/%m/%Y"),
+                             "min_desde_2007": round(float(_rp_mn.min())), "min_desde_2007_fecha": _rp_mn.idxmin().strftime("%d/%m/%Y"),
+                             "desde": int(riesgo_pais.mes.iloc[0][:4]), "hasta": int(_rp_ult.year),
+                             "mes_completo": _rp_mc, "mes_completo_valor": int(riesgo_pais.set_index("mes").spread_pb[_rp_mc]), "bcrp_hasta": _rp_b.index.max().strftime("%d/%m/%Y"),
+                             "empalme": "bcrp_y_argentinadatos" if _rp_ok else "bcrp_solo", "dif_empalme": round(_rp_dif, 1)}
+    # el mes más nuevo primero: "Ver tabla" muestra las primeras 300 filas y la serie tiene más de 340 meses (el gráfico la da vuelta)
+    riesgo_pais = riesgo_pais.sort_values("mes", ascending=False).reset_index(drop=True)
+    _rp_d = riesgo_pais.rename(columns={"mes": "periodo", "spread_pb": "valor"})[["periodo", "valor"]]
+    _rp_d["codigo_indec"], _rp_d["territorio"] = "00", "Argentina"
+    agregar(_rp_d, "riesgo_pais_pb", "puntos básicos", "JP Morgan (EMBIG), vía el Banco Central de Reserva del Perú y ArgentinaDatos")
+
 # Empresas privadas empleadoras (OEDE, en base al SIPA). Una empresa con personal en varias provincias se cuenta en cada
 # una (cuadro 1). La apertura y el cierre usan las empresas locales: cada empresa es local en la provincia donde declara
 # la mayor parte de su empleo, asi que las provincias suman el total del pais (cuadros 6 y 7). La provincia de Buenos
@@ -9406,7 +9447,7 @@ tablas = {
     "poblacion_proyectada_provincias": pob_proy,
     "exportaciones_rubros_anual": se_rubros,
     **{k: v for k, v in {"balanza_comercial": balanza_comercial, "importaciones_usos": importaciones_usos, "importaciones_origen": importaciones_origen,
-                         "cuenta_corriente": cuenta_corriente, "reservas_bcra": reservas_bcra, "reservas_factores": reservas_factores, "reservas_netas": reservas_netas,
+                         "cuenta_corriente": cuenta_corriente, "riesgo_pais": riesgo_pais, "reservas_bcra": reservas_bcra, "reservas_factores": reservas_factores, "reservas_netas": reservas_netas,
                          "bcra_variables": bcra_variables, "bcra_variables_lista": bcra_variables_lista}.items() if v is not None},
     **({"exportaciones_destinos": se_destinos} if se_destinos is not None else {}),
     **({"exportaciones_complejos": se_complejos} if se_complejos is not None else {}),

@@ -215,11 +215,13 @@
     "CLAVE.f-valor-kilo": "5a2b2241",
     "CLAVE.f-cuenta-corriente": "542087e8",
     "CLAVE.f-reservas-bcra": "7b42b1bf",
+    "CLAVE.f-riesgo-pais": "b97857a1",
     "SERIE_CIFRA.f-exporta-rubros": "2c46d87a",
     "SERIE_CIFRA.f-balanza": "d9aa2bcf",
     "SERIE_CIFRA.f-importaciones": "b945d512",
     "SERIE_CIFRA.f-cuenta-corriente": "31bceb8b",
     "SERIE_CIFRA.f-reservas-bcra": "fba831dd",
+    "SERIE_CIFRA.f-riesgo-pais": "faf3fa10",
     "SERIE_CIFRA.f-exporta-provincias": "8d28f33a",
     "CLAVE.f-receptivo": "76cf0fdb",
     "CLAVE.f-hoteles": "fa89534d",
@@ -382,7 +384,7 @@
     "LEAD.deuda-provincias": "e7f3ef5c"
   },
   "externo": {
-    "parte": "4e6713e6",
+    "parte": "eb07667d",
     "LEAD.socios": "e67f8069",
     "LEAD.socios-hist": "ef8d4a0d",
     "LEAD.socios-que": "01aaffe0",

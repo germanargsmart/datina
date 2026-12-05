@@ -3802,6 +3802,18 @@
    "ficha": "https://datina.com.ar/gobierno#f-cuentas-nacion"
   },
   {
+   "variable": "riesgo_pais_pb",
+   "unidad": "puntos básicos",
+   "fuente": "JP Morgan (EMBIG), vía el Banco Central de Reserva del Perú y ArgentinaDatos",
+   "desde": "1998-01",
+   "hasta": "2026-12",
+   "filas": 348,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/externo#f-riesgo-pais"
+  },
+  {
    "variable": "salario_bruto_maestro_grado_10_anios",
    "unidad": "pesos corrientes por mes",
    "fuente": "Coordinación General de Estudio de Costos del Sistema Educativo (CGECSE), Secretaría de Educación",

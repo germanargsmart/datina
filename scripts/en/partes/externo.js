@@ -217,6 +217,18 @@ EN.anotar("externo", () => {
       `${fecha(V.factores_hasta)}: purchases and sales of foreign currency, loans from and payments to international organizations such as the ` +
       `IMF, other Treasury operations, changes in the reserve requirements banks keep at the Central Bank and other operations, including changes ` +
       `in the price of gold and of currencies. The table has those factors by year since ${V.factores_desde}.`,
+    "riesgo-pais": (() => { const R = SX.riesgo_pais;
+      return `On ${fecha(R.fecha)}, Argentina's country risk was ${n0(R.valor)} basis points: the country's dollar-denominated government bonds yielded ${n1(R.valor / 100)} percentage points more ` +
+        `than US Treasury bonds. A year earlier, on ${fecha(R.fecha_hace_un_anio)}, it was ${n0(R.hace_un_anio)} basis points. The highest value in the series was ` +
+        `${n0(R.max)} basis points, on ${fecha(R.max_fecha)}.`; })(),
+    "riesgo-pais-nota": `Country risk is the spread of the EMBIG index calculated by JP Morgan: the difference, in basis points (100 basis points equal one percentage point), ` +
+      `between the yield on Argentina's sovereign bonds issued in dollars and on US Treasury bonds. It does not measure debt or the ability to pay: it reflects how the market ` +
+      `values those bonds. The index belongs to JP Morgan and there is no open official series, which is why the chart and the table show each month's average rather than each day. ` +
+      `Through ${fecha(SX.riesgo_pais.bcrp_hasta)} it comes from the series of the Central Reserve Bank of Peru, which republishes it, and after that from ArgentinaDatos, an open API` +
+      (SX.riesgo_pais.empalme === "bcrp_solo" ? `. Because the two series differed too much over the latest days they share, only the Central Reserve Bank of Peru series is shown, which ends on that date.`
+        : `. Over the latest 60 business days the two series share, the ArgentinaDatos series differs from the Central Reserve Bank of Peru series by an average of ` +
+          `${n1(SX.riesgo_pais.dif_empalme)} basis points. When the Central Reserve Bank of Peru updates its series, the latest months may change by a few basis points.`) +
+      ` The current month is a partial average.`,
     "socios-que-nota": `FOB value of exports and CIF value of imports, in dollars, from INDEC (National Institute of Statistics and Censuses). ` +
       `You can choose among the ${SQ.n} countries with at least US$${n0(SQ.min)} million in trade in ${SQ.anio}. Since ${SH.sin_pais_desde}, ` +
       `INDEC has published part of exports as confidential, with no country or category. In the row for the whole world they are “No ` +
@@ -299,7 +311,7 @@ EN.anotar("externo", () => {
     mesesTexto: MI => `Based on imports over the previous 12 months, gross reserves in ${mesPer(MI.mes)} were equivalent to ${n1(MI.v)} ` +
       `months of imports, compared with ${n1(MI.hace_un_anio)} a year earlier. From ${mesPer(MI.desde)} through ${mesPer(MI.mes)}, the high ` +
       `was ${n1(MI.max)} months, in ${mesPer(MI.max_mes)}, and the low ${n1(MI.min)}, in ${mesPer(MI.min_mes)}.`,
-    tresMeses: "3 months", meses: v => n1(v) + " months", mesesImp: "Months of imports", reservas: "Reserves",
+    riesgoPais: "Country risk", puntosBasicos: v => n0(v) + " basis points", tresMeses: "3 months", meses: v => n1(v) + " months", mesesImp: "Months of imports", reservas: "Reserves",
     factor: f => FACT[f.k] || val(f.lab),
     factorCorto: {sector_publico: "Other public sector", efectivo_minimo: "Reserve requirements", organismos: "IMF and other organizations"},
     factorTip: (d, V) => `<b>${d.territorio}</b><br>${d.v > 0 ? "+" : d.v < 0 ? "−" : ""}US$${n0(Math.abs(d.v))} million so far in ${V.anio}, through ` +
