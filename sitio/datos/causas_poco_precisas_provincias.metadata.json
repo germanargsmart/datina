@@ -1,0 +1,66 @@
+{
+ "tabla": "causas_poco_precisas_provincias.csv",
+ "titulo": "¿Cuántas muertes se registran sin una causa precisa?",
+ "descripcion": "Muertes con una causa poco precisa, en % de las muertes de cada provincia, 2022 a 2024, y del país por año desde 1997",
+ "seccion": "Salud",
+ "ficha": "https://datina.com.ar/salud#f-poco-precisas",
+ "fuente": "DEIS, Ministerio de Salud, estadísticas vitales, y Organización Mundial de la Salud, Base de Mortalidad, de 1997 a 2004.",
+ "organismos": [
+  "DEIS (Dirección de Estadísticas e Información en Salud)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Las 24 jurisdicciones y el total del país",
+ "periodo": "",
+ "anio_desde": 1997,
+ "anio_hasta": 2024,
+ "filas": 25,
+ "columnas": [
+  {
+   "nombre": "codigo_indec",
+   "tipo": "Código",
+   "valores": "25 códigos"
+  },
+  {
+   "nombre": "territorio",
+   "tipo": "Texto",
+   "valores": "25 valores distintos"
+  },
+  {
+   "nombre": "muertes",
+   "tipo": "Número",
+   "valores": "2.194 a 1.126.278"
+  },
+  {
+   "nombre": "poco_precisas",
+   "tipo": "Número",
+   "valores": "139 a 267.157"
+  },
+  {
+   "nombre": "pct_poco_precisas",
+   "tipo": "Número",
+   "valores": "2,2 a 33,62"
+  },
+  {
+   "nombre": "pct_mal_definidas",
+   "tipo": "Número",
+   "valores": "0,28 a 22,7"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+   "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+   "organismo": "DEIS",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-07",
+   "estado": "ok",
+   "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántas muertes se registran sin una causa precisa? Con datos de DEIS, Ministerio de Salud, estadísticas vitales, y Organización Mundial de la Salud, Base de Mortalidad, de 1997 a 2004. https://datina.com.ar/salud#f-poco-precisas. Consultado el día de la consulta.",
+ "datos_actualizados": "05/12/2026"
+}

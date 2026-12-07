@@ -791,6 +791,18 @@
     "Subsecretaría de Ambiente",
     "Subsecretaría de Ambiente, Inventario Nacional de Gases de Efecto Invernadero"
    ]
+  },
+  {
+   "id": "org:oms",
+   "nombre": "Organización Mundial de la Salud",
+   "sigla": "OMS",
+   "depende": "Naciones Unidas",
+   "url": "https://www.who.int/data/data-collection-tools/who-mortality-database",
+   "alias": [
+    "OMS",
+    "Organización Mundial de la Salud",
+    "Organización Mundial de la Salud, Base de Mortalidad"
+   ]
   }
  ],
  "conjuntos": [
@@ -3144,6 +3156,50 @@
     "contiene": "\"ingei_provincias.xlsx\": \"https://"
    },
    "url": "https://inventariogei.ambiente.gob.ar/files/desagregacion-provincial_hasta_2022.xlsx"
+  },
+  {
+   "id": "ds:oms_mortalidad_argentina.csv",
+   "nombre": "Muertes de la Argentina por causa, sexo y edad de 1979 a 2004, de la Base de Mortalidad de la OMS",
+   "fuente": "org:oms",
+   "ruta": "datos/manual/oms_mortalidad_argentina.csv",
+   "armado": "2026-12-07",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "RAIZ / \"datos\" / \"manual\" / \"oms_mortalidad_argentina.csv\""
+   }
+  },
+  {
+   "id": "ds:indec_poblacion_edad_1979_2021.csv",
+   "nombre": "Población del país por sexo y edad de 1979 a 2021, de las estimaciones del INDEC con base en los censos 2001 y 2010",
+   "fuente": "org:indec",
+   "ruta": "datos/manual/indec_poblacion_edad_1979_2021.csv",
+   "armado": "2026-12-07",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "RAIZ / \"datos\" / \"manual\" / \"indec_poblacion_edad_1979_2021.csv\""
+   }
+  },
+  {
+   "id": "ds:deis_defunciones_1914.csv",
+   "nombre": "Serie histórica de defunciones ocurridas en el país por jurisdicción, desde 1914",
+   "fuente": "org:deis",
+   "ruta": "datos/crudo/deis_defunciones_1914.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"deis_defunciones_1914.csv\": ckan_csv("
+   },
+   "url": "https://datos.salud.gob.ar/dataset/serie-historica-de-defunciones-ocurridas-en-argentina-por-jurisdiccion"
+  },
+  {
+   "id": "ds:manual/mortalidad_historica.csv",
+   "nombre": "Cifras de la mortalidad anterior a 1979 transcriptas de la bibliografía, con su obra y su página (Grushka 2014, Accinelli y Müller)",
+   "fuente": "org:datina",
+   "ruta": "datos/manual/mortalidad_historica.csv",
+   "armado": "2026-12-07",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "RAIZ / \"datos\" / \"manual\" / \"mortalidad_historica.csv\""
+   }
   }
  ],
  "aristas": [
@@ -9106,6 +9162,170 @@
      "contiene": "_gei_pob = pob_anio(GEI_ANIO, \"emisiones_provincias\")"
     }
    ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:deis_defunciones_AAAA.csv",
+   "a": "f-causas-ranking",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "d = deis_csv(f\"deis_defunciones_{a}.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"causas_muerte_ranking\": causas_muerte_ranking.drop("
+    }
+   ],
+   "tabla": "causas_muerte_ranking"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_proyecciones_provincias.csv",
+   "a": "f-causas-ranking",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_dm_py = proy[proy.anio == DM_ULT]"
+    }
+   ],
+   "tabla": "causas_muerte_ranking"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:deis_defunciones_AAAA.csv",
+   "a": "f-causas-historia",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "d = deis_csv(f\"deis_defunciones_{a}.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"causas_muerte_serie\": causas_muerte_serie,"
+    }
+   ],
+   "tabla": "causas_muerte_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:oms_mortalidad_argentina.csv",
+   "a": "f-causas-historia",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"oms_mortalidad_argentina.csv\""
+    }
+   ],
+   "tabla": "causas_muerte_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_poblacion_edad_1979_2021.csv",
+   "a": "f-causas-historia",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"indec_poblacion_edad_1979_2021.csv\""
+    }
+   ],
+   "tabla": "causas_muerte_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_proyecciones_provincias.csv",
+   "a": "f-causas-historia",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_dmp22 = (proy[proy.anio >= 2022]"
+    }
+   ],
+   "tabla": "causas_muerte_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:deis_defunciones_1914.csv",
+   "a": "f-defunciones-siglo",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "CRUDO / \"deis_defunciones_1914.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"defunciones_1914\": defunciones_1914,"
+    }
+   ],
+   "tabla": "defunciones_1914"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/mortalidad_historica.csv",
+   "a": "f-defunciones-siglo",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"mortalidad_historica\": mortalidad_historica,"
+    }
+   ],
+   "tabla": "mortalidad_historica"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:deis_defunciones_AAAA.csv",
+   "a": "f-causas-edad",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "d = deis_csv(f\"deis_defunciones_{a}.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"causas_muerte_edades\": causas_muerte_edades,"
+    }
+   ],
+   "tabla": "causas_muerte_edades"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:deis_defunciones_AAAA.csv",
+   "a": "f-poco-precisas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "d = deis_csv(f\"deis_defunciones_{a}.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"causas_poco_precisas_provincias\": causas_poco_precisas_provincias,"
+    }
+   ],
+   "tabla": "causas_poco_precisas_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:oms_mortalidad_argentina.csv",
+   "a": "f-poco-precisas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"causas_poco_precisas_pais\": causas_poco_precisas_pais,"
+    }
+   ],
+   "tabla": "causas_poco_precisas_pais"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:deis_defunciones_AAAA.csv",
+   "a": "f-defunciones-siglo",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"muertes\": pd.array([int(_dm_tot[a]) for a in DM_ANIOS if a > defunciones_1914.anio.max()], dtype=\"Int64\")})], ignore_index=True)"
+    }
+   ],
+   "tabla": "defunciones_1914"
   }
  ],
  "fichas": {

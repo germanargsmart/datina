@@ -231,7 +231,7 @@ FRECUENCIA = {
     # Pobreza y hogares
     "f-pobreza": "semestre", "f-pobreza-ninez": "semestre", "f-ingresos-aglomerados": "trimestre", "f-censo": "censo", "f-internet": "trimestre", "f-telefonia": "trimestre", "f-tv-paga": "trimestre",
     # Salud
-    "f-esperanza": "censo", "f-cobertura": "censo", "f-dengue": "anio", "f-vacunas": "anio", "f-medicos": "anio", "f-hospitales": "anio", "f-distancia-hospital": "anio", "f-causas-muerte": "anio", "f-transito": "anio", "f-mortalidad": "anio", "f-causas-infantiles": "anio", "f-muertes": "anio", "f-suicidio": "anio",
+    "f-esperanza": "censo", "f-cobertura": "censo", "f-dengue": "anio", "f-vacunas": "anio", "f-medicos": "anio", "f-hospitales": "anio", "f-distancia-hospital": "anio", "f-causas-muerte": "anio", "f-causas-ranking": "anio", "f-causas-historia": "anio", "f-defunciones-siglo": "anio", "f-causas-edad": "anio", "f-poco-precisas": "anio", "f-transito": "anio", "f-mortalidad": "anio", "f-causas-infantiles": "anio", "f-muertes": "anio", "f-suicidio": "anio",
     "f-suicidio-prov": "anio", "f-edad": "anio",
     # Seguridad
     "f-delitos": "anio", "f-robos": "anio", "f-homicidios": "anio", "f-carceles": "anio", "f-sin-condena": "anio",
@@ -766,7 +766,10 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "empresas_tamano_sector", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
              "mortalidad_infantil_causas", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "cobertura_tipo_provincias",
              "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad",
-             "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes"]
+             "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes",
+             # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): solo las usan sus fichas
+             "causas_muerte_ranking", "causas_muerte_serie", "causas_muerte_edades", "causas_poco_precisas_provincias", "causas_poco_precisas_pais",
+             "defunciones_1914", "mortalidad_historica"]
 D = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))
 D["diferidas"] = {}
 for nombre in DIFERIDAS:
@@ -915,6 +918,14 @@ TABLAS_SIN_LICENCIA_DATINA = {
     "mapa_creencias_libertad": ("Datos de V-Dem (Varieties of Democracy), versión 16, con licencia Creative Commons Atribución-CompartirIgual 4.0 "
                                 "(CC BY-SA 4.0), citando a V-Dem. Los dos índices de restricciones a la religión son cifras publicadas por Pew "
                                 "Research Center, citadas como extracto", "https://v-dem.net/data/the-v-dem-dataset/"),
+    # De qué se muere (7 de diciembre de 2026, decisión del autor: la base de la OMS como excepción declarada, fuera de la API, los Dataset y
+    # llms.txt): las dos tablas que llevan años de la OMS (1979 a 2004) y las cifras publicadas de la historia larga, citadas como extracto
+    **{t: ("Los años 1979 a 2004 son de la Base de Mortalidad de la Organización Mundial de la Salud (WHO Mortality Database), con lo que la "
+           "DEIS le informa, y se pueden usar sin fines comerciales citando a la OMS. Desde 2005, defunciones de la DEIS, Ministerio de Salud. Lo "
+           "que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.who.int/data/data-collection-tools/who-mortality-database")
+       for t in ("causas_muerte_serie", "causas_poco_precisas_pais")},
+    "mortalidad_historica": ("Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller "
+                             "(Notas de Población, CELADE), citadas como extracto con su obra y su página", "https://www.redalyc.org/pdf/3238/323835583005.pdf"),
 }
 # Catálogo único (plan técnico, fase 2, 13 de noviembre de 2026): sitio/datos/catalogo.json, con una entrada por tabla del Catálogo: qué mide,
 # de dónde sale (los organismos y cada archivo, con el día en que se bajó o se armó), cada cuánto se actualiza, la cobertura, el período,

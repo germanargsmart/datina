@@ -1,0 +1,75 @@
+{
+ "tabla": "mortalidad_historica.csv",
+ "titulo": "¿Cuántas personas mueren por año?",
+ "descripcion": "Muertes registradas en el país por año, 1914 a 2024",
+ "seccion": "Salud",
+ "ficha": "https://datina.com.ar/salud#f-defunciones-siglo",
+ "fuente": "DEIS, Ministerio de Salud, serie histórica de defunciones y defunciones por causa, Grushka (2014) y Accinelli y Müller (Notas de Población, CELADE).",
+ "organismos": [
+  "Datina (selección propia)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 1914,
+ "anio_hasta": 2024,
+ "filas": 17,
+ "columnas": [
+  {
+   "nombre": "clave",
+   "tipo": "Texto",
+   "valores": "17 valores distintos"
+  },
+  {
+   "nombre": "valor",
+   "tipo": "Número",
+   "valores": "7,8 a 860"
+  },
+  {
+   "nombre": "unidad",
+   "tipo": "Texto",
+   "valores": "%, % de la tasa estandarizada, años, muertes cada 100.000 habitantes, por mil"
+  },
+  {
+   "nombre": "periodo",
+   "tipo": "Texto",
+   "valores": "10 valores distintos"
+  },
+  {
+   "nombre": "descripcion",
+   "tipo": "Texto",
+   "valores": "11 valores distintos"
+  },
+  {
+   "nombre": "fuente",
+   "tipo": "Texto",
+   "valores": "Accinelli, M. y Müller, M., Un hecho in…, Accinelli, M. y Müller, M., Un hecho in…, Grushka, C. (2014), Casi un siglo y med…, Grushka, C. (2014), Casi un siglo y med…, Grushka, C. (2014), Casi un siglo y med…"
+  },
+  {
+   "nombre": "pagina",
+   "tipo": "Número",
+   "valores": "15 a 112"
+  }
+ ],
+ "unidades": [
+  "%",
+  "% de la tasa estandarizada",
+  "años",
+  "muertes cada 100.000 habitantes",
+  "por mil"
+ ],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/mortalidad_historica.csv",
+   "nombre": "Cifras de la mortalidad anterior a 1979 transcriptas de la bibliografía, con su obra y su página (Grushka 2014, Accinelli y Müller)",
+   "organismo": "Datina",
+   "armado": "2026-12-07"
+  }
+ ],
+ "licencia": "Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller (Notas de Población, CELADE), citadas como extracto con su obra y su página",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántas personas mueren por año? Con datos de DEIS, Ministerio de Salud, serie histórica de defunciones y defunciones por causa, Grushka (2014) y Accinelli y Müller (Notas de Población, CELADE). https://datina.com.ar/salud#f-defunciones-siglo. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.redalyc.org/pdf/3238/323835583005.pdf",
+ "datos_actualizados": "05/12/2026"
+}

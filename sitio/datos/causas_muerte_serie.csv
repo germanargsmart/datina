@@ -1,0 +1,489 @@
+anio,grupo,causa,muertes,pct,tasa_ajustada,cie,base_poblacion
+1979,total,Todas las causas,234926,100.0,1163.0121,9,2001 interpolada
+1979,circulatorias,Enfermedades del corazón y la circulación,103910,44.2309,587.56,9,2001 interpolada
+1979,tumores,Tumores,41534,17.6796,204.6126,9,2001 interpolada
+1979,respiratorias,Enfermedades respiratorias,13139,5.5928,62.8305,9,2001 interpolada
+1979,infecciosas,Enfermedades infecciosas y parasitarias,8642,3.6786,31.4855,9,2001 interpolada
+1979,endocrinas,Diabetes y otras endocrinas y metabólicas,7564,3.2197,35.2023,9,2001 interpolada
+1979,digestivas,Enfermedades digestivas,11570,4.925,57.0484,9,2001 interpolada
+1979,externas,Causas externas,16410,6.9852,67.2274,9,2001 interpolada
+1979,mal_definidas,Mal definidas,7816,3.327,34.9503,9,2001 interpolada
+1979,otras,Otras causas,24341,10.3611,81.7597,9,2001 interpolada
+1980,total,Todas las causas,241125,100.0,1181.6753,9,2001
+1980,circulatorias,Enfermedades del corazón y la circulación,107899,44.7482,598.9084,9,2001
+1980,tumores,Tumores,40838,16.9364,197.1349,9,2001
+1980,respiratorias,Enfermedades respiratorias,14756,6.1196,71.6522,9,2001
+1980,infecciosas,Enfermedades infecciosas y parasitarias,8613,3.572,31.8958,9,2001
+1980,endocrinas,Diabetes y otras endocrinas y metabólicas,7668,3.1801,36.0749,9,2001
+1980,digestivas,Enfermedades digestivas,11685,4.846,56.5836,9,2001
+1980,externas,Causas externas,16418,6.8089,66.3678,9,2001
+1980,mal_definidas,Mal definidas,9583,3.9743,43.9352,9,2001
+1980,otras,Otras causas,23665,9.8144,79.0884,9,2001
+1981,total,Todas las causas,241904,100.0,1145.0788,9,2001 interpolada
+1981,circulatorias,Enfermedades del corazón y la circulación,106698,44.1076,570.7806,9,2001 interpolada
+1981,tumores,Tumores,44063,18.2151,206.6433,9,2001 interpolada
+1981,respiratorias,Enfermedades respiratorias,13123,5.4249,60.453,9,2001 interpolada
+1981,infecciosas,Enfermedades infecciosas y parasitarias,8472,3.5022,31.1029,9,2001 interpolada
+1981,endocrinas,Diabetes y otras endocrinas y metabólicas,7896,3.2641,36.1874,9,2001 interpolada
+1981,digestivas,Enfermedades digestivas,12567,5.195,59.2341,9,2001 interpolada
+1981,externas,Causas externas,16765,6.9304,66.4252,9,2001 interpolada
+1981,mal_definidas,Mal definidas,7732,3.1963,33.6579,9,2001 interpolada
+1981,otras,Otras causas,24588,10.1644,80.5569,9,2001 interpolada
+1982,total,Todas las causas,232638,100.0,1091.0219,9,2001 interpolada
+1982,circulatorias,Enfermedades del corazón y la circulación,105214,45.2265,552.4456,9,2001 interpolada
+1982,tumores,Tumores,42308,18.1862,196.0518,9,2001 interpolada
+1982,respiratorias,Enfermedades respiratorias,12735,5.4742,58.5083,9,2001 interpolada
+1982,infecciosas,Enfermedades infecciosas y parasitarias,7133,3.0661,26.7992,9,2001 interpolada
+1982,endocrinas,Diabetes y otras endocrinas y metabólicas,7745,3.3292,35.2118,9,2001 interpolada
+1982,digestivas,Enfermedades digestivas,12096,5.1995,56.1405,9,2001 interpolada
+1982,externas,Causas externas,15531,6.676,60.6182,9,2001 interpolada
+1982,mal_definidas,Mal definidas,6577,2.8271,27.559,9,2001 interpolada
+1982,otras,Otras causas,23299,10.0151,76.8685,9,2001 interpolada
+1983,total,Todas las causas,250844,100.0,1160.1778,9,2001 interpolada
+1983,circulatorias,Enfermedades del corazón y la circulación,116026,46.2542,594.125,9,2001 interpolada
+1983,tumores,Tumores,43248,17.241,195.7838,9,2001 interpolada
+1983,respiratorias,Enfermedades respiratorias,15488,6.1744,71.2877,9,2001 interpolada
+1983,infecciosas,Enfermedades infecciosas y parasitarias,7870,3.1374,29.9471,9,2001 interpolada
+1983,endocrinas,Diabetes y otras endocrinas y metabólicas,8623,3.4376,38.3756,9,2001 interpolada
+1983,digestivas,Enfermedades digestivas,12798,5.102,58.1739,9,2001 interpolada
+1983,externas,Causas externas,16980,6.7691,65.6404,9,2001 interpolada
+1983,mal_definidas,Mal definidas,6546,2.6096,27.7703,9,2001 interpolada
+1983,otras,Otras causas,23265,9.2747,78.2038,9,2001 interpolada
+1984,total,Todas las causas,254452,100.0,1147.4164,9,2001 interpolada
+1984,circulatorias,Enfermedades del corazón y la circulación,118431,46.5436,588.5189,9,2001 interpolada
+1984,tumores,Tumores,43573,17.1243,192.244,9,2001 interpolada
+1984,respiratorias,Enfermedades respiratorias,15733,6.1831,70.7321,9,2001 interpolada
+1984,infecciosas,Enfermedades infecciosas y parasitarias,7968,3.1314,29.9475,9,2001 interpolada
+1984,endocrinas,Diabetes y otras endocrinas y metabólicas,8936,3.5119,39.4606,9,2001 interpolada
+1984,digestivas,Enfermedades digestivas,12444,4.8905,54.9474,9,2001 interpolada
+1984,externas,Causas externas,16065,6.3136,61.1741,9,2001 interpolada
+1984,mal_definidas,Mal definidas,7461,2.9322,30.6918,9,2001 interpolada
+1984,otras,Otras causas,23841,9.3695,78.4047,9,2001 interpolada
+1985,total,Todas las causas,239181,100.0,1059.4483,9,2001
+1985,circulatorias,Enfermedades del corazón y la circulación,110266,46.1015,535.3851,9,2001
+1985,tumores,Tumores,43382,18.1377,187.825,9,2001
+1985,respiratorias,Enfermedades respiratorias,13954,5.8341,62.6194,9,2001
+1985,infecciosas,Enfermedades infecciosas y parasitarias,7457,3.1177,28.6852,9,2001
+1985,endocrinas,Diabetes y otras endocrinas y metabólicas,7893,3.3,34.9514,9,2001
+1985,digestivas,Enfermedades digestivas,11256,4.7061,49.4868,9,2001
+1985,externas,Causas externas,14633,6.118,54.9726,9,2001
+1985,mal_definidas,Mal definidas,7833,3.2749,31.0766,9,2001
+1985,otras,Otras causas,22507,9.41,73.1853,9,2001
+1986,total,Todas las causas,239599,100.0,1031.5873,9,2001 interpolada
+1986,circulatorias,Enfermedades del corazón y la circulación,110278,46.0261,518.8396,9,2001 interpolada
+1986,tumores,Tumores,43769,18.2676,185.674,9,2001 interpolada
+1986,respiratorias,Enfermedades respiratorias,13443,5.6106,59.0906,9,2001 interpolada
+1986,infecciosas,Enfermedades infecciosas y parasitarias,7701,3.2141,29.5201,9,2001 interpolada
+1986,endocrinas,Diabetes y otras endocrinas y metabólicas,7727,3.225,33.5328,9,2001 interpolada
+1986,digestivas,Enfermedades digestivas,11222,4.6837,48.1938,9,2001 interpolada
+1986,externas,Causas externas,16475,6.8761,60.3955,9,2001 interpolada
+1986,mal_definidas,Mal definidas,5393,2.2508,21.3514,9,2001 interpolada
+1986,otras,Otras causas,23591,9.846,74.6939,9,2001 interpolada
+1987,total,Todas las causas,247868,100.0,1052.525,9,2001 interpolada
+1987,circulatorias,Enfermedades del corazón y la circulación,111366,44.9296,513.9186,9,2001 interpolada
+1987,tumores,Tumores,44917,18.1213,187.8365,9,2001 interpolada
+1987,respiratorias,Enfermedades respiratorias,16333,6.5894,70.9584,9,2001 interpolada
+1987,infecciosas,Enfermedades infecciosas y parasitarias,8303,3.3498,32.3193,9,2001 interpolada
+1987,endocrinas,Diabetes y otras endocrinas y metabólicas,9048,3.6503,39.3298,9,2001 interpolada
+1987,digestivas,Enfermedades digestivas,11926,4.8114,50.3837,9,2001 interpolada
+1987,externas,Causas externas,16490,6.6527,59.7325,9,2001 interpolada
+1987,mal_definidas,Mal definidas,5591,2.2556,22.0196,9,2001 interpolada
+1987,otras,Otras causas,23894,9.6398,75.8501,9,2001 interpolada
+1988,total,Todas las causas,252949,100.0,1053.7491,9,2001 interpolada
+1988,circulatorias,Enfermedades del corazón y la circulación,112287,44.3912,505.9931,9,2001 interpolada
+1988,tumores,Tumores,45945,18.1637,188.4095,9,2001 interpolada
+1988,respiratorias,Enfermedades respiratorias,17335,6.8532,74.4254,9,2001 interpolada
+1988,infecciosas,Enfermedades infecciosas y parasitarias,8331,3.2935,31.8563,9,2001 interpolada
+1988,endocrinas,Diabetes y otras endocrinas y metabólicas,9947,3.9324,42.1565,9,2001 interpolada
+1988,digestivas,Enfermedades digestivas,11842,4.6816,49.1409,9,2001 interpolada
+1988,externas,Causas externas,17017,6.7274,60.6485,9,2001 interpolada
+1988,mal_definidas,Mal definidas,6398,2.5294,25.3686,9,2001 interpolada
+1988,otras,Otras causas,23847,9.4276,75.5664,9,2001 interpolada
+1989,total,Todas las causas,250815,100.0,1021.6952,9,2001 interpolada
+1989,circulatorias,Enfermedades del corazón y la circulación,111042,44.2725,488.0849,9,2001 interpolada
+1989,tumores,Tumores,47172,18.8075,189.6408,9,2001 interpolada
+1989,respiratorias,Enfermedades respiratorias,15200,6.0602,63.9739,9,2001 interpolada
+1989,infecciosas,Enfermedades infecciosas y parasitarias,8373,3.3383,31.307,9,2001 interpolada
+1989,endocrinas,Diabetes y otras endocrinas y metabólicas,10061,4.0113,41.4833,9,2001 interpolada
+1989,digestivas,Enfermedades digestivas,11556,4.6074,46.8778,9,2001 interpolada
+1989,externas,Causas externas,17336,6.9119,60.7964,9,2001 interpolada
+1989,mal_definidas,Mal definidas,6689,2.6669,26.3126,9,2001 interpolada
+1989,otras,Otras causas,23386,9.324,73.0589,9,2001 interpolada
+1990,total,Todas las causas,256796,100.0,1027.9009,9,2001
+1990,circulatorias,Enfermedades del corazón y la circulación,115737,45.0696,498.2184,9,2001
+1990,tumores,Tumores,47458,18.4808,187.198,9,2001
+1990,respiratorias,Enfermedades respiratorias,16408,6.3895,67.8669,9,2001
+1990,infecciosas,Enfermedades infecciosas y parasitarias,8540,3.3256,31.4827,9,2001
+1990,endocrinas,Diabetes y otras endocrinas y metabólicas,10059,3.9171,40.2835,9,2001
+1990,digestivas,Enfermedades digestivas,11197,4.3603,44.621,9,2001
+1990,externas,Causas externas,16639,6.4795,57.4885,9,2001
+1990,mal_definidas,Mal definidas,7415,2.8875,28.8234,9,2001
+1990,otras,Otras causas,23343,9.0901,71.7254,9,2001
+1991,total,Todas las causas,253996,100.0,992.2732,9,2001 interpolada
+1991,circulatorias,Enfermedades del corazón y la circulación,111205,43.7822,466.1303,9,2001 interpolada
+1991,tumores,Tumores,48563,19.1196,187.849,9,2001 interpolada
+1991,respiratorias,Enfermedades respiratorias,16165,6.3643,65.0067,9,2001 interpolada
+1991,infecciosas,Enfermedades infecciosas y parasitarias,9015,3.5493,33.4464,9,2001 interpolada
+1991,endocrinas,Diabetes y otras endocrinas y metabólicas,10228,4.0268,40.3009,9,2001 interpolada
+1991,digestivas,Enfermedades digestivas,11054,4.352,43.0778,9,2001 interpolada
+1991,externas,Causas externas,17027,6.7036,57.7158,9,2001 interpolada
+1991,mal_definidas,Mal definidas,7081,2.7878,26.8937,9,2001 interpolada
+1991,otras,Otras causas,23658,9.3143,71.7336,9,2001 interpolada
+1992,total,Todas las causas,260153,100.0,998.4739,9,2001 interpolada
+1992,circulatorias,Enfermedades del corazón y la circulación,113884,43.7758,467.1441,9,2001 interpolada
+1992,tumores,Tumores,48848,18.7766,185.4826,9,2001 interpolada
+1992,respiratorias,Enfermedades respiratorias,16787,6.4527,66.0358,9,2001 interpolada
+1992,infecciosas,Enfermedades infecciosas y parasitarias,9371,3.6021,34.5928,9,2001 interpolada
+1992,endocrinas,Diabetes y otras endocrinas y metabólicas,10813,4.1564,41.7501,9,2001 interpolada
+1992,digestivas,Enfermedades digestivas,11164,4.2913,42.8196,9,2001 interpolada
+1992,externas,Causas externas,17806,6.8444,59.0358,9,2001 interpolada
+1992,mal_definidas,Mal definidas,7597,2.9202,28.4134,9,2001 interpolada
+1992,otras,Otras causas,23883,9.1804,73.0398,9,2001 interpolada
+1993,total,Todas las causas,264402,100.0,997.9643,9,2001 interpolada
+1993,circulatorias,Enfermedades del corazón y la circulación,115136,43.5458,462.2005,9,2001 interpolada
+1993,tumores,Tumores,49408,18.6867,184.2826,9,2001 interpolada
+1993,respiratorias,Enfermedades respiratorias,18401,6.9595,71.2141,9,2001 interpolada
+1993,infecciosas,Enfermedades infecciosas y parasitarias,9594,3.6286,35.2584,9,2001 interpolada
+1993,endocrinas,Diabetes y otras endocrinas y metabólicas,11777,4.4542,45.0862,9,2001 interpolada
+1993,digestivas,Enfermedades digestivas,10955,4.1433,41.3951,9,2001 interpolada
+1993,externas,Causas externas,18537,7.0109,60.2985,9,2001 interpolada
+1993,mal_definidas,Mal definidas,7291,2.7575,26.8736,9,2001 interpolada
+1993,otras,Otras causas,23303,8.8135,71.0642,9,2001 interpolada
+1994,total,Todas las causas,253983,100.0,935.6903,9,2001 interpolada
+1994,circulatorias,Enfermedades del corazón y la circulación,105121,41.389,411.1693,9,2001 interpolada
+1994,tumores,Tumores,50689,19.9576,185.8024,9,2001 interpolada
+1994,respiratorias,Enfermedades respiratorias,17592,6.9264,67.2772,9,2001 interpolada
+1994,infecciosas,Enfermedades infecciosas y parasitarias,8731,3.4376,31.3699,9,2001 interpolada
+1994,endocrinas,Diabetes y otras endocrinas y metabólicas,11940,4.7011,44.4499,9,2001 interpolada
+1994,digestivas,Enfermedades digestivas,10709,4.2164,39.7388,9,2001 interpolada
+1994,externas,Causas externas,18594,7.321,59.0369,9,2001 interpolada
+1994,mal_definidas,Mal definidas,7151,2.8155,26.0624,9,2001 interpolada
+1994,otras,Otras causas,23456,9.2353,70.6683,9,2001 interpolada
+1995,total,Todas las causas,266171,100.0,968.97,9,2001
+1995,circulatorias,Enfermedades del corazón y la circulación,108394,40.7234,417.0411,9,2001
+1995,tumores,Tumores,50363,18.9213,181.6254,9,2001
+1995,respiratorias,Enfermedades respiratorias,22595,8.4889,85.5773,9,2001
+1995,infecciosas,Enfermedades infecciosas y parasitarias,9449,3.55,33.3415,9,2001
+1995,endocrinas,Diabetes y otras endocrinas y metabólicas,13113,4.9265,47.874,9,2001
+1995,digestivas,Enfermedades digestivas,11200,4.2078,40.9946,9,2001
+1995,externas,Causas externas,17743,6.666,55.6155,9,2001
+1995,mal_definidas,Mal definidas,9621,3.6146,35.336,9,2001
+1995,otras,Otras causas,23693,8.9014,71.4141,9,2001
+1996,total,Todas las causas,266216,100.0,945.0461,9,2001 interpolada
+1996,circulatorias,Enfermedades del corazón y la circulación,104701,39.3293,391.7679,9,2001 interpolada
+1996,tumores,Tumores,52897,19.87,186.92,9,2001 interpolada
+1996,respiratorias,Enfermedades respiratorias,22816,8.5705,84.1059,9,2001 interpolada
+1996,infecciosas,Enfermedades infecciosas y parasitarias,9894,3.7165,34.4924,9,2001 interpolada
+1996,endocrinas,Diabetes y otras endocrinas y metabólicas,12808,4.8111,45.1709,9,2001 interpolada
+1996,digestivas,Enfermedades digestivas,11459,4.3044,40.8316,9,2001 interpolada
+1996,externas,Causas externas,18380,6.9042,56.8565,9,2001 interpolada
+1996,mal_definidas,Mal definidas,9410,3.5347,33.695,9,2001 interpolada
+1996,otras,Otras causas,23851,8.9593,71.106,9,2001 interpolada
+1997,total,Todas las causas,270910,100.0,944.336,10,2001 interpolada
+1997,circulatorias,Enfermedades del corazón y la circulación,93507,34.5159,342.8483,10,2001 interpolada
+1997,tumores,Tumores,53947,19.9133,187.0046,10,2001 interpolada
+1997,respiratorias,Enfermedades respiratorias,28853,10.6504,105.054,10,2001 interpolada
+1997,infecciosas,Enfermedades infecciosas y parasitarias,12627,4.661,42.7653,10,2001 interpolada
+1997,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+1997,endocrinas,Diabetes y otras endocrinas y metabólicas,10812,3.991,38.3145,10,2001 interpolada
+1997,digestivas,Enfermedades digestivas,11342,4.1866,39.5578,10,2001 interpolada
+1997,externas,Causas externas,19433,7.1732,59.0108,10,2001 interpolada
+1997,mal_definidas,Mal definidas,17256,6.3696,61.1458,10,2001 interpolada
+1997,otras,Otras causas,23133,8.539,68.5594,10,2001 interpolada
+1998,total,Todas las causas,280180,100.0,959.9791,10,2001 interpolada
+1998,circulatorias,Enfermedades del corazón y la circulación,96028,34.2737,345.0888,10,2001 interpolada
+1998,tumores,Tumores,54852,19.5774,187.0219,10,2001 interpolada
+1998,respiratorias,Enfermedades respiratorias,32865,11.73,117.0335,10,2001 interpolada
+1998,infecciosas,Enfermedades infecciosas y parasitarias,12653,4.516,42.1855,10,2001 interpolada
+1998,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+1998,endocrinas,Diabetes y otras endocrinas y metabólicas,11819,4.2184,41.2771,10,2001 interpolada
+1998,digestivas,Enfermedades digestivas,11277,4.0249,38.7401,10,2001 interpolada
+1998,externas,Causas externas,19615,7.0009,58.6393,10,2001 interpolada
+1998,mal_definidas,Mal definidas,17302,6.1753,60.1074,10,2001 interpolada
+1998,otras,Otras causas,23769,8.4835,69.8502,10,2001 interpolada
+1999,total,Todas las causas,289543,100.0,975.8428,10,2001 interpolada
+1999,circulatorias,Enfermedades del corazón y la circulación,98930,34.1676,347.9229,10,2001 interpolada
+1999,tumores,Tumores,55254,19.0832,184.9942,10,2001 interpolada
+1999,respiratorias,Enfermedades respiratorias,35846,12.3802,125.5928,10,2001 interpolada
+1999,infecciosas,Enfermedades infecciosas y parasitarias,12677,4.3783,41.9331,10,2001 interpolada
+1999,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+1999,endocrinas,Diabetes y otras endocrinas y metabólicas,12550,4.3344,43.1022,10,2001 interpolada
+1999,digestivas,Enfermedades digestivas,11339,3.9162,38.3039,10,2001 interpolada
+1999,externas,Causas externas,19682,6.7976,58.0171,10,2001 interpolada
+1999,mal_definidas,Mal definidas,18975,6.5534,64.8228,10,2001 interpolada
+1999,otras,Otras causas,24290,8.3891,71.1093,10,2001 interpolada
+2000,total,Todas las causas,277148,100.0,914.8975,10,2001
+2000,circulatorias,Enfermedades del corazón y la circulación,91506,33.017,314.4668,10,2001
+2000,tumores,Tumores,55492,20.0225,182.6002,10,2001
+2000,respiratorias,Enfermedades respiratorias,31972,11.5361,109.6088,10,2001
+2000,infecciosas,Enfermedades infecciosas y parasitarias,13009,4.6939,42.5819,10,2001
+2000,covid,COVID-19,0,0.0,0.0,10,2001
+2000,endocrinas,Diabetes y otras endocrinas y metabólicas,12220,4.4092,41.0002,10,2001
+2000,digestivas,Enfermedades digestivas,11017,3.9751,36.6067,10,2001
+2000,externas,Causas externas,19369,6.9887,56.3741,10,2001
+2000,mal_definidas,Mal definidas,18472,6.665,61.7943,10,2001
+2000,otras,Otras causas,24091,8.6925,69.8373,10,2001
+2001,total,Todas las causas,285941,100.0,926.9175,10,2001 interpolada
+2001,circulatorias,Enfermedades del corazón y la circulación,93972,32.8641,316.2638,10,2001 interpolada
+2001,tumores,Tumores,55810,19.518,180.2557,10,2001 interpolada
+2001,respiratorias,Enfermedades respiratorias,35893,12.5526,120.6015,10,2001 interpolada
+2001,infecciosas,Enfermedades infecciosas y parasitarias,13832,4.8374,44.548,10,2001 interpolada
+2001,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+2001,endocrinas,Diabetes y otras endocrinas y metabólicas,12363,4.3236,40.593,10,2001 interpolada
+2001,digestivas,Enfermedades digestivas,11477,4.0138,37.3312,10,2001 interpolada
+2001,externas,Causas externas,19916,6.9651,57.0155,10,2001 interpolada
+2001,mal_definidas,Mal definidas,18877,6.6017,62.1017,10,2001 interpolada
+2001,otras,Otras causas,23801,8.3237,68.1791,10,2001 interpolada
+2002,total,Todas las causas,291190,100.0,924.6845,10,2001 interpolada
+2002,circulatorias,Enfermedades del corazón y la circulación,94877,32.5825,312.0401,10,2001 interpolada
+2002,tumores,Tumores,56103,19.2668,177.717,10,2001 interpolada
+2002,respiratorias,Enfermedades respiratorias,36019,12.3696,118.3397,10,2001 interpolada
+2002,infecciosas,Enfermedades infecciosas y parasitarias,13522,4.6437,42.5052,10,2001 interpolada
+2002,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+2002,endocrinas,Diabetes y otras endocrinas y metabólicas,12618,4.3333,40.4951,10,2001 interpolada
+2002,digestivas,Enfermedades digestivas,11426,3.9239,36.4722,10,2001 interpolada
+2002,externas,Causas externas,19701,6.7657,55.8129,10,2001 interpolada
+2002,mal_definidas,Mal definidas,21110,7.2496,68.0389,10,2001 interpolada
+2002,otras,Otras causas,25814,8.865,73.2324,10,2001 interpolada
+2003,total,Todas las causas,301870,100.0,943.8435,10,2001 interpolada
+2003,circulatorias,Enfermedades del corazón y la circulación,95033,31.4814,306.4743,10,2001 interpolada
+2003,tumores,Tumores,57366,19.0035,178.8975,10,2001 interpolada
+2003,respiratorias,Enfermedades respiratorias,41386,13.7099,132.917,10,2001 interpolada
+2003,infecciosas,Enfermedades infecciosas y parasitarias,13667,4.5274,42.3072,10,2001 interpolada
+2003,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+2003,endocrinas,Diabetes y otras endocrinas y metabólicas,13171,4.3631,41.6815,10,2001 interpolada
+2003,digestivas,Enfermedades digestivas,11762,3.8964,36.9209,10,2001 interpolada
+2003,externas,Causas externas,18909,6.264,53.1853,10,2001 interpolada
+2003,mal_definidas,Mal definidas,23050,7.6357,73.0948,10,2001 interpolada
+2003,otras,Otras causas,27526,9.1185,78.3432,10,2001 interpolada
+2004,total,Todas las causas,293859,100.0,902.6413,10,2001 interpolada
+2004,circulatorias,Enfermedades del corazón y la circulación,90939,30.9465,287.3401,10,2001 interpolada
+2004,tumores,Tumores,57749,19.6519,176.7194,10,2001 interpolada
+2004,respiratorias,Enfermedades respiratorias,41230,14.0305,130.2127,10,2001 interpolada
+2004,infecciosas,Enfermedades infecciosas y parasitarias,13334,4.5376,40.7664,10,2001 interpolada
+2004,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+2004,endocrinas,Diabetes y otras endocrinas y metabólicas,12601,4.2881,39.1664,10,2001 interpolada
+2004,digestivas,Enfermedades digestivas,11232,3.8222,34.6233,10,2001 interpolada
+2004,externas,Causas externas,18040,6.139,50.1565,10,2001 interpolada
+2004,mal_definidas,Mal definidas,21744,7.3995,67.6644,10,2001 interpolada
+2004,otras,Otras causas,26990,9.1847,75.9789,10,2001 interpolada
+2005,total,Todas las causas,293529,100.0,885.6107,10,2001
+2005,circulatorias,Enfermedades del corazón y la circulación,89647,30.5411,277.701,10,2001
+2005,tumores,Tumores,59036,20.1125,177.7548,10,2001
+2005,respiratorias,Enfermedades respiratorias,41398,14.1035,128.1147,10,2001
+2005,infecciosas,Enfermedades infecciosas y parasitarias,14028,4.7791,42.2662,10,2001
+2005,covid,COVID-19,0,0.0,0.0,10,2001
+2005,endocrinas,Diabetes y otras endocrinas y metabólicas,12050,4.1052,36.7293,10,2001
+2005,digestivas,Enfermedades digestivas,11776,4.0119,35.5927,10,2001
+2005,externas,Causas externas,18558,6.3224,50.8326,10,2001
+2005,mal_definidas,Mal definidas,21823,7.4347,66.5454,10,2001
+2005,otras,Otras causas,25213,8.5896,70.0565,10,2001
+2006,total,Todas las causas,292313,100.0,866.6805,10,2001 interpolada
+2006,circulatorias,Enfermedades del corazón y la circulación,89649,30.6688,272.6423,10,2001 interpolada
+2006,tumores,Tumores,59179,20.2451,175.1804,10,2001 interpolada
+2006,respiratorias,Enfermedades respiratorias,40213,13.7568,121.9737,10,2001 interpolada
+2006,infecciosas,Enfermedades infecciosas y parasitarias,14701,5.0292,43.6019,10,2001 interpolada
+2006,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+2006,endocrinas,Diabetes y otras endocrinas y metabólicas,11259,3.8517,33.7377,10,2001 interpolada
+2006,digestivas,Enfermedades digestivas,12232,4.1846,36.2232,10,2001 interpolada
+2006,externas,Causas externas,19038,6.5129,51.4598,10,2001 interpolada
+2006,mal_definidas,Mal definidas,20892,7.1471,62.6008,10,2001 interpolada
+2006,otras,Otras causas,25150,8.6038,69.2469,10,2001 interpolada
+2007,total,Todas las causas,315852,100.0,921.8042,10,2001 interpolada
+2007,circulatorias,Enfermedades del corazón y la circulación,95420,30.2104,285.1372,10,2001 interpolada
+2007,tumores,Tumores,60177,19.0523,174.9579,10,2001 interpolada
+2007,respiratorias,Enfermedades respiratorias,48361,15.3113,144.1566,10,2001 interpolada
+2007,infecciosas,Enfermedades infecciosas y parasitarias,14631,4.6322,42.5869,10,2001 interpolada
+2007,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+2007,endocrinas,Diabetes y otras endocrinas y metabólicas,12115,3.8357,35.6824,10,2001 interpolada
+2007,digestivas,Enfermedades digestivas,13078,4.1405,38.072,10,2001 interpolada
+2007,externas,Causas externas,19727,6.2456,52.7166,10,2001 interpolada
+2007,mal_definidas,Mal definidas,24941,7.8964,73.4902,10,2001 interpolada
+2007,otras,Otras causas,27402,8.6756,74.992,10,2001 interpolada
+2008,total,Todas las causas,302133,100.0,864.8528,10,2001 interpolada
+2008,circulatorias,Enfermedades del corazón y la circulación,90379,29.9136,264.9626,10,2001 interpolada
+2008,tumores,Tumores,59554,19.7112,170.1167,10,2001 interpolada
+2008,respiratorias,Enfermedades respiratorias,43497,14.3966,127.2744,10,2001 interpolada
+2008,infecciosas,Enfermedades infecciosas y parasitarias,13604,4.5027,38.832,10,2001 interpolada
+2008,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+2008,endocrinas,Diabetes y otras endocrinas y metabólicas,10799,3.5743,31.2796,10,2001 interpolada
+2008,digestivas,Enfermedades digestivas,12841,4.2501,36.7084,10,2001 interpolada
+2008,externas,Causas externas,20009,6.6226,52.5406,10,2001 interpolada
+2008,mal_definidas,Mal definidas,24721,8.1822,71.4984,10,2001 interpolada
+2008,otras,Otras causas,26729,8.8468,71.6281,10,2001 interpolada
+2009,total,Todas las causas,304525,100.0,857.0941,10,2001 interpolada
+2009,circulatorias,Enfermedades del corazón y la circulación,89916,29.5266,258.7843,10,2001 interpolada
+2009,tumores,Tumores,60117,19.7412,168.9455,10,2001 interpolada
+2009,respiratorias,Enfermedades respiratorias,45541,14.9548,130.2972,10,2001 interpolada
+2009,infecciosas,Enfermedades infecciosas y parasitarias,13756,4.5172,38.6166,10,2001 interpolada
+2009,covid,COVID-19,0,0.0,0.0,10,2001 interpolada
+2009,endocrinas,Diabetes y otras endocrinas y metabólicas,10784,3.5413,30.6451,10,2001 interpolada
+2009,digestivas,Enfermedades digestivas,12476,4.0969,35.0715,10,2001 interpolada
+2009,externas,Causas externas,18860,6.1933,48.7888,10,2001 interpolada
+2009,mal_definidas,Mal definidas,26168,8.5931,74.4763,10,2001 interpolada
+2009,otras,Otras causas,26907,8.8357,71.4495,10,2001 interpolada
+2010,total,Todas las causas,318602,100.0,885.4726,10,2010
+2010,circulatorias,Enfermedades del corazón y la circulación,97107,30.4791,275.2952,10,2010
+2010,tumores,Tumores,60814,19.0878,169.1704,10,2010
+2010,respiratorias,Enfermedades respiratorias,48858,15.3351,138.1349,10,2010
+2010,infecciosas,Enfermedades infecciosas y parasitarias,14285,4.4837,39.6476,10,2010
+2010,covid,COVID-19,0,0.0,0.0,10,2010
+2010,endocrinas,Diabetes y otras endocrinas y metabólicas,11212,3.5191,31.5277,10,2010
+2010,digestivas,Enfermedades digestivas,12746,4.0006,35.4236,10,2010
+2010,externas,Causas externas,19024,5.9711,48.7581,10,2010
+2010,mal_definidas,Mal definidas,26772,8.403,75.1581,10,2010
+2010,otras,Otras causas,27784,8.7206,72.336,10,2010
+2011,total,Todas las causas,319059,100.0,871.9612,10,2010
+2011,circulatorias,Enfermedades del corazón y la circulación,96494,30.2433,268.8817,10,2010
+2011,tumores,Tumores,60526,18.9702,165.396,10,2010
+2011,respiratorias,Enfermedades respiratorias,49885,15.635,138.6849,10,2010
+2011,infecciosas,Enfermedades infecciosas y parasitarias,14171,4.4415,38.6535,10,2010
+2011,covid,COVID-19,0,0.0,0.0,10,2010
+2011,endocrinas,Diabetes y otras endocrinas y metabólicas,11220,3.5166,31.009,10,2010
+2011,digestivas,Enfermedades digestivas,13104,4.1071,35.8468,10,2010
+2011,externas,Causas externas,19818,6.2114,49.9931,10,2010
+2011,mal_definidas,Mal definidas,26680,8.3621,73.7588,10,2010
+2011,otras,Otras causas,27161,8.5128,69.7258,10,2010
+2012,total,Todas las causas,319539,100.0,858.4099,10,2010
+2012,circulatorias,Enfermedades del corazón y la circulación,95730,29.9588,262.0544,10,2010
+2012,tumores,Tumores,61866,19.361,166.0618,10,2010
+2012,respiratorias,Enfermedades respiratorias,49256,15.4147,134.6592,10,2010
+2012,infecciosas,Enfermedades infecciosas y parasitarias,13617,4.2615,36.4969,10,2010
+2012,covid,COVID-19,0,0.0,0.0,10,2010
+2012,endocrinas,Diabetes y otras endocrinas y metabólicas,11246,3.5194,30.5244,10,2010
+2012,digestivas,Enfermedades digestivas,13565,4.2452,36.4207,10,2010
+2012,externas,Causas externas,20406,6.3861,50.7709,10,2010
+2012,mal_definidas,Mal definidas,25269,7.908,68.5646,10,2010
+2012,otras,Otras causas,28584,8.9454,72.8402,10,2010
+2013,total,Todas las causas,326197,100.0,861.3236,10,2010
+2013,circulatorias,Enfermedades del corazón y la circulación,94099,28.8473,253.09,10,2010
+2013,tumores,Tumores,62677,19.2145,165.112,10,2010
+2013,respiratorias,Enfermedades respiratorias,52522,16.1013,141.1161,10,2010
+2013,infecciosas,Enfermedades infecciosas y parasitarias,14281,4.378,37.6429,10,2010
+2013,covid,COVID-19,0,0.0,0.0,10,2010
+2013,endocrinas,Diabetes y otras endocrinas y metabólicas,11239,3.4455,29.9188,10,2010
+2013,digestivas,Enfermedades digestivas,14065,4.3118,37.1169,10,2010
+2013,externas,Causas externas,21171,6.4902,52.0316,10,2010
+2013,mal_definidas,Mal definidas,26044,7.9841,69.5241,10,2010
+2013,otras,Otras causas,30099,9.2272,75.7603,10,2010
+2014,total,Todas las causas,325539,100.0,844.3089,10,2010
+2014,circulatorias,Enfermedades del corazón y la circulación,92190,28.3192,243.3321,10,2010
+2014,tumores,Tumores,63425,19.4831,163.9488,10,2010
+2014,respiratorias,Enfermedades respiratorias,54250,16.6647,143.2727,10,2010
+2014,infecciosas,Enfermedades infecciosas y parasitarias,14534,4.4646,37.6759,10,2010
+2014,covid,COVID-19,0,0.0,0.0,10,2010
+2014,endocrinas,Diabetes y otras endocrinas y metabólicas,11310,3.4742,29.5571,10,2010
+2014,digestivas,Enfermedades digestivas,14794,4.5445,38.3278,10,2010
+2014,externas,Causas externas,20795,6.3879,50.4606,10,2010
+2014,mal_definidas,Mal definidas,23325,7.165,61.0719,10,2010
+2014,otras,Otras causas,30916,9.4969,76.6476,10,2010
+2015,total,Todas las causas,333407,100.0,849.4084,10,2010
+2015,circulatorias,Enfermedades del corazón y la circulación,96252,28.8692,249.0855,10,2010
+2015,tumores,Tumores,65480,19.6397,166.0756,10,2010
+2015,respiratorias,Enfermedades respiratorias,56901,17.0665,147.446,10,2010
+2015,infecciosas,Enfermedades infecciosas y parasitarias,13565,4.0686,34.5047,10,2010
+2015,covid,COVID-19,0,0.0,0.0,10,2010
+2015,endocrinas,Diabetes y otras endocrinas y metabólicas,12618,3.7846,32.3405,10,2010
+2015,digestivas,Enfermedades digestivas,16337,4.9,41.5306,10,2010
+2015,externas,Causas externas,20395,6.1171,49.0353,10,2010
+2015,mal_definidas,Mal definidas,19525,5.8562,49.9942,10,2010
+2015,otras,Otras causas,32334,9.6981,79.3767,10,2010
+2016,total,Todas las causas,352992,100.0,882.5187,10,2010
+2016,circulatorias,Enfermedades del corazón y la circulación,101928,28.8754,258.2625,10,2010
+2016,tumores,Tumores,65718,18.6174,163.4004,10,2010
+2016,respiratorias,Enfermedades respiratorias,65185,18.4664,165.2901,10,2010
+2016,infecciosas,Enfermedades infecciosas y parasitarias,13895,3.9363,34.6093,10,2010
+2016,covid,COVID-19,0,0.0,0.0,10,2010
+2016,endocrinas,Diabetes y otras endocrinas y metabólicas,13337,3.7783,33.4981,10,2010
+2016,digestivas,Enfermedades digestivas,17008,4.8182,42.3975,10,2010
+2016,externas,Causas externas,19499,5.5239,46.2704,10,2010
+2016,mal_definidas,Mal definidas,22719,6.4361,57.0717,10,2010
+2016,otras,Otras causas,33703,9.5478,81.7075,10,2010
+2017,total,Todas las causas,341688,100.0,837.3349,10,2010
+2017,circulatorias,Enfermedades del corazón y la circulación,97219,28.4526,241.1248,10,2010
+2017,tumores,Tumores,65488,19.166,159.4582,10,2010
+2017,respiratorias,Enfermedades respiratorias,64869,18.9849,161.2779,10,2010
+2017,infecciosas,Enfermedades infecciosas y parasitarias,14198,4.1553,34.7723,10,2010
+2017,covid,COVID-19,0,0.0,0.0,10,2010
+2017,endocrinas,Diabetes y otras endocrinas y metabólicas,12422,3.6355,30.5584,10,2010
+2017,digestivas,Enfermedades digestivas,15705,4.5963,38.4023,10,2010
+2017,externas,Causas externas,19419,5.6833,45.4216,10,2010
+2017,mal_definidas,Mal definidas,20544,6.0125,50.6239,10,2010
+2017,otras,Otras causas,31824,9.3138,75.6877,10,2010
+2018,total,Todas las causas,336823,100.0,807.7975,10,2010
+2018,circulatorias,Enfermedades del corazón y la circulación,95826,28.45,232.2669,10,2010
+2018,tumores,Tumores,63873,18.9634,152.3014,10,2010
+2018,respiratorias,Enfermedades respiratorias,61668,18.3087,149.691,10,2010
+2018,infecciosas,Enfermedades infecciosas y parasitarias,13971,4.1479,33.4808,10,2010
+2018,covid,COVID-19,0,0.0,0.0,10,2010
+2018,endocrinas,Diabetes y otras endocrinas y metabólicas,12457,3.6984,29.9388,10,2010
+2018,digestivas,Enfermedades digestivas,15818,4.6962,37.8578,10,2010
+2018,externas,Causas externas,19472,5.7811,44.9832,10,2010
+2018,mal_definidas,Mal definidas,21871,6.4933,52.6671,10,2010
+2018,otras,Otras causas,31867,9.4611,74.6042,10,2010
+2019,total,Todas las causas,341728,100.0,802.3473,10,2010
+2019,circulatorias,Enfermedades del corazón y la circulación,97264,28.4624,230.3211,10,2010
+2019,tumores,Tumores,64997,19.0201,151.8251,10,2010
+2019,respiratorias,Enfermedades respiratorias,61979,18.1369,146.9469,10,2010
+2019,infecciosas,Enfermedades infecciosas y parasitarias,14558,4.2601,34.1914,10,2010
+2019,covid,COVID-19,0,0.0,0.0,10,2010
+2019,endocrinas,Diabetes y otras endocrinas y metabólicas,12752,3.7316,30.0003,10,2010
+2019,digestivas,Enfermedades digestivas,15675,4.587,36.7252,10,2010
+2019,externas,Causas externas,18279,5.349,41.6997,10,2010
+2019,mal_definidas,Mal definidas,23251,6.8039,54.7773,10,2010
+2019,otras,Otras causas,32973,9.6489,75.8539,10,2010
+2020,total,Todas las causas,376219,100.0,864.2056,10,2010
+2020,circulatorias,Enfermedades del corazón y la circulación,97231,25.8443,224.8226,10,2010
+2020,tumores,Tumores,61740,16.4107,141.1265,10,2010
+2020,respiratorias,Enfermedades respiratorias,54601,14.5131,126.2854,10,2010
+2020,infecciosas,Enfermedades infecciosas y parasitarias,12911,3.4318,29.6391,10,2010
+2020,covid,COVID-19,53222,14.1465,122.3474,10,2010
+2020,endocrinas,Diabetes y otras endocrinas y metabólicas,12934,3.4379,29.7178,10,2010
+2020,digestivas,Enfermedades digestivas,15196,4.0391,34.8368,10,2010
+2020,externas,Causas externas,15641,4.1574,35.2531,10,2010
+2020,mal_definidas,Mal definidas,23634,6.282,54.4516,10,2010
+2020,otras,Otras causas,29109,7.7372,65.7203,10,2010
+2021,total,Todas las causas,436799,100.0,980.1647,10,2010
+2021,circulatorias,Enfermedades del corazón y la circulación,107403,24.5887,242.1721,10,2010
+2021,tumores,Tumores,62364,14.2775,139.558,10,2010
+2021,respiratorias,Enfermedades respiratorias,63018,14.4272,142.0099,10,2010
+2021,infecciosas,Enfermedades infecciosas y parasitarias,15615,3.5749,35.0373,10,2010
+2021,covid,COVID-19,84698,19.3906,189.7632,10,2010
+2021,endocrinas,Diabetes y otras endocrinas y metabólicas,13204,3.0229,29.643,10,2010
+2021,digestivas,Enfermedades digestivas,16441,3.764,36.8445,10,2010
+2021,externas,Causas externas,17158,3.9281,38.1669,10,2010
+2021,mal_definidas,Mal definidas,25358,5.8054,57.0742,10,2010
+2021,otras,Otras causas,31540,7.2207,69.892,10,2010
+2022,total,Todas las causas,397115,100.0,860.7565,10,2022
+2022,circulatorias,Enfermedades del corazón y la circulación,110062,27.7154,238.5621,10,2022
+2022,tumores,Tumores,61980,15.6076,134.3432,10,2022
+2022,respiratorias,Enfermedades respiratorias,74698,18.8102,161.9097,10,2022
+2022,infecciosas,Enfermedades infecciosas y parasitarias,18094,4.5564,39.2192,10,2022
+2022,covid,COVID-19,23852,6.0063,51.6998,10,2022
+2022,endocrinas,Diabetes y otras endocrinas y metabólicas,13416,3.3784,29.0795,10,2022
+2022,digestivas,Enfermedades digestivas,16275,4.0983,35.2765,10,2022
+2022,externas,Causas externas,17803,4.4831,38.5884,10,2022
+2022,mal_definidas,Mal definidas,27272,6.8675,59.1127,10,2022
+2022,otras,Otras causas,33663,8.4769,72.9654,10,2022
+2023,total,Todas las causas,353428,100.0,754.2143,10,2022
+2023,circulatorias,Enfermedades del corazón y la circulación,99454,28.1398,211.886,10,2022
+2023,tumores,Tumores,62460,17.6726,133.3596,10,2022
+2023,respiratorias,Enfermedades respiratorias,67717,19.1601,144.256,10,2022
+2023,infecciosas,Enfermedades infecciosas y parasitarias,19412,5.4925,41.4223,10,2022
+2023,covid,COVID-19,2228,0.6304,4.7471,10,2022
+2023,endocrinas,Diabetes y otras endocrinas y metabólicas,11662,3.2997,24.8722,10,2022
+2023,digestivas,Enfermedades digestivas,15743,4.4544,33.5848,10,2022
+2023,externas,Causas externas,17991,5.0904,38.6513,10,2022
+2023,mal_definidas,Mal definidas,25167,7.1208,53.6547,10,2022
+2023,otras,Otras causas,31594,8.9393,67.7845,10,2022
+2024,total,Todas las causas,376405,100.0,787.6809,10,2022
+2024,circulatorias,Enfermedades del corazón y la circulación,105130,27.93,219.2126,10,2022
+2024,tumores,Tumores,62572,16.6236,131.1993,10,2022
+2024,respiratorias,Enfermedades respiratorias,77523,20.5956,161.5689,10,2022
+2024,infecciosas,Enfermedades infecciosas y parasitarias,22108,5.8735,46.2737,10,2022
+2024,covid,COVID-19,791,0.2101,1.6508,10,2022
+2024,endocrinas,Diabetes y otras endocrinas y metabólicas,12507,3.3228,26.156,10,2022
+2024,digestivas,Enfermedades digestivas,15659,4.1601,32.7746,10,2022
+2024,externas,Causas externas,18050,4.7954,38.325,10,2022
+2024,mal_definidas,Mal definidas,29162,7.7475,60.8786,10,2022
+2024,otras,Otras causas,32903,8.7414,69.6504,10,2022

@@ -611,6 +611,310 @@ causas_muerte_res = {
                 "min": CORTO[_cm24[f"tasa_{k}"].idxmin()], "min_v": r1(_cm24[f"tasa_{k}"].min())} for k, lab, _ in GRUPOS_CM],
 }
 
+# ---------------------------------------------------------------- de qué se muere (capítulo de Salud, 7 de diciembre de 2026)
+# Pedido del autor: las causas de muerte más frecuentes desde el primer año disponible. Plan, fuentes, bibliografía y decisiones en
+# docs/roadmap/CAUSAS_MUERTE.md. Defunciones de la DEIS de 2005 al último año (CIE-10 a 3 caracteres, provincia de residencia, sexo y
+# edad) y, de 1979 a 2004, la Base de Mortalidad de la OMS (excepción declarada del autor: lo que la DEIS informó a la OMS, solo el país,
+# armada una vez por scripts/oms_mortalidad.py). Población por edad antes de 2022: estimaciones del INDEC de base Censo 2001 y 2010
+# (scripts/poblacion_historica.py, otra excepción declarada). Prefijo dm_.
+# Reglas: las causas externas van juntas (regla del autor de la etapa 39, como GRUPOS_CM), nunca se publica una tabla por código (tendría
+# las lesiones autoinfligidas) y las causas poco precisas se cuentan aparte, sin puesto en el ranking (OPS 2017, Lineamientos básicos para
+# el análisis de la mortalidad, pp. 56 a 62: un ranking con códigos sueltos o con causas residuales sube lo que no informa).
+DM_ANIOS = [a for a in range(2005, 2100) if (CRUDO / f"deis_defunciones_{a}.csv").exists()]
+assert DM_ANIOS == list(range(2005, DM_ANIOS[-1] + 1)), f"faltan años de defunciones de la DEIS: {DM_ANIOS}"
+DM_ULT = DM_ANIOS[-1]
+DM_TRI = [DM_ULT - 2, DM_ULT - 1, DM_ULT]
+
+
+def dm_edad(g):
+    """Grupo de edad de la DEIS a su límite inferior común con la OMS: 0 (menores de 1), 1 (de 1 a 9), 10, 15... 75 y 80 (80 y más)."""
+    s = re.sub(r"^\s*\d+[._]\s*", "", str(g)).strip().lower()
+    if "menor" in s or "día" in s or "mes" in s:
+        return 0
+    if "especif" in s:
+        return None
+    n = int(re.match(r"\d+", s).group())
+    return 0 if n == 0 else 1 if n < 10 else min(n, 80)
+
+
+_dm = []
+for a in DM_ANIOS:
+    d = deis_csv(f"deis_defunciones_{a}.csv")
+    d.columns = [c.strip().upper() for c in d.columns]
+    _dm.append(pd.DataFrame({"anio": a, "codigo_indec": d.PROVRES.str.strip().str.zfill(2), "sexo": d.SEXO.str.strip(),
+                             "causa": d.CAUSA.str.strip().str.upper(), "edad": d.GRUPEDAD.map(dm_edad), "n": d.CUENTA.astype(int)}))
+_dm = pd.concat(_dm, ignore_index=True)
+assert _dm.causa.str.fullmatch(r"[A-Z]\d\d").all(), "un código de causa de la DEIS no tiene tres caracteres"
+_dm_tot = _dm.groupby("anio").n.sum()
+assert _dm_tot.between(250000, 500000).all(), f"un año de defunciones fuera de rango: {_dm_tot.to_dict()}"
+assert (_dm[_dm.edad.isna()].groupby("anio").n.sum() / _dm_tot).max() < .01, "más del 1% de las defunciones de un año sin edad"
+
+# la OMS, 1979 a 2004 (scripts/oms_mortalidad.py). En 1980 y 1981 el último grupo de edad es 75 y más ("75+")
+_dmo = pd.read_csv(RAIZ / "datos" / "manual" / "oms_mortalidad_argentina.csv", dtype={"causa": str, "sexo": str, "edad": str})
+_dmo["edad"] = _dmo.edad.map(lambda e: None if e == "99" else 75 if e == "75+" else int(e))
+_dmo9 = _dmo[(_dmo.cie == 9) & _dmo.causa.str.fullmatch(r"B\d\d") & (_dmo.causa != "B00")].copy()
+_dmo10 = _dmo[_dmo.cie == 10].copy()
+assert sorted(set(_dmo9.anio)) == list(range(1979, 1997)) and sorted(set(_dmo10.anio)) == list(range(1997, DM_ANIOS[0])), "años de la OMS"
+assert _dmo9.groupby("anio").muertes.sum().to_dict() == _dmo[(_dmo.cie == 9) & (_dmo.causa == "B00")].groupby("anio").muertes.sum().to_dict(), \
+    "las causas de la CIE-9 de la OMS no suman el total de cada año"
+
+# Grupos de la serie larga: los de GRUPOS_CM (capítulos de la CIE-10) y su equivalente en la lista básica de tabulación de la CIE-9 (B01 a
+# B07 infecciosas, B08 a B17 tumores, B18 y B19 endocrinas, nutricionales y metabólicas, B25 a B30 circulatorias, B31 y B32 respiratorias,
+# B33 y B34 digestivas, B46 síntomas y mal definidas, B47 a B56 causas externas). En la CIE-9 el VIH iba con la inmunidad (B19).
+DM_CIE9 = {"infecciosas": range(1, 8), "tumores": range(8, 18), "endocrinas": range(18, 20), "circulatorias": range(25, 31),
+           "respiratorias": range(31, 33), "digestivas": range(33, 35), "mal_definidas": [46], "externas": range(47, 57)}
+DM_DE_CIE9 = {f"B{i:02d}": k for k, v in DM_CIE9.items() for i in v}
+
+
+def dm_grupo10(c):
+    return next(k for k, _, rx in GRUPOS_CM if re.match(rx, c))
+
+
+_dmo9["grupo"] = _dmo9.causa.map(lambda c: DM_DE_CIE9.get(c, "otras"))
+_dmo10["grupo"] = _dmo10.causa.map(dm_grupo10)
+_dm["grupo"] = _dm.causa.map(dm_grupo10)
+
+# Causas poco precisas: dicen cómo terminó la vida (el corazón o la respiración que fallan, una infección generalizada) o nada, y no la
+# enfermedad que empezó todo: síntomas y causas mal definidas (R00 a R99), paro cardíaco (I46), insuficiencia cardíaca (I50), enfermedades
+# del corazón mal definidas (I51), insuficiencia respiratoria (J96) y sepsis (A40 y A41), las que la OPS (2017, pp. 39-40, y su lista 6/67)
+# y la lista de causas de la DEIS dejan en rubros propios. Es un criterio más estrecho que las "causas poco útiles" de la OPS y que el de la
+# Academia Nacional de Medicina (2026), que cuentan más.
+DM_POCO = r"^(R|I46|I5[01]|J96|A4[01])"
+
+# La lista del ranking (adaptada de la OPS y de Becker y otros, 2006, "A method for deriving leading causes of death", Bulletin of the
+# World Health Organization 84(4)): causas que no se superponen, sin rubros residuales ni capítulos enteros, y las externas juntas. Se toma
+# la primera que coincide: las poco precisas antes que todo y "otras" (sin puesto) al final.
+DM_LISTA = [
+    ("poco_precisas", "Causas poco precisas", DM_POCO),
+    ("isquemicas", "Infarto y otras enfermedades isquémicas del corazón", r"^I2[0-5]"),
+    ("cerebrovasculares", "Accidente cerebrovascular", r"^I6"),
+    ("hipertensivas", "Enfermedades hipertensivas", r"^I1[0-5]"),
+    ("arritmias", "Arritmias", r"^I4[7-9]"),
+    ("miocardiopatias", "Miocardiopatías", r"^I4[23]"),
+    ("valvulas", "Enfermedades de las válvulas del corazón", r"^(I0[5-9]|I3[4-8])"),
+    ("arterias", "Aterosclerosis y aneurismas", r"^I7[0-2]"),
+    ("neumonia", "Neumonía e influenza", r"^J(09|1[0-8])"),
+    ("epoc", "EPOC, asma y otras enfermedades crónicas de los pulmones", r"^J4[0-7]"),
+    ("covid", "COVID-19", r"^U(0[7-9]|10)"),
+    ("c_pulmon", "Cáncer de pulmón", r"^C3[34]"),
+    ("c_colorrectal", "Cáncer colorrectal", r"^C(1[89]|2[01])"),
+    ("c_mama", "Cáncer de mama", r"^C50"),
+    ("c_prostata", "Cáncer de próstata", r"^C61"),
+    ("c_pancreas", "Cáncer de páncreas", r"^C25"),
+    ("c_estomago", "Cáncer de estómago", r"^C16"),
+    ("c_higado", "Cáncer de hígado", r"^C22"),
+    ("c_vesicula", "Cáncer de vesícula y vías biliares", r"^C2[34]"),
+    ("c_utero", "Cáncer de cuello del útero", r"^C53"),
+    ("c_ovario", "Cáncer de ovario", r"^C56"),
+    ("c_rinon_vejiga", "Cáncer de riñón y de vejiga", r"^C6[4-7]"),
+    ("c_esofago", "Cáncer de esófago", r"^C15"),
+    ("c_cerebro", "Cáncer de cerebro", r"^C7[01]"),
+    ("leucemias", "Leucemias", r"^C9[1-5]"),
+    ("linfomas", "Linfomas y mieloma", r"^(C8[1-9]|C90)"),
+    ("diabetes", "Diabetes", r"^E1[0-4]"),
+    ("desnutricion", "Desnutrición", r"^E4[0-6]"),
+    ("renales", "Enfermedades de los riñones", r"^N(0|1)"),
+    ("urinarias", "Infecciones urinarias y otras de las vías urinarias", r"^N[23]"),
+    ("higado", "Cirrosis y otras enfermedades del hígado", r"^K7[0-7]"),
+    ("demencias", "Alzheimer y otras demencias", r"^(F0[0-3]|G3[01])"),
+    ("parkinson", "Parkinson", r"^G2[01]"),
+    ("tuberculosis", "Tuberculosis", r"^A1[5-9]"),
+    ("vih", "VIH y sida", r"^B2[0-4]"),
+    ("diarreas", "Diarreas infecciosas", r"^A0"),
+    ("chagas", "Chagas", r"^B57"),
+    ("maternas", "Causas del embarazo, el parto y el puerperio", r"^O"),
+    ("perinatales", "Afecciones del período perinatal", r"^P"),
+    ("congenitas", "Malformaciones congénitas", r"^Q"),
+    ("externas", "Causas externas: accidentes, agresiones y lesiones intencionales", r"^[VWXY]"),
+    ("otras", "Otras causas", r"."),
+]
+DM_SIN_PUESTO = {"poco_precisas", "otras"}
+_dm["lista"] = _dm.causa.map(lambda c: next(k for k, _, rx in DM_LISTA if re.match(rx, c)))
+
+# Ranking del último año por sexo y edad, con la tasa cada 100.000 personas de ese sexo y esa edad (población del INDEC del mismo año)
+DM_EDADES = [("todas", "Todas las edades", 0, 200), ("0_14", "Menores de 15", 0, 14), ("15_34", "De 15 a 34", 15, 34),
+             ("35_64", "De 35 a 64", 35, 64), ("65_79", "De 65 a 79", 65, 79), ("80", "80 y más", 80, 200)]
+DM_SEXOS = [("todos", "Todos", None), ("varones", "Varones", 1), ("mujeres", "Mujeres", 2)]
+pob_anio(DM_ULT, "causas_muerte_ranking")   # anota el año de la población para la nota de la ficha
+_dm_py = proy[proy.anio == DM_ULT]
+_dm_sx = [c for c in proy.columns if c.strip().lower() == "sexo"][0]
+_dm_u = _dm[_dm.anio == DM_ULT]
+_dmr = []
+for ks, ls, sx in DM_SEXOS:
+    for ke, le, e0, e1 in DM_EDADES:
+        d = _dm_u if sx is None else _dm_u[_dm_u.sexo == str(sx)]
+        p = _dm_py if sx is None else _dm_py[_dm_py[_dm_sx] == sx]
+        if ke != "todas":
+            d = d[d.edad.between(e0, e1)]
+            p = p[p.edad.between(e0, e1)]
+        tot, pob = d.n.sum(), p.pob.sum()
+        g = d.groupby("lista").n.sum()
+        orden = g.drop([k for k in DM_SIN_PUESTO if k in g.index]).sort_values(ascending=False)
+        puesto = {k: i + 1 for i, k in enumerate(orden.index)}
+        for k, lab, _ in DM_LISTA:
+            _dmr.append({"sexo": ls, "edad": le, "puesto": puesto.get(k), "causa": lab, "muertes": int(g.get(k, 0)),
+                         "pct": g.get(k, 0) / tot * 100, "cada_100000": g.get(k, 0) / pob * 1e5, "clave": k, "k_sexo": ks, "k_edad": ke})
+causas_muerte_ranking = pd.DataFrame(_dmr)
+causas_muerte_ranking["puesto"] = causas_muerte_ranking.puesto.astype("Int64")
+causas_muerte_ranking = causas_muerte_ranking.round(4)
+assert (causas_muerte_ranking.groupby(["k_sexo", "k_edad"]).pct.sum().round(2) == 100).all(), "el ranking no suma 100% en algún grupo"
+
+# Población por año, sexo y edad (0, 5... 80 y más) del país: INDEC base Censo 2001 interpolada (1979 a 2009) y base 2010 (2010 a 2021)
+# de scripts/poblacion_historica.py, y base 2022 desde 2022 (la del sitio)
+_dmp = pd.read_csv(RAIZ / "datos" / "manual" / "indec_poblacion_edad_1979_2021.csv")
+_dmp22 = (proy[proy.anio >= 2022].assign(edad=lambda x: x.edad.clip(upper=80), sexo=lambda x: x[_dm_sx], base="2022")
+          .groupby(["anio", "sexo", "edad", "base"]).pob.sum().reset_index())
+_dmp = pd.concat([_dmp, _dmp22], ignore_index=True)
+assert set(range(1979, DM_ULT + 1)) <= set(_dmp.anio), "falta la población de algún año de la serie"
+DM_BASE_POB = _dmp.groupby("anio").base.first().to_dict()
+# Ajuste por edad (método directo) con la población del país de 2022 (base Censo 2022) como estándar, en grupos que todos los años tienen:
+# de 0 a 9, de 10 a 14... de 70 a 74 y 75 y más (en 1980 y 1981 la OMS no separa los de 80 y más). Las muertes sin edad se reparten
+# en proporción. Grushka (2014, p. 101) y la OPS (2017, pp. 69-72): la distribución en bruto cambia con la edad de la población.
+DM_ANIO_STD = 2022
+
+
+def dm_gedad(e):
+    return None if pd.isna(e) else 0 if e < 10 else min(int(e), 75)
+
+
+_dmp["ge"] = _dmp.edad.map(dm_gedad)
+_dm_pobge = _dmp.groupby(["anio", "ge"]).pob.sum()
+_dm_w = _dm_pobge.loc[DM_ANIO_STD] / _dm_pobge.loc[DM_ANIO_STD].sum()
+DM_STD_TOTAL = int(_dmp[_dmp.anio == DM_ANIO_STD].pob.sum())
+
+# serie de todas las fuentes en un formato: anio, cie, grupo, edad, n
+_dm_serie_base = pd.concat([
+    _dmo9.rename(columns={"muertes": "n"}).assign(cie=9)[["anio", "cie", "grupo", "edad", "n"]],
+    _dmo10.rename(columns={"muertes": "n"}).assign(cie=10)[["anio", "cie", "grupo", "edad", "n"]],
+    _dm.assign(cie=10)[["anio", "cie", "grupo", "edad", "n"]]], ignore_index=True)
+_dm_serie_base["ge"] = _dm_serie_base.edad.map(dm_gedad)
+
+
+def dm_ajustada(d, anio):
+    m = d.dropna(subset=["ge"]).groupby("ge").n.sum().reindex(_dm_w.index, fill_value=0)
+    f = d.n.sum() / max(m.sum(), 1)
+    return float((m / _dm_pobge.loc[anio] * _dm_w).sum() * 1e5 * f)
+
+
+_dms = []
+_dm_labs = {k: lab for k, lab, _ in GRUPOS_CM}
+for (anio, cie), d in _dm_serie_base.groupby(["anio", "cie"]):
+    tot = d.n.sum()
+    _dms.append({"anio": anio, "grupo": "total", "causa": "Todas las causas", "muertes": int(tot), "pct": 100.0,
+                 "tasa_ajustada": dm_ajustada(d, anio), "cie": cie, "base_poblacion": DM_BASE_POB[anio]})
+    for k, lab, _ in GRUPOS_CM:
+        dk = d[d.grupo == k]
+        if cie == 9 and k == "covid":
+            continue
+        _dms.append({"anio": anio, "grupo": k, "causa": lab, "muertes": int(dk.n.sum()), "pct": dk.n.sum() / tot * 100,
+                     "tasa_ajustada": dm_ajustada(dk, anio) if len(dk) else 0.0, "cie": cie, "base_poblacion": DM_BASE_POB[anio]})
+causas_muerte_serie = pd.DataFrame(_dms).round(4)
+assert causas_muerte_serie.anio.min() == 1979 and causas_muerte_serie.anio.max() == DM_ULT
+assert (causas_muerte_serie[causas_muerte_serie.grupo != "total"].groupby("anio").muertes.sum()
+        == causas_muerte_serie[causas_muerte_serie.grupo == "total"].set_index("anio").muertes).all(), "los grupos no suman el total de un año"
+
+# De qué se muere a cada edad: los grupos de causa en cada grupo de edad, suma de los tres últimos años
+DM_EDAD_LAB = {0: "Menores de 1", 1: "De 1 a 9", **{e: f"De {e} a {e + 4}" for e in range(10, 80, 5)}, 80: "80 y más"}
+_dme = _dm[_dm.anio.isin(DM_TRI) & _dm.edad.notna()].groupby(["edad", "grupo"]).n.sum().unstack(fill_value=0)
+_dme = _dme[[k for k, _, _ in GRUPOS_CM]]
+# las afecciones perinatales y las malformaciones congenitas (P y Q), que en GRUPOS_CM van en "otras", aparte y juntas: son la mayor parte
+# de las muertes de los bebes
+_dme_pq = _dm[_dm.anio.isin(DM_TRI) & _dm.edad.notna() & _dm.causa.str.match(r"^[PQ]")].groupby("edad").n.sum().reindex(_dme.index, fill_value=0)
+_dme.insert(len(_dme.columns) - 1, "perinatales_malformaciones", _dme_pq)
+_dme["otras"] = _dme["otras"] - _dme_pq
+assert (_dme["otras"] >= 0).all()
+causas_muerte_edades = (_dme.div(_dme.sum(axis=1), axis=0) * 100).round(4)
+causas_muerte_edades.columns = [f"pct_{c}" for c in causas_muerte_edades.columns]
+causas_muerte_edades.insert(0, "muertes", _dme.sum(axis=1))
+causas_muerte_edades.insert(0, "edad", [DM_EDAD_LAB[int(e)] for e in causas_muerte_edades.index])
+causas_muerte_edades = causas_muerte_edades.reset_index(drop=True)
+# la causa (de la lista del ranking) que más muertes da en cada grupo de edad, sin las poco precisas ni "otras"
+_dmel = _dm[_dm.anio.isin(DM_TRI) & _dm.edad.notna() & ~_dm.lista.isin(DM_SIN_PUESTO)].groupby(["edad", "lista"]).n.sum()
+causas_muerte_edades["principal"] = [{k: lab for k, lab, _ in DM_LISTA}[_dmel.loc[e].idxmax()] for e in sorted(_dme.index)]
+causas_muerte_edades["principal_pct"] = [round(float(_dmel.loc[e].max() / _dme.loc[e].sum() * 100), 4) for e in sorted(_dme.index)]
+
+# Causas poco precisas por provincia (tres últimos años) y del país por año desde 1997 (la CIE-10: en la CIE-9 la lista no las separa)
+_dm["poco"] = _dm.causa.str.match(DM_POCO)
+_dm["mal_def"] = _dm.causa.str.startswith("R")
+_dmq = _dm[_dm.anio.isin(DM_TRI) & (_dm.codigo_indec != "98")]
+_dmqp = []
+for c in PROV24 + ["00"]:
+    d = _dmq if c == "00" else _dmq[_dmq.codigo_indec == c]
+    _dmqp.append({"codigo_indec": c, "territorio": "Total del país" if c == "00" else CORTO[c], "muertes": int(d.n.sum()),
+                  "poco_precisas": int(d[d.poco].n.sum()), "pct_poco_precisas": d[d.poco].n.sum() / d.n.sum() * 100,
+                  "pct_mal_definidas": d[d.mal_def].n.sum() / d.n.sum() * 100})
+causas_poco_precisas_provincias = pd.DataFrame(_dmqp).round(4)
+_dmo10["poco"] = _dmo10.causa.str.match(DM_POCO)
+_dmqa = pd.concat([_dmo10.rename(columns={"muertes": "n"})[["anio", "causa", "poco", "n"]], _dm[["anio", "causa", "poco", "n"]]])
+causas_poco_precisas_pais = pd.DataFrame([{
+    "anio": a, "muertes": int(d.n.sum()), "poco_precisas": int(d[d.poco].n.sum()), "pct_poco_precisas": d[d.poco].n.sum() / d.n.sum() * 100,
+    "pct_mal_definidas": d[d.causa.str.startswith("R")].n.sum() / d.n.sum() * 100,
+    **{f"pct_{k}": d[d.causa.str.match(rx)].n.sum() / d.n.sum() * 100 for k, rx in
+       [("insuficiencia_cardiaca", r"^I5[01]"), ("insuficiencia_respiratoria", r"^J96"), ("sepsis", r"^A4[01]"), ("paro_cardiaco", r"^I46")]}}
+    for a, d in _dmqa.groupby("anio")]).round(4)
+
+# Total de muertes por año desde 1914 (DEIS, serie histórica por jurisdicción de ocurrencia, sin causa). De 1971 a 1974 vienen en cero:
+# faltan, no son cero
+_dmh = pd.read_csv(CRUDO / "deis_defunciones_1914.csv", encoding="utf-8-sig")
+_dmh["anio"] = _dmh.indice_tiempo.str[:4].astype(int)
+defunciones_1914 = _dmh[["anio", "republica_argentina"]].rename(columns={"republica_argentina": "muertes"})
+defunciones_1914["muertes"] = defunciones_1914.muertes.where(defunciones_1914.muertes > 0).astype("Int64")
+assert defunciones_1914.anio.min() == 1914 and set(defunciones_1914[defunciones_1914.muertes.isna()].anio) <= set(range(1971, 1975)), \
+    "la serie de muertes desde 1914 tiene años vacíos que no son los de 1971 a 1974"
+DM_HUECO = sorted(defunciones_1914[defunciones_1914.muertes.isna()].anio.tolist())
+# los años que la serie histórica todavía no trae salen de las defunciones por causa de la DEIS, que dan lo mismo en los años que comparten
+# desde 2005 (el mismo total del país): si dejan de coincidir, frena
+_dmh_c = defunciones_1914[defunciones_1914.anio >= DM_ANIOS[0]].set_index("anio").muertes
+assert all(int(_dmh_c[a]) == int(_dm_tot[a]) for a in _dmh_c.index), "la serie histórica de muertes y las defunciones por causa no dan lo mismo"
+defunciones_1914 = pd.concat([defunciones_1914, pd.DataFrame({"anio": [a for a in DM_ANIOS if a > defunciones_1914.anio.max()],
+    "muertes": pd.array([int(_dm_tot[a]) for a in DM_ANIOS if a > defunciones_1914.anio.max()], dtype="Int64")})], ignore_index=True)
+DM_HIST_SERIE = int(_dmh.anio.max())   # el último año de la serie histórica: los siguientes, de las defunciones por causa
+
+# Lo anterior a 1979, de la bibliografía (decisión 3 del autor): una fila por cifra, con su obra y su página (datos/manual/mortalidad_historica.csv)
+mortalidad_historica = pd.read_csv(RAIZ / "datos" / "manual" / "mortalidad_historica.csv")
+assert mortalidad_historica.fuente.notna().all() and mortalidad_historica.pagina.notna().all(), "una cifra histórica sin su fuente"
+DM_HIST = {r.clave: (int(r.valor) if float(r.valor).is_integer() else float(r.valor)) for r in mortalidad_historica.itertuples()}
+
+_dms_t = causas_muerte_serie[causas_muerte_serie.grupo == "total"].set_index("anio")
+_dms_g = causas_muerte_serie.set_index(["grupo", "anio"])
+_dm_r0 = causas_muerte_ranking[(causas_muerte_ranking.k_sexo == "todos") & (causas_muerte_ranking.k_edad == "todas")].set_index("clave")
+_dm_top = _dm_r0.dropna(subset=["puesto"]).sort_values("puesto")
+_dm_mayor = max([k for k, _, _ in GRUPOS_CM if k not in ("otras", "mal_definidas")], key=lambda k: _dms_g.loc[(k, DM_ULT), "muertes"])
+_dm_qp = causas_poco_precisas_provincias.set_index("codigo_indec")
+_dm_q24 = _dm_qp.drop("00")
+_dm_qa = causas_poco_precisas_pais.set_index("anio")
+_dm_e = causas_muerte_edades.set_index("edad")
+causas_muerte_res = {**causas_muerte_res, "dm": {
+    "ult": DM_ULT, "tri_desde": DM_TRI[0], "desde": 1979, "deis_desde": DM_ANIOS[0], "cie10_desde": 1997, "anio_std": DM_ANIO_STD,
+    "muertes_ult": int(_dms_t.muertes[DM_ULT]), "muertes_1979": int(_dms_t.muertes[1979]),
+    "tasa_ult": r1(_dms_t.tasa_ajustada[DM_ULT]), "tasa_1979": r1(_dms_t.tasa_ajustada[1979]),
+    "tasa_cambio": r1((_dms_t.tasa_ajustada[DM_ULT] / _dms_t.tasa_ajustada[1979] - 1) * 100),
+    "top": [{"k": k, "lab": r.causa, "muertes": int(r.muertes), "pct": r1(r.pct)} for k, r in _dm_top.head(5).iterrows()],
+    "poco_pct": r1(_dm_r0.pct["poco_precisas"]), "poco_muertes": int(_dm_r0.muertes["poco_precisas"]),
+    "otras_pct": r1(_dm_r0.pct["otras"]), "externas_puesto": int(_dm_r0.puesto["externas"]),
+    "grupos_ult": {k: {"pct": r1(_dms_g.loc[(k, DM_ULT), "pct"]), "tasa": r1(_dms_g.loc[(k, DM_ULT), "tasa_ajustada"])} for k, _, _ in GRUPOS_CM},
+    "grupos_1979": {k: {"pct": r1(_dms_g.loc[(k, 1979), "pct"]), "tasa": r1(_dms_g.loc[(k, 1979), "tasa_ajustada"])}
+                    for k, _, _ in GRUPOS_CM if k != "covid"},
+    "corte": {k: {"antes": r1(_dms_g.loc[(k, 1996), "pct"]), "despues": r1(_dms_g.loc[(k, 1997), "pct"])}
+              for k in ("circulatorias", "tumores", "respiratorias", "mal_definidas", "externas", "infecciosas")},
+    "mayor": _dm_mayor, "mayor_lab": _dm_labs[_dm_mayor],
+    "covid_max_anio": int(_dms_g.loc["covid"].muertes.idxmax()), "covid_max": int(_dms_g.loc["covid"].muertes.max()),
+    "covid_max_pct": r1(_dms_g.loc["covid"].pct.max()),
+    # la tasa ajustada del año con más muertes por COVID-19 y la del año anterior a la pandemia (el anterior al primero con muertes por COVID-19)
+    "covid_tasa": r1(_dms_t.tasa_ajustada[int(_dms_g.loc["covid"].muertes.idxmax())]),
+    "antes_covid": int(_dms_g.loc["covid"].query("muertes > 0").index.min()) - 1,
+    "antes_tasa": r1(_dms_t.tasa_ajustada[int(_dms_g.loc["covid"].query("muertes > 0").index.min()) - 1]),
+    "edades": {e: {"principal": r.principal, "pct": r1(r.principal_pct)} for e, r in _dm_e.iterrows()},
+    "poco_pais": r1(_dm_qp.pct_poco_precisas["00"]), "poco_max": CORTO[_dm_q24.pct_poco_precisas.idxmax()],
+    "poco_max_v": r1(_dm_q24.pct_poco_precisas.max()), "poco_min": CORTO[_dm_q24.pct_poco_precisas.idxmin()],
+    "poco_min_v": r1(_dm_q24.pct_poco_precisas.min()),
+    "poco_1997": r1(_dm_qa.pct_poco_precisas[1997]), "poco_ult": r1(_dm_qa.pct_poco_precisas[DM_ULT]),
+    "mal_def_ult": r1(_dm_qa.pct_mal_definidas[DM_ULT]),
+    "hist_desde": int(defunciones_1914.anio.min()), "hist_hasta": int(defunciones_1914.anio.max()), "hist_serie": DM_HIST_SERIE, "hueco": DM_HUECO,
+    "hist_primero": int(defunciones_1914.muertes.iloc[0]), "hist_ultimo": int(defunciones_1914.muertes.dropna().iloc[-1]),
+    "hist": DM_HIST,
+}}
+
 # muertes en el tránsito (fuentes nuevas aprobadas por el autor el 14 de noviembre de 2026): las víctimas fatales de siniestros viales del
 # SNIC (Ministerio de Seguridad), por provincia donde ocurrió el hecho. No se usan las defunciones de la DEIS: en CABA y en Buenos Aires
 # la mayoría de las muertes por causas externas quedan como de intención no determinada o accidente sin especificar (Y10 a Y34 y X59), sin
@@ -9438,6 +9742,13 @@ tablas = {
     "envejecimiento_provincias": envejec,
     "mortalidad_infantil_causas": mi_causas,
     "causas_muerte_provincias": causas_muerte,
+    "causas_muerte_ranking": causas_muerte_ranking.drop(columns=["clave", "k_sexo", "k_edad"]),
+    "causas_muerte_serie": causas_muerte_serie,
+    "causas_muerte_edades": causas_muerte_edades,
+    "causas_poco_precisas_provincias": causas_poco_precisas_provincias,
+    "causas_poco_precisas_pais": causas_poco_precisas_pais,
+    "defunciones_1914": defunciones_1914,
+    "mortalidad_historica": mortalidad_historica,
     "transito_provincias": transito_provincias,
     "transito_pais": transito_pais,
     "madres_adolescentes_nse": nse_ado,

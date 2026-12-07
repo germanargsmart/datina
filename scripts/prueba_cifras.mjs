@@ -34,7 +34,6 @@ const EXCEPCIONES = {
   "f-costo": "es 100 menos el índice del costo total que muestra el gráfico (diciembre de 2016 = 100, descontada la inflación)",
   "f-canastas": "la vista inicial muestra la canasta por adulto equivalente de cada región, y la cifra, la de un hogar de cuatro del Gran Buenos Aires, la que contesta la pregunta, que el texto explica",
   "f-salario-real": "es la variación de los últimos doce meses del índice del gráfico: «Ver tabla» la da con dos decimales y signo",
-  "f-emae": "es la variación interanual del último mes de la serie del gráfico: «Ver tabla» la da con dos decimales y signo",
   "f-escolarizacion": PAIS,
   "f-inversion-educativa": PAIS,
   "f-empresas": "el gráfico muestra las empresas cada 1.000 habitantes de cada provincia y la tabla, la cantidad de cada una: el total del país va en el texto",
@@ -92,7 +91,7 @@ const SIN_CIFRA = {
   "f-muertes": SENSIBLE, "f-suicidio": SENSIBLE, "f-suicidio-prov": SENSIBLE, "f-edad": SENSIBLE,
   "f-expectativas": ENCUESTA, "f-confianza-consumidor": ENCUESTA,
   "f-adolescentes-nse": RELACION, "f-privadas-aprender": RELACION, "f-sectores-empleo": RELACION, "f-precio-consumo": RELACION,
-  "f-piramide": REPARTO, "f-causas-infantiles": REPARTO, "f-socios-que": REPARTO,
+  "f-piramide": REPARTO, "f-causas-infantiles": REPARTO, "f-socios-que": REPARTO, "f-causas-historia": REPARTO, "f-causas-edad": REPARTO,
 };
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));

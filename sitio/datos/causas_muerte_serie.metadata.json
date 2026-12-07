@@ -1,0 +1,100 @@
+{
+ "tabla": "causas_muerte_serie.csv",
+ "titulo": "¿Cómo cambió de qué se muere la gente?",
+ "descripcion": "Muertes por año cada 100.000 habitantes, ajustadas por edad, y porcentaje de las muertes, por grupo de causa, 1979 a 2024",
+ "seccion": "Salud",
+ "ficha": "https://datina.com.ar/salud#f-causas-historia",
+ "fuente": "Organización Mundial de la Salud, Base de Mortalidad, de 1979 a 2004, DEIS, Ministerio de Salud, desde 2005, e INDEC, estimaciones y proyecciones de población.",
+ "organismos": [
+  "DEIS (Dirección de Estadísticas e Información en Salud)",
+  "INDEC (Instituto Nacional de Estadística y Censos)",
+  "OMS (Organización Mundial de la Salud)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1979 a 2024",
+ "anio_desde": 1979,
+ "anio_hasta": 2024,
+ "filas": 488,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1979 a 2024"
+  },
+  {
+   "nombre": "grupo",
+   "tipo": "Texto",
+   "valores": "11 valores distintos"
+  },
+  {
+   "nombre": "causa",
+   "tipo": "Texto",
+   "valores": "11 valores distintos"
+  },
+  {
+   "nombre": "muertes",
+   "tipo": "Número",
+   "valores": "0 a 436.799"
+  },
+  {
+   "nombre": "pct",
+   "tipo": "Número",
+   "valores": "0 a 100"
+  },
+  {
+   "nombre": "tasa_ajustada",
+   "tipo": "Número",
+   "valores": "0 a 1.181,68"
+  },
+  {
+   "nombre": "cie",
+   "tipo": "Número",
+   "valores": "9 a 10"
+  },
+  {
+   "nombre": "base_poblacion",
+   "tipo": "Texto",
+   "valores": "2001, 2001 interpolada, 2010, 2022"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+   "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+   "organismo": "DEIS",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-07",
+   "estado": "ok",
+   "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+  },
+  {
+   "archivo": "datos/manual/oms_mortalidad_argentina.csv",
+   "nombre": "Muertes de la Argentina por causa, sexo y edad de 1979 a 2004, de la Base de Mortalidad de la OMS",
+   "organismo": "OMS",
+   "armado": "2026-12-07"
+  },
+  {
+   "archivo": "datos/manual/indec_poblacion_edad_1979_2021.csv",
+   "nombre": "Población del país por sexo y edad de 1979 a 2021, de las estimaciones del INDEC con base en los censos 2001 y 2010",
+   "organismo": "INDEC",
+   "armado": "2026-12-07"
+  },
+  {
+   "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+   "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+   "organismo": "INDEC",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-05",
+   "estado": "ok",
+   "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+  }
+ ],
+ "licencia": "Los años 1979 a 2004 son de la Base de Mortalidad de la Organización Mundial de la Salud (WHO Mortality Database), con lo que la DEIS le informa, y se pueden usar sin fines comerciales citando a la OMS. Desde 2005, defunciones de la DEIS, Ministerio de Salud. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cómo cambió de qué se muere la gente? Con datos de Organización Mundial de la Salud, Base de Mortalidad, de 1979 a 2004, DEIS, Ministerio de Salud, desde 2005, e INDEC, estimaciones y proyecciones de población. https://datina.com.ar/salud#f-causas-historia. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.who.int/data/data-collection-tools/who-mortality-database",
+ "datos_actualizados": "05/12/2026"
+}

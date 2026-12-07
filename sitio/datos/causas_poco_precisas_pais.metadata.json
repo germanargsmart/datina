@@ -1,0 +1,79 @@
+{
+ "tabla": "causas_poco_precisas_pais.csv",
+ "titulo": "¿Cuántas muertes se registran sin una causa precisa?",
+ "descripcion": "Muertes con una causa poco precisa, en % de las muertes de cada provincia, 2022 a 2024, y del país por año desde 1997",
+ "seccion": "Salud",
+ "ficha": "https://datina.com.ar/salud#f-poco-precisas",
+ "fuente": "DEIS, Ministerio de Salud, estadísticas vitales, y Organización Mundial de la Salud, Base de Mortalidad, de 1997 a 2004.",
+ "organismos": [
+  "OMS (Organización Mundial de la Salud)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1997 a 2024",
+ "anio_desde": 1997,
+ "anio_hasta": 2024,
+ "filas": 28,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1997 a 2024"
+  },
+  {
+   "nombre": "muertes",
+   "tipo": "Número",
+   "valores": "270.910 a 436.799"
+  },
+  {
+   "nombre": "poco_precisas",
+   "tipo": "Número",
+   "valores": "62.117 a 94.608"
+  },
+  {
+   "nombre": "pct_poco_precisas",
+   "tipo": "Número",
+   "valores": "18,36 a 26,54"
+  },
+  {
+   "nombre": "pct_mal_definidas",
+   "tipo": "Número",
+   "valores": "5,81 a 8,59"
+  },
+  {
+   "nombre": "pct_insuficiencia_cardiaca",
+   "tipo": "Número",
+   "valores": "6,84 a 11,52"
+  },
+  {
+   "nombre": "pct_insuficiencia_respiratoria",
+   "tipo": "Número",
+   "valores": "2,22 a 4,94"
+  },
+  {
+   "nombre": "pct_sepsis",
+   "tipo": "Número",
+   "valores": "2,61 a 4,64"
+  },
+  {
+   "nombre": "pct_paro_cardiaco",
+   "tipo": "Número",
+   "valores": "0 a 0,11"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/oms_mortalidad_argentina.csv",
+   "nombre": "Muertes de la Argentina por causa, sexo y edad de 1979 a 2004, de la Base de Mortalidad de la OMS",
+   "organismo": "OMS",
+   "armado": "2026-12-07"
+  }
+ ],
+ "licencia": "Los años 1979 a 2004 son de la Base de Mortalidad de la Organización Mundial de la Salud (WHO Mortality Database), con lo que la DEIS le informa, y se pueden usar sin fines comerciales citando a la OMS. Desde 2005, defunciones de la DEIS, Ministerio de Salud. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántas muertes se registran sin una causa precisa? Con datos de DEIS, Ministerio de Salud, estadísticas vitales, y Organización Mundial de la Salud, Base de Mortalidad, de 1997 a 2004. https://datina.com.ar/salud#f-poco-precisas. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.who.int/data/data-collection-tools/who-mortality-database",
+ "datos_actualizados": "05/12/2026"
+}

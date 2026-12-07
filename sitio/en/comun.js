@@ -3,6 +3,7 @@ const {per, nom, mes, trim} = EN;
 EN.cmFrase = {circulatorias: "heart and circulatory diseases", tumores: "tumors", respiratorias: "respiratory diseases",
 infecciosas: "infectious and parasitic diseases", covid: "COVID-19", endocrinas: "diabetes and other endocrine and metabolic diseases",
 digestivas: "digestive diseases", externas: "external causes"};
+EN.dmMin = l => { const e = EN.val(l).replace(/: .+$/, ""); return /^(COPD|COVID|HIV|Chagas|Alzheimer|Parkinson)/.test(e) ? e : e[0].toLowerCase() + e.slice(1); };
 EN.anotar("CLAVE", () => {
 const em = R.empleo, SA = R.salarios, INF = R.informalidad, DSO = R.desocupacion, DS = R.desempleo, nv = R.nuevos, RO = R.rotacion;
 return {
@@ -62,6 +63,12 @@ const CM = R.causas_muerte, g = CM.grupos.filter(x => EN.cmFrase[x.k]).sort((a, 
 return {"f-causas-muerte": [pct(g.pct), `of deaths nationwide from ${CM.desde} to ${CM.hasta} were caused by ${EN.cmFrase[g.k]}, the leading cause`,
 `of deaths nationwide, from ${EN.cmFrase[g.k]}, the leading cause`]};
 })(),
+"f-causas-ranking": [pct(R.causas_muerte.dm.top[0].pct), `of deaths nationwide in ${R.causas_muerte.dm.ult} were caused by ` +
+`${EN.dmMin(R.causas_muerte.dm.top[0].lab)}, the leading cause on the list`, `of deaths nationwide, from ${EN.dmMin(R.causas_muerte.dm.top[0].lab)}, the leading cause`],
+"f-defunciones-siglo": [n0(R.causas_muerte.dm.hist_ultimo), `deaths were recorded nationwide in ${R.causas_muerte.dm.hist_hasta}`,
+`deaths recorded nationwide in ${R.causas_muerte.dm.hist_hasta}`],
+"f-poco-precisas": [pct(R.causas_muerte.dm.poco_pais), `of deaths nationwide from ${R.causas_muerte.dm.tri_desde} to ${R.causas_muerte.dm.ult} were ` +
+"recorded with an imprecise cause", "of deaths nationwide, with an imprecise cause"],
 "f-cobertura": [pct(nv.censo.sin_cobertura), "of people had no health insurance or government health plan in the 2022 census",
 "of people nationwide had no health insurance or government health plan in the 2022 census"],
 "f-dengue": [fDg(R.dengue.pais_100000_juntas), `confirmed dengue cases per 100,000 residents nationwide in the ${R.dengue.prov_desde} through ` +

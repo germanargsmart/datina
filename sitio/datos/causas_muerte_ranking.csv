@@ -1,0 +1,757 @@
+sexo,edad,puesto,causa,muertes,pct,cada_100000
+Todos,Todas las edades,,Causas poco precisas,94608,25.1346,204.3292
+Todos,Todas las edades,2,Infarto y otras enfermedades isquémicas del corazón,22841,6.0682,49.3308
+Todos,Todas las edades,4,Accidente cerebrovascular,17783,4.7244,38.4068
+Todos,Todas las edades,10,Enfermedades hipertensivas,7398,1.9654,15.9778
+Todos,Todas las edades,5,Arritmias,13687,3.6362,29.5604
+Todos,Todas las edades,15,Miocardiopatías,4832,1.2837,10.4359
+Todos,Todas las edades,29,Enfermedades de las válvulas del corazón,1326,0.3523,2.8638
+Todos,Todas las edades,26,Aterosclerosis y aneurismas,1488,0.3953,3.2137
+Todos,Todas las edades,1,Neumonía e influenza,40693,10.811,87.8865
+Todos,Todas las edades,11,"EPOC, asma y otras enfermedades crónicas de los pulmones",6266,1.6647,13.533
+Todos,Todas las edades,37,COVID-19,791,0.2101,1.7084
+Todos,Todas las edades,8,Cáncer de pulmón,8397,2.2308,18.1354
+Todos,Todas las edades,9,Cáncer colorrectal,7585,2.0151,16.3817
+Todos,Todas las edades,12,Cáncer de mama,5927,1.5746,12.8008
+Todos,Todas las edades,17,Cáncer de próstata,3493,0.928,7.544
+Todos,Todas las edades,16,Cáncer de páncreas,4375,1.1623,9.4489
+Todos,Todas las edades,20,Cáncer de estómago,2719,0.7224,5.8723
+Todos,Todas las edades,22,Cáncer de hígado,1957,0.5199,4.2266
+Todos,Todas las edades,31,Cáncer de vesícula y vías biliares,1183,0.3143,2.555
+Todos,Todas las edades,25,Cáncer de cuello del útero,1565,0.4158,3.38
+Todos,Todas las edades,32,Cáncer de ovario,1180,0.3135,2.5485
+Todos,Todas las edades,18,Cáncer de riñón y de vejiga,3349,0.8897,7.233
+Todos,Todas las edades,27,Cáncer de esófago,1460,0.3879,3.1532
+Todos,Todas las edades,30,Cáncer de cerebro,1296,0.3443,2.799
+Todos,Todas las edades,24,Leucemias,1714,0.4554,3.7018
+Todos,Todas las edades,21,Linfomas y mieloma,1976,0.525,4.2677
+Todos,Todas las edades,7,Diabetes,8815,2.3419,19.0382
+Todos,Todas las edades,36,Desnutrición,815,0.2165,1.7602
+Todos,Todas las edades,6,Enfermedades de los riñones,9535,2.5332,20.5932
+Todos,Todas las edades,13,Infecciones urinarias y otras de las vías urinarias,5521,1.4668,11.924
+Todos,Todas las edades,14,Cirrosis y otras enfermedades del hígado,4868,1.2933,10.5136
+Todos,Todas las edades,19,Alzheimer y otras demencias,3140,0.8342,6.7816
+Todos,Todas las edades,34,Parkinson,1060,0.2816,2.2893
+Todos,Todas las edades,35,Tuberculosis,833,0.2213,1.7991
+Todos,Todas las edades,33,VIH y sida,1137,0.3021,2.4556
+Todos,Todas las edades,38,Diarreas infecciosas,431,0.1145,0.9309
+Todos,Todas las edades,39,Chagas,310,0.0824,0.6695
+Todos,Todas las edades,40,"Causas del embarazo, el parto y el puerperio",265,0.0704,0.5723
+Todos,Todas las edades,23,Afecciones del período perinatal,1951,0.5183,4.2137
+Todos,Todas las edades,28,Malformaciones congénitas,1384,0.3677,2.9891
+Todos,Todas las edades,3,"Causas externas: accidentes, agresiones y lesiones intencionales",18050,4.7954,38.9834
+Todos,Todas las edades,,Otras causas,58401,15.5155,126.1313
+Todos,Menores de 15,,Causas poco precisas,420,7.5054,4.2592
+Todos,Menores de 15,31,Infarto y otras enfermedades isquémicas del corazón,1,0.0179,0.0101
+Todos,Menores de 15,9,Accidente cerebrovascular,28,0.5004,0.2839
+Todos,Menores de 15,29,Enfermedades hipertensivas,1,0.0179,0.0101
+Todos,Menores de 15,17,Arritmias,7,0.1251,0.071
+Todos,Menores de 15,8,Miocardiopatías,30,0.5361,0.3042
+Todos,Menores de 15,33,Enfermedades de las válvulas del corazón,1,0.0179,0.0101
+Todos,Menores de 15,25,Aterosclerosis y aneurismas,1,0.0179,0.0101
+Todos,Menores de 15,4,Neumonía e influenza,151,2.6984,1.5313
+Todos,Menores de 15,14,"EPOC, asma y otras enfermedades crónicas de los pulmones",13,0.2323,0.1318
+Todos,Menores de 15,16,COVID-19,8,0.143,0.0811
+Todos,Menores de 15,,Cáncer de pulmón,0,0.0,0.0
+Todos,Menores de 15,26,Cáncer colorrectal,1,0.0179,0.0101
+Todos,Menores de 15,,Cáncer de mama,0,0.0,0.0
+Todos,Menores de 15,28,Cáncer de próstata,1,0.0179,0.0101
+Todos,Menores de 15,,Cáncer de páncreas,0,0.0,0.0
+Todos,Menores de 15,,Cáncer de estómago,0,0.0,0.0
+Todos,Menores de 15,22,Cáncer de hígado,5,0.0893,0.0507
+Todos,Menores de 15,24,Cáncer de vesícula y vías biliares,1,0.0179,0.0101
+Todos,Menores de 15,,Cáncer de cuello del útero,0,0.0,0.0
+Todos,Menores de 15,27,Cáncer de ovario,1,0.0179,0.0101
+Todos,Menores de 15,19,Cáncer de riñón y de vejiga,6,0.1072,0.0608
+Todos,Menores de 15,,Cáncer de esófago,0,0.0,0.0
+Todos,Menores de 15,6,Cáncer de cerebro,63,1.1258,0.6389
+Todos,Menores de 15,5,Leucemias,142,2.5375,1.44
+Todos,Menores de 15,13,Linfomas y mieloma,13,0.2323,0.1318
+Todos,Menores de 15,20,Diabetes,6,0.1072,0.0608
+Todos,Menores de 15,11,Desnutrición,18,0.3217,0.1825
+Todos,Menores de 15,10,Enfermedades de los riñones,27,0.4825,0.2738
+Todos,Menores de 15,23,Infecciones urinarias y otras de las vías urinarias,2,0.0357,0.0203
+Todos,Menores de 15,12,Cirrosis y otras enfermedades del hígado,16,0.2859,0.1623
+Todos,Menores de 15,18,Alzheimer y otras demencias,7,0.1251,0.071
+Todos,Menores de 15,32,Parkinson,1,0.0179,0.0101
+Todos,Menores de 15,15,Tuberculosis,10,0.1787,0.1014
+Todos,Menores de 15,21,VIH y sida,5,0.0893,0.0507
+Todos,Menores de 15,7,Diarreas infecciosas,35,0.6254,0.3549
+Todos,Menores de 15,,Chagas,0,0.0,0.0
+Todos,Menores de 15,30,"Causas del embarazo, el parto y el puerperio",1,0.0179,0.0101
+Todos,Menores de 15,1,Afecciones del período perinatal,1951,34.8642,19.7849
+Todos,Menores de 15,2,Malformaciones congénitas,1170,20.9078,11.8649
+Todos,Menores de 15,3,"Causas externas: accidentes, agresiones y lesiones intencionales",602,10.7577,6.1048
+Todos,Menores de 15,,Otras causas,851,15.2073,8.6299
+Todos,De 15 a 34,,Causas poco precisas,1281,10.3232,8.9187
+Todos,De 15 a 34,8,Infarto y otras enfermedades isquémicas del corazón,174,1.4022,1.2114
+Todos,De 15 a 34,3,Accidente cerebrovascular,257,2.0711,1.7893
+Todos,De 15 a 34,31,Enfermedades hipertensivas,12,0.0967,0.0835
+Todos,De 15 a 34,11,Arritmias,128,1.0315,0.8912
+Todos,De 15 a 34,13,Miocardiopatías,110,0.8865,0.7659
+Todos,De 15 a 34,27,Enfermedades de las válvulas del corazón,22,0.1773,0.1532
+Todos,De 15 a 34,26,Aterosclerosis y aneurismas,23,0.1853,0.1601
+Todos,De 15 a 34,2,Neumonía e influenza,615,4.9561,4.2818
+Todos,De 15 a 34,21,"EPOC, asma y otras enfermedades crónicas de los pulmones",41,0.3304,0.2855
+Todos,De 15 a 34,25,COVID-19,26,0.2095,0.181
+Todos,De 15 a 34,22,Cáncer de pulmón,40,0.3223,0.2785
+Todos,De 15 a 34,17,Cáncer colorrectal,91,0.7333,0.6336
+Todos,De 15 a 34,19,Cáncer de mama,76,0.6125,0.5291
+Todos,De 15 a 34,38,Cáncer de próstata,2,0.0161,0.0139
+Todos,De 15 a 34,30,Cáncer de páncreas,14,0.1128,0.0975
+Todos,De 15 a 34,20,Cáncer de estómago,44,0.3546,0.3063
+Todos,De 15 a 34,33,Cáncer de hígado,9,0.0725,0.0627
+Todos,De 15 a 34,32,Cáncer de vesícula y vías biliares,11,0.0886,0.0766
+Todos,De 15 a 34,7,Cáncer de cuello del útero,182,1.4667,1.2671
+Todos,De 15 a 34,23,Cáncer de ovario,39,0.3143,0.2715
+Todos,De 15 a 34,29,Cáncer de riñón y de vejiga,17,0.137,0.1184
+Todos,De 15 a 34,35,Cáncer de esófago,4,0.0322,0.0278
+Todos,De 15 a 34,16,Cáncer de cerebro,93,0.7495,0.6475
+Todos,De 15 a 34,5,Leucemias,193,1.5553,1.3437
+Todos,De 15 a 34,18,Linfomas y mieloma,84,0.6769,0.5848
+Todos,De 15 a 34,14,Diabetes,99,0.7978,0.6893
+Todos,De 15 a 34,28,Desnutrición,20,0.1612,0.1392
+Todos,De 15 a 34,10,Enfermedades de los riñones,128,1.0315,0.8912
+Todos,De 15 a 34,24,Infecciones urinarias y otras de las vías urinarias,34,0.274,0.2367
+Todos,De 15 a 34,12,Cirrosis y otras enfermedades del hígado,113,0.9106,0.7867
+Todos,De 15 a 34,37,Alzheimer y otras demencias,3,0.0242,0.0209
+Todos,De 15 a 34,,Parkinson,0,0.0,0.0
+Todos,De 15 a 34,9,Tuberculosis,163,1.3136,1.1349
+Todos,De 15 a 34,6,VIH y sida,192,1.5473,1.3368
+Todos,De 15 a 34,34,Diarreas infecciosas,5,0.0403,0.0348
+Todos,De 15 a 34,36,Chagas,3,0.0242,0.0209
+Todos,De 15 a 34,4,"Causas del embarazo, el parto y el puerperio",199,1.6037,1.3855
+Todos,De 15 a 34,,Afecciones del período perinatal,0,0.0,0.0
+Todos,De 15 a 34,15,Malformaciones congénitas,97,0.7817,0.6753
+Todos,De 15 a 34,1,"Causas externas: accidentes, agresiones y lesiones intencionales",5800,46.7403,40.3814
+Todos,De 15 a 34,,Otras causas,1965,15.8353,13.6809
+Todos,De 35 a 64,,Causas poco precisas,12695,17.5868,77.5708
+Todos,De 35 a 64,2,Infarto y otras enfermedades isquémicas del corazón,4891,6.7756,29.8857
+Todos,De 35 a 64,4,Accidente cerebrovascular,3682,5.1008,22.4983
+Todos,De 35 a 64,19,Enfermedades hipertensivas,743,1.0293,4.54
+Todos,De 35 a 64,10,Arritmias,1579,2.1874,9.6482
+Todos,De 35 a 64,13,Miocardiopatías,1124,1.5571,6.868
+Todos,De 35 a 64,31,Enfermedades de las válvulas del corazón,256,0.3546,1.5642
+Todos,De 35 a 64,30,Aterosclerosis y aneurismas,284,0.3934,1.7353
+Todos,De 35 a 64,3,Neumonía e influenza,4351,6.0276,26.5861
+Todos,De 35 a 64,17,"EPOC, asma y otras enfermedades crónicas de los pulmones",896,1.2413,5.4749
+Todos,De 35 a 64,32,COVID-19,89,0.1233,0.5438
+Todos,De 35 a 64,7,Cáncer de pulmón,2273,3.1489,13.8888
+Todos,De 35 a 64,6,Cáncer colorrectal,2344,3.2472,14.3226
+Todos,De 35 a 64,5,Cáncer de mama,2465,3.4148,15.062
+Todos,De 35 a 64,29,Cáncer de próstata,285,0.3948,1.7414
+Todos,De 35 a 64,12,Cáncer de páncreas,1247,1.7275,7.6196
+Todos,De 35 a 64,15,Cáncer de estómago,929,1.287,5.6765
+Todos,De 35 a 64,21,Cáncer de hígado,585,0.8104,3.5746
+Todos,De 35 a 64,27,Cáncer de vesícula y vías biliares,413,0.5721,2.5236
+Todos,De 35 a 64,14,Cáncer de cuello del útero,1047,1.4504,6.3975
+Todos,De 35 a 64,23,Cáncer de ovario,527,0.7301,3.2202
+Todos,De 35 a 64,16,Cáncer de riñón y de vejiga,914,1.2662,5.5849
+Todos,De 35 a 64,25,Cáncer de esófago,437,0.6054,2.6702
+Todos,De 35 a 64,22,Cáncer de cerebro,537,0.7439,3.2813
+Todos,De 35 a 64,24,Leucemias,467,0.6469,2.8535
+Todos,De 35 a 64,20,Linfomas y mieloma,708,0.9808,4.3261
+Todos,De 35 a 64,8,Diabetes,2121,2.9383,12.96
+Todos,De 35 a 64,35,Desnutrición,66,0.0914,0.4033
+Todos,De 35 a 64,11,Enfermedades de los riñones,1567,2.1708,9.5749
+Todos,De 35 a 64,26,Infecciones urinarias y otras de las vías urinarias,417,0.5777,2.548
+Todos,De 35 a 64,9,Cirrosis y otras enfermedades del hígado,2009,2.7831,12.2757
+Todos,De 35 a 64,37,Alzheimer y otras demencias,63,0.0873,0.385
+Todos,De 35 a 64,39,Parkinson,41,0.0568,0.2505
+Todos,De 35 a 64,28,Tuberculosis,358,0.4959,2.1875
+Todos,De 35 a 64,18,VIH y sida,784,1.0861,4.7905
+Todos,De 35 a 64,38,Diarreas infecciosas,54,0.0748,0.33
+Todos,De 35 a 64,33,Chagas,83,0.115,0.5072
+Todos,De 35 a 64,36,"Causas del embarazo, el parto y el puerperio",65,0.09,0.3972
+Todos,De 35 a 64,,Afecciones del período perinatal,0,0.0,0.0
+Todos,De 35 a 64,34,Malformaciones congénitas,83,0.115,0.5072
+Todos,De 35 a 64,1,"Causas externas: accidentes, agresiones y lesiones intencionales",5912,8.1901,36.1244
+Todos,De 35 a 64,,Otras causas,12794,17.7239,78.1757
+Todos,De 65 a 79,,Causas poco precisas,31948,24.7619,741.7609
+Todos,De 65 a 79,2,Infarto y otras enfermedades isquémicas del corazón,8381,6.4958,194.588
+Todos,De 65 a 79,3,Accidente cerebrovascular,6602,5.117,153.2836
+Todos,De 65 a 79,11,Enfermedades hipertensivas,2210,1.7129,51.3112
+Todos,De 65 a 79,4,Arritmias,5005,3.8792,116.2049
+Todos,De 65 a 79,16,Miocardiopatías,1661,1.2874,38.5647
+Todos,De 65 a 79,26,Enfermedades de las válvulas del corazón,500,0.3875,11.6089
+Todos,De 65 a 79,24,Aterosclerosis y aneurismas,619,0.4798,14.3718
+Todos,De 65 a 79,1,Neumonía e influenza,11986,9.29,278.2881
+Todos,De 65 a 79,9,"EPOC, asma y otras enfermedades crónicas de los pulmones",2953,2.2888,68.562
+Todos,De 65 a 79,31,COVID-19,272,0.2108,6.3152
+Todos,De 65 a 79,5,Cáncer de pulmón,4435,3.4374,102.9708
+Todos,De 65 a 79,8,Cáncer colorrectal,3323,2.5755,77.1526
+Todos,De 65 a 79,14,Cáncer de mama,1964,1.5222,45.5997
+Todos,De 65 a 79,15,Cáncer de próstata,1700,1.3176,39.4702
+Todos,De 65 a 79,13,Cáncer de páncreas,2037,1.5788,47.2946
+Todos,De 65 a 79,19,Cáncer de estómago,1169,0.9061,27.1416
+Todos,De 65 a 79,20,Cáncer de hígado,972,0.7534,22.5677
+Todos,De 65 a 79,27,Cáncer de vesícula y vías biliares,491,0.3806,11.3999
+Todos,De 65 a 79,32,Cáncer de cuello del útero,242,0.1876,5.6187
+Todos,De 65 a 79,29,Cáncer de ovario,436,0.3379,10.1229
+Todos,De 65 a 79,18,Cáncer de riñón y de vejiga,1546,1.1983,35.8947
+Todos,De 65 a 79,22,Cáncer de esófago,696,0.5394,16.1596
+Todos,De 65 a 79,28,Cáncer de cerebro,447,0.3465,10.3783
+Todos,De 65 a 79,25,Leucemias,589,0.4565,13.6753
+Todos,De 65 a 79,21,Linfomas y mieloma,789,0.6115,18.3188
+Todos,De 65 a 79,6,Diabetes,3980,3.0848,92.4067
+Todos,De 65 a 79,33,Desnutrición,219,0.1697,5.0847
+Todos,De 65 a 79,7,Enfermedades de los riñones,3554,2.7546,82.5159
+Todos,De 65 a 79,17,Infecciones urinarias y otras de las vías urinarias,1641,1.2719,38.1003
+Todos,De 65 a 79,12,Cirrosis y otras enfermedades del hígado,2061,1.5974,47.8518
+Todos,De 65 a 79,23,Alzheimer y otras demencias,673,0.5216,15.6256
+Todos,De 65 a 79,30,Parkinson,401,0.3108,9.3103
+Todos,De 65 a 79,34,Tuberculosis,206,0.1597,4.7829
+Todos,De 65 a 79,36,VIH y sida,136,0.1054,3.1576
+Todos,De 65 a 79,35,Diarreas infecciosas,147,0.1139,3.413
+Todos,De 65 a 79,37,Chagas,123,0.0953,2.8558
+Todos,De 65 a 79,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Todos,De 65 a 79,,Afecciones del período perinatal,0,0.0,0.0
+Todos,De 65 a 79,38,Malformaciones congénitas,23,0.0178,0.534
+Todos,De 65 a 79,10,"Causas externas: accidentes, agresiones y lesiones intencionales",2701,2.0935,62.7112
+Todos,De 65 a 79,,Otras causas,20183,15.6432,468.604
+Todos,80 y más,,Causas poco precisas,47918,30.7606,3410.7013
+Todos,80 y más,2,Infarto y otras enfermedades isquémicas del corazón,9309,5.9759,662.5948
+Todos,80 y más,3,Accidente cerebrovascular,7167,4.6008,510.1318
+Todos,80 y más,5,Enfermedades hipertensivas,4423,2.8393,314.8197
+Todos,80 y más,4,Arritmias,6948,4.4602,494.5439
+Todos,80 y más,12,Miocardiopatías,1874,1.203,133.3873
+Todos,80 y más,23,Enfermedades de las válvulas del corazón,546,0.3505,38.8631
+Todos,80 y más,22,Aterosclerosis y aneurismas,557,0.3576,39.6461
+Todos,80 y más,1,Neumonía e influenza,23466,15.0638,1670.26
+Todos,80 y más,11,"EPOC, asma y otras enfermedades crónicas de los pulmones",2350,1.5086,167.268
+Todos,80 y más,25,COVID-19,392,0.2516,27.9017
+Todos,80 y más,14,Cáncer de pulmón,1638,1.0515,116.5894
+Todos,80 y más,13,Cáncer colorrectal,1818,1.1671,129.4014
+Todos,80 y más,16,Cáncer de mama,1417,0.9096,100.859
+Todos,80 y más,15,Cáncer de próstata,1499,0.9623,106.6956
+Todos,80 y más,17,Cáncer de páncreas,1073,0.6888,76.3739
+Todos,80 y más,21,Cáncer de estómago,574,0.3685,40.8561
+Todos,80 y más,26,Cáncer de hígado,386,0.2478,27.4747
+Todos,80 y más,30,Cáncer de vesícula y vías biliares,267,0.1714,19.0045
+Todos,80 y más,35,Cáncer de cuello del útero,90,0.0578,6.406
+Todos,80 y más,32,Cáncer de ovario,177,0.1136,12.5985
+Todos,80 y más,18,Cáncer de riñón y de vejiga,863,0.554,61.4265
+Todos,80 y más,29,Cáncer de esófago,321,0.2061,22.8481
+Todos,80 y más,33,Cáncer de cerebro,155,0.0995,11.0326
+Todos,80 y más,28,Leucemias,322,0.2067,22.9193
+Todos,80 y más,27,Linfomas y mieloma,379,0.2433,26.9764
+Todos,80 y más,9,Diabetes,2590,1.6626,184.3507
+Todos,80 y más,24,Desnutrición,483,0.3101,34.3789
+Todos,80 y más,6,Enfermedades de los riñones,4248,2.727,302.3636
+Todos,80 y más,7,Infecciones urinarias y otras de las vías urinarias,3409,2.1884,242.6454
+Todos,80 y más,19,Cirrosis y otras enfermedades del hígado,633,0.4064,45.0556
+Todos,80 y más,10,Alzheimer y otras demencias,2389,1.5336,170.0439
+Todos,80 y más,20,Parkinson,615,0.3948,43.7744
+Todos,80 y más,36,Tuberculosis,79,0.0507,5.6231
+Todos,80 y más,37,VIH y sida,14,0.009,0.9965
+Todos,80 y más,31,Diarreas infecciosas,188,0.1207,13.3814
+Todos,80 y más,34,Chagas,101,0.0648,7.189
+Todos,80 y más,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Todos,80 y más,,Afecciones del período perinatal,0,0.0,0.0
+Todos,80 y más,38,Malformaciones congénitas,11,0.0071,0.783
+Todos,80 y más,8,"Causas externas: accidentes, agresiones y lesiones intencionales",2641,1.6954,187.9808
+Todos,80 y más,,Otras causas,22447,14.4097,1597.7297
+Varones,Todas las edades,,Causas poco precisas,44259,23.4485,188.0218
+Varones,Todas las edades,2,Infarto y otras enfermedades isquémicas del corazón,13244,7.0167,56.2634
+Varones,Todas las edades,4,Accidente cerebrovascular,9118,4.8307,38.7352
+Varones,Todas las edades,13,Enfermedades hipertensivas,3280,1.7377,13.9341
+Varones,Todas las edades,5,Arritmias,6322,3.3494,26.8572
+Varones,Todas las edades,14,Miocardiopatías,2688,1.4241,11.4192
+Varones,Todas las edades,29,Enfermedades de las válvulas del corazón,689,0.365,2.927
+Varones,Todas las edades,25,Aterosclerosis y aneurismas,935,0.4954,3.9721
+Varones,Todas las edades,1,Neumonía e influenza,18688,9.9009,79.3907
+Varones,Todas las edades,11,"EPOC, asma y otras enfermedades crónicas de los pulmones",3427,1.8156,14.5586
+Varones,Todas las edades,33,COVID-19,423,0.2241,1.797
+Varones,Todas las edades,6,Cáncer de pulmón,5119,2.7121,21.7466
+Varones,Todas las edades,9,Cáncer colorrectal,4155,2.2013,17.6513
+Varones,Todas las edades,37,Cáncer de mama,95,0.0503,0.4036
+Varones,Todas las edades,10,Cáncer de próstata,3493,1.8506,14.839
+Varones,Todas las edades,16,Cáncer de páncreas,2115,1.1205,8.985
+Varones,Todas las edades,18,Cáncer de estómago,1670,0.8848,7.0945
+Varones,Todas las edades,19,Cáncer de hígado,1114,0.5902,4.7325
+Varones,Todas las edades,32,Cáncer de vesícula y vías biliares,474,0.2511,2.0137
+Varones,Todas las edades,,Cáncer de cuello del útero,0,0.0,0.0
+Varones,Todas las edades,,Cáncer de ovario,0,0.0,0.0
+Varones,Todas las edades,15,Cáncer de riñón y de vejiga,2367,1.254,10.0555
+Varones,Todas las edades,22,Cáncer de esófago,975,0.5166,4.142
+Varones,Todas las edades,28,Cáncer de cerebro,700,0.3709,2.9738
+Varones,Todas las edades,24,Leucemias,942,0.4991,4.0018
+Varones,Todas las edades,21,Linfomas y mieloma,1110,0.5881,4.7155
+Varones,Todas las edades,8,Diabetes,4835,2.5616,20.5401
+Varones,Todas las edades,34,Desnutrición,348,0.1844,1.4784
+Varones,Todas las edades,7,Enfermedades de los riñones,5037,2.6686,21.3983
+Varones,Todas las edades,17,Infecciones urinarias y otras de las vías urinarias,2026,1.0734,8.6069
+Varones,Todas las edades,12,Cirrosis y otras enfermedades del hígado,3363,1.7817,14.2867
+Varones,Todas las edades,23,Alzheimer y otras demencias,974,0.516,4.1378
+Varones,Todas las edades,30,Parkinson,575,0.3046,2.4427
+Varones,Todas las edades,31,Tuberculosis,554,0.2935,2.3535
+Varones,Todas las edades,26,VIH y sida,780,0.4132,3.3136
+Varones,Todas las edades,36,Diarreas infecciosas,171,0.0906,0.7264
+Varones,Todas las edades,35,Chagas,179,0.0948,0.7604
+Varones,Todas las edades,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Varones,Todas las edades,20,Afecciones del período perinatal,1112,0.5891,4.724
+Varones,Todas las edades,27,Malformaciones congénitas,731,0.3873,3.1054
+Varones,Todas las edades,3,"Causas externas: accidentes, agresiones y lesiones intencionales",12950,6.8609,55.0144
+Varones,Todas las edades,,Otras causas,27713,14.6824,117.7308
+Varones,Menores de 15,,Causas poco precisas,240,7.7544,4.9969
+Varones,Menores de 15,26,Infarto y otras enfermedades isquémicas del corazón,1,0.0323,0.0208
+Varones,Menores de 15,8,Accidente cerebrovascular,16,0.517,0.3331
+Varones,Menores de 15,,Enfermedades hipertensivas,0,0.0,0.0
+Varones,Menores de 15,16,Arritmias,5,0.1616,0.1041
+Varones,Menores de 15,9,Miocardiopatías,14,0.4523,0.2915
+Varones,Menores de 15,28,Enfermedades de las válvulas del corazón,1,0.0323,0.0208
+Varones,Menores de 15,23,Aterosclerosis y aneurismas,1,0.0323,0.0208
+Varones,Menores de 15,4,Neumonía e influenza,83,2.6817,1.7281
+Varones,Menores de 15,13,"EPOC, asma y otras enfermedades crónicas de los pulmones",7,0.2262,0.1457
+Varones,Menores de 15,18,COVID-19,4,0.1292,0.0833
+Varones,Menores de 15,,Cáncer de pulmón,0,0.0,0.0
+Varones,Menores de 15,24,Cáncer colorrectal,1,0.0323,0.0208
+Varones,Menores de 15,,Cáncer de mama,0,0.0,0.0
+Varones,Menores de 15,25,Cáncer de próstata,1,0.0323,0.0208
+Varones,Menores de 15,,Cáncer de páncreas,0,0.0,0.0
+Varones,Menores de 15,,Cáncer de estómago,0,0.0,0.0
+Varones,Menores de 15,19,Cáncer de hígado,3,0.0969,0.0625
+Varones,Menores de 15,,Cáncer de vesícula y vías biliares,0,0.0,0.0
+Varones,Menores de 15,,Cáncer de cuello del útero,0,0.0,0.0
+Varones,Menores de 15,,Cáncer de ovario,0,0.0,0.0
+Varones,Menores de 15,17,Cáncer de riñón y de vejiga,4,0.1292,0.0833
+Varones,Menores de 15,,Cáncer de esófago,0,0.0,0.0
+Varones,Menores de 15,6,Cáncer de cerebro,31,1.0016,0.6454
+Varones,Menores de 15,5,Leucemias,83,2.6817,1.7281
+Varones,Menores de 15,14,Linfomas y mieloma,7,0.2262,0.1457
+Varones,Menores de 15,21,Diabetes,3,0.0969,0.0625
+Varones,Menores de 15,12,Desnutrición,9,0.2908,0.1874
+Varones,Menores de 15,10,Enfermedades de los riñones,12,0.3877,0.2498
+Varones,Menores de 15,,Infecciones urinarias y otras de las vías urinarias,0,0.0,0.0
+Varones,Menores de 15,11,Cirrosis y otras enfermedades del hígado,10,0.3231,0.2082
+Varones,Menores de 15,20,Alzheimer y otras demencias,3,0.0969,0.0625
+Varones,Menores de 15,27,Parkinson,1,0.0323,0.0208
+Varones,Menores de 15,15,Tuberculosis,6,0.1939,0.1249
+Varones,Menores de 15,22,VIH y sida,2,0.0646,0.0416
+Varones,Menores de 15,7,Diarreas infecciosas,19,0.6139,0.3956
+Varones,Menores de 15,,Chagas,0,0.0,0.0
+Varones,Menores de 15,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Varones,Menores de 15,1,Afecciones del período perinatal,1112,35.9289,23.1524
+Varones,Menores de 15,2,Malformaciones congénitas,625,20.1939,13.0128
+Varones,Menores de 15,3,"Causas externas: accidentes, agresiones y lesiones intencionales",343,11.0824,7.1414
+Varones,Menores de 15,,Otras causas,448,14.475,9.3276
+Varones,De 15 a 34,,Causas poco precisas,821,9.8548,11.629
+Varones,De 15 a 34,4,Infarto y otras enfermedades isquémicas del corazón,126,1.5124,1.7847
+Varones,De 15 a 34,3,Accidente cerebrovascular,138,1.6565,1.9547
+Varones,De 15 a 34,25,Enfermedades hipertensivas,8,0.096,0.1133
+Varones,De 15 a 34,9,Arritmias,77,0.9243,1.0907
+Varones,De 15 a 34,8,Miocardiopatías,84,1.0083,1.1898
+Varones,De 15 a 34,22,Enfermedades de las válvulas del corazón,13,0.156,0.1841
+Varones,De 15 a 34,21,Aterosclerosis y aneurismas,13,0.156,0.1841
+Varones,De 15 a 34,2,Neumonía e influenza,349,4.1892,4.9434
+Varones,De 15 a 34,17,"EPOC, asma y otras enfermedades crónicas de los pulmones",26,0.3121,0.3683
+Varones,De 15 a 34,20,COVID-19,15,0.1801,0.2125
+Varones,De 15 a 34,18,Cáncer de pulmón,26,0.3121,0.3683
+Varones,De 15 a 34,15,Cáncer colorrectal,47,0.5642,0.6657
+Varones,De 15 a 34,34,Cáncer de mama,1,0.012,0.0142
+Varones,De 15 a 34,31,Cáncer de próstata,2,0.024,0.0283
+Varones,De 15 a 34,27,Cáncer de páncreas,6,0.072,0.085
+Varones,De 15 a 34,19,Cáncer de estómago,21,0.2521,0.2975
+Varones,De 15 a 34,28,Cáncer de hígado,4,0.048,0.0567
+Varones,De 15 a 34,32,Cáncer de vesícula y vías biliares,2,0.024,0.0283
+Varones,De 15 a 34,,Cáncer de cuello del útero,0,0.0,0.0
+Varones,De 15 a 34,,Cáncer de ovario,0,0.0,0.0
+Varones,De 15 a 34,23,Cáncer de riñón y de vejiga,12,0.144,0.17
+Varones,De 15 a 34,29,Cáncer de esófago,4,0.048,0.0567
+Varones,De 15 a 34,11,Cáncer de cerebro,55,0.6602,0.779
+Varones,De 15 a 34,6,Leucemias,105,1.2604,1.4873
+Varones,De 15 a 34,12,Linfomas y mieloma,53,0.6362,0.7507
+Varones,De 15 a 34,14,Diabetes,53,0.6362,0.7507
+Varones,De 15 a 34,26,Desnutrición,7,0.084,0.0992
+Varones,De 15 a 34,10,Enfermedades de los riñones,69,0.8282,0.9773
+Varones,De 15 a 34,24,Infecciones urinarias y otras de las vías urinarias,11,0.132,0.1558
+Varones,De 15 a 34,13,Cirrosis y otras enfermedades del hígado,53,0.6362,0.7507
+Varones,De 15 a 34,33,Alzheimer y otras demencias,1,0.012,0.0142
+Varones,De 15 a 34,,Parkinson,0,0.0,0.0
+Varones,De 15 a 34,7,Tuberculosis,104,1.2483,1.4731
+Varones,De 15 a 34,5,VIH y sida,124,1.4884,1.7564
+Varones,De 15 a 34,30,Diarreas infecciosas,3,0.036,0.0425
+Varones,De 15 a 34,35,Chagas,1,0.012,0.0142
+Varones,De 15 a 34,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Varones,De 15 a 34,,Afecciones del período perinatal,0,0.0,0.0
+Varones,De 15 a 34,16,Malformaciones congénitas,46,0.5522,0.6516
+Varones,De 15 a 34,1,"Causas externas: accidentes, agresiones y lesiones intencionales",4707,56.4998,66.6721
+Varones,De 15 a 34,,Otras causas,1144,13.7318,16.2041
+Varones,De 35 a 64,,Causas poco precisas,7872,18.2404,94.5843
+Varones,De 35 a 64,2,Infarto y otras enfermedades isquémicas del corazón,3796,8.7958,45.61
+Varones,De 35 a 64,4,Accidente cerebrovascular,2308,5.3479,27.7313
+Varones,De 35 a 64,17,Enfermedades hipertensivas,502,1.1632,6.0317
+Varones,De 35 a 64,9,Arritmias,923,2.1387,11.0901
+Varones,De 35 a 64,11,Miocardiopatías,836,1.9371,10.0448
+Varones,De 35 a 64,27,Enfermedades de las válvulas del corazón,149,0.3453,1.7903
+Varones,De 35 a 64,25,Aterosclerosis y aneurismas,229,0.5306,2.7515
+Varones,De 35 a 64,3,Neumonía e influenza,2610,6.0477,31.3599
+Varones,De 35 a 64,16,"EPOC, asma y otras enfermedades crónicas de los pulmones",519,1.2026,6.2359
+Varones,De 35 a 64,30,COVID-19,57,0.1321,0.6849
+Varones,De 35 a 64,6,Cáncer de pulmón,1388,3.2162,16.6772
+Varones,De 35 a 64,8,Cáncer colorrectal,1313,3.0424,15.7761
+Varones,De 35 a 64,33,Cáncer de mama,32,0.0741,0.3845
+Varones,De 35 a 64,22,Cáncer de próstata,285,0.6604,3.4244
+Varones,De 35 a 64,12,Cáncer de páncreas,705,1.6336,8.4708
+Varones,De 35 a 64,14,Cáncer de estómago,566,1.3115,6.8006
+Varones,De 35 a 64,19,Cáncer de hígado,342,0.7925,4.1092
+Varones,De 35 a 64,28,Cáncer de vesícula y vías biliares,142,0.329,1.7062
+Varones,De 35 a 64,,Cáncer de cuello del útero,0,0.0,0.0
+Varones,De 35 a 64,,Cáncer de ovario,0,0.0,0.0
+Varones,De 35 a 64,13,Cáncer de riñón y de vejiga,641,1.4853,7.7018
+Varones,De 35 a 64,21,Cáncer de esófago,309,0.716,3.7127
+Varones,De 35 a 64,20,Cáncer de cerebro,309,0.716,3.7127
+Varones,De 35 a 64,23,Leucemias,268,0.621,3.2201
+Varones,De 35 a 64,18,Linfomas y mieloma,460,1.0659,5.527
+Varones,De 35 a 64,7,Diabetes,1335,3.0934,16.0404
+Varones,De 35 a 64,32,Desnutrición,37,0.0857,0.4446
+Varones,De 35 a 64,10,Enfermedades de los riñones,915,2.1202,10.994
+Varones,De 35 a 64,26,Infecciones urinarias y otras de las vías urinarias,202,0.4681,2.4271
+Varones,De 35 a 64,5,Cirrosis y otras enfermedades del hígado,1540,3.5684,18.5035
+Varones,De 35 a 64,34,Alzheimer y otras demencias,30,0.0695,0.3605
+Varones,De 35 a 64,36,Parkinson,24,0.0556,0.2884
+Varones,De 35 a 64,24,Tuberculosis,264,0.6117,3.172
+Varones,De 35 a 64,15,VIH y sida,543,1.2582,6.5243
+Varones,De 35 a 64,35,Diarreas infecciosas,27,0.0626,0.3244
+Varones,De 35 a 64,29,Chagas,58,0.1344,0.6969
+Varones,De 35 a 64,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Varones,De 35 a 64,,Afecciones del período perinatal,0,0.0,0.0
+Varones,De 35 a 64,31,Malformaciones congénitas,44,0.102,0.5287
+Varones,De 35 a 64,1,"Causas externas: accidentes, agresiones y lesiones intencionales",4651,10.7769,55.8831
+Varones,De 35 a 64,,Otras causas,6926,16.0484,83.2178
+Varones,De 65 a 79,,Causas poco precisas,17860,24.4153,739.7228
+Varones,De 65 a 79,2,Infarto y otras enfermedades isquémicas del corazón,5466,7.4722,226.39
+Varones,De 65 a 79,3,Accidente cerebrovascular,3822,5.2248,158.299
+Varones,De 65 a 79,13,Enfermedades hipertensivas,1241,1.6965,51.3996
+Varones,De 65 a 79,4,Arritmias,2803,3.8318,116.0942
+Varones,De 65 a 79,15,Miocardiopatías,1038,1.419,42.9917
+Varones,De 65 a 79,24,Enfermedades de las válvulas del corazón,312,0.4265,12.9224
+Varones,De 65 a 79,21,Aterosclerosis y aneurismas,426,0.5824,17.644
+Varones,De 65 a 79,1,Neumonía e influenza,6601,9.0238,273.3992
+Varones,De 65 a 79,11,"EPOC, asma y otras enfermedades crónicas de los pulmones",1700,2.324,70.4103
+Varones,De 65 a 79,29,COVID-19,164,0.2242,6.7925
+Varones,De 65 a 79,5,Cáncer de pulmón,2769,3.7853,114.686
+Varones,De 65 a 79,8,Cáncer colorrectal,1933,2.6425,80.0607
+Varones,De 65 a 79,35,Cáncer de mama,38,0.0519,1.5739
+Varones,De 65 a 79,10,Cáncer de próstata,1700,2.324,70.4103
+Varones,De 65 a 79,16,Cáncer de páncreas,996,1.3616,41.2522
+Varones,De 65 a 79,18,Cáncer de estómago,767,1.0485,31.7675
+Varones,De 65 a 79,19,Cáncer de hígado,593,0.8107,24.5608
+Varones,De 65 a 79,28,Cáncer de vesícula y vías biliares,222,0.3035,9.1948
+Varones,De 65 a 79,,Cáncer de cuello del útero,0,0.0,0.0
+Varones,De 65 a 79,,Cáncer de ovario,0,0.0,0.0
+Varones,De 65 a 79,14,Cáncer de riñón y de vejiga,1117,1.527,46.2637
+Varones,De 65 a 79,20,Cáncer de esófago,472,0.6452,19.5492
+Varones,De 65 a 79,27,Cáncer de cerebro,241,0.3295,9.9817
+Varones,De 65 a 79,23,Leucemias,326,0.4457,13.5022
+Varones,De 65 a 79,22,Linfomas y mieloma,414,0.566,17.147
+Varones,De 65 a 79,6,Diabetes,2310,3.1579,95.6752
+Varones,De 65 a 79,31,Desnutrición,121,0.1654,5.0116
+Varones,De 65 a 79,7,Enfermedades de los riñones,2113,2.8885,87.5159
+Varones,De 65 a 79,17,Infecciones urinarias y otras de las vías urinarias,787,1.0759,32.5958
+Varones,De 65 a 79,12,Cirrosis y otras enfermedades del hígado,1407,1.9234,58.2749
+Varones,De 65 a 79,25,Alzheimer y otras demencias,289,0.3951,11.9698
+Varones,De 65 a 79,26,Parkinson,249,0.3404,10.313
+Varones,De 65 a 79,30,Tuberculosis,130,0.1777,5.3843
+Varones,De 65 a 79,32,VIH y sida,97,0.1326,4.0175
+Varones,De 65 a 79,34,Diarreas infecciosas,62,0.0848,2.5679
+Varones,De 65 a 79,33,Chagas,75,0.1025,3.1063
+Varones,De 65 a 79,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Varones,De 65 a 79,,Afecciones del período perinatal,0,0.0,0.0
+Varones,De 65 a 79,36,Malformaciones congénitas,11,0.015,0.4556
+Varones,De 65 a 79,9,"Causas externas: accidentes, agresiones y lesiones intencionales",1780,2.4333,73.7238
+Varones,De 65 a 79,,Otras causas,10699,14.6259,443.1296
+Varones,80 y más,,Causas poco precisas,17240,28.7329,1835.4992
+Varones,80 y más,2,Infarto y otras enfermedades isquémicas del corazón,3791,6.3182,403.6182
+Varones,80 y más,3,Accidente cerebrovascular,2801,4.6683,298.2154
+Varones,80 y más,6,Enfermedades hipertensivas,1525,2.5416,162.3629
+Varones,80 y más,4,Arritmias,2504,4.1733,266.5946
+Varones,80 y más,14,Miocardiopatías,688,1.1466,73.2496
+Varones,80 y más,22,Enfermedades de las válvulas del corazón,213,0.355,22.6776
+Varones,80 y más,21,Aterosclerosis y aneurismas,263,0.4383,28.0009
+Varones,80 y más,1,Neumonía e influenza,8968,14.9464,954.8003
+Varones,80 y más,8,"EPOC, asma y otras enfermedades crónicas de los pulmones",1170,1.95,124.5669
+Varones,80 y más,24,COVID-19,180,0.3,19.1641
+Varones,80 y más,12,Cáncer de pulmón,930,1.55,99.0148
+Varones,80 y más,13,Cáncer colorrectal,859,1.4316,91.4556
+Varones,80 y más,34,Cáncer de mama,24,0.04,2.5552
+Varones,80 y más,7,Cáncer de próstata,1499,2.4983,159.5947
+Varones,80 y más,17,Cáncer de páncreas,405,0.675,43.1193
+Varones,80 y más,19,Cáncer de estómago,313,0.5217,33.3243
+Varones,80 y más,26,Cáncer de hígado,172,0.2867,18.3124
+Varones,80 y más,29,Cáncer de vesícula y vías biliares,108,0.18,11.4985
+Varones,80 y más,,Cáncer de cuello del útero,0,0.0,0.0
+Varones,80 y más,,Cáncer de ovario,0,0.0,0.0
+Varones,80 y más,16,Cáncer de riñón y de vejiga,591,0.985,62.9223
+Varones,80 y más,23,Cáncer de esófago,189,0.315,20.1224
+Varones,80 y más,30,Cáncer de cerebro,63,0.105,6.7075
+Varones,80 y más,28,Leucemias,160,0.2667,17.0348
+Varones,80 y más,25,Linfomas y mieloma,175,0.2917,18.6318
+Varones,80 y más,10,Diabetes,1122,1.87,119.4565
+Varones,80 y más,27,Desnutrición,168,0.28,17.8865
+Varones,80 y más,5,Enfermedades de los riñones,1919,3.1983,204.3111
+Varones,80 y más,11,Infecciones urinarias y otras de las vías urinarias,1012,1.6866,107.7451
+Varones,80 y más,18,Cirrosis y otras enfermedades del hígado,322,0.5367,34.2825
+Varones,80 y más,15,Alzheimer y otras demencias,648,1.08,68.9909
+Varones,80 y más,20,Parkinson,300,0.5,31.9402
+Varones,80 y más,33,Tuberculosis,36,0.06,3.8328
+Varones,80 y más,35,VIH y sida,8,0.0133,0.8517
+Varones,80 y más,31,Diarreas infecciosas,58,0.0967,6.1751
+Varones,80 y más,32,Chagas,45,0.075,4.791
+Varones,80 y más,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Varones,80 y más,,Afecciones del período perinatal,0,0.0,0.0
+Varones,80 y más,36,Malformaciones congénitas,5,0.0083,0.5323
+Varones,80 y más,9,"Causas externas: accidentes, agresiones y lesiones intencionales",1141,1.9016,121.4794
+Varones,80 y más,,Otras causas,8386,13.9764,892.8362
+Mujeres,Todas las edades,,Causas poco precisas,50332,26.8296,221.1186
+Mujeres,Todas las edades,2,Infarto y otras enfermedades isquémicas del corazón,9592,5.113,42.1396
+Mujeres,Todas las edades,3,Accidente cerebrovascular,8663,4.6178,38.0583
+Mujeres,Todas las edades,8,Enfermedades hipertensivas,4118,2.1951,18.0912
+Mujeres,Todas las edades,4,Arritmias,7365,3.9259,32.3559
+Mujeres,Todas las edades,16,Miocardiopatías,2144,1.1429,9.419
+Mujeres,Todas las edades,28,Enfermedades de las válvulas del corazón,637,0.3396,2.7985
+Mujeres,Todas las edades,30,Aterosclerosis y aneurismas,553,0.2948,2.4294
+Mujeres,Todas las edades,1,Neumonía e influenza,22001,11.7277,96.6548
+Mujeres,Todas las edades,13,"EPOC, asma y otras enfermedades crónicas de los pulmones",2839,1.5133,12.4723
+Mujeres,Todas las edades,34,COVID-19,368,0.1962,1.6167
+Mujeres,Todas las edades,12,Cáncer de pulmón,3275,1.7457,14.3877
+Mujeres,Todas las edades,11,Cáncer colorrectal,3430,1.8284,15.0687
+Mujeres,Todas las edades,5,Cáncer de mama,5832,3.1088,25.6211
+Mujeres,Todas las edades,,Cáncer de próstata,0,0.0,0.0
+Mujeres,Todas las edades,14,Cáncer de páncreas,2260,1.2047,9.9286
+Mujeres,Todas las edades,20,Cáncer de estómago,1049,0.5592,4.6085
+Mujeres,Todas las edades,23,Cáncer de hígado,843,0.4494,3.7035
+Mujeres,Todas las edades,26,Cáncer de vesícula y vías biliares,709,0.3779,3.1148
+Mujeres,Todas las edades,17,Cáncer de cuello del útero,1565,0.8342,6.8754
+Mujeres,Todas las edades,19,Cáncer de ovario,1180,0.629,5.184
+Mujeres,Todas las edades,21,Cáncer de riñón y de vejiga,982,0.5235,4.3141
+Mujeres,Todas las edades,31,Cáncer de esófago,485,0.2585,2.1307
+Mujeres,Todas las edades,29,Cáncer de cerebro,596,0.3177,2.6183
+Mujeres,Todas las edades,25,Leucemias,772,0.4115,3.3916
+Mujeres,Todas las edades,22,Linfomas y mieloma,866,0.4616,3.8045
+Mujeres,Todas las edades,9,Diabetes,3979,2.121,17.4805
+Mujeres,Todas las edades,33,Desnutrición,467,0.2489,2.0516
+Mujeres,Todas las edades,7,Enfermedades de los riñones,4498,2.3977,19.7606
+Mujeres,Todas las edades,10,Infecciones urinarias y otras de las vías urinarias,3494,1.8625,15.3498
+Mujeres,Todas las edades,18,Cirrosis y otras enfermedades del hígado,1503,0.8012,6.603
+Mujeres,Todas las edades,15,Alzheimer y otras demencias,2166,1.1546,9.5157
+Mujeres,Todas las edades,32,Parkinson,485,0.2585,2.1307
+Mujeres,Todas las edades,36,Tuberculosis,276,0.1471,1.2125
+Mujeres,Todas las edades,35,VIH y sida,355,0.1892,1.5596
+Mujeres,Todas las edades,38,Diarreas infecciosas,260,0.1386,1.1422
+Mujeres,Todas las edades,39,Chagas,131,0.0698,0.5755
+Mujeres,Todas las edades,37,"Causas del embarazo, el parto y el puerperio",265,0.1413,1.1642
+Mujeres,Todas las edades,24,Afecciones del período perinatal,839,0.4472,3.6859
+Mujeres,Todas las edades,27,Malformaciones congénitas,652,0.3475,2.8644
+Mujeres,Todas las edades,6,"Causas externas: accidentes, agresiones y lesiones intencionales",5089,2.7127,22.357
+Mujeres,Todas las edades,,Otras causas,30684,16.3562,134.801
+Mujeres,Menores de 15,,Causas poco precisas,180,7.2029,3.5587
+Mujeres,Menores de 15,,Infarto y otras enfermedades isquémicas del corazón,0,0.0,0.0
+Mujeres,Menores de 15,10,Accidente cerebrovascular,12,0.4802,0.2372
+Mujeres,Menores de 15,26,Enfermedades hipertensivas,1,0.04,0.0198
+Mujeres,Menores de 15,20,Arritmias,2,0.08,0.0395
+Mujeres,Menores de 15,8,Miocardiopatías,16,0.6403,0.3163
+Mujeres,Menores de 15,,Enfermedades de las válvulas del corazón,0,0.0,0.0
+Mujeres,Menores de 15,,Aterosclerosis y aneurismas,0,0.0,0.0
+Mujeres,Menores de 15,4,Neumonía e influenza,68,2.7211,1.3444
+Mujeres,Menores de 15,14,"EPOC, asma y otras enfermedades crónicas de los pulmones",6,0.2401,0.1186
+Mujeres,Menores de 15,16,COVID-19,4,0.1601,0.0791
+Mujeres,Menores de 15,,Cáncer de pulmón,0,0.0,0.0
+Mujeres,Menores de 15,,Cáncer colorrectal,0,0.0,0.0
+Mujeres,Menores de 15,,Cáncer de mama,0,0.0,0.0
+Mujeres,Menores de 15,,Cáncer de próstata,0,0.0,0.0
+Mujeres,Menores de 15,,Cáncer de páncreas,0,0.0,0.0
+Mujeres,Menores de 15,,Cáncer de estómago,0,0.0,0.0
+Mujeres,Menores de 15,23,Cáncer de hígado,2,0.08,0.0395
+Mujeres,Menores de 15,25,Cáncer de vesícula y vías biliares,1,0.04,0.0198
+Mujeres,Menores de 15,,Cáncer de cuello del útero,0,0.0,0.0
+Mujeres,Menores de 15,24,Cáncer de ovario,1,0.04,0.0198
+Mujeres,Menores de 15,22,Cáncer de riñón y de vejiga,2,0.08,0.0395
+Mujeres,Menores de 15,,Cáncer de esófago,0,0.0,0.0
+Mujeres,Menores de 15,6,Cáncer de cerebro,32,1.2805,0.6327
+Mujeres,Menores de 15,5,Leucemias,59,2.3609,1.1665
+Mujeres,Menores de 15,13,Linfomas y mieloma,6,0.2401,0.1186
+Mujeres,Menores de 15,19,Diabetes,3,0.12,0.0593
+Mujeres,Menores de 15,11,Desnutrición,9,0.3601,0.1779
+Mujeres,Menores de 15,9,Enfermedades de los riñones,15,0.6002,0.2966
+Mujeres,Menores de 15,21,Infecciones urinarias y otras de las vías urinarias,2,0.08,0.0395
+Mujeres,Menores de 15,12,Cirrosis y otras enfermedades del hígado,6,0.2401,0.1186
+Mujeres,Menores de 15,17,Alzheimer y otras demencias,4,0.1601,0.0791
+Mujeres,Menores de 15,,Parkinson,0,0.0,0.0
+Mujeres,Menores de 15,15,Tuberculosis,4,0.1601,0.0791
+Mujeres,Menores de 15,18,VIH y sida,3,0.12,0.0593
+Mujeres,Menores de 15,7,Diarreas infecciosas,16,0.6403,0.3163
+Mujeres,Menores de 15,,Chagas,0,0.0,0.0
+Mujeres,Menores de 15,27,"Causas del embarazo, el parto y el puerperio",1,0.04,0.0198
+Mujeres,Menores de 15,1,Afecciones del período perinatal,839,33.5734,16.5874
+Mujeres,Menores de 15,2,Malformaciones congénitas,544,21.7687,10.7551
+Mujeres,Menores de 15,3,"Causas externas: accidentes, agresiones y lesiones intencionales",258,10.3241,5.1008
+Mujeres,Menores de 15,,Otras causas,403,16.1265,7.9675
+Mujeres,De 15 a 34,,Causas poco precisas,459,11.2638,6.285
+Mujeres,De 15 a 34,14,Infarto y otras enfermedades isquémicas del corazón,48,1.1779,0.6573
+Mujeres,De 15 a 34,5,Accidente cerebrovascular,119,2.9202,1.6294
+Mujeres,De 15 a 34,33,Enfermedades hipertensivas,4,0.0982,0.0548
+Mujeres,De 15 a 34,12,Arritmias,51,1.2515,0.6983
+Mujeres,De 15 a 34,20,Miocardiopatías,26,0.638,0.356
+Mujeres,De 15 a 34,29,Enfermedades de las válvulas del corazón,9,0.2209,0.1232
+Mujeres,De 15 a 34,27,Aterosclerosis y aneurismas,10,0.2454,0.1369
+Mujeres,De 15 a 34,2,Neumonía e influenza,266,6.5276,3.6423
+Mujeres,De 15 a 34,23,"EPOC, asma y otras enfermedades crónicas de los pulmones",15,0.3681,0.2054
+Mujeres,De 15 a 34,26,COVID-19,11,0.2699,0.1506
+Mujeres,De 15 a 34,24,Cáncer de pulmón,14,0.3436,0.1917
+Mujeres,De 15 a 34,16,Cáncer colorrectal,44,1.0798,0.6025
+Mujeres,De 15 a 34,7,Cáncer de mama,75,1.8405,1.027
+Mujeres,De 15 a 34,,Cáncer de próstata,0,0.0,0.0
+Mujeres,De 15 a 34,30,Cáncer de páncreas,8,0.1963,0.1095
+Mujeres,De 15 a 34,22,Cáncer de estómago,23,0.5644,0.3149
+Mujeres,De 15 a 34,31,Cáncer de hígado,5,0.1227,0.0685
+Mujeres,De 15 a 34,28,Cáncer de vesícula y vías biliares,9,0.2209,0.1232
+Mujeres,De 15 a 34,4,Cáncer de cuello del útero,182,4.4663,2.4921
+Mujeres,De 15 a 34,17,Cáncer de ovario,39,0.9571,0.534
+Mujeres,De 15 a 34,32,Cáncer de riñón y de vejiga,5,0.1227,0.0685
+Mujeres,De 15 a 34,,Cáncer de esófago,0,0.0,0.0
+Mujeres,De 15 a 34,18,Cáncer de cerebro,38,0.9325,0.5203
+Mujeres,De 15 a 34,6,Leucemias,88,2.1595,1.205
+Mujeres,De 15 a 34,19,Linfomas y mieloma,31,0.7607,0.4245
+Mujeres,De 15 a 34,15,Diabetes,46,1.1288,0.6299
+Mujeres,De 15 a 34,25,Desnutrición,13,0.319,0.178
+Mujeres,De 15 a 34,10,Enfermedades de los riñones,59,1.4479,0.8079
+Mujeres,De 15 a 34,21,Infecciones urinarias y otras de las vías urinarias,23,0.5644,0.3149
+Mujeres,De 15 a 34,9,Cirrosis y otras enfermedades del hígado,60,1.4724,0.8216
+Mujeres,De 15 a 34,35,Alzheimer y otras demencias,2,0.0491,0.0274
+Mujeres,De 15 a 34,,Parkinson,0,0.0,0.0
+Mujeres,De 15 a 34,11,Tuberculosis,59,1.4479,0.8079
+Mujeres,De 15 a 34,8,VIH y sida,68,1.6687,0.9311
+Mujeres,De 15 a 34,36,Diarreas infecciosas,2,0.0491,0.0274
+Mujeres,De 15 a 34,34,Chagas,2,0.0491,0.0274
+Mujeres,De 15 a 34,3,"Causas del embarazo, el parto y el puerperio",199,4.8834,2.7249
+Mujeres,De 15 a 34,,Afecciones del período perinatal,0,0.0,0.0
+Mujeres,De 15 a 34,13,Malformaciones congénitas,51,1.2515,0.6983
+Mujeres,De 15 a 34,1,"Causas externas: accidentes, agresiones y lesiones intencionales",1091,26.773,14.9388
+Mujeres,De 15 a 34,,Otras causas,821,20.1472,11.2418
+Mujeres,De 35 a 64,,Causas poco precisas,4822,16.6161,59.9531
+Mujeres,De 35 a 64,5,Infarto y otras enfermedades isquémicas del corazón,1094,3.7698,13.602
+Mujeres,De 35 a 64,3,Accidente cerebrovascular,1373,4.7312,17.0708
+Mujeres,De 35 a 64,22,Enfermedades hipertensivas,241,0.8305,2.9964
+Mujeres,De 35 a 64,10,Arritmias,656,2.2605,8.1562
+Mujeres,De 35 a 64,17,Miocardiopatías,288,0.9924,3.5808
+Mujeres,De 35 a 64,28,Enfermedades de las válvulas del corazón,107,0.3687,1.3304
+Mujeres,De 35 a 64,31,Aterosclerosis y aneurismas,55,0.1895,0.6838
+Mujeres,De 35 a 64,2,Neumonía e influenza,1740,5.9959,21.6338
+Mujeres,De 35 a 64,15,"EPOC, asma y otras enfermedades crónicas de los pulmones",377,1.2991,4.6873
+Mujeres,De 35 a 64,34,COVID-19,32,0.1103,0.3979
+Mujeres,De 35 a 64,8,Cáncer de pulmón,885,3.0496,11.0034
+Mujeres,De 35 a 64,7,Cáncer colorrectal,1031,3.5527,12.8187
+Mujeres,De 35 a 64,1,Cáncer de mama,2433,8.3839,30.2501
+Mujeres,De 35 a 64,,Cáncer de próstata,0,0.0,0.0
+Mujeres,De 35 a 64,12,Cáncer de páncreas,542,1.8677,6.7388
+Mujeres,De 35 a 64,16,Cáncer de estómago,363,1.2509,4.5133
+Mujeres,De 35 a 64,21,Cáncer de hígado,243,0.8374,3.0213
+Mujeres,De 35 a 64,19,Cáncer de vesícula y vías biliares,271,0.9338,3.3694
+Mujeres,De 35 a 64,6,Cáncer de cuello del útero,1047,3.6079,13.0176
+Mujeres,De 35 a 64,13,Cáncer de ovario,527,1.816,6.5523
+Mujeres,De 35 a 64,18,Cáncer de riñón y de vejiga,273,0.9407,3.3943
+Mujeres,De 35 a 64,27,Cáncer de esófago,128,0.4411,1.5915
+Mujeres,De 35 a 64,24,Cáncer de cerebro,228,0.7857,2.8348
+Mujeres,De 35 a 64,26,Leucemias,199,0.6857,2.4742
+Mujeres,De 35 a 64,20,Linfomas y mieloma,248,0.8546,3.0834
+Mujeres,De 35 a 64,9,Diabetes,785,2.705,9.7601
+Mujeres,De 35 a 64,35,Desnutrición,29,0.0999,0.3606
+Mujeres,De 35 a 64,11,Enfermedades de los riñones,652,2.2467,8.1065
+Mujeres,De 35 a 64,25,Infecciones urinarias y otras de las vías urinarias,215,0.7409,2.6731
+Mujeres,De 35 a 64,14,Cirrosis y otras enfermedades del hígado,469,1.6161,5.8312
+Mujeres,De 35 a 64,33,Alzheimer y otras demencias,33,0.1137,0.4103
+Mujeres,De 35 a 64,38,Parkinson,17,0.0586,0.2114
+Mujeres,De 35 a 64,29,Tuberculosis,93,0.3205,1.1563
+Mujeres,De 35 a 64,23,VIH y sida,239,0.8236,2.9715
+Mujeres,De 35 a 64,36,Diarreas infecciosas,27,0.093,0.3357
+Mujeres,De 35 a 64,37,Chagas,25,0.0861,0.3108
+Mujeres,De 35 a 64,30,"Causas del embarazo, el parto y el puerperio",65,0.224,0.8082
+Mujeres,De 35 a 64,,Afecciones del período perinatal,0,0.0,0.0
+Mujeres,De 35 a 64,32,Malformaciones congénitas,39,0.1344,0.4849
+Mujeres,De 35 a 64,4,"Causas externas: accidentes, agresiones y lesiones intencionales",1261,4.3453,15.6783
+Mujeres,De 35 a 64,,Otras causas,5868,20.2205,72.9583
+Mujeres,De 65 a 79,,Causas poco precisas,14085,25.2157,744.2025
+Mujeres,De 65 a 79,2,Infarto y otras enfermedades isquémicas del corazón,2914,5.2168,153.9656
+Mujeres,De 65 a 79,3,Accidente cerebrovascular,2780,4.9769,146.8856
+Mujeres,De 65 a 79,12,Enfermedades hipertensivas,969,1.7348,51.1986
+Mujeres,De 65 a 79,4,Arritmias,2202,3.9421,116.346
+Mujeres,De 65 a 79,16,Miocardiopatías,623,1.1153,32.9172
+Mujeres,De 65 a 79,29,Enfermedades de las válvulas del corazón,188,0.3366,9.9333
+Mujeres,De 65 a 79,28,Aterosclerosis y aneurismas,193,0.3455,10.1975
+Mujeres,De 65 a 79,1,Neumonía e influenza,5385,9.6405,284.5247
+Mujeres,De 65 a 79,10,"EPOC, asma y otras enfermedades crónicas de los pulmones",1253,2.2432,66.2042
+Mujeres,De 65 a 79,31,COVID-19,108,0.1933,5.7063
+Mujeres,De 65 a 79,7,Cáncer de pulmón,1664,2.979,87.92
+Mujeres,De 65 a 79,9,Cáncer colorrectal,1390,2.4885,73.4428
+Mujeres,De 65 a 79,5,Cáncer de mama,1926,3.448,101.7632
+Mujeres,De 65 a 79,,Cáncer de próstata,0,0.0,0.0
+Mujeres,De 65 a 79,11,Cáncer de páncreas,1041,1.8637,55.0028
+Mujeres,De 65 a 79,19,Cáncer de estómago,402,0.7197,21.2403
+Mujeres,De 65 a 79,21,Cáncer de hígado,379,0.6785,20.025
+Mujeres,De 65 a 79,23,Cáncer de vesícula y vías biliares,269,0.4816,14.213
+Mujeres,De 65 a 79,25,Cáncer de cuello del útero,242,0.4332,12.7864
+Mujeres,De 65 a 79,17,Cáncer de ovario,436,0.7806,23.0367
+Mujeres,De 65 a 79,18,Cáncer de riñón y de vejiga,429,0.768,22.6669
+Mujeres,De 65 a 79,26,Cáncer de esófago,224,0.401,11.8354
+Mujeres,De 65 a 79,27,Cáncer de cerebro,206,0.3688,10.8843
+Mujeres,De 65 a 79,24,Leucemias,263,0.4708,13.896
+Mujeres,De 65 a 79,22,Linfomas y mieloma,375,0.6713,19.8137
+Mujeres,De 65 a 79,6,Diabetes,1670,2.9897,88.237
+Mujeres,De 65 a 79,32,Desnutrición,98,0.1754,5.178
+Mujeres,De 65 a 79,8,Enfermedades de los riñones,1441,2.5798,76.1374
+Mujeres,De 65 a 79,14,Infecciones urinarias y otras de las vías urinarias,854,1.5289,45.1224
+Mujeres,De 65 a 79,15,Cirrosis y otras enfermedades del hígado,652,1.1672,34.4494
+Mujeres,De 65 a 79,20,Alzheimer y otras demencias,384,0.6875,20.2892
+Mujeres,De 65 a 79,30,Parkinson,152,0.2721,8.0312
+Mujeres,De 65 a 79,34,Tuberculosis,75,0.1343,3.9627
+Mujeres,De 65 a 79,36,VIH y sida,39,0.0698,2.0606
+Mujeres,De 65 a 79,33,Diarreas infecciosas,85,0.1522,4.4911
+Mujeres,De 65 a 79,35,Chagas,48,0.0859,2.5362
+Mujeres,De 65 a 79,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Mujeres,De 65 a 79,,Afecciones del período perinatal,0,0.0,0.0
+Mujeres,De 65 a 79,37,Malformaciones congénitas,12,0.0215,0.634
+Mujeres,De 65 a 79,13,"Causas externas: accidentes, agresiones y lesiones intencionales",919,1.6452,48.5568
+Mujeres,De 65 a 79,,Otras causas,9483,16.977,501.0488
+Mujeres,80 y más,,Causas poco precisas,30673,32.0288,6586.7543
+Mujeres,80 y más,2,Infarto y otras enfermedades isquémicas del corazón,5517,5.7609,1184.7268
+Mujeres,80 y más,4,Accidente cerebrovascular,4366,4.559,937.5597
+Mujeres,80 y más,5,Enfermedades hipertensivas,2898,3.0261,622.3198
+Mujeres,80 y más,3,Arritmias,4444,4.6404,954.3095
+Mujeres,80 y más,12,Miocardiopatías,1186,1.2384,254.683
+Mujeres,80 y más,17,Enfermedades de las válvulas del corazón,333,0.3477,71.5088
+Mujeres,80 y más,21,Aterosclerosis y aneurismas,294,0.307,63.1339
+Mujeres,80 y más,1,Neumonía e influenza,14498,15.1388,3113.3167
+Mujeres,80 y más,13,"EPOC, asma y otras enfermedades crónicas de los pulmones",1180,1.2322,253.3945
+Mujeres,80 y más,25,COVID-19,212,0.2214,45.5251
+Mujeres,80 y más,15,Cáncer de pulmón,708,0.7393,152.0367
+Mujeres,80 y más,14,Cáncer colorrectal,959,1.0014,205.9367
+Mujeres,80 y más,11,Cáncer de mama,1393,1.4546,299.1344
+Mujeres,80 y más,,Cáncer de próstata,0,0.0,0.0
+Mujeres,80 y más,16,Cáncer de páncreas,668,0.6975,143.4471
+Mujeres,80 y más,23,Cáncer de estómago,261,0.2725,56.0474
+Mujeres,80 y más,24,Cáncer de hígado,214,0.2235,45.9546
+Mujeres,80 y más,29,Cáncer de vesícula y vías biliares,159,0.166,34.1438
+Mujeres,80 y más,33,Cáncer de cuello del útero,90,0.094,19.3267
+Mujeres,80 y más,27,Cáncer de ovario,177,0.1848,38.0092
+Mujeres,80 y más,22,Cáncer de riñón y de vejiga,272,0.284,58.4096
+Mujeres,80 y más,30,Cáncer de esófago,132,0.1378,28.3458
+Mujeres,80 y más,32,Cáncer de cerebro,92,0.0961,19.7562
+Mujeres,80 y más,28,Leucemias,162,0.1692,34.7881
+Mujeres,80 y más,26,Linfomas y mieloma,204,0.213,43.8072
+Mujeres,80 y más,10,Diabetes,1468,1.5329,315.24
+Mujeres,80 y más,19,Desnutrición,315,0.3289,67.6435
+Mujeres,80 y más,7,Enfermedades de los riñones,2329,2.4319,500.1321
+Mujeres,80 y más,6,Infecciones urinarias y otras de las vías urinarias,2396,2.5019,514.5197
+Mujeres,80 y más,20,Cirrosis y otras enfermedades del hígado,311,0.3247,66.7845
+Mujeres,80 y más,8,Alzheimer y otras demencias,1741,1.818,373.8643
+Mujeres,80 y más,18,Parkinson,315,0.3289,67.6435
+Mujeres,80 y más,35,Tuberculosis,43,0.0449,9.2339
+Mujeres,80 y más,37,VIH y sida,6,0.0063,1.2884
+Mujeres,80 y más,31,Diarreas infecciosas,130,0.1357,27.9163
+Mujeres,80 y más,34,Chagas,56,0.0585,12.0255
+Mujeres,80 y más,,"Causas del embarazo, el parto y el puerperio",0,0.0,0.0
+Mujeres,80 y más,,Afecciones del período perinatal,0,0.0,0.0
+Mujeres,80 y más,36,Malformaciones congénitas,6,0.0063,1.2884
+Mujeres,80 y más,9,"Causas externas: accidentes, agresiones y lesiones intencionales",1499,1.5653,321.8969
+Mujeres,80 y más,,Otras causas,14060,14.6815,3019.2601

@@ -653,6 +653,8 @@ ANIO_DATO = {  # tabla -> dónde dice el resumen el año del dato (None: sin añ
     "deuda_provincias": ("deuda_provincias", "anio"), "sociedades_provincias": ("sociedades", "anio"),
     "representacion_provincias": None, "ministros_provincias": None, "cruces_provincias": None,
     "emisiones_provincias": ("emisiones", "anio"),
+    # el ranking de causas de muerte del país (7 de diciembre de 2026): la tasa de cada sexo y edad con la población del último año
+    "causas_muerte_ranking": ("causas_muerte", "dm", "ult"),
 }
 TASAS_POB = {  # tabla -> [(numerador, multiplicador del numerador, tasa publicada, cada cuántos habitantes)]
     "empleo_provincias": [("miles", 1000, "cada_100", 100)], "empresas_provincias": [("empresas", 1, "cada_1000_hab", 1000)],
