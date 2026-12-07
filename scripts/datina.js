@@ -360,6 +360,43 @@ const CM_FRASE = {circulatorias: "las enfermedades del corazón y la circulació
   infecciosas: "las enfermedades infecciosas y parasitarias", covid: "el COVID-19", endocrinas: "la diabetes y otras enfermedades endocrinas y metabólicas",
   digestivas: "las enfermedades digestivas", externas: "las causas externas"};
 const CMG = CM.grupos.filter(g => CM_FRASE[g.k]).sort((a, b) => b.pct - a.pct);
+/* El capítulo "De qué se muere" de Salud (7 de diciembre de 2026, docs/roadmap/CAUSAS_MUERTE.md): el resumen de sus fichas nuevas y los textos
+   que escriben también sus dibujos al elegir otro sexo, otra edad u otra vista (scripts/partes/salud.js), así el texto que queda escrito en el
+   HTML y el que se escribe al cambiar algo salen de la misma función. Van acá porque TX los usa al cargar */
+const DM = CM.dm, DMH = DM.hist;
+// una lista con comas y la "y" (o "e") antes del último: listaY se define más abajo, después de TX
+const dmListaY = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " " + yE(arr[arr.length - 1]) : arr[0];
+// el nombre de una causa dentro de una frase: en minúscula salvo las siglas y los nombres propios, y sin el detalle de las causas externas
+const dmMin = l => (/^(EPOC|COVID|VIH|Chagas|Alzheimer|Parkinson)/.test(l) ? l : l[0].toLowerCase() + l.slice(1)).replace(/: .+$/, "");
+// las causas más frecuentes de un sexo y una edad: el total de muertes, quiénes ("personas", "mujeres de 65 a 79 años"), las tres primeras
+// de la lista y la parte con causa poco precisa, que no entra en ella
+const dmRanking = (tot, quien, top, poco) => `En ${DM.ult} murieron ${n0(tot)} ${quien} en el país. Las causas más frecuentes fueron ` +
+  dmListaY(top.slice(0, 3).map(c => `${dmMin(c.lab)} (${pct(c.pct)})`)) + `. El ${pct(poco)} de esas muertes se registró con una causa poco precisa, ` +
+  `como un paro cardíaco, una insuficiencia cardíaca o respiratoria, una sepsis o una causa desconocida, y no entra en la lista: si esas muertes ` +
+  `tuvieran su causa bien registrada, el orden podría cambiar.`;
+// el grupo de causas cuya tasa ajustada más bajó (o más subió) desde el primer año, sin las mal definidas ni "otras"
+const dmCambio = sube => Object.keys(CM_FRASE).filter(k => DM.grupos_1979[k]).reduce((a, k) => {
+  const d = DM.grupos_ult[k].tasa - DM.grupos_1979[k].tasa; return (sube ? d > a.d : d < a.d) ? {k, d} : a; }, {k: null, d: 0}).k;
+const DM_BAJA = dmCambio(false), DM_SUBE = dmCambio(true);
+// los grupos con más muertes en el último año, para el texto en porcentajes
+const DM_TOP_G = Object.keys(CM_FRASE).filter(k => DM.grupos_1979[k]).sort((a, b) => DM.grupos_ult[b].pct - DM.grupos_ult[a].pct).slice(0, 3);
+// la causa más frecuente de cada edad, en tramos de edades seguidas con la misma causa
+const dmEdadFrase = e => e.startsWith("Menores") ? "entre los menores de un año" : e.endsWith("más") ? `a partir de los ${e.match(/\d+/)[0]} años`
+  : `entre los ${e.match(/\d+/g)[0]} y los ${e.match(/\d+/g)[1]} años`;
+const dmEdades = () => {
+  const seg = [];
+  Object.entries(DM.edades).forEach(([e, v]) => { const u = seg[seg.length - 1]; if (u && u.lab === v.principal) u.eds.push([e, v.pct]); else seg.push({lab: v.principal, eds: [[e, v.pct]]}); });
+  const n = e => (e.match(/\d+/g) || []).map(Number);
+  const rango = s => { const a = s.eds[0][0], z = s.eds[s.eds.length - 1][0];
+    if (a.startsWith("Menores")) return s.eds.length === 1 ? "Entre los menores de un año" : `Hasta los ${n(z)[1]} años`;
+    if (z.endsWith("más")) return `Desde los ${n(a)[0]} años`;
+    return `De ${n(a)[0]} a ${n(z)[1]} años`; };
+  // "Entre los menores de un año, es la de afecciones del período perinatal (...). De 1 a 54 años, la de causas externas, que llega..."
+  return `La causa más frecuente cambia con la edad (muertes de ${DM.tri_desde} a ${DM.ult}). ` + seg.map((s, i) => {
+    const m = s.eds.reduce((x, y) => y[1] > x[1] ? y : x);
+    return `${rango(s)}, ${i ? "" : "es "}la de ${dmMin(s.lab)}` + (s.eds.length > 1 ? `, que llega al ${pct(m[1])} de las muertes ${dmEdadFrase(m[0])}.` : ` (${pct(m[1])} de las muertes).`);
+  }).join(" ");
+};
 // columnas de maternidad adolescente por provincia: llevan el primer y el último año de la DEIS (pct_2012, pct_2024...)
 const ADO_INI = "pct_" + nac.anio_ini, ADO_ULT = "pct_" + nac.anio_ult;
 const PI = R.piramide, JU = R.jubilaciones, HB = R.haberes, PIN = R.pensiones_invalidez, AU = R.auh, DS = R.desempleo;
@@ -1398,6 +1435,31 @@ const TX = {
     `Sin ajustar por edad, la más alta es la de ${CM.bruta_max} (${n0(CM.bruta_max_v)}${CM.bruta_max === EV.max ? ", con la población más envejecida" : ""})` +
     ` y la más baja, la de ${CM.bruta_min} (${n0(CM.bruta_min_v)}${CM.bruta_min === EV.min ? ", la más joven" : ""}). ` +
     `Por causa, después de ${CM_FRASE[CMG[0].k]} vienen ${CM_FRASE[CMG[1].k]} (${pct(CMG[1].pct)} de las muertes) ${yE(CM_FRASE[CMG[2].k])} (${pct(CMG[2].pct)}).`,
+  // el capítulo "De qué se muere" (7 de diciembre de 2026): el ranking de todos y todas las edades, la serie desde 1979 en tasas y en
+  // porcentajes, las muertes por año desde 1914 con la historia larga, la causa más frecuente de cada edad y las causas poco precisas
+  "causas-ranking": dmRanking(DM.muertes_ult, "personas", DM.top, DM.poco_pct),
+  "causas-historia": `Ajustada por edad, la mortalidad del país ${DM.tasa_cambio < 0 ? "bajó" : "subió"} de ${n0(DM.tasa_1979)} muertes por año cada ` +
+    `100.000 habitantes en ${DM.desde} a ${n0(DM.tasa_ult)} en ${DM.ult}, un ${pct(Math.abs(DM.tasa_cambio))} ${DM.tasa_cambio < 0 ? "menos" : "más"}. ` +
+    (DM_BAJA ? `La baja más grande fue la de ${CM_FRASE[DM_BAJA]}, de ${n0(DM.grupos_1979[DM_BAJA].tasa)} a ${n0(DM.grupos_ult[DM_BAJA].tasa)}. ` : "") +
+    (DM_SUBE ? `La tasa de ${CM_FRASE[DM_SUBE]} subió, de ${n0(DM.grupos_1979[DM_SUBE].tasa)} a ${n0(DM.grupos_ult[DM_SUBE].tasa)}. ` : "") +
+    `En ${DM.covid_max_anio}, con ${n0(DM.covid_max)} muertes por COVID-19 (el ${pct(DM.covid_max_pct)} del total), la tasa ajustada llegó a ` +
+    `${n0(DM.covid_tasa)}, contra ${n0(DM.antes_tasa)} en ${DM.antes_covid}.`,
+  "causas-historia-pct": `En ${DM.ult}, los grupos de causas con más muertes fueron ` +
+    dmListaY(DM_TOP_G.map(k => `${CM_FRASE[k]} (${pct(DM.grupos_ult[k].pct)})`)) + `. En ${DM.desde} eran el ` +
+    dmListaY(DM_TOP_G.map(k => pct(DM.grupos_1979[k].pct))) + `, en ese orden. La población envejeció y por eso hay más muertes de las causas ` +
+    `que llegan con la edad: el porcentaje no dice si el riesgo de morir de cada causa subió o bajó, la tasa ajustada sí.`,
+  "defunciones-siglo": `En ${DM.hist_desde} se registraron ${n0(DM.hist_primero)} muertes en el país y en ${DM.hist_hasta}, ${n0(DM.hist_ultimo)}. ` +
+    `Hay más muertes porque la población es mucho más grande y más vieja, pero el riesgo de morir bajó: según Grushka (2014), la esperanza de ` +
+    `vida al nacer pasó de ${n1(DMH.ev_1914)} años entre 1913 y 1915 a ${n1(DMH.ev_1947)} entre 1946 y 1948, y la mortalidad ajustada por edad ` +
+    `bajó un ${pct((1 - DMH.std_2010 / DMH.std_1960) * 100)} entre 1960 y 2010. Según Accinelli y Müller, entre 1913 y 1915 se vivía ` +
+    `${n1(DMH.ev_bsas_1914 - DMH.ev_noa_1914)} años menos en el Noroeste que en Buenos Aires, y entre 1969 y 1971, ${n1(DMH.ev_bsas_1970 - DMH.ev_noa_1970)}.`,
+  "causas-edad": dmEdades(),
+  "poco-precisas": `De ${DM.tri_desde} a ${DM.ult}, el ${pct(DM.poco_pais)} de las muertes del país se registró con una causa poco precisa: ` +
+    `un síntoma, un paro cardíaco, una insuficiencia cardíaca o respiratoria, una sepsis o una causa desconocida, que no dicen qué enfermedad ` +
+    `llevó a la muerte. Va del ${pct(DM.poco_min_v)} en ${DM.poco_min} al ${pct(DM.poco_max_v)} en ${DM.poco_max}. Donde esa parte es más alta, ` +
+    `las demás causas parecen más bajas de lo que son.`,
+  "poco-precisas-serie": `En ${DM.cie10_desde}, el ${pct(DM.poco_1997)} de las muertes del país se registró con una causa poco precisa, y en ` +
+    `${DM.ult}, el ${pct(DM.poco_ult)}. Las de causa mal definida (síntomas y causa desconocida) fueron el ${pct(DM.mal_def_ult)} en ${DM.ult}.`,
   // chicos de 5 a 14 años: la cifra destacada dice cuánto cambian en el país, el texto da las cantidades, las provincias y los nacimientos
   "chicos-escuela": `En ${ESC.anio} hay ${n1(ESC.hoy / 1e6)} millones de chicos de 5 a 14 años en el país. Según las proyecciones del INDEC, en ${ESC.anio_fin} van a ser ` +
     `${n1(ESC.fin / 1e6)} millones, unos ${n0(Math.round(Math.abs(ESC.var) / 1000) * 1000)} ${ESC.var < 0 ? "menos" : "más"}. ` +
@@ -1995,12 +2057,18 @@ function areasApiladas(el, cfg) {
     capas.attr("clip-path", `url(#${id})`); tope.attr("clip-path", `url(#${id})`);
     r.transition().duration(DUR_G).ease(EASE).attr("width", iw + 4).on("end", () => { capas.attr("clip-path", null); tope.attr("clip-path", null); });
   }
+  // con cfg.eventos, como en las líneas: una línea punteada en cada fecha con su nombre arriba (el cambio de la CIE-9 a la CIE-10 en las causas
+  // de muerte, 7 de diciembre de 2026)
+  (cfg.eventos || []).filter(e => x(e.x) > 0 && x(e.x) <= iw).forEach((e, i) => {
+    g.append("line").attr("x1", x(e.x)).attr("x2", x(e.x)).attr("y1", 0).attr("y2", ih).attr("stroke", css("--ink")).attr("stroke-opacity", .6).attr("stroke-dasharray", "3 3");
+    g.append("text").attr("x", x(e.x) + 4).attr("y", 10 + (i % (angosto ? 3 : 2)) * 15).attr("class", "etq-suave").text(angosto && e.corto ? e.corto : e.lab);
+  });
   // nombres a la derecha, a la mitad del último tramo de cada capa, sin pisarse
   const ult = pila.map((s, i) => ({s: series[i], y0: s[s.length - 1][0], y1: s[s.length - 1][1]})).filter(o => y(o.y0) - y(o.y1) > 9);
   const etq = ult.map(o => ({o, y: (y(o.y0) + y(o.y1)) / 2})).sort((a, b) => b.y - a.y);
   for (let i = 1; i < etq.length; i++) if (etq[i - 1].y - etq[i].y < 15) etq[i].y = etq[i - 1].y - 15;
   const fin = g.append("g");
-  etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === "#A9CBEA" ? css("--celeste-fuerte") : e.o.s.c).text(e.o.s.lab));
+  etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === "#A9CBEA" ? css("--celeste-fuerte") : e.o.s.c).text(angosto && e.o.s.corto ? e.o.s.corto : e.o.s.lab));
   if (cfg.anim) aparecer(fin, 150);
   const total = d => d3.sum(series, s => d[s.k] || 0);
   const leer = d => `<b>${cfg.xl ? cfg.xl(d) : d[cfg.x]}</b><span>Total ${vf(total(d))}${cfg.unidad ? " " + cfg.unidad : ""}</span>` +
@@ -3828,6 +3896,11 @@ const CLAVE = {
     `muertes en siniestros viales por año cada 100.000 habitantes en ${listaY(TRN.max)}, ${TRN.max.length > 1 ? "las tasas más altas" : "la tasa más alta"}`],
   "f-causas-muerte": [pct(CMG[0].pct), `de las muertes del país de ${CM.desde} a ${CM.hasta} fueron por ${CM_FRASE[CMG[0].k]}, la primera causa`,
     `de las muertes del país, por ${CM_FRASE[CMG[0].k]}, la primera causa`],
+  "f-causas-ranking": [pct(DM.top[0].pct), `de las muertes del país en ${DM.ult} fueron por ${dmMin(DM.top[0].lab)}, la causa más frecuente de la lista`,
+    `de las muertes del país, por ${dmMin(DM.top[0].lab)}, la causa más frecuente`],
+  "f-defunciones-siglo": [n0(DM.hist_ultimo), `muertes se registraron en el país en ${DM.hist_hasta}`, `muertes registradas en el país en ${DM.hist_hasta}`],
+  "f-poco-precisas": [pct(DM.poco_pais), `de las muertes del país de ${DM.tri_desde} a ${DM.ult} se registró con una causa poco precisa`,
+    "de las muertes del país, con una causa poco precisa"],
   "f-exportaciones": [n0(nv.ex_pc_pais), `dólares por habitante exportó el país en ${nv.ex_anio}`, "dólares por habitante, promedio del país"],
   "f-cobertura": [pct(nv.censo.sin_cobertura), `de las personas no tenía obra social, prepaga ni plan estatal de salud en el Censo 2022`,
     "de las personas del país no tenía obra social, prepaga ni plan estatal de salud en el Censo 2022"],

@@ -408,7 +408,9 @@ HUELLAS = JS_EN / "huellas.json"
 DATINA = RAIZ / "scripts" / "datina.js"
 NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "depsTop", "citaFicha", "nombreGrafico", "htmlMini", "tablaDatos",
                     # Salud (etapa 2): el texto del censo sin cobertura, las causas de muerte dichas en una oración y las temporadas del dengue
-                    "textoCenso", "CM_FRASE", "dgJuntas"]
+                    "textoCenso", "CM_FRASE", "dgJuntas",
+                    # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): las causas en una frase, el ranking y la causa de cada edad
+                    "dmMin", "dmRanking", "dmEdades"]
 
 
 def _bloques(lineas):

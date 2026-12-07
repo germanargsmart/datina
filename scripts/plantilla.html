@@ -943,9 +943,11 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <h2>Salud</h2>
     <div class="tema-intro">
       <p class="pregunta" data-corta="¿Cuánto se vive y de qué se muere?">¿Cuánto se vive y de qué se muere en cada provincia?</p>
-      <p>La esperanza de vida y la mortalidad infantil son dos medidas habituales para comparar la salud de una población. Dependen del sistema de salud y también de las condiciones de vida. La vacunación y las epidemias de dengue muestran otra parte de la prevención. Las muertes por causas externas, como los siniestros viales, los homicidios y los suicidios, muestran problemas que se pueden prevenir.</p>
+      <p>La esperanza de vida y la mortalidad infantil son dos medidas habituales para comparar la salud de una población. Dependen del sistema de salud y también de las condiciones de vida. La vacunación, el dengue, los médicos y los hospitales muestran la prevención y la atención. El capítulo De qué se muere ordena las causas de muerte más frecuentes, sigue cómo cambiaron desde {{causas_muerte.dm.desde}} y termina con las muertes por causas externas, como los siniestros viales, los homicidios y los suicidios, que muestran problemas que se pueden prevenir.</p>
     </div>
     <!--EXPLICADOR:salud-->
+
+    <h2 class="bloque-grupo" id="g-atencion">Vida y atención</h2>
 
     <article class="ficha" id="f-esperanza">
       <h2>¿Cuántos años se vive en cada provincia?</h2>
@@ -956,29 +958,6 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuente: INDEC, tablas de mortalidad por jurisdicción</span><a href="datos/esperanza_vida_provincias.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
-    <article class="ficha" id="f-causas-muerte">
-      <h2>¿Cuánta gente muere en cada provincia y por qué causas?</h2>
-      <p class="ficha-sub">Muertes por año cada 100.000 habitantes, ajustadas por edad, por provincia y causa, {{causas_muerte.desde}} a {{causas_muerte.hasta}}</p>
-      <label class="selector-ficha"><span>Causa</span><select id="cm-sel"></select></label>
-      <div class="grafico" data-g="causas-muerte" data-forma="barras"></div>
-      <p class="lead" data-t="causas-muerte"></p>
-      <p class="nota" data-t="causas-muerte-nota"></p>
-      <div class="pie"><span>Fuentes: DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022</span><a href="datos/causas_muerte_provincias.csv" download>Descargar tabla (CSV)</a></div>
-    </article>
-
-    <article class="ficha" id="f-transito">
-      <h2>¿Dónde mueren más personas en el tránsito?</h2>
-      <p class="ficha-sub">Muertes en siniestros viales por año cada 100.000 habitantes por provincia, promedio de {{transito.desde}} a {{transito.hasta}}, y muertes en el país por año desde {{transito.serie_desde}}</p>
-      <div class="conmutador" role="group" aria-label="Vista" data-g="transito" style="--n:2">
-        <button type="button" data-m="prov" aria-pressed="true">Provincias</button>
-        <button type="button" data-m="serie" aria-pressed="false">País, por año</button>
-      </div>
-      <div class="grafico" data-g="transito" data-forma="barras"></div>
-      <p class="lead" data-t="transito"></p>
-      <p class="nota" data-t="transito-nota"></p>
-      <div class="pie"><span>Fuentes: Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022</span><a href="datos/transito_provincias.csv" download>Por provincia (CSV)</a><a href="datos/transito_pais.csv" download>Del país, por año (CSV)</a></div>
-    </article>
-
     <article class="ficha" id="f-mortalidad">
       <h2>¿Cuántos bebés mueren antes del año en cada provincia?</h2>
       <p class="ficha-sub">Muertes de menores de un año cada 1.000 nacidos vivos por provincia, promedios de {{mortalidad.tri_base}} y de {{mortalidad.tri_act}}</p>
@@ -987,16 +966,6 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="lead" data-t="mortalidad"></p>
       <p class="nota" data-t="mortalidad-nota"></p>
       <div class="pie"><span>Fuente: Dirección de Estadísticas e Información en Salud (DEIS), Ministerio de Salud</span><a href="datos/mortalidad_infantil_provincias.csv" download>Descargar tabla (CSV)</a></div>
-    </article>
-
-    <article class="ficha" id="f-causas-infantiles">
-      <h2>¿De qué mueren los bebés antes de cumplir un año?</h2>
-      <p class="ficha-sub">Muertes de menores de un año por grupo de causa y provincia, {{mi_causas.desde}} a {{mi_causas.hasta}}</p>
-      <div class="pol-ley" id="causas-ley" aria-hidden="true"></div>
-      <div class="grafico" data-g="causas" data-forma="barras" style="--filas:25;--extra:-4px"></div>
-      <p class="lead" data-t="causas"></p>
-      <p class="nota" data-t="causas-nota"></p>
-      <div class="pie"><span>Fuentes: DEIS, Ministerio de Salud, defunciones por causa y nacidos vivos, e INDEC, Censo 2022</span><a href="datos/mortalidad_infantil_causas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
 <!-- la cobertura de salud del Censo 2022 (plan de mejora, etapa 4, 27 de octubre de 2026): hasta entonces, una opción de la ficha del censo en Pobreza -->
@@ -1086,6 +1055,103 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="lead" data-t="distancia-hospital"></p>
       <p class="nota" data-t="distancia-hospital-nota"></p>
       <div class="pie"><span>Fuentes: Padrón Oficial de Establecimientos Educativos y Mapa Educativo Nacional, Secretaría de Educación, y Registro Federal de Establecimientos de Salud (REFES), Ministerio de Salud</span><a href="datos/distancia_hospital_provincias.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <h2 class="bloque-grupo" id="g-causas">De qué se muere</h2>
+
+<!-- el capítulo "De qué se muere" (7 de diciembre de 2026, docs/roadmap/CAUSAS_MUERTE.md): el ranking de causas de la DEIS, la serie desde 1979
+     (la base de la OMS hasta 2004, excepción declarada), las muertes por año desde 1914 con la historia larga de la bibliografía, la causa más
+     frecuente de cada edad y las causas poco precisas. Las muertes por causas externas van al final, con las líneas de ayuda -->
+    <article class="ficha" id="f-causas-ranking">
+      <h2>¿De qué mueren los argentinos?</h2>
+      <p class="ficha-sub">Causas de muerte más frecuentes en el país, en % de las muertes de cada sexo y grupo de edad, {{causas_muerte.dm.ult}}</p>
+      <div class="lg-sels">
+        <label class="selector-ficha"><span>Sexo</span><select id="cr-sexo"></select></label>
+        <label class="selector-ficha"><span>Edad</span><select id="cr-edad"></select></label>
+      </div>
+      <div class="grafico" data-g="causas-ranking" data-forma="barras" style="--filas:16"></div>
+      <p class="lead" data-t="causas-ranking"></p>
+      <p class="nota" data-t="causas-ranking-nota"></p>
+      <div class="pie"><span>Fuentes: DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022</span><a href="datos/causas_muerte_ranking.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-causas-historia">
+      <h2>¿Cómo cambió de qué se muere la gente?</h2>
+      <p class="ficha-sub">Muertes por año cada 100.000 habitantes, ajustadas por edad, y porcentaje de las muertes, por grupo de causa, {{causas_muerte.dm.desde}} a {{causas_muerte.dm.ult}}</p>
+      <div class="conmutador" role="group" aria-label="Medida" data-g="causas-historia" style="--n:2">
+        <button type="button" data-m="tasa" aria-pressed="true">Tasa ajustada</button>
+        <button type="button" data-m="pct" aria-pressed="false">% del total</button>
+      </div>
+      <div class="pol-ley" id="ch-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="causas-historia" data-forma="lineas" style="--alto:398px;--alto-c:378px"></div>
+      <p class="lead" data-t="causas-historia"></p>
+      <p class="nota" data-t="causas-historia-nota"></p>
+      <div class="pie"><span>Fuentes: Organización Mundial de la Salud, Base de Mortalidad, de {{causas_muerte.dm.desde}} a 2004, DEIS, Ministerio de Salud, desde {{causas_muerte.dm.deis_desde}}, e INDEC, estimaciones y proyecciones de población</span><a href="datos/causas_muerte_serie.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-defunciones-siglo">
+      <h2>¿Cuántas personas mueren por año?</h2>
+      <p class="ficha-sub">Muertes registradas en el país por año, {{causas_muerte.dm.hist_desde}} a {{causas_muerte.dm.hist_hasta}}</p>
+      <div class="grafico" data-g="defunciones-siglo" data-forma="lineas"></div>
+      <p class="lead" data-t="defunciones-siglo"></p>
+      <p class="nota" data-t="defunciones-siglo-nota"></p>
+      <div class="pie"><span>Fuentes: DEIS, Ministerio de Salud, serie histórica de defunciones y defunciones por causa, Grushka (2014) y Accinelli y Müller (Notas de Población, CELADE)</span><a href="datos/defunciones_1914.csv" download>Muertes por año (CSV)</a><a href="datos/mortalidad_historica.csv" download>Cifras de la bibliografía (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-causas-edad">
+      <h2>¿De qué se muere a cada edad?</h2>
+      <p class="ficha-sub">Muertes por grupo de causa en % de las muertes de cada grupo de edad, {{causas_muerte.dm.tri_desde}} a {{causas_muerte.dm.ult}}</p>
+      <div class="pol-ley" id="ce-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="causas-edad" data-forma="barras" style="--filas:17"></div>
+      <p class="lead" data-t="causas-edad"></p>
+      <p class="nota" data-t="causas-edad-nota"></p>
+      <div class="pie"><span>Fuente: DEIS, Ministerio de Salud, estadísticas vitales</span><a href="datos/causas_muerte_edades.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-causas-muerte">
+      <h2>¿Cuánta gente muere en cada provincia y por qué causas?</h2>
+      <p class="ficha-sub">Muertes por año cada 100.000 habitantes, ajustadas por edad, por provincia y causa, {{causas_muerte.desde}} a {{causas_muerte.hasta}}</p>
+      <label class="selector-ficha"><span>Causa</span><select id="cm-sel"></select></label>
+      <div class="grafico" data-g="causas-muerte" data-forma="barras"></div>
+      <p class="lead" data-t="causas-muerte"></p>
+      <p class="nota" data-t="causas-muerte-nota"></p>
+      <div class="pie"><span>Fuentes: DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022</span><a href="datos/causas_muerte_provincias.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-poco-precisas">
+      <h2>¿Cuántas muertes se registran sin una causa precisa?</h2>
+      <p class="ficha-sub">Muertes con una causa poco precisa, en % de las muertes de cada provincia, {{causas_muerte.dm.tri_desde}} a {{causas_muerte.dm.ult}}, y del país por año desde {{causas_muerte.dm.cie10_desde}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="poco-precisas" style="--n:2">
+        <button type="button" data-m="prov" aria-pressed="true">Provincias</button>
+        <button type="button" data-m="serie" aria-pressed="false">País, por año</button>
+      </div>
+      <div class="grafico" data-g="poco-precisas" data-forma="barras"></div>
+      <p class="lead" data-t="poco-precisas"></p>
+      <p class="nota" data-t="poco-precisas-nota"></p>
+      <div class="pie"><span>Fuentes: DEIS, Ministerio de Salud, estadísticas vitales, y Organización Mundial de la Salud, Base de Mortalidad, de {{causas_muerte.dm.cie10_desde}} a 2004</span><a href="datos/causas_poco_precisas_provincias.csv" download>Por provincia (CSV)</a><a href="datos/causas_poco_precisas_pais.csv" download>Del país, por año (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-causas-infantiles">
+      <h2>¿De qué mueren los bebés antes de cumplir un año?</h2>
+      <p class="ficha-sub">Muertes de menores de un año por grupo de causa y provincia, {{mi_causas.desde}} a {{mi_causas.hasta}}</p>
+      <div class="pol-ley" id="causas-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="causas" data-forma="barras" style="--filas:25;--extra:-4px"></div>
+      <p class="lead" data-t="causas"></p>
+      <p class="nota" data-t="causas-nota"></p>
+      <div class="pie"><span>Fuentes: DEIS, Ministerio de Salud, defunciones por causa y nacidos vivos, e INDEC, Censo 2022</span><a href="datos/mortalidad_infantil_causas.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-transito">
+      <h2>¿Dónde mueren más personas en el tránsito?</h2>
+      <p class="ficha-sub">Muertes en siniestros viales por año cada 100.000 habitantes por provincia, promedio de {{transito.desde}} a {{transito.hasta}}, y muertes en el país por año desde {{transito.serie_desde}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="transito" style="--n:2">
+        <button type="button" data-m="prov" aria-pressed="true">Provincias</button>
+        <button type="button" data-m="serie" aria-pressed="false">País, por año</button>
+      </div>
+      <div class="grafico" data-g="transito" data-forma="barras"></div>
+      <p class="lead" data-t="transito"></p>
+      <p class="nota" data-t="transito-nota"></p>
+      <div class="pie"><span>Fuentes: Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022</span><a href="datos/transito_provincias.csv" download>Por provincia (CSV)</a><a href="datos/transito_pais.csv" download>Del país, por año (CSV)</a></div>
     </article>
 
     <div class="ayuda" id="ayuda-suicidio" role="note">

@@ -1747,318 +1747,6 @@
    "como_citar": "Datina (año de la consulta). ¿Cuántos años se vive en cada provincia? Con datos de INDEC, tablas de mortalidad por jurisdicción. https://datina.com.ar/salud#f-esperanza. Consultado el día de la consulta."
   },
   {
-   "tabla": "causas_muerte_provincias",
-   "csv": "https://datina.com.ar/datos/causas_muerte_provincias.csv",
-   "metadatos": "https://datina.com.ar/datos/causas_muerte_provincias.metadata.json",
-   "titulo": "¿Cuánta gente muere en cada provincia y por qué causas?",
-   "descripcion": "Muertes por año cada 100.000 habitantes, ajustadas por edad, por provincia y causa, 2022 a 2024",
-   "seccion": "Salud",
-   "ficha": "https://datina.com.ar/salud#f-causas-muerte",
-   "fuente": "DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022.",
-   "organismos": [
-    "DEIS (Dirección de Estadísticas e Información en Salud)",
-    "INDEC (Instituto Nacional de Estadística y Censos)"
-   ],
-   "actualizacion": "Se actualiza cada año.",
-   "cobertura": "Las 24 jurisdicciones y el total del país",
-   "periodo": "",
-   "anio_desde": 2022,
-   "anio_hasta": 2024,
-   "filas": 25,
-   "columnas": [
-    {
-     "nombre": "codigo_indec",
-     "tipo": "Código",
-     "valores": "25 códigos"
-    },
-    {
-     "nombre": "territorio",
-     "tipo": "Texto",
-     "valores": "25 valores distintos"
-    },
-    {
-     "nombre": "muertes",
-     "tipo": "Número",
-     "valores": "2.194 a 1.126.278"
-    },
-    {
-     "nombre": "tasa_total",
-     "tipo": "Número",
-     "valores": "614,03 a 1.141,05"
-    },
-    {
-     "nombre": "tasa_bruta",
-     "tipo": "Número",
-     "valores": "405,2 a 996,88"
-    },
-    {
-     "nombre": "tasa_circulatorias",
-     "tipo": "Número",
-     "valores": "93,72 a 365,34"
-    },
-    {
-     "nombre": "muertes_circulatorias",
-     "tipo": "Número",
-     "valores": "438 a 314.497"
-    },
-    {
-     "nombre": "tasa_tumores",
-     "tipo": "Número",
-     "valores": "104,15 a 187,35"
-    },
-    {
-     "nombre": "muertes_tumores",
-     "tipo": "Número",
-     "valores": "611 a 186.924"
-    },
-    {
-     "nombre": "tasa_respiratorias",
-     "tipo": "Número",
-     "valores": "64,73 a 274,62"
-    },
-    {
-     "nombre": "muertes_respiratorias",
-     "tipo": "Número",
-     "valores": "279 a 219.852"
-    },
-    {
-     "nombre": "tasa_infecciosas",
-     "tipo": "Número",
-     "valores": "9,12 a 71,22"
-    },
-    {
-     "nombre": "muertes_infecciosas",
-     "tipo": "Número",
-     "valores": "50 a 59.575"
-    },
-    {
-     "nombre": "tasa_covid",
-     "tipo": "Número",
-     "valores": "11,26 a 42,32"
-    },
-    {
-     "nombre": "muertes_covid",
-     "tipo": "Número",
-     "valores": "76 a 26.855"
-    },
-    {
-     "nombre": "tasa_endocrinas",
-     "tipo": "Número",
-     "valores": "6,35 a 74,2"
-    },
-    {
-     "nombre": "muertes_endocrinas",
-     "tipo": "Número",
-     "valores": "128 a 37.562"
-    },
-    {
-     "nombre": "tasa_digestivas",
-     "tipo": "Número",
-     "valores": "23 a 56,94"
-    },
-    {
-     "nombre": "muertes_digestivas",
-     "tipo": "Número",
-     "valores": "138 a 47.639"
-    },
-    {
-     "nombre": "tasa_externas",
-     "tipo": "Número",
-     "valores": "19,67 a 66,66"
-    },
-    {
-     "nombre": "muertes_externas",
-     "tipo": "Número",
-     "valores": "170 a 53.715"
-    },
-    {
-     "nombre": "tasa_mal_definidas",
-     "tipo": "Número",
-     "valores": "2,48 a 200,9"
-    },
-    {
-     "nombre": "muertes_mal_definidas",
-     "tipo": "Número",
-     "valores": "72 a 81.543"
-    },
-    {
-     "nombre": "tasa_otras",
-     "tipo": "Número",
-     "valores": "48,72 a 110"
-    },
-    {
-     "nombre": "muertes_otras",
-     "tipo": "Número",
-     "valores": "212 a 98.116"
-    },
-    {
-     "nombre": "pct_mal_definidas",
-     "tipo": "Número",
-     "valores": "0,28 a 22,7"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
-     "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
-     "organismo": "DEIS",
-     "descargado": "2026-12-05",
-     "ultimo_intento": "2026-12-05",
-     "estado": "ok",
-     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
-    },
-    {
-     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
-     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
-     "organismo": "INDEC",
-     "descargado": "2026-12-05",
-     "ultimo_intento": "2026-12-05",
-     "estado": "ok",
-     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Cuánta gente muere en cada provincia y por qué causas? Con datos de DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022. https://datina.com.ar/salud#f-causas-muerte. Consultado el día de la consulta."
-  },
-  {
-   "tabla": "transito_provincias",
-   "csv": "https://datina.com.ar/datos/transito_provincias.csv",
-   "metadatos": "https://datina.com.ar/datos/transito_provincias.metadata.json",
-   "titulo": "¿Dónde mueren más personas en el tránsito?",
-   "descripcion": "Muertes en siniestros viales por año cada 100.000 habitantes por provincia, promedio de 2023 a 2025, y muertes en el país por año desde 2000",
-   "seccion": "Salud",
-   "ficha": "https://datina.com.ar/salud#f-transito",
-   "fuente": "Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022.",
-   "organismos": [
-    "INDEC (Instituto Nacional de Estadística y Censos)",
-    "SNIC (Sistema Nacional de Información Criminal)"
-   ],
-   "actualizacion": "Se actualiza cada año.",
-   "cobertura": "Las 24 jurisdicciones y el total del país",
-   "periodo": "",
-   "anio_desde": 2000,
-   "anio_hasta": 2025,
-   "filas": 25,
-   "columnas": [
-    {
-     "nombre": "codigo_indec",
-     "tipo": "Código",
-     "valores": "25 códigos"
-    },
-    {
-     "nombre": "territorio",
-     "tipo": "Texto",
-     "valores": "25 valores distintos"
-    },
-    {
-     "nombre": "muertes_2023",
-     "tipo": "Número",
-     "valores": "6 a 3.956"
-    },
-    {
-     "nombre": "muertes_2024",
-     "tipo": "Número",
-     "valores": "6 a 3.555"
-    },
-    {
-     "nombre": "muertes_2025",
-     "tipo": "Número",
-     "valores": "10 a 3.583"
-    },
-    {
-     "nombre": "muertes_por_anio",
-     "tipo": "Número",
-     "valores": "7,33 a 3.698"
-    },
-    {
-     "nombre": "cada_100000",
-     "tipo": "Número",
-     "valores": "3,28 a 16,61"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/crudo/snic_provincias.csv",
-     "nombre": "Estadísticas criminales por provincia y año",
-     "organismo": "SNIC",
-     "descargado": "2026-12-05",
-     "ultimo_intento": "2026-12-05",
-     "estado": "ok",
-     "url": "https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-provincias.csv"
-    },
-    {
-     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
-     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
-     "organismo": "INDEC",
-     "descargado": "2026-12-05",
-     "ultimo_intento": "2026-12-05",
-     "estado": "ok",
-     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Dónde mueren más personas en el tránsito? Con datos de Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022. https://datina.com.ar/salud#f-transito. Consultado el día de la consulta."
-  },
-  {
-   "tabla": "transito_pais",
-   "csv": "https://datina.com.ar/datos/transito_pais.csv",
-   "metadatos": "https://datina.com.ar/datos/transito_pais.metadata.json",
-   "titulo": "¿Dónde mueren más personas en el tránsito?",
-   "descripcion": "Muertes en siniestros viales por año cada 100.000 habitantes por provincia, promedio de 2023 a 2025, y muertes en el país por año desde 2000",
-   "seccion": "Salud",
-   "ficha": "https://datina.com.ar/salud#f-transito",
-   "fuente": "Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022.",
-   "organismos": [
-    "SNIC (Sistema Nacional de Información Criminal)"
-   ],
-   "actualizacion": "Se actualiza cada año.",
-   "cobertura": "Sin desglose territorial",
-   "periodo": "2000 a 2025",
-   "anio_desde": 2000,
-   "anio_hasta": 2025,
-   "filas": 26,
-   "columnas": [
-    {
-     "nombre": "anio",
-     "tipo": "Año",
-     "valores": "2000 a 2025"
-    },
-    {
-     "nombre": "muertes",
-     "tipo": "Número",
-     "valores": "2.983 a 4.803"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/crudo/snic_pais.csv",
-     "nombre": "Estadísticas criminales del país por año",
-     "organismo": "SNIC",
-     "descargado": "2026-12-05",
-     "ultimo_intento": "2026-12-05",
-     "estado": "ok",
-     "url": "https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-pais.csv"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Dónde mueren más personas en el tránsito? Con datos de Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022. https://datina.com.ar/salud#f-transito. Consultado el día de la consulta."
-  },
-  {
    "tabla": "mortalidad_infantil_provincias",
    "csv": "https://datina.com.ar/datos/mortalidad_infantil_provincias.csv",
    "metadatos": "https://datina.com.ar/datos/mortalidad_infantil_provincias.metadata.json",
@@ -2121,151 +1809,6 @@
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
    "como_citar": "Datina (año de la consulta). ¿Cuántos bebés mueren antes del año en cada provincia? Con datos de Dirección de Estadísticas e Información en Salud (DEIS), Ministerio de Salud. https://datina.com.ar/salud#f-mortalidad. Consultado el día de la consulta."
-  },
-  {
-   "tabla": "mortalidad_infantil_causas",
-   "csv": "https://datina.com.ar/datos/mortalidad_infantil_causas.csv",
-   "metadatos": "https://datina.com.ar/datos/mortalidad_infantil_causas.metadata.json",
-   "titulo": "¿De qué mueren los bebés antes de cumplir un año?",
-   "descripcion": "Muertes de menores de un año por grupo de causa y provincia, 2022 a 2024",
-   "seccion": "Salud",
-   "ficha": "https://datina.com.ar/salud#f-causas-infantiles",
-   "fuente": "DEIS, Ministerio de Salud, defunciones por causa y nacidos vivos, e INDEC, Censo 2022.",
-   "organismos": [
-    "DEIS (Dirección de Estadísticas e Información en Salud)",
-    "INDEC (Instituto Nacional de Estadística y Censos)"
-   ],
-   "actualizacion": "Se actualiza cada año.",
-   "cobertura": "Las 24 jurisdicciones y el total del país",
-   "periodo": "",
-   "anio_desde": 2022,
-   "anio_hasta": 2024,
-   "filas": 25,
-   "columnas": [
-    {
-     "nombre": "codigo_indec",
-     "tipo": "Código",
-     "valores": "25 códigos"
-    },
-    {
-     "nombre": "perinatales",
-     "tipo": "Número",
-     "valores": "41,7 a 68,7"
-    },
-    {
-     "nombre": "malformaciones",
-     "tipo": "Número",
-     "valores": "17,8 a 40,6"
-    },
-    {
-     "nombre": "respiratorias",
-     "tipo": "Número",
-     "valores": "1,1 a 12,6"
-    },
-    {
-     "nombre": "infecciosas",
-     "tipo": "Número",
-     "valores": "0 a 6,5"
-    },
-    {
-     "nombre": "externas",
-     "tipo": "Número",
-     "valores": "0 a 8,3"
-    },
-    {
-     "nombre": "mal_definidas",
-     "tipo": "Número",
-     "valores": "0 a 9,6"
-    },
-    {
-     "nombre": "otras",
-     "tipo": "Número",
-     "valores": "0 a 8,4"
-    },
-    {
-     "nombre": "territorio",
-     "tipo": "Texto",
-     "valores": "25 valores distintos"
-    },
-    {
-     "nombre": "tasa",
-     "tipo": "Número",
-     "valores": "5,5 a 13"
-    },
-    {
-     "nombre": "muertes",
-     "tipo": "Número",
-     "valores": "25 a 11.364"
-    },
-    {
-     "nombre": "tasa_perinatales",
-     "tipo": "Número",
-     "valores": "2,99 a 8,23"
-    },
-    {
-     "nombre": "tasa_malformaciones",
-     "tipo": "Número",
-     "valores": "1,14 a 3,02"
-    },
-    {
-     "nombre": "tasa_respiratorias",
-     "tipo": "Número",
-     "valores": "0,09 a 1,11"
-    },
-    {
-     "nombre": "tasa_infecciosas",
-     "tipo": "Número",
-     "valores": "0 a 0,62"
-    },
-    {
-     "nombre": "tasa_externas",
-     "tipo": "Número",
-     "valores": "0 a 0,62"
-    },
-    {
-     "nombre": "tasa_mal_definidas",
-     "tipo": "Número",
-     "valores": "0 a 0,72"
-    },
-    {
-     "nombre": "tasa_otras",
-     "tipo": "Número",
-     "valores": "0 a 0,89"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
-     "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
-     "organismo": "DEIS",
-     "descargado": "2026-12-05",
-     "ultimo_intento": "2026-12-05",
-     "estado": "ok",
-     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
-    },
-    {
-     "archivo": "datos/crudo/deis_nacidos_AAAA.csv",
-     "nombre": "Nacidos vivos por provincia de residencia (un archivo por año)",
-     "organismo": "DEIS",
-     "descargado": "2026-12-05",
-     "ultimo_intento": "2026-12-05",
-     "estado": "ok",
-     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
-    },
-    {
-     "archivo": "datos/manual/nse_censo2022_provincias.csv",
-     "nombre": "Censo 2022: nivel socioeconómico por provincia (NBI, cobertura de salud, educación, cloacas)",
-     "organismo": "INDEC",
-     "armado": "2026-09-30"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿De qué mueren los bebés antes de cumplir un año? Con datos de DEIS, Ministerio de Salud, defunciones por causa y nacidos vivos, e INDEC, Censo 2022. https://datina.com.ar/salud#f-causas-infantiles. Consultado el día de la consulta."
   },
   {
    "tabla": "cobertura_tipo_provincias",
@@ -3046,6 +2589,1051 @@
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
    "como_citar": "Datina (año de la consulta). ¿A cuántos kilómetros de un hospital público quedan las escuelas rurales? Con datos de Padrón Oficial de Establecimientos Educativos y Mapa Educativo Nacional, Secretaría de Educación, y Registro Federal de Establecimientos de Salud (REFES), Ministerio de Salud. https://datina.com.ar/salud#f-distancia-hospital. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "causas_muerte_ranking",
+   "csv": "https://datina.com.ar/datos/causas_muerte_ranking.csv",
+   "metadatos": "https://datina.com.ar/datos/causas_muerte_ranking.metadata.json",
+   "titulo": "¿De qué mueren los argentinos?",
+   "descripcion": "Causas de muerte más frecuentes en el país, en % de las muertes de cada sexo y grupo de edad, 2024",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-causas-ranking",
+   "fuente": "DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022.",
+   "organismos": [
+    "DEIS (Dirección de Estadísticas e Información en Salud)",
+    "INDEC (Instituto Nacional de Estadística y Censos)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2024,
+   "anio_hasta": 2024,
+   "filas": 756,
+   "columnas": [
+    {
+     "nombre": "sexo",
+     "tipo": "Texto",
+     "valores": "Mujeres, Todos, Varones"
+    },
+    {
+     "nombre": "edad",
+     "tipo": "Texto",
+     "valores": "80 y más, De 15 a 34, De 35 a 64, De 65 a 79, Menores de 15, Todas las edades"
+    },
+    {
+     "nombre": "puesto",
+     "tipo": "Número",
+     "valores": "1 a 40 (108 celdas vacías)"
+    },
+    {
+     "nombre": "causa",
+     "tipo": "Texto",
+     "valores": "42 valores distintos"
+    },
+    {
+     "nombre": "muertes",
+     "tipo": "Número",
+     "valores": "0 a 94.608"
+    },
+    {
+     "nombre": "pct",
+     "tipo": "Número",
+     "valores": "0 a 56,5"
+    },
+    {
+     "nombre": "cada_100000",
+     "tipo": "Número",
+     "valores": "0 a 6.586,75"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+     "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+     "organismo": "DEIS",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-07",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+    },
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-05",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿De qué mueren los argentinos? Con datos de DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022. https://datina.com.ar/salud#f-causas-ranking. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "causas_muerte_serie",
+   "csv": "https://datina.com.ar/datos/causas_muerte_serie.csv",
+   "metadatos": "https://datina.com.ar/datos/causas_muerte_serie.metadata.json",
+   "titulo": "¿Cómo cambió de qué se muere la gente?",
+   "descripcion": "Muertes por año cada 100.000 habitantes, ajustadas por edad, y porcentaje de las muertes, por grupo de causa, 1979 a 2024",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-causas-historia",
+   "fuente": "Organización Mundial de la Salud, Base de Mortalidad, de 1979 a 2004, DEIS, Ministerio de Salud, desde 2005, e INDEC, estimaciones y proyecciones de población.",
+   "organismos": [
+    "DEIS (Dirección de Estadísticas e Información en Salud)",
+    "INDEC (Instituto Nacional de Estadística y Censos)",
+    "OMS (Organización Mundial de la Salud)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1979 a 2024",
+   "anio_desde": 1979,
+   "anio_hasta": 2024,
+   "filas": 488,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1979 a 2024"
+    },
+    {
+     "nombre": "grupo",
+     "tipo": "Texto",
+     "valores": "11 valores distintos"
+    },
+    {
+     "nombre": "causa",
+     "tipo": "Texto",
+     "valores": "11 valores distintos"
+    },
+    {
+     "nombre": "muertes",
+     "tipo": "Número",
+     "valores": "0 a 436.799"
+    },
+    {
+     "nombre": "pct",
+     "tipo": "Número",
+     "valores": "0 a 100"
+    },
+    {
+     "nombre": "tasa_ajustada",
+     "tipo": "Número",
+     "valores": "0 a 1.181,68"
+    },
+    {
+     "nombre": "cie",
+     "tipo": "Número",
+     "valores": "9 a 10"
+    },
+    {
+     "nombre": "base_poblacion",
+     "tipo": "Texto",
+     "valores": "2001, 2001 interpolada, 2010, 2022"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+     "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+     "organismo": "DEIS",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-07",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+    },
+    {
+     "archivo": "datos/manual/oms_mortalidad_argentina.csv",
+     "nombre": "Muertes de la Argentina por causa, sexo y edad de 1979 a 2004, de la Base de Mortalidad de la OMS",
+     "organismo": "OMS",
+     "armado": "2026-12-07"
+    },
+    {
+     "archivo": "datos/manual/indec_poblacion_edad_1979_2021.csv",
+     "nombre": "Población del país por sexo y edad de 1979 a 2021, de las estimaciones del INDEC con base en los censos 2001 y 2010",
+     "organismo": "INDEC",
+     "armado": "2026-12-07"
+    },
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-05",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Los años 1979 a 2004 son de la Base de Mortalidad de la Organización Mundial de la Salud (WHO Mortality Database), con lo que la DEIS le informa, y se pueden usar sin fines comerciales citando a la OMS. Desde 2005, defunciones de la DEIS, Ministerio de Salud. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cómo cambió de qué se muere la gente? Con datos de Organización Mundial de la Salud, Base de Mortalidad, de 1979 a 2004, DEIS, Ministerio de Salud, desde 2005, e INDEC, estimaciones y proyecciones de población. https://datina.com.ar/salud#f-causas-historia. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.who.int/data/data-collection-tools/who-mortality-database"
+  },
+  {
+   "tabla": "defunciones_1914",
+   "csv": "https://datina.com.ar/datos/defunciones_1914.csv",
+   "metadatos": "https://datina.com.ar/datos/defunciones_1914.metadata.json",
+   "titulo": "¿Cuántas personas mueren por año?",
+   "descripcion": "Muertes registradas en el país por año, 1914 a 2024",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-defunciones-siglo",
+   "fuente": "DEIS, Ministerio de Salud, serie histórica de defunciones y defunciones por causa, Grushka (2014) y Accinelli y Müller (Notas de Población, CELADE).",
+   "organismos": [
+    "DEIS (Dirección de Estadísticas e Información en Salud)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1914 a 2024",
+   "anio_desde": 1914,
+   "anio_hasta": 2024,
+   "filas": 111,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1914 a 2024"
+    },
+    {
+     "nombre": "muertes",
+     "tipo": "Número",
+     "valores": "119.852 a 436.799 (4 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/deis_defunciones_1914.csv",
+     "nombre": "Serie histórica de defunciones ocurridas en el país por jurisdicción, desde 1914",
+     "organismo": "DEIS",
+     "descargado": "2026-12-07",
+     "ultimo_intento": "2026-12-07",
+     "estado": "ok",
+     "url": "https://datos.salud.gob.ar/dataset/serie-historica-de-defunciones-ocurridas-en-argentina-por-jurisdiccion"
+    },
+    {
+     "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+     "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+     "organismo": "DEIS",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-07",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuántas personas mueren por año? Con datos de DEIS, Ministerio de Salud, serie histórica de defunciones y defunciones por causa, Grushka (2014) y Accinelli y Müller (Notas de Población, CELADE). https://datina.com.ar/salud#f-defunciones-siglo. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "mortalidad_historica",
+   "csv": "https://datina.com.ar/datos/mortalidad_historica.csv",
+   "metadatos": "https://datina.com.ar/datos/mortalidad_historica.metadata.json",
+   "titulo": "¿Cuántas personas mueren por año?",
+   "descripcion": "Muertes registradas en el país por año, 1914 a 2024",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-defunciones-siglo",
+   "fuente": "DEIS, Ministerio de Salud, serie histórica de defunciones y defunciones por causa, Grushka (2014) y Accinelli y Müller (Notas de Población, CELADE).",
+   "organismos": [
+    "Datina (selección propia)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 1914,
+   "anio_hasta": 2024,
+   "filas": 17,
+   "columnas": [
+    {
+     "nombre": "clave",
+     "tipo": "Texto",
+     "valores": "17 valores distintos"
+    },
+    {
+     "nombre": "valor",
+     "tipo": "Número",
+     "valores": "7,8 a 860"
+    },
+    {
+     "nombre": "unidad",
+     "tipo": "Texto",
+     "valores": "%, % de la tasa estandarizada, años, muertes cada 100.000 habitantes, por mil"
+    },
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "10 valores distintos"
+    },
+    {
+     "nombre": "descripcion",
+     "tipo": "Texto",
+     "valores": "11 valores distintos"
+    },
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "Accinelli, M. y Müller, M., Un hecho in…, Accinelli, M. y Müller, M., Un hecho in…, Grushka, C. (2014), Casi un siglo y med…, Grushka, C. (2014), Casi un siglo y med…, Grushka, C. (2014), Casi un siglo y med…"
+    },
+    {
+     "nombre": "pagina",
+     "tipo": "Número",
+     "valores": "15 a 112"
+    }
+   ],
+   "unidades": [
+    "%",
+    "% de la tasa estandarizada",
+    "años",
+    "muertes cada 100.000 habitantes",
+    "por mil"
+   ],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/mortalidad_historica.csv",
+     "nombre": "Cifras de la mortalidad anterior a 1979 transcriptas de la bibliografía, con su obra y su página (Grushka 2014, Accinelli y Müller)",
+     "organismo": "Datina",
+     "armado": "2026-12-07"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller (Notas de Población, CELADE), citadas como extracto con su obra y su página",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cuántas personas mueren por año? Con datos de DEIS, Ministerio de Salud, serie histórica de defunciones y defunciones por causa, Grushka (2014) y Accinelli y Müller (Notas de Población, CELADE). https://datina.com.ar/salud#f-defunciones-siglo. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.redalyc.org/pdf/3238/323835583005.pdf"
+  },
+  {
+   "tabla": "causas_muerte_edades",
+   "csv": "https://datina.com.ar/datos/causas_muerte_edades.csv",
+   "metadatos": "https://datina.com.ar/datos/causas_muerte_edades.metadata.json",
+   "titulo": "¿De qué se muere a cada edad?",
+   "descripcion": "Muertes por grupo de causa en % de las muertes de cada grupo de edad, 2022 a 2024",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-causas-edad",
+   "fuente": "DEIS, Ministerio de Salud, estadísticas vitales.",
+   "organismos": [
+    "DEIS (Dirección de Estadísticas e Información en Salud)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2022,
+   "anio_hasta": 2024,
+   "filas": 17,
+   "columnas": [
+    {
+     "nombre": "edad",
+     "tipo": "Texto",
+     "valores": "17 valores distintos"
+    },
+    {
+     "nombre": "muertes",
+     "tipo": "Número",
+     "valores": "2.504 a 463.730"
+    },
+    {
+     "nombre": "pct_circulatorias",
+     "tipo": "Número",
+     "valores": "0,98 a 32,86"
+    },
+    {
+     "nombre": "pct_tumores",
+     "tipo": "Número",
+     "valores": "0,46 a 27,94"
+    },
+    {
+     "nombre": "pct_respiratorias",
+     "tipo": "Número",
+     "valores": "4,74 a 25,27"
+    },
+    {
+     "nombre": "pct_infecciosas",
+     "tipo": "Número",
+     "valores": "2,51 a 7,62"
+    },
+    {
+     "nombre": "pct_covid",
+     "tipo": "Número",
+     "valores": "0,47 a 2,79"
+    },
+    {
+     "nombre": "pct_endocrinas",
+     "tipo": "Número",
+     "valores": "0,69 a 4,14"
+    },
+    {
+     "nombre": "pct_digestivas",
+     "tipo": "Número",
+     "valores": "0,35 a 6,87"
+    },
+    {
+     "nombre": "pct_externas",
+     "tipo": "Número",
+     "valores": "1,51 a 57,61"
+    },
+    {
+     "nombre": "pct_mal_definidas",
+     "tipo": "Número",
+     "valores": "3,52 a 8,37"
+    },
+    {
+     "nombre": "pct_perinatales_malformaciones",
+     "tipo": "Número",
+     "valores": "0,01 a 80,52"
+    },
+    {
+     "nombre": "pct_otras",
+     "tipo": "Número",
+     "valores": "1,99 a 17,37"
+    },
+    {
+     "nombre": "principal",
+     "tipo": "Texto",
+     "valores": "Afecciones del período perinatal, Causas externas: accidentes, agresiones…, Infarto y otras enfermedades isquémicas…, Neumonía e influenza"
+    },
+    {
+     "nombre": "principal_pct",
+     "tipo": "Número",
+     "valores": "7,49 a 57,61"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+     "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+     "organismo": "DEIS",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-07",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿De qué se muere a cada edad? Con datos de DEIS, Ministerio de Salud, estadísticas vitales. https://datina.com.ar/salud#f-causas-edad. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "causas_muerte_provincias",
+   "csv": "https://datina.com.ar/datos/causas_muerte_provincias.csv",
+   "metadatos": "https://datina.com.ar/datos/causas_muerte_provincias.metadata.json",
+   "titulo": "¿Cuánta gente muere en cada provincia y por qué causas?",
+   "descripcion": "Muertes por año cada 100.000 habitantes, ajustadas por edad, por provincia y causa, 2022 a 2024",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-causas-muerte",
+   "fuente": "DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022.",
+   "organismos": [
+    "DEIS (Dirección de Estadísticas e Información en Salud)",
+    "INDEC (Instituto Nacional de Estadística y Censos)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Las 24 jurisdicciones y el total del país",
+   "periodo": "",
+   "anio_desde": 2022,
+   "anio_hasta": 2024,
+   "filas": 25,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "25 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "25 valores distintos"
+    },
+    {
+     "nombre": "muertes",
+     "tipo": "Número",
+     "valores": "2.194 a 1.126.278"
+    },
+    {
+     "nombre": "tasa_total",
+     "tipo": "Número",
+     "valores": "614,03 a 1.141,05"
+    },
+    {
+     "nombre": "tasa_bruta",
+     "tipo": "Número",
+     "valores": "405,2 a 996,88"
+    },
+    {
+     "nombre": "tasa_circulatorias",
+     "tipo": "Número",
+     "valores": "93,72 a 365,34"
+    },
+    {
+     "nombre": "muertes_circulatorias",
+     "tipo": "Número",
+     "valores": "438 a 314.497"
+    },
+    {
+     "nombre": "tasa_tumores",
+     "tipo": "Número",
+     "valores": "104,15 a 187,35"
+    },
+    {
+     "nombre": "muertes_tumores",
+     "tipo": "Número",
+     "valores": "611 a 186.924"
+    },
+    {
+     "nombre": "tasa_respiratorias",
+     "tipo": "Número",
+     "valores": "64,73 a 274,62"
+    },
+    {
+     "nombre": "muertes_respiratorias",
+     "tipo": "Número",
+     "valores": "279 a 219.852"
+    },
+    {
+     "nombre": "tasa_infecciosas",
+     "tipo": "Número",
+     "valores": "9,12 a 71,22"
+    },
+    {
+     "nombre": "muertes_infecciosas",
+     "tipo": "Número",
+     "valores": "50 a 59.575"
+    },
+    {
+     "nombre": "tasa_covid",
+     "tipo": "Número",
+     "valores": "11,26 a 42,32"
+    },
+    {
+     "nombre": "muertes_covid",
+     "tipo": "Número",
+     "valores": "76 a 26.855"
+    },
+    {
+     "nombre": "tasa_endocrinas",
+     "tipo": "Número",
+     "valores": "6,35 a 74,2"
+    },
+    {
+     "nombre": "muertes_endocrinas",
+     "tipo": "Número",
+     "valores": "128 a 37.562"
+    },
+    {
+     "nombre": "tasa_digestivas",
+     "tipo": "Número",
+     "valores": "23 a 56,94"
+    },
+    {
+     "nombre": "muertes_digestivas",
+     "tipo": "Número",
+     "valores": "138 a 47.639"
+    },
+    {
+     "nombre": "tasa_externas",
+     "tipo": "Número",
+     "valores": "19,67 a 66,66"
+    },
+    {
+     "nombre": "muertes_externas",
+     "tipo": "Número",
+     "valores": "170 a 53.715"
+    },
+    {
+     "nombre": "tasa_mal_definidas",
+     "tipo": "Número",
+     "valores": "2,48 a 200,9"
+    },
+    {
+     "nombre": "muertes_mal_definidas",
+     "tipo": "Número",
+     "valores": "72 a 81.543"
+    },
+    {
+     "nombre": "tasa_otras",
+     "tipo": "Número",
+     "valores": "48,72 a 110"
+    },
+    {
+     "nombre": "muertes_otras",
+     "tipo": "Número",
+     "valores": "212 a 98.116"
+    },
+    {
+     "nombre": "pct_mal_definidas",
+     "tipo": "Número",
+     "valores": "0,28 a 22,7"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+     "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+     "organismo": "DEIS",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-07",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+    },
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-05",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánta gente muere en cada provincia y por qué causas? Con datos de DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022. https://datina.com.ar/salud#f-causas-muerte. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "causas_poco_precisas_provincias",
+   "csv": "https://datina.com.ar/datos/causas_poco_precisas_provincias.csv",
+   "metadatos": "https://datina.com.ar/datos/causas_poco_precisas_provincias.metadata.json",
+   "titulo": "¿Cuántas muertes se registran sin una causa precisa?",
+   "descripcion": "Muertes con una causa poco precisa, en % de las muertes de cada provincia, 2022 a 2024, y del país por año desde 1997",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-poco-precisas",
+   "fuente": "DEIS, Ministerio de Salud, estadísticas vitales, y Organización Mundial de la Salud, Base de Mortalidad, de 1997 a 2004.",
+   "organismos": [
+    "DEIS (Dirección de Estadísticas e Información en Salud)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Las 24 jurisdicciones y el total del país",
+   "periodo": "",
+   "anio_desde": 1997,
+   "anio_hasta": 2024,
+   "filas": 25,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "25 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "25 valores distintos"
+    },
+    {
+     "nombre": "muertes",
+     "tipo": "Número",
+     "valores": "2.194 a 1.126.278"
+    },
+    {
+     "nombre": "poco_precisas",
+     "tipo": "Número",
+     "valores": "139 a 267.157"
+    },
+    {
+     "nombre": "pct_poco_precisas",
+     "tipo": "Número",
+     "valores": "2,2 a 33,62"
+    },
+    {
+     "nombre": "pct_mal_definidas",
+     "tipo": "Número",
+     "valores": "0,28 a 22,7"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+     "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+     "organismo": "DEIS",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-07",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuántas muertes se registran sin una causa precisa? Con datos de DEIS, Ministerio de Salud, estadísticas vitales, y Organización Mundial de la Salud, Base de Mortalidad, de 1997 a 2004. https://datina.com.ar/salud#f-poco-precisas. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "causas_poco_precisas_pais",
+   "csv": "https://datina.com.ar/datos/causas_poco_precisas_pais.csv",
+   "metadatos": "https://datina.com.ar/datos/causas_poco_precisas_pais.metadata.json",
+   "titulo": "¿Cuántas muertes se registran sin una causa precisa?",
+   "descripcion": "Muertes con una causa poco precisa, en % de las muertes de cada provincia, 2022 a 2024, y del país por año desde 1997",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-poco-precisas",
+   "fuente": "DEIS, Ministerio de Salud, estadísticas vitales, y Organización Mundial de la Salud, Base de Mortalidad, de 1997 a 2004.",
+   "organismos": [
+    "OMS (Organización Mundial de la Salud)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1997 a 2024",
+   "anio_desde": 1997,
+   "anio_hasta": 2024,
+   "filas": 28,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1997 a 2024"
+    },
+    {
+     "nombre": "muertes",
+     "tipo": "Número",
+     "valores": "270.910 a 436.799"
+    },
+    {
+     "nombre": "poco_precisas",
+     "tipo": "Número",
+     "valores": "62.117 a 94.608"
+    },
+    {
+     "nombre": "pct_poco_precisas",
+     "tipo": "Número",
+     "valores": "18,36 a 26,54"
+    },
+    {
+     "nombre": "pct_mal_definidas",
+     "tipo": "Número",
+     "valores": "5,81 a 8,59"
+    },
+    {
+     "nombre": "pct_insuficiencia_cardiaca",
+     "tipo": "Número",
+     "valores": "6,84 a 11,52"
+    },
+    {
+     "nombre": "pct_insuficiencia_respiratoria",
+     "tipo": "Número",
+     "valores": "2,22 a 4,94"
+    },
+    {
+     "nombre": "pct_sepsis",
+     "tipo": "Número",
+     "valores": "2,61 a 4,64"
+    },
+    {
+     "nombre": "pct_paro_cardiaco",
+     "tipo": "Número",
+     "valores": "0 a 0,11"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/oms_mortalidad_argentina.csv",
+     "nombre": "Muertes de la Argentina por causa, sexo y edad de 1979 a 2004, de la Base de Mortalidad de la OMS",
+     "organismo": "OMS",
+     "armado": "2026-12-07"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Los años 1979 a 2004 son de la Base de Mortalidad de la Organización Mundial de la Salud (WHO Mortality Database), con lo que la DEIS le informa, y se pueden usar sin fines comerciales citando a la OMS. Desde 2005, defunciones de la DEIS, Ministerio de Salud. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cuántas muertes se registran sin una causa precisa? Con datos de DEIS, Ministerio de Salud, estadísticas vitales, y Organización Mundial de la Salud, Base de Mortalidad, de 1997 a 2004. https://datina.com.ar/salud#f-poco-precisas. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.who.int/data/data-collection-tools/who-mortality-database"
+  },
+  {
+   "tabla": "mortalidad_infantil_causas",
+   "csv": "https://datina.com.ar/datos/mortalidad_infantil_causas.csv",
+   "metadatos": "https://datina.com.ar/datos/mortalidad_infantil_causas.metadata.json",
+   "titulo": "¿De qué mueren los bebés antes de cumplir un año?",
+   "descripcion": "Muertes de menores de un año por grupo de causa y provincia, 2022 a 2024",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-causas-infantiles",
+   "fuente": "DEIS, Ministerio de Salud, defunciones por causa y nacidos vivos, e INDEC, Censo 2022.",
+   "organismos": [
+    "DEIS (Dirección de Estadísticas e Información en Salud)",
+    "INDEC (Instituto Nacional de Estadística y Censos)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Las 24 jurisdicciones y el total del país",
+   "periodo": "",
+   "anio_desde": 2022,
+   "anio_hasta": 2024,
+   "filas": 25,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "25 códigos"
+    },
+    {
+     "nombre": "perinatales",
+     "tipo": "Número",
+     "valores": "41,7 a 68,7"
+    },
+    {
+     "nombre": "malformaciones",
+     "tipo": "Número",
+     "valores": "17,8 a 40,6"
+    },
+    {
+     "nombre": "respiratorias",
+     "tipo": "Número",
+     "valores": "1,1 a 12,6"
+    },
+    {
+     "nombre": "infecciosas",
+     "tipo": "Número",
+     "valores": "0 a 6,5"
+    },
+    {
+     "nombre": "externas",
+     "tipo": "Número",
+     "valores": "0 a 8,3"
+    },
+    {
+     "nombre": "mal_definidas",
+     "tipo": "Número",
+     "valores": "0 a 9,6"
+    },
+    {
+     "nombre": "otras",
+     "tipo": "Número",
+     "valores": "0 a 8,4"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "25 valores distintos"
+    },
+    {
+     "nombre": "tasa",
+     "tipo": "Número",
+     "valores": "5,5 a 13"
+    },
+    {
+     "nombre": "muertes",
+     "tipo": "Número",
+     "valores": "25 a 11.364"
+    },
+    {
+     "nombre": "tasa_perinatales",
+     "tipo": "Número",
+     "valores": "2,99 a 8,23"
+    },
+    {
+     "nombre": "tasa_malformaciones",
+     "tipo": "Número",
+     "valores": "1,14 a 3,02"
+    },
+    {
+     "nombre": "tasa_respiratorias",
+     "tipo": "Número",
+     "valores": "0,09 a 1,11"
+    },
+    {
+     "nombre": "tasa_infecciosas",
+     "tipo": "Número",
+     "valores": "0 a 0,62"
+    },
+    {
+     "nombre": "tasa_externas",
+     "tipo": "Número",
+     "valores": "0 a 0,62"
+    },
+    {
+     "nombre": "tasa_mal_definidas",
+     "tipo": "Número",
+     "valores": "0 a 0,72"
+    },
+    {
+     "nombre": "tasa_otras",
+     "tipo": "Número",
+     "valores": "0 a 0,89"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+     "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+     "organismo": "DEIS",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-07",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+    },
+    {
+     "archivo": "datos/crudo/deis_nacidos_AAAA.csv",
+     "nombre": "Nacidos vivos por provincia de residencia (un archivo por año)",
+     "organismo": "DEIS",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-05",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+    },
+    {
+     "archivo": "datos/manual/nse_censo2022_provincias.csv",
+     "nombre": "Censo 2022: nivel socioeconómico por provincia (NBI, cobertura de salud, educación, cloacas)",
+     "organismo": "INDEC",
+     "armado": "2026-09-30"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿De qué mueren los bebés antes de cumplir un año? Con datos de DEIS, Ministerio de Salud, defunciones por causa y nacidos vivos, e INDEC, Censo 2022. https://datina.com.ar/salud#f-causas-infantiles. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "transito_provincias",
+   "csv": "https://datina.com.ar/datos/transito_provincias.csv",
+   "metadatos": "https://datina.com.ar/datos/transito_provincias.metadata.json",
+   "titulo": "¿Dónde mueren más personas en el tránsito?",
+   "descripcion": "Muertes en siniestros viales por año cada 100.000 habitantes por provincia, promedio de 2023 a 2025, y muertes en el país por año desde 2000",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-transito",
+   "fuente": "Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022.",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)",
+    "SNIC (Sistema Nacional de Información Criminal)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Las 24 jurisdicciones y el total del país",
+   "periodo": "",
+   "anio_desde": 2000,
+   "anio_hasta": 2025,
+   "filas": 25,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "25 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "25 valores distintos"
+    },
+    {
+     "nombre": "muertes_2023",
+     "tipo": "Número",
+     "valores": "6 a 3.956"
+    },
+    {
+     "nombre": "muertes_2024",
+     "tipo": "Número",
+     "valores": "6 a 3.555"
+    },
+    {
+     "nombre": "muertes_2025",
+     "tipo": "Número",
+     "valores": "10 a 3.583"
+    },
+    {
+     "nombre": "muertes_por_anio",
+     "tipo": "Número",
+     "valores": "7,33 a 3.698"
+    },
+    {
+     "nombre": "cada_100000",
+     "tipo": "Número",
+     "valores": "3,28 a 16,61"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/snic_provincias.csv",
+     "nombre": "Estadísticas criminales por provincia y año",
+     "organismo": "SNIC",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-05",
+     "estado": "ok",
+     "url": "https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-provincias.csv"
+    },
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-05",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Dónde mueren más personas en el tránsito? Con datos de Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022. https://datina.com.ar/salud#f-transito. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "transito_pais",
+   "csv": "https://datina.com.ar/datos/transito_pais.csv",
+   "metadatos": "https://datina.com.ar/datos/transito_pais.metadata.json",
+   "titulo": "¿Dónde mueren más personas en el tránsito?",
+   "descripcion": "Muertes en siniestros viales por año cada 100.000 habitantes por provincia, promedio de 2023 a 2025, y muertes en el país por año desde 2000",
+   "seccion": "Salud",
+   "ficha": "https://datina.com.ar/salud#f-transito",
+   "fuente": "Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022.",
+   "organismos": [
+    "SNIC (Sistema Nacional de Información Criminal)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2000 a 2025",
+   "anio_desde": 2000,
+   "anio_hasta": 2025,
+   "filas": 26,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2000 a 2025"
+    },
+    {
+     "nombre": "muertes",
+     "tipo": "Número",
+     "valores": "2.983 a 4.803"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/snic_pais.csv",
+     "nombre": "Estadísticas criminales del país por año",
+     "organismo": "SNIC",
+     "descargado": "2026-12-05",
+     "ultimo_intento": "2026-12-05",
+     "estado": "ok",
+     "url": "https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-pais.csv"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Dónde mueren más personas en el tránsito? Con datos de Ministerio de Seguridad Nacional, Sistema Nacional de Información Criminal (SNIC), e INDEC, proyecciones de población 2022 a 2040, base Censo 2022. https://datina.com.ar/salud#f-transito. Consultado el día de la consulta."
   },
   {
    "tabla": "muertes_violentas",

@@ -232,6 +232,20 @@
   Cache-Control: public, max-age=31536000, immutable
 /datos/maddison_fuentes.json
   Cache-Control: public, max-age=31536000, immutable
+/datos/causas_muerte_ranking.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/causas_muerte_serie.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/causas_muerte_edades.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/causas_poco_precisas_provincias.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/causas_poco_precisas_pais.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/defunciones_1914.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/mortalidad_historica.json
+  Cache-Control: public, max-age=31536000, immutable
 /consulta-ia.js
   Cache-Control: public, max-age=31536000, immutable
 /datos/mesas/*

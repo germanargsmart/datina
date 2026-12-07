@@ -11,7 +11,10 @@
     "tablaDatos": "62bab986",
     "textoCenso": "f7ad3d3b",
     "CM_FRASE": "cba06710",
-    "dgJuntas": "59861a6e"
+    "dgJuntas": "59861a6e",
+    "dmMin": "2ea24804",
+    "dmRanking": "51b5dc34",
+    "dmEdades": "8ea686de"
   },
   "comun": {
     "CLAVE.f-empleo": "3bcbe71b",
@@ -80,6 +83,9 @@
     "CLAVE.f-mortalidad": "f5e1fa3c",
     "CLAVE.f-transito": "b08f237f",
     "CLAVE.f-causas-muerte": "1f244cb4",
+    "CLAVE.f-causas-ranking": "69eea563",
+    "CLAVE.f-defunciones-siglo": "1d4122be",
+    "CLAVE.f-poco-precisas": "f86dc0f2",
     "CLAVE.f-cobertura": "7da255e7",
     "CLAVE.f-dengue": "5fd196e9",
     "CLAVE.f-vacunas": "1958e28d",
@@ -298,13 +304,13 @@
     "TX.extranjeros": "68eb8e31"
   },
   "salud": {
-    "parte": "324c1089",
+    "parte": "d0c52230",
     "LEAD.distancia-hospital": "377daa76",
     "LEAD.hospitales": "df8f35e7",
     "LEAD.medicos": "a95992e5",
     "TX.transito": "cea4343c",
     "TX.transito-serie": "57125dd9",
-    "TX.causas-muerte": "1fb6cfd2",
+    "TX.causas-muerte": "194c415a",
     "TX.suicidio": "6d3914e9",
     "TX.suicidio-prov": "db64198a",
     "TX.edad": "ba455170",
@@ -316,7 +322,14 @@
     "TX.vacunas-2": "8ddadc30",
     "TX.vacunas-serie": "cd4d53b0",
     "TX.esperanza": "e8a2e221",
-    "TX.cobertura": "445b0fdc"
+    "TX.cobertura": "445b0fdc",
+    "TX.causas-ranking": "b702ae54",
+    "TX.causas-historia": "a527d0d4",
+    "TX.causas-historia-pct": "2e795ae6",
+    "TX.defunciones-siglo": "50ba114f",
+    "TX.causas-edad": "d92dc431",
+    "TX.poco-precisas": "75034d4b",
+    "TX.poco-precisas-serie": "8a975d27"
   },
   "educacion": {
     "parte": "32ae3bf3",

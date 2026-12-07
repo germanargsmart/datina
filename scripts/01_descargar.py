@@ -520,9 +520,19 @@ FUENTES.update({
     "exportaciones_provincias.xls": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_grubros_1993_2025.xls",
     # Personas nacidas en otro país identificadas por el RENAPER, por provincia de residencia
     "renaper_extranjeros.csv": "https://datosabiertos.renaper.gob.ar/poblacion_extranjera_identificada_provincia_junio_206.csv",
-    # Defunciones por causa (CIE-10, 3 caracteres), provincia, sexo y edad, y nacidos vivos por provincia (DEIS, Ministerio de Salud)
+    # Defunciones por causa (CIE-10, 3 caracteres), provincia, sexo y edad, y nacidos vivos por provincia (DEIS, Ministerio de Salud).
+    # Desde el 7 de diciembre de 2026 (capítulo "De qué se muere" de Salud, pedido del autor) las defunciones desde 2005, el primer año que
+    # publica la DEIS: de 2005 a 2014 vienen con coma y en Latin-1, después con punto y coma (deis_csv() de 02 lee las dos formas)
     **{f"deis_defunciones_{a}.csv": "https://www.argentina.gob.ar/sites/default/files/2021/03/" + f for a, f in
-       [(2022, "defweb22_0.csv"), (2023, "defweb23.csv"), (2024, "datos_sobre_defunciones_2024.csv")]},
+       [(a, f"defweb{a % 100:02d}.csv") for a in range(2005, 2020)] +
+       [(2020, "defweb20_0.csv"), (2021, "defweb21_0.csv"), (2022, "defweb22_0.csv"), (2023, "defweb23.csv"),
+        (2024, "datos_sobre_defunciones_2024.csv")]},
+    # Total de defunciones por año y jurisdicción de ocurrencia desde 1914, sin causa (DEIS, serie histórica, 7 de diciembre de 2026).
+    # De 1971 a 1974 vienen en cero: faltan. El nombre del archivo lleva el último año, por eso se busca en el catálogo
+    "deis_defunciones_1914.csv": ckan_csv(
+        "https://datos.salud.gob.ar", "serie-historica-de-defunciones-ocurridas-en-argentina-por-jurisdiccion",
+        "https://datos.salud.gob.ar/dataset/76ce7d19-921d-4d17-bb20-73c1fe55f07e/resource/a4d3c1c7-63c3-4ad6-91e7-ffef6198c8c0/"
+        "download/serie-historica-ocurrida-argentina-jurisdiccion-1914-2023.csv"),
     **{f"deis_nacidos_{a}.csv": "https://www.argentina.gob.ar/sites/default/files/2021/03/" + f for a, f in
        [(2012, "nacweb12.csv"), (2013, "nacweb13.csv"), (2014, "nacweb14.csv"), (2015, "nacweb15.csv"), (2016, "nacweb16.csv"),
         (2017, "nacweb17.csv"), (2018, "nacweb18.csv"), (2019, "nacweb19.csv"), (2020, "nacweb20_0.csv"), (2021, "nacweb21_0.csv"),
@@ -609,6 +619,8 @@ VALIDA.update({
     "aif_provincias.xlsx": lambda b: b[:2] == b"PK",
     "indec_proyecciones_provincias.csv": lambda b: b"Jurisdiccion" in b[:40],
     **{f"deis_{t}_{a}.csv": (lambda b: b"PROVRES" in b[:20]) for t in ["defunciones", "nacidos"] for a in [2022, 2023, 2024]},
+    **{f"deis_defunciones_{a}.csv": (lambda b: b"PROVRES" in b[:20]) for a in range(2005, 2022)},
+    "deis_defunciones_1914.csv": lambda b: b"republica_argentina" in b[:120],
     # dengue: el encabezado de cada archivo es distinto (y los de 2019 a 2021 son Excel), pero todos nombran el evento
     **{f"salud_dengue_{_dg_a}.{_dg_x}": ((lambda b: b[:2] == b"PK") if _dg_x == "xlsx" else (lambda b: b"evento" in b.split(b"\n", 1)[0].lower()))
        for _dg_a, _dg_x in [(2018, "csv"), (2019, "xlsx"), (2020, "xlsx"), (2021, "xlsx"), (2022, "csv"), (2023, "csv"), (2024, "csv"), (2025, "csv")]},
