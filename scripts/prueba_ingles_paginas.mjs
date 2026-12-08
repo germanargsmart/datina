@@ -209,6 +209,8 @@ for (const pid of PAGS) {
     w.forEach(x => x.length > 2 && lugares.add(x));
     SIGLAS.add(w.map(x => x[0]).join(""));
   });
+  // y el nombre corto de la línea de tiempo, en los gráficos angostos (corto en scripts/partes/politica.js)
+  if (pid === "politica") lugares.add("Fernández de K.");
   // los países que se escriben igual en los dos idiomas ("Paraguay", "Chile"), de "valores" de textos.json
   // (no las letras sueltas, como los códigos de los sectores: "B" borraría la letra de "By")
   Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && k.length > 1 && lugares.add(k));
