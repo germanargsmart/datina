@@ -74,7 +74,7 @@ EN.anotar("TX", () => {
       `from the previous 12.`,
     hipotecas: (CN.hip_var != null ? `Adjusted for inflation, new UVA mortgage loans in ${per(CN.hip_mes)} were ${pct(Math.abs(CN.hip_var))} ` +
       `${CN.hip_var < 0 ? "lower" : "higher"} than in the same month a year earlier. ` : "") +
-      `The average rate was ${n1(CN.hip_tasa)}% a year plus the UVA adjustment. The month with the most lending was ${per(CN.hip_max_mes)}, with ` +
+      `The average rate was ${pct(CN.hip_tasa)} a year plus the UVA adjustment. The month with the most lending was ${per(CN.hip_max_mes)}, with ` +
       `${n0(CN.hip_max)} billion in ${per(CN.hip_mes)} pesos. In all of ${CN.hip_anio}, lending totaled ${n0(CN.hip_anual)} billion` + (CN.hip_anual_max_anio !== CN.hip_anio
         ? `. The year with the most lending was ${CN.hip_anual_max_anio}, with ${n0(CN.hip_anual_max)} billion, and the year with the least, ` +
           `${CN.hip_anual_min_anio}, with ${n0(CN.hip_anual_min)} billion.`

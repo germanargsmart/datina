@@ -109,16 +109,16 @@
    "nombre": "Valorización de la canasta de crianza (Catálogo API-INDEC)",
    "organismo": "INDEC",
    "descargado": "2026-11-23",
-   "ultimo_intento": "2026-11-23",
-   "estado": "ok",
+   "ultimo_intento": "2026-12-05",
+   "estado": "error: ipi_manufacturero: <urlopen error timed out> | ipi_minero: <urlopen error timed out> | proyecciones_poblacion_jurisdiccion_2022_2040: <urlopen error timed out> | comercio_exterior_importacion_bienes: <urlopen error timed out> | comercio_exterior_nomenclaturas: <urlopen error timed out> | comercio_exterior_exportacion_bienes:anio_rubro_pais: <urlopen error timed out> (sí se bajaron: estimaciones_poblacion_departamento_2022_2035 (14784 filas), canasta-crianza (82 filas), comercio_exterior_exportacion_bienes (70061 filas), comercio_exterior_importacion_bienes:anio_uso_pais (26029 filas), comercio_exterior_exportacion_bienes:anio_subrubro_pais (38586 filas), comercio_exterior_importacion_bienes:anio_gce_pais (17046 filas))",
    "url": "https://api.indec.gob.ar/v1/canasta-crianza"
   },
   {
    "archivo": "datos/crudo/indec_ipc_divisiones.csv",
    "nombre": "Índice de precios al consumidor por región, división, categoría y bienes y servicios",
    "organismo": "INDEC",
-   "descargado": "2026-11-23",
-   "ultimo_intento": "2026-11-23",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-05",
    "estado": "ok",
    "url": "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv"
   }
@@ -126,5 +126,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cuánto cuesta por mes criar a un chico? Con datos de INDEC, valorización de la canasta de crianza (Catálogo API-INDEC) e índice de precios al consumidor, y Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA). https://datina.com.ar/economia#f-crianza. Consultado el día de la consulta.",
- "datos_actualizados": "23/11/2026"
+ "datos_actualizados": "05/12/2026"
 }

@@ -369,6 +369,11 @@ FUENTES = {
     # sección 10, aprobada por el autor el 28 de octubre de 2026). Es una red de instituciones y organizaciones, no un organismo
     # oficial: no hay una serie nacional que la reemplace. Cada colección nueva sale con otra dirección, que hay que cambiar acá
     "mapbiomas_provincias.zip": "https://argentina.mapbiomas.org/wp-content/uploads/sites/8/2026/09/Estadisticas_por_Provincia.zip",
+    # Inventario Nacional de Gases de Efecto Invernadero (Subsecretaría de Ambiente), aprobado por el autor el 1 de diciembre de 2026
+    # (docs/roadmap/ARGENDATA.md, lista corta 1): la serie del país desde 1990 por sector, actividad y gas, y la desagregación por jurisdicción
+    # desde 2010. El nombre del archivo lleva el último año del inventario: SIGUIENTE prueba antes el de un año más
+    "ingei_pais.xlsx": "https://inventariogei.ambiente.gob.ar/files/inventario-nacional-gei-emisiones_hasta_2022.xlsx",
+    "ingei_provincias.xlsx": "https://inventariogei.ambiente.gob.ar/files/desagregacion-provincial_hasta_2022.xlsx",
     # Nombres mas frecuentes por provincia, anio y sexo (RENAPER)
     "renaper_nombres_frecuentes.csv": "https://datosabiertos.renaper.gob.ar/nombres_propios_frecuentes_anio_sexo_provincia_2012_2024.csv",
     # Glaciares por provincia (Inventario Nacional de Glaciares) y anomalia de temperatura desde 1961 (SMN), via CIAM
@@ -515,9 +520,19 @@ FUENTES.update({
     "exportaciones_provincias.xls": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_grubros_1993_2025.xls",
     # Personas nacidas en otro país identificadas por el RENAPER, por provincia de residencia
     "renaper_extranjeros.csv": "https://datosabiertos.renaper.gob.ar/poblacion_extranjera_identificada_provincia_junio_206.csv",
-    # Defunciones por causa (CIE-10, 3 caracteres), provincia, sexo y edad, y nacidos vivos por provincia (DEIS, Ministerio de Salud)
+    # Defunciones por causa (CIE-10, 3 caracteres), provincia, sexo y edad, y nacidos vivos por provincia (DEIS, Ministerio de Salud).
+    # Desde el 7 de diciembre de 2026 (capítulo "De qué se muere" de Salud, pedido del autor) las defunciones desde 2005, el primer año que
+    # publica la DEIS: de 2005 a 2014 vienen con coma y en Latin-1, después con punto y coma (deis_csv() de 02 lee las dos formas)
     **{f"deis_defunciones_{a}.csv": "https://www.argentina.gob.ar/sites/default/files/2021/03/" + f for a, f in
-       [(2022, "defweb22_0.csv"), (2023, "defweb23.csv"), (2024, "datos_sobre_defunciones_2024.csv")]},
+       [(a, f"defweb{a % 100:02d}.csv") for a in range(2005, 2020)] +
+       [(2020, "defweb20_0.csv"), (2021, "defweb21_0.csv"), (2022, "defweb22_0.csv"), (2023, "defweb23.csv"),
+        (2024, "datos_sobre_defunciones_2024.csv")]},
+    # Total de defunciones por año y jurisdicción de ocurrencia desde 1914, sin causa (DEIS, serie histórica, 7 de diciembre de 2026).
+    # De 1971 a 1974 vienen en cero: faltan. El nombre del archivo lleva el último año, por eso se busca en el catálogo
+    "deis_defunciones_1914.csv": ckan_csv(
+        "https://datos.salud.gob.ar", "serie-historica-de-defunciones-ocurridas-en-argentina-por-jurisdiccion",
+        "https://datos.salud.gob.ar/dataset/76ce7d19-921d-4d17-bb20-73c1fe55f07e/resource/a4d3c1c7-63c3-4ad6-91e7-ffef6198c8c0/"
+        "download/serie-historica-ocurrida-argentina-jurisdiccion-1914-2023.csv"),
     **{f"deis_nacidos_{a}.csv": "https://www.argentina.gob.ar/sites/default/files/2021/03/" + f for a, f in
        [(2012, "nacweb12.csv"), (2013, "nacweb13.csv"), (2014, "nacweb14.csv"), (2015, "nacweb15.csv"), (2016, "nacweb16.csv"),
         (2017, "nacweb17.csv"), (2018, "nacweb18.csv"), (2019, "nacweb19.csv"), (2020, "nacweb20_0.csv"), (2021, "nacweb21_0.csv"),
@@ -579,6 +594,8 @@ VALIDA = {
     "educ_escolarizacion.zip": lambda b: b[:2] == b"PK",
     "educ_abandono.zip": lambda b: b[:2] == b"PK",
     "mapbiomas_provincias.zip": lambda b: b[:2] == b"PK",
+    "ingei_pais.xlsx": lambda b: b[:2] == b"PK",
+    "ingei_provincias.xlsx": lambda b: b[:2] == b"PK",
     "educ_repitencia.zip": lambda b: b[:2] == b"PK",
     "pisa_owid.csv": lambda b: b.startswith(b"entity,"),
     "dnrpa_autos_nuevos.csv": lambda b: b"inscripcion" in b[:200],
@@ -602,6 +619,8 @@ VALIDA.update({
     "aif_provincias.xlsx": lambda b: b[:2] == b"PK",
     "indec_proyecciones_provincias.csv": lambda b: b"Jurisdiccion" in b[:40],
     **{f"deis_{t}_{a}.csv": (lambda b: b"PROVRES" in b[:20]) for t in ["defunciones", "nacidos"] for a in [2022, 2023, 2024]},
+    **{f"deis_defunciones_{a}.csv": (lambda b: b"PROVRES" in b[:20]) for a in range(2005, 2022)},
+    "deis_defunciones_1914.csv": lambda b: b"republica_argentina" in b[:120],
     # dengue: el encabezado de cada archivo es distinto (y los de 2019 a 2021 son Excel), pero todos nombran el evento
     **{f"salud_dengue_{_dg_a}.{_dg_x}": ((lambda b: b[:2] == b"PK") if _dg_x == "xlsx" else (lambda b: b"evento" in b.split(b"\n", 1)[0].lower()))
        for _dg_a, _dg_x in [(2018, "csv"), (2019, "xlsx"), (2020, "xlsx"), (2021, "xlsx"), (2022, "csv"), (2023, "csv"), (2024, "csv"), (2025, "csv")]},
@@ -736,6 +755,8 @@ def sspmi_buscar(nombre):
 SIGUIENTE = {
     "snic_sat_suicidios.csv": ("2017-2024", "2017-{}"),
     "renaper_nombres_frecuentes.csv": ("2012_2024", "2012_{}"),
+    "ingei_pais.xlsx": ("hasta_2022", "hasta_{}"),
+    "ingei_provincias.xlsx": ("hasta_2022", "hasta_{}"),
 }
 
 
@@ -1921,6 +1942,67 @@ def eia_brent():
     return url
 
 
+def riesgo_pais():
+    """Riesgo país de la Argentina, el spread del índice EMBIG de JP Morgan en puntos básicos sobre los bonos del Tesoro de los Estados Unidos
+    (4 de diciembre de 2026, decisión del autor: "Perú + ArgentinaDatos"). El índice es de JP Morgan y no tiene serie oficial abierta: se baja
+    de dos republicadores y cada uno queda en su archivo, tal como llega.
+    - riesgo_pais_bcrp.csv: la serie diaria del Banco Central de Reserva del Perú (API pública, código PD04710XD), desde el 2 de enero de 1998. Es
+      la fuente institucional y atrasa unos meses. Solo acepta un User-Agent genérico (Mozilla/5.0): con otro contesta 403.
+    - riesgo_pais_argentinadatos.csv: la API comunitaria ArgentinaDatos, que llega hasta el último día. Es la serie rellenada (trae sábados,
+      domingos y feriados): se descartan los fines de semana. 02 usa esta solo después del último día del BCRP.
+    Cada fuente se baja por su lado. Si una falla, queda su archivo anterior y la función avisa con un error, pero la otra ya se guardó."""
+    import json as _json
+    hoy = datetime.date.today()
+    errores = []
+
+    def _bcrp():
+        meses = {"Ene": 1, "Feb": 2, "Mar": 3, "Abr": 4, "May": 5, "Jun": 6, "Jul": 7, "Ago": 8, "Set": 9, "Sep": 9, "Oct": 10, "Nov": 11, "Dic": 12}
+        url = f"https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04710XD/json/1998-01-01/{hoy.isoformat()}"
+        abridor = urllib.request.build_opener()
+        abridor.addheaders = [("User-Agent", "Mozilla/5.0")]
+        with abridor.open(url, timeout=120) as r:
+            j = _json.loads(r.read().decode("utf-8", "replace"))
+        filas = []
+        for p in j["periods"]:
+            v = str(p["values"][0]).strip()
+            if v in ("", "n.d.", "None"):
+                continue
+            d, m, a = p["name"].split(".")
+            a = int(a)
+            filas.append((datetime.date(2000 + a if a < 50 else 1900 + a, meses[m], int(d)).isoformat(), float(v)))
+        filas.sort()
+        if len(filas) < 5000 or filas[0][0] > "1998-01-10" or len({f for f, _ in filas}) != len(filas):
+            raise ValueError(f"la serie del BCRP vino incompleta o repetida ({len(filas)} datos desde {filas[0][0] if filas else '-'})")
+        if filas[-1][0] < (hoy - datetime.timedelta(days=400)).isoformat():
+            raise ValueError(f"la serie del BCRP quedó vieja: llega hasta {filas[-1][0]}")
+        with open(CRUDO / "riesgo_pais_bcrp.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["fecha", "spread_pb"])
+            w.writerows(filas)
+
+    def _argentinadatos():
+        url = "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais"
+        j = _json.loads(leer(url, 120).decode("utf-8", "replace"))
+        filas = sorted({(x["fecha"], float(x["valor"])) for x in j if datetime.date.fromisoformat(x["fecha"]).weekday() < 5})
+        if len(filas) < 5000 or filas[0][0] > "1999-02-01" or len({f for f, _ in filas}) != len(filas):
+            raise ValueError(f"la serie de ArgentinaDatos vino incompleta o repetida ({len(filas)} datos)")
+        if filas[-1][0] < (hoy - datetime.timedelta(days=45)).isoformat():
+            raise ValueError(f"la serie de ArgentinaDatos quedó vieja: llega hasta {filas[-1][0]}")
+        with open(CRUDO / "riesgo_pais_argentinadatos.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["fecha", "spread_pb"])
+            w.writerows(filas)
+
+    for nombre, f in (("BCRP", _bcrp), ("ArgentinaDatos", _argentinadatos)):
+        try:
+            f()
+        except Exception as e:
+            errores.append(f"{nombre}: {e}")
+    if errores:
+        raise ValueError("; ".join(errores))
+    return "estadisticas.bcrp.gob.pe (PD04710XD) y api.argentinadatos.com"
+
+
 def tipo_cambio_real():
     """Índice de tipo de cambio real multilateral del BCRA (base 17 de diciembre de 2015 = 100), promedio de cada mes desde 1997 (etapa 22).
     La planilla trae los valores de cada día y los promedios de cada mes de todos los índices bilaterales y pesa unos 4 MB: se guardan solo el
@@ -2846,6 +2928,7 @@ TIPOS_SOCIEDAD = {"SOCIEDAD DE RESPONSABILIDAD LIMITADA", "SOCIEDAD POR ACCION S
 SOLO_FUNCIONES = {"jus_sociedades_resumen.csv": sociedades, "eph_poblacion_aglomerados.csv": eph_poblacion_sola,
                   "eph_informalidad.csv": eph_informalidad_sola,
                   "enre_cuadros.json.gz": enre_tarifas,
+                  "riesgo_pais_bcrp.csv": riesgo_pais, "riesgo_pais_argentinadatos.csv": riesgo_pais,
                   "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo}
 # las tablas de la API del INDEC (2 de noviembre de 2026, scripts/indec_api.py y docs/deploy/INDEC_API.md), una por una
 SOLO_FUNCIONES.update({indec_api.archivo(t): (lambda t=t: indec_api.bajar(CRUDO, [t])) for t in indec_api.TABLAS})
@@ -2919,6 +3002,7 @@ ARCHIVOS_DEL_REGISTRO = {
     "precios de los combustibles por estación (Res. 1104/2004)": ["se_precios_combustibles.csv"],
     "demanda eléctrica por provincia y tipo de usuario (CAMMESA)": ["cammesa_demanda_provincias.csv"],
     "tipo de cambio real multilateral (BCRA)": ["bcra_itcrm.csv"],
+    "riesgo_pais_bcrp.csv": ["riesgo_pais_argentinadatos.csv"],
     "remuneraciones por provincia (OEDE)": ["oede_remuneraciones_provincias.csv"],
     "salario docente por provincia (CECE)": ["cgecse_salario_docente.csv"],
     "inversión educativa por provincia (CECE)": ["cgecse_inversion_educativa.csv"],
@@ -2974,6 +3058,7 @@ for _nombre, _f in [("votaciones nominales", votaciones), ("exportaciones por se
                     ("series del sector externo (API de Series de Tiempo)", series_sector_externo),
                     ("estadísticas monetarias y reservas (API del BCRA)", bcra_monetarias),
                     ("planilla de reservas internacionales y liquidez (BCRA)", bcra_planilla_reservas),
+                    ("riesgo_pais_bcrp.csv", riesgo_pais),
                     ("índices de la Universidad Torcuato Di Tella", utdt_series),
                     ("sociedades constituidas por año y provincia (Registro Nacional de Sociedades)", sociedades),
                     ("calendario de difusión (INDEC)", indec_calendario),

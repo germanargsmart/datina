@@ -74,6 +74,44 @@ const L = TXP.salud = {
   vcProv: fp => `En ${fp.territorio}, la primera dosis llegó al ${pct(fp.dosis1)} de los chicos de un año y la segunda, al ${pct(fp.dosis2)} ` +
     `de los que entraban a la escuela, en ${VC.anio}. `,
   vcTip: d => `<b>${d.territorio}</b><br>Primera dosis: ${pct(d.dosis1)}<br>Segunda dosis: ${pct(d.dosis2)}`,
+  // el capítulo "De qué se muere" (7 de diciembre de 2026): las opciones de los selectores, como vienen en la tabla del ranking (en inglés,
+  // el texto de cada opción sale de "valores", como el selector de causas de f-causas-muerte, porque se llenan antes de que llegue el inglés)
+  crSexos: ["Todos", "Varones", "Mujeres"],
+  crEdades: ["Todas las edades", "Menores de 15", "De 15 a 34", "De 35 a 64", "De 65 a 79", "80 y más"],
+  // quiénes murieron, para el texto del ranking: "mujeres de 65 a 79 años"
+  crQuien: (s, e) => ({"Todos": "personas", "Varones": "varones", "Mujeres": "mujeres"}[s]) +
+    (e === "Todas las edades" ? "" : e === "Menores de 15" ? " menores de 15 años" : e === "80 y más" ? " de 80 años y más" : ` ${e.toLowerCase()} años`),
+  // el texto del ranking de otro sexo u otra edad (el de todos y todas las edades es TX["causas-ranking"], con la misma función)
+  crTexto: (tot, quien, top, poco) => dmRanking(tot, quien, top, poco),
+  // los nombres largos de la lista, más cortos en las barras (el completo, en el cuadro y en la tabla)
+  crCorto: l => ({"Infarto y otras enfermedades isquémicas del corazón": "Infarto y otras isquémicas",
+    "Causas externas: accidentes, agresiones y lesiones intencionales": "Causas externas", "EPOC, asma y otras enfermedades crónicas de los pulmones": "EPOC, asma y otras crónicas",
+    "Infecciones urinarias y otras de las vías urinarias": "Infecciones urinarias", "Cirrosis y otras enfermedades del hígado": "Cirrosis y otras del hígado",
+    "Enfermedades de las válvulas del corazón": "Válvulas del corazón", "Causas del embarazo, el parto y el puerperio": "Embarazo, parto y puerperio",
+    "Afecciones del período perinatal": "Afecciones perinatales", "Cáncer de vesícula y vías biliares": "Cáncer de vesícula",
+    "Causas poco precisas": "Poco precisas, sin puesto"})[l] || l,
+  crTip: (d, todos) => `<b>${d.causa}</b><br>${pct(d.pct)} de las muertes<br>${n0(d.muertes)} muertes<br>${n1(d.cada_100000)} cada 100.000 ` +
+    (todos ? "habitantes" : "personas de ese sexo y esa edad"),
+  // las columnas de "Ver tabla" del ranking
+  crCols: ["puesto", "causa", "muertes", "% de las muertes", "cada 100.000 habitantes"],
+  // los grupos de causas de la serie desde 1979 y de las edades
+  grupo: {circulatorias: "Corazón y circulación", tumores: "Tumores", respiratorias: "Respiratorias", infecciosas: "Infecciosas", covid: "COVID-19",
+    externas: "Causas externas", mal_definidas: "Mal definidas", perinatales_malformaciones: "Perinatales y malformaciones", otras: "Otras causas"},
+  // el nombre que no entra a la derecha del gráfico en el celular
+  grupoCorto: {circulatorias: "Corazón"},
+  chUnidad: "cada 100.000 habitantes", chCie: "Desde acá, CIE-10", chCieCorto: "CIE-10",
+  dsMuertes: "Muertes",
+  // "De 20 a 24" en las barras de las edades
+  ceEdad: e => e,
+  // las causas poco precisas
+  // (a la derecha del gráfico va el nombre corto: el completo está en el cuadro de arriba)
+  ppTodas: "Todas las poco precisas", ppTodasCorto: "Todas", ppCardiaca: "Insuficiencia cardíaca", ppCardiacaCorto: "Cardíaca", ppMal: "Mal definidas", ppSepsis: "Sepsis",
+  ppProv: fp => ` En ${fp.territorio}, el ${pct(fp.pct_poco_precisas)}.`,
+  ppTip: d => `<b>${d.territorio}</b><br>${pct(d.pct_poco_precisas)} de las muertes con una causa poco precisa (${n0(d.poco_precisas)} de ` +
+    `${n0(d.muertes)})<br>${pct(d.pct_mal_definidas)} con una causa mal definida`,
+  ppColsProv: ["codigo_indec", "territorio", "muertes", "con causa poco precisa", "% poco precisas", "% mal definidas"],
+  ppColsPais: ["año", "muertes", "con causa poco precisa", "% poco precisas", "% mal definidas", "% insuficiencia cardíaca",
+    "% insuficiencia respiratoria", "% sepsis", "% paro cardíaco"],
 };
 textosParte({
   "causas-nota": `Porcentaje de las muertes de menores de un año de cada provincia según el grupo de causa (capítulos de la CIE-10), sumando ${R.mi_causas.anios[0]} a ${R.mi_causas.anios[1]} porque en las provincias chicas hay pocas muertes por año. Las provincias están ordenadas por su tasa de mortalidad infantil del período, de mayor a menor. ` +
@@ -117,6 +155,48 @@ textosParte({
     `vacuna a chicos de otras provincias o la población estimada se queda corta. La Organización Panamericana de la Salud recomienda llegar al 95% de los chicos para ` +
     `frenar el sarampión. El archivo no trae el total del país: la evolución muestra la mediana de las 24 jurisdicciones, la que tiene tantas por encima como por debajo.`,
   "esperanza-nota": `Años que viviría en promedio una persona nacida en ${nv.ev_anio} si se mantuvieran las tasas de mortalidad por edad de ese año. El círculo claro marca a los varones y el lleno a las mujeres. El INDEC publica tablas para 2020, 2021 y 2022, y las de 2020 y 2021 reflejan la mortalidad de la pandemia de COVID-19. La línea punteada violeta marca el promedio simple de los países de la OCDE en ${OC.esperanza_vida.anio}, para ambos sexos, según el Banco Mundial.`,
+  // el capítulo "De qué se muere" (7 de diciembre de 2026)
+  "causas-ranking-nota": `Causa básica de las muertes registradas en el país en ${DM.ult}, agrupada en una lista de causas que no se superponen, adaptada de ` +
+    `la que propone la Organización Panamericana de la Salud (Lineamientos básicos para el análisis de la mortalidad, 2017) y del método de Becker y ` +
+    `otros (Boletín de la Organización Mundial de la Salud, 2006). No tienen puesto los rubros que juntan enfermedades distintas (otras causas, el ` +
+    `${pct(DM.otras_pct)} de las muertes en ${DM.ult}) ni las causas poco precisas: los síntomas y estados mal definidos, incluida la causa ` +
+    `desconocida (códigos R00 a R99 de la CIE-10), el paro cardíaco (I46), la insuficiencia cardíaca (I50), las complicaciones y descripciones mal ` +
+    `definidas de enfermedad cardíaca (I51), la insuficiencia respiratoria (J96) y la sepsis (A40 y A41). Las causas externas van juntas: accidentes, agresiones, lesiones ` +
+    `intencionales y las de intención no determinada. La tabla trae las muertes y la tasa cada 100.000 habitantes de cada sexo y edad, con la ` +
+    `población que proyecta el INDEC para ${DM.ult}.`,
+  "causas-historia-nota": `Tasa ajustada por edad con el método directo: la tasa de cada grupo de edad de cada año se pondera con la población ` +
+    `del país de ${DM.anio_std}, así los años se comparan como si la población tuviera siempre las mismas edades. Los grupos de edad llegan hasta ` +
+    `75 años y más, el último que la Argentina informó a la OMS en todos los años, y las tasas de los grupos de causas suman la de todas las ` +
+    `causas. De ${DM.desde} a 2004 los datos son de la Base de Mortalidad de la Organización Mundial de la Salud, con lo que la DEIS le informa, ` +
+    `y desde ${DM.deis_desde}, de la DEIS: en los años que comparten, el total difiere menos de 1%. Hasta 1996 las causas se clasifican con la ` +
+    `CIE-9 y desde ${DM.cie10_desde}, con la CIE-10, y ese año los grupos cambian en parte por el cambio de clasificación: entre 1996 y ` +
+    `${DM.cie10_desde}, las enfermedades del corazón y la circulación pasaron del ${pct(DM.corte.circulatorias.antes)} al ` +
+    `${pct(DM.corte.circulatorias.despues)} de las muertes, las respiratorias del ${pct(DM.corte.respiratorias.antes)} al ` +
+    `${pct(DM.corte.respiratorias.despues)} y las mal definidas del ${pct(DM.corte.mal_definidas.antes)} al ${pct(DM.corte.mal_definidas.despues)}, ` +
+    `y los tumores (${pct(DM.corte.tumores.antes)} y ${pct(DM.corte.tumores.despues)}) casi no cambiaron. La COVID-19 tiene código propio desde ` +
+    `2020. Otras causas reúne la diabetes y las demás endocrinas, las digestivas y el resto. Población: estimaciones del INDEC con base en el ` +
+    `Censo 2001 de ${DM.desde} a 2009 (por sexo y edad cada cinco años, y los años del medio interpolados por Datina), con base en el Censo 2010 ` +
+    `de 2010 a 2021 y con base en el Censo 2022 desde 2022: cada cambio de base puede mover un poco la tasa. Parte de la suba de las ` +
+    `enfermedades respiratorias viene de cómo se completan los certificados: la neumonía sin especificar es uno de los códigos más registrados.`,
+  "defunciones-siglo-nota": `Muertes ocurridas en el país cada año, según la serie histórica de la DEIS hasta ${DM.hist_serie} y, después, ` +
+    `según las defunciones por causa de la DEIS, que dan el mismo total en los años que comparten. La serie histórica no trae datos de ` +
+    `${DM.hueco[0]} a ${DM.hueco[DM.hueco.length - 1]}, y la línea se corta. No dice de qué se murió: las causas por año empiezan en ${DM.desde}. ` +
+    `La historia larga sale de la bibliografía, con la obra y la página de cada cifra en la tabla de la bibliografía: Grushka, C. (2014), "Casi un ` +
+    `siglo y medio de mortalidad en la Argentina", Revista Latinoamericana de Población 8(15), cuadros 2 y 6, y Accinelli, M. y Müller, M., "Un ` +
+    `hecho inquietante: la evolución reciente de la mortalidad en la Argentina", Notas de Población 17, CELADE, cuadro 2. La mortalidad ajustada ` +
+    `de Grushka usa la población de 1960. El Noroeste de Accinelli y Müller reúne a Tucumán, Salta y Jujuy, y Buenos Aires, a la Capital ` +
+    `Federal y la provincia.`,
+  "causas-edad-nota": `Suma de las muertes de ${DM.tri_desde} a ${DM.ult} por grupo de causa (capítulos de la CIE-10) y edad. Las afecciones del ` +
+    `período perinatal y las malformaciones congénitas van juntas y aparte: son la mayor parte de las muertes de los menores de un año. Otras ` +
+    `causas reúne la COVID-19, la diabetes y las demás endocrinas, las digestivas y el resto. Las muertes sin edad registrada no entran. El texto ` +
+    `nombra la causa más frecuente de cada edad con la lista de la primera ficha del capítulo, que separa causas dentro de cada grupo.`,
+  "poco-precisas-nota": `Causas poco precisas: los síntomas y estados mal definidos, incluida la causa desconocida (R00 a R99 de la CIE-10), el ` +
+    `paro cardíaco (I46), la insuficiencia cardíaca (I50), las complicaciones y descripciones mal definidas de enfermedad cardíaca (I51), la insuficiencia respiratoria ` +
+    `(J96) y la sepsis (A40 y A41). Dicen cómo murió una persona, no la enfermedad que empezó el proceso, que es lo que pide el certificado de ` +
+    `defunción. La Organización Panamericana de la Salud las llama causas poco útiles, y el estudio de Carga Mundial de Enfermedad, códigos ` +
+    `basura. Esta lista es corta a propósito: con una más amplia, Macchia y González Bernaldo de Quirós (Academia Nacional de Medicina) encuentran ` +
+    `que casi la mitad de las muertes del país no tiene una causa suficientemente informativa. Por provincia de residencia, suma de los tres ` +
+    `últimos años. La serie del país empieza en ${DM.cie10_desde}, con la CIE-10, y hasta 2004 sale de la Base de Mortalidad de la OMS.`,
   "cobertura-nota": `Personas en viviendas particulares según el Censo 2022 que no tenían obra social (incluido el ` +
     `PAMI), prepaga ni un programa o plan estatal de salud: dependían solo de los hospitales y centros de salud públicos, que atienden a todas las personas. ` +
     `El INDEC no publica estos totales provinciales en un archivo propio: se suman desde los resultados por radio censal, así que pueden diferir levemente de sus cuadros.`,
@@ -134,8 +214,8 @@ function piramide(el, cfg) {
   const v = f.append("rect").attr("x", d => centro - gap - x(d.pct_varones)).attr("width", d => x(d.pct_varones)).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth())).attr("fill", css("--celeste"));
   const m = f.append("rect").attr("x", centro + gap).attr("width", d => x(d.pct_mujeres)).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth())).attr("fill", css("--sol"));
   f.append("text").attr("x", centro).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","middle").attr("class","etq-suave").text(d => d.edad.replace(" y más","+").replace("Menos de ","<"));
-  const tv = f.append("text").attr("x", d => centro - gap - x(d.pct_varones) - 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","end").attr("class","etq-suave").text(d => n1(d.pct_varones) + "%");
-  const tm = f.append("text").attr("x", d => centro + gap + x(d.pct_mujeres) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("class","etq-suave").text(d => n1(d.pct_mujeres) + "%");
+  const tv = f.append("text").attr("x", d => centro - gap - x(d.pct_varones) - 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("text-anchor","end").attr("class","etq-suave").text(d => pct(d.pct_varones));
+  const tm = f.append("text").attr("x", d => centro + gap + x(d.pct_mujeres) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("class","etq-suave").text(d => pct(d.pct_mujeres));
   if (cfg.anim) {
     v.attr("x", centro - gap).attr("width", 0).transition().delay(escalon).duration(DUR_G).ease(EASE)
       .attr("x", d => centro - gap - x(d.pct_varones)).attr("width", d => x(d.pct_varones));
@@ -291,4 +371,78 @@ TABLA_PROPIA["f-vacunas"] = () => Promise.resolve(MED.vacunas === "serie"
   ? T.vacunas_serie.map(r => ({año: r.anio, "primera dosis, mediana (%)": r.mediana_dosis1, "segunda dosis, mediana (%)": r.mediana_dosis2,
       "jurisdicciones debajo del 95%, primera dosis": r.bajo_95_dosis1, "jurisdicciones debajo del 95%, segunda dosis": r.bajo_95_dosis2}))
   : T.vacunas_provincias.map(r => ({codigo_indec: r.codigo_indec, territorio: r.territorio, "primera dosis (%)": r.dosis1, "segunda dosis (%)": r.dosis2})));
+/* El capítulo "De qué se muere" (7 de diciembre de 2026, docs/roadmap/CAUSAS_MUERTE.md): las cinco fichas nuevas. Sus tablas son diferidas
+   (03_construir_sitio.py): se bajan al dibujar. Los textos iniciales están en TX (datina.js), que escribe al elegir otra vista o la misma función */
+// el ranking: las causas de la lista de un sexo y una edad, de la más frecuente a la menos, y las poco precisas aparte, sin puesto
+const crOpcion = v => `<option value="${v}">${IDIOMA === "en" ? EN.val(v) : v}</option>`;
+$("cr-sexo").innerHTML = L.crSexos.map(crOpcion).join("");
+$("cr-edad").innerHTML = L.crEdades.map(crOpcion).join("");
+["cr-sexo", "cr-edad"].forEach(id => $(id).addEventListener("change", () => cambiarVista("causas-ranking")));
+const crFilas = () => (T.causas_muerte_ranking || []).filter(r => r.sexo === ($("cr-sexo").value || "Todos") && r.edad === ($("cr-edad").value || "Todas las edades"));
+DIB["causas-ranking"] = conTablas("causas-ranking", ["causas_muerte_ranking"], a => {
+  const s = $("cr-sexo").value || "Todos", e = $("cr-edad").value || "Todas las edades", todos = s === "Todos" && e === "Todas las edades";
+  const filas = crFilas(), top = filas.filter(r => r.puesto != null).sort((p, q) => p.puesto - q.puesto), poco = filas.find(r => r.puesto == null && /precisas/.test(r.causa));
+  $t("causas-ranking").textContent = todos ? TX["causas-ranking"] : L.crTexto(d3.sum(filas, r => r.muertes), L.crQuien(s, e), top.map(r => ({lab: r.causa, pct: r.pct})), poco ? poco.pct : 0);
+  refrescarTabla("f-causas-ranking");
+  const data = [...top.slice(0, 15), ...(poco ? [poco] : [])].map((r, i) => ({...r, codigo_indec: "c" + i, territorio: (r.puesto != null ? r.puesto + ". " : "") + L.crCorto(r.causa)}));
+  barrasH(G("causas-ranking"), {anim: a, data, k: "pct", sinOrden: true, marcar: new Set(), vf: pct, af: v => n0(v) + "%", l: 230, lAngosto: 156, nt: 4,
+    color: d => d.puesto == null ? CAUSA_COL.mal_definidas : css("--celeste"), tip: d => L.crTip(d, todos)});
+});
+TABLA_PROPIA["f-causas-ranking"] = () => cargarTabla("causas_muerte_ranking").then(() => crFilas().sort((p, q) => (p.puesto ?? 99) - (q.puesto ?? 99))
+  .map(r => Object.fromEntries(L.crCols.map((c, i) => [c, [r.puesto, r.causa, r.muertes, r.pct, r.cada_100000][i]]))));
+// la serie desde 1979: áreas apiladas por grupo de causa, en tasa ajustada por edad (que suma la de todas las causas) o en % de las muertes
+MED["causas-historia"] = "tasa";
+const CH_JUNTA = {endocrinas: "otras", digestivas: "otras"};
+const chSeries = () => [
+  {k: "circulatorias", c: css("--celeste-fuerte")}, {k: "tumores", c: css("--celeste"), ct: "--celeste-fuerte"}, {k: "respiratorias", c: css("--sol"), ct: "--sol-texto"},
+  {k: "infecciosas", c: css("--sol-fuerte"), ct: "--sol-texto"}, {k: "covid", c: css("--ink")}, {k: "externas", c: CAUSA_COL.externas},
+  {k: "mal_definidas", c: CAUSA_COL.mal_definidas, ct: "--muted"}, {k: "otras", c: CAUSA_COL.otras, ct: "--muted"}].map(s => ({...s, lab: L.grupo[s.k], corto: L.grupoCorto[s.k]}));
+DIB["causas-historia"] = conTablas("causas-historia", ["causas_muerte_serie"], a => {
+  const v = MED["causas-historia"], k = v === "pct" ? "pct" : "tasa_ajustada", series = chSeries();
+  $t("causas-historia").textContent = TX[v === "pct" ? "causas-historia-pct" : "causas-historia"];
+  leyenda("ch-ley", series);
+  const data = [...d3.group(T.causas_muerte_serie.filter(r => r.grupo !== "total"), r => r.anio)].map(([anio, fs]) => {
+    const o = {anio}; series.forEach(s => { o[s.k] = 0; });
+    fs.forEach(r => { const g = CH_JUNTA[r.grupo] || r.grupo; o[g] += r[k]; });
+    return o;
+  }).sort((p, q) => p.anio - q.anio);
+  areasApiladas(G("causas-historia"), {anim: a, data, x: "anio", series, vf: v === "pct" ? pct : n0, yf: v === "pct" ? (x => n0(x) + "%") : n0,
+    unidad: v === "pct" ? "" : L.chUnidad, eventos: [{x: DM.cie10_desde, lab: L.chCie, corto: L.chCieCorto}]});
+});
+// las muertes por año desde 1914, con el hueco de la fuente
+DIB["defunciones-siglo"] = conTablas("defunciones-siglo", ["defunciones_1914"], a => lineas(G("defunciones-siglo"), {anim: a, data: T.defunciones_1914,
+  x: "anio", y0: 0, huecos: true, vf: n0, yf: ejeMil, series: [{k: "muertes", lab: L.dsMuertes, c: css("--celeste-fuerte"), w: 3}]}));
+// de qué se muere a cada edad: los grupos de causa en cada grupo de edad
+DIB["causas-edad"] = conTablas("causas-edad", ["causas_muerte_edades"], a => {
+  const cl = [{k: "circulatorias", c: css("--celeste-fuerte")}, {k: "tumores", c: css("--celeste"), texto: css("--ink")}, {k: "respiratorias", c: css("--sol"), texto: css("--ink")},
+    {k: "infecciosas", c: css("--sol-fuerte")}, {k: "externas", c: CAUSA_COL.externas}, {k: "perinatales_malformaciones", c: css("--muted")},
+    {k: "mal_definidas", c: CAUSA_COL.mal_definidas, texto: css("--ink")}, {k: "otras", c: CAUSA_COL.otras, texto: css("--ink")}].map(x => ({...x, lab: L.grupo[x.k]}));
+  leyenda("ce-ley", cl);
+  const data = T.causas_muerte_edades.map(r => ({codigo_indec: r.edad, territorio: L.ceEdad(r.edad), circulatorias: r.pct_circulatorias, tumores: r.pct_tumores,
+    respiratorias: r.pct_respiratorias, infecciosas: r.pct_infecciosas, externas: r.pct_externas, perinatales_malformaciones: r.pct_perinatales_malformaciones,
+    mal_definidas: r.pct_mal_definidas, otras: r.pct_otras + r.pct_covid + r.pct_endocrinas + r.pct_digestivas}));
+  apiladasH(G("causas-edad"), {anim: a, claves: cl, data, sinProv: true, fuerte: () => false, izq: angosto => angosto ? 92 : 110});
+});
+// las causas poco precisas por provincia, con la línea del país, o las del país por año
+MED["poco-precisas"] = "prov";
+DIB["poco-precisas"] = conTablas("poco-precisas", () => [MED["poco-precisas"] === "serie" ? "causas_poco_precisas_pais" : "causas_poco_precisas_provincias"], a => {
+  const el = G("poco-precisas");
+  refrescarTabla("f-poco-precisas");
+  if (MED["poco-precisas"] === "serie") {
+    $t("poco-precisas").textContent = TX["poco-precisas-serie"];
+    return lineas(el, {anim: a, data: T.causas_poco_precisas_pais, x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%",
+      series: [{k: "pct_poco_precisas", lab: L.ppTodas, corto: L.ppTodasCorto, c: css("--celeste-fuerte"), w: 3}, {k: "pct_insuficiencia_cardiaca", lab: L.ppCardiaca, corto: L.ppCardiacaCorto, c: FRI},
+        {k: "pct_mal_definidas", lab: L.ppMal, c: css("--ink"), w: 2}, {k: "pct_sepsis", lab: L.ppSepsis, c: CAUSA_COL.externas, w: 2}]});
+  }
+  const filas = T.causas_poco_precisas_provincias, pais = filas.find(r => r.codigo_indec === "00"), fp = filas.find(r => r.codigo_indec === prov);
+  $t("poco-precisas").textContent = TX["poco-precisas"] + (fp && ![DM.poco_max, DM.poco_min].includes(fp.territorio) ? L.ppProv(fp) : "");
+  barrasH(el, {anim: a, data: filas.filter(r => r.codigo_indec !== "00"), k: "pct_poco_precisas", vf: pct, af: v => n0(v) + "%", ref: pais.pct_poco_precisas,
+    refLab: L.pais(pct(pais.pct_poco_precisas)), tip: L.ppTip});
+});
+TABLA_PROPIA["f-poco-precisas"] = () => cargarTabla(MED["poco-precisas"] === "serie" ? "causas_poco_precisas_pais" : "causas_poco_precisas_provincias").then(() =>
+  MED["poco-precisas"] === "serie"
+    ? T.causas_poco_precisas_pais.map(r => Object.fromEntries(L.ppColsPais.map((c, i) => [c, [r.anio, r.muertes, r.poco_precisas, r.pct_poco_precisas, r.pct_mal_definidas,
+        r.pct_insuficiencia_cardiaca, r.pct_insuficiencia_respiratoria, r.pct_sepsis, r.pct_paro_cardiaco][i]])))
+    : T.causas_poco_precisas_provincias.map(r => Object.fromEntries(L.ppColsProv.map((c, i) => [c, [r.codigo_indec, r.territorio, r.muertes, r.poco_precisas,
+        r.pct_poco_precisas, r.pct_mal_definidas][i]]))));
 };

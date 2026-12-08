@@ -153,14 +153,14 @@ const conTablas = (g, nombres, dibujo) => a => {
   Promise.all(faltan.map(cargarTabla)).then(() => {
     dibujo(a);
     // "Descargar imagen" se muestra solo si la ficha tiene un gráfico: ahora que está dibujado, se vuelve a mirar
-    const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(f);
+    const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
   }).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
 };
 // en inglés, 1,234.5 (docs/roadmap/INGLES.md, regla 4): todo lo que formatea con loc cambia solo
 const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
 const n0 = loc.format(",.0f"), n1 = loc.format(",.1f"), n2 = loc.format(",.2f");
-// sin el ",0" final ("2,0" da "2"), con el decimal de cada idioma
-const sin0 = s => s.replace(IDIOMA === "en" ? /\.0$/ : /,0$/, "");
+// sin el ",0" final ("2,0" y "2,00" dan "2"), con el decimal de cada idioma
+const sin0 = s => s.replace(IDIOMA === "en" ? /\.0+$/ : /,0+$/, "");
 // fuerza de una correlación: una sola escala para todo el sitio (plan de mejora, E5, 27 de octubre de 2026), la que ya usaban los artículos
 // y el voto por provincia. Antes había cinco, y Cruces llamaba "fuerte" a un 0,52 que los artículos llamaban "moderada". Mide el valor que
 // se muestra, con dos decimales y el mismo redondeo que n2: un 0,395 se ve "0,40" y es "moderada". Prueba: scripts/prueba_escala.mjs
@@ -169,7 +169,9 @@ const fuerza = r => { const a = Math.abs(Number(r.toFixed(2))); return a >= .6 ?
 // "Sí, en general" desde 0,40, la nafta desde 0,60 y el turismo pedía las dos relaciones. Con 24 casos, el azar llega a 0,41 una vez de 20
 const RESP = {"fuerte": "Sí.", "moderada": "En parte.", "débil": "Apenas.", "casi nula": "No hay un patrón claro."};
 const respuestaR = r => RESP[fuerza(r)];
-const pct = v => n1(v) + "%";
+// todo porcentaje pasa por acá: un decimal (dos con pct2) y sin el ",0" si es redondo, "10%" y no "10,0%" (pedido del autor del 2 de
+// diciembre de 2026: "para todos y cada uno de los porcentajes")
+const pct = v => sin0(n1(v)) + "%", pct2 = v => sin0(n2(v)) + "%";
 const kbdF = v => v >= 10 ? n0(v) : n1(v);
 // una cifra sobre otra, con un decimal y sin ",0": "2 veces", "2,3 veces"
 const veces = (a, b) => sin0(n1(a / b));
@@ -224,27 +226,57 @@ const icono = (n, cls = "") => ICONOS[n] ? `<svg class="iso tono-${ICONOS[n].t} 
 document.querySelectorAll("[data-icono]").forEach(el => { el.innerHTML = icono(el.dataset.icono); });
 // el correo de Contacto (14 de noviembre de 2026): viene al revés en data-correo, así los robots que juntan correos de las páginas no lo leen
 document.querySelectorAll("a[data-correo]").forEach(a => { const c = [...a.dataset.correo].reverse().join(""); a.href = "mailto:" + c; a.textContent = c; });
-// Contacto con nombre, apellido, correo y mensaje (25 de noviembre de 2026, pedido del autor): Enviar abre el programa de correo de quien escribe con el
-// mensaje armado para esa dirección, sin pasar por ningún servidor. Si no se abre (una computadora sin programa de correo), aparece cómo copiarlo
+// Contacto (4 de diciembre de 2026, decisión del autor): un solo dato obligatorio, el mensaje, que sale por /api/contacto (functions/_contacto/). El
+// 25 de noviembre abría el programa de correo de quien escribe y fallaba en las computadoras sin uno configurado: ahora eso queda de respaldo, si la
+// función no está configurada (503) o no contesta, con el mensaje armado y la opción de copiarlo. «Avisar de un error» (pie de cada ficha) llega acá con
+// ?ficha=f-...&p=la pregunta de la ficha
 const formCorreo = document.getElementById("form-correo");
 if (formCorreo) {
   const dir = [...formCorreo.dataset.correo].reverse().join(""), respaldo = formCorreo.querySelector(".form-respaldo");
+  const aviso = formCorreo.querySelector(".form-ficha"), estado = formCorreo.querySelector(".form-estado"), boton = formCorreo.querySelector("button[type=submit]");
+  const gracias = document.getElementById("correo-gracias"), t0 = Date.now();
+  const q = new URLSearchParams(location.search);
+  const ficha = /^f-[\w-]{1,100}$/.test(q.get("ficha") || "") ? q.get("ficha") : "", pregunta = ficha ? (q.get("p") || "").slice(0, 300) : "";
+  if (ficha) { aviso.textContent = `Avisás de un error en esta ficha: ${pregunta || ficha}`; aviso.hidden = false; }
+  const campo = n => String(new FormData(formCorreo).get(n) || "").trim();
   const armar = () => {
-    const d = new FormData(formCorreo), nom = `${d.get("nombre")} ${d.get("apellido")}`.trim().replace(/\s+/g, " ");
+    const nom = campo("nombre").replace(/\s+/g, " ");
     // el correo va al pie del mensaje: es el que pone quien escribe, aunque mande el mensaje desde otra cuenta
-    return {asunto: `Contacto desde Datina: ${nom}`, cuerpo: `${String(d.get("mensaje")).trim()}\n\n${nom}\n${String(d.get("correo")).trim()}`};
+    return {asunto: ficha ? `Error en un dato: ${pregunta || ficha}` : `Contacto desde Datina${nom ? ": " + nom : ""}`,
+      cuerpo: [ficha ? `Ficha: ${ficha}` : "", campo("mensaje"), "", nom, campo("correo")].filter((x, i) => x || i === 2).join("\n").trim()};
   };
-  formCorreo.hidden = false;
-  formCorreo.addEventListener("submit", ev => {
-    ev.preventDefault();
+  const aMano = () => {
     const {asunto, cuerpo} = armar();
+    estado.textContent = "";
     location.href = `mailto:${dir}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
     respaldo.hidden = false;
+  };
+  const ERRORES = {mensaje_corto: "El mensaje es muy corto: contanos un poco más.", mensaje_largo: "El mensaje es demasiado largo.",
+    correo: "Revisá el correo: no parece una dirección.", demasiado_rapido: "Esperá un instante y tocá Enviar de nuevo."};
+  formCorreo.hidden = false;
+  formCorreo.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    boton.disabled = true; estado.textContent = "Enviando…";
+    try {
+      const r = await fetch("/api/contacto", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({mensaje: campo("mensaje"), correo: campo("correo"), nombre: campo("nombre"), ficha, pregunta, web: campo("web"), t: t0})});
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { formCorreo.hidden = true; gracias.hidden = false; gracias.tabIndex = -1; gracias.focus(); }
+      else if (r.status === 400 && ERRORES[j.error]) { estado.textContent = ERRORES[j.error]; boton.disabled = false; }
+      else { aMano(); boton.disabled = false; }
+    } catch { aMano(); boton.disabled = false; }
   });
   formCorreo.querySelector("[data-copiar]").addEventListener("click", async ev => {
     const {asunto, cuerpo} = armar(), b = ev.currentTarget;
     try { await navigator.clipboard.writeText(`Para: ${dir}\nAsunto: ${asunto}\n\n${cuerpo}`); b.textContent = "Mensaje copiado"; }
     catch { b.textContent = "No se pudo copiar"; }
+  });
+} else {
+  // «Avisar de un error» en el pie de cada ficha (4 de diciembre de 2026): lleva a Contacto con la ficha ya identificada
+  document.querySelectorAll("article.ficha[id] .pie").forEach(pie => {
+    const f = pie.closest("article.ficha"), tit = (f.querySelector("h2")?.textContent || "").trim().slice(0, 200), a = document.createElement("a");
+    a.className = "aviso-error"; a.href = `/contacto?ficha=${encodeURIComponent(f.id)}&p=${encodeURIComponent(tit)}`; a.textContent = tr("Avisar de un error");
+    pie.appendChild(a);
   });
 }
 
@@ -299,10 +331,10 @@ const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " " + yE(xs[xs.
 const grados = v => (v > 0 ? "+" : "") + n2(v) + " °C";
 const e = R.energia, nac = R.nacimientos, s = R.suicidio, em = R.empleo, mo = R.mortalidad, su = R.sube,
   pz = R.pisa, es = R.escolarizacion, ap = R.aprender, nt = R.naturaleza, tu = R.turismo, ANT = R.antartida;
-const movio = v => `${v < 0 ? "bajaron" : "subieron"} ${n1(Math.abs(v))}%`;
+const movio = v => `${v < 0 ? "bajaron" : "subieron"} ${pct(Math.abs(v))}`;
 const cambio = v => v === 0 ? "no cambió" : `${v < 0 ? "bajó" : "subió"} ${Math.abs(v)} ${Math.abs(v) === 1 ? "punto" : "puntos"}`;
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const signo = v => v < 0 ? `cayó ${n1(Math.abs(v))}%` : `creció ${n1(v)}%`;
+const signo = v => v < 0 ? `cayó ${pct(Math.abs(v))}` : `creció ${pct(v)}`;
 const enLoQueVa = (o, ultimo, que, sube, baja) => o && o.anio > ultimo
   ? ` Entre enero y ${MESES[o.mes - 1]} de ${o.anio}, ${que} ${o.var >= 0 ? sube : baja} ${pct(Math.abs(o.var))} respecto de los mismos meses de ${o.anio - 1}.` : "";
 const EV = R.envejecimiento, PPY = R.poblacion_proy, CM = R.causas_muerte, SX = R.externo, TRN = R.transito, PNZ = R.pobreza_ninez, MJC = R.mujeres_congreso, ENR = R.tarifa_luz;
@@ -328,6 +360,43 @@ const CM_FRASE = {circulatorias: "las enfermedades del corazón y la circulació
   infecciosas: "las enfermedades infecciosas y parasitarias", covid: "el COVID-19", endocrinas: "la diabetes y otras enfermedades endocrinas y metabólicas",
   digestivas: "las enfermedades digestivas", externas: "las causas externas"};
 const CMG = CM.grupos.filter(g => CM_FRASE[g.k]).sort((a, b) => b.pct - a.pct);
+/* El capítulo "De qué se muere" de Salud (7 de diciembre de 2026, docs/roadmap/CAUSAS_MUERTE.md): el resumen de sus fichas nuevas y los textos
+   que escriben también sus dibujos al elegir otro sexo, otra edad u otra vista (scripts/partes/salud.js), así el texto que queda escrito en el
+   HTML y el que se escribe al cambiar algo salen de la misma función. Van acá porque TX los usa al cargar */
+const DM = CM.dm, DMH = DM.hist;
+// una lista con comas y la "y" (o "e") antes del último: listaY se define más abajo, después de TX
+const dmListaY = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " " + yE(arr[arr.length - 1]) : arr[0];
+// el nombre de una causa dentro de una frase: en minúscula salvo las siglas y los nombres propios, y sin el detalle de las causas externas
+const dmMin = l => (/^(EPOC|COVID|VIH|Chagas|Alzheimer|Parkinson)/.test(l) ? l : l[0].toLowerCase() + l.slice(1)).replace(/: .+$/, "");
+// las causas más frecuentes de un sexo y una edad: el total de muertes, quiénes ("personas", "mujeres de 65 a 79 años"), las tres primeras
+// de la lista y la parte con causa poco precisa, que no entra en ella
+const dmRanking = (tot, quien, top, poco) => `En ${DM.ult} murieron ${n0(tot)} ${quien} en el país. Las causas más frecuentes fueron ` +
+  dmListaY(top.slice(0, 3).map(c => `${dmMin(c.lab)} (${pct(c.pct)})`)) + `. El ${pct(poco)} de esas muertes se registró con una causa poco precisa, ` +
+  `como un paro cardíaco, una insuficiencia cardíaca o respiratoria, una sepsis o una causa desconocida, y no entra en la lista: si esas muertes ` +
+  `tuvieran su causa bien registrada, el orden podría cambiar.`;
+// el grupo de causas cuya tasa ajustada más bajó (o más subió) desde el primer año, sin las mal definidas ni "otras"
+const dmCambio = sube => Object.keys(CM_FRASE).filter(k => DM.grupos_1979[k]).reduce((a, k) => {
+  const d = DM.grupos_ult[k].tasa - DM.grupos_1979[k].tasa; return (sube ? d > a.d : d < a.d) ? {k, d} : a; }, {k: null, d: 0}).k;
+const DM_BAJA = dmCambio(false), DM_SUBE = dmCambio(true);
+// los grupos con más muertes en el último año, para el texto en porcentajes
+const DM_TOP_G = Object.keys(CM_FRASE).filter(k => DM.grupos_1979[k]).sort((a, b) => DM.grupos_ult[b].pct - DM.grupos_ult[a].pct).slice(0, 3);
+// la causa más frecuente de cada edad, en tramos de edades seguidas con la misma causa
+const dmEdadFrase = e => e.startsWith("Menores") ? "entre los menores de un año" : e.endsWith("más") ? `a partir de los ${e.match(/\d+/)[0]} años`
+  : `entre los ${e.match(/\d+/g)[0]} y los ${e.match(/\d+/g)[1]} años`;
+const dmEdades = () => {
+  const seg = [];
+  Object.entries(DM.edades).forEach(([e, v]) => { const u = seg[seg.length - 1]; if (u && u.lab === v.principal) u.eds.push([e, v.pct]); else seg.push({lab: v.principal, eds: [[e, v.pct]]}); });
+  const n = e => (e.match(/\d+/g) || []).map(Number);
+  const rango = s => { const a = s.eds[0][0], z = s.eds[s.eds.length - 1][0];
+    if (a.startsWith("Menores")) return s.eds.length === 1 ? "Entre los menores de un año" : `Hasta los ${n(z)[1]} años`;
+    if (z.endsWith("más")) return `Desde los ${n(a)[0]} años`;
+    return `De ${n(a)[0]} a ${n(z)[1]} años`; };
+  // "Entre los menores de un año, es la de afecciones del período perinatal (...). De 1 a 54 años, la de causas externas, que llega..."
+  return `La causa más frecuente cambia con la edad (muertes de ${DM.tri_desde} a ${DM.ult}). ` + seg.map((s, i) => {
+    const m = s.eds.reduce((x, y) => y[1] > x[1] ? y : x);
+    return `${rango(s)}, ${i ? "" : "es "}la de ${dmMin(s.lab)}` + (s.eds.length > 1 ? `, que llega al ${pct(m[1])} de las muertes ${dmEdadFrase(m[0])}.` : ` (${pct(m[1])} de las muertes).`);
+  }).join(" ");
+};
 // columnas de maternidad adolescente por provincia: llevan el primer y el último año de la DEIS (pct_2012, pct_2024...)
 const ADO_INI = "pct_" + nac.anio_ini, ADO_ULT = "pct_" + nac.anio_ult;
 const PI = R.piramide, JU = R.jubilaciones, HB = R.haberes, PIN = R.pensiones_invalidez, AU = R.auh, DS = R.desempleo;
@@ -395,6 +464,9 @@ const ABN = R.abandono;
 const TF = R.telefonia, TVP = R.tv_paga;
 // la cobertura del suelo de MapBiomas (plan de mejora, sección 10, 31 de octubre de 2026)
 const MBS = R.cobertura_suelo;
+// las emisiones de gases de efecto invernadero (docs/roadmap/ARGENDATA.md, lista corta 1, 1 de diciembre de 2026): el texto lo lee la lupa
+const GEI = R.emisiones;
+const GEI_FRASE = {energia: "la energía", agro: "la agricultura y la ganadería", tierra: "el uso de la tierra", procesos: "los procesos industriales", residuos: "los residuos"};
 // los médicos por provincia del OFETHuS (plan de mejora, sección 10, 31 de octubre de 2026)
 const MDC = R.medicos;
 const HSP = R.establecimientos;  // los hospitales públicos por provincia (fase 3 de docs/roadmap/ESTABLECIMIENTOS.md)
@@ -1172,7 +1244,7 @@ const LEAD = {
   },
   // subsidios económicos a la energía (etapa 21): la serie oficial de la Secretaría de Hacienda
   subsidios: v => {
-    const pbi = x => n2(x) + "%", y = e.sub_ytd;
+    const pbi = pct2, y = e.sub_ytd;
     const ytd = y ? ` Entre enero y ${MESES[y.mes - 1]} de ${y.anio}, descontada la inflación, sumaron un ${pct(Math.abs(y.var))} ${y.var < 0 ? "menos" : "más"} que en los mismos meses de ${y.anio - 1}.` : "";
     // el año del dato contra el máximo y el mínimo de la serie, sin repetir un año que ya se nombró
     const extremos = (a, maxA, maxV, minA, minV, f) => maxA !== a ? ` El más alto fue el de ${maxA}${maxA === e.sub_ini ? ", el primer año con dato" : ""}, con ${f(maxV)}` +
@@ -1252,7 +1324,7 @@ const TX = {
   // la cifra destacada ya dice lo prestado en el último mes: el texto empieza por cómo se compara con un año antes
   hipotecas: (CN.hip_var != null ? `Descontada la inflación, los créditos hipotecarios UVA de ${CN.hip_mes} fueron ${pct(Math.abs(CN.hip_var))} ` +
     `${CN.hip_var < 0 ? "menos" : "más"} que los del mismo mes del año anterior. ` : "") +
-    `La tasa promedio fue de ${n1(CN.hip_tasa)}% anual más la actualización de la UVA. El mes con más créditos fue ${CN.hip_max_mes}, con ${n0(CN.hip_max)} mil millones en pesos de ${CN.hip_mes}. ` +
+    `La tasa promedio fue de ${pct(CN.hip_tasa)} anual más la actualización de la UVA. El mes con más créditos fue ${CN.hip_max_mes}, con ${n0(CN.hip_max)} mil millones en pesos de ${CN.hip_mes}. ` +
     `En todo ${CN.hip_anio} sumaron ${n0(CN.hip_anual)} mil millones` + (CN.hip_anual_max_anio !== CN.hip_anio ? `, contra ${n0(CN.hip_anual_max)} mil millones en ${CN.hip_anual_max_anio}, el año con más créditos,` : `, el año con más créditos,`) +
     ` y ${n0(CN.hip_anual_min)} mil millones en ${CN.hip_anual_min_anio}, el año con menos.`,
   "obra-publica": LEAD["obra-publica"]("prov"),
@@ -1363,6 +1435,31 @@ const TX = {
     `Sin ajustar por edad, la más alta es la de ${CM.bruta_max} (${n0(CM.bruta_max_v)}${CM.bruta_max === EV.max ? ", con la población más envejecida" : ""})` +
     ` y la más baja, la de ${CM.bruta_min} (${n0(CM.bruta_min_v)}${CM.bruta_min === EV.min ? ", la más joven" : ""}). ` +
     `Por causa, después de ${CM_FRASE[CMG[0].k]} vienen ${CM_FRASE[CMG[1].k]} (${pct(CMG[1].pct)} de las muertes) ${yE(CM_FRASE[CMG[2].k])} (${pct(CMG[2].pct)}).`,
+  // el capítulo "De qué se muere" (7 de diciembre de 2026): el ranking de todos y todas las edades, la serie desde 1979 en tasas y en
+  // porcentajes, las muertes por año desde 1914 con la historia larga, la causa más frecuente de cada edad y las causas poco precisas
+  "causas-ranking": dmRanking(DM.muertes_ult, "personas", DM.top, DM.poco_pct),
+  "causas-historia": `Ajustada por edad, la mortalidad del país ${DM.tasa_cambio < 0 ? "bajó" : "subió"} de ${n0(DM.tasa_1979)} muertes por año cada ` +
+    `100.000 habitantes en ${DM.desde} a ${n0(DM.tasa_ult)} en ${DM.ult}, un ${pct(Math.abs(DM.tasa_cambio))} ${DM.tasa_cambio < 0 ? "menos" : "más"}. ` +
+    (DM_BAJA ? `La baja más grande fue la de ${CM_FRASE[DM_BAJA]}, de ${n0(DM.grupos_1979[DM_BAJA].tasa)} a ${n0(DM.grupos_ult[DM_BAJA].tasa)}. ` : "") +
+    (DM_SUBE ? `La tasa de ${CM_FRASE[DM_SUBE]} subió, de ${n0(DM.grupos_1979[DM_SUBE].tasa)} a ${n0(DM.grupos_ult[DM_SUBE].tasa)}. ` : "") +
+    `En ${DM.covid_max_anio}, con ${n0(DM.covid_max)} muertes por COVID-19 (el ${pct(DM.covid_max_pct)} del total), la tasa ajustada llegó a ` +
+    `${n0(DM.covid_tasa)}, contra ${n0(DM.antes_tasa)} en ${DM.antes_covid}.`,
+  "causas-historia-pct": `En ${DM.ult}, los grupos de causas con más muertes fueron ` +
+    dmListaY(DM_TOP_G.map(k => `${CM_FRASE[k]} (${pct(DM.grupos_ult[k].pct)})`)) + `. En ${DM.desde} eran el ` +
+    dmListaY(DM_TOP_G.map(k => pct(DM.grupos_1979[k].pct))) + `, en ese orden. La población envejeció y por eso hay más muertes de las causas ` +
+    `que llegan con la edad: el porcentaje no dice si el riesgo de morir de cada causa subió o bajó, la tasa ajustada sí.`,
+  "defunciones-siglo": `En ${DM.hist_desde} se registraron ${n0(DM.hist_primero)} muertes en el país y en ${DM.hist_hasta}, ${n0(DM.hist_ultimo)}. ` +
+    `Hay más muertes porque la población es mucho más grande y más vieja, pero el riesgo de morir bajó: según Grushka (2014), la esperanza de ` +
+    `vida al nacer pasó de ${n1(DMH.ev_1914)} años entre 1913 y 1915 a ${n1(DMH.ev_1947)} entre 1946 y 1948, y la mortalidad ajustada por edad ` +
+    `bajó un ${pct((1 - DMH.std_2010 / DMH.std_1960) * 100)} entre 1960 y 2010. Según Accinelli y Müller, entre 1913 y 1915 se vivía ` +
+    `${n1(DMH.ev_bsas_1914 - DMH.ev_noa_1914)} años menos en el Noroeste que en Buenos Aires, y entre 1969 y 1971, ${n1(DMH.ev_bsas_1970 - DMH.ev_noa_1970)}.`,
+  "causas-edad": dmEdades(),
+  "poco-precisas": `De ${DM.tri_desde} a ${DM.ult}, el ${pct(DM.poco_pais)} de las muertes del país se registró con una causa poco precisa: ` +
+    `un síntoma, un paro cardíaco, una insuficiencia cardíaca o respiratoria, una sepsis o una causa desconocida, que no dicen qué enfermedad ` +
+    `llevó a la muerte. Va del ${pct(DM.poco_min_v)} en ${DM.poco_min} al ${pct(DM.poco_max_v)} en ${DM.poco_max}. Donde esa parte es más alta, ` +
+    `las demás causas parecen más bajas de lo que son.`,
+  "poco-precisas-serie": `En ${DM.cie10_desde}, el ${pct(DM.poco_1997)} de las muertes del país se registró con una causa poco precisa, y en ` +
+    `${DM.ult}, el ${pct(DM.poco_ult)}. Las de causa mal definida (síntomas y causa desconocida) fueron el ${pct(DM.mal_def_ult)} en ${DM.ult}.`,
   // chicos de 5 a 14 años: la cifra destacada dice cuánto cambian en el país, el texto da las cantidades, las provincias y los nacimientos
   "chicos-escuela": `En ${ESC.anio} hay ${n1(ESC.hoy / 1e6)} millones de chicos de 5 a 14 años en el país. Según las proyecciones del INDEC, en ${ESC.anio_fin} van a ser ` +
     `${n1(ESC.fin / 1e6)} millones, unos ${n0(Math.round(Math.abs(ESC.var) / 1000) * 1000)} ${ESC.var < 0 ? "menos" : "más"}. ` +
@@ -1590,6 +1687,11 @@ const TX = {
     `En pesos de ${ANT.gasto_anio}, el máximo fue en ${ANT.gasto_max_anio}, con ${n1(ANT.gasto_max)} mil millones, cuando también se pagaba la reparación del rompehielos Almirante Irízar.`,
   // la cifra destacada ya dice el año más cálido: el texto empieza por el último año (si no es el más cálido)
   clima: (cu.cl_fin === cu.cl_max_anio ? "" : `En ${cu.cl_fin}, la temperatura media del país estuvo ${n2(Math.abs(cu.cl_ult))} °C ${cu.cl_ult < 0 ? "por debajo" : "por encima"} del promedio de 1991 a 2020. `) + `De los ${cu.cl_n_desde2000} años desde 2000, ${cu.cl_pos_desde2000} fueron más cálidos que el promedio de 1991 a 2020. El año más frío de la serie fue ${cu.cl_min_anio} (${grados(cu.cl_min)}).`,
+  // la cifra destacada ya dice las emisiones por habitante del país: el texto empieza por las provincias. Corto, para que la aclaración de
+  // dónde cuenta cada emisión entre sin "Ver más" (plan de mejora, R3): los sectores van en la evolución y en la nota
+  emisiones: `Por habitante, las que más emitieron en ${GEI.anio} fueron ${GEI.top[0][0]} (${n1(GEI.top[0][1])} toneladas), ${GEI.top[1][0]} ` +
+    `(${n1(GEI.top[1][1])}) ${yE(GEI.top[2][0])} (${n1(GEI.top[2][1])}). Cada emisión cuenta donde ocurre: el petróleo y el gas, donde se extraen, ` +
+    `y la electricidad, donde se genera. La línea del país incluye el ${pct(GEI.sin_pct)} sin provincia asignada.`,
   // la cifra destacada ya dice el total desembarcado: el texto empieza por las especies principales
   pesca: `En ${pe.anio}, las especies más desembarcadas en los puertos del país fueron ${pe.top[0].toLowerCase()} (${n0(pe.top_t[0])} toneladas), ${pe.top[1].toLowerCase()} (${n0(pe.top_t[1])}) ${yE(pe.top[2].toLowerCase())} (${n0(pe.top_t[2])}). La primera representó el ${pct(pe.top_pct)} del total.`,
   // la cifra destacada ya dice la parte del sábalo: el texto da el total y las provincias, sin repetirla
@@ -1955,12 +2057,18 @@ function areasApiladas(el, cfg) {
     capas.attr("clip-path", `url(#${id})`); tope.attr("clip-path", `url(#${id})`);
     r.transition().duration(DUR_G).ease(EASE).attr("width", iw + 4).on("end", () => { capas.attr("clip-path", null); tope.attr("clip-path", null); });
   }
+  // con cfg.eventos, como en las líneas: una línea punteada en cada fecha con su nombre arriba (el cambio de la CIE-9 a la CIE-10 en las causas
+  // de muerte, 7 de diciembre de 2026)
+  (cfg.eventos || []).filter(e => x(e.x) > 0 && x(e.x) <= iw).forEach((e, i) => {
+    g.append("line").attr("x1", x(e.x)).attr("x2", x(e.x)).attr("y1", 0).attr("y2", ih).attr("stroke", css("--ink")).attr("stroke-opacity", .6).attr("stroke-dasharray", "3 3");
+    g.append("text").attr("x", x(e.x) + 4).attr("y", 10 + (i % (angosto ? 3 : 2)) * 15).attr("class", "etq-suave").text(angosto && e.corto ? e.corto : e.lab);
+  });
   // nombres a la derecha, a la mitad del último tramo de cada capa, sin pisarse
   const ult = pila.map((s, i) => ({s: series[i], y0: s[s.length - 1][0], y1: s[s.length - 1][1]})).filter(o => y(o.y0) - y(o.y1) > 9);
   const etq = ult.map(o => ({o, y: (y(o.y0) + y(o.y1)) / 2})).sort((a, b) => b.y - a.y);
   for (let i = 1; i < etq.length; i++) if (etq[i - 1].y - etq[i].y < 15) etq[i].y = etq[i - 1].y - 15;
   const fin = g.append("g");
-  etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === "#A9CBEA" ? css("--celeste-fuerte") : e.o.s.c).text(e.o.s.lab));
+  etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === "#A9CBEA" ? css("--celeste-fuerte") : e.o.s.c).text(angosto && e.o.s.corto ? e.o.s.corto : e.o.s.lab));
   if (cfg.anim) aparecer(fin, 150);
   const total = d => d3.sum(series, s => d[s.k] || 0);
   const leer = d => `<b>${cfg.xl ? cfg.xl(d) : d[cfg.x]}</b><span>Total ${vf(total(d))}${cfg.unidad ? " " + cfg.unidad : ""}</span>` +
@@ -2102,15 +2210,17 @@ function barrasH(el, cfg) {
 
 function pesas(el, cfg) {
   // Dos momentos por provincia: círculo claro = a (antes), círculo lleno = b (después)
-  const {a, b, la, lb} = cfg, vf = cfg.vf || (v => n1(v) + "%");
+  const {a, b, la, lb} = cfg, vf = cfg.vf || pct;
   const data = [...enNombres(cfg.data)].sort((p,q) => d3.descending(p[b], q[b]));
   const angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
   const C = lienzo(el, data.length * fila + 34 + (cfg.ref != null ? 12 : 0), {t:24, r:44, b:10, l: angosto ? 118 : 150});
   const {g, iw} = C;
   const x = d3.scaleLinear().domain([cfg.x0 ?? 0, d3.max(data, d => Math.max(d[a], d[b])) * 1.02]).nice().range([0, iw]);
   const y = d3.scaleBand().domain(data.map(d => d.codigo_indec)).range([0, data.length*fila]).padding(.3);
-  g.append("g").attr("class","grilla").call(d3.axisTop(x).ticks(5).tickSize(-data.length*fila).tickFormat("")).call(s => s.select(".domain").remove());
-  g.append("g").attr("class","eje").call(d3.axisTop(x).ticks(5).tickFormat(cfg.af || (v => v + "%")).tickSize(0).tickPadding(6)).call(s => s.select(".domain").remove());
+  // cfg.ntAngosto: menos marcas en el celular, si los rótulos son largos ("300%", artículo de los países ricos)
+  const nt = angosto && cfg.ntAngosto ? cfg.ntAngosto : 5;
+  g.append("g").attr("class","grilla").call(d3.axisTop(x).ticks(nt).tickSize(-data.length*fila).tickFormat("")).call(s => s.select(".domain").remove());
+  g.append("g").attr("class","eje").call(d3.axisTop(x).ticks(nt).tickFormat(cfg.af || (v => v + "%")).tickSize(0).tickPadding(6)).call(s => s.select(".domain").remove());
   if (cfg.ref != null) {
     // la línea de referencia es la de la OCDE salvo que cfg.refC diga otro color (el violeta es solo para la OCDE)
     g.append("line").attr("x1",x(cfg.ref)).attr("x2",x(cfg.ref)).attr("y1",-4).attr("y2",data.length*fila).attr("stroke",css(cfg.refC || "--ocde")).attr("stroke-dasharray","4 3").attr("stroke-width",2);
@@ -2122,7 +2232,8 @@ function pesas(el, cfg) {
   // provincia elegida se distingue solo por la opacidad de las demás y su nombre en negrita
   const mejoro = d => cfg.mejor === "baja" ? d[b] < d[a] : d[b] > d[a];
   const tono = (d, suave) => d[b] === d[a] ? css("--faint") : css(`--${mejoro(d) ? "bueno" : "malo"}${suave ? "-suave" : ""}`);
-  const opac = d => prov && d.codigo_indec !== prov ? .45 : 1;
+  // con cfg.sinProv (países, no provincias), nada sigue a la provincia elegida
+  const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? .45 : 1;
   const relleno = d => cfg.mejor ? tono(d) : d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste");
   const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `translate(0,${y(d.codigo_indec) + y.bandwidth()/2})`)
     .attr("opacity", opac);
@@ -2446,7 +2557,7 @@ function mapaPozos(el, cfg) {
   svg.append("rect").attr("width", w).attr("height", h).attr("fill", "transparent").style("touch-action", "pan-y")
     .on("pointermove", ver).on("pointerdown", ver).on("pointerleave", () => { anillo.attr("opacity", 0); borde.attr("opacity", 0); ocultarTip(); });
   // el mapa termina de dibujarse después de bajar la geometría: recién ahí se sabe si va "Descargar imagen"
-  const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(fi);
+  const fi = el.closest(".ficha"), bi = fi?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(fi);
 }
 
 /* ---------- fichas ---------- */
@@ -2885,7 +2996,7 @@ const fOC = k => loc.format(`,.${OC[k].dec}f`);
 const ANIO_DATOS = +R.actualizado.slice(-4), ocdeViejo = k => OC[k].anio < ANIO_DATOS - 3;
 // "de la División de Población...", "del Grupo Interinstitucional...": el organismo que estima cada serie, con su artículo
 const deOrganismo = t => (/^(Grupo|Banco|Programa|Fondo|Sistema|Instituto)\b/.test(t) ? "del " : /^(ONU|Ember)\b/.test(t) ? "de " : "de la ") + t;
-const conUnidad = (k, v) => OC[k].unidad.startsWith("%") ? fOC(k)(v) + OC[k].unidad : `${fOC(k)(v)} ${OC[k].unidad}`;
+const conUnidad = (k, v) => OC[k].unidad.startsWith("%") ? sin0(fOC(k)(v)) + OC[k].unidad : `${fOC(k)(v)} ${OC[k].unidad}`;
 function textoOCDE(k) {
   if (IDIOMA === "en") return EN.f.ocdeTexto(k, OC[k], fOC(k), conUnidad(k, OC[k].arg), ocdeViejo(k));
   const o = OC[k], f = fOC(k);
@@ -3665,7 +3776,7 @@ const CLAVE = {
     "de la electricidad del país la usaron las industrias y los grandes comercios"],
   "f-combustibles": [`${n0(CB.nafta)} pesos`, `por litro fue el precio mediano de la nafta súper en el surtidor en ${CB.mes}`,
     `por litro de nafta súper, mediana del país en ${CB.mes}`],
-  "f-subsidios": [n2(e.sub_pbi) + "%", `del producto interno bruto fueron los subsidios económicos a la energía en ${e.sub_pbi_anio}, según la Secretaría de Hacienda`,
+  "f-subsidios": [pct2(e.sub_pbi), `del producto interno bruto fueron los subsidios económicos a la energía en ${e.sub_pbi_anio}, según la Secretaría de Hacienda`,
     `del producto interno bruto en ${e.sub_pbi_anio}`],
   "f-centrales": [pct(e.pot_pct_renov_ult), `de la potencia eléctrica instalada del país era eólica o solar en ${e.pot_anio}, contra ${pct(e.pot_pct_renov_ini)} en ${e.pot_ini}`],
   "f-mundo-petroleo": [`N.º ${PG.mundo.crudo_kbd.puesto}`, `entre los productores de petróleo del mundo fue la Argentina en ${PG.mundo.crudo_kbd.anio}, según la EIA`,
@@ -3751,6 +3862,8 @@ const CLAVE = {
   "f-ant-presupuesto": [`${n1(ANT.gasto)} mil millones`, `de pesos gastó la Nación en programas antárticos en ${ANT.gasto_anio}, el ${ANT.gasto_pct.toLocaleString("es-AR")}% de todo su gasto`, `de pesos en programas antárticos en ${ANT.gasto_anio}`],
   "f-glaciares": [n0(cu.gl_total), `glaciares inventariados en ${cu.gl_n} provincias`, `inventariados en todo el país, en ${cu.gl_n} provincias`],
   "f-clima": [grados(cu.cl_max), `en ${cu.cl_max_anio} frente al promedio de 1991 a 2020, el año más cálido desde ${cu.cl_ini}`, `en ${cu.cl_max_anio}, el año más cálido de la serie`],
+  "f-emisiones": [n1(GEI.pais_t_hab), `toneladas de CO₂ equivalente por habitante emitió el país en ${GEI.anio}: ${n1(GEI.pais_mt)} millones de toneladas en total`,
+    `toneladas por habitante en el país, ${GEI.anio}`],
   "f-esperanza": [n1(nv.ev_pais), `años de esperanza de vida al nacer en el país en ${nv.ev_anio}`, "años en todo el país, mujeres y varones juntos"],
   "f-exporta-rubros": [`${n1(SX.rubros.total / 1000)} mil millones`, `de dólares en bienes exportó la Argentina en ${SX.rubros.anio}`, `de dólares en ${SX.rubros.anio}`],
   "f-complejos": [pct(SX.complejos.top[0].pct), `de lo exportado en el ${SX.complejos.periodo} salió del ${SX.complejos.top[0].n.toLowerCase()}, el primero`,
@@ -3769,6 +3882,7 @@ const CLAVE = {
   "f-origen": [pct(SX.origen.top[0].pct), `de lo importado de ${SX.origen.periodo} vino de ${SX.origen.top[0].n}, el primer origen`, `desde ${SX.origen.top[0].n}, el primer origen`],
   "f-cuenta-corriente": [`${n0(Math.abs(SX.cuenta_corriente.total))} millones`, `de dólares de ${SX.cuenta_corriente.total < 0 ? "déficit" : "superávit"} en la cuenta corriente en ${SX.cuenta_corriente.anio}: ` +
     (SX.cuenta_corriente.total < 0 ? "por bienes, servicios, rentas y transferencias salieron más dólares de los que entraron" : "por bienes, servicios, rentas y transferencias entraron más dólares de los que salieron"), `de dólares de ${SX.cuenta_corriente.total < 0 ? "déficit" : "superávit"} en ${SX.cuenta_corriente.anio}`],
+  "f-riesgo-pais": [`${n0(SX.riesgo_pais.mes_completo_valor)} puntos`, `básicos de riesgo país tuvo la Argentina en ${mesPer(SX.riesgo_pais.mes_completo)}, en promedio`, `puntos básicos en ${mesPer(SX.riesgo_pais.mes_completo)}`],
   "f-reservas-bcra": [`${n1(SX.reservas.valor / 1000)} mil millones`, `de dólares de reservas brutas tenía el Banco Central el ${fLarga(SX.reservas.fecha)}`, `de dólares el ${fLarga(SX.reservas.fecha)}`],
   // E11: la cifra de la variable con la que abre el gráfico. Antes era la tasa del plazo fijo, que está en otra opción del selector
   "f-bcra": BCR_INI.t === "dolar"
@@ -3782,6 +3896,11 @@ const CLAVE = {
     `muertes en siniestros viales por año cada 100.000 habitantes en ${listaY(TRN.max)}, ${TRN.max.length > 1 ? "las tasas más altas" : "la tasa más alta"}`],
   "f-causas-muerte": [pct(CMG[0].pct), `de las muertes del país de ${CM.desde} a ${CM.hasta} fueron por ${CM_FRASE[CMG[0].k]}, la primera causa`,
     `de las muertes del país, por ${CM_FRASE[CMG[0].k]}, la primera causa`],
+  "f-causas-ranking": [pct(DM.top[0].pct), `de las muertes del país en ${DM.ult} fueron por ${dmMin(DM.top[0].lab)}, la causa más frecuente de la lista`,
+    `de las muertes del país, por ${dmMin(DM.top[0].lab)}, la causa más frecuente`],
+  "f-defunciones-siglo": [n0(DM.hist_ultimo), `muertes se registraron en el país en ${DM.hist_hasta}`, `muertes registradas en el país en ${DM.hist_hasta}`],
+  "f-poco-precisas": [pct(DM.poco_pais), `de las muertes del país de ${DM.tri_desde} a ${DM.ult} se registró con una causa poco precisa`,
+    "de las muertes del país, con una causa poco precisa"],
   "f-exportaciones": [n0(nv.ex_pc_pais), `dólares por habitante exportó el país en ${nv.ex_anio}`, "dólares por habitante, promedio del país"],
   "f-cobertura": [pct(nv.censo.sin_cobertura), `de las personas no tenía obra social, prepaga ni plan estatal de salud en el Censo 2022`,
     "de las personas del país no tenía obra social, prepaga ni plan estatal de salud en el Censo 2022"],
@@ -3883,7 +4002,7 @@ const EN_CIFRAS = {
   // Seguridad (etapa 23): tiene datos por provincia (homicidios y robos) y suma la tarjeta "Tu provincia"
   seguridad: ["f-homicidios", "f-robos", "x-hurtos", "f-carceles", "f-delitos"],
   educacion: ["f-aprender", "f-salario-docente", "f-inversion-educativa", "f-escolarizacion", "x-aprender-len", "f-pisa", "x-aprender-debajo"],
-  externo: ["f-balanza", "f-exporta-rubros", "f-importaciones", "f-reservas-bcra", "f-destinos", "f-cuenta-corriente"],
+  externo: ["f-balanza", "f-exporta-rubros", "f-importaciones", "f-reservas-bcra", "f-riesgo-pais", "f-destinos", "f-cuenta-corriente"],
   poblacion: ["x-nacimientos", "f-poblacion-proy", "x-edad-mediana", "x-vejez", "x-jubilaciones", "f-adolescentes"],
   gobierno: ["f-cuentas-nacion", "f-recaudacion", "f-deuda", "f-empleo-publico", "f-impuestos-provinciales", "f-fiscal"],
   migraciones: ["f-nacidos-otro-pais", "x-primer-pais", "f-radicaciones", "f-argentinos-exterior", "f-migracion-interna", "f-migracion-historia"],
@@ -3953,6 +4072,20 @@ function tablaDatos(filas, ficha = "") {
 // Imagen de la ficha: título, cifra destacada, leyenda, gráfico, texto y fuente en un PNG de doble resolución (desde la etapa 37 el texto
 // va después del gráfico, como en la página, salvo en las fichas de suicidio)
 const svgUnico = f => { const v = [...f.querySelectorAll(".grafico svg")].filter(s => s.getBoundingClientRect().width > 0 && s.viewBox?.baseVal?.width); return v.length === 1 ? v[0] : null; };
+// lo que entra en "Descargar imagen": el SVG del gráfico o, si no hay uno solo, varios SVG con su título (los dos hemiciclos de los
+// legisladores) o un canvas (el relieve de las cumbres). Hasta el 2 de diciembre de 2026 era solo el SVG, y esas fichas no tenían imagen
+// (pedido del autor: "quiero que las imágenes de los gráficos se puedan descargar"). El mapa de suicidios por provincia no se descarga: se
+// lee como un ranking (temas sensibles, CLAUDE.md)
+const SIN_IMAGEN = new Set(["f-suicidio-prov"]);
+const fuenteImagen = f => {
+  if (SIN_IMAGEN.has(f.id)) return null;
+  const s = svgUnico(f); if (s) return {svgs: [s]};
+  const vis = e => e.getBoundingClientRect().width > 0;
+  const svgs = [...f.querySelectorAll(".grafico svg")].filter(x => vis(x) && x.viewBox?.baseVal?.width);
+  if (svgs.length > 1 && svgs.every(x => x.closest(".grafico figure"))) return {svgs};
+  const cvs = [...f.querySelectorAll(".grafico canvas")].filter(vis);
+  return !svgs.length && cvs.length === 1 ? {canvas: cvs[0]} : null;
+};
 // Leyendas de la imagen: las claves de color que la ficha muestra en HTML, fuera del SVG (.pol-ley y las de Cruces y del índice), y las
 // líneas "En verde…, en rojo…" (.clave-color). Van justo arriba del gráfico, con la letra, los colores y las separaciones de la página
 const LEY_IMG = ".pol-ley, .clave-color, .cx-leyenda, .ix-leyenda";
@@ -4068,11 +4201,8 @@ function claveImg(med, el, ancho) {
   cerrar();
   return {ops, cuad: [], alto: y - gy};
 }
-async function imagenFicha(f) {
-  // se vuelve a dibujar sin animación para no capturar barras o líneas a medio camino
-  const gr = svgUnico(f)?.closest(".grafico[data-g]");
-  if (gr && DIB[gr.dataset.g]) DIB[gr.dataset.g](false);
-  const svg = svgUnico(f); if (!svg) return;
+// un SVG de la página como imagen, con los estilos que se ven escritos en cada elemento (la hoja de estilos no viaja con él)
+async function svgImagen(svg, urls) {
   const vb = svg.viewBox.baseVal, w = vb.width, h = vb.height;
   const clon = svg.cloneNode(true), orig = [svg, ...svg.querySelectorAll("*")], copia = [clon, ...clon.querySelectorAll("*")];
   const P = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray", "stroke-opacity", "stroke-linejoin", "stroke-linecap", "paint-order",
@@ -4084,8 +4214,60 @@ async function imagenFicha(f) {
     im.setAttribute("href", await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }));
   }));
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clon)], {type: "image/svg+xml;charset=utf-8"}));
+  urls.push(url);
   const img = new Image();
   await new Promise((ok, mal) => { img.onload = ok; img.onerror = mal; img.src = url; });
+  return {img, w, h};
+}
+// las leyendas que están en el mismo bloque que varios SVG (las de los hemiciclos de legisladores)
+const leyesDeBloque = fu => {
+  if (!fu.svgs || fu.svgs.length < 2) return [];
+  const bloque = fu.svgs[0].closest("figure").parentElement;
+  return [...bloque.querySelectorAll(LEY_IMG)].filter(e => e.getClientRects().length && e.textContent.trim());
+};
+// el gráfico de la ficha en una sola imagen: el SVG, el canvas, o varios SVG en el lugar que ocupan en la página con el título de cada uno
+async function graficoImagen(fu, urls) {
+  if (fu.canvas) {
+    // sin las filas vacías de arriba y de abajo: el relieve de las cumbres reserva lugar para girar y quedaba un hueco en blanco
+    const c = fu.canvas, E = c.width / c.clientWidth, px = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+    const llena = y => { for (let i = y * c.width * 4 + 3, fin = i + c.width * 4; i < fin; i += 4) if (px[i] > 8) return true; return false; };
+    let y0 = 0, y1 = c.height - 1;
+    while (y0 < y1 && !llena(y0)) y0++;
+    while (y1 > y0 && !llena(y1)) y1--;
+    y0 = Math.max(0, y0 - Math.round(8 * E)); y1 = Math.min(c.height - 1, y1 + Math.round(8 * E));
+    const r = document.createElement("canvas"); r.width = c.width; r.height = y1 - y0 + 1;
+    r.getContext("2d").drawImage(c, 0, y0, c.width, r.height, 0, 0, c.width, r.height);
+    return {img: r, w: c.clientWidth, h: r.height / E};
+  }
+  if (fu.svgs.length === 1) return svgImagen(fu.svgs[0], urls);
+  const caja = e => e.getBoundingClientRect();
+  const piezas = await Promise.all(fu.svgs.map(async s => ({r: caja(s), cab: s.closest("figure").querySelector("h2, h3, h4, figcaption"), ...(await svgImagen(s, urls))})));
+  // las leyendas de ese bloque (la de cada hemiciclo, debajo del suyo) van en su lugar, y no todas juntas arriba del gráfico
+  const leys = leyesDeBloque(fu);
+  const rects = piezas.flatMap(p => [p.r, p.cab ? caja(p.cab) : null]).concat(leys.map(caja)).filter(Boolean);
+  const x0 = d3.min(rects, r => r.left), y0 = d3.min(rects, r => r.top), w = d3.max(rects, r => r.right) - x0, h = d3.max(rects, r => r.bottom) - y0;
+  const E = 2, cv = document.createElement("canvas"); cv.width = Math.ceil(w * E); cv.height = Math.ceil(h * E);
+  const ctx = cv.getContext("2d"); ctx.scale(E, E); ctx.textBaseline = "top";
+  piezas.forEach(p => {
+    ctx.drawImage(p.img, p.r.left - x0, p.r.top - y0, p.r.width, p.r.height);
+    if (!p.cab) return;
+    const c = getComputedStyle(p.cab), rc = caja(p.cab), fs = parseFloat(c.fontSize), lh = parseFloat(c.lineHeight) || fs * 1.2;
+    const al = c.textAlign === "center" ? "center" : ["right", "end"].includes(c.textAlign) ? "right" : "left";
+    ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; ctx.fillStyle = c.color; ctx.textAlign = al;
+    ctx.fillText(p.cab.textContent.trim(), (al === "center" ? rc.left + rc.width / 2 : al === "right" ? rc.right : rc.left) - x0, rc.top - y0 + (lh - fs) / 2);
+  });
+  const med = document.createElement("canvas").getContext("2d");
+  leys.forEach(e => { const r = caja(e); ctx.textAlign = "left"; dibujarLey(ctx, leyendaImg(med, e, r.width), r.left - x0, r.top - y0); });
+  return {img: cv, w, h};
+}
+async function imagenFicha(f) {
+  // se vuelve a dibujar sin animación para no capturar barras o líneas a medio camino. Un canvas (el relieve de las cumbres) no: al
+  // volver a armarlo, su relieve llega después
+  const fu0 = fuenteImagen(f); if (!fu0) return;
+  const gr = fu0.svgs?.[0].closest(".grafico[data-g]");
+  if (gr && DIB[gr.dataset.g]) DIB[gr.dataset.g](false);
+  const fu = fuenteImagen(f); if (!fu) return;
+  const urls = [], {img, w, h} = await graficoImagen(fu, urls);
   const E = 2, pad = 32, W = Math.max(w, 600) + pad * 2, F = css("--f") || "Roboto, Verdana, sans-serif";
   const med = document.createElement("canvas").getContext("2d");
   const envolver = (t, font) => {
@@ -4103,7 +4285,8 @@ async function imagenFicha(f) {
   fuente?.querySelector(".pie-enlaces")?.remove();
   const pieL = envolver(`${(fuente?.textContent || "").trim().replace(/\.$/, "")}. Datina, ${location.host}${location.pathname}#${f.id}`, fP);
   // las leyendas que se ven en la ficha, leídas después de volver a dibujar el gráfico: así quedan al día con la medida elegida
-  const leyes = [...f.querySelectorAll(LEY_IMG)].filter(e => e.getClientRects().length && e.textContent.trim()).map(e => leyendaImg(med, e, W - pad * 2))
+  const enBloque = leyesDeBloque(fu);
+  const leyes = [...f.querySelectorAll(LEY_IMG)].filter(e => e.getClientRects().length && e.textContent.trim() && !enBloque.includes(e)).map(e => leyendaImg(med, e, W - pad * 2))
     .filter(l => l.ops.length), eLey = parseFloat(css("--e-3")), altoLey = d3.sum(leyes, l => l.alto + eLey);
   // la cifra destacada, debajo de la descripción como en la página. Las fichas de suicidio no tienen, y con la vista OCDE no va porque el
   // gráfico ya no muestra lo que dice la cifra (pedido del autor, 14/10/2026)
@@ -4127,7 +4310,7 @@ async function imagenFicha(f) {
   yy += 12;
   ctx.strokeStyle = css("--azul"); ctx.setLineDash([1, 3]); ctx.beginPath(); ctx.moveTo(pad, yy); ctx.lineTo(W - pad, yy); ctx.stroke(); yy += 10;
   ctx.fillStyle = css("--muted"); ctx.font = fP; pieL.forEach(l => { ctx.fillText(l, pad, yy); yy += 17; });
-  URL.revokeObjectURL(url);
+  urls.forEach(u => URL.revokeObjectURL(u));
   cv.toBlob(b => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `datina-${f.id.slice(2)}.png`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -4172,6 +4355,7 @@ document.querySelectorAll("article.ficha").forEach(f => {
     `<div class="compartir-panel"><button type="button" class="boton chico accion copiar"><span class="lbl">${tr("Copiar enlace")}</span></button>` +
     `<button type="button" class="boton chico accion citar"><span class="lbl">${tr("Copiar cita")}</span></button>` +
     (f.querySelector(".grafico[data-g]") ? `<button type="button" class="boton chico accion imagen" hidden><span class="lbl">${tr("Descargar imagen")}</span></button>` : "") +
+    `<a class="boton chico accion x" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer"><span class="lbl">${tr("Compartir en X")}</span><span class="solo-lector">${tr(" (se abre en otra pestaña)")}</span></a>` +
     (f.querySelector(".grafico[data-g]") && !NOTA_A_LA_VISTA.has(f.id) ? `<button type="button" class="boton chico accion insertar"><span class="lbl">${tr("Copiar código para insertar")}</span></button>` : "") +
     `</div></details>`;
   const panel = acc.querySelector(".compartir-panel");
@@ -4238,6 +4422,25 @@ document.querySelectorAll("article.ficha").forEach(f => {
     const e = enlace(), i = e.indexOf("#"), u = e.slice(0, i) + (e.slice(0, i).includes("?") ? "&" : "?") + "insertar" + e.slice(i);
     copiar(`<iframe src="${u}" title="${tituloFicha.textContent.replace(/"/g, "&quot;")} (Datina)" width="100%" height="900" style="border:0" loading="lazy"></iframe>`,
       ".insertar", tr("Código copiado"), tr("Copiar código para insertar"));
+  });
+  // "Compartir en X" (pedido del autor del 2 de diciembre de 2026): el formulario de X con la pregunta, la cifra destacada que se ve y la
+  // dirección de "Copiar enlace". Es un enlace, sin código de X. Un enlace no puede adjuntar la imagen: X muestra la imagen al compartir de
+  // la página. Las fichas sin cifra (las de suicidio, entre otras) van solo con la pregunta
+  const aX = acc.querySelector(".accion.x");
+  const alX = () => {
+    const c = f.querySelector(".clave"), cifra = c?.getClientRects().length ? [...c.children].map(e => e.textContent.trim()).filter(Boolean).join(" ") : "";
+    let t = tituloFicha.textContent.trim() + (cifra ? "\n" + cifra : "");
+    // X cuenta 23 caracteres por el enlace: con 240 de texto queda lugar de sobra en los 280
+    if (t.length > 240) t = t.slice(0, 239).replace(/\s+\S*$/, "") + "…";
+    aX.href = "https://x.com/intent/post?" + new URLSearchParams({text: t, url: enlace()});
+  };
+  aX.addEventListener("click", alX); aX.addEventListener("focus", alX); aX.addEventListener("pointerenter", alX);
+  // al abrir el menú, "Descargar imagen" se vuelve a mirar (un gráfico que se dibuja después de llegar su tabla, como el mapa de
+  // departamentos, no lo mostraba) y el enlace a X queda al día con lo elegido
+  acc.querySelector(".compartir").addEventListener("toggle", ev => {
+    if (!ev.currentTarget.open) return;
+    const bi = acc.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
+    alX();
   });
 });
 
@@ -4508,6 +4711,8 @@ const INDP = [
   ...(DS ? [{id:"f-desempleo", g:"social", lab:"Seguro de desempleo", veces:true, det:`beneficiarios cada 1.000 habitantes, ${MESES[DS.prov_mes - 1]} de ${DS.prov_anio}`,
     d:T.prestacion_desempleo_provincias.filter(r => r.codigo_indec !== "00"), k:"cada_1000_habitantes", pais:DS.pais_1000, f:n1}] : []),
 ];
+// un indicador en porcentaje (la cifra y "% de la población" van aparte) va sin ",0" si es redondo, como todo porcentaje del sitio
+INDP.forEach(c => { if (c.det.startsWith("%")) { const f = c.f; c.f = v => sin0(f(v)); } });
 // en inglés, el nombre y la descripción de cada indicador, por "id|medida" ("f-empleo|cada_100"): uno que se usa sin inglés frena
 if (IDIOMA === "en") { const m = {}; enIngles("INDP", m); INDP.forEach(c => { const e = m[c.id + "|" + c.k]; if (e) Object.assign(c, e, {en: true}); }); }
 // El resto del perfil está en scripts/partes/provincia.js (plan técnico, fase 5): los temas con sus tarjetas y sus tiras (PERFIL_GRUPOS,
@@ -4642,7 +4847,7 @@ const PREG = [
   ["¿Cuánto cuesta un litro de nafta?",
    `En ${CB.mes}, la mitad de las estaciones del país vendía la nafta súper a más de ${n0(CB.nafta)} pesos por litro. La mediana fue de ${n0(CB.nafta_alto[1])} en ${CB.nafta_alto[0]} y de ${n0(CB.nafta_bajo[1])} en ${CB.nafta_bajo[0]}.`, "#f-combustibles"],
   ["¿Cuánto se destina a subsidiar la energía?",
-   `Según la Secretaría de Hacienda, en ${e.sub_pbi_anio} los subsidios económicos a la energía fueron el ${n2(e.sub_pbi)}% del producto interno bruto. En ${e.sub_pbi_max_anio}, el ${n2(e.sub_pbi_max)}%.`, "#f-subsidios"],
+   `Según la Secretaría de Hacienda, en ${e.sub_pbi_anio} los subsidios económicos a la energía fueron el ${pct2(e.sub_pbi)} del producto interno bruto. En ${e.sub_pbi_max_anio}, el ${pct2(e.sub_pbi_max)}.`, "#f-subsidios"],
   ["¿Cuánto gas consume por año un usuario residencial?",
    `${n0(e.gas_pais)} metros cúbicos en promedio en ${e.gas_anio}. En ${e.gas_top[0][0]}, ${n0(e.gas_top[0][1])}, ${veces(e.gas_top[0][1], e.gas_pais)} veces el promedio del país.`, "#f-gas-consumo"],
   ["¿Cuántos hogares alquilan su vivienda?",
@@ -4711,6 +4916,9 @@ const PREG = [
    `${cu.gl_top}, con ${n0(cu.gl_top_v)}. Le sigue ${cu.gl_2}, con ${n0(cu.gl_2_v)}.`, "#f-glaciares"],
   [`¿Cuál fue el año más cálido desde ${cu.cl_ini}?`,
    `${cu.cl_max_anio}, con una temperatura media ${n2(cu.cl_max)} °C por encima del valor de referencia.`, "#f-clima"],
+  ["¿Cuántas toneladas de gases de efecto invernadero emite la Argentina?",
+   `En ${GEI.anio}, ${n1(GEI.pais_mt)} millones de toneladas de CO₂ equivalente, ${n1(GEI.pais_t_hab)} por habitante. La energía explica el ` +
+   `${pct(GEI.sector_pct.energia)}.`, "#f-emisiones"],
   ["¿Cómo cambió la maternidad adolescente?",
    `En ${nac.anio_ini}, ${n1(nac.pct_ini)} de cada 100 nacimientos eran de madres menores de 20 años. En ${nac.anio_ult}, ${n1(nac.pct_ult)}.`, "#f-adolescentes"],
   ["¿Quién estuvo más años en el Congreso desde 1983?",
@@ -5457,7 +5665,7 @@ const SERIE_CIFRA = {
   "f-emae": () => serieM("Actividad económica, cambio frente al mismo mes del año anterior", EMA.mini.map(([p, v]) => [mesCorto(p), v]), pct),
   "f-supermercados": () => serieM("Ventas en supermercados, cambio frente al mismo mes del año anterior", ESU.mini.map(([p, v]) => [mesCorto(p), v]), pct),
   "f-electricidad-provincias": () => provM(`Electricidad de los hogares, kWh por habitante en ${e.el_ult}`, T.electricidad_provincias, "kwh_hab", e.el_pais, n0),
-  "f-subsidios": () => serieM("Subsidios económicos a la energía, % del PBI de cada año", T.subsidios_energia.map(r => [r.anio, r.pct_pbi]), v => n2(v) + "%"),
+  "f-subsidios": () => serieM("Subsidios económicos a la energía, % del PBI de cada año", T.subsidios_energia.map(r => [r.anio, r.pct_pbi]), pct2),
   "f-hidro-provincias": () => provM("Petróleo, miles de barriles por día, doce meses más recientes", T.hidrocarburos_provincias, "pet_kbd", null, n0),
   "x-vaca-muerta": () => SERIE_CIFRA["f-hidro-provincias"](),
   "f-reservas": () => serieM("Reservas comprobadas de petróleo, años de producción", T.reservas_hidrocarburos.map(r => [r.anio, r.horizonte_pet]), n1),
@@ -5501,6 +5709,8 @@ const SERIE_CIFRA = {
   "f-balanza": () => serieM("Saldo del comercio de bienes por año, en millones de dólares", T.balanza_comercial.map(r => [r.anio, r.saldo]), n0, 12),
   "f-importaciones": () => serieM("Importaciones de bienes por año, en miles de millones de dólares", T.balanza_comercial.map(r => [r.anio, r.importaciones / 1000]), n1, 12),
   "f-cuenta-corriente": () => serieM("Saldo de la cuenta corriente por año, en millones de dólares", T.cuenta_corriente.map(r => [r.anio, r.cuenta_corriente]), n0, 12),
+  "f-riesgo-pais": () => T.riesgo_pais && serieM("Riesgo país, promedio del mes en puntos básicos, diciembre de cada año, el último mes completo y el mes en curso",
+    [...T.riesgo_pais].reverse().filter((r, i, t) => r.mes.endsWith("-12") || r.mes === SX.riesgo_pais.mes_completo || i === t.length - 1).map(r => [r.mes.endsWith("-12") ? r.mes.slice(0, 4) : mesCorto(r.mes), r.spread_pb]), n0, 12),
   "f-reservas-bcra": () => T.reservas_bcra && serieM("Reservas del Banco Central, en miles de millones de dólares, diciembre de cada año y el último mes",
     T.reservas_bcra.filter((r, i, t) => r.mes.endsWith("-12") || i === t.length - 1).map(r => [r.mes.endsWith("-12") ? r.mes.slice(0, 4) : mesCorto(r.mes), r.millones_usd / 1000]), n1, 12),
   "f-exporta-provincias": () => provM(`Exportaciones por provincia de origen, en millones de dólares, ${SX.provincias.anio}`, T.exportaciones_provincias, "millones_usd", null, n0),
@@ -5528,6 +5738,7 @@ const SERIE_CIFRA = {
   "x-hoteles-nr": () => serieM("Viajeros en hoteles que no residen en el país, en % del total", T.viajeros_hoteles_anual.map(r => [r.anio, r.no_residentes / r.total * 100]), pct),
   "f-eti": () => provM("Turistas del exterior cada 1.000 habitantes", T.turistas_extranjeros_provincias, "cada_1000", null, n1),
   "f-protegida": () => provM("Territorio dentro de áreas protegidas, en %", T.areas_protegidas_provincias, "pct_territorio", nt.pct, pct),
+  "f-emisiones": () => provM(`Emisiones por habitante, toneladas de CO₂ equivalente en ${GEI.anio}`, T.emisiones_provincias, "t_hab", GEI.pais_t_hab, n1),
   "f-parques": () => serieM("Superficie de las áreas protegidas nacionales, millones de hectáreas, por año", T.parques_nacionales_historia.map(r => [r.anio, (r.ha_terrestres + r.ha_marinas) / 1e6]), n1),
   "f-visitas": () => serieM("Visitas a parques nacionales por año, en millones", T.visitas_parques_nacionales.map(r => [r.anio, r.total / 1e6]), n1),
   "f-pesca": () => serieM("Pescados y mariscos desembarcados por año, en toneladas", T.desembarques_especies.map(r => [r.anio, r.Total]), n0),
@@ -5781,7 +5992,7 @@ if (PAGINA !== "inicio") {
     "f-bcra": ["dolar"], "f-petroleo": ["petroleo"], "f-gas": ["gas"], "f-gas-consumo": ["consumo gas"], "f-homicidios": ["homicidios", "homicidio", "asesinatos"],
     "f-robos": ["robos", "hurtos"], "f-delitos": ["delitos"], "f-mortalidad": ["mortalidad infantil"], "f-esperanza": ["esperanza vida"],
     "f-poblacion-proy": ["poblacion", "habitantes"], "f-chicos-escuela": ["chicos en edad escolar", "edad escolar", "alumnos"], "f-nacimientos": ["nacimientos", "natalidad"], "f-exportaciones": ["exportaciones", "exporta"],
-    "f-importaciones": ["importaciones"], "f-reservas-bcra": ["reservas"], "f-deuda": ["deuda"], "f-haberes": ["jubilacion", "jubilados", "jubilado"],
+    "f-importaciones": ["importaciones"], "f-reservas-bcra": ["reservas"], "f-riesgo-pais": ["riesgo pais", "embi", "bonos"], "f-deuda": ["deuda"], "f-haberes": ["jubilacion", "jubilados", "jubilado"],
     "f-auh": ["auh", "asignacion universal"], "f-desempleo": ["desempleo"], "f-aprender": ["aprender"], "f-escolarizacion": ["escolarizacion", "secundaria"],
     "f-censo": ["cloacas", "agua red"], "f-cobertura": ["obra social", "prepaga", "cobertura de salud", "sin cobertura"], "f-dengue": ["dengue", "mosquito"], "f-vacunas": ["vacuna", "vacunas", "vacunacion", "sarampion", "triple viral"], "f-internet": ["internet"], "f-glaciares": ["glaciares"], "f-cumbres": ["montaña", "montañas", "cerro", "cerros", "cumbre", "cumbres", "aconcagua", "altura"], "f-receptivo": ["turistas", "turismo"], "f-isac": ["construccion"],
     "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne"], "f-vino": ["vino"], "f-yerba": ["yerba"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
@@ -5793,6 +6004,7 @@ if (PAGINA !== "inicio") {
     "f-distancia-hospital": ["distancia al hospital", "hospital mas cercano", "lejos del hospital", "escuelas rurales", "acceso a la salud"],
     "f-escuelas-primarias": ["escuelas primarias", "escuela primaria", "cantidad de escuelas", "cuantas escuelas", "escuelas por chico"], "f-escuelas-secundarias": ["escuelas secundarias", "escuela secundaria", "colegios secundarios", "secundarias por chico"],
     "f-cobertura-suelo": ["monte nativo", "monte natural", "bosques", "desmonte", "deforestacion", "mapbiomas", "vegetacion natural"],
+    "f-emisiones": ["emisiones", "gases de efecto invernadero", "efecto invernadero", "dioxido de carbono", "co2", "carbono", "metano", "huella de carbono"],
     "f-telefonia": ["telefono fijo", "telefonia fija", "linea fija", "telefonia"], "f-tv-paga": ["tv paga", "television paga", "cable", "tv por cable", "tv satelital"],
     "f-abandono": ["abandono escolar", "abandono", "repitencia", "repiten", "dejan la escuela", "desercion escolar"],
     "f-deuda-provincias": ["deuda provincial", "deuda de las provincias", "deuda por provincia", "bonos provinciales"],
@@ -5968,7 +6180,7 @@ const vistas = new IntersectionObserver(es => {
     setTimeout(() => {
       f.querySelectorAll(".grafico[data-g]").forEach(gr => { if (gr.offsetParent) DIB[gr.dataset.g](!REDUCIR && !LLEGADA.activa); });
       // "Descargar imagen" solo si la ficha tiene un gráfico: se mira después de dibujarlo
-      const bi = f.querySelector(".accion.imagen"); if (bi) bi.hidden = !svgUnico(f);
+      const bi = f.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
     }, retraso);
   });
 }, {threshold: .12, rootMargin: "0px 0px -8% 0px"});

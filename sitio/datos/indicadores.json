@@ -1,5 +1,5 @@
 {
- "datos_actualizados": "23/11/2026",
+ "datos_actualizados": "05/12/2026",
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "indicadores": [
@@ -1487,6 +1487,78 @@
    "ficha": null
   },
   {
+   "variable": "emisiones_gei",
+   "unidad": "millones de toneladas de CO2 equivalente",
+   "fuente": "Subsecretaría de Ambiente, Inventario Nacional de Gases de Efecto Invernadero",
+   "desde": "1990",
+   "hasta": "2022",
+   "filas": 345,
+   "jurisdicciones": [
+    "00",
+    "02",
+    "06",
+    "10",
+    "14",
+    "18",
+    "22",
+    "26",
+    "30",
+    "34",
+    "38",
+    "42",
+    "46",
+    "50",
+    "54",
+    "58",
+    "62",
+    "66",
+    "70",
+    "74",
+    "78",
+    "82",
+    "86",
+    "90",
+    "94"
+   ],
+   "ficha": "https://datina.com.ar/naturaleza#f-emisiones"
+  },
+  {
+   "variable": "emisiones_gei_por_habitante",
+   "unidad": "toneladas de CO2 equivalente por habitante",
+   "fuente": "Subsecretaría de Ambiente, Inventario Nacional de Gases de Efecto Invernadero",
+   "desde": "2022",
+   "hasta": "2022",
+   "filas": 25,
+   "jurisdicciones": [
+    "00",
+    "02",
+    "06",
+    "10",
+    "14",
+    "18",
+    "22",
+    "26",
+    "30",
+    "34",
+    "38",
+    "42",
+    "46",
+    "50",
+    "54",
+    "58",
+    "62",
+    "66",
+    "70",
+    "74",
+    "78",
+    "82",
+    "86",
+    "90",
+    "94"
+   ],
+   "ficha": "https://datina.com.ar/naturaleza#f-emisiones"
+  },
+  {
    "variable": "empleo_construccion_cada_1000_hab",
    "unidad": "asalariados registrados cada 1.000 habitantes",
    "fuente": "OEDE, Secretaría de Trabajo (SIPA)",
@@ -1666,8 +1738,8 @@
    "unidad": "índice, 2004 = 100",
    "fuente": "INDEC, Estimador Mensual de Actividad Económica",
    "desde": "2004-01",
-   "hasta": "2026-08",
-   "filas": 272,
+   "hasta": "2026-09",
+   "filas": 273,
    "jurisdicciones": [
     "00"
    ],
@@ -2216,8 +2288,8 @@
    "unidad": "índice, 2017 = 100",
    "fuente": "INDEC, Encuesta de Supermercados",
    "desde": "2017-01",
-   "hasta": "2026-08",
-   "filas": 116,
+   "hasta": "2026-09",
+   "filas": 117,
    "jurisdicciones": [
     "00"
    ],
@@ -2240,8 +2312,8 @@
    "unidad": "% para los doce meses siguientes",
    "fuente": "Universidad Torcuato Di Tella, Centro de Investigación en Finanzas",
    "desde": "2006-08",
-   "hasta": "2026-10",
-   "filas": 243,
+   "hasta": "2026-11",
+   "filas": 244,
    "jurisdicciones": [
     "00"
    ],
@@ -3730,12 +3802,24 @@
    "ficha": "https://datina.com.ar/gobierno#f-cuentas-nacion"
   },
   {
+   "variable": "riesgo_pais_pb",
+   "unidad": "puntos básicos",
+   "fuente": "JP Morgan (EMBIG), vía el Banco Central de Reserva del Perú y ArgentinaDatos",
+   "desde": "1998-01",
+   "hasta": "2026-12",
+   "filas": 348,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/externo#f-riesgo-pais"
+  },
+  {
    "variable": "salario_bruto_maestro_grado_10_anios",
    "unidad": "pesos corrientes por mes",
    "fuente": "Coordinación General de Estudio de Costos del Sistema Educativo (CGECSE), Secretaría de Educación",
    "desde": "1T2017",
    "hasta": "4T2025",
-   "filas": 950,
+   "filas": 975,
    "jurisdicciones": [
     "00",
     "02",
@@ -3893,8 +3977,8 @@
    "unidad": "tarjetas",
    "fuente": "Secretaría de Transporte, datos abiertos",
    "desde": "2020-01",
-   "hasta": "2026-10",
-   "filas": 80,
+   "hasta": "2026-11",
+   "filas": 81,
    "jurisdicciones": [
     "00"
    ],
@@ -4334,8 +4418,8 @@
    "unidad": "miles de pesos",
    "fuente": "INDEC, Encuesta de Supermercados",
    "desde": "2017-01",
-   "hasta": "2026-08",
-   "filas": 2784,
+   "hasta": "2026-09",
+   "filas": 2808,
    "jurisdicciones": [
     "02",
     "06",

@@ -77,6 +77,7 @@ const L = TXP.externo = {
   // las reservas brutas: los meses de importaciones y los factores que las movieron
   mesesTexto: MI => `Con lo importado en los doce meses anteriores, las reservas brutas de ${mesPer(MI.mes)} equivalían a ${n1(MI.v)} meses de compras al exterior, contra ${n1(MI.hace_un_anio)} un año antes. ` +
     `Desde ${mesPer(MI.desde)}, el máximo fue de ${n1(MI.max)} meses, en ${mesPer(MI.max_mes)}, y el mínimo, de ${n1(MI.min)}, en ${mesPer(MI.min_mes)}.`,
+  riesgoPais: "Riesgo país", puntosBasicos: v => n0(v) + " puntos básicos",
   tresMeses: "3 meses", meses: v => n1(v) + " meses", mesesImp: "Meses de importaciones", reservas: "Reservas",
   factor: f => f.lab,
   factorCorto: {sector_publico: "Otras del sector público", efectivo_minimo: "Efectivo mínimo", organismos: "FMI y otros organismos"},
@@ -142,6 +143,18 @@ textosParte({
     `mensual de lo importado en los doce meses anteriores (INDEC): una referencia tradicional es que cubran al menos tres meses. "Qué las movió" muestra los factores con que el BCRA explica la variación de las reservas en lo que va del año, hasta el ` +
     `${fLarga(SX.reservas.factores_hasta)}: compras y ventas de divisas, préstamos y pagos de organismos internacionales como el FMI, otras operaciones del Tesoro, cambios en el ` +
     `efectivo mínimo que los bancos dejan en el BCRA y otras operaciones, entre ellas los cambios de cotización del oro y de las monedas. La tabla trae esos factores por año desde ${SX.reservas.factores_desde}.`,
+  "riesgo-pais": (() => { const R = SX.riesgo_pais;
+    return `El ${fLarga(R.fecha)} el riesgo país de la Argentina era de ${n0(R.valor)} puntos básicos: los bonos del país en dólares rendían ${n1(R.valor / 100)} puntos porcentuales más ` +
+      `que los del Tesoro de los Estados Unidos. Un año antes, el ${fLarga(R.fecha_hace_un_anio)}, era de ${n0(R.hace_un_anio)} puntos básicos. El máximo de la serie fue de ${n0(R.max)} puntos básicos, ` +
+      `el ${fLarga(R.max_fecha)}.`; })(),
+  "riesgo-pais-nota": `El riesgo país es el spread del índice EMBIG que calcula JP Morgan: la diferencia, en puntos básicos (100 puntos básicos son un punto porcentual), entre lo que rinden ` +
+    `los bonos soberanos de la Argentina emitidos en dólares y los bonos del Tesoro de los Estados Unidos. No mide la deuda ni la capacidad de pago: refleja cómo valúa el mercado esos bonos. ` +
+    `El índice es de JP Morgan y no tiene una serie oficial abierta, por eso el gráfico y la tabla muestran el promedio de cada mes y no cada día. Hasta el ${fLarga(SX.riesgo_pais.bcrp_hasta)} ` +
+    `sale de la serie del Banco Central de Reserva del Perú, que lo republica, y desde entonces de ArgentinaDatos, una API abierta` +
+    (SX.riesgo_pais.empalme === "bcrp_solo" ? `. Como las dos series difirieron demasiado en los últimos días que comparten, solo se muestra la del Banco Central de Reserva del Perú, que llega hasta esa fecha.`
+      : `, que en los últimos 60 días hábiles que tienen en común difiere en promedio ${n1(SX.riesgo_pais.dif_empalme)} puntos de la primera. Cuando el Banco Central de Reserva del Perú ` +
+        `actualice su serie, los últimos meses pueden cambiar unos puntos.`) +
+    ` El mes en curso es un promedio parcial.`,
   "socios-que-nota": `Valor FOB de las exportaciones y CIF de las importaciones, en dólares, del INDEC. Se pueden elegir los ${SQ.n} países con al menos ${n0(SQ.min)} millones de dólares de intercambio en ${SQ.anio}. ` +
     `Desde ${SX.socios_hist.sin_pais_desde}, el INDEC publica parte de las exportaciones como confidenciales, sin país ni rubro. En la fila de todo el mundo son "Sin rubro informado" y no están en la de ningún país. ` +
     `Por eso estos porcentajes no son los de "¿Qué exporta la Argentina?", donde el INDEC reparte lo confidencial entre los rubros. El valor por kilo es el total en dólares dividido por el peso neto, en dólares de cada año: mezcla productos muy distintos y no es un precio.`,
@@ -283,6 +296,11 @@ DIB["cuenta-corriente"] = a => {
       {k: "servicios", lab: L.servicios, c: FRI}, {k: "primario", lab: L.primario, corto: L.primarioCorto, c: css("--muted"), w: 1.8}]});
 };
 MED["reservas-bcra"] = "serie";
+/* Riesgo país (4 de diciembre de 2026, decisión del autor: BCRP de Perú y ArgentinaDatos): el promedio de cada mes, en puntos básicos */
+DIB["riesgo-pais"] = conTablas("riesgo-pais", ["riesgo_pais"], a => {
+  lineas(G("riesgo-pais"), {anim: a, data: [...T.riesgo_pais].reverse().map(r => ({...r, t: tPer(r.mes)})), x: "t", y0: 0, vf: L.puntosBasicos, yf: n0,
+    xl: r => L.mesPer(r.mes), mensual: true, series: [{k: "spread_pb", lab: L.riesgoPais, c: NAR}]});
+});
 /* Reservas netas (etapa 42, pedido del autor del 12 de octubre de 2026): las brutas y las netas por mes, de dónde salen las netas en el último mes
    (una cascada: las brutas, cada deuda a un año y lo que queda) y de qué están hechas las brutas */
 MED["reservas-netas"] = "serie";

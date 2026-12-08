@@ -55,7 +55,9 @@ const TERMINOS = `(() => {
   const MAL = [[/balotaje/i, "segunda vuelta"], [/pesos (de igual|del mismo) valor|a precios de hoy/i, "descontada la inflación"],
     [/transferencias discrecionales/i, "transferencias no automáticas"], [/las 24 provincias/i, "las 24 jurisdicciones"],
     [/pensi[oó]n(es)? (no contributivas? )?por discapacidad/i, "pensión por invalidez"], [/\\bleyes clave\\b/i, "leyes y proyectos clave"], [/efecto directo/i, "vida diaria"], [/qué no dice este/i, "Límites de estos datos"],
-    [/\\b[Ll]a Ciudad\\b|Ciudad (Autónoma )?de Buenos Aires/, "CABA"]];
+    [/\\b[Ll]a Ciudad\\b|Ciudad (Autónoma )?de Buenos Aires/, "CABA"],
+    // un porcentaje redondo va sin ",0" (pedido del autor del 2 de diciembre de 2026)
+    [/\\d,0+ ?%/, "un porcentaje redondo sin decimales (10%)"]];
   return MAL.flatMap(([rx, bien]) => [...t.matchAll(new RegExp(".{0,40}(" + rx.source + ").{0,30}", rx.flags + "g"))].slice(0, 2).map(m => [m[0].trim(), bien]));
 })()`;
 
@@ -124,7 +126,7 @@ async function revisarCifras(sec, prov) {
 }
 
 // de las 24 páginas fijas de las provincias (D3) se revisan dos: son la misma página, y el perfil de cada una se controla abajo con provincia.html?prov=
-const paginas = readdirSync(SITIO).filter(f => f.endsWith(".html") && !SALTEAR.has(f) && (!f.startsWith("provincia-") || ["provincia-neuquen.html", "provincia-caba.html"].includes(f))).sort();
+const paginas = readdirSync(SITIO).filter(f => f.endsWith(".html") && !SALTEAR.has(f) && (!f.startsWith("provincia-") || ["provincia-neuquen.html", "provincia-caba.html"].includes(f)) && (!/^(pobreza|salarios)-en-/.test(f) || ["pobreza-en-chaco.html", "salarios-en-neuquen.html"].includes(f))).sort();
 for (const pg of paginas) {
   await revisarPagina(pg);
   if (pg.startsWith("provincia-")) await p.eval(`localStorage.removeItem("prov")`);  // la página fija deja su provincia elegida: lo demás se revisa sin ella
@@ -520,6 +522,32 @@ const temasMal = await q.eval(`[...document.querySelectorAll("#secciones .tg-ite
   const subs = [...i.querySelectorAll(".tg-subs a")].every(a => { const b = a.getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === a; });
   return (f.position !== "absolute" || !alBorde) ? t + ": el enlace no cubre el tema" : !subs ? t + ": un subtema no se puede tocar" : ""; }).filter(Boolean).join(", ")`);
 if (temasMal) problemas.push(`index.html: ${temasMal}`);
+// una sola grilla en la portada (2 de diciembre de 2026, revisión "bloque contra bloque", decisión del autor): Explorá y Herramientas empiezan sus
+// columnas donde las tarjetas de los datos destacados, y Herramientas va sin el rótulo (modelo 3, paneles grises)
+const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width).map(e => Math.round(e.getBoundingClientRect().left)))].filter(x => x >= 0).sort((a, b) => a - b);
+  const d = L(".destacado").slice(0, 4).join(","), e = L("#secciones .tg").join(","), h = L("#herramientas-grid .herr").join(","), herr = [...document.querySelectorAll("#herramientas-grid .herr")], mal = [];
+  if (e !== d) mal.push("Explorá en " + e + " y los datos destacados en " + d);
+  if (h !== d) mal.push("Herramientas en " + h + " y los datos destacados en " + d);
+  // sin la lista de Provincias (3 de diciembre de 2026, pedido del autor: "ya está en el mapa, queda muy redundante"): a cada provincia se
+  // llega desde el mapa y, con el teclado, desde el menú Provincias de la barra
+  if (document.querySelector(".prov-home, .provincias-home, #provh-tit")) mal.push("la portada con la lista de Provincias");
+  // tarjetas balanceadas (pedido del autor del 2 de diciembre de 2026): en cada bloque, las de una misma fila miden lo mismo (2 píxeles de margen)
+  const fila = sel => { const g = {}; [...document.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width && r.left >= 0 && r.right <= innerWidth)
+    .forEach(r => { const t = Math.round(r.top + scrollY); (g[t] = g[t] || []).push(r.height); }); return Object.values(g).some(hs => Math.max(...hs) - Math.min(...hs) > 2); };
+  for (const [n, sel] of [["Datos destacados", ".destacado"], ["Explorá", "#secciones .tg"], ["Historias", "#art-grid-home .art-card"], ["Herramientas", "#herramientas-grid .herr"]])
+    if (fila(sel)) mal.push(n + " con tarjetas de distinto alto en una fila");
+  // el texto sobre el gris de los paneles, con 4,5 a 1 de contraste (el azul daba 4,37: los nombres van en azul hondo)
+  const lum = c => c.match(/[\\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+  const fondoDe = e => { for (let x = e; x; x = x.parentElement) { const f = getComputedStyle(x).backgroundColor; if (f !== "rgba(0, 0, 0, 0)") return f; } return "rgb(255, 255, 255)"; };
+  const bajos = [...document.querySelectorAll("#secciones .tg *, #herramientas-grid *, #art-grid-home *, .destacado *")]
+    .filter(e => e.getBoundingClientRect().width && [...e.childNodes].some(t => t.nodeType === 3 && t.textContent.trim()))
+    .filter(e => { const cs = getComputedStyle(e); if (parseFloat(cs.fontSize) >= 24) return false; const a = lum(cs.color), b = lum(fondoDe(e)); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 4.5; });
+  if (bajos.length) mal.push("texto con poco contraste sobre el gris: " + [...new Set(bajos.map(e => e.getAttribute("class") || e.tagName))].slice(0, 4).join(", "));
+  if (herr.some(a => { const t = a.querySelector(".sec-tipo"); return t && getComputedStyle(t).display !== "none"; })) mal.push("Herramientas con el rótulo");
+  // sin subtemas en Explorá (pedido del autor del 2 de diciembre de 2026): siguen en los menús y en el pie
+  if (document.querySelector("#secciones .tg-subs, #secciones .tg-item a + a")) mal.push("Explorá con subtemas");
+  return mal.join(", "); })()`);
+if (grilla) problemas.push(`index.html en 1280 píxeles: ${grilla}`);
 await q.eval("scrollTo(0, 0)");
 // la bajada de cada artículo va en su tarjeta solo en la lista de Artículos, no en la portada (paso 4)
 if (await q.eval(`document.querySelectorAll("#art-grid-home .art-dek").length`)) problemas.push("index.html: las tarjetas de artículos llevan bajada (va solo en Artículos)");
@@ -658,8 +686,11 @@ if ((await q.eval(`document.querySelectorAll("#gm-provincias a[data-cod]").lengt
 // los nombres de los grupos de Temas llevan a su lugar en la portada, y el último artículo de Historias es el primero de la lista
 const enlacesGrupo = await q.eval(`[...document.querySelectorAll("#gm-temas a.mx-gt-a")].map(a => a.getAttribute("href")).join(",")`);
 if (enlacesGrupo !== "./#tg-personas,./#tg-economia,./#tg-estado,./#tg-territorio") problemas.push(`trabajo.html: los grupos del menú Temas no llevan a la portada (${enlacesGrupo})`);
-const ultimoArt = await q.eval(`[document.querySelector("#gm-historias .mx-tarj-art")?.getAttribute("href"), document.querySelector("#gm-historias .mx-caja:nth-child(3) .mx-lista a")?.getAttribute("href"), document.querySelectorAll("#gm-historias .mx-tarj-art .mx-graf circle").length].join("|")`);
-if (!/^(a-[\w-]+)\|\1\|24$/.test(ultimoArt)) problemas.push(`trabajo.html: la tarjeta de Historias no es el último artículo con sus 24 jurisdicciones (${ultimoArt})`);
+// el gráfico es el que declara el artículo en MINI_ART (03): las 24 jurisdicciones o, desde el 1 de diciembre de 2026, una serie por año con su línea
+const ultimoArt = await q.eval(`(() => { const g = document.querySelector("#gm-historias .mx-tarj-art .mx-graf");
+  const graf = !g ? "sin gráfico" : g.classList.contains("mx-serie") ? (g.querySelector("path.lin") ? "serie" : "serie sin línea") : g.querySelectorAll("circle").length;
+  return [document.querySelector("#gm-historias .mx-tarj-art")?.getAttribute("href"), document.querySelector("#gm-historias .mx-caja:nth-child(3) .mx-lista a")?.getAttribute("href"), graf].join("|"); })()`);
+if (!/^(a-[\w-]+)\|\1\|(24|serie)$/.test(ultimoArt)) problemas.push(`trabajo.html: la tarjeta de Historias no es el último artículo con su gráfico (las 24 jurisdicciones o su serie) (${ultimoArt})`);
 await tecla("Escape");
 await q.ir(B + "trabajo.html", 1000);
 // El buscador de la lupa (Fase 2, paso 3): las flechas marcan una opción sin sacar el foco del campo y Enter la abre. Sin coincidencias,

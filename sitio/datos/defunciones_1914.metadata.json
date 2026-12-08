@@ -1,0 +1,55 @@
+{
+ "tabla": "defunciones_1914.csv",
+ "titulo": "¿Cuántas personas mueren por año?",
+ "descripcion": "Muertes registradas en el país por año, 1914 a 2024",
+ "seccion": "Salud",
+ "ficha": "https://datina.com.ar/salud#f-defunciones-siglo",
+ "fuente": "DEIS, Ministerio de Salud, serie histórica de defunciones y defunciones por causa, Grushka (2014) y Accinelli y Müller (Notas de Población, CELADE).",
+ "organismos": [
+  "DEIS (Dirección de Estadísticas e Información en Salud)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1914 a 2024",
+ "anio_desde": 1914,
+ "anio_hasta": 2024,
+ "filas": 111,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1914 a 2024"
+  },
+  {
+   "nombre": "muertes",
+   "tipo": "Número",
+   "valores": "119.852 a 436.799 (4 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/deis_defunciones_1914.csv",
+   "nombre": "Serie histórica de defunciones ocurridas en el país por jurisdicción, desde 1914",
+   "organismo": "DEIS",
+   "descargado": "2026-12-07",
+   "ultimo_intento": "2026-12-07",
+   "estado": "ok",
+   "url": "https://datos.salud.gob.ar/dataset/serie-historica-de-defunciones-ocurridas-en-argentina-por-jurisdiccion"
+  },
+  {
+   "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+   "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+   "organismo": "DEIS",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-07",
+   "estado": "ok",
+   "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántas personas mueren por año? Con datos de DEIS, Ministerio de Salud, serie histórica de defunciones y defunciones por causa, Grushka (2014) y Accinelli y Müller (Notas de Población, CELADE). https://datina.com.ar/salud#f-defunciones-siglo. Consultado el día de la consulta.",
+ "datos_actualizados": "05/12/2026"
+}

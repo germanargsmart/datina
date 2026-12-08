@@ -262,9 +262,13 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
         con_tabla = [a["de"] for a in al if a.get("tabla") == t]
         return list(dict.fromkeys(con_tabla or [a["de"] for i, _ in us for a in al if a["a"] == i]))
 
+    # una sigla o un nombre se reconoce como palabra entera (1 de diciembre de 2026): "SE" y "BAS" aparecían dentro de "Database" y la tabla
+    # del artículo de Maddison quedaba con la Secretaría de Energía y el British Antarctic Survey
+    nombra = lambda texto, x: re.search(r"(?<!\w)" + re.escape(x) + r"(?!\w)", norm(texto)) is not None
+
     def organismos(t, us):
         por_conjunto = {fuente_de.get(c) for c in conjuntos_de(t, us)}
-        por_texto = {o for i, _ in us for o, als in alias.items() if info.get(i, {}).get("fuente") and any(x in norm(info[i]["fuente"]) for x in als)}
+        por_texto = {o for i, _ in us for o, als in alias.items() if info.get(i, {}).get("fuente") and any(nombra(info[i]["fuente"], x) for x in als)}
         return sorted((por_conjunto or por_texto) - {None}, key=lambda o: norm(org[o].get("sigla") or org[o]["nombre"]))
 
     # de dónde sale cada tabla, con su fecha (plan técnico, fase 2, 13 de noviembre de 2026, para sitio/datos/catalogo.json): los archivos que

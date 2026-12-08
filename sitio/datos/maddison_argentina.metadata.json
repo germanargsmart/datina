@@ -1,0 +1,129 @@
+{
+ "tabla": "maddison_argentina.csv",
+ "titulo": "¿Cuánto se alejó la Argentina de los países ricos?",
+ "descripcion": "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.",
+ "seccion": "Precios y actividad",
+ "ficha": "https://datina.com.ar/a-paises-ricos",
+ "fuente": "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne",
+ "organismos": [],
+ "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1800 a 2022",
+ "anio_desde": 1800,
+ "anio_hasta": 2022,
+ "filas": 153,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1800 a 2022"
+  },
+  {
+   "nombre": "pbi_argentina",
+   "tipo": "Número",
+   "valores": "1.484 a 20.003"
+  },
+  {
+   "nombre": "pbi_estados_unidos",
+   "tipo": "Número",
+   "valores": "2.545,49 a 58.487,47"
+  },
+  {
+   "nombre": "pbi_europa_occidental",
+   "tipo": "Número",
+   "valores": "3.527,46 a 42.829,32 (4 celdas vacías)"
+  },
+  {
+   "nombre": "pbi_australia",
+   "tipo": "Número",
+   "valores": "826 a 52.049,43 (1 celda vacía)"
+  },
+  {
+   "nombre": "pbi_canada",
+   "tipo": "Número",
+   "valores": "1.441 a 45.529,65 (1 celda vacía)"
+  },
+  {
+   "nombre": "pbi_espana",
+   "tipo": "Número",
+   "valores": "1.317,91 a 34.957,47"
+  },
+  {
+   "nombre": "pbi_italia",
+   "tipo": "Número",
+   "valores": "2.522,57 a 36.310,73 (1 celda vacía)"
+  },
+  {
+   "nombre": "pbi_chile",
+   "tipo": "Número",
+   "valores": "824 a 22.740,72"
+  },
+  {
+   "nombre": "pbi_uruguay",
+   "tipo": "Número",
+   "valores": "1.838 a 20.181,94"
+  },
+  {
+   "nombre": "pbi_america_latina",
+   "tipo": "Número",
+   "valores": "1.459,47 a 15.395,22 (30 celdas vacías)"
+  },
+  {
+   "nombre": "argentina_frente_estados_unidos",
+   "tipo": "Número",
+   "valores": "26,14 a 83,01"
+  },
+  {
+   "nombre": "argentina_frente_europa_occidental",
+   "tipo": "Número",
+   "valores": "34,53 a 124,91 (4 celdas vacías)"
+  },
+  {
+   "nombre": "argentina_frente_australia",
+   "tipo": "Número",
+   "valores": "31,36 a 192,62 (1 celda vacía)"
+  },
+  {
+   "nombre": "argentina_frente_canada",
+   "tipo": "Número",
+   "valores": "31,72 a 156,73 (1 celda vacía)"
+  },
+  {
+   "nombre": "argentina_frente_espana",
+   "tipo": "Número",
+   "valores": "42,06 a 248,1"
+  },
+  {
+   "nombre": "argentina_frente_italia",
+   "tipo": "Número",
+   "valores": "35,8 a 245,25 (1 celda vacía)"
+  },
+  {
+   "nombre": "argentina_frente_chile",
+   "tipo": "Número",
+   "valores": "77,98 a 193,08"
+  },
+  {
+   "nombre": "argentina_frente_uruguay",
+   "tipo": "Número",
+   "valores": "63,64 a 163,71"
+  },
+  {
+   "nombre": "argentina_frente_america_latina",
+   "tipo": "Número",
+   "valores": "111,32 a 353,04 (30 celdas vacías)"
+  },
+  {
+   "nombre": "poblacion_argentina",
+   "tipo": "Número",
+   "valores": "534 a 46.736,25 (26 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuánto se alejó la Argentina de los países ricos? Con datos de Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), con los trabajos originales de cada país que reúne. https://datina.com.ar/a-paises-ricos. Consultado el día de la consulta.",
+ "datos_actualizados": "05/12/2026"
+}

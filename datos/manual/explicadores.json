@@ -1851,6 +1851,79 @@
     ]
    },
    {
+    "titulo": "La transición epidemiológica",
+    "texto": "A medida que baja la mortalidad, cambia también de qué se muere: las enfermedades infecciosas pierden peso y lo ganan las del corazón y la circulación, los tumores y las lesiones. Los demógrafos llaman a ese proceso transición epidemiológica. En la Argentina empezó temprano. Según Grushka, la esperanza de vida al nacer pasó de 33 a 75 años entre fines del siglo XIX y 2010, y en la década de 1950, cuando muchos países de la región recién empezaban, el país ya había hecho gran parte del recorrido. Las series por causa de Datina empiezan en 1979, con la transición avanzada: para los años anteriores, las cifras salen de la bibliografía.",
+    "fuentes": [
+     {
+      "nombre": "Grushka, C. Casi un siglo y medio de mortalidad en la Argentina. Revista Latinoamericana de Población 8(15), 2014, p. 99",
+      "url": "https://www.redalyc.org/pdf/3238/323835583005.pdf",
+      "cita": "La llamada transición epidemiológica describe el proceso empírico de descenso de la mortalidad, que es acompañado por una transformación en la estructura de sus causas."
+     },
+     {
+      "nombre": "Grushka, C. Casi un siglo y medio de mortalidad en la Argentina. Revista Latinoamericana de Población 8(15), 2014, p. 99",
+      "url": "https://www.redalyc.org/pdf/3238/323835583005.pdf",
+      "cita": "la caída de la mortalidad responde, en principio, a una reducción en la incidencia de las enfermedades transmisibles (infecciosas y parasitarias)"
+     },
+     {
+      "nombre": "Grushka, C. Casi un siglo y medio de mortalidad en la Argentina. Revista Latinoamericana de Población 8(15), 2014, p. 99",
+      "url": "https://www.redalyc.org/pdf/3238/323835583005.pdf",
+      "cita": "dando lugar a un aumento de la importancia relativa de las enfermedades del aparato circulatorio, las neoplasias y los traumatismos."
+     },
+     {
+      "nombre": "Grushka, C. Casi un siglo y medio de mortalidad en la Argentina. Revista Latinoamericana de Población 8(15), 2014, resumen, p. 93",
+      "url": "https://www.redalyc.org/pdf/3238/323835583005.pdf",
+      "cita": "La Esperanza de Vida al Nacer (evn) tuvo una tendencia prácticamente lineal, aumentando de 33 a 75 años."
+     },
+     {
+      "nombre": "Grushka, C. Casi un siglo y medio de mortalidad en la Argentina. Revista Latinoamericana de Población 8(15), 2014, p. 96",
+      "url": "https://www.redalyc.org/pdf/3238/323835583005.pdf",
+      "cita": "para ese entonces la Argentina ya había cubierto gran parte de su recorrido"
+     }
+    ]
+   },
+   {
+    "titulo": "Tasa ajustada por edad",
+    "texto": "La población del país envejeció, y en la vejez se muere más. Si se compara la cantidad de muertes por habitante de dos años o de dos provincias, una parte de la diferencia sale de las edades de la población y no del riesgo de morir. La tasa ajustada por edad corrige eso con el método directo: aplica las tasas de mortalidad de cada edad a una misma población estándar, que en Datina es la del país en 2022. El resultado es una cifra hipotética, que sirve solo para comparar: por eso la tasa ajustada no coincide con la cantidad de muertes por habitante de ningún año.",
+    "fuentes": [
+     {
+      "nombre": "OPS. Lineamientos básicos para el análisis de la mortalidad (2017), p. 69",
+      "url": "https://argentina.gob.ar/sites/default/files/lineamientos_esp-web.pdf",
+      "cita": "El objetivo de la estandarización por edad es eliminar la influencia de la distinta estructura de edad sobre las tasas de mortalidad objeto de la comparación"
+     },
+     {
+      "nombre": "OPS. Lineamientos básicos para el análisis de la mortalidad (2017), p. 71",
+      "url": "https://argentina.gob.ar/sites/default/files/lineamientos_esp-web.pdf",
+      "cita": "una medida resumen, una medida única, de la experiencia de mortalidad que tendría esa población si tuviera la estructura de edad de la población estándar."
+     },
+     {
+      "nombre": "OPS. Lineamientos básicos para el análisis de la mortalidad (2017), p. 70",
+      "url": "https://argentina.gob.ar/sites/default/files/lineamientos_esp-web.pdf",
+      "cita": "Las tasas ajustadas son tasas \"artificiales\" o \"hipotéticas\", y sirven exclusivamente a fines de comparación entre poblaciones."
+     }
+    ]
+   },
+   {
+    "titulo": "Causas poco precisas",
+    "texto": "El certificado de defunción pide la causa básica: la enfermedad que empezó la cadena de hechos que llevó a la muerte. Cuando en cambio se anota cómo terminó la vida, como un paro cardíaco, una insuficiencia respiratoria o una sepsis, o un síntoma, el dato es cierto pero no dice de qué enfermedad murió la persona. La Organización Panamericana de la Salud llama a esos registros causas poco útiles, y la literatura internacional, códigos basura. Su peso cambia mucho entre provincias, y donde es alto, las demás causas parecen más bajas. Datina no los reparte entre las demás causas: los muestra aparte, con una lista corta. Con una lista más amplia, la Academia Nacional de Medicina encuentra que casi la mitad de las muertes del país no tiene una causa suficientemente informativa.",
+    "fuentes": [
+     {
+      "nombre": "OPS. Lineamientos básicos para el análisis de la mortalidad (2017), p. 40",
+      "url": "https://argentina.gob.ar/sites/default/files/lineamientos_esp-web.pdf",
+      "cita": "En esta clasificación se engloban diversas causas que, aunque constituyen entidades clínicas definidas, aportan poca información sobre la causa de muerte desde la perspectiva poblacional"
+     },
+     {
+      "nombre": "OPS. Lineamientos básicos para el análisis de la mortalidad (2017), p. 40",
+      "url": "https://argentina.gob.ar/sites/default/files/lineamientos_esp-web.pdf",
+      "cita": "En la Región se acordó usar una lista adaptada por la OPS, bajo la denominación Causas poco útiles"
+     },
+     {
+      "nombre": "Macchia, A. y González Bernaldo de Quirós, F. Tendencia de la mortalidad en Argentina durante el período 2005 a 2024. Academia Nacional de Medicina, reporte técnico 5, p. 15",
+      "url": "https://anm.edu.ar/wp-content/uploads/2026/09/IIE-Reporte-tendencias-de-mortalidad-en-Argentina-final.pdf",
+      "cita": "La literatura internacional denomina habitualmente \"códigos basura\" a los códigos que no representan una causa básica válida o que aportan información insuficiente para orientar políticas."
+     }
+    ]
+   },
+   {
     "titulo": "Muertes reducibles",
     "texto": "Desde 1985 la Argentina clasifica las muertes de menores de un año según criterios de reducibilidad, con el objetivo de detectar problemas y orientar decisiones. Se consideran reducibles las defunciones cuya frecuencia podría bajar con el conocimiento científico actual y con distintas acciones, sobre todo de los servicios de salud. Las difícilmente reducibles son las que hoy no se pueden evitar. Los grupos de causas son distintos para el período neonatal y el posneonatal. La clasificación se revisó en 1996 y en 2011, cuando se sumó la categoría de no clasificables. En 2017 se actualizó para incorporar los códigos de la edición de la CIE-10 que se usa desde 2016.",
     "fuentes": [
@@ -4200,6 +4273,22 @@
       "nombre": "SMN, informe del clima 2023",
       "url": "https://www.argentina.gob.ar/node/412271",
       "cita": "Anomalías de temperatura media en Argentina desde 1961 a 2023, con respecto al valor medio 1991-2020"
+     }
+    ]
+   },
+   {
+    "titulo": "El inventario de gases de efecto invernadero",
+    "texto": "El Inventario Nacional de Gases de Efecto Invernadero estima las emisiones del país con las directrices del Panel Intergubernamental sobre Cambio Climático (IPCC). Suma el dióxido de carbono, el metano, el óxido nitroso y los gases fluorados, y cada uno se pasa a CO₂ equivalente: la cantidad de dióxido de carbono que calentaría lo mismo en cien años. Son emisiones netas: el uso de la tierra resta lo que absorben los bosques y los suelos. La desagregación por jurisdicción pone cada emisión donde ocurre, con los datos que se pueden ubicar: una central eléctrica cuenta en la provincia donde está, aunque la electricidad se use en otra. Lo que no se puede ubicar, o es del Estado nacional, queda sin asignar a ninguna provincia.",
+    "fuentes": [
+     {
+      "nombre": "Subsecretaría de Ambiente, Asignación del INGEI por jurisdicción (metodología)",
+      "url": "https://inventariogei.ambiente.gob.ar/files/Metodologia_INGEI_por_jurisdiccion-new.pdf",
+      "cita": "Si el dato de base no se encontraba desagregado y/o correspondía a la jurisdicción del Estado nacional, las emisiones han sido asignadas dentro de \"0_Sin Asignar\"."
+     },
+     {
+      "nombre": "Subsecretaría de Ambiente, Asignación del INGEI por jurisdicción (metodología)",
+      "url": "https://inventariogei.ambiente.gob.ar/files/Metodologia_INGEI_por_jurisdiccion-new.pdf",
+      "cita": "Se realizó una identificación de centrales por jurisdicción para asignar los consumos."
      }
     ]
    },

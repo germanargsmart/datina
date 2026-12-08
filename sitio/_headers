@@ -160,6 +160,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /datos/soja_departamentos.json
   Cache-Control: public, max-age=31536000, immutable
+/datos/emisiones_provincias_serie.json
+  Cache-Control: public, max-age=31536000, immutable
 /datos/supermercados_mensual.json
   Cache-Control: public, max-age=31536000, immutable
 /datos/corte_jueces.json
@@ -185,6 +187,8 @@
 /datos/puestos_provincias.json
   Cache-Control: public, max-age=31536000, immutable
 /datos/reservas_bcra.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/riesgo_pais.json
   Cache-Control: public, max-age=31536000, immutable
 /datos/voto_legisladores_y_provincia.json
   Cache-Control: public, max-age=31536000, immutable
@@ -217,6 +221,30 @@
 /datos/empleo_mujeres_provincias.json
   Cache-Control: public, max-age=31536000, immutable
 /datos/empleo_mujeres_edad.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/maddison_argentina.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/maddison_paises.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/maddison_crisis.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/maddison_periodos.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/maddison_fuentes.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/causas_muerte_ranking.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/causas_muerte_serie.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/causas_muerte_edades.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/causas_poco_precisas_provincias.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/causas_poco_precisas_pais.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/defunciones_1914.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/mortalidad_historica.json
   Cache-Control: public, max-age=31536000, immutable
 /consulta-ia.js
   Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,111 @@
+{
+ "tabla": "causas_muerte_edades.csv",
+ "titulo": "¿De qué se muere a cada edad?",
+ "descripcion": "Muertes por grupo de causa en % de las muertes de cada grupo de edad, 2022 a 2024",
+ "seccion": "Salud",
+ "ficha": "https://datina.com.ar/salud#f-causas-edad",
+ "fuente": "DEIS, Ministerio de Salud, estadísticas vitales.",
+ "organismos": [
+  "DEIS (Dirección de Estadísticas e Información en Salud)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 2022,
+ "anio_hasta": 2024,
+ "filas": 17,
+ "columnas": [
+  {
+   "nombre": "edad",
+   "tipo": "Texto",
+   "valores": "17 valores distintos"
+  },
+  {
+   "nombre": "muertes",
+   "tipo": "Número",
+   "valores": "2.504 a 463.730"
+  },
+  {
+   "nombre": "pct_circulatorias",
+   "tipo": "Número",
+   "valores": "0,98 a 32,86"
+  },
+  {
+   "nombre": "pct_tumores",
+   "tipo": "Número",
+   "valores": "0,46 a 27,94"
+  },
+  {
+   "nombre": "pct_respiratorias",
+   "tipo": "Número",
+   "valores": "4,74 a 25,27"
+  },
+  {
+   "nombre": "pct_infecciosas",
+   "tipo": "Número",
+   "valores": "2,51 a 7,62"
+  },
+  {
+   "nombre": "pct_covid",
+   "tipo": "Número",
+   "valores": "0,47 a 2,79"
+  },
+  {
+   "nombre": "pct_endocrinas",
+   "tipo": "Número",
+   "valores": "0,69 a 4,14"
+  },
+  {
+   "nombre": "pct_digestivas",
+   "tipo": "Número",
+   "valores": "0,35 a 6,87"
+  },
+  {
+   "nombre": "pct_externas",
+   "tipo": "Número",
+   "valores": "1,51 a 57,61"
+  },
+  {
+   "nombre": "pct_mal_definidas",
+   "tipo": "Número",
+   "valores": "3,52 a 8,37"
+  },
+  {
+   "nombre": "pct_perinatales_malformaciones",
+   "tipo": "Número",
+   "valores": "0,01 a 80,52"
+  },
+  {
+   "nombre": "pct_otras",
+   "tipo": "Número",
+   "valores": "1,99 a 17,37"
+  },
+  {
+   "nombre": "principal",
+   "tipo": "Texto",
+   "valores": "Afecciones del período perinatal, Causas externas: accidentes, agresiones…, Infarto y otras enfermedades isquémicas…, Neumonía e influenza"
+  },
+  {
+   "nombre": "principal_pct",
+   "tipo": "Número",
+   "valores": "7,49 a 57,61"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+   "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+   "organismo": "DEIS",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-07",
+   "estado": "ok",
+   "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿De qué se muere a cada edad? Con datos de DEIS, Ministerio de Salud, estadísticas vitales. https://datina.com.ar/salud#f-causas-edad. Consultado el día de la consulta.",
+ "datos_actualizados": "05/12/2026"
+}

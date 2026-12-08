@@ -1,0 +1,81 @@
+{
+ "tabla": "causas_muerte_ranking.csv",
+ "titulo": "¿De qué mueren los argentinos?",
+ "descripcion": "Causas de muerte más frecuentes en el país, en % de las muertes de cada sexo y grupo de edad, 2024",
+ "seccion": "Salud",
+ "ficha": "https://datina.com.ar/salud#f-causas-ranking",
+ "fuente": "DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022.",
+ "organismos": [
+  "DEIS (Dirección de Estadísticas e Información en Salud)",
+  "INDEC (Instituto Nacional de Estadística y Censos)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 2024,
+ "anio_hasta": 2024,
+ "filas": 756,
+ "columnas": [
+  {
+   "nombre": "sexo",
+   "tipo": "Texto",
+   "valores": "Mujeres, Todos, Varones"
+  },
+  {
+   "nombre": "edad",
+   "tipo": "Texto",
+   "valores": "80 y más, De 15 a 34, De 35 a 64, De 65 a 79, Menores de 15, Todas las edades"
+  },
+  {
+   "nombre": "puesto",
+   "tipo": "Número",
+   "valores": "1 a 40 (108 celdas vacías)"
+  },
+  {
+   "nombre": "causa",
+   "tipo": "Texto",
+   "valores": "42 valores distintos"
+  },
+  {
+   "nombre": "muertes",
+   "tipo": "Número",
+   "valores": "0 a 94.608"
+  },
+  {
+   "nombre": "pct",
+   "tipo": "Número",
+   "valores": "0 a 56,5"
+  },
+  {
+   "nombre": "cada_100000",
+   "tipo": "Número",
+   "valores": "0 a 6.586,75"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
+   "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
+   "organismo": "DEIS",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-07",
+   "estado": "ok",
+   "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
+  },
+  {
+   "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+   "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+   "organismo": "INDEC",
+   "descargado": "2026-12-05",
+   "ultimo_intento": "2026-12-05",
+   "estado": "ok",
+   "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿De qué mueren los argentinos? Con datos de DEIS, Ministerio de Salud, estadísticas vitales, e INDEC, proyecciones de población 2022 a 2040, base Censo 2022. https://datina.com.ar/salud#f-causas-ranking. Consultado el día de la consulta.",
+ "datos_actualizados": "05/12/2026"
+}

@@ -134,10 +134,12 @@ assert not _rep, f"ids repetidos en la plantilla: {_rep}"
 # (ver abajo) y en datina.js salen del resumen (R). Solo pueden quedar escritos los hechos fijos de FIJOS, reconocidos por el texto
 # que los rodea. Un año reciente escrito a mano en otro lugar hace que el sitio no se arme.
 # (la SUBE desde diciembre de 2024 y mayo de 2025, la encuesta que el INDEC reformula desde 2026, el cambio de fuente de los nacimientos,
-# el nombre de las proyecciones de población del INDEC y los límites para comprar dólares que rigieron hasta abril de 2025)
+# el nombre de las proyecciones de población del INDEC, los límites para comprar dólares que rigieron hasta abril de 2025 y, desde el 1 de
+# diciembre de 2026, el año de publicación de las dos citas del artículo de los países ricos: Bolt y van Zanden (2024) y Guthmann (2025))
 FIJOS = ["en 2024 se anunció el pase", "diciembre de 2024 el subte", "diciembre de 2024 parte de los viajes", "mayo de 2025 pagos con qr", "desde 2026 el indec reformula",
          "hasta octubre de 2026 el sitio", "2022 a 2040, base censo", "septiembre de 2019 y abril de 2025",
-         "enero de 2026 incluyen la venta", "internet archive de septiembre de 2024"]
+         "enero de 2026 incluyen la venta", "internet archive de septiembre de 2024",
+         "la revista de la cepal n.° 145 (2025)", "bolt y van zanden, 2024, journal of economic surveys"]
 
 
 def anios_a_mano(nombre, fuente):
@@ -221,7 +223,7 @@ FRECUENCIA = {
     "f-empleo": "mes", "f-salarios": "trimestre", "f-rotacion": "trimestre", "f-exportaciones": "semestre",
     # Sector externo
     "f-balanza": "mes", "f-exporta-rubros": "mes", "f-complejos": "semestre", "f-destinos": "semestre", "f-exporta-provincias": "anio",
-    "f-importaciones": "mes", "f-origen": "mes", "f-cuenta-corriente": "trimestre", "f-reservas-bcra": "mes", 
+    "f-importaciones": "mes", "f-origen": "mes", "f-cuenta-corriente": "trimestre", "f-reservas-bcra": "mes", "f-riesgo-pais": "mes", 
     # Economía y precios
     "f-inflacion": "mes", "f-inflacion-rubros": "mes", "f-mayoristas": "mes", "f-socios-que": "anio", "f-valor-kilo": "anio", "f-canastas": "mes", "f-salario-minimo": "mes", "f-crianza": "mes", "f-salario-real": "mes", "f-emae": "mes", "f-sectores-empleo": "trimestre", "f-industria": "mes", "f-socios": "mes", "f-socios-hist": "anio", "f-supermercados": "mes", "f-bcra": "mes", "f-expectativas": "mes", "f-confianza-consumidor": "mes",
     # Empresas y oportunidades
@@ -229,7 +231,7 @@ FRECUENCIA = {
     # Pobreza y hogares
     "f-pobreza": "semestre", "f-pobreza-ninez": "semestre", "f-ingresos-aglomerados": "trimestre", "f-censo": "censo", "f-internet": "trimestre", "f-telefonia": "trimestre", "f-tv-paga": "trimestre",
     # Salud
-    "f-esperanza": "censo", "f-cobertura": "censo", "f-dengue": "anio", "f-vacunas": "anio", "f-medicos": "anio", "f-hospitales": "anio", "f-distancia-hospital": "anio", "f-causas-muerte": "anio", "f-transito": "anio", "f-mortalidad": "anio", "f-causas-infantiles": "anio", "f-muertes": "anio", "f-suicidio": "anio",
+    "f-esperanza": "censo", "f-cobertura": "censo", "f-dengue": "anio", "f-vacunas": "anio", "f-medicos": "anio", "f-hospitales": "anio", "f-distancia-hospital": "anio", "f-causas-muerte": "anio", "f-causas-ranking": "anio", "f-causas-historia": "anio", "f-defunciones-siglo": "anio", "f-causas-edad": "anio", "f-poco-precisas": "anio", "f-transito": "anio", "f-mortalidad": "anio", "f-causas-infantiles": "anio", "f-muertes": "anio", "f-suicidio": "anio",
     "f-suicidio-prov": "anio", "f-edad": "anio",
     # Seguridad
     "f-delitos": "anio", "f-robos": "anio", "f-homicidios": "anio", "f-carceles": "anio", "f-sin-condena": "anio",
@@ -267,7 +269,7 @@ FRECUENCIA = {
     # Naturaleza
     "f-protegida": "anio", "f-parques": "anio", "f-visitas": "mes", "f-especies": "anio", "f-pesca": "anio",
     "f-pesca-rio": "anio",
-    "f-soja": "anio", "f-cobertura-suelo": "anio",
+    "f-soja": "anio", "f-cobertura-suelo": "anio", "f-emisiones": "inventario",
     # las cumbres más altas: la tabla del IGN y el relieve los arma scripts/cumbres_relieve.py, fuera de la descarga del día 5
     "f-cumbres": "a_mano",
     # Curiosidades
@@ -563,7 +565,7 @@ def bloques(h):
 
 # página a la que pertenece cada bloque
 PAGINA_DE_BLOQUE = {"portada": "inicio", "secciones": "inicio", "articulos-home": "inicio", "herramientas-home": "inicio",
-                    "destacados": "inicio", "provincias-home": "inicio",
+                    "destacados": "inicio",
                     "provincias": "provincia", "nosotros": "nosotros", "usar-datos": "usar-datos", "contacto": "contacto", "no-encontrada": "404",
                     "laboratorio": "laboratorio"}
 def pagina_de(b):
@@ -755,15 +757,19 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "exportaciones_dolar_trimestral", "exportaciones_cantidades_anual",
              "inflacion_mensual", "inflacion_detalle", "transito_pais", "mujeres_congreso", "tarifa_luz", "canasta_mensual", "salario_minimo_canasta", "salario_real_mensual", "actividad_mensual",
              "nacidos_otro_pais_paises", "radicaciones_nacionalidad", "argentinos_exterior_destinos",
-             "migraciones_departamentos", "soja_departamentos", "supermercados_mensual", "corte_jueces", "corte_composicion", "corte_presidentes", "bcra_variables",
+             "migraciones_departamentos", "soja_departamentos", "emisiones_provincias_serie", "supermercados_mensual", "corte_jueces", "corte_composicion", "corte_presidentes", "bcra_variables",
              # D2 del plan de mejora (28 de octubre de 2026): las tablas más pesadas que solo usa el dibujo de su ficha
              "exportaciones_destinos", "reservas_netas", "combustibles_anual", "confianza_consumidor", "expectativas_inflacion", "confianza_gobierno",
              # D2, segunda parte (4 de noviembre de 2026): más tablas que solo usa su ficha o el perfil de una provincia. nombres_top y censos_provincias no
              # pueden pasar: el texto de un artículo o una parte del perfil las leen apenas carga la página
-             "puestos_provincias", "reservas_bcra", "voto_legisladores_y_provincia", "dengue_provincias", "inflacion_personal",
+             "puestos_provincias", "reservas_bcra", "riesgo_pais", "voto_legisladores_y_provincia", "dengue_provincias", "inflacion_personal",
              "empresas_tamano_sector", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
              "mortalidad_infantil_causas", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "cobertura_tipo_provincias",
-             "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad"]
+             "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad",
+             "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes",
+             # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): solo las usan sus fichas
+             "causas_muerte_ranking", "causas_muerte_serie", "causas_muerte_edades", "causas_poco_precisas_provincias", "causas_poco_precisas_pais",
+             "defunciones_1914", "mortalidad_historica"]
 D = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))
 D["diferidas"] = {}
 for nombre in DIFERIDAS:
@@ -912,6 +918,14 @@ TABLAS_SIN_LICENCIA_DATINA = {
     "mapa_creencias_libertad": ("Datos de V-Dem (Varieties of Democracy), versión 16, con licencia Creative Commons Atribución-CompartirIgual 4.0 "
                                 "(CC BY-SA 4.0), citando a V-Dem. Los dos índices de restricciones a la religión son cifras publicadas por Pew "
                                 "Research Center, citadas como extracto", "https://v-dem.net/data/the-v-dem-dataset/"),
+    # De qué se muere (7 de diciembre de 2026, decisión del autor: la base de la OMS como excepción declarada, fuera de la API, los Dataset y
+    # llms.txt): las dos tablas que llevan años de la OMS (1979 a 2004) y las cifras publicadas de la historia larga, citadas como extracto
+    **{t: ("Los años 1979 a 2004 son de la Base de Mortalidad de la Organización Mundial de la Salud (WHO Mortality Database), con lo que la "
+           "DEIS le informa, y se pueden usar sin fines comerciales citando a la OMS. Desde 2005, defunciones de la DEIS, Ministerio de Salud. Lo "
+           "que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.who.int/data/data-collection-tools/who-mortality-database")
+       for t in ("causas_muerte_serie", "causas_poco_precisas_pais")},
+    "mortalidad_historica": ("Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller "
+                             "(Notas de Población, CELADE), citadas como extracto con su obra y su página", "https://www.redalyc.org/pdf/3238/323835583005.pdf"),
 }
 # Catálogo único (plan técnico, fase 2, 13 de noviembre de 2026): sitio/datos/catalogo.json, con una entrada por tabla del Catálogo: qué mide,
 # de dónde sale (los organismos y cada archivo, con el día en que se bajó o se armó), cada cuánto se actualiza, la cobertura, el período,
@@ -1500,6 +1514,11 @@ def _r1(v):
     return str(decimal.Decimal(str(v)).quantize(decimal.Decimal("0.1"), decimal.ROUND_HALF_UP)).replace(".", ",")
 
 
+def _pct1(v):
+    """Un porcentaje como pct() de datina.js: un decimal y sin ",0" si es redondo ("10%", no "10,0%", pedido del autor del 2 de diciembre de 2026)"""
+    return re.sub(r",0$", "", _r1(v)) + "%"
+
+
 def _mx_caja(pre, clave, nombre, icono, renglones, href=None):
     """Una caja de un menú en cajas: el ícono, el nombre del grupo y sus renglones (enlaces con › a la derecha). El nombre es un enlace, en azul y
     con una flecha, cuando hay adónde ir (los grupos de Temas, a su lugar en la portada, el Laboratorio y Artículos), y si no, un rótulo en tinta
@@ -1527,7 +1546,7 @@ _mx_boton = lambda t: f'<span class="boton mx-pill">{e(t)}{_MX_IR}</span>'
 
 def _mx_rutas():
     """La tarjeta de Rutas comerciales: el mapa del mundo con los recorridos y la parte de los cuatro destinos principales, del último año"""
-    partes = "".join(f'<span>{e(n)} <b>{_r1(v)}%</b></span>' for _, n, v in MUNDO_PARTES)
+    partes = "".join(f'<span>{e(n)} <b>{_pct1(v)}</b></span>' for _, n, v in MUNDO_PARTES)
     return (f'<a class="mx-tarj" href="{url_menu("rutas")}"><img class="mx-mundo" src="img/menu-mundo.svg?v={V_MUNDO}" width="280" height="170" alt="" '
             f'loading="lazy" decoding="async"><span class="mx-tarj-t">{e(nombre_menu("rutas"))}</span><span class="mx-tarj-d">{e(_SEC_PREG("rutas"))}</span>'
             f'<span class="mx-partes"><span class="mx-partes-t">De lo exportado en {MUNDO_ANIO}:</span>{partes}</span>{_mx_boton("Ver el mapa")}</a>')
@@ -1598,10 +1617,13 @@ def _provincias_cajas(pre):
 # más nuevo"): su pregunta, un gráfico chico de su tabla y su respuesta, que escribe en cada página scripts/texto_en_html.mjs (span.art-resp, la
 # misma de la lista de Artículos; en la edición en inglés va vacía). El más nuevo es el primero de la lista de artículos (ART_SERIE de
 # scripts/partes/articulos.js), que tiene que ser también el primero de la plantilla. Cada artículo que pueda quedar primero declara su gráfico
-# en MINI_ART: "provincias" (las 24 de mayor a menor, con la línea del país), sacado de su tabla en sitio/datos/. El gráfico tiene que medir
+# en MINI_ART: "provincias" (las 24 de mayor a menor, con la línea del país) o, desde el 1 de diciembre de 2026, "serie" (una línea por año,
+# como la de V-Dem en Herramientas), sacado de su tabla en sitio/datos/. El gráfico tiene que medir
 # lo mismo que la respuesta del artículo. Si el primero no tiene gráfico, el armado frena
 _TITULO_CORTE = texto(re.search(r'<article class="lab-pieza[^"]*" id="l-corte-lab".*?<h2[^>]*>(.*?)</h2>', base, re.S).group(1))
 MINI_ART = {
+    "a-paises-ricos": {"tipo": "serie", "tabla": "maddison_argentina", "x": "anio", "valor": "argentina_frente_europa_occidental", "desde": 1875,
+                       "rotulo": lambda: f"PBI por habitante de la Argentina como % del de Europa occidental, 1875 a {RESUMEN['maddison']['ultimo']}"},
     "a-empleo-mujeres": {"tipo": "provincias", "tabla": "empleo_mujeres_provincias", "valor": "pct_mujeres",
                          "rotulo": lambda: f"Mujeres de 25 a 54 años con empleo en {RESUMEN['empleo_mujeres']['anio']}, por provincia, en %"},
 }
@@ -1627,14 +1649,31 @@ def _mx_mini_provincias(m):
                      for i, (_, p) in enumerate(v))
     nom = lambda c: e(NOMBRE_PROV[c])
     return (f'<svg class="mx-graf" viewBox="0 0 {W} {H + 6}" aria-hidden="true" focusable="false">'
-            f'<path class="pais" d="M0,{Y(pais):.1f}H{W}"/><text class="p" x="{W}" y="{Y(pais) - 5:.1f}" text-anchor="end">País <tspan class="val">{_r1(pais)}%</tspan></text>{puntos}'
-            f'<text x="{X(0) + 9:.1f}" y="{Y(v[0][1]) + 4:.1f}">{nom(v[0][0])} <tspan class="val">{_r1(v[0][1])}%</tspan></text>'
-            f'<text x="{X(23) - 9:.1f}" y="{Y(v[23][1]) + 4:.1f}" text-anchor="end">{nom(v[23][0])} <tspan class="val">{_r1(v[23][1])}%</tspan></text></svg>')
+            f'<path class="pais" d="M0,{Y(pais):.1f}H{W}"/><text class="p" x="{W}" y="{Y(pais) - 5:.1f}" text-anchor="end">País <tspan class="val">{_pct1(pais)}</tspan></text>{puntos}'
+            f'<text x="{X(0) + 9:.1f}" y="{Y(v[0][1]) + 4:.1f}">{nom(v[0][0])} <tspan class="val">{_pct1(v[0][1])}</tspan></text>'
+            f'<text x="{X(23) - 9:.1f}" y="{Y(v[23][1]) + 4:.1f}" text-anchor="end">{nom(v[23][0])} <tspan class="val">{_pct1(v[23][1])}</tspan></text></svg>')
+
+
+def _mx_mini_serie(m):
+    """Una línea por año desde m["desde"], con el primer y el último año abajo, como la de V-Dem. Sin el último valor escrito: la respuesta del
+    artículo, justo debajo, da las cifras (en el de los países ricos, promedios de tres años, que no son el punto del último año)"""
+    with open(SITIO / "datos" / f"{m['tabla']}.csv", encoding="utf-8", newline="") as f:
+        v = [(int(r[m["x"]]), float(r[m["valor"]])) for r in csv.DictReader(f) if r[m["valor"]] and int(r[m["x"]]) >= m["desde"]]
+    assert len(v) > 100 and all(b[0] - a[0] == 1 for a, b in zip(v, v[1:])), f"{m['tabla']}: la tarjeta del menú Historias necesita {m['valor']} de todos los años"
+    W, H = 240, 84
+    (x0, _), (x1, ult) = v[0], v[-1]
+    tope = max(p for _, p in v)
+    X = lambda a: (a - x0) / (x1 - x0) * (W - 8) + 4
+    Y = lambda p: H - 4 - p / tope * (H - 12)
+    d = "".join(f'{"L" if i else "M"}{X(a):.1f},{Y(p):.1f}' for i, (a, p) in enumerate(v))
+    return (f'<svg class="mx-graf mx-serie" viewBox="0 0 {W} {H + 16}" aria-hidden="true" focusable="false">'
+            f'<path class="area" d="{d}L{X(x1):.1f},{H - 4}L{X(x0):.1f},{H - 4}Z"/><path class="eje" d="M4,{H - 4}H{W - 4}"/><path class="lin" d="{d}"/>'
+            f'<circle class="ext" cx="{X(x1):.1f}" cy="{Y(ult):.1f}" r="3.5"/><text x="4" y="{H + 12}">{x0}</text><text x="{W - 4}" y="{H + 12}" text-anchor="end">{x1}</text></svg>')
 
 
 def _mx_ultimo():
     m = MINI_ART[_ART_NUEVO]
-    graf = {"provincias": _mx_mini_provincias}[m["tipo"]](m)
+    graf = {"provincias": _mx_mini_provincias, "serie": _mx_mini_serie}[m["tipo"]](m)
     return (f'<a class="mx-tarj mx-tarj-art" href="{url_pagina(_ART_NUEVO)}"><span class="mx-rot">El último artículo</span>'
             f'<span class="mx-tarj-t">{e(_NOTA_DE[_ART_NUEVO][2])}</span>{graf}<span class="mx-eje">{e(m["rotulo"]())}</span>'
             f'<span class="art-resp" data-art="{_ART_NUEVO}"></span>{_mx_boton("Leer el artículo")}</a>')
@@ -1757,8 +1796,9 @@ _LUPA_ICO = ('<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hi
 _menu = (f'<button type="button" class="menu-buscar" data-abre-lupa>{_LUPA_ICO}<span>Buscar datos, temas, provincias</span></button>'
          + "".join(f'<details class="menu-parte" name="mp-partes"><summary>{e(n)}{_FLECHA}</summary><div class="menu-parte-cont">{contenido_menu(m, "mp")}</div></details>'
                    for m, n in _PARTES))
-# Los temas de la portada (etapa 36): cada grupo con sus secciones (ícono, nombre y pregunta corta), y debajo de una categoría sus otras
-# secciones. Desde la etapa 39 los escribe el constructor: van justo debajo de lo azul y, si los pusiera datina.js al llegar, Artículos saltaba
+# Los temas de la portada (etapa 36): cada grupo con sus secciones (ícono, nombre y pregunta corta). Hasta el 2 de diciembre de 2026, debajo de
+# una categoría iban sus otras secciones (Migraciones, Sector privado, Petróleo y gas...): ese día el autor pidió sacarlas de la portada, y siguen
+# en los menús, en el pie y en la fila de su categoría. Desde la etapa 39 los escribe el constructor: van justo debajo de lo azul y, si los pusiera datina.js al llegar, Artículos saltaba
 # hacia abajo. Cada grupo es una columna (hasta el 11 de octubre de 2026, "Y además" iba debajo del grupo con menos secciones)
 _SEC = {s[0]: s for s in SECCIONES}
 
@@ -1767,12 +1807,11 @@ def _tema_portada(it):
     nom, subs = it if isinstance(it, tuple) else (None, [it])
     s = _SEC[subs[0]]
     ico = icono_svg(SEC_ICONO[s[0]]).replace('class="iso ', 'class="iso tg-ico ', 1)
-    # Fase 2, paso 2: si la entrada de la categoría no se llama como ella (Economía: Precios y actividad), la tarjeta lleva el nombre de su
-    # página y la categoría queda como rótulo de las demás, como en los menús
-    cat = f'<span class="tg-cat">{e(nom)}:</span> ' if nom and nom != s[1] else ""
-    otras = ('<p class="tg-subs">' + cat + "".join(f'<a href="{url_pagina(x)}">{e(TITULO_DE[x])}</a>' for x in subs[1:]) + "</p>") if len(subs) > 1 else ""
+    # Fase 2, paso 2: si la entrada de la categoría no se llama como ella (Economía: Precios y actividad), el tema lleva el nombre de su
+    # página, como en los menús
+    cat = bool(nom and nom != s[1])
     return (f'<li class="tg-item"><a class="tg-link" href="{url_pagina(s[0])}">{ico}<span class="tg-txt">'
-            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span class="tg-preg">{e(s[7] or s[2])}</span></span></a>{otras}</li>')
+            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span class="tg-preg">{e(s[7] or s[2])}</span></span></a></li>')
 
 
 _grupo_portada = lambda g, n, items: (f'<section class="tg tg-{g}" aria-labelledby="tg-{g}"><h3 class="tg-tit" id="tg-{g}">{e(n)}</h3>'
@@ -1840,12 +1879,9 @@ _datos_destacados = (f'<div class="conmutador dd-grupos" role="group" aria-label
                                          f'{e(TITULO_DE[f[1]])}</span><h3 class="dd-preg"><a href="{url_pagina(UBIC[f[0]])}#{f[0]}">{e(_PREG_DEST.get(f[0], f[2]))}</a></h3>'
                                          '<span class="c-num"></span><span class="c-txt"></span><span class="dd-mini"></span></li>' for f in fs) + "</ul></section>"
                                for g, n, fs in _dd_grupos))
-# Provincias: las 24 jurisdicciones con su bandera, cada una a su perfil. Es también la forma de llegar con el teclado a lo que muestra
-# el mapa de la portada, que el teclado saltea. Sin bajada desde el 10 de noviembre de 2026 (pedido del autor, como Historias y Herramientas):
-# Departamentos y Ordenar las 24 están en el menú Provincias y en el pie
-_provincias_home = ('<ul class="prov-home">'
-                    + "".join(f'<li><a href="{PAG_PROV[c]}"><img class="bandera" src="datos/banderas/{c}.png" alt="" width="24" height="16" '
-                              f'loading="lazy" decoding="async">{e(NOMBRE_PROV[c])}</a></li>' for c in _PROVS) + "</ul>")
+# Provincias ya no va en la portada (3 de diciembre de 2026, pedido del autor: "ya está en el mapa, queda muy redundante"). Fue una
+# lista de las 24 jurisdicciones con su bandera, del 2 al 3 de diciembre por región y el 3 con la silueta de cada una. A cada perfil se
+# llega desde el mapa de la portada y, con el teclado (que saltea el mapa), desde el menú Provincias de la barra
 # Historias con datos: los tres artículos los agrega datina.js (el de la relación más marcada primero, regla aprobada el 5 de octubre de
 # 2026) antes de las piezas del Laboratorio con página propia, que escribe el constructor
 _historias_home = "".join(f'<a class="tarjeta art-card" href="{i}"><span class="art-ico">{icono_svg(ico)}</span><span class="art-txt">'
@@ -1862,7 +1898,7 @@ def _tarjeta_herr(p):
 _herramientas_home = "".join(_tarjeta_herr(p) for p in [q for q, m in FUERA_DE_MENU.items() if m == "herramientas"]
                              + _secs_de(next(x[4] for x in MENUS if x[0] == "herramientas")))
 for marca, valor in {"<!--TEMAS-BARRA-->": _barra, "<!--TEMAS-MENU-->": _menu, "<!--GRUPOS-MENU-->": _grupos_menu, "<!--CATALOGO-->": _catalogo,
-                     "<!--DESTACADOS-->": _destacados, "<!--DATOS-DESTACADOS-->": _datos_destacados, "<!--PROVINCIAS-HOME-->": _provincias_home,
+                     "<!--DESTACADOS-->": _destacados, "<!--DATOS-DESTACADOS-->": _datos_destacados,
                      "<!--HISTORIAS-HOME-->": _historias_home, "<!--HERRAMIENTAS-HOME-->": _herramientas_home,
                      '<div class="secciones-grid" id="secciones-grid"></div>': f'<div class="secciones-grid" id="secciones-grid">{_temas_portada}</div>'}.items():
     assert base.count(marca) == 1, marca
@@ -1880,20 +1916,23 @@ if not FORMULARIOS:
     # lo arma al cargar, así los robots que juntan correos no lo leen. Sin JavaScript, escrito con "arroba"
     _correo = SITIO_CONF.get("correo_contacto", "").strip()
     assert not _correo or re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", _correo), 'datos/manual/sitio.json: "correo_contacto" no es un correo'
-    # desde el 25 de noviembre de 2026 (pedido del autor), con nombre, apellido, correo y mensaje: Enviar abre el programa de correo de quien escribe
-    # con el mensaje armado para esa dirección (datina.js). No pasa por ningún servidor. Sin JavaScript queda oculto y se ve solo la dirección.
-    # Los textos no dicen "formulario": la prueba de metadatos (E9) lo reserva para el aviso de cuando no hay correo
+    # desde el 4 de diciembre de 2026 (decisión del autor), con un solo dato obligatorio: el mensaje sale por /api/contacto (functions/_contacto/) y,
+    # si esa función no está configurada o no contesta, se abre el programa de correo de quien escribe con el mensaje armado (datina.js). Sin JavaScript
+    # queda oculto y se ve solo la dirección. Los textos no dicen "formulario": la prueba de metadatos (E9) lo reserva para el aviso de cuando no hay correo
     _c_rev = _correo[::-1]
     _contacto = (f'<form class="form-contacto form-correo" id="form-correo" data-correo="{_c_rev}" hidden>'
-                 '<div class="campos-dos"><label class="campo"><span>Nombre</span><input type="text" name="nombre" autocomplete="given-name" required></label>'
-                 '<label class="campo"><span>Apellido</span><input type="text" name="apellido" autocomplete="family-name" required></label></div>'
-                 '<label class="campo"><span>Correo</span><input type="email" name="correo" autocomplete="email" required></label>'
-                 '<label class="campo"><span>Mensaje</span><textarea name="mensaje" rows="6" required></textarea></label>'
-                 '<p class="form-nota">Al tocar Enviar se abre tu programa de correo con el mensaje listo para mandar. Te respondemos al correo que pongas.</p>'
-                 '<button type="submit" class="boton principal">Enviar</button>'
-                 '<div class="form-respaldo" hidden><p class="form-nota" role="status">¿No se abrió tu programa de correo? Copiá el mensaje y mandalo a '
-                 f'<a data-correo="{_c_rev}" href="contacto">nuestro correo</a>.</p>'
+                 '<p class="form-ficha form-nota" hidden></p>'
+                 '<label class="campo"><span>Mensaje</span><textarea name="mensaje" rows="6" required minlength="10" maxlength="4000" '
+                 'placeholder="Qué dato está mal y qué fuente muestra otro valor, qué te gustaría ver en Datina, o lo que quieras contarnos"></textarea></label>'
+                 '<div class="campos-dos"><label class="campo"><span>Tu correo (opcional)</span><input type="email" name="correo" autocomplete="email"></label>'
+                 '<label class="campo"><span>Tu nombre (opcional)</span><input type="text" name="nombre" autocomplete="name"></label></div>'
+                 '<div class="campo-web" aria-hidden="true"><label>No completar este campo<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>'
+                 '<p class="form-nota">Solo hace falta el mensaje. Si dejás tu correo, te respondemos ahí.</p>'
+                 '<button type="submit" class="boton principal">Enviar</button><span class="form-estado form-nota" role="status"></span>'
+                 '<div class="form-respaldo" hidden><p class="form-nota">No pudimos enviarlo desde acá. Se abrió tu programa de correo con el mensaje listo. '
+                 f'¿No se abrió? Copiá el mensaje y mandalo a <a data-correo="{_c_rev}" href="contacto">nuestro correo</a>.</p>'
                  '<button type="button" class="boton chico accion" data-copiar>Copiar mensaje</button></div></form>'
+                 '<p class="form-gracias" id="correo-gracias" role="status" hidden>Gracias, recibimos tu mensaje. Si dejaste un correo, te respondemos ahí.</p>'
                  f'<p class="form-nota contacto-correo">También podés escribirnos directo a <a data-correo="{_c_rev}" href="contacto">nuestro correo</a>.'
                  f'<noscript> {_correo.replace("@", " arroba ")}</noscript></p>' if _correo else
                  '<p class="form-nota">El formulario de contacto todavía no está disponible.</p>')
@@ -2012,7 +2051,8 @@ PAGINA_INFO = {}
 # El dato destacado de la imagen al compartir de cada página (D3): el de su primera ficha o el más representativo. Sale del resumen, y si un dato
 # no está (una fuente caída), la imagen sale sin él. Las páginas de política y las que no tienen un dato propio llevan solo la pregunta
 _og_n = lambda v, d=0: f"{Decimal(str(v)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP):,}".replace(",", "#").replace(".", ",").replace("#", ".")
-_og_pct = lambda v: _og_n(v, 1) + "%"
+# sin ",0" si es redondo: "10%", no "10,0%" (pedido del autor del 2 de diciembre de 2026)
+_og_pct = lambda v: re.sub(r",0$", "", _og_n(v, 1)) + "%"
 _R = RESUMEN
 OG_DATO = {
     "trabajo": lambda: (_og_n(_R["empleo"]["cada_100_pais"], 1), f"personas asalariadas registradas en el sector privado cada 100 habitantes, {_R['empleo']['mes']}"),
@@ -2118,6 +2158,50 @@ def metadatos(id_, titulo_social, descripcion, tipo):
     return "\n".join(m)
 
 
+# El título que ve Google (la pestaña y el resultado de búsqueda), con las palabras que la gente escribe (4 de diciembre de 2026, decisión del autor:
+# solo el <title>, la pregunta de cada página y el título al compartir quedan como están). Estrategia: docs/roadmap/SEO_Y_CONTACTO.md. Hasta unos 60
+# caracteres con " | Datina", que es lo que Google muestra entero. Una página que no está acá conserva su título de siempre
+TITULO_IND = {}  # los títulos de Google de las páginas de un indicador en una provincia (seo_indicadores.py), los llena el armado
+TITULO_GOOGLE = {
+    "inicio": "Datina | Estadísticas de Argentina por provincia",
+    "trabajo": "Empleo y salarios por provincia en Argentina | Datina",
+    "economia": "Inflación, precios y actividad por provincia | Datina",
+    "empresas": "Empresas y sector privado en Argentina | Datina",
+    "pobreza": "Pobreza e indigencia por provincia en Argentina | Datina",
+    "salud": "Salud en Argentina: mortalidad y cobertura | Datina",
+    "seguridad": "Delitos y seguridad por provincia en Argentina | Datina",
+    "educacion": "Educación en Argentina: datos por provincia | Datina",
+    "poblacion": "Población de Argentina: natalidad y envejecimiento | Datina",
+    "migraciones": "Migraciones en Argentina: inmigrantes por provincia | Datina",
+    "politica": "Instituciones políticas de Argentina: Congreso y gobiernos | Datina",
+    "justicia": "Justicia en Argentina: datos por provincia | Datina",
+    "gobierno": "Cuentas públicas de Argentina por provincia | Datina",
+    "externo": "Exportaciones e importaciones de Argentina | Datina",
+    "movilidad": "Transporte y movilidad en Argentina | Datina",
+    "construccion": "Construcción y vivienda en Argentina | Datina",
+    "energia": "Energía en Argentina: producción y consumo | Datina",
+    "petroleo": "Petróleo y gas en Argentina por provincia | Datina",
+    "turismo": "Turismo en Argentina: viajeros por provincia | Datina",
+    "naturaleza": "Ambiente y naturaleza en Argentina | Datina",
+    "mesas": "Elecciones en Argentina por mesa y circuito | Datina",
+    "rutas": "Exportaciones argentinas por producto y destino | Datina",
+    "migracion-interna": "Migración interna en Argentina: a dónde se mudan | Datina",
+    "departamentos": "Datos por departamento de Argentina | Datina",
+    "catalogo": "Datos abiertos de Argentina en CSV | Datina",
+}
+
+
+def titulo_google(id_, titulo):
+    """El <title> de una página, o None si conserva el suyo. Las 24 páginas de provincia: «Chaco en números: pobreza, empleo y salarios»."""
+    if id_ in TITULO_GOOGLE:
+        return TITULO_GOOGLE[id_]
+    if id_ in TITULO_IND:
+        return TITULO_IND[id_]
+    if id_.startswith("provincia-") and titulo and titulo.endswith(" en números"):
+        return f"{titulo}: pobreza, empleo y salarios | Datina"
+    return None
+
+
 def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, tipo="website"):
     """Arma una pagina con los bloques de `quedan` (paginas del indice) y saca el resto del marcado.
     `recorte` saca partes de los bloques que quedan (por ejemplo, el indice de articulos en la pagina de un articulo)."""
@@ -2137,6 +2221,9 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
     if titulo:
         h = h.replace(TITULO, f"<title>{e(titulo)} | Datina</title>", 1)
         h = h.replace(DESCR, f'<meta name="description" content="{e(descripcion)}">', 1)
+    _tg = titulo_google(id_, titulo)
+    if _tg:
+        h = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{e(_tg)}</title>", h, count=1)
     if id_ != "404":
         des = descripcion or html.unescape(re.search(r'content="([^"]*)"', DESCR).group(1))
         soc = titulo_social or titulo or "Datina: las 24 Argentinas en números"
@@ -2175,6 +2262,20 @@ assert all(_h_prov.count(x) == 1 for x in (_HIST_TODAS, _LINEA_TODAS, _TIT_GENER
 # las partes de datina.js de provincia.html (el perfil, plan técnico, fase 5): las 24 páginas fijas las piden igual, porque son copias de ella
 _PARTES_PROV = [f'<script src="partes/{_p}.js?v={PARTES_V[_p]}" defer></script>' for _p in PARTES_DE.get("provincia", [])]
 assert "provincia" in PARTES_DE.get("provincia", []) and all(_h_prov.count(_s) == 1 for _s in _PARTES_PROV), "provincia.html no pide la parte del perfil"
+import seo_indicadores  # noqa: E402
+
+
+def _ind_prov(c, n):
+    """Debajo de la línea de arriba del perfil, los enlaces a sus dos páginas de indicador (por dónde las encuentra Google y quien navega)."""
+    return (f'<p class="prov-ind">En números: <a href="{_pag_ind("pobreza", c)}">pobreza en {e(n)}</a>'
+            f' · <a href="{_pag_ind("salarios", c)}">salarios en {e(n)}</a></p>')
+
+
+def _pag_ind(tipo, c):
+    """La dirección de la página de un indicador en una jurisdicción: pobreza-en-chaco, salarios-en-chaco."""
+    return seo_indicadores.CLAVES[tipo] + PAG_PROV[c][len("provincia-"):]
+
+
 for _c, _a in PAG_PROV.items():
     _n = NOMBRE_PROV[_c]
     _t, _d = f"{_n} en números", (f"El perfil de {_n}: sus indicadores frente al total del país, su posición entre las 24 jurisdicciones, su historia y las jurisdicciones "
@@ -2182,7 +2283,7 @@ for _c, _a in PAG_PROV.items():
     _h = _h_prov.replace('<body data-pagina="provincia"', f'<body data-pagina="provincia" data-prov="{_c}"', 1)
     _h = (_h.replace(_TIT_GENERAL, f'<span id="prov-titulo-txt">{e(_t)}</span>', 1)
           .replace(_HIST_TODAS, historia_prov(_c, HISTORIA[_c]).replace(" hidden>", ">", 1) if _c in HISTORIA else "", 1)
-          .replace(_LINEA_TODAS, linea_prov(_c, HISTORIA.get(_c, {})).replace(" hidden>", ">", 1), 1))
+          .replace(_LINEA_TODAS, linea_prov(_c, HISTORIA.get(_c, {})).replace(" hidden>", ">", 1) + _ind_prov(_c, _n), 1))
     # a prueba en una provincia (rediseño de la navegación, 28 de noviembre de 2026): arriba del menú del costado, aparte de "En esta página",
     # la jurisdicción anterior y la siguiente en orden alfabético y el menú con las 24
     if _a in LATERAL_PRUEBA_PROV:
@@ -2194,7 +2295,7 @@ for _c, _a in PAG_PROV.items():
                  + '<li><button type="button" class="pi-todas" data-abre="gb-provincias">Las 24 jurisdicciones</button></li></ul></div>')
         assert _h.count('<p class="pi-tit">En esta página</p>') == 1
         _h = _h.replace('<p class="pi-tit">En esta página</p>', _otra + '<p class="pi-tit">En esta página</p>', 1)
-    _h = re.sub(r"<title>[^<]*</title>", f"<title>{e(_t)} | Datina</title>", _h, count=1)
+    _h = re.sub(r"<title>[^<]*</title>", f"<title>{e(titulo_google(_a, _t))}</title>", _h, count=1)
     _h = re.sub(r'\n<script type="application/ld\+json" id="ld-tablas">.*?</script>', "", _h, count=1, flags=re.S)
     for _q, _v in [('name="description"', _d), ('property="og:description"', _d), ('name="twitter:description"', _d), ('property="og:title"', _t), ('name="twitter:title"', _t),
                    ('property="og:image:alt"', _t)]:
@@ -2210,6 +2311,28 @@ for _c, _a in PAG_PROV.items():
     (SITIO / f"{_a}.html").write_text(_h, encoding="utf-8", newline="\n")
     INDEXADAS.append(_a)
     PAGINA_INFO[_a] = (_t, _d)
+
+# Las páginas de un indicador en una provincia (4 de diciembre de 2026, estrategia de posicionamiento: docs/roadmap/SEO_Y_CONTACTO.md): la pobreza y los
+# salarios de cada jurisdicción, con su cifra, su puesto, la comparación con el país y la lista de las 24. Son la página de contacto sin su contenido:
+# conservan la barra, el pie y los metadatos, y todo el texto sale escrito en el HTML (seo_indicadores.py)
+_FD = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))["datos"]
+_IND_SECCION = {"pobreza": ("pobreza", "Pobreza y hogares"), "salarios": ("trabajo", "Trabajo")}
+for _tipo, _fn in (("pobreza", seo_indicadores.pobreza), ("salarios", seo_indicadores.salarios)):
+    _otro = "salarios" if _tipo == "pobreza" else "pobreza"
+    for _c in _PROVS:
+        _id, _n = _pag_ind(_tipo, _c), NOMBRE_PROV[_c]
+        _sec_id, _sec_nombre = _IND_SECCION[_tipo]
+        _ficha = "#f-pobreza-aglomerados" if _tipo == "pobreza" else "#f-salarios"
+        _enl = (f'<a href="{PAG_PROV[_c]}">el perfil de {e(_n)}</a>'
+                f' · <a href="{_pag_ind(_otro, _c)}">{"salarios" if _otro == "salarios" else "pobreza"} en {e(_n)}</a>'
+                f' · <a href="{url_pagina(_sec_id)}{_ficha}">la ficha de {e(_sec_nombre)}</a>'
+                + (' · <a href="pobreza/">el consultor de pobreza</a>' if _tipo == "pobreza" else ""))
+        _tit, _goog, _desc, _og, _sec = _fn(_c, _FD, RESUMEN, _pag_ind, _enl)
+        _sec = _sec.replace("<h2", migas((url_pagina(_sec_id), _sec_nombre), prov=False) + "<h2", 1)
+        TITULO_IND[_id] = _goog
+        OG_DATO[_id] = lambda og=_og: og
+        pagina(_id, _tit, _desc, {"contacto"},
+               recorte=lambda h, s=_sec: re.sub(r'<section class="contacto".*?</section>', lambda _: s, h, count=1, flags=re.S), titulo_social=_tit)
 # Sobre nosotros: proposito, principios y forma de trabajo de Datina
 pagina("nosotros", "Sobre nosotros",
        "Qué es Datina, para qué existe, de dónde salen sus datos y cómo se hace. Estadísticas públicas de las 24 jurisdicciones de la Argentina.",
@@ -2282,7 +2405,7 @@ HTML_ES["inicio"] = _h_inicio
 for id_, titulo, preg, _, es_herr, *_ in SECCIONES:
     preg = preg or PREG_SOLO_META.get(id_, "")
     cola = ("Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones." if es_herr else
-            "Cada artículo cruza datos oficiales y dice sus fuentes y sus límites." if id_ == "articulos" else
+            "Cada artículo cruza datos públicos y dice sus fuentes y sus límites." if id_ == "articulos" else
             "Cada dato con su fuente, su período y su tabla para descargar.")
     descr = f"{titulo}: {preg} {cola}" if preg else f"{titulo} en Datina."
     HTML_ES[id_] = pagina(id_, titulo, descr, {id_}, lista_articulos if id_ == "articulos" else None, titulo_social=f"{titulo}: {preg}" if preg else None)
@@ -2312,7 +2435,10 @@ ART_CAPITALES = set(re.findall(r'\{id: "(a-[\w-]+)", tabla: "capitales', bloque_
 assert ART_SERIES and ART_CAPITALES, "no se encontraron los artículos de series o de las capitales en datina.js"
 # el de empleo de las mujeres no es de series: son los departamentos del último censo
 ART_DEPTOS = {"a-empleo-mujeres"}
+# el de los países ricos (1 de diciembre de 2026) compara estimaciones académicas de muchos países, no series oficiales del país
+ART_MADDISON = {"a-paises-ricos"}
 CRUZA = lambda id_: ("datos oficiales de las 24 jurisdicciones y sus departamentos" if id_ in ART_DEPTOS else
+                     "estimaciones históricas de la Argentina y de otros países, de la base de Maddison" if id_ in ART_MADDISON else
                      "series oficiales del país" if id_ in ART_SERIES else
                      "datos oficiales de las 23 capitales de provincia y de CABA" if id_ in ART_CAPITALES else "datos oficiales de las 24 jurisdicciones")
 for id_, _, _, titulo in NOTAS:

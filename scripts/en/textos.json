@@ -202,7 +202,12 @@
       "descripcion": "Health: How long do people live in each province, and what do they die of? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-esperanza",
+        "f-causas-ranking",
+        "f-causas-historia",
+        "f-defunciones-siglo",
+        "f-causas-edad",
         "f-causas-muerte",
+        "f-poco-precisas",
         "f-transito",
         "f-mortalidad",
         "f-causas-infantiles",
@@ -250,7 +255,14 @@
         "TX.vacunas-2",
         "TX.vacunas-serie",
         "TX.esperanza",
-        "TX.cobertura"
+        "TX.cobertura",
+        "TX.causas-ranking",
+        "TX.causas-historia",
+        "TX.causas-historia-pct",
+        "TX.defunciones-siglo",
+        "TX.causas-edad",
+        "TX.poco-precisas",
+        "TX.poco-precisas-serie"
       ],
       "textos": [
         [
@@ -258,8 +270,8 @@
           "How long do people live in each province, and what do they die of?"
         ],
         [
-          "75fabb9b",
-          "Life expectancy and infant mortality are two common measures for comparing the health of a population. They depend on the health system and also on living conditions. Vaccination and dengue epidemics show another side of prevention. Deaths from external causes, such as traffic crashes, homicides and suicides, point to problems that can be prevented."
+          "ad2e543e",
+          "Life expectancy and infant mortality are two common measures for comparing the health of a population. They depend on the health system and also on living conditions. Vaccination, dengue, doctors and hospitals show prevention and care. The chapter “Mortality and its causes” ranks the most common causes of death, tracks how they have changed since 1979 and ends with deaths from external causes, such as traffic crashes, homicides and suicides, which point to problems that can be prevented."
         ],
         [
           "d3a276f0",
@@ -728,7 +740,8 @@
         "f-socios-que",
         "f-valor-kilo",
         "f-cuenta-corriente",
-        "f-reservas-bcra"
+        "f-reservas-bcra",
+        "f-riesgo-pais"
       ],
       "resumen": [
         "externo"
@@ -1172,7 +1185,12 @@
     "EXTRA.x-presidentes",
     "SERIE_CIFRA.x-representacion",
     "SERIE_CIFRA.x-atn",
-    "CLAVE.f-anios-congreso"
+    "CLAVE.f-anios-congreso",
+    "CLAVE.f-causas-ranking",
+    "CLAVE.f-defunciones-siglo",
+    "CLAVE.f-poco-precisas",
+    "CLAVE.f-riesgo-pais",
+    "SERIE_CIFRA.f-riesgo-pais"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -1274,9 +1292,17 @@
     "a-viviendas-alquiler": [
       "9eb3954f",
       "Do more households rent in the provincial capitals with more apartments?"
+    ],
+    "a-paises-ricos": [
+      "6ec9f2e9",
+      "How far has Argentina fallen behind the rich countries?"
     ]
   },
   "comun_patrones": [
+    [
+      "PBI por habitante de la Argentina como % del de Europa occidental, (\\d{4}) a (\\d{4})",
+      "Argentina's GDP per person as a percentage of Western Europe's, $1 through $2"
+    ],
     [
       "De lo exportado en (\\d{4}):",
       "Share of exports in $1:"
@@ -1532,7 +1558,13 @@
     "En esta página": "On this page",
     "¿Cuánto creció Vaca Muerta y cuánto le deja a Neuquén?": "How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it?",
     "Navegación de Trabajo y economía": "Navigation for Work and the economy",
-    "Portada": "Home"
+    "Portada": "Home",
+    "¿Cuánto se alejó la Argentina de los países ricos?": "How far has Argentina fallen behind the rich countries?",
+    "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.": "Argentina's GDP per person compared with Western Europe's, the United States' and Australia's since 1875, the periods in which it grew faster or slower than theirs, how often it fell, which countries have overtaken it since 1950 and where it stands in Latin America and the Caribbean, based on historical estimates from the Maddison Project Database.",
+    "Vida y atención": "Life and health care",
+    "Capítulos": "Chapters",
+    "Capítulos de esta página": "Chapters on this page",
+    "Mortalidad y sus causas": "Mortality and its causes"
   },
   "ui": {
     "Medida": "Measure",
@@ -1653,7 +1685,14 @@
     "Gobierno": "Government",
     "Año": "Year",
     "Total por año, en miles de millones de pesos (CSV)": "Total by year, billions of pesos (CSV)",
-    "Por provincia, en millones de pesos (CSV)": "By province, millions of pesos (CSV)"
+    "Por provincia, en millones de pesos (CSV)": "By province, millions of pesos (CSV)",
+    "Avisar de un error": "Report an error",
+    " (se abre en otra pestaña)": " (opens in a new tab)",
+    "Compartir en X": "Share on X",
+    "Sexo": "Sex",
+    "Edad": "Age",
+    "Cifras de la bibliografía (CSV)": "Figures from the literature (CSV)",
+    "Muertes por año (CSV)": "Deaths by year (CSV)"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -2381,7 +2420,42 @@
     "pct_presidente": "Vote for the president, %",
     "pct_coincide": "Votes that matched the governing bloc, %",
     "leyes": "Laws and bills",
-    "cámara": "Chamber"
+    "cámara": "Chamber",
+    "spread_pb": "Country risk (basis points)",
+    "fuente": "Source",
+    "puesto": "Rank",
+    "causa": "Cause",
+    "tasa_ajustada": "Age-adjusted rate per 100,000 residents",
+    "cie": "ICD revision",
+    "base_poblacion": "Population base (census)",
+    "pct_circulatorias": "Heart and circulatory (%)",
+    "pct_tumores": "Tumors (%)",
+    "pct_respiratorias": "Respiratory (%)",
+    "pct_infecciosas": "Infectious and parasitic (%)",
+    "pct_covid": "COVID-19 (%)",
+    "pct_endocrinas": "Diabetes and other endocrine (%)",
+    "pct_digestivas": "Digestive (%)",
+    "pct_externas": "External causes (%)",
+    "pct_perinatales_malformaciones": "Perinatal conditions and congenital malformations (%)",
+    "pct_otras": "Other causes (%)",
+    "principal": "Leading cause",
+    "principal_pct": "Leading cause (% of deaths)",
+    "pagina": "Page",
+    "poco_precisas": "Deaths with an imprecise cause",
+    "pct_poco_precisas": "Imprecise cause (% of deaths)",
+    "pct_insuficiencia_cardiaca": "Heart failure (% of deaths)",
+    "pct_insuficiencia_respiratoria": "Respiratory failure (% of deaths)",
+    "pct_sepsis": "Sepsis (% of deaths)",
+    "pct_paro_cardiaco": "Cardiac arrest (% of deaths)",
+    "% de las muertes": "% of deaths",
+    "cada 100.000 habitantes": "Per 100,000 residents",
+    "con causa poco precisa": "With an imprecise cause",
+    "% poco precisas": "Imprecise cause (%)",
+    "% mal definidas": "Ill-defined cause (%)",
+    "% insuficiencia cardíaca": "Heart failure (%)",
+    "% insuficiencia respiratoria": "Respiratory failure (%)",
+    "% sepsis": "Sepsis (%)",
+    "% paro cardíaco": "Cardiac arrest (%)"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -2536,6 +2610,9 @@
     },
     "f-votaciones": {
       "ley": "Law or bill"
+    },
+    "f-riesgo-pais": {
+      "dias": "Days with data"
     }
   },
   "tal_cual": {
@@ -3759,7 +3836,102 @@
     "Presupuesto 2026": "2026 budget",
     "Régimen penal juvenil": "Juvenile justice system",
     "Reforma laboral": "Labor reform",
-    "Cambios en la ley de glaciares": "Changes to the glacier law"
+    "Cambios en la ley de glaciares": "Changes to the glacier law",
+    "BCRP": "Central Reserve Bank of Peru",
+    "ArgentinaDatos": "ArgentinaDatos",
+    "Todos": "All",
+    "Todas las edades": "All ages",
+    "Menores de 15": "Under 15",
+    "De 15 a 34": "15 to 34",
+    "De 35 a 64": "35 to 64",
+    "De 65 a 79": "65 to 79",
+    "Menores de 1": "Under 1",
+    "De 1 a 9": "1 to 9",
+    "De 10 a 14": "10 to 14",
+    "De 15 a 19": "15 to 19",
+    "De 20 a 24": "20 to 24",
+    "De 25 a 29": "25 to 29",
+    "De 30 a 34": "30 to 34",
+    "De 35 a 39": "35 to 39",
+    "De 40 a 44": "40 to 44",
+    "De 45 a 49": "45 to 49",
+    "De 50 a 54": "50 to 54",
+    "De 55 a 59": "55 to 59",
+    "De 60 a 64": "60 to 64",
+    "De 65 a 69": "65 to 69",
+    "De 70 a 74": "70 to 74",
+    "De 75 a 79": "75 to 79",
+    "Causas poco precisas": "Imprecise causes",
+    "Infarto y otras enfermedades isquémicas del corazón": "Heart attacks and other ischemic heart diseases",
+    "Accidente cerebrovascular": "Stroke",
+    "Enfermedades hipertensivas": "Hypertensive diseases",
+    "Arritmias": "Arrhythmias",
+    "Miocardiopatías": "Cardiomyopathies",
+    "Enfermedades de las válvulas del corazón": "Heart valve diseases",
+    "Aterosclerosis y aneurismas": "Atherosclerosis and aneurysms",
+    "Neumonía e influenza": "Pneumonia and influenza",
+    "EPOC, asma y otras enfermedades crónicas de los pulmones": "COPD, asthma and other chronic lung diseases",
+    "Cáncer de pulmón": "Lung cancer",
+    "Cáncer colorrectal": "Colorectal cancer",
+    "Cáncer de mama": "Breast cancer",
+    "Cáncer de próstata": "Prostate cancer",
+    "Cáncer de páncreas": "Pancreatic cancer",
+    "Cáncer de estómago": "Stomach cancer",
+    "Cáncer de hígado": "Liver cancer",
+    "Cáncer de vesícula y vías biliares": "Gallbladder and bile duct cancer",
+    "Cáncer de cuello del útero": "Cervical cancer",
+    "Cáncer de ovario": "Ovarian cancer",
+    "Cáncer de riñón y de vejiga": "Kidney and bladder cancer",
+    "Cáncer de esófago": "Esophageal cancer",
+    "Cáncer de cerebro": "Brain cancer",
+    "Leucemias": "Leukemias",
+    "Linfomas y mieloma": "Lymphomas and myeloma",
+    "Diabetes": "Diabetes",
+    "Desnutrición": "Malnutrition",
+    "Enfermedades de los riñones": "Kidney diseases",
+    "Infecciones urinarias y otras de las vías urinarias": "Urinary tract infections and other urinary diseases",
+    "Cirrosis y otras enfermedades del hígado": "Cirrhosis and other liver diseases",
+    "Alzheimer y otras demencias": "Alzheimer's and other dementias",
+    "Parkinson": "Parkinson's disease",
+    "Tuberculosis": "Tuberculosis",
+    "VIH y sida": "HIV and AIDS",
+    "Diarreas infecciosas": "Infectious diarrhea",
+    "Chagas": "Chagas disease",
+    "Causas del embarazo, el parto y el puerperio": "Maternal causes: pregnancy, childbirth and the puerperium",
+    "Afecciones del período perinatal": "Perinatal conditions",
+    "Causas externas: accidentes, agresiones y lesiones intencionales": "External causes: accidents, assaults and intentional injuries",
+    "circulatorias": "circulatory",
+    "tumores": "tumors",
+    "respiratorias": "respiratory",
+    "infecciosas": "infectious",
+    "endocrinas": "endocrine",
+    "digestivas": "digestive",
+    "externas": "external",
+    "mal_definidas": "ill-defined",
+    "otras": "other",
+    "covid": "COVID-19",
+    "Todas las causas": "All causes",
+    "2001 interpolada": "2001, interpolated",
+    "por mil": "per 1,000",
+    "años": "years",
+    "muertes cada 100.000 habitantes": "deaths per 100,000 residents",
+    "% de la tasa estandarizada": "% of the age-adjusted rate",
+    "Tasa bruta de mortalidad del país": "Crude death rate, nationwide",
+    "Esperanza de vida al nacer del país": "Life expectancy at birth, nationwide",
+    "Tasa estandarizada por edad de todas las causas": "Age-standardized death rate, all causes",
+    "Tasa estandarizada por edad de todas las causas (estructura por edad de 1960)": "Age-standardized death rate, all causes (1960 age structure)",
+    "Reducción de la tasa estandarizada de las enfermedades infecciosas y parasitarias": "Decline in the age-adjusted death rate from infectious and parasitic diseases",
+    "Reducción de la tasa estandarizada de los tumores malignos": "Decline in the age-adjusted death rate from malignant tumors",
+    "Reducción de la tasa estandarizada de las enfermedades cardiovasculares": "Decline in the age-adjusted death rate from cardiovascular diseases",
+    "Reducción de la tasa estandarizada de las causas externas": "Decline in the age-adjusted death rate from external causes",
+    "Parte de las enfermedades infecciosas y parasitarias en la mortalidad estandarizada": "Share of infectious and parasitic diseases in age-adjusted mortality",
+    "Esperanza de vida al nacer de la región Noroeste (Tucumán, Salta y Jujuy)": "Life expectancy at birth in the Northwest region (Tucumán, Salta and Jujuy)",
+    "Esperanza de vida al nacer de la región de Buenos Aires (Capital Federal y provincia de Buenos Aires)": "Life expectancy at birth in the Buenos Aires region (the Federal Capital, today Buenos Aires City, and Buenos Aires Province)",
+    "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, anexo, cuadro 1": "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, appendix, table 1",
+    "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, anexo, cuadro 2": "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, appendix, table 2",
+    "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, anexo, cuadro 6": "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, appendix, table 6",
+    "Accinelli, M. y Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, cuadro 2": "Accinelli, M. and Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, table 2",
+    "Accinelli, M. y Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, cuadro 2 (con datos de Somoza, 1971)": "Accinelli, M. and Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, table 2 (with data from Somoza, 1971)"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -6634,6 +6806,106 @@
         "db30ae57",
         "Sources: Presupuesto Abierto (open budget portal), Secretariat of the Treasury (accrued spending), INDEC (National Institute of Statistics and Censuses) and World Bank"
       ]
+    },
+    "f-riesgo-pais": {
+      "h2": [
+        "3e4ab89e",
+        "How much more do Argentine bonds yield than US Treasury bonds?"
+      ],
+      "sub": [
+        "a2a62b42",
+        "Country risk (EMBIG index spread), in basis points, monthly average, {{externo.riesgo_pais.desde}} to {{externo.riesgo_pais.hasta}}"
+      ],
+      "fuente": [
+        "f78782e8",
+        "Source: JP Morgan (EMBIG index), published by the Central Reserve Bank of Peru through the last day of its series and by ArgentinaDatos after that, monthly average"
+      ]
+    },
+    "f-causas-ranking": {
+      "h2": [
+        "7bca203e",
+        "What do Argentines die of?"
+      ],
+      "sub": [
+        "ed07feae",
+        "Leading causes of death nationwide, % of deaths in each sex and age group, {{causas_muerte.dm.ult}}"
+      ],
+      "fuente": [
+        "0afd4a84",
+        "Sources: DEIS, the Ministry of Health's statistics office, vital statistics, and INDEC, the national statistics institute, population projections for 2022 to 2040, based on the 2022 census"
+      ]
+    },
+    "f-causas-historia": {
+      "h2": [
+        "406d5ee9",
+        "How have the causes of death changed?"
+      ],
+      "sub": [
+        "558a23d6",
+        "Deaths per 100,000 residents a year, age-adjusted, and share of deaths, by cause group, {{causas_muerte.dm.desde}} to {{causas_muerte.dm.ult}}"
+      ],
+      "m.tasa": [
+        "13cac246",
+        "Adjusted rate"
+      ],
+      "m.pct": [
+        "4cd968b8",
+        "% of total"
+      ],
+      "fuente": [
+        "f29c9c4d",
+        "Sources: World Health Organization, WHO Mortality Database, {{causas_muerte.dm.desde}} to 2004, DEIS, the Ministry of Health's statistics office, since {{causas_muerte.dm.deis_desde}}, and INDEC, the national statistics institute, population estimates and projections"
+      ]
+    },
+    "f-defunciones-siglo": {
+      "h2": [
+        "01f537ef",
+        "How many people die each year?"
+      ],
+      "sub": [
+        "ce155706",
+        "Deaths recorded nationwide by year, {{causas_muerte.dm.hist_desde}} to {{causas_muerte.dm.hist_hasta}}"
+      ],
+      "fuente": [
+        "6ce32cdc",
+        "Sources: DEIS, the Ministry of Health's statistics office, historical series of deaths and deaths by cause, Grushka (2014) and Accinelli and Müller (Notas de Población, CELADE, the UN's Latin American and Caribbean Demographic Centre)"
+      ]
+    },
+    "f-causas-edad": {
+      "h2": [
+        "a0d2f0e2",
+        "What do people die of at each age?"
+      ],
+      "sub": [
+        "718a421a",
+        "Deaths by cause group, % of deaths in each age group, {{causas_muerte.dm.tri_desde}} to {{causas_muerte.dm.ult}}"
+      ],
+      "fuente": [
+        "c45f30ca",
+        "Source: DEIS, the Ministry of Health's statistics office, vital statistics"
+      ]
+    },
+    "f-poco-precisas": {
+      "h2": [
+        "e0a39d04",
+        "How many deaths are recorded without a precise cause?"
+      ],
+      "sub": [
+        "0ddf5ab6",
+        "Deaths with an imprecise cause, % of deaths in each province, {{causas_muerte.dm.tri_desde}} to {{causas_muerte.dm.ult}}, and nationwide by year since {{causas_muerte.dm.cie10_desde}}"
+      ],
+      "m.prov": [
+        "a97b5ab3",
+        "Provinces"
+      ],
+      "m.serie": [
+        "49812f2a",
+        "Nationwide, by year"
+      ],
+      "fuente": [
+        "b6a1961e",
+        "Sources: DEIS, the Ministry of Health's statistics office, vital statistics, and World Health Organization, WHO Mortality Database, {{causas_muerte.dm.cie10_desde}} to 2004"
+      ]
     }
   },
   "explicadores": {
@@ -6902,6 +7174,24 @@
           "Causes of death and the ICD-10",
           "8d6f1946",
           "Each death is classified by its underlying cause, that is, the disease or injury that started the chain of events leading to death, or the circumstances of the accident or violence that caused the injury. It is coded with the International Statistical Classification of Diseases and Related Health Problems, Tenth Revision, known as the ICD-10. Its predecessor is the International List of Causes of Death, formalized in 1893. Argentina's health statistics system has applied the ICD-10 to causes of death since January 1, 1997. For children under 1, DEIS, the Ministry of Health's statistics office, uses a tabulation list that groups the codes into chapters, such as perinatal conditions or congenital malformations."
+        ],
+        [
+          "4b00cdc0",
+          "The epidemiological transition",
+          "56355cd4",
+          "As mortality falls, what people die of changes too: infectious diseases lose ground and heart and circulatory diseases, tumors and injuries gain it. Demographers call that process the epidemiological transition. In Argentina it began early. According to Grushka, life expectancy at birth rose from 33 to 75 years between the late 19th century and 2010, and in the 1950s, when many countries in the region were just starting, the country had already gone through much of it. Datina's series by cause start in 1979, when the transition was well advanced: for earlier years, the figures come from the literature."
+        ],
+        [
+          "415b653f",
+          "Age-adjusted rate",
+          "736b0e1d",
+          "The country's population has aged, and older people are more likely to die. When the number of deaths per resident is compared between two years or two provinces, part of the difference comes from the population's ages and not from the risk of dying. The age-adjusted rate corrects for that with the direct method: it applies each age group's mortality rates to the same standard population, which in Datina is the country's population in 2022. The result is a hypothetical figure that is useful only for comparisons, which is why the age-adjusted rate does not match the number of deaths per resident in any year."
+        ],
+        [
+          "b630c46f",
+          "Imprecise causes",
+          "adcad7e6",
+          "The death certificate asks for the underlying cause: the disease that started the chain of events that led to death. When it records instead how a life ended, such as cardiac arrest, respiratory failure or sepsis, or a symptom, the information is true but does not say what disease the person died of. The Pan American Health Organization calls those records causas poco útiles (causes of little use), and the international literature calls them garbage codes. Their weight varies widely between provinces, and where it is high, the other causes look lower. Datina does not redistribute them among the other causes: it shows them separately, with a short list. With a broader list, the National Academy of Medicine finds that almost half of deaths nationwide lack a sufficiently informative cause."
         ],
         [
           "be702101",

@@ -24,7 +24,7 @@ dprTip: d => `<b>${d.territorio}</b><br>${pesosDeuda(d.por_habitante)} por habit
 `${pct(d.pct_bonos)} en bonos`,
 gastoCorto: t => t.replace("Jubilaciones, pensiones y otras prestaciones sociales", "Prestaciones sociales").replace("Transferencias corrientes a las provincias", "A provincias")
 .replace("Otros gastos de funcionamiento", "Otros de funcionamiento"),
-gastoTip: d => `<b>${d.territorio}</b><br>${pct(d.pct)} del gasto primario de ${GBN.anio}<br>${n2(d.pbi)}% del PBI<br>${billones(d.millones)}`,
+gastoTip: d => `<b>${d.territorio}</b><br>${pct(d.pct)} del gasto primario de ${GBN.anio}<br>${pct2(d.pbi)} del PBI<br>${billones(d.millones)}`,
 primario: "Resultado primario", primarioCorto: "Primario", financiero: "Resultado financiero", financieroCorto: "Financiero",
 recaudacion: "Recaudación nacional", recaudacionCorto: "Recaudación",
 impCorto: t => t.replace("Aportes y contribuciones a la seguridad social", "Seguridad social").replace("Derechos de importación y tasa de estadística", "Derechos de importación")
@@ -87,7 +87,7 @@ Object.assign(DIB, {
 fiscal: a => {
 const k = MED.fiscal, d = T.fiscal_provincias, fz = R.fiscal, ord = [...d].sort((p, q) => q[k] - p[k]);
 document.querySelector('[data-t="fiscal"]').textContent = L.fiscalTexto(k, fz, ord);
-barrasH(G("fiscal"), {anim:a, data: d.map(r => fz.atrasadas[r.territorio] ? {...r, territorio: L.conAnio(r.territorio, fz.atrasadas[r.territorio])} : r), k, vf: v => (k === "resultado" && v > 0 ? "+" : "") + n1(v) + "%", af: v => v + "%",
+barrasH(G("fiscal"), {anim:a, data: d.map(r => fz.atrasadas[r.territorio] ? {...r, territorio: L.conAnio(r.territorio, fz.atrasadas[r.territorio])} : r), k, vf: v => (k === "resultado" && v > 0 ? "+" : "") + pct(v), af: v => v + "%",
 color: k === "resultado" ? (r => r.resultado < 0 ? css("--sol") : css("--celeste")) : null});
 },
 });

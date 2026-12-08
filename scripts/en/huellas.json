@@ -11,7 +11,10 @@
     "tablaDatos": "ff9ba201",
     "textoCenso": "f7ad3d3b",
     "CM_FRASE": "cba06710",
-    "dgJuntas": "59861a6e"
+    "dgJuntas": "59861a6e",
+    "dmMin": "2ea24804",
+    "dmRanking": "51b5dc34",
+    "dmEdades": "8ea686de"
   },
   "comun": {
     "CLAVE.f-empleo": "3bcbe71b",
@@ -80,6 +83,9 @@
     "CLAVE.f-mortalidad": "f5e1fa3c",
     "CLAVE.f-transito": "b08f237f",
     "CLAVE.f-causas-muerte": "1f244cb4",
+    "CLAVE.f-causas-ranking": "69eea563",
+    "CLAVE.f-defunciones-siglo": "1d4122be",
+    "CLAVE.f-poco-precisas": "f86dc0f2",
     "CLAVE.f-cobertura": "7da255e7",
     "CLAVE.f-dengue": "5fd196e9",
     "CLAVE.f-vacunas": "1958e28d",
@@ -215,11 +221,13 @@
     "CLAVE.f-valor-kilo": "5a2b2241",
     "CLAVE.f-cuenta-corriente": "542087e8",
     "CLAVE.f-reservas-bcra": "7b42b1bf",
+    "CLAVE.f-riesgo-pais": "b97857a1",
     "SERIE_CIFRA.f-exporta-rubros": "2c46d87a",
     "SERIE_CIFRA.f-balanza": "d9aa2bcf",
     "SERIE_CIFRA.f-importaciones": "b945d512",
     "SERIE_CIFRA.f-cuenta-corriente": "31bceb8b",
     "SERIE_CIFRA.f-reservas-bcra": "fba831dd",
+    "SERIE_CIFRA.f-riesgo-pais": "faf3fa10",
     "SERIE_CIFRA.f-exporta-provincias": "8d28f33a",
     "CLAVE.f-receptivo": "76cf0fdb",
     "CLAVE.f-hoteles": "fa89534d",
@@ -289,7 +297,7 @@
     "destacados.rotulo": "65646b26"
   },
   "trabajo": {
-    "parte": "ce3b062d",
+    "parte": "1d590fbf",
     "TX.empleo": "cae1fa7f",
     "TX.rotacion": "04d6754a",
     "TX.desempleo": "1a01ff9e",
@@ -301,7 +309,7 @@
     "OCDE_NOTA.desocupacion": "d62742a5"
   },
   "poblacion": {
-    "parte": "6c7ac68a",
+    "parte": "012d55eb",
     "TX.chicos-escuela": "097583c3",
     "TX.poblacion-proy": "c346146a",
     "TX.piramide": "259f136a",
@@ -320,13 +328,13 @@
     "TX.extranjeros": "68eb8e31"
   },
   "salud": {
-    "parte": "08cafd4d",
+    "parte": "d0c52230",
     "LEAD.distancia-hospital": "377daa76",
     "LEAD.hospitales": "df8f35e7",
     "LEAD.medicos": "a95992e5",
     "TX.transito": "cea4343c",
     "TX.transito-serie": "57125dd9",
-    "TX.causas-muerte": "1fb6cfd2",
+    "TX.causas-muerte": "194c415a",
     "TX.suicidio": "6d3914e9",
     "TX.suicidio-prov": "db64198a",
     "TX.edad": "ba455170",
@@ -338,10 +346,17 @@
     "TX.vacunas-2": "8ddadc30",
     "TX.vacunas-serie": "cd4d53b0",
     "TX.esperanza": "e8a2e221",
-    "TX.cobertura": "445b0fdc"
+    "TX.cobertura": "445b0fdc",
+    "TX.causas-ranking": "b702ae54",
+    "TX.causas-historia": "a527d0d4",
+    "TX.causas-historia-pct": "2e795ae6",
+    "TX.defunciones-siglo": "50ba114f",
+    "TX.causas-edad": "d92dc431",
+    "TX.poco-precisas": "75034d4b",
+    "TX.poco-precisas-serie": "8a975d27"
   },
   "educacion": {
-    "parte": "0787fcad",
+    "parte": "32ae3bf3",
     "LEAD.salario-docente": "6027ee97",
     "LEAD.inversion-educativa": "7297f606",
     "LEAD.escuelas-primarias": "d3aa7ee7",
@@ -353,7 +368,7 @@
     "TX.privadas-aprender": "ed57e27d"
   },
   "pobreza": {
-    "parte": "22c77585",
+    "parte": "53fddd1a",
     "LEAD.pobreza-aglomerados": "488755fb",
     "LEAD.telefonia": "a05f0bc2",
     "LEAD.tv-paga": "cf5ebd22",
@@ -365,7 +380,7 @@
     "TX.internet": "2c5a0eea"
   },
   "economia": {
-    "parte": "8ecd9224",
+    "parte": "d1d750a6",
     "LEAD.supermercados": "09f5473f",
     "LEAD.inflacion": "3a8172e5",
     "LEAD.inflacion-rubros": "d0afc81b",
@@ -379,24 +394,24 @@
     "TX.salario-minimo": "606ebd44"
   },
   "empresas": {
-    "parte": "cb9d0c32",
+    "parte": "b79ce7e3",
     "LEAD.empresas-tamano": "17e2ef22",
     "LEAD.sociedades": "d03a0a29",
     "TX.empresas": "f3a716c7",
     "TX.dinamica": "9301d08a"
   },
   "construccion": {
-    "parte": "e0a44801",
+    "parte": "5a1472a4",
     "LEAD.obra-publica": "b26d6e64",
     "LEAD.insumos": "a6b5044d",
     "TX.isac": "73dba7a7",
     "TX.permisos": "127b6995",
-    "TX.hipotecas": "59984a2b",
+    "TX.hipotecas": "c4461ac5",
     "TX.costo": "c81b34b9",
     "TX.vivienda": "fb8c0ec4"
   },
   "gobierno": {
-    "parte": "07a2f98c",
+    "parte": "1e123694",
     "LEAD.cuentas-nacion": "b6d2ead8",
     "LEAD.recaudacion": "a1e4f0fc",
     "LEAD.deuda": "c35ab1c1",
@@ -406,7 +421,7 @@
     "LEAD.deuda-provincias": "e7f3ef5c"
   },
   "externo": {
-    "parte": "4e6713e6",
+    "parte": "eb07667d",
     "LEAD.socios": "e67f8069",
     "LEAD.socios-hist": "ef8d4a0d",
     "LEAD.socios-que": "01aaffe0",

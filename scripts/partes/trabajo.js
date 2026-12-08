@@ -143,7 +143,7 @@ Object.assign(DIB, {
   empleo: a => ($("clave-empleo").hidden = MED.empleo === "cada_100") ? barrasH(G("empleo"), {anim:a, data: T.empleo_provincias, k:"cada_100", ref: R.empleo.cada_100_pais,
         tip: L.empleoTip100, refLab: L.paisRef(n1(R.empleo.cada_100_pais))})
     : barrasH(G("empleo"), {anim:a, data: T.empleo_provincias, k:"var_12m",
-        tip: L.empleoTipVar, vf: v => (v > 0 ? "+" : "") + n1(v) + "%", af: v => v + "%",
+        tip: L.empleoTipVar, vf: v => (v > 0 ? "+" : "") + pct(v), af: v => v + "%",
         mejor: "sube", pais: R.empleo.var_nac}),
 });
 Object.assign(MED, {

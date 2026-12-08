@@ -1,6 +1,23 @@
 (() => {
 const {per, nom, lista, de24} = EN;
 const frase = k => EN.cmFrase[k];
+const dmRanking = (tot, quien, top, poco) => `In ${R.causas_muerte.dm.ult}, ${n0(tot)} ${quien} died in Argentina. The leading causes were ` +
+`${lista(top.slice(0, 3).map(c => `${EN.dmMin(c.lab)} (${pct(c.pct)})`))}. Of those deaths, ${pct(poco)} were recorded with an imprecise ` +
+`cause, such as cardiac arrest, heart or respiratory failure, sepsis or an unknown cause, and are not on the list: if those deaths had ` +
+`their cause properly recorded, the order could change.`;
+const dmEdades = () => {
+const DM = R.causas_muerte.dm, seg = [], n = e => (e.match(/\d+/g) || []).map(Number);
+Object.entries(DM.edades).forEach(([e, v]) => { const u = seg[seg.length - 1]; if (u && u.lab === v.principal) u.eds.push([e, v.pct]); else seg.push({lab: v.principal, eds: [[e, v.pct]]}); });
+const frase = e => e.startsWith("Menores") ? "among babies under 1" : e.endsWith("más") ? `at ages ${n(e)[0]} and older` : `at ages ${n(e)[0]} to ${n(e)[1]}`;
+const rango = s => { const a = s.eds[0][0], z = s.eds[s.eds.length - 1][0];
+if (a.startsWith("Menores")) return s.eds.length === 1 ? "Among babies under 1" : `Up to age ${n(z)[1]}`;
+if (z.endsWith("más")) return `At ages ${n(a)[0]} and older`;
+return `At ages ${n(a)[0]} to ${n(z)[1]}`; };
+return `The leading cause of death changes with age (deaths from ${DM.tri_desde} to ${DM.ult}). ` + seg.map((s, i) => {
+const m = s.eds.reduce((x, y) => y[1] > x[1] ? y : x);
+return `${rango(s)}, ${i ? "" : "the leading cause is "}${EN.dmMin(s.lab)}` + (s.eds.length > 1 ? `, reaching ${pct(m[1])} of deaths ${frase(m[0])}.` : ` (${pct(m[1])} of deaths).`);
+}).join(" ");
+};
 EN.anotar("LEAD", () => {
 const DHO = R.distancia_hospital, HSP = R.establecimientos, MDC = R.medicos;
 return {
@@ -34,7 +51,7 @@ medicos: v => v === "habilitados"
 });
 EN.anotar("TX", () => {
 const TRN = R.transito, CM = R.causas_muerte, EV = R.envejecimiento, s = R.suicidio, mo = R.mortalidad, DG = R.dengue, VC = R.vacunas,
-nv = R.nuevos;
+nv = R.nuevos, DM = CM.dm, DMH = DM.hist;
 const CMG = CM.grupos.filter(g => EN.cmFrase[g.k]).sort((a, b) => b.pct - a.pct);
 const [ta, tv] = nv.censo_top.sin_cobertura, [la, lv] = nv.censo_low.sin_cobertura;
 return {
@@ -49,6 +66,32 @@ transito: `From ${TRN.desde} to ${TRN.hasta}, about ${n0(TRN.por_anio)} people a
 `${CM.bruta_max === EV.max ? ", the jurisdiction with the oldest population," : ""} and the lowest in ${nom(CM.bruta_min)} (${n0(CM.bruta_min_v)})` +
 `${CM.bruta_min === EV.min ? ", the youngest" : ""}. By cause, after ${frase(CMG[0].k)} come ${frase(CMG[1].k)} (${pct(CMG[1].pct)} of ` +
 `deaths) and ${frase(CMG[2].k)} (${pct(CMG[2].pct)}).`,
+"causas-ranking": dmRanking(DM.muertes_ult, "people", DM.top, DM.poco_pct),
+"causas-historia": `Adjusted for age, the national death rate ${DM.tasa_cambio < 0 ? "fell" : "rose"} from ${n0(DM.tasa_1979)} deaths per ` +
+`100,000 residents a year in ${DM.desde} to ${n0(DM.tasa_ult)} in ${DM.ult}, ${DM.tasa_cambio < 0 ? "a decline" : "an increase"} of ` +
+`${pct(Math.abs(DM.tasa_cambio))}. ` +
+(DM_BAJA ? `The largest decline was in ${frase(DM_BAJA)}, from ${n0(DM.grupos_1979[DM_BAJA].tasa)} to ${n0(DM.grupos_ult[DM_BAJA].tasa)}. ` : "") +
+(DM_SUBE ? `The rate for ${frase(DM_SUBE)} rose, from ${n0(DM.grupos_1979[DM_SUBE].tasa)} to ${n0(DM.grupos_ult[DM_SUBE].tasa)}. ` : "") +
+`In ${DM.covid_max_anio}, with ${n0(DM.covid_max)} deaths from COVID-19 (${pct(DM.covid_max_pct)} of the total), the age-adjusted rate ` +
+`reached ${n0(DM.covid_tasa)}, compared with ${n0(DM.antes_tasa)} in ${DM.antes_covid}.`,
+"causas-historia-pct": `In ${DM.ult}, the cause groups with the most deaths were ` +
+`${lista(DM_TOP_G.map(k => `${frase(k)} (${pct(DM.grupos_ult[k].pct)})`))}. In ${DM.desde}, their shares were ` +
+`${lista(DM_TOP_G.map(k => pct(DM.grupos_1979[k].pct)))}, respectively. The population has aged, so more people die of causes that come ` +
+`with age: the share does not say whether the risk of dying of each cause rose or fell, but the age-adjusted rate does.`,
+"defunciones-siglo": `In ${DM.hist_desde}, ${n0(DM.hist_primero)} deaths were recorded in Argentina, and in ${DM.hist_hasta}, ` +
+`${n0(DM.hist_ultimo)}. There are more deaths because the population is much larger and older, but the risk of dying has fallen: ` +
+`according to Grushka (2014), life expectancy at birth rose from ${n1(DMH.ev_1914)} years in 1913–1915 to ${n1(DMH.ev_1947)} in ` +
+`1946–1948, and age-adjusted mortality fell ${pct((1 - DMH.std_2010 / DMH.std_1960) * 100)} between 1960 and 2010. According to ` +
+`Accinelli and Müller, life expectancy in the Northwest (Tucumán, Salta and Jujuy) was ${n1(DMH.ev_bsas_1914 - DMH.ev_noa_1914)} years ` +
+`shorter than in the Buenos Aires region (the city and the province) in 1913–1915, and ${n1(DMH.ev_bsas_1970 - DMH.ev_noa_1970)} years shorter in 1969–1971.`,
+"causas-edad": dmEdades(),
+"poco-precisas": `From ${DM.tri_desde} to ${DM.ult}, ${pct(DM.poco_pais)} of deaths nationwide were recorded with an imprecise cause: a ` +
+`symptom, cardiac arrest, heart or respiratory failure, sepsis or an unknown cause, none of which says what disease led to the death. ` +
+`The share ranges from ${pct(DM.poco_min_v)} in ${nom(DM.poco_min)} to ${pct(DM.poco_max_v)} in ${nom(DM.poco_max)}. Where it is higher, ` +
+`the other causes look lower than they are.`,
+"poco-precisas-serie": `In ${DM.cie10_desde}, ${pct(DM.poco_1997)} of deaths nationwide were recorded with an imprecise cause, and in ` +
+`${DM.ult}, ${pct(DM.poco_ult)}. Deaths with an ill-defined cause (symptoms and unknown cause) accounted for ` +
+`${pct(DM.mal_def_ult)} of deaths in ${DM.ult}.`,
 suicidio: `In ${s.anio}, the SNIC recorded ${n0(s.casos)} suicides, a rate of ${n1(s.tasa)} per 100,000 residents ages 5 and older. In ` +
 `${s.anio - 1}, the rate was ${n1(s.tasa_prev)}. The rate was ${n1(s.tasa_v)} for males and ${n1(s.tasa_m)} for females.`,
 "suicidio-prov": `In ${s.anio}, the national rate was ${n1(s.tasa)} suicides per 100,000 residents ages 5 and older. The map groups the ` +
@@ -88,7 +131,7 @@ cobertura: `In the 2022 census, ${pct(nv.censo.sin_cobertura)} of people nationw
 });
 EN.anotar("salud", () => {
 const CM = R.causas_muerte, TRN = R.transito, MC = R.mi_causas, mo = R.mortalidad, DG = R.dengue, VC = R.vacunas, nv = R.nuevos,
-HSP = R.establecimientos, MDC = R.medicos, red = MC.reducibles;
+HSP = R.establecimientos, MDC = R.medicos, red = MC.reducibles, DM = CM.dm, ES = TXP.salud;
 EN.notas({
 "causas-nota": `Share of deaths of children under 1 in each province by cause group (chapters of the ICD-10, the international classification of diseases), adding up ${MC.anios[0]} to ` +
 `${MC.anios[1]} because small provinces have few deaths each year. Provinces are ordered by their infant mortality rate for the period, ` +
@@ -110,6 +153,52 @@ EN.notas({
 `${pct(CM.mal_def_min_v)} in ${nom(CM.mal_def_min)} to ${pct(CM.mal_def_max_v)} in ${nom(CM.mal_def_max)}: where more causes are ` +
 `ill-defined, the others look lower than they are. Population: INDEC projections for each year. Deaths with no recorded age ` +
 `(${pct(CM.sin_edad_pct)}) are distributed proportionally.`,
+"causas-ranking-nota": `Underlying cause of deaths recorded nationwide in ${DM.ult}, grouped into a list of causes that do not overlap, ` +
+`adapted from the one proposed by the Pan American Health Organization (Lineamientos básicos para el análisis de la mortalidad, 2017) and ` +
+`from the method of Becker and others (Bulletin of the World Health Organization, 2006). Categories that combine different diseases ` +
+`(other causes, ${pct(DM.otras_pct)} of deaths in ${DM.ult}) and imprecise causes are not ranked. Imprecise causes are symptoms and ` +
+`ill-defined conditions, including unknown cause (codes R00 to R99 of the ICD-10, the international classification of diseases), cardiac arrest (I46), ` +
+`heart failure (I50), complications and ill-defined descriptions of heart disease (I51), respiratory failure (J96) and sepsis (A40 and A41). External causes are grouped ` +
+`together: accidents, assaults, intentional injuries and injuries of undetermined intent. The table includes deaths and the rate per ` +
+`100,000 residents for each sex and age, using INDEC's population projection for ${DM.ult}.`,
+"causas-historia-nota": `Age-adjusted rate using the direct method: each year's rate for each age group is weighted by the national ` +
+`population by age in ${DM.anio_std}, so years can be compared as if the population always had the same age structure. The oldest age ` +
+`group is 75 and older, the highest one Argentina reported to the WHO for every year, and the rates of the cause groups add up to the rate for all ` +
+`causes. From ${DM.desde} to 2004, the data come from the World Health Organization's Mortality Database, which holds what DEIS reports ` +
+`to it, and since ${DM.deis_desde}, from DEIS: in the years both cover, the totals differ by less than 1%. Causes are classified with ` +
+`the ICD-9 through 1996 and with the ICD-10 from ${DM.cie10_desde} (the 9th and 10th revisions of the international ` +
+`classification of diseases), and that year the groups change partly because of the new ` +
+`classification: between 1996 and ${DM.cie10_desde}, heart and circulatory diseases went from ${pct(DM.corte.circulatorias.antes)} to ` +
+`${pct(DM.corte.circulatorias.despues)} of deaths, respiratory diseases from ${pct(DM.corte.respiratorias.antes)} to ` +
+`${pct(DM.corte.respiratorias.despues)} and ill-defined causes from ${pct(DM.corte.mal_definidas.antes)} to ` +
+`${pct(DM.corte.mal_definidas.despues)}, while tumors (${pct(DM.corte.tumores.antes)} and ${pct(DM.corte.tumores.despues)}) barely ` +
+`changed. COVID-19 has had its own code since 2020. Other causes include diabetes and other endocrine diseases, digestive diseases and ` +
+`the rest. Population: INDEC estimates based on the 2001 census for ${DM.desde} to 2009 (by sex and age every five years, with the ` +
+`years in between interpolated by Datina), based on the 2010 census for 2010 to 2021 and based on the 2022 census since 2022: each ` +
+`change of base may shift the rate slightly. Part of the rise in respiratory diseases comes from how death certificates are filled ` +
+`out: unspecified pneumonia is one of the most frequently recorded codes.`,
+"defunciones-siglo-nota": `Deaths that occurred in Argentina each year, according to DEIS's historical series through ${DM.hist_serie} ` +
+`and, after that, according to DEIS's deaths by cause, which give the same total in the years both cover. The historical series has no ` +
+`data for ${DM.hueco[0]} to ${DM.hueco[DM.hueco.length - 1]}, so the line has a gap. It does not say what people died of: causes by ` +
+`year start in ${DM.desde}. The long history comes from the literature, with the work and page of each figure in the literature ` +
+`table: Grushka, C. (2014), "Casi un siglo y medio de mortalidad en la Argentina", Revista Latinoamericana de Población 8(15), tables 2 ` +
+`and 6, and Accinelli, M. and Müller, M., "Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina", Notas de ` +
+`Población 17, CELADE (the UN's Latin American and Caribbean Demographic Centre), table 2. Grushka's age-adjusted mortality uses the 1960 population. Accinelli and Müller's Northwest includes ` +
+`Tucumán, Salta and Jujuy, and their Buenos Aires region, the Federal Capital (today Buenos Aires City) and Buenos ` +
+`Aires Province.`,
+"causas-edad-nota": `Deaths from ${DM.tri_desde} to ${DM.ult} combined, by cause group (chapters of the ICD-10, the international classification of diseases) and age. Perinatal ` +
+`conditions and congenital malformations are shown together, as a group of their own: they account for most deaths of babies under ` +
+`1. Other causes include COVID-19, diabetes and other endocrine diseases, digestive diseases and the rest. Deaths with no recorded age ` +
+`are not included. The text names the leading cause at each age using the list in the chapter's first chart, which separates causes ` +
+`within each group.`,
+"poco-precisas-nota": `Imprecise causes: symptoms and ill-defined conditions, including unknown cause (R00 to R99 of the ICD-10, the international classification of diseases), ` +
+`cardiac arrest (I46), heart failure (I50), complications and ill-defined descriptions of heart disease (I51), respiratory failure (J96) and sepsis (A40 ` +
+`and A41). They describe how a person died, not the disease that started the process, which is what the death certificate asks for. ` +
+`The Pan American Health Organization calls them causas poco útiles (causes of little use), and the Global Burden ` +
+`of Disease study, garbage codes. This list is ` +
+`deliberately short: with a broader one, Macchia and González Bernaldo de Quirós (National Academy of Medicine) find that almost half ` +
+`of deaths nationwide lack a sufficiently informative cause. By province of residence, adding up the last three years. The national ` +
+`series starts in ${DM.cie10_desde}, with the ICD-10, and through 2004 it comes from the WHO Mortality Database.`,
 "muertes-nota": `Number of victims per year. Intentional homicides and traffic deaths according to the same SNIC registry. Femicides: ` +
 `direct victims according to the National Registry of Femicides of the Argentine Judiciary. The offense was added to the Penal Code in ` +
 `December 2012 (Law 26,791), and the registry's open data begin in ${R.femicidios.ini}. Includes killings of travestis and trans women ` +
@@ -215,6 +304,30 @@ dosis1: "First dose", dosis2: "Second dose",
 vcProv: fp => `In ${nom(fp.territorio)}, the first dose reached ${pct(fp.dosis1)} of 1-year-olds and the second, ${pct(fp.dosis2)} of ` +
 `children starting school, in ${VC.anio}. `,
 vcTip: d => `<b>${d.territorio}</b><br>First dose: ${pct(d.dosis1)}<br>Second dose: ${pct(d.dosis2)}`,
+crSexos: ES.crSexos, crEdades: ES.crEdades,
+crQuien: (s, e) => (e === "Menores de 15" ? {"Todos": "children", "Varones": "boys", "Mujeres": "girls"} : {"Todos": "people", "Varones": "men", "Mujeres": "women"})[s] +
+(e === "Todas las edades" ? "" : e === "Menores de 15" ? " under 15" : e === "80 y más" ? " 80 and older" : ` ages ${EN.val(e)}`),
+crTexto: dmRanking,
+crCorto: l => ({"Infarto y otras enfermedades isquémicas del corazón": "Ischemic heart disease",
+"Causas externas: accidentes, agresiones y lesiones intencionales": "External causes",
+"EPOC, asma y otras enfermedades crónicas de los pulmones": "Chronic lung diseases",
+"Infecciones urinarias y otras de las vías urinarias": "Urinary tract infections", "Cirrosis y otras enfermedades del hígado": "Liver diseases",
+"Causas del embarazo, el parto y el puerperio": "Maternal causes", "Cáncer de vesícula y vías biliares": "Gallbladder cancer",
+"Causas poco precisas": "Imprecise, not ranked"})[l] || EN.val(l),
+crTip: (d, todos) => `<b>${EN.val(d.causa)}</b><br>${pct(d.pct)} of deaths<br>${n0(d.muertes)} deaths<br>${n1(d.cada_100000)} per 100,000 ` +
+(todos ? "residents" : "people of that sex and age"),
+crCols: ES.crCols,
+grupo: {circulatorias: "Heart and circulation", tumores: "Tumors", respiratorias: "Respiratory", infecciosas: "Infectious", covid: "COVID-19",
+externas: "External causes", mal_definidas: "Ill-defined", perinatales_malformaciones: "Perinatal conditions and malformations", otras: "Other causes"},
+grupoCorto: {circulatorias: "Heart"},
+chUnidad: "per 100,000 residents", chCie: "ICD-10 from here on", chCieCorto: "ICD-10",
+dsMuertes: "Deaths",
+ceEdad: e => EN.val(e),
+ppTodas: "All imprecise causes", ppTodasCorto: "All", ppCardiaca: "Heart failure", ppCardiacaCorto: "Heart failure", ppMal: "Ill-defined", ppSepsis: "Sepsis",
+ppProv: fp => ` In ${nom(fp.territorio)}, the share is ${pct(fp.pct_poco_precisas)}.`,
+ppTip: d => `<b>${d.territorio}</b><br>${pct(d.pct_poco_precisas)} of deaths with an imprecise cause (${n0(d.poco_precisas)} of ` +
+`${n0(d.muertes)})<br>${pct(d.pct_mal_definidas)} with an ill-defined cause`,
+ppColsProv: ES.ppColsProv, ppColsPais: ES.ppColsPais,
 });
 });
 })();

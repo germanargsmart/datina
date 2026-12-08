@@ -1,25 +1,25 @@
 codigo_indec,territorio,region,var_12m,var_mes
-02,CABA,Gran Buenos Aires,-0.5245,-0.1713
-06,Buenos Aires,Gran Buenos Aires y Pampeana,-4.5003,-7.0213
-10,Catamarca,Noroeste,-3.3496,-10.8292
-14,Córdoba,Pampeana,-0.1364,-1.4263
-18,Corrientes,Noreste,-12.7989,-12.6634
-22,Chaco,Noreste,-6.6846,-14.1973
-26,Chubut,Patagonia,-4.5779,-3.0176
-30,Entre Ríos,Pampeana,-6.4182,-6.4464
-34,Formosa,Noreste,-3.1637,-3.506
-38,Jujuy,Noroeste,-6.2822,-3.3355
-42,La Pampa,Pampeana,0.512,1.1165
-46,La Rioja,Noroeste,-9.8777,-8.2823
-50,Mendoza,Cuyo,-2.4668,-6.8674
-54,Misiones,Noreste,-11.4042,-19.1062
-58,Neuquén,Patagonia,5.4198,4.9859
-62,Río Negro,Patagonia,1.6626,2.7259
-66,Salta,Noroeste,-5.4338,-4.85
-70,San Juan,Cuyo,-3.9554,-5.0684
-74,San Luis,Cuyo,-0.3372,-2.3807
-78,Santa Cruz,Patagonia,-4.0082,-5.9788
-82,Santa Fe,Pampeana,-1.1874,-1.6769
-86,Santiago del Estero,Noroeste,-2.6698,-2.8197
-90,Tucumán,Noroeste,-8.8139,-3.4496
-94,Tierra del Fuego,Patagonia,-2.1132,-2.7929
+02,CABA,Gran Buenos Aires,-0.6918,-1.6592
+06,Buenos Aires,Gran Buenos Aires y Pampeana,-4.7454,-5.5251
+10,Catamarca,Noroeste,-4.5884,-9.0371
+14,Córdoba,Pampeana,-0.3656,-1.1257
+18,Corrientes,Noreste,-14.0041,-20.1873
+22,Chaco,Noreste,-7.7184,-13.0709
+26,Chubut,Patagonia,-4.3265,0.7877
+30,Entre Ríos,Pampeana,-6.403,-7.6248
+34,Formosa,Noreste,-3.5419,-6.0383
+38,Jujuy,Noroeste,-5.855,-2.1935
+42,La Pampa,Pampeana,0.5549,2.2042
+46,La Rioja,Noroeste,-10.1101,-7.543
+50,Mendoza,Cuyo,-3.0369,-7.2202
+54,Misiones,Noreste,-11.6238,-10.7898
+58,Neuquén,Patagonia,5.88,9.1469
+62,Río Negro,Patagonia,1.9517,6.3828
+66,Salta,Noroeste,-5.5048,-4.2268
+70,San Juan,Cuyo,-4.4323,-6.4237
+74,San Luis,Cuyo,-0.45,-1.2754
+78,Santa Cruz,Patagonia,-3.6371,1.6716
+82,Santa Fe,Pampeana,-1.5771,-3.0069
+86,Santiago del Estero,Noroeste,-2.682,0.7901
+90,Tucumán,Noroeste,-8.5622,-2.5425
+94,Tierra del Fuego,Patagonia,-1.978,2.1041

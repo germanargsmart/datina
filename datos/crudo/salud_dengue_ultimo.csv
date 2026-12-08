@@ -3072,10 +3072,12 @@ id_depto_indec_residencia;departamento_residencia;id_prov_indec_residencia;provi
 001;COMUNA 1;02;CABA;2026;Dengue;9;De 25 a 34 años;12;1
 001;COMUNA 1;02;CABA;2026;Dengue;9;De 25 a 34 años;15;1
 001;COMUNA 1;02;CABA;2026;Dengue;9;De 25 a 34 años;39;1
+001;COMUNA 1;02;CABA;2026;Dengue;10;De 35 a 44 años;44;1
 001;COMUNA 1;02;CABA;2026;Dengue;11;De 45 a 65 años;11;1
 001;COMUNA 1;02;CABA;2026;Dengue;11;De 45 a 65 años;13;1
 001;COMUNA 1;02;CABA;2026;Dengue;11;De 45 a 65 años;17;1
 001;COMUNA 1;02;CABA;2026;Dengue;12;Mayores de 65 años;12;1
+001;COMUNA 1;02;CABA;2026;Dengue;13;Sin Especificar;43;1
 003;COMUNA 3;02;CABA;2026;Dengue;11;De 45 a 65 años;21;1
 005;COMUNA 5;02;CABA;2026;Dengue;10;De 35 a 44 años;15;1
 007;COMUNA 7;02;CABA;2026;Dengue;10;De 35 a 44 años;9;1
@@ -3092,8 +3094,10 @@ id_depto_indec_residencia;departamento_residencia;id_prov_indec_residencia;provi
 012;COMUNA 12;02;CABA;2026;Dengue;11;De 45 a 65 años;18;1
 012;COMUNA 12;02;CABA;2026;Dengue;11;De 45 a 65 años;30;1
 013;COMUNA 13;02;CABA;2026;Dengue;10;De 35 a 44 años;1;1
+013;COMUNA 13;02;CABA;2026;Dengue;10;De 35 a 44 años;45;1
 014;COMUNA 14;02;CABA;2026;Dengue;11;De 45 a 65 años;16;1
 412;José C. Paz;06;Buenos Aires;2026;Dengue;9;De 25 a 34 años;14;1
+427;La Matanza;06;Buenos Aires;2026;Dengue;9;De 25 a 34 años;45;1
 427;La Matanza;06;Buenos Aires;2026;Dengue;10;De 35 a 44 años;9;1
 434;Lanús;06;Buenos Aires;2026;Dengue;11;De 45 a 65 años;32;1
 490;Lomas de Zamora;06;Buenos Aires;2026;Dengue;8;De 20 a 24 años;31;1
@@ -3107,10 +3111,13 @@ id_depto_indec_residencia;departamento_residencia;id_prov_indec_residencia;provi
 014;Ancasti;10;Catamarca;2026;Dengue;6;De 10 a 14 años;9;1
 014;Capital;14;Córdoba;2026;Dengue;7;De 15 a 19 años;9;1
 014;Capital;14;Córdoba;2026;Dengue;9;De 25 a 34 años;10;1
+014;Capital;14;Córdoba;2026;Dengue;11;De 45 a 65 años;44;1
+021;Colón;14;Córdoba;2026;Dengue;9;De 25 a 34 años;45;1
 021;Colón;14;Córdoba;2026;Dengue;11;De 45 a 65 años;11;1
 161;Tercero Arriba;14;Córdoba;2026;Dengue;11;De 45 a 65 años;2;1
 028;Federación;30;Entre Ríos;2026;Dengue;9;De 25 a 34 años;6;1
 070;La Paz;30;Entre Ríos;2026;Dengue;11;De 45 a 65 años;10;1
+084;Paraná;30;Entre Ríos;2026;Dengue;12;Mayores de 65 años;45;1
 014;Formosa;34;Formosa;2026;Dengue;5;De 5 a 9 años;14;1
 014;El Carmen;38;Jujuy;2026;Dengue;6;De 10 a 14 años;14;1
 014;El Carmen;38;Jujuy;2026;Dengue;9;De 25 a 34 años;18;1
