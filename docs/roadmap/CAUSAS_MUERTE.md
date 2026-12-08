@@ -6,7 +6,7 @@ Estado: hecho y unido a `main` con el PR #216 el 7 de diciembre de 2026 (rama `c
 
 ## Decisiones del autor (7 de diciembre de 2026, las cuatro recomendadas)
 
-1. Un capítulo nuevo en Salud, "De qué se muere", con las fichas nuevas, las de causas que ya estaban y, al final, las muertes violentas con las líneas de ayuda. El resto de Salud queda en "Vida y atención". Es la primera vez que Salud tiene capítulos.
+1. Un capítulo nuevo en Salud, "De qué se muere" (desde el 8 de diciembre de 2026, "Mortalidad y sus causas": al autor el primer nombre le pareció "muy fuerte", y eligió este entre tres), con las fichas nuevas, las de causas que ya estaban y, al final, las muertes violentas con las líneas de ayuda. El resto de Salud queda en "Vida y atención". Es la primera vez que Salud tiene capítulos.
 2. La Base de Mortalidad de la OMS para 1979 a 2004, como excepción declarada: solo el país, citando a la OMS, y fuera de la API, los Dataset y `llms.txt` (`TABLAS_SIN_LICENCIA_DATINA` en 03), porque sus condiciones piden uso no comercial.
 3. Antes de 1979, una tabla transcripta con la obra y la página de cada cifra (`datos/manual/mortalidad_historica.csv`: Grushka 2014 y Accinelli y Müller), y el total de muertes desde 1914 de la DEIS.
 4. La población por sexo y edad antes de 2022: las estimaciones del INDEC anteriores (base Censo 2001 interpolada por Datina de 1979 a 2009, base Censo 2010 de 2010 a 2021), como excepción declarada, con los empalmes dichos en la nota.

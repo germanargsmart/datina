@@ -270,8 +270,8 @@
           "How long do people live in each province, and what do they die of?"
         ],
         [
-          "fb0fb18c",
-          "Life expectancy and infant mortality are two common measures for comparing the health of a population. They depend on the health system and also on living conditions. Vaccination, dengue, doctors and hospitals show prevention and care. The chapter “What people die of” ranks the most common causes of death, tracks how they have changed since 1979 and ends with deaths from external causes, such as traffic crashes, homicides and suicides, which point to problems that can be prevented."
+          "ad2e543e",
+          "Life expectancy and infant mortality are two common measures for comparing the health of a population. They depend on the health system and also on living conditions. Vaccination, dengue, doctors and hospitals show prevention and care. The chapter “Mortality and its causes” ranks the most common causes of death, tracks how they have changed since 1979 and ends with deaths from external causes, such as traffic crashes, homicides and suicides, which point to problems that can be prevented."
         ],
         [
           "d3a276f0",
@@ -1413,9 +1413,9 @@
     "Navegación de Trabajo y economía": "Navigation for Work and the economy",
     "Portada": "Home",
     "Vida y atención": "Life and health care",
-    "De qué se muere": "What people die of",
     "Capítulos": "Chapters",
-    "Capítulos de esta página": "Chapters on this page"
+    "Capítulos de esta página": "Chapters on this page",
+    "Mortalidad y sus causas": "Mortality and its causes"
   },
   "ui": {
     "Medida": "Measure",
