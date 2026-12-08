@@ -5028,7 +5028,7 @@ document.querySelectorAll(".prov-filtro").forEach(caja => {
     if (ev.key === "ArrowUp" && i === 0) ent.focus(); else v[Math.max(0, Math.min(v.length - 1, i + (ev.key === "ArrowDown" ? 1 : -1)))].focus();
   });
 });
-/* la barra lateral de las páginas de tema (a prueba en Trabajo, rediseño de la navegación, 28 de noviembre de 2026; la escribe lateral() en
+/* la barra lateral de las páginas de tema (rediseño de la navegación, 28 de noviembre de 2026, en todos los temas desde el 8 de diciembre; la escribe lateral() en
    03). Acá: "En esta página" con las preguntas de las fichas tal como se leen (solo anclas que existen), la ficha que se está leyendo
    marcada al bajar, y el botón que la pliega, con la preferencia guardada en el navegador (clave con versión, por si cambia) */
 (() => {
@@ -5059,7 +5059,7 @@ document.querySelectorAll(".prov-filtro").forEach(caja => {
   plegar(guardada === "plegada", false);
   btn.addEventListener("click", () => plegar(btn.getAttribute("aria-expanded") === "true", true));
 })();
-/* un botón que abre un menú de la barra (el de "Las 24 jurisdicciones" en el costado de la provincia, a prueba) */
+/* un botón que abre un menú de la barra (el de "Las 24 jurisdicciones" en el costado de cada provincia) */
 document.querySelectorAll("[data-abre]").forEach(b => b.addEventListener("click", ev => { ev.stopPropagation(); document.getElementById(b.dataset.abre)?.click(); }));
 /* "Menú": una parte abierta por vez (el atributo name de details lo hace solo en los navegadores nuevos), y el buscador de arriba abre la
    lupa, el mismo buscador de la barra */

@@ -198,7 +198,7 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
 El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se tomaron sus 14 reescrituras: "The federal government and the provinces" ("the nation" es el país, no el gobierno), lo que creció es la producción de Vaca Muerta y no la formación, "The exchange rate and the money supply", "External accounts and reserves", "Employment" (Trabajo ya es "Jobs" en la misma columna), "Output", "Hide the sidebar" y el aviso del filtro con "match". Para la etapa 2:
 
 - **Los capítulos, por su id y no por su texto.** `"comun"` se busca por el castellano exacto, y los `"textos"` de una página valen para toda la página, menú incluido. "Actividad" (tasa de actividad en Trabajo), "Ingresos" (*revenue* en Cuentas públicas) y "Generación" van a chocar. Conviene un `"capitulos"` por id (`g-...`) que sirva para el `h2.bloque-grupo` y para el enlace del menú.
-- **La barra lateral en más páginas** va a pedir "Navegación de ..." por cada grupo.
+- **La barra lateral en más páginas** va a pedir "Navegación de ..." por cada grupo. Hecho el 8 de diciembre de 2026, cuando pasó a todos los temas: los cuatro grupos están en "comun".
 - **Lo que el editor vio del castellano** (para el autor, no se cambió):
   - "La cifra clave de cada ficha, tema por tema": no todas las fichas tienen una.
   - "Lo que deja" es vago: el capítulo trae empresas, empleo, regalías y la balanza energética.
