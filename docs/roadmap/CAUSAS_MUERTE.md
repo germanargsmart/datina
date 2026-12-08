@@ -2,7 +2,7 @@
 
 Pedido del autor del 7 de diciembre de 2026: "una sección dentro de salud para entender cuáles son las causas de muerte más frecuentes de los argentinos, desde el primer año que esté disponible, investigá en libros, académicos, bases de datos públicas".
 
-Estado: hecho el 7 de diciembre de 2026, rama `claude/causas-muerte` (worktree `.claude/worktrees/causas-muerte`), desde `main`.
+Estado: hecho y unido a `main` con el PR #216 el 7 de diciembre de 2026 (rama `claude/causas-muerte`, desde `main`).
 
 ## Decisiones del autor (7 de diciembre de 2026, las cuatro recomendadas)
 
