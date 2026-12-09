@@ -206,8 +206,8 @@ def palabras(problemas):
         if re.search(r"\bnot only\b.*\bbut also\b", bajo):
             problemas.append(f'{ruta}: "not only ... but also" (regla 2 de INGLES.md): {s[:90]}')
         for exp, usar in GLOSARIO:
-            # los nombres de CABA en castellano son claves de los diccionarios de nombres de nucleo.js, no texto
-            if re.search(exp, s) and not (exp == r"\bCABA\b" and re.fullmatch(r"CABA", s)):
+            # los nombres de CABA en castellano son claves de los diccionarios de nombres de nucleo.js, no texto (también "CABA y Buenos Aires", la electricidad que CAMMESA da junta)
+            if re.search(exp, s) and not (exp == r"\bCABA\b" and re.fullmatch(r"CABA( y Buenos Aires)?", s)):
                 problemas.append(f'{ruta}: "{re.search(exp, s)[0]}" (glosario, va {usar}): {s[:90]}')
     return len(textos)
 

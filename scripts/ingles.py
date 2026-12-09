@@ -96,7 +96,8 @@ _PIEZAS = [
     ("m.", r'<button type="button" data-m="([\w-]+)"[^>]*>(.*?)</button>', False),
     # las pestañas de una ficha con varias vistas (f-envejecimiento): su número completa la clave ("tab.2")
     ("tab.", r'<button type="button" role="tab" id="tab-[\w-]+?-(\d+)"[^>]*>(.*?)</button>', False),
-    ("o.", r'<option value="([\w-]+)"[^>]*>(.*?)</option>', False),
+    # una opción sin valor (la primera de la lista de áreas de f-areas-hidro, "Las 15 que más producen") es "o.vacia"
+    ("o.", r'<option value="([\w-]*)"[^>]*>(.*?)</option>', False),
     ("clave-color", r'<p class="clave-color"[^>]*>(.*?)</p>', False),
     # el aviso de un quiebre de serie (f-escolarizacion)
     ("aviso", r'<p class="aviso-serie">(.*?)</p>', False),
@@ -130,7 +131,7 @@ def piezas(cuerpo):
     out, vistas = [], {}
     for clave, patron, ui in _PIEZAS:
         for m in re.finditer(patron, cuerpo, re.S):
-            k = clave + m[1] if clave.endswith(".") else clave
+            k = clave + (m[1] or "vacia") if clave.endswith(".") else clave
             # la misma clave dos veces en una ficha con otro texto (dos pestañas con un botón "serie" cada una: f-reservas-bcra): la segunda
             # es "m.serie#2". Con el mismo texto, la misma clave
             vistas.setdefault(k, [])

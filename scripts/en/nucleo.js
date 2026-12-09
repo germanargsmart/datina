@@ -44,7 +44,11 @@ const NOM = {"CABA": "Buenos Aires City", "Ciudad de Buenos Aires": "Buenos Aire
   "Partidos del Gran Buenos Aires": "Greater Buenos Aires suburbs", "Partidos del GBA": "Greater Buenos Aires suburbs", "Todo el país": "Argentina", "Total del país": "Argentina", "País": "Argentina",
   "31 aglomerados urbanos": "31 urban areas",
   // las regiones de la EPH (Pobreza y hogares), en las barras y las tablas: dentro de una oración llevan artículo (scripts/en/partes/pobreza.js)
-  "Noreste": "Northeast", "Noroeste": "Northwest", "Pampeana": "Pampas"};
+  "Noreste": "Northeast", "Noroeste": "Northwest", "Pampeana": "Pampas",
+  // los yacimientos del mar a más de doce millas de la costa, que son del Estado nacional (Petróleo y gas, etapa 4)
+  "Mar argentino": "Federal offshore",
+  // la electricidad de CABA y la provincia, que CAMMESA da juntas (Energía, etapa 4)
+  "CABA y Buenos Aires": "Buenos Aires City and Buenos Aires Province"};
 const nom = s => NOM[s] || String(s).replace(/^Gran /, "Greater ");
 // el nombre corto de las barras en el celular, donde el castellano no lo necesita: "Buenos Aires Province" no entra en 390 píxeles
 // y los destinos de las exportaciones sin detalle (Sector externo): cortado, "No detail (statistical con…" terminaba en una palabra castellana

@@ -99,7 +99,11 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
     const n = await p.eval(`document.querySelectorAll("#${id} .conmutador button, #${id} .ocde-conm button").length`);
     const sel = await p.eval(`[...document.querySelectorAll("#${id} select")].map(s => s.options.length)`);
     const pasos = [["nada"], ...[...Array(n).keys()].map(i => ["b", i])];
-    sel.forEach((k, s) => { for (let o = 0; o < k; o++) pasos.push(["s", s, o]); });
+    // un selector largo (las 250 áreas de concesión de Petróleo y gas) se recorre con una muestra pareja de 30 opciones, la primera y la última
+    // incluidas: las frases son las mismas para cada opción, y recorrerlas todas tardaba 15 minutos
+    const MUESTRA = 30;
+    sel.forEach((k, s) => { const ops = k <= MUESTRA ? [...Array(k).keys()] : [...new Set([...Array(MUESTRA).keys()].map(i => Math.round(i * (k - 1) / (MUESTRA - 1))))];
+      for (const o of ops) pasos.push(["s", s, o]); });
     for (const paso of pasos) {
       if (paso[0] === "b") await p.eval(`document.querySelectorAll("#${id} .conmutador button, #${id} .ocde-conm button")[${paso[1]}].click()`);
       if (paso[0] === "s") await p.eval(`(() => { const s = document.querySelectorAll("#${id} select")[${paso[1]}]; s.selectedIndex = ${paso[2]}; s.dispatchEvent(new Event("change", {bubbles: true})); })()`);
@@ -156,7 +160,11 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
 // los nombres que pueden quedar igual: los lugares de las tablas de la página, las siglas y la marca
 const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4", "PISA", "Mbps", "SAS", "Micro", "Original",
   // la yerba mate se llama así también en inglés (el complejo exportador de Sector externo)
-  "Yerba", "mate"]);
+  "Yerba", "mate",
+  // las unidades de energía se escriben igual en los dos idiomas
+  "kWh", "GWh", "MW",
+  // los meses abreviados que se escriben igual en inglés (el gráfico de los meses de Energía)
+  "Feb", "Mar", "May", "Jun", "Jul", "Sep", "Oct", "Nov"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
@@ -215,14 +223,26 @@ for (const pid of PAGS) {
   // (no las letras sueltas, como los códigos de los sectores: "B" borraría la letra de "By")
   Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && k.length > 1 && lugares.add(k));
   // con los espacios que no cortan de sinViuda() (la última palabra de un párrafo) como espacios comunes: "Tierra del Fuego" al final
-  const sinLugares = s => [...lugares].sort((a, b) => b.length - a.length).reduce((t, l) => t.split(l).join(" "), s.replace(/\u00a0/g, " "));
-  const quedan = s => sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w.length > 1 && !SIGLAS.has(w) && /\p{L}/u.test(w));
+  // ordenados una sola vez: en Petróleo y gas son unos 10.000 (los pozos y las áreas de concesión), y ordenarlos en cada texto tardaba 15 minutos
+  const LUGARES = [...lugares].sort((a, b) => b.length - a.length);
+  // un nombre de una tabla escrito con otras mayúsculas o con tildes ("FORTIN DE PIEDRA" es "Fortín de Piedra" en el mapa de pozos) o
+  // cortado ("Bajo del Choique - La Inver…"). Sin tildes cada letra sigue en su lugar: los textos llegan en NFC
+  const plano = t => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const LUGARES_MIN = LUGARES.map(plano);
+  // sin mirar mayúsculas ni tildes solo los nombres largos: un código de tres letras ("CON", "SAL") taparía palabras en castellano
+  const sinMayus = (t, l) => { const tl = plano(t); if (!tl.includes(l) || tl.length !== t.length) return t;
+    let out = "", k = 0, j; while ((j = tl.indexOf(l, k)) >= 0) { out += t.slice(k, j) + " "; k = j + l.length; } return out + t.slice(k); };
+  const sinLugares = s => LUGARES.reduce((t, l, i) => l.length >= 8 && l.includes(" ") ? sinMayus(t, LUGARES_MIN[i])
+    : t.includes(l) ? t.split(l).join(" ") : t, s.replace(/\u00a0/g, " "));
+  const esLugar = s => { const t = plano(s.trim()), corto = t.endsWith("…") ? t.slice(0, -1).trim() : null;
+    return corto ? corto.length > 3 && LUGARES_MIN.some(l => l.startsWith(corto)) : LUGARES_MIN.includes(t); };
+  const quedan = s => esLugar(s) ? [] : sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w.length > 1 && !SIGLAS.has(w) && /\p{L}/u.test(w));
   for (const r of [en, enProv]) {
     r.errores.forEach(e => problemas.push(`${pid}: ${e.slice(0, 300)}`));
     r.rotos.forEach(x => problemas.push(`${pid}: enlace a un archivo que no existe: ${x}`));
     for (const s of r.vistos) {
       if (es.vistos.has(s) && quedan(s).length) problemas.push(`${pid}: igual que en castellano: «${s.slice(0, 120)}»`);
-      else if (ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
+      else if (!esLugar(s) && ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
         problemas.push(`${pid}: parece castellano («…${sl.slice(Math.max(0, i - 40), i + 20)}…»): «${s.slice(0, 120)}»`); }
       if (/\bCABA\b/.test(s)) problemas.push(`${pid}: CABA en inglés (va Buenos Aires City): «${s.slice(0, 120)}»`);
     }

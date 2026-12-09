@@ -941,6 +941,41 @@
           "Chapters on this page"
         ]
       ]
+    },
+    "movilidad": {
+      "titulo": "Transportation",
+      "descripcion": "Transportation: How much is public transit used, how many cars and motorcycles are registered and how much does gasoline cost? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-sube",
+        "f-patentes",
+        "f-patentes-prov",
+        "f-combustibles"
+      ],
+      "resumen": [
+        "sube",
+        "autos",
+        "combustibles"
+      ],
+      "js": [
+        "TX.sube",
+        "TX.patentes",
+        "TX.patentes-prov",
+        "LEAD.combustibles"
+      ],
+      "textos": [
+        [
+          "96b37d91",
+          "How much is public transit used, how many cars and motorcycles are registered and how much does gasoline cost?"
+        ],
+        [
+          "a5a7616f",
+          "The charts on this page show how many SUBE fare cards are used each day on buses, trains and the subway, how many new cars and motorcycles are registered each year and in each province, and how much gasoline and diesel cost at the pump."
+        ],
+        [
+          "34e7a8d6",
+          "Does the price of gasoline in dollars follow the price of oil?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -1190,7 +1225,57 @@
     "CLAVE.f-defunciones-siglo",
     "CLAVE.f-poco-precisas",
     "CLAVE.f-riesgo-pais",
-    "SERIE_CIFRA.f-riesgo-pais"
+    "SERIE_CIFRA.f-riesgo-pais",
+    "CLAVE.f-areas-hidro",
+    "CLAVE.f-balanza-energetica",
+    "CLAVE.f-centrales",
+    "CLAVE.f-electricidad-provincias",
+    "CLAVE.f-electricidad-sectores",
+    "CLAVE.f-empleo-hidro",
+    "CLAVE.f-empresas-hidro",
+    "CLAVE.f-fracturas",
+    "CLAVE.f-gas",
+    "CLAVE.f-gas-consumo",
+    "CLAVE.f-gas-hogares",
+    "CLAVE.f-hidro-provincias",
+    "CLAVE.f-hogares",
+    "CLAVE.f-meses",
+    "CLAVE.f-mundo-petroleo",
+    "CLAVE.f-patentes",
+    "CLAVE.f-patentes-prov",
+    "CLAVE.f-pozos",
+    "CLAVE.f-productividad",
+    "CLAVE.f-regalias",
+    "CLAVE.f-reservas",
+    "CLAVE.f-sube",
+    "CLAVE.f-subsidios",
+    "CLAVE.f-tarifa-luz",
+    "EXTRA.x-demanda-total",
+    "EXTRA.x-demanda-ytd",
+    "EXTRA.x-hogares-crec",
+    "EXTRA.x-pet-shale",
+    "EXTRA.x-pet-ytd",
+    "EXTRA.x-sube-trenes",
+    "EXTRA.x-sube-var",
+    "EXTRA.x-vaca-muerta",
+    "INDP.f-electricidad-provincias|kwh_hab",
+    "INDP.f-gas-consumo|m3_usuario",
+    "INDP.f-gas-hogares|pct_gas_red",
+    "INDP.f-combustibles|nafta",
+    "SERIE_CIFRA.f-balanza-energetica",
+    "SERIE_CIFRA.f-electricidad-provincias",
+    "SERIE_CIFRA.f-empleo-hidro",
+    "SERIE_CIFRA.f-gas",
+    "SERIE_CIFRA.f-gas-consumo",
+    "SERIE_CIFRA.f-gas-hogares",
+    "SERIE_CIFRA.f-hidro-provincias",
+    "SERIE_CIFRA.f-petroleo",
+    "SERIE_CIFRA.f-regalias",
+    "SERIE_CIFRA.f-reservas",
+    "SERIE_CIFRA.f-subsidios",
+    "SERIE_CIFRA.x-pet-shale",
+    "SERIE_CIFRA.x-pet-ytd",
+    "SERIE_CIFRA.x-vaca-muerta"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -1695,7 +1780,15 @@
     "Sexo": "Sex",
     "Edad": "Age",
     "Cifras de la bibliografía (CSV)": "Figures from the literature (CSV)",
-    "Muertes por año (CSV)": "Deaths by year (CSV)"
+    "Muertes por año (CSV)": "Deaths by year (CSV)",
+    "Vehículo": "Vehicle",
+    "Combustible": "Fuel",
+    "Consumo por mes": "Monthly use",
+    "Separar por": "Split by",
+    "Producto": "Product",
+    "Área": "Area",
+    "Zona": "Region",
+    "Miles de GWh": "Thousand GWh"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -2458,7 +2551,21 @@
     "% insuficiencia cardíaca": "Heart failure (%)",
     "% insuficiencia respiratoria": "Respiratory failure (%)",
     "% sepsis": "Sepsis (%)",
-    "% paro cardíaco": "Cardiac arrest (%)"
+    "% paro cardíaco": "Cardiac arrest (%)",
+    "nafta": "Regular gasoline (pesos a liter)",
+    "gasoil": "Diesel (pesos a liter)",
+    "nafta_estaciones": "Stations reporting gasoline prices",
+    "gasoil_estaciones": "Stations reporting diesel prices",
+    "nafta_antes": "Regular gasoline 12 months earlier (pesos a liter)",
+    "gasoil_antes": "Diesel 12 months earlier (pesos a liter)",
+    "autos": "New cars",
+    "motos": "New motorcycles",
+    "autos_1000": "New cars per 1,000 residents",
+    "motos_1000": "New motorcycles per 1,000 residents",
+    "colectivo": "Bus (cards)",
+    "tren": "Train (cards)",
+    "subte": "Subway (cards)",
+    "lancha": "Boat (cards)"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -2616,6 +2723,9 @@
     },
     "f-riesgo-pais": {
       "dias": "Days with data"
+    },
+    "f-sube": {
+      "total": "Total (cards)"
     }
   },
   "tal_cual": {
@@ -2957,6 +3067,10 @@
     [
       "tasa_neta_(\\d{4})_(\\d{4})",
       "Net change, $1 through $2 (percentage points)"
+    ],
+    [
+      "m3_usuario_(\\d{4})",
+      "Cubic meters per customer, $1"
     ]
   ],
   "valores": {
@@ -6909,6 +7023,98 @@
         "b6a1961e",
         "Sources: DEIS, the Ministry of Health's statistics office, vital statistics, and World Health Organization, WHO Mortality Database, {{causas_muerte.dm.cie10_desde}} to 2004"
       ]
+    },
+    "f-sube": {
+      "h2": [
+        "b437bf86",
+        "How many SUBE cards are used each day, and how many on trains and the subway?"
+      ],
+      "sub": [
+        "3c412e41",
+        "Distinct SUBE cards used on a typical weekday (monthly median), in total and on trains and the subway, 2020 through {{sube.anio_ult}}"
+      ],
+      "tab.1": [
+        "b25928c6",
+        "Total"
+      ],
+      "tab.2": [
+        "67ce1b02",
+        "Trains and subway"
+      ],
+      "fuente": [
+        "c953f8c0",
+        "Source: Secretariat of Transportation, SUBE open data"
+      ]
+    },
+    "f-patentes": {
+      "h2": [
+        "d5e3d654",
+        "How many new cars and motorcycles are registered each year?"
+      ],
+      "sub": [
+        "6d244352",
+        "New cars and motorcycles registered each year, {{autos.ini}} through {{autos.anio}}"
+      ],
+      "fuente": [
+        "06e40460",
+        "Source: National Directorate of Motor Vehicle and Secured Credit Registries (DNRPA), Ministry of Justice"
+      ]
+    },
+    "f-patentes-prov": {
+      "h2": [
+        "50e9cdb6",
+        "Where are the most new cars and motorcycles registered?"
+      ],
+      "sub": [
+        "6cea5ad6",
+        "New cars and motorcycles per 1,000 residents, by province, {{autos.anio}}"
+      ],
+      "m.autos_1000": [
+        "f9253873",
+        "Cars"
+      ],
+      "m.motos_1000": [
+        "eb8a2636",
+        "Motorcycles"
+      ],
+      "fuente": [
+        "01ebd468",
+        "Source: DNRPA, the motor vehicle registry, Ministry of Justice"
+      ]
+    },
+    "f-combustibles": {
+      "h2": [
+        "2ece4add",
+        "How much does gasoline cost in each province?"
+      ],
+      "sub": [
+        "f16a9234",
+        "Median pump price of regular gasoline and diesel, in pesos a liter, {{combustibles.anual_ini}} through {{combustibles.anio_ult}}"
+      ],
+      "m.nafta": [
+        "667ca23c",
+        "Regular gasoline"
+      ],
+      "m.gasoil": [
+        "3a566f49",
+        "Diesel"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.anio": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "b0ad7c77",
+        "Source: Secretariat of Energy, prices and volumes reported by gas stations (Resolution 1104 of 2004)"
+      ]
     }
   },
   "explicadores": {
@@ -8243,6 +8449,78 @@
           "Transfers from the national government to provinces and municipalities that are not part of the automatic daily transfer of shared tax revenue. In the budget they are item 5 transfers for current or capital spending."
         ]
       ]
+    },
+    "movilidad": {
+      "bloques": [
+        [
+          "b2fa6ab2",
+          "What SUBE is",
+          "980e6473",
+          "SUBE, the Single Electronic Ticket System, is the card used to pay for buses, trains and the subway. Decree 84 of February 4, 2009, created it as the means of payment for urban and suburban public transit fares. The Ministry of Transportation dates its rollout to 2010 and describes it as a state policy. Today it works in the Buenos Aires metropolitan area and in other towns across the country. Each time someone taps the card on a reader, the system records the transaction."
+        ],
+        [
+          "0dbefb36",
+          "Users per day: cards, not people",
+          "a3c3d01e",
+          "The user figure counts the distinct cards used at least once in a day on the SUBE network, broken down by mode of transportation. A card used several times on the same day counts once. Because it counts cards and not people, someone with two cards counts twice. The National Directorate of Technological Development of the Secretariat of Transportation publishes the data every day. The chart uses the median of each month's weekdays so that holidays and weekends do not distort the comparison."
+        ],
+        [
+          "a08d8f17",
+          "Trips by mode: card taps",
+          "203abc8e",
+          "Trips by mode are measured by the transactions recorded on SUBE readers, which the agency calls uses. They are reported by date for buses, trains, the subway and river boats. A use is not the same as a complete trip: someone who combines a bus and a train taps twice. That is why uses show how much each mode moves, not how many people traveled. The annual files are available from 2020. The charts on this page do not use this series: they count cards per day, not uses."
+        ],
+        [
+          "8b13e0e3",
+          "What a registration is",
+          "c6ff15e3",
+          "A registration (patentamiento) is the first entry of a new vehicle in the National Motor Vehicle Property Registry. The National Directorate of Motor Vehicle and Secured Credit Registries (DNRPA), part of the Ministry of Justice, publishes these registrations by year, month and the province of the local registry office where the paperwork was filed. The car series starts in January 2000 and the motorcycle series in January 2007. The province is that of the registry office, which does not always match the buyer's address."
+        ],
+        [
+          "c77ca67f",
+          "A recent change in the registry",
+          "ca818fb4",
+          "Since 2025, DNRPA has had a Single Virtual Registry for filing paperwork remotely. Disposition 140, published on July 8, 2026, added first registrations of new cars and motorcycles through that channel, under national jurisdiction. This change can alter the province assigned to some recent registrations, because the paperwork no longer depends on a local registry office. Keep it in mind when comparing provinces in the latest months of the series."
+        ],
+        [
+          "9d495bc8",
+          "Fuel prices",
+          "5dc7fdc0",
+          "Gas stations listed under Resolution 1104 of 2004 report their sale prices and volumes for each fuel to the Secretariat of Energy every month, separated by sales channel. The chart uses the pump price for retail sales of regular gasoline (nafta súper) and grade 2 diesel, and shows the median of the stations in each province: half charge more and half less. Because stations can report late, the latest month shown is the most recent one in which nearly all of them reported."
+        ]
+      ],
+      "glosario": [
+        [
+          "41e9095a",
+          "SUBE",
+          "9e85115d",
+          "The Single Electronic Ticket System, the means of payment for urban and suburban public transit fares."
+        ],
+        [
+          "28514400",
+          "SUBE user",
+          "a53e6177",
+          "A distinct card used at least once in a day on the SUBE network."
+        ],
+        [
+          "e9390afa",
+          "Use or transaction",
+          "39ee197c",
+          "Each transaction recorded on a SUBE card reader."
+        ],
+        [
+          "c4680e94",
+          "First registration",
+          "dac0f433",
+          "The first entry of a new vehicle in the Motor Vehicle Property Registry. It is what is known as a patentamiento."
+        ],
+        [
+          "888eed0d",
+          "Single Virtual Registry (RUV)",
+          "c1de2ec6",
+          "The DNRPA registry for filing paperwork remotely, which includes first registrations of new vehicles."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -8388,6 +8666,7 @@
   },
   "periodos_no": [
     "externo.bcra.variables.*.u",
-    "votaciones.leyes.*.desenlace"
+    "votaciones.leyes.*.desenlace",
+    "autos.ytd"
   ]
 }
