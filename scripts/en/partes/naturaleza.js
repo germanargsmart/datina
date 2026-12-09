@@ -70,7 +70,7 @@ EN.anotar("TX", () => ({
     `claimed by the United Kingdom, and ${ANT.arg_con_chile} also within the one claimed by Chile. No country claims the area between meridians ` +
     `90° and 150° West. The Antarctic Treaty neither recognizes nor rejects these claims and allows no new claims while it is in force. According ` +
     `to the National Geographic Institute (IGN), the Argentine Antarctic Sector measures ${n0(ANT.sector_km2)} km², ${pct(ANT.sector_pct)} of the ` +
-    `country's area counting that sector and the South Atlantic islands. There are ${ANT.sector_n} facilities of ${ANT.sector_paises} countries within those meridians.`,
+    `country's area counting that sector and the islands. There are ${ANT.sector_n} facilities of ${ANT.sector_paises} countries within those meridians.`,
   "ant-tratado": `The Antarctic Treaty was signed by ${ANT.originales} countries in 1959 and entered into force in ${ANT.tr_ini}. Today it has ${ANT.partes} parties: ` +
     `${ANT.consultivas} consultative parties, the only ones that take part in decisions at Treaty meetings, and ${ANT.no_consultivas} that can ` +
     `attend without a say in decisions. Argentina and Chile are among the original signatories. The most recent country to join was ` +

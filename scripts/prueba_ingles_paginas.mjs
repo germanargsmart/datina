@@ -197,7 +197,7 @@ for (const pid of PAGS) {
   // (la columna "clave" de la pobreza son códigos: "gba", "a32")
   // siempre, las 24 jurisdicciones, los 31 aglomerados y los 527 departamentos (la portada no tiene tablas en el pie, y los mapas por
   // departamento bajan su tabla al dibujarse)
-  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados", "migraciones_departamentos", "parques_nacionales_lista"]))) {
+  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados", "migraciones_departamentos"], pid === "naturaleza" ? ["parques_nacionales_lista"] : []))) {
     const filas = readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8").split(/\r?\n/);
     const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia|departamento|clave)$/.test(c) ? i : -1).filter(i => i >= 0);
     filas.slice(1).forEach(f => { const c = f.split(","); cols.forEach(i => c[i] && c[i] !== "CABA" && lugares.add(c[i].normalize("NFC"))); });

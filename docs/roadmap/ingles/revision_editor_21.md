@@ -17,13 +17,14 @@ Unos 330 textos de la página Naturaleza en inglés: la parte en inglés (`TX`, 
 - Las oraciones que empezaban con una cifra se reordenaron (los reclamos, el Tratado, las cumbres, las emisiones sin provincia, las instalaciones abiertas todo el año).
 - Un nombre por cosa: *sea ice*, *natural vegetation*, *terrain* (antes también *relief*), *land* y *closed for now*.
 - La logística antártica la paga el Estado Mayor Conjunto (*Armed Forces Joint Staff*) "for the Antarctic campaign" (el castellano no dice "summer").
-- Para lectores de afuera: qué es un departamento, que la primavera es la del hemisferio sur, "degrees Celsius", IANIGLA y el mapa bicontinental explicados, "Argentine Law 26,552", "the South Atlantic islands" en el sector reclamado, y la isla principal de Tierra del Fuego (Isla Grande).
+- Para lectores de afuera: qué es un departamento, que la primavera es la del hemisferio sur, "degrees Celsius", IANIGLA y el mapa bicontinental explicados, "Argentine Law 26,552", y la isla principal de Tierra del Fuego (Isla Grande).
 - "1° de Mayo Bay" se leía "1 grado": "Primero de Mayo Bay". "Supreme Decree 1747" sin separador de miles, como los otros decretos.
 - "funciones hídricas" es *hydrological function*.
 - Tres preguntas más naturales (soja, cumbres y bases) y "the national government" en la del presupuesto.
 
 ## Sin tomar
 
+- "the South Atlantic islands" en el texto de los reclamos ("contando ese sector y las islas"): el editor lo proponía solo si el autor lo aprueba, y es un texto de soberanía. Queda "and the islands", como el castellano, hasta que el autor decida.
 - El nombre internacional de la bahía Primero de Mayo y de los lugares sin paréntesis (Foca Point, Barry Islet, Observatorio Island, Bertrab Nunatak): el editor no pudo verificarlos sin red. Quedan con el nombre argentino solo.
 
 ## Lo que vio del castellano (anotado para el autor, sin cambiar)
