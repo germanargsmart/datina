@@ -2942,8 +2942,9 @@ tabs.forEach(t => { const v = document.getElementById(t.getAttribute("aria-contr
 if (ABRIR_VIEJA[ANCLA_VIEJA]) queueMicrotask(ABRIR_VIEJA[ANCLA_VIEJA]);
 function tablaAreas() {
 const t = document.getElementById("tabla-areas"); if (!t) return;
-t.innerHTML = `<thead><tr><th>Área</th><th>Categoría</th><th>Dónde</th><th class="n">Año</th><th class="n">Hectáreas</th></tr></thead><tbody>` +
-T.parques_nacionales_lista.map(d => `<tr${NOMBRES[prov] && d.lugar.includes(NOMBRES[prov]) ? ' class="elegida"' : ""}><td>${d.nombre}</td><td>${d.caracter}</td><td>${d.lugar}</td>` +
+const en = IDIOMA === "en", cat = s => en ? EN.val(s) : s, lugar = s => !en ? s : s === "Mar Argentino" ? EN.val(s) : EN.lista(s.split(" y ").map(EN.nom));
+t.innerHTML = `<thead><tr><th>${tr("Área")}</th><th>${tr("Categoría")}</th><th>${tr("Dónde")}</th><th class="n">${tr("Año")}</th><th class="n">${tr("Hectáreas")}</th></tr></thead><tbody>` +
+T.parques_nacionales_lista.map(d => `<tr${NOMBRES[prov] && d.lugar.includes(NOMBRES[prov]) ? ' class="elegida"' : ""}><td>${d.nombre}</td><td>${cat(d.caracter)}</td><td>${lugar(d.lugar)}</td>` +
 `<td class="n">${d.anio}</td><td class="n">${n0(d.hectareas)}</td></tr>`).join("") + `</tbody>`;
 }
 const sg = v => (v > 0 ? "+" : "") + pct(v);

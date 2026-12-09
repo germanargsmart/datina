@@ -164,6 +164,8 @@ const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANS
   "Yerba", "mate",
   // las unidades de energía se escriben igual en los dos idiomas
   "kWh", "GWh", "MW",
+  // los metros cuadrados por habitante de las áreas protegidas (Naturaleza)
+  "m²",
   // los meses abreviados que se escriben igual en inglés (el gráfico de los meses de Energía)
   "Feb", "Mar", "May", "Jun", "Jul", "Sep", "Oct", "Nov"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
@@ -176,7 +178,9 @@ const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-L
   "Secundaria del Futuro", "Plan FinEs 2", "Conectar Igualdad", "Finalización de Estudios", "Operativos Nacionales de Evaluación",
   "Núcleos de Aprendizaje Prioritarios",
   // Pobreza y hogares: los programas sociales sin datos por provincia
-  "Volver al Trabajo", "Acompañamiento Social", "Prestación Alimentar"];
+  "Volver al Trabajo", "Acompañamiento Social", "Prestación Alimentar",
+  // Naturaleza: el primer parque nacional, con su traducción al lado
+  "Parque Nacional del Sud"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {
@@ -193,7 +197,7 @@ for (const pid of PAGS) {
   // (la columna "clave" de la pobreza son códigos: "gba", "a32")
   // siempre, las 24 jurisdicciones, los 31 aglomerados y los 527 departamentos (la portada no tiene tablas en el pie, y los mapas por
   // departamento bajan su tabla al dibujarse)
-  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados", "migraciones_departamentos"]))) {
+  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados", "migraciones_departamentos", "parques_nacionales_lista"]))) {
     const filas = readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8").split(/\r?\n/);
     const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia|departamento|clave)$/.test(c) ? i : -1).filter(i => i >= 0);
     filas.slice(1).forEach(f => { const c = f.split(","); cols.forEach(i => c[i] && c[i] !== "CABA" && lugares.add(c[i].normalize("NFC"))); });
@@ -235,8 +239,10 @@ for (const pid of PAGS) {
     let out = "", k = 0, j; while ((j = tl.indexOf(l, k)) >= 0) { out += t.slice(k, j) + " "; k = j + l.length; } return out + t.slice(k); };
   const sinLugares = s => LUGARES.reduce((t, l, i) => l.length >= 8 && l.includes(" ") ? sinMayus(t, LUGARES_MIN[i])
     : t.includes(l) ? t.split(l).join(" ") : t, s.replace(/\u00a0/g, " "));
-  const esLugar = s => { const t = plano(s.trim()), corto = t.endsWith("…") ? t.slice(0, -1).trim() : null;
-    return corto ? corto.length > 3 && LUGARES_MIN.some(l => l.startsWith(corto)) : LUGARES_MIN.includes(t); };
+  // con los espacios seguidos como uno solo: un nombre de la tabla con dos espacios ("Archipiélago de Año  Nuevo") se ve con uno y otro que no corta
+  const unEspacio = x => x.replace(/\s+/g, " ").trim(), LUGARES_UNO = new Set(LUGARES_MIN.map(unEspacio));
+  const esLugar = s => { const t = unEspacio(plano(s)), corto = t.endsWith("…") ? t.slice(0, -1).trim() : null;
+    return corto ? corto.length > 3 && LUGARES_MIN.some(l => l.startsWith(corto)) : LUGARES_UNO.has(t); };
   const quedan = s => esLugar(s) ? [] : sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w.length > 1 && !SIGLAS.has(w) && /\p{L}/u.test(w));
   for (const r of [en, enProv]) {
     r.errores.forEach(e => problemas.push(`${pid}: ${e.slice(0, 300)}`));

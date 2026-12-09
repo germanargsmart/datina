@@ -309,6 +309,53 @@ EN.anotar("CLAVE", () => {
           "among oil producers, according to the EIA"],
       };
     })(),
+    // Naturaleza (etapa 4)
+    ...(() => {
+      const nt = R.naturaleza, pe = R.pesca, SJ = R.soja, ANT = R.antartida, cu = R.curiosidades, GEI = R.emisiones, MBS = R.cobertura_suelo;
+      // "Iguazú (Misiones)": el área con su provincia en inglés
+      const area = s => String(s).replace(/\((.+)\)$/, (m, p) => `(${EN.lista(p.split(" y ").map(nom))})`);
+      const low = s => s.charAt(0).toLowerCase() + s.slice(1);
+      return {
+        "f-cobertura-suelo": [pct(MBS.nat), `of the country's land had natural vegetation in ${MBS.fin}, according to MapBiomas. In ${MBS.ini}, ` +
+          `${pct(MBS.nat_ini)}`, `of the land with natural vegetation, ${MBS.fin}`],
+        "f-protegida": [pct(nt.pct), `of the country's mainland territory lies within protected areas, ${nt.anio}`, "of the country's mainland territory"],
+        "f-parques": [n1(nt.pn_total_millones), `million hectares are protected by national areas, ${pct(nt.pn_pct_mar)} of them at sea`,
+          "million hectares in national protected areas"],
+        "f-cumbres": [n0(nt.cu_top_v), `meters above sea level: ${nt.cu_top}, in ${nom(nt.cu_top_prov)}, the country's highest peak`,
+          `meters: ${nt.cu_top}, the country's highest peak`],
+        "f-especies": [n0(nt.esp_top_v), `animal species recorded in ${area(nt.esp_top)}, the national area with the most records`,
+          `animal species recorded in ${area(nt.esp_top)}, the area with the most records`],
+        "f-visitas": [n1(nt.vis / 1e6), `million visits to national parks in ${nt.vis_anio}`, `million visits in ${nt.vis_anio}`],
+        "f-pesca": [n0(pe.total), `metric tons of fish and shellfish landed in ${pe.anio}`,
+          `metric tons of all species in ${pe.anio}, compared with ${n0(pe.total_ini)} in ${pe.ini}`],
+        "f-pesca-rio": [pct(pe.rio_top_pct), `of the commercial river catch in ${pe.rio_anio} was ${low(EN.val(pe.rio_top))}`,
+          `of the metric tons caught was ${low(EN.val(pe.rio_top))}`],
+        "f-soja": [n1(SJ.millones_ha), `million hectares were planted with soybeans nationwide in the ${SJ.campania} season`,
+          "million hectares planted nationwide"],
+        "f-ant-mapa": [n0(ANT.n), `facilities of ${ANT.paises} countries are in Antarctica, according to the list of ${per(ANT.comnap_fecha)}`,
+          `facilities of ${ANT.paises} countries`],
+        "f-ant-paises": [n0(ANT.top_v), `facilities belong to ${EN.art(EN.val(ANT.top))}, the country with the most. Argentina has ${ANT.arg}`,
+          `facilities belong to ${EN.art(EN.val(ANT.top))}. Argentina, ${ANT.arg}`],
+        "f-ant-reclamos": [n0(ANT.reclaman), "countries claim sectors of Antarctica. The claims of Argentina, Chile and the United Kingdom overlap",
+          "countries claim sectors of Antarctica"],
+        "f-ant-tratado": [n0(ANT.partes), `countries are party to the Antarctic Treaty. Of them, ${ANT.consultivas} take part in decisions at its meetings`,
+          "countries are party to the Treaty"],
+        "f-ant-zonas": [n0(ANT.zaep), `Antarctic Specially Protected Areas as of ${per(ANT.ats_fecha)}. Argentina proposed ${ANT.arg_zaep}`,
+          `protected areas. Argentina proposed ${ANT.arg_zaep}`],
+        "f-ant-temperatura": [`${n1(ANT.temp.orcadas.dif)} °C`, `warmer: Orcadas's mean temperature in its last 10 years on record compared with its first 10, ` +
+          `in a series that starts in ${ANT.temp.orcadas.ini}`, "warmer at Orcadas than in its first 10 years"],
+        "f-ant-hielo": [`${n1(ANT.hielo_sep)} million`, `km² of sea ice in September ${ANT.hielo_fin}, ` +
+          `${n1(ANT.hielo_sep_base - ANT.hielo_sep)} million less than the 1981–2010 average`, `km² of sea ice in September ${ANT.hielo_fin}`],
+        "f-ant-turismo": [n0(ANT.tu), `people visited Antarctica with IAATO companies in the ${ANT.tu_fin} season`, `visitors in the ${ANT.tu_fin} season`],
+        "f-ant-presupuesto": [`${n1(ANT.gasto)} billion`, `pesos spent by the national government on Antarctic programs in ${ANT.gasto_anio}, ` +
+          `${ANT.gasto_pct.toLocaleString("en-US")}% of all its spending`, `pesos on Antarctic programs in ${ANT.gasto_anio}`],
+        "f-glaciares": [n0(cu.gl_total), `glaciers inventoried in ${cu.gl_n} provinces`, `inventoried nationwide, in ${cu.gl_n} provinces`],
+        "f-clima": [grados(cu.cl_max), `in ${cu.cl_max_anio} compared with the 1991–2020 average, the warmest year in a series that starts in ${cu.cl_ini}`,
+          `in ${cu.cl_max_anio}, the warmest year on record`],
+        "f-emisiones": [n1(GEI.pais_t_hab), `metric tons of CO₂ equivalent per resident were emitted nationwide in ${GEI.anio}: ` +
+          `${n1(GEI.pais_mt)} million metric tons in total`, `metric tons per resident nationwide, ${GEI.anio}`],
+      };
+    })(),
     // Precios y actividad (etapa 2)
     ...(() => {
       const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,
@@ -445,6 +492,8 @@ EN.anotar("INDP", () => {
     "f-gas-hogares|pct_gas_red": {lab: "Households that cook with piped gas", det: "% of households, 2022 census"},
     "f-gas-consumo|m3_usuario": {lab: "Gas use per customer", det: `m³ of natural gas per residential customer in the year, ${R.energia.gas_anio}`},
     "f-electricidad-provincias|kwh_hab": {lab: "Household electricity use", det: `kilowatt-hours (kWh) per resident in the year, ${R.energia.el_ult}`},
+    // Naturaleza (etapa 4)
+    "f-protegida|pct_territorio": {lab: "Protected land", det: `% of the area within protected areas, ${R.naturaleza.anio}`},
   };
 });
 // las tarjetas extra de "En cifras" (EXTRA en datina.js): [ficha a la que lleva, cifra, texto, y true si es la versión del país de un indicador provincial]
@@ -538,6 +587,9 @@ EN.anotar("EXTRA", () => {
           `through ${per(PG.v_hasta)}`],
       };
     })(),
+    // Naturaleza (etapa 4): el parque nacional más visitado
+    "x-parque-top": ["f-visitas", n0(R.visitas_parque.top_v), `visits went to ${R.visitas_parque.top.replace(/\((.+)\)$/, (m, p) => `(${EN.lista(p.split(" y ").map(nom))})`)}, ` +
+      `the most visited national park in ${R.visitas_parque.ult}`],
   };
 });
 // el título del minigráfico de cada tarjeta de "En cifras" (SERIE_CIFRA en datina.js)
@@ -654,5 +706,12 @@ EN.anotar("SERIE_CIFRA", () => ({
   "x-demanda-total": "Total electricity demand per year, gigawatt-hours",
   "x-demanda-ytd": "Total electricity demand per year, gigawatt-hours",
   "f-meses": "Electricity demand by month, gigawatt-hours",
+  // Naturaleza (etapa 4)
+  "f-protegida": "Land within protected areas, %",
+  "f-emisiones": `Emissions per resident, metric tons of CO₂ equivalent in ${R.emisiones.anio}`,
+  "f-parques": "Area of national protected areas, million hectares, by year",
+  "f-visitas": "Visits to national parks per year, millions",
+  "f-pesca": "Fish and shellfish landed per year, metric tons",
+  "f-clima": "Difference between the mean annual temperature and the 1991–2020 average, °C",
 }));
 })();

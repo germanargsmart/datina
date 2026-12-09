@@ -1072,6 +1072,102 @@
           "How much oil and gas does Argentina produce?"
         ]
       ]
+    },
+    "naturaleza": {
+      "titulo": "Nature and environment",
+      "descripcion": "Nature and environment: How much land is protected, how much is fished, where are soybeans grown, how many glaciers are there, how much has the temperature changed and what is in Antarctica? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-protegida",
+        "f-parques",
+        "f-visitas",
+        "f-especies",
+        "f-pesca",
+        "f-pesca-rio",
+        "f-soja",
+        "f-cobertura-suelo",
+        "f-cumbres",
+        "f-glaciares",
+        "f-clima",
+        "f-emisiones",
+        "f-ant-mapa",
+        "f-ant-bases",
+        "f-ant-paises",
+        "f-ant-reclamos",
+        "f-ant-tratado",
+        "f-ant-zonas",
+        "f-ant-temperatura",
+        "f-ant-hielo",
+        "f-ant-turismo",
+        "f-ant-presupuesto"
+      ],
+      "resumen": [
+        "naturaleza",
+        "antartida",
+        "curiosidades",
+        "pesca",
+        "soja",
+        "emisiones",
+        "cobertura_suelo",
+        "visitas_parque"
+      ],
+      "js": [
+        "TX.protegida",
+        "TX.parques",
+        "TX.especies",
+        "TX.visitas",
+        "TX.cumbres",
+        "TX.glaciares",
+        "TX.ant-mapa",
+        "TX.ant-bases",
+        "TX.ant-paises",
+        "TX.ant-reclamos",
+        "TX.ant-tratado",
+        "TX.ant-zonas",
+        "TX.ant-temperatura",
+        "TX.ant-hielo",
+        "TX.ant-turismo",
+        "TX.ant-presupuesto",
+        "TX.clima",
+        "TX.emisiones",
+        "TX.pesca",
+        "TX.pesca-rio",
+        "TX.soja",
+        "LEAD.cobertura-suelo"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "9ef816fe",
+          "How much land is protected, how much is fished, where are soybeans grown, how many glaciers are there, how much has the temperature changed and what is in Antarctica?"
+        ],
+        [
+          "fa5023a3",
+          "The charts show how much land each province protects, how much area national protected areas cover and how many visits national parks receive. They also show how many animal species are recorded in those areas, how much is fished at sea and in rivers, where soybeans are grown, how many glaciers each province has and how much the country's mean temperature has changed."
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -1382,7 +1478,36 @@
     "SERIE_CIFRA.x-hogares-crec",
     "SERIE_CIFRA.x-demanda-total",
     "SERIE_CIFRA.x-demanda-ytd",
-    "SERIE_CIFRA.f-meses"
+    "SERIE_CIFRA.f-meses",
+    "CLAVE.f-protegida",
+    "CLAVE.f-parques",
+    "CLAVE.f-visitas",
+    "CLAVE.f-especies",
+    "CLAVE.f-pesca",
+    "CLAVE.f-pesca-rio",
+    "CLAVE.f-soja",
+    "CLAVE.f-cobertura-suelo",
+    "CLAVE.f-cumbres",
+    "CLAVE.f-glaciares",
+    "CLAVE.f-clima",
+    "CLAVE.f-emisiones",
+    "CLAVE.f-ant-mapa",
+    "CLAVE.f-ant-paises",
+    "CLAVE.f-ant-reclamos",
+    "CLAVE.f-ant-tratado",
+    "CLAVE.f-ant-zonas",
+    "CLAVE.f-ant-temperatura",
+    "CLAVE.f-ant-hielo",
+    "CLAVE.f-ant-turismo",
+    "CLAVE.f-ant-presupuesto",
+    "INDP.f-protegida|pct_territorio",
+    "EXTRA.x-parque-top",
+    "SERIE_CIFRA.f-protegida",
+    "SERIE_CIFRA.f-emisiones",
+    "SERIE_CIFRA.f-parques",
+    "SERIE_CIFRA.f-visitas",
+    "SERIE_CIFRA.f-pesca",
+    "SERIE_CIFRA.f-clima"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -1895,7 +2020,20 @@
     "Producto": "Product",
     "Área": "Area",
     "Zona": "Region",
-    "Miles de GWh": "Thousand GWh"
+    "Miles de GWh": "Thousand GWh",
+    "Categoría": "Category",
+    "Dónde": "Location",
+    "Hectáreas": "Hectares",
+    "Del país, por campaña (CSV)": "Nationwide, by season (CSV)",
+    "Del país, por sector (CSV)": "Nationwide, by sector (CSV)",
+    "Por año (CSV)": "By year (CSV)",
+    "Por departamento (CSV)": "By department (CSV)",
+    "Por país (CSV)": "By country (CSV)",
+    "Por provincia y año (CSV)": "By province and year (CSV)",
+    "País resaltado": "Highlighted country",
+    "Zona del mapa": "Map area",
+    "Base": "Base",
+    "Vista del relieve": "Terrain view"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -2964,6 +3102,194 @@
     "f-mapa-pozos": {
       "x": "Longitude",
       "y": "Latitude"
+    },
+    "f-protegida": {
+      "areas": "Protected areas",
+      "ha_terrestres": "Land area (hectares)",
+      "pct_territorio": "Share of the territory (%)",
+      "m2_por_habitante": "Square meters per resident"
+    },
+    "f-parques": {
+      "ha_terrestres": "Land area (hectares)",
+      "ha_marinas": "Marine area (hectares)",
+      "areas": "Protected areas"
+    },
+    "f-visitas": {
+      "territorio": "National park",
+      "visitas_ult": "Visits, latest year",
+      "visitas_par": "Visits, latest months compared",
+      "visitas_pre": "Visits, 2019",
+      "no_residentes_ult": "Nonresident visits, latest year"
+    },
+    "f-visitas-parque": {
+      "territorio": "National park",
+      "visitas_ult": "Visits, latest year",
+      "visitas_par": "Visits, latest months compared",
+      "visitas_pre": "Visits, 2019",
+      "no_residentes_ult": "Nonresident visits, latest year"
+    },
+    "f-especies": {
+      "territorio": "Protected area",
+      "caracter": "Category",
+      "animales": "Animal species",
+      "plantas": "Plant species",
+      "especies": "All species"
+    },
+    "f-pesca": {
+      "Calamar argentino": "Argentine shortfin squid (metric tons)",
+      "Langostino": "Argentine red shrimp (metric tons)",
+      "Merluza argentina": "Argentine hake (metric tons)",
+      "Total": "All species (metric tons)"
+    },
+    "f-pesca-rio": {
+      "especie": "Species",
+      "Buenos Aires": "Buenos Aires Province (metric tons)",
+      "Entre Ríos": "Entre Ríos (metric tons)",
+      "Santa Fe": "Santa Fe (metric tons)",
+      "territorio": "Species",
+      "toneladas": "Metric tons"
+    },
+    "f-soja": {
+      "sembrada_ha": "Area planted (hectares)",
+      "cosechada_ha": "Area harvested (hectares)",
+      "produccion_t": "Production (metric tons)",
+      "rendimiento_kg_ha": "Yield (kilograms per hectare)",
+      "departamentos": "Departments with soybeans",
+      "sembrada_ha_campania_anterior": "Area planted in the previous season (hectares)",
+      "var_campania_anterior": "Change from the previous season (%)",
+      "campania": "Season",
+      "hectáreas sembradas": "Hectares planted",
+      "hectáreas cosechadas": "Hectares harvested",
+      "% del país": "Share of the national total (%)",
+      "toneladas": "Metric tons",
+      "kilos por hectárea": "Kilograms per hectare",
+      "campaña": "Season"
+    },
+    "f-cobertura-suelo": {
+      "superficie_ha": "Total area (hectares)",
+      "natural_ha": "Natural vegetation (hectares)",
+      "bosque_ha": "Forests (hectares)",
+      "pct_natural": "Natural vegetation (%)",
+      "pct_bosque": "Forests (%)",
+      "pct_natural_inicio": "Natural vegetation, first year (%)",
+      "pct_natural_final": "Natural vegetation, last year (%)",
+      "pct_bosque_inicio": "Forests, first year (%)",
+      "pct_bosque_final": "Forests, last year (%)",
+      "puntos_natural": "Change in natural vegetation (percentage points)"
+    },
+    "f-cumbres": {
+      "nombre": "Peak",
+      "nombre_ign": "Name on the IGN table",
+      "altura_m": "Height (meters)",
+      "lat": "Latitude",
+      "lon": "Longitude",
+      "cumbre": "Peak"
+    },
+    "f-glaciares": {
+      "glaciares": "Glaciers"
+    },
+    "f-clima": {
+      "desvio_temperatura": "Temperature anomaly (°C)",
+      "desvio_precipitacion": "Precipitation anomaly"
+    },
+    "f-emisiones": {
+      "total_mt": "Total (million metric tons)",
+      "energia_mt": "Energy (million metric tons)",
+      "agro_mt": "Agriculture and livestock (million metric tons)",
+      "tierra_mt": "Land use (million metric tons)",
+      "procesos_mt": "Industrial processes (million metric tons)",
+      "residuos_mt": "Waste (million metric tons)",
+      "t_hab": "Metric tons per resident",
+      "año": "Year",
+      "total, millones de toneladas": "Total (million metric tons)",
+      "Energía, millones de toneladas": "Energy (million metric tons)",
+      "Agricultura y ganadería, millones de toneladas": "Agriculture and livestock (million metric tons)",
+      "Uso de la tierra, millones de toneladas": "Land use (million metric tons)",
+      "Procesos industriales, millones de toneladas": "Industrial processes (million metric tons)",
+      "Residuos, millones de toneladas": "Waste (million metric tons)",
+      "toneladas por habitante": "Metric tons per resident",
+      "millones de toneladas": "Million metric tons",
+      "% del país": "Share of the national total (%)"
+    },
+    "f-ant-mapa": {
+      "nombre": "Facility",
+      "nombre_corto": "Short name",
+      "otro_pais": "Second country",
+      "estado": "Status",
+      "capacidad": "Maximum capacity (people)",
+      "en_sector_argentino": "In the Argentine Antarctic Sector",
+      "lat": "Latitude",
+      "lon": "Longitude"
+    },
+    "f-ant-bases": {
+      "base": "Base",
+      "condicion": "Operation",
+      "fundacion": "Founded",
+      "lugar": "Location",
+      "administra": "Run by",
+      "capacidad": "Maximum capacity (people)",
+      "estado": "Status",
+      "lat": "Latitude",
+      "lon": "Longitude"
+    },
+    "f-ant-paises": {
+      "instalaciones": "Facilities",
+      "todo_el_anio": "Year-round",
+      "solo_en_verano": "Summer only",
+      "capacidad": "Maximum capacity (people)",
+      "sin_capacidad_informada": "Facilities without reported capacity"
+    },
+    "f-ant-reclamos": {
+      "tramo": "Sector",
+      "grados": "Degrees of longitude",
+      "anio_norma": "Year of the law",
+      "norma": "Law"
+    },
+    "f-ant-tratado": {
+      "firmante_original": "Original signatory",
+      "adhesion": "Accession",
+      "consultiva_desde": "Consultative party since",
+      "protocolo_ambiental": "Environmental Protocol",
+      "partes": "Parties",
+      "consultivas": "Consultative parties"
+    },
+    "f-ant-zonas": {
+      "sitios_historicos": "Historic sites",
+      "zonas_administradas": "Managed areas",
+      "zonas_protegidas": "Protected areas"
+    },
+    "f-ant-temperatura": {
+      "orcadas": "Orcadas (°C)",
+      "esperanza": "Esperanza (°C)",
+      "marambio": "Marambio (°C)",
+      "san_martin": "San Martín (°C)",
+      "carlini": "Carlini (°C)",
+      "belgrano_ii": "Belgrano II (°C)",
+      "orcadas_10": "Orcadas, 10-year average (°C)",
+      "esperanza_10": "Esperanza, 10-year average (°C)",
+      "marambio_10": "Marambio, 10-year average (°C)",
+      "san_martin_10": "San Martín, 10-year average (°C)",
+      "carlini_10": "Carlini, 10-year average (°C)",
+      "belgrano_ii_10": "Belgrano II, 10-year average (°C)"
+    },
+    "f-ant-hielo": {
+      "febrero": "February (million km²)",
+      "septiembre": "September (million km²)",
+      "febrero_dif": "February, difference from the 1981–2010 average (million km²)",
+      "septiembre_dif": "September, difference from the 1981–2010 average (million km²)"
+    },
+    "f-ant-turismo": {
+      "desembarcan": "Went ashore",
+      "solo_crucero": "Cruise only",
+      "campo_profundo": "Deep field (interior)",
+      "publicado": "Total published by IAATO"
+    },
+    "f-ant-presupuesto": {
+      "sosten_logistico": "Logistics Support (billion constant pesos)",
+      "plan_antartico": "Antarctic Plan (billion constant pesos)",
+      "fuerzas": "Antarctic Readiness of the armed forces (billion constant pesos)",
+      "irizar": "Repair of the Almirante Irízar (billion constant pesos)",
+      "pct_del_gasto_nacional": "Share of national government spending (%)"
     }
   },
   "tal_cual": {
@@ -3027,6 +3353,20 @@
       "empresa",
       "area",
       "area_id"
+    ],
+    "f-cumbres": [
+      "id",
+      "nombre_ign",
+      "cumbre"
+    ],
+    "f-ant-mapa": [
+      "nombre_corto"
+    ],
+    "f-ant-bases": [
+      "base"
+    ],
+    "f-ant-reclamos": [
+      "fuente"
     ]
   },
   "leyes": {
@@ -3332,6 +3672,14 @@
     [
       "m3_usuario_(\\d{4})",
       "Cubic meters per customer, $1"
+    ],
+    [
+      "natural_ha_(\\d{4})",
+      "Natural vegetation, $1 (hectares)"
+    ],
+    [
+      "bosque_ha_(\\d{4})",
+      "Forests, $1 (hectares)"
     ]
   ],
   "valores": {
@@ -4336,7 +4684,86 @@
     "convencional": "conventional",
     "shale": "shale",
     "tight": "tight",
-    "Convencionales": "Conventional"
+    "Convencionales": "Conventional",
+    "Bielorrusia": "Belarus",
+    "Campamento": "Camp",
+    "Depósito": "Depot",
+    "Estación": "Station",
+    "Laboratorio": "Laboratory",
+    "Pista con campamento": "Airstrip with camp",
+    "Refugio": "Shelter",
+    "Todo el año": "Year-round",
+    "Solo en verano": "Summer only",
+    "Abierta": "Open",
+    "Cerrada por ahora": "Closed for now",
+    "Bahía 1° de Mayo, Isla Decepción": "Primero de Mayo Bay, Decepción Island (Deception Island)",
+    "Cabo Primavera": "Cape Primavera (Spring Point)",
+    "Caleta Potter, Isla 25 de Mayo": "Potter Cove, 25 de Mayo Island (King George Island)",
+    "Isla Dundee": "Dundee Island",
+    "Isla Laurie, Orcadas del Sur": "Laurie Island, Orcadas del Sur Islands (South Orkney Islands)",
+    "Isla Marambio": "Marambio Island (Seymour Island)",
+    "Isla Media Luna": "Media Luna Island (Half Moon Island)",
+    "Isla Observatorio, Archipiélago Melchior": "Observatorio Island, Melchior Archipelago (Melchior Islands)",
+    "Islote Barry, Bahía Margarita": "Barry Islet, Margarita Bay (Marguerite Bay)",
+    "Nunatak Bertrab, Bahía Vahsel": "Bertrab Nunatak, Vahsel Bay",
+    "Nunatak Larsen": "Larsen Nunatak",
+    "Punta Foca, Bahía Esperanza": "Foca Point, Esperanza Bay (Hope Bay)",
+    "Punta Proa, Bahía Paraíso": "Proa Point, Paraíso Bay (Paradise Harbor)",
+    "Cancillería (Dirección Nacional del Antártico)": "Foreign Ministry (National Antarctic Directorate)",
+    "Comando Conjunto Antártico": "Joint Antarctic Command",
+    "permanente": "permanent",
+    "temporaria": "seasonal",
+    "Sin reclamar": "Unclaimed",
+    "Monumento Natural": "Natural Monument",
+    "Parque Interjurisdiccional Marino": "Interjurisdictional Marine Park",
+    "Parque Interjurisdiccional Marino Costero": "Interjurisdictional Coastal Marine Park",
+    "Parque Nacional": "National Park",
+    "Reserva Nacional": "National Reserve",
+    "Reserva Natural": "Nature Reserve",
+    "Reserva Natural Educativa": "Educational Nature Reserve",
+    "Reserva Natural Estricta": "Strict Nature Reserve",
+    "Reserva Natural Silvestre": "Wilderness Nature Reserve",
+    "Área Marina Protegida": "Marine Protected Area",
+    "Mar Argentino": "Argentine Sea",
+    "Merluza argentina": "Argentine hake",
+    "Calamar argentino": "Argentine shortfin squid",
+    "Langostino": "Argentine red shrimp",
+    "Bogas": "Boga",
+    "Carpa": "Carp",
+    "Patíes": "Patí catfish",
+    "Pejerrey": "Silverside (pejerrey)",
+    "Sábalo": "Sábalo (streaked prochilod)",
+    "Tarariras": "Trahira",
+    "sí": "yes",
+    "no": "no",
+    "80° Oeste a 20° Oeste": "80° West to 20° West",
+    "160° Este a 150° Oeste": "160° East to 150° West",
+    "136° Este a 142° Este": "136° East to 142° East",
+    "45° Este a 136° Este": "45° East to 136° East",
+    "142° Este a 160° Este": "142° East to 160° East",
+    "20° Oeste a 45° Este": "20° West to 45° East",
+    "90° Oeste a 53° Oeste": "90° West to 53° West",
+    "74° Oeste a 25° Oeste": "74° West to 25° West",
+    "150° Oeste a 90° Oeste": "150° West to 90° West",
+    "Cartas Patentes de 1908, territorio actual desde 1962": "Letters Patent of 1908, current territory since 1962",
+    "Orden del Consejo de 1923": "Order in Council of 1923",
+    "Decreto de 1924, límites de 1938": "Decree of 1924, boundaries of 1938",
+    "Orden del Consejo británica de 1933, cedida a Australia": "British Order in Council of 1933, transferred to Australia",
+    "Decreto real de 1939": "Royal Decree of 1939",
+    "Decreto Supremo 1.747 de 1940": "Supreme Decree 1747 of 1940",
+    "Decreto-ley 2191 de 1957 y Ley 26.552 de 2009": "Decree-Law 2191 of 1957 and Law 26,552 of 2009",
+    "Ningún país reclama este sector": "No country claims this sector",
+    "Papúa Nueva Guinea": "Papua New Guinea",
+    "Pakistán": "Pakistan",
+    "Kazajistán": "Kazakhstan",
+    "ATCM36 IP103": "ATCM36 IP103",
+    "ATCM43 IP110": "ATCM43 IP110",
+    "ATCM47 IP032 e IP033": "ATCM47 IP032 and IP033",
+    "ATCM48 IP200 y ATCM47 IP033": "ATCM48 IP200 and ATCM47 IP033",
+    "ATCM48 IP200, ATCM47 IP031 e IP033": "ATCM48 IP200, ATCM47 IP031 and IP033",
+    "ATCM48 IP200, IP201 e IP194": "ATCM48 IP200, IP201 and IP194",
+    "Sin asignar a ninguna provincia": "Not assigned to any province",
+    "Nahuel Huapi (Neuquén y Río Negro)": "Nahuel Huapi (Neuquén and Río Negro)"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -7939,6 +8366,454 @@
         "82629c05",
         "Source: U.S. Energy Information Administration (EIA), international energy statistics, and the Secretariat of Energy for Neuquén"
       ]
+    },
+    "f-protegida": {
+      "h2": [
+        "6bffcd28",
+        "How much of each province's land is protected?"
+      ],
+      "sub": [
+        "7726489e",
+        "Land within protected areas, as a % of the territory and in m² per resident, by province, {{naturaleza.anio}}"
+      ],
+      "m.pct_territorio": [
+        "d4bedbf2",
+        "% of the territory"
+      ],
+      "m.m2_por_habitante": [
+        "0eaa9901",
+        "m² per resident"
+      ],
+      "fuente": [
+        "6919f45d",
+        "Source: Secretariat of Tourism and Environment, Environmental Information Center (CIAM)"
+      ]
+    },
+    "f-parques": {
+      "h2": [
+        "fba49417",
+        "How many areas does the National Parks Administration protect?"
+      ],
+      "sub": [
+        "60016855",
+        "Cumulative area of national protected areas, on land and at sea, by the year each area was created, {{naturaleza.anio_ini}} through {{naturaleza.anio_fin}}"
+      ],
+      "pt.evolucion": [
+        "31e1055c",
+        "Over time"
+      ],
+      "pt.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "pt.lista": [
+        "87aba069",
+        "Which ones"
+      ],
+      "fuente": [
+        "1bb4f44c",
+        "Source: Biodiversity Information System, National Parks Administration"
+      ]
+    },
+    "f-visitas": {
+      "h2": [
+        "d8eaf014",
+        "How many visits do national parks get, and which get the most?"
+      ],
+      "sub": [
+        "0aaff7b5",
+        "Visits recorded at national parks with entry control, by residents and nonresidents, {{naturaleza.vis_ini_anio}} through {{naturaleza.vis_anio}}, and at each park in {{visitas_parque.anios|per}}, compared with 2019, before the pandemic"
+      ],
+      "m.visitas_ult": [
+        "da39a3ee",
+        ""
+      ],
+      "m.visitas_par": [
+        "da39a3ee",
+        ""
+      ],
+      "m.visitas_pre": [
+        "0c422ba6",
+        "2019"
+      ],
+      "tab.1": [
+        "bc2a6615",
+        "By year"
+      ],
+      "tab.2": [
+        "e209753b",
+        "By park"
+      ],
+      "fuente": [
+        "338a726f",
+        "Sources: Secretariat of Tourism and Environment, Argentine Tourism Information System (SINTA) and protected areas dashboard, with data from the National Parks Administration"
+      ]
+    },
+    "f-especies": {
+      "h2": [
+        "f9dbcc43",
+        "Which national protected areas have the most animal species recorded?"
+      ],
+      "sub": [
+        "828ac5ed",
+        "Animal species recorded in each national protected area on land, the 15 areas with the most records, as of {{naturaleza.esp_consulta|per}}"
+      ],
+      "fuente": [
+        "1bb4f44c",
+        "Source: Biodiversity Information System, National Parks Administration"
+      ]
+    },
+    "f-pesca": {
+      "h2": [
+        "c991deb7",
+        "How much is caught at sea?"
+      ],
+      "sub": [
+        "600c8796",
+        "Metric tons landed at Argentine ports by the marine fishing fleet, the top three species, {{pesca.ini}} through {{pesca.anio}}"
+      ],
+      "fuente": [
+        "d00c9850",
+        "Source: Secretariat of Tourism and Environment (CIAM), with data from the Undersecretariat of Fisheries and Aquaculture"
+      ]
+    },
+    "f-pesca-rio": {
+      "h2": [
+        "5de583db",
+        "Which species are caught most in rivers?"
+      ],
+      "sub": [
+        "605185f4",
+        "Metric tons caught by commercial fishing in rivers and lakes, by species, {{pesca.rio_anio}}"
+      ],
+      "fuente": [
+        "d00c9850",
+        "Source: Secretariat of Tourism and Environment (CIAM), with data from the Undersecretariat of Fisheries and Aquaculture"
+      ]
+    },
+    "f-soja": {
+      "h2": [
+        "8594b0b7",
+        "Where are the most soybeans planted?"
+      ],
+      "sub": [
+        "e8f64e0f",
+        "Hectares planted with soybeans by department and by province, {{soja.campania}} season, and nationwide since the {{soja.ini}} season"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "m.provincias": [
+        "a97b5ab3",
+        "Provinces"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "19d8de36",
+        "Source: Secretariat of Agriculture, Livestock and Fisheries, crop estimates"
+      ]
+    },
+    "f-cobertura-suelo": {
+      "h2": [
+        "9b49fd7f",
+        "How much natural vegetation has each province lost?"
+      ],
+      "sub": [
+        "75319c1f",
+        "Natural vegetation and forests as a % of each province's area, {{cobertura_suelo.ini}} and {{cobertura_suelo.fin}}"
+      ],
+      "m.natural": [
+        "93d7f4a2",
+        "Natural vegetation"
+      ],
+      "m.bosque": [
+        "a9a47b50",
+        "Forests"
+      ],
+      "fuente": [
+        "1006f4ec",
+        "Source: MapBiomas Argentina, Collection 3, statistics by province (CC BY 4.0 license)"
+      ]
+    },
+    "f-cumbres": {
+      "h2": [
+        "7cb25709",
+        "What are the highest mountains in Argentina?"
+      ],
+      "sub": [
+        "e084877f",
+        "The {{naturaleza.cu_n}} peaks on the National Geographic Institute's table of highest elevations, in meters above sea level, and the terrain around each one"
+      ],
+      "m.relieve": [
+        "15ebda3c",
+        "Terrain"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "fuente": [
+        "371e8296",
+        "Source: National Geographic Institute (IGN), “Máximas alturas” (highest elevations). Terrain: SRTM, courtesy of the U.S. Geological Survey (USGS), via AWS Terrain Tiles. Glaciers: National Glacier Inventory (IANIGLA-CONICET)"
+      ]
+    },
+    "f-glaciares": {
+      "h2": [
+        "006996f1",
+        "How many glaciers does each province have?"
+      ],
+      "sub": [
+        "77f6fbf8",
+        "Glaciers and ice bodies in the first National Glacier Inventory, published in {{curiosidades.gl_ing_anio}}, by province"
+      ],
+      "fuente": [
+        "9ca7a29b",
+        "Source: National Glacier Inventory (IANIGLA), via the Secretariat of Tourism and Environment (CIAM)"
+      ]
+    },
+    "f-clima": {
+      "h2": [
+        "1583caa1",
+        "How much has the country's average temperature changed?"
+      ],
+      "sub": [
+        "735c1c19",
+        "Difference between the country's annual mean temperature and the 1991–2020 average, in degrees Celsius, {{curiosidades.cl_ini}} through {{curiosidades.cl_fin}}"
+      ],
+      "fuente": [
+        "7162824f",
+        "Source: National Meteorological Service, via the Secretariat of Tourism and Environment (CIAM)"
+      ]
+    },
+    "f-emisiones": {
+      "h2": [
+        "6a61e53c",
+        "How many metric tons of greenhouse gases does each province emit?"
+      ],
+      "sub": [
+        "d7fb4a75",
+        "Net emissions in CO₂ equivalent, per resident and in total, for each province in {{emisiones.anio}}, and by sector since {{emisiones.ini}}"
+      ],
+      "m.habitante": [
+        "ed81e2f7",
+        "Per resident"
+      ],
+      "m.total": [
+        "b25928c6",
+        "Total"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "0a8cde3b",
+        "Source: Undersecretariat of Environment, National Greenhouse Gas Inventory (national series and breakdown by jurisdiction), and INDEC population projections"
+      ]
+    },
+    "f-ant-mapa": {
+      "h2": [
+        "501d97ec",
+        "Where are the bases in Antarctica?"
+      ],
+      "sub": [
+        "e0760eb5",
+        "Facilities of each country's Antarctic program, by season, list as of {{antartida.comnap_fecha|per}}, and protected areas in force"
+      ],
+      "m.continente": [
+        "e1666b2e",
+        "Continent"
+      ],
+      "m.peninsula": [
+        "83104710",
+        "Peninsula"
+      ],
+      "o.Argentina": [
+        "354bf989",
+        "Argentina"
+      ],
+      "fuente": [
+        "7a5efcbf",
+        "Source: COMNAP, Antarctic Facilities Information, {{antartida.comnap_fecha|per}} (for educational, noncommercial use, crediting COMNAP). Protected areas: Antarctic Treaty Secretariat. Map: Natural Earth"
+      ]
+    },
+    "f-ant-bases": {
+      "h2": [
+        "1cf3c158",
+        "What are Argentina's bases, and how long has each been there?"
+      ],
+      "sub": [
+        "c12eb23a",
+        "Argentine bases in Antarctica, the year each was founded and the season it operates, {{antartida.bases_ini}} through {{antartida.bases_fin}}"
+      ],
+      "fuente": [
+        "3777cec1",
+        "Sources: Foreign Ministry (National Antarctic Directorate), Joint Antarctic Command, COMNAP, {{antartida.comnap_fecha|per}}, and INDEC, 2010 and 2022 censuses"
+      ]
+    },
+    "f-ant-paises": {
+      "h2": [
+        "9565820b",
+        "Which countries have the most bases in Antarctica?"
+      ],
+      "sub": [
+        "3abf868d",
+        "Each country's facilities, those that operate year-round and maximum capacity in people, list as of {{antartida.comnap_fecha|per}}"
+      ],
+      "m.instalaciones": [
+        "9d8aca82",
+        "Facilities"
+      ],
+      "m.todo_el_anio": [
+        "1454a49d",
+        "Year-round"
+      ],
+      "m.capacidad": [
+        "fd5546dc",
+        "Capacity"
+      ],
+      "fuente": [
+        "c2043982",
+        "Source: COMNAP, Antarctic Facilities Information, {{antartida.comnap_fecha|per}} (for educational, noncommercial use, crediting COMNAP)"
+      ]
+    },
+    "f-ant-reclamos": {
+      "h2": [
+        "f6cc35fc",
+        "Which part of Antarctica does each country claim?"
+      ],
+      "sub": [
+        "058790a1",
+        "Sectors claimed by countries, by meridian, from latitude 60° South to the South Pole, with each country's legal basis"
+      ],
+      "fuente": [
+        "3ef650f4",
+        "Sources: Argentine Law 26,552, each country's legal instruments, Antarctic Treaty, Article IV, and National Geographic Institute. Map: Natural Earth"
+      ]
+    },
+    "f-ant-tratado": {
+      "h2": [
+        "be12398d",
+        "How many countries are party to the Antarctic Treaty?"
+      ],
+      "sub": [
+        "71d61ce4",
+        "Parties to the Antarctic Treaty and, among them, consultative parties, {{antartida.tr_ini}} through {{antartida.tr_fin}}"
+      ],
+      "fuente": [
+        "3cc673c4",
+        "Source: Antarctic Treaty Secretariat, list of parties, {{antartida.ats_fecha|per}}"
+      ]
+    },
+    "f-ant-zonas": {
+      "h2": [
+        "4917dbaf",
+        "Which countries have proposed the most protected areas in Antarctica?"
+      ],
+      "sub": [
+        "3e09f08f",
+        "Antarctic Specially Protected Areas and Historic Sites and Monuments in force, by the country that proposed them, {{antartida.ats_fecha|per}}"
+      ],
+      "m.zonas_protegidas": [
+        "58d961f1",
+        "Protected areas"
+      ],
+      "m.sitios_historicos": [
+        "b09e4056",
+        "Historic sites"
+      ],
+      "fuente": [
+        "2b4825db",
+        "Source: Antarctic Treaty Secretariat, status of protected areas and list of Historic Sites and Monuments, {{antartida.ats_fecha|per}}"
+      ]
+    },
+    "f-ant-temperatura": {
+      "h2": [
+        "b60a05a0",
+        "How much has the temperature changed at Argentina's bases?"
+      ],
+      "sub": [
+        "7fffe1d6",
+        "Difference between each year's mean temperature and the 1991–2020 average, in degrees Celsius, through {{antartida.temp_fin}}"
+      ],
+      "o.orcadas": [
+        "048a41c9",
+        "Orcadas"
+      ],
+      "o.esperanza": [
+        "c17f87db",
+        "Esperanza"
+      ],
+      "o.marambio": [
+        "46e2e6e5",
+        "Marambio"
+      ],
+      "o.san_martin": [
+        "56208d73",
+        "San Martín"
+      ],
+      "o.carlini": [
+        "241bd8ab",
+        "Carlini"
+      ],
+      "o.belgrano_ii": [
+        "555a64cc",
+        "Belgrano II"
+      ],
+      "fuente": [
+        "a7bf29cb",
+        "Source: British Antarctic Survey, READER project of the Scientific Committee on Antarctic Research, with each base's records"
+      ]
+    },
+    "f-ant-hielo": {
+      "h2": [
+        "6433b346",
+        "How much sea ice surrounds Antarctica?"
+      ],
+      "sub": [
+        "0efe89e1",
+        "Sea ice extent in February and September, difference from the 1981–2010 average, in millions of km², {{antartida.hielo_ini}} through {{antartida.hielo_fin}}"
+      ],
+      "fuente": [
+        "d241f73f",
+        "Source: National Snow and Ice Data Center (NSIDC), Sea Ice Index, version 4"
+      ]
+    },
+    "f-ant-turismo": {
+      "h2": [
+        "6363cc41",
+        "How many people visit Antarctica?"
+      ],
+      "sub": [
+        "2da7a969",
+        "Visitors per summer season with IAATO companies, in total and by whether they go ashore, {{antartida.tu_ini}} through {{antartida.tu_fin}}"
+      ],
+      "fuente": [
+        "eca310a7",
+        "Sources: IAATO, reports to the Antarctic Treaty Consultative Meeting, and Tierra del Fuego Tourism Institute"
+      ]
+    },
+    "f-ant-presupuesto": {
+      "h2": [
+        "f6b94ad2",
+        "How much does the national government spend in Antarctica?"
+      ],
+      "sub": [
+        "fca769e5",
+        "Spending accrued by the National Administration on Antarctic programs, in billions of {{antartida.gasto_anio}} pesos, {{antartida.gasto_ini}} through {{antartida.gasto_anio}}"
+      ],
+      "fuente": [
+        "9ff13ddf",
+        "Source: Presupuesto Abierto (open budget portal), Secretariat of the Treasury. GDP deflator: INDEC, via World Bank"
+      ]
     }
   },
   "explicadores": {
@@ -9561,6 +10436,150 @@
           "Each of the sections of the horizontal lateral that are fractured separately."
         ]
       ]
+    },
+    "naturaleza": {
+      "bloques": [
+        [
+          "2c314b8a",
+          "How the national parks began",
+          "d751342d",
+          "On November 6, 1903, the explorer Francisco P. Moreno ceded land near Puerto Blest to the nation to become a public park. On that basis, the Southern National Park (Parque Nacional del Sud) was created on April 8, 1922. On September 29, 1934, Law 12,103 created the National Parks Directorate, under the Ministry of Agriculture, along with Nahuel Huapi and Iguazú national parks. That is why November 6 is National Parks Day."
+        ],
+        [
+          "4fcba83d",
+          "The law in force and its categories",
+          "22ef216a",
+          "The law in force is Law 22,351, passed in 1980, the legal framework of the National Parks Administration. It defines three categories. National parks are kept in their natural state and are representative of a region. Natural monuments protect areas, objects or species of aesthetic, historical or scientific value. National reserves conserve ecosystems or serve as buffer zones. In 1990, Decree 2148 added the Strict Nature Reserve, the type of area with the strongest conservation safeguards."
+        ],
+        [
+          "cb8e158e",
+          "The SIB and park visits",
+          "fae429fe",
+          "The National Parks Administration (APN) created the Biodiversity Information System (SIB) in 2002. It stores the biological data produced by technical, scientific and management work in protected areas. The species recorded in each area depend on how much it has been studied, not only on how many there are. Visits are counted with the APN's national registry of permits, fees and violations (RENARI), which separates residents from nonresidents. The series begins in 2008."
+        ],
+        [
+          "9fad207a",
+          "The Glacier Law and the inventory",
+          "76a539b0",
+          "Law 26,639, passed on September 30, 2010, sets minimum standards to protect glaciers and the periglacial environment, and created the National Glacier Inventory. It is compiled and updated by the Argentine Institute of Snow, Ice and Environmental Research (IANIGLA), part of CONICET, the national research council. The first inventory was completed in 2018. In April 2026, Law 27,804 amended several articles: it redefined what is protected and gave the provinces a larger role. Glaciers listed in the inventory remain protected unless the competent authority finds that they have no hydrological function."
+        ],
+        [
+          "16db5177",
+          "What a landing is",
+          "42340ef2",
+          "In fishing, the landing is what boats unload in port. The Undersecretariat of Fisheries and Aquaculture records it from what each boat reports in its fishing logs and checks it against landing records. It publishes the data by species, port and fleet. The historical series begins in 1898, and the Undersecretariat itself warns that the figures can change because its databases are constantly being validated and updated."
+        ],
+        [
+          "7019cbe5",
+          "Crop estimates",
+          "221c6c8e",
+          "The soybean data comes from the crop estimates of the Secretariat of Agriculture, Livestock and Fisheries, a series by crop, season, province and county or department. For each, it gives the area planted, the area harvested, production and yield. Areas are in hectares, production in metric tons and yield in kilograms per hectare. The data is updated every six months, so figures for the latest season may change."
+        ],
+        [
+          "d7b7f76b",
+          "Temperature anomaly",
+          "f75d5e14",
+          "A temperature anomaly is the difference between a year's mean temperature and a 30-year reference average. The National Meteorological Service (SMN) now uses the 1991–2020 average. A positive value means a year warmer than that average, and a negative one, cooler. The national series begins in 1961. Using anomalies makes it possible to compare years without the differences in climate between regions getting in the way."
+        ],
+        [
+          "5767d622",
+          "The greenhouse gas inventory",
+          "bd3b89cd",
+          "The National Greenhouse Gas Inventory estimates the country's emissions following the guidelines of the Intergovernmental Panel on Climate Change (IPCC). It adds up carbon dioxide, methane, nitrous oxide and fluorinated gases, each converted to CO₂ equivalent: the amount of carbon dioxide that would cause the same warming over 100 years. These are net emissions: land use subtracts what forests and soils absorb. The breakdown by jurisdiction puts each emission where it occurs, using the data that can be located: a power plant counts in the province where it stands, even if the electricity is used in another. What cannot be located, or belongs to the national government, is not assigned to any province."
+        ],
+        [
+          "d76e4422",
+          "What the Antarctic Treaty is",
+          "9355ad3c",
+          "The Antarctic Treaty was signed by 12 countries in Washington on December 1, 1959, and entered into force on June 23, 1961. It provides that Antarctica is to be used for peaceful purposes only and guarantees freedom of scientific research. Article IV freezes territorial claims: the Treaty does not mean renouncing or recognizing a claim, nothing done while it is in force can be used to assert or deny one, and no new claims or enlargements are allowed. The Protocol on Environmental Protection, signed in Madrid in 1991 and in force since 1998, bans mining except for scientific research. It does not expire in 2048, as is sometimes said: from that year, a consultative party can ask for a conference to review it. The Treaty Secretariat has been based in Buenos Aires since 2004."
+        ],
+        [
+          "92dc8282",
+          "How Argentina came to Antarctica",
+          "0dc49e9f",
+          "William Bruce's Scottish expedition opened an observatory on Laurie Island, in the Orcadas del Sur Islands (South Orkney Islands), on April 1, 1903. On February 22, 1904, it passed into Argentine hands. That day is Argentine Antarctica Day, and the Foreign Ministry describes it as the longest continuous presence on the continent. The next bases were Melchior, in 1947, and Decepción, in 1948. Decree-Law 2191 of 1957 created the National Territory of Tierra del Fuego, Antarctica and South Atlantic Islands, and Law 26,552 of 2009 sets the limits of the sector within the province: meridians 25° and 74° West and latitude 60° South. In December 1965, Operation 90 reached the South Pole overland. On January 7, 1978, Emilio Palma was born at Esperanza, the first documented birth in Antarctica according to the Foreign Ministry. Law 26,651, of 2010, requires the bicontinental map (which shows the Argentine Antarctic Sector at the same scale as the mainland) to be used in schools and government agencies. This page describes these laws without taking a position on the sovereignty dispute."
+        ],
+        [
+          "1e83ac79",
+          "How the bases and the sector are counted",
+          "b901c2d8",
+          "COMNAP brings together the national Antarctic programs and publishes a list that each country reports: stations, camps, shelters, airstrips, laboratories and depots, open or closed for now. A shelter counts the same as a large station. Argentina lists 13 bases: 7 that operate year-round and 6 only in summer. The area depends on who measures it: the National Geographic Institute gives 873,718 km² of land for the Argentine Antarctic Sector, including the Orcadas del Sur Islands, and the Foreign Ministry gives 1,461,597 km² in total, with 965,314 km² of land. The figure of 965,597 km² that circulates is the IGN's earlier measurement."
+        ]
+      ],
+      "glosario": [
+        [
+          "ff151053",
+          "National park",
+          "52d2ac42",
+          "An area kept in its natural state, representative of a biogeographic region."
+        ],
+        [
+          "0f9feb1c",
+          "Natural monument",
+          "1f4bb9e5",
+          "An area, object or living species of aesthetic interest or historical or scientific value."
+        ],
+        [
+          "34ef489c",
+          "National reserve",
+          "bdfef065",
+          "An area set aside to conserve ecosystems or to serve as a buffer zone for a national park."
+        ],
+        [
+          "c9057be2",
+          "Glacier",
+          "4f9fba52",
+          "A perennial mass of ice, stable or slowly flowing, formed by the recrystallization of snow."
+        ],
+        [
+          "7403b3ff",
+          "Landing",
+          "53810a4d",
+          "The catch a boat unloads in port, as reported in its fishing logs."
+        ],
+        [
+          "d7b7f76b",
+          "Temperature anomaly",
+          "01b9ec5c",
+          "The difference between the mean temperature of a period and its reference average."
+        ],
+        [
+          "052bb5f8",
+          "Reference period",
+          "7c32e70a",
+          "The 30-year average used for comparison. The SMN uses 1991–2020."
+        ],
+        [
+          "9525fecc",
+          "Consultative party",
+          "45a7c545",
+          "A country in the Antarctic Treaty that takes part in decisions at its meetings: the 12 original signatories and those that joined later and carry out substantial scientific research in Antarctica."
+        ],
+        [
+          "5e58e18f",
+          "Argentine Antarctic Sector",
+          "0d7fba98",
+          "The area that Argentine law includes in the province of Tierra del Fuego between meridians 25° and 74° West, south of latitude 60°. It overlaps with the sectors claimed by Chile and the United Kingdom."
+        ],
+        [
+          "f3999816",
+          "Ice shelf",
+          "3a884ec1",
+          "A platform of ice floating on the sea, attached to land. The land measurements of the sector do not include it."
+        ],
+        [
+          "961b05b7",
+          "Antarctic Specially Protected Area",
+          "18004fad",
+          "An area where the Treaty restricts access and activities to protect environmental, scientific, historic or aesthetic values. A permit is required to enter."
+        ],
+        [
+          "ec7b118b",
+          "Sea ice extent",
+          "4c2680fa",
+          "The area of sea with at least 15% ice cover. It is what the NSIDC's Sea Ice Index measures."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -9702,11 +10721,23 @@
       "medida": "per 100 residents",
       "nota": "These are international tourist arrivals divided by each country's population. The World Bank does not publish this series for any year after the latest one shown.",
       "origen": "UN Tourism"
+    },
+    "f-pesca": {
+      "propio": "By species"
+    },
+    "pesca": {
+      "boton": "OECD: fish catch per resident",
+      "frase": "capture fisheries production",
+      "unidad": "kilograms per resident per year",
+      "medida": "per resident",
+      "nota": "It adds marine and inland fishing and divides the total by each country's population.",
+      "origen": "the Food and Agriculture Organization of the United Nations (FAO)"
     }
   },
   "periodos_no": [
     "externo.bcra.variables.*.u",
     "votaciones.leyes.*.desenlace",
-    "autos.ytd"
+    "autos.ytd",
+    "naturaleza.ytd_frase"
   ]
 }

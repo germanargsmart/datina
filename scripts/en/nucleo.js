@@ -20,6 +20,8 @@ const per = (s, corto = false) => {
   if (/^\d{4}(\/\d{2})?$/.test(s)) return s;
   // dos años o dos temporadas ("2012 a 2014", "2022/23 a 2025/26")
   if ((m = s.match(/^(\d{4}(?:\/\d{2})?) a (\d{4}(?:\/\d{2})?)$/))) return `${m[1]} through ${m[2]}`;
+  // dos años sueltos ("2025 y 2026": las visitas a cada parque de Naturaleza)
+  if ((m = s.match(/^(\d{4}) y (\d{4})$/))) return `${m[1]} and ${m[2]}`;
   if ((m = s.match(new RegExp(`^(\\d{1,2}) de ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[2])]} ${+m[1]}, ${m[3]}`;
   if ((m = s.match(new RegExp(`^${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} ${m[2]}`;
   if ((m = s.match(new RegExp(`^${MES} a ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} through ${MES_EN[MES_ES.indexOf(m[2])]} ${m[3]}`;

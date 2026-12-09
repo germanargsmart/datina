@@ -54,6 +54,9 @@ def periodo(s, corto=False):
     # dos años o dos temporadas ("2012 a 2014", "2022/23 a 2025/26": Salud, etapa 2)
     if m := re.fullmatch(r"(\d{4}(?:/\d{2})?) a (\d{4}(?:/\d{2})?)", s):
         return f"{m[1]} through {m[2]}"
+    # dos años sueltos ("2025 y 2026": el último año completo y el que está en curso de las visitas a cada parque, Naturaleza, etapa 4)
+    if m := re.fullmatch(r"(\d{4}) y (\d{4})", s):
+        return f"{m[1]} and {m[2]}"
     if m := re.fullmatch(rf"(\d{{1,2}}) de {_MES} de (\d{{4}})", s):
         return f"{MES_EN[MES_ES.index(m[2])]} {int(m[1])}, {m[3]}"
     if m := re.fullmatch(rf"{_MES} de (\d{{4}})", s):
@@ -96,6 +99,8 @@ _PIEZAS = [
     ("m.", r'<button type="button" data-m="([\w-]+)"[^>]*>(.*?)</button>', False),
     # las pestañas de una ficha con varias vistas (f-envejecimiento): su número completa la clave ("tab.2")
     ("tab.", r'<button type="button" role="tab" id="tab-[\w-]+?-(\d+)"[^>]*>(.*?)</button>', False),
+    # las pestañas con nombre (f-parques: pt-evolucion, pt-mapa, pt-lista) usan el nombre: "pt.lista"
+    ("pt.", r'<button type="button" role="tab" id="pt-([\w-]+)"[^>]*>(.*?)</button>', False),
     # una opción sin valor (la primera de la lista de áreas de f-areas-hidro, "Las 15 que más producen") es "o.vacia"
     ("o.", r'<option value="([\w-]*)"[^>]*>(.*?)</option>', False),
     ("clave-color", r'<p class="clave-color"[^>]*>(.*?)</p>', False),
