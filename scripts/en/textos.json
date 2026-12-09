@@ -976,6 +976,47 @@
           "Does the price of gasoline in dollars follow the price of oil?"
         ]
       ]
+    },
+    "energia": {
+      "titulo": "Energy",
+      "descripcion": "Energy: How much electricity and gas does each province use? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-hogares",
+        "f-electricidad-provincias",
+        "f-electricidad-sectores",
+        "f-meses",
+        "f-tarifa-luz",
+        "f-centrales",
+        "f-gas-hogares",
+        "f-gas-consumo",
+        "f-subsidios"
+      ],
+      "resumen": [
+        "energia",
+        "tarifa_luz",
+        "construccion"
+      ],
+      "js": [
+        "TX.hogares",
+        "TX.meses",
+        "LEAD.gas-hogares",
+        "LEAD.electricidad-provincias",
+        "LEAD.electricidad-sectores",
+        "LEAD.tarifa-luz",
+        "LEAD.subsidios",
+        "LEAD.gas-consumo",
+        "LEAD.centrales"
+      ],
+      "textos": [
+        [
+          "2a056891",
+          "How much electricity and gas does each province use?"
+        ],
+        [
+          "c8500695",
+          "This page shows how much electricity households, businesses and industry use in each province, in which months use is highest and where the power plants that generate it are. It also shows what share of households cook with piped natural gas, how much gas each residential customer uses and how much the national government spends on energy subsidies. Oil and gas production has its own page:"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -2565,7 +2606,47 @@
     "colectivo": "Bus (cards)",
     "tren": "Train (cards)",
     "subte": "Subway (cards)",
-    "lancha": "Boat (cards)"
+    "lancha": "Boat (cards)",
+    "tecnologia": "Technology",
+    "detalle": "Detail",
+    "potencia_mw": "Installed capacity (megawatts)",
+    "sistema": "Grid",
+    "kwh_hab": "kWh per resident",
+    "gwh": "Gigawatt-hours (GWh)",
+    "pct_residencial": "Residential share (%)",
+    "kwh_hab_antes": "kWh per resident ten years earlier",
+    "kwh_hab_res": "Residential, kWh per resident",
+    "pct_res": "Residential share (%)",
+    "kwh_hab_com": "Commercial, kWh per resident",
+    "pct_com": "Commercial share (%)",
+    "kwh_hab_ind": "Industrial and large commercial, kWh per resident",
+    "pct_ind": "Industrial and large commercial share (%)",
+    "usuarios": "Residential customers",
+    "millones_m3": "Millions of cubic meters",
+    "m3_usuario": "Cubic meters per customer",
+    "veces_pais": "Times the national figure",
+    "residencial": "Residential demand (GWh)",
+    "idx_residencial": "Residential demand (index, 2005 = 100)",
+    "idx_resto": "Other demand (index, 2005 = 100)",
+    "idx_demanda": "Total electricity demand (index, 2005 = 100)",
+    "idx_emae": "Economic activity, EMAE (index, 2005 = 100)",
+    "millones_corrientes": "Millions of pesos (current)",
+    "miles_millones_reales": "Billions of pesos (constant, most recent year)",
+    "edenor_sin_subsidio_150": "Edenor, 150 kWh, no subsidy (pesos)",
+    "edesur_sin_subsidio_150": "Edesur, 150 kWh, no subsidy (pesos)",
+    "edenor_sin_subsidio_250": "Edenor, 250 kWh, no subsidy (pesos)",
+    "edesur_sin_subsidio_250": "Edesur, 250 kWh, no subsidy (pesos)",
+    "edenor_sin_subsidio_400": "Edenor, 400 kWh, no subsidy (pesos)",
+    "edesur_sin_subsidio_400": "Edesur, 400 kWh, no subsidy (pesos)",
+    "promedio_150": "Average, 150 kWh, no subsidy (pesos)",
+    "promedio_250": "Average, 250 kWh, no subsidy (pesos)",
+    "promedio_400": "Average, 400 kWh, no subsidy (pesos)",
+    "promedio_con_subsidio_150": "Average, 150 kWh, with subsidy (pesos)",
+    "promedio_con_subsidio_250": "Average, 250 kWh, with subsidy (pesos)",
+    "promedio_con_subsidio_400": "Average, 400 kWh, with subsidy (pesos)",
+    "pct_salario_minimo_150": "150 kWh, % of the minimum wage",
+    "pct_salario_minimo_250": "250 kWh, % of the minimum wage",
+    "pct_salario_minimo_400": "400 kWh, % of the minimum wage"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -2724,8 +2805,19 @@
     "f-riesgo-pais": {
       "dias": "Days with data"
     },
+    "f-centrales": {
+      "x": "Longitude",
+      "y": "Latitude"
+    },
+    "f-hogares": {
+      "total": "Total electricity demand (GWh)",
+      "resto": "Other demand (GWh)"
+    },
     "f-sube": {
       "total": "Total (cards)"
+    },
+    "f-subsidios": {
+      "pct_pbi": "% of GDP"
     }
   },
   "tal_cual": {
@@ -4048,7 +4140,20 @@
     "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, anexo, cuadro 2": "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, appendix, table 2",
     "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, anexo, cuadro 6": "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, appendix, table 6",
     "Accinelli, M. y Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, cuadro 2": "Accinelli, M. and Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, table 2",
-    "Accinelli, M. y Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, cuadro 2 (con datos de Somoza, 1971)": "Accinelli, M. and Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, table 2 (with data from Somoza, 1971)"
+    "Accinelli, M. y Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, cuadro 2 (con datos de Somoza, 1971)": "Accinelli, M. and Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, table 2 (with data from Somoza, 1971)",
+    "Hidroeléctrica": "Hydroelectric",
+    "Térmica": "Thermal",
+    "Biomasa y biogás": "Biomass and biogas",
+    "Eólica": "Wind",
+    "Solar": "Solar",
+    "Nuclear": "Nuclear",
+    "Hidroeléctrica (Menor a 50 Mw)": "Hydroelectric (under 50 MW)",
+    "Biomasa": "Biomass",
+    "Fotovoltaica": "Photovoltaic",
+    "Biogas": "Biogas",
+    "Interconectado MEM": "Interconnected, wholesale market (MEM)",
+    "Interconectada no MEM": "Interconnected, outside the wholesale market",
+    "Aislado": "Isolated"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -7115,6 +7220,216 @@
         "b0ad7c77",
         "Source: Secretariat of Energy, prices and volumes reported by gas stations (Resolution 1104 of 2004)"
       ]
+    },
+    "f-hogares": {
+      "h2": [
+        "db09852f",
+        "How much has electricity demand grown compared with the economy?"
+      ],
+      "sub": [
+        "ce3501a7",
+        "Total electricity demand, household demand and demand from other users, and economic activity, indexes with {{energia.anio_ini}} = 100, {{energia.anio_ini}} through {{energia.anio_ult}}"
+      ],
+      "m.total": [
+        "66fef1e5",
+        "Total and economy"
+      ],
+      "m.usuarios": [
+        "14f6bf52",
+        "Households and others"
+      ],
+      "nota": [
+        "176bf71e",
+        "Indexes with 2005 = 100. Economic activity is the annual average of INDEC's Monthly Economic Activity Estimator (EMAE), original series. Other users include businesses, industry and large users connected to the wholesale electricity market."
+      ],
+      "fuente": [
+        "e48fad76",
+        "Sources: CAMMESA, published by the Undersecretariat of Macroeconomic Programming in the Time Series API of datos.gob.ar, and INDEC"
+      ]
+    },
+    "f-electricidad-provincias": {
+      "h2": [
+        "034a9810",
+        "How much electricity do households use in each province?"
+      ],
+      "sub": [
+        "9da61741",
+        "Household electricity use per resident, in kilowatt-hours (kWh) a year, by province, {{energia.el_ini}} through {{energia.el_ult}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "ed3be4e2",
+        "Sources: CAMMESA, monthly demand by province and type of user (Monthly Summary Report), and INDEC, population projections"
+      ]
+    },
+    "f-electricidad-sectores": {
+      "h2": [
+        "130df5d8",
+        "How much electricity do businesses and industry use in each province?"
+      ],
+      "sub": [
+        "8ba64343",
+        "Electricity demand from businesses and industry per resident, in kWh a year, by province, {{energia.el_ult}}"
+      ],
+      "m.ind": [
+        "7bdd3f78",
+        "Industry"
+      ],
+      "m.com": [
+        "30ad2f87",
+        "Businesses"
+      ],
+      "m.partes": [
+        "9a4d4a01",
+        "Breakdown"
+      ],
+      "fuente": [
+        "ed3be4e2",
+        "Sources: CAMMESA, monthly demand by province and type of user (Monthly Summary Report), and INDEC, population projections"
+      ]
+    },
+    "f-meses": {
+      "h2": [
+        "5207cc74",
+        "In which months is the most electricity used?"
+      ],
+      "sub": [
+        "5a27efdc",
+        "Average electricity demand in each month, in gigawatt-hours (GWh), {{energia.meses_desde}} through {{energia.meses_hasta}}"
+      ],
+      "fuente": [
+        "532fb0a5",
+        "Source: CAMMESA, through the Time Series API"
+      ]
+    },
+    "f-tarifa-luz": {
+      "h2": [
+        "c2579112",
+        "How much does electricity cost for a home in Greater Buenos Aires?"
+      ],
+      "sub": [
+        "e1179ce8",
+        "Monthly electricity bill before taxes for an Edenor or Edesur home by level of use, as a % of the minimum wage, {{tarifa_luz.smvm_desde|per}} through {{tarifa_luz.mes|per}}"
+      ],
+      "m.150": [
+        "c43a71f0",
+        "150 kWh"
+      ],
+      "m.250": [
+        "59a4ec63",
+        "250 kWh"
+      ],
+      "m.400": [
+        "a9acebcb",
+        "400 kWh"
+      ],
+      "fuente": [
+        "13c3de9b",
+        "Sources: National Electricity Regulatory Agency (ENRE), rate schedules, and National Council for Employment, Productivity and the Minimum Wage"
+      ]
+    },
+    "f-centrales": {
+      "h2": [
+        "1d156e3e",
+        "Where are the power plants, and how much capacity does each technology have?"
+      ],
+      "sub": [
+        "59b07d40",
+        "Power plants on the Secretariat of Energy's list, {{energia.cen_fecha|per}}, and the country's installed capacity by technology, in megawatts, {{energia.pot_desde}} through {{energia.pot_anio}}"
+      ],
+      "m.mapa": [
+        "99a5e0a8",
+        "Map of power plants"
+      ],
+      "m.potencia": [
+        "824ed991",
+        "National capacity"
+      ],
+      "fuente": [
+        "1408aa72",
+        "Sources: Secretariat of Energy, power generation plants (with data from CAMMESA), and CAMMESA, installed capacity, through the Time Series API"
+      ]
+    },
+    "f-gas-hogares": {
+      "h2": [
+        "99bf996b",
+        "What share of households cook with piped natural gas?"
+      ],
+      "sub": [
+        "4fa921ac",
+        "Households by the main fuel they use for cooking, by province and department, 2022 census"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mapa": [
+        "47bab4be",
+        "Piped gas map"
+      ],
+      "fuente": [
+        "22ec8637",
+        "Source: INDEC, 2022 National Population, Household and Housing Census, results by census tract"
+      ]
+    },
+    "f-gas-consumo": {
+      "h2": [
+        "8a3f1bc8",
+        "How much gas does a residential customer use in each province?"
+      ],
+      "sub": [
+        "4402ce20",
+        "Natural gas use per residential customer, in cubic meters (m³), {{energia.gas_ini}} through {{energia.gas_hasta|per}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "d8c59216",
+        "Source: ENARGAS, the national gas regulator, natural gas operating data (gas delivered and customers by province and type of user)"
+      ]
+    },
+    "f-subsidios": {
+      "h2": [
+        "168b3864",
+        "How much does the national government spend on energy subsidies?"
+      ],
+      "sub": [
+        "4d42f080",
+        "Economic subsidies for energy by the national public sector, as a share of GDP and in {{energia.sub_ult}} pesos, {{energia.sub_ini}} through {{energia.sub_ult}}"
+      ],
+      "m.pbi": [
+        "b013e5e7",
+        "Share of GDP"
+      ],
+      "m.pesos": [
+        "03d40357",
+        "In {{energia.sub_ult}} pesos"
+      ],
+      "fuente": [
+        "8b66d506",
+        "Sources: Secretariat of the Treasury, Monthly Revenue and Spending Report of the National Nonfinancial Public Sector, and INDEC, gross domestic product at current prices, through the Time Series API"
+      ]
     }
   },
   "explicadores": {
@@ -8519,6 +8834,102 @@
           "Single Virtual Registry (RUV)",
           "c1de2ec6",
           "The DNRPA registry for filing paperwork remotely, which includes first registrations of new vehicles."
+        ]
+      ]
+    },
+    "energia": {
+      "bloques": [
+        [
+          "c9e52c87",
+          "The electricity market and CAMMESA",
+          "de71b8ec",
+          "CAMMESA, the Wholesale Electricity Market Administration Company, runs the Wholesale Electricity Market (MEM). On the MEM, energy is bought and sold in large blocks before it reaches homes, businesses and industry. CAMMESA dispatches the Argentine Interconnection System (SADI): it decides which plants generate at each moment to meet demand. It is a nonprofit corporation. Its capital is split between the national government and four civil associations of generators, transmission companies, distributors and large users, the four types of players on the MEM. It was established by Decree 1192 of July 10, 1992, under Article 35 of Law 24,065. That law, passed on December 19, 1991, governs the electricity sector, and its current consolidated text was approved by Decree 450 of 2025. CAMMESA is the source of this site's electricity demand data."
+        ],
+        [
+          "bfee308e",
+          "How electricity demand is classified",
+          "725795c0",
+          "The law distinguishes two ways of buying energy. Distributors supply those in their concession area who cannot contract on their own, and large users contract their energy independently, for their own use. Within distributors' demand, the Secretariat of Energy groups users into residential, nonresidential under 300 kW, loads over 300 kW (GUDI) and street lighting. The residential category covers households. CAMMESA, which runs the wholesale electricity market, publishes each month the demand of each distributor and each large user by province, split into three rate categories: residential, commercial and industrial or large commercial. Commercial covers users that are not households and draw less than 300 kW, along with clubs and street lighting. Industrial or large commercial covers distributors' loads over 300 kW and large users that buy their energy on the wholesale market. CAMMESA does not separate Buenos Aires City from Buenos Aires Province and does not report demand for Tierra del Fuego. That is why the charts by province show Buenos Aires City and Buenos Aires Province together and do not include Tierra del Fuego."
+        ],
+        [
+          "4b495814",
+          "Where the electricity demand series comes from",
+          "0792f698",
+          "The charts of national demand (the household share, the comparison with economic activity and the months of highest use) use the monthly electricity demand series from the national government's Time Series API. The charts by province use the demand CAMMESA publishes in its Monthly Summary Report. The Undersecretariat of Macroeconomic Programming publishes it with data from CAMMESA, in gigawatt-hours. Total demand starts in 2001 and residential demand in 2005. Because the data is monthly, it shows which months concentrate the most use and allows a comparison with economic activity. The copy of the CAMMESA data on datos.gob.ar ended in February 2020 and is not used."
+        ],
+        [
+          "58bde328",
+          "Power plants and installed capacity",
+          "f66b13d8",
+          "The map of power plants comes from the Secretariat of Energy's list of power generation plants, with their technology, capacity, province and location. Not every plant reports its capacity: the map shows those without a size, which is why capacity is not added up by province. The country's installed capacity by technology is the annual series published in the Time Series API, in megawatts, with data from CAMMESA. Installed capacity is how much power the plants can generate, not the electricity they generate in a year."
+        ],
+        [
+          "519a9d46",
+          "Gas in households",
+          "8e2441be",
+          "Use per customer divides the gas that distributors deliver during the year to their residential customers by the average number of those customers, according to ENARGAS operating data. It is gas delivered, which does not match what is billed each month. ENARGAS counts customers, not meters or households, and residential customers include the central boilers of apartment buildings, each counted as a single customer. Customers of subdistributors, which connect a group of users to a distributor's network, are not included. When comparing provinces, keep in mind the climate and also the rate. Law 25,565 created a fund that offsets the special rates for residential customers in the Patagonia region, Malargüe department and the Puna highlands: the cold-zone scheme. In 2021, Law 27,637 extended it through 2031 and expanded it to other cold areas. As a reference from another country, the UK government publishes the average gas use per residential meter in Great Britain, corrected for weather."
+        ],
+        [
+          "bbf13419",
+          "Energy subsidies",
+          "c3010a2d",
+          "Each month, the Secretariat of the Treasury publishes the revenue and spending of the National Nonfinancial Public Sector on a cash basis, and among primary current spending it separates economic subsidies for energy. The chart uses that series as the Treasury publishes it, without its own definition of a subsidy, and compares it with INDEC's gross domestic product at current prices. The Congressional Budget Office also tracks these subsidies, but it records spending when it is accrued, so its figures may not match the Treasury's."
+        ]
+      ],
+      "glosario": [
+        [
+          "2a7ffb64",
+          "Wholesale Electricity Market (MEM)",
+          "557fec50",
+          "The market where generators, transmission companies, distributors and large users operate, run by CAMMESA."
+        ],
+        [
+          "97e7079c",
+          "SADI",
+          "78f03373",
+          "Argentine Interconnection System, the power grid that CAMMESA dispatches."
+        ],
+        [
+          "524ac355",
+          "Distributor",
+          "68c65c33",
+          "A company that supplies the users in its concession area that do not contract on their own."
+        ],
+        [
+          "6f18e854",
+          "Large user",
+          "402c9110",
+          "A user that contracts its energy independently, for its own use."
+        ],
+        [
+          "2fe29b7a",
+          "GUDI",
+          "b7d2a15a",
+          "A load of more than 300 kW supplied by a distributor."
+        ],
+        [
+          "112051d3",
+          "Installed capacity",
+          "739d2f1c",
+          "The generating capacity of power plants, in megawatts (MW)."
+        ],
+        [
+          "3a7b3489",
+          "Residential gas customer",
+          "8795c002",
+          "A distributor's customer that uses gas at home, for cooking, heating or hot water. A building with a central boiler is a single customer."
+        ],
+        [
+          "f4536f63",
+          "Subdistributor",
+          "c1512196",
+          "A company or cooperative that carries gas from a distributor's network to a group of users."
+        ],
+        [
+          "2006aad4",
+          "Cold zone",
+          "bb626c72",
+          "A scheme that gives a special gas rate to residential customers in the coldest areas of the country."
         ]
       ]
     }

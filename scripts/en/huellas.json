@@ -519,5 +519,17 @@
     "TX.patentes": "1b0678be",
     "TX.patentes-prov": "426991f3",
     "LEAD.combustibles": "68d5a3e1"
+  },
+  "energia": {
+    "parte": "43f8ae33",
+    "TX.hogares": "607bda15",
+    "TX.meses": "11b1cfcb",
+    "LEAD.gas-hogares": "6b313925",
+    "LEAD.electricidad-provincias": "7084b4ab",
+    "LEAD.electricidad-sectores": "89a1b085",
+    "LEAD.tarifa-luz": "10a36675",
+    "LEAD.subsidios": "b3a30e19",
+    "LEAD.gas-consumo": "ecb899a3",
+    "LEAD.centrales": "48258833"
   }
 }
