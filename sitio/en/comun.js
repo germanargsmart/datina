@@ -234,6 +234,57 @@ return {
 `Buenos Aires City as of October 31, ${R.justicia.prov.anio}, including justices of the peace`, "judges per 100,000 residents, including " +
 "justices of the peace"],
 ...(() => {
+const au = R.autos, su = R.sube, e = R.energia, PG = R.petroleo, CN = R.construccion, VV = CN.viv, ENR = R.tarifa_luz;
+const MES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const mesEs = m => mes(MES_ES.indexOf(m) + 1), sinMotos = au.moto_excluidos.map(nom);
+return {
+"f-patentes": [n0(au.motos), `new motorcycles were registered in ${au.anio}${sinMotos.length ? ` (not counting ${EN.lista(sinMotos)})` : ""}, ` +
+`${au.motos > au.autos ? "more" : "fewer"} than cars (${n0(au.autos)})`,
+`motorcycles in ${au.anio}${sinMotos.length ? ` without ${EN.lista(sinMotos)}` : ""}, ${au.motos > au.autos ? "more" : "fewer"} than cars (${n0(au.autos)})`],
+"f-patentes-prov": [n1(au.pais_1000), `new cars per 1,000 residents in ${au.anio}`, "cars per 1,000 residents nationwide"],
+"f-sube": [n2(su.total_millones), `million distinct SUBE cards were used on a typical weekday in ${per(su.mes)}`,
+`million distinct cards in ${per(su.mes)}, on buses, trains, the subway and ferries`],
+"f-hogares": [sg(e.crec_total), `growth in total electricity demand from ${e.anio_ini} to ${e.anio_ult}. Economic activity grew ${pct(e.crec_emae)}`,
+`growth in total electricity demand. Economic activity grew ${pct(e.crec_emae)}`],
+"f-electricidad-provincias": [`${n0(e.el_pais)} kWh`, `of electricity per resident was used by households nationwide in ${e.el_ult}`,
+`per resident, national average in ${e.el_ult}`],
+"f-electricidad-sectores": [pct(e.els_pct.ind), `of the country's electricity was used by industry and large businesses in ${e.el_ult}`,
+"of the country's electricity was used by industry and large businesses"],
+"f-meses": [sg(e.dif_max_min), `more electricity demand in ${mesEs(e.mes_max)} than in ${mesEs(e.mes_min)}, average for ${e.meses_desde} to ${e.meses_hasta}`,
+`more demand in ${mesEs(e.mes_max)} than in ${mesEs(e.mes_min)}`],
+"f-tarifa-luz": [pct(ENR.pct250), `of the minimum wage was the cost in ${per(ENR.mes)} of electricity for an Edenor or Edesur home that uses ` +
+"250 kWh a month, before taxes and subsidies", "of the minimum wage, electricity for a home that uses 250 kWh a month"],
+"f-centrales": [pct(e.pot_pct_renov_ult), `of the country's installed generating capacity was wind or solar in ${e.pot_anio}, ` +
+`compared with ${pct(e.pot_pct_renov_ini)} in ${e.pot_ini}`],
+"f-gas-hogares": [pct(VV.pct_gas_red), `of households cooked with piped natural gas in the 2022 census. ${pct(VV.pct_garrafa)} used bottled gas`,
+"of the country's households cooked with piped natural gas"],
+"f-gas-consumo": [`${n0(e.gas_pais)} m³`, `of natural gas was used, on average, by a residential customer in ${e.gas_anio}, ` +
+`and ${n0(e.gas_top[0][1])} in ${nom(e.gas_top[0][0])}`, `per customer, national average in ${e.gas_anio}`],
+"f-subsidios": [pct2(e.sub_pbi), `of gross domestic product went to economic subsidies for energy in ${e.sub_pbi_anio}, according to the ` +
+"Secretariat of the Treasury", `of gross domestic product in ${e.sub_pbi_anio}`],
+"f-gas": [n1(PG.gas), `million cubic meters of natural gas a day were produced in ${per(PG.mes)}`, `million m³ a day in ${per(PG.mes)}`],
+"f-hidro-provincias": [pct(PG.top_pct), `of the country's oil came from ${nom(PG.top)} from ${per(PG.v_desde)} through ${per(PG.v_hasta)}`,
+`of the country's oil came from ${nom(PG.top)}`],
+"f-areas-hidro": [pct(PG.areas_top10_pet), `of the country's oil came from the ten concession areas that produced the most in ${PG.areas_anio}`],
+"f-pozos": [`${PG.veces} times`, `as much oil a day was produced by a shale well as by a conventional one in ${per(PG.pozos_mes)}`],
+"f-fracturas": [n0(PG.fr_etapas), `frac stages in unconventional formations were reported by companies in ${PG.fr_ult}, ${pct(PG.fr_vm_pct)} of them in Vaca Muerta`],
+"f-productividad": [`${n0(PG.cos_kbbl_ult)} thousand`, `barrels of oil were produced in its first year by a Vaca Muerta shale well that started in ` +
+`${PG.cos_ult}, ${n1(PG.cos_veces)} times as much as one from ${PG.cos_ini}`,
+`barrels on average per well that started in ${PG.cos_ult}, ${n1(PG.cos_veces)} times as much as one from ${PG.cos_ini}`],
+"f-empresas-hidro": [pct(PG.emp_top_pct), `of the country's oil was produced by ${PG.emp_top} from ${per(PG.v_desde)} through ${per(PG.v_hasta)}`,
+`of the country's oil was produced by ${PG.emp_top}`],
+"f-empleo-hidro": [n0(CN.pet_emp), `registered wage jobs in oil and gas extraction in ${per(CN.emp_trim)}, in the provinces with data`,
+"registered private-sector wage jobs, total for the provinces with data"],
+"f-regalias": [pct(PG.reg_top_pct), `of ${nom(PG.reg_top)}'s total revenue came from royalties in ${PG.reg_anio}`, `of ${nom(PG.reg_top)}'s total revenue`],
+"f-balanza-energetica": [n0(PG.bal_saldo), `million dollars was the energy trade ${PG.bal_saldo >= 0 ? "surplus" : "deficit"} in ${PG.bal_anio}`,
+`million dollars, ${PG.bal_saldo >= 0 ? "surplus" : "deficit"} in ${PG.bal_anio}`],
+"f-reservas": [`${n1(PG.res_hor_pet)} years`, `of oil production are covered by proved reserves, at the ${PG.res_anio} rate`,
+`of oil, at the ${PG.res_anio} production rate`],
+"f-mundo-petroleo": [`No. ${PG.mundo.crudo_kbd.puesto}`, `among the world's oil producers: Argentina's rank in ${PG.mundo.crudo_kbd.anio}, according to the EIA`,
+"among oil producers, according to the EIA"],
+};
+})(),
+...(() => {
 const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,
 ESR = E.salarios, EMA = E.actividad, ESU = E.super, low = s => s.charAt(0).toLowerCase() + s.slice(1);
 return {
@@ -348,6 +399,10 @@ return {
 "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
 "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
 "f-aprender|mat_logra": {lab: "6th-grade math (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level in Argentina's national assessment, ${R.aprender.anio}`},
+"f-combustibles|nafta": {lab: "Price of regular gasoline", det: `pesos a liter at the pump, median of stations, ${per(R.combustibles.mes)}`},
+"f-gas-hogares|pct_gas_red": {lab: "Households that cook with piped gas", det: "% of households, 2022 census"},
+"f-gas-consumo|m3_usuario": {lab: "Gas use per customer", det: `m³ of natural gas per residential customer in the year, ${R.energia.gas_anio}`},
+"f-electricidad-provincias|kwh_hab": {lab: "Household electricity use", det: `kilowatt-hours (kWh) per resident in the year, ${R.energia.el_ult}`},
 };
 });
 const ESP_FRASE = {"Peronismo": "Peronism", "UCR y aliados": "the UCR and its allies", "PRO": "PRO", "Cambiemos y Juntos por el Cambio":
@@ -410,6 +465,25 @@ return {
 `${TRR.atn_ult >= 10 ? n0(TRR.atn_ult) : n1(TRR.atn_ult)} billion pesos. The law does not set a formula for distributing them`],
 "x-presidentes": ["f-presidentes", `${PRR.amba} of ${PRR.n}`, `presidents since 1983, counting the 2001 interim presidents, were born in the ` +
 `Buenos Aires Metropolitan Area (AMBA), home to ${pct(PRR.amba_pob)} of the population`],
+...(() => {
+const su = R.sube, e = R.energia, PG = R.petroleo, DY = R.ytd?.demanda, PY = PG.ytd.pet;
+return {
+"x-sube-trenes": ["f-sube", `${n0(su.tren_miles)} thousand`, `SUBE cards were used on trains on a typical weekday in ${per(su.mes)}`],
+"x-sube-var": ["f-sube", pct(Math.abs(su.var_anual)), `${su.var_anual < 0 ? "fewer" : "more"} SUBE cards were used on a typical weekday in ${per(su.mes)} ` +
+`than in ${per(su.mes_prev)}`],
+"x-hogares-crec": ["f-hogares", sg(e.crec_res), `growth in household electricity demand from ${e.anio_ini} to ${e.anio_ult}. ` +
+`For all other users, ${sg(e.crec_resto)}`],
+...(DY ? {"x-demanda-ytd": ["f-hogares", sg(DY.var), `change in electricity demand from January through ${mes(DY.mes)} ${DY.anio}, ` +
+`compared with the same months of ${DY.anio - 1}`]} : {}),
+"x-demanda-total": ["f-hogares", n0(e.gwh_ult), `gigawatt-hours of electricity were demanded nationwide in ${e.anio_ult}`],
+"x-pet-shale": ["f-petroleo", pct(PG.pct_nc), `of the oil produced in ${per(PG.mes)} came from unconventional wells, compared with ` +
+`${pct(PG.pct_nc_ult)} for all of ${PG.anio_ult}. Shale was ${pct(PG.pct_shale)} and the rest was tight oil`],
+"x-pet-ytd": ["f-petroleo", pct(Math.abs(PY.var)), `${PY.var < 0 ? "drop" : "rise"} in oil production from January through ${mes(PY.mes)} ${PY.anio}, ` +
+`compared with the same months of ${PY.anio - 1}`],
+"x-vaca-muerta": ["f-hidro-provincias", pct(PG.vm_pct), `of the country's oil came from the Vaca Muerta formation from ${per(PG.v_desde)} ` +
+`through ${per(PG.v_hasta)}`],
+};
+})(),
 };
 });
 EN.anotar("SERIE_CIFRA", () => ({
@@ -487,5 +561,19 @@ EN.anotar("SERIE_CIFRA", () => ({
 "x-indigencia": "Extreme poverty in the 31 urban areas, by half-year",
 "f-censo": "Households with a sewer connection, %, 2022 census",
 "f-internet": "Fixed internet connections per 100 households",
+"f-petroleo": "Oil production, thousand barrels a day, annual average",
+"x-pet-shale": "Unconventional oil, % of each year's production",
+"x-pet-ytd": "Oil production, thousand barrels a day, annual average",
+"f-gas": "Natural gas production, million m³ a day, annual average",
+"f-gas-hogares": "Households that cook with piped gas, %, 2022 census",
+"f-gas-consumo": `Natural gas per residential customer, m³ in ${R.energia.gas_anio}`,
+"f-electricidad-provincias": `Household electricity, kWh per resident in ${R.energia.el_ult}`,
+"f-subsidios": "Economic subsidies for energy, % of each year's GDP",
+"f-hidro-provincias": "Oil, thousand barrels a day, most recent 12 months",
+"x-vaca-muerta": "Oil, thousand barrels a day, most recent 12 months",
+"f-reservas": "Proved oil reserves, years of production",
+"f-regalias": "Royalties, % of each province's total revenue",
+"f-balanza-energetica": "Energy trade balance, million dollars a year",
+"f-empleo-hidro": "Registered wage jobs in oil and gas",
 }));
 })();

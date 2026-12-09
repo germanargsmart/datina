@@ -1,5 +1,14 @@
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["movilidad"] = () => {
+const L = TXP.movilidad = {
+marzo: "Marzo de 2020, antes del aislamiento", marzoCorto: "Marzo de 2020", trenesMarzo: "Trenes, marzo de 2020", trenesMarzoCorto: "Trenes, marzo 2020",
+tarjetas: "Tarjetas", trenes: "Trenes", subtes: "Subtes", autos: "Autos", motos: "Motos", todoElPais: "Todo el país",
+millones2: v => n2(v / 1e6) + " M", millones1: v => n1(v / 1e6) + " M", miles: v => n0(v / 1e3) + " mil",
+mes: d => { const [y, m] = d.periodo.split("-"); return `${MESES[+m - 1]} ${y}`; }, mesPer,
+pais: v => `País ${v}`, nomProv: t => t,
+enProv: (t, v, cuando) => ` En ${t}, ${n0(v)} pesos en ${cuando}.`,
+combTip: (d, p) => `<b>${d.territorio}</b><br>${n0(d[p])} pesos por litro<br>${n0(d[p + "_estaciones"])} estaciones<br>En ${CB.mes_antes}: ${n0(d[p + "_antes"])}`,
+};
 textosParte({
 "sube-nota": `Cantidad de tarjetas distintas que registraron al menos un viaje en el día. Se toma la mediana de los días hábiles de cada mes, así los feriados o paros no bajan el valor del mes. En ${su.mes} se usaron por día ${n1(su.colectivo_millones)} millones de tarjetas en colectivo, ${n0(su.tren_miles)} mil en tren y ${n0(su.subte_miles)} mil en subte (una tarjeta que combina modos cuenta en cada uno). La SUBE funciona en el AMBA y en decenas de ciudades del interior. No incluye ciudades con sistemas de pago propios. Cuenta tarjetas y no pasajeros: quien paga con tarjeta bancaria, celular o QR, donde se puede, no aparece. ` +
 (su.faltan.length ? `La fuente no publica ningún día de ${su.faltan.join(" ni de ")}: el gráfico deja el hueco. ` : "") +
@@ -25,19 +34,19 @@ Object.assign(MED, {
 });
 Object.assign(DIB, {
 sube: a => lineas(G("sube"), {anim:a, data: T.sube_dia_habil, x:"t", y0:0, mensual:true, huecos:true, ref: su.pre_millones * 1e6,
-refLab: "Marzo de 2020, antes del aislamiento", refLabCorto: "Marzo de 2020", vf: v => n2(v / 1e6) + " M", yf: v => n1(v / 1e6) + " M",
-xl: d => { const [y, m] = d.periodo.split("-"); return `${MESES[+m - 1]} ${y}`; },
-series:[{k:"total", lab:"Tarjetas", c:NAR, w:2.4}]}),
+refLab: L.marzo, refLabCorto: L.marzoCorto, vf: L.millones2, yf: L.millones1,
+xl: L.mes,
+series:[{k:"total", lab:L.tarjetas, c:NAR, w:2.4}]}),
 "sube-modos": a => lineas(G("sube-modos"), {anim:a, data: T.sube_dia_habil, x:"t", y0:0, mensual:true, huecos:true,
-ref: su.tren_pre_miles * 1e3, refLab: "Trenes, marzo de 2020", refLabCorto: "Trenes, marzo 2020",
-vf: v => n0(v / 1e3) + " mil", yf: v => n0(v / 1e3) + " mil",
-xl: d => { const [y, m] = d.periodo.split("-"); return `${MESES[+m - 1]} ${y}`; },
-series:[{k:"tren", lab:"Trenes", c:NAR, w:2.4}, {k:"subte", lab:"Subtes", c:FRI, w:2.4}]}),
-patentes: a => lineas(G("patentes"), {anim:a, data: T.patentamientos_anual, x:"anio", y0:0, vf: v => n0(v / 1e3) + " mil", yf: v => n0(v / 1e3) + " mil",
-series:[{k:"autos", lab:"Autos", c:NAR, w:3}, {k:"motos", lab:"Motos", c:FRI, w:2.4}]}),
+ref: su.tren_pre_miles * 1e3, refLab: L.trenesMarzo, refLabCorto: L.trenesMarzoCorto,
+vf: L.miles, yf: L.miles,
+xl: L.mes,
+series:[{k:"tren", lab:L.trenes, c:NAR, w:2.4}, {k:"subte", lab:L.subtes, c:FRI, w:2.4}]}),
+patentes: a => lineas(G("patentes"), {anim:a, data: T.patentamientos_anual, x:"anio", y0:0, vf: L.miles, yf: L.miles,
+series:[{k:"autos", lab:L.autos, c:NAR, w:3}, {k:"motos", lab:L.motos, c:FRI, w:2.4}]}),
 "patentes-prov": a => barrasH(G("patentes-prov"), {anim:a, data: T.patentamientos_provincias, k: MED["patentes-prov"],
 ref: MED["patentes-prov"] === "autos_1000" ? au.pais_1000 : au.motos_pais_1000,
-refLab: `País ${n1(MED["patentes-prov"] === "autos_1000" ? au.pais_1000 : au.motos_pais_1000)}`, vf: n1, af: n0}),
+refLab: L.pais(n1(MED["patentes-prov"] === "autos_1000" ? au.pais_1000 : au.motos_pais_1000)), vf: n1, af: n0}),
 });
 Object.assign(MED, {
 combustibles: "nafta",
@@ -49,23 +58,23 @@ const p = MED.combustibles, el = G("combustibles"), fp = T.combustibles_provinci
 let txt = LEAD.combustibles(p, MED["combustibles-vista"]);
 if (MED["combustibles-vista"] === "anio") {
 const suya = fp ? new Map(T.combustibles_anual.filter(r => r.codigo_indec === prov).map(r => [r.anio, r[p + "_real"]])) : null;
-if (fp && suya.has(CB.anual_ult)) txt += ` En ${fp.territorio}, ${n0(suya.get(CB.anual_ult))} pesos en ${CB.anual_ult}.`;
+if (fp && suya.has(CB.anual_ult)) txt += L.enProv(fp.territorio, suya.get(CB.anual_ult), CB.anual_ult);
 $t("combustibles").textContent = txt;
 return lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: n0,
 data: T.combustibles_anual.filter(r => r.codigo_indec === "00").map(r => ({anio: r.anio, pais: r[p + "_real"], prov: suya ? suya.get(r.anio) ?? null : null})),
-series: [{k: "pais", lab: "Todo el país", c: NAR}, ...(fp ? [{k: "prov", lab: fp.territorio, c: FRI}] : [])]});
+series: [{k: "pais", lab: L.todoElPais, c: NAR}, ...(fp ? [{k: "prov", lab: L.nomProv(fp.territorio), c: FRI}] : [])]});
 }
 if (MED["combustibles-vista"] === "mes") {
 const suya = fp ? new Map(T.combustibles_mensual.filter(r => r.codigo_indec === prov).map(r => [r.periodo, r[p + "_real"]])) : null;
-if (fp) txt += ` En ${fp.territorio}, ${n0(suya.get(CB.periodo))} pesos en ${CB.mes}.`;
+if (fp) txt += L.enProv(fp.territorio, suya.get(CB.periodo), CB.mes);
 $t("combustibles").textContent = txt;
-return lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: r => mesPer(r.periodo), mensual: true,
+return lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: r => L.mesPer(r.periodo), mensual: true,
 data: T.combustibles_mensual.filter(r => r.codigo_indec === "00").map(r => ({t: tPer(r.periodo), periodo: r.periodo, pais: r[p + "_real"], prov: suya ? suya.get(r.periodo) ?? null : null})),
-series: [{k: "pais", lab: "Todo el país", c: NAR}, ...(fp ? [{k: "prov", lab: fp.territorio, c: FRI}] : [])]});
+series: [{k: "pais", lab: L.todoElPais, c: NAR}, ...(fp ? [{k: "prov", lab: L.nomProv(fp.territorio), c: FRI}] : [])]});
 }
 $t("combustibles").textContent = txt;
-barrasH(el, {anim: a, data: T.combustibles_provincias, k: p, vf: n0, af: n0, ref: CB[p], refLab: `País ${n0(CB[p])}`,
-tip: d => `<b>${d.territorio}</b><br>${n0(d[p])} pesos por litro<br>${n0(d[p + "_estaciones"])} estaciones<br>En ${CB.mes_antes}: ${n0(d[p + "_antes"])}`});
+barrasH(el, {anim: a, data: T.combustibles_provincias, k: p, vf: n0, af: n0, ref: CB[p], refLab: L.pais(n0(CB[p])),
+tip: d => L.combTip(d, p)});
 }),
 });
 };

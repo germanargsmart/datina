@@ -1017,6 +1017,61 @@
           "This page shows how much electricity households, businesses and industry use in each province, in which months use is highest and where the power plants that generate it are. It also shows what share of households cook with piped natural gas, how much gas each residential customer uses and how much the national government spends on energy subsidies. Oil and gas production has its own page:"
         ]
       ]
+    },
+    "petroleo": {
+      "titulo": "Oil and gas",
+      "descripcion": "Oil and gas: How much oil and gas does Argentina produce, and which provinces does it come from? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-petroleo",
+        "f-gas",
+        "f-hidro-provincias",
+        "f-areas-hidro",
+        "f-pozos",
+        "f-fracturas",
+        "f-productividad",
+        "f-empresas-hidro",
+        "f-empleo-hidro",
+        "f-regalias",
+        "f-balanza-energetica",
+        "f-reservas",
+        "f-mundo-petroleo"
+      ],
+      "resumen": [
+        "petroleo",
+        "construccion"
+      ],
+      "js": [
+        "LEAD.petroleo",
+        "LEAD.gas",
+        "LEAD.hidro-provincias",
+        "LEAD.areas-hidro",
+        "LEAD.empresas-hidro",
+        "LEAD.empleo-hidro",
+        "LEAD.regalias",
+        "LEAD.reservas",
+        "LEAD.balanza-energetica",
+        "LEAD.mundo-petroleo",
+        "LEAD.productividad",
+        "POZOS_TX.nombre",
+        "POZOS_TX.nomProv",
+        "POZOS_TX.fecha",
+        "POZOS_TX.tipPozo",
+        "POZOS_TX.tipArea"
+      ],
+      "textos": [
+        [
+          "69fe7bbc",
+          "How much oil and gas does Argentina produce, and which provinces does it come from?"
+        ],
+        [
+          "dd9c3fde",
+          "This page tracks oil and gas production month by month and shows how much comes from each province, each concession area and each company. It also covers the Vaca Muerta wells and their fracturing, jobs, royalties, reserves, energy trade and Argentina's place among the world's producers. Household electricity and gas use is on"
+        ],
+        [
+          "f354031f",
+          "How much oil and gas do we produce?"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -2646,7 +2701,75 @@
     "promedio_con_subsidio_400": "Average, 400 kWh, with subsidy (pesos)",
     "pct_salario_minimo_150": "150 kWh, % of the minimum wage",
     "pct_salario_minimo_250": "250 kWh, % of the minimum wage",
-    "pct_salario_minimo_400": "400 kWh, % of the minimum wage"
+    "pct_salario_minimo_400": "400 kWh, % of the minimum wage",
+    "cuenca": "Basin",
+    "empresa": "Company",
+    "pet_kbd": "Oil (thousand barrels a day)",
+    "pct_pet_pais": "Share of the country's oil (%)",
+    "pct_pet_nc": "Unconventional share of oil (%)",
+    "pet_kbd_antes": "Oil ten years earlier (thousand barrels a day)",
+    "gas_mmm3d": "Gas (million cubic meters a day)",
+    "pct_gas_pais": "Share of the country's gas (%)",
+    "pct_gas_nc": "Unconventional share of gas (%)",
+    "gas_mmm3d_antes": "Gas ten years earlier (million cubic meters a day)",
+    "pct_pet": "Share of oil (%)",
+    "pct_gas": "Share of gas (%)",
+    "etapas": "Frac stages",
+    "etapas_vm": "Frac stages in Vaca Muerta",
+    "etapas_otras": "Frac stages in other formations",
+    "pozos": "Wells",
+    "arena_tn": "Sand (tonnes)",
+    "agua_m3": "Water (cubic meters)",
+    "explotacion": "Development wells",
+    "exploracion": "Exploration wells",
+    "avanzada": "Appraisal wells",
+    "servicio": "Service wells",
+    "pet_conv": "Conventional oil (thousand barrels a day)",
+    "pet_shale": "Shale oil (thousand barrels a day)",
+    "pet_tight": "Tight oil (thousand barrels a day)",
+    "pet_total": "Total oil (thousand barrels a day)",
+    "gas_conv": "Conventional gas (million cubic meters a day)",
+    "gas_shale": "Shale gas (million cubic meters a day)",
+    "gas_tight": "Tight gas (million cubic meters a day)",
+    "gas_total": "Total gas (million cubic meters a day)",
+    "pet_neuquina": "Oil, Neuquén basin (thousand barrels a day)",
+    "gas_neuquina": "Gas, Neuquén basin (million cubic meters a day)",
+    "pet_gsj": "Oil, Golfo San Jorge basin (thousand barrels a day)",
+    "gas_gsj": "Gas, Golfo San Jorge basin (million cubic meters a day)",
+    "pet_austral": "Oil, Austral basin (thousand barrels a day)",
+    "gas_austral": "Gas, Austral basin (million cubic meters a day)",
+    "pet_noroeste": "Oil, Northwest basin (thousand barrels a day)",
+    "gas_noroeste": "Gas, Northwest basin (million cubic meters a day)",
+    "pet_cuyana": "Oil, Cuyo basin (thousand barrels a day)",
+    "gas_cuyana": "Gas, Cuyo basin (million cubic meters a day)",
+    "pet_vm": "Oil from Vaca Muerta (thousand barrels a day)",
+    "variable": "Variable",
+    "iso3": "ISO code",
+    "sigla": "Well code",
+    "area": "Concession area",
+    "area_id": "Area code",
+    "recurso": "Resource",
+    "pet_bpd": "Oil (barrels a day)",
+    "gas_miles_m3d": "Gas (thousand cubic meters a day)",
+    "pozos_pet": "Oil-producing wells",
+    "pozos_gas": "Gas-producing wells",
+    "m3d_pozo_pet": "Oil per well (cubic meters a day)",
+    "bpd_pozo_pet": "Oil per well (barrels a day)",
+    "miles_m3d_pozo_gas": "Gas per well (thousand cubic meters a day)",
+    "pct_pozos": "Share of wells (%)",
+    "pet_12m_kbbl": "Oil in the first 12 months, per well (thousand barrels)",
+    "pozos_rama": "Wells with lateral length reported",
+    "rama_m": "Average lateral length (meters)",
+    "bbl_por_1000m": "Barrels per 1,000 meters of lateral",
+    "anio_aif": "Year (provincial accounts)",
+    "pct_regalias": "Royalties, % of total revenue",
+    "usd_crudo_millones": "Crude oil royalties (millions of dollars)",
+    "usd_crudo_hab": "Crude oil royalties per resident (dollars)",
+    "pet_millones_m3": "Proved oil reserves (millions of cubic meters)",
+    "gas_miles_millones_m3": "Proved gas reserves (billions of cubic meters)",
+    "pet_miles_millones_bbl": "Proved oil reserves (billions of barrels)",
+    "horizonte_pet": "Oil reserves horizon (years)",
+    "horizonte_gas": "Gas reserves horizon (years)"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -2809,6 +2932,10 @@
       "x": "Longitude",
       "y": "Latitude"
     },
+    "f-pozos": {
+      "x": "Longitude",
+      "y": "Latitude"
+    },
     "f-hogares": {
       "total": "Total electricity demand (GWh)",
       "resto": "Other demand (GWh)"
@@ -2818,6 +2945,14 @@
     },
     "f-subsidios": {
       "pct_pbi": "% of GDP"
+    },
+    "f-areas-hidro": {
+      "nombre": "Concession area",
+      "codigo": "Area code"
+    },
+    "f-mapa-pozos": {
+      "x": "Longitude",
+      "y": "Latitude"
     }
   },
   "tal_cual": {
@@ -2858,6 +2993,29 @@
     ],
     "f-apoyo": [
       "presidente"
+    ],
+    "f-areas-hidro": [
+      "empresa",
+      "codigo",
+      "nombre"
+    ],
+    "f-empresas-hidro": [
+      "empresa"
+    ],
+    "f-pozos": [
+      "sigla",
+      "empresa",
+      "area",
+      "area_id"
+    ],
+    "f-mundo-petroleo": [
+      "iso3"
+    ],
+    "f-mapa-pozos": [
+      "sigla",
+      "empresa",
+      "area",
+      "area_id"
     ]
   },
   "leyes": {
@@ -4153,7 +4311,21 @@
     "Biogas": "Biogas",
     "Interconectado MEM": "Interconnected, wholesale market (MEM)",
     "Interconectada no MEM": "Interconnected, outside the wholesale market",
-    "Aislado": "Isolated"
+    "Aislado": "Isolated",
+    "Neuquina": "Neuquén",
+    "Golfo San Jorge": "Golfo San Jorge",
+    "Cuyana": "Cuyo",
+    "Austral": "Austral",
+    "Otras empresas": "Other companies",
+    "crudo_kbd": "Crude oil (thousand barrels a day)",
+    "gas_bcm": "Natural gas (billion cubic meters)",
+    "Shale": "Shale",
+    "Tight": "Tight",
+    "Otro": "Other",
+    "convencional": "conventional",
+    "shale": "shale",
+    "tight": "tight",
+    "Convencionales": "Conventional"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -7430,6 +7602,332 @@
         "8b66d506",
         "Sources: Secretariat of the Treasury, Monthly Revenue and Spending Report of the National Nonfinancial Public Sector, and INDEC, gross domestic product at current prices, through the Time Series API"
       ]
+    },
+    "f-petroleo": {
+      "h2": [
+        "449c921e",
+        "How much oil does Argentina produce?"
+      ],
+      "sub": [
+        "6cd71a01",
+        "Oil production each month, in thousand barrels a day, {{petroleo.anio_ini}} through {{petroleo.anio_mes}}"
+      ],
+      "m.tipo": [
+        "2eb47b15",
+        "By type of resource"
+      ],
+      "m.cuenca": [
+        "a7b179b6",
+        "By basin"
+      ],
+      "fuente": [
+        "a1acfcb7",
+        "Source: Secretariat of Energy, production that companies report under Chapter IV of Resolution SE 319/1993, by basin and type of resource"
+      ]
+    },
+    "f-gas": {
+      "h2": [
+        "44a0d5e1",
+        "How much gas does Argentina produce?"
+      ],
+      "sub": [
+        "68fc4a36",
+        "Natural gas production each month, in million cubic meters a day, {{petroleo.anio_ini}} through {{petroleo.anio_mes}}"
+      ],
+      "m.tipo": [
+        "2eb47b15",
+        "By type of resource"
+      ],
+      "m.cuenca": [
+        "a7b179b6",
+        "By basin"
+      ],
+      "fuente": [
+        "a1acfcb7",
+        "Source: Secretariat of Energy, production that companies report under Chapter IV of Resolution SE 319/1993, by basin and type of resource"
+      ]
+    },
+    "f-hidro-provincias": {
+      "h2": [
+        "f817f557",
+        "How much oil and gas does each province produce?"
+      ],
+      "sub": [
+        "7a185d51",
+        "Oil production, in thousand barrels a day, and gas production, in million cubic meters a day, by province, average for {{petroleo.v_desde|per}} through {{petroleo.v_hasta|per}}"
+      ],
+      "m.pet_kbd": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas_mmm3d": [
+        "ead9650a",
+        "Gas"
+      ],
+      "fuente": [
+        "1a584724",
+        "Source: Secretariat of Energy, production that companies report (Chapter IV), grouped by field and producing formation"
+      ]
+    },
+    "f-areas-hidro": {
+      "h2": [
+        "05c75993",
+        "Which areas produce the most oil and gas?"
+      ],
+      "sub": [
+        "ef299f8b",
+        "Oil and gas production by concession area, daily average for each year, {{petroleo.areas_ini}} through {{petroleo.areas_anio}}"
+      ],
+      "m.pet": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas": [
+        "ead9650a",
+        "Gas"
+      ],
+      "o.vacia": [
+        "d792106a",
+        "The 15 largest producers"
+      ],
+      "fuente": [
+        "1a584724",
+        "Source: Secretariat of Energy, production that companies report (Chapter IV), grouped by field and producing formation"
+      ]
+    },
+    "f-pozos": {
+      "h2": [
+        "d083133c",
+        "How many wells are producing, where are they and how much does each one produce?"
+      ],
+      "sub": [
+        "b5805348",
+        "Producing wells, barrels of oil a day per well by type of resource, and a map of unconventional wells and concession areas, {{petroleo.pozos_mes|per}}"
+      ],
+      "m.pozo": [
+        "e348e03b",
+        "Oil per well"
+      ],
+      "m.partes": [
+        "a209c1f4",
+        "Wells and production"
+      ],
+      "m.cuenca": [
+        "389469d7",
+        "Neuquén Basin"
+      ],
+      "m.pais": [
+        "6ffd849e",
+        "Nationwide"
+      ],
+      "tab.1": [
+        "2fb4a97b",
+        "By type of well"
+      ],
+      "tab.2": [
+        "b74e0f23",
+        "Map"
+      ],
+      "fuente": [
+        "0226830b",
+        "Sources: Secretariat of Energy, production that companies report for each well (Chapter IV), and production concessions"
+      ]
+    },
+    "f-fracturas": {
+      "h2": [
+        "207c2c70",
+        "How many wells are completed and how many fracturing stages are done each year?"
+      ],
+      "sub": [
+        "0b34c41b",
+        "Frac stages in unconventional formations and the design of Vaca Muerta wells, {{petroleo.fr_ini}} through {{petroleo.fr_ult}}, and oil and gas wells completed by year and by type, {{petroleo.pt_ini}} through {{petroleo.pt_anio}}, and by province, {{petroleo.pt_v_desde|per}} through {{petroleo.pt_mes|per}}"
+      ],
+      "m.etapas": [
+        "b5aae578",
+        "Stages per year"
+      ],
+      "m.rama": [
+        "26d12b72",
+        "Horizontal lateral"
+      ],
+      "m.etapas_pozo": [
+        "a425e90d",
+        "Stages per well"
+      ],
+      "m.anio": [
+        "bc2a6615",
+        "By year"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "tab.1": [
+        "c28130a5",
+        "Fracturing"
+      ],
+      "tab.2": [
+        "641fcf24",
+        "Completed wells"
+      ],
+      "fuente": [
+        "cd85f7e7",
+        "Sources: Secretariat of Energy, oil and gas well fracturing data (Annex IV) and oil and gas well drilling"
+      ]
+    },
+    "f-productividad": {
+      "h2": [
+        "b359443d",
+        "How much oil does a Vaca Muerta well produce in its first year?"
+      ],
+      "sub": [
+        "48ccd053",
+        "Oil produced in their first year by Vaca Muerta shale wells, by the year they started, {{petroleo.cos_ini}} through {{petroleo.cos_ult}}"
+      ],
+      "m.pozo": [
+        "4d0acfc3",
+        "Per well"
+      ],
+      "m.metro": [
+        "c14f8b6f",
+        "Per 1,000 m of lateral"
+      ],
+      "m.curvas": [
+        "7378680e",
+        "Month by month"
+      ],
+      "fuente": [
+        "bfa496c6",
+        "Sources: Secretariat of Energy, production per unconventional well (Chapter IV) and well fracturing data (Annex IV)"
+      ]
+    },
+    "f-empresas-hidro": {
+      "h2": [
+        "9f1f71ab",
+        "Which companies produce the most oil and gas?"
+      ],
+      "sub": [
+        "9436b08c",
+        "Each company's share of the country's oil and gas production, {{petroleo.v_desde|per}} through {{petroleo.v_hasta|per}}"
+      ],
+      "m.pct_pet": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.pct_gas": [
+        "ead9650a",
+        "Gas"
+      ],
+      "fuente": [
+        "1a584724",
+        "Source: Secretariat of Energy, production that companies report (Chapter IV), grouped by field and producing formation"
+      ]
+    },
+    "f-empleo-hidro": {
+      "h2": [
+        "02a7d8b4",
+        "How many registered employees work in oil and gas extraction?"
+      ],
+      "sub": [
+        "cc03adce",
+        "Registered private-sector wage jobs in oil and gas extraction and related services, {{construccion.emp_trim|per}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "aa2e9c7c",
+        "Nationwide over time"
+      ],
+      "fuente": [
+        "2193e4ff",
+        "Source: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System)"
+      ]
+    },
+    "f-regalias": {
+      "h2": [
+        "298e57c9",
+        "What share of each province's revenue comes from royalties?"
+      ],
+      "sub": [
+        "f9609c5e",
+        "Royalties as a % of each province's total revenue, {{petroleo.reg_anio_txt|per}}, and crude oil royalties per resident, in dollars"
+      ],
+      "m.pct_regalias": [
+        "fd7738a0",
+        "% of revenue"
+      ],
+      "m.usd_crudo_hab": [
+        "7423a4f0",
+        "Dollars per resident, oil"
+      ],
+      "fuente": [
+        "ad74c627",
+        "Sources: Ministry of Economy, provincial accounts (savings-investment-financing format), and Secretariat of Energy, crude oil royalties"
+      ]
+    },
+    "f-balanza-energetica": {
+      "h2": [
+        "84987140",
+        "How much fuel and energy does Argentina export and import?"
+      ],
+      "sub": [
+        "d2f030bc",
+        "Exports of fuels and energy and imports of fuels and lubricants, in millions of dollars, {{petroleo.bal_ini}} through {{petroleo.bal_anio}}"
+      ],
+      "fuente": [
+        "98165dc0",
+        "Source: INDEC (National Institute of Statistics and Censuses), Argentine merchandise trade, through the Time Series API"
+      ]
+    },
+    "f-reservas": {
+      "h2": [
+        "0589e9e7",
+        "How many years will oil and gas reserves last?"
+      ],
+      "sub": [
+        "f1dbf968",
+        "Proved oil and gas reserves as of December 31 of each year, and the years of production they cover, {{petroleo.res_ini}} through {{petroleo.res_anio}}"
+      ],
+      "m.pet": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas": [
+        "ead9650a",
+        "Gas"
+      ],
+      "m.horizonte": [
+        "63a139d9",
+        "Years of production"
+      ],
+      "fuente": [
+        "f4300377",
+        "Source: Secretariat of Energy, oil and gas reserves as of December 31 (Resolution SE 324/2006)"
+      ]
+    },
+    "f-mundo-petroleo": {
+      "h2": [
+        "f3fb7c80",
+        "Where does Argentina rank among the world's producers?"
+      ],
+      "sub": [
+        "e2499ad0",
+        "Oil production, {{petroleo.mundo.crudo_kbd.anio}}, and natural gas production, {{petroleo.mundo.gas_bcm.anio}}, for Argentina and the largest producing countries, according to the EIA"
+      ],
+      "m.crudo_kbd": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas_bcm": [
+        "ead9650a",
+        "Gas"
+      ],
+      "fuente": [
+        "82629c05",
+        "Source: U.S. Energy Information Administration (EIA), international energy statistics, and the Secretariat of Energy for Neuquén"
+      ]
     }
   },
   "explicadores": {
@@ -8930,6 +9428,126 @@
           "Cold zone",
           "bb626c72",
           "A scheme that gives a special gas rate to residential customers in the coldest areas of the country."
+        ]
+      ]
+    },
+    "petroleo": {
+      "bloques": [
+        [
+          "541d75f9",
+          "Who owns the oil and gas",
+          "1b4b6566",
+          "Law 26,197, passed on December 6, 2006, establishes that oil and gas fields belong to the province where they are located, including the sea off its coast out to 12 nautical miles, and that those farther out, to the edge of the continental shelf, belong to the national government. Since that law, each province has managed the permits and concessions in its territory. That is why the charts show production from the sea under federal jurisdiction separately, as “Federal offshore,” and do not add it to any province."
+        ],
+        [
+          "e233a13b",
+          "Conventional, shale and tight",
+          "e99ec4ae",
+          "Law 27,007, published on October 31, 2014, added unconventional production to the Hydrocarbons Law: the extraction of oil and gas using unconventional stimulation techniques in shale rock, in low-permeability sandstone (tight) and in other formations. The rest of production is conventional. Vaca Muerta is not a field but a formation of sedimentary rock in the Neuquén Basin. The charts use the classification of each field and each formation published by the Secretariat of Energy, and they count as Vaca Muerta the production that comes from that formation."
+        ],
+        [
+          "22c174cb",
+          "Where the oil and gas data comes from",
+          "83d82623",
+          "Companies report each well's production to the Secretariat of Energy under Chapter IV of Resolution 319 of 1993, and those filings are sworn statements. The Secretariat publishes the monthly detail by well, field, concession and province, with oil in cubic meters and gas in thousand cubic meters. The charts convert oil to barrels a day and gas to million cubic meters a day, dividing each month by its number of days. Filings for the most recent months may be incomplete. That is why the comparisons by province and by company use the 12 months ending in the latest month in which the sum of what was reported matches, within 1%, the national total published by the same Secretariat. The chart of wells uses the latest month that meets that condition. Production by concession area adds up what was reported in each area in each full year. In some older months, what was published by area falls short of that national total, and the chart names the years when that happens."
+        ],
+        [
+          "38d6c887",
+          "Fracturing, completed wells and productivity",
+          "a1d3a5dc",
+          "In unconventional formations such as Vaca Muerta, wells have a horizontal lateral inside the rock and are fractured in stages along it. Companies report each fracturing job to the Secretariat of Energy, which publishes the detail by well: the length of the horizontal lateral, the number of stages, the sand pumped and the water injected. The source notes that the data is preliminary and subject to revision, and because fracturing jobs are reported with a lag, the charts count full years. Completed wells come from another Secretariat series, with the monthly detail of drilling by type of well and province. Productivity is compared, as the Secretariat does, by the year each well started producing: the oil produced in their first 12 months by Vaca Muerta shale wells classified as oil wells, per well and per 1,000 meters of horizontal lateral. That way, new wells are not mixed with others that have been producing for years and already yield less."
+        ],
+        [
+          "dcb5b1e0",
+          "Proved reserves and their horizon",
+          "5ad06705",
+          "Since Resolution 324 of 2006, companies have filed their reserves as of December 31 with the Secretariat of Energy each year, by March 31 of the following year and certified by outside auditors. Proved reserves are those that, based on geological and engineering data, can be estimated with reasonable certainty to be commercially recoverable from known reservoirs, under the economic conditions, legal framework and production practices at the date of the estimate. Probable and possible reserves are not proved, and the charts do not include them. The horizon divides proved reserves by that year's production: how many years they would last if production stayed the same and no new reserves were added. The charts use reserves through the end of each field's productive life, which can go beyond the end of the concession."
+        ],
+        [
+          "58e4a672",
+          "Royalties",
+          "3e542529",
+          "Whoever holds a production concession pays the party that granted it, the province or the national government, a royalty each month: a percentage of what is produced and actually used. Since Law 27,742, published on July 8, 2024, that percentage is the one set when each concession is awarded, and contracts already in force keep the royalty they agreed to. The chart shows how much royalties weigh in each province's revenue, using the savings-investment-financing format published by the Ministry of Economy, which reports them on a single line, without separating oil and gas royalties from those on other resources. It also shows crude oil royalties per resident, in dollars, with data from the Secretariat of Energy."
+        ],
+        [
+          "2ebc7759",
+          "Jobs in oil and gas",
+          "4ffe684b",
+          "Jobs are those of registered private-sector employees in crude oil and natural gas extraction, which includes the activities related to extraction except prospecting. The Observatory of Employment and Business Dynamics publishes the data each quarter, based on the records of SIPA (Integrated Argentine Pension System), the social security registry. Each job is counted in the province where the company registers its workers, which may not be where the field is."
+        ],
+        [
+          "dcaec7dd",
+          "Energy trade and the world",
+          "b57ef6c2",
+          "The energy balance subtracts imports of fuels and lubricants from exports of fuels and energy, in millions of dollars: two categories of the Argentine merchandise trade data published by INDEC (National Institute of Statistics and Censuses). Because the categories have different names and contents, the balance is an approximation. To compare with other countries, the world chart uses, for every country including Argentina, the international energy statistics of the U.S. Energy Information Administration (EIA). There, oil includes condensate, a light liquid separated at gas wells, and gas is dry gas: marketed production minus the liquids extracted from it. That is why Argentina's figures in that chart may differ from those of the Secretariat of Energy."
+        ]
+      ],
+      "glosario": [
+        [
+          "259985b1",
+          "Barrel",
+          "6104de7d",
+          "Unit of volume for oil: 42 U.S. gallons, about 159 liters. The charts show production in thousand barrels a day."
+        ],
+        [
+          "18bcebdf",
+          "Basin",
+          "97973943",
+          "A geological region where oil and gas formed and accumulate. The Secretariat of Energy reports production from the Neuquén, Golfo San Jorge, Austral, Northwest and Cuyo basins."
+        ],
+        [
+          "d906b068",
+          "Shale",
+          "5a0f5bc7",
+          "Oil or gas extracted from shale rock using unconventional stimulation techniques."
+        ],
+        [
+          "eced0ced",
+          "Tight",
+          "6e334589",
+          "Oil or gas extracted from low-permeability sandstone using unconventional stimulation techniques."
+        ],
+        [
+          "ec9fa27e",
+          "Production concession",
+          "78aa792c",
+          "The exclusive right to develop the fields in an area for a set period, granted by the province or the national government."
+        ],
+        [
+          "4eb0a3fa",
+          "Proved reserves",
+          "df34a898",
+          "Oil or gas that can be recovered with reasonable certainty from known reservoirs, under the economic and technical conditions at the date of the estimate."
+        ],
+        [
+          "40804607",
+          "Reserve horizon",
+          "a3bf291f",
+          "Proved reserves divided by a year's production: how many years they would last at the same rate and with no new reserves."
+        ],
+        [
+          "7054c899",
+          "Royalty",
+          "e36f556d",
+          "A percentage of production that whoever develops a field pays each month to the province or the national government."
+        ],
+        [
+          "8f8e35ac",
+          "Dry gas",
+          "44756e99",
+          "Natural gas without the liquids extracted from it, as the EIA measures it to compare countries."
+        ],
+        [
+          "26d12b72",
+          "Horizontal lateral",
+          "5db223e7",
+          "The section of a well that runs horizontally through the producing formation."
+        ],
+        [
+          "96fec092",
+          "Frac stage",
+          "bb4b7d4a",
+          "Each of the sections of the horizontal lateral that are fractured separately."
         ]
       ]
     }

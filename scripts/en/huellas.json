@@ -531,5 +531,24 @@
     "LEAD.subsidios": "b3a30e19",
     "LEAD.gas-consumo": "ecb899a3",
     "LEAD.centrales": "48258833"
+  },
+  "petroleo": {
+    "parte": "0858caa9",
+    "LEAD.petroleo": "06301161",
+    "LEAD.gas": "b77e7218",
+    "LEAD.hidro-provincias": "4ce115df",
+    "LEAD.areas-hidro": "278cc8a6",
+    "LEAD.empresas-hidro": "ffdf11b3",
+    "LEAD.empleo-hidro": "9cf39174",
+    "LEAD.regalias": "568b776d",
+    "LEAD.reservas": "71013fd5",
+    "LEAD.balanza-energetica": "fbe937af",
+    "LEAD.mundo-petroleo": "65b09c19",
+    "LEAD.productividad": "ca88a551",
+    "POZOS_TX.nombre": "28d0bd60",
+    "POZOS_TX.nomProv": "60a57d84",
+    "POZOS_TX.fecha": "12346fb7",
+    "POZOS_TX.tipPozo": "3d309365",
+    "POZOS_TX.tipArea": "bd350e06"
   }
 }
