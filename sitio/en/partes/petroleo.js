@@ -3,7 +3,7 @@ const {per, nom, mes, lista, cambio, val, art} = EN;
 const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1: "st", 2: "nd", 3: "rd"})[n % 10] || "th");
 const usd = v => `US$${n0(v)} million`;
 const saldoEn = v => v >= 0 ? `a surplus of ${usd(v)}` : `a deficit of ${usd(-v)}`;
-const CUENCA = {neuquina: "Neuquén", gsj: "Golfo San Jorge", austral: "Austral", noroeste: "Northwest", cuyana: "Cuyo"};
+const CUENCA = {neuquina: "Neuquén Basin", gsj: "Golfo San Jorge", austral: "Austral", noroeste: "Northwest", cuyana: "Cuyo"};
 const cuencas = c => lista(Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${CUENCA[k]} (${pct(v)})`));
 const CUENCA_AREA = {Neuquina: "Neuquén", "Golfo San Jorge": "Golfo San Jorge", Austral: "Austral", Noroeste: "Northwest", Noreste: "Northeast", Cuyana: "Cuyo"};
 const cuencaArea = c => `the ${CUENCA_AREA[c] || c} Basin`;
@@ -31,10 +31,10 @@ const fila = c => T.hidrocarburos_provincias.find(r => r.territorio === c) || {}
 if (v === "gas_mmm3d") {
 const t = fila(PG.top_gas);
 return `From ${per(PG.v_desde)} through ${per(PG.v_hasta)}, ${nom(PG.top_gas)} produced ${pct(PG.top_gas_pct)} of the country's gas: ${n1(t.gas_mmm3d)} million ` +
-`cubic meters a day, compared with ${n1(t.gas_mmm3d_antes)} in the same months ten years earlier. Offshore fields under federal jurisdiction accounted for ${pct(PG.mar_gas_pct)}.`;
+`cubic meters a day, compared with ${n1(t.gas_mmm3d_antes)} in the same months 10 years earlier. Offshore fields under federal jurisdiction accounted for ${pct(PG.mar_gas_pct)}.`;
 }
 return `From ${per(PG.v_desde)} through ${per(PG.v_hasta)}, ${nom(PG.top)} produced ${n0(PG.top_kbd)} thousand barrels of oil a day, compared with ` +
-`${n0(PG.top_antes)} thousand in the same months ten years earlier. ${nom(PG.segundo)}, the second-largest producer, produced ${n0(PG.segundo_kbd)} thousand, ` +
+`${n0(PG.top_antes)} thousand in the same months 10 years earlier. ${nom(PG.segundo)}, the second-largest producer, produced ${n0(PG.segundo_kbd)} thousand, ` +
 `compared with ${n0(PG.segundo_antes)} thousand. In all, ${PG.n_prov} provinces produce oil or gas, in addition to the offshore fields under federal ` +
 `jurisdiction. The Vaca Muerta formation accounted for ${pct(PG.vm_pct)} of the country's oil.`;
 },
@@ -42,7 +42,7 @@ return `From ${per(PG.v_desde)} through ${per(PG.v_hasta)}, ${nom(PG.top)} produ
 const gas = v === "gas", t = gas ? PG.areas_gas_top : PG.areas_pet_top;
 const cant = x => gas ? `${n1(x)} million cubic meters of gas a day` : `${kbdF(x)} thousand barrels of oil a day`;
 return `In ${PG.areas_anio}, ${PG.areas_n} concession areas produced oil or gas. Half of the country's ${gas ? "gas" : "oil"} came from ` +
-`${gas ? PG.areas_n50_gas : PG.areas_n50_pet} of them${gas ? `, and the ten largest producers accounted for ${pct(PG.areas_top10_gas)}` : ""}. ` +
+`${gas ? PG.areas_n50_gas : PG.areas_n50_pet} of them${gas ? `, and the 10 areas that produced the most accounted for ${pct(PG.areas_top10_gas)}` : ""}. ` +
 `The largest was ${tituloArea(t.nombre)}, ${dondeArea(t.territorio)}, with ${cant(t.v)}, or ${pct(t.pct)} of the national total, ${ncFrase(t.nc, true)}. ` +
 (t.antes > 0 ? `In ${PG.areas_anio - 10}, it produced ${cant(t.antes)}.` : `In ${PG.areas_anio - 10}, it was not producing.`);
 },
@@ -86,7 +86,7 @@ return v === "gas_bcm"
 ? `${eia}, Argentina was the world's ${ord(m.gas_bcm.puesto)}-largest natural gas producer in ${m.gas_bcm.anio}, with ${n1(m.gas_bcm.arg)} billion cubic meters, ` +
 `${pct(m.gas_bcm.pct)} of the world total.`
 : `${eia}, Argentina produced ${n0(m.crudo_kbd.arg)} thousand barrels of oil a day in ${m.crudo_kbd.anio}, ${pct(m.crudo_kbd.pct)} of the world total.` +
-(m.crudo_kbd.anio === PG.anio_ult ? ` The Secretariat of Energy, whose figures are used in the rest of this page, records ${n0(PG.kbd_ult)} thousand: ` +
+(m.crudo_kbd.anio === PG.anio_ult ? ` The Secretariat of Energy, whose figures are used on the rest of this page, records ${n0(PG.kbd_ult)} thousand: ` +
 `the EIA estimates every country with the same method.` : "") +
 (q ? ` If Neuquén were a country, its ${n0(q.kbd)} thousand barrels a day would rank ${ord(q.puesto)} in the world, between ${art(val(q.arriba))} and ` +
 `${art(val(q.abajo))}.` : "");
@@ -106,7 +106,7 @@ productividad: v => v === "metro"
 };
 });
 const atrasadas = PG => Object.keys(PG.reg_atrasadas).length
-? ` The figure for ${lista(Object.entries(PG.reg_atrasadas).map(([p, a]) => `${nom(p)} is for ${a}`))}, the latest year published.` : "";
+? ` The latest year published is ${lista(Object.entries(PG.reg_atrasadas).map(([p, a]) => `${a} for ${nom(p)}`))}.` : "";
 EN.anotar("petroleo", () => {
 const PG = R.petroleo;
 Object.assign(LEAD, {
@@ -118,7 +118,7 @@ return `In ${per(PG.pozos_mes)}, ${n0(PG.pozos)} wells produced oil or gas. The 
 },
 fracturas: v => v === "rama"
 ? `The horizontal lateral is the section of the well that runs horizontally through the formation. From ${PG.dv_ini} to ${PG.fr_ult}, the average lateral ` +
-`of Vaca Muerta wells became ${n1(PG.dv_rama_ult / PG.dv_rama_ini)} times longer: from ${n0(PG.dv_rama_ini)} to ${n0(PG.dv_rama_ult)} meters.`
+`of Vaca Muerta wells grew from ${n0(PG.dv_rama_ini)} to ${n0(PG.dv_rama_ult)} meters, ${n1(PG.dv_rama_ult / PG.dv_rama_ini)} times as long.`
 : v === "etapas_pozo"
 ? `Each Vaca Muerta well fractured in ${PG.fr_ult} had an average of ${n1(PG.dv_etapas_ult)} frac stages and ${n0(PG.dv_arena_ult)} metric tons of sand. ` +
 `In ${PG.dv_ini}, the averages were ${n1(PG.dv_etapas_ini)} stages and ${n0(PG.dv_arena_ini)} tons.`
@@ -167,7 +167,7 @@ fracturas: LEAD.fracturas("etapas"),
 `of days. Tight gas comes from low-permeability sandstone and shale gas from shale rock (Law 27,007). The latest month may change when late reports come in.`,
 "hidro-provincias-nota": `Average for the 12 months, in thousand barrels of oil and million cubic meters of gas a day. ${mar} (the source calls them ` +
 `Estado Nacional). Hovering over or tapping a bar shows the share of the national total, the unconventional share and production in the same months ` +
-`ten years earlier, ${per(PG.v10_desde)} through ${per(PG.v10_hasta)}.`,
+`10 years earlier, ${per(PG.v10_desde)} through ${per(PG.v10_hasta)}.`,
 "areas-hidro-nota": `Annual average, in thousand barrels of oil and million cubic meters of gas a day, based on what companies report for each ` +
 `concession area under Chapter IV. The company shown for each area is the one that reported most of its production in ${PG.areas_anio}. Unconventional ` +
 `means production from shale and tight formations, and conventional is the rest. “Federal offshore” means areas at sea more than 12 nautical miles ` +
@@ -175,7 +175,7 @@ fracturas: LEAD.fracturas("etapas"),
 (PG.areas_incompletos.length ? `In ${lista(PG.areas_incompletos.map(String))}, the source has at least one month that falls short of 99% of the ` +
 `national total: in those years, an area's production may be somewhat understated. ` : "") +
 `Choose an area from the list to see what it produced each year since ${PG.areas_ini}. If you chose a province under Your province, its areas are ` +
-`highlighted among the 15 largest producers.`,
+`highlighted among the 15 top-producing areas.`,
 pozos: LEAD.pozos(),
 "pozos-nota": `Wells that reported oil or gas production in the month. Oil production per well divides the month's oil by the days in the month and by ` +
 `the wells that produced oil, so a well that produced on only some days lowers the average. The same well can produce both oil and gas. ` +
@@ -186,7 +186,7 @@ pozos: LEAD.pozos(),
 "empleo-hidro-nota": `Registered private-sector employees in oil and gas extraction and related services (division 11 of the activity classification), ` +
 `according to SIPA (Integrated Argentine Pension System), the social security registry, as a quarterly average. The registry assigns each job to the ` +
 `province where the employer files: that is why Buenos Aires City, where many companies have their headquarters, shows oil jobs. Provinces with few ` +
-`jobs are not shown because the Employment and Business Dynamics Observatory (OEDE) does not publish that data, to protect statistical confidentiality. ` +
+`jobs are not shown because the Observatory of Employment and Business Dynamics (OEDE) does not publish that data, to protect statistical confidentiality. ` +
 `The national series adds up the provinces with data. Jobs per 1,000 residents use the population projected by INDEC (National Institute of Statistics ` +
 `and Censuses) for ${R.anio_pob_ficha.empleo_construccion_provincias}, the year of the data.`,
 "regalias-nota": `Royalties are what companies pay the province that owns the resource for what they extract. The percentage comes from each province's ` +
@@ -216,9 +216,9 @@ tipo: {conv: "Conventional", tight: "Tight", shale: "Shale"},
 cuenca: {cuyana: "Cuyo", noroeste: "Northwest", austral: "Austral", gsj: "Golfo San Jorge", neuquina: "Neuquén"},
 mesP: r => `${mes(r.mes)} ${r.anio}`, unidadPet: "thousand barrels a day", unidadGas: "million m³ a day",
 hidroTip: (d, gas) => `<b>${d.territorio}</b><br>` + (gas ? `${n1(d.gas_mmm3d)} million m³ a day<br>${pct(d.pct_gas_pais)} of the country's gas<br>` +
-`Unconventional: ${pct(d.pct_gas_nc || 0)}<br>Ten years earlier: ${n1(d.gas_mmm3d_antes)}`
+`Unconventional: ${pct(d.pct_gas_nc || 0)}<br>10 years earlier: ${n1(d.gas_mmm3d_antes)}`
 : `${kbdF(d.pet_kbd)} thousand barrels a day<br>${pct(d.pct_pet_pais)} of the country's oil<br>Unconventional: ${pct(d.pct_pet_nc || 0)}<br>` +
-`Ten years earlier: ${kbdF(d.pet_kbd_antes)}`),
+`10 years earlier: ${kbdF(d.pet_kbd_antes)}`),
 nomProv: nom,
 cantArea,
 textoArea: (r, tot, gas) => {

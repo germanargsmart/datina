@@ -313,7 +313,18 @@
     "SERIE_CIFRA.f-subsidios": "e0258346",
     "SERIE_CIFRA.x-pet-shale": "d4b7f212",
     "SERIE_CIFRA.x-pet-ytd": "467e77d1",
-    "SERIE_CIFRA.x-vaca-muerta": "20ac5a02"
+    "SERIE_CIFRA.x-vaca-muerta": "20ac5a02",
+    "SERIE_CIFRA.f-sube": "13ef008f",
+    "SERIE_CIFRA.x-sube-var": "4ddac02c",
+    "SERIE_CIFRA.x-sube-trenes": "a115f008",
+    "SERIE_CIFRA.f-patentes": "68d462c0",
+    "SERIE_CIFRA.f-patentes-prov": "3aa14e05",
+    "SERIE_CIFRA.f-combustibles": "4d4aa21e",
+    "SERIE_CIFRA.f-hogares": "f7385497",
+    "SERIE_CIFRA.x-hogares-crec": "00787d40",
+    "SERIE_CIFRA.x-demanda-total": "8e0e0ae0",
+    "SERIE_CIFRA.x-demanda-ytd": "51d1a5e2",
+    "SERIE_CIFRA.f-meses": "e7de8226"
   },
   "inicio": {
     "parte": "c9248b3a",

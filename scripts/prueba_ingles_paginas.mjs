@@ -100,7 +100,8 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
     const sel = await p.eval(`[...document.querySelectorAll("#${id} select")].map(s => s.options.length)`);
     const pasos = [["nada"], ...[...Array(n).keys()].map(i => ["b", i])];
     // un selector largo (las 250 áreas de concesión de Petróleo y gas) se recorre con una muestra pareja de 30 opciones, la primera y la última
-    // incluidas: las frases son las mismas para cada opción, y recorrerlas todas tardaba 15 minutos
+    // incluidas: recorrerlas todas tardaba 15 minutos. Las frases cambian con el dato ("no gas", miles o millones, "less than 0.1%"), así que
+    // una variante que solo da un área puede quedar afuera de la muestra: una forma nueva de frase se prueba con un área que la dé
     const MUESTRA = 30;
     sel.forEach((k, s) => { const ops = k <= MUESTRA ? [...Array(k).keys()] : [...new Set([...Array(MUESTRA).keys()].map(i => Math.round(i * (k - 1) / (MUESTRA - 1))))];
       for (const o of ops) pasos.push(["s", s, o]); });

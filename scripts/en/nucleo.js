@@ -52,7 +52,8 @@ const NOM = {"CABA": "Buenos Aires City", "Ciudad de Buenos Aires": "Buenos Aire
 const nom = s => NOM[s] || String(s).replace(/^Gran /, "Greater ");
 // el nombre corto de las barras en el celular, donde el castellano no lo necesita: "Buenos Aires Province" no entra en 390 píxeles
 // y los destinos de las exportaciones sin detalle (Sector externo): cortado, "No detail (statistical con…" terminaba en una palabra castellana
-const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs",
+// y la electricidad de CABA y la provincia juntas (Energía, etapa 4)
+const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Buenos Aires City and Buenos Aires Province": "BA City and Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs",
   "No detail (statistical confidentiality)": "Confidential"};
 // las palabras fijas (la interfaz, los encabezados de "Ver tabla", los textos de las tablas y la comparación con la OCDE) están en
 // scripts/en/textos.json: 03 las escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como

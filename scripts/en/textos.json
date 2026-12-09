@@ -1065,11 +1065,11 @@
         ],
         [
           "dd9c3fde",
-          "This page tracks oil and gas production month by month and shows how much comes from each province, each concession area and each company. It also covers the Vaca Muerta wells and their fracturing, jobs, royalties, reserves, energy trade and Argentina's place among the world's producers. Household electricity and gas use is on"
+          "This page tracks oil and gas production month by month and shows how much comes from each province, each concession area and each company. It also covers wells in Vaca Muerta, the shale formation in the Neuquén Basin, and how they are fractured, jobs, royalties, reserves, energy trade and Argentina's place among the world's producers. Household electricity and gas use is on"
         ],
         [
           "f354031f",
-          "How much oil and gas do we produce?"
+          "How much oil and gas does Argentina produce?"
         ]
       ]
     }
@@ -1371,7 +1371,18 @@
     "SERIE_CIFRA.f-subsidios",
     "SERIE_CIFRA.x-pet-shale",
     "SERIE_CIFRA.x-pet-ytd",
-    "SERIE_CIFRA.x-vaca-muerta"
+    "SERIE_CIFRA.x-vaca-muerta",
+    "SERIE_CIFRA.f-sube",
+    "SERIE_CIFRA.x-sube-var",
+    "SERIE_CIFRA.x-sube-trenes",
+    "SERIE_CIFRA.f-patentes",
+    "SERIE_CIFRA.f-patentes-prov",
+    "SERIE_CIFRA.f-combustibles",
+    "SERIE_CIFRA.f-hogares",
+    "SERIE_CIFRA.x-hogares-crec",
+    "SERIE_CIFRA.x-demanda-total",
+    "SERIE_CIFRA.x-demanda-ytd",
+    "SERIE_CIFRA.f-meses"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -2669,7 +2680,7 @@
     "kwh_hab": "kWh per resident",
     "gwh": "Gigawatt-hours (GWh)",
     "pct_residencial": "Residential share (%)",
-    "kwh_hab_antes": "kWh per resident ten years earlier",
+    "kwh_hab_antes": "kWh per resident 10 years earlier",
     "kwh_hab_res": "Residential, kWh per resident",
     "pct_res": "Residential share (%)",
     "kwh_hab_com": "Commercial, kWh per resident",
@@ -2707,18 +2718,18 @@
     "pet_kbd": "Oil (thousand barrels a day)",
     "pct_pet_pais": "Share of the country's oil (%)",
     "pct_pet_nc": "Unconventional share of oil (%)",
-    "pet_kbd_antes": "Oil ten years earlier (thousand barrels a day)",
+    "pet_kbd_antes": "Oil 10 years earlier (thousand barrels a day)",
     "gas_mmm3d": "Gas (million cubic meters a day)",
     "pct_gas_pais": "Share of the country's gas (%)",
     "pct_gas_nc": "Unconventional share of gas (%)",
-    "gas_mmm3d_antes": "Gas ten years earlier (million cubic meters a day)",
+    "gas_mmm3d_antes": "Gas 10 years earlier (million cubic meters a day)",
     "pct_pet": "Share of oil (%)",
     "pct_gas": "Share of gas (%)",
     "etapas": "Frac stages",
     "etapas_vm": "Frac stages in Vaca Muerta",
     "etapas_otras": "Frac stages in other formations",
     "pozos": "Wells",
-    "arena_tn": "Sand (tonnes)",
+    "arena_tn": "Sand (metric tons)",
     "agua_m3": "Water (cubic meters)",
     "explotacion": "Development wells",
     "exploracion": "Exploration wells",
@@ -7412,11 +7423,11 @@
       ],
       "nota": [
         "176bf71e",
-        "Indexes with 2005 = 100. Economic activity is the annual average of INDEC's Monthly Economic Activity Estimator (EMAE), original series. Other users include businesses, industry and large users connected to the wholesale electricity market."
+        "Indexes with 2005 = 100. Economic activity is the annual average of the Monthly Economic Activity Estimator (EMAE) of INDEC (National Institute of Statistics and Censuses), not seasonally adjusted. Other users include businesses, industry and large users connected to the wholesale electricity market."
       ],
       "fuente": [
         "e48fad76",
-        "Sources: CAMMESA, published by the Undersecretariat of Macroeconomic Programming in the Time Series API of datos.gob.ar, and INDEC"
+        "Sources: CAMMESA (the company that runs the wholesale electricity market), published by the Undersecretariat of Macroeconomic Programming in the Time Series API of datos.gob.ar, and INDEC (National Institute of Statistics and Censuses)"
       ]
     },
     "f-electricidad-provincias": {
@@ -7442,7 +7453,7 @@
       ],
       "fuente": [
         "ed3be4e2",
-        "Sources: CAMMESA, monthly demand by province and type of user (Monthly Summary Report), and INDEC, population projections"
+        "Sources: CAMMESA (the company that runs the wholesale electricity market), monthly demand by province and type of user (Monthly Summary Report), and INDEC (National Institute of Statistics and Censuses), population projections"
       ]
     },
     "f-electricidad-sectores": {
@@ -7468,7 +7479,7 @@
       ],
       "fuente": [
         "ed3be4e2",
-        "Sources: CAMMESA, monthly demand by province and type of user (Monthly Summary Report), and INDEC, population projections"
+        "Sources: CAMMESA (the company that runs the wholesale electricity market), monthly demand by province and type of user (Monthly Summary Report), and INDEC (National Institute of Statistics and Censuses), population projections"
       ]
     },
     "f-meses": {
@@ -7482,7 +7493,7 @@
       ],
       "fuente": [
         "532fb0a5",
-        "Source: CAMMESA, through the Time Series API"
+        "Source: CAMMESA (the company that runs the wholesale electricity market), through the Time Series API"
       ]
     },
     "f-tarifa-luz": {
@@ -7492,7 +7503,7 @@
       ],
       "sub": [
         "e1179ce8",
-        "Monthly electricity bill before taxes for an Edenor or Edesur home by level of use, as a % of the minimum wage, {{tarifa_luz.smvm_desde|per}} through {{tarifa_luz.mes|per}}"
+        "Monthly electricity bill before taxes for a home served by Edenor or Edesur (Buenos Aires City and part of its suburbs), by level of use, as a % of the minimum wage, {{tarifa_luz.smvm_desde|per}} through {{tarifa_luz.mes|per}}"
       ],
       "m.150": [
         "c43a71f0",
@@ -7530,7 +7541,7 @@
       ],
       "fuente": [
         "1408aa72",
-        "Sources: Secretariat of Energy, power generation plants (with data from CAMMESA), and CAMMESA, installed capacity, through the Time Series API"
+        "Sources: Secretariat of Energy, power generation plants (with data from CAMMESA (the company that runs the wholesale electricity market)), and CAMMESA, installed capacity, through the Time Series API"
       ]
     },
     "f-gas-hogares": {
@@ -7552,7 +7563,7 @@
       ],
       "fuente": [
         "22ec8637",
-        "Source: INDEC, 2022 National Population, Household and Housing Census, results by census tract"
+        "Source: INDEC (National Institute of Statistics and Censuses), 2022 National Population, Household and Housing Census, results by census tract"
       ]
     },
     "f-gas-consumo": {
@@ -7600,7 +7611,7 @@
       ],
       "fuente": [
         "8b66d506",
-        "Sources: Secretariat of the Treasury, Monthly Revenue and Spending Report of the National Nonfinancial Public Sector, and INDEC, gross domestic product at current prices, through the Time Series API"
+        "Sources: Secretariat of the Treasury, Monthly Revenue and Spending Report of the National Nonfinancial Public Sector, and INDEC (National Institute of Statistics and Censuses), gross domestic product at current prices, through the Time Series API"
       ]
     },
     "f-petroleo": {
@@ -7688,7 +7699,7 @@
       ],
       "o.vacia": [
         "d792106a",
-        "The 15 largest producers"
+        "The 15 top-producing areas"
       ],
       "fuente": [
         "1a584724",
@@ -7736,7 +7747,7 @@
     "f-fracturas": {
       "h2": [
         "207c2c70",
-        "How many wells are completed and how many fracturing stages are done each year?"
+        "How many wells are completed and how many frac stages are performed each year?"
       ],
       "sub": [
         "0b34c41b",
@@ -7830,7 +7841,7 @@
       ],
       "sub": [
         "cc03adce",
-        "Registered private-sector wage jobs in oil and gas extraction and related services, {{construccion.emp_trim|per}}"
+        "Registered private-sector jobs in oil and gas extraction and related services, {{construccion.emp_trim|per}}"
       ],
       "m.prov": [
         "618acd59",
@@ -9281,7 +9292,7 @@
           "a08d8f17",
           "Trips by mode: card taps",
           "203abc8e",
-          "Trips by mode are measured by the transactions recorded on SUBE readers, which the agency calls uses. They are reported by date for buses, trains, the subway and river boats. A use is not the same as a complete trip: someone who combines a bus and a train taps twice. That is why uses show how much each mode moves, not how many people traveled. The annual files are available from 2020. The charts on this page do not use this series: they count cards per day, not uses."
+          "Trips by mode are measured by the transactions recorded on SUBE readers, which the agency calls uses. They are reported by date for buses, trains, the subway and boats. A use is not the same as a complete trip: someone who combines a bus and a train taps twice. That is why uses show how much each mode moves, not how many people traveled. The annual files are available from 2020. The charts on this page do not use this series: they count cards per day, not uses."
         ],
         [
           "8b13e0e3",

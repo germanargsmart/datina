@@ -9,7 +9,7 @@ const {per, nom, mes, lista} = EN;
 const MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const entre = s => { const m = String(s).match(/^(\S+) y (\S+) de (\d{4})$/);
   if (!m || !MESES_ES.includes(m[1]) || !MESES_ES.includes(m[2])) throw new Error(`datina, inglés: "${s}" no es "mes y mes de año" (movilidad)`);
-  return `${mes(MESES_ES.indexOf(m[1]) + 1)} and ${mes(MESES_ES.indexOf(m[2]) + 1)} ${m[3]}`; };
+  return `${mes(MESES_ES.indexOf(m[1]) + 1)} through ${mes(MESES_ES.indexOf(m[2]) + 1)} ${m[3]}`; };
 // "03/12/2026", el último día de la SUBE: "December 3, 2026"
 const dia = s => { const [d, m, a] = String(s).split("/"); return `${mes(+m)} ${+d}, ${a}`; };
 const masMenos = v => v < 0 ? "fewer" : "more";
@@ -27,9 +27,9 @@ EN.anotar("TX", () => {
       `In the first weekdays of March 2020, before the COVID-19 lockdown, ${n2(su.pre_millones)} million cards were used each weekday` +
       (su.vs_pre == null ? ". " : `. In ${per(su.mes)}, ${pct(Math.abs(su.vs_pre))} ${masMenos(su.vs_pre)} were used. `) +
       `SUBE, the Single Electronic Ticket System, works in the Buenos Aires metropolitan area and in dozens of cities across the country, ` +
-      `but not in those that have their own fare system.`,
+      `but not in those that have their own payment system.`,
     // la cifra destacada ya dice las motos y los autos del último año: el texto empieza por lo que va del año
-    patentes: `Between ${entre(au.ytd)}, registries across the country recorded ${pct(Math.abs(au.ytd_var))} ${masMenos(au.ytd_var)} new ` +
+    patentes: `From ${entre(au.ytd)}, registries across the country recorded ${pct(Math.abs(au.ytd_var))} ${masMenos(au.ytd_var)} new ` +
       `cars than in the same months a year earlier. The series high for cars was in ${au.max_anio}, with ${n0(au.max)}, and the low in ` +
       `${au.min_anio}, with ${n0(au.min)}. The car series counts all motor vehicles, including pickups and trucks.` +
       (au.moto_excluidos.length ? ` The ${au.anio} motorcycle total leaves out the figure for ${lista(au.moto_excluidos.map(nom))}, which the ` +
@@ -62,7 +62,7 @@ EN.anotar("LEAD", () => {
       const mx = CB[p + "_max_real_mes"];
       // la cifra destacada ya dice el precio de la nafta en el último mes: la vista mes a mes empieza por cuánto cambió desde el primer mes
       if (v === "mes") return `In ${per(CB.mes)} pesos, the median pump price of ${nombre} ${EN.cambio((CB[p] / CB[p + "_ini_real"] - 1) * 100)} ` +
-        `since ${per(CB.ini)}, when it cost ${n0(CB[p + "_ini_real"])} pesos a liter${mx === CB.ini ? ", the highest price in the series" : ""}.` +
+        `from ${per(CB.ini)}, when it cost ${n0(CB[p + "_ini_real"])} pesos a liter${mx === CB.ini ? ", the highest price in the series" : ""}.` +
         (mx === CB.mes ? ` The ${per(CB.mes)} price is the highest in the series.` : mx !== CB.ini ? ` The highest was in ${per(mx)}, at ${n0(CB[p + "_max_real"])} pesos.` : "");
       // y la vista por provincia, por la variación en un año (la mediana del país se dice solo para el gasoil, que no tiene cifra destacada)
       return `In ${per(CB.mes)}, the median pump price of ${nombre} was ${pct(Math.abs(CB[p + "_var"]))} ${CB[p + "_var"] >= 0 ? "higher" : "lower"} ` +
@@ -102,10 +102,10 @@ EN.anotar("movilidad", () => {
       `starts in ${au.motos_ini}.`,
     "combustibles-nota": `The median of the pump prices that each gas station reports for the month to the Secretariat of Energy ` +
       `(Resolution 1104 of 2004): half of the stations charge more and half less. Only retail sales at pumps that sold fuel during the ` +
-      `month are included, without prices below half or above double the national median, most of them entered divided by 1,000. ` +
+      `month are included. Prices below half or above twice the national median are excluded: most of them were entered divided by 1,000. ` +
       `Regular gasoline (nafta súper) is 92 to 95 octane, and diesel is grade 2. Stations report late: the latest month is the most recent one ` +
       `in which nearly all of them reported (${n0(CB.estaciones)} sold regular gasoline to the public in ${per(CB.mes)}). The month-by-month ` +
-      `series converts prices to ${per(CB.mes)} pesos with INDEC's consumer price index. The year-by-year series is the average of the ` +
+      `series converts prices to ${per(CB.mes)} pesos with the consumer price index of INDEC (National Institute of Statistics and Censuses). The year-by-year series is the average of the ` +
       `median for the 12 months of each year, starting in ${CB.anual_ini}, the first full year after the resolution took effect, and ` +
       `converts prices to ${CB.anual_ult} pesos with the GDP deflator published by the World Bank, because INDEC's national consumer price ` +
       `index begins in December 2016.`,

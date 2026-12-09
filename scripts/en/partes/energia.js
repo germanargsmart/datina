@@ -5,6 +5,8 @@
 // de TXP.energia.
 (() => {
 const {per, nom, mes, lista, frente, cambio, val, Mayus} = EN;
+// lo que va del año: "From January through May 2026", o "In January 2026" con un solo mes
+const hasta = (m, a) => m === 1 ? `In January ${a}` : `From January through ${mes(m)} ${a}`;
 // un mes que el resumen da con su nombre en castellano ("enero"): "January"
 const mesEs = s => { const i = MESES.indexOf(s); if (i < 0) throw new Error(`datina, inglés: "${s}" no es un mes (energia)`); return mes(i + 1); };
 const masMenos = v => v < 0 ? "less" : "more";
@@ -15,10 +17,10 @@ EN.anotar("TX", () => {
   return {
     // la cifra destacada ya dice cuánto crecieron la demanda total y la actividad: el texto da la demanda del último año y la parte de los hogares
     hogares: `In ${e.anio_ult}, Argentina used ${n0(e.gwh_ult)} gigawatt-hours (GWh) of electricity, and households accounted for ` +
-      `${pct(e.pct_res_ult)}. In ${e.anio_ini}, they accounted for ${pct(e.pct_res_ini)}. Since ${e.anio_ini}, household demand ` +
+      `${pct(e.pct_res_ult)}. In ${e.anio_ini}, they accounted for ${pct(e.pct_res_ini)}. From ${e.anio_ini} to ${e.anio_ult}, household demand ` +
       `${creceCae(e.crec_res)}, ${e.crec_res > e.crec_emae ? "more" : "less"} than economic activity, and demand from all other users ` +
       `${creceCae(e.crec_resto)}, ${e.crec_resto > e.crec_emae ? "more" : "less"} than the economy.` +
-      (d && d.anio > e.anio_ult ? ` Between January and ${mes(d.mes)} ${d.anio}, total demand ${d.var >= 0 ? "rose" : "fell"} ` +
+      (d && d.anio > e.anio_ult ? ` ${hasta(d.mes, d.anio)}, total demand ${d.var >= 0 ? "rose" : "fell"} ` +
         `${pct(Math.abs(d.var))} from the same months of ${d.anio - 1}.` : ""),
     // la cifra destacada ya dice la diferencia entre el mes de más demanda y el de menos: el texto empieza por los dos picos
     meses: `Electricity demand peaks twice a year: in summer, for cooling, and in winter, for heating. On average from ` +
@@ -36,7 +38,7 @@ EN.anotar("LEAD", () => {
       return `In the 2022 census, ${pct(VV.pct_garrafa)} of households cooked with bottled gas (garrafa). ` +
         (CN.gas_nea.length ? `In ${lista(CN.gas_nea.map(nom))}, fewer than ${Math.ceil(CN.gas_nea_max)} in 100 households cooked with ` +
           `piped natural gas. ` : "") +
-        `The highest shares were in ${lista(alto.map(r => `${nom(r.territorio)} (${pct(r.pct_gas_red)})`))}.`;
+        `The highest shares of households cooking with piped gas were in ${lista(alto.map(r => `${nom(r.territorio)} (${pct(r.pct_gas_red)})`))}.`;
     },
     "electricidad-provincias": v => {
       if (v === "mes") return `On average from ${e.el_est_desde} through ${e.el_ult}, households across the country used the most ` +
@@ -45,7 +47,7 @@ EN.anotar("LEAD", () => {
       // la cifra destacada ya dice el consumo del último año: la serie empieza por cuánto cambió
       if (v === "serie") return `From ${e.el_ini} to ${e.el_ult}, household electricity use per resident ${cambio((e.el_pais / e.el_pais_ini - 1) * 100)}. ` +
         `In ${e.el_ini}, it was ${n0(e.el_pais_ini)} kWh a year` +
-        (e.el_max_anio === e.el_ult ? `, and ${e.el_ult} is the highest figure in the series.` : `. The year with the highest use was ${e.el_max_anio}, at ${n0(e.el_max)}.`) +
+        (e.el_max_anio === e.el_ult ? `, and the ${e.el_ult} figure is the highest in the series.` : `. The year with the highest use was ${e.el_max_anio}, at ${n0(e.el_max)}.`) +
         (e.el_min_anio !== e.el_ini ? ` The lowest was ${e.el_min_anio}, at ${n0(e.el_min)}.` : "");
       const t = e.el_top, b = e.el_bajo;
       // la cifra destacada ya dice el consumo del país: el texto empieza por las provincias de los extremos
@@ -78,10 +80,10 @@ EN.anotar("LEAD", () => {
         `company can account for much of a province's demand.`;
     },
     // la factura de luz: con 250 kWh, la parte del salario mínimo ya la dice la cifra destacada
-    "tarifa-luz": c => `In ${per(ENR.mes)}, before taxes, a home that uses ${c} kWh a month paid ${n0(ENR["f" + c])} pesos for electricity ` +
-      `without a subsidy` + (ENR["s" + c] ? ` and ${n0(ENR["s" + c])} with one` : "") +
-      (c === "250" ? ". In " : `, ${pct(ENR["pct" + c])} of the minimum wage without a subsidy. In `) + `${per(ENR.smvm_desde)}, without a ` +
-      `subsidy, it was ${pct(ENR["pct_ini" + c])}. From ${per(ENR.congelada[0])} to ${per(ENR.congelada[1])}, the bill for 250 kWh did ` +
+    "tarifa-luz": c => `In ${per(ENR.mes)}, the monthly bill before taxes for a home that uses ${c} kWh was ${n0(ENR["f" + c])} pesos ` +
+      `without a subsidy` + (ENR["s" + c] ? ` and ${n0(ENR["s" + c])} pesos with one` : "") +
+      (c === "250" ? ". In " : `. Without a subsidy, that was ${pct(ENR["pct" + c])} of the minimum wage. In `) + `${per(ENR.smvm_desde)}, the bill ` +
+      `without a subsidy took ${pct(ENR["pct_ini" + c])} of the minimum wage. From ${per(ENR.congelada[0])} through ${per(ENR.congelada[1])}, the bill for 250 kWh did ` +
       `not change, and with inflation its share of the minimum wage fell to ${pct(ENR.min[1])} in ${per(ENR.min[0])}. It has risen since then.`,
     subsidios: v => {
       const y = e.sub_ytd, bil = x => `${n0(x)} billion pesos`;
@@ -90,15 +92,15 @@ EN.anotar("LEAD", () => {
         (minA !== a ? `, and the lowest in ${minA}, at ${f(minV)}.` : ".") : minA !== a ? ` The lowest was in ${minA}, at ${f(minV)}.` : "";
       const ext = (a, maxA, maxV, minA, minV, f) => (a === minA ? `, the lowest figure in a series that begins in ${e.sub_ini}` :
         a === maxA ? `, the highest figure in a series that begins in ${e.sub_ini}` : "") + "." + extremos(a, maxA, maxV, minA, minV, f);
-      const ytd = y ? ` Between January and ${mes(y.mes)} ${y.anio}, adjusted for inflation, they came to ${pct(Math.abs(y.var))} ` +
-        `${masMenos(y.var)} than in the same months of ${y.anio - 1}.` : "";
+      const ytd = y ? ` ${hasta(y.mes, y.anio)}, adjusted for inflation, they were ${pct(Math.abs(y.var))} ` +
+        `${y.var < 0 ? "lower" : "higher"} than in the same months of ${y.anio - 1}.` : "";
       // la cifra destacada ya dice la parte del PBI del último año: la vista del PBI empieza por lo que va del año
       const a = e.sub_pbi_anio, lugar = a === e.sub_pbi_min_anio ? "the lowest" : a === e.sub_pbi_max_anio ? "the highest" : "";
       return v === "pesos"
         ? `In ${e.sub_ult} pesos, the economic subsidies for energy recorded by the Secretariat of the Treasury came to ` +
           `${bil(e.sub_ult_real)} in ${e.sub_ult}` + ext(e.sub_ult, e.sub_real_max_anio, e.sub_real_max, e.sub_real_min_anio, e.sub_real_min, bil) + ytd
-        : (y ? `Between January and ${mes(y.mes)} ${y.anio}, the economic subsidies for energy recorded by the Secretariat of the Treasury ` +
-            `came to ${pct(Math.abs(y.var))} ${masMenos(y.var)} than in the same months of ${y.anio - 1}, adjusted for inflation. `
+        : (y ? `${hasta(y.mes, y.anio)}, the economic subsidies for energy recorded by the Secretariat of the Treasury ` +
+            `were ${pct(Math.abs(y.var))} ${y.var < 0 ? "lower" : "higher"} than in the same months of ${y.anio - 1}, adjusted for inflation. `
             : "Economic subsidies for energy are those recorded by the Secretariat of the Treasury. ") +
           `As a share of gross domestic product, ` + (lugar ? `the ${a} figure is ${lugar} in a series that begins in ${e.sub_ini}.` :
             `the series begins in ${e.sub_ini}.`) +
@@ -109,7 +111,7 @@ EN.anotar("LEAD", () => {
       if (v === "mes") return `From ${e.gas_est_desde} through ${e.gas_est_hasta}, a residential customer used an average of ` +
         `${n0(e.gas_mes_max_m3)} cubic meters of gas in ${mesEs(e.gas_mes_max)} and ${n0(e.gas_mes_min_m3)} in ${mesEs(e.gas_mes_min)}: ` +
         `${n1(e.gas_mes_max_m3 / e.gas_mes_min_m3)} times as much in the month of highest use.` +
-        (y ? ` Between January and ${mes(y.mes)} ${y.anio}, the average customer used ${n0(y.m3)} cubic meters, ${pct(Math.abs(y.var))} ` +
+        (y ? ` ${hasta(y.mes, y.anio)}, the average customer used ${n0(y.m3)} cubic meters, ${pct(Math.abs(y.var))} ` +
           `${masMenos(y.var)} than in the same months of ${y.anio - 1}.` : "");
       // la cifra destacada ya dice el consumo del último año: la serie empieza por cuánto cambió
       if (v === "serie") return `From ${e.gas_ini} to ${e.gas_anio}, average gas use per residential customer ${cambio((e.gas_pais / e.gas_pais_ini - 1) * 100)}. ` +
@@ -121,7 +123,7 @@ EN.anotar("LEAD", () => {
       return `In ${e.gas_anio}, a residential customer in ${nom(t[0][0])} used an average of ${n0(t[0][1])} cubic meters of natural gas, ` +
         `${n1(e.gas_veces_top)} times the national average, and one in ${nom(e.gas_bajo[0])} used ${n0(e.gas_bajo[1])}, the lowest figure. ` +
         `The five Patagonian provinces had ${pct(e.gas_pat_usuarios)} of residential customers and used ${pct(e.gas_pat_gas)} of residential gas.` +
-        (y ? ` Between January and ${mes(y.mes)} ${y.anio}, use per customer nationwide ${y.var < 0 ? "fell" : "rose"} ${pct(Math.abs(y.var))} ` +
+        (y ? ` ${hasta(y.mes, y.anio)}, use per customer nationwide ${y.var < 0 ? "fell" : "rose"} ${pct(Math.abs(y.var))} ` +
           `from the same months of ${y.anio - 1}.` : "") +
         (e.gas_chicas.length ? ` ${lista(e.gas_chicas.map(([p]) => nom(p)))} ${e.gas_chicas.length > 1 ? "are" : "is"} left out because ` +
           `${e.gas_chicas.length > 1 ? "they have" : "it has"} fewer than ${n0(e.gas_min_usuarios)} residential customers.` : "") +
@@ -166,7 +168,7 @@ EN.anotar("energia", () => {
         `${n0(e.pot_nuc_mw)}: it adds Atucha I, with 362 megawatts, which the list does not include.` : ""),
     "subsidios-nota": `Current spending on economic subsidies for energy by the national nonfinancial public sector, on a cash basis, ` +
       `according to the Monthly Revenue and Spending Report that the Secretariat of the Treasury has published since ${e.sub_ini}. It is the ` +
-      `official series as the Treasury publishes it: the site does not build its own definition of a subsidy. GDP is INDEC's, at current ` +
+      `official series as the Treasury publishes it: the site does not build its own definition of a subsidy. GDP is from INDEC (National Institute of Statistics and Censuses), at current ` +
       `prices. ${e.sub_ult} pesos use the GDP deflator, and the year-to-date comparison uses INDEC's consumer price index. The ` +
       `Congressional Budget Office tracks subsidies with a different criterion (it counts the national administration's accrued spending), ` +
       `and its figures can differ.`,
