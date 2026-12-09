@@ -47,12 +47,19 @@ const NOM = {"CABA": "Buenos Aires City", "Ciudad de Buenos Aires": "Buenos Aire
   "Noreste": "Northeast", "Noroeste": "Northwest", "Pampeana": "Pampas"};
 const nom = s => NOM[s] || String(s).replace(/^Gran /, "Greater ");
 // el nombre corto de las barras en el celular, donde el castellano no lo necesita: "Buenos Aires Province" no entra en 390 píxeles
-const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs"};
+// y los destinos de las exportaciones sin detalle (Sector externo): cortado, "No detail (statistical con…" terminaba en una palabra castellana
+const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs",
+  "No detail (statistical confidentiality)": "Confidential"};
 // las palabras fijas (la interfaz, los encabezados de "Ver tabla", los textos de las tablas y la comparación con la OCDE) están en
 // scripts/en/textos.json: 03 las escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como
 // en tr() de datina.js
 // "columnas_ficha": el nombre de una columna en la tabla de una ficha, cuando no es el de todo el sitio ("casos" son "Responses" en la rotación)
 const COL_FICHA = "__COL_FICHA__";
+// "tal_cual": las columnas de una ficha con nombres propios, que quedan como están (los legisladores, los bloques y los partidos de
+// Instituciones políticas: etapa 3)
+const TAL_CUAL = "__TAL_CUAL__";
+// las leyes y los proyectos clave de Instituciones políticas, por su clave: nombre, qué cambia y cómo terminó ("leyes" de textos.json)
+const LEYES = "__LEYES__";
 // las columnas que una tabla armada por el código ya trae en inglés (EN.colYa: la del BCRA lleva el nombre de la variable)
 const COL_YA = new Set();
 const UI = "__UI__", COL = "__COLUMNAS__", VAL = "__VALORES__", NAC = "__NACIONALIDADES__", OCDE = "__OCDE__", PAGINAS = "__PAGINAS__", DIST = "__DIST__";
@@ -78,6 +85,17 @@ const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "
 // en una oración, del primero al noveno con letras (revisión del editor del 28 de noviembre de 2026)
 const ordinalP = n => n < 10 ? ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"][n] : ordinal(n);
 // lo que ya pasó al inglés en esta página, para el control de datina.js (EN.cubierto): "TX.empleo", "CLAVE.f-empleo"...
+// las columnas con nombres propios de una ficha ("tal_cual" de textos.json), también en sus pestañas con tabla propia ("f-votaciones-espacios")
+const talCual = f => TAL_CUAL[f] || TAL_CUAL[Object.keys(TAL_CUAL).find(k => f && f.startsWith(k + "-"))] || [];
+// los valores que ya están en inglés
+const VAL_EN = new Set(Object.values(VAL));
+// los tramos de años de Instituciones políticas ("1983 a 1985, 1987 a 1991 y desde 2023"): "1983–1985, 1987–1991, since 2023"
+const TRAMO = "(?:\\d{4}(?: a \\d{4})?|desde \\d{4})", TRAMOS = new RegExp(`^${TRAMO}(?:(?:, | y )${TRAMO})*$`);
+const tramos = s => String(s).split(/, | y /).map(t => t.replace(/^desde (\d{4})$/, "since $1").replace(" a ", "–")).join(", ");
+// una lista escrita en castellano en los datos ("Buenos Aires y CABA", "Otras fuerzas e Izquierda"), con los nombres que llevan una "y" adentro
+const Y_ADENTRO = ["Cambiemos y Juntos por el Cambio", "UCR y aliados"];
+const sepY = s => { let t = String(s); Y_ADENTRO.forEach((x, i) => { t = t.split(x).join(`§${i}§`); });
+  return t.split(/, | y | e /).map(x => x.replace(/§(\d)§/g, (_, i) => Y_ADENTRO[+i])); };
 const HECHO = new Set();
 const anotarHecho = (momento, r) => { if (r && typeof r === "object") Object.keys(r).forEach(k => HECHO.add(momento + "." + k)); return r; };
 window.EN = {
@@ -87,6 +105,10 @@ window.EN = {
   // las páginas que ya están en inglés (enlaceIdioma en datina.js): las demás direcciones llevan a la castellana
   paginas: PAGINAS,
   val,
+  ley: k => LEYES[k] ?? falta("leyes", k),
+  tramos,
+  esTramo: s => TRAMOS.test(s),
+  sepY,
   nac,
   frente,
   mes: mesN,
@@ -109,10 +131,14 @@ window.EN = {
   // están, y lo demás de "valores"
   // (un "nombre" o un "territorio" que está en "valores" no es un lugar: las asignaciones familiares de la AUH, los insumos de la construcción. "aglomerados" es una lista de lugares, "clave"
   // un código, y "1S2026" un semestre, como en las series cortas: "Jan.–June 2026")
-  celda: (c, v) => /^(departamento|clave|codigo|destino|origen)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
+  celda: (c, v, ficha) => talCual(ficha).includes(c) ? (v in VAL ? VAL[v] : v) : /^(departamento|clave|codigo)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
     : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
     : /^[12]S\d{4}$/.test(v) ? `${v[0] === "1" ? "Jan.–June" : "July–Dec."} ${v.slice(2)}`
-    : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : val(v),
+    : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : v in VAL ? VAL[v]
+    // (Instituciones políticas: los tramos de años y las listas de espacios políticos y de provincias)
+    : TRAMOS.test(v) ? tramos(v) : c === "espacios" ? EN.lista(sepY(v).map(val)) : c === "provincias" ? EN.lista(sepY(v).map(nom))
+    // (un valor que el código de la página ya puso en inglés, como los espacios y las leyes de las tablas propias de Instituciones políticas)
+    : VAL_EN.has(v) ? v : val(v),
   // la comparación con la OCDE de una ficha (su botón propio) o de un indicador
   ocde: k => OCDE[k] ?? falta("ocde", k),
   // la fuerza de una correlación: la misma escala del castellano (fuerza() en datina.js, la única, que controla prueba_escala.mjs) con su palabra en inglés

@@ -4049,7 +4049,7 @@ function tablaDatos(filas, ficha = "") {
   const v0 = (r, c) => r[c] == null ? "" : typeof r[c] === "number" ? (anio(c) ? String(r[c]) : nTabla(r[c])) : Array.isArray(r[c]) ? r[c].join(", ") : typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c];
   // en inglés, los encabezados y los textos de las celdas pasan por EN.col y EN.celda (los números y los códigos quedan como están)
   // (los sí y no de una tabla, "Yes" y "No": en castellano siguen saliendo "true" y "false")
-  const v = IDIOMA === "en" ? (r, c) => typeof r[c] === "string" ? EN.celda(c, r[c]) : typeof r[c] === "boolean" ? EN.val(r[c] ? "True" : "False") : v0(r, c) : v0;
+  const v = IDIOMA === "en" ? (r, c) => typeof r[c] === "string" ? EN.celda(c, r[c], ficha) : typeof r[c] === "boolean" ? EN.val(r[c] ? "True" : "False") : v0(r, c) : v0;
   // Resaltado (etapa 16, idea de un tablero que compartió el autor): en cada columna de números, el 20% más alto en azul y negrita y lo
   // que queda debajo de la mitad en gris, para leer la tabla sin el gráfico. Se calcula sobre las filas que se ven, sin el total del país.
   // No va en las fichas de suicidio (nada que se lea como ranking), en la de votos por espacio (paso 5: cuentas de leyes y espacios de
@@ -5028,7 +5028,7 @@ document.querySelectorAll(".prov-filtro").forEach(caja => {
     if (ev.key === "ArrowUp" && i === 0) ent.focus(); else v[Math.max(0, Math.min(v.length - 1, i + (ev.key === "ArrowDown" ? 1 : -1)))].focus();
   });
 });
-/* la barra lateral de las páginas de tema (a prueba en Trabajo, rediseño de la navegación, 28 de noviembre de 2026; la escribe lateral() en
+/* la barra lateral de las páginas de tema (rediseño de la navegación, 28 de noviembre de 2026, en todos los temas desde el 8 de diciembre; la escribe lateral() en
    03). Acá: "En esta página" con las preguntas de las fichas tal como se leen (solo anclas que existen), la ficha que se está leyendo
    marcada al bajar, y el botón que la pliega, con la preferencia guardada en el navegador (clave con versión, por si cambia) */
 (() => {
@@ -5059,7 +5059,7 @@ document.querySelectorAll(".prov-filtro").forEach(caja => {
   plegar(guardada === "plegada", false);
   btn.addEventListener("click", () => plegar(btn.getAttribute("aria-expanded") === "true", true));
 })();
-/* un botón que abre un menú de la barra (el de "Las 24 jurisdicciones" en el costado de la provincia, a prueba) */
+/* un botón que abre un menú de la barra (el de "Las 24 jurisdicciones" en el costado de cada provincia) */
 document.querySelectorAll("[data-abre]").forEach(b => b.addEventListener("click", ev => { ev.stopPropagation(); document.getElementById(b.dataset.abre)?.click(); }));
 /* "Menú": una parte abierta por vez (el atributo name de details lo hace solo en los navegadores nuevos), y el buscador de arriba abre la
    lupa, el mismo buscador de la barra */

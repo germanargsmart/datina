@@ -816,6 +816,131 @@
           "Do more tourists arrive and fewer residents travel abroad when the peso is weak?"
         ]
       ]
+    },
+    "seguridad": {
+      "titulo": "Public safety",
+      "descripcion": "Public safety: How many crimes are recorded in each province, and how many people are in prison? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-delitos",
+        "f-robos",
+        "f-homicidios",
+        "f-carceles",
+        "f-sin-condena"
+      ],
+      "resumen": [
+        "seguridad"
+      ],
+      "js": [
+        "LEAD.delitos",
+        "LEAD.robos",
+        "LEAD.homicidios",
+        "LEAD.carceles",
+        "LEAD.sin-condena"
+      ],
+      "textos": [
+        [
+          "d746df0f",
+          "How many crimes are recorded in each province, and how many people are in prison?"
+        ],
+        [
+          "884074b5",
+          "How many crimes police and security forces record, and which are the most frequent. How many robberies, thefts and homicides there are in each province, and how many people are in prison. These are records of incidents that were reported or detected: crimes no one reports are not included. Homicides and robberies by department are in"
+        ],
+        [
+          "f2d83c31",
+          ". The series of deaths from homicide, traffic crashes and femicide is in"
+        ]
+      ]
+    },
+    "justicia": {
+      "titulo": "Justice",
+      "descripcion": "Justice: How many cases does the Supreme Court resolve, and how many judges, prosecutors and public defenders does each province have? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-corte-casos",
+        "f-jueces-federales",
+        "f-fiscalias-federales",
+        "f-cortes-provinciales",
+        "f-justicia-provincial"
+      ],
+      "resumen": [
+        "justicia"
+      ],
+      "js": [
+        "TX.corte-casos",
+        "TX.jueces-federales",
+        "TX.fiscalias-federales",
+        "TX.cortes-provinciales",
+        "TX.justicia-provincial"
+      ],
+      "textos": [
+        [
+          "d4e826f0",
+          "How many cases does the Supreme Court resolve, and how many judges, prosecutors and public defenders does each province have?"
+        ],
+        [
+          "5be5a1fa",
+          "The cases that reach the Supreme Court and the ones it resolves, the federal judgeships in each province and how many have a permanent judge, the federal prosecutors' and public defenders' offices, the justices of each province's high court, and the judges, prosecutors and public defenders of each provincial judiciary."
+        ]
+      ]
+    },
+    "politica": {
+      "titulo": "Political institutions",
+      "descripcion": "Political institutions: How does each province vote, and how are seats and funds divided among them? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-elecciones",
+        "f-presidentes",
+        "f-ministros",
+        "f-confianza-gobierno",
+        "f-legisladores",
+        "f-anios-congreso",
+        "f-representacion",
+        "f-congreso",
+        "f-mujeres-congreso",
+        "f-votaciones",
+        "f-voto-provincia",
+        "f-presupuesto",
+        "f-atn"
+      ],
+      "resumen": [
+        "elecciones",
+        "congreso",
+        "mujeres_congreso",
+        "anios_congreso",
+        "votaciones",
+        "presupuesto",
+        "confianza_gobierno",
+        "transferencias",
+        "presidentes",
+        "gabinetes"
+      ],
+      "js": [
+        "TX.mujeres-congreso",
+        "TX.mujeres-congreso-serie",
+        "TX.anioscong",
+        "TX.presupuesto"
+      ],
+      "textos": [
+        [
+          "6f7a3349",
+          "How does each province vote, and how are seats and funds divided among them?"
+        ],
+        [
+          "d8b634ea",
+          "How each province voted for president, where presidents and ministers were born and how much confidence the national government inspires. Who represents each province in Congress and how much its vote weighs there, how legislators vote on key laws and bills, and how much each province receives from the national government without a fixed formula. The judiciary has its own page. The colors indicate the political group, using Datina's own classification, which each chart explains."
+        ],
+        [
+          "c4f9394d",
+          "How much does the vote of a resident of each province weigh in Congress?"
+        ],
+        [
+          "b6bb5d15",
+          "Chapters"
+        ],
+        [
+          "79544b98",
+          "Chapters on this page"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -885,9 +1010,6 @@
     "CLAVE.f-mortalidad",
     "CLAVE.f-transito",
     "CLAVE.f-causas-muerte",
-    "CLAVE.f-causas-ranking",
-    "CLAVE.f-defunciones-siglo",
-    "CLAVE.f-poco-precisas",
     "CLAVE.f-cobertura",
     "CLAVE.f-dengue",
     "CLAVE.f-vacunas",
@@ -1023,13 +1145,11 @@
     "CLAVE.f-valor-kilo",
     "CLAVE.f-cuenta-corriente",
     "CLAVE.f-reservas-bcra",
-    "CLAVE.f-riesgo-pais",
     "SERIE_CIFRA.f-exporta-rubros",
     "SERIE_CIFRA.f-balanza",
     "SERIE_CIFRA.f-importaciones",
     "SERIE_CIFRA.f-cuenta-corriente",
     "SERIE_CIFRA.f-reservas-bcra",
-    "SERIE_CIFRA.f-riesgo-pais",
     "SERIE_CIFRA.f-exporta-provincias",
     "CLAVE.f-receptivo",
     "CLAVE.f-hoteles",
@@ -1041,7 +1161,36 @@
     "SERIE_CIFRA.x-turistas-doce",
     "SERIE_CIFRA.f-hoteles",
     "SERIE_CIFRA.x-hoteles-nr",
-    "SERIE_CIFRA.f-eti"
+    "SERIE_CIFRA.f-eti",
+    "CLAVE.f-delitos",
+    "CLAVE.f-robos",
+    "CLAVE.f-carceles",
+    "EXTRA.x-hurtos",
+    "INDP.f-homicidios|tasa_3",
+    "INDP.f-robos|robos",
+    "SERIE_CIFRA.f-homicidios",
+    "SERIE_CIFRA.f-robos",
+    "SERIE_CIFRA.x-hurtos",
+    "SERIE_CIFRA.f-delitos",
+    "SERIE_CIFRA.f-carceles",
+    "CLAVE.f-corte-casos",
+    "CLAVE.f-fiscalias-federales",
+    "CLAVE.f-cortes-provinciales",
+    "CLAVE.f-justicia-provincial",
+    "CLAVE.f-mujeres-congreso",
+    "EXTRA.x-balotaje",
+    "EXTRA.x-representacion",
+    "EXTRA.x-congreso",
+    "EXTRA.x-atn",
+    "EXTRA.x-presidentes",
+    "SERIE_CIFRA.x-representacion",
+    "SERIE_CIFRA.x-atn",
+    "CLAVE.f-anios-congreso",
+    "CLAVE.f-causas-ranking",
+    "CLAVE.f-defunciones-siglo",
+    "CLAVE.f-poco-precisas",
+    "CLAVE.f-riesgo-pais",
+    "SERIE_CIFRA.f-riesgo-pais"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -1120,10 +1269,6 @@
       "1fe4d946",
       "What names do parents give their babies in each province?"
     ],
-    "a-paises-ricos": [
-      "6ec9f2e9",
-      "How far has Argentina fallen behind the rich countries?"
-    ],
     "a-peso-voto": [
       "c4f9394d",
       "How much does one resident's vote weigh in Congress, province by province?"
@@ -1147,6 +1292,10 @@
     "a-viviendas-alquiler": [
       "9eb3954f",
       "Do more households rent in the provincial capitals with more apartments?"
+    ],
+    "a-paises-ricos": [
+      "6ec9f2e9",
+      "How far has Argentina fallen behind the rich countries?"
     ]
   },
   "comun_patrones": [
@@ -1408,10 +1557,13 @@
     "Ocultar el índice": "Hide the sidebar",
     "En esta página": "On this page",
     "¿Cuánto creció Vaca Muerta y cuánto le deja a Neuquén?": "How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it?",
+    "Navegación de Trabajo y economía": "Navigation for Work and the economy",
+    "Navegación de Personas y bienestar": "Navigation for People and well-being",
+    "Navegación de Estado y sociedad": "Navigation for State and society",
+    "Navegación de Territorio y recursos": "Navigation for Land and resources",
+    "Portada": "Home",
     "¿Cuánto se alejó la Argentina de los países ricos?": "How far has Argentina fallen behind the rich countries?",
     "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.": "Argentina's GDP per person compared with Western Europe's, the United States' and Australia's since 1875, the periods in which it grew faster or slower than theirs, how often it fell, which countries have overtaken it since 1950 and where it stands in Latin America and the Caribbean, based on historical estimates from the Maddison Project Database.",
-    "Navegación de Trabajo y economía": "Navigation for Work and the economy",
-    "Portada": "Home",
     "Vida y atención": "Life and health care",
     "Capítulos": "Chapters",
     "Capítulos de esta página": "Chapters on this page",
@@ -1422,16 +1574,13 @@
     "Vista": "View",
     "Según": "By",
     "Descargar tabla (CSV)": "Download table (CSV)",
-    "Avisar de un error": "Report an error",
     "Del país, por año (CSV)": "Nationwide, by year (CSV)",
     "Por aglomerado (CSV)": "By urban area (CSV)",
     "Por grupo (CSV)": "By group (CSV)",
     "Por provincia (CSV)": "By province (CSV)",
     "Total de los 31, por trimestre (CSV)": "All 31 combined, by quarter (CSV)",
     " y ": " and ",
-    " (se abre en otra pestaña)": " (opens in a new tab)",
     "Cita copiada": "Citation copied",
-    "Compartir en X": "Share on X",
     "Compartir y descargar": "Share and download",
     "Copiar cita": "Copy citation",
     "Copiar código para insertar": "Copy embed code",
@@ -1525,6 +1674,24 @@
     "Comparar con": "Compare with",
     "Reservas por mes (CSV)": "Reserves by month (CSV)",
     "Qué las movió, por año (CSV)": "What moved them, by year (CSV)",
+    "Cargo": "Position",
+    "selector:Elección": "Election",
+    "Mes a mes (CSV)": "Month by month (CSV)",
+    "Por gobierno (CSV)": "By government (CSV)",
+    "Elecciones (CSV)": "Elections (CSV)",
+    "Provincia": "Province",
+    "Cámara": "Chamber",
+    "Por período (CSV)": "By legislative period (CSV)",
+    "Qué leyes se muestran": "Which laws and bills are shown",
+    "Ley o proyecto": "Law or bill",
+    "Transferencias": "Transfers",
+    "Gobierno": "Government",
+    "Año": "Year",
+    "Total por año, en miles de millones de pesos (CSV)": "Total by year, billions of pesos (CSV)",
+    "Por provincia, en millones de pesos (CSV)": "By province, millions of pesos (CSV)",
+    "Avisar de un error": "Report an error",
+    " (se abre en otra pestaña)": " (opens in a new tab)",
+    "Compartir en X": "Share on X",
     "Sexo": "Sex",
     "Edad": "Age",
     "Cifras de la bibliografía (CSV)": "Figures from the literature (CSV)",
@@ -2090,13 +2257,13 @@
     "complejo": "Export complex",
     "variacion": "Change from a year earlier (%)",
     "nivel": "Level",
-    "destino": "Destination code",
+    "destino": "Destination",
     "destino_nombre": "Destination",
     "millones_usd_anterior": "Same period a year earlier (millions of dollars)",
     "moa": "Manufactures of agricultural origin (millions of dollars)",
     "moi": "Manufactures of industrial origin (millions of dollars)",
     "combustibles": "Fuels (millions of dollars)",
-    "origen": "Origin code",
+    "origen": "Origin",
     "origen_nombre": "Origin",
     "intermedios": "Intermediate goods (millions of dollars)",
     "piezas": "Parts and accessories (millions of dollars)",
@@ -2122,8 +2289,142 @@
     "turistas": "Tourists",
     "no_residentes": "Nonresidents",
     "residentes": "Residents",
+    "condenados": "Convicted",
+    "pct_condenados": "Convicted (%)",
+    "pct_sin_condena": "Not convicted (%)",
+    "delito": "Crime",
+    "hechos": "Incidents",
+    "victimas_3": "Victims in the three years",
+    "tasa_3": "Victims per 100,000 residents a year, three-year average",
+    "victimas": "Victims in the latest year",
+    "robos": "Robberies per 100,000 residents",
+    "robos_ant": "Robberies per 100,000 residents, previous year",
+    "hurtos": "Thefts per 100,000 residents",
+    "hurtos_ant": "Thefts per 100,000 residents, previous year",
+    "ingresados": "Cases received",
+    "resueltos": "Cases resolved",
+    "fallos": "Rulings",
+    "acuerdos": "Sessions",
+    "ingresados_previsional_pct": "Social security cases (% of cases received)",
+    "fiscalias": "Prosecutors' offices",
+    "fiscalias_cargos": "Prosecutor positions",
+    "fiscalias_cargos_sin_titular": "Prosecutor positions without a permanent holder",
+    "defensorias": "Public defenders' offices",
+    "defensorias_cargos": "Public defender positions",
+    "defensorias_cargos_sin_titular": "Public defender positions without a permanent holder",
+    "fiscalias_cada_100mil": "Prosecutors' offices per 100,000 residents",
+    "defensorias_cada_100mil": "Public defenders' offices per 100,000 residents",
+    "titular": "With a permanent judge",
+    "subrogante": "Without a permanent judge, with a substitute",
+    "sin_cubrir": "Without a permanent judge or substitute",
+    "organos": "Courts in operation",
+    "juzgados": "First-instance courts",
+    "camaras": "Appeals courts",
+    "tribunales_orales": "Oral criminal courts",
+    "cargos_sin_funcionar": "Judgeships in courts not yet in operation",
+    "cargos_cada_100mil": "Judgeships per 100,000 residents",
+    "pct_sin_titular": "Without a permanent judge (%)",
+    "tribunal": "High court",
+    "miembros_ley": "Seats set by law",
+    "ministros": "Ministers",
+    "ministros_anio": "Year of the justices figure",
+    "magistratura": "Judges",
+    "magistratura_anio": "Year of the judges figure",
+    "fiscales": "Prosecutors",
+    "fiscales_anio": "Year of the prosecutors figure",
+    "defensores": "Public defenders",
+    "defensores_anio": "Year of the public defenders figure",
+    "ministerio_publico_unico": "Prosecutors and public defenders in a single office",
+    "magistratura_cada_100mil": "Judges per 100,000 residents",
+    "fiscales_cada_100mil": "Prosecutors per 100,000 residents",
+    "defensores_cada_100mil": "Public defenders per 100,000 residents",
+    "anios_total": "Total years",
+    "anios_diputados": "Years in the Chamber of Deputies",
+    "anios_senado": "Years in the Senate",
+    "sigue": "Still in office",
+    "periodos_diputados": "Years in the Chamber of Deputies, by stretch",
+    "periodos_senado": "Years in the Senate, by stretch",
+    "espacios": "Political groups",
+    "desde": "From",
+    "hasta": "To",
+    "presidente": "President",
+    "apoyo": "Votes with the governing bloc, %",
+    "votos": "Votes",
+    "atn_hab": "ATN per resident, pesos",
+    "otras_hab": "Other non-automatic transfers per resident, pesos",
+    "icg": "Government Confidence Index",
+    "cambio_de_gobierno": "Change of government",
+    "eleccion": "Election",
+    "gobierno": "Government",
+    "candidatura_gobierno": "Government's candidacy",
+    "fuerza": "Coalition",
+    "voto_gobierno_pct": "Vote for the government's candidacy, %",
+    "salio_primero": "Came first",
+    "mes_indice": "Month of the index",
+    "primeros_12": "First 12 months",
+    "minimo": "Low",
+    "maximo": "High",
+    "camara": "Chamber",
+    "Peronismo": "Peronism",
+    "UCR y aliados": "UCR and allies",
+    "PRO": "PRO",
+    "Cambiemos y Juntos por el Cambio": "Cambiemos and Juntos por el Cambio",
+    "La Libertad Avanza": "La Libertad Avanza",
+    "Izquierda": "Left",
+    "Fuerzas provinciales": "Provincial parties",
+    "Otras fuerzas": "Other parties",
+    "candidato": "Candidate",
+    "periodo_inicio": "Start of term",
+    "bloque": "Bloc",
+    "espacio": "Political group",
+    "reemplaza_a": "Replaces",
+    "ministerio": "Ministry",
+    "inicio": "Start",
+    "fin": "End",
+    "partido": "Party",
+    "lugar_nacimiento": "Birthplace",
+    "bancas_diputados": "Seats in the Chamber of Deputies",
+    "bancas_senado": "Seats in the Senate",
+    "mujeres_diputados": "Women deputies",
+    "mujeres_senado": "Women senators",
+    "pct_mujeres_diputados": "Women deputies, %",
+    "pct_mujeres_senado": "Women senators, %",
+    "sin_determinar_diputados": "Deputies whose sex could not be determined",
+    "sin_determinar_senado": "Senators whose sex could not be determined",
+    "interino": "Interim",
+    "dias": "Days in office",
+    "ejercicio": "Budget year",
+    "bloque_oficialista": "Governing bloc",
+    "a_favor": "In favor",
+    "en_contra": "Against",
+    "abstenciones": "Abstentions",
+    "ausentes": "Absent",
+    "fuera": "Legislators outside the governing bloc",
+    "fuera_a_favor": "Outside the governing bloc: in favor, %",
+    "fuera_en_contra": "Outside the governing bloc: against, %",
+    "fuera_abstencion": "Outside the governing bloc: abstention, %",
+    "fuera_ausente": "Outside the governing bloc: absent, %",
+    "apoyo_oficialismo": "Governing bloc in favor, %",
+    "acta": "Record number",
+    "aprobado": "Passed",
+    "diputados": "Deputies",
+    "hab_por_diputado": "Residents per deputy",
+    "hab_por_senador": "Residents per senator",
+    "peso_voto": "Weight in Congress",
+    "atn": "ATN",
+    "ley": "Law",
+    "ley_hab": "Set by law or court ruling, per resident, pesos",
+    "atn_indice": "ATN per resident, index (national average = 100)",
+    "otras_indice": "Other non-automatic transfers per resident, index (national average = 100)",
+    "pob": "Population",
+    "provincias_atn": "Provinces that received ATN",
+    "legislador": "Legislator",
+    "voto": "Vote",
+    "pct_presidente": "Vote for the president, %",
+    "pct_coincide": "Votes that matched the governing bloc, %",
+    "leyes": "Laws and bills",
+    "cámara": "Chamber",
     "spread_pb": "Country risk (basis points)",
-    "dias": "Days with data",
     "fuente": "Source",
     "puesto": "Rank",
     "causa": "Cause",
@@ -2276,7 +2577,321 @@
     },
     "f-complejos": {
       "grupo": "Sector"
+    },
+    "f-delitos": {
+      "tasa": "Per 100,000 residents",
+      "pct": "Share of recorded crimes (%)"
+    },
+    "f-carceles": {
+      "tasa": "Per 100,000 residents",
+      "personas": "People deprived of liberty"
+    },
+    "f-sin-condena": {
+      "tasa": "Per 100,000 residents",
+      "personas": "People deprived of liberty"
+    },
+    "f-homicidios": {
+      "tasa": "Victims per 100,000 residents in the latest year",
+      "pct_varones": "Men (% of victims)"
+    },
+    "f-jueces-federales": {
+      "cargos": "Judgeships"
+    },
+    "f-cortes-provinciales": {
+      "ministros": "Sitting justices"
+    },
+    "f-justicia-provincial": {
+      "ministros": "Sitting high court justices"
+    },
+    "f-anios-congreso": {
+      "desde": "First year"
+    },
+    "f-atn": {
+      "atn": "ATN, millions of pesos",
+      "otras": "Other non-automatic transfers, millions of pesos",
+      "ley": "Set by law or court ruling, millions of pesos"
+    },
+    "f-votaciones": {
+      "ley": "Law or bill"
+    },
+    "f-riesgo-pais": {
+      "dias": "Days with data"
     }
+  },
+  "tal_cual": {
+    "_": "Las columnas de una ficha con nombres propios (personas, partidos, bloques, lugares), que en \"Ver tabla\" quedan como están.",
+    "f-confianza-gobierno": [
+      "presidente",
+      "gobierno",
+      "candidatura_gobierno",
+      "fuerza"
+    ],
+    "f-elecciones": [
+      "candidato"
+    ],
+    "f-legisladores": [
+      "legislador",
+      "bloque",
+      "reemplaza_a"
+    ],
+    "f-ministros": [
+      "presidente",
+      "partido",
+      "lugar_nacimiento"
+    ],
+    "f-presidentes": [
+      "partido",
+      "lugar_nacimiento"
+    ],
+    "f-presupuesto": [
+      "presidente",
+      "bloque_oficialista"
+    ],
+    "f-votaciones": [
+      "legislador",
+      "bloque"
+    ],
+    "f-voto-provincia": [
+      "presidente"
+    ],
+    "f-apoyo": [
+      "presidente"
+    ]
+  },
+  "leyes": {
+    "_": "Las leyes y los proyectos clave de Instituciones políticas (resumen.votaciones.leyes): el nombre, qué cambia y cómo terminó, con la huella del castellano (nombre|que|desenlace). Decisión del autor del 1 de diciembre de 2026: van enteros en inglés.",
+    "magistratura-2006": [
+      "a8dea72a",
+      {
+        "nombre": "Reform of the Council of the Judiciary",
+        "que": "Cut the members of the Council of the Judiciary, the body that selects judges and can bring charges to remove them, from 20 to 13, and changed the weight of each sector on it.",
+        "desenlace": "Law 26,080. In 2021, the Supreme Court declared that composition unconstitutional."
+      }
+    ],
+    "superpoderes-2006": [
+      "74734598",
+      {
+        "nombre": "Budget reallocations by the Cabinet Chief",
+        "que": "Permanently allowed the Cabinet Chief to reallocate items in the budget approved by Congress, without changing the total.",
+        "desenlace": "Law 26,124. In 2016, another law capped those reallocations."
+      }
+    ],
+    "educacion-2006": [
+      "6eed6861",
+      {
+        "nombre": "National Education Law",
+        "que": "Replaced the 1993 Federal Education Law, returned to organizing schooling into primary and secondary school, and extended compulsory schooling from kindergarten at age 5 through the end of secondary school.",
+        "desenlace": "Law 26,206."
+      }
+    ],
+    "bosques-2007": [
+      "97435f98",
+      {
+        "nombre": "Native Forests Law",
+        "que": "Set minimum standards to protect native forests: each province has to divide its forests into zones according to how much they can be used and, until it does, cannot authorize new clearing.",
+        "desenlace": "Law 26,331. The Chamber of Deputies approved it in March 2007, the Senate amended it, and in November the Chamber of Deputies accepted the changes, in the vote shown."
+      }
+    ],
+    "retenciones-2008": [
+      "10234997",
+      {
+        "nombre": "Sliding export duties on farm products (Resolution 125)",
+        "que": "Would have ratified export duties on soybeans, wheat, corn and sunflower that rose and fell with international prices.",
+        "desenlace": "The Chamber of Deputies approved it, and the Senate rejected it with the vice president's tie-breaking vote."
+      }
+    ],
+    "afjp-2008": [
+      "c0d7079e",
+      {
+        "nombre": "End of the AFJPs",
+        "que": "Eliminated the private individual-account pension system and transferred the contributions and funds of the AFJPs, the private pension fund managers, to the public pay-as-you-go system.",
+        "desenlace": "Law 26,425."
+      }
+    ],
+    "medios-2009": [
+      "6307f56d",
+      {
+        "nombre": "Audiovisual communication services",
+        "que": "Replaced the 1980 broadcasting law, limited the number of licenses per company and reserved part of the spectrum for nonprofit organizations.",
+        "desenlace": "Law 26,522."
+      }
+    ],
+    "matrimonio-2010": [
+      "21cdcf7c",
+      {
+        "nombre": "Same-sex marriage",
+        "que": "Allowed marriage between people of the same sex, with the same rights as all other marriages.",
+        "desenlace": "Law 26,618."
+      }
+    ],
+    "ypf-2012": [
+      "9f21d42c",
+      {
+        "nombre": "Expropriation of YPF",
+        "que": "Declared the 51% of YPF shares held by Repsol to be of public interest and subject to expropriation.",
+        "desenlace": "Law 26,741."
+      }
+    ],
+    "iran-2013": [
+      "e7b47024",
+      {
+        "nombre": "Memorandum with Iran",
+        "que": "Approved an agreement with Iran for a commission of jurists to review the case of the bombing of the AMIA, a Jewish community center in Buenos Aires, and question the accused in Tehran.",
+        "desenlace": "Law 26,843."
+      }
+    ],
+    "holdouts-2016": [
+      "043ec1ea",
+      {
+        "nombre": "Payment to bondholders outside the swaps (holdouts)",
+        "que": "Authorized payment to the creditors who had not joined the 2005 and 2010 debt swaps and repealed the laws that prevented it.",
+        "desenlace": "Law 27,249."
+      }
+    ],
+    "previsional-2017": [
+      "e7dafc05",
+      {
+        "nombre": "Pension reform",
+        "que": "Changed the formula for adjusting pensions and family allowances to one that combined inflation and registered wages.",
+        "desenlace": "Law 27,426."
+      }
+    ],
+    "ive-2018": [
+      "ec8a80f1",
+      {
+        "nombre": "Voluntary termination of pregnancy (2018)",
+        "que": "Would have legalized abortion at the request of the pregnant person up to week 14.",
+        "desenlace": "The Chamber of Deputies approved it, and the Senate rejected it."
+      }
+    ],
+    "solidaridad-2019": [
+      "24818bf8",
+      {
+        "nombre": "Social Solidarity Law",
+        "que": "Declared a public emergency, suspended the pension adjustment formula, raised export duties and created the PAIS tax on dollar purchases.",
+        "desenlace": "Law 27,541."
+      }
+    ],
+    "aporte-2020": [
+      "abca1e71",
+      {
+        "nombre": "One-time levy on large fortunes",
+        "que": "Created a one-time levy on the largest personal fortunes to pay for pandemic spending.",
+        "desenlace": "Law 27,605."
+      }
+    ],
+    "movilidad-2020": [
+      "7c4ea4df",
+      {
+        "nombre": "Pension adjustment formula (2020)",
+        "que": "Replaced the 2017 formula with one that combines the revenue of ANSES, the national social security agency, and wages.",
+        "desenlace": "Law 27,609."
+      }
+    ],
+    "ive-2020": [
+      "46a555c9",
+      {
+        "nombre": "Voluntary termination of pregnancy (2020)",
+        "que": "Legalized abortion at the request of the pregnant person up to week 14.",
+        "desenlace": "Law 27,610."
+      }
+    ],
+    "fmi-2022": [
+      "3a46cbff",
+      {
+        "nombre": "Agreement with the IMF",
+        "que": "Approved the extended fund facility program with the International Monetary Fund (IMF) to refinance the loan it had granted in 2018.",
+        "desenlace": "Law 27,668."
+      }
+    ],
+    "ganancias-2023": [
+      "9c454e77",
+      {
+        "nombre": "Changes to the income tax",
+        "que": "Stopped charging income tax to most wage earners and retirees, and created a tax on the highest incomes.",
+        "desenlace": "Law 27,725."
+      }
+    ],
+    "bases-2024": [
+      "ca7aa406",
+      {
+        "nombre": "Bases Law",
+        "que": "Delegated powers to the executive branch, allowed privatizations, created an incentive regime for large investments (RIGI) and changed labor rules.",
+        "desenlace": "Law 27,742. In the Senate there was a tie, and the vice president broke it."
+      }
+    ],
+    "paquete-2024": [
+      "f1158e9e",
+      {
+        "nombre": "Tax package",
+        "que": "Reinstated income tax on the highest salaries, lowered the personal assets tax and opened a tax amnesty for undeclared assets.",
+        "desenlace": "Law 27,743."
+      }
+    ],
+    "movilidad-2024": [
+      "9fc06e8d",
+      {
+        "nombre": "Pension adjustment (2024)",
+        "que": "Would have adjusted pensions for inflation and added a catch-up increase for the drop in early 2024.",
+        "desenlace": "Vetoed by the executive branch. The Chamber of Deputies did not reach the two-thirds needed to override the veto."
+      }
+    ],
+    "universidades-2024": [
+      "48d631f9",
+      {
+        "nombre": "University funding",
+        "que": "Would have adjusted the funds of national universities and the salaries of faculty and staff for inflation.",
+        "desenlace": "Vetoed by the executive branch. The Chamber of Deputies did not reach the two-thirds needed to override the veto."
+      }
+    ],
+    "fichalimpia-2025": [
+      "8b0fe611",
+      {
+        "nombre": "Clean record (Ficha limpia)",
+        "que": "Would have barred anyone with a corruption conviction upheld on appeal from running for office.",
+        "desenlace": "The Chamber of Deputies approved it, and the Senate rejected it."
+      }
+    ],
+    "discapacidad-2025": [
+      "f90eb67c",
+      {
+        "nombre": "Disability emergency",
+        "que": "Declared an emergency in disability services and updated payments to service providers and non-contributory pensions.",
+        "desenlace": "Law 27,793. It was vetoed, and Congress overrode the veto with a two-thirds vote."
+      }
+    ],
+    "presupuesto-2026": [
+      "346f5cfa",
+      {
+        "nombre": "2026 budget",
+        "que": "Approved the national administration's spending and revenue for 2026.",
+        "desenlace": "Passed in December 2025."
+      }
+    ],
+    "penal-juvenil-2026": [
+      "fcdfe150",
+      {
+        "nombre": "Juvenile justice system",
+        "que": "Created a criminal justice system for adolescents and lowered the age at which a person can be charged with a crime from 16 to 14.",
+        "desenlace": "Passed in February 2026."
+      }
+    ],
+    "laboral-2026": [
+      "a6d26331",
+      {
+        "nombre": "Labor reform",
+        "que": "Changed rules on contracts, severance pay, working hours, vacations and collective bargaining agreements.",
+        "desenlace": "Passed in February 2026."
+      }
+    ],
+    "glaciares-2026": [
+      "55c05283",
+      {
+        "nombre": "Changes to the glacier law",
+        "que": "Gave the provinces more say in defining which glaciers and periglacial areas remain protected and which can be opened to activities such as mining.",
+        "desenlace": "Passed in April 2026."
+      }
+    ]
   },
   "columnas_patrones": [
     [
@@ -3062,6 +3677,169 @@
     "otro": "Other",
     "pais": "Country",
     "sin_pais": "No country reported",
+    "Abusos sexuales con acceso carnal": "Sexual assault with penetration",
+    "Amenazas": "Threats",
+    "Delitos contra el estado civil": "Crimes against civil status",
+    "Delitos contra el honor": "Crimes against honor",
+    "Delitos contra el orden económico y financiero": "Crimes against the economic and financial order",
+    "Delitos contra el orden público": "Crimes against public order",
+    "Delitos contra la administración pública": "Crimes against public administration",
+    "Delitos contra la fe pública": "Crimes against public trust (forgery and counterfeiting)",
+    "Delitos contra la seguridad de la nación": "Crimes against national security",
+    "Delitos contra la seguridad pública": "Crimes against public safety",
+    "Delitos contra los poderes públicos": "Crimes against the branches of government",
+    "Delitos de otras leyes especiales": "Crimes under other special laws",
+    "Homicidios culposos por otros hechos": "Negligent homicides in other incidents",
+    "Homicidios dolosos": "Intentional homicides",
+    "Hurtos": "Thefts",
+    "Infracciones a la ley de estupefacientes": "Drug law violations",
+    "Lesiones culposas en siniestros viales": "Negligent injuries in traffic crashes",
+    "Lesiones culposas por otros hechos": "Negligent injuries in other incidents",
+    "Lesiones dolosas": "Intentional injuries",
+    "Muertes en siniestros viales": "Traffic deaths",
+    "Otros delitos contra la integridad sexual": "Other sexual offenses",
+    "Otros delitos contra la libertad": "Other crimes against liberty",
+    "Otros delitos contra la propiedad": "Other crimes against property",
+    "Otros delitos contra las personas": "Other crimes against persons",
+    "Robos": "Robberies",
+    "Robos agravados por lesiones o muertes": "Aggravated robberies resulting in injury or death",
+    "Tentativas de homicidio doloso": "Attempted intentional homicides",
+    "Tentativas de hurto": "Attempted thefts",
+    "Tentativas de robo": "Attempted robberies",
+    "Tentativas de robos agravados": "Attempted aggravated robberies",
+    "Corte Suprema de Justicia": "Supreme Court of Justice",
+    "Corte de Justicia": "Court of Justice",
+    "Superior Tribunal de Justicia": "Superior Tribunal of Justice",
+    "Suprema Corte de Justicia": "Supreme Court of Justice",
+    "Tribunal Superior de Justicia": "Superior Court of Justice",
+    "Jefatura de Gabinete de Ministros": "Cabinet Chief's Office",
+    "Jefatura de Ministros": "Office of the Chief of Ministers",
+    "Ministerio de Agricultura, Ganadería y Pesca": "Ministry of Agriculture, Livestock and Fisheries",
+    "Ministerio de Agricultura, Ganadería, Pesca y Alimentación": "Ministry of Agriculture, Livestock, Fisheries and Food",
+    "Ministerio de Ambiente y Desarrollo Sostenible": "Ministry of Environment and Sustainable Development",
+    "Ministerio de Ambiente y Desarrollo Sustentable": "Ministry of Environment and Sustainable Development",
+    "Ministerio de Capital Humano": "Ministry of Human Capital",
+    "Ministerio de Ciencia, Tecnología e Innovación": "Ministry of Science, Technology and Innovation",
+    "Ministerio de Ciencia, Tecnología e Innovación Productiva": "Ministry of Science, Technology and Productive Innovation",
+    "Ministerio de Comunicaciones": "Ministry of Communications",
+    "Ministerio de Cultura": "Ministry of Culture",
+    "Ministerio de Defensa": "Ministry of Defense",
+    "Ministerio de Desarrollo Productivo": "Ministry of Productive Development",
+    "Ministerio de Desarrollo Social": "Ministry of Social Development",
+    "Ministerio de Desarrollo Territorial y Hábitat": "Ministry of Territorial Development and Habitat",
+    "Ministerio de Desregulación y Transformación del Estado": "Ministry of Deregulation and State Transformation",
+    "Ministerio de Economía": "Ministry of Economy",
+    "Ministerio de Economía y Finanzas Públicas": "Ministry of Economy and Public Finance",
+    "Ministerio de Economía y Producción": "Ministry of Economy and Production",
+    "Ministerio de Economía, Desarrollo Social, Trabajo y Salud": "Ministry of Economy, Social Development, Labor and Health",
+    "Ministerio de Economía, Obras y Servicios Públicos": "Ministry of Economy, Public Works and Services",
+    "Ministerio de Educación": "Ministry of Education",
+    "Ministerio de Educación y Justicia": "Ministry of Education and Justice",
+    "Ministerio de Educación, Ciencia y Tecnología": "Ministry of Education, Science and Technology",
+    "Ministerio de Educación, Cultura, Ciencia y Tecnología": "Ministry of Education, Culture, Science and Technology",
+    "Ministerio de Energía": "Ministry of Energy",
+    "Ministerio de Finanzas": "Ministry of Finance",
+    "Ministerio de Hacienda": "Ministry of the Treasury",
+    "Ministerio de Industria": "Ministry of Industry",
+    "Ministerio de Infraestructura (disuelto)": "Ministry of Infrastructure (dissolved)",
+    "Ministerio de Infraestructura y Vivienda": "Ministry of Infrastructure and Housing",
+    "Ministerio de Justicia": "Ministry of Justice",
+    "Ministerio de Justicia y Derechos Humanos": "Ministry of Justice and Human Rights",
+    "Ministerio de Justicia, Seguridad y Derechos Humanos": "Ministry of Justice, Security and Human Rights",
+    "Ministerio de Modernización": "Ministry of Modernization",
+    "Ministerio de Obras Públicas": "Ministry of Public Works",
+    "Ministerio de Obras y Servicios Públicos": "Ministry of Public Works and Services",
+    "Ministerio de Planificación Federal, Inversión Pública y Servicios": "Ministry of Federal Planning, Public Investment and Services",
+    "Ministerio de Producción": "Ministry of Production",
+    "Ministerio de Producción y Trabajo": "Ministry of Production and Labor",
+    "Ministerio de Relaciones Exteriores y Culto": "Ministry of Foreign Affairs and Worship",
+    "Ministerio de Relaciones Exteriores, Comercio Internacional y Culto": "Ministry of Foreign Affairs, International Trade and Worship",
+    "Ministerio de Salud": "Ministry of Health",
+    "Ministerio de Salud y Acción Social": "Ministry of Health and Social Action",
+    "Ministerio de Salud y Ambiente": "Ministry of Health and Environment",
+    "Ministerio de Salud y Desarrollo Social": "Ministry of Health and Social Development",
+    "Ministerio de Seguridad": "Ministry of Security",
+    "Ministerio de Seguridad Nacional": "Ministry of National Security",
+    "Ministerio de Seguridad Social": "Ministry of Social Security",
+    "Ministerio de Trabajo": "Ministry of Labor",
+    "Ministerio de Trabajo, Empleo y Formación de Recursos Humanos": "Ministry of Labor, Employment and Human Resources Training",
+    "Ministerio de Trabajo, Empleo y Seguridad Social": "Ministry of Labor, Employment and Social Security",
+    "Ministerio de Transporte": "Ministry of Transportation",
+    "Ministerio de Turismo": "Ministry of Tourism",
+    "Ministerio de Turismo y Deportes": "Ministry of Tourism and Sports",
+    "Ministerio de Turismo, Cultura y Deportes": "Ministry of Tourism, Culture and Sports",
+    "Ministerio de las Mujeres, Géneros y Diversidad": "Ministry of Women, Genders and Diversity",
+    "Ministerio del Interior": "Ministry of the Interior",
+    "Ministerio del Interior (disuelto)": "Ministry of the Interior (dissolved)",
+    "Ministerio del Interior y Justicia": "Ministry of the Interior and Justice",
+    "Ministerio del Interior y Transporte": "Ministry of the Interior and Transportation",
+    "Ministerio del Interior y de Justicia": "Ministry of the Interior and Justice",
+    "Ministerio del Interior, Obras Públicas y Vivienda": "Ministry of the Interior, Public Works and Housing",
+    "Secretaría de Justicia y Asuntos Legislativos (rango de ministro)": "Secretariat of Justice and Legislative Affairs (ministerial rank)",
+    "Ciudad de Buenos Aires": "Buenos Aires City",
+    "Conurbano": "Greater Buenos Aires suburbs",
+    "Otras provincias": "Other provinces",
+    "Otro país": "Another country",
+    "Resto de Buenos Aires": "Rest of Buenos Aires Province",
+    "Sin dato": "No data",
+    "Abstención": "Abstention",
+    "Afirmativo": "In favor",
+    "Ausente": "Absent",
+    "Negativo": "Against",
+    "Diputados": "Chamber of Deputies",
+    "Senado": "Senate",
+    "PASO": "PASO primaries",
+    "Primera vuelta": "First round",
+    "2011-paso": "2011, PASO primaries",
+    "2015-paso": "2015, PASO primaries",
+    "2019-paso": "2019, PASO primaries",
+    "2023-paso": "2023, PASO primaries",
+    "Peronismo": "Peronism",
+    "UCR y aliados": "UCR and allies",
+    "PRO": "PRO",
+    "Cambiemos y Juntos por el Cambio": "Cambiemos and Juntos por el Cambio",
+    "La Libertad Avanza": "La Libertad Avanza",
+    "Izquierda": "Left",
+    "Fuerzas provinciales": "Provincial parties",
+    "Otras fuerzas": "Other parties",
+    "sin fecha": "no date",
+    "Otras": "Others",
+    "Independiente": "Independent",
+    "Militar": "Military",
+    "Kolina (desde 2010)": "Kolina (since 2010)",
+    "Unión Cívica Radical (En apoyo por crisis nacional)": "Unión Cívica Radical (in support during the national crisis)",
+    "Buenos Aires (nacido en la ESMA)": "Buenos Aires (born at the ESMA, the Navy School of Mechanics)",
+    "Base Naval Puerto Belgrano": "Puerto Belgrano Naval Base",
+    "París": "Paris",
+    "Reforma del Consejo de la Magistratura": "Reform of the Council of the Judiciary",
+    "Reasignación de partidas por el jefe de Gabinete": "Budget reallocations by the Cabinet Chief",
+    "Ley de Educación Nacional": "National Education Law",
+    "Ley de Bosques Nativos": "Native Forests Law",
+    "Retenciones móviles al agro (resolución 125)": "Sliding export duties on farm products (Resolution 125)",
+    "Fin de las AFJP": "End of the AFJPs",
+    "Servicios de comunicación audiovisual": "Audiovisual communication services",
+    "Matrimonio igualitario": "Same-sex marriage",
+    "Expropiación de YPF": "Expropriation of YPF",
+    "Memorándum con Irán": "Memorandum with Iran",
+    "Pago a los bonistas fuera de los canjes (holdouts)": "Payment to bondholders outside the swaps (holdouts)",
+    "Reforma previsional": "Pension reform",
+    "Interrupción voluntaria del embarazo (2018)": "Voluntary termination of pregnancy (2018)",
+    "Ley de Solidaridad Social": "Social Solidarity Law",
+    "Aporte extraordinario sobre los grandes patrimonios": "One-time levy on large fortunes",
+    "Fórmula de movilidad jubilatoria (2020)": "Pension adjustment formula (2020)",
+    "Interrupción voluntaria del embarazo (2020)": "Voluntary termination of pregnancy (2020)",
+    "Acuerdo con el FMI": "Agreement with the IMF",
+    "Cambios en el impuesto a las Ganancias": "Changes to the income tax",
+    "Ley Bases": "Bases Law",
+    "Paquete fiscal": "Tax package",
+    "Movilidad jubilatoria (2024)": "Pension adjustment (2024)",
+    "Financiamiento universitario": "University funding",
+    "Ficha limpia": "Clean record (Ficha limpia)",
+    "Emergencia en discapacidad": "Disability emergency",
+    "Presupuesto 2026": "2026 budget",
+    "Régimen penal juvenil": "Juvenile justice system",
+    "Reforma laboral": "Labor reform",
+    "Cambios en la ley de glaciares": "Changes to the glacier law",
     "BCRP": "Central Reserve Bank of Peru",
     "ArgentinaDatos": "ArgentinaDatos",
     "Todos": "All",
@@ -5494,6 +6272,544 @@
         "Source: INDEC (National Institute of Statistics and Censuses) and Secretariat of Tourism and Environment, International Tourism Survey"
       ]
     },
+    "f-delitos": {
+      "h2": [
+        "a2e2b80b",
+        "How many crimes are recorded nationwide, and of what type?"
+      ],
+      "sub": [
+        "98dadd72",
+        "Crimes recorded nationwide per 100,000 residents, by type, {{seguridad.anio_ini}} through {{seguridad.anio}}"
+      ],
+      "m.tipo": [
+        "75337501",
+        "By type"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "30a33b39",
+        "Source: National Criminal Information System (SNIC), Ministry of National Security"
+      ]
+    },
+    "f-robos": {
+      "h2": [
+        "7cd01f99",
+        "How many robberies and thefts are recorded in each province?"
+      ],
+      "sub": [
+        "f4ec6689",
+        "Robberies and thefts recorded per 100,000 residents by province, {{seguridad.anio_ini}} through {{seguridad.anio}}"
+      ],
+      "m.robos": [
+        "683007fa",
+        "Robbery"
+      ],
+      "m.hurtos": [
+        "62705a5d",
+        "Theft"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "30a33b39",
+        "Source: National Criminal Information System (SNIC), Ministry of National Security"
+      ]
+    },
+    "f-homicidios": {
+      "h2": [
+        "04dbd946",
+        "How many homicide victims are there in each province?"
+      ],
+      "sub": [
+        "531bcbcb",
+        "Victims of intentional homicide per 100,000 residents a year: by province, average for {{seguridad.hom3_desde}} through {{seguridad.anio}}, and nationwide, {{seguridad.anio_ini}} through {{seguridad.anio}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "90b43b9c",
+        "Sources: National Criminal Information System (SNIC), Ministry of National Security, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-carceles": {
+      "h2": [
+        "a2b32ee8",
+        "How many people are in prison nationwide and in each province?"
+      ],
+      "sub": [
+        "dacf71b5",
+        "People deprived of liberty in prisons per 100,000 residents, as of December 31 of each year, {{seguridad.sn_ini}} through {{seguridad.sn_anio}}"
+      ],
+      "m.serie": [
+        "6ffd849e",
+        "Nationwide"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "fuente": [
+        "ffb8f737",
+        "Sources: National Statistics System on the Execution of Sentences (SNEEP), Ministry of Justice, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-sin-condena": {
+      "h2": [
+        "0b5bba8c",
+        "What share of people in prison have not been convicted?"
+      ],
+      "sub": [
+        "620fe624",
+        "People deprived of liberty without a conviction, as a % of the total in each prison service, as of December 31 of each year, {{seguridad.sn_ini}} through {{seguridad.sn_anio}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "6ffd849e",
+        "Nationwide"
+      ],
+      "fuente": [
+        "41ddd431",
+        "Source: National Statistics System on the Execution of Sentences (SNEEP), Ministry of Justice"
+      ]
+    },
+    "f-corte-casos": {
+      "h2": [
+        "fc719212",
+        "How many cases reach the Supreme Court, and how many does it resolve?"
+      ],
+      "sub": [
+        "f7d5b81c",
+        "Cases that reached the Supreme Court of Justice of the Nation and cases it resolved, by year, {{justicia.corte.desde}} through {{justicia.corte.hasta}}"
+      ],
+      "fuente": [
+        "993ae796",
+        "Source: Supreme Court of Justice of the Nation, Statistics Office, Statistical Yearbook"
+      ]
+    },
+    "f-jueces-federales": {
+      "h2": [
+        "c1702605",
+        "How many federal judgeships are there in each province, and how many have a permanent judge?"
+      ],
+      "sub": [
+        "ae731a50",
+        "Federal court judgeships by province, with and without a permanent judge, {{justicia.federal.fecha|per}}"
+      ],
+      "m.cargos": [
+        "46a9c723",
+        "Judgeships"
+      ],
+      "m.cargos_cada_100mil": [
+        "9bb2e341",
+        "Per 100,000 residents"
+      ],
+      "fuente": [
+        "b2039dd5",
+        "Sources: Ministry of Justice, roster of judges of the federal courts and the National Courts, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-fiscalias-federales": {
+      "h2": [
+        "c443dbb1",
+        "How many federal prosecutors' and public defenders' offices are there in each province?"
+      ],
+      "sub": [
+        "aa722031",
+        "Federal prosecutors' and public defenders' offices by province, {{justicia.mp.fecha|per}}, the latest roster that includes prosecutors and public defenders"
+      ],
+      "m.cantidad": [
+        "b5b6f862",
+        "Number"
+      ],
+      "m.cada_100mil": [
+        "9bb2e341",
+        "Per 100,000 residents"
+      ],
+      "fuente": [
+        "b2039dd5",
+        "Sources: Ministry of Justice, roster of judges, prosecutors and public defenders of the federal courts and the National Courts, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-cortes-provinciales": {
+      "h2": [
+        "757de5af",
+        "How many justices does each province's high court have, and how many seats are vacant?"
+      ],
+      "sub": [
+        "9e2b81bb",
+        "Justices of the high court of each province and Buenos Aires City as of October 31, {{justicia.prov.anio}}, and seats set by law"
+      ],
+      "fuente": [
+        "982adf87",
+        "Sources: Supreme Court of Justice of the Nation, Women's Office, Gender Map of the Argentine Judiciary, and each province's constitution and organic laws"
+      ]
+    },
+    "f-justicia-provincial": {
+      "h2": [
+        "892ad437",
+        "How many judges, prosecutors and public defenders does each province have?"
+      ],
+      "sub": [
+        "85e09a36",
+        "Judges (including justices of the peace), prosecutors and public defenders in the judicial system of each province and Buenos Aires City, per 100,000 residents, as of October 31, {{justicia.prov.anio}}"
+      ],
+      "m.magistratura": [
+        "8ab748fa",
+        "Judges"
+      ],
+      "m.fiscales": [
+        "0319a76e",
+        "Prosecutors"
+      ],
+      "m.defensores": [
+        "624348b0",
+        "Public defenders"
+      ],
+      "fuente": [
+        "8e53b70e",
+        "Sources: Supreme Court of Justice of the Nation, Women's Office, Gender Map of the Argentine Judiciary, and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-elecciones": {
+      "h2": [
+        "fed2f0a3",
+        "How did each province vote for president?"
+      ],
+      "sub": [
+        "c111de50",
+        "Share of the vote for each presidential ticket by province, in general elections and PASO primaries, 1983 through {{elecciones_ult}}"
+      ],
+      "mesas": [
+        "4f62ba0a",
+        "See the results by electoral circuit and polling station (in Spanish)"
+      ],
+      "nota": [
+        "597536a7",
+        "Share of the votes cast for candidates, not counting blank or null votes. Each ticket is named after the person who headed it. The four tickets with the most votes nationwide are shown, and the rest are grouped under \"Others.\" The color indicates the political group, the same as in the composition of Congress. In the PASO primaries, held since 2011, each bar is a coalition with all its internal lists added together. In 2019 and 2023 the official PASO count was reported as a share of valid votes, which include blank votes, so the percentages here are somewhat higher. Final count from 1983 through 2019, except the 2019 PASO primaries. Provisional count for the 2019 PASO primaries and all of 2023, because the final count is not published as open data. The 2023 PASO primaries come from the copy of the official file kept by the Internet Archive, because the original link stopped working. The results were checked against those of electorAr, which uses the provisional count."
+      ],
+      "fuente": [
+        "33848cac",
+        "Source: National Electoral Directorate, Ministry of the Interior"
+      ]
+    },
+    "f-presidentes": {
+      "h2": [
+        "93796b35",
+        "Where were the presidents born?"
+      ],
+      "sub": [
+        "251a26be",
+        "Presidents of Argentina since 1983, by place of birth"
+      ],
+      "nota": [
+        "df0d0bd0",
+        "Each president's color is that of their political group, the same as in the composition of Congress, and their initials appear on the timeline. AMBA (Buenos Aires Metropolitan Area): Buenos Aires City and the 24 Greater Buenos Aires suburbs (partidos), as defined by INDEC (National Institute of Statistics and Censuses). La Plata, where Cristina Fernández de Kirchner was born, is not part of that definition. Includes the interim presidents of December 2001. The AMBA's share of the population comes from the people identified by RENAPER, the national registry of persons."
+      ],
+      "fuente": [
+        "7c6c9049",
+        "Sources: Casa Rosada (the presidential office), Wikipedia and Wikidata, which agree in every case"
+      ]
+    },
+    "f-ministros": {
+      "h2": [
+        "86eba7c0",
+        "Where were each government's ministers born?"
+      ],
+      "sub": [
+        "48c3e60d",
+        "National ministers and cabinet chiefs of each government by place of birth, since 1983"
+      ],
+      "m.gobierno": [
+        "dc160bd7",
+        "By government"
+      ],
+      "m.provincia": [
+        "618acd59",
+        "By province"
+      ],
+      "nota": [
+        "53d7181a",
+        "Officials with the rank of minister and cabinet chiefs since December 10, 1983. Each person counts once per government even if they held several ministries, and only once in the view by province. The government secretariats of 2018 and 2019, which did not have the rank of ministry, are not included. Percentages are calculated over those whose birthplace is known. The table was built from Wikipedia's lists of cabinet members, checked against Wikipedia's lists for each ministry and against Wikidata. Corrections are noted in the table."
+      ],
+      "fuente": [
+        "e78eedd9",
+        "Sources: Casa Rosada (the presidential office), Wikipedia and Wikidata"
+      ]
+    },
+    "f-confianza-gobierno": {
+      "h2": [
+        "dae8cbca",
+        "How much confidence does the national government inspire?"
+      ],
+      "sub": [
+        "d85365ac",
+        "Government Confidence Index of Torcuato Di Tella University, from 0 to 5, month by month since {{confianza_gobierno.desde_anio}}, and the vote for the government's candidacy in presidential elections"
+      ],
+      "m.serie": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.gobiernos": [
+        "dc160bd7",
+        "By government"
+      ],
+      "m.elecciones": [
+        "ab1dab0e",
+        "Elections"
+      ],
+      "fuente": [
+        "e39ff0ad",
+        "Sources: Torcuato Di Tella University, School of Government, Government Confidence Index, and National Electoral Directorate"
+      ]
+    },
+    "f-legisladores": {
+      "h2": [
+        "c6c8209b",
+        "Who holds each province's seats?"
+      ],
+      "sub": [
+        "4bccf91c",
+        "National deputies and senators from each province in each legislative period, since 1983"
+      ],
+      "nota": [
+        "61c9f54e",
+        "Each legislative period runs from December 10 of an odd-numbered year to December 9 two years later, when half of the Chamber of Deputies is renewed. The semicircle charts show who held each seat on March 1 of each legislative period, the same date as in the chart of the composition of Congress. For the current period they show who holds it today. Because of changes in the Senate and replacements with no date, before 2007 the totals may not add up to 257 deputies and 72 senators. In parentheses are those who left their seat during the period, or shortly before it began, and those who took it afterward, because of resignation, leave, death or the end of a term. In the Senate, until 2001, terms lasted nine years and the seats were renewed by thirds on different dates. In 1995 the constitutional reform added a third senator per province, shown with the date they took office. Each replacement is linked to the seat left by someone from the same province on the nearest date. Before 2007, some replacement deputies have no swearing-in date in the source. Since 2007, each deputy is shown with their parliamentary bloc. Earlier deputies and the senators are shown with the party or alliance that elected them. The full record is in the tables of <a href=\"datos/diputados_nacionales.csv\" download>deputies</a> and <a href=\"datos/senadores_nacionales.csv\" download>senators</a> (in Spanish)."
+      ],
+      "fuente": [
+        "97fe7934",
+        "Sources: Senate and Chamber of Deputies of Argentina, open data, and Patrimonio Legislativo"
+      ]
+    },
+    "f-anios-congreso": {
+      "h2": [
+        "ddf3e202",
+        "Who has spent the most years in Congress?"
+      ],
+      "sub": [
+        "6a5254b9",
+        "National deputies and senators with the most years in Congress, added up since 1983"
+      ],
+      "m.total": [
+        "b25928c6",
+        "Total"
+      ],
+      "m.dip": [
+        "ce34bac3",
+        "Deputies"
+      ],
+      "m.sen": [
+        "63be29e5",
+        "Senate"
+      ],
+      "leyenda": [
+        "72a7f81a",
+        "<span><i style=\"background:var(--azul)\"></i>Years in the Chamber of Deputies</span><span><i style=\"background:var(--celeste)\"></i>Years in the Senate</span><span>In bold, those still in office</span>"
+      ],
+      "nota": [
+        "560b1179",
+        "Adds up the days each person held a seat as a national deputy or senator from 1983 to today, according to each chamber's records, and joins stretches separated by a week or less. Each person is shown with the province they represented for the most years. A person whose name is spelled differently in each chamber is counted once, and two people with the same name in different provinces are counted separately. In some cases, the Chamber of Deputies' records before 2007, organized by term, place someone in that chamber while they were a senator: in those cases, the Senate dates count. With no province selected, the chart shows the 15 people with the most years, and with a province, the 10 from that province."
+      ],
+      "fuente": [
+        "97fe7934",
+        "Sources: Senate and Chamber of Deputies of Argentina, open data, and Patrimonio Legislativo"
+      ]
+    },
+    "f-representacion": {
+      "h2": [
+        "2d703a6a",
+        "How many residents are there per deputy seat in each province?"
+      ],
+      "sub": [
+        "e1de78a0",
+        "Residents per national deputy seat in each province, with the population projected for {{anio_pob}}"
+      ],
+      "nota": [
+        "890f9301",
+        "Deputies per province under Law 22,847 of 1983, which sets a minimum of five per province and still uses the 1980 census as its base. Population projected by INDEC (National Institute of Statistics and Censuses) for {{anio_pob}}. The weight in Congress compares each province's share of the seats in both chambers with its share of the population: 1 is proportional."
+      ],
+      "fuente": [
+        "d2da18dd",
+        "Sources: Law 22,847 and INDEC, population projections"
+      ]
+    },
+    "f-congreso": {
+      "h2": [
+        "fcfe0d1b",
+        "How many seats did each political group hold in each legislative period?"
+      ],
+      "sub": [
+        "4111bfb7",
+        "Seats held by each political group in the Chamber of Deputies and the Senate on March 1 of each legislative period, 1983 through {{congreso.anio_fin}}"
+      ],
+      "m.Diputados": [
+        "ce34bac3",
+        "Deputies"
+      ],
+      "m.Senado": [
+        "63be29e5",
+        "Senate"
+      ],
+      "nota": [
+        "068e6360",
+        "Seats held on the March 1 after the start of each legislative period, when regular sessions begin and the December replacements have taken office. Since 2007, deputies are shown with the bloc they sat with. Before 2007, and in the Senate, they are shown with the party or alliance that elected them. The groups combine related blocs and parties, and the classification is Datina's own. The UCR (Unión Cívica Radical) and PRO (Propuesta Republicana) are counted separately, because PRO did not exist as a national party before 2005. Cambiemos and Juntos por el Cambio appear as such when the source records only the alliance, as in the Senate. The 1997–2001 Alianza, formed by the UCR and Frepaso, is counted with the UCR. The Coalición Cívica and ARI are counted among other parties, and the Provincias Unidas bloc among provincial parties. Some totals do not add up to 257 deputies or 72 senators because of seats vacant on that date or replacements the source does not date. Until 2001 there were 46 or 48 senators, chosen by the provincial legislatures. Since that year there have been 72, three per province, elected by direct vote."
+      ],
+      "fuente": [
+        "97fe7934",
+        "Sources: Senate and Chamber of Deputies of Argentina, open data, and Patrimonio Legislativo"
+      ]
+    },
+    "f-mujeres-congreso": {
+      "h2": [
+        "956cb1dc",
+        "How many seats in Congress do women hold?"
+      ],
+      "sub": [
+        "aafbc26d",
+        "Share of seats in the Chamber of Deputies and the Senate held by women, by province today and on March 1 of each legislative period since {{mujeres_congreso.ini}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "86d3c91d",
+        "Since 1983"
+      ],
+      "fuente": [
+        "97fe7934",
+        "Sources: Senate and Chamber of Deputies of Argentina, open data, and Patrimonio Legislativo"
+      ]
+    },
+    "f-votaciones": {
+      "h2": [
+        "66500cd0",
+        "How did each legislator, and each political group, vote on key laws and bills?"
+      ],
+      "sub": [
+        "5230b282",
+        "Vote of each deputy and senator in the general vote on key laws and bills, and share of each political group's members present who voted in favor, {{votaciones.leyes_ini}} through {{votaciones.leyes_fin}}"
+      ],
+      "m.Diputados": [
+        "ce34bac3",
+        "Deputies"
+      ],
+      "m.Senado": [
+        "63be29e5",
+        "Senate"
+      ],
+      "m.todas": [
+        "8a3c3440",
+        "All"
+      ],
+      "m.ed": [
+        "1719f9de",
+        "Everyday life"
+      ],
+      "tab.1": [
+        "2f522bba",
+        "By legislator"
+      ],
+      "tab.2": [
+        "95a56961",
+        "By group"
+      ],
+      "fuente": [
+        "fc31513e",
+        "Sources: Chamber of Deputies and Senate of Argentina, roll-call voting records, via ¿Cómo Votó? (How Did They Vote?)"
+      ]
+    },
+    "f-voto-provincia": {
+      "h2": [
+        "df3fbfe0",
+        "Do legislators vote more often with the governing bloc in provinces where the president won more votes, or in those that receive more transfers?"
+      ],
+      "sub": [
+        "09581681",
+        "Agreement of each province's legislators with the governing bloc on key laws and bills and the province's vote for the president, {{votaciones.rep_ini}} through {{votaciones.rep_fin}}, and votes by legislators from other blocs that matched the governing bloc's and non-automatic transfers per resident, {{votaciones.apoyo.desde}} through {{votaciones.apoyo.hasta}}"
+      ],
+      "m.atn_hab": [
+        "bcb092e9",
+        "ATN"
+      ],
+      "m.otras_hab": [
+        "aeefd01a",
+        "Other non-automatic"
+      ],
+      "tab.1": [
+        "032042b8",
+        "Vote for the president"
+      ],
+      "tab.2": [
+        "89c62623",
+        "Transfers"
+      ],
+      "fuente": [
+        "503fec86",
+        "Sources: National Electoral Directorate, roll-call voting records of the Chamber of Deputies and the Senate, via ¿Cómo Votó? (How Did They Vote?), and Presupuesto Abierto (open budget portal), Secretariat of the Treasury"
+      ]
+    },
+    "f-presupuesto": {
+      "h2": [
+        "3e2b0ae1",
+        "What share of legislators outside the governing bloc voted for each budget?"
+      ],
+      "sub": [
+        "fd182b33",
+        "Votes of deputies and senators outside the governing bloc in the general vote on each budget, {{presupuesto.desde}} through {{presupuesto.hasta}}"
+      ],
+      "m.Diputados": [
+        "ce34bac3",
+        "Deputies"
+      ],
+      "m.Senado": [
+        "63be29e5",
+        "Senate"
+      ],
+      "nota": [
+        "b7ec3e6d",
+        "General vote on each budget in each chamber, according to its record (in some years, the first vote on the bill: the record for each one is in the table). The years not shown have no general vote in the source's records: either there was no approved budget or the copy of the records does not include it (in the Chamber of Deputies, the copy for the 1995 and 1998 budgets has votes on only some articles). The Senate is shown from 2005. The governing bloc is the largest bloc of the president's political group in that vote, as in the chart of votes with the governing bloc: the government's allies in other blocs, such as the UCR under Macri, and blocs that split from the governing bloc count as outside it. Absences count: in the Senate, in November 2022, most senators outside the governing bloc were absent from the vote."
+      ],
+      "fuente": [
+        "aedcdf67",
+        "Source: roll-call voting records of Congress, via ¿Cómo Votó? (How Did They Vote?)"
+      ]
+    },
+    "f-atn": {
+      "h2": [
+        "05b700ab",
+        "How much does each province receive in non-automatic transfers from the national government?"
+      ],
+      "sub": [
+        "22655d98",
+        "National Treasury Contributions (ATN) and other non-automatic transfers from the national government to the provinces, adjusted for inflation, in {{transferencias.ult}} pesos, {{transferencias.desde}} through {{transferencias.ult}}"
+      ],
+      "tab.1": [
+        "bcb092e9",
+        "ATN"
+      ],
+      "tab.2": [
+        "aeefd01a",
+        "Other non-automatic"
+      ],
+      "fuente": [
+        "db30ae57",
+        "Sources: Presupuesto Abierto (open budget portal), Secretariat of the Treasury (accrued spending), INDEC (National Institute of Statistics and Censuses) and World Bank"
+      ]
+    },
     "f-riesgo-pais": {
       "h2": [
         "3e4ab89e",
@@ -6663,6 +7979,270 @@
           "Each night a traveler spends in an establishment. The EOH reports it along with the number of travelers hosted."
         ]
       ]
+    },
+    "seguridad": {
+      "bloques": [
+        [
+          "0ea19738",
+          "What the SNIC records",
+          "d29b8eb2",
+          "The National Criminal Information System (SNIC), of the Ministry of National Security, compiles the incidents recorded by police and security forces, and in some provinces by other agencies that take crime reports, in their first reports. That is why it counts alleged crimes: some may not be confirmed later, and those that no one reports or detects are not included. Each incident counts as a single crime."
+        ],
+        [
+          "b22ebc7e",
+          "Intentional homicide, robbery and theft",
+          "ddd1000b",
+          "A homicide is intentional when someone takes another person's life on purpose. Robbery is taking something that belongs to someone else using force on property or violence against people, and theft is doing so without force or violence. Homicides are counted by victim, and robberies and thefts by incident."
+        ],
+        [
+          "50885328",
+          "Rates per 100,000 residents",
+          "86863786",
+          "The rate divides the incidents or victims in a year by the population of the place and multiplies the result by 100,000, so that places with different numbers of residents can be compared. Since 2022 the SNIC has used the population projections of INDEC (National Institute of Statistics and Censuses) based on the 2022 census, and before that, the projections in use at the time."
+        ],
+        [
+          "5829a2b4",
+          "Comparing provinces",
+          "5135b4ba",
+          "Differences between provinces also depend on how much is reported in each place and on how each force records incidents. The SNIC itself warns that they do not necessarily reflect differences in the number of crimes. In addition, the rate is calculated on the people who live in each province, and many people who live in other jurisdictions come into Buenos Aires City every day."
+        ],
+        [
+          "c6cdaeef",
+          "What goes unreported",
+          "09e9fc20",
+          "In 2017, INDEC and the Ministry of Security conducted the National Victimization Survey, which asked people whether they had been victims of a crime and whether they had reported it. Surveys of this kind try to measure the so-called dark figure of crime: crimes that are not reported or that the police do not record. The main source on crime is still the records of the police and the courts."
+        ],
+        [
+          "d4df2c8d",
+          "People deprived of liberty",
+          "86c47c2d",
+          "The National Statistics System on the Execution of Sentences, of the Ministry of Justice, is a census of the people held in the country's prisons on December 31 of each year. It does not count people held in police stations or under house arrest. It distinguishes people who have been convicted from those who have been charged and whose cases are still open."
+        ]
+      ],
+      "glosario": [
+        [
+          "33f1a9da",
+          "Criminal incident",
+          "79487cf7",
+          "Each alleged crime recorded by a police or security force: it counts as one crime."
+        ],
+        [
+          "20ecce36",
+          "Intentional homicide",
+          "f7e27127",
+          "Taking another person's life on purpose."
+        ],
+        [
+          "fcfcfa96",
+          "Robbery",
+          "fd1e563b",
+          "Taking something that belongs to someone else with force on property or violence against people."
+        ],
+        [
+          "64ce4266",
+          "Theft",
+          "312f54b0",
+          "Taking something that belongs to someone else without force or violence."
+        ],
+        [
+          "2718df93",
+          "Rate per 100,000 residents",
+          "9b9cffb4",
+          "The incidents or victims in a year divided by the population and multiplied by 100,000."
+        ],
+        [
+          "782b8885",
+          "Dark figure of crime",
+          "7700d284",
+          "Crimes that are not reported or that the police do not record."
+        ],
+        [
+          "51d25c8a",
+          "SNEEP",
+          "21417099",
+          "National Statistics System on the Execution of Sentences: the country's official prison statistics."
+        ]
+      ]
+    },
+    "justicia": {
+      "bloques": [
+        [
+          "7e7ab3b6",
+          "Federal and provincial courts",
+          "c8beedd4",
+          "The Constitution divides the judiciary into two levels. The national judiciary, with the Supreme Court and the lower courts created by Congress, hears cases governed by the Constitution and national laws, cases in which the national government is a party and those between two provinces. Each province organizes its own courts, which hear all other cases. In Buenos Aires City, in addition to its own courts, the National Courts, its ordinary courts, still operate under the national judiciary. That is why the charts on this page show the federal courts and the provincial courts, and give the figures for the National Courts separately."
+        ],
+        [
+          "20e8a6e9",
+          "The Supreme Court",
+          "3173bafc",
+          "It is the highest court of the national judiciary. The number of justices is set by law: five since Law 26,183, of 2006. The president appoints them with the consent of two-thirds of the senators present. The Court reviews rulings of other courts on appeal, and in some matters, such as those in which a province is a party, it hears the case from the start. Its Statistics Office counts a case as resolved when it has received the decision that closes it at the Court, even if the matter remains open in another court."
+        ],
+        [
+          "6f7d58de",
+          "How a federal judge is appointed",
+          "92e22140",
+          "The Council of the Judiciary selects candidates through a public competition and proposes a shortlist of three to the president. The president appoints one of the three with the consent of the Senate. Judges keep their posts during good behavior, and at 75 they need a new appointment, with the same consent, to continue. Until that process is complete, the judgeship has no permanent judge."
+        ],
+        [
+          "6f735bda",
+          "Judgeships without a permanent judge and substitutes",
+          "40962324",
+          "A judgeship without a permanent judge is not always a court without a judge. When the permanent judge is absent, because of a vacancy, a leave or a suspension, the corresponding appeals court appoints a substitute: first another judge who hears the same type of cases in the same place and, if there is none, an ad hoc judge (conjuez) from a list. The federal judges chart separates the judgeships covered by a substitute from those with no one appointed. The Ministry of Justice roster it comes from does not include the Supreme Court, the Attorney General's Office or the Public Defender General's Office."
+        ],
+        [
+          "3dc4c337",
+          "Prosecutors and public defenders",
+          "2adf2888",
+          "Prosecutors and public defenders are not judges. They make up the Public Ministry (Ministerio Público), the prosecution and public defense service, which the Constitution defines as an independent body, headed by the Attorney General and the Public Defender General. Prosecutors promote the action of the courts in defense of legality and the interests of society, and public defenders guarantee access to justice and legal assistance for those who need it. Each province also has its own public ministry."
+        ],
+        [
+          "6b126883",
+          "The provincial courts",
+          "d5e3f506",
+          "The provincial figures come from the Gender Map of the Argentine Judiciary, coordinated by the Supreme Court's Women's Office. Once a year, each judiciary enters the people in each position, as of October 31. That is why it counts people and not positions: a vacant court is not counted. Each province organizes its courts under its own constitution and laws, and the number of judges also depends on how many justice of the peace courts it has, which are many in some provinces and few in others."
+        ]
+      ],
+      "glosario": [
+        [
+          "8e45f050",
+          "Substitute judge",
+          "2b762d41",
+          "A judge or ad hoc judge (conjuez) who temporarily fills a judgeship whose permanent judge is absent because of a vacancy, leave, suspension or another impediment."
+        ],
+        [
+          "6e6a1544",
+          "Shortlist (terna)",
+          "e12aa7c2",
+          "A list of three candidates that the Council of the Judiciary proposes to the president to fill a federal judgeship. The president must choose among them."
+        ],
+        [
+          "031a6ca2",
+          "National Courts",
+          "83b5c171",
+          "The ordinary courts of Buenos Aires City (civil, commercial, labor and criminal) that are still run by the national judiciary. They are not federal courts."
+        ],
+        [
+          "6aaf42ef",
+          "Public Ministry (Ministerio Público)",
+          "23481e11",
+          "Prosecutors and public defenders. At the national level, a body independent of the courts, headed by the Attorney General and the Public Defender General."
+        ]
+      ]
+    },
+    "politica": {
+      "bloques": [
+        [
+          "c3b23e5f",
+          "How the president is elected",
+          "daba4950",
+          "Since the 1994 constitutional reform, the president and vice president have been elected directly, with a runoff. Before that, the Federal Capital and each province chose an electoral college, which then voted for the ticket, and that was how the 1983 election was held. A ticket wins in the first round if it gets more than 45% of the valid affirmative votes, or at least 40% with a lead of more than 10 percentage points over the runner-up. If no ticket does, there is a runoff between the top two within 30 days. The term is four years, with one consecutive reelection."
+        ],
+        [
+          "8f598841",
+          "The PASO primaries",
+          "b7f51c28",
+          "The Simultaneous and Mandatory Open Primaries (PASO) were created by Law 26,571, passed on December 2, 2009. They were first held on August 14, 2011. In the PASO, all coalitions choose their national candidates on the same day, nationwide, by secret and compulsory vote, even if they field a single list. Every registered voter votes. Only coalitions whose internal lists together reach 1.5% of the valid votes in the district move on to the general election. Law 27,783 suspended the PASO for 2025."
+        ],
+        [
+          "3380ffa1",
+          "Which votes count",
+          "74351c7d",
+          "The National Electoral Code, as amended by Law 27,781 of 2024, defines valid votes as those cast on an official ballot that clearly shows the voter's intent. They can be affirmative, when an option is marked, or blank, when none is marked in a category. Null votes are not valid. The distinction changes the calculations: the 45% and 40% thresholds for electing the president are calculated over affirmative votes, without blank votes, and the 1.5% threshold of the PASO, over valid votes. On this site, percentages are calculated over affirmative votes, also called positive votes: the votes cast for candidates. The provisional count is for information only: the national electoral courts proclaim the winners with the final count."
+        ],
+        [
+          "d11df592",
+          "Chamber of Deputies",
+          "282b1bcf",
+          "The Chamber of Deputies has 257 seats. Each province and Buenos Aires City is an electoral district. The distribution among districts comes from Law 22,847 of 1983, based on the 1980 census, and was not updated with later censuses. It gives one deputy for every 161,000 residents or fraction of at least 80,500, plus three per district, and no district can have fewer than five. The term is four years, and half of the Chamber is renewed every two years. Seats in each district are allocated with the D'Hondt system of Law 22,838: only lists that get more than 3% of the registered voters take part, their votes are divided by 1, 2, 3 and so on, and the seats go to the highest quotients."
+        ],
+        [
+          "63be29e5",
+          "Senate",
+          "f30b5652",
+          "Since the 1994 reform, the Senate has three seats for each province and three for Buenos Aires City, 72 in all. They are elected directly and together: two seats go to the party with the most votes and the third to the runner-up. In the original text of the 1853 Constitution there were two senators per province, chosen by the legislatures. A transitional clause governed the change from one system to the other, and the terms of those elected under the old system ended on December 9, 2001. The term is six years, and a third of the districts are renewed every two years."
+        ],
+        [
+          "e3bbcd27",
+          "Roll-call votes and blocs",
+          "badc69eb",
+          "Neither chamber can hold a session without an absolute majority of its members. That minimum is called a quorum. In a roll-call vote, the name of each legislator and how they voted are recorded in the voting record and in the Journal of Sessions (Diario de Sesiones), which makes it possible to follow the votes one by one. The Chamber of Deputies publishes its roll-call votes as open data, and the Senate's Parliamentary Secretariat publishes its own. Under the rules of the Chamber of Deputies, groups of three or more deputies can form blocs according to their political affinities. Interblocs bring together several blocs, and the rules do not define them."
+        ],
+        [
+          "005c64b7",
+          "Revenue sharing and transfers",
+          "c2cbed1a",
+          "The Constitution calls for an agreement law between the national government and the provinces that guarantees the automatic transfer of shared tax revenue (coparticipación). Law 23,548 has been in force since 1988. In the primary distribution, it sets 42.34% for the national government, 54.66% for the provinces, 2% to restore the relative position of some provinces and 1% for the National Treasury Contributions Fund (ATN). In the secondary distribution, it divides the provinces' share among them with fixed percentages. Banco de la Nación transfers those funds automatically every day. ATN cover emergencies and financial imbalances in the provinces and are assigned by the Ministry of the Interior. All other transfers are non-automatic. In the budget they appear under item 5, as transfers to provinces and municipalities."
+        ],
+        [
+          "9d76a02d",
+          "The budget in Congress",
+          "4ef62b1c",
+          "The Constitution gives Congress the task of setting, each year, the general budget of expenditures and the estimate of revenue of the national administration. The executive branch sends the bill to the Chamber of Deputies before September 15 of the previous year. If there is no approved budget when the year begins, the previous year's budget applies, with the adjustments set by the Financial Administration Law. In the budget chart, each year's vote is the general vote in each chamber, according to its record."
+        ]
+      ],
+      "glosario": [
+        [
+          "8069a2f3",
+          "Affirmative (positive) votes",
+          "15688071",
+          "Valid votes that mark an electoral option. The 45% and 40% thresholds of the presidential election are calculated over them."
+        ],
+        [
+          "67673cf7",
+          "Valid votes",
+          "f75ad71f",
+          "Votes cast on an official ballot with the voter's intent clearly identified. They include affirmative and blank votes."
+        ],
+        [
+          "dff905d3",
+          "Blank vote",
+          "733b8e23",
+          "A valid vote that marks no option in one or more categories."
+        ],
+        [
+          "3ddac931",
+          "Provisional count",
+          "2b9f433c",
+          "A quick count released on election night. It is for information only. Winners are proclaimed with the final count by the national electoral courts."
+        ],
+        [
+          "684c0e38",
+          "D'Hondt system",
+          "4cfe4299",
+          "A method for allocating deputy seats. The votes of each list that gets more than 3% of the registered voters are divided by 1, 2, 3 and so on, and the seats go to the highest quotients."
+        ],
+        [
+          "418c7c3b",
+          "Quorum",
+          "8798a972",
+          "The minimum number of legislators who must be present for a chamber to hold a session. The Constitution sets it at an absolute majority of its members."
+        ],
+        [
+          "58d2341a",
+          "Roll-call vote",
+          "79042a73",
+          "A vote in which the name of each legislator and how they voted are recorded."
+        ],
+        [
+          "3685210d",
+          "Parliamentary bloc",
+          "67a9e1bd",
+          "A group of legislators who act together because of political affinity. In the Chamber of Deputies it takes three or more members."
+        ],
+        [
+          "db608b85",
+          "National Treasury Contributions (ATN)",
+          "84c86277",
+          "A fund made up of 1% of the pool of shared tax revenue, to cover emergencies and financial imbalances in the provinces. The law puts the Ministry of the Interior in charge of assigning it."
+        ],
+        [
+          "3a02d19e",
+          "Non-automatic transfers",
+          "b0f0703a",
+          "Transfers from the national government to provinces and municipalities that are not part of the automatic daily transfer of shared tax revenue. In the budget they are item 5 transfers for current or capital spending."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -6675,7 +8255,7 @@
     "robos_provincias.robos": {
       "02": [
         "eb2d15a1",
-        "The rate is calculated on the people who live in Buenos Aires City, which receives many people from other jurisdictions every day."
+        "The rate is calculated on the people who live in Buenos Aires City, and many people who live in other jurisdictions come into it every day."
       ]
     },
     "internet_fijo_provincias.accesos_100_hogares": {
@@ -6807,6 +8387,7 @@
     }
   },
   "periodos_no": [
-    "externo.bcra.variables.*.u"
+    "externo.bcra.variables.*.u",
+    "votaciones.leyes.*.desenlace"
   ]
 }

@@ -102,7 +102,7 @@ return {"f-causas-muerte": [pct(g.pct), `of deaths nationwide from ${CM.desde} t
 "f-esperanza": [n1(R.nuevos.ev_pais), `years of life expectancy at birth nationwide in ${R.nuevos.ev_anio}`, "years nationwide, women and men together"],
 "f-inflacion": [pct(R.economia.ipc.interanual), `rise in consumer prices in the 12 months through ${per(R.economia.ipc.mes)}, according to INDEC, the national statistics institute`,
 `nationwide, in the 12 months through ${per(R.economia.ipc.mes)}`],
-"f-sin-condena": [pct(R.seguridad.sn_sin), `of people held in the country's prisons had not been convicted as of December 31, ${R.seguridad.sn_anio}`,
+"f-sin-condena": [pct(R.seguridad.sn_sin), `of people deprived of liberty in the country's prisons had not been convicted as of December 31, ${R.seguridad.sn_anio}`,
 `not convicted nationwide as of December 31, ${R.seguridad.sn_anio}`],
 "f-ant-bases": [n0(R.antartida.arg), `bases in Antarctica belong to Argentina: ${R.antartida.arg_anual} operate year-round and ${R.antartida.arg_verano} only in summer`,
 `Argentine bases: ${R.antartida.arg_anual} operate year-round`],
@@ -214,6 +214,25 @@ return {
 "f-eti": [n1(R.turismo.eti_pc_top_v), `tourists from abroad per 1,000 residents visited ${nom(R.turismo.eti_pc_top)} in ` +
 `${R.turismo.eti_anio}, the highest rate of any jurisdiction, among those who left the country through Ezeiza or Aeroparque`,
 `tourists per 1,000 residents visited ${nom(R.turismo.eti_pc_top)}, the highest rate of any jurisdiction`],
+"f-delitos": [n0(R.seguridad.total_tasa), `crimes recorded per 100,000 residents in ${R.seguridad.anio}`,
+`crimes per 100,000 residents in ${R.seguridad.anio}`],
+"f-robos": [n0(R.seguridad.robos), `robberies recorded per 100,000 residents in ${R.seguridad.anio}`,
+`robberies per 100,000 residents nationwide in ${R.seguridad.anio}`],
+"f-carceles": [n0(R.seguridad.sn_tasa), `people deprived of liberty in prisons per 100,000 residents as of December 31, ${R.seguridad.sn_anio}`,
+`people per 100,000 residents nationwide as of December 31, ${R.seguridad.sn_anio}`],
+"f-mujeres-congreso": [pct(R.mujeres_congreso.total), `of the seats in Congress were held by women as of ${per(R.mujeres_congreso.fecha)}: ` +
+`${pct(R.mujeres_congreso.dip)} in the Chamber of Deputies and ${pct(R.mujeres_congreso.sen)} in the Senate`, "of the seats in Congress, held by women"],
+"f-anios-congreso": [`${n1(R.anios_congreso.top[0].total)} years`, `in Congress since 1983 for ${R.anios_congreso.top[0].nombre}, more than anyone else`,
+`for ${R.anios_congreso.top[0].nombre}, more than anyone else`],
+"f-corte-casos": [n0(R.justicia.corte.resueltos), `cases were resolved by the Supreme Court in ${R.justicia.corte.hasta}, with ` +
+`${n0(R.justicia.corte.fallos)} rulings: a single ruling can close several identical cases at once`, `cases resolved in ${R.justicia.corte.hasta}`],
+"f-fiscalias-federales": [n0(R.justicia.mp.fiscalias), `federal prosecutors' offices were in operation in ${per(R.justicia.mp.fecha)}, along ` +
+`with ${n0(R.justicia.mp.defensorias)} public defenders' offices`, `federal prosecutors' offices in ${per(R.justicia.mp.fecha)}`],
+"f-cortes-provinciales": [n0(R.justicia.prov.ministros), `justices sat on the high courts of the provinces and Buenos Aires City as of ` +
+`October 31, ${R.justicia.prov.anio}`, "justices on the high courts of the provinces and Buenos Aires City"],
+"f-justicia-provincial": [n1(R.justicia.prov.pais.magistratura), `judges per 100,000 residents served in the courts of the provinces and ` +
+`Buenos Aires City as of October 31, ${R.justicia.prov.anio}, including justices of the peace`, "judges per 100,000 residents, including " +
+"justices of the peace"],
 ...(() => {
 const E = R.economia, EIP = E.ipc, EMY = E.mayoristas, ESM = E.salario_minimo, ECB = E.canasta, IND = E.industria, ECR = E.crianza,
 ESR = E.salarios, EMA = E.actividad, ESU = E.super, low = s => s.charAt(0).toLowerCase() + s.slice(1);
@@ -320,14 +339,20 @@ return {
 "f-empleo-publico|cada_1000": {lab: "Provincial administration positions", det: `positions per 1,000 residents, excluding municipalities and ` +
 `provincial companies, ${R.gobierno.empleo.anio}`},
 "f-impuestos-provinciales|por_habitante": {lab: "Provincial taxes", det: `pesos collected per resident, ${R.gobierno.provincial.anio}`},
-"f-eti|cada_1000": {lab: "Foreign tourists", det: `tourists who visited the province per 1,000 residents, among those who left the country ` +
+"f-eti|cada_1000": {lab: "Tourists from abroad", det: `tourists who visited the province per 1,000 residents, among those who left the country ` +
 `through Ezeiza or Aeroparque, ${R.turismo.eti_anio}`},
+"f-homicidios|tasa_3": {lab: "Intentional homicides", det: `victims a year per 100,000 residents, average for ${R.seguridad.hom3_desde} ` +
+`through ${R.seguridad.anio}`},
+"f-robos|robos": {lab: "Recorded robberies", det: `incidents recorded per 100,000 residents, ${R.seguridad.anio}`},
 "f-supermercados|var_12m": {lab: "Supermarket sales", det: `change adjusted for inflation, in the 12 months through ${per(R.economia.super.mes)}`},
 "f-esperanza|total": {lab: "Life expectancy", det: `years at birth, women and men together, ${R.nuevos.ev_anio}`},
 "f-mortalidad|tmi_actual": {lab: "Infant mortality", det: `deaths of children under 1 year old per 1,000 live births, average for ${EN.anios(R.mortalidad.tri_act)}`},
 "f-aprender|mat_logra": {lab: "6th-grade math (Aprender)", det: `% of 6th-grade students at a satisfactory or advanced level in Argentina's national assessment, ${R.aprender.anio}`},
 };
 });
+const ESP_FRASE = {"Peronismo": "Peronism", "UCR y aliados": "the UCR and its allies", "PRO": "PRO", "Cambiemos y Juntos por el Cambio":
+"Cambiemos and Juntos por el Cambio", "La Libertad Avanza": "La Libertad Avanza", "Izquierda": "the left", "Fuerzas provinciales":
+"provincial parties", "Otras fuerzas": "other parties"};
 EN.anotar("EXTRA", () => {
 const nac = R.nacimientos, PI = R.piramide, EV = R.envejecimiento, JU = R.jubilaciones;
 return {
@@ -365,12 +390,26 @@ return {
 `${R.turismo.provisorio ? ". The figures are provisional" : ""}`],
 "x-hoteles-nr": ["f-hoteles", pct(R.turismo.eoh_nr_pct), `of the travelers staying in hotels and other lodging establishments in ` +
 `${R.turismo.eoh_anio} did not live in Argentina`],
+"x-hurtos": ["f-robos", n0(R.seguridad.hurtos), `thefts recorded per 100,000 residents in ${R.seguridad.anio}. In ` +
+`${R.seguridad.anio - 1}, ${n0(R.seguridad.hurtos_ant)}`],
 "x-inflacion-mes": ["f-inflacion", pct(R.economia.ipc.mensual), `rise in consumer prices in ${per(R.economia.ipc.mes)} from the previous ` +
 `month, according to INDEC`],
 "x-indigencia": ["f-pobreza", pct(R.pobreza.ind), `of people in the 31 urban areas lived below the extreme poverty line in ${per(R.pobreza.sem)}`],
 "x-jubilaciones": ["f-envejecimiento", n2(JU.ratio), `contributors to the pension system for each retirement or survivor benefit paid by ANSES, the national social security agency, in ` +
 `${JU.mes ? mes(JU.mes) + " " : ""}${JU.anio}. ` +
 `In ${JU.max_anio}, there were ${n2(JU.max)}`],
+"x-balotaje": ["f-elecciones", pct(ELU.pct_ganador), `of the votes cast for candidates went to the ticket headed by ${ELU.ganador} in the ` +
+`${ELU.vuelta === 2 ? "runoff" : "first round"} of ${ELU.anio}` + (ELU.vuelta === 2 ? `, and ${pct(100 - ELU.pct_ganador)} to that of ` +
+`${ELU.candidatos.find(c => c.c !== ELU.ganador).c}` : "") + (ELU.provisorio ? ". Provisional count results" : "")],
+"x-representacion": ["f-representacion", `${n1(CG.rep_max_v / CG.rep_min_v)} times`, `as many residents per deputy seat in ` +
+`${nom(CG.rep_max)} (${n0(CG.rep_max_v)}) as in ${nom(CG.rep_min)} (${n0(CG.rep_min_v)}), with the ${CG.anio} population`],
+"x-congreso": ["f-congreso", `${CG.dip[ESP_DIP[0]]} of ${CG.n_dip}`, `seats in the Chamber of Deputies were held by ` +
+`${ESP_FRASE[ESP_DIP[0]]} as of ${per(fLarga(CG.fecha))}, more than any other political group. Next came ${ESP_FRASE[ESP_DIP[1]]}, ` +
+`with ${CG.dip[ESP_DIP[1]]}`],
+"x-atn": ["f-atn", n0(TRR.n_atn_ult), `provinces received National Treasury Contributions (ATN) in ${TRR.ult}, totaling ` +
+`${TRR.atn_ult >= 10 ? n0(TRR.atn_ult) : n1(TRR.atn_ult)} billion pesos. The law does not set a formula for distributing them`],
+"x-presidentes": ["f-presidentes", `${PRR.amba} of ${PRR.n}`, `presidents since 1983, counting the 2001 interim presidents, were born in the ` +
+`Buenos Aires Metropolitan Area (AMBA), home to ${pct(PRR.amba_pob)} of the population`],
 };
 });
 EN.anotar("SERIE_CIFRA", () => ({
@@ -429,6 +468,13 @@ EN.anotar("SERIE_CIFRA", () => ({
 "f-hoteles": "Travelers in hotels and other lodging establishments per year, millions",
 "x-hoteles-nr": "Hotel travelers who do not live in Argentina, % of the total",
 "f-eti": "Tourists from abroad per 1,000 residents",
+"f-homicidios": "Victims of intentional homicide per 100,000 residents",
+"f-robos": "Robberies recorded per 100,000 residents",
+"x-hurtos": "Thefts recorded per 100,000 residents",
+"x-representacion": "Residents per deputy seat",
+"x-atn": `National Treasury Contributions (ATN) by year, billions of ${TRR.ult} pesos`,
+"f-delitos": "Crimes recorded per 100,000 residents",
+"f-carceles": "People deprived of liberty per 100,000 residents",
 "f-inflacion": "Inflation over 12 months, month by month",
 "x-inflacion-mes": "Inflation each month",
 "f-salario-minimo": "Minimum wage, % of the total basic basket of a four-person household in Greater Buenos Aires",

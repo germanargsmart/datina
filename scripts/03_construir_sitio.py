@@ -1262,12 +1262,12 @@ def subsecciones(seccion):
         f'<a href="{url_pagina(s)}"{" aria-current=" + chr(34) + "page" + chr(34) if s == seccion else ""}>{e(TITULO_DE[s])}</a>' for s in subs) + "</nav>")
 
 
-# La barra lateral de las páginas de tema (rediseño de la navegación, 28 de noviembre de 2026). A prueba solo en Trabajo: el autor pidió ver
-# capturas de una página de tema y de una de provincia antes de pasarla a todas. Dos partes separadas: los temas de su grupo, con el actual
-# marcado (adónde ir), y "En esta página", las fichas de la página, que escribe datina.js con las preguntas tal como se leen (dónde estoy).
+# La barra lateral de las páginas de tema (rediseño de la navegación, 28 de noviembre de 2026). Estuvo a prueba en Trabajo y Chaco hasta el
+# 8 de diciembre de 2026, cuando el autor la vio en capturas y pidió "pasarla a todas": todas las páginas de los cuatro grupos de temas y las
+# 24 de provincia. Dos partes separadas: los temas de su grupo, con el actual marcado (adónde ir), y "En esta página", las fichas de la página,
+# que escribe datina.js con las preguntas tal como se leen (dónde estoy).
 # Desde 1200 píxeles va al costado, fija al bajar y plegable (la preferencia queda guardada). Más angosta no va: siguen las filas de siempre
-LATERAL_PRUEBA = {"trabajo"}
-LATERAL_PRUEBA_PROV = {"provincia-chaco"}
+LATERAL = set(GRUPO_DE)
 _PANEL_ICO = ('<svg class="lat-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/>'
               '<path d="M7.5 3.5v13"/><path class="lat-flecha" d="M13 8l-2 2 2 2"/></svg>')
 
@@ -1335,9 +1335,8 @@ def navegacion(h, pagina):
         indice = ('<nav class="capitulos" aria-label="Capítulos de esta página"><span class="sub-cat">Capítulos</span>' +
                   "".join(f'<a href="#{i}">{t}</a>' for i, t in caps) + "</nav>")
         blo = re.sub(r'(<div class="tema-intro">.*?</div>(?:<nav class="subsecciones".*?</nav>)?)', lambda m: m.group(1) + indice, blo, count=1, flags=re.S)
-    # la barra lateral, a prueba en una página (rediseño de la navegación, 28 de noviembre de 2026: el autor pidió verla en una página de tema
-    # y en una de provincia antes de pasarla a todas)
-    if pagina in LATERAL_PRUEBA:
+    # la barra lateral (rediseño de la navegación, 28 de noviembre de 2026, en todos los temas desde el 8 de diciembre de 2026)
+    if pagina in LATERAL:
         blo = re.sub(r'^<section class="([^"]*)"', lambda m: f'<section class="{m.group(1)} con-lateral"', blo, count=1)
         blo = re.sub(r"^(<section[^>]*>)", lambda m: m.group(1) + lateral(pagina), blo, count=1)
     # transición entre páginas: el título viaja desde su tarjeta de la portada (mismo nombre en las dos páginas)
@@ -2284,17 +2283,16 @@ for _c, _a in PAG_PROV.items():
     _h = (_h.replace(_TIT_GENERAL, f'<span id="prov-titulo-txt">{e(_t)}</span>', 1)
           .replace(_HIST_TODAS, historia_prov(_c, HISTORIA[_c]).replace(" hidden>", ">", 1) if _c in HISTORIA else "", 1)
           .replace(_LINEA_TODAS, linea_prov(_c, HISTORIA.get(_c, {})).replace(" hidden>", ">", 1) + _ind_prov(_c, _n), 1))
-    # a prueba en una provincia (rediseño de la navegación, 28 de noviembre de 2026): arriba del menú del costado, aparte de "En esta página",
-    # la jurisdicción anterior y la siguiente en orden alfabético y el menú con las 24
-    if _a in LATERAL_PRUEBA_PROV:
-        _i = _PROVS.index(_c)
-        _ant, _sig = _PROVS[_i - 1], _PROVS[(_i + 1) % len(_PROVS)]
-        _otra = (f'<div class="pi-otra" role="group" aria-labelledby="pi-otra-t"><p class="pi-tit" id="pi-otra-t">Otra jurisdicción</p><ul>'
-                 + "".join(f'<li><a class="con-bandera" href="{PAG_PROV[x]}"><img class="bandera" src="datos/banderas/{x}.png" alt="" width="24" height="16" '
-                           f'loading="lazy" decoding="async"><span><span class="solo-lector">{q}: </span>{e(NOMBRE_PROV[x])}</span></a></li>' for x, q in ((_ant, "Anterior"), (_sig, "Siguiente")))
-                 + '<li><button type="button" class="pi-todas" data-abre="gb-provincias">Las 24 jurisdicciones</button></li></ul></div>')
-        assert _h.count('<p class="pi-tit">En esta página</p>') == 1
-        _h = _h.replace('<p class="pi-tit">En esta página</p>', _otra + '<p class="pi-tit">En esta página</p>', 1)
+    # rediseño de la navegación, 28 de noviembre de 2026 (a prueba en Chaco, en las 24 desde el 8 de diciembre de 2026): arriba del menú del
+    # costado, aparte de "En esta página", la jurisdicción anterior y la siguiente en orden alfabético y el menú con las 24
+    _i = _PROVS.index(_c)
+    _ant, _sig = _PROVS[_i - 1], _PROVS[(_i + 1) % len(_PROVS)]
+    _otra = (f'<div class="pi-otra" role="group" aria-labelledby="pi-otra-t"><p class="pi-tit" id="pi-otra-t">Otra jurisdicción</p><ul>'
+             + "".join(f'<li><a class="con-bandera" href="{PAG_PROV[x]}"><img class="bandera" src="datos/banderas/{x}.png" alt="" width="24" height="16" '
+                       f'loading="lazy" decoding="async"><span><span class="solo-lector">{q}: </span>{e(NOMBRE_PROV[x])}</span></a></li>' for x, q in ((_ant, "Anterior"), (_sig, "Siguiente")))
+             + '<li><button type="button" class="pi-todas" data-abre="gb-provincias">Las 24 jurisdicciones</button></li></ul></div>')
+    assert _h.count('<p class="pi-tit">En esta página</p>') == 1
+    _h = _h.replace('<p class="pi-tit">En esta página</p>', _otra + '<p class="pi-tit">En esta página</p>', 1)
     _h = re.sub(r"<title>[^<]*</title>", f"<title>{e(titulo_google(_a, _t))}</title>", _h, count=1)
     _h = re.sub(r'\n<script type="application/ld\+json" id="ld-tablas">.*?</script>', "", _h, count=1, flags=re.S)
     for _q, _v in [('name="description"', _d), ('property="og:description"', _d), ('name="twitter:description"', _d), ('property="og:title"', _t), ('name="twitter:title"', _t),

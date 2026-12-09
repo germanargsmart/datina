@@ -102,6 +102,10 @@ _PIEZAS = [
     ("aviso", r'<p class="aviso-serie">(.*?)</p>', False),
     # el botón a una herramienta que no está en inglés (f-pobreza, al consultor de pobreza): el texto en inglés dice "(in Spanish)"
     ("consultar", r'<p class="ir-consultas"><a class="boton principal" href="[^"]*">(.*?)</a></p>', False),
+    # el enlace a Elecciones por mesa (f-elecciones), que tampoco está en inglés
+    ("mesas", r'<p class="ir-mesas"><a class="enlace" href="[^"]*">(.*?)</a></p>', False),
+    # una leyenda fija escrita en la plantilla, con sus cuadraditos de color (f-anios-congreso). Las que dibuja el código llevan id y van vacías
+    ("leyenda", r'<div class="pol-ley">(.+?)</div>', False),
     ("nota", r'<p class="nota">(.*?)</p>', False),
     ("fuente", r'<div class="pie"><span>(.*?)</span>', False),
     # (con más atributos después del nombre, como el del BCRA: su data-vistas es el estado de los botones, que la parte rehace en inglés)
@@ -134,7 +138,11 @@ def piezas(cuerpo):
                 vistas[k].append(m[m.lastindex])
             n = vistas[k].index(m[m.lastindex]) + 1 if not ui else 1
             out.append((k if n == 1 else f"{k}#{n}", patron, ui, m))
-    return out
+    # una pieza adentro de otra (los enlaces de descarga dentro de la nota de f-legisladores) va con la de afuera, que se traduce entera
+    def adentro(x):
+        a, b = x[3].span(x[3].lastindex)
+        return any(y is not x and y[3].start(y[3].lastindex) <= a and b <= y[3].end(y[3].lastindex) and (y[3].span(y[3].lastindex) != (a, b)) for y in out)
+    return [x for x in out if not adentro(x)]
 
 
 def _sin_piezas(cuerpo):
@@ -193,7 +201,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         import shutil
         shutil.rmtree(en)
     (en / "partes").mkdir(parents=True)
-    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_FICHA__": T["columnas_ficha"], "__COL_PATRONES__": T["columnas_patrones"],
+    nucleo, v_nucleo = _js("nucleo.js", {"__UI__": ui, "__COLUMNAS__": T["columnas"], "__COL_FICHA__": T["columnas_ficha"], "__TAL_CUAL__": T.get("tal_cual", {}), "__LEYES__": {k: v[1] for k, v in T.get("leyes", {}).items() if k != "_"}, "__COL_PATRONES__": T["columnas_patrones"],
                                          "__VALORES__": T["valores"], "__NACIONALIDADES__": T["nacionalidades"], "__OCDE__": T["ocde"], "__PAGINAS__": sorted(T["paginas"]), "__DIST__": T["distorsiones"]})
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
     # lo que leen varias páginas en inglés (las cifras destacadas, los indicadores por provincia y los minigráficos): en todas
@@ -201,6 +209,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
     (en / "comun.js").write_text(comun, encoding="utf-8", newline="\n")
     viejos += _js_viejos(T)
     viejos += _dist_viejos(T)
+    viejos += _leyes_viejas(T, resumen)
     hechas = []
     for pid, conf in T["paginas"].items():
         if pid not in paginas_es:
@@ -318,8 +327,21 @@ def _hreflang(h, pid, raiz, url_sitio=""):
 # el armado en verde. Acá se revisan al armar las tablas de cada ficha (los CSV de su pie), con las mismas reglas que nucleo.js.
 # los nombres propios de las tablas: quedan como son (los departamentos, desde Educación, etapa 2)
 # ("clave" es un código: los aglomerados y las regiones de la pobreza)
-# ("codigo", "destino" y "origen" son las claves de los países y las zonas de las tablas del comercio exterior: Sector externo, etapa 2)
-_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento", "aglomerados", "clave", "codigo", "destino", "origen"}
+# ("codigo" es la clave de los países de las tablas del comercio exterior: Sector externo, etapa 2. "destino" y "origen" también, pero solo
+# cuando la tabla trae al lado su nombre, "destino_nombre" u "origen_nombre", y en inglés "Ver tabla" no las muestra: _CLAVE_CON_NOMBRE)
+_NOMBRES = {"territorio", "nombre", "provincia", "jurisdiccion", "departamento", "aglomerados", "clave", "codigo"}
+_CLAVE_CON_NOMBRE = {"destino", "origen"}
+# Instituciones políticas: los tramos de años ("1983 a 1985 y desde 2023") y las listas de espacios políticos o de provincias ("Buenos Aires y CABA")
+# se pasan al inglés con una regla (tramos y sepY en scripts/en/nucleo.js): los espacios, cada uno con su inglés en "valores"
+_TRAMO = r"(?:\d{4}(?: a \d{4})?|desde \d{4})"
+_TRAMOS = re.compile(rf"{_TRAMO}(?:(?:, | y ){_TRAMO})*")
+_Y_ADENTRO = ["Cambiemos y Juntos por el Cambio", "UCR y aliados"]
+
+
+def _sep_y(s):
+    for i, x in enumerate(_Y_ADENTRO):
+        s = s.replace(x, f"§{i}§")
+    return [re.sub(r"§(\d)§", lambda m: _Y_ADENTRO[int(m[1])], x) for x in re.split(r", | y | e ", s)]
 
 
 def _columna_en(c, T):
@@ -330,29 +352,39 @@ def _columna_en(c, T):
 
 def _tablas(h, pid, T, sitio, conf=None):
     import csv
-    # una página sin fichas (la portada) dice en "tablas" cuáles mira
-    nombres = sorted(conf["tablas"]) if conf and "tablas" in conf else \
-        sorted({n for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
-    if not nombres and not (conf and "tablas" in conf):
+    # una página sin fichas (la portada) dice en "tablas" cuáles mira. Cada tabla va con su ficha: "columnas_ficha" y "tal_cual" van por ficha
+    # (las columnas con nombres propios, como los legisladores y los bloques de Instituciones políticas, quedan como están en esa ficha)
+    if conf and "tablas" in conf:
+        pares = [("", n) for n in sorted(conf["tablas"])]
+    else:
+        pares = sorted({(fid, n) for fid, cuerpo in re.findall(r'<article class="ficha[^"]*" id="([\w-]+)">(.*?)</article>', h, re.S)
+                        for pie in re.findall(r'<div class="pie">(.*?)</div>', cuerpo, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)})
+        con_ficha = {n for _, n in pares}
+        pares += sorted({("", n) for pie in re.findall(r'<div class="pie">(.*?)</div>', h, re.S) for n in re.findall(r'href="datos/(\w+)\.csv"', pie)
+                         if n not in con_ficha})
+    if not pares and not (conf and "tablas" in conf):
         raise FallaIngles(f"{pid}: no se encontraron las tablas de sus fichas (los CSV del pie)")
     faltan = []
-    for n in nombres:
+    for fid, n in pares:
+        tal_cual = set(T.get("tal_cual", {}).get(fid, []))
         with open(sitio / "datos" / f"{n}.csv", encoding="utf-8", newline="") as f:
             filas = list(csv.reader(f))
         cab = filas[0]
         for c in cab:
             if c == "codigo_indec" and "territorio" in cab:
                 continue
-            if not _columna_en(c, T):
+            if not _columna_en(c, T) and c not in T["columnas_ficha"].get(fid, {}):
                 faltan.append(f'columna "{c}" ({n}.csv) en "columnas"')
         for i, c in enumerate(cab):
             # (el código de la jurisdicción no se ve en "Ver tabla" cuando la tabla tiene el nombre: los insumos de la construcción)
-            if c in _NOMBRES or (c == "codigo_indec" and "territorio" in cab):
+            if c in _NOMBRES or c in tal_cual or (c == "codigo_indec" and "territorio" in cab) or (c in _CLAVE_CON_NOMBRE and c + "_nombre" in cab):
                 continue
             for fila in filas[1:]:
                 v = fila[i] if i < len(fila) else ""
                 dic = "nacionalidades" if c == "nacionalidad" else "valores"
                 if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}|[12]S\d{4}", v) or v in T[dic]:
+                    continue
+                if _TRAMOS.fullmatch(v) or c == "provincias" or (c == "espacios" and all(x in T["valores"] for x in _sep_y(v))):
                     continue
                 faltan.append(f'valor "{v}" ({n}.csv, {c}) en "{dic}"')
     if faltan:
@@ -455,6 +487,14 @@ def _entradas_js(texto):
             elif actual:
                 buf.append(l)
         cerrar()
+    # las asignaciones sueltas de TX ("TX["anioscong"] = ..."), hasta la línea que termina en punto y coma
+    for i, l in enumerate(lineas):
+        m = re.match(r'TX\["([\w-]+)"\] = ', l)
+        if m:
+            j = i
+            while j < len(lineas) and not lineas[j].rstrip().endswith(";"):
+                j += 1
+            out.setdefault(f"TX.{m[1]}", "\n".join(lineas[i:j + 1]))
     # las funciones de arriba del todo (las que copia EN.f)
     for i, l in enumerate(lineas):
         m = re.match(r"(?:function (\w+)\(|const (\w+) = )", l)
@@ -495,6 +535,19 @@ def _js_viejos(T):
     ahora = huellas_js(T)
     anotadas = json.loads(HUELLAS.read_text(encoding="utf-8")) if HUELLAS.exists() else {}
     return [f"{g}.{k}" for g, hs in ahora.items() for k, v in hs.items() if anotadas.get(g, {}).get(k) != v]
+
+
+def _leyes_viejas(T, resumen):
+    """Las leyes y los proyectos clave de Instituciones políticas (resumen.votaciones.leyes): cada una con su inglés en "leyes" de textos.json,
+    con la huella de su castellano (nombre|que|desenlace). Una que falta frena el armado, y una con inglés viejo se avisa como las demás."""
+    viejos = []
+    for l in (resumen.get("votaciones") or {}).get("leyes", []):
+        en = T.get("leyes", {}).get(l["k"])
+        if en is None:
+            raise FallaIngles(f'falta la ley {l["k"]} en "leyes" de textos.json')
+        if en[0] != huella(f'{l["nombre"]}|{l["que"]}|{l["desenlace"]}'):
+            viejos.append(f'leyes.{l["k"]}')
+    return viejos
 
 
 def _dist_viejos(T):

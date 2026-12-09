@@ -7,7 +7,7 @@ Pedido del autor del 28 de noviembre de 2026: rediseñar la navegación entera (
 | Pregunta | Respuesta |
 |---|---|
 | Modo oscuro (choca con "Solo modo claro" y hay unos 245 colores fijos en los gráficos) | En un PR aparte, después de la navegación. El botón aparece recién cuando todo el sitio, gráficos incluidos, esté adaptado |
-| Barra lateral (angosta las páginas de temas) | A prueba en una página de tema (Trabajo) y una de provincia (Chaco), con capturas, antes de pasarla a todas |
+| Barra lateral (angosta las páginas de temas) | A prueba en una página de tema (Trabajo) y una de provincia (Chaco), con capturas, antes de pasarla a todas. El 8 de diciembre de 2026, con las capturas, el autor eligió "pasarla a todas" |
 | Movimientos del pedido que cambian decisiones anteriores | Mover Datos destacados a Temas y la Corte Suprema dentro del Laboratorio, sin rótulos en mayúscula ni flechas. Las descripciones en gris, más chicas, quedan para confirmar (abajo) |
 | El menú Temas ("sigue siendo feo, sin jerarquizar") | Después de cuatro rondas de maquetas (once opciones, con referencias de navbar.gallery, Our World in Data, The Guardian y Statistics Netherlands), eligió el vidrio con capítulos: "me encanta este". Ver "Menú Temas" abajo |
 | La edición en inglés a medio hacer | Seguir la navegación en su propia rama, sin tocar la del inglés |
@@ -78,7 +78,7 @@ El mismo día en que se unió el #205, el autor pidió tres cosas: "siento que t
 
 - Las líneas grises de descripción, en un tamaño más chico, debajo de cada parte de Historias, de cada herramienta y del pie de Temas, y el rótulo "Artículo" en mono sobre el artículo destacado. La regla del 4 de octubre de 2026 pide un solo tamaño en los menús: si no las quiere, se sacan y quedan solo los nombres.
 - El fondo de Provincias, Historias y Herramientas, blanco al 97% con un desenfoque leve. Temas ya lleva el vidrio que eligió el autor: si le gusta, los otros tres pueden seguirlo.
-- La barra lateral de prueba (Trabajo y Chaco): si se queda, se pasa a todas las páginas de temas y de provincias. Si no, se vacían `LATERAL_PRUEBA` y `LATERAL_PRUEBA_PROV`.
+- La barra lateral: desde el 8 de diciembre de 2026 en todas las páginas de temas y de provincias (ver "Barra lateral").
 
 ## Para la edición en inglés
 
@@ -130,11 +130,11 @@ Todos los destinos existen en `sitio/` (lo controla `prueba_navegacion.py`).
 
 Fuera de los menús, como antes: Consultas con IA (solo con `consulta_ia`), el consultor de pobreza (desde Pobreza y hogares), el Explorador de relaciones, Sobre nosotros, Usar los datos y Contacto (en el pie).
 
-## Barra lateral (a prueba)
+## Barra lateral
 
-`LATERAL_PRUEBA` (Trabajo) y `LATERAL_PRUEBA_PROV` (Chaco) en 03. En Trabajo, desde 1200 píxeles: los temas de su grupo (adónde ir) y, aparte, "En esta página" con las preguntas de las fichas (dónde estoy), plegable, con la preferencia en `localStorage` (`datina.lateral.v1`). En Chaco, arriba del menú del costado que ya existía, la jurisdicción anterior, la siguiente y el menú con las 24. Pasarla a todas espera el visto bueno del autor.
+Desde el 8 de diciembre de 2026 (decisión del autor, con capturas de Trabajo y Chaco frente a Economía y Corrientes: "pasarla a todas") va en todas las páginas de los cuatro grupos de temas (`LATERAL` en 03, que sale de `GRUPOS`) y en las 24 de provincia. Antes estuvo a prueba en Trabajo y Chaco. En cada tema, desde 1200 píxeles: los temas de su grupo (adónde ir) y, aparte, "En esta página" con las preguntas de las fichas (dónde estoy), plegable, con la preferencia en `localStorage` (`datina.lateral.v1`). En Chaco, arriba del menú del costado que ya existía, la jurisdicción anterior, la siguiente y el menú con las 24. Pasarla a todas espera el visto bueno del autor.
 
 ## Pendiente
 
 - Modo oscuro: PR aparte (respuesta del autor). Hace falta pasar a variables los colores fijos de los gráficos (`datina.js`, sus partes, `rutas.js`, `mesas.js`, `mudanzas.js`), los mapas de Leaflet y MapLibre y el consultor de pobreza, y después el botón en la barra.
-- Barra lateral en todas las páginas de temas y de provincias: con el visto bueno del autor sobre la prueba.
+- Barra lateral en todas las páginas de temas y de provincias: hecho el 8 de diciembre de 2026. En las páginas con capítulos, "En esta página" lista las fichas de todos los capítulos y el enlace abre el capítulo de la ficha.
