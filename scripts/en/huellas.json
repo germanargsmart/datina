@@ -17,6 +17,10 @@
     "dmEdades": "8ea686de"
   },
   "comun": {
+    "FECHA_DD.f-ant-bases": "056354e5",
+    "FECHA_DD.f-ant-paises": "b92c53ca",
+    "FECHA_DD.f-ant-tratado": "43a98328",
+    "FECHA_DD.f-parques": "ab8389a4",
     "CLAVE.f-empleo": "3bcbe71b",
     "CLAVE.f-salarios": "a46d86c4",
     "CLAVE.f-informalidad": "3742d7c3",
@@ -324,7 +328,7 @@
     "SERIE_CIFRA.x-hogares-crec": "00787d40",
     "SERIE_CIFRA.x-demanda-total": "8e0e0ae0",
     "SERIE_CIFRA.x-demanda-ytd": "51d1a5e2",
-    "SERIE_CIFRA.f-meses": "e7de8226",
+    "SERIE_CIFRA.f-meses": "a7cd6103",
     "CLAVE.f-protegida": "05c40bcc",
     "CLAVE.f-parques": "fe28036b",
     "CLAVE.f-visitas": "4021b40e",
@@ -355,6 +359,7 @@
     "SERIE_CIFRA.f-pesca": "b64de8fd",
     "SERIE_CIFRA.f-clima": "84012da4"
   },
+  "datos-destacados": {},
   "inicio": {
     "parte": "c9248b3a",
     "APOYO_DEST.f-ant-bases": "fcf715f2",

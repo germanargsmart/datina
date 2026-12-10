@@ -4203,6 +4203,7 @@ const FECHA_DD = {
 "f-ant-tratado": () => `El último país se sumó en ${ANT.tr_ult_anio}`,
 "f-parques": () => `Con las áreas creadas hasta ${nt.pn_ultima_anio}`,
 };
+if (IDIOMA === "en") enIngles("FECHA_DD", FECHA_DD);
 const EMOJI_DEST = {"f-nacimientos": "👶", "f-salarios": "💵", "f-homicidios": "🛡️", "f-petroleo": "🛢️", "f-esperanza": "⏳", "f-inflacion": "🛒",
 "f-sin-condena": "⚖️", "f-ant-bases": "🐧", "f-pobreza": "🏠", "f-desocupacion": "💼", "f-jueces-federales": "👩‍⚖️", "f-combustibles": "⛽"};
 const ANILLO_DEST = {"f-pobreza": () => R.pobreza.pob, "f-desocupacion": () => DSO.pais, "f-sin-condena": () => SG.sn_sin,
@@ -4219,7 +4220,7 @@ document.querySelectorAll(".destacado[data-clave], .dd-dato[data-clave]").forEac
 const id = a.dataset.clave, c = CLAVE[id];
 if (IDIOMA === "en" && c) EN.cubierto("CLAVE", [id]);
 if (!c) { if (a.classList.contains("dd-dato")) a.hidden = true; return; }
-const [, num, resto] = String(c[0]).match(/^((?:N\.º |US\$)?[+\u2212-]?[\d.,]+%?(?: mil millones| millones| mil| thousand| million| billion)?)\s*(.*)$/) || [, c[0], ""];
+const [, num, resto] = String(c[0]).match(/^((?:N\.º |US\$)?[+\u2212-]?[\d.,]+%?(?: mil millones| millones| million| billion| thousand| mil)?)\s*(.*)$/) || [, c[0], ""];
 const fecha = a.classList.contains("dd-dato") && FECHA_DD[id];
 a.querySelector(".c-num").innerHTML = a.classList.contains("destacado") ? icoDest(id) + `<span class="c-cifra">${num}</span>` : num;
 a.querySelector(".c-txt").innerHTML = (resto ? resto + " " : "") + c[1] + (fecha ? `. ${fecha()}` : "");
@@ -4715,7 +4716,8 @@ T.envejecimiento_pais.filter(r => (r.anio - T.envejecimiento_pais[0].anio) % 2 =
 "x-hogares-crec": () => serieM(`Demanda eléctrica de los hogares, índice ${T.energia_hogares[0].anio} = 100`, T.energia_hogares.map(r => [r.anio, r.idx_residencial]), n0),
 "x-demanda-total": () => serieM("Demanda eléctrica total por año, en gigavatios hora", T.energia_hogares.map(r => [r.anio, r.total]), n0),
 "x-demanda-ytd": () => SERIE_CIFRA["x-demanda-total"](),
-"f-meses": () => serieM("Demanda eléctrica por mes, en gigavatios hora", T.energia_estacionalidad.map(r => [MESES[r.mes - 1].slice(0, 3), r.gwh]), n0, 12, e.mes_max.slice(0, 3)),
+"f-meses": () => { const c = s => IDIOMA === "en" ? EN.f.mesCorto(MESES.indexOf(s) + 1) : s.slice(0, 3);
+return serieM("Demanda eléctrica por mes, en gigavatios hora", T.energia_estacionalidad.map(r => [c(MESES[r.mes - 1]), r.gwh]), n0, 12, c(e.mes_max)); },
 "f-receptivo": () => serieM("Turistas no residentes por año, en millones", T.turistas_no_residentes_anual.map(r => [r.anio, r.turistas / 1e6]), n1),
 "x-turistas-doce": () => SERIE_CIFRA["f-receptivo"](),
 "f-hoteles": () => serieM("Viajeros en hoteles y parahoteles por año, en millones", T.viajeros_hoteles_anual.map(r => [r.anio, r.total / 1e6]), n1),
@@ -4732,7 +4734,7 @@ T.envejecimiento_pais.filter(r => (r.anio - T.envejecimiento_pais[0].anio) % 2 =
 "f-clima": () => serieM("Desvío de la temperatura media anual respecto del promedio de 1991 a 2020, en °C", T.clima_desvio.map(r => [r.anio, r.desvio_temperatura]), grados, 10, cu.cl_max_anio),
 };
 if (IDIOMA === "en") { const m = {}; enIngles("SERIE_CIFRA", m); Object.keys(SERIE_CIFRA).forEach(id => { const f = SERIE_CIFRA[id];
-SERIE_CIFRA[id] = () => { const o = f(); if (!o) return o; if (!(id in m)) enFalta(`SERIE_CIFRA ${id}`); return {...o, tit: m[id]}; }; }); }
+SERIE_CIFRA[id] = () => { const o = f(); if (!o) return o; if (!(id in m)) enFalta(`SERIE_CIFRA ${id}`); return {...o, tit: m[id]}; }; SERIE_CIFRA[id].orig = f; }); }
 const miniIndp = i => { const c = INDP[i]; return c && provM(`${c.lab}: ${c.det}`, c.d, c.k, c.pais, c.f); };
 function htmlMini(o) {
 const W = 252, H = 92, top = 16, base = H - 16, esc2 = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
@@ -4791,8 +4793,9 @@ if (!conm) return;
 const grupos = [...document.querySelectorAll(".dd-grupo")], bots = [...conm.querySelectorAll("button")];
 const esc3 = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
 const tablasDe = id => {
+const fuente = g => g && String(g.orig || g);
 const f = SERIE_CIFRA[id]; if (!f) return [];
-const otra = String(f).match(/SERIE_CIFRA\["([\w-]+)"\]/), src = String(f) + (otra && SERIE_CIFRA[otra[1]] ? String(SERIE_CIFRA[otra[1]]) : "");
+const otra = fuente(f).match(/SERIE_CIFRA\["([\w-]+)"\]/), src = fuente(f) + (otra && SERIE_CIFRA[otra[1]] ? fuente(SERIE_CIFRA[otra[1]]) : "");
 return [...new Set([...src.matchAll(/\bT\.(\w+)/g)].map(m => m[1]))].filter(n => DIFERIDAS[n] && !T[n]);
 };
 const W = 240, H = 58, X0 = 4, X1 = W - 4;
@@ -4803,17 +4806,20 @@ const x = i => X0 + 4 + i * (X1 - X0 - 8) / (n - 1), y = v => 8 + (1 - (v - lo) 
 const k = o.hl != null ? Math.max(0, d.findIndex(r => String(r[0]) === String(o.hl))) : n - 1;
 const linea = d.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(r[1]).toFixed(1)}`).join("");
 const area = `${linea}L${x(n - 1).toFixed(1)} ${H - 18}L${x(0).toFixed(1)} ${H - 18}Z`;
-const lab = `${o.tit}: ${o.f(d[0][1])} en ${d[0][0]} y ${o.f(d[n - 1][1])} en ${d[n - 1][0]}`;
+const lab = IDIOMA === "en" ? EN.f.ddSerie(o.tit, o.f(d[0][1]), d[0][0], o.f(d[n - 1][1]), d[n - 1][0])
+: `${o.tit}: ${o.f(d[0][1])} en ${d[0][0]} y ${o.f(d[n - 1][1])} en ${d[n - 1][0]}`;
 return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc3(lab)}"><path class="dd-area" d="${area}"/><path class="dd-linea" d="${linea}"/>` +
 `<circle class="dd-punto" cx="${x(k).toFixed(1)}" cy="${y(d[k][1]).toFixed(1)}" r="4.5"/>` +
 `<text x="${X0}" y="${H - 2}" class="dd-mx">${esc3(d[0][0])}</text><text x="${X1}" y="${H - 2}" class="dd-mx" text-anchor="end">${esc3(d[n - 1][0])}</text></svg>`;
 }
 const ps = [...o.prov].sort((a, b) => a.v - b.v), lo = ps[0].v, hi = ps[ps.length - 1].v, rango = hi - lo || 1, x = v => X0 + 6 + (v - lo) / rango * (X1 - X0 - 12);
 const pais = o.pais != null && isFinite(o.pais) && o.pais >= lo && o.pais <= hi ? `<line class="dd-pais" x1="${x(o.pais).toFixed(1)}" x2="${x(o.pais).toFixed(1)}" y1="10" y2="${H - 26}"/>` : "";
-const lab = `${o.tit}: de ${o.f(lo)} en ${NOMBRES[ps[0].c]} a ${o.f(hi)} en ${NOMBRES[ps[ps.length - 1].c]}` + (o.pais != null ? `, país ${o.f(o.pais)}` : "");
+const nomD = c => IDIOMA === "en" ? EN.nom(NOMBRES[c]) : NOMBRES[c];
+const lab = IDIOMA === "en" ? EN.f.ddProv(o.tit, o.f(lo), nomD(ps[0].c), o.f(hi), nomD(ps[ps.length - 1].c), o.pais != null ? o.f(o.pais) : null)
+: `${o.tit}: de ${o.f(lo)} en ${NOMBRES[ps[0].c]} a ${o.f(hi)} en ${NOMBRES[ps[ps.length - 1].c]}` + (o.pais != null ? `, país ${o.f(o.pais)}` : "");
 return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc3(lab)}"><line class="dd-eje" x1="${X0}" x2="${X1}" y1="${(H - 26) / 2 + 5}" y2="${(H - 26) / 2 + 5}"/>${pais}` +
 ps.map(r => `<circle class="dd-prov" cx="${x(r.v).toFixed(1)}" cy="${(H - 26) / 2 + 5}" r="4"/>`).join("") +
-`<text x="${X0}" y="${H - 2}" class="dd-mx">${esc3(NOMBRES[ps[0].c])}</text><text x="${X1}" y="${H - 2}" class="dd-mx" text-anchor="end">${esc3(NOMBRES[ps[ps.length - 1].c])}</text></svg>`;
+`<text x="${X0}" y="${H - 2}" class="dd-mx">${esc3(nomD(ps[0].c))}</text><text x="${X1}" y="${H - 2}" class="dd-mx" text-anchor="end">${esc3(nomD(ps[ps.length - 1].c))}</text></svg>`;
 }
 const hechos = new Set();
 async function minis(g) {

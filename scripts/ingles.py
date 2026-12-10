@@ -649,6 +649,8 @@ def _resto(h, pid, conf, T, cruda, viejos):
     castellano ("comun"), y los de "Para entender los datos", por _explicador. Uno que no tiene inglés frena el armado."""
     comun = T["comun"]
     titulos_art = {hu: en for hu, en in T.get("articulos", {}).values()}
+    # las preguntas de las fichas fuera de su página (Datos destacados, etapa 5, 10 de diciembre de 2026): el inglés de su h2, por la huella
+    preguntas = {f["h2"][0]: f["h2"][1] for f in T["fichas"].values() if isinstance(f, dict) and "h2" in f}
     propios = {}
     for hu, txt in conf.get("textos", []):
         propios[hu] = txt
@@ -656,7 +658,7 @@ def _resto(h, pid, conf, T, cruda, viejos):
     guardado = []
 
     def guardar(m):
-        guardado.append(m[0])
+        guardado.append(m if isinstance(m, str) else m[0])
         return f"<\x00{len(guardado) - 1}\x00>"
     i = h.index("<body")
     cabeza, cuerpo = h[:i], h[i:]
@@ -664,6 +666,20 @@ def _resto(h, pid, conf, T, cruda, viejos):
     cuerpo = re.sub(r'<article class="ficha.*?</article>|<script.*?</script>|<style.*?</style>|<!--.*?-->', guardar, cuerpo, flags=re.S)
     cuerpo = re.sub(r'(<div class="explicador" id="para-entender">.*?)(?=<nav class="pasos"|</section>)',
                     lambda m: re.sub(r'<a [^>]*target="_blank"[^>]*>.*?</a>', guardar, m[1], flags=re.S), cuerpo, count=1, flags=re.S)
+    # los botones de los grupos de Datos destacados: su nombre corto en inglés ("grupos" de la página, por su data-g), porque el castellano
+    # repite el de una sección ("Trabajo" es el grupo Trabajo y economía, y en el menú, la sección Trabajo, "Jobs"), y su title, por "comun"
+    def boton(m):
+        g = m[1]
+        if g not in conf.get("grupos", {}):
+            raise FallaIngles(f'{pid}: el grupo "{g}" no tiene su nombre corto en inglés ("grupos" de la página en textos.json)')
+        def titulo(t):
+            es = html.unescape(t[1])
+            if es not in comun:
+                raise FallaIngles(f'{pid}: el title "{es}" del grupo "{g}" no tiene inglés en "comun" de textos.json')
+            return f'title="{html.escape(comun[es])}"'
+        b = re.sub(r'title="([^"]+)"', titulo, m[0])
+        return guardar(re.sub(r">[^<]*</button>$", ">" + html.escape(conf["grupos"][g], quote=False) + "</button>", b))
+    cuerpo = re.sub(r'<button type="button" data-g="(\w+)"[^>]*>[^<]*</button>', boton, cuerpo)
     faltan = []
 
     def ingles(s, donde):
@@ -674,6 +690,8 @@ def _resto(h, pid, conf, T, cruda, viejos):
             return explic[t]
         if huella(t) in propios:
             return propios[huella(t)]
+        if huella(t) in preguntas:
+            return preguntas[huella(t)]
         if t in comun:
             return comun[t]
         # los títulos de los artículos (el menú Historias en cajas lista ocho, 30 de noviembre de 2026): los de "articulos", por la huella
@@ -763,10 +781,12 @@ if __name__ == "__main__":
         cuerpo = re.sub(r'(<div class="explicador" id="para-entender">.*?)(?=<nav class="pasos"|</section>)',
                         lambda m: re.sub(r'<a [^>]*target="_blank"[^>]*>.*?</a>', "<x>", m[1], flags=re.S), cuerpo, count=1, flags=re.S)
         faltan = {}
+        preg = {f["h2"][0] for f in T["fichas"].values() if isinstance(f, dict) and "h2" in f}
+        cuerpo = re.sub(r'<button type="button" data-g="\w+"[^>]*>[^<]*</button>', "<x>", cuerpo)
         for s in re.findall(r">([^<]+)<", cuerpo) + re.findall(r'\b(?:aria-label|aria-roledescription|title|placeholder|alt|data-corta)="([^"]+)"', cuerpo):
             t = html.unescape(s.strip())
             if t and not re.fullmatch(r"[\W\d_]*", t) and t not in _COMO_ESTA and t not in explic and t not in T["comun"] \
-                    and huella(t) not in {hu for hu, _ in T["paginas"].get(pid, {}).get("textos", [])} and not any(re.fullmatch(p, t) for p, _ in T.get("comun_patrones", [])):
+                    and huella(t) not in preg and huella(t) not in {hu for hu, _ in T["paginas"].get(pid, {}).get("textos", [])} and not any(re.fullmatch(p, t) for p, _ in T.get("comun_patrones", [])):
                 faltan[huella(t)] = t
         sys.stdout.reconfigure(encoding="utf-8")
         print(json.dumps({
