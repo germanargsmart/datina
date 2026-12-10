@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay veinte páginas en inglés: la portada y los tres primeros grupos de temas, Personas y bienestar (Población, Migraciones, Salud, Educación y Pobreza y hogares), Trabajo y economía (Trabajo, Precios y actividad, Sector privado, Construcción, Cuentas públicas, Sector externo y Turismo) y Estado y sociedad (Seguridad, Justicia e Instituciones políticas) y Territorio y recursos (Movilidad, Energía, Petróleo y gas y Naturaleza, en la rama `claude/ingles-etapa4`).
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay veintiuna páginas en inglés: la portada, los cuatro grupos de temas (Personas y bienestar, Trabajo y economía, Estado y sociedad y Territorio y recursos) y Datos destacados. Faltan las 24 provincias.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -360,6 +360,22 @@ Rama `claude/ingles-etapa2`, de a un grupo por PR, en el orden del menú: Person
   - **La prueba en Chrome** toma también los nombres de la lista de áreas de Parques Nacionales (`parques_nacionales_lista`, que la ficha no ofrece en el pie) y acepta "Parque Nacional del Sud", que va con su traducción al lado.
   - **Términos de esta ronda** (regla 6): *metric tons*, *landed* (la pesca desembarcada), *season* (la campaña agrícola y la temporada antártica), *first- and second-crop soybeans*, *Antarctic Specially Protected/Managed Area*, *consultative party*, *ice shelf*, *sea ice extent*, *temperature anomaly*.
 - Revisión del editor: `ingles/revision_editor_20.md` (Movilidad, Energía y Petróleo y gas) y `21` (Naturaleza), con lo que vio del castellano.
+
+## Etapa 5: Datos destacados y las 24 provincias (desde el 10 de diciembre de 2026)
+
+El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del inglés se numeraron por grupo de temas (etapas 2, 3 y 4), así que la etapa 5 de los PR es lo que sigue del alcance que decidió el autor: Datos destacados y las 24 provincias (el punto 3 del "Orden propuesto"). Los artículos y las herramientas (puntos 4 y 5) siguen para después. Dos PR, uno por vez: Datos destacados primero, que es chico y ya estaba en `HTML_ES`, y después las provincias.
+
+**Datos destacados (10 de diciembre de 2026, rama `claude/ingles-etapa5`)**: `sitio/en/datos-destacados` entera en inglés: los cuatro grupos, sus 158 celdas con la cifra, su texto y su minigráfico, y los enlaces de todas las páginas en inglés a "Key figures" llevan ahora a la página en inglés. Lo que se sumó:
+
+- **Las preguntas de las fichas fuera de su página**: `_resto` de `ingles.py` busca el inglés de un texto también entre los `h2` de las fichas, por la huella del castellano. Si el castellano de una pregunta cambia, la ficha y Datos destacados avisan juntas.
+- **Los botones de los grupos** llevan un nombre corto en inglés por su `data-g` (`"grupos"` de la página en `textos.json`: People, Work, State, Land) y no por su texto: "Trabajo" es ahí el grupo Trabajo y economía y en el menú la sección Trabajo ("Jobs").
+- **`FECHA_DD`** (la fecha que se suma al texto de cuatro cifras) pasa al inglés con `enIngles("FECHA_DD", ...)`, y sus entradas están en `"js_comun"`. Los nombres de los minigráficos para lectores de pantalla, con `EN.f.ddSerie` y `EN.f.ddProv`, y las provincias de sus rótulos, con `EN.nom`.
+- **Tres arreglos que se vieron con la página en inglés**:
+  - la cifra en millones se cortaba ("US$21,198 mil" y "lion" en la línea de abajo): la expresión que separa la cifra de su texto probaba " mil" antes que " million";
+  - en inglés cada función de `SERIE_CIFRA` va envuelta para cambiar su título, y Datos destacados buscaba en su código qué tablas bajar: ahora la envoltura guarda la original (`.orig`), y las reservas y el riesgo país vuelven a tener su minigráfico;
+  - el minigráfico de los meses de la electricidad decía "ene" y "dic" también en inglés ("Jan." y "Dec.", con `EN.f.mesCorto`).
+- **La prueba en Chrome** abre cada grupo de Datos destacados: lee sus textos y el nombre de cada minigráfico, y compara la cifra de cada celda y cuántos minigráficos se dibujan. El texto de la celda y los rótulos de los minigráficos no se comparan por cifras: dicen lo mismo con otras ("doce meses" y "12 months", "2.º sem." y "July–Dec.").
+- Revisión del editor: `ingles/revision_editor_22.md`, con lo que vio del castellano.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

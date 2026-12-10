@@ -534,6 +534,12 @@ return {
 `the most visited national park in ${R.visitas_parque.ult}`],
 };
 });
+EN.anotar("FECHA_DD", () => { const ANT = R.antartida; return {
+"f-ant-bases": () => `According to COMNAP, the Council of Managers of National Antarctic Programs, as of ${per(ANT.comnap_fecha)}`,
+"f-ant-paises": () => `According to COMNAP, as of ${per(ANT.comnap_fecha)}`,
+"f-ant-tratado": () => `The most recent country joined in ${ANT.tr_ult_anio}`,
+"f-parques": () => `The total includes the areas created through ${R.naturaleza.pn_ultima_anio}`,
+}; });
 EN.anotar("SERIE_CIFRA", () => ({
 "x-nacimientos": "Births per year",
 "f-adolescentes": "Births to mothers under 20 per 100 births, by year",
@@ -556,9 +562,9 @@ EN.anotar("SERIE_CIFRA", () => ({
 "f-mortalidad": `Infant mortality per 1,000 live births, average for ${per(R.mortalidad.tri_act)}`,
 "f-salario-docente": `Gross monthly salary of a primary school teacher, pesos, ${per(R.docentes.trim)}`,
 "f-inversion-educativa": `Investment per public school student, pesos in ${R.inversion_edu.anio}`,
-"f-aprender": `6th-grade math: % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
-"x-aprender-len": `6th-grade language: % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
-"x-aprender-debajo": `6th-grade math: % below the basic level, Aprender ${R.aprender.anio}`,
+"f-aprender": `6th-grade math, % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
+"x-aprender-len": `6th-grade language, % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
+"x-aprender-debajo": `6th-grade math, % below the basic level, Aprender ${R.aprender.anio}`,
 "f-escolarizacion": `Secondary school enrollment, %, ${R.escolarizacion.fin}`,
 "f-pisa": "Argentina's PISA math score, by round (without 2015, which is not comparable)",
 "f-isac": "Construction activity, annual average, index 2004 = 100",
@@ -570,9 +576,9 @@ EN.anotar("SERIE_CIFRA", () => ({
 "x-viviendas-construccion": "Homes under construction per 1,000 homes, 2022 census",
 "f-empresas": "Private companies with employees per 1,000 residents",
 "x-emp-top": "Private companies with employees per 1,000 residents",
-"f-dinamica-empresas": "Net change in companies per year: entry rate minus exit rate",
-"x-emp-saldo": "Net change in companies per year: entry rate minus exit rate",
-"x-emp-negativos": "Net change in companies per year: entry rate minus exit rate",
+"f-dinamica-empresas": "Net change in companies per year (entry rate minus exit rate)",
+"x-emp-saldo": "Net change in companies per year (entry rate minus exit rate)",
+"x-emp-negativos": "Net change in companies per year (entry rate minus exit rate)",
 "f-cuentas-nacion": "National public sector primary balance, % of GDP",
 "f-deuda": "Central government gross debt, % of GDP",
 "f-empleo-publico": `Provincial administration positions per 1,000 residents, ${R.gobierno.empleo.anio}`,

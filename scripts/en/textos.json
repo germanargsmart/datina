@@ -1,6 +1,16 @@
 {
   "_": "Los textos fijos de la edición en inglés (docs/roadmap/INGLES.md). Los usa scripts/ingles.py. En fichas, cada texto va con la huella del castellano del que sale (python scripts/ingles.py f-...): si el castellano cambia, el armado avisa que el inglés quedó viejo. Los {{ruta}} con fechas llevan |per (May 2026) o |corto (Q2 2026).",
   "paginas": {
+    "datos-destacados": {
+      "titulo": "Key figures",
+      "descripcion": "Key figures: What is the main number on each topic? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "js": [],
+      "grupos": {"personas": "People", "economia": "Work", "estado": "State", "territorio": "Land"},
+      "textos": []
+    },
     "inicio": {
       "titulo": "Datina: Argentina, province by province",
       "descripcion": "Datina: Argentina, province by province. Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them.",
@@ -1171,6 +1181,10 @@
     }
   },
   "js_comun": [
+    "FECHA_DD.f-ant-bases",
+    "FECHA_DD.f-ant-paises",
+    "FECHA_DD.f-ant-tratado",
+    "FECHA_DD.f-parques",
     "CLAVE.f-empleo",
     "CLAVE.f-salarios",
     "CLAVE.f-informalidad",
@@ -1753,6 +1767,7 @@
     "Tucumán": "Tucumán",
     "Artículos": "Articles",
     "Datos destacados": "Key figures",
+    "Grupo de temas": "Topic groups",
     "Laboratorio": "Lab",
     "La Corte Suprema": "The Supreme Court",
     "Curiosidades": "Odd facts",

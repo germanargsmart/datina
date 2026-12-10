@@ -132,6 +132,16 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       await p.eval(`document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}))`);
     }
   }
+  // Datos destacados (etapa 5): cada grupo, con sus textos y el nombre de cada minigráfico, que se dibujan al abrir el grupo, y la cifra de
+  // cada celda. Solo la cifra: su texto y los rótulos de los minigráficos dicen lo mismo con otras cifras ("doce meses" y "12 months", "2.º sem."
+  // y "July–Dec.", "oct 26" y "Oct. 2026"). Cuántos minigráficos se dibujan sí tiene que dar igual
+  const ng = await p.eval(`document.querySelectorAll(".dd-grupos button").length`);
+  for (let i = 0; i < ng; i++) {
+    await p.eval(`document.querySelectorAll(".dd-grupos button")[${i}].click()`); await espera(2500); await juntar();
+    if (completo !== "sin-cifras") cifras["dd-" + i] = await p.eval(`(() => { const g = [...document.querySelectorAll(".dd-grupo")].find(x => !x.hidden);
+      const ds = [...g.querySelectorAll(".dd-dato")].filter(d => !d.hidden);
+      return {clave: ds.map(d => d.querySelector(".c-num").textContent), graf: [], tabla: [String(g.querySelectorAll(".dd-mini svg").length)]}; })()`);
+  }
   if (completo !== "sin-cifras" && await p.eval(`!!document.querySelector(".destacado .c-cifra")`))
     cifras.destacados = await p.eval(`({clave: "", graf: [...document.querySelectorAll(".destacado .c-cifra, .destacado .c-fila-x")].map(t => t.textContent), tabla: []})`);
   if (await p.eval(`!!document.getElementById("busca-portada")`)) {

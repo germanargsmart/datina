@@ -592,6 +592,13 @@ EN.anotar("EXTRA", () => {
       `the most visited national park in ${R.visitas_parque.ult}`],
   };
 });
+// Datos destacados (etapa 5): la fecha de las cifras cuyo texto no la dice (FECHA_DD en datina.js)
+EN.anotar("FECHA_DD", () => { const ANT = R.antartida; return {
+  "f-ant-bases": () => `According to COMNAP, the Council of Managers of National Antarctic Programs, as of ${per(ANT.comnap_fecha)}`,
+  "f-ant-paises": () => `According to COMNAP, as of ${per(ANT.comnap_fecha)}`,
+  "f-ant-tratado": () => `The most recent country joined in ${ANT.tr_ult_anio}`,
+  "f-parques": () => `The total includes the areas created through ${R.naturaleza.pn_ultima_anio}`,
+}; });
 // el título del minigráfico de cada tarjeta de "En cifras" (SERIE_CIFRA en datina.js)
 EN.anotar("SERIE_CIFRA", () => ({
   "x-nacimientos": "Births per year",
@@ -617,9 +624,9 @@ EN.anotar("SERIE_CIFRA", () => ({
   // Educación (etapa 2)
   "f-salario-docente": `Gross monthly salary of a primary school teacher, pesos, ${per(R.docentes.trim)}`,
   "f-inversion-educativa": `Investment per public school student, pesos in ${R.inversion_edu.anio}`,
-  "f-aprender": `6th-grade math: % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
-  "x-aprender-len": `6th-grade language: % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
-  "x-aprender-debajo": `6th-grade math: % below the basic level, Aprender ${R.aprender.anio}`,
+  "f-aprender": `6th-grade math, % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
+  "x-aprender-len": `6th-grade language, % at a satisfactory or advanced level, Aprender ${R.aprender.anio}`,
+  "x-aprender-debajo": `6th-grade math, % below the basic level, Aprender ${R.aprender.anio}`,
   "f-escolarizacion": `Secondary school enrollment, %, ${R.escolarizacion.fin}`,
   "f-pisa": "Argentina's PISA math score, by round (without 2015, which is not comparable)",
   // Construcción (etapa 2)
@@ -633,9 +640,9 @@ EN.anotar("SERIE_CIFRA", () => ({
   // Empresas (etapa 2)
   "f-empresas": "Private companies with employees per 1,000 residents",
   "x-emp-top": "Private companies with employees per 1,000 residents",
-  "f-dinamica-empresas": "Net change in companies per year: entry rate minus exit rate",
-  "x-emp-saldo": "Net change in companies per year: entry rate minus exit rate",
-  "x-emp-negativos": "Net change in companies per year: entry rate minus exit rate",
+  "f-dinamica-empresas": "Net change in companies per year (entry rate minus exit rate)",
+  "x-emp-saldo": "Net change in companies per year (entry rate minus exit rate)",
+  "x-emp-negativos": "Net change in companies per year (entry rate minus exit rate)",
   // Cuentas públicas (etapa 2)
   "f-cuentas-nacion": "National public sector primary balance, % of GDP",
   "f-deuda": "Central government gross debt, % of GDP",

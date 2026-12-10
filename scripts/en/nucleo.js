@@ -183,6 +183,11 @@ window.EN = {
     // el pie del minigráfico de las 24 en "En cifras"
     miniPie: (alto, va, bajo, vb, pais, linea, elegida, ve) => `Highest: ${alto} (${va}). Lowest: ${bajo} (${vb}).` +
       (pais != null ? ` Argentina: ${pais}${linea ? ", the dotted line" : ""}.` : "") + (elegida ? ` In yellow, ${elegida} (${ve}).` : ""),
+    // el nombre de los minigráficos de Datos destacados (mini() en datina.js): la serie, del primer año al último, o las 24, de la más baja a la más alta
+    // el mes abreviado como en el resto del inglés ("Jan.", "Sept.", "June"): el minigráfico de los meses de la electricidad
+    mesCorto: n => { const m = MES_EN[n - 1]; return m.length <= 4 ? m : m === "September" ? "Sept." : m.slice(0, 3) + "."; },
+    ddSerie: (tit, a, pa, b, pb) => `${tit}: ${a} in ${pa} and ${b} in ${pb}`,
+    ddProv: (tit, lo, plo, hi, phi, pais) => `${tit}: from ${lo} in ${plo} to ${hi} in ${phi}` + (pais != null ? `, Argentina ${pais}` : ""),
     // la vista "Cantidad" de las fichas de seguridad social (textoCantidad en datina.js)
     textoCantidad: (filas, k, inicio, vista) => {
       const ord = [...filas].sort((p, q) => q[k] - p[k]), [p1, p2, p3] = ord.map(r => ({...r, territorio: nom(r.territorio)})), ult = nom(ord[ord.length - 1].territorio);
