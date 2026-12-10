@@ -20,6 +20,8 @@ const per = (s, corto = false) => {
   if (/^\d{4}(\/\d{2})?$/.test(s)) return s;
   // dos años o dos temporadas ("2012 a 2014", "2022/23 a 2025/26")
   if ((m = s.match(/^(\d{4}(?:\/\d{2})?) a (\d{4}(?:\/\d{2})?)$/))) return `${m[1]} through ${m[2]}`;
+  // dos años sueltos ("2025 y 2026": las visitas a cada parque de Naturaleza)
+  if ((m = s.match(/^(\d{4}) y (\d{4})$/))) return `${m[1]} and ${m[2]}`;
   if ((m = s.match(new RegExp(`^(\\d{1,2}) de ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[2])]} ${+m[1]}, ${m[3]}`;
   if ((m = s.match(new RegExp(`^${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} ${m[2]}`;
   if ((m = s.match(new RegExp(`^${MES} a ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} through ${MES_EN[MES_ES.indexOf(m[2])]} ${m[3]}`;
@@ -44,11 +46,16 @@ const NOM = {"CABA": "Buenos Aires City", "Ciudad de Buenos Aires": "Buenos Aire
   "Partidos del Gran Buenos Aires": "Greater Buenos Aires suburbs", "Partidos del GBA": "Greater Buenos Aires suburbs", "Todo el país": "Argentina", "Total del país": "Argentina", "País": "Argentina",
   "31 aglomerados urbanos": "31 urban areas",
   // las regiones de la EPH (Pobreza y hogares), en las barras y las tablas: dentro de una oración llevan artículo (scripts/en/partes/pobreza.js)
-  "Noreste": "Northeast", "Noroeste": "Northwest", "Pampeana": "Pampas"};
+  "Noreste": "Northeast", "Noroeste": "Northwest", "Pampeana": "Pampas",
+  // los yacimientos del mar a más de doce millas de la costa, que son del Estado nacional (Petróleo y gas, etapa 4)
+  "Mar argentino": "Federal offshore",
+  // la electricidad de CABA y la provincia, que CAMMESA da juntas (Energía, etapa 4)
+  "CABA y Buenos Aires": "Buenos Aires City and Buenos Aires Province"};
 const nom = s => NOM[s] || String(s).replace(/^Gran /, "Greater ");
 // el nombre corto de las barras en el celular, donde el castellano no lo necesita: "Buenos Aires Province" no entra en 390 píxeles
 // y los destinos de las exportaciones sin detalle (Sector externo): cortado, "No detail (statistical con…" terminaba en una palabra castellana
-const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs",
+// y la electricidad de CABA y la provincia juntas (Energía, etapa 4)
+const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Buenos Aires City and Buenos Aires Province": "BA City and Prov.", "Greater Buenos Aires suburbs": "Greater BA suburbs",
   "No detail (statistical confidentiality)": "Confidential"};
 // las palabras fijas (la interfaz, los encabezados de "Ver tabla", los textos de las tablas y la comparación con la OCDE) están en
 // scripts/en/textos.json: 03 las escribe acá al publicar este archivo, en lugar de las marcas (ingles.py). Una que falta es un error, como

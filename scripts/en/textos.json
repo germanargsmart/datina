@@ -941,6 +941,233 @@
           "Chapters on this page"
         ]
       ]
+    },
+    "movilidad": {
+      "titulo": "Transportation",
+      "descripcion": "Transportation: How much is public transit used, how many cars and motorcycles are registered and how much does gasoline cost? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-sube",
+        "f-patentes",
+        "f-patentes-prov",
+        "f-combustibles"
+      ],
+      "resumen": [
+        "sube",
+        "autos",
+        "combustibles"
+      ],
+      "js": [
+        "TX.sube",
+        "TX.patentes",
+        "TX.patentes-prov",
+        "LEAD.combustibles"
+      ],
+      "textos": [
+        [
+          "96b37d91",
+          "How much is public transit used, how many cars and motorcycles are registered and how much does gasoline cost?"
+        ],
+        [
+          "a5a7616f",
+          "The charts on this page show how many SUBE fare cards are used each day on buses, trains and the subway, how many new cars and motorcycles are registered each year and in each province, and how much gasoline and diesel cost at the pump."
+        ],
+        [
+          "34e7a8d6",
+          "Does the price of gasoline in dollars follow the price of oil?"
+        ]
+      ]
+    },
+    "energia": {
+      "titulo": "Energy",
+      "descripcion": "Energy: How much electricity and gas does each province use? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-hogares",
+        "f-electricidad-provincias",
+        "f-electricidad-sectores",
+        "f-meses",
+        "f-tarifa-luz",
+        "f-centrales",
+        "f-gas-hogares",
+        "f-gas-consumo",
+        "f-subsidios"
+      ],
+      "resumen": [
+        "energia",
+        "tarifa_luz",
+        "construccion"
+      ],
+      "js": [
+        "TX.hogares",
+        "TX.meses",
+        "LEAD.gas-hogares",
+        "LEAD.electricidad-provincias",
+        "LEAD.electricidad-sectores",
+        "LEAD.tarifa-luz",
+        "LEAD.subsidios",
+        "LEAD.gas-consumo",
+        "LEAD.centrales"
+      ],
+      "textos": [
+        [
+          "2a056891",
+          "How much electricity and gas does each province use?"
+        ],
+        [
+          "c8500695",
+          "This page shows how much electricity households, businesses and industry use in each province, in which months use is highest and where the power plants that generate it are. It also shows what share of households cook with piped natural gas, how much gas each residential customer uses and how much the national government spends on energy subsidies. Oil and gas production has its own page:"
+        ]
+      ]
+    },
+    "petroleo": {
+      "titulo": "Oil and gas",
+      "descripcion": "Oil and gas: How much oil and gas does Argentina produce, and which provinces does it come from? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-petroleo",
+        "f-gas",
+        "f-hidro-provincias",
+        "f-areas-hidro",
+        "f-pozos",
+        "f-fracturas",
+        "f-productividad",
+        "f-empresas-hidro",
+        "f-empleo-hidro",
+        "f-regalias",
+        "f-balanza-energetica",
+        "f-reservas",
+        "f-mundo-petroleo"
+      ],
+      "resumen": [
+        "petroleo",
+        "construccion"
+      ],
+      "js": [
+        "LEAD.petroleo",
+        "LEAD.gas",
+        "LEAD.hidro-provincias",
+        "LEAD.areas-hidro",
+        "LEAD.empresas-hidro",
+        "LEAD.empleo-hidro",
+        "LEAD.regalias",
+        "LEAD.reservas",
+        "LEAD.balanza-energetica",
+        "LEAD.mundo-petroleo",
+        "LEAD.productividad",
+        "POZOS_TX.nombre",
+        "POZOS_TX.nomProv",
+        "POZOS_TX.fecha",
+        "POZOS_TX.tipPozo",
+        "POZOS_TX.tipArea"
+      ],
+      "textos": [
+        [
+          "69fe7bbc",
+          "How much oil and gas does Argentina produce, and which provinces does it come from?"
+        ],
+        [
+          "dd9c3fde",
+          "This page tracks oil and gas production month by month and shows how much comes from each province, each concession area and each company. It also covers wells in Vaca Muerta, the shale formation in the Neuquén Basin, and how they are fractured, jobs, royalties, reserves, energy trade and Argentina's place among the world's producers. Household electricity and gas use is on"
+        ],
+        [
+          "f354031f",
+          "How much oil and gas does Argentina produce?"
+        ]
+      ]
+    },
+    "naturaleza": {
+      "titulo": "Nature and environment",
+      "descripcion": "Nature and environment: How much land is protected, how much is fished, where are soybeans grown, how many glaciers are there, how much has the temperature changed and what is in Antarctica? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-protegida",
+        "f-parques",
+        "f-visitas",
+        "f-especies",
+        "f-pesca",
+        "f-pesca-rio",
+        "f-soja",
+        "f-cobertura-suelo",
+        "f-cumbres",
+        "f-glaciares",
+        "f-clima",
+        "f-emisiones",
+        "f-ant-mapa",
+        "f-ant-bases",
+        "f-ant-paises",
+        "f-ant-reclamos",
+        "f-ant-tratado",
+        "f-ant-zonas",
+        "f-ant-temperatura",
+        "f-ant-hielo",
+        "f-ant-turismo",
+        "f-ant-presupuesto"
+      ],
+      "resumen": [
+        "naturaleza",
+        "antartida",
+        "curiosidades",
+        "pesca",
+        "soja",
+        "emisiones",
+        "cobertura_suelo",
+        "visitas_parque"
+      ],
+      "js": [
+        "TX.protegida",
+        "TX.parques",
+        "TX.especies",
+        "TX.visitas",
+        "TX.cumbres",
+        "TX.glaciares",
+        "TX.ant-mapa",
+        "TX.ant-bases",
+        "TX.ant-paises",
+        "TX.ant-reclamos",
+        "TX.ant-tratado",
+        "TX.ant-zonas",
+        "TX.ant-temperatura",
+        "TX.ant-hielo",
+        "TX.ant-turismo",
+        "TX.ant-presupuesto",
+        "TX.clima",
+        "TX.emisiones",
+        "TX.pesca",
+        "TX.pesca-rio",
+        "TX.soja",
+        "LEAD.cobertura-suelo"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "9ef816fe",
+          "How much land is protected, how much is fished, where are soybeans grown, how many glaciers are there, how much has the temperature changed and what is in Antarctica?"
+        ],
+        [
+          "fa5023a3",
+          "The charts show how much land each province protects, how much area national protected areas cover and how many visits national parks receive. They also show how many animal species are recorded in those areas, how much is fished at sea and in rivers, where soybeans are grown, how many glaciers each province has and how much the country's mean temperature has changed."
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -1190,7 +1417,97 @@
     "CLAVE.f-defunciones-siglo",
     "CLAVE.f-poco-precisas",
     "CLAVE.f-riesgo-pais",
-    "SERIE_CIFRA.f-riesgo-pais"
+    "SERIE_CIFRA.f-riesgo-pais",
+    "CLAVE.f-areas-hidro",
+    "CLAVE.f-balanza-energetica",
+    "CLAVE.f-centrales",
+    "CLAVE.f-electricidad-provincias",
+    "CLAVE.f-electricidad-sectores",
+    "CLAVE.f-empleo-hidro",
+    "CLAVE.f-empresas-hidro",
+    "CLAVE.f-fracturas",
+    "CLAVE.f-gas",
+    "CLAVE.f-gas-consumo",
+    "CLAVE.f-gas-hogares",
+    "CLAVE.f-hidro-provincias",
+    "CLAVE.f-hogares",
+    "CLAVE.f-meses",
+    "CLAVE.f-mundo-petroleo",
+    "CLAVE.f-patentes",
+    "CLAVE.f-patentes-prov",
+    "CLAVE.f-pozos",
+    "CLAVE.f-productividad",
+    "CLAVE.f-regalias",
+    "CLAVE.f-reservas",
+    "CLAVE.f-sube",
+    "CLAVE.f-subsidios",
+    "CLAVE.f-tarifa-luz",
+    "EXTRA.x-demanda-total",
+    "EXTRA.x-demanda-ytd",
+    "EXTRA.x-hogares-crec",
+    "EXTRA.x-pet-shale",
+    "EXTRA.x-pet-ytd",
+    "EXTRA.x-sube-trenes",
+    "EXTRA.x-sube-var",
+    "EXTRA.x-vaca-muerta",
+    "INDP.f-electricidad-provincias|kwh_hab",
+    "INDP.f-gas-consumo|m3_usuario",
+    "INDP.f-gas-hogares|pct_gas_red",
+    "INDP.f-combustibles|nafta",
+    "SERIE_CIFRA.f-balanza-energetica",
+    "SERIE_CIFRA.f-electricidad-provincias",
+    "SERIE_CIFRA.f-empleo-hidro",
+    "SERIE_CIFRA.f-gas",
+    "SERIE_CIFRA.f-gas-consumo",
+    "SERIE_CIFRA.f-gas-hogares",
+    "SERIE_CIFRA.f-hidro-provincias",
+    "SERIE_CIFRA.f-petroleo",
+    "SERIE_CIFRA.f-regalias",
+    "SERIE_CIFRA.f-reservas",
+    "SERIE_CIFRA.f-subsidios",
+    "SERIE_CIFRA.x-pet-shale",
+    "SERIE_CIFRA.x-pet-ytd",
+    "SERIE_CIFRA.x-vaca-muerta",
+    "SERIE_CIFRA.f-sube",
+    "SERIE_CIFRA.x-sube-var",
+    "SERIE_CIFRA.x-sube-trenes",
+    "SERIE_CIFRA.f-patentes",
+    "SERIE_CIFRA.f-patentes-prov",
+    "SERIE_CIFRA.f-combustibles",
+    "SERIE_CIFRA.f-hogares",
+    "SERIE_CIFRA.x-hogares-crec",
+    "SERIE_CIFRA.x-demanda-total",
+    "SERIE_CIFRA.x-demanda-ytd",
+    "SERIE_CIFRA.f-meses",
+    "CLAVE.f-protegida",
+    "CLAVE.f-parques",
+    "CLAVE.f-visitas",
+    "CLAVE.f-especies",
+    "CLAVE.f-pesca",
+    "CLAVE.f-pesca-rio",
+    "CLAVE.f-soja",
+    "CLAVE.f-cobertura-suelo",
+    "CLAVE.f-cumbres",
+    "CLAVE.f-glaciares",
+    "CLAVE.f-clima",
+    "CLAVE.f-emisiones",
+    "CLAVE.f-ant-mapa",
+    "CLAVE.f-ant-paises",
+    "CLAVE.f-ant-reclamos",
+    "CLAVE.f-ant-tratado",
+    "CLAVE.f-ant-zonas",
+    "CLAVE.f-ant-temperatura",
+    "CLAVE.f-ant-hielo",
+    "CLAVE.f-ant-turismo",
+    "CLAVE.f-ant-presupuesto",
+    "INDP.f-protegida|pct_territorio",
+    "EXTRA.x-parque-top",
+    "SERIE_CIFRA.f-protegida",
+    "SERIE_CIFRA.f-emisiones",
+    "SERIE_CIFRA.f-parques",
+    "SERIE_CIFRA.f-visitas",
+    "SERIE_CIFRA.f-pesca",
+    "SERIE_CIFRA.f-clima"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -1695,7 +2012,28 @@
     "Sexo": "Sex",
     "Edad": "Age",
     "Cifras de la bibliografía (CSV)": "Figures from the literature (CSV)",
-    "Muertes por año (CSV)": "Deaths by year (CSV)"
+    "Muertes por año (CSV)": "Deaths by year (CSV)",
+    "Vehículo": "Vehicle",
+    "Combustible": "Fuel",
+    "Consumo por mes": "Monthly use",
+    "Separar por": "Split by",
+    "Producto": "Product",
+    "Área": "Area",
+    "Zona": "Region",
+    "Miles de GWh": "Thousand GWh",
+    "Categoría": "Category",
+    "Dónde": "Location",
+    "Hectáreas": "Hectares",
+    "Del país, por campaña (CSV)": "Nationwide, by season (CSV)",
+    "Del país, por sector (CSV)": "Nationwide, by sector (CSV)",
+    "Por año (CSV)": "By year (CSV)",
+    "Por departamento (CSV)": "By department (CSV)",
+    "Por país (CSV)": "By country (CSV)",
+    "Por provincia y año (CSV)": "By province and year (CSV)",
+    "País resaltado": "Highlighted country",
+    "Zona del mapa": "Map area",
+    "Base": "Base",
+    "Vista del relieve": "Terrain view"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -2458,7 +2796,129 @@
     "% insuficiencia cardíaca": "Heart failure (%)",
     "% insuficiencia respiratoria": "Respiratory failure (%)",
     "% sepsis": "Sepsis (%)",
-    "% paro cardíaco": "Cardiac arrest (%)"
+    "% paro cardíaco": "Cardiac arrest (%)",
+    "nafta": "Regular gasoline (pesos a liter)",
+    "gasoil": "Diesel (pesos a liter)",
+    "nafta_estaciones": "Stations reporting gasoline prices",
+    "gasoil_estaciones": "Stations reporting diesel prices",
+    "nafta_antes": "Regular gasoline 12 months earlier (pesos a liter)",
+    "gasoil_antes": "Diesel 12 months earlier (pesos a liter)",
+    "autos": "New cars",
+    "motos": "New motorcycles",
+    "autos_1000": "New cars per 1,000 residents",
+    "motos_1000": "New motorcycles per 1,000 residents",
+    "colectivo": "Bus (cards)",
+    "tren": "Train (cards)",
+    "subte": "Subway (cards)",
+    "lancha": "Boat (cards)",
+    "tecnologia": "Technology",
+    "detalle": "Detail",
+    "potencia_mw": "Installed capacity (megawatts)",
+    "sistema": "Grid",
+    "kwh_hab": "kWh per resident",
+    "gwh": "Gigawatt-hours (GWh)",
+    "pct_residencial": "Residential share (%)",
+    "kwh_hab_antes": "kWh per resident 10 years earlier",
+    "kwh_hab_res": "Residential, kWh per resident",
+    "pct_res": "Residential share (%)",
+    "kwh_hab_com": "Commercial, kWh per resident",
+    "pct_com": "Commercial share (%)",
+    "kwh_hab_ind": "Industrial and large commercial, kWh per resident",
+    "pct_ind": "Industrial and large commercial share (%)",
+    "usuarios": "Residential customers",
+    "millones_m3": "Millions of cubic meters",
+    "m3_usuario": "Cubic meters per customer",
+    "veces_pais": "Times the national figure",
+    "residencial": "Residential demand (GWh)",
+    "idx_residencial": "Residential demand (index, 2005 = 100)",
+    "idx_resto": "Other demand (index, 2005 = 100)",
+    "idx_demanda": "Total electricity demand (index, 2005 = 100)",
+    "idx_emae": "Economic activity, EMAE (index, 2005 = 100)",
+    "millones_corrientes": "Millions of pesos (current)",
+    "miles_millones_reales": "Billions of pesos (constant, most recent year)",
+    "edenor_sin_subsidio_150": "Edenor, 150 kWh, no subsidy (pesos)",
+    "edesur_sin_subsidio_150": "Edesur, 150 kWh, no subsidy (pesos)",
+    "edenor_sin_subsidio_250": "Edenor, 250 kWh, no subsidy (pesos)",
+    "edesur_sin_subsidio_250": "Edesur, 250 kWh, no subsidy (pesos)",
+    "edenor_sin_subsidio_400": "Edenor, 400 kWh, no subsidy (pesos)",
+    "edesur_sin_subsidio_400": "Edesur, 400 kWh, no subsidy (pesos)",
+    "promedio_150": "Average, 150 kWh, no subsidy (pesos)",
+    "promedio_250": "Average, 250 kWh, no subsidy (pesos)",
+    "promedio_400": "Average, 400 kWh, no subsidy (pesos)",
+    "promedio_con_subsidio_150": "Average, 150 kWh, with subsidy (pesos)",
+    "promedio_con_subsidio_250": "Average, 250 kWh, with subsidy (pesos)",
+    "promedio_con_subsidio_400": "Average, 400 kWh, with subsidy (pesos)",
+    "pct_salario_minimo_150": "150 kWh, % of the minimum wage",
+    "pct_salario_minimo_250": "250 kWh, % of the minimum wage",
+    "pct_salario_minimo_400": "400 kWh, % of the minimum wage",
+    "cuenca": "Basin",
+    "empresa": "Company",
+    "pet_kbd": "Oil (thousand barrels a day)",
+    "pct_pet_pais": "Share of the country's oil (%)",
+    "pct_pet_nc": "Unconventional share of oil (%)",
+    "pet_kbd_antes": "Oil 10 years earlier (thousand barrels a day)",
+    "gas_mmm3d": "Gas (million cubic meters a day)",
+    "pct_gas_pais": "Share of the country's gas (%)",
+    "pct_gas_nc": "Unconventional share of gas (%)",
+    "gas_mmm3d_antes": "Gas 10 years earlier (million cubic meters a day)",
+    "pct_pet": "Share of oil (%)",
+    "pct_gas": "Share of gas (%)",
+    "etapas": "Frac stages",
+    "etapas_vm": "Frac stages in Vaca Muerta",
+    "etapas_otras": "Frac stages in other formations",
+    "pozos": "Wells",
+    "arena_tn": "Sand (metric tons)",
+    "agua_m3": "Water (cubic meters)",
+    "explotacion": "Development wells",
+    "exploracion": "Exploration wells",
+    "avanzada": "Appraisal wells",
+    "servicio": "Service wells",
+    "pet_conv": "Conventional oil (thousand barrels a day)",
+    "pet_shale": "Shale oil (thousand barrels a day)",
+    "pet_tight": "Tight oil (thousand barrels a day)",
+    "pet_total": "Total oil (thousand barrels a day)",
+    "gas_conv": "Conventional gas (million cubic meters a day)",
+    "gas_shale": "Shale gas (million cubic meters a day)",
+    "gas_tight": "Tight gas (million cubic meters a day)",
+    "gas_total": "Total gas (million cubic meters a day)",
+    "pet_neuquina": "Oil, Neuquén basin (thousand barrels a day)",
+    "gas_neuquina": "Gas, Neuquén basin (million cubic meters a day)",
+    "pet_gsj": "Oil, Golfo San Jorge basin (thousand barrels a day)",
+    "gas_gsj": "Gas, Golfo San Jorge basin (million cubic meters a day)",
+    "pet_austral": "Oil, Austral basin (thousand barrels a day)",
+    "gas_austral": "Gas, Austral basin (million cubic meters a day)",
+    "pet_noroeste": "Oil, Northwest basin (thousand barrels a day)",
+    "gas_noroeste": "Gas, Northwest basin (million cubic meters a day)",
+    "pet_cuyana": "Oil, Cuyo basin (thousand barrels a day)",
+    "gas_cuyana": "Gas, Cuyo basin (million cubic meters a day)",
+    "pet_vm": "Oil from Vaca Muerta (thousand barrels a day)",
+    "variable": "Variable",
+    "iso3": "ISO code",
+    "sigla": "Well code",
+    "area": "Concession area",
+    "area_id": "Area code",
+    "recurso": "Resource",
+    "pet_bpd": "Oil (barrels a day)",
+    "gas_miles_m3d": "Gas (thousand cubic meters a day)",
+    "pozos_pet": "Oil-producing wells",
+    "pozos_gas": "Gas-producing wells",
+    "m3d_pozo_pet": "Oil per well (cubic meters a day)",
+    "bpd_pozo_pet": "Oil per well (barrels a day)",
+    "miles_m3d_pozo_gas": "Gas per well (thousand cubic meters a day)",
+    "pct_pozos": "Share of wells (%)",
+    "pet_12m_kbbl": "Oil in the first 12 months, per well (thousand barrels)",
+    "pozos_rama": "Wells with lateral length reported",
+    "rama_m": "Average lateral length (meters)",
+    "bbl_por_1000m": "Barrels per 1,000 meters of lateral",
+    "anio_aif": "Year (provincial accounts)",
+    "pct_regalias": "Royalties, % of total revenue",
+    "usd_crudo_millones": "Crude oil royalties (millions of dollars)",
+    "usd_crudo_hab": "Crude oil royalties per resident (dollars)",
+    "pet_millones_m3": "Proved oil reserves (millions of cubic meters)",
+    "gas_miles_millones_m3": "Proved gas reserves (billions of cubic meters)",
+    "pet_miles_millones_bbl": "Proved oil reserves (billions of barrels)",
+    "horizonte_pet": "Oil reserves horizon (years)",
+    "horizonte_gas": "Gas reserves horizon (years)"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -2616,6 +3076,220 @@
     },
     "f-riesgo-pais": {
       "dias": "Days with data"
+    },
+    "f-centrales": {
+      "x": "Longitude",
+      "y": "Latitude"
+    },
+    "f-pozos": {
+      "x": "Longitude",
+      "y": "Latitude"
+    },
+    "f-hogares": {
+      "total": "Total electricity demand (GWh)",
+      "resto": "Other demand (GWh)"
+    },
+    "f-sube": {
+      "total": "Total (cards)"
+    },
+    "f-subsidios": {
+      "pct_pbi": "% of GDP"
+    },
+    "f-areas-hidro": {
+      "nombre": "Concession area",
+      "codigo": "Area code"
+    },
+    "f-mapa-pozos": {
+      "x": "Longitude",
+      "y": "Latitude"
+    },
+    "f-protegida": {
+      "areas": "Protected areas",
+      "ha_terrestres": "Land area (hectares)",
+      "pct_territorio": "Share of the territory (%)",
+      "m2_por_habitante": "Square meters per resident"
+    },
+    "f-parques": {
+      "ha_terrestres": "Land area (hectares)",
+      "ha_marinas": "Marine area (hectares)",
+      "areas": "Protected areas"
+    },
+    "f-visitas": {
+      "territorio": "National park",
+      "visitas_ult": "Visits, latest year",
+      "visitas_par": "Visits, latest months compared",
+      "visitas_pre": "Visits, 2019",
+      "no_residentes_ult": "Nonresident visits, latest year"
+    },
+    "f-visitas-parque": {
+      "territorio": "National park",
+      "visitas_ult": "Visits, latest year",
+      "visitas_par": "Visits, latest months compared",
+      "visitas_pre": "Visits, 2019",
+      "no_residentes_ult": "Nonresident visits, latest year"
+    },
+    "f-especies": {
+      "territorio": "Protected area",
+      "caracter": "Category",
+      "animales": "Animal species",
+      "plantas": "Plant species",
+      "especies": "All species"
+    },
+    "f-pesca": {
+      "Calamar argentino": "Argentine shortfin squid (metric tons)",
+      "Langostino": "Argentine red shrimp (metric tons)",
+      "Merluza argentina": "Argentine hake (metric tons)",
+      "Total": "All species (metric tons)"
+    },
+    "f-pesca-rio": {
+      "especie": "Species",
+      "Buenos Aires": "Buenos Aires Province (metric tons)",
+      "Entre Ríos": "Entre Ríos (metric tons)",
+      "Santa Fe": "Santa Fe (metric tons)",
+      "territorio": "Species",
+      "toneladas": "Metric tons"
+    },
+    "f-soja": {
+      "sembrada_ha": "Area planted (hectares)",
+      "cosechada_ha": "Area harvested (hectares)",
+      "produccion_t": "Production (metric tons)",
+      "rendimiento_kg_ha": "Yield (kilograms per hectare)",
+      "departamentos": "Departments with soybeans",
+      "sembrada_ha_campania_anterior": "Area planted in the previous season (hectares)",
+      "var_campania_anterior": "Change from the previous season (%)",
+      "campania": "Season",
+      "hectáreas sembradas": "Hectares planted",
+      "hectáreas cosechadas": "Hectares harvested",
+      "% del país": "Share of the national total (%)",
+      "toneladas": "Metric tons",
+      "kilos por hectárea": "Kilograms per hectare",
+      "campaña": "Season"
+    },
+    "f-cobertura-suelo": {
+      "superficie_ha": "Total area (hectares)",
+      "natural_ha": "Natural vegetation (hectares)",
+      "bosque_ha": "Forests (hectares)",
+      "pct_natural": "Natural vegetation (%)",
+      "pct_bosque": "Forests (%)",
+      "pct_natural_inicio": "Natural vegetation, first year (%)",
+      "pct_natural_final": "Natural vegetation, last year (%)",
+      "pct_bosque_inicio": "Forests, first year (%)",
+      "pct_bosque_final": "Forests, last year (%)",
+      "puntos_natural": "Change in natural vegetation (percentage points)"
+    },
+    "f-cumbres": {
+      "nombre": "Peak",
+      "nombre_ign": "Name on the IGN table",
+      "altura_m": "Height (meters)",
+      "lat": "Latitude",
+      "lon": "Longitude",
+      "cumbre": "Peak"
+    },
+    "f-glaciares": {
+      "glaciares": "Glaciers"
+    },
+    "f-clima": {
+      "desvio_temperatura": "Temperature anomaly (°C)",
+      "desvio_precipitacion": "Precipitation anomaly"
+    },
+    "f-emisiones": {
+      "total_mt": "Total (million metric tons)",
+      "energia_mt": "Energy (million metric tons)",
+      "agro_mt": "Agriculture and livestock (million metric tons)",
+      "tierra_mt": "Land use (million metric tons)",
+      "procesos_mt": "Industrial processes (million metric tons)",
+      "residuos_mt": "Waste (million metric tons)",
+      "t_hab": "Metric tons per resident",
+      "año": "Year",
+      "total, millones de toneladas": "Total (million metric tons)",
+      "Energía, millones de toneladas": "Energy (million metric tons)",
+      "Agricultura y ganadería, millones de toneladas": "Agriculture and livestock (million metric tons)",
+      "Uso de la tierra, millones de toneladas": "Land use (million metric tons)",
+      "Procesos industriales, millones de toneladas": "Industrial processes (million metric tons)",
+      "Residuos, millones de toneladas": "Waste (million metric tons)",
+      "toneladas por habitante": "Metric tons per resident",
+      "millones de toneladas": "Million metric tons",
+      "% del país": "Share of the national total (%)"
+    },
+    "f-ant-mapa": {
+      "nombre": "Facility",
+      "nombre_corto": "Short name",
+      "otro_pais": "Second country",
+      "estado": "Status",
+      "capacidad": "Maximum capacity (people)",
+      "en_sector_argentino": "In the Argentine Antarctic Sector",
+      "lat": "Latitude",
+      "lon": "Longitude"
+    },
+    "f-ant-bases": {
+      "base": "Base",
+      "condicion": "Operation",
+      "fundacion": "Founded",
+      "lugar": "Location",
+      "administra": "Run by",
+      "capacidad": "Maximum capacity (people)",
+      "estado": "Status",
+      "lat": "Latitude",
+      "lon": "Longitude"
+    },
+    "f-ant-paises": {
+      "instalaciones": "Facilities",
+      "todo_el_anio": "Year-round",
+      "solo_en_verano": "Summer only",
+      "capacidad": "Maximum capacity (people)",
+      "sin_capacidad_informada": "Facilities without reported capacity"
+    },
+    "f-ant-reclamos": {
+      "tramo": "Sector",
+      "grados": "Degrees of longitude",
+      "anio_norma": "Year of the law",
+      "norma": "Law"
+    },
+    "f-ant-tratado": {
+      "firmante_original": "Original signatory",
+      "adhesion": "Accession",
+      "consultiva_desde": "Consultative party since",
+      "protocolo_ambiental": "Environmental Protocol",
+      "partes": "Parties",
+      "consultivas": "Consultative parties"
+    },
+    "f-ant-zonas": {
+      "sitios_historicos": "Historic sites",
+      "zonas_administradas": "Managed areas",
+      "zonas_protegidas": "Protected areas"
+    },
+    "f-ant-temperatura": {
+      "orcadas": "Orcadas (°C)",
+      "esperanza": "Esperanza (°C)",
+      "marambio": "Marambio (°C)",
+      "san_martin": "San Martín (°C)",
+      "carlini": "Carlini (°C)",
+      "belgrano_ii": "Belgrano II (°C)",
+      "orcadas_10": "Orcadas, 10-year average (°C)",
+      "esperanza_10": "Esperanza, 10-year average (°C)",
+      "marambio_10": "Marambio, 10-year average (°C)",
+      "san_martin_10": "San Martín, 10-year average (°C)",
+      "carlini_10": "Carlini, 10-year average (°C)",
+      "belgrano_ii_10": "Belgrano II, 10-year average (°C)"
+    },
+    "f-ant-hielo": {
+      "febrero": "February (million km²)",
+      "septiembre": "September (million km²)",
+      "febrero_dif": "February, difference from the 1981–2010 average (million km²)",
+      "septiembre_dif": "September, difference from the 1981–2010 average (million km²)"
+    },
+    "f-ant-turismo": {
+      "desembarcan": "Went ashore",
+      "solo_crucero": "Cruise only",
+      "campo_profundo": "Deep field (interior)",
+      "publicado": "Total published by IAATO"
+    },
+    "f-ant-presupuesto": {
+      "sosten_logistico": "Logistics Support (billion constant pesos)",
+      "plan_antartico": "Antarctic Plan (billion constant pesos)",
+      "fuerzas": "Antarctic Readiness of the armed forces (billion constant pesos)",
+      "irizar": "Repair of the Almirante Irízar (billion constant pesos)",
+      "pct_del_gasto_nacional": "Share of national government spending (%)"
     }
   },
   "tal_cual": {
@@ -2656,6 +3330,43 @@
     ],
     "f-apoyo": [
       "presidente"
+    ],
+    "f-areas-hidro": [
+      "empresa",
+      "codigo",
+      "nombre"
+    ],
+    "f-empresas-hidro": [
+      "empresa"
+    ],
+    "f-pozos": [
+      "sigla",
+      "empresa",
+      "area",
+      "area_id"
+    ],
+    "f-mundo-petroleo": [
+      "iso3"
+    ],
+    "f-mapa-pozos": [
+      "sigla",
+      "empresa",
+      "area",
+      "area_id"
+    ],
+    "f-cumbres": [
+      "id",
+      "nombre_ign",
+      "cumbre"
+    ],
+    "f-ant-mapa": [
+      "nombre_corto"
+    ],
+    "f-ant-bases": [
+      "base"
+    ],
+    "f-ant-reclamos": [
+      "fuente"
     ]
   },
   "leyes": {
@@ -2957,6 +3668,18 @@
     [
       "tasa_neta_(\\d{4})_(\\d{4})",
       "Net change, $1 through $2 (percentage points)"
+    ],
+    [
+      "m3_usuario_(\\d{4})",
+      "Cubic meters per customer, $1"
+    ],
+    [
+      "natural_ha_(\\d{4})",
+      "Natural vegetation, $1 (hectares)"
+    ],
+    [
+      "bosque_ha_(\\d{4})",
+      "Forests, $1 (hectares)"
     ]
   ],
   "valores": {
@@ -3934,7 +4657,113 @@
     "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, anexo, cuadro 2": "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, appendix, table 2",
     "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, anexo, cuadro 6": "Grushka, C. (2014), Casi un siglo y medio de mortalidad en la Argentina, Revista Latinoamericana de Población 8(15): 93-118, appendix, table 6",
     "Accinelli, M. y Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, cuadro 2": "Accinelli, M. and Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, table 2",
-    "Accinelli, M. y Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, cuadro 2 (con datos de Somoza, 1971)": "Accinelli, M. and Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, table 2 (with data from Somoza, 1971)"
+    "Accinelli, M. y Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, cuadro 2 (con datos de Somoza, 1971)": "Accinelli, M. and Müller, M., Un hecho inquietante: la evolución reciente de la mortalidad en la Argentina, Notas de Población 17, CELADE, table 2 (with data from Somoza, 1971)",
+    "Hidroeléctrica": "Hydroelectric",
+    "Térmica": "Thermal",
+    "Biomasa y biogás": "Biomass and biogas",
+    "Eólica": "Wind",
+    "Solar": "Solar",
+    "Nuclear": "Nuclear",
+    "Hidroeléctrica (Menor a 50 Mw)": "Hydroelectric (under 50 MW)",
+    "Biomasa": "Biomass",
+    "Fotovoltaica": "Photovoltaic",
+    "Biogas": "Biogas",
+    "Interconectado MEM": "Interconnected, wholesale market (MEM)",
+    "Interconectada no MEM": "Interconnected, outside the wholesale market",
+    "Aislado": "Isolated",
+    "Neuquina": "Neuquén",
+    "Golfo San Jorge": "Golfo San Jorge",
+    "Cuyana": "Cuyo",
+    "Austral": "Austral",
+    "Otras empresas": "Other companies",
+    "crudo_kbd": "Crude oil (thousand barrels a day)",
+    "gas_bcm": "Natural gas (billion cubic meters)",
+    "Shale": "Shale",
+    "Tight": "Tight",
+    "Otro": "Other",
+    "convencional": "conventional",
+    "shale": "shale",
+    "tight": "tight",
+    "Convencionales": "Conventional",
+    "Bielorrusia": "Belarus",
+    "Campamento": "Camp",
+    "Depósito": "Depot",
+    "Estación": "Station",
+    "Laboratorio": "Laboratory",
+    "Pista con campamento": "Airstrip with camp",
+    "Refugio": "Shelter",
+    "Todo el año": "Year-round",
+    "Solo en verano": "Summer only",
+    "Abierta": "Open",
+    "Cerrada por ahora": "Closed for now",
+    "Bahía 1° de Mayo, Isla Decepción": "Primero de Mayo Bay, Decepción Island (Deception Island)",
+    "Cabo Primavera": "Cape Primavera (Spring Point)",
+    "Caleta Potter, Isla 25 de Mayo": "Potter Cove, 25 de Mayo Island (King George Island)",
+    "Isla Dundee": "Dundee Island",
+    "Isla Laurie, Orcadas del Sur": "Laurie Island, Orcadas del Sur Islands (South Orkney Islands)",
+    "Isla Marambio": "Marambio Island (Seymour Island)",
+    "Isla Media Luna": "Media Luna Island (Half Moon Island)",
+    "Isla Observatorio, Archipiélago Melchior": "Observatorio Island, Melchior Archipelago (Melchior Islands)",
+    "Islote Barry, Bahía Margarita": "Barry Islet, Margarita Bay (Marguerite Bay)",
+    "Nunatak Bertrab, Bahía Vahsel": "Bertrab Nunatak, Vahsel Bay",
+    "Nunatak Larsen": "Larsen Nunatak",
+    "Punta Foca, Bahía Esperanza": "Foca Point, Esperanza Bay (Hope Bay)",
+    "Punta Proa, Bahía Paraíso": "Proa Point, Paraíso Bay (Paradise Harbor)",
+    "Cancillería (Dirección Nacional del Antártico)": "Foreign Ministry (National Antarctic Directorate)",
+    "Comando Conjunto Antártico": "Joint Antarctic Command",
+    "permanente": "permanent",
+    "temporaria": "seasonal",
+    "Sin reclamar": "Unclaimed",
+    "Monumento Natural": "Natural Monument",
+    "Parque Interjurisdiccional Marino": "Interjurisdictional Marine Park",
+    "Parque Interjurisdiccional Marino Costero": "Interjurisdictional Coastal Marine Park",
+    "Parque Nacional": "National Park",
+    "Reserva Nacional": "National Reserve",
+    "Reserva Natural": "Nature Reserve",
+    "Reserva Natural Educativa": "Educational Nature Reserve",
+    "Reserva Natural Estricta": "Strict Nature Reserve",
+    "Reserva Natural Silvestre": "Wilderness Nature Reserve",
+    "Área Marina Protegida": "Marine Protected Area",
+    "Mar Argentino": "Argentine Sea",
+    "Merluza argentina": "Argentine hake",
+    "Calamar argentino": "Argentine shortfin squid",
+    "Langostino": "Argentine red shrimp",
+    "Bogas": "Boga",
+    "Carpa": "Carp",
+    "Patíes": "Patí catfish",
+    "Pejerrey": "Silverside (pejerrey)",
+    "Sábalo": "Sábalo (streaked prochilod)",
+    "Tarariras": "Trahira",
+    "sí": "yes",
+    "no": "no",
+    "80° Oeste a 20° Oeste": "80° West to 20° West",
+    "160° Este a 150° Oeste": "160° East to 150° West",
+    "136° Este a 142° Este": "136° East to 142° East",
+    "45° Este a 136° Este": "45° East to 136° East",
+    "142° Este a 160° Este": "142° East to 160° East",
+    "20° Oeste a 45° Este": "20° West to 45° East",
+    "90° Oeste a 53° Oeste": "90° West to 53° West",
+    "74° Oeste a 25° Oeste": "74° West to 25° West",
+    "150° Oeste a 90° Oeste": "150° West to 90° West",
+    "Cartas Patentes de 1908, territorio actual desde 1962": "Letters Patent of 1908, current territory since 1962",
+    "Orden del Consejo de 1923": "Order in Council of 1923",
+    "Decreto de 1924, límites de 1938": "Decree of 1924, boundaries of 1938",
+    "Orden del Consejo británica de 1933, cedida a Australia": "British Order in Council of 1933, transferred to Australia",
+    "Decreto real de 1939": "Royal Decree of 1939",
+    "Decreto Supremo 1.747 de 1940": "Supreme Decree 1747 of 1940",
+    "Decreto-ley 2191 de 1957 y Ley 26.552 de 2009": "Decree-Law 2191 of 1957 and Law 26,552 of 2009",
+    "Ningún país reclama este sector": "No country claims this sector",
+    "Papúa Nueva Guinea": "Papua New Guinea",
+    "Pakistán": "Pakistan",
+    "Kazajistán": "Kazakhstan",
+    "ATCM36 IP103": "ATCM36 IP103",
+    "ATCM43 IP110": "ATCM43 IP110",
+    "ATCM47 IP032 e IP033": "ATCM47 IP032 and IP033",
+    "ATCM48 IP200 y ATCM47 IP033": "ATCM48 IP200 and ATCM47 IP033",
+    "ATCM48 IP200, ATCM47 IP031 e IP033": "ATCM48 IP200, ATCM47 IP031 and IP033",
+    "ATCM48 IP200, IP201 e IP194": "ATCM48 IP200, IP201 and IP194",
+    "Sin asignar a ninguna provincia": "Not assigned to any province",
+    "Nahuel Huapi (Neuquén y Río Negro)": "Nahuel Huapi (Neuquén and Río Negro)"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -6909,6 +7738,1082 @@
         "b6a1961e",
         "Sources: DEIS, the Ministry of Health's statistics office, vital statistics, and World Health Organization, WHO Mortality Database, {{causas_muerte.dm.cie10_desde}} to 2004"
       ]
+    },
+    "f-sube": {
+      "h2": [
+        "b437bf86",
+        "How many SUBE cards are used each day, and how many on trains and the subway?"
+      ],
+      "sub": [
+        "3c412e41",
+        "Distinct SUBE cards used on a typical weekday (monthly median), in total and on trains and the subway, 2020 through {{sube.anio_ult}}"
+      ],
+      "tab.1": [
+        "b25928c6",
+        "Total"
+      ],
+      "tab.2": [
+        "67ce1b02",
+        "Trains and subway"
+      ],
+      "fuente": [
+        "c953f8c0",
+        "Source: Secretariat of Transportation, SUBE open data"
+      ]
+    },
+    "f-patentes": {
+      "h2": [
+        "d5e3d654",
+        "How many new cars and motorcycles are registered each year?"
+      ],
+      "sub": [
+        "6d244352",
+        "New cars and motorcycles registered each year, {{autos.ini}} through {{autos.anio}}"
+      ],
+      "fuente": [
+        "06e40460",
+        "Source: National Directorate of Motor Vehicle and Secured Credit Registries (DNRPA), Ministry of Justice"
+      ]
+    },
+    "f-patentes-prov": {
+      "h2": [
+        "50e9cdb6",
+        "Where are the most new cars and motorcycles registered?"
+      ],
+      "sub": [
+        "6cea5ad6",
+        "New cars and motorcycles per 1,000 residents, by province, {{autos.anio}}"
+      ],
+      "m.autos_1000": [
+        "f9253873",
+        "Cars"
+      ],
+      "m.motos_1000": [
+        "eb8a2636",
+        "Motorcycles"
+      ],
+      "fuente": [
+        "01ebd468",
+        "Source: DNRPA, the motor vehicle registry, Ministry of Justice"
+      ]
+    },
+    "f-combustibles": {
+      "h2": [
+        "2ece4add",
+        "How much does gasoline cost in each province?"
+      ],
+      "sub": [
+        "f16a9234",
+        "Median pump price of regular gasoline and diesel, in pesos a liter, {{combustibles.anual_ini}} through {{combustibles.anio_ult}}"
+      ],
+      "m.nafta": [
+        "667ca23c",
+        "Regular gasoline"
+      ],
+      "m.gasoil": [
+        "3a566f49",
+        "Diesel"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.anio": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "b0ad7c77",
+        "Source: Secretariat of Energy, prices and volumes reported by gas stations (Resolution 1104 of 2004)"
+      ]
+    },
+    "f-hogares": {
+      "h2": [
+        "db09852f",
+        "How much has electricity demand grown compared with the economy?"
+      ],
+      "sub": [
+        "ce3501a7",
+        "Total electricity demand, household demand and demand from other users, and economic activity, indexes with {{energia.anio_ini}} = 100, {{energia.anio_ini}} through {{energia.anio_ult}}"
+      ],
+      "m.total": [
+        "66fef1e5",
+        "Total and economy"
+      ],
+      "m.usuarios": [
+        "14f6bf52",
+        "Households and others"
+      ],
+      "nota": [
+        "176bf71e",
+        "Indexes with 2005 = 100. Economic activity is the annual average of the Monthly Economic Activity Estimator (EMAE) of INDEC (National Institute of Statistics and Censuses), not seasonally adjusted. Other users include businesses, industry and large users connected to the wholesale electricity market."
+      ],
+      "fuente": [
+        "e48fad76",
+        "Sources: CAMMESA (the company that runs the wholesale electricity market), published by the Undersecretariat of Macroeconomic Programming in the Time Series API of datos.gob.ar, and INDEC (National Institute of Statistics and Censuses)"
+      ]
+    },
+    "f-electricidad-provincias": {
+      "h2": [
+        "034a9810",
+        "How much electricity do households use in each province?"
+      ],
+      "sub": [
+        "9da61741",
+        "Household electricity use per resident, in kilowatt-hours (kWh) a year, by province, {{energia.el_ini}} through {{energia.el_ult}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "ed3be4e2",
+        "Sources: CAMMESA (the company that runs the wholesale electricity market), monthly demand by province and type of user (Monthly Summary Report), and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-electricidad-sectores": {
+      "h2": [
+        "130df5d8",
+        "How much electricity do businesses and industry use in each province?"
+      ],
+      "sub": [
+        "8ba64343",
+        "Electricity demand from businesses and industry per resident, in kWh a year, by province, {{energia.el_ult}}"
+      ],
+      "m.ind": [
+        "7bdd3f78",
+        "Industry"
+      ],
+      "m.com": [
+        "30ad2f87",
+        "Businesses"
+      ],
+      "m.partes": [
+        "9a4d4a01",
+        "Breakdown"
+      ],
+      "fuente": [
+        "ed3be4e2",
+        "Sources: CAMMESA (the company that runs the wholesale electricity market), monthly demand by province and type of user (Monthly Summary Report), and INDEC (National Institute of Statistics and Censuses), population projections"
+      ]
+    },
+    "f-meses": {
+      "h2": [
+        "5207cc74",
+        "In which months is the most electricity used?"
+      ],
+      "sub": [
+        "5a27efdc",
+        "Average electricity demand in each month, in gigawatt-hours (GWh), {{energia.meses_desde}} through {{energia.meses_hasta}}"
+      ],
+      "fuente": [
+        "532fb0a5",
+        "Source: CAMMESA (the company that runs the wholesale electricity market), through the Time Series API"
+      ]
+    },
+    "f-tarifa-luz": {
+      "h2": [
+        "c2579112",
+        "How much does electricity cost for a home in Greater Buenos Aires?"
+      ],
+      "sub": [
+        "e1179ce8",
+        "Monthly electricity bill before taxes for a home served by Edenor or Edesur (Buenos Aires City and part of its suburbs), by level of use, as a % of the minimum wage, {{tarifa_luz.smvm_desde|per}} through {{tarifa_luz.mes|per}}"
+      ],
+      "m.150": [
+        "c43a71f0",
+        "150 kWh"
+      ],
+      "m.250": [
+        "59a4ec63",
+        "250 kWh"
+      ],
+      "m.400": [
+        "a9acebcb",
+        "400 kWh"
+      ],
+      "fuente": [
+        "13c3de9b",
+        "Sources: National Electricity Regulatory Agency (ENRE), rate schedules, and National Council for Employment, Productivity and the Minimum Wage"
+      ]
+    },
+    "f-centrales": {
+      "h2": [
+        "1d156e3e",
+        "Where are the power plants, and how much capacity does each technology have?"
+      ],
+      "sub": [
+        "59b07d40",
+        "Power plants on the Secretariat of Energy's list, {{energia.cen_fecha|per}}, and the country's installed capacity by technology, in megawatts, {{energia.pot_desde}} through {{energia.pot_anio}}"
+      ],
+      "m.mapa": [
+        "99a5e0a8",
+        "Map of power plants"
+      ],
+      "m.potencia": [
+        "824ed991",
+        "National capacity"
+      ],
+      "fuente": [
+        "1408aa72",
+        "Sources: Secretariat of Energy, power generation plants (with data from CAMMESA (the company that runs the wholesale electricity market)), and CAMMESA, installed capacity, through the Time Series API"
+      ]
+    },
+    "f-gas-hogares": {
+      "h2": [
+        "99bf996b",
+        "What share of households cook with piped natural gas?"
+      ],
+      "sub": [
+        "4fa921ac",
+        "Households by the main fuel they use for cooking, by province and department, 2022 census"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mapa": [
+        "47bab4be",
+        "Piped gas map"
+      ],
+      "fuente": [
+        "22ec8637",
+        "Source: INDEC (National Institute of Statistics and Censuses), 2022 National Population, Household and Housing Census, results by census tract"
+      ]
+    },
+    "f-gas-consumo": {
+      "h2": [
+        "8a3f1bc8",
+        "How much gas does a residential customer use in each province?"
+      ],
+      "sub": [
+        "4402ce20",
+        "Natural gas use per residential customer, in cubic meters (m³), {{energia.gas_ini}} through {{energia.gas_hasta|per}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.mes": [
+        "7378680e",
+        "Month by month"
+      ],
+      "m.serie": [
+        "4128b630",
+        "Year by year"
+      ],
+      "fuente": [
+        "d8c59216",
+        "Source: ENARGAS, the national gas regulator, natural gas operating data (gas delivered and customers by province and type of user)"
+      ]
+    },
+    "f-subsidios": {
+      "h2": [
+        "168b3864",
+        "How much does the national government spend on energy subsidies?"
+      ],
+      "sub": [
+        "4d42f080",
+        "Economic subsidies for energy by the national public sector, as a share of GDP and in {{energia.sub_ult}} pesos, {{energia.sub_ini}} through {{energia.sub_ult}}"
+      ],
+      "m.pbi": [
+        "b013e5e7",
+        "Share of GDP"
+      ],
+      "m.pesos": [
+        "03d40357",
+        "In {{energia.sub_ult}} pesos"
+      ],
+      "fuente": [
+        "8b66d506",
+        "Sources: Secretariat of the Treasury, Monthly Revenue and Spending Report of the National Nonfinancial Public Sector, and INDEC (National Institute of Statistics and Censuses), gross domestic product at current prices, through the Time Series API"
+      ]
+    },
+    "f-petroleo": {
+      "h2": [
+        "449c921e",
+        "How much oil does Argentina produce?"
+      ],
+      "sub": [
+        "6cd71a01",
+        "Oil production each month, in thousand barrels a day, {{petroleo.anio_ini}} through {{petroleo.anio_mes}}"
+      ],
+      "m.tipo": [
+        "2eb47b15",
+        "By type of resource"
+      ],
+      "m.cuenca": [
+        "a7b179b6",
+        "By basin"
+      ],
+      "fuente": [
+        "a1acfcb7",
+        "Source: Secretariat of Energy, production that companies report under Chapter IV of Resolution SE 319/1993, by basin and type of resource"
+      ]
+    },
+    "f-gas": {
+      "h2": [
+        "44a0d5e1",
+        "How much gas does Argentina produce?"
+      ],
+      "sub": [
+        "68fc4a36",
+        "Natural gas production each month, in million cubic meters a day, {{petroleo.anio_ini}} through {{petroleo.anio_mes}}"
+      ],
+      "m.tipo": [
+        "2eb47b15",
+        "By type of resource"
+      ],
+      "m.cuenca": [
+        "a7b179b6",
+        "By basin"
+      ],
+      "fuente": [
+        "a1acfcb7",
+        "Source: Secretariat of Energy, production that companies report under Chapter IV of Resolution SE 319/1993, by basin and type of resource"
+      ]
+    },
+    "f-hidro-provincias": {
+      "h2": [
+        "f817f557",
+        "How much oil and gas does each province produce?"
+      ],
+      "sub": [
+        "7a185d51",
+        "Oil production, in thousand barrels a day, and gas production, in million cubic meters a day, by province, average for {{petroleo.v_desde|per}} through {{petroleo.v_hasta|per}}"
+      ],
+      "m.pet_kbd": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas_mmm3d": [
+        "ead9650a",
+        "Gas"
+      ],
+      "fuente": [
+        "1a584724",
+        "Source: Secretariat of Energy, production that companies report (Chapter IV), grouped by field and producing formation"
+      ]
+    },
+    "f-areas-hidro": {
+      "h2": [
+        "05c75993",
+        "Which areas produce the most oil and gas?"
+      ],
+      "sub": [
+        "ef299f8b",
+        "Oil and gas production by concession area, daily average for each year, {{petroleo.areas_ini}} through {{petroleo.areas_anio}}"
+      ],
+      "m.pet": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas": [
+        "ead9650a",
+        "Gas"
+      ],
+      "o.vacia": [
+        "d792106a",
+        "The 15 top-producing areas"
+      ],
+      "fuente": [
+        "1a584724",
+        "Source: Secretariat of Energy, production that companies report (Chapter IV), grouped by field and producing formation"
+      ]
+    },
+    "f-pozos": {
+      "h2": [
+        "d083133c",
+        "How many wells are producing, where are they and how much does each one produce?"
+      ],
+      "sub": [
+        "b5805348",
+        "Producing wells, barrels of oil a day per well by type of resource, and a map of unconventional wells and concession areas, {{petroleo.pozos_mes|per}}"
+      ],
+      "m.pozo": [
+        "e348e03b",
+        "Oil per well"
+      ],
+      "m.partes": [
+        "a209c1f4",
+        "Wells and production"
+      ],
+      "m.cuenca": [
+        "389469d7",
+        "Neuquén Basin"
+      ],
+      "m.pais": [
+        "6ffd849e",
+        "Nationwide"
+      ],
+      "tab.1": [
+        "2fb4a97b",
+        "By type of well"
+      ],
+      "tab.2": [
+        "b74e0f23",
+        "Map"
+      ],
+      "fuente": [
+        "0226830b",
+        "Sources: Secretariat of Energy, production that companies report for each well (Chapter IV), and production concessions"
+      ]
+    },
+    "f-fracturas": {
+      "h2": [
+        "207c2c70",
+        "How many wells are completed and how many frac stages are performed each year?"
+      ],
+      "sub": [
+        "0b34c41b",
+        "Frac stages in unconventional formations and the design of Vaca Muerta wells, {{petroleo.fr_ini}} through {{petroleo.fr_ult}}, and oil and gas wells completed by year and by type, {{petroleo.pt_ini}} through {{petroleo.pt_anio}}, and by province, {{petroleo.pt_v_desde|per}} through {{petroleo.pt_mes|per}}"
+      ],
+      "m.etapas": [
+        "b5aae578",
+        "Stages per year"
+      ],
+      "m.rama": [
+        "26d12b72",
+        "Horizontal lateral"
+      ],
+      "m.etapas_pozo": [
+        "a425e90d",
+        "Stages per well"
+      ],
+      "m.anio": [
+        "bc2a6615",
+        "By year"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "tab.1": [
+        "c28130a5",
+        "Fracturing"
+      ],
+      "tab.2": [
+        "641fcf24",
+        "Completed wells"
+      ],
+      "fuente": [
+        "cd85f7e7",
+        "Sources: Secretariat of Energy, oil and gas well fracturing data (Annex IV) and oil and gas well drilling"
+      ]
+    },
+    "f-productividad": {
+      "h2": [
+        "b359443d",
+        "How much oil does a Vaca Muerta well produce in its first year?"
+      ],
+      "sub": [
+        "48ccd053",
+        "Oil produced in their first year by Vaca Muerta shale wells, by the year they started, {{petroleo.cos_ini}} through {{petroleo.cos_ult}}"
+      ],
+      "m.pozo": [
+        "4d0acfc3",
+        "Per well"
+      ],
+      "m.metro": [
+        "c14f8b6f",
+        "Per 1,000 m of lateral"
+      ],
+      "m.curvas": [
+        "7378680e",
+        "Month by month"
+      ],
+      "fuente": [
+        "bfa496c6",
+        "Sources: Secretariat of Energy, production per unconventional well (Chapter IV) and well fracturing data (Annex IV)"
+      ]
+    },
+    "f-empresas-hidro": {
+      "h2": [
+        "9f1f71ab",
+        "Which companies produce the most oil and gas?"
+      ],
+      "sub": [
+        "9436b08c",
+        "Each company's share of the country's oil and gas production, {{petroleo.v_desde|per}} through {{petroleo.v_hasta|per}}"
+      ],
+      "m.pct_pet": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.pct_gas": [
+        "ead9650a",
+        "Gas"
+      ],
+      "fuente": [
+        "1a584724",
+        "Source: Secretariat of Energy, production that companies report (Chapter IV), grouped by field and producing formation"
+      ]
+    },
+    "f-empleo-hidro": {
+      "h2": [
+        "02a7d8b4",
+        "How many registered employees work in oil and gas extraction?"
+      ],
+      "sub": [
+        "cc03adce",
+        "Registered private-sector jobs in oil and gas extraction and related services, {{construccion.emp_trim|per}}"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "m.serie": [
+        "aa2e9c7c",
+        "Nationwide over time"
+      ],
+      "fuente": [
+        "2193e4ff",
+        "Source: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System)"
+      ]
+    },
+    "f-regalias": {
+      "h2": [
+        "298e57c9",
+        "What share of each province's revenue comes from royalties?"
+      ],
+      "sub": [
+        "f9609c5e",
+        "Royalties as a % of each province's total revenue, {{petroleo.reg_anio_txt|per}}, and crude oil royalties per resident, in dollars"
+      ],
+      "m.pct_regalias": [
+        "fd7738a0",
+        "% of revenue"
+      ],
+      "m.usd_crudo_hab": [
+        "7423a4f0",
+        "Dollars per resident, oil"
+      ],
+      "fuente": [
+        "ad74c627",
+        "Sources: Ministry of Economy, provincial accounts (savings-investment-financing format), and Secretariat of Energy, crude oil royalties"
+      ]
+    },
+    "f-balanza-energetica": {
+      "h2": [
+        "84987140",
+        "How much fuel and energy does Argentina export and import?"
+      ],
+      "sub": [
+        "d2f030bc",
+        "Exports of fuels and energy and imports of fuels and lubricants, in millions of dollars, {{petroleo.bal_ini}} through {{petroleo.bal_anio}}"
+      ],
+      "fuente": [
+        "98165dc0",
+        "Source: INDEC (National Institute of Statistics and Censuses), Argentine merchandise trade, through the Time Series API"
+      ]
+    },
+    "f-reservas": {
+      "h2": [
+        "0589e9e7",
+        "How many years will oil and gas reserves last?"
+      ],
+      "sub": [
+        "f1dbf968",
+        "Proved oil and gas reserves as of December 31 of each year, and the years of production they cover, {{petroleo.res_ini}} through {{petroleo.res_anio}}"
+      ],
+      "m.pet": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas": [
+        "ead9650a",
+        "Gas"
+      ],
+      "m.horizonte": [
+        "63a139d9",
+        "Years of production"
+      ],
+      "fuente": [
+        "f4300377",
+        "Source: Secretariat of Energy, oil and gas reserves as of December 31 (Resolution SE 324/2006)"
+      ]
+    },
+    "f-mundo-petroleo": {
+      "h2": [
+        "f3fb7c80",
+        "Where does Argentina rank among the world's producers?"
+      ],
+      "sub": [
+        "e2499ad0",
+        "Oil production, {{petroleo.mundo.crudo_kbd.anio}}, and natural gas production, {{petroleo.mundo.gas_bcm.anio}}, for Argentina and the largest producing countries, according to the EIA"
+      ],
+      "m.crudo_kbd": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas_bcm": [
+        "ead9650a",
+        "Gas"
+      ],
+      "fuente": [
+        "82629c05",
+        "Source: U.S. Energy Information Administration (EIA), international energy statistics, and the Secretariat of Energy for Neuquén"
+      ]
+    },
+    "f-protegida": {
+      "h2": [
+        "6bffcd28",
+        "How much of each province's land is protected?"
+      ],
+      "sub": [
+        "7726489e",
+        "Land within protected areas, as a % of the territory and in m² per resident, by province, {{naturaleza.anio}}"
+      ],
+      "m.pct_territorio": [
+        "d4bedbf2",
+        "% of the territory"
+      ],
+      "m.m2_por_habitante": [
+        "0eaa9901",
+        "m² per resident"
+      ],
+      "fuente": [
+        "6919f45d",
+        "Source: Secretariat of Tourism and Environment, Environmental Information Center (CIAM)"
+      ]
+    },
+    "f-parques": {
+      "h2": [
+        "fba49417",
+        "How many areas does the National Parks Administration protect?"
+      ],
+      "sub": [
+        "60016855",
+        "Cumulative area of national protected areas, on land and at sea, by the year each area was created, {{naturaleza.anio_ini}} through {{naturaleza.anio_fin}}"
+      ],
+      "pt.evolucion": [
+        "31e1055c",
+        "Over time"
+      ],
+      "pt.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "pt.lista": [
+        "87aba069",
+        "Which ones"
+      ],
+      "fuente": [
+        "1bb4f44c",
+        "Source: Biodiversity Information System, National Parks Administration"
+      ]
+    },
+    "f-visitas": {
+      "h2": [
+        "d8eaf014",
+        "How many visits do national parks get, and which get the most?"
+      ],
+      "sub": [
+        "0aaff7b5",
+        "Visits recorded at national parks with entry control, by residents and nonresidents, {{naturaleza.vis_ini_anio}} through {{naturaleza.vis_anio}}, and at each park in {{visitas_parque.anios|per}}, compared with 2019, before the pandemic"
+      ],
+      "m.visitas_ult": [
+        "da39a3ee",
+        ""
+      ],
+      "m.visitas_par": [
+        "da39a3ee",
+        ""
+      ],
+      "m.visitas_pre": [
+        "0c422ba6",
+        "2019"
+      ],
+      "tab.1": [
+        "bc2a6615",
+        "By year"
+      ],
+      "tab.2": [
+        "e209753b",
+        "By park"
+      ],
+      "fuente": [
+        "338a726f",
+        "Sources: Secretariat of Tourism and Environment, Argentine Tourism Information System (SINTA) and protected areas dashboard, with data from the National Parks Administration"
+      ]
+    },
+    "f-especies": {
+      "h2": [
+        "f9dbcc43",
+        "Which national protected areas have the most animal species recorded?"
+      ],
+      "sub": [
+        "828ac5ed",
+        "Animal species recorded in each national protected area on land, the 15 areas with the most records, as of {{naturaleza.esp_consulta|per}}"
+      ],
+      "fuente": [
+        "1bb4f44c",
+        "Source: Biodiversity Information System, National Parks Administration"
+      ]
+    },
+    "f-pesca": {
+      "h2": [
+        "c991deb7",
+        "How much is caught at sea?"
+      ],
+      "sub": [
+        "600c8796",
+        "Metric tons landed at Argentine ports by the marine fishing fleet, the top three species, {{pesca.ini}} through {{pesca.anio}}"
+      ],
+      "fuente": [
+        "d00c9850",
+        "Source: Secretariat of Tourism and Environment (CIAM), with data from the Undersecretariat of Fisheries and Aquaculture"
+      ]
+    },
+    "f-pesca-rio": {
+      "h2": [
+        "5de583db",
+        "Which species are caught most in rivers?"
+      ],
+      "sub": [
+        "605185f4",
+        "Metric tons caught by commercial fishing in rivers and lakes, by species, {{pesca.rio_anio}}"
+      ],
+      "fuente": [
+        "d00c9850",
+        "Source: Secretariat of Tourism and Environment (CIAM), with data from the Undersecretariat of Fisheries and Aquaculture"
+      ]
+    },
+    "f-soja": {
+      "h2": [
+        "8594b0b7",
+        "Where are the most soybeans planted?"
+      ],
+      "sub": [
+        "e8f64e0f",
+        "Hectares planted with soybeans by department and by province, {{soja.campania}} season, and nationwide since the {{soja.ini}} season"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "m.provincias": [
+        "a97b5ab3",
+        "Provinces"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "19d8de36",
+        "Source: Secretariat of Agriculture, Livestock and Fisheries, crop estimates"
+      ]
+    },
+    "f-cobertura-suelo": {
+      "h2": [
+        "9b49fd7f",
+        "How much natural vegetation has each province lost?"
+      ],
+      "sub": [
+        "75319c1f",
+        "Natural vegetation and forests as a % of each province's area, {{cobertura_suelo.ini}} and {{cobertura_suelo.fin}}"
+      ],
+      "m.natural": [
+        "93d7f4a2",
+        "Natural vegetation"
+      ],
+      "m.bosque": [
+        "a9a47b50",
+        "Forests"
+      ],
+      "fuente": [
+        "1006f4ec",
+        "Source: MapBiomas Argentina, Collection 3, statistics by province (CC BY 4.0 license)"
+      ]
+    },
+    "f-cumbres": {
+      "h2": [
+        "7cb25709",
+        "What are the highest mountains in Argentina?"
+      ],
+      "sub": [
+        "e084877f",
+        "The {{naturaleza.cu_n}} peaks on the National Geographic Institute's table of highest elevations, in meters above sea level, and the terrain around each one"
+      ],
+      "m.relieve": [
+        "15ebda3c",
+        "Terrain"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "fuente": [
+        "371e8296",
+        "Source: National Geographic Institute (IGN), “Máximas alturas” (highest elevations). Terrain: SRTM, courtesy of the U.S. Geological Survey (USGS), via AWS Terrain Tiles. Glaciers: National Glacier Inventory (IANIGLA-CONICET)"
+      ]
+    },
+    "f-glaciares": {
+      "h2": [
+        "006996f1",
+        "How many glaciers does each province have?"
+      ],
+      "sub": [
+        "77f6fbf8",
+        "Glaciers and ice bodies in the first National Glacier Inventory, published in {{curiosidades.gl_ing_anio}}, by province"
+      ],
+      "fuente": [
+        "9ca7a29b",
+        "Source: National Glacier Inventory (IANIGLA), via the Secretariat of Tourism and Environment (CIAM)"
+      ]
+    },
+    "f-clima": {
+      "h2": [
+        "1583caa1",
+        "How much has the country's average temperature changed?"
+      ],
+      "sub": [
+        "735c1c19",
+        "Difference between the country's annual mean temperature and the 1991–2020 average, in degrees Celsius, {{curiosidades.cl_ini}} through {{curiosidades.cl_fin}}"
+      ],
+      "fuente": [
+        "7162824f",
+        "Source: National Meteorological Service, via the Secretariat of Tourism and Environment (CIAM)"
+      ]
+    },
+    "f-emisiones": {
+      "h2": [
+        "6a61e53c",
+        "How many metric tons of greenhouse gases does each province emit?"
+      ],
+      "sub": [
+        "d7fb4a75",
+        "Net emissions in CO₂ equivalent, per resident and in total, for each province in {{emisiones.anio}}, and by sector since {{emisiones.ini}}"
+      ],
+      "m.habitante": [
+        "ed81e2f7",
+        "Per resident"
+      ],
+      "m.total": [
+        "b25928c6",
+        "Total"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "m.serie": [
+        "31e1055c",
+        "Over time"
+      ],
+      "fuente": [
+        "0a8cde3b",
+        "Source: Undersecretariat of Environment, National Greenhouse Gas Inventory (national series and breakdown by jurisdiction), and INDEC population projections"
+      ]
+    },
+    "f-ant-mapa": {
+      "h2": [
+        "501d97ec",
+        "Where are the bases in Antarctica?"
+      ],
+      "sub": [
+        "e0760eb5",
+        "Facilities of each country's Antarctic program, by season, list as of {{antartida.comnap_fecha|per}}, and protected areas in force"
+      ],
+      "m.continente": [
+        "e1666b2e",
+        "Continent"
+      ],
+      "m.peninsula": [
+        "83104710",
+        "Peninsula"
+      ],
+      "o.Argentina": [
+        "354bf989",
+        "Argentina"
+      ],
+      "fuente": [
+        "7a5efcbf",
+        "Source: COMNAP, Antarctic Facilities Information, {{antartida.comnap_fecha|per}} (for educational, noncommercial use, crediting COMNAP). Protected areas: Antarctic Treaty Secretariat. Map: Natural Earth"
+      ]
+    },
+    "f-ant-bases": {
+      "h2": [
+        "1cf3c158",
+        "What are Argentina's bases, and how long has each been there?"
+      ],
+      "sub": [
+        "c12eb23a",
+        "Argentine bases in Antarctica, the year each was founded and the season it operates, {{antartida.bases_ini}} through {{antartida.bases_fin}}"
+      ],
+      "fuente": [
+        "3777cec1",
+        "Sources: Foreign Ministry (National Antarctic Directorate), Joint Antarctic Command, COMNAP, {{antartida.comnap_fecha|per}}, and INDEC, 2010 and 2022 censuses"
+      ]
+    },
+    "f-ant-paises": {
+      "h2": [
+        "9565820b",
+        "Which countries have the most bases in Antarctica?"
+      ],
+      "sub": [
+        "3abf868d",
+        "Each country's facilities, those that operate year-round and maximum capacity in people, list as of {{antartida.comnap_fecha|per}}"
+      ],
+      "m.instalaciones": [
+        "9d8aca82",
+        "Facilities"
+      ],
+      "m.todo_el_anio": [
+        "1454a49d",
+        "Year-round"
+      ],
+      "m.capacidad": [
+        "fd5546dc",
+        "Capacity"
+      ],
+      "fuente": [
+        "c2043982",
+        "Source: COMNAP, Antarctic Facilities Information, {{antartida.comnap_fecha|per}} (for educational, noncommercial use, crediting COMNAP)"
+      ]
+    },
+    "f-ant-reclamos": {
+      "h2": [
+        "f6cc35fc",
+        "Which part of Antarctica does each country claim?"
+      ],
+      "sub": [
+        "058790a1",
+        "Sectors claimed by countries, by meridian, from latitude 60° South to the South Pole, with each country's legal basis"
+      ],
+      "fuente": [
+        "3ef650f4",
+        "Sources: Argentine Law 26,552, each country's legal instruments, Antarctic Treaty, Article IV, and National Geographic Institute. Map: Natural Earth"
+      ]
+    },
+    "f-ant-tratado": {
+      "h2": [
+        "be12398d",
+        "How many countries are party to the Antarctic Treaty?"
+      ],
+      "sub": [
+        "71d61ce4",
+        "Parties to the Antarctic Treaty and, among them, consultative parties, {{antartida.tr_ini}} through {{antartida.tr_fin}}"
+      ],
+      "fuente": [
+        "3cc673c4",
+        "Source: Antarctic Treaty Secretariat, list of parties, {{antartida.ats_fecha|per}}"
+      ]
+    },
+    "f-ant-zonas": {
+      "h2": [
+        "4917dbaf",
+        "Which countries have proposed the most protected areas in Antarctica?"
+      ],
+      "sub": [
+        "3e09f08f",
+        "Antarctic Specially Protected Areas and Historic Sites and Monuments in force, by the country that proposed them, {{antartida.ats_fecha|per}}"
+      ],
+      "m.zonas_protegidas": [
+        "58d961f1",
+        "Protected areas"
+      ],
+      "m.sitios_historicos": [
+        "b09e4056",
+        "Historic sites"
+      ],
+      "fuente": [
+        "2b4825db",
+        "Source: Antarctic Treaty Secretariat, status of protected areas and list of Historic Sites and Monuments, {{antartida.ats_fecha|per}}"
+      ]
+    },
+    "f-ant-temperatura": {
+      "h2": [
+        "b60a05a0",
+        "How much has the temperature changed at Argentina's bases?"
+      ],
+      "sub": [
+        "7fffe1d6",
+        "Difference between each year's mean temperature and the 1991–2020 average, in degrees Celsius, through {{antartida.temp_fin}}"
+      ],
+      "o.orcadas": [
+        "048a41c9",
+        "Orcadas"
+      ],
+      "o.esperanza": [
+        "c17f87db",
+        "Esperanza"
+      ],
+      "o.marambio": [
+        "46e2e6e5",
+        "Marambio"
+      ],
+      "o.san_martin": [
+        "56208d73",
+        "San Martín"
+      ],
+      "o.carlini": [
+        "241bd8ab",
+        "Carlini"
+      ],
+      "o.belgrano_ii": [
+        "555a64cc",
+        "Belgrano II"
+      ],
+      "fuente": [
+        "a7bf29cb",
+        "Source: British Antarctic Survey, READER project of the Scientific Committee on Antarctic Research, with each base's records"
+      ]
+    },
+    "f-ant-hielo": {
+      "h2": [
+        "6433b346",
+        "How much sea ice surrounds Antarctica?"
+      ],
+      "sub": [
+        "0efe89e1",
+        "Sea ice extent in February and September, difference from the 1981–2010 average, in millions of km², {{antartida.hielo_ini}} through {{antartida.hielo_fin}}"
+      ],
+      "fuente": [
+        "d241f73f",
+        "Source: National Snow and Ice Data Center (NSIDC), Sea Ice Index, version 4"
+      ]
+    },
+    "f-ant-turismo": {
+      "h2": [
+        "6363cc41",
+        "How many people visit Antarctica?"
+      ],
+      "sub": [
+        "2da7a969",
+        "Visitors per summer season with IAATO companies, in total and by whether they go ashore, {{antartida.tu_ini}} through {{antartida.tu_fin}}"
+      ],
+      "fuente": [
+        "eca310a7",
+        "Sources: IAATO, reports to the Antarctic Treaty Consultative Meeting, and Tierra del Fuego Tourism Institute"
+      ]
+    },
+    "f-ant-presupuesto": {
+      "h2": [
+        "f6b94ad2",
+        "How much does the national government spend in Antarctica?"
+      ],
+      "sub": [
+        "fca769e5",
+        "Spending accrued by the National Administration on Antarctic programs, in billions of {{antartida.gasto_anio}} pesos, {{antartida.gasto_ini}} through {{antartida.gasto_anio}}"
+      ],
+      "fuente": [
+        "9ff13ddf",
+        "Source: Presupuesto Abierto (open budget portal), Secretariat of the Treasury. GDP deflator: INDEC, via World Bank"
+      ]
     }
   },
   "explicadores": {
@@ -8243,6 +10148,438 @@
           "Transfers from the national government to provinces and municipalities that are not part of the automatic daily transfer of shared tax revenue. In the budget they are item 5 transfers for current or capital spending."
         ]
       ]
+    },
+    "movilidad": {
+      "bloques": [
+        [
+          "b2fa6ab2",
+          "What SUBE is",
+          "980e6473",
+          "SUBE, the Single Electronic Ticket System, is the card used to pay for buses, trains and the subway. Decree 84 of February 4, 2009, created it as the means of payment for urban and suburban public transit fares. The Ministry of Transportation dates its rollout to 2010 and describes it as a state policy. Today it works in the Buenos Aires metropolitan area and in other towns across the country. Each time someone taps the card on a reader, the system records the transaction."
+        ],
+        [
+          "0dbefb36",
+          "Users per day: cards, not people",
+          "a3c3d01e",
+          "The user figure counts the distinct cards used at least once in a day on the SUBE network, broken down by mode of transportation. A card used several times on the same day counts once. Because it counts cards and not people, someone with two cards counts twice. The National Directorate of Technological Development of the Secretariat of Transportation publishes the data every day. The chart uses the median of each month's weekdays so that holidays and weekends do not distort the comparison."
+        ],
+        [
+          "a08d8f17",
+          "Trips by mode: card taps",
+          "203abc8e",
+          "Trips by mode are measured by the transactions recorded on SUBE readers, which the agency calls uses. They are reported by date for buses, trains, the subway and boats. A use is not the same as a complete trip: someone who combines a bus and a train taps twice. That is why uses show how much each mode moves, not how many people traveled. The annual files are available from 2020. The charts on this page do not use this series: they count cards per day, not uses."
+        ],
+        [
+          "8b13e0e3",
+          "What a registration is",
+          "c6ff15e3",
+          "A registration (patentamiento) is the first entry of a new vehicle in the National Motor Vehicle Property Registry. The National Directorate of Motor Vehicle and Secured Credit Registries (DNRPA), part of the Ministry of Justice, publishes these registrations by year, month and the province of the local registry office where the paperwork was filed. The car series starts in January 2000 and the motorcycle series in January 2007. The province is that of the registry office, which does not always match the buyer's address."
+        ],
+        [
+          "c77ca67f",
+          "A recent change in the registry",
+          "ca818fb4",
+          "Since 2025, DNRPA has had a Single Virtual Registry for filing paperwork remotely. Disposition 140, published on July 8, 2026, added first registrations of new cars and motorcycles through that channel, under national jurisdiction. This change can alter the province assigned to some recent registrations, because the paperwork no longer depends on a local registry office. Keep it in mind when comparing provinces in the latest months of the series."
+        ],
+        [
+          "9d495bc8",
+          "Fuel prices",
+          "5dc7fdc0",
+          "Gas stations listed under Resolution 1104 of 2004 report their sale prices and volumes for each fuel to the Secretariat of Energy every month, separated by sales channel. The chart uses the pump price for retail sales of regular gasoline (nafta súper) and grade 2 diesel, and shows the median of the stations in each province: half charge more and half less. Because stations can report late, the latest month shown is the most recent one in which nearly all of them reported."
+        ]
+      ],
+      "glosario": [
+        [
+          "41e9095a",
+          "SUBE",
+          "9e85115d",
+          "The Single Electronic Ticket System, the means of payment for urban and suburban public transit fares."
+        ],
+        [
+          "28514400",
+          "SUBE user",
+          "a53e6177",
+          "A distinct card used at least once in a day on the SUBE network."
+        ],
+        [
+          "e9390afa",
+          "Use or transaction",
+          "39ee197c",
+          "Each transaction recorded on a SUBE card reader."
+        ],
+        [
+          "c4680e94",
+          "First registration",
+          "dac0f433",
+          "The first entry of a new vehicle in the Motor Vehicle Property Registry. It is what is known as a patentamiento."
+        ],
+        [
+          "888eed0d",
+          "Single Virtual Registry (RUV)",
+          "c1de2ec6",
+          "The DNRPA registry for filing paperwork remotely, which includes first registrations of new vehicles."
+        ]
+      ]
+    },
+    "energia": {
+      "bloques": [
+        [
+          "c9e52c87",
+          "The electricity market and CAMMESA",
+          "de71b8ec",
+          "CAMMESA, the Wholesale Electricity Market Administration Company, runs the Wholesale Electricity Market (MEM). On the MEM, energy is bought and sold in large blocks before it reaches homes, businesses and industry. CAMMESA dispatches the Argentine Interconnection System (SADI): it decides which plants generate at each moment to meet demand. It is a nonprofit corporation. Its capital is split between the national government and four civil associations of generators, transmission companies, distributors and large users, the four types of players on the MEM. It was established by Decree 1192 of July 10, 1992, under Article 35 of Law 24,065. That law, passed on December 19, 1991, governs the electricity sector, and its current consolidated text was approved by Decree 450 of 2025. CAMMESA is the source of this site's electricity demand data."
+        ],
+        [
+          "bfee308e",
+          "How electricity demand is classified",
+          "725795c0",
+          "The law distinguishes two ways of buying energy. Distributors supply those in their concession area who cannot contract on their own, and large users contract their energy independently, for their own use. Within distributors' demand, the Secretariat of Energy groups users into residential, nonresidential under 300 kW, loads over 300 kW (GUDI) and street lighting. The residential category covers households. CAMMESA, which runs the wholesale electricity market, publishes each month the demand of each distributor and each large user by province, split into three rate categories: residential, commercial and industrial or large commercial. Commercial covers users that are not households and draw less than 300 kW, along with clubs and street lighting. Industrial or large commercial covers distributors' loads over 300 kW and large users that buy their energy on the wholesale market. CAMMESA does not separate Buenos Aires City from Buenos Aires Province and does not report demand for Tierra del Fuego. That is why the charts by province show Buenos Aires City and Buenos Aires Province together and do not include Tierra del Fuego."
+        ],
+        [
+          "4b495814",
+          "Where the electricity demand series comes from",
+          "0792f698",
+          "The charts of national demand (the household share, the comparison with economic activity and the months of highest use) use the monthly electricity demand series from the national government's Time Series API. The charts by province use the demand CAMMESA publishes in its Monthly Summary Report. The Undersecretariat of Macroeconomic Programming publishes it with data from CAMMESA, in gigawatt-hours. Total demand starts in 2001 and residential demand in 2005. Because the data is monthly, it shows which months concentrate the most use and allows a comparison with economic activity. The copy of the CAMMESA data on datos.gob.ar ended in February 2020 and is not used."
+        ],
+        [
+          "58bde328",
+          "Power plants and installed capacity",
+          "f66b13d8",
+          "The map of power plants comes from the Secretariat of Energy's list of power generation plants, with their technology, capacity, province and location. Not every plant reports its capacity: the map shows those without a size, which is why capacity is not added up by province. The country's installed capacity by technology is the annual series published in the Time Series API, in megawatts, with data from CAMMESA. Installed capacity is how much power the plants can generate, not the electricity they generate in a year."
+        ],
+        [
+          "519a9d46",
+          "Gas in households",
+          "8e2441be",
+          "Use per customer divides the gas that distributors deliver during the year to their residential customers by the average number of those customers, according to ENARGAS operating data. It is gas delivered, which does not match what is billed each month. ENARGAS counts customers, not meters or households, and residential customers include the central boilers of apartment buildings, each counted as a single customer. Customers of subdistributors, which connect a group of users to a distributor's network, are not included. When comparing provinces, keep in mind the climate and also the rate. Law 25,565 created a fund that offsets the special rates for residential customers in the Patagonia region, Malargüe department and the Puna highlands: the cold-zone scheme. In 2021, Law 27,637 extended it through 2031 and expanded it to other cold areas. As a reference from another country, the UK government publishes the average gas use per residential meter in Great Britain, corrected for weather."
+        ],
+        [
+          "bbf13419",
+          "Energy subsidies",
+          "c3010a2d",
+          "Each month, the Secretariat of the Treasury publishes the revenue and spending of the National Nonfinancial Public Sector on a cash basis, and among primary current spending it separates economic subsidies for energy. The chart uses that series as the Treasury publishes it, without its own definition of a subsidy, and compares it with INDEC's gross domestic product at current prices. The Congressional Budget Office also tracks these subsidies, but it records spending when it is accrued, so its figures may not match the Treasury's."
+        ]
+      ],
+      "glosario": [
+        [
+          "2a7ffb64",
+          "Wholesale Electricity Market (MEM)",
+          "557fec50",
+          "The market where generators, transmission companies, distributors and large users operate, run by CAMMESA."
+        ],
+        [
+          "97e7079c",
+          "SADI",
+          "78f03373",
+          "Argentine Interconnection System, the power grid that CAMMESA dispatches."
+        ],
+        [
+          "524ac355",
+          "Distributor",
+          "68c65c33",
+          "A company that supplies the users in its concession area that do not contract on their own."
+        ],
+        [
+          "6f18e854",
+          "Large user",
+          "402c9110",
+          "A user that contracts its energy independently, for its own use."
+        ],
+        [
+          "2fe29b7a",
+          "GUDI",
+          "b7d2a15a",
+          "A load of more than 300 kW supplied by a distributor."
+        ],
+        [
+          "112051d3",
+          "Installed capacity",
+          "739d2f1c",
+          "The generating capacity of power plants, in megawatts (MW)."
+        ],
+        [
+          "3a7b3489",
+          "Residential gas customer",
+          "8795c002",
+          "A distributor's customer that uses gas at home, for cooking, heating or hot water. A building with a central boiler is a single customer."
+        ],
+        [
+          "f4536f63",
+          "Subdistributor",
+          "c1512196",
+          "A company or cooperative that carries gas from a distributor's network to a group of users."
+        ],
+        [
+          "2006aad4",
+          "Cold zone",
+          "bb626c72",
+          "A scheme that gives a special gas rate to residential customers in the coldest areas of the country."
+        ]
+      ]
+    },
+    "petroleo": {
+      "bloques": [
+        [
+          "541d75f9",
+          "Who owns the oil and gas",
+          "1b4b6566",
+          "Law 26,197, passed on December 6, 2006, establishes that oil and gas fields belong to the province where they are located, including the sea off its coast out to 12 nautical miles, and that those farther out, to the edge of the continental shelf, belong to the national government. Since that law, each province has managed the permits and concessions in its territory. That is why the charts show production from the sea under federal jurisdiction separately, as “Federal offshore,” and do not add it to any province."
+        ],
+        [
+          "e233a13b",
+          "Conventional, shale and tight",
+          "e99ec4ae",
+          "Law 27,007, published on October 31, 2014, added unconventional production to the Hydrocarbons Law: the extraction of oil and gas using unconventional stimulation techniques in shale rock, in low-permeability sandstone (tight) and in other formations. The rest of production is conventional. Vaca Muerta is not a field but a formation of sedimentary rock in the Neuquén Basin. The charts use the classification of each field and each formation published by the Secretariat of Energy, and they count as Vaca Muerta the production that comes from that formation."
+        ],
+        [
+          "22c174cb",
+          "Where the oil and gas data comes from",
+          "83d82623",
+          "Companies report each well's production to the Secretariat of Energy under Chapter IV of Resolution 319 of 1993, and those filings are sworn statements. The Secretariat publishes the monthly detail by well, field, concession and province, with oil in cubic meters and gas in thousand cubic meters. The charts convert oil to barrels a day and gas to million cubic meters a day, dividing each month by its number of days. Filings for the most recent months may be incomplete. That is why the comparisons by province and by company use the 12 months ending in the latest month in which the sum of what was reported matches, within 1%, the national total published by the same Secretariat. The chart of wells uses the latest month that meets that condition. Production by concession area adds up what was reported in each area in each full year. In some older months, what was published by area falls short of that national total, and the chart names the years when that happens."
+        ],
+        [
+          "38d6c887",
+          "Fracturing, completed wells and productivity",
+          "a1d3a5dc",
+          "In unconventional formations such as Vaca Muerta, wells have a horizontal lateral inside the rock and are fractured in stages along it. Companies report each fracturing job to the Secretariat of Energy, which publishes the detail by well: the length of the horizontal lateral, the number of stages, the sand pumped and the water injected. The source notes that the data is preliminary and subject to revision, and because fracturing jobs are reported with a lag, the charts count full years. Completed wells come from another Secretariat series, with the monthly detail of drilling by type of well and province. Productivity is compared, as the Secretariat does, by the year each well started producing: the oil produced in their first 12 months by Vaca Muerta shale wells classified as oil wells, per well and per 1,000 meters of horizontal lateral. That way, new wells are not mixed with others that have been producing for years and already yield less."
+        ],
+        [
+          "dcb5b1e0",
+          "Proved reserves and their horizon",
+          "5ad06705",
+          "Since Resolution 324 of 2006, companies have filed their reserves as of December 31 with the Secretariat of Energy each year, by March 31 of the following year and certified by outside auditors. Proved reserves are those that, based on geological and engineering data, can be estimated with reasonable certainty to be commercially recoverable from known reservoirs, under the economic conditions, legal framework and production practices at the date of the estimate. Probable and possible reserves are not proved, and the charts do not include them. The horizon divides proved reserves by that year's production: how many years they would last if production stayed the same and no new reserves were added. The charts use reserves through the end of each field's productive life, which can go beyond the end of the concession."
+        ],
+        [
+          "58e4a672",
+          "Royalties",
+          "3e542529",
+          "Whoever holds a production concession pays the party that granted it, the province or the national government, a royalty each month: a percentage of what is produced and actually used. Since Law 27,742, published on July 8, 2024, that percentage is the one set when each concession is awarded, and contracts already in force keep the royalty they agreed to. The chart shows how much royalties weigh in each province's revenue, using the savings-investment-financing format published by the Ministry of Economy, which reports them on a single line, without separating oil and gas royalties from those on other resources. It also shows crude oil royalties per resident, in dollars, with data from the Secretariat of Energy."
+        ],
+        [
+          "2ebc7759",
+          "Jobs in oil and gas",
+          "4ffe684b",
+          "Jobs are those of registered private-sector employees in crude oil and natural gas extraction, which includes the activities related to extraction except prospecting. The Observatory of Employment and Business Dynamics publishes the data each quarter, based on the records of SIPA (Integrated Argentine Pension System), the social security registry. Each job is counted in the province where the company registers its workers, which may not be where the field is."
+        ],
+        [
+          "dcaec7dd",
+          "Energy trade and the world",
+          "b57ef6c2",
+          "The energy balance subtracts imports of fuels and lubricants from exports of fuels and energy, in millions of dollars: two categories of the Argentine merchandise trade data published by INDEC (National Institute of Statistics and Censuses). Because the categories have different names and contents, the balance is an approximation. To compare with other countries, the world chart uses, for every country including Argentina, the international energy statistics of the U.S. Energy Information Administration (EIA). There, oil includes condensate, a light liquid separated at gas wells, and gas is dry gas: marketed production minus the liquids extracted from it. That is why Argentina's figures in that chart may differ from those of the Secretariat of Energy."
+        ]
+      ],
+      "glosario": [
+        [
+          "259985b1",
+          "Barrel",
+          "6104de7d",
+          "Unit of volume for oil: 42 U.S. gallons, about 159 liters. The charts show production in thousand barrels a day."
+        ],
+        [
+          "18bcebdf",
+          "Basin",
+          "97973943",
+          "A geological region where oil and gas formed and accumulate. The Secretariat of Energy reports production from the Neuquén, Golfo San Jorge, Austral, Northwest and Cuyo basins."
+        ],
+        [
+          "d906b068",
+          "Shale",
+          "5a0f5bc7",
+          "Oil or gas extracted from shale rock using unconventional stimulation techniques."
+        ],
+        [
+          "eced0ced",
+          "Tight",
+          "6e334589",
+          "Oil or gas extracted from low-permeability sandstone using unconventional stimulation techniques."
+        ],
+        [
+          "ec9fa27e",
+          "Production concession",
+          "78aa792c",
+          "The exclusive right to develop the fields in an area for a set period, granted by the province or the national government."
+        ],
+        [
+          "4eb0a3fa",
+          "Proved reserves",
+          "df34a898",
+          "Oil or gas that can be recovered with reasonable certainty from known reservoirs, under the economic and technical conditions at the date of the estimate."
+        ],
+        [
+          "40804607",
+          "Reserve horizon",
+          "a3bf291f",
+          "Proved reserves divided by a year's production: how many years they would last at the same rate and with no new reserves."
+        ],
+        [
+          "7054c899",
+          "Royalty",
+          "e36f556d",
+          "A percentage of production that whoever develops a field pays each month to the province or the national government."
+        ],
+        [
+          "8f8e35ac",
+          "Dry gas",
+          "44756e99",
+          "Natural gas without the liquids extracted from it, as the EIA measures it to compare countries."
+        ],
+        [
+          "26d12b72",
+          "Horizontal lateral",
+          "5db223e7",
+          "The section of a well that runs horizontally through the producing formation."
+        ],
+        [
+          "96fec092",
+          "Frac stage",
+          "bb4b7d4a",
+          "Each of the sections of the horizontal lateral that are fractured separately."
+        ]
+      ]
+    },
+    "naturaleza": {
+      "bloques": [
+        [
+          "2c314b8a",
+          "How the national parks began",
+          "d751342d",
+          "On November 6, 1903, the explorer Francisco P. Moreno ceded land near Puerto Blest to the nation to become a public park. On that basis, the Southern National Park (Parque Nacional del Sud) was created on April 8, 1922. On September 29, 1934, Law 12,103 created the National Parks Directorate, under the Ministry of Agriculture, along with Nahuel Huapi and Iguazú national parks. That is why November 6 is National Parks Day."
+        ],
+        [
+          "4fcba83d",
+          "The law in force and its categories",
+          "22ef216a",
+          "The law in force is Law 22,351, passed in 1980, the legal framework of the National Parks Administration. It defines three categories. National parks are kept in their natural state and are representative of a region. Natural monuments protect areas, objects or species of aesthetic, historical or scientific value. National reserves conserve ecosystems or serve as buffer zones. In 1990, Decree 2148 added the Strict Nature Reserve, the type of area with the strongest conservation safeguards."
+        ],
+        [
+          "cb8e158e",
+          "The SIB and park visits",
+          "fae429fe",
+          "The National Parks Administration (APN) created the Biodiversity Information System (SIB) in 2002. It stores the biological data produced by technical, scientific and management work in protected areas. The species recorded in each area depend on how much it has been studied, not only on how many there are. Visits are counted with the APN's national registry of permits, fees and violations (RENARI), which separates residents from nonresidents. The series begins in 2008."
+        ],
+        [
+          "9fad207a",
+          "The Glacier Law and the inventory",
+          "76a539b0",
+          "Law 26,639, passed on September 30, 2010, sets minimum standards to protect glaciers and the periglacial environment, and created the National Glacier Inventory. It is compiled and updated by the Argentine Institute of Snow, Ice and Environmental Research (IANIGLA), part of CONICET, the national research council. The first inventory was completed in 2018. In April 2026, Law 27,804 amended several articles: it redefined what is protected and gave the provinces a larger role. Glaciers listed in the inventory remain protected unless the competent authority finds that they have no hydrological function."
+        ],
+        [
+          "16db5177",
+          "What a landing is",
+          "42340ef2",
+          "In fishing, the landing is what boats unload in port. The Undersecretariat of Fisheries and Aquaculture records it from what each boat reports in its fishing logs and checks it against landing records. It publishes the data by species, port and fleet. The historical series begins in 1898, and the Undersecretariat itself warns that the figures can change because its databases are constantly being validated and updated."
+        ],
+        [
+          "7019cbe5",
+          "Crop estimates",
+          "221c6c8e",
+          "The soybean data comes from the crop estimates of the Secretariat of Agriculture, Livestock and Fisheries, a series by crop, season, province and county or department. For each, it gives the area planted, the area harvested, production and yield. Areas are in hectares, production in metric tons and yield in kilograms per hectare. The data is updated every six months, so figures for the latest season may change."
+        ],
+        [
+          "d7b7f76b",
+          "Temperature anomaly",
+          "f75d5e14",
+          "A temperature anomaly is the difference between a year's mean temperature and a 30-year reference average. The National Meteorological Service (SMN) now uses the 1991–2020 average. A positive value means a year warmer than that average, and a negative one, cooler. The national series begins in 1961. Using anomalies makes it possible to compare years without the differences in climate between regions getting in the way."
+        ],
+        [
+          "5767d622",
+          "The greenhouse gas inventory",
+          "bd3b89cd",
+          "The National Greenhouse Gas Inventory estimates the country's emissions following the guidelines of the Intergovernmental Panel on Climate Change (IPCC). It adds up carbon dioxide, methane, nitrous oxide and fluorinated gases, each converted to CO₂ equivalent: the amount of carbon dioxide that would cause the same warming over 100 years. These are net emissions: land use subtracts what forests and soils absorb. The breakdown by jurisdiction puts each emission where it occurs, using the data that can be located: a power plant counts in the province where it stands, even if the electricity is used in another. What cannot be located, or belongs to the national government, is not assigned to any province."
+        ],
+        [
+          "d76e4422",
+          "What the Antarctic Treaty is",
+          "9355ad3c",
+          "The Antarctic Treaty was signed by 12 countries in Washington on December 1, 1959, and entered into force on June 23, 1961. It provides that Antarctica is to be used for peaceful purposes only and guarantees freedom of scientific research. Article IV freezes territorial claims: the Treaty does not mean renouncing or recognizing a claim, nothing done while it is in force can be used to assert or deny one, and no new claims or enlargements are allowed. The Protocol on Environmental Protection, signed in Madrid in 1991 and in force since 1998, bans mining except for scientific research. It does not expire in 2048, as is sometimes said: from that year, a consultative party can ask for a conference to review it. The Treaty Secretariat has been based in Buenos Aires since 2004."
+        ],
+        [
+          "92dc8282",
+          "How Argentina came to Antarctica",
+          "0dc49e9f",
+          "William Bruce's Scottish expedition opened an observatory on Laurie Island, in the Orcadas del Sur Islands (South Orkney Islands), on April 1, 1903. On February 22, 1904, it passed into Argentine hands. That day is Argentine Antarctica Day, and the Foreign Ministry describes it as the longest continuous presence on the continent. The next bases were Melchior, in 1947, and Decepción, in 1948. Decree-Law 2191 of 1957 created the National Territory of Tierra del Fuego, Antarctica and South Atlantic Islands, and Law 26,552 of 2009 sets the limits of the sector within the province: meridians 25° and 74° West and latitude 60° South. In December 1965, Operation 90 reached the South Pole overland. On January 7, 1978, Emilio Palma was born at Esperanza, the first documented birth in Antarctica according to the Foreign Ministry. Law 26,651, of 2010, requires the bicontinental map (which shows the Argentine Antarctic Sector at the same scale as the mainland) to be used in schools and government agencies. This page describes these laws without taking a position on the sovereignty dispute."
+        ],
+        [
+          "1e83ac79",
+          "How the bases and the sector are counted",
+          "b901c2d8",
+          "COMNAP brings together the national Antarctic programs and publishes a list that each country reports: stations, camps, shelters, airstrips, laboratories and depots, open or closed for now. A shelter counts the same as a large station. Argentina lists 13 bases: 7 that operate year-round and 6 only in summer. The area depends on who measures it: the National Geographic Institute gives 873,718 km² of land for the Argentine Antarctic Sector, including the Orcadas del Sur Islands, and the Foreign Ministry gives 1,461,597 km² in total, with 965,314 km² of land. The figure of 965,597 km² that circulates is the IGN's earlier measurement."
+        ]
+      ],
+      "glosario": [
+        [
+          "ff151053",
+          "National park",
+          "52d2ac42",
+          "An area kept in its natural state, representative of a biogeographic region."
+        ],
+        [
+          "0f9feb1c",
+          "Natural monument",
+          "1f4bb9e5",
+          "An area, object or living species of aesthetic interest or historical or scientific value."
+        ],
+        [
+          "34ef489c",
+          "National reserve",
+          "bdfef065",
+          "An area set aside to conserve ecosystems or to serve as a buffer zone for a national park."
+        ],
+        [
+          "c9057be2",
+          "Glacier",
+          "4f9fba52",
+          "A perennial mass of ice, stable or slowly flowing, formed by the recrystallization of snow."
+        ],
+        [
+          "7403b3ff",
+          "Landing",
+          "53810a4d",
+          "The catch a boat unloads in port, as reported in its fishing logs."
+        ],
+        [
+          "d7b7f76b",
+          "Temperature anomaly",
+          "01b9ec5c",
+          "The difference between the mean temperature of a period and its reference average."
+        ],
+        [
+          "052bb5f8",
+          "Reference period",
+          "7c32e70a",
+          "The 30-year average used for comparison. The SMN uses 1991–2020."
+        ],
+        [
+          "9525fecc",
+          "Consultative party",
+          "45a7c545",
+          "A country in the Antarctic Treaty that takes part in decisions at its meetings: the 12 original signatories and those that joined later and carry out substantial scientific research in Antarctica."
+        ],
+        [
+          "5e58e18f",
+          "Argentine Antarctic Sector",
+          "0d7fba98",
+          "The area that Argentine law includes in the province of Tierra del Fuego between meridians 25° and 74° West, south of latitude 60°. It overlaps with the sectors claimed by Chile and the United Kingdom."
+        ],
+        [
+          "f3999816",
+          "Ice shelf",
+          "3a884ec1",
+          "A platform of ice floating on the sea, attached to land. The land measurements of the sector do not include it."
+        ],
+        [
+          "961b05b7",
+          "Antarctic Specially Protected Area",
+          "18004fad",
+          "An area where the Treaty restricts access and activities to protect environmental, scientific, historic or aesthetic values. A permit is required to enter."
+        ],
+        [
+          "ec7b118b",
+          "Sea ice extent",
+          "4c2680fa",
+          "The area of sea with at least 15% ice cover. It is what the NSIDC's Sea Ice Index measures."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -8384,10 +10721,23 @@
       "medida": "per 100 residents",
       "nota": "These are international tourist arrivals divided by each country's population. The World Bank does not publish this series for any year after the latest one shown.",
       "origen": "UN Tourism"
+    },
+    "f-pesca": {
+      "propio": "By species"
+    },
+    "pesca": {
+      "boton": "OECD: fish catch per resident",
+      "frase": "capture fisheries production",
+      "unidad": "kilograms per resident per year",
+      "medida": "per resident",
+      "nota": "It adds marine and inland fishing and divides the total by each country's population.",
+      "origen": "the Food and Agriculture Organization of the United Nations (FAO)"
     }
   },
   "periodos_no": [
     "externo.bcra.variables.*.u",
-    "votaciones.leyes.*.desenlace"
+    "votaciones.leyes.*.desenlace",
+    "autos.ytd",
+    "naturaleza.ytd_frase"
   ]
 }

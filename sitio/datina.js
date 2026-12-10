@@ -1798,7 +1798,7 @@ f.on("pointerenter", function(ev, d) { const yy = y(d.codigo_indec) + 24; mostra
 .on("pointerleave", ocultarSiMouse);
 }
 function columnas(el, cfg) {
-const MES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const MES = IDIOMA === "en" ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] : ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 const C = lienzo(el, 280, {t:26, r:6, b:28, l:6});
 const {g, iw, ih} = C, data = cfg.data;
 const x = d3.scaleBand().domain(data.map(d => d.mes)).range([0, iw]).padding(.22);
@@ -1816,7 +1816,7 @@ cols.attr("y", ih).attr("height", 0).transition().delay(escalon).duration(DUR_G)
 vals.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opacity", 1);
 }
 g.append("g").attr("class","eje").attr("transform",`translate(0,${ih})`).call(d3.axisBottom(x).tickFormat(m => MES[m-1]).tickSize(0).tickPadding(8)).call(a => a.select(".domain").remove());
-if (el.clientWidth < 520) g.append("text").attr("class","etq-suave").attr("x",0).attr("y",-12).text("Miles de GWh");
+if (el.clientWidth < 520) g.append("text").attr("class","etq-suave").attr("x",0).attr("y",-12).text(tr("Miles de GWh"));
 }
 function franjas(el, cfg) {
 const data = cfg.data, angosto = el.clientWidth < 520;
@@ -1999,17 +1999,27 @@ COLORES_DEP.forEach((c, i) => ley.append("rect").attr("x", x0 + i * paso).attr("
 let TOPO_CONC = null;
 const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json(RAIZ + "datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
 const PROV_CUENCA = new Set(["Neuquén", "Rio Negro", "Mendoza", "La Pampa"]);
+const POZOS_TX = {
+nombre: (n, cuenca) => `Mapa de los ${n0(n)} pozos no convencionales${cuenca ? " de la cuenca Neuquina" : " del país"} sobre las áreas de concesión`,
+nomProv: n => n,
+fecha: p => `${MESES[+p.inicio.slice(5, 7) - 1]} de ${p.inicio.slice(0, 4)}`,
+tipPozo: (p, fecha) => `<b>${p.sigla}</b><br>${p.empresa}<br>Área ${tituloArea(p.area)}<br>${p.recurso}, pozo de ${p.tipo.toLowerCase()}<br>Empezó a producir en ${fecha}<br>` +
+(p.act ? `En ${PG.map_mes}: ${n0(p.pet_bpd)} barriles de petróleo y ${n1(p.gas_miles_m3d)} mil m³ de gas por día` : `No produjo en ${PG.map_mes}`),
+tipArea: (f, a) => `<b>${tituloArea(f.properties.nombre)}</b>` + (a ? `<br>${a.empresa}<br>En ${PG.areas_anio}: ${kbdF(a.pet_kbd)} mil barriles de petróleo ` +
+`y ${n1(a.gas_mmm3d)} millones de m³ de gas por día` + (a.pct_pet_nc > 0 ? `<br>No convencional: ${pct(a.pct_pet_nc)} del petróleo` : "") : `<br>Sin producción en ${PG.areas_anio}`),
+};
 function mapaPozos(el, cfg) {
+const L = cfg.textos || POZOS_TX;
 if (!GEO || !TOPO_CONC) {
 if (!el.querySelector("svg")) esperando(el);
-Promise.all([cargarGeo(), cargarConc()]).then(() => mapaPozos(el, cfg)).catch(() => sinDatos(el, "No se pudo cargar el mapa."));
+Promise.all([cargarGeo(), cargarConc()]).then(() => mapaPozos(el, cfg)).catch(() => sinDatos(el, tr("No se pudo cargar el mapa.")));
 return;
 }
 const cuenca = cfg.vista !== "pais", pozos = T.pozos_no_convencionales;
 const w = Math.min(640, Math.max(300, el.clientWidth)), h = Math.round(w * (cuenca ? .92 : 1.55));
 el.innerHTML = ""; el.removeAttribute("aria-busy"); el.resaltar = null;
 const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").style("overflow", "hidden")
-.attr("aria-label", `Mapa de los ${n0(pozos.length)} pozos no convencionales${cuenca ? " de la cuenca Neuquina" : " del país"} sobre las áreas de concesión`);
+.attr("aria-label", L.nombre(pozos.length, cuenca));
 const enC = pozos.filter(p => PROV_CUENCA.has(p.provincia)), qx = enC.map(p => p.x).sort(d3.ascending), qy = enC.map(p => p.y).sort(d3.ascending);
 const [x0, x1, y0, y1] = [d3.quantile(qx, .02), d3.quantile(qx, .98), d3.quantile(qy, .02), d3.quantile(qy, .98)];
 const marco = cuenca ? {type: "MultiPoint", coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]} : GEO;
@@ -2020,7 +2030,7 @@ svg.append("g").selectAll("path").data(GEO.features).join("path").attr("d", cami
 svg.append("g").selectAll("path").data(areas).join("path").attr("d", camino).attr("fill", "#DCE8F4").attr("stroke", "#9DB9D6").attr("stroke-width", .5);
 if (cuenca) svg.append("g").selectAll("text").data(GEO.features.map(f => {
 const [[a, b], [c, d]] = camino.bounds(f), x0 = Math.max(a, 0), x1 = Math.min(c, w), y0 = Math.max(b, 0), y1 = Math.min(d, h);
-return {n: NOMBRES[f.properties.codigo_indec] || f.properties.nombre, x: (x0 + x1) / 2, y: (y0 + y1) / 2, ok: x1 - x0 > 80 && y1 - y0 > 40};
+return {n: L.nomProv(NOMBRES[f.properties.codigo_indec] || f.properties.nombre), x: (x0 + x1) / 2, y: (y0 + y1) / 2, ok: x1 - x0 > 80 && y1 - y0 > 40};
 }).filter(d => d.ok)).join("text").attr("class", "etq-suave").attr("x", d => d.x).attr("y", d => d.y).attr("text-anchor", "middle").attr("opacity", .8).text(d => d.n);
 const cortes = PG.map_cortes, r = cuenca ? 2.3 : 1.6;
 const vis = pozos.map(p => { const [px, py] = proy([p.x, p.y]); return {...p, px, py, c: d3.bisectLeft(cortes, +p.inicio.slice(0, 4)), act: p.pet_bpd > 0 || p.gas_miles_m3d > 0}; })
@@ -2032,11 +2042,7 @@ if (cfg.anim && !REDUCIR) puntos.attr("opacity", 0).transition().delay(p => p.c 
 const borde = svg.append("path").attr("fill", "none").attr("stroke", css("--celeste-fuerte")).attr("stroke-width", 1.6).attr("opacity", 0);
 const anillo = svg.append("circle").attr("r", r + 3.5).attr("fill", "none").attr("stroke", css("--ink")).attr("stroke-width", 1.5).attr("opacity", 0);
 const dl = d3.Delaunay.from(vis, p => p.px, p => p.py);
-const fecha = p => `${MESES[+p.inicio.slice(5, 7) - 1]} de ${p.inicio.slice(0, 4)}`;
-const tipPozo = p => `<b>${p.sigla}</b><br>${p.empresa}<br>Área ${tituloArea(p.area)}<br>${p.recurso}, pozo de ${p.tipo.toLowerCase()}<br>Empezó a producir en ${fecha(p)}<br>` +
-(p.act ? `En ${PG.map_mes}: ${n0(p.pet_bpd)} barriles de petróleo y ${n1(p.gas_miles_m3d)} mil m³ de gas por día` : `No produjo en ${PG.map_mes}`);
-const tipArea = (f, a) => `<b>${tituloArea(f.properties.nombre)}</b>` + (a ? `<br>${a.empresa}<br>En ${PG.areas_anio}: ${kbdF(a.pet_kbd)} mil barriles de petróleo ` +
-`y ${n1(a.gas_mmm3d)} millones de m³ de gas por día` + (a.pct_pet_nc > 0 ? `<br>No convencional: ${pct(a.pct_pet_nc)} del petróleo` : "") : `<br>Sin producción en ${PG.areas_anio}`);
+const tipPozo = p => L.tipPozo(p, L.fecha(p)), tipArea = L.tipArea;
 const ver = ev => {
 const [sx, sy] = d3.pointer(ev, svg.node()), [ex, ey] = d3.pointer(ev, el), p = vis[dl.find(sx, sy)];
 if (p && Math.hypot(p.px - sx, p.py - sy) < 10) {
@@ -2936,8 +2942,9 @@ tabs.forEach(t => { const v = document.getElementById(t.getAttribute("aria-contr
 if (ABRIR_VIEJA[ANCLA_VIEJA]) queueMicrotask(ABRIR_VIEJA[ANCLA_VIEJA]);
 function tablaAreas() {
 const t = document.getElementById("tabla-areas"); if (!t) return;
-t.innerHTML = `<thead><tr><th>Área</th><th>Categoría</th><th>Dónde</th><th class="n">Año</th><th class="n">Hectáreas</th></tr></thead><tbody>` +
-T.parques_nacionales_lista.map(d => `<tr${NOMBRES[prov] && d.lugar.includes(NOMBRES[prov]) ? ' class="elegida"' : ""}><td>${d.nombre}</td><td>${d.caracter}</td><td>${d.lugar}</td>` +
+const en = IDIOMA === "en", cat = s => en ? EN.val(s) : s, lugar = s => !en ? s : s === "Mar Argentino" ? EN.val(s) : EN.lista(s.split(" y ").map(EN.nom));
+t.innerHTML = `<thead><tr><th>${tr("Área")}</th><th>${tr("Categoría")}</th><th>${tr("Dónde")}</th><th class="n">${tr("Año")}</th><th class="n">${tr("Hectáreas")}</th></tr></thead><tbody>` +
+T.parques_nacionales_lista.map(d => `<tr${NOMBRES[prov] && d.lugar.includes(NOMBRES[prov]) ? ' class="elegida"' : ""}><td>${d.nombre}</td><td>${cat(d.caracter)}</td><td>${lugar(d.lugar)}</td>` +
 `<td class="n">${d.anio}</td><td class="n">${n0(d.hectareas)}</td></tr>`).join("") + `</tbody>`;
 }
 const sg = v => (v > 0 ? "+" : "") + pct(v);

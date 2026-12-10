@@ -8,10 +8,42 @@
 // que usan) y lo que leen otras páginas. Lo que se declara acá adentro queda para esta parte.
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["energia"] = () => {
-// centrales eléctricas: un color por tecnología, el mismo en el mapa y en la potencia del país
-const TEC_CEN = [{k: "termica", lab: "Térmica", c: "#8C9AAB"}, {k: "hidraulica", lab: "Hidroeléctrica", c: "#2C74B5"}, {k: "nuclear", lab: "Nuclear", c: "#85340A"},
-  {k: "eolica", lab: "Eólica", c: "#74ACDF"}, {k: "solar", lab: "Solar", c: "#F6B40E"}, {k: "biogas", lab: "Biomasa y biogás", c: "#5E9E6E"}];
-const COL_CEN = Object.fromEntries(TEC_CEN.map(t => [t.lab, t.c]));
+// los textos de los gráficos de esta página: en inglés, scripts/en/partes/energia.js los reemplaza por los suyos, con las mismas claves
+// (docs/roadmap/INGLES.md). Se leen al dibujar: el inglés los cambia después de correr esta parte
+const L = TXP.energia = {
+  tec: {termica: "Térmica", hidraulica: "Hidroeléctrica", nuclear: "Nuclear", eolica: "Eólica", solar: "Solar", biogas: "Biomasa y biogás"},
+  sinMapa: "No se pudo cargar el mapa.",
+  mapaNombre: n => `Mapa de las ${n0(n)} centrales eléctricas del listado de la Secretaría de Energía, por tecnología y potencia`,
+  cenTip: c => `<b>${tituloArea(c.nombre)}</b><br>${c.detalle}<br>${c.potencia_mw ? n0(c.potencia_mw) + " megavatios" : "Sin dato de potencia en el listado"}` +
+    `<br>${[c.departamento, c.provincia].filter(Boolean).join(", ")}<br>${c.sistema}`,
+  hogares: "Hogares", resto: "Resto", electricidad: "Electricidad", actividad: "Actividad",
+  gasRedMapa: "Hogares que cocinan con gas de red",
+  gasRed: "Gas de red", zeppelin: "Gas a granel (zeppelin)", garrafa: "Garrafa", lena: "Leña o carbón", todoElPais: "Todo el país",
+  pais: v => `País ${v}`, nomProv: t => t, mesPer,
+  gasTip: (d, antes, anio) => `<b>${d.territorio}</b><br>${n0(d.m3_usuario)} m³ por usuario, ${n1(d.veces_pais)} veces el promedio del país<br>${n0(d.usuarios)} usuarios residenciales` +
+    (d[antes] != null ? `<br>En ${anio}: ${n0(d[antes])} m³ por usuario` : ""),
+  // lo que se suma al texto con una provincia elegida
+  gasMeses: (t, mx, mn) => ` En ${t}, ${n0(mx[1])} metros cúbicos en ${MESES[mx[0] - 1]} y ${n0(mn[1])} en ${MESES[mn[0] - 1]}.`,
+  gasSerie: (t, v0, a0, v1, a1) => ` En ${t}, ${n0(v0)} metros cúbicos en ${a0} y ${n0(v1)} en ${a1}.`,
+  milesEje: v => v >= 1000 ? n0(v / 1000) + " mil" : n0(v), megavatios: "megavatios",
+  elTip: d => `<b>${d.territorio}</b><br>${n0(d.kwh_hab)} kWh por habitante<br>${n0(d.gwh)} GWh residenciales en ${e.el_ult}<br>Los hogares, ${pct(d.pct_residencial)} de la demanda` +
+    (d.kwh_hab_antes != null ? `<br>En ${e.el_ult - 10}: ${n0(d.kwh_hab_antes)} kWh por habitante` : ""),
+  elMeses: (t, mx, mn) => ` En ${t}, el de más consumo fue ${MESES[mx[0] - 1]}, con ${n0(mx[1])} kWh por habitante, y el de menos, ${MESES[mn[0] - 1]}, con ${n0(mn[1])}.`,
+  elSerie: (t, v0, a0, v1, a1) => ` En ${t}, ${n0(v0)} kWh por habitante en ${a0} y ${n0(v1)} en ${a1}.`,
+  comercios: "Comercios y servicios", industrias: "Industrias y grandes comercios",
+  elsPartes: (t, fp) => ` En ${t}, los hogares son el ${pct(fp.pct_res)} de la demanda, los comercios y servicios el ${pct(fp.pct_com)} y las industrias y los grandes comercios el ${pct(fp.pct_ind)}.`,
+  elsHab: (t, v, ref) => ` En ${t}, ${n0(v)} kWh por habitante${conVeces(v, ref)}.`,
+  elsTip: (d, col) => `<b>${d.territorio}</b><br>${n0(d[col])} kWh por habitante en ${e.el_ult}<br>De su demanda: hogares ${pct(d.pct_res)}, comercios y servicios ${pct(d.pct_com)}, ` +
+    `industrias y grandes comercios ${pct(d.pct_ind)}`,
+  delPbi: "del PBI", pesosDe: a => `miles de millones de pesos de ${a}`, subsidios: "Subsidios a la energía",
+  tarifa: c => `${c} kWh por mes, sin subsidio`,
+};
+// centrales eléctricas: un color por tecnología, el mismo en el mapa y en la potencia del país. La tabla nombra la tecnología en castellano
+const TEC_CEN = [{k: "termica", es: "Térmica", c: "#8C9AAB"}, {k: "hidraulica", es: "Hidroeléctrica", c: "#2C74B5"}, {k: "nuclear", es: "Nuclear", c: "#85340A"},
+  {k: "eolica", es: "Eólica", c: "#74ACDF"}, {k: "solar", es: "Solar", c: "#F6B40E"}, {k: "biogas", es: "Biomasa y biogás", c: "#5E9E6E"}];
+const COL_CEN = Object.fromEntries(TEC_CEN.map(t => [t.es, t.c]));
+// con el nombre de la tecnología en el idioma de la página, para la leyenda y la potencia del país
+const tecCen = () => TEC_CEN.map(t => ({k: t.k, lab: L.tec[t.k], c: t.c}));
 textosParte({
   "gas-consumo-nota": `Gas que las distribuidoras entregaron en el año a sus usuarios residenciales (domiciliarios), dividido por el promedio de esos usuarios, según los datos operativos del ENARGAS. ` +
     `El ENARGAS cuenta clientes y no hogares: un edificio con caldera central para calefacción o agua caliente es un solo usuario, y los usuarios de las subdistribuidoras, que llevan el gas desde la red de una distribuidora hasta un grupo de usuarios, no figuran. ` +
@@ -59,13 +91,13 @@ textosParte({
 function mapaCentrales(el, cfg) {
   if (!GEO) {
     if (!el.querySelector("svg")) esperando(el);
-    cargarGeo().then(() => mapaCentrales(el, cfg)).catch(() => sinDatos(el, "No se pudo cargar el mapa."));
+    cargarGeo().then(() => mapaCentrales(el, cfg)).catch(() => sinDatos(el, L.sinMapa));
     return;
   }
   const w = Math.min(560, Math.max(300, el.clientWidth)), h = Math.round(w * 1.55);
   el.innerHTML = ""; el.removeAttribute("aria-busy"); el.resaltar = null;
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").style("overflow", "hidden")
-    .attr("aria-label", `Mapa de las ${n0(T.centrales.length)} centrales eléctricas del listado de la Secretaría de Energía, por tecnología y potencia`);
+    .attr("aria-label", L.mapaNombre(T.centrales.length));
   const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 6]], GEO), camino = d3.geoPath(proy);
   svg.append("g").selectAll("path").data(GEO.features).join("path").attr("d", camino).attr("fill", css("--superficie-2")).attr("stroke", css("--borde")).attr("stroke-width", .8);
   const radio = d3.scaleSqrt().domain([0, d3.max(T.centrales, c => c.potencia_mw)]).range([2.2, w > 400 ? 15 : 11]);
@@ -77,8 +109,7 @@ function mapaCentrales(el, cfg) {
   if (cfg.anim && !REDUCIR) circ.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opacity", 1);
   const anillo = svg.append("circle").attr("fill", "none").attr("stroke", css("--ink")).attr("stroke-width", 1.5).attr("opacity", 0);
   const dl = d3.Delaunay.from(vis, c => c.px, c => c.py);
-  const tip = c => `<b>${tituloArea(c.nombre)}</b><br>${c.detalle}<br>${c.potencia_mw ? n0(c.potencia_mw) + " megavatios" : "Sin dato de potencia en el listado"}` +
-    `<br>${[c.departamento, c.provincia].filter(Boolean).join(", ")}<br>${c.sistema}`;
+  const tip = L.cenTip;
   const ver = ev => {
     const [sx, sy] = d3.pointer(ev, svg.node()), [ex, ey] = d3.pointer(ev, el), c = vis[dl.find(sx, sy)];
     if (c && Math.hypot(c.px - sx, c.py - sy) < Math.max(12, c.r)) { anillo.attr("cx", c.px).attr("cy", c.py).attr("r", c.r + 3).attr("opacity", 1); return mostrarTip(el, tip(c), ex, ey); }
@@ -91,8 +122,8 @@ function mapaCentrales(el, cfg) {
 Object.assign(DIB, {
   // dos vistas (R7): la demanda total frente a la actividad económica (la de entrada) y los hogares frente al resto de los usuarios
   hogares: a => lineas(G("hogares"), {anim:a, data: T.energia_hogares, x:"anio", y0:80, ref:100, yf: v => v, vf: v => n0(v),
-    series: MED.hogares === "usuarios" ? [{k:"idx_residencial", lab:"Hogares", c:NAR, w:3}, {k:"idx_resto", lab:"Resto", c:FRI}]
-      : [{k:"idx_demanda", lab:"Electricidad", c:NAR, w:3}, {k:"idx_emae", lab:"Actividad", c:GRIS}]}),
+    series: MED.hogares === "usuarios" ? [{k:"idx_residencial", lab:L.hogares, c:NAR, w:3}, {k:"idx_resto", lab:L.resto, c:FRI}]
+      : [{k:"idx_demanda", lab:L.electricidad, c:NAR, w:3}, {k:"idx_emae", lab:L.actividad, c:GRIS}]}),
   meses: a => columnas(G("meses"), {anim:a, data: T.energia_estacionalidad}),
 });
 Object.assign(MED, {
@@ -108,12 +139,12 @@ Object.assign(DIB, {
   "gas-hogares": conTablas("gas-hogares", () => MED["gas-hogares-vista"] === "mapa" ? ["vivienda_departamentos"] : [], a => {
     const mapa = MED["gas-hogares-vista"] === "mapa";
     $("gas-hogares-ley").hidden = mapa;
-    if (mapa) return mapaDep(G("gas-hogares"), {anim: a, filas: T.vivienda_departamentos, k: "pct_gas_red", nombre: "Hogares que cocinan con gas de red", vf: pct});
-    const cl = [{k: "pct_gas_red", lab: "Gas de red", c: "#1F5E97"}, {k: "pct_zeppelin", lab: "Gas a granel (zeppelin)", c: "#74ACDF", texto: "#18212B"},
-      {k: "pct_garrafa", lab: "Garrafa", c: "#F6B40E", texto: "#18212B"}, {k: "pct_electricidad", lab: "Electricidad", c: "#C6DCF1", texto: "#18212B"},
-      {k: "pct_lena", lab: "Leña o carbón", c: "#85340A"}];
+    if (mapa) return mapaDep(G("gas-hogares"), {anim: a, filas: T.vivienda_departamentos, k: "pct_gas_red", nombre: L.gasRedMapa, vf: pct});
+    const cl = [{k: "pct_gas_red", lab: L.gasRed, c: "#1F5E97"}, {k: "pct_zeppelin", lab: L.zeppelin, c: "#74ACDF", texto: "#18212B"},
+      {k: "pct_garrafa", lab: L.garrafa, c: "#F6B40E", texto: "#18212B"}, {k: "pct_electricidad", lab: L.electricidad, c: "#C6DCF1", texto: "#18212B"},
+      {k: "pct_lena", lab: L.lena, c: "#85340A"}];
     leyenda("gas-hogares-ley", cl);
-    const filas = [{codigo_indec: "00", territorio: "Todo el país", ...VV}, ...[...T.vivienda_provincias].sort((p, q) => q.pct_gas_red - p.pct_gas_red)];
+    const filas = [{codigo_indec: "00", territorio: L.todoElPais, ...VV}, ...[...T.vivienda_provincias].sort((p, q) => q.pct_gas_red - p.pct_gas_red)];
     apiladasH(G("gas-hogares"), {anim: a, claves: cl, data: filas});
   }),
   "gas-consumo": conTablas("gas-consumo", () => ({mes: ["gas_usuario_mensual"], serie: ["gas_usuario_serie"]})[MED["gas-consumo"]] || [], a => {
@@ -122,30 +153,29 @@ Object.assign(DIB, {
     if (k === "prov") {
       $t("gas-consumo").textContent = txt;
       const antes = "m3_usuario_" + (e.gas_anio - 10);
-      return barrasH(el, {anim: a, data: T.gas_usuario_provincias, k: "m3_usuario", vf: n0, af: n0, ref: e.gas_pais, refLab: `País ${n0(e.gas_pais)}`,
-        tip: d => `<b>${d.territorio}</b><br>${n0(d.m3_usuario)} m³ por usuario, ${n1(d.veces_pais)} veces el promedio del país<br>${n0(d.usuarios)} usuarios residenciales` +
-          (d[antes] != null ? `<br>En ${e.gas_anio - 10}: ${n0(d[antes])} m³ por usuario` : "")});
+      return barrasH(el, {anim: a, data: T.gas_usuario_provincias, k: "m3_usuario", vf: n0, af: n0, ref: e.gas_pais, refLab: L.pais(n0(e.gas_pais)),
+        tip: d => L.gasTip(d, antes, e.gas_anio - 10)});
     }
     // el país y, si la provincia elegida tiene dato, su línea
     const filas = (tabla, x) => {
       const suya = fp ? new Map(tabla.filter(r => r.codigo_indec === prov).map(r => [r[x], r.m3_usuario])) : null;
       return tabla.filter(r => r.codigo_indec === "00").map(r => ({[x]: r[x], pais: r.m3_usuario, prov: suya ? suya.get(r[x]) ?? null : null}));
     };
-    const series = [{k: "pais", lab: "Todo el país", c: NAR}, ...(fp ? [{k: "prov", lab: fp.territorio, c: FRI}] : [])];
+    const series = [{k: "pais", lab: L.todoElPais, c: NAR}, ...(fp ? [{k: "prov", lab: L.nomProv(fp.territorio), c: FRI}] : [])];
     if (k === "mes") {
       if (fp) {
         const m = d3.rollup(T.gas_usuario_mensual.filter(r => r.codigo_indec === prov && +r.periodo.slice(0, 4) >= e.gas_est_desde && +r.periodo.slice(0, 4) <= e.gas_est_hasta),
           v => d3.mean(v, r => r.m3_usuario), r => +r.periodo.slice(5, 7));
         const mx = d3.greatest(m, ([, v]) => v), mn = d3.least(m, ([, v]) => v);
-        txt += ` En ${fp.territorio}, ${n0(mx[1])} metros cúbicos en ${MESES[mx[0] - 1]} y ${n0(mn[1])} en ${MESES[mn[0] - 1]}.`;
+        txt += L.gasMeses(fp.territorio, mx, mn);
       }
       $t("gas-consumo").textContent = txt;
       return lineas(el, {anim: a, data: filas(T.gas_usuario_mensual, "periodo").map(r => ({...r, t: tPer(r.periodo)})), x: "t", series, y0: 0, vf: n0, yf: n0,
-        xl: r => mesPer(r.periodo)});
+        xl: r => L.mesPer(r.periodo)});
     }
     if (fp) {
       const s = T.gas_usuario_serie.filter(r => r.codigo_indec === prov);
-      txt += ` En ${fp.territorio}, ${n0(s[0].m3_usuario)} metros cúbicos en ${s[0].anio} y ${n0(fp.m3_usuario)} en ${e.gas_anio}.`;
+      txt += L.gasSerie(fp.territorio, s[0].m3_usuario, s[0].anio, fp.m3_usuario, e.gas_anio);
     }
     $t("gas-consumo").textContent = txt;
     lineas(el, {anim: a, data: filas(T.gas_usuario_serie, "anio"), x: "anio", series, y0: 0, vf: n0, yf: n0});
@@ -153,10 +183,10 @@ Object.assign(DIB, {
   centrales: conTablas("centrales", () => MED.centrales === "mapa" ? ["centrales"] : [], a => {
     const k = MED.centrales;
     $t("centrales").textContent = LEAD.centrales(k);
-    leyenda("centrales-ley", TEC_CEN);
+    leyenda("centrales-ley", tecCen());
     if (k === "mapa") return mapaCentrales(G("centrales"), {anim: a});
-    columnasApiladas(G("centrales"), {anim: a, claves: TEC_CEN, cadaTick: 3, vf: n0, af: v => v >= 1000 ? n0(v / 1000) + " mil" : n0(v), l: 46,
-      unidad: "megavatios", data: T.potencia_instalada});
+    columnasApiladas(G("centrales"), {anim: a, claves: tecCen(), cadaTick: 3, vf: n0, af: L.milesEje, l: 46,
+      unidad: L.megavatios, data: T.potencia_instalada});
   }),
   "electricidad-provincias": conTablas("electricidad-provincias", () => ({mes: ["electricidad_mensual"], serie: ["electricidad_serie"]})[MED["electricidad-provincias"]] || [], a => {
     const k = MED["electricidad-provincias"], el = G("electricidad-provincias");
@@ -165,9 +195,8 @@ Object.assign(DIB, {
     let txt = LEAD["electricidad-provincias"](k);
     if (k === "prov") {
       $t("electricidad-provincias").textContent = txt;
-      barrasH(el, {anim: a, data: T.electricidad_provincias, k: "kwh_hab", vf: n0, af: n0, ref: e.el_pais, refLab: `País ${n0(e.el_pais)}`, marcar: new Set(fp ? [cod] : []),
-        tip: d => `<b>${d.territorio}</b><br>${n0(d.kwh_hab)} kWh por habitante<br>${n0(d.gwh)} GWh residenciales en ${e.el_ult}<br>Los hogares, ${pct(d.pct_residencial)} de la demanda` +
-          (d.kwh_hab_antes != null ? `<br>En ${e.el_ult - 10}: ${n0(d.kwh_hab_antes)} kWh por habitante` : "")});
+      barrasH(el, {anim: a, data: T.electricidad_provincias, k: "kwh_hab", vf: n0, af: n0, ref: e.el_pais, refLab: L.pais(n0(e.el_pais)), marcar: new Set(fp ? [cod] : []),
+        tip: L.elTip});
       el.resaltar = null;  // con otra provincia elegida se vuelve a dibujar
       return;
     }
@@ -176,21 +205,21 @@ Object.assign(DIB, {
       const suya = fp ? new Map(tabla.filter(r => r.codigo_indec === cod).map(r => [r[x], r.kwh_hab])) : null;
       return tabla.filter(r => r.codigo_indec === "00").map(r => ({[x]: r[x], pais: r.kwh_hab, prov: suya ? suya.get(r[x]) ?? null : null}));
     };
-    const series = [{k: "pais", lab: "Todo el país", c: NAR}, ...(fp ? [{k: "prov", lab: fp.territorio, c: FRI}] : [])];
+    const series = [{k: "pais", lab: L.todoElPais, c: NAR}, ...(fp ? [{k: "prov", lab: L.nomProv(fp.territorio), c: FRI}] : [])];
     if (k === "mes") {
       if (fp) {
         const m = d3.rollup(T.electricidad_mensual.filter(r => r.codigo_indec === cod && +r.periodo.slice(0, 4) >= e.el_est_desde && +r.periodo.slice(0, 4) <= e.el_ult),
           v => d3.mean(v, r => r.kwh_hab), r => +r.periodo.slice(5, 7));
         const mx = d3.greatest(m, ([, v]) => v), mn = d3.least(m, ([, v]) => v);
-        txt += ` En ${fp.territorio}, el de más consumo fue ${MESES[mx[0] - 1]}, con ${n0(mx[1])} kWh por habitante, y el de menos, ${MESES[mn[0] - 1]}, con ${n0(mn[1])}.`;
+        txt += L.elMeses(fp.territorio, mx, mn);
       }
       $t("electricidad-provincias").textContent = txt;
       return lineas(el, {anim: a, data: filas(T.electricidad_mensual, "periodo").map(r => ({...r, t: tPer(r.periodo)})), x: "t", series, y0: 0, vf: n0, yf: n0,
-        xl: r => mesPer(r.periodo), mensual: true});
+        xl: r => L.mesPer(r.periodo), mensual: true});
     }
     if (fp) {
       const s = T.electricidad_serie.filter(r => r.codigo_indec === cod);
-      txt += ` En ${fp.territorio}, ${n0(s[0].kwh_hab)} kWh por habitante en ${s[0].anio} y ${n0(fp.kwh_hab)} en ${e.el_ult}.`;
+      txt += L.elSerie(fp.territorio, s[0].kwh_hab, s[0].anio, fp.kwh_hab, e.el_ult);
     }
     $t("electricidad-provincias").textContent = txt;
     lineas(el, {anim: a, data: filas(T.electricidad_serie, "anio"), x: "anio", series, y0: 0, vf: n0, yf: n0});
@@ -200,42 +229,41 @@ Object.assign(DIB, {
     const k = MED["electricidad-sectores"], el = G("electricidad-sectores");
     // la Ciudad y la provincia de Buenos Aires son una sola fila en CAMMESA: con cualquiera de las dos elegida, se usa esa fila
     const cod = prov === "02" || prov === "06" ? "02-06" : prov, fp = prov ? T.electricidad_sectores.find(r => r.codigo_indec === cod) : null;
-    const cl = [{k: "pct_res", lab: "Hogares", c: "#74ACDF", texto: "#18212B"}, {k: "pct_com", lab: "Comercios y servicios", c: "#F6B40E", texto: "#18212B"},
-      {k: "pct_ind", lab: "Industrias y grandes comercios", c: "#1F5E97"}];
+    const cl = [{k: "pct_res", lab: L.hogares, c: "#74ACDF", texto: "#18212B"}, {k: "pct_com", lab: L.comercios, c: "#F6B40E", texto: "#18212B"},
+      {k: "pct_ind", lab: L.industrias, c: "#1F5E97"}];
     let txt = LEAD["electricidad-sectores"](k);
     $("electricidad-sectores-ley").hidden = k !== "partes";
     if (k === "partes") {
       leyenda("electricidad-sectores-ley", cl);
-      if (fp) txt += ` En ${fp.territorio}, los hogares son el ${pct(fp.pct_res)} de la demanda, los comercios y servicios el ${pct(fp.pct_com)} y las industrias y los grandes comercios el ${pct(fp.pct_ind)}.`;
+      if (fp) txt += L.elsPartes(fp.territorio, fp);
       $t("electricidad-sectores").textContent = txt;
       // la fila de la Ciudad y la provincia lleva el código de la que está elegida, para que se resalte; con otra provincia se vuelve a dibujar
       const pais = T.electricidad_sectores.find(r => r.codigo_indec === "00"), suya = r => r.codigo_indec === "02-06" && cod === "02-06" ? {...r, codigo_indec: prov} : r;
-      apiladasH(el, {anim: a, claves: cl, data: [{...pais, territorio: "Todo el país"}, ...T.electricidad_sectores.filter(r => r.codigo_indec !== "00").sort((p, q) => q.pct_ind - p.pct_ind).map(suya)]});
+      apiladasH(el, {anim: a, claves: cl, data: [{...pais, territorio: L.todoElPais}, ...T.electricidad_sectores.filter(r => r.codigo_indec !== "00").sort((p, q) => q.pct_ind - p.pct_ind).map(suya)]});
       el.resaltar = null;
       return;
     }
     const col = k === "com" ? "kwh_hab_com" : "kwh_hab_ind", ref = k === "com" ? e.els_com : e.els_ind;
-    if (fp) txt += ` En ${fp.territorio}, ${n0(fp[col])} kWh por habitante${conVeces(fp[col], ref)}.`;
+    if (fp) txt += L.elsHab(fp.territorio, fp[col], ref);
     $t("electricidad-sectores").textContent = txt;
-    barrasH(el, {anim: a, data: T.electricidad_sectores.filter(r => r.codigo_indec !== "00"), k: col, vf: n0, af: n0, ref, refLab: `País ${n0(ref)}`, marcar: new Set(fp ? [cod] : []),
-      tip: d => `<b>${d.territorio}</b><br>${n0(d[col])} kWh por habitante en ${e.el_ult}<br>De su demanda: hogares ${pct(d.pct_res)}, comercios y servicios ${pct(d.pct_com)}, ` +
-        `industrias y grandes comercios ${pct(d.pct_ind)}`});
+    barrasH(el, {anim: a, data: T.electricidad_sectores.filter(r => r.codigo_indec !== "00"), k: col, vf: n0, af: n0, ref, refLab: L.pais(n0(ref)), marcar: new Set(fp ? [cod] : []),
+      tip: d => L.elsTip(d, col)});
     el.resaltar = null;  // con otra provincia elegida se vuelve a dibujar
   },
   subsidios: a => {
     const pbi = MED.subsidios === "pbi";
     $t("subsidios").textContent = LEAD.subsidios(MED.subsidios);
     columnasApiladas(G("subsidios"), {anim: a, cadaTick: 2, l: 44, data: pbi ? T.subsidios_energia.filter(r => r.pct_pbi != null) : T.subsidios_energia,
-      vf: pbi ? pct2 : n0, af: pbi ? pct : n0, unidad: pbi ? "del PBI" : `miles de millones de pesos de ${e.sub_ult}`,
-      claves: [{k: pbi ? "pct_pbi" : "miles_millones_reales", lab: "Subsidios a la energía", c: NAR}]});
+      vf: pbi ? pct2 : n0, af: pbi ? pct : n0, unidad: pbi ? L.delPbi : L.pesosDe(e.sub_ult),
+      claves: [{k: pbi ? "pct_pbi" : "miles_millones_reales", lab: L.subsidios, c: NAR}]});
   },
 });
 // la factura de luz: la parte del salario mínimo que se lleva cada consumo, mes a mes
 DIB["tarifa-luz"] = conTablas("tarifa-luz", ["tarifa_luz"], a => {
   const c = MED["tarifa-luz"], k = "pct_salario_minimo_" + c;
   $t("tarifa-luz").textContent = LEAD["tarifa-luz"](c);
-  lineas(G("tarifa-luz"), {anim: a, mensual: true, y0: 0, vf: pct, yf: v => n0(v) + "%", x: "t", xl: r => mesPer(r.periodo),
+  lineas(G("tarifa-luz"), {anim: a, mensual: true, y0: 0, vf: pct, yf: v => n0(v) + "%", x: "t", xl: r => L.mesPer(r.periodo),
     data: T.tarifa_luz.filter(r => r[k] != null).map(r => ({...r, t: tPer(r.periodo)})),
-    series: [{k, lab: `${c} kWh por mes, sin subsidio`, corto: `${c} kWh`, c: NAR, w: 3}]});
+    series: [{k, lab: L.tarifa(c), corto: `${c} kWh`, c: NAR, w: 3}]});
 });
 };

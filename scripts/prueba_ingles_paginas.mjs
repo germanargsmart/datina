@@ -99,7 +99,12 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
     const n = await p.eval(`document.querySelectorAll("#${id} .conmutador button, #${id} .ocde-conm button").length`);
     const sel = await p.eval(`[...document.querySelectorAll("#${id} select")].map(s => s.options.length)`);
     const pasos = [["nada"], ...[...Array(n).keys()].map(i => ["b", i])];
-    sel.forEach((k, s) => { for (let o = 0; o < k; o++) pasos.push(["s", s, o]); });
+    // un selector largo (las 250 áreas de concesión de Petróleo y gas) se recorre con una muestra pareja de 30 opciones, la primera y la última
+    // incluidas: recorrerlas todas tardaba 15 minutos. Las frases cambian con el dato ("no gas", miles o millones, "less than 0.1%"), así que
+    // una variante que solo da un área puede quedar afuera de la muestra: una forma nueva de frase se prueba con un área que la dé
+    const MUESTRA = 30;
+    sel.forEach((k, s) => { const ops = k <= MUESTRA ? [...Array(k).keys()] : [...new Set([...Array(MUESTRA).keys()].map(i => Math.round(i * (k - 1) / (MUESTRA - 1))))];
+      for (const o of ops) pasos.push(["s", s, o]); });
     for (const paso of pasos) {
       if (paso[0] === "b") await p.eval(`document.querySelectorAll("#${id} .conmutador button, #${id} .ocde-conm button")[${paso[1]}].click()`);
       if (paso[0] === "s") await p.eval(`(() => { const s = document.querySelectorAll("#${id} select")[${paso[1]}]; s.selectedIndex = ${paso[2]}; s.dispatchEvent(new Event("change", {bubbles: true})); })()`);
@@ -156,7 +161,13 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
 // los nombres que pueden quedar igual: los lugares de las tablas de la página, las siglas y la marca
 const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANSES", "OPEX", "OEDE", "CUIL", "FOB", "US", "M", "Argentina", "Total", "Q1", "Q2", "Q3", "Q4", "PISA", "Mbps", "SAS", "Micro", "Original",
   // la yerba mate se llama así también en inglés (el complejo exportador de Sector externo)
-  "Yerba", "mate"]);
+  "Yerba", "mate",
+  // las unidades de energía se escriben igual en los dos idiomas
+  "kWh", "GWh", "MW",
+  // los metros cuadrados por habitante de las áreas protegidas (Naturaleza)
+  "m²",
+  // los meses abreviados que se escriben igual en inglés (el gráfico de los meses de Energía)
+  "Feb", "Mar", "May", "Jun", "Jul", "Sep", "Oct", "Nov"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
@@ -167,7 +178,9 @@ const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-L
   "Secundaria del Futuro", "Plan FinEs 2", "Conectar Igualdad", "Finalización de Estudios", "Operativos Nacionales de Evaluación",
   "Núcleos de Aprendizaje Prioritarios",
   // Pobreza y hogares: los programas sociales sin datos por provincia
-  "Volver al Trabajo", "Acompañamiento Social", "Prestación Alimentar"];
+  "Volver al Trabajo", "Acompañamiento Social", "Prestación Alimentar",
+  // Naturaleza: el primer parque nacional, con su traducción al lado
+  "Parque Nacional del Sud"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {
@@ -184,7 +197,7 @@ for (const pid of PAGS) {
   // (la columna "clave" de la pobreza son códigos: "gba", "a32")
   // siempre, las 24 jurisdicciones, los 31 aglomerados y los 527 departamentos (la portada no tiene tablas en el pie, y los mapas por
   // departamento bajan su tabla al dibujarse)
-  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados", "migraciones_departamentos"]))) {
+  for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]).concat(["empleo_provincias", "desocupacion_aglomerados", "migraciones_departamentos"], pid === "naturaleza" ? ["parques_nacionales_lista"] : []))) {
     const filas = readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8").split(/\r?\n/);
     const cab = filas[0].split(","), cols = cab.map((c, i) => /^(territorio|nombre|provincia|departamento|clave)$/.test(c) ? i : -1).filter(i => i >= 0);
     filas.slice(1).forEach(f => { const c = f.split(","); cols.forEach(i => c[i] && c[i] !== "CABA" && lugares.add(c[i].normalize("NFC"))); });
@@ -194,7 +207,8 @@ for (const pid of PAGS) {
   PROPIOS.forEach(l => lugares.add(l));
   // los nombres propios que quedan como están ("tal_cual" de textos.json: personas, partidos, bloques y lugares de nacimiento de Instituciones
   // políticas), de las tablas de la página, y los candidatos, las fuerzas y las listas de las elecciones presidenciales del resumen
-  const talCual = new Set(Object.values(TEXTOS.tal_cual || {}).filter(Array.isArray).flat());
+  // (solo los de las fichas de esta página, como los usa ingles.py: "id" y "fuente" son nombres propios en Naturaleza y códigos en otras)
+  const talCual = new Set(Object.entries(TEXTOS.tal_cual || {}).filter(([f, v]) => Array.isArray(v) && html.includes(`id="${f}"`)).flatMap(([, v]) => v));
   for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]))) {
     const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8"));
     const cols = cab.map((c, i) => talCual.has(c) ? i : -1).filter(i => i >= 0);
@@ -212,17 +226,31 @@ for (const pid of PAGS) {
   // y el nombre corto de la línea de tiempo, en los gráficos angostos (corto en scripts/partes/politica.js)
   if (pid === "politica") lugares.add("Fernández de K.");
   // los países que se escriben igual en los dos idiomas ("Paraguay", "Chile"), de "valores" de textos.json
-  // (no las letras sueltas, como los códigos de los sectores: "B" borraría la letra de "By")
-  Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && k.length > 1 && lugares.add(k));
+  // (no las letras sueltas, como los códigos de los sectores: "B" borraría la letra de "By", ni las de dos: "no" borraría la sílaba de "denominator")
+  Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && k.length > 2 && lugares.add(k));
   // con los espacios que no cortan de sinViuda() (la última palabra de un párrafo) como espacios comunes: "Tierra del Fuego" al final
-  const sinLugares = s => [...lugares].sort((a, b) => b.length - a.length).reduce((t, l) => t.split(l).join(" "), s.replace(/\u00a0/g, " "));
-  const quedan = s => sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w.length > 1 && !SIGLAS.has(w) && /\p{L}/u.test(w));
+  // ordenados una sola vez: en Petróleo y gas son unos 10.000 (los pozos y las áreas de concesión), y ordenarlos en cada texto tardaba 15 minutos
+  const LUGARES = [...lugares].sort((a, b) => b.length - a.length);
+  // un nombre de una tabla escrito con otras mayúsculas o con tildes ("FORTIN DE PIEDRA" es "Fortín de Piedra" en el mapa de pozos) o
+  // cortado ("Bajo del Choique - La Inver…"). Sin tildes cada letra sigue en su lugar: los textos llegan en NFC
+  const plano = t => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const LUGARES_MIN = LUGARES.map(plano);
+  // sin mirar mayúsculas ni tildes solo los nombres largos: un código de tres letras ("CON", "SAL") taparía palabras en castellano
+  const sinMayus = (t, l) => { const tl = plano(t); if (!tl.includes(l) || tl.length !== t.length) return t;
+    let out = "", k = 0, j; while ((j = tl.indexOf(l, k)) >= 0) { out += t.slice(k, j) + " "; k = j + l.length; } return out + t.slice(k); };
+  const sinLugares = s => LUGARES.reduce((t, l, i) => l.length >= 8 && l.includes(" ") ? sinMayus(t, LUGARES_MIN[i])
+    : t.includes(l) ? t.split(l).join(" ") : t, s.replace(/\u00a0/g, " "));
+  // con los espacios seguidos como uno solo: un nombre de la tabla con dos espacios ("Archipiélago de Año  Nuevo") se ve con uno y otro que no corta
+  const unEspacio = x => x.replace(/\s+/g, " ").trim(), LUGARES_UNO = new Set(LUGARES_MIN.map(unEspacio));
+  const esLugar = s => { const t = unEspacio(plano(s)), corto = t.endsWith("…") ? t.slice(0, -1).trim() : null;
+    return corto ? corto.length > 3 && LUGARES_MIN.some(l => l.startsWith(corto)) : LUGARES_UNO.has(t); };
+  const quedan = s => esLugar(s) ? [] : sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w.length > 1 && !SIGLAS.has(w) && /\p{L}/u.test(w));
   for (const r of [en, enProv]) {
     r.errores.forEach(e => problemas.push(`${pid}: ${e.slice(0, 300)}`));
     r.rotos.forEach(x => problemas.push(`${pid}: enlace a un archivo que no existe: ${x}`));
     for (const s of r.vistos) {
       if (es.vistos.has(s) && quedan(s).length) problemas.push(`${pid}: igual que en castellano: «${s.slice(0, 120)}»`);
-      else if (ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
+      else if (!esLugar(s) && ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
         problemas.push(`${pid}: parece castellano («…${sl.slice(Math.max(0, i - 40), i + 20)}…»): «${s.slice(0, 120)}»`); }
       if (/\bCABA\b/.test(s)) problemas.push(`${pid}: CABA en inglés (va Buenos Aires City): «${s.slice(0, 120)}»`);
     }

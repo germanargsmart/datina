@@ -147,7 +147,7 @@
    ],
    "evidencia": {
     "archivo": "scripts/partes/petroleo.js",
-    "contiene": "lineas(G(\"productividad\"), {anim: a, data: T.curvas_vm, x: \"mes\", y0: 0, vf: v => n0(v)"
+    "contiene": "lineas(G(\"productividad\"), {anim: a, data: T.curvas_vm, x: \"mes\", y0: 0, vf: L.mil"
    }
   },
   "delitos_serie": {
@@ -399,7 +399,7 @@
    ],
    "evidencia": {
     "archivo": "scripts/partes/naturaleza.js",
-    "contiene": "barrasH(G(\"pesca-rio\"), {anim:a, data: T.pesca_continental, k:\"toneladas\", vf: v => n0(v)"
+    "contiene": "barrasH(G(\"pesca-rio\"), {anim:a, data: T.pesca_continental.map("
    }
   },
   "pozos_provincias": {

@@ -6160,7 +6160,7 @@
     },
     {
      "archivo": "scripts/partes/energia.js",
-     "contiene": ": [{k:\"idx_demanda\", lab:\"Electricidad\", c:NAR, w:3}, {k:\"idx_emae\", lab:\"Actividad\", c:GRIS}]}),"
+     "contiene": ": [{k:\"idx_demanda\", lab:L.electricidad, c:NAR, w:3}, {k:\"idx_emae\", lab:L.actividad, c:GRIS}]}),"
     }
    ],
    "tabla": "energia_hogares"
