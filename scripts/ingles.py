@@ -672,7 +672,12 @@ def _resto(h, pid, conf, T, cruda, viejos):
         g = m[1]
         if g not in conf.get("grupos", {}):
             raise FallaIngles(f'{pid}: el grupo "{g}" no tiene su nombre corto en inglés ("grupos" de la página en textos.json)')
-        b = re.sub(r'title="([^"]+)"', lambda t: f'title="{html.escape(comun[html.unescape(t[1])])}"', m[0])
+        def titulo(t):
+            es = html.unescape(t[1])
+            if es not in comun:
+                raise FallaIngles(f'{pid}: el title "{es}" del grupo "{g}" no tiene inglés en "comun" de textos.json')
+            return f'title="{html.escape(comun[es])}"'
+        b = re.sub(r'title="([^"]+)"', titulo, m[0])
         return guardar(re.sub(r">[^<]*</button>$", ">" + html.escape(conf["grupos"][g], quote=False) + "</button>", b))
     cuerpo = re.sub(r'<button type="button" data-g="(\w+)"[^>]*>[^<]*</button>', boton, cuerpo)
     faltan = []

@@ -158,6 +158,21 @@ def controles(problemas):
             R2 = json.loads(json.dumps(R))
             R2[parte] = {"periodo_nuevo": "primera quincena de mayo de 2026"}
             debe_frenar(f"períodos ({pid})", lambda: ingles._periodos(R2, pid, conf, T))
+        # Datos destacados (etapa 5): un grupo sin su nombre corto en inglés ("grupos" de la página) y un grupo cuyo title no tiene inglés en "comun"
+        h = (SITIO / "datos-destacados.html").read_text(encoding="utf-8")
+        conf = T["paginas"]["datos-destacados"]
+        sin_grupo = {**conf, "grupos": {k: v for k, v in conf["grupos"].items() if k != "estado"}}
+        sin_title = {**T, "comun": {k: v for k, v in T["comun"].items() if k != "Estado y sociedad"}}
+        for nombre, c2, T2, dice in [("los grupos de Datos destacados", sin_grupo, T, 'el grupo "estado" no tiene'),
+                                     ("el title de un grupo de Datos destacados", conf, sin_title, 'el title "Estado y sociedad" del grupo')]:
+            try:
+                ingles._resto(h, "datos-destacados", c2, T2, None, [])
+                problemas.append(f"el control de {nombre} no frenó")
+            except ingles.FallaIngles as e:
+                if dice in str(e):
+                    hechos += 1
+                else:
+                    problemas.append(f"el control de {nombre} frenó por otra cosa: {str(e)[:200]}")
         # el inglés viejo de lo que escribe el código: un texto de una cifra destacada que cambia
         if ingles._js_viejos(T):
             problemas.append("con el castellano de hoy hay inglés viejo: " + ", ".join(ingles._js_viejos(T)))

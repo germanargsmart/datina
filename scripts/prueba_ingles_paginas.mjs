@@ -137,7 +137,11 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
   // y "July–Dec.", "oct 26" y "Oct. 2026"). Cuántos minigráficos se dibujan sí tiene que dar igual
   const ng = await p.eval(`document.querySelectorAll(".dd-grupos button").length`);
   for (let i = 0; i < ng; i++) {
-    await p.eval(`document.querySelectorAll(".dd-grupos button")[${i}].click()`); await espera(2500); await juntar();
+    // hasta que cada celda del grupo tiene su minigráfico dibujado o lo descartó (sin-mini): una tabla que llega tarde no cambia la cuenta
+    await p.eval(`document.querySelectorAll(".dd-grupos button")[${i}].click()`);
+    for (let k = 0; k < 60 && !(await p.eval(`(() => { const g = [...document.querySelectorAll(".dd-grupo")].find(x => !x.hidden);
+      return [...g.querySelectorAll(".dd-dato")].filter(d => !d.hidden).every(d => d.classList.contains("sin-mini") || d.querySelector(".dd-mini.lista")); })()`)); k++) await espera(250);
+    await espera(300); await juntar();
     if (completo !== "sin-cifras") cifras["dd-" + i] = await p.eval(`(() => { const g = [...document.querySelectorAll(".dd-grupo")].find(x => !x.hidden);
       const ds = [...g.querySelectorAll(".dd-dato")].filter(d => !d.hidden);
       return {clave: ds.map(d => d.querySelector(".c-num").textContent), graf: [], tabla: [String(g.querySelectorAll(".dd-mini svg").length)]}; })()`);
