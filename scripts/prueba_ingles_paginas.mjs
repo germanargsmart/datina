@@ -207,7 +207,8 @@ for (const pid of PAGS) {
   PROPIOS.forEach(l => lugares.add(l));
   // los nombres propios que quedan como están ("tal_cual" de textos.json: personas, partidos, bloques y lugares de nacimiento de Instituciones
   // políticas), de las tablas de la página, y los candidatos, las fuerzas y las listas de las elecciones presidenciales del resumen
-  const talCual = new Set(Object.values(TEXTOS.tal_cual || {}).filter(Array.isArray).flat());
+  // (solo los de las fichas de esta página, como los usa ingles.py: "id" y "fuente" son nombres propios en Naturaleza y códigos en otras)
+  const talCual = new Set(Object.entries(TEXTOS.tal_cual || {}).filter(([f, v]) => Array.isArray(v) && html.includes(`id="${f}"`)).flatMap(([, v]) => v));
   for (const n of new Set([...html.matchAll(/href="\.\.\/datos\/(\w+)\.csv"/g)].map(m => m[1]))) {
     const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8"));
     const cols = cab.map((c, i) => talCual.has(c) ? i : -1).filter(i => i >= 0);
@@ -225,8 +226,8 @@ for (const pid of PAGS) {
   // y el nombre corto de la línea de tiempo, en los gráficos angostos (corto en scripts/partes/politica.js)
   if (pid === "politica") lugares.add("Fernández de K.");
   // los países que se escriben igual en los dos idiomas ("Paraguay", "Chile"), de "valores" de textos.json
-  // (no las letras sueltas, como los códigos de los sectores: "B" borraría la letra de "By")
-  Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && k.length > 1 && lugares.add(k));
+  // (no las letras sueltas, como los códigos de los sectores: "B" borraría la letra de "By", ni las de dos: "no" borraría la sílaba de "denominator")
+  Object.entries(TEXTOS.valores).forEach(([k, v]) => k === v && k.length > 2 && lugares.add(k));
   // con los espacios que no cortan de sinViuda() (la última palabra de un párrafo) como espacios comunes: "Tierra del Fuego" al final
   // ordenados una sola vez: en Petróleo y gas son unos 10.000 (los pozos y las áreas de concesión), y ordenarlos en cada texto tardaba 15 minutos
   const LUGARES = [...lugares].sort((a, b) => b.length - a.length);
