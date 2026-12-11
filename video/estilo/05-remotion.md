@@ -93,7 +93,7 @@ Desde el 11 de diciembre de 2026 (motor v2, `prompts/motor-v2.md`) se usan **fil
 
 ## Piezas del motor v2 (11 de diciembre de 2026)
 
-- `src/estilo/zonas.tsx`: zonas seguras de Reels, TikTok y Shorts en vertical (aproximadas), `contenidoSeguro()`, `cajaFuente()`, las guías (`mostrarGuias`, que acepta toda composición registrada con `conGuias()` en `Root.tsx`) y la opción `zonaSegura` de `FirmaDatina` y `cajaFuente()`. Va apagada en los videos hechos antes de esa fecha: sus escenas usan el cuadro entero y la fuente subida los pisaría.
+- `src/estilo/zonas.tsx`: zonas seguras de Reels, TikTok y Shorts en vertical (250 arriba, 480 abajo, 100 a la izquierda y 170 a la derecha en 1080x1920, elegidas por el autor el 11 de diciembre de 2026: una estimación, de dónde sale en el archivo), `contenidoSeguro()`, `cajaFuente()`, las guías (`mostrarGuias`, que acepta toda composición registrada con `conGuias()` en `Root.tsx`) y la opción `zonaSegura` de `FirmaDatina` y `cajaFuente()`. Encendida en Natalidad40 (rehecho para eso: cada escena se ubica con `zonaEscena()`, que descuenta el acercamiento de la cámara) y en `PruebaPiezasV2`. Apagada en los videos de salarios: sus escenas usan el cuadro entero y la fuente subida los pisaría. Encenderla en uno es rehacer sus escenas.
 - `src/estilo/camara.tsx`: `<CamaraEditorial>` con acercamiento por escena (el de Natalidad40), por ritmo (el de `01-base.md`) o quieta, foco a un punto y vaivén.
 - `src/estilo/transiciones.tsx`: la hoja de papel rasgado que entra desde la derecha.
 - `src/estilo/textos.ts`: todas las cifras, con `variacion()` para el signo ("−46,8%"). Prueba: `node scripts/prueba-textos.mjs`.
