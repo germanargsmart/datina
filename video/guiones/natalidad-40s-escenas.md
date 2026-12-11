@@ -8,7 +8,7 @@
 
 ## El estilo
 
-El de `../estilo/07-datina.md`, "Video con voz, estilo Vox": papel cuadriculado, papel rasgado, titular en serif cursiva con la palabra clave resaltada en sol, rótulos condensados, cifras y fuente a máquina, sin fotos. La fuente va siempre abajo y la firma de Datina arriba a la derecha.
+El de `../estilo/07-datina.md`, "Video con voz, estilo Vox": papel cuadriculado, papel rasgado, titular en serif cursiva con la palabra clave resaltada en sol, rótulos condensados, cifras y fuente a máquina, sin fotos. La fuente va siempre abajo y la firma de Datina arriba a la derecha, las dos dentro de la zona segura de las redes (`src/estilo/zonas.tsx`; desde el 11 de diciembre de 2026 todo lo importante de cada escena queda adentro, y en la franja de abajo, que tapa la app, van un lápiz y un clip).
 
 Color: celeste para la Argentina, sol para resaltar y, en la escena 6, **violeta para la OCDE**, que es el único uso de violeta que permite el sitio.
 

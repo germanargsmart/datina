@@ -14,7 +14,7 @@ const ROJO_GUIA = "#c8102e";
 // anuncios: Meta pide dejar libre el 14% de arriba, el 35% de abajo y el 6% de cada lado
 // (facebook.com/business/ads-guide/update/video/instagram-reels), y TikTok y Google Ads dan plantillas que terceros
 // midieron en unos 240-288 arriba, 660-672 abajo, 120 a la izquierda y 120-192 a la derecha. Un video que se pague
-// como anuncio tiene tapado abajo hasta y = 1248 (35%): ahí la fuente y lo de abajo de cada escena quedan debajo del
+// como anuncio tiene tapado abajo desde y = 1248 (el 35% de abajo): ahí la fuente y lo de abajo de cada escena quedan debajo del
 // botón. Las anteriores (180/320/60/130, del prompt A) no tenían fuente.
 export const ZONAS_VERTICAL = { top: 250, bottom: 480, left: 100, right: 170 };
 
@@ -44,8 +44,8 @@ export const contenidoSeguro = (W: number, H: number) => {
 
 // Caja de la fuente (o de un crédito) pegada abajo. Con `zonaSegura` y en vertical, dentro de la zona segura y
 // terminando en yFuente. Si no, `abajo` y `lado` como fracciones del alto y del ancho, como siempre.
-// `zonaSegura` va apagado en los videos hechos antes del 11 de diciembre de 2026: sus escenas usan el cuadro entero y
-// la fuente, subida, pisaría los gráficos. Cada video nuevo lo enciende desde el principio.
+// `zonaSegura` va apagado en los videos de salarios: sus escenas usan el cuadro entero y la fuente, subida, pisaría los
+// gráficos. Natalidad40 se rehízo para encenderlo, y cada video nuevo lo enciende desde el principio.
 export const cajaFuente = (W: number, H: number, { abajo = FUENTE_HORIZONTAL, lado = 0.05, zonaSegura = false } = {}) => {
   const z = zonaSegura ? zonas(W, H) : null;
   return z ? { left: z.left, right: z.right, bottom: z.bottom } : { left: lado * W, right: lado * W, bottom: abajo * H };

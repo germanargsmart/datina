@@ -84,7 +84,7 @@ export const LogoDatina: React.FC<{ alto: number; color: string; gorroEnColor?: 
 
 // Firma fija arriba a la derecha durante todo el video. Con `zonaSegura`, en vertical va en la esquina de la zona segura
 // (zonas.tsx), donde no la tapan los botones de Reels ni de TikTok (decisión del autor del 11 de diciembre de 2026). Va
-// apagado en los videos hechos antes de esa fecha, cuyos titulares llegan hasta arriba: el sol del sitio en su color, girando y pestañeando
+// encendido en Natalidad40 y apagado en los videos de salarios, cuyos titulares llegan hasta arriba: el sol del sitio en su color, girando y pestañeando
 // (sin cara se perdería en un tamaño tan chico, pero se ve), y "DATINA" con su gorro, en gris al 70%.
 // Medidas con el lado corto (L), así no cambia de tamaño entre horizontal y vertical.
 export const FirmaDatina: React.FC<{ color?: string; zonaSegura?: boolean }> = ({ color = "#7d7b72", zonaSegura = false }) => {
