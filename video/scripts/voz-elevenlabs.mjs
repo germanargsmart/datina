@@ -1,0 +1,286 @@
+// Lee el texto de un video con una voz de ElevenLabs y anota en qué momento dice cada palabra, con los tiempos
+// por carácter que devuelve la misma API (sin Whisper). Después se acortan las pausas con editar-voz.mjs.
+//
+// Uso, desde video/:  node scripts/voz-elevenlabs.mjs natalidad claudio
+//                     node scripts/voz-elevenlabs.mjs natalidad claudio --estabilidad 0.6
+// Lee:     src/datos/<tema>-voz.json (las frases, que escribe guion-voz-<tema>.mjs con las cifras de los datos)
+// Escribe: public/voz/<tema>-40s-<voz>.mp3 (lo que devuelve ElevenLabs), .wav (48 kHz, un canal)
+//          y src/datos/<tema>-40s-<voz>-palabras.json (una entrada por palabra, como transcribir-voz.mjs)
+//
+// La clave va en video/.env (ELEVENLABS_API_KEY=...), que no se sube: la guarda
+// `npx -y @elevenlabs/cli@latest onboard init`. Cada corrida gasta créditos de la cuenta (unos 450 por la narración).
+//
+// Las palabras del JSON son las del texto escrito ("2014", "777", "46,8%"): el video las busca así (cue() en
+// tiempos.ts). Si una palabra se lee mal, va en DECIR con cómo se pronuncia: se le manda eso a la voz y la
+// palabra escrita toma los tiempos de lo que se dijo en su lugar.
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const video = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Las voces de ElevenLabs que se usan (la elegida por el autor el 11 de diciembre de 2026: Claudio Antoci)
+const VOCES = {
+  claudio: { id: "hVXoK5zuQfMOQB7NrIFY", nombre: "Claudio Antoci" },
+};
+const MODELO = "eleven_v4"; // el más natural en español. No tiene ajuste de velocidad: las pausas se acortan después
+// Palabra escrita (sin signos alrededor) -> cómo se le manda a la voz. Las cifras se mandan en palabras (cifra()):
+// con dígitos, los tiempos por carácter de ElevenLabs le dan a "2014" 0,16 s y el "dos mil catorce" queda dentro
+// de la palabra siguiente (prueba del 11 de diciembre de 2026).
+const DECIR = { OCDE: "o ce de e" };
+
+// 2014 -> "dos mil catorce", 46,8% -> "cuarenta y seis coma ocho por ciento" (hasta 999.999)
+const UNIDADES = [
+  "cero",
+  "uno",
+  "dos",
+  "tres",
+  "cuatro",
+  "cinco",
+  "seis",
+  "siete",
+  "ocho",
+  "nueve",
+  "diez",
+  "once",
+  "doce",
+  "trece",
+  "catorce",
+  "quince",
+  "dieciséis",
+  "diecisiete",
+  "dieciocho",
+  "diecinueve",
+  "veinte",
+  "veintiuno",
+  "veintidós",
+  "veintitrés",
+  "veinticuatro",
+  "veinticinco",
+  "veintiséis",
+  "veintisiete",
+  "veintiocho",
+  "veintinueve",
+];
+const DECENAS = [
+  "",
+  "",
+  "",
+  "treinta",
+  "cuarenta",
+  "cincuenta",
+  "sesenta",
+  "setenta",
+  "ochenta",
+  "noventa",
+];
+const CENTENAS = [
+  "",
+  "ciento",
+  "doscientos",
+  "trescientos",
+  "cuatrocientos",
+  "quinientos",
+  "seiscientos",
+  "setecientos",
+  "ochocientos",
+  "novecientos",
+];
+const enPalabras = (n) => {
+  if (n < 30) return UNIDADES[n];
+  if (n < 100)
+    return (
+      DECENAS[Math.floor(n / 10)] + (n % 10 ? ` y ${UNIDADES[n % 10]}` : "")
+    );
+  if (n === 100) return "cien";
+  if (n < 1000)
+    return (
+      CENTENAS[Math.floor(n / 100)] + (n % 100 ? ` ${enPalabras(n % 100)}` : "")
+    );
+  if (n < 1e6) {
+    const m = Math.floor(n / 1000);
+    const miles =
+      m === 1 ? "mil" : `${enPalabras(m).replace(/uno$/, "un")} mil`;
+    return miles + (n % 1000 ? ` ${enPalabras(n % 1000)}` : "");
+  }
+  throw new Error(`Cifra demasiado grande para leer: ${n}`);
+};
+const cifra = (s) => {
+  const m = s.match(/^(\d+)(?:,(\d+))?(%?)$/);
+  if (!m) return null;
+  const [, entero, decimales, porciento] = m;
+  let r = enPalabras(Number(entero));
+  if (decimales)
+    r += ` coma ${decimales
+      .split("")
+      .map((d) => UNIDADES[Number(d)])
+      .join(" ")}`;
+  return r + (porciento ? " por ciento" : "");
+};
+
+const args = process.argv.slice(2);
+const [tema, nombreVoz] = args;
+if (!tema || !VOCES[nombreVoz]) {
+  throw new Error(
+    `Uso: node scripts/voz-elevenlabs.mjs <tema> <voz>, con <voz> entre: ${Object.keys(VOCES).join(", ")}`,
+  );
+}
+const opcion = (k, d) =>
+  args.includes(k) ? Number(args[args.indexOf(k) + 1]) : d;
+const ESTABILIDAD = opcion("--estabilidad", 0.5);
+// eleven_v4 no tiene ajuste de velocidad y lee con pausas cortas (editar-voz.mjs casi no tiene qué acortar):
+// el audio se acelera con ffmpeg (atempo, sin cambiar el tono) y los tiempos se dividen por lo mismo.
+const VELOCIDAD = opcion("--velocidad", 1);
+// --reusar: rearma el WAV y las palabras con el audio y los tiempos ya bajados, sin pedir otra voz ni gastar créditos
+const REUSAR = args.includes("--reusar");
+
+// La clave: de la variable o de video/.env, sin mostrarla nunca
+let clave = process.env.ELEVENLABS_API_KEY;
+const archivoEnv = join(video, ".env");
+if (!clave && existsSync(archivoEnv)) {
+  const linea = readFileSync(archivoEnv, "utf8")
+    .split(/\r?\n/)
+    .find((l) => /^\s*ELEVENLABS_API_KEY\s*=/.test(l));
+  if (linea)
+    clave = linea
+      .split("=")
+      .slice(1)
+      .join("=")
+      .trim()
+      .replace(/^["']|["']$/g, "");
+}
+if (!clave)
+  throw new Error(
+    "Falta la clave: correr `npx -y @elevenlabs/cli@latest onboard init` en video/",
+  );
+
+// 1. El texto escrito, palabra por palabra, y lo que se le manda a la voz
+const { frases } = JSON.parse(
+  readFileSync(join(video, "src", "datos", `${tema}-voz.json`), "utf8"),
+);
+const escritas = frases.flatMap((f) => f.texto.trim().split(/\s+/));
+let enviado = "";
+const rangos = escritas.map((palabra, i) => {
+  const m = palabra.match(/^([¿¡"(]*)(.*?)([.,;:?!")]*)$/);
+  const [, antes, nucleo, despues] = m;
+  const decir = DECIR[nucleo] ?? cifra(nucleo);
+  const dicha = decir !== null ? `${antes}${decir}${despues}` : palabra;
+  if (i > 0) enviado += " ";
+  const desde = enviado.length;
+  enviado += dicha;
+  return [desde, enviado.length];
+});
+
+// --ver: muestra lo que se le mandaría a la voz, sin gastar créditos
+if (args.includes("--ver")) {
+  console.log(enviado);
+  process.exit(0);
+}
+
+// 2. La voz con sus tiempos por carácter
+const salida = join(video, "public", "voz", `${tema}-40s-${nombreVoz}`);
+let a;
+if (REUSAR) {
+  const guardado = JSON.parse(readFileSync(`${salida}-tiempos.json`, "utf8"));
+  if (guardado.enviado !== enviado)
+    throw new Error(
+      "El texto cambió desde la última voz: hay que pedirla de nuevo (sin --reusar)",
+    );
+  a = guardado.alignment;
+} else {
+  const respuesta = await fetch(
+    `https://api.elevenlabs.io/v1/text-to-speech/${VOCES[nombreVoz].id}/with-timestamps?output_format=mp3_44100_192`,
+    {
+      method: "POST",
+      headers: { "xi-api-key": clave, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: enviado,
+        model_id: MODELO,
+        language_code: "es",
+        voice_settings: { stability: ESTABILIDAD, similarity_boost: 0.75 },
+      }),
+    },
+  );
+  if (!respuesta.ok)
+    throw new Error(
+      `ElevenLabs respondió ${respuesta.status}: ${(await respuesta.text()).slice(0, 500)}`,
+    );
+  const r = await respuesta.json();
+  writeFileSync(`${salida}.mp3`, Buffer.from(r.audio_base64, "base64"));
+  writeFileSync(
+    `${salida}-tiempos.json`,
+    JSON.stringify(
+      {
+        enviado,
+        alignment: r.alignment,
+        normalized_alignment: r.normalized_alignment,
+      },
+      null,
+      1,
+    ) + "\n",
+  );
+  a = r.alignment;
+}
+if (!a || a.characters.join("") !== enviado) {
+  throw new Error(
+    `Los tiempos no corresponden al texto enviado (se guardaron en ${salida}-tiempos.json)`,
+  );
+}
+
+// 3. Cada palabra escrita con el comienzo de su primer carácter y el final del último
+const palabras = escritas.map((texto, i) => {
+  const [desde, hasta] = rangos[i];
+  const inicios = a.character_start_times_seconds.slice(desde, hasta);
+  const finales = a.character_end_times_seconds.slice(desde, hasta);
+  const startMs = Math.round((Math.min(...inicios) * 1000) / VELOCIDAD);
+  const endMs = Math.round((Math.max(...finales) * 1000) / VELOCIDAD);
+  return { text: texto, startMs, endMs, timestampMs: startMs, confidence: 1 };
+});
+for (let i = 1; i < palabras.length; i++) {
+  if (palabras[i].startMs < palabras[i - 1].startMs)
+    throw new Error(
+      `"${palabras[i].text}" empieza antes que la palabra anterior`,
+    );
+}
+writeFileSync(
+  join(video, "src", "datos", `${tema}-40s-${nombreVoz}-palabras.json`),
+  JSON.stringify(palabras, null, 2) + "\n",
+);
+
+// 4. El mismo audio en WAV a 48 kHz y un canal, como las otras voces
+execFileSync("ffmpeg", [
+  "-y",
+  "-v",
+  "error",
+  "-i",
+  `${salida}.mp3`,
+  "-af",
+  `atempo=${VELOCIDAD}`,
+  "-ac",
+  "1",
+  "-ar",
+  "48000",
+  "-c:a",
+  "pcm_s16le",
+  `${salida}.wav`,
+]);
+const duracion = Number(
+  execFileSync("ffprobe", [
+    "-v",
+    "error",
+    "-show_entries",
+    "format=duration",
+    "-of",
+    "csv=p=0",
+    `${salida}.wav`,
+  ]).toString(),
+);
+
+console.log(
+  `${VOCES[nombreVoz].nombre}, ${MODELO}, velocidad ${VELOCIDAD}: ${palabras.length} palabras, ${duracion.toFixed(1)} s`,
+);
+console.log(`${enviado.length} caracteres. Audio en ${salida}.wav`);
+console.log(
+  `Siguiente paso: node scripts/editar-voz.mjs ${tema}-40s-${nombreVoz}`,
+);

@@ -73,8 +73,10 @@ export const RemotionRoot: React.FC = () => {
         />
       </Folder>
       <Folder name="Natalidad-40s">
-        {/* La versión que se publica, con la voz sintética alpa-es masculina (elegida por el autor el 11/12/2026) */}
-        <Composition id="Natalidad40" component={Natalidad40G} defaultProps={{ voz: "alpaMasculina" }} durationInFrames={duracionNatalidad("alpaMasculina")} fps={30} width={1080} height={1920} />
+        {/* La versión que se publica, con la voz de Claudio Antoci de ElevenLabs (elegida por el autor el 11/12/2026) */}
+        <Composition id="Natalidad40" component={Natalidad40G} defaultProps={{ voz: "claudio" }} durationInFrames={duracionNatalidad("claudio")} fps={30} width={1080} height={1920} />
+        {/* La primera voz sintética, alpa-es masculina, para comparar */}
+        <Composition id="Natalidad40Alpa" component={Natalidad40G} defaultProps={{ voz: "alpaMasculina" }} durationInFrames={duracionNatalidad("alpaMasculina")} fps={30} width={1080} height={1920} />
         {/* La misma con la voz grabada por el autor, para comparar */}
         <Composition id="Natalidad40Autor" component={Natalidad40G} defaultProps={{ voz: "autor" }} durationInFrames={duracionNatalidad("autor")} fps={30} width={1080} height={1920} />
         <Still id="BocetoNatalidad40" component={BocetoNatalidad40G} width={1080} height={1920} />

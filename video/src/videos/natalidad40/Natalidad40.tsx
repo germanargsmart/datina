@@ -10,6 +10,7 @@ import datos from "../../datos/natalidad.json";
 import provinciasGeo from "../../datos/provincias.json";
 import vozAutor from "../../datos/natalidad-40s-palabras-editadas.json";
 import vozAlpaM from "../../datos/natalidad-40s-alpa-masculina-palabras-editadas.json";
+import vozClaudio from "../../datos/natalidad-40s-claudio-palabras-editadas.json";
 import { Cuadricula, Papel } from "../../estilo/papel";
 import { CierreSol, DATINA, DURACION_CIERRE_SOL, FirmaDatina } from "../../estilo/datina";
 import { enPoses } from "../../estilo/reloj";
@@ -51,15 +52,21 @@ const DURACION_OBJETIVO = 40 * FPS;
 // El final del himno, sobre el cierre (null mientras no esté el archivo)
 const HIMNO = { archivo: "sonidos/himno-final.wav", segundos: 4 } as { archivo: string; segundos: number } | null;
 
-// Las voces: la del autor y, para comparar, una sintética rioplatense
+// Las voces: la del autor, la elegida (ElevenLabs) y, para comparar, la primera sintética rioplatense
 // (`credito`: lo que la licencia de la voz pide nombrar; va al pie del cierre)
 const CREDITO_OPENSLR = (modelo: string) =>
   `Voz sintética: ${modelo} (F. C. Erra), entrenada con OpenSLR 61 de Google, CC BY-SA 4.0.`;
 export const VOCES: Record<string, { archivo: string; palabras: VozEditada; volumen: number; credito?: string }> = {
-  autor: { archivo: "voz/natalidad-40s-editada.wav", palabras: vozAutor as VozEditada, volumen: 0.88 },
-  // La voz elegida por el autor el 11 de diciembre de 2026. Se rearma con
+  // Volumen: desde el 11/12/2026 editar-voz.mjs deja cada voz en −14 LUFS. Estos valores conservan el equilibrio con
+  // los efectos que tenía cada voz antes (la del autor estaba en −17,5 LUFS con 0,88 y la sintética en −19,5 con 1).
+  autor: { archivo: "voz/natalidad-40s-editada.wav", palabras: vozAutor as VozEditada, volumen: 0.62 },
+  // La primera sintética, descartada el 11 de diciembre de 2026: queda para comparar. Se rearma con
   // python scripts/voz-sintetica.py natalidad alpa masculina 1.14 (y después transcribir-voz y editar-voz)
-  alpaMasculina: { archivo: "voz/natalidad-40s-alpa-masculina-editada.wav", palabras: vozAlpaM as VozEditada, volumen: 1, credito: CREDITO_OPENSLR("alpa-es") },
+  alpaMasculina: { archivo: "voz/natalidad-40s-alpa-masculina-editada.wav", palabras: vozAlpaM as VozEditada, volumen: 0.56, credito: CREDITO_OPENSLR("alpa-es") },
+  // La voz elegida por el autor el 11 de diciembre de 2026: Claudio Antoci, de ElevenLabs (eleven_v4, el cierre
+  // no la nombra: el autor pidió sacar el crédito de OpenSLR). Se rearma con node scripts/voz-elevenlabs.mjs natalidad claudio --velocidad 1.12
+  // (los tiempos de cada palabra salen de ElevenLabs, sin Whisper) y después node scripts/editar-voz.mjs natalidad-40s-claudio
+  claudio: { archivo: "voz/natalidad-40s-claudio-editada.wav", palabras: vozClaudio as VozEditada, volumen: 0.56 },
 };
 const CREDITO_HIMNO = "Himno Nacional Argentino: Banda de la Marina de los Estados Unidos, dominio público.";
 
