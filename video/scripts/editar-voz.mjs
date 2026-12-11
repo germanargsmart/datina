@@ -126,13 +126,25 @@ const filtros = tramos.map(
     `[0:a]atrim=start=${(a / 1000).toFixed(3)}:end=${(b / 1000).toFixed(3)},asetpts=PTS-STARTPTS,` +
     `afade=t=in:d=0.015,afade=t=out:st=${((b - a) / 1000 - 0.015).toFixed(3)}:d=0.015[t${i}]`,
 );
-const concat = `${tramos.map((_, i) => `[t${i}]`).join("")}concat=n=${tramos.length}:v=0:a=1[voz]`;
+// Después de unir: un pasaaltos que saca el retumbe, una compresión suave que empareja las sílabas fuertes y las
+// débiles, y el volumen llevado a −14 LUFS con el pico real en −1,5 dB (motor v2, prompt B). Nada de esto cambia la
+// duración: los tiempos de las palabras siguen valiendo. La mezcla final se normaliza otra vez con masterizar.mjs.
+const CADENA = "highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=5:release=60:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9";
+const concat = `${tramos.map((_, i) => `[t${i}]`).join("")}concat=n=${tramos.length}:v=0:a=1,${CADENA}[voz]`;
 const salidaWav = join(video, "public", "voz", `${nombre}-editada.wav`);
 execFileSync("ffmpeg", [
   "-y", "-v", "error", "-i", entrada,
   "-filter_complex", [...filtros, concat].join(";"),
   "-map", "[voz]", "-ac", "1", "-ar", String(TASA), "-c:a", "pcm_s16le", salidaWav,
 ]);
+
+// loudnorm trabaja a 192 kHz por dentro: -ar 48000 lo devuelve a la tasa de siempre. Si la duración cambiara más de
+// 1 ms, los tiempos de las palabras ya no valdrían.
+const esperadaMs = tramos.reduce((s, [a, b]) => s + (b - a), 0);
+const medidaMs =
+  Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salidaWav], { encoding: "utf8" })) * 1000;
+if (Math.abs(medidaMs - esperadaMs) > 1)
+  throw new Error(`La voz editada dura ${medidaMs.toFixed(1)} ms y tendría que durar ${esperadaMs.toFixed(1)} ms`);
 
 // 6. Cada palabra en la versión editada
 const desplazar = (t) => {
