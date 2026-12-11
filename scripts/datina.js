@@ -1810,7 +1810,7 @@ const desplegable = (() => {
   const buscar = document.getElementById("elige-buscar"), lista = document.getElementById("elige-lista"), vacio = document.getElementById("elige-vacio");
   const valor = document.getElementById("elige-valor");
   const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  lista.innerHTML = [["", "Todo el país"], ...PROV].map(([c, n], i) =>
+  lista.innerHTML = [["", tr("Todo el país")], ...PROV.map(([c, n]) => [c, IDIOMA === "en" ? EN.nom(n) : n])].map(([c, n], i) =>
     `<li role="option" id="op-${c || "pais"}" data-c="${c}" aria-selected="false"${i === 0 ? ' class="primera"' : ""}>${bandera(c || "00")}<span>${n}</span></li>`).join("");
   const items = [...lista.children];
   let activa = -1, cierre;
@@ -1852,7 +1852,7 @@ const desplegable = (() => {
   caja.addEventListener("focusout", ev => { if (btn.getAttribute("aria-expanded") === "true" && !caja.contains(ev.relatedTarget)) cerrar(false); });
   const marcar = () => {
     // el botón cerrado, sin bandera (etapa 30): la de la provincia elegida ya está en la barra y en el título del perfil
-    valor.textContent = NOMBRES[prov] || "Todo el país";
+    valor.textContent = NOMBRES[prov] ? (IDIOMA === "en" ? EN.nom(NOMBRES[prov]) : NOMBRES[prov]) : tr("Todo el país");
     items.forEach(li => li.setAttribute("aria-selected", li.dataset.c === prov));
   };
   marcar();
