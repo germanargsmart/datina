@@ -1,6 +1,6 @@
 // Zonas seguras de los videos verticales (Reels, TikTok y Shorts): las franjas que la interfaz de cada red tapa con
-// sus botones, el nombre de la cuenta y el texto de la publicación. Los valores son aproximados y cada red cambia su
-// interfaz: comprobarlos con capturas actuales antes de confiar en ellos. En horizontal no hay zonas: YouTube no tapa
+// sus botones, el nombre de la cuenta y el texto de la publicación. Cada red cambia su interfaz: ver de dónde salen
+// los valores en ZONAS_VERTICAL. En horizontal no hay zonas: YouTube no tapa
 // el video. Decisiones del autor del 11 de diciembre de 2026 (video/prompts/motor-v2.md).
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
@@ -9,7 +9,14 @@ import { AbsoluteFill, useVideoConfig } from "remotion";
 const ROJO_GUIA = "#c8102e";
 
 // En px de un cuadro de 1080x1920. Para otros tamaños verticales se escalan con el ancho.
-export const ZONAS_VERTICAL = { top: 180, bottom: 320, left: 60, right: 130 };
+// Elegidas por el autor el 11 de diciembre de 2026 (opción "intermedia", para publicaciones comunes, sin anuncio).
+// Son una ESTIMACIÓN: ninguna red publica la zona segura de un video común. Lo único oficial y escrito es para
+// anuncios: Meta pide dejar libre el 14% de arriba, el 35% de abajo y el 6% de cada lado
+// (facebook.com/business/ads-guide/update/video/instagram-reels), y TikTok y Google Ads dan plantillas que terceros
+// midieron en unos 240-288 arriba, 660-672 abajo, 120 a la izquierda y 120-192 a la derecha. Un video que se pague
+// como anuncio tiene tapado abajo hasta y = 1248 (35%): ahí la fuente y lo de abajo de cada escena quedan debajo del
+// botón. Las anteriores (180/320/60/130, del prompt A) no tenían fuente.
+export const ZONAS_VERTICAL = { top: 250, bottom: 480, left: 100, right: 170 };
 
 // Abajo, en horizontal, la fuente queda donde estuvo siempre: a 0,025 del alto.
 const FUENTE_HORIZONTAL = 0.025;
