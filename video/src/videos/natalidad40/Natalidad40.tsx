@@ -17,6 +17,10 @@ import { enPoses } from "../../estilo/reloj";
 import { cajaFuente } from "../../estilo/zonas";
 import { CamaraEditorial } from "../../estilo/camara";
 import { HojaQueEntra } from "../../estilo/transiciones";
+import { Subtitulos } from "../../estilo/subtitulos";
+import { MUSICAS, type IdMusica } from "../../estilo/musicas";
+import { tramosDeVoz, volumenMusica } from "../../estilo/musica-curva";
+import { bloquesNatalidad } from "./subtitulos";
 import { duracionVoz, FPS, hacerCue, type VozEditada } from "./tiempos";
 import {
   ANTON,
@@ -161,7 +165,10 @@ const armar = (nombre: string) => {
     ...tecleo(C.p70, T.adoAhora),
     { archivo: "sello", desde: C.p70 + 10, volumen: 0.45 },
   ];
-  return { voz, C, duracion, escenas: [0, C.en2014, C.contando, C.ocdeEn, C.y], efectos };
+  // Los subtítulos se arman siempre, aunque estén apagados: así una cifra mal entendida frena el video igual
+  const subtitulos = bloquesNatalidad(nombre, voz.palabras.palabras, DICHO);
+  const tramosVoz = tramosDeVoz(voz.palabras.palabras);
+  return { voz, C, duracion, escenas: [0, C.en2014, C.contando, C.ocdeEn, C.y], efectos, subtitulos, tramosVoz };
 };
 type Armado = ReturnType<typeof armar>;
 type Tiempos = Armado["C"];
@@ -675,13 +682,19 @@ const Hoja: React.FC<{ n: number; f: number; W: number; H: number; L: number; ar
   );
 };
 
-export const Natalidad40: React.FC<{ voz: string }> = ({ voz }) => {
+// mostrarSubtitulos y musica, apagados de entrada (motor v2, prompt B, decisiones del autor del 11/12/2026)
+export const Natalidad40: React.FC<{ voz: string; mostrarSubtitulos?: boolean; musica?: IdMusica | null }> = ({
+  voz,
+  mostrarSubtitulos = false,
+  musica = null,
+}) => {
   const frame = useCurrentFrame();
   const { fps, width: W, height: H, durationInFrames } = useVideoConfig();
   const L = Math.min(W, H);
   const f = enPoses(frame, fps);
   const armado = ARMADOS[voz];
-  const { C, escenas, efectos } = armado;
+  const { C, escenas, efectos, subtitulos, tramosVoz } = armado;
+  const pieza = musica ? MUSICAS[musica] : null;
   let n = 0;
   for (let i = 0; i < escenas.length; i++) if (frame >= escenas[i]) n = i;
   // la hoja nueva entra desde la derecha y tapa la anterior
@@ -694,6 +707,8 @@ export const Natalidad40: React.FC<{ voz: string }> = ({ voz }) => {
         <Hoja n={n} f={f} W={W} H={H} L={L} armado={armado} />
       </HojaQueEntra>
       <FirmaDatina />
+      {/* debajo del cierre, que los tapa: el lema ya está escrito ahí */}
+      <Subtitulos bloques={subtitulos} mostrar={mostrarSubtitulos} />
       <Sequence from={C.datina} durationInFrames={durationInFrames - C.datina} layout="none">
         <AbsoluteFill>
           <CierreSol velocidad={VELOCIDAD_CIERRE} />
@@ -710,11 +725,19 @@ export const Natalidad40: React.FC<{ voz: string }> = ({ voz }) => {
             }}
           >
             {armado.voz.credito ? <div>{armado.voz.credito}</div> : null}
+            {pieza?.credito ? <div>{pieza.credito}</div> : null}
             {HIMNO ? <div>{CREDITO_HIMNO}</div> : null}
           </div>
         </AbsoluteFill>
       </Sequence>
       <Audio src={staticFile(armado.voz.archivo)} volume={armado.voz.volumen} />
+      {pieza ? (
+        // un décimo del volumen de la voz, más baja mientras habla y apagada cuando entra el Himno
+        <Audio
+          src={staticFile(pieza.archivo)}
+          volume={(c) => armado.voz.volumen * volumenMusica((c / fps) * 1000, { tramos: tramosVoz, apagarEnMs: ((HIMNO ? himnoDesde : durationInFrames) / fps) * 1000 })}
+        />
+      ) : null}
       {efectos.map((e, i) => (
         <Sequence key={i} from={e.desde} layout="none">
           <Audio src={staticFile(`sonidos/${e.archivo}.wav`)} volume={e.volumen} />
