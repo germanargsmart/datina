@@ -9,6 +9,12 @@ export const n1 = (v: number) => f1.format(v);
 const sin0 = (s: string) => s.replace(/,0$/, "");
 // como pct() del sitio desde el 2 de diciembre de 2026: "10%" y no "10,0%"
 export const pct = (v: number) => `${sin0(n1(v))}%`;
+// Variación con signo, para sellos y cifras sueltas: "−46,8%" (signo menos tipográfico, U+2212), "+12,3%", "0%".
+// El signo sale del valor redondeado: −0,04 da "0%".
+export const variacion = (v: number) => {
+  const texto = pct(Math.abs(v));
+  return texto === "0%" ? texto : `${v < 0 ? "−" : "+"}${texto}`;
+};
 // una cifra sobre otra, con un decimal y sin ",0": "2 veces", "1,9 veces"
 export const veces = (a: number, b: number) => sin0(n1(a / b));
 export const cambioPct = (v: number) =>

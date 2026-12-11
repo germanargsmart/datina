@@ -13,6 +13,7 @@ import provinciasGeo from "../../../datos/provincias.json";
 import { enPoses } from "../../../estilo/reloj";
 import { DATINA, FirmaDatina, pesos } from "../../../estilo/datina";
 import { mayus, PATAGONIA, veces } from "../../../estilo/textos";
+import { cajaFuente } from "../../../estilo/zonas";
 
 const interTight = cargarInterTight("normal", { weights: ["700"], subsets: ["latin"] }).fontFamily;
 const inter = cargarInter("normal", { weights: ["400", "700"], subsets: ["latin"] }).fontFamily;
@@ -297,9 +298,7 @@ export const ActoMapa: React.FC = () => {
         <div
           style={{
             position: "absolute",
-            left: 0.07 * W,
-            right: 0.07 * W,
-            bottom: 0.022 * H,
+            ...cajaFuente(W, H, { abajo: 0.022, lado: 0.07 }),
             fontFamily: inter,
             fontSize: 0.026 * L,
             lineHeight: 1.35,

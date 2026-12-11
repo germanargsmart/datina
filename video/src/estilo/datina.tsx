@@ -4,10 +4,11 @@ import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame, useVide
 import { loadFont } from "@remotion/fonts";
 import { enPoses } from "./reloj";
 import { SolDeMayo } from "./sol";
+import { lugarFirma } from "./zonas";
 
 // Las mismas letras que sirve el sitio (scripts/fuentes/web/, copiadas a public/fuentes/), variables en peso.
-const robotoFlex = "Datina Roboto Flex";
-const robotoMono = "Datina Roboto Mono";
+export const robotoFlex = "Datina Roboto Flex";
+export const robotoMono = "Datina Roboto Mono";
 loadFont({ family: robotoFlex, url: staticFile("fuentes/roboto-flex-latin.woff2"), weight: "100 1000" });
 loadFont({ family: robotoMono, url: staticFile("fuentes/roboto-mono-latin.woff2"), weight: "100 700" });
 
@@ -81,16 +82,18 @@ export const LogoDatina: React.FC<{ alto: number; color: string; gorroEnColor?: 
   </span>
 );
 
-// Firma fija arriba a la derecha durante todo el video: el sol del sitio en su color, girando y pestañeando
+// Firma fija arriba a la derecha durante todo el video. Con `zonaSegura`, en vertical va en la esquina de la zona segura
+// (zonas.tsx), donde no la tapan los botones de Reels ni de TikTok (decisión del autor del 11 de diciembre de 2026). Va
+// apagado en los videos hechos antes de esa fecha, cuyos titulares llegan hasta arriba: el sol del sitio en su color, girando y pestañeando
 // (sin cara se perdería en un tamaño tan chico, pero se ve), y "DATINA" con su gorro, en gris al 70%.
 // Medidas con el lado corto (L), así no cambia de tamaño entre horizontal y vertical.
-export const FirmaDatina: React.FC<{ color?: string }> = ({ color = "#7d7b72" }) => {
+export const FirmaDatina: React.FC<{ color?: string; zonaSegura?: boolean }> = ({ color = "#7d7b72", zonaSegura = false }) => {
   const frame = useCurrentFrame();
   const { fps, width: W, height: H } = useVideoConfig();
   const L = Math.min(W, H);
   const t = enPoses(frame, fps) / fps;
   return (
-    <div style={{ position: "absolute", top: 0.035 * L, right: 0.035 * L, display: "flex", alignItems: "center", gap: 0.008 * L }}>
+    <div style={{ position: "absolute", ...lugarFirma(W, H, zonaSegura), display: "flex", alignItems: "center", gap: 0.008 * L }}>
       <SolDeMayo t={t} tamano={0.085 * L} />
       <span style={{ opacity: 0.7 }}>
         <LogoDatina alto={0.036 * L} color={color} />

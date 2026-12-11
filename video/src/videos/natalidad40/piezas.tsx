@@ -6,6 +6,8 @@ import { loadFont as cargarPlayfair } from "@remotion/google-fonts/PlayfairDispl
 import { loadFont as cargarAnton } from "@remotion/google-fonts/Anton";
 import { loadFont as cargarCourier } from "@remotion/google-fonts/CourierPrime";
 import { DATINA } from "../../estilo/datina";
+import { pct as pctSitio } from "../../estilo/textos";
+import { cajaFuente } from "../../estilo/zonas";
 
 export const PLAYFAIR = cargarPlayfair("italic", { weights: ["800"], subsets: ["latin"] }).fontFamily;
 export const ANTON = cargarAnton("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
@@ -17,11 +19,9 @@ export const FANTASMA = "#9b968a";
 export const OCDE = "#7a4fa0"; // --ocde de scripts/datina.css: el violeta es solo para la OCDE
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const f1 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-// Las reglas del sitio: un decimal, sin ",0" ("10%" y no "10,0%")
-export const n1 = (v: number) => f1.format(Math.round(v * 10) / 10).replace(/,0$/, "");
-export const pct = (v: number) => `${n1(Math.abs(v))}%`;
-export const n0 = (v: number) => new Intl.NumberFormat("es-AR").format(Math.round(v));
+// Las cifras, con las funciones del sitio (src/estilo/textos.ts). `pct` sin signo: el signo lo pone `variacion`.
+export { n0, n1, variacion } from "../../estilo/textos";
+export const pct = (v: number) => pctSitio(Math.abs(v));
 
 // Llegada en `poses` cuadros desde `desde`, con salida suave. 0 antes, 1 al terminar.
 export const llegada = (f: number, desde: number, duracion = 6) =>
@@ -224,7 +224,7 @@ export const Titular: React.FC<{ L: number; W: number; H: number; top: number; t
 );
 
 export const Fuente: React.FC<{ W: number; H: number; L: number; children: React.ReactNode }> = ({ W, H, L, children }) => (
-  <div style={{ position: "absolute", left: 0.05 * W, right: 0.05 * W, bottom: 0.025 * H, fontFamily: COURIER, fontSize: 0.021 * L, color: GRIS }}>
+  <div style={{ position: "absolute", ...cajaFuente(W, H), fontFamily: COURIER, fontSize: 0.021 * L, color: GRIS }}>
     {children}
   </div>
 );

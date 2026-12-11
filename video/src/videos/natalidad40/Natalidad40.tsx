@@ -2,7 +2,7 @@
 // con una palabra de la voz (tiempos.ts). Ninguna cifra a mano: todo sale de src/datos/natalidad.json, que arma
 // scripts/preparar-natalidad.mjs con los datos publicados del sitio.
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, interpolateColors, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, interpolateColors, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import { geoPath, geoTransverseMercator } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry, MultiPolygon } from "geojson";
@@ -13,6 +13,9 @@ import vozAlpaM from "../../datos/natalidad-40s-alpa-masculina-palabras-editadas
 import { Cuadricula, Papel } from "../../estilo/papel";
 import { CierreSol, DATINA, DURACION_CIERRE_SOL, FirmaDatina } from "../../estilo/datina";
 import { enPoses } from "../../estilo/reloj";
+import { cajaFuente } from "../../estilo/zonas";
+import { CamaraEditorial } from "../../estilo/camara";
+import { HojaQueEntra } from "../../estilo/transiciones";
 import { duracionVoz, FPS, hacerCue, type VozEditada } from "./tiempos";
 import {
   ANTON,
@@ -31,6 +34,7 @@ import {
   Palabra,
   pct,
   Sello,
+  variacion,
   TINTA,
   Tira,
   Titular,
@@ -307,7 +311,7 @@ const EscenaFiguras: Escena = ({ f, W, H, L, C }) => {
         Cada chico: {n0(POR_FIGURA)} nacimientos
       </div>
       <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={0.39 * H} entra={C.n777} H={H} />
-      <Sello f={f} desde={C.p468} L={L} texto={`−${pct(datos.caida)}`} tam={0.15} style={{ right: 0.08 * W, top: 0.74 * H }} />
+      <Sello f={f} desde={C.p468} L={L} texto={variacion(datos.caida)} tam={0.15} style={{ right: 0.08 * W, top: 0.74 * H }} />
       <Fuente W={W} H={H} L={L}>
         Fuente: {datos.fuente}. Nacidos vivos registrados en la Argentina.
       </Fuente>
@@ -479,7 +483,7 @@ const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
           </div>
         </Tira>
       ) : null}
-      <Sello f={f} desde={C.p663 + 6} L={L} texto={`−${pct(masBaja.variacion)}`} tam={0.11} style={{ left: 0.54 * W, top: 0.84 * H }} />
+      <Sello f={f} desde={C.p663 + 6} L={L} texto={variacion(masBaja.variacion)} tam={0.11} style={{ left: 0.54 * W, top: 0.84 * H }} />
       <Fuente W={W} H={H} L={L}>
         Fuente: {datos.natalidadFuente}. Tasa de natalidad de cada jurisdicción, {datos.anioPico} y {datos.anioUlt}.
       </Fuente>
@@ -590,7 +594,7 @@ const EscenaOcde: Escena = ({ f, W, H, L, C }) => {
       </svg>
       {linea("ar", kAr, DATINA.celesteFuerte, "ARGENTINA", C.ocdeEn)}
       {linea("ocde", kOc, OCDE, "OCDE", C.ocde)}
-      <Sello f={f} desde={C.p157} L={L} texto={`−${pct(datos.ocdeCaida)}`} color={OCDE} tinta="#ffffff" tam={0.12} style={{ left: 0.52 * W, top: y(ultimo.ocde) - 0.17 * H }} />
+      <Sello f={f} desde={C.p157} L={L} texto={variacion(datos.ocdeCaida)} color={OCDE} tinta="#ffffff" tam={0.12} style={{ left: 0.52 * W, top: y(ultimo.ocde) - 0.17 * H }} />
       <Fuente W={W} H={H} L={L}>
         Fuentes: {datos.fuente}, y Banco Mundial para los 38 países de la OCDE.
       </Fuente>
@@ -637,7 +641,7 @@ const EscenaMadres: Escena = ({ f, W, H, L, C }) => {
         Cada chico: {n0(POR_FIGURA)} nacimientos
       </div>
       <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={0.42 * H} entra={C.madres} H={H} />
-      <Sello f={f} desde={C.p70 + 10} L={L} texto={`−${pct(datos.adoCaida)}`} tam={0.15} style={{ right: 0.08 * W, top: 0.8 * H }} />
+      <Sello f={f} desde={C.p70 + 10} L={L} texto={variacion(datos.adoCaida)} tam={0.15} style={{ right: 0.08 * W, top: 0.8 * H }} />
       <Fuente W={W} H={H} L={L}>
         Fuente: {datos.fuente}. Nacidos vivos registrados de madres de menos de 20 años.
       </Fuente>
@@ -647,35 +651,19 @@ const EscenaMadres: Escena = ({ f, W, H, L, C }) => {
 
 const LISTA: Escena[] = [EscenaPregunta, EscenaFiguras, EscenaMapa, EscenaOcde, EscenaMadres];
 
-// Borde rasgado de la hoja que entra (polígono en porcentajes, con el lado izquierdo dentado)
-const BORDE_RASGADO = (() => {
-  const pts: string[] = ["100% 0%", "100% 100%"];
-  for (let i = 40; i >= 0; i--) pts.push(`${(random(`rasgado-${i}`) * 1.4).toFixed(2)}% ${(i * 2.5).toFixed(2)}%`);
-  return `polygon(${pts.join(", ")})`;
-})();
-
-// Una hoja de papel con su escena. Dentro de su escena, la cámara se acerca apenas (3%).
-const Hoja: React.FC<{ n: number; f: number; frame: number; W: number; H: number; L: number; armado: Armado; rasgada?: boolean }> = ({
-  n,
-  f,
-  frame,
-  W,
-  H,
-  L,
-  armado,
-  rasgada = false,
-}) => {
+// Una hoja de papel con su escena. Dentro de su escena, la cámara se acerca apenas (3%), hasta que la tapa la hoja
+// siguiente. El papel queda quieto: solo se acerca la escena.
+const Hoja: React.FC<{ n: number; f: number; W: number; H: number; L: number; armado: Armado }> = ({ n, f, W, H, L, armado }) => {
   const Escena = LISTA[n];
   const desde = armado.escenas[n];
   const hasta = armado.escenas[n + 1] ?? armado.C.datina;
-  const acerca = 1 + 0.03 * interpolate(frame, [desde, hasta + TRANSICION], [0, 1], clamp);
   return (
-    <AbsoluteFill style={{ clipPath: rasgada ? BORDE_RASGADO : undefined }}>
+    <AbsoluteFill>
       <Papel />
       <Cuadricula W={W} H={H} />
-      <AbsoluteFill style={{ scale: String(acerca) }}>
+      <CamaraEditorial acercamiento={{ modo: "escena", desde, hasta: hasta + TRANSICION, acercamiento: 0.03 }}>
         <Escena f={f} W={W} H={H} L={L} C={armado.C} />
-      </AbsoluteFill>
+      </CamaraEditorial>
     </AbsoluteFill>
   );
 };
@@ -695,10 +683,9 @@ export const Natalidad40: React.FC<{ voz: string }> = ({ voz }) => {
   const himnoDesde = HIMNO ? durationInFrames - Math.round(HIMNO.segundos * fps) : 0;
   return (
     <AbsoluteFill>
-      {entra < 1 ? <Hoja n={n - 1} f={f} frame={frame} W={W} H={H} L={L} armado={armado} /> : null}
-      <AbsoluteFill style={{ translate: `${(1 - entra) * 1.04 * W}px 0px`, filter: entra < 1 ? `drop-shadow(${-0.01 * L}px 0 ${0.015 * L}px rgba(0,0,0,0.3))` : undefined }}>
-        <Hoja n={n} f={f} frame={frame} W={W} H={H} L={L} armado={armado} rasgada={entra < 1} />
-      </AbsoluteFill>
+      <HojaQueEntra progreso={entra} anterior={<Hoja n={n - 1} f={f} W={W} H={H} L={L} armado={armado} />}>
+        <Hoja n={n} f={f} W={W} H={H} L={L} armado={armado} />
+      </HojaQueEntra>
       <FirmaDatina />
       <Sequence from={C.datina} durationInFrames={durationInFrames - C.datina} layout="none">
         <AbsoluteFill>
@@ -706,9 +693,7 @@ export const Natalidad40: React.FC<{ voz: string }> = ({ voz }) => {
           <div
             style={{
               position: "absolute",
-              left: 0.06 * W,
-              right: 0.06 * W,
-              bottom: 0.035 * H,
+              ...cajaFuente(W, H, { abajo: 0.035, lado: 0.06 }),
               textAlign: "center",
               fontFamily: COURIER,
               fontSize: 0.02 * L,

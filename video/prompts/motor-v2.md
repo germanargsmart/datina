@@ -275,6 +275,13 @@ prompts A, B y C.
 Es solo documentación: revisá el diff. Un commit. Resumen breve de los archivos.
 ```
 
+## Lo que encontró el prompt A al ejecutarlo (11 de diciembre de 2026)
+
+- **Las zonas seguras piden rehacer cada video.** Con las guías encima, casi todas las escenas de Natalidad40 usan las franjas que tapan las redes: los chicos y los mapas llegan hasta abajo, los sellos van abajo a la derecha y algunos titulares tocan arriba. La fuente subida pisaba los chicos y los ejes del gráfico. Por eso la firma y la fuente en la zona segura son una opción (`zonaSegura`), apagada en los videos que ya existen, y adoptarla en uno es rehacer sus escenas. Hoja de contacto con las guías: `out/guias/hoja-n.png` (fuera de git).
+- Exportar cuadros sueltos con sonido falla en Remotion 4.0.549 (error al escribir el audio). Con `--muted` anda, y el video completo con sonido se exporta bien. El prompt C tiene que pasar `--muted`.
+- `<TexturaPapelViva />` duplica el tiempo de exportación.
+- Los 12 cuadros de control (4 de Natalidad40, 4 a mitad de sus transiciones, 3 de SalariosHistoria y 1 de SalariosPapel) salen idénticos píxel por píxel antes y después del prompt A.
+
 ## 6. Mejoras opcionales (fuera de los prompts)
 
 - Que la inspección marque sola lo que cae en zona prohibida, comparando cajas de elementos con nombre.

@@ -1,7 +1,8 @@
 // Piezas de la familia D (video/estilo/familias/d-grafico-papel.md): papel, cuadrícula gastada,
 // barra con textura que se descubre y texto que se entinta. Medidas en fracciones del alto (H).
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, random } from "remotion";
+import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
+import { hervido } from "./reloj";
 
 export const PAPEL = "#f9f7e7";
 const GRILLA = ["#dddaca", "#c6c3b2", "#898676"];
@@ -155,5 +156,42 @@ export const TextoEntintado: React.FC<{
       </svg>
       <div style={{ ...style, translate: `0px ${dy}px`, filter: filtrado ? `url(#${fid})` : undefined }}>{children}</div>
     </>
+  );
+};
+
+// Grano de papel que hierve: el ruido cambia de semilla cada `cada` cuadros (3 = 10 veces por segundo a 30 cuadros,
+// con hervido() de reloj.ts), así el papel parece filmado cuadro a cuadro sin mover la cámara. Va encima de <Papel />
+// y debajo de todo lo demás. `semitono` suma un punteado de imprenta muy suave, en multiply.
+// Elegido el 11 de diciembre de 2026: filtros SVG y no @remotion/effects, que pide WebGL (05-remotion.md).
+export const TexturaPapelViva: React.FC<{ cada?: number; intensidad?: number; semitono?: boolean }> = ({
+  cada = 3,
+  intensidad = 0.06,
+  semitono = false,
+}) => {
+  const frame = useCurrentFrame();
+  const { width: W, height: H } = useVideoConfig();
+  const L = Math.min(W, H);
+  const semilla = 100 + hervido(frame, cada);
+  const id = `grano-${semilla}`;
+  const paso = 0.006 * L; // separación del semitono
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <svg width={W} height={H}>
+        <defs>
+          <filter id={id} colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency={0.9 * (1080 / L)} numOctaves={2} seed={semilla} />
+            {/* tinta marrón del papel, con la opacidad del ruido: manchas de grano y no un velo */}
+            <feColorMatrix type="matrix" values={`0 0 0 0 0.29  0 0 0 0 0.27  0 0 0 0 0.21  0 0 0 ${intensidad * 4} ${-intensidad * 1.6}`} />
+          </filter>
+          {semitono ? (
+            <pattern id={`semitono-${semilla}`} width={paso} height={paso} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <circle cx={paso / 2} cy={paso / 2} r={paso * 0.22} fill={CRUZ} opacity={0.05} />
+            </pattern>
+          ) : null}
+        </defs>
+        <rect width={W} height={H} filter={`url(#${id})`} />
+        {semitono ? <rect width={W} height={H} fill={`url(#semitono-${semilla})`} style={{ mixBlendMode: "multiply" }} /> : null}
+      </svg>
+    </AbsoluteFill>
   );
 };

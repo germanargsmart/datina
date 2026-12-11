@@ -11,6 +11,7 @@ import datos from "../../datos/salarios.json";
 import { Cuadricula, Papel } from "../../estilo/papel";
 import { DATINA, FirmaDatina, pesos } from "../../estilo/datina";
 import { veces } from "../../estilo/textos";
+import { cajaFuente } from "../../estilo/zonas";
 
 const playfair = cargarPlayfair("italic", { weights: ["700", "800"], subsets: ["latin"] }).fontFamily;
 const anton = cargarAnton("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
@@ -142,9 +143,7 @@ export const BocetoSalarios40: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: 0.05 * W,
-          right: 0.05 * W,
-          bottom: 0.025 * H,
+          ...cajaFuente(W, H),
           fontFamily: courier,
           fontSize: 0.021 * L,
           color: "#6b675c",

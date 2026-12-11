@@ -10,6 +10,8 @@ import datos from "../../datos/natalidad.json";
 import { Cuadricula, Papel } from "../../estilo/papel";
 import { DATINA } from "../../estilo/datina";
 import { FirmaDatina } from "../../estilo/datina";
+import { n0, pct as pctSitio, variacion } from "../../estilo/textos";
+import { cajaFuente } from "../../estilo/zonas";
 
 const playfair = cargarPlayfair("italic", { weights: ["800"], subsets: ["latin"] }).fontFamily;
 const anton = cargarAnton("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
@@ -18,9 +20,7 @@ const courier = cargarCourier("normal", { weights: ["400", "700"], subsets: ["la
 const TINTA = "#211d19";
 export const POR_FIGURA = 10000;
 
-const f1 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const pct = (v: number) => `${f1.format(Math.round(Math.abs(v) * 10) / 10).replace(/,0$/, "")}%`;
-const n0 = (v: number) => new Intl.NumberFormat("es-AR").format(v);
+const pct = (v: number) => pctSitio(Math.abs(v));
 
 // Figura de un chico: cabeza y cuerpo redondeado, en una caja de 100 x 150.
 const Figura: React.FC<{ tam: number; llena: boolean; color: string; semilla: number }> = ({ tam, llena, color, semilla }) => {
@@ -116,7 +116,7 @@ export const BocetoNatalidad40: React.FC = () => {
           boxShadow: `0 ${0.006 * L}px ${0.01 * L}px rgba(0,0,0,0.25)`,
         }}
       >
-        −{pct(datos.caida)}
+        {variacion(datos.caida)}
       </div>
 
       <div
@@ -132,7 +132,7 @@ export const BocetoNatalidad40: React.FC = () => {
         Cada figura: {n0(POR_FIGURA)} nacimientos
       </div>
 
-      <div style={{ position: "absolute", left: 0.05 * W, right: 0.05 * W, bottom: 0.025 * H, fontFamily: courier, fontSize: 0.021 * L, color: "#6b675c" }}>
+      <div style={{ position: "absolute", ...cajaFuente(W, H), fontFamily: courier, fontSize: 0.021 * L, color: "#6b675c" }}>
         Fuente: {datos.fuente}. Nacidos vivos registrados, {datos.anioPico} y {datos.anioUlt}.
       </div>
       <FirmaDatina />

@@ -83,10 +83,22 @@ Nunca `Math.random()`. Usar `random(semilla)` de `remotion`, que da siempre el m
 
 ## Texturas y efectos
 
-- `npx remotion add @remotion/effects` instala los efectos (`paper()`, `noise()`, `halftone()`, `gridlines()`, `roughenEdges()`, `tear()`, `grayscale()`, `duotone()`...). Se aplican con la propiedad `effects` de `<CanvasImage>`, `<Solid>` o `<HtmlInCanvas>` (para un grupo).
-- Los efectos usan WebGL. Para exportar hay que agregar en `remotion.config.ts`: `Config.setChromiumOpenGlRenderer('angle');`
-- Filtros SVG (`feTurbulence`, `feDisplacementMap`, `feComponentTransfer`) para lo que necesita forma exacta: el entintado de D, la cuadrícula gastada, los bordes rasgados.
-- Resaltado detrás de texto: `@remotion/rough-notation` (`<Highlight>`) sirve para la barra de marcador. Para los óvalos y círculos de C y E, mejor paths propios: rough-notation da un trazo más "boceto" que el de las referencias.
+Desde el 11 de diciembre de 2026 (motor v2, `prompts/motor-v2.md`) se usan **filtros SVG y roughjs**, no `@remotion/effects` ni `@remotion/rough-notation`, que no están instalados: los efectos piden WebGL (`Config.setChromiumOpenGlRenderer('angle')`) y rough-notation da un trazo más "boceto" que el de las referencias.
+
+- Filtros SVG (`feTurbulence`, `feDisplacementMap`, `feComponentTransfer`) para el papel, el entintado de D, la cuadrícula gastada y los bordes rasgados.
+- `<TexturaPapelViva />` (`src/estilo/papel.tsx`): grano que cambia de semilla con `hervido(frame, 3)` (10 veces por segundo) y semitono opcional. Duplica el tiempo de exportación (60 cuadros: 50 s contra 25 s con un proceso): ponerla solo donde se note.
+- `<TrazoMarcador />` (`src/estilo/trazos.tsx`): subrayado, recuadro, tachado y círculo con roughjs, siempre con semilla (sin ella usa `Math.random`), dibujados con `evolvePath` de `@remotion/paths`. El marcador en sol va **debajo** del texto en tinta: el sol como color de letra sobre el papel da 1,7 a 1.
+- `<RecorteArchivo />` (`src/estilo/archivo.tsx`): imagen de archivo a tinta o duotono celeste o sol, con borde rasgado, sombra, rotación fija y crédito. Solo imágenes de `src/estilo/licencias.ts`, de donde `node scripts/escribir-licencias.mjs` escribe `public/imagenes/LICENCIAS.md`.
+- Sombra y recorte en capas distintas: el `clip-path` corta también el `drop-shadow` de su misma capa.
+
+## Piezas del motor v2 (11 de diciembre de 2026)
+
+- `src/estilo/zonas.tsx`: zonas seguras de Reels, TikTok y Shorts en vertical (aproximadas), `contenidoSeguro()`, `cajaFuente()`, las guías (`mostrarGuias`, que acepta toda composición registrada con `conGuias()` en `Root.tsx`) y la opción `zonaSegura` de `FirmaDatina` y `cajaFuente()`. Va apagada en los videos hechos antes de esa fecha: sus escenas usan el cuadro entero y la fuente subida los pisaría.
+- `src/estilo/camara.tsx`: `<CamaraEditorial>` con acercamiento por escena (el de Natalidad40), por ritmo (el de `01-base.md`) o quieta, foco a un punto y vaivén.
+- `src/estilo/transiciones.tsx`: la hoja de papel rasgado que entra desde la derecha.
+- `src/estilo/textos.ts`: todas las cifras, con `variacion()` para el signo ("−46,8%"). Prueba: `node scripts/prueba-textos.mjs`.
+- Composición `PruebaPiezasV2` (Pruebas de estilo): todas juntas, para mirarlas en el Studio.
+- Exportar cuadros sueltos de un video con sonido pide `--muted`: con sonido, Remotion 4.0.549 da un error al escribir el audio.
 
 ## Tipografías
 

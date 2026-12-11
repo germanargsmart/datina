@@ -14,6 +14,21 @@ import {
   DURACION_ACTO_JURISDICCIONES,
   DURACION_ACTO_TIEMPO,
 } from "./videos/salarios/historia/ActosPapel";
+import { conGuias } from "./estilo/zonas";
+import { DURACION_PIEZAS_V2, PiezasV2 } from "./videos/prueba-piezas/PiezasV2";
+
+// Cada composición acepta la prop opcional mostrarGuias, que dibuja las zonas seguras (src/estilo/zonas.tsx)
+const ActoJurisdiccionesG = conGuias(ActoJurisdicciones);
+const ActoMapaG = conGuias(ActoMapa);
+const ActoTiempoG = conGuias(ActoTiempo);
+const BocetoNatalidad40G = conGuias(BocetoNatalidad40);
+const BocetoSalarios40G = conGuias(BocetoSalarios40);
+const GraficoPapelG = conGuias(GraficoPapel);
+const PiezasV2G = conGuias(PiezasV2);
+const Natalidad40G = conGuias(Natalidad40);
+const SalariosHistoriaG = conGuias(SalariosHistoria);
+const SalariosMapaG = conGuias(SalariosMapa);
+const SalariosPapelG = conGuias(SalariosPapel);
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -22,27 +37,27 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="Salarios-historia">
         <Composition
           id="SalariosHistoria"
-          component={SalariosHistoria}
+          component={SalariosHistoriaG}
           durationInFrames={DURACION_SALARIOS_HISTORIA}
           fps={30}
           width={1080}
           height={1920}
         />
-        <Composition id="ActoMapa" component={ActoMapa} durationInFrames={DURACION_ACTO_MAPA} fps={30} width={1080} height={1920} />
+        <Composition id="ActoMapa" component={ActoMapaG} durationInFrames={DURACION_ACTO_MAPA} fps={30} width={1080} height={1920} />
         <Composition
           id="ActoJurisdicciones"
-          component={ActoJurisdicciones}
+          component={ActoJurisdiccionesG}
           durationInFrames={DURACION_ACTO_JURISDICCIONES}
           fps={30}
           width={1080}
           height={1920}
         />
-        <Composition id="ActoTiempo" component={ActoTiempo} durationInFrames={DURACION_ACTO_TIEMPO} fps={30} width={1080} height={1920} />
+        <Composition id="ActoTiempo" component={ActoTiempoG} durationInFrames={DURACION_ACTO_TIEMPO} fps={30} width={1080} height={1920} />
       </Folder>
       <Folder name="Salarios">
         <Composition
           id="SalariosPapel"
-          component={SalariosPapel}
+          component={SalariosPapelG}
           durationInFrames={DURACION_SALARIOS_PAPEL}
           fps={30}
           width={1920}
@@ -50,7 +65,7 @@ export const RemotionRoot: React.FC = () => {
         />
         <Composition
           id="SalariosMapa"
-          component={SalariosMapa}
+          component={SalariosMapaG}
           durationInFrames={DURACION_SALARIOS_MAPA}
           fps={30}
           width={1920}
@@ -59,19 +74,21 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="Natalidad-40s">
         {/* La versión que se publica, con la voz sintética alpa-es masculina (elegida por el autor el 11/12/2026) */}
-        <Composition id="Natalidad40" component={Natalidad40} defaultProps={{ voz: "alpaMasculina" }} durationInFrames={duracionNatalidad("alpaMasculina")} fps={30} width={1080} height={1920} />
+        <Composition id="Natalidad40" component={Natalidad40G} defaultProps={{ voz: "alpaMasculina" }} durationInFrames={duracionNatalidad("alpaMasculina")} fps={30} width={1080} height={1920} />
         {/* La misma con la voz grabada por el autor, para comparar */}
-        <Composition id="Natalidad40Autor" component={Natalidad40} defaultProps={{ voz: "autor" }} durationInFrames={duracionNatalidad("autor")} fps={30} width={1080} height={1920} />
-        <Still id="BocetoNatalidad40" component={BocetoNatalidad40} width={1080} height={1920} />
+        <Composition id="Natalidad40Autor" component={Natalidad40G} defaultProps={{ voz: "autor" }} durationInFrames={duracionNatalidad("autor")} fps={30} width={1080} height={1920} />
+        <Still id="BocetoNatalidad40" component={BocetoNatalidad40G} width={1080} height={1920} />
       </Folder>
       <Folder name="Salarios-40s">
-        <Still id="BocetoSalarios40Horizontal" component={BocetoSalarios40} width={1920} height={1080} />
-        <Still id="BocetoSalarios40Vertical" component={BocetoSalarios40} width={1080} height={1920} />
+        <Still id="BocetoSalarios40Horizontal" component={BocetoSalarios40G} width={1920} height={1080} />
+        <Still id="BocetoSalarios40Vertical" component={BocetoSalarios40G} width={1080} height={1920} />
       </Folder>
       <Folder name="Pruebas-de-estilo">
+        {/* Las piezas del motor v2 (prompts/motor-v2.md, prompt A) */}
+        <Composition id="PruebaPiezasV2" component={PiezasV2G} durationInFrames={DURACION_PIEZAS_V2} fps={30} width={1080} height={1920} defaultProps={{ textura: true }} />
         <Composition
           id="PruebaGraficoPapel"
-          component={GraficoPapel}
+          component={GraficoPapelG}
           durationInFrames={151}
           fps={30}
           width={1920}
