@@ -287,6 +287,14 @@ Es solo documentación: revisá el diff. Un commit. Resumen breve de los archivo
 - `RecorteArchivo` se probó con una imagen hecha en el momento y un registro temporal, que después se sacaron. Un id sin registro no compila. Una licencia NC no pasa los tipos ni `escribir-licencias.mjs`, que también frena si falta el archivo.
 - roughjs, con semilla 0, usa `Math.random`: `TrazoMarcador` la sube a 1 como mínimo. Dos exportaciones seguidas de `PruebaPiezasV2` dan iguales.
 
+## Lo que encontró el prompt B al ejecutarlo (11 de diciembre de 2026)
+
+- **Cadena de voz:** con ella las voces del autor y alpa pasan de −17,5 y −19,5 LUFS a −14,5, con los mismos tiempos (los `*-palabras-editadas.json` no cambian). En `VOCES` de Natalidad40 el volumen bajó para conservar el equilibrio con los efectos que aprobó el autor: autor 0,88 → 0,62 y alpa 1 → 0,56.
+- **Masterizado:** la segunda pasada de loudnorm con `linear=true` no sirve. Con la mezcla de Natalidad40 pasó sola al modo dinámico, que comprime toda la mezcla, porque subirla entera pasaba el pico. Con un tono a −41,8 LUFS hizo lo mismo aun con margen de sobra. `masterizar.mjs` sube o baja todo lo mismo y un limitador recorta solo los picos de más de −2 dB: la mezcla de Natalidad40 pasa de −17,9 a −14,2 LUFS, con el pico en −1,9 dB.
+- **Subtítulos:** las voces alpa y ElevenLabs, con las correcciones (OCEE, mares y el lema con mayúscula), coinciden palabra por palabra con el guion (`natalidad-voz.json`). La del autor dice otro texto ("Eso representa", "si los consideramos a todos", "casi el 70%"): los subtítulos muestran lo que dice. Sobre el video de hoy pisan los chicos y el mapa. Los tiene en cuenta el rediseño de Natalidad40 para la zona segura (sesión aparte). Hoja: `out/prueba-subs/hoja-subs.png` (fuera de git).
+- **Música:** la búsqueda (Wikimedia Commons, Musopen, Internet Archive, Free Music Archive, ccMixter, IMSLP) encontró solo tangos de la guardia vieja grabados entre 1907 y 1917, en dominio público en la Argentina y en los EE. UU. Nada de folklore ni grabaciones modernas con CC0 o CC BY. Son grabaciones acústicas con ruido y un 2x4 vivo. Ninguna se bajó: esperan el sí del autor.
+- **Otra sesión en la misma carpeta:** mientras corría el prompt B, otra sesión sumaba la voz de ElevenLabs en `Natalidad40.tsx` y `Root.tsx`, sin guardar. Para no mezclar cambios, los subtítulos y la música se conectan al video recién cuando esa sesión guarde los suyos.
+
 ## 6. Mejoras opcionales (fuera de los prompts)
 
 - Que la inspección marque sola lo que cae en zona prohibida, comparando cajas de elementos con nombre.
