@@ -13,7 +13,7 @@ import vozAlpaM from "../../datos/natalidad-40s-alpa-masculina-palabras-editadas
 import { Cuadricula, Papel } from "../../estilo/papel";
 import { CierreSol, DATINA, DURACION_CIERRE_SOL, FirmaDatina } from "../../estilo/datina";
 import { enPoses } from "../../estilo/reloj";
-import { cajaFuente } from "../../estilo/zonas";
+import { cajaFuente, contenidoSeguro } from "../../estilo/zonas";
 import { CamaraEditorial } from "../../estilo/camara";
 import { HojaQueEntra } from "../../estilo/transiciones";
 import { duracionVoz, FPS, hacerCue, type VozEditada } from "./tiempos";
@@ -163,7 +163,23 @@ type Tiempos = Armado["C"];
 const ARMADOS = Object.fromEntries(Object.keys(VOCES).map((v) => [v, armar(v)])) as Record<string, Armado>;
 export const duracionNatalidad = (voz: string) => ARMADOS[voz].duracion;
 
-type Escena = React.FC<{ f: number; W: number; H: number; L: number; C: Tiempos }>;
+// La zona de cada escena (decisión del autor del 11 de diciembre de 2026): la zona segura de zonas.tsx, debajo de la
+// firma y encima de la fuente, achicada para que el acercamiento de la cámara (desde el centro del cuadro) no la saque
+// de la zona segura al final de la escena. Todo lo de las escenas se ubica con ella, no con fracciones del cuadro.
+const ACERCAMIENTO = 0.03;
+type Zona = { x: number; y: number; derecha: number; abajo: number; ancho: number; alto: number };
+const zonaEscena = (W: number, H: number, L: number): Zona => {
+  const z = contenidoSeguro(W, H);
+  const adentro = (v: number, centro: number) => centro + (v - centro) / (1 + ACERCAMIENTO);
+  const x = adentro(z.x, W / 2);
+  // a la derecha, un margen más: ahí están los botones de cada red, y algunas guías piden hasta 230 px
+  const derecha = adentro(z.x + z.width, W / 2) - 0.015 * W;
+  const y = adentro(z.y + 0.105 * L, H / 2); // debajo de la firma (su sol mide 0,085 L)
+  const abajo = adentro(z.yFuente - 0.06 * L, H / 2); // encima de la fuente, que ocupa dos líneas
+  return { x, y, derecha, abajo, ancho: derecha - x, alto: abajo - y };
+};
+
+type Escena = React.FC<{ f: number; W: number; H: number; L: number; C: Tiempos; Z: Zona }>;
 
 // Rótulo a máquina
 const Maquina: React.FC<{ texto: string; f: number; desde: number; ritmo?: number; color?: string; tam: number; style?: React.CSSProperties }> = ({
@@ -223,11 +239,11 @@ const Figuras: React.FC<{
 );
 
 // 1. La pregunta y "cada vez menos"
-const EscenaPregunta: Escena = ({ f, W, H, L, C }) => {
+const EscenaPregunta: Escena = ({ f, W, H, L, C, Z }) => {
   const k = interpolate(f, [C.menos, C.menos + 6], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
   return (
     <>
-      <Titular L={L} W={W} H={H} top={0.27 * H} tam={0.115}>
+      <Titular L={L} x={Z.x} ancho={Z.ancho} top={0.27 * H} tam={0.095}>
         <Palabra f={f} desde={C.cuantos} L={L}>
           ¿Cuántos
         </Palabra>{" "}
@@ -243,22 +259,22 @@ const EscenaPregunta: Escena = ({ f, W, H, L, C }) => {
           </Marcado>
         </Palabra>
       </Titular>
-      <Maquina texto="En la Argentina," f={f} desde={C.argentina} tam={0.045 * L} color={TINTA} style={{ left: 0.1 * W, top: 0.56 * H }} />
+      <Maquina texto="En la Argentina," f={f} desde={C.argentina} tam={0.045 * L} color={TINTA} style={{ left: Z.x + 0.03 * W, top: 0.53 * H }} />
       {f >= C.menos ? (
         <Tira
-          w={0.84 * W}
-          h={0.13 * H}
+          w={Z.ancho}
+          h={0.12 * H}
           L={L}
           color="#fffdf5"
           semilla="menos"
           style={{
-            left: 0.08 * W,
-            top: 0.6 * H - (1 - k) * 0.25 * H,
+            left: Z.x,
+            top: 0.57 * H - (1 - k) * 0.25 * H,
             rotate: `${-4 - (1 - k) * 12}deg`,
             opacity: Math.min(1, k * 3),
           }}
         >
-          <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: ANTON, fontSize: 0.13 * L, color: TINTA }}>
+          <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: ANTON, fontSize: 0.11 * L, color: TINTA }}>
             CADA VEZ&nbsp;<span style={{ color: DATINA.celesteFuerte }}>MENOS</span>
           </div>
         </Tira>
@@ -268,21 +284,23 @@ const EscenaPregunta: Escena = ({ f, W, H, L, C }) => {
 };
 
 // 2. Los chicos: 2014 y 2024, y la baja
-const EscenaFiguras: Escena = ({ f, W, H, L, C }) => {
+const EscenaFiguras: Escena = ({ f, W, H, L, C, Z }) => {
   const total = Math.ceil(datos.pico / POR_FIGURA);
   const valor = interpolate(f, [C.n413, C.n413 + 20], [datos.pico / POR_FIGURA, datos.nUlt / POR_FIGURA], {
     ...clamp,
     easing: Easing.inOut(Easing.cubic),
   });
-  const columnas = 10;
-  const tam = 0.064 * W;
-  const pasoX = 0.086 * W;
-  const pasoY = tam * 1.5 + 0.02 * W;
-  const x0 = (W - pasoX * (columnas - 1) - tam) / 2;
+  // 13 columnas de 6 filas: los 78 chicos de 2014 entran justo en la zona, debajo del titular
+  const columnas = 13;
+  const tam = 0.05 * W;
+  const pasoX = (Z.ancho - tam) / (columnas - 1);
+  const pasoY = tam * 1.5 + 0.015 * W;
+  const x0 = Z.x;
+  const y0 = Z.abajo - (Math.ceil(total / columnas) - 1) * pasoY - tam * 1.5;
   return (
     <>
       {f >= C.eso ? (
-        <Titular L={L} W={W} H={H} top={0.075 * H} tam={0.07}>
+        <Titular L={L} x={Z.x} ancho={Z.ancho} top={Z.y} tam={0.062}>
           <Palabra f={f} desde={C.eso} L={L}>
             En {datos.anioUlt - datos.anioPico} años,
           </Palabra>{" "}
@@ -299,22 +317,19 @@ const EscenaFiguras: Escena = ({ f, W, H, L, C }) => {
           </Palabra>
         </Titular>
       ) : (
-        <div style={{ position: "absolute", top: 0.14 * H, left: 0.07 * W }}>
+        <div style={{ position: "absolute", top: Z.y, left: Z.x }}>
           <Palabra f={f} desde={C.en2014} L={L}>
-            <span style={{ fontFamily: ANTON, fontSize: 0.085 * L, color: TINTA }}>NACIMIENTOS REGISTRADOS</span>
+            <span style={{ fontFamily: ANTON, fontSize: 0.072 * L, color: TINTA }}>NACIMIENTOS REGISTRADOS</span>
           </Palabra>
         </div>
       )}
-      <Maquina texto={T.antes} f={f} desde={C.a2014} tam={0.045 * L} style={{ left: x0, top: 0.3 * H }} />
-      <Maquina texto={T.ahora} f={f} desde={C.a2024} tam={0.045 * L} color={NARANJA_TEXTO} style={{ right: x0, top: 0.3 * H }} />
-      <div style={{ position: "absolute", left: x0, top: 0.345 * H, fontFamily: COURIER, fontSize: 0.03 * L, color: GRIS, opacity: llegada(f, C.n777, 4) }}>
+      <Maquina texto={T.antes} f={f} desde={C.a2014} tam={0.042 * L} style={{ left: x0, top: y0 - 0.06 * H }} />
+      <Maquina texto={T.ahora} f={f} desde={C.a2024} tam={0.042 * L} color={NARANJA_TEXTO} style={{ right: W - Z.derecha, top: y0 - 0.06 * H }} />
+      <div style={{ position: "absolute", left: x0, top: y0 - 0.03 * H, fontFamily: COURIER, fontSize: 0.03 * L, color: GRIS, opacity: llegada(f, C.n777, 4) }}>
         Cada chico: {n0(POR_FIGURA)} nacimientos
       </div>
-      <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={0.39 * H} entra={C.n777} H={H} />
-      <Sello f={f} desde={C.p468} L={L} texto={variacion(datos.caida)} tam={0.15} style={{ right: 0.08 * W, top: 0.74 * H }} />
-      <Fuente W={W} H={H} L={L}>
-        Fuente: {datos.fuente}. Nacidos vivos registrados en la Argentina.
-      </Fuente>
+      <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={y0} entra={C.n777} H={H} />
+      <Sello f={f} desde={C.p468} L={L} texto={variacion(datos.caida)} tam={0.13} style={{ right: W - Z.derecha + 0.025 * W, top: Z.abajo - 0.1 * H }} />
     </>
   );
 };
@@ -326,13 +341,18 @@ const TASAS = [6, 8, 10, 12, 15, 18, 21, 24];
 const COLORES = ["#f4f8fc", "#d3e6f6", "#a3c9ec", DATINA.celeste, "#4b8fcb", DATINA.celesteFuerte, "#1d5891", "#0f3459"];
 const colorTasa = (t: number) => interpolateColors(t, TASAS, COLORES);
 
-const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
+const EscenaMapa: Escena = ({ f, W, H, L, C, Z }) => {
+  // el mapa a la izquierda, debajo del titular; a la derecha, la referencia arriba y Tierra del Fuego abajo
+  const mapaArriba = Z.y + 0.165 * H;
+  const derechaX = Z.x + 0.52 * Z.ancho;
+  const selloArriba = Z.abajo - 0.072 * H;
+  const tarjetaArriba = selloArriba - 0.13 * H;
   const proyeccion = geoTransverseMercator()
     .rotate([65, 0])
     .fitExtent(
       [
-        [0.05 * W, 0.3 * H],
-        [0.55 * W, 0.93 * H],
+        [Z.x, mapaArriba],
+        [derechaX, Z.abajo],
       ],
       geo,
     );
@@ -379,7 +399,7 @@ const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
   const referencia = llegada(f, C.habitantes, 5);
   return (
     <>
-      <Titular L={L} W={W} H={H} top={0.1 * H} tam={0.078}>
+      <Titular L={L} x={Z.x} ancho={Z.ancho} top={Z.y} tam={0.068}>
         <Palabra f={f} desde={C.natalidad} L={L}>
           La natalidad
         </Palabra>{" "}
@@ -392,14 +412,14 @@ const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
           </Marcado>
         </Palabra>
       </Titular>
-      <Maquina texto={T.unidad} f={f} desde={C.habitantes} ritmo={1.6} tam={0.03 * L} style={{ left: 0.07 * W, top: 0.255 * H }} />
+      <Maquina texto={T.unidad} f={f} desde={C.habitantes} ritmo={1.6} tam={0.03 * L} style={{ left: Z.x, top: Z.y + 0.135 * H }} />
       <svg width={W} height={H} style={{ position: "absolute" }}>
         <defs>
           <filter id="sombra-mapa" x="-10%" y="-10%" width="120%" height="120%">
             <feDropShadow dx="0" dy={0.005 * L} stdDeviation={0.004 * L} floodOpacity="0.25" />
           </filter>
           <clipPath id="zona-mapa">
-            <rect x="0" y={0.285 * H} width={W} height={0.68 * H} />
+            <rect x={Z.x} y={mapaArriba - 0.006 * H} width={Z.ancho} height={Z.abajo + 0.005 * H - (mapaArriba - 0.006 * H)} />
           </clipPath>
         </defs>
         <g clipPath="url(#zona-mapa)">
@@ -434,8 +454,8 @@ const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
           <line
             x1={tx + 0.04 * W}
             y1={ty - 0.01 * H}
-            x2={interpolate(tarjeta, [0, 1], [tx + 0.04 * W, 0.56 * W], clamp)}
-            y2={interpolate(tarjeta, [0, 1], [ty - 0.01 * H, 0.76 * H], clamp)}
+            x2={interpolate(tarjeta, [0, 1], [tx + 0.04 * W, derechaX], clamp)}
+            y2={interpolate(tarjeta, [0, 1], [ty - 0.01 * H, tarjetaArriba + 0.08 * H], clamp)}
             stroke={TINTA}
             strokeWidth={0.003 * L}
             strokeDasharray={`${0.01 * L} ${0.007 * L}`}
@@ -443,8 +463,8 @@ const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
         ) : null}
       </svg>
       {/* referencia: la escala de la natalidad y el año que se ve */}
-      <div style={{ position: "absolute", left: 0.6 * W, top: 0.31 * H, width: 0.34 * W, opacity: referencia, translate: `0px ${(1 - referencia) * 0.02 * H}px` }}>
-        <div style={{ fontFamily: ANTON, fontSize: 0.11 * L, lineHeight: 1, color: TINTA, scale: `1 ${vuelta}` }}>{anio}</div>
+      <div style={{ position: "absolute", left: Z.x + 0.56 * Z.ancho, top: mapaArriba + 0.005 * H, width: Z.ancho * 0.44 - 0.02 * W, opacity: referencia, translate: `0px ${(1 - referencia) * 0.02 * H}px` }}>
+        <div style={{ fontFamily: ANTON, fontSize: 0.09 * L, lineHeight: 1, color: TINTA, scale: `1 ${vuelta}` }}>{anio}</div>
         <div
           style={{
             height: 0.028 * L,
@@ -464,29 +484,26 @@ const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
       </div>
       {f >= C.p663 ? (
         <Tira
-          w={0.4 * W}
-          h={0.16 * H}
+          w={Z.derecha - derechaX}
+          h={0.125 * H}
           L={L}
           color="#fffdf5"
           semilla="tdf"
-          style={{ left: 0.56 * W, top: 0.67 * H, rotate: `${2 + (1 - tarjeta) * 8}deg`, opacity: Math.min(1, tarjeta * 3), scale: String(0.7 + 0.3 * tarjeta) }}
+          style={{ left: derechaX, top: tarjetaArriba, rotate: `${2 + (1 - tarjeta) * 8}deg`, opacity: Math.min(1, tarjeta * 3), scale: String(0.7 + 0.3 * tarjeta) }}
         >
-          <div style={{ padding: `${0.03 * L}px ${0.035 * L}px`, color: TINTA }}>
-            <div style={{ fontFamily: ANTON, fontSize: 0.05 * L }}>{masBaja.nombre.toUpperCase()}</div>
-            <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.036 * L, marginTop: 0.01 * L }}>
+          <div style={{ padding: `${0.025 * L}px ${0.025 * L}px`, color: TINTA }}>
+            <div style={{ fontFamily: ANTON, fontSize: 0.04 * L }}>{masBaja.nombre.toUpperCase()}</div>
+            <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.034 * L, marginTop: 0.008 * L }}>
               {aMaquina(`${datos.anioPico}: ${n1(masBaja.ini)}`, f, C.p663 + 2, 1.2)}
             </div>
-            <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.036 * L, color: DATINA.celesteFuerte }}>
+            <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.034 * L, color: DATINA.celesteFuerte }}>
               {aMaquina(`${datos.anioUlt}: ${n1(masBaja.fin)}`, f, C.p663 + 10, 1.2)}
             </div>
-            <div style={{ fontFamily: COURIER, fontSize: 0.026 * L, color: GRIS, marginTop: 0.006 * L }}>cada 1.000 habitantes</div>
+            <div style={{ fontFamily: COURIER, fontSize: 0.022 * L, color: GRIS, marginTop: 0.006 * L }}>cada 1.000 habitantes</div>
           </div>
         </Tira>
       ) : null}
-      <Sello f={f} desde={C.p663 + 6} L={L} texto={variacion(masBaja.variacion)} tam={0.11} style={{ left: 0.54 * W, top: 0.84 * H }} />
-      <Fuente W={W} H={H} L={L}>
-        Fuente: {datos.natalidadFuente}. Tasa de natalidad de cada jurisdicción, {datos.anioPico} y {datos.anioUlt}.
-      </Fuente>
+      <Sello f={f} desde={C.p663 + 6} L={L} texto={variacion(masBaja.variacion)} tam={0.09} style={{ left: derechaX - 0.01 * W, top: selloArriba }} />
     </>
   );
 };
@@ -509,11 +526,11 @@ const enAnio = (clave: "ar" | "ocde", anio: number) => {
   return SERIE[i][clave] + (SERIE[i + 1][clave] - SERIE[i][clave]) * t;
 };
 
-const EscenaOcde: Escena = ({ f, W, H, L, C }) => {
-  const x0 = 0.15 * W;
-  const x1 = 0.66 * W;
-  const yArriba = 0.36 * H;
-  const yAbajo = 0.8 * H;
+const EscenaOcde: Escena = ({ f, W, H, L, C, Z }) => {
+  const x0 = Z.x + 0.07 * W;
+  const x1 = Z.derecha - 0.29 * W; // a la derecha, los nombres de las líneas
+  const yArriba = Z.y + 0.19 * H;
+  const yAbajo = Z.abajo - 0.035 * H; // debajo, los años
   const [min, max] = [40, 105];
   const x = (anio: number) => x0 + ((anio - datos.anioPico) / (datos.anioUlt - datos.anioPico)) * (x1 - x0);
   const y = (v: number) => yAbajo - ((v - min) / (max - min)) * (yAbajo - yArriba);
@@ -557,7 +574,7 @@ const EscenaOcde: Escena = ({ f, W, H, L, C }) => {
   const zona = [...SERIE.map((s) => `${x(s.anio)},${y(s.ocde)}`), ...[...SERIE].reverse().map((s) => `${x(s.anio)},${y(s.ar)}`)].join(" ");
   return (
     <>
-      <Titular L={L} W={W} H={H} top={0.1 * H} tam={0.078}>
+      <Titular L={L} x={Z.x} ancho={Z.ancho} top={Z.y} tam={0.068}>
         <Palabra f={f} desde={C.ocdeEn} L={L}>
           En los 38 países
         </Palabra>{" "}
@@ -573,7 +590,7 @@ const EscenaOcde: Escena = ({ f, W, H, L, C }) => {
           </Marcado>
         </Palabra>
       </Titular>
-      <div style={{ position: "absolute", left: 0.07 * W, top: 0.29 * H, fontFamily: COURIER, fontWeight: 700, fontSize: 0.03 * L, color: GRIS }}>
+      <div style={{ position: "absolute", left: Z.x, top: Z.y + 0.14 * H, fontFamily: COURIER, fontWeight: 700, fontSize: 0.03 * L, color: GRIS }}>
         Nacimientos, {datos.anioPico} = 100
       </div>
       <svg width={W} height={H} style={{ position: "absolute" }}>
@@ -594,29 +611,27 @@ const EscenaOcde: Escena = ({ f, W, H, L, C }) => {
       </svg>
       {linea("ar", kAr, DATINA.celesteFuerte, "ARGENTINA", C.ocdeEn)}
       {linea("ocde", kOc, OCDE, "OCDE", C.ocde)}
-      <Sello f={f} desde={C.p157} L={L} texto={variacion(datos.ocdeCaida)} color={OCDE} tinta="#ffffff" tam={0.12} style={{ left: 0.52 * W, top: y(ultimo.ocde) - 0.17 * H }} />
-      <Fuente W={W} H={H} L={L}>
-        Fuentes: {datos.fuente}, y Banco Mundial para los 38 países de la OCDE.
-      </Fuente>
+      <Sello f={f} desde={C.p157} L={L} texto={variacion(datos.ocdeCaida)} color={OCDE} tinta="#ffffff" tam={0.1} style={{ left: Z.derecha - 0.37 * W, top: y(ultimo.ocde) - 0.11 * H }} />
     </>
   );
 };
 
 // 5. Las madres menores de 20 años: los mismos chicos, más grandes
-const EscenaMadres: Escena = ({ f, W, H, L, C }) => {
+const EscenaMadres: Escena = ({ f, W, H, L, C, Z }) => {
   const total = Math.ceil(datos.adoPico / POR_FIGURA);
   const valor = interpolate(f, [C.p70, C.p70 + 20], [datos.adoPico / POR_FIGURA, datos.adoUlt / POR_FIGURA], {
     ...clamp,
     easing: Easing.inOut(Easing.cubic),
   });
   const columnas = 4;
-  const tam = 0.12 * W;
-  const pasoX = 0.2 * W;
-  const pasoY = tam * 1.5 + 0.04 * W;
-  const x0 = (W - pasoX * (columnas - 1) - tam) / 2;
+  const tam = 0.095 * W;
+  const pasoX = (Z.ancho - tam) / (columnas - 1);
+  const pasoY = tam * 1.5 + 0.012 * W;
+  const x0 = Z.x;
+  const y0 = Z.abajo - (Math.ceil(total / columnas) - 1) * pasoY - tam * 1.5;
   return (
     <>
-      <Titular L={L} W={W} H={H} top={0.1 * H} tam={0.072}>
+      <Titular L={L} x={Z.x} ancho={Z.ancho} top={Z.y} tam={0.058}>
         <Palabra f={f} desde={C.y} L={L}>
           Los nacimientos
         </Palabra>{" "}
@@ -635,21 +650,26 @@ const EscenaMadres: Escena = ({ f, W, H, L, C }) => {
           </Marcado>
         </Palabra>
       </Titular>
-      <Maquina texto={T.adoAntes} f={f} desde={C.madres + 4} tam={0.045 * L} style={{ left: x0, top: 0.33 * H }} />
-      <Maquina texto={T.adoAhora} f={f} desde={C.p70} tam={0.045 * L} color={NARANJA_TEXTO} style={{ right: x0, top: 0.33 * H }} />
-      <div style={{ position: "absolute", left: x0, top: 0.375 * H, fontFamily: COURIER, fontSize: 0.03 * L, color: GRIS, opacity: llegada(f, C.madres, 4) }}>
+      <Maquina texto={T.adoAntes} f={f} desde={C.madres + 4} tam={0.042 * L} style={{ left: x0, top: y0 - 0.06 * H }} />
+      <Maquina texto={T.adoAhora} f={f} desde={C.p70} tam={0.042 * L} color={NARANJA_TEXTO} style={{ right: W - Z.derecha, top: y0 - 0.06 * H }} />
+      <div style={{ position: "absolute", left: x0, top: y0 - 0.03 * H, fontFamily: COURIER, fontSize: 0.03 * L, color: GRIS, opacity: llegada(f, C.madres, 4) }}>
         Cada chico: {n0(POR_FIGURA)} nacimientos
       </div>
-      <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={0.42 * H} entra={C.madres} H={H} />
-      <Sello f={f} desde={C.p70 + 10} L={L} texto={variacion(datos.adoCaida)} tam={0.15} style={{ right: 0.08 * W, top: 0.8 * H }} />
-      <Fuente W={W} H={H} L={L}>
-        Fuente: {datos.fuente}. Nacidos vivos registrados de madres de menos de 20 años.
-      </Fuente>
+      <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={y0} entra={C.madres} H={H} />
+      <Sello f={f} desde={C.p70 + 10} L={L} texto={variacion(datos.adoCaida)} tam={0.13} style={{ right: W - Z.derecha + 0.025 * W, top: Z.abajo - 0.1 * H }} />
     </>
   );
 };
 
 const LISTA: Escena[] = [EscenaPregunta, EscenaFiguras, EscenaMapa, EscenaOcde, EscenaMadres];
+// La fuente de cada escena va fuera de la cámara, quieta, terminando en yFuente de zonas.tsx
+const FUENTES: (string | null)[] = [
+  null,
+  `Fuente: ${datos.fuente}. Nacidos vivos registrados en la Argentina.`,
+  `Fuente: ${datos.natalidadFuente}. Tasa de natalidad de cada jurisdicción, ${datos.anioPico} y ${datos.anioUlt}.`,
+  `Fuentes: ${datos.fuente}, y Banco Mundial para los 38 países de la OCDE.`,
+  `Fuente: ${datos.fuente}. Nacidos vivos registrados de madres de menos de 20 años.`,
+];
 
 // Una hoja de papel con su escena. Dentro de su escena, la cámara se acerca apenas (3%), hasta que la tapa la hoja
 // siguiente. El papel queda quieto: solo se acerca la escena.
@@ -661,9 +681,14 @@ const Hoja: React.FC<{ n: number; f: number; W: number; H: number; L: number; ar
     <AbsoluteFill>
       <Papel />
       <Cuadricula W={W} H={H} />
-      <CamaraEditorial acercamiento={{ modo: "escena", desde, hasta: hasta + TRANSICION, acercamiento: 0.03 }}>
-        <Escena f={f} W={W} H={H} L={L} C={armado.C} />
+      <CamaraEditorial acercamiento={{ modo: "escena", desde, hasta: hasta + TRANSICION, acercamiento: ACERCAMIENTO }}>
+        <Escena f={f} W={W} H={H} L={L} C={armado.C} Z={zonaEscena(W, H, L)} />
       </CamaraEditorial>
+      {FUENTES[n] ? (
+        <Fuente W={W} H={H} L={L}>
+          {FUENTES[n]}
+        </Fuente>
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -686,14 +711,14 @@ export const Natalidad40: React.FC<{ voz: string }> = ({ voz }) => {
       <HojaQueEntra progreso={entra} anterior={<Hoja n={n - 1} f={f} W={W} H={H} L={L} armado={armado} />}>
         <Hoja n={n} f={f} W={W} H={H} L={L} armado={armado} />
       </HojaQueEntra>
-      <FirmaDatina />
+      <FirmaDatina zonaSegura />
       <Sequence from={C.datina} durationInFrames={durationInFrames - C.datina} layout="none">
         <AbsoluteFill>
-          <CierreSol velocidad={VELOCIDAD_CIERRE} />
+          <CierreSol velocidad={VELOCIDAD_CIERRE} alto={0.36} />
           <div
             style={{
               position: "absolute",
-              ...cajaFuente(W, H, { abajo: 0.035, lado: 0.06 }),
+              ...cajaFuente(W, H, { zonaSegura: true }),
               textAlign: "center",
               fontFamily: COURIER,
               fontSize: 0.02 * L,

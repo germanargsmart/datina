@@ -107,11 +107,14 @@ export const FirmaDatina: React.FC<{ color?: string; zonaSegura?: boolean }> = (
 // guiña un ojo y debajo sale el logo. Se pone ENCIMA de la última escena, que sigue debajo. Dura 150 cuadros a 30.
 export const DURACION_CIERRE_SOL = 150;
 // `velocidad` lo acelera sin cambiar las poses por segundo: a 1,5 dura 100 cuadros (el video de natalidad de 40 s).
-export const CierreSol: React.FC<{ fondo?: string; colorLogo?: string; colorTexto?: string; velocidad?: number }> = ({
+// `alto`: el centro del sol en fracción del alto. Sin él, 0,43 en vertical y 0,42 en horizontal, como siempre. Un video
+// vertical con zonas seguras lo sube para que el logo y la dirección queden encima de los créditos.
+export const CierreSol: React.FC<{ fondo?: string; colorLogo?: string; colorTexto?: string; velocidad?: number; alto?: number }> = ({
   fondo = DATINA.celeste,
   colorLogo = "#ffffff",
   colorTexto = "rgba(255,255,255,0.92)",
   velocidad = 1,
+  alto,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width: W, height: H } = useVideoConfig();
@@ -121,7 +124,7 @@ export const CierreSol: React.FC<{ fondo?: string; colorLogo?: string; colorText
   const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
   const cx = W / 2;
-  const cy = H * (H > W ? 0.43 : 0.42);
+  const cy = H * (alto ?? (H > W ? 0.43 : 0.42));
   const tamanoFinal = 0.62 * L; // lado del viewBox del sol al terminar
   const u = tamanoFinal / 200; // px por unidad del sol
   const lejos = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));

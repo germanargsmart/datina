@@ -198,9 +198,11 @@ export const Palabra: React.FC<{ f: number; desde: number; L: number; children: 
   );
 };
 
-export const Titular: React.FC<{ L: number; W: number; H: number; top: number; tam?: number; children: React.ReactNode }> = ({
+// Titular en la zona de la escena: de `x` a `x + ancho`, desde `top`.
+export const Titular: React.FC<{ L: number; x: number; ancho: number; top: number; tam?: number; children: React.ReactNode }> = ({
   L,
-  W,
+  x,
+  ancho,
   top,
   tam = 0.085,
   children,
@@ -209,8 +211,8 @@ export const Titular: React.FC<{ L: number; W: number; H: number; top: number; t
     style={{
       position: "absolute",
       top,
-      left: 0.07 * W,
-      width: 0.86 * W,
+      left: x,
+      width: ancho,
       fontFamily: PLAYFAIR,
       fontStyle: "italic",
       fontWeight: 800,
@@ -223,8 +225,9 @@ export const Titular: React.FC<{ L: number; W: number; H: number; top: number; t
   </div>
 );
 
+// La fuente de cada escena, dentro de la zona segura (termina en yFuente de zonas.tsx).
 export const Fuente: React.FC<{ W: number; H: number; L: number; children: React.ReactNode }> = ({ W, H, L, children }) => (
-  <div style={{ position: "absolute", ...cajaFuente(W, H), fontFamily: COURIER, fontSize: 0.021 * L, color: GRIS }}>
+  <div style={{ position: "absolute", ...cajaFuente(W, H, { zonaSegura: true }), fontFamily: COURIER, fontSize: 0.021 * L, color: GRIS }}>
     {children}
   </div>
 );
