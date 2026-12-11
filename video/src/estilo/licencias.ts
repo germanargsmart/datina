@@ -28,4 +28,6 @@ export const IMAGENES = {} satisfies Record<string, Imagen>;
 export type IdImagen = keyof typeof IMAGENES;
 
 // Crédito que va al pie del recorte (y en el cierre, si la licencia es CC BY).
-export const credito = (imagen: Imagen) => imagen.credito ?? `${imagen.que}. ${imagen.autor}, ${imagen.fecha}. ${imagen.licencia}.`;
+// La licencia con espacios duros, para que "CC0 1.0" no se parta en dos renglones.
+export const credito = (imagen: Imagen) =>
+  imagen.credito ?? `${imagen.que}. ${imagen.autor}, ${imagen.fecha}. ${imagen.licencia.replace(/ /g, "\u00a0")}.`;

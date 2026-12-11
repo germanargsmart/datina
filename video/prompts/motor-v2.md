@@ -7,7 +7,7 @@ Revisión de los cuatro prompts del motor Vox v2 contra lo que hay en `video/`. 
 Reemplazan la tabla de abajo donde no coinciden, y los prompts ya las incluyen:
 
 - **D1, música:** se saca la regla "sin música". El final del Himno queda al cierre. Se va a probar música de fondo argentina con licencia libre, para ver si mejora el video (prompt B, punto 4).
-- **D2, zonas:** bajar `FirmaDatina` (sigue arriba a la derecha) y subir la fuente, para que entren en la zona segura (prompt A, punto 2).
+- **D2, zonas:** bajar `FirmaDatina` (sigue arriba a la derecha) y subir la fuente, para que entren en la zona segura (prompt A, punto 2). Al ejecutar el prompt A se vio que en Natalidad40 la fuente subida pisa los gráficos: quedó como opción (`zonaSegura`), apagada en los videos que ya existen, hasta que el autor decida cómo rehacerlos (ver "Lo que encontró el prompt A").
 - **D3, archivo:** las imágenes de archivo quedan como opción de cada video (prompt A, punto 6).
 - **D4, subtítulos:** apagados de entrada (prompt B, punto 5).
 - **D5, chicos repetidos:** sin pregunta. Queda como excepción a propósito, porque ya estaba aprobado.
@@ -106,8 +106,10 @@ No cambies cómo se ven las composiciones que ya existen. Antes de tocar nada, e
    - <GuiaZonasSeguras visible /> con líneas punteadas sutiles, solo para el Studio y la inspección.
    - Decisión del autor (11/12/2026): FirmaDatina baja hasta entrar en la zona segura y sigue arriba a la
      derecha, con el mismo tamaño. En vertical, la fuente de cada escena sube hasta quedar encima de yFuente.
-     En horizontal, las dos quedan donde están. Este cambio es el único que sí se ve en los cuadros de antes
-     y después: compará que lo demás quede igual.
+     En horizontal, las dos quedan donde están.
+   - [Hecho así el 11/12/2026] Las dos van con la opción zonaSegura, apagada en los videos que ya existen:
+     en Natalidad40 la fuente subida pisaba los chicos y los gráficos. Los cuadros de antes y después dan
+     iguales. Encenderla en un video existente es rehacer sus escenas, una tarea aparte.
 
 3. Texturas que hierven, en papel.tsx (no en un archivo nuevo):
    - <TexturaPapelViva /> con grano SVG (feTurbulence) cuya semilla es hervido(frame, 3): cambia cada
@@ -254,7 +256,8 @@ prompts A, B y C.
      "Video con voz").
    - Subtítulos: subtitulos.tsx, con correcciones por voz, apagados de entrada (decisión del 11/12/2026).
    - Firma y fuente dentro de la zona segura en vertical (decisión del 11/12/2026: cambia el punto 4 de las
-     decisiones del 1 de diciembre).
+     decisiones del 1 de diciembre), con la opción zonaSegura: encendida en cada video nuevo y apagada en los
+     anteriores hasta rehacerlos. Escribí el estado en que quedó Natalidad40 según lo que decida el autor.
    - Imágenes de archivo como opción de cada video (decisión del 11/12/2026: cambia el "sin fotos" del punto
      2 de "Video con voz"), con licencias.ts. Pasalo también a 06-imagenes.md.
    - Ningún render final sin npm run inspeccionar <id> y la hoja de contacto mirada.
@@ -280,7 +283,9 @@ Es solo documentación: revisá el diff. Un commit. Resumen breve de los archivo
 - **Las zonas seguras piden rehacer cada video.** Con las guías encima, casi todas las escenas de Natalidad40 usan las franjas que tapan las redes: los chicos y los mapas llegan hasta abajo, los sellos van abajo a la derecha y algunos titulares tocan arriba. La fuente subida pisaba los chicos y los ejes del gráfico. Por eso la firma y la fuente en la zona segura son una opción (`zonaSegura`), apagada en los videos que ya existen, y adoptarla en uno es rehacer sus escenas. Hoja de contacto con las guías: `out/guias/hoja-n.png` (fuera de git).
 - Exportar cuadros sueltos con sonido falla en Remotion 4.0.549 (error al escribir el audio). Con `--muted` anda, y el video completo con sonido se exporta bien. El prompt C tiene que pasar `--muted`.
 - `<TexturaPapelViva />` duplica el tiempo de exportación.
-- Los 12 cuadros de control (4 de Natalidad40, 4 a mitad de sus transiciones, 3 de SalariosHistoria y 1 de SalariosPapel) salen idénticos píxel por píxel antes y después del prompt A.
+- Salen idénticos píxel por píxel antes y después del prompt A 20 cuadros de control: 4 de Natalidad40, 4 a mitad de sus transiciones, 3 de Natalidad40Autor, 3 de SalariosHistoria, 2 de ActoMapa con su fuente, 1 de SalariosPapel y los 3 bocetos.
+- `RecorteArchivo` se probó con una imagen hecha en el momento y un registro temporal, que después se sacaron. Un id sin registro no compila. Una licencia NC no pasa los tipos ni `escribir-licencias.mjs`, que también frena si falta el archivo.
+- roughjs, con semilla 0, usa `Math.random`: `TrazoMarcador` la sube a 1 como mínimo. Dos exportaciones seguidas de `PruebaPiezasV2` dan iguales.
 
 ## 6. Mejoras opcionales (fuera de los prompts)
 

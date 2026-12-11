@@ -57,7 +57,8 @@ export const TrazoMarcador: React.FC<{
   });
   const ancho_trazo = (marcador ? 0.045 : grosor) * L;
   const opciones = {
-    seed: semilla + (hierve ? hervido(frame, 3) : 0),
+    // con semilla 0 (o sin semilla) roughjs usa Math.random: siempre 1 o más
+    seed: Math.max(1, Math.round(semilla)) + (hierve ? hervido(frame, 3) : 0),
     roughness: marcador ? 0.6 : 1.3,
     bowing: 1.2,
     stroke: COLORES[color],
