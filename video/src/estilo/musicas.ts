@@ -17,6 +17,30 @@ export type Musica = {
   credito?: string; // lo que va en el cierre si la licencia pide nombrarla
 };
 
-export const MUSICAS = {} satisfies Record<string, Musica>;
+// Las dos primeras, aprobadas por el autor para probar el 11 de diciembre de 2026. Grabaciones acústicas de la guardia
+// vieja del tango: las únicas de música argentina que se encontraron con la obra y la grabación libres (motor-v2.md).
+// Ninguna licencia pide nombrarlas: el crédito va igual, como el del Himno.
+export const MUSICAS = {
+  adiosBuenosAires: {
+    archivo: "sonidos/musica-adios-buenos-aires.wav",
+    obra: "Adiós Buenos Aires, tango",
+    compositor: "Eduardo Arolas (murió en 1924)",
+    interprete: "Orquesta Típica Eduardo Arolas, Victor 72607, 1917",
+    licencia: "Dominio público",
+    origen: "https://commons.wikimedia.org/wiki/File:Arolas-AdiosBsAs-(1917).ogg",
+    bajado: "2026-12-11",
+    credito: "Música: Adiós Buenos Aires (Eduardo Arolas), por su orquesta, 1917. Dominio público.",
+  },
+  donJuan: {
+    archivo: "sonidos/musica-don-juan.wav",
+    obra: "Don Juan, tango",
+    compositor: "Ernesto Ponzio (murió en 1934)",
+    interprete: "Orquesta Típica Criolla de Vicente Greco, Columbia, 1910",
+    licencia: "Dominio público",
+    origen: "https://commons.wikimedia.org/wiki/File:Vicente_Greco%26OrqT%C3%ADpica-Don_Juan_(1910).ogg",
+    bajado: "2026-12-11",
+    credito: "Música: Don Juan (Ernesto Ponzio), por la Orquesta Típica Criolla de Vicente Greco, 1910. Dominio público.",
+  },
+} satisfies Record<string, Musica>;
 
 export type IdMusica = keyof typeof MUSICAS;

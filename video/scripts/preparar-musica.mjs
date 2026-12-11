@@ -2,8 +2,9 @@
 // Así el nivel de la música en el video (de 0,08 a 0,12 del de la voz, src/estilo/musica-curva.ts) suena igual con
 // cualquier pieza. El original no se toca.
 //
-// Uso, desde video/:  node scripts/preparar-musica.mjs <original> <nombre> [--desde 12.5] [--duracion 45]
-// Escribe public/sonidos/musica-<nombre>.wav (48 kHz, dos canales). Después, anotarla en src/estilo/musicas.ts y
+// Uso, desde video/:  node scripts/preparar-musica.mjs <original> <nombre> [--desde 12.5] [--duracion 45] [--limpiar]
+// --limpiar: para grabaciones viejas, saca el retumbe, los agudos de la púa y parte del ruido de fondo.
+// Escribe public/sonidos/musica-<nombre>.wav (48 kHz, un canal, como la voz). Después, anotarla en src/estilo/musicas.ts y
 // en public/sonidos/ORIGEN.md.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -25,7 +26,8 @@ const ffmpeg = (a) => {
   return r.stderr;
 };
 const recorte = ["-ss", String(desde), "-t", String(duracion), "-i", original];
-const fundidos = `afade=t=in:d=1,afade=t=out:st=${Math.max(0, duracion - 2)}:d=2`;
+const limpieza = args.includes("--limpiar") ? "highpass=f=90,lowpass=f=6500,afftdn=nf=-28," : "";
+const fundidos = `aformat=channel_layouts=mono,${limpieza}afade=t=in:d=1,afade=t=out:st=${Math.max(0, duracion - 2)}:d=2`;
 
 // Medir el tramo recortado y llevarlo a −14 LUFS subiendo o bajando todo lo mismo, con un limitador en −2 dB
 const medido = ffmpeg([...recorte, "-af", `${fundidos},loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json`, "-f", "null", "-"]);
@@ -34,7 +36,7 @@ const ganancia = -14 - Number(m.input_i);
 ffmpeg([
   "-y", ...recorte,
   "-af", `${fundidos},volume=${ganancia.toFixed(2)}dB,alimiter=limit=${Math.pow(10, -2 / 20).toFixed(4)}:level=false`,
-  "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", salida,
+  "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", salida,
 ]);
 const control = ffmpeg(["-i", salida, "-af", "ebur128", "-f", "null", "-"]);
 const I = /I:\s+(-?[\d.]+) LUFS/.exec(control.slice(control.lastIndexOf("Summary:")))[1];
