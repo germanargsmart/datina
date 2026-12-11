@@ -673,6 +673,44 @@ const FUENTES: (string | null)[] = [
 
 // Una hoja de papel con su escena. Dentro de su escena, la cámara se acerca apenas (3%), hasta que la tapa la hoja
 // siguiente. El papel queda quieto: solo se acerca la escena.
+// La franja de abajo, que tapa la app: un lápiz y un clip sobre el papel, que no importa si se tapan (elegidos por el
+// autor el 11 de diciembre de 2026). Cambian de lugar y de giro en cada hoja.
+const Lapiz: React.FC<{ largo: number }> = ({ largo }) => (
+  <svg width={largo} height={largo * 0.066} viewBox="0 0 700 46" style={{ overflow: "visible", filter: "drop-shadow(0 6px 5px rgba(0,0,0,0.25))" }}>
+    <rect x="0" y="0" width="64" height="46" rx="10" fill="#e59b9b" />
+    <rect x="56" y="0" width="54" height="46" fill="#b9b4a6" />
+    <line x1="70" y1="0" x2="70" y2="46" stroke="#8f8a7d" strokeWidth="3" />
+    <line x1="96" y1="0" x2="96" y2="46" stroke="#8f8a7d" strokeWidth="3" />
+    <rect x="110" y="0" width="480" height="46" fill={DATINA.sol} />
+    <rect x="110" y="0" width="480" height="13" fill="#f9cd55" />
+    <rect x="110" y="33" width="480" height="13" fill="#d99a00" />
+    <polygon points="590,0 690,23 590,46" fill="#e8c99b" />
+    <polygon points="658,15.5 700,23 658,30.5" fill={TINTA} />
+    <text x="140" y="31" fontFamily={COURIER} fontWeight={700} fontSize="20" fill={TINTA} opacity={0.7}>
+      DATINA HB
+    </text>
+  </svg>
+);
+const Clip: React.FC<{ alto: number }> = ({ alto }) => (
+  <svg width={alto * 0.4} height={alto} viewBox="0 0 40 100" style={{ overflow: "visible", filter: "drop-shadow(0 3px 3px rgba(0,0,0,0.2))" }}>
+    <path d="M30 30 V80 A12 12 0 0 1 6 80 V18 A8 8 0 0 1 22 18 V72" fill="none" stroke="#8f8a7d" strokeWidth="4" strokeLinecap="round" />
+  </svg>
+);
+const Mesa: React.FC<{ n: number; W: number; H: number; L: number }> = ({ n, W, H, L }) => {
+  const z = contenidoSeguro(W, H);
+  const giro = -10 + (14 * ((n * 37) % 10)) / 10;
+  return (
+    <>
+      <div style={{ position: "absolute", left: 0.12 * W + ((n * 53) % 7) * 0.01 * W, top: z.yFuente + 0.06 * H, rotate: `${giro}deg` }}>
+        <Lapiz largo={0.62 * W} />
+      </div>
+      <div style={{ position: "absolute", left: 0.8 * W - ((n * 29) % 5) * 0.01 * W, top: z.yFuente + 0.025 * H, rotate: `${12 - n * 5}deg` }}>
+        <Clip alto={0.11 * L} />
+      </div>
+    </>
+  );
+};
+
 const Hoja: React.FC<{ n: number; f: number; W: number; H: number; L: number; armado: Armado }> = ({ n, f, W, H, L, armado }) => {
   const Escena = LISTA[n];
   const desde = armado.escenas[n];
@@ -684,6 +722,7 @@ const Hoja: React.FC<{ n: number; f: number; W: number; H: number; L: number; ar
       <CamaraEditorial acercamiento={{ modo: "escena", desde, hasta: hasta + TRANSICION, acercamiento: ACERCAMIENTO }}>
         <Escena f={f} W={W} H={H} L={L} C={armado.C} Z={zonaEscena(W, H, L)} />
       </CamaraEditorial>
+      <Mesa n={n} W={W} H={H} L={L} />
       {FUENTES[n] ? (
         <Fuente W={W} H={H} L={L}>
           {FUENTES[n]}
