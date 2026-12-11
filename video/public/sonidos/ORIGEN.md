@@ -1,0 +1,4 @@
+# Origen de los sonidos
+
+- `papel.wav`, `tecla.wav`, `sello.wav` y `lapiz.wav`: fabricados con ffmpeg por `scripts/sintetizar-efectos.mjs`, a partir de ruido y tonos. No vienen de ningún archivo de terceros.
+- `himno-final.wav`: los últimos 4 segundos (desde el segundo 102,8, con el acorde final y su resonancia) del Himno Nacional Argentino, versión instrumental abreviada, grabada por la Banda de la Marina de los Estados Unidos (United States Navy Band) en mayo de 2003. Dominio público: la composición, por su antigüedad, y la grabación, por ser obra de un empleado del gobierno de los Estados Unidos en sus funciones (Public Domain Mark 1.0). Bajado el 11 de diciembre de 2026 de https://commons.wikimedia.org/wiki/File:Himno_Nacional_Argentino_instrumental_(abridged).ogg (1.765.481 bytes) y recortado con ffmpeg.

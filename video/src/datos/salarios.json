@@ -1,0 +1,521 @@
+{
+  "pregunta": "¿Dónde se gana más en un empleo privado registrado?",
+  "mide": "Salario bruto promedio de los asalariados registrados del sector privado",
+  "unidad": "pesos por mes",
+  "mes": "mayo de 2026",
+  "mesIso": "2026-05",
+  "ant": "mayo de 2025",
+  "varReal12m": -1.3,
+  "nSuben": 5,
+  "realVsIni": -12,
+  "realIniMes": "mayo de 2017",
+  "realIniIso": "2017-05",
+  "realDesde": "enero de 2017",
+  "serie": [
+    {
+      "periodo": "2017-01",
+      "valor": 2645127.7
+    },
+    {
+      "periodo": "2017-02",
+      "valor": 2495011
+    },
+    {
+      "periodo": "2017-03",
+      "valor": 2561027.3
+    },
+    {
+      "periodo": "2017-04",
+      "valor": 2456032.5
+    },
+    {
+      "periodo": "2017-05",
+      "valor": 2444285.1
+    },
+    {
+      "periodo": "2017-07",
+      "valor": 2538139.8
+    },
+    {
+      "periodo": "2017-08",
+      "valor": 2506119.6
+    },
+    {
+      "periodo": "2017-09",
+      "valor": 2479842
+    },
+    {
+      "periodo": "2017-10",
+      "valor": 2512697.2
+    },
+    {
+      "periodo": "2017-11",
+      "valor": 2501531.8
+    },
+    {
+      "periodo": "2018-01",
+      "valor": 2632017.9
+    },
+    {
+      "periodo": "2018-02",
+      "valor": 2474335.8
+    },
+    {
+      "periodo": "2018-03",
+      "valor": 2544152
+    },
+    {
+      "periodo": "2018-04",
+      "valor": 2473943
+    },
+    {
+      "periodo": "2018-05",
+      "valor": 2449163.2
+    },
+    {
+      "periodo": "2018-07",
+      "valor": 2378430.1
+    },
+    {
+      "periodo": "2018-08",
+      "valor": 2341870.9
+    },
+    {
+      "periodo": "2018-09",
+      "valor": 2250336
+    },
+    {
+      "periodo": "2018-10",
+      "valor": 2238662.7
+    },
+    {
+      "periodo": "2018-11",
+      "valor": 2276111.1
+    },
+    {
+      "periodo": "2019-01",
+      "valor": 2415297.7
+    },
+    {
+      "periodo": "2019-02",
+      "valor": 2263421.2
+    },
+    {
+      "periodo": "2019-03",
+      "valor": 2335444.9
+    },
+    {
+      "periodo": "2019-04",
+      "valor": 2241044.9
+    },
+    {
+      "periodo": "2019-05",
+      "valor": 2244734.4
+    },
+    {
+      "periodo": "2019-07",
+      "valor": 2270713.1
+    },
+    {
+      "periodo": "2019-08",
+      "valor": 2235657
+    },
+    {
+      "periodo": "2019-09",
+      "valor": 2172912.8
+    },
+    {
+      "periodo": "2019-10",
+      "valor": 2262671.1
+    },
+    {
+      "periodo": "2019-11",
+      "valor": 2179777.3
+    },
+    {
+      "periodo": "2020-01",
+      "valor": 2369880.7
+    },
+    {
+      "periodo": "2020-02",
+      "valor": 2350002.8
+    },
+    {
+      "periodo": "2020-03",
+      "valor": 2351348.2
+    },
+    {
+      "periodo": "2020-04",
+      "valor": 2165043.8
+    },
+    {
+      "periodo": "2020-05",
+      "valor": 2113620.4
+    },
+    {
+      "periodo": "2020-07",
+      "valor": 2152713.9
+    },
+    {
+      "periodo": "2020-08",
+      "valor": 2132100.5
+    },
+    {
+      "periodo": "2020-09",
+      "valor": 2148604.2
+    },
+    {
+      "periodo": "2020-10",
+      "valor": 2198107.8
+    },
+    {
+      "periodo": "2020-11",
+      "valor": 2168310.5
+    },
+    {
+      "periodo": "2021-01",
+      "valor": 2279598.9
+    },
+    {
+      "periodo": "2021-02",
+      "valor": 2227067.6
+    },
+    {
+      "periodo": "2021-03",
+      "valor": 2279891.5
+    },
+    {
+      "periodo": "2021-04",
+      "valor": 2204164.7
+    },
+    {
+      "periodo": "2021-05",
+      "valor": 2146946.7
+    },
+    {
+      "periodo": "2021-07",
+      "valor": 2201256
+    },
+    {
+      "periodo": "2021-08",
+      "valor": 2198332.8
+    },
+    {
+      "periodo": "2021-09",
+      "valor": 2194463
+    },
+    {
+      "periodo": "2021-10",
+      "valor": 2216232.9
+    },
+    {
+      "periodo": "2021-11",
+      "valor": 2240673.9
+    },
+    {
+      "periodo": "2022-01",
+      "valor": 2353985.2
+    },
+    {
+      "periodo": "2022-02",
+      "valor": 2260163.9
+    },
+    {
+      "periodo": "2022-03",
+      "valor": 2351075.6
+    },
+    {
+      "periodo": "2022-04",
+      "valor": 2238363.5
+    },
+    {
+      "periodo": "2022-05",
+      "valor": 2226788.6
+    },
+    {
+      "periodo": "2022-07",
+      "valor": 2140240.2
+    },
+    {
+      "periodo": "2022-08",
+      "valor": 2134964
+    },
+    {
+      "periodo": "2022-09",
+      "valor": 2153212.6
+    },
+    {
+      "periodo": "2022-10",
+      "valor": 2133839.8
+    },
+    {
+      "periodo": "2022-11",
+      "valor": 2184502.8
+    },
+    {
+      "periodo": "2023-01",
+      "valor": 2332194
+    },
+    {
+      "periodo": "2023-02",
+      "valor": 2257057.2
+    },
+    {
+      "periodo": "2023-03",
+      "valor": 2325745.9
+    },
+    {
+      "periodo": "2023-04",
+      "valor": 2232257.9
+    },
+    {
+      "periodo": "2023-05",
+      "valor": 2181432.9
+    },
+    {
+      "periodo": "2023-07",
+      "valor": 2247759.8
+    },
+    {
+      "periodo": "2023-08",
+      "valor": 2210239.3
+    },
+    {
+      "periodo": "2023-09",
+      "valor": 2173978.2
+    },
+    {
+      "periodo": "2023-10",
+      "valor": 2200078
+    },
+    {
+      "periodo": "2023-11",
+      "valor": 2150530.7
+    },
+    {
+      "periodo": "2024-01",
+      "valor": 2059763.3
+    },
+    {
+      "periodo": "2024-02",
+      "valor": 2065434.6
+    },
+    {
+      "periodo": "2024-03",
+      "valor": 2055273.7
+    },
+    {
+      "periodo": "2024-04",
+      "valor": 2102469.9
+    },
+    {
+      "periodo": "2024-05",
+      "valor": 2056793.7
+    },
+    {
+      "periodo": "2024-07",
+      "valor": 2142886
+    },
+    {
+      "periodo": "2024-08",
+      "valor": 2123508.4
+    },
+    {
+      "periodo": "2024-09",
+      "valor": 2126353.8
+    },
+    {
+      "periodo": "2024-10",
+      "valor": 2185353.7
+    },
+    {
+      "periodo": "2024-11",
+      "valor": 2186579
+    },
+    {
+      "periodo": "2025-01",
+      "valor": 2358123.6
+    },
+    {
+      "periodo": "2025-02",
+      "valor": 2300100.4
+    },
+    {
+      "periodo": "2025-03",
+      "valor": 2330191.6
+    },
+    {
+      "periodo": "2025-04",
+      "valor": 2274631.6
+    },
+    {
+      "periodo": "2025-05",
+      "valor": 2179644.9
+    },
+    {
+      "periodo": "2025-07",
+      "valor": 2244712.5
+    },
+    {
+      "periodo": "2025-08",
+      "valor": 2211213.5
+    },
+    {
+      "periodo": "2025-09",
+      "valor": 2212708.2
+    },
+    {
+      "periodo": "2025-10",
+      "valor": 2214252
+    },
+    {
+      "periodo": "2025-11",
+      "valor": 2176121.4
+    },
+    {
+      "periodo": "2026-01",
+      "valor": 2337129.8
+    },
+    {
+      "periodo": "2026-02",
+      "valor": 2275817.5
+    },
+    {
+      "periodo": "2026-03",
+      "valor": 2276053.9
+    },
+    {
+      "periodo": "2026-04",
+      "valor": 2279190.6
+    },
+    {
+      "periodo": "2026-05",
+      "valor": 2151326.7
+    }
+  ],
+  "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA), e INDEC, índice de precios al consumidor",
+  "fuenteCorta": "OEDE, Secretaría de Trabajo (SIPA)",
+  "pais": 2151326.68,
+  "provincias": [
+    {
+      "codigo": "58",
+      "nombre": "Neuquén",
+      "valor": 4094578.93
+    },
+    {
+      "codigo": "78",
+      "nombre": "Santa Cruz",
+      "valor": 3759773.92
+    },
+    {
+      "codigo": "26",
+      "nombre": "Chubut",
+      "valor": 3183553.12
+    },
+    {
+      "codigo": "94",
+      "nombre": "Tierra del Fuego",
+      "valor": 2818765.54
+    },
+    {
+      "codigo": "02",
+      "nombre": "CABA",
+      "valor": 2565443.84
+    },
+    {
+      "codigo": "62",
+      "nombre": "Río Negro",
+      "valor": 2301875.16
+    },
+    {
+      "codigo": "06",
+      "nombre": "Buenos Aires",
+      "valor": 2058708.0544
+    },
+    {
+      "codigo": "82",
+      "nombre": "Santa Fe",
+      "valor": 1953382.41
+    },
+    {
+      "codigo": "42",
+      "nombre": "La Pampa",
+      "valor": 1908754.42
+    },
+    {
+      "codigo": "74",
+      "nombre": "San Luis",
+      "valor": 1843204.56
+    },
+    {
+      "codigo": "70",
+      "nombre": "San Juan",
+      "valor": 1838779.85
+    },
+    {
+      "codigo": "66",
+      "nombre": "Salta",
+      "valor": 1828079.74
+    },
+    {
+      "codigo": "14",
+      "nombre": "Córdoba",
+      "valor": 1809787.68
+    },
+    {
+      "codigo": "38",
+      "nombre": "Jujuy",
+      "valor": 1755030.59
+    },
+    {
+      "codigo": "10",
+      "nombre": "Catamarca",
+      "valor": 1754353.46
+    },
+    {
+      "codigo": "50",
+      "nombre": "Mendoza",
+      "valor": 1728036.29
+    },
+    {
+      "codigo": "30",
+      "nombre": "Entre Ríos",
+      "valor": 1676440.89
+    },
+    {
+      "codigo": "34",
+      "nombre": "Formosa",
+      "valor": 1609224.08
+    },
+    {
+      "codigo": "22",
+      "nombre": "Chaco",
+      "valor": 1492626.45
+    },
+    {
+      "codigo": "18",
+      "nombre": "Corrientes",
+      "valor": 1482859.04
+    },
+    {
+      "codigo": "46",
+      "nombre": "La Rioja",
+      "valor": 1449916.26
+    },
+    {
+      "codigo": "54",
+      "nombre": "Misiones",
+      "valor": 1409004.8
+    },
+    {
+      "codigo": "90",
+      "nombre": "Tucumán",
+      "valor": 1378982.31
+    },
+    {
+      "codigo": "86",
+      "nombre": "Santiago del Estero",
+      "valor": 1377564.66
+    }
+  ]
+}

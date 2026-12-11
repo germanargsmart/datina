@@ -33,10 +33,44 @@ Son reglas de contenido del sitio y valen igual en video:
 - **Familia F** con los censos (1869, 1895, 1914, 1947, 1960, 1970, 1980, 1991, 2001, 2010, 2022): cada año con una tipografía de su época, contando cuánta gente había.
 - **Familia C** con grabados y láminas de la historia argentina para artículos de historia.
 
-## Decisiones abiertas (para el autor)
+## Decisiones del autor (1 de diciembre de 2026)
 
-1. **Identidad:** ¿los videos usan solo Roboto Flex y los colores del sitio, o pueden usar las tipografías y colores de las referencias?
-2. **Primera familia** para probar con un dato real.
-3. **Imágenes:** ¿material propio, archivos de dominio público o también imágenes generadas?
-4. **Marca:** ¿qué firma va fija en una esquina (el logo de Datina, la dirección del sitio o nada)?
-5. **Cierre:** ¿todos los videos terminan con la fuente y la dirección del sitio?
+Reemplazan las propuestas de la tabla de arriba donde no coinciden:
+
+1. **Identidad:** cada familia usa **sus tipografías, texturas y tratamientos de las referencias** (serif, condensadas, papel, grabado), pero **los colores de acento son siempre el celeste y el sol de Datina** (#74acdf, #2c74b5 y #f6b40e, con sus variantes de `datina.css`). Donde una referencia usa rojo, naranja, amarillo o violeta, va celeste o sol. Los neutros (papel, grises, negro de tinta) se mantienen.
+2. **Primera prueba:** dos videos para comparar, uno de la familia D (gráfico sobre papel) y otro de la E (mapas documentales), con el mismo dato real.
+3. **Imágenes:** de dominio público o licencia libre, y generadas solo para objetos genéricos (nunca personas reales ni documentos), con la licencia o el origen anotado en `public/imagenes/LICENCIAS.md`.
+4. **Marca:** el logo de Datina fijo arriba a la derecha durante todo el video, **con el Sol de Mayo del sitio en movimiento** (pedido del 1 de diciembre de 2026): el sol en su color, de 0,085 del lado corto, girando, con las flamas latiendo y pestañeando, y "DATINA" con su gorro en gris al 70% (`FirmaDatina` en `src/estilo/datina.tsx`). En la firma el sol va en color y no en gris: a ese tamaño, gris no se reconoce como sol.
+5. **Cierre:** solo Datina, con el sol (pedido del 1 de diciembre de 2026): un Sol de Mayo gigante, más grande que el cuadro, se cierra de afuera hacia adentro como un iris sobre un fondo celeste con la ráfaga del sitio, el disco hueco deja ver la última escena hasta que se llena de sol, le aparece la cara, guiña un ojo y sonríe, y debajo salen "DATINA" y "datina.com.ar" (`CierreSol`, 150 cuadros, se pone encima de la última escena). La fuente y el año del dato van antes, dentro del video, como exige la regla de cada cifra.
+
+El sol es el mismo de la portada (`src/estilo/sol.tsx` copia la geometría de `scripts/datina.js` y los colores `--sol` y `--sol-borde`), con las animaciones del CSS rehechas con el cuadro: una vuelta de los rayos cada 90 s, la ráfaga al revés cada 240 s, el latido de las flamas, el pestañeo de 6,4 s y la boca de 4,2 s.
+
+## Primeras opciones (1 de diciembre de 2026)
+
+Dos videos con el mismo dato, la ficha "¿Dónde se gana más en un empleo privado registrado?" (salario bruto de mayo de 2026, de `sitio/datos/salarios_provincias.csv`):
+
+- `SalariosPapel` (familia D, 9,5 s): la pregunta entintada en serif, las cuatro jurisdicciones más altas en celeste y el país en sol, con su valor al final de cada barra.
+- `SalariosMapa` (familia E, 10 s): mapa sobre índigo con grilla, la cámara se acerca a Neuquén, que se pinta de sol con halo, su cifra cuenta hasta el valor, y al alejarse se pintan de celeste las otras tres y aparece la lista con el país.
+
+El 1 de diciembre de 2026 el autor eligió combinar las dos en un video largo con guion: `SalariosHistoria` (vertical 1080x1920, 73 s), guion en `video/guiones/salarios-donde-se-gana-mas.md`. Cada acto está registrado también como composición propia en el Studio (`ActoMapa`, `ActoJurisdicciones`, `ActoTiempo`) para revisarlos por separado. Las piezas compartidas miden con el lado corto (L) para servir en horizontal y en vertical.
+
+Los datos se copian con `node scripts/preparar-salarios.mjs` (desde `video/`), que lee la tabla, el mes y la fuente del sitio armado. Las piezas compartidas están en `src/estilo/` (`papel.tsx`, `datina.tsx`, `reloj.ts`). El logo y la letra de Datina salen de `public/fuentes/`, copia de `scripts/fuentes/web/`.
+
+## Video con voz, estilo Vox (11 de diciembre de 2026)
+
+El autor pidió videos "estilo Vox" de unos 40 segundos que expliquen un dato, con su voz. Decisiones:
+
+1. **Herramienta:** Remotion, en este proyecto. Sin Higgsfield ni otros servicios pagos (lo único que agregan son personajes e imágenes generadas, que la regla de imágenes no permite).
+2. **Estilo:** el de la referencia de RandomAI ("Vox-Style Motion Graphics"): papel cuadriculado, tarjetas y barras de papel rasgado, titular en serif cursiva con la palabra clave resaltada en sol, rótulos condensados, cifras y fuente a máquina. Con los colores de Datina y sin fotos: todo sale del código. Boceto: composiciones `BocetoSalarios40Horizontal` y `BocetoSalarios40Vertical`.
+3. **La voz manda:** primero el texto (lo escribe un programa con las cifras de los datos, `scripts/guion-voz-*.mjs`), después la grabación del autor, después el momento de cada palabra con Whisper (`node scripts/transcribir-voz.mjs`, instalado en `C:\Users\<usuario>\whisper-datina`) y recién ahí las escenas, que entran con su palabra.
+4. **Voz:** grabada por el autor con el celular (no clonada). Las grabaciones van en `public/voz/` y **no se suben a git**: el video se arma solo desde la computadora del autor.
+5. **Formato:** vertical, 1080x1920.
+6. **Sonido:** la voz y efectos cortos (papel, máquina de escribir, sello, lápiz). Sin música. Los efectos no se bajan de ningún lado: los fabrica `node scripts/sintetizar-efectos.mjs` con ffmpeg, a partir de ruido y tonos, así que no hay licencias que anotar.
+7. **Primer tema:** natalidad (la ficha "¿Cuántos chicos nacen por año?"), en lugar de salarios. Datos con `node scripts/preparar-natalidad.mjs` y texto para grabar en `guiones/natalidad-40s-voz.md`. La propuesta de escenas sobre salarios (`guiones/salarios-40s-escenas.md`) queda como ejemplo del método.
+8. **Las pausas:** `node scripts/editar-voz.mjs <nombre>` deja cada pausa larga de la grabación en medio segundo y escribe la voz editada (`public/voz/<nombre>-editada.wav`, fuera de git) y el momento de cada palabra en ella (`src/datos/<nombre>-palabras-editadas.json`). Corta solo donde el volumen y Whisper coinciden en que no hay voz. Whisper adelanta la palabra que sigue a un silencio (puso "¿Cuántos" casi 2 segundos antes de que empiece), y el programa la corre al comienzo de la voz. El original no se toca. Ojo: una palabra que Whisper puso dentro de una pausa cortada pasa al comienzo de la frase siguiente (en natalidad, el "menos" después de "66,3%" cae sobre "En los 38"). Antes de usar una palabra como momento de una escena, mirar su tiempo en el archivo editado.
+9. **Cada escena entra con su palabra:** `cue("palabra", { vez, antes })` de `src/videos/natalidad40/tiempos.ts`. Si la palabra no está, o los datos ya no son del año que dice la grabación, el video no se arma.
+10. **Cierre:** `CierreSol` acepta `velocidad`. En los videos de 40 segundos va a 1,5 (100 cuadros).
+11. **Segunda vuelta (11 de diciembre de 2026, pedido del autor):** en lugar de personas, **chicos** (un nene, una nena con colitas y un nene que saluda, que se alternan) en **naranja** (`#f0861a`, del lado del sol de la paleta; para texto, `#a85300`), y los que faltan como siluetas del color del papel. El mapa va **matizado por la natalidad de cada jurisdicción**: primero la de 2014 y, cuando la voz dice "bajó", una por una pasan a la de 2024, con escalones más juntos donde caen las tasas de cada año para que se vean las diferencias. Las escenas cambian con una hoja de papel rasgado que entra desde la derecha, y dentro de cada escena la cámara se acerca un 3%.
+12. **Himno:** el final del Himno Nacional (los últimos 4 segundos, con el acorde final) entra despacio bajo "Datina" y sube cuando termina la voz. La grabación es de la Banda de la Marina de los Estados Unidos, de dominio público (origen en `public/sonidos/ORIGEN.md`), y el cierre lo nombra. El Decreto 10.302/1944 pide la versión de Esnaola solo en actos oficiales y no prohíbe usar un fragmento.
+13. **Voces sintéticas rioplatenses, para comparar con la del autor:** `scripts/voz-sintetica.py` lee el guion con alpa-es o TTSLibre (las dos de Francisco Carlos Erra en Hugging Face, entrenadas con OpenSLR 61, grabaciones de voluntarios porteños publicadas por Google con licencia CC BY-SA 4.0). Se instalan aparte, en `C:\Users\<usuario>\tts-datina` (un entorno de Python con PyTorch para procesador). Ninguna lee cifras: el programa las pasa a palabras. Un video con una de estas voces nombra el corpus en el cierre. No se probaron Piper (es_AR-daniela), porque el autor prefirió buscar otras, ni las voces de Microsoft, que tienen condiciones dudosas para publicar.
+

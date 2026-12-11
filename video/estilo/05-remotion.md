@@ -1,6 +1,6 @@
 # Cómo se escribe en Remotion
 
-Reglas para pasar la guía a código en el proyecto `video/` (Remotion 4.0.547). Complementan las guías oficiales de Remotion (skills `remotion-best-practices` y `remotion-markup`), que se leen antes de escribir.
+Reglas para pasar la guía a código en el proyecto `video/` (Remotion 4.0.549). Complementan las guías oficiales de Remotion (skills `remotion-best-practices` y `remotion-markup`), que se leen antes de escribir.
 
 ## Organización
 
@@ -118,6 +118,8 @@ Nunca `Math.random()`. Usar `random(semilla)` de `remotion`, que da siempre el m
 ```powershell
 npx remotion render <id> out/control --frames=0,30,60,90 --image-format=png --is-production=false
 ```
+
+Con varios cuadros los archivos salen como `element-060.png`, con ceros. Con uno solo, sin ceros (`element-60.png`): borrar o mirar el nombre nuevo, no el viejo de una exportación anterior.
 
 ## Exportar en alta calidad
 

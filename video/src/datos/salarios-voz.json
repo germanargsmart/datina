@@ -1,0 +1,34 @@
+{
+  "mes": "2026-05",
+  "palabras": 102,
+  "frases": [
+    {
+      "id": "pregunta",
+      "texto": "¿Dónde se gana más en un empleo privado registrado? Depende mucho de la provincia."
+    },
+    {
+      "id": "pais",
+      "texto": "En mayo de 2026, el salario bruto promedio fue de 2,2 millones de pesos por mes en todo el país."
+    },
+    {
+      "id": "primera",
+      "texto": "En Neuquén fue de 4,1 millones, 1,9 veces el valor del país."
+    },
+    {
+      "id": "patagonia",
+      "texto": "Las cuatro jurisdicciones que más pagan están en la Patagonia."
+    },
+    {
+      "id": "ultima",
+      "texto": "En el otro extremo está Santiago del Estero, con 1,4 millones. En Neuquén se gana 3 veces lo que en Santiago del Estero."
+    },
+    {
+      "id": "tiempo",
+      "texto": "Y descontada la inflación, en todo el país se gana 12% menos que en mayo de 2017."
+    },
+    {
+      "id": "cierre",
+      "texto": "Datina. Las 24 Argentinas en números."
+    }
+  ]
+}

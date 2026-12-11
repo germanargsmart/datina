@@ -5,3 +5,11 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Voz del autor: se graba aparte y no se sube
+public/voz
+
+# Habilidades de Remotion (npx remotion skills add): se reinstalan con skills-lock.json.
+# remotion-dev/skills no tiene licencia y en Windows los accesos directos se vuelven copias.
+.agents/
+.claude/skills/

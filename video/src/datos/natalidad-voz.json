@@ -1,0 +1,34 @@
+{
+  "anioUlt": 2024,
+  "palabras": 87,
+  "frases": [
+    {
+      "id": "pregunta",
+      "texto": "¿Cuántos chicos nacen por año? En la Argentina, cada vez menos."
+    },
+    {
+      "id": "cifras",
+      "texto": "En 2014 se registraron 777 mil nacimientos. En 2024, 413 mil."
+    },
+    {
+      "id": "baja",
+      "texto": "Es una baja de 46,8% en 10 años."
+    },
+    {
+      "id": "provincias",
+      "texto": "Contando cada mil habitantes, la natalidad bajó en las 24 jurisdicciones. Donde más cayó fue Tierra del Fuego: 66,3% menos."
+    },
+    {
+      "id": "ocde",
+      "texto": "En los 38 países de la OCDE, juntos, la baja en esos años fue de 15,7%."
+    },
+    {
+      "id": "adolescentes",
+      "texto": "Y los nacimientos de madres menores de 20 años bajaron todavía más: 69,9% desde 2013."
+    },
+    {
+      "id": "cierre",
+      "texto": "Datina. Las 24 Argentinas en números."
+    }
+  ]
+}

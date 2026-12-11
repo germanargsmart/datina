@@ -1,0 +1,281 @@
+{
+  "pregunta": "¿Cuántos chicos nacen por año?",
+  "fuente": "DEIS, Ministerio de Salud, estadísticas vitales",
+  "anioIni": 2012,
+  "anioPico": 2014,
+  "anioUlt": 2024,
+  "pico": 777012,
+  "nUlt": 413135,
+  "caida": -46.8,
+  "ocdeUlt": 2024,
+  "ocdeCaida": -15.7,
+  "adoPico": 117386,
+  "adoAnioPico": 2013,
+  "adoUlt": 35292,
+  "adoCaida": -69.9,
+  "natalidadUnidad": "nacidos vivos cada 1.000 habitantes",
+  "natalidadFuente": "DEIS, Ministerio de Salud",
+  "serie": [
+    {
+      "anio": 2012,
+      "nacimientos": 738318,
+      "madresMenores20": 114292,
+      "idxArgentina": 100,
+      "idxOcde": 100
+    },
+    {
+      "anio": 2013,
+      "nacimientos": 754603,
+      "madresMenores20": 117386,
+      "idxArgentina": 102.2057,
+      "idxOcde": 98.5065
+    },
+    {
+      "anio": 2014,
+      "nacimientos": 777012,
+      "madresMenores20": 116952,
+      "idxArgentina": 105.2408,
+      "idxOcde": 99.1004
+    },
+    {
+      "anio": 2015,
+      "nacimientos": 770040,
+      "madresMenores20": 111699,
+      "idxArgentina": 104.2965,
+      "idxOcde": 98.2653
+    },
+    {
+      "anio": 2016,
+      "nacimientos": 728035,
+      "madresMenores20": 99324,
+      "idxArgentina": 98.6072,
+      "idxOcde": 97.5055
+    },
+    {
+      "anio": 2017,
+      "nacimientos": 704609,
+      "madresMenores20": 94079,
+      "idxArgentina": 95.4344,
+      "idxOcde": 95.4708
+    },
+    {
+      "anio": 2018,
+      "nacimientos": 685394,
+      "madresMenores20": 87118,
+      "idxArgentina": 92.8318,
+      "idxOcde": 94.0505
+    },
+    {
+      "anio": 2019,
+      "nacimientos": 625441,
+      "madresMenores20": 71741,
+      "idxArgentina": 84.7116,
+      "idxOcde": 92.2496
+    },
+    {
+      "anio": 2020,
+      "nacimientos": 533299,
+      "madresMenores20": 53260,
+      "idxArgentina": 72.2316,
+      "idxOcde": 89.3241
+    },
+    {
+      "anio": 2021,
+      "nacimientos": 529794,
+      "madresMenores20": 47630,
+      "idxArgentina": 71.7569,
+      "idxOcde": 89.3634
+    },
+    {
+      "anio": 2022,
+      "nacimientos": 495295,
+      "madresMenores20": 44297,
+      "idxArgentina": 67.0842,
+      "idxOcde": 87.3412
+    },
+    {
+      "anio": 2023,
+      "nacimientos": 460902,
+      "madresMenores20": 40560,
+      "idxArgentina": 62.4259,
+      "idxOcde": 84.3758
+    },
+    {
+      "anio": 2024,
+      "nacimientos": 413135,
+      "madresMenores20": 35292,
+      "idxArgentina": 55.9562,
+      "idxOcde": 83.5673
+    }
+  ],
+  "provincias": [
+    {
+      "codigo": "94",
+      "nombre": "Tierra del Fuego",
+      "ini": 20.5,
+      "fin": 6.9,
+      "variacion": -66.3
+    },
+    {
+      "codigo": "78",
+      "nombre": "Santa Cruz",
+      "ini": 19.8,
+      "fin": 8.1,
+      "variacion": -59.1
+    },
+    {
+      "codigo": "38",
+      "nombre": "Jujuy",
+      "ini": 19.5,
+      "fin": 8,
+      "variacion": -59
+    },
+    {
+      "codigo": "66",
+      "nombre": "Salta",
+      "ini": 21.6,
+      "fin": 9.7,
+      "variacion": -55.1
+    },
+    {
+      "codigo": "50",
+      "nombre": "Mendoza",
+      "ini": 19.4,
+      "fin": 9.1,
+      "variacion": -53.1
+    },
+    {
+      "codigo": "06",
+      "nombre": "Buenos Aires",
+      "ini": 17.9,
+      "fin": 8.4,
+      "variacion": -53.1
+    },
+    {
+      "codigo": "26",
+      "nombre": "Chubut",
+      "ini": 17.8,
+      "fin": 8.4,
+      "variacion": -52.8
+    },
+    {
+      "codigo": "62",
+      "nombre": "Río Negro",
+      "ini": 17.9,
+      "fin": 8.6,
+      "variacion": -52
+    },
+    {
+      "codigo": "30",
+      "nombre": "Entre Ríos",
+      "ini": 17.8,
+      "fin": 8.6,
+      "variacion": -51.7
+    },
+    {
+      "codigo": "02",
+      "nombre": "CABA",
+      "ini": 14.3,
+      "fin": 6.9,
+      "variacion": -51.7
+    },
+    {
+      "codigo": "70",
+      "nombre": "San Juan",
+      "ini": 21.3,
+      "fin": 10.3,
+      "variacion": -51.6
+    },
+    {
+      "codigo": "90",
+      "nombre": "Tucumán",
+      "ini": 19.3,
+      "fin": 9.4,
+      "variacion": -51.3
+    },
+    {
+      "codigo": "34",
+      "nombre": "Formosa",
+      "ini": 21.8,
+      "fin": 10.7,
+      "variacion": -50.9
+    },
+    {
+      "codigo": "42",
+      "nombre": "La Pampa",
+      "ini": 16.5,
+      "fin": 8.1,
+      "variacion": -50.9
+    },
+    {
+      "codigo": "74",
+      "nombre": "San Luis",
+      "ini": 16.9,
+      "fin": 8.3,
+      "variacion": -50.9
+    },
+    {
+      "codigo": "58",
+      "nombre": "Neuquén",
+      "ini": 19.5,
+      "fin": 9.7,
+      "variacion": -50.3
+    },
+    {
+      "codigo": "46",
+      "nombre": "La Rioja",
+      "ini": 17.3,
+      "fin": 8.7,
+      "variacion": -49.7
+    },
+    {
+      "codigo": "10",
+      "nombre": "Catamarca",
+      "ini": 17.4,
+      "fin": 8.8,
+      "variacion": -49.4
+    },
+    {
+      "codigo": "14",
+      "nombre": "Córdoba",
+      "ini": 16.8,
+      "fin": 8.6,
+      "variacion": -48.8
+    },
+    {
+      "codigo": "54",
+      "nombre": "Misiones",
+      "ini": 23.4,
+      "fin": 12.3,
+      "variacion": -47.4
+    },
+    {
+      "codigo": "18",
+      "nombre": "Corrientes",
+      "ini": 19.8,
+      "fin": 10.5,
+      "variacion": -47
+    },
+    {
+      "codigo": "82",
+      "nombre": "Santa Fe",
+      "ini": 17.2,
+      "fin": 9.2,
+      "variacion": -46.5
+    },
+    {
+      "codigo": "86",
+      "nombre": "Santiago del Estero",
+      "ini": 19.8,
+      "fin": 10.8,
+      "variacion": -45.5
+    },
+    {
+      "codigo": "22",
+      "nombre": "Chaco",
+      "ini": 20.2,
+      "fin": 11.9,
+      "variacion": -41.1
+    }
+  ]
+}
