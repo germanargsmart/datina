@@ -1,6 +1,7 @@
 {
   "_": "Los textos fijos de la edición en inglés (docs/roadmap/INGLES.md). Los usa scripts/ingles.py. En fichas, cada texto va con la huella del castellano del que sale (python scripts/ingles.py f-...): si el castellano cambia, el armado avisa que el inglés quedó viejo. Los {{ruta}} con fechas llevan |per (May 2026) o |corto (Q2 2026).",
   "paginas": {
+    "provincia": {"titulo": "Your province", "descripcion": "The profile of each province: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.", "titulo_prov": "{nombre} in numbers", "descripcion_prov": "The profile of {nombre}: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.", "fichas": [], "tablas": [], "resumen": [], "js": [], "textos": []},
     "datos-destacados": {
       "titulo": "Key figures",
       "descripcion": "Key figures: What is the main number on each topic? Every figure comes with its source, its period and a downloadable table.",
@@ -1656,6 +1657,70 @@
     ]
   ],
   "comun": {
+    "¿Cómo se compara tu provincia con el país?": "How does your province compare with the country?",
+    "Provincia": "Province",
+    "Todo el país": "Argentina",
+    "Ninguna provincia coincide": "No province matches",
+    "Dónde se destaca": "Where it stands out",
+    "Comparar con otra provincia": "Compare with another province",
+    "Cómo cambió su puesto": "How its rank changed",
+    "Cómo cambió entre los censos 2010 y 2022": "How it changed between the 2010 and 2022 censuses",
+    "Escuelas y hospitales": "Schools and hospitals",
+    "Seguridad social": "Social security",
+    "Población y migraciones": "Population and migration",
+    "Gobierno": "Government",
+    "Vivienda y servicios": "Housing and services",
+    "Turismo y naturaleza": "Tourism and nature",
+    "La capital": "The capital",
+    "Historia": "History",
+    "Escuelas": "Schools",
+    "Hospitales": "Hospitals",
+    "Todas": "All",
+    "Primaria": "Primary",
+    "Secundaria": "Secondary",
+    "Gris": "Gray",
+    "Color": "Color",
+    "Satélite": "Satellite",
+    "Todo": "All",
+    "Tocá un punto para ver de qué escuela u hospital se trata. Para acercar, los botones, dos dedos o Ctrl y la rueda del mouse. Para moverlo, arrastralo (en el celular, con dos dedos).": "Tap a dot to see which school or hospital it is. To zoom in, use the buttons, two fingers or Ctrl and the mouse wheel. To move the map, drag it (on a phone, with two fingers).",
+    "Una escuela o un hospital, por nombre, localidad o domicilio": "A school or hospital, by name, town or address",
+    "Ver la tabla por departamento": "Show the table by department",
+    "La ciudad y su autonomía": "The city and its autonomy",
+    "Antecedentes": "Background",
+    "Guerras civiles y formación del Estado": "Civil wars and the making of the state",
+    "Quiénes fueron y quiénes son": "Who they were and who they are",
+    "Ciudad": "City",
+    "Autonomía desde": "Autonomous since",
+    "Habitantes": "Population",
+    "Proyección del INDEC, base Censo 2022": "INDEC projection based on the 2022 census",
+    "Dato curioso": "Odd fact",
+    "Fuentes": "Sources",
+    "Textos de Datina a partir de sitios oficiales de cada provincia y del Estado nacional, sitios municipales, leyes y trabajos de universidades públicas y del CONICET, entre otras fuentes. Delante de cada fuente figura el apartado del texto que respalda. Los textos se armaron con los resúmenes que muestran los buscadores de cada página citada, sin abrirlas una por una: si algo no coincide, vale lo que dice la fuente. Los habitantes salen de la proyección de población del INDEC, base Censo 2022.": "Texts by Datina based on official websites of each province and of the national government, municipal websites, laws and work by public universities and CONICET (National Scientific and Technical Research Council), among other sources. Each source is preceded by the section of the text it supports. The texts were written from the summaries that search engines show for each cited page, without opening the pages one by one: if something does not match, the source prevails. Population figures come from the projection of INDEC (National Institute of Statistics and Censuses), based on the 2022 census.",
+    "La ciudad": "The city",
+    "La autonomía": "Autonomy",
+    "Guerras civiles": "Civil wars",
+    "Quiénes": "Who",
+    "La capital y la provincia": "The capital and the province",
+    "Capital": "Capital",
+    "Provincia desde": "Province since",
+    "La provincia": "The province",
+    "La provincia incluye el departamento Antártida Argentina. Sus bases, su clima y su turismo están en el": "The province includes the Antártida Argentina department. Its bases, climate and tourism are covered in the",
+    "capítulo Antártida de Naturaleza y ambiente": "Antarctica chapter of Nature and environment",
+    "Fuentes: las de cada tarjeta, en la ficha a la que lleva.": "Sources: each card's sources are listed in the chart it links to.",
+    "Descargar el perfil (CSV)": "Download the profile (CSV)",
+    "Copiar cita": "Copy citation",
+    "Qué mostrar en el mapa": "What to show on the map",
+    "Nivel de las escuelas": "School level",
+    "Fondo del mapa": "Base map",
+    "Mapa de las escuelas y los hospitales de la provincia": "Map of the province's schools and hospitals",
+    "Acercar o alejar el mapa": "Zoom the map in or out",
+    "Acercar": "Zoom in",
+    "Alejar": "Zoom out",
+    "Volver a la vista completa": "Back to the full view",
+    "Datos básicos": "Key facts",
+    "Otra jurisdicción": "Another jurisdiction",
+    "Anterior:": "Previous:",
+    "Siguiente:": "Next:",
     "Elegí tu provincia": "Pick your province",
     "Buscar": "Search",
     "Tocá una provincia para ver sus datos": "Tap a province to see its figures",
@@ -3698,6 +3763,36 @@
     ]
   ],
   "valores": {
+    "Abandono de la secundaria": "Secondary school dropout",
+    "Escolarización secundaria": "Secondary school enrollment",
+    "Gasto en personal": "Payroll",
+    "Inversión educativa por alumno": "Education investment per student",
+    "Maternidad adolescente": "Teenage motherhood",
+    "Mortalidad infantil": "Infant mortality",
+    "Recursos propios": "Own-source revenue",
+    "Vacuna triple viral, primera dosis": "MMR vaccine, first dose",
+    "% de los alumnos que no se matriculan al año siguiente": "% of students who do not enroll the following year",
+    "% de los chicos de la edad": "% of children of that age",
+    "% de los ingresos de la provincia": "% of the province's revenue",
+    "% de los nacimientos con madres menores de 20 años": "% of births to mothers under 20",
+    "% del gasto de la provincia": "% of the province's spending",
+    "hechos cada 100.000 habitantes": "incidents recorded per 100,000 residents",
+    "muertes de menores de un año cada 1.000 nacidos vivos": "deaths of children under 1 year old per 1,000 live births",
+    "pesos corrientes por alumno de gestión estatal por año": "pesos per public school student a year, at current prices",
+    "tasa neta, %": "net enrollment rate, %",
+    "víctimas cada 100.000 habitantes": "victims per 100,000 residents",
+    "Agua de red": "Piped water",
+    "Cloacas": "Sewer connection",
+    "Computadora": "Computer",
+    "Necesidades básicas insatisfechas": "Unmet basic needs",
+    "Sin obra social, prepaga ni plan estatal": "No health insurance or government health plan",
+    "% de las personas en viviendas particulares": "% of people in private households",
+    "% de los hogares": "% of households",
+    "% de los hogares con desagüe a red cloacal": "% of households with a toilet draining to the public sewer",
+    "Bajo riesgo con internación simple": "Low-risk, with basic inpatient care",
+    "Alto riesgo con terapia intensiva": "High-risk, with intensive care",
+    "Mediano riesgo con internación con cuidados especiales": "Medium-risk, with special-care inpatient units",
+    "Alto riesgo con terapia intensiva especializada": "High-risk, with specialized intensive care",
     "Alimentos y bebidas no alcohólicas": "Food and non-alcoholic beverages",
     "Bebidas alcohólicas y tabaco": "Alcoholic beverages and tobacco",
     "Prendas de vestir y calzado": "Clothing and footwear",
@@ -8830,6 +8925,169 @@
         "Source: Presupuesto Abierto (open budget portal), Secretariat of the Treasury. GDP deflator: INDEC, via World Bank"
       ]
     }
+  },
+  "historia": {
+    "_": "La historia de cada provincia (etapa 5, 10 de diciembre de 2026): cada párrafo, por la huella de su castellano (provincias_historia.json, como lo escribe historia_prov en 03). Los títulos de las fuentes quedan en su idioma.",
+    "02": [
+      ["2c811a02", "Juan de Garay founded the city on June 11, 1580, under the name Ciudad de la Santísima Trinidad y Puerto de Santa María del Buen Ayre. He did so on the same site where Pedro de Mendoza had built the first settlement in 1536, which was abandoned a few years later. In 1880, Law 1029 federalized the city as the capital of the Republic. The 1994 constitutional reform gave it an autonomous system of government (Article 129). In 1996 the city elected its first head of government, Fernando de la Rúa, and adopted its own Constitution."],
+      ["31730040", "The city was the seat of the Governorate of the Río de la Plata from 1617 and the capital of the Viceroyalty of the Río de la Plata from 1776. Before the conquest, the Querandí people roamed the area. They were hunters, fishers and gatherers, and they resisted the first Spanish settlement."],
+      ["9536e4ee", "The city was the seat of the Buenos Aires provincial government, and from 1826 it was at the center of the dispute over the capital. After the Battle of Caseros, the revolution of September 11, 1852, separated Buenos Aires from the Confederation until the Battle of Pavón, in 1861. In 1880 the national government defeated the troops of Governor Carlos Tejedor and federalized the city with Law 1029."],
+      ["1aa5db4f", "The city was Querandí land and later the gateway for Spanish, Italian, Syrian, Lebanese, Polish and Russian immigration. Today the leading sectors of its economy are commerce, health care, financial services, education, software and the cultural industries. Tango was born in the Río de la Plata region and has been part of the Intangible Cultural Heritage of Humanity since 2009."],
+      ["d2d3e6a5", "Line A of the subway, opened on December 1, 1913, between Plaza de Mayo and Plaza Miserere, was the first subway in Latin America."]
+    ],
+    "06": [
+      ["a2c862f9", "Governor Dardo Rocha founded La Plata on November 19, 1882, in the Lomas de la Ensenada. This gave the province a new capital after the federalization of Buenos Aires City. Senator José Hernández had proposed the name. In February 1820, after the fall of the Directorate, a Board of Representatives was formed in Buenos Aires Province. The Board elected Manuel de Sarratea governor. Starting in September of that year, the government of Martín Rodríguez organized the province's institutions."],
+      ["3daea9fa", "It was part of the Governorate of the Río de la Plata and, from 1782, of the Intendancy of Buenos Aires in the Viceroyalty of the Río de la Plata. Its territory was inhabited by the Querandí, the Pampa and the Tehuelche. In the 19th century, Mapuche and Ranquel groups settled in the west."],
+      ["541843c7", "Under Governor Juan Manuel de Rosas, Buenos Aires signed the Federal Pact with Santa Fe and Entre Ríos in 1831. After the Battle of Caseros, the province remained separate from the Confederation and from the 1853 Constitution. The separation lasted until 1861, when Bartolomé Mitre defeated Justo José de Urquiza at Pavón. In 1880 it lost its capital with the federalization of Buenos Aires City."],
+      ["8c656076", "It was the land of the Querandí, the Pampa and the Tehuelche. In colonial times it lived off wild cattle hunts and meat-salting plants. Today it produces wheat, corn, soybeans, sunflower and barley, and holds a large share of the country's cattle. It also has automotive, metalworking, oil refining, pharmaceutical, fishing, dairy and meatpacking industries."],
+      ["c2a94b80", "La Plata was planned before it was built: engineer Pedro Benoit's team drew its plan with diagonal avenues, which is why it is known as the City of Diagonals."]
+    ],
+    "10": [
+      ["630519c7", "Fernando de Mendoza Mate de Luna, the governor of Tucumán, founded San Fernando del Valle de Catamarca on July 5, 1683. Before that, the city had moved several times from Londres de la Nueva Inglaterra, founded by Juan Pérez de Zurita in 1558. On August 25, 1821, an open cabildo (town council) declared that Catamarca was as free as the other provinces. It also dissolved Catamarca's union with the Republic of Tucumán and confirmed Nicolás Avellaneda y Tula as governor."],
+      ["81cc6b22", "It belonged to the Governorate of Tucumán. From 1782 it was a sub-intendancy of the Intendancy of Salta del Tucumán, within the Viceroyalty of the Río de la Plata. Its territory was home to peoples of the Diaguita culture, farmers who later came under Inca rule. The Calchaquí wars delayed Spanish settlement."],
+      ["4a8160de", "In 1840 Governor José Cubas brought the province into the Coalition of the North against Juan Manuel de Rosas. Cubas was executed in 1841. On July 9, 1853, Friar Mamerto Esquiú preached the sermon at the oath to the Constitution. After the Battle of Pavón, Felipe Varela, a native of Catamarca, led the last uprising of the caudillos (regional strongmen) of the interior."],
+      ["1c7c2c68", "It was the land of Diaguita peoples and later of Spanish colonization. Today its economy combines metal and lithium mining with olives, walnuts, tobacco and the raising of goats and cattle. Every July, the National and International Poncho Festival brings together spinners and weavers of sheep, llama and vicuña wool."],
+      ["711e956b", "On its border with Chile stands Ojos del Salado, considered the highest volcano in the world."]
+    ],
+    "14": [
+      ["d44b5f4e", "Jerónimo Luis de Cabrera, the governor of Tucumán, founded the city on July 6, 1573, on the banks of the Suquía River under the name Córdoba de la Nueva Andalucía. In January 1820, after the Arequito mutiny, the provincial assembly declared that sovereignty resided in Córdoba. On March 18 the Chamber of Representatives was installed, and the province celebrates that date as its autonomy day. A few days later, Juan Bautista Bustos was elected governor."],
+      ["aee3d3fb", "It belonged to the Governorate of Tucumán. From 1783 the city was the capital of the Intendancy of Córdoba del Tucumán, and its first governor-intendant was the Marquis of Sobremonte. Its territory was inhabited by the Comechingón in the hills and by the Sanavirón in the north, toward the Dulce River and the Mar Chiquita lagoon."],
+      ["88a7e92b", "Juan Bautista Bustos governed until 1829, when José María Paz defeated him at San Roque and La Tablada. In 1830 Paz defeated Facundo Quiroga at Oncativo and formed the League of the Interior with nine provinces. The League opposed the Federal Pact of 1831. After Paz was captured in 1831, the League's provinces joined the Federal Pact."],
+      ["9bf4731c", "The Comechingón and the Sanavirón populated the territory when the Spanish arrived. The Jesuits left behind the Jesuit Block and the Jesuit Estancias. In the late 19th century, farming colonies drew immigrants, mostly Italians. Today it produces soybeans, corn, wheat and peanuts, and has automotive, machinery, food and aerospace industries. Cuarteto is the province's own music."],
+      ["f0f31094", "The National University of Córdoba traces its origin to the Colegio Máximo that the Jesuits opened in 1613 and is the oldest university in the country."]
+    ],
+    "18": [
+      ["f74eb3b5", "The adelantado Juan Torres de Vera y Aragón founded the city on April 3, 1588, at the place known as Siete Corrientes, under the name ciudad de Vera. Over time the names San Juan de Vera de las Siete Corrientes and, finally, Corrientes took hold. In 1814 Corrientes left the jurisdiction of Buenos Aires. On April 20, its cabildo (town council) declared the province's independence under the federal system, with José Gervasio Artigas as Protector. On September 10, Supreme Director Gervasio Antonio de Posadas made it a province by decree."],
+      ["8fdaba7a", "From 1617 it was a lieutenant governorship of the Governorate of the Río de la Plata, based in Buenos Aires. It later became part of the Intendancy of Buenos Aires of the Viceroyalty. Its territory is what the Guaraní called Taragüí. In the 17th and 18th centuries it had Jesuit missions such as Yapeyú, Santo Tomé, La Cruz and San Carlos."],
+      ["a92d9b86", "Governor Pedro Ferré disputed customs revenue with Buenos Aires. The province joined the Federal Pact of 1831 late. In 1839 Governor Genaro Berón de Astrada confronted Juan Manuel de Rosas and was defeated at Pago Largo. In 1851 Corrientes sided with Justo José de Urquiza and supplied troops for the Battle of Caseros."],
+      ["069f36ff", "It was Guaraní land and the land of Jesuit missions. Since 2004 Guaraní has been an alternative official language of the province. Today it produces rice, yerba mate, tea and tobacco, and shares the Yacyretá-Apipé hydroelectric complex. In 2020 UNESCO added chamamé, with its close-embrace dance and the sapukay, to its list of Intangible Cultural Heritage."],
+      ["1f41fe55", "The city's name comes from seven rocky points that jut into the Paraná River and create strong currents. Each has its own name, such as Aldana, Tacurú or Arazatí."]
+    ],
+    "22": [
+      ["94fe1079", "Resistencia was founded on February 2, 1878, as a farming colony of Italian immigrants from Friuli. It was built on the site of the former Jesuit mission of San Fernando del Río Negro, founded in 1750 for the Abipón. Law 14,037, promulgated on August 8, 1951, made the National Territory of Chaco a province. From 1951 to 1955 the province was called Provincia Presidente Perón. Its first elected authorities took office in 1953."],
+      ["f9531fcf", "Until the late 19th century, the Gran Chaco was the territory of the Qom, Moqoit, Wichí and Abipón peoples, with few colonial enclaves. In 1872 the national government created the Governorate of Chaco, with its capital in Villa Occidental. Law 1532 of 1884 organized the National Territory of Chaco, with its capital in Resistencia."],
+      ["3f203e75", "It was the land of the Qom, the Moqoit and the Wichí. Their languages have been official since 2010, alongside Spanish. Starting in 1878, European settlers arrived, first from Friuli, along with migrants from Paraguay and other provinces. The economy shifted from quebracho and tannin to cotton. Today it is based on cotton, soybeans, livestock and logging."],
+      ["a7c17b3c", "In Campo del Cielo, near Gancedo, lies El Chaco, considered the second-largest meteorite in the world after the Hoba meteorite in Namibia."]
+    ],
+    "26": [
+      ["ed94bbeb", "On September 15, 1865, Julián Murga, the commander of Patagones, signed the founding charter of Rawson. It was the town of the Welsh settlers who arrived on the sailing ship Mimosa. Its name honors Interior Minister Guillermo Rawson. Law 14,408, promulgated on June 28, 1955, made the National Territory of Chubut a province. It also returned to it the lands of the Military Governorate of Comodoro Rivadavia, which had been separated in 1944."],
+      ["449ccec2", "It was part of the Governorate of Patagonia, created by Law 954 of 1878. Under Law 1532 of 1884, it became the National Territory of Chubut, with no representation in Congress. It was the land of the Tehuelche, whom the Spanish called Patagones, and of Mapuche groups. From 1865 it received the Welsh colony of the lower Chubut River valley."],
+      ["08f04a13", "It was the land of the Tehuelche and the Mapuche, and from 1865 of Welsh settlers. The Welsh heritage lives on in the teahouses and chapels of Gaiman and Trevelin. Today most of the Indigenous communities identify as Mapuche-Tehuelche. Its economy rests on oil, fishing, aluminum from Puerto Madryn, wool and tourism on the Península Valdés."],
+      ["2c958a4f", "The Argentine state first struck oil on December 13, 1907, in Comodoro Rivadavia, in a well drilled in search of water. That date is now Oil and Gas Day."]
+    ],
+    "30": [
+      ["d267e926", "Paraná had no founding act. It began as the settlement of La Baxada, across the river from Santa Fe. The municipality takes as its first official recognition the creation of the parish of the Otra Banda del Paraná, in 1730. Paraná was raised to the rank of town in 1813 and of city in 1826. On September 10, 1814, a decree by Supreme Director Gervasio Antonio de Posadas created the Province of Entre Ríos, with its capital in Concepción del Uruguay. At the same time, the territory was joining the League of the Free Peoples of José Gervasio Artigas."],
+      ["9c1a43c4", "In colonial times, its territory was split between two jurisdictions. The Paraná area answered to the cabildo (town council) of Santa Fe, and the Uruguay area to Buenos Aires. On the Uruguay River, Tomás de Rocamora founded towns in 1783. Before the conquest it was inhabited by the Chaná-Timbú, the Charrúa, the Minuán and the Guaraní."],
+      ["96e1afca", "In 1820 Francisco Ramírez created the Republic of Entre Ríos, which lasted until 1821. In 1831 Entre Ríos signed the Federal Pact with Buenos Aires and Santa Fe. In 1852 Justo José de Urquiza defeated Juan Manuel de Rosas at Caseros. From 1854 he presided over the Confederation, with its capital in Paraná, and in 1861 he withdrew from the Battle of Pavón."],
+      ["6f676b71", "The Chaná-Timbú, Charrúa, Minuán and Guaraní were joined by immigrants who came with a farming colonization that was among the first in the country. Volga Germans arrived starting in 1878, and Jewish colonies formed starting in the 1890s. Today it is the leading province in poultry production and stands out in citrus, rice, livestock and forestry."],
+      ["d5573d2a", "The Subfluvial Tunnel links Paraná and Santa Fe beneath the Paraná River and is almost three kilometers long. It opened on December 13, 1969, and was the first of its kind in South America."]
+    ],
+    "34": [
+      ["a37a8d06", "Commander Luis Jorge Fontana founded Villa Formosa on April 8, 1879. He had been sent by the governor of Chaco, Lucio V. Mansilla, to move the population of Villa Occidental. An arbitration by U.S. President Hayes had awarded that town to Paraguay. Law 14,408, promulgated on June 28, 1955, made the National Territory of Formosa a province. The province adopted its Constitution in 1957 and had its first constitutional government in 1958."],
+      ["7146232d", "From 1872 it was part of the Governorate of Chaco. The governorate's capital was in Villa Occidental, then on Cerrito Island and from 1879 in Villa Formosa. In 1884 Law 1532 created the National Territory of Formosa, north of the Bermejo River. It was the land of the Qom, Pilagá and Wichí peoples."],
+      ["f4bb40b2", "The Qom, the Pilagá and the Wichí are the Indigenous peoples the province recognizes. There is also a Nivaclé presence. Italian, Austrian and French families settled in the first colony. Today its economy is based on cattle ranching, cotton and the growing of bananas and grapefruit."],
+      ["7068680e", "The name comes from Fermosa, which means “beautiful” in old Spanish. That is what the Spanish conquistadors who traveled through the area in 1528 called it. The name survives in the Vuelta Fermosa, the bend of the Paraguay River across from the city."]
+    ],
+    "38": [
+      ["f09b0aa2", "Francisco de Argañarás y Murguía founded the city on April 19, 1593, under the name San Salvador de Velasco en el Valle de Jujuy. It was the third attempt, after the foundings of 1561 and 1575. On November 18, 1834, an assembly convened with Lieutenant José María Fascio signed the declaration of Jujuy's political autonomy. With that, the province stopped depending on Salta. The Salta legislature recognized the autonomy on December 2 of that year."],
+      ["e4061d37", "During the colonial period it was part of the Governorate of Tucumán and later of the Intendancy of Salta del Tucumán, with its capital in Salta. Its territory was inhabited by the Omaguaca, the Ocloya, the Atacama and the Chicha, among other peoples. It came under Spanish rule between the 1540s and the 1590s."],
+      ["8f844036", "In 1834 Fascio defeated the Salta forces at Castañares and secured autonomy. In 1841, after the defeat at Famaillá, the Unitarian general Juan Lavalle died in San Salvador de Jujuy at the hands of a Federalist band. Manuel Padilla and José de la Quintana represented Jujuy at the Constitutional Congress of 1853."],
+      ["16bd9fde", "It was the land of the Omaguaca, the Ocloya, the Atacama and the Chicha. Today its communities identify as Kolla, Guaraní, Omaguaca, Quechua and Atacama, among other peoples. Its economy combines agriculture (sugar and tobacco), livestock, the mining of lithium, lead, silver and zinc, and tourism in the Quebrada de Humahuaca, a World Heritage Site since 2003."],
+      ["f71542f4", "Jujuy's official flag is the National Flag of Civil Liberty, a white cloth bearing the coat of arms of the Assembly of the Year XIII. Manuel Belgrano presented it to the cabildo (town council) of Jujuy on May 25, 1813. In 2015 Law 27,134 declared it a historic national symbol."]
+    ],
+    "42": [
+      ["c790651e", "Tomás Mason founded Santa Rosa on April 22, 1892, under the name Santa Rosa de Toay, in memory of his wife, Rosa Funston. From 1900, the city replaced General Acha as the seat of the territory's authorities. Law 14,037, passed on July 20, 1951, and promulgated on August 8 of that year, made provinces of the national territories of La Pampa and Chaco."],
+      ["0d835c09", "Until the military campaigns of 1879 led by Julio Argentino Roca, it was the land of Indigenous peoples such as the Ranquel. The most populated center of the Ranquel was Leubucó. Law 1532 of 1884 created the National Territory of La Pampa there. It depended on the national government and had no representation in Congress."],
+      ["5b51a6b9", "It was the land of the Ranquel, who still celebrate We Tripantu in Leubucó. After 1879 it received farming immigrants, with communities such as the Volga Germans in Colonia Barón. Today it specializes in agriculture, cattle ranching and hydrocarbon extraction."],
+      ["42f67ef3", "The caldén is a tree that grows only in Argentina. The caldenal, the forest it forms, covers much of La Pampa's territory. The province is promoting a national park there to preserve a sample of that forest."]
+    ],
+    "46": [
+      ["6c66b46f", "The governor of Tucumán, Juan Ramírez de Velasco, founded the city on May 20, 1591, under the name Todos los Santos de la Nueva Rioja. On March 1, 1820, after the fall of the Directorate, an assembly declared the autonomy of La Rioja and named General Francisco Ortiz de Ocampo its first autonomous governor."],
+      ["b8f29b35", "It was part of the Governorate of Tucumán. The governor of Tucumán founded the Riojan capital to strengthen colonial control of the region. It was the land of the Diaguita in the northwest, the Capayán in the west and the Olongasta in the plains."],
+      ["33f64d56", "Juan Facundo Quiroga, the Federalist caudillo (regional strongman) of the Llanos, lost to José María Paz at La Tablada and Oncativo. He later defeated the League of the Interior and died at Barranca Yaco in 1835. Ángel Vicente Peñaloza carried on the Federalist cause until his death in Olta in 1863. Felipe Varela led the rebellion of the Colorados from Guandacol."],
+      ["8d282aaf", "It was the land of the Diaguita, the Capayán and the Olongasta, roots the province recognizes among its symbols. The Museo de los Caudillos in Chepes preserves the memory of Quiroga, Peñaloza and Varela. Today its economy rests on olives, grapes, walnuts, the textile industry and tourism in Talampaya. Olives are its main export, and among its grapes the Torrontés Riojano stands out."],
+      ["4b71639d", "A provincial law, Law 8,742, established the Riojan poncho, with a red background, as an official symbol of La Rioja in recognition of its Diaguita and Capayán origins."]
+    ],
+    "50": [
+      ["eb86d9e0", "Captain Pedro del Castillo founded the city on March 2, 1561, as Ciudad de Mendoza del Nuevo Valle de La Rioja, in honor of the governor of Chile, García Hurtado de Mendoza. In 1562 Juan Jufré moved it a few meters away under the name Ciudad de la Resurrección. Mendoza has been an autonomous province since 1820. A document signed on March 1 of that year dissolved the Governorate Intendancy of Cuyo, created in 1813. Mendoza, San Juan and San Luis became separate provincial states. The Board of Representatives of Mendoza met for the first time on July 12, 1820."],
+      ["a2d3b57d", "It was part of the Corregimiento of Cuyo, which depended on the Captaincy General of Chile. In 1776 it passed to the Viceroyalty of the Río de la Plata and in 1783 to the Intendancy of Córdoba del Tucumán. It was the land of the Huarpe, who paid tribute to the Incas from the late 15th century. The Puelche and the Pehuenche lived in the south."],
+      ["8a7426f9", "José de San Martín was governor-intendant of Cuyo between 1814 and 1816. In Mendoza he organized the Army of the Andes, which set out from El Plumerillo and crossed the Andes in 1817. After the defeat of the Coalition of the North at Rodeo del Medio, the Federalist caudillo (regional strongman) José Félix Aldao governed the province from 1841 to 1845."],
+      ["964d7265", "Before the conquest, the Huarpe, the Puelche and the Pehuenche lived there. The Huarpe built the first irrigation systems. From the late 19th century, the railroad and European immigrants drove winemaking. Today its economy rests on grapes and wine, fruit growing, oil and tourism. Every year it celebrates the Fiesta de la Vendimia."],
+      ["17ebd95d", "Mendoza is home to Aconcagua, the highest mountain in the Americas, at 6,960.8 meters according to the official measurement of Argentina's National Geographic Institute (IGN)."]
+    ],
+    "54": [
+      ["b3c6f139", "Posadas grew out of the Trinchera de San José, a Paraguayan military post on the Paraná. The city dates its founding to November 8, 1870, when Corrientes made it the seat of the Candelaria department. In 1879 it was renamed Posadas, after Supreme Director Gervasio Antonio de Posadas. In 1884 it joined the Misiones territory as its capital. Misiones has been a province since 1953. That year national law 14,294 made a province of the National Territory of Misiones, created in 1881 by the law that federalized the territory."],
+      ["dea3ce9d", "On Guaraní lands, starting in the early 17th century, the Jesuits founded 30 mission towns, 12 of them in what is now the province. They ran them until their expulsion in 1767. Between 1832 and 1881, until the creation of the National Territory of Misiones, the territory was occupied by Corrientes and Paraguay, and from 1865 by Corrientes alone."],
+      ["a666adbe", "José Gervasio Artigas named Andrés Guacurarí y Artigas commander general of Misiones. Guacurarí governed the province within the League of the Free Peoples between 1815 and 1819 and fought Paraguayan and Portuguese-Brazilian forces. In 1817 those wars destroyed several of the old Jesuit towns. According to the provincial government's periodization, Misiones was a federal province until 1832."],
+      ["6380f1ac", "The Guaraní had inhabited the region since around the year 1000 and lived in the Jesuit missions. From the late 19th century, Polish, Ukrainian, German, Swiss, Swedish and Japanese settlers arrived, among others. The National Immigrant Festival, in Oberá, celebrates that heritage. Today its economy is based on forestry, yerba mate, tea and tourism."],
+      ["575e6a73", "The Moconá Falls, on the Uruguay River, do not drop head-on but sideways: the water spills along a geological fault that runs parallel to the riverbed."]
+    ],
+    "58": [
+      ["1ea8b54e", "The city of Neuquén was founded on September 12, 1904, at the site known as Confluencia, when the territory's governor, Carlos Bouquet Roldán, moved the capital there from Chos Malal. He did so under a decree from President Julio Argentino Roca. It has been the capital ever since. Neuquén has been a province since 1955, when national law 14,408 made a province of the National Territory of Neuquén along with other national territories. Its Constitution was adopted on November 29, 1957."],
+      ["5d642480", "It was inhabited by the Pehuenche, the Puelche and the northern Tehuelche and, after a process of Araucanization, by the Mapuche people. Starting in 1879, Julio Argentino Roca led the military campaign known as the Conquest of the Desert. Afterward, Law 1532 of 1884 created the National Territory of Neuquén, with governors appointed by the national government."],
+      ["ce28bd8f", "From the late 19th century, people arrived from Chile, Mendoza and the Pampas region and joined the Indigenous peoples, mostly Mapuche. Its economy revolves around oil and gas from the Neuquén basin, home to Vaca Muerta. It also relies on hydroelectric power generation, pear and apple growing and mountain tourism."],
+      ["c624429f", "In 1993 Rubén Carolini found near Villa El Chocón the remains of Giganotosaurus carolinii, one of the largest carnivorous dinosaurs known. It bears his surname and is on display at the Museo Ernesto Bachmann."]
+    ],
+    "62": [
+      ["5eb0bf37", "Francisco de Viedma y Narváez founded the fort of Nuestra Señora del Carmen on April 22, 1779, on the south bank of the Río Negro. After a flood, the fort moved to the north bank, now Carmen de Patagones. The southern settlement, Mercedes de Patagones, has been called Viedma since an 1879 decree. Río Negro has been a province since 1955, when national law 14,408 made a province of the National Territory of Río Negro. Its Constitution was adopted in 1957. In 1973 provincial law 852 set Viedma as the permanent capital."],
+      ["e401b6d8", "It was inhabited by the Tehuelche, the Puelche, the Pehuenche and the Mapuche. After the military campaigns against Indigenous peoples known as the Conquest of the Desert, it became part of the Governorate of Patagonia, created in 1878 with its seat in Viedma. From 1884 it was the National Territory of Río Negro, with governors appointed by the national government."],
+      ["76fe4d6d", "The Tehuelche roamed the plateau as hunters and gatherers. Today the Mapuche are the province's main Indigenous people. Italian, Spanish, Syrian and Lebanese immigrants arrived, and irrigation and the railroad shaped the Alto Valle. The leading parts of its economy are pear and apple growing, tourism in Bariloche, El Bolsón and Las Grutas, and hydrocarbons."],
+      ["3a765139", "One of the largest colonies of burrowing parrots in the world nests in the cliffs of the El Cóndor beach resort, near Viedma, with thousands of nests dug into the rock along some 12 kilometers."]
+    ],
+    "66": [
+      ["ab948fb9", "Hernando de Lerma, governor of Tucumán appointed by Viceroy Francisco de Toledo, founded the city on April 16, 1582. He named it San Felipe y Santiago de Lerma en el Valle de Salta, and over time the name was shortened to Salta. Salta has been a province since October 1814. That month, a decree by Supreme Director Gervasio Antonio de Posadas split the Intendancy of Salta del Tucumán in two and created the province of Salta. Jujuy was part of it until it separated in 1834."],
+      ["f300cb78", "It was part of the Governorate of Tucumán, under the Viceroyalty of Peru, and later of the Intendancy of Salta del Tucumán. Its territory was home to the Diaguita Calchaquí, Kolla, Atacama, Lule, Wichí, Chorote, Chané and Guaraní, among other peoples."],
+      ["da47ebe3", "In 1813 Manuel Belgrano's Army of the North defeated the royalists at the Battle of Salta. Martín Miguel de Güemes, governor from 1815 to 1821, defended the northern frontier with gaucho militias. In 1840 Salta joined the Coalition of the North against Juan Manuel de Rosas. Facundo de Zuviría, a native of Salta, presided over the 1853 Constitutional Congress."],
+      ["e61f24d4", "At least 14 Indigenous peoples live in the province, among them the Wichí, Kolla, Guaraní, Chané and Diaguita Calchaquí. Its economy combines tobacco, sugarcane, beans and grapes with the mining of borates, lithium and gold. It also has tourism, based in the capital."],
+      ["4c141f24", "The Tren a las Nubes (Train to the Clouds) was built between 1921 and 1948. It crosses the La Polvorilla viaduct at 4,220 meters above sea level and is one of the highest-running trains in the world."]
+    ],
+    "70": [
+      ["5179674d", "Juan Jufré founded the city on June 13, 1562, under the name San Juan de la Frontera, on the orders of Francisco de Villagra. According to the traditional account, a flood of the San Juan River destroyed it in 1593 and the city moved farther south. San Juan has been an autonomous province since 1820. A document signed on March 1 of that year dissolved the Governorate Intendancy of Cuyo, created in 1813. San Juan, Mendoza and San Luis remained as separate provincial states."],
+      ["1597f927", "Like the other cities of Cuyo, San Juan was founded and governed from Chile, within the Corregimiento of Cuyo. In 1776 it passed to the Viceroyalty of the Río de la Plata and in 1783 to the Intendancy of Córdoba del Tucumán. It was the land of the Huarpe, who paid tribute to the Incas from the late 15th century."],
+      ["fb9497a8", "It was part of the Governorate Intendancy of Cuyo, which José de San Martín governed from 1814 to 1816 while he organized the Army of the Andes. In 1841 the Federalist governor Nazario Benavídez and José Félix Aldao of Mendoza fought the Coalition of the North. Domingo Faustino Sarmiento was born in San Juan in 1811. He governed the province from 1862 and was president from 1868 to 1874."],
+      ["207c43e8", "Before the conquest the Huarpe lived there, and they paid tribute to the Incas. Today its economy rests on mining, above all gold in the Andes, on grapes for wine and grape must in the oases of Tulum, Ullum and Zonda, on olives and on solar energy."],
+      ["339c1cac", "Ischigualasto Provincial Park has been a World Heritage Site since 2000, together with Talampaya National Park. It holds the most complete continental fossil record of the Triassic and remains of Eoraptor, one of the first dinosaurs."]
+    ],
+    "74": [
+      ["3c60fa7b", "Luis Jufré de Loaysa y Meneses, corregidor of Cuyo, founded the city on August 25, 1594, under the name San Luis de Loyola Nueva Medina de Río Seco, on the orders of the governor of Chile, Martín García Oñez de Loyola. San Luis has been an autonomous province since 1820. After the Intendancy of Cuyo was dissolved, an open cabildo (town council) held in late February of that year laid the foundations of its self-government. José Santos Ortiz was among the promoters of that autonomy."],
+      ["05c85052", "It was born in the Corregimiento of Cuyo, which depended on Chile. Around 1810 it belonged to the Intendancy of Córdoba del Tucumán, and in 1813 it passed to the Intendancy of Cuyo, with its capital in Mendoza. It was inhabited by the Huarpe and the Comechingón. The Quinto River separated the Huarpe in the north from the Ranquel in the south."],
+      ["3430ecbb", "Pablo Lucero governed in the Rosas era with extraordinary powers. In 1855, with Justo Daract as governor, the first provincial Constitution was enacted. Juan Saá, governor from 1860, fought at Pavón. After that battle, Juan Esteban Pedernera, a native of San Luis and vice president under Santiago Derqui, exercised the national executive power and declared the government of the Confederation ended."],
+      ["8b780905", "From 1594 the Huarpe and the Comechingón were joined by Spaniards who came from Chile. In the wars of independence, the province contributed grenadiers and cattle to the Army of the Andes. Today its economy combines industry with cattle ranching, corn, mining and tourism. Industry, driven by a promotion regime, is concentrated in San Luis and Villa Mercedes."],
+      ["feead30d", "Residents of San Luis are called puntanos, after Punta de los Venados (Deer Point), the end of the mountain range where the city was built. The deer of the area appear on the provincial coat of arms."]
+    ],
+    "78": [
+      ["c9da0adc", "Río Gallegos was born on December 19, 1885, when a maritime subprefecture was set up beside the river of the same name. In 1888 Governor Ramón Lista moved the territory's capital there from Puerto Santa Cruz. Law 14,408 of 1955 made the territory of Santa Cruz a province within Patagonia Province. Decree-Law 21,178 of 1956, in force since March 1, 1957, set the boundaries of the province of Santa Cruz. Its Constitution was enacted on November 28, 1957."],
+      ["4df78a96", "It was the land of the Tehuelche, or Aonikenk, hunters and gatherers. In 1859 Luis Piedra Buena set up an outpost on Pavón Island, on the Santa Cruz River, which the native peoples visited. In 1884 Law 1532 organized the region as a national territory, with its capital in Puerto Santa Cruz until 1888."],
+      ["e82fae82", "Between 1878 and 1920 the Tehuelche were joined by the settlers of the sheep estancias (ranches). Many came from the Malvinas Islands, and there were also English, Scottish, Croatian and German settlers. Today its main activities are oil and gas, gold and silver mining, fishing, sheep ranching and tourism in El Calafate and El Chaltén."],
+      ["e5dd60cd", "The Gran Bajo de San Julián holds Laguna del Carbón, about 105 meters below sea level. It is the deepest depression in the country in the records of the National Geographic Institute (IGN), and one of the largest in the Southern and Western Hemispheres."]
+    ],
+    "82": [
+      ["63c005e4", "Juan de Garay founded Santa Fe on November 15, 1573, near present-day Cayastá. Because of floods and conflicts with Indigenous peoples, the city moved about 70 kilometers south between 1651 and 1660. There it settled as Santa Fe de la Vera Cruz. In April 1815, an open cabildo (town council) elected Francisco Candioti governor, and Santa Fe stopped depending on Buenos Aires. The province lost that autonomy months later. It regained it in 1816, with the uprising of Mariano Vera and Estanislao López."],
+      ["c3c54b81", "From 1573 it was a lieutenant governorship, with Juan de Garay as its first lieutenant governor. It depended on Buenos Aires until 1815. Its territory was inhabited by the Qom (Toba), Mocoví, Abipón, Guaraní, Timbú, Quiloaza, Mocoretá and Coronda, among other peoples."],
+      ["e7f2cb76", "Estanislao López governed Santa Fe from 1818 to 1838. In 1819 he promoted its Provisional Statute, the first provincial constitution in the country. The Federal Pact among Buenos Aires, Santa Fe and Entre Ríos was signed in Santa Fe in 1831. The national Constitution was enacted in that city on May 1, 1853."],
+      ["6aff1e39", "From the middle of the 19th century, the Indigenous peoples were joined by European immigrants, mostly Swiss, German and Italian, who founded farming colonies such as Esperanza, Humboldt and Rafaela. Today its main production chains are oilseeds, dairy and farm machinery."],
+      ["bedca8cc", "Agriculture Day is celebrated every September 8 because on that day in 1856 Esperanza was founded in Santa Fe. It is considered the first organized farming colony in the country."]
+    ],
+    "86": [
+      ["48394b63", "In 1553 Francisco de Aguirre moved the city of El Barco, founded in 1550 by Juan Núñez de Prado, and gave it the name Santiago del Estero. It is the oldest city in the country among those still standing. On April 27, 1820, at the urging of Juan Felipe Ibarra, Santiago del Estero declared its autonomy and separated from the province of Tucumán, to which it belonged."],
+      ["6be2d41a", "Before the conquest the Lule, Vilela, Mocoví, Sanavirón and Tonocoté lived there. The Tonocoté were settled farmers between the Dulce and Salado rivers. Sources from the 16th century add the Jurí and the Diaguita. The founding of the city pitted Juan Núñez de Prado, authorized by Pedro de La Gasca, against Francisco de Aguirre, sent by Pedro de Valdivia. Until 1820 it depended on Tucumán."],
+      ["386c7228", "Juan Felipe Ibarra, elected governor in 1820, led the province for more than 30 years and aligned himself with federalism. In 1840 Santiago del Estero did not join the Coalition of the North against Rosas, which brought together the other provinces of the northwest. In 1851 he was succeeded by his nephew Manuel Taboada."],
+      ["118e71e6", "Santiago del Estero Quichua is spoken there. It is the Quechua variety with the most speakers in the country, not counting migrants from Bolivia and Peru, and most of its speakers are bilingual in Spanish. The province is the country's largest cotton producer and also lives off soybeans, corn, livestock and forests. Thousands of its farmworkers migrate to harvests in other provinces."],
+      ["4811abcf", "Law 25,681, passed in 2002, declared the capital the Mother City of Cities and Cradle of Folklore."]
+    ],
+    "90": [
+      ["b3c0f431", "Diego de Villarroel founded San Miguel de Tucumán on May 31, 1565, at the site of Ibatín, on the orders of Governor Francisco de Aguirre. Floods, malarial fevers and conflicts with the Diaguita peoples led to the city's move in 1685 to La Toma, where it stands today. On October 8, 1814, a decree by Supreme Director Gervasio Antonio de Posadas split the Intendancy of Salta del Tucumán and created the province of Tucumán, with its capital in San Miguel. The new province included Santiago del Estero and Catamarca. In 1820 Bernabé Aráoz proclaimed the Republic of Tucumán and was its president."],
+      ["60581b01", "Before the conquest, the Lule and the Tonocoté lived on the plains. The high valleys were home to peoples of Andean tradition from the Diaguita Calchaquí world, such as the Amaicha, the Quilmes and the Colalao. The Calchaquí resisted the Spanish for more than a century. Until 1814 the region depended on the Intendancy of Salta del Tucumán."],
+      ["99cf00b3", "In 1812 Manuel Belgrano defeated the royalists at the Battle of Tucumán. On July 9, 1816, the Congress declared independence in what is now the Casa Histórica. In 1840 Tucumán joined the Coalition of the North against Rosas, promoted by Marco Avellaneda, among others. The coalition broke up after Lavalle's defeat at Famaillá in 1841."],
+      ["dc2d0724", "Juan Bautista Alberdi was born in San Miguel de Tucumán in 1810. His Bases, from 1852, inspired the 1853 national Constitution. The province's economy revolves around sugarcane and lemons. Its sugar mills make it the country's largest sugar producer, and it is also the leading lemon-producing province."],
+      ["b38cf455", "At 22,524 square kilometers, it is the smallest province in the country by area. Its government presents it as the Garden of the Republic."]
+    ],
+    "94": [
+      ["879dca5c", "On October 12, 1884, the South Atlantic Expeditionary Division, under the command of Augusto Lasserre, set up a subprefecture on Ushuaia Bay. It was the first Argentine institution on the island, and that date is taken as the city's founding. An Anglican mission had existed there before, started in 1869 and later led by Thomas Bridges. Law 23,775, of April 26, 1990, declared the National Territory of Tierra del Fuego, Antártida e Islas del Atlántico Sur, the last national territory, a province. Under that law, it comprises the eastern part of Isla Grande, Isla de los Estados, the Malvinas Islands, South Georgia and South Sandwich Islands, and Antártida Argentina."],
+      ["133a0fd1", "It was inhabited by the Selk'nam (land hunters), the Haush, the Yámana (sea lion hunters) and the Kawésqar. Law 1532 of 1884 organized it as a national territory. In 1957 Decree-Law 2191 created the National Territory of Tierra del Fuego, Antártida e Islas del Atlántico Sur, with its capital in Ushuaia."],
+      ["881e7c06", "In 1902 the cornerstone of the Ushuaia prison was laid. The prisoners themselves built it, and until 1947 they also cut trees and hauled materials for the city. Since 1972, Law 19,640 has given the province a special tax and customs regime, the basis of its electronics industry. Gas and oil, fishing and tourism round out its economy."],
+      ["6326d3ac", "The Tren del Fin del Mundo (End of the World Train) runs along the old trail that inmates of the Ushuaia prison used to gather firewood and building materials."]
+    ]
   },
   "explicadores": {
     "trabajo": {

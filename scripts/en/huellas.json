@@ -359,6 +359,9 @@
     "SERIE_CIFRA.f-pesca": "b64de8fd",
     "SERIE_CIFRA.f-clima": "84012da4"
   },
+  "provincia": {
+    "parte": "79290312"
+  },
   "datos-destacados": {},
   "inicio": {
     "parte": "c9248b3a",

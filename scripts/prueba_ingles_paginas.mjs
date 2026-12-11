@@ -28,7 +28,15 @@ const TEXTOS = JSON.parse(readFileSync(fileURLToPath(new URL("./en/textos.json",
 const RESUMEN = (t => JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)).resumen)(readFileSync(join(SITIO, "datos", "fichas.js"), "utf8"));
 const filasCsv = t => t.split(/\r?\n/).filter(Boolean).map(l => [...l.matchAll(/("([^"]|"")*"|[^,]*)(,|$)/g)].slice(0, -1)
   .map(m => m[1].startsWith('"') ? m[1].slice(1, -1).replace(/""/g, '"') : m[1]));
-const PAGS = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TEXTOS.paginas);
+// el perfil de provincia (etapa 5): provincia.html y tres de sus 24 copias (la Ciudad, que se llama distinto en inglés, Tierra del Fuego, con la
+// Antártida y las Malvinas, y Chaco, la que revisa la prueba de páginas). Las copias no están en "paginas": usan la entrada de "provincia"
+const COPIAS_PROV = ["provincia-caba", "provincia-tierra-del-fuego", "provincia-chaco"];
+const PAGS = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TEXTOS.paginas).concat("provincia" in TEXTOS.paginas ? COPIAS_PROV : []);
+const confDe = pid => TEXTOS.paginas[pid] || (pid.startsWith("provincia-") ? TEXTOS.paginas.provincia : null);
+// los párrafos de la historia de las provincias en inglés: pueden nombrar en castellano lugares, personas e instituciones ("Juan de Garay",
+// "cabildo"), así que no pasan por las palabras castellanas. Cada uno tiene que ser distinto del castellano y el armado controla que estén todos
+const sinDuro = s => s.replace(/\u00a0/g, " ").normalize("NFC").trim();
+const HISTORIA = new Set(Object.values(TEXTOS.historia || {}).filter(Array.isArray).flatMap(v => v.map(([, en]) => sinDuro(en))));
 const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".geojson": "application/json", ".csv": "text/csv; charset=utf-8", ".png": "image/png", ".webp": "image/webp",
   ".svg": "image/svg+xml", ".woff2": "font/woff2", ".jpg": "image/jpeg"};
@@ -71,7 +79,7 @@ const CIFRAS = id => `(async () => {
 // los números de un texto, con el formato de cada idioma
 // los ejes cortos del inglés ("600K", "1.2M") valen lo mismo que "600 mil" y "1,2 M", y las palabras de cada idioma ("737 mil millones" y
 // "737 billion", "1.292 mil" y "1,292 thousand", "2,5 billones" y "2.5 trillion") valen lo mismo
-const numeros = (s, idioma) => [...String(s).matchAll(/[−-]?\d[\d.,]*(\s*(?:mil millones\b|mil\b|millones\b|millón\b|billones\b|billón\b|million\b|billion\b|trillion\b|thousand\b)|\s?[KM](?![\p{L}\d]))?/gu)].map(m => {
+const numeros = (s, idioma) => [...String(s).replace(/\d+\.[ªº]|\d+(st|nd|rd|th)\b/g, " ").matchAll(/[−-]?\d[\d.,]*(\s*(?:mil millones\b|mil\b|millones\b|millón\b|billones\b|billón\b|million\b|billion\b|trillion\b|thousand\b)|\s?[KM](?![\p{L}\d]))?/gu)].map(m => {
   let t = m[0].replace(/\s*(mil millones|mil|millones|millón|billones|billón|million|billion|trillion|thousand|K|M)$/, "").replace("−", "-");
   t = idioma === "es" ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
   let v = parseFloat(t);
@@ -120,6 +128,29 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       await p.eval(`(() => { const b = document.querySelector("#${id} .ver-tabla"); if (b && b.getAttribute("aria-expanded") === "true") b.click();
         document.querySelector("#${id} .tabla-datos")?.remove(); document.querySelectorAll("#${id} details").forEach(d => d.open = false); })()`);
     }
+  }
+  // el perfil de provincia con una elegida: comparar con otra jurisdicción, las capas, los niveles y el fondo del mapa de escuelas y hospitales,
+  // una búsqueda, la ficha de su primer resultado, una sin resultados y la tabla por departamento. Las cifras: las tarjetas, los censos y lo de las
+  // escuelas y los hospitales (los puestos no: el castellano los da con número, "3.ª", y el inglés con letras, "third")
+  if (await p.eval(`!!document.getElementById("prov-grid") && !!document.body.dataset.prov`)) {
+    for (let k = 0; k < 60 && !(await p.eval(`!!document.querySelector("#est-lead")?.textContent.trim()`)); k++) await espera(250);
+    await p.eval(`(() => { const s = document.getElementById("compara-sel"); if (s) { s.selectedIndex = 1; s.dispatchEvent(new Event("change", {bubbles: true})); } })()`);
+    await espera(500); await juntar();
+    const est = async () => (await p.eval(`[...document.querySelectorAll("#est-lead, #est-tabla td")].map(e => e.textContent)`));
+    const cifrasEst = await est();
+    for (const caja of ["est-capa", "est-nivel", "est-fondo"]) {
+      const n = await p.eval(`document.querySelectorAll("#${caja} button").length`);
+      for (let i = 0; i < n; i++) { await p.eval(`document.querySelectorAll("#${caja} button")[${i}].click()`); await espera(400); await juntar(); }
+    }
+    await p.eval(`document.querySelector('#est-capa button[data-m="e"]')?.click()`); await espera(300);
+    for (const q of ["escuela", "zzqx"]) {
+      await p.eval(`(() => { const e = document.getElementById("est-q"); e.value = ${JSON.stringify(q)}; e.dispatchEvent(new Event("input", {bubbles: true})); })()`);
+      await espera(400); await juntar();
+      await p.eval(`document.querySelector("#est-resultados button[data-i]")?.click()`); await espera(500); await juntar();
+    }
+    await p.eval(`document.querySelectorAll("#prov-est details, .est-tabla-desp, details").forEach(d => d.open = true)`); await espera(300); await juntar();
+    if (completo !== "sin-cifras") cifras.perfil = await p.eval(`({clave: "", graf: [...document.querySelectorAll("#prov-grid .dp-num, #prov-destaca .dp-num, #prov-censos .dp-num, #prov-censos td")].map(e => e.textContent),
+      tabla: ${JSON.stringify(cifrasEst)}})`);
   }
   // la portada: la tarjeta del mapa de dos provincias con una aclaración por un dato distorsionado (CABA y Neuquén), con sus cifras, las cifras
   // de los datos destacados (la de arriba y las de las filas) y el buscador del encabezado
@@ -181,7 +212,9 @@ const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANS
   // los metros cuadrados por habitante de las áreas protegidas (Naturaleza)
   "m²",
   // los meses abreviados que se escriben igual en inglés (el gráfico de los meses de Energía)
-  "Feb", "Mar", "May", "Jun", "Jul", "Sep", "Oct", "Nov"]);
+  "Feb", "Mar", "May", "Jun", "Jul", "Sep", "Oct", "Nov",
+  // el fondo del mapa de escuelas y hospitales del perfil de provincia
+  "Color"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
@@ -194,7 +227,11 @@ const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-L
   // Pobreza y hogares: los programas sociales sin datos por provincia
   "Volver al Trabajo", "Acompañamiento Social", "Prestación Alimentar",
   // Naturaleza: el primer parque nacional, con su traducción al lado
-  "Parque Nacional del Sud"];
+  "Parque Nacional del Sud",
+  // el nombre corto de la provincia elegida en la barra (CORTO_CHIP en datina.js), igual en los dos idiomas
+  "T. del Fuego", "Sgo. del Estero",
+  // el departamento de Tierra del Fuego (el nombre argentino, decisión del autor del 9 de diciembre de 2026) y la biblioteca del mapa, en sus créditos
+  "Antártida Argentina", "Leaflet"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {
@@ -202,8 +239,10 @@ for (const pid of PAGS) {
   // la portada es index.html ("inicio" en textos.json)
   const ruta = pid === "inicio" ? "" : pid;
   const en = await recorrer(`${B}en/${ruta}`, "en", "completo");
-  // con ?prov= la portada lleva al perfil de la provincia (también en castellano): ahí la provincia queda elegida como la deja el lector, guardada
-  const enProv = pid === "inicio" ? await recorrer(`${B}en/`, "en", "sin-cifras", "02") : await recorrer(`${B}en/${ruta}?prov=02`, "en", "sin-cifras");
+  // con ?prov= la portada lleva al perfil de la provincia (también en castellano): ahí la provincia queda elegida como la deja el lector, guardada.
+  // Una copia del perfil ya tiene su provincia (?prov= la cambiaría por otra): se recorre una sola vez
+  const enProv = pid.startsWith("provincia-") ? {vistos: new Set(), rotos: new Set(), errores: []}
+    : pid === "inicio" ? await recorrer(`${B}en/`, "en", "sin-cifras", "02") : await recorrer(`${B}en/${ruta}?prov=02`, "en", "sin-cifras");
   const es = await recorrer(`${B}${ruta}`, "es", "completo");
   const html = readFileSync(join(SITIO, "en", `${pid === "inicio" ? "index" : pid}.html`), "utf8");
   // los lugares de las tablas de la página (sus fichas): las palabras de sus nombres pueden quedar como están
@@ -217,6 +256,17 @@ for (const pid of PAGS) {
     filas.slice(1).forEach(f => { const c = f.split(","); cols.forEach(i => c[i] && c[i] !== "CABA" && lugares.add(c[i].normalize("NFC"))); });
   }
   // también con su nombre en inglés (EN.nom: "Gran" es "Greater"), y los nombres propios que aparecen en los textos sin estar en las tablas
+  // en el perfil de provincia, las capitales y los nombres, las localidades y los domicilios de sus escuelas y hospitales (CABA en ?prov=02)
+  if (pid === "provincia" || pid.startsWith("provincia-")) {
+    filasCsv(readFileSync(join(SITIO, "datos", "capitales.csv"), "utf8")).slice(1).forEach(f => f[2] && lugares.add(f[2].normalize("NFC")));
+    const cod = (html.match(/<body[^>]*data-prov="(\d\d)"/) || [, "02"])[1];
+    const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", "establecimientos", `${cod}.csv`), "utf8"));
+    const cols = ["nombre", "loc", "dom"].map(c => cab.indexOf(c));
+    filas.forEach(f => cols.forEach(i => f[i] && lugares.add(f[i].normalize("NFC"))));
+    // y los nombres de los departamentos del mapa (departamentos.topo.json: "1° de Mayo", "Antártida Argentina")
+    const topo = JSON.parse(readFileSync(join(SITIO, "datos", "departamentos.topo.json"), "utf8"));
+    Object.values(topo.objects).forEach(o => (o.geometries || []).forEach(g => Object.values(g.properties || {}).forEach(v => typeof v === "string" && /\p{L}/u.test(v) && v.length > 2 && lugares.add(v.normalize("NFC")))));
+  }
   for (const l of [...lugares]) if (l.startsWith("Gran ")) lugares.add("Greater " + l.slice(5));
   PROPIOS.forEach(l => lugares.add(l));
   // los nombres propios que quedan como están ("tal_cual" de textos.json: personas, partidos, bloques y lugares de nacimiento de Instituciones
@@ -264,14 +314,14 @@ for (const pid of PAGS) {
     r.rotos.forEach(x => problemas.push(`${pid}: enlace a un archivo que no existe: ${x}`));
     for (const s of r.vistos) {
       if (es.vistos.has(s) && quedan(s).length) problemas.push(`${pid}: igual que en castellano: «${s.slice(0, 120)}»`);
-      else if (!esLugar(s) && ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
+      else if (!esLugar(s) && !HISTORIA.has(sinDuro(s)) && ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
         problemas.push(`${pid}: parece castellano («…${sl.slice(Math.max(0, i - 40), i + 20)}…»): «${s.slice(0, 120)}»`); }
       if (/\bCABA\b/.test(s)) problemas.push(`${pid}: CABA en inglés (va Buenos Aires City): «${s.slice(0, 120)}»`);
     }
   }
   if (en.extra.lang !== "en") problemas.push(`${pid}: <html lang="${en.extra.lang}">`);
   // lo que el inglés reemplaza en datina.js tiene que estar en "js" de la página, que guarda las huellas de su castellano (inglés viejo)
-  const js = new Set([...(TEXTOS.paginas[pid].js || []), ...(TEXTOS.js_comun || [])]);
+  const js = new Set([...(confDe(pid).js || []), ...(TEXTOS.js_comun || [])]);
   // una medida que lleva el año del dato se anota con el nombre de su constante en datina.js (k:ADO_ULT, "pct_" y el año: _entradas_js de ingles.py)
   const anotada = k => k.replace(/^INDP\.f-adolescentes\|pct_\d{4}$/, "INDP.f-adolescentes|ADO_ULT");
   en.extra.hechos.filter(k => /^(TX|LEAD|CLAVE|INDP|SERIE_CIFRA|EXTRA)\./.test(k) && !js.has(anotada(k)))

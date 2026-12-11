@@ -212,7 +212,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
   - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
   - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay veintiuna páginas en inglés: la portada, los cuatro grupos de temas (Personas y bienestar, Trabajo y economía, Estado y sociedad y Territorio y recursos) y Datos destacados. Faltan las 24 provincias.
+- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay 46 páginas en inglés: la portada, los cuatro grupos de temas (Personas y bienestar, Trabajo y economía, Estado y sociedad y Territorio y recursos), Datos destacados, Tu provincia y las 24 páginas de las provincias (desde la etapa 5, 10 de diciembre de 2026). Siguen los artículos y las herramientas.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -376,6 +376,29 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
   - el minigráfico de los meses de la electricidad decía "ene" y "dic" también en inglés ("Jan." y "Dec.", con `EN.f.mesCorto`).
 - **La prueba en Chrome** abre cada grupo de Datos destacados: lee sus textos y el nombre de cada minigráfico, y compara la cifra de cada celda y cuántos minigráficos se dibujan. El texto de la celda y los rótulos de los minigráficos no se comparan por cifras: dicen lo mismo con otras ("doce meses" y "12 months", "2.º sem." y "July–Dec.").
 - Revisión del editor: `ingles/revision_editor_22.md`, con lo que vio del castellano.
+
+**Las 24 provincias (10 de diciembre de 2026, rama `claude/ingles-etapa5-provincias`)**: `sitio/en/provincia` y las 24 páginas fijas (`sitio/en/provincia-chaco`...) enteras en inglés: las tarjetas por tema, Dónde se destaca, Comparar con otra provincia, Cómo cambió su puesto, los censos 2010 y 2022, las escuelas y los hospitales (el mapa, el buscador, la ficha de cada punto y la tabla por departamento), la historia de cada provincia y el pie (el CSV del perfil y la cita). Con esto queda completo el alcance que decidió el autor: los temas, las 24 provincias y Datos destacados. Lo que se sumó:
+
+- **Las 24 copias salen de la entrada de `"provincia"`** en `textos.json` (`_provincias` de `ingles.py`): cada una toma el nombre de su título castellano ("Chaco en números") y arma su título y su descripción con `titulo_prov` y `descripcion_prov`. 03 deja las 25 páginas en `HTML_ES`.
+- **Los textos del perfil** que escribe el código pasaron a `TP = textosDe("provincia", {...})` en `scripts/partes/provincia.js`, y su inglés está en `scripts/en/partes/provincia.js` con las mismas claves. Los temas (`PERFIL_GRUPOS`) y la capital (`CAP_P`) siguen escritos en castellano arriba, porque 03 los lee de ese archivo: el inglés los cambia por su clave. El castellano quedó igual en nueve vistas (con y sin provincia, con `?con=` y en 390 píxeles), comparadas antes y después con el texto, los nombres para lectores de pantalla, el CSV y la cita.
+- **Lo que llega en castellano en las tablas** (los indicadores y las unidades de "Cómo cambió su puesto" y de los censos, y el nivel de los hospitales) pasa por `"valores"`. `_valores_perfil` de `ingles.py` frena el armado si uno no tiene inglés. La búsqueda de "terapia intensiva" sigue mirando el castellano de la fuente.
+- **La historia de cada provincia** va en `"historia"` de `textos.json`: cada párrafo por la huella de su castellano (112 párrafos). Si el castellano de un párrafo cambia, el armado frena. Los títulos de las fuentes quedan en su idioma.
+- **Lo que 03 escribe con un número o un nombre** (la línea de habitantes, "Chaco en números", "¿De dónde viene…?", "fundada en", la población de la ficha de datos) se pasa con una expresión exacta para cada forma (`_forma_prov`). Una forma nueva frena el armado, porque el número cambia de formato ("3.065.991" es "3,065,991"). "X en números" solo se traduce con el nombre de una de las 24 jurisdicciones (el lema del sitio también termina así).
+- **Los enlaces a las páginas por indicador** (`pobreza-en-chaco`, `salarios-en-chaco`, la línea `prov-ind`) no van en inglés: esas páginas no son parte del alcance. Si falta la línea en una copia, el armado frena.
+- **Arreglos que se vieron con el perfil en inglés**:
+  - Leaflet se pedía con una dirección relativa (`data-leaflet`), que `_a_la_raiz` no corregía;
+  - el selector de provincia decía "Todo el país" y "CABA";
+  - la cita y el CSV del perfil armaban su dirección sin `en/`, y ahora la resuelven desde la página;
+  - `texto_en_html.mjs` escribía los enlaces de las secciones de la provincia sin `enlaceIdioma`.
+- **Las pruebas**:
+  - `prueba_ingles.py` frena sin el inglés de un indicador de las tablas del perfil, sin un párrafo de la historia, con una línea de habitantes de forma nueva y en una copia sin la línea de las páginas por indicador.
+  - `prueba_ingles_paginas.mjs` recorre `provincia` y tres copias (CABA, Tierra del Fuego y Chaco). En cada una:
+    - compara con otra jurisdicción;
+    - prueba cada capa, nivel y fondo del mapa;
+    - busca, abre la ficha de un resultado y prueba una búsqueda sin resultados.
+
+    Compara las cifras de las tarjetas, de los censos y de las escuelas y los hospitales. Los puestos no se comparan, porque en inglés van con letras ("third"). Los párrafos de la historia no pasan por las palabras castellanas, porque nombran en castellano lugares y personas.
+- Revisión del editor: `ingles/revision_editor_23.md`, con lo que queda para el autor (tres nombres de Tierra del Fuego y siete cosas del castellano).
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

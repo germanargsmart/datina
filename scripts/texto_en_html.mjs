@@ -83,10 +83,10 @@ const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt:
   prov: document.body.dataset.prov ? Object.fromEntries(${JSON.stringify(PROV)}.map(id => document.getElementById(id)).filter(Boolean).map(e => {
     const c = e.cloneNode(true); c.querySelectorAll("svg").forEach(s => s.replaceChildren());
     // los enlaces a una ficha de otra página (#f-empleo) los resuelve datina.js al tocarlos: en el HTML van con la dirección de su página,
-    // como hace destinoDe en datina.js
+    // como hace destinoDe en datina.js (en inglés, con enlaceIdioma: una página que no está en inglés lleva a la castellana)
     const I = window.DATINA.indice, pag = id => I.ubic[id] || I.ubic[(I.alias || {})[id]];
     c.querySelectorAll('a[href^="#"]').forEach(a => { const id = a.getAttribute("href").slice(1).split("?")[0], p = id && pag(id);
-      if (p && p !== document.body.dataset.pagina) a.setAttribute("href", (p === "inicio" ? "./" : p) + (p === id ? "" : "#" + id)); });
+      if (p && p !== document.body.dataset.pagina) a.setAttribute("href", enlaceIdioma((p === "inicio" ? "./" : p) + (p === id ? "" : "#" + id))); });
     return [e.id, {html: c.innerHTML, oculto: e.hidden}]; })) : {}}))()`;
 
 async function pestana(ch) {

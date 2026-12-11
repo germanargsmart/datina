@@ -2275,6 +2275,8 @@ def _pag_ind(tipo, c):
     return seo_indicadores.CLAVES[tipo] + PAG_PROV[c][len("provincia-"):]
 
 
+# las 25 páginas de provincia, también para la edición en inglés (HTML_ES, etapa 5 del inglés, 10 de diciembre de 2026)
+_HTML_PROV = {"provincia": _h_prov}
 for _c, _a in PAG_PROV.items():
     _n = NOMBRE_PROV[_c]
     _t, _d = f"{_n} en números", (f"El perfil de {_n}: sus indicadores frente al total del país, su posición entre las 24 jurisdicciones, su historia y las jurisdicciones "
@@ -2307,6 +2309,7 @@ for _c, _a in PAG_PROV.items():
                                SITIO / "datos" / "banderas" / f"{_c}.png")
     assert all(_h.count(_s) == 1 for _s in _PARTES_PROV), f"{_a}: no pide las partes de datina.js de provincia.html"
     (SITIO / f"{_a}.html").write_text(_h, encoding="utf-8", newline="\n")
+    _HTML_PROV[_a] = _h
     INDEXADAS.append(_a)
     PAGINA_INFO[_a] = (_t, _d)
 
@@ -2407,6 +2410,7 @@ for id_, titulo, preg, _, es_herr, *_ in SECCIONES:
             "Cada dato con su fuente, su período y su tabla para descargar.")
     descr = f"{titulo}: {preg} {cola}" if preg else f"{titulo} en Datina."
     HTML_ES[id_] = pagina(id_, titulo, descr, {id_}, lista_articulos if id_ == "articulos" else None, titulo_social=f"{titulo}: {preg}" if preg else None)
+HTML_ES.update(_HTML_PROV)
 
 
 # Una pagina por articulo (a-....html): solo esa nota, sin el indice de articulos
