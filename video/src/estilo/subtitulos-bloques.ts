@@ -72,11 +72,16 @@ const repartir = (palabras: PalabraVoz[], k: number, cortable: (i: number) => bo
   return pedazos;
 };
 
-// Bloques de 3 a 5 palabras. Cada frase (hasta un punto, dos puntos o una pausa larga de la voz) se arma aparte, y
+// Bloques de 3 a 5 palabras y hasta `caracteres` letras. Cada frase (hasta un punto, dos puntos o una pausa larga de la voz) se arma aparte, y
 // dentro de ella las partes que separan las comas se juntan mientras entren en 5 palabras. Una parte más larga se
 // reparte en pedazos parejos. Un bloque nunca termina en una palabra de enlace ni separa una cifra de la palabra
 // que la sigue ("777 mil", "24 jurisdicciones"). Una frase corta ("Datina.") puede quedar sola.
-export const armarBloques = (palabras: PalabraVoz[], { maximo = 5, pausaMs = 600, sostenMs = 400 } = {}): Bloque[] => {
+// `caracteres`: el largo máximo de un bloque, para que entre en un renglón (unos 30 en un cuadro vertical).
+export const armarBloques = (
+  palabras: PalabraVoz[],
+  { maximo = 5, caracteres = 30, pausaMs = 600, sostenMs = 400 } = {},
+): Bloque[] => {
+  const largo = (ps: PalabraVoz[]) => ps.map((p) => p.texto).join(" ").length;
   const frases: PalabraVoz[][][] = []; // frases, cada una con sus partes entre comas
   let frase: PalabraVoz[][] = [];
   let parte: PalabraVoz[] = [];
@@ -99,9 +104,10 @@ export const armarBloques = (palabras: PalabraVoz[], { maximo = 5, pausaMs = 600
     for (const parte of partes) {
       const cortable = (i: number) =>
         !DE_ENLACE.has(limpia(parte[i].texto)) && !(tieneCifra(parte[i].texto) && !terminaFrase(parte[i].texto));
-      const pedazos = parte.length > maximo ? repartir(parte, Math.ceil(parte.length / maximo), cortable) : [parte];
+      const k = Math.max(Math.ceil(parte.length / maximo), Math.ceil(largo(parte) / caracteres));
+      const pedazos = k > 1 ? repartir(parte, Math.min(k, parte.length), cortable) : [parte];
       for (const pedazo of pedazos) {
-        if (actual.length && actual.length + pedazo.length > maximo) {
+        if (actual.length && (actual.length + pedazo.length > maximo || largo([...actual, ...pedazo]) > caracteres)) {
           bloques.push(actual);
           actual = [];
         }

@@ -1,7 +1,7 @@
 // Prueba de los subtítulos (src/estilo/subtitulos-bloques.ts), sin Remotion.
 // Uso, desde video/:  node --no-warnings scripts/prueba-subtitulos.mjs   (Node 23.6 o más, que lee .ts sin compilar)
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { armarBloques, controlarCifras, corregir } from "../src/estilo/subtitulos-bloques.ts";
 
 let n = 0;
@@ -56,13 +56,17 @@ caso("una cifra que no está en los datos frena", () =>
 caso("una cifra de los datos pasa, con su puntuación", () => controlarCifras(voz("una baja de 46,8%."), ["46,8%"], "x"));
 
 // Las voces de natalidad: todas las palabras quedan, ningún bloque pasa de 5 ni termina en una palabra de enlace
-for (const v of ["natalidad-40s", "natalidad-40s-alpa-masculina"]) {
+// (la de ElevenLabs, si ya está en src/datos/)
+for (const v of ["natalidad-40s", "natalidad-40s-alpa-masculina", "natalidad-40s-claudio"]) {
+  const archivo = new URL(`../src/datos/${v}-palabras-editadas.json`, import.meta.url);
+  if (!existsSync(archivo)) continue;
   caso(v, () => {
-    const { palabras } = JSON.parse(readFileSync(new URL(`../src/datos/${v}-palabras-editadas.json`, import.meta.url), "utf8"));
+    const { palabras } = JSON.parse(readFileSync(archivo, "utf8"));
     const b = armarBloques(palabras);
     assert.equal(b.flatMap((x) => x.palabras).length, palabras.length);
     for (const t of textos(b)) {
       assert.ok(t.split(" ").length <= 5, t);
+      assert.ok(t.length <= 30, `más de 30 letras: ${t}`);
       assert.ok(!DE_ENLACE.test(t.split(" ").at(-1)), t);
     }
   });

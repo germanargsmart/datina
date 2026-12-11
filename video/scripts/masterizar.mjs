@@ -53,7 +53,7 @@ console.log(`Antes: ${m.input_i} LUFS, pico ${m.input_tp} dB. Después: ${I} LUF
 console.log(salida);
 const problemas = [];
 if (Math.abs(I - OBJETIVO.I) > 0.5) problemas.push(`el volumen quedó en ${I} LUFS y tendría que ser ${OBJETIVO.I}`);
-if (pico > OBJETIVO.TP + 0.5) problemas.push(`el pico quedó en ${pico} dB, más de ${OBJETIVO.TP}`);
+if (pico > OBJETIVO.TP) problemas.push(`el pico quedó en ${pico} dB, más de ${OBJETIVO.TP}`);
 if (Math.abs(dur(salida) - dur(entrada)) > 0.05) problemas.push(`la duración cambió de ${dur(entrada)} a ${dur(salida)} s`);
 if (problemas.length) {
   console.error(problemas.join("\n"));
