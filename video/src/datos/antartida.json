@@ -1,0 +1,100 @@
+{
+  "fuenteBases": "Cancillería (Dirección Nacional del Antártico), Comando Conjunto Antártico, COMNAP, noviembre de 2024, e INDEC, Censos 2010 y 2022.",
+  "sector": {
+    "desde": -74,
+    "hasta": -25
+  },
+  "bases": [
+    {
+      "base": "Orcadas",
+      "condicion": "permanente",
+      "estado": "Abierta",
+      "lat": -60.7376,
+      "lon": -44.7374
+    },
+    {
+      "base": "Melchior",
+      "condicion": "temporaria",
+      "estado": "Cerrada por ahora",
+      "lat": -64.3257,
+      "lon": -62.9763
+    },
+    {
+      "base": "Decepción",
+      "condicion": "temporaria",
+      "estado": "Abierta",
+      "lat": -62.9768,
+      "lon": -60.7007
+    },
+    {
+      "base": "San Martín",
+      "condicion": "permanente",
+      "estado": "Abierta",
+      "lat": -68.1303,
+      "lon": -67.1029
+    },
+    {
+      "base": "Brown",
+      "condicion": "temporaria",
+      "estado": "Cerrada por ahora",
+      "lat": -64.8954,
+      "lon": -62.8705
+    },
+    {
+      "base": "Petrel",
+      "condicion": "permanente",
+      "estado": "Abierta",
+      "lat": -63.4783,
+      "lon": -56.231
+    },
+    {
+      "base": "Esperanza",
+      "condicion": "permanente",
+      "estado": "Abierta",
+      "lat": -63.397,
+      "lon": -56.9981
+    },
+    {
+      "base": "Cámara",
+      "condicion": "temporaria",
+      "estado": "Abierta",
+      "lat": -62.5939,
+      "lon": -59.9193
+    },
+    {
+      "base": "Carlini",
+      "condicion": "permanente",
+      "estado": "Abierta",
+      "lat": -62.2379,
+      "lon": -58.6668
+    },
+    {
+      "base": "Matienzo",
+      "condicion": "temporaria",
+      "estado": "Abierta",
+      "lat": -64.9759,
+      "lon": -60.0709
+    },
+    {
+      "base": "Marambio",
+      "condicion": "permanente",
+      "estado": "Abierta",
+      "lat": -64.2418,
+      "lon": -56.6232
+    },
+    {
+      "base": "Primavera",
+      "condicion": "temporaria",
+      "estado": "Abierta",
+      "lat": -64.1559,
+      "lon": -60.9543
+    },
+    {
+      "base": "Belgrano II",
+      "condicion": "permanente",
+      "estado": "Abierta",
+      "lat": -77.8739,
+      "lon": -34.6278
+    }
+  ]
+}

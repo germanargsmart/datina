@@ -1,6 +1,7 @@
 import { CalculateMetadataFunction, Composition, Folder, Still } from "remotion";
 import { BocetoSalarios40 } from "./videos/salarios40/Boceto";
 import { BocetoNatalidad40 } from "./videos/natalidad40/Boceto";
+import { BocetoAtlasAntartida, BocetoAtlasArgentina, BocetoFotoCifras, BocetoMapaGris } from "./videos/lugares/Bocetos";
 import { duracionNatalidad, marcasNatalidad, Natalidad40 } from "./videos/natalidad40/Natalidad40";
 import { MyComposition } from "./Composition";
 import { datosReferencia, GraficoPapel } from "./videos/prueba-d/GraficoPapel";
@@ -78,6 +79,13 @@ export const RemotionRoot: React.FC = () => {
           width={1920}
           height={1080}
         />
+      </Folder>
+      {/* Los tres tratamientos geográficos (pedido del autor del 12/12/2026), para aprobar antes de animar */}
+      <Folder name="Lugares">
+        <Still id="BocetoAtlasArgentina" component={conGuias(BocetoAtlasArgentina)} width={1080} height={1920} />
+        <Still id="BocetoAtlasAntartida" component={conGuias(BocetoAtlasAntartida)} width={1080} height={1920} />
+        <Still id="BocetoFotoCifras" component={conGuias(BocetoFotoCifras)} width={1080} height={1920} />
+        <Still id="BocetoMapaGris" component={conGuias(BocetoMapaGris)} width={1080} height={1920} />
       </Folder>
       <Folder name="Natalidad-40s">
         {/* La versión que se publica, con la voz de Claudio Antoci de ElevenLabs (elegida por el autor el 11/12/2026) */}
