@@ -20,6 +20,7 @@ import { ANTON, COURIER, GRIS, PLAYFAIR, TINTA } from "../natalidad40/piezas";
 type Props = { codigo_indec: string };
 const geo = provinciasGeo as unknown as FeatureCollection<Geometry, Props>;
 const pct = (v: number) => pctSitio(Math.abs(v));
+const UNIDAD = `${datos.natalidadUnidad[0].toUpperCase()}${datos.natalidadUnidad.slice(1)}`;
 const zona = (W: number, H: number) => zonas(W, H) ?? { top: 0, bottom: 0, left: 0, right: 0 };
 
 // La pregunta en Playfair, con la fuente debajo (como en Natalidad40 desde la opción A), sobre una tira de papel
@@ -78,7 +79,7 @@ export const BocetoAtlasArgentina: React.FC = () => {
         .rotate([65, 0])
         .fitExtent(
           [
-            [z.left + 0.02 * W, 0.24 * H],
+            [z.left + 0.02 * W, 0.36 * H],
             [W - z.right - 0.22 * W, H - z.bottom - 0.01 * H],
           ],
           geo,
@@ -116,7 +117,7 @@ export const BocetoAtlasArgentina: React.FC = () => {
         .map(({ p, punto }, i) => (
           <Rotulo key={p.codigo} L={L} x={W - z.right - 0.36 * W} y={0.55 * H + i * 0.13 * H} hacia={punto} nombre={p.nombre} cifra={variacion(p.variacion)} />
         ))}
-      <Encabezado W={W} H={H} pregunta="¿Dónde bajó más la natalidad?" fuente={`Nacidos vivos cada 1.000 habitantes, ${datos.anioPico} a ${datos.anioUlt}. Fuente: ${datos.natalidadFuente}. ${credito(IMAGENES["satelite-argentina"])}`} />
+      <Encabezado W={W} H={H} pregunta="¿Dónde bajó más la natalidad?" fuente={`${UNIDAD}, ${datos.anioPico} a ${datos.anioUlt}. Fuente: ${datos.natalidadFuente}. ${credito(IMAGENES["satelite-argentina"])}`} />
       <FirmaDatina zonaSegura />
     </AbsoluteFill>
   );
@@ -214,9 +215,9 @@ export const BocetoFotoCifras: React.FC = () => {
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.45) 100%)" }} />
       <Etiqueta L={L} x={z.left + 0.04 * W} y={0.38 * H} nombre={`${caba.nombre}, ${datos.anioUlt}`} cifra={n1(caba.fin)} />
       <div style={{ position: "absolute", left: z.left + 0.04 * W, top: 0.44 * H, fontFamily: COURIER, fontWeight: 700, fontSize: 0.026 * L, color: "#ffffff", textShadow: "0 2px 6px rgba(0,0,0,0.8)", maxWidth: 0.5 * W }}>
-        nacidos vivos cada 1.000 habitantes. En {datos.anioPico}, {n1(caba.ini)}
+        {datos.natalidadUnidad}. En {datos.anioPico}, {n1(caba.ini)}
       </div>
-      <Encabezado W={W} H={H} pregunta="¿Cuántos chicos nacen en la Ciudad?" fuente={`Fuente: ${datos.natalidadFuente}`} />
+      <Encabezado W={W} H={H} pregunta={`¿Cuánto bajó la natalidad en ${caba.nombre}?`} fuente={`Fuente: ${datos.natalidadFuente}`} />
       <div style={{ position: "absolute", left: z.left, bottom: z.bottom, maxWidth: W - z.left - z.right, fontFamily: COURIER, fontSize: 0.02 * L, color: "#ffffff", opacity: 0.85, textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}>
         Foto: {credito(foto)}
       </div>
@@ -252,7 +253,7 @@ export const BocetoMapaGris: React.FC = () => {
       const p = porCodigo.get(g.properties.codigo_indec);
       if (!p) throw new Error(`Falta ${g.properties.codigo_indec} en natalidad.json`);
       const [cx, cy] = p.codigo === "94" ? (proyeccion([-68, -54]) as [number, number]) : camino.centroid(g);
-      return { p, cx, cy, r: 0.06 * L * Math.sqrt(Math.abs(p.variacion) / maximo) };
+      return { p, cx, cy, r: 0.04 * L * Math.sqrt(Math.abs(p.variacion) / maximo) };
     })
     .sort((a, b) => a.cy - b.cy);
   for (let i = 1; i < circulos.length; i++) {
@@ -285,7 +286,7 @@ export const BocetoMapaGris: React.FC = () => {
       <div style={{ position: "absolute", left: z.left, top: 0.3 * H, width: 0.62 * W, fontFamily: COURIER, fontWeight: 700, fontSize: 0.026 * L, lineHeight: 1.35, color: TINTA }}>
         <span style={{ background: DATINA.sol, padding: "0 6px" }}>En amarillo</span>, las cinco donde más bajó la natalidad, {datos.anioPico} a {datos.anioUlt}
       </div>
-      <Encabezado W={W} H={H} papel={false} pregunta="¿En qué provincias bajó más la natalidad?" fuente={`Natalidad, ${datos.anioPico} a ${datos.anioUlt}. Fuente: ${datos.natalidadFuente}`} />
+      <Encabezado W={W} H={H} papel={false} pregunta="¿En qué jurisdicciones bajó más la natalidad?" fuente={`Natalidad, ${datos.anioPico} a ${datos.anioUlt}. Fuente: ${datos.natalidadFuente}`} />
       <FirmaDatina zonaSegura />
     </AbsoluteFill>
   );

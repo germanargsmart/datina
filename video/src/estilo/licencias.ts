@@ -70,7 +70,7 @@ export const IMAGENES = {
   },
   "llanura-pampeana": {
     archivo: "llanura-pampeana.jpg",
-    que: "La llanura pampeana",
+    que: "Campo en la provincia de Buenos Aires",
     autor: "lrargerich",
     fecha: "2008",
     licencia: "CC BY 2.0",
@@ -150,7 +150,7 @@ export const IMAGENES = {
   },
   "base-antartica-argentina": {
     archivo: "base-antartica-argentina.jpg",
-    que: "Una base argentina en la Antártida",
+    que: "Bahía Esperanza, donde está la Base Esperanza (Antártida)",
     autor: "Michelle Maria",
     fecha: "2013",
     licencia: "CC BY 3.0",
@@ -178,9 +178,9 @@ export const IMAGENES = {
     autor: "NASA Earth Observatory, Reto Stöckli",
     fecha: "2004",
     licencia: "Dominio público",
-    origen: "https://visibleearth.nasa.gov/images/73751/july-blue-marble-next-generation-w-topography-and-bathymetry",
+    origen: "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x21600x10800.jpg",
     bajado: "2026-12-12",
-    cambios: "recorte de world.topo.bathy.200412.3x21600x10800.jpg entre 100° y 20° Oeste y entre el ecuador y 70° Sur, achicado a 3600x3150 px (45 px por grado)",
+    cambios: "archivo de diciembre de 2004. Recorte de world.topo.bathy.200412.3x21600x10800.jpg entre 100° y 10° Oeste y entre 12° Norte y 75° Sur, achicado a 4050x3915 px (45 px por grado)",
     credito: "Imagen satelital: NASA, Blue Marble.",
   },
   "satelite-antartida": {
@@ -189,9 +189,9 @@ export const IMAGENES = {
     autor: "NASA Earth Observatory, Reto Stöckli",
     fecha: "2004",
     licencia: "Dominio público",
-    origen: "https://visibleearth.nasa.gov/images/73751/july-blue-marble-next-generation-w-topography-and-bathymetry",
+    origen: "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x21600x10800.jpg",
     bajado: "2026-12-12",
-    cambios: "recorte de world.topo.bathy.200412.3x21600x10800.jpg al sur de los 50° Sur, achicado a 5400x600 px (15 px por grado)",
+    cambios: "archivo de diciembre de 2004. Recorte de world.topo.bathy.200412.3x21600x10800.jpg al sur de los 50° Sur, achicado a 5400x600 px (15 px por grado)",
     credito: "Imagen satelital: NASA, Blue Marble.",
   },
 } satisfies Record<string, Imagen>;

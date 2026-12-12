@@ -33,6 +33,18 @@ comparar provincias y hablar de la Antártida con imágenes de cada lugar.
 
 ## Pendiente
 
+- **Las bases antárticas no se pueden publicar todavía.** La tabla de bases del sitio está entre las de COMNAP
+  (`TABLAS_COMNAP` en `scripts/03_construir_sitio.py`): sus datos se pueden usar solo con fines educativos y sin fines
+  comerciales, citando a COMNAP. Antes de publicar un video con las bases, el autor decide si el video cumple esa
+  condición, o los lugares salen de otra fuente.
+- **Fotos de bases:** Commons tiene una sola foto con licencia libre (la bahía Esperanza). No hay de Marambio ni de
+  Carlini con licencia libre en la búsqueda del 12 de diciembre de 2026.
+- **El satélite alcanza para cuadros quietos** (45 px por grado en la Argentina, 15 en la Antártida), no para acercarse a
+  una provincia. `FondoSatelital` todavía no está pensado para movimientos de cámara.
+- **Peso:** las 16 imágenes suman unos 17 MB en el repositorio.
+
 - Que el autor apruebe o cambie cada tratamiento. Recién después se hacen piezas animadas reutilizables.
-- Sumar las fuentes nuevas (la NASA) y los tres tratamientos a `estilo/06-imagenes.md` y a las reglas del motor. El
-  12 de diciembre de 2026 no se tocaron porque otra sesión las estaba cambiando (motor v3).
+- Sumar los tres tratamientos a las reglas del motor (`REGLAS.md`). El 12 de diciembre de 2026 no se tocaron porque otra
+  sesión las estaba cambiando (motor v3). Sumar también la NASA a los bancos de
+  `estilo/06-imagenes.md`: solo lo hecho por la NASA, que según su página de uso de imágenes en general no tiene
+  derechos de autor en los Estados Unidos, y nunca lo que publica de terceros, que lleva el nombre de su dueño.

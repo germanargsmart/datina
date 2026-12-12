@@ -11,7 +11,7 @@ import { IMAGENES, type IdImagen, type Imagen } from "./licencias";
 export type Limites = { oeste: number; este: number; norte: number; sur: number };
 
 export const LIMITES: Partial<Record<IdImagen, Limites>> = {
-  "satelite-argentina": { oeste: -100, este: -20, norte: 0, sur: -70 },
+  "satelite-argentina": { oeste: -100, este: -10, norte: 12, sur: -75 },
   "satelite-antartida": { oeste: -180, este: 180, norte: -50, sur: -90 },
 };
 
