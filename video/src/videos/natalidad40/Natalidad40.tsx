@@ -53,7 +53,7 @@ const VELOCIDAD_CIERRE = 1.5;
 const TRANSICION = 9; // cuadros que tarda la hoja nueva en tapar la anterior
 const DURACION_OBJETIVO = 40 * FPS;
 
-// La frase final del himno ("o juremos con gloria morir" y el acorde final), sobre el cierre (null: sin himno). Elegida
+// La frase final del himno (con el acorde final), sobre el cierre (null: sin himno). Elegida
 // por el autor el 12 de diciembre de 2026 entre cuatro tramos, en lugar de los últimos 4 s: entra `bajoVoz` segundos
 // antes de que termine la voz y el video se alarga hasta que termina (unos 43 s en vez de 40, pedido del autor del mismo día).
 const HIMNO = { archivo: "sonidos/himno-frase-final.wav", segundos: 7.14, bajoVoz: 3 } as { archivo: string; segundos: number; bajoVoz: number } | null;
