@@ -11,7 +11,7 @@ Reglas que no se saltean:
 
 - **Cifras:** solo con `video/src/estilo/textos.ts` (`n0`, `n1`, `pct`, `variacion`). Ninguna cifra escrita a mano ni formateada en un componente: salen de las tablas de Datina.
 - **Zonas seguras** en vertical: con `video/src/estilo/zonas.tsx`. En los videos nuevos, la firma y la fuente dentro de la zona segura (`zonaSegura`).
-- **Movimiento:** nada lineal, salvo lo que `video/estilo/02-movimiento.md` mide como lineal. Todo a 12 poses por segundo (`enPoses` de `reloj.ts`). Nunca `Math.random`: azar con semilla.
+- **Movimiento:** nada lineal, salvo lo que `video/estilo/02-movimiento.md` mide como lineal. Todo a 12 poses por segundo (`enPoses` de `reloj.ts`), con las excepciones de `video/estilo/01-base.md` (la familia B a 24 poses, la F continua). Nunca `Math.random`: azar con semilla.
 - **Economía:** el sello no repite la cifra del titular, y cada rótulo se ve entero 1,2 s antes de su corte.
 - **Sonido:** música solo con dominio público, CC0 o CC BY, registrada en `musicas.ts` y con su origen en `video/public/sonidos/ORIGEN.md`. Imágenes de archivo, solo desde `licencias.ts`.
 - **Antes de entregar un video:** `npm run inspeccionar -- <id>` y `npm run inspeccionar -- <id> --con-guias` desde `video/`, y mirar las dos hojas de contacto. Después, `npm run lint`.

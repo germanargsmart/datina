@@ -14,7 +14,7 @@ Licencia y estrellas, consultadas con la API de GitHub el 11 y el 12 de diciembr
 | `bangtutorial/bang-motion` | MIT | Una habilidad de gráficos animados en el navegador, con cinco estilos de video explicativo | Nada de video que parezca una presentación, cámara y tipografía en movimiento | Puntos 3 y 5 de "Motor Vox v2" |
 | `Alisa0808/vox-director` | MIT | De un tema a un video explicativo de estilo Vox, con collage de papel, de punta a punta | Escenas pensadas por golpes y puntos de aprobación del autor | El orden de trabajo de "Video con voz" (la voz manda) y la hoja de contacto antes de exportar (punto 10) |
 
-La columna "Qué tomó el prompt del autor" repite lo que el prompt decía de cada repositorio. No se comprobó en su código.
+La columna "Qué tomó el prompt del autor" repite lo que el prompt decía de cada repositorio, y "Dónde quedó" es una lectura de este informe: varias de esas piezas ya existían antes del motor v2 (`cue()`, "la voz manda" y las nueve capas de `01-base.md`, contra cinco del prompt). Ninguna de las dos se comprobó en el código de los repositorios.
 
 ## Bibliotecas
 

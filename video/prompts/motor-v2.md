@@ -307,7 +307,7 @@ Es solo documentación: revisá el diff. Un commit. Resumen breve de los archivo
 ## Lo que hizo el prompt D (12 de diciembre de 2026)
 
 - Reglas en `estilo/07-datina.md`, "Motor Vox v2" (diez puntos, con las decisiones del autor y el estado de Natalidad40), imágenes de archivo en `06-imagenes.md`, referencias en `estilo/fuentes/informe-v7-motor-vox.md` (y en `README.md`), `.claude/rules/video.md` (se carga sola al tocar `video/`) y una línea de `video/` en `CLAUDE.md`.
-- Entre el prompt C y el D, Natalidad40 cambió en la sesión principal: sacó los créditos del cierre (`fe0178e6`), sumó el contador de la portada (`fcd9c44d`) y pasó la fuente debajo del título (`0a9f8845`). Los créditos que el prompt C encontró cortos ya no están. "CADA VEZ MENOS" sigue en unos 0,6 s, y el autor eligió dejarlo así.
+- Entre el prompt C y el D, Natalidad40 cambió en la sesión principal: la música pasó de "Don Juan" a "Tango de Manzana", de Kevin MacLeod, CC BY (`fe0178e6`, el autor rechazó "Don Juan"), sacó los créditos del cierre (`fe0178e6`), sumó el contador de la portada (`fcd9c44d`) y pasó la fuente debajo del título (`0a9f8845`). Los créditos que el prompt C encontró cortos ya no están. "CADA VEZ MENOS" se medía en unos 0,6 s antes del contador (no se volvió a medir), y el autor eligió dejarlo así. La escena 5 espera el guion nuevo del final: lo anotado de Natalidad40 es del 12 de diciembre de 2026.
 - El "Qué se tomó" de cada repositorio repite lo que decía el prompt original: no se comprobó en su código.
 
 ## 6. Mejoras opcionales (fuera de los prompts)

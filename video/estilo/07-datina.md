@@ -93,10 +93,10 @@ El autor pidió videos "estilo Vox" de unos 40 segundos que expliquen un dato, c
 Reglas para los videos con voz desde el 11 de diciembre de 2026. Salen de cuatro prompts del autor, revisados y ejecutados en orden (`video/prompts/motor-v2.md`, con lo que encontró cada uno). No cambian ninguna medida de `01-base.md` ni de `02-movimiento.md`: donde parecen chocar, gana la guía medida y se dice abajo. Cada regla dice qué pieza de `src/estilo/` la cumple.
 
 1. **Cifras:** solo con `src/estilo/textos.ts` (`n0`, `n1`, `pct`, `variacion`), las mismas reglas del sitio: "10%" y no "10,0%", coma decimal, punto de miles y el signo menos tipográfico ("−46,8%"). Ningún componente arma una cifra por su cuenta. Prueba: `node scripts/prueba-textos.mjs`.
-2. **Zonas seguras** en vertical: `src/estilo/zonas.tsx` (hoy arriba 180, abajo 320, izquierda 60 y derecha 130 píxeles de 1080x1920). Son **aproximadas**: ninguna red publica las de sus publicaciones comunes, solo Meta las de anuncios. La fuente de cada escena va encima de `yFuente`. En horizontal no hay zonas.
+2. **Zonas seguras** en vertical: `src/estilo/zonas.tsx` (hoy arriba 180, abajo 320, izquierda 60 y derecha 130 píxeles de 1080x1920). Son **aproximadas**: no se encontraron medidas publicadas para las publicaciones comunes de ninguna red. La fuente de cada escena va encima de `yFuente`. En horizontal no hay zonas.
 3. **Movimiento:**
-   - Las entradas combinan dos propiedades o más (por ejemplo, posición y escala) y nunca son lineales: `spring()` o una curva bezier, con `clamp`. Quedan afuera lo que `02-movimiento.md` mide como lineal: el acercamiento lento de espera, el subrayado a mano, el contador, la caja que se barre, el foco y la barra de marcador.
-   - Las salidas son más rápidas que las entradas (`02-movimiento.md`, "Salidas": de 1 a 5 cuadros).
+   - Las entradas combinan dos propiedades o más (por ejemplo, posición y escala) y nunca son lineales: `spring()` o una curva bezier, con `clamp`. Quedan afuera los movimientos que `02-movimiento.md` mide como lineales, por ejemplo el acercamiento lento de espera, el subrayado a mano, el contador, la caja que se barre, el foco y la barra de marcador.
+   - Las salidas son más rápidas que las entradas (ver "Salidas" en `02-movimiento.md`).
    - Escalonado: de 8 a 18 cuadros entre elementos en grupos de hasta 6. En grupos grandes, los valores de `02-movimiento.md` (con las 24 jurisdicciones, Natalidad40 usa entre 0,5 y 0,7 cuadros por provincia).
    - Todo a 12 poses por segundo, también la cámara, los fundidos y los trazos (`01-base.md`, "Cadencia").
    - Cámara con `<CamaraEditorial>` (`src/estilo/camara.tsx`): acercamiento lento como lo mide `01-base.md` (+0,5 a +0,7% por segundo) y al menos una escena quieta por video.
@@ -104,7 +104,7 @@ Reglas para los videos con voz desde el 11 de diciembre de 2026. Salen de cuatro
 4. **Texturas y trazos que hierven** con `hervido(frame, 3)` de `reloj.ts`: cambian 10 veces por segundo (`<TexturaPapelViva />` en `papel.tsx` y `<TrazoMarcador hierve />` en `trazos.tsx`). La textura duplica el tiempo de exportación: solo donde se note.
 5. **Economía:**
    - El sello no repite la cifra del titular.
-   - Cada rótulo se ve entero al menos 1,2 s (36 cuadros) antes de su corte. Complementa `01-base.md` ("Las anotaciones y rótulos de una escena no cruzan el corte"). Excepción aceptada por el autor el 12 de diciembre de 2026: en Natalidad40, "CADA VEZ MENOS" se lee unos 0,6 s y queda así, porque la voz lo dice al mismo tiempo.
+   - Cada rótulo se ve entero al menos 1,2 s (36 cuadros) antes de su corte. Complementa `01-base.md` ("Las anotaciones y rótulos de una escena no cruzan el corte"). Excepción aceptada por el autor el 12 de diciembre de 2026: en Natalidad40, "CADA VEZ MENOS" se leía unos 0,6 s (medido antes del contador de la portada) y queda así, porque la voz lo dice al mismo tiempo.
    - Una metáfora visual por video, salvo que la repetición sea a propósito: Natalidad40 usa los chicos en las escenas 2 y 5 (punto 11 de "Video con voz").
 6. **Sonido:**
    - Voz con la cadena de `scripts/editar-voz.mjs` (pasaaltos, compresión suave y −14 LUFS, sin cambiar la duración) y efectos fabricados con `scripts/sintetizar-efectos.mjs`.
