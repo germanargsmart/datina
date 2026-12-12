@@ -91,7 +91,6 @@ const DICHO = {
 // Textos que se escriben a máquina
 const T = {
   antes: `${datos.anioPico}: ${n0(datos.pico)}`,
-  ahora: `${datos.anioUlt}: ${n0(datos.nUlt)}`,
   unidad: `${datos.natalidadUnidad[0].toUpperCase()}${datos.natalidadUnidad.slice(1)}`,
   adoAntes: `${datos.adoAnioPico}: ${n0(datos.adoPico)}`,
   adoAhora: `${datos.anioUlt}: ${n0(datos.adoUlt)}`,
@@ -162,9 +161,9 @@ const armar = (nombre: string) => {
   );
   const cuenta = pasosCuenta(C.por, C.menos);
   const efectos: Efecto[] = [
-    ...cuenta.slice(1).map((desde) => ({ archivo: "tick-dato" as const, desde, volumen: 0.3 })),
-    { archivo: "whoosh-camara", desde: C.contando - 2, volumen: 0.35 },
-    { archivo: "whoosh-camara", desde: C.ocdeEn - 2, volumen: 0.35 },
+    ...cuenta.slice(1).map((desde) => ({ archivo: "tick-dato" as const, desde, volumen: 0.45 })),
+    { archivo: "whoosh-camara", desde: C.contando - 2, volumen: 0.9 },
+    { archivo: "whoosh-camara", desde: C.ocdeEn - 2, volumen: 0.9 },
     { archivo: "papel", desde: C.menos, volumen: 0.35 },
     ...tecleo(C.a2014, T.antes),
     { archivo: "papel", desde: C.n777, volumen: 0.3 },
@@ -342,6 +341,10 @@ const EscenaPregunta: Escena = ({ f, W, H, L, C, cuenta }) => {
         </Tira>
       ) : null}
       </div>
+      {/* la misma fuente que la escena 2, que la sigue sobre el mismo papel: la portada ya muestra cifras */}
+      <Fuente W={W} H={H} L={L}>
+        Fuente: {datos.fuente}. Nacidos vivos registrados en la Argentina.
+      </Fuente>
     </>
   );
 };
@@ -373,7 +376,7 @@ const EscenaFiguras: Escena = ({ f, W, H, L, C }) => {
             transformOrigin: `${desdeC.x}px ${desdeC.y}px`,
             translate: `${(hastaC.x - desdeC.x) * v}px ${(hastaC.y - desdeC.y) * v}px`,
             scale: String(interpolate(v, [0, 1], [1, 0.22])),
-            opacity: interpolate(v, [0.5, 0.8], [1, 0], clamp),
+            opacity: interpolate(v, [0.55, 0.9], [1, 0], clamp),
           }}
         >
           <Contador i={CUENTA.length - 1} L={L} H={H} color={NARANJA_TEXTO} rotulo={interpolate(v, [0, 0.3], [1, 0], clamp)} />
@@ -391,7 +394,7 @@ const EscenaFiguras: Escena = ({ f, W, H, L, C }) => {
           whiteSpace: "nowrap",
           scale: String(resalta),
           transformOrigin: "100% 50%",
-          opacity: interpolate(v, [0.75, 1], [0, 1], clamp),
+          opacity: interpolate(v, [0.6, 0.9], [0, 1], clamp),
         }}
       >
         {rotulo}
