@@ -8,8 +8,8 @@ export const FPS = 30;
 export type VozEditada = { duracionMs: number; palabras: { texto: string; inicioMs: number; finMs: number }[] };
 
 // La grabación dice las cifras de 2014 y 2024: si los datos cambian, la voz quedó vieja y el video no se arma.
-const GRABADO = { anioPico: 2014, anioUlt: 2024, adoAnioPico: 2013 };
-if (datos.anioPico !== GRABADO.anioPico || datos.anioUlt !== GRABADO.anioUlt || datos.adoAnioPico !== GRABADO.adoAnioPico) {
+const GRABADO = { anioPico: 2014, anioUlt: 2024 };
+if (datos.anioPico !== GRABADO.anioPico || datos.anioUlt !== GRABADO.anioUlt) {
   throw new Error(
     `La voz grabada habla de ${GRABADO.anioPico} a ${GRABADO.anioUlt} y los datos son de ${datos.anioPico} a ${datos.anioUlt}: hay que volver a grabar (guiones/natalidad-40s-voz.md)`,
   );

@@ -22,7 +22,16 @@ const bajan = d.provincias.filter((p) => p.variacion < 0);
 const masBaja = d.provincias[0];
 if (d.caida >= 0) throw new Error("Los nacimientos no bajaron: reescribir el texto");
 if (d.ocdeUlt !== d.anioUlt) throw new Error(`La OCDE llega a ${d.ocdeUlt} y el país a ${d.anioUlt}: reescribir la frase de la OCDE`);
-if (d.adoCaida >= d.caida) throw new Error("Los nacimientos de madres menores de 20 no bajaron más que el total: reescribir");
+// La frase de las edades (decisión del autor del 12/12/2026, "B", en lugar de la de las madres menores de 20, que
+// quedaba sin contexto): dice que bajó en todas las edades, más cuanto más joven la madre, y qué grupo tenía más
+// nacimientos cada año. Si los datos dejan de decir eso, el guion no se escribe.
+if (d.edades.some((e) => e.variacion >= 0)) throw new Error("Los nacimientos no bajaron en todas las edades: reescribir");
+if (d.edades.some((e, i) => i > 0 && e.variacion < d.edades[i - 1].variacion)) {
+  throw new Error("La baja no es más fuerte cuanto más joven la madre: reescribir");
+}
+const mayor = (clave) => d.edades.reduce((a, e) => (e[clave] > a[clave] ? e : a));
+const [mayorIni, mayorFin] = [mayor("ini"), mayor("fin")];
+if (mayorIni === mayorFin) throw new Error("El grupo con más nacimientos es el mismo los dos años: reescribir");
 
 const enLas24 =
   bajan.length === 24 ? "en las 24 jurisdicciones" : `en ${bajan.length} de las 24 jurisdicciones`;
@@ -39,10 +48,9 @@ const frases = [
     texto: `Contando cada mil habitantes, la natalidad bajó ${enLas24}. Donde más cayó fue ${masBaja.nombre}: ${pct(masBaja.variacion)} menos.`,
   },
   { id: "ocde", texto: `En los 38 países de la OCDE, juntos, la baja en esos años fue de ${pct(d.ocdeCaida)}.` },
-  // "en la Argentina": viene después de la OCDE y sin eso parecía hablar de ella (pedido del autor, 11/12/2026)
   {
-    id: "adolescentes",
-    texto: `Y en la Argentina, los nacimientos de madres menores de 20 años bajaron todavía más: ${pct(d.adoCaida)} desde ${d.adoAnioPico}.`,
+    id: "edades",
+    texto: `¿En qué edades bajó más? En todas, y más cuanto más joven la madre. ¿A qué edad se tienen hijos hoy? En ${d.anioPico}, el grupo con más nacimientos era el de ${mayorIni.voz} años. En ${d.anioUlt}, el de ${mayorFin.voz}.`,
   },
   { id: "cierre", texto: "Datina. Las 24 Argentinas en números." },
 ];

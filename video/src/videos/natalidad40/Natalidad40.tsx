@@ -8,8 +8,6 @@ import { geoPath, geoTransverseMercator } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry, MultiPolygon } from "geojson";
 import datos from "../../datos/natalidad.json";
 import provinciasGeo from "../../datos/provincias.json";
-import vozAutor from "../../datos/natalidad-40s-palabras-editadas.json";
-import vozAlpaM from "../../datos/natalidad-40s-alpa-masculina-palabras-editadas.json";
 import vozClaudio from "../../datos/natalidad-40s-claudio-palabras-editadas.json";
 import { Cuadricula, Papel } from "../../estilo/papel";
 import { CierreSol, DATINA, DURACION_CIERRE_SOL, FirmaDatina } from "../../estilo/datina";
@@ -22,6 +20,7 @@ import { tramosDeVoz, volumenMusica } from "../../estilo/musica-curva";
 import { bloquesNatalidad } from "./subtitulos";
 import { duracionVoz, FPS, hacerCue, type VozEditada } from "./tiempos";
 import {
+  NARANJA,
   ANTON,
   aMaquina,
   clamp,
@@ -59,15 +58,11 @@ const HIMNO = { archivo: "sonidos/himno-frase-final.wav", segundos: 7.14, bajoVo
 
 // Las voces: la del autor, la elegida (ElevenLabs) y, para comparar, la primera sintética rioplatense
 // (`credito`: lo que la licencia de la voz pide nombrar; va al pie del cierre)
-const CREDITO_OPENSLR = (modelo: string) =>
-  `Voz sintética: ${modelo} (F. C. Erra), entrenada con OpenSLR 61 de Google, CC BY-SA 4.0.`;
 export const VOCES: Record<string, { archivo: string; palabras: VozEditada; volumen: number; credito?: string }> = {
   // Volumen: desde el 11/12/2026 editar-voz.mjs deja cada voz en −14 LUFS. Estos valores conservan el equilibrio con
   // los efectos que tenía cada voz antes (la del autor estaba en −17,5 LUFS con 0,88 y la sintética en −19,5 con 1).
-  autor: { archivo: "voz/natalidad-40s-editada.wav", palabras: vozAutor as VozEditada, volumen: 0.62 },
-  // La primera sintética, descartada el 11 de diciembre de 2026: queda para comparar. Se rearma con
-  // python scripts/voz-sintetica.py natalidad alpa masculina 1.14 (y después transcribir-voz y editar-voz)
-  alpaMasculina: { archivo: "voz/natalidad-40s-alpa-masculina-editada.wav", palabras: vozAlpaM as VozEditada, volumen: 0.56, credito: CREDITO_OPENSLR("alpa-es") },
+  // La del autor y la primera sintética (alpa-es) salieron el 12/12/2026: leen el guion viejo, con las madres menores
+  // de 20, y el final nuevo es otro (las edades). Sus tiempos quedan en src/datos/ por si se vuelven a grabar.
   // La voz elegida por el autor el 11 de diciembre de 2026: Claudio Antoci, de ElevenLabs (eleven_v4, el cierre
   // no la nombra: el autor pidió sacar el crédito de OpenSLR). Se rearma con node scripts/voz-elevenlabs.mjs natalidad claudio --velocidad 1.12
   // (los tiempos de cada palabra salen de ElevenLabs, sin Whisper) y después node scripts/editar-voz.mjs natalidad-40s-claudio
@@ -85,15 +80,15 @@ const DICHO = {
   jurisdicciones: String(datos.provincias.length),
   masBaja: pct(datos.provincias[0].variacion),
   ocde: pct(datos.ocdeCaida),
-  ado: [`${Math.round(Math.abs(datos.adoCaida))}%`, pct(datos.adoCaida)], // el autor dijo "casi el 70%"
+  // el primer número del grupo con más nacimientos de cada año ("20 a 24", "25 a 29"), como lo dice la voz
+  edadIni: datos.edades.reduce((a, e) => (e.ini > a.ini ? e : a)).nombre.split(" ")[0],
+  edadFin: datos.edades.reduce((a, e) => (e.fin > a.fin ? e : a)).nombre.split(" ")[0],
 };
 
 // Textos que se escriben a máquina
 const T = {
   antes: `${datos.anioPico}: ${n0(datos.pico)}`,
   unidad: `${datos.natalidadUnidad[0].toUpperCase()}${datos.natalidadUnidad.slice(1)}`,
-  adoAntes: `${datos.adoAnioPico}: ${n0(datos.adoPico)}`,
-  adoAhora: `${datos.anioUlt}: ${n0(datos.adoUlt)}`,
 };
 
 type Efecto = { archivo: "papel" | "tecla" | "sello" | "lapiz" | "tick-dato" | "whoosh-camara"; desde: number; volumen: number };
@@ -144,11 +139,17 @@ const armar = (nombre: string) => {
     ocde: cue("países", { antes: -3 }), // "países de la OCDE"
     baja2: cue("baja", { vez: 2 }),
     p157: cue(DICHO.ocde),
-    y: cue("Y"),
-    madres: cue("menores", { antes: 1 }), // "madres menores"
-    de20: cue("20", { antes: 1 }),
-    bajaron: cue("bajaron"),
-    p70: cue(DICHO.ado),
+    edades: cue("edades", { antes: 2 }), // "¿En qué edades"
+    bajoMas: cue("bajó", { vez: 2 }),
+    todas: cue("todas"),
+    joven: cue("joven"),
+    edadA: cue("edad", { antes: 2 }), // "¿A qué edad"
+    tienen: cue("tienen", { antes: 1 }), // "se tienen"
+    hijos: cue("hijos"),
+    edad2014: cue(DICHO.a2014, { vez: 2 }),
+    de20: cue(DICHO.edadIni),
+    edad2024: cue(DICHO.a2024, { vez: 2 }),
+    de25: cue(DICHO.edadFin),
     datina: cue("argentinas", { antes: 2 }), // "Datina, las 24 argentinas"
   };
   const cierre = Math.ceil(DURACION_CIERRE_SOL / VELOCIDAD_CIERRE);
@@ -179,15 +180,18 @@ const armar = (nombre: string) => {
     { archivo: "lapiz", desde: C.ocdeEn, volumen: 0.25 },
     { archivo: "lapiz", desde: C.ocde, volumen: 0.25 },
     { archivo: "sello", desde: C.p157, volumen: 0.45 },
-    { archivo: "papel", desde: C.y, volumen: 0.3 },
-    ...tecleo(C.madres + 4, T.adoAntes),
-    ...tecleo(C.p70, T.adoAhora),
-    { archivo: "sello", desde: C.p70 + 10, volumen: 0.45 },
+    { archivo: "papel", desde: C.edades, volumen: 0.3 },
+    ...datos.edades.map((_, i) => ({ archivo: "tick-dato" as const, desde: C.todas + i * 3, volumen: 0.35 })),
+    { archivo: "papel", desde: C.edadA, volumen: 0.25 },
+    { archivo: "whoosh-camara", desde: C.edad2014, volumen: 0.5 },
+    { archivo: "tick-dato", desde: C.de20, volumen: 0.45 },
+    { archivo: "whoosh-camara", desde: C.edad2024, volumen: 0.5 },
+    { archivo: "tick-dato", desde: C.de25, volumen: 0.45 },
   ];
   // Los subtítulos se arman siempre, aunque estén apagados: así una cifra mal entendida frena el video igual
   const subtitulos = bloquesNatalidad(nombre, voz.palabras.palabras, DICHO);
   const tramosVoz = tramosDeVoz(voz.palabras.palabras);
-  return { voz, C, cuenta, duracion, himnoDesde, escenas: [0, C.en2014, C.contando, C.ocdeEn, C.y], efectos, subtitulos, tramosVoz };
+  return { voz, C, cuenta, duracion, himnoDesde, escenas: [0, C.en2014, C.contando, C.ocdeEn, C.edades], efectos, subtitulos, tramosVoz };
 };
 type Armado = ReturnType<typeof armar>;
 type Tiempos = Armado["C"];
@@ -728,58 +732,113 @@ const EscenaOcde: Escena = ({ f, W, H, L, C }) => {
   );
 };
 
-// 5. Las madres menores de 20 años: los mismos chicos, más grandes
-const EscenaMadres: Escena = ({ f, W, H, L, C }) => {
-  const total = Math.ceil(datos.adoPico / POR_FIGURA);
-  const valor = interpolate(f, [C.p70, C.p70 + 20], [datos.adoPico / POR_FIGURA, datos.adoUlt / POR_FIGURA], {
-    ...clamp,
-    easing: Easing.inOut(Easing.cubic),
-  });
-  const columnas = 4;
-  const tam = 0.12 * W;
-  const pasoX = 0.2 * W;
-  const pasoY = tam * 1.5 + 0.04 * W;
-  const x0 = (W - pasoX * (columnas - 1) - tam) / 2;
+// 5. Las edades de la madre (guion "B", elegido por el autor el 12/12/2026 en lugar de las madres menores de 20, que
+// quedaban sin contexto): primero cuánto bajaron los nacimientos en cada grupo de edad, más cuanto más joven la madre,
+// y después las mismas barras pasan a los nacimientos de 2014 y de 2024, con el grupo que tenía más cada año.
+const EDADES = datos.edades;
+const mayorEdad = (clave: "ini" | "fin") => EDADES.reduce((a, e) => (e[clave] > a[clave] ? e : a));
+const [MAYOR_INI, MAYOR_FIN] = [mayorEdad("ini"), mayorEdad("fin")];
+const MAX_VARIACION = Math.max(...EDADES.map((e) => Math.abs(e.variacion)));
+const MAX_NACIMIENTOS = Math.max(...EDADES.map((e) => Math.max(e.ini, e.fin)));
+const GRIS_BARRA = "#a29e92";
+
+const EscenaEdades: Escena = ({ f, W, H, L, C }) => {
+  // de la variación a los nacimientos de 2014, y de ahí a los de 2024
+  const a2014 = interpolate(f, [C.edad2014, C.edad2014 + 10], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const a2024 = interpolate(f, [C.edad2024, C.edad2024 + 10], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  // las dos preguntas: la segunda reemplaza a la primera cuando la voz dice "¿A qué edad"
+  const sale1 = interpolate(f, [C.edadA, C.edadA + 4], [1, 0], clamp);
+  const x0 = 0.32 * W;
+  const largo = 0.45 * W;
+  const y0 = 0.31 * H;
+  const paso = 0.085 * H;
+  const alto = 0.042 * H;
+  const anio = f >= C.edad2024 + 5 ? datos.anioUlt : datos.anioPico;
+  const vuelta = interpolate(f, [C.edad2024, C.edad2024 + 5, C.edad2024 + 10], [1, 0, 1], clamp);
+  const segunda = f >= C.edad2014;
   return (
     <>
-      <Titular L={L} W={W} H={H} top={0.1 * H} tam={0.072}>
-        <Palabra f={f} desde={C.y} L={L}>
-          Los nacimientos
-        </Palabra>{" "}
-        <Palabra f={f} desde={C.madres} L={L}>
-          de madres menores
-        </Palabra>{" "}
-        <Palabra f={f} desde={C.de20} L={L}>
-          de 20 años
-        </Palabra>{" "}
-        <Palabra f={f} desde={C.bajaron} L={L}>
-          bajaron
-        </Palabra>{" "}
-        <Palabra f={f} desde={C.p70} L={L}>
-          <Marcado f={f} desde={C.p70} L={L}>
-            {pct(datos.adoCaida)}
-          </Marcado>
-        </Palabra>
-      </Titular>
-      <Maquina texto={T.adoAntes} f={f} desde={C.madres + 4} tam={0.045 * L} style={{ left: x0, top: 0.33 * H }} />
-      <Maquina texto={T.adoAhora} f={f} desde={C.p70} tam={0.045 * L} color={NARANJA_TEXTO} style={{ right: x0, top: 0.33 * H }} />
-      <div style={{ position: "absolute", left: x0, top: 0.375 * H, fontFamily: COURIER, fontSize: 0.03 * L, color: GRIS, opacity: llegada(f, C.y + 6, 4) }}>
-        Cada chico: {n0(POR_FIGURA)} nacimientos
+      <div style={{ position: "absolute", inset: 0, opacity: sale1 }}>
+        <Titular L={L} W={W} H={H} top={0.1 * H} tam={0.072}>
+          <Palabra f={f} desde={C.edades} L={L}>
+            ¿En qué edades
+          </Palabra>{" "}
+          <Palabra f={f} desde={C.bajoMas} L={L}>
+            <Marcado f={f} desde={C.bajoMas} L={L}>
+              bajó más?
+            </Marcado>
+          </Palabra>
+        </Titular>
       </div>
-      <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={0.42 * H} entra={C.y + 6} H={H} />
-      <Sello f={f} desde={C.p70 + 10} L={L} texto={variacion(datos.adoCaida)} tam={0.15} style={{ right: 0.08 * W, top: 0.8 * H }} />
-      <Fuente W={W} H={H} L={L}>
-        Fuente: {datos.fuente}. Nacidos vivos registrados de madres de menos de 20 años.
+      {f >= C.edadA ? (
+        <Titular L={L} W={W} H={H} top={0.1 * H} tam={0.072}>
+          <Palabra f={f} desde={C.edadA} L={L}>
+            ¿A qué edad
+          </Palabra>{" "}
+          <Palabra f={f} desde={C.tienen} L={L}>
+            se tienen
+          </Palabra>{" "}
+          <Palabra f={f} desde={C.hijos} L={L}>
+            <Marcado f={f} desde={C.hijos} L={L}>
+              hijos hoy?
+            </Marcado>
+          </Palabra>
+        </Titular>
+      ) : null}
+      <Fuente W={W} H={H} L={L} arriba={0.2}>
+        Fuente: {datos.fuente}
       </Fuente>
+      <div style={{ position: "absolute", left: 0.07 * W, top: 0.24 * H, width: 0.86 * W, fontFamily: COURIER, fontWeight: 700, fontSize: 0.03 * L, lineHeight: 1.3, color: GRIS, opacity: llegada(f, C.edades + 4, 4) }}>
+        {segunda
+          ? "Nacidos vivos registrados según la edad de la madre"
+          : `Variación de los nacidos vivos registrados según la edad de la madre, ${datos.anioPico} a ${datos.anioUlt}`}
+      </div>
+      {EDADES.map((e, i) => {
+        const crece = interpolate(f, [C.todas + i * 3, C.todas + i * 3 + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+        const porVariacion = (Math.abs(e.variacion) / MAX_VARIACION) * largo;
+        const en2014 = (e.ini / MAX_NACIMIENTOS) * largo;
+        const en2024 = (e.fin / MAX_NACIMIENTOS) * largo;
+        const ancho = crece * (porVariacion + (en2014 - porVariacion) * a2014 + (en2024 - en2014) * a2024);
+        // en color, solo lo que nombra la voz (opción A): las menores de 20 con "joven", y el grupo con más nacimientos de cada año
+        const joven = i === 0 ? interpolate(f, [C.joven, C.joven + 4], [0, 1], clamp) * interpolate(f, [C.edadA, C.edadA + 4], [1, 0], clamp) : 0;
+        const mayor14 = e === MAYOR_INI ? interpolate(f, [C.de20, C.de20 + 4], [0, 1], clamp) * (1 - a2024) : 0;
+        const mayor24 = e === MAYOR_FIN ? interpolate(f, [C.de25, C.de25 + 4], [0, 1], clamp) : 0;
+        let color = interpolateColors(joven, [0, 1], [GRIS_BARRA, NARANJA]);
+        color = interpolateColors(Math.max(mayor14, mayor24), [0, 1], [color, DATINA.sol]);
+        // la cifra cambia a mitad de cada paso, sin verse mientras la barra se mueve
+        const fase = a2024 > 0 ? a2024 : a2014;
+        const cifra = a2024 >= 0.5 ? n0(e.fin) : a2014 >= 0.5 ? n0(e.ini) : variacion(e.variacion);
+        const verCifra = (fase > 0 && fase < 1 ? Math.abs(fase - 0.5) * 2 : 1) * llegada(f, C.todas + i * 3 + 6, 4);
+        const y = y0 + i * paso;
+        return (
+          <React.Fragment key={e.nombre}>
+            <div style={{ position: "absolute", left: 0.07 * W, top: y, width: 0.24 * W, height: alto, display: "flex", alignItems: "center", whiteSpace: "nowrap", fontFamily: COURIER, fontWeight: 700, fontSize: 0.031 * L, color: TINTA, opacity: llegada(f, C.edades + 6 + i * 2, 4) }}>
+              {e.nombre}
+            </div>
+            <div style={{ position: "absolute", left: x0, top: y, width: ancho, height: alto, background: color }} />
+            <div style={{ position: "absolute", left: x0 + ancho + 0.015 * W, top: y, height: alto, display: "flex", alignItems: "center", fontFamily: COURIER, fontWeight: 700, fontSize: 0.036 * L, color: TINTA, opacity: verCifra, whiteSpace: "nowrap" }}>
+              {cifra}
+            </div>
+          </React.Fragment>
+        );
+      })}
+      <div style={{ position: "absolute", left: 0.07 * W, top: 0.04 * L + y0 + 5 * paso + alto, width: 0.86 * W, fontFamily: COURIER, fontSize: 0.026 * L, color: GRIS, opacity: llegada(f, C.todas + 20, 4) }}>
+        Sin edad registrada: {n0(datos.sinEdad.ini)} en {datos.anioPico} y {n0(datos.sinEdad.fin)} en {datos.anioUlt}
+      </div>
+      {segunda ? (
+        <div style={{ position: "absolute", right: 0.07 * W, top: 0.63 * H, fontFamily: ANTON, fontSize: 0.12 * L, lineHeight: 1, color: TINTA, opacity: a2014, scale: `1 ${vuelta}` }}>
+          {anio}
+        </div>
+      ) : null}
     </>
   );
 };
 
-const LISTA: Escena[] = [EscenaPregunta, EscenaFiguras, EscenaMapa, EscenaOcde, EscenaMadres];
+const LISTA: Escena[] = [EscenaPregunta, EscenaFiguras, EscenaMapa, EscenaOcde, EscenaEdades];
 
 // Cómo entra cada escena (pedido del autor del 12/12/2026, "transiciones que siguen", como en las referencias de Vox):
 // 1 → 2, el contador baja a su lugar sobre el mismo papel; 2 → 3, la cámara entra en el último chico y sale en el mapa;
-// 3 → 4, sigue entrando por Tierra del Fuego hasta la OCDE; 4 → 5, el papel se parte en dos y deja ver la hoja siguiente.
+// 3 → 4, sigue entrando por Tierra del Fuego hasta la OCDE; 4 → 5, el papel se parte en dos y deja ver las edades.
 type Paso = { tipo: "continua" | "zoom" | "partido"; cuadros: number };
 const PASOS: Record<number, Paso> = {
   1: { tipo: "continua", cuadros: VIAJE },

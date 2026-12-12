@@ -20,9 +20,8 @@ export const CORRECCIONES: Record<string, Correccion[]> = {
 export const cifrasPermitidas = (dicho: Record<string, string | string[]>) => [
   ...Object.values(dicho).flat(),
   String(datos.anioUlt - datos.anioPico), // "en 10 años"
-  String(datos.adoAnioPico), // "desde 2013"
   "38", // los países de la OCDE desde 2021, como en guion-voz-natalidad.mjs
-  "20", // "madres menores de 20 años": la definición del indicador
+  ...datos.edades.flatMap((e) => e.nombre.match(/\d+/g) ?? []), // los grupos de edad ("el de 20 a 24 años")
   "24", // el lema, "Las 24 Argentinas en números"
 ];
 

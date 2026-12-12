@@ -277,5 +277,53 @@
       "fin": 11.9,
       "variacion": -41.1
     }
-  ]
+  ],
+  "edades": [
+    {
+      "nombre": "Menos de 20",
+      "voz": "menos de 20",
+      "ini": 116952,
+      "fin": 35292,
+      "variacion": -69.8
+    },
+    {
+      "nombre": "20 a 24",
+      "voz": "20 a 24",
+      "ini": 192415,
+      "fin": 91497,
+      "variacion": -52.4
+    },
+    {
+      "nombre": "25 a 29",
+      "voz": "25 a 29",
+      "ini": 177190,
+      "fin": 105761,
+      "variacion": -40.3
+    },
+    {
+      "nombre": "30 a 34",
+      "voz": "30 a 34",
+      "ini": 160012,
+      "fin": 95632,
+      "variacion": -40.2
+    },
+    {
+      "nombre": "35 a 39",
+      "voz": "35 a 39",
+      "ini": 95509,
+      "fin": 63212,
+      "variacion": -33.8
+    },
+    {
+      "nombre": "40 o más",
+      "voz": "40 o más",
+      "ini": 25929,
+      "fin": 20687,
+      "variacion": -20.2
+    }
+  ],
+  "sinEdad": {
+    "ini": 9005,
+    "fin": 1054
+  }
 }

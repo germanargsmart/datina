@@ -4,7 +4,9 @@
 //      "¿Cuántos chicos nacen por año?"), ../sitio/datos/nacimientos.csv (la serie del país y de la OCDE),
 //      ../sitio/datos/cruces_series.csv (natalidad por provincia, nacidos vivos cada 1.000 habitantes),
 //      ../sitio/datos/cruces_provincias.csv (los nombres cortos de las provincias),
-//      ../scripts/plantilla.html (pregunta y fuente de la ficha) y ../sitio/datos/provincias.geojson (mapa).
+//      ../scripts/plantilla.html (pregunta y fuente de la ficha), ../sitio/datos/provincias.geojson (mapa) y
+//      ../datos/crudo/deis_nacidos_<año>.csv (los nacidos vivos de la DEIS por edad de la madre, los mismos archivos de los
+//      que 02_procesar.py saca la serie: el sitio no publica la tabla por edad, y por eso se controla contra la serie).
 // Escribe: src/datos/natalidad.json y src/datos/provincias.json
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -61,6 +63,57 @@ const provincias = Object.keys(nombres)
   .sort((a, b) => a.variacion - b.variacion);
 if (provincias.length !== 24) throw new Error("La natalidad no tiene las 24 jurisdicciones");
 
+// Nacimientos por edad de la madre en el año del pico y en el último (pedido del autor del 12/12/2026: ver en qué edades
+// bajó más). Grupos de la DEIS (IMEDAD): 1 menor de 15 y 2 de 15 a 19 van juntos, como en la serie del sitio, y 7 y 8
+// (40 a 44 y 45 y más) también. El 9 es la edad sin especificar: queda aparte, fuera de los grupos.
+const GRUPOS = [
+  { nombre: "Menos de 20", voz: "menos de 20", codigos: ["1", "2"] },
+  { nombre: "20 a 24", voz: "20 a 24", codigos: ["3"] },
+  { nombre: "25 a 29", voz: "25 a 29", codigos: ["4"] },
+  { nombre: "30 a 34", voz: "30 a 34", codigos: ["5"] },
+  { nombre: "35 a 39", voz: "35 a 39", codigos: ["6"] },
+  { nombre: "40 o más", voz: "40 o más", codigos: ["7", "8"] },
+];
+const porEdad = (anio) => {
+  const crudo = readFileSync(join(raiz, "datos", "crudo", `deis_nacidos_${anio}.csv`));
+  let txt;
+  try {
+    txt = new TextDecoder("utf-8", { fatal: true }).decode(crudo);
+  } catch {
+    txt = new TextDecoder("latin1").decode(crudo);
+  }
+  const [cab, ...filas] = txt.replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+  const sep = cab.includes(";") ? ";" : ",";
+  const campos = (l) => l.split(sep).map((v) => v.trim().replace(/^"|"$/g, "").trim());
+  const c = campos(cab);
+  const [iEdad, iCuenta] = [c.indexOf("IMEDAD"), c.indexOf("CUENTA")];
+  if (iEdad < 0 || iCuenta < 0) throw new Error(`deis_nacidos_${anio}.csv no tiene IMEDAD o CUENTA`);
+  const suma = {};
+  for (const l of filas) {
+    const f = campos(l);
+    const codigo = f[iEdad][0];
+    suma[codigo] = (suma[codigo] ?? 0) + Number(f[iCuenta]);
+  }
+  return suma;
+};
+const [edadIni, edadFin] = [porEdad(res.anio_pico), porEdad(res.anio_ult)];
+const total = (s) => Object.values(s).reduce((a, b) => a + b, 0);
+// Controles: los mismos totales y las mismas madres menores de 20 que la serie del sitio
+if (total(edadIni) !== pico.nacimientos || total(edadFin) !== ult.nacimientos) {
+  throw new Error("Los nacimientos por edad no suman lo mismo que la serie del sitio");
+}
+const grupo = (s, g) => g.codigos.reduce((a, k) => a + (s[k] ?? 0), 0);
+if (grupo(edadIni, GRUPOS[0]) !== pico.madresMenores20 || grupo(edadFin, GRUPOS[0]) !== ult.madresMenores20) {
+  throw new Error("Las madres menores de 20 no dan lo mismo que la serie del sitio");
+}
+const edades = GRUPOS.map((g) => {
+  const ini = grupo(edadIni, g);
+  const fin = grupo(edadFin, g);
+  return { nombre: g.nombre, voz: g.voz, ini, fin, variacion: Math.round((fin / ini - 1) * 1000) / 10 };
+});
+const sinEdad = { ini: edadIni["9"] ?? 0, fin: edadFin["9"] ?? 0 };
+if (edades.reduce((a, e) => a + e.ini, 0) + sinEdad.ini !== pico.nacimientos) throw new Error("Hay un código de edad que no está en los grupos");
+
 const salida = join(raiz, "video", "src", "datos");
 mkdirSync(salida, { recursive: true });
 writeFileSync(
@@ -85,6 +138,8 @@ writeFileSync(
       natalidadFuente: "DEIS, Ministerio de Salud",
       serie,
       provincias,
+      edades,
+      sinEdad,
     },
     null,
     2,
@@ -93,4 +148,5 @@ writeFileSync(
 writeFileSync(join(salida, "provincias.json"), JSON.stringify(geo));
 const bajan = provincias.filter((p) => p.variacion < 0).length;
 console.log(`natalidad.json: ${res.pico} en ${res.anio_pico} y ${res.n_ult} en ${res.anio_ult} (${res.caida}%)`);
+console.log(`por edad: ${edades.map((e) => `${e.nombre} ${e.variacion}%`).join(", ")}, sin especificar ${sinEdad.ini} y ${sinEdad.fin}`);
 console.log(`la natalidad bajó en ${bajan} de 24 jurisdicciones, más en ${provincias[0].nombre} (${provincias[0].variacion}%)`);

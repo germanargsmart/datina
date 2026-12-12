@@ -1,50 +1,54 @@
 {
-  "duracionMs": 39003,
+  "duracionMs": 45049,
   "tramos": [
     [
       0,
-      39003
+      41790
+    ],
+    [
+      41810,
+      45069
     ]
   ],
   "palabras": [
     {
       "texto": "¿Cuántos",
-      "inicioMs": 40,
+      "inicioMs": 20,
       "finMs": 286
     },
     {
       "texto": "chicos",
       "inicioMs": 357,
-      "finMs": 643
+      "finMs": 786
     },
     {
       "texto": "nacen",
-      "inicioMs": 714,
-      "finMs": 1000
+      "inicioMs": 786,
+      "finMs": 1071
     },
     {
       "texto": "por",
-      "inicioMs": 1071,
-      "finMs": 1143
+      "inicioMs": 1143,
+      "finMs": 1214
     },
     {
       "texto": "año?",
-      "inicioMs": 1214,
-      "finMs": 1500
+      "inicioMs": 1286,
+      "finMs": 1786
     },
     {
       "texto": "En",
-      "inicioMs": 1940,
-      "finMs": 2000
+      "inicioMs": 2000,
+      "finMs": 2036
     },
     {
       "texto": "la",
-      "inicioMs": 2036,
-      "finMs": 2071
+      "inicioMs": 2071,
+      "finMs": 2107
     },
     {
       "texto": "Argentina,",
-      "inicioMs": 2357,
+      "inicioMs": 2143,
       "finMs": 2857
     },
     {
@@ -60,402 +64,522 @@
     {
       "texto": "menos.",
       "inicioMs": 3357,
-      "finMs": 3857
+      "finMs": 3821
     },
     {
       "texto": "En",
-      "inicioMs": 4040,
-      "finMs": 4071
+      "inicioMs": 3980,
+      "finMs": 4000
     },
     {
       "texto": "2014",
-      "inicioMs": 4143,
-      "finMs": 4786
+      "inicioMs": 4071,
+      "finMs": 4714
     },
     {
       "texto": "se",
-      "inicioMs": 4929,
-      "finMs": 5000
+      "inicioMs": 4857,
+      "finMs": 4929
     },
     {
       "texto": "registraron",
-      "inicioMs": 5071,
-      "finMs": 5643
+      "inicioMs": 5107,
+      "finMs": 5500
     },
     {
       "texto": "777",
-      "inicioMs": 5714,
-      "finMs": 6857
+      "inicioMs": 5571,
+      "finMs": 6714
     },
     {
       "texto": "mil",
-      "inicioMs": 7071,
-      "finMs": 7143
+      "inicioMs": 6857,
+      "finMs": 6929
     },
     {
       "texto": "nacimientos.",
-      "inicioMs": 7214,
-      "finMs": 8036
+      "inicioMs": 7000,
+      "finMs": 7929
     },
     {
       "texto": "En",
-      "inicioMs": 8160,
-      "finMs": 8214
+      "inicioMs": 7964,
+      "finMs": 8000
     },
     {
       "texto": "2024,",
-      "inicioMs": 8286,
-      "finMs": 9286
+      "inicioMs": 8071,
+      "finMs": 9071
     },
     {
       "texto": "413",
-      "inicioMs": 9340,
-      "finMs": 10214
+      "inicioMs": 9107,
+      "finMs": 9929
     },
     {
       "texto": "mil.",
-      "inicioMs": 10357,
-      "finMs": 10679
+      "inicioMs": 10071,
+      "finMs": 10500
     },
     {
       "texto": "Es",
-      "inicioMs": 10820,
-      "finMs": 10857
+      "inicioMs": 10536,
+      "finMs": 10571
     },
     {
       "texto": "una",
-      "inicioMs": 10929,
-      "finMs": 11071
+      "inicioMs": 10643,
+      "finMs": 10786
     },
     {
       "texto": "baja",
-      "inicioMs": 11107,
-      "finMs": 11286
+      "inicioMs": 10857,
+      "finMs": 11000
     },
     {
       "texto": "de",
-      "inicioMs": 11357,
-      "finMs": 11429
+      "inicioMs": 11071,
+      "finMs": 11143
     },
     {
       "texto": "46,8%",
-      "inicioMs": 11500,
-      "finMs": 13143
+      "inicioMs": 11214,
+      "finMs": 12857
     },
     {
       "texto": "en",
-      "inicioMs": 13286,
-      "finMs": 13500
+      "inicioMs": 13000,
+      "finMs": 13214
     },
     {
       "texto": "10",
-      "inicioMs": 13571,
-      "finMs": 13714
+      "inicioMs": 13286,
+      "finMs": 13429
     },
     {
       "texto": "años.",
-      "inicioMs": 13786,
-      "finMs": 14321
+      "inicioMs": 13571,
+      "finMs": 14143
     },
     {
       "texto": "Contando",
-      "inicioMs": 14429,
-      "finMs": 14786
+      "inicioMs": 14250,
+      "finMs": 14500
     },
     {
       "texto": "cada",
-      "inicioMs": 14821,
-      "finMs": 15000
+      "inicioMs": 14571,
+      "finMs": 14786
     },
     {
       "texto": "mil",
-      "inicioMs": 15071,
-      "finMs": 15214
+      "inicioMs": 14857,
+      "finMs": 15000
     },
     {
       "texto": "habitantes,",
-      "inicioMs": 15357,
-      "finMs": 15929
+      "inicioMs": 15143,
+      "finMs": 15714
     },
     {
       "texto": "la",
-      "inicioMs": 15964,
-      "finMs": 16000
+      "inicioMs": 15750,
+      "finMs": 15786
     },
     {
       "texto": "natalidad",
-      "inicioMs": 16071,
-      "finMs": 16500
+      "inicioMs": 15857,
+      "finMs": 16214
     },
     {
       "texto": "bajó",
-      "inicioMs": 16536,
-      "finMs": 16786
+      "inicioMs": 16286,
+      "finMs": 16500
     },
     {
       "texto": "en",
-      "inicioMs": 16821,
-      "finMs": 16857
+      "inicioMs": 16536,
+      "finMs": 16571
     },
     {
       "texto": "las",
-      "inicioMs": 16893,
-      "finMs": 16929
+      "inicioMs": 16643,
+      "finMs": 16714
     },
     {
       "texto": "24",
-      "inicioMs": 17000,
-      "finMs": 17500
+      "inicioMs": 16750,
+      "finMs": 17214
     },
     {
       "texto": "jurisdicciones.",
-      "inicioMs": 17643,
-      "finMs": 18464
+      "inicioMs": 17357,
+      "finMs": 18286
     },
     {
       "texto": "Donde",
-      "inicioMs": 18580,
-      "finMs": 18786
+      "inicioMs": 18357,
+      "finMs": 18500
     },
     {
       "texto": "más",
-      "inicioMs": 18821,
-      "finMs": 18929
+      "inicioMs": 18536,
+      "finMs": 18643
     },
     {
       "texto": "cayó",
-      "inicioMs": 18964,
-      "finMs": 19286
+      "inicioMs": 18679,
+      "finMs": 19000
     },
     {
       "texto": "fue",
-      "inicioMs": 19429,
-      "finMs": 19500
+      "inicioMs": 19071,
+      "finMs": 19214
     },
     {
       "texto": "Tierra",
-      "inicioMs": 19643,
-      "finMs": 19857
+      "inicioMs": 19357,
+      "finMs": 19571
     },
     {
       "texto": "del",
-      "inicioMs": 19929,
-      "finMs": 20000
+      "inicioMs": 19643,
+      "finMs": 19714
     },
     {
       "texto": "Fuego:",
-      "inicioMs": 20071,
-      "finMs": 20571
+      "inicioMs": 19786,
+      "finMs": 20286
     },
     {
       "texto": "66,3%",
-      "inicioMs": 20643,
-      "finMs": 22357
+      "inicioMs": 20357,
+      "finMs": 22000
     },
     {
       "texto": "menos.",
-      "inicioMs": 22429,
-      "finMs": 22893
+      "inicioMs": 22143,
+      "finMs": 22714
     },
     {
       "texto": "En",
-      "inicioMs": 23060,
-      "finMs": 23071
+      "inicioMs": 22750,
+      "finMs": 22786
     },
     {
       "texto": "los",
-      "inicioMs": 23143,
-      "finMs": 23214
+      "inicioMs": 22857,
+      "finMs": 22929
     },
     {
       "texto": "38",
-      "inicioMs": 23250,
-      "finMs": 23643
+      "inicioMs": 22964,
+      "finMs": 23357
     },
     {
       "texto": "países",
-      "inicioMs": 23786,
-      "finMs": 24071
+      "inicioMs": 23429,
+      "finMs": 23786
     },
     {
       "texto": "de",
-      "inicioMs": 24107,
-      "finMs": 24143
+      "inicioMs": 23821,
+      "finMs": 23857
     },
     {
       "texto": "la",
-      "inicioMs": 24179,
-      "finMs": 24214
+      "inicioMs": 23929,
+      "finMs": 24000
     },
     {
       "texto": "OCDE,",
-      "inicioMs": 24286,
-      "finMs": 24904
+      "inicioMs": 24071,
+      "finMs": 24714
     },
     {
       "texto": "juntos,",
-      "inicioMs": 24929,
-      "finMs": 25500
+      "inicioMs": 24750,
+      "finMs": 25357
     },
     {
       "texto": "la",
-      "inicioMs": 25571,
-      "finMs": 25643
+      "inicioMs": 25393,
+      "finMs": 25429
     },
     {
       "texto": "baja",
-      "inicioMs": 25679,
-      "finMs": 25857
+      "inicioMs": 25500,
+      "finMs": 25714
     },
     {
       "texto": "en",
-      "inicioMs": 25893,
-      "finMs": 25929
+      "inicioMs": 25750,
+      "finMs": 25786
     },
     {
       "texto": "esos",
-      "inicioMs": 26000,
-      "finMs": 26214
+      "inicioMs": 25821,
+      "finMs": 26000
     },
     {
       "texto": "años",
-      "inicioMs": 26250,
-      "finMs": 26500
+      "inicioMs": 26071,
+      "finMs": 26286
     },
     {
       "texto": "fue",
-      "inicioMs": 26571,
+      "inicioMs": 26357,
+      "finMs": 26429
+    },
+    {
+      "texto": "de",
+      "inicioMs": 26500,
       "finMs": 26643
     },
     {
-      "texto": "de",
-      "inicioMs": 26714,
-      "finMs": 26857
-    },
-    {
       "texto": "15,7%.",
-      "inicioMs": 26893,
+      "inicioMs": 26714,
       "finMs": 28500
     },
     {
-      "texto": "Y",
+      "texto": "¿En",
       "inicioMs": 28524,
-      "finMs": 28547
+      "finMs": 28571
     },
     {
-      "texto": "en",
-      "inicioMs": 28571,
-      "finMs": 28596
+      "texto": "qué",
+      "inicioMs": 28714,
+      "finMs": 28786
     },
     {
-      "texto": "la",
-      "inicioMs": 28619,
-      "finMs": 28643
+      "texto": "edades",
+      "inicioMs": 28857,
+      "finMs": 29143
     },
     {
-      "texto": "Argentina,",
-      "inicioMs": 28929,
-      "finMs": 29357
-    },
-    {
-      "texto": "los",
-      "inicioMs": 29400,
+      "texto": "bajó",
+      "inicioMs": 29179,
       "finMs": 29429
     },
     {
-      "texto": "nacimientos",
-      "inicioMs": 29500,
+      "texto": "más?",
+      "inicioMs": 29464,
       "finMs": 29929
     },
     {
-      "texto": "de",
-      "inicioMs": 29964,
-      "finMs": 30000
+      "texto": "En",
+      "inicioMs": 30036,
+      "finMs": 30143
     },
     {
-      "texto": "madres",
-      "inicioMs": 30071,
-      "finMs": 30286
-    },
-    {
-      "texto": "menores",
-      "inicioMs": 30357,
+      "texto": "todas,",
+      "inicioMs": 30250,
       "finMs": 30714
     },
     {
-      "texto": "de",
+      "texto": "y",
       "inicioMs": 30750,
       "finMs": 30786
     },
     {
-      "texto": "20",
-      "inicioMs": 30821,
+      "texto": "más",
+      "inicioMs": 30857,
       "finMs": 31071
     },
     {
-      "texto": "años",
-      "inicioMs": 31143,
-      "finMs": 31429
+      "texto": "cuanto",
+      "inicioMs": 31214,
+      "finMs": 31500
     },
     {
-      "texto": "bajaron",
-      "inicioMs": 31500,
-      "finMs": 31857
+      "texto": "más",
+      "inicioMs": 31571,
+      "finMs": 31714
     },
     {
-      "texto": "todavía",
-      "inicioMs": 31929,
-      "finMs": 32286
+      "texto": "joven",
+      "inicioMs": 31786,
+      "finMs": 32000
     },
     {
-      "texto": "más:",
-      "inicioMs": 32357,
+      "texto": "la",
+      "inicioMs": 32071,
+      "finMs": 32143
+    },
+    {
+      "texto": "madre.",
+      "inicioMs": 32214,
       "finMs": 32786
     },
     {
-      "texto": "69,9%",
-      "inicioMs": 32857,
-      "finMs": 34714
+      "texto": "¿A",
+      "inicioMs": 32820,
+      "finMs": 32857
     },
     {
-      "texto": "desde",
-      "inicioMs": 34857,
-      "finMs": 35000
+      "texto": "qué",
+      "inicioMs": 32929,
+      "finMs": 33000
     },
     {
-      "texto": "2013.",
-      "inicioMs": 35071,
+      "texto": "edad",
+      "inicioMs": 33071,
+      "finMs": 33286
+    },
+    {
+      "texto": "se",
+      "inicioMs": 33357,
+      "finMs": 33429
+    },
+    {
+      "texto": "tienen",
+      "inicioMs": 33500,
+      "finMs": 33714
+    },
+    {
+      "texto": "hijos",
+      "inicioMs": 33762,
+      "finMs": 34000
+    },
+    {
+      "texto": "hoy?",
+      "inicioMs": 34036,
+      "finMs": 34429
+    },
+    {
+      "texto": "En",
+      "inicioMs": 34464,
+      "finMs": 34500
+    },
+    {
+      "texto": "2014,",
+      "inicioMs": 34571,
+      "finMs": 35429
+    },
+    {
+      "texto": "el",
+      "inicioMs": 35464,
+      "finMs": 35500
+    },
+    {
+      "texto": "grupo",
+      "inicioMs": 35571,
+      "finMs": 35786
+    },
+    {
+      "texto": "con",
+      "inicioMs": 35857,
+      "finMs": 36000
+    },
+    {
+      "texto": "más",
+      "inicioMs": 36071,
       "finMs": 36143
     },
     {
-      "texto": "Datina.",
-      "inicioMs": 36250,
-      "finMs": 36929
+      "texto": "nacimientos",
+      "inicioMs": 36214,
+      "finMs": 36786
     },
     {
-      "texto": "Las",
-      "inicioMs": 36964,
+      "texto": "era",
+      "inicioMs": 36857,
       "finMs": 37000
     },
     {
-      "texto": "24",
-      "inicioMs": 37071,
+      "texto": "el",
+      "inicioMs": 37036,
+      "finMs": 37071
+    },
+    {
+      "texto": "de",
+      "inicioMs": 37143,
+      "finMs": 37214
+    },
+    {
+      "texto": "20",
+      "inicioMs": 37286,
       "finMs": 37500
     },
     {
-      "texto": "Argentinas",
+      "texto": "a",
       "inicioMs": 37571,
+      "finMs": 37643
+    },
+    {
+      "texto": "24",
+      "inicioMs": 37679,
       "finMs": 38143
     },
     {
-      "texto": "en",
+      "texto": "años.",
       "inicioMs": 38214,
-      "finMs": 38357
+      "finMs": 38786
+    },
+    {
+      "texto": "En",
+      "inicioMs": 38821,
+      "finMs": 38857
+    },
+    {
+      "texto": "2024,",
+      "inicioMs": 38929,
+      "finMs": 39929
+    },
+    {
+      "texto": "el",
+      "inicioMs": 39964,
+      "finMs": 40000
+    },
+    {
+      "texto": "de",
+      "inicioMs": 40071,
+      "finMs": 40143
+    },
+    {
+      "texto": "25",
+      "inicioMs": 40179,
+      "finMs": 40714
+    },
+    {
+      "texto": "a",
+      "inicioMs": 40929,
+      "finMs": 41000
+    },
+    {
+      "texto": "29.",
+      "inicioMs": 41036,
+      "finMs": 42051
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 42159,
+      "finMs": 42837
+    },
+    {
+      "texto": "Las",
+      "inicioMs": 42909,
+      "finMs": 42980
+    },
+    {
+      "texto": "24",
+      "inicioMs": 43016,
+      "finMs": 43480
+    },
+    {
+      "texto": "Argentinas",
+      "inicioMs": 43551,
+      "finMs": 44123
+    },
+    {
+      "texto": "en",
+      "inicioMs": 44266,
+      "finMs": 44337
     },
     {
       "texto": "números.",
-      "inicioMs": 38393,
-      "finMs": 39000
+      "inicioMs": 44409,
+      "finMs": 45049
     }
   ]
 }
