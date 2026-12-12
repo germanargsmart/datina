@@ -2,4 +2,21 @@
 
 Lo escribe `node scripts/escribir-licencias.mjs` desde `src/estilo/licencias.ts`: no se edita a mano.
 
-Todavía ninguna imagen.
+| Archivo | Qué es | Origen | Autor | Fecha | Licencia | Bajado | Cambios |
+|---|---|---|---|---|---|---|---|
+| quebrada-de-humahuaca.jpg | Quebrada de Humahuaca, Jujuy | https://commons.wikimedia.org/wiki/File:Quebrada_de_Humahuaca_-_panoramio_(1).jpg | bullit | 2011 | CC BY 3.0 | 2026-12-12 | achicada de 5040x3360 a 3240x2160 px, JPEG |
+| cataratas-del-iguazu.jpg | Cataratas del Iguazú desde el lado argentino, Misiones | https://commons.wikimedia.org/wiki/File:A_view_of_Iguazu_Falls_from_the_Argentina_side_(60740).jpg | Horacio Cambeiro | 2025 | CC BY 4.0 | 2026-12-12 | achicada de 4000x3000 a 2880x2160 px, JPEG |
+| aconcagua.jpg | El Aconcagua desde Penitentes, Mendoza | https://commons.wikimedia.org/wiki/File:Aconcagua_View_from_Penitentes.jpg | David | 2008 | CC BY 2.0 | 2026-12-12 | achicada de 3245x2318 a 3024x2160 px, JPEG |
+| sierras-chicas.jpg | Sierras Chicas, Córdoba | https://commons.wikimedia.org/wiki/File:Sierras_Chicas_Provincia_de_C%C3%B3rdoba_(Argentina)_2009-11-28.jpg | ccordova | 2009 | CC BY 2.0 | 2026-12-12 | achicada de 3264x2448 a 2880x2160 px, JPEG |
+| llanura-pampeana.jpg | La llanura pampeana | https://commons.wikimedia.org/wiki/File:Las_Pampas.jpg | lrargerich | 2008 | CC BY 2.0 | 2026-12-12 | achicada de 3812x2370 a 3474x2160 px, JPEG |
+| glaciar-perito-moreno.jpg | Glaciar Perito Moreno, Santa Cruz | https://commons.wikimedia.org/wiki/File:Argentina_-_Perito_Moreno_Glacier_04.jpg | P. Hughes | 2018 | CC BY 4.0 | 2026-12-12 | achicada de 4209x2744 a 3313x2160 px, JPEG |
+| cerro-fitz-roy.jpg | Cerro Fitz Roy y laguna Sucia, Santa Cruz | https://commons.wikimedia.org/wiki/File:Fitz_Roy_and_Laguna_Sucia.jpg | oliver.dodd | 2019 | CC BY 2.0 | 2026-12-12 | achicada de 6890x4912 a 3030x2160 px, JPEG |
+| peninsula-valdes-desde-la-ees.jpg | Península Valdés desde la Estación Espacial Internacional, Chubut | https://commons.wikimedia.org/wiki/File:ISS-47_Argentinian_coastline,_Valdes_Peninsula.jpg | NASA | 2016 | Dominio público | 2026-12-12 | achicada de 4928x3280 a 3245x2160 px, JPEG |
+| pinguino-peninsula-valdes.jpg | Pingüino en la Península Valdés, Chubut | https://commons.wikimedia.org/wiki/File:Pen%C3%ADnsula_Vald%C3%A9s_penguin_(Unsplash).jpg | Giorgio Parravicini parradesign | 2016 | CC0 1.0 | 2026-12-12 | achicada de 5184x2916 a 3840x2160 px, JPEG |
+| mar-del-plata.jpg | Mar del Plata, Buenos Aires | https://commons.wikimedia.org/wiki/File:TMDG_-_Mar_Del_Plata_-_Argentina.jpg | Fernando Souza | 2009 | CC BY 2.0 | 2026-12-12 | achicada de 4000x3000 a 2880x2160 px, JPEG |
+| buenos-aires-horizonte.jpg | Ciudad de Buenos Aires | https://commons.wikimedia.org/wiki/File:Buenos_Aires,_Argentina_Skyline_-_panoramio_(3).jpg | Michelle Maria | 2013 | CC BY 3.0 | 2026-12-12 | achicada de 4988x2735 a 3840x2106 px, JPEG |
+| obelisco.jpg | El Obelisco, Ciudad de Buenos Aires | https://commons.wikimedia.org/wiki/File:Obelisk_of_Buenos_Aires_(Obelisco_de_Buenos_Aires_-_Buenos_Aires_Argentina_(5269817318).jpg | David Berkowitz from New York, NY, USA | 2010 | CC BY 2.0 | 2026-12-12 | achicada de 4320x3240 a 2880x2160 px, JPEG |
+| base-antartica-argentina.jpg | Una base argentina en la Antártida | https://commons.wikimedia.org/wiki/File:Argentinian_Station_In_Antarctica_-_panoramio_(10).jpg | Michelle Maria | 2013 | CC BY 3.0 | 2026-12-12 | achicada de 5184x3456 a 3240x2160 px, JPEG |
+| canal-lemaire.jpg | Canal Lemaire, península Antártica | https://commons.wikimedia.org/wiki/File:Stunning_Lemaire_Channel.jpg | owamux | 2017 | CC BY 2.0 | 2026-12-12 | sin cambios: la miniatura de 3840 px es el original (3840x2160 px) |
+| satelite-argentina.jpg | La Argentina vista desde el satélite | https://visibleearth.nasa.gov/images/73751/july-blue-marble-next-generation-w-topography-and-bathymetry | NASA Earth Observatory, Reto Stöckli | 2004 | Dominio público | 2026-12-12 | recorte de world.topo.bathy.200412.3x21600x10800.jpg entre 100° y 20° Oeste y entre el ecuador y 70° Sur, achicado a 3600x3150 px (45 px por grado) |
+| satelite-antartida.jpg | La Antártida vista desde el satélite | https://visibleearth.nasa.gov/images/73751/july-blue-marble-next-generation-w-topography-and-bathymetry | NASA Earth Observatory, Reto Stöckli | 2004 | Dominio público | 2026-12-12 | recorte de world.topo.bathy.200412.3x21600x10800.jpg al sur de los 50° Sur, achicado a 5400x600 px (15 px por grado) |
