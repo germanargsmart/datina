@@ -39,9 +39,10 @@ const frases = [
     texto: `Contando cada mil habitantes, la natalidad bajó ${enLas24}. Donde más cayó fue ${masBaja.nombre}: ${pct(masBaja.variacion)} menos.`,
   },
   { id: "ocde", texto: `En los 38 países de la OCDE, juntos, la baja en esos años fue de ${pct(d.ocdeCaida)}.` },
+  // "en la Argentina": viene después de la OCDE y sin eso parecía hablar de ella (pedido del autor, 11/12/2026)
   {
     id: "adolescentes",
-    texto: `Y los nacimientos de madres menores de 20 años bajaron todavía más: ${pct(d.adoCaida)} desde ${d.adoAnioPico}.`,
+    texto: `Y en la Argentina, los nacimientos de madres menores de 20 años bajaron todavía más: ${pct(d.adoCaida)} desde ${d.adoAnioPico}.`,
   },
   { id: "cierre", texto: "Datina. Las 24 Argentinas en números." },
 ];

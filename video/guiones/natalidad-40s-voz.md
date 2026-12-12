@@ -2,7 +2,7 @@
 
 Texto para leer en voz alta. Lo escribe `node scripts/guion-voz-natalidad.mjs` con los datos de 2024: no se edita a mano. Si el sitio se actualiza, se corre otra vez y se vuelve a grabar.
 
-87 palabras, unos 35 segundos a ritmo tranquilo.
+90 palabras, unos 36 segundos a ritmo tranquilo.
 
 1. ¿Cuántos chicos nacen por año? En la Argentina, cada vez menos.
 
@@ -14,7 +14,7 @@ Texto para leer en voz alta. Lo escribe `node scripts/guion-voz-natalidad.mjs` c
 
 5. En los 38 países de la OCDE, juntos, la baja en esos años fue de 15,7%.
 
-6. Y los nacimientos de madres menores de 20 años bajaron todavía más: 69,9% desde 2013.
+6. Y en la Argentina, los nacimientos de madres menores de 20 años bajaron todavía más: 69,9% desde 2013.
 
 7. Datina. Las 24 Argentinas en números.
 
