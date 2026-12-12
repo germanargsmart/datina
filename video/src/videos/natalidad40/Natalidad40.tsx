@@ -53,8 +53,10 @@ const VELOCIDAD_CIERRE = 1.5;
 const TRANSICION = 9; // cuadros que tarda la hoja nueva en tapar la anterior
 const DURACION_OBJETIVO = 40 * FPS;
 
-// El final del himno, sobre el cierre (null mientras no esté el archivo)
-const HIMNO = { archivo: "sonidos/himno-final.wav", segundos: 4 } as { archivo: string; segundos: number } | null;
+// La frase final del himno ("o juremos con gloria morir" y el acorde final), sobre el cierre (null: sin himno). Elegida
+// por el autor el 12 de diciembre de 2026 entre cuatro tramos, en lugar de los últimos 4 s: entra `bajoVoz` segundos
+// antes de que termine la voz y el video se alarga hasta que termina (unos 43 s en vez de 40, pedido del autor del mismo día).
+const HIMNO = { archivo: "sonidos/himno-frase-final.wav", segundos: 7.14, bajoVoz: 3 } as { archivo: string; segundos: number; bajoVoz: number } | null;
 
 // Las voces: la del autor, la elegida (ElevenLabs) y, para comparar, la primera sintética rioplatense
 // (`credito`: lo que la licencia de la voz pide nombrar; va al pie del cierre)
@@ -72,7 +74,6 @@ export const VOCES: Record<string, { archivo: string; palabras: VozEditada; volu
   // (los tiempos de cada palabra salen de ElevenLabs, sin Whisper) y después node scripts/editar-voz.mjs natalidad-40s-claudio
   claudio: { archivo: "voz/natalidad-40s-claudio-editada.wav", palabras: vozClaudio as VozEditada, volumen: 0.56 },
 };
-const CREDITO_HIMNO = "Himno Nacional Argentino: Banda de la Marina de los Estados Unidos, dominio público.";
 
 // Las cifras como las dice la voz: si los datos cambian, la palabra no aparece y el video no se arma
 const miles = (v: number) => `${n0(Math.round(v / 1000))}.000`;
@@ -142,7 +143,13 @@ const armar = (nombre: string) => {
     datina: cue("argentinas", { antes: 2 }), // "Datina, las 24 argentinas"
   };
   const cierre = Math.ceil(DURACION_CIERRE_SOL / VELOCIDAD_CIERRE);
-  const duracion = Math.max(duracionVoz(voz.palabras), C.datina + cierre, DURACION_OBJETIVO);
+  const himnoDesde = HIMNO ? duracionVoz(voz.palabras) - Math.round(HIMNO.bajoVoz * FPS) : null;
+  const duracion = Math.max(
+    duracionVoz(voz.palabras),
+    C.datina + cierre,
+    DURACION_OBJETIVO,
+    himnoDesde === null || !HIMNO ? 0 : himnoDesde + Math.ceil(HIMNO.segundos * FPS),
+  );
   const efectos: Efecto[] = [
     { archivo: "papel", desde: C.menos, volumen: 0.35 },
     ...tecleo(C.a2014, T.antes),
@@ -168,7 +175,7 @@ const armar = (nombre: string) => {
   // Los subtítulos se arman siempre, aunque estén apagados: así una cifra mal entendida frena el video igual
   const subtitulos = bloquesNatalidad(nombre, voz.palabras.palabras, DICHO);
   const tramosVoz = tramosDeVoz(voz.palabras.palabras);
-  return { voz, C, duracion, escenas: [0, C.en2014, C.contando, C.ocdeEn, C.y], efectos, subtitulos, tramosVoz };
+  return { voz, C, duracion, himnoDesde, escenas: [0, C.en2014, C.contando, C.ocdeEn, C.y], efectos, subtitulos, tramosVoz };
 };
 type Armado = ReturnType<typeof armar>;
 type Tiempos = Armado["C"];
@@ -698,14 +705,13 @@ export const Natalidad40: React.FC<{ voz: string; mostrarSubtitulos?: boolean; m
   const L = Math.min(W, H);
   const f = enPoses(frame, fps);
   const armado = ARMADOS[voz];
-  const { C, escenas, efectos, subtitulos, tramosVoz } = armado;
+  const { C, escenas, efectos, subtitulos, tramosVoz, himnoDesde } = armado;
   const pieza = musica ? MUSICAS[musica] : null;
   let n = 0;
   for (let i = 0; i < escenas.length; i++) if (frame >= escenas[i]) n = i;
   // la hoja nueva entra desde la derecha y tapa la anterior
   const entra = n > 0 ? interpolate(f, [escenas[n], escenas[n] + TRANSICION], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 1;
   const finVoz = duracionVoz(armado.voz.palabras);
-  const himnoDesde = HIMNO ? durationInFrames - Math.round(HIMNO.segundos * fps) : 0;
   return (
     <AbsoluteFill>
       <HojaQueEntra progreso={entra} anterior={<Hoja n={n - 1} f={f} W={W} H={H} L={L} armado={armado} />}>
@@ -716,23 +722,26 @@ export const Natalidad40: React.FC<{ voz: string; mostrarSubtitulos?: boolean; m
       <Subtitulos bloques={subtitulos} mostrar={mostrarSubtitulos} />
       <Sequence from={C.datina} durationInFrames={durationInFrames - C.datina} layout="none">
         <AbsoluteFill>
+          {/* sin créditos en el video (decisión del autor del 12/12/2026): los de la música van en la descripción de la
+              publicación (guiones/natalidad-40s-descripcion.md) */}
           <CierreSol velocidad={VELOCIDAD_CIERRE} />
-          <div
-            style={{
-              position: "absolute",
-              ...cajaFuente(W, H, { abajo: 0.035, lado: 0.06 }),
-              textAlign: "center",
-              fontFamily: COURIER,
-              fontSize: 0.02 * L,
-              lineHeight: 1.4,
-              color: "rgba(255,255,255,0.85)",
-              opacity: interpolate(frame, [C.datina + 60, C.datina + 70], [0, 1], clamp),
-            }}
-          >
-            {armado.voz.credito ? <div>{armado.voz.credito}</div> : null}
-            {pieza?.credito ? <div>{pieza.credito}</div> : null}
-            {HIMNO ? <div>{CREDITO_HIMNO}</div> : null}
-          </div>
+          {armado.voz.credito ? (
+            // solo la voz sintética descartada, cuya licencia (CC BY-SA) pide nombrarla en el video
+            <div
+              style={{
+                position: "absolute",
+                ...cajaFuente(W, H, { abajo: 0.035, lado: 0.06 }),
+                textAlign: "center",
+                fontFamily: COURIER,
+                fontSize: 0.02 * L,
+                lineHeight: 1.4,
+                color: "rgba(255,255,255,0.85)",
+                opacity: interpolate(frame, [C.datina + 60, C.datina + 70], [0, 1], clamp),
+              }}
+            >
+              {armado.voz.credito}
+            </div>
+          ) : null}
         </AbsoluteFill>
       </Sequence>
       <Audio src={staticFile(armado.voz.archivo)} volume={armado.voz.volumen} />
@@ -740,7 +749,7 @@ export const Natalidad40: React.FC<{ voz: string; mostrarSubtitulos?: boolean; m
         // un décimo del volumen de la voz, más baja mientras habla y apagada cuando entra el Himno
         <Audio
           src={staticFile(pieza.archivo)}
-          volume={(c) => armado.voz.volumen * volumenMusica((c / fps) * 1000, { tramos: tramosVoz, apagarEnMs: ((HIMNO ? himnoDesde : durationInFrames) / fps) * 1000 })}
+          volume={(c) => armado.voz.volumen * volumenMusica((c / fps) * 1000, { tramos: tramosVoz, apagarEnMs: ((himnoDesde ?? durationInFrames) / fps) * 1000 })}
         />
       ) : null}
       {efectos.map((e, i) => (
@@ -748,7 +757,7 @@ export const Natalidad40: React.FC<{ voz: string; mostrarSubtitulos?: boolean; m
           <Audio src={staticFile(`sonidos/${e.archivo}.wav`)} volume={e.volumen} />
         </Sequence>
       ))}
-      {HIMNO ? (
+      {HIMNO && himnoDesde !== null ? (
         <Sequence from={himnoDesde} layout="none">
           {/* entra despacio bajo la voz y sube cuando la voz termina */}
           <Audio

@@ -41,6 +41,22 @@ export const MUSICAS = {
     bajado: "2026-12-11",
     credito: "Música: Don Juan (Ernesto Ponzio), por la Orquesta Típica Criolla de Vicente Greco, 1910, dominio público.",
   },
+  // Elegida por el autor el 12 de diciembre de 2026, después de rechazar las dos anteriores ("no me gusta para nada"):
+  // ninguna grabación moderna de música argentina tenía licencia que sirviera (las que hay son CC BY-SA). Grabación
+  // moderna y limpia, sin `--limpiar`. CC BY: el crédito es obligatorio. En Natalidad40 va en la descripción de la
+  // publicación, no en el video (decisión del autor del mismo día). Commons la declara CC BY 3.0 y la página de preguntas
+  // de incompetech.com pide hoy este texto, con la 4.0.
+  tangoDeManzana: {
+    archivo: "sonidos/musica-tango-de-manzana.wav",
+    obra: "Tango de Manzana",
+    compositor: "Kevin MacLeod (vive)",
+    interprete: "Kevin MacLeod, 2008",
+    licencia: "CC BY 3.0",
+    origen: "https://commons.wikimedia.org/wiki/File:Tango_de_Manzana_(ISRC_USUAN1100404).mp3",
+    bajado: "2026-12-12",
+    credito:
+      "Tango de Manzana Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  },
 } satisfies Record<string, Musica>;
 
 export type IdMusica = keyof typeof MUSICAS;
