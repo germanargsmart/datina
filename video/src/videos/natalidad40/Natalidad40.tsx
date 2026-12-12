@@ -2,7 +2,7 @@
 // con una palabra de la voz (tiempos.ts). Ninguna cifra a mano: todo sale de src/datos/natalidad.json, que arma
 // scripts/preparar-natalidad.mjs con los datos publicados del sitio.
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, interpolateColors, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, interpolateColors, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import { geoPath, geoTransverseMercator } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry, MultiPolygon } from "geojson";
@@ -16,7 +16,6 @@ import { CierreSol, DATINA, DURACION_CIERRE_SOL, FirmaDatina } from "../../estil
 import { enPoses } from "../../estilo/reloj";
 import { cajaFuente } from "../../estilo/zonas";
 import { CamaraEditorial } from "../../estilo/camara";
-import { HojaQueEntra } from "../../estilo/transiciones";
 import { Subtitulos } from "../../estilo/subtitulos";
 import { MUSICAS, type IdMusica } from "../../estilo/musicas";
 import { tramosDeVoz, volumenMusica } from "../../estilo/musica-curva";
@@ -98,12 +97,23 @@ const T = {
   adoAhora: `${datos.anioUlt}: ${n0(datos.adoUlt)}`,
 };
 
-type Efecto = { archivo: "papel" | "tecla" | "sello" | "lapiz"; desde: number; volumen: number };
+type Efecto = { archivo: "papel" | "tecla" | "sello" | "lapiz" | "tick-dato" | "whoosh-camara"; desde: number; volumen: number };
 const tecleo = (desde: number, texto: string, ritmo = 0.9): Efecto[] => {
   const r: Efecto[] = [];
   for (let k = 0; k < Math.ceil(texto.length / ritmo); k += 4) r.push({ archivo: "tecla", desde: desde + k, volumen: 0.22 });
   return r;
 };
+
+// El contador de la entrada (pedido del autor del 12/12/2026, como el gancho de las referencias de Vox): los
+// nacimientos registrados de cada año, de 2014 a 2024, uno por uno. Solo valores de la serie, nada interpolado.
+const CUENTA = datos.serie.filter((s) => s.anio >= datos.anioPico && s.anio <= datos.anioUlt);
+if (CUENTA[0].nacimientos !== datos.pico || CUENTA[CUENTA.length - 1].nacimientos !== datos.nUlt) {
+  throw new Error("La serie no empieza en el pico o no termina en el último año");
+}
+// cuándo aparece cada año: el primero desde el cuadro 0 (es la portada) y los demás de "por" a "menos"
+const pasosCuenta = (desde: number, hasta: number) =>
+  CUENTA.map((_, i) => (i === 0 ? 0 : Math.round(desde + (i * (hasta - desde)) / (CUENTA.length - 1))));
+const VIAJE = 14; // cuadros que tarda el contador en ir a su lugar en la escena 2
 
 // Todo lo que depende de los tiempos de una voz
 const armar = (nombre: string) => {
@@ -150,12 +160,15 @@ const armar = (nombre: string) => {
     DURACION_OBJETIVO,
     himnoDesde === null || !HIMNO ? 0 : himnoDesde + Math.ceil(HIMNO.segundos * FPS),
   );
+  const cuenta = pasosCuenta(C.por, C.menos);
   const efectos: Efecto[] = [
+    ...cuenta.slice(1).map((desde) => ({ archivo: "tick-dato" as const, desde, volumen: 0.3 })),
+    { archivo: "whoosh-camara", desde: C.contando - 2, volumen: 0.35 },
+    { archivo: "whoosh-camara", desde: C.ocdeEn - 2, volumen: 0.35 },
     { archivo: "papel", desde: C.menos, volumen: 0.35 },
     ...tecleo(C.a2014, T.antes),
     { archivo: "papel", desde: C.n777, volumen: 0.3 },
     { archivo: "papel", desde: C.n777 + 8, volumen: 0.2 },
-    ...tecleo(C.a2024, T.ahora),
     { archivo: "sello", desde: C.p468, volumen: 0.45 },
     { archivo: "papel", desde: C.contando, volumen: 0.35 },
     { archivo: "lapiz", desde: C.contando, volumen: 0.2 },
@@ -175,7 +188,7 @@ const armar = (nombre: string) => {
   // Los subtítulos se arman siempre, aunque estén apagados: así una cifra mal entendida frena el video igual
   const subtitulos = bloquesNatalidad(nombre, voz.palabras.palabras, DICHO);
   const tramosVoz = tramosDeVoz(voz.palabras.palabras);
-  return { voz, C, duracion, himnoDesde, escenas: [0, C.en2014, C.contando, C.ocdeEn, C.y], efectos, subtitulos, tramosVoz };
+  return { voz, C, cuenta, duracion, himnoDesde, escenas: [0, C.en2014, C.contando, C.ocdeEn, C.y], efectos, subtitulos, tramosVoz };
 };
 type Armado = ReturnType<typeof armar>;
 type Tiempos = Armado["C"];
@@ -188,7 +201,7 @@ export const duracionNatalidad = (voz: string) => ARMADOS[voz].duracion;
 export type Marcas = { escenas: number[]; cierre: number };
 export const marcasNatalidad = (voz: string): Marcas => ({ escenas: [...ARMADOS[voz].escenas], cierre: ARMADOS[voz].C.datina });
 
-type Escena = React.FC<{ f: number; W: number; H: number; L: number; C: Tiempos }>;
+type Escena = React.FC<{ f: number; W: number; H: number; L: number; C: Tiempos; cuenta: number[] }>;
 
 // Rótulo a máquina
 const Maquina: React.FC<{ texto: string; f: number; desde: number; ritmo?: number; color?: string; tam: number; style?: React.CSSProperties }> = ({
@@ -247,12 +260,49 @@ const Figuras: React.FC<{
   </>
 );
 
-// 1. La pregunta y "cada vez menos"
-const EscenaPregunta: Escena = ({ f, W, H, L, C }) => {
+// La grilla de chicos de la escena 2, y dónde queda el último chico naranja (al que entra la cámara para ir al mapa)
+const grillaChicos = (W: number, H: number) => {
+  const columnas = 10;
+  const tam = 0.064 * W;
+  const pasoX = 0.086 * W;
+  const pasoY = tam * 1.5 + 0.02 * W;
+  const x0 = (W - pasoX * (columnas - 1) - tam) / 2;
+  const y0 = 0.39 * H;
+  const i = Math.floor(datos.nUlt / POR_FIGURA);
+  const ultimo = { x: x0 + (i % columnas) * pasoX + tam / 2, y: y0 + Math.floor(i / columnas) * pasoY + tam * 0.8 };
+  return { columnas, tam, pasoX, pasoY, x0, y0, ultimo };
+};
+
+// El contador: el año y los nacimientos registrados de ese año
+const anioCuenta = (f: number, cuenta: number[]) => {
+  let i = 0;
+  for (let k = 0; k < cuenta.length; k++) if (f >= cuenta[k]) i = k;
+  return i;
+};
+const textoCuenta = (i: number) => `${CUENTA[i].anio}: ${n0(CUENTA[i].nacimientos)}`;
+
+const Contador: React.FC<{ i: number; L: number; H: number; golpe?: number; color: string; rotulo?: number }> = ({ i, L, H, golpe = 1, color, rotulo = 1 }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top: 0.33 * H, textAlign: "center" }}>
+    <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.034 * L, color: GRIS, opacity: rotulo }}>Nacimientos registrados en la Argentina</div>
+    <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.075 * L, color, marginTop: 0.02 * L }}>{CUENTA[i].anio}</div>
+    <div style={{ fontFamily: ANTON, fontSize: 0.24 * L, lineHeight: 1, color, scale: String(golpe) }}>{n0(CUENTA[i].nacimientos)}</div>
+  </div>
+);
+// el centro de la cifra grande del contador, para llevarla a su rótulo
+const centroContador = (W: number, H: number, L: number) => ({ x: W / 2, y: 0.33 * H + 0.041 * L + 0.02 * L + 0.075 * L * 1.15 + 0.12 * L });
+
+// 1. El contador, la pregunta y "cada vez menos"
+const EscenaPregunta: Escena = ({ f, W, H, L, C, cuenta }) => {
   const k = interpolate(f, [C.menos, C.menos + 6], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
+  // se va cuando la voz pasa a 2014: el contador sigue en la escena 2
+  const salida = interpolate(f, [C.en2014, C.en2014 + 6], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const i = anioCuenta(f, cuenta);
+  const golpe = interpolate(f, [cuenta[i], cuenta[i] + 3], [1.06, 1], clamp);
+  const ultimo = i === CUENTA.length - 1;
   return (
     <>
-      <Titular L={L} W={W} H={H} top={0.27 * H} tam={0.115}>
+      <div style={{ position: "absolute", inset: 0, opacity: 1 - salida, translate: `0px ${-salida * 0.04 * H}px` }}>
+        <Titular L={L} W={W} H={H} top={0.1 * H} tam={0.105}>
         <Palabra f={f} desde={C.cuantos} L={L}>
           ¿Cuántos
         </Palabra>{" "}
@@ -268,7 +318,10 @@ const EscenaPregunta: Escena = ({ f, W, H, L, C }) => {
           </Marcado>
         </Palabra>
       </Titular>
-      <Maquina texto="En la Argentina," f={f} desde={C.argentina} tam={0.045 * L} color={TINTA} style={{ left: 0.1 * W, top: 0.56 * H }} />
+      </div>
+      {/* el contador, visible desde el cuadro 0. Desde "2014" lo dibuja la escena 2, que lo lleva a su lugar */}
+      {f < C.en2014 ? <Contador i={i} L={L} H={H} golpe={golpe} color={ultimo ? NARANJA_TEXTO : TINTA} /> : null}
+      <div style={{ position: "absolute", inset: 0, opacity: 1 - salida, translate: `${-salida * 0.3 * W}px ${salida * 0.1 * H}px` }}>
       {f >= C.menos ? (
         <Tira
           w={0.84 * W}
@@ -278,7 +331,7 @@ const EscenaPregunta: Escena = ({ f, W, H, L, C }) => {
           semilla="menos"
           style={{
             left: 0.08 * W,
-            top: 0.6 * H - (1 - k) * 0.25 * H,
+            top: 0.66 * H - (1 - k) * 0.25 * H,
             rotate: `${-4 - (1 - k) * 12}deg`,
             opacity: Math.min(1, k * 3),
           }}
@@ -288,6 +341,7 @@ const EscenaPregunta: Escena = ({ f, W, H, L, C }) => {
           </div>
         </Tira>
       ) : null}
+      </div>
     </>
   );
 };
@@ -299,13 +353,49 @@ const EscenaFiguras: Escena = ({ f, W, H, L, C }) => {
     ...clamp,
     easing: Easing.inOut(Easing.cubic),
   });
-  const columnas = 10;
-  const tam = 0.064 * W;
-  const pasoX = 0.086 * W;
-  const pasoY = tam * 1.5 + 0.02 * W;
-  const x0 = (W - pasoX * (columnas - 1) - tam) / 2;
+  const { columnas, tam, pasoX, pasoY, x0, y0 } = grillaChicos(W, H);
+  // el contador de la escena 1 se achica y baja a su lugar, el rótulo de 2024 (a máquina, del tamaño del de 2014): la
+  // cifra grande viaja hasta el rótulo y se funde en él
+  const v = interpolate(f, [C.en2014, C.en2014 + VIAJE], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const rotulo = textoCuenta(CUENTA.length - 1);
+  const tamRotulo = 0.045 * L;
+  const anchoRotulo = rotulo.length * 0.6 * tamRotulo;
+  const desdeC = centroContador(W, H, L);
+  const hastaC = { x: W - x0 - anchoRotulo / 2, y: 0.3 * H + 0.6 * tamRotulo };
+  const resalta = interpolate(f, [C.a2024, C.a2024 + 3, C.a2024 + 8], [1, 1.15, 1], clamp);
   return (
     <>
+      {v < 1 ? (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            transformOrigin: `${desdeC.x}px ${desdeC.y}px`,
+            translate: `${(hastaC.x - desdeC.x) * v}px ${(hastaC.y - desdeC.y) * v}px`,
+            scale: String(interpolate(v, [0, 1], [1, 0.22])),
+            opacity: interpolate(v, [0.5, 0.8], [1, 0], clamp),
+          }}
+        >
+          <Contador i={CUENTA.length - 1} L={L} H={H} color={NARANJA_TEXTO} rotulo={interpolate(v, [0, 0.3], [1, 0], clamp)} />
+        </div>
+      ) : null}
+      <div
+        style={{
+          position: "absolute",
+          right: x0,
+          top: 0.3 * H,
+          fontFamily: COURIER,
+          fontWeight: 700,
+          fontSize: tamRotulo,
+          color: NARANJA_TEXTO,
+          whiteSpace: "nowrap",
+          scale: String(resalta),
+          transformOrigin: "100% 50%",
+          opacity: interpolate(v, [0.75, 1], [0, 1], clamp),
+        }}
+      >
+        {rotulo}
+      </div>
       {f >= C.eso ? (
         <Titular L={L} W={W} H={H} top={0.075 * H} tam={0.07}>
           <Palabra f={f} desde={C.eso} L={L}>
@@ -325,17 +415,16 @@ const EscenaFiguras: Escena = ({ f, W, H, L, C }) => {
         </Titular>
       ) : (
         <div style={{ position: "absolute", top: 0.14 * H, left: 0.07 * W }}>
-          <Palabra f={f} desde={C.en2014} L={L}>
+          <Palabra f={f} desde={C.en2014 + 7} L={L}>
             <span style={{ fontFamily: ANTON, fontSize: 0.085 * L, color: TINTA }}>NACIMIENTOS REGISTRADOS</span>
           </Palabra>
         </div>
       )}
       <Maquina texto={T.antes} f={f} desde={C.a2014} tam={0.045 * L} style={{ left: x0, top: 0.3 * H }} />
-      <Maquina texto={T.ahora} f={f} desde={C.a2024} tam={0.045 * L} color={NARANJA_TEXTO} style={{ right: x0, top: 0.3 * H }} />
       <div style={{ position: "absolute", left: x0, top: 0.345 * H, fontFamily: COURIER, fontSize: 0.03 * L, color: GRIS, opacity: llegada(f, C.n777, 4) }}>
         Cada chico: {n0(POR_FIGURA)} nacimientos
       </div>
-      <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={0.39 * H} entra={C.n777} H={H} />
+      <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={y0} entra={C.n777} H={H} />
       <Sello f={f} desde={C.p468} L={L} texto={variacion(datos.caida)} tam={0.15} style={{ right: 0.08 * W, top: 0.74 * H }} />
       <Fuente W={W} H={H} L={L}>
         Fuente: {datos.fuente}. Nacidos vivos registrados en la Argentina.
@@ -351,7 +440,7 @@ const TASAS = [6, 8, 10, 12, 15, 18, 21, 24];
 const COLORES = ["#f4f8fc", "#d3e6f6", "#a3c9ec", DATINA.celeste, "#4b8fcb", DATINA.celesteFuerte, "#1d5891", "#0f3459"];
 const colorTasa = (t: number) => interpolateColors(t, TASAS, COLORES);
 
-const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
+const geoMapa = (W: number, H: number) => {
   const proyeccion = geoTransverseMercator()
     .rotate([65, 0])
     .fitExtent(
@@ -380,7 +469,11 @@ const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
         }
       : rasgo;
   const [tx, ty] = camino.centroid(tdf);
+  return { camino, porCodigo, masBaja, orden, tdf, tx, ty };
+};
 
+const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
+  const { camino, porCodigo, masBaja, orden, tdf, tx, ty } = geoMapa(W, H);
   const trazo = interpolate(f, [C.contando, C.contando + 10], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const relleno = (codigo: string) => {
     const p = porCodigo.get(codigo);
@@ -662,10 +755,10 @@ const EscenaMadres: Escena = ({ f, W, H, L, C }) => {
       </Titular>
       <Maquina texto={T.adoAntes} f={f} desde={C.madres + 4} tam={0.045 * L} style={{ left: x0, top: 0.33 * H }} />
       <Maquina texto={T.adoAhora} f={f} desde={C.p70} tam={0.045 * L} color={NARANJA_TEXTO} style={{ right: x0, top: 0.33 * H }} />
-      <div style={{ position: "absolute", left: x0, top: 0.375 * H, fontFamily: COURIER, fontSize: 0.03 * L, color: GRIS, opacity: llegada(f, C.madres, 4) }}>
+      <div style={{ position: "absolute", left: x0, top: 0.375 * H, fontFamily: COURIER, fontSize: 0.03 * L, color: GRIS, opacity: llegada(f, C.y + 6, 4) }}>
         Cada chico: {n0(POR_FIGURA)} nacimientos
       </div>
-      <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={0.42 * H} entra={C.madres} H={H} />
+      <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={0.42 * H} entra={C.y + 6} H={H} />
       <Sello f={f} desde={C.p70 + 10} L={L} texto={variacion(datos.adoCaida)} tam={0.15} style={{ right: 0.08 * W, top: 0.8 * H }} />
       <Fuente W={W} H={H} L={L}>
         Fuente: {datos.fuente}. Nacidos vivos registrados de madres de menos de 20 años.
@@ -676,19 +769,102 @@ const EscenaMadres: Escena = ({ f, W, H, L, C }) => {
 
 const LISTA: Escena[] = [EscenaPregunta, EscenaFiguras, EscenaMapa, EscenaOcde, EscenaMadres];
 
-// Una hoja de papel con su escena. Dentro de su escena, la cámara se acerca apenas (3%), hasta que la tapa la hoja
-// siguiente. El papel queda quieto: solo se acerca la escena.
-const Hoja: React.FC<{ n: number; f: number; W: number; H: number; L: number; armado: Armado }> = ({ n, f, W, H, L, armado }) => {
+// Cómo entra cada escena (pedido del autor del 12/12/2026, "transiciones que siguen", como en las referencias de Vox):
+// 1 → 2, el contador baja a su lugar sobre el mismo papel; 2 → 3, la cámara entra en el último chico y sale en el mapa;
+// 3 → 4, sigue entrando por Tierra del Fuego hasta la OCDE; 4 → 5, el papel se parte en dos y deja ver la hoja siguiente.
+type Paso = { tipo: "continua" | "zoom" | "partido"; cuadros: number };
+const PASOS: Record<number, Paso> = {
+  1: { tipo: "continua", cuadros: VIAJE },
+  2: { tipo: "zoom", cuadros: 12 },
+  3: { tipo: "zoom", cuadros: 12 },
+  4: { tipo: "partido", cuadros: 14 },
+};
+const ACERCA_ESCENA = 0.03;
+
+// El contenido de una escena, con la cámara que se acerca apenas (3%) hasta que termina su transición de salida. La
+// escena 1 queda quieta: el contador sigue en la escena 2 y no puede saltar.
+const Contenido: React.FC<{ n: number; f: number; W: number; H: number; L: number; armado: Armado }> = ({ n, f, W, H, L, armado }) => {
   const Escena = LISTA[n];
   const desde = armado.escenas[n];
-  const hasta = armado.escenas[n + 1] ?? armado.C.datina;
+  const hasta = (armado.escenas[n + 1] ?? armado.C.datina) + (PASOS[n + 1]?.cuadros ?? TRANSICION);
+  return (
+    <CamaraEditorial acercamiento={n === 0 ? { modo: "quieta" } : { modo: "escena", desde, hasta, acercamiento: ACERCA_ESCENA }}>
+      <Escena f={f} W={W} H={H} L={L} C={armado.C} cuenta={armado.cuenta} />
+    </CamaraEditorial>
+  );
+};
+
+// Una hoja de papel con su escena. El papel queda quieto: solo se mueve la escena.
+const Hoja: React.FC<{ n: number; f: number; W: number; H: number; L: number; armado: Armado }> = (props) => (
+  <AbsoluteFill>
+    <Papel />
+    <Cuadricula W={props.W} H={props.H} />
+    <Contenido {...props} />
+  </AbsoluteFill>
+);
+
+// El punto de la escena que sale por el que entra la cámara, ya con el 3% que se acercó la escena
+const focoDeSalida = (n: number, W: number, H: number) => {
+  const p = n === 1 ? grillaChicos(W, H).ultimo : (({ tx, ty }) => ({ x: tx, y: ty }))(geoMapa(W, H));
+  return { x: W / 2 + (p.x - W / 2) * (1 + ACERCA_ESCENA), y: H / 2 + (p.y - H / 2) * (1 + ACERCA_ESCENA) };
+};
+
+// El borde rasgado de las dos mitades del papel que se parte
+const mitad = (arriba: boolean) => {
+  const pts: string[] = arriba ? ["0% 0%", "100% 0%"] : ["0% 100%", "100% 100%"];
+  // de derecha a izquierda en las dos: si no, el polígono de abajo se cruza consigo mismo
+  for (let i = 40; i >= 0; i--) {
+    pts.push(`${(i * 2.5).toFixed(2)}% ${(50 + (random(`partido-${i}`) - 0.5) * 3).toFixed(2)}%`);
+  }
+  return `polygon(${pts.join(", ")})`;
+};
+
+const Transicion: React.FC<{ n: number; f: number; W: number; H: number; L: number; armado: Armado }> = ({ n, f, W, H, L, armado }) => {
+  const props = { f, W, H, L, armado };
+  const paso = PASOS[n];
+  const desde = armado.escenas[n];
+  const p = paso ? interpolate(f, [desde, desde + paso.cuadros], [0, 1], clamp) : 1;
+  if (!paso || p >= 1) return <Hoja n={n} {...props} />;
+  if (paso.tipo === "continua") {
+    // las dos escenas sobre el mismo papel: la 1 se va sola y el contador viaja dentro de la 2
+    return (
+      <AbsoluteFill>
+        <Papel />
+        <Cuadricula W={W} H={H} />
+        <Contenido n={n - 1} {...props} />
+        <Contenido n={n} {...props} />
+      </AbsoluteFill>
+    );
+  }
+  if (paso.tipo === "zoom") {
+    const { x, y } = focoDeSalida(n - 1, W, H);
+    const entra = Easing.in(Easing.cubic)(p);
+    return (
+      <AbsoluteFill>
+        <Papel />
+        <Cuadricula W={W} H={H} />
+        <AbsoluteFill style={{ transformOrigin: `${x}px ${y}px`, scale: String(1 + 7 * entra), opacity: interpolate(p, [0.45, 0.8], [1, 0], clamp) }}>
+          <Contenido n={n - 1} {...props} />
+        </AbsoluteFill>
+        <AbsoluteFill style={{ scale: String(interpolate(p, [0.4, 1], [0.86, 1], { ...clamp, easing: Easing.out(Easing.cubic) })), opacity: interpolate(p, [0.45, 0.85], [0, 1], clamp) }}>
+          <Contenido n={n} {...props} />
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+  // partido: la hoja de antes se rasga por el medio y cada mitad sale para su lado
+  const k = Easing.inOut(Easing.cubic)(p);
+  const sombra = `drop-shadow(0 0 ${0.015 * L}px rgba(0,0,0,0.3))`;
   return (
     <AbsoluteFill>
-      <Papel />
-      <Cuadricula W={W} H={H} />
-      <CamaraEditorial acercamiento={{ modo: "escena", desde, hasta: hasta + TRANSICION, acercamiento: 0.03 }}>
-        <Escena f={f} W={W} H={H} L={L} C={armado.C} />
-      </CamaraEditorial>
+      <Hoja n={n} {...props} />
+      {[true, false].map((arriba) => (
+        <AbsoluteFill key={String(arriba)} style={{ filter: sombra, translate: `0px ${(arriba ? -1 : 1) * k * 0.62 * H}px` }}>
+          <AbsoluteFill style={{ clipPath: mitad(arriba) }}>
+            <Hoja n={n - 1} {...props} />
+          </AbsoluteFill>
+        </AbsoluteFill>
+      ))}
     </AbsoluteFill>
   );
 };
@@ -709,14 +885,10 @@ export const Natalidad40: React.FC<{ voz: string; mostrarSubtitulos?: boolean; m
   const pieza = musica ? MUSICAS[musica] : null;
   let n = 0;
   for (let i = 0; i < escenas.length; i++) if (frame >= escenas[i]) n = i;
-  // la hoja nueva entra desde la derecha y tapa la anterior
-  const entra = n > 0 ? interpolate(f, [escenas[n], escenas[n] + TRANSICION], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 1;
   const finVoz = duracionVoz(armado.voz.palabras);
   return (
     <AbsoluteFill>
-      <HojaQueEntra progreso={entra} anterior={<Hoja n={n - 1} f={f} W={W} H={H} L={L} armado={armado} />}>
-        <Hoja n={n} f={f} W={W} H={H} L={L} armado={armado} />
-      </HojaQueEntra>
+      <Transicion n={n} f={f} W={W} H={H} L={L} armado={armado} />
       <FirmaDatina />
       {/* debajo del cierre, que los tapa: el lema ya está escrito ahí */}
       <Subtitulos bloques={subtitulos} mostrar={mostrarSubtitulos} />
