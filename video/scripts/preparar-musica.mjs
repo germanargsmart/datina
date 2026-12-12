@@ -4,6 +4,8 @@
 //
 // Uso, desde video/:  node scripts/preparar-musica.mjs <original> <nombre> [--desde 12.5] [--duracion 45] [--limpiar]
 // --limpiar: para grabaciones viejas, saca el retumbe, los agudos de la púa y parte del ruido de fondo.
+// --limpiar-fuerte: además saca los chasquidos y sigue el ruido mientras suena (en "Don Juan", de 2288 chasquidos
+// detectados a 355 y el siseo entre notas unos 19 dB más bajo), con algo menos de agudos.
 // Escribe public/sonidos/musica-<nombre>.wav (48 kHz, un canal, como la voz). Después, anotarla en src/estilo/musicas.ts y
 // en public/sonidos/ORIGEN.md.
 import { execFileSync, spawnSync } from "node:child_process";
@@ -26,7 +28,11 @@ const ffmpeg = (a) => {
   return r.stderr;
 };
 const recorte = ["-ss", String(desde), "-t", String(duracion), "-i", original];
-const limpieza = args.includes("--limpiar") ? "highpass=f=90,lowpass=f=6500,afftdn=nf=-28," : "";
+const limpieza = args.includes("--limpiar-fuerte")
+  ? "highpass=f=100,adeclick,lowpass=f=5000,afftdn=nr=20:nf=-30:tn=1,"
+  : args.includes("--limpiar")
+    ? "highpass=f=90,lowpass=f=6500,afftdn=nf=-28,"
+    : "";
 const fundidos = `aformat=channel_layouts=mono,${limpieza}afade=t=in:d=1,afade=t=out:st=${Math.max(0, duracion - 2)}:d=2`;
 
 // Medir el tramo recortado y llevarlo a −14 LUFS subiendo o bajando todo lo mismo, con un limitador en −2 dB

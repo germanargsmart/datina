@@ -29,7 +29,7 @@ export const MUSICAS = {
     licencia: "Dominio público",
     origen: "https://commons.wikimedia.org/wiki/File:Arolas-AdiosBsAs-(1917).ogg",
     bajado: "2026-12-11",
-    credito: "Música: Adiós Buenos Aires (Eduardo Arolas), por su orquesta, 1917. Dominio público.",
+    credito: "Música: Adiós Buenos Aires (Eduardo Arolas), por su orquesta, 1917, dominio público.",
   },
   donJuan: {
     archivo: "sonidos/musica-don-juan.wav",
@@ -39,7 +39,7 @@ export const MUSICAS = {
     licencia: "Dominio público",
     origen: "https://commons.wikimedia.org/wiki/File:Vicente_Greco%26OrqT%C3%ADpica-Don_Juan_(1910).ogg",
     bajado: "2026-12-11",
-    credito: "Música: Don Juan (Ernesto Ponzio), por la Orquesta Típica Criolla de Vicente Greco, 1910. Dominio público.",
+    credito: "Música: Don Juan (Ernesto Ponzio), por la Orquesta Típica Criolla de Vicente Greco, 1910, dominio público.",
   },
 } satisfies Record<string, Musica>;
 
