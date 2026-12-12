@@ -17,7 +17,7 @@ Lo que no se analizó: el sonido (v1 y v4 tienen pista de audio). Las tipografí
 2. `01-base.md`: lo que comparten todas las familias (cadencia, unidades, ritmo, color).
 3. El archivo de la familia que se va a usar, en `familias/`.
 4. `05-remotion.md`: cómo se escribe en código.
-5. `07-datina.md`: qué cambia cuando el video es de Datina (identidad del sitio y decisiones abiertas).
+5. `../REGLAS.md`: lo que vale hoy cuando el video es de Datina (identidad del sitio, sonido, zonas y decisiones abiertas). De dónde sale cada regla, con su fecha: `../BITACORA.md`. `07-datina.md` solo dice dónde quedó cada cosa.
 
 `02-movimiento.md`, `03-transiciones.md` y `04-texturas.md` son catálogos: se consultan por la receta que haga falta.
 
@@ -72,4 +72,4 @@ Lo que no se diga se toma de la familia. Lo que se diga y contradiga la guía, g
 
 Las tipografías de los informes son siempre candidatas por parecido, nunca identificaciones. Esta guía propone alternativas de licencia abierta de Google Fonts.
 
-`fuentes/informe-v7-motor-vox.md` no analiza un video: reúne los repositorios y bibliotecas del motor Vox v2 (diciembre de 2026), con su licencia y lo que se tomó de cada uno. Las reglas que salieron de ahí están en `07-datina.md`, "Motor Vox v2".
+`fuentes/informe-v7-motor-vox.md` no analiza un video: reúne los repositorios y bibliotecas del motor Vox v2 (diciembre de 2026), con su licencia y lo que se tomó de cada uno. Las reglas que salieron de ahí están en `../BITACORA.md`, "Motor Vox v2", y lo que vale hoy en `../REGLAS.md`.

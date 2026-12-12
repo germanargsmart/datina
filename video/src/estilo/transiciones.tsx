@@ -11,7 +11,7 @@ export const bordeRasgado = (semilla = "rasgado") => {
 };
 const BORDE = bordeRasgado();
 
-// Cambio de escena con una hoja de papel rasgado que entra desde la derecha y tapa la anterior (07-datina.md, punto 11).
+// Cambio de escena con una hoja de papel rasgado que entra desde la derecha y tapa la anterior (video/BITACORA.md, "Video con voz", punto 11).
 // `progreso` va de 0 (la hoja nueva todavía afuera) a 1 (ya tapó la anterior), con la curva que elija cada video.
 // `anterior` es la hoja que queda debajo y `children`, la que entra, cada una con su papel.
 export const HojaQueEntra: React.FC<{ progreso: number; anterior?: React.ReactNode; children: React.ReactNode }> = ({

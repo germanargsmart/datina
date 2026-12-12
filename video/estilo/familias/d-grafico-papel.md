@@ -33,7 +33,7 @@ Las tipografías del original son candidatas (Times New Roman Bold calzó en anc
 - **Etiquetas y barras:** contra el borde izquierdo de la columna (x = 0,19 W). No se alinean con la cuadrícula.
 - **Filas:** cada 0,126 H (136 px). Primera barra con borde superior en 0,444 H (480 px). La línea de base de la etiqueta va 0,02 H (22 px) arriba del borde de su barra.
 - **Barras:** alto 0,053 H (57 px), esquinas rectas, opacas (tapan la cuadrícula). La más larga mide 0,413 W y termina en 0,60 W: el resto del ancho queda libre.
-- **Sin ejes, sin valores, sin leyenda** en el original. Ver `../07-datina.md`: en Datina cada cifra va escrita.
+- **Sin ejes, sin valores, sin leyenda** en el original. Ver `../../REGLAS.md`, "Contenido": en Datina cada cifra va escrita.
 - **Aire:** el tercio inferior queda vacío.
 - **Cuadrícula:** paso de 0,1075 H (116 px) con una línea en el centro exacto, horizontal y vertical. Entrecortada (receta en `../04-texturas.md`). Fondo quieto: no hierve.
 - **Capas:** papel, cuadrícula, contenido.

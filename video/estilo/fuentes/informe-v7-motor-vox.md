@@ -1,6 +1,6 @@
 # Informe v7: referencias del motor Vox v2 (diciembre de 2026)
 
-A diferencia de los informes v1 a v6, este no analiza un video. Reúne los repositorios y bibliotecas que citaban los cuatro prompts del motor Vox v2, que el autor pasó el 11 de diciembre de 2026 (`video/prompts/motor-v2.md`). Las reglas que salieron de ahí están en `07-datina.md`, "Motor Vox v2".
+A diferencia de los informes v1 a v6, este no analiza un video. Reúne los repositorios y bibliotecas que citaban los cuatro prompts del motor Vox v2, que el autor pasó el 11 de diciembre de 2026 (`video/prompts/motor-v2.md`). Las reglas que salieron de ahí están en `../../BITACORA.md`, "Motor Vox v2", y lo que vale hoy en `../../REGLAS.md`.
 
 ## Repositorios
 

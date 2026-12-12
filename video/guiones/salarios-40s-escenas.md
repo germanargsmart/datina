@@ -1,6 +1,6 @@
 # Escenas: ¿Dónde se gana más? (40 segundos, con la voz del autor)
 
-**Estado:** propuesta del 11 de diciembre de 2026, no se va a programar: ese mismo día el autor eligió natalidad como tema del primer video con voz (`../estilo/07-datina.md`, "Video con voz, estilo Vox"). Queda como ejemplo del método.
+**Estado:** propuesta del 11 de diciembre de 2026, no se va a programar: ese mismo día el autor eligió natalidad como tema del primer video con voz (`../BITACORA.md`, "Video con voz, estilo Vox"). Queda como ejemplo del método.
 **Voz:** la grabación del autor (`public/voz/salarios-40s.m4a`, 45 segundos) y el momento de cada palabra en `src/datos/salarios-40s-palabras.json` (`node scripts/transcribir-voz.mjs`).
 **Texto que se lee:** `salarios-40s-voz.md`.
 **Boceto de la escena 6:** `out/boceto-40s-horizontal.png` y `out/boceto-40s-vertical.png` (composiciones `BocetoSalarios40Horizontal` y `BocetoSalarios40Vertical`).

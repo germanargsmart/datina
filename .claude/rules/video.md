@@ -5,7 +5,7 @@ paths:
 
 # Reglas de los videos
 
-Los videos se hacen en Remotion dentro de `video/`, aparte del sitio. Antes de hacer o cambiar un video, leer la guía en el orden de `video/estilo/README.md`. Lo que es propio de Datina está en `video/estilo/07-datina.md`, con los motivos y las decisiones del autor de cada regla (los videos con voz, en "Video con voz" y "Motor Vox v2").
+Los videos se hacen en Remotion dentro de `video/`, aparte del sitio. Antes de hacer o cambiar un video, leer la guía en el orden de `video/estilo/README.md`. Lo que vale hoy para los videos de Datina está en `video/REGLAS.md`, y las decisiones del autor con su fecha y sus motivos, en `video/BITACORA.md` (los videos con voz, en "Video con voz" y "Motor Vox v2"). Cómo está Natalidad40: `video/src/videos/natalidad40/ESTADO.md`.
 
 Reglas que no se saltean:
 

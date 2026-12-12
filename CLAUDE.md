@@ -80,7 +80,7 @@ scripts/establecimientos.py    desde el 9 de noviembre de 2026, las escuelas pri
 scripts/*_historia.py, censo_2022_*.py, banderas.py, iconos_isometricos.py, geometria_*.py (y antartida_zonas_mapa.py, que como geometria_antartida.py escribe en sitio/datos/), *_presupuesto.py, justicia_provincias.py, antartida_datos.py
                                programas que se corren una sola vez o una vez por año y guardan en datos/manual/
 datos/manual/                  datos armados a mano o una sola vez, explicadores.json, distorsiones.json, banderas, íconos
-video/                         videos explicativos en Remotion, aparte del sitio (npm en video/): guía en video/estilo/ (empezar por README.md), reglas de Datina en 07-datina.md
+video/                         videos explicativos en Remotion, aparte del sitio (npm en video/): guía en video/estilo/ (empezar por README.md), reglas vigentes en video/REGLAS.md y decisiones fechadas en video/BITACORA.md
 pobreza/                       consultor de pobreza aparte (Observable Framework, DuckDB, Parquet): ver pobreza/README.md
 functions/                     consultas con IA: la función de Cloudflare Pages /api/consulta, con dos motores ("consulta_ia_motor"): el gratis,
                                Cloudflare Workers AI (el elegido), o Claude con la biblioteca de Anthropic empaquetada. Apagadas salvo

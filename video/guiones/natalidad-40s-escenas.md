@@ -8,7 +8,7 @@
 
 ## El estilo
 
-El de `../estilo/07-datina.md`, "Video con voz, estilo Vox": papel cuadriculado, papel rasgado, titular en serif cursiva con la palabra clave resaltada en sol, rótulos condensados, cifras y fuente a máquina, sin fotos. La fuente va siempre abajo y la firma de Datina arriba a la derecha.
+El de `../BITACORA.md`, "Video con voz, estilo Vox": papel cuadriculado, papel rasgado, titular en serif cursiva con la palabra clave resaltada en sol, rótulos condensados, cifras y fuente a máquina, sin fotos. La fuente va siempre abajo y la firma de Datina arriba a la derecha.
 
 Color: celeste para la Argentina, sol para resaltar y, en la escena 6, **violeta para la OCDE**, que es el único uso de violeta que permite el sitio.
 

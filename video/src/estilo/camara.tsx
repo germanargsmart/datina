@@ -2,7 +2,7 @@
 //
 // Tres formas de acercarse, que no se mezclan:
 // - `escena`: de 1 a 1 + `acercamiento` entre `desde` y `hasta`, parejo y con el cuadro real. Es la de Natalidad40
-//   (3% por escena, 07-datina.md, punto 11).
+//   (3% por escena, video/BITACORA.md, "Video con voz", punto 11).
 // - `ritmo`: como la mide 01-base.md, de +0,5 a +0,7% de escala por segundo, parejo y a 12 poses por segundo.
 // - `quieta`: sin acercamiento. Cada video lleva al menos una escena así (01-base.md).
 // Aparte, `foco` acerca hacia un punto (una provincia en un mapa) con curva suave y a 12 poses, y `vaiven` mece el

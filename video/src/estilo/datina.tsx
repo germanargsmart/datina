@@ -1,4 +1,4 @@
-// Identidad de Datina en los videos (video/estilo/07-datina.md): colores, logo, firma fija y cierre.
+// Identidad de Datina en los videos (video/REGLAS.md, "Identidad"): colores, logo, firma fija y cierre.
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/fonts";

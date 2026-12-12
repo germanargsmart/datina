@@ -1,4 +1,4 @@
-// Piezas del estilo "Vox" de Datina (video/estilo/07-datina.md, "Video con voz, estilo Vox"): papel rasgado,
+// Piezas del estilo "Vox" de Datina (video/BITACORA.md, "Video con voz, estilo Vox"): papel rasgado,
 // figuras, sello, máquina de escribir y marcador. Todas reciben `f`, el cuadro a 12 poses por segundo de su escena.
 import { PAPEL } from "../../estilo/papel";
 import React from "react";

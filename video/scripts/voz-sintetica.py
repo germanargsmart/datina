@@ -17,7 +17,7 @@ Lo que se puede ajustar:
   --objetivo   segundos que tiene que durar toda la lectura: ajusta --velocidad hasta llegar.
 
 La voz (https://huggingface.co/FranciscoCarlosErra/alpa-es) se instala aparte, en C:/Users/GCBA/tts-datina (ver
-video/estilo/07-datina.md). Se entrenó con OpenSLR 61 (Google, grabaciones de voluntarios porteños,
+video/BITACORA.md). Se entrenó con OpenSLR 61 (Google, grabaciones de voluntarios porteños,
 CC BY-SA 4.0): el video que la usa lo nombra en el cierre. TTSLibre, la otra que se probó, cambiaba las cifras.
 """
 import argparse

@@ -1,7 +1,7 @@
 # Guion: ¿Dónde se gana más en un empleo privado registrado?
 
 **Formato:** vertical 1080x1920, 30 cuadros por segundo, unos 73 segundos, sin sonido (pensado para que se entienda sin audio).
-**Estilo:** mapa documental (familia E) en la primera mitad y gráfico sobre papel (familia D) en la segunda, con los colores de Datina (`../estilo/07-datina.md`). Todo a 12 poses por segundo.
+**Estilo:** mapa documental (familia E) en la primera mitad y gráfico sobre papel (familia D) en la segunda, con los colores de Datina (`../REGLAS.md`, "Identidad"). Todo a 12 poses por segundo.
 **Dato:** la ficha "¿Dónde se gana más en un empleo privado registrado?" de Trabajo. Las cifras de este guion son las de mayo de 2026 y **no se escriben a mano en el video**: salen de las tablas del sitio (`node scripts/preparar-salarios.mjs`). Si el sitio se actualiza, el video se rearma con el dato nuevo.
 **Marca:** el logo de Datina con el sol animado del sitio, fijo arriba a la derecha (gris, al 65%), salvo en el cierre.
 

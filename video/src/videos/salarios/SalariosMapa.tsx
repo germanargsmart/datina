@@ -1,5 +1,5 @@
 // Opción E: "¿Dónde se gana más?" como mapa documental (video/estilo/familias/e-mapas-documental.md),
-// con los colores de Datina (07-datina.md). Datos y mapa de src/datos/ (node scripts/preparar-salarios.mjs).
+// con los colores de Datina (video/REGLAS.md). Datos y mapa de src/datos/ (node scripts/preparar-salarios.mjs).
 // 10 s a 30 cuadros por segundo, todo a 12 poses por segundo.
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, interpolateColors, Sequence, useCurrentFrame, useVideoConfig } from "remotion";

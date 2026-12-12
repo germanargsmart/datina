@@ -1,5 +1,5 @@
 // Opción D: "¿Dónde se gana más?" como gráfico sobre papel (video/estilo/familias/d-grafico-papel.md),
-// con los colores de Datina (07-datina.md). Los datos salen de src/datos/salarios.json
+// con los colores de Datina (video/REGLAS.md). Los datos salen de src/datos/salarios.json
 // (node scripts/preparar-salarios.mjs). 9,5 s a 30 cuadros por segundo.
 import React from "react";
 import { AbsoluteFill, Easing, Sequence, useCurrentFrame, useVideoConfig } from "remotion";

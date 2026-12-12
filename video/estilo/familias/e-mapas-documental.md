@@ -45,7 +45,7 @@ Los textos rara vez pasan de 0,06 H.
 
 **Logo de disco.** Disco de 0,09 H #da4226 con motas al 10%, y a su derecha un texto ancho y negro blanco (Unbounded 800). La primera letra va del color del fondo, encima del disco. Arriba a la izquierda, en x = 0,048 W, y = 0,12 H. Entra por opacidad en 21 cuadros.
 
-**Gráfico con contador.** Ejes blancos de 0,007 H, barra de 0,034 W de ancho. El contador sube lineal en 10 poses, sin separador de miles en el original (en Datina sí: ver `../07-datina.md`). El rótulo de la barra se escribe letra por letra cada 6 cuadros.
+**Gráfico con contador.** Ejes blancos de 0,007 H, barra de 0,034 W de ancho. El contador sube lineal en 10 poses, sin separador de miles en el original (en Datina sí: ver `../../REGLAS.md`, "Contenido"). El rótulo de la barra se escribe letra por letra cada 6 cuadros.
 
 **Línea de texto con marcador.** Una sola línea grande en Inter Tight 700 que se desliza 0,32 W en 43 cuadros (`Easing.inOut(Easing.sin)`). Debajo, un subrayado a mano amarillo (22 cuadros) y un óvalo que no cierra (6 o 7).
 

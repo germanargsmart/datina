@@ -17,7 +17,7 @@ Para cada archivo, **verificar la licencia en la página de origen** y anotarla.
 
 ## Imágenes de archivo en los videos con voz (desde el 11 de diciembre de 2026)
 
-En el estilo Vox de Datina ("Video con voz" en `07-datina.md`) el video empezó sin fotos. Desde el 11 de diciembre de 2026 el autor permite imágenes de archivo como opción de cada video ("Motor Vox v2", punto 9 de `07-datina.md`):
+En el estilo Vox de Datina ("Video con voz" en `../BITACORA.md`) el video empezó sin fotos. Desde el 11 de diciembre de 2026 el autor permite imágenes de archivo como opción de cada video ("Motor Vox v2", punto 9 de `../BITACORA.md`):
 
 - **Licencias:** solo dominio público, CC0 o CC BY. Nada con NC, ND ni SA.
 - **Bancos:**
