@@ -183,7 +183,7 @@ const armar = (nombre: string) => {
     { archivo: "papel", desde: C.edades, volumen: 0.3 },
     ...datos.edades.map((_, i) => ({ archivo: "tick-dato" as const, desde: C.todas + i * 3, volumen: 0.35 })),
     { archivo: "papel", desde: C.edadA, volumen: 0.25 },
-    { archivo: "whoosh-camara", desde: C.edad2014, volumen: 0.5 },
+    { archivo: "whoosh-camara", desde: C.edadA + 4, volumen: 0.5 },
     { archivo: "tick-dato", desde: C.de20, volumen: 0.45 },
     { archivo: "whoosh-camara", desde: C.edad2024, volumen: 0.5 },
     { archivo: "tick-dato", desde: C.de25, volumen: 0.45 },
@@ -744,18 +744,20 @@ const GRIS_BARRA = "#a29e92";
 
 const EscenaEdades: Escena = ({ f, W, H, L, C }) => {
   // de la variación a los nacimientos de 2014, y de ahí a los de 2024
-  const a2014 = interpolate(f, [C.edad2014, C.edad2014 + 10], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  // pasa a 2014 apenas termina "¿A qué edad": la pregunta nueva no queda sobre el gráfico de antes
+  const a2014 = interpolate(f, [C.edadA + 4, C.edadA + 14], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const a2024 = interpolate(f, [C.edad2024, C.edad2024 + 10], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   // las dos preguntas: la segunda reemplaza a la primera cuando la voz dice "¿A qué edad"
   const sale1 = interpolate(f, [C.edadA, C.edadA + 4], [1, 0], clamp);
-  const x0 = 0.32 * W;
-  const largo = 0.45 * W;
+  // la cifra más larga ("192.415") termina antes de la zona segura de la derecha
+  const x0 = 0.29 * W;
+  const largo = 0.4 * W;
   const y0 = 0.31 * H;
   const paso = 0.085 * H;
   const alto = 0.042 * H;
   const anio = f >= C.edad2024 + 5 ? datos.anioUlt : datos.anioPico;
-  const vuelta = interpolate(f, [C.edad2024, C.edad2024 + 5, C.edad2024 + 10], [1, 0, 1], clamp);
-  const segunda = f >= C.edad2014;
+  const vuelta = interpolate(f, [C.edad2024, C.edad2024 + 5, C.edad2024 + 10], [1, 0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const segunda = f >= C.edadA + 4;
   return (
     <>
       <div style={{ position: "absolute", inset: 0, opacity: sale1 }}>
@@ -799,8 +801,8 @@ const EscenaEdades: Escena = ({ f, W, H, L, C }) => {
         const en2014 = (e.ini / MAX_NACIMIENTOS) * largo;
         const en2024 = (e.fin / MAX_NACIMIENTOS) * largo;
         const ancho = crece * (porVariacion + (en2014 - porVariacion) * a2014 + (en2024 - en2014) * a2024);
-        // en color, solo lo que nombra la voz (opción A): las menores de 20 con "joven", y el grupo con más nacimientos de cada año
-        const joven = i === 0 ? interpolate(f, [C.joven, C.joven + 4], [0, 1], clamp) * interpolate(f, [C.edadA, C.edadA + 4], [1, 0], clamp) : 0;
+        // en color, lo que nombra la voz (opción A): las menores de 20 desde "joven" y hasta el final, y el grupo con más nacimientos de cada año
+        const joven = i === 0 ? interpolate(f, [C.joven, C.joven + 4], [0, 1], clamp) : 0;
         const mayor14 = e === MAYOR_INI ? interpolate(f, [C.de20, C.de20 + 4], [0, 1], clamp) * (1 - a2024) : 0;
         const mayor24 = e === MAYOR_FIN ? interpolate(f, [C.de25, C.de25 + 4], [0, 1], clamp) : 0;
         let color = interpolateColors(joven, [0, 1], [GRIS_BARRA, NARANJA]);
@@ -826,7 +828,7 @@ const EscenaEdades: Escena = ({ f, W, H, L, C }) => {
         Sin edad registrada: {n0(datos.sinEdad.ini)} en {datos.anioPico} y {n0(datos.sinEdad.fin)} en {datos.anioUlt}
       </div>
       {segunda ? (
-        <div style={{ position: "absolute", right: 0.07 * W, top: 0.63 * H, fontFamily: ANTON, fontSize: 0.12 * L, lineHeight: 1, color: TINTA, opacity: a2014, scale: `1 ${vuelta}` }}>
+        <div style={{ position: "absolute", right: 0.13 * W, top: 0.63 * H, fontFamily: ANTON, fontSize: 0.12 * L, lineHeight: 1, color: TINTA, opacity: a2014, scale: `1 ${vuelta}` }}>
           {anio}
         </div>
       ) : null}
