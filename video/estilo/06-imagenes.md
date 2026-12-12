@@ -15,6 +15,19 @@ Por orden de preferencia:
 
 Para cada archivo, **verificar la licencia en la página de origen** y anotarla. Si la licencia pide atribución, va en los créditos del video.
 
+## Imágenes de archivo en los videos con voz (desde el 11 de diciembre de 2026)
+
+En el estilo Vox de Datina ("Video con voz" en `07-datina.md`) el video empezó sin fotos. Desde el 11 de diciembre de 2026 el autor permite imágenes de archivo como opción de cada video ("Motor Vox v2", punto 9 de `07-datina.md`):
+
+- **Licencias:** solo dominio público, CC0 o CC BY. Nada con NC, ND ni SA.
+- **Bancos:**
+  - Wikimedia Commons, para fotos del Archivo General de la Nación, mapas y litografías. Las fotos del AGN se revisan una por una: tienen que llevar la etiqueta PD-AR-Photo.
+  - Smithsonian Open Access.
+  - The Met, solo sus obras de dominio público.
+  - The Public Domain Review.
+  - RawPixel, solo su colección de dominio público, revisando cada archivo: ahí conviven obras CC0 y obras con licencia paga.
+- **En el código:** cada imagen va registrada en `src/estilo/licencias.ts`, con archivo, obra, autor, fecha, licencia, dirección de origen y fecha de descarga. Se muestra con `<RecorteArchivo id>` (`src/estilo/archivo.tsx`), y un id que no está en el registro no compila. `node scripts/escribir-licencias.mjs` escribe `public/imagenes/LICENCIAS.md` desde ese registro y frena si falta el archivo.
+
 ## Registro
 
 Cada imagen que entra a `public/imagenes/` lleva su fila en `public/imagenes/LICENCIAS.md`:
@@ -24,7 +37,7 @@ Cada imagen que entra a `public/imagenes/` lleva su fila en `public/imagenes/LIC
 | mano-senala.png | mano señalando | (dirección) | (autor) | CC0 | recortada, gris, contraste |
 ```
 
-Sin fila, la imagen no se usa.
+Sin fila, la imagen no se usa. Desde el 11 de diciembre de 2026 esa tabla no se escribe a mano: sale de `src/estilo/licencias.ts` (sección anterior).
 
 ## Cómo prepararlas
 

@@ -304,6 +304,12 @@ Es solo documentación: revisá el diff. Un commit. Resumen breve de los archivo
 - **El cuadro 15** muestra solo "¿Cuántos chicos" arriba, con la mitad de abajo vacía (ya anotado en la sección 2).
 - **Zonas que tapan las redes** (medidas de hoy de `zonas.tsx`: arriba 180, abajo 320, izquierda 60, derecha 130; el autor eligió otras en la sesión de la zona segura, 250, 480, 100 y 170, que todavía no están en `zonas.tsx`): caen afuera la firma (arriba a la derecha) y la fuente (abajo) en todas las escenas, las dos últimas filas de chicos de la escena 2, los sellos −46,8%, −66,3% y −69,9% (abajo a la derecha) y −15,7% (a la derecha), el mapa de las escenas 3 y 4 (a la izquierda y abajo), la tarjeta de Tierra del Fuego (a la derecha), los años del eje de la escena 4 (apenas debajo de la línea de abajo) y los créditos del cierre (abajo). Los titulares quedan adentro (mirado en los cuadros 277, 820 y 1073 a tamaño completo). Es lo mismo que encontró el prompt A: arreglarlo es rehacer las escenas.
 
+## Lo que hizo el prompt D (12 de diciembre de 2026)
+
+- Reglas en `estilo/07-datina.md`, "Motor Vox v2" (diez puntos, con las decisiones del autor y el estado de Natalidad40), imágenes de archivo en `06-imagenes.md`, referencias en `estilo/fuentes/informe-v7-motor-vox.md` (y en `README.md`), `.claude/rules/video.md` (se carga sola al tocar `video/`) y una línea de `video/` en `CLAUDE.md`.
+- Entre el prompt C y el D, Natalidad40 cambió en la sesión principal: sacó los créditos del cierre (`fe0178e6`), sumó el contador de la portada (`fcd9c44d`) y pasó la fuente debajo del título (`0a9f8845`). Los créditos que el prompt C encontró cortos ya no están. "CADA VEZ MENOS" sigue en unos 0,6 s, y el autor eligió dejarlo así.
+- El "Qué se tomó" de cada repositorio repite lo que decía el prompt original: no se comprobó en su código.
+
 ## 6. Mejoras opcionales (fuera de los prompts)
 
 - Que la inspección marque sola lo que cae en zona prohibida, comparando cajas de elementos con nombre.

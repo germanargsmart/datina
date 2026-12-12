@@ -100,7 +100,7 @@ Desde el 11 de diciembre de 2026 (motor v2, `prompts/motor-v2.md`) se usan **fil
 - Composición `PruebaPiezasV2` (Pruebas de estilo): todas juntas, para mirarlas en el Studio.
 - Sonido (prompt B): `editar-voz.mjs` deja cada voz en −14 LUFS (pasaaltos, compresión suave y loudnorm) y frena si cambia la duración. `node scripts/masterizar.mjs out/<video>.mp4` deja la mezcla final en −14 LUFS y el pico en −1,5 dB, sin volver a comprimir la imagen. `sintetizar-efectos.mjs` suma `whoosh-camara.wav` y `tick-dato.wav`.
 - `src/estilo/subtitulos.tsx` y `subtitulos-bloques.ts`: subtítulos de 3 a 5 palabras con la palabra que suena sobre fondo sol, apagados de entrada. Cada video corrige lo que entendió Whisper (`CORRECCIONES`) y frena si una cifra no sale de los datos. Prueba: `node --no-warnings scripts/prueba-subtitulos.mjs`.
-- Música de fondo: `src/estilo/musicas.ts` (registro, vacío hasta que el autor apruebe una pieza), `musica-curva.ts` (0,1 del volumen de la voz, más baja mientras habla, apagada antes del Himno; prueba: `scripts/prueba-musica.mjs`) y `node scripts/preparar-musica.mjs <original> <nombre>`, que recorta la pieza y la deja a −14 LUFS.
+- Música de fondo: `src/estilo/musicas.ts` (registro de cada pieza con su licencia: Natalidad40 usa "Tango de Manzana", de Kevin MacLeod, CC BY, elegido el 12 de diciembre de 2026), `musica-curva.ts` (0,1 del volumen de la voz, más baja mientras habla, apagada antes del Himno; prueba: `scripts/prueba-musica.mjs`) y `node scripts/preparar-musica.mjs <original> <nombre>`, que recorta la pieza y la deja a −14 LUFS.
 - Exportar cuadros sueltos de un video con sonido pide `--muted`: con sonido, Remotion 4.0.549 da un error al escribir el audio.
 
 ## Tipografías

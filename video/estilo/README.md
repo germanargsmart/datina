@@ -68,6 +68,8 @@ Lo que no se diga se toma de la familia. Lo que se diga y contradiga la guía, g
 
 ## Fuentes
 
-`fuentes/` tiene los seis informes de análisis completos, uno por video, con las 11 secciones (guion, paleta, tipografía, composición, texturas, movimientos, transiciones, ritmo, recetas y lo que no se pudo determinar). Las rutas de evidencia que citan (`B/cuadros/...`, `rafagas/...`) eran de una carpeta temporal que ya no existe: los videos originales no se guardan en el repositorio porque son de terceros. Las medidas de esta guía están pasadas a 1920x1080 a 30 cuadros por segundo. Las de los informes están en los píxeles de cada original (v1, v4 y v5: 736x414. v3: 714x408. v6: 1070x720. v2: 1366x1024).
+`fuentes/` tiene los seis informes de análisis completos, uno por video (v1 a v6), con las 11 secciones (guion, paleta, tipografía, composición, texturas, movimientos, transiciones, ritmo, recetas y lo que no se pudo determinar). Las rutas de evidencia que citan (`B/cuadros/...`, `rafagas/...`) eran de una carpeta temporal que ya no existe: los videos originales no se guardan en el repositorio porque son de terceros. Las medidas de esta guía están pasadas a 1920x1080 a 30 cuadros por segundo. Las de los informes están en los píxeles de cada original (v1, v4 y v5: 736x414. v3: 714x408. v6: 1070x720. v2: 1366x1024).
 
 Las tipografías de los informes son siempre candidatas por parecido, nunca identificaciones. Esta guía propone alternativas de licencia abierta de Google Fonts.
+
+`fuentes/informe-v7-motor-vox.md` no analiza un video: reúne los repositorios y bibliotecas del motor Vox v2 (diciembre de 2026), con su licencia y lo que se tomó de cada uno. Las reglas que salieron de ahí están en `07-datina.md`, "Motor Vox v2".
