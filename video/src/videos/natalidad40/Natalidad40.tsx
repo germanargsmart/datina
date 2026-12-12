@@ -176,6 +176,10 @@ type Tiempos = Armado["C"];
 // Se arman al cargar: una palabra que falta frena el video antes de exportar nada
 const ARMADOS = Object.fromEntries(Object.keys(VOCES).map((v) => [v, armar(v)])) as Record<string, Armado>;
 export const duracionNatalidad = (voz: string) => ARMADOS[voz].duracion;
+// Los momentos del video, para revisarlo por hoja de contacto (scripts/inspeccionar-video.mjs): el primer cuadro
+// de cada escena y el del cierre (CierreSol)
+export type Marcas = { escenas: number[]; cierre: number };
+export const marcasNatalidad = (voz: string): Marcas => ({ escenas: [...ARMADOS[voz].escenas], cierre: ARMADOS[voz].C.datina });
 
 type Escena = React.FC<{ f: number; W: number; H: number; L: number; C: Tiempos }>;
 
@@ -683,7 +687,8 @@ const Hoja: React.FC<{ n: number; f: number; W: number; H: number; L: number; ar
 };
 
 // mostrarSubtitulos y musica, apagados de entrada (motor v2, prompt B, decisiones del autor del 11/12/2026)
-export const Natalidad40: React.FC<{ voz: string; mostrarSubtitulos?: boolean; musica?: IdMusica | null }> = ({
+// marcas: la escribe calculateMetadata en Root.tsx para la inspección, y el video no la usa
+export const Natalidad40: React.FC<{ voz: string; mostrarSubtitulos?: boolean; musica?: IdMusica | null; marcas?: Marcas }> = ({
   voz,
   mostrarSubtitulos = false,
   musica = null,

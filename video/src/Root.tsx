@@ -1,7 +1,7 @@
-import { Composition, Folder, Still } from "remotion";
+import { CalculateMetadataFunction, Composition, Folder, Still } from "remotion";
 import { BocetoSalarios40 } from "./videos/salarios40/Boceto";
 import { BocetoNatalidad40 } from "./videos/natalidad40/Boceto";
-import { duracionNatalidad, Natalidad40 } from "./videos/natalidad40/Natalidad40";
+import { duracionNatalidad, marcasNatalidad, Natalidad40 } from "./videos/natalidad40/Natalidad40";
 import { MyComposition } from "./Composition";
 import { datosReferencia, GraficoPapel } from "./videos/prueba-d/GraficoPapel";
 import { DURACION_SALARIOS_PAPEL, SalariosPapel } from "./videos/salarios/SalariosPapel";
@@ -29,6 +29,13 @@ const Natalidad40G = conGuias(Natalidad40);
 const SalariosHistoriaG = conGuias(SalariosHistoria);
 const SalariosMapaG = conGuias(SalariosMapa);
 const SalariosPapelG = conGuias(SalariosPapel);
+
+// Natalidad40 dice su duración y sus momentos (marcas: el comienzo de cada escena y del cierre) según la voz elegida,
+// también si se cambia la voz en el Studio. La inspección por hoja de contacto los lee (scripts/inspeccionar-video.mjs)
+const metadatosNatalidad: CalculateMetadataFunction<React.ComponentProps<typeof Natalidad40G>> = ({ props }) => ({
+  durationInFrames: duracionNatalidad(props.voz),
+  props: { ...props, marcas: marcasNatalidad(props.voz) },
+});
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -74,11 +81,11 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="Natalidad-40s">
         {/* La versión que se publica, con la voz de Claudio Antoci de ElevenLabs (elegida por el autor el 11/12/2026) */}
-        <Composition id="Natalidad40" component={Natalidad40G} defaultProps={{ voz: "claudio", musica: "donJuan" }} durationInFrames={duracionNatalidad("claudio")} fps={30} width={1080} height={1920} />
+        <Composition id="Natalidad40" component={Natalidad40G} defaultProps={{ voz: "claudio", musica: "donJuan" }} calculateMetadata={metadatosNatalidad} fps={30} width={1080} height={1920} />
         {/* La primera voz sintética, alpa-es masculina, para comparar */}
-        <Composition id="Natalidad40Alpa" component={Natalidad40G} defaultProps={{ voz: "alpaMasculina" }} durationInFrames={duracionNatalidad("alpaMasculina")} fps={30} width={1080} height={1920} />
+        <Composition id="Natalidad40Alpa" component={Natalidad40G} defaultProps={{ voz: "alpaMasculina" }} calculateMetadata={metadatosNatalidad} fps={30} width={1080} height={1920} />
         {/* La misma con la voz grabada por el autor, para comparar */}
-        <Composition id="Natalidad40Autor" component={Natalidad40G} defaultProps={{ voz: "autor" }} durationInFrames={duracionNatalidad("autor")} fps={30} width={1080} height={1920} />
+        <Composition id="Natalidad40Autor" component={Natalidad40G} defaultProps={{ voz: "autor" }} calculateMetadata={metadatosNatalidad} fps={30} width={1080} height={1920} />
         <Still id="BocetoNatalidad40" component={BocetoNatalidad40G} width={1080} height={1920} />
       </Folder>
       <Folder name="Salarios-40s">
