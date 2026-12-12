@@ -43,6 +43,9 @@ export const LogoDatina: React.FC<{ alto: number; color: string; gorroEnColor?: 
       lineHeight: 1,
       letterSpacing: "0.01em",
       textTransform: "uppercase",
+      // la marca del sitio es angosta: "wdth" 25 y "opsz" 144, como .barra .marca y .pie-sitio .marca (pedido del autor
+      // del 12 de diciembre de 2026: en los videos salía con el ancho normal)
+      fontVariationSettings: '"wdth" 25, "opsz" 144',
       color,
       whiteSpace: "nowrap",
       display: "inline-block",
