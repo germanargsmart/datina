@@ -146,7 +146,7 @@ npm run inspeccionar -- Natalidad40
 npm run inspeccionar -- Natalidad40 --con-guias
 ```
 
-`scripts/inspeccionar-video.mjs` arma el proyecto una vez y pone en una sola imagen de 4 columnas el cuadro 15, el medio de cada escena, 36 y 3 cuadros antes de cada corte y el medio del cierre, cada uno con su número de cuadro, su tiempo y por qué se eligió. Los momentos salen de `props.marcas`, que el video calcula solo con `calculateMetadata` (en `Root.tsx`, hoy las tres versiones de Natalidad40). Un video sin marcas da 12 cuadros parejos. Con `--con-guias` dibuja encima las zonas que tapan las redes (`src/estilo/zonas.tsx`) y deja otra hoja, con "-guias" en el nombre. Las hojas quedan en `out/inspeccion/`. Tarda unos 20 segundos.
+`scripts/inspeccionar-video.mjs` arma el proyecto una vez y pone en una sola imagen de 4 columnas el cuadro 15, el medio de cada escena, 36 y 3 cuadros antes de cada corte, el medio del cierre, 36 cuadros antes del final y el último, cada uno con su número de cuadro, su tiempo y por qué se eligió. Los momentos salen de `props.marcas`, que el video calcula solo con `calculateMetadata` (en `Root.tsx`, hoy las tres versiones de Natalidad40). Un video sin marcas da 12 cuadros parejos. Con `--con-guias` dibuja encima las zonas que tapan las redes (`src/estilo/zonas.tsx`) y deja otra hoja, con "-guias" en el nombre. Las hojas quedan en `out/inspeccion/`. Tarda unos 20 segundos.
 
 Cómo leerla: un rótulo que se ve a 3 cuadros del corte pero no a 36 (1,2 s) se corta antes de poder leerlo.
 

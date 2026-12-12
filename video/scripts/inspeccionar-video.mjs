@@ -9,7 +9,7 @@
 // - el medio de cada escena,
 // - 36 y 3 cuadros antes de cada corte: 36 cuadros son 1,2 s, lo mínimo para leer un rótulo. Si algo que se ve
 //   a 3 cuadros del corte todavía no está escrito a 36, se corta antes de poder leerlo,
-// - el medio del cierre.
+// - el medio del cierre y, como el final también corta, 36 cuadros antes del final y el último.
 // Los momentos salen de props.marcas, que el video calcula solo (calculateMetadata en Root.tsx). Un video sin
 // marcas da 12 cuadros parejos.
 //
@@ -85,6 +85,9 @@ if (marcas) {
     pedir(c - 3, `justo antes de ${sigue}`);
   });
   pedir((cierre + dur) / 2, "cierre, medio");
+  // el final también corta: lo que entra tarde en el cierre (los créditos) tiene que leerse 1,2 s
+  pedir(dur - 36, "1,2 s antes del final");
+  pedir(dur - 1, "último cuadro");
 } else {
   for (let k = 0; k < 12; k++) pedir((k * (dur - 1)) / 11, "sin marcas: parejo");
 }
