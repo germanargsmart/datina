@@ -341,10 +341,13 @@ const EscenaPregunta: Escena = ({ f, W, H, L, C, cuenta }) => {
         </Tira>
       ) : null}
       </div>
-      {/* la misma fuente que la escena 2, que la sigue sobre el mismo papel: la portada ya muestra cifras */}
-      <Fuente W={W} H={H} L={L}>
-        Fuente: {datos.fuente}. Nacidos vivos registrados en la Argentina.
-      </Fuente>
+      {/* la portada ya muestra cifras: lleva su fuente, debajo del contador (el título todavía no está). Desde "2014"
+          queda la de la escena 2, debajo de su título */}
+      {f < C.en2014 ? (
+        <Fuente W={W} H={H} L={L} arriba={0.565}>
+          Fuente: {datos.fuente}
+        </Fuente>
+      ) : null}
     </>
   );
 };
@@ -429,8 +432,8 @@ const EscenaFiguras: Escena = ({ f, W, H, L, C }) => {
       </div>
       <Figuras f={f} total={total} valor={valor} columnas={columnas} tam={tam} pasoX={pasoX} pasoY={pasoY} x0={x0} y0={y0} entra={C.n777} H={H} />
       <Sello f={f} desde={C.p468} L={L} texto={variacion(datos.caida)} tam={0.15} style={{ right: 0.08 * W, top: 0.74 * H }} />
-      <Fuente W={W} H={H} L={L}>
-        Fuente: {datos.fuente}. Nacidos vivos registrados en la Argentina.
+      <Fuente W={W} H={H} L={L} arriba={0.255}>
+        Fuente: {datos.fuente}
       </Fuente>
     </>
   );
@@ -440,7 +443,9 @@ const EscenaFiguras: Escena = ({ f, W, H, L, C }) => {
 // Escalones más juntos donde caen las tasas de cada año (de 7 a 12 en 2024, de 14 a 23 en 2014), para que dentro
 // de un mismo año se vean las diferencias entre jurisdicciones
 const TASAS = [6, 8, 10, 12, 15, 18, 21, 24];
-const COLORES = ["#f4f8fc", "#d3e6f6", "#a3c9ec", DATINA.celeste, "#4b8fcb", DATINA.celesteFuerte, "#1d5891", "#0f3459"];
+// grises del papel a la tinta, con escalones más juntos abajo, donde caen las tasas de 2024 (opción A, elegida por el
+// autor el 12/12/2026: todo en gris y en color solo lo que nombra la voz, Tierra del Fuego en sol)
+const COLORES = ["#efede5", "#d2cfc4", "#b3afa3", "#958f83", "#7a7468", "#615c51", "#4a463d", "#34312b"];
 const colorTasa = (t: number) => interpolateColors(t, TASAS, COLORES);
 
 const geoMapa = (W: number, H: number) => {
@@ -605,8 +610,8 @@ const EscenaMapa: Escena = ({ f, W, H, L, C }) => {
         </Tira>
       ) : null}
       <Sello f={f} desde={C.p663 + 6} L={L} texto={variacion(masBaja.variacion)} tam={0.11} style={{ left: 0.54 * W, top: 0.84 * H }} />
-      <Fuente W={W} H={H} L={L}>
-        Fuente: {datos.natalidadFuente}. Tasa de natalidad de cada jurisdicción, {datos.anioPico} y {datos.anioUlt}.
+      <Fuente W={W} H={H} L={L} arriba={0.284}>
+        Fuente: {datos.natalidadFuente}
       </Fuente>
     </>
   );
@@ -716,8 +721,8 @@ const EscenaOcde: Escena = ({ f, W, H, L, C }) => {
       {linea("ar", kAr, DATINA.celesteFuerte, "ARGENTINA", C.ocdeEn)}
       {linea("ocde", kOc, OCDE, "OCDE", C.ocde)}
       <Sello f={f} desde={C.p157} L={L} texto={variacion(datos.ocdeCaida)} color={OCDE} tinta="#ffffff" tam={0.12} style={{ left: 0.52 * W, top: y(ultimo.ocde) - 0.17 * H }} />
-      <Fuente W={W} H={H} L={L}>
-        Fuentes: {datos.fuente}, y Banco Mundial para los 38 países de la OCDE.
+      <Fuente W={W} H={H} L={L} arriba={0.265}>
+        Fuentes: {datos.natalidadFuente} y, para la OCDE, Banco Mundial
       </Fuente>
     </>
   );

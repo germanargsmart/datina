@@ -1,5 +1,6 @@
 // Piezas del estilo "Vox" de Datina (video/estilo/07-datina.md, "Video con voz, estilo Vox"): papel rasgado,
 // figuras, sello, máquina de escribir y marcador. Todas reciben `f`, el cuadro a 12 poses por segundo de su escena.
+import { PAPEL } from "../../estilo/papel";
 import React from "react";
 import { Easing, interpolate, random } from "remotion";
 import { loadFont as cargarPlayfair } from "@remotion/google-fonts/PlayfairDisplay";
@@ -223,8 +224,15 @@ export const Titular: React.FC<{ L: number; W: number; H: number; top: number; t
   </div>
 );
 
-export const Fuente: React.FC<{ W: number; H: number; L: number; children: React.ReactNode }> = ({ W, H, L, children }) => (
-  <div style={{ position: "absolute", ...cajaFuente(W, H), fontFamily: COURIER, fontSize: 0.021 * L, color: GRIS }}>
-    {children}
-  </div>
-);
+// La fuente. Con `arriba` (una fracción del alto) va debajo del título, más grande y en cursiva, como en los gráficos
+// de Vox (opción A, elegida por el autor el 12/12/2026), sobre un poco de papel para que no la tape lo que hay detrás.
+export const Fuente: React.FC<{ W: number; H: number; L: number; arriba?: number; children: React.ReactNode }> = ({ W, H, L, arriba, children }) =>
+  arriba === undefined ? (
+    <div style={{ position: "absolute", ...cajaFuente(W, H), fontFamily: COURIER, fontSize: 0.021 * L, color: GRIS }}>
+      {children}
+    </div>
+  ) : (
+    <div style={{ position: "absolute", left: 0.07 * W, top: arriba * H, maxWidth: 0.86 * W, paddingRight: 0.015 * W, background: PAPEL, fontFamily: COURIER, fontStyle: "italic", fontSize: 0.027 * L, lineHeight: 1.3, color: GRIS }}>
+      {children}
+    </div>
+  );
