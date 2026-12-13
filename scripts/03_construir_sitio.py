@@ -219,11 +219,13 @@ FRASE_FRECUENCIA = {
     "a_mano": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
     "juegos": "Se actualiza después de cada edición de los Juegos Olímpicos.",
     "mundial": "Se actualiza después de cada Copa del Mundo.",
+    "torneo": "Se actualiza después de cada torneo de Primera División.",
 }
 FRECUENCIA = {
     # Deportes
     "f-olimpicos-medallas": "juegos", "f-olimpicos-deportes": "juegos", "f-olimpicos-atletas": "juegos", "f-olimpicos-medallistas": "juegos",
     "f-mundiales-instancia": "mundial", "f-mundiales-partidos": "mundial", "f-mundiales-goleadores": "mundial", "f-seleccion-rivales": "a_mano",
+    "f-titulos-clubes": "torneo", "f-titulos-historia": "torneo", "f-titulos-decadas": "torneo",
     # Trabajo
     "f-empleo": "mes", "f-salarios": "trimestre", "f-rotacion": "trimestre", "f-exportaciones": "semestre",
     # Sector externo
@@ -783,7 +785,9 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "defunciones_1914", "mortalidad_historica",
              # Deportes (13 de diciembre de 2026): los deportistas con más medallas y las tablas de la Selección, que solo usan sus fichas
              "olimpicos_medallistas", "futbol_mundiales", "futbol_mundiales_goleadores", "futbol_mundiales_goles", "futbol_seleccion_rivales",
-             "futbol_seleccion_partidos"]
+             "futbol_seleccion_partidos",
+             # los títulos de Primera de cada club (13 de diciembre de 2026), que solo usan sus fichas
+             "futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas"]
 D = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))
 D["diferidas"] = {}
 for nombre in DIFERIDAS:
@@ -943,6 +947,12 @@ TABLAS_SIN_LICENCIA_DATINA = {
     **{t: ("Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. "
            "Lo que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.olympedia.org/countries/ARG")
        for t in ("olimpicos_ediciones", "olimpicos_medallas", "olimpicos_deportes", "olimpicos_medallistas")},
+    # los títulos de Primera de cada club (13 de diciembre de 2026): la lista de la AFA comparada con la de la RSSSF, que se puede copiar
+    # citando a sus autores pero se reserva los demás derechos. Fuera de la API, los Dataset y llms.txt, como Olympedia
+    **{t: ("Lista de campeones de Primera División de la AFA, comparada con la de la RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), "
+           "que se puede copiar citando a sus autores. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+           "https://www.rsssf.org/tablesa/argchamp.html")
+       for t in ("futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas")},
     "mortalidad_historica": ("Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller "
                              "(Notas de Población, CELADE), citadas como extracto con su obra y su página", "https://www.redalyc.org/pdf/3238/323835583005.pdf"),
 }

@@ -16,6 +16,10 @@ goleadorEd: d => d.goleador ? `<br>${d.goleador.includes(" · ") ? "Goleadores" 
 `${n0(d.goles_goleador)} ${d.goles_goleador === 1 ? "gol" : "goles"}` : "",
 ediciones: d => `<br>${d.mundiales === 1 ? "En el Mundial de" : "En los Mundiales de"} ${lista(d.ediciones.split(" · "))}`,
 rival: d => `<br>${n0(d.goles_favor)} goles a favor y ${n0(d.goles_contra)} en contra<br>De ${d.primero} a ${d.ultimo}`,
+profesional: "Profesionalismo", amateur: "Era amateur", disidente: "Ligas disidentes", titulos: "títulos",
+deLosCinco: "De los cinco clubes con más títulos", deLosDemas: "De los demás clubes",
+tituloEntre: d => `<br>Primer título: ${d.primero}<br>Último: ${d.ultimo}`,
+clubCorto: c => ({"River Plate": "River", "Boca Juniors": "Boca", "Racing Club": "Racing"})[c] || c,
 };
 textosParte({
 "olim-medallas-nota": `Las medallas de los deportes por equipos cuentan una vez, como en los medalleros. Antes de ${dpt.olim_ini_oficial}, cuando todavía no existía el Comité Olímpico Argentino, tres atletas argentinos compitieron por su cuenta, uno en cada edición: Olympedia los cuenta como participaciones de la Argentina, y por eso la serie empieza en ${dpt.olim_ini}. Los Juegos ecuestres de Estocolmo, que en 1956 se hicieron aparte por la cuarentena de caballos de Australia, se suman a Melbourne. En 1980 la Argentina no fue a Moscú. En los Juegos de invierno no ganó medallas.`,
@@ -33,6 +37,24 @@ textosParte({
 `de la Argentina fueron en contra, de un jugador rival, y no son de ningún argentino. La base tiene a todos los goleadores de los Mundiales, pero no ` +
 `a los de todos los amistosos: por eso no hay acá una tabla de goleadores de la Selección en todos sus partidos. La tabla tiene a los ` +
 `${n0(dpt.fut_goleadores)} argentinos que hicieron goles en un Mundial.`,
+"tit-clubes-nota": `Cuenta los títulos de campeón de Primera División como los lista la AFA en «Campeones de Primera División»: los ` +
+`campeonatos de la era amateur, desde ${dpt.tit_ini}, los de las dos ligas disidentes que la AFA reconoce (la Federación Argentina de ` +
+`Football, de 1912 a 1914, y la Asociación Amateurs de Football, de 1919 a 1926) y los del profesionalismo, desde ${dpt.tit_pro_ini}. Los ` +
+`de la Liga Argentina de Football, la primera liga profesional, de 1931 a 1934, van con el profesionalismo, y los de la liga amateur de esos ` +
+`años, con la era amateur. Desde ${dpt.tit_anual_ini} ` +
+`cuenta también el campeón de la tabla anual. Las copas nacionales, como la Copa de la Liga Profesional, la Copa Argentina, las ` +
+`Supercopas y el Trofeo de Campeones, no cuentan: la AFA las lista aparte, y por eso los conteos que las suman dan más títulos. Los ` +
+`títulos de Alumni incluyen los de cuando se llamaba English High School. El gráfico muestra a los clubes con tres títulos o más, y la ` +
+`tabla, a los ${n0(dpt.tit_clubes)} que fueron campeones.`,
+"tit-historia-nota": `Cada línea suma los títulos de un club año a año. Son los cinco clubes con más títulos ${yE(dpt.tit_ant)}, el que ` +
+`estuvo más años solo en el primer puesto antes que ${dpt.tit_lider}. En 1892 no hubo campeonato. La AFA da el de ${dpt.tit_ini} solo a ` +
+`Saint Andrew's, y la RSSSF lo anota compartido con Caledonians: acá cuenta como lo cuenta la AFA. Al pasar el mouse o deslizar el dedo ` +
+`se ve cuántos tenía cada club ese año.`,
+"tit-decadas-nota": `Cada década va de un año terminado en cero al terminado en nueve, y la última llega hasta ${dpt.tit_ult}. Desde 1967 ` +
+`hubo años con dos campeonatos o más (el Metropolitano y el Nacional, después el Apertura y el Clausura y otros formatos), y por eso hay ` +
+`décadas con más títulos que años. Los cinco clubes con más títulos son ${lista(dpt.tit_cinco)}. La lista de la AFA se compara año por ` +
+`año con la de la RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), y cada título de la tabla lleva su fuente: la Liga Profesional ` +
+`de Fútbol, para el último torneo, si la RSSSF todavía no lo sumó. La tabla tiene los campeones de cada década.`,
 "sel-rivales-nota": `Los partidos de la Selección mayor masculina que registra la base de resultados internacionales de Mart Jürisoo, con las copas de las ` +
 `primeras décadas, como la Lipton y la Newton, y el fútbol de los Juegos Olímpicos de 1928, que jugó el seleccionado mayor. Otras fuentes, como la ` +
 `AFA, cuentan algunos partidos de otra manera. Un partido definido por penales es un empate. La Unión Soviética y la Alemania Federal van con su ` +
@@ -44,7 +66,11 @@ const olimVerano = () => T.olimpicos_ediciones.filter(r => r.temporada === "vera
 const FUT_COLORES = () => [{k: "ganados", lab: L.ganados, c: NAR}, {k: "empatados", lab: L.empatados, c: css("--celeste"), texto: css("--ink")},
 {k: "perdidos", lab: L.perdidos, c: css("--plata"), texto: css("--ink")}];
 const MEDALLA_COLOR = () => ({oro: css("--sol"), plata: css("--plata"), bronce: css("--bronce")});
-const MEDALLISTAS_MIN = 3, GOLES_MIN = 4, RIVALES_GRAFICO = 10;
+const MEDALLISTAS_MIN = 3, GOLES_MIN = 4, RIVALES_GRAFICO = 10, TITULOS_MIN = 3;
+const TIT_TRAMOS = () => [{k: "profesional", lab: L.profesional, c: NAR}, {k: "amateur", lab: L.amateur, c: css("--celeste"), texto: css("--ink")},
+{k: "disidente", lab: L.disidente, c: css("--plata"), texto: css("--ink")}];
+const TIT_LINEAS = () => [{c: NAR, w: 2.6}, {c: FRI, ct: "--sol-texto", w: 2.6}, {c: css("--celeste"), ct: "--azul-hondo", w: 1.8},
+{c: css("--bronce"), ct: "--sol-borde", w: 1.8}, {c: css("--ink"), w: 1.8}, {c: css("--faint"), ct: "--faint-texto", w: 1.8, dash: "5 4"}];
 Object.assign(DIB, {
 "olim-medallas": a => {
 leyenda("olim-medallas-ley", OLIM_COLORES());
@@ -123,6 +149,32 @@ const filas = T.futbol_seleccion_rivales.slice(0, RIVALES_GRAFICO).map(r => ({..
 const max = d3.max(filas, r => r.partidos);
 apiladasH(G("sel-rivales"), {anim: a, data: filas, claves: FUT_COLORES(), sinProv: true, izq: angosto => angosto ? 84 : 110,
 max, ticks: d3.range(0, max + 1, 50), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(d.partidos), tipExtra: L.rival, fuerte: () => false});
+}),
+"tit-clubes": conTablas("tit-clubes", ["futbol_titulos_clubes"], a => {
+leyenda("tit-clubes-ley", TIT_TRAMOS());
+const filas = T.futbol_titulos_clubes.filter(r => r.total >= TITULOS_MIN).map(r => ({...r, codigo_indec: r.club, territorio: r.club}));
+const max = d3.max(filas, r => r.total);
+apiladasH(G("tit-clubes"), {anim: a, data: filas, claves: TIT_TRAMOS(), sinProv: true, recortar: true, sinValores: true,
+izq: angosto => angosto ? 152 : 184,
+max, ticks: d3.range(0, max + 1, 10), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(d.total), tipExtra: L.tituloEntre, fuerte: () => false});
+}),
+"tit-historia": conTablas("tit-historia", ["futbol_titulos"], a => {
+const el = G("tit-historia"); if (!el) return;
+const clubes = [...new Set([...dpt.tit_cinco, dpt.tit_ant])], suma = Object.fromEntries(clubes.map(c => [c, 0]));
+const porAnio = d3.group(T.futbol_titulos, r => +r.anio);
+const data = d3.range(dpt.tit_ini, dpt.tit_ult + 1).map(anio => {
+(porAnio.get(anio) || []).forEach(r => { if (r.campeon in suma) suma[r.campeon]++; });
+return {anio, ...Object.fromEntries(clubes.map((c, i) => [`c${i}`, suma[c]]))};
+});
+const estilo = TIT_LINEAS();
+lineas(el, {anim: a, data, x: "anio", escalones: true, vf: n0,
+series: clubes.map((c, i) => ({k: `c${i}`, lab: c, corto: L.clubCorto(c), ...estilo[i % estilo.length]}))});
+}),
+"tit-decadas": conTablas("tit-decadas", ["futbol_titulos_decadas"], a => {
+const claves = [{k: "de_los_cinco", lab: L.deLosCinco, c: NAR}, {k: "de_los_demas", lab: L.deLosDemas, c: css("--celeste"), texto: css("--ink")}];
+leyenda("tit-decadas-ley", claves);
+const data = T.futbol_titulos_decadas.map(r => ({...r, anio: r.decada}));
+columnasApiladas(G("tit-decadas"), {anim: a, data, claves, cadaTick: 1, vf: n0, af: n0, l: 28, unidad: L.titulos});
 }),
 "olim-atletas": a => {
 const claves = [{k: "hombres", lab: L.varones, c: NAR}, {k: "mujeres", lab: L.mujeres, c: FRI}];

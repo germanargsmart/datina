@@ -3129,7 +3129,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <h2>Deportes</h2>
     <div class="tema-intro">
       <p class="pregunta" data-corta="¿Cuántas medallas y Mundiales ganó?">¿Cuántas medallas olímpicas y Copas del Mundo ganó la Argentina?</p>
-      <p>Olympedia, la base histórica de los Juegos que arma un grupo de historiadores olímpicos, registra a cada atleta argentino que compitió desde {{deportes.olim_ini}}: en qué prueba, en qué puesto y con qué medalla. Con esa base se cuentan las medallas de cada edición, de cada deporte y de cada deportista. Para el fútbol, una base pública de resultados internacionales registra cada partido de la Selección mayor desde {{deportes.fut_sel_ini}}, y los goles de cada Mundial con quién los hizo.</p>
+      <p>Olympedia, la base histórica de los Juegos que arma un grupo de historiadores olímpicos, registra a cada atleta argentino que compitió desde {{deportes.olim_ini}}: en qué prueba, en qué puesto y con qué medalla. Con esa base se cuentan las medallas de cada edición, de cada deporte y de cada deportista. Para el fútbol, una base pública de resultados internacionales registra cada partido de la Selección mayor desde {{deportes.fut_sel_ini}}, y los goles de cada Mundial con quién los hizo. Los títulos de los clubes salen de la lista de campeones de Primera División de la AFA, comparada año por año con la que arma la RSSSF, una fundación de estadísticos del fútbol.</p>
     </div>
 
     <h2 class="bloque-grupo" id="g-olimpicos">Juegos Olímpicos</h2>
@@ -3197,7 +3197,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
     <article class="ficha" id="f-mundiales-goleadores">
       <h2>¿Quiénes hicieron más goles en los Mundiales?</h2>
-      <p class="ficha-sub">Goleadores de la Selección argentina en las Copas del Mundo, de jugada y de penal, {{deportes.fut_mund_ini}} a {{deportes.fut_mund_ult}}</p>
+      <p class="ficha-sub">Goleadores de la Selección argentina en las Copas del Mundo con cuatro goles o más, de jugada y de penal, {{deportes.fut_mund_ini}} a {{deportes.fut_mund_ult}}</p>
       <div class="pol-ley" id="mund-goleadores-ley" aria-hidden="true"></div>
       <div class="grafico" data-g="mund-goleadores" data-forma="barras"></div>
       <p class="lead" data-t="mund-goleadores"></p>
@@ -3213,6 +3213,37 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="lead" data-t="sel-rivales"></p>
       <p class="nota" data-t="sel-rivales-nota"></p>
       <div class="pie"><span>Fuente: base de resultados internacionales de Mart Jürisoo (CC0), todos los partidos de la Selección mayor</span><a href="datos/futbol_seleccion_rivales.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <h2 class="bloque-grupo" id="g-clubes">Los clubes</h2>
+
+    <article class="ficha" id="f-titulos-clubes">
+      <h2>¿Qué clubes ganaron más títulos de Primera?</h2>
+      <p class="ficha-sub">Títulos de campeón de Primera División de cada club con tres títulos o más, de la era amateur, de las ligas disidentes y del profesionalismo, {{deportes.tit_ini}} a {{deportes.tit_ult}}</p>
+      <div class="pol-ley" id="tit-clubes-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="tit-clubes" data-forma="barras" style="--filas:14"></div>
+      <p class="lead" data-t="tit-clubes"></p>
+      <p class="nota" data-t="tit-clubes-nota"></p>
+      <div class="pie"><span>Fuente: AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina</span><a href="datos/futbol_titulos_clubes.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-titulos-historia">
+      <h2>¿Qué club tuvo más títulos en cada época?</h2>
+      <p class="ficha-sub">Títulos de Primera División sumados año a año por los clubes que más ganaron, {{deportes.tit_ini}} a {{deportes.tit_ult}}</p>
+      <div class="grafico" data-g="tit-historia" data-forma="lineas"></div>
+      <p class="lead" data-t="tit-historia"></p>
+      <p class="nota" data-t="tit-historia-nota"></p>
+      <div class="pie"><span>Fuente: AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina</span><a href="datos/futbol_titulos.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-titulos-decadas">
+      <h2>¿Cuántos títulos de cada década fueron para los cinco clubes más ganadores?</h2>
+      <p class="ficha-sub">Títulos de Primera División de cada década, de los cinco clubes con más títulos y de los demás, {{deportes.tit_ini}} a {{deportes.tit_ult}}</p>
+      <div class="pol-ley" id="tit-decadas-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="tit-decadas" data-forma="columnas"></div>
+      <p class="lead" data-t="tit-decadas"></p>
+      <p class="nota" data-t="tit-decadas-nota"></p>
+      <div class="pie"><span>Fuente: AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina</span><a href="datos/futbol_titulos_decadas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
   </section>
 

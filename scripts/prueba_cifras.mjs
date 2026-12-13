@@ -28,6 +28,8 @@ const EXCEPCIONES = {
   // la Selección (13 de diciembre de 2026)
   "f-mundiales-partidos": "el gráfico y «Ver tabla» muestran los partidos ganados en cada Mundial, y la suma de todos, que contesta la pregunta, va en el texto",
   "f-seleccion-rivales": "el gráfico y «Ver tabla» muestran los partidos ganados contra cada rival, y la suma de todos, que contesta la pregunta, va en el texto",
+  // los títulos de cada club (13 de diciembre de 2026)
+  "f-titulos-decadas": "el gráfico y «Ver tabla» muestran los títulos de cada década, de los cinco clubes y de los demás, y la parte de los cinco en todos los años, que sale de sumarlos, va en el texto",
   "f-parques": "el gráfico y «Ver tabla» muestran la superficie terrestre y la marina por separado, y la suma, que contesta la pregunta, va en el texto",
   "f-soja": "el mapa y «Ver tabla» muestran cada departamento, y el total del país, en millones de hectáreas, va en el texto de «Evolución» y en la tabla de esa vista",
   // revisadas una por una el 28 de octubre de 2026

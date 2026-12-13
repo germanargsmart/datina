@@ -24259,7 +24259,7 @@
    "csv": "https://datina.com.ar/datos/futbol_mundiales_goleadores.csv",
    "metadatos": "https://datina.com.ar/datos/futbol_mundiales_goleadores.metadata.json",
    "titulo": "¿Quiénes hicieron más goles en los Mundiales?",
-   "descripcion": "Goleadores de la Selección argentina en las Copas del Mundo, de jugada y de penal, 1930 a 2026",
+   "descripcion": "Goleadores de la Selección argentina en las Copas del Mundo con cuatro goles o más, de jugada y de penal, 1930 a 2026",
    "seccion": "Deportes",
    "ficha": "https://datina.com.ar/deportes#f-mundiales-goleadores",
    "fuente": "base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo.",
@@ -24412,6 +24412,225 @@
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
    "como_citar": "Datina (año de la consulta). ¿Contra qué rivales ganó y perdió más la Selección? Con datos de base de resultados internacionales de Mart Jürisoo (CC0), todos los partidos de la Selección mayor. https://datina.com.ar/deportes#f-seleccion-rivales. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "futbol_titulos_clubes",
+   "csv": "https://datina.com.ar/datos/futbol_titulos_clubes.csv",
+   "metadatos": "https://datina.com.ar/datos/futbol_titulos_clubes.metadata.json",
+   "titulo": "¿Qué clubes ganaron más títulos de Primera?",
+   "descripcion": "Títulos de campeón de Primera División de cada club con tres títulos o más, de la era amateur, de las ligas disidentes y del profesionalismo, 1891 a 2026",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-titulos-clubes",
+   "fuente": "AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina.",
+   "organismos": [
+    "AFA, Asociación del Fútbol Argentino"
+   ],
+   "actualizacion": "Se actualiza después de cada torneo de Primera División.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2026,
+   "anio_hasta": 2026,
+   "filas": 29,
+   "columnas": [
+    {
+     "nombre": "club",
+     "tipo": "Texto",
+     "valores": "29 valores distintos"
+    },
+    {
+     "nombre": "amateur",
+     "tipo": "Número",
+     "valores": "0 a 10"
+    },
+    {
+     "nombre": "disidente",
+     "tipo": "Número",
+     "valores": "0 a 3"
+    },
+    {
+     "nombre": "profesional",
+     "tipo": "Número",
+     "valores": "0 a 38"
+    },
+    {
+     "nombre": "total",
+     "tipo": "Número",
+     "valores": "1 a 39"
+    },
+    {
+     "nombre": "primero",
+     "tipo": "Número",
+     "valores": "1.891 a 2.026"
+    },
+    {
+     "nombre": "ultimo",
+     "tipo": "Número",
+     "valores": "1.891 a 2.026"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/futbol_titulos.csv",
+     "nombre": "Campeones de Primera División de la AFA desde 1891, comparados año por año con la lista de la RSSSF",
+     "organismo": "AFA",
+     "armado": "2026-12-13",
+     "url": "https://www.afa.com.ar/es/pages/campeones-de-primera-division"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Lista de campeones de Primera División de la AFA, comparada con la de la RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), que se puede copiar citando a sus autores. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Qué clubes ganaron más títulos de Primera? Con datos de AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina. https://datina.com.ar/deportes#f-titulos-clubes. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.rsssf.org/tablesa/argchamp.html"
+  },
+  {
+   "tabla": "futbol_titulos",
+   "csv": "https://datina.com.ar/datos/futbol_titulos.csv",
+   "metadatos": "https://datina.com.ar/datos/futbol_titulos.metadata.json",
+   "titulo": "¿Qué club tuvo más títulos en cada época?",
+   "descripcion": "Títulos de Primera División sumados año a año por los clubes que más ganaron, 1891 a 2026",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-titulos-historia",
+   "fuente": "AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina.",
+   "organismos": [
+    "AFA, Asociación del Fútbol Argentino"
+   ],
+   "actualizacion": "Se actualiza después de cada torneo de Primera División.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1891 a 2026",
+   "anio_desde": 1891,
+   "anio_hasta": 2026,
+   "filas": 199,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1891 a 2026"
+    },
+    {
+     "nombre": "temporada",
+     "tipo": "Texto",
+     "valores": "136 valores distintos"
+    },
+    {
+     "nombre": "torneo",
+     "tipo": "Texto",
+     "valores": "12 valores distintos"
+    },
+    {
+     "nombre": "era",
+     "tipo": "Texto",
+     "valores": "amateur, profesional"
+    },
+    {
+     "nombre": "liga_disidente",
+     "tipo": "Texto",
+     "valores": "Asociación Amateurs de Football, Federación Argentina de Football, Liga Argentina de Football (184 celdas vacías)"
+    },
+    {
+     "nombre": "campeon",
+     "tipo": "Texto",
+     "valores": "29 valores distintos"
+    },
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "Liga Profesional de Fútbol, 12 de dicie…, RSSSF y AFA"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/futbol_titulos.csv",
+     "nombre": "Campeones de Primera División de la AFA desde 1891, comparados año por año con la lista de la RSSSF",
+     "organismo": "AFA",
+     "armado": "2026-12-13",
+     "url": "https://www.afa.com.ar/es/pages/campeones-de-primera-division"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Lista de campeones de Primera División de la AFA, comparada con la de la RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), que se puede copiar citando a sus autores. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Qué club tuvo más títulos en cada época? Con datos de AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina. https://datina.com.ar/deportes#f-titulos-historia. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.rsssf.org/tablesa/argchamp.html"
+  },
+  {
+   "tabla": "futbol_titulos_decadas",
+   "csv": "https://datina.com.ar/datos/futbol_titulos_decadas.csv",
+   "metadatos": "https://datina.com.ar/datos/futbol_titulos_decadas.metadata.json",
+   "titulo": "¿Cuántos títulos de cada década fueron para los cinco clubes más ganadores?",
+   "descripcion": "Títulos de Primera División de cada década, de los cinco clubes con más títulos y de los demás, 1891 a 2026",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-titulos-decadas",
+   "fuente": "AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina.",
+   "organismos": [
+    "AFA, Asociación del Fútbol Argentino"
+   ],
+   "actualizacion": "Se actualiza después de cada torneo de Primera División.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2026,
+   "anio_hasta": 2026,
+   "filas": 14,
+   "columnas": [
+    {
+     "nombre": "decada",
+     "tipo": "Número",
+     "valores": "1.890 a 2.020"
+    },
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "14 valores distintos"
+    },
+    {
+     "nombre": "titulos",
+     "tipo": "Número",
+     "valores": "8 a 20"
+    },
+    {
+     "nombre": "de_los_cinco",
+     "tipo": "Número",
+     "valores": "0 a 15"
+    },
+    {
+     "nombre": "de_los_demas",
+     "tipo": "Número",
+     "valores": "0 a 10"
+    },
+    {
+     "nombre": "clubes_campeones",
+     "tipo": "Número",
+     "valores": "2 a 10"
+    },
+    {
+     "nombre": "campeones",
+     "tipo": "Texto",
+     "valores": "14 valores distintos"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/futbol_titulos.csv",
+     "nombre": "Campeones de Primera División de la AFA desde 1891, comparados año por año con la lista de la RSSSF",
+     "organismo": "AFA",
+     "armado": "2026-12-13",
+     "url": "https://www.afa.com.ar/es/pages/campeones-de-primera-division"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Lista de campeones de Primera División de la AFA, comparada con la de la RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), que se puede copiar citando a sus autores. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cuántos títulos de cada década fueron para los cinco clubes más ganadores? Con datos de AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina. https://datina.com.ar/deportes#f-titulos-decadas. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.rsssf.org/tablesa/argchamp.html"
   },
   {
    "tabla": "censos_pais",
