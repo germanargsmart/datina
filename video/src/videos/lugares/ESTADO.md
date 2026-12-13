@@ -72,6 +72,10 @@ de la que menos bajó a la que más, cada 15 cuadros. El mapa gris va quieto. En
 del título crece, los límites se dibujan, entran los rótulos igual y la cámara se acerca despacio (+0,5% por segundo)
 hasta quedar como la maqueta. Para eso la imagen se dibuja un 3% más grande de cada lado (`margen` de `Satelite`).
 
+Las dos son escenas enteras: dibujan su papel, la pregunta y la firma. En un video de varias escenas, donde eso ya lo
+pone el video, van a necesitar una forma de apagarlo (se suma cuando se usen por primera vez). La del satélite recibe
+en `momentos.hasta` el corte de su escena, para que la cámara llegue a la maqueta justo ahí.
+
 El recorte de la NASA llega desde entonces hasta el meridiano de Greenwich: en los 10° Oeste quedaba una esquina oscura
 abajo a la derecha, también en la maqueta aprobada.
 

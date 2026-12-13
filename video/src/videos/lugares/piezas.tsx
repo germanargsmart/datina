@@ -225,7 +225,9 @@ export const MapaGrisAnimado: React.FC<{
 
 // ─── Satélite sin cuadro (C) ─────────────────────────────────────────────────────────────────────────────────
 
-export type MomentosSatelite = { titulo: number; bordes: number; rotulos: number[] };
+// `hasta` es el cuadro en que la cámara llega a la maqueta (el último de la escena): sin eso, el último del video o de
+// su Sequence. En un video de varias escenas va el corte de la escena, o la cámara no llega.
+export type MomentosSatelite = { titulo: number; bordes: number; rotulos: number[]; hasta?: number };
 export const momentosSatelite = (rotulos: number, desde = 0): MomentosSatelite => ({
   titulo: desde,
   bordes: desde + 4,
@@ -262,7 +264,7 @@ export const SateliteAnimado: React.FC<{
     if (!e) throw new Error(`${c} no tiene momento`);
     return e;
   };
-  const escala = Math.max(0.95, 1 - (POR_SEGUNDO * (enPoses(durationInFrames - 1, fps) - f)) / fps);
+  const escala = Math.max(0.95, 1 - (POR_SEGUNDO * Math.max(0, enPoses(m.hasta ?? durationInFrames - 1, fps) - f)) / fps);
   const aclara = tramo(f, m.titulo, 15, Easing.out(Easing.cubic)); // la imagen se aclara al empezar
   return (
     <AbsoluteFill style={{ background: OSCURO }}>
