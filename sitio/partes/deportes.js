@@ -50,9 +50,10 @@ textosParte({
 `estuvo más años solo en el primer puesto antes que ${dpt.tit_lider}. En 1892 no hubo campeonato. La AFA da el de ${dpt.tit_ini} solo a ` +
 `Saint Andrew's, y la RSSSF lo anota compartido con Caledonians: acá cuenta como lo cuenta la AFA. Al pasar el mouse o deslizar el dedo ` +
 `se ve cuántos tenía cada club ese año.`,
-"tit-decadas-nota": `Cada década va de un año terminado en cero al terminado en nueve, y la última llega hasta ${dpt.tit_ult}. Desde 1967 ` +
-`hubo años con dos campeonatos o más (el Metropolitano y el Nacional, después el Apertura y el Clausura y otros formatos), y por eso hay ` +
-`décadas con más títulos que años. Los cinco clubes con más títulos son ${lista(dpt.tit_cinco)}. La lista de la AFA se compara año por ` +
+"tit-decadas-nota": `Cada década va de un año terminado en cero al terminado en nueve, y la última llega hasta ${dpt.tit_ult}. Hubo años con ` +
+`dos campeones o más: los de las ligas disidentes y la oficial, de 1912 a 1914 y de 1919 a 1926, los de la Liga Argentina de Football y ` +
+`la liga amateur, de 1931 a 1934, las tres copas de 1936 y, desde 1967, los años con dos campeonatos o más (el Metropolitano y el ` +
+`Nacional, después el Apertura y el Clausura y otros formatos). Por eso hay décadas con más títulos que años. Los cinco clubes con más títulos son ${lista(dpt.tit_cinco)}. La lista de la AFA se compara año por ` +
 `año con la de la RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), y cada título de la tabla lleva su fuente: la Liga Profesional ` +
 `de Fútbol, para el último torneo, si la RSSSF todavía no lo sumó. La tabla tiene los campeones de cada década.`,
 "sel-rivales-nota": `Los partidos de la Selección mayor masculina que registra la base de resultados internacionales de Mart Jürisoo, con las copas de las ` +

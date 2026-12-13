@@ -13,7 +13,7 @@ Pedido del autor del 12 de diciembre de 2026: "Agregar deportes, datos sobre med
 
 1. **Juegos Olímpicos** (rama `claude/deportes-olimpicos`): unido a `main` con el PR #223 el 13 de diciembre de 2026.
 2. **Selección y Mundiales** (rama `claude/deportes-futbol`, 13 de diciembre de 2026, unido a `main` con el PR #224): con los deportistas con más medallas olímpicas, que el autor pidió el mismo día. Ver abajo.
-3. **Títulos por club** (rama `claude/deportes-titulos-clubes`, 13 de diciembre de 2026): con el criterio de la AFA, verificado, y la lista de la RSSSF, con los títulos amateurs, de las ligas disidentes y profesionales uno al lado del otro. Ver abajo.
+3. **Títulos por club** (PR #225, rama `claude/deportes-titulos-clubes`, 13 de diciembre de 2026): con el criterio de la AFA, verificado, y la lista de la RSSSF, con los títulos amateurs, de las ligas disidentes y profesionales uno al lado del otro. Ver abajo.
 4. **Fecha a fecha**: ESPN más la computadora del autor.
 5. **Historial entre clubes desde 1891**: primero probar que tres temporadas de RSSSF transcriptas reproducen sus tablas finales.
 
