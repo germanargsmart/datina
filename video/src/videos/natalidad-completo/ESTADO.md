@@ -96,7 +96,15 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   de los primeros 19 s para elegir el nivel, en `out/natalidad-completo/mezclas/` (fuera de git): A como estaba (1), B
   más alto (2,5, unos 8 dB más) y C mucho más alto (5, unos 14 dB más). Lo que suman los efectos, medido restando A:
   pico de −15,0 dB en B y −6,3 en C. Picos de esos 19 s: −6,0, −5,2 y −2,3 dBFS, sin saturar (el resto del video no se midió). La primera C (4,
-  con tope de 1) daba casi lo mismo que B y se rehízo. `NIVEL_EFECTOS` queda en 2,5 hasta que el autor elija.
+  con tope de 1) daba casi lo mismo que B y se rehízo. El autor eligió la B el 13 de diciembre de 2026:
+  `NIVEL_EFECTOS` queda en 2,5.
+- **Las cajas con cifra:** el mismo día pidió "un sonido o efecto que llame la atención" cuando salen. Cada caja (la de
+  cuánto bajó en el país, las cinco de las jurisdicciones, las dos de la OCDE y las seis de las edades) suena con
+  `caja-dato.wav`, un golpe de marimba de 0,4 s en sol (784 Hz: el tango del fondo está en do menor y sol es la nota
+  que más suena), fabricado por `scripts/sintetizar-efectos.mjs`, en el cuadro en que empieza a barrerse. Reemplaza al
+  pulso de `tick-dato`, que queda en las cifras sin caja (las de los años en las barras). A nivel 2,5, su sonoridad
+  momentánea llega a unos −25 LUFS (calculado desde el archivo), unos 8 dB debajo de la voz (el pulso, a unos 17). Solo sonido: la caja
+  se ve igual que antes.
 
 ## Controles del 12 y 13 de diciembre de 2026
 
@@ -120,19 +128,16 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
 
 ## Pendiente
 
-- Del comentario del 13 de diciembre de 2026: que el autor elija el nivel de los efectos entre A, B y C (nadie escuchó
-  todavía ninguna de las tres), y que vea la cámara a Tierra del Fuego y el foco de las edades en movimiento
+- Del comentario del 13 de diciembre de 2026: que el autor escuche el sonido de las cajas en el video entero, y que
+  diga si le gustan la cámara a Tierra del Fuego y el foco de las edades en movimiento
   (`out/natalidad-completo/mezclas/movimiento-tierra-y-edades.mp4`, cuadros 960 a 1960, a media escala). Solo se
   miraron cuadros quietos.
 - En las edades, las filas 4 a 6 entran ya apagadas: del corte (cuadro 1598) a "y" (1667, donde empieza el foco) hay 69
   cuadros, y las seis filas necesitan unos 140 para entrar. Las primeras tres se ven encendidas y las otras aparecen al
   35%.
-- `src/videos/otros-datos/voz.tsx` (petróleo y pensiones, de otra sesión) todavía limita cada efecto a 1: con un nivel
-  de más de 2,9 sus efectos más fuertes quedan aplastados y no suenan como aquí. Si el autor elige C, hay que sacarle
-  ese tope allá.
+- `src/videos/otros-datos/voz.tsx` (petróleo y pensiones, de otra sesión) limita cada efecto a 1: con el nivel B no
+  cambia nada. Esos videos no tienen todavía el sonido de las cajas.
 - `luzRotulos` multiplica por 1 en los otros videos, así que no los cambia: no se comparó cuadro por cuadro.
-- El video entero con los cambios del comentario no se exportó: va con un nombre nuevo, sin pisar
-  `natalidad-completo-master.mp4`, después de que el autor elija el nivel.
 
 - El autor vio el video completo el 13 de diciembre de 2026 y le gustó. Falta que vea el satélite en movimiento: la
   cámara, el borde del país y el fundido al mapa gris.

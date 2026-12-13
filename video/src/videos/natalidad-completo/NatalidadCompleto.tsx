@@ -234,16 +234,19 @@ const MARCAS_EDAD = [
 
 // Los efectos. El comentario del 13 de diciembre de 2026 pidió "un efecto de sonido cuando aparece algo, cuando escribe
 // algo": los que había quedaban unos 20 dB debajo de la voz y casi no se oían. `nivel` los multiplica a todos (1 es
-// como estaban). Remotion acepta volúmenes de más de 1 (probado el 13/12/2026) y masterizar.mjs recorta los picos
-// que pasarían de −2 dB. Se suman la tecla en cada palabra de los títulos, el barrido de cada movimiento de
-// cámara, el papel del detalle de Tierra del Fuego, el lápiz de las líneas de la OCDE y un pulso por cada caja de las
-// edades.
-type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara" | "tecla"; desde: number; volumen: number };
+// como estaban). Remotion acepta volúmenes de más de 1 (probado el 13/12/2026). El limitador de masterizar.mjs no
+// arregla una saturación de la mezcla de Remotion: con otro nivel, medir el pico antes de masterizar. Se suman la tecla en cada palabra de los títulos, el barrido de cada movimiento de
+// cámara, el papel del detalle de Tierra del Fuego, el lápiz de las líneas de la OCDE y una caja por cada edad.
+type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara" | "tecla" | "caja-dato"; desde: number; volumen: number };
+// Cada caja con una cifra suena con caja-dato, un golpe de marimba de 0,4 s, cuando empieza a barrerse: el autor pidió
+// el 13/12/2026 "un sonido que llame la atención" cuando salen. A nivel 2,5 queda unos 8 dB debajo de la voz (el pulso
+// de tick-dato, que tenían antes, quedaba 17 dB debajo). Las cifras sin caja (las barras de los años) siguen con el pulso.
+const caja = (desde: number): Efecto => ({ archivo: "caja-dato", desde, volumen: 0.35 });
 const rotulo = (t0: number): Efecto[] => [
   { archivo: "lapiz", desde: t0, volumen: 0.2 }, // el borde de la provincia
-  { archivo: "tick-dato", desde: t0 + 16, volumen: 0.35 }, // la caja con la cifra
+  caja(t0 + 16), // la caja con la cifra (entradaRotulo la barre desde t0 + 16)
 ];
-// a elegir por el autor entre las mezclas de prueba
+// elegido por el autor el 13/12/2026 entre tres mezclas: la B (1 era como estaban, 5 la más alta)
 const NIVEL_EFECTOS = 2.5;
 const tecleo = (tiempos: number[]): Efecto[] => tiempos.map((t) => ({ archivo: "tecla", desde: t, volumen: 0.3 }));
 const efectos = (nivel: number): Efecto[] =>
@@ -261,17 +264,17 @@ const efectos = (nivel: number): Efecto[] =>
     // las líneas de la OCDE: el lápiz dura 30 cuadros y la línea se dibuja en 24, pero cortarlo ahí lo terminaba en seco
     // (a los 0,8 s todavía suena a −13 dB). Se apaga solo hacia el segundo
     { archivo: "lapiz", desde: C.paises, volumen: 0.2 },
-    ...EDADES.map((e): Efecto => ({ archivo: "tick-dato", desde: e.desde + 20, volumen: 0.3 })), // la caja de cada edad
+    ...EDADES.map((e) => caja(e.desde + 20)), // la caja de cada edad (CifraEnCaja desde e.desde + 4, barrida desde + 16)
     { archivo: "whoosh-camara", desde: C.joven, volumen: 0.25 }, // la cámara se acerca a las más jóvenes
     ] satisfies Efecto[]
   ).map((e) => ({ ...e, volumen: e.volumen * nivel }));
-// Los que tenía el video antes del comentario
+// Los que tenía el video antes del comentario (las cajas, con caja-dato desde el pedido del autor del 13/12/2026)
 const EFECTOS_ANTES: Efecto[] = [
   { archivo: "whoosh-camara", desde: 0, volumen: 0.3 }, // la cámara se aleja sobre el satélite
   { archivo: "papel", desde: C.argentina, volumen: 0.25 },
   { archivo: "tick-dato", desde: C.pico, volumen: 0.35 },
   { archivo: "tick-dato", desde: C.ult, volumen: 0.35 },
-  { archivo: "tick-dato", desde: C.baja, volumen: 0.4 },
+  caja(C.baja), // la caja de cuánto bajó en el país
   { archivo: "lapiz", desde: C.bordes, volumen: 0.2 },
   { archivo: "papel", desde: C.color, volumen: 0.3 },
   { archivo: "papel", desde: C.todas, volumen: 0.25 },
@@ -281,8 +284,8 @@ const EFECTOS_ANTES: Efecto[] = [
   { archivo: "tick-dato", desde: C.ini, volumen: 0.4 },
   { archivo: "tick-dato", desde: C.fin, volumen: 0.4 },
   { archivo: "papel", desde: CORTE_OCDE, volumen: 0.3 },
-  { archivo: "tick-dato", desde: C.ocdeCifra, volumen: 0.35 },
-  { archivo: "tick-dato", desde: C.argentinaCifra, volumen: 0.35 },
+  caja(C.ocdeCifra),
+  caja(C.argentinaCifra),
   { archivo: "papel", desde: CORTE_EDADES, volumen: 0.3 },
   ...MARCAS_EDAD.map((m): Efecto => ({ archivo: "lapiz", desde: m.desde, volumen: 0.2 })),
 ];

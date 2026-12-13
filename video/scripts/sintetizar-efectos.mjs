@@ -1,8 +1,10 @@
 // Fabrica los efectos de sonido de los videos con ffmpeg, a partir de ruido y tonos: no hay archivos de terceros
-// ni licencias que anotar. Uso, desde video/:  node scripts/sintetizar-efectos.mjs
+// ni licencias que anotar. Uso, desde video/:  node scripts/sintetizar-efectos.mjs [nombre ...]
+// Sin nombres los escribe todos. Con nombres, solo esos (caja-dato, por ejemplo), sin tocar los demás.
 // Escribe public/sonidos/: papel.wav (algo de papel que cae), tecla.wav (una tecla de máquina de escribir),
 // sello.wav (un sello de goma), lapiz.wav (un trazo de lápiz de un segundo) y, desde el 11/12/2026 (motor v2,
-// prompt B), whoosh-camara.wav (un barrido para un movimiento de cámara) y tick-dato.wav (un pulso seco para una cifra).
+// prompt B), whoosh-camara.wav (un barrido para un movimiento de cámara) y tick-dato.wav (un pulso seco para una cifra),
+// y desde el 13/12/2026 caja-dato.wav (un golpe de marimba para cada caja con una cifra, que pidió el autor).
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -51,9 +53,22 @@ const EFECTOS = {
     "-filter_complex",
     "[0]afade=t=out:st=0.002:d=0.033:curve=exp,volume=0.6[a];[1]highpass=f=3000[b];[a][b]amix=inputs=2:normalize=0,volume=0.5",
   ],
+  // Un golpe de marimba de 0,4 s en sol (784 Hz, la nota que más suena en el tango del fondo, que está en do menor),
+  // con su parcial dos octavas arriba que se apaga antes y un roce de ruido para el ataque. Para que se note cada caja
+  // con una cifra (pedido del autor del 13/12/2026): más largo y con tono, a diferencia del pulso de tick-dato.
+  "caja-dato": [
+    "-f", "lavfi", "-i", "aevalsrc=exprs=0.6*sin(2*PI*784*t)*exp(-11*t)+0.18*sin(2*PI*3136*t)*exp(-40*t):s=48000:d=0.4",
+    "-f", "lavfi", "-i", "anoisesrc=color=white:duration=0.006:amplitude=0.4:seed=19",
+    "-filter_complex",
+    "[0]afade=t=in:d=0.003,afade=t=out:st=0.3:d=0.1:curve=exp[a];[1]highpass=f=3000[b];[a][b]amix=inputs=2:normalize=0,volume=0.45",
+  ],
 };
 
+const pedidos = process.argv.slice(2);
+const faltan = pedidos.filter((p) => !(p in EFECTOS));
+if (faltan.length) throw new Error(`No hay efecto con ese nombre: ${faltan.join(", ")}`);
 for (const [nombre, args] of Object.entries(EFECTOS)) {
+  if (pedidos.length && !pedidos.includes(nombre)) continue;
   const salida = join(carpeta, `${nombre}.wav`);
   execFileSync("ffmpeg", ["-y", "-v", "error", ...args, "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", salida]);
   console.log(salida);
