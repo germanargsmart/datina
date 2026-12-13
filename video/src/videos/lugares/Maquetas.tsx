@@ -1,11 +1,11 @@
 // Maquetas para ordenar los datos sobre los mapas (pedido del autor del 12/12/2026, después de ver los bocetos):
 // los círculos del mapa gris tapaban las provincias, y en el satélite los cuadros de datos eran grandes para el mapa.
-// Cuatro formas para el mapa gris (A a D) y cuatro para el satélite (A a D), todas con los mismos datos de
+// Siete formas para el mapa gris (A a G) y cinco para el satélite (A a E), todas con los mismos datos de
 // src/datos/natalidad.json. Ninguna cifra a mano.
 import React, { useMemo } from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
-import { geoPath, geoTransverseMercator } from "d3-geo";
-import type { Feature, Geometry } from "geojson";
+import { geoContains, geoPath, geoTransverseMercator } from "d3-geo";
+import type { Feature, Geometry, Position } from "geojson";
 import datos from "../../datos/natalidad.json";
 import { Cuadricula, Papel, PAPEL } from "../../estilo/papel";
 import { DATINA, FirmaDatina } from "../../estilo/datina";
@@ -29,12 +29,56 @@ const primeras = (n: number) => {
 };
 const MAXIMO = Math.max(...datos.provincias.map((p) => Math.abs(p.variacion)));
 
-// Dónde se apoya el dato de cada provincia: el centro, salvo Tierra del Fuego, que va sobre la isla y no en el medio
-// de la provincia con las Malvinas
-const ancla = (p: Provincia, proyeccion: ReturnType<typeof geoTransverseMercator>, camino: ReturnType<typeof geoPath>): Punto => {
+type Proyeccion = ReturnType<typeof geoTransverseMercator>;
+const provincia = (codigo: string) => geo.features.find((f) => f.properties.codigo_indec === codigo) as Feature<Geometry, Props>;
+
+// Distancia de un punto al segmento a-b
+const aSegmento = ([px, py]: Punto, [ax, ay]: Punto, [bx, by]: Punto) => {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = dx || dy ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))) : 0;
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+};
+
+// El centro visual de una provincia: el punto de adentro más lejos de sus bordes (el centroide de una provincia con
+// forma de L, como Salta, que rodea a Jujuy, cae cerca del borde y el punto parece de la vecina). Se busca en una
+// grilla sobre el mapa ya proyectado, una vez por proyección.
+const centros = new WeakMap<Proyeccion, Map<string, Punto>>();
+const centroVisual = (codigo: string, proyeccion: Proyeccion, camino: ReturnType<typeof geoPath>): Punto => {
+  const guardados = centros.get(proyeccion) ?? new Map<string, Punto>();
+  centros.set(proyeccion, guardados);
+  const ya = guardados.get(codigo);
+  if (ya) return ya;
+  const g = provincia(codigo);
+  const geom = g.geometry;
+  const poligonos: Position[][][] = geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : [];
+  const anillos = poligonos.flat().map((anillo) => anillo.map((c) => proyeccion(c as [number, number]) as Punto));
+  const [[x0, y0], [x1, y1]] = camino.bounds(g);
+  let mejor = camino.centroid(g) as Punto;
+  let lejos = -1;
+  const n = 48;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const q: Punto = [x0 + ((i + 0.5) * (x1 - x0)) / n, y0 + ((j + 0.5) * (y1 - y0)) / n];
+      const lugar = proyeccion.invert?.(q);
+      if (!lugar || !geoContains(g, lugar)) continue;
+      let d = Infinity;
+      for (const anillo of anillos) for (let k = 1; k < anillo.length; k++) d = Math.min(d, aSegmento(q, anillo[k - 1], anillo[k]));
+      if (d > lejos) {
+        lejos = d;
+        mejor = q;
+      }
+    }
+  }
+  guardados.set(codigo, mejor);
+  return mejor;
+};
+
+// Dónde se apoya el dato de cada provincia: su centro visual, salvo Tierra del Fuego, que va sobre la isla y no en el
+// medio de la provincia con las Malvinas
+const ancla = (p: Provincia, proyeccion: Proyeccion, camino: ReturnType<typeof geoPath>): Punto => {
   if (p.codigo === "94") return proyeccion([-68, -54]) as Punto;
-  const g = geo.features.find((f) => f.properties.codigo_indec === p.codigo) as Feature<Geometry, Props>;
-  return camino.centroid(g) as Punto;
+  return centroVisual(p.codigo, proyeccion, camino);
 };
 
 // Corre los marcadores que quedan a menos de `distancia` uno de otro, cada uno para su lado (Jujuy y Salta)
@@ -71,9 +115,30 @@ const enColumna = <T extends { punto: Punto }>(items: T[], paso: number, arriba:
 };
 
 // Línea con codo: del punto en la provincia, en diagonal hasta la altura del rótulo, y derecho hasta el rótulo
-const Codo: React.FC<{ desde: Punto; x: number; y: number; codo: number; color: string; grosor: number; radio: number; relleno: string }> = ({ desde, x, y, codo, color, grosor, radio, relleno }) => (
+// Con `vertical`, la línea sube o baja derecho hasta la altura del rótulo y después va derecho al costado: así no cruza
+// otra provincia marcada (la de Jujuy sale por el norte y no pasa por Salta). Con `anillo`, el punto lleva un borde de
+// ese color para que se vea sobre cualquier tono.
+const Codo: React.FC<{ desde: Punto; x: number; y: number; codo: number; color: string; grosor: number; radio: number; relleno: string; vertical?: boolean; anillo?: string }> = ({
+  desde,
+  x,
+  y,
+  codo,
+  color,
+  grosor,
+  radio,
+  relleno,
+  vertical = false,
+  anillo,
+}) => (
   <>
-    <polyline points={`${desde[0]},${desde[1]} ${codo},${y} ${x},${y}`} fill="none" stroke={color} strokeWidth={grosor} strokeLinejoin="round" />
+    <polyline
+      points={vertical ? `${desde[0]},${desde[1]} ${desde[0]},${y} ${x},${y}` : `${desde[0]},${desde[1]} ${codo},${y} ${x},${y}`}
+      fill="none"
+      stroke={color}
+      strokeWidth={grosor}
+      strokeLinejoin="round"
+    />
+    {anillo ? <circle cx={desde[0]} cy={desde[1]} r={radio + 2.2 * grosor} fill={anillo} /> : null}
     <circle cx={desde[0]} cy={desde[1]} r={radio} fill={relleno} stroke={color} strokeWidth={grosor} />
   </>
 );
@@ -126,7 +191,16 @@ const fuenteGris = `${UNIDAD}, ${datos.anioPico} a ${datos.anioUlt}. Fuente: ${d
 const PREGUNTA = "¿En qué jurisdicciones bajó más la natalidad?";
 
 // El mapa gris, con las resaltadas en sol (o el color que diga `relleno`)
-const MapaGris: React.FC<{ W: number; H: number; L: number; camino: ReturnType<typeof geoPath>; resaltadas: Set<string>; relleno?: (codigo: string) => string }> = ({ W, H, L, camino, resaltadas, relleno }) => (
+// Con `contorno`, esas provincias llevan su borde en tinta, para que se vea dónde termina una y empieza la otra
+const MapaGris: React.FC<{ W: number; H: number; L: number; camino: ReturnType<typeof geoPath>; resaltadas: Set<string>; relleno?: (codigo: string) => string; contorno?: Set<string> }> = ({
+  W,
+  H,
+  L,
+  camino,
+  resaltadas,
+  relleno,
+  contorno,
+}) => (
   <svg width={W} height={H} style={{ position: "absolute" }}>
     {geo.features.map((g) => (
       <path
@@ -137,8 +211,34 @@ const MapaGris: React.FC<{ W: number; H: number; L: number; camino: ReturnType<t
         strokeWidth={0.0025 * L}
       />
     ))}
+    {geo.features
+      .filter((g) => contorno?.has(g.properties.codigo_indec))
+      .map((g) => (
+        <path key={g.properties.codigo_indec} d={camino(g) ?? ""} fill="none" stroke={TINTA} strokeWidth={0.0022 * L} strokeLinejoin="round" />
+      ))}
   </svg>
 );
+
+// Los colores según cuánto bajó: cuatro grupos de seis jurisdicciones (D, F) o un degradé continuo (G)
+const ORDEN = [...datos.provincias].sort((a, b) => b.variacion - a.variacion); // de la que menos bajó a la que más
+const CORTES = [ORDEN[6].variacion, ORDEN[12].variacion, ORDEN[18].variacion];
+const TONOS = ["#cfcabd", "#e8cf86", "#f0b92e", "#c98a00"];
+const grupo = (v: number) => (v > CORTES[0] ? 0 : v > CORTES[1] ? 1 : v > CORTES[2] ? 2 : 3);
+// la baja, sin signo: "menos de 49,4%", "49,4% a 51,3%"... (el último tramo incluye su borde)
+const TRAMOS = [`menos de ${pct(-CORTES[0])}`, `${pct(-CORTES[0])} a ${pct(-CORTES[1])}`, `${pct(-CORTES[1])} a ${pct(-CORTES[2])}`, `${pct(-CORTES[2])} o más`];
+const MENOR = Math.min(...datos.provincias.map((p) => Math.abs(p.variacion)));
+const DEGRADE = ["#e2ddcf", DATINA.sol, "#8f5c00"];
+const mezcla = (a: string, b: string, t: number) => {
+  const ca = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const cb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${ca.map((c, i) => Math.round(c + (cb[i] - c) * t)).join(",")})`;
+};
+const enDegrade = (v: number) => {
+  const t = (Math.abs(v) - MENOR) / (MAXIMO - MENOR);
+  return t < 0.5 ? mezcla(DEGRADE[0], DEGRADE[1], t * 2) : mezcla(DEGRADE[1], DEGRADE[2], (t - 0.5) * 2);
+};
+const POR_CODIGO = new Map(datos.provincias.map((p) => [p.codigo, p]));
+const notaTodas = `${datos.provincias.every((p) => p.variacion < 0) ? `La natalidad bajó en las ${n0(datos.provincias.length)} jurisdicciones` : "Cuánto cambió la natalidad"}, ${datos.anioPico} a ${datos.anioUlt}`;
 
 const useMapa = (izquierda: number, arriba: number, derecha: number, abajo: number) => {
   const { width: W, height: H } = useVideoConfig();
@@ -300,12 +400,6 @@ export const MapaGrisD: React.FC = () => {
   const z = zona(W0, H0);
   const { W, H, L, proyeccion, camino } = useMapa(z.left, 0.36 * H0, 0.6 * W0, H0 - z.bottom - 0.02 * H0);
   const lista = primeras(3);
-  // cuatro grupos de seis jurisdicciones, de la que menos bajó a la que más
-  const orden = [...datos.provincias].sort((a, b) => b.variacion - a.variacion);
-  const cortes = [orden[6].variacion, orden[12].variacion, orden[18].variacion];
-  const tonos = ["#cfcabd", "#e8cf86", "#f0b92e", "#c98a00"];
-  const grupo = (v: number) => (v > cortes[0] ? 0 : v > cortes[1] ? 1 : v > cortes[2] ? 2 : 3);
-  const porCodigo = new Map(datos.provincias.map((p) => [p.codigo, p]));
   const x = 0.62 * W;
   const rotulos = enColumna(
     lista.map((p) => ({ p, punto: ancla(p, proyeccion, camino) })),
@@ -313,8 +407,6 @@ export const MapaGrisD: React.FC = () => {
     0.42 * H,
     H - z.bottom - 0.05 * H,
   );
-  // la baja, sin signo: "menos de 49,4%", "49,4% a 51,3%"... (el último tramo incluye su borde)
-  const tramos = [`menos de ${pct(-cortes[0])}`, `${pct(-cortes[0])} a ${pct(-cortes[1])}`, `${pct(-cortes[1])} a ${pct(-cortes[2])}`, `${pct(-cortes[2])} o más`];
   return (
     <AbsoluteFill>
       <Papel />
@@ -326,8 +418,8 @@ export const MapaGrisD: React.FC = () => {
         camino={camino}
         resaltadas={new Set()}
         relleno={(c) => {
-          const p = porCodigo.get(c);
-          return p ? tonos[grupo(p.variacion)] : GRIS_MAPA;
+          const p = POR_CODIGO.get(c);
+          return p ? TONOS[grupo(p.variacion)] : GRIS_MAPA;
         }}
       />
       <svg width={W} height={H} style={{ position: "absolute" }}>
@@ -340,15 +432,15 @@ export const MapaGrisD: React.FC = () => {
       ))}
       <div style={{ position: "absolute", left: x, top: 0.5 * H, width: W - z.right - x, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA, lineHeight: 1.6 }}>
         <div style={{ marginBottom: 0.006 * L }}>Cuánto bajó</div>
-        {[...tramos].reverse().map((t, k) => (
+        {[...TRAMOS].reverse().map((t, k) => (
           <div key={t} style={{ whiteSpace: "nowrap" }}>
-            <span style={{ display: "inline-block", width: 0.024 * L, height: 0.024 * L, background: tonos[3 - k], verticalAlign: "middle", marginRight: 0.008 * L }} />
+            <span style={{ display: "inline-block", width: 0.024 * L, height: 0.024 * L, background: TONOS[3 - k], verticalAlign: "middle", marginRight: 0.008 * L }} />
             {t}
           </div>
         ))}
       </div>
       <div style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
-        {datos.provincias.every((p) => p.variacion < 0) ? `La natalidad bajó en las ${n0(datos.provincias.length)} jurisdicciones` : "Cuánto cambió la natalidad"}, {datos.anioPico} a {datos.anioUlt}
+        {notaTodas}
       </div>
       <Encabezado W={W} H={H} papel={false} pregunta={PREGUNTA} fuente={fuenteGris} />
       <FirmaDatina zonaSegura />
@@ -356,42 +448,97 @@ export const MapaGrisD: React.FC = () => {
   );
 };
 
-// E. Los datos afuera de cada provincia pero cerca, con una línea corta (como C del satélite, sobre el mapa gris)
-export const MapaGrisE: React.FC = () => {
+// E, F y G. Los datos afuera de cada provincia pero cerca, con una línea corta (como C del satélite). E con las
+// marcadas en amarillo, F con los cuatro tonos de D y G con un degradé continuo según cuánto bajó (pedido del autor
+// del 12/12/2026: "la última, pero los colores de las provincias en degradé por intensidad, como la anteúltima")
+const MapaCerca: React.FC<{ color: "amarillo" | "tonos" | "degrade" }> = ({ color }) => {
   const { width: W0, height: H0 } = useVideoConfig();
   const z = zona(W0, H0);
-  const { W, H, L, proyeccion, camino } = useMapa(z.left + 0.04 * W0, 0.33 * H0, W0 - z.right - 0.24 * W0, H0 - z.bottom - 0.02 * H0);
+  const { W, H, L, proyeccion, camino } = useMapa(z.left + 0.04 * W0, 0.36 * H0, W0 - z.right - 0.26 * W0, H0 - z.bottom - 0.02 * H0);
   const lista = primeras(5);
-  const rotulos = enColumna(
-    lista.map((p) => ({ p, punto: ancla(p, proyeccion, camino) })),
-    0.075 * H,
-    0.36 * H,
+  const marcadas = new Set(lista.map((p) => p.codigo));
+  const paso = 0.075 * H;
+  const alto = 0.036 * H; // medio alto de un rótulo
+  const arribaDelMapa = camino.bounds(geo)[0][1] - 0.012 * H;
+  // cada rótulo apenas afuera del mapa: más allá del borde este de las provincias que llegan a la altura del rótulo,
+  // con las Malvinas, para que el de Tierra del Fuego no quede encima de las islas
+  const cajas = geo.features.map((f) => camino.bounds(f));
+  const borde = (y: number, x0: number) => Math.max(x0, ...cajas.filter(([[, y0], [, y1]]) => y0 <= y + alto && y - alto <= y1).map(([, [x1]]) => x1)) + 0.05 * W;
+  // si la línea derecha hacia el costado pasaría por otra provincia marcada, el rótulo va arriba del mapa y la línea
+  // sale primero hacia el norte (Jujuy, rodeada por Salta)
+  const cruzaOtra = (p: Provincia, [px, py]: Punto) => {
+    const hasta = borde(py, px);
+    for (let k = 1; k <= 40; k++) {
+      const lugar = proyeccion.invert?.([px + ((hasta - px) * k) / 40, py]);
+      if (lugar && lista.some((o) => o.codigo !== p.codigo && geoContains(provincia(o.codigo), lugar))) return true;
+    }
+    return false;
+  };
+  const todos = lista.map((p) => ({ p, punto: ancla(p, proyeccion, camino) }));
+  const porArriba = todos.filter(({ p, punto }) => cruzaOtra(p, punto)).map((r, k) => ({ ...r, y: arribaDelMapa - k * paso, vertical: true }));
+  const alCostado = enColumna(
+    todos.filter(({ p }) => !porArriba.some((r) => r.p.codigo === p.codigo)),
+    paso,
+    porArriba.length ? arribaDelMapa + paso : 0.37 * H,
     H - z.bottom - 0.04 * H,
-  );
-  // cada rótulo apenas afuera del mapa, a su altura: el borde este de las provincias que llegan a esa altura (sin las
-  // Malvinas, que quedan lejos de la costa)
-  const cajas = geo.features.filter((f) => f.properties.codigo_indec !== "94").map((f) => camino.bounds(f));
-  const borde = (y: number, x0: number) => Math.max(x0, ...cajas.filter(([[, y0], [, y1]]) => y0 <= y && y <= y1).map(([, [x1]]) => x1));
+  ).map((r) => ({ ...r, vertical: false }));
+  const rotulos = [...porArriba, ...alCostado];
+  const relleno = (c: string) => {
+    const p = POR_CODIGO.get(c);
+    if (!p) return GRIS_MAPA;
+    if (color === "tonos") return TONOS[grupo(p.variacion)];
+    if (color === "degrade") return enDegrade(p.variacion);
+    return marcadas.has(c) ? DATINA.sol : GRIS_MAPA;
+  };
+  // la referencia de colores, a la derecha del mapa, entre los rótulos del norte y los del sur
+  const yRef = 0.52 * H;
+  const xRef = borde(yRef + 0.04 * H, 0);
   return (
     <AbsoluteFill>
       <Papel />
       <Cuadricula W={W} H={H} />
-      <MapaGris W={W} H={H} L={L} camino={camino} resaltadas={new Set(lista.map((p) => p.codigo))} />
+      <MapaGris W={W} H={H} L={L} camino={camino} resaltadas={marcadas} relleno={relleno} contorno={marcadas} />
       <svg width={W} height={H} style={{ position: "absolute" }}>
-        {rotulos.map(({ p, punto, y }) => {
-          const x = borde(y, punto[0]) + 0.05 * W;
-          return <Codo key={p.codigo} desde={punto} x={x - 0.008 * W} y={y} codo={x - 0.03 * W} color={TINTA} grosor={0.0022 * L} radio={0.007 * L} relleno={TINTA} />;
+        {rotulos.map(({ p, punto, y, vertical }) => {
+          const x = borde(y, punto[0]);
+          return <Codo key={p.codigo} desde={punto} x={x - 0.008 * W} y={y} codo={x - 0.03 * W} color={TINTA} grosor={0.0022 * L} radio={0.007 * L} relleno={TINTA} vertical={vertical} anillo={PAPEL} />;
         })}
       </svg>
       {rotulos.map(({ p, punto, y }) => (
-        <Dato key={p.codigo} L={L} x={borde(y, punto[0]) + 0.05 * W} y={y} nombre={p.nombre} cifra={variacion(p.variacion)} escala={0.9} />
+        <Dato key={p.codigo} L={L} x={borde(y, punto[0])} y={y} nombre={p.nombre} cifra={variacion(p.variacion)} escala={0.9} />
       ))}
-      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>{nota(lista.length)}</div>
+      {color === "amarillo" ? null : (
+        <div style={{ position: "absolute", left: xRef, top: yRef, width: W - z.right - xRef, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA, lineHeight: 1.6 }}>
+          <div style={{ marginBottom: 0.006 * L }}>Cuánto bajó</div>
+          {color === "tonos" ? (
+            [...TRAMOS].reverse().map((t, k) => (
+              <div key={t} style={{ whiteSpace: "nowrap" }}>
+                <span style={{ display: "inline-block", width: 0.024 * L, height: 0.024 * L, background: TONOS[3 - k], verticalAlign: "middle", marginRight: 0.008 * L }} />
+                {t}
+              </div>
+            ))
+          ) : (
+            <>
+              <div style={{ width: "100%", height: 0.022 * L, background: `linear-gradient(90deg, ${DEGRADE.join(", ")})` }} />
+              <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <span>{pct(MENOR)}</span>
+                <span>{pct(MAXIMO)}</span>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
+        {color === "amarillo" ? nota(lista.length) : `${notaTodas}. Con su cifra, las ${n0(lista.length)} donde más bajó`}
+      </div>
       <Encabezado W={W} H={H} papel={false} pregunta={PREGUNTA} fuente={fuenteGris} />
       <FirmaDatina zonaSegura />
     </AbsoluteFill>
   );
 };
+export const MapaGrisE: React.FC = () => <MapaCerca color="amarillo" />;
+export const MapaGrisF: React.FC = () => <MapaCerca color="tonos" />;
+export const MapaGrisG: React.FC = () => <MapaCerca color="degrade" />;
 
 // ─── Satélite ────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -493,7 +640,7 @@ export const SateliteB: React.FC = () => {
 };
 
 // C. Sin cuadros: el nombre y la cifra sobre el mapa, junto a cada provincia, como en Vox Atlas
-export const SateliteC: React.FC = () => {
+const SateliteCerca: React.FC<{ papel: boolean }> = ({ papel }) => {
   const { width: W0, height: H0 } = useVideoConfig();
   const z = zona(W0, H0);
   const { W, H, L, proyeccion, camino } = useMapa(z.left + 0.06 * W0, 0.37 * H0, W0 - z.right - 0.12 * W0, H0 - z.bottom);
@@ -510,13 +657,16 @@ export const SateliteC: React.FC = () => {
       </svg>
       {lista.map((p) => {
         const punto = ancla(p, proyeccion, camino);
-        return <Dato key={p.codigo} L={L} x={punto[0] + 0.095 * W} y={punto[1] - 0.02 * H} nombre={p.nombre} cifra={variacion(p.variacion)} claro escala={0.9} />;
+        return <Dato key={p.codigo} L={L} x={punto[0] + 0.095 * W} y={punto[1] - 0.02 * H} nombre={p.nombre} cifra={variacion(p.variacion)} claro={!papel} papel={papel} escala={papel ? 0.85 : 0.9} />;
       })}
       <Encabezado W={W} H={H} pregunta={PREGUNTA_SAT} fuente={fuenteSat} />
       <FirmaDatina zonaSegura />
     </AbsoluteFill>
   );
 };
+export const SateliteC: React.FC = () => <SateliteCerca papel={false} />;
+// C con el cuadro de papel de A (pedido del autor del 12/12/2026)
+export const SateliteE: React.FC = () => <SateliteCerca papel />;
 
 // D. Números sobre el mapa y una tabla con barras al costado, para mostrar más jurisdicciones sin llenar el mapa
 export const SateliteD: React.FC = () => {

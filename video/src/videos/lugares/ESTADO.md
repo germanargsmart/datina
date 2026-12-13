@@ -41,6 +41,12 @@ otras proporciones en el satélite. `Maquetas.tsx` (carpeta "Lugares" del Studio
   su provincia.
 - **Satélite:** A, cuadros chicos. B, cuadros con una barra contra el total del país. C, cifras sobre el mapa sin
   cuadro. D, números y tabla con barras.
+- **Segunda ronda (mismo día):** al autor le gustaron la E del mapa gris y la C del satélite. Pidió la E con los
+  colores por intensidad de la D (F, con los cuatro tonos, y G, con un degradé continuo), la C con el cuadro blanco de
+  la A (satélite E) y que los puntos de Salta y Jujuy no parezcan de la misma provincia. Desde entonces cada punto va en
+  el centro visual de su provincia (el punto de adentro más lejos de sus bordes, no el centroide, que en Salta cae junto
+  a Jujuy), las provincias con dato llevan su borde en tinta, y si la línea de un rótulo pasaría por otra provincia
+  marcada, sale primero hacia el norte (Jujuy).
 - Las listas paran en cuatro y no en cinco porque Mendoza y Buenos Aires empatan (`primeras()` no corta un empate).
 
 ## Pendiente
