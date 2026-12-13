@@ -281,8 +281,9 @@ const CifraEnCaja: React.FC<{ L: number; t0: number; f: number; nombre?: string;
 // 1. Los nacimientos del país, en el lugar de la referencia del mapa (que todavía no está), y cuánto bajaron
 const DetallePais: React.FC<{ f: number }> = ({ f }) => {
   const { W, L, z, referencia } = useMapaGris(CUATRO);
-  // "Etiquetas: fundido de 15 cuadros (E)", cuando empieza la parte de las jurisdicciones
-  const sale = tramo(f, C.tituloProvincias[0], 15, (t) => t);
+  // "Etiquetas: fundido de 15 cuadros (E)", cuando empieza la parte de las jurisdicciones (la guía no mide la curva:
+  // suave en los dos extremos)
+  const sale = tramo(f, C.tituloProvincias[0], 15, Easing.inOut(Easing.quad));
   if (sale >= 1) return null;
   return (
     <div style={{ opacity: 1 - sale }}>
@@ -334,9 +335,10 @@ const DetalleMayor: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-// 3. La OCDE: cuánto cambiaron los nacimientos desde 2014, año por año, en la Argentina y en la OCDE. Cada línea se
-// dibuja de a un año ("Hilo entre chinches (B)", recto: 6 cuadros por tramo, uno nuevo cada 4) y su cifra entra en una
-// caja cuando la voz la dice: la de la Argentina en sol y la de la OCDE en violeta, el color que el sitio le da solo a ella.
+// 3. La OCDE: cuánto cambiaron los nacimientos desde 2014, año por año, en la Argentina y en la OCDE. Las dos líneas se
+// dibujan juntas, de 2014 a 2024, en 24 cuadros con Easing.inOut(Easing.quad), como las de Natalidad40, y la cifra de
+// cada una entra en una caja cuando la voz la dice: la de la Argentina en sol y la de la OCDE en violeta, el color que el
+// sitio le da solo a ella.
 const SERIE = datos.serie.filter((s) => s.anio >= datos.anioPico && s.anio <= datos.anioUlt);
 const BASE = SERIE[0];
 const CAMBIO = {
@@ -348,8 +350,7 @@ if (pct(Math.abs(CAMBIO.argentina.at(-1)! * 100)) !== pct(Math.abs(datos.caida))
   throw new Error("La serie de la OCDE o la del país no terminan en las cifras de la voz");
 }
 const EJE = Math.ceil(Math.abs(datos.caida) / 10) * 10; // de 0% a −50%
-const TRAMO_LINEA = 6;
-const PASO_LINEA = 4;
+const DIBUJO_LINEA = 24;
 
 const EscenaOcde: React.FC<{ f: number }> = ({ f }) => {
   const { width: W, height: H } = useVideoConfig();
@@ -363,11 +364,13 @@ const EscenaOcde: React.FC<{ f: number }> = ({ f }) => {
   if (abajo + 0.05 * H > H - z.bottom) throw new Error("El gráfico de la OCDE no deja lugar a los años sobre la zona de abajo");
   const x = (i: number) => izq + (i / (SERIE.length - 1)) * (der - izq);
   const y = (cambio: number) => arriba + ((-cambio * 100) / EJE) * (abajo - arriba);
+  // hasta dónde llegó la línea, en años: 0 en 2014 y SERIE.length − 1 en 2024
+  const avance = tramo(f, C.paises, DIBUJO_LINEA, Easing.inOut(Easing.quad)) * (SERIE.length - 1);
   const linea = (valores: number[]) => {
     const puntos = valores.map((v, i) => [x(i), y(v)] as const);
     let d = `M ${puntos[0][0]} ${puntos[0][1]}`;
     for (let i = 1; i < puntos.length; i++) {
-      const k = tramo(f, C.paises + PASO_LINEA * (i - 1), TRAMO_LINEA, (t) => t);
+      const k = Math.min(1, avance - (i - 1));
       if (k <= 0) break;
       const [x0, y0] = puntos[i - 1];
       const [x1, y1] = puntos[i];
@@ -375,13 +378,13 @@ const EscenaOcde: React.FC<{ f: number }> = ({ f }) => {
     }
     return d;
   };
-  const finLinea = C.paises + PASO_LINEA * (SERIE.length - 2) + TRAMO_LINEA;
+  const finLinea = C.paises + DIBUJO_LINEA;
   const punto = tramo(f, finLinea, 9, Easing.out(Easing.exp));
   const marcas = Array.from({ length: EJE / 10 + 1 }, (_, i) => -i * 10);
   const anios = [0, Math.round((SERIE.length - 1) / 2), SERIE.length - 1];
   const ejes = tramo(f, CORTE_OCDE, 10, Easing.out(Easing.quad));
   const series = [
-    { clave: "ocde" as const, nombre: "OCDE", color: OCDE, grosor: 0.005 * L, t0: C.ocdeCifra - 16, cifra: variacion(datos.ocdeCaida), caja: { fondo: OCDE, tinta: "#ffffff" } },
+    { clave: "ocde" as const, nombre: "OCDE", color: OCDE, grosor: 0.005 * L, t0: C.ocdeCifra - 16, cifra: variacion(datos.ocdeCaida), caja: { fondo: OCDE, tinta: PAPEL } },
     { clave: "argentina" as const, nombre: "Argentina", color: AHORA, grosor: 0.006 * L, t0: C.argentinaCifra - 16, cifra: variacion(datos.caida), caja: undefined },
   ];
   return (
@@ -467,13 +470,14 @@ const EscenaEdades: React.FC<{ f: number }> = ({ f }) => {
             </Bajada>
             {barras.map((b) => {
               const largo = (barraMax * b.valor) / mayor;
-              const marcada = marca && marca.anio === b.clave ? tramo(f, marca.desde, 10, (t) => t) : 0;
+              // "Subrayado a mano (E)": 22 cuadros, lineal como se midió
+              const marcada = marca && marca.anio === b.clave ? tramo(f, marca.desde, 22, (t) => t) : 0;
               const borde = 0.0022 * L;
               return (
                 <React.Fragment key={b.clave}>
                   <div style={{ position: "absolute", left: izq, top: b.y, width: largo * barraQueCrece(f, e.desde + (b.clave === "fin" ? 3 : 0), fps), height: alto, background: b.color }} />
                   {marcada > 0 ? (
-                    // el borde de tinta se dibuja alrededor de la barra ("Subrayado a mano", lineal)
+                    // el borde de tinta se dibuja alrededor de la barra
                     <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
                       <rect
                         x={izq - borde * 1.5}

@@ -39,12 +39,15 @@ repiten.
   parte y la firma. Empieza como una sola pieza (`bordes`). El detalle de dos años es `DetalleAnios`, que comparte con
   `NatalidadProvincias`. `Dato` acepta otra caja (la violeta de la OCDE). `NatalidadProvincias` y `LugaresMapaGris`
   dan los mismos cuadros que antes de estos cambios.
+- **Movimiento:** las líneas de la OCDE se dibujan en 24 cuadros con `Easing.inOut(Easing.quad)`, como en
+  Natalidad40. El fundido del país dura 15 cuadros con la misma curva, porque la guía no mide la suya. El borde de las
+  barras es el "Subrayado a mano (E)": 22 cuadros, lineal como se midió.
 - **Sonido:** es una copia a propósito del de `Natalidad40.tsx` y `NatalidadProvincias.tsx`. Créditos para la
   publicación: `guiones/natalidad-completo-descripcion.md`.
 
 ## Controles del 12 de diciembre de 2026
 
-- Hojas de contacto con y sin guías: todo dentro de la zona segura, y el mapa ocupa la mitad de abajo en el cuadro 15.
+- Hojas de contacto con y sin guías: todo dentro de la zona segura.
 - Cada rótulo y cada caja quedan enteros al menos 1,2 s (36 cuadros) antes de su corte: la caja del país a 78 cuadros,
   el detalle de Tierra del Fuego a 182, la caja de la Argentina en la OCDE a 48 y la marca de 2024 en las edades a 44.
 - Los tres cambios de parte, mirados cuadro por cuadro en el video exportado.
