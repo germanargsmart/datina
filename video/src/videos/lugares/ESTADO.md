@@ -92,7 +92,9 @@ abajo a la derecha, también en la maqueta aprobada.
 - **Peso:** las 16 imágenes suman unos 17 MB en el repositorio.
 
 - El mapa gris ya tiene su primer video: `NatalidadProvincias` (`src/videos/natalidad-provincias/ESTADO.md`), que le sumó
-  a la pieza la pregunta al ritmo de la voz, un rótulo pasajero y un foco.
+  a la pieza la pregunta al ritmo de la voz, un rótulo pasajero y un foco. Y el segundo: `NatalidadCompleto`
+  (`src/videos/natalidad-completo/ESTADO.md`), que la usa sin su marco (`marco`), con el país de una sola pieza que se
+  divide en sus 24 (`bordes`) y con `DetalleAnios`, el detalle de dos años que comparten los dos videos.
 - Que el autor apruebe el movimiento de las dos piezas. La foto con cifras y la Antártida esperan su propia ronda de
   maquetas.
 - Sumar los tres tratamientos a las reglas del motor (`REGLAS.md`). El 12 de diciembre de 2026 no se tocaron porque otra

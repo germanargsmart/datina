@@ -1,0 +1,590 @@
+// Video completo de natalidad, vertical y con voz (pedido del autor del 12 de diciembre de 2026, después de ver
+// NatalidadProvincias: "de lo más general a lo más particular", con el formato del mapa gris y lo que tenían los videos
+// anteriores). Cuatro partes sobre el mismo papel:
+// 1. El país: el mapa gris de una sola pieza y, a su lado, los nacimientos registrados de 2014 y de 2024.
+// 2. Las jurisdicciones: el país se divide en sus 24, se pinta con el degradé y siguen los momentos de
+//    NatalidadProvincias (la que menos bajó, las cuatro que más y el detalle de Tierra del Fuego).
+// 3. La OCDE (corte): cuánto bajaron los nacimientos desde 2014 en la Argentina y en los 38 países de la OCDE.
+// 4. Las edades (corte): los nacimientos de 2014 y de 2024 por edad de la madre, cuánto bajaron y qué grupo tuvo más.
+// Y el cierre con el sol.
+//
+// Tres medidas en un video, y cada parte dice la suya en su fuente: el país, la OCDE y las edades cuentan
+// nacimientos registrados, y las jurisdicciones, nacidos cada mil habitantes (el sitio no publica la tasa del país).
+// Ninguna cifra a mano: todo sale de src/datos/natalidad.json (preparar-natalidad.mjs) con src/estilo/textos.ts.
+//
+// La voz: node scripts/guion-voz-natalidad-completo.mjs escribe el texto, node scripts/voz-elevenlabs.mjs
+// natalidad-completo claudio --velocidad 1.12 lo lee y node scripts/editar-voz.mjs natalidad-completo-40s-claudio
+// acorta las pausas. Cada momento se busca dentro de su frase. Si la voz no es la lectura de este texto, palabra por
+// palabra, o si los datos ya darían otro texto, el video no se arma.
+//
+// El sonido (voz, música, efectos e Himno) repite a propósito el de Natalidad40.tsx y NatalidadProvincias.tsx.
+import React, { useMemo } from "react";
+import { AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio } from "@remotion/media";
+import datos from "../../datos/natalidad.json";
+import guion from "../../datos/natalidad-completo-voz.json";
+import vozClaudio from "../../datos/natalidad-completo-40s-claudio-palabras-editadas.json";
+import { Cuadricula, Papel, PAPEL } from "../../estilo/papel";
+import { CierreSol, DATINA, DURACION_CIERRE_SOL, FirmaDatina } from "../../estilo/datina";
+import { enPoses } from "../../estilo/reloj";
+import { MUSICAS, type IdMusica } from "../../estilo/musicas";
+import { tramosDeVoz, volumenMusica } from "../../estilo/musica-curva";
+import { n0, pct, tasa, variacion } from "../../estilo/textos";
+import { duracionVoz, FPS, type VozEditada } from "../natalidad40/tiempos";
+import type { Marcas } from "../natalidad40/Natalidad40";
+import { ANTON, COURIER, FANTASMA, GRIS, OCDE, TINTA } from "../natalidad40/piezas";
+import { zona } from "../lugares/Bocetos";
+import { fuenteGris, notaTodas } from "../lugares/Maquetas";
+import { Dato, enDegrade, GRIS_MAPA } from "../lugares/mapas";
+import { Bajada, barraQueCrece, clamp, DetalleAnios, EncabezadoAnimado, entradaRotulo, type Fila, MapaGrisAnimado, tramo, useMapaGris } from "../lugares/piezas";
+
+const VELOCIDAD_CIERRE = 1.5; // como en los videos de 40 segundos
+// La frase final del Himno, como en Natalidad40: entra 3 s antes de que termine la voz y sube cuando termina
+const HIMNO = { archivo: "sonidos/himno-frase-final.wav", segundos: 7.14, bajoVoz: 3 };
+const VOZ = { archivo: "voz/natalidad-completo-40s-claudio-editada.wav", palabras: vozClaudio as VozEditada, volumen: 0.56 };
+// "Antes" (2014) en gris y "ahora" (2024) en el tono más oscuro del degradé, en todas las partes
+const ANTES = GRIS_MAPA;
+const AHORA = enDegrade(1);
+
+// ─── Los datos y el texto de la voz ──────────────────────────────────────────────────────────────────────────
+
+const FILAS: Fila[] = datos.provincias.map((p) => ({ codigo: p.codigo, nombre: p.nombre, valor: p.variacion }));
+const MAYOR = datos.provincias[0];
+const MENOR = datos.provincias[datos.provincias.length - 1];
+const CUATRO = datos.provincias
+  .slice(0, 4)
+  .reverse()
+  .map((p) => p.codigo);
+const nombreDe = (codigo: string) => {
+  const p = datos.provincias.find((x) => x.codigo === codigo);
+  if (!p) throw new Error(`Falta la natalidad de ${codigo}`);
+  return p.nombre;
+};
+const PISO = Math.floor(Math.abs(MENOR.variacion) / 10) * 10; // "En todas, más de 40%"
+const masNacimientos = (clave: "ini" | "fin") => datos.edades.reduce((a, e) => (e[clave] > a[clave] ? e : a));
+const [GRUPO_INI, GRUPO_FIN] = [masNacimientos("ini"), masNacimientos("fin")];
+const PREGUNTAS = {
+  ...guion.preguntas,
+  ocde: "¿Cuánto bajaron los nacimientos en la OCDE?", // la voz no la dice: entra sola, palabra por palabra
+};
+// La voz se leyó con un texto: si los datos ya darían otro, hay que volver a escribirlo y leerlo
+if (
+  guion.preguntas.pais !== datos.pregunta ||
+  guion.anioIni !== datos.anioPico ||
+  guion.anioFin !== datos.anioUlt ||
+  guion.mayor !== MAYOR.codigo ||
+  guion.menor !== MENOR.codigo ||
+  guion.cuatro.join(",") !== CUATRO.join(",") ||
+  guion.piso !== PISO ||
+  guion.grupoIni !== GRUPO_INI.nombre ||
+  guion.grupoFin !== GRUPO_FIN.nombre
+) {
+  throw new Error("La voz leyó otro texto que el que dan los datos: node scripts/guion-voz-natalidad-completo.mjs y volver a leer la voz");
+}
+
+// ─── Los momentos: cada parte entra con su palabra, buscada dentro de su frase ──────────────────────────────
+
+// "¿Cuántos" → "cuántos", "2024," → "2024" (como cue() de natalidad40/tiempos.ts)
+const normal = (s: string) =>
+  s
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/^[¿¡"]+|[.,;:?!"]+$/g, "");
+const PALABRAS_VOZ = VOZ.palabras.palabras;
+// La voz tiene que ser la lectura de este texto, palabra por palabra
+const ESCRITAS = guion.frases.flatMap((fr) => fr.texto.split(/\s+/));
+if (ESCRITAS.length !== PALABRAS_VOZ.length || ESCRITAS.some((p, i) => normal(p) !== normal(PALABRAS_VOZ[i].texto))) {
+  throw new Error("La voz no es la lectura de guiones/natalidad-completo-voz.md: volver a leerla");
+}
+// Dónde empieza y termina cada frase ("pais.cifras") entre las palabras de la voz
+const RANGOS = new Map<string, [number, number]>();
+guion.frases.reduce((desde, fr) => {
+  const hasta = desde + fr.texto.split(/\s+/).length;
+  RANGOS.set(`${fr.parte}.${fr.id}`, [desde, hasta]);
+  return hasta;
+}, 0);
+// El cuadro en que empieza la `vez`-ésima aparición de `palabra` dentro de la frase. Si no está, el video no se arma.
+const cue = (frase: string, palabra: string, vez = 1) => {
+  const rango = RANGOS.get(frase);
+  if (!rango) throw new Error(`No hay frase ${frase}`);
+  const lugares: number[] = [];
+  for (let i = rango[0]; i < rango[1]; i++) if (normal(PALABRAS_VOZ[i].texto) === normal(palabra)) lugares.push(i);
+  if (lugares.length < vez) throw new Error(`"${palabra}" no aparece ${vez} veces en la frase ${frase} de la voz`);
+  return Math.round((PALABRAS_VOZ[lugares[vez - 1]].inicioMs / 1000) * FPS);
+};
+const enPregunta = (frase: string, pregunta: string) => pregunta.split(" ").map((p) => cue(frase, p));
+const primera = (s: string) => s.split(" ")[0];
+
+const C = {
+  // 1. El país
+  tituloPais: enPregunta("pais.pregunta", PREGUNTAS.pais),
+  argentina: cue("pais.pregunta", "Argentina"),
+  anioIni: cue("pais.cifras", String(datos.anioPico)),
+  pico: cue("pais.cifras", String(Math.round(datos.pico / 1000))), // "777 mil": en pantalla va la cifra exacta
+  anioFin: cue("pais.cifras", String(datos.anioUlt)),
+  ult: cue("pais.cifras", String(Math.round(datos.nUlt / 1000))),
+  baja: cue("pais.baja", pct(Math.abs(datos.caida))),
+  // 2. Las jurisdicciones
+  tituloProvincias: enPregunta("provincias.pregunta", PREGUNTAS.provincias),
+  bordes: cue("provincias.pregunta", "jurisdicciones"), // el país se divide en sus 24
+  color: cue("provincias.todas", "bajó"), // "bajó en las 24 jurisdicciones": el mapa se pinta mientras lo dice
+  todas: cue("provincias.todas", "todas"),
+  piso: cue("provincias.todas", pct(PISO)),
+  menor: cue("provincias.menor", primera(MENOR.nombre)),
+  menorCifra: cue("provincias.menor", pct(Math.abs(MENOR.variacion))),
+  dondeMas: cue("provincias.dondeMas", "Donde"),
+  rotulos: CUATRO.map((c) => cue("provincias.dondeMas", primera(nombreDe(c)))),
+  // el foco espera a "pasó": así los cuatro rótulos se ven enteros y sin apagar más de 1,2 s
+  foco: cue("provincias.mayor", "pasó"),
+  ini: cue("provincias.mayor", tasa(MAYOR.ini)),
+  fin: cue("provincias.mayor", tasa(MAYOR.fin)),
+  caida: cue("provincias.mayor", pct(Math.abs(MAYOR.variacion))),
+  // 3. La OCDE
+  ocde: cue("ocde.ocde", "En"), // el corte
+  paises: cue("ocde.ocde", "países"),
+  ocdeCifra: cue("ocde.ocde", pct(Math.abs(datos.ocdeCaida))),
+  argentinaOcde: cue("ocde.ocde", "Argentina"),
+  argentinaCifra: cue("ocde.ocde", pct(Math.abs(datos.caida))),
+  // 4. Las edades
+  tituloEdades: enPregunta("edades.pregunta", PREGUNTAS.edades),
+  edades: cue("edades.pregunta", "edades"),
+  todasEdades: cue("edades.pregunta", "todas"),
+  grupoIni: cue("edades.grupo", primera(GRUPO_INI.voz)),
+  grupoFin: cue("edades.grupo", primera(GRUPO_FIN.voz)),
+  datina: cue("cierre.cierre", "Datina"),
+};
+// Y todos en el orden del texto
+const ORDEN = [
+  ...C.tituloPais,
+  C.argentina,
+  C.anioIni,
+  C.pico,
+  C.anioFin,
+  C.ult,
+  C.baja,
+  ...C.tituloProvincias,
+  C.color,
+  C.todas,
+  C.piso,
+  C.menor,
+  C.menorCifra,
+  C.dondeMas,
+  ...C.rotulos,
+  C.foco,
+  C.ini,
+  C.fin,
+  C.caida,
+  C.ocde,
+  C.paises,
+  C.ocdeCifra,
+  C.argentinaOcde,
+  C.argentinaCifra,
+  ...C.tituloEdades,
+  C.todasEdades,
+  C.grupoIni,
+  C.grupoFin,
+  C.datina,
+];
+if (ORDEN.some((t, i) => i > 0 && t <= ORDEN[i - 1])) throw new Error("Los momentos de la voz no están en el orden del texto: revisar cue()");
+const CORTE_OCDE = C.ocde;
+const CORTE_EDADES = C.tituloEdades[0];
+
+const himnoDesde = duracionVoz(VOZ.palabras) - Math.round(HIMNO.bajoVoz * FPS);
+export const DURACION_NATALIDAD_COMPLETO = Math.max(
+  duracionVoz(VOZ.palabras),
+  C.datina + Math.ceil(DURACION_CIERRE_SOL / VELOCIDAD_CIERRE),
+  himnoDesde + Math.ceil(HIMNO.segundos * FPS),
+);
+// Para la hoja de contacto: el país, las jurisdicciones, los rótulos, el detalle, la OCDE, las edades y el cierre
+export const marcasNatalidadCompleto: Marcas = {
+  escenas: [0, C.tituloProvincias[0], C.dondeMas, C.foco, CORTE_OCDE, CORTE_EDADES],
+  cierre: C.datina,
+};
+
+// Las filas de las edades y cuándo entra cada una: "Filas escalonadas (D)", una cada 20 cuadros desde que la voz dice
+// "edades" (así lo de abajo no queda vacío mientras entra el título)
+const EDADES = datos.edades.map((e, i) => ({ ...e, desde: C.edades + 20 * i }));
+const filaDe = (nombre: string) => {
+  const i = EDADES.findIndex((e) => e.nombre === nombre);
+  if (i < 0) throw new Error(`No hay grupo ${nombre}`);
+  return i;
+};
+// Los dos grupos con más nacimientos se marcan cuando la voz los nombra: la barra de su año y una aclaración
+const MARCAS_EDAD = [
+  { fila: filaDe(GRUPO_INI.nombre), anio: "ini" as const, desde: C.grupoIni, texto: `más nacimientos en ${datos.anioPico}` },
+  { fila: filaDe(GRUPO_FIN.nombre), anio: "fin" as const, desde: C.grupoFin, texto: `más nacimientos en ${datos.anioUlt}` },
+];
+
+type Efecto = { archivo: "papel" | "lapiz" | "tick-dato"; desde: number; volumen: number };
+const rotulo = (t0: number): Efecto[] => [
+  { archivo: "lapiz", desde: t0, volumen: 0.2 }, // el borde de la provincia
+  { archivo: "tick-dato", desde: t0 + 16, volumen: 0.35 }, // la caja con la cifra
+];
+const EFECTOS: Efecto[] = [
+  { archivo: "papel", desde: C.argentina, volumen: 0.25 },
+  { archivo: "tick-dato", desde: C.pico, volumen: 0.35 },
+  { archivo: "tick-dato", desde: C.ult, volumen: 0.35 },
+  { archivo: "tick-dato", desde: C.baja, volumen: 0.4 },
+  { archivo: "lapiz", desde: C.bordes, volumen: 0.2 },
+  { archivo: "papel", desde: C.color, volumen: 0.3 },
+  { archivo: "papel", desde: C.todas, volumen: 0.25 },
+  ...rotulo(C.menor),
+  ...C.rotulos.flatMap(rotulo),
+  { archivo: "papel", desde: C.foco, volumen: 0.3 },
+  { archivo: "tick-dato", desde: C.ini, volumen: 0.4 },
+  { archivo: "tick-dato", desde: C.fin, volumen: 0.4 },
+  { archivo: "papel", desde: CORTE_OCDE, volumen: 0.3 },
+  { archivo: "tick-dato", desde: C.ocdeCifra, volumen: 0.35 },
+  { archivo: "tick-dato", desde: C.argentinaCifra, volumen: 0.35 },
+  { archivo: "papel", desde: CORTE_EDADES, volumen: 0.3 },
+  ...MARCAS_EDAD.map((m): Efecto => ({ archivo: "lapiz", desde: m.desde, volumen: 0.2 })),
+];
+
+// ─── Piezas de este video ────────────────────────────────────────────────────────────────────────────────────
+
+// "Asentamiento después de un corte (C)": lo nuevo sube 0,03 H y aparece en 15 cuadros, ease-out
+const Asienta: React.FC<{ f: number; desde: number; children: React.ReactNode }> = ({ f, desde, children }) => {
+  const { height: H } = useVideoConfig();
+  const k = tramo(f, desde, 15, Easing.out(Easing.cubic));
+  return <AbsoluteFill style={k < 1 ? { opacity: k, translate: `0px ${(1 - k) * 0.03 * H}px` } : undefined}>{children}</AbsoluteFill>;
+};
+
+// Una cifra en su caja de sol, que se barre como la de los rótulos del mapa (sin posición propia: va donde la pongan)
+const CifraEnCaja: React.FC<{ L: number; t0: number; f: number; nombre?: string; cifra: string; escala?: number }> = ({ L, t0, f, nombre, cifra, escala = 0.9 }) => {
+  const e = entradaRotulo(f, t0);
+  return (
+    <div>
+      {nombre ? (
+        <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L * escala, lineHeight: 1.15, color: TINTA, whiteSpace: "nowrap", clipPath: e.nombre < 1 ? "inset(0 -20% 0 -20%)" : undefined }}>
+          <span style={{ position: "relative", top: `${(1 - e.nombre) * 1.3}em` }}>{nombre}</span>
+        </div>
+      ) : null}
+      <div
+        style={{
+          fontFamily: ANTON,
+          fontSize: 0.05 * L * escala,
+          lineHeight: 1.05,
+          color: TINTA,
+          background: DATINA.sol,
+          padding: `0 ${0.008 * L}px`,
+          display: "inline-block",
+          marginTop: 0.003 * L,
+          clipPath: e.caja < 1 ? `inset(0 ${(1 - Math.max(0, e.caja)) * 100}% 0 0)` : undefined,
+        }}
+      >
+        <span style={{ opacity: e.texto }}>{cifra}</span>
+      </div>
+    </div>
+  );
+};
+
+// 1. Los nacimientos del país, en el lugar de la referencia del mapa (que todavía no está), y cuánto bajaron
+const DetallePais: React.FC<{ f: number }> = ({ f }) => {
+  const { W, L, z, referencia } = useMapaGris(CUATRO);
+  // "Etiquetas: fundido de 15 cuadros (E)", cuando empieza la parte de las jurisdicciones
+  const sale = tramo(f, C.tituloProvincias[0], 15, (t) => t);
+  if (sale >= 1) return null;
+  return (
+    <div style={{ opacity: 1 - sale }}>
+      <DetalleAnios
+        f={f}
+        x={referencia.x}
+        y={referencia.y}
+        ancho={W - z.right - referencia.x}
+        nombre="Argentina"
+        unidad="nacimientos registrados"
+        desde={C.argentina}
+        desdeUnidad={C.argentina + 3}
+        cifraAncho={0.16 * W}
+        filas={[
+          { anio: datos.anioPico, valor: datos.pico, texto: n0(datos.pico), desde: C.anioIni, cifraDesde: C.pico, color: ANTES },
+          { anio: datos.anioUlt, valor: datos.nUlt, texto: n0(datos.nUlt), desde: C.anioFin, cifraDesde: C.ult, color: AHORA },
+        ]}
+      >
+        <div style={{ marginTop: 0.012 * L }}>
+          {/* la caja se barre cuando la voz dice la cifra */}
+          <CifraEnCaja L={L} f={f} t0={C.baja - 16} nombre={`Cuánto bajó en ${datos.anioUlt - datos.anioPico} años`} cifra={variacion(datos.caida)} />
+        </div>
+      </DetalleAnios>
+    </div>
+  );
+};
+
+// 2. El detalle de la que más bajó, como en NatalidadProvincias: en el lugar de la referencia, que se va con el foco
+const DetalleMayor: React.FC<{ f: number }> = ({ f }) => {
+  const { W, H, z, rotulos, referencia } = useMapaGris(CUATRO);
+  const abajo = Math.min(...rotulos.filter((r) => r.y > referencia.y).map((r) => r.y)) - 0.045 * H;
+  if (referencia.y + 0.13 * H > abajo) throw new Error("El detalle no entra entre la referencia y el rótulo de abajo");
+  return (
+    <DetalleAnios
+      f={f}
+      x={referencia.x}
+      y={referencia.y}
+      ancho={W - z.right - referencia.x}
+      nombre={MAYOR.nombre}
+      unidad={datos.natalidadUnidad}
+      desde={C.foco + 12}
+      desdeUnidad={C.foco + 15}
+      cifraAncho={0.1 * W}
+      filas={[
+        { anio: datos.anioPico, valor: MAYOR.ini, texto: tasa(MAYOR.ini), desde: C.ini, color: ANTES },
+        { anio: datos.anioUlt, valor: MAYOR.fin, texto: tasa(MAYOR.fin), desde: C.fin, color: AHORA },
+      ]}
+    />
+  );
+};
+
+// 3. La OCDE: cuánto cambiaron los nacimientos desde 2014, año por año, en la Argentina y en la OCDE. Cada línea se
+// dibuja de a un año ("Hilo entre chinches (B)", recto: 6 cuadros por tramo, uno nuevo cada 4) y su cifra entra en una
+// caja cuando la voz la dice: la de la Argentina en sol y la de la OCDE en violeta, el color que el sitio le da solo a ella.
+const SERIE = datos.serie.filter((s) => s.anio >= datos.anioPico && s.anio <= datos.anioUlt);
+const BASE = SERIE[0];
+const CAMBIO = {
+  argentina: SERIE.map((s) => s.nacimientos / BASE.nacimientos - 1),
+  ocde: SERIE.map((s) => (s.idxOcde ?? NaN) / (BASE.idxOcde ?? NaN) - 1),
+};
+// Las líneas terminan en las cifras que dice la voz
+if (pct(Math.abs(CAMBIO.argentina.at(-1)! * 100)) !== pct(Math.abs(datos.caida)) || pct(Math.abs(CAMBIO.ocde.at(-1)! * 100)) !== pct(Math.abs(datos.ocdeCaida))) {
+  throw new Error("La serie de la OCDE o la del país no terminan en las cifras de la voz");
+}
+const EJE = Math.ceil(Math.abs(datos.caida) / 10) * 10; // de 0% a −50%
+const TRAMO_LINEA = 6;
+const PASO_LINEA = 4;
+
+const EscenaOcde: React.FC<{ f: number }> = ({ f }) => {
+  const { width: W, height: H } = useVideoConfig();
+  const z = zona(W, H);
+  const L = Math.min(W, H);
+  const izq = z.left + 0.11 * W;
+  const der = W - z.right - 0.27 * W;
+  // el gráfico ocupa lo que queda entre el título y la zona de abajo
+  const arriba = 0.37 * H;
+  const abajo = 0.77 * H;
+  if (abajo + 0.05 * H > H - z.bottom) throw new Error("El gráfico de la OCDE no deja lugar a los años sobre la zona de abajo");
+  const x = (i: number) => izq + (i / (SERIE.length - 1)) * (der - izq);
+  const y = (cambio: number) => arriba + ((-cambio * 100) / EJE) * (abajo - arriba);
+  const linea = (valores: number[]) => {
+    const puntos = valores.map((v, i) => [x(i), y(v)] as const);
+    let d = `M ${puntos[0][0]} ${puntos[0][1]}`;
+    for (let i = 1; i < puntos.length; i++) {
+      const k = tramo(f, C.paises + PASO_LINEA * (i - 1), TRAMO_LINEA, (t) => t);
+      if (k <= 0) break;
+      const [x0, y0] = puntos[i - 1];
+      const [x1, y1] = puntos[i];
+      d += ` L ${x0 + (x1 - x0) * k} ${y0 + (y1 - y0) * k}`;
+    }
+    return d;
+  };
+  const finLinea = C.paises + PASO_LINEA * (SERIE.length - 2) + TRAMO_LINEA;
+  const punto = tramo(f, finLinea, 9, Easing.out(Easing.exp));
+  const marcas = Array.from({ length: EJE / 10 + 1 }, (_, i) => -i * 10);
+  const anios = [0, Math.round((SERIE.length - 1) / 2), SERIE.length - 1];
+  const ejes = tramo(f, CORTE_OCDE, 10, Easing.out(Easing.quad));
+  const series = [
+    { clave: "ocde" as const, nombre: "OCDE", color: OCDE, grosor: 0.005 * L, t0: C.ocdeCifra - 16, cifra: variacion(datos.ocdeCaida), caja: { fondo: OCDE, tinta: "#ffffff" } },
+    { clave: "argentina" as const, nombre: "Argentina", color: AHORA, grosor: 0.006 * L, t0: C.argentinaCifra - 16, cifra: variacion(datos.caida), caja: undefined },
+  ];
+  return (
+    <AbsoluteFill>
+      <svg width={W} height={H} style={{ position: "absolute", opacity: ejes }}>
+        {marcas.map((m) => (
+          <line key={m} x1={izq} x2={der} y1={y(m / 100)} y2={y(m / 100)} stroke={FANTASMA} strokeOpacity={m === 0 ? 0.9 : 0.45} strokeWidth={m === 0 ? 0.0022 * L : 0.0012 * L} />
+        ))}
+      </svg>
+      {marcas.map((m) => (
+        <div key={m} style={{ position: "absolute", left: izq - 0.12 * W, width: 0.1 * W, top: y(m / 100), translate: "0 -50%", textAlign: "right", fontFamily: COURIER, fontSize: 0.02 * L, color: GRIS, opacity: ejes }}>
+          {m === 0 ? pct(0) : variacion(m)}
+        </div>
+      ))}
+      {anios.map((i) => (
+        <div key={i} style={{ position: "absolute", left: x(i), top: abajo + 0.012 * H, translate: "-50% 0", fontFamily: COURIER, fontWeight: 700, fontSize: 0.022 * L, color: TINTA, opacity: ejes }}>
+          {SERIE[i].anio}
+        </div>
+      ))}
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        {series.map((s) => (
+          <g key={s.clave}>
+            <path d={linea(CAMBIO[s.clave])} fill="none" stroke={s.color} strokeWidth={s.grosor} strokeLinejoin="round" strokeLinecap="round" />
+            {punto > 0 ? <circle cx={x(SERIE.length - 1)} cy={y(CAMBIO[s.clave].at(-1)!)} r={0.009 * L * punto} fill={s.color} stroke={PAPEL} strokeWidth={0.003 * L} /> : null}
+          </g>
+        ))}
+      </svg>
+      {series.map((s) => (
+        <Dato key={s.clave} L={L} x={der + 0.03 * W} y={y(CAMBIO[s.clave].at(-1)!)} nombre={s.nombre} cifra={s.cifra} escala={0.9} entrada={entradaRotulo(f, s.t0)} caja={s.caja} />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+// 4. Las edades: una fila por grupo con la barra de 2014 y la de 2024 (los nacimientos registrados de cada año) y, en
+// su caja, cuánto bajaron. Los dos grupos con más nacimientos se marcan con un borde de tinta y su aclaración.
+const EscenaEdades: React.FC<{ f: number }> = ({ f }) => {
+  const { width: W, height: H, fps } = useVideoConfig();
+  const z = zona(W, H);
+  const L = Math.min(W, H);
+  const izq = z.left;
+  const ancho = W - z.right - izq;
+  const barraMax = 0.62 * ancho;
+  const cajaX = izq + 0.7 * ancho;
+  const leyendaY = 0.3 * H;
+  const arriba = 0.345 * H;
+  const paso = 0.075 * H;
+  const etiqueta = 0.022 * H; // el renglón del nombre del grupo
+  const alto = 0.016 * H; // cada barra
+  const entre = 0.004 * H;
+  if (arriba + EDADES.length * paso > H - z.bottom) throw new Error("Las filas de las edades no entran sobre la zona de abajo");
+  const mayor = Math.max(...EDADES.flatMap((e) => [e.ini, e.fin]));
+  const leyenda = tramo(f, C.edades - 10, 10, Easing.out(Easing.quad));
+  const muestra = (color: string, texto: number) => (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 0.008 * L, marginLeft: 0.025 * L }}>
+      <span style={{ display: "inline-block", width: 0.03 * W, height: 0.012 * H, background: color }} />
+      {texto}
+    </span>
+  );
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: izq, top: leyendaY, width: ancho, display: "flex", justifyContent: "space-between", fontFamily: COURIER, fontWeight: 700, fontSize: 0.022 * L, color: TINTA, opacity: leyenda }}>
+        <span>Edad de la madre</span>
+        <span>
+          {muestra(ANTES, datos.anioPico)}
+          {muestra(AHORA, datos.anioUlt)}
+        </span>
+      </div>
+      {EDADES.map((e, i) => {
+        const top = arriba + i * paso;
+        const marca = MARCAS_EDAD.find((m) => m.fila === i);
+        const barras = [
+          { clave: "ini" as const, valor: e.ini, color: ANTES, y: top + etiqueta },
+          { clave: "fin" as const, valor: e.fin, color: AHORA, y: top + etiqueta + alto + entre },
+        ];
+        return (
+          <React.Fragment key={e.nombre}>
+            <Bajada f={f} desde={e.desde} L={L} H={H} style={{ position: "absolute", left: izq, top, fontFamily: COURIER, fontWeight: 700, fontSize: 0.022 * L, lineHeight: 1, color: TINTA, whiteSpace: "nowrap" }}>
+              {e.nombre} años
+              {marca ? (
+                <span style={{ fontWeight: 400, fontStyle: "italic", color: GRIS, opacity: tramo(f, marca.desde + 6, 8, Easing.out(Easing.cubic)) }}> · {marca.texto}</span>
+              ) : null}
+            </Bajada>
+            {barras.map((b) => {
+              const largo = (barraMax * b.valor) / mayor;
+              const marcada = marca && marca.anio === b.clave ? tramo(f, marca.desde, 10, (t) => t) : 0;
+              const borde = 0.0022 * L;
+              return (
+                <React.Fragment key={b.clave}>
+                  <div style={{ position: "absolute", left: izq, top: b.y, width: largo * barraQueCrece(f, e.desde + (b.clave === "fin" ? 3 : 0), fps), height: alto, background: b.color }} />
+                  {marcada > 0 ? (
+                    // el borde de tinta se dibuja alrededor de la barra ("Subrayado a mano", lineal)
+                    <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
+                      <rect
+                        x={izq - borde * 1.5}
+                        y={b.y - borde * 1.5}
+                        width={largo + borde * 3}
+                        height={alto + borde * 3}
+                        fill="none"
+                        stroke={TINTA}
+                        strokeWidth={borde}
+                        pathLength={1}
+                        strokeDasharray={marcada < 1 ? "1 1" : undefined}
+                        strokeDashoffset={marcada < 1 ? 1 - marcada : undefined}
+                      />
+                    </svg>
+                  ) : null}
+                </React.Fragment>
+              );
+            })}
+            <div style={{ position: "absolute", left: cajaX, top: top + etiqueta + alto + entre / 2, translate: "0 -50%" }}>
+              {/* la caja se barre cuando la barra de 2024 ya creció */}
+              <CifraEnCaja L={L} f={f} t0={e.desde + 4} cifra={variacion(e.variacion)} escala={0.8} />
+            </div>
+          </React.Fragment>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// El título de cada parte: la pregunta (con la voz, si la dice) y su fuente. Cambia de golpe en cada parte.
+const FUENTES = {
+  pais: `Nacimientos registrados en la Argentina, ${datos.anioPico} a ${datos.anioUlt}. Fuente: ${datos.fuente}`,
+  provincias: fuenteGris,
+  ocde: `Nacimientos por año, cambio desde ${datos.anioPico}, ${datos.anioPico} a ${datos.anioUlt}. Fuentes: ${datos.natalidadFuente} y, para la OCDE, Banco Mundial`,
+  edades: `Nacimientos registrados por edad de la madre, ${datos.anioPico} y ${datos.anioUlt}. Fuente: ${datos.fuente}`,
+};
+
+// ─── El video ────────────────────────────────────────────────────────────────────────────────────────────────
+
+// marcas: la lee la inspección por hoja de contacto, el video no la usa
+export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Marcas }> = ({ musica = null }) => {
+  const frame = useCurrentFrame();
+  const { width: W, height: H, fps, durationInFrames } = useVideoConfig();
+  const f = enPoses(frame, fps);
+  const pieza = musica ? MUSICAS[musica] : null;
+  const tramos = useMemo(() => tramosDeVoz(VOZ.palabras.palabras), []);
+  const finVoz = duracionVoz(VOZ.palabras);
+  // las partes cambian en el cuadro exacto (corte), y lo que entra se anima con el reloj a 12 poses
+  const parte = frame < C.tituloProvincias[0] ? "pais" : frame < CORTE_OCDE ? "provincias" : frame < CORTE_EDADES ? "ocde" : "edades";
+  return (
+    <AbsoluteFill>
+      <Papel />
+      <Cuadricula W={W} H={H} />
+      {frame < CORTE_OCDE ? (
+        <>
+          <MapaGrisAnimado
+            marco={false}
+            bordes={C.bordes}
+            filas={FILAS}
+            rotulos={CUATRO}
+            cifra={variacion}
+            leyenda={{ titulo: "Cuánto bajó", formato: pct }}
+            // la segunda parte entra cuando la voz dice "Donde más": mientras está Chaco, anunciaría lo que no se ve
+            nota={[
+              { texto: `${notaTodas}.`, desde: C.color + 4 },
+              { texto: `Con su cifra, las ${n0(CUATRO.length)} donde más bajó`, desde: C.dondeMas },
+            ]}
+            pregunta={PREGUNTAS.provincias}
+            fuente={FUENTES.provincias}
+            momentos={{ mapa: 0, titulo: C.tituloProvincias[0], palabras: C.tituloProvincias, color: C.color, leyenda: C.todas, rotulos: C.rotulos }}
+            pasajero={{ codigo: MENOR.codigo, desde: C.menor, hasta: C.dondeMas, aclaracion: "la que menos bajó" }}
+            foco={{ codigo: MAYOR.codigo, desde: C.foco, referencia: 0 }}
+          />
+          <DetallePais f={f} />
+          <DetalleMayor f={f} />
+        </>
+      ) : frame < CORTE_EDADES ? (
+        <Asienta f={f} desde={CORTE_OCDE}>
+          <EscenaOcde f={f} />
+        </Asienta>
+      ) : (
+        <Asienta f={f} desde={CORTE_EDADES}>
+          <EscenaEdades f={f} />
+        </Asienta>
+      )}
+      {parte === "pais" ? <EncabezadoAnimado f={f} desde={C.tituloPais[0]} pregunta={PREGUNTAS.pais} fuente={FUENTES.pais} papel={false} tiempos={C.tituloPais} /> : null}
+      {parte === "provincias" ? (
+        <EncabezadoAnimado f={f} desde={C.tituloProvincias[0]} pregunta={PREGUNTAS.provincias} fuente={FUENTES.provincias} papel={false} tiempos={C.tituloProvincias} />
+      ) : null}
+      {parte === "ocde" ? <EncabezadoAnimado f={f} desde={CORTE_OCDE} pregunta={PREGUNTAS.ocde} fuente={FUENTES.ocde} papel={false} /> : null}
+      {parte === "edades" ? <EncabezadoAnimado f={f} desde={CORTE_EDADES} pregunta={PREGUNTAS.edades} fuente={FUENTES.edades} papel={false} tiempos={C.tituloEdades} /> : null}
+      <FirmaDatina zonaSegura />
+      <Sequence from={C.datina} durationInFrames={durationInFrames - C.datina} layout="none">
+        <CierreSol velocidad={VELOCIDAD_CIERRE} />
+      </Sequence>
+      <Audio src={staticFile(VOZ.archivo)} volume={VOZ.volumen} />
+      {pieza ? (
+        // un décimo del volumen de la voz, más baja mientras habla y apagada cuando entra el Himno
+        <Audio src={staticFile(pieza.archivo)} volume={(c) => VOZ.volumen * volumenMusica((c / fps) * 1000, { tramos, apagarEnMs: (himnoDesde / fps) * 1000 })} />
+      ) : null}
+      {EFECTOS.map((e, i) => (
+        <Sequence key={i} from={e.desde} layout="none">
+          <Audio src={staticFile(`sonidos/${e.archivo}.wav`)} volume={e.volumen} />
+        </Sequence>
+      ))}
+      <Sequence from={himnoDesde} layout="none">
+        <Audio
+          src={staticFile(HIMNO.archivo)}
+          volume={(c) => interpolate(c + himnoDesde, [himnoDesde, himnoDesde + 6, Math.max(himnoDesde + 7, finVoz), Math.max(himnoDesde + 8, finVoz + 9)], [0, 0.22, 0.22, 0.6], clamp)}
+        />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};

@@ -5,6 +5,7 @@ import { BocetoAtlasAntartida, BocetoAtlasArgentina, BocetoFotoCifras, BocetoMap
 import { MapaGrisA, MapaGrisB, MapaGrisC, MapaGrisD, MapaGrisE, MapaGrisF, MapaGrisG, SateliteA, SateliteB, SateliteC, SateliteD, SateliteE } from "./videos/lugares/Maquetas";
 import { DURACION_LUGARES, marcasMapaGris, marcasSatelite, PruebaMapaGris, PruebaSatelite } from "./videos/lugares/MapasAnimados";
 import { DURACION_NATALIDAD_PROVINCIAS, marcasNatalidadProvincias, NatalidadProvincias } from "./videos/natalidad-provincias/NatalidadProvincias";
+import { DURACION_NATALIDAD_COMPLETO, marcasNatalidadCompleto, NatalidadCompleto } from "./videos/natalidad-completo/NatalidadCompleto";
 import { duracionNatalidad, marcasNatalidad, Natalidad40 } from "./videos/natalidad40/Natalidad40";
 import { MyComposition } from "./Composition";
 import { datosReferencia, GraficoPapel } from "./videos/prueba-d/GraficoPapel";
@@ -114,6 +115,16 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           defaultProps={{ musica: "tangoDeManzana", marcas: marcasNatalidadProvincias }}
+        />
+        {/* el video completo, de lo general a lo particular (pedido del autor del 12/12/2026): país, jurisdicciones, OCDE y edades */}
+        <Composition
+          id="NatalidadCompleto"
+          component={conGuias(NatalidadCompleto)}
+          durationInFrames={DURACION_NATALIDAD_COMPLETO}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ musica: "tangoDeManzana", marcas: marcasNatalidadCompleto }}
         />
       </Folder>
       <Folder name="Natalidad-40s">
