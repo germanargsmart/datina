@@ -126,6 +126,16 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
 - `npm run lint` sin errores. Exportado y masterizado a −14 LUFS, 72,15 s, sin huecos de silencio. El "whoosh" se midió,
   pero nadie lo escuchó todavía.
 
+## Controles del 13 de diciembre de 2026 (el comentario)
+
+- `npm run lint` sin errores. Exportado a `out/natalidad-completo/natalidad-completo-v2.mp4` (H.264, `--crf=16
+  --image-format=png`, 72,15 s) con el nivel B y la marimba: pico de −3,5 dBFS antes de masterizar, sin saturar.
+  Masterizado a `-v2-master.mp4`: −14 LUFS y pico de −2,4 dB, con el limitador recortando algún golpe (el masterizado
+  subió 2,3 dB). El master anterior, `natalidad-completo-master.mp4`, no se tocó.
+- Las 14 marimbas, buscadas en el sonido del video por correlación con `caja-dato.wav`: en los cuadros 343 (el país),
+  741, 871, 887, 927 y 948 (las jurisdicciones), 1433 y 1531 (la OCDE) y de 1627 a 1727 cada 20 (las edades). Nadie lo
+  escuchó todavía.
+
 ## Pendiente
 
 - Del comentario del 13 de diciembre de 2026: que el autor escuche el sonido de las cajas en el video entero, y que
