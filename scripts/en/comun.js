@@ -25,6 +25,9 @@ EN.anotar("CLAVE", () => {
     "f-salarios": [`${n0(SA.pais)} pesos`, `was the average gross monthly salary of registered private-sector employees in ${per(SA.mes)}`, "national gross monthly average"],
     "f-informalidad": [pct(INF.pais), `of employed people in the 31 urban areas held an informal job, on average, over ${per(INF.trimestres)}, according to ` +
       `INDEC's EPH household survey`, `of employed people held an informal job, average over ${per(INF.trimestres)}`],
+    "f-empleo-composicion": [pct(R.empleo_composicion.p_pct_asalariados_registrados), `of jobs nationwide were held by registered employees in ` +
+      `${per(R.empleo_composicion.p_ult)}, according to INDEC, the national statistics institute`,
+      `of jobs held by registered employees, ${per(R.empleo_composicion.p_ult, true)}`],
     "f-desocupacion": [pct(DSO.pais), `of people working or looking for work in the 31 urban areas were unemployed, on average, over ${per(DSO.trimestres)}`,
       `unemployment in the 31 urban areas, average over ${per(DSO.trimestres)}`],
     ...(DS ? {"f-desempleo": [n1(DS.pais_1000), `people per 1,000 residents nationwide received unemployment insurance in ${mes(DS.prov_mes)} ${DS.prov_anio}`,

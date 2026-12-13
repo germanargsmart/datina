@@ -46,6 +46,7 @@ const EXCEPCIONES = {
   "f-balanza": "la cifra es lo que va del año, más reciente que el último año completo del gráfico (regla del dato más reciente), y el texto lo explica",
   "f-exporta-rubros": "el gráfico da el mismo total en millones de dólares y la cifra, en miles de millones",
   "f-exporta-provincias": "suma la parte de las tres primeras provincias de la tabla",
+  "f-empleo-composicion": "el gráfico da los puestos de cada parte en miles y la cifra es la parte de los asalariados registrados en el total del último trimestre, que da el texto",
   "f-importaciones": "el gráfico da el mismo total en millones de dólares y la cifra, en miles de millones",
   "f-reservas-bcra": "el gráfico da el mismo valor en millones de dólares y la cifra, en miles de millones",
   "f-impuestos-provinciales": PAIS,

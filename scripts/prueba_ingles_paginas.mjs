@@ -194,7 +194,9 @@ const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-L
   // Pobreza y hogares: los programas sociales sin datos por provincia
   "Volver al Trabajo", "Acompañamiento Social", "Prestación Alimentar",
   // Naturaleza: el primer parque nacional, con su traducción al lado
-  "Parque Nacional del Sud"];
+  "Parque Nacional del Sud",
+  // Trabajo: el régimen simplificado de los pequeños contribuyentes, explicado en el texto y en la nota de su ficha (12 de diciembre de 2026)
+  "Monotributo"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {

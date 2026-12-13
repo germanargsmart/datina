@@ -3734,6 +3734,8 @@ const CLAVE = {
     `de las empresas de industria, comercio y servicios del país eran microempresas en ${EM.anio}`],
   "f-informalidad": [pct(INF.pais), `de los ocupados de los 31 aglomerados urbanos tenía un empleo informal, en promedio, en ${INF.trimestres}, según la EPH del INDEC`,
     `de los ocupados tenía un empleo informal, promedio de ${INF.trimestres}`],
+  "f-empleo-composicion": [pct(R.empleo_composicion.p_pct_asalariados_registrados), `de los puestos de trabajo del país eran de asalariados registrados en el ${R.empleo_composicion.p_ult}, según el INDEC`,
+    `de los puestos de trabajo eran de asalariados registrados en el ${R.empleo_composicion.p_ult}`],
   "f-desocupacion": [pct(DSO.pais), `de las personas que trabajaban o buscaban trabajo en los 31 aglomerados urbanos estaba desocupada, en promedio, en ${DSO.trimestres}`,
     `desocupación de los 31 aglomerados, promedio de ${DSO.trimestres}`],
   "f-coparticipacion": [`${n2(CPA.pais_hab / 1e6)} millones de pesos`, `por habitante recibieron las provincias y CABA en ${CPA.anio} por la coparticipación federal y otros ` +
@@ -6044,7 +6046,7 @@ if (PAGINA !== "inicio") {
     "f-telefonia": ["telefono fijo", "telefonia fija", "linea fija", "telefonia"], "f-tv-paga": ["tv paga", "television paga", "cable", "tv por cable", "tv satelital"],
     "f-abandono": ["abandono escolar", "abandono", "repitencia", "repiten", "dejan la escuela", "desercion escolar"],
     "f-deuda-provincias": ["deuda provincial", "deuda de las provincias", "deuda por provincia", "bonos provinciales"],
-    "f-desocupacion": ["desocupacion", "desocupados", "desocupada", "tasa de desocupacion"],
+    "f-desocupacion": ["desocupacion", "desocupados", "desocupada", "tasa de desocupacion"], "f-empleo-composicion": ["empleo registrado", "trabajo registrado", "trabajo no registrado", "empleo no registrado", "monotributistas", "puestos de trabajo"],
     "f-empresas-tamano": ["pymes", "pyme", "microempresas", "tamano de las empresas", "empresas por sector"],
     "f-pobreza-aglomerados": ["pobreza por region", "pobreza por ciudad", "pobreza por aglomerado"],
     "f-salario-docente": ["maestro", "maestros", "docente", "docentes", "salario docente", "sueldo docente", "salario maestro", "sueldo maestro"], "f-patentes": ["patentes", "autos"], "f-sube": ["sube"]
