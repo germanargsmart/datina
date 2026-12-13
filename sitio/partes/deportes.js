@@ -22,7 +22,8 @@ columnasApiladas(G("olim-medallas"), {anim: a, data: olimVerano(), claves: OLIM_
 leyenda("olim-deportes-ley", OLIM_COLORES());
 const filas = T.olimpicos_deportes.map(r => ({...r, codigo_indec: r.deporte, territorio: r.deporte}));
 const max = d3.max(filas, r => r.medallas), paso = max > 20 ? 5 : 2;
-apiladasH(G("olim-deportes"), {anim: a, data: filas, claves: OLIM_COLORES(), sinProv: true, recortar: true, izq: angosto => angosto ? 132 : 176,
+apiladasH(G("olim-deportes"), {anim: a, data: filas, claves: OLIM_COLORES(), sinProv: true, recortar: true,
+izq: () => G("olim-deportes").clientWidth >= 420 ? 192 : 150,
 max, ticks: d3.range(0, max + 1, paso), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(d.medallas), tipExtra: L.entre, fuerte: () => false});
 },
 "olim-atletas": a => {
