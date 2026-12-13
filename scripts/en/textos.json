@@ -3328,8 +3328,20 @@
       "pct_del_gasto_nacional": "Share of national government spending (%)"
     },
     "f-empleo-composicion": {
-      "asalariados_privados": "Registered private-sector employees (thousands)",
-      "total": "Total (thousands)"
+      "total, miles de puestos": "Total (thousands of jobs)",
+      "asalariados registrados, miles de puestos": "Registered employees (thousands of jobs)",
+      "asalariados no registrados, miles de puestos": "Unregistered employees (thousands of jobs)",
+      "no asalariados, miles de puestos": "Non-employees (thousands of jobs)",
+      "asalariados registrados, % de los puestos": "Registered employees (% of jobs)",
+      "asalariados no registrados, % de los puestos": "Unregistered employees (% of jobs)",
+      "no asalariados, % de los puestos": "Non-employees (% of jobs)",
+      "total, miles de personas": "Total (thousands of people)",
+      "asalariados privados, miles": "Private-sector employees (thousands)",
+      "asalariados públicos, miles": "Public-sector employees (thousands)",
+      "monotributo, miles": "Monotributo (thousands)",
+      "casas particulares, miles": "Domestic workers (thousands)",
+      "autónomos, miles": "Autónomos, general self-employed regime (thousands)",
+      "monotributo social, miles": "Social monotributo (thousands)"
     }
   },
   "tal_cual": {

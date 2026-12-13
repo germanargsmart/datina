@@ -260,15 +260,30 @@ const CAPAS_PUESTOS = [["asalariados_registrados", "#1F5E97"], ["asalariados_no_
 const CAPAS_REGISTRADOS = [["asalariados_privados", "#1F5E97"], ["asalariados_publicos", "#74ACDF", "--celeste-fuerte"], ["monotributo", "#F6B40E", "--sol-texto"],
   ["otras", "#C3CAD2", "--muted"]];
 MED["empleo-composicion"] = "puestos";
+// "Ver tabla": la tabla de la vista elegida, con las seis modalidades en la de registrados (el gráfico junta tres)
+const EC_TABLA = () => MED["empleo-composicion"] === "registrados" ? "empleo_registrado_modalidad" : "empleo_puestos";
+// con los nombres de las columnas en castellano y con su unidad (las del CSV no llevan tildes). "periodo" y "mes" quedan: el inglés los lee
+const EC_COLS = {
+  empleo_puestos: [["total", "total, miles de puestos"], ["asalariados_registrados", "asalariados registrados, miles de puestos"],
+    ["asalariados_no_registrados", "asalariados no registrados, miles de puestos"], ["no_asalariados", "no asalariados, miles de puestos"],
+    ["pct_asalariados_registrados", "asalariados registrados, % de los puestos"], ["pct_asalariados_no_registrados", "asalariados no registrados, % de los puestos"],
+    ["pct_no_asalariados", "no asalariados, % de los puestos"]],
+  empleo_registrado_modalidad: [["total", "total, miles de personas"], ["asalariados_privados", "asalariados privados, miles"],
+    ["asalariados_publicos", "asalariados públicos, miles"], ["monotributo", "monotributo, miles"], ["casas_particulares", "casas particulares, miles"],
+    ["autonomos", "autónomos, miles"], ["monotributo_social", "monotributo social, miles"]]};
+TABLA_PROPIA["f-empleo-composicion"] = () => { const n = EC_TABLA(), per = n === "empleo_puestos" ? "periodo" : "mes";
+  return cargarTabla(n).then(filas => filas.map(r => Object.fromEntries([[per, r[per]], ...EC_COLS[n].map(([k, nom]) => [nom, r[k]])]))); };
 DIB["empleo-composicion"] = conTablas("empleo-composicion", () => MED["empleo-composicion"] === "registrados" ? ["empleo_registrado_modalidad"] : ["empleo_puestos"], a => {
   const el = G("empleo-composicion");
   if (MED["empleo-composicion"] === "registrados") {
     $t("empleo-composicion").textContent = L.composicionRegistrados();
+    refrescarTabla("f-empleo-composicion");
     return areasApiladas(el, {anim: a, data: T.empleo_registrado_modalidad.map(r => ({...r, t: tPer(r.mes),
       otras: r.casas_particulares + r.autonomos + r.monotributo_social})), x: "t", xl: L.mesCorto,
       series: CAPAS_REGISTRADOS.map(([k, c, ct]) => ({k, lab: L.capaRegistrados[k], corto: L.capaCorta[k], c, ct})), vf: v => n0(v * 1000), yf: L.ejeMillones, unidad: L.unidadRegistrados});
   }
   $t("empleo-composicion").textContent = L.composicionPuestos();
+  refrescarTabla("f-empleo-composicion");
   areasApiladas(el, {anim: a, data: T.empleo_puestos.map(r => ({...r, t: +r.periodo.slice(2) + (+r.periodo[0] - 1) / 4})), x: "t", xl: L.trimestre,
     series: CAPAS_PUESTOS.map(([k, c, ct]) => ({k, lab: L.capaPuestos[k], corto: L.capaCorta[k], c, ct})), vf: v => n0(v * 1000), yf: L.ejeMillones, unidad: L.unidadPuestos});
 });
