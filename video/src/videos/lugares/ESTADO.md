@@ -31,6 +31,18 @@ comparar provincias y hablar de la Antártida con imágenes de cada lugar.
   - `BocetoFotoCifras`: la natalidad de la Ciudad sobre la foto.
   - `BocetoMapaGris`: las cinco provincias donde más bajó la natalidad, con un círculo por la baja.
 
+## Maquetas para ordenar los datos (12 de diciembre de 2026)
+
+El autor vio los bocetos y pidió sacar los datos de adentro de las provincias, o achicarlos, y probar otros cuadros y
+otras proporciones en el satélite. `Maquetas.tsx` (carpeta "Lugares" del Studio, `Maqueta...`) tiene:
+
+- **Mapa gris:** A, rótulos en una columna con línea. B, puntos chicos con la cifra al lado. C, números y lista con
+  barras. D, las 24 jurisdicciones en cuatro tonos según cuánto bajó. E, rótulos apenas afuera del mapa, a la altura de
+  su provincia.
+- **Satélite:** A, cuadros chicos. B, cuadros con una barra contra el total del país. C, cifras sobre el mapa sin
+  cuadro. D, números y tabla con barras.
+- Las listas paran en cuatro y no en cinco porque Mendoza y Buenos Aires empatan (`primeras()` no corta un empate).
+
 ## Pendiente
 
 - **Las bases antárticas no se pueden publicar todavía.** La tabla de bases del sitio está entre las de COMNAP

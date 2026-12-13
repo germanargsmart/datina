@@ -79,7 +79,7 @@ const Codo: React.FC<{ desde: Punto; x: number; y: number; codo: number; color: 
 );
 
 // Rótulo compacto: el nombre arriba y la cifra en sol debajo, sin caja o sobre papel
-const Dato: React.FC<{ L: number; x: number; y: number; nombre: string; cifra: string; papel?: boolean; claro?: boolean; escala?: number; barra?: number }> = ({
+const Dato: React.FC<{ L: number; x: number; y: number; nombre: string; cifra: string; papel?: boolean; claro?: boolean; escala?: number; barra?: number; anchoBarra?: number }> = ({
   L,
   x,
   y,
@@ -89,6 +89,7 @@ const Dato: React.FC<{ L: number; x: number; y: number; nombre: string; cifra: s
   claro = false,
   escala = 1,
   barra,
+  anchoBarra = 0.26 * L,
 }) => (
   <div
     style={{
@@ -103,7 +104,7 @@ const Dato: React.FC<{ L: number; x: number; y: number; nombre: string; cifra: s
   >
     <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L * escala, lineHeight: 1.15, color: claro ? "#ffffff" : TINTA, whiteSpace: "nowrap", textShadow: claro ? "0 1px 4px rgba(0,0,0,0.9)" : "none" }}>{nombre}</div>
     <div style={{ fontFamily: ANTON, fontSize: 0.05 * L * escala, lineHeight: 1.05, color: TINTA, background: DATINA.sol, padding: `0 ${0.008 * L}px`, display: "inline-block", marginTop: 0.003 * L }}>{cifra}</div>
-    {barra !== undefined ? <Barra L={L} ancho={0.26 * L} valor={barra} /> : null}
+    {barra !== undefined ? <Barra L={L} ancho={anchoBarra} valor={barra} /> : null}
   </div>
 );
 
@@ -165,7 +166,7 @@ export const MapaGrisA: React.FC = () => {
   const z = zona(W0, H0);
   const { W, H, L, proyeccion, camino } = useMapa(z.left, 0.33 * H0, 0.6 * W0, H0 - z.bottom - 0.02 * H0);
   const lista = primeras(5);
-  const x = 0.66 * W;
+  const x = 0.62 * W;
   const rotulos = enColumna(
     lista.map((p) => ({ p, punto: ancla(p, proyeccion, camino) })),
     0.085 * H,
@@ -185,14 +186,14 @@ export const MapaGrisA: React.FC = () => {
       {rotulos.map(({ p, y }) => (
         <Dato key={p.codigo} L={L} x={x} y={y} nombre={p.nombre} cifra={variacion(p.variacion)} />
       ))}
-      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>{nota(lista.length)}</div>
+      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>{nota(lista.length)}</div>
       <Encabezado W={W} H={H} papel={false} pregunta={PREGUNTA} fuente={fuenteGris} />
       <FirmaDatina zonaSegura />
     </AbsoluteFill>
   );
 };
 
-// B. Círculos chicos dentro de cada provincia, con la cifra al lado y sin tapar el mapa
+// B. Un punto chico dentro de cada provincia, con la cifra al lado y sin tapar el mapa
 export const MapaGrisB: React.FC = () => {
   const { width: W0, height: H0 } = useVideoConfig();
   const z = zona(W0, H0);
@@ -209,7 +210,7 @@ export const MapaGrisB: React.FC = () => {
           lista.map((p) => ({ p, punto: ancla(p, proyeccion, camino) })),
           0.062 * L,
         ).map(({ p, punto: [cx, cy] }) => {
-          const r = 0.022 * L * Math.sqrt(Math.abs(p.variacion) / MAXIMO);
+          const r = 0.014 * L;
           const izquierda = cx < medio; // la cifra va hacia afuera del mapa
           return (
             <g key={p.codigo}>
@@ -232,8 +233,8 @@ export const MapaGrisB: React.FC = () => {
           );
         })}
       </svg>
-      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
-        {nota(lista.length)}. El círculo, más grande cuanto más bajó
+      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
+        {nota(lista.length)}
       </div>
       <Encabezado W={W} H={H} papel={false} pregunta={PREGUNTA} fuente={fuenteGris} />
       <FirmaDatina zonaSegura />
@@ -282,11 +283,11 @@ export const MapaGrisC: React.FC = () => {
             </div>
           </div>
         ))}
-        <div style={{ fontFamily: COURIER, fontSize: 0.021 * L, color: GRIS, lineHeight: 1.3 }}>
+        <div style={{ fontFamily: COURIER, fontSize: 0.023 * L, color: GRIS, lineHeight: 1.3 }}>
           La raya marca el total del país: {variacion(datos.caida)}
         </div>
       </div>
-      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>{nota(lista.length)}</div>
+      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>{nota(lista.length)}</div>
       <Encabezado W={W} H={H} papel={false} pregunta={PREGUNTA} fuente={fuenteGris} />
       <FirmaDatina zonaSegura />
     </AbsoluteFill>
@@ -305,7 +306,7 @@ export const MapaGrisD: React.FC = () => {
   const tonos = ["#cfcabd", "#e8cf86", "#f0b92e", "#c98a00"];
   const grupo = (v: number) => (v > cortes[0] ? 0 : v > cortes[1] ? 1 : v > cortes[2] ? 2 : 3);
   const porCodigo = new Map(datos.provincias.map((p) => [p.codigo, p]));
-  const x = 0.66 * W;
+  const x = 0.62 * W;
   const rotulos = enColumna(
     lista.map((p) => ({ p, punto: ancla(p, proyeccion, camino) })),
     0.09 * H,
@@ -337,7 +338,7 @@ export const MapaGrisD: React.FC = () => {
       {rotulos.map(({ p, y }) => (
         <Dato key={p.codigo} L={L} x={x} y={y} nombre={p.nombre} cifra={variacion(p.variacion)} />
       ))}
-      <div style={{ position: "absolute", left: x, top: 0.5 * H, width: W - z.right - x, fontFamily: COURIER, fontWeight: 700, fontSize: 0.021 * L, color: TINTA, lineHeight: 1.6 }}>
+      <div style={{ position: "absolute", left: x, top: 0.5 * H, width: W - z.right - x, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA, lineHeight: 1.6 }}>
         <div style={{ marginBottom: 0.006 * L }}>Cuánto bajó</div>
         {[...tramos].reverse().map((t, k) => (
           <div key={t} style={{ whiteSpace: "nowrap" }}>
@@ -346,9 +347,46 @@ export const MapaGrisD: React.FC = () => {
           </div>
         ))}
       </div>
-      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
+      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
         {datos.provincias.every((p) => p.variacion < 0) ? `La natalidad bajó en las ${n0(datos.provincias.length)} jurisdicciones` : "Cuánto cambió la natalidad"}, {datos.anioPico} a {datos.anioUlt}
       </div>
+      <Encabezado W={W} H={H} papel={false} pregunta={PREGUNTA} fuente={fuenteGris} />
+      <FirmaDatina zonaSegura />
+    </AbsoluteFill>
+  );
+};
+
+// E. Los datos afuera de cada provincia pero cerca, con una línea corta (como C del satélite, sobre el mapa gris)
+export const MapaGrisE: React.FC = () => {
+  const { width: W0, height: H0 } = useVideoConfig();
+  const z = zona(W0, H0);
+  const { W, H, L, proyeccion, camino } = useMapa(z.left + 0.04 * W0, 0.33 * H0, W0 - z.right - 0.24 * W0, H0 - z.bottom - 0.02 * H0);
+  const lista = primeras(5);
+  const rotulos = enColumna(
+    lista.map((p) => ({ p, punto: ancla(p, proyeccion, camino) })),
+    0.075 * H,
+    0.36 * H,
+    H - z.bottom - 0.04 * H,
+  );
+  // cada rótulo apenas afuera del mapa, a su altura: el borde este de las provincias que llegan a esa altura (sin las
+  // Malvinas, que quedan lejos de la costa)
+  const cajas = geo.features.filter((f) => f.properties.codigo_indec !== "94").map((f) => camino.bounds(f));
+  const borde = (y: number, x0: number) => Math.max(x0, ...cajas.filter(([[, y0], [, y1]]) => y0 <= y && y <= y1).map(([, [x1]]) => x1));
+  return (
+    <AbsoluteFill>
+      <Papel />
+      <Cuadricula W={W} H={H} />
+      <MapaGris W={W} H={H} L={L} camino={camino} resaltadas={new Set(lista.map((p) => p.codigo))} />
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        {rotulos.map(({ p, punto, y }) => {
+          const x = borde(y, punto[0]) + 0.05 * W;
+          return <Codo key={p.codigo} desde={punto} x={x - 0.008 * W} y={y} codo={x - 0.03 * W} color={TINTA} grosor={0.0022 * L} radio={0.007 * L} relleno={TINTA} />;
+        })}
+      </svg>
+      {rotulos.map(({ p, punto, y }) => (
+        <Dato key={p.codigo} L={L} x={borde(y, punto[0]) + 0.05 * W} y={y} nombre={p.nombre} cifra={variacion(p.variacion)} escala={0.9} />
+      ))}
+      <div style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>{nota(lista.length)}</div>
       <Encabezado W={W} H={H} papel={false} pregunta={PREGUNTA} fuente={fuenteGris} />
       <FirmaDatina zonaSegura />
     </AbsoluteFill>
@@ -443,9 +481,9 @@ export const SateliteB: React.FC = () => {
         ))}
       </svg>
       {rotulos.map(({ p, y }) => (
-        <Dato key={p.codigo} L={L} x={x} y={y} nombre={p.nombre} cifra={variacion(p.variacion)} papel escala={0.85} barra={p.variacion} />
+        <Dato key={p.codigo} L={L} x={x} y={y} nombre={p.nombre} cifra={variacion(p.variacion)} papel escala={0.85} barra={p.variacion} anchoBarra={W - z.right - x - 0.04 * L} />
       ))}
-      <div style={{ position: "absolute", left: x, top: 0.5 * H, width: W - z.right - x, fontFamily: COURIER, fontWeight: 700, fontSize: 0.02 * L, lineHeight: 1.3, color: "#ffffff", textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}>
+      <div style={{ position: "absolute", left: x, top: 0.5 * H, width: W - z.right - x, fontFamily: COURIER, fontWeight: 700, fontSize: 0.023 * L, lineHeight: 1.3, color: "#ffffff", textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}>
         La raya: el total del país, {variacion(datos.caida)}
       </div>
       <Encabezado W={W} H={H} pregunta={PREGUNTA_SAT} fuente={fuenteSat} />
@@ -519,7 +557,7 @@ export const SateliteD: React.FC = () => {
             </div>
           </div>
         ))}
-        <div style={{ fontFamily: COURIER, fontSize: 0.019 * L, color: "#ffffff", opacity: 0.85, lineHeight: 1.3 }}>La raya: el total del país, {variacion(datos.caida)}</div>
+        <div style={{ fontFamily: COURIER, fontSize: 0.023 * L, color: "#ffffff", opacity: 0.85, lineHeight: 1.3 }}>La raya: el total del país, {variacion(datos.caida)}</div>
       </div>
       <Encabezado W={W} H={H} pregunta={PREGUNTA_SAT} fuente={fuenteSat} />
       <FirmaDatina zonaSegura />

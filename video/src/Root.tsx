@@ -2,7 +2,7 @@ import { CalculateMetadataFunction, Composition, Folder, Still } from "remotion"
 import { BocetoSalarios40 } from "./videos/salarios40/Boceto";
 import { BocetoNatalidad40 } from "./videos/natalidad40/Boceto";
 import { BocetoAtlasAntartida, BocetoAtlasArgentina, BocetoFotoCifras, BocetoMapaGris } from "./videos/lugares/Bocetos";
-import { MapaGrisA, MapaGrisB, MapaGrisC, MapaGrisD, SateliteA, SateliteB, SateliteC, SateliteD } from "./videos/lugares/Maquetas";
+import { MapaGrisA, MapaGrisB, MapaGrisC, MapaGrisD, MapaGrisE, SateliteA, SateliteB, SateliteC, SateliteD } from "./videos/lugares/Maquetas";
 import { duracionNatalidad, marcasNatalidad, Natalidad40 } from "./videos/natalidad40/Natalidad40";
 import { MyComposition } from "./Composition";
 import { datosReferencia, GraficoPapel } from "./videos/prueba-d/GraficoPapel";
@@ -92,6 +92,7 @@ export const RemotionRoot: React.FC = () => {
         <Still id="MaquetaMapaGrisB" component={conGuias(MapaGrisB)} width={1080} height={1920} />
         <Still id="MaquetaMapaGrisC" component={conGuias(MapaGrisC)} width={1080} height={1920} />
         <Still id="MaquetaMapaGrisD" component={conGuias(MapaGrisD)} width={1080} height={1920} />
+        <Still id="MaquetaMapaGrisE" component={conGuias(MapaGrisE)} width={1080} height={1920} />
         <Still id="MaquetaSateliteA" component={conGuias(SateliteA)} width={1080} height={1920} />
         <Still id="MaquetaSateliteB" component={conGuias(SateliteB)} width={1080} height={1920} />
         <Still id="MaquetaSateliteC" component={conGuias(SateliteC)} width={1080} height={1920} />
