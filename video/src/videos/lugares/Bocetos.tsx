@@ -17,14 +17,14 @@ import { FondoSatelital } from "../../estilo/satelital";
 import { credito, IMAGENES } from "../../estilo/licencias";
 import { ANTON, COURIER, GRIS, PLAYFAIR, TINTA } from "../natalidad40/piezas";
 
-type Props = { codigo_indec: string };
-const geo = provinciasGeo as unknown as FeatureCollection<Geometry, Props>;
+export type Props = { codigo_indec: string };
+export const geo = provinciasGeo as unknown as FeatureCollection<Geometry, Props>;
 const pct = (v: number) => pctSitio(Math.abs(v));
-const UNIDAD = `${datos.natalidadUnidad[0].toUpperCase()}${datos.natalidadUnidad.slice(1)}`;
-const zona = (W: number, H: number) => zonas(W, H) ?? { top: 0, bottom: 0, left: 0, right: 0 };
+export const UNIDAD = `${datos.natalidadUnidad[0].toUpperCase()}${datos.natalidadUnidad.slice(1)}`;
+export const zona = (W: number, H: number) => zonas(W, H) ?? { top: 0, bottom: 0, left: 0, right: 0 };
 
 // La pregunta en Playfair, con la fuente debajo (como en Natalidad40 desde la opción A), sobre una tira de papel
-const Encabezado: React.FC<{ W: number; H: number; pregunta: string; fuente: string; papel?: boolean }> = ({ W, H, pregunta, fuente, papel = true }) => {
+export const Encabezado: React.FC<{ W: number; H: number; pregunta: string; fuente: string; papel?: boolean }> = ({ W, H, pregunta, fuente, papel = true }) => {
   const z = zona(W, H);
   const L = Math.min(W, H);
   return (
