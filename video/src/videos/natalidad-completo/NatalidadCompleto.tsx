@@ -193,7 +193,7 @@ if (ORDEN.some((t, i) => i > 0 && t <= ORDEN[i - 1])) throw new Error("Los momen
 const CORTE_OCDE = C.ocde;
 // El satélite del comienzo: la cámara termina de alejarse antes de que la voz diga la primera cifra, y la imagen se
 // funde después de que la caja del país quedó entera
-const M_PAIS = { titulo: C.tituloPais[0], argentina: C.argentina, fin: C.tituloProvincias[0] };
+const M_PAIS = { argentina: C.argentina, fin: C.tituloProvincias[0] };
 if (DURACION_ALEJA > C.pico || C.baja + 34 > M_PAIS.fin - FUNDIDO.antes) throw new Error("El satélite no entra entre la pregunta y el corte a las jurisdicciones");
 const CORTE_EDADES = C.tituloEdades[0];
 

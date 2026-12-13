@@ -45,15 +45,17 @@ repiten.
 - **El satélite del comienzo** (`ArranqueSatelite.tsx`): la imagen `satelite-argentina` de `licencias.ts`, reproyectada
   con la misma proyección del mapa gris y al doble del cuadro, para que la cámara empiece cerca sin verse borrosa. El
   mapa gris está debajo todo el tiempo: cuando el satélite se funde, el borde del país cae justo sobre la silueta. El
-  título y el detalle del país van sobre hojas de papel que el satélite se lleva al fundirse. El texto del título queda
-  en el mismo lugar que en las otras partes.
+  título y el detalle del país van sobre hojas de papel que el satélite se lleva al fundirse (los rótulos del satélite C
+  van sin cuadro, pero estos son bloques de texto, y el autor eligió la maqueta con las hojas). El texto del título
+  queda en el mismo lugar que en las otras partes. La hoja del título está desde el primer cuadro, porque la voz empieza
+  en el cuadro 1 y con la hoja creciendo la primera palabra quedaba sobre la imagen.
 - **Piezas:** el mapa es `MapaGrisAnimado` sin su marco (`marco={false}`): el video pone el papel, el título de cada
   parte y la firma. Empieza como una sola pieza (`bordes`). El detalle de dos años es `DetalleAnios`, que comparte con
   `NatalidadProvincias`. `Dato` acepta otra caja (la violeta de la OCDE). `NatalidadProvincias` y `LugaresMapaGris`
   dan los mismos cuadros que antes de estos cambios.
 - **Movimiento del satélite:** la cámara es "Alejarse desde dentro de un país (E)", 90 cuadros con las claves medidas
-  (de 3,3 a 1), desde el centro del país. Termina antes de que la voz diga la primera cifra. Las hojas entran como la
-  del título ("Escala al entrar (A, tarjeta)"). El borde del país se dibuja en 14 cuadros, como los límites de
+  (de 3,3 a 1), desde el centro del país. Termina antes de que la voz diga la primera cifra. La hoja del detalle crece
+  con "Escala al entrar (A, tarjeta)", ya opaca. El borde del país se dibuja en 14 cuadros, como los límites de
   `SateliteAnimado`. El fundido dura 14 cuadros con `Easing.inOut(Easing.quad)` y termina 4 cuadros antes del corte. La
   guía no mide su curva. Si la cámara no terminara antes de "777" o el fundido empezara antes de que la caja del país
   esté entera, el video no se arma.
@@ -77,20 +79,19 @@ repiten.
 
 - Desde el cuadro 426, todos los cuadros de la inspección son iguales, píxel por píxel, a los del video con el mapa gris.
   Solo cambia el comienzo.
-- Las dos hojas de contacto, mirados además los cuadros 2, 15, 40, 64, 90, 200, 380, 414, 420, 426, 428 y 429: el
-  título, el detalle y el borde del país dentro de la zona segura. Las hojas de papel se pasan un poco del borde
-  izquierdo de la zona, como la del título de `EncabezadoAnimado`.
+- Las dos hojas de contacto, mirados además los cuadros 0, 3, 5, 8, 15, 40, 61, 63, 64, 66, 70, 90, 200, 380, 414, 420,
+  426, 428 y 429: el título, el detalle y el borde del país dentro de la zona segura. La hoja del título se pasa un poco
+  del borde izquierdo de la zona y la del detalle, del derecho: es solo el papel, el texto queda adentro.
+- Solo cuadros quietos: el movimiento (la cámara, el borde del país y el fundido) no se miró en el video.
 - `npm run lint` sin errores. Exportado y masterizado a −14 LUFS, 72,15 s, sin huecos de silencio. El "whoosh" se midió,
   pero nadie lo escuchó todavía.
 
 ## Pendiente
 
-- Que el autor vea el satélite en movimiento: la cámara, el borde del país y el fundido al mapa gris.
+- El autor vio el video completo el 13 de diciembre de 2026 y le gustó. Falta que vea el satélite en movimiento: la
+  cámara, el borde del país y el fundido al mapa gris.
+- El primer tercio de segundo es oscuro: la imagen se aclara en 15 cuadros, como en `SateliteAnimado`.
 - Sobre el satélite, la palabra "DATINA" de la firma se lee poco (como en `SateliteAnimado`): el sol sí se ve.
-- Que el autor lo vea. Todo lo nuevo es primera versión:
-  - el país como una sola pieza con su detalle;
-  - el gráfico de la OCDE;
-  - las filas de las edades;
-  - los dos cortes.
+- El "whoosh" de la cámara empieza con la primera palabra de la voz: se midió, no se escuchó.
 - El marrón oscuro del degradé (#8f5c00), que ahora es "2024" y "la Argentina" en todas las partes, no está en la tabla
   de colores de `REGLAS.md`.

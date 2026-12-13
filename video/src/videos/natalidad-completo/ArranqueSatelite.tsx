@@ -3,7 +3,8 @@
 // satélite). La primera parte, la del país, pasa sobre la imagen de la NASA:
 // - la cámara arranca dentro del país y se aleja hasta mostrarlo entero ("Alejarse desde dentro de un país (E)"),
 // - cuando la voz dice "Argentina" se dibuja el borde del país en sol y se pinta apenas,
-// - el título y el detalle de los nacimientos van sobre hojas de papel, como los rótulos sobre el satélite,
+// - el título y el detalle de los nacimientos van sobre hojas de papel, para que se lean sobre la imagen (los rótulos del
+//   satélite C van sin cuadro, pero estos son bloques de texto: el autor eligió la maqueta con las hojas),
 // - antes del corte a las jurisdicciones la imagen y las hojas se funden y queda el mapa gris de una sola pieza, que está
 //   debajo con la misma proyección: el borde del país cae justo sobre la silueta gris.
 import React, { useMemo } from "react";
@@ -17,14 +18,14 @@ import { OSCURO } from "../lugares/mapas";
 import { clamp, tramo, useMapaGris } from "../lugares/piezas";
 
 // Los momentos de la primera parte, de la voz: "Argentina" y el corte a las jurisdicciones
-export type MomentosPais = { titulo: number; argentina: number; fin: number };
+export type MomentosPais = { argentina: number; fin: number };
 
 // "Alejarse desde dentro de un país (E)": 90 cuadros, con las claves medidas
 const ALEJA = { cuadros: [0, 24, 27, 30, 36, 45, 54, 63, 72, 81, 90], escala: [3.3, 2.45, 2.28, 2.02, 1.79, 1.47, 1.32, 1.19, 1.11, 1.04, 1] };
 export const DURACION_ALEJA = ALEJA.cuadros.at(-1)!;
 // La imagen se calcula al doble del cuadro, para que la cámara empiece cerca sin que se vea borrosa
 const NITIDEZ = 2;
-// "Escala al entrar (A, tarjeta)": la hoja del título, con las claves medidas por pose (como en EncabezadoAnimado)
+// "Escala al entrar (A, tarjeta)": la hoja del detalle, con las claves medidas por pose
 const TARJETA = [0.64, 0.81, 0.9, 0.94, 0.97, 0.99, 1];
 // La imagen y las hojas se funden en 14 cuadros y terminan 4 antes del corte
 export const FUNDIDO = { antes: 18, dura: 14 };
@@ -49,15 +50,16 @@ export const ArranqueSatelite: React.FC<{ f: number; m: MomentosPais; rotulos: s
   const pinta = tramo(f, m.argentina + 6, 10, Easing.out(Easing.quad));
   const funde = tramo(f, m.fin - FUNDIDO.antes, FUNDIDO.dura, Easing.inOut(Easing.quad));
   if (funde >= 1) return null;
-  // las dos hojas entran como la del título de EncabezadoAnimado: crecen pose por pose
-  const hoja = (desde: number): React.CSSProperties => {
-    const pose = Math.floor(((f - desde) * 12) / fps);
+  // la hoja del título está desde el primer cuadro (la voz empieza en el cuadro 1 y la pregunta tiene que leerse desde
+  // su primera palabra), y la del detalle crece pose por pose, ya opaca: a medio fundir sobre la imagen se veía gris
+  const hoja = (desde: number | null): React.CSSProperties => {
+    const pose = desde === null ? TARJETA.length : Math.floor(((f - desde) * 12) / fps);
     return {
       position: "absolute",
       background: PAPEL,
       boxShadow: "0 6px 18px rgba(0,0,0,0.35)",
       rotate: "-0.6deg",
-      opacity: pose < 0 ? 0 : Math.min(1, (pose + 1) / 2),
+      opacity: pose < 0 ? 0 : 1,
       scale: pose < TARJETA.length - 1 ? String(TARJETA[Math.max(0, pose)]) : undefined,
     };
   };
@@ -94,7 +96,7 @@ export const ArranqueSatelite: React.FC<{ f: number; m: MomentosPais; rotulos: s
       {/* la hoja del título: el texto lo pone el video encima, en el mismo lugar que en las otras partes */}
       <div
         style={{
-          ...hoja(m.titulo),
+          ...hoja(null),
           left: z.left - 0.035 * L,
           top: z.top - 0.025 * L,
           width: W - z.left - z.right - 0.17 * W + 0.07 * L,
