@@ -91,6 +91,8 @@ abajo a la derecha, también en la maqueta aprobada.
   Antártida), no para acercarse a una provincia: la imagen se reproyecta una sola vez y la cámara la agranda.
 - **Peso:** las 16 imágenes suman unos 17 MB en el repositorio.
 
+- El mapa gris ya tiene su primer video: `NatalidadProvincias` (`src/videos/natalidad-provincias/ESTADO.md`), que le sumó
+  a la pieza la pregunta al ritmo de la voz, un rótulo pasajero y un foco.
 - Que el autor apruebe el movimiento de las dos piezas. La foto con cifras y la Antártida esperan su propia ronda de
   maquetas.
 - Sumar los tres tratamientos a las reglas del motor (`REGLAS.md`). El 12 de diciembre de 2026 no se tocaron porque otra

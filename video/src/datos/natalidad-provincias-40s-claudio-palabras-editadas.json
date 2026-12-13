@@ -1,0 +1,456 @@
+{
+  "duracionMs": 36226,
+  "tramos": [
+    [
+      0,
+      36226
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿En",
+      "inicioMs": 20,
+      "finMs": 143
+    },
+    {
+      "texto": "qué",
+      "inicioMs": 214,
+      "finMs": 286
+    },
+    {
+      "texto": "jurisdicciones",
+      "inicioMs": 357,
+      "finMs": 1000
+    },
+    {
+      "texto": "bajó",
+      "inicioMs": 1036,
+      "finMs": 1286
+    },
+    {
+      "texto": "más",
+      "inicioMs": 1429,
+      "finMs": 1571
+    },
+    {
+      "texto": "la",
+      "inicioMs": 1643,
+      "finMs": 1679
+    },
+    {
+      "texto": "natalidad?",
+      "inicioMs": 1714,
+      "finMs": 2464
+    },
+    {
+      "texto": "Contando",
+      "inicioMs": 2660,
+      "finMs": 3000
+    },
+    {
+      "texto": "los",
+      "inicioMs": 3036,
+      "finMs": 3071
+    },
+    {
+      "texto": "nacidos",
+      "inicioMs": 3143,
+      "finMs": 3500
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 3571,
+      "finMs": 3714
+    },
+    {
+      "texto": "mil",
+      "inicioMs": 3786,
+      "finMs": 3929
+    },
+    {
+      "texto": "habitantes,",
+      "inicioMs": 4036,
+      "finMs": 4643
+    },
+    {
+      "texto": "entre",
+      "inicioMs": 4750,
+      "finMs": 4857
+    },
+    {
+      "texto": "2014",
+      "inicioMs": 4929,
+      "finMs": 5607
+    },
+    {
+      "texto": "y",
+      "inicioMs": 5643,
+      "finMs": 5714
+    },
+    {
+      "texto": "2024",
+      "inicioMs": 5750,
+      "finMs": 6500
+    },
+    {
+      "texto": "bajó",
+      "inicioMs": 6714,
+      "finMs": 6929
+    },
+    {
+      "texto": "en",
+      "inicioMs": 6964,
+      "finMs": 7000
+    },
+    {
+      "texto": "las",
+      "inicioMs": 7071,
+      "finMs": 7143
+    },
+    {
+      "texto": "24",
+      "inicioMs": 7214,
+      "finMs": 7714
+    },
+    {
+      "texto": "jurisdicciones.",
+      "inicioMs": 7857,
+      "finMs": 8750
+    },
+    {
+      "texto": "En",
+      "inicioMs": 8929,
+      "finMs": 9071
+    },
+    {
+      "texto": "todas,",
+      "inicioMs": 9143,
+      "finMs": 9714
+    },
+    {
+      "texto": "más",
+      "inicioMs": 9786,
+      "finMs": 9893
+    },
+    {
+      "texto": "de",
+      "inicioMs": 9929,
+      "finMs": 10000
+    },
+    {
+      "texto": "40%.",
+      "inicioMs": 10143,
+      "finMs": 11321
+    },
+    {
+      "texto": "Donde",
+      "inicioMs": 11500,
+      "finMs": 11714
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 11786,
+      "finMs": 11929
+    },
+    {
+      "texto": "bajó",
+      "inicioMs": 11964,
+      "finMs": 12214
+    },
+    {
+      "texto": "fue",
+      "inicioMs": 12286,
+      "finMs": 12429
+    },
+    {
+      "texto": "Chaco:",
+      "inicioMs": 12500,
+      "finMs": 13071
+    },
+    {
+      "texto": "41,1%.",
+      "inicioMs": 13120,
+      "finMs": 15071
+    },
+    {
+      "texto": "Donde",
+      "inicioMs": 15143,
+      "finMs": 15286
+    },
+    {
+      "texto": "más",
+      "inicioMs": 15357,
+      "finMs": 15429
+    },
+    {
+      "texto": "bajó",
+      "inicioMs": 15500,
+      "finMs": 15786
+    },
+    {
+      "texto": "fue",
+      "inicioMs": 15929,
+      "finMs": 16000
+    },
+    {
+      "texto": "en",
+      "inicioMs": 16071,
+      "finMs": 16143
+    },
+    {
+      "texto": "el",
+      "inicioMs": 16179,
+      "finMs": 16214
+    },
+    {
+      "texto": "norte,",
+      "inicioMs": 16286,
+      "finMs": 16786
+    },
+    {
+      "texto": "en",
+      "inicioMs": 16857,
+      "finMs": 16929
+    },
+    {
+      "texto": "Salta",
+      "inicioMs": 17000,
+      "finMs": 17286
+    },
+    {
+      "texto": "y",
+      "inicioMs": 17321,
+      "finMs": 17357
+    },
+    {
+      "texto": "Jujuy,",
+      "inicioMs": 17393,
+      "finMs": 18000
+    },
+    {
+      "texto": "y",
+      "inicioMs": 18040,
+      "finMs": 18071
+    },
+    {
+      "texto": "en",
+      "inicioMs": 18107,
+      "finMs": 18143
+    },
+    {
+      "texto": "el",
+      "inicioMs": 18179,
+      "finMs": 18214
+    },
+    {
+      "texto": "sur,",
+      "inicioMs": 18357,
+      "finMs": 18714
+    },
+    {
+      "texto": "en",
+      "inicioMs": 18786,
+      "finMs": 18857
+    },
+    {
+      "texto": "Santa",
+      "inicioMs": 18929,
+      "finMs": 19143
+    },
+    {
+      "texto": "Cruz",
+      "inicioMs": 19214,
+      "finMs": 19429
+    },
+    {
+      "texto": "y",
+      "inicioMs": 19500,
+      "finMs": 19571
+    },
+    {
+      "texto": "Tierra",
+      "inicioMs": 19643,
+      "finMs": 19857
+    },
+    {
+      "texto": "del",
+      "inicioMs": 19893,
+      "finMs": 19929
+    },
+    {
+      "texto": "Fuego.",
+      "inicioMs": 20071,
+      "finMs": 20536
+    },
+    {
+      "texto": "En",
+      "inicioMs": 20760,
+      "finMs": 20786
+    },
+    {
+      "texto": "Tierra",
+      "inicioMs": 20857,
+      "finMs": 21071
+    },
+    {
+      "texto": "del",
+      "inicioMs": 21143,
+      "finMs": 21214
+    },
+    {
+      "texto": "Fuego,",
+      "inicioMs": 21286,
+      "finMs": 21714
+    },
+    {
+      "texto": "la",
+      "inicioMs": 21750,
+      "finMs": 21786
+    },
+    {
+      "texto": "natalidad",
+      "inicioMs": 21857,
+      "finMs": 22214
+    },
+    {
+      "texto": "pasó",
+      "inicioMs": 22286,
+      "finMs": 22571
+    },
+    {
+      "texto": "de",
+      "inicioMs": 22643,
+      "finMs": 22714
+    },
+    {
+      "texto": "20,5",
+      "inicioMs": 22786,
+      "finMs": 23500
+    },
+    {
+      "texto": "nacidos",
+      "inicioMs": 23643,
+      "finMs": 24000
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 24071,
+      "finMs": 24214
+    },
+    {
+      "texto": "mil",
+      "inicioMs": 24286,
+      "finMs": 24357
+    },
+    {
+      "texto": "habitantes",
+      "inicioMs": 24429,
+      "finMs": 24929
+    },
+    {
+      "texto": "en",
+      "inicioMs": 24964,
+      "finMs": 25000
+    },
+    {
+      "texto": "2014",
+      "inicioMs": 25071,
+      "finMs": 25714
+    },
+    {
+      "texto": "a",
+      "inicioMs": 26071,
+      "finMs": 26214
+    },
+    {
+      "texto": "6,9",
+      "inicioMs": 26286,
+      "finMs": 27000
+    },
+    {
+      "texto": "en",
+      "inicioMs": 27107,
+      "finMs": 27214
+    },
+    {
+      "texto": "2024:",
+      "inicioMs": 27286,
+      "finMs": 28500
+    },
+    {
+      "texto": "66,3%",
+      "inicioMs": 28571,
+      "finMs": 30214
+    },
+    {
+      "texto": "menos,",
+      "inicioMs": 30357,
+      "finMs": 30929
+    },
+    {
+      "texto": "la",
+      "inicioMs": 31000,
+      "finMs": 31071
+    },
+    {
+      "texto": "baja",
+      "inicioMs": 31107,
+      "finMs": 31357
+    },
+    {
+      "texto": "más",
+      "inicioMs": 31500,
+      "finMs": 31571
+    },
+    {
+      "texto": "grande",
+      "inicioMs": 31643,
+      "finMs": 31929
+    },
+    {
+      "texto": "de",
+      "inicioMs": 31964,
+      "finMs": 32000
+    },
+    {
+      "texto": "las",
+      "inicioMs": 32036,
+      "finMs": 32071
+    },
+    {
+      "texto": "24.",
+      "inicioMs": 32143,
+      "finMs": 33214
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 33321,
+      "finMs": 33893
+    },
+    {
+      "texto": "Las",
+      "inicioMs": 34071,
+      "finMs": 34143
+    },
+    {
+      "texto": "24",
+      "inicioMs": 34214,
+      "finMs": 34643
+    },
+    {
+      "texto": "Argentinas",
+      "inicioMs": 34714,
+      "finMs": 35286
+    },
+    {
+      "texto": "en",
+      "inicioMs": 35429,
+      "finMs": 35500
+    },
+    {
+      "texto": "números.",
+      "inicioMs": 35571,
+      "finMs": 36226
+    }
+  ]
+}

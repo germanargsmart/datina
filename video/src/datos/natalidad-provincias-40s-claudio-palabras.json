@@ -1,0 +1,625 @@
+[
+  {
+    "text": "¿En",
+    "startMs": 0,
+    "endMs": 143,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "qué",
+    "startMs": 214,
+    "endMs": 286,
+    "timestampMs": 214,
+    "confidence": 1
+  },
+  {
+    "text": "jurisdicciones",
+    "startMs": 357,
+    "endMs": 1000,
+    "timestampMs": 357,
+    "confidence": 1
+  },
+  {
+    "text": "bajó",
+    "startMs": 1036,
+    "endMs": 1286,
+    "timestampMs": 1036,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 1429,
+    "endMs": 1571,
+    "timestampMs": 1429,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 1643,
+    "endMs": 1679,
+    "timestampMs": 1643,
+    "confidence": 1
+  },
+  {
+    "text": "natalidad?",
+    "startMs": 1714,
+    "endMs": 2464,
+    "timestampMs": 1714,
+    "confidence": 1
+  },
+  {
+    "text": "Contando",
+    "startMs": 2643,
+    "endMs": 3000,
+    "timestampMs": 2643,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 3036,
+    "endMs": 3071,
+    "timestampMs": 3036,
+    "confidence": 1
+  },
+  {
+    "text": "nacidos",
+    "startMs": 3143,
+    "endMs": 3500,
+    "timestampMs": 3143,
+    "confidence": 1
+  },
+  {
+    "text": "cada",
+    "startMs": 3571,
+    "endMs": 3714,
+    "timestampMs": 3571,
+    "confidence": 1
+  },
+  {
+    "text": "mil",
+    "startMs": 3786,
+    "endMs": 3929,
+    "timestampMs": 3786,
+    "confidence": 1
+  },
+  {
+    "text": "habitantes,",
+    "startMs": 4036,
+    "endMs": 4643,
+    "timestampMs": 4036,
+    "confidence": 1
+  },
+  {
+    "text": "entre",
+    "startMs": 4750,
+    "endMs": 4857,
+    "timestampMs": 4750,
+    "confidence": 1
+  },
+  {
+    "text": "2014",
+    "startMs": 4929,
+    "endMs": 5607,
+    "timestampMs": 4929,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 5643,
+    "endMs": 5714,
+    "timestampMs": 5643,
+    "confidence": 1
+  },
+  {
+    "text": "2024",
+    "startMs": 5750,
+    "endMs": 6500,
+    "timestampMs": 5750,
+    "confidence": 1
+  },
+  {
+    "text": "bajó",
+    "startMs": 6714,
+    "endMs": 6929,
+    "timestampMs": 6714,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 6964,
+    "endMs": 7000,
+    "timestampMs": 6964,
+    "confidence": 1
+  },
+  {
+    "text": "las",
+    "startMs": 7071,
+    "endMs": 7143,
+    "timestampMs": 7071,
+    "confidence": 1
+  },
+  {
+    "text": "24",
+    "startMs": 7214,
+    "endMs": 7714,
+    "timestampMs": 7214,
+    "confidence": 1
+  },
+  {
+    "text": "jurisdicciones.",
+    "startMs": 7857,
+    "endMs": 8750,
+    "timestampMs": 7857,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 8929,
+    "endMs": 9071,
+    "timestampMs": 8929,
+    "confidence": 1
+  },
+  {
+    "text": "todas,",
+    "startMs": 9143,
+    "endMs": 9714,
+    "timestampMs": 9143,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 9786,
+    "endMs": 9893,
+    "timestampMs": 9786,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 9929,
+    "endMs": 10000,
+    "timestampMs": 9929,
+    "confidence": 1
+  },
+  {
+    "text": "40%.",
+    "startMs": 10143,
+    "endMs": 11321,
+    "timestampMs": 10143,
+    "confidence": 1
+  },
+  {
+    "text": "Donde",
+    "startMs": 11500,
+    "endMs": 11714,
+    "timestampMs": 11500,
+    "confidence": 1
+  },
+  {
+    "text": "menos",
+    "startMs": 11786,
+    "endMs": 11929,
+    "timestampMs": 11786,
+    "confidence": 1
+  },
+  {
+    "text": "bajó",
+    "startMs": 11964,
+    "endMs": 12214,
+    "timestampMs": 11964,
+    "confidence": 1
+  },
+  {
+    "text": "fue",
+    "startMs": 12286,
+    "endMs": 12429,
+    "timestampMs": 12286,
+    "confidence": 1
+  },
+  {
+    "text": "Chaco:",
+    "startMs": 12500,
+    "endMs": 13071,
+    "timestampMs": 12500,
+    "confidence": 1
+  },
+  {
+    "text": "41,1%.",
+    "startMs": 13107,
+    "endMs": 15071,
+    "timestampMs": 13107,
+    "confidence": 1
+  },
+  {
+    "text": "Donde",
+    "startMs": 15143,
+    "endMs": 15286,
+    "timestampMs": 15143,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 15357,
+    "endMs": 15429,
+    "timestampMs": 15357,
+    "confidence": 1
+  },
+  {
+    "text": "bajó",
+    "startMs": 15500,
+    "endMs": 15786,
+    "timestampMs": 15500,
+    "confidence": 1
+  },
+  {
+    "text": "fue",
+    "startMs": 15929,
+    "endMs": 16000,
+    "timestampMs": 15929,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 16071,
+    "endMs": 16143,
+    "timestampMs": 16071,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 16179,
+    "endMs": 16214,
+    "timestampMs": 16179,
+    "confidence": 1
+  },
+  {
+    "text": "norte,",
+    "startMs": 16286,
+    "endMs": 16786,
+    "timestampMs": 16286,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 16857,
+    "endMs": 16929,
+    "timestampMs": 16857,
+    "confidence": 1
+  },
+  {
+    "text": "Salta",
+    "startMs": 17000,
+    "endMs": 17286,
+    "timestampMs": 17000,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 17321,
+    "endMs": 17357,
+    "timestampMs": 17321,
+    "confidence": 1
+  },
+  {
+    "text": "Jujuy,",
+    "startMs": 17393,
+    "endMs": 18000,
+    "timestampMs": 17393,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 18036,
+    "endMs": 18071,
+    "timestampMs": 18036,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 18107,
+    "endMs": 18143,
+    "timestampMs": 18107,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 18179,
+    "endMs": 18214,
+    "timestampMs": 18179,
+    "confidence": 1
+  },
+  {
+    "text": "sur,",
+    "startMs": 18357,
+    "endMs": 18714,
+    "timestampMs": 18357,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 18786,
+    "endMs": 18857,
+    "timestampMs": 18786,
+    "confidence": 1
+  },
+  {
+    "text": "Santa",
+    "startMs": 18929,
+    "endMs": 19143,
+    "timestampMs": 18929,
+    "confidence": 1
+  },
+  {
+    "text": "Cruz",
+    "startMs": 19214,
+    "endMs": 19429,
+    "timestampMs": 19214,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 19500,
+    "endMs": 19571,
+    "timestampMs": 19500,
+    "confidence": 1
+  },
+  {
+    "text": "Tierra",
+    "startMs": 19643,
+    "endMs": 19857,
+    "timestampMs": 19643,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 19893,
+    "endMs": 19929,
+    "timestampMs": 19893,
+    "confidence": 1
+  },
+  {
+    "text": "Fuego.",
+    "startMs": 20071,
+    "endMs": 20536,
+    "timestampMs": 20071,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 20714,
+    "endMs": 20786,
+    "timestampMs": 20714,
+    "confidence": 1
+  },
+  {
+    "text": "Tierra",
+    "startMs": 20857,
+    "endMs": 21071,
+    "timestampMs": 20857,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 21143,
+    "endMs": 21214,
+    "timestampMs": 21143,
+    "confidence": 1
+  },
+  {
+    "text": "Fuego,",
+    "startMs": 21286,
+    "endMs": 21714,
+    "timestampMs": 21286,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 21750,
+    "endMs": 21786,
+    "timestampMs": 21750,
+    "confidence": 1
+  },
+  {
+    "text": "natalidad",
+    "startMs": 21857,
+    "endMs": 22214,
+    "timestampMs": 21857,
+    "confidence": 1
+  },
+  {
+    "text": "pasó",
+    "startMs": 22286,
+    "endMs": 22571,
+    "timestampMs": 22286,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 22643,
+    "endMs": 22714,
+    "timestampMs": 22643,
+    "confidence": 1
+  },
+  {
+    "text": "20,5",
+    "startMs": 22786,
+    "endMs": 23500,
+    "timestampMs": 22786,
+    "confidence": 1
+  },
+  {
+    "text": "nacidos",
+    "startMs": 23643,
+    "endMs": 24000,
+    "timestampMs": 23643,
+    "confidence": 1
+  },
+  {
+    "text": "cada",
+    "startMs": 24071,
+    "endMs": 24214,
+    "timestampMs": 24071,
+    "confidence": 1
+  },
+  {
+    "text": "mil",
+    "startMs": 24286,
+    "endMs": 24357,
+    "timestampMs": 24286,
+    "confidence": 1
+  },
+  {
+    "text": "habitantes",
+    "startMs": 24429,
+    "endMs": 24929,
+    "timestampMs": 24429,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 24964,
+    "endMs": 25000,
+    "timestampMs": 24964,
+    "confidence": 1
+  },
+  {
+    "text": "2014",
+    "startMs": 25071,
+    "endMs": 25714,
+    "timestampMs": 25071,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 26071,
+    "endMs": 26214,
+    "timestampMs": 26071,
+    "confidence": 1
+  },
+  {
+    "text": "6,9",
+    "startMs": 26286,
+    "endMs": 27000,
+    "timestampMs": 26286,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 27107,
+    "endMs": 27214,
+    "timestampMs": 27107,
+    "confidence": 1
+  },
+  {
+    "text": "2024:",
+    "startMs": 27286,
+    "endMs": 28500,
+    "timestampMs": 27286,
+    "confidence": 1
+  },
+  {
+    "text": "66,3%",
+    "startMs": 28571,
+    "endMs": 30214,
+    "timestampMs": 28571,
+    "confidence": 1
+  },
+  {
+    "text": "menos,",
+    "startMs": 30357,
+    "endMs": 30929,
+    "timestampMs": 30357,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 31000,
+    "endMs": 31071,
+    "timestampMs": 31000,
+    "confidence": 1
+  },
+  {
+    "text": "baja",
+    "startMs": 31107,
+    "endMs": 31357,
+    "timestampMs": 31107,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 31500,
+    "endMs": 31571,
+    "timestampMs": 31500,
+    "confidence": 1
+  },
+  {
+    "text": "grande",
+    "startMs": 31643,
+    "endMs": 31929,
+    "timestampMs": 31643,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 31964,
+    "endMs": 32000,
+    "timestampMs": 31964,
+    "confidence": 1
+  },
+  {
+    "text": "las",
+    "startMs": 32036,
+    "endMs": 32071,
+    "timestampMs": 32036,
+    "confidence": 1
+  },
+  {
+    "text": "24.",
+    "startMs": 32143,
+    "endMs": 33214,
+    "timestampMs": 32143,
+    "confidence": 1
+  },
+  {
+    "text": "Datina.",
+    "startMs": 33321,
+    "endMs": 33893,
+    "timestampMs": 33321,
+    "confidence": 1
+  },
+  {
+    "text": "Las",
+    "startMs": 34071,
+    "endMs": 34143,
+    "timestampMs": 34071,
+    "confidence": 1
+  },
+  {
+    "text": "24",
+    "startMs": 34214,
+    "endMs": 34643,
+    "timestampMs": 34214,
+    "confidence": 1
+  },
+  {
+    "text": "Argentinas",
+    "startMs": 34714,
+    "endMs": 35286,
+    "timestampMs": 34714,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 35429,
+    "endMs": 35500,
+    "timestampMs": 35429,
+    "confidence": 1
+  },
+  {
+    "text": "números.",
+    "startMs": 35571,
+    "endMs": 36286,
+    "timestampMs": 35571,
+    "confidence": 1
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "anioIni": 2014,
+  "anioFin": 2024,
+  "cuatro": [
+    "66",
+    "38",
+    "78",
+    "94"
+  ],
+  "mayor": "94",
+  "menor": "22",
+  "frases": [
+    {
+      "id": "pregunta",
+      "texto": "¿En qué jurisdicciones bajó más la natalidad?"
+    },
+    {
+      "id": "todas",
+      "texto": "Contando los nacidos cada mil habitantes, entre 2014 y 2024 bajó en las 24 jurisdicciones. En todas, más de 40%."
+    },
+    {
+      "id": "menor",
+      "texto": "Donde menos bajó fue Chaco: 41,1%."
+    },
+    {
+      "id": "dondeMas",
+      "texto": "Donde más bajó fue en el norte, en Salta y Jujuy, y en el sur, en Santa Cruz y Tierra del Fuego."
+    },
+    {
+      "id": "mayor",
+      "texto": "En Tierra del Fuego, la natalidad pasó de 20,5 nacidos cada mil habitantes en 2014 a 6,9 en 2024: 66,3% menos, la baja más grande de las 24."
+    },
+    {
+      "id": "cierre",
+      "texto": "Datina. Las 24 Argentinas en números."
+    }
+  ]
+}

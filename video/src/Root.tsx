@@ -4,6 +4,7 @@ import { BocetoNatalidad40 } from "./videos/natalidad40/Boceto";
 import { BocetoAtlasAntartida, BocetoAtlasArgentina, BocetoFotoCifras, BocetoMapaGris } from "./videos/lugares/Bocetos";
 import { MapaGrisA, MapaGrisB, MapaGrisC, MapaGrisD, MapaGrisE, MapaGrisF, MapaGrisG, SateliteA, SateliteB, SateliteC, SateliteD, SateliteE } from "./videos/lugares/Maquetas";
 import { DURACION_LUGARES, marcasMapaGris, marcasSatelite, PruebaMapaGris, PruebaSatelite } from "./videos/lugares/MapasAnimados";
+import { DURACION_NATALIDAD_PROVINCIAS, marcasNatalidadProvincias, NatalidadProvincias } from "./videos/natalidad-provincias/NatalidadProvincias";
 import { duracionNatalidad, marcasNatalidad, Natalidad40 } from "./videos/natalidad40/Natalidad40";
 import { MyComposition } from "./Composition";
 import { datosReferencia, GraficoPapel } from "./videos/prueba-d/GraficoPapel";
@@ -104,6 +105,16 @@ export const RemotionRoot: React.FC = () => {
         {/* Las dos elegidas, animadas (piezas.tsx) */}
         <Composition id="LugaresMapaGris" component={conGuias(PruebaMapaGris)} durationInFrames={DURACION_LUGARES} fps={30} width={1080} height={1920} defaultProps={{ marcas: marcasMapaGris }} />
         <Composition id="LugaresSatelite" component={conGuias(PruebaSatelite)} durationInFrames={DURACION_LUGARES} fps={30} width={1080} height={1920} defaultProps={{ marcas: marcasSatelite }} />
+        {/* el video nuevo con el mapa gris (pedido del autor del 12/12/2026), con la música de Natalidad40 */}
+        <Composition
+          id="NatalidadProvincias"
+          component={conGuias(NatalidadProvincias)}
+          durationInFrames={DURACION_NATALIDAD_PROVINCIAS}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ musica: "tangoDeManzana", marcas: marcasNatalidadProvincias }}
+        />
       </Folder>
       <Folder name="Natalidad-40s">
         {/* La versión que se publica, con la voz de Claudio Antoci de ElevenLabs (elegida por el autor el 11/12/2026) */}
