@@ -18,9 +18,9 @@ repiten.
 | Parte | Desde | Qué muestra |
 |---|---|---|
 | El país | 0 | "¿Cuántos chicos nacen por año?" sobre el satélite de la NASA: la cámara arranca dentro del país y se aleja hasta mostrarlo entero, con "Argentina" se marca su borde en sol, y a su lado, sobre una hoja de papel, los nacimientos registrados de 2014 y de 2024 (777.012 y 413.135) y la caja con cuánto bajaron. Antes del corte la imagen se funde y queda el mapa gris de una sola pieza |
-| Las jurisdicciones | "¿En" (cuadro 429) | El título cambia, el detalle del país se funde, el país se divide en sus 24 con "jurisdicciones" y siguen los momentos de `NatalidadProvincias`: el degradé, Chaco, las cuatro y el detalle de Tierra del Fuego |
+| Las jurisdicciones | "¿En" (cuadro 429) | El título cambia, el detalle del país se funde, el país se divide en sus 24 con "jurisdicciones" y siguen los momentos de `NatalidadProvincias`: el degradé, Chaco, las cuatro y el detalle de Tierra del Fuego. Con "pasó" la cámara se acerca a Tierra del Fuego y los rótulos se apagan, y con "66,3%" se aleja y vuelven. Sin la nota a máquina sobre el mapa |
 | La OCDE | "En los 38 países" (1327, corte) | "¿Cuánto bajaron los nacimientos en la OCDE?". Dos líneas con el cambio desde 2014, año por año: la Argentina en el marrón del degradé y la OCDE en violeta, cada una con su caja cuando la voz dice la cifra |
-| Las edades | "¿En qué edades" (1598, corte) | Una fila por edad al tener un hijo, con la barra de 2014 (gris) y la de 2024 (marrón) y cuánto bajó en su caja. Los dos grupos con más nacimientos se marcan con un borde de tinta cuando la voz los nombra |
+| Las edades | "¿En qué edades" (1598, corte) | Una fila por edad al tener un hijo, con la barra de 2014 (gris) y la de 2024 (marrón) y cuánto bajó en su caja. Con "y más cuanto" queda encendida la fila de menores de 20 y la cámara se acerca un poco, con "grupo" vuelven todas, y los dos grupos con más nacimientos se marcan con un borde de tinta y quedan solos encendidos cuando la voz los nombra |
 | Cierre | "Datina" (1949) | El sol, a velocidad 1,5 |
 
 ## Cómo está hecho
@@ -65,6 +65,31 @@ repiten.
 - **Sonido:** el comienzo suma el "whoosh" de cámara de Natalidad40 (volumen 0,3) mientras la cámara se aleja. El resto
   es una copia a propósito del de `Natalidad40.tsx` y `NatalidadProvincias.tsx`. Créditos para la
   publicación: `guiones/natalidad-completo-descripcion.md`.
+
+## El comentario del 13 de diciembre de 2026
+
+Una persona vio el video y pidió un formato propio, efectos de sonido cuando entra o se escribe algo, y guiar el ojo hacia
+lo que nombra la voz (Tierra del Fuego, el grupo más joven). El autor eligió: la cámara a Tierra del Fuego, el foco en
+las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio queda para los próximos videos
+(`BITACORA.md`, "Comentario sobre NatalidadCompleto"). La voz y la duración no cambiaron.
+
+- **Cámara a Tierra del Fuego** (`CamaraTierra`): se acerca desde "pasó" (el momento del foco) y vuelve desde "66,3%",
+  48 cuadros cada vez con la curva de "Alejarse para revelar (C)", hasta 2,6 veces, con Tierra del Fuego en (0,30 W,
+  0,76 H). La guía no mide un acercamiento a un detalle: la escala y el lugar se eligieron mirando los cuadros, para que
+  la isla quede dentro de la zona y las Malvinas debajo del detalle. Se mueve el mapa. Los rótulos se apagan en el primer
+  40% del camino (agrandados tapaban el detalle) con la opción `luzRotulos` de `MapaGrisAnimado`, nueva y sin efecto en
+  los otros videos. Arriba, el mapa agrandado se desvanece antes del título. El país entero vuelve 82 cuadros antes del
+  corte.
+- **Foco en las edades** (`luzEdad`): "Foco (E)", 12 cuadros lineales, lo demás al 35%, como en el mapa. La leyenda no
+  se apaga. La cámara llega a 1,12 en 48 cuadros, con el borde izquierdo quieto: más, y las cajas salían de la zona de
+  la derecha. Pasa de fila en fila en 24 cuadros. La fila de 40 o más años (apagada) queda justo encima de la zona de
+  abajo.
+- **Sonido:** `nivelEfectos` multiplica los efectos de antes (1 es como estaban), sin pasar de 1. Se suman la tecla en
+  cada palabra de los cuatro títulos (la de la OCDE, cada 5 cuadros, como entran sus palabras), el barrido de la cámara
+  al ir y volver de Tierra del Fuego y al acercarse a las edades, el papel del detalle de Tierra del Fuego, el lápiz
+  mientras se dibujan las líneas de la OCDE y un pulso en la caja de cada edad. Tres mezclas de los primeros 19 s para
+  elegir el nivel, en `out/natalidad-completo/mezclas/` (fuera de git): A como estaba (1), B más alto (2,5) y C mucho
+  más alto (4).
 
 ## Controles del 12 y 13 de diciembre de 2026
 

@@ -11,6 +11,10 @@
 //    tuvo más. Sin "madre" (pedido del autor del 13 de diciembre de 2026).
 // Y el cierre con el sol.
 //
+// Un comentario sobre el video (13 de diciembre de 2026) pidió guiar el ojo y sumar sonido. El autor eligió: la cámara
+// va a Tierra del Fuego y vuelve, en las edades se apaga todo menos lo que nombra la voz y la cámara se acerca, los
+// efectos suben y se suma la tecla cuando se escribe cada título, y sale la nota sobre el mapa.
+//
 // Tres medidas en un video, y cada parte dice la suya en su fuente: el país, la OCDE y las edades cuentan
 // nacimientos registrados, y las jurisdicciones, nacidos cada mil habitantes (el sitio no publica la tasa del país).
 // Ninguna cifra a mano: todo sale de src/datos/natalidad.json (preparar-natalidad.mjs) con src/estilo/textos.ts.
@@ -20,7 +24,8 @@
 // acorta las pausas. Cada momento se busca dentro de su frase. Si la voz no es la lectura de este texto, palabra por
 // palabra, o si los datos ya darían otro texto, el video no se arma.
 //
-// El sonido (voz, música, efectos e Himno) repite a propósito el de Natalidad40.tsx y NatalidadProvincias.tsx.
+// El sonido (voz, música e Himno) repite a propósito el de Natalidad40.tsx y NatalidadProvincias.tsx. Los efectos son
+// los mismos, más altos y con algunos más desde el comentario del 13 de diciembre de 2026.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
@@ -37,7 +42,7 @@ import { duracionVoz, FPS, type VozEditada } from "../natalidad40/tiempos";
 import type { Marcas } from "../natalidad40/Natalidad40";
 import { ANTON, COURIER, FANTASMA, GRIS, OCDE, TINTA } from "../natalidad40/piezas";
 import { zona } from "../lugares/Bocetos";
-import { fuenteGris, notaTodas } from "../lugares/Maquetas";
+import { fuenteGris } from "../lugares/Maquetas";
 import { Dato, enDegrade, GRIS_MAPA } from "../lugares/mapas";
 import { Bajada, barraQueCrece, clamp, DetalleAnios, EncabezadoAnimado, entradaRotulo, type Fila, MapaGrisAnimado, tramo, useMapaGris } from "../lugares/piezas";
 import { ArranqueSatelite, DURACION_ALEJA, FUNDIDO } from "./ArranqueSatelite";
@@ -153,6 +158,8 @@ const C = {
   tituloEdades: enPregunta("edades.pregunta", PREGUNTAS.edades),
   edades: cue("edades.pregunta", "edades"),
   todasEdades: cue("edades.pregunta", "todas"),
+  joven: cue("edades.pregunta", "y"), // "y más cuanto más baja la edad": el foco en las más jóvenes
+  grupo: cue("edades.grupo", "grupo"), // "el grupo con más nacimientos": vuelven todas
   grupoIni: cue("edades.grupo", primera(GRUPO_INI.voz)),
   grupoFin: cue("edades.grupo", primera(GRUPO_FIN.voz)),
   datina: cue("cierre.cierre", "Datina"),
@@ -185,6 +192,8 @@ const ORDEN = [
   C.argentinaCifra,
   ...C.tituloEdades,
   C.todasEdades,
+  C.joven,
+  C.grupo,
   C.grupoIni,
   C.grupoFin,
   C.datina,
@@ -223,12 +232,38 @@ const MARCAS_EDAD = [
   { fila: filaDe(GRUPO_FIN.nombre), anio: "fin" as const, desde: C.grupoFin, texto: `más nacimientos en ${datos.anioUlt}` },
 ];
 
-type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara"; desde: number; volumen: number };
+// Los efectos. El comentario del 13 de diciembre de 2026 pidió "un efecto de sonido cuando aparece algo, cuando escribe
+// algo": los que había quedaban unos 20 dB debajo de la voz y casi no se oían. `nivel` los multiplica a todos (1 es
+// como estaban), sin pasar de 1, y se suman la tecla en cada palabra de los títulos, el barrido de cada movimiento de
+// cámara, el papel del detalle de Tierra del Fuego, el lápiz de las líneas de la OCDE y un pulso por cada caja de las
+// edades. `cuadros` corta el efecto (el lápiz dura lo que se dibuja la línea).
+type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara" | "tecla"; desde: number; volumen: number; cuadros?: number };
 const rotulo = (t0: number): Efecto[] => [
   { archivo: "lapiz", desde: t0, volumen: 0.2 }, // el borde de la provincia
   { archivo: "tick-dato", desde: t0 + 16, volumen: 0.35 }, // la caja con la cifra
 ];
-const EFECTOS: Efecto[] = [
+// a elegir por el autor entre las mezclas de prueba
+const NIVEL_EFECTOS = 2.5;
+const tecleo = (tiempos: number[]): Efecto[] => tiempos.map((t) => ({ archivo: "tecla", desde: t, volumen: 0.3 }));
+const efectos = (nivel: number): Efecto[] =>
+  (
+    [
+    ...EFECTOS_ANTES,
+    ...tecleo(C.tituloPais),
+    ...tecleo(C.tituloProvincias),
+    // la pregunta de la OCDE no la dice la voz: sus palabras entran cada 5 cuadros desde el corte (EncabezadoAnimado)
+    ...tecleo(PREGUNTAS.ocde.split(" ").map((_, i) => CORTE_OCDE + 5 * i)),
+    ...tecleo(C.tituloEdades),
+    { archivo: "whoosh-camara", desde: C.foco, volumen: 0.3 }, // la cámara va a Tierra del Fuego
+    { archivo: "papel", desde: C.foco + 12, volumen: 0.25 }, // su detalle
+    { archivo: "whoosh-camara", desde: C.caida, volumen: 0.3 }, // y vuelve
+    { archivo: "lapiz", desde: C.paises, volumen: 0.2, cuadros: DIBUJO_LINEA }, // las líneas de la OCDE
+    ...EDADES.map((e): Efecto => ({ archivo: "tick-dato", desde: e.desde + 20, volumen: 0.3 })), // la caja de cada edad
+    { archivo: "whoosh-camara", desde: C.joven, volumen: 0.25 }, // la cámara se acerca a las más jóvenes
+    ] satisfies Efecto[]
+  ).map((e) => ({ ...e, volumen: Math.min(1, e.volumen * nivel) }));
+// Los que tenía el video antes del comentario
+const EFECTOS_ANTES: Efecto[] = [
   { archivo: "whoosh-camara", desde: 0, volumen: 0.3 }, // la cámara se aleja sobre el satélite
   { archivo: "papel", desde: C.argentina, volumen: 0.25 },
   { archivo: "tick-dato", desde: C.pico, volumen: 0.35 },
@@ -344,6 +379,37 @@ const DetalleMayor: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+// La cámara va a Tierra del Fuego y vuelve (comentario del 13 de diciembre de 2026: "que la cámara se desplace a Tierra
+// del Fuego, después se vaya hacia afuera"). Se acerca cuando la voz empieza su frase con las cifras ("pasó", el momento
+// del foco) y se aleja cuando dice cuánto bajó, para que "la baja más grande de las 24" se diga con el país entero a la
+// vista. La guía no mide un acercamiento a un detalle: va "Alejarse para revelar (C)" al revés, con su curva y 48
+// cuadros, y la escala se eligió mirando los cuadros (la guía mide hasta 3,3 en "Alejarse desde dentro de un país (E)").
+// Se mueve el mapa. Los rótulos se apagan en el primer 40% del camino (se agrandarían con el mapa y taparían el detalle) y
+// vuelven en el último 40% de la vuelta, cuando la voz dice la cifra. El título, la firma y el detalle quedan quietos, y
+// arriba el mapa se desvanece antes de llegar al título.
+const CAMARA = { escala: 2.6, x: 0.3, y: 0.76, cuadros: 48, curva: Easing.bezier(0.6, 0, 0.3, 1) };
+// de 0 (el país entero) a 1 (Tierra del Fuego)
+const camaraTierra = (f: number) => tramo(f, C.foco, CAMARA.cuadros, CAMARA.curva) - tramo(f, C.caida, CAMARA.cuadros, CAMARA.curva);
+const luzRotulosTierra = (f: number) => interpolate(camaraTierra(f), [0, 0.4], [1, 0], clamp);
+if (C.foco + CAMARA.cuadros > C.caida || C.caida + CAMARA.cuadros + 36 > CORTE_OCDE) throw new Error("La cámara no llega a ir y volver de Tierra del Fuego antes del corte");
+const CamaraTierra: React.FC<{ f: number; children: React.ReactNode }> = ({ f, children }) => {
+  const { W, H, rotulos } = useMapaGris(CUATRO);
+  const tdf = rotulos.find((r) => r.codigo === MAYOR.codigo);
+  if (!tdf) throw new Error("Falta el rótulo de la que más bajó");
+  const k = camaraTierra(f);
+  if (k <= 0) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const [px, py] = tdf.punto;
+  // la máscara va en una capa que no se mueve: si fuera en la que se agranda, se agrandaría con ella
+  const mascara = `linear-gradient(to bottom, transparent ${0.27 * H}px, #000 ${0.33 * H}px)`;
+  return (
+    <AbsoluteFill style={{ maskImage: mascara, WebkitMaskImage: mascara }}>
+      <AbsoluteFill style={{ transformOrigin: `${px}px ${py}px`, translate: `${(CAMARA.x * W - px) * k}px ${(CAMARA.y * H - py) * k}px`, scale: String(1 + (CAMARA.escala - 1) * k) }}>
+        {children}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 // 3. La OCDE: cuánto cambiaron los nacimientos desde 2014, año por año, en la Argentina y en la OCDE. Las dos líneas se
 // dibujan juntas, de 2014 a 2024, en 24 cuadros con Easing.inOut(Easing.quad), como las de Natalidad40, y la cifra de
 // cada una entra en una caja cuando la voz la dice: la de la Argentina en sol y la de la OCDE en violeta, el color que el
@@ -428,6 +494,26 @@ const EscenaOcde: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+// El foco de las edades (comentario del 13 de diciembre de 2026: "que el resto pierda foco, enfoques puntualmente en
+// eso"). Con "y más cuanto más baja la edad" queda encendida la fila del grupo que más bajó, con "el grupo con más
+// nacimientos" vuelven todas, y cuando la voz nombra cada grupo queda encendida su barra de ese año. Lo demás baja al 35%
+// en 12 cuadros, lineal: el "Foco (E)" del mapa. La leyenda de los colores no se apaga.
+type FocoEdad = { desde: number; fila?: number; anio?: "ini" | "fin" };
+const MAS_BAJO = EDADES.reduce((a, e, i) => (e.variacion < EDADES[a].variacion ? i : a), 0);
+const FOCOS_EDAD: FocoEdad[] = [{ desde: C.joven, fila: MAS_BAJO }, { desde: C.grupo }, ...MARCAS_EDAD.map((m) => ({ desde: m.desde, fila: m.fila, anio: m.anio }))];
+if (FOCOS_EDAD.some((foco, i) => i > 0 && foco.desde < FOCOS_EDAD[i - 1].desde + 12)) throw new Error("Un foco de las edades empieza antes de que termine el anterior");
+const luzEdad = (f: number, fila: number, parte: "nombre" | "ini" | "fin" | "caja") =>
+  FOCOS_EDAD.reduce((luz, foco) => {
+    const k = tramo(f, foco.desde, 12, (t) => t);
+    if (k <= 0) return luz;
+    const encendida = foco.fila === undefined || (foco.fila === fila && (!foco.anio || parte === "nombre" || parte === foco.anio));
+    return luz + ((encendida ? 1 : 0.35) - luz) * k;
+  }, 1);
+// Y la cámara se acerca a la fila encendida desde "y más cuanto": "Alejarse para revelar (C)" al revés, con su curva y
+// 48 cuadros, hasta 1,12, lo más que deja la zona de la derecha (las filas ya ocupan todo el ancho). El borde izquierdo
+// no se mueve, y la cámara pasa de fila en fila con el "Paneo o subida corta (C)", 24 cuadros con la misma curva.
+const ACERCA_EDADES = 1.12;
+
 // 4. Las edades: una fila por grupo con la barra de 2014 y la de 2024 (los nacimientos registrados de cada año) y, en
 // su caja, cuánto bajaron. Los dos grupos con más nacimientos se marcan con un borde de tinta y su aclaración.
 const EscenaEdades: React.FC<{ f: number }> = ({ f }) => {
@@ -453,6 +539,12 @@ const EscenaEdades: React.FC<{ f: number }> = ({ f }) => {
       {texto}
     </span>
   );
+  // la cámara: el centro de cada fila, el de la fila encendida y cuánto se acercó
+  const centro = (i: number) => arriba + i * paso + etiqueta + alto + entre / 2;
+  const [m0, m1] = MARCAS_EDAD;
+  const origenY =
+    centro(MAS_BAJO) + (centro(m0.fila) - centro(MAS_BAJO)) * tramo(f, m0.desde, 24, CAMARA.curva) + (centro(m1.fila) - centro(m0.fila)) * tramo(f, m1.desde, 24, CAMARA.curva);
+  const acerca = tramo(f, C.joven, 48, CAMARA.curva);
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", left: izq, top: leyendaY, width: ancho, display: "flex", justifyContent: "space-between", fontFamily: COURIER, fontWeight: 700, fontSize: 0.022 * L, color: TINTA, opacity: leyenda }}>
@@ -462,6 +554,7 @@ const EscenaEdades: React.FC<{ f: number }> = ({ f }) => {
           {muestra(AHORA, datos.anioUlt)}
         </span>
       </div>
+      <AbsoluteFill style={acerca > 0 ? { transformOrigin: `${izq}px ${origenY}px`, scale: String(1 + (ACERCA_EDADES - 1) * acerca) } : undefined}>
       {EDADES.map((e, i) => {
         const top = arriba + i * paso;
         const marca = MARCAS_EDAD.find((m) => m.fila === i);
@@ -471,19 +564,21 @@ const EscenaEdades: React.FC<{ f: number }> = ({ f }) => {
         ];
         return (
           <React.Fragment key={e.nombre}>
-            <Bajada f={f} desde={e.desde} L={L} H={H} style={{ position: "absolute", left: izq, top, fontFamily: COURIER, fontWeight: 700, fontSize: 0.022 * L, lineHeight: 1, color: TINTA, whiteSpace: "nowrap" }}>
-              {e.nombre} años
-              {marca ? (
-                <span style={{ fontWeight: 400, fontStyle: "italic", color: GRIS, opacity: tramo(f, marca.desde + 6, 8, Easing.out(Easing.cubic)) }}> · {marca.texto}</span>
-              ) : null}
-            </Bajada>
+            <div style={{ opacity: luzEdad(f, i, "nombre") }}>
+              <Bajada f={f} desde={e.desde} L={L} H={H} style={{ position: "absolute", left: izq, top, fontFamily: COURIER, fontWeight: 700, fontSize: 0.022 * L, lineHeight: 1, color: TINTA, whiteSpace: "nowrap" }}>
+                {e.nombre} años
+                {marca ? (
+                  <span style={{ fontWeight: 400, fontStyle: "italic", color: GRIS, opacity: tramo(f, marca.desde + 6, 8, Easing.out(Easing.cubic)) }}> · {marca.texto}</span>
+                ) : null}
+              </Bajada>
+            </div>
             {barras.map((b) => {
               const largo = (barraMax * b.valor) / mayor;
               // "Subrayado a mano (E)": 22 cuadros, lineal como se midió
               const marcada = marca && marca.anio === b.clave ? tramo(f, marca.desde, 22, (t) => t) : 0;
               const borde = 0.0022 * L;
               return (
-                <React.Fragment key={b.clave}>
+                <div key={b.clave} style={{ opacity: luzEdad(f, i, b.clave) }}>
                   <div style={{ position: "absolute", left: izq, top: b.y, width: largo * barraQueCrece(f, e.desde + (b.clave === "fin" ? 3 : 0), fps), height: alto, background: b.color }} />
                   {marcada > 0 ? (
                     // el borde de tinta se dibuja alrededor de la barra
@@ -502,16 +597,17 @@ const EscenaEdades: React.FC<{ f: number }> = ({ f }) => {
                       />
                     </svg>
                   ) : null}
-                </React.Fragment>
+                </div>
               );
             })}
-            <div style={{ position: "absolute", left: cajaX, top: top + etiqueta + alto + entre / 2, translate: "0 -50%" }}>
+            <div style={{ position: "absolute", left: cajaX, top: top + etiqueta + alto + entre / 2, translate: "0 -50%", opacity: luzEdad(f, i, "caja") }}>
               {/* la caja se barre cuando la barra de 2024 ya creció */}
               <CifraEnCaja L={L} f={f} t0={e.desde + 4} cifra={variacion(e.variacion)} escala={0.8} />
             </div>
           </React.Fragment>
         );
       })}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -526,8 +622,9 @@ const FUENTES = {
 
 // ─── El video ────────────────────────────────────────────────────────────────────────────────────────────────
 
-// marcas: la lee la inspección por hoja de contacto, el video no la usa
-export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Marcas }> = ({ musica = null }) => {
+// marcas: la lee la inspección por hoja de contacto, el video no la usa. nivelEfectos: cuánto suben los efectos (1 es
+// como estaban antes del comentario del 13/12/2026)
+export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Marcas; nivelEfectos?: number }> = ({ musica = null, nivelEfectos = NIVEL_EFECTOS }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H, fps, durationInFrames } = useVideoConfig();
   const f = enPoses(frame, fps);
@@ -542,24 +639,25 @@ export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Ma
       <Cuadricula W={W} H={H} />
       {frame < CORTE_OCDE ? (
         <>
-          <MapaGrisAnimado
-            marco={false}
-            bordes={C.bordes}
-            filas={FILAS}
-            rotulos={CUATRO}
-            cifra={variacion}
-            leyenda={{ titulo: "Cuánto bajó", formato: pct }}
-            // la segunda parte entra cuando la voz dice "Donde más": mientras está Chaco, anunciaría lo que no se ve
-            nota={[
-              { texto: `${notaTodas}.`, desde: C.color + 4 },
-              { texto: `Con su cifra, las ${n0(CUATRO.length)} donde más bajó`, desde: C.dondeMas },
-            ]}
-            pregunta={PREGUNTAS.provincias}
-            fuente={FUENTES.provincias}
-            momentos={{ mapa: 0, titulo: C.tituloProvincias[0], palabras: C.tituloProvincias, color: C.color, leyenda: C.todas, rotulos: C.rotulos }}
-            pasajero={{ codigo: MENOR.codigo, desde: C.menor, hasta: C.dondeMas, aclaracion: "la que menos bajó" }}
-            foco={{ codigo: MAYOR.codigo, desde: C.foco, referencia: 0 }}
-          />
+          <CamaraTierra f={f}>
+            <MapaGrisAnimado
+              marco={false}
+              bordes={C.bordes}
+              filas={FILAS}
+              rotulos={CUATRO}
+              cifra={variacion}
+              leyenda={{ titulo: "Cuánto bajó", formato: pct }}
+              // sin la nota sobre el mapa ("La natalidad bajó en las 24 jurisdicciones..."): el autor eligió sacarla el
+              // 13/12/2026, por el comentario que la vio genérica. La voz lo dice.
+              nota={[]}
+              pregunta={PREGUNTAS.provincias}
+              fuente={FUENTES.provincias}
+              momentos={{ mapa: 0, titulo: C.tituloProvincias[0], palabras: C.tituloProvincias, color: C.color, leyenda: C.todas, rotulos: C.rotulos }}
+              pasajero={{ codigo: MENOR.codigo, desde: C.menor, hasta: C.dondeMas, aclaracion: "la que menos bajó" }}
+              foco={{ codigo: MAYOR.codigo, desde: C.foco, referencia: 0 }}
+              luzRotulos={luzRotulosTierra(f)}
+            />
+          </CamaraTierra>
           {/* el satélite tapa el mapa gris y se funde encima antes del corte */}
           {parte === "pais" ? <ArranqueSatelite f={f} m={M_PAIS} rotulos={CUATRO} /> : null}
           <DetallePais f={f} />
@@ -589,8 +687,8 @@ export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Ma
         // un décimo del volumen de la voz, más baja mientras habla y apagada cuando entra el Himno
         <Audio src={staticFile(pieza.archivo)} volume={(c) => VOZ.volumen * volumenMusica((c / fps) * 1000, { tramos, apagarEnMs: (himnoDesde / fps) * 1000 })} />
       ) : null}
-      {EFECTOS.map((e, i) => (
-        <Sequence key={i} from={e.desde} layout="none">
+      {efectos(nivelEfectos).map((e, i) => (
+        <Sequence key={i} from={e.desde} durationInFrames={e.cuadros} layout="none">
           <Audio src={staticFile(`sonidos/${e.archivo}.wav`)} volume={e.volumen} />
         </Sequence>
       ))}

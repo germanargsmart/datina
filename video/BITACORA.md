@@ -10,6 +10,8 @@ Una decisión posterior puede reemplazar a una anterior sin decirlo. **Lo que va
 | 1 de diciembre de 2026 | Decisiones del autor, Primeras opciones |
 | 11 y 12 de diciembre de 2026 | Video con voz, estilo Vox (puntos 1 a 16) |
 | 11 y 12 de diciembre de 2026 | Motor Vox v2 (puntos 1 a 10) |
+| 12 y 13 de diciembre de 2026 | Videos con lugares (puntos 1 a 5) |
+| 13 de diciembre de 2026 | Comentario sobre NatalidadCompleto (puntos 1 a 5) |
 
 ## Lo que no cambia nunca (29 de noviembre de 2026, cuando se armó la guía)
 
@@ -136,3 +138,22 @@ El autor pidió videos que hablen de lugares de la Argentina, comparen provincia
 3. **Satélite:** eligió la opción C. El nombre y la cifra van sobre el mapa, junto a la provincia, sin cuadro, y ningún rótulo tapa las Malvinas. Probó la misma opción con el cuadro blanco y se quedó con la que no lo tiene.
 4. **Puntos de referencia:** cada punto va en el centro visual de su provincia y no en el centroide. Con el centroide, Salta (que rodea a Jujuy) y Jujuy parecían la misma provincia. Si la línea de un rótulo pasaría por otra provincia marcada, sale primero hacia afuera del mapa.
 5. **Comienzo de NatalidadCompleto (13 de diciembre de 2026):** el mapa gris del comienzo le pareció "un mapa gris nomás" y pidió algo más llamativo, sin tocar las jurisdicciones. Entre tres maquetas (puntos de mil nacimientos que se vacían, un contador que baja año por año y el satélite) eligió el satélite: la cámara se aleja desde dentro del país, se marca su borde y la imagen se funde en el mapa gris antes del corte. No quiso pasarle el final de Natalidad40 si había que grabar otra vez la voz.
+
+## Comentario sobre NatalidadCompleto (13 de diciembre de 2026)
+
+El autor recibió un comentario de otra persona sobre el video y eligió qué aplicar. El comentario elogió el video ("muy entretenido", "es re por acá") y pidió tres cosas: un formato propio, efectos de sonido cuando entra o se escribe algo, y guiar el ojo hacia lo que nombra la voz. Detalle: `src/videos/natalidad-completo/ESTADO.md`.
+
+1. **Guiar el ojo:** cuando la voz nombra algo puntual, la cámara va hacia eso y lo demás se apaga, para que se vea primero el conjunto y después lo que importa. En NatalidadCompleto, la cámara se acerca a Tierra del Fuego y vuelve, y en las edades queda encendida solo la fila o la barra que nombra la voz, con un acercamiento chico. El foco en las líneas de la OCDE no se eligió.
+2. **Sonido:** los efectos tienen que oírse. Los de NatalidadCompleto quedaban unos 20 dB debajo de la voz y quien vio el video pidió "sumar" efectos que ya estaban. Se suben, y se suma la tecla de máquina cuando se escribe cada título. El nivel lo elige el autor entre tres mezclas del mismo tramo.
+3. **Sin nota sobre el mapa:** la línea a máquina "La natalidad bajó en las 24 jurisdicciones, 2014 a 2024. Con su cifra, las 4 donde más bajó" sale de NatalidadCompleto. El autor entendió que es el "antetítulo" que el comentario vio genérico. La voz lo dice. La fuente debajo del título no se toca (cada cifra con su fuente y año a la vista).
+4. **Formato propio, en los próximos videos:** el comentario dijo que el formato (el mapa que se acerca y se aleja, la cajita amarilla, las mismas letras) se ve en muchos videos hechos con IA, y sugirió partir de esta base hacia formatos distintos. El autor eligió encararlo en los videos que vienen, no en este.
+5. **NatalidadCompleto queda con su voz y su duración:** ninguno de estos cambios pidió leer la voz otra vez.
+
+## Otros datos: pensiones por invalidez y petróleo (13 de diciembre de 2026)
+
+El autor pidió "videos de otros datos: petróleo, discapacidad, etc". Se hicieron dos, con el formato de NatalidadProvincias (mapa gris con degradé, voz de Claudio Antoci a 1,12, "Tango de Manzana" y el Himno), y los demás temas quedan para que los elija. Detalle de cada uno: `src/videos/pensiones-invalidez/ESTADO.md` y `src/videos/petroleo/ESTADO.md`.
+
+1. **Más que un mapa:** sobre los primeros textos, que eran solo el mapa, pidió hacerlos "entretenidos, gancheros". Petróleo empieza por "¿Es la Argentina un país petrolero?" (su parte del mundo y seis años de Vaca Muerta) y pensiones por cuánto crecieron desde 2001. Cada video tiene dos o tres partes, cada una con su pregunta.
+2. **Sin la comparación con una guerra:** pidió comparar las pensiones con las de alguna guerra. Esa comparación es la de una de las partes del debate político y el dato no la sostiene (el Reino Unido de 1922 tenía 21,6 pensiones de guerra cada mil habitantes y la Argentina hoy, 24,7): eligió dejarla afuera.
+3. **Piezas que comparten:** `src/videos/otros-datos/voz.tsx` tiene lo que NatalidadCompleto escribe adentro (la voz comparada palabra por palabra con el texto, `cue()`, el orden de los momentos y el bloque de sonido). `MapaGrisAnimado` y `disposicionGris` suman `alCostado`, para poner los rótulos al costado del mapa cuando arriba no entran: los videos anteriores dan los mismos cuadros.
+4. **Cuadro 15:** las barras de pensiones y los cien cuadrados de petróleo entran con la pregunta, para que la mitad de abajo no quede vacía en la vista previa.

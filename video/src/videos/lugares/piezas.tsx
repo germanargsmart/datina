@@ -179,7 +179,10 @@ export const MapaGrisAnimado: React.FC<{
   // sola pieza (12 cuadros, con la curva de la provincia que se pinta). Sin esto, los límites están desde el comienzo.
   marco?: boolean;
   bordes?: number;
-}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos, pasajero, foco, marco = true, bordes }) => {
+  // cuánto se ven los rótulos con sus líneas, de 0 a 1 (NatalidadCompleto los apaga mientras la cámara se acerca a una
+  // jurisdicción, porque se agrandarían con el mapa)
+  luzRotulos?: number;
+}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos, pasajero, foco, marco = true, bordes, luzRotulos = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const f = enPoses(frame, fps);
@@ -242,7 +245,7 @@ export const MapaGrisAnimado: React.FC<{
       </AbsoluteFill>
       <svg width={W} height={H} style={{ position: "absolute" }}>
         {[...lugares, ...(vivo && lugarPasajero ? [lugarPasajero] : [])].map(({ codigo, punto, x, y, vertical }) => (
-          <g key={codigo} opacity={vivo && codigo === vivo.codigo ? (sale > 0 ? 1 - sale : undefined) : foco ? luz(codigo) : undefined}>
+          <g key={codigo} opacity={(vivo && codigo === vivo.codigo ? 1 - sale : foco ? luz(codigo) : 1) * luzRotulos}>
           <Codo
             desde={punto}
             x={x - 0.008 * W}
@@ -261,7 +264,7 @@ export const MapaGrisAnimado: React.FC<{
         ))}
       </svg>
       {lugares.map(({ codigo, x, y }) => (
-        <div key={codigo} style={foco && codigo !== foco.codigo ? { opacity: apagado } : undefined}>
+        <div key={codigo} style={{ opacity: (foco && codigo !== foco.codigo ? apagado : 1) * luzRotulos }}>
           <Dato L={L} x={x} y={y} nombre={fila(codigo).nombre} cifra={cifra(fila(codigo).valor)} escala={0.9} entrada={entrada(codigo)} />
         </div>
       ))}
