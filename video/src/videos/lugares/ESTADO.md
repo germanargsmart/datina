@@ -95,6 +95,10 @@ abajo a la derecha, también en la maqueta aprobada.
   a la pieza la pregunta al ritmo de la voz, un rótulo pasajero y un foco. Y el segundo: `NatalidadCompleto`
   (`src/videos/natalidad-completo/ESTADO.md`), que la usa sin su marco (`marco`), con el país de una sola pieza que se
   divide en sus 24 (`bordes`) y con `DetalleAnios`, el detalle de dos años que comparten los dos videos.
+- El satélite tiene su primer video desde el 13 de diciembre de 2026: el comienzo de `NatalidadCompleto`
+  (`src/videos/natalidad-completo/ArranqueSatelite.tsx`), que no usa `SateliteAnimado`. La imagen se reproyecta con la
+  proyección del mapa gris al doble del cuadro y la cámara se aleja desde 3,3 veces. En los primeros cuadros la imagen
+  queda unas dos veces más grande que el original (45 px por grado): se ve apenas blanda, y en movimiento no se nota.
 - Que el autor apruebe el movimiento de las dos piezas. La foto con cifras y la Antártida esperan su propia ronda de
   maquetas.
 - Sumar los tres tratamientos a las reglas del motor (`REGLAS.md`). El 12 de diciembre de 2026 no se tocaron porque otra

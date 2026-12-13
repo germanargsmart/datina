@@ -5,6 +5,11 @@ diciembre de 2026, después de ver `NatalidadProvincias`: juntar todo con ese fo
 particular. Primero el país, después las jurisdicciones y dónde bajó más, y al final la OCDE y las edades. El autor
 aprobó el texto de la voz (170 palabras) antes de grabarlo.
 
+El 13 de diciembre de 2026 el autor pidió un comienzo más llamativo que "un mapa gris nomás", sin tocar lo que viene
+después. De tres maquetas (puntos de mil nacimientos que se vacían, un contador que baja año por año y el satélite) eligió
+el satélite. La voz y el final quedaron como estaban: el autor no quiso pasar el final de Natalidad40, porque pedía
+grabar otra vez la voz.
+
 ## Partes
 
 Cada una entra con su palabra de la voz. El momento se busca dentro de su frase, porque "2014", "En" o "bajó" se
@@ -12,7 +17,7 @@ repiten.
 
 | Parte | Desde | Qué muestra |
 |---|---|---|
-| El país | 0 | "¿Cuántos chicos nacen por año?". El mapa gris de una sola pieza y, a su lado, los nacimientos registrados de 2014 y de 2024 (777.012 y 413.135) y la caja con cuánto bajaron |
+| El país | 0 | "¿Cuántos chicos nacen por año?" sobre el satélite de la NASA: la cámara arranca dentro del país y se aleja hasta mostrarlo entero, con "Argentina" se marca su borde en sol, y a su lado, sobre una hoja de papel, los nacimientos registrados de 2014 y de 2024 (777.012 y 413.135) y la caja con cuánto bajaron. Antes del corte la imagen se funde y queda el mapa gris de una sola pieza |
 | Las jurisdicciones | "¿En" (cuadro 429) | El título cambia, el detalle del país se funde, el país se divide en sus 24 con "jurisdicciones" y siguen los momentos de `NatalidadProvincias`: el degradé, Chaco, las cuatro y el detalle de Tierra del Fuego |
 | La OCDE | "En los 38 países" (1327, corte) | "¿Cuánto bajaron los nacimientos en la OCDE?". Dos líneas con el cambio desde 2014, año por año: la Argentina en el marrón del degradé y la OCDE en violeta, cada una con su caja cuando la voz dice la cifra |
 | Las edades | "¿En qué edades" (1598, corte) | Una fila por edad al tener un hijo, con la barra de 2014 (gris) y la de 2024 (marrón) y cuánto bajó en su caja. Los dos grupos con más nacimientos se marcan con un borde de tinta cuando la voz los nombra |
@@ -37,14 +42,26 @@ repiten.
   - un momento no está en su frase, o no está en el orden del texto;
   - las líneas de la OCDE no terminan en las cifras que dice la voz;
   - las filas o el gráfico no entran sobre la zona de abajo.
+- **El satélite del comienzo** (`ArranqueSatelite.tsx`): la imagen `satelite-argentina` de `licencias.ts`, reproyectada
+  con la misma proyección del mapa gris y al doble del cuadro, para que la cámara empiece cerca sin verse borrosa. El
+  mapa gris está debajo todo el tiempo: cuando el satélite se funde, el borde del país cae justo sobre la silueta. El
+  título y el detalle del país van sobre hojas de papel que el satélite se lleva al fundirse. El texto del título queda
+  en el mismo lugar que en las otras partes.
 - **Piezas:** el mapa es `MapaGrisAnimado` sin su marco (`marco={false}`): el video pone el papel, el título de cada
   parte y la firma. Empieza como una sola pieza (`bordes`). El detalle de dos años es `DetalleAnios`, que comparte con
   `NatalidadProvincias`. `Dato` acepta otra caja (la violeta de la OCDE). `NatalidadProvincias` y `LugaresMapaGris`
   dan los mismos cuadros que antes de estos cambios.
+- **Movimiento del satélite:** la cámara es "Alejarse desde dentro de un país (E)", 90 cuadros con las claves medidas
+  (de 3,3 a 1), desde el centro del país. Termina antes de que la voz diga la primera cifra. Las hojas entran como la
+  del título ("Escala al entrar (A, tarjeta)"). El borde del país se dibuja en 14 cuadros, como los límites de
+  `SateliteAnimado`. El fundido dura 14 cuadros con `Easing.inOut(Easing.quad)` y termina 4 cuadros antes del corte. La
+  guía no mide su curva. Si la cámara no terminara antes de "777" o el fundido empezara antes de que la caja del país
+  esté entera, el video no se arma.
 - **Movimiento:** las líneas de la OCDE se dibujan en 24 cuadros con `Easing.inOut(Easing.quad)`, como en
   Natalidad40. El fundido del país dura 15 cuadros con la misma curva, porque la guía no mide la suya. El borde de las
   barras es el "Subrayado a mano (E)": 22 cuadros, lineal como se midió.
-- **Sonido:** es una copia a propósito del de `Natalidad40.tsx` y `NatalidadProvincias.tsx`. Créditos para la
+- **Sonido:** el comienzo suma el "whoosh" de cámara de Natalidad40 (volumen 0,3) mientras la cámara se aleja. El resto
+  es una copia a propósito del de `Natalidad40.tsx` y `NatalidadProvincias.tsx`. Créditos para la
   publicación: `guiones/natalidad-completo-descripcion.md`.
 
 ## Controles del 12 y 13 de diciembre de 2026
@@ -56,8 +73,20 @@ repiten.
 - `npm run lint` sin errores. Exportado a `out/natalidad-completo/natalidad-completo.mp4` (72 s) y masterizado a −14 LUFS
   (`-master.mp4`), sin huecos de silencio. El sonido se midió, pero nadie lo escuchó todavía.
 
+## Controles del 13 de diciembre de 2026 (el satélite)
+
+- Desde el cuadro 426, todos los cuadros de la inspección son iguales, píxel por píxel, a los del video con el mapa gris.
+  Solo cambia el comienzo.
+- Las dos hojas de contacto, mirados además los cuadros 2, 15, 40, 64, 90, 200, 380, 414, 420, 426, 428 y 429: el
+  título, el detalle y el borde del país dentro de la zona segura. Las hojas de papel se pasan un poco del borde
+  izquierdo de la zona, como la del título de `EncabezadoAnimado`.
+- `npm run lint` sin errores. Exportado y masterizado a −14 LUFS, 72,15 s, sin huecos de silencio. El "whoosh" se midió,
+  pero nadie lo escuchó todavía.
+
 ## Pendiente
 
+- Que el autor vea el satélite en movimiento: la cámara, el borde del país y el fundido al mapa gris.
+- Sobre el satélite, la palabra "DATINA" de la firma se lee poco (como en `SateliteAnimado`): el sol sí se ve.
 - Que el autor lo vea. Todo lo nuevo es primera versión:
   - el país como una sola pieza con su detalle;
   - el gráfico de la OCDE;

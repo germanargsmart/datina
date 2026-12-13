@@ -1,7 +1,9 @@
 // Video completo de natalidad, vertical y con voz (pedido del autor del 12 de diciembre de 2026, después de ver
 // NatalidadProvincias: "de lo más general a lo más particular", con el formato del mapa gris y lo que tenían los videos
 // anteriores). Cuatro partes sobre el mismo papel:
-// 1. El país: el mapa gris de una sola pieza y, a su lado, los nacimientos registrados de 2014 y de 2024.
+// 1. El país: sobre el satélite de la NASA, la cámara se aleja desde dentro del país hasta mostrarlo entero y, a su lado,
+//    los nacimientos registrados de 2014 y de 2024 (ArranqueSatelite.tsx, elegido por el autor el 13 de diciembre de
+//    2026). Antes del corte la imagen se funde en el mapa gris de una sola pieza.
 // 2. Las jurisdicciones: el país se divide en sus 24, se pinta con el degradé y siguen los momentos de
 //    NatalidadProvincias (la que menos bajó, las cuatro que más y el detalle de Tierra del Fuego).
 // 3. La OCDE (corte): cuánto bajaron los nacimientos desde 2014 en la Argentina y en los 38 países de la OCDE.
@@ -38,6 +40,7 @@ import { zona } from "../lugares/Bocetos";
 import { fuenteGris, notaTodas } from "../lugares/Maquetas";
 import { Dato, enDegrade, GRIS_MAPA } from "../lugares/mapas";
 import { Bajada, barraQueCrece, clamp, DetalleAnios, EncabezadoAnimado, entradaRotulo, type Fila, MapaGrisAnimado, tramo, useMapaGris } from "../lugares/piezas";
+import { ArranqueSatelite, DURACION_ALEJA, FUNDIDO } from "./ArranqueSatelite";
 
 const VELOCIDAD_CIERRE = 1.5; // como en los videos de 40 segundos
 // La frase final del Himno, como en Natalidad40: entra 3 s antes de que termine la voz y sube cuando termina
@@ -188,6 +191,10 @@ const ORDEN = [
 ];
 if (ORDEN.some((t, i) => i > 0 && t <= ORDEN[i - 1])) throw new Error("Los momentos de la voz no están en el orden del texto: revisar cue()");
 const CORTE_OCDE = C.ocde;
+// El satélite del comienzo: la cámara termina de alejarse antes de que la voz diga la primera cifra, y la imagen se
+// funde después de que la caja del país quedó entera
+const M_PAIS = { titulo: C.tituloPais[0], argentina: C.argentina, fin: C.tituloProvincias[0] };
+if (DURACION_ALEJA > C.pico || C.baja + 34 > M_PAIS.fin - FUNDIDO.antes) throw new Error("El satélite no entra entre la pregunta y el corte a las jurisdicciones");
 const CORTE_EDADES = C.tituloEdades[0];
 
 const himnoDesde = duracionVoz(VOZ.palabras) - Math.round(HIMNO.bajoVoz * FPS);
@@ -216,12 +223,13 @@ const MARCAS_EDAD = [
   { fila: filaDe(GRUPO_FIN.nombre), anio: "fin" as const, desde: C.grupoFin, texto: `más nacimientos en ${datos.anioUlt}` },
 ];
 
-type Efecto = { archivo: "papel" | "lapiz" | "tick-dato"; desde: number; volumen: number };
+type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara"; desde: number; volumen: number };
 const rotulo = (t0: number): Efecto[] => [
   { archivo: "lapiz", desde: t0, volumen: 0.2 }, // el borde de la provincia
   { archivo: "tick-dato", desde: t0 + 16, volumen: 0.35 }, // la caja con la cifra
 ];
 const EFECTOS: Efecto[] = [
+  { archivo: "whoosh-camara", desde: 0, volumen: 0.3 }, // la cámara se aleja sobre el satélite
   { archivo: "papel", desde: C.argentina, volumen: 0.25 },
   { archivo: "tick-dato", desde: C.pico, volumen: 0.35 },
   { archivo: "tick-dato", desde: C.ult, volumen: 0.35 },
@@ -552,6 +560,8 @@ export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Ma
             pasajero={{ codigo: MENOR.codigo, desde: C.menor, hasta: C.dondeMas, aclaracion: "la que menos bajó" }}
             foco={{ codigo: MAYOR.codigo, desde: C.foco, referencia: 0 }}
           />
+          {/* el satélite tapa el mapa gris y se funde encima antes del corte */}
+          {parte === "pais" ? <ArranqueSatelite f={f} m={M_PAIS} rotulos={CUATRO} /> : null}
           <DetallePais f={f} />
           <DetalleMayor f={f} />
         </>
