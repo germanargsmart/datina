@@ -301,7 +301,20 @@ SIPA = [
     "154.1_SIAGO_EERO_C_0_0_15", "154.1_TRA_FUEEGO_C_0_0_12", "154.1_TMANMAN_C_0_0_7",
 ]
 
+# Composición del empleo (12 de diciembre de 2026, pedido del autor: cuánto empleo se creó, cuánto registrado y cuánto no). Dos series de la misma
+# API, cada una en su archivo:
+# - trabajadores registrados según su modalidad ocupacional principal (Secretaría de Trabajo, publicada por la SSPM, dataset 151), total del país
+#   en miles de personas, mensual desde enero de 2012, la serie original (con estacionalidad): el total y sus seis modalidades
+# - puestos de trabajo de la Cuenta de Generación del Ingreso del INDEC (publicada por la SSPM, dataset 324), total del país en miles de puestos,
+#   trimestral desde 2016: el total, los asalariados registrados, los asalariados no registrados y los no asalariados
+TRABAJO_REGISTRADO = ["151.1_TL_ESTADAD_2012_M_20", "151.1_AARIADODAD_2012_M_31", "151.1_AARIADODAD_2012_M_30", "151.1_AARIADODAD_2012_M_45",
+                      "151.1_IPENDIEDAD_2012_M_39", "151.1_IPENDIEDAD_2012_M_41", "151.1_IPENDIEDAD_2012_M_48"]
+CGI_PUESTOS = ["324.1_TOTAL_GENEAJO__29", "324.1_TOTAL_GENEADO__51", "324.1_TOTAL_GENEREG__32", "324.1_TOTAL_GENESAL__34"]
+
 FUENTES = {
+    # Trabajadores registrados por modalidad (Secretaría de Trabajo) y puestos de trabajo registrados y no registrados (INDEC, CGI)
+    "trabajo_registrado_modalidad.csv": API + ",".join(TRABAJO_REGISTRADO),
+    "indec_cgi_puestos.csv": API + ",".join(CGI_PUESTOS),
     # Demanda electrica total y residencial (Secretaria de Energia) y EMAE (INDEC)
     "energia_emae.csv": API + "367.3_DEMANDA_TOTAL__13,367.3_DEMANDA_REIAL__19,143.3_NO_PR_2004_A_21",
     # Empleo privado registrado por provincia

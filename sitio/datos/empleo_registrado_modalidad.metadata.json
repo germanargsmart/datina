@@ -1,0 +1,76 @@
+{
+ "tabla": "empleo_registrado_modalidad.csv",
+ "titulo": "¿Cuánto del trabajo es registrado y cuánto no?",
+ "descripcion": "Puestos de trabajo de asalariados registrados, de asalariados no registrados y de no asalariados en todo el país, 2016 a 2026, y trabajadores registrados por modalidad, 2012 a 2026",
+ "seccion": "Trabajo",
+ "ficha": "https://datina.com.ar/trabajo#f-empleo-composicion",
+ "fuente": "INDEC, Cuenta de Generación del Ingreso e Insumo de Mano de Obra, y Secretaría de Trabajo, Situación y evolución del trabajo registrado, con datos del SIPA. Las dos series las publica la Subsecretaría de Programación Macroeconómica.",
+ "organismos": [
+  "SSPM (Subsecretaría de Programación Macroeconómica)"
+ ],
+ "actualizacion": "Se actualiza cada tres meses.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "enero de 2012 a julio de 2026",
+ "anio_desde": 2012,
+ "anio_hasta": 2026,
+ "filas": 175,
+ "columnas": [
+  {
+   "nombre": "mes",
+   "tipo": "Fecha",
+   "valores": "enero de 2012 a julio de 2026"
+  },
+  {
+   "nombre": "total",
+   "tipo": "Número",
+   "valores": "10.928,5 a 13.413,25"
+  },
+  {
+   "nombre": "asalariados_privados",
+   "tipo": "Número",
+   "valores": "5.768,55 a 6.387,71"
+  },
+  {
+   "nombre": "asalariados_publicos",
+   "tipo": "Número",
+   "valores": "2.543,72 a 3.508,43"
+  },
+  {
+   "nombre": "casas_particulares",
+   "tipo": "Número",
+   "valores": "386,6 a 501,32"
+  },
+  {
+   "nombre": "autonomos",
+   "tipo": "Número",
+   "valores": "377,22 a 430,8"
+  },
+  {
+   "nombre": "monotributo",
+   "tipo": "Número",
+   "valores": "1.314,53 a 2.214,86"
+  },
+  {
+   "nombre": "monotributo_social",
+   "tipo": "Número",
+   "valores": "167,76 a 657,71"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/trabajo_registrado_modalidad.csv",
+   "nombre": "Trabajadores registrados según modalidad ocupacional principal, total del país, mensual (Secretaría de Trabajo, SIPA)",
+   "organismo": "SSPM",
+   "descargado": "2026-12-12",
+   "ultimo_intento": "2026-12-12",
+   "estado": "ok",
+   "url": "https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids="
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuánto del trabajo es registrado y cuánto no? Con datos de INDEC, Cuenta de Generación del Ingreso e Insumo de Mano de Obra, y Secretaría de Trabajo, Situación y evolución del trabajo registrado, con datos del SIPA. Las dos series las publica la Subsecretaría de Programación Macroeconómica. https://datina.com.ar/trabajo#f-empleo-composicion. Consultado el día de la consulta.",
+ "datos_actualizados": "05/12/2026"
+}

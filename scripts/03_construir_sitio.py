@@ -238,7 +238,7 @@ FRECUENCIA = {
     # Educación
     "f-escolarizacion": "anio", "f-abandono": "anio", "f-aprender": "aprender", "f-pisa": "pisa", "f-salario-docente": "trimestre", "f-inversion-educativa": "anio", "f-escuelas-primarias": "anio", "f-escuelas-secundarias": "anio", "f-privadas-aprender": "aprender",
     # Población
-    "f-nacimientos": "anio", "f-poblacion-proy": "anio", "f-chicos-escuela": "anio", "f-piramide": "anio", "f-envejecimiento": "anio", "f-haberes": "trimestre", "f-pensiones-invalidez": "trimestre", "f-auh": "trimestre", "f-desocupacion": "trimestre", "f-informalidad": "trimestre", "f-pobreza-aglomerados": "semestre", "f-desempleo": "trimestre", "f-adolescentes": "anio",
+    "f-nacimientos": "anio", "f-poblacion-proy": "anio", "f-chicos-escuela": "anio", "f-piramide": "anio", "f-envejecimiento": "anio", "f-haberes": "trimestre", "f-pensiones-invalidez": "trimestre", "f-auh": "trimestre", "f-desocupacion": "trimestre", "f-informalidad": "trimestre", "f-empleo-composicion": "trimestre", "f-pobreza-aglomerados": "semestre", "f-desempleo": "trimestre", "f-adolescentes": "anio",
     "f-adolescentes-nse": "anio",
     # Migraciones
     "f-nacidos-otro-pais": "censo", "f-migracion-interna": "censo", "f-migracion-historia": "censo", "f-extranjeros": "anio",
@@ -764,7 +764,7 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              # pueden pasar: el texto de un artículo o una parte del perfil las leen apenas carga la página
              "puestos_provincias", "reservas_bcra", "riesgo_pais", "voto_legisladores_y_provincia", "dengue_provincias", "inflacion_personal",
              "empresas_tamano_sector", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
-             "mortalidad_infantil_causas", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "cobertura_tipo_provincias",
+             "mortalidad_infantil_causas", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
              "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad",
              "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes",
              # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): solo las usan sus fichas
