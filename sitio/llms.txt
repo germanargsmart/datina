@@ -1,6 +1,6 @@
 # Datina
 
-> Estadísticas públicas de la Argentina y de sus 24 jurisdicciones: cada cifra con qué mide, de qué período es, de dónde sale y su tabla para descargar. 306 tablas con licencia Creative Commons Atribución 4.0. Datos actualizados el 05/12/2026.
+> Estadísticas públicas de la Argentina y de sus 24 jurisdicciones: cada cifra con qué mide, de qué período es, de dónde sale y su tabla para descargar. 311 tablas con licencia Creative Commons Atribución 4.0. Datos actualizados el 05/12/2026.
 
 Datina reúne datos de organismos públicos (el INDEC, los ministerios nacionales, el Banco Central y otros) y los compara entre las jurisdicciones. El texto de los artículos y la interpretación de cada ficha vienen escritos en cada página. Los gráficos, las tablas de las fichas y algunas cifras los arma el navegador al cargarla: para leer todos los datos sin ejecutar JavaScript, conviene ir a las tablas. Cada tabla en CSV tiene al lado un archivo .metadata.json con su fuente, su período, sus columnas, su licencia y cómo citarla (por ejemplo, https://datina.com.ar/datos/empleo_provincias.metadata.json).
 
@@ -49,7 +49,7 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 
 ## Cultura y deportes
 
-- [Deportes: ¿Cuántas medallas ganó la Argentina en los Juegos Olímpicos?](https://datina.com.ar/deportes): Cada dato con su fuente, su período y su tabla para descargar.
+- [Deportes: ¿Cuántas medallas olímpicas y Copas del Mundo ganó la Argentina?](https://datina.com.ar/deportes): Cada dato con su fuente, su período y su tabla para descargar.
 
 ## Provincias
 
@@ -458,6 +458,11 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 - [antartida_hielo.csv](https://datina.com.ar/datos/antartida_hielo.csv): ¿Cuánto hielo marino rodea a la Antártida? Extensión del hielo marino en febrero y en septiembre, diferencia con el promedio de 1981 a 2010, en millones de km², 1979 a 2026. Período: 1979 a 2026. Fuente: National Snow and Ice Data Center (NSIDC), Sea Ice Index, versión 4.
 - [antartida_turismo.csv](https://datina.com.ar/datos/antartida_turismo.csv): ¿Cuántas personas visitan la Antártida? Visitantes por temporada de verano con empresas de IAATO, en total y según si desembarcan, 1992-93 a 2025-26. Período: 1993 a 2026. Fuente: IAATO, informes a la Reunión Consultiva del Tratado Antártico, e Instituto Fueguino de Turismo.
 - [antartida_presupuesto.csv](https://datina.com.ar/datos/antartida_presupuesto.csv): ¿Cuánto gasta el Estado en la Antártida? Gasto devengado de la Administración Nacional en programas antárticos, en miles de millones de pesos de 2025, 2000 a 2025. Período: 2000 a 2025. Fuente: Presupuesto Abierto, Secretaría de Hacienda. Deflactor del PBI: INDEC, vía Banco Mundial.
+- [futbol_mundiales.csv](https://datina.com.ar/datos/futbol_mundiales.csv): ¿Hasta dónde llegó la Argentina en cada Mundial? Instancia que alcanzó la Selección argentina en cada Copa del Mundo, 1930 a 2026. Período: 1930 a 2026. Fuente: FIFA, historia de la Copa del Mundo, y base de resultados internacionales de Mart Jürisoo (CC0).
+- [futbol_mundiales_goles.csv](https://datina.com.ar/datos/futbol_mundiales_goles.csv): ¿Hasta dónde llegó la Argentina en cada Mundial? Instancia que alcanzó la Selección argentina en cada Copa del Mundo, 1930 a 2026. Período: 15 de julio de 1930 a 15 de julio de 2026. Fuente: FIFA, historia de la Copa del Mundo, y base de resultados internacionales de Mart Jürisoo (CC0).
+- [futbol_seleccion_partidos.csv](https://datina.com.ar/datos/futbol_seleccion_partidos.csv): ¿Cuántos partidos ganó en los Mundiales? Partidos de la Selección en cada Copa del Mundo, ganados, empatados y perdidos, 1930 a 2026. Período: 20 de julio de 1902 a 17 de noviembre de 2026. Fuente: base de resultados internacionales de Mart Jürisoo (CC0), partidos de la Copa del Mundo.
+- [futbol_mundiales_goleadores.csv](https://datina.com.ar/datos/futbol_mundiales_goleadores.csv): ¿Quiénes hicieron más goles en los Mundiales? Goleadores de la Selección argentina en las Copas del Mundo, de jugada y de penal, 1930 a 2026. Fuente: base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo.
+- [futbol_seleccion_rivales.csv](https://datina.com.ar/datos/futbol_seleccion_rivales.csv): ¿Contra qué rivales ganó y perdió más la Selección? Partidos de la Selección mayor contra los rivales que más enfrentó, ganados, empatados y perdidos, 1902 a 2026. Fuente: base de resultados internacionales de Mart Jürisoo (CC0), todos los partidos de la Selección mayor.
 - [censos_pais.csv](https://datina.com.ar/datos/censos_pais.csv): Tu provincia. Fuente.
 - [censos_provincias.csv](https://datina.com.ar/datos/censos_provincias.csv): Tu provincia. Fuente.
 - [puestos_provincias.csv](https://datina.com.ar/datos/puestos_provincias.csv): Tu provincia. Período: 2014 a 2025. Fuente.

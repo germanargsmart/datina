@@ -9716,6 +9716,97 @@ olim_oros_ult = olim_oros[olim_oros.anio == olim_oros.anio.max()]
 olim_max = olim_verano[olim_verano.medallas == olim_verano.medallas.max()]
 olim_sin = olim_verano[(olim_verano.anio >= 1924) & (olim_verano.medallas == 0)]
 olim_atl_max = olim_verano.loc[olim_verano.atletas.idxmax()]
+# Los deportistas con más medallas olímpicas (pedido del autor del 13 de diciembre de 2026: "los personajes con mayor cantidad de medallas
+# de la historia argentina"). Acá, a diferencia del medallero, una medalla de equipo cuenta para cada integrante, como en la tabla de
+# deportistas de Olympedia. Como en esa tabla, no cuentan los que estaban en el plantel y no jugaron ("(no jugó)"): eran suplentes que
+# muchas veces no recibían medalla (Óscar Ustari tendría dos oros, y Olympedia le cuenta uno). Olympedia nombra a algunas deportistas por
+# su apodo: en la tabla van con el nombre con el que se las conoce (OLIM_NOMBRE). Control: cada medalla individual tiene un solo ganador,
+# y las de equipo, sus integrantes
+OLIM_NOMBRE = {"Lucha Aymar": "Luciana Aymar", "Sole García": "Soledad García", "Maripi Hernández": "María Paz Hernández",
+               "Mechi Margalot": "Mercedes Margalot", "Ceci Rognoni": "Cecilia Rognoni", "Rocío Sánchez": "Rocío Sánchez Moccia"}
+olim_mt_filas = []
+for _om in olim_mv.itertuples():
+    if _om.equipo == "sí":
+        _om_quienes = [q.strip() for q in _om.integrantes.split(" · ")]
+        assert len(_om_quienes) > 1, f"Juegos Olímpicos: la medalla de equipo de {_om.anio} en {_om.prueba} no tiene integrantes"
+    else:
+        assert "·" not in _om.ganador and _om.integrantes == "", f"Juegos Olímpicos: la medalla individual de {_om.anio} en {_om.prueba} tiene varios ganadores"
+        _om_quienes = [_om.ganador]
+    for _om_q in _om_quienes:
+        if not _om_q.endswith("(no jugó)"):
+            olim_mt_filas.append({"deportista": OLIM_NOMBRE.get(_om_q, _om_q), "anio": int(_om.anio), "deporte": _om.deporte, "medalla": _om.medalla})
+olim_mt = pd.DataFrame(olim_mt_filas)
+_om_orden = {"oro": 0, "plata": 1, "bronce": 2}
+olim_mt["_o"] = olim_mt.medalla.map(_om_orden)
+olim_mt = olim_mt.sort_values(["anio", "_o"])
+olim_medallistas = (olim_mt.groupby("deportista")
+                    .agg(medallas=("medalla", "size"), oro=("medalla", lambda m: int((m == "oro").sum())),
+                         plata=("medalla", lambda m: int((m == "plata").sum())), bronce=("medalla", lambda m: int((m == "bronce").sum())),
+                         deportes=("deporte", lambda d: " y ".join(dict.fromkeys(d))), primera=("anio", "min"), ultima=("anio", "max"),
+                         detalle=("anio", lambda a: " · ".join(f"{x} {m}" for x, m in zip(a, olim_mt.loc[a.index, "medalla"]))))
+                    .reset_index())
+olim_medallistas = olim_medallistas[olim_medallistas.medallas >= 2].sort_values(
+    ["medallas", "oro", "plata", "primera", "deportista"], ascending=[False, False, False, True, True]).reset_index(drop=True)
+assert len(OLIM_NOMBRE) == len(set(OLIM_NOMBRE.values())) and set(OLIM_NOMBRE.values()) <= set(olim_medallistas.deportista), \
+    "Juegos Olímpicos: un nombre de OLIM_NOMBRE no está en la tabla de deportistas"
+olim_mt_max = olim_medallistas[olim_medallistas.medallas == olim_medallistas.medallas.max()]
+olim_mt_3 = olim_medallistas[olim_medallistas.medallas >= 3]
+olim_mt_oro = olim_medallistas[olim_medallistas.oro == olim_medallistas.oro.max()]
+olim_mt_dep3 = olim_mt_3.deportes.value_counts()
+
+# La Selección argentina de fútbol y los Mundiales (sección Deportes, segundo PR de docs/roadmap/DEPORTES.md): los partidos y los goles
+# en Mundiales que arma scripts/futbol_seleccion.py (base CC0 de M. Jürisoo) y la instancia de cada Mundial, escrita a mano con la FIFA.
+# Un partido definido por penales es un empate, como lo cuenta la FIFA, y la definición va aparte
+fut_partidos = pd.read_csv(RAIZ / "datos" / "manual" / "futbol_seleccion_partidos.csv", keep_default_na=False)
+fut_goles = pd.read_csv(RAIZ / "datos" / "manual" / "futbol_mundiales_goles.csv", keep_default_na=False)
+fut_ediciones = pd.read_csv(RAIZ / "datos" / "manual" / "futbol_mundiales.csv", keep_default_na=False)
+FUT_INSTANCIA = {"campeon": ("Campeón", 7), "final": ("Subcampeón", 6), "semifinal": ("Semifinal", 5), "cuartos": ("Cuartos de final", 4),
+                 "segunda_fase": ("Segunda fase", 3), "octavos": ("Octavos de final", 2), "primera_fase": ("Primera fase", 1),
+                 "no_clasifico": ("No clasificó", 0), "no_participo": ("No participó", 0)}
+assert set(fut_ediciones.instancia) <= set(FUT_INSTANCIA), "Mundiales: una instancia de futbol_mundiales.csv no está en FUT_INSTANCIA"
+fut_m = fut_partidos[fut_partidos.torneo == "Copa del Mundo"]
+fut_por_ed = fut_m.groupby("anio").agg(partidos=("resultado", "size"), ganados=("resultado", lambda r: int((r == "ganó").sum())),
+                                       empatados=("resultado", lambda r: int((r == "empató").sum())),
+                                       perdidos=("resultado", lambda r: int((r == "perdió").sum())),
+                                       goles_favor=("goles_argentina", "sum"), goles_contra=("goles_rival", "sum"),
+                                       penales_ganados=("penales", lambda p: int((p == "ganó").sum())),
+                                       penales_perdidos=("penales", lambda p: int((p == "perdió").sum()))).reset_index()
+# el goleador argentino de cada Mundial (puede haber empate: van todos, separados por " · "), sin los goles en contra de los rivales
+fut_gj = fut_goles[fut_goles.en_contra == "no"]
+_fg = fut_gj.groupby(["anio", "goleador"]).size().reset_index(name="g")
+_fg = _fg[_fg.g == _fg.groupby("anio").g.transform("max")]
+fut_por_ed = fut_por_ed.merge(_fg.groupby("anio").agg(goleador=("goleador", lambda n: " · ".join(sorted(n))), goles_goleador=("g", "first")).reset_index(),
+                              on="anio", how="left")
+futbol_mundiales = fut_ediciones.merge(fut_por_ed, on="anio", how="left")
+futbol_mundiales.insert(3, "instancia_texto", futbol_mundiales.instancia.map(lambda i: FUT_INSTANCIA[i][0]))
+futbol_mundiales.insert(4, "nivel", futbol_mundiales.instancia.map(lambda i: FUT_INSTANCIA[i][1]))
+for _fc in ("partidos", "ganados", "empatados", "perdidos", "goles_favor", "goles_contra", "penales_ganados", "penales_perdidos", "goles_goleador"):
+    futbol_mundiales[_fc] = futbol_mundiales[_fc].fillna(0).astype(int)
+futbol_mundiales["goleador"] = futbol_mundiales.goleador.fillna("")
+assert (futbol_mundiales.partidos > 0).equals(futbol_mundiales.participo == "sí"), "Mundiales: un Mundial jugado sin partidos o al revés"
+assert futbol_mundiales.partidos.sum() == len(fut_m) and futbol_mundiales.goles_favor.sum() == len(fut_goles), "Mundiales: las tablas no dan lo mismo"
+# los goleadores de la Argentina en todos los Mundiales
+futbol_mundiales_goleadores = (fut_gj.groupby("goleador")
+                               .agg(goles=("anio", "size"), de_penal=("penal", lambda p: int((p == "sí").sum())),
+                                    mundiales=("anio", "nunique"), ediciones=("anio", lambda a: " · ".join(str(x) for x in sorted(set(a)))),
+                                    primero=("anio", "min"), ultimo=("anio", "max")).reset_index())
+futbol_mundiales_goleadores["de_jugada"] = futbol_mundiales_goleadores.goles - futbol_mundiales_goleadores.de_penal
+futbol_mundiales_goleadores = futbol_mundiales_goleadores.sort_values(["goles", "primero", "goleador"], ascending=[False, True, True]).reset_index(drop=True)
+# los rivales de la Selección en todos sus partidos, desde el primero, en 1902
+futbol_seleccion_rivales = (fut_partidos.groupby("rival")
+                            .agg(partidos=("resultado", "size"), ganados=("resultado", lambda r: int((r == "ganó").sum())),
+                                 empatados=("resultado", lambda r: int((r == "empató").sum())), perdidos=("resultado", lambda r: int((r == "perdió").sum())),
+                                 goles_favor=("goles_argentina", "sum"), goles_contra=("goles_rival", "sum"),
+                                 primero=("anio", "min"), ultimo=("anio", "max")).reset_index())
+futbol_seleccion_rivales = futbol_seleccion_rivales.sort_values(["partidos", "rival"], ascending=[False, True]).reset_index(drop=True)
+fut_tit = futbol_mundiales[futbol_mundiales.instancia == "campeon"]
+fut_fin = futbol_mundiales[futbol_mundiales.instancia == "final"]
+fut_jug = futbol_mundiales[futbol_mundiales.participo == "sí"]
+fut_ult = fut_jug.iloc[-1]
+fut_gol = futbol_mundiales_goleadores
+fut_riv1 = futbol_seleccion_rivales.iloc[0]
+fut_bra = futbol_seleccion_rivales[futbol_seleccion_rivales.rival == "Brasil"].iloc[0]
+fut_sel_ult = fut_partidos.iloc[-1]
 
 
 tablas = {
@@ -9841,6 +9932,12 @@ tablas = {
     "olimpicos_ediciones": olim_ediciones,
     "olimpicos_medallas": olim_medallas,
     "olimpicos_deportes": olim_deportes,
+    "olimpicos_medallistas": olim_medallistas,
+    "futbol_mundiales": futbol_mundiales,
+    "futbol_mundiales_goleadores": futbol_mundiales_goleadores,
+    "futbol_mundiales_goles": fut_goles,
+    "futbol_seleccion_rivales": futbol_seleccion_rivales,
+    "futbol_seleccion_partidos": fut_partidos,
     "transito_provincias": transito_provincias,
     "transito_pais": transito_pais,
     "madres_adolescentes_nse": nse_ado,
@@ -10156,6 +10253,35 @@ resumen = {
         "olim_inv_ult_sede": olim_invierno.sort_values("anio").sede.iloc[-1],
         "olim_atl_max_anio": int(olim_atl_max.anio), "olim_atl_max_sede": olim_atl_max.sede, "olim_atl_max": int(olim_atl_max.atletas),
         "olim_pct_mujeres_ult": r1(olim_ult.mujeres / olim_ult.atletas * 100),
+        # los deportistas con más medallas (una medalla de equipo cuenta para cada integrante)
+        "olim_mt_max": int(olim_mt_max.medallas.iloc[0]), "olim_mt_max_quienes": list(olim_mt_max.deportista),
+        "olim_mt_max_deportes": list(olim_mt_max.deportes), "olim_mt_max_oro": [int(x) for x in olim_mt_max.oro],
+        "olim_mt_max_plata": [int(x) for x in olim_mt_max.plata], "olim_mt_max_bronce": [int(x) for x in olim_mt_max.bronce],
+        "olim_mt_3": int(len(olim_mt_3)), "olim_mt_3_dep": olim_mt_dep3.index[0], "olim_mt_3_dep_n": int(olim_mt_dep3.iloc[0]),
+        "olim_mt_2": int(len(olim_medallistas)), "olim_mt_oro_max": int(olim_mt_oro.oro.iloc[0]), "olim_mt_oro_quienes": list(olim_mt_oro.deportista),
+        "olim_mt_oro_deportes": list(olim_mt_oro.deportes), "olim_mt_oro_detalle": list(olim_mt_oro.detalle),
+        # la Selección en los Mundiales
+        "fut_mund_ini": int(futbol_mundiales.anio.min()), "fut_mund_ult": int(fut_ult.anio), "fut_mund_ult_sede": fut_ult.sede,
+        "fut_mund_ult_instancia": fut_ult.instancia_texto, "fut_mundiales": int(len(futbol_mundiales)), "fut_jugados": int(len(fut_jug)),
+        "fut_titulos": [int(a) for a in fut_tit.anio], "fut_finales_perdidas": [int(a) for a in fut_fin.anio],
+        "fut_no_participo": [int(a) for a in futbol_mundiales[futbol_mundiales.instancia == "no_participo"].anio],
+        "fut_no_clasifico": [int(a) for a in futbol_mundiales[futbol_mundiales.instancia == "no_clasifico"].anio],
+        "fut_semis_perdidas": int((futbol_mundiales.instancia == "semifinal").sum()),
+        "fut_pj": int(fut_jug.partidos.sum()), "fut_g": int(fut_jug.ganados.sum()), "fut_e": int(fut_jug.empatados.sum()),
+        "fut_p": int(fut_jug.perdidos.sum()), "fut_gf": int(fut_jug.goles_favor.sum()), "fut_gc": int(fut_jug.goles_contra.sum()),
+        "fut_pen_g": int(fut_jug.penales_ganados.sum()), "fut_pen_p": int(fut_jug.penales_perdidos.sum()),
+        "fut_ult_pj": int(fut_ult.partidos), "fut_ult_g": int(fut_ult.ganados), "fut_ult_e": int(fut_ult.empatados), "fut_ult_p": int(fut_ult.perdidos),
+        "fut_gol_1": fut_gol.goleador.iloc[0], "fut_gol_1_n": int(fut_gol.goles.iloc[0]), "fut_gol_1_mund": int(fut_gol.mundiales.iloc[0]),
+        "fut_gol_1_ult": int(fut_gol.ultimo.iloc[0]), "fut_gol_1_ult_n": int(((fut_gj.goleador == fut_gol.goleador.iloc[0]) & (fut_gj.anio == fut_gol.ultimo.iloc[0])).sum()),
+        "fut_gol_2": fut_gol.goleador.iloc[1], "fut_gol_2_n": int(fut_gol.goles.iloc[1]),
+        "fut_goleadores": int(len(fut_gol)), "fut_goles_en_contra": int((fut_goles.en_contra == "sí").sum()),
+        # todos los partidos de la Selección
+        "fut_sel_ini": int(fut_partidos.anio.min()), "fut_sel_ult_anio": int(fut_sel_ult.anio), "fut_sel_ult_fecha": fut_sel_ult.fecha,
+        "fut_sel_pj": int(len(fut_partidos)), "fut_sel_g": int((fut_partidos.resultado == "ganó").sum()),
+        "fut_sel_e": int((fut_partidos.resultado == "empató").sum()), "fut_sel_p": int((fut_partidos.resultado == "perdió").sum()),
+        "fut_rivales": int(len(futbol_seleccion_rivales)), "fut_riv_1": fut_riv1.rival, "fut_riv_1_pj": int(fut_riv1.partidos),
+        "fut_riv_1_g": int(fut_riv1.ganados), "fut_riv_1_e": int(fut_riv1.empatados), "fut_riv_1_p": int(fut_riv1.perdidos),
+        "fut_bra_pj": int(fut_bra.partidos), "fut_bra_g": int(fut_bra.ganados), "fut_bra_e": int(fut_bra.empatados), "fut_bra_p": int(fut_bra.perdidos),
     },
     "turismo": {
         "anio": int(receptivo.anio.max()), "turistas": int(receptivo.turistas.iloc[-1]), "anio_ini": int(receptivo.anio.min()),

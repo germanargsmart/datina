@@ -218,10 +218,12 @@ FRASE_FRECUENCIA = {
     "ultimo": "Es el último dato que publicó la fuente.",
     "a_mano": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
     "juegos": "Se actualiza después de cada edición de los Juegos Olímpicos.",
+    "mundial": "Se actualiza después de cada Copa del Mundo.",
 }
 FRECUENCIA = {
     # Deportes
-    "f-olimpicos-medallas": "juegos", "f-olimpicos-deportes": "juegos", "f-olimpicos-atletas": "juegos",
+    "f-olimpicos-medallas": "juegos", "f-olimpicos-deportes": "juegos", "f-olimpicos-atletas": "juegos", "f-olimpicos-medallistas": "juegos",
+    "f-mundiales-instancia": "mundial", "f-mundiales-partidos": "mundial", "f-mundiales-goleadores": "mundial", "f-seleccion-rivales": "a_mano",
     # Trabajo
     "f-empleo": "mes", "f-salarios": "trimestre", "f-rotacion": "trimestre", "f-exportaciones": "semestre",
     # Sector externo
@@ -778,7 +780,10 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes",
              # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): solo las usan sus fichas
              "causas_muerte_ranking", "causas_muerte_serie", "causas_muerte_edades", "causas_poco_precisas_provincias", "causas_poco_precisas_pais",
-             "defunciones_1914", "mortalidad_historica"]
+             "defunciones_1914", "mortalidad_historica",
+             # Deportes (13 de diciembre de 2026): los deportistas con más medallas y las tablas de la Selección, que solo usan sus fichas
+             "olimpicos_medallistas", "futbol_mundiales", "futbol_mundiales_goleadores", "futbol_mundiales_goles", "futbol_seleccion_rivales",
+             "futbol_seleccion_partidos"]
 D = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))
 D["diferidas"] = {}
 for nombre in DIFERIDAS:
@@ -937,7 +942,7 @@ TABLAS_SIN_LICENCIA_DATINA = {
     # fuera de la API, los Dataset y llms.txt
     **{t: ("Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. "
            "Lo que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.olympedia.org/countries/ARG")
-       for t in ("olimpicos_ediciones", "olimpicos_medallas", "olimpicos_deportes")},
+       for t in ("olimpicos_ediciones", "olimpicos_medallas", "olimpicos_deportes", "olimpicos_medallistas")},
     "mortalidad_historica": ("Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller "
                              "(Notas de Población, CELADE), citadas como extracto con su obra y su página", "https://www.redalyc.org/pdf/3238/323835583005.pdf"),
 }
