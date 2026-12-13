@@ -315,3 +315,35 @@ Es solo documentación: revisá el diff. Un commit. Resumen breve de los archivo
 - Que la inspección marque sola lo que cae en zona prohibida, comparando cajas de elementos con nombre.
 - `@remotion/captions` ya está en `node_modules` (llegó con otro paquete). Si se usa, instalarlo en 4.0.549.
 - Probar `@remotion/effects` contra el SVG en tiempo de exportación antes de decidir el punto 3 del prompt A.
+
+## 7. El prompt original de una sola pasada, comparado con lo hecho (13 de diciembre de 2026)
+
+El autor volvió a pasar el prompt original del motor v2 (cinco bloques en una sola pasada, el que se partió en A a D). Se comparó con el código del commit ed43e79f, sin cambiar nada. Lo que falta queda para cuando el autor pase todos los prompts juntos, después de publicar el video. El que se publica es el último que se editó: "natalidad completo" (decisión del autor del 13 de diciembre de 2026), no Natalidad40.
+
+**Hecho con otro nombre:**
+- **Formato:** `formato.ts` (`fmtNumero`, `fmtPorcentaje`, `fmtVariacion`) es `textos.ts` (`n0`, `n1`, `pct`, `variacion`).
+- **Hervido:** `boil.ts` (`pasoArtesanal`) es `hervido` y `enPoses` de `reloj.ts`. La textura que hierve está en `papel.tsx` y los trazos en `trazos.tsx`.
+- **Zonas:** `zonas.ts` es `zonas.tsx`.
+- **Hoja de contacto:** `.inspeccion/` es `out/inspeccion/`.
+- **Licencias:** `licenciaId` (un texto) es un registro con tipos en `licencias.ts`.
+
+**Hecho:**
+- `CamaraEditorial`, `RecorteArchivo` y `GuiaZonasSeguras`.
+- La cadena de la voz (pasaaltos, compresor y −14 LUFS) y los efectos `whoosh-camara` y `tick-dato`.
+- `npm run inspeccionar`.
+- En Natalidad40: las cifras con coma, el contador de la portada con su tick y el zoom a Tierra del Fuego.
+
+**Cambió por una decisión del autor:**
+- **Sin música:** la reemplazó la música libre (`--con-pulso` no se hizo).
+- **Subtítulos:** van apagados de entrada.
+- **Whisper:** la voz es de ElevenLabs con sus propios tiempos.
+- **Las madres menores de 20 (69,9% y 41,1%):** pasaron a las barras por edad.
+- **La OCDE:** va con líneas, no con barras.
+- **Las reglas:** `07-datina.md` ya no las tiene: están en `../REGLAS.md`.
+
+**Pendiente:**
+- **Lienzo continuo:** `DesplazamientoLienzo` no existe como pieza. Las transiciones de Natalidad40 (viaje, zoom y papel partido) están dentro del video.
+- **Piezas sin usar:** `TexturaPapelViva` y `TrazoMarcador` solo los usa la prueba de piezas, y `RecorteArchivo` no lo usa ningún video de natalidad.
+- **Zonas:** las medidas que eligió el autor (250, 480, 100 y 170) no están en `zonas.tsx`, y `zonaSegura` sigue apagada en Natalidad40.
+- **Natalidad40:** el cuadro 15 tiene la mitad de abajo vacía y el sello repite la cifra del titular en las escenas 2 y 4.
+- **La hoja de contacto "100% limpia"** que pedía el bloque 5 no se alcanzó por esos tres puntos.
