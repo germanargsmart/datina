@@ -47,6 +47,9 @@ otras proporciones en el satélite. `Maquetas.tsx` (carpeta "Lugares" del Studio
   el centro visual de su provincia (el punto de adentro más lejos de sus bordes, no el centroide, que en Salta cae junto
   a Jujuy), las provincias con dato llevan su borde en tinta, y si la línea de un rótulo pasaría por otra provincia
   marcada, sale primero hacia el norte (Jujuy).
+- **Elección del autor (mismo día):** el mapa gris G (degradé continuo) y el satélite C (sin cuadro), con el rótulo de
+  Tierra del Fuego debajo de las Malvinas. Lo demás de `Maquetas.tsx` queda como referencia. Decisión en `BITACORA.md`,
+  "Videos con lugares".
 - Las listas paran en cuatro y no en cinco porque Mendoza y Buenos Aires empatan (`primeras()` no corta un empate).
 
 ## Pendiente
@@ -61,7 +64,8 @@ otras proporciones en el satélite. `Maquetas.tsx` (carpeta "Lugares" del Studio
   una provincia. `FondoSatelital` todavía no está pensado para movimientos de cámara.
 - **Peso:** las 16 imágenes suman unos 17 MB en el repositorio.
 
-- Que el autor apruebe o cambie cada tratamiento. Recién después se hacen piezas animadas reutilizables.
+- Pasar el mapa gris G y el satélite C a piezas animadas reutilizables. La foto con cifras y la Antártida esperan su
+  propia ronda de maquetas.
 - Sumar los tres tratamientos a las reglas del motor (`REGLAS.md`). El 12 de diciembre de 2026 no se tocaron porque otra
   sesión las estaba cambiando (motor v3). Sumar también la NASA a los bancos de
   `estilo/06-imagenes.md`: solo lo hecho por la NASA, que según su página de uso de imágenes en general no tiene
