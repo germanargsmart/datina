@@ -24,10 +24,136 @@ const CAP_P = [
   {id:"a-viviendas-alquiler", g:"capital", cap:true, veces:true, lab:"Hacinamiento crítico", det:"% de los hogares con más de tres personas por cuarto, Censo 2022",
     d:T.capitales, k:"hacinamiento", pais:VV.pct_hacinamiento, f:pct},
 ];
-const PERFIL = [...INDP, ...CAP_P];
+// los textos del perfil (etapa 5 del inglés, 10 de diciembre de 2026): en inglés, scripts/en/partes/provincia.js los reemplaza con las mismas
+// claves (EN.textos), apenas corre esta línea y antes de que se use ninguno (textosDe). Los temas y la capital quedan escritos arriba en
+// castellano, porque 03 los lee de este archivo: el inglés los cambia por su clave (grupo y cap). Lo que llega en castellano en los datos
+// (los indicadores de "Cómo cambió su puesto" y de los censos y el nivel de los hospitales) pasa por dato(): en inglés, "valores" de textos.json
+const TP = textosDe("provincia", {
+  grupo: (g, t) => t,
+  cap: c => [c.lab, c.det],
+  dato: s => s,
+  nom: c => NOMBRES[c],
+  orden: (a, b) => NOMBRES[a].localeCompare(NOMBRES[b], "es"),
+  tabla: t => `Tabla: ${t}`,
+  pais: v => ` País: ${v}.`,
+  // las tarjetas del perfil
+  invita: "Elegí una provincia",
+  posicion: (puesto, pais, vz, ocde) => `${puesto}.${pais == null ? "" : ` País: ${pais}.`}${vz ? ` Es ${vz}.` : ""}${ocde == null ? "" : ` Promedio de la OCDE: ${ocde}.`}`,
+  capitales: (orden, n) => puestoTxt(orden, n, "capitales"),
+  veces: (v, pais, debajo) => vecesPais(v, pais, debajo),
+  sinTotal: "Sin total nacional comparable",
+  sinDatoProv: n => `Sin dato para ${n}: la cifra es la del total del país.`,
+  totalPais: "Total del país",
+  capital: (cap, esCaba) => !cap ? "La capital" : esCaba ? "CABA, entre las capitales" : `Su capital, ${cap}`,
+  titulo: n => n ? `${n} en números` : "¿Cómo se compara tu provincia con el país?",
+  pestana: n => `${n} en números | Datina`,
+  // Dónde se destaca
+  destaca: "Dónde se destaca",
+  destacaSub: n => `Los indicadores del perfil en los que ${n} tiene una de las tres cifras más altas o más bajas de las 24 jurisdicciones. Que una cifra sea alta o baja no dice si es buena o mala.`,
+  destacaNada: n => `En los indicadores del perfil, ${n} no tiene ninguna de las tres cifras más altas ni de las tres más bajas de las 24 jurisdicciones.`,
+  // Comparar con otra provincia
+  compara: "Comparar con otra provincia",
+  comparaCon: n => `Comparar ${n} con`,
+  elegiJur: "Elegí una jurisdicción",
+  sinDato: "Sin dato",
+  dos: (a, b) => `${a} y ${b}`,
+  conPais: t => `${t}, con el total del país`,
+  indicador: "Indicador",
+  paisCol: "País",
+  comparaNota: "Los mismos indicadores del perfil, con su período. Que una cifra sea más alta no dice si es mejor o peor.",
+  // Cómo cambió su puesto
+  puestos: "Cómo cambió su puesto",
+  puestosSub: n => `El lugar de ${n} entre las 24 jurisdicciones, cada dos años. Arriba, el mejor puesto (en mortalidad o robos, la cifra más baja): ` +
+    `verde si mejoró y rojo si empeoró. El puesto compara con las otras jurisdicciones: la cifra de ${n} puede mejorar aunque el puesto empeore.`,
+  puestoAnio: (anio, p) => `${anio}: puesto ${p}`,
+  ordinal: p => `${p}.º`,
+  cambio: (dif, neutro) => !dif ? "Mismo puesto" : `${neutro ? "Cambió" : dif > 0 ? "Mejoró" : "Empeoró"} ${Math.abs(dif)} ${Math.abs(dif) === 1 ? "puesto" : "puestos"}`,
+  porAnio: s => `Puesto por año: ${s.map(r => `${r.anio}, ${r.puesto}`).join(". ")}.`,
+  deA: (ini, fin, num) => `En ${ini.anio}, puesto ${ini.puesto} (${num(ini.valor)}). En ${fin.anio}, puesto ${fin.puesto} (${num(fin.valor)}).`,
+  puestosNota: "Más recursos propios cuenta como mejora: es menos dependencia de los fondos nacionales. El gasto en personal va en gris porque " +
+    "más gasto no es por sí solo mejor ni peor, y su puesto 1 es la cifra más alta.",
+  // los censos 2010 y 2022
+  censos: "Cómo cambió entre los censos 2010 y 2022",
+  censosSub: (n, pv, pvPais) => `Entre los censos de 2010 y 2022, la población de ${n} ${pv >= 0 ? "creció" : "bajó"} ${pct(Math.abs(pv))}, ` +
+    `y la del país, ${pct(pvPais)}. Estos son los tres indicadores del censo que más cambiaron, en puntos. Que un número suba o baje no dice por ` +
+    `sí solo si es mejor o peor.`,
+  puntos: v => `${v > 0 ? "+" : v < 0 ? "−" : ""}${n1(Math.abs(v))} puntos`,
+  censoDeA: (r, p) => `De ${pct(r.valor_2010)} en 2010 a ${pct(r.valor_2022)} en 2022.${p ? ` País: de ${pct(p.valor_2010)} a ${pct(p.valor_2022)}.` : ""}`,
+  censosTabla: n => `${n} en los censos 2010 y 2022`,
+  cambioCol: "Cambio",
+  censosNota: "Cuadros del INDEC de los censos 2010 y 2022. El de 2010 fue un censo de hecho (contó a las personas donde estaban esa noche) y " +
+    "el de 2022, de derecho (donde viven). En 2022 la computadora incluye notebook y tableta, así que su suba puede ser en parte por la pregunta.",
+  // Escuelas y hospitales: las categorías (singular y plural), el mes de cada fuente y cada frase
+  cat: {est: ["estatal", "estatales"], priv: ["privada", "privadas"], soc: ["de gestión social o cooperativa", "de gestión social o cooperativa"],
+    prov: ["provincial", "provinciales"], mun: ["municipal", "municipales"], nac: ["nacional", "nacionales"], univ: ["universitario", "universitarios"],
+    mixta: ["mixto", "mixtos"]},
+  mes: (m, a) => `${MESES[m - 1]} de ${a}`,
+  pl: (n, uno, varios) => `${n0(n)} ${n === 1 ? uno : varios}`,
+  lista: partes => partes.length < 2 ? partes.join("") : partes.slice(0, -1).join(", ") + " " + yE(partes[partes.length - 1]),
+  estSub: (n, fp, fr) => `Las escuelas primarias y secundarias y los hospitales públicos con internación de ${n}, sobre el mapa del ` +
+    `Instituto Geográfico Nacional. Escuelas del padrón oficial${fp ? ` de ${fp}` : ""} y hospitales del registro federal de salud${fr ? ` de ${fr}` : ""}.`,
+  hospital: (cat, niv, det) => `Hospital ${cat} con internación, ${niv === "ESCIG" ? "general" : niv === "ESCIESM" ? "especializado en salud mental" : "especializado"}` +
+    `${det ? `: ${det.charAt(0).toLowerCase() + det.slice(1)}` : ""}`,
+  escuela: (cat, p, s, tec, rural) => `Escuela ${cat}, ${TP.lista([p ? "primaria" : "", tec ? "secundaria técnica" : s ? "secundaria" : ""].filter(Boolean))}${rural ? ", rural" : ""}`,
+  notaPunto: (r, dep, fuera) => {
+    const la = r.t === "e" ? "la" : "lo";
+    if (r.u === "c") return `Sin ubicación confirmada: la fuente ${la} pone lejos de su departamento y ninguna fuente oficial confirma dónde está. No se dibuja en el mapa.`;
+    if (r.u === "n") return "La fuente no da su ubicación. No se dibuja en el mapa.";
+    const partes = [];
+    if (r.cor === "p") partes.push(`Ubicación corregida por Datina: la fuente ${la} ponía lejos de su departamento, y se usó ${r.u === "m" ? "su domicilio" : "el centro de su localidad"} según Georef (IGN).`);
+    else if (r.u === "m") partes.push("Ubicación tomada de su domicilio con Georef (IGN): la fuente daba solo el centro de su localidad.");
+    else if (r.u === "a") partes.push("Ubicación aproximada: la fuente da el centro de su localidad, no el edificio.");
+    if (r.cor === "d") partes.push(`Departamento corregido por Datina: la fuente ${la} anota en otro, pero el lugar está en ${dep} según Georef (IGN).`);
+    if (r.fk) partes.push(`El punto de la fuente cae a ${TP.pl(r.fk, "km", "km")} del departamento en que ${la} anota.`);
+    if (fuera) partes.push("Queda fuera del mapa de departamentos del sitio.");
+    return partes.join(" ");
+  },
+  sinMapa: "No se pudo cargar el mapa. El buscador y la tabla por departamento tienen los mismos datos.",
+  noCargo: n => `No se pudieron cargar las escuelas y los hospitales de ${n}.`,
+  reintentar: "Volver a intentar",
+  sinPunto: n => `${TP.pl(n, "sin punto en el mapa", "sin punto en el mapa")}: ${n === 1 ? "está" : "están"} en el buscador`,
+  nivel: n => n === "p" ? " con primaria" : n === "s" ? " con secundaria" : " primarias y secundarias",
+  ningunoEst: (n, esE, nivel) => `${n} no tiene ${esE ? "escuelas" + nivel : "hospitales públicos con internación"} en estas fuentes.`,
+  leadE: (n, total, nivel, cats, rurales, top) => `${n} tiene ${TP.pl(total, "escuela", "escuelas")}${total === 1 ? nivel.replace("primarias y secundarias", "primaria o secundaria") : nivel} de educación común: ` +
+    TP.lista(cats.map(([k, v]) => TP.pl(v, ...TP.cat[k]))) + `. El ${pct(rurales / total * 100)} ${rurales === 1 && total === 1 ? "es rural" : "son rurales"}.` +
+    (top ? ` El departamento con más es ${top[0]}, con ${n0(top[1])}.` : ""),
+  leadH: (n, total, cats, ti, deps, sinH) => `${n} tiene ${TP.pl(total, "hospital público", "hospitales públicos")} con internación: ` +
+    TP.lista(cats.map(([k, v]) => TP.pl(v, ...TP.cat[k]))) + `. ` +
+    `${!ti ? "Ninguno tiene" : ti === total ? (ti === 1 ? "Tiene" : "Todos tienen") : TP.pl(ti, "tiene", "tienen")} terapia intensiva. ` +
+    (deps > 1 ? (sinH ? `En ${n0(sinH)} de sus ${n0(deps)} departamentos no hay ninguno.` : "Todos sus departamentos tienen al menos uno.") : ""),
+  colsE: ["Escuelas", "Con primaria", "Con secundaria", "Privadas", "Rurales"],
+  colsH: ["Hospitales", "Provinciales", "Municipales", "Otros públicos", "Con terapia intensiva"],
+  departamento: "Departamento",
+  estTabla: (n, esE, nivel) => `${esE ? "Escuelas" + nivel : "Hospitales públicos con internación"} de ${n}, por departamento`,
+  estNota: (n, padron, refes, aprox, corr, sinConf) => `Escuelas: las localizaciones de educación común con primaria o secundaria del Padrón Oficial de Establecimientos Educativos ` +
+    `(Ministerio de Capital Humano${padron ? `, ${padron}` : ""}), con su ubicación del Mapa Educativo Nacional. Un mismo edificio puede ` +
+    `tener dos y una puede dar los dos niveles. Hospitales: los establecimientos públicos con internación del Registro Federal de Establecimientos de Salud ` +
+    `(Ministerio de Salud${refes ? `, ${refes}` : ""}), sin las residencias para personas mayores. En ${n}, ` +
+    `${TP.pl(aprox, "escuela tiene", "escuelas tienen")} ubicación aproximada (el centro de su localidad)` +
+    (corr.length ? `, Datina corrigió a mano ${TP.lista(corr.map(([k, v]) => k === "p" ? TP.pl(v, "ubicación", "ubicaciones") : TP.pl(v, "departamento", "departamentos")))} con Georef (IGN)` : "") +
+    (sinConf ? ` y ${sinConf === 1 ? "una no se dibuja" : `${n0(sinConf)} no se dibujan`} porque ninguna fuente oficial confirma dónde ${sinConf === 1 ? "está" : "están"}` : "") +
+    `. Mapa de fondo: Instituto Geográfico Nacional. Imagen satelital: Esri, Maxar y Earthstar Geographics. `,
+  descargar: n => `Descargar la tabla de ${n} (CSV)`,
+  mapaNombre: (n, cuantos, esE) => `Mapa de ${n} con ${n0(cuantos)} ${esE ? "escuelas" : "hospitales públicos"}. Con el teclado, las flechas lo mueven y las teclas más y menos ` +
+    "lo acercan y lo alejan. La misma información está en el buscador y en la tabla por departamento.",
+  coinciden: n => n ? `${TP.pl(n, "coincide", "coinciden")}${n > 15 ? ": las primeras 15" : ""}` : "Ninguna escuela ni hospital coincide.",
+  departamentoDe: d => `Departamento ${d}.`,
+  cerrar: "Cerrar",
+  // los créditos del mapa (Leaflet)
+  ign: "Instituto Geográfico Nacional",
+  imagen: "Imagen: Esri, Maxar, Earthstar Geographics",
+  // el pie: el CSV del perfil y la cita
+  csvCols: ["tema", "indicador", "detalle", "valor", "pais", "puesto", "de", "ficha"],
+  descargado: "Perfil descargado",
+  cita: (n, url, hoy) => `Datina (${hoy.getFullYear()}). ${n} en números. ${url}. Consultado el ${hoy.getDate()} de ${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`,
+  citaOk: "Cita copiada",
+  citaMal: "No se pudo copiar",
+  citar: "Copiar cita",
+});
+const PERFIL = [...INDP, ...CAP_P.map(c => { const [lab, det] = TP.cap(c); return {...c, lab, det}; })];
 const grilla = document.getElementById("prov-grid") || document.createElement("div");
 grilla.innerHTML = PERFIL_GRUPOS.map(([g, tit]) => `<section class="perfil-grupo" id="pg-${g}" aria-labelledby="pg-${g}-t"><div class="perfil-cab">` +
-    `<h2 class="bloque-grupo" id="pg-${g}-t"><span>${tit}</span></h2></div>` +
+    `<h2 class="bloque-grupo" id="pg-${g}-t"><span>${TP.grupo(g, tit)}</span></h2></div>` +
     `<div class="perfil-tarjetas">` + PERFIL.map((c, j) => c.g !== g ? "" : `<a class="tarjeta dp" href="#${c.id}" data-i="${j}"><span class="dp-lab">${c.lab}</span>
   <span class="dp-num"></span><span class="dp-det">${c.det}</span><svg class="dp-tira" aria-hidden="true"></svg><span class="dp-pos"></span><span class="dp-aclara"></span></a>`).join("") +
     `</div></section>`).join("");
@@ -59,8 +185,8 @@ function cambiarTexto(el, t, animar) {
 // frase neutra de puestoTxt: que una cifra sea alta no dice si es buena o mala. Salen de los indicadores del perfil, sin los de la capital
 function pintarDestaca() {
   const caja = document.getElementById("prov-destaca"); if (!caja) return;
-  const nombre = NOMBRES[prov];
-  if (!nombre) { caja.hidden = true; caja.innerHTML = ""; return; }
+  const nombre = TP.nom(prov);
+  if (!NOMBRES[prov]) { caja.hidden = true; caja.innerHTML = ""; return; }
   const cand = INDP.map(c => {
     const fila = c.d.find(d => d.codigo_indec === prov), n = c.d.length;
     if (!fila || fila[c.k] == null || n < 20) return null;
@@ -72,12 +198,12 @@ function pintarDestaca() {
   cand.forEach(x => { const l = elegidas[x.lado]; if (l.length < 3 && !l.some(y => y.c.id === x.c.id)) l.push(x); });
   const tarjetas = [...elegidas[0], ...elegidas[1]];
   caja.hidden = false;
-  yaEscrito(caja).innerHTML = `<h2 class="bloque-grupo" id="prov-destaca-t">Dónde se destaca</h2>` +
-    (tarjetas.length ? `<p class="prov-destaca-sub">Los indicadores del perfil en los que ${nombre} tiene una de las tres cifras más altas o más bajas de las 24 jurisdicciones. Que una cifra sea alta o baja no dice si es buena o mala.</p>` +
+  yaEscrito(caja).innerHTML = `<h2 class="bloque-grupo" id="prov-destaca-t">${TP.destaca}</h2>` +
+    (tarjetas.length ? `<p class="prov-destaca-sub">${TP.destacaSub(nombre)}</p>` +
       `<div class="perfil-tarjetas">` + tarjetas.map(({c, fila, orden, n}) => `<a class="tarjeta dp" href="#${c.id}"><span class="dp-lab">${c.lab}</span>` +
         `<span class="dp-num">${c.f(fila[c.k])}</span><span class="dp-det">${c.det}</span>` +
-        `<span class="dp-pos">${puestoTxt(orden, n)}.${c.pais == null ? "" : ` País: ${c.f(c.pais)}.`}</span></a>`).join("") + `</div>`
-    : `<p class="prov-destaca-sub">En los indicadores del perfil, ${nombre} no tiene ninguna de las tres cifras más altas ni de las tres más bajas de las 24 jurisdicciones.</p>`);
+        `<span class="dp-pos">${puestoTxt(orden, n)}.${c.pais == null ? "" : TP.pais(c.f(c.pais))}</span></a>`).join("") + `</div>`
+    : `<p class="prov-destaca-sub">${TP.destacaNada(nombre)}</p>`);
 }
 // F11 (plan de mejora, 31 de octubre de 2026): la provincia elegida y otra, lado a lado, con todos los indicadores del perfil y el país. La
 // otra va en la dirección (?con=62), así la comparación se puede compartir
@@ -86,23 +212,22 @@ function pintarCompara() {
   const caja = document.getElementById("prov-compara"); if (!caja) return;
   if (!NOMBRES[prov]) { caja.hidden = true; caja.innerHTML = ""; return; }
   if (!NOMBRES[conProv] || conProv === prov) conProv = null;
-  const otras = Object.keys(NOMBRES).filter(c => c !== prov).sort((a, b) => NOMBRES[a].localeCompare(NOMBRES[b], "es"));
-  const val = (c, cod) => { const f = c.d.find(d => d.codigo_indec === cod); return f && f[c.k] != null ? c.f(f[c.k]) : "Sin dato"; };
-  const tit = conProv ? `${NOMBRES[prov]} y ${NOMBRES[conProv]}` : "";
+  const otras = Object.keys(NOMBRES).filter(c => c !== prov).sort(TP.orden);
+  const val = (c, cod) => { const f = c.d.find(d => d.codigo_indec === cod); return f && f[c.k] != null ? c.f(f[c.k]) : TP.sinDato; };
+  const tit = conProv ? TP.dos(TP.nom(prov), TP.nom(conProv)) : "";
   caja.hidden = false;
-  caja.innerHTML = `<h2 class="bloque-grupo" id="prov-compara-t">Comparar con otra provincia</h2>` +
-    `<label class="selector-ficha"><span>Comparar ${NOMBRES[prov]} con</span><select id="compara-sel"><option value="">Elegí una jurisdicción</option>` +
-    otras.map(c => `<option value="${c}"${c === conProv ? " selected" : ""}>${NOMBRES[c]}</option>`).join("") + `</select></label>` +
-    (!conProv ? "" : `<div class="tabla-desliza" tabindex="0" role="region" aria-label="Tabla: ${tit}"><table class="tabla-areas tabla-compara">` +
-      `<caption class="solo-lector">${tit}, con el total del país</caption><thead><tr><th scope="col">Indicador</th><th scope="col" class="n">${NOMBRES[prov]}</th>` +
-      `<th scope="col" class="n">${NOMBRES[conProv]}</th><th scope="col" class="n">País</th></tr></thead><tbody>` +
+  caja.innerHTML = `<h2 class="bloque-grupo" id="prov-compara-t">${TP.compara}</h2>` +
+    `<label class="selector-ficha"><span>${TP.comparaCon(TP.nom(prov))}</span><select id="compara-sel"><option value="">${TP.elegiJur}</option>` +
+    otras.map(c => `<option value="${c}"${c === conProv ? " selected" : ""}>${TP.nom(c)}</option>`).join("") + `</select></label>` +
+    (!conProv ? "" : `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${TP.tabla(tit)}"><table class="tabla-areas tabla-compara">` +
+      `<caption class="solo-lector">${TP.conPais(tit)}</caption><thead><tr><th scope="col">${TP.indicador}</th><th scope="col" class="n">${TP.nom(prov)}</th>` +
+      `<th scope="col" class="n">${TP.nom(conProv)}</th><th scope="col" class="n">${TP.paisCol}</th></tr></thead><tbody>` +
       PERFIL_GRUPOS.filter(([g]) => g !== "capital").map(([g, t]) => {
         const filas = INDP.filter(c => c.g === g && c.d);
-        return !filas.length ? "" : `<tr class="compara-grupo"><th colspan="4" scope="colgroup">${t}</th></tr>` + filas.map(c =>
+        return !filas.length ? "" : `<tr class="compara-grupo"><th colspan="4" scope="colgroup">${TP.grupo(g, t)}</th></tr>` + filas.map(c =>
           `<tr><th scope="row">${c.lab}<small>${c.det}</small></th><td class="n">${val(c, prov)}</td><td class="n">${val(c, conProv)}</td>` +
           `<td class="n">${c.pais == null ? "" : c.f(c.pais)}</td></tr>`).join("");
-      }).join("") + `</tbody></table></div><p class="tabla-nota">Los mismos indicadores del perfil, con su período. Que una cifra sea más alta no dice si ` +
-      `es mejor o peor.</p>`);
+      }).join("") + `</tbody></table></div><p class="tabla-nota">${TP.comparaNota}</p>`);
   caja.querySelector("#compara-sel").addEventListener("change", ev => {
     conProv = ev.target.value || null;
     const u = new URL(location.href);
@@ -121,15 +246,15 @@ function pendientePuesto(s, w) {
   const h = 92, izq = 34, der = 34, arr = 8, ab = 22, ini = s[0], fin = s[s.length - 1];
   const x = a => +(izq + (a - ini.anio) / (fin.anio - ini.anio) * (w - izq - der)).toFixed(1), y = p => +(arr + (p - 1) / 23 * (h - arr - ab)).toFixed(1);
   const marco = p => `<line class="dpp-marco" x1="${izq}" x2="${w - der}" y1="${y(p)}" y2="${y(p)}"/>` +
-    (Math.abs(y(p) - y(ini.puesto)) > 11 ? `<text class="dpp-eje" x="${izq - 8}" y="${y(p)}" dy=".35em" text-anchor="end">${p}.º</text>` : "");
+    (Math.abs(y(p) - y(ini.puesto)) > 11 ? `<text class="dpp-eje" x="${izq - 8}" y="${y(p)}" dy=".35em" text-anchor="end">${TP.ordinal(p)}</text>` : "");
   // los años que entren enteros, y si no entran, los del medio abreviados
   const entra = x(s[1].anio) - x(ini.anio) >= 30, anio = r => entra || r === ini || r === fin ? r.anio : `’${String(r.anio).slice(2)}`;
   return marco(1) + marco(24) +
     `<polyline class="dpp-linea" points="${s.map(r => `${x(r.anio)},${y(r.puesto)}`).join(" ")}"/>` +
     s.map((r, i) => `<circle class="${i === 0 ? "dpp-ini" : i === s.length - 1 ? "dpp-fin" : "dpp-punto"}" cx="${x(r.anio)}" cy="${y(r.puesto)}" r="${i === 0 ? 3.5 : i === s.length - 1 ? 4.5 : 2.5}">` +
-      `<title>${r.anio}: puesto ${r.puesto}</title></circle>`).join("") +
-    `<text class="dpp-eje" x="${izq - 8}" y="${y(ini.puesto)}" dy=".35em" text-anchor="end">${ini.puesto}.º</text>` +
-    `<text class="dpp-val" x="${w - der + 8}" y="${y(fin.puesto)}" dy=".35em">${fin.puesto}.º</text>` +
+      `<title>${TP.puestoAnio(r.anio, r.puesto)}</title></circle>`).join("") +
+    `<text class="dpp-eje" x="${izq - 8}" y="${y(ini.puesto)}" dy=".35em" text-anchor="end">${TP.ordinal(ini.puesto)}</text>` +
+    `<text class="dpp-val" x="${w - der + 8}" y="${y(fin.puesto)}" dy=".35em">${TP.ordinal(fin.puesto)}</text>` +
     s.map(r => `<text class="dpp-anio" x="${x(r.anio)}" y="${h - 4}" text-anchor="middle">${anio(r)}</text>`).join("");
 }
 function pintarPuestos() {
@@ -140,21 +265,18 @@ function pintarPuestos() {
   const num = v => Math.abs(v) >= 1000 ? n0(v) : n1(v);
   const series = [...d3.group(filas, r => r.variable).entries()].map(([v, s]) => ({v, s: s.sort((a, b) => a.anio - b.anio)}));
   caja.hidden = false;
-  yaEscrito(caja).innerHTML = `<h2 class="bloque-grupo" id="prov-puestos-t">Cómo cambió su puesto</h2>` +
-    `<p class="prov-destaca-sub">El lugar de ${NOMBRES[prov]} entre las 24 jurisdicciones, cada dos años. Arriba, el mejor puesto (en mortalidad o robos, la cifra más baja): ` +
-    `verde si mejoró y rojo si empeoró. El puesto compara con las otras jurisdicciones: la cifra de ${NOMBRES[prov]} puede mejorar aunque el puesto empeore.</p>` +
+  yaEscrito(caja).innerHTML = `<h2 class="bloque-grupo" id="prov-puestos-t">${TP.puestos}</h2>` +
+    `<p class="prov-destaca-sub">${TP.puestosSub(TP.nom(prov))}</p>` +
     `<div class="perfil-tarjetas">` +
     series.map(({v, s}) => {
       const ini = s[0], fin = s[s.length - 1], dif = ini.puesto - fin.puesto, neutro = ini.sentido === "neutro";
       const clase = neutro || !dif ? "igual" : dif > 0 ? "sube" : "baja";
-      const cambio = !dif ? "Mismo puesto" : `${neutro ? "Cambió" : dif > 0 ? "Mejoró" : "Empeoró"} ${Math.abs(dif)} ${Math.abs(dif) === 1 ? "puesto" : "puestos"}`;
-      return `<a class="tarjeta dp" href="${destinoDe("#" + ini.ficha) || "#" + ini.ficha}"><span class="dp-lab">${ini.indicador}</span>` +
-        `<span class="dp-det">${ini.unidad}</span><svg class="dp-pendiente ${clase}" data-v="${v}" aria-hidden="true"></svg>` +
-        `<span class="solo-lector">Puesto por año: ${s.map(r => `${r.anio}, ${r.puesto}`).join(". ")}.</span>` +
-        `<span class="dp-pos"><b class="dp-cambio ${clase}">${cambio}.</b> En ${ini.anio}, puesto ${ini.puesto} (${num(ini.valor)}). En ${fin.anio}, puesto ${fin.puesto} ` +
-        `(${num(fin.valor)}).</span></a>`;
-    }).join("") + `</div><p class="tabla-nota">Más recursos propios cuenta como mejora: es menos dependencia de los fondos nacionales. El gasto en personal va en gris porque ` +
-    `más gasto no es por sí solo mejor ni peor, y su puesto 1 es la cifra más alta.</p>`;
+      const cambio = TP.cambio(dif, neutro);
+      return `<a class="tarjeta dp" href="${destinoDe("#" + ini.ficha) || "#" + ini.ficha}"><span class="dp-lab">${TP.dato(ini.indicador)}</span>` +
+        `<span class="dp-det">${TP.dato(ini.unidad)}</span><svg class="dp-pendiente ${clase}" data-v="${v}" aria-hidden="true"></svg>` +
+        `<span class="solo-lector">${TP.porAnio(s)}</span>` +
+        `<span class="dp-pos"><b class="dp-cambio ${clase}">${cambio}.</b> ${TP.deA(ini, fin, num)}</span></a>`;
+    }).join("") + `</div><p class="tabla-nota">${TP.puestosNota}</p>`;
   caja.querySelectorAll(".dp-pendiente").forEach(svg => {
     const w = Math.max(160, svg.clientWidth || 200), {s} = series.find(o => o.v === svg.dataset.v);
     svg.setAttribute("viewBox", `0 0 ${w} 92`);
@@ -169,23 +291,20 @@ function pintarCensos() {
   const CZ = R.censos;
   if (!NOMBRES[prov] || !filas.length || !CZ) { caja.hidden = true; caja.innerHTML = ""; return; }
   const pais = k => (T.censos_pais || []).find(r => r.indicador === k), pv = CZ.pob_var_prov[prov];
-  const puntos = v => `${v > 0 ? "+" : v < 0 ? "−" : ""}${n1(Math.abs(v))} puntos`;
+  const puntos = TP.puntos;
   caja.hidden = false;
-  yaEscrito(caja).innerHTML = `<h2 class="bloque-grupo" id="prov-censos-t">Cómo cambió entre los censos 2010 y 2022</h2>` +
-    `<p class="prov-destaca-sub">Entre los censos de 2010 y 2022, la población de ${NOMBRES[prov]} ${pv >= 0 ? "creció" : "bajó"} ${pct(Math.abs(pv))}, ` +
-    `y la del país, ${pct(CZ.pob_var)}. Estos son los tres indicadores del censo que más cambiaron, en puntos. Que un número suba o baje no dice por ` +
-    `sí solo si es mejor o peor.</p>` + `<div class="perfil-tarjetas">` + filas.slice(0, 3).map(r => {
+  yaEscrito(caja).innerHTML = `<h2 class="bloque-grupo" id="prov-censos-t">${TP.censos}</h2>` +
+    `<p class="prov-destaca-sub">${TP.censosSub(TP.nom(prov), pv, CZ.pob_var)}</p>` + `<div class="perfil-tarjetas">` + filas.slice(0, 3).map(r => {
     const p = pais(r.indicador);
-    return `<div class="tarjeta dp"><span class="dp-lab">${r.nombre}</span><span class="dp-num">${puntos(r.cambio)}</span><span class="dp-det">${r.unidad}</span>` +
-      `<span class="dp-pos">De ${pct(r.valor_2010)} en 2010 a ${pct(r.valor_2022)} en 2022.${p ? ` País: de ${pct(p.valor_2010)} a ${pct(p.valor_2022)}.` : ""}</span></div>`;
+    return `<div class="tarjeta dp"><span class="dp-lab">${TP.dato(r.nombre)}</span><span class="dp-num">${puntos(r.cambio)}</span><span class="dp-det">${TP.dato(r.unidad)}</span>` +
+      `<span class="dp-pos">${TP.censoDeA(r, p)}</span></div>`;
   }).join("") + `</div>` +
-    `<div class="tabla-desliza" tabindex="0" role="region" aria-label="Tabla: ${NOMBRES[prov]} en los censos 2010 y 2022"><table class="tabla-areas tabla-compara">` +
-    `<caption class="solo-lector">${NOMBRES[prov]} en los censos 2010 y 2022</caption><thead><tr><th scope="col">Indicador</th><th scope="col" class="n">2010</th>` +
-    `<th scope="col" class="n">2022</th><th scope="col" class="n">Cambio</th></tr></thead><tbody>` +
-    filas.map(r => `<tr><th scope="row">${r.nombre}<small>${r.unidad}</small></th><td class="n">${pct(r.valor_2010)}</td><td class="n">${pct(r.valor_2022)}</td>` +
+    `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${TP.tabla(TP.censosTabla(TP.nom(prov)))}"><table class="tabla-areas tabla-compara">` +
+    `<caption class="solo-lector">${TP.censosTabla(TP.nom(prov))}</caption><thead><tr><th scope="col">${TP.indicador}</th><th scope="col" class="n">2010</th>` +
+    `<th scope="col" class="n">2022</th><th scope="col" class="n">${TP.cambioCol}</th></tr></thead><tbody>` +
+    filas.map(r => `<tr><th scope="row">${TP.dato(r.nombre)}<small>${TP.dato(r.unidad)}</small></th><td class="n">${pct(r.valor_2010)}</td><td class="n">${pct(r.valor_2022)}</td>` +
       `<td class="n">${puntos(r.cambio)}</td></tr>`).join("") + `</tbody></table></div>` +
-    `<p class="tabla-nota">Cuadros del INDEC de los censos 2010 y 2022. El de 2010 fue un censo de hecho (contó a las personas donde estaban esa noche) y ` +
-    `el de 2022, de derecho (donde viven). En 2022 la computadora incluye notebook y tableta, así que su suba puede ser en parte por la pregunta.</p>`;
+    `<p class="tabla-nota">${TP.censosNota}</p>`;
 }
 /* Escuelas y hospitales de la provincia (9 de noviembre de 2026, docs/roadmap/ESTABLECIMIENTOS.md). La tabla de cada jurisdicción
    (datos/establecimientos/<código>.csv, la arma establecimientos_sitio.py) se baja cuando la sección se acerca a la pantalla. El marcado es fijo
@@ -206,33 +325,15 @@ const EST_DEP_FUERA = {"94028": "Antártida Argentina"};  // en Georef, pero no 
 const EST_IGN = "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/";
 const estColor = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#2C74B5";
 const estNorm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const estMes = iso => { const m = /^(\d{4})-(\d{2})/.exec(iso || ""); return m ? `${MESES[+m[2] - 1]} de ${m[1]}` : ""; };
-const estPl = (n, uno, varios) => `${n0(n)} ${n === 1 ? uno : varios}`;
-const estLista = partes => partes.length < 2 ? partes.join("") : partes.slice(0, -1).join(", ") + " " + yE(partes[partes.length - 1]);
+const estMes = iso => { const m = /^(\d{4})-(\d{2})/.exec(iso || ""); return m ? TP.mes(+m[2], m[1]) : ""; };
 const estDep = c => EST.nombreDep?.[c] || EST_DEP_FUERA[c] || c;
 const estVisibles = () => (EST.filas || []).filter(r => r.t === EST.capa && (EST.capa !== "e" || !EST.nivel || r.niv.includes(EST.nivel)));
 function estTipo(r) {
-  const cat = EST_CAT[r.t].find(c => c[0] === r.cat);
-  if (r.t === "h") {
-    const clase = r.niv === "ESCIG" ? "general" : r.niv === "ESCIESM" ? "especializado en salud mental" : "especializado";
-    return `Hospital ${cat ? cat[1] : ""} con internación, ${clase}${r.det ? `: ${r.det.charAt(0).toLowerCase() + r.det.slice(1)}` : ""}`;
-  }
-  const niveles = estLista([r.niv.includes("p") ? "primaria" : "", r.niv.includes("t") ? "secundaria técnica" : r.niv.includes("s") ? "secundaria" : ""].filter(Boolean));
-  return `Escuela ${cat ? cat[1] : ""}, ${niveles}${r.det === "r" ? ", rural" : ""}`;
+  const cat = EST_CAT[r.t].find(c => c[0] === r.cat), nom = cat ? TP.cat[cat[0]][0] : "";
+  if (r.t === "h") return TP.hospital(nom, r.niv, r.det ? TP.dato(r.det) : "");
+  return TP.escuela(nom, r.niv.includes("p"), r.niv.includes("s"), r.niv.includes("t"), r.det === "r");
 }
-function estNotaPunto(r) {
-  const la = r.t === "e" ? "la" : "lo";
-  if (r.u === "c") return `Sin ubicación confirmada: la fuente ${la} pone lejos de su departamento y ninguna fuente oficial confirma dónde está. No se dibuja en el mapa.`;
-  if (r.u === "n") return "La fuente no da su ubicación. No se dibuja en el mapa.";
-  const partes = [];
-  if (r.cor === "p") partes.push(`Ubicación corregida por Datina: la fuente ${la} ponía lejos de su departamento, y se usó ${r.u === "m" ? "su domicilio" : "el centro de su localidad"} según Georef (IGN).`);
-  else if (r.u === "m") partes.push("Ubicación tomada de su domicilio con Georef (IGN): la fuente daba solo el centro de su localidad.");
-  else if (r.u === "a") partes.push("Ubicación aproximada: la fuente da el centro de su localidad, no el edificio.");
-  if (r.cor === "d") partes.push(`Departamento corregido por Datina: la fuente ${la} anota en otro, pero el lugar está en ${estDep(r.dep)} según Georef (IGN).`);
-  if (r.fk) partes.push(`El punto de la fuente cae a ${estPl(r.fk, "km", "km")} del departamento en que ${la} anota.`);
-  if (EST_DEP_FUERA[r.dep]) partes.push("Queda fuera del mapa de departamentos del sitio.");
-  return partes.join(" ");
-}
+const estNotaPunto = r => TP.notaPunto(r, estDep(r.dep), !!EST_DEP_FUERA[r.dep]);
 function pintarEstablecimientos() {
   const caja = document.getElementById("prov-establecimientos"); if (!caja) return;
   if (!NOMBRES[prov]) { caja.hidden = true; EST.prov = null; EST.filas = null; return; }
@@ -241,8 +342,7 @@ function pintarEstablecimientos() {
   if (EST.prov === prov) { EST.mapa?.invalidateSize(); return; }
   Object.assign(EST, {prov, filas: null, cargando: null, elegido: null, marcas: null});
   const fp = estMes(caja.dataset.padron), fr = estMes(caja.dataset.refes);
-  $("est-sub").textContent = `Las escuelas primarias y secundarias y los hospitales públicos con internación de ${NOMBRES[prov]}, sobre el mapa del ` +
-    `Instituto Geográfico Nacional. Escuelas del padrón oficial${fp ? ` de ${fp}` : ""} y hospitales del registro federal de salud${fr ? ` de ${fr}` : ""}.`;
+  $("est-sub").textContent = TP.estSub(TP.nom(prov), fp, fr);
   ["est-ley", "est-lead", "est-resultados", "est-tabla", "est-nota"].forEach(id => { $(id).innerHTML = ""; });
   $("est-ficha").hidden = true; $("est-q").value = "";
   EST.capaPuntos?.remove(); EST.capaDeps?.remove(); EST.anillo?.remove();
@@ -318,76 +418,66 @@ function estCargar() {
     $("est-lienzo").removeAttribute("aria-busy");
     estArmar();
     estCargarLeaflet().then(() => { if (EST.prov === p) estMapa(true); }, () => {
-      $("est-mapa").innerHTML = '<p class="nota est-sin-mapa">No se pudo cargar el mapa. El buscador y la tabla por departamento tienen los mismos datos.</p>';
+      $("est-mapa").innerHTML = `<p class="nota est-sin-mapa">${TP.sinMapa}</p>`;
     });
   }, () => {
     if (EST.prov !== p) return;
     EST.cargando = null;
     $("est-lienzo").removeAttribute("aria-busy");
-    const t = `No se pudieron cargar las escuelas y los hospitales de ${NOMBRES[p]}.`;
-    $("est-lead").innerHTML = `${t} <button type="button" class="enlace" id="est-reintentar">Volver a intentar</button>`; avisar(t);
+    const t = TP.noCargo(TP.nom(p));
+    $("est-lead").innerHTML = `${t} <button type="button" class="enlace" id="est-reintentar">${TP.reintentar}</button>`; avisar(t);
   });
 }
 // leyenda, texto, tabla por departamento y nota: cambian con la provincia, con Escuelas u Hospitales y con el nivel
 function estArmar() {
-  const filas = estVisibles(), esE = EST.capa === "e", nombre = NOMBRES[EST.prov];
+  const filas = estVisibles(), esE = EST.capa === "e", nombre = TP.nom(EST.prov);
   const cuenta = c => filas.filter(r => r.cat === c).length;
   const sinPunto = filas.filter(r => r.lat == null).length;
   $("est-ley").innerHTML = EST_CAT[EST.capa].filter(c => cuenta(c[0])).map(c =>
-    `<span class="est-cl"><i style="background:var(${c[3]})" aria-hidden="true"></i>${estPl(cuenta(c[0]), c[1], c[2])}</span>`).join("") +
-    (sinPunto ? `<span class="est-cl est-cl-sin">${estPl(sinPunto, "sin punto en el mapa", "sin punto en el mapa")}: ${sinPunto === 1 ? "está" : "están"} en el buscador</span>` : "");
+    `<span class="est-cl"><i style="background:var(${c[3]})" aria-hidden="true"></i>${TP.pl(cuenta(c[0]), ...TP.cat[c[0]])}</span>`).join("") +
+    (sinPunto ? `<span class="est-cl est-cl-sin">${TP.sinPunto(sinPunto)}</span>` : "");
   const porDep = d3.rollup(filas, v => v.length, r => r.dep);
   const deps = [...new Set([...EST.deps.map(f => f.properties.id), ...porDep.keys()])];
   const top = [...porDep].sort((a, b) => b[1] - a[1] || estDep(a[0]).localeCompare(estDep(b[0])))[0];
-  const nivel = EST.nivel === "p" ? " con primaria" : EST.nivel === "s" ? " con secundaria" : " primarias y secundarias";
+  const nivel = TP.nivel(EST.nivel);
   let lead;
-  if (!filas.length) lead = `${nombre} no tiene ${esE ? "escuelas" + nivel : "hospitales públicos con internación"} en estas fuentes.`;
+  if (!filas.length) lead = TP.ningunoEst(nombre, esE, nivel);
   else if (esE) {
     const rurales = filas.filter(r => r.det === "r").length;
-    lead = `${nombre} tiene ${estPl(filas.length, "escuela", "escuelas")}${filas.length === 1 ? nivel.replace("primarias y secundarias", "primaria o secundaria") : nivel} de educación común: ` +
-      estLista(EST_CAT.e.filter(c => cuenta(c[0])).map(c => estPl(cuenta(c[0]), c[1], c[2]))) + `. El ${pct(rurales / filas.length * 100)} ${rurales === 1 && filas.length === 1 ? "es rural" : "son rurales"}.` +
-      (deps.length > 1 && top ? ` El departamento con más es ${estDep(top[0])}, con ${n0(top[1])}.` : "");
+    lead = TP.leadE(nombre, filas.length, nivel, EST_CAT.e.filter(c => cuenta(c[0])).map(c => [c[0], cuenta(c[0])]), rurales,
+      deps.length > 1 && top ? [estDep(top[0]), top[1]] : null);
   } else {
+    // terapia intensiva se busca en el castellano de la fuente, en los dos idiomas
     const sinH = deps.filter(d => !porDep.get(d)).length, ti = filas.filter(r => /terapia intensiva/i.test(r.det)).length;
-    lead = `${nombre} tiene ${estPl(filas.length, "hospital público", "hospitales públicos")} con internación: ` +
-      estLista(EST_CAT.h.filter(c => cuenta(c[0])).map(c => estPl(cuenta(c[0]), c[1], c[2]))) + `. ` +
-      `${!ti ? "Ninguno tiene" : ti === filas.length ? (ti === 1 ? "Tiene" : "Todos tienen") : estPl(ti, "tiene", "tienen")} terapia intensiva. ` +
-      (deps.length > 1 ? (sinH ? `En ${n0(sinH)} de sus ${n0(deps.length)} departamentos no hay ninguno.` : "Todos sus departamentos tienen al menos uno.") : "");
+    lead = TP.leadH(nombre, filas.length, EST_CAT.h.filter(c => cuenta(c[0])).map(c => [c[0], cuenta(c[0])]), ti, deps.length, sinH);
   }
   $("est-lead").textContent = sinViuda(lead);
   // la tabla por departamento, de mayor a menor
   const filasDep = deps.map(d => ({d, v: filas.filter(r => r.dep === d)})).sort((a, b) => b.v.length - a.v.length || estDep(a.d).localeCompare(estDep(b.d)));
-  const cols = esE ? [["Escuelas", v => v.length], ["Con primaria", v => v.filter(r => r.niv.includes("p")).length], ["Con secundaria", v => v.filter(r => r.niv.includes("s")).length],
-                       ["Privadas", v => v.filter(r => r.cat === "priv").length], ["Rurales", v => v.filter(r => r.det === "r").length]]
-    : [["Hospitales", v => v.length], ["Provinciales", v => v.filter(r => r.cat === "prov").length], ["Municipales", v => v.filter(r => r.cat === "mun").length],
-       ["Otros públicos", v => v.filter(r => !["prov", "mun"].includes(r.cat)).length], ["Con terapia intensiva", v => v.filter(r => /terapia intensiva/i.test(r.det)).length]];
-  const tit = `${esE ? "Escuelas" + nivel : "Hospitales públicos con internación"} de ${nombre}, por departamento`;
-  $("est-tabla").innerHTML = `<div class="tabla-desliza" tabindex="0" role="region" aria-label="Tabla: ${esc(tit)}"><table class="tabla-areas tabla-compara">` +
-    `<caption class="solo-lector">${esc(tit)}</caption><thead><tr><th scope="col">Departamento</th>${cols.map(c => `<th scope="col" class="n">${c[0]}</th>`).join("")}</tr></thead><tbody>` +
+  const cuentas = esE ? [v => v.length, v => v.filter(r => r.niv.includes("p")).length, v => v.filter(r => r.niv.includes("s")).length,
+                       v => v.filter(r => r.cat === "priv").length, v => v.filter(r => r.det === "r").length]
+    : [v => v.length, v => v.filter(r => r.cat === "prov").length, v => v.filter(r => r.cat === "mun").length,
+       v => v.filter(r => !["prov", "mun"].includes(r.cat)).length, v => v.filter(r => /terapia intensiva/i.test(r.det)).length];
+  const cols = (esE ? TP.colsE : TP.colsH).map((t, i) => [t, cuentas[i]]);
+  const tit = TP.estTabla(nombre, esE, nivel);
+  $("est-tabla").innerHTML = `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${esc(TP.tabla(tit))}"><table class="tabla-areas tabla-compara">` +
+    `<caption class="solo-lector">${esc(tit)}</caption><thead><tr><th scope="col">${TP.departamento}</th>${cols.map(c => `<th scope="col" class="n">${c[0]}</th>`).join("")}</tr></thead><tbody>` +
     filasDep.map(x => `<tr><th scope="row">${esc(estDep(x.d))}</th>${cols.map(c => `<td class="n">${n0(c[1](x.v))}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
   // la nota: qué se cuenta, de dónde sale y qué se corrigió en esta provincia
   const todas = EST.filas, caja = $("prov-establecimientos"), de = t => todas.filter(r => r.t === t);
   const aprox = de("e").filter(r => r.u === "a").length, sinConf = todas.filter(r => r.u === "c").length;
-  const corr = estLista([[todas.filter(r => r.cor === "p").length, "ubicación", "ubicaciones"], [todas.filter(r => r.cor === "d").length, "departamento", "departamentos"]]
-    .filter(c => c[0]).map(c => estPl(...c)));
-  $("est-nota").innerHTML = `Escuelas: las localizaciones de educación común con primaria o secundaria del Padrón Oficial de Establecimientos Educativos ` +
-    `(Ministerio de Capital Humano${caja.dataset.padron ? `, ${estMes(caja.dataset.padron)}` : ""}), con su ubicación del Mapa Educativo Nacional. Un mismo edificio puede ` +
-    `tener dos y una puede dar los dos niveles. Hospitales: los establecimientos públicos con internación del Registro Federal de Establecimientos de Salud ` +
-    `(Ministerio de Salud${caja.dataset.refes ? `, ${estMes(caja.dataset.refes)}` : ""}), sin las residencias para personas mayores. En ${nombre}, ` +
-    `${estPl(aprox, "escuela tiene", "escuelas tienen")} ubicación aproximada (el centro de su localidad)` +
-    (corr ? `, Datina corrigió a mano ${corr} con Georef (IGN)` : "") +
-    (sinConf ? ` y ${sinConf === 1 ? "una no se dibuja" : `${n0(sinConf)} no se dibujan`} porque ninguna fuente oficial confirma dónde ${sinConf === 1 ? "está" : "están"}` : "") +
-    `. Mapa de fondo: Instituto Geográfico Nacional. Imagen satelital: Esri, Maxar y Earthstar Geographics. ` +
-    `<a class="enlace" href="${RAIZ}datos/establecimientos/${EST.prov}.csv" download>Descargar la tabla de ${esc(nombre)} (CSV)</a>`;
+  const corr = [["p", todas.filter(r => r.cor === "p").length], ["d", todas.filter(r => r.cor === "d").length]].filter(c => c[1]);
+  $("est-nota").innerHTML = TP.estNota(nombre, estMes(caja.dataset.padron), estMes(caja.dataset.refes), aprox, corr, sinConf) +
+    `<a class="enlace" href="${RAIZ}datos/establecimientos/${EST.prov}.csv" download>${esc(TP.descargar(nombre))}</a>`;
 }
 // el mapa, una sola vez: los tres fondos, sin los botones de Leaflet (van los del sitio) y sin que la rueda ni un dedo le roben la página
 function estCrearMapa() {
   const L = window.L, cont = $("est-mapa");
   const ign = n => L.tileLayer(`${EST_IGN}${n}@EPSG%3A3857@png/{z}/{x}/{y}.png`, {tms: true, maxZoom: 18,
-    attribution: '<a href="https://www.ign.gob.ar/">Instituto Geográfico Nacional</a>'});
+    attribution: `<a href="https://www.ign.gob.ar/">${TP.ign}</a>`});
   EST.fondos = {gris: [ign("mapabase_gris")], color: [ign("capabaseargenmap")],
     satelite: [L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      {maxZoom: 18, attribution: "Imagen: Esri, Maxar, Earthstar Geographics"}), ign("mapabase_hibrido")]};
+      {maxZoom: 18, attribution: TP.imagen}), ign("mapabase_hibrido")]};
   // en las pantallas táctiles un dedo sigue bajando la página: se mueve y se acerca con dos dedos
   const tactil = matchMedia("(pointer: coarse)").matches;
   EST.mapa = L.map(cont, {zoomControl: false, scrollWheelZoom: false, dragging: !tactil, tap: false, zoomSnap: .25, minZoom: 3, maxZoom: 18,
@@ -429,9 +519,7 @@ function estMapa(encuadrar) {
   EST.capaPuntos = capa.addTo(EST.mapa);
   if (encuadrar) estEncuadrar(false);
   EST.bordes = null; estBordes(); estMarcar();
-  const quien = EST.capa === "e" ? "escuelas" : "hospitales públicos";
-  $("est-mapa").setAttribute("aria-label", `Mapa de ${NOMBRES[EST.prov]} con ${n0(EST.marcas.size)} ${quien}. Con el teclado, las flechas lo mueven y las teclas más y menos ` +
-    "lo acercan y lo alejan. La misma información está en el buscador y en la tabla por departamento.");
+  $("est-mapa").setAttribute("aria-label", TP.mapaNombre(TP.nom(EST.prov), EST.marcas.size, EST.capa === "e"));
 }
 const estEncuadrar = anima => { if (EST.mapa && EST.capaDeps) EST.mapa.fitBounds(EST.capaDeps.getBounds(), {padding: [8, 8], animate: anima}); };
 // los puntos crecen al acercar (a nivel de calle quedaban chicos), y el borde blanco los separa cuando hay lugar: con el mapa alejado, en el
@@ -455,7 +543,7 @@ function estBuscar() {
   const q = estNorm($("est-q").value.trim()), caja = $("est-resultados");
   if (q.length < 2 || !EST.filas) { caja.innerHTML = ""; return; }
   const hay = EST.filas.filter(r => estNorm(`${r.nombre} ${r.loc} ${r.dom}`).includes(q));
-  caja.innerHTML = `<p class="est-cuantos" role="status">${hay.length ? `${estPl(hay.length, "coincide", "coinciden")}${hay.length > 15 ? ": las primeras 15" : ""}` : "Ninguna escuela ni hospital coincide."}</p>` +
+  caja.innerHTML = `<p class="est-cuantos" role="status">${TP.coinciden(hay.length)}</p>` +
     hay.slice(0, 15).map(r => `<button type="button" class="enlace" data-i="${r.i}">${esc(r.nombre)}</button><span class="est-r-det">${esc(estTipo(r))}. ${esc(r.loc)}</span>`).join("");
 }
 function estElegir(r, acercar) {
@@ -463,8 +551,8 @@ function estElegir(r, acercar) {
   if (r.t === "e" && EST.nivel && !r.niv.includes(EST.nivel)) $("est-nivel").querySelector('button[data-m=""]').click();
   EST.elegido = r;
   const f = $("est-ficha"), nota = estNotaPunto(r);
-  f.innerHTML = `<p class="est-f-nom">${esc(r.nombre)}</p><p>${esc(estTipo(r))}.</p><p>${esc([r.dom, r.loc].filter(Boolean).join(", "))}. Departamento ${esc(estDep(r.dep))}.</p>` +
-    (nota ? `<p class="est-f-nota">${esc(nota)}</p>` : "") + `<button type="button" class="enlace" data-cerrar>Cerrar</button>`;
+  f.innerHTML = `<p class="est-f-nom">${esc(r.nombre)}</p><p>${esc(estTipo(r))}.</p><p>${esc([r.dom, r.loc].filter(Boolean).join(", "))}. ${esc(TP.departamentoDe(estDep(r.dep)))}</p>` +
+    (nota ? `<p class="est-f-nota">${esc(nota)}</p>` : "") + `<button type="button" class="enlace" data-cerrar>${TP.cerrar}</button>`;
   f.hidden = false;
   const m = EST.marcas?.get(r);
   if (m && acercar) EST.mapa.setView(m.getLatLng(), Math.max(EST.mapa.getZoom(), 15), {animate: !REDUCIR});
@@ -521,7 +609,7 @@ function estElegir(r, acercar) {
   document.addEventListener("click", ev => { if (abierto() && !nav.contains(ev.target)) abrir(false); });
 })();
 function pintarPanel(animar) {
-  const nombre = NOMBRES[prov];
+  const nombre = NOMBRES[prov] && TP.nom(prov);
   pintarDestaca();
   pintarCompara();
   pintarPuestos();
@@ -529,13 +617,13 @@ function pintarPanel(animar) {
   pintarEstablecimientos();
   const pie = $("prov-pie"); if (pie) pie.hidden = !nombre;
   // el título de la pestaña lleva el nombre de la provincia, también al compartir el enlace (etapa 6 del plan de mejora)
-  if (PAGINA === "provincia") document.title = nombre ? `${nombre} en números | Datina` : TITULO_INICIAL;
-  cambiarTexto($("prov-titulo-txt"), nombre ? `${nombre} en números` : "¿Cómo se compara tu provincia con el país?", animar);
+  if (PAGINA === "provincia") document.title = nombre ? TP.pestana(nombre) : TITULO_INICIAL;
+  cambiarTexto($("prov-titulo-txt"), TP.titulo(nombre), animar);
   const pb = $("prov-band"), nueva = nombre ? bandera(prov, "grande") : "";
   if (pb.innerHTML !== nueva) { pb.innerHTML = nueva; if (animar && !REDUCIR && nueva) pb.animate([{opacity: 0}, {opacity: 1}], {duration: DUR_C, easing: "ease-out"}); }
   // el título del grupo de la capital lleva su nombre
   const capF = T.capitales.find(r => r.codigo_indec === prov), capT = document.querySelector("#pg-capital-t span");
-  if (capT) capT.textContent = !capF ? "La capital" : prov === "02" ? "CABA, entre las capitales" : `Su capital, ${capF.territorio}`;
+  if (capT) capT.textContent = TP.capital(capF && capF.territorio, prov === "02");
   grilla.querySelectorAll(".dp").forEach(el => {
     const c = PERFIL[+el.dataset.i], fila = c.d.find(d => d.codigo_indec === prov);
     const orden = [...c.d].sort((a, b) => b[c.k] - a[c.k]).findIndex(d => d.codigo_indec === prov) + 1;
@@ -543,9 +631,10 @@ function pintarPanel(animar) {
     // "Elegí una" con la letra del número se leía como un valor, seguido de "cada 1.000 habitantes" (auditoría del 22 de octubre de 2026)
     const invita = !fila && c.pais == null;
     el.querySelector(".dp-num").classList.toggle("invita", invita);
-    cambiarTexto(el.querySelector(".dp-num"), fila ? c.f(fila[c.k]) : invita ? "Elegí una provincia" : c.f(c.pais), animar);
-    const vz = fila && c.veces && c.pais != null ? vecesPais(fila[c.k], c.pais, c.veces === "debajo") : "";
-    el.querySelector(".dp-pos").textContent = fila ? `${c.cap ? puestoTxt(orden, c.d.length, "capitales") : puestoTxt(orden, c.d.length)}.${c.pais == null ? "" : ` País: ${c.f(c.pais)}.`}${vz ? ` Es ${vz}.` : ""}${c.ocde == null ? "" : ` Promedio de la OCDE: ${c.f(c.ocde)}.`}` : c.pais == null ? "Sin total nacional comparable" : nombre ? `Sin dato para ${nombre}: la cifra es la del total del país.` : "Total del país";
+    cambiarTexto(el.querySelector(".dp-num"), fila ? c.f(fila[c.k]) : invita ? TP.invita : c.f(c.pais), animar);
+    const vz = fila && c.veces && c.pais != null ? TP.veces(fila[c.k], c.pais, c.veces === "debajo") : "";
+    el.querySelector(".dp-pos").textContent = fila ? TP.posicion(c.cap ? TP.capitales(orden, c.d.length) : puestoTxt(orden, c.d.length), c.pais == null ? null : c.f(c.pais), vz,
+      c.ocde == null ? null : c.f(c.ocde)) : c.pais == null ? TP.sinTotal : nombre ? TP.sinDatoProv(nombre) : TP.totalPais;
     el.querySelector(".dp-aclara").textContent = fila ? notaDist(c, prov) : "";
     const punto = d3.select(el).select("circle.elegida");
     if (!fila) { punto.attr("opacity", 0); return; }
@@ -566,9 +655,9 @@ function perfilCSV() {
     if (!fila) return null;
     const orden = [...c.d].sort((a, b) => b[c.k] - a[c.k]).findIndex(d => d.codigo_indec === prov) + 1;
     const pag = UBIC[c.id] || UBIC[(SITIO.alias || {})[c.id]] || "";
-    return [tema[c.g], c.lab, c.det, fila[c.k], c.pais ?? "", orden, c.d.length, pag ? `${location.origin}/${pag === "inicio" ? "" : pag}#${c.id}` : ""];
+    return [TP.grupo(c.g, tema[c.g]), c.lab, c.det, fila[c.k], c.pais ?? "", orden, c.d.length, pag ? new URL(urlPagina(pag, "#" + c.id), location.href).href : ""];
   }).filter(Boolean);
-  return [["tema", "indicador", "detalle", "valor", "pais", "puesto", "de", "ficha"], ...filas].map(f => f.map(q).join(",")).join("\n") + "\n";
+  return [TP.csvCols, ...filas].map(f => f.map(q).join(",")).join("\n") + "\n";
 }
 document.getElementById("prov-csv")?.addEventListener("click", () => {
   if (!prov) return;
@@ -577,19 +666,18 @@ document.getElementById("prov-csv")?.addEventListener("click", () => {
   a.download = `datina_perfil_${(urlProv(prov) || prov).replace("provincia-", "")}.csv`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  avisar("Perfil descargado");
+  avisar(TP.descargado);
 });
 document.getElementById("prov-citar")?.addEventListener("click", async ev => {
   if (!prov) return;
   // el botón se guarda antes de esperar al portapapeles: después de un await, currentTarget ya no es el botón
   const b = ev.currentTarget, hoy = new Date();
-  const cita = `Datina (${hoy.getFullYear()}). ${NOMBRES[prov]} en números. ${location.origin}/${urlProv(prov)}. ` +
-    `Consultado el ${hoy.getDate()} de ${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`;
+  const cita = TP.cita(TP.nom(prov), new URL(urlProv(prov), location.href).href, hoy);
   let ok = false;
   try { await navigator.clipboard.writeText(cita); ok = true; } catch (_) {}
-  b.textContent = ok ? "Cita copiada" : "No se pudo copiar";
-  avisar(ok ? "Cita copiada" : "No se pudo copiar");
-  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = "Copiar cita"; }, 1800);
+  b.textContent = ok ? TP.citaOk : TP.citaMal;
+  avisar(ok ? TP.citaOk : TP.citaMal);
+  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = TP.citar; }, 1800);
 });
 // los dos dibujos que corre datina.js: redibujar() (al cargar y al cambiar el ancho) y repintarProv() (al elegir otra provincia)
 PERFIL_PROV.tiras = tiras;

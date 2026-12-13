@@ -198,6 +198,9 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
     frase_frecuencia: las claves de FRASE_FRECUENCIA. atraso_en(ident): la frase en inglés del dato atrasado, o "". Devuelve
     (páginas, fichas, avisos de inglés viejo)."""
     T = json.loads(TEXTOS.read_text(encoding="utf-8"))
+    _provincias(T, paginas_es)
+    if "provincia" in T["paginas"]:
+        _valores_perfil(T, sitio)
     ui, frec_en = T["ui"], T["frecuencia"]
     if set(frec_en) != set(frase_frecuencia):
         raise FallaIngles(f"las frecuencias de textos.json no son las de FRASE_FRECUENCIA en 03: faltan {sorted(set(frase_frecuencia) - set(frec_en))}")
@@ -269,6 +272,8 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         en_pagina = re.findall(r'<article class="ficha[^"]*" id="([\w-]+)"', h)
         if sorted(en_pagina) != sorted(conf["fichas"]):
             raise FallaIngles(f"{pid}: la página tiene las fichas {en_pagina} y textos.json, {conf['fichas']}: una página en inglés va entera")
+        if pid == "provincia" or pid.startswith("provincia-"):
+            h = _prov_en(h, pid, T)
         h = _resto(h, pid, conf, T, cruda, viejos)
         if pid == "inicio":
             h = _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos)
@@ -642,6 +647,95 @@ def _explicador(h, pid, T, viejos):
     return h, dict(pares)
 
 
+# Las 24 páginas fijas de las provincias (etapa 5, 10 de diciembre de 2026): son copias de provincia.html, con una sola entrada en
+# "paginas" de textos.json ("provincia"). Cada copia toma esa entrada con su título y su descripción ("titulo_prov" y "descripcion_prov",
+# con {nombre}) y queda en "paginas", así sus enlaces pasan al inglés (EN.paginas y los href) como los de cualquier página
+NOM_PROV = {"CABA": "Buenos Aires City", "Buenos Aires": "Buenos Aires Province"}
+
+
+def _nom_prov(es):
+    return NOM_PROV.get(es, es)
+
+
+# los nombres de las 24 jurisdicciones, como los títulos de sus páginas ("Chaco en números"): solo ellos van con "in numbers" (_forma_prov)
+_NOMBRES_PROV = set()
+
+
+def _provincias(T, paginas_es):
+    base = T["paginas"].get("provincia")
+    if base is None:
+        return
+    for pid, h in paginas_es.items():
+        if not pid.startswith("provincia-"):
+            continue
+        m = re.search(r'<span id="prov-titulo-txt">([^<]+) en números</span>', h)
+        if not m:
+            raise FallaIngles(f"{pid}: no se encontró el título de la provincia (\"... en números\")")
+        _NOMBRES_PROV.add(html.unescape(m[1]))
+        nombre = _nom_prov(html.unescape(m[1]))
+        T["paginas"][pid] = {**base, "titulo": base["titulo_prov"].format(nombre=nombre), "descripcion": base["descripcion_prov"].format(nombre=nombre)}
+
+
+# lo que llega en castellano en las tablas que lee el perfil de provincia (TP.dato en scripts/partes/provincia.js, EN.val en inglés): los
+# indicadores de "Cómo cambió su puesto" y de los censos, y el nivel de los hospitales. Uno nuevo sin su inglés en "valores" frenaría la página
+_DATOS_PERFIL = [("puestos_provincias", ("indicador", "unidad")), ("censos_provincias", ("nombre", "unidad")), ("censos_pais", ("nombre", "unidad"))]
+
+
+def _valores_perfil(T, sitio):
+    import csv
+    faltan = []
+    for n, cols in _DATOS_PERFIL:
+        with open(sitio / "datos" / f"{n}.csv", encoding="utf-8", newline="") as f:
+            for fila in csv.DictReader(f):
+                faltan += [f'valor "{fila[c]}" ({n}.csv, {c})' for c in cols if fila[c] and fila[c] not in T["valores"]]
+    est = sorted((sitio / "datos" / "establecimientos").glob("*.csv"))
+    if not est:
+        raise FallaIngles("perfil de provincia: no se encontraron las tablas de escuelas y hospitales (datos/establecimientos/)")
+    for p in est:
+        with open(p, encoding="utf-8", newline="") as f:
+            faltan += [f'valor "{fila["det"]}" (establecimientos/{p.name}, det)' for fila in csv.DictReader(f)
+                       if fila["t"] == "h" and fila["det"] and fila["det"] not in T["valores"]]
+    if faltan:
+        faltan = list(dict.fromkeys(faltan))
+        raise FallaIngles(f"perfil de provincia: {len(faltan)} textos de sus tablas sin inglés en \"valores\": " + "; ".join(faltan[:40]))
+
+
+# lo que 03 escribe con un número o un nombre adentro (historia_prov, linea_prov y el título de las copias): cada forma con su expresión
+# exacta, y una que no se entiende frena el armado (nada de copiar a ciegas: el número cambia de formato, "3.065.991" es "3,065,991")
+_MILES_ES = r"\d{1,3}(?:\.\d{3})*"
+
+
+def _miles_en(s):
+    return s.replace(".", ",")
+
+
+def _forma_prov(t):
+    """El inglés de un texto de las páginas de provincia que lleva un número o un nombre, o None si no es ninguna de esas formas."""
+    x = re.fullmatch(rf"(?:({_MILES_ES}) habitantes en (\d{{4}}))?(?:\. )?(?:Capital: ([^.]+))?(?:\. )?(?:(Provincia|Autonomía) desde (\d{{4}}))?\.", t)
+    if x and any(x.groups()):
+        partes = ([f"{_miles_en(x[1])} residents in {x[2]}"] if x[1] else []) + ([f"Capital: {x[3]}"] if x[3] else []) + \
+                 ([f"{'Province' if x[4] == 'Provincia' else 'Autonomous'} since {x[5]}"] if x[4] else [])
+        return ". ".join(partes) + "."
+    if (x := re.fullmatch(r"(.+) en números", t)) and x[1] in _NOMBRES_PROV:
+        return f"{_nom_prov(x[1])} in numbers"
+    if x := re.fullmatch(r"¿De dónde viene ([^?]+)\?", t):
+        return f"What are the origins of {_nom_prov(x[1])}?"
+    if x := re.fullmatch(r"([^,]+), fundada en (\d{4})", t):
+        return f"{x[1]}, founded in {x[2]}"
+    if x := re.fullmatch(rf"({_MILES_ES}) en (\d{{4}})", t):
+        return f"{_miles_en(x[1])} in {x[2]}"
+    return None
+
+
+def _prov_en(h, pid, T):
+    # los enlaces a las páginas de indicador (pobreza-en-chaco, salarios-en-chaco) no van: esas páginas no tienen inglés (fuera del alcance)
+    if pid.startswith("provincia-"):
+        h, n = re.subn(r'<p class="prov-ind">.*?</p>', "", h, flags=re.S)
+        if n != 1:
+            raise FallaIngles(f"{pid}: no se encontró la línea de las páginas de indicador (prov-ind)")
+    return h
+
+
 def _resto(h, pid, conf, T, cruda, viejos):
     """Lo que la página tiene fuera de las fichas: la barra, los menús, las migas, el título y la bajada, "En cifras" (su silueta), "Para
     entender los datos", "Seguí explorando" y el pie. Cada texto y cada atributo que se lee (aria-label, title, placeholder, alt,
@@ -651,6 +745,8 @@ def _resto(h, pid, conf, T, cruda, viejos):
     titulos_art = {hu: en for hu, en in T.get("articulos", {}).values()}
     # las preguntas de las fichas fuera de su página (Datos destacados, etapa 5, 10 de diciembre de 2026): el inglés de su h2, por la huella
     preguntas = {f["h2"][0]: f["h2"][1] for f in T["fichas"].values() if isinstance(f, dict) and "h2" in f}
+    # la historia de cada provincia (etapa 5): cada párrafo, por la huella de su castellano ("historia" de textos.json, por jurisdicción)
+    historia = {hu: en for pares in T.get("historia", {}).values() if isinstance(pares, list) for hu, en in pares}
     propios = {}
     for hu, txt in conf.get("textos", []):
         propios[hu] = txt
@@ -666,6 +762,9 @@ def _resto(h, pid, conf, T, cruda, viejos):
     cuerpo = re.sub(r'<article class="ficha.*?</article>|<script.*?</script>|<style.*?</style>|<!--.*?-->', guardar, cuerpo, flags=re.S)
     cuerpo = re.sub(r'(<div class="explicador" id="para-entender">.*?)(?=<nav class="pasos"|</section>)',
                     lambda m: re.sub(r'<a [^>]*target="_blank"[^>]*>.*?</a>', guardar, m[1], flags=re.S), cuerpo, count=1, flags=re.S)
+    # y los títulos de las fuentes de la historia de cada provincia, que van en su idioma, como cualquier publicación (etapa 5)
+    cuerpo = re.sub(r'<details class="ph-fuentes">.*?</details>',
+                    lambda m: re.sub(r'<a [^>]*target="_blank"[^>]*>.*?</a>', guardar, m[0], flags=re.S), cuerpo, flags=re.S)
     # los botones de los grupos de Datos destacados: su nombre corto en inglés ("grupos" de la página, por su data-g), porque el castellano
     # repite el de una sección ("Trabajo" es el grupo Trabajo y economía, y en el menú, la sección Trabajo, "Jobs"), y su title, por "comun"
     def boton(m):
@@ -692,6 +791,10 @@ def _resto(h, pid, conf, T, cruda, viejos):
             return propios[huella(t)]
         if huella(t) in preguntas:
             return preguntas[huella(t)]
+        if huella(t) in historia:
+            return historia[huella(t)]
+        if (pid == "provincia" or pid.startswith("provincia-")) and (f := _forma_prov(t)) is not None:
+            return f
         if t in comun:
             return comun[t]
         # los títulos de los artículos (el menú Historias en cajas lista ocho, 30 de noviembre de 2026): los de "articulos", por la huella
@@ -750,6 +853,8 @@ def _a_la_raiz(h):
     enlaces a otras páginas llevan, por ahora, a la castellana. Quedan igual los #..., las direcciones completas y data:."""
     h = re.sub(r'(\s(?:href|src)=")\./', r"\1../", h)
     h = re.sub(r'(\s(?:href|src)=")(?!#|[a-zA-Z][\w+.-]*:|/|\.\./)', r"\1../", h)
+    # (Leaflet, que el perfil de provincia pide al llegar a las escuelas y los hospitales: data-leaflet y data-leaflet-css)
+    h = re.sub(r'(\sdata-leaflet(?:-css)?=")(?![a-zA-Z][\w+.-]*:|/|\.\./)', r"\1../", h)
     h = re.sub(r"url\((?![\"']?(?:[a-zA-Z][\w+.-]*:|/|#|\.\./))", "url(../", h)
     return h
 

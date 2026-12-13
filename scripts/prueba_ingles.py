@@ -173,6 +173,37 @@ def controles(problemas):
                     hechos += 1
                 else:
                     problemas.append(f"el control de {nombre} frenó por otra cosa: {str(e)[:200]}")
+        # el perfil de provincia (etapa 5, 10 de diciembre de 2026): con los datos de hoy pasa, y frena sin el inglés de un indicador de sus
+        # tablas, sin el de un párrafo de la historia, con una línea de habitantes de forma nueva y en una copia sin la línea de las páginas de indicador
+        try:
+            ingles._valores_perfil(T, SITIO)
+            hechos += 1
+        except ingles.FallaIngles as e:
+            problemas.append(f"con los datos de hoy, el perfil de provincia no pasa: {e}")
+        h = (SITIO / "provincia.html").read_text(encoding="utf-8")
+        conf = T["paginas"]["provincia"]
+        sin_valor = {**T, "valores": {k: v for k, v in T["valores"].items() if k != "Mortalidad infantil"}}
+        c_hist = next(iter(T["historia"].keys() - {"_"}))
+        sin_parrafo = {**T, "historia": {**T["historia"], c_hist: T["historia"][c_hist][1:]}}
+        hu = T["historia"][c_hist][0][0]
+        linea = re.search(r"\d{1,3}(?:\.\d{3})* habitantes en \d{4}", h)
+        casos = [("el control de los valores del perfil", lambda: ingles._valores_perfil(sin_valor, SITIO), 'valor "Mortalidad infantil"'),
+                 ("un párrafo de la historia sin inglés", lambda: ingles._resto(h, "provincia", conf, sin_parrafo, None, []), "sin inglés fuera de las fichas"),
+                 ("una línea de habitantes de forma nueva", lambda: ingles._resto(h.replace(linea[0], linea[0].replace(" habitantes en ", " habitantes hacia ")),
+                                                                                  "provincia", conf, T, None, []), "habitantes hacia"),
+                 ("una copia sin la línea de las páginas de indicador", lambda: ingles._prov_en(re.sub(r'<p class="prov-ind">.*?</p>', "", h, flags=re.S),
+                                                                                              "provincia-chaco", T), "prov-ind")]
+        for nombre, f, dice in casos:
+            try:
+                f()
+                problemas.append(f"{nombre}: el control no frenó")
+            except ingles.FallaIngles as e:
+                if dice in str(e):
+                    hechos += 1
+                else:
+                    problemas.append(f"{nombre}: frenó por otra cosa: {str(e)[:200]}")
+        if not any(huella_parrafo == hu for huella_parrafo in (ingles.huella(t) for t in re.findall(r"<p>([^<]+)</p>", h))):
+            problemas.append(f"el párrafo {hu} de la historia ({c_hist}) no se encontró en provincia.html con su huella")
         # el inglés viejo de lo que escribe el código: un texto de una cifra destacada que cambia
         if ingles._js_viejos(T):
             problemas.append("con el castellano de hoy hay inglés viejo: " + ", ".join(ingles._js_viejos(T)))
