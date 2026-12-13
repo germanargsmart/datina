@@ -87,7 +87,7 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
 - **Sonido:** `nivelEfectos` multiplica los efectos de antes (1 es como estaban). Se suman la tecla en cada palabra de
   los cuatro títulos (la de la OCDE, cada 5 cuadros, como entran sus palabras), el barrido de la cámara al ir y volver
   de Tierra del Fuego y al acercarse a las edades, el papel del detalle de Tierra del Fuego, el lápiz de las líneas de
-  la OCDE y un pulso en la caja de cada edad. Antes de este comentario los efectos quedaban unos 20 dB debajo de la voz.
+  la OCDE y una marimba en cada caja de las edades. Antes de este comentario los efectos quedaban unos 20 dB debajo de la voz.
   Remotion acepta volúmenes de más de 1 (probado: la diferencia con la mezcla de nivel 1 pasó de −12,3 a −2,8 dB de
   pico al sacar el tope), así que no hay tope. Ojo: el limitador de `masterizar.mjs` no arregla una saturación que pase
   dentro de la mezcla de Remotion, y el masterizado sube unos 2 dB, así que con un nivel alto recorta los golpes y el
