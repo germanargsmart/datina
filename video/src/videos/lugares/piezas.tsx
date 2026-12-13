@@ -1,0 +1,307 @@
+// Piezas animadas de los mapas de lugares (pedido del autor del 12/12/2026, después de elegir el mapa gris con degradé
+// G y el satélite sin cuadro C de Maquetas.tsx): el mismo dibujo de mapas.tsx, con su entrada. El último cuadro de cada
+// pieza es la maqueta aprobada.
+//
+// Reciben los datos (una fila por jurisdicción) y, si se quiere, los momentos en cuadros (`momentos`), para que un
+// video con voz las haga entrar con cue(). Todo con un solo reloj a 12 poses por segundo (enPoses) y los movimientos
+// de estilo/02-movimiento.md:
+// - el mapa se asienta (15 cuadros, sube 0,03 H y aparece) y cada provincia se pinta con su color, de norte a sur,
+// - cada rótulo: el borde de su provincia se dibuja, el punto crece, la línea va del punto al rótulo, el nombre sube
+//   desde su máscara y la caja amarilla se barre (18 cuadros, lineal como se midió) con la cifra que se enciende,
+// - la referencia: el título sube desde su máscara y la barra crece por máscara en 12 poses,
+// - el satélite se aclara, los límites se dibujan y la cámara se acerca despacio (+0,5% por segundo) hasta quedar
+//   como la maqueta en el último cuadro. El mapa gris va quieto: cada video lleva al menos una escena sin cámara.
+import React, { useMemo } from "react";
+import { AbsoluteFill, Easing, interpolate, interpolateColors, useCurrentFrame, useVideoConfig } from "remotion";
+import { Cuadricula, Papel, PAPEL } from "../../estilo/papel";
+import { DATINA, FirmaDatina } from "../../estilo/datina";
+import { enPoses } from "../../estilo/reloj";
+import { COURIER, GRIS, Palabra, PLAYFAIR, TINTA } from "../natalidad40/piezas";
+import { geo, zona } from "./Bocetos";
+import { Codo, Dato, disposicionGris, disposicionSatelite, enDegrade, GRIS_MAPA, LeyendaDegrade, MapaGris, OSCURO, Satelite, useMapa } from "./mapas";
+
+export type Fila = { codigo: string; nombre: string; valor: number };
+
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const tramo = (f: number, desde: number, duracion: number, easing: (t: number) => number) => interpolate(f, [desde, desde + duracion], [0, 1], { ...clamp, easing });
+
+// Lo que tarda un rótulo en quedar entero desde su momento
+export const DURACION_ROTULO = 34;
+
+// La entrada de un rótulo desde su momento `t0`, de 0 a 1 cada parte
+const entradaRotulo = (f: number, t0: number) => ({
+  provincia: tramo(f, t0, 10, Easing.inOut(Easing.cubic)),
+  punto: tramo(f, t0 + 2, 9, Easing.out(Easing.exp)),
+  trazo: tramo(f, t0 + 6, 10, Easing.out(Easing.quad)),
+  nombre: tramo(f, t0 + 14, 5, Easing.out(Easing.cubic)),
+  caja: tramo(f, t0 + 16, 18, (t) => t), // "Caja de color que se barre (C)": 18 cuadros, lineal como se midió
+  texto: f < t0 + 20 ? 0.4 : interpolate(f, [t0 + 20, t0 + 23], [0.4, 1], clamp),
+});
+
+// "Barra que crece (D)": 12 poses desde `desde`, con la curva medida evaluada en (k + 1) / 12
+const curvaBarra = Easing.bezier(0.1, 0.05, 0.65, 1);
+const barraQueCrece = (f: number, desde: number, fps: number) => {
+  if (f < desde) return 0;
+  const k = Math.floor(((f - desde) * 12) / fps);
+  return k >= 11 ? 1 : curvaBarra((k + 1) / 12);
+};
+
+// "Bajada que sube enfocándose (D)": sube un poco, se enfoca y pasa de 0,3 a 1 de opacidad en 4 poses
+const Bajada: React.FC<{ f: number; desde: number; L: number; H: number; style: React.CSSProperties; children: React.ReactNode }> = ({ f, desde, L, H, style, children }) => {
+  const k = tramo(f, desde, 10, Easing.out(Easing.quad));
+  return (
+    <div
+      style={{
+        ...style,
+        opacity: f < desde ? 0 : 0.3 + 0.7 * k,
+        translate: k < 1 ? `0px ${(1 - k) * 0.02 * H}px` : undefined,
+        filter: k < 1 ? `blur(${(1 - k) * 0.011 * L}px)` : undefined,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+// "Escala al entrar (A, tarjeta)": la hoja del título, con las claves medidas por pose
+const TARJETA = [0.64, 0.81, 0.9, 0.94, 0.97, 0.99, 1];
+
+// La pregunta, palabra por palabra (5 cuadros entre una y otra), y la fuente debajo, que sube enfocándose cuando la
+// pregunta está casi entera. Con `papel`, la hoja entra antes, creciendo. Termina igual que Encabezado (Bocetos.tsx).
+export const EncabezadoAnimado: React.FC<{ f: number; desde: number; pregunta: string; fuente: string; papel?: boolean }> = ({ f, desde, pregunta, fuente, papel = true }) => {
+  const { width: W, height: H, fps } = useVideoConfig();
+  const z = zona(W, H);
+  const L = Math.min(W, H);
+  const pose = Math.floor(((f - desde) * 12) / fps);
+  const palabras = pregunta.split(" ");
+  const primera = desde + (papel ? 4 : 0);
+  const fuenteDesde = primera + 5 * Math.max(0, palabras.length - 2) + 5;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: z.left,
+        top: z.top,
+        width: W - z.left - z.right - 0.17 * W,
+        padding: papel ? `${0.025 * L}px ${0.035 * L}px` : 0,
+        background: papel ? PAPEL : "transparent",
+        boxShadow: papel ? "0 6px 18px rgba(0,0,0,0.25)" : "none",
+        rotate: papel ? "-0.6deg" : "0deg",
+        scale: papel && pose < TARJETA.length - 1 ? String(TARJETA[Math.max(0, pose)]) : undefined,
+        opacity: papel ? (pose < 0 ? 0 : Math.min(1, (pose + 1) / 2)) : undefined,
+      }}
+    >
+      <div style={{ fontFamily: PLAYFAIR, fontStyle: "italic", fontWeight: 800, fontSize: 0.075 * L, lineHeight: 1.08, color: TINTA }}>
+        {palabras.map((p, i) => (
+          <React.Fragment key={i}>
+            {i ? " " : null}
+            <Palabra f={f} desde={primera + 5 * i} L={L}>
+              {p}
+            </Palabra>
+          </React.Fragment>
+        ))}
+      </div>
+      <Bajada f={f} desde={fuenteDesde} L={L} H={H} style={{ marginTop: 0.012 * L, fontFamily: COURIER, fontStyle: "italic", fontSize: 0.025 * L, lineHeight: 1.3, color: GRIS }}>
+        {fuente}
+      </Bajada>
+    </div>
+  );
+};
+
+const porCodigo = (filas: Fila[]) => {
+  const mapa = new Map(filas.map((p) => [p.codigo, p]));
+  return (codigo: string) => {
+    const p = mapa.get(codigo);
+    if (!p) throw new Error(`Falta el dato de ${codigo}`);
+    return p;
+  };
+};
+
+// ─── Mapa gris con degradé (G) ───────────────────────────────────────────────────────────────────────────────
+
+export type MomentosGris = { mapa: number; titulo: number; color: number; leyenda: number; rotulos: number[] };
+// Los momentos de siempre, desde `desde`: los rótulos entran cada 15 cuadros, cuando el mapa ya tiene sus colores
+export const momentosGris = (rotulos: number, desde = 0): MomentosGris => ({
+  mapa: desde,
+  titulo: desde + 2,
+  color: desde + 22,
+  leyenda: desde + 40,
+  rotulos: Array.from({ length: rotulos }, (_, i) => desde + 70 + 15 * i),
+});
+
+export const MapaGrisAnimado: React.FC<{
+  filas: Fila[]; // las 24 jurisdicciones
+  rotulos: string[]; // las que llevan su cifra, en el orden en que entran
+  cifra: (valor: number) => string; // de src/estilo/textos.ts
+  intensidad?: (valor: number) => number; // cuánto pesa cada valor en el degradé (sin signo, si no se dice otra cosa)
+  leyenda: { titulo: string; formato: (intensidad: number) => string };
+  nota: string;
+  pregunta: string;
+  fuente: string;
+  momentos?: MomentosGris;
+}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos }) => {
+  const frame = useCurrentFrame();
+  const { fps, width: W0, height: H0 } = useVideoConfig();
+  const f = enPoses(frame, fps);
+  const z = zona(W0, H0);
+  const { W, H, L, proyeccion, camino } = useMapa(z.left + 0.04 * W0, 0.36 * H0, W0 - z.right - 0.26 * W0, H0 - z.bottom - 0.02 * H0);
+  const m = momentos ?? momentosGris(rotulos.length);
+  if (m.rotulos.length !== rotulos.length) throw new Error("Cada rótulo necesita su momento");
+  const clave = rotulos.join(",");
+  const { rotulos: lugares, referencia } = useMemo(() => disposicionGris(clave ? clave.split(",") : [], proyeccion, camino, W, H), [clave, proyeccion, camino, W, H]);
+  // de norte a sur, para pintarlas de a una
+  const orden = useMemo(() => [...geo.features].sort((a, b) => camino.centroid(a)[1] - camino.centroid(b)[1]).map((g) => g.properties.codigo_indec), [camino]);
+  const fila = porCodigo(filas);
+  const pesos = filas.map((p) => intensidad(p.valor));
+  const menor = Math.min(...pesos);
+  const mayor = Math.max(...pesos);
+  const relleno = (c: string) => {
+    if (!filas.some((p) => p.codigo === c)) return GRIS_MAPA;
+    const final = enDegrade((intensidad(fila(c).valor) - menor) / (mayor - menor || 1));
+    const i = orden.indexOf(c);
+    const k = tramo(f, m.color + i * 0.6, 5, Easing.out(Easing.quad));
+    return k >= 1 ? final : interpolateColors(k, [0, 1], [GRIS_MAPA, final]);
+  };
+  const entradas = new Map(rotulos.map((c, i) => [c, entradaRotulo(f, m.rotulos[i])]));
+  const entrada = (c: string) => {
+    const e = entradas.get(c);
+    if (!e) throw new Error(`${c} no tiene momento`);
+    return e;
+  };
+  const asienta = tramo(f, m.mapa, 15, Easing.out(Easing.cubic));
+  const inicioBarra = m.leyenda + 4;
+  return (
+    <AbsoluteFill>
+      <Papel />
+      <Cuadricula W={W} H={H} />
+      <AbsoluteFill style={asienta < 1 ? { opacity: asienta, translate: `0px ${(1 - asienta) * 0.03 * H}px` } : undefined}>
+        <MapaGris W={W} H={H} L={L} camino={camino} resaltadas={new Set(rotulos)} relleno={relleno} contorno={new Set(rotulos)} dibujado={(c) => entrada(c).provincia} />
+      </AbsoluteFill>
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        {lugares.map(({ codigo, punto, x, y, vertical }) => (
+          <Codo
+            key={codigo}
+            desde={punto}
+            x={x - 0.008 * W}
+            y={y}
+            codo={x - 0.03 * W}
+            color={TINTA}
+            grosor={0.0022 * L}
+            radio={0.007 * L}
+            relleno={TINTA}
+            vertical={vertical}
+            anillo={PAPEL}
+            punto={entrada(codigo).punto}
+            trazo={entrada(codigo).trazo}
+          />
+        ))}
+      </svg>
+      {lugares.map(({ codigo, x, y }) => (
+        <Dato key={codigo} L={L} x={x} y={y} nombre={fila(codigo).nombre} cifra={cifra(fila(codigo).valor)} escala={0.9} entrada={entrada(codigo)} />
+      ))}
+      <LeyendaDegrade
+        L={L}
+        x={referencia.x}
+        y={referencia.y}
+        ancho={referencia.ancho}
+        titulo={leyenda.titulo}
+        menor={leyenda.formato(menor)}
+        mayor={leyenda.formato(mayor)}
+        entrada={{
+          titulo: tramo(f, m.leyenda, 5, Easing.out(Easing.cubic)),
+          barra: barraQueCrece(f, inicioBarra, fps),
+          menor: tramo(f, inicioBarra, 5, Easing.out(Easing.cubic)),
+          mayor: tramo(f, inicioBarra + 25, 5, Easing.out(Easing.cubic)),
+        }}
+      />
+      <Bajada f={f} desde={m.color + 4} L={L} H={H} style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
+        {nota}
+      </Bajada>
+      <EncabezadoAnimado f={f} desde={m.titulo} pregunta={pregunta} fuente={fuente} papel={false} />
+      <FirmaDatina zonaSegura />
+    </AbsoluteFill>
+  );
+};
+
+// ─── Satélite sin cuadro (C) ─────────────────────────────────────────────────────────────────────────────────
+
+export type MomentosSatelite = { titulo: number; bordes: number; rotulos: number[] };
+export const momentosSatelite = (rotulos: number, desde = 0): MomentosSatelite => ({
+  titulo: desde,
+  bordes: desde + 4,
+  rotulos: Array.from({ length: rotulos }, (_, i) => desde + 40 + 15 * i),
+});
+
+// Acercamiento lento de espera (02-movimiento.md, "Cámara"): +0,5% por segundo, parejo y a 12 poses. Termina en 1, el
+// tamaño de la maqueta, y nunca arranca por debajo de 0,95, lo que cubre el margen de la imagen (MARGEN)
+const POR_SEGUNDO = 0.005;
+const MARGEN = 0.03;
+
+export const SateliteAnimado: React.FC<{
+  filas: Fila[];
+  rotulos: string[]; // las que se marcan, en el orden en que entran
+  cifra: (valor: number) => string;
+  pregunta: string;
+  fuente: string;
+  momentos?: MomentosSatelite;
+}> = ({ filas, rotulos, cifra, pregunta, fuente, momentos }) => {
+  const frame = useCurrentFrame();
+  const { fps, width: W0, height: H0, durationInFrames } = useVideoConfig();
+  const f = enPoses(frame, fps);
+  const z = zona(W0, H0);
+  // el mapa termina un poco antes del borde de abajo, para que el rótulo de Tierra del Fuego entre debajo de las Malvinas
+  const { W, H, L, proyeccion, camino } = useMapa(z.left + 0.06 * W0, 0.37 * H0, W0 - z.right - 0.12 * W0, H0 - z.bottom - 0.05 * H0);
+  const m = momentos ?? momentosSatelite(rotulos.length);
+  if (m.rotulos.length !== rotulos.length) throw new Error("Cada rótulo necesita su momento");
+  const clave = rotulos.join(",");
+  const lugares = useMemo(() => disposicionSatelite(clave ? clave.split(",") : [], proyeccion, camino, W, H), [clave, proyeccion, camino, W, H]);
+  const fila = porCodigo(filas);
+  const entradas = new Map(rotulos.map((c, i) => [c, entradaRotulo(f, m.rotulos[i])]));
+  const entrada = (c: string) => {
+    const e = entradas.get(c);
+    if (!e) throw new Error(`${c} no tiene momento`);
+    return e;
+  };
+  const escala = Math.max(0.95, 1 - (POR_SEGUNDO * (enPoses(durationInFrames - 1, fps) - f)) / fps);
+  const aclara = tramo(f, m.titulo, 15, Easing.out(Easing.cubic)); // la imagen se aclara al empezar
+  return (
+    <AbsoluteFill style={{ background: OSCURO }}>
+      <AbsoluteFill style={escala < 1 ? { scale: String(escala) } : undefined}>
+        <Satelite
+          W={W}
+          H={H}
+          L={L}
+          proyeccion={proyeccion}
+          camino={camino}
+          resaltadas={new Set(rotulos)}
+          margen={MARGEN}
+          velo={0.22 + 0.38 * (1 - aclara)}
+          bordes={tramo(f, m.bordes, 14, Easing.inOut(Easing.cubic))}
+          resaltar={(c) => entrada(c).provincia}
+        />
+        <svg width={W} height={H} style={{ position: "absolute" }}>
+          {lugares.map(({ codigo, punto, y }) => (
+            <Codo
+              key={codigo}
+              desde={punto}
+              x={punto[0] + 0.09 * W}
+              y={y}
+              codo={punto[0] + 0.05 * W}
+              color="#ffffff"
+              grosor={0.002 * L}
+              radio={0.006 * L}
+              relleno={DATINA.sol}
+              punto={entrada(codigo).punto}
+              trazo={entrada(codigo).trazo}
+            />
+          ))}
+        </svg>
+        {lugares.map(({ codigo, x, y }) => (
+          <Dato key={codigo} L={L} x={x} y={y} nombre={fila(codigo).nombre} cifra={cifra(fila(codigo).valor)} claro escala={0.9} entrada={entrada(codigo)} />
+        ))}
+      </AbsoluteFill>
+      <EncabezadoAnimado f={f} desde={m.titulo} pregunta={pregunta} fuente={fuente} />
+      <FirmaDatina zonaSegura />
+    </AbsoluteFill>
+  );
+};

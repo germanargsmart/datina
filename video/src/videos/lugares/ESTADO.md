@@ -52,6 +52,29 @@ otras proporciones en el satélite. `Maquetas.tsx` (carpeta "Lugares" del Studio
   "Videos con lugares".
 - Las listas paran en cuatro y no en cinco porque Mendoza y Buenos Aires empatan (`primeras()` no corta un empate).
 
+## Piezas animadas (12 de diciembre de 2026)
+
+El autor pidió animar las dos elegidas. Quedan en tres archivos:
+
+- `mapas.tsx`: la geometría y el dibujo que comparten las maquetas y las piezas (centro visual, rótulos, líneas, mapa
+  gris, satélite y dónde va cada rótulo de G y de C). Las maquetas dan los mismos píxeles que antes de separarla.
+- `piezas.tsx`: `MapaGrisAnimado` y `SateliteAnimado`. Reciben una fila por jurisdicción (`codigo`, `nombre`,
+  `valor`), las que llevan cifra en el orden en que entran, la función de `textos.ts` que escribe la cifra, la pregunta
+  y la fuente. Los momentos (`momentos`) son opcionales, para que un video con voz las haga entrar con `cue()`. El
+  último cuadro de cada una es la maqueta aprobada (comparado píxel por píxel: cambian solo el sol de la firma, que
+  gira, y el borde de una letra).
+- `MapasAnimados.tsx`: las dos pruebas con los datos de natalidad, ocho segundos cada una (`LugaresMapaGris` y
+  `LugaresSatelite` en el Studio, con sus hojas de contacto).
+
+Cómo entran: en el mapa gris, el mapa se asienta, las provincias se pintan de norte a sur, crece la referencia y entra
+cada rótulo (el borde de la provincia, el punto, la línea, el nombre desde su máscara y la caja amarilla que se barre),
+de la que menos bajó a la que más, cada 15 cuadros. El mapa gris va quieto. En el satélite, la imagen se aclara, la hoja
+del título crece, los límites se dibujan, entran los rótulos igual y la cámara se acerca despacio (+0,5% por segundo)
+hasta quedar como la maqueta. Para eso la imagen se dibuja un 3% más grande de cada lado (`margen` de `Satelite`).
+
+El recorte de la NASA llega desde entonces hasta el meridiano de Greenwich: en los 10° Oeste quedaba una esquina oscura
+abajo a la derecha, también en la maqueta aprobada.
+
 ## Pendiente
 
 - **Las bases antárticas no se pueden publicar todavía.** La tabla de bases del sitio está entre las de COMNAP
@@ -60,12 +83,12 @@ otras proporciones en el satélite. `Maquetas.tsx` (carpeta "Lugares" del Studio
   condición, o los lugares salen de otra fuente.
 - **Fotos de bases:** Commons tiene una sola foto con licencia libre (la bahía Esperanza). No hay de Marambio ni de
   Carlini con licencia libre en la búsqueda del 12 de diciembre de 2026.
-- **El satélite alcanza para cuadros quietos** (45 px por grado en la Argentina, 15 en la Antártida), no para acercarse a
-  una provincia. `FondoSatelital` todavía no está pensado para movimientos de cámara.
+- **El satélite alcanza para cuadros quietos y para el acercamiento lento** (45 px por grado en la Argentina, 15 en la
+  Antártida), no para acercarse a una provincia: la imagen se reproyecta una sola vez y la cámara la agranda.
 - **Peso:** las 16 imágenes suman unos 17 MB en el repositorio.
 
-- Pasar el mapa gris G y el satélite C a piezas animadas reutilizables. La foto con cifras y la Antártida esperan su
-  propia ronda de maquetas.
+- Que el autor apruebe el movimiento de las dos piezas. La foto con cifras y la Antártida esperan su propia ronda de
+  maquetas.
 - Sumar los tres tratamientos a las reglas del motor (`REGLAS.md`). El 12 de diciembre de 2026 no se tocaron porque otra
   sesión las estaba cambiando (motor v3). Sumar también la NASA a los bancos de
   `estilo/06-imagenes.md`: solo lo hecho por la NASA, que según su página de uso de imágenes en general no tiene

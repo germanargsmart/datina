@@ -83,7 +83,7 @@ A corregir en la fase 6 (no son del sitio): #62a3c9 y #75b3d5 en `PruebaGraficoP
 | La clave (`.env`) y las voces (`public/voz/`) no se suben | `.gitignore` | sí |
 
 ## Piezas que ningún video usa
-`TexturaPapelViva` (`papel.tsx`), `HojaQueEntra` (`transiciones.tsx`), `TrazoMarcador` (`trazos.tsx`, solo en `PruebaPiezasV2`) y `RecorteArchivo` con `licencias.ts` (`archivo.tsx`, registro vacío).
+`TexturaPapelViva` (`papel.tsx`), `HojaQueEntra` (`transiciones.tsx`), `TrazoMarcador` (`trazos.tsx`, solo en `PruebaPiezasV2`), `RecorteArchivo` con `licencias.ts` (`archivo.tsx`, registro vacío) y `MapaGrisAnimado` y `SateliteAnimado` (`src/videos/lugares/piezas.tsx`, solo en sus pruebas).
 
 ## Para confirmar
 Reemplazos que la bitácora no declara. Se toma el más reciente como vigente:

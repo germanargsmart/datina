@@ -3,6 +3,7 @@ import { BocetoSalarios40 } from "./videos/salarios40/Boceto";
 import { BocetoNatalidad40 } from "./videos/natalidad40/Boceto";
 import { BocetoAtlasAntartida, BocetoAtlasArgentina, BocetoFotoCifras, BocetoMapaGris } from "./videos/lugares/Bocetos";
 import { MapaGrisA, MapaGrisB, MapaGrisC, MapaGrisD, MapaGrisE, MapaGrisF, MapaGrisG, SateliteA, SateliteB, SateliteC, SateliteD, SateliteE } from "./videos/lugares/Maquetas";
+import { DURACION_LUGARES, marcasMapaGris, marcasSatelite, PruebaMapaGris, PruebaSatelite } from "./videos/lugares/MapasAnimados";
 import { duracionNatalidad, marcasNatalidad, Natalidad40 } from "./videos/natalidad40/Natalidad40";
 import { MyComposition } from "./Composition";
 import { datosReferencia, GraficoPapel } from "./videos/prueba-d/GraficoPapel";
@@ -100,6 +101,9 @@ export const RemotionRoot: React.FC = () => {
         <Still id="MaquetaSateliteC" component={conGuias(SateliteC)} width={1080} height={1920} />
         <Still id="MaquetaSateliteD" component={conGuias(SateliteD)} width={1080} height={1920} />
         <Still id="MaquetaSateliteE" component={conGuias(SateliteE)} width={1080} height={1920} />
+        {/* Las dos elegidas, animadas (piezas.tsx) */}
+        <Composition id="LugaresMapaGris" component={conGuias(PruebaMapaGris)} durationInFrames={DURACION_LUGARES} fps={30} width={1080} height={1920} defaultProps={{ marcas: marcasMapaGris }} />
+        <Composition id="LugaresSatelite" component={conGuias(PruebaSatelite)} durationInFrames={DURACION_LUGARES} fps={30} width={1080} height={1920} defaultProps={{ marcas: marcasSatelite }} />
       </Folder>
       <Folder name="Natalidad-40s">
         {/* La versión que se publica, con la voz de Claudio Antoci de ElevenLabs (elegida por el autor el 11/12/2026) */}
