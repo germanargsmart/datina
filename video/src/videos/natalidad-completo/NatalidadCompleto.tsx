@@ -234,10 +234,11 @@ const MARCAS_EDAD = [
 
 // Los efectos. El comentario del 13 de diciembre de 2026 pidió "un efecto de sonido cuando aparece algo, cuando escribe
 // algo": los que había quedaban unos 20 dB debajo de la voz y casi no se oían. `nivel` los multiplica a todos (1 es
-// como estaban), sin pasar de 1, y se suman la tecla en cada palabra de los títulos, el barrido de cada movimiento de
+// como estaban). Remotion acepta volúmenes de más de 1 (probado el 13/12/2026) y masterizar.mjs recorta los picos
+// que pasarían de −2 dB. Se suman la tecla en cada palabra de los títulos, el barrido de cada movimiento de
 // cámara, el papel del detalle de Tierra del Fuego, el lápiz de las líneas de la OCDE y un pulso por cada caja de las
-// edades. `cuadros` corta el efecto (el lápiz dura lo que se dibuja la línea).
-type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara" | "tecla"; desde: number; volumen: number; cuadros?: number };
+// edades.
+type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara" | "tecla"; desde: number; volumen: number };
 const rotulo = (t0: number): Efecto[] => [
   { archivo: "lapiz", desde: t0, volumen: 0.2 }, // el borde de la provincia
   { archivo: "tick-dato", desde: t0 + 16, volumen: 0.35 }, // la caja con la cifra
@@ -257,11 +258,13 @@ const efectos = (nivel: number): Efecto[] =>
     { archivo: "whoosh-camara", desde: C.foco, volumen: 0.3 }, // la cámara va a Tierra del Fuego
     { archivo: "papel", desde: C.foco + 12, volumen: 0.25 }, // su detalle
     { archivo: "whoosh-camara", desde: C.caida, volumen: 0.3 }, // y vuelve
-    { archivo: "lapiz", desde: C.paises, volumen: 0.2, cuadros: DIBUJO_LINEA }, // las líneas de la OCDE
+    // las líneas de la OCDE: el lápiz dura 30 cuadros y la línea se dibuja en 24, pero cortarlo ahí lo terminaba en seco
+    // (a los 0,8 s todavía suena a −13 dB). Se apaga solo hacia el segundo
+    { archivo: "lapiz", desde: C.paises, volumen: 0.2 },
     ...EDADES.map((e): Efecto => ({ archivo: "tick-dato", desde: e.desde + 20, volumen: 0.3 })), // la caja de cada edad
     { archivo: "whoosh-camara", desde: C.joven, volumen: 0.25 }, // la cámara se acerca a las más jóvenes
     ] satisfies Efecto[]
-  ).map((e) => ({ ...e, volumen: Math.min(1, e.volumen * nivel) }));
+  ).map((e) => ({ ...e, volumen: e.volumen * nivel }));
 // Los que tenía el video antes del comentario
 const EFECTOS_ANTES: Efecto[] = [
   { archivo: "whoosh-camara", desde: 0, volumen: 0.3 }, // la cámara se aleja sobre el satélite
@@ -688,7 +691,7 @@ export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Ma
         <Audio src={staticFile(pieza.archivo)} volume={(c) => VOZ.volumen * volumenMusica((c / fps) * 1000, { tramos, apagarEnMs: (himnoDesde / fps) * 1000 })} />
       ) : null}
       {efectos(nivelEfectos).map((e, i) => (
-        <Sequence key={i} from={e.desde} durationInFrames={e.cuadros} layout="none">
+        <Sequence key={i} from={e.desde} layout="none">
           <Audio src={staticFile(`sonidos/${e.archivo}.wav`)} volume={e.volumen} />
         </Sequence>
       ))}
