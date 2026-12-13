@@ -47,6 +47,10 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 - [Movilidad: ¿Cuánto se usa el transporte público, cuántos autos y motos se patentan y cuánto cuesta la nafta?](https://datina.com.ar/movilidad): Cada dato con su fuente, su período y su tabla para descargar.
 - [Naturaleza y ambiente: ¿Cuánto territorio está protegido, cuánto se pesca, dónde se siembra soja, cuántos glaciares hay, cuánto cambió la temperatura y qué hay en la Antártida?](https://datina.com.ar/naturaleza): Cada dato con su fuente, su período y su tabla para descargar.
 
+## Cultura y deportes
+
+- [Deportes: ¿Cuántas medallas ganó la Argentina en los Juegos Olímpicos?](https://datina.com.ar/deportes): Cada dato con su fuente, su período y su tabla para descargar.
+
 ## Provincias
 
 - [Tu provincia](https://datina.com.ar/provincia): El perfil de cada provincia: sus indicadores frente al total del país, su posición entre las 24 jurisdicciones, su historia y las provincias que más se le parecen.

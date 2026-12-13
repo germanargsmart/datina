@@ -330,7 +330,7 @@ const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(String(s).replace(/<[^>]*
 const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " " + yE(xs[xs.length - 1]) : xs.join("");
 const grados = v => (v > 0 ? "+" : "") + n2(v) + " °C";
 const e = R.energia, nac = R.nacimientos, s = R.suicidio, em = R.empleo, mo = R.mortalidad, su = R.sube,
-  pz = R.pisa, es = R.escolarizacion, ap = R.aprender, nt = R.naturaleza, tu = R.turismo, ANT = R.antartida;
+  pz = R.pisa, es = R.escolarizacion, ap = R.aprender, nt = R.naturaleza, tu = R.turismo, ANT = R.antartida, dpt = R.deportes;
 const movio = v => `${v < 0 ? "bajaron" : "subieron"} ${pct(Math.abs(v))}`;
 const cambio = v => v === 0 ? "no cambió" : `${v < 0 ? "bajó" : "subió"} ${Math.abs(v)} ${Math.abs(v) === 1 ? "punto" : "puntos"}`;
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -1313,6 +1313,17 @@ const notaDist = (c, cod) => { const d = c.dist && DIST[c.dist]?.[NOMBRES[cod]],
   return [d ? d.corto || d.motivo : "", a ? `Dato de ${a}, el último que publicó.` : ""].filter(Boolean).join(" "); };
 const sinContar = (clave, terrs) => terrs.length ? `, sin contar ${terrs.join(" y ")}: ${terrs.map(t => DIST[clave][t].motivo).join(". ")}` : "";
 const TX = {
+  "olim-medallas": `De las ${n0(dpt.olim_medallas)} medallas olímpicas de la Argentina, ${n0(dpt.olim_oro)} fueron de oro, ${n0(dpt.olim_plata)} de plata ${yE(`${n0(dpt.olim_bronce)} de bronce`)}. ` +
+    // Deportes, Juegos Olímpicos (12 de diciembre de 2026). La cifra destacada ya dice el total: el texto lo reparte y nombra las mejores
+    // ediciones (pueden empatar: 1928, 1936 y 1948 con siete) y las que no dieron medallas
+    `${dpt.olim_max_anios.length > 1 ? `Las ediciones con más medallas fueron las de ${lista(dpt.olim_max_anios.map(String))}, con ${n0(dpt.olim_max)} cada una` : `La edición con más medallas fue la de ${dpt.olim_max_anios[0]}, con ${n0(dpt.olim_max)}`}. ` +
+    `Desde ${dpt.olim_ini_oficial}, la delegación volvió sin medallas ${dpt.olim_sin_medalla.length === 1 ? "solo de " + dpt.olim_sin_medalla[0] : "de " + lista(dpt.olim_sin_medalla)}. ` +
+    `En ${dpt.olim_ult_sede} ${dpt.olim_ult} ganó ${dpt.olim_ult_medallas === 1 ? "una" : n0(dpt.olim_ult_medallas)}.`,
+  "olim-deportes": `${dpt.olim_dep_1} es el deporte que más medallas olímpicas le dio a la Argentina: ${n0(dpt.olim_dep_1_n)}, ${n0(dpt.olim_dep_1_oro)} de oro. ` +
+    `Hubo medallas en ${n0(dpt.olim_deportes)} deportes. El último oro fue ${dpt.olim_oro_ult.length > 1 ? "para " + lista(dpt.olim_oro_ult.map((g, i) => `${g}, en ${inicialMin(dpt.olim_oro_ult_dep[i])}`)) : `el de ${dpt.olim_oro_ult[0]}, en ${inicialMin(dpt.olim_oro_ult_dep[0])}`}, en ${dpt.olim_oro_ult_anio}.`,
+  "olim-atletas": `En ${dpt.olim_ult_sede} ${dpt.olim_ult} compitieron ${n0(dpt.olim_ult_atletas)} atletas argentinos, de los que ${n0(dpt.olim_ult_mujeres)} eran mujeres (el ${pct(dpt.olim_pct_mujeres_ult)}). ` +
+    `Nunca compitieron tantos como en ${dpt.olim_atl_max_sede} ${dpt.olim_atl_max_anio}: ${n0(dpt.olim_atl_max)}. ` +
+    `En los Juegos de invierno compitió en ${n0(dpt.olim_inv_ediciones)} ediciones, la última en ${dpt.olim_inv_ult_sede} ${dpt.olim_inv_ult}, y nunca ganó una medalla.`,
   // ---- construcción y vivienda (etapa 18)
   // la cifra destacada ya dice la variación frente al mismo mes del año anterior: el texto empieza por lo que va del año
   isac: `Entre enero y ${MESES[CN.isac_ytd.mes - 1]} de ${CN.isac_ytd.anio}, la actividad de la construcción medida por el ISAC ${creceCae(CN.isac_ytd.var)} contra los mismos meses de ${CN.isac_ytd.anio - 1}. ` +
@@ -2915,6 +2926,7 @@ parte("empresas");  // Empresas: scripts/partes/empresas.js
 parte("construccion");  // Construcción: scripts/partes/construccion.js
 parte("gobierno");  // Gobierno: scripts/partes/gobierno.js
 parte("turismo");  // Turismo: scripts/partes/turismo.js
+parte("deportes");  // Deportes: scripts/partes/deportes.js
 parte("justicia");  // Justicia: scripts/partes/justicia.js
 parte("seguridad");  // Seguridad: scripts/partes/seguridad.js
 parte("curiosidades");  // Curiosidades: scripts/partes/curiosidades.js
@@ -3835,6 +3847,12 @@ const CLAVE = {
   "f-cumbres": [n0(nt.cu_top_v), `metros sobre el nivel del mar: ${nt.cu_top}, en ${nt.cu_top_prov}, la cumbre más alta del país`, `metros: ${nt.cu_top}, la cumbre más alta del país`],
   "f-especies": [n0(nt.esp_top_v), `especies animales registradas en ${nt.esp_top}, el área nacional con más registros`, `especies animales registradas en ${nt.esp_top}, el área con más registros`],
   "f-visitas": [n1(nt.vis / 1e6), `millones de visitas a parques nacionales en ${nt.vis_anio}`, `millones de visitas en ${nt.vis_anio}`],
+  "f-olimpicos-medallas": [n0(dpt.olim_medallas), `medallas ganó la Argentina en los Juegos Olímpicos de verano de ${dpt.olim_ini} a ${dpt.olim_ult}`,
+    `medallas olímpicas de ${dpt.olim_ini} a ${dpt.olim_ult}`],
+  "f-olimpicos-deportes": [n0(dpt.olim_dep_1_n), `medallas olímpicas ganó la Argentina en ${inicialMin(dpt.olim_dep_1)}, el deporte que más le dio, de ${dpt.olim_ini} a ${dpt.olim_ult}`,
+    `medallas en ${inicialMin(dpt.olim_dep_1)} de ${dpt.olim_ini} a ${dpt.olim_ult}`],
+  "f-olimpicos-atletas": [n0(dpt.olim_ult_atletas), `atletas compitieron por la Argentina en los Juegos Olímpicos de ${dpt.olim_ult_sede} ${dpt.olim_ult}`,
+    `atletas en ${dpt.olim_ult_sede} ${dpt.olim_ult}`],
   "f-receptivo": [n1(tu.turistas / 1e6), `millones de turistas no residentes llegaron al país en ${tu.anio}`, `millones en ${tu.anio}, por todos los pasos de frontera`],
   "f-hoteles": [n1(tu.eoh_total), `millones de viajeros se hospedaron en hoteles y parahoteles en ${tu.eoh_anio}`, `millones en ${tu.eoh_anio}, en las localidades relevadas`],
   // E11: la cifra de la vista inicial, cada 1.000 habitantes. Antes era la cantidad de CABA, que está en la otra vista
@@ -5744,6 +5762,7 @@ const SERIE_CIFRA = {
   "x-demanda-ytd": () => SERIE_CIFRA["x-demanda-total"](),
   "f-meses": () => { const c = s => IDIOMA === "en" ? EN.f.mesCorto(MESES.indexOf(s) + 1) : s.slice(0, 3);
     return serieM("Demanda eléctrica por mes, en gigavatios hora", T.energia_estacionalidad.map(r => [c(MESES[r.mes - 1]), r.gwh]), n0, 12, c(e.mes_max)); },
+  "f-olimpicos-medallas": () => serieM("Medallas en cada Juego Olímpico de verano", T.olimpicos_ediciones.filter(r => r.temporada === "verano").map(r => [r.anio, r.medallas]), n0),
   "f-receptivo": () => serieM("Turistas no residentes por año, en millones", T.turistas_no_residentes_anual.map(r => [r.anio, r.turistas / 1e6]), n1),
   "x-turistas-doce": () => SERIE_CIFRA["f-receptivo"](),
   "f-hoteles": () => serieM("Viajeros en hoteles y parahoteles por año, en millones", T.viajeros_hoteles_anual.map(r => [r.anio, r.total / 1e6]), n1),

@@ -684,6 +684,17 @@
    ]
   },
   {
+   "id": "org:olympedia",
+   "nombre": "Olympedia, base histórica de los Juegos Olímpicos",
+   "sigla": "Olympedia",
+   "depende": "OlyMADMen (historiadores olímpicos)",
+   "url": "https://www.olympedia.org/countries/ARG",
+   "alias": [
+    "Olympedia",
+    "OlyMADMen"
+   ]
+  },
+  {
    "id": "org:ats",
    "nombre": "Secretaría del Tratado Antártico",
    "sigla": "ATS",
@@ -2957,6 +2968,28 @@
    "url": "https://api.indec.gob.ar/v1/comercio_exterior_importacion_bienes"
   },
   {
+   "id": "ds:olimpicos_ediciones.csv",
+   "nombre": "Argentina en cada edición de los Juegos Olímpicos: atletas y medallas",
+   "fuente": "org:olympedia",
+   "ruta": "datos/manual/olimpicos_ediciones.csv",
+   "armado": "2026-12-12",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "\"manual\" / \"olimpicos_ediciones.csv\""
+   }
+  },
+  {
+   "id": "ds:olimpicos_medallas.csv",
+   "nombre": "Medallas olímpicas de la Argentina, con su prueba y quién la ganó",
+   "fuente": "org:olympedia",
+   "ruta": "datos/manual/olimpicos_medallas.csv",
+   "armado": "2026-12-12",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "\"manual\" / \"olimpicos_medallas.csv\""
+   }
+  },
+  {
    "id": "ds:antartida_instalaciones.csv",
    "nombre": "Lista de instalaciones antárticas, fija, de noviembre de 2024",
    "fuente": "org:comnap",
@@ -3203,6 +3236,54 @@
   }
  ],
  "aristas": [
+  {
+   "tipo": "alimenta",
+   "de": "ds:olimpicos_ediciones.csv",
+   "a": "f-olimpicos-medallas",
+   "tabla": "olimpicos_ediciones",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"olimpicos_ediciones.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"olimpicos_ediciones\": olim_"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:olimpicos_medallas.csv",
+   "a": "f-olimpicos-deportes",
+   "tabla": "olimpicos_medallas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"olimpicos_medallas.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"olimpicos_medallas\": olim_"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:olimpicos_ediciones.csv",
+   "a": "f-olimpicos-atletas",
+   "tabla": "olimpicos_ediciones",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"olimpicos_ediciones.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"olimpicos_ediciones\": olim_"
+    }
+   ]
+  },
   {
    "tipo": "alimenta",
    "de": "ds:sipa_provincias.csv",

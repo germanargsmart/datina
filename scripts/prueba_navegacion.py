@@ -16,7 +16,7 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 SITIO = RAIZ / "sitio"
 BARRA = ["temas", "provincias", "historias", "herramientas"]
 NOMBRES = ["Temas", "Provincias", "Historias", "Herramientas"]
-PIE = ["Personas y bienestar", "Trabajo y economía", "Estado y sociedad", "Territorio y recursos", "Provincias", "Historias con datos",
+PIE = ["Personas y bienestar", "Trabajo y economía", "Estado y sociedad", "Territorio y recursos", "Cultura y deportes", "Provincias", "Historias con datos",
        "Herramientas", "Datina"]
 # las direcciones que el sitio tenía el 22 de octubre de 2026, antes del rediseño: ninguna puede desaparecer
 DIRECCIONES = """404 a-alquiler-pobreza a-atn-presupuesto a-cloacas-mortalidad a-cobertura-adolescentes a-cobertura-esperanza a-dolar-inversion

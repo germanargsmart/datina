@@ -384,6 +384,15 @@
     "contiene": "unidad: L.opUnidad(), data: T.obra_publica_serie});"
    }
   },
+  "olimpicos_deportes": {
+   "en": [
+    "f-olimpicos-deportes"
+   ],
+   "evidencia": {
+    "archivo": "scripts/partes/deportes.js",
+    "contiene": "const filas = T.olimpicos_deportes.map(r => ({...r, codigo_indec: r.deporte, territorio: r.deporte}));"
+   }
+  },
   "parques_nacionales_lista": {
    "en": [
     "f-parques"

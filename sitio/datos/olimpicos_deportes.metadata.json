@@ -1,0 +1,69 @@
+{
+ "tabla": "olimpicos_deportes.csv",
+ "titulo": "¿En qué deportes ganó más medallas?",
+ "descripcion": "Medallas olímpicas de la Argentina por deporte, Juegos de verano de 1900 a 2024",
+ "seccion": "Deportes",
+ "ficha": "https://datina.com.ar/deportes#f-olimpicos-deportes",
+ "fuente": "Olympedia (OlyMADMen), medallistas argentinos de cada edición.",
+ "organismos": [
+  "Olympedia, base histórica de los Juegos Olímpicos"
+ ],
+ "actualizacion": "Se actualiza después de cada edición de los Juegos Olímpicos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 1900,
+ "anio_hasta": 2024,
+ "filas": 20,
+ "columnas": [
+  {
+   "nombre": "deporte",
+   "tipo": "Texto",
+   "valores": "20 valores distintos"
+  },
+  {
+   "nombre": "oro",
+   "tipo": "Número",
+   "valores": "0 a 7"
+  },
+  {
+   "nombre": "plata",
+   "tipo": "Número",
+   "valores": "0 a 7"
+  },
+  {
+   "nombre": "bronce",
+   "tipo": "Número",
+   "valores": "0 a 10"
+  },
+  {
+   "nombre": "medallas",
+   "tipo": "Número",
+   "valores": "1 a 24"
+  },
+  {
+   "nombre": "primera",
+   "tipo": "Número",
+   "valores": "1.924 a 2.024"
+  },
+  {
+   "nombre": "ultima",
+   "tipo": "Número",
+   "valores": "1.928 a 2.024"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/olimpicos_medallas.csv",
+   "nombre": "Medallas olímpicas de la Argentina, con su prueba y quién la ganó",
+   "organismo": "Olympedia",
+   "armado": "2026-12-12"
+  }
+ ],
+ "licencia": "Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿En qué deportes ganó más medallas? Con datos de Olympedia (OlyMADMen), medallistas argentinos de cada edición. https://datina.com.ar/deportes#f-olimpicos-deportes. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG",
+ "datos_actualizados": "05/12/2026"
+}
