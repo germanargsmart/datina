@@ -5,7 +5,8 @@
 // 2. Las jurisdicciones: el país se divide en sus 24, se pinta con el degradé y siguen los momentos de
 //    NatalidadProvincias (la que menos bajó, las cuatro que más y el detalle de Tierra del Fuego).
 // 3. La OCDE (corte): cuánto bajaron los nacimientos desde 2014 en la Argentina y en los 38 países de la OCDE.
-// 4. Las edades (corte): los nacimientos de 2014 y de 2024 por edad de la madre, cuánto bajaron y qué grupo tuvo más.
+// 4. Las edades (corte): los nacimientos de 2014 y de 2024 según la edad al tener un hijo, cuánto bajaron y qué grupo
+//    tuvo más. Sin "madre" (pedido del autor del 13 de diciembre de 2026).
 // Y el cierre con el sol.
 //
 // Tres medidas en un video, y cada parte dice la suya en su fuente: el país, la OCDE y las edades cuentan
@@ -447,7 +448,7 @@ const EscenaEdades: React.FC<{ f: number }> = ({ f }) => {
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", left: izq, top: leyendaY, width: ancho, display: "flex", justifyContent: "space-between", fontFamily: COURIER, fontWeight: 700, fontSize: 0.022 * L, color: TINTA, opacity: leyenda }}>
-        <span>Edad de la madre</span>
+        <span>Edad al tener un hijo</span>
         <span>
           {muestra(ANTES, datos.anioPico)}
           {muestra(AHORA, datos.anioUlt)}
@@ -512,7 +513,7 @@ const FUENTES = {
   pais: `Nacimientos registrados en la Argentina, ${datos.anioPico} a ${datos.anioUlt}. Fuente: ${datos.fuente}`,
   provincias: fuenteGris,
   ocde: `Nacimientos por año, cambio desde ${datos.anioPico}, ${datos.anioPico} a ${datos.anioUlt}. Fuentes: ${datos.natalidadFuente} y, para la OCDE, Banco Mundial`,
-  edades: `Nacimientos registrados por edad de la madre, ${datos.anioPico} y ${datos.anioUlt}. Fuente: ${datos.fuente}`,
+  edades: `Nacimientos registrados según la edad al tener un hijo, ${datos.anioPico} y ${datos.anioUlt}. Fuente: ${datos.fuente}`,
 };
 
 // ─── El video ────────────────────────────────────────────────────────────────────────────────────────────────

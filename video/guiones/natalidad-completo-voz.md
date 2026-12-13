@@ -22,7 +22,7 @@ Lo escribe `node scripts/guion-voz-natalidad-completo.mjs` con los datos de 2024
 
 9. (La OCDE) En los 38 países de la OCDE, juntos, los nacimientos bajaron 15,7% en esos mismos años. En la Argentina, 46,8%.
 
-10. (Las edades) ¿En qué edades bajó más? En todas, y más cuanto más joven la madre.
+10. (Las edades) ¿En qué edades bajó más? En todas, y más cuanto más baja la edad.
 
 11. (Las edades) En 2014, el grupo con más nacimientos era el de 20 a 24 años. En 2024, el de 25 a 29.
 

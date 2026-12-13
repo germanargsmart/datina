@@ -73,10 +73,11 @@ if (d.ocdeUlt !== d.anioUlt) throw new Error(`La OCDE llega a ${d.ocdeUlt} y el 
 if (d.ocdeCaida >= 0) throw new Error("Los nacimientos de la OCDE no bajaron: reescribir");
 if (Math.abs(d.ocdeCaida) >= Math.abs(d.caida)) throw new Error("La OCDE bajó tanto o más que la Argentina: revisar la comparación");
 
-// ─── Las edades (la frase B de Natalidad40, elegida por el autor el 12/12/2026) ──────────────────────────────
+// ─── Las edades (la frase B de Natalidad40, elegida por el autor el 12/12/2026, sin "madre": el 13/12/2026 el autor
+// pidió no decirlo y eligió "más cuanto más baja la edad") ────────────────────────────────────────────────────────
 if (d.edades.some((e) => e.variacion >= 0)) throw new Error("Los nacimientos no bajaron en todas las edades: reescribir");
 if (d.edades.some((e, i) => i > 0 && e.variacion < d.edades[i - 1].variacion)) {
-  throw new Error("La baja no es más fuerte cuanto más joven la madre: reescribir");
+  throw new Error("La baja no es más fuerte cuanto más baja la edad: reescribir");
 }
 const masNacimientos = (clave) => d.edades.reduce((a, e) => (e[clave] > a[clave] ? e : a));
 const [grupoIni, grupoFin] = [masNacimientos("ini"), masNacimientos("fin")];
@@ -105,7 +106,7 @@ const frases = [
     id: "ocde",
     texto: `En los 38 países de la OCDE, juntos, los nacimientos bajaron ${pct(d.ocdeCaida)} en esos mismos años. En la Argentina, ${pct(d.caida)}.`,
   },
-  { parte: "edades", id: "pregunta", texto: `${PREGUNTAS.edades} En todas, y más cuanto más joven la madre.` },
+  { parte: "edades", id: "pregunta", texto: `${PREGUNTAS.edades} En todas, y más cuanto más baja la edad.` },
   {
     parte: "edades",
     id: "grupo",
