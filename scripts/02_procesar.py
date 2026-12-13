@@ -9021,6 +9021,69 @@ agregar(pd.DataFrame({"codigo_indec": ["AGLO"], "territorio": ["31 aglomerados u
                       "valor": [inf_p.informalidad_ultimo_trimestre]}),
         "informalidad_ocupados_31_aglomerados", "% de las personas ocupadas", "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases")
 
+# ---------------------------------------------------------------- composición del empleo (12 de diciembre de 2026, pedido del autor: cuánto empleo se
+# creó, cuánto registrado y cuánto no, y cómo se compone hoy). Dos series de la API de Series de Tiempo (01_descargar.py, FUENTES), total del país:
+# - los puestos de trabajo de la Cuenta de Generación del Ingreso del INDEC, trimestral desde 2016, en miles: asalariados registrados, asalariados
+#   no registrados y no asalariados (cuentapropistas, patrones y familiares, registrados o no: la cuenta no los separa). Son puestos y no personas:
+#   quien tiene dos trabajos cuenta dos veces. Es la única serie oficial del país entero que separa el empleo asalariado no registrado desde 2016
+#   (la condición de formalidad de la EPH existe recién desde el cuarto trimestre de 2023, ver la informalidad, arriba)
+# - los trabajadores registrados según su modalidad ocupacional principal (Secretaría de Trabajo), mensual desde enero de 2012, en miles de
+#   personas: cada persona una sola vez. La serie original, con estacionalidad: por eso las comparaciones son del mismo mes o del mismo trimestre
+# Prefijo de este bloque: emc_
+emc_p = pd.read_csv(CRUDO / "indec_cgi_puestos.csv", parse_dates=["indice_tiempo"]).rename(columns={
+    "total_general_puestos_trabajo": "total", "total_general_puestos_trabajo_asalariado_registrado": "asalariados_registrados",
+    "total_general_asalariados_no_reg": "asalariados_no_registrados", "total_general_puestos_trab_no_asal": "no_asalariados"}).dropna()
+emc_r = pd.read_csv(CRUDO / "trabajo_registrado_modalidad.csv", parse_dates=["indice_tiempo"]).rename(columns={
+    "total_estacionalidad": "total", "asalariados_priv_estacionalidad": "asalariados_privados", "asalariados_pub_estacionalidad": "asalariados_publicos",
+    "asalariados_casas_particulares_estacionalidad": "casas_particulares", "independientes_autonomos_estacionalidad": "autonomos",
+    "independientes_monotributo_estacionalidad": "monotributo", "independientes_monotributo_social_estacionalidad": "monotributo_social"}).dropna()
+EMC_P = ["asalariados_registrados", "asalariados_no_registrados", "no_asalariados"]
+EMC_R = ["asalariados_privados", "asalariados_publicos", "casas_particulares", "autonomos", "monotributo", "monotributo_social"]
+assert list(emc_p.columns) == ["indice_tiempo", "total", *EMC_P] and list(emc_r.columns) == ["indice_tiempo", "total", *EMC_R], "cambiaron las columnas del empleo"
+assert emc_p.indice_tiempo.is_unique and emc_r.indice_tiempo.is_unique and len(emc_p) >= 40 and len(emc_r) >= 170, "las series del empleo vinieron incompletas"
+assert emc_p.indice_tiempo.iloc[0] == pd.Timestamp("2016-01-01") and emc_r.indice_tiempo.iloc[0] == pd.Timestamp("2012-01-01"), "cambió el comienzo de las series del empleo"
+# las partes suman el total (en las dos series cierra al centésimo de miles) y los totales están en miles: 15 a 30 millones de puestos, 9 a 17 millones de registrados
+assert (emc_p[EMC_P].sum(axis=1) - emc_p.total).abs().max() < 1 and (emc_r[EMC_R].sum(axis=1) - emc_r.total).abs().max() < 1, "las partes del empleo no suman el total"
+assert emc_p.total.between(15000, 30000).all() and emc_r.total.between(9000, 17000).all(), "el empleo salió fuera de lo esperado (¿cambió la unidad?)"
+assert emc_p.indice_tiempo.iloc[-1] >= pd.Timestamp.now().normalize() - pd.DateOffset(months=15), "la serie de puestos de trabajo quedó vieja"
+assert emc_r.indice_tiempo.iloc[-1] >= pd.Timestamp.now().normalize() - pd.DateOffset(months=12), "la serie de trabajadores registrados quedó vieja"
+emc_p["periodo"] = emc_p.indice_tiempo.dt.quarter.astype(str) + "T" + emc_p.indice_tiempo.dt.year.astype(str)
+emc_r["mes"] = emc_r.indice_tiempo.dt.strftime("%Y-%m")
+empleo_puestos = emc_p[["periodo", "total", *EMC_P]].round(4).reset_index(drop=True)
+for _emc_k in EMC_P:
+    empleo_puestos["pct_" + _emc_k] = (empleo_puestos[_emc_k] / empleo_puestos.total * 100).round(4)
+empleo_registrado_modalidad = emc_r[["mes", "total", *EMC_R]].round(4).reset_index(drop=True)
+# la comparación larga: el último dato contra el mismo trimestre (o mes) del primer año de cada serie, y contra un año antes
+emc_pu, emc_ru = emc_p.iloc[-1], emc_r.iloc[-1]
+emc_pb = emc_p[emc_p.indice_tiempo == emc_pu.indice_tiempo.replace(year=2016)].iloc[0]
+emc_pa = emc_p[emc_p.indice_tiempo == emc_pu.indice_tiempo - pd.DateOffset(years=1)].iloc[0]
+emc_rb = emc_r[emc_r.indice_tiempo == emc_ru.indice_tiempo.replace(year=2012)].iloc[0]
+emc_ra = emc_r[emc_r.indice_tiempo == emc_ru.indice_tiempo - pd.DateOffset(years=1)].iloc[0]
+emc_rmax = emc_r.loc[emc_r.total.idxmax()]
+emc_mes = lambda t: f"{MES[t.month - 1]} de {t.year}"
+emc_d = emc_pu[["total", *EMC_P]] - emc_pb[["total", *EMC_P]]
+resumen_empleo_composicion = {
+    # puestos de trabajo (INDEC)
+    "p_desde": 2016, "p_hasta": int(emc_pu.indice_tiempo.year), "p_ult": dso_tx(emc_pu.periodo), "p_base": dso_tx(emc_pb.periodo),
+    "p_total": r1(emc_pu.total), "p_total_base": r1(emc_pb.total), "p_total_anio_antes": r1(emc_pa.total),
+    **{f"p_{k}": r1(emc_pu[k]) for k in EMC_P}, **{f"p_{k}_base": r1(emc_pb[k]) for k in EMC_P},
+    **{f"p_pct_{k}": r1(emc_pu[k] / emc_pu.total * 100) for k in EMC_P}, **{f"p_pct_{k}_base": r1(emc_pb[k] / emc_pb.total * 100) for k in EMC_P},
+    "p_dif_total": r1(emc_d.total), **{f"p_dif_{k}": r1(emc_d[k]) for k in EMC_P},
+    # qué parte de los puestos nuevos fue de cada tipo (solo si el total creció)
+    **({f"p_parte_{k}": r1(emc_d[k] / emc_d.total * 100) for k in EMC_P} if emc_d.total > 0 else {}),
+    # trabajadores registrados (Secretaría de Trabajo)
+    "r_desde": 2012, "r_hasta": int(emc_ru.indice_tiempo.year), "r_mes": emc_mes(emc_ru.indice_tiempo), "r_mes_cod": emc_ru.mes,
+    "r_base": emc_mes(emc_rb.indice_tiempo), "r_anio_antes": emc_mes(emc_ra.indice_tiempo),
+    "r_total": r1(emc_ru.total), "r_total_base": r1(emc_rb.total), "r_total_anio_antes": r1(emc_ra.total),
+    **{f"r_{k}": r1(emc_ru[k]) for k in EMC_R}, **{f"r_{k}_base": r1(emc_rb[k]) for k in EMC_R},
+    **{f"r_pct_{k}": r1(emc_ru[k] / emc_ru.total * 100) for k in EMC_R},
+    "r_max": r1(emc_rmax.total), "r_max_mes": emc_mes(emc_rmax.indice_tiempo), "r_max_mes_cod": emc_rmax.mes,
+}
+agregar(emc_r.assign(codigo_indec="00", territorio="Argentina", periodo=emc_r.mes, valor=emc_r.total),
+        "trabajadores_registrados", "miles", "Secretaría de Trabajo, trabajadores registrados según modalidad ocupacional principal, API Series de Tiempo")
+agregar(emc_p.assign(codigo_indec="00", territorio="Argentina", valor=emc_p.asalariados_no_registrados),
+        "puestos_asalariados_no_registrados", "miles de puestos de trabajo", "INDEC, Cuenta de Generación del Ingreso, API Series de Tiempo")
+
 # ---------------------------------------------------------------- pobreza por región y por aglomerado (plan de mejora, etapa 4, 27 de octubre de 2026)
 # El mismo cuadro del INDEC que la pobreza de las capitales: las seis regiones de la EPH y los 31 aglomerados (32 áreas, como la desocupación),
 # del último semestre, con el coeficiente de variación que publica el INDEC (pide leer con cuidado de 16% a 25% y no confiar en más de 25%)
@@ -9698,6 +9761,8 @@ tablas = {
     "desocupacion_serie": desocupacion_serie,
     "informalidad_aglomerados": informalidad_aglomerados,
     "informalidad_grupos": informalidad_grupos,
+    "empleo_puestos": empleo_puestos,
+    "empleo_registrado_modalidad": empleo_registrado_modalidad,
     "pobreza_aglomerados": pobreza_aglomerados,
     "esperanza_vida_provincias": ev,
     "censo2022_provincias": censo,
@@ -10400,6 +10465,7 @@ resumen["capitales_pais"] = CAP_PAIS
 resumen["ingresos_aglomerados"] = ipa_res
 resumen["desocupacion"] = dso_res
 resumen["informalidad"] = inf_res
+resumen["empleo_composicion"] = resumen_empleo_composicion
 resumen["cobertura_tipo"] = cbs_res
 resumen["empleo_mujeres"] = EMJ_RES
 resumen["maddison"] = MPD_RES

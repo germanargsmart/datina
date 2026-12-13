@@ -3507,6 +3507,18 @@
    "ficha": "https://datina.com.ar/petroleo#f-petroleo"
   },
   {
+   "variable": "puestos_asalariados_no_registrados",
+   "unidad": "miles de puestos de trabajo",
+   "fuente": "INDEC, Cuenta de Generación del Ingreso, API Series de Tiempo",
+   "desde": "1T2016",
+   "hasta": "4T2025",
+   "filas": 42,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/trabajo#f-empleo-composicion"
+  },
+  {
    "variable": "recaudacion_tributaria_nacional_pct_pbi",
    "unidad": "% del PBI",
    "fuente": "DNIAF e INDEC",
@@ -4223,6 +4235,18 @@
     "00"
    ],
    "ficha": null
+  },
+  {
+   "variable": "trabajadores_registrados",
+   "unidad": "miles",
+   "fuente": "Secretaría de Trabajo, trabajadores registrados según modalidad ocupacional principal, API Series de Tiempo",
+   "desde": "2012-01",
+   "hasta": "2026-07",
+   "filas": 175,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/trabajo#f-empleo-composicion"
   },
   {
    "variable": "tributos_origen_nacional_pct_ingresos",

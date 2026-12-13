@@ -231,7 +231,9 @@ const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-L
   // el nombre corto de la provincia elegida en la barra (CORTO_CHIP en datina.js), igual en los dos idiomas
   "T. del Fuego", "Sgo. del Estero",
   // el departamento de Tierra del Fuego (el nombre argentino, decisión del autor del 9 de diciembre de 2026) y la biblioteca del mapa, en sus créditos
-  "Antártida Argentina", "Leaflet"];
+  "Antártida Argentina", "Leaflet",
+  // Trabajo: el régimen simplificado de los pequeños contribuyentes, explicado en el texto y en la nota de su ficha (12 de diciembre de 2026)
+  "Monotributo"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 for (const pid of PAGS) {

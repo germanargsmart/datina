@@ -108,6 +108,36 @@ EN.anotar("trabajo", () => {
       `manufactures of industrial origin, and fuel and energy. Population figures are INDEC projections for ` +
       `${R.anio_pob_ficha.exportaciones_provincias}, the same year.`,
   });
+  // la composición del empleo (12 de diciembre de 2026): el texto de la vista inicial y la nota
+  const EC = R.empleo_composicion;
+  // cantidades en miles: "6.1 million" o "442,000"
+  const ecCant = v => v >= 995 ? sin0(n1(v / 1000)) + " million" : n0(Math.round(v) * 1000);
+  const ecMov = d => Math.abs(d) < 0.5 ? "were almost unchanged" : d > 0 ? `rose by ${ecCant(d)}` : `fell by ${ecCant(-d)}`;
+  const ecCrecen = ["asalariados_registrados", "asalariados_no_registrados", "no_asalariados"].every(k => EC["p_dif_" + k] >= 0);
+  const ecPuestos = () => `In ${per(EC.p_ult)}, there were ${ecCant(EC.p_total)} jobs nationwide. Registered employees held ` +
+      `${pct(EC.p_pct_asalariados_registrados)} of them, unregistered employees ${pct(EC.p_pct_asalariados_no_registrados)} and non-employees ` +
+      `${pct(EC.p_pct_no_asalariados)}. Non-employees are the self-employed, employers and unpaid family workers, registered or not. Compared with ` +
+      `${per(EC.p_base)}, the total ${ecMov(EC.p_dif_total)} jobs. Jobs held by registered employees ${ecMov(EC.p_dif_asalariados_registrados)}, ` +
+      `those held by unregistered employees ${ecMov(EC.p_dif_asalariados_no_registrados)} and those held by non-employees ${ecMov(EC.p_dif_no_asalariados)}.` +
+      (ecCrecen && EC.p_parte_asalariados_registrados != null ? ` Of every 100 jobs added, ${n0(EC.p_parte_asalariados_registrados)} were held by registered employees.` : "");
+  EN.notas({
+    "empleo-composicion": ecPuestos(),
+    "empleo-composicion-nota": `The job figures are estimates by INDEC (National Institute of Statistics and Censuses) for the whole country, urban and ` +
+      `rural, based on the Permanent Household Survey (EPH), other surveys and censuses, and records from the public sector and from SIPA (Integrated ` +
+      `Argentine Pension System), the social security registry. They count jobs, not people: someone with two jobs counts twice. A registered employee is ` +
+      `one whose pension contributions are withheld. Non-employees are the self-employed, employers and unpaid family workers, registered or not, because ` +
+      `INDEC's account does not separate them: that layer is not informal employment. Someone who works on their own for a single client may be counted ` +
+      `as an unregistered employee. The count of registered workers comes from the Secretariat of Labor, based on social security records and the registry ` +
+      `of ARCA, the federal tax and customs agency. It counts each person once, in their main type of work, with this order of priority: private-sector ` +
+      `employee, public-sector employee, monotributo (a simplified tax regime for small taxpayers), autónomo (the general regime for the self-employed), ` +
+      `domestic worker and social monotributo (a simplified tax regime for low-income self-employed workers). It includes public employees of the provinces ` +
+      `whose pension funds were not transferred to the national system, who do not pay into SIPA: that is why it does not match counts of SIPA ` +
+      `contributors. In the chart, domestic workers, autónomos and the social monotributo are grouped as other types. Monotributistas, autónomos and ` +
+      `domestic workers count if they paid contributions in any of the last three months, and the latest 12 months are provisional. Both series vary with ` +
+      `the time of year, so comparisons use the same quarter or the same month. The jobs series starts in ${EC.p_desde} and the registered-workers series ` +
+      `in ${EC.r_desde}. The share of employed people with an informal job in 31 urban areas, which measures something else with a different survey, is ` +
+      `in the previous chart. These figures do not show how much people earn or how many hours they work.`,
+  });
   const M = DS ? `${mes(DS.prov_mes)} ${DS.prov_anio}` : "";
   EN.textos("trabajo", {
     grupo: d => val(d.grupo),
@@ -152,6 +182,26 @@ EN.anotar("trabajo", () => {
       `<br>${n0(d.ocupados_encuestados)} employed people surveyed`,
     aglomerados31: "31 urban areas",
     trimestre: r => `Q${r.periodo[0]} ${r.periodo.slice(2)}`,
+    composicionPuestos: ecPuestos,
+    composicionRegistrados: () => {
+      const dif = k => EC["r_" + k] - EC["r_" + k + "_base"];
+      return `In ${per(EC.r_mes)}, there were ${ecCant(EC.r_total)} registered workers nationwide. Of those, ${ecCant(EC.r_asalariados_privados)} were ` +
+        `private-sector employees, ${ecCant(EC.r_asalariados_publicos)} public-sector employees and ${ecCant(EC.r_casas_particulares)} domestic workers. ` +
+        `There were also ${ecCant(EC.r_monotributo)} monotributistas, registered under the monotributo (a simplified tax regime for small taxpayers), ` +
+        `${ecCant(EC.r_monotributo_social)} people under the social monotributo (a simplified tax regime for low-income self-employed workers) and ` +
+        `${ecCant(EC.r_autonomos)} autónomos (self-employed people under the general regime). Compared with ${per(EC.r_base)}, the total ` +
+        `${ecMov(EC.r_total - EC.r_total_base)}. The number of private-sector employees ${ecMov(dif("asalariados_privados"))}, public-sector employees ` +
+        `${ecMov(dif("asalariados_publicos"))} and monotributistas ${ecMov(dif("monotributo"))}. The total peaked in ${per(EC.r_max_mes)}, at ${ecCant(EC.r_max)}.`;
+    },
+    capaPuestos: {asalariados_registrados: "Registered employees", asalariados_no_registrados: "Unregistered employees", no_asalariados: "Non-employees"},
+    capaRegistrados: {asalariados_privados: "Private-sector employees", asalariados_publicos: "Public-sector employees", monotributo: "Monotributo",
+      otras: "Other types"},
+    capaCorta: {asalariados_registrados: "Registered", asalariados_no_registrados: "Unregistered", no_asalariados: "Non-employees",
+      asalariados_privados: "Private", asalariados_publicos: "Public", monotributo: "Monotributo", otras: "Other"},
+    unidadPuestos: "jobs",
+    unidadRegistrados: "people",
+    ejeMillones: v => v === 0 ? "0" : sin0(n1(v / 1000)) + "M",
+    mesCorto: r => `${mes(+r.mes.slice(5, 7))} ${r.mes.slice(0, 4)}`,
     desocupacionTip: d => `<b>${nom(d.nombre)}</b><br>${pct(d.desocupacion)} unemployed, average over ${per(DSO.trimestres)}` +
       (d.desocupacion_ultimo_trimestre != null ? `<br>${per(DSO.ultimo, true)} alone: ${pct(d.desocupacion_ultimo_trimestre)}` : `<br>No figure for ${per(DSO.ultimo, true)}`) +
       `<br>Employment rate: ${pct(d.empleo)}`,
