@@ -22,8 +22,8 @@ import { Codo, Dato, disposicionGris, disposicionSatelite, enDegrade, GRIS_MAPA,
 
 export type Fila = { codigo: string; nombre: string; valor: number };
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const tramo = (f: number, desde: number, duracion: number, easing: (t: number) => number) => interpolate(f, [desde, desde + duracion], [0, 1], { ...clamp, easing });
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const tramo = (f: number, desde: number, duracion: number, easing: (t: number) => number) => interpolate(f, [desde, desde + duracion], [0, 1], { ...clamp, easing });
 
 // Lo que tarda un rótulo en quedar entero desde su momento
 export const DURACION_ROTULO = 34;
@@ -40,14 +40,14 @@ const entradaRotulo = (f: number, t0: number) => ({
 
 // "Barra que crece (D)": 12 poses desde `desde`, con la curva medida evaluada en (k + 1) / 12
 const curvaBarra = Easing.bezier(0.1, 0.05, 0.65, 1);
-const barraQueCrece = (f: number, desde: number, fps: number) => {
+export const barraQueCrece = (f: number, desde: number, fps: number) => {
   if (f < desde) return 0;
   const k = Math.floor(((f - desde) * 12) / fps);
   return k >= 11 ? 1 : curvaBarra((k + 1) / 12);
 };
 
 // "Bajada que sube enfocándose (D)": sube un poco, se enfoca y pasa de 0,3 a 1 de opacidad en 4 poses
-const Bajada: React.FC<{ f: number; desde: number; L: number; H: number; style: React.CSSProperties; children: React.ReactNode }> = ({ f, desde, L, H, style, children }) => {
+export const Bajada: React.FC<{ f: number; desde: number; L: number; H: number; style: React.CSSProperties; children: React.ReactNode }> = ({ f, desde, L, H, style, children }) => {
   const k = tramo(f, desde, 10, Easing.out(Easing.quad));
   return (
     <div
@@ -68,14 +68,24 @@ const TARJETA = [0.64, 0.81, 0.9, 0.94, 0.97, 0.99, 1];
 
 // La pregunta, palabra por palabra (5 cuadros entre una y otra), y la fuente debajo, que sube enfocándose cuando la
 // pregunta está casi entera. Con `papel`, la hoja entra antes, creciendo. Termina igual que Encabezado (Bocetos.tsx).
-export const EncabezadoAnimado: React.FC<{ f: number; desde: number; pregunta: string; fuente: string; papel?: boolean }> = ({ f, desde, pregunta, fuente, papel = true }) => {
+// `tiempos`: el cuadro de cada palabra, para que entre cuando la dice la voz (uno por palabra de la pregunta).
+export const EncabezadoAnimado: React.FC<{ f: number; desde: number; pregunta: string; fuente: string; papel?: boolean; tiempos?: number[] }> = ({
+  f,
+  desde,
+  pregunta,
+  fuente,
+  papel = true,
+  tiempos,
+}) => {
   const { width: W, height: H, fps } = useVideoConfig();
   const z = zona(W, H);
   const L = Math.min(W, H);
   const pose = Math.floor(((f - desde) * 12) / fps);
   const palabras = pregunta.split(" ");
   const primera = desde + (papel ? 4 : 0);
-  const fuenteDesde = primera + 5 * Math.max(0, palabras.length - 2) + 5;
+  if (tiempos && tiempos.length !== palabras.length) throw new Error("La pregunta necesita un momento por palabra");
+  const enPalabra = (i: number) => (tiempos ? tiempos[i] : primera + 5 * i);
+  const fuenteDesde = tiempos ? tiempos[tiempos.length - 1] + 5 : primera + 5 * Math.max(0, palabras.length - 2) + 5;
   return (
     <div
       style={{
@@ -95,7 +105,7 @@ export const EncabezadoAnimado: React.FC<{ f: number; desde: number; pregunta: s
         {palabras.map((p, i) => (
           <React.Fragment key={i}>
             {i ? " " : null}
-            <Palabra f={f} desde={primera + 5 * i} L={L}>
+            <Palabra f={f} desde={enPalabra(i)} L={L}>
               {p}
             </Palabra>
           </React.Fragment>
@@ -119,7 +129,23 @@ const porCodigo = (filas: Fila[]) => {
 
 // ─── Mapa gris con degradé (G) ───────────────────────────────────────────────────────────────────────────────
 
-export type MomentosGris = { mapa: number; titulo: number; color: number; leyenda: number; rotulos: number[] };
+// `palabras` (opcional): el cuadro de cada palabra de la pregunta, para que entre con la voz
+export type MomentosGris = { mapa: number; titulo: number; color: number; leyenda: number; rotulos: number[]; palabras?: number[] };
+
+// La geometría del mapa gris y dónde van los rótulos y la referencia. La usan la pieza y un video que agrega algo
+// encima (como el detalle de una jurisdicción), para saber dónde queda lugar.
+export const useMapaGris = (rotulos: string[]) => {
+  const { width: W0, height: H0 } = useVideoConfig();
+  const z = zona(W0, H0);
+  const mapa = useMapa(z.left + 0.04 * W0, 0.36 * H0, W0 - z.right - 0.26 * W0, H0 - z.bottom - 0.02 * H0);
+  const { W, H, proyeccion, camino } = mapa;
+  const clave = rotulos.join(",");
+  const disposicion = useMemo(() => disposicionGris(clave ? clave.split(",") : [], proyeccion, camino, W, H), [clave, proyeccion, camino, W, H]);
+  return { ...mapa, z, ...disposicion };
+};
+
+// Lo que tarda en irse un rótulo pasajero: más rápido que su entrada (34 cuadros)
+const SALIDA_ROTULO = 6;
 // Los momentos de siempre, desde `desde`: los rótulos entran cada 15 cuadros, cuando el mapa ya tiene sus colores
 export const momentosGris = (rotulos: number, desde = 0): MomentosGris => ({
   mapa: desde,
@@ -139,16 +165,27 @@ export const MapaGrisAnimado: React.FC<{
   pregunta: string;
   fuente: string;
   momentos?: MomentosGris;
-}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos }) => {
+  // Un rótulo que entra en `desde` y se va en `hasta`, antes que los demás (en el video, la que menos bajó). Va donde
+  // iría solo, así que no puede estar a la vez que otro rótulo.
+  pasajero?: { codigo: string; desde: number; hasta: number };
+  // Desde `desde`, todo lo que no es `codigo` (provincias, rótulos, referencia y nota) baja al 35%: "Foco (E)", 12
+  // cuadros, lineal como se midió. El título y la firma no cambian. `referencia`: a cuánto baja la referencia (0 la
+  // saca, para dejarle su lugar a otra cosa).
+  foco?: { codigo: string; desde: number; referencia?: number };
+}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos, pasajero, foco }) => {
   const frame = useCurrentFrame();
-  const { fps, width: W0, height: H0 } = useVideoConfig();
+  const { fps } = useVideoConfig();
   const f = enPoses(frame, fps);
-  const z = zona(W0, H0);
-  const { W, H, L, proyeccion, camino } = useMapa(z.left + 0.04 * W0, 0.36 * H0, W0 - z.right - 0.26 * W0, H0 - z.bottom - 0.02 * H0);
+  const { W, H, L, camino, proyeccion, z, rotulos: lugares, referencia } = useMapaGris(rotulos);
   const m = momentos ?? momentosGris(rotulos.length);
   if (m.rotulos.length !== rotulos.length) throw new Error("Cada rótulo necesita su momento");
-  const clave = rotulos.join(",");
-  const { rotulos: lugares, referencia } = useMemo(() => disposicionGris(clave ? clave.split(",") : [], proyeccion, camino, W, H), [clave, proyeccion, camino, W, H]);
+  if (pasajero && m.rotulos.some((t) => t < pasajero.hasta + SALIDA_ROTULO)) throw new Error("El rótulo pasajero tiene que irse antes de que entren los demás");
+  const codigoPasajero = pasajero?.codigo;
+  const lugarPasajero = useMemo(() => (codigoPasajero ? disposicionGris([codigoPasajero], proyeccion, camino, W, H).rotulos[0] : null), [codigoPasajero, proyeccion, camino, W, H]);
+  const enFoco = foco ? tramo(f, foco.desde, 12, (t) => t) : 0;
+  const apagado = 1 - 0.65 * enFoco;
+  const luzReferencia = 1 - (1 - (foco?.referencia ?? 0.35)) * enFoco;
+  const luz = (c: string) => (foco && c !== foco.codigo ? apagado : 1);
   // de norte a sur, para pintarlas de a una
   const orden = useMemo(() => [...geo.features].sort((a, b) => camino.centroid(a)[1] - camino.centroid(b)[1]).map((g) => g.properties.codigo_indec), [camino]);
   const fila = porCodigo(filas);
@@ -163,6 +200,10 @@ export const MapaGrisAnimado: React.FC<{
     return k >= 1 ? final : interpolateColors(k, [0, 1], [GRIS_MAPA, final]);
   };
   const entradas = new Map(rotulos.map((c, i) => [c, entradaRotulo(f, m.rotulos[i])]));
+  // el pasajero entra como los demás y se va subiendo apenas y desapareciendo, con el borde de su provincia
+  const sale = pasajero ? tramo(f, pasajero.hasta, SALIDA_ROTULO, Easing.in(Easing.quad)) : 0;
+  const vivo = pasajero && sale < 1 ? pasajero : null;
+  if (pasajero) entradas.set(pasajero.codigo, entradaRotulo(f, pasajero.desde));
   const entrada = (c: string) => {
     const e = entradas.get(c);
     if (!e) throw new Error(`${c} no tiene momento`);
@@ -175,12 +216,22 @@ export const MapaGrisAnimado: React.FC<{
       <Papel />
       <Cuadricula W={W} H={H} />
       <AbsoluteFill style={asienta < 1 ? { opacity: asienta, translate: `0px ${(1 - asienta) * 0.03 * H}px` } : undefined}>
-        <MapaGris W={W} H={H} L={L} camino={camino} resaltadas={new Set(rotulos)} relleno={relleno} contorno={new Set(rotulos)} dibujado={(c) => entrada(c).provincia} />
+        <MapaGris
+          W={W}
+          H={H}
+          L={L}
+          camino={camino}
+          resaltadas={new Set(rotulos)}
+          relleno={relleno}
+          contorno={new Set(vivo ? [...rotulos, vivo.codigo] : rotulos)}
+          dibujado={(c) => (vivo && c === vivo.codigo ? entrada(c).provincia * (1 - sale) : entrada(c).provincia)}
+          opacidad={foco ? luz : undefined}
+        />
       </AbsoluteFill>
       <svg width={W} height={H} style={{ position: "absolute" }}>
-        {lugares.map(({ codigo, punto, x, y, vertical }) => (
+        {[...lugares, ...(vivo && lugarPasajero ? [lugarPasajero] : [])].map(({ codigo, punto, x, y, vertical }) => (
+          <g key={codigo} opacity={vivo && codigo === vivo.codigo ? (sale > 0 ? 1 - sale : undefined) : foco ? luz(codigo) : undefined}>
           <Codo
-            key={codigo}
             desde={punto}
             x={x - 0.008 * W}
             y={y}
@@ -194,11 +245,20 @@ export const MapaGrisAnimado: React.FC<{
             punto={entrada(codigo).punto}
             trazo={entrada(codigo).trazo}
           />
+          </g>
         ))}
       </svg>
       {lugares.map(({ codigo, x, y }) => (
-        <Dato key={codigo} L={L} x={x} y={y} nombre={fila(codigo).nombre} cifra={cifra(fila(codigo).valor)} escala={0.9} entrada={entrada(codigo)} />
+        <div key={codigo} style={foco && codigo !== foco.codigo ? { opacity: apagado } : undefined}>
+          <Dato L={L} x={x} y={y} nombre={fila(codigo).nombre} cifra={cifra(fila(codigo).valor)} escala={0.9} entrada={entrada(codigo)} />
+        </div>
       ))}
+      {vivo && lugarPasajero ? (
+        <div style={sale > 0 ? { opacity: 1 - sale, translate: `0px ${-sale * 0.012 * H}px` } : undefined}>
+          <Dato L={L} x={lugarPasajero.x} y={lugarPasajero.y} nombre={fila(vivo.codigo).nombre} cifra={cifra(fila(vivo.codigo).valor)} escala={0.9} entrada={entrada(vivo.codigo)} />
+        </div>
+      ) : null}
+      <div style={foco ? { opacity: luzReferencia } : undefined}>
       <LeyendaDegrade
         L={L}
         x={referencia.x}
@@ -214,10 +274,13 @@ export const MapaGrisAnimado: React.FC<{
           mayor: tramo(f, inicioBarra + 25, 5, Easing.out(Easing.cubic)),
         }}
       />
+      </div>
+      <div style={foco ? { opacity: apagado } : undefined}>
       <Bajada f={f} desde={m.color + 4} L={L} H={H} style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
         {nota}
       </Bajada>
-      <EncabezadoAnimado f={f} desde={m.titulo} pregunta={pregunta} fuente={fuente} papel={false} />
+      </div>
+      <EncabezadoAnimado f={f} desde={m.titulo} pregunta={pregunta} fuente={fuente} papel={false} tiempos={m.palabras} />
       <FirmaDatina zonaSegura />
     </AbsoluteFill>
   );

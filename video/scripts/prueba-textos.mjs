@@ -1,6 +1,6 @@
 // Prueba de las cifras de los videos (src/estilo/textos.ts): las mismas reglas que el sitio.
 // Uso, desde video/:  node scripts/prueba-textos.mjs   (Node 23.6 o más, que lee .ts sin compilar)
-import { n0, n1, pct, variacion, veces, cambioPct } from "../src/estilo/textos.ts";
+import { n0, n1, pct, variacion, veces, cambioPct, tasa } from "../src/estilo/textos.ts";
 
 const CASOS = [
   ["n0(1000)", n0(1000), "1.000"],
@@ -16,6 +16,8 @@ const CASOS = [
   ["variacion(12.3)", variacion(12.3), "+12,3%"],
   ["variacion(-0.04)", variacion(-0.04), "0%"],
   ["veces(4, 2)", veces(4, 2), "2"],
+  ["tasa(6.9)", tasa(6.9), "6,9"],
+  ["tasa(9)", tasa(9), "9"],
   ["cambioPct(-46.8)", cambioPct(-46.8), "bajó 46,8%"],
 ];
 

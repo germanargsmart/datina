@@ -15,6 +15,8 @@ export const variacion = (v: number) => {
   const texto = pct(Math.abs(v));
   return texto === "0%" ? texto : `${v < 0 ? "−" : "+"}${texto}`;
 };
+// una tasa, con un decimal y sin ",0": "20,5", "9" (como la dice la voz)
+export const tasa = (v: number) => sin0(n1(v));
 // una cifra sobre otra, con un decimal y sin ",0": "2 veces", "1,9 veces"
 export const veces = (a: number, b: number) => sin0(n1(a / b));
 export const cambioPct = (v: number) =>

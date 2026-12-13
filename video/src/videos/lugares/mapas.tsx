@@ -219,17 +219,18 @@ export const MapaGris: React.FC<{
   relleno?: (codigo: string) => string;
   contorno?: Set<string>;
   dibujado?: (codigo: string) => number;
-}> = ({ W, H, L, camino, resaltadas, relleno, contorno, dibujado }) => {
+  opacidad?: (codigo: string) => number; // para apagar las que no están en foco
+}> = ({ W, H, L, camino, resaltadas, relleno, contorno, dibujado, opacidad }) => {
   const trazos = useMemo(() => geo.features.map((g) => ({ codigo: g.properties.codigo_indec, d: camino(g) ?? "" })), [camino]);
   return (
     <svg width={W} height={H} style={{ position: "absolute" }}>
       {trazos.map(({ codigo, d }) => (
-        <path key={codigo} d={d} fill={relleno ? relleno(codigo) : resaltadas.has(codigo) ? DATINA.sol : GRIS_MAPA} stroke={PAPEL} strokeWidth={0.0025 * L} />
+        <path key={codigo} d={d} fill={relleno ? relleno(codigo) : resaltadas.has(codigo) ? DATINA.sol : GRIS_MAPA} stroke={PAPEL} strokeWidth={0.0025 * L} opacity={opacidad?.(codigo)} />
       ))}
       {trazos
         .filter(({ codigo }) => contorno?.has(codigo))
         .map(({ codigo, d }) => (
-          <path key={codigo} d={d} fill="none" stroke={TINTA} strokeWidth={0.0022 * L} strokeLinejoin="round" {...dibujada(dibujado ? dibujado(codigo) : 1)} />
+          <path key={codigo} d={d} fill="none" stroke={TINTA} strokeWidth={0.0022 * L} strokeLinejoin="round" opacity={opacidad?.(codigo)} {...dibujada(dibujado ? dibujado(codigo) : 1)} />
         ))}
     </svg>
   );
