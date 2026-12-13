@@ -16,11 +16,14 @@ menos bajó.
 - **Un solo mapa de punta a punta:** la pieza `MapaGrisAnimado` (`src/videos/lugares/piezas.tsx`), con cada parte en su
   palabra (`cue()` de `natalidad40/tiempos.ts`):
   1. La pregunta entra palabra por palabra con la voz, sobre el mapa gris quieto.
-  2. "entre": las provincias se pintan de norte a sur con el degradé y entra la nota. "todas": la referencia.
-  3. "Chaco": su rótulo entra y se va cuando la voz dice "Donde más" (rótulo pasajero de la pieza).
+  2. "entre": las provincias se pintan de norte a sur con el degradé y entra el primer renglón de la nota. "todas": la
+     referencia.
+  3. "Chaco": su rótulo entra, con "la que menos bajó" debajo, y se va cuando la voz dice "Donde más" (rótulo pasajero de
+     la pieza). Ahí entra el segundo renglón de la nota ("Con su cifra, las 4 donde más bajó"): antes, con Chaco a la
+     vista, anunciaba lo que todavía no estaba.
   4. Cada una de las cuatro donde más bajó entra con su nombre, de la que menos a la que más.
-  5. "pasó": foco en Tierra del Fuego (lo demás baja al 35% y la referencia se va) y, en su lugar, el detalle con su tasa
-     de 2014 y de 2024, cada barra con su cifra.
+  5. "pasó": foco en Tierra del Fuego (lo demás baja al 35% y la referencia se va) y, cuando la referencia ya se fue, en
+     su lugar, el detalle con su tasa de 2014 y de 2024, cada barra con su cifra.
   6. "Datina": el cierre con el sol, a velocidad 1,5.
 - **Sonido:** la voz, "Tango de Manzana" bajo la voz (la música de Natalidad40, prop `musica`), efectos cortos y la
   frase final del Himno. Es una copia a propósito del bloque de sonido de `Natalidad40.tsx`, que no se tocó. Créditos
@@ -33,6 +36,10 @@ menos bajó.
 
 - Hojas de contacto con y sin guías: todo dentro de la zona segura, el mapa ocupa la mitad de abajo en el cuadro 15.
 - Cada rótulo queda entero al menos 1,2 s antes del foco y del cierre (el foco espera a "pasó" por eso).
+- El video busca en la voz cada cifra que dice, también las que no marcan ningún momento ("2014", "40%", "41,1%"), y
+  controla que los momentos estén en el orden del texto: una voz leída con otros datos no se arma.
+- La salida de Chaco y el foco, mirados cuadro por cuadro en el video exportado.
+- El sonido se midió (−14 LUFS, sin huecos de silencio), pero nadie lo escuchó todavía.
 - `npm run lint` sin errores. Exportado a `out/natalidad-provincias/natalidad-provincias.mp4` (40,4 s) y masterizado a
   −14 LUFS (`-master.mp4`).
 

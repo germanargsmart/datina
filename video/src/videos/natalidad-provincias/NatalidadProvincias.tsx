@@ -20,11 +20,11 @@ import { CierreSol, DURACION_CIERRE_SOL } from "../../estilo/datina";
 import { enPoses } from "../../estilo/reloj";
 import { MUSICAS, type IdMusica } from "../../estilo/musicas";
 import { tramosDeVoz, volumenMusica } from "../../estilo/musica-curva";
-import { pct, tasa, variacion } from "../../estilo/textos";
+import { n0, pct, tasa, variacion } from "../../estilo/textos";
 import { duracionVoz, FPS, hacerCue, type VozEditada } from "../natalidad40/tiempos";
 import type { Marcas } from "../natalidad40/Natalidad40";
 import { ANTON, COURIER, GRIS, TINTA } from "../natalidad40/piezas";
-import { fuenteGris, notaGris, PREGUNTA } from "../lugares/Maquetas";
+import { fuenteGris, notaTodas, PREGUNTA } from "../lugares/Maquetas";
 import { enDegrade, GRIS_MAPA } from "../lugares/mapas";
 import { Bajada, barraQueCrece, clamp, type Fila, MapaGrisAnimado, tramo, useMapaGris } from "../lugares/piezas";
 
@@ -66,8 +66,13 @@ const cue = hacerCue(VOZ.palabras, "natalidad-provincias");
 const PALABRAS = PREGUNTA.split(" ");
 // El nombre de una jurisdicción, por su primera palabra ("Tierra" del Fuego), en su `vez`-ésima aparición
 const enNombre = (codigo: string, vez = 1) => cue(fila(codigo).nombre.split(" ")[0], { vez });
+// "En todas, más de 40%": la decena de abajo de la menor baja, como en el guion
+const PISO = Math.floor(Math.abs(MENOR.variacion) / 10) * 10;
 const C = {
   palabras: PALABRAS.map((p) => cue(p)),
+  // Las cifras que dice la voz y que no marcan ningún momento: se buscan igual, para que una voz leída con otros datos
+  // no arme el video
+  dichas: [cue(String(datos.anioPico)), cue(String(datos.anioUlt)), cue(pct(PISO)), cue(pct(Math.abs(MENOR.variacion)))],
   color: cue("entre"), // "entre 2014 y 2024 bajó en las 24": el mapa se pinta mientras lo dice
   todas: cue("todas"),
   menor: enNombre(MENOR.codigo),
@@ -81,6 +86,10 @@ const C = {
   caida: cue(pct(Math.abs(MAYOR.variacion))),
   datina: cue("Datina"),
 };
+// Y en el orden en que las dice el texto: un nombre que empieza con una palabra común ("Entre Ríos", "La Pampa")
+// encontraría otra palabra antes
+const ORDEN = [C.todas, C.menor, C.dondeMas, ...C.rotulos, C.foco, C.ini, C.fin, C.caida, C.datina];
+if (ORDEN.some((t, i) => i > 0 && t <= ORDEN[i - 1])) throw new Error("Los momentos de la voz no están en el orden del texto: revisar cue()");
 const himnoDesde = duracionVoz(VOZ.palabras) - Math.round(HIMNO.bajoVoz * FPS);
 export const DURACION_NATALIDAD_PROVINCIAS = Math.max(
   duracionVoz(VOZ.palabras),
@@ -103,7 +112,6 @@ const EFECTOS: Efecto[] = [
   { archivo: "papel", desde: C.foco, volumen: 0.3 },
   { archivo: "tick-dato", desde: C.ini, volumen: 0.4 },
   { archivo: "tick-dato", desde: C.fin, volumen: 0.4 },
-  { archivo: "sello", desde: C.caida, volumen: 0.45 },
 ];
 
 // ─── El detalle de la que más bajó: su tasa al comienzo y al final ───────────────────────────────────────────
@@ -125,10 +133,10 @@ const Detalle: React.FC<{ f: number }> = ({ f }) => {
   ];
   return (
     <div style={{ position: "absolute", left: referencia.x, top: referencia.y, width: ancho }}>
-      <Bajada f={f} desde={C.foco + 4} L={L} H={H} style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, lineHeight: 1.2, color: TINTA }}>
+      <Bajada f={f} desde={C.foco + 12} L={L} H={H} style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, lineHeight: 1.2, color: TINTA }}>
         {MAYOR.nombre}
       </Bajada>
-      <Bajada f={f} desde={C.foco + 8} L={L} H={H} style={{ fontFamily: COURIER, fontStyle: "italic", fontSize: 0.019 * L, lineHeight: 1.25, color: GRIS }}>
+      <Bajada f={f} desde={C.foco + 15} L={L} H={H} style={{ fontFamily: COURIER, fontStyle: "italic", fontSize: 0.019 * L, lineHeight: 1.25, color: GRIS }}>
         {datos.natalidadUnidad}
       </Bajada>
       {filas.map(({ anio, valor, desde, color }) => {
@@ -174,11 +182,15 @@ export const NatalidadProvincias: React.FC<{ musica?: IdMusica | null; marcas?: 
         rotulos={CUATRO}
         cifra={variacion}
         leyenda={{ titulo: "Cuánto bajó", formato: pct }}
-        nota={notaGris(CUATRO.length)}
+        // la segunda parte entra cuando la voz dice "Donde más": mientras está Chaco, anunciaría lo que no se ve
+        nota={[
+          { texto: `${notaTodas}.`, desde: C.color + 4 },
+          { texto: `Con su cifra, las ${n0(CUATRO.length)} donde más bajó`, desde: C.dondeMas },
+        ]}
         pregunta={PREGUNTA}
         fuente={fuenteGris}
         momentos={{ mapa: 0, titulo: C.palabras[0], palabras: C.palabras, color: C.color, leyenda: C.todas, rotulos: C.rotulos }}
-        pasajero={{ codigo: MENOR.codigo, desde: C.menor, hasta: C.dondeMas }}
+        pasajero={{ codigo: MENOR.codigo, desde: C.menor, hasta: C.dondeMas, aclaracion: "la que menos bajó" }}
         foco={{ codigo: MAYOR.codigo, desde: C.foco, referencia: 0 }}
       />
       <Detalle f={f} />

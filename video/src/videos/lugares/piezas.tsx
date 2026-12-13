@@ -161,13 +161,15 @@ export const MapaGrisAnimado: React.FC<{
   cifra: (valor: number) => string; // de src/estilo/textos.ts
   intensidad?: (valor: number) => number; // cuánto pesa cada valor en el degradé (sin signo, si no se dice otra cosa)
   leyenda: { titulo: string; formato: (intensidad: number) => string };
-  nota: string;
+  // la nota sobre el mapa. En partes, cada una en su renglón y en su momento (con la voz, para que no anuncie algo que
+  // todavía no está en pantalla)
+  nota: string | { texto: string; desde: number }[];
   pregunta: string;
   fuente: string;
   momentos?: MomentosGris;
   // Un rótulo que entra en `desde` y se va en `hasta`, antes que los demás (en el video, la que menos bajó). Va donde
   // iría solo, así que no puede estar a la vez que otro rótulo.
-  pasajero?: { codigo: string; desde: number; hasta: number };
+  pasajero?: { codigo: string; desde: number; hasta: number; aclaracion?: string };
   // Desde `desde`, todo lo que no es `codigo` (provincias, rótulos, referencia y nota) baja al 35%: "Foco (E)", 12
   // cuadros, lineal como se midió. El título y la firma no cambian. `referencia`: a cuánto baja la referencia (0 la
   // saca, para dejarle su lugar a otra cosa).
@@ -255,7 +257,14 @@ export const MapaGrisAnimado: React.FC<{
       ))}
       {vivo && lugarPasajero ? (
         <div style={sale > 0 ? { opacity: 1 - sale, translate: `0px ${-sale * 0.012 * H}px` } : undefined}>
-          <Dato L={L} x={lugarPasajero.x} y={lugarPasajero.y} nombre={fila(vivo.codigo).nombre} cifra={cifra(fila(vivo.codigo).valor)} escala={0.9} entrada={entrada(vivo.codigo)} />
+          <Dato L={L} x={lugarPasajero.x} y={lugarPasajero.y} nombre={fila(vivo.codigo).nombre} cifra={cifra(fila(vivo.codigo).valor)} escala={0.9} entrada={entrada(vivo.codigo)}>
+            {vivo.aclaracion ? (
+              // debajo de la cifra, cuando la caja ya se barrió
+              <div style={{ fontFamily: COURIER, fontStyle: "italic", fontSize: 0.02 * L, color: GRIS, marginTop: 0.004 * L, opacity: tramo(f, vivo.desde + 30, 5, Easing.out(Easing.cubic)) }}>
+                {vivo.aclaracion}
+              </div>
+            ) : null}
+          </Dato>
         </div>
       ) : null}
       <div style={foco ? { opacity: luzReferencia } : undefined}>
@@ -276,9 +285,19 @@ export const MapaGrisAnimado: React.FC<{
       />
       </div>
       <div style={foco ? { opacity: apagado } : undefined}>
-      <Bajada f={f} desde={m.color + 4} L={L} H={H} style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
-        {nota}
-      </Bajada>
+      {typeof nota === "string" ? (
+        <Bajada f={f} desde={m.color + 4} L={L} H={H} style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
+          {nota}
+        </Bajada>
+      ) : (
+        <div style={{ position: "absolute", left: z.left, top: 0.29 * H, width: W - z.left - z.right, fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, color: TINTA }}>
+          {nota.map((parte) => (
+            <Bajada key={parte.texto} f={f} desde={parte.desde} L={L} H={H} style={{}}>
+              {parte.texto}
+            </Bajada>
+          ))}
+        </div>
+      )}
       </div>
       <EncabezadoAnimado f={f} desde={m.titulo} pregunta={pregunta} fuente={fuente} papel={false} tiempos={m.palabras} />
       <FirmaDatina zonaSegura />
