@@ -23,11 +23,12 @@ const masBaja = d.provincias[0];
 if (d.caida >= 0) throw new Error("Los nacimientos no bajaron: reescribir el texto");
 if (d.ocdeUlt !== d.anioUlt) throw new Error(`La OCDE llega a ${d.ocdeUlt} y el país a ${d.anioUlt}: reescribir la frase de la OCDE`);
 // La frase de las edades (decisión del autor del 12/12/2026, "B", en lugar de la de las madres menores de 20, que
-// quedaba sin contexto): dice que bajó en todas las edades, más cuanto más joven la madre, y qué grupo tenía más
-// nacimientos cada año. Si los datos dejan de decir eso, el guion no se escribe.
+// quedaba sin contexto): dice que bajó en todas las edades, más cuanto más baja la edad, y qué grupo tenía más
+// nacimientos cada año. Si los datos dejan de decir eso, el guion no se escribe. Sin "madre": el 13/12/2026 el autor
+// pidió no decirlo y eligió "más cuanto más baja la edad" (la misma frase que NatalidadCompleto).
 if (d.edades.some((e) => e.variacion >= 0)) throw new Error("Los nacimientos no bajaron en todas las edades: reescribir");
 if (d.edades.some((e, i) => i > 0 && e.variacion < d.edades[i - 1].variacion)) {
-  throw new Error("La baja no es más fuerte cuanto más joven la madre: reescribir");
+  throw new Error("La baja no es más fuerte cuanto más baja la edad: reescribir");
 }
 const mayor = (clave) => d.edades.reduce((a, e) => (e[clave] > a[clave] ? e : a));
 const [mayorIni, mayorFin] = [mayor("ini"), mayor("fin")];
@@ -50,7 +51,7 @@ const frases = [
   { id: "ocde", texto: `En los 38 países de la OCDE, juntos, la baja en esos años fue de ${pct(d.ocdeCaida)}.` },
   {
     id: "edades",
-    texto: `¿En qué edades bajó más? En todas, y más cuanto más joven la madre. ¿A qué edad se tienen hijos hoy? En ${d.anioPico}, el grupo con más nacimientos era el de ${mayorIni.voz} años. En ${d.anioUlt}, el de ${mayorFin.voz}.`,
+    texto: `¿En qué edades bajó más? En todas, y más cuanto más baja la edad. ¿A qué edad se tienen hijos hoy? En ${d.anioPico}, el grupo con más nacimientos era el de ${mayorIni.voz} años. En ${d.anioUlt}, el de ${mayorFin.voz}.`,
   },
   { id: "cierre", texto: "Datina. Las 24 Argentinas en números." },
 ];

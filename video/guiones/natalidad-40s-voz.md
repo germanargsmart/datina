@@ -14,7 +14,7 @@ Texto para leer en voz alta. Lo escribe `node scripts/guion-voz-natalidad.mjs` c
 
 5. En los 38 países de la OCDE, juntos, la baja en esos años fue de 15,7%.
 
-6. ¿En qué edades bajó más? En todas, y más cuanto más joven la madre. ¿A qué edad se tienen hijos hoy? En 2014, el grupo con más nacimientos era el de 20 a 24 años. En 2024, el de 25 a 29.
+6. ¿En qué edades bajó más? En todas, y más cuanto más baja la edad. ¿A qué edad se tienen hijos hoy? En 2014, el grupo con más nacimientos era el de 20 a 24 años. En 2024, el de 25 a 29.
 
 7. Datina. Las 24 Argentinas en números.
 

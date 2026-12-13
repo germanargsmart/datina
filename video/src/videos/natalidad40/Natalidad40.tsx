@@ -142,8 +142,8 @@ const armar = (nombre: string) => {
     edades: cue("edades", { antes: 2 }), // "¿En qué edades"
     bajoMas: cue("bajó", { vez: 2 }),
     todas: cue("todas"),
-    joven: cue("joven"),
-    edadA: cue("edad", { antes: 2 }), // "¿A qué edad"
+    joven: cue("baja", { vez: 3 }), // "más cuanto más baja la edad": se marca la fila de las más jóvenes
+    edadA: cue("edad", { vez: 2, antes: 2 }), // "¿A qué edad" (la primera "edad" es la de "más baja la edad")
     tienen: cue("tienen", { antes: 1 }), // "se tienen"
     hijos: cue("hijos"),
     edad2014: cue(DICHO.a2014, { vez: 2 }),
@@ -732,8 +732,9 @@ const EscenaOcde: Escena = ({ f, W, H, L, C }) => {
   );
 };
 
-// 5. Las edades de la madre (guion "B", elegido por el autor el 12/12/2026 en lugar de las madres menores de 20, que
-// quedaban sin contexto): primero cuánto bajaron los nacimientos en cada grupo de edad, más cuanto más joven la madre,
+// 5. Las edades (guion "B", elegido por el autor el 12/12/2026 en lugar de las madres menores de 20, que quedaban sin
+// contexto, y sin "madre" desde el 13/12/2026): primero cuánto bajaron los nacimientos en cada grupo de edad, más cuanto
+// más baja la edad,
 // y después las mismas barras pasan a los nacimientos de 2014 y de 2024, con el grupo que tenía más cada año.
 const EDADES = datos.edades;
 const mayorEdad = (clave: "ini" | "fin") => EDADES.reduce((a, e) => (e[clave] > a[clave] ? e : a));
@@ -792,8 +793,8 @@ const EscenaEdades: Escena = ({ f, W, H, L, C }) => {
       </Fuente>
       <div style={{ position: "absolute", left: 0.07 * W, top: 0.24 * H, width: 0.86 * W, fontFamily: COURIER, fontWeight: 700, fontSize: 0.03 * L, lineHeight: 1.3, color: GRIS, opacity: llegada(f, C.edades + 4, 4) }}>
         {segunda
-          ? "Nacidos vivos registrados según la edad de la madre"
-          : `Variación de los nacidos vivos registrados según la edad de la madre, ${datos.anioPico} a ${datos.anioUlt}`}
+          ? "Nacidos vivos registrados según la edad al tener un hijo"
+          : `Variación de los nacidos vivos registrados según la edad al tener un hijo, ${datos.anioPico} a ${datos.anioUlt}`}
       </div>
       {EDADES.map((e, i) => {
         const crece = interpolate(f, [C.todas + i * 3, C.todas + i * 3 + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
