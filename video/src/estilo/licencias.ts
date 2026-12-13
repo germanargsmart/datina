@@ -180,7 +180,7 @@ export const IMAGENES = {
     licencia: "Dominio público",
     origen: "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x21600x10800.jpg",
     bajado: "2026-12-12",
-    cambios: "archivo de diciembre de 2004. Recorte de world.topo.bathy.200412.3x21600x10800.jpg entre 100° y 10° Oeste y entre 12° Norte y 75° Sur, achicado a 4050x3915 px (45 px por grado)",
+    cambios: "archivo de diciembre de 2004. Recorte de world.topo.bathy.200412.3x21600x10800.jpg entre 130° y 10° Oeste y entre 12° Norte y 80° Sur, achicado a 5400x4140 px (45 px por grado)",
     credito: "Imagen satelital: NASA, Blue Marble.",
   },
   "satelite-antartida": {

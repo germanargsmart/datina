@@ -643,22 +643,31 @@ export const SateliteB: React.FC = () => {
 const SateliteCerca: React.FC<{ papel: boolean }> = ({ papel }) => {
   const { width: W0, height: H0 } = useVideoConfig();
   const z = zona(W0, H0);
-  const { W, H, L, proyeccion, camino } = useMapa(z.left + 0.06 * W0, 0.37 * H0, W0 - z.right - 0.12 * W0, H0 - z.bottom);
+  // el mapa termina un poco antes del borde de abajo, para que el rótulo de Tierra del Fuego entre debajo de las Malvinas
+  const { W, H, L, proyeccion, camino } = useMapa(z.left + 0.06 * W0, 0.37 * H0, W0 - z.right - 0.12 * W0, H0 - z.bottom - 0.05 * H0);
   const lista = primeras(3);
+  // dónde terminan las Malvinas hacia el sur: las partes de Tierra del Fuego al este de los 62° Oeste
+  const tdf = provincia("94").geometry;
+  const islas = (tdf.type === "MultiPolygon" ? tdf.coordinates : tdf.type === "Polygon" ? [tdf.coordinates] : []).filter((pol) => pol[0].every(([lon]) => lon > -62));
+  const malvinasAbajo = Math.max(...islas.flatMap((pol) => pol[0].map((c) => (proyeccion(c as [number, number]) as Punto)[1])));
+  const alto = 0.036 * H; // medio alto de un rótulo
+  // cada rótulo un poco arriba de su provincia, salvo el de Tierra del Fuego, que va debajo de las Malvinas para no taparlas
+  const rotulos = lista.map((p) => {
+    const punto = ancla(p, proyeccion, camino);
+    const y = p.codigo === "94" && islas.length ? Math.max(punto[1] - 0.02 * H, malvinasAbajo + alto + 0.006 * H) : punto[1] - 0.02 * H;
+    return { p, punto, y };
+  });
   return (
     <AbsoluteFill style={{ background: OSCURO }}>
       <Satelite W={W} H={H} L={L} proyeccion={proyeccion} camino={camino} resaltadas={new Set(lista.map((p) => p.codigo))} />
       <svg width={W} height={H} style={{ position: "absolute" }}>
-        {lista.map((p) => {
-          const punto = ancla(p, proyeccion, camino);
-          const x = punto[0] + 0.09 * W;
-          return <Codo key={p.codigo} desde={punto} x={x} y={punto[1] - 0.02 * H} codo={punto[0] + 0.05 * W} color="#ffffff" grosor={0.002 * L} radio={0.006 * L} relleno={DATINA.sol} />;
-        })}
+        {rotulos.map(({ p, punto, y }) => (
+          <Codo key={p.codigo} desde={punto} x={punto[0] + 0.09 * W} y={y} codo={punto[0] + 0.05 * W} color="#ffffff" grosor={0.002 * L} radio={0.006 * L} relleno={DATINA.sol} />
+        ))}
       </svg>
-      {lista.map((p) => {
-        const punto = ancla(p, proyeccion, camino);
-        return <Dato key={p.codigo} L={L} x={punto[0] + 0.095 * W} y={punto[1] - 0.02 * H} nombre={p.nombre} cifra={variacion(p.variacion)} claro={!papel} papel={papel} escala={papel ? 0.85 : 0.9} />;
-      })}
+      {rotulos.map(({ p, punto, y }) => (
+        <Dato key={p.codigo} L={L} x={punto[0] + 0.095 * W} y={y} nombre={p.nombre} cifra={variacion(p.variacion)} claro={!papel} papel={papel} escala={papel ? 0.85 : 0.9} />
+      ))}
       <Encabezado W={W} H={H} pregunta={PREGUNTA_SAT} fuente={fuenteSat} />
       <FirmaDatina zonaSegura />
     </AbsoluteFill>
