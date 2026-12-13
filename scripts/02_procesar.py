@@ -9694,6 +9694,30 @@ _tl_salida.to_csv(ORDEN / "tabla_larga.csv", index=False, lineterminator="\n")
 
 
 
+# Juegos Olímpicos (sección Deportes, pedido del autor del 12 de diciembre de 2026): las dos tablas que arma una vez por edición
+# scripts/olimpicos_historia.py desde Olympedia (datos/manual/olimpicos_*.csv), y las medallas de verano sumadas por deporte para la ficha
+# de deportes. Lo que pasa por la tabla larga es territorial: esto no, así que va directo a sus tablas
+olim_ediciones = pd.read_csv(RAIZ / "datos" / "manual" / "olimpicos_ediciones.csv", keep_default_na=False)
+olim_medallas = pd.read_csv(RAIZ / "datos" / "manual" / "olimpicos_medallas.csv", keep_default_na=False)
+olim_verano = olim_ediciones[olim_ediciones.temporada == "verano"].copy()
+olim_invierno = olim_ediciones[olim_ediciones.temporada == "invierno"]
+assert (olim_verano[["oro", "plata", "bronce"]].sum(axis=1) == olim_verano.medallas).all(), "Juegos Olímpicos: una edición no suma sus medallas"
+olim_mv = olim_medallas[olim_medallas.temporada == "verano"]
+assert len(olim_mv) == olim_verano.medallas.sum() and olim_invierno.medallas.sum() == 0, "Juegos Olímpicos: las dos tablas no dan lo mismo"
+olim_deportes = (olim_mv.pivot_table(index="deporte", columns="medalla", values="anio", aggfunc="count", fill_value=0)
+                 .reindex(columns=["oro", "plata", "bronce"], fill_value=0).reset_index())
+olim_deportes["medallas"] = olim_deportes[["oro", "plata", "bronce"]].sum(axis=1)
+olim_deportes = olim_deportes.merge(olim_mv.groupby("deporte").anio.agg(primera="min", ultima="max").reset_index(), on="deporte")
+olim_deportes = olim_deportes.sort_values(["medallas", "oro", "plata", "deporte"], ascending=[False, False, False, True]).reset_index(drop=True)
+olim_ult = olim_verano.iloc[-1]
+# el último año con oro y sus oros (pueden ser varios), y los años con más medallas (1928, 1936 y 1948 empatan en 7)
+olim_oros = olim_mv[olim_mv.medalla == "oro"]
+olim_oros_ult = olim_oros[olim_oros.anio == olim_oros.anio.max()]
+olim_max = olim_verano[olim_verano.medallas == olim_verano.medallas.max()]
+olim_sin = olim_verano[(olim_verano.anio >= 1924) & (olim_verano.medallas == 0)]
+olim_atl_max = olim_verano.loc[olim_verano.atletas.idxmax()]
+
+
 tablas = {
     "energia_hogares": anual[["anio", "total", "residencial", "resto", "pct_residencial",
                               "idx_residencial", "idx_resto", "idx_demanda", "idx_emae"]],
@@ -9814,6 +9838,9 @@ tablas = {
     "causas_poco_precisas_pais": causas_poco_precisas_pais,
     "defunciones_1914": defunciones_1914,
     "mortalidad_historica": mortalidad_historica,
+    "olimpicos_ediciones": olim_ediciones,
+    "olimpicos_medallas": olim_medallas,
+    "olimpicos_deportes": olim_deportes,
     "transito_provincias": transito_provincias,
     "transito_pais": transito_pais,
     "madres_adolescentes_nse": nse_ado,
@@ -10114,6 +10141,21 @@ resumen = {
         "vis_max": int(visitas.total.max()), "vis_nr_pct": r1(visitas.no_residentes.iloc[-1] / visitas.total.iloc[-1] * 100),
         "vis_min_anio": int(visitas.loc[visitas.total.idxmin(), "anio"]), "vis_min": int(visitas.total.min()),
         "ytd_frase": (f"En enero de {int(ult_vp.anio)}" if meses_vp == 1 else f"Entre enero y {MES[meses_vp - 1]} de {int(ult_vp.anio)}"), "ytd_var": r1((ytd / ytd_prev - 1) * 100),
+    },
+    "deportes": {
+        "olim_ini": int(olim_verano.anio.min()), "olim_ini_oficial": 1924, "olim_ult": int(olim_ult.anio), "olim_ult_sede": olim_ult.sede,
+        "olim_ediciones": int(len(olim_verano)), "olim_oro": int(olim_verano.oro.sum()), "olim_plata": int(olim_verano.plata.sum()),
+        "olim_bronce": int(olim_verano.bronce.sum()), "olim_medallas": int(olim_verano.medallas.sum()),
+        "olim_ult_medallas": int(olim_ult.medallas), "olim_ult_atletas": int(olim_ult.atletas), "olim_ult_mujeres": int(olim_ult.mujeres),
+        "olim_max_anios": [int(a) for a in olim_max.anio], "olim_max_sedes": list(olim_max.sede), "olim_max": int(olim_max.medallas.iloc[0]),
+        "olim_sin_medalla": [f"{s} {a}" for a, s in zip(olim_sin.anio, olim_sin.sede)],
+        "olim_dep_1": olim_deportes.deporte.iloc[0], "olim_dep_1_n": int(olim_deportes.medallas.iloc[0]),
+        "olim_dep_1_oro": int(olim_deportes.oro.iloc[0]), "olim_deportes": int(len(olim_deportes)),
+        "olim_oro_ult_anio": int(olim_oros_ult.anio.iloc[0]), "olim_oro_ult": list(olim_oros_ult.ganador), "olim_oro_ult_dep": list(olim_oros_ult.deporte),
+        "olim_inv_ediciones": int(len(olim_invierno)), "olim_inv_ult": int(olim_invierno.anio.max()),
+        "olim_inv_ult_sede": olim_invierno.sort_values("anio").sede.iloc[-1],
+        "olim_atl_max_anio": int(olim_atl_max.anio), "olim_atl_max_sede": olim_atl_max.sede, "olim_atl_max": int(olim_atl_max.atletas),
+        "olim_pct_mujeres_ult": r1(olim_ult.mujeres / olim_ult.atletas * 100),
     },
     "turismo": {
         "anio": int(receptivo.anio.max()), "turistas": int(receptivo.turistas.iloc[-1]), "anio_ini": int(receptivo.anio.min()),

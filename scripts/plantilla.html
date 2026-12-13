@@ -3125,6 +3125,46 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     </article>
   </section>
 
+  <section class="tema con-pregunta" id="deportes">
+    <h2>Deportes</h2>
+    <div class="tema-intro">
+      <p class="pregunta" data-corta="¿Cuántas medallas olímpicas ganó?">¿Cuántas medallas ganó la Argentina en los Juegos Olímpicos?</p>
+      <p>Olympedia, la base histórica de los Juegos que arma un grupo de historiadores olímpicos, registra a cada atleta argentino que compitió desde {{deportes.olim_ini}}: en qué prueba, en qué puesto y con qué medalla. Con esa base se cuentan las medallas de cada edición y de cada deporte, y cuántos atletas compitieron en cada Juego.</p>
+    </div>
+
+    <h2 class="bloque-grupo" id="g-olimpicos">Juegos Olímpicos</h2>
+
+    <article class="ficha" id="f-olimpicos-medallas">
+      <h2>¿Cuántas medallas ganó la Argentina en cada Juego Olímpico?</h2>
+      <p class="ficha-sub">Medallas de oro, plata y bronce de la Argentina en los Juegos Olímpicos de verano, {{deportes.olim_ini}} a {{deportes.olim_ult}}</p>
+      <div class="pol-ley" id="olim-medallas-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="olim-medallas" data-forma="columnas"></div>
+      <p class="lead" data-t="olim-medallas"></p>
+      <p class="nota" data-t="olim-medallas-nota"></p>
+      <div class="pie"><span>Fuente: Olympedia (OlyMADMen), Argentina en los Juegos Olímpicos</span><a href="datos/olimpicos_ediciones.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-olimpicos-deportes">
+      <h2>¿En qué deportes ganó más medallas?</h2>
+      <p class="ficha-sub">Medallas olímpicas de la Argentina por deporte, Juegos de verano de {{deportes.olim_ini}} a {{deportes.olim_ult}}</p>
+      <div class="pol-ley" id="olim-deportes-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="olim-deportes" data-forma="barras"></div>
+      <p class="lead" data-t="olim-deportes"></p>
+      <p class="nota" data-t="olim-deportes-nota"></p>
+      <div class="pie"><span>Fuente: Olympedia (OlyMADMen), medallistas argentinos de cada edición</span><a href="datos/olimpicos_medallas.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-olimpicos-atletas">
+      <h2>¿Cuántos atletas compiten en cada Juego Olímpico?</h2>
+      <p class="ficha-sub">Atletas de la Argentina en los Juegos Olímpicos de verano, por sexo, {{deportes.olim_ini}} a {{deportes.olim_ult}}</p>
+      <div class="pol-ley" id="olim-atletas-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="olim-atletas" data-forma="columnas"></div>
+      <p class="lead" data-t="olim-atletas"></p>
+      <p class="nota" data-t="olim-atletas-nota"></p>
+      <div class="pie"><span>Fuente: Olympedia (OlyMADMen), Argentina en los Juegos Olímpicos</span><a href="datos/olimpicos_ediciones.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+  </section>
+
   <section class="tema con-pregunta" id="curiosidades">
     <h2>Curiosidades</h2>
     <div class="tema-intro">

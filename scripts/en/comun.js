@@ -6,6 +6,10 @@
 // y en el carrusel de la portada.
 (() => {
 const {per, nom, mes, trim} = EN;
+// Deportes: el deporte con más medallas y la sede de los últimos Juegos, en inglés (si cambian, el nombre nuevo va acá: sin él queda en castellano
+// y la prueba del inglés lo marca)
+const DEPORTE_EN = d => ({"Boxeo": "boxing", "Vela": "sailing", "Hockey sobre césped": "field hockey", "Atletismo": "track and field"})[d] || d;
+const SEDE_EN = s => ({"París": "Paris", "Tokio": "Tokyo", "Río de Janeiro": "Rio de Janeiro", "Los Ángeles": "Los Angeles", "Brisbane": "Brisbane"})[s] || s;
 // las causas de muerte dichas en una oración (CM_FRASE en datina.js): las leen la cifra destacada y el texto de la ficha de Salud
 EN.cmFrase = {circulatorias: "heart and circulatory diseases", tumores: "tumors", respiratorias: "respiratory diseases",
   infecciosas: "infectious and parasitic diseases", covid: "COVID-19", endocrinas: "diabetes and other endocrine and metabolic diseases",
@@ -230,6 +234,13 @@ EN.anotar("CLAVE", () => {
         "f-reservas-bcra": [`US$${n1(SX.reservas.valor / 1000)} billion`, `in gross reserves held by the Central Bank on ${fR}`, `on ${fR}`],
       };
     })(),
+    // Deportes (12 de diciembre de 2026): la página sigue en castellano, pero sus cifras destacadas salen en Datos destacados en inglés
+    "f-olimpicos-medallas": [n0(R.deportes.olim_medallas), `Summer Olympic medals won by Argentina from ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`,
+      `Olympic medals, ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`],
+    "f-olimpicos-deportes": [n0(R.deportes.olim_dep_1_n), `Olympic medals won by Argentina in ${DEPORTE_EN(R.deportes.olim_dep_1)}, more than in any other sport, from ` +
+      `${R.deportes.olim_ini} through ${R.deportes.olim_ult}`, `medals in ${DEPORTE_EN(R.deportes.olim_dep_1)}, ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`],
+    "f-olimpicos-atletas": [n0(R.deportes.olim_ult_atletas), `athletes competed for Argentina at the ${SEDE_EN(R.deportes.olim_ult_sede)} Olympics in ${R.deportes.olim_ult}`,
+      `athletes at ${SEDE_EN(R.deportes.olim_ult_sede)} ${R.deportes.olim_ult}`],
     // Turismo (etapa 2)
     "f-receptivo": [n1(R.turismo.turistas / 1e6), `million nonresident tourists arrived in Argentina in ${R.turismo.anio}`,
       `million in ${R.turismo.anio}, through all border crossings`],
@@ -660,6 +671,7 @@ EN.anotar("SERIE_CIFRA", () => ({
   "f-reservas-bcra": "Central Bank reserves, billions of dollars, December of each year and the latest month",
   "f-riesgo-pais": "Country risk, monthly average in basis points, December of each year, the latest full month and the current month",
   "f-exporta-provincias": `Exports by province of origin, millions of dollars, ${R.externo.provincias.anio}`,
+  "f-olimpicos-medallas": "Medals at each Summer Olympic Games",
   // Turismo (etapa 2)
   "f-receptivo": "Nonresident tourists per year, millions",
   "x-turistas-doce": "Nonresident tourists per year, millions",
