@@ -89,11 +89,13 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   de Tierra del Fuego y al acercarse a las edades, el papel del detalle de Tierra del Fuego, el lápiz de las líneas de
   la OCDE y un pulso en la caja de cada edad. Antes de este comentario los efectos quedaban unos 20 dB debajo de la voz.
   Remotion acepta volúmenes de más de 1 (probado: la diferencia con la mezcla de nivel 1 pasó de −12,3 a −2,8 dB de
-  pico al sacar el tope), así que no hay tope: `masterizar.mjs` recorta los picos. El lápiz de la OCDE suena su segundo
+  pico al sacar el tope), así que no hay tope. Ojo: el limitador de `masterizar.mjs` no arregla una saturación que pase
+  dentro de la mezcla de Remotion, y el masterizado sube unos 2 dB, así que con un nivel alto recorta los golpes y el
+  final no suena igual a la mezcla. Con el nivel elegido, medir el pico del video entero antes de masterizar. El lápiz de la OCDE suena su segundo
   entero: cortarlo a los 24 cuadros de la línea lo terminaba en seco (a los 0,8 s todavía suena a −13 dB). Tres mezclas
   de los primeros 19 s para elegir el nivel, en `out/natalidad-completo/mezclas/` (fuera de git): A como estaba (1), B
   más alto (2,5, unos 8 dB más) y C mucho más alto (5, unos 14 dB más). Lo que suman los efectos, medido restando A:
-  pico de −15,0 dB en B y −6,3 en C. Picos de la mezcla entera: −6,0, −5,2 y −2,3 dBFS, sin saturar. La primera C (4,
+  pico de −15,0 dB en B y −6,3 en C. Picos de esos 19 s: −6,0, −5,2 y −2,3 dBFS, sin saturar (el resto del video no se midió). La primera C (4,
   con tope de 1) daba casi lo mismo que B y se rehízo. `NIVEL_EFECTOS` queda en 2,5 hasta que el autor elija.
 
 ## Controles del 12 y 13 de diciembre de 2026
@@ -125,6 +127,9 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
 - En las edades, las filas 4 a 6 entran ya apagadas: del corte (cuadro 1598) a "y" (1667, donde empieza el foco) hay 69
   cuadros, y las seis filas necesitan unos 140 para entrar. Las primeras tres se ven encendidas y las otras aparecen al
   35%.
+- `src/videos/otros-datos/voz.tsx` (petróleo y pensiones, de otra sesión) todavía limita cada efecto a 1: con un nivel
+  de más de 2,9 sus efectos más fuertes quedan aplastados y no suenan como aquí. Si el autor elige C, hay que sacarle
+  ese tope allá.
 - `luzRotulos` multiplica por 1 en los otros videos, así que no los cambia: no se comparó cuadro por cuadro.
 - El video entero con los cambios del comentario no se exportó: va con un nombre nuevo, sin pisar
   `natalidad-completo-master.mp4`, después de que el autor elija el nivel.
