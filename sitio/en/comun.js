@@ -218,6 +218,17 @@ return {
 `${R.deportes.olim_ini} through ${R.deportes.olim_ult}`, `medals in ${DEPORTE_EN(R.deportes.olim_dep_1)}, ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`],
 "f-olimpicos-atletas": [n0(R.deportes.olim_ult_atletas), `athletes competed for Argentina at the ${SEDE_EN(R.deportes.olim_ult_sede)} Olympics in ${R.deportes.olim_ult}`,
 `athletes at ${SEDE_EN(R.deportes.olim_ult_sede)} ${R.deportes.olim_ult}`],
+"f-olimpicos-medallistas": [n0(R.deportes.olim_mt_max), `Olympic medals won by ${R.deportes.olim_mt_max_quienes.length > 1 ? "each of " : ""}` +
+`${EN.lista(R.deportes.olim_mt_max_quienes)}, the most of any Argentine athlete from ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`,
+`medals${R.deportes.olim_mt_max_quienes.length > 1 ? " each" : ""}: ${EN.lista(R.deportes.olim_mt_max_quienes)}`],
+"f-mundiales-instancia": [n0(R.deportes.fut_titulos.length), `World Cups won by Argentina's men's national soccer team: ${EN.lista(R.deportes.fut_titulos.map(String))}`,
+`World Cups: ${EN.lista(R.deportes.fut_titulos.map(String))}`],
+"f-mundiales-partidos": [n0(R.deportes.fut_g), `World Cup matches won by Argentina out of the ${n0(R.deportes.fut_pj)} it played from ` +
+`${R.deportes.fut_mund_ini} through ${R.deportes.fut_mund_ult}`, `won out of ${n0(R.deportes.fut_pj)} played`],
+"f-mundiales-goleadores": [n0(R.deportes.fut_gol_1_n), `World Cup goals scored by ${R.deportes.fut_gol_1}, more than any other Argentine player from ` +
+`${R.deportes.fut_mund_ini} through ${R.deportes.fut_mund_ult}`, `goals by ${R.deportes.fut_gol_1}, Argentina's top World Cup scorer`],
+"f-seleccion-rivales": [n0(R.deportes.fut_sel_g), `matches won by Argentina's senior men's national soccer team out of the ${n0(R.deportes.fut_sel_pj)} it played from ` +
+`${R.deportes.fut_sel_ini} through ${R.deportes.fut_sel_ult_anio}`, `won out of ${n0(R.deportes.fut_sel_pj)} played`],
 "f-receptivo": [n1(R.turismo.turistas / 1e6), `million nonresident tourists arrived in Argentina in ${R.turismo.anio}`,
 `million in ${R.turismo.anio}, through all border crossings`],
 "f-hoteles": [n1(R.turismo.eoh_total), `million travelers stayed in hotels and other lodging establishments in ${R.turismo.eoh_anio}`,

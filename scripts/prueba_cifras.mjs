@@ -25,6 +25,9 @@ const EXCEPCIONES = {
   "f-pensiones-invalidez": "el mapa y «Ver tabla» muestran cada provincia, y el valor del país cada 1.000 habitantes, que contesta la pregunta, va en el texto",
   // la superficie protegida (24 de noviembre de 2026, decisión del autor)
   "f-olimpicos-medallas": "el gráfico y «Ver tabla» muestran las medallas de cada edición, y la suma de todas, que contesta la pregunta, va en el texto",
+  // la Selección (13 de diciembre de 2026)
+  "f-mundiales-partidos": "el gráfico y «Ver tabla» muestran los partidos ganados en cada Mundial, y la suma de todos, que contesta la pregunta, va en el texto",
+  "f-seleccion-rivales": "el gráfico y «Ver tabla» muestran los partidos ganados contra cada rival, y la suma de todos, que contesta la pregunta, va en el texto",
   "f-parques": "el gráfico y «Ver tabla» muestran la superficie terrestre y la marina por separado, y la suma, que contesta la pregunta, va en el texto",
   "f-soja": "el mapa y «Ver tabla» muestran cada departamento, y el total del país, en millones de hectáreas, va en el texto de «Evolución» y en la tabla de esa vista",
   // revisadas una por una el 28 de octubre de 2026

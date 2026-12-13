@@ -250,6 +250,18 @@
   Cache-Control: public, max-age=31536000, immutable
 /datos/mortalidad_historica.json
   Cache-Control: public, max-age=31536000, immutable
+/datos/olimpicos_medallistas.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/futbol_mundiales.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/futbol_mundiales_goleadores.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/futbol_mundiales_goles.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/futbol_seleccion_rivales.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/futbol_seleccion_partidos.json
+  Cache-Control: public, max-age=31536000, immutable
 /consulta-ia.js
   Cache-Control: public, max-age=31536000, immutable
 /datos/mesas/*

@@ -4,15 +4,47 @@ const L = TXP.deportes = {
 oro: "Oro", plata: "Plata", bronce: "Bronce", varones: "Varones", mujeres: "Mujeres", medallas: "medallas", atletas: "atletas",
 periodo: d => `${d.sede} ${d.anio}`,
 entre: d => d.primera === d.ultima ? `<br>En ${d.primera}` : `<br>De ${d.primera} a ${d.ultima}`,
+ganados: "Ganados", empatados: "Empatados", perdidos: "Perdidos", partidos: "partidos", deJugada: "De jugada", dePenal: "De penal",
+medallaEn: (m, sede, anio, dep) => `${{oro: "Oro", plata: "Plata", bronce: "Bronce"}[m]} en ${sede} ${anio}, ${inicialMin(dep)}`,
+noFue: {no_participo: "No participó", no_clasifico: "No clasificó"},
+instancia: d => d.instancia_texto,
+resumenEd: d => `${n0(d.partidos)} ${d.partidos === 1 ? "partido" : "partidos"}: ${n0(d.ganados)} ${d.ganados === 1 ? "ganado" : "ganados"}, ` +
+`${n0(d.empatados)} ${d.empatados === 1 ? "empatado" : "empatados"} ${yE(`${n0(d.perdidos)} ${d.perdidos === 1 ? "perdido" : "perdidos"}`)}` +
+(d.penales_ganados + d.penales_perdidos ? `<br>Por penales: ${n0(d.penales_ganados)} ${d.penales_ganados === 1 ? "ganado" : "ganados"} y ` +
+`${n0(d.penales_perdidos)} ${d.penales_perdidos === 1 ? "perdido" : "perdidos"}` : ""),
+goleadorEd: d => d.goleador ? `<br>${d.goleador.includes(" · ") ? "Goleadores" : "Goleador"}: ${lista(d.goleador.split(" · "))}, ` +
+`${n0(d.goles_goleador)} ${d.goles_goleador === 1 ? "gol" : "goles"}` : "",
+ediciones: d => `<br>${d.mundiales === 1 ? "En el Mundial de" : "En los Mundiales de"} ${lista(d.ediciones.split(" · "))}`,
+rival: d => `<br>${n0(d.goles_favor)} goles a favor y ${n0(d.goles_contra)} en contra<br>De ${d.primero} a ${d.ultimo}`,
 };
 textosParte({
 "olim-medallas-nota": `Las medallas de los deportes por equipos cuentan una vez, como en los medalleros. Antes de ${dpt.olim_ini_oficial}, cuando todavía no existía el Comité Olímpico Argentino, tres atletas argentinos compitieron por su cuenta, uno en cada edición: Olympedia los cuenta como participaciones de la Argentina, y por eso la serie empieza en ${dpt.olim_ini}. Los Juegos ecuestres de Estocolmo, que en 1956 se hicieron aparte por la cuarentena de caballos de Australia, se suman a Melbourne. En 1980 la Argentina no fue a Moscú. En los Juegos de invierno no ganó medallas.`,
 "olim-deportes-nota": `Cada medalla cuenta una vez, aunque la gane un equipo. La tabla tiene cada medalla con su edición, su prueba, quién la ganó y los integrantes de los equipos, como los nombra Olympedia, que marca con "(no jugó)" a quienes estaban en el plantel y no jugaron. Al tocar o pasar sobre una barra se ven el primer y el último año con medalla en ese deporte.`,
 "olim-atletas-nota": `Atletas de la Argentina en cada edición, como los cuenta Olympedia. Los Juegos ecuestres de Estocolmo 1956 se suman a Melbourne.`,
+"olim-medallistas-nota": `A diferencia del medallero, acá una medalla de equipo cuenta para cada integrante, como en la tabla de deportistas de Olympedia. ` +
+`Como en esa tabla, no cuentan quienes estaban en el plantel y no jugaron. Algunas deportistas van con el nombre con el que se las conoce y no ` +
+`con el apodo que usa Olympedia (Luciana Aymar y no Lucha Aymar). La tabla tiene a los ${n0(dpt.olim_mt_2)} deportistas con dos medallas o más.`,
+"mund-instancia-nota": `Cada barra llega hasta la última instancia que jugó la Selección. En 1934 el torneo empezó con partidos de eliminación directa, ` +
+`y en 1974 y 1982 la segunda fase se jugó en grupos. La instancia de cada Mundial sale de la FIFA, y los partidos y los goles, de la base de ` +
+`resultados internacionales de Mart Jürisoo, de uso libre (CC0). Al tocar o pasar sobre una barra se ven los partidos y el goleador de ese Mundial.`,
+"mund-partidos-nota": `Como lo cuenta la FIFA, un partido que se definió por penales es un empate, y la definición va aparte, en la tabla. Los goles ` +
+`del alargue sí cuentan.`,
+"mund-goleadores-nota": `Los goleadores con cuatro goles o más. Los goles de cada partido suman su resultado. ${n0(dpt.fut_goles_en_contra)} goles a favor ` +
+`de la Argentina fueron en contra, de un jugador rival, y no son de ningún argentino. La base tiene a todos los goleadores de los Mundiales, pero no ` +
+`a los de todos los amistosos: por eso no hay acá una tabla de goleadores de la Selección en todos sus partidos. La tabla tiene a los ` +
+`${n0(dpt.fut_goleadores)} argentinos que hicieron goles en un Mundial.`,
+"sel-rivales-nota": `Los partidos de la Selección mayor masculina que registra la base de resultados internacionales de Mart Jürisoo, con las copas de las ` +
+`primeras décadas, como la Lipton y la Newton, y el fútbol de los Juegos Olímpicos de 1928, que jugó el seleccionado mayor. Otras fuentes, como la ` +
+`AFA, cuentan algunos partidos de otra manera. Un partido definido por penales es un empate. La Unión Soviética y la Alemania Federal van con su ` +
+`nombre de entonces. El gráfico muestra los diez rivales que más enfrentó, y la tabla, los ${n0(dpt.fut_rivales)}.`,
 });
 const OLIM_COLORES = () => [{k: "oro", lab: L.oro, c: css("--sol"), texto: css("--ink")}, {k: "plata", lab: L.plata, c: css("--plata"), texto: css("--ink")},
 {k: "bronce", lab: L.bronce, c: css("--bronce"), texto: css("--ink")}];
 const olimVerano = () => T.olimpicos_ediciones.filter(r => r.temporada === "verano").map(r => ({...r, periodo: L.periodo(r)}));
+const FUT_COLORES = () => [{k: "ganados", lab: L.ganados, c: NAR}, {k: "empatados", lab: L.empatados, c: css("--celeste"), texto: css("--ink")},
+{k: "perdidos", lab: L.perdidos, c: css("--plata"), texto: css("--ink")}];
+const MEDALLA_COLOR = () => ({oro: css("--sol"), plata: css("--plata"), bronce: css("--bronce")});
+const MEDALLISTAS_MIN = 3, GOLES_MIN = 4, RIVALES_GRAFICO = 10;
 Object.assign(DIB, {
 "olim-medallas": a => {
 leyenda("olim-medallas-ley", OLIM_COLORES());
@@ -26,6 +58,72 @@ apiladasH(G("olim-deportes"), {anim: a, data: filas, claves: OLIM_COLORES(), sin
 izq: () => G("olim-deportes").clientWidth >= 420 ? 192 : 150,
 max, ticks: d3.range(0, max + 1, paso), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(d.medallas), tipExtra: L.entre, fuerte: () => false});
 },
+"olim-medallistas": conTablas("olim-medallistas", ["olimpicos_medallistas"], a => {
+leyenda("olim-medallistas-ley", OLIM_COLORES());
+const el = G("olim-medallistas"); if (!el) return;
+const filas = T.olimpicos_medallistas.filter(r => r.medallas >= MEDALLISTAS_MIN);
+const sedes = Object.fromEntries(T.olimpicos_ediciones.filter(r => r.temporada === "verano").map(r => [r.anio, r.sede]));
+const angosto = el.clientWidth < 520, alto = 50, izq = angosto ? 150 : 210, paso = angosto ? 44 : 52, r = angosto ? 12 : 13;
+const C = lienzo(el, filas.length * alto + 8, {t: 4, r: 4, b: 4, l: 0});
+const col = MEDALLA_COLOR();
+const f = C.g.selectAll("g.f").data(filas).join("g").attr("class", "f").attr("transform", (d, i) => `translate(0,${i * alto})`);
+f.append("text").attr("class", "etq-fuerte").attr("x", 0).attr("y", 18).text(d => d.deportista).each(function() { recortarEtq(this, izq - 12); });
+f.append("text").attr("class", "etq-suave").attr("x", 0).attr("y", 36).text(d => d.deportes);
+f.each(function(d) {
+const anios = d.detalle.split(" · ").map(x => ({anio: +x.slice(0, 4), m: x.slice(5)}));
+const m = d3.select(this).selectAll("g.m").data(anios).join("g").attr("class", "m").attr("transform", (x, i) => `translate(${izq + r + i * paso},0)`);
+const c = m.append("circle").attr("cy", r + 2).attr("r", r).attr("fill", x => col[x.m]).attr("stroke", "var(--bg)").attr("stroke-width", 1.5);
+const t = m.append("text").attr("y", 2 * r + 17).attr("text-anchor", "middle").attr("font-family", "var(--mono)").attr("font-size", 11)
+.attr("fill", "var(--faint-texto)").text(x => x.anio);
+if (a) { c.attr("r", 0).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("r", r); aparecer(t, 100); }
+m.on("pointerenter", (ev, x) => mostrarTip(el, `<b>${d.deportista}</b><br>${L.medallaEn(x.m, sedes[x.anio] || "", x.anio, d.deportes)}`,
+izq + r + anios.indexOf(x) * paso, filas.indexOf(d) * alto + 4)).on("pointerleave", ocultarSiMouse);
+});
+}),
+"mund-instancia": conTablas("mund-instancia", ["futbol_mundiales"], a => {
+const el = G("mund-instancia"); if (!el) return;
+const data = T.futbol_mundiales, angosto = el.clientWidth < 520, fila = angosto ? 21 : 23, izq = angosto ? 44 : 200;
+const C = lienzo(el, data.length * fila + 8, {t: 4, r: 8, b: 4, l: izq});
+const {g, iw} = C, maxN = d3.max(data, d => d.nivel);
+const x = d3.scaleLinear().domain([0, maxN]).range([0, Math.max(60, iw - 128)]);
+const y = d3.scaleBand().domain(data.map(d => d.anio)).range([0, data.length * fila]).padding(.24);
+const color = d => d.instancia === "campeon" ? css("--sol") : d.instancia === "final" ? css("--plata") : css("--celeste");
+const f = g.selectAll("g.f").data(data).join("g").attr("class", "f").attr("transform", d => `translate(0,${y(d.anio)})`);
+f.append("text").attr("x", -10).attr("y", y.bandwidth() / 2).attr("dy", ".35em").attr("text-anchor", "end").attr("font-family", "var(--mono)")
+.attr("font-size", 12).attr("fill", "var(--ink)").attr("font-weight", d => d.instancia === "campeon" ? 650 : 400).text(d => d.anio);
+if (!angosto) f.append("text").attr("class", "etq-suave").attr("x", -52).attr("y", y.bandwidth() / 2).attr("dy", ".35em").attr("text-anchor", "end")
+.text(d => d.sede).each(function() { recortarEtq(this, izq - 60); });
+const jugo = f.filter(d => d.nivel > 0);
+const b = jugo.append("rect").attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth())).attr("fill", color).attr("width", d => x(d.nivel));
+const t = f.append("text").attr("y", y.bandwidth() / 2).attr("dy", ".35em").attr("font-family", "var(--mono)").attr("font-size", 11.5)
+.attr("x", d => d.nivel > 0 ? x(d.nivel) + 6 : 0).attr("fill", d => d.nivel > 0 ? "var(--ink)" : "var(--faint-texto)")
+.attr("font-weight", d => d.instancia === "campeon" ? 650 : 400).text(d => d.nivel > 0 ? L.instancia(d) : L.noFue[d.instancia]);
+if (a) { b.attr("width", 0).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("width", d => x(d.nivel)); aparecer(t, 150); }
+jugo.append("rect").attr("width", iw).attr("height", y.bandwidth()).attr("fill", "transparent")
+.on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.sede} ${d.anio}</b><br>${L.instancia(d)}<br>${L.resumenEd(d)}${L.goleadorEd(d)}`,
+izq + x(d.nivel) / 2, y(d.anio) + 4))
+.on("pointerleave", ocultarSiMouse);
+}),
+"mund-partidos": conTablas("mund-partidos", ["futbol_mundiales"], a => {
+leyenda("mund-partidos-ley", FUT_COLORES());
+const data = T.futbol_mundiales.filter(d => d.partidos > 0).map(d => ({...d, periodo: L.periodo(d)}));
+columnasApiladas(G("mund-partidos"), {anim: a, data, claves: FUT_COLORES(), cadaTick: 2, vf: n0, af: n0, l: 28, unidad: L.partidos});
+}),
+"mund-goleadores": conTablas("mund-goleadores", ["futbol_mundiales_goleadores"], a => {
+const claves = [{k: "de_jugada", lab: L.deJugada, c: NAR}, {k: "de_penal", lab: L.dePenal, c: css("--celeste"), texto: css("--ink")}];
+leyenda("mund-goleadores-ley", claves);
+const filas = T.futbol_mundiales_goleadores.filter(r => r.goles >= GOLES_MIN).map(r => ({...r, codigo_indec: r.goleador, territorio: r.goleador}));
+const max = d3.max(filas, r => r.goles);
+apiladasH(G("mund-goleadores"), {anim: a, data: filas, claves, sinProv: true, recortar: true, izq: angosto => angosto ? 128 : 160,
+max, ticks: d3.range(0, max + 1, 5), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(d.goles), tipExtra: L.ediciones, fuerte: () => false});
+}),
+"sel-rivales": conTablas("sel-rivales", ["futbol_seleccion_rivales"], a => {
+leyenda("sel-rivales-ley", FUT_COLORES());
+const filas = T.futbol_seleccion_rivales.slice(0, RIVALES_GRAFICO).map(r => ({...r, codigo_indec: r.rival, territorio: r.rival}));
+const max = d3.max(filas, r => r.partidos);
+apiladasH(G("sel-rivales"), {anim: a, data: filas, claves: FUT_COLORES(), sinProv: true, izq: angosto => angosto ? 84 : 110,
+max, ticks: d3.range(0, max + 1, 50), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(d.partidos), tipExtra: L.rival, fuerte: () => false});
+}),
 "olim-atletas": a => {
 const claves = [{k: "hombres", lab: L.varones, c: NAR}, {k: "mujeres", lab: L.mujeres, c: FRI}];
 leyenda("olim-atletas-ley", claves);

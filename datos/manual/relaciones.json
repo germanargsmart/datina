@@ -695,6 +695,27 @@
    ]
   },
   {
+   "id": "org:fifa",
+   "nombre": "FIFA, Federación Internacional de Fútbol Asociación",
+   "sigla": "FIFA",
+   "depende": "Federación Internacional de Fútbol Asociación",
+   "url": "https://www.fifa.com/es/tournaments/mens/worldcup",
+   "alias": [
+    "FIFA"
+   ]
+  },
+  {
+   "id": "org:martj42",
+   "nombre": "Resultados del fútbol internacional, base pública de Mart Jürisoo",
+   "sigla": "Jürisoo",
+   "depende": "Mart Jürisoo (base pública con licencia CC0)",
+   "url": "https://github.com/martj42/international_results",
+   "alias": [
+    "Mart Jürisoo",
+    "international_results"
+   ]
+  },
+  {
    "id": "org:ats",
    "nombre": "Secretaría del Tratado Antártico",
    "sigla": "ATS",
@@ -3012,6 +3033,41 @@
    }
   },
   {
+   "id": "ds:futbol_mundiales.csv",
+   "nombre": "La Argentina en cada Copa del Mundo: sede, si participó y hasta dónde llegó",
+   "fuente": "org:fifa",
+   "ruta": "datos/manual/futbol_mundiales.csv",
+   "armado": "2026-12-13",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "\"manual\" / \"futbol_mundiales.csv\""
+   }
+  },
+  {
+   "id": "ds:futbol_seleccion_partidos.csv",
+   "nombre": "Partidos de la Selección argentina mayor desde 1902, con rival, resultado y torneo",
+   "fuente": "org:martj42",
+   "ruta": "datos/manual/futbol_seleccion_partidos.csv",
+   "armado": "2026-12-13",
+   "url": "https://github.com/martj42/international_results/tree/ca84241bb3eed854a1956a2fab442fe4daad40dd",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "\"manual\" / \"futbol_seleccion_partidos.csv\""
+   }
+  },
+  {
+   "id": "ds:futbol_mundiales_goles.csv",
+   "nombre": "Goles de la Argentina en las Copas del Mundo, con quién los hizo y en qué minuto",
+   "fuente": "org:martj42",
+   "ruta": "datos/manual/futbol_mundiales_goles.csv",
+   "armado": "2026-12-13",
+   "url": "https://github.com/martj42/international_results/tree/ca84241bb3eed854a1956a2fab442fe4daad40dd",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "\"manual\" / \"futbol_mundiales_goles.csv\""
+   }
+  },
+  {
    "id": "ds:antartida_instalaciones.csv",
    "nombre": "Lista de instalaciones antárticas, fija, de noviembre de 2024",
    "fuente": "org:comnap",
@@ -3303,6 +3359,134 @@
     {
      "archivo": "scripts/02_procesar.py",
      "contiene": "\"olimpicos_ediciones\": olim_"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:olimpicos_medallas.csv",
+   "a": "f-olimpicos-medallistas",
+   "tabla": "olimpicos_medallistas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"olimpicos_medallas.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"olimpicos_medallistas\": olim_medallistas"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_mundiales.csv",
+   "a": "f-mundiales-instancia",
+   "tabla": "futbol_mundiales",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_mundiales.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_mundiales\": futbol_mundiales"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_seleccion_partidos.csv",
+   "a": "f-mundiales-instancia",
+   "tabla": "futbol_mundiales",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_seleccion_partidos.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_mundiales\": futbol_mundiales"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_mundiales_goles.csv",
+   "a": "f-mundiales-instancia",
+   "tabla": "futbol_mundiales_goles",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_mundiales_goles.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_mundiales_goles\": fut_goles"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_mundiales.csv",
+   "a": "f-mundiales-partidos",
+   "tabla": "futbol_mundiales",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_mundiales.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_mundiales\": futbol_mundiales"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_seleccion_partidos.csv",
+   "a": "f-mundiales-partidos",
+   "tabla": "futbol_seleccion_partidos",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_seleccion_partidos.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_seleccion_partidos\": fut_partidos"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_mundiales_goles.csv",
+   "a": "f-mundiales-goleadores",
+   "tabla": "futbol_mundiales_goleadores",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_mundiales_goles.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_mundiales_goleadores\": futbol_mundiales_goleadores"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_seleccion_partidos.csv",
+   "a": "f-seleccion-rivales",
+   "tabla": "futbol_seleccion_rivales",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_seleccion_partidos.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_seleccion_rivales\": futbol_seleccion_rivales"
     }
    ]
   },

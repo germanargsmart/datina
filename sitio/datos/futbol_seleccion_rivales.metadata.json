@@ -1,0 +1,79 @@
+{
+ "tabla": "futbol_seleccion_rivales.csv",
+ "titulo": "¿Contra qué rivales ganó y perdió más la Selección?",
+ "descripcion": "Partidos de la Selección mayor contra los rivales que más enfrentó, ganados, empatados y perdidos, 1902 a 2026",
+ "seccion": "Deportes",
+ "ficha": "https://datina.com.ar/deportes#f-seleccion-rivales",
+ "fuente": "base de resultados internacionales de Mart Jürisoo (CC0), todos los partidos de la Selección mayor.",
+ "organismos": [
+  "Resultados del fútbol internacional, base pública de Mart Jürisoo"
+ ],
+ "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 1902,
+ "anio_hasta": 2026,
+ "filas": 93,
+ "columnas": [
+  {
+   "nombre": "rival",
+   "tipo": "Texto",
+   "valores": "93 valores distintos"
+  },
+  {
+   "nombre": "partidos",
+   "tipo": "Número",
+   "valores": "1 a 184"
+  },
+  {
+   "nombre": "ganados",
+   "tipo": "Número",
+   "valores": "0 a 85"
+  },
+  {
+   "nombre": "empatados",
+   "tipo": "Número",
+   "valores": "0 a 44"
+  },
+  {
+   "nombre": "perdidos",
+   "tipo": "Número",
+   "valores": "0 a 55"
+  },
+  {
+   "nombre": "goles_favor",
+   "tipo": "Número",
+   "valores": "0 a 291"
+  },
+  {
+   "nombre": "goles_contra",
+   "tipo": "Número",
+   "valores": "0 a 213"
+  },
+  {
+   "nombre": "primero",
+   "tipo": "Número",
+   "valores": "1.902 a 2.026"
+  },
+  {
+   "nombre": "ultimo",
+   "tipo": "Número",
+   "valores": "1.922 a 2.026"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/futbol_seleccion_partidos.csv",
+   "nombre": "Partidos de la Selección argentina mayor desde 1902, con rival, resultado y torneo",
+   "organismo": "Jürisoo",
+   "armado": "2026-12-13",
+   "url": "https://github.com/martj42/international_results/tree/ca84241bb3eed854a1956a2fab442fe4daad40dd"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Contra qué rivales ganó y perdió más la Selección? Con datos de base de resultados internacionales de Mart Jürisoo (CC0), todos los partidos de la Selección mayor. https://datina.com.ar/deportes#f-seleccion-rivales. Consultado el día de la consulta.",
+ "datos_actualizados": "05/12/2026"
+}

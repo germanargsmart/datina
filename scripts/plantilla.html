@@ -3128,8 +3128,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="deportes">
     <h2>Deportes</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántas medallas olímpicas ganó?">¿Cuántas medallas ganó la Argentina en los Juegos Olímpicos?</p>
-      <p>Olympedia, la base histórica de los Juegos que arma un grupo de historiadores olímpicos, registra a cada atleta argentino que compitió desde {{deportes.olim_ini}}: en qué prueba, en qué puesto y con qué medalla. Con esa base se cuentan las medallas de cada edición y de cada deporte, y cuántos atletas compitieron en cada Juego.</p>
+      <p class="pregunta" data-corta="¿Cuántas medallas y Mundiales ganó?">¿Cuántas medallas olímpicas y Copas del Mundo ganó la Argentina?</p>
+      <p>Olympedia, la base histórica de los Juegos que arma un grupo de historiadores olímpicos, registra a cada atleta argentino que compitió desde {{deportes.olim_ini}}: en qué prueba, en qué puesto y con qué medalla. Con esa base se cuentan las medallas de cada edición, de cada deporte y de cada deportista. Para el fútbol, una base pública de resultados internacionales registra cada partido de la Selección mayor desde {{deportes.fut_sel_ini}}, y los goles de cada Mundial con quién los hizo.</p>
     </div>
 
     <h2 class="bloque-grupo" id="g-olimpicos">Juegos Olímpicos</h2>
@@ -3154,6 +3154,16 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuente: Olympedia (OlyMADMen), medallistas argentinos de cada edición</span><a href="datos/olimpicos_medallas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
+    <article class="ficha" id="f-olimpicos-medallistas">
+      <h2>¿Quiénes ganaron más medallas olímpicas?</h2>
+      <p class="ficha-sub">Deportistas de la Argentina con tres medallas olímpicas o más, Juegos de verano de {{deportes.olim_ini}} a {{deportes.olim_ult}}</p>
+      <div class="pol-ley" id="olim-medallistas-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="olim-medallistas" data-forma="barras"></div>
+      <p class="lead" data-t="olim-medallistas"></p>
+      <p class="nota" data-t="olim-medallistas-nota"></p>
+      <div class="pie"><span>Fuente: Olympedia (OlyMADMen), medallistas argentinos de cada edición</span><a href="datos/olimpicos_medallistas.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
     <article class="ficha" id="f-olimpicos-atletas">
       <h2>¿Cuántos atletas compiten en cada Juego Olímpico?</h2>
       <p class="ficha-sub">Atletas de la Argentina en los Juegos Olímpicos de verano, por sexo, {{deportes.olim_ini}} a {{deportes.olim_ult}}</p>
@@ -3162,6 +3172,47 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="lead" data-t="olim-atletas"></p>
       <p class="nota" data-t="olim-atletas-nota"></p>
       <div class="pie"><span>Fuente: Olympedia (OlyMADMen), Argentina en los Juegos Olímpicos</span><a href="datos/olimpicos_ediciones.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <h2 class="bloque-grupo" id="g-seleccion">La Selección</h2>
+
+    <article class="ficha" id="f-mundiales-instancia">
+      <h2>¿Hasta dónde llegó la Argentina en cada Mundial?</h2>
+      <p class="ficha-sub">Instancia que alcanzó la Selección argentina en cada Copa del Mundo, {{deportes.fut_mund_ini}} a {{deportes.fut_mund_ult}}</p>
+      <div class="grafico" data-g="mund-instancia" data-forma="barras"></div>
+      <p class="lead" data-t="mund-instancia"></p>
+      <p class="nota" data-t="mund-instancia-nota"></p>
+      <div class="pie"><span>Fuente: FIFA, historia de la Copa del Mundo, y base de resultados internacionales de Mart Jürisoo (CC0)</span><a href="datos/futbol_mundiales.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-mundiales-partidos">
+      <h2>¿Cuántos partidos ganó en los Mundiales?</h2>
+      <p class="ficha-sub">Partidos de la Selección en cada Copa del Mundo, ganados, empatados y perdidos, {{deportes.fut_mund_ini}} a {{deportes.fut_mund_ult}}</p>
+      <div class="pol-ley" id="mund-partidos-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="mund-partidos" data-forma="columnas"></div>
+      <p class="lead" data-t="mund-partidos"></p>
+      <p class="nota" data-t="mund-partidos-nota"></p>
+      <div class="pie"><span>Fuente: base de resultados internacionales de Mart Jürisoo (CC0), partidos de la Copa del Mundo</span><a href="datos/futbol_mundiales.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-mundiales-goleadores">
+      <h2>¿Quiénes hicieron más goles en los Mundiales?</h2>
+      <p class="ficha-sub">Goleadores de la Selección argentina en las Copas del Mundo, de jugada y de penal, {{deportes.fut_mund_ini}} a {{deportes.fut_mund_ult}}</p>
+      <div class="pol-ley" id="mund-goleadores-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="mund-goleadores" data-forma="barras"></div>
+      <p class="lead" data-t="mund-goleadores"></p>
+      <p class="nota" data-t="mund-goleadores-nota"></p>
+      <div class="pie"><span>Fuente: base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo</span><a href="datos/futbol_mundiales_goleadores.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-seleccion-rivales">
+      <h2>¿Contra qué rivales ganó y perdió más la Selección?</h2>
+      <p class="ficha-sub">Partidos de la Selección mayor contra los rivales que más enfrentó, ganados, empatados y perdidos, {{deportes.fut_sel_ini}} a {{deportes.fut_sel_ult_anio}}</p>
+      <div class="pol-ley" id="sel-rivales-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="sel-rivales" data-forma="barras"></div>
+      <p class="lead" data-t="sel-rivales"></p>
+      <p class="nota" data-t="sel-rivales-nota"></p>
+      <div class="pie"><span>Fuente: base de resultados internacionales de Mart Jürisoo (CC0), todos los partidos de la Selección mayor</span><a href="datos/futbol_seleccion_rivales.csv" download>Descargar tabla (CSV)</a></div>
     </article>
   </section>
 

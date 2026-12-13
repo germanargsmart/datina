@@ -1,0 +1,74 @@
+{
+ "tabla": "futbol_mundiales_goles.csv",
+ "titulo": "¿Hasta dónde llegó la Argentina en cada Mundial?",
+ "descripcion": "Instancia que alcanzó la Selección argentina en cada Copa del Mundo, 1930 a 2026",
+ "seccion": "Deportes",
+ "ficha": "https://datina.com.ar/deportes#f-mundiales-instancia",
+ "fuente": "FIFA, historia de la Copa del Mundo, y base de resultados internacionales de Mart Jürisoo (CC0).",
+ "organismos": [
+  "Resultados del fútbol internacional, base pública de Mart Jürisoo"
+ ],
+ "actualizacion": "Se actualiza después de cada Copa del Mundo.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "15 de julio de 1930 a 15 de julio de 2026",
+ "anio_desde": 1930,
+ "anio_hasta": 2026,
+ "filas": 171,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1930 a 2026"
+  },
+  {
+   "nombre": "fecha",
+   "tipo": "Fecha",
+   "valores": "15 de julio de 1930 a 15 de julio de 2026"
+  },
+  {
+   "nombre": "rival",
+   "tipo": "Texto",
+   "valores": "44 valores distintos"
+  },
+  {
+   "nombre": "goleador",
+   "tipo": "Texto",
+   "valores": "67 valores distintos (3 celdas vacías)"
+  },
+  {
+   "nombre": "minuto",
+   "tipo": "Número",
+   "valores": "2 a 120"
+  },
+  {
+   "nombre": "penal",
+   "tipo": "Texto",
+   "valores": "no, sí"
+  },
+  {
+   "nombre": "en_contra",
+   "tipo": "Texto",
+   "valores": "no, sí"
+  },
+  {
+   "nombre": "en_contra_de",
+   "tipo": "Texto",
+   "valores": "Diney, Park Chu-young, Sead Kolašinac (168 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/futbol_mundiales_goles.csv",
+   "nombre": "Goles de la Argentina en las Copas del Mundo, con quién los hizo y en qué minuto",
+   "organismo": "Jürisoo",
+   "armado": "2026-12-13",
+   "url": "https://github.com/martj42/international_results/tree/ca84241bb3eed854a1956a2fab442fe4daad40dd"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Hasta dónde llegó la Argentina en cada Mundial? Con datos de FIFA, historia de la Copa del Mundo, y base de resultados internacionales de Mart Jürisoo (CC0). https://datina.com.ar/deportes#f-mundiales-instancia. Consultado el día de la consulta.",
+ "datos_actualizados": "05/12/2026"
+}

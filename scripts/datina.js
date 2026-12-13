@@ -1324,6 +1324,29 @@ const TX = {
   "olim-atletas": `En ${dpt.olim_ult_sede} ${dpt.olim_ult} compitieron ${n0(dpt.olim_ult_atletas)} atletas argentinos, de los que ${n0(dpt.olim_ult_mujeres)} eran mujeres (el ${pct(dpt.olim_pct_mujeres_ult)}). ` +
     `Nunca compitieron tantos como en ${dpt.olim_atl_max_sede} ${dpt.olim_atl_max_anio}: ${n0(dpt.olim_atl_max)}. ` +
     `En los Juegos de invierno compitió en ${n0(dpt.olim_inv_ediciones)} ediciones, la última en ${dpt.olim_inv_ult_sede} ${dpt.olim_inv_ult}, y nunca ganó una medalla.`,
+  // los deportistas con más medallas (13 de diciembre de 2026): pueden empatar (Carlos Espínola y Luciana Aymar, con cuatro), y el que más oros
+  // ganó se nombra solo si tiene más de uno
+  "olim-medallistas": `${lista(dpt.olim_mt_max_quienes.map((q, i) => `${q} (${inicialMin(dpt.olim_mt_max_deportes[i])})`))} ` +
+    `${dpt.olim_mt_max_quienes.length > 1 ? `son quienes más medallas olímpicas ganaron para la Argentina: ${n0(dpt.olim_mt_max)} cada uno` : `es quien más medallas olímpicas ganó para la Argentina: ${n0(dpt.olim_mt_max)}`}. ` +
+    `Hay ${n0(dpt.olim_mt_3)} deportistas con tres medallas o más: ${n0(dpt.olim_mt_3_dep_n)} son de ${inicialMin(dpt.olim_mt_3_dep)}.` +
+    (dpt.olim_mt_oro_max > 1 ? ` ${lista(dpt.olim_mt_oro_quienes.map((q, i) => `${q} (${inicialMin(dpt.olim_mt_oro_deportes[i])}, ` +
+      `${lista(dpt.olim_mt_oro_detalle[i].split(" · ").filter(x => x.endsWith("oro")).map(x => x.slice(0, 4)))})`))} ` +
+      `${dpt.olim_mt_oro_quienes.length > 1 ? "son los únicos" : "es el único"} con ${n0(dpt.olim_mt_oro_max)} medallas de oro.` : ""),
+  // la Selección en los Mundiales (13 de diciembre de 2026, segundo PR de Deportes)
+  "mund-instancia": `La Argentina jugó ${n0(dpt.fut_jugados)} de los ${n0(dpt.fut_mundiales)} Mundiales y fue campeona en ${lista(dpt.fut_titulos.map(String))}. ` +
+    `Perdió la final en ${lista(dpt.fut_finales_perdidas.map(String))}` +
+    `${dpt.fut_semis_perdidas === 0 ? ", y nunca quedó afuera en una semifinal" : ""}. ` +
+    `No participó en ${lista(dpt.fut_no_participo.map(String))}${dpt.fut_no_clasifico.length ? ` y no clasificó en ${lista(dpt.fut_no_clasifico.map(String))}` : ""}.`,
+  "mund-partidos": `En sus ${n0(dpt.fut_jugados)} Mundiales, la Argentina jugó ${n0(dpt.fut_pj)} partidos: ganó ${n0(dpt.fut_g)}, empató ${n0(dpt.fut_e)} ${yE(`perdió ${n0(dpt.fut_p)}`)}. ` +
+    `Hizo ${n0(dpt.fut_gf)} goles y recibió ${n0(dpt.fut_gc)}. Definió ${n0(dpt.fut_pen_g + dpt.fut_pen_p)} partidos por penales y ganó ${n0(dpt.fut_pen_g)}. ` +
+    `En ${dpt.fut_mund_ult} ganó ${n0(dpt.fut_ult_g)} de sus ${n0(dpt.fut_ult_pj)} partidos.`,
+  "mund-goleadores": `${dpt.fut_gol_1} es el argentino con más goles en los Mundiales: ${n0(dpt.fut_gol_1_n)}, con goles en ${n0(dpt.fut_gol_1_mund)} ediciones ` +
+    `y ${n0(dpt.fut_gol_1_ult_n)} en la de ${dpt.fut_gol_1_ult}. Le sigue ${dpt.fut_gol_2}, con ${n0(dpt.fut_gol_2_n)}. ` +
+    `En total, ${n0(dpt.fut_goleadores)} jugadores hicieron goles para la Argentina en un Mundial.`,
+  "sel-rivales": `Desde ${dpt.fut_sel_ini}, la Selección mayor jugó ${n0(dpt.fut_sel_pj)} partidos contra ${n0(dpt.fut_rivales)} selecciones: ganó ${n0(dpt.fut_sel_g)}, ` +
+    `empató ${n0(dpt.fut_sel_e)} ${yE(`perdió ${n0(dpt.fut_sel_p)}`)}. ${dpt.fut_riv_1} es el rival que más enfrentó: ${n0(dpt.fut_riv_1_pj)} partidos, con ` +
+    `${n0(dpt.fut_riv_1_g)} victorias argentinas, ${n0(dpt.fut_riv_1_e)} empates ${yE(`${n0(dpt.fut_riv_1_p)} derrotas`)}. ` +
+    `Con Brasil jugó ${n0(dpt.fut_bra_pj)}: ganó ${n0(dpt.fut_bra_g)}, empató ${n0(dpt.fut_bra_e)} ${yE(`perdió ${n0(dpt.fut_bra_p)}`)}.`,
   // ---- construcción y vivienda (etapa 18)
   // la cifra destacada ya dice la variación frente al mismo mes del año anterior: el texto empieza por lo que va del año
   isac: `Entre enero y ${MESES[CN.isac_ytd.mes - 1]} de ${CN.isac_ytd.anio}, la actividad de la construcción medida por el ISAC ${creceCae(CN.isac_ytd.var)} contra los mismos meses de ${CN.isac_ytd.anio - 1}. ` +
@@ -3855,6 +3878,17 @@ const CLAVE = {
     `medallas en ${inicialMin(dpt.olim_dep_1)} de ${dpt.olim_ini} a ${dpt.olim_ult}`],
   "f-olimpicos-atletas": [n0(dpt.olim_ult_atletas), `atletas compitieron por la Argentina en los Juegos Olímpicos de ${dpt.olim_ult_sede} ${dpt.olim_ult}`,
     `atletas en ${dpt.olim_ult_sede} ${dpt.olim_ult}`],
+  "f-olimpicos-medallistas": [n0(dpt.olim_mt_max), `medallas olímpicas ganó${dpt.olim_mt_max_quienes.length > 1 ? "ron" : ""} ${lista(dpt.olim_mt_max_quienes)}` +
+    `${dpt.olim_mt_max_quienes.length > 1 ? " cada uno" : ""}, la mayor cantidad entre los deportistas argentinos, de ${dpt.olim_ini} a ${dpt.olim_ult}`,
+    `medallas${dpt.olim_mt_max_quienes.length > 1 ? " cada uno" : ""}: ${lista(dpt.olim_mt_max_quienes)}`],
+  "f-mundiales-instancia": [n0(dpt.fut_titulos.length), `Copas del Mundo ganó la Argentina: ${lista(dpt.fut_titulos.map(String))}`,
+    `Copas del Mundo: ${lista(dpt.fut_titulos.map(String))}`],
+  "f-mundiales-partidos": [n0(dpt.fut_g), `partidos ganó la Argentina en los Mundiales, de los ${n0(dpt.fut_pj)} que jugó de ${dpt.fut_mund_ini} a ${dpt.fut_mund_ult}`,
+    `ganados de ${n0(dpt.fut_pj)} jugados`],
+  "f-mundiales-goleadores": [n0(dpt.fut_gol_1_n), `goles hizo ${dpt.fut_gol_1} en los Mundiales, más que cualquier otro argentino, de ${dpt.fut_mund_ini} a ${dpt.fut_mund_ult}`,
+    `goles de ${dpt.fut_gol_1}, el que más hizo`],
+  "f-seleccion-rivales": [n0(dpt.fut_sel_g), `partidos ganó la Selección mayor de los ${n0(dpt.fut_sel_pj)} que jugó de ${dpt.fut_sel_ini} a ${dpt.fut_sel_ult_anio}`,
+    `ganados de ${n0(dpt.fut_sel_pj)} jugados`],
   "f-receptivo": [n1(tu.turistas / 1e6), `millones de turistas no residentes llegaron al país en ${tu.anio}`, `millones en ${tu.anio}, por todos los pasos de frontera`],
   "f-hoteles": [n1(tu.eoh_total), `millones de viajeros se hospedaron en hoteles y parahoteles en ${tu.eoh_anio}`, `millones en ${tu.eoh_anio}, en las localidades relevadas`],
   // E11: la cifra de la vista inicial, cada 1.000 habitantes. Antes era la cantidad de CABA, que está en la otra vista
