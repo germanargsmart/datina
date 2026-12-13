@@ -4,7 +4,7 @@
 // No lee datos: cada parte recibe qué dibujar. Las partes que se animan reciben cuánto de su entrada ya pasó (de 0 a
 // 1) y, sin eso, se dibujan enteras, igual que en las maquetas.
 import React, { useMemo } from "react";
-import { useVideoConfig } from "remotion";
+import { interpolateColors, useVideoConfig } from "remotion";
 import { geoContains, geoPath, geoTransverseMercator } from "d3-geo";
 import type { Feature, Geometry, Position } from "geojson";
 import { PAPEL } from "../../estilo/papel";
@@ -161,8 +161,10 @@ export const Dato: React.FC<{
   claro?: boolean;
   escala?: number;
   entrada?: { nombre: number; caja: number; texto: number };
+  // el color de la caja y de su cifra: el sol y la tinta, salvo para la OCDE (violeta, con la cifra en blanco)
+  caja?: { fondo: string; tinta: string };
   children?: React.ReactNode;
-}> = ({ L, x, y, nombre, cifra, papel = false, claro = false, escala = 1, entrada = { nombre: 1, caja: 1, texto: 1 }, children }) => (
+}> = ({ L, x, y, nombre, cifra, papel = false, claro = false, escala = 1, entrada = { nombre: 1, caja: 1, texto: 1 }, caja, children }) => (
   <div
     style={{
       position: "absolute",
@@ -193,8 +195,8 @@ export const Dato: React.FC<{
         fontFamily: ANTON,
         fontSize: 0.05 * L * escala,
         lineHeight: 1.05,
-        color: TINTA,
-        background: DATINA.sol,
+        color: caja?.tinta ?? TINTA,
+        background: caja?.fondo ?? DATINA.sol,
         padding: `0 ${0.008 * L}px`,
         display: "inline-block",
         marginTop: 0.003 * L,
@@ -220,13 +222,17 @@ export const MapaGris: React.FC<{
   contorno?: Set<string>;
   dibujado?: (codigo: string) => number;
   opacidad?: (codigo: string) => number; // para apagar las que no están en foco
-}> = ({ W, H, L, camino, resaltadas, relleno, contorno, dibujado, opacidad }) => {
+  // los límites entre provincias, de 0 (del color de cada una: el país de una sola pieza) a 1 (en papel). Sin esto, en papel
+  bordes?: number;
+}> = ({ W, H, L, camino, resaltadas, relleno, contorno, dibujado, opacidad, bordes }) => {
   const trazos = useMemo(() => geo.features.map((g) => ({ codigo: g.properties.codigo_indec, d: camino(g) ?? "" })), [camino]);
   return (
     <svg width={W} height={H} style={{ position: "absolute" }}>
-      {trazos.map(({ codigo, d }) => (
-        <path key={codigo} d={d} fill={relleno ? relleno(codigo) : resaltadas.has(codigo) ? DATINA.sol : GRIS_MAPA} stroke={PAPEL} strokeWidth={0.0025 * L} opacity={opacidad?.(codigo)} />
-      ))}
+      {trazos.map(({ codigo, d }) => {
+        const fondo = relleno ? relleno(codigo) : resaltadas.has(codigo) ? DATINA.sol : GRIS_MAPA;
+        const borde = bordes === undefined || bordes >= 1 ? PAPEL : interpolateColors(Math.max(0, bordes), [0, 1], [fondo, PAPEL]);
+        return <path key={codigo} d={d} fill={fondo} stroke={borde} strokeWidth={0.0025 * L} opacity={opacidad?.(codigo)} />;
+      })}
       {trazos
         .filter(({ codigo }) => contorno?.has(codigo))
         .map(({ codigo, d }) => (

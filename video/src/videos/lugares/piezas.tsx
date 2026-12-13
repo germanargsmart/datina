@@ -16,7 +16,7 @@ import { AbsoluteFill, Easing, interpolate, interpolateColors, useCurrentFrame, 
 import { Cuadricula, Papel, PAPEL } from "../../estilo/papel";
 import { DATINA, FirmaDatina } from "../../estilo/datina";
 import { enPoses } from "../../estilo/reloj";
-import { COURIER, GRIS, Palabra, PLAYFAIR, TINTA } from "../natalidad40/piezas";
+import { ANTON, COURIER, GRIS, Palabra, PLAYFAIR, TINTA } from "../natalidad40/piezas";
 import { geo, zona } from "./Bocetos";
 import { Codo, Dato, disposicionGris, disposicionSatelite, enDegrade, GRIS_MAPA, LeyendaDegrade, MapaGris, OSCURO, Satelite, useMapa } from "./mapas";
 
@@ -29,7 +29,7 @@ export const tramo = (f: number, desde: number, duracion: number, easing: (t: nu
 export const DURACION_ROTULO = 34;
 
 // La entrada de un rótulo desde su momento `t0`, de 0 a 1 cada parte
-const entradaRotulo = (f: number, t0: number) => ({
+export const entradaRotulo = (f: number, t0: number) => ({
   provincia: tramo(f, t0, 10, Easing.inOut(Easing.cubic)),
   punto: tramo(f, t0 + 2, 9, Easing.out(Easing.exp)),
   trazo: tramo(f, t0 + 6, 10, Easing.out(Easing.quad)),
@@ -174,7 +174,12 @@ export const MapaGrisAnimado: React.FC<{
   // cuadros, lineal como se midió. El título y la firma no cambian. `referencia`: a cuánto baja la referencia (0 la
   // saca, para dejarle su lugar a otra cosa).
   foco?: { codigo: string; desde: number; referencia?: number };
-}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos, pasajero, foco }) => {
+  // `marco` false: sin el papel, la cuadrícula, el título ni la firma, para un video que los pone él (y cambia el
+  // título en cada parte). `bordes`: el cuadro en que aparecen los límites entre provincias. Antes, el país es una
+  // sola pieza (12 cuadros, con la curva de la provincia que se pinta). Sin esto, los límites están desde el comienzo.
+  marco?: boolean;
+  bordes?: number;
+}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos, pasajero, foco, marco = true, bordes }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const f = enPoses(frame, fps);
@@ -215,8 +220,12 @@ export const MapaGrisAnimado: React.FC<{
   const inicioBarra = m.leyenda + 4;
   return (
     <AbsoluteFill>
-      <Papel />
-      <Cuadricula W={W} H={H} />
+      {marco ? (
+        <>
+          <Papel />
+          <Cuadricula W={W} H={H} />
+        </>
+      ) : null}
       <AbsoluteFill style={asienta < 1 ? { opacity: asienta, translate: `0px ${(1 - asienta) * 0.03 * H}px` } : undefined}>
         <MapaGris
           W={W}
@@ -228,6 +237,7 @@ export const MapaGrisAnimado: React.FC<{
           contorno={new Set(vivo ? [...rotulos, vivo.codigo] : rotulos)}
           dibujado={(c) => (vivo && c === vivo.codigo ? entrada(c).provincia * (1 - sale) : entrada(c).provincia)}
           opacidad={foco ? luz : undefined}
+          bordes={bordes === undefined ? undefined : tramo(f, bordes, 12, Easing.out(Easing.quad))}
         />
       </AbsoluteFill>
       <svg width={W} height={H} style={{ position: "absolute" }}>
@@ -299,9 +309,70 @@ export const MapaGrisAnimado: React.FC<{
         </div>
       )}
       </div>
-      <EncabezadoAnimado f={f} desde={m.titulo} pregunta={pregunta} fuente={fuente} papel={false} tiempos={m.palabras} />
-      <FirmaDatina zonaSegura />
+      {marco ? (
+        <>
+          <EncabezadoAnimado f={f} desde={m.titulo} pregunta={pregunta} fuente={fuente} papel={false} tiempos={m.palabras} />
+          <FirmaDatina zonaSegura />
+        </>
+      ) : null}
     </AbsoluteFill>
+  );
+};
+
+// ─── El detalle de un lugar en dos años ──────────────────────────────────────────────────────────────────────
+
+// Su nombre, la unidad y una fila por año con su barra y su cifra. Cada fila entra en su `desde` (la barra crece y la
+// cifra sube 10 cuadros después, o en `cifraDesde`), para que la voz la diga. Va en el lugar de la referencia del mapa
+// gris (useMapaGris), o donde diga quien la usa.
+export const DetalleAnios: React.FC<{
+  f: number;
+  x: number;
+  y: number;
+  ancho: number;
+  nombre: string;
+  unidad: string;
+  desde: number; // el nombre
+  desdeUnidad: number;
+  filas: { anio: number; valor: number; texto: string; desde: number; cifraDesde?: number; color: string }[];
+  cifraAncho: number;
+  children?: React.ReactNode; // debajo de las filas
+}> = ({ f, x, y, ancho, nombre, unidad, desde, desdeUnidad, filas, cifraAncho, children }) => {
+  const { width: W, height: H, fps } = useVideoConfig();
+  const L = Math.min(W, H);
+  const anioAncho = 0.085 * W;
+  const largo = (v: number) => ((ancho - anioAncho - cifraAncho) * v) / Math.max(...filas.map((fila) => fila.valor));
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: ancho }}>
+      <Bajada f={f} desde={desde} L={L} H={H} style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, lineHeight: 1.2, color: TINTA }}>
+        {nombre}
+      </Bajada>
+      <Bajada f={f} desde={desdeUnidad} L={L} H={H} style={{ fontFamily: COURIER, fontStyle: "italic", fontSize: 0.019 * L, lineHeight: 1.25, color: GRIS }}>
+        {unidad}
+      </Bajada>
+      {filas.map(({ anio, valor, texto, desde: inicio, cifraDesde, color }) => {
+        const barra = barraQueCrece(f, inicio, fps);
+        const cifra = tramo(f, cifraDesde ?? inicio + 10, 5, Easing.out(Easing.cubic));
+        return (
+          <div key={anio} style={{ display: "flex", alignItems: "center", height: 0.034 * H, marginTop: 0.008 * H, opacity: f < inicio ? 0 : interpolate(f, [inicio, inicio + 3], [0.4, 1], clamp) }}>
+            <div style={{ width: anioAncho, fontFamily: COURIER, fontWeight: 700, fontSize: 0.022 * L, color: TINTA }}>{anio}</div>
+            <div style={{ width: largo(valor) * barra, height: 0.02 * H, background: color }} />
+            <div
+              style={{
+                marginLeft: 0.012 * L,
+                fontFamily: ANTON,
+                fontSize: 0.042 * L,
+                color: TINTA,
+                opacity: cifra,
+                translate: cifra < 1 ? `0px ${(1 - cifra) * 0.01 * H}px` : undefined,
+              }}
+            >
+              {texto}
+            </div>
+          </div>
+        );
+      })}
+      {children}
+    </div>
   );
 };
 

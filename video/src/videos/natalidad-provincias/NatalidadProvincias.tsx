@@ -11,7 +11,7 @@
 //
 // El sonido (voz, música, efectos e Himno) repite a propósito el de Natalidad40.tsx, sin tocar ese archivo.
 import React, { useMemo } from "react";
-import { AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import datos from "../../datos/natalidad.json";
 import guion from "../../datos/natalidad-provincias-voz.json";
@@ -23,10 +23,9 @@ import { tramosDeVoz, volumenMusica } from "../../estilo/musica-curva";
 import { n0, pct, tasa, variacion } from "../../estilo/textos";
 import { duracionVoz, FPS, hacerCue, type VozEditada } from "../natalidad40/tiempos";
 import type { Marcas } from "../natalidad40/Natalidad40";
-import { ANTON, COURIER, GRIS, TINTA } from "../natalidad40/piezas";
 import { fuenteGris, notaTodas, PREGUNTA } from "../lugares/Maquetas";
 import { enDegrade, GRIS_MAPA } from "../lugares/mapas";
-import { Bajada, barraQueCrece, clamp, type Fila, MapaGrisAnimado, tramo, useMapaGris } from "../lugares/piezas";
+import { clamp, DetalleAnios, type Fila, MapaGrisAnimado, useMapaGris } from "../lugares/piezas";
 
 const VELOCIDAD_CIERRE = 1.5; // como en los videos de 40 segundos
 // La frase final del Himno, como en Natalidad40: entra 3 s antes de que termine la voz y sube cuando termina
@@ -118,50 +117,26 @@ const EFECTOS: Efecto[] = [
 
 // Va en el lugar de la referencia, que se va con el foco, y no puede llegar al rótulo de abajo
 const Detalle: React.FC<{ f: number }> = ({ f }) => {
-  const { fps } = useVideoConfig();
-  const { W, H, L, z, rotulos, referencia } = useMapaGris(CUATRO);
+  const { W, H, z, rotulos, referencia } = useMapaGris(CUATRO);
   const abajo = Math.min(...rotulos.filter((r) => r.y > referencia.y).map((r) => r.y)) - 0.045 * H;
   const alto = 0.13 * H; // el nombre, la unidad en dos renglones y las dos filas
   if (referencia.y + alto > abajo) throw new Error("El detalle no entra entre la referencia y el rótulo de abajo");
-  const ancho = W - z.right - referencia.x; // hasta el margen derecho de la zona segura
-  const anioAncho = 0.085 * W;
-  const cifraAncho = 0.1 * W;
-  const largo = (v: number) => ((ancho - anioAncho - cifraAncho) * v) / Math.max(MAYOR.ini, MAYOR.fin);
-  const filas = [
-    { anio: datos.anioPico, valor: MAYOR.ini, desde: C.ini, color: GRIS_MAPA },
-    { anio: datos.anioUlt, valor: MAYOR.fin, desde: C.fin, color: enDegrade(1) },
-  ];
   return (
-    <div style={{ position: "absolute", left: referencia.x, top: referencia.y, width: ancho }}>
-      <Bajada f={f} desde={C.foco + 12} L={L} H={H} style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L, lineHeight: 1.2, color: TINTA }}>
-        {MAYOR.nombre}
-      </Bajada>
-      <Bajada f={f} desde={C.foco + 15} L={L} H={H} style={{ fontFamily: COURIER, fontStyle: "italic", fontSize: 0.019 * L, lineHeight: 1.25, color: GRIS }}>
-        {datos.natalidadUnidad}
-      </Bajada>
-      {filas.map(({ anio, valor, desde, color }) => {
-        const barra = barraQueCrece(f, desde, fps);
-        const cifra = tramo(f, desde + 10, 5, Easing.out(Easing.cubic));
-        return (
-          <div key={anio} style={{ display: "flex", alignItems: "center", height: 0.034 * H, marginTop: 0.008 * H, opacity: f < desde ? 0 : interpolate(f, [desde, desde + 3], [0.4, 1], clamp) }}>
-            <div style={{ width: anioAncho, fontFamily: COURIER, fontWeight: 700, fontSize: 0.022 * L, color: TINTA }}>{anio}</div>
-            <div style={{ width: largo(valor) * barra, height: 0.02 * H, background: color }} />
-            <div
-              style={{
-                marginLeft: 0.012 * L,
-                fontFamily: ANTON,
-                fontSize: 0.042 * L,
-                color: TINTA,
-                opacity: cifra,
-                translate: cifra < 1 ? `0px ${(1 - cifra) * 0.01 * H}px` : undefined,
-              }}
-            >
-              {tasa(valor)}
-            </div>
-          </div>
-        );
-      })}
-    </div>
+    <DetalleAnios
+      f={f}
+      x={referencia.x}
+      y={referencia.y}
+      ancho={W - z.right - referencia.x} // hasta el margen derecho de la zona segura
+      nombre={MAYOR.nombre}
+      unidad={datos.natalidadUnidad}
+      desde={C.foco + 12}
+      desdeUnidad={C.foco + 15}
+      cifraAncho={0.1 * W}
+      filas={[
+        { anio: datos.anioPico, valor: MAYOR.ini, texto: tasa(MAYOR.ini), desde: C.ini, color: GRIS_MAPA },
+        { anio: datos.anioUlt, valor: MAYOR.fin, texto: tasa(MAYOR.fin), desde: C.fin, color: enDegrade(1) },
+      ]}
+    />
   );
 };
 
