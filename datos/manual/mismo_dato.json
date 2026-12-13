@@ -1196,6 +1196,12 @@
    "columna_periodo": "anio"
   },
   {
+   "variable": "puestos_asalariados_no_registrados",
+   "tabla": "empleo_puestos",
+   "columna": "asalariados_no_registrados",
+   "columna_periodo": "periodo"
+  },
+  {
    "variable": "recaudacion_tributaria_nacional_pct_pbi",
    "tabla": "recaudacion_anual",
    "columna": "total_pbi",
@@ -1487,6 +1493,12 @@
    "variable": "tipo_cambio_real_multilateral",
    "tabla": "turismo_dolar_mensual",
    "columna": "tcr_itcrm",
+   "columna_periodo": "mes"
+  },
+  {
+   "variable": "trabajadores_registrados",
+   "tabla": "empleo_registrado_modalidad",
+   "columna": "total",
    "columna_periodo": "mes"
   },
   {

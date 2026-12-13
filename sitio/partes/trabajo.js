@@ -76,6 +76,39 @@ trimestre: r => trimTx(r.periodo),
 desocupacionTip: d => `<b>${d.nombre}</b><br>${pct(d.desocupacion)} de desocupación, promedio de ${DSO.trimestres}` +
 (d.desocupacion_ultimo_trimestre != null ? `<br>Solo el ${DSO.ultimo}: ${pct(d.desocupacion_ultimo_trimestre)}` : `<br>Sin dato del ${DSO.ultimo}`) +
 `<br>Tasa de empleo: ${pct(d.empleo)}`,
+composicionPuestos: () => {
+const cant = v => v >= 995 ? (sin0(n1(v / 1000)) === "1" ? "1 millón" : sin0(n1(v / 1000)) + " millones") : n0(v) + " mil";
+const deM = v => cant(v) + (v >= 995 ? " de" : "");
+const mov = d => Math.abs(d) < 0.5 ? "quedaron casi iguales" : d > 0 ? `sumaron ${cant(d)}` : `perdieron ${cant(-d)}`;
+const crecen = ["asalariados_registrados", "asalariados_no_registrados", "no_asalariados"].every(k => EC["p_dif_" + k] >= 0);
+return `En el ${EC.p_ult} había en todo el país ${deM(EC.p_total)} puestos de trabajo. El ${pct(EC.p_pct_asalariados_registrados)} eran de ` +
+`asalariados registrados, el ${pct(EC.p_pct_asalariados_no_registrados)} de asalariados no registrados y el ${pct(EC.p_pct_no_asalariados)} de no ` +
+`asalariados: trabajadores por cuenta propia, patrones y familiares, registrados o no. Frente al ${EC.p_base}, el total ` +
+`${EC.p_dif_total >= 0 ? "creció en" : "bajó en"} ${deM(Math.abs(EC.p_dif_total))} puestos: los de asalariados registrados ${mov(EC.p_dif_asalariados_registrados)}, ` +
+`los de asalariados no registrados ${mov(EC.p_dif_asalariados_no_registrados)} y los de no asalariados ${mov(EC.p_dif_no_asalariados)}.` +
+(crecen && EC.p_parte_asalariados_registrados != null ? ` De cada 100 puestos que se sumaron, ${n0(EC.p_parte_asalariados_registrados)} fueron de asalariados registrados.` : "");
+},
+composicionRegistrados: () => {
+const cant = v => v >= 995 ? (sin0(n1(v / 1000)) === "1" ? "1 millón" : sin0(n1(v / 1000)) + " millones") : n0(v) + " mil";
+const deM = v => cant(v) + (v >= 995 ? " de" : "");
+const mov = d => Math.abs(d) < 0.5 ? "quedaron casi iguales" : d > 0 ? `sumaron ${cant(d)}` : `perdieron ${cant(-d)}`;
+const dif = k => EC["r_" + k] - EC["r_" + k + "_base"];
+return `En ${EC.r_mes} había en todo el país ${deM(EC.r_total)} trabajadores registrados: ${deM(EC.r_asalariados_privados)} asalariados privados, ` +
+`${deM(EC.r_asalariados_publicos)} asalariados públicos, ${deM(EC.r_monotributo)} monotributistas, ${deM(EC.r_casas_particulares)} trabajadores ` +
+`de casas particulares, ${deM(EC.r_monotributo_social)} inscriptos en el monotributo social ${yE(deM(EC.r_autonomos) + " autónomos.")} Frente a ` +
+`${EC.r_base}, el total ${EC.r_total >= EC.r_total_base ? "sumó" : "perdió"} ${cant(Math.abs(EC.r_total - EC.r_total_base))}: los asalariados privados ` +
+`${mov(dif("asalariados_privados"))}, los públicos ${mov(dif("asalariados_publicos"))} y los monotributistas ${mov(dif("monotributo"))}. ` +
+`El máximo de la serie fue en ${EC.r_max_mes}, con ${cant(EC.r_max)}.`;
+},
+capaPuestos: {asalariados_registrados: "Asalariados registrados", asalariados_no_registrados: "Asalariados no registrados", no_asalariados: "No asalariados"},
+capaRegistrados: {asalariados_privados: "Asalariados privados", asalariados_publicos: "Asalariados públicos", monotributo: "Monotributo",
+otras: "Otras modalidades"},
+capaCorta: {asalariados_registrados: "Registrados", asalariados_no_registrados: "No registrados", no_asalariados: "No asalariados",
+asalariados_privados: "Privados", asalariados_publicos: "Públicos", monotributo: "Monotributo", otras: "Otras"},
+unidadPuestos: "puestos de trabajo",
+unidadRegistrados: "personas",
+ejeMillones: v => v === 0 ? "0" : sin0(n1(v / 1000)) + " M",
+mesCorto: r => mesPer(r.mes),
 };
 function barrasGrupos(el, cfg) {
 const data = cfg.data, angosto = el.clientWidth < 520, fila = 32;
@@ -194,6 +227,38 @@ barrasH(el, {anim: a, data: filas, k: "desocupacion", vf: pct, af: v => n0(v) + 
 marcar: new Set(suyas.map(r => r.codigo_indec)), l: 220, lAngosto: 132, corto: L.aglomeradoCorto, tip: L.desocupacionTip});
 el.resaltar = null;
 },
+});
+const EC = R.empleo_composicion;
+const CAPAS_PUESTOS = [["asalariados_registrados", "#1F5E97"], ["asalariados_no_registrados", "#F6B40E", "--sol-texto"], ["no_asalariados", "#C3CAD2", "--muted"]];
+const CAPAS_REGISTRADOS = [["asalariados_privados", "#1F5E97"], ["asalariados_publicos", "#74ACDF", "--celeste-fuerte"], ["monotributo", "#F6B40E", "--sol-texto"],
+["otras", "#C3CAD2", "--muted"]];
+MED["empleo-composicion"] = "puestos";
+DIB["empleo-composicion"] = conTablas("empleo-composicion", () => MED["empleo-composicion"] === "registrados" ? ["empleo_registrado_modalidad"] : ["empleo_puestos"], a => {
+const el = G("empleo-composicion");
+if (MED["empleo-composicion"] === "registrados") {
+$t("empleo-composicion").textContent = L.composicionRegistrados();
+return areasApiladas(el, {anim: a, data: T.empleo_registrado_modalidad.map(r => ({...r, t: tPer(r.mes),
+otras: r.casas_particulares + r.autonomos + r.monotributo_social})), x: "t", xl: L.mesCorto,
+series: CAPAS_REGISTRADOS.map(([k, c, ct]) => ({k, lab: L.capaRegistrados[k], corto: L.capaCorta[k], c, ct})), vf: v => n0(v * 1000), yf: L.ejeMillones, unidad: L.unidadRegistrados});
+}
+$t("empleo-composicion").textContent = L.composicionPuestos();
+areasApiladas(el, {anim: a, data: T.empleo_puestos.map(r => ({...r, t: +r.periodo.slice(2) + (+r.periodo[0] - 1) / 4})), x: "t", xl: L.trimestre,
+series: CAPAS_PUESTOS.map(([k, c, ct]) => ({k, lab: L.capaPuestos[k], corto: L.capaCorta[k], c, ct})), vf: v => n0(v * 1000), yf: L.ejeMillones, unidad: L.unidadPuestos});
+});
+textosParte({
+"empleo-composicion": L.composicionPuestos(),
+"empleo-composicion-nota": `Los puestos de trabajo son la estimación del INDEC para todo el país, las ciudades y el campo, con la Encuesta Permanente de Hogares, ` +
+`otras encuestas y censos, y los registros del SIPA y del sector público. Son puestos y no personas: quien tiene dos trabajos cuenta dos veces. Un asalariado ` +
+`registrado es el que tiene descuento jubilatorio. Los no asalariados son los trabajadores por cuenta propia, los patrones y los familiares sin remuneración, ` +
+`registrados o no, porque la cuenta no los separa: esa capa no es empleo informal. Quien trabaja por su cuenta para un solo cliente puede quedar contado ` +
+`como asalariado no registrado. ` +
+`Los trabajadores registrados son de la Secretaría de Trabajo, con los registros del SIPA y el padrón de ARCA, y cuentan a cada persona una sola vez, en su ` +
+`modalidad principal, con este orden de prioridad: asalariado privado, asalariado público, monotributo, autónomo, casas particulares y monotributo social. Incluyen a los ` +
+`empleados públicos de las provincias cuyas cajas de jubilación no pasaron a la Nación, que no aportan al SIPA: por eso no coinciden con las cifras de ` +
+`aportantes al SIPA. En el gráfico, los trabajadores de casas particulares, los autónomos y el monotributo social van juntos en otras modalidades. Los monotributistas, los autónomos y los trabajadores de casas ` +
+`particulares cuentan si aportaron en alguno de los últimos tres meses, y los últimos doce meses son provisorios. Las dos series cambian con la época del año: ` +
+`por eso se compara el mismo trimestre o el mismo mes. La de puestos empieza en ${EC.p_desde} y la de registrados en ${EC.r_desde}. La parte de los ocupados ` +
+`con un empleo informal en los 31 aglomerados urbanos, que mide otra cosa con otra encuesta, está en la ficha anterior. Estos datos no dicen cuánto se gana ni cuántas horas se trabaja.`,
 });
 MED.desempleo = "habitantes";
 };

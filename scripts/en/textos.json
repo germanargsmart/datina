@@ -8,7 +8,12 @@
       "tablas": [],
       "resumen": [],
       "js": [],
-      "grupos": {"personas": "People", "economia": "Work", "estado": "State", "territorio": "Land"},
+      "grupos": {
+        "personas": "People",
+        "economia": "Work",
+        "estado": "State",
+        "territorio": "Land"
+      },
       "textos": []
     },
     "inicio": {
@@ -75,6 +80,7 @@
         "f-rotacion",
         "f-desocupacion",
         "f-informalidad",
+        "f-empleo-composicion",
         "f-desempleo",
         "f-exportaciones"
       ],
@@ -83,6 +89,7 @@
         "salarios",
         "desocupacion",
         "informalidad",
+        "empleo_composicion",
         "desempleo",
         "rotacion",
         "nuevos.ex_*"
@@ -1188,6 +1195,7 @@
     "CLAVE.f-empleo",
     "CLAVE.f-salarios",
     "CLAVE.f-informalidad",
+    "CLAVE.f-empleo-composicion",
     "CLAVE.f-desocupacion",
     "CLAVE.f-desempleo",
     "CLAVE.f-exportaciones",
@@ -2048,7 +2056,9 @@
     "País resaltado": "Highlighted country",
     "Zona del mapa": "Map area",
     "Base": "Base",
-    "Vista del relieve": "Terrain view"
+    "Vista del relieve": "Terrain view",
+    "Puestos de trabajo, por trimestre (CSV)": "Jobs, by quarter (CSV)",
+    "Registrados por modalidad, por mes (CSV)": "Registered workers by type, by month (CSV)"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -2933,7 +2943,18 @@
     "gas_miles_millones_m3": "Proved gas reserves (billions of cubic meters)",
     "pet_miles_millones_bbl": "Proved oil reserves (billions of barrels)",
     "horizonte_pet": "Oil reserves horizon (years)",
-    "horizonte_gas": "Gas reserves horizon (years)"
+    "horizonte_gas": "Gas reserves horizon (years)",
+    "asalariados_registrados": "Registered employees (thousands of jobs)",
+    "asalariados_no_registrados": "Unregistered employees (thousands of jobs)",
+    "no_asalariados": "Non-employees (thousands of jobs)",
+    "pct_asalariados_registrados": "Registered employees (% of jobs)",
+    "pct_asalariados_no_registrados": "Unregistered employees (% of jobs)",
+    "pct_no_asalariados": "Non-employees (% of jobs)",
+    "asalariados_publicos": "Public-sector employees (thousands)",
+    "casas_particulares": "Domestic workers (thousands)",
+    "autonomos": "Autónomos, general self-employed regime (thousands)",
+    "monotributo": "Monotributo (thousands)",
+    "monotributo_social": "Social monotributo (thousands)"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -3305,6 +3326,10 @@
       "fuerzas": "Antarctic Readiness of the armed forces (billion constant pesos)",
       "irizar": "Repair of the Almirante Irízar (billion constant pesos)",
       "pct_del_gasto_nacional": "Share of national government spending (%)"
+    },
+    "f-empleo-composicion": {
+      "asalariados_privados": "Registered private-sector employees (thousands)",
+      "total": "Total (thousands)"
     }
   },
   "tal_cual": {
@@ -8828,6 +8853,28 @@
       "fuente": [
         "9ff13ddf",
         "Source: Presupuesto Abierto (open budget portal), Secretariat of the Treasury. GDP deflator: INDEC, via World Bank"
+      ]
+    },
+    "f-empleo-composicion": {
+      "h2": [
+        "9d4dd3d2",
+        "How much employment is registered, and how much is not?"
+      ],
+      "sub": [
+        "3a146798",
+        "Jobs held by registered employees, unregistered employees and non-employees, nationwide, {{empleo_composicion.p_desde}} through {{empleo_composicion.p_hasta}}, and registered workers by type, {{empleo_composicion.r_desde}} through {{empleo_composicion.r_hasta}}"
+      ],
+      "m.puestos": [
+        "34cbb2b6",
+        "Jobs"
+      ],
+      "m.registrados": [
+        "7832ff5b",
+        "Registered, by type"
+      ],
+      "fuente": [
+        "a16f0c18",
+        "Sources: INDEC (National Institute of Statistics and Censuses), Generation of Income Account and Labor Input, and Secretariat of Labor, Registered Employment Status and Trends, with data from SIPA (Integrated Argentine Pension System). Both series are published by the Undersecretariat of Macroeconomic Programming"
       ]
     }
   },

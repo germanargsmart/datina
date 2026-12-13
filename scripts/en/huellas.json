@@ -24,6 +24,7 @@
     "CLAVE.f-empleo": "3bcbe71b",
     "CLAVE.f-salarios": "a46d86c4",
     "CLAVE.f-informalidad": "3742d7c3",
+    "CLAVE.f-empleo-composicion": "6d62fad8",
     "CLAVE.f-desocupacion": "8cc5b516",
     "CLAVE.f-desempleo": "bc97d2a8",
     "CLAVE.f-exportaciones": "0d110450",
@@ -392,7 +393,7 @@
     "destacados.rotulo": "65646b26"
   },
   "trabajo": {
-    "parte": "1d590fbf",
+    "parte": "cd51ab9d",
     "TX.empleo": "cae1fa7f",
     "TX.rotacion": "04d6754a",
     "TX.desempleo": "1a01ff9e",

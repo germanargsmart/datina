@@ -2433,6 +2433,28 @@
    "url": "https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids="
   },
   {
+   "id": "ds:trabajo_registrado_modalidad.csv",
+   "nombre": "Trabajadores registrados según modalidad ocupacional principal, total del país, mensual (Secretaría de Trabajo, SIPA)",
+   "fuente": "org:sspm",
+   "ruta": "datos/crudo/trabajo_registrado_modalidad.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"trabajo_registrado_modalidad.csv\": API + \",\".join(TRABAJO_REGISTRADO),"
+   },
+   "url": "https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids="
+  },
+  {
+   "id": "ds:indec_cgi_puestos.csv",
+   "nombre": "Puestos de trabajo asalariados registrados, asalariados no registrados y no asalariados, total del país, trimestral (INDEC, Cuenta de Generación del Ingreso)",
+   "fuente": "org:indec",
+   "ruta": "datos/crudo/indec_cgi_puestos.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"indec_cgi_puestos.csv\": API + \",\".join(CGI_PUESTOS),"
+   },
+   "url": "https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids="
+  },
+  {
    "id": "ds:sneep_condenados.csv",
    "nombre": "Personas condenadas por servicio penitenciario",
    "fuente": "org:sneep",
@@ -3203,6 +3225,38 @@
   }
  ],
  "aristas": [
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_cgi_puestos.csv",
+   "a": "f-empleo-composicion",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "emc_p = pd.read_csv(CRUDO / \"indec_cgi_puestos.csv\", parse_dates=[\"indice_tiempo\"])"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empleo_puestos\": empleo_puestos,"
+    }
+   ],
+   "tabla": "empleo_puestos"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:trabajo_registrado_modalidad.csv",
+   "a": "f-empleo-composicion",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "emc_r = pd.read_csv(CRUDO / \"trabajo_registrado_modalidad.csv\", parse_dates=[\"indice_tiempo\"])"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empleo_registrado_modalidad\": empleo_registrado_modalidad,"
+    }
+   ],
+   "tabla": "empleo_registrado_modalidad"
+  },
   {
    "tipo": "alimenta",
    "de": "ds:sipa_provincias.csv",
@@ -9911,6 +9965,12 @@
   "f-informalidad": {
    "variables": [
     "informalidad_ocupados_31_aglomerados"
+   ]
+  },
+  "f-empleo-composicion": {
+   "variables": [
+    "trabajadores_registrados",
+    "puestos_asalariados_no_registrados"
    ]
   },
   "f-pobreza-ninez": {
