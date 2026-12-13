@@ -8,12 +8,7 @@
       "tablas": [],
       "resumen": [],
       "js": [],
-      "grupos": {
-        "personas": "People",
-        "economia": "Work",
-        "estado": "State",
-        "territorio": "Land"
-      },
+      "grupos": {"personas": "People", "economia": "Work", "estado": "State", "territorio": "Land", "cultura": "Sports"},
       "textos": []
     },
     "inicio": {
@@ -1400,12 +1395,16 @@
     "SERIE_CIFRA.f-cuenta-corriente",
     "SERIE_CIFRA.f-reservas-bcra",
     "SERIE_CIFRA.f-exporta-provincias",
+    "CLAVE.f-olimpicos-medallas",
+    "CLAVE.f-olimpicos-deportes",
+    "CLAVE.f-olimpicos-atletas",
     "CLAVE.f-receptivo",
     "CLAVE.f-hoteles",
     "CLAVE.f-eti",
     "EXTRA.x-turistas-doce",
     "EXTRA.x-hoteles-nr",
     "INDP.f-eti|cada_1000",
+    "SERIE_CIFRA.f-olimpicos-medallas",
     "SERIE_CIFRA.f-receptivo",
     "SERIE_CIFRA.x-turistas-doce",
     "SERIE_CIFRA.f-hoteles",
@@ -1745,6 +1744,12 @@
     "Petróleo y gas": "Oil and gas",
     "Movilidad": "Transportation",
     "Naturaleza y ambiente": "Nature and environment",
+    "Cultura y deportes": "Culture and sports",
+    "Deportes": "Sports",
+    "¿Cuántas medallas olímpicas ganó?": "How many Olympic medals has Argentina won?",
+    "¿Cuántas medallas ganó la Argentina en cada Juego Olímpico?": "How many medals did Argentina win at each Olympic Games?",
+    "¿En qué deportes ganó más medallas?": "In which sports has Argentina won the most Olympic medals?",
+    "¿Cuántos atletas compiten en cada Juego Olímpico?": "How many athletes compete for Argentina at each Olympic Games?",
     "Tu provincia": "Your province",
     "Ordenar las 24": "Rank the 24 jurisdictions",
     "Departamentos": "Departments (counties)",
@@ -1843,7 +1848,7 @@
     "Ambiente y recursos": "Environment and resources",
     "Antártida": "Antarctica",
     "La cifra clave de cada ficha, tema por tema": "The key figure from every chart, topic by topic",
-    "Los cuatro grupos en la portada": "The four topic groups on the home page",
+    "Los cinco grupos en la portada": "The five topic groups on the home page",
     "CABA y región pampeana": "Buenos Aires City and the Pampas region",
     "Noroeste": "Northwest",
     "Noreste": "Northeast",
@@ -1901,6 +1906,7 @@
     "Navegación de Personas y bienestar": "Navigation for People and well-being",
     "Navegación de Estado y sociedad": "Navigation for State and society",
     "Navegación de Territorio y recursos": "Navigation for Land and resources",
+    "Navegación de Cultura y deportes": "Navigation for Culture and sports",
     "Portada": "Home",
     "¿Cuánto se alejó la Argentina de los países ricos?": "How far has Argentina fallen behind the rich countries?",
     "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.": "Argentina's GDP per person compared with Western Europe's, the United States' and Australia's since 1875, the periods in which it grew faster or slower than theirs, how often it fell, which countries have overtaken it since 1950 and where it stands in Latin America and the Caribbean, based on historical estimates from the Maddison Project Database.",
@@ -4878,7 +4884,8 @@
     "pausa": "The survey is on hold while INDEC redesigns it.",
     "padron": "Updated when the Ministry of Justice publishes a new roster.",
     "ultimo": "This is the latest figure the source has published.",
-    "a_mano": "Updated by hand when the source publishes new data."
+    "a_mano": "Updated by hand when the source publishes new data.",
+    "juegos": "Updated after each Olympic Games."
   },
   "fichas": {
     "f-empleo": {

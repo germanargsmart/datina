@@ -23624,6 +23624,262 @@
    "como_citar": "Datina (año de la consulta). ¿Cuánto gasta el Estado en la Antártida? Con datos de Presupuesto Abierto, Secretaría de Hacienda. Deflactor del PBI: INDEC, vía Banco Mundial. https://datina.com.ar/naturaleza#f-ant-presupuesto. Consultado el día de la consulta."
   },
   {
+   "tabla": "olimpicos_ediciones",
+   "csv": "https://datina.com.ar/datos/olimpicos_ediciones.csv",
+   "metadatos": "https://datina.com.ar/datos/olimpicos_ediciones.metadata.json",
+   "titulo": "¿Cuántas medallas ganó la Argentina en cada Juego Olímpico?",
+   "descripcion": "Medallas de oro, plata y bronce de la Argentina en los Juegos Olímpicos de verano, 1900 a 2024",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-olimpicos-medallas",
+   "fuente": "Olympedia (OlyMADMen), Argentina en los Juegos Olímpicos.",
+   "organismos": [
+    "Olympedia, base histórica de los Juegos Olímpicos"
+   ],
+   "actualizacion": "Se actualiza después de cada edición de los Juegos Olímpicos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1900 a 2026",
+   "anio_desde": 1900,
+   "anio_hasta": 2026,
+   "filas": 47,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1900 a 2026"
+    },
+    {
+     "nombre": "temporada",
+     "tipo": "Texto",
+     "valores": "invierno, verano"
+    },
+    {
+     "nombre": "sede",
+     "tipo": "Texto",
+     "valores": "38 valores distintos"
+    },
+    {
+     "nombre": "atletas",
+     "tipo": "Número",
+     "valores": "1 a 215"
+    },
+    {
+     "nombre": "hombres",
+     "tipo": "Número",
+     "valores": "1 a 189"
+    },
+    {
+     "nombre": "mujeres",
+     "tipo": "Número",
+     "valores": "0 a 75"
+    },
+    {
+     "nombre": "oro",
+     "tipo": "Número",
+     "valores": "0 a 3"
+    },
+    {
+     "nombre": "plata",
+     "tipo": "Número",
+     "valores": "0 a 3"
+    },
+    {
+     "nombre": "bronce",
+     "tipo": "Número",
+     "valores": "0 a 4"
+    },
+    {
+     "nombre": "medallas",
+     "tipo": "Número",
+     "valores": "0 a 7"
+    },
+    {
+     "nombre": "nota",
+     "tipo": "Texto",
+     "valores": "Suma los Juegos ecuestres de Estocolmo (46 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/olimpicos_ediciones.csv",
+     "nombre": "Argentina en cada edición de los Juegos Olímpicos: atletas y medallas",
+     "organismo": "Olympedia",
+     "armado": "2026-12-12"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cuántas medallas ganó la Argentina en cada Juego Olímpico? Con datos de Olympedia (OlyMADMen), Argentina en los Juegos Olímpicos. https://datina.com.ar/deportes#f-olimpicos-medallas. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG"
+  },
+  {
+   "tabla": "olimpicos_medallas",
+   "csv": "https://datina.com.ar/datos/olimpicos_medallas.csv",
+   "metadatos": "https://datina.com.ar/datos/olimpicos_medallas.metadata.json",
+   "titulo": "¿En qué deportes ganó más medallas?",
+   "descripcion": "Medallas olímpicas de la Argentina por deporte, Juegos de verano de 1900 a 2024",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-olimpicos-deportes",
+   "fuente": "Olympedia (OlyMADMen), medallistas argentinos de cada edición.",
+   "organismos": [
+    "Olympedia, base histórica de los Juegos Olímpicos"
+   ],
+   "actualizacion": "Se actualiza después de cada edición de los Juegos Olímpicos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1924 a 2024",
+   "anio_desde": 1924,
+   "anio_hasta": 2024,
+   "filas": 80,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1924 a 2024"
+    },
+    {
+     "nombre": "temporada",
+     "tipo": "Texto",
+     "valores": "verano"
+    },
+    {
+     "nombre": "sede",
+     "tipo": "Texto",
+     "valores": "18 valores distintos"
+    },
+    {
+     "nombre": "deporte",
+     "tipo": "Texto",
+     "valores": "20 valores distintos"
+    },
+    {
+     "nombre": "prueba",
+     "tipo": "Texto",
+     "valores": "37 valores distintos"
+    },
+    {
+     "nombre": "categoria",
+     "tipo": "Texto",
+     "valores": "Abierto, Hombres, Mixto, Mujeres"
+    },
+    {
+     "nombre": "medalla",
+     "tipo": "Texto",
+     "valores": "bronce, oro, plata"
+    },
+    {
+     "nombre": "ganador",
+     "tipo": "Texto",
+     "valores": "46 valores distintos"
+    },
+    {
+     "nombre": "equipo",
+     "tipo": "Texto",
+     "valores": "no, sí"
+    },
+    {
+     "nombre": "integrantes",
+     "tipo": "Texto",
+     "valores": "31 valores distintos (48 celdas vacías)"
+    },
+    {
+     "nombre": "olympedia",
+     "tipo": "Texto",
+     "valores": "80 valores distintos"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/olimpicos_medallas.csv",
+     "nombre": "Medallas olímpicas de la Argentina, con su prueba y quién la ganó",
+     "organismo": "Olympedia",
+     "armado": "2026-12-12"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿En qué deportes ganó más medallas? Con datos de Olympedia (OlyMADMen), medallistas argentinos de cada edición. https://datina.com.ar/deportes#f-olimpicos-deportes. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG"
+  },
+  {
+   "tabla": "olimpicos_deportes",
+   "csv": "https://datina.com.ar/datos/olimpicos_deportes.csv",
+   "metadatos": "https://datina.com.ar/datos/olimpicos_deportes.metadata.json",
+   "titulo": "¿En qué deportes ganó más medallas?",
+   "descripcion": "Medallas olímpicas de la Argentina por deporte, Juegos de verano de 1900 a 2024",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-olimpicos-deportes",
+   "fuente": "Olympedia (OlyMADMen), medallistas argentinos de cada edición.",
+   "organismos": [
+    "Olympedia, base histórica de los Juegos Olímpicos"
+   ],
+   "actualizacion": "Se actualiza después de cada edición de los Juegos Olímpicos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 1900,
+   "anio_hasta": 2024,
+   "filas": 20,
+   "columnas": [
+    {
+     "nombre": "deporte",
+     "tipo": "Texto",
+     "valores": "20 valores distintos"
+    },
+    {
+     "nombre": "oro",
+     "tipo": "Número",
+     "valores": "0 a 7"
+    },
+    {
+     "nombre": "plata",
+     "tipo": "Número",
+     "valores": "0 a 7"
+    },
+    {
+     "nombre": "bronce",
+     "tipo": "Número",
+     "valores": "0 a 10"
+    },
+    {
+     "nombre": "medallas",
+     "tipo": "Número",
+     "valores": "1 a 24"
+    },
+    {
+     "nombre": "primera",
+     "tipo": "Número",
+     "valores": "1.924 a 2.024"
+    },
+    {
+     "nombre": "ultima",
+     "tipo": "Número",
+     "valores": "1.928 a 2.024"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/olimpicos_medallas.csv",
+     "nombre": "Medallas olímpicas de la Argentina, con su prueba y quién la ganó",
+     "organismo": "Olympedia",
+     "armado": "2026-12-12"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿En qué deportes ganó más medallas? Con datos de Olympedia (OlyMADMen), medallistas argentinos de cada edición. https://datina.com.ar/deportes#f-olimpicos-deportes. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG"
+  },
+  {
    "tabla": "censos_pais",
    "csv": "https://datina.com.ar/datos/censos_pais.csv",
    "metadatos": "https://datina.com.ar/datos/censos_pais.metadata.json",

@@ -217,8 +217,11 @@ FRASE_FRECUENCIA = {
     "padron": "Se actualiza cuando el Ministerio de Justicia publica un padrón nuevo.",
     "ultimo": "Es el último dato que publicó la fuente.",
     "a_mano": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+    "juegos": "Se actualiza después de cada edición de los Juegos Olímpicos.",
 }
 FRECUENCIA = {
+    # Deportes
+    "f-olimpicos-medallas": "juegos", "f-olimpicos-deportes": "juegos", "f-olimpicos-atletas": "juegos",
     # Trabajo
     "f-empleo": "mes", "f-salarios": "trimestre", "f-rotacion": "trimestre", "f-exportaciones": "semestre",
     # Sector externo
@@ -652,7 +655,13 @@ GRUPOS = [
     ("economia", "Trabajo y economía", ["trabajo", ("Economía", ["economia", "empresas", "construccion", "gobierno"]), "externo", "turismo"]),
     ("estado", "Estado y sociedad", ["politica", "justicia", "seguridad"]),
     ("territorio", "Territorio y recursos", [("Energía", ["energia", "petroleo"]), "movilidad", "naturaleza"]),
+    # Cultura y deportes, desde el 12 de diciembre de 2026 (pedido del autor: Deportes como quinto grupo de Temas, con lugar para otros temas
+    # culturales). Por ahora, Deportes con los Juegos Olímpicos (docs/roadmap/DEPORTES.md)
+    ("cultura", "Cultura y deportes", ["deportes"]),
 ]
+# cuántos grupos de temas hay, en palabras, para los textos que los cuentan ("Los cinco grupos en la portada")
+GRUPOS_EN_PALABRAS = {4: "cuatro", 5: "cinco", 6: "seis", 7: "siete"}[len(GRUPOS)]
+TODOS_LOS_GRUPOS = f"Los {GRUPOS_EN_PALABRAS} grupos en la portada"
 # La barra (Fase 2, respuesta del autor del 23 de octubre de 2026: "Temas, Provincias, Historias, Herramientas"): "Temas" abre los cuatro
 # grupos de arriba en columnas, como la portada, y los otros tres menús salen de MENUS. Reemplaza los "4 grupos con menú" y "Más" de la
 # etapa 39. Cada menú: id, nombre en la barra, nombre completo (pie, migas y filtros del catálogo), adónde lleva donde no hay menú (el
@@ -854,7 +863,7 @@ for _obj in ("LEAD", "TX", "DIB", "CLAVE", "EXTRA", "EN_CIFRAS", "SERIE_CIFRA"):
     assert not _rep, f"claves repetidas en {_obj} de datina.js y sus partes: {_rep}"
 # ícono de cada página: la grilla de secciones de la portada (datina.js) y el final de página ("Seguí explorando")
 SEC_ICONO = {"articulos": "periodico", "provincia": "pin", "trabajo": "maletin", "empresas": "tienda", "pobreza": "casa", "salud": "botiquin",
-             "educacion": "birrete", "poblacion": "personas", "politica": "congreso", "justicia": "balanza", "movilidad": "colectivo", "construccion": "grua", "energia": "rayo", "petroleo": "ciguena", "seguridad": "escudo", "economia": "carrito", "migraciones": "globo", "gobierno": "mastil", "externo": "buque", "turismo": "valija",
+             "educacion": "birrete", "poblacion": "personas", "politica": "congreso", "justicia": "balanza", "movilidad": "colectivo", "construccion": "grua", "energia": "rayo", "petroleo": "ciguena", "seguridad": "escudo", "economia": "carrito", "migraciones": "globo", "gobierno": "mastil", "externo": "buque", "turismo": "valija", "deportes": "podio",
              "naturaleza": "andes", "curiosidades": "mate", "cruces": "dispersion", "indice": "podio", "departamentos": "mosaico",
              "diagnostico": "portapapeles", "catalogo": "planilla", "laboratorio": "matraz", "mesas": "urna", "rutas": "buque", "migracion-interna": "valija", "salud-democratica": "congreso", "mapa-de-creencias": "personas", "datos-destacados": "mosaico"} | ({"consulta-ia": "dialogo"} if CONSULTA_IA else {})
 SEC_ICONO.update({i: ico for i, ico, _, _ in NOTAS})
@@ -924,6 +933,11 @@ TABLAS_SIN_LICENCIA_DATINA = {
            "DEIS le informa, y se pueden usar sin fines comerciales citando a la OMS. Desde 2005, defunciones de la DEIS, Ministerio de Salud. Lo "
            "que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.who.int/data/data-collection-tools/who-mortality-database")
        for t in ("causas_muerte_serie", "causas_poco_precisas_pais")},
+    # Deportes (12 de diciembre de 2026): Olympedia no publica una licencia. Sus datos se citan con su enlace, como los de COMNAP, y quedan
+    # fuera de la API, los Dataset y llms.txt
+    **{t: ("Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. "
+           "Lo que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.olympedia.org/countries/ARG")
+       for t in ("olimpicos_ediciones", "olimpicos_medallas", "olimpicos_deportes")},
     "mortalidad_historica": ("Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller "
                              "(Notas de Población, CELADE), citadas como extracto con su obra y su página", "https://www.redalyc.org/pdf/3238/323835583005.pdf"),
 }
@@ -1478,6 +1492,7 @@ LINEA = {
     "personas": '<circle class="ic-r" cx="9" cy="8" r="3.5"/><path class="ic-r" d="M3 20a6 6 0 0 1 12 0z"/><path d="M15.5 4.7a3.3 3.3 0 0 1 0 6.6"/><path d="M17.5 14.3a5.6 5.6 0 0 1 3.5 5.7"/>',
     "economia": '<rect class="ic-r" x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"/><path d="M3 12.5h18"/><rect class="ic-s" x="10.5" y="11" width="3" height="3" rx=".8"/>',
     "estado": '<path d="M12 3.5v16"/><path d="M7.5 20h9"/><path d="M5 7h14"/><path d="M5 7l-2.5 6"/><path d="M5 7l2.5 6"/><path class="ic-r" d="M2.5 13a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6"/><path d="M19 7l2.5 6"/><path class="ic-r" d="M16.5 13a2.5 2.5 0 0 0 5 0z"/><circle class="ic-s" cx="12" cy="4" r="1.3"/>',
+    "cultura": '<path class="ic-r" d="M7 3.5h3.5l3 6.2h-3.5z"/><path class="ic-r" d="M17 3.5h-3.5l-1.2 2.5 1.75 3.7z"/><circle class="ic-r" cx="12" cy="15" r="5.5"/><circle class="ic-s" cx="12" cy="15" r="2.3"/>',
     "territorio": '<circle class="ic-s" cx="17" cy="6.5" r="2.5"/><path class="ic-r" d="M2.5 19.5l6-10 4 6.5 2.5-3.5 6.5 7z"/><path d="M6.5 13l2 1.2 1.6-1.4"/>',
     "barras": '<path d="M3.5 20.5h17"/><rect class="ic-r" x="5" y="12" width="3.5" height="6.5" rx="1"/><rect class="ic-r" x="10.25" y="7.5" width="3.5" height="11" rx="1"/><rect class="ic-s" x="15.5" y="4" width="3.5" height="14.5" rx="1"/>',
     "capas": '<path class="ic-r" d="M12 3.5l8.5 4.6-8.5 4.6-8.5-4.6z"/><path d="M3.5 12.2l8.5 4.6 8.5-4.6"/><path d="M3.5 16.2l8.5 4.6 8.5-4.6"/>',
@@ -1558,7 +1573,7 @@ def _temas_cajas(pre):
     cajas = "".join(_mx_caja(pre, g, n, linea_svg(g), "".join(_mx_renglon(p) for it in items for p in _paginas_item(it)), f"./#tg-{g}")
                     for g, n, items in GRUPOS)
     pie = _mx_pie([*[(url_menu(p), "barras", nombre_menu(p), "La cifra clave de cada ficha, tema por tema") for p in TEMAS_EXTRA],
-                   ("./#secciones", "capas", "Todos los temas", "Los cuatro grupos en la portada"),
+                   ("./#secciones", "capas", "Todos los temas", TODOS_LOS_GRUPOS),
                    (url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
                    (url_menu("indice"), "podio", nombre_menu("indice"), _preg_pagina("indice"))])
     return f'<div class="mx mx-temas">{cajas}{_mx_rutas()}</div>{pie}'
@@ -1607,7 +1622,7 @@ def _provincias_cajas(pre):
     pie = _mx_pie([(url_menu("mesas"), "urna", nombre_menu("mesas"), _SEC_PREG("mesas")),
                    (url_menu("migracion-interna"), "mudanza", nombre_menu("migracion-interna"), _SEC_PREG("migracion-interna")),
                    (url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
-                   ("./#secciones", "capas", "Todos los temas", "Los cuatro grupos en la portada")])
+                   ("./#secciones", "capas", "Todos los temas", TODOS_LOS_GRUPOS)])
     return f'<div class="mx mx-prov" id="{pre}-prov-cajas">{cajas}{comparar}{tarjeta}</div>{pie}'
 
 
@@ -1694,7 +1709,7 @@ def _historias_cajas(pre):
     pie = _mx_pie([(url_menu("cruces"), "puntos", nombre_menu("cruces"), _SEC_PREG("cruces")),
                    (url_menu("salud-democratica"), "dialogo", nombre_menu("salud-democratica"), _SEC_PREG("salud-democratica")),
                    (url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
-                   ("./#secciones", "capas", "Todos los temas", "Los cuatro grupos en la portada")])
+                   ("./#secciones", "capas", "Todos los temas", TODOS_LOS_GRUPOS)])
     return f'<div class="mx mx-hist">{partes}{lab}{lista}{_mx_ultimo()}</div>{pie}'
 
 
@@ -1749,7 +1764,7 @@ def contenido_menu(m, pre):
                 + '</div><span class="tm-luz" aria-hidden="true"></span>')
         # el pie del menú: la cifra clave de cada tema (Datos destacados) y la entrada de Temas en la portada
         return cols + ('<div class="mp-pie">' + "".join(_enlace_desc(p, "La cifra clave de cada ficha, tema por tema", "mp-pie-a") for p in TEMAS_EXTRA)
-                       + _enlace_desc_url("./#secciones", "Todos los temas", "Los cuatro grupos en la portada", "mp-pie-a") + "</div>")
+                       + _enlace_desc_url("./#secciones", "Todos los temas", TODOS_LOS_GRUPOS, "mp-pie-a") + "</div>")
     if not movil:
         return {"provincias": _provincias_cajas, "historias": _historias_cajas, "herramientas": _herramientas_cajas}[m](pre)
     items = next(x[4] for x in MENUS if x[0] == m)
@@ -1815,7 +1830,11 @@ def _tema_portada(it):
 
 _grupo_portada = lambda g, n, items: (f'<section class="tg tg-{g}" aria-labelledby="tg-{g}"><h3 class="tg-tit" id="tg-{g}">{e(n)}</h3>'
                                       '<ul class="tg-lista">' + "".join(_tema_portada(it) for it in items) + "</ul></section>")
-_temas_portada = "".join(f'<div class="tg-col">{_grupo_portada(*x)}</div>' for x in GRUPOS)
+# cuatro columnas: desde el 12 de diciembre de 2026 hay cinco grupos, y el quinto (Cultura y deportes) va debajo de la columna con menos temas
+_cols_portada = [[x] for x in GRUPOS[:4]]
+for _x in GRUPOS[4:]:
+    min(_cols_portada, key=lambda c: sum(len(_secs_de(it[2])) for it in c)).append(_x)
+_temas_portada = "".join(f'<div class="tg-col">{"".join(_grupo_portada(*x) for x in c)}</div>' for c in _cols_portada)
 
 # ---------- la portada de la Fase 2 (paso 2, diseño aprobado por el autor el 23 de octubre de 2026, docs/rediseno_fase2.md) ----------
 # Preguntas de ejemplo del buscador (EJEMPLOS, arriba): cada una lleva a su ficha, y tiene que seguir en la lista del buscador
@@ -1868,7 +1887,7 @@ for _, _, _fs in _dd_grupos:
 # grupos y nombres cortos, para que entren en el celular. Cada dato es una celda con el ícono y el nombre de su tema, la pregunta (el enlace, que
 # cubre la celda), la cifra, qué mide y el minigráfico, que dibuja datina.js con la serie del país o las 24 jurisdicciones (SERIE_CIFRA). Sin
 # JavaScript se ven los cuatro grupos, sin minigráficos
-_DD_CORTO = {"personas": "Personas", "economia": "Trabajo", "estado": "Estado", "territorio": "Territorio"}
+_DD_CORTO = {"personas": "Personas", "economia": "Trabajo", "estado": "Estado", "territorio": "Territorio", "cultura": "Deportes"}
 assert set(_DD_CORTO) == {g for g, _, _ in _dd_grupos}, "Datos destacados: un grupo nuevo necesita su nombre corto en _DD_CORTO"
 _datos_destacados = (f'<div class="conmutador dd-grupos" role="group" aria-label="Grupo de temas" data-propio style="--n:{len(_dd_grupos)}" hidden>'
                      + "".join(f'<button type="button" data-g="{g}" aria-pressed="{"true" if k == 0 else "false"}" title="{e(n)}">{_DD_CORTO[g]}</button>'

@@ -534,8 +534,14 @@ const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.qu
   // tarjetas balanceadas (pedido del autor del 2 de diciembre de 2026): en cada bloque, las de una misma fila miden lo mismo (2 píxeles de margen)
   const fila = sel => { const g = {}; [...document.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width && r.left >= 0 && r.right <= innerWidth)
     .forEach(r => { const t = Math.round(r.top + scrollY); (g[t] = g[t] || []).push(r.height); }); return Object.values(g).some(hs => Math.max(...hs) - Math.min(...hs) > 2); };
-  for (const [n, sel] of [["Datos destacados", ".destacado"], ["Explorá", "#secciones .tg"], ["Historias", "#art-grid-home .art-card"], ["Herramientas", "#herramientas-grid .herr"]])
+  for (const [n, sel] of [["Datos destacados", ".destacado"], ["Historias", "#art-grid-home .art-card"], ["Herramientas", "#herramientas-grid .herr"]])
     if (fila(sel)) mal.push(n + " con tarjetas de distinto alto en una fila");
+  // Explorá, desde el quinto grupo (Cultura y deportes, 12 de diciembre de 2026): un grupo puede ir debajo de otro en la misma columna, así que lo
+  // parejo es dónde termina cada columna: en cada fila de columnas, la última tarjeta de cada una termina a la misma altura (2 píxeles de margen)
+  { const g = {}; [...document.querySelectorAll("#secciones .tg-col")].filter(c => c.getBoundingClientRect().width).forEach(c => {
+      const t = Math.round(c.getBoundingClientRect().top + scrollY), u = [...c.querySelectorAll(".tg")].pop();
+      if (u) (g[t] = g[t] || []).push(u.getBoundingClientRect().bottom); });
+    if (Object.values(g).some(bs => Math.max(...bs) - Math.min(...bs) > 2)) mal.push("Explorá con columnas que terminan a distinta altura"); }
   // el texto sobre el gris de los paneles, con 4,5 a 1 de contraste (el azul daba 4,37: los nombres van en azul hondo)
   const lum = c => c.match(/[\\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
   const fondoDe = e => { for (let x = e; x; x = x.parentElement) { const f = getComputedStyle(x).backgroundColor; if (f !== "rgba(0, 0, 0, 0)") return f; } return "rgb(255, 255, 255)"; };
@@ -685,7 +691,7 @@ if (flechaProv !== "Santa Fe") problemas.push(`trabajo.html: en el buscador del 
 if ((await q.eval(`document.querySelectorAll("#gm-provincias a[data-cod]").length`)) !== 24) problemas.push("trabajo.html: el menú Provincias no tiene las 24 jurisdicciones");
 // los nombres de los grupos de Temas llevan a su lugar en la portada, y el último artículo de Historias es el primero de la lista
 const enlacesGrupo = await q.eval(`[...document.querySelectorAll("#gm-temas a.mx-gt-a")].map(a => a.getAttribute("href")).join(",")`);
-if (enlacesGrupo !== "./#tg-personas,./#tg-economia,./#tg-estado,./#tg-territorio") problemas.push(`trabajo.html: los grupos del menú Temas no llevan a la portada (${enlacesGrupo})`);
+if (enlacesGrupo !== "./#tg-personas,./#tg-economia,./#tg-estado,./#tg-territorio,./#tg-cultura") problemas.push(`trabajo.html: los grupos del menú Temas no llevan a la portada (${enlacesGrupo})`);
 // el gráfico es el que declara el artículo en MINI_ART (03): las 24 jurisdicciones o, desde el 1 de diciembre de 2026, una serie por año con su línea
 const ultimoArt = await q.eval(`(() => { const g = document.querySelector("#gm-historias .mx-tarj-art .mx-graf");
   const graf = !g ? "sin gráfico" : g.classList.contains("mx-serie") ? (g.querySelector("path.lin") ? "serie" : "serie sin línea") : g.querySelectorAll("circle").length;

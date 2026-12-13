@@ -50,6 +50,9 @@
   /* el sol para cifras sobre blanco (23 de noviembre de 2026, aprobado por el autor): --sol-fuerte daba 3,7 a 1 en las cifras de Territorio, y este,
      5,2 sobre blanco y 4,6 sobre el celeste del mouse */
   --sol-hondo:#926400;
+  /* la plata y el bronce de las medallas olímpicas (Deportes, 12 de diciembre de 2026): el oro es el sol */
+  --plata:#B4BEC9;
+  --bronce:#C8874B;
   /* cambio bueno o malo (etapa 16): verde azulado y bermellón de la paleta de Okabe e Ito, que se distinguen también con daltonismo.
      Solo donde la dirección no se discute (ver "Reglas de diseño" en CLAUDE.md). Los de texto pasan 4,5 a 1 sobre el blanco. --bueno-texto, también
      sobre una tarjeta con el mouse encima (--superficie-3): el 5 de noviembre de 2026 bajó de #007A59 a #007253 */
@@ -394,6 +397,9 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 .mx-temas .mx-caja:nth-child(odd){border-right:1px solid var(--mx-linea)}
 .mx-temas .mx-caja:nth-child(-n+2){border-bottom:1px solid var(--mx-linea)}
 .mx-temas .mx-caja:nth-child(n+3){padding-top:var(--e-3)}
+/* el quinto grupo (Cultura y deportes, 12 de diciembre de 2026): una franja a lo ancho debajo de las cuatro cajas y de la tarjeta, con su raya arriba */
+.mx-temas .mx-caja:nth-child(5){grid-column:1 / -1;border-right:0;border-top:1px solid var(--mx-linea);margin-top:var(--e-3)}
+.mx-temas .mx-caja:nth-child(5) .mx-lista{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--e-4)}
 /* el cuadrado del ícono, con relieve, y el ícono de dos tonos: la línea en azul hondo, el relleno celeste, el detalle del sol y el blanco */
 .mx-cuad{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-icono);background:var(--mx-relieve);box-shadow:var(--sombra-icono)}
 .mx-li{width:24px;height:24px;fill:none;stroke:var(--azul-hondo);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -2404,6 +2410,10 @@ svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
 .pie-sitio h2{margin-top:0}
 .pie-sitio p{max-width:30em;margin:0 0 var(--e-3)}
 .pie-mapa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e-6)}
+/* desde el 12 de diciembre de 2026 son nueve columnas (cinco grupos de temas, tres menús y Datina): cinco por fila en la computadora y tres en
+   las pantallas medianas */
+@media (min-width:1081px){.pie-mapa{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1080px){.pie-mapa{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pie-sitio ul{margin:0;padding:0;list-style:none}
 .pie-sitio li{margin:0 0 var(--e-1);break-inside:avoid}
 .pie-mapa a{color:var(--azul);text-decoration:none}
