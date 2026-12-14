@@ -1,0 +1,206 @@
+"""
+Prueba de scripts/futbol_historial.py, la lectura de las temporadas de la RSSSF desde 1891 (quinto PR de Deportes, 14 de diciembre de 2026),
+sin red: arma páginas de juguete con las formas de escribir que tienen las de verdad y controla lo que el programa tiene que hacer con ellas.
+  - las partes de una página: el campeonato entra, una copa no, una liguilla entra con su competencia y la otra división termina la página
+    (también "1971 - PRIMERA" con la "B" en la línea de abajo)
+  - los partidos especiales: suspendido que quedó así ("not continued", "score allowed to stand" en la línea de abajo), suspendido que se
+    terminó otro día (vale solo el final, cerca o lejos en la página), anulado y vuelto a jugar, puntos para un club ("Platense won points"),
+    adjudicado con el resultado del momento ("wp 1:1 lp") y "Round 1: 16 Aug", que no es un partido
+  - la fecha de una temporada que empieza un año y termina el siguiente
+  - los nombres con años: Estudiantes de Buenos Aires hasta 1930 y de La Plata después, las dos Gimnasia en 2026, Villa Urquiza
+    (General San Martín, como en la tabla histórica) y los códigos de aeropuerto (CNQ, UAQ)
+  - el control de las tablas: una que sale justo de sus partidos y otra a la que le falta uno
+  - que el programa no escriba la tabla si los controles dan peor que la línea de base, y que la escriba si no
+Usa las reglas de nombres de verdad (datos/manual/futbol_clubes_nombres.csv). Uso: python scripts/prueba_futbol_historial.py.
+La corre cada PR (.github/workflows/pruebas.yml).
+"""
+import contextlib
+import csv
+import io
+import pathlib
+import sys
+import tempfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import futbol_historial as H  # noqa: E402
+
+controles = []
+
+
+def control(cond, texto):
+    controles.append((bool(cond), texto))
+
+
+RELLENO = "\n".join(f"  [Goleador {k}]" for k in range(45))
+
+# 1925, una temporada de un solo año: un suspendido que quedó, otro que se terminó lejos (más de 40 líneas después), puntos para un club,
+# un anulado que se volvió a jugar en la misma línea, una copa que no entra y la Primera B, que termina la página
+PAGINA_1925 = f"""<html><body><pre>
+Argentina 1925
+
+Asociaci&oacute;n Amateurs de Football
+Primera Divisi&oacute;n 1925
+
+Round 1
+[Aug 2]
+Estudiantes BA       2-1    Villa Urquiza
+Boca Juniors         1-0    Tigre                [Suspended at 85; not continued]
+River Plate          0-1    Racing Club          [Suspended at 30; continued on Nov 29]
+Round 1: 16 Aug
+Hurac&aacute;n              1-1    Platense             [Suspended at 20; not continued, Platense won points]
+Independiente        3:1    San Lorenzo          [abandoned 0:0 75m, annulled, replayed on Aug 15]
+{RELLENO}
+Round 2
+[Nov 29]
+River Plate          1-2    Racing Club          [remaining 60']
+
+Final Table:
+ 1.Racing Club                    1   1   0   0   2-1   2
+ 2.Estudiantes BA                 1   1   0   0   2-1   2
+ 3.Independiente                  1   1   0   0   3-1   2
+ 4.Boca Juniors                   1   1   0   0   1-0   2
+ 5.Platense                       1   1   0   0   1-1   2
+ 6.Hurac&aacute;n                        1   0   0   1   1-1   0
+ 7.Tigre                          1   0   0   1   0-1   0
+ 8.River Plate                    1   0   0   1   1-2   0
+ 9.Villa Urquiza                  1   0   0   1   1-2   0
+10.San Lorenzo                    1   0   0   1   1-3   0
+
+Copa de Competencia 1925
+Boca Juniors         5-0    River Plate
+
+1925 - PRIMERA
+B
+Almagro              1-0    Banfield
+</pre></body></html>
+"""
+
+# 2000/01: suspendidos de la forma "abd" (uno que quedó, con la nota en la línea de abajo, y otro que se terminó cerca), un adjudicado
+# con "wp 1:1 lp", una liguilla y una tabla a la que le falta un partido
+PAGINA_2001 = """<html><body><pre>
+Argentina 2000/01
+
+Torneo Apertura 2000
+
+Round 1
+[Aug 5]
+Racing Club      abd  Independiente   abandoned 0-2 at 81' because of incidents
+  [Cambiasso, Vuoso]                  score allowed to stand
+River Plate      abd  Newell's Old Boys  [Abandoned 1-0 at 31' because of rain]
+Lan&uacute;s            2-2  Banfield
+Round 2
+[Aug 12]
+River Plate      2-0  Newell's Old Boys  [Remaining 59']
+Independiente           wp 1:1 lp Racing Club              [abandoned at 1:1 in 62m, awarded on Jul 14]
+
+Final Table:
+ 1.River Plate                    2   2   0   0   4-0   4
+ 2.Lan&uacute;s                          1   0   1   0   2-2   1
+ 3.Banfield                       1   0   1   0   2-2   1
+ 4.Newell's Old Boys              1   0   0   1   0-2   0
+
+Liguilla Pre-Libertadores 2001
+Boca Juniors     1-0  Rosario Central
+</pre></body></html>
+"""
+
+INDICE = """<html><body>
+<a href="arg25.html">1925</a>
+<a href="arg2001.html">2000/01</a>
+<a href="argalltime.html">All-time</a>
+</body></html>
+"""
+
+with tempfile.TemporaryDirectory() as d:
+    cache = pathlib.Path(d)
+    (cache / "arg25.html").write_text(PAGINA_1925, encoding="cp1252")
+    (cache / "arg2001.html").write_text(PAGINA_2001, encoding="cp1252")
+    (cache / "argchamp.html").write_text(INDICE, encoding="cp1252")
+    (cache / "argalltime.html").write_text("<html></html>", encoding="cp1252")
+    reglas = H.leer_reglas()
+    paginas = H.bajar(cache)
+    control(paginas == ["arg2001.html", "arg25.html"], f"la lista de temporadas sale de argchamp.html, sin la tabla histórica: {paginas}")
+    ps, sin_club, tablas = H.partidos_de(cache, paginas, reglas)
+    par = {(x["_pagina"], x["local"], x["visitante"]): x for x in ps}
+
+    # 1925
+    p25 = [x for x in ps if x["_pagina"] == "arg25.html"]
+    control(len(p25) == 5, f"1925: cinco partidos (sin la copa, la B, el suspendido que se terminó ni la línea de la fecha): {len(p25)}")
+    x = par.get(("arg25.html", "Estudiantes de Buenos Aires", "General San Martín"))
+    control(x and x["fecha"] == "1925-08-02" and x["resultado"] == "L",
+            "1925: Estudiantes es el de Buenos Aires, Villa Urquiza es General San Martín y la fecha sale de la línea de arriba")
+    x = par.get(("arg25.html", "Boca Juniors", "Tigre"))
+    control(x and x["tipo"] == "suspendido" and (x["goles_local"], x["goles_visitante"]) == (1, 0),
+            "1925: el suspendido que no se terminó queda con su resultado")
+    rp = [x for x in p25 if x["local"] == "River Plate"]
+    control(len(rp) == 1 and rp[0]["goles_local"] == 1 and rp[0]["tipo"] == "jugado" and rp[0]["fecha"] == "1925-11-29",
+            "1925: el suspendido que se terminó más de 40 líneas después vale una vez, con el resultado final")
+    x = par.get(("arg25.html", "Huracán", "Platense"))
+    control(x and x["resultado"] == "V" and x["tipo"] == "adjudicado", "1925: \"Platense won points\" da el partido a Platense")
+    x = par.get(("arg25.html", "Independiente", "San Lorenzo"))
+    control(x and (x["goles_local"], x["goles_visitante"]) == (3, 1) and x["tipo"] == "jugado",
+            "1925: el anulado que se volvió a jugar sin otra línea vale con el resultado de la línea")
+    control(not any(x["local"] == "Almagro" for x in ps), "1925: \"1925 - PRIMERA\" con la \"B\" abajo termina la página")
+    control(not any(x["goles_local"] == 5 for x in ps), "1925: la Copa de Competencia no entra")
+    control(all(x["competencia"] == "liga" and x["torneo"].startswith("Primera") for x in p25), "1925: todo es del campeonato")
+
+    # 2000/01
+    p01 = [x for x in ps if x["_pagina"] == "arg2001.html"]
+    control(len(p01) == 5, f"2000/01: cinco partidos: {len(p01)}")
+    x = par.get(("arg2001.html", "Racing Club", "Independiente"))
+    control(x and x["tipo"] == "suspendido" and (x["goles_local"], x["goles_visitante"]) == (0, 2) and x["resultado"] == "V",
+            "2000/01: \"abd\" con \"score allowed to stand\" en la línea de abajo queda con el resultado del momento")
+    nob = [x for x in p01 if x["visitante"] == "Newell's Old Boys"]
+    control(len(nob) == 1 and nob[0]["goles_local"] == 2 and nob[0]["fecha"] == "2000-08-12",
+            "2000/01: el suspendido que se terminó en la fecha siguiente vale una vez, y agosto de 2000/01 es de 2000")
+    x = par.get(("arg2001.html", "Independiente", "Racing Club"))
+    control(x and x["tipo"] == "adjudicado" and x["resultado"] == "L" and (x["goles_local"], x["goles_visitante"]) == (1, 1),
+            "2000/01: \"wp 1:1 lp\" gana el local con el resultado del momento")
+    x = par.get(("arg2001.html", "Boca Juniors", "Rosario Central"))
+    control(x and x["competencia"] == "liguilla", "2000/01: la liguilla entra marcada como liguilla")
+    control(all(x["temporada"] == "2000/01" for x in p01), "2000/01: la temporada sale del título de la página")
+    control(sum(sin_club.values()) == 0, f"ningún nombre sin club: {dict(sin_club)}")
+
+    # tablas
+    cuenta, mal = H.control_tablas(ps, tablas, reglas)
+    control(cuenta["bien"] == 1, f"la tabla de 1925 sale justo de sus partidos: {dict(cuenta)}")
+    control(cuenta["faltan"] == 1 and mal and mal[0][0] == "arg2001.html",
+            f"a la tabla de 2000/01 le falta el River-Newell's de más y lo marca: {mal}")
+
+    # programa entero: frena con la línea de base en cero y escribe con una que lo permite
+    salida = cache / "salida.csv"
+    H.SALIDA = salida
+    sys.argv = ["futbol_historial.py", "--cache", str(cache)]
+    H.BASE_CONTROLES = {"nombres_sin_club": 0, "tablas_que_dan": 2, "historica_dif_pj": 10 ** 9}
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            H.main()
+        control(False, "con menos tablas que la línea de base, el programa no frenó")
+    except SystemExit as e:
+        control(e.code == 1 and not salida.exists(), "con menos tablas que la línea de base, frena y no escribe")
+    H.BASE_CONTROLES = {"nombres_sin_club": 0, "tablas_que_dan": 1, "historica_dif_pj": 10 ** 9}
+    with contextlib.redirect_stdout(io.StringIO()):
+        H.main()
+    filas = list(csv.DictReader(open(salida, encoding="utf-8")))
+    control(len(filas) == 10 and list(filas[0]) == H.CAMPOS, f"con la línea de base cumplida escribe los diez partidos: {len(filas)}")
+    control([f["anio"] for f in filas] == sorted(f["anio"] for f in filas), "la tabla va en orden de año")
+
+H.SALIDA = H.MANUAL / "futbol_partidos_historia.csv"
+esperado = {("Estudiantes", 1925): "Estudiantes de Buenos Aires", ("Estudiantes", 1935): "Estudiantes de La Plata",
+            ("CA Gimnasia y Esgrima", 2026): "Gimnasia y Esgrima de Mendoza",
+            ("Club de Gimnasia y Esgrima LP", 2026): "Gimnasia y Esgrima La Plata",
+            ("Gimnasia y Esgrima", 1990): "Gimnasia y Esgrima La Plata", ("Huracán (CNQ)", 1968): "Huracán Corrientes",
+            ("San Martín (UAQ)", 1968): "San Martín de San Juan", ("Rosario Athletic", 1894): "Rosario Athletic",
+            ("Club Inventado de Prueba", 1950): None}
+reglas = H.leer_reglas()
+for (nombre, anio), club in esperado.items():
+    dio = H.club_de(nombre, anio, reglas)
+    control(dio == club, f"{nombre} en {anio}: {club} (dio {dio})")
+
+malos = [t for ok, t in controles if not ok]
+if malos or "-v" in sys.argv:
+    for ok, t in controles:
+        print(("bien  " if ok else "MAL   ") + t)
+if malos:
+    sys.exit(f"Historial del fútbol (RSSSF): {len(malos)} de {len(controles)} controles fallaron.")
+print(f"Historial del fútbol (RSSSF): {len(controles)} controles bien, sin red.")

@@ -39,7 +39,8 @@ gimnasia y esgrima,la plata,,,Gimnasia y Esgrima La Plata
 gimnasia y esgrima,jujuy,,,Gimnasia y Esgrima de Jujuy
 gimnasia y esgrima,mendoza,,,Gimnasia y Esgrima de Mendoza
 gimnasia y esgrima,buenos aires,,,Gimnasia y Esgrima de Buenos Aires
-gimnasia y esgrima,,1931,2026,Gimnasia y Esgrima La Plata
+gimnasia y esgrima,,1931,2025,Gimnasia y Esgrima La Plata
+gimnasia y esgrima,,2026,2026,Gimnasia y Esgrima de Mendoza
 gimnasia y esgrima,concepcion del uruguay,,,Gimnasia y Esgrima de Concepción del Uruguay
 gimnasia,la plata,,,Gimnasia y Esgrima La Plata
 gimnasia,jujuy,,,Gimnasia y Esgrima de Jujuy
@@ -347,3 +348,6 @@ deportivo roca,rio negro,,,General Roca
 central cordoba (ros ),*,,,Central Córdoba de Rosario
 cipolletti (rio negro),*,,,Cipolletti
 juv antoniana,salta,,,Juventud Antoniana
+rosario athletic,*,,,Rosario Athletic
+almirante brown,ic,,,Almirante Brown de San Justo
+villa urquiza,*,,,General San Martín
