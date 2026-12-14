@@ -298,6 +298,10 @@ with tempfile.TemporaryDirectory() as d:
     sl = [x for x in json.loads((datos / "historial" / "san-lorenzo.json").read_text(encoding="utf-8")) if x[0] == 1993]
     control(len(sl) == 1 and sl[0][4:7] == [None, None, "G"] and ind["tipos"][sl[0][8]] == "adjudicado",
             f"página: el adjudicado sin jugar, ganado y sin goles: {sl}")
+    ra = [c for c in ind["clasicos"] if {nombres[c["a"]], nombres[c["b"]]} == {"Racing Club", "Independiente"}]
+    control(len(ra) == 1 and (ra[0]["pj"], ra[0]["ga"], ra[0]["e"], ra[0]["gb"], ra[0]["paridad"]) == (3, 3, 0, 0, 1.0)
+            and nombres[ra[0]["a"]] == "Independiente",
+            f"página: el clásico Independiente-Racing, con sus tres partidos (los tres de Independiente: paridad 1): {ind['clasicos']}")
     control(ind["series"] == [] and ind["hasta"] == "2001-07-03",
             f"página: sin series de cien partidos, y la fecha del último partido con fecha: {ind['hasta']}")
 
