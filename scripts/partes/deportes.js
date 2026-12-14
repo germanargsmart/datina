@@ -41,6 +41,21 @@ const L = TXP.deportes = {
     "Gimnasia y Esgrima La Plata": "Gimnasia LP", "Independiente Rivadavia": "Ind. Rivadavia", "Newell's Old Boys": "Newell's",
     "San Martín de San Juan": "San Martín SJ", "Sarmiento de Junín": "Sarmiento", "Talleres de Córdoba": "Talleres",
     "Unión de Santa Fe": "Unión", "Vélez Sarsfield": "Vélez"})[c] || c,
+  // el último torneo por zona y los últimos partidos (14 de diciembre de 2026)
+  deGanados: "De partidos ganados", deEmpates: "De empates", campeon: "campeón",
+  zonaTip: d => (d.club !== d.territorio ? `<br>${d.club}` : "") + `<br>Puesto ${d.puesto} de la Zona ${d.zona}<br>` +
+    `${n0(d.jugados)} ${d.jugados === 1 ? "partido" : "partidos"}: ${n0(d.ganados)} ${d.ganados === 1 ? "ganado" : "ganados"}, ` +
+    `${n0(d.empatados)} ${d.empatados === 1 ? "empatado" : "empatados"} ${yE(`${n0(d.perdidos)} ${d.perdidos === 1 ? "perdido" : "perdidos"}`)}` +
+    `<br>Goles: ${n0(d.goles_favor)} a favor y ${n0(d.goles_contra)} en contra` +
+    (d.hasta_donde_llego === "campeón" ? "<br>Campeón del torneo" : d.hasta_donde_llego ? `<br>Llegó a ${d.hasta_donde_llego === "final" ? "la final" : d.hasta_donde_llego === "semifinal" ? "la semifinal" : d.hasta_donde_llego}` : ""),
+  // "Sábado 12 de diciembre", y la fase si no es la regular ("Final")
+  diaPartidos: (fecha, fase) => {
+    const f = new Date(`${fecha}T12:00:00`);
+    return `${mayus(["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][f.getDay()])} ${f.getDate()} de ` +
+      `${MESES[f.getMonth()]}${fase !== "fase regular" ? ` · ${mayus(fase)}` : ""}`;
+  },
+  penales: (a, b) => `Penales: ${a} a ${b}`,
+  conAlargue: "Con alargue", empate: "Empate", gano: e => `Ganó ${e}`,
 };
 // la temporada de la Liga Profesional: los cinco equipos con más puntos en las líneas, y los diez goleadores (con los que empatan con el
 // décimo). Al comienzo de un torneo, cuando los empatados con el décimo hacen pasar el gráfico de quince barras, solo los que hicieron más
@@ -62,6 +77,17 @@ textosParte({
     `ellos pasan de ${n0(TEMP_GOLEADORES_MAX)}, como al comienzo de un torneo, muestra solo a los que hicieron más goles que el décimo. La tabla tiene ` +
     `a los ${n0(dpt.lpf_goleadores)} jugadores que hicieron al menos un gol. Los goles con su autor son los que publica ESPN, y los de cada ` +
     `partido suman su resultado.`,
+  // el último torneo por zona y los últimos partidos (14 de diciembre de 2026)
+  "temp-zonas-nota": `Una victoria da tres puntos y un empate, uno. Cada equipo juega contra los de su zona y algunos partidos contra ` +
+    `equipos de la otra, que también suman en la tabla de su zona. Pasan a octavos de final los ocho primeros de cada zona, que van en ` +
+    `negrita. Los equipos con los mismos puntos, la misma diferencia de gol y los mismos goles a favor comparten el puesto: el reglamento ` +
+    `los desempata con otros criterios. La zona de cada equipo es la de la tabla que publica ESPN, y la tabla que se calcula con los ` +
+    `resultados se compara con la suya. La tabla tiene las dos zonas, con los partidos jugados, ganados, empatados y perdidos, los goles y ` +
+    `hasta dónde llegó cada equipo en las eliminatorias.`,
+  "temp-partidos-nota": `Son los partidos del último día que se jugó y de los tres anteriores, del mismo torneo: ESPN no publica el número ` +
+    `de fecha. En negrita, el que ganó. Un partido de las eliminatorias empatado se define por penales, que van debajo del resultado y no ` +
+    `cuentan como goles. El CSV tiene los ${n0(dpt.lpf_jugados)} partidos jugados de la temporada ${dpt.lpf_anio}, con su torneo, su fase, ` +
+    `su zona (o si fue interzonal) y cómo terminó: en el tiempo reglamentario, en el alargue o por penales.`,
   "olim-medallas-nota": `Las medallas de los deportes por equipos cuentan una vez, como en los medalleros. Antes de ${dpt.olim_ini_oficial}, cuando todavía no existía el Comité Olímpico Argentino, tres atletas argentinos compitieron por su cuenta, uno en cada edición: Olympedia los cuenta como participaciones de la Argentina, y por eso la serie empieza en ${dpt.olim_ini}. Los Juegos ecuestres de Estocolmo, que en 1956 se hicieron aparte por la cuarentena de caballos de Australia, se suman a Melbourne. En 1980 la Argentina no fue a Moscú. En los Juegos de invierno no ganó medallas.`,
   "olim-deportes-nota": `Cada medalla cuenta una vez, aunque la gane un equipo. La tabla tiene cada medalla con su edición, su prueba, quién la ganó y los integrantes de los equipos, como los nombra Olympedia, que marca con "(no jugó)" a quienes estaban en el plantel y no jugaron. Al tocar o pasar sobre una barra se ven el primer y el último año con medalla en ese deporte.`,
   "olim-atletas-nota": `Atletas de la Argentina en cada edición, como los cuenta Olympedia. Los Juegos ecuestres de Estocolmo 1956 se suman a Melbourne.`,
@@ -113,6 +139,19 @@ const MEDALLA_COLOR = () => ({oro: css("--sol"), plata: css("--plata"), bronce: 
 // los deportistas del gráfico: los que tienen al menos tres medallas, y los Mundiales con un goleador de al menos cuatro goles
 const MEDALLISTAS_MIN = 3, GOLES_MIN = 4, RIVALES_GRAFICO = 10, TITULOS_MIN = 3;
 const TEMP_TRAMOS = () => [{k: "puntos_apertura", lab: L.apertura, c: NAR}, {k: "puntos_clausura", lab: L.clausura, c: css("--celeste"), texto: css("--ink")}];
+// el último torneo por zona: los puntos de partidos ganados y de empates (14 de diciembre de 2026)
+const ZONA_PUNTOS = () => [{k: "de_ganados", lab: L.deGanados, c: NAR}, {k: "de_empates", lab: L.deEmpates, c: css("--celeste"), texto: css("--ink")}];
+MED["temp-zonas"] = MED["temp-zonas"] || "A";
+// los partidos del último día que se jugó y de los tres anteriores, del último torneo, como los cuenta 02_procesar.py. Gana el que pasó
+// de ronda, y en la fase regular el que hizo más goles
+const tempUltimos = (t = T.futbol_temporada_partidos) => t.filter(r => r.torneo === dpt.lpf_ut_torneo && String(r.fecha) >= dpt.lpf_ud_desde)
+  .map(r => ({...r, ganador: r.pasa || (r.goles_local > r.goles_visitante ? r.local : r.goles_visitante > r.goles_local ? r.visitante : null)}));
+// "Ver tabla" de los últimos partidos: los de la ficha (el CSV tiene toda la temporada)
+Object.assign(TABLA_PROPIA, {
+  "f-temporada-partidos": () => cargarTabla("futbol_temporada_partidos").then(t => tempUltimos(t).map(r => ({día: String(r.fecha), fase: r.fase,
+    local: r.local, "goles del local": r.goles_local, "goles del visitante": r.goles_visitante, visitante: r.visitante,
+    penales: r.penales_local != null ? `${r.penales_local} a ${r.penales_visitante}` : "", "cómo terminó": r.como_termino}))),
+});
 // los tramos de los títulos de cada club: el profesionalismo, que reúne a la mayoría, empieza en el cero para comparar mejor
 const TIT_TRAMOS = () => [{k: "profesional", lab: L.profesional, c: NAR}, {k: "amateur", lab: L.amateur, c: css("--celeste"), texto: css("--ink")},
   {k: "disidente", lab: L.disidente, c: css("--plata"), texto: css("--ink")}];
@@ -233,6 +272,52 @@ Object.assign(DIB, {
     leyenda("tit-decadas-ley", claves);
     const data = T.futbol_titulos_decadas.map(r => ({...r, anio: r.decada}));
     columnasApiladas(G("tit-decadas"), {anim: a, data, claves, cadaTick: 1, vf: n0, af: n0, l: 28, unidad: L.titulos});
+  }),
+  // los últimos partidos, agrupados por día: el local, el resultado y el visitante, con el que ganó en negrita
+  "temp-partidos": conTablas("temp-partidos", ["futbol_temporada_partidos"], a => {
+    const el = G("temp-partidos"); if (!el) return;
+    const filas = [];
+    d3.groups(tempUltimos(), r => `${r.fecha}|${r.fase}`).forEach(([, ps]) => {
+      filas.push({tipo: "dia", texto: L.diaPartidos(ps[0].fecha, ps[0].fase)});
+      ps.forEach(p => filas.push({tipo: "partido", ...p}));
+    });
+    const ancho = el.clientWidth, centro = ancho / 2, caja = ancho < 520 ? 56 : 64;
+    const alto = d => d.tipo === "dia" ? 30 : d.penales_local != null ? 46 : 30;
+    const ys = []; let acc = 0; filas.forEach(d => { ys.push(acc); acc += alto(d); });
+    const C = lienzo(el, acc + 4, {t: 2, r: 0, b: 2, l: 0});
+    const f = C.g.selectAll("g.f").data(filas).join("g").attr("class", "f").attr("transform", (d, i) => `translate(0,${ys[i]})`);
+    f.filter(d => d.tipo === "dia").append("text").attr("class", "etq-suave").attr("x", 0).attr("y", 20).text(d => d.texto);
+    const p = f.filter(d => d.tipo === "partido");
+    const nom = lado => p.append("text").attr("y", 15).attr("dy", ".35em")
+      .attr("x", lado === "local" ? centro - caja / 2 - 10 : centro + caja / 2 + 10).attr("text-anchor", lado === "local" ? "end" : "start")
+      .attr("class", d => d.ganador === d[lado] ? "etq-fuerte" : "etq").text(d => d[lado])
+      .each(function() { recortarEtq(this, centro - caja / 2 - 14); });
+    nom("local"); nom("visitante");
+    p.append("rect").attr("x", centro - caja / 2).attr("y", 3).attr("width", caja).attr("height", 24).attr("rx", 4).attr("fill", "var(--celeste-suave)");
+    const res = p.append("text").attr("x", centro).attr("y", 15).attr("dy", ".35em").attr("text-anchor", "middle").attr("font-family", "var(--mono)")
+      .attr("font-size", 13).attr("font-weight", 650).attr("fill", "var(--ink)").text(d => `${d.goles_local} – ${d.goles_visitante}`);
+    p.filter(d => d.penales_local != null).append("text").attr("x", centro).attr("y", 38).attr("text-anchor", "middle")
+      .attr("font-family", "var(--mono)").attr("font-size", 11).attr("fill", "var(--faint-texto)").text(d => L.penales(d.penales_local, d.penales_visitante));
+    if (a) aparecer(res, 100);
+    p.append("rect").attr("width", ancho).attr("height", d => alto(d)).attr("fill", "transparent")
+      .on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.local} ${d.goles_local} – ${d.goles_visitante} ${d.visitante}</b><br>${mayus(d.fase)}` +
+        (d.como_termino === "alargue" ? `<br>${L.conAlargue}` : "") +
+        (d.penales_local != null ? `<br>${L.penales(d.penales_local, d.penales_visitante)}` : "") + `<br>${d.ganador ? L.gano(d.ganador) : L.empate}`,
+        centro, ys[filas.indexOf(d)] + 4))
+      .on("pointerleave", ocultarSiMouse);
+  }),
+  // el último torneo, una zona por vez, con los puntos de partidos ganados y de empates. En negrita, los que jugaron las eliminatorias y,
+  // con la fase regular en juego o los octavos a medio jugar, los ocho primeros de cada zona hasta ahora
+  "temp-zonas": conTablas("temp-zonas", ["futbol_temporada_zonas"], a => {
+    leyenda("temp-zonas-ley", ZONA_PUNTOS());
+    const todas = T.futbol_temporada_zonas, max = d3.max(todas, r => r.puntos) || 1;
+    const octavos = todas.filter(r => r.hasta_donde_llego).length >= 8 * new Set(todas.map(r => r.zona)).size;
+    const filas = todas.filter(r => r.zona === MED["temp-zonas"])
+      .map(r => ({...r, codigo_indec: r.club, territorio: L.clubCorto(r.club), de_ganados: 3 * r.ganados, de_empates: r.empatados}));
+    apiladasH(G("temp-zonas"), {anim: a, data: filas, claves: ZONA_PUNTOS(), sinProv: true, recortar: true, sinValores: true,
+      izq: angosto => angosto ? 112 : 136, max, ticks: d3.range(0, max + 1, 10), ejeF: n0, valF: n0, tipF: n0,
+      alFinal: d => n0(d.puntos) + (d.hasta_donde_llego === "campeón" ? ` · ${L.campeon}` : ""), tipExtra: L.zonaTip,
+      fuerte: d => d.hasta_donde_llego !== "" || (!octavos && d.puesto <= 8)});
   }),
   "temp-tabla": conTablas("temp-tabla", ["futbol_temporada_tabla"], a => {
     leyenda("temp-tabla-ley", TEMP_TRAMOS());

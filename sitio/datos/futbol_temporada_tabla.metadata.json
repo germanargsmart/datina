@@ -83,8 +83,8 @@
    "archivo": "datos/crudo/futbol_lpf_partidos.csv",
    "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
    "organismo": "ESPN",
-   "descargado": "2026-12-13",
-   "ultimo_intento": "2026-12-13",
+   "descargado": "2026-12-14",
+   "ultimo_intento": "2026-12-14",
    "estado": "ok",
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
   }

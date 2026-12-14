@@ -1401,6 +1401,42 @@ const TX = {
       (dpt.lpf_punta_desde && !varios ? ` Desde su partido número ${n0(dpt.lpf_punta_desde)}, ningún otro equipo tuvo más puntos que ` +
         `${dpt.lpf_lider[0]} después de la misma cantidad de partidos.` : "");
   })(),
+  // los últimos partidos y el último torneo por zona (14 de diciembre de 2026): un solo partido (como la final) se dice cuál fue
+  "temp-partidos": (() => {
+    const FASE = {regular: "la fase regular", octavos: "los octavos de final", cuartos: "los cuartos de final", semifinal: "las semifinales", final: "la final"};
+    const UNO = {regular: "un partido", octavos: "un partido de los octavos de final", cuartos: "un partido de los cuartos de final",
+      semifinal: "una semifinal", final: "la final"};
+    const n = dpt.lpf_ud_n, g = dpt.lpf_ud_goles, fases = dpt.lpf_ud_fases, T0 = `Torneo ${dpt.lpf_ut_torneo} ${dpt.lpf_anio}`;
+    const per = dpt.lpf_ud_periodo.charAt(0).toUpperCase() + dpt.lpf_ud_periodo.slice(1), goles = g === 0 ? "sin goles" : `con ${n0(g)} ${g === 1 ? "gol" : "goles"}`;
+    const total = ` En todo el torneo hubo ${n0(dpt.lpf_ut_goles)} goles en ${n0(dpt.lpf_ut_n)} partidos, ${sin0(n1(dpt.lpf_ut_goles_pp))} por partido.`;
+    const pen = dpt.lpf_ud_penales;
+    if (n === 1) return `${per} se jugó ${UNO[fases[0]]} del ${T0}, que terminó ${goles}${pen ? " y se definió por penales" : ""}.` + total;
+    return `${per} se jugaron ${n0(n)} partidos del ${T0}${fases.length > 1 || fases[0] !== "regular" ? `, de ${lista(fases.map(f => FASE[f]))}` : ""}, ` +
+      `${goles} (${sin0(n1(dpt.lpf_ud_goles_pp))} por partido).` +
+      (pen ? ` ${pen === 1 ? "Uno se definió" : `${n0(pen)} se definieron`} por penales.` : "") + total;
+  })(),
+  "temp-zonas": (() => {
+    // en la fase regular, en las eliminatorias o terminado. Con empates arriba de una zona, los que empatan, y con más de tres, la cantidad
+    const est = dpt.lpf_ut_estado, T0 = `Torneo ${dpt.lpf_ut_torneo} ${dpt.lpf_anio}`, f = dpt.lpf_ut_fin;
+    const ORD = ["primero", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo"];
+    const zona = z => {
+      const l = dpt.lpf_ut_lideres[z], p = dpt.lpf_ut_lideres_pts[z], pts = `${n0(p)} ${p === 1 ? "punto" : "puntos"}`;
+      const quienes = l.length > 3 ? `${n0(l.length)} equipos` : lista(l);
+      if (est === "regular") return l.length > 1 ? `En la Zona ${z} comparten el primer puesto ${quienes}, con ${pts}.` : `En la Zona ${z} va primero ${l[0]}, con ${pts}.`;
+      return l.length > 1 ? `${quienes} sumaron ${pts} cada uno, la mayor cantidad de la Zona ${z}.` : `${l[0]} fue primero de la Zona ${z}, con ${pts}.`;
+    };
+    let ini;
+    if (est === "terminado") {
+      const loc = f.local === f.campeon, rival = loc ? f.visitante : f.local, gC = loc ? f.gl : f.gv, gR = loc ? f.gv : f.gl;
+      ini = `${f.campeon} ganó el ${T0}: ` + (f.pl != null
+        ? `empató la final ${gC} a ${gR} con ${rival} y la ganó ${loc ? f.pl : f.pv} a ${loc ? f.pv : f.pl} por penales`
+        : `le ganó la final ${gC} a ${gR} a ${rival}${f.alargue ? " en el alargue" : ""}`) +
+        `, el ${f.dia}. En la fase regular había terminado ${ORD[f.puesto - 1] || `en el puesto ${f.puesto}`} de la Zona ${f.zona}. `;
+    } else if (est === "eliminatorias") ini = `El ${T0} está en las eliminatorias, y la fase regular ya terminó. `;
+    else ini = `${dpt.lpf_ut_regular_jugados === 1 ? "Se jugó uno" : `Se jugaron ${n0(dpt.lpf_ut_regular_jugados)}`} de los ` +
+      `${n0(dpt.lpf_ut_regular_total)} partidos de la fase regular del ${T0}. `;
+    return ini + dpt.lpf_ut_zonas.map(zona).join(" ");
+  })(),
   "temp-goleadores": `${dpt.lpf_goleador.length > 3 ? `${n0(dpt.lpf_goleador.length)} jugadores`
     : lista(dpt.lpf_goleador.map((j, i) => `${j} (${lista(dpt.lpf_goleador_clubes[i])})`))} ` +
     `${dpt.lpf_goleador.length > 1 ? "son los que más goles hicieron" : "es el que más goles hizo"} en la temporada ${dpt.lpf_anio} de la ` +
@@ -3941,6 +3977,18 @@ const CLAVE = {
     `${dpt.tit_ult} suma ${n0(dpt.tit_1_n)}`, `desde entonces, ${dpt.tit_lider} es el club con más títulos`],
   "f-titulos-decadas": [pct(dpt.tit_cinco_pct), `de los ${n0(dpt.tit_total)} títulos de Primera División, de ${dpt.tit_ini} a ${dpt.tit_ult}, fueron ` +
     `de los cinco clubes con más títulos: ${lista(dpt.tit_cinco)}`, `de los títulos, de los cinco clubes que más ganaron`],
+  // el último torneo por zona (14 de diciembre de 2026): los que más puntos sumaron en la fase regular, de cualquiera de las zonas. Con
+  // más de tres, la cantidad
+  "f-temporada-zonas": (() => {
+    const P = dpt.lpf_ut_lideres_pts, m = Math.max(...dpt.lpf_ut_zonas.map(z => P[z]));
+    const q = dpt.lpf_ut_zonas.flatMap(z => P[z] === m ? dpt.lpf_ut_lideres[z] : []), varios = q.length > 1, muchos = q.length > 3;
+    const fin = dpt.lpf_ut_regular_jugados === dpt.lpf_ut_regular_total, pu = m === 1 ? "punto" : "puntos";
+    const quienes = muchos ? `${n0(q.length)} equipos` : lista(q);
+    return [n0(m), `${pu} ${varios ? "sumaron" : "sumó"} ${quienes}${varios ? ", cada uno," : ""} en la fase regular del Torneo ` +
+      `${dpt.lpf_ut_torneo} ${dpt.lpf_anio} de la Liga Profesional${fin ? "" : `, hasta el ${dpt.lpf_hasta}`}, más que cualquier otro equipo`,
+      muchos ? `${pu} de cada uno de los ${n0(q.length)} equipos que más sumaron`
+        : `${pu} de ${varios ? "cada uno: " : ""}${quienes}, ${varios ? "los que más sumaron" : "el que más sumó"}`];
+  })(),
   "f-temporada-tabla": (() => {
     // la temporada de la Liga Profesional: hasta qué día, mientras se juega (la fase regular para los puntos, la temporada para los goles),
     // y "los mismos que" cuando el primero lo es por el desempate. Con más de tres en un puesto, la cantidad y no los nombres

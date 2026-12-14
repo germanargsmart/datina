@@ -3246,6 +3246,29 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuente: AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina</span><a href="datos/futbol_titulos_decadas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
     <h2 class="bloque-grupo" id="g-temporada">La temporada</h2>
+    <!-- los últimos partidos y el último torneo por zona (14 de diciembre de 2026, sobre el cuarto PR de Deportes): lo de cada fin de
+         semana, antes de la temporada entera -->
+    <article class="ficha" id="f-temporada-partidos">
+      <h2>¿Cómo salieron los últimos partidos?</h2>
+      <p class="ficha-sub">Resultados de los partidos de la Liga Profesional de Fútbol jugados {{deportes.lpf_ud_periodo}}, Torneo {{deportes.lpf_ut_torneo}} {{deportes.lpf_anio}}</p>
+      <div class="grafico" data-g="temp-partidos" data-forma="barras" style="--filas:15"></div>
+      <p class="lead" data-t="temp-partidos"></p>
+      <p class="nota" data-t="temp-partidos-nota"></p>
+      <div class="pie"><span>Fuente: ESPN, resultados de la Liga Profesional de Fútbol</span><a href="datos/futbol_temporada_partidos.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+    <article class="ficha" id="f-temporada-zonas">
+      <h2>¿Cuántos puntos sumó cada equipo en el último torneo?</h2>
+      <p class="ficha-sub">Puntos de cada equipo en la fase regular del Torneo {{deportes.lpf_ut_torneo}} {{deportes.lpf_anio}} de la Liga Profesional de Fútbol, por zona, hasta el {{deportes.lpf_hasta}}</p>
+      <div class="conmutador" role="group" aria-label="Zona" data-g="temp-zonas">
+        <button type="button" data-m="A" aria-pressed="true">Zona A</button>
+        <button type="button" data-m="B" aria-pressed="false">Zona B</button>
+      </div>
+      <div class="pol-ley" id="temp-zonas-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="temp-zonas" data-forma="barras" style="--filas:15"></div>
+      <p class="lead" data-t="temp-zonas"></p>
+      <p class="nota" data-t="temp-zonas-nota"></p>
+      <div class="pie"><span>Fuente: ESPN, resultados de la Liga Profesional de Fútbol</span><a href="datos/futbol_temporada_zonas.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
     <article class="ficha" id="f-temporada-tabla">
       <h2>¿Qué equipos sumaron más puntos en la temporada?</h2>
       <p class="ficha-sub">Puntos de cada equipo en la fase regular del Torneo Apertura y del Torneo Clausura de la Liga Profesional de Fútbol, temporada {{deportes.lpf_anio}}, hasta el {{deportes.lpf_hasta}}</p>

@@ -228,6 +228,7 @@ FRECUENCIA = {
     "f-mundiales-instancia": "mundial", "f-mundiales-partidos": "mundial", "f-mundiales-goleadores": "mundial", "f-seleccion-rivales": "a_mano",
     "f-titulos-clubes": "torneo", "f-titulos-historia": "torneo", "f-titulos-decadas": "torneo",
     "f-temporada-tabla": "fecha", "f-temporada-puntos": "fecha", "f-temporada-goleadores": "fecha",
+    "f-temporada-partidos": "fecha", "f-temporada-zonas": "fecha",
     # Trabajo
     "f-empleo": "mes", "f-salarios": "trimestre", "f-rotacion": "trimestre", "f-exportaciones": "semestre",
     # Sector externo
@@ -791,7 +792,8 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              # los títulos de Primera de cada club (13 de diciembre de 2026), que solo usan sus fichas
              "futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas",
              # la temporada de la Liga Profesional (13 de diciembre de 2026), que solo usan sus fichas
-             "futbol_temporada_tabla", "futbol_temporada_evolucion", "futbol_temporada_goleadores", "futbol_temporada_partidos"]
+             "futbol_temporada_tabla", "futbol_temporada_evolucion", "futbol_temporada_goleadores", "futbol_temporada_partidos",
+             "futbol_temporada_zonas"]
 D = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))
 D["diferidas"] = {}
 for nombre in DIFERIDAS:
@@ -961,7 +963,8 @@ TABLAS_SIN_LICENCIA_DATINA = {
     # de la API, los Dataset y llms.txt, como Olympedia
     **{t: ("Resultados y goles de la Liga Profesional de Fútbol que publica ESPN, que no publica una licencia: se citan con su enlace. Lo "
            "que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1")
-       for t in ("futbol_temporada_tabla", "futbol_temporada_evolucion", "futbol_temporada_goleadores", "futbol_temporada_partidos")},
+       for t in ("futbol_temporada_tabla", "futbol_temporada_evolucion", "futbol_temporada_goleadores", "futbol_temporada_partidos",
+                 "futbol_temporada_zonas")},
     "mortalidad_historica": ("Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller "
                              "(Notas de Población, CELADE), citadas como extracto con su obra y su página", "https://www.redalyc.org/pdf/3238/323835583005.pdf"),
 }

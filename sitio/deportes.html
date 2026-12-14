@@ -287,6 +287,29 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuente: AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina. Se actualiza después de cada torneo de Primera División.</span><a href="datos/futbol_titulos_decadas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
     <h2 class="bloque-grupo" id="g-temporada">La temporada</h2>
+    <!-- los últimos partidos y el último torneo por zona (14 de diciembre de 2026, sobre el cuarto PR de Deportes): lo de cada fin de
+         semana, antes de la temporada entera -->
+    <article class="ficha" id="f-temporada-partidos">
+      <h2>¿Cómo salieron los últimos partidos?</h2>
+      <p class="ficha-sub">Resultados de los partidos de la Liga Profesional de Fútbol jugados el 12 de diciembre de 2026, Torneo Clausura 2026</p>
+      <div class="grafico" data-g="temp-partidos" data-forma="barras" style="--filas:15"></div>
+      <p class="lead" data-t="temp-partidos">El 12 de diciembre de 2026 se jugó la final del Torneo Clausura 2026, que terminó sin goles y se definió por penales. En todo el torneo hubo 596 goles en 255 partidos, 2,3 por partido.</p>
+      <p class="nota" data-t="temp-partidos-nota">Son los partidos del último día que se jugó y de los tres anteriores, del mismo torneo: ESPN no publica el número de fecha. En negrita, el que ganó. Un partido de las eliminatorias empatado se define por penales, que van debajo del resultado y no cuentan como goles. El CSV tiene los 510 partidos jugados de la temporada 2026, con su torneo, su fase, su zona (o si fue interzonal) y cómo terminó: en el tiempo reglamentario, en el alargue o por penales.</p>
+      <div class="pie"><span>Fuente: ESPN, resultados de la Liga Profesional de Fútbol. Se actualiza los días 5, 15 y 23 de cada mes, durante los torneos de Primera División.</span><a href="datos/futbol_temporada_partidos.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+    <article class="ficha" id="f-temporada-zonas">
+      <h2>¿Cuántos puntos sumó cada equipo en el último torneo?</h2>
+      <p class="ficha-sub">Puntos de cada equipo en la fase regular del Torneo Clausura 2026 de la Liga Profesional de Fútbol, por zona, hasta el 12 de diciembre de 2026</p>
+      <div class="conmutador" role="group" aria-label="Zona" data-g="temp-zonas">
+        <button type="button" data-m="A" aria-pressed="true">Zona A</button>
+        <button type="button" data-m="B" aria-pressed="false">Zona B</button>
+      </div>
+      <div class="pol-ley" id="temp-zonas-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="temp-zonas" data-forma="barras" style="--filas:15"></div>
+      <p class="lead" data-t="temp-zonas">River Plate ganó el Torneo Clausura 2026: empató la final 0 a 0 con Rosario Central y la ganó 4 a 2 por penales, el 12 de diciembre de 2026. En la fase regular había terminado cuarto de la Zona B. Instituto fue primero de la Zona A, con 34 puntos. Rosario Central fue primero de la Zona B, con 34 puntos.</p>
+      <p class="nota" data-t="temp-zonas-nota">Una victoria da tres puntos y un empate, uno. Cada equipo juega contra los de su zona y algunos partidos contra equipos de la otra, que también suman en la tabla de su zona. Pasan a octavos de final los ocho primeros de cada zona, que van en negrita. Los equipos con los mismos puntos, la misma diferencia de gol y los mismos goles a favor comparten el puesto: el reglamento los desempata con otros criterios. La zona de cada equipo es la de la tabla que publica ESPN, y la tabla que se calcula con los resultados se compara con la suya. La tabla tiene las dos zonas, con los partidos jugados, ganados, empatados y perdidos, los goles y hasta dónde llegó cada equipo en las eliminatorias.</p>
+      <div class="pie"><span>Fuente: ESPN, resultados de la Liga Profesional de Fútbol. Se actualiza los días 5, 15 y 23 de cada mes, durante los torneos de Primera División.</span><a href="datos/futbol_temporada_zonas.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
     <article class="ficha" id="f-temporada-tabla">
       <h2>¿Qué equipos sumaron más puntos en la temporada?</h2>
       <p class="ficha-sub">Puntos de cada equipo en la fase regular del Torneo Apertura y del Torneo Clausura de la Liga Profesional de Fútbol, temporada 2026, hasta el 12 de diciembre de 2026</p>
@@ -375,8 +398,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="datos/fichas.js?v=c79534a1ad" defer></script>
-<script src="partes/deportes.js?v=8b2de92e2f" defer></script>
-<script src="datina.js?v=6d403631f9" defer></script>
+<script src="datos/fichas.js?v=8e5bfb4320" defer></script>
+<script src="partes/deportes.js?v=0ce4684731" defer></script>
+<script src="datina.js?v=35dff8e05b" defer></script>
 </body>
 </html>

@@ -262,6 +262,17 @@ EN.anotar("CLAVE", () => {
     "f-titulos-decadas": [pct(R.deportes.tit_cinco_pct), `of the ${n0(R.deportes.tit_total)} Argentine first-division titles from ` +
       `${R.deportes.tit_ini} through ${R.deportes.tit_ult} went to the five soccer clubs with the most titles: ${EN.lista(R.deportes.tit_cinco)}`,
       `of all titles, won by the five clubs that won the most`],
+    "f-temporada-zonas": (() => {
+      // el último torneo por zona (14 de diciembre de 2026): "each" con un empate, como f-temporada-tabla
+      const d = R.deportes, P = d.lpf_ut_lideres_pts, m = Math.max(...d.lpf_ut_zonas.map(z => P[z]));
+      const q = d.lpf_ut_zonas.flatMap(z => P[z] === m ? d.lpf_ut_lideres[z] : []), varios = q.length > 1;
+      const fin = d.lpf_ut_regular_jugados === d.lpf_ut_regular_total;
+      // con más de tres, la cantidad: pueden ser primeros de zonas distintas, así que no hay un solo primer puesto (editor-ingles)
+      const quienes = q.length > 3 ? `${n0(q.length)} clubs` : EN.lista(q);
+      return [n0(m), `point${m === 1 ? "" : "s"} earned by ${varios ? "each of " : ""}${quienes} in the group stage of the ${d.lpf_anio} ` +
+        `${d.lpf_ut_torneo} tournament of the Argentine first division${fin ? "" : ` through ${EN.per(d.lpf_hasta)}`}, more than any other soccer club`,
+        `point${m === 1 ? "" : "s"}${varios ? " each" : ""} for ` + (q.length > 3 ? `the ${n0(q.length)} clubs with the most` : `${quienes}, the most of any club`)];
+    })(),
     "f-temporada-tabla": (() => {
       // la temporada de la Liga Profesional (13 de diciembre de 2026): "group stages" para la fase regular, y "each" con un empate, para que
       // no se lea como una suma (como f-olimpicos-medallistas)
