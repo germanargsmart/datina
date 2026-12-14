@@ -235,13 +235,19 @@ const MARCAS_EDAD = [
 // Los efectos. El comentario del 13 de diciembre de 2026 pidió "un efecto de sonido cuando aparece algo, cuando escribe
 // algo": los que había quedaban unos 20 dB debajo de la voz y casi no se oían. `nivel` los multiplica a todos (1 es
 // como estaban). Remotion acepta volúmenes de más de 1 (probado el 13/12/2026). El limitador de masterizar.mjs no
-// arregla una saturación de la mezcla de Remotion: con otro nivel, medir el pico antes de masterizar. Se suman la tecla en cada palabra de los títulos, el barrido de cada movimiento de
-// cámara, el papel del detalle de Tierra del Fuego, el lápiz de las líneas de la OCDE y una caja por cada edad.
-type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara" | "tecla" | "caja-dato"; desde: number; volumen: number };
-// Cada caja con una cifra suena con caja-dato, un golpe de marimba de 0,4 s, cuando empieza a barrerse: el autor pidió
-// el 13/12/2026 "un sonido que llame la atención" cuando salen. A nivel 2,5 queda unos 8 dB debajo de la voz (el pulso
-// de tick-dato, que tenían antes, quedaba 17 dB debajo). Las cifras sin caja (las barras de los años) siguen con el pulso.
-const caja = (desde: number): Efecto => ({ archivo: "caja-dato", desde, volumen: 0.35 });
+// arregla una saturación de la mezcla de Remotion: con otro nivel, medir el pico antes de masterizar. Se suman la tecla
+// en cada palabra de los títulos, el barrido de cada movimiento de cámara, el papel del detalle de Tierra del Fuego, el
+// lápiz de las líneas de la OCDE y el sonido de cada caja de las edades.
+type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara" | "tecla" | "caja"; desde: number; volumen: number };
+// Cada caja con una cifra suena cuando empieza a barrerse: el autor pidió el 13/12/2026 "un sonido que llame la
+// atención" cuando salen, y después de oír la marimba (caja-dato), "más llamativos". "caja" es el sonido elegido con
+// `sonidoCaja`, cada uno con su volumen: a nivel 2,5, la marimba llega a unos −25 LUFS de sonoridad momentánea y los
+// otros tres a unos −22 a −25 (el pop es corto y su golpe se oye más de lo que mide). El pulso de tick-dato quedaba en
+// unos −33. Las cifras sin caja (las de los años en las barras) siguen con el pulso.
+const SONIDOS_CAJA = { "caja-dato": 0.35, "caja-pop": 0.3, "caja-campana": 0.3, "caja-golpe": 0.3 } as const;
+export type SonidoCaja = keyof typeof SONIDOS_CAJA;
+const SONIDO_CAJA: SonidoCaja = "caja-campana";
+const caja = (desde: number): Efecto => ({ archivo: "caja", desde, volumen: 1 });
 const rotulo = (t0: number): Efecto[] => [
   { archivo: "lapiz", desde: t0, volumen: 0.2 }, // el borde de la provincia
   caja(t0 + 16), // la caja con la cifra (entradaRotulo la barre desde t0 + 16)
@@ -249,7 +255,7 @@ const rotulo = (t0: number): Efecto[] => [
 // elegido por el autor el 13/12/2026 entre tres mezclas: la B (1 era como estaban, 5 la más alta)
 const NIVEL_EFECTOS = 2.5;
 const tecleo = (tiempos: number[]): Efecto[] => tiempos.map((t) => ({ archivo: "tecla", desde: t, volumen: 0.3 }));
-const efectos = (nivel: number): Efecto[] =>
+const efectos = (nivel: number, sonidoCaja: SonidoCaja) =>
   (
     [
     ...EFECTOS_ANTES,
@@ -267,8 +273,10 @@ const efectos = (nivel: number): Efecto[] =>
     ...EDADES.map((e) => caja(e.desde + 20)), // la caja de cada edad (CifraEnCaja desde e.desde + 4, barrida desde + 16)
     { archivo: "whoosh-camara", desde: C.joven, volumen: 0.25 }, // la cámara se acerca a las más jóvenes
     ] satisfies Efecto[]
-  ).map((e) => ({ ...e, volumen: e.volumen * nivel }));
-// Los que tenía el video antes del comentario (las cajas, con caja-dato desde el pedido del autor del 13/12/2026)
+  ).map((e) =>
+    e.archivo === "caja" ? { archivo: sonidoCaja, desde: e.desde, volumen: SONIDOS_CAJA[sonidoCaja] * nivel } : { ...e, volumen: e.volumen * nivel },
+  );
+// Los que tenía el video antes del comentario (las cajas, con su sonido desde el pedido del autor del 13/12/2026)
 const EFECTOS_ANTES: Efecto[] = [
   { archivo: "whoosh-camara", desde: 0, volumen: 0.3 }, // la cámara se aleja sobre el satélite
   { archivo: "papel", desde: C.argentina, volumen: 0.25 },
@@ -629,8 +637,12 @@ const FUENTES = {
 // ─── El video ────────────────────────────────────────────────────────────────────────────────────────────────
 
 // marcas: la lee la inspección por hoja de contacto, el video no la usa. nivelEfectos: cuánto suben los efectos (1 es
-// como estaban antes del comentario del 13/12/2026)
-export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Marcas; nivelEfectos?: number }> = ({ musica = null, nivelEfectos = NIVEL_EFECTOS }) => {
+// como estaban antes del comentario del 13/12/2026). sonidoCaja: el sonido de las cajas con cifra
+export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Marcas; nivelEfectos?: number; sonidoCaja?: SonidoCaja }> = ({
+  musica = null,
+  nivelEfectos = NIVEL_EFECTOS,
+  sonidoCaja = SONIDO_CAJA,
+}) => {
   const frame = useCurrentFrame();
   const { width: W, height: H, fps, durationInFrames } = useVideoConfig();
   const f = enPoses(frame, fps);
@@ -693,7 +705,7 @@ export const NatalidadCompleto: React.FC<{ musica?: IdMusica | null; marcas?: Ma
         // un décimo del volumen de la voz, más baja mientras habla y apagada cuando entra el Himno
         <Audio src={staticFile(pieza.archivo)} volume={(c) => VOZ.volumen * volumenMusica((c / fps) * 1000, { tramos, apagarEnMs: (himnoDesde / fps) * 1000 })} />
       ) : null}
-      {efectos(nivelEfectos).map((e, i) => (
+      {efectos(nivelEfectos, sonidoCaja).map((e, i) => (
         <Sequence key={i} from={e.desde} layout="none">
           <Audio src={staticFile(`sonidos/${e.archivo}.wav`)} volume={e.volumen} />
         </Sequence>

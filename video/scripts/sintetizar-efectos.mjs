@@ -62,6 +62,31 @@ const EFECTOS = {
     "-filter_complex",
     "[0]afade=t=in:d=0.003,afade=t=out:st=0.3:d=0.1:curve=exp[a];[1]highpass=f=3000[b];[a][b]amix=inputs=2:normalize=0,volume=0.45",
   ],
+  // Tres más llamativos para las cajas, que el autor pidió el 13/12/2026 después de oír la marimba:
+  // Un pop de burbuja de 0,15 s: un tono que sube de 300 a 1100 Hz en unos 15 ms y se apaga enseguida
+  "caja-pop": [
+    "-f", "lavfi", "-i", "aevalsrc=exprs=sin(2*PI*(1100*t-800*0.015*(1-exp(-t/0.015))))*exp(-28*t):s=48000:d=0.15",
+    "-f", "lavfi", "-i", "anoisesrc=color=white:duration=0.005:amplitude=0.5:seed=23",
+    "-filter_complex",
+    "[0]afade=t=in:d=0.002,afade=t=out:st=0.11:d=0.04[a];[1]highpass=f=2500[b];[a][b]amix=inputs=2:normalize=0,volume=0.5",
+  ],
+  // La campanita de una máquina de escribir al final del renglón, 0,6 s: sol agudo (1568 Hz, el tango está en do
+  // menor) en dos tonos casi iguales que laten, con los parciales de una campana chica y el golpe del martillo
+  "caja-campana": [
+    "-f", "lavfi", "-i",
+    "aevalsrc=exprs=0.22*sin(2*PI*1568*t)*exp(-6*t)+0.22*sin(2*PI*1573*t)*exp(-6*t)+0.2*sin(2*PI*3608*t)*exp(-10*t)+0.12*sin(2*PI*6115*t)*exp(-16*t)+0.06*sin(2*PI*8467*t)*exp(-24*t):s=48000:d=0.6",
+    "-f", "lavfi", "-i", "anoisesrc=color=white:duration=0.004:amplitude=0.5:seed=29",
+    "-filter_complex",
+    "[0]afade=t=in:d=0.002,afade=t=out:st=0.45:d=0.15:curve=exp[a];[1]highpass=f=4000[b];[a][b]amix=inputs=2:normalize=0,volume=0.7",
+  ],
+  // Un golpe de sello con brillo, 0,35 s: un grave que cae de 120 a 55 Hz, un chasquido de ruido y un ding corto en sol
+  "caja-golpe": [
+    "-f", "lavfi", "-i",
+    "aevalsrc=exprs=0.8*sin(2*PI*(55*t+65*0.03*(1-exp(-t/0.03))))*exp(-16*t)+0.18*sin(2*PI*1568*t)*exp(-14*t):s=48000:d=0.35",
+    "-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.03:amplitude=0.9:seed=31",
+    "-filter_complex",
+    "[0]afade=t=in:d=0.002,afade=t=out:st=0.25:d=0.1[a];[1]bandpass=f=1800:width_type=o:w=1.5,afade=t=out:d=0.03:curve=exp[b];[a][b]amix=inputs=2:normalize=0,volume=0.8",
+  ],
 };
 
 const pedidos = process.argv.slice(2);

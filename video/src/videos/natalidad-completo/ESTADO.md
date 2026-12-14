@@ -87,7 +87,7 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
 - **Sonido:** `nivelEfectos` multiplica los efectos de antes (1 es como estaban). Se suman la tecla en cada palabra de
   los cuatro títulos (la de la OCDE, cada 5 cuadros, como entran sus palabras), el barrido de la cámara al ir y volver
   de Tierra del Fuego y al acercarse a las edades, el papel del detalle de Tierra del Fuego, el lápiz de las líneas de
-  la OCDE y una marimba en cada caja de las edades. Antes de este comentario los efectos quedaban unos 20 dB debajo de la voz.
+  la OCDE y el sonido de cada caja de las edades. Antes de este comentario los efectos quedaban unos 20 dB debajo de la voz.
   Remotion acepta volúmenes de más de 1 (probado: la diferencia con la mezcla de nivel 1 pasó de −12,3 a −2,8 dB de
   pico al sacar el tope), así que no hay tope. Ojo: el limitador de `masterizar.mjs` no arregla una saturación que pase
   dentro de la mezcla de Remotion, y el masterizado sube unos 2 dB, así que con un nivel alto recorta los golpes y el
@@ -99,12 +99,18 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   con tope de 1) daba casi lo mismo que B y se rehízo. El autor eligió la B el 13 de diciembre de 2026:
   `NIVEL_EFECTOS` queda en 2,5.
 - **Las cajas con cifra:** el mismo día pidió "un sonido o efecto que llame la atención" cuando salen. Cada caja (la de
-  cuánto bajó en el país, las cinco de las jurisdicciones, las dos de la OCDE y las seis de las edades) suena con
-  `caja-dato.wav`, un golpe de marimba de 0,4 s en sol (784 Hz: el tango del fondo está en do menor y sol es la nota
-  que más suena), fabricado por `scripts/sintetizar-efectos.mjs`, en el cuadro en que empieza a barrerse. Reemplaza al
-  pulso de `tick-dato`, que queda en las cifras sin caja (las de los años en las barras). A nivel 2,5, su sonoridad
-  momentánea llega a unos −25 LUFS (calculado desde el archivo), unos 8 dB debajo de la voz (el pulso, a unos 17). Solo sonido: la caja
-  se ve igual que antes.
+  cuánto bajó en el país, las cinco de las jurisdicciones, las dos de la OCDE y las seis de las edades) suena en el
+  cuadro en que empieza a barrerse. Primero fue `caja-dato.wav`, un golpe de marimba de 0,4 s en sol (784 Hz: el tango
+  del fondo está en do menor y sol es la nota que más suena). Después de oírla pidió efectos "más llamativos": se
+  fabricaron tres con `scripts/sintetizar-efectos.mjs` (`caja-pop`, un pop de burbuja de 0,15 s, `caja-campana`, la
+  campanita de una máquina de escribir de 0,6 s, en sol agudo, y `caja-golpe`, un golpe de sello con brillo) y la
+  versión final lleva la campanita (`SONIDO_CAJA`, provisoria: nadie la escuchó). Se eligió midiendo: a nivel 2,5 es la
+  más fuerte (−21,9 LUFS de sonoridad momentánea, contra −25 de la marimba y del pop) y sin graves, como en el parlante
+  de un celular, no pierde nada, mientras el golpe pierde 9 dB (su peso está en un grave de 55 a 120 Hz). Además va con
+  las teclas de máquina de escribir de los títulos. `sonidoCaja` cambia el sonido al armar el video. Muestras de 12 s de
+  los tres (los cuadros 320 a 400, 850 a 970 y 1600 a 1760, a media escala y sin masterizar) en
+  `out/natalidad-completo/cajas/`. Las cifras sin caja (las de los años en las barras) siguen con el pulso de
+  `tick-dato`. Solo sonido: la caja se ve igual que antes.
 
 ## Controles del 12 y 13 de diciembre de 2026
 
@@ -136,12 +142,22 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   741, 871, 887, 927 y 948 (las jurisdicciones), 1433 y 1531 (la OCDE) y de 1627 a 1727 cada 20 (las edades). Nadie lo
   escuchó todavía.
 
+- Exportado de nuevo con la campanita a `natalidad-completo-v3.mp4` (la versión con la marimba, `-v2`, queda para
+  comparar): 72,15 s, pico de −2,8 dBFS antes de masterizar, sin saturar. Masterizado a `-v3-master.mp4`: −14 LUFS y pico de −2 dB,
+  con el limitador recortando algún golpe (el masterizado subió 2,2 dB). Las 14 campanitas, buscadas por correlación
+  con `caja-campana.wav`, en los mismos 14 cuadros que la marimba (los otros picos de la búsqueda caen dentro de los
+  0,4 s siguientes a cada golpe: es el sonido de la campana que sigue). Que cada muestra lleva su sonido también se
+  comprobó así. Nadie lo escuchó todavía.
+
 ## Pendiente
 
 - Del comentario del 13 de diciembre de 2026: que el autor escuche el sonido de las cajas en el video entero, y que
   diga si le gustan la cámara a Tierra del Fuego y el foco de las edades en movimiento
   (`out/natalidad-completo/mezclas/movimiento-tierra-y-edades.mp4`, cuadros 960 a 1960, a media escala). Solo se
   miraron cuadros quietos.
+- En las edades, desde el cuadro 1667 las filas que no están en foco quedan al 35%, pero el sonido de sus cajas (las de
+  las filas 4 a 6, que entran ya apagadas) suena entero: un sonido llamativo lleva la atención a lo que el foco apaga. Si molesta, se puede
+  bajar cada golpe con la misma luz de su fila.
 - En las edades, las filas 4 a 6 entran ya apagadas: del corte (cuadro 1598) a "y" (1667, donde empieza el foco) hay 69
   cuadros, y las seis filas necesitan unos 140 para entrar. Las primeras tres se ven encendidas y las otras aparecen al
   35%.
