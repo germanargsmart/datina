@@ -242,6 +242,11 @@ with tempfile.TemporaryDirectory() as d:
     dup = [dict(fecha="2001-08-12", local="A", visitante="B"), dict(fecha="2001-08-12", local="A", visitante="B"),
            dict(fecha="2001-08-12", local="B", visitante="A"), dict(fecha="", local="A", visitante="B")]
     control(len(H.repetidos(dup)) == 1 and len(H.repetidos(dup)[0]) == 2, "el mismo partido en la misma fecha se marca como repetido")
+    liga = [{"_pagina": "x.html", "torneo": "T", "local": f"C{i}", "visitante": f"C{(i + d) % 12}"} for d in range(1, 12) for i in range(12)]
+    control(H.inflados(liga) == [], "un torneo parejo no tiene clubes inflados")
+    dos = [dict(x, local="C0" if x["local"] == "C1" else x["local"], visitante="C0" if x["visitante"] == "C1" else x["visitante"])
+           for x in liga if {x["local"], x["visitante"]} != {"C0", "C1"}]
+    control([m[2:4] for m in H.inflados(dos)] == [("C0", 40)], f"dos clubes leídos como uno se marcan: {H.inflados(dos)}")
 
     # tablas
     cuenta, mal = H.control_tablas(ps, tablas, reglas)

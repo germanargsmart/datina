@@ -33,6 +33,7 @@ import csv
 import datetime
 import html
 import re
+import statistics
 import sys
 import time
 import unicodedata
@@ -201,7 +202,10 @@ NOMBRE_EN_PAGINA = {("arg13.html", "CA Estudiantes"): "Estudiantes de La Plata",
                     ("arg49.html", "Estudiantes de La Plata Banfield"): "Estudiantes de La Plata",
                     ("arg87.html", "Newell's Old Boys 0"): "Newell's Old Boys",
                     ("arg91.html", "San LorenzoO"): "San Lorenzo",
-                    ("arg98.html", "Rosario"): "Rosario Central"}
+                    ("arg98.html", "Rosario"): "Rosario Central",
+                    # Desde 2026 juega en Primera la Asociación Atlética Estudiantes, de Río Cuarto: la página la llama "AA Estudiantes",
+                    # sin el lugar, y desde 1931 un "Estudiantes" solo es el de La Plata (los dos sumados daban 33 partidos en un Apertura de 16)
+                    ("arg2026.html", "AA Estudiantes"): "Estudiantes de Río Cuarto"}
 
 
 def club_de(nombre, anio, reglas, pagina=""):
@@ -238,7 +242,9 @@ def club_de_1(nombre, anio, reglas):
 # --- Las páginas -----------------------------------------------------------------------------------------------------------------------
 
 MARCA = r"~?(?:\d{1,2}|wp|lp|wo|lo|w|l|d)"
-PARTIDO = re.compile(r"^\s*(?P<a>[A-Za-zÀ-ÿ'\"][^\[\]]*?)\s+(?:\[\d+\])?(?P<ga>" + MARCA + r")\s*[:\-]\s*(?P<gb>" + MARCA + r")(?:\[\d+\])?\s+(?P<b>[A-Za-zÀ-ÿ'\"][^\[\]]*?)"
+# Los penales de una definición van entre corchetes junto al resultado, pegados ("[3]0-0[1]", 1988/89) o con espacios
+# ("[5] 1- 1  [3]", desde 2013): el partido es el empate, y los penales no son goles
+PARTIDO = re.compile(r"^\s*(?P<a>[A-Za-zÀ-ÿ'\"][^\[\]]*?)\s+(?:\[\d+\]\s*)?(?P<ga>" + MARCA + r")\s*[:\-]\s*(?P<gb>" + MARCA + r")(?:\s*\[\d+\])?\s+(?P<b>[A-Za-zÀ-ÿ'\"][^\[\]]*?)"
                      r"(?:\s{2,}(?P<resto>[^\[]*?))?\s*(?:\[(?P<nota>.*?)\]?)?\s*$")
 # Abandonado y adjudicado con el resultado del momento entre las dos marcas: "Independiente  wp 1:1 lp Racing Club"
 PARTIDO_WP = re.compile(r"^\s*(?P<a>[A-Za-zÀ-ÿ'\"][^\[\]]*?)\s+(?P<ga>wp|lp)\s+(?P<sa>\d+)\s*[:\-]\s*(?P<sb>\d+)\s+(?P<gb>wp|lp)\s+"
@@ -462,6 +468,19 @@ def repetidos(partidos):
     return [v for v in g.values() if len(v) > 1]
 
 
+def inflados(partidos):
+    """Los clubes con muchos más partidos que el resto de su torneo: dos clubes con el mismo nombre leídos como uno solo. Solo en los
+    torneos de liga (una mediana de diez partidos o más): en una liguilla o un torneo con eliminación, los que llegan a la final juegan más."""
+    por = collections.defaultdict(collections.Counter)
+    for x in partidos:
+        por[(x["_pagina"], x["torneo"])].update((x["local"], x["visitante"]))
+    malos = []
+    for (p, t), c in por.items():
+        med = statistics.median(c.values())
+        malos += [(p, t, club, n, med) for club, n in c.items() if med >= 10 and n >= 1.6 * med and n - med >= 6]
+    return malos
+
+
 ANIO_TITULO = re.compile(r"(?<!\d)(18[89]\d|19\d\d|20[0-4]\d)(?!\d)")
 
 
@@ -632,7 +651,7 @@ COMPETENCIAS_HISTORICA = {"liga", "liguilla", "promocional", "promocion", "copa_
 #  - semana_mal: partidos cuya fecha no cae en el día de la semana que dice la página ("[Mar 16, Mon]"), de unos 21.000 que lo dicen.
 #    Son erratas del día de las páginas (en 1915, "[May 23, Thu]", que fue domingo, y en 1949, "[Aug 17, Sun]", que fue miércoles):
 #    con el año mal puesto serían muchos más (con la regla de antes del 14 de diciembre de 2026, 2.068)
-BASE_CONTROLES = {"tablas_que_dan": 390, "historica_dif": 2022, "semana_mal": 35}
+BASE_CONTROLES = {"tablas_que_dan": 411, "historica_dif": 2022, "semana_mal": 35}
 
 
 def control_historico(partidos, competencias=COMPETENCIAS_HISTORICA):
@@ -764,6 +783,9 @@ def main():
     for v in repetidos(partidos):
         problemas.append(f"el mismo partido dos veces en la misma fecha: {v[0]['local']}-{v[0]['visitante']} el {v[0]['fecha']} "
                          f"en {v[0]['_pagina']}, líneas {[x['_linea'] for x in v]}")
+    for p, t, club, n, med in inflados(partidos):
+        problemas.append(f"un club con muchos más partidos que el resto de su torneo (¿dos clubes con el mismo nombre?): {club}, "
+                         f"{n} partidos en {t} ({p}), la mediana es {med}")
     for k in QUITAR:
         if k[0] in paginas and k not in QUITADOS:
             problemas.append(f"un renglón de QUITAR que ya no aparece: {k}")
