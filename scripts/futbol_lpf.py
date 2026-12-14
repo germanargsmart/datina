@@ -305,10 +305,14 @@ def zonas_espn(respuestas):
 
 
 def controlar_zonas(partidos, zonas):
-    """Los torneos con tabla de ESPN en los que la lista de clubes con zona no es la de los clubes de su fase regular: [texto]."""
+    """Los torneos en los que la lista de clubes con zona no es la de los clubes de su fase regular: [texto]. Entran los que tienen tabla
+    de ESPN y los que tienen algún partido jugado de la fase regular: un torneo que empezó y todavía no tiene tabla en ESPN frena la
+    captura, y quedan los archivos anteriores (02 necesita la zona de cada club del último torneo)."""
     mal = []
-    for temporada, torneo in sorted({(z["temporada"], z["torneo"]) for z in zonas}):
-        con_zona = {z["club"] for z in zonas if (z["temporada"], z["torneo"]) == (temporada, torneo)}
+    torneos = {(str(z["temporada"]), z["torneo"]) for z in zonas} | \
+              {(str(p["temporada"]), p["torneo"]) for p in partidos if p["fase"] == "regular" and p["jugado"] == "sí"}
+    for temporada, torneo in sorted(torneos):
+        con_zona = {z["club"] for z in zonas if (str(z["temporada"]), z["torneo"]) == (temporada, torneo)}
         de_partidos = set(tabla(partidos, temporada, torneo))
         if con_zona != de_partidos:
             mal.append(f"{torneo} {temporada}: sin zona {sorted(de_partidos - con_zona)}, con zona y sin partidos {sorted(con_zona - de_partidos)}")

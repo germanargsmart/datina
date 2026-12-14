@@ -271,13 +271,14 @@ centro, ys[filas.indexOf(d)] + 4))
 }),
 "temp-zonas": conTablas("temp-zonas", ["futbol_temporada_zonas"], a => {
 leyenda("temp-zonas-ley", ZONA_PUNTOS());
-const todas = T.futbol_temporada_zonas, conElim = todas.some(r => r.hasta_donde_llego), max = d3.max(todas, r => r.puntos) || 1;
+const todas = T.futbol_temporada_zonas, max = d3.max(todas, r => r.puntos) || 1;
+const octavos = todas.filter(r => r.hasta_donde_llego).length >= 8 * new Set(todas.map(r => r.zona)).size;
 const filas = todas.filter(r => r.zona === MED["temp-zonas"])
 .map(r => ({...r, codigo_indec: r.club, territorio: L.clubCorto(r.club), de_ganados: 3 * r.ganados, de_empates: r.empatados}));
 apiladasH(G("temp-zonas"), {anim: a, data: filas, claves: ZONA_PUNTOS(), sinProv: true, recortar: true, sinValores: true,
 izq: angosto => angosto ? 112 : 136, max, ticks: d3.range(0, max + 1, 10), ejeF: n0, valF: n0, tipF: n0,
 alFinal: d => n0(d.puntos) + (d.hasta_donde_llego === "campeón" ? ` · ${L.campeon}` : ""), tipExtra: L.zonaTip,
-fuerte: d => conElim ? d.hasta_donde_llego !== "" : d.puesto <= 8});
+fuerte: d => d.hasta_donde_llego !== "" || (!octavos && d.puesto <= 8)});
 }),
 "temp-tabla": conTablas("temp-tabla", ["futbol_temporada_tabla"], a => {
 leyenda("temp-tabla-ley", TEMP_TRAMOS());

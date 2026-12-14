@@ -146,6 +146,10 @@ control(sorted((z["zona"], z["club"]) for z in zs) == [("A", B), ("A", R), ("B",
         f"la zona de cada club, del nombre del grupo de ESPN: {zs}")
 control(F.controlar_zonas(p, zs) == [], "con los cuatro clubes de la fase regular en alguna zona, no hay diferencias")
 control(F.controlar_zonas(p, zs[:3]) != [] and I in F.controlar_zonas(p, zs[:3])[0], "un club de la fase regular sin zona")
+control(len(F.controlar_zonas(p, [])) == 1 and "Apertura 2027" in F.controlar_zonas(p, [])[0],
+        "un torneo con partidos jugados y sin tabla de ESPN todavía frena (02 necesita la zona de cada club)")
+control(all("2027" not in m for m in F.controlar_zonas(vieja + nueva, [])),
+        "un torneo solo programado, sin partidos jugados, no necesita zonas")
 frena(lambda: F.zonas_espn([{**dos_zonas, "children": [{"name": "Zona C", "standings": {"entries": [fila_espn(R)]}}]}]),
       "un grupo que no está en ZONAS", "no está en ZONAS")
 frena(lambda: F.zonas_espn([{**dos_zonas, "children": dos_zonas["children"] + [{"name": "Group B", "standings": {"entries": [fila_espn(R)]}}]}]),

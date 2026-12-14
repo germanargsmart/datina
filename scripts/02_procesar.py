@@ -9949,8 +9949,8 @@ for _lpu_f in LPF.FASES[1:]:
 lpf_ut_final = next((p for p in lpf_ut_p if p["fase"] == "final"), None)
 if lpf_ut_final:
     lpf_ut_llego[lpf_ut_final["pasa"]] = "campeón"
-assert not any(p["fase"] == "octavos" for p in lpf_ut_p) or len(lpf_ut_llego) == 16, \
-    f"en el {lpf_ut_torneo} {lpf_anio} no son 16 los clubes que jugaron las eliminatorias"
+# mientras se juegan los octavos, los clubes que todavía no jugaron el suyo quedan sin fase, y la página marca a los ocho primeros de cada
+# zona (14 de diciembre de 2026: un control de 16 clubes en las eliminatorias frenaba la actualización con los octavos a medio jugar)
 LPF_UT_LLEGO = {"octavos": "octavos de final", "cuartos": "cuartos de final", "semifinal": "semifinal", "final": "final", "campeón": "campeón"}
 lpf_ut_filas = []
 for _lpu_z in sorted(set(lpf_ut_zona.values())):
