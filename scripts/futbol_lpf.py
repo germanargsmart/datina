@@ -67,7 +67,7 @@ DESCUENTOS = {}
 
 CAMPOS_PARTIDOS = ["id", "temporada", "torneo", "fase", "zona", "fecha", "local", "visitante", "goles_local", "goles_visitante",
                    "penales_local", "penales_visitante", "estado", "jugado", "pasa"]
-CAMPOS_GOLES = ["id", "temporada", "torneo", "fase", "club", "jugador", "minuto", "penal", "en_contra"]
+CAMPOS_GOLES = ["id", "temporada", "torneo", "fase", "club", "jugador", "jugador_id", "minuto", "penal", "en_contra"]
 
 
 def nombre(espn):
@@ -140,7 +140,7 @@ def goles_de(respuesta):
                 continue
             atletas = d.get("athletesInvolved") or [{}]
             filas.append({"id": ev["id"], "temporada": ev["season"]["year"], "torneo": torneo, "fase": fase, "club": clubes[d["team"]["id"]],
-                          "jugador": atletas[0].get("displayName", ""), "minuto": (d.get("clock") or {}).get("displayValue", ""),
+                          "jugador": atletas[0].get("displayName", ""), "jugador_id": atletas[0].get("id", ""), "minuto": (d.get("clock") or {}).get("displayValue", ""),
                           "penal": "sí" if d.get("penaltyKick") else "no", "en_contra": "sí" if d.get("ownGoal") else "no"})
     return filas
 
@@ -222,13 +222,19 @@ def evolucion(partidos, temporada):
 
 
 def goleadores(goles, temporada):
-    """Los goles de cada jugador en la temporada, en todas sus fases y sin los goles en contra: {(jugador, club): (goles, de penal)}."""
+    """Los goles de cada jugador en la temporada, en todas sus fases y sin los goles en contra: {clave: {"jugador", "clubes", "goles",
+    "de_penal"}}. La clave es el número de jugador de ESPN (el nombre, si no lo trae): un jugador que cambió de club en la temporada suma sus
+    goles en una sola fila, con sus clubes en el orden en que hizo goles con cada uno, y dos jugadores con el mismo nombre quedan separados.
+    En Primera, el 13 de diciembre de 2026, Ronaldo Martínez hizo 4 goles con Talleres y 11 con Vélez Sarsfield en 2026."""
     g = {}
     for x in goles:
         if str(x["temporada"]) != str(temporada) or x["en_contra"] == "sí" or not x["jugador"]:
             continue
-        n, pen = g.get((x["jugador"], x["club"]), (0, 0))
-        g[(x["jugador"], x["club"])] = (n + 1, pen + (x["penal"] == "sí"))
+        j = g.setdefault(x.get("jugador_id") or x["jugador"], {"jugador": x["jugador"], "clubes": [], "goles": 0, "de_penal": 0})
+        if x["club"] not in j["clubes"]:
+            j["clubes"].append(x["club"])
+        j["goles"] += 1
+        j["de_penal"] += x["penal"] == "sí"
     return g
 
 

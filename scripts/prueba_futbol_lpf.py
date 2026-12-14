@@ -37,7 +37,8 @@ def frena(funcion, texto, fragmento=""):
 
 def ev(ident, local, visitante, gl=None, gv=None, temporada=2027, slug="torneo-apertura", fecha="2027-02-01T22:00Z", estado="STATUS_FULL_TIME",
        state="post", completo=True, zona="A", goles=(), pen=None, ganador=None):
-    """Un partido de juguete con la forma del scoreboard de ESPN. `goles`: [(equipo, jugador, penal, en_contra, definicion)]."""
+    """Un partido de juguete con la forma del scoreboard de ESPN. `goles`: [(equipo, jugador, penal, en_contra, definicion)]. El número de
+    jugador de ESPN es el nombre sin lo que va después de "#": "Uno#2" es otro jugador que se llama "Uno"."""
     ids = {local: "1", visitante: "2"}
     comp = []
     for lado, eq, g, p in (("home", local, gl, pen[0] if pen else None), ("away", visitante, gv, pen[1] if pen else None)):
@@ -48,7 +49,7 @@ def ev(ident, local, visitante, gl=None, gv=None, temporada=2027, slug="torneo-a
             c["winner"] = ganador == eq
         comp.append(c)
     detalles = [{"scoringPlay": True, "shootout": defi, "penaltyKick": penal, "ownGoal": contra, "team": {"id": ids[eq]},
-                 "clock": {"displayValue": "10'"}, "athletesInvolved": [{"displayName": jugador}]}
+                 "clock": {"displayValue": "10'"}, "athletesInvolved": [{"displayName": jugador.split("#")[0], "id": f"id-{jugador}"}]}
                 for eq, jugador, penal, contra, defi in goles]
     detalles.append({"scoringPlay": False, "shootout": False, "team": {"id": "1"}, "type": {"text": "Yellow Card"}})
     return {"id": str(ident), "date": fecha, "season": {"year": temporada, "slug": slug},
@@ -80,8 +81,14 @@ t = F.tabla(p, 2027)
 control(t[R] == {"pj": 2, "g": 2, "e": 0, "p": 0, "gf": 3, "gc": 1, "puntos": 6}, f"River, dos ganados: {t[R]}")
 control(t[B]["pj"] == 1 and t[I]["pj"] == 1 and t[H]["pj"] == 2, "Boca con un partido postergado, Independiente sin el que se juega")
 control(F.evolucion(p, 2027) == {R: [3, 6], B: [0], I: [1], H: [1, 1]}, f"la evolución sigue los partidos de cada equipo: {F.evolucion(p, 2027)}")
-gl = F.goleadores(gol, 2027)
-control(gl == {("Uno", R): (1, 0), ("Dos", R): (1, 1), ("Tres", B): (1, 0)}, f"goleadores sin el gol en contra: {gl}")
+gl = {j["jugador"]: (j["clubes"], j["goles"], j["de_penal"]) for j in F.goleadores(gol, 2027).values()}
+control(gl == {"Uno": ([R], 1, 0), "Dos": ([R], 1, 1), "Tres": ([B], 1, 0)}, f"goleadores sin el gol en contra: {gl}")
+# un jugador que cambió de club suma sus goles en una fila, con los dos clubes, y otro con el mismo nombre queda aparte
+pase = gol + F.goles_de({"events": [ev(7, I, H, 2, 1, fecha="2027-08-01T22:00Z", slug="torneo-clausura",
+                                       goles=[G(I, "Tres", penal=True), G(I, "Uno#2"), G(H, "Cuatro")])]})
+gl = sorted((j["jugador"], j["clubes"], j["goles"], j["de_penal"]) for j in F.goleadores(pase, 2027).values())
+control(gl == [("Cuatro", [H], 1, 0), ("Dos", [R], 1, 1), ("Tres", [B, I], 2, 1), ("Uno", [I], 1, 0), ("Uno", [R], 1, 0)],
+        f"el que cambió de club suma sus goles y los homónimos quedan separados: {gl}")
 control(F.posiciones(t)[0] == (1, R), "River primero")
 control([c for _, c in F.posiciones(t)] == [R, I, H, B], "con los mismos puntos, primero la mejor diferencia de gol")
 empate = {"A": {"puntos": 3, "gf": 1, "gc": 0}, "B": {"puntos": 3, "gf": 1, "gc": 0}, "C": {"puntos": 0, "gf": 0, "gc": 1}}
