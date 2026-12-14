@@ -1,0 +1,524 @@
+"""
+Todos los partidos de Primera División del fútbol argentino masculino desde 1891, para el historial entre clubes (sección Deportes, quinto
+PR del plan de docs/roadmap/DEPORTES.md, pedido del autor del 12 de diciembre de 2026: "paridad entre clubes en los enfrentamientos entre
+ellos", "desde 1891, todo").
+Fuente: las páginas de cada temporada de la RSSSF (https://www.rsssf.org/tablesa/arg1891.html y siguientes, enlazadas desde la lista de
+campeones), de Osvaldo José Gorgazzi y otros autores. Permiten copiarlas citando a sus autores ("You are free to copy this document in whole
+or part provided that proper acknowledgement is given to the author"). Cada partido lleva la página de donde sale.
+Qué partidos entran: los de los torneos que la AFA cuenta como título (como en futbol_titulos.py): los campeonatos amateurs desde 1891 con
+los de las ligas disidentes, los profesionales, la Copa de Honor y la Copa de Oro de 1936, Metropolitanos y Nacionales, Apertura, Clausura,
+Inicial, Final y la Liga Profesional, con sus desempates y finales. No entran las copas (Copa Argentina, Copa de la Liga, Copa Diego
+Maradona, Copa de la Superliga, copas de los años treinta y cuarenta), las promociones con equipos de la B, los torneos regionales que
+clasificaban al Nacional, las otras divisiones ni la Selección.
+Los clubes: datos/manual/futbol_clubes.csv (los 173 de la tabla histórica de la RSSSF con el nombre que usa Datina, y los que llegaron
+después) y datos/manual/futbol_clubes_nombres.csv (cada forma de escribirlos en las páginas, por núcleo y lugar, con años cuando el mismo
+nombre fue de dos clubes). Un nombre que no está frena el programa con la lista.
+Controles (si algo no cierra, el programa frena sin escribir):
+  - cada club con los partidos jugados, ganados, empatados y perdidos y los goles de la tabla histórica de la RSSSF hasta 2021
+    (argalltime.html), salvo las diferencias de CONOCIDAS, cada una con su motivo
+  - cada tabla final de cada página, reproducida con sus partidos (las que no, en TABLAS_SIN_CONTROL con su motivo)
+Uso: python scripts/futbol_historial.py --cache CARPETA (baja las páginas que falten, unos 4 MB, a una carpeta fuera del repositorio, con
+4 segundos entre pedidos) y escribe datos/manual/futbol_partidos_historia.csv. Con --informe muestra lo que no cierra sin frenar.
+"""
+import argparse
+import bisect
+import collections
+import csv
+import html
+import re
+import sys
+import time
+import unicodedata
+import urllib.request
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+MANUAL = RAIZ / "datos" / "manual"
+BASE = "https://www.rsssf.org/tablesa/"
+UA = {"User-Agent": "Mozilla/5.0 (datina.com.ar, datos abiertos)"}
+SALIDA = MANUAL / "futbol_partidos_historia.csv"
+CAMPOS = ["temporada", "anio", "competencia", "torneo", "fecha", "local", "visitante", "goles_local", "goles_visitante", "resultado", "tipo", "fuente"]
+NO_TEMPORADA = {"argchamp.html", "argcuphist.html", "argchamp-performances.html", "arghist.html", "argalltime.html", "argall.html"}
+
+# Encabezados de una página. Después del primer partido, uno de FIN (otra división, la Selección) termina la página. Uno de EXCLUYE empieza
+# una parte que no entra (una copa, una promoción) y uno de INCLUYE, una que sí (un torneo de Primera). Al final, COPA: cualquier otra copa.
+FIN = re.compile(r"(?i)2nd level|second level|third level|fourth level|fifth level|primera b nacional|primera \"?b\"?\b|primera \"?c\"?\b|"
+                 r"primera divisi[oó]n [\"“”«»]?[bcd]\b|primera nacional|torneo argentino|"
+                 r"torneo federal|national teams?\b|selecci[oó]n")
+EXCLUYE = re.compile(r"(?i)copa argentina|friendl|amistos|\bu-?\d\d\b|sub-?\d\d|reserve|copa de la liga|copa diego|superliga cup|"
+                     r"copa de la superliga|copa superliga|supercopa|super cup|trofeo de campeones|champions trophy|promoci[oó]n|promotion|"
+                     r"copa de competencia|competencia jockey|copa ibarguren|copa escobar|adri[aá]n c\. escobar|copa brit[aá]nica|"
+                     r"copa de oro|copa de honor|liguilla|reducido|pre-libertadores|pre-sudamericana|torneo regional|regional tournament|"
+                     r"copa de la rep[uú]blica|copa est[ií]mulo|copa de verano|torneo de verano|summer|copa chevallier|copa newton|"
+                     r"copa lipton|copa competencia|b nacional")
+PARECE_PARTIDO = re.compile(r"\s\d{1,2}\s*[-:]\s*\d{1,2}(\s|$)|\[\d\]|\s(abd|awd|ann|n/p|void)\s")
+COPA = re.compile(r"(?i)\bcup\b|\bcopa\b")
+# Partes que no son el campeonato pero que la tabla histórica de la RSSSF cuenta como partidos de Primera (se miran antes que EXCLUYE).
+# Cada partido lleva su competencia, y el autor elige cuáles entran en el historial.
+OTRAS = [(re.compile(r"(?i)liguilla"), "liguilla"),
+         (re.compile(r"(?i)promocional"), "promocional"),
+         (re.compile(r"(?i)promoci[oó]n|promotion|relegation playoff|reclasificatorio"), "promocion"),
+         (re.compile(r"(?i)copa de la liga|copa lpf|copa de (la )?superliga|diego armando maradona|copa diego"), "copa_liga")]
+# Las dos páginas de las copas de 1936 que la AFA cuenta como título
+PAGINAS_COPA = {"arg-hon36.html": "Copa de Honor 1936", "arg-oro36.html": "Copa de Oro 1936"}
+INCLUYE = re.compile(r"(?i)championship|campeonato|torneo (apertura|clausura|inicial|final|de transici[oó]n)|apertura|clausura|metropolitano|"
+                     r"nacional|liga profesional|\blpf\b|superliga argentina|primera divisi[oó]n|first division|first level|tournament|"
+                     r"copa campeonato|domestic|^(asociaci[oó]n|federaci[oó]n|liga argentina)")
+
+
+def bajar(cache):
+    cache.mkdir(parents=True, exist_ok=True)
+    def traer(nombre):
+        f = cache / nombre
+        if not f.exists():
+            f.write_bytes(urllib.request.urlopen(urllib.request.Request(BASE + nombre, headers=UA), timeout=60).read())
+            time.sleep(4)
+        return f
+    texto = traer("argchamp.html").read_bytes().decode("cp1252", errors="replace")
+    paginas = sorted({h.split("#")[0] for h in re.findall(r'href="([^"]+)"', texto, re.I)
+                      if re.match(r"arg[\w-]*\.html", h) and h.split("#")[0] not in NO_TEMPORADA})
+    for p in paginas + ["argalltime.html"]:
+        traer(p)
+    return paginas
+
+
+INDICE = "\x01"
+
+
+def lineas(f):
+    b = f.read_bytes()
+    t = b.decode("utf-8") if b"charset=utf-8" in b[:3000].lower() else b.decode("cp1252", errors="replace")
+    t = re.sub(r"(?is)<(script|style).*?</\1>", "", t)
+    # Una línea con un enlace es del índice de la página (a otra parte o a otra página): no abre ni cierra una parte
+    t = "\n".join(INDICE + l if re.search(r"(?i)<a\s+href", l) else l for l in t.split("\n"))
+    t = re.sub(r"(?i)<br\s*/?>|</?(p|h[1-6]|div|tr|li|table|pre|dt|dd|ul|ol|center)\b[^>]*>", "\n", t)
+    t = re.sub(r"(?i)</?(td|th)\b[^>]*>", "    ", t)
+    t = html.unescape(re.sub(r"<[^>]+>", "", t)).replace("\t", "    ").replace("\xa0", " ").replace("–", "-").replace("—", "-")
+    return t.splitlines()
+
+
+def anio_de(pagina):
+    m = re.match(r"arg(\d{4})", pagina)
+    if m:
+        return int(m[1])
+    m = re.match(r"arg(\d\d)", pagina)
+    if m:
+        x = int(m[1])
+        return 2000 + x if x < 10 else 1900 + x
+    return 1900 + int(re.search(r"(\d\d)", pagina)[1])
+
+
+# --- Los nombres de los clubes -------------------------------------------------------------------------------------------------------
+
+ABREV = [(r"\bdep\b", "deportivo"), (r"\batl\b", "atletico"), (r"\bgral\b", "general"), (r"\bindep\b", "independiente"),
+         (r"\bnob\b", "newells old boys"), (r"\bnewells ob\b", "newells old boys"), (r"\bsta\b", "santa"), (r"\bsgo\b", "santiago"),
+         (r"\bc de\b", "club de"), (r"\bsp\b", "sportivo"), (r"\bargentinos j\b", "argentinos juniors"), (r"\bginmasia\b", "gimnasia"), (r"\btallares\b", "talleres"),
+         (r"\btaalleres\b", "talleres"), (r"\bnewell s ob\b", "newells old boys"), (r"\bcom rivadavia\b", "comodoro rivadavia"), (r"\bcs y deportivo\b", ""), (r"\basociacion civil\b", ""), (r"\bafbc\b", ""), (r"\bcd\b", "")]
+PREFIJOS = ["club atletico", "club social y deportivo", "club social y sportivo", "club deportivo", "club de", "club", "csyd", "csyb", "csys",
+            "cayd", "cays", "acyd", "amsyd", "cad", "csd", "cs", "ca", "aa", "ac", "asociacion atletica", "asociacion mutual social y deportiva",
+            "sociedad", "amd"]
+SUFIJOS = ["athletic club", "football club", "futbol club", "fbc", "fc", "ac", "acc", "sc", "club"]
+LUGAR = {"lp": "la plata", "lpg": "la plata", "la plata": "la plata", "ba": "buenos aires", "bue": "buenos aires", "bs as": "buenos aires",
+         "buenos aires": "buenos aires", "bsas": "buenos aires", "capital": "buenos aires", "a": "avellaneda", "ave": "avellaneda",
+         "avellaneda": "avellaneda", "cba": "cordoba", "cordoba": "cordoba", "c": "c", "sf": "santa fe", "santa fe": "santa fe", "sfn": "santa fe",
+         "tuc": "tucuman", "sm de tucuman": "tucuman", "san miguel tucuman": "tucuman", "san miguel de tucuman": "tucuman", "tucuman": "tucuman", "sj": "san juan", "san juan": "san juan", "m": "mendoza", "mza": "mendoza",
+         "mendoza": "mendoza", "j": "jujuy", "jujuy": "jujuy", "mdp": "mar del plata", "mar del plata": "mar del plata", "ldz": "lomas de zamora",
+         "lomas de zamora": "lomas de zamora", "rde": "remedios de escalada", "re": "remedios de escalada",
+         "remedios de escalada": "remedios de escalada", "r": "rosario", "ros": "rosario", "rosario": "rosario", "ctes": "corrientes",
+         "corrientes": "corrientes", "rc": "rio cuarto", "rio cuarto": "rio cuarto", "rio iv": "rio cuarto", "gsm": "mendoza", "sm": "mendoza", "cr": "comodoro rivadavia",
+         "comodoro rivadavia": "comodoro rivadavia", "iwh": "ingeniero white", "bahia blanca": "bahia blanca", "bb": "bahia blanca",
+         "rn": "rio negro", "juj": "jujuy", "mis": "misiones", "c u": "concepcion del uruguay", "ta": "tres arroyos", "mdq": "mar del plata",
+         "mdz": "mendoza", "sfn": "santa fe", "ldz": "lomas de zamora", "cor": "cordoba", "vl": "vicente lopez", "vicente lopez": "vicente lopez",
+         "sde": "santiago del estero", "santiago del estero": "santiago del estero", "santiago": "santiago del estero"}
+NO_LUGAR = re.compile(r"^(\*+|aet|a e t|et|pen|pens|penalties|on pk|pk|asdet|after extra time|\d+-\d+ pen|\d+-\d+ on pk)$")
+
+
+def base(n):
+    n = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().lower()
+    n = n.replace("&", " and ").replace("'", "").replace("`", "").replace("´", "").replace("’", "")
+    n = re.sub(r"[.,]", " ", n)
+    for a, b in ABREV:
+        n = re.sub(a, b, " ".join(n.split()))
+    return " ".join(n.split())
+
+
+def nucleo_lugar(n):
+    b = re.sub(r"\s+at\s+.*$", "", base(n))
+    while True:
+        m = re.search(r"\(([^)]*)\)\s*$", b)
+        if m and NO_LUGAR.match(m[1].strip()):
+            b = b[:m.start()].strip()
+        else:
+            break
+    lugar = ""
+    m = re.search(r"\(([^)]*)\)\s*$", b)
+    if m:
+        lugar, b = m[1].strip(), b[:m.start()].strip()
+    else:
+        ws = b.split()
+        for k in (3, 2, 1):
+            if len(ws) > k and " ".join(ws[-k:]) in LUGAR:
+                lugar, b = " ".join(ws[-k:]), " ".join(ws[:-k])
+                break
+    lugar = LUGAR.get(lugar, lugar)
+    cambio = True
+    while cambio:
+        cambio = False
+        for p in PREFIJOS:
+            if b.startswith(p + " "):
+                b, cambio = b[len(p) + 1:], True
+        for s in SUFIJOS:
+            if b.endswith(" " + s):
+                b, cambio = b[:-len(s) - 1], True
+    return b, lugar
+
+
+def leer_reglas():
+    reglas = collections.defaultdict(list)
+    for r in csv.DictReader(open(MANUAL / "futbol_clubes_nombres.csv", encoding="utf-8")):
+        reglas[(r["nucleo"], r["lugar"])].append((int(r["desde"] or 0), int(r["hasta"] or 9999), r["club"]))
+    return reglas
+
+
+def club_de(nombre, anio, reglas):
+    c = club_de_1(nombre, anio, reglas)
+    if c or "," not in nombre:
+        return c
+    ws = nombre.split(",")[0].split()
+    for k in range(len(ws) - 1, 0, -1):
+        c = club_de_1(" ".join(ws[:k]), anio, reglas)
+        if c:
+            return c
+    return None
+
+
+def club_de_1(nombre, anio, reglas):
+    nu, lu = nucleo_lugar(nombre)
+    for clave in ((nu, lu), (nu, "*")):
+        c = {club for d, h, club in reglas.get(clave, []) if d <= anio <= h}
+        if len(c) == 1:
+            return c.pop()
+        if len(c) > 1:
+            return None
+    return None
+
+
+# --- Las páginas -----------------------------------------------------------------------------------------------------------------------
+
+MARCA = r"~?(?:\d{1,2}|wp|lp|wo|lo|w|l|d)"
+PARTIDO = re.compile(r"^\s*(?P<a>[A-Za-zÀ-ÿ'\"][^\[\]]*?)\s+(?:\[\d+\])?(?P<ga>" + MARCA + r")\s*[:\-]\s*(?P<gb>" + MARCA + r")(?:\[\d+\])?\s+(?P<b>[A-Za-zÀ-ÿ'\"][^\[\]]*?)"
+                     r"(?:\s{2,}(?P<resto>[^\[]*?))?\s*(?:\[(?P<nota>.*?)\]?)?\s*$")
+# Abandonado y adjudicado con el resultado del momento entre las dos marcas: "Independiente  wp 1:1 lp Racing Club"
+PARTIDO_WP = re.compile(r"^\s*(?P<a>[A-Za-zÀ-ÿ'\"][^\[\]]*?)\s+(?P<ga>wp|lp)\s+(?P<sa>\d+)\s*[:\-]\s*(?P<sb>\d+)\s+(?P<gb>wp|lp)\s+"
+                        r"(?P<b>[A-Za-zÀ-ÿ'\"][^\[\]]*?)(?:\s{2,}(?P<resto>[^\[]*?))?\s*(?:\[(?P<nota>.*?)\]?)?\s*$")
+# Partidos sin resultado en la cancha: suspendido (abd), adjudicado (awd), anulado (ann) o no jugado (n/p), con su nota
+ESPECIAL = re.compile(r"^\s*(?P<a>[A-Za-zÀ-ÿ'\"][^\[\]]*?)\s+(?P<clase>abd|awd|ann|n/p|ppd)\s+(?P<b>[A-Za-zÀ-ÿ'\"][^\[\]]*?)"
+                      r"(?:\s{2,}(?P<resto>[^\[]*?))?\s*(?:\[(?P<nota>.*?)\]?)?\s*$")
+ADJ = re.compile(r"(?i)awarded\s+(?P<ga>wp|lp|\d+)\s*[:\-]\s*(?P<gb>wp|lp|\d+)")
+SUSP = re.compile(r"(?i)abandoned (?:at\s+)?(?P<ga>\d+)\s*[:\-]\s*(?P<gb>\d+)")
+SIGUE = re.compile(r"(?i)continued|resumed|replayed|see |completed|to be|rescheduled|remaining")
+CABEZA_FILA = re.compile(r"^\s*(?:(?P<pos>\d+)\s*\.?\s*)?(?P<club>[A-Za-zÀ-ÿ'\"][^\d|\[]*?)\s+(?P<nums>~?\d[\d\s:\-~]*)")
+
+
+def fila(ln):
+    """Una fila de tabla: club, PJ, G, E, P, GF y GC (o None). Entiende las tablas con columnas de local y visitante."""
+    m = CABEZA_FILA.match(ln)
+    if not m:
+        return None
+    n = [int(x) for x in re.findall(r"\d+", m["nums"])]
+    if len(n) < 7 or n[1] + n[2] + n[3] != n[0]:
+        return None
+    if len(n) >= 13 and n[4] + n[7] == n[1] and n[5] + n[8] == n[2] and n[6] + n[9] == n[3]:
+        gf, gc = n[10], n[11]
+    else:
+        gf, gc = n[4], n[5]
+    return {"club": m["club"].strip(), "g": n[0], "w": n[1], "d": n[2], "l": n[3], "gf": gf, "gc": gc}
+
+
+MESES = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+FECHA = re.compile(r"(?i)\b(?:(?P<m1>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(?P<d1>\d{1,2})\b|(?P<d2>\d{1,2})\s+(?P<m2>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)")
+VECINO = re.compile(r"(?i)^(round|fecha|first leg|second leg|playoff|replay|\[|group|zona|zone|grupo|phase|fase|quarter|semi|final\b|octavos|cuartos|table|tabla|no\.|#|-{3,}|note|nb\b|n\.b\.|champion|runner|teams|matchday)")
+# Frases de notas, no de encabezados
+NO_CABECERA = re.compile(r"(?i)won the|line-?ups|following|qualif|\bplayed\b|\bwere\b|\bwas\b")
+
+
+def leer_pagina(f, anio):
+    """Devuelve (título, partidos, tablas). Cada partido: dict con los dos nombres, los goles, el torneo, la fecha y la línea."""
+    copa = PAGINAS_COPA.get(f.name, "")
+    items, dentro, torneo, fecha, visto, seccion, comp = [], True, copa, "", False, copa, "copa_1936" if copa else "liga"
+    tablas, tabla = [], []
+    titulo = ""
+    todas = lineas(f)
+    for i, ln in enumerate(todas):
+        indice = INDICE in ln
+        ln = ln.replace(INDICE, "")
+        s = ln.strip()
+        if not s:
+            continue
+        if not titulo:
+            titulo = s
+        f_ = fila(ln)
+        if f_:
+            if dentro:
+                tabla.append((i, f_, torneo))
+            continue
+        if tabla:
+            tablas.append(tabla)
+            tabla = []
+        fm = FECHA.search(s) if (s.startswith("[") or re.match(r"(?i)(round|fecha|first leg|second leg|playoff|replay|matchday)", s)) else None
+        if fm:
+            mes = MESES[(fm["m1"] or fm["m2"]).lower()[:3]]
+            dia = int(fm["d1"] or fm["d2"])
+            fecha = (mes, dia)
+        m = PARTIDO_WP.match(ln)
+        if m:
+            visto = True
+            d = dict(m.groupdict(), linea=i, torneo=torneo, fecha=fecha, clase="wp", dentro=dentro, seccion=seccion,
+                     competencia=comp if dentro else "")
+            items.append(d)
+            continue
+        m = PARTIDO.match(ln)
+        if m:
+            visto = True
+            d = dict(m.groupdict(), linea=i, torneo=torneo, fecha=fecha, clase="", dentro=dentro, seccion=seccion, competencia=comp if dentro else "")
+            nota = d["nota"] or ""
+            if re.search(r"(?i)\bannulled\b", nota):
+                continue
+            a = ADJ.search(nota)
+            if a:
+                d.update(ga=a["ga"], gb=a["gb"], clase="awd")
+            items.append(d)
+            continue
+        m = ESPECIAL.match(ln)
+        if m:
+            visto = True
+            d = dict(m.groupdict(), linea=i, torneo=torneo, fecha=fecha, dentro=dentro, seccion=seccion, competencia=comp if dentro else "")
+            nota = " ".join(x for x in (d["resto"], d["nota"]) if x)
+            for sig in todas[i + 1:i + 5]:
+                sig = sig.replace(INDICE, "")
+                if PARTIDO.match(sig) or ESPECIAL.match(sig) or not sig.strip() or not sig[:1].isspace():
+                    break
+                nota += " " + sig.strip()
+            a, s_ = ADJ.search(nota), SUSP.search(nota)
+            if d["clase"] in ("ann", "ppd"):
+                continue
+            if a:
+                d.update(ga=a["ga"], gb=a["gb"], clase="awd")
+            elif d["clase"] == "abd" and s_ and not SIGUE.search(nota):
+                d.update(ga=s_["ga"], gb=s_["gb"])
+            else:
+                continue
+            items.append(d)
+            continue
+        if indice or VECINO.match(s) or NO_CABECERA.search(s) or len(s) > 120 or s.endswith(".") or PARECE_PARTIDO.search(s) or s[0].islower():
+            continue
+        if visto and FIN.search(s):
+            break
+        if copa:
+            continue
+        otra = next((c for r, c in OTRAS if r.search(s)), None)
+        if otra and (visto or i > 3):
+            dentro, torneo, seccion, comp = True, s[:100], s[:100], otra
+        elif EXCLUYE.search(s) and (visto or i > 3):
+            dentro, seccion = False, s[:100]
+        elif INCLUYE.search(s):
+            dentro, torneo, seccion, comp = True, s[:100], s[:100], "liga"
+        elif COPA.search(s) and (visto or i > 3):
+            dentro, seccion = False, s[:100]
+    if tabla:
+        tablas.append(tabla)
+    return titulo, items, tablas
+
+
+def marcador(ga, gb):
+    ga, gb = ga.strip("~"), gb.strip("~")
+    if ga.isdigit() and gb.isdigit():
+        return int(ga), int(gb), "jugado"
+    r = {("w", "l"): (1, 0), ("l", "w"): (0, 1), ("d", "d"): (0, 0), ("wp", "lp"): (1, 0), ("lp", "wp"): (0, 1), ("wo", "lo"): (1, 0),
+         ("lo", "wo"): (0, 1)}.get((ga, gb))
+    if r is None:
+        return None
+    return r[0], r[1], "adjudicado" if ga in ("wp", "lp", "wo", "lo") else "sin_goles"
+
+
+def con_cifras(ga, gb):
+    return ga.strip("~").isdigit() and gb.strip("~").isdigit()
+
+
+def temporada_de(titulo, anio):
+    m = re.search(r"(\d{4}/\d{2,4})", titulo)
+    return m[1] if m else str(anio)
+
+
+def partidos_de(cache, paginas, reglas, todos=False):
+    """Los partidos de las partes que entran (con todos=True, también los de las que no, marcados con _dentro)."""
+    partidos, sin_club, tablas_todas = [], collections.Counter(), []
+    for p in paginas:
+        anio = anio_de(p)
+        titulo, items, tablas = leer_pagina(cache / p, anio)
+        temporada = temporada_de(titulo, anio)
+        for x in items:
+            if not x["dentro"] and not todos:
+                continue
+            r = marcador(x["ga"], x["gb"])
+            if r is None:
+                continue
+            gl, gv, tipo = r
+            if x["clase"] == "wp":
+                gl, gv, tipo = int(x["sa"]), int(x["sb"]), "adjudicado"
+            elif x["clase"] == "awd":
+                tipo = "adjudicado"
+            elif x["clase"] == "abd":
+                tipo = "suspendido"
+            a, b = x["a"].strip(), x["b"].strip()
+            ca, cb = club_de(a, anio, reglas), club_de(b, anio, reglas)
+            if not ca or not cb:
+                for n, c in ((a, ca), (b, cb)):
+                    if not c and x["dentro"]:
+                        sin_club[(n, p)] += 1
+                continue
+            fecha = ""
+            if x["fecha"]:
+                mes, dia = x["fecha"]
+                y = anio - 1 if "/" in temporada and mes >= 7 else anio
+                fecha = f"{y:04d}-{mes:02d}-{dia:02d}"
+            res = "L" if gl > gv else "V" if gl < gv else "E"
+            if x["clase"] == "wp":
+                res = "L" if x["ga"] == "wp" else "V"
+            partidos.append({"temporada": temporada, "anio": anio, "torneo": x["torneo"], "fecha": fecha, "local": ca, "visitante": cb,
+                             "goles_local": gl if con_cifras(x["ga"], x["gb"]) or x["clase"] == "wp" else "",
+                             "goles_visitante": gv if con_cifras(x["ga"], x["gb"]) or x["clase"] == "wp" else "",
+                             "resultado": res, "tipo": tipo, "fuente": BASE + p, "_linea": x["linea"], "_pagina": p,
+                             "competencia": x["competencia"], "_dentro": x["dentro"], "_seccion": x["seccion"]})
+        for t in tablas:
+            tablas_todas.append((p, anio, t))
+    # Un partido suspendido que se terminó o se volvió a jugar aparece dos veces con el mismo local y el mismo visitante
+    # en el mismo torneo: vale la última (el resultado final), y la suspensión se descarta
+    ultimo = {}
+    for i, x in enumerate(partidos):
+        ultimo[(x["_pagina"], x["torneo"], x["local"], x["visitante"])] = i
+    partidos = [x for i, x in enumerate(partidos)
+                if x["tipo"] != "suspendido" or ultimo[(x["_pagina"], x["torneo"], x["local"], x["visitante"])] == i]
+    return partidos, sin_club, tablas_todas
+
+
+# --- Controles ------------------------------------------------------------------------------------------------------------------------
+
+def totales(partidos):
+    t = collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0])
+    for x in partidos:
+        for club, propio, ajeno, gana in ((x["local"], "goles_local", "goles_visitante", "L"), (x["visitante"], "goles_visitante", "goles_local", "V")):
+            r = t[club]
+            r[0] += 1
+            r[1 if x["resultado"] == gana else 2 if x["resultado"] == "E" else 3] += 1
+            if x["goles_local"] != "":
+                r[4] += int(x[propio]); r[5] += int(x[ajeno])
+    return t
+
+
+# Lo que cuenta la tabla histórica de la RSSSF: el campeonato y las partes de OTRAS que se compararon con ella
+COMPETENCIAS_HISTORICA = {"liga", "liguilla", "promocional", "promocion", "copa_liga", "copa_1936"}
+
+
+def control_historico(partidos, competencias=COMPETENCIAS_HISTORICA):
+    esperado = {r["club"]: [int(r[k]) for k in ("pj_2021", "g_2021", "e_2021", "p_2021", "gf_2021", "gc_2021")]
+                for r in csv.DictReader(open(MANUAL / "futbol_clubes.csv", encoding="utf-8")) if r["pj_2021"]}
+    calc = totales([x for x in partidos if x["anio"] <= 2021 and x["competencia"] in competencias])
+    difs = []
+    for c in sorted(set(esperado) | set(calc)):
+        e, k = esperado.get(c, [0] * 6), calc.get(c, [0] * 6)
+        if e != k:
+            difs.append((c, e, k))
+    return difs
+
+
+def control_tablas(partidos, tablas, reglas):
+    """Cada tabla de una página tiene que salir de un tramo seguido de sus partidos (los de sus equipos, también contra equipos de otra
+    zona): el tramo empieza en un partido y lleva tantas apariciones de esos equipos como partidos jugados suma la tabla."""
+    por_pagina = collections.defaultdict(list)
+    for x in partidos:
+        por_pagina[x["_pagina"]].append(x)
+    for v in por_pagina.values():
+        v.sort(key=lambda x: x["_linea"])
+    bien, mal = 0, []
+    for p, anio, t in tablas:
+        equipos = [club_de(f["club"].strip(), anio, reglas) for _, f, _ in t]
+        if None in equipos or len(set(equipos)) != len(equipos):
+            mal.append((p, t[0][0], "nombres", [f["club"].strip() for (_, f, _), e in zip(t, equipos) if e is None]))
+            continue
+        idx = {e: k for k, e in enumerate(equipos)}
+        objetivo = [[f[k] for k in ("g", "w", "d", "l", "gf", "gc")] for _, f, _ in t]
+        total = sum(o[0] for o in objetivo)
+        ps = [x for x in por_pagina[p] if x["local"] in idx or x["visitante"] in idx]
+        acum = [[0] * 6 for _ in equipos]
+        pref, apar = [[r[:] for r in acum]], [0]
+        for x in ps:
+            for club, propio, ajeno, gana in ((x["local"], "goles_local", "goles_visitante", "L"),
+                                              (x["visitante"], "goles_visitante", "goles_local", "V")):
+                if club not in idx:
+                    continue
+                r = acum[idx[club]]
+                r[0] += 1
+                r[1 if x["resultado"] == gana else 2 if x["resultado"] == "E" else 3] += 1
+                if x["goles_local"] != "":
+                    r[4] += int(x[propio]); r[5] += int(x[ajeno])
+            pref.append([r[:] for r in acum])
+            apar.append(apar[-1] + (x["local"] in idx) + (x["visitante"] in idx))
+        mejor = None
+        for s in range(len(ps)):
+            e = bisect.bisect_left(apar, apar[s] + total)
+            if e >= len(apar) or apar[e] != apar[s] + total:
+                continue
+            difs = sum(1 for k in range(len(equipos)) if [pref[e][k][c] - pref[s][k][c] for c in range(6)] != objetivo[k])
+            if mejor is None or difs < mejor[0]:
+                mejor = (difs, s, e)
+            if difs == 0:
+                break
+        if mejor and mejor[0] == 0:
+            bien += 1
+        else:
+            detalle = []
+            if mejor:
+                _, s, e = mejor
+                for k, eq in enumerate(equipos):
+                    c = [pref[e][k][j] - pref[s][k][j] for j in range(6)]
+                    if c != objetivo[k]:
+                        detalle.append((eq, objetivo[k], c))
+            mal.append((p, t[0][0], "no da", len(ps), total, detalle[:4]))
+    return bien, mal
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cache", required=True, type=Path)
+    ap.add_argument("--informe", action="store_true")
+    a = ap.parse_args()
+    paginas = bajar(a.cache)
+    reglas = leer_reglas()
+    partidos, sin_club, tablas = partidos_de(a.cache, paginas, reglas)
+    print(f"{len(partidos)} partidos de {len(paginas)} páginas")
+    nombres = collections.Counter()
+    for (n, p), c in sin_club.items():
+        nombres[n] += c
+    print(f"nombres sin club: {len(nombres)} ({sum(nombres.values())} apariciones)")
+    for n, c in nombres.most_common(40 if a.informe else 15):
+        ps = sorted({p for (m, p) in sin_club if m == n})
+        print(f"   {c:4}  {n}  [{nucleo_lugar(n)}]  {' '.join(ps[:4])}")
+    difs = control_historico(partidos)
+    print(f"tabla histórica hasta 2021: {len(difs)} clubes con diferencias")
+    for c, e, k in difs[:60 if a.informe else 20]:
+        print(f"   {c:40} esperado {e}  calculado {k}  dif PJ {k[0] - e[0]}")
+    bien, mal = control_tablas(partidos, tablas, reglas)
+    print(f"tablas de las páginas: {bien} reproducidas, {len(mal)} no")
+    for x in mal[:80 if a.informe else 20]:
+        print("   ", x)
+    if a.informe:
+        return
+    with open(SALIDA, "w", encoding="utf-8", newline="\n") as o:
+        w = csv.DictWriter(o, fieldnames=CAMPOS, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        w.writerows(partidos)
+
+
+if __name__ == "__main__":
+    main()
