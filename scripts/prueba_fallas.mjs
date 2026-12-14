@@ -311,6 +311,8 @@ const HC_VER = `JSON.stringify({t: document.getElementById("hc-tablero").textCon
 const hcEsperar = async listo => { let r; for (let i = 0; i < 40; i++) { r = JSON.parse(await p.eval(HC_VER)); if (listo(r)) break; await espera(250); } return r; };
 const hcBajar = async () => { for (const id of ["f-titulos-clubes", "f-historial-clubes", "f-historial-clasicos"]) {
   await p.eval(`document.getElementById("${id}").scrollIntoView()`); await espera(1500); } };
+// sin nada de los casos anteriores, en la pantalla de la computadora
+CAMBIOS = []; CORTAR = []; await p.tamano(1440, 900);
 FALLAR = ["historial/indice.json"];
 // cada caso con su propia dirección: la misma con otro "#" no vuelve a cargar la página
 await p.ir(BASE + "deportes.html?caso=indice#g-clubes", 1500); await hcBajar();
