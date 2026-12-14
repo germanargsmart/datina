@@ -205,7 +205,11 @@ NOMBRE_EN_PAGINA = {("arg13.html", "CA Estudiantes"): "Estudiantes de La Plata",
                     ("arg98.html", "Rosario"): "Rosario Central",
                     # Desde 2026 juega en Primera la Asociación Atlética Estudiantes, de Río Cuarto: la página la llama "AA Estudiantes",
                     # sin el lugar, y desde 1931 un "Estudiantes" solo es el de La Plata (los dos sumados daban 33 partidos en un Apertura de 16)
-                    ("arg2026.html", "AA Estudiantes"): "Estudiantes de Río Cuarto"}
+                    ("arg2026.html", "AA Estudiantes"): "Estudiantes de Río Cuarto",
+                    ("arg2026.html", "Asociación Atlética Estudiantes"): "Estudiantes de Río Cuarto"}
+# Lo que no se arregla acá: la página de la temporada en curso se completa de a poco (en la de 2026 faltan seis partidos de la fecha 7
+# del Clausura, y por eso no dan sus tablas), y el desempate River 5-3 Boca del 11 de febrero de 1939 por el primer puesto de la primera
+# rueda de 1937 queda en la liga de 1937, porque la tabla histórica de la AFA lo cuenta (sin él, Boca queda un partido más lejos)
 
 
 def club_de(nombre, anio, reglas, pagina=""):
@@ -651,7 +655,7 @@ COMPETENCIAS_HISTORICA = {"liga", "liguilla", "promocional", "promocion", "copa_
 #  - semana_mal: partidos cuya fecha no cae en el día de la semana que dice la página ("[Mar 16, Mon]"), de unos 21.000 que lo dicen.
 #    Son erratas del día de las páginas (en 1915, "[May 23, Thu]", que fue domingo, y en 1949, "[Aug 17, Sun]", que fue miércoles):
 #    con el año mal puesto serían muchos más (con la regla de antes del 14 de diciembre de 2026, 2.068)
-BASE_CONTROLES = {"tablas_que_dan": 411, "historica_dif": 2022, "semana_mal": 35}
+BASE_CONTROLES = {"tablas_que_dan": 412, "historica_dif": 2022, "semana_mal": 35}
 
 
 def control_historico(partidos, competencias=COMPETENCIAS_HISTORICA):
