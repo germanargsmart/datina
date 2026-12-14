@@ -134,7 +134,7 @@ textosParte({
     `se dieron por ganados a uno de los dos en el escritorio (${n0(dpt.hc_tipos.adjudicado)}) cuentan con ese resultado, con los goles que se ` +
     `hicieron en la cancha, y los suspendidos (${n0(dpt.hc_tipos.suspendido)}), como quedaron. La fusión de Atlanta y Argentinos Juniors de ` +
     `1934 cuenta para Argentinos Juniors. ${n0(dpt.hc_sin_fecha)} partidos no tienen fecha en la fuente y van en el orden de su temporada. Los ` +
-    `partidos salen de las páginas de cada temporada de la RSSSF, transcriptas una por una, y se comparan con las tablas de posiciones de ` +
+    `partidos salen de las páginas de cada temporada de la RSSSF, transcriptas una por una (los más recientes que la RSSSF todavía no sumó no están), y se comparan con las tablas de posiciones de ` +
     `esas páginas y con la tabla histórica de la RSSSF: las diferencias, casi todas de la era amateur, vienen de partidos que faltan en la fuente o que figuran con otro resultado. Al ` +
     `pasar el mouse o deslizar el dedo sobre la línea se ve cada partido. La tabla tiene los partidos de los dos clubes que se ven.`,
   "hc-series-nota": `Los clásicos son diez rivalidades de clubes de una misma ciudad o de barrios vecinos, y las series más jugadas, las ` +

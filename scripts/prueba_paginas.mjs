@@ -234,6 +234,45 @@ const partidos = await p.eval(`document.querySelectorAll('.grafico[data-g="temp-
 if (partidos < 2) problemas.push(`deportes.html, los últimos partidos: ${partidos} filas (un día y al menos un partido)`);
 p.errores.forEach(e => problemas.push(`deportes.html, el último torneo y los últimos partidos: ${e}`));
 
+// el historial entre clubes (14 de diciembre de 2026, en el capítulo Los clubes de Deportes): el tablero con Boca Juniors y River Plate (las
+// cinco cifras, la línea y los últimos partidos), elegir otro club, darlos vuelta, "Ver tabla" con todos sus partidos, las dos listas con
+// sus escudos y tocar una fila, que lleva ese par al tablero
+await p.ir(B + "deportes.html#g-clubes", 1500);
+await antVer("f-historial-clubes"); await espera(1500);
+const HC_VER = `({kpis: document.querySelectorAll("#hc-tablero .rt-kpi").length, ult: document.querySelectorAll("#hc-tablero .hc-ultimos li").length,
+  linea: !!document.querySelector("#hc-tablero svg path.hc-linea"), a: document.getElementById("hc-nom-a").textContent,
+  b: document.getElementById("hc-nom-b").textContent, va: document.getElementById("hc-a").value, vb: document.getElementById("hc-b").value,
+  pj: +(document.querySelector("#hc-tablero .rt-kpi .rt-k-cifra")?.textContent || "0").replace(/\./g, ""),
+  texto: document.querySelector('[data-t="hc-duelo"]').textContent})`;
+let hc = await p.eval(HC_VER);
+if (hc.kpis !== 5 || hc.ult !== 7 || !hc.linea || hc.a !== "Boca Juniors" || hc.b !== "River Plate" || !hc.texto.startsWith("Desde"))
+  problemas.push(`deportes.html, el historial entre clubes al abrir: ${JSON.stringify(hc)}`);
+await p.eval(`(() => { const s = document.getElementById("hc-b"); s.value = "racing-club"; s.dispatchEvent(new Event("change")); })()`); await espera(1500);
+hc = await p.eval(HC_VER);
+if (hc.b !== "Racing Club" || hc.vb !== "racing-club" || !hc.texto.includes("Racing Club") || hc.kpis !== 5)
+  problemas.push(`deportes.html, el historial con Racing Club elegido: ${JSON.stringify(hc)}`);
+await p.eval(`document.getElementById("hc-cambiar").click()`); await espera(1500);
+hc = await p.eval(HC_VER);
+if (hc.a !== "Racing Club" || hc.b !== "Boca Juniors" || hc.va !== "racing-club" || hc.vb !== "boca-juniors")
+  problemas.push(`deportes.html, el historial después de darlo vuelta: ${JSON.stringify(hc)}`);
+const hcTabla = await p.eval(`(async () => { document.querySelector("#f-historial-clubes .ver-tabla").click(); await new Promise(r => setTimeout(r, 1000));
+  return document.querySelectorAll("#f-historial-clubes .tabla-datos tbody tr").length; })()`);
+if (!hc.pj || hcTabla !== hc.pj) problemas.push(`deportes.html, "Ver tabla" del historial: ${hcTabla} filas, en lugar de los ${hc.pj} partidos`);
+await antVer("f-historial-clasicos");
+const HC_LISTA = `({filas: document.querySelectorAll('.grafico[data-g="hc-series"] g.hc-fila').length,
+  escudos: document.querySelectorAll('.grafico[data-g="hc-series"] image').length})`;
+const hcCl = await p.eval(HC_LISTA);
+if (hcCl.filas !== 10 || hcCl.escudos < 18) problemas.push(`deportes.html, los clásicos: ${hcCl.filas} filas (diez) y ${hcCl.escudos} escudos`);
+await p.eval(`document.querySelector('.conmutador[data-g="hc-series"] button[data-m="series"]').click()`); await espera(800);
+const hcSe = await p.eval(HC_LISTA);
+if (hcSe.filas !== 15) problemas.push(`deportes.html, las series más jugadas: ${hcSe.filas} filas (quince)`);
+await p.eval(`document.querySelector('.grafico[data-g="hc-series"] g.hc-fila:nth-of-type(3) rect[fill="transparent"]').dispatchEvent(new MouseEvent("click", {bubbles: true}))`);
+await espera(2000);
+hc = await p.eval(HC_VER);
+const hcPar = await p.eval(`[...document.querySelectorAll('.grafico[data-g="hc-series"] g.hc-fila:nth-of-type(3) .etq-fuerte')].map(t => t.textContent)`);
+if (hcPar.length !== 2 || hc.a !== hcPar[0] || hc.b !== hcPar[1]) problemas.push(`deportes.html, tocar la tercera serie lleva ${hcPar.join(" y ")} al tablero: ${hc.a} y ${hc.b}`);
+p.errores.forEach(e => problemas.push(`deportes.html, el historial entre clubes: ${e}`));
+
 // la dirección con la vista de cada ficha (plan de mejora, F1, 28 de octubre de 2026): "Copiar enlace" suma la vista elegida
 // (?vista=desempleo:serie) y abrir esa dirección la vuelve a elegir
 await p.ir(B + "trabajo.html", 1000);

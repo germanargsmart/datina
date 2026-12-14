@@ -314,6 +314,21 @@ with tempfile.TemporaryDirectory() as d:
             f"página: el clásico Independiente-Racing, con sus tres partidos (los tres de Independiente: paridad 1): {ind['clasicos']}")
     control(ind["series"] == [] and ind["hasta"] == "2001-07-03",
             f"página: sin series de cien partidos, y la fecha del último partido con fecha: {ind['hasta']}")
+    # el historial de dos clubes (duelo, lo mismo que calcula la página), los partidos sin fecha y la tabla de los pares
+    i2, pc2 = S.calcular(S.leer(salida))
+    d = S.duelo(i2, pc2, "Racing Club", "Independiente")
+    primero = min(int(f["anio"]) for f in filas if {f["local"], f["visitante"]} == {"Racing Club", "Independiente"})
+    control((d["pj"], d["ga"], d["e"], d["gb"], d["adelante"], d["adelante_desde"], d["max_a"][0], d["max_b"][0], d["desde"])
+            == (3, 0, 0, 3, "Independiente", primero, 0, 3, primero),
+            f"historial: Racing-Independiente desde Racing, con Independiente adelante desde el primer partido: {d}")
+    juguete = [{"anio": "2026", "fecha": "2026-12-01", "fuente": "p", "n": 0}, {"anio": "2026", "fecha": "", "fuente": "p", "n": 1},
+               {"anio": "2026", "fecha": "2026-11-01", "fuente": "p", "n": 2}, {"anio": "2025", "fecha": "", "fuente": "q", "n": 3}]
+    control([x["n"] for x in S.ordenados(juguete)] == [3, 2, 0, 1],
+            "historial: un partido sin fecha va después del último con fecha que lo precede en su página, y uno sin ninguno, al comienzo de su año")
+    pares = S.series_todas(filas)
+    ir = [x for x in pares if (x["club_a"], x["club_b"]) == ("Independiente", "Racing Club")]
+    control(sum(x["partidos"] for x in pares) == 16 and len(ir) == 1 and (ir[0]["partidos"], ir[0]["ganados_a"], ir[0]["ganados_b"]) == (3, 3, 0),
+            f"tabla de los pares: cada partido una vez, y el primero de cada par por orden alfabético: {ir}")
 
 H.SALIDA = H.MANUAL / "futbol_partidos_historia.csv"
 esperado = {("Estudiantes", 1925): "Estudiantes de Buenos Aires", ("Estudiantes", 1935): "Estudiantes de La Plata",
