@@ -271,6 +271,12 @@ for (const pid of PAGS) {
   }
   for (const l of [...lugares]) if (l.startsWith("Gran ")) lugares.add("Greater " + l.slice(5));
   PROPIOS.forEach(l => lugares.add(l));
+  // los clubes de fútbol (Deportes, 14 de diciembre de 2026): sus nombres quedan como están (regla 6 de INGLES.md), y las cifras destacadas
+  // de la temporada y de los títulos los nombran en Datos destacados y en la portada ("Unión de Santa Fe", "Gimnasia y Esgrima La Plata")
+  for (const n of ["futbol_temporada_tabla", "futbol_titulos_clubes"]) {
+    const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8")), i = cab.indexOf("club");
+    filas.forEach(f => f[i] && lugares.add(f[i].normalize("NFC")));
+  }
   // los nombres propios que quedan como están ("tal_cual" de textos.json: personas, partidos, bloques y lugares de nacimiento de Instituciones
   // políticas), de las tablas de la página, y los candidatos, las fuerzas y las listas de las elecciones presidenciales del resumen
   // (solo los de las fichas de esta página, como los usa ingles.py: "id" y "fuente" son nombres propios en Naturaleza y códigos en otras)

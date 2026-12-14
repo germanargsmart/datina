@@ -262,6 +262,23 @@ EN.anotar("CLAVE", () => {
     "f-titulos-decadas": [pct(R.deportes.tit_cinco_pct), `of the ${n0(R.deportes.tit_total)} Argentine first-division titles from ` +
       `${R.deportes.tit_ini} through ${R.deportes.tit_ult} went to the five soccer clubs with the most titles: ${EN.lista(R.deportes.tit_cinco)}`,
       `of all titles, won by the five clubs that won the most`],
+    "f-temporada-tabla": (() => {
+      // la temporada de la Liga Profesional (13 de diciembre de 2026): "group stages" para la fase regular, y "each" con un empate, para que
+      // no se lea como una suma (como f-olimpicos-medallistas)
+      const d = R.deportes, varios = d.lpf_lider.length > 1, solo = d.lpf_lider_pts > d.lpf_seg_pts, fin = d.lpf_regular_jugados === d.lpf_regular_total;
+      return [n0(d.lpf_lider_pts), `points earned by ${varios ? "each of " : ""}${EN.lista(d.lpf_lider)} in the group stages of the ` +
+        `${d.lpf_anio} Argentine first-division season${fin ? "" : ` through ${EN.per(d.lpf_hasta)}`}, ` +
+        (solo ? "more than any other soccer club" : `the same as ${EN.lista(d.lpf_seg)}, which ${d.lpf_seg.length > 1 ? "rank" : "ranks"} lower on ` +
+          `goal difference or goals scored`),
+        `points${varios ? " each" : ""} for ${EN.lista(d.lpf_lider)}, ${solo ? "the most of any club" : "first on the tiebreaker"}`];
+    })(),
+    "f-temporada-goleadores": (() => {
+      const d = R.deportes, varios = d.lpf_goleador.length > 1, fin = !!d.lpf_campeones.Clausura;
+      const quienes = EN.lista(d.lpf_goleador.map((j, i) => `${j} (${EN.lista(d.lpf_goleador_clubes[i])})`));
+      return [n0(d.lpf_goleador_n), `goals scored by ${varios ? "each of " : ""}${quienes} in the ${d.lpf_anio} Argentine first-division ` +
+        `soccer season${fin ? "" : ` through ${EN.per(d.lpf_hasta)}`}, more than any other player`,
+        `goals${varios ? " each" : ""} by ${quienes}, the top scorer${varios ? "s" : ""}`];
+    })(),
     // Turismo (etapa 2)
     "f-receptivo": [n1(R.turismo.turistas / 1e6), `million nonresident tourists arrived in Argentina in ${R.turismo.anio}`,
       `million in ${R.turismo.anio}, through all border crossings`],

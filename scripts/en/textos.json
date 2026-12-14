@@ -1407,6 +1407,8 @@
     "CLAVE.f-titulos-clubes",
     "CLAVE.f-titulos-historia",
     "CLAVE.f-titulos-decadas",
+    "CLAVE.f-temporada-tabla",
+    "CLAVE.f-temporada-goleadores",
     "CLAVE.f-receptivo",
     "CLAVE.f-hoteles",
     "CLAVE.f-eti",
@@ -1834,6 +1836,10 @@
     "¿Qué club tuvo más títulos en cada época?": "Which soccer club had the most Argentine first-division titles in each era?",
     "¿Cuántos títulos de cada década fueron para los cinco clubes más ganadores?": "How many Argentine first-division titles in each decade went to the five clubs that have won the most?",
     "Los clubes": "Soccer clubs",
+    "La temporada": "First-division season",
+    "¿Qué equipos sumaron más puntos en la temporada?": "Which soccer clubs have earned the most points in the Argentine first-division season?",
+    "¿Cómo sumaron puntos los primeros de la tabla?": "How did the soccer clubs at the top of the Argentine first-division standings earn their points, match by match?",
+    "¿Quiénes hicieron más goles en la temporada?": "Who has scored the most goals in the Argentine first-division soccer season?",
     "Tu provincia": "Your province",
     "Ordenar las 24": "Rank the 24 jurisdictions",
     "Departamentos": "Departments (counties)",
@@ -5001,7 +5007,8 @@
     "a_mano": "Updated by hand when the source publishes new data.",
     "juegos": "Updated after each Olympic Games.",
     "mundial": "Updated after each World Cup.",
-    "torneo": "Updated after each Argentine first-division tournament."
+    "torneo": "Updated after each Argentine first-division tournament.",
+    "fecha": "Updated on the 5th, 15th and 23rd of each month during Argentine first-division tournaments."
   },
   "fichas": {
     "f-empleo": {

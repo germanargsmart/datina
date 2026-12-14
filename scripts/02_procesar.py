@@ -9861,6 +9861,59 @@ tit_rec_desde = tit_ult // 10 * 10 - 10
 tit_rec = futbol_titulos[futbol_titulos.anio >= tit_rec_desde]
 tit_por_torneo = futbol_titulos.groupby("torneo").anio
 
+# La temporada de la Liga Profesional (Deportes, cuarto PR, 13 de diciembre de 2026): los partidos y los goles de la temporada en curso, de la
+# API de ESPN (scripts/futbol_lpf.py, que 01 baja y controla: los goles suman cada resultado y la tabla da la de ESPN). La temporada es la más
+# reciente con algún partido jugado de la fase regular: entre una que terminó y la próxima, sigue la que terminó. La tabla es la de la fase
+# regular del Apertura y del Clausura sumados, como la tabla anual de la AFA (que desde 2025 da un título: futbol_titulos.csv). La tabla, la
+# evolución y los goleadores salen de las mismas funciones que controla la captura
+import futbol_lpf as LPF
+lpf_todos = LPF.leer_csv(RAIZ / "datos" / "crudo" / LPF.ARCHIVO_PARTIDOS)
+lpf_goles_todos = LPF.leer_csv(RAIZ / "datos" / "crudo" / LPF.ARCHIVO_GOLES)
+lpf_anio = LPF.temporada_actual(lpf_todos)
+assert lpf_anio, "futbol_lpf_partidos.csv no tiene ningún partido jugado de la fase regular"
+lpf_p = [p for p in lpf_todos if int(p["temporada"]) == lpf_anio]
+lpf_jug = [p for p in lpf_p if p["jugado"] == "sí"]
+lpf_t = LPF.tabla(lpf_todos, lpf_anio)
+lpf_tt = {t: LPF.tabla(lpf_todos, lpf_anio, t) for t in ("Apertura", "Clausura")}
+futbol_temporada_tabla = pd.DataFrame([{
+    "puesto": q, "club": c, "puntos": lpf_t[c]["puntos"],
+    "puntos_apertura": lpf_tt["Apertura"].get(c, {}).get("puntos", 0), "puntos_clausura": lpf_tt["Clausura"].get(c, {}).get("puntos", 0),
+    "jugados": lpf_t[c]["pj"], "ganados": lpf_t[c]["g"], "empatados": lpf_t[c]["e"], "perdidos": lpf_t[c]["p"],
+    "goles_favor": lpf_t[c]["gf"], "goles_contra": lpf_t[c]["gc"], "diferencia": lpf_t[c]["gf"] - lpf_t[c]["gc"]} for q, c in LPF.posiciones(lpf_t)])
+futbol_temporada_evolucion = pd.DataFrame([{"club": c, "partido": i + 1, "puntos": v}
+                                           for c, serie in LPF.evolucion(lpf_todos, lpf_anio).items() for i, v in enumerate(serie)])
+# un jugador que cambió de club en la temporada va en una fila, con sus clubes en el orden en que hizo goles con cada uno ("Talleres de
+# Córdoba · Vélez Sarsfield"), como los goleadores de cada Mundial
+futbol_temporada_goleadores = pd.DataFrame([{"jugador": j["jugador"], "club": " · ".join(j["clubes"]), "goles": j["goles"],
+                                             "de_jugada": j["goles"] - j["de_penal"], "de_penal": j["de_penal"]}
+                                            for j in LPF.goleadores(lpf_goles_todos, lpf_anio).values()])
+futbol_temporada_goleadores = futbol_temporada_goleadores.sort_values(["goles", "de_jugada", "jugador"], ascending=[False, False, True]).reset_index(drop=True)
+futbol_temporada_partidos = pd.DataFrame(lpf_jug)[["fecha", "torneo", "fase", "zona", "local", "goles_local", "goles_visitante", "visitante",
+                                                    "penales_local", "penales_visitante", "pasa"]]
+futbol_temporada_partidos["fase"] = futbol_temporada_partidos.fase.map(
+    {"regular": "fase regular", "octavos": "octavos de final", "cuartos": "cuartos de final", "semifinal": "semifinal", "final": "final"})
+# lo que dicen los textos: quién lleva más puntos (o los que empatan), el siguiente, los campeones de cada torneo de la temporada y el goleador
+lpf_lider = futbol_temporada_tabla[futbol_temporada_tabla.puesto == 1]
+lpf_seg = futbol_temporada_tabla[futbol_temporada_tabla.puesto == futbol_temporada_tabla.puesto[futbol_temporada_tabla.puesto > 1].min()]
+lpf_campeones = {p["torneo"]: p["pasa"] for p in lpf_jug if p["fase"] == "final"}
+lpf_gol = futbol_temporada_goleadores[futbol_temporada_goleadores.goles == futbol_temporada_goleadores.goles.max()]
+lpf_ult = max(p["fecha"] for p in lpf_jug)
+lpf_reg = [p for p in lpf_p if p["fase"] == "regular"]
+# desde qué partido el primero tiene más puntos que cualquier otro equipo después de la misma cantidad de partidos (solo o empatado), sin
+# volver a quedar atrás: se compara a cada equipo con los que jugaron al menos esos partidos
+lpf_ev = LPF.evolucion(lpf_todos, lpf_anio)
+
+
+def _lpf_punta(club):
+    serie, desde = lpf_ev.get(club, []), None
+    for k in range(len(serie), 0, -1):
+        if serie[k - 1] < max(s[k - 1] for s in lpf_ev.values() if len(s) >= k):
+            break
+        desde = k
+    return desde
+
+
+
 
 tablas = {
     "energia_hogares": anual[["anio", "total", "residencial", "resto", "pct_residencial",
@@ -9994,6 +10047,8 @@ tablas = {
     "futbol_titulos": futbol_titulos,
     "futbol_titulos_clubes": futbol_titulos_clubes,
     "futbol_titulos_decadas": futbol_titulos_decadas,
+    "futbol_temporada_tabla": futbol_temporada_tabla, "futbol_temporada_evolucion": futbol_temporada_evolucion,
+    "futbol_temporada_goleadores": futbol_temporada_goleadores, "futbol_temporada_partidos": futbol_temporada_partidos,
     "transito_provincias": transito_provincias,
     "transito_pais": transito_pais,
     "madres_adolescentes_nse": nse_ado,
@@ -10357,6 +10412,20 @@ resumen = {
         "tit_ant": tit_ant["club"], "tit_ant_desde": int(tit_ant["desde"]), "tit_ant_hasta": int(tit_ant["hasta"]), "tit_entre": tit_entre,
         "tit_anual_ini": int(tit_por_torneo.min()["Campeón de Liga (tabla anual)"]),
         "tit_ult_torneo": futbol_titulos.torneo.iloc[-1], "tit_ult_campeon": futbol_titulos.campeon.iloc[-1],
+        # la temporada de la Liga Profesional (ESPN)
+        "lpf_anio": int(lpf_anio), "lpf_hasta": f"{int(lpf_ult[8:])} de {MES[int(lpf_ult[5:7]) - 1]} de {lpf_ult[:4]}",
+        "lpf_jugados": len(lpf_jug), "lpf_clubes": int(len(futbol_temporada_tabla)),
+        "lpf_regular_jugados": sum(p["jugado"] == "sí" for p in lpf_reg), "lpf_regular_total": len(lpf_reg),
+        "lpf_torneos": [t for t in ("Apertura", "Clausura") if any(p["torneo"] == t for p in lpf_jug)],
+        "lpf_lider": list(lpf_lider.club), "lpf_lider_pts": int(lpf_lider.puntos.iloc[0]), "lpf_lider_pj": int(lpf_lider.jugados.iloc[0]),
+        "lpf_seg": list(lpf_seg.club), "lpf_seg_pts": int(lpf_seg.puntos.iloc[0]),
+        "lpf_punta_desde": _lpf_punta(lpf_lider.club.iloc[0]),
+        "lpf_campeones": lpf_campeones,
+        "lpf_goleador": list(lpf_gol.jugador), "lpf_goleador_clubes": [c.split(" · ") for c in lpf_gol.club],
+        "lpf_goleador_n": int(lpf_gol.goles.iloc[0]),
+        "lpf_goles": int(sum(int(p["goles_local"]) + int(p["goles_visitante"]) for p in lpf_jug)),
+        "lpf_goles_pp": r1(sum(int(p["goles_local"]) + int(p["goles_visitante"]) for p in lpf_jug) / len(lpf_jug)),
+        "lpf_goleadores": int(len(futbol_temporada_goleadores)),
     },
     "turismo": {
         "anio": int(receptivo.anio.max()), "turistas": int(receptivo.turistas.iloc[-1]), "anio_ini": int(receptivo.anio.min()),
