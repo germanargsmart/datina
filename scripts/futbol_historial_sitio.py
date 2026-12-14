@@ -53,6 +53,57 @@ def leer(origen=ORIGEN):
     return filas
 
 
+def ordenados(filas):
+    """Los partidos por año y fecha. Uno sin fecha (las semifinales del Clausura 2026 en la página de la RSSSF) va donde lo pone la página:
+    después del último partido con fecha que lo precede en la misma página, no al comienzo del año"""
+    ultima, clave = {}, []
+    for i, x in enumerate(filas):
+        if x["fecha"]:
+            ultima[x["fuente"]] = x["fecha"]
+        clave.append((int(x["anio"]), x["fecha"] or ultima.get(x["fuente"], ""), i))
+    return [filas[k[2]] for k in sorted(clave)]
+
+
+def series_todas(filas):
+    """Cada par de clubes que se enfrentó en Primera, con lo que ganó cada uno, los empates y los goles (los de la cancha: un adjudicado
+    sin jugar no tiene), para la tabla que se descarga. El primero de cada par, por orden alfabético"""
+    pares = {}
+    for x in filas:
+        a, b = sorted((x["local"], x["visitante"]))
+        p = pares.setdefault((a, b), {"club_a": a, "club_b": b, "partidos": 0, "ganados_a": 0, "empatados": 0, "ganados_b": 0,
+                                      "goles_a": 0, "goles_b": 0, "desde": 9999, "hasta": 0})
+        p["partidos"] += 1
+        p["desde"], p["hasta"] = min(p["desde"], int(x["anio"])), max(p["hasta"], int(x["anio"]))
+        ganador = x["local"] if x["resultado"] == "L" else x["visitante"] if x["resultado"] == "V" else None
+        p["ganados_a" if ganador == a else "ganados_b" if ganador == b else "empatados"] += 1
+        if x["goles_local"] != "":
+            ga, gb = (int(x["goles_local"]), int(x["goles_visitante"])) if x["local"] == a else (int(x["goles_visitante"]), int(x["goles_local"]))
+            p["goles_a"] += ga
+            p["goles_b"] += gb
+    return sorted(pares.values(), key=lambda p: (-p["partidos"], p["club_a"], p["club_b"]))
+
+
+def duelo(indice, por_club, a, b):
+    """Lo que dice la ficha de un par de clubes, desde el archivo del primero, como lo calcula la página (scripts/partes/deportes.js):
+    los partidos, lo que ganó cada uno, los goles, quién va adelante y desde qué año, y la mayor ventaja de cada uno (los ganados por a
+    menos los ganados por b, sumados partido a partido)"""
+    nombres = [c["nombre"] for c in indice["clubes"]]
+    arch = {c["nombre"]: c["archivo"] for c in indice["clubes"]}
+    filas = [r for r in por_club[arch[a]] if r[2] == nombres.index(b)]
+    s, saldo = 0, []
+    for r in filas:
+        s += 1 if r[6] == "G" else -1 if r[6] == "P" else 0
+        saldo.append(s)
+    signo = (s > 0) - (s < 0)
+    desde_i = max((i for i, v in enumerate(saldo) if v * signo <= 0), default=-1) + 1 if signo else None
+    i_max, i_min = max(range(len(saldo)), key=lambda i: (saldo[i], -i)), min(range(len(saldo)), key=lambda i: (saldo[i], i))
+    return {"a": a, "b": b, "pj": len(filas), "ga": sum(r[6] == "G" for r in filas), "e": sum(r[6] == "E" for r in filas),
+            "gb": sum(r[6] == "P" for r in filas), "fa": sum(r[4] or 0 for r in filas), "fb": sum(r[5] or 0 for r in filas),
+            "desde": filas[0][0], "hasta": filas[-1][0], "adelante": a if signo > 0 else b if signo < 0 else None,
+            "adelante_desde": filas[desde_i][0] if signo else None,
+            "max_a": [max(saldo[i_max], 0), filas[i_max][0]], "max_b": [max(-saldo[i_min], 0), filas[i_min][0]]}
+
+
 def calcular(filas):
     clubes = sorted({x["local"] for x in filas} | {x["visitante"] for x in filas})
     archivos = {c: archivo_de(c) for c in clubes}
@@ -60,7 +111,7 @@ def calcular(filas):
     idx = {c: i for i, c in enumerate(clubes)}
     por_club = collections.defaultdict(list)
     pares = collections.defaultdict(lambda: {"pj": 0, "ga": 0, "e": 0, "gb": 0, "desde": 9999})
-    for x in sorted(filas, key=lambda x: (int(x["anio"]), x["fecha"], x["fuente"])):
+    for x in ordenados(filas):
         anio, dia = int(x["anio"]), x["fecha"]
         gl = int(x["goles_local"]) if x["goles_local"] != "" else None
         gv = int(x["goles_visitante"]) if x["goles_visitante"] != "" else None
