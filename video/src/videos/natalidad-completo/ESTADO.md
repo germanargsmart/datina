@@ -144,7 +144,8 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
 
 - Exportado de nuevo con la campanita a `natalidad-completo-v3.mp4` (la versión con la marimba, `-v2`, queda para
   comparar): 72,15 s, pico de −2,8 dBFS antes de masterizar, sin saturar. Masterizado a `-v3-master.mp4`: −14 LUFS y pico de −2 dB,
-  con el limitador recortando algún golpe (el masterizado subió 2,2 dB). Las 14 campanitas, buscadas por correlación
+  con el limitador recortando algún golpe (el masterizado subió 2,2 dB, con el limitador en −2,5 dB que la sesión del
+  petróleo estaba cambiando en `masterizar.mjs`, todavía sin guardar). Las 14 campanitas, buscadas por correlación
   con `caja-campana.wav`, en los mismos 14 cuadros que la marimba (los otros picos de la búsqueda caen dentro de los
   0,4 s siguientes a cada golpe: es el sonido de la campana que sigue). Que cada muestra lleva su sonido también se
   comprobó así. Nadie lo escuchó todavía.
