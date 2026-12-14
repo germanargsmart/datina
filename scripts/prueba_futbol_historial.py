@@ -209,6 +209,11 @@ with tempfile.TemporaryDirectory() as d:
     control(x and x["competencia"] == "liguilla", "2000/01: la liguilla entra marcada como liguilla")
     control(all(x["temporada"] == "2000/01" for x in p01), "2000/01: la temporada sale del título de la página")
     control(sum(sin_club.values()) == 0, f"ningún nombre sin club: {dict(sin_club)}")
+    # el encabezado de una ronda de eliminatorias sin su fecha: la de la ronda anterior no vale (las semifinales del Clausura 2026)
+    ronda = {s: bool(H.RONDA.match(s)) for s in ("Semi finals \u2013 Semifinales:", "Final:", "Round of 16 \u2013 Octavos de Final:",
+                                                  "Quarter finals \u0096 Cuartos de final:", "Final Table:", "Final Standing", "Round 2")}
+    control(list(ronda.values()) == [True, True, True, True, False, False, False],
+            f"los encabezados de las eliminatorias borran la fecha y \"Final Table\" o \"Round 2\" no: {ronda}")
 
     # 1993
     p93 = [x for x in ps if x["_pagina"] == "arg93.html"]
@@ -258,14 +263,14 @@ with tempfile.TemporaryDirectory() as d:
     salida = cache / "salida.csv"
     H.SALIDA = salida
     sys.argv = ["futbol_historial.py", "--cache", str(cache)]
-    H.BASE_CONTROLES = {"tablas_que_dan": 2, "historica_dif": 10 ** 9, "semana_mal": 0}
+    H.BASE_CONTROLES = {"tablas_que_dan": 2, "historica_dif": 10 ** 9, "semana_mal": 0, "dos_el_mismo_dia": 0}
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             H.main()
         control(False, "con menos tablas que la línea de base, el programa no frenó")
     except SystemExit as e:
         control(e.code == 1 and not salida.exists(), "con menos tablas que la línea de base, frena y no escribe")
-    H.BASE_CONTROLES = {"tablas_que_dan": 1, "historica_dif": 10 ** 9, "semana_mal": 0}
+    H.BASE_CONTROLES = {"tablas_que_dan": 1, "historica_dif": 10 ** 9, "semana_mal": 0, "dos_el_mismo_dia": 0}
     salida_main = io.StringIO()
     try:
         with contextlib.redirect_stdout(salida_main):

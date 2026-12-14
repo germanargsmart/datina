@@ -284,6 +284,9 @@ MES = r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:u
 FECHA = re.compile(r"(?i)\b(?:(?P<m1>" + MES + r")\.?\s+(?P<d1>\d{1,2})\b|(?P<d2>\d{1,2})\s+(?P<m2>" + MES + r")\b)(?:,?\s*(?P<y>1[89]\d\d|20[0-4]\d)\b)?(?:,?\s*(?P<dia_semana>mon|tue|wed|thu|fri|sat|sun)[a-z]*\b)?(?:,?\s*(?P<y2>1[89]\d\d|20[0-4]\d)\b)?")
 SEMANA = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 # un renglón que termina con una fecha entre corchetes y no es un partido: "First Playoff [Jan 19, 1930]:"
+# un encabezado de las eliminatorias ("Semi finals - Semifinales:"): si no trae su fecha, la de la ronda anterior ya no vale. En la página
+# de 2026, las semifinales del Clausura no tienen línea de fecha y quedaban con el día de los cuartos (14 de diciembre de 2026)
+RONDA = re.compile(r"(?i)^(?:semi[\s-]*finals?|quarter[\s-]*finals?|finals?|round of \d+|third[\s-]place)\b(?:\s*[-\u2013\u2014\u0096]\s*[^:]*)?:?\s*$")
 CON_FECHA = re.compile(r"(?i)\[[^\]]*\b(?:" + MES + r")\b[^\]]*\]\s*:?\s*$")
 VECINO = re.compile(r"(?i)^(round|fecha|first leg|second leg|playoff|replay|\[|group|zona|zone|grupo|phase|fase|quarter|semi|final\b|octavos|cuartos|table|tabla|no\.|#|-{3,}|note|nb\b|n\.b\.|champion|runner|teams|matchday)")
 # "Round 1: 16 Aug" no es un partido
@@ -329,6 +332,8 @@ def leer_pagina(f, anio):
             mes = MESES[(fm["m1"] or fm["m2"]).lower()[:3]]
             dia = int(fm["d1"] or fm["d2"])
             fecha = (mes, dia, int(fm["y"] or fm["y2"]) if (fm["y"] or fm["y2"]) else None, SEMANA.index(fm["dia_semana"].lower()) if fm["dia_semana"] else None)
+        elif RONDA.match(s):
+            fecha = ""
         previa = next((todas[j] for j in range(i - 1, max(i - 4, -1), -1) if todas[j].strip()), "")
         if re.search(r"(?i)\bwrote:\s*$", previa) and (PARTIDO.match(ln) or ESPECIAL.match(ln)):
             continue
@@ -655,7 +660,9 @@ COMPETENCIAS_HISTORICA = {"liga", "liguilla", "promocional", "promocion", "copa_
 #  - semana_mal: partidos cuya fecha no cae en el día de la semana que dice la página ("[Mar 16, Mon]"), de unos 21.000 que lo dicen.
 #    Son erratas del día de las páginas (en 1915, "[May 23, Thu]", que fue domingo, y en 1949, "[Aug 17, Sun]", que fue miércoles):
 #    con el año mal puesto serían muchos más (con la regla de antes del 14 de diciembre de 2026, 2.068)
-BASE_CONTROLES = {"tablas_que_dan": 412, "historica_dif": 2022, "semana_mal": 35}
+# dos_el_mismo_dia: un club con dos partidos con la misma fecha. Pasa cuando la página pone una sola fecha a una ronda entera con
+# partidos postergados (el Clausura 2004, "[Feb 12]" en las rondas 2 y 3) y en la era amateur. Desde el 14 de diciembre de 2026
+BASE_CONTROLES = {"tablas_que_dan": 412, "historica_dif": 2022, "semana_mal": 35, "dos_el_mismo_dia": 197}
 
 
 def control_historico(partidos, competencias=COMPETENCIAS_HISTORICA):
@@ -797,6 +804,15 @@ def main():
     print(f"fechas que no caen en el día de la semana que dice la página: {len(semana_mal)} (línea de base {BASE_CONTROLES['semana_mal']})")
     if len(semana_mal) > BASE_CONTROLES["semana_mal"]:
         problemas.append(f"más fechas que no caen en su día de la semana que la línea de base: {len(semana_mal)}")
+    mismo_dia = collections.Counter()
+    for x in partidos:
+        if x["fecha"]:
+            mismo_dia[(x["fecha"], x["local"])] += 1
+            mismo_dia[(x["fecha"], x["visitante"])] += 1
+    dos = sorted(k for k, v in mismo_dia.items() if v > 1)
+    print(f"clubes con dos partidos el mismo día: {len(dos)} (línea de base {BASE_CONTROLES['dos_el_mismo_dia']}), el último el {dos[-1][0] if dos else '-'}")
+    if len(dos) > BASE_CONTROLES["dos_el_mismo_dia"]:
+        problemas.append(f"más clubes con dos partidos el mismo día que la línea de base: {len(dos)}, el último {dos[-1]}")
     sin_partidos = [p for p in paginas if not any(x["_pagina"] == p for x in partidos)]
     for p in sin_partidos:
         problemas.append(f"una página sin partidos: {p}")
