@@ -1141,7 +1141,10 @@ for _lado, _def in (("a", "boca-juniors"), ("b", "river-plate")):
         assert base.count(_viejo) == 1, _viejo
         base = base.replace(_viejo, _nuevo)
 _fdat = json.loads(FICHAS_JSON.read_text(encoding="utf-8"))["datos"]
-_con_esc = ({x["club"] for t in ("futbol_temporada_tabla", "futbol_temporada_zonas", "futbol_temporada_evolucion", "futbol_titulos_clubes") for x in _fdat[t]}
+# los clubes que se dibujan con su escudo: los de la temporada, los del gráfico de títulos (tres o más, TITULOS_MIN de
+# scripts/partes/deportes.js: los demás campeones están solo en la tabla) y los de las dos listas del historial
+_con_esc = ({x["club"] for t in ("futbol_temporada_tabla", "futbol_temporada_zonas", "futbol_temporada_evolucion") for x in _fdat[t]}
+            | {x["club"] for x in _fdat["futbol_titulos_clubes"] if int(x["total"]) >= 3}
             | {x[k] for x in _fdat["futbol_temporada_partidos"] for k in ("local", "visitante")}
             | {_hc_n[s[k]] for s in _hc_i["clasicos"] + _hc_i["series"] for k in ("a", "b")})
 import os  # noqa: E402

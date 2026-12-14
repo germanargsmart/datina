@@ -28,7 +28,7 @@ UA = {"User-Agent": "Datina/1.0 (estadisticas publicas de la Argentina)"}
 LADO = 64
 
 # El club (como en datos/manual/futbol_clubes.csv) y su artículo de la Wikipedia en castellano. Son los clubes con 150 partidos o más
-# en Primera, los que jugaron desde 2020 y los que ganaron un título
+# en Primera, los que jugaron desde 2020 y los que ganaron tres títulos o más (los del gráfico de títulos)
 CLUBES = {
     "River Plate": "Club Atlético River Plate",
     "Independiente": "Club Atlético Independiente",
