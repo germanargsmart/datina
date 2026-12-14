@@ -9378,6 +9378,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1933,1933,liga,Liga Argentina de Football - 1933,1933-11-19,Chacarita Juniors,San Lorenzo,0,1,V,jugado,https://www.rsssf.org/tablesa/arg33.html
 1933,1933,liga,Liga Argentina de Football - 1933,1933-11-19,Ferro Carril Oeste,Quilmes,1,0,L,jugado,https://www.rsssf.org/tablesa/arg33.html
 1933,1933,liga,Liga Argentina de Football - 1933,1933-11-19,Gimnasia y Esgrima La Plata,Platense,1,0,L,jugado,https://www.rsssf.org/tablesa/arg33.html
+1933,1933,liga,Liga Argentina de Football - 1933,1933-11-19,Huracán,Atlanta,5,0,L,jugado,https://www.rsssf.org/tablesa/arg33.html
 1933,1933,liga,Liga Argentina de Football - 1933,1933-11-19,Lanús,Independiente,0,0,E,jugado,https://www.rsssf.org/tablesa/arg33.html
 1933,1933,liga,Liga Argentina de Football - 1933,1933-11-19,Racing Club,Talleres de Remedios de Escalada,5,1,L,jugado,https://www.rsssf.org/tablesa/arg33.html
 1933,1933,liga,Liga Argentina de Football - 1933,1933-11-19,River Plate,Boca Juniors,3,1,L,jugado,https://www.rsssf.org/tablesa/arg33.html
@@ -9576,12 +9577,12 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-03-18,Huracán,Boca Juniors,0,4,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-03-18,Independiente,Platense,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-03-18,River Plate,San Lorenzo,6,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-03-18,Atlanta y Argentinos Juniors,Chacarita Juniors,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-03-18,Argentinos Juniors,Chacarita Juniors,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-03-18,Unión Talleres,Racing Club,3,4,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-03-18,Vélez Sarsfield,Estudiantes de La Plata,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-03-25,Ferro Carril Oeste,Unión Talleres,4,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-03-25,Platense,Estudiantes de La Plata,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-03-25,San Lorenzo,Atlanta y Argentinos Juniors,6,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-03-25,San Lorenzo,Argentinos Juniors,6,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-01,Boca Juniors,Vélez Sarsfield,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-01,Chacarita Juniors,Huracán,1,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-01,Gimnasia y Esgrima La Plata,River Plate,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9590,7 +9591,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-04-08,Estudiantes de La Plata,Racing Club,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-08,Huracán,San Lorenzo,0,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-08,Independiente,Ferro Carril Oeste,1,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-04-08,Atlanta y Argentinos Juniors,Gimnasia y Esgrima La Plata,4,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-04-08,Argentinos Juniors,Gimnasia y Esgrima La Plata,4,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-08,Unión Talleres,River Plate,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-08,Vélez Sarsfield,Platense,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-15,Chacarita Juniors,Vélez Sarsfield,0,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9599,12 +9600,12 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-04-15,Racing Club,Platense,2,4,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-15,River Plate,Independiente,0,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-15,San Lorenzo,Boca Juniors,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-04-15,Unión Talleres,Atlanta y Argentinos Juniors,4,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-04-15,Unión Talleres,Argentinos Juniors,4,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-22,Boca Juniors,Gimnasia y Esgrima La Plata,3,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-22,Chacarita Juniors,San Lorenzo,0,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-22,Estudiantes de La Plata,River Plate,3,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-22,Huracán,Unión Talleres,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-04-22,Independiente,Atlanta y Argentinos Juniors,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-04-22,Independiente,Argentinos Juniors,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-22,Platense,Ferro Carril Oeste,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-22,Vélez Sarsfield,Racing Club,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-29,Ferro Carril Oeste,Racing Club,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9612,12 +9613,12 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-04-29,Independiente,Huracán,4,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-29,River Plate,Platense,4,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-29,San Lorenzo,Vélez Sarsfield,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-04-29,Atlanta y Argentinos Juniors,Estudiantes de La Plata,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-04-29,Argentinos Juniors,Estudiantes de La Plata,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-04-29,Unión Talleres,Boca Juniors,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-06,Boca Juniors,Independiente,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-06,Chacarita Juniors,Unión Talleres,0,0,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-06,Estudiantes de La Plata,Huracán,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-05-06,Platense,Atlanta y Argentinos Juniors,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-05-06,Platense,Argentinos Juniors,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-06,Racing Club,River Plate,0,4,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-06,San Lorenzo,Gimnasia y Esgrima La Plata,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-06,Vélez Sarsfield,Ferro Carril Oeste,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9625,11 +9626,11 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-05-13,Huracán,Platense,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-13,Independiente,Chacarita Juniors,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-13,River Plate,Ferro Carril Oeste,1,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-05-13,Atlanta y Argentinos Juniors,Racing Club,0,1,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-05-13,Argentinos Juniors,Racing Club,0,1,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-13,Unión Talleres,San Lorenzo,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-13,Vélez Sarsfield,Gimnasia y Esgrima La Plata,4,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-20,Chacarita Juniors,Estudiantes de La Plata,3,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-05-20,Ferro Carril Oeste,Atlanta y Argentinos Juniors,0,1,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-05-20,Ferro Carril Oeste,Argentinos Juniors,0,1,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-20,Gimnasia y Esgrima La Plata,Unión Talleres,3,3,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-20,Platense,Boca Juniors,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-20,Racing Club,Huracán,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9639,20 +9640,20 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-05-25,Huracán,Ferro Carril Oeste,1,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-25,Independiente,Gimnasia y Esgrima La Plata,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-25,Platense,Chacarita Juniors,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-05-25,Atlanta y Argentinos Juniors,River Plate,1,8,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-05-25,Argentinos Juniors,River Plate,1,8,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-27,Estudiantes de La Plata,San Lorenzo,2,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-05-27,Vélez Sarsfield,Unión Talleres,3,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-10,Ferro Carril Oeste,Boca Juniors,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-10,River Plate,Huracán,4,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-10,San Lorenzo,Platense,3,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-06-10,Atlanta y Argentinos Juniors,Vélez Sarsfield,2,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-06-10,Argentinos Juniors,Vélez Sarsfield,2,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-10,Unión Talleres,Independiente,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-10,Gimnasia y Esgrima La Plata,Estudiantes de La Plata,,,L,adjudicado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-10,Racing Club,Chacarita Juniors,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-17,Boca Juniors,River Plate,4,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-17,Chacarita Juniors,Ferro Carril Oeste,5,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-17,Estudiantes de La Plata,Unión Talleres,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-06-17,Huracán,Atlanta y Argentinos Juniors,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-06-17,Huracán,Argentinos Juniors,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-17,Platense,Gimnasia y Esgrima La Plata,3,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-17,Racing Club,San Lorenzo,4,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-17,Vélez Sarsfield,Independiente,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9661,10 +9662,10 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-06-24,Huracán,Vélez Sarsfield,0,0,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-24,Independiente,Estudiantes de La Plata,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-24,River Plate,Chacarita Juniors,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-06-24,Atlanta y Argentinos Juniors,Boca Juniors,2,6,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-06-24,Argentinos Juniors,Boca Juniors,2,6,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-06-24,Unión Talleres,Platense,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-01,Boca Juniors,Huracán,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-07-01,Chacarita Juniors,Atlanta y Argentinos Juniors,1,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-07-01,Chacarita Juniors,Argentinos Juniors,1,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-01,Estudiantes de La Plata,Vélez Sarsfield,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-01,Ferro Carril Oeste,Gimnasia y Esgrima La Plata,3,3,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-01,Platense,Independiente,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9674,12 +9675,12 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-07-08,Huracán,Chacarita Juniors,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-08,Independiente,Racing Club,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-08,River Plate,Gimnasia y Esgrima La Plata,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-07-08,Atlanta y Argentinos Juniors,San Lorenzo,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-07-08,Argentinos Juniors,San Lorenzo,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-08,Unión Talleres,Ferro Carril Oeste,3,3,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-08,Vélez Sarsfield,Boca Juniors,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-15,Chacarita Juniors,Boca Juniors,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-15,Ferro Carril Oeste,Independiente,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-07-15,Gimnasia y Esgrima La Plata,Atlanta y Argentinos Juniors,3,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-07-15,Gimnasia y Esgrima La Plata,Argentinos Juniors,3,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-15,Platense,Vélez Sarsfield,3,3,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-15,Racing Club,Estudiantes de La Plata,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-15,River Plate,Unión Talleres,6,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9689,18 +9690,18 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-07-22,Huracán,Gimnasia y Esgrima La Plata,2,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-22,Independiente,River Plate,1,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-22,Platense,Racing Club,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-07-22,Atlanta y Argentinos Juniors,Unión Talleres,0,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-07-22,Argentinos Juniors,Unión Talleres,0,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-22,Vélez Sarsfield,Chacarita Juniors,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-29,Ferro Carril Oeste,Platense,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-29,Gimnasia y Esgrima La Plata,Boca Juniors,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-29,Racing Club,Vélez Sarsfield,4,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-29,River Plate,Estudiantes de La Plata,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-29,San Lorenzo,Chacarita Juniors,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-07-29,Atlanta y Argentinos Juniors,Independiente,0,1,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-07-29,Argentinos Juniors,Independiente,0,1,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-07-29,Unión Talleres,Huracán,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-05,Boca Juniors,Unión Talleres,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-05,Chacarita Juniors,Gimnasia y Esgrima La Plata,3,3,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-08-05,Estudiantes de La Plata,Atlanta y Argentinos Juniors,6,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-08-05,Estudiantes de La Plata,Argentinos Juniors,6,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-05,Huracán,Independiente,0,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-05,Platense,River Plate,0,5,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-05,Racing Club,Ferro Carril Oeste,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9710,7 +9711,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-08-12,Huracán,Estudiantes de La Plata,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-12,Independiente,Boca Juniors,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-12,River Plate,Racing Club,0,0,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-08-12,Atlanta y Argentinos Juniors,Platense,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-08-12,Argentinos Juniors,Platense,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-12,Unión Talleres,Chacarita Juniors,3,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-19,Boca Juniors,Estudiantes de La Plata,4,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-19,Chacarita Juniors,Independiente,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9718,19 +9719,19 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-08-19,Platense,Huracán,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-19,San Lorenzo,Unión Talleres,3,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-22,Gimnasia y Esgrima La Plata,Vélez Sarsfield,6,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-08-22,Racing Club,Atlanta y Argentinos Juniors,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-08-22,Racing Club,Argentinos Juniors,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-26,Boca Juniors,Platense,3,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-26,Estudiantes de La Plata,Chacarita Juniors,3,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-26,Huracán,Racing Club,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-26,Independiente,San Lorenzo,2,2,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-08-26,Atlanta y Argentinos Juniors,Ferro Carril Oeste,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-08-26,Argentinos Juniors,Ferro Carril Oeste,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-26,Unión Talleres,Gimnasia y Esgrima La Plata,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-08-26,Vélez Sarsfield,River Plate,1,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-02,Chacarita Juniors,Platense,0,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-02,Ferro Carril Oeste,Huracán,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-02,Gimnasia y Esgrima La Plata,Independiente,3,4,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-02,Racing Club,Boca Juniors,1,2,V,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-09-02,River Plate,Atlanta y Argentinos Juniors,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-09-02,River Plate,Argentinos Juniors,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-02,San Lorenzo,Estudiantes de La Plata,4,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-02,Unión Talleres,Vélez Sarsfield,1,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-09,Boca Juniors,Ferro Carril Oeste,4,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9739,13 +9740,13 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-09-09,Huracán,River Plate,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-09,Independiente,Unión Talleres,3,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-09,Platense,San Lorenzo,3,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-09-09,Vélez Sarsfield,Atlanta y Argentinos Juniors,6,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-09-09,Vélez Sarsfield,Argentinos Juniors,6,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-16,Ferro Carril Oeste,Chacarita Juniors,2,3,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-16,Gimnasia y Esgrima La Plata,Platense,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-16,Independiente,Vélez Sarsfield,2,0,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-16,River Plate,Boca Juniors,0,1,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-16,San Lorenzo,Racing Club,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
-1934,1934,liga,Liga Argentina de Football,1934-09-16,Atlanta y Argentinos Juniors,Huracán,0,0,E,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-09-16,Argentinos Juniors,Huracán,0,0,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-16,Unión Talleres,Estudiantes de La Plata,1,1,E,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-23,Boca Juniors,Argentinos Juniors,3,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-09-23,Chacarita Juniors,River Plate,0,1,V,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -9770,6 +9771,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1934,1934,liga,Liga Argentina de Football,1934-10-14,Independiente,Chacarita Juniors,4,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-10-21,Chacarita Juniors,Vélez Sarsfield,3,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-10-21,Ferro Carril Oeste,Boca Juniors,2,6,V,jugado,https://www.rsssf.org/tablesa/arg34.html
+1934,1934,liga,Liga Argentina de Football,1934-10-21,Gimnasia y Esgrima La Plata,Platense,3,2,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-10-21,Racing Club,Estudiantes de La Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-10-21,River Plate,Huracán,2,1,L,jugado,https://www.rsssf.org/tablesa/arg34.html
 1934,1934,liga,Liga Argentina de Football,1934-10-21,San Lorenzo,Independiente,0,4,V,jugado,https://www.rsssf.org/tablesa/arg34.html
@@ -10557,6 +10559,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1936,1936,copa_1936,Copa de Honor 1936,1936-07-26,Talleres de Remedios de Escalada,Estudiantes de La Plata,1,3,V,jugado,https://www.rsssf.org/tablesa/arg-hon36.html
 1936,1936,copa_1936,Copa de Honor 1936,1936-07-26,Vélez Sarsfield,Atlanta,1,0,L,jugado,https://www.rsssf.org/tablesa/arg-hon36.html
 1936,1936,copa_1936,Copa de Oro 1936,,River Plate,San Lorenzo,4,2,L,jugado,https://www.rsssf.org/tablesa/arg-oro36.html
+1936,1936,liga,,1936-08-16,Argentinos Juniors,Ferro Carril Oeste,1,1,E,jugado,https://www.rsssf.org/tablesa/arg36.html
 1936,1936,liga,,1936-08-16,Chacarita Juniors,Tigre,4,2,L,jugado,https://www.rsssf.org/tablesa/arg36.html
 1936,1936,liga,,1936-08-16,Gimnasia y Esgrima La Plata,Boca Juniors,3,2,L,jugado,https://www.rsssf.org/tablesa/arg36.html
 1936,1936,liga,,1936-08-16,Platense,Atlanta,1,1,E,jugado,https://www.rsssf.org/tablesa/arg36.html
@@ -10624,6 +10627,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1936,1936,liga,,1936-10-19,Lanús,Independiente,1,0,L,jugado,https://www.rsssf.org/tablesa/arg36.html
 1936,1936,liga,,1936-10-19,Racing Club,River Plate,2,2,E,jugado,https://www.rsssf.org/tablesa/arg36.html
 1936,1936,liga,,1936-10-19,Tigre,Estudiantes de La Plata,1,2,V,jugado,https://www.rsssf.org/tablesa/arg36.html
+1936,1936,liga,,1936-10-25,Atlanta,Ferro Carril Oeste,5,1,L,jugado,https://www.rsssf.org/tablesa/arg36.html
 1936,1936,liga,,1936-10-25,Estudiantes de La Plata,Lanús,3,0,L,jugado,https://www.rsssf.org/tablesa/arg36.html
 1936,1936,liga,,1936-10-25,Independiente,Boca Juniors,3,1,L,jugado,https://www.rsssf.org/tablesa/arg36.html
 1936,1936,liga,,1936-10-25,Platense,Chacarita Juniors,2,2,E,jugado,https://www.rsssf.org/tablesa/arg36.html
@@ -12833,6 +12837,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1944,1944,liga,,1944-11-12,Banfield,San Lorenzo,1,1,E,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-12,Boca Juniors,Platense,2,2,E,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-12,Estudiantes de La Plata,Rosario Central,3,1,L,jugado,https://www.rsssf.org/tablesa/arg44.html
+1944,1944,liga,,1944-11-12,Huracán,Ferro Carril Oeste,1,3,V,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-12,Independiente,Chacarita Juniors,3,1,L,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-12,Newell's Old Boys,Vélez Sarsfield,3,2,L,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-12,River Plate,Lanús,2,0,L,jugado,https://www.rsssf.org/tablesa/arg44.html
@@ -12847,6 +12852,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1944,1944,liga,,1944-11-26,Atlanta,Chacarita Juniors,7,2,L,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-26,Banfield,Lanús,3,1,L,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-26,Boca Juniors,Racing Club,3,0,L,jugado,https://www.rsssf.org/tablesa/arg44.html
+1944,1944,liga,,1944-11-26,Estudiantes de La Plata,Ferro Carril Oeste,5,0,L,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-26,Huracán,Vélez Sarsfield,2,4,V,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-26,Independiente,San Lorenzo,0,0,E,jugado,https://www.rsssf.org/tablesa/arg44.html
 1944,1944,liga,,1944-11-26,Newell's Old Boys,River Plate,3,5,V,jugado,https://www.rsssf.org/tablesa/arg44.html
@@ -14083,6 +14089,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1949,1949,liga,,1949-11-13,San Lorenzo,Vélez Sarsfield,0,2,V,jugado,https://www.rsssf.org/tablesa/arg49.html
 1949,1949,liga,,1949-11-19,Newell's Old Boys,Boca Juniors,4,0,L,jugado,https://www.rsssf.org/tablesa/arg49.html
 1949,1949,liga,,1949-11-19,River Plate,San Lorenzo,0,1,V,jugado,https://www.rsssf.org/tablesa/arg49.html
+1949,1949,liga,,1949-11-20,Banfield,Estudiantes de La Plata,4,1,L,jugado,https://www.rsssf.org/tablesa/arg49.html
 1949,1949,liga,,1949-11-20,Chacarita Juniors,Lanús,2,4,V,jugado,https://www.rsssf.org/tablesa/arg49.html
 1949,1949,liga,,1949-11-20,Gimnasia y Esgrima La Plata,Independiente,1,2,V,jugado,https://www.rsssf.org/tablesa/arg49.html
 1949,1949,liga,,1949-11-20,Huracán,Rosario Central,1,1,E,jugado,https://www.rsssf.org/tablesa/arg49.html
@@ -23538,6 +23545,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1976,1976,liga,Campeonato Nacional 1976 (National Championship),1976-09-29,Estudiantes de La Plata,River Plate,0,1,V,jugado,https://www.rsssf.org/tablesa/arg76.html
 1976,1976,liga,Campeonato Nacional 1976 (National Championship),1976-09-29,Ledesma,Banfield,1,0,L,jugado,https://www.rsssf.org/tablesa/arg76.html
 1976,1976,liga,Campeonato Nacional 1976 (National Championship),1976-09-29,Atlanta,Racing Club,2,0,L,jugado,https://www.rsssf.org/tablesa/arg76.html
+1976,1976,liga,Campeonato Nacional 1976 (National Championship),1976-09-29,San Telmo,San Martín de Tucumán,1,0,L,jugado,https://www.rsssf.org/tablesa/arg76.html
 1976,1976,liga,Campeonato Nacional 1976 (National Championship),1976-10-01,River Plate,San Martín de Tucumán,2,1,L,jugado,https://www.rsssf.org/tablesa/arg76.html
 1976,1976,liga,Campeonato Nacional 1976 (National Championship),1976-10-03,Racing Club,San Telmo,1,1,E,jugado,https://www.rsssf.org/tablesa/arg76.html
 1976,1976,liga,Campeonato Nacional 1976 (National Championship),1976-10-03,Banfield,Atlanta,5,1,L,jugado,https://www.rsssf.org/tablesa/arg76.html
@@ -26000,6 +26008,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1980,1980,liga,National Championship:,1980-11-16,Boca Juniors,Talleres de Córdoba,0,0,E,jugado,https://www.rsssf.org/tablesa/arg80.html
 1980,1980,liga,National Championship:,1980-11-16,Huracán,Argentinos Juniors,3,2,L,jugado,https://www.rsssf.org/tablesa/arg80.html
 1980,1980,liga,National Championship:,1980-11-16,Unión de Santa Fe,San Lorenzo de Mar del Plata,3,0,L,jugado,https://www.rsssf.org/tablesa/arg80.html
+1980,1980,liga,National Championship:,1980-11-23,San Lorenzo de Mar del Plata,Boca Juniors,1,0,L,adjudicado,https://www.rsssf.org/tablesa/arg80.html
 1980,1980,liga,National Championship:,1980-11-23,San Martín de Mendoza,Unión de Santa Fe,1,2,V,jugado,https://www.rsssf.org/tablesa/arg80.html
 1980,1980,liga,National Championship:,1980-11-23,Talleres de Córdoba,Huracán,1,1,E,jugado,https://www.rsssf.org/tablesa/arg80.html
 1980,1980,liga,National Championship:,1980-09-07,Atlético Concepción,Central Norte,1,0,L,jugado,https://www.rsssf.org/tablesa/arg80.html
@@ -27430,8 +27439,11 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1983,1983,liga,Campeonato Nacional 1983,1983-05-16,Estudiantes de La Plata,Ferro Carril Oeste,1,0,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-16,River Plate,Vélez Sarsfield,1,0,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-16,Temperley,Platense,2,1,L,jugado,https://www.rsssf.org/tablesa/arg83.html
+1983,1983,liga,Campeonato Nacional 1983,1983-05-18,Argentinos Juniors,Boca Juniors,3,2,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-18,Ferro Carril Oeste,Estudiantes de La Plata,2,2,E,jugado,https://www.rsssf.org/tablesa/arg83.html
+1983,1983,liga,Campeonato Nacional 1983,1983-05-18,Independiente,Unión de Santa Fe,1,0,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-18,Platense,Temperley,0,0,E,jugado,https://www.rsssf.org/tablesa/arg83.html
+1983,1983,liga,Campeonato Nacional 1983,1983-05-18,Racing de Córdoba,Talleres de Córdoba,0,0,E,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-18,Racing Club,Loma Negra,4,0,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-18,Rosario Central,Newell's Old Boys,2,0,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-18,Vélez Sarsfield,River Plate,0,0,E,jugado,https://www.rsssf.org/tablesa/arg83.html
@@ -27440,11 +27452,13 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1983,1983,liga,Campeonato Nacional 1983,1983-05-22,River Plate,Argentinos Juniors,0,0,E,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-22,Rosario Central,Temperley,0,1,V,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-25,Argentinos Juniors,River Plate,1,0,L,jugado,https://www.rsssf.org/tablesa/arg83.html
+1983,1983,liga,Campeonato Nacional 1983,1983-05-25,Independiente,Racing de Córdoba,1,1,E,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-25,Racing Club,Estudiantes de La Plata,2,1,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-25,Temperley,Rosario Central,1,1,E,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-29,Argentinos Juniors,Independiente,2,1,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-05-29,Estudiantes de La Plata,Temperley,1,1,E,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-06-01,Independiente,Argentinos Juniors,2,0,L,jugado,https://www.rsssf.org/tablesa/arg83.html
+1983,1983,liga,Campeonato Nacional 1983,1983-06-01,Temperley,Estudiantes de La Plata,1,3,V,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-06-04,Estudiantes de La Plata,Independiente,2,0,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-06-10,Independiente,Estudiantes de La Plata,2,1,L,jugado,https://www.rsssf.org/tablesa/arg83.html
 1983,1983,liga,Campeonato Nacional 1983,1983-06-11,Newell's Old Boys,Racing Club,1,0,L,jugado,https://www.rsssf.org/tablesa/arg83.html
@@ -28772,9 +28786,11 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1985/86,1986,liga,". 7 top teams from Apertura ""B"" tournament (Second division) and Huracán",1986-06-14,Los Andes,Huracán,1,3,V,jugado,https://www.rsssf.org/tablesa/arg86.html
 1985/86,1986,liga,". 7 top teams from Apertura ""B"" tournament (Second division) and Huracán",1986-06-18,Sportivo Italiano,Huracán,1,0,L,jugado,https://www.rsssf.org/tablesa/arg86.html
 1985/86,1986,liga,". 7 top teams from Apertura ""B"" tournament (Second division) and Huracán",1986-06-21,Huracán,Sportivo Italiano,2,1,L,jugado,https://www.rsssf.org/tablesa/arg86.html
+1985/86,1986,liguilla,Liguilla Pre-Libertadores tournament - 1985/1986,1986-04-27,Alianza de Cutral Co,Boca Juniors,1,2,V,jugado,https://www.rsssf.org/tablesa/arg86.html
 1985/86,1986,liguilla,Liguilla Pre-Libertadores tournament - 1985/1986,1986-04-27,Concepción FC,Vélez Sarsfield,0,3,V,jugado,https://www.rsssf.org/tablesa/arg86.html
 1985/86,1986,liguilla,Liguilla Pre-Libertadores tournament - 1985/1986,1986-04-27,Ferro Carril Oeste,Güemes,2,1,L,jugado,https://www.rsssf.org/tablesa/arg86.html
 1985/86,1986,liguilla,Liguilla Pre-Libertadores tournament - 1985/1986,1986-04-27,San Lorenzo,Guaraní Antonio Franco,4,1,L,jugado,https://www.rsssf.org/tablesa/arg86.html
+1985/86,1986,liguilla,Liguilla Pre-Libertadores tournament - 1985/1986,1986-05-04,Boca Juniors,Alianza de Cutral Co,2,1,L,jugado,https://www.rsssf.org/tablesa/arg86.html
 1985/86,1986,liguilla,Liguilla Pre-Libertadores tournament - 1985/1986,1986-05-04,Guaraní Antonio Franco,San Lorenzo,0,3,V,jugado,https://www.rsssf.org/tablesa/arg86.html
 1985/86,1986,liguilla,Liguilla Pre-Libertadores tournament - 1985/1986,1986-05-04,Güemes,Ferro Carril Oeste,1,2,V,jugado,https://www.rsssf.org/tablesa/arg86.html
 1985/86,1986,liguilla,Liguilla Pre-Libertadores tournament - 1985/1986,1986-05-04,Vélez Sarsfield,Concepción FC,2,1,L,jugado,https://www.rsssf.org/tablesa/arg86.html
@@ -29173,6 +29189,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1986/87,1987,liga,,1987-05-02,Unión de Santa Fe,Gimnasia y Esgrima La Plata,2,1,L,jugado,https://www.rsssf.org/tablesa/arg87.html
 1986/87,1987,liga,,1987-05-06,Platense,Temperley,2,0,L,jugado,https://www.rsssf.org/tablesa/arg87.html
 1986/87,1987,liguilla,Liguilla Pre-Libertadores tournament - 1986/1987,1987-05-10,Banfield,Independiente,1,0,L,jugado,https://www.rsssf.org/tablesa/arg87.html
+1986/87,1987,liguilla,Liguilla Pre-Libertadores tournament - 1986/1987,1987-05-10,Belgrano de Córdoba,Newell's Old Boys,0,0,E,jugado,https://www.rsssf.org/tablesa/arg87.html
 1986/87,1987,liguilla,Liguilla Pre-Libertadores tournament - 1986/1987,1987-05-10,Deportivo Armenio,Boca Juniors,2,4,V,jugado,https://www.rsssf.org/tablesa/arg87.html
 1986/87,1987,liguilla,Liguilla Pre-Libertadores tournament - 1986/1987,1987-05-10,Racing Club,Ferro Carril Oeste,0,0,E,jugado,https://www.rsssf.org/tablesa/arg87.html
 1986/87,1987,liguilla,Liguilla Pre-Libertadores tournament - 1986/1987,1987-05-17,Boca Juniors,Deportivo Armenio,2,2,E,jugado,https://www.rsssf.org/tablesa/arg87.html
@@ -30807,6 +30824,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1990/91,1991,liguilla,Liguilla Pre Libertadores tournament - 1990/1991,1990-07-28,Boca Juniors,Racing Club,1,1,E,jugado,https://www.rsssf.org/tablesa/arg91.html
 1990/91,1991,liguilla,Liguilla Pre Libertadores tournament - 1990/1991,1990-07-28,River Plate,San Lorenzo,0,0,E,jugado,https://www.rsssf.org/tablesa/arg91.html
 1990/91,1991,liguilla,Liguilla Pre Libertadores tournament - 1990/1991,1990-08-04,Racing Club,Boca Juniors,0,0,E,jugado,https://www.rsssf.org/tablesa/arg91.html
+1990/91,1991,liguilla,Liguilla Pre Libertadores tournament - 1990/1991,1990-08-04,San Lorenzo,River Plate,0,0,E,jugado,https://www.rsssf.org/tablesa/arg91.html
 1990/91,1991,liguilla,Liguilla Pre Libertadores tournament - 1990/1991,1990-08-08,San Lorenzo,Boca Juniors,1,0,L,jugado,https://www.rsssf.org/tablesa/arg91.html
 1990/91,1991,liguilla,Liguilla Pre Libertadores tournament - 1990/1991,1990-08-11,Boca Juniors,San Lorenzo,0,1,V,jugado,https://www.rsssf.org/tablesa/arg91.html
 1991/92,1992,liga,Apertura 1991,1991-09-10,Platense,Independiente,1,0,L,jugado,https://www.rsssf.org/tablesa/arg92.html
@@ -33114,6 +33132,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1997/98,1998,liga,Apertura,1997-08-29,Vélez Sarsfield,Gimnasia y Tiro,2,1,L,jugado,https://www.rsssf.org/tablesa/arg98.html
 1997/98,1998,liga,Apertura,1997-08-30,Newell's Old Boys,Unión de Santa Fe,3,0,L,jugado,https://www.rsssf.org/tablesa/arg98.html
 1997/98,1998,liga,Apertura,1997-08-31,San Lorenzo,Racing Club,3,2,L,jugado,https://www.rsssf.org/tablesa/arg98.html
+1997/98,1998,liga,Apertura,1997-08-31,River Plate,Rosario Central,1,3,V,jugado,https://www.rsssf.org/tablesa/arg98.html
 1997/98,1998,liga,Apertura,1997-08-31,Independiente,Huracán,3,2,L,jugado,https://www.rsssf.org/tablesa/arg98.html
 1997/98,1998,liga,Apertura,1997-08-31,Platense,Boca Juniors,2,2,E,jugado,https://www.rsssf.org/tablesa/arg98.html
 1997/98,1998,liga,Apertura,1997-08-31,Estudiantes de La Plata,Gimnasia y Esgrima La Plata,2,2,E,jugado,https://www.rsssf.org/tablesa/arg98.html

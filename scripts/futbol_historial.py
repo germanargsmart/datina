@@ -18,7 +18,8 @@ divisiones ni la Selección.
 Los clubes: datos/manual/futbol_clubes.csv (los 173 de la tabla histórica de la RSSSF con el nombre que usa Datina, y los que llegaron
 después) y datos/manual/futbol_clubes_nombres.csv (cada forma de escribirlos en las páginas, por núcleo y lugar, con años cuando el mismo
 nombre fue de dos clubes). La continuidad de los clubes es la de la tabla histórica, que sigue la de la AFA (Villa Urquiza es General San
-Martín, el Platense de la Asociación Argentina es Universal).
+Martín, el Platense de la Asociación Argentina es Universal y los partidos de 1934 de la fusión de Atlanta y Argentinos Juniors son de
+Argentinos, decisión del autor del 14 de diciembre de 2026).
 Controles: los nombres sin club, la tabla histórica de la RSSSF hasta 2021 (argalltime.html, partidos jugados, ganados, empatados, perdidos
 y goles de cada club, con liga, liguilla, promoción, promocional y las copas de 1936) y cada tabla de cada página, reproducida con sus partidos. Todavía no
 cierran del todo: BASE_CONTROLES guarda lo que dan hoy y el programa frena sin escribir si algo da peor.
@@ -42,6 +43,8 @@ MANUAL = RAIZ / "datos" / "manual"
 BASE = "https://www.rsssf.org/tablesa/"
 UA = {"User-Agent": "Mozilla/5.0 (datina.com.ar, datos abiertos)"}
 SALIDA = MANUAL / "futbol_partidos_historia.csv"
+# Renglones que parecen partidos y no lo son (notas, encabezados, el resto de un suspendido), cada uno con su motivo
+NOTAS = MANUAL / "futbol_historial_notas.csv"
 CAMPOS = ["temporada", "anio", "competencia", "torneo", "fecha", "local", "visitante", "goles_local", "goles_visitante", "resultado", "tipo", "fuente"]
 NO_TEMPORADA = {"argchamp.html", "argcuphist.html", "argchamp-performances.html", "arghist.html", "argalltime.html", "argall.html",
                 # 1892: la liga se disolvió y se jugaron partidos sin campeonato ("1892 no championship" en argchamp.html)
@@ -187,16 +190,28 @@ def leer_reglas():
     return reglas
 
 
-# Un nombre que en una página es de un club y en otra parte de la misma página de otro: en 1913 la Asociación escribe "Club de
-# Estudiantes" (el de Buenos Aires) y la Federación, "CA Estudiantes" (el de La Plata, que salió campeón, con su sede en la tabla)
+# Nombres que se leen distinto en una página. En 1913 la Asociación escribe "Club de Estudiantes" (el de Buenos Aires) y la
+# Federación, "CA Estudiantes" (el de La Plata, que salió campeón, con su sede en la tabla). Las demás son erratas de la página,
+# mirando la fecha entera (en 1934 Platense es el único club de esa fecha que no tiene partido)
 NOMBRE_EN_PAGINA = {("arg13.html", "CA Estudiantes"): "Estudiantes de La Plata",
-                    ("arg13.html", "Club Atlético Estudiantes"): "Estudiantes de La Plata"}
+                    ("arg13.html", "Club Atlético Estudiantes"): "Estudiantes de La Plata",
+                    ("arg34.html", "PlatenseBoca Juniors"): "Platense",
+                    ("arg49.html", "Estudiantes de La Plata Banfield"): "Estudiantes de La Plata",
+                    ("arg87.html", "Newell's Old Boys 0"): "Newell's Old Boys",
+                    ("arg91.html", "San LorenzoO"): "San Lorenzo",
+                    ("arg98.html", "Rosario"): "Rosario Central"}
 
 
 def club_de(nombre, anio, reglas, pagina=""):
     if (pagina, nombre) in NOMBRE_EN_PAGINA:
         return NOMBRE_EN_PAGINA[(pagina, nombre)]
+    nombre = re.sub(r"\s*\(\d{1,2} [A-Za-z]{3}\)\s*$", "", nombre)   # "Atlanta (18 Nov)": la fecha del partido
+    if nombre.count("(") > nombre.count(")"):
+        nombre += ")"   # "San Martín (Tucumán"
     c = club_de_1(nombre, anio, reglas)
+    if not c and re.search(r"\)\s+\S", nombre):
+        # "Ferro Carril Oeste (BA) Boca Juniors": la cancha pegada al nombre, con un solo espacio
+        c = club_de_1(nombre[:nombre.index(")") + 1], anio, reglas)
     if c or "," not in nombre:
         return c
     ws = nombre.split(",")[0].split()
@@ -269,6 +284,12 @@ def leer_pagina(f, anio):
     for i, ln in enumerate(todas):
         indice = INDICE in ln
         ln = ln.replace(INDICE, "")
+        # "3-2 aet  Boca Juniors", "1-0 aet PK 6-5  Unión (SF)": vale el resultado del alargue (los penales no son goles)
+        ln = re.sub(r"(\d+\s*[-:]\s*\d+)\s+aet(?:\s+PK\s+\d+\s*-\s*\d+)?(?=\s)", r"\1", ln)
+        # "1-2 awd 1-0  Boca Juniors": se jugó 1-2 y se dio 1-0
+        aw = re.search(r"\d+\s*-\s*\d+\s+awd\s+(\d+)\s*-\s*(\d+)", ln)
+        if aw:
+            ln = ln[:aw.start()] + f"{aw[1]}-{aw[2]}" + ln[aw.end():] + f" [awarded {aw[1]}-{aw[2]}]"
         s = ln.strip()
         if not s:
             continue
@@ -500,26 +521,18 @@ def totales(partidos):
 COMPETENCIAS_HISTORICA = {"liga", "liguilla", "promocional", "promocion", "copa_1936"}
 
 # Lo que no cierra hoy (14 de diciembre de 2026), para frenar si algo empeora. Cuando se arregla algo, se ajustan estos números.
-#  - nombres_sin_club: apariciones de nombres que no son de ningún club, en las partes que entran. Casi todas son notas de las páginas
-#    que parecen partidos ("Then, Excursionistas") y General Mitre, que en 1921 se disolvió y le anularon los partidos
 #  - tablas_que_dan: tablas de las páginas que salen justo de sus partidos (o de un tramo seguido de ellos), de 540. Las que no dan,
 #    por clase: faltan o sobran partidos, el mismo partido con otro resultado (casi siempre un gol de diferencia entre la tabla y los
 #    partidos de la misma página), nombres sin club, tablas de desempate o de promedios armadas con una parte de los partidos
 #  - historica_dif: la suma, club por club, de las diferencias en los seis números de la tabla histórica hasta 2021 (partidos, ganados,
 #    empatados, perdidos, goles a favor y en contra), sobre unos 84.000 partidos de club. Casi toda es de la época amateur
-BASE_CONTROLES = {"nombres_sin_club": 64, "tablas_que_dan": 386, "historica_dif": 2122}
-
-
-# La tabla histórica suma a Argentinos Juniors los partidos de 1934 de su fusión con Atlanta. Acá quedan con el nombre de la fusión
-# (es lo que dice cada página) y se suman a Argentinos solo para compararlos con la tabla
-CONTINUIDAD_HISTORICA = {"Atlanta y Argentinos Juniors": "Argentinos Juniors"}
+BASE_CONTROLES = {"tablas_que_dan": 390, "historica_dif": 2116}
 
 
 def control_historico(partidos, competencias=COMPETENCIAS_HISTORICA):
     esperado = {r["club"]: [int(r[k]) for k in ("pj_2021", "g_2021", "e_2021", "p_2021", "gf_2021", "gc_2021")]
                 for r in csv.DictReader(open(MANUAL / "futbol_clubes.csv", encoding="utf-8")) if r["pj_2021"]}
-    calc = totales([dict(x, local=CONTINUIDAD_HISTORICA.get(x["local"], x["local"]), visitante=CONTINUIDAD_HISTORICA.get(x["visitante"], x["visitante"]))
-                    for x in partidos if x["anio"] <= 2021 and x["competencia"] in competencias])
+    calc = totales([x for x in partidos if x["anio"] <= 2021 and x["competencia"] in competencias])
     difs = []
     for c in sorted(set(esperado) | set(calc)):
         e, k = esperado.get(c, [0] * 6), calc.get(c, [0] * 6)
@@ -630,13 +643,15 @@ def main():
     nombres = collections.Counter()
     for (n, p), c in sin_club.items():
         nombres[n] += c
-    n_sin = sum(nombres.values())
-    print(f"nombres sin club: {len(nombres)} ({n_sin} apariciones, línea de base {BASE_CONTROLES['nombres_sin_club']})")
-    for n, c in nombres.most_common(40 if a.informe else 15):
-        ps = sorted({p for (m, p) in sin_club if m == n})
-        print(f"   {c:4}  {n}  [{nucleo_lugar(n)}]  {' '.join(ps[:4])}")
-    if n_sin > BASE_CONTROLES["nombres_sin_club"]:
-        problemas.append(f"más nombres sin club que la línea de base: {n_sin}")
+    notas = {(r["pagina"], r["texto"]) for r in csv.DictReader(open(NOTAS, encoding="utf-8"))} if NOTAS.exists() else set()
+    nuevos = sorted({(p, n) for (n, p) in sin_club} - notas)
+    print(f"nombres sin club: {len(nombres)}, {len(nuevos)} fuera de {NOTAS.name}")
+    for p, n in nuevos[:60 if a.informe else 15]:
+        print(f"   {p}  {n!r}  [{nucleo_lugar(n)}]")
+        problemas.append(f"un nombre sin club que no está en {NOTAS.name}: {n!r} en {p}")
+    for p, n in sorted(notas - {(p, n) for (n, p) in sin_club}):
+        if p in paginas:
+            problemas.append(f"un renglón de {NOTAS.name} que ya no aparece: {n!r} en {p}")
     solos = [x for x in partidos if x["local"] == x["visitante"]]
     for x in solos:
         problemas.append(f"un club contra sí mismo: {x['local']} en {x['_pagina']}, línea {x['_linea']}")

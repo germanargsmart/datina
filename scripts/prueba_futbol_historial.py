@@ -221,14 +221,14 @@ with tempfile.TemporaryDirectory() as d:
     salida = cache / "salida.csv"
     H.SALIDA = salida
     sys.argv = ["futbol_historial.py", "--cache", str(cache)]
-    H.BASE_CONTROLES = {"nombres_sin_club": 0, "tablas_que_dan": 2, "historica_dif": 10 ** 9}
+    H.BASE_CONTROLES = {"tablas_que_dan": 2, "historica_dif": 10 ** 9}
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             H.main()
         control(False, "con menos tablas que la línea de base, el programa no frenó")
     except SystemExit as e:
         control(e.code == 1 and not salida.exists(), "con menos tablas que la línea de base, frena y no escribe")
-    H.BASE_CONTROLES = {"nombres_sin_club": 0, "tablas_que_dan": 1, "historica_dif": 10 ** 9}
+    H.BASE_CONTROLES = {"tablas_que_dan": 1, "historica_dif": 10 ** 9}
     with contextlib.redirect_stdout(io.StringIO()):
         H.main()
     filas = list(csv.DictReader(open(salida, encoding="utf-8")))
