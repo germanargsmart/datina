@@ -18,7 +18,7 @@ Uso: python scripts/escudos.py --cache CARPETA [clubes]   (con clubes, rehace so
      python scripts/escudos.py --cache CARPETA --hoja ARCHIVO.html   (la hoja de control: cada escudo junto a su club)
 La carpeta guarda lo bajado, fuera del repositorio.
 """
-import argparse, csv, html, json, os, pathlib, re, subprocess, sys, tempfile, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import argparse, csv, hashlib, html, json, os, pathlib, re, subprocess, sys, tempfile, time, unicodedata, urllib.error, urllib.parse, urllib.request
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "datos" / "manual" / "escudos"
@@ -52,7 +52,7 @@ CLUBES = {
     "Quilmes": "Quilmes Atlético Club",
     "Colón": "Club Atlético Colón",
     "Unión de Santa Fe": "Club Atlético Unión",
-    "Talleres de Córdoba": "Club Atlético Talleres",
+    "Talleres de Córdoba": "Club Atlético Talleres (Córdoba)",
     "Belgrano de Córdoba": "Club Atlético Belgrano",
     "Estudiantes de Buenos Aires": "Club Atlético Estudiantes",
     "Arsenal": "Arsenal Fútbol Club",
@@ -140,6 +140,8 @@ def pedir(url, cache, nombre, binario=False):
     return datos if binario else json.loads(datos.decode("utf-8"))
 
 
+# lo bajado se guarda con la huella de lo que se pidió: con otra lista de clubes, otro archivo
+huella = lambda u: hashlib.sha1(u.encode("utf-8")).hexdigest()[:12]
 limpio = lambda t: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or ""))).strip()
 
 
@@ -158,7 +160,7 @@ def articulos(cache, titulos):
     for i in range(0, len(lista), 50):
         u = ("https://es.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=pageprops"
              "&ppprop=wikibase_item|page_image_free&titles=" + urllib.parse.quote("|".join(lista[i:i + 50])))
-        r = pedir(u, cache, f"articulos-{i}.json")["query"]
+        r = pedir(u, cache, f"articulos-{huella(u)}.json")["query"]
         destino = {x["from"]: x["to"] for x in r.get("normalized", []) + r.get("redirects", [])}
         paginas = {p["title"]: p for p in r["pages"]}
         for t in lista[i:i + 50]:
@@ -178,7 +180,7 @@ def logos(cache, qids):
     lista = sorted(q for q in set(qids) if q)
     for i in range(0, len(lista), 50):
         u = ("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=" + "|".join(lista[i:i + 50]))
-        r = pedir(u, cache, f"wikidata-{i}.json")
+        r = pedir(u, cache, f"wikidata-{huella(u)}.json")
         for q, ent in r["entities"].items():
             v = [c["mainsnak"].get("datavalue", {}).get("value") for c in ent.get("claims", {}).get("P154", [])
                  if c.get("rank") != "deprecated"]
@@ -193,7 +195,7 @@ def datos_commons(cache, archivos):
     for i in range(0, len(lista), 20):
         u = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata|mime"
              "&titles=" + urllib.parse.quote("|".join("File:" + a for a in lista[i:i + 20])))
-        r = pedir(u, cache, f"commons-{i}.json")["query"]
+        r = pedir(u, cache, f"commons-{huella(u)}.json")["query"]
         normal = {n["to"]: n["from"] for n in r.get("normalized", [])}
         for pg in r["pages"].values():
             nombre = normal.get(pg["title"], pg["title"])[5:]
@@ -237,6 +239,17 @@ def dibujar(origen, destino, cache):
             except subprocess.TimeoutExpired:
                 print(f"  Chrome no terminó con {destino.stem}: otra vez")
     assert destino.exists(), f"no se dibujó {destino.name}"
+
+
+def sin_fondo(png):
+    """Un JPG no tiene transparencia: el blanco que rodea al escudo, desde las cuatro esquinas, pasa a transparente (Lomas Athletic, el 14 de
+    diciembre de 2026). El blanco de adentro del escudo no se toca: no está unido a las esquinas."""
+    from PIL import Image, ImageDraw
+    im = Image.open(png).convert("RGBA")
+    for xy in ((0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)):
+        if im.getpixel(xy)[3] and min(im.getpixel(xy)[:3]) > 225:
+            ImageDraw.floodfill(im, xy, (255, 255, 255, 0), thresh=40)
+    im.save(png)
 
 
 def hoja(destino):
@@ -291,11 +304,13 @@ def main():
         if not ext:
             sin_escudo.append(f"{c} ({arch}: {i['mime']})")
             continue
-        bajado = a.cache / "archivos" / (nombre_archivo(c) + ext)
+        bajado = a.cache / "archivos" / f"{nombre_archivo(c)}-{huella(arch)}{ext}"
         if not bajado.exists():
-            bajado.write_bytes(pedir(i["url"], a.cache / "archivos", nombre_archivo(c) + ext, binario=True))
+            bajado.write_bytes(pedir(i["url"], a.cache / "archivos", bajado.name, binario=True))
         if a.redibujar or a.clubes or not (SALIDA / (nombre_archivo(c) + ".png")).exists():
             dibujar(bajado, SALIDA / (nombre_archivo(c) + ".png"), a.cache)
+            if ext == ".jpg":
+                sin_fondo(SALIDA / (nombre_archivo(c) + ".png"))
         nuevas[c] = {"club": c, "articulo": d["titulo"], "wikidata": d["wikidata"], "archivo": arch, "origen": origen,
                      "autor": i["autor"], "licencia": i["licencia"], "url_licencia": i["url_licencia"], "restricciones": i["restricciones"],
                      "pagina": i["pagina"]}
