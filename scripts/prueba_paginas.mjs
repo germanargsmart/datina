@@ -242,7 +242,7 @@ await antVer("f-historial-clubes"); await espera(1500);
 const HC_VER = `({kpis: document.querySelectorAll("#hc-tablero .rt-kpi").length, ult: document.querySelectorAll("#hc-tablero .hc-ultimos li").length,
   linea: !!document.querySelector("#hc-tablero svg path.hc-linea"), a: document.getElementById("hc-nom-a").textContent,
   b: document.getElementById("hc-nom-b").textContent, va: document.getElementById("hc-a").value, vb: document.getElementById("hc-b").value,
-  pj: +(document.querySelector("#hc-tablero .rt-kpi .rt-k-cifra")?.textContent || "0").replace(/\./g, ""),
+  pj: +(document.querySelector("#hc-tablero .rt-kpi .rt-k-cifra")?.textContent || "0").replace(/[^0-9]/g, ""),
   texto: document.querySelector('[data-t="hc-duelo"]').textContent})`;
 let hc = await p.eval(HC_VER);
 if (hc.kpis !== 5 || hc.ult !== 7 || !hc.linea || hc.a !== "Boca Juniors" || hc.b !== "River Plate" || !hc.texto.startsWith("Desde"))

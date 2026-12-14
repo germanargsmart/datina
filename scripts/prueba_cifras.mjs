@@ -95,6 +95,8 @@ const REPARTO = "cómo se reparte un total (por edad o por causa): ningún núme
 const SIN_CIFRA = {
   "f-temporada-puntos": "la cifra de la temporada, los puntos del primero, es la de f-temporada-tabla: esta ficha muestra cómo los sumó",
   "f-temporada-partidos": "una lista de resultados: ninguna cifra la resume, y los goles del torneo ya están en su texto",
+  "f-historial-clubes": "el tablero lleva a la vista sus cinco cifras (partidos, ganados por cada club, empates y goles), que cambian con los clubes elegidos: una cifra destacada fija las repetiría",
+  "f-historial-clasicos": "una lista de pares de clubes: ninguna cifra la resume, y el clásico más parejo, con sus partidos, va en el texto",
   "f-elecciones": POLITICA, "f-presidentes": POLITICA, "f-ministros": POLITICA, "f-confianza-gobierno": POLITICA, "f-legisladores": POLITICA,
   "f-representacion": POLITICA, "f-congreso": POLITICA, "f-votaciones": POLITICA, "f-voto-provincia": POLITICA, "f-presupuesto": POLITICA, "f-atn": POLITICA,
   "f-muertes": SENSIBLE, "f-suicidio": SENSIBLE, "f-suicidio-prov": SENSIBLE, "f-edad": SENSIBLE,
