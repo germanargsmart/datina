@@ -148,6 +148,7 @@ El autor recibió un comentario de otra persona sobre el video y eligió qué ap
 3. **Sin nota sobre el mapa:** la línea a máquina "La natalidad bajó en las 24 jurisdicciones, 2014 a 2024. Con su cifra, las 4 donde más bajó" sale de NatalidadCompleto. El autor entendió que es el "antetítulo" que el comentario vio genérico. La voz lo dice. La fuente debajo del título no se toca (cada cifra con su fuente y año a la vista).
 4. **Formato propio, en los próximos videos:** el comentario dijo que el formato (el mapa que se acerca y se aleja, la cajita amarilla, las mismas letras) se ve en muchos videos hechos con IA, y sugirió partir de esta base hacia formatos distintos. El autor eligió encararlo en los videos que vienen, no en este.
 5. **NatalidadCompleto queda con su voz y su duración:** ninguno de estos cambios pidió leer la voz otra vez.
+6. **Letras grandes en los cuadros:** después de ver la versión final pidió agrandar las letras del cuadro blanco de la Argentina al comienzo ("queda pequeñísimo"). Las del detalle de dos años (`DetalleAnios`) miden de 0,019 a 0,024 L en los rótulos y 0,042 L en las cifras: para él son demasiado chicas. En NatalidadCompleto van de 0,026 a 0,036 L y 0,063 L, con las barras debajo de las cifras. En los videos que vienen, los rótulos de un cuadro no bajan de unos 0,033 L.
 
 ## Otros datos: pensiones por invalidez y petróleo (13 de diciembre de 2026)
 

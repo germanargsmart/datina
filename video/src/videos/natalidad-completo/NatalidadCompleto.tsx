@@ -309,13 +309,23 @@ const Asienta: React.FC<{ f: number; desde: number; children: React.ReactNode }>
 };
 
 // Una cifra en su caja de sol, que se barre como la de los rótulos del mapa (sin posición propia: va donde la pongan)
-const CifraEnCaja: React.FC<{ L: number; t0: number; f: number; nombre?: string; cifra: string; escala?: number }> = ({ L, t0, f, nombre, cifra, escala = 0.9 }) => {
+// `renglones`: los del nombre, que sube desde abajo de su propio alto (con 1,3 em por renglón, el de dos renglones se
+// veía antes de tiempo)
+const CifraEnCaja: React.FC<{ L: number; t0: number; f: number; nombre?: React.ReactNode; renglones?: number; cifra: string; escala?: number }> = ({
+  L,
+  t0,
+  f,
+  nombre,
+  renglones = 1,
+  cifra,
+  escala = 0.9,
+}) => {
   const e = entradaRotulo(f, t0);
   return (
     <div>
       {nombre ? (
         <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 0.024 * L * escala, lineHeight: 1.15, color: TINTA, whiteSpace: "nowrap", clipPath: e.nombre < 1 ? "inset(0 -20% 0 -20%)" : undefined }}>
-          <span style={{ position: "relative", top: `${(1 - e.nombre) * 1.3}em` }}>{nombre}</span>
+          <span style={{ position: "relative", top: `${(1 - e.nombre) * 1.3 * renglones}em` }}>{nombre}</span>
         </div>
       ) : null}
       <div
@@ -337,35 +347,76 @@ const CifraEnCaja: React.FC<{ L: number; t0: number; f: number; nombre?: string;
   );
 };
 
-// 1. Los nacimientos del país, en el lugar de la referencia del mapa (que todavía no está), y cuánto bajaron
+// 1. Los nacimientos del país, en el lugar de la referencia del mapa (que todavía no está), y cuánto bajaron. Con
+// letras más grandes que las de DetalleAnios, unas 1,4 a 1,5 veces: el autor pidió el 13/12/2026 agrandarlas ("queda
+// pequeñísimo"). Al costado de la cifra no quedaba lugar para la barra, así que cada barra va debajo de su año y su
+// cifra, a todo el ancho, y el bloque crece hacia abajo, sobre el mar: a la izquierda está la costa (x ≈ 500 hasta
+// y ≈ 1100) y más abajo, las Malvinas (hasta x ≈ 445). La hoja de papel la pone ArranqueSatelite (ALTO_HOJA_DETALLE).
+const LETRA_DETALLE = { nombre: 0.036, unidad: 0.026, anio: 0.033, cifra: 0.063, caja: 1.4 };
 const DetallePais: React.FC<{ f: number }> = ({ f }) => {
-  const { W, L, z, referencia } = useMapaGris(CUATRO);
+  const { W, H, L, z, referencia } = useMapaGris(CUATRO);
+  const { fps } = useVideoConfig();
   // "Etiquetas: fundido de 15 cuadros (E)", cuando empieza la parte de las jurisdicciones (la guía no mide la curva:
   // suave en los dos extremos)
   const sale = tramo(f, C.tituloProvincias[0], 15, Easing.inOut(Easing.quad));
   if (sale >= 1) return null;
+  const ancho = W - z.right - referencia.x;
+  const filas = [
+    { anio: datos.anioPico, valor: datos.pico, texto: n0(datos.pico), desde: C.anioIni, cifraDesde: C.pico, color: ANTES },
+    { anio: datos.anioUlt, valor: datos.nUlt, texto: n0(datos.nUlt), desde: C.anioFin, cifraDesde: C.ult, color: AHORA },
+  ];
+  const mayor = Math.max(...filas.map((fila) => fila.valor));
   return (
-    <div style={{ opacity: 1 - sale }}>
-      <DetalleAnios
-        f={f}
-        x={referencia.x}
-        y={referencia.y}
-        ancho={W - z.right - referencia.x}
-        nombre="Argentina"
-        unidad="nacimientos registrados"
-        desde={C.argentina}
-        desdeUnidad={C.argentina + 3}
-        cifraAncho={0.16 * W}
-        filas={[
-          { anio: datos.anioPico, valor: datos.pico, texto: n0(datos.pico), desde: C.anioIni, cifraDesde: C.pico, color: ANTES },
-          { anio: datos.anioUlt, valor: datos.nUlt, texto: n0(datos.nUlt), desde: C.anioFin, cifraDesde: C.ult, color: AHORA },
-        ]}
-      >
-        <div style={{ marginTop: 0.012 * L }}>
-          {/* la caja se barre cuando la voz dice la cifra */}
-          <CifraEnCaja L={L} f={f} t0={C.baja - 16} nombre={`Cuánto bajó en ${datos.anioUlt - datos.anioPico} años`} cifra={variacion(datos.caida)} />
-        </div>
-      </DetalleAnios>
+    <div style={{ position: "absolute", left: referencia.x, top: referencia.y, width: ancho, opacity: 1 - sale }}>
+      <Bajada f={f} desde={C.argentina} L={L} H={H} style={{ fontFamily: COURIER, fontWeight: 700, fontSize: LETRA_DETALLE.nombre * L, lineHeight: 1.2, color: TINTA }}>
+        Argentina
+      </Bajada>
+      <Bajada f={f} desde={C.argentina + 3} L={L} H={H} style={{ fontFamily: COURIER, fontStyle: "italic", fontSize: LETRA_DETALLE.unidad * L, lineHeight: 1.25, color: GRIS }}>
+        nacimientos registrados
+      </Bajada>
+      {filas.map(({ anio, valor, texto, desde, cifraDesde, color }) => {
+        // como en DetalleAnios: la fila entra en `desde`, la barra crece y la cifra sube cuando la voz la dice
+        const barra = barraQueCrece(f, desde, fps);
+        const cifra = tramo(f, cifraDesde, 5, Easing.out(Easing.cubic));
+        return (
+          <div key={anio} style={{ marginTop: 0.01 * H, opacity: f < desde ? 0 : interpolate(f, [desde, desde + 3], [0.4, 1], clamp) }}>
+            <div style={{ display: "flex", alignItems: "baseline" }}>
+              <div style={{ width: 0.1 * W, fontFamily: COURIER, fontWeight: 700, fontSize: LETRA_DETALLE.anio * L, color: TINTA }}>{anio}</div>
+              <div
+                style={{
+                  fontFamily: ANTON,
+                  fontSize: LETRA_DETALLE.cifra * L,
+                  lineHeight: 1.05,
+                  color: TINTA,
+                  opacity: cifra,
+                  translate: cifra < 1 ? `0px ${(1 - cifra) * 0.01 * H}px` : undefined,
+                }}
+              >
+                {texto}
+              </div>
+            </div>
+            <div style={{ width: ((ancho * valor) / mayor) * barra, height: 0.016 * H, marginTop: 0.003 * H, background: color }} />
+          </div>
+        );
+      })}
+      <div style={{ marginTop: 0.016 * L }}>
+        {/* la caja se barre cuando la voz dice la cifra. El nombre va en dos renglones: en uno no entra con esta letra */}
+        <CifraEnCaja
+          L={L}
+          f={f}
+          t0={C.baja - 16}
+          nombre={
+            <>
+              Cuánto bajó
+              <br />
+              en {datos.anioUlt - datos.anioPico} años
+            </>
+          }
+          renglones={2}
+          cifra={variacion(datos.caida)}
+          escala={LETRA_DETALLE.caja}
+        />
+      </div>
     </div>
   );
 };

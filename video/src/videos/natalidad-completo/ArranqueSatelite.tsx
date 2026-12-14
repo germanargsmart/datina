@@ -27,6 +27,9 @@ export const DURACION_ALEJA = ALEJA.cuadros.at(-1)!;
 const NITIDEZ = 2;
 // "Escala al entrar (A, tarjeta)": la hoja del detalle, con las claves medidas por pose
 const TARJETA = [0.64, 0.81, 0.9, 0.94, 0.97, 0.99, 1];
+// El alto de la hoja del detalle del país, que lleva DetallePais (en NatalidadCompleto): 0,2 H hasta que el autor pidió
+// letras más grandes (13/12/2026)
+const ALTO_HOJA_DETALLE = 0.31;
 // La imagen y las hojas se funden en 14 cuadros y terminan 4 antes del corte
 export const FUNDIDO = { antes: 18, dura: 14 };
 
@@ -109,8 +112,9 @@ export const ArranqueSatelite: React.FC<{ f: number; m: MomentosPais; rotulos: s
           ...hoja(m.argentina - 4),
           left: referencia.x - 0.025 * W,
           top: referencia.y - 0.018 * H,
-          width: W - z.right - referencia.x + 0.04 * W,
-          height: 0.2 * H,
+          // con las barras a todo el ancho, un poco más a la derecha para que les quede el mismo margen que a la izquierda
+          width: W - z.right - referencia.x + 0.052 * W,
+          height: ALTO_HOJA_DETALLE * H,
         }}
       />
     </AbsoluteFill>

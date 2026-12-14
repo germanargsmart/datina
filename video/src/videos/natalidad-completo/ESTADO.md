@@ -112,6 +112,15 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   los tres (los cuadros 320 a 400, 850 a 970 y 1600 a 1760, a media escala y sin masterizar) en
   `out/natalidad-completo/cajas/`. Las cifras sin caja (las de los años en las barras) siguen con el pulso de
   `tick-dato`. Solo sonido: la caja se ve igual que antes.
+- **El cuadro de la Argentina, más grande:** el autor vio la versión 4 y pidió agrandar las letras del cuadro blanco del
+  comienzo ("queda pequeñísimo"): el de "Argentina", no el del título. `DetallePais` ya no usa `DetalleAnios` (que sigue
+  igual para Tierra del Fuego y los otros videos): las letras van entre 1,4 y 1,5 veces más grandes (el nombre de 26 a
+  39 px, los años de 24 a 36, las cifras de 45 a 68, la caja de 49 a 76) y "nacimientos registrados" 1,37 (de 20 a 28:
+  más grande no entra en un renglón). Al costado de las cifras grandes no quedaba lugar para las barras: cada barra va
+  debajo de su año y su cifra, a todo el ancho. "Cuánto bajó en 10 años" va en dos renglones (`renglones` de
+  `CifraEnCaja`, para que el nombre siga escondido hasta su entrada). La hoja de papel crece hacia abajo, de 0,2 H a
+  0,31 H (`ALTO_HOJA_DETALLE` en `ArranqueSatelite.tsx`), sobre el mar: la costa llega a x ≈ 500 hasta y ≈ 1100 y las
+  Malvinas, a x ≈ 445, y la hoja empieza en x ≈ 526. El detalle de Tierra del Fuego quedó con las letras de antes.
 
 ## Controles del 12 y 13 de diciembre de 2026
 
@@ -156,6 +165,11 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   `caja-golpe.wav`: 8, en los cuadros 343, 741, 871, 887, 927, 948, 1433 y 1531 (entre 0,75 y 0,97). En las edades, de
   1600 a 1760, nada pasa de 0,37, lo mismo que en el resto del video sin golpes. `npm run lint` sin errores. Nadie lo
   escuchó todavía.
+- Con el cuadro de la Argentina agrandado: las dos hojas de contacto (todo el texto dentro de la zona segura; la hoja de
+  papel se pasa del borde derecho, como antes, y el texto queda adentro), los cuadros 15, 215, 355, 360 y 400 mirados
+  uno por uno (en una primera prueba "Cuánto bajó" se veía desde el cuadro 15, suelto sobre el satélite: corregido con
+  `renglones`) y `npm run lint` sin errores. Exportado a `natalidad-completo-v5.mp4` y masterizado: 72,15 s, el mismo sonido que la v4 (−14 LUFS y
+  pico de −2,4 dB después de masterizar).
 
 ## Pendiente
 
