@@ -112,7 +112,8 @@ Boca Juniors     1-0  Rosario Central
 """
 
 # 1993: la suspensión anotada abajo de los goleadores (vale el partido terminado otro día), las notas del final que repiten un partido
-# con el resultado que quedó ("won the points:", en la línea de abajo o en la misma) y la Primera B Nacional con el título de página
+# con el resultado que quedó ("won the points:", en la línea de abajo o en la misma), dos adjudicados ("1-2 awd 1-0", jugado, y "awd"
+# sin jugar) y la Primera B Nacional con el título de página
 PAGINA_1993 = """<html><body><pre>
 Argentina 1993
 
@@ -128,6 +129,8 @@ Talleres (Cba.)       2-2    River Plate
 Round 2
 [May 2]
 Belgrano (Cba.)       2-0    Hurac&aacute;n                [at C&oacute;rdoba]
+Independiente         1-2 awd 1-0  Racing Club
+San Lorenzo           awd    Platense            [awarded 2-0]
 
 Notes:
 . V&eacute;lez Sarsfield 1-1 Boca Juniors. Later, V&eacute;lez Sarsfield won the points:
@@ -204,16 +207,25 @@ with tempfile.TemporaryDirectory() as d:
 
     # 1993
     p93 = [x for x in ps if x["_pagina"] == "arg93.html"]
-    control(len(p93) == 3, f"1993: tres partidos (las notas no son otros partidos y la B Nacional no entra): {len(p93)}")
+    control(len(p93) == 5, f"1993: cinco partidos (las notas no son otros partidos y la B Nacional no entra): {len(p93)}")
     x = par.get(("arg93.html", "Belgrano de Córdoba", "Huracán"))
     control(x and x["goles_local"] == 2 and x["fecha"] == "1993-05-02",
             "1993: con la suspensión anotada abajo de los goleadores, vale el partido terminado otro día")
     x = par.get(("arg93.html", "Vélez Sarsfield", "Boca Juniors"))
-    control(x and x["resultado"] == "L" and x["tipo"] == "adjudicado" and (x["goles_local"], x["goles_visitante"]) == (1, 0),
-            "1993: la nota \"won the points:\" con el partido en la línea de abajo corrige el resultado")
+    control(x and x["resultado"] == "L" and x["tipo"] == "adjudicado" and (x["goles_local"], x["goles_visitante"]) == (1, 1)
+            and x["marcador_adjudicado"] == "1-0" and (x["_cgl"], x["_cgv"]) == (1, 0),
+            "1993: la nota \"won the points:\" con el partido en la línea de abajo corrige el resultado y deja los goles de la cancha")
     x = par.get(("arg93.html", "Talleres de Córdoba", "River Plate"))
-    control(x and x["resultado"] == "V" and x["tipo"] == "adjudicado",
-            "1993: la nota \"lost the points:\" con el partido en la misma línea corrige el resultado")
+    control(x and x["resultado"] == "V" and x["tipo"] == "adjudicado" and (x["goles_local"], x["goles_visitante"]) == (2, 2),
+            "1993: la nota \"lost the points:\" con el partido en la misma línea corrige el resultado y deja los goles de la cancha")
+    x = par.get(("arg93.html", "Independiente", "Racing Club"))
+    control(x and x["resultado"] == "L" and x["tipo"] == "adjudicado" and (x["goles_local"], x["goles_visitante"]) == (1, 2)
+            and x["marcador_adjudicado"] == "1-0" and (x["_cgl"], x["_cgv"]) == (1, 0),
+            f"1993: \"1-2 awd 1-0\" gana el local, con los goles de la cancha y el resultado del escritorio aparte: {x}")
+    x = par.get(("arg93.html", "San Lorenzo", "Platense"))
+    control(x and x["resultado"] == "L" and x["tipo"] == "adjudicado" and (x["goles_local"], x["goles_visitante"]) == ("", "")
+            and x["marcador_adjudicado"] == "2-0" and (x["_cgl"], x["_cgv"]) == (2, 0),
+            f"1993: un adjudicado sin jugar no tiene goles, y los controles cuentan el 2-0: {x}")
 
     # tablas
     cuenta, mal = H.control_tablas(ps, tablas, reglas)
@@ -236,17 +248,17 @@ with tempfile.TemporaryDirectory() as d:
     with contextlib.redirect_stdout(io.StringIO()):
         H.main()
     filas = list(csv.DictReader(open(salida, encoding="utf-8")))
-    control(len(filas) == 13 and list(filas[0]) == H.CAMPOS, f"con la línea de base cumplida escribe los trece partidos: {len(filas)}")
+    control(len(filas) == 15 and list(filas[0]) == H.CAMPOS, f"con la línea de base cumplida escribe los quince partidos: {len(filas)}")
     control([f["anio"] for f in filas] == sorted(f["anio"] for f in filas), "la tabla va en orden de año")
 
-    # lo que baja la página (scripts/futbol_historial_sitio.py), armado con esos trece partidos
+    # lo que baja la página (scripts/futbol_historial_sitio.py), armado con esos quince partidos
     datos = cache / "datos"
     (datos / "historial").mkdir(parents=True)
     (datos / "historial" / "club-que-ya-no-esta.json").write_text("[]", encoding="utf-8")
     S.armar_json(datos, origen=salida)
     ind = json.loads((datos / "historial" / "indice.json").read_text(encoding="utf-8"))
     nombres = [c["nombre"] for c in ind["clubes"]]
-    control(ind["partidos"] == 13 and sum(c["pj"] for c in ind["clubes"]) == 26,
+    control(ind["partidos"] == 15 and sum(c["pj"] for c in ind["clubes"]) == 30,
             "página: cada partido está en el archivo de sus dos clubes")
     control(not (datos / "historial" / "club-que-ya-no-esta.json").exists() and all(
         (datos / "historial" / f"{c['archivo']}.json").exists() for c in ind["clubes"]), "página: un archivo por club, y se borran los de clubes que ya no están")
@@ -262,6 +274,9 @@ with tempfile.TemporaryDirectory() as d:
     boca = json.loads((datos / "historial" / "boca-juniors.json").read_text(encoding="utf-8"))
     control(any(ind["competencias"][x[7]] == "liguilla" for x in boca) and ind["por_competencia"]["liguilla"] == 1,
             "página: la competencia de cada partido y cuántos hay de cada una")
+    sl = [x for x in json.loads((datos / "historial" / "san-lorenzo.json").read_text(encoding="utf-8")) if x[0] == 1993]
+    control(len(sl) == 1 and sl[0][4:7] == [None, None, "G"] and ind["tipos"][sl[0][8]] == "adjudicado",
+            f"página: el adjudicado sin jugar, ganado y sin goles: {sl}")
     control(ind["series"] == [] and ind["hasta"] == "2000-08-12",
             f"página: sin series de cien partidos, y la fecha del último partido con fecha: {ind['hasta']}")
 

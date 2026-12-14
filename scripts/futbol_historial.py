@@ -45,7 +45,8 @@ UA = {"User-Agent": "Mozilla/5.0 (datina.com.ar, datos abiertos)"}
 SALIDA = MANUAL / "futbol_partidos_historia.csv"
 # Renglones que parecen partidos y no lo son (notas, encabezados, el resto de un suspendido), cada uno con su motivo
 NOTAS = MANUAL / "futbol_historial_notas.csv"
-CAMPOS = ["temporada", "anio", "competencia", "torneo", "fecha", "local", "visitante", "goles_local", "goles_visitante", "resultado", "tipo", "fuente"]
+CAMPOS = ["temporada", "anio", "competencia", "torneo", "fecha", "local", "visitante", "goles_local", "goles_visitante", "resultado", "tipo",
+          "marcador_adjudicado", "fuente"]
 NO_TEMPORADA = {"argchamp.html", "argcuphist.html", "argchamp-performances.html", "arghist.html", "argalltime.html", "argall.html",
                 # 1892: la liga se disolvió y se jugaron partidos sin campeonato ("1892 no championship" en argchamp.html)
                 "arg1892.html"}
@@ -286,10 +287,10 @@ def leer_pagina(f, anio):
         ln = ln.replace(INDICE, "")
         # "3-2 aet  Boca Juniors", "1-0 aet PK 6-5  Unión (SF)": vale el resultado del alargue (los penales no son goles)
         ln = re.sub(r"(\d+\s*[-:]\s*\d+)\s+aet(?:\s+PK\s+\d+\s*-\s*\d+)?(?=\s)", r"\1", ln)
-        # "1-2 awd 1-0  Boca Juniors": se jugó 1-2 y se dio 1-0
-        aw = re.search(r"\d+\s*-\s*\d+\s+awd\s+(\d+)\s*-\s*(\d+)", ln)
+        # "1-2 awd 1-0  Boca Juniors": se jugó 1-2 y se dio 1-0 (quedan los goles de la cancha y el resultado del escritorio)
+        aw = re.search(r"(\d+\s*-\s*\d+)\s+awd\s+(\d+)\s*-\s*(\d+)", ln)
         if aw:
-            ln = ln[:aw.start()] + f"{aw[1]}-{aw[2]}" + ln[aw.end():] + f" [awarded {aw[1]}-{aw[2]}]"
+            ln = ln[:aw.start()] + aw[1] + ln[aw.end():] + f" [awarded {aw[2]}-{aw[3]}]"
         s = ln.strip()
         if not s:
             continue
@@ -354,7 +355,8 @@ def leer_pagina(f, anio):
                 d["puntos"] = (pts[1], pts[2].lower())   # "not continued, Tigre won points": el resultado es para Tigre
             a = ADJ.search(nota)
             if a:
-                d.update(ga=a["ga"], gb=a["gb"], clase="awd")
+                # lo que se jugó queda como goles, y lo que se dio en el escritorio como resultado
+                d.update(campo=(d["ga"], d["gb"]), ga=a["ga"], gb=a["gb"], clase="awd")
             elif re.search(r"(?i)suspended|abandoned", nota) and not anulado:
                 # el resultado del momento. "not continued" o "score stood": quedó así y cuenta (las tablas de los años veinte
                 # lo cuentan). "continued on", "played again": vale la línea de después, esté donde esté en el torneo.
@@ -459,6 +461,14 @@ def partidos_de(cache, paginas, reglas, todos=False):
                     if not c and x["dentro"]:
                         sin_club[(n, p)] += 1
                 continue
+            # los goles de los controles (los que cuentan las tablas de las páginas: el resultado del escritorio, si tiene cifras) y los
+            # que se publican (solo los de la cancha, decisión del autor del 14 de diciembre de 2026)
+            cgl, cgv = (gl, gv) if con_cifras(x["ga"], x["gb"]) or x["clase"] == "wp" else ("", "")
+            pgl, pgv, adj = cgl, cgv, ""
+            if x["clase"] == "awd":
+                campo = x.get("campo")
+                pgl, pgv = (int(campo[0].strip("~")), int(campo[1].strip("~"))) if campo and con_cifras(*campo) else ("", "")
+                adj = f"{gl}-{gv}" if con_cifras(x["ga"], x["gb"]) else ""
             fecha = ""
             if x["fecha"]:
                 mes, dia = x["fecha"]
@@ -473,9 +483,8 @@ def partidos_de(cache, paginas, reglas, todos=False):
             if x["clase"] == "wp":
                 res = "L" if x["ga"] == "wp" else "V"
             partidos.append({"temporada": temporada, "anio": anio, "torneo": x["torneo"], "fecha": fecha, "local": ca, "visitante": cb,
-                             "goles_local": gl if con_cifras(x["ga"], x["gb"]) or x["clase"] == "wp" else "",
-                             "goles_visitante": gv if con_cifras(x["ga"], x["gb"]) or x["clase"] == "wp" else "",
-                             "resultado": res, "tipo": tipo, "fuente": BASE + p, "_linea": x["linea"], "_pagina": p,
+                             "goles_local": pgl, "goles_visitante": pgv, "_cgl": cgl, "_cgv": cgv,
+                             "resultado": res, "tipo": tipo, "marcador_adjudicado": adj, "fuente": BASE + p, "_linea": x["linea"], "_pagina": p,
                              "competencia": x["competencia"], "_dentro": x["dentro"], "_seccion": x["seccion"],
                              "_sigue": x.get("sigue", "cerca" if x["clase"] == "abd" else "")})
         for t in tablas:
@@ -492,11 +501,13 @@ def partidos_de(cache, paginas, reglas, todos=False):
             x["_reemplazado"] = True
         siguiente[clave] = i
     partidos = [x for x in partidos if not x.get("_reemplazado")]
-    # Las notas que dicen con qué resultado quedó un partido: vale ese, como adjudicado (el último de esos clubes antes de la nota)
+    # Las notas que dicen con qué resultado quedó un partido ("won the points:", "awarded:"): vale ese, como adjudicado (el último de
+    # esos clubes antes de la nota). Los goles de la cancha no cambian: el resultado del escritorio va en marcador_adjudicado
     for p, linea, ca, cb, gl, gv in correcciones:
         antes = [x for x in partidos if x["_pagina"] == p and x["local"] == ca and x["visitante"] == cb and x["_linea"] < linea]
-        if antes and (antes[-1]["goles_local"], antes[-1]["goles_visitante"]) != (gl, gv):
-            antes[-1].update(goles_local=gl, goles_visitante=gv, resultado="L" if gl > gv else "V" if gl < gv else "E", tipo="adjudicado")
+        if antes and (antes[-1]["_cgl"], antes[-1]["_cgv"]) != (gl, gv):
+            antes[-1].update(_cgl=gl, _cgv=gv, resultado="L" if gl > gv else "V" if gl < gv else "E", tipo="adjudicado",
+                             marcador_adjudicado=f"{gl}-{gv}")
     return partidos, sin_club, tablas_todas
 
 
@@ -505,11 +516,11 @@ def partidos_de(cache, paginas, reglas, todos=False):
 def totales(partidos):
     t = collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0])
     for x in partidos:
-        for club, propio, ajeno, gana in ((x["local"], "goles_local", "goles_visitante", "L"), (x["visitante"], "goles_visitante", "goles_local", "V")):
+        for club, propio, ajeno, gana in ((x["local"], "_cgl", "_cgv", "L"), (x["visitante"], "_cgv", "_cgl", "V")):
             r = t[club]
             r[0] += 1
             r[1 if x["resultado"] == gana else 2 if x["resultado"] == "E" else 3] += 1
-            if x["goles_local"] != "":
+            if x["_cgl"] != "":
                 r[4] += int(x[propio]); r[5] += int(x[ajeno])
     return t
 
@@ -548,14 +559,14 @@ def sumas(ps, idx):
     """G, W, D, L, GF y GC de cada club de idx en los partidos ps."""
     r = [[0] * 6 for _ in idx]
     for x in ps:
-        for club, propio, ajeno, gana in ((x["local"], "goles_local", "goles_visitante", "L"),
-                                          (x["visitante"], "goles_visitante", "goles_local", "V")):
+        for club, propio, ajeno, gana in ((x["local"], "_cgl", "_cgv", "L"),
+                                          (x["visitante"], "_cgv", "_cgl", "V")):
             if club not in idx:
                 continue
             f = r[idx[club]]
             f[0] += 1
             f[1 if x["resultado"] == gana else 2 if x["resultado"] == "E" else 3] += 1
-            if x["goles_local"] != "":
+            if x["_cgl"] != "":
                 f[4] += int(x[propio]); f[5] += int(x[ajeno])
     return r
 
@@ -567,14 +578,14 @@ def tramo_exacto(ps, idx, objetivo):
     acum = [[0] * 6 for _ in idx]
     pref, apar = [[r[:] for r in acum]], [0]
     for x in ps:
-        for club, propio, ajeno, gana in ((x["local"], "goles_local", "goles_visitante", "L"),
-                                          (x["visitante"], "goles_visitante", "goles_local", "V")):
+        for club, propio, ajeno, gana in ((x["local"], "_cgl", "_cgv", "L"),
+                                          (x["visitante"], "_cgv", "_cgl", "V")):
             if club not in idx:
                 continue
             r = acum[idx[club]]
             r[0] += 1
             r[1 if x["resultado"] == gana else 2 if x["resultado"] == "E" else 3] += 1
-            if x["goles_local"] != "":
+            if x["_cgl"] != "":
                 r[4] += int(x[propio]); r[5] += int(x[ajeno])
         pref.append([r[:] for r in acum])
         apar.append(apar[-1] + (x["local"] in idx) + (x["visitante"] in idx))
