@@ -1347,6 +1347,22 @@ const TX = {
     `empató ${n0(dpt.fut_sel_e)} ${yE(`perdió ${n0(dpt.fut_sel_p)}`)}. ${dpt.fut_riv_1} es el rival que más enfrentó: ${n0(dpt.fut_riv_1_pj)} partidos, con ` +
     `${n0(dpt.fut_riv_1_g)} victorias argentinas, ${n0(dpt.fut_riv_1_e)} empates ${yE(`${n0(dpt.fut_riv_1_p)} derrotas`)}. ` +
     `Con Brasil jugó ${n0(dpt.fut_bra_pj)}: ganó ${n0(dpt.fut_bra_g)}, empató ${n0(dpt.fut_bra_e)} ${yE(`perdió ${n0(dpt.fut_bra_p)}`)}.`,
+  // los títulos de Primera de cada club, con el criterio de la AFA (13 de diciembre de 2026, tercer PR de Deportes). El último título puede ser
+  // el de la tabla anual, que se nombra distinto
+  "tit-clubes": `${dpt.tit_1} es el club con más títulos de Primera División: ${n0(dpt.tit_1_n)}, ${n0(dpt.tit_1_pro)} de ellos en el profesionalismo. ` +
+    `Le siguen ${dpt.tit_2}, con ${n0(dpt.tit_2_n)}, ${yE(`${dpt.tit_3}, con ${n0(dpt.tit_3_n)}`)}. De ${dpt.tit_ini} a ${dpt.tit_ult} fueron campeones ` +
+    `${n0(dpt.tit_clubes)} clubes, ${n0(dpt.tit_clubes_pro)} de ellos en el profesionalismo. ${dpt.tit_ama}, con ${n0(dpt.tit_ama_n)} títulos de ` +
+    `${dpt.tit_ama_ini} a ${dpt.tit_ama_fin}, es el que más ganó en la era amateur. El último título, el ` +
+    `${dpt.tit_ult_torneo.startsWith("Campeón de Liga") ? "de la tabla anual" : dpt.tit_ult_torneo} de ${dpt.tit_ult}, fue para ${dpt.tit_ult_campeon}.`,
+  "tit-historia": `${dpt.tit_ant} estuvo solo en el primer puesto de ${dpt.tit_ant_desde} a ${dpt.tit_ant_hasta}. Después pasaron por ese puesto, solos ` +
+    `o empatados, ${lista(dpt.tit_entre)}. Desde ${dpt.tit_lider_desde}, ${dpt.tit_lider} es el club con más títulos: en ${dpt.tit_ult} suma ` +
+    `${n0(dpt.tit_1_n)}, ${n0(dpt.tit_1_n - dpt.tit_2_n)} más que ${dpt.tit_2}.`,
+  "tit-decadas": `De los ${n0(dpt.tit_total)} títulos de Primera División, de ${dpt.tit_ini} a ${dpt.tit_ult}, ${n0(dpt.tit_cinco_n)} fueron de los ` +
+    `cinco clubes con más títulos (el ${pct(dpt.tit_cinco_pct)}), y en el profesionalismo, desde ${dpt.tit_pro_ini}, ${n0(dpt.tit_cinco_pro)} de ` +
+    `${n0(dpt.tit_pro)} (el ${pct(dpt.tit_cinco_pct_pro)}).` +
+    (dpt.tit_dec_todos.length ? ` En ${dpt.tit_dec_todos.length > 1 ? "las décadas de " + lista(dpt.tit_dec_todos.map(String)) : "la década de " + dpt.tit_dec_todos[0]} ` +
+      `ganaron todos los títulos.` : "") +
+    ` Desde ${dpt.tit_rec_desde} ganaron ${n0(dpt.tit_rec_cinco)} de los ${n0(dpt.tit_rec_n)}, y hubo ${n0(dpt.tit_rec_clubes)} campeones distintos.`,
   // ---- construcción y vivienda (etapa 18)
   // la cifra destacada ya dice la variación frente al mismo mes del año anterior: el texto empieza por lo que va del año
   isac: `Entre enero y ${MESES[CN.isac_ytd.mes - 1]} de ${CN.isac_ytd.anio}, la actividad de la construcción medida por el ISAC ${creceCae(CN.isac_ytd.var)} contra los mismos meses de ${CN.isac_ytd.anio - 1}. ` +
@@ -3889,6 +3905,13 @@ const CLAVE = {
     `goles de ${dpt.fut_gol_1}, el que más hizo`],
   "f-seleccion-rivales": [n0(dpt.fut_sel_g), `partidos ganó la Selección mayor de los ${n0(dpt.fut_sel_pj)} que jugó de ${dpt.fut_sel_ini} a ${dpt.fut_sel_ult_anio}`,
     `ganados de ${n0(dpt.fut_sel_pj)} jugados`],
+  "f-titulos-clubes": [n0(dpt.tit_1_n), `títulos de Primera División ganó ${dpt.tit_1}, más que cualquier otro club, de ${dpt.tit_ini} a ${dpt.tit_ult}`,
+    `títulos de ${dpt.tit_1}, el que más ganó`],
+  // un año: desde cuándo el que más títulos tiene está solo arriba (como "Desde ${...}" en el texto). Sin n0, que le pondría el punto de miles
+  "f-titulos-historia": [String(dpt.tit_lider_desde), `es el año desde el que ${dpt.tit_lider} es el club con más títulos de Primera División, y en ` +
+    `${dpt.tit_ult} suma ${n0(dpt.tit_1_n)}`, `desde entonces, ${dpt.tit_lider} es el club con más títulos`],
+  "f-titulos-decadas": [pct(dpt.tit_cinco_pct), `de los ${n0(dpt.tit_total)} títulos de Primera División, de ${dpt.tit_ini} a ${dpt.tit_ult}, fueron ` +
+    `de los cinco clubes con más títulos: ${lista(dpt.tit_cinco)}`, `de los títulos, de los cinco clubes que más ganaron`],
   "f-receptivo": [n1(tu.turistas / 1e6), `millones de turistas no residentes llegaron al país en ${tu.anio}`, `millones en ${tu.anio}, por todos los pasos de frontera`],
   "f-hoteles": [n1(tu.eoh_total), `millones de viajeros se hospedaron en hoteles y parahoteles en ${tu.eoh_anio}`, `millones en ${tu.eoh_anio}, en las localidades relevadas`],
   // E11: la cifra de la vista inicial, cada 1.000 habitantes. Antes era la cantidad de CABA, que está en la otra vista

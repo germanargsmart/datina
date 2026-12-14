@@ -716,6 +716,17 @@
    ]
   },
   {
+   "id": "org:afa",
+   "nombre": "AFA, Asociación del Fútbol Argentino",
+   "sigla": "AFA",
+   "depende": "Asociación del Fútbol Argentino",
+   "url": "https://www.afa.com.ar/es/pages/campeones-de-primera-division",
+   "alias": [
+    "AFA",
+    "Asociación del Fútbol Argentino"
+   ]
+  },
+  {
    "id": "org:ats",
    "nombre": "Secretaría del Tratado Antártico",
    "sigla": "ATS",
@@ -3068,6 +3079,18 @@
    }
   },
   {
+   "id": "ds:futbol_titulos.csv",
+   "nombre": "Campeones de Primera División de la AFA desde 1891, comparados año por año con la lista de la RSSSF",
+   "fuente": "org:afa",
+   "ruta": "datos/manual/futbol_titulos.csv",
+   "armado": "2026-12-13",
+   "url": "https://www.afa.com.ar/es/pages/campeones-de-primera-division",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "\"manual\" / \"futbol_titulos.csv\""
+   }
+  },
+  {
    "id": "ds:antartida_instalaciones.csv",
    "nombre": "Lista de instalaciones antárticas, fija, de noviembre de 2024",
    "fuente": "org:comnap",
@@ -3487,6 +3510,54 @@
     {
      "archivo": "scripts/02_procesar.py",
      "contiene": "\"futbol_seleccion_rivales\": futbol_seleccion_rivales"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_titulos.csv",
+   "a": "f-titulos-clubes",
+   "tabla": "futbol_titulos_clubes",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_titulos.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_titulos_clubes\": futbol_titulos_clubes"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_titulos.csv",
+   "a": "f-titulos-historia",
+   "tabla": "futbol_titulos",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_titulos.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_titulos\": futbol_titulos"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_titulos.csv",
+   "a": "f-titulos-decadas",
+   "tabla": "futbol_titulos_decadas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_titulos.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_titulos_decadas\": futbol_titulos_decadas"
     }
    ]
   },

@@ -9808,6 +9808,59 @@ fut_riv1 = futbol_seleccion_rivales.iloc[0]
 fut_bra = futbol_seleccion_rivales[futbol_seleccion_rivales.rival == "Brasil"].iloc[0]
 fut_sel_ult = fut_partidos.iloc[-1]
 
+# Los títulos de Primera División de cada club (sección Deportes, tercer PR de docs/roadmap/DEPORTES.md): los arma scripts/futbol_titulos.py
+# con la lista de RSSSF y la de campeones de la AFA, que es el criterio de qué cuenta (cuenta_afa). Queda afuera el título de 1891 que
+# RSSSF da compartido con Caledonians y la AFA da solo a Saint Andrew's. Cada título va en uno de tres tramos, uno al lado del otro:
+# amateurs de la asociación oficial (1891 a 1934), de las ligas disidentes amateurs (la Federación Argentina de Football, de 1912 a 1914,
+# y la Asociación Amateurs de Football, de 1919 a 1926) y profesionales (desde 1931, con la Liga Argentina de Football, que también fue
+# disidente, hasta 1934). Las copas nacionales (Copa de la Liga Profesional, Copa Argentina) no son títulos de Primera para la AFA
+import collections
+tit_todos = pd.read_csv(RAIZ / "datos" / "manual" / "futbol_titulos.csv", keep_default_na=False)
+assert set(tit_todos.cuenta_afa) <= {"sí", "no"} and set(tit_todos.era) <= {"amateur", "profesional"}, "Títulos: un valor inesperado en futbol_titulos.csv"
+futbol_titulos = tit_todos[tit_todos.cuenta_afa == "sí"].drop(columns="cuenta_afa").reset_index(drop=True)
+tit_tramo = ["profesional" if e == "profesional" else "disidente" if d else "amateur" for e, d in zip(futbol_titulos.era, futbol_titulos.liga_disidente)]
+tit_x = futbol_titulos.assign(tramo=tit_tramo)
+futbol_titulos_clubes = (tit_x.groupby("campeon")
+                         .agg(amateur=("tramo", lambda t: int((t == "amateur").sum())), disidente=("tramo", lambda t: int((t == "disidente").sum())),
+                              profesional=("tramo", lambda t: int((t == "profesional").sum())), total=("tramo", "size"),
+                              primero=("anio", "min"), ultimo=("anio", "max")).reset_index().rename(columns={"campeon": "club"}))
+futbol_titulos_clubes = futbol_titulos_clubes.sort_values(["total", "profesional", "primero", "club"], ascending=[False, False, True, True]).reset_index(drop=True)
+assert futbol_titulos_clubes.total.sum() == len(futbol_titulos) and (futbol_titulos_clubes[["amateur", "disidente", "profesional"]].sum(axis=1) == futbol_titulos_clubes.total).all()
+# los cinco que más ganaron: sin empate en el quinto puesto, para que el grupo sea uno solo
+assert futbol_titulos_clubes.total.iloc[4] > futbol_titulos_clubes.total.iloc[5], "Títulos: empate en el quinto puesto, el grupo de los cinco no es uno solo"
+tit_cinco = list(futbol_titulos_clubes.club.iloc[:5])
+# por década (1890 es de 1890 a 1899, y la última llega hasta el último año con datos)
+tit_ult = int(futbol_titulos.anio.max())
+tit_x["decada"] = tit_x.anio // 10 * 10
+futbol_titulos_decadas = (tit_x.groupby("decada")
+                          .agg(titulos=("campeon", "size"), de_los_cinco=("campeon", lambda c: int(c.isin(tit_cinco).sum())),
+                               clubes_campeones=("campeon", "nunique"), campeones=("campeon", lambda c: " · ".join(dict.fromkeys(c)))).reset_index())
+futbol_titulos_decadas.insert(1, "periodo", [f"{d} a {min(d + 9, tit_ult)}" for d in futbol_titulos_decadas.decada])
+futbol_titulos_decadas.insert(4, "de_los_demas", futbol_titulos_decadas.titulos - futbol_titulos_decadas.de_los_cinco)
+# quién tuvo más títulos en cada año: los períodos en que un club tuvo más que todos los demás (sin empate)
+tit_acum, tit_solos, tit_arriba = collections.Counter(), [], []
+for _ta in range(int(futbol_titulos.anio.min()), tit_ult + 1):
+    tit_acum.update(futbol_titulos.campeon[futbol_titulos.anio == _ta])
+    _tm = max(tit_acum.values())
+    _tq = sorted(k for k, v in tit_acum.items() if v == _tm)
+    tit_arriba.append((_ta, _tq))
+    if len(_tq) == 1 and tit_solos and tit_solos[-1]["club"] == _tq[0] and tit_solos[-1]["hasta"] == _ta - 1:
+        tit_solos[-1]["hasta"] = _ta
+    elif len(_tq) == 1:
+        tit_solos.append({"club": _tq[0], "desde": _ta, "hasta": _ta})
+tit_lider = tit_solos[-1]
+assert tit_lider["hasta"] == tit_ult and tit_lider["club"] == tit_cinco[0], "Títulos: el que más tiene hoy no es el primero de la tabla"
+# el período más largo antes del actual, y los clubes que estuvieron arriba (solos o empatados) entre ese período y el actual
+tit_ant = max(tit_solos[:-1], key=lambda x: (x["hasta"] - x["desde"], -x["desde"]))
+tit_entre = list(dict.fromkeys(c for a, q in tit_arriba if tit_ant["hasta"] < a < tit_lider["desde"] for c in q if c != tit_ant["club"]))
+tit_pro = futbol_titulos[futbol_titulos.era == "profesional"]
+tit_ama = futbol_titulos_clubes.assign(_a=futbol_titulos_clubes.amateur + futbol_titulos_clubes.disidente).sort_values("_a", ascending=False).iloc[0]
+tit_ama_anios = futbol_titulos.anio[(futbol_titulos.campeon == tit_ama.club) & (futbol_titulos.era == "amateur")]
+tit_dec = futbol_titulos_decadas
+tit_rec_desde = tit_ult // 10 * 10 - 10
+tit_rec = futbol_titulos[futbol_titulos.anio >= tit_rec_desde]
+tit_por_torneo = futbol_titulos.groupby("torneo").anio
+
 
 tablas = {
     "energia_hogares": anual[["anio", "total", "residencial", "resto", "pct_residencial",
@@ -9938,6 +9991,9 @@ tablas = {
     "futbol_mundiales_goles": fut_goles,
     "futbol_seleccion_rivales": futbol_seleccion_rivales,
     "futbol_seleccion_partidos": fut_partidos,
+    "futbol_titulos": futbol_titulos,
+    "futbol_titulos_clubes": futbol_titulos_clubes,
+    "futbol_titulos_decadas": futbol_titulos_decadas,
     "transito_provincias": transito_provincias,
     "transito_pais": transito_pais,
     "madres_adolescentes_nse": nse_ado,
@@ -10282,6 +10338,25 @@ resumen = {
         "fut_rivales": int(len(futbol_seleccion_rivales)), "fut_riv_1": fut_riv1.rival, "fut_riv_1_pj": int(fut_riv1.partidos),
         "fut_riv_1_g": int(fut_riv1.ganados), "fut_riv_1_e": int(fut_riv1.empatados), "fut_riv_1_p": int(fut_riv1.perdidos),
         "fut_bra_pj": int(fut_bra.partidos), "fut_bra_g": int(fut_bra.ganados), "fut_bra_e": int(fut_bra.empatados), "fut_bra_p": int(fut_bra.perdidos),
+        # los títulos de Primera División de cada club, con el criterio de la AFA
+        "tit_ini": int(futbol_titulos.anio.min()), "tit_ult": tit_ult, "tit_total": int(len(futbol_titulos)),
+        "tit_clubes": int(len(futbol_titulos_clubes)), "tit_clubes_pro": int((futbol_titulos_clubes.profesional > 0).sum()),
+        "tit_pro": int(len(tit_pro)), "tit_pro_ini": int(tit_pro.anio.min()), "tit_dis": int((futbol_titulos.liga_disidente != "").sum()),
+        "tit_1": futbol_titulos_clubes.club.iloc[0], "tit_1_n": int(futbol_titulos_clubes.total.iloc[0]), "tit_1_pro": int(futbol_titulos_clubes.profesional.iloc[0]),
+        "tit_2": futbol_titulos_clubes.club.iloc[1], "tit_2_n": int(futbol_titulos_clubes.total.iloc[1]),
+        "tit_3": futbol_titulos_clubes.club.iloc[2], "tit_3_n": int(futbol_titulos_clubes.total.iloc[2]),
+        "tit_ama": tit_ama.club, "tit_ama_n": int(tit_ama.amateur + tit_ama.disidente), "tit_ama_ini": int(tit_ama_anios.min()), "tit_ama_fin": int(tit_ama_anios.max()),
+        "tit_cinco": tit_cinco, "tit_cinco_pro": int(tit_pro.campeon.isin(tit_cinco).sum()),
+        "tit_cinco_pct_pro": r1(tit_pro.campeon.isin(tit_cinco).sum() / len(tit_pro) * 100),
+        "tit_cinco_n": int(futbol_titulos.campeon.isin(tit_cinco).sum()),
+        "tit_cinco_pct": r1(futbol_titulos.campeon.isin(tit_cinco).sum() / len(futbol_titulos) * 100),
+        "tit_dec_todos": [int(d) for d in tit_dec.decada[tit_dec.de_los_demas == 0]],
+        "tit_rec_desde": int(tit_rec_desde), "tit_rec_n": int(len(tit_rec)), "tit_rec_cinco": int(tit_rec.campeon.isin(tit_cinco).sum()),
+        "tit_rec_clubes": int(tit_rec.campeon.nunique()),
+        "tit_lider": tit_lider["club"], "tit_lider_desde": int(tit_lider["desde"]),
+        "tit_ant": tit_ant["club"], "tit_ant_desde": int(tit_ant["desde"]), "tit_ant_hasta": int(tit_ant["hasta"]), "tit_entre": tit_entre,
+        "tit_anual_ini": int(tit_por_torneo.min()["Campeón de Liga (tabla anual)"]),
+        "tit_ult_torneo": futbol_titulos.torneo.iloc[-1], "tit_ult_campeon": futbol_titulos.campeon.iloc[-1],
     },
     "turismo": {
         "anio": int(receptivo.anio.max()), "turistas": int(receptivo.turistas.iloc[-1]), "anio_ini": int(receptivo.anio.min()),

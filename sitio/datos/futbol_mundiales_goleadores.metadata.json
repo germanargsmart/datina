@@ -1,7 +1,7 @@
 {
  "tabla": "futbol_mundiales_goleadores.csv",
  "titulo": "¿Quiénes hicieron más goles en los Mundiales?",
- "descripcion": "Goleadores de la Selección argentina en las Copas del Mundo, de jugada y de penal, 1930 a 2026",
+ "descripcion": "Goleadores de la Selección argentina en las Copas del Mundo con cuatro goles o más, de jugada y de penal, 1930 a 2026",
  "seccion": "Deportes",
  "ficha": "https://datina.com.ar/deportes#f-mundiales-goleadores",
  "fuente": "base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo.",

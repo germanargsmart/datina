@@ -1,0 +1,70 @@
+{
+ "tabla": "futbol_titulos.csv",
+ "titulo": "¿Qué club tuvo más títulos en cada época?",
+ "descripcion": "Títulos de Primera División sumados año a año por los clubes que más ganaron, 1891 a 2026",
+ "seccion": "Deportes",
+ "ficha": "https://datina.com.ar/deportes#f-titulos-historia",
+ "fuente": "AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina.",
+ "organismos": [
+  "AFA, Asociación del Fútbol Argentino"
+ ],
+ "actualizacion": "Se actualiza después de cada torneo de Primera División.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1891 a 2026",
+ "anio_desde": 1891,
+ "anio_hasta": 2026,
+ "filas": 199,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1891 a 2026"
+  },
+  {
+   "nombre": "temporada",
+   "tipo": "Texto",
+   "valores": "136 valores distintos"
+  },
+  {
+   "nombre": "torneo",
+   "tipo": "Texto",
+   "valores": "12 valores distintos"
+  },
+  {
+   "nombre": "era",
+   "tipo": "Texto",
+   "valores": "amateur, profesional"
+  },
+  {
+   "nombre": "liga_disidente",
+   "tipo": "Texto",
+   "valores": "Asociación Amateurs de Football, Federación Argentina de Football, Liga Argentina de Football (184 celdas vacías)"
+  },
+  {
+   "nombre": "campeon",
+   "tipo": "Texto",
+   "valores": "29 valores distintos"
+  },
+  {
+   "nombre": "fuente",
+   "tipo": "Texto",
+   "valores": "Liga Profesional de Fútbol, 12 de dicie…, RSSSF y AFA"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/futbol_titulos.csv",
+   "nombre": "Campeones de Primera División de la AFA desde 1891, comparados año por año con la lista de la RSSSF",
+   "organismo": "AFA",
+   "armado": "2026-12-13",
+   "url": "https://www.afa.com.ar/es/pages/campeones-de-primera-division"
+  }
+ ],
+ "licencia": "Lista de campeones de Primera División de la AFA, comparada con la de la RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), que se puede copiar citando a sus autores. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Qué club tuvo más títulos en cada época? Con datos de AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina. https://datina.com.ar/deportes#f-titulos-historia. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.rsssf.org/tablesa/argchamp.html",
+ "datos_actualizados": "05/12/2026"
+}

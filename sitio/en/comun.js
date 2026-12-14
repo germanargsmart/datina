@@ -229,6 +229,14 @@ return {
 `${R.deportes.fut_mund_ini} through ${R.deportes.fut_mund_ult}`, `goals by ${R.deportes.fut_gol_1}, Argentina's top World Cup scorer`],
 "f-seleccion-rivales": [n0(R.deportes.fut_sel_g), `matches won by Argentina's senior men's national soccer team out of the ${n0(R.deportes.fut_sel_pj)} it played from ` +
 `${R.deportes.fut_sel_ini} through ${R.deportes.fut_sel_ult_anio}`, `won out of ${n0(R.deportes.fut_sel_pj)} played`],
+"f-titulos-clubes": [n0(R.deportes.tit_1_n), `Argentine first-division titles won by ${R.deportes.tit_1}, more than any other soccer club, from ` +
+`${R.deportes.tit_ini} through ${R.deportes.tit_ult}`, `titles for ${R.deportes.tit_1}, the most of any club`],
+"f-titulos-historia": [String(R.deportes.tit_lider_desde), `is the year ${R.deportes.tit_lider} became the soccer club with the most Argentine ` +
+`first-division titles, a lead it has held ever since. It had ${n0(R.deportes.tit_1_n)} as of ${R.deportes.tit_ult}`,
+`since then, ${R.deportes.tit_lider} has had the most titles`],
+"f-titulos-decadas": [pct(R.deportes.tit_cinco_pct), `of the ${n0(R.deportes.tit_total)} Argentine first-division titles from ` +
+`${R.deportes.tit_ini} through ${R.deportes.tit_ult} went to the five soccer clubs with the most titles: ${EN.lista(R.deportes.tit_cinco)}`,
+`of all titles, won by the five clubs that won the most`],
 "f-receptivo": [n1(R.turismo.turistas / 1e6), `million nonresident tourists arrived in Argentina in ${R.turismo.anio}`,
 `million in ${R.turismo.anio}, through all border crossings`],
 "f-hoteles": [n1(R.turismo.eoh_total), `million travelers stayed in hotels and other lodging establishments in ${R.turismo.eoh_anio}`,
