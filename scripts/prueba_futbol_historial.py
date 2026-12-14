@@ -9,6 +9,8 @@ sin red: arma páginas de juguete con las formas de escribir que tienen las de v
   - la fecha de una temporada que empieza un año y termina el siguiente
   - los nombres con años: Estudiantes de Buenos Aires hasta 1930 y de La Plata después, las dos Gimnasia en 2026, Villa Urquiza
     (General San Martín, como en la tabla histórica) y los códigos de aeropuerto (CNQ, UAQ)
+  - 1993: la suspensión anotada abajo de los goleadores, las notas que repiten un partido con el resultado que quedó (corrigen al de la
+    fecha) y la Primera B Nacional anunciada con el título de la página. 1892, sin campeonato, no se lee
   - el control de las tablas: una que sale justo de sus partidos y otra a la que le falta uno
   - que el programa no escriba la tabla si los controles dan peor que la línea de base, y que la escriba si no
 Usa las reglas de nombres de verdad (datos/manual/futbol_clubes_nombres.csv). Uso: python scripts/prueba_futbol_historial.py.
@@ -25,6 +27,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import futbol_historial as H  # noqa: E402
 
 controles = []
+VERBOSO = "-v" in sys.argv
 
 
 def control(cond, texto):
@@ -104,7 +107,38 @@ Boca Juniors     1-0  Rosario Central
 </pre></body></html>
 """
 
+# 1993: la suspensión anotada abajo de los goleadores (vale el partido terminado otro día), las notas del final que repiten un partido
+# con el resultado que quedó ("won the points:", en la línea de abajo o en la misma) y la Primera B Nacional con el título de página
+PAGINA_1993 = """<html><body><pre>
+Argentina 1993
+
+Clausura 1993
+
+Round 1
+[Apr 29]
+V&eacute;lez Sarsfield       1-1    Boca Juniors
+Belgrano (Cba.)       1-0    Hurac&aacute;n                [at C&oacute;rdoba]
+  [Gonz&aacute;lez]
+                                 [Suspended in 33'; continued May 2]
+Talleres (Cba.)       2-2    River Plate
+Round 2
+[May 2]
+Belgrano (Cba.)       2-0    Hurac&aacute;n                [at C&oacute;rdoba]
+
+Notes:
+. V&eacute;lez Sarsfield 1-1 Boca Juniors. Later, V&eacute;lez Sarsfield won the points:
+  V&eacute;lez Sarsfield 1-0 Boca Juniors.
+. Talleres (Cba.) 2-2 River Plate, suspended at 72'.
+  Later, Talleres (Cba.) lost the points: Talleres (Cba.) 0-2 River Plate.
+
+Argentina 1992/93 Nacional B.
+Banfield             3-0    Almagro
+</pre></body></html>
+"""
+
 INDICE = """<html><body>
+<a href="arg1892.html">1892</a>
+<a href="arg93.html">1993</a>
 <a href="arg25.html">1925</a>
 <a href="arg2001.html">2000/01</a>
 <a href="argalltime.html">All-time</a>
@@ -115,11 +149,14 @@ with tempfile.TemporaryDirectory() as d:
     cache = pathlib.Path(d)
     (cache / "arg25.html").write_text(PAGINA_1925, encoding="cp1252")
     (cache / "arg2001.html").write_text(PAGINA_2001, encoding="cp1252")
+    (cache / "arg93.html").write_text(PAGINA_1993, encoding="cp1252")
+    (cache / "arg1892.html").write_text("<html><pre>Argentina 1892\nLomas Athletic Club  3-1  Quilmes AC\n</pre></html>", encoding="cp1252")
     (cache / "argchamp.html").write_text(INDICE, encoding="cp1252")
     (cache / "argalltime.html").write_text("<html></html>", encoding="cp1252")
     reglas = H.leer_reglas()
     paginas = H.bajar(cache)
-    control(paginas == ["arg2001.html", "arg25.html"], f"la lista de temporadas sale de argchamp.html, sin la tabla histórica: {paginas}")
+    control(paginas == ["arg2001.html", "arg25.html", "arg93.html"],
+            f"la lista de temporadas sale de argchamp.html, sin la tabla histórica ni 1892, que no tuvo campeonato: {paginas}")
     ps, sin_club, tablas = H.partidos_de(cache, paginas, reglas)
     par = {(x["_pagina"], x["local"], x["visitante"]): x for x in ps}
 
@@ -161,6 +198,19 @@ with tempfile.TemporaryDirectory() as d:
     control(all(x["temporada"] == "2000/01" for x in p01), "2000/01: la temporada sale del título de la página")
     control(sum(sin_club.values()) == 0, f"ningún nombre sin club: {dict(sin_club)}")
 
+    # 1993
+    p93 = [x for x in ps if x["_pagina"] == "arg93.html"]
+    control(len(p93) == 3, f"1993: tres partidos (las notas no son otros partidos y la B Nacional no entra): {len(p93)}")
+    x = par.get(("arg93.html", "Belgrano de Córdoba", "Huracán"))
+    control(x and x["goles_local"] == 2 and x["fecha"] == "1993-05-02",
+            "1993: con la suspensión anotada abajo de los goleadores, vale el partido terminado otro día")
+    x = par.get(("arg93.html", "Vélez Sarsfield", "Boca Juniors"))
+    control(x and x["resultado"] == "L" and x["tipo"] == "adjudicado" and (x["goles_local"], x["goles_visitante"]) == (1, 0),
+            "1993: la nota \"won the points:\" con el partido en la línea de abajo corrige el resultado")
+    x = par.get(("arg93.html", "Talleres de Córdoba", "River Plate"))
+    control(x and x["resultado"] == "V" and x["tipo"] == "adjudicado",
+            "1993: la nota \"lost the points:\" con el partido en la misma línea corrige el resultado")
+
     # tablas
     cuenta, mal = H.control_tablas(ps, tablas, reglas)
     control(cuenta["bien"] == 1, f"la tabla de 1925 sale justo de sus partidos: {dict(cuenta)}")
@@ -171,18 +221,18 @@ with tempfile.TemporaryDirectory() as d:
     salida = cache / "salida.csv"
     H.SALIDA = salida
     sys.argv = ["futbol_historial.py", "--cache", str(cache)]
-    H.BASE_CONTROLES = {"nombres_sin_club": 0, "tablas_que_dan": 2, "historica_dif_pj": 10 ** 9}
+    H.BASE_CONTROLES = {"nombres_sin_club": 0, "tablas_que_dan": 2, "historica_dif": 10 ** 9}
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             H.main()
         control(False, "con menos tablas que la línea de base, el programa no frenó")
     except SystemExit as e:
         control(e.code == 1 and not salida.exists(), "con menos tablas que la línea de base, frena y no escribe")
-    H.BASE_CONTROLES = {"nombres_sin_club": 0, "tablas_que_dan": 1, "historica_dif_pj": 10 ** 9}
+    H.BASE_CONTROLES = {"nombres_sin_club": 0, "tablas_que_dan": 1, "historica_dif": 10 ** 9}
     with contextlib.redirect_stdout(io.StringIO()):
         H.main()
     filas = list(csv.DictReader(open(salida, encoding="utf-8")))
-    control(len(filas) == 10 and list(filas[0]) == H.CAMPOS, f"con la línea de base cumplida escribe los diez partidos: {len(filas)}")
+    control(len(filas) == 13 and list(filas[0]) == H.CAMPOS, f"con la línea de base cumplida escribe los trece partidos: {len(filas)}")
     control([f["anio"] for f in filas] == sorted(f["anio"] for f in filas), "la tabla va en orden de año")
 
 H.SALIDA = H.MANUAL / "futbol_partidos_historia.csv"
@@ -198,7 +248,7 @@ for (nombre, anio), club in esperado.items():
     control(dio == club, f"{nombre} en {anio}: {club} (dio {dio})")
 
 malos = [t for ok, t in controles if not ok]
-if malos or "-v" in sys.argv:
+if malos or VERBOSO:
     for ok, t in controles:
         print(("bien  " if ok else "MAL   ") + t)
 if malos:

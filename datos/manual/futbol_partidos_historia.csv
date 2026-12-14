@@ -20,9 +20,6 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1891,1891,liga,,1891-08-30,Saint Andrew's,Caledonians,3,3,E,jugado,https://www.rsssf.org/tablesa/arg1891.html
 1891,1891,liga,,1891-09-06,Buenos Aires Football Club,Belgrano Football Club,5,1,L,jugado,https://www.rsssf.org/tablesa/arg1891.html
 1891,1891,liga,,1891-09-13,Saint Andrew's,Caledonians,3,1,L,jugado,https://www.rsssf.org/tablesa/arg1891.html
-1892,1892,liga,,1892-06-19,Quilmes Club,Buenos Aires Football Club,0,0,E,jugado,https://www.rsssf.org/tablesa/arg1892.html
-1892,1892,liga,,1892-08-07,Quilmes Club,Buenos Aires and Rosario Railway,0,1,V,jugado,https://www.rsssf.org/tablesa/arg1892.html
-1892,1892,liga,,1892-08-21,Quilmes Club,Buenos Aires Football Club,2,1,L,jugado,https://www.rsssf.org/tablesa/arg1892.html
 1893,1893,liga,,,Flores,Quilmes Club,2,4,V,jugado,https://www.rsssf.org/tablesa/arg1893.html
 1893,1893,liga,,,Lomas Athletic,Buenos Aires and Rosario Railway,3,0,L,jugado,https://www.rsssf.org/tablesa/arg1893.html
 1893,1893,liga,,,Alumni,Buenos Aires and Rosario Railway,2,0,L,jugado,https://www.rsssf.org/tablesa/arg1893.html
@@ -1094,17 +1091,17 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1913,1913,liga,Asociación Argentina de Football - Copa Campeonato,1913-11-09,Ferrocarril Sud,Ferro Carril Oeste,,,L,adjudicado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Asociación Argentina de Football - Copa Campeonato,1913-12-28,Racing Club,San Isidro,2,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-01,Argentino de Quilmes,Kimberley de Buenos Aires,3,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-05-01,Estudiantes de Buenos Aires,Independiente,6,2,L,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-05-01,Estudiantes de La Plata,Independiente,6,2,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-01,Tigre,Porteño,0,0,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-01,Gimnasia y Esgrima de Buenos Aires,Sportiva Argentina,1,1,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-01,Atlanta,Almagro,2,5,V,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-05-11,Estudiantes de Buenos Aires,Kimberley de Buenos Aires,3,2,L,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-05-11,Estudiantes de La Plata,Kimberley de Buenos Aires,3,2,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-11,Independiente,Argentino de Quilmes,0,0,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-11,Porteño,Atlanta,3,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-11,Almagro,Gimnasia y Esgrima de Buenos Aires,0,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-11,Sportiva Argentina,Tigre,1,2,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-18,Argentino de Quilmes,Atlanta,2,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-05-18,Estudiantes de Buenos Aires,Gimnasia y Esgrima de Buenos Aires,4,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-05-18,Estudiantes de La Plata,Gimnasia y Esgrima de Buenos Aires,4,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-18,Independiente,Tigre,2,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-18,Porteño,Sportiva Argentina,4,3,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-05-18,Almagro,Kimberley de Buenos Aires,1,2,V,jugado,https://www.rsssf.org/tablesa/arg13.html
@@ -1114,17 +1111,17 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1913,1913,liga,Federación Argentina de Football - First Division,1913-06-22,Tigre,Kimberley de Buenos Aires,2,2,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-06-22,Gimnasia y Esgrima de Buenos Aires,Independiente,1,1,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-06-29,Atlanta,Sportiva Argentina,0,0,E,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-06-29,Estudiantes de Buenos Aires,Almagro,7,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-06-29,Estudiantes de La Plata,Almagro,7,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-06-29,Tigre,Argentino de Quilmes,0,4,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-06-29,Gimnasia y Esgrima de Buenos Aires,Porteño,1,1,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-07-06,Independiente,Kimberley de Buenos Aires,2,2,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-07-20,Atlanta,Kimberley de Buenos Aires,1,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-07-20,Independiente,Almagro,3,3,E,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-07-20,Porteño,Estudiantes de Buenos Aires,2,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-07-20,Porteño,Estudiantes de La Plata,2,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-07-20,Tigre,Gimnasia y Esgrima de Buenos Aires,1,4,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-07-20,Sportiva Argentina,Argentino de Quilmes,2,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-07-27,Atlanta,Gimnasia y Esgrima de Buenos Aires,1,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-07-27,Estudiantes de Buenos Aires,Argentino de Quilmes,1,1,E,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-07-27,Estudiantes de La Plata,Argentino de Quilmes,1,1,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-07-27,Independiente,Sportiva Argentina,3,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-07-27,Almagro,Tigre,1,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-07-27,Kimberley de Buenos Aires,Porteño,3,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
@@ -1132,27 +1129,27 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1913,1913,liga,Federación Argentina de Football - First Division,1913-08-03,Tigre,Atlanta,2,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-08-03,Almagro,Argentino de Quilmes,1,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-08-03,Kimberley de Buenos Aires,Gimnasia y Esgrima de Buenos Aires,1,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-08-03,Sportiva Argentina,Estudiantes de Buenos Aires,0,6,V,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-08-03,Sportiva Argentina,Estudiantes de La Plata,0,6,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-08-10,Kimberley de Buenos Aires,Sportiva Argentina,1,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-08-15,Argentino de Quilmes,Gimnasia y Esgrima de Buenos Aires,0,4,V,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-08-15,Estudiantes de Buenos Aires,Tigre,3,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-08-15,Estudiantes de La Plata,Tigre,3,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-08-15,Almagro,Sportiva Argentina,2,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-09-07,Porteño,Tigre,0,1,V,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-09-07,Estudiantes de Buenos Aires,Atlanta,6,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-09-07,Estudiantes de La Plata,Atlanta,6,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-09-07,Kimberley de Buenos Aires,Argentino de Quilmes,1,2,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-09-07,Sportiva Argentina,Gimnasia y Esgrima de Buenos Aires,0,5,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-09-21,Argentino de Quilmes,Independiente,4,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-09-21,Tigre,Estudiantes de Buenos Aires,1,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-09-21,Tigre,Estudiantes de La Plata,1,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-09-21,Gimnasia y Esgrima de Buenos Aires,Almagro,4,2,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-09-21,Sportiva Argentina,Kimberley de Buenos Aires,,,V,adjudicado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-05,Atlanta,Argentino de Quilmes,2,5,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-05,Tigre,Independiente,2,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-10-05,Gimnasia y Esgrima de Buenos Aires,Estudiantes de Buenos Aires,0,0,E,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-10-05,Gimnasia y Esgrima de Buenos Aires,Estudiantes de La Plata,0,0,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-05,Kimberley de Buenos Aires,Almagro,1,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-05,Sportiva Argentina,Porteño,1,4,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-12,Atlanta,Tigre,2,2,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-12,Argentino de Quilmes,Almagro,5,2,L,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-10-12,Estudiantes de Buenos Aires,Sportiva Argentina,2,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-10-12,Estudiantes de La Plata,Sportiva Argentina,2,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-12,Gimnasia y Esgrima de Buenos Aires,Kimberley de Buenos Aires,3,3,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-19,Argentino de Quilmes,Tigre,5,2,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-19,Porteño,Independiente,0,0,E,jugado,https://www.rsssf.org/tablesa/arg13.html
@@ -1160,22 +1157,22 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-26,Atlanta,Independiente,4,3,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-26,Porteño,Almagro,2,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-10-26,Tigre,Sportiva Argentina,5,2,L,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-10-26,Kimberley de Buenos Aires,Estudiantes de Buenos Aires,2,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-10-26,Kimberley de Buenos Aires,Estudiantes de La Plata,2,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-01,Kimberley de Buenos Aires,Tigre,4,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-02,Porteño,Gimnasia y Esgrima de Buenos Aires,1,1,E,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-11-02,Almagro,Estudiantes de Buenos Aires,0,5,V,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-11-02,Almagro,Estudiantes de La Plata,0,5,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-02,Kimberley de Buenos Aires,Independiente,0,2,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-02,Sportiva Argentina,Atlanta,4,8,V,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-11-09,Atlanta,Estudiantes de Buenos Aires,2,5,V,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-11-09,Atlanta,Estudiantes de La Plata,2,5,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-09,Argentino de Quilmes,Sportiva Argentina,,,L,adjudicado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-09,Porteño,Kimberley de Buenos Aires,4,2,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-09,Gimnasia y Esgrima de Buenos Aires,Tigre,3,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-09,Almagro,Independiente,0,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-11-11,Independiente,Estudiantes de Buenos Aires,1,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-11-11,Independiente,Estudiantes de La Plata,1,3,V,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-11,Porteño,Argentino de Quilmes,0,1,V,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-11-19,Estudiantes de Buenos Aires,Porteño,5,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-11-19,Estudiantes de La Plata,Porteño,5,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-23,Atlanta,Porteño,2,1,L,jugado,https://www.rsssf.org/tablesa/arg13.html
-1913,1913,liga,Federación Argentina de Football - First Division,1913-11-23,Argentino de Quilmes,Estudiantes de Buenos Aires,1,1,E,jugado,https://www.rsssf.org/tablesa/arg13.html
+1913,1913,liga,Federación Argentina de Football - First Division,1913-11-23,Argentino de Quilmes,Estudiantes de La Plata,1,1,E,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-30,Tigre,Almagro,2,0,L,jugado,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-30,Gimnasia y Esgrima de Buenos Aires,Argentino de Quilmes,2,0,L,suspendido,https://www.rsssf.org/tablesa/arg13.html
 1913,1913,liga,Federación Argentina de Football - First Division,1913-11-30,Kimberley de Buenos Aires,Atlanta,4,3,L,suspendido,https://www.rsssf.org/tablesa/arg13.html
@@ -2544,7 +2541,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1920,1920,liga,Primera División 1920,1920-07-18,Ferro Carril Oeste,Estudiantil Porteño,1,3,V,jugado,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Primera División 1920,1920-07-18,Gimnasia y Esgrima La Plata,River Plate,1,0,L,jugado,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Primera División 1920,1920-07-18,San Lorenzo,Atlanta,1,1,E,jugado,https://www.rsssf.org/tablesa/arg20.html
-1920,1920,liga,Primera División 1920,1920-07-18,Tigre,Barracas Central,2,0,L,jugado,https://www.rsssf.org/tablesa/arg20.html
+1920,1920,liga,Primera División 1920,1920-07-18,Tigre,Barracas Central,2,0,L,suspendido,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Primera División 1920,1920-07-18,Vélez Sarsfield,San Isidro,3,2,L,jugado,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Primera División 1920,1920-10-17,Independiente,Racing Club,2,1,L,jugado,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Primera División 1920,1920-07-25,Atlanta,Sportivo Buenos Aires,3,0,L,jugado,https://www.rsssf.org/tablesa/arg20.html
@@ -2820,7 +2817,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1920,1920,liga,Copa Campeonato 1920,1920-12-12,Colegiales,Boca Juniors,0,4,V,jugado,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Copa Campeonato 1920,1920-12-19,Boca Juniors,Nueva Chicago,7,0,L,jugado,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Copa Campeonato 1920,1920-12-19,Estudiantes de La Plata,Porteño,2,2,E,jugado,https://www.rsssf.org/tablesa/arg20.html
-1920,1920,liga,Copa Campeonato 1920,1920-12-19,Huracán,Del Plata,3,2,L,jugado,https://www.rsssf.org/tablesa/arg20.html
+1920,1920,liga,Copa Campeonato 1920,1920-12-19,Huracán,Del Plata,3,2,L,suspendido,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Copa Campeonato 1920,1920-12-26,Huracán,Colegiales,6,0,L,jugado,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Copa Campeonato 1920,1920-12-26,Porteño,Del Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg20.html
 1920,1920,liga,Copa Campeonato 1920,1920-01-02,Banfield,Estudiantes de La Plata,,,L,adjudicado,https://www.rsssf.org/tablesa/arg20.html
@@ -3922,7 +3919,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1923,1923,liga,Primera División 1923,1923-08-05,Almagro,Platense,0,1,V,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-08-05,Vélez Sarsfield,Ferro Carril Oeste,2,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-08-12,Ferro Carril Oeste,San Isidro,0,3,V,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Primera División 1923,1923-08-12,River Plate,Defensores de Belgrano,2,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Primera División 1923,1923-08-12,River Plate,Defensores de Belgrano,2,1,L,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-30,Argentino del Sud,Racing Club,1,3,V,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-30,Banfield,Platense,,,L,adjudicado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-30,Estudiantil Porteño,Vélez Sarsfield,0,2,V,jugado,https://www.rsssf.org/tablesa/arg23.html
@@ -4018,7 +4015,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1923,1923,liga,Primera División 1923,1923-10-21,San Lorenzo,Estudiantil Porteño,2,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-10-21,Tigre,Banfield,2,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-09,Gimnasia y Esgrima La Plata,Racing Club,2,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Primera División 1923,1923-12-25,Independiente,Defensores de Belgrano,,,L,adjudicado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Primera División 1923,1923-12-25,Independiente,Defensores de Belgrano,,,L,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-25,Almagro,Vélez Sarsfield,1,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-01-13,Argentino del Sud,Sportivo Buenos Aires,0,1,V,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-10-28,Defensores de Belgrano,Quilmes,1,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
@@ -4033,7 +4030,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1923,1923,liga,Primera División 1923,1923-11-11,Barracas Central,Sportivo Buenos Aires,1,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-11-11,Defensores de Belgrano,Racing Club,1,2,V,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-11-11,Estudiantil Porteño,Banfield,1,1,E,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Primera División 1923,1923-11-11,Independiente,River Plate,,,V,adjudicado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Primera División 1923,1923-11-11,Independiente,River Plate,,,V,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-11-11,Lanús,Atlanta,1,1,E,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-11-11,Quilmes,Ferro Carril Oeste,0,1,V,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-11-11,San Isidro,Argentino del Sud,0,1,V,jugado,https://www.rsssf.org/tablesa/arg23.html
@@ -4078,16 +4075,16 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1923,1923,liga,Primera División 1923,1923-12-23,Defensores de Belgrano,Ferro Carril Oeste,1,1,E,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-23,Estudiantil Porteño,Argentino del Sud,0,0,E,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-23,Independiente,Platense,5,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Primera División 1923,1923-12-23,Lanús,Tigre,1,2,V,jugado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Primera División 1923,1923-12-23,Lanús,Tigre,1,2,V,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-23,Quilmes,Banfield,2,2,E,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-23,San Isidro,Gimnasia y Esgrima La Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-23,San Lorenzo,Sportivo Buenos Aires,3,2,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-23,Almagro,River Plate,3,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-12-23,Vélez Sarsfield,Racing Club,1,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-01-06,Argentino del Sud,Lanús,3,2,L,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Primera División 1923,1923-01-06,Atlanta,Barracas Central,,,L,adjudicado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Primera División 1923,1923-01-06,Atlanta,Barracas Central,,,L,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-01-06,Estudiantes de Buenos Aires,Vélez Sarsfield,0,0,E,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Primera División 1923,1923-01-06,Gimnasia y Esgrima La Plata,San Lorenzo,,,V,adjudicado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Primera División 1923,1923-01-06,Gimnasia y Esgrima La Plata,San Lorenzo,,,V,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-01-06,Platense,Quilmes,,,L,adjudicado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-01-06,Racing Club,Estudiantil Porteño,7,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Primera División 1923,1923-01-06,River Plate,Ferro Carril Oeste,3,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
@@ -4200,7 +4197,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1923,1923,liga,Copa Campeonato 1923,1923-05-10,Universal,Estudiantes de La Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-05-10,Porteño,Temperley,2,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-05-10,San Fernando,Nueva Chicago,0,0,E,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Copa Campeonato 1923,1923-05-10,Sportivo Barracas,Huracán,3,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Copa Campeonato 1923,1923-05-10,Sportivo Barracas,Huracán,3,1,L,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-06-29,Colegiales,Alvear,2,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-06-29,Dock Sud,Sportivo Palermo,2,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-05-13,Alvear,Progresista,2,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
@@ -4342,7 +4339,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1923,1923,liga,Copa Campeonato 1923,1923-10-14,El Porvenir,All Boys,2,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-10-14,Nueva Chicago,Colegiales,3,2,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-10-14,Dock Sud,Temperley,2,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Copa Campeonato 1923,1923-10-14,General San Martín,Argentinos Juniors,0,1,V,jugado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Copa Campeonato 1923,1923-10-14,General San Martín,Argentinos Juniors,0,1,V,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-10-21,All Boys,Boca Alumni,5,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-10-21,Alvear,Boca Juniors,0,3,V,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-10-21,Del Plata,Dock Sud,0,0,E,jugado,https://www.rsssf.org/tablesa/arg23.html
@@ -4402,9 +4399,9 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1923,1923,liga,Copa Campeonato 1923,1923-12-16,Nueva Chicago,All Boys,2,0,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-12-16,Atlético Palermo,Dock Sud,1,1,E,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-12-16,Progresista,Boca Juniors,0,3,V,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Copa Campeonato 1923,1923-12-16,Sportivo Barracas,Del Plata,,,L,adjudicado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Copa Campeonato 1923,1923-12-16,Sportivo Barracas,Del Plata,,,L,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-12-16,Colegiales,Argentinos Juniors,1,1,E,jugado,https://www.rsssf.org/tablesa/arg23.html
-1923,1923,liga,Copa Campeonato 1923,1923-12-16,Temperley,Argentino de Banfield,3,2,L,jugado,https://www.rsssf.org/tablesa/arg23.html
+1923,1923,liga,Copa Campeonato 1923,1923-12-16,Temperley,Argentino de Banfield,3,2,L,suspendido,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-12-16,General San Martín,Porteño,1,3,V,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-12-23,Argentino de Banfield,Progresista,3,2,L,jugado,https://www.rsssf.org/tablesa/arg23.html
 1923,1923,liga,Copa Campeonato 1923,1923-12-23,Argentino de Quilmes,Sportivo Barracas,2,1,L,jugado,https://www.rsssf.org/tablesa/arg23.html
@@ -7384,7 +7381,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1929,1929,liga,,1929-11-24,Vélez Sarsfield,Barracas Central,2,0,L,jugado,https://www.rsssf.org/tablesa/arg29.html
 1929,1929,liga,,1929-01-03,Sportivo Barracas,Chacarita Juniors,,,V,suspendido,https://www.rsssf.org/tablesa/arg29.html
 1929,1929,liga,,1929-12-01,Argentino de Banfield,Defensores de Belgrano,1,1,E,jugado,https://www.rsssf.org/tablesa/arg29.html
-1929,1929,liga,,1929-12-01,Argentino de Quilmes,Independiente,3,1,L,jugado,https://www.rsssf.org/tablesa/arg29.html
+1929,1929,liga,,1929-12-01,Argentino de Quilmes,Independiente,3,1,L,suspendido,https://www.rsssf.org/tablesa/arg29.html
 1929,1929,liga,,1929-12-01,Chacarita Juniors,Barracas Central,1,1,E,jugado,https://www.rsssf.org/tablesa/arg29.html
 1929,1929,liga,,1929-12-01,Estudiantil Porteño,Boca Juniors,1,2,V,jugado,https://www.rsssf.org/tablesa/arg29.html
 1929,1929,liga,,1929-12-01,Excursionistas,Argentinos Juniors,0,2,V,jugado,https://www.rsssf.org/tablesa/arg29.html
@@ -8376,10 +8373,6 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1931,1931,liga,Liga Argentina de Football - Primera División,1931-01-06,San Lorenzo,Estudiantes de La Plata,3,1,L,jugado,https://www.rsssf.org/tablesa/arg31.html
 1931,1931,liga,Liga Argentina de Football - Primera División,1931-01-06,Talleres de Remedios de Escalada,Atlanta,1,2,V,jugado,https://www.rsssf.org/tablesa/arg31.html
 1931,1931,liga,Liga Argentina de Football - Primera División,1931-01-06,Vélez Sarsfield,Independiente,2,3,V,jugado,https://www.rsssf.org/tablesa/arg31.html
-1931,1931,liga,Liga Argentina de Football - Primera División,1931-01-13,Tigre,Platense,,,L,adjudicado,https://www.rsssf.org/tablesa/arg31.html
-1931,1931,liga,Liga Argentina de Football - Primera División,1931-01-13,Racing Club,Estudiantes de La Plata,,,V,adjudicado,https://www.rsssf.org/tablesa/arg31.html
-1931,1931,liga,Liga Argentina de Football - Primera División,1931-01-13,Boca Juniors,River Plate,,,L,adjudicado,https://www.rsssf.org/tablesa/arg31.html
-1931,1931,liga,Liga Argentina de Football - Primera División,1931-01-13,Lanús,Ferro Carril Oeste,2,3,V,jugado,https://www.rsssf.org/tablesa/arg31.html
 1931,1931,liga,Liga Argentina de Football - Primera División,1931-01-13,Tigre,Platense,,,L,adjudicado,https://www.rsssf.org/tablesa/arg31.html
 1931,1931,liga,Asociación Argentina de Football (Amateurs y Profesionales)- Copa Campeonato,1931-06-28,Argentino de Banfield,Sportivo Barracas,2,5,V,jugado,https://www.rsssf.org/tablesa/arg31a.html
 1931,1931,liga,Asociación Argentina de Football (Amateurs y Profesionales)- Copa Campeonato,1931-06-28,Argentino de Quilmes,Nueva Chicago,2,1,L,jugado,https://www.rsssf.org/tablesa/arg31a.html
@@ -24057,7 +24050,6 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1977,1977,liga,Campeonato Metropolitano 1977 (Metropolitano Championship),1977-09-04,Racing Club,Newell's Old Boys,3,1,L,jugado,https://www.rsssf.org/tablesa/arg77.html
 1977,1977,liga,Campeonato Metropolitano 1977 (Metropolitano Championship),1977-09-04,Chacarita Juniors,Argentinos Juniors,2,2,E,jugado,https://www.rsssf.org/tablesa/arg77.html
 1977,1977,liga,Campeonato Metropolitano 1977 (Metropolitano Championship),1977-09-04,Quilmes,River Plate,1,3,V,jugado,https://www.rsssf.org/tablesa/arg77.html
-1977,1977,liga,Campeonato Metropolitano 1977 (Metropolitano Championship),1977-09-04,Boca Juniors,Estudiantes de La Plata,0,0,E,jugado,https://www.rsssf.org/tablesa/arg77.html
 1977,1977,liga,Campeonato Metropolitano 1977 (Metropolitano Championship),1977-09-04,Gimnasia y Esgrima La Plata,San Lorenzo,2,2,E,jugado,https://www.rsssf.org/tablesa/arg77.html
 1977,1977,liga,Campeonato Metropolitano 1977 (Metropolitano Championship),1977-09-04,Temperley,Vélez Sarsfield,0,0,E,jugado,https://www.rsssf.org/tablesa/arg77.html
 1977,1977,liga,Campeonato Metropolitano 1977 (Metropolitano Championship),1977-09-04,Ferro Carril Oeste,Banfield,1,1,E,jugado,https://www.rsssf.org/tablesa/arg77.html
@@ -26560,7 +26552,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1981,1981,liga,Campeonato Metropolitano 1981,1981-11-08,Racing de Córdoba,Independiente,2,1,L,jugado,https://www.rsssf.org/tablesa/arg81.html
 1981,1981,liga,Campeonato Metropolitano 1981,1981-11-13,Independiente,Gimnasia y Tiro,4,1,L,jugado,https://www.rsssf.org/tablesa/arg81.html
 1981,1981,liga,Campeonato Metropolitano 1981,1981-11-15,Huracán de San Rafael,Racing de Córdoba,1,1,E,jugado,https://www.rsssf.org/tablesa/arg81.html
-1981,1981,liga,Campeonato Metropolitano 1981,1981-11-15,Vélez Sarsfield,Newell's Old Boys,4,1,L,jugado,https://www.rsssf.org/tablesa/arg81.html
+1981,1981,liga,Campeonato Metropolitano 1981,1981-11-15,Vélez Sarsfield,Newell's Old Boys,4,1,L,suspendido,https://www.rsssf.org/tablesa/arg81.html
 1981,1981,liga,Campeonato Metropolitano 1981,1981-11-22,Gimnasia y Tiro,Huracán de San Rafael,2,2,E,jugado,https://www.rsssf.org/tablesa/arg81.html
 1981,1981,liga,Campeonato Metropolitano 1981,1981-11-22,Newell's Old Boys,Independiente,0,0,E,jugado,https://www.rsssf.org/tablesa/arg81.html
 1981,1981,liga,Campeonato Metropolitano 1981,1981-11-22,Racing de Córdoba,Platense,4,0,L,jugado,https://www.rsssf.org/tablesa/arg81.html
@@ -30154,7 +30146,6 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1989/90,1990,liga,Primera División 1989/1990,1989-10-22,Talleres de Córdoba,Deportivo Mandiyú,2,0,L,jugado,https://www.rsssf.org/tablesa/arg90.html
 1989/90,1990,liga,Primera División 1989/1990,1989-10-22,San Lorenzo,Unión de Santa Fe,2,3,V,jugado,https://www.rsssf.org/tablesa/arg90.html
 1989/90,1990,liga,Primera División 1989/1990,1989-10-22,Platense,Newell's Old Boys,0,0,E,jugado,https://www.rsssf.org/tablesa/arg90.html
-1989/90,1990,liga,Primera División 1989/1990,1989-10-22,Argentinos Juniors,Boca Juniors,0,0,E,jugado,https://www.rsssf.org/tablesa/arg90.html
 1989/90,1990,liga,Primera División 1989/1990,1990-03-14,Argentinos Juniors,Boca Juniors,0,0,E,jugado,https://www.rsssf.org/tablesa/arg90.html
 1989/90,1990,liga,Primera División 1989/1990,1989-10-29,Instituto,Argentinos Juniors,2,0,L,jugado,https://www.rsssf.org/tablesa/arg90.html
 1989/90,1990,liga,Primera División 1989/1990,1989-10-29,Boca Juniors,Platense,0,1,V,jugado,https://www.rsssf.org/tablesa/arg90.html
@@ -31399,9 +31390,6 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1992/93,1993,liga,Apertura 1992,1992-12-20,San Lorenzo,Newell's Old Boys,4,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Apertura 1992,1992-12-20,Lanús,Gimnasia y Esgrima La Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Apertura 1992,1993-04-29,Argentinos Juniors,River Plate,1,1,E,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-04-29,Vélez Sarsfield,Boca Juniors,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-04-29,Newell's Old Boys,Talleres de Córdoba,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-04-29,Talleres de Córdoba,Gimnasia y Esgrima La Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-02-20,Independiente,Huracán,3,1,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-02-21,Boca Juniors,Deportivo Mandiyú,4,1,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-02-21,Talleres de Córdoba,Platense,0,1,V,jugado,https://www.rsssf.org/tablesa/arg93.html
@@ -31432,7 +31420,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1992/93,1993,liga,Clausura 1993,1993-03-04,Boca Juniors,Talleres de Córdoba,1,1,E,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-03-04,San Lorenzo,Platense,2,1,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-03-04,Argentinos Juniors,Racing Club,0,2,V,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-03-07,Vélez Sarsfield,Boca Juniors,1,1,E,jugado,https://www.rsssf.org/tablesa/arg93.html
+1992/93,1993,liga,Clausura 1993,1993-03-07,Vélez Sarsfield,Boca Juniors,1,0,L,adjudicado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-03-07,Huracán,Belgrano de Córdoba,0,0,E,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-03-07,Ferro Carril Oeste,San Martín de Tucumán,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-03-07,River Plate,Deportivo Español,2,1,L,jugado,https://www.rsssf.org/tablesa/arg93.html
@@ -31555,7 +31543,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1992/93,1993,liga,Clausura 1993,1993-05-23,Boca Juniors,Racing Club,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-05-23,Platense,Gimnasia y Esgrima La Plata,0,0,E,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-05-23,Deportivo Mandiyú,Newell's Old Boys,0,2,V,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-05-23,Talleres de Córdoba,River Plate,2,2,E,suspendido,https://www.rsssf.org/tablesa/arg93.html
+1992/93,1993,liga,Clausura 1993,1993-05-23,Talleres de Córdoba,River Plate,0,2,V,adjudicado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-05-23,Lanús,Ferro Carril Oeste,0,0,E,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-05-23,San Lorenzo,Huracán,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-05-23,Argentinos Juniors,Vélez Sarsfield,0,1,V,jugado,https://www.rsssf.org/tablesa/arg93.html
@@ -31569,12 +31557,12 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1992/93,1993,liga,Clausura 1993,1993-06-05,Huracán,Argentinos Juniors,2,1,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-05,Ferro Carril Oeste,San Lorenzo,1,4,V,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-05,River Plate,Lanús,1,1,E,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-06-05,Newell's Old Boys,Talleres de Córdoba,0,1,V,jugado,https://www.rsssf.org/tablesa/arg93.html
+1992/93,1993,liga,Clausura 1993,1993-06-05,Newell's Old Boys,Talleres de Córdoba,1,0,L,adjudicado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-05,Gimnasia y Esgrima La Plata,Deportivo Mandiyú,0,2,V,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-05,Racing Club,Platense,2,1,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-08,Boca Juniors,Platense,1,1,E,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-08,Deportivo Mandiyú,Racing Club,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-06-08,Talleres de Córdoba,Gimnasia y Esgrima La Plata,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
+1992/93,1993,liga,Clausura 1993,1993-06-08,Talleres de Córdoba,Gimnasia y Esgrima La Plata,0,1,V,adjudicado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-08,Lanús,Newell's Old Boys,1,1,E,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-08,San Lorenzo,River Plate,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-08,Argentinos Juniors,Ferro Carril Oeste,0,0,E,jugado,https://www.rsssf.org/tablesa/arg93.html
@@ -31592,9 +31580,6 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1992/93,1993,liga,Clausura 1993,1993-06-12,Gimnasia y Esgrima La Plata,Lanús,1,1,E,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-12,Racing Club,Talleres de Córdoba,4,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
 1992/93,1993,liga,Clausura 1993,1993-06-12,Platense,Deportivo Mandiyú,1,1,E,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-06-12,Vélez Sarsfield,Boca Juniors,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-06-12,Newell's Old Boys,Talleres de Córdoba,1,0,L,jugado,https://www.rsssf.org/tablesa/arg93.html
-1992/93,1993,liga,Clausura 1993,1993-06-12,Talleres de Córdoba,Gimnasia y Esgrima La Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg93.html
 1993/94,1994,liga,Apertura 1993,1993-09-10,Independiente,Vélez Sarsfield,1,1,E,jugado,https://www.rsssf.org/tablesa/arg94.html
 1993/94,1994,liga,Apertura 1993,1993-09-11,Gimnasia y Esgrima La Plata,Huracán,0,0,E,jugado,https://www.rsssf.org/tablesa/arg94.html
 1993/94,1994,liga,Apertura 1993,1993-09-12,Boca Juniors,Estudiantes de La Plata,0,0,E,jugado,https://www.rsssf.org/tablesa/arg94.html
@@ -31646,7 +31631,6 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1993/94,1994,liga,Apertura 1993,1993-10-10,Huracán,Gimnasia y Tiro,0,1,V,jugado,https://www.rsssf.org/tablesa/arg94.html
 1993/94,1994,liga,Apertura 1993,1993-10-10,Vélez Sarsfield,River Plate,0,1,V,jugado,https://www.rsssf.org/tablesa/arg94.html
 1993/94,1994,liga,Apertura 1993,1993-10-15,San Lorenzo,Deportivo Mandiyú,1,0,L,jugado,https://www.rsssf.org/tablesa/arg94.html
-1993/94,1994,liga,Apertura 1993,1993-10-16,Belgrano de Córdoba,Huracán,1,0,L,jugado,https://www.rsssf.org/tablesa/arg94.html
 1993/94,1994,liga,Apertura 1993,1993-10-17,River Plate,Boca Juniors,0,1,V,jugado,https://www.rsssf.org/tablesa/arg94.html
 1993/94,1994,liga,Apertura 1993,1993-10-17,Gimnasia y Tiro,Vélez Sarsfield,2,0,L,jugado,https://www.rsssf.org/tablesa/arg94.html
 1993/94,1994,liga,Apertura 1993,1993-10-17,Ferro Carril Oeste,Independiente,0,1,V,jugado,https://www.rsssf.org/tablesa/arg94.html
@@ -32594,14 +32578,14 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-07,Gimnasia y Esgrima La Plata,Ferro Carril Oeste,1,0,L,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-07,Colón,Platense,0,1,V,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-07,Belgrano de Córdoba,Deportivo Español,1,1,E,jugado,https://www.rsssf.org/tablesa/arg96.html
-1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-08,Argentinos Juniors,Huracán,0,3,V,jugado,https://www.rsssf.org/tablesa/arg96.html
+1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-08,Argentinos Juniors,Huracán,0,3,V,suspendido,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-06-11,Independiente,Newell's Old Boys,3,2,L,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-12,Racing Club,Rosario Central,0,1,V,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-13,Newell's Old Boys,Boca Juniors,1,0,L,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-14,River Plate,Independiente,1,4,V,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-14,Huracán,San Lorenzo,1,1,E,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-14,Deportivo Español,Vélez Sarsfield,1,2,V,jugado,https://www.rsssf.org/tablesa/arg96.html
-1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-14,Platense,Argentinos Juniors,3,0,L,jugado,https://www.rsssf.org/tablesa/arg96.html
+1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-14,Platense,Argentinos Juniors,3,0,L,suspendido,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-18,Lanús,Gimnasia y Esgrima La Plata,3,1,L,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-18,Estudiantes de La Plata,Banfield,2,2,E,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-04-18,Gimnasia y Esgrima de Jujuy,Belgrano de Córdoba,0,2,V,jugado,https://www.rsssf.org/tablesa/arg96.html
@@ -32682,7 +32666,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-06-23,Ferro Carril Oeste,Racing Club,0,3,V,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-06-23,Gimnasia y Esgrima La Plata,Vélez Sarsfield,1,1,E,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-06-23,Colón,Belgrano de Córdoba,2,1,L,jugado,https://www.rsssf.org/tablesa/arg96.html
-1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-06-23,Newell's Old Boys,Rosario Central,2,0,L,jugado,https://www.rsssf.org/tablesa/arg96.html
+1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-06-23,Newell's Old Boys,Rosario Central,2,0,L,suspendido,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-06-23,Huracán,Deportivo Español,2,0,L,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1996-06-24,Platense,Estudiantes de La Plata,2,2,E,jugado,https://www.rsssf.org/tablesa/arg96.html
 1995/96,1996,liga,CLAUSURA TOURNAMENT,1995-07-06,Lanús,River Plate,2,2,E,jugado,https://www.rsssf.org/tablesa/arg96.html
@@ -33496,20 +33480,6 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 1997/98,1998,liga,Clausura,1998-06-07,Gimnasia y Tiro,Platense,2,1,L,jugado,https://www.rsssf.org/tablesa/arg98.html
 1997/98,1998,liga,Clausura,1998-06-07,Huracán,San Lorenzo,2,1,L,jugado,https://www.rsssf.org/tablesa/arg98.html
 1997/98,1998,liga,Clausura,1998-06-08,Deportivo Español,Estudiantes de La Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-01,Talleres de Córdoba,Belgrano de Córdoba,1,0,L,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-05,Belgrano de Córdoba,Talleres de Córdoba,2,1,L,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-01,Almagro,Quilmes,1,2,V,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-01,Aldosivi,All Boys,1,0,L,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-01,Chacarita Juniors,Banfield,0,0,E,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-05,Quilmes,Almagro,2,0,L,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-05,All Boys,Aldosivi,2,2,E,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-05,Banfield,Chacarita Juniors,3,2,L,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-08,Aldosivi,Quilmes,0,0,E,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-08,Banfield,Belgrano de Córdoba,1,1,E,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-12,Quilmes,Aldosivi,0,2,V,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-12,Belgrano de Córdoba,Banfield,2,1,L,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-15,Aldosivi,Belgrano de Córdoba,1,1,E,jugado,https://www.rsssf.org/tablesa/arg98.html
-1997/98,1998,promocion,Promotion Playoffs,1997-07-19,Belgrano de Córdoba,Aldosivi,3,1,L,jugado,https://www.rsssf.org/tablesa/arg98.html
 1998/99,1999,liga,Apertura,1998-08-07,San Lorenzo,Platense,2,2,E,jugado,https://www.rsssf.org/tablesa/arg99.html
 1998/99,1999,liga,Apertura,1998-08-08,Talleres de Córdoba,Racing Club,2,4,V,jugado,https://www.rsssf.org/tablesa/arg99.html
 1998/99,1999,liga,Apertura,1998-08-09,River Plate,Vélez Sarsfield,1,1,E,jugado,https://www.rsssf.org/tablesa/arg99.html
@@ -34642,7 +34612,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2000/01,2001,liga,Torneo Clausura,2001-06-05,Huracán,River Plate,3,2,L,jugado,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,liga,Torneo Clausura,2001-06-05,Belgrano de Córdoba,Colón,3,1,L,jugado,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,liga,Torneo Clausura,2001-06-09,Vélez Sarsfield,Huracán,2,0,L,jugado,https://www.rsssf.org/tablesa/arg01.html
-2000/01,2001,liga,Torneo Clausura,2001-06-10,San Lorenzo,Unión de Santa Fe,2,1,L,jugado,https://www.rsssf.org/tablesa/arg01.html
+2000/01,2001,liga,Torneo Clausura,2001-06-10,San Lorenzo,Unión de Santa Fe,2,1,L,suspendido,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,liga,Torneo Clausura,2001-06-10,Independiente,Racing Club,0,1,V,jugado,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,liga,Torneo Clausura,2001-06-10,Rosario Central,Belgrano de Córdoba,1,3,V,jugado,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,liga,Torneo Clausura,2001-06-10,Chacarita Juniors,Argentinos Juniors,2,1,L,jugado,https://www.rsssf.org/tablesa/arg01.html
@@ -34650,7 +34620,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2000/01,2001,liga,Torneo Clausura,2001-06-10,Estudiantes de La Plata,Boca Juniors,1,1,E,jugado,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,liga,Torneo Clausura,2001-06-10,Talleres de Córdoba,Newell's Old Boys,1,1,E,jugado,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,liga,Torneo Clausura,2001-06-10,Colón,Almagro,2,3,V,jugado,https://www.rsssf.org/tablesa/arg01.html
-2000/01,2001,liga,Torneo Clausura,2001-06-11,Los Andes,Gimnasia y Esgrima La Plata,3,2,L,jugado,https://www.rsssf.org/tablesa/arg01.html
+2000/01,2001,liga,Torneo Clausura,2001-06-11,Los Andes,Gimnasia y Esgrima La Plata,3,2,L,suspendido,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,promocion,Third and Fourth Promotion/Relegation Playoff,2001-06-13,Quilmes,Belgrano de Córdoba,1,0,L,jugado,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,promocion,Third and Fourth Promotion/Relegation Playoff,2001-06-13,Instituto,Argentinos Juniors,0,0,E,jugado,https://www.rsssf.org/tablesa/arg01.html
 2000/01,2001,promocion,Third and Fourth Promotion/Relegation Playoff,2001-06-16,Belgrano de Córdoba,Quilmes,1,0,L,jugado,https://www.rsssf.org/tablesa/arg01.html
@@ -34975,9 +34945,9 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2001/02,2002,liga,Torneo Clausura,2002-04-14,Chacarita Juniors,Gimnasia y Esgrima La Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-04-14,Estudiantes de La Plata,Boca Juniors,0,1,V,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-04-14,River Plate,Colón,4,2,L,jugado,https://www.rsssf.org/tablesa/arg02.html
-2001/02,2002,liga,Torneo Clausura,2002-04-16,Independiente,Huracán,0,4,V,jugado,https://www.rsssf.org/tablesa/arg02.html
+2001/02,2002,liga,Torneo Clausura,2002-04-16,Independiente,Huracán,0,4,V,suspendido,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-04-17,Boca Juniors,Nueva Chicago,0,0,E,jugado,https://www.rsssf.org/tablesa/arg02.html
-2001/02,2002,liga,Torneo Clausura,2002-04-17,Gimnasia y Esgrima La Plata,River Plate,0,1,V,jugado,https://www.rsssf.org/tablesa/arg02.html
+2001/02,2002,liga,Torneo Clausura,2002-04-17,Gimnasia y Esgrima La Plata,River Plate,0,1,V,suspendido,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-04-17,Colón,Lanús,2,1,L,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-04-17,Chacarita Juniors,Racing Club,1,1,E,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-04-17,Belgrano de Córdoba,Rosario Central,1,1,E,jugado,https://www.rsssf.org/tablesa/arg02.html
@@ -35004,7 +34974,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2001/02,2002,liga,Torneo Clausura,2002-04-29,Chacarita Juniors,Lanús,1,1,E,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-04-29,Gimnasia y Esgrima La Plata,Argentinos Juniors,3,0,L,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-04-29,River Plate,Racing Club,1,0,L,jugado,https://www.rsssf.org/tablesa/arg02.html
-2001/02,2002,liga,Torneo Clausura,2002-04-29,Newell's Old Boys,Unión de Santa Fe,0,2,V,jugado,https://www.rsssf.org/tablesa/arg02.html
+2001/02,2002,liga,Torneo Clausura,2002-04-29,Newell's Old Boys,Unión de Santa Fe,0,2,V,suspendido,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-05-03,Racing Club,Banfield,0,0,E,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-05-04,Argentinos Juniors,Chacarita Juniors,3,2,L,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-05-04,Unión de Santa Fe,Belgrano de Córdoba,1,0,L,jugado,https://www.rsssf.org/tablesa/arg02.html
@@ -35030,7 +35000,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2001/02,2002,liga,Torneo Clausura,2002-05-18,Racing Club,Vélez Sarsfield,0,1,V,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-05-19,Talleres de Córdoba,Chacarita Juniors,2,2,E,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-05-19,Argentinos Juniors,Lanús,0,2,V,jugado,https://www.rsssf.org/tablesa/arg02.html
-2001/02,2002,liga,Torneo Clausura,2002-05-19,Nueva Chicago,Belgrano de Córdoba,2,1,L,jugado,https://www.rsssf.org/tablesa/arg02.html
+2001/02,2002,liga,Torneo Clausura,2002-05-19,Nueva Chicago,Belgrano de Córdoba,2,1,L,suspendido,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-05-19,Unión de Santa Fe,Colón,0,0,E,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-05-19,Banfield,Independiente,2,1,L,jugado,https://www.rsssf.org/tablesa/arg02.html
 2001/02,2002,liga,Torneo Clausura,2002-05-19,Boca Juniors,Newell's Old Boys,1,0,L,jugado,https://www.rsssf.org/tablesa/arg02.html
@@ -35168,7 +35138,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2002/03,2003,liga,Torneo Apertura,2002-10-20,Independiente,Estudiantes de La Plata,1,0,L,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-10-20,Nueva Chicago,Arsenal,3,1,L,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-10-20,Boca Juniors,Chacarita Juniors,2,1,L,jugado,https://www.rsssf.org/tablesa/arg03.html
-2002/03,2003,liga,Torneo Apertura,2002-10-20,Banfield,River Plate,5,0,L,jugado,https://www.rsssf.org/tablesa/arg03.html
+2002/03,2003,liga,Torneo Apertura,2002-10-20,Banfield,River Plate,5,0,L,suspendido,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-10-25,Vélez Sarsfield,Gimnasia y Esgrima La Plata,3,1,L,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-10-26,Huracán,Banfield,2,3,V,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-10-26,Chacarita Juniors,San Lorenzo,2,1,L,jugado,https://www.rsssf.org/tablesa/arg03.html
@@ -35189,7 +35159,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2002/03,2003,liga,Torneo Apertura,2002-11-03,Boca Juniors,Huracán,3,1,L,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-11-03,Banfield,Arsenal,1,1,E,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-11-03,San Lorenzo,River Plate,0,1,V,jugado,https://www.rsssf.org/tablesa/arg03.html
-2002/03,2003,liga,Torneo Apertura,2002-11-09,Huracán,San Lorenzo,0,4,V,jugado,https://www.rsssf.org/tablesa/arg03.html
+2002/03,2003,liga,Torneo Apertura,2002-11-09,Huracán,San Lorenzo,0,4,V,suspendido,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-11-09,Talleres de Córdoba,Banfield,1,1,E,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-11-09,Independiente,Unión de Santa Fe,1,0,L,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Apertura,2002-11-09,Chacarita Juniors,Gimnasia y Esgrima La Plata,2,0,L,jugado,https://www.rsssf.org/tablesa/arg03.html
@@ -35403,7 +35373,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2002/03,2003,liga,Torneo Clausura,2003-06-28,San Lorenzo,Talleres de Córdoba,2,2,E,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Clausura,2003-06-29,Vélez Sarsfield,Estudiantes de La Plata,0,1,V,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Clausura,2003-06-29,Boca Juniors,Independiente,3,1,L,jugado,https://www.rsssf.org/tablesa/arg03.html
-2002/03,2003,liga,Torneo Clausura,2003-06-29,Unión de Santa Fe,Nueva Chicago,1,3,V,jugado,https://www.rsssf.org/tablesa/arg03.html
+2002/03,2003,liga,Torneo Clausura,2003-06-29,Unión de Santa Fe,Nueva Chicago,1,3,V,suspendido,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Clausura,2003-06-29,Lanús,Arsenal,0,1,V,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Clausura,2003-06-29,Newell's Old Boys,Colón,0,2,V,jugado,https://www.rsssf.org/tablesa/arg03.html
 2002/03,2003,liga,Torneo Clausura,2003-06-29,Gimnasia y Esgrima La Plata,Huracán,2,0,L,jugado,https://www.rsssf.org/tablesa/arg03.html
@@ -35468,7 +35438,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2003/04,2004,liga,Torneo Apertura,2003-08-31,Gimnasia y Esgrima La Plata,Talleres de Córdoba,2,2,E,jugado,https://www.rsssf.org/tablesa/arg04.html
 2003/04,2004,liga,Torneo Apertura,2003-08-31,Rosario Central,Lanús,3,1,L,jugado,https://www.rsssf.org/tablesa/arg04.html
 2003/04,2004,liga,Torneo Apertura,2003-08-31,Colón,Nueva Chicago,3,1,L,jugado,https://www.rsssf.org/tablesa/arg04.html
-2003/04,2004,liga,Torneo Apertura,2003-08-31,Boca Juniors,Chacarita Juniors,2,0,L,jugado,https://www.rsssf.org/tablesa/arg04.html
+2003/04,2004,liga,Torneo Apertura,2003-08-31,Boca Juniors,Chacarita Juniors,2,0,L,adjudicado,https://www.rsssf.org/tablesa/arg04.html
 2003/04,2004,liga,Torneo Apertura,2003-08-31,Olimpo,Estudiantes de La Plata,0,0,E,jugado,https://www.rsssf.org/tablesa/arg04.html
 2003/04,2004,liga,Torneo Apertura,2003-08-31,Vélez Sarsfield,Racing Club,3,3,E,jugado,https://www.rsssf.org/tablesa/arg04.html
 2003/04,2004,liga,Torneo Apertura,2003-08-31,Banfield,River Plate,0,0,E,jugado,https://www.rsssf.org/tablesa/arg04.html
@@ -41700,6 +41670,7 @@ temporada,anio,competencia,torneo,fecha,local,visitante,goles_local,goles_visita
 2018/19,2019,copa_liga,Copa de la Superliga 2019,2019-04-14,Argentinos Juniors,Independiente,3,2,L,jugado,https://www.rsssf.org/tablesa/arg2019.html
 2018/19,2019,copa_liga,Copa de la Superliga 2019,2019-04-14,San Lorenzo,Huracán,0,0,E,jugado,https://www.rsssf.org/tablesa/arg2019.html
 2018/19,2019,copa_liga,Copa de la Superliga 2019,2019-04-14,Estudiantes de La Plata,Banfield,0,1,V,jugado,https://www.rsssf.org/tablesa/arg2019.html
+2018/19,2019,copa_liga,Copa de la Superliga 2019,2019-04-15,Patronato,Godoy Cruz,1,1,E,jugado,https://www.rsssf.org/tablesa/arg2019.html
 2018/19,2019,copa_liga,Copa de la Superliga 2019,2019-04-15,Rosario Central,Aldosivi,0,2,V,jugado,https://www.rsssf.org/tablesa/arg2019.html
 2018/19,2019,copa_liga,Copa de la Superliga 2019,2019-04-19,Banfield,Estudiantes de La Plata,0,2,V,jugado,https://www.rsssf.org/tablesa/arg2019.html
 2018/19,2019,copa_liga,Copa de la Superliga 2019,2019-04-20,Aldosivi,Rosario Central,1,2,V,jugado,https://www.rsssf.org/tablesa/arg2019.html

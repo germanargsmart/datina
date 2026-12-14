@@ -20,7 +20,7 @@ después) y datos/manual/futbol_clubes_nombres.csv (cada forma de escribirlos en
 nombre fue de dos clubes). La continuidad de los clubes es la de la tabla histórica, que sigue la de la AFA (Villa Urquiza es General San
 Martín, el Platense de la Asociación Argentina es Universal).
 Controles: los nombres sin club, la tabla histórica de la RSSSF hasta 2021 (argalltime.html, partidos jugados, ganados, empatados, perdidos
-y goles de cada club, con liga, liguilla, promoción y promocional) y cada tabla de cada página, reproducida con sus partidos. Todavía no
+y goles de cada club, con liga, liguilla, promoción, promocional y las copas de 1936) y cada tabla de cada página, reproducida con sus partidos. Todavía no
 cierran del todo: BASE_CONTROLES guarda lo que dan hoy y el programa frena sin escribir si algo da peor.
 Uso: python scripts/futbol_historial.py --cache CARPETA (baja las páginas que falten, unos 4 MB, a una carpeta fuera del repositorio, con
 4 segundos entre pedidos) y escribe datos/manual/futbol_partidos_historia.csv. Con --informe muestra lo que no cierra sin frenar.
@@ -43,7 +43,9 @@ BASE = "https://www.rsssf.org/tablesa/"
 UA = {"User-Agent": "Mozilla/5.0 (datina.com.ar, datos abiertos)"}
 SALIDA = MANUAL / "futbol_partidos_historia.csv"
 CAMPOS = ["temporada", "anio", "competencia", "torneo", "fecha", "local", "visitante", "goles_local", "goles_visitante", "resultado", "tipo", "fuente"]
-NO_TEMPORADA = {"argchamp.html", "argcuphist.html", "argchamp-performances.html", "arghist.html", "argalltime.html", "argall.html"}
+NO_TEMPORADA = {"argchamp.html", "argcuphist.html", "argchamp-performances.html", "arghist.html", "argalltime.html", "argall.html",
+                # 1892: la liga se disolvió y se jugaron partidos sin campeonato ("1892 no championship" en argchamp.html)
+                "arg1892.html"}
 
 # Encabezados de una página. Después del primer partido, uno de FIN (otra división, la Selección) termina la página. Uno de EXCLUYE empieza
 # una parte que no entra (una copa, una promoción) y uno de INCLUYE, una que sí (un torneo de Primera). Al final, COPA: cualquier otra copa.
@@ -185,7 +187,15 @@ def leer_reglas():
     return reglas
 
 
-def club_de(nombre, anio, reglas):
+# Un nombre que en una página es de un club y en otra parte de la misma página de otro: en 1913 la Asociación escribe "Club de
+# Estudiantes" (el de Buenos Aires) y la Federación, "CA Estudiantes" (el de La Plata, que salió campeón, con su sede en la tabla)
+NOMBRE_EN_PAGINA = {("arg13.html", "CA Estudiantes"): "Estudiantes de La Plata",
+                    ("arg13.html", "Club Atlético Estudiantes"): "Estudiantes de La Plata"}
+
+
+def club_de(nombre, anio, reglas, pagina=""):
+    if (pagina, nombre) in NOMBRE_EN_PAGINA:
+        return NOMBRE_EN_PAGINA[(pagina, nombre)]
     c = club_de_1(nombre, anio, reglas)
     if c or "," not in nombre:
         return c
@@ -277,6 +287,19 @@ def leer_pagina(f, anio):
             mes = MESES[(fm["m1"] or fm["m2"]).lower()[:3]]
             dia = int(fm["d1"] or fm["d2"])
             fecha = (mes, dia)
+        previa = next((todas[j] for j in range(i - 1, max(i - 4, -1), -1) if todas[j].strip()), "")
+        en_linea = re.search(r"(?i)\b(?:won|lost) the points:\s*(.+)$", ln)
+        if en_linea:   # "Later, Talleres (Cba.) lost the points: Talleres (Cba.) 0-2 River Plate."
+            previa, ln = "points:", en_linea[1]
+        if re.search(r"(?i)(awarded|points|stood|result|score)\s*:\s*$", previa) and (
+                PARTIDO.match(ln) or PARTIDO_WP.match(ln) or ESPECIAL.match(ln)):
+            # "Later, Vélez Sarsfield won the points:" / "Vélez Sarsfield 1-0 Boca Juniors.": una nota que repite un partido ya
+            # cargado con el resultado que quedó. No es otro partido: corrige al de la fecha (partidos_de)
+            m = PARTIDO.match(ln)
+            if m and dentro and con_cifras(m["ga"], m["gb"]):
+                items.append(dict(m.groupdict(), linea=i, torneo=torneo, fecha=fecha, clase="correccion", dentro=dentro, seccion=seccion,
+                                  competencia=comp))
+            continue
         m = PARTIDO_WP.match(ln)
         if m:
             visto = True
@@ -291,6 +314,14 @@ def leer_pagina(f, anio):
             visto = True
             d = dict(m.groupdict(), linea=i, torneo=torneo, fecha=fecha, clase="", dentro=dentro, seccion=seccion, competencia=comp if dentro else "")
             nota = " ".join(x for x in (d["resto"], d["nota"]) if x)
+            for sig in todas[i + 1:i + 5]:
+                # la suspensión anotada abajo, después de los goleadores: "[Suspended in 43'; continued Mar 14, 1990]"
+                sig = sig.replace(INDICE, "")
+                if PARTIDO.match(sig) or ESPECIAL.match(sig) or PARTIDO_WP.match(sig):
+                    break
+                if sig.strip().startswith("[") and re.search(r"(?i)suspended|abandoned", sig):
+                    nota += " " + sig.strip()
+                    break
             anulado = re.search(r"(?i)\bannulled\b", nota)
             if anulado:
                 if not re.search(r"(?i)replayed", nota):
@@ -333,6 +364,8 @@ def leer_pagina(f, anio):
                 continue
             items.append(d)
             continue
+        if visto and re.match(r"(?i)argentina\s+\d{4}", s) and FIN.search(s):   # "Argentina 1997/98 Nacional B."
+            break
         if indice or VECINO.match(s) or NO_CABECERA.search(s) or len(s) > 120 or s.endswith(".") or PARECE_PARTIDO.search(s) or s[0].islower():
             continue
         siguiente = todas[i + 1].replace(INDICE, "").strip() if i + 1 < len(todas) else ""
@@ -376,7 +409,7 @@ def temporada_de(titulo, anio):
 
 def partidos_de(cache, paginas, reglas, todos=False):
     """Los partidos de las partes que entran (con todos=True, también los de las que no, marcados con _dentro)."""
-    partidos, sin_club, tablas_todas = [], collections.Counter(), []
+    partidos, sin_club, tablas_todas, correcciones = [], collections.Counter(), [], []
     for p in paginas:
         anio = anio_de(p)
         titulo, items, tablas = leer_pagina(cache / p, anio)
@@ -395,7 +428,11 @@ def partidos_de(cache, paginas, reglas, todos=False):
             elif x["clase"] == "abd":
                 tipo = "suspendido"   # con x["sigue"]: firme, lejos o cerca (leer_pagina)
             a, b = x["a"].strip(), x["b"].strip()
-            ca, cb = club_de(a, anio, reglas), club_de(b, anio, reglas)
+            ca, cb = club_de(a, anio, reglas, p), club_de(b, anio, reglas, p)
+            if x["clase"] == "correccion":
+                if ca and cb:
+                    correcciones.append((p, x["linea"], ca, cb, gl, gv))
+                continue
             if not ca or not cb:
                 for n, c in ((a, ca), (b, cb)):
                     if not c and x["dentro"]:
@@ -434,6 +471,11 @@ def partidos_de(cache, paginas, reglas, todos=False):
             x["_reemplazado"] = True
         siguiente[clave] = i
     partidos = [x for x in partidos if not x.get("_reemplazado")]
+    # Las notas que dicen con qué resultado quedó un partido: vale ese, como adjudicado (el último de esos clubes antes de la nota)
+    for p, linea, ca, cb, gl, gv in correcciones:
+        antes = [x for x in partidos if x["_pagina"] == p and x["local"] == ca and x["visitante"] == cb and x["_linea"] < linea]
+        if antes and (antes[-1]["goles_local"], antes[-1]["goles_visitante"]) != (gl, gv):
+            antes[-1].update(goles_local=gl, goles_visitante=gv, resultado="L" if gl > gv else "V" if gl < gv else "E", tipo="adjudicado")
     return partidos, sin_club, tablas_todas
 
 
@@ -451,27 +493,33 @@ def totales(partidos):
     return t
 
 
-# Lo que cuenta la tabla histórica de la RSSSF ("AFA First Division championship matches"): el campeonato, las liguillas, las promociones
-# y los torneos promocionales y reclasificatorios. No cuenta las copas (tiene su propia tabla): la Copa de la Liga y la Copa de Honor y la
-# Copa de Oro de 1936. Medido club por club el 14 de diciembre de 2026 (los seis números de cada club que juega una sola de esas partes)
-COMPETENCIAS_HISTORICA = {"liga", "liguilla", "promocional", "promocion"}
+# Lo que cuenta la tabla histórica de la RSSSF ("AFA First Division championship matches"): el campeonato, las liguillas, las promociones,
+# los torneos promocionales y reclasificatorios y la Copa de Honor y la Copa de Oro de 1936 (la AFA las cuenta como campeonatos). No cuenta
+# la Copa de la Liga (va en la tabla de copas). Medido club por club el 14 de diciembre de 2026: con 1936, los 18 clubes de ese año
+# quedan más cerca en los seis números, y la suma de las diferencias de todos los clubes baja de 3.494 a 2.544
+COMPETENCIAS_HISTORICA = {"liga", "liguilla", "promocional", "promocion", "copa_1936"}
 
-# Lo que no cierra hoy (14 de diciembre de 2026), para frenar si algo empeora. Cuando se arregla algo, se bajan estos números.
+# Lo que no cierra hoy (14 de diciembre de 2026), para frenar si algo empeora. Cuando se arregla algo, se ajustan estos números.
 #  - nombres_sin_club: apariciones de nombres que no son de ningún club, en las partes que entran. Casi todas son notas de las páginas
-#    que parecen partidos ("Then, Excursionistas"). Un club de verdad sin regla sale al principio de la lista
-#  - tablas_que_dan: tablas de las páginas que salen justo de sus partidos (o de un tramo seguido de ellos), de 557. Las que no dan,
+#    que parecen partidos ("Then, Excursionistas") y General Mitre, que en 1921 se disolvió y le anularon los partidos
+#  - tablas_que_dan: tablas de las páginas que salen justo de sus partidos (o de un tramo seguido de ellos), de 540. Las que no dan,
 #    por clase: faltan o sobran partidos, el mismo partido con otro resultado (casi siempre un gol de diferencia entre la tabla y los
-#    partidos de la misma página), nombres de otra división, tablas de desempate armadas con una parte de los partidos
-#  - historica_dif_pj: la suma, club por club, de la diferencia de partidos jugados con la tabla histórica hasta 2021, de unos 84.300.
-#    Una parte la explica la tabla misma: suma a Argentinos Juniors los 25 partidos de la fusión con Atlanta de 1934, que acá son de
-#    "Atlanta y Argentinos Juniors"
-BASE_CONTROLES = {"nombres_sin_club": 121, "tablas_que_dan": 383, "historica_dif_pj": 553}
+#    partidos de la misma página), nombres sin club, tablas de desempate o de promedios armadas con una parte de los partidos
+#  - historica_dif: la suma, club por club, de las diferencias en los seis números de la tabla histórica hasta 2021 (partidos, ganados,
+#    empatados, perdidos, goles a favor y en contra), sobre unos 84.000 partidos de club. Casi toda es de la época amateur
+BASE_CONTROLES = {"nombres_sin_club": 64, "tablas_que_dan": 386, "historica_dif": 2122}
+
+
+# La tabla histórica suma a Argentinos Juniors los partidos de 1934 de su fusión con Atlanta. Acá quedan con el nombre de la fusión
+# (es lo que dice cada página) y se suman a Argentinos solo para compararlos con la tabla
+CONTINUIDAD_HISTORICA = {"Atlanta y Argentinos Juniors": "Argentinos Juniors"}
 
 
 def control_historico(partidos, competencias=COMPETENCIAS_HISTORICA):
     esperado = {r["club"]: [int(r[k]) for k in ("pj_2021", "g_2021", "e_2021", "p_2021", "gf_2021", "gc_2021")]
                 for r in csv.DictReader(open(MANUAL / "futbol_clubes.csv", encoding="utf-8")) if r["pj_2021"]}
-    calc = totales([x for x in partidos if x["anio"] <= 2021 and x["competencia"] in competencias])
+    calc = totales([dict(x, local=CONTINUIDAD_HISTORICA.get(x["local"], x["local"]), visitante=CONTINUIDAD_HISTORICA.get(x["visitante"], x["visitante"]))
+                    for x in partidos if x["anio"] <= 2021 and x["competencia"] in competencias])
     difs = []
     for c in sorted(set(esperado) | set(calc)):
         e, k = esperado.get(c, [0] * 6), calc.get(c, [0] * 6)
@@ -540,7 +588,7 @@ def control_tablas(partidos, tablas, reglas):
         if clave in vistas:
             continue
         vistas.add(clave)
-        equipos = [club_de(f["club"].strip(), anio, reglas) for _, f, _ in t]
+        equipos = [club_de(f["club"].strip(), anio, reglas, p) for _, f, _ in t]
         if None in equipos or len(set(equipos)) != len(equipos):
             cuenta["nombres"] += 1
             mal.append((p, t[0][0], "nombres", [f["club"].strip() for (_, f, _), e in zip(t, equipos) if e is None]))
@@ -597,12 +645,13 @@ def main():
         problemas.append(f"una página sin partidos: {p}")
     difs = control_historico(partidos)
     dif_pj = sum(abs(k[0] - e[0]) for c, e, k in difs)
-    print(f"tabla histórica hasta 2021: {len(difs)} clubes con diferencias, {dif_pj} partidos jugados de diferencia sumando cada club "
-          f"(línea de base {BASE_CONTROLES['historica_dif_pj']})")
+    dif_6 = sum(abs(a - b) for c, e, k in difs for a, b in zip(e, k))
+    print(f"tabla histórica hasta 2021: {len(difs)} clubes con diferencias, {dif_pj} partidos jugados de diferencia sumando cada club, "
+          f"{dif_6} sumando los seis números (línea de base {BASE_CONTROLES['historica_dif']})")
     for c, e, k in sorted(difs, key=lambda d: -abs(d[2][0] - d[1][0]))[:60 if a.informe else 15]:
         print(f"   {c:40} esperado {e}  calculado {k}  dif PJ {k[0] - e[0]}")
-    if dif_pj > BASE_CONTROLES["historica_dif_pj"]:
-        problemas.append(f"más diferencia con la tabla histórica que la línea de base: {dif_pj}")
+    if dif_6 > BASE_CONTROLES["historica_dif"]:
+        problemas.append(f"más diferencia con la tabla histórica que la línea de base: {dif_6}")
     cuenta, mal = control_tablas(partidos, tablas, reglas)
     dan = cuenta["bien"] + cuenta["tramo"]
     print(f"tablas de las páginas: {dan} dan de {sum(cuenta.values())} (línea de base {BASE_CONTROLES['tablas_que_dan']}): {dict(cuenta)}")
