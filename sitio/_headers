@@ -276,6 +276,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /datos/futbol_temporada_partidos.json
   Cache-Control: public, max-age=31536000, immutable
+/datos/futbol_temporada_zonas.json
+  Cache-Control: public, max-age=31536000, immutable
 /consulta-ia.js
   Cache-Control: public, max-age=31536000, immutable
 /datos/mesas/*

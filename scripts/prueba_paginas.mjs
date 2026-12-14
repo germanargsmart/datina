@@ -156,7 +156,7 @@ if (fil.bloques !== 2 || fil.botones < 3 || !fil.visible || fil.porGrupo.some(n 
 // "Ver tabla" en las cinco fichas que lo tienen desde el paso 5: se abre con filas, y la de legisladores sigue a la provincia elegida
 // la tabla de los espacios es la segunda pestaña de f-votaciones desde que se unieron las dos fichas (R7, 28 de octubre de 2026)
 const PROPIAS = [["departamentos.html", "f-mapa"], ["politica.html", "f-legisladores"], ["politica.html", "f-votaciones"],
-  ["politica.html", "f-votaciones", "tab-f-votaciones-2"], ["politica.html", "f-ministros"]];
+  ["politica.html", "f-votaciones", "tab-f-votaciones-2"], ["politica.html", "f-ministros"], ["deportes.html", "f-temporada-partidos"]];
 const filasDe = id => p.eval(`document.querySelectorAll("#${id} .tabla-datos tbody tr").length`);
 for (const [pg, id, pestana] of PROPIAS) {
   await p.ir(B + pg, 1000);
@@ -215,6 +215,24 @@ await antVer("f-ant-reclamos");
 const antRec = await p.eval(`[...document.querySelectorAll('.grafico[data-g="ant-reclamos"] text')].map(t => t.textContent)`);
 for (const n of ["Argentina", "Chile", "Reino Unido", "Noruega", "Australia", "Francia", "Nueva Zelanda", "Sin reclamar"]) if (!antRec.includes(n)) problemas.push(`naturaleza.html, mapa de los reclamos: falta ${n}`);
 p.errores.forEach(e => problemas.push(`naturaleza.html, la Antártida: ${e}`));
+
+// el último torneo de la Liga Profesional por zona y los últimos partidos (14 de diciembre de 2026), en el capítulo La temporada de Deportes:
+// la Zona A y, con el conmutador, la B (la misma cantidad de equipos, ninguno en las dos), "Ver tabla" con las dos zonas y los partidos
+await p.ir(B + "deportes.html#g-temporada", 1500);
+await antVer("f-temporada-zonas");
+const ZONA_EQ = `[...document.querySelectorAll('.grafico[data-g="temp-zonas"] g.f')].map(f => f.querySelector("text")?.textContent || "")`;
+const zonaA = await p.eval(ZONA_EQ);
+await p.eval(`document.querySelector('.conmutador[data-g="temp-zonas"] button[data-m="B"]').click()`); await espera(600);
+const zonaB = await p.eval(ZONA_EQ);
+if (zonaA.length < 2 || zonaA.length !== zonaB.length || zonaA.some(n => zonaB.includes(n)))
+  problemas.push(`deportes.html, el último torneo por zona: la Zona A tiene ${zonaA.length} equipos y la B ${zonaB.length} (${zonaA.filter(n => zonaB.includes(n)).join(", ")} en las dos)`);
+const zonaTabla = await p.eval(`(async () => { document.querySelector("#f-temporada-zonas .ver-tabla").click(); await new Promise(r => setTimeout(r, 800));
+  return document.querySelectorAll("#f-temporada-zonas .tabla-datos tbody tr").length; })()`);
+if (zonaTabla !== zonaA.length * 2) problemas.push(`deportes.html, "Ver tabla" del último torneo por zona: ${zonaTabla} filas, en lugar de las ${zonaA.length * 2} de las dos zonas`);
+await antVer("f-temporada-partidos");
+const partidos = await p.eval(`document.querySelectorAll('.grafico[data-g="temp-partidos"] g.f').length`);
+if (partidos < 2) problemas.push(`deportes.html, los últimos partidos: ${partidos} filas (un día y al menos un partido)`);
+p.errores.forEach(e => problemas.push(`deportes.html, el último torneo y los últimos partidos: ${e}`));
 
 // la dirección con la vista de cada ficha (plan de mejora, F1, 28 de octubre de 2026): "Copiar enlace" suma la vista elegida
 // (?vista=desempleo:serie) y abrir esa dirección la vuelve a elegir
@@ -1302,7 +1320,7 @@ servidor.close();
 
 console.log(`Páginas revisadas: ${paginas.length}. "En cifras": ${SECCIONES.length} secciones, sin provincia y con ${PROVINCIAS.length} provincias.`);
 console.log(`Artículos y fichas: ${ida.size} enlaces de ida y ${vuelta.size} de vuelta. Bajadas en la lista de Artículos: ${bajadas.filter(n => n >= 40).length} de ${nArt}.`);
-console.log(`Fichas: ${CUENTA.fichas}, todas con "Ver tabla" y sin el nombre de la sección arriba, ${CUENTA.como} con "Cómo se calcula". "Ver tabla" abierta en ${PROPIAS.length} fichas nuevas. Capítulos de a uno: la fila, un enlace a otro capítulo y una dirección vieja. La Antártida: el capítulo, los dos mapas y las vistas. La vista de una ficha en su dirección. Al imprimir, ninguna ficha en blanco en ${IMPRIMIR.length} páginas.`);
+console.log(`Fichas: ${CUENTA.fichas}, todas con "Ver tabla" y sin el nombre de la sección arriba, ${CUENTA.como} con "Cómo se calcula". "Ver tabla" abierta en ${PROPIAS.length} fichas nuevas. Capítulos de a uno: la fila, un enlace a otro capítulo y una dirección vieja. La Antártida: el capítulo, los dos mapas y las vistas. Deportes: las dos zonas del último torneo y los últimos partidos. La vista de una ficha en su dirección. Al imprimir, ninguna ficha en blanco en ${IMPRIMIR.length} páginas.`);
 console.log(`Sin cdnjs ni jsDelivr: ${Object.keys(SIN_CDN).length} páginas. Sin D3: las fichas de trabajo.html a la vista. Menús con el teclado, en 1280 y 390 píxeles. Portada: datos destacados y buscador. Lupa: flechas, Enter, sin coincidencias, respuesta rápida y Tab.` +
             (IA ? " Consultas con IA: el buscador las ofrece y la página deja escrita la pregunta del enlace." : ""));
 console.log(`Accesibilidad: gráficos con nombre, "Saltar al contenido" y migas subrayadas en ${CUENTA.paginas} páginas, el salto con el teclado y el nombre del mapa. Pulido: textos de ayuda enteros en 360 y 768 píxeles y descripción de las fichas a la izquierda.`);

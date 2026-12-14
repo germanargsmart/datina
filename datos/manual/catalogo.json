@@ -292,16 +292,6 @@
     "contiene": "T.envejecimiento_pais.filter(r => (r.anio - T.envejecimiento_pais[0].anio)"
    }
   },
-  "futbol_temporada_partidos": {
-   "en": [
-    "f-temporada-tabla"
-   ],
-   "complementaria": true,
-   "evidencia": {
-    "archivo": "scripts/02_procesar.py",
-    "contiene": "\"futbol_temporada_goleadores\": futbol_temporada_goleadores, \"futbol_temporada_partidos\": futbol_temporada_partidos,"
-   }
-  },
   "gabinetes_origen": {
    "en": [
     "f-ministros"

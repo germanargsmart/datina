@@ -2994,7 +2994,7 @@ if "--solo" in sys.argv:
 # frena el armado. Tiene que quedar como un diccionario escrito tal cual, sin cuentas (catalogo.py lo lee sin correr este programa). El "*" vale
 # por cualquier texto. Una función nueva en la lista de abajo, o un archivo nuevo de una que ya está, va también acá
 ARCHIVOS_DEL_REGISTRO = {
-    "futbol_lpf_partidos.csv": ["futbol_lpf_partidos.csv", "futbol_lpf_goles.csv"],
+    "futbol_lpf_partidos.csv": ["futbol_lpf_partidos.csv", "futbol_lpf_goles.csv", "futbol_lpf_zonas.csv"],
     "votaciones nominales": ["congreso_votaciones_diputados.json.gz", "congreso_votaciones_senadores.json.gz", "congreso_votaciones_meta.json"],
     "exportaciones por semestre": ["exportaciones_semestre.xls", "exportaciones_semestre_meta.json"],
     "seguridad social (BESS)": ["bess_indicadores.xlsx", "bess_pnc.xlsx", "bess_provincias_pnc.xlsx", "bess_aaff.xlsx", "bess_provincias_aaff.xlsx",

@@ -137,6 +137,20 @@ espn["children"][0]["standings"]["entries"][0]["stats"][4]["displayValue"] = "sa
 mal = F.controlar_tablas([x for x in solo_river if x["id"] == "1"] + [x for x in solo_river if x["id"] == "3"], F.tablas_espn([espn]))
 control(any("descuento" in m and "sanción del tribunal" in m for m in mal), f"un descuento que no está en DESCUENTOS: {mal[:1]}")
 
+# 5b. las zonas de la tabla de ESPN (14 de diciembre de 2026): una por club, de un grupo conocido, y los mismos clubes que la fase regular
+fila_espn = lambda c: {"team": {"displayName": c}, "stats": []}
+dos_zonas = {"children": [{"name": "Group A", "standings": {"entries": [fila_espn(R), fila_espn(B)]}},
+                          {"name": "Group B", "standings": {"entries": [fila_espn(H), fila_espn(I)]}}], "_temporada": 2027, "_torneo": "Apertura"}
+zs = F.zonas_espn([dos_zonas])
+control(sorted((z["zona"], z["club"]) for z in zs) == [("A", B), ("A", R), ("B", H), ("B", I)] and all(z["torneo"] == "Apertura" for z in zs),
+        f"la zona de cada club, del nombre del grupo de ESPN: {zs}")
+control(F.controlar_zonas(p, zs) == [], "con los cuatro clubes de la fase regular en alguna zona, no hay diferencias")
+control(F.controlar_zonas(p, zs[:3]) != [] and I in F.controlar_zonas(p, zs[:3])[0], "un club de la fase regular sin zona")
+frena(lambda: F.zonas_espn([{**dos_zonas, "children": [{"name": "Zona C", "standings": {"entries": [fila_espn(R)]}}]}]),
+      "un grupo que no está en ZONAS", "no está en ZONAS")
+frena(lambda: F.zonas_espn([{**dos_zonas, "children": dos_zonas["children"] + [{"name": "Group B", "standings": {"entries": [fila_espn(R)]}}]}]),
+      "un club en las dos zonas", "dos zonas")
+
 
 # 6. bajar: escribe solo si todo cierra
 def leer_de(respuestas):
@@ -155,13 +169,16 @@ with tempfile.TemporaryDirectory() as carpeta:
     entradas = [{"team": {"displayName": k}, "stats": [{"name": "gamesPlayed", "value": v["pj"]}, {"name": "points", "value": v["puntos"]},
                                                          {"name": "pointsFor", "value": v["gf"]}, {"name": "pointsAgainst", "value": v["gc"]}]}
                 for k, v in calc.items()]
-    respuestas = {"dates=2026": {"events": []}, "dates=2027": mitad, "seasontype=1": {"children": [{"standings": {"entries": entradas}}]},
-                  "standings?season=2027": tabla_espn}
+    respuestas = {"dates=2026": {"events": []}, "dates=2027": mitad,
+                  "seasontype=1": {"children": [{"name": "Group A", "standings": {"entries": entradas}}]}, "standings?season=2027": tabla_espn}
     F.bajar(c, hoy=F.datetime.date(2027, 2, 16), leer=leer_de(respuestas))
     escritos = (c / F.ARCHIVO_PARTIDOS).read_text(encoding="utf-8")
     control(escritos.count("\n") == 7 and "\r" not in escritos, "bajar escribe los seis partidos, con LF")
+    zonas_escritas = F.leer_csv(c / F.ARCHIVO_ZONAS)
+    control(sorted(z["club"] for z in zonas_escritas) == sorted(calc) and {z["zona"] for z in zonas_escritas} == {"A"},
+            f"bajar escribe la zona de cada club: {zonas_escritas}")
     antes = (c / F.ARCHIVO_PARTIDOS).read_bytes()
-    respuestas["seasontype=1"] = {"children": [{"standings": {"entries": entradas[:1]}}]}
+    respuestas["seasontype=1"] = {"children": [{"name": "Group A", "standings": {"entries": entradas[:1]}}]}
     frena(lambda: F.bajar(c, hoy=F.datetime.date(2027, 2, 16), leer=leer_de(respuestas)), "la tabla de ESPN que no coincide", "no es la de ESPN")
     control((c / F.ARCHIVO_PARTIDOS).read_bytes() == antes, "si la tabla no coincide, queda el archivo anterior")
     frena(lambda: F.bajar(c, hoy=F.datetime.date(2027, 1, 5), leer=leer_de({"dates=2026": {"events": []}, "dates=2027": {"events": []}})),

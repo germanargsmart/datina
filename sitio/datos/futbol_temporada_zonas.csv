@@ -1,0 +1,31 @@
+zona,puesto,club,puntos,jugados,ganados,empatados,perdidos,goles_favor,goles_contra,diferencia,hasta_donde_llego
+A,1,Instituto,34,16,10,4,2,26,15,11,cuartos de final
+A,2,Boca Juniors,33,16,9,6,1,24,14,10,semifinal
+A,3,Vélez Sarsfield,28,16,7,7,2,25,17,8,cuartos de final
+A,4,Defensa y Justicia,28,16,8,4,4,21,15,6,octavos de final
+A,5,Lanús,26,16,7,5,4,19,12,7,octavos de final
+A,6,Newell's Old Boys,23,16,5,8,3,16,13,3,octavos de final
+A,7,Independiente,23,16,6,5,5,15,16,-1,semifinal
+A,8,Gimnasia y Esgrima de Mendoza,22,16,6,4,6,18,17,1,octavos de final
+A,9,Unión de Santa Fe,21,16,6,3,7,24,24,0,
+A,10,Platense,20,16,5,5,6,18,20,-2,
+A,11,San Lorenzo,19,16,5,4,7,9,16,-7,
+A,12,Estudiantes de La Plata,16,16,4,4,8,21,22,-1,
+A,13,Talleres de Córdoba,13,16,3,4,9,17,23,-6,
+A,14,Deportivo Riestra,12,16,2,6,8,11,19,-8,
+A,15,Central Córdoba de Santiago del Estero,11,16,2,5,9,12,26,-14,
+B,1,Rosario Central,34,16,10,4,2,26,12,14,final
+B,2,Argentinos Juniors,31,16,9,4,3,20,14,6,octavos de final
+B,3,Gimnasia y Esgrima La Plata,31,16,9,4,3,25,20,5,cuartos de final
+B,4,River Plate,26,16,8,2,6,21,14,7,campeón
+B,5,Barracas Central,26,16,7,5,4,17,13,4,cuartos de final
+B,6,Belgrano de Córdoba,23,16,6,5,5,17,15,2,octavos de final
+B,7,Independiente Rivadavia,23,16,6,5,5,21,24,-3,octavos de final
+B,8,Huracán,22,16,6,4,6,14,16,-2,octavos de final
+B,9,Sarmiento de Junín,21,16,6,3,7,23,24,-1,
+B,10,Tigre,19,16,5,4,7,16,16,0,
+B,11,Atlético Tucumán,18,16,4,6,6,16,17,-1,
+B,12,Banfield,15,16,3,6,7,18,25,-7,
+B,13,Racing Club,15,16,4,3,9,16,24,-8,
+B,14,Aldosivi,11,16,3,2,11,16,26,-10,
+B,15,Estudiantes de Río Cuarto,9,16,2,3,11,10,23,-13,

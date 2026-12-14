@@ -94,6 +94,7 @@ const RELACION = "relación entre dos medidas: la respuesta es la relación, que
 const REPARTO = "cómo se reparte un total (por edad o por causa): ningún número solo contesta la pregunta";
 const SIN_CIFRA = {
   "f-temporada-puntos": "la cifra de la temporada, los puntos del primero, es la de f-temporada-tabla: esta ficha muestra cómo los sumó",
+  "f-temporada-partidos": "una lista de resultados: ninguna cifra la resume, y los goles del torneo ya están en su texto",
   "f-elecciones": POLITICA, "f-presidentes": POLITICA, "f-ministros": POLITICA, "f-confianza-gobierno": POLITICA, "f-legisladores": POLITICA,
   "f-representacion": POLITICA, "f-congreso": POLITICA, "f-votaciones": POLITICA, "f-voto-provincia": POLITICA, "f-presupuesto": POLITICA, "f-atn": POLITICA,
   "f-muertes": SENSIBLE, "f-suicidio": SENSIBLE, "f-suicidio-prov": SENSIBLE, "f-edad": SENSIBLE,

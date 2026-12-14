@@ -9888,10 +9888,28 @@ futbol_temporada_goleadores = pd.DataFrame([{"jugador": j["jugador"], "club": " 
                                              "de_jugada": j["goles"] - j["de_penal"], "de_penal": j["de_penal"]}
                                             for j in LPF.goleadores(lpf_goles_todos, lpf_anio).values()])
 futbol_temporada_goleadores = futbol_temporada_goleadores.sort_values(["goles", "de_jugada", "jugador"], ascending=[False, False, True]).reset_index(drop=True)
+# la zona de cada club en cada torneo, de la tabla de posiciones de ESPN (14 de diciembre de 2026): la de cada partido de la fase regular es la
+# de los dos clubes, o "interzonal". La que ESPN le pone a cada partido no sirve: a los interzonales les pone una de las dos, y en el Clausura
+# 2026 tenía mal la de 126 partidos entre clubes de la misma zona
+lpf_zonas = {(int(z["temporada"]), z["torneo"], z["club"]): z["zona"] for z in LPF.leer_csv(RAIZ / "datos" / "crudo" / LPF.ARCHIVO_ZONAS)}
+for _lpz in lpf_jug:
+    if _lpz["fase"] == "regular":
+        _lpz_a, _lpz_b = (lpf_zonas.get((lpf_anio, _lpz["torneo"], c)) for c in (_lpz["local"], _lpz["visitante"]))
+        assert _lpz_a and _lpz_b, f"futbol_lpf_zonas.csv no tiene la zona de {_lpz['local']} o de {_lpz['visitante']} en el {_lpz['torneo']} {lpf_anio}"
+        _lpz["zona"] = _lpz_a if _lpz_a == _lpz_b else "interzonal"
 futbol_temporada_partidos = pd.DataFrame(lpf_jug)[["fecha", "torneo", "fase", "zona", "local", "goles_local", "goles_visitante", "visitante",
                                                     "penales_local", "penales_visitante", "pasa"]]
 futbol_temporada_partidos["fase"] = futbol_temporada_partidos.fase.map(
     {"regular": "fase regular", "octavos": "octavos de final", "cuartos": "cuartos de final", "semifinal": "semifinal", "final": "final"})
+# los goles y los penales como números (14 de diciembre de 2026: llegaban como el texto del CSV de la captura, y en la página "10" quedaba
+# antes que "9"), y los penales vacíos en los partidos que no se definieron así
+for _lpz_c in ("goles_local", "goles_visitante"):
+    futbol_temporada_partidos[_lpz_c] = futbol_temporada_partidos[_lpz_c].astype(int)
+for _lpz_c in ("penales_local", "penales_visitante"):
+    futbol_temporada_partidos[_lpz_c] = pd.to_numeric(futbol_temporada_partidos[_lpz_c].replace("", None)).astype("Int64")
+# cómo terminó cada partido (14 de diciembre de 2026), con un nombre que no se confunda con la fase ("final" es también la final del torneo)
+futbol_temporada_partidos["como_termino"] = [{"STATUS_FULL_TIME": "tiempo reglamentario", "STATUS_FINAL_AET": "alargue",
+                                              "STATUS_FINAL_PEN": "penales"}[p["estado"]] for p in lpf_jug]
 # lo que dicen los textos: quién lleva más puntos (o los que empatan), el siguiente, los campeones de cada torneo de la temporada y el goleador
 lpf_lider = futbol_temporada_tabla[futbol_temporada_tabla.puesto == 1]
 lpf_seg = futbol_temporada_tabla[futbol_temporada_tabla.puesto == futbol_temporada_tabla.puesto[futbol_temporada_tabla.puesto > 1].min()]
@@ -9911,6 +9929,67 @@ def _lpf_punta(club):
             break
         desde = k
     return desde
+
+
+# El último torneo y los últimos partidos (14 de diciembre de 2026, sobre el cuarto PR de Deportes): el torneo del último partido jugado de la
+# temporada, con la tabla de su fase regular en cada zona y hasta dónde llegó cada club en las eliminatorias, y los partidos del último día que
+# se jugó y de los tres anteriores (una fecha va de viernes a lunes). La tabla de cada zona es la de LPF.tabla, la que la captura compara con la
+# de ESPN, y su orden el de LPF.posiciones
+lpf_ut_ult = max(lpf_jug, key=lambda p: (p["fecha"], int(p["id"])))
+lpf_ut_torneo = lpf_ut_ult["torneo"]
+lpf_ut_p = [p for p in lpf_jug if p["torneo"] == lpf_ut_torneo]
+lpf_ut_tabla = LPF.tabla(lpf_todos, lpf_anio, lpf_ut_torneo)
+lpf_ut_zona = {c: lpf_zonas.get((lpf_anio, lpf_ut_torneo, c)) for c in lpf_ut_tabla}
+assert all(lpf_ut_zona.values()), f"futbol_lpf_zonas.csv no tiene la zona de cada club del {lpf_ut_torneo} {lpf_anio}"
+lpf_ut_llego = {}
+for _lpu_f in LPF.FASES[1:]:
+    for _lpu in lpf_ut_p:
+        if _lpu["fase"] == _lpu_f:
+            lpf_ut_llego[_lpu["local"]] = lpf_ut_llego[_lpu["visitante"]] = _lpu_f
+lpf_ut_final = next((p for p in lpf_ut_p if p["fase"] == "final"), None)
+if lpf_ut_final:
+    lpf_ut_llego[lpf_ut_final["pasa"]] = "campeón"
+assert not any(p["fase"] == "octavos" for p in lpf_ut_p) or len(lpf_ut_llego) == 16, \
+    f"en el {lpf_ut_torneo} {lpf_anio} no son 16 los clubes que jugaron las eliminatorias"
+LPF_UT_LLEGO = {"octavos": "octavos de final", "cuartos": "cuartos de final", "semifinal": "semifinal", "final": "final", "campeón": "campeón"}
+lpf_ut_filas = []
+for _lpu_z in sorted(set(lpf_ut_zona.values())):
+    _lpu_t = {c: v for c, v in lpf_ut_tabla.items() if lpf_ut_zona[c] == _lpu_z}
+    for _lpu_q, _lpu_c in LPF.posiciones(_lpu_t):
+        _lpu_v = _lpu_t[_lpu_c]
+        lpf_ut_filas.append({"zona": _lpu_z, "puesto": _lpu_q, "club": _lpu_c, "puntos": _lpu_v["puntos"], "jugados": _lpu_v["pj"],
+                             "ganados": _lpu_v["g"], "empatados": _lpu_v["e"], "perdidos": _lpu_v["p"], "goles_favor": _lpu_v["gf"],
+                             "goles_contra": _lpu_v["gc"], "diferencia": _lpu_v["gf"] - _lpu_v["gc"],
+                             "hasta_donde_llego": LPF_UT_LLEGO.get(lpf_ut_llego.get(_lpu_c), "")})
+futbol_temporada_zonas = pd.DataFrame(lpf_ut_filas)
+assert futbol_temporada_zonas.zona.value_counts().nunique() == 1, f"las zonas del {lpf_ut_torneo} {lpf_anio} no tienen los mismos clubes"
+# en qué está el torneo: la fase regular, las eliminatorias o terminado. Lo que dicen los textos: el primero de cada zona (o los que empatan)
+lpf_ut_estado = "terminado" if lpf_ut_final else "eliminatorias" if any(p["fase"] != "regular" for p in lpf_ut_p) else "regular"
+lpf_ut_lideres = {}
+for _lpu_z, _lpu_t in futbol_temporada_zonas.groupby("zona"):
+    lpf_ut_lideres[_lpu_z] = {"clubes": list(_lpu_t.club[_lpu_t.puntos == _lpu_t.puntos.max()]), "puntos": int(_lpu_t.puntos.max())}
+# los partidos del último día que se jugó y de los tres anteriores, del mismo torneo
+lpf_ud_desde = str((pd.Timestamp(lpf_ut_ult["fecha"]) - pd.Timedelta(days=3)).date())
+lpf_ud = [p for p in lpf_ut_p if p["fecha"] >= lpf_ud_desde]
+lpf_ud_desde = min(p["fecha"] for p in lpf_ud)
+lpf_ud_goles = sum(int(p["goles_local"]) + int(p["goles_visitante"]) for p in lpf_ud)
+lpf_ut_goles = sum(int(p["goles_local"]) + int(p["goles_visitante"]) for p in lpf_ut_p)
+
+
+def lpf_dia(d):
+    d = pd.Timestamp(d)
+    return f"{d.day} de {MES[d.month - 1]} de {d.year}"
+
+
+def lpf_periodo(d0, d1):
+    """Los días de un tramo, para la descripción: el 12 de diciembre de 2026, del 6 al 9 de noviembre de 2026 o del 30 de octubre al 2 de
+    noviembre de 2026"""
+    d0, d1 = pd.Timestamp(d0), pd.Timestamp(d1)
+    if d0 == d1:
+        return f"el {lpf_dia(d1)}"
+    if d0.year != d1.year:
+        return f"del {lpf_dia(d0)} al {lpf_dia(d1)}"
+    return f"del {d0.day} al {lpf_dia(d1)}" if d0.month == d1.month else f"del {d0.day} de {MES[d0.month - 1]} al {lpf_dia(d1)}"
 
 
 
@@ -10049,6 +10128,7 @@ tablas = {
     "futbol_titulos_decadas": futbol_titulos_decadas,
     "futbol_temporada_tabla": futbol_temporada_tabla, "futbol_temporada_evolucion": futbol_temporada_evolucion,
     "futbol_temporada_goleadores": futbol_temporada_goleadores, "futbol_temporada_partidos": futbol_temporada_partidos,
+    "futbol_temporada_zonas": futbol_temporada_zonas,
     "transito_provincias": transito_provincias,
     "transito_pais": transito_pais,
     "madres_adolescentes_nse": nse_ado,
@@ -10426,6 +10506,24 @@ resumen = {
         "lpf_goles": int(sum(int(p["goles_local"]) + int(p["goles_visitante"]) for p in lpf_jug)),
         "lpf_goles_pp": r1(sum(int(p["goles_local"]) + int(p["goles_visitante"]) for p in lpf_jug) / len(lpf_jug)),
         "lpf_goleadores": int(len(futbol_temporada_goleadores)),
+        # el último torneo por zona y los últimos partidos (14 de diciembre de 2026)
+        "lpf_ut_torneo": lpf_ut_torneo, "lpf_ut_estado": lpf_ut_estado,
+        "lpf_ut_regular_jugados": sum(p["fase"] == "regular" for p in lpf_ut_p),
+        "lpf_ut_regular_total": sum(p["fase"] == "regular" and p["torneo"] == lpf_ut_torneo for p in lpf_p),
+        "lpf_ut_zonas": sorted(lpf_ut_lideres), "lpf_ut_lideres": {z: v["clubes"] for z, v in lpf_ut_lideres.items()},
+        "lpf_ut_lideres_pts": {z: v["puntos"] for z, v in lpf_ut_lideres.items()},
+        **({"lpf_ut_fin": {"local": lpf_ut_final["local"], "visitante": lpf_ut_final["visitante"], "gl": int(lpf_ut_final["goles_local"]),
+                           "gv": int(lpf_ut_final["goles_visitante"]),
+                           "pl": int(lpf_ut_final["penales_local"]) if lpf_ut_final["penales_local"] != "" else None,
+                           "pv": int(lpf_ut_final["penales_visitante"]) if lpf_ut_final["penales_visitante"] != "" else None,
+                           "alargue": lpf_ut_final["estado"] == "STATUS_FINAL_AET", "campeon": lpf_ut_final["pasa"],
+                           "dia": lpf_dia(lpf_ut_final["fecha"]),
+                           **futbol_temporada_zonas[futbol_temporada_zonas.club == lpf_ut_final["pasa"]][["zona", "puesto"]]
+                           .astype(object).iloc[0].to_dict()}} if lpf_ut_final else {"lpf_ut_fin": None}),
+        "lpf_ut_n": len(lpf_ut_p), "lpf_ut_goles": lpf_ut_goles, "lpf_ut_goles_pp": r1(lpf_ut_goles / len(lpf_ut_p)),
+        "lpf_ud_desde": lpf_ud_desde, "lpf_ud_periodo": lpf_periodo(lpf_ud_desde, lpf_ut_ult["fecha"]), "lpf_ud_n": len(lpf_ud),
+        "lpf_ud_fases": list(dict.fromkeys(p["fase"] for p in lpf_ud)), "lpf_ud_goles": lpf_ud_goles,
+        "lpf_ud_goles_pp": r1(lpf_ud_goles / len(lpf_ud)), "lpf_ud_penales": sum(p["estado"] == "STATUS_FINAL_PEN" for p in lpf_ud),
     },
     "turismo": {
         "anio": int(receptivo.anio.max()), "turistas": int(receptivo.turistas.iloc[-1]), "anio_ini": int(receptivo.anio.min()),
