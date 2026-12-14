@@ -3123,6 +3123,17 @@
    }
   },
   {
+   "id": "ds:futbol_lpf_zonas.csv",
+   "nombre": "ESPN: la zona de cada club en cada torneo de la Liga Profesional de Fútbol, de la temporada anterior y la actual, de su tabla de posiciones",
+   "fuente": "org:espn",
+   "ruta": "datos/crudo/futbol_lpf_zonas.csv",
+   "url": "https://site.api.espn.com/apis/v2/sports/soccer/arg.1/standings",
+   "evidencia": {
+    "archivo": "scripts/futbol_lpf.py",
+    "contiene": "ARCHIVO_ZONAS = \"futbol_lpf_zonas.csv\""
+   }
+  },
+  {
    "id": "ds:antartida_instalaciones.csv",
    "nombre": "Lista de instalaciones antárticas, fija, de noviembre de 2024",
    "fuente": "org:comnap",
@@ -3638,6 +3649,70 @@
     {
      "archivo": "scripts/02_procesar.py",
      "contiene": "\"futbol_temporada_goleadores\": futbol_temporada_goleadores"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_lpf_partidos.csv",
+   "a": "f-temporada-partidos",
+   "tabla": "futbol_temporada_partidos",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lpf_todos = LPF.leer_csv(RAIZ / \"datos\" / \"crudo\" / LPF.ARCHIVO_PARTIDOS)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_temporada_partidos\": futbol_temporada_partidos"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_lpf_zonas.csv",
+   "a": "f-temporada-partidos",
+   "tabla": "futbol_temporada_partidos",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "LPF.leer_csv(RAIZ / \"datos\" / \"crudo\" / LPF.ARCHIVO_ZONAS)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_temporada_partidos\": futbol_temporada_partidos"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_lpf_partidos.csv",
+   "a": "f-temporada-zonas",
+   "tabla": "futbol_temporada_zonas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lpf_todos = LPF.leer_csv(RAIZ / \"datos\" / \"crudo\" / LPF.ARCHIVO_PARTIDOS)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_temporada_zonas\": futbol_temporada_zonas"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_lpf_zonas.csv",
+   "a": "f-temporada-zonas",
+   "tabla": "futbol_temporada_zonas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "LPF.leer_csv(RAIZ / \"datos\" / \"crudo\" / LPF.ARCHIVO_ZONAS)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_temporada_zonas\": futbol_temporada_zonas"
     }
    ]
   },

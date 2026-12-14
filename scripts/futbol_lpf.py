@@ -9,17 +9,21 @@ TABLAS_SIN_LICENCIA_DATINA de 03 y quedan fuera de la API, de los Dataset y de l
 fecha: el sitio cuenta los partidos jugados por cada equipo.
 
 Lo llama 01_descargar.py (función de SOLO_FUNCIONES, "futbol_lpf_partidos.csv"): la actualización de los días 5, 15 y 23 lo baja con todo lo
-demás, y a mano, `python scripts/01_descargar.py --solo futbol_lpf_partidos.csv`. Escribe en datos/crudo/ dos tablas reducidas (los JSON de
+demás, y a mano, `python scripts/01_descargar.py --solo futbol_lpf_partidos.csv`. Escribe en datos/crudo/ tres tablas reducidas (los JSON de
 ESPN pesan unos 5 MB por año):
   - futbol_lpf_partidos.csv: una fila por partido, jugado o no, con el resultado, los penales de una definición y quién pasó de ronda.
   - futbol_lpf_goles.csv: una fila por gol de los partidos jugados, sin los penales de las definiciones, para el equipo al que se le cuenta
     (un gol en contra va para el rival, como en el resultado).
+  - futbol_lpf_zonas.csv (14 de diciembre de 2026): la zona de cada club en cada torneo, de la tabla de posiciones de ESPN. La zona de cada
+    partido no alcanza: ESPN les pone una de las dos a los interzonales, y en el Clausura 2026 contar la de sus partidos daba 16 clubes en
+    una zona y 14 en la otra.
 Controles (si algo no cierra, frena sin escribir y quedan los archivos anteriores, como con cualquier fuente que falla):
   - cada torneo y fase conocidos (TORNEOS), cada club con su nombre (NOMBRES: el mismo que en futbol_titulos.csv cuando el club tiene
     títulos) y cada partido terminado con un estado conocido (TERMINADOS). Uno nuevo frena hasta que se lo suma
   - los goles de cada partido jugado suman su resultado
   - la tabla de cada torneo que se calcula con los resultados (partidos jugados, puntos, goles a favor y en contra de cada equipo en la fase
     regular) es la que publica ESPN. Un descuento de puntos vigente va en DESCUENTOS con su fuente: sin eso, la tabla no da igual y frena
+  - cada club de la fase regular de un torneo con tabla está en una sola zona conocida (ZONAS)
   - menos partidos que el tope del pedido (si llega al tope, faltan partidos) y al menos un partido jugado
 Uso aparte, para probar sin red: scripts/prueba_futbol_lpf.py. Las funciones de abajo (tabla, evolución y goleadores) las usa también
 02_procesar.py, para que la tabla del sitio sea la misma que se controla.
@@ -36,6 +40,7 @@ LIMITE = 1000
 UA = {"User-Agent": "Mozilla/5.0"}
 ARCHIVO_PARTIDOS = "futbol_lpf_partidos.csv"
 ARCHIVO_GOLES = "futbol_lpf_goles.csv"
+ARCHIVO_ZONAS = "futbol_lpf_zonas.csv"
 # la hora argentina, sin horario de verano desde 2009: el día de cada partido es el de Buenos Aires, no el de Greenwich
 BA = datetime.timezone(datetime.timedelta(hours=-3))
 
@@ -68,6 +73,9 @@ DESCUENTOS = {}
 CAMPOS_PARTIDOS = ["id", "temporada", "torneo", "fase", "zona", "fecha", "local", "visitante", "goles_local", "goles_visitante",
                    "penales_local", "penales_visitante", "estado", "jugado", "pasa"]
 CAMPOS_GOLES = ["id", "temporada", "torneo", "fase", "club", "jugador", "jugador_id", "minuto", "penal", "en_contra"]
+CAMPOS_ZONAS = ["temporada", "torneo", "zona", "club"]
+# el nombre de cada grupo de la tabla de posiciones de ESPN
+ZONAS = {"Group A": "A", "Group B": "B"}
 
 
 def nombre(espn):
@@ -279,6 +287,38 @@ def controlar_tablas(partidos, espn):
     return mal
 
 
+def zonas_espn(respuestas):
+    """La zona de cada club en cada tabla de ESPN (las mismas respuestas que tablas_espn): [{temporada, torneo, zona, club}]. Frena con un
+    grupo que no está en ZONAS o con un club en dos zonas del mismo torneo."""
+    filas, vistos = [], {}
+    for r in respuestas:
+        for h in r.get("children") or []:
+            if h.get("name") not in ZONAS:
+                raise ValueError(f"ESPN tiene un grupo que no está en ZONAS de futbol_lpf.py: {h.get('name')!r} ({r.get('_torneo')} {r.get('_temporada')})")
+            for e in h["standings"]["entries"]:
+                club, clave = nombre(e["team"]["displayName"]), (r.get("_temporada"), r.get("_torneo"))
+                zona = ZONAS[h["name"]]
+                if vistos.setdefault(clave + (club,), zona) != zona:
+                    raise ValueError(f"{club} está en dos zonas del {clave[1]} {clave[0]} en la tabla de ESPN")
+                filas.append({"temporada": clave[0], "torneo": clave[1], "zona": zona, "club": club})
+    return filas
+
+
+def controlar_zonas(partidos, zonas):
+    """Los torneos en los que la lista de clubes con zona no es la de los clubes de su fase regular: [texto]. Entran los que tienen tabla
+    de ESPN y los que tienen algún partido jugado de la fase regular: un torneo que empezó y todavía no tiene tabla en ESPN frena la
+    captura, y quedan los archivos anteriores (02 necesita la zona de cada club del último torneo)."""
+    mal = []
+    torneos = {(str(z["temporada"]), z["torneo"]) for z in zonas} | \
+              {(str(p["temporada"]), p["torneo"]) for p in partidos if p["fase"] == "regular" and p["jugado"] == "sí"}
+    for temporada, torneo in sorted(torneos):
+        con_zona = {z["club"] for z in zonas if (str(z["temporada"]), z["torneo"]) == (temporada, torneo)}
+        de_partidos = set(tabla(partidos, temporada, torneo))
+        if con_zona != de_partidos:
+            mal.append(f"{torneo} {temporada}: sin zona {sorted(de_partidos - con_zona)}, con zona y sin partidos {sorted(con_zona - de_partidos)}")
+    return mal
+
+
 def _leer(url):
     pedido = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(pedido, timeout=120) as r:
@@ -318,10 +358,16 @@ def bajar(crudo, hoy=None, leer=_leer):
     mal = controlar_tablas(partidos, tablas_espn(respuestas))
     if mal:
         raise ValueError(f"la tabla calculada no es la de ESPN en {len(mal)} casos, como {mal[0]}")
+    zonas = zonas_espn(respuestas)
+    mal = controlar_zonas(partidos, zonas)
+    if mal:
+        raise ValueError(f"las zonas de la tabla de ESPN no son los clubes de la fase regular en {len(mal)} torneos, como {mal[0]}")
     partidos.sort(key=lambda p: (int(p["temporada"]), p["fecha"], int(p["id"])))
     goles.sort(key=lambda g: (int(g["temporada"]), int(g["id"])))
+    zonas.sort(key=lambda z: (int(z["temporada"]), z["torneo"], z["zona"], z["club"]))
     crudo = pathlib.Path(crudo)
-    for archivo, campos, filas in ((ARCHIVO_PARTIDOS, CAMPOS_PARTIDOS, partidos), (ARCHIVO_GOLES, CAMPOS_GOLES, goles)):
+    for archivo, campos, filas in ((ARCHIVO_PARTIDOS, CAMPOS_PARTIDOS, partidos), (ARCHIVO_GOLES, CAMPOS_GOLES, goles),
+                                   (ARCHIVO_ZONAS, CAMPOS_ZONAS, zonas)):
         with open(crudo / archivo, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, campos, lineterminator="\n")
             w.writeheader()

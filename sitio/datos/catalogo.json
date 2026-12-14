@@ -24633,6 +24633,224 @@
    "licencia_datos_de_base": "https://www.rsssf.org/tablesa/argchamp.html"
   },
   {
+   "tabla": "futbol_temporada_partidos",
+   "csv": "https://datina.com.ar/datos/futbol_temporada_partidos.csv",
+   "metadatos": "https://datina.com.ar/datos/futbol_temporada_partidos.metadata.json",
+   "titulo": "¿Cómo salieron los últimos partidos?",
+   "descripcion": "Resultados de los partidos de la Liga Profesional de Fútbol jugados el 12 de diciembre de 2026, Torneo Clausura 2026",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-temporada-partidos",
+   "fuente": "ESPN, resultados de la Liga Profesional de Fútbol.",
+   "organismos": [
+    "ESPN, resultados de la Liga Profesional de Fútbol"
+   ],
+   "actualizacion": "Se actualiza los días 5, 15 y 23 de cada mes, durante los torneos de Primera División.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "22 de enero de 2026 a 12 de diciembre de 2026",
+   "anio_desde": 2026,
+   "anio_hasta": 2026,
+   "filas": 510,
+   "columnas": [
+    {
+     "nombre": "fecha",
+     "tipo": "Fecha",
+     "valores": "22 de enero de 2026 a 12 de diciembre de 2026"
+    },
+    {
+     "nombre": "torneo",
+     "tipo": "Texto",
+     "valores": "Apertura, Clausura"
+    },
+    {
+     "nombre": "fase",
+     "tipo": "Texto",
+     "valores": "cuartos de final, fase regular, final, octavos de final, semifinal"
+    },
+    {
+     "nombre": "zona",
+     "tipo": "Texto",
+     "valores": "A, B, interzonal (30 celdas vacías)"
+    },
+    {
+     "nombre": "local",
+     "tipo": "Texto",
+     "valores": "30 valores distintos"
+    },
+    {
+     "nombre": "goles_local",
+     "tipo": "Número",
+     "valores": "0 a 6"
+    },
+    {
+     "nombre": "goles_visitante",
+     "tipo": "Número",
+     "valores": "0 a 5"
+    },
+    {
+     "nombre": "visitante",
+     "tipo": "Texto",
+     "valores": "30 valores distintos"
+    },
+    {
+     "nombre": "penales_local",
+     "tipo": "Número",
+     "valores": "1 a 4 (504 celdas vacías)"
+    },
+    {
+     "nombre": "penales_visitante",
+     "tipo": "Número",
+     "valores": "1 a 4 (504 celdas vacías)"
+    },
+    {
+     "nombre": "pasa",
+     "tipo": "Texto",
+     "valores": "13 valores distintos (480 celdas vacías)"
+    },
+    {
+     "nombre": "como_termino",
+     "tipo": "Texto",
+     "valores": "alargue, penales, tiempo reglamentario"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/futbol_lpf_partidos.csv",
+     "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
+     "organismo": "ESPN",
+     "descargado": "2026-12-14",
+     "ultimo_intento": "2026-12-14",
+     "estado": "ok",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
+    },
+    {
+     "archivo": "datos/crudo/futbol_lpf_zonas.csv",
+     "nombre": "ESPN: la zona de cada club en cada torneo de la Liga Profesional de Fútbol, de la temporada anterior y la actual, de su tabla de posiciones",
+     "organismo": "ESPN",
+     "descargado": "2026-12-14",
+     "ultimo_intento": "2026-12-14",
+     "estado": "ok",
+     "url": "https://site.api.espn.com/apis/v2/sports/soccer/arg.1/standings"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Resultados y goles de la Liga Profesional de Fútbol que publica ESPN, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cómo salieron los últimos partidos? Con datos de ESPN, resultados de la Liga Profesional de Fútbol. https://datina.com.ar/deportes#f-temporada-partidos. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1"
+  },
+  {
+   "tabla": "futbol_temporada_zonas",
+   "csv": "https://datina.com.ar/datos/futbol_temporada_zonas.csv",
+   "metadatos": "https://datina.com.ar/datos/futbol_temporada_zonas.metadata.json",
+   "titulo": "¿Cuántos puntos sumó cada equipo en el último torneo?",
+   "descripcion": "Puntos de cada equipo en la fase regular del Torneo Clausura 2026 de la Liga Profesional de Fútbol, por zona, hasta el 12 de diciembre de 2026",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-temporada-zonas",
+   "fuente": "ESPN, resultados de la Liga Profesional de Fútbol.",
+   "organismos": [
+    "ESPN, resultados de la Liga Profesional de Fútbol"
+   ],
+   "actualizacion": "Se actualiza los días 5, 15 y 23 de cada mes, durante los torneos de Primera División.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2026,
+   "anio_hasta": 2026,
+   "filas": 30,
+   "columnas": [
+    {
+     "nombre": "zona",
+     "tipo": "Texto",
+     "valores": "A, B"
+    },
+    {
+     "nombre": "puesto",
+     "tipo": "Número",
+     "valores": "1 a 15"
+    },
+    {
+     "nombre": "club",
+     "tipo": "Texto",
+     "valores": "30 valores distintos"
+    },
+    {
+     "nombre": "puntos",
+     "tipo": "Número",
+     "valores": "9 a 34"
+    },
+    {
+     "nombre": "jugados",
+     "tipo": "Número",
+     "valores": "16"
+    },
+    {
+     "nombre": "ganados",
+     "tipo": "Número",
+     "valores": "2 a 10"
+    },
+    {
+     "nombre": "empatados",
+     "tipo": "Número",
+     "valores": "2 a 8"
+    },
+    {
+     "nombre": "perdidos",
+     "tipo": "Número",
+     "valores": "1 a 11"
+    },
+    {
+     "nombre": "goles_favor",
+     "tipo": "Número",
+     "valores": "9 a 26"
+    },
+    {
+     "nombre": "goles_contra",
+     "tipo": "Número",
+     "valores": "12 a 26"
+    },
+    {
+     "nombre": "diferencia",
+     "tipo": "Número",
+     "valores": "-14 a 14"
+    },
+    {
+     "nombre": "hasta_donde_llego",
+     "tipo": "Texto",
+     "valores": "campeón, cuartos de final, final, octavos de final, semifinal (14 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/futbol_lpf_partidos.csv",
+     "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
+     "organismo": "ESPN",
+     "descargado": "2026-12-14",
+     "ultimo_intento": "2026-12-14",
+     "estado": "ok",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
+    },
+    {
+     "archivo": "datos/crudo/futbol_lpf_zonas.csv",
+     "nombre": "ESPN: la zona de cada club en cada torneo de la Liga Profesional de Fútbol, de la temporada anterior y la actual, de su tabla de posiciones",
+     "organismo": "ESPN",
+     "descargado": "2026-12-14",
+     "ultimo_intento": "2026-12-14",
+     "estado": "ok",
+     "url": "https://site.api.espn.com/apis/v2/sports/soccer/arg.1/standings"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Resultados y goles de la Liga Profesional de Fútbol que publica ESPN, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Cuántos puntos sumó cada equipo en el último torneo? Con datos de ESPN, resultados de la Liga Profesional de Fútbol. https://datina.com.ar/deportes#f-temporada-zonas. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1"
+  },
+  {
    "tabla": "futbol_temporada_tabla",
    "csv": "https://datina.com.ar/datos/futbol_temporada_tabla.csv",
    "metadatos": "https://datina.com.ar/datos/futbol_temporada_tabla.metadata.json",
@@ -24719,103 +24937,8 @@
      "archivo": "datos/crudo/futbol_lpf_partidos.csv",
      "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
      "organismo": "ESPN",
-     "descargado": "2026-12-13",
-     "ultimo_intento": "2026-12-13",
-     "estado": "ok",
-     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Resultados y goles de la Liga Profesional de Fútbol que publica ESPN, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": false,
-   "como_citar": "Datina (año de la consulta). ¿Qué equipos sumaron más puntos en la temporada? Con datos de ESPN, resultados de la Liga Profesional de Fútbol. https://datina.com.ar/deportes#f-temporada-tabla. Consultado el día de la consulta.",
-   "licencia_datos_de_base": "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1"
-  },
-  {
-   "tabla": "futbol_temporada_partidos",
-   "csv": "https://datina.com.ar/datos/futbol_temporada_partidos.csv",
-   "metadatos": "https://datina.com.ar/datos/futbol_temporada_partidos.metadata.json",
-   "titulo": "¿Qué equipos sumaron más puntos en la temporada?",
-   "descripcion": "Puntos de cada equipo en la fase regular del Torneo Apertura y del Torneo Clausura de la Liga Profesional de Fútbol, temporada 2026, hasta el 12 de diciembre de 2026",
-   "seccion": "Deportes",
-   "ficha": "https://datina.com.ar/deportes#f-temporada-tabla",
-   "fuente": "ESPN, resultados de la Liga Profesional de Fútbol.",
-   "organismos": [
-    "ESPN, resultados de la Liga Profesional de Fútbol"
-   ],
-   "actualizacion": "Se actualiza los días 5, 15 y 23 de cada mes, durante los torneos de Primera División.",
-   "cobertura": "Sin desglose territorial",
-   "periodo": "22 de enero de 2026 a 12 de diciembre de 2026",
-   "anio_desde": 2026,
-   "anio_hasta": 2026,
-   "filas": 510,
-   "columnas": [
-    {
-     "nombre": "fecha",
-     "tipo": "Fecha",
-     "valores": "22 de enero de 2026 a 12 de diciembre de 2026"
-    },
-    {
-     "nombre": "torneo",
-     "tipo": "Texto",
-     "valores": "Apertura, Clausura"
-    },
-    {
-     "nombre": "fase",
-     "tipo": "Texto",
-     "valores": "cuartos de final, fase regular, final, octavos de final, semifinal"
-    },
-    {
-     "nombre": "zona",
-     "tipo": "Texto",
-     "valores": "A, B (30 celdas vacías)"
-    },
-    {
-     "nombre": "local",
-     "tipo": "Texto",
-     "valores": "30 valores distintos"
-    },
-    {
-     "nombre": "goles_local",
-     "tipo": "Número",
-     "valores": "0 a 6"
-    },
-    {
-     "nombre": "goles_visitante",
-     "tipo": "Número",
-     "valores": "0 a 5"
-    },
-    {
-     "nombre": "visitante",
-     "tipo": "Texto",
-     "valores": "30 valores distintos"
-    },
-    {
-     "nombre": "penales_local",
-     "tipo": "Número",
-     "valores": "1 a 4 (504 celdas vacías)"
-    },
-    {
-     "nombre": "penales_visitante",
-     "tipo": "Número",
-     "valores": "1 a 4 (504 celdas vacías)"
-    },
-    {
-     "nombre": "pasa",
-     "tipo": "Texto",
-     "valores": "13 valores distintos (480 celdas vacías)"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/crudo/futbol_lpf_partidos.csv",
-     "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
-     "organismo": "ESPN",
-     "descargado": "2026-12-13",
-     "ultimo_intento": "2026-12-13",
+     "descargado": "2026-12-14",
+     "ultimo_intento": "2026-12-14",
      "estado": "ok",
      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
     }
@@ -24869,8 +24992,8 @@
      "archivo": "datos/crudo/futbol_lpf_partidos.csv",
      "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
      "organismo": "ESPN",
-     "descargado": "2026-12-13",
-     "ultimo_intento": "2026-12-13",
+     "descargado": "2026-12-14",
+     "ultimo_intento": "2026-12-14",
      "estado": "ok",
      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
     }
@@ -24934,8 +25057,8 @@
      "archivo": "datos/crudo/futbol_lpf_goles.csv",
      "nombre": "ESPN: goles de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su autor y su club",
      "organismo": "ESPN",
-     "descargado": "2026-12-13",
-     "ultimo_intento": "2026-12-13",
+     "descargado": "2026-12-14",
+     "ultimo_intento": "2026-12-14",
      "estado": "ok",
      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
     }
