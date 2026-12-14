@@ -13,6 +13,8 @@ sin red: arma páginas de juguete con las formas de escribir que tienen las de v
     fecha) y la Primera B Nacional anunciada con el título de la página. 1892, sin campeonato, no se lee
   - el control de las tablas: una que sale justo de sus partidos y otra a la que le falta uno
   - que el programa no escriba la tabla si los controles dan peor que la línea de base, y que la escriba si no
+  - lo que baja la página (scripts/futbol_historial_sitio.py): un archivo por club con cada partido desde ese club, el índice y que
+    se borren los archivos de clubes que ya no están
 Usa las reglas de nombres de verdad (datos/manual/futbol_clubes_nombres.csv). Uso: python scripts/prueba_futbol_historial.py.
 La corre cada PR (.github/workflows/pruebas.yml).
 """
@@ -25,6 +27,8 @@ import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import futbol_historial as H  # noqa: E402
+import futbol_historial_sitio as S  # noqa: E402
+import json  # noqa: E402
 
 controles = []
 VERBOSO = "-v" in sys.argv
@@ -234,6 +238,32 @@ with tempfile.TemporaryDirectory() as d:
     filas = list(csv.DictReader(open(salida, encoding="utf-8")))
     control(len(filas) == 13 and list(filas[0]) == H.CAMPOS, f"con la línea de base cumplida escribe los trece partidos: {len(filas)}")
     control([f["anio"] for f in filas] == sorted(f["anio"] for f in filas), "la tabla va en orden de año")
+
+    # lo que baja la página (scripts/futbol_historial_sitio.py), armado con esos trece partidos
+    datos = cache / "datos"
+    (datos / "historial").mkdir(parents=True)
+    (datos / "historial" / "club-que-ya-no-esta.json").write_text("[]", encoding="utf-8")
+    S.armar_json(datos, origen=salida)
+    ind = json.loads((datos / "historial" / "indice.json").read_text(encoding="utf-8"))
+    nombres = [c["nombre"] for c in ind["clubes"]]
+    control(ind["partidos"] == 13 and sum(c["pj"] for c in ind["clubes"]) == 26,
+            "página: cada partido está en el archivo de sus dos clubes")
+    control(not (datos / "historial" / "club-que-ya-no-esta.json").exists() and all(
+        (datos / "historial" / f"{c['archivo']}.json").exists() for c in ind["clubes"]), "página: un archivo por club, y se borran los de clubes que ya no están")
+    vsm = next(c for c in ind["clubes"] if c["nombre"] == "Vélez Sarsfield")
+    control(vsm["archivo"] == "velez-sarsfield", f"página: el nombre del archivo, sin tildes: {vsm['archivo']}")
+    rp = json.loads((datos / "historial" / "river-plate.json").read_text(encoding="utf-8"))
+    nob = [x for x in rp if nombres[x[2]] == "Newell's Old Boys"]
+    control(len(nob) == 1 and nob[0][:7] == [2001, "2000-08-12", nombres.index("Newell's Old Boys"), 1, 2, 0, "G"],
+            f"página: River-Newell's de 2000/01 desde River: año de la temporada, fecha, rival, local, goles y resultado: {nob}")
+    rac = [x for x in rp if nombres[x[2]] == "Racing Club"]
+    control(len(rac) == 1 and rac[0][6] == "P" and rac[0][3] == 1 and ind["tipos"][rac[0][8]] == "jugado",
+            f"página: el resultado va desde el club del archivo (River perdió de local con Racing en 1925): {rac}")
+    boca = json.loads((datos / "historial" / "boca-juniors.json").read_text(encoding="utf-8"))
+    control(any(ind["competencias"][x[7]] == "liguilla" for x in boca) and ind["por_competencia"]["liguilla"] == 1,
+            "página: la competencia de cada partido y cuántos hay de cada una")
+    control(ind["series"] == [] and ind["hasta"] == "2000-08-12",
+            f"página: sin series de cien partidos, y la fecha del último partido con fecha: {ind['hasta']}")
 
 H.SALIDA = H.MANUAL / "futbol_partidos_historia.csv"
 esperado = {("Estudiantes", 1925): "Estudiantes de Buenos Aires", ("Estudiantes", 1935): "Estudiantes de La Plata",
