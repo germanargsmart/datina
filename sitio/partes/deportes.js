@@ -32,7 +32,7 @@ clubCorto: c => ({"River Plate": "River", "Boca Juniors": "Boca", "Racing Club":
 "San Martín de San Juan": "San Martín SJ", "Sarmiento de Junín": "Sarmiento", "Talleres de Córdoba": "Talleres",
 "Unión de Santa Fe": "Unión", "Vélez Sarsfield": "Vélez"})[c] || c,
 };
-const TEMP_LINEAS = 5, TEMP_GOLEADORES = 10;
+const TEMP_LINEAS = 5, TEMP_GOLEADORES = 10, TEMP_GOLEADORES_MAX = 15;
 textosParte({
 "temp-tabla-nota": `La tabla suma los puntos de cada equipo en la fase regular del Torneo Apertura y del Torneo Clausura de ` +
 `${dpt.lpf_anio} (tres por partido ganado y uno por empatado), sin las eliminatorias. Es la tabla anual de la AFA, que desde ` +
@@ -45,7 +45,8 @@ textosParte({
 `un partido postergado se cuenta cuando se juega. Las líneas son las de los cinco equipos con más puntos, y la tabla tiene a los ${n0(dpt.lpf_clubes)}.`,
 "temp-goleadores-nota": `Los goles de cada jugador en todos los partidos de la temporada ${dpt.lpf_anio}, de la fase regular y de las ` +
 `eliminatorias, sin los goles en contra ni los penales de las definiciones. Los de un jugador que cambió de club en la temporada se ` +
-`suman, con sus clubes. El gráfico muestra a los ${n0(TEMP_GOLEADORES)} que más goles hicieron, con los que empatan con el último, y la tabla, ` +
+`suman, con sus clubes. El gráfico muestra a los ${n0(TEMP_GOLEADORES)} que más goles hicieron, con los que empatan con el último. Cuando con ` +
+`ellos pasan de ${n0(TEMP_GOLEADORES_MAX)}, como al comienzo de un torneo, muestra solo a los que hicieron más goles que el décimo. La tabla tiene ` +
 `a los ${n0(dpt.lpf_goleadores)} jugadores que hicieron al menos un gol. Los goles con su autor son los que publica ESPN, y los de cada ` +
 `partido suman su resultado.`,
 "olim-medallas-nota": `Las medallas de los deportes por equipos cuentan una vez, como en los medalleros. Antes de ${dpt.olim_ini_oficial}, cuando todavía no existía el Comité Olímpico Argentino, tres atletas argentinos compitieron por su cuenta, uno en cada edición: Olympedia los cuenta como participaciones de la Argentina, y por eso la serie empieza en ${dpt.olim_ini}. Los Juegos ecuestres de Estocolmo, que en 1956 se hicieron aparte por la cuarentena de caballos de Australia, se suman a Melbourne. En 1980 la Argentina no fue a Moscú. En los Juegos de invierno no ganó medallas.`,
@@ -229,10 +230,12 @@ series: clubes.map((c, i) => ({k: `c${i}`, lab: c, corto: L.clubCorto(c), ...est
 const claves = [{k: "de_jugada", lab: L.deJugada, c: NAR}, {k: "de_penal", lab: L.dePenal, c: css("--celeste"), texto: css("--ink")}];
 leyenda("temp-goleadores-ley", claves);
 const todos = T.futbol_temporada_goleadores, corte = todos.length ? todos[Math.min(TEMP_GOLEADORES, todos.length) - 1].goles : 0;
-const filas = todos.filter(r => r.goles >= corte).map(r => ({...r, codigo_indec: `${r.jugador} ${r.club}`, territorio: r.jugador}));
-const max = d3.max(filas, r => r.goles);
+let elegidos = todos.filter(r => r.goles >= corte);
+if (elegidos.length > TEMP_GOLEADORES_MAX && todos.some(r => r.goles > corte)) elegidos = todos.filter(r => r.goles > corte);
+const filas = elegidos.map(r => ({...r, codigo_indec: `${r.jugador} ${r.club}`, territorio: r.jugador}));
+const max = d3.max(filas, r => r.goles), paso = max > 10 ? 5 : max > 4 ? 2 : 1;
 apiladasH(G("temp-goleadores"), {anim: a, data: filas, claves, sinProv: true, recortar: true, sinValores: true,
-izq: angosto => angosto ? 128 : 160, max, ticks: d3.range(0, max + 1, 5), ejeF: n0, valF: n0, tipF: n0,
+izq: angosto => angosto ? 128 : 160, max, ticks: d3.range(0, max + 1, paso), ejeF: n0, valF: n0, tipF: n0,
 alFinal: d => n0(d.goles), tipExtra: L.goleadorTip, fuerte: () => false});
 }),
 "olim-atletas": a => {
