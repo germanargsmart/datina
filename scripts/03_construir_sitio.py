@@ -220,12 +220,14 @@ FRASE_FRECUENCIA = {
     "juegos": "Se actualiza después de cada edición de los Juegos Olímpicos.",
     "mundial": "Se actualiza después de cada Copa del Mundo.",
     "torneo": "Se actualiza después de cada torneo de Primera División.",
+    "fecha": "Se actualiza los días 5, 15 y 23 de cada mes, durante los torneos de Primera División.",
 }
 FRECUENCIA = {
     # Deportes
     "f-olimpicos-medallas": "juegos", "f-olimpicos-deportes": "juegos", "f-olimpicos-atletas": "juegos", "f-olimpicos-medallistas": "juegos",
     "f-mundiales-instancia": "mundial", "f-mundiales-partidos": "mundial", "f-mundiales-goleadores": "mundial", "f-seleccion-rivales": "a_mano",
     "f-titulos-clubes": "torneo", "f-titulos-historia": "torneo", "f-titulos-decadas": "torneo",
+    "f-temporada-tabla": "fecha", "f-temporada-puntos": "fecha", "f-temporada-goleadores": "fecha",
     # Trabajo
     "f-empleo": "mes", "f-salarios": "trimestre", "f-rotacion": "trimestre", "f-exportaciones": "semestre",
     # Sector externo
@@ -787,7 +789,9 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "olimpicos_medallistas", "futbol_mundiales", "futbol_mundiales_goleadores", "futbol_mundiales_goles", "futbol_seleccion_rivales",
              "futbol_seleccion_partidos",
              # los títulos de Primera de cada club (13 de diciembre de 2026), que solo usan sus fichas
-             "futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas"]
+             "futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas",
+             # la temporada de la Liga Profesional (13 de diciembre de 2026), que solo usan sus fichas
+             "futbol_temporada_tabla", "futbol_temporada_evolucion", "futbol_temporada_goleadores", "futbol_temporada_partidos"]
 D = json.loads((FICHAS_JSON).read_text(encoding="utf-8"))
 D["diferidas"] = {}
 for nombre in DIFERIDAS:
@@ -953,6 +957,11 @@ TABLAS_SIN_LICENCIA_DATINA = {
            "que se puede copiar citando a sus autores. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
            "https://www.rsssf.org/tablesa/argchamp.html")
        for t in ("futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas")},
+    # la temporada de la Liga Profesional (13 de diciembre de 2026): los resultados de la API de ESPN, que no publica una licencia. Fuera
+    # de la API, los Dataset y llms.txt, como Olympedia
+    **{t: ("Resultados y goles de la Liga Profesional de Fútbol que publica ESPN, que no publica una licencia: se citan con su enlace. Lo "
+           "que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1")
+       for t in ("futbol_temporada_tabla", "futbol_temporada_evolucion", "futbol_temporada_goleadores", "futbol_temporada_partidos")},
     "mortalidad_historica": ("Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller "
                              "(Notas de Población, CELADE), citadas como extracto con su obra y su página", "https://www.redalyc.org/pdf/3238/323835583005.pdf"),
 }

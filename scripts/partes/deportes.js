@@ -2,9 +2,9 @@
 // del autor: una sección de deportes, que empieza por los Juegos Olímpicos). Como las demás partes (plan técnico, fase 5), acá solo se
 // anota: datina.js la corre con parte("deportes") después de todos los gráficos del núcleo. Las interpretaciones (TX) quedan en datina.js,
 // porque la lupa las lee en todas las páginas. Las tablas salen de scripts/olimpicos_historia.py (Olympedia) y, desde el 13 de diciembre
-// de 2026, de scripts/futbol_seleccion.py (la Selección y los Mundiales) y de scripts/futbol_titulos.py (los títulos de Primera de cada club, con
-// el criterio de la AFA), por 02_procesar.py. Las del fútbol y la de los deportistas con más medallas son diferidas (DIFERIDAS en 03):
-// se bajan al dibujar su ficha.
+// de 2026, de scripts/futbol_seleccion.py (la Selección y los Mundiales), de scripts/futbol_titulos.py (los títulos de Primera de cada club, con
+// el criterio de la AFA) y de scripts/futbol_lpf.py (la temporada de la Liga Profesional, de la API de ESPN), por 02_procesar.py. Las del
+// fútbol y la de los deportistas con más medallas son diferidas (DIFERIDAS en 03): se bajan al dibujar su ficha.
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["deportes"] = () => {
 // los textos de los gráficos de esta página (si la página pasa al inglés, scripts/en/partes/deportes.js los reemplaza con las mismas claves)
@@ -27,10 +27,41 @@ const L = TXP.deportes = {
   profesional: "Profesionalismo", amateur: "Era amateur", disidente: "Ligas disidentes", titulos: "títulos",
   deLosCinco: "De los cinco clubes con más títulos", deLosDemas: "De los demás clubes",
   tituloEntre: d => `<br>Primer título: ${d.primero}<br>Último: ${d.ultimo}`,
+  apertura: "Torneo Apertura", clausura: "Torneo Clausura",
+  tablaTip: d => (d.club !== d.territorio ? `<br>${d.club}` : "") + `<br>${n0(d.jugados)} ${d.jugados === 1 ? "partido" : "partidos"}: ${n0(d.ganados)} ${d.ganados === 1 ? "ganado" : "ganados"}, ` +
+    `${n0(d.empatados)} ${d.empatados === 1 ? "empatado" : "empatados"} ${yE(`${n0(d.perdidos)} ${d.perdidos === 1 ? "perdido" : "perdidos"}`)}` +
+    `<br>Goles: ${n0(d.goles_favor)} a favor y ${n0(d.goles_contra)} en contra`,
+  goleadorTip: d => `<br>${lista(d.club.split(" · "))}`,
   // el nombre corto al final de cada línea, donde entra poco (la lectura de arriba lleva el nombre completo)
-  clubCorto: c => ({"River Plate": "River", "Boca Juniors": "Boca", "Racing Club": "Racing"})[c] || c,
+  // (y, desde el 13 de diciembre de 2026, el de cada equipo en los gráficos de la temporada, donde van los 30. Las tablas llevan el completo)
+  clubCorto: c => ({"River Plate": "River", "Boca Juniors": "Boca", "Racing Club": "Racing", "Argentinos Juniors": "Argentinos",
+    "Atlético Tucumán": "Atl. Tucumán", "Barracas Central": "Barracas", "Belgrano de Córdoba": "Belgrano",
+    "Central Córdoba de Santiago del Estero": "Central Córdoba", "Defensa y Justicia": "Defensa", "Deportivo Riestra": "Riestra",
+    "Estudiantes de La Plata": "Estudiantes", "Estudiantes de Río Cuarto": "Estudiantes RC", "Gimnasia y Esgrima de Mendoza": "Gimnasia (M)",
+    "Gimnasia y Esgrima La Plata": "Gimnasia LP", "Independiente Rivadavia": "Ind. Rivadavia", "Newell's Old Boys": "Newell's",
+    "San Martín de San Juan": "San Martín SJ", "Sarmiento de Junín": "Sarmiento", "Talleres de Córdoba": "Talleres",
+    "Unión de Santa Fe": "Unión", "Vélez Sarsfield": "Vélez"})[c] || c,
 };
+// la temporada de la Liga Profesional: los cinco equipos con más puntos en las líneas, y los diez goleadores (con los que empatan con el
+// décimo). Al comienzo de un torneo, cuando los empatados con el décimo hacen pasar el gráfico de quince barras, solo los que hicieron más
+// goles que el décimo. Van antes de las notas, que las usan
+const TEMP_LINEAS = 5, TEMP_GOLEADORES = 10, TEMP_GOLEADORES_MAX = 15;
 textosParte({
+  "temp-tabla-nota": `La tabla suma los puntos de cada equipo en la fase regular del Torneo Apertura y del Torneo Clausura de ` +
+    `${dpt.lpf_anio} (tres por partido ganado y uno por empatado), sin las eliminatorias. Es la tabla anual de la AFA, que desde ` +
+    `${dpt.tit_anual_ini} da el título de campeón de liga. Los equipos con los mismos puntos, la misma diferencia de gol y los mismos goles a ` +
+    `favor comparten el puesto: el reglamento los desempata con otros criterios. Los resultados son los que publica ESPN, y la tabla que ` +
+    `se calcula con ellos se compara con la que publica ESPN de cada torneo. La tabla tiene los partidos jugados, ganados, empatados y ` +
+    `perdidos y los goles de los ${n0(dpt.lpf_clubes)} equipos.`,
+  "temp-puntos-nota": `Cada línea suma los puntos de un equipo partido a partido, en el orden en que los jugó, en la fase regular de los ` +
+    `dos torneos. El eje cuenta los partidos jugados por cada equipo y no el número de fecha del torneo, que ESPN no publica: ` +
+    `un partido postergado se cuenta cuando se juega. Las líneas son las de los cinco equipos con más puntos, y la tabla tiene a los ${n0(dpt.lpf_clubes)}.`,
+  "temp-goleadores-nota": `Los goles de cada jugador en todos los partidos de la temporada ${dpt.lpf_anio}, de la fase regular y de las ` +
+    `eliminatorias, sin los goles en contra ni los penales de las definiciones. Los de un jugador que cambió de club en la temporada se ` +
+    `suman, con sus clubes. El gráfico muestra a los ${n0(TEMP_GOLEADORES)} que más goles hicieron, con los que empatan con el último. Cuando con ` +
+    `ellos pasan de ${n0(TEMP_GOLEADORES_MAX)}, como al comienzo de un torneo, muestra solo a los que hicieron más goles que el décimo. La tabla tiene ` +
+    `a los ${n0(dpt.lpf_goleadores)} jugadores que hicieron al menos un gol. Los goles con su autor son los que publica ESPN, y los de cada ` +
+    `partido suman su resultado.`,
   "olim-medallas-nota": `Las medallas de los deportes por equipos cuentan una vez, como en los medalleros. Antes de ${dpt.olim_ini_oficial}, cuando todavía no existía el Comité Olímpico Argentino, tres atletas argentinos compitieron por su cuenta, uno en cada edición: Olympedia los cuenta como participaciones de la Argentina, y por eso la serie empieza en ${dpt.olim_ini}. Los Juegos ecuestres de Estocolmo, que en 1956 se hicieron aparte por la cuarentena de caballos de Australia, se suman a Melbourne. En 1980 la Argentina no fue a Moscú. En los Juegos de invierno no ganó medallas.`,
   "olim-deportes-nota": `Cada medalla cuenta una vez, aunque la gane un equipo. La tabla tiene cada medalla con su edición, su prueba, quién la ganó y los integrantes de los equipos, como los nombra Olympedia, que marca con "(no jugó)" a quienes estaban en el plantel y no jugaron. Al tocar o pasar sobre una barra se ven el primer y el último año con medalla en ese deporte.`,
   "olim-atletas-nota": `Atletas de la Argentina en cada edición, como los cuenta Olympedia. Los Juegos ecuestres de Estocolmo 1956 se suman a Melbourne.`,
@@ -81,6 +112,7 @@ const FUT_COLORES = () => [{k: "ganados", lab: L.ganados, c: NAR}, {k: "empatado
 const MEDALLA_COLOR = () => ({oro: css("--sol"), plata: css("--plata"), bronce: css("--bronce")});
 // los deportistas del gráfico: los que tienen al menos tres medallas, y los Mundiales con un goleador de al menos cuatro goles
 const MEDALLISTAS_MIN = 3, GOLES_MIN = 4, RIVALES_GRAFICO = 10, TITULOS_MIN = 3;
+const TEMP_TRAMOS = () => [{k: "puntos_apertura", lab: L.apertura, c: NAR}, {k: "puntos_clausura", lab: L.clausura, c: css("--celeste"), texto: css("--ink")}];
 // los tramos de los títulos de cada club: el profesionalismo, que reúne a la mayoría, empieza en el cero para comparar mejor
 const TIT_TRAMOS = () => [{k: "profesional", lab: L.profesional, c: NAR}, {k: "amateur", lab: L.amateur, c: css("--celeste"), texto: css("--ink")},
   {k: "disidente", lab: L.disidente, c: css("--plata"), texto: css("--ink")}];
@@ -201,6 +233,40 @@ Object.assign(DIB, {
     leyenda("tit-decadas-ley", claves);
     const data = T.futbol_titulos_decadas.map(r => ({...r, anio: r.decada}));
     columnasApiladas(G("tit-decadas"), {anim: a, data, claves, cadaTick: 1, vf: n0, af: n0, l: 28, unidad: L.titulos});
+  }),
+  "temp-tabla": conTablas("temp-tabla", ["futbol_temporada_tabla"], a => {
+    leyenda("temp-tabla-ley", TEMP_TRAMOS());
+    const filas = T.futbol_temporada_tabla.map(r => ({...r, codigo_indec: r.club, territorio: L.clubCorto(r.club)}));
+    const max = d3.max(filas, r => r.puntos);
+    apiladasH(G("temp-tabla"), {anim: a, data: filas, claves: TEMP_TRAMOS(), sinProv: true, recortar: true, sinValores: true,
+      izq: angosto => angosto ? 112 : 136, max, ticks: d3.range(0, max + 1, 10), ejeF: n0, valF: n0, tipF: n0,
+      alFinal: d => n0(d.puntos), tipExtra: L.tablaTip, fuerte: () => false});
+  }),
+  "temp-puntos": conTablas("temp-puntos", ["futbol_temporada_evolucion", "futbol_temporada_tabla"], a => {
+    const el = G("temp-puntos"); if (!el) return;
+    const clubes = T.futbol_temporada_tabla.slice(0, TEMP_LINEAS).map(r => r.club);
+    const serie = d3.group(T.futbol_temporada_evolucion, r => r.club);
+    const largo = d3.max(clubes, c => (serie.get(c) || []).length) || 0;
+    // cada línea llega hasta el último partido que jugó su equipo
+    const data = d3.range(0, largo + 1).map(n => ({partido: n, ...Object.fromEntries(clubes.map((c, i) => {
+      const s = serie.get(c) || [];
+      return [`c${i}`, n === 0 ? 0 : n <= s.length ? +s[n - 1].puntos : null];
+    }))}));
+    const estilo = TIT_LINEAS();
+    lineas(el, {anim: a, data, x: "partido", escalones: true, vf: n0,
+      series: clubes.map((c, i) => ({k: `c${i}`, lab: c, corto: L.clubCorto(c), ...estilo[i % estilo.length]}))});
+  }),
+  "temp-goleadores": conTablas("temp-goleadores", ["futbol_temporada_goleadores"], a => {
+    const claves = [{k: "de_jugada", lab: L.deJugada, c: NAR}, {k: "de_penal", lab: L.dePenal, c: css("--celeste"), texto: css("--ink")}];
+    leyenda("temp-goleadores-ley", claves);
+    const todos = T.futbol_temporada_goleadores, corte = todos.length ? todos[Math.min(TEMP_GOLEADORES, todos.length) - 1].goles : 0;
+    let elegidos = todos.filter(r => r.goles >= corte);
+    if (elegidos.length > TEMP_GOLEADORES_MAX && todos.some(r => r.goles > corte)) elegidos = todos.filter(r => r.goles > corte);
+    const filas = elegidos.map(r => ({...r, codigo_indec: `${r.jugador} ${r.club}`, territorio: r.jugador}));
+    const max = d3.max(filas, r => r.goles), paso = max > 10 ? 5 : max > 4 ? 2 : 1;
+    apiladasH(G("temp-goleadores"), {anim: a, data: filas, claves, sinProv: true, recortar: true, sinValores: true,
+      izq: angosto => angosto ? 128 : 160, max, ticks: d3.range(0, max + 1, paso), ejeF: n0, valF: n0, tipF: n0,
+      alFinal: d => n0(d.goles), tipExtra: L.goleadorTip, fuerte: () => false});
   }),
   "olim-atletas": a => {
     const claves = [{k: "hombres", lab: L.varones, c: NAR}, {k: "mujeres", lab: L.mujeres, c: FRI}];

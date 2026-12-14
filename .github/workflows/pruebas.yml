@@ -50,6 +50,9 @@ jobs:
       - run: node scripts/prueba_escala.mjs
       # la captura de SEPA (scripts/sepa_captura.py, 29 de noviembre de 2026): ZIP de juguete, sin red, unos segundos
       - run: python scripts/prueba_sepa_captura.py
+      # la temporada de la Liga Profesional (scripts/futbol_lpf.py, 13 de diciembre de 2026): respuestas de juguete con la forma de las de
+      # ESPN, sin red, menos de un segundo
+      - run: python scripts/prueba_futbol_lpf.py
       # las pruebas de Chrome usan el que trae la maquina de GitHub: queda anotada su version por si un dia cambia y fallan
       - name: Version de Chrome
         run: google-chrome --version

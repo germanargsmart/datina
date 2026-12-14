@@ -1377,6 +1377,35 @@ const TX = {
     `La tasa promedio fue de ${pct(CN.hip_tasa)} anual más la actualización de la UVA. El mes con más créditos fue ${CN.hip_max_mes}, con ${n0(CN.hip_max)} mil millones en pesos de ${CN.hip_mes}. ` +
     `En todo ${CN.hip_anio} sumaron ${n0(CN.hip_anual)} mil millones` + (CN.hip_anual_max_anio !== CN.hip_anio ? `, contra ${n0(CN.hip_anual_max)} mil millones en ${CN.hip_anual_max_anio}, el año con más créditos,` : `, el año con más créditos,`) +
     ` y ${n0(CN.hip_anual_min)} mil millones en ${CN.hip_anual_min_anio}, el año con menos.`,
+  "temp-tabla": (() => {
+    // la temporada de la Liga Profesional (13 de diciembre de 2026). Con varios en el primer puesto (mismos puntos, diferencia de gol y goles
+    // a favor) pueden haber jugado distinta cantidad de partidos: se dice solo sus puntos. Con la fase regular terminada, en pasado. Con
+    // más de tres en un puesto, como al comienzo de un torneo, la cantidad y no los nombres
+    const L1 = dpt.lpf_lider, varios = L1.length > 1, muchos = L1.length > 3, dif = dpt.lpf_lider_pts - dpt.lpf_seg_pts, c = dpt.lpf_campeones;
+    const seg = dpt.lpf_seg.length > 3 ? `los ${n0(dpt.lpf_seg.length)} equipos que ${varios ? "los" : "lo"} siguen` : lista(dpt.lpf_seg);
+    const regular = dpt.lpf_regular_jugados < dpt.lpf_regular_total
+      ? ` Se jugaron ${n0(dpt.lpf_regular_jugados)} de los ${n0(dpt.lpf_regular_total)} partidos de la fase regular.` : "";
+    const campeones = c.Apertura ? ` El Torneo Apertura lo ganó ${c.Apertura}` + (c.Clausura ? ` y el Clausura, ${c.Clausura}.` : ".") : "";
+    return (muchos ? `${n0(L1.length)} equipos comparten el primer puesto` : `${lista(L1)} ${varios ? "son los equipos" : "es el equipo"} con más puntos`) +
+      ` en la fase regular de la temporada ${dpt.lpf_anio}: ${n0(dpt.lpf_lider_pts)}${muchos ? " puntos" : ""}` +
+      `${varios ? " cada uno" : ` en ${n0(dpt.lpf_lider_pj)} partidos`}, ` +
+      (dif > 0 ? `${n0(dif)} más que ${seg}.` : `los mismos que ${seg}, que ` +
+        `${dpt.lpf_seg.length > 1 ? "quedan" : "queda"} abajo por diferencia de gol o por goles a favor.`) + regular + campeones;
+  })(),
+  "temp-puntos": (() => {
+    const fin = dpt.lpf_regular_jugados === dpt.lpf_regular_total, varios = dpt.lpf_lider.length > 1;
+    const quienes = dpt.lpf_lider.length > 3 ? `Los ${n0(dpt.lpf_lider.length)} equipos que comparten el primer puesto` : lista(dpt.lpf_lider);
+    return `${quienes} ${fin ? (varios ? "sumaron" : "sumó") : (varios ? "suman" : "suma")} ${n0(dpt.lpf_lider_pts)} puntos` +
+      `${varios ? " cada uno en" : ` en ${n0(dpt.lpf_lider_pj)} partidos de`} la fase regular de la temporada ${dpt.lpf_anio}` +
+      (fin ? "." : `, hasta el ${dpt.lpf_hasta}.`) +
+      (dpt.lpf_punta_desde && !varios ? ` Desde su partido número ${n0(dpt.lpf_punta_desde)}, ningún otro equipo tuvo más puntos que ` +
+        `${dpt.lpf_lider[0]} después de la misma cantidad de partidos.` : "");
+  })(),
+  "temp-goleadores": `${dpt.lpf_goleador.length > 3 ? `${n0(dpt.lpf_goleador.length)} jugadores`
+    : lista(dpt.lpf_goleador.map((j, i) => `${j} (${lista(dpt.lpf_goleador_clubes[i])})`))} ` +
+    `${dpt.lpf_goleador.length > 1 ? "son los que más goles hicieron" : "es el que más goles hizo"} en la temporada ${dpt.lpf_anio} de la ` +
+    `Liga Profesional, con ${n0(dpt.lpf_goleador_n)}${dpt.lpf_goleador.length > 1 ? " cada uno" : ""}. En los ${n0(dpt.lpf_jugados)} partidos ` +
+    `jugados hasta el ${dpt.lpf_hasta} hubo ${n0(dpt.lpf_goles)} goles, ${sin0(n1(dpt.lpf_goles_pp))} por partido.`,
   "obra-publica": LEAD["obra-publica"]("prov"),
   insumos: LEAD.insumos("var_12m"),
   "gas-consumo": LEAD["gas-consumo"]("prov"),
@@ -3912,6 +3941,31 @@ const CLAVE = {
     `${dpt.tit_ult} suma ${n0(dpt.tit_1_n)}`, `desde entonces, ${dpt.tit_lider} es el club con más títulos`],
   "f-titulos-decadas": [pct(dpt.tit_cinco_pct), `de los ${n0(dpt.tit_total)} títulos de Primera División, de ${dpt.tit_ini} a ${dpt.tit_ult}, fueron ` +
     `de los cinco clubes con más títulos: ${lista(dpt.tit_cinco)}`, `de los títulos, de los cinco clubes que más ganaron`],
+  "f-temporada-tabla": (() => {
+    // la temporada de la Liga Profesional: hasta qué día, mientras se juega (la fase regular para los puntos, la temporada para los goles),
+    // y "los mismos que" cuando el primero lo es por el desempate. Con más de tres en un puesto, la cantidad y no los nombres
+    const varios = dpt.lpf_lider.length > 1, muchos = dpt.lpf_lider.length > 3, solo = dpt.lpf_lider_pts > dpt.lpf_seg_pts,
+      fin = dpt.lpf_regular_jugados === dpt.lpf_regular_total;
+    const quienes = muchos ? `${n0(dpt.lpf_lider.length)} equipos` : lista(dpt.lpf_lider), pu = dpt.lpf_lider_pts === 1 ? "punto" : "puntos";
+    const seg = dpt.lpf_seg.length > 3 ? `otros ${n0(dpt.lpf_seg.length)} equipos` : lista(dpt.lpf_seg);
+    return [n0(dpt.lpf_lider_pts), `${pu} ${varios ? "sumaron" : "sumó"} ${quienes}${varios ? ", cada uno," : ""} en la fase regular ` +
+      `de la temporada ${dpt.lpf_anio} de la Liga Profesional${fin ? "" : `, hasta el ${dpt.lpf_hasta}`}, ` +
+      (solo ? "más que cualquier otro equipo" : `los mismos que ${seg}, que ${dpt.lpf_seg.length > 1 ? "quedan" : "queda"} abajo ` +
+        `por diferencia de gol o por goles a favor`),
+      muchos ? `${pu} de cada uno de los ${n0(dpt.lpf_lider.length)} equipos que comparten el primer puesto`
+        : `${pu} de ${varios ? "cada uno: " : ""}${quienes}, ` +
+          (solo ? (varios ? "los que más sumaron" : "el que más sumó") : (varios ? "primeros por el desempate" : "primero por el desempate"))];
+  })(),
+  "f-temporada-goleadores": (() => {
+    const varios = dpt.lpf_goleador.length > 1, muchos = dpt.lpf_goleador.length > 3, fin = !!dpt.lpf_campeones.Clausura,
+      go = dpt.lpf_goleador_n === 1 ? "gol" : "goles";
+    const quienes = muchos ? `${n0(dpt.lpf_goleador.length)} jugadores`
+      : lista(dpt.lpf_goleador.map((j, i) => `${j} (${lista(dpt.lpf_goleador_clubes[i])})`));
+    return [n0(dpt.lpf_goleador_n), `${go} ${varios ? "hicieron" : "hizo"} ${quienes}${varios ? ", cada uno," : ""} en la temporada ` +
+      `${dpt.lpf_anio} de la Liga Profesional${fin ? "" : `, hasta el ${dpt.lpf_hasta}`}, más que cualquier otro jugador`,
+      muchos ? `${go} de cada uno de los ${n0(dpt.lpf_goleador.length)} goleadores`
+        : `${go} de ${varios ? "cada uno: " : ""}${quienes}, ${varios ? "los goleadores" : "el goleador"}`];
+  })(),
   "f-receptivo": [n1(tu.turistas / 1e6), `millones de turistas no residentes llegaron al país en ${tu.anio}`, `millones en ${tu.anio}, por todos los pasos de frontera`],
   "f-hoteles": [n1(tu.eoh_total), `millones de viajeros se hospedaron en hoteles y parahoteles en ${tu.eoh_anio}`, `millones en ${tu.eoh_anio}, en las localidades relevadas`],
   // E11: la cifra de la vista inicial, cada 1.000 habitantes. Antes era la cantidad de CABA, que está en la otra vista

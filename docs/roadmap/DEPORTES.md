@@ -13,8 +13,8 @@ Pedido del autor del 12 de diciembre de 2026: "Agregar deportes, datos sobre med
 
 1. **Juegos Olímpicos** (rama `claude/deportes-olimpicos`): unido a `main` con el PR #223 el 13 de diciembre de 2026.
 2. **Selección y Mundiales** (rama `claude/deportes-futbol`, 13 de diciembre de 2026, unido a `main` con el PR #224): con los deportistas con más medallas olímpicas, que el autor pidió el mismo día. Ver abajo.
-3. **Títulos por club** (PR #225, rama `claude/deportes-titulos-clubes`, 13 de diciembre de 2026): con el criterio de la AFA, verificado, y la lista de la RSSSF, con los títulos amateurs, de las ligas disidentes y profesionales uno al lado del otro. Ver abajo.
-4. **Fecha a fecha**: ESPN más la computadora del autor.
+3. **Títulos por club** (PR #225, rama `claude/deportes-titulos-clubes`, 13 de diciembre de 2026, unido a `main` el mismo día): con el criterio de la AFA, verificado, y la lista de la RSSSF, con los títulos amateurs, de las ligas disidentes y profesionales uno al lado del otro. Ver abajo.
+4. **Fecha a fecha** (rama `claude/deportes-fecha-a-fecha`, 13 de diciembre de 2026, desde `main` después de unir el PR #225): la temporada de la Liga Profesional con la API de ESPN, por la actualización de los días 5, 15 y 23. El flujo semanal queda propuesto, sin subir, para la revisión del autor. Ver abajo.
 5. **Historial entre clubes desde 1891**: primero probar que tres temporadas de RSSSF transcriptas reproducen sus tablas finales.
 
 Fuera de la primera pasada: Juegos Paralímpicos y Juegos Olímpicos de la Juventud.
@@ -111,3 +111,73 @@ A los datos del 13 de diciembre de 2026: River Plate 39 (38 profesionales), Boca
 **En inglés**: las cifras destacadas, las preguntas y el capítulo, revisados por `editor-ingles`: *soccer clubs* y *Argentine first-division titles*, sin *league* (la AFA cuenta también las copas de 1936) y sin *most successful*, que suma copas e internacionales. Agregar *soccer* va más allá del castellano, como en la Selección: se puede sacar si el autor lo prefiere.
 
 **Lo que no dice**: las copas nacionales y los títulos internacionales (Libertadores, Sudamericana, Intercontinental) quedan para otra pasada, con su propia lista.
+
+## La temporada, fecha a fecha (cuarto PR)
+
+**Fuente**: la API pública de ESPN para la Liga Profesional, sin clave: `site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?dates=AAAA&limit=1000` (un pedido por año con todos sus partidos, resultados y goles: un rango de fechas da error) y la tabla de posiciones de cada torneo (`site.api.espn.com/apis/v2/sports/soccer/arg.1/standings?season=AAAA&seasontype=N`). ESPN no publica una licencia: las cuatro tablas van en `TABLAS_SIN_LICENCIA_DATINA` de 03, como Olympedia, y quedan fuera de la API, de los Dataset y de `llms.txt`. La API tiene partidos desde 2001, pero de 2001 a 2024 faltan muchos: solo se usan el año en curso y el anterior. ESPN no publica el número de fecha de cada partido.
+
+**Programa**: `scripts/futbol_lpf.py`, que 01 corre como una fuente más (en `SOLO_FUNCIONES`, en su lista de funciones y en `ARCHIVOS_DEL_REGISTRO`, que da la fecha de los dos archivos al Explorador de relaciones). `python scripts/01_descargar.py --solo futbol_lpf_partidos.csv` baja el año anterior y el actual (unos 5 MB de JSON por año) y escribe dos tablas reducidas en `datos/crudo/`: `futbol_lpf_partidos.csv` (cada partido con su temporada, su torneo, su fase, su zona, la fecha en hora argentina, el resultado, los penales de una definición, el estado y quién pasó de ronda) y `futbol_lpf_goles.csv` (cada gol con su autor y su número de jugador de ESPN, su club, el minuto, si fue de penal y si fue en contra: el gol en contra se anota al club que lo recibió a favor). Pasa los nombres de ESPN a los de Datina (`NOMBRES`: "Belgrano (Córdoba)" a "Belgrano de Córdoba", "Godoy Cruz Antonio Tomba" a "Godoy Cruz"). Los nombres cortos de los gráficos ("Belgrano", "Gimnasia LP") están en `clubCorto` de `scripts/partes/deportes.js`: las tablas llevan el completo.
+
+**Controles** (frena y conserva los archivos anteriores): un club, un torneo, una fase o un estado de partido que no conoce, un partido terminado con un estado que no está en `TERMINADOS`, los goles de un partido que no suman su resultado, un año sin ningún partido jugado, un pedido que llega al tope de 1.000 partidos, una eliminatoria sin ganador claro y la tabla de cada torneo, calculada con los resultados, distinta de la que publica ESPN (partidos, puntos y goles a favor y en contra). Con los datos del 13 de diciembre de 2026, los goles suman el resultado en los 1.020 partidos de 2025 y 2026, y las tablas del Apertura y del Clausura de los dos años dan iguales a las de ESPN. Lo calculado coincide con `futbol_titulos.csv`: Rosario Central primero de la tabla anual 2025 y Boca Juniors de la de 2026, y Platense, Estudiantes de La Plata, Belgrano de Córdoba y River Plate campeones de los cuatro torneos. `scripts/prueba_futbol_lpf.py` prueba el programa con respuestas de juguete y sin red (34 controles, en cada PR): un torneo a la mitad con partidos postergados, en juego y por jugar, el partido de las 23.30 que cuenta en la fecha argentina, un gol en contra, la tabla, los empates de puesto, el jugador que cambió de club y dos con el mismo nombre, una final por penales, el paso de una temporada a la otra y cada freno.
+
+**Godoy Cruz en 2025**: ESPN anota una quita de puntos a Godoy Cruz en el Apertura 2025 ("sanctioned by AFA due to crowd trouble in previous game"), pero sus puntos son los de los resultados: la AFA le quitó tres puntos en febrero de 2025 y se los devolvió en abril, después de la apelación (La Gaceta, C5N y Los Andes). El control compara los puntos y no el texto de la quita, que muestra si alguna vez no dan. Una quita que quede firme va en `DESCUENTOS` del programa, con su fuente.
+
+**En 02**: el bloque `lpf_` toma la temporada más reciente con algún partido jugado de la fase regular (entre el final de una y el comienzo de la siguiente sigue la que terminó) y publica `futbol_temporada_tabla` (la fase regular del Apertura y del Clausura sumadas, como la tabla anual de la AFA, con los puntos de cada torneo), `futbol_temporada_evolucion` (los puntos acumulados de cada equipo partido a partido), `futbol_temporada_goleadores` (de jugada y de penal, sin los goles en contra ni las definiciones por penales, por número de jugador: los goles de uno que cambió de club en la temporada se suman, con sus clubes en el orden en que hizo goles con cada uno, "Talleres de Córdoba · Vélez Sarsfield") y `futbol_temporada_partidos` (los partidos jugados, complementaria, en `catalogo.json`), y las claves `lpf_` de `resumen["deportes"]`. Nada depende del día en que se arma: todo sale de los partidos jugados, y la descripción de cada ficha dice hasta qué día llega. Todo en `DIFERIDAS`.
+
+**Página**: capítulo "La temporada" de `deportes.html`, después de "Los clubes", con tres fichas (frecuencia nueva `fecha`: "Se actualiza los días 5, 15 y 23 de cada mes, durante los torneos de Primera División", que es lo que pasa sin el flujo semanal):
+
+- `f-temporada-tabla`: los puntos de cada equipo en dos tramos, Apertura (`--celeste-fuerte`) y Clausura (`--celeste`), con el total al final y, en el cuadro, los partidos y los goles.
+- `f-temporada-puntos`: los puntos acumulados partido a partido de los cinco equipos con más puntos, en escalones, con los colores de las líneas de los títulos. El eje es la cantidad de partidos jugados por cada equipo y no la fecha del torneo: ESPN no la publica, y un partido postergado se cuenta cuando se juega. Sin cifra destacada (`SIN_CIFRA` en `prueba_cifras.mjs`: es la de la tabla).
+- `f-temporada-goleadores`: los diez que más goles hicieron, con los que empatan con el décimo, de jugada y de penal. Los goles de un jugador que cambió de club se suman: Ronaldo Martínez hizo 4 con Talleres y 11 con Vélez Sarsfield en 2026, y con 15 queda segundo, empatado con Jordy Caicedo.
+
+A los datos del 13 de diciembre de 2026, con la temporada 2026 terminada: Boca Juniors 63 puntos en 32 partidos de la fase regular, uno más que Rosario Central, y arriba de todos, solo o empatado, desde su partido 29. Belgrano de Córdoba ganó el Apertura y River Plate el Clausura. El goleador es Cristian Tarragona (Unión de Santa Fe), con 17 goles, 3 de penal.
+
+**Textos con la temporada en curso**: la cifra destacada de los puntos dice "hasta el" día del último partido mientras falta jugar la fase regular, y la de los goles mientras no se jugó la final del Clausura. Si el primero tiene los mismos puntos que el segundo y queda arriba por el desempate, lo dice ("los mismos que…"), y con un empate en el primer puesto o entre los goleadores dice "cada uno", para que no se lea como una suma. Se probó con los archivos de ESPN cortados el 20 de enero (sigue la temporada 2025), el 15 de marzo y el 1 de julio de 2026, y con empates armados a mano. **Al comienzo de un torneo** (probado el 14 de diciembre de 2026 con los archivos cortados el 22, 23, 25 y 28 de enero y el 1 y el 8 de febrero de 2026): con más de tres empatados en el primer puesto, los textos y las cifras destacadas dicen cuántos son y no sus nombres (el 22 de enero eran cuatro goleadores con un gol), y con un gol o un punto, en singular. El gráfico de goleadores, que con los empatados con el décimo llegaba a 55 barras el 1 de febrero, muestra solo a los que hicieron más goles que el décimo cuando pasan de quince (`TEMP_GOLEADORES_MAX` en `scripts/partes/deportes.js`), y su nota lo dice. Si nadie hizo más goles que el décimo, muestra a todos los empatados.
+
+**En inglés** (revisado por `editor-ingles`): el capítulo es *First-division season* (no *This season*: en enero se ve la temporada anterior), la fase regular es *the group stages* (no *regular phase*, un calco, ni *regular season*, que choca con *season*), la liga es *the Argentine first division*, como en los títulos, y las preguntas van en presente perfecto, porque la página cambia mientras se juega. Con un empate, *each of* y *each*, como en los deportistas con más medallas. Cuando se traduzca la página: *the Liga Profesional de Fútbol, Argentina's first division*, y Apertura y Clausura en castellano, con su explicación la primera vez. `prueba_ingles_paginas.mjs` toma los nombres de los clubes de `futbol_temporada_tabla` y `futbol_titulos_clubes` como nombres propios: las cifras destacadas los nombran en Datos destacados y en la portada, y "Unión de Santa Fe" o "Gimnasia y Esgrima La Plata" se leían como castellano.
+
+**Decisiones que se pueden cambiar** (para el autor): el eje de partidos jugados en lugar de la fecha. La tabla de la fase regular, sin las eliminatorias, como la tabla anual de la AFA. Los nombres de ESPN pasados a los de Datina. Godoy Cruz 2025 con los puntos de sus resultados. 2001 a 2024 fuera, por incompletos.
+
+**Sin verificar**: que ESPN conteste a las máquinas de GitHub. Desde la computadora del autor contesta. Si no contesta, 01 anota el error en el registro, conserva los dos archivos anteriores y el sitio se publica igual, con la fecha del último partido en la descripción de cada ficha. La primera actualización automática (el 15 de diciembre de 2026) lo dice: la fila `futbol_lpf_partidos.csv` de `datos/crudo/_registro.csv` queda en "ok" o en "error". Con un error, la computadora del autor es el respaldo: `python scripts/01_descargar.py --solo futbol_lpf_partidos.csv`, `python scripts/correr_02_con_fecha.py` y el armado, sobre la rama del PR abierto, como SEPA.
+
+**Antes de la temporada 2027**: los clubes que asciendan a Primera van en `NOMBRES` de `scripts/futbol_lpf.py` (y, si su nombre es largo, en `clubCorto` de `scripts/partes/deportes.js`) antes de su primer partido. Si no, la captura frena a propósito con el club que no conoce, conserva los archivos de 2026 y el capítulo queda en la temporada 2026 hasta que se sume.
+
+**Propuesta: un flujo semanal (no está en el repositorio)**. Un flujo programado nuevo es infraestructura: se sube solo con el sí del autor, y conviene empezar sin horario, a mano desde la pestaña Actions, hasta ver que ESPN contesta desde GitHub. Corre solo esta fuente, con la fecha del resumen, y comparte el grupo `actualizar-datos` con la actualización de los días 5, 15 y 23, para que nunca corran juntas:
+
+```yaml
+name: Fecha a fecha
+on:
+  workflow_dispatch:
+  # cuando ande a mano: schedule, los lunes a las 13 UTC (10 de la Argentina), después de cada fecha
+  # schedule:
+  #   - cron: "0 13 * * 1"
+permissions:
+  contents: write
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+jobs:
+  fecha:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      DATINA_INGLES_TOLERANTE: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: python scripts/01_descargar.py --solo futbol_lpf_partidos.csv
+      - run: python scripts/correr_02_con_fecha.py
+      - run: python scripts/pruebas_datos.py
+      - run: python scripts/03_construir_sitio.py
+      - run: node scripts/prueba_paginas.mjs
+      - name: Guardar cambios
+        run: bash scripts/guardar_actualizacion.sh
+```
+
+Falta antes de subirlo: `guardar_actualizacion.sh`, cuando la rama cambió mientras corría, vuelve a armar con `02_procesar.py`, que pone la fecha de hoy. Para este flujo tiene que usar `correr_02_con_fecha.py` (un parámetro o una variable del flujo), o el sitio cambiaría su fecha de actualización cada lunes sin datos nuevos. `01_descargar.py --solo` ya termina con error si la fuente falla: el flujo se detiene en rojo con los archivos anteriores, sin armar ni publicar.

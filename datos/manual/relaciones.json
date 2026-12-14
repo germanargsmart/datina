@@ -727,6 +727,16 @@
    ]
   },
   {
+   "id": "org:espn",
+   "nombre": "ESPN, resultados de la Liga Profesional de Fútbol",
+   "sigla": "ESPN",
+   "depende": "ESPN",
+   "url": "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1",
+   "alias": [
+    "ESPN"
+   ]
+  },
+  {
    "id": "org:ats",
    "nombre": "Secretaría del Tratado Antártico",
    "sigla": "ATS",
@@ -3091,6 +3101,28 @@
    }
   },
   {
+   "id": "ds:futbol_lpf_partidos.csv",
+   "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
+   "fuente": "org:espn",
+   "ruta": "datos/crudo/futbol_lpf_partidos.csv",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"futbol_lpf_partidos.csv\": lambda: futbol_lpf.bajar(CRUDO)"
+   }
+  },
+  {
+   "id": "ds:futbol_lpf_goles.csv",
+   "nombre": "ESPN: goles de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su autor y su club",
+   "fuente": "org:espn",
+   "ruta": "datos/crudo/futbol_lpf_goles.csv",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard",
+   "evidencia": {
+    "archivo": "scripts/futbol_lpf.py",
+    "contiene": "ARCHIVO_GOLES = \"futbol_lpf_goles.csv\""
+   }
+  },
+  {
    "id": "ds:antartida_instalaciones.csv",
    "nombre": "Lista de instalaciones antárticas, fija, de noviembre de 2024",
    "fuente": "org:comnap",
@@ -3558,6 +3590,54 @@
     {
      "archivo": "scripts/02_procesar.py",
      "contiene": "\"futbol_titulos_decadas\": futbol_titulos_decadas"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_lpf_partidos.csv",
+   "a": "f-temporada-tabla",
+   "tabla": "futbol_temporada_tabla",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lpf_todos = LPF.leer_csv(RAIZ / \"datos\" / \"crudo\" / LPF.ARCHIVO_PARTIDOS)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_temporada_tabla\": futbol_temporada_tabla"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_lpf_partidos.csv",
+   "a": "f-temporada-puntos",
+   "tabla": "futbol_temporada_evolucion",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lpf_todos = LPF.leer_csv(RAIZ / \"datos\" / \"crudo\" / LPF.ARCHIVO_PARTIDOS)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_temporada_evolucion\": futbol_temporada_evolucion"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_lpf_goles.csv",
+   "a": "f-temporada-goleadores",
+   "tabla": "futbol_temporada_goleadores",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lpf_goles_todos = LPF.leer_csv(RAIZ / \"datos\" / \"crudo\" / LPF.ARCHIVO_GOLES)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_temporada_goleadores\": futbol_temporada_goleadores"
     }
    ]
   },

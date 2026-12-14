@@ -237,6 +237,26 @@ return {
 "f-titulos-decadas": [pct(R.deportes.tit_cinco_pct), `of the ${n0(R.deportes.tit_total)} Argentine first-division titles from ` +
 `${R.deportes.tit_ini} through ${R.deportes.tit_ult} went to the five soccer clubs with the most titles: ${EN.lista(R.deportes.tit_cinco)}`,
 `of all titles, won by the five clubs that won the most`],
+"f-temporada-tabla": (() => {
+const d = R.deportes, varios = d.lpf_lider.length > 1, solo = d.lpf_lider_pts > d.lpf_seg_pts, fin = d.lpf_regular_jugados === d.lpf_regular_total;
+const quienes = d.lpf_lider.length > 3 ? `the ${n0(d.lpf_lider.length)} clubs tied for first` : EN.lista(d.lpf_lider);
+const seg = d.lpf_seg.length > 3 ? `${n0(d.lpf_seg.length)} other clubs` : EN.lista(d.lpf_seg);
+return [n0(d.lpf_lider_pts), `point${d.lpf_lider_pts === 1 ? "" : "s"} earned by ${varios ? "each of " : ""}${quienes} in the group stages of the ` +
+`${d.lpf_anio} Argentine first-division season${fin ? "" : ` through ${EN.per(d.lpf_hasta)}`}, ` +
+(solo ? "more than any other soccer club" : `the same as ${seg}, which ${d.lpf_seg.length > 1 ? "rank" : "ranks"} lower on ` +
+`goal difference or goals scored`),
+`point${d.lpf_lider_pts === 1 ? "" : "s"}${varios ? " each" : ""} for ${quienes}` +
+(d.lpf_lider.length > 3 ? "" : `, ${solo ? "the most of any club" : "first on the tiebreaker"}`)];
+})(),
+"f-temporada-goleadores": (() => {
+const d = R.deportes, varios = d.lpf_goleador.length > 1, fin = !!d.lpf_campeones.Clausura;
+const quienes = d.lpf_goleador.length > 3 ? `the ${n0(d.lpf_goleador.length)} players tied for the lead`
+: EN.lista(d.lpf_goleador.map((j, i) => `${j} (${EN.lista(d.lpf_goleador_clubes[i])})`));
+return [n0(d.lpf_goleador_n), `goal${d.lpf_goleador_n === 1 ? "" : "s"} scored by ${varios ? "each of " : ""}${quienes} in the ${d.lpf_anio} Argentine first-division ` +
+`soccer season${fin ? "" : ` through ${EN.per(d.lpf_hasta)}`}, more than any other player`,
+d.lpf_goleador.length > 3 ? `goal${d.lpf_goleador_n === 1 ? "" : "s"} each by the ${n0(d.lpf_goleador.length)} top scorers`
+: `goal${d.lpf_goleador_n === 1 ? "" : "s"}${varios ? " each" : ""} by ${quienes}, the top scorer${varios ? "s" : ""}`];
+})(),
 "f-receptivo": [n1(R.turismo.turistas / 1e6), `million nonresident tourists arrived in Argentina in ${R.turismo.anio}`,
 `million in ${R.turismo.anio}, through all border crossings`],
 "f-hoteles": [n1(R.turismo.eoh_total), `million travelers stayed in hotels and other lodging establishments in ${R.turismo.eoh_anio}`,

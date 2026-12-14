@@ -1,0 +1,52 @@
+{
+ "tabla": "futbol_temporada_evolucion.csv",
+ "titulo": "¿Cómo sumaron puntos los primeros de la tabla?",
+ "descripcion": "Puntos acumulados partido a partido por los cinco equipos con más puntos en la fase regular de la temporada 2026, hasta el 12 de diciembre de 2026",
+ "seccion": "Deportes",
+ "ficha": "https://datina.com.ar/deportes#f-temporada-puntos",
+ "fuente": "ESPN, resultados de la Liga Profesional de Fútbol.",
+ "organismos": [
+  "ESPN, resultados de la Liga Profesional de Fútbol"
+ ],
+ "actualizacion": "Se actualiza los días 5, 15 y 23 de cada mes, durante los torneos de Primera División.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 2026,
+ "anio_hasta": 2026,
+ "filas": 960,
+ "columnas": [
+  {
+   "nombre": "club",
+   "tipo": "Texto",
+   "valores": "30 valores distintos"
+  },
+  {
+   "nombre": "partido",
+   "tipo": "Número",
+   "valores": "1 a 32"
+  },
+  {
+   "nombre": "puntos",
+   "tipo": "Número",
+   "valores": "0 a 63"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/futbol_lpf_partidos.csv",
+   "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
+   "organismo": "ESPN",
+   "descargado": "2026-12-13",
+   "ultimo_intento": "2026-12-13",
+   "estado": "ok",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
+  }
+ ],
+ "licencia": "Resultados y goles de la Liga Profesional de Fútbol que publica ESPN, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cómo sumaron puntos los primeros de la tabla? Con datos de ESPN, resultados de la Liga Profesional de Fútbol. https://datina.com.ar/deportes#f-temporada-puntos. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1",
+ "datos_actualizados": "05/12/2026"
+}

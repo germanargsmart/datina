@@ -1,0 +1,961 @@
+club,partido,puntos
+Aldosivi,1,1
+Aldosivi,2,2
+Aldosivi,3,2
+Aldosivi,4,3
+Aldosivi,5,3
+Aldosivi,6,3
+Aldosivi,7,3
+Aldosivi,8,4
+Aldosivi,9,5
+Aldosivi,10,5
+Aldosivi,11,5
+Aldosivi,12,6
+Aldosivi,13,6
+Aldosivi,14,7
+Aldosivi,15,7
+Aldosivi,16,8
+Aldosivi,17,9
+Aldosivi,18,9
+Aldosivi,19,9
+Aldosivi,20,9
+Aldosivi,21,10
+Aldosivi,22,10
+Aldosivi,23,10
+Aldosivi,24,13
+Aldosivi,25,13
+Aldosivi,26,16
+Aldosivi,27,16
+Aldosivi,28,16
+Aldosivi,29,16
+Aldosivi,30,19
+Aldosivi,31,19
+Aldosivi,32,19
+Defensa y Justicia,1,1
+Defensa y Justicia,2,4
+Defensa y Justicia,3,5
+Defensa y Justicia,4,8
+Defensa y Justicia,5,9
+Defensa y Justicia,6,10
+Defensa y Justicia,7,11
+Defensa y Justicia,8,12
+Defensa y Justicia,9,13
+Defensa y Justicia,10,16
+Defensa y Justicia,11,19
+Defensa y Justicia,12,19
+Defensa y Justicia,13,19
+Defensa y Justicia,14,19
+Defensa y Justicia,15,19
+Defensa y Justicia,16,19
+Defensa y Justicia,17,20
+Defensa y Justicia,18,23
+Defensa y Justicia,19,23
+Defensa y Justicia,20,26
+Defensa y Justicia,21,27
+Defensa y Justicia,22,30
+Defensa y Justicia,23,33
+Defensa y Justicia,24,33
+Defensa y Justicia,25,36
+Defensa y Justicia,26,37
+Defensa y Justicia,27,40
+Defensa y Justicia,28,43
+Defensa y Justicia,29,43
+Defensa y Justicia,30,46
+Defensa y Justicia,31,47
+Defensa y Justicia,32,47
+Banfield,1,1
+Banfield,2,1
+Banfield,3,4
+Banfield,4,4
+Banfield,5,4
+Banfield,6,7
+Banfield,7,7
+Banfield,8,10
+Banfield,9,10
+Banfield,10,10
+Banfield,11,13
+Banfield,12,13
+Banfield,13,13
+Banfield,14,14
+Banfield,15,15
+Banfield,16,18
+Banfield,17,18
+Banfield,18,21
+Banfield,19,22
+Banfield,20,22
+Banfield,21,25
+Banfield,22,25
+Banfield,23,25
+Banfield,24,25
+Banfield,25,26
+Banfield,26,27
+Banfield,27,28
+Banfield,28,31
+Banfield,29,31
+Banfield,30,32
+Banfield,31,32
+Banfield,32,33
+Huracán,1,1
+Huracán,2,1
+Huracán,3,2
+Huracán,4,5
+Huracán,5,8
+Huracán,6,9
+Huracán,7,9
+Huracán,8,12
+Huracán,9,12
+Huracán,10,13
+Huracán,11,14
+Huracán,12,17
+Huracán,13,20
+Huracán,14,21
+Huracán,15,21
+Huracán,16,22
+Huracán,17,25
+Huracán,18,25
+Huracán,19,26
+Huracán,20,29
+Huracán,21,29
+Huracán,22,30
+Huracán,23,31
+Huracán,24,32
+Huracán,25,35
+Huracán,26,38
+Huracán,27,41
+Huracán,28,41
+Huracán,29,41
+Huracán,30,41
+Huracán,31,41
+Huracán,32,44
+Central Córdoba de Santiago del Estero,1,0
+Central Córdoba de Santiago del Estero,2,1
+Central Córdoba de Santiago del Estero,3,1
+Central Córdoba de Santiago del Estero,4,4
+Central Córdoba de Santiago del Estero,5,4
+Central Córdoba de Santiago del Estero,6,5
+Central Córdoba de Santiago del Estero,7,8
+Central Córdoba de Santiago del Estero,8,8
+Central Córdoba de Santiago del Estero,9,9
+Central Córdoba de Santiago del Estero,10,12
+Central Córdoba de Santiago del Estero,11,12
+Central Córdoba de Santiago del Estero,12,12
+Central Córdoba de Santiago del Estero,13,12
+Central Córdoba de Santiago del Estero,14,15
+Central Córdoba de Santiago del Estero,15,16
+Central Córdoba de Santiago del Estero,16,16
+Central Córdoba de Santiago del Estero,17,16
+Central Córdoba de Santiago del Estero,18,16
+Central Córdoba de Santiago del Estero,19,19
+Central Córdoba de Santiago del Estero,20,22
+Central Córdoba de Santiago del Estero,21,22
+Central Córdoba de Santiago del Estero,22,22
+Central Córdoba de Santiago del Estero,23,23
+Central Córdoba de Santiago del Estero,24,23
+Central Córdoba de Santiago del Estero,25,23
+Central Córdoba de Santiago del Estero,26,24
+Central Córdoba de Santiago del Estero,27,25
+Central Córdoba de Santiago del Estero,28,26
+Central Córdoba de Santiago del Estero,29,26
+Central Córdoba de Santiago del Estero,30,26
+Central Córdoba de Santiago del Estero,31,26
+Central Córdoba de Santiago del Estero,32,27
+Gimnasia y Esgrima de Mendoza,1,3
+Gimnasia y Esgrima de Mendoza,2,3
+Gimnasia y Esgrima de Mendoza,3,3
+Gimnasia y Esgrima de Mendoza,4,6
+Gimnasia y Esgrima de Mendoza,5,6
+Gimnasia y Esgrima de Mendoza,6,6
+Gimnasia y Esgrima de Mendoza,7,7
+Gimnasia y Esgrima de Mendoza,8,8
+Gimnasia y Esgrima de Mendoza,9,9
+Gimnasia y Esgrima de Mendoza,10,9
+Gimnasia y Esgrima de Mendoza,11,9
+Gimnasia y Esgrima de Mendoza,12,12
+Gimnasia y Esgrima de Mendoza,13,13
+Gimnasia y Esgrima de Mendoza,14,16
+Gimnasia y Esgrima de Mendoza,15,16
+Gimnasia y Esgrima de Mendoza,16,19
+Gimnasia y Esgrima de Mendoza,17,22
+Gimnasia y Esgrima de Mendoza,18,22
+Gimnasia y Esgrima de Mendoza,19,25
+Gimnasia y Esgrima de Mendoza,20,25
+Gimnasia y Esgrima de Mendoza,21,28
+Gimnasia y Esgrima de Mendoza,22,31
+Gimnasia y Esgrima de Mendoza,23,34
+Gimnasia y Esgrima de Mendoza,24,35
+Gimnasia y Esgrima de Mendoza,25,35
+Gimnasia y Esgrima de Mendoza,26,36
+Gimnasia y Esgrima de Mendoza,27,36
+Gimnasia y Esgrima de Mendoza,28,39
+Gimnasia y Esgrima de Mendoza,29,39
+Gimnasia y Esgrima de Mendoza,30,39
+Gimnasia y Esgrima de Mendoza,31,40
+Gimnasia y Esgrima de Mendoza,32,41
+Instituto,1,0
+Instituto,2,0
+Instituto,3,1
+Instituto,4,1
+Instituto,5,4
+Instituto,6,7
+Instituto,7,8
+Instituto,8,8
+Instituto,9,8
+Instituto,10,11
+Instituto,11,11
+Instituto,12,14
+Instituto,13,17
+Instituto,14,17
+Instituto,15,18
+Instituto,16,21
+Instituto,17,21
+Instituto,18,24
+Instituto,19,27
+Instituto,20,30
+Instituto,21,33
+Instituto,22,34
+Instituto,23,37
+Instituto,24,37
+Instituto,25,40
+Instituto,26,43
+Instituto,27,46
+Instituto,28,47
+Instituto,29,50
+Instituto,30,53
+Instituto,31,54
+Instituto,32,55
+Vélez Sarsfield,1,3
+Vélez Sarsfield,2,6
+Vélez Sarsfield,3,7
+Vélez Sarsfield,4,10
+Vélez Sarsfield,5,11
+Vélez Sarsfield,6,14
+Vélez Sarsfield,7,15
+Vélez Sarsfield,8,18
+Vélez Sarsfield,9,19
+Vélez Sarsfield,10,22
+Vélez Sarsfield,11,22
+Vélez Sarsfield,12,22
+Vélez Sarsfield,13,25
+Vélez Sarsfield,14,26
+Vélez Sarsfield,15,27
+Vélez Sarsfield,16,28
+Vélez Sarsfield,17,31
+Vélez Sarsfield,18,34
+Vélez Sarsfield,19,37
+Vélez Sarsfield,20,38
+Vélez Sarsfield,21,39
+Vélez Sarsfield,22,40
+Vélez Sarsfield,23,41
+Vélez Sarsfield,24,44
+Vélez Sarsfield,25,45
+Vélez Sarsfield,26,48
+Vélez Sarsfield,27,49
+Vélez Sarsfield,28,49
+Vélez Sarsfield,29,52
+Vélez Sarsfield,30,55
+Vélez Sarsfield,31,56
+Vélez Sarsfield,32,56
+Unión de Santa Fe,1,1
+Unión de Santa Fe,2,1
+Unión de Santa Fe,3,4
+Unión de Santa Fe,4,4
+Unión de Santa Fe,5,5
+Unión de Santa Fe,6,8
+Unión de Santa Fe,7,11
+Unión de Santa Fe,8,14
+Unión de Santa Fe,9,15
+Unión de Santa Fe,10,16
+Unión de Santa Fe,11,16
+Unión de Santa Fe,12,19
+Unión de Santa Fe,13,19
+Unión de Santa Fe,14,19
+Unión de Santa Fe,15,20
+Unión de Santa Fe,16,21
+Unión de Santa Fe,17,22
+Unión de Santa Fe,18,22
+Unión de Santa Fe,19,25
+Unión de Santa Fe,20,25
+Unión de Santa Fe,21,25
+Unión de Santa Fe,22,28
+Unión de Santa Fe,23,31
+Unión de Santa Fe,24,34
+Unión de Santa Fe,25,34
+Unión de Santa Fe,26,34
+Unión de Santa Fe,27,34
+Unión de Santa Fe,28,34
+Unión de Santa Fe,29,35
+Unión de Santa Fe,30,38
+Unión de Santa Fe,31,39
+Unión de Santa Fe,32,42
+Platense,1,1
+Platense,2,4
+Platense,3,7
+Platense,4,7
+Platense,5,8
+Platense,6,11
+Platense,7,12
+Platense,8,13
+Platense,9,14
+Platense,10,14
+Platense,11,14
+Platense,12,15
+Platense,13,16
+Platense,14,16
+Platense,15,16
+Platense,16,16
+Platense,17,17
+Platense,18,17
+Platense,19,17
+Platense,20,20
+Platense,21,21
+Platense,22,24
+Platense,23,24
+Platense,24,25
+Platense,25,25
+Platense,26,25
+Platense,27,26
+Platense,28,27
+Platense,29,27
+Platense,30,30
+Platense,31,33
+Platense,32,36
+Independiente,1,1
+Independiente,2,2
+Independiente,3,3
+Independiente,4,6
+Independiente,5,9
+Independiente,6,9
+Independiente,7,10
+Independiente,8,13
+Independiente,9,14
+Independiente,10,14
+Independiente,11,14
+Independiente,12,17
+Independiente,13,18
+Independiente,14,21
+Independiente,15,21
+Independiente,16,24
+Independiente,17,27
+Independiente,18,30
+Independiente,19,30
+Independiente,20,30
+Independiente,21,33
+Independiente,22,34
+Independiente,23,34
+Independiente,24,37
+Independiente,25,38
+Independiente,26,41
+Independiente,27,41
+Independiente,28,42
+Independiente,29,43
+Independiente,30,43
+Independiente,31,44
+Independiente,32,47
+Estudiantes de La Plata,1,1
+Estudiantes de La Plata,2,4
+Estudiantes de La Plata,3,5
+Estudiantes de La Plata,4,8
+Estudiantes de La Plata,5,9
+Estudiantes de La Plata,6,12
+Estudiantes de La Plata,7,15
+Estudiantes de La Plata,8,15
+Estudiantes de La Plata,9,15
+Estudiantes de La Plata,10,18
+Estudiantes de La Plata,11,21
+Estudiantes de La Plata,12,21
+Estudiantes de La Plata,13,24
+Estudiantes de La Plata,14,27
+Estudiantes de La Plata,15,28
+Estudiantes de La Plata,16,31
+Estudiantes de La Plata,17,31
+Estudiantes de La Plata,18,34
+Estudiantes de La Plata,19,34
+Estudiantes de La Plata,20,34
+Estudiantes de La Plata,21,37
+Estudiantes de La Plata,22,37
+Estudiantes de La Plata,23,38
+Estudiantes de La Plata,24,38
+Estudiantes de La Plata,25,41
+Estudiantes de La Plata,26,41
+Estudiantes de La Plata,27,44
+Estudiantes de La Plata,28,45
+Estudiantes de La Plata,29,45
+Estudiantes de La Plata,30,45
+Estudiantes de La Plata,31,46
+Estudiantes de La Plata,32,47
+Independiente Rivadavia,1,3
+Independiente Rivadavia,2,6
+Independiente Rivadavia,3,9
+Independiente Rivadavia,4,12
+Independiente Rivadavia,5,12
+Independiente Rivadavia,6,15
+Independiente Rivadavia,7,16
+Independiente Rivadavia,8,17
+Independiente Rivadavia,9,17
+Independiente Rivadavia,10,20
+Independiente Rivadavia,11,23
+Independiente Rivadavia,12,26
+Independiente Rivadavia,13,29
+Independiente Rivadavia,14,30
+Independiente Rivadavia,15,33
+Independiente Rivadavia,16,34
+Independiente Rivadavia,17,35
+Independiente Rivadavia,18,38
+Independiente Rivadavia,19,38
+Independiente Rivadavia,20,41
+Independiente Rivadavia,21,41
+Independiente Rivadavia,22,42
+Independiente Rivadavia,23,45
+Independiente Rivadavia,24,45
+Independiente Rivadavia,25,48
+Independiente Rivadavia,26,51
+Independiente Rivadavia,27,52
+Independiente Rivadavia,28,52
+Independiente Rivadavia,29,53
+Independiente Rivadavia,30,53
+Independiente Rivadavia,31,56
+Independiente Rivadavia,32,57
+Atlético Tucumán,1,0
+Atlético Tucumán,2,1
+Atlético Tucumán,3,2
+Atlético Tucumán,4,2
+Atlético Tucumán,5,5
+Atlético Tucumán,6,5
+Atlético Tucumán,7,5
+Atlético Tucumán,8,5
+Atlético Tucumán,9,6
+Atlético Tucumán,10,6
+Atlético Tucumán,11,9
+Atlético Tucumán,12,9
+Atlético Tucumán,13,10
+Atlético Tucumán,14,10
+Atlético Tucumán,15,11
+Atlético Tucumán,16,14
+Atlético Tucumán,17,15
+Atlético Tucumán,18,18
+Atlético Tucumán,19,19
+Atlético Tucumán,20,19
+Atlético Tucumán,21,22
+Atlético Tucumán,22,23
+Atlético Tucumán,23,24
+Atlético Tucumán,24,27
+Atlético Tucumán,25,27
+Atlético Tucumán,26,27
+Atlético Tucumán,27,27
+Atlético Tucumán,28,28
+Atlético Tucumán,29,28
+Atlético Tucumán,30,31
+Atlético Tucumán,31,31
+Atlético Tucumán,32,32
+San Lorenzo,1,0
+San Lorenzo,2,3
+San Lorenzo,3,6
+San Lorenzo,4,6
+San Lorenzo,5,7
+San Lorenzo,6,10
+San Lorenzo,7,11
+San Lorenzo,8,12
+San Lorenzo,9,13
+San Lorenzo,10,13
+San Lorenzo,11,14
+San Lorenzo,12,17
+San Lorenzo,13,18
+San Lorenzo,14,19
+San Lorenzo,15,22
+San Lorenzo,16,22
+San Lorenzo,17,22
+San Lorenzo,18,25
+San Lorenzo,19,25
+San Lorenzo,20,25
+San Lorenzo,21,28
+San Lorenzo,22,29
+San Lorenzo,23,29
+San Lorenzo,24,32
+San Lorenzo,25,33
+San Lorenzo,26,33
+San Lorenzo,27,33
+San Lorenzo,28,36
+San Lorenzo,29,39
+San Lorenzo,30,40
+San Lorenzo,31,41
+San Lorenzo,32,41
+Lanús,1,3
+Lanús,2,6
+Lanús,3,7
+Lanús,4,8
+Lanús,5,8
+Lanús,6,9
+Lanús,7,9
+Lanús,8,12
+Lanús,9,15
+Lanús,10,18
+Lanús,11,18
+Lanús,12,19
+Lanús,13,22
+Lanús,14,22
+Lanús,15,23
+Lanús,16,24
+Lanús,17,27
+Lanús,18,27
+Lanús,19,27
+Lanús,20,30
+Lanús,21,30
+Lanús,22,31
+Lanús,23,31
+Lanús,24,34
+Lanús,25,37
+Lanús,26,40
+Lanús,27,41
+Lanús,28,44
+Lanús,29,47
+Lanús,30,48
+Lanús,31,49
+Lanús,32,50
+Talleres de Córdoba,1,3
+Talleres de Córdoba,2,3
+Talleres de Córdoba,3,3
+Talleres de Córdoba,4,4
+Talleres de Córdoba,5,7
+Talleres de Córdoba,6,10
+Talleres de Córdoba,7,10
+Talleres de Córdoba,8,11
+Talleres de Córdoba,9,14
+Talleres de Córdoba,10,15
+Talleres de Córdoba,11,18
+Talleres de Córdoba,12,18
+Talleres de Córdoba,13,21
+Talleres de Córdoba,14,24
+Talleres de Córdoba,15,25
+Talleres de Córdoba,16,26
+Talleres de Córdoba,17,26
+Talleres de Córdoba,18,26
+Talleres de Córdoba,19,29
+Talleres de Córdoba,20,29
+Talleres de Córdoba,21,29
+Talleres de Córdoba,22,30
+Talleres de Córdoba,23,31
+Talleres de Córdoba,24,31
+Talleres de Córdoba,25,34
+Talleres de Córdoba,26,34
+Talleres de Córdoba,27,34
+Talleres de Córdoba,28,35
+Talleres de Córdoba,29,35
+Talleres de Córdoba,30,35
+Talleres de Córdoba,31,38
+Talleres de Córdoba,32,39
+Newell's Old Boys,1,0
+Newell's Old Boys,2,1
+Newell's Old Boys,3,1
+Newell's Old Boys,4,1
+Newell's Old Boys,5,2
+Newell's Old Boys,6,2
+Newell's Old Boys,7,2
+Newell's Old Boys,8,2
+Newell's Old Boys,9,3
+Newell's Old Boys,10,3
+Newell's Old Boys,11,6
+Newell's Old Boys,12,9
+Newell's Old Boys,13,10
+Newell's Old Boys,14,13
+Newell's Old Boys,15,14
+Newell's Old Boys,16,15
+Newell's Old Boys,17,18
+Newell's Old Boys,18,18
+Newell's Old Boys,19,19
+Newell's Old Boys,20,19
+Newell's Old Boys,21,22
+Newell's Old Boys,22,25
+Newell's Old Boys,23,26
+Newell's Old Boys,24,27
+Newell's Old Boys,25,28
+Newell's Old Boys,26,31
+Newell's Old Boys,27,32
+Newell's Old Boys,28,32
+Newell's Old Boys,29,35
+Newell's Old Boys,30,36
+Newell's Old Boys,31,37
+Newell's Old Boys,32,38
+Barracas Central,1,0
+Barracas Central,2,1
+Barracas Central,3,2
+Barracas Central,4,5
+Barracas Central,5,5
+Barracas Central,6,5
+Barracas Central,7,8
+Barracas Central,8,9
+Barracas Central,9,12
+Barracas Central,10,15
+Barracas Central,11,16
+Barracas Central,12,16
+Barracas Central,13,19
+Barracas Central,14,20
+Barracas Central,15,21
+Barracas Central,16,21
+Barracas Central,17,24
+Barracas Central,18,27
+Barracas Central,19,30
+Barracas Central,20,30
+Barracas Central,21,30
+Barracas Central,22,30
+Barracas Central,23,31
+Barracas Central,24,32
+Barracas Central,25,33
+Barracas Central,26,33
+Barracas Central,27,36
+Barracas Central,28,39
+Barracas Central,29,40
+Barracas Central,30,43
+Barracas Central,31,44
+Barracas Central,32,47
+River Plate,1,3
+River Plate,2,6
+River Plate,3,7
+River Plate,4,7
+River Plate,5,7
+River Plate,6,7
+River Plate,7,10
+River Plate,8,11
+River Plate,9,14
+River Plate,10,17
+River Plate,11,20
+River Plate,12,23
+River Plate,13,26
+River Plate,14,26
+River Plate,15,29
+River Plate,16,29
+River Plate,17,29
+River Plate,18,29
+River Plate,19,29
+River Plate,20,29
+River Plate,21,32
+River Plate,22,33
+River Plate,23,36
+River Plate,24,39
+River Plate,25,42
+River Plate,26,42
+River Plate,27,45
+River Plate,28,46
+River Plate,29,49
+River Plate,30,52
+River Plate,31,52
+River Plate,32,55
+Gimnasia y Esgrima La Plata,1,3
+Gimnasia y Esgrima La Plata,2,3
+Gimnasia y Esgrima La Plata,3,6
+Gimnasia y Esgrima La Plata,4,6
+Gimnasia y Esgrima La Plata,5,7
+Gimnasia y Esgrima La Plata,6,10
+Gimnasia y Esgrima La Plata,7,10
+Gimnasia y Esgrima La Plata,8,11
+Gimnasia y Esgrima La Plata,9,14
+Gimnasia y Esgrima La Plata,10,14
+Gimnasia y Esgrima La Plata,11,14
+Gimnasia y Esgrima La Plata,12,14
+Gimnasia y Esgrima La Plata,13,17
+Gimnasia y Esgrima La Plata,14,20
+Gimnasia y Esgrima La Plata,15,23
+Gimnasia y Esgrima La Plata,16,26
+Gimnasia y Esgrima La Plata,17,26
+Gimnasia y Esgrima La Plata,18,29
+Gimnasia y Esgrima La Plata,19,32
+Gimnasia y Esgrima La Plata,20,35
+Gimnasia y Esgrima La Plata,21,35
+Gimnasia y Esgrima La Plata,22,35
+Gimnasia y Esgrima La Plata,23,38
+Gimnasia y Esgrima La Plata,24,41
+Gimnasia y Esgrima La Plata,25,42
+Gimnasia y Esgrima La Plata,26,43
+Gimnasia y Esgrima La Plata,27,44
+Gimnasia y Esgrima La Plata,28,45
+Gimnasia y Esgrima La Plata,29,48
+Gimnasia y Esgrima La Plata,30,51
+Gimnasia y Esgrima La Plata,31,54
+Gimnasia y Esgrima La Plata,32,57
+Racing Club,1,0
+Racing Club,2,0
+Racing Club,3,0
+Racing Club,4,3
+Racing Club,5,6
+Racing Club,6,7
+Racing Club,7,8
+Racing Club,8,11
+Racing Club,9,12
+Racing Club,10,15
+Racing Club,11,18
+Racing Club,12,18
+Racing Club,13,18
+Racing Club,14,19
+Racing Club,15,20
+Racing Club,16,21
+Racing Club,17,24
+Racing Club,18,25
+Racing Club,19,25
+Racing Club,20,25
+Racing Club,21,25
+Racing Club,22,26
+Racing Club,23,26
+Racing Club,24,26
+Racing Club,25,26
+Racing Club,26,29
+Racing Club,27,32
+Racing Club,28,32
+Racing Club,29,33
+Racing Club,30,33
+Racing Club,31,36
+Racing Club,32,36
+Rosario Central,1,0
+Rosario Central,2,3
+Rosario Central,3,4
+Rosario Central,4,5
+Rosario Central,5,8
+Rosario Central,6,8
+Rosario Central,7,11
+Rosario Central,8,14
+Rosario Central,9,15
+Rosario Central,10,18
+Rosario Central,11,18
+Rosario Central,12,21
+Rosario Central,13,21
+Rosario Central,14,24
+Rosario Central,15,27
+Rosario Central,16,28
+Rosario Central,17,28
+Rosario Central,18,29
+Rosario Central,19,32
+Rosario Central,20,35
+Rosario Central,21,38
+Rosario Central,22,39
+Rosario Central,23,39
+Rosario Central,24,40
+Rosario Central,25,43
+Rosario Central,26,46
+Rosario Central,27,47
+Rosario Central,28,50
+Rosario Central,29,53
+Rosario Central,30,56
+Rosario Central,31,59
+Rosario Central,32,62
+Belgrano de Córdoba,1,3
+Belgrano de Córdoba,2,4
+Belgrano de Córdoba,3,5
+Belgrano de Córdoba,4,8
+Belgrano de Córdoba,5,11
+Belgrano de Córdoba,6,12
+Belgrano de Córdoba,7,15
+Belgrano de Córdoba,8,15
+Belgrano de Córdoba,9,18
+Belgrano de Córdoba,10,19
+Belgrano de Córdoba,11,19
+Belgrano de Córdoba,12,19
+Belgrano de Córdoba,13,22
+Belgrano de Córdoba,14,23
+Belgrano de Córdoba,15,23
+Belgrano de Córdoba,16,26
+Belgrano de Córdoba,17,29
+Belgrano de Córdoba,18,29
+Belgrano de Córdoba,19,30
+Belgrano de Córdoba,20,33
+Belgrano de Córdoba,21,36
+Belgrano de Córdoba,22,36
+Belgrano de Córdoba,23,37
+Belgrano de Córdoba,24,38
+Belgrano de Córdoba,25,39
+Belgrano de Córdoba,26,42
+Belgrano de Córdoba,27,45
+Belgrano de Córdoba,28,48
+Belgrano de Córdoba,29,48
+Belgrano de Córdoba,30,48
+Belgrano de Córdoba,31,49
+Belgrano de Córdoba,32,49
+Argentinos Juniors,1,3
+Argentinos Juniors,2,4
+Argentinos Juniors,3,5
+Argentinos Juniors,4,5
+Argentinos Juniors,5,8
+Argentinos Juniors,6,9
+Argentinos Juniors,7,10
+Argentinos Juniors,8,11
+Argentinos Juniors,9,14
+Argentinos Juniors,10,17
+Argentinos Juniors,11,20
+Argentinos Juniors,12,23
+Argentinos Juniors,13,23
+Argentinos Juniors,14,26
+Argentinos Juniors,15,29
+Argentinos Juniors,16,29
+Argentinos Juniors,17,32
+Argentinos Juniors,18,35
+Argentinos Juniors,19,38
+Argentinos Juniors,20,41
+Argentinos Juniors,21,41
+Argentinos Juniors,22,42
+Argentinos Juniors,23,45
+Argentinos Juniors,24,46
+Argentinos Juniors,25,47
+Argentinos Juniors,26,47
+Argentinos Juniors,27,50
+Argentinos Juniors,28,51
+Argentinos Juniors,29,54
+Argentinos Juniors,30,57
+Argentinos Juniors,31,60
+Argentinos Juniors,32,60
+Sarmiento de Junín,1,0
+Sarmiento de Junín,2,3
+Sarmiento de Junín,3,3
+Sarmiento de Junín,4,6
+Sarmiento de Junín,5,6
+Sarmiento de Junín,6,6
+Sarmiento de Junín,7,6
+Sarmiento de Junín,8,9
+Sarmiento de Junín,9,10
+Sarmiento de Junín,10,10
+Sarmiento de Junín,11,13
+Sarmiento de Junín,12,16
+Sarmiento de Junín,13,16
+Sarmiento de Junín,14,16
+Sarmiento de Junín,15,19
+Sarmiento de Junín,16,19
+Sarmiento de Junín,17,19
+Sarmiento de Junín,18,19
+Sarmiento de Junín,19,22
+Sarmiento de Junín,20,25
+Sarmiento de Junín,21,28
+Sarmiento de Junín,22,31
+Sarmiento de Junín,23,31
+Sarmiento de Junín,24,34
+Sarmiento de Junín,25,35
+Sarmiento de Junín,26,35
+Sarmiento de Junín,27,38
+Sarmiento de Junín,28,39
+Sarmiento de Junín,29,40
+Sarmiento de Junín,30,40
+Sarmiento de Junín,31,40
+Sarmiento de Junín,32,40
+Boca Juniors,1,3
+Boca Juniors,2,3
+Boca Juniors,3,6
+Boca Juniors,4,6
+Boca Juniors,5,7
+Boca Juniors,6,8
+Boca Juniors,7,9
+Boca Juniors,8,12
+Boca Juniors,9,13
+Boca Juniors,10,14
+Boca Juniors,11,17
+Boca Juniors,12,20
+Boca Juniors,13,21
+Boca Juniors,14,24
+Boca Juniors,15,27
+Boca Juniors,16,30
+Boca Juniors,17,30
+Boca Juniors,18,31
+Boca Juniors,19,34
+Boca Juniors,20,35
+Boca Juniors,21,36
+Boca Juniors,22,37
+Boca Juniors,23,40
+Boca Juniors,24,41
+Boca Juniors,25,44
+Boca Juniors,26,47
+Boca Juniors,27,50
+Boca Juniors,28,51
+Boca Juniors,29,54
+Boca Juniors,30,57
+Boca Juniors,31,60
+Boca Juniors,32,63
+Deportivo Riestra,1,0
+Deportivo Riestra,2,0
+Deportivo Riestra,3,1
+Deportivo Riestra,4,1
+Deportivo Riestra,5,2
+Deportivo Riestra,6,3
+Deportivo Riestra,7,4
+Deportivo Riestra,8,5
+Deportivo Riestra,9,6
+Deportivo Riestra,10,6
+Deportivo Riestra,11,7
+Deportivo Riestra,12,7
+Deportivo Riestra,13,7
+Deportivo Riestra,14,7
+Deportivo Riestra,15,10
+Deportivo Riestra,16,11
+Deportivo Riestra,17,14
+Deportivo Riestra,18,14
+Deportivo Riestra,19,14
+Deportivo Riestra,20,17
+Deportivo Riestra,21,17
+Deportivo Riestra,22,18
+Deportivo Riestra,23,19
+Deportivo Riestra,24,20
+Deportivo Riestra,25,20
+Deportivo Riestra,26,21
+Deportivo Riestra,27,22
+Deportivo Riestra,28,22
+Deportivo Riestra,29,23
+Deportivo Riestra,30,23
+Deportivo Riestra,31,23
+Deportivo Riestra,32,23
+Tigre,1,3
+Tigre,2,4
+Tigre,3,7
+Tigre,4,10
+Tigre,5,13
+Tigre,6,14
+Tigre,7,14
+Tigre,8,15
+Tigre,9,16
+Tigre,10,17
+Tigre,11,17
+Tigre,12,17
+Tigre,13,18
+Tigre,14,19
+Tigre,15,19
+Tigre,16,20
+Tigre,17,20
+Tigre,18,23
+Tigre,19,24
+Tigre,20,27
+Tigre,21,28
+Tigre,22,31
+Tigre,23,32
+Tigre,24,32
+Tigre,25,32
+Tigre,26,32
+Tigre,27,32
+Tigre,28,32
+Tigre,29,33
+Tigre,30,33
+Tigre,31,36
+Tigre,32,39
+Estudiantes de Río Cuarto,1,0
+Estudiantes de Río Cuarto,2,1
+Estudiantes de Río Cuarto,3,1
+Estudiantes de Río Cuarto,4,1
+Estudiantes de Río Cuarto,5,1
+Estudiantes de Río Cuarto,6,1
+Estudiantes de Río Cuarto,7,4
+Estudiantes de Río Cuarto,8,4
+Estudiantes de Río Cuarto,9,4
+Estudiantes de Río Cuarto,10,4
+Estudiantes de Río Cuarto,11,4
+Estudiantes de Río Cuarto,12,5
+Estudiantes de Río Cuarto,13,5
+Estudiantes de Río Cuarto,14,5
+Estudiantes de Río Cuarto,15,5
+Estudiantes de Río Cuarto,16,5
+Estudiantes de Río Cuarto,17,8
+Estudiantes de Río Cuarto,18,8
+Estudiantes de Río Cuarto,19,9
+Estudiantes de Río Cuarto,20,9
+Estudiantes de Río Cuarto,21,9
+Estudiantes de Río Cuarto,22,10
+Estudiantes de Río Cuarto,23,11
+Estudiantes de Río Cuarto,24,11
+Estudiantes de Río Cuarto,25,11
+Estudiantes de Río Cuarto,26,11
+Estudiantes de Río Cuarto,27,11
+Estudiantes de Río Cuarto,28,11
+Estudiantes de Río Cuarto,29,14
+Estudiantes de Río Cuarto,30,14
+Estudiantes de Río Cuarto,31,14
+Estudiantes de Río Cuarto,32,14

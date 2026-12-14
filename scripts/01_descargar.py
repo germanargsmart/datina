@@ -13,6 +13,7 @@ sys.stdout.reconfigure(line_buffering=True)
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import indec_api  # noqa: E402  (la API del INDEC, 2 de noviembre de 2026)
+import futbol_lpf  # noqa: E402  (los partidos de la Liga Profesional, de la API de ESPN, 13 de diciembre de 2026: docs/roadmap/DEPORTES.md)
 CRUDO = RAIZ / "datos" / "crudo"
 CRUDO.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (argentina-en-datos)"}
@@ -2942,7 +2943,8 @@ SOLO_FUNCIONES = {"jus_sociedades_resumen.csv": sociedades, "eph_poblacion_aglom
                   "eph_informalidad.csv": eph_informalidad_sola,
                   "enre_cuadros.json.gz": enre_tarifas,
                   "riesgo_pais_bcrp.csv": riesgo_pais, "riesgo_pais_argentinadatos.csv": riesgo_pais,
-                  "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo}
+                  "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo,
+                  "futbol_lpf_partidos.csv": lambda: futbol_lpf.bajar(CRUDO)}
 # las tablas de la API del INDEC (2 de noviembre de 2026, scripts/indec_api.py y docs/deploy/INDEC_API.md), una por una
 SOLO_FUNCIONES.update({indec_api.archivo(t): (lambda t=t: indec_api.bajar(CRUDO, [t])) for t in indec_api.TABLAS})
 
@@ -2992,6 +2994,7 @@ if "--solo" in sys.argv:
 # frena el armado. Tiene que quedar como un diccionario escrito tal cual, sin cuentas (catalogo.py lo lee sin correr este programa). El "*" vale
 # por cualquier texto. Una función nueva en la lista de abajo, o un archivo nuevo de una que ya está, va también acá
 ARCHIVOS_DEL_REGISTRO = {
+    "futbol_lpf_partidos.csv": ["futbol_lpf_partidos.csv", "futbol_lpf_goles.csv"],
     "votaciones nominales": ["congreso_votaciones_diputados.json.gz", "congreso_votaciones_senadores.json.gz", "congreso_votaciones_meta.json"],
     "exportaciones por semestre": ["exportaciones_semestre.xls", "exportaciones_semestre_meta.json"],
     "seguridad social (BESS)": ["bess_indicadores.xlsx", "bess_pnc.xlsx", "bess_provincias_pnc.xlsx", "bess_aaff.xlsx", "bess_provincias_aaff.xlsx",
@@ -3075,6 +3078,9 @@ for _nombre, _f in [("votaciones nominales", votaciones), ("exportaciones por se
                     ("índices de la Universidad Torcuato Di Tella", utdt_series),
                     ("sociedades constituidas por año y provincia (Registro Nacional de Sociedades)", sociedades),
                     ("calendario de difusión (INDEC)", indec_calendario),
+                    # los partidos y los goles de la Liga Profesional de este año y del anterior (API de ESPN, scripts/futbol_lpf.py), con el nombre
+                    # del archivo, como --solo. Si algo no cierra, quedan los archivos anteriores
+                    ("futbol_lpf_partidos.csv", lambda: futbol_lpf.bajar(CRUDO)),
                     # pide el token del autor (INDEC_API_TOKEN): sin él, el registro lo dice y quedan los archivos anteriores
                     ("tablas de la API del INDEC", lambda: indec_api.bajar(CRUDO))]:
     try:
