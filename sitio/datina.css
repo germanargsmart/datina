@@ -3358,7 +3358,7 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 /* los números dentro de las barras, sin el borde blanco que llevan los textos de los gráficos (sobre el azul quedaban tapados) */
 .grafico g.hc-fila text.hc-n{font:600 var(--t-1) var(--mono);stroke:none}
 .hc-fila{outline:none}.hc-fila:focus-visible .hc-foco{stroke:var(--celeste-fuerte);stroke-width:2}
-.hc-mitad{stroke:var(--ink);stroke-width:1.5;opacity:.55}
+.hc-mitad{stroke:var(--ink);stroke-width:1.5;opacity:.7}
 @media (max-width:1080px){
   .hc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* en dos columnas: los partidos arriba, los dos clubes lado a lado y debajo los empates y los goles */

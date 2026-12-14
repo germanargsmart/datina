@@ -114,7 +114,7 @@ textosParte({
 "hc-series-nota": `Los clásicos son diez rivalidades de clubes de una misma ciudad o de barrios vecinos, y las series más jugadas, las ` +
 `${n0(dpt.hc_series)} de dos clubes con más partidos en Primera. Un clásico es más parejo cuanto menor es la diferencia entre los partidos ` +
 `que ganó cada uno, como parte de los que jugaron. En cada barra, a la izquierda van los partidos que ganó el club que más ganó, en el medio ` +
-`los empates y a la derecha los del otro: la raya marca la mitad. Cuentan los mismos partidos que en «¿Quién ganó más partidos entre dos ` +
+`los empates y a la derecha los del otro: las marcas arriba y abajo de la barra señalan la mitad. Cuentan los mismos partidos que en «¿Quién ganó más partidos entre dos ` +
 `clubes?». Al tocar una barra se ve ese historial. El CSV tiene los ${n0(dpt.hc_pares)} pares de clubes que se enfrentaron en Primera.`,
 "olim-medallas-nota": `Las medallas de los deportes por equipos cuentan una vez, como en los medalleros. Antes de ${dpt.olim_ini_oficial}, cuando todavía no existía el Comité Olímpico Argentino, tres atletas argentinos compitieron por su cuenta, uno en cada edición: Olympedia los cuenta como participaciones de la Argentina, y por eso la serie empieza en ${dpt.olim_ini}. Los Juegos ecuestres de Estocolmo, que en 1956 se hicieron aparte por la cuarentena de caballos de Australia, se suman a Melbourne. En 1980 la Argentina no fue a Moscú. En los Juegos de invierno no ganó medallas.`,
 "olim-deportes-nota": `Cada medalla cuenta una vez, aunque la gane un equipo. La tabla tiene cada medalla con su edición, su prueba, quién la ganó y los integrantes de los equipos, como los nombra Olympedia, que marca con "(no jugó)" a quienes estaban en el plantel y no jugaron. Al tocar o pasar sobre una barra se ven el primer y el último año con medalla en ese deporte.`,
@@ -527,8 +527,9 @@ f.each(function(d) {
 const s = d3.select(this), medio = angosto ? w / 2 - lado - 14 : w / 2 - lado - 70;
 escudoSvg(s.append("g").attr("transform", "translate(0,0)"), d.izq, lado);
 escudoSvg(s.append("g").attr("transform", `translate(${w - lado},0)`), d.der, lado);
-s.append("text").attr("class", "etq-fuerte").attr("x", lado + 8).attr("y", lado / 2).attr("dy", ".35em").text(d.izq).each(function() { recortarEtq(this, medio); });
-s.append("text").attr("class", "etq-fuerte").attr("x", w - lado - 8).attr("y", lado / 2).attr("dy", ".35em").attr("text-anchor", "end").text(d.der)
+const nom = c => angosto ? L.clubCorto(c) : c;
+s.append("text").attr("class", "etq-fuerte").attr("x", lado + 8).attr("y", lado / 2).attr("dy", ".35em").text(nom(d.izq)).each(function() { recortarEtq(this, medio); });
+s.append("text").attr("class", "etq-fuerte").attr("x", w - lado - 8).attr("y", lado / 2).attr("dy", ".35em").attr("text-anchor", "end").text(nom(d.der))
 .each(function() { recortarEtq(this, medio); });
 const pj = `${n0(d.pj)} partidos desde ${d.desde}`;
 s.append("text").attr("class", "etq-suave hc-pj").attr("x", w / 2).attr("y", angosto ? 62 : lado / 2).attr("dy", angosto ? 0 : ".35em")
@@ -542,7 +543,7 @@ if (anim) r.attr("width", 0).transition().delay(escalon(null, filas.indexOf(d), 
 if (x(v) >= 30) s.append("text").attr("class", "hc-n").attr("x", x(x0 + v / 2)).attr("y", 36).attr("dy", ".35em").attr("text-anchor", "middle")
 .attr("fill", tintaSobre(t.c)).text(n0(d[t.k]));
 });
-s.append("line").attr("class", "hc-mitad").attr("x1", w / 2).attr("x2", w / 2).attr("y1", 23).attr("y2", 49);
+[[21, 26], [46, 51]].forEach(([y1, y2]) => s.append("line").attr("class", "hc-mitad").attr("x1", w / 2).attr("x2", w / 2).attr("y1", y1).attr("y2", y2));
 });
 f.attr("tabindex", 0).attr("role", "button").attr("aria-label", d => `Ver el historial de ${d.izq} ${yE(d.der)}: ${n0(d.pj)} partidos desde ` +
 `${d.desde}, ${d.izq} ganó ${n0(d.gi)}, ${d.der} ganó ${n0(d.gd)} y empataron ${n0(d.e)}`)
