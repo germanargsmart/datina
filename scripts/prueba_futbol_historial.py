@@ -51,6 +51,7 @@ Primera Divisi&oacute;n 1925
 Round 1
 [Aug 2]
 Estudiantes BA       2-1    Villa Urquiza
+  [Martino 23, Mayada 5]
 Boca Juniors         1-0    Tigre                [Suspended at 85; not continued]
 River Plate          0-1    Racing Club          [Suspended at 30; continued on Nov 29]
 Round 1: 16 Aug
@@ -106,7 +107,8 @@ Final Table:
  3.Banfield                       1   0   1   0   2-2   1
  4.Newell's Old Boys              1   0   0   1   0-2   0
 
-Liguilla Pre-Libertadores 2001
+Liguilla Pre-Libertadores
+[Jul 3, Tue]
 Boca Juniors     1-0  Rosario Central
 </pre></body></html>
 """
@@ -131,6 +133,9 @@ Round 2
 Belgrano (Cba.)       2-0    Hurac&aacute;n                [at C&oacute;rdoba]
 Independiente         1-2 awd 1-0  Racing Club
 San Lorenzo           awd    Platense            [awarded 2-0]
+Round 3
+[Jan 10]
+Lan&uacute;s                 1-0    Banfield
 
 Notes:
 . V&eacute;lez Sarsfield 1-1 Boca Juniors. Later, V&eacute;lez Sarsfield won the points:
@@ -207,7 +212,7 @@ with tempfile.TemporaryDirectory() as d:
 
     # 1993
     p93 = [x for x in ps if x["_pagina"] == "arg93.html"]
-    control(len(p93) == 5, f"1993: cinco partidos (las notas no son otros partidos y la B Nacional no entra): {len(p93)}")
+    control(len(p93) == 6, f"1993: seis partidos (las notas no son otros partidos y la B Nacional no entra): {len(p93)}")
     x = par.get(("arg93.html", "Belgrano de Córdoba", "Huracán"))
     control(x and x["goles_local"] == 2 and x["fecha"] == "1993-05-02",
             "1993: con la suspensión anotada abajo de los goleadores, vale el partido terminado otro día")
@@ -227,6 +232,17 @@ with tempfile.TemporaryDirectory() as d:
             and x["marcador_adjudicado"] == "2-0" and (x["_cgl"], x["_cgv"]) == (2, 0),
             f"1993: un adjudicado sin jugar no tiene goles, y los controles cuentan el 2-0: {x}")
 
+    x = par.get(("arg93.html", "Lanús", "Banfield"))
+    control(x and x["fecha"] == "1994-01-10", f"1993: una fecha de enero, después de un torneo que empezó en abril, es del año siguiente: {x and x['fecha']}")
+    x = par.get(("arg25.html", "Boca Juniors", "Tigre"))
+    control(x and x["fecha"] == "1925-08-02", f"1925: \"[Martino 23, Mayada 5]\" son goleadores, no una fecha: {x and x['fecha']}")
+    x = par.get(("arg2001.html", "Boca Juniors", "Rosario Central"))
+    control(x and x["fecha"] == "2001-07-03" and not x["_semana_mal"],
+            f"2000/01: con \"[Jul 3, Tue]\" vale el año en que el 3 de julio fue martes (2001, no 2000): {x and x['fecha']}")
+    dup = [dict(fecha="2001-08-12", local="A", visitante="B"), dict(fecha="2001-08-12", local="A", visitante="B"),
+           dict(fecha="2001-08-12", local="B", visitante="A"), dict(fecha="", local="A", visitante="B")]
+    control(len(H.repetidos(dup)) == 1 and len(H.repetidos(dup)[0]) == 2, "el mismo partido en la misma fecha se marca como repetido")
+
     # tablas
     cuenta, mal = H.control_tablas(ps, tablas, reglas)
     control(cuenta["bien"] == 1, f"la tabla de 1925 sale justo de sus partidos: {dict(cuenta)}")
@@ -237,28 +253,33 @@ with tempfile.TemporaryDirectory() as d:
     salida = cache / "salida.csv"
     H.SALIDA = salida
     sys.argv = ["futbol_historial.py", "--cache", str(cache)]
-    H.BASE_CONTROLES = {"tablas_que_dan": 2, "historica_dif": 10 ** 9}
+    H.BASE_CONTROLES = {"tablas_que_dan": 2, "historica_dif": 10 ** 9, "semana_mal": 0}
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             H.main()
         control(False, "con menos tablas que la línea de base, el programa no frenó")
     except SystemExit as e:
         control(e.code == 1 and not salida.exists(), "con menos tablas que la línea de base, frena y no escribe")
-    H.BASE_CONTROLES = {"tablas_que_dan": 1, "historica_dif": 10 ** 9}
-    with contextlib.redirect_stdout(io.StringIO()):
-        H.main()
+    H.BASE_CONTROLES = {"tablas_que_dan": 1, "historica_dif": 10 ** 9, "semana_mal": 0}
+    salida_main = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(salida_main):
+            H.main()
+    except SystemExit:
+        control(False, "con la línea de base cumplida el programa frenó: " + salida_main.getvalue()[-600:])
+        salida.write_text(",".join(H.CAMPOS) + "\n", encoding="utf-8")
     filas = list(csv.DictReader(open(salida, encoding="utf-8")))
-    control(len(filas) == 15 and list(filas[0]) == H.CAMPOS, f"con la línea de base cumplida escribe los quince partidos: {len(filas)}")
+    control(len(filas) == 16 and list(filas[0]) == H.CAMPOS, f"con la línea de base cumplida escribe los dieciséis partidos: {len(filas)}")
     control([f["anio"] for f in filas] == sorted(f["anio"] for f in filas), "la tabla va en orden de año")
 
-    # lo que baja la página (scripts/futbol_historial_sitio.py), armado con esos quince partidos
+    # lo que baja la página (scripts/futbol_historial_sitio.py), armado con esos dieciséis partidos
     datos = cache / "datos"
     (datos / "historial").mkdir(parents=True)
     (datos / "historial" / "club-que-ya-no-esta.json").write_text("[]", encoding="utf-8")
     S.armar_json(datos, origen=salida)
     ind = json.loads((datos / "historial" / "indice.json").read_text(encoding="utf-8"))
     nombres = [c["nombre"] for c in ind["clubes"]]
-    control(ind["partidos"] == 15 and sum(c["pj"] for c in ind["clubes"]) == 30,
+    control(ind["partidos"] == 16 and sum(c["pj"] for c in ind["clubes"]) == 32,
             "página: cada partido está en el archivo de sus dos clubes")
     control(not (datos / "historial" / "club-que-ya-no-esta.json").exists() and all(
         (datos / "historial" / f"{c['archivo']}.json").exists() for c in ind["clubes"]), "página: un archivo por club, y se borran los de clubes que ya no están")
@@ -277,7 +298,7 @@ with tempfile.TemporaryDirectory() as d:
     sl = [x for x in json.loads((datos / "historial" / "san-lorenzo.json").read_text(encoding="utf-8")) if x[0] == 1993]
     control(len(sl) == 1 and sl[0][4:7] == [None, None, "G"] and ind["tipos"][sl[0][8]] == "adjudicado",
             f"página: el adjudicado sin jugar, ganado y sin goles: {sl}")
-    control(ind["series"] == [] and ind["hasta"] == "2000-08-12",
+    control(ind["series"] == [] and ind["hasta"] == "2001-07-03",
             f"página: sin series de cien partidos, y la fecha del último partido con fecha: {ind['hasta']}")
 
 H.SALIDA = H.MANUAL / "futbol_partidos_historia.csv"

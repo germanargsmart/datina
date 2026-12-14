@@ -30,6 +30,7 @@ import argparse
 import bisect
 import collections
 import csv
+import datetime
 import html
 import re
 import sys
@@ -267,7 +268,13 @@ def fila(ln):
 
 
 MESES = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
-FECHA = re.compile(r"(?i)\b(?:(?P<m1>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(?P<d1>\d{1,2})\b|(?P<d2>\d{1,2})\s+(?P<m2>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)")
+# Los meses con su nombre entero o abreviado ("Martino 53", un goleador, no es el 53 de marzo), el año, si lo dice ("[Jan 19, 1930]",
+# "[Jan 6, Tue 1931]") y el día de la semana ("[Mar 16, Mon]")
+MES = r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+FECHA = re.compile(r"(?i)\b(?:(?P<m1>" + MES + r")\.?\s+(?P<d1>\d{1,2})\b|(?P<d2>\d{1,2})\s+(?P<m2>" + MES + r")\b)(?:,?\s*(?P<y>1[89]\d\d|20[0-4]\d)\b)?(?:,?\s*(?P<dia_semana>mon|tue|wed|thu|fri|sat|sun)[a-z]*\b)?(?:,?\s*(?P<y2>1[89]\d\d|20[0-4]\d)\b)?")
+SEMANA = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+# un renglón que termina con una fecha entre corchetes y no es un partido: "First Playoff [Jan 19, 1930]:"
+CON_FECHA = re.compile(r"(?i)\[[^\]]*\b(?:" + MES + r")\b[^\]]*\]\s*:?\s*$")
 VECINO = re.compile(r"(?i)^(round|fecha|first leg|second leg|playoff|replay|\[|group|zona|zone|grupo|phase|fase|quarter|semi|final\b|octavos|cuartos|table|tabla|no\.|#|-{3,}|note|nb\b|n\.b\.|champion|runner|teams|matchday)")
 # "Round 1: 16 Aug" no es un partido
 NO_EQUIPO = re.compile(r"(?i)^(round|fecha|jornada|matchday|jan|feb|mar|apr|abr|may|jun|jul|aug|ago|sep|set|oct|nov|dec|dic|total|xxx)$")
@@ -304,12 +311,17 @@ def leer_pagina(f, anio):
         if tabla:
             tablas.append(tabla)
             tabla = []
-        fm = FECHA.search(s) if (s.startswith("[") or re.match(r"(?i)(round|fecha|first leg|second leg|playoff|replay|matchday)", s)) else None
+        fm = FECHA.search(s) if (s.startswith("[") or re.match(r"(?i)(round|fecha|first leg|second leg|playoff|replay|matchday)", s)
+                                 or (CON_FECHA.search(s) and not PARTIDO.match(s))) else None
+        if fm and s.startswith("[") and fm.start() > 8:
+            fm = None   # "[Tornaroli 34, Martino 53 / ...]": los goleadores, no una fecha
         if fm:
             mes = MESES[(fm["m1"] or fm["m2"]).lower()[:3]]
             dia = int(fm["d1"] or fm["d2"])
-            fecha = (mes, dia)
+            fecha = (mes, dia, int(fm["y"] or fm["y2"]) if (fm["y"] or fm["y2"]) else None, SEMANA.index(fm["dia_semana"].lower()) if fm["dia_semana"] else None)
         previa = next((todas[j] for j in range(i - 1, max(i - 4, -1), -1) if todas[j].strip()), "")
+        if re.search(r"(?i)\bwrote:\s*$", previa) and (PARTIDO.match(ln) or ESPECIAL.match(ln)):
+            continue
         en_linea = re.search(r"(?i)\b(?:won|lost) the points:\s*(.+)$", ln)
         if en_linea:   # "Later, Talleres (Cba.) lost the points: Talleres (Cba.) 0-2 River Plate."
             previa, ln = "points:", en_linea[1]
@@ -389,6 +401,9 @@ def leer_pagina(f, anio):
             continue
         if visto and re.match(r"(?i)argentina\s+\d{4}", s) and FIN.search(s):   # "Argentina 1997/98 Nacional B."
             break
+        if re.search(r"(?i)\bfriendl", s) and s.endswith(":") and not PARECE_PARTIDO.search(s) and (visto or i > 3):
+            dentro, seccion = False, s[:100]   # "Originally official matches but played friendly:": amistosos
+            continue
         if indice or VECINO.match(s) or NO_CABECERA.search(s) or len(s) > 120 or s.endswith(".") or PARECE_PARTIDO.search(s) or s[0].islower():
             continue
         siguiente = todas[i + 1].replace(INDICE, "").strip() if i + 1 < len(todas) else ""
@@ -398,11 +413,11 @@ def leer_pagina(f, anio):
             continue
         otra = next((c for r, c in OTRAS if r.search(s)), None)
         if otra and (visto or i > 3):
-            dentro, torneo, seccion, comp = True, s[:100], s[:100], otra
+            dentro, torneo, seccion, comp, fecha = True, s[:100], s[:100], otra, ""
         elif EXCLUYE.search(s) and (visto or i > 3):
             dentro, seccion = False, s[:100]
         elif INCLUYE.search(s):
-            dentro, torneo, seccion, comp = True, s[:100], s[:100], "liga"
+            dentro, torneo, seccion, comp, fecha = True, s[:100], s[:100], "liga", ""
         elif COPA.search(s) and (visto or i > 3):
             dentro, seccion = False, s[:100]
     if tabla:
@@ -430,10 +445,80 @@ def temporada_de(titulo, anio):
     return m[1] if m else str(anio)
 
 
+# Renglones que repiten un partido ya cargado en la misma página, cada uno con su motivo: se sacan después de leerla. Si uno deja de
+# aparecer, el programa frena (main)
+QUITAR = {("arg21.html", "1921-12-11", "Independiente", "Quilmes", 3, 0):
+          "repite el Independiente-Quilmes de esa fecha que se dio a Independiente porque Quilmes se retiró (wp-lp, unas líneas más abajo): "
+          "la tabla de 1921 sale justa sin este renglón"}
+QUITADOS = set()
+
+
+def repetidos(partidos):
+    """Los partidos que aparecen más de una vez con la misma fecha, el mismo local y el mismo visitante."""
+    g = collections.defaultdict(list)
+    for x in partidos:
+        if x["fecha"]:
+            g[(x["fecha"], x["local"], x["visitante"])].append(x)
+    return [v for v in g.values() if len(v) > 1]
+
+
+ANIO_TITULO = re.compile(r"(?<!\d)(18[89]\d|19\d\d|20[0-4]\d)(?!\d)")
+
+
+def anio_inicial(torneo, temporada, anio, mes):
+    """El año de la primera fecha de un torneo: el del título del torneo ("Apertura 2007", "Copa de la Liga Profesional 2020"), y si
+    el título dice dos años ("2019/2020") o ninguno, el de la temporada (de julio a diciembre, el primero de los dos)."""
+    r = re.search(r"(?<!\d)(18[89]\d|19\d\d|20[0-4]\d)\s*/\s*\d{2,4}", torneo)
+    if r:
+        return int(r[1]) if mes >= 7 else int(r[1]) + 1
+    ys = [int(y) for y in ANIO_TITULO.findall(torneo) if anio - 1 <= int(y) <= anio]
+    if ys:   # sin "Campeonato Libertadores de América 1980", que se jugó en 1979
+        return ys[0]
+    return anio - 1 if "/" in temporada and mes >= 7 else anio
+
+
+def fecha_de(y, mes, dia):
+    try:
+        return datetime.date(y, mes, dia)
+    except ValueError:
+        return None
+
+
+def poner_fechas(partidos):
+    """El año de cada fecha de una página. Con el año escrito ("[Jan 19, 1930]"), ese. Si no, el de anio_inicial, y un año más si así
+    la fecha queda más de un mes antes del comienzo del torneo: el 5 de enero de un campeonato que empezó en marzo es del año
+    siguiente, y un postergado de julio de un Clausura que empezó en febrero, también. El comienzo del torneo es la más temprana de
+    sus diez primeras fechas, o de su primer tercio si tiene menos de treinta (en las páginas van por fecha del torneo,
+    y la primera puede ser un partido postergado)."""
+    por_torneo = collections.defaultdict(list)
+    for x in partidos:
+        if x["_f"]:
+            por_torneo[x["torneo"]].append(x)
+    for xs in por_torneo.values():
+        k = max(1, min(10, len(xs) // 3))   # en un torneo de pocos partidos, menos: la última puede ser la del año siguiente
+        base = [fecha_de(x["_f"][4], x["_f"][0], x["_f"][1]) for x in xs[:k] if not x["_f"][2]]
+        base = [d for d in base if d]
+        inicio = min(base) if base else None
+        for x in xs:
+            mes, dia, explicito, semana, y = x["_f"]
+            d = fecha_de(explicito or y, mes, dia)
+            if d and not explicito and inicio and (inicio - d).days > 31:
+                d = fecha_de(y + 1, mes, dia) or d
+            if d and not explicito and semana is not None and d.weekday() != semana:
+                # "[Dec 23, Wed]": si la página dice el día de la semana, vale el año (de los dos de al lado) en que cae ese día
+                # sin salir del torneo: de un mes antes de su comienzo a quince meses después (si no, es una errata del día)
+                otro = [o for o in (fecha_de(d.year - 1, mes, dia), fecha_de(d.year + 1, mes, dia)) if o and o.weekday() == semana
+                        and (not inicio or -31 <= (o - inicio).days <= 450)]
+                d = otro[0] if len(otro) == 1 else d
+            x["fecha"] = d.isoformat() if d else ""
+            x["_semana_mal"] = bool(d and semana is not None and d.weekday() != semana)
+
+
 def partidos_de(cache, paginas, reglas, todos=False):
     """Los partidos de las partes que entran (con todos=True, también los de las que no, marcados con _dentro)."""
     partidos, sin_club, tablas_todas, correcciones = [], collections.Counter(), [], []
     for p in paginas:
+        desde = len(partidos)
         anio = anio_de(p)
         titulo, items, tablas = leer_pagina(cache / p, anio)
         temporada = temporada_de(titulo, anio)
@@ -469,11 +554,10 @@ def partidos_de(cache, paginas, reglas, todos=False):
                 campo = x.get("campo")
                 pgl, pgv = (int(campo[0].strip("~")), int(campo[1].strip("~"))) if campo and con_cifras(*campo) else ("", "")
                 adj = f"{gl}-{gv}" if con_cifras(x["ga"], x["gb"]) else ""
-            fecha = ""
+            f_ = None
             if x["fecha"]:
-                mes, dia = x["fecha"]
-                y = anio - 1 if "/" in temporada and mes >= 7 else anio
-                fecha = f"{y:04d}-{mes:02d}-{dia:02d}"
+                mes, dia, explicito, semana = x["fecha"]
+                f_ = (mes, dia, explicito, semana, anio_inicial(x["torneo"], temporada, anio, mes))
             res = "L" if gl > gv else "V" if gl < gv else "E"
             if x.get("puntos"):
                 cp = club_de(x["puntos"][0].strip(), anio, reglas)
@@ -482,11 +566,12 @@ def partidos_de(cache, paginas, reglas, todos=False):
                     res, tipo = ("L" if gana_local else "V"), "adjudicado"
             if x["clase"] == "wp":
                 res = "L" if x["ga"] == "wp" else "V"
-            partidos.append({"temporada": temporada, "anio": anio, "torneo": x["torneo"], "fecha": fecha, "local": ca, "visitante": cb,
+            partidos.append({"temporada": temporada, "anio": anio, "torneo": x["torneo"], "fecha": "", "_f": f_, "local": ca, "visitante": cb,
                              "goles_local": pgl, "goles_visitante": pgv, "_cgl": cgl, "_cgv": cgv,
                              "resultado": res, "tipo": tipo, "marcador_adjudicado": adj, "fuente": BASE + p, "_linea": x["linea"], "_pagina": p,
                              "competencia": x["competencia"], "_dentro": x["dentro"], "_seccion": x["seccion"],
                              "_sigue": x.get("sigue", "cerca" if x["clase"] == "abd" else "")})
+        poner_fechas(partidos[desde:])
         for t in tablas:
             tablas_todas.append((p, anio, t))
     # Un partido suspendido que se terminó o se volvió a jugar aparece dos veces con el mismo local y el mismo visitante
@@ -508,6 +593,13 @@ def partidos_de(cache, paginas, reglas, todos=False):
         if antes and (antes[-1]["_cgl"], antes[-1]["_cgv"]) != (gl, gv):
             antes[-1].update(_cgl=gl, _cgv=gv, resultado="L" if gl > gv else "V" if gl < gv else "E", tipo="adjudicado",
                              marcador_adjudicado=f"{gl}-{gv}")
+    QUITADOS.clear()
+    for x in partidos:
+        k = (x["_pagina"], x["fecha"], x["local"], x["visitante"], x["goles_local"], x["goles_visitante"])
+        if k in QUITAR:
+            x["_quitar"] = True
+            QUITADOS.add(k)
+    partidos = [x for x in partidos if not x.get("_quitar")]
     return partidos, sin_club, tablas_todas
 
 
@@ -537,7 +629,10 @@ COMPETENCIAS_HISTORICA = {"liga", "liguilla", "promocional", "promocion", "copa_
 #    partidos de la misma página), nombres sin club, tablas de desempate o de promedios armadas con una parte de los partidos
 #  - historica_dif: la suma, club por club, de las diferencias en los seis números de la tabla histórica hasta 2021 (partidos, ganados,
 #    empatados, perdidos, goles a favor y en contra), sobre unos 84.000 partidos de club. Casi toda es de la época amateur
-BASE_CONTROLES = {"tablas_que_dan": 390, "historica_dif": 2116}
+#  - semana_mal: partidos cuya fecha no cae en el día de la semana que dice la página ("[Mar 16, Mon]"), de unos 21.000 que lo dicen.
+#    Son erratas del día de las páginas (en 1915, "[May 23, Thu]", que fue domingo, y en 1949, "[Aug 17, Sun]", que fue miércoles):
+#    con el año mal puesto serían muchos más (con la regla de antes del 14 de diciembre de 2026, 2.068)
+BASE_CONTROLES = {"tablas_que_dan": 390, "historica_dif": 2022, "semana_mal": 35}
 
 
 def control_historico(partidos, competencias=COMPETENCIAS_HISTORICA):
@@ -666,6 +761,16 @@ def main():
     solos = [x for x in partidos if x["local"] == x["visitante"]]
     for x in solos:
         problemas.append(f"un club contra sí mismo: {x['local']} en {x['_pagina']}, línea {x['_linea']}")
+    for v in repetidos(partidos):
+        problemas.append(f"el mismo partido dos veces en la misma fecha: {v[0]['local']}-{v[0]['visitante']} el {v[0]['fecha']} "
+                         f"en {v[0]['_pagina']}, líneas {[x['_linea'] for x in v]}")
+    for k in QUITAR:
+        if k[0] in paginas and k not in QUITADOS:
+            problemas.append(f"un renglón de QUITAR que ya no aparece: {k}")
+    semana_mal = [x for x in partidos if x.get("_semana_mal")]
+    print(f"fechas que no caen en el día de la semana que dice la página: {len(semana_mal)} (línea de base {BASE_CONTROLES['semana_mal']})")
+    if len(semana_mal) > BASE_CONTROLES["semana_mal"]:
+        problemas.append(f"más fechas que no caen en su día de la semana que la línea de base: {len(semana_mal)}")
     sin_partidos = [p for p in paginas if not any(x["_pagina"] == p for x in partidos)]
     for p in sin_partidos:
         problemas.append(f"una página sin partidos: {p}")
