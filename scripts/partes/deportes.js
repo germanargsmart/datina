@@ -498,8 +498,9 @@ function hcSaldo(el, s, anim) {
   const C = lienzo(el, angosto ? 230 : 280, {t: 30, r: 6, b: 26, l: 34});
   const {g, iw, ih} = C, id = `hc-clip${++hcClips}`;
   const pts = [{i: 0, v: 0}, ...s.saldo.map((v, i) => ({i: i + 1, v}))];
-  const tope = Math.max(3, d3.max(pts, p => Math.abs(p.v)));
-  const x = d3.scaleLinear([0, n], [0, iw]), y = d3.scaleLinear([-tope * 1.22, tope * 1.22], [ih, 0]);
+  // la altura, la de la mayor ventaja de cada lado (al menos 3), con lugar para los nombres (abajo, más: el nombre va debajo de la línea)
+  const alto = Math.max(3, d3.max(pts, p => p.v)), bajo = Math.max(3, -d3.min(pts, p => p.v));
+  const x = d3.scaleLinear([0, n], [0, iw]), y = d3.scaleLinear([-bajo - Math.max(2, bajo * .45), alto * 1.25], [ih, 0]);
   const defs = C.svg.append("defs");
   defs.append("clipPath").attr("id", `${id}a`).append("rect").attr("width", iw).attr("height", y(0));
   defs.append("clipPath").attr("id", `${id}b`).append("rect").attr("y", y(0)).attr("width", iw).attr("height", ih - y(0));
@@ -514,8 +515,8 @@ function hcSaldo(el, s, anim) {
   const eje = g.append("g").attr("class", "hc-eje");
   eje.selectAll("line").data(decadas).join("line").attr("x1", d => d.x).attr("x2", d => d.x).attr("y1", 0).attr("y2", ih);
   eje.selectAll("text.d").data(decadas).join("text").attr("class", "d").attr("x", d => d.x).attr("y", ih + 18).attr("text-anchor", "middle").text(d => d.d);
-  const marcas = d3.scaleLinear([0, tope]).ticks(angosto ? 2 : 3).filter(v => v > 0 && Number.isInteger(v));
-  eje.selectAll("text.v").data([...marcas, ...marcas.map(v => -v)]).join("text").attr("class", "v").attr("x", -6).attr("y", v => y(v))
+  const marcas = d3.ticks(0, Math.max(alto, bajo), angosto ? 3 : 4).filter(v => v > 0 && Number.isInteger(v));
+  eje.selectAll("text.v").data([...marcas.filter(v => v <= alto), ...marcas.filter(v => v <= bajo).map(v => -v)]).join("text").attr("class", "v").attr("x", -6).attr("y", v => y(v))
     .attr("dy", ".35em").attr("text-anchor", "end").text(v => (v > 0 ? "+" : "−") + n0(Math.abs(v)));
   const area = d3.area().x(p => x(p.i)).y0(y(0)).y1(p => y(p.v)).curve(d3.curveStepAfter);
   const dib = g.append("g");
@@ -583,10 +584,12 @@ const HC_TRAMOS = () => [{k: "gi", lab: "Ganados por el de la izquierda", c: NAR
 function hcVer(a, b) {
   HC.a = a; HC.b = b;
   cambiarVista("hc-duelo");
-  document.getElementById("f-historial-clubes")?.scrollIntoView({behavior: REDUCIR ? "auto" : "smooth", block: "start"});
+  const destino = document.getElementById("f-historial-clubes");
+  destino?.scrollIntoView({behavior: REDUCIR ? "auto" : "smooth", block: "start"});
+  avisar(`${a} ${yE(b)}`);
 }
 function hcSeries(el, I, anim) {
-  const filas = hcLista(I), w = Math.max(300, el.clientWidth), angosto = w < 520, alto = angosto ? 66 : 54, lado = 20;
+  const filas = hcLista(I), w = Math.max(300, el.clientWidth), angosto = w < 520, alto = angosto ? 70 : 54, lado = 20;
   const C = lienzo(el, filas.length * alto + 4, {t: 2, r: 0, b: 2, l: 0});
   const tramos = HC_TRAMOS(), x = d3.scaleLinear([0, 1], [0, w]);
   const f = C.g.selectAll("g.f").data(filas).join("g").attr("class", "f hc-fila").attr("transform", (d, i) => `translate(0,${i * alto})`);
@@ -598,7 +601,7 @@ function hcSeries(el, I, anim) {
     s.append("text").attr("class", "etq-fuerte").attr("x", w - lado - 8).attr("y", lado / 2).attr("dy", ".35em").attr("text-anchor", "end").text(d.der)
       .each(function() { recortarEtq(this, medio); });
     const pj = `${n0(d.pj)} partidos desde ${d.desde}`;
-    s.append("text").attr("class", "etq-suave hc-pj").attr("x", w / 2).attr("y", angosto ? 58 : lado / 2).attr("dy", angosto ? 0 : ".35em")
+    s.append("text").attr("class", "etq-suave hc-pj").attr("x", w / 2).attr("y", angosto ? 62 : lado / 2).attr("dy", angosto ? 0 : ".35em")
       .attr("text-anchor", "middle").text(pj);
     let acc = 0;
     tramos.forEach(t => {
@@ -612,8 +615,13 @@ function hcSeries(el, I, anim) {
     // la mitad de los partidos: una serie pareja tiene los empates sobre esta raya
     s.append("line").attr("class", "hc-mitad").attr("x1", w / 2).attr("x2", w / 2).attr("y1", 23).attr("y2", 49);
   });
-  f.append("rect").attr("width", w).attr("height", alto - 4).attr("fill", "transparent").style("cursor", "pointer")
-    .on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.izq} y ${d.der}</b><br>${n0(d.pj)} partidos de ${d.desde} a ${dpt.hc_ult}<br>` +
+  // cada fila es un botón: con el mouse, el dedo o el teclado (Enter o espacio) lleva ese par al tablero de arriba
+  f.attr("tabindex", 0).attr("role", "button").attr("aria-label", d => `Ver el historial de ${d.izq} ${yE(d.der)}: ${n0(d.pj)} partidos desde ` +
+    `${d.desde}, ${d.izq} ganó ${n0(d.gi)}, ${d.der} ganó ${n0(d.gd)} y empataron ${n0(d.e)}`)
+    .on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); hcVer(d.izq, d.der); } });
+  f.append("rect").attr("class", "hc-foco").attr("x", 1).attr("y", -2).attr("width", w - 2).attr("height", alto - 2).attr("rx", 4)
+    .attr("fill", "transparent").style("cursor", "pointer")
+    .on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.izq} ${yE(d.der)}</b><br>${n0(d.pj)} partidos desde ${d.desde}<br>` +
       `${d.izq} ganó ${n0(d.gi)}, ${d.der} ganó ${n0(d.gd)} y empataron ${n0(d.e)}<br>Tocá para ver su historial`, w / 2, filas.indexOf(d) * alto + 4))
     .on("pointerleave", ocultarSiMouse)
     .on("click", (ev, d) => { ocultarTip(); hcVer(d.izq, d.der); });
@@ -625,7 +633,7 @@ function hcSeries(el, I, anim) {
   HC[lado] = club;
   cambiarVista("hc-duelo");
 }));
-document.getElementById("hc-cambiar")?.addEventListener("click", () => { [HC.a, HC.b] = [HC.b, HC.a]; cambiarVista("hc-duelo"); avisar(`${HC.a} y ${HC.b}`); });
+document.getElementById("hc-cambiar")?.addEventListener("click", () => { [HC.a, HC.b] = [HC.b, HC.a]; cambiarVista("hc-duelo"); avisar(`${HC.a} ${yE(HC.b)}`); });
 Object.assign(TABLA_PROPIA, {
   // "Ver tabla": los partidos de los dos clubes que se ven, y la lista que se ve
   "f-historial-clubes": () => hcIndice().then(() => hcPartidos(hcClub(HC.a).archivo)).then(filas => {
@@ -634,7 +642,7 @@ Object.assign(TABLA_PROPIA, {
       "goles del visitante": p.gv ?? "", visitante: p.v, competencia: HC_COMP[HC.indice.competencias[r[7]]], partido: HC_TIPO_TABLA[HC.indice.tipos[r[8]]]}; });
   }),
   "f-historial-clasicos": () => hcIndice().then(I => hcLista(I).map(d => ({club: d.izq, "el otro club": d.der, partidos: d.pj,
-    [`ganados por el primero`]: d.gi, empates: d.e, "ganados por el otro": d.gd, desde: d.desde}))),
+    "ganados por el primero": d.gi, empates: d.e, "ganados por el otro": d.gd, desde: d.desde}))),
 });
 Object.assign(DIB, {
   "hc-duelo": a => {

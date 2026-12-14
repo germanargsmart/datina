@@ -303,5 +303,26 @@ await p.eval(`document.querySelector("#f-cumbres .cu-lista button").click()`); a
 r = await p.eval(CU_ESTADO);
 caso("Cumbres: al elegirla de nuevo, se ve", /En la cumbre|lo mismo que el IGN/.test(sinNbsp(r.detalle)) && /Relieve de/.test(r.aria), r.detalle.slice(0, 80));
 
+// el historial entre clubes de Deportes (14 de diciembre de 2026): sin su índice, el tablero y las listas avisan y la ficha de los títulos se
+// dibuja igual. Sin el archivo de un club, el tablero avisa, y al elegir otro par vuelve a pedirlo y se dibuja
+const HC_VER = `JSON.stringify({t: document.getElementById("hc-tablero").textContent, s: document.querySelector('.grafico[data-g="hc-series"]').textContent,
+  tit: document.querySelectorAll('.grafico[data-g="tit-clubes"] g.f').length, kpis: document.querySelectorAll("#hc-tablero .rt-kpi").length})`;
+const hcBajar = async () => { for (const id of ["f-titulos-clubes", "f-historial-clubes", "f-historial-clasicos"]) {
+  await p.eval(`document.getElementById("${id}").scrollIntoView()`); await espera(1500); } };
+FALLAR = ["historial/indice.json"];
+await p.ir(BASE + "deportes.html#g-clubes", 1500); await hcBajar();
+r = JSON.parse(await p.eval(HC_VER));
+caso("Historial sin su índice: el tablero y las listas avisan, y los títulos se dibujan",
+  /No se pudieron cargar los datos/.test(sinNbsp(r.t)) && /No se pudieron cargar los datos/.test(sinNbsp(r.s)) && r.tit > 5, JSON.stringify(r).slice(0, 160));
+FALLAR = ["historial/boca-juniors.json"];
+await p.ir(BASE + "deportes.html#g-clubes", 1500); await hcBajar();
+r = JSON.parse(await p.eval(HC_VER));
+caso("Historial sin el archivo de un club: el tablero avisa y las listas se dibujan",
+  /No se pudieron cargar los datos/.test(sinNbsp(r.t)) && /desde/.test(r.s), JSON.stringify(r).slice(0, 160));
+FALLAR = [];
+await p.eval(`(() => { const s = document.getElementById("hc-b"); s.value = "racing-club"; s.dispatchEvent(new Event("change")); })()`); await espera(2000);
+r = JSON.parse(await p.eval(HC_VER));
+caso("Historial: al elegir otro club, vuelve a pedir el archivo y se dibuja", r.kpis === 5, JSON.stringify(r).slice(0, 160));
+
 console.log(res.every(Boolean) ? "Todo bien" : "HAY FALLAS");
 await ch.cerrar(); servidor.close(); process.exit(res.every(Boolean) ? 0 : 1);

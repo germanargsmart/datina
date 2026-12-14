@@ -3355,13 +3355,17 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 .hc-r{min-width:3.6em;padding:2px var(--e-2);border-radius:var(--r-interno);background:var(--superficie-2);
   font:600 var(--t-2)/1.4 var(--mono);color:var(--ink);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hc-r small{display:block;font:400 var(--t-1)/1.2 var(--f);color:var(--muted)}
-.hc-fila .hc-n{font:600 var(--t-1) var(--mono)}
+/* los números dentro de las barras, sin el borde blanco que llevan los textos de los gráficos (sobre el azul quedaban tapados) */
+.grafico g.hc-fila text.hc-n{font:600 var(--t-1) var(--mono);stroke:none}
+.hc-fila{outline:none}.hc-fila:focus-visible .hc-foco{stroke:var(--celeste-fuerte);stroke-width:2}
 .hc-mitad{stroke:var(--ink);stroke-width:1.5;opacity:.55}
 @media (max-width:1080px){
   .hc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hc-kpis .rt-kpi:first-child{grid-column:1/-1}
-  .hc-kpis .rt-kpi + .rt-kpi{border-left:0;border-top:1px solid var(--line)}
-  .hc-kpis .rt-kpi:nth-child(odd):not(:first-child){border-left:1px solid var(--line)}
+  /* en dos columnas: los partidos arriba, los dos clubes lado a lado y debajo los empates y los goles */
+  .hc-kpis .rt-kpi:nth-child(n){grid-column:auto;border-left:0;border-top:1px solid var(--line)}
+  .hc-kpis .rt-kpi:first-child{grid-column:1/-1;border-top:0}
+  .hc-kpis .rt-kpi:nth-child(3){order:2}.hc-kpis .rt-kpi:nth-child(4){order:1}.hc-kpis .rt-kpi:nth-child(5){order:3}
+  .hc-kpis .rt-kpi:is(:nth-child(4),:nth-child(5)){border-left:1px solid var(--line)}
   .hc-paneles{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:767px){
@@ -3370,5 +3374,8 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
   .hc-vs{flex-direction:row;justify-content:center;gap:var(--e-3)}
   .boton.hc-cambiar svg{transform:rotate(90deg)}
   .hc-kpis .rt-kpi{padding:var(--e-3)}
+  /* los últimos partidos: la fecha en su renglón, arriba, y los dos clubes con todo el ancho */
+  .hc-ultimos li{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);row-gap:var(--e-1)}
+  .hc-ultimos time{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.hc-club{transition:none}}

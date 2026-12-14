@@ -269,8 +269,14 @@ if (hcSe.filas !== 15) problemas.push(`deportes.html, las series más jugadas: $
 await p.eval(`document.querySelector('.grafico[data-g="hc-series"] g.hc-fila:nth-of-type(3) rect[fill="transparent"]').dispatchEvent(new MouseEvent("click", {bubbles: true}))`);
 await espera(2000);
 hc = await p.eval(HC_VER);
-const hcPar = await p.eval(`[...document.querySelectorAll('.grafico[data-g="hc-series"] g.hc-fila:nth-of-type(3) .etq-fuerte')].map(t => t.textContent)`);
+const hcPar = await p.eval(`(d => [d.izq, d.der])(document.querySelector('.grafico[data-g="hc-series"] g.hc-fila:nth-of-type(3)').__data__)`);
 if (hcPar.length !== 2 || hc.a !== hcPar[0] || hc.b !== hcPar[1]) problemas.push(`deportes.html, tocar la tercera serie lleva ${hcPar.join(" y ")} al tablero: ${hc.a} y ${hc.b}`);
+// con el teclado: Enter sobre la primera fila lleva ese par al tablero
+await p.eval(`(() => { const f = document.querySelector('.grafico[data-g="hc-series"] g.hc-fila'); f.focus();
+  f.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true})); })()`); await espera(2000);
+const hcTec = await p.eval(HC_VER);
+const hcPar1 = await p.eval(`(d => [d.izq, d.der])(document.querySelector('.grafico[data-g="hc-series"] g.hc-fila').__data__)`);
+if (hcTec.a !== hcPar1[0] || hcTec.b !== hcPar1[1]) problemas.push(`deportes.html, Enter sobre la primera serie lleva ${hcPar1.join(" y ")} al tablero: ${hcTec.a} y ${hcTec.b}`);
 p.errores.forEach(e => problemas.push(`deportes.html, el historial entre clubes: ${e}`));
 
 // la dirección con la vista de cada ficha (plan de mejora, F1, 28 de octubre de 2026): "Copiar enlace" suma la vista elegida
