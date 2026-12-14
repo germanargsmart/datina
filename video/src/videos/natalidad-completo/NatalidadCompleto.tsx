@@ -237,7 +237,7 @@ const MARCAS_EDAD = [
 // como estaban). Remotion acepta volúmenes de más de 1 (probado el 13/12/2026). El limitador de masterizar.mjs no
 // arregla una saturación de la mezcla de Remotion: con otro nivel, medir el pico antes de masterizar. Se suman la tecla
 // en cada palabra de los títulos, el barrido de cada movimiento de cámara, el papel del detalle de Tierra del Fuego, el
-// lápiz de las líneas de la OCDE y el sonido de cada caja de las edades.
+// lápiz de las líneas de la OCDE.
 type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara" | "tecla" | "caja"; desde: number; volumen: number };
 // Cada caja con una cifra suena cuando empieza a barrerse: el autor pidió el 13/12/2026 "un sonido que llame la
 // atención" cuando salen, y después de oír la marimba (caja-dato), "más llamativos". "caja" es el sonido elegido con
@@ -246,7 +246,8 @@ type Efecto = { archivo: "papel" | "lapiz" | "tick-dato" | "whoosh-camara" | "te
 // unos −33. Las cifras sin caja (las de los años en las barras) siguen con el pulso.
 const SONIDOS_CAJA = { "caja-dato": 0.35, "caja-pop": 0.3, "caja-campana": 0.3, "caja-golpe": 0.3 } as const;
 export type SonidoCaja = keyof typeof SONIDOS_CAJA;
-const SONIDO_CAJA: SonidoCaja = "caja-campana";
+// el golpe de sello, elegido por el autor el 13/12/2026 entre los cuatro
+const SONIDO_CAJA: SonidoCaja = "caja-golpe";
 const caja = (desde: number): Efecto => ({ archivo: "caja", desde, volumen: 1 });
 const rotulo = (t0: number): Efecto[] => [
   { archivo: "lapiz", desde: t0, volumen: 0.2 }, // el borde de la provincia
@@ -270,7 +271,7 @@ const efectos = (nivel: number, sonidoCaja: SonidoCaja) =>
     // las líneas de la OCDE: el lápiz dura 30 cuadros y la línea se dibuja en 24, pero cortarlo ahí lo terminaba en seco
     // (a los 0,8 s todavía suena a −13 dB). Se apaga solo hacia el segundo
     { archivo: "lapiz", desde: C.paises, volumen: 0.2 },
-    ...EDADES.map((e) => caja(e.desde + 20)), // la caja de cada edad (CifraEnCaja desde e.desde + 4, barrida desde + 16)
+    // las cajas de las edades no suenan: seis golpes en 3,5 s le parecieron "insostenibles" al autor (13/12/2026)
     { archivo: "whoosh-camara", desde: C.joven, volumen: 0.25 }, // la cámara se acerca a las más jóvenes
     ] satisfies Efecto[]
   ).map((e) =>

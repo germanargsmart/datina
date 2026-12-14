@@ -99,15 +99,16 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   con tope de 1) daba casi lo mismo que B y se rehízo. El autor eligió la B el 13 de diciembre de 2026:
   `NIVEL_EFECTOS` queda en 2,5.
 - **Las cajas con cifra:** el mismo día pidió "un sonido o efecto que llame la atención" cuando salen. Cada caja (la de
-  cuánto bajó en el país, las cinco de las jurisdicciones, las dos de la OCDE y las seis de las edades) suena en el
-  cuadro en que empieza a barrerse. Primero fue `caja-dato.wav`, un golpe de marimba de 0,4 s en sol (784 Hz: el tango
+  cuánto bajó en el país, las cinco de las jurisdicciones y las dos de la OCDE) suena en el cuadro en que empieza a
+  barrerse. Las seis de las edades sonaron hasta la versión 3: seis golpes en 3,5 s le parecieron "insostenibles" y no
+  suenan más. Primero fue `caja-dato.wav`, un golpe de marimba de 0,4 s en sol (784 Hz: el tango
   del fondo está en do menor y sol es la nota que más suena). Después de oírla pidió efectos "más llamativos": se
   fabricaron tres con `scripts/sintetizar-efectos.mjs` (`caja-pop`, un pop de burbuja de 0,15 s, `caja-campana`, la
-  campanita de una máquina de escribir de 0,6 s, en sol agudo, y `caja-golpe`, un golpe de sello con brillo) y la
-  versión final lleva la campanita (`SONIDO_CAJA`, provisoria: nadie la escuchó). Se eligió midiendo: a nivel 2,5 es la
-  más fuerte (−21,9 LUFS de sonoridad momentánea, contra −25 de la marimba y del pop) y sin graves, como en el parlante
-  de un celular, no pierde nada, mientras el golpe pierde 9 dB (su peso está en un grave de 55 a 120 Hz). Además va con
-  las teclas de máquina de escribir de los títulos. `sonidoCaja` cambia el sonido al armar el video. Muestras de 12 s de
+  campanita de una máquina de escribir de 0,6 s, en sol agudo, y `caja-golpe`, un golpe de sello con brillo de 0,35 s).
+  La versión 3 llevaba la campanita, elegida midiendo (la más fuerte y la única que no pierde nada sin graves). Con las
+  muestras de los otros dos, el autor eligió el golpe (`SONIDO_CAJA`). A nivel 2,5 mide −22,4 LUFS de sonoridad
+  momentánea, y sin graves, como en el parlante de un celular, −31,4: su peso está en un grave de 55 a 120 Hz, y en
+  un celular se oyen sobre todo el chasquido y el ding. `sonidoCaja` cambia el sonido al armar el video. Muestras de 12 s de
   los tres (los cuadros 320 a 400, 850 a 970 y 1600 a 1760, a media escala y sin masterizar) en
   `out/natalidad-completo/cajas/`. Las cifras sin caja (las de los años en las barras) siguen con el pulso de
   `tick-dato`. Solo sonido: la caja se ve igual que antes.
@@ -149,6 +150,12 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   con `caja-campana.wav`, en los mismos 14 cuadros que la marimba (los otros picos de la búsqueda caen dentro de los
   0,4 s siguientes a cada golpe: es el sonido de la campana que sigue). Que cada muestra lleva su sonido también se
   comprobó así. Nadie lo escuchó todavía.
+- Exportado de nuevo con el golpe y sin sonido en las cajas de las edades, a `natalidad-completo-v4.mp4`: 72,15 s, pico de −1,2 dBFS
+  antes de masterizar (el grave del golpe es lo más fuerte), sin saturar. Masterizado a `-v4-master.mp4`: −14 LUFS y
+  pico de −2,4 dB (subió 2,3 dB, con el mismo limitador en −2,5 dB). Los golpes, buscados por correlación con
+  `caja-golpe.wav`: 8, en los cuadros 343, 741, 871, 887, 927, 948, 1433 y 1531 (entre 0,75 y 0,97). En las edades, de
+  1600 a 1760, nada pasa de 0,37, lo mismo que en el resto del video sin golpes. `npm run lint` sin errores. Nadie lo
+  escuchó todavía.
 
 ## Pendiente
 
@@ -156,9 +163,6 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   diga si le gustan la cámara a Tierra del Fuego y el foco de las edades en movimiento
   (`out/natalidad-completo/mezclas/movimiento-tierra-y-edades.mp4`, cuadros 960 a 1960, a media escala). Solo se
   miraron cuadros quietos.
-- En las edades, desde el cuadro 1667 las filas que no están en foco quedan al 35%, pero el sonido de sus cajas (las de
-  las filas 4 a 6, que entran ya apagadas) suena entero: un sonido llamativo lleva la atención a lo que el foco apaga. Si molesta, se puede
-  bajar cada golpe con la misma luz de su fila.
 - En las edades, las filas 4 a 6 entran ya apagadas: del corte (cuadro 1598) a "y" (1667, donde empieza el foco) hay 69
   cuadros, y las seis filas necesitan unos 140 para entrar. Las primeras tres se ven encendidas y las otras aparecen al
   35%.
