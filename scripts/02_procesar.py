@@ -9991,6 +9991,24 @@ def lpf_periodo(d0, d1):
         return f"del {lpf_dia(d0)} al {lpf_dia(d1)}"
     return f"del {d0.day} al {lpf_dia(d1)}" if d0.month == d1.month else f"del {d0.day} de {MES[d0.month - 1]} al {lpf_dia(d1)}"
 
+# El historial entre clubes (quinto PR de Deportes, 14 de diciembre de 2026, docs/roadmap/DEPORTES.md): los partidos de Primera desde 1891 que
+# transcribe scripts/futbol_historial.py de las páginas de la RSSSF (datos/manual/futbol_partidos_historia.csv, se corre a mano). Las dos tablas
+# van aparte de las de las fichas, como las de Rutas comerciales: la página baja solo el archivo del club elegido (sitio/datos/historial/, que
+# arma 03 con scripts/futbol_historial_sitio.py desde la tabla de los partidos) y las tablas, quien las descarga. Del par que muestra la ficha
+# al abrirla (Boca Juniors y River Plate) sale el texto que queda escrito en la página: el mismo que calcula la página con el archivo del club
+import futbol_historial_sitio
+hc_filas = futbol_historial_sitio.leer()
+pd.DataFrame(hc_filas).to_csv(SITIO / "futbol_historial_partidos.csv", index=False, lineterminator="\n")
+hc_todas = futbol_historial_sitio.series_todas(hc_filas)
+pd.DataFrame(hc_todas).to_csv(SITIO / "futbol_historial_series.csv", index=False, lineterminator="\n")
+hc_indice, hc_por_club = futbol_historial_sitio.calcular(hc_filas)
+hc_def = futbol_historial_sitio.duelo(hc_indice, hc_por_club, "Boca Juniors", "River Plate")
+# los clásicos para el texto de su ficha, del más parejo al menos parejo (el mismo orden que la lista de la página), y la serie más jugada
+hc_nom = [c["nombre"] for c in hc_indice["clubes"]]
+def hc_par(s):
+    return {"a": hc_nom[s["a"]], "b": hc_nom[s["b"]], "pj": s["pj"], "ga": s["ga"], "e": s["e"], "gb": s["gb"], "paridad": s["paridad"]}
+hc_tipos = collections.Counter(x["tipo"] for x in hc_filas)
+
 
 
 
@@ -10524,6 +10542,12 @@ resumen = {
         "lpf_ud_desde": lpf_ud_desde, "lpf_ud_periodo": lpf_periodo(lpf_ud_desde, lpf_ut_ult["fecha"]), "lpf_ud_n": len(lpf_ud),
         "lpf_ud_fases": list(dict.fromkeys(p["fase"] for p in lpf_ud)), "lpf_ud_goles": lpf_ud_goles,
         "lpf_ud_goles_pp": r1(lpf_ud_goles / len(lpf_ud)), "lpf_ud_penales": sum(p["estado"] == "STATUS_FINAL_PEN" for p in lpf_ud),
+        # el historial entre clubes (14 de diciembre de 2026): el período, cuántos partidos de cada competencia y de cada tipo, y el par de la ficha
+        "hc_ini": min(int(x["anio"]) for x in hc_filas), "hc_ult": max(int(x["anio"]) for x in hc_filas), "hc_partidos": len(hc_filas),
+        "hc_clubes": len(hc_indice["clubes"]), "hc_comp": hc_indice["por_competencia"], "hc_tipos": {k: hc_tipos[k] for k in futbol_historial_sitio.TIPOS},
+        "hc_sin_fecha": sum(1 for x in hc_filas if not x["fecha"]), "hc_series": len(hc_indice["series"]), "hc_series_min": futbol_historial_sitio.MINIMO_SERIE,
+        "hc_def": hc_def, "hc_cl": sorted((hc_par(s) for s in hc_indice["clasicos"]), key=lambda s: (s["paridad"], -s["pj"])),
+        "hc_s1": hc_par(hc_indice["series"][0]), "hc_pares": len(hc_todas),
     },
     "turismo": {
         "anio": int(receptivo.anio.max()), "turistas": int(receptivo.turistas.iloc[-1]), "anio_ini": int(receptivo.anio.min()),

@@ -15,7 +15,7 @@ Pedido del autor del 12 de diciembre de 2026: "Agregar deportes, datos sobre med
 2. **Selección y Mundiales** (rama `claude/deportes-futbol`, 13 de diciembre de 2026, unido a `main` con el PR #224): con los deportistas con más medallas olímpicas, que el autor pidió el mismo día. Ver abajo.
 3. **Títulos por club** (PR #225, rama `claude/deportes-titulos-clubes`, 13 de diciembre de 2026, unido a `main` el mismo día): con el criterio de la AFA, verificado, y la lista de la RSSSF, con los títulos amateurs, de las ligas disidentes y profesionales uno al lado del otro. Ver abajo.
 4. **Fecha a fecha** (PR #226, rama `claude/deportes-fecha-a-fecha`, 13 de diciembre de 2026, desde `main` después de unir el PR #225, unido a `main` el 14 de diciembre de 2026): la temporada de la Liga Profesional con la API de ESPN, por la actualización de los días 5, 15 y 23. El flujo semanal queda propuesto, sin subir, para la revisión del autor. Ver abajo. Encima, el 14 de diciembre de 2026 (rama `claude/deportes-ultimos-partidos`, pedido del autor: "Sí, sumalas"), dos fichas que tenía una versión anterior del mismo PR: los partidos de los últimos días y el último torneo por zona, con el campeón y hasta dónde llegó cada club.
-5. **Historial entre clubes desde 1891**: primero probar que tres temporadas de RSSSF transcriptas reproducen sus tablas finales.
+5. **Historial entre clubes desde 1891** (rama `claude/deportes-historial`, 14 de diciembre de 2026): las temporadas de la RSSSF transcriptas, el tablero de dos clubes, las listas de clásicos y de series más jugadas, y los escudos en todas las fichas del fútbol. Ver «Historial entre clubes (quinto PR)».
 
 Fuera de la primera pasada: Juegos Paralímpicos y Juegos Olímpicos de la Juventud.
 
@@ -111,6 +111,19 @@ A los datos del 13 de diciembre de 2026: River Plate 39 (38 profesionales), Boca
 **En inglés**: las cifras destacadas, las preguntas y el capítulo, revisados por `editor-ingles`: *soccer clubs* y *Argentine first-division titles*, sin *league* (la AFA cuenta también las copas de 1936) y sin *most successful*, que suma copas e internacionales. Agregar *soccer* va más allá del castellano, como en la Selección: se puede sacar si el autor lo prefiere.
 
 **Lo que no dice**: las copas nacionales y los títulos internacionales (Libertadores, Sudamericana, Intercontinental) quedan para otra pasada, con su propia lista.
+
+## Historial entre clubes (quinto PR)
+
+**Decisiones del autor del 14 de diciembre de 2026**: cuentan todas las competencias de Primera, con sus aclaraciones ("Todos, con sus aclaratorias": la Copa de la Liga cuenta, y la nota dice que la tabla histórica de la AFA no la cuenta). La fusión de 1934 de Atlanta y Argentinos Juniors es de Argentinos. Los partidos adjudicados y los suspendidos cuentan como quedaron, con los goles de la cancha. El diseño es el tablero de Rutas comerciales y Migración interna ("Tablero, variante A"): dos clubes con sus escudos, un botón para darlos vuelta, la tira de cinco cifras, la línea de quién va adelante y los últimos partidos. Debajo, las dos listas ("Las dos listas"): los diez clásicos, del más parejo al menos parejo, y las quince series con más partidos. Los escudos van sueltos, sin círculo ("Sueltos"), en todas las fichas del fútbol, y un club sin escudo libre lleva sus iniciales en un círculo gris ("Iniciales"). Los rivales de la Selección llevan las banderas redondas de Rutas.
+
+**Programas**:
+- `scripts/futbol_historial.py --cache CARPETA` lee las páginas de cada temporada de la RSSSF y escribe `datos/manual/futbol_partidos_historia.csv` (45.402 partidos de 174 clubes). Frena si los controles dan peor que su línea de base (`BASE_CONTROLES`): las tablas de las páginas que salen justas de sus partidos (412 de 540), la diferencia con la tabla histórica de la RSSSF, las fechas que no caen en el día de la semana que dice la página y los clubes con dos partidos el mismo día (197: las fechas postergadas que la RSSSF anota con el día de la fecha original).
+- `scripts/futbol_historial_sitio.py`: 02 publica la tabla de los partidos y la de cada par de clubes (`futbol_historial_partidos.csv` y `futbol_historial_series.csv`) y el resumen (Boca Juniors y River Plate, los clásicos y la serie más jugada), y 03 arma `sitio/datos/historial/`: un índice y un archivo por club, que la página baja al dibujar el tablero. La cuenta de dos clubes (`duelo`) es la misma en Python, para el texto que deja escrito el armado, y en `scripts/partes/deportes.js` (`hcDuelo`), para el par que se elige.
+- `scripts/escudos.py --cache CARPETA` baja los escudos de Wikimedia Commons (70 clubes, `datos/manual/escudos/`, con su autor y licencia en `fuentes.csv`, que 03 lleva a Sobre nosotros). 03 frena si un club que se dibuja con su escudo (la temporada, el gráfico de títulos y las dos listas) no tiene escudo ni motivo en `SIN_ESCUDO`, salvo en la actualización automática.
+
+**Prueba**: `python scripts/prueba_futbol_historial.py` (56 controles, sin red: páginas de juguete con las formas de escribir de las de la RSSSF, lo que baja la página y el historial de dos clubes). La corre cada PR.
+
+**Sin resolver**: las semifinales del Clausura 2026 no tienen fecha en la RSSSF y van al final de su temporada. Los partidos de 2026 que la RSSSF todavía no sumó no están: el historial llega hasta la última página de la RSSSF, no hasta ESPN.
 
 ## La temporada, fecha a fecha (cuarto PR)
 

@@ -42,7 +42,10 @@
    "sigla": "BCRP",
    "depende": "",
    "url": "https://estadisticas.bcrp.gob.pe",
-   "alias": ["BCRP", "Banco Central de Reserva del Perú"]
+   "alias": [
+    "BCRP",
+    "Banco Central de Reserva del Perú"
+   ]
   },
   {
    "id": "org:argentinadatos",
@@ -50,7 +53,9 @@
    "sigla": "ArgentinaDatos",
    "depende": "",
    "url": "https://argentinadatos.com",
-   "alias": ["ArgentinaDatos"]
+   "alias": [
+    "ArgentinaDatos"
+   ]
   },
   {
    "id": "org:bcra",
@@ -734,6 +739,16 @@
    "url": "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1",
    "alias": [
     "ESPN"
+   ]
+  },
+  {
+   "id": "org:rsssf",
+   "nombre": "RSSSF, Rec.Sport.Soccer Statistics Foundation: las temporadas de Primera División de la Argentina",
+   "sigla": "RSSSF",
+   "depende": "Rec.Sport.Soccer Statistics Foundation",
+   "url": "https://www.rsssf.org/tablesa/argchamp.html",
+   "alias": [
+    "RSSSF"
    ]
   },
   {
@@ -3101,6 +3116,18 @@
    }
   },
   {
+   "id": "ds:futbol_partidos_historia.csv",
+   "nombre": "Partidos de Primera División desde 1891, transcriptos de las páginas de cada temporada de la RSSSF",
+   "fuente": "org:rsssf",
+   "ruta": "datos/manual/futbol_partidos_historia.csv",
+   "armado": "2026-12-14",
+   "url": "https://www.rsssf.org/tablesa/argchamp.html",
+   "evidencia": {
+    "archivo": "scripts/futbol_historial_sitio.py",
+    "contiene": "ORIGEN = RAIZ / \"datos\" / \"manual\" / \"futbol_partidos_historia.csv\""
+   }
+  },
+  {
    "id": "ds:futbol_lpf_partidos.csv",
    "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
    "fuente": "org:espn",
@@ -3601,6 +3628,38 @@
     {
      "archivo": "scripts/02_procesar.py",
      "contiene": "\"futbol_titulos_decadas\": futbol_titulos_decadas"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_partidos_historia.csv",
+   "a": "f-historial-clubes",
+   "tabla": "futbol_historial_partidos",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "hc_filas = futbol_historial_sitio.leer()"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.DataFrame(hc_filas).to_csv(SITIO / \"futbol_historial_partidos.csv\""
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_partidos_historia.csv",
+   "a": "f-historial-clasicos",
+   "tabla": "futbol_historial_series",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "hc_todas = futbol_historial_sitio.series_todas(hc_filas)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.DataFrame(hc_todas).to_csv(SITIO / \"futbol_historial_series.csv\""
     }
    ]
   },

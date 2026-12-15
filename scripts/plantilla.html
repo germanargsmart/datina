@@ -253,6 +253,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <h2>El nombre y los símbolos</h2>
       <p>El gorro frigio sobre la i y el Sol de Mayo vienen del escudo y de la bandera nacionales. El mapa de la portada usa una proyección azimutal equidistante centrada en la Argentina: cada anillo marca la misma distancia desde el centro del país.</p>
       <!--BANDERAS-->
+      <!--ESCUDOS-->
     </div>
   </section>
 
@@ -3245,6 +3246,37 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="nota" data-t="tit-decadas-nota"></p>
       <div class="pie"><span>Fuente: AFA, campeones de Primera División, y RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), campeones de la Argentina</span><a href="datos/futbol_titulos_decadas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
+    <!-- el historial entre clubes (quinto PR de Deportes, 14 de diciembre de 2026, decisiones del autor: elegir dos clubes, el tablero como en
+         Rutas comerciales, los escudos sueltos y las dos listas). Lo dibuja scripts/partes/deportes.js con sitio/datos/historial/ (03 le pone
+         la huella en data-v). Sin JavaScript, el texto que deja escrito el armado es el de Boca Juniors y River Plate -->
+    <article class="ficha ancha" id="f-historial-clubes">
+      <h2>¿Quién ganó más partidos entre dos clubes?</h2>
+      <p class="ficha-sub">Partidos de Primera División entre dos clubes, ganados por cada uno y empatados, de la era amateur y del profesionalismo, {{deportes.hc_ini}} a {{deportes.hc_ult}}</p>
+      <div class="hc-duelo" role="group" aria-label="Los dos clubes">
+        <label class="hc-club hc-a"><span class="hc-esc" id="hc-esc-a"></span><span class="hc-txt"><span class="hc-rot">Un club</span><b id="hc-nom-a">Boca Juniors</b><small id="hc-desde-a"></small></span><svg class="hc-flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg><select id="hc-a" aria-label="Un club"><option value="boca-juniors">Boca Juniors</option></select></label>
+        <div class="hc-vs"><button type="button" class="boton hc-cambiar" id="hc-cambiar" aria-label="Cambiar de lado los dos clubes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h10l-3-3M13 11H3l3 3"/></svg></button><span aria-hidden="true">VS</span></div>
+        <label class="hc-club hc-b"><span class="hc-esc" id="hc-esc-b"></span><span class="hc-txt"><span class="hc-rot">Y otro</span><b id="hc-nom-b">River Plate</b><small id="hc-desde-b"></small></span><svg class="hc-flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg><select id="hc-b" aria-label="El otro club"><option value="river-plate">River Plate</option></select></label>
+      </div>
+      <div class="grafico hc-tablero" data-g="hc-duelo" data-forma="barras" id="hc-tablero"></div>
+      <p class="lead" data-t="hc-duelo"></p>
+      <p class="nota" data-t="hc-duelo-nota"></p>
+      <div class="pie"><span>Fuente: RSSSF (Rec.Sport.Soccer Statistics Foundation), las temporadas de Primera División de la Argentina, partido por partido</span><a href="datos/futbol_historial_partidos.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-historial-clasicos">
+      <h2>¿Qué tan parejos son los clásicos?</h2>
+      <p class="ficha-sub">Partidos de Primera División ganados por cada club y empatados, en los clásicos y en las {{deportes.hc_series}} series con más partidos, {{deportes.hc_ini}} a {{deportes.hc_ult}}</p>
+      <div class="conmutador" role="group" aria-label="Lista" data-g="hc-series">
+        <button type="button" data-m="clasicos" aria-pressed="true">Los clásicos</button>
+        <button type="button" data-m="series" aria-pressed="false">Las más jugadas</button>
+      </div>
+      <div class="pol-ley" id="hc-series-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="hc-series" data-forma="barras" style="--filas:15"></div>
+      <p class="lead" data-t="hc-series"></p>
+      <p class="nota" data-t="hc-series-nota"></p>
+      <div class="pie"><span>Fuente: RSSSF (Rec.Sport.Soccer Statistics Foundation), las temporadas de Primera División de la Argentina, partido por partido</span><a href="datos/futbol_historial_series.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
     <h2 class="bloque-grupo" id="g-temporada">La temporada</h2>
     <!-- los últimos partidos y el último torneo por zona (14 de diciembre de 2026, sobre el cuarto PR de Deportes): lo de cada fin de
          semana, antes de la temporada entera -->

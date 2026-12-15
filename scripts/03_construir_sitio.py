@@ -228,7 +228,7 @@ FRECUENCIA = {
     "f-mundiales-instancia": "mundial", "f-mundiales-partidos": "mundial", "f-mundiales-goleadores": "mundial", "f-seleccion-rivales": "a_mano",
     "f-titulos-clubes": "torneo", "f-titulos-historia": "torneo", "f-titulos-decadas": "torneo",
     "f-temporada-tabla": "fecha", "f-temporada-puntos": "fecha", "f-temporada-goleadores": "fecha",
-    "f-temporada-partidos": "fecha", "f-temporada-zonas": "fecha",
+    "f-temporada-partidos": "fecha", "f-temporada-zonas": "fecha", "f-historial-clubes": "torneo", "f-historial-clasicos": "torneo",
     # Trabajo
     "f-empleo": "mes", "f-salarios": "trimestre", "f-rotacion": "trimestre", "f-exportaciones": "semestre",
     # Sector externo
@@ -447,6 +447,35 @@ base = base.replace("<!--BANDERAS-->",
     '<h2>Las banderas</h2><p>Las banderas de las provincias y la nacional vienen de Wikimedia Commons, el archivo de imágenes libres de Wikipedia, '
     'y se muestran en miniatura, todas con el mismo tamaño y el mismo recorte.</p>'
     f'<details class="glosario creditos"><summary>Autores y licencias</summary><ul>{creditos}</ul></details>')
+
+# Escudos de los clubes de Deportes (quinto PR de Deportes, 14 de diciembre de 2026, decisión del autor: "los escudos lindos como fueron en
+# rutas comerciales"): los bajó y achicó una vez scripts/escudos.py de Wikimedia Commons (datos/manual/escudos/). Van a sitio/datos/escudos/,
+# su autor y licencia a Sobre nosotros, y la lista de los clubes que tienen uno, a la parte de Deportes (ESCUDOS, abajo): un club sin escudo
+# libre lleva sus iniciales en un círculo gris (decisión del autor del 14 de diciembre de 2026), nunca un pedido a un archivo que no existe
+import futbol_historial_sitio  # noqa: E402
+DIR_ESCUDOS = RAIZ / "datos" / "manual" / "escudos"
+with open(DIR_ESCUDOS / "fuentes.csv", encoding="utf-8") as f:
+    ESCUDOS_F = sorted(csv.DictReader(f), key=lambda x: x["club"])
+ESCUDOS = {x["club"]: futbol_historial_sitio.archivo_de(x["club"]) for x in ESCUDOS_F}
+(SITIO / "datos" / "escudos").mkdir(exist_ok=True)
+for _f in (SITIO / "datos" / "escudos").glob("*.png"):
+    if _f.stem not in ESCUDOS.values():
+        _f.unlink()
+for _club, _arch in ESCUDOS.items():
+    shutil.copy(DIR_ESCUDOS / f"{_arch}.png", SITIO / "datos" / "escudos" / f"{_arch}.png")
+# Los clubes de las fichas de Deportes sin escudo libre en Wikimedia Commons (scripts/escudos.py dice por qué): llevan sus iniciales. Un club
+# de esas fichas que no tiene escudo ni está acá frena el armado (abajo, después del historial), salvo en la actualización automática
+SIN_ESCUDO = {"Aldosivi": "no tiene un escudo libre en Wikimedia Commons", "Liberal Argentino": "no tiene un escudo libre en Wikimedia Commons",
+              "Argentino de Banfield": "la imagen de su artículo es una foto del equipo", "Alumni": "su escudo está desteñido y casi no se ve"}
+assert not set(SIN_ESCUDO) & set(ESCUDOS), f"clubes con escudo en SIN_ESCUDO: {set(SIN_ESCUDO) & set(ESCUDOS)}"
+_cred_esc = "".join(
+    f'<li>{e(x["club"])}: <a href="{e(x["pagina"])}" target="_blank" rel="noopener">{e(x["autor"] or "autor sin datos")}</a>, {e(x["licencia"])}</li>'
+    for x in ESCUDOS_F)
+assert "<!--ESCUDOS-->" in base
+base = base.replace("<!--ESCUDOS-->",
+    '<h2>Los escudos</h2><p>Los escudos de los clubes de Deportes vienen de Wikimedia Commons y se muestran en miniatura, solo para '
+    'reconocer a cada club. Son marcas de cada club y no tienen la licencia de Datina. Los clubes sin un escudo libre llevan sus iniciales.</p>'
+    f'<details class="glosario creditos"><summary>Autores y licencias</summary><ul>{_cred_esc}</ul></details>')
 
 # Historia de cada jurisdicción en Tu provincia (11 de octubre de 2026, pedido del autor: "cuando entro a una provincia pongas año de
 # fundación, antecedente, a las que corresponda si formó parte de las guerras civiles y la formación del estado nacional argentino, un
@@ -965,6 +994,12 @@ TABLAS_SIN_LICENCIA_DATINA = {
            "que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1")
        for t in ("futbol_temporada_tabla", "futbol_temporada_evolucion", "futbol_temporada_goleadores", "futbol_temporada_partidos",
                  "futbol_temporada_zonas")},
+    # el historial entre clubes (14 de diciembre de 2026): los partidos de Primera transcriptos de las temporadas de la RSSSF, que se pueden
+    # copiar citando a sus autores pero se reservan los demás derechos. Fuera de la API, los Dataset y llms.txt, como los títulos
+    **{t: ("Partidos de Primera División transcriptos de las temporadas de la Argentina de la RSSSF (Rec.Sport.Soccer Statistics Foundation), "
+           "que se pueden copiar citando a sus autores. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+           "https://www.rsssf.org/tablesa/argchamp.html")
+       for t in ("futbol_historial_partidos", "futbol_historial_series")},
     "mortalidad_historica": ("Cifras publicadas por C. Grushka (2014, Revista Latinoamericana de Población) y por M. Accinelli y M. Müller "
                              "(Notas de Población, CELADE), citadas como extracto con su obra y su página", "https://www.redalyc.org/pdf/3238/323835583005.pdf"),
 }
@@ -1078,6 +1113,47 @@ if _sin_relieve:
 (SITIO / "mudanzas.js").write_text(achicar_js.achicar(JS_MUDANZAS), encoding="utf-8", newline="\n")
 import mudanzas_sitio  # noqa: E402
 print(mudanzas_sitio.armar_json(SITIO / "datos"))
+# el historial entre clubes de Deportes (14 de diciembre de 2026): el índice y un archivo por club (scripts/futbol_historial_sitio.py), desde
+# la tabla de los partidos que publica 02. La página los pide con la huella de todos (data-v del tablero)
+print(futbol_historial_sitio.armar_json(SITIO / "datos", SITIO / "datos" / "futbol_historial_partidos.csv"))
+HC_V = hashlib.sha1(b"".join(_f.read_bytes() for _f in sorted((SITIO / "datos" / "historial").glob("*.json")))).hexdigest()[:10]
+assert base.count('id="hc-tablero"') == 1
+base = base.replace('id="hc-tablero"', f'id="hc-tablero" data-v="{HC_V}"')
+_hc_i = json.loads((SITIO / "datos" / "historial" / "indice.json").read_text(encoding="utf-8"))
+_hc_n = [c["nombre"] for c in _hc_i["clubes"]]
+# los dos selectores con todos los clubes, en orden alfabético sin mirar tildes: así la página los tiene antes de bajar el índice y una
+# dirección con dos clubes (?vista=hc-a:...,hc-b:...) los encuentra
+_hc_orden = sorted(_hc_i["clubes"], key=lambda c: unicodedata.normalize("NFKD", c["nombre"]).encode("ascii", "ignore").decode().lower())
+for _lado, _def in (("a", "boca-juniors"), ("b", "river-plate")):
+    _viejo = f'<select id="hc-{_lado}" aria-label="{"Un club" if _lado == "a" else "El otro club"}"><option value="{_def}">'
+    assert base.count(_viejo) == 1, _viejo
+    _fin = base.index("</select>", base.index(_viejo))
+    base = base[:base.index(_viejo)] + _viejo.split("<option")[0] + "".join(
+        f'<option value="{c["archivo"]}"{" selected" if c["archivo"] == _def else ""}>{e(c["nombre"])}</option>' for c in _hc_orden) + base[_fin:]
+    # el escudo y los años en Primera de los dos clubes que se abren, como los escribe la página al elegir otro (escudo() y hcCabecera()
+    # de scripts/partes/deportes.js)
+    _c = next(c for c in _hc_i["clubes"] if c["archivo"] == _def)
+    _esc = (f'<img class="esc" src="datos/escudos/{ESCUDOS[_c["nombre"]]}.png" style="--lado:44px" width="44" height="44" alt="" decoding="async">'
+            if _c["nombre"] in ESCUDOS else "")
+    _anios = f'en {_c["desde"]}' if _c["desde"] == _c["hasta"] else f'de {_c["desde"]} a {_c["hasta"]}'
+    for _viejo, _nuevo in ((f'<span class="hc-esc" id="hc-esc-{_lado}"></span>', f'<span class="hc-esc" id="hc-esc-{_lado}">{_esc}</span>'),
+                           (f'<small id="hc-desde-{_lado}"></small>', f'<small id="hc-desde-{_lado}">En Primera {_anios}</small>')):
+        assert base.count(_viejo) == 1, _viejo
+        base = base.replace(_viejo, _nuevo)
+_fdat = json.loads(FICHAS_JSON.read_text(encoding="utf-8"))["datos"]
+# los clubes que se dibujan con su escudo: los de la temporada, los del gráfico de títulos (tres o más, TITULOS_MIN de
+# scripts/partes/deportes.js: los demás campeones están solo en la tabla) y los de las dos listas del historial
+_con_esc = ({x["club"] for t in ("futbol_temporada_tabla", "futbol_temporada_zonas", "futbol_temporada_evolucion") for x in _fdat[t]}
+            | {x["club"] for x in _fdat["futbol_titulos_clubes"] if int(x["total"]) >= 3}
+            | {x[k] for x in _fdat["futbol_temporada_partidos"] for k in ("local", "visitante")}
+            | {_hc_n[s[k]] for s in _hc_i["clasicos"] + _hc_i["series"] for k in ("a", "b")})
+import os  # noqa: E402
+_sin_esc = sorted(_con_esc - set(ESCUDOS) - set(SIN_ESCUDO))
+if _sin_esc:
+    _msg = f"Clubes de Deportes sin escudo ni motivo en SIN_ESCUDO: {_sin_esc}. Sumar su escudo con scripts/escudos.py o su motivo en SIN_ESCUDO"
+    if not os.environ.get("DATINA_INGLES_TOLERANTE"):
+        sys.exit(_msg)
+    print("AVISO: " + _msg)
 # Salud democrática: la prueba de las tablas de datos/manual/ que la alimentan (si falla, el sitio no se arma), el código y sus datos
 import subprocess  # noqa: E402
 _pd = subprocess.run([sys.executable, str(RAIZ / "scripts" / "prueba_democracia.py")], capture_output=True, text=True, encoding="utf-8")
@@ -1121,7 +1197,11 @@ PARTE_EN = {"corte": ["laboratorio", "corte-suprema"], "articulos": [_i for _i, 
 PARTES_V = {}
 (SITIO / "partes").mkdir(exist_ok=True)
 for _f in sorted((RAIZ / "scripts" / "partes").glob("*.js")):
-    _t = achicar_js.achicar(_f.read_text(encoding="utf-8"))
+    _src = _f.read_text(encoding="utf-8")
+    if _f.stem == "deportes":   # los clubes con escudo (arriba, ESCUDOS)
+        assert "/*ESCUDOS*/{}" in _src
+        _src = _src.replace("/*ESCUDOS*/{}", json.dumps(ESCUDOS, ensure_ascii=False))
+    _t = achicar_js.achicar(_src)
     (SITIO / "partes" / _f.name).write_text(_t, encoding="utf-8", newline="\n")
     PARTES_V[_f.stem] = huella(_t)
 for _f in (SITIO / "partes").glob("*.js"):

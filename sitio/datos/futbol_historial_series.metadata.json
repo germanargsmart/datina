@@ -1,0 +1,85 @@
+{
+ "tabla": "futbol_historial_series.csv",
+ "titulo": "¿Qué tan parejos son los clásicos?",
+ "descripcion": "Partidos de Primera División ganados por cada club y empatados, en los clásicos y en las 15 series con más partidos, 1891 a 2026",
+ "seccion": "Deportes",
+ "ficha": "https://datina.com.ar/deportes#f-historial-clasicos",
+ "fuente": "RSSSF (Rec.Sport.Soccer Statistics Foundation), las temporadas de Primera División de la Argentina, partido por partido.",
+ "organismos": [
+  "RSSSF, Rec.Sport.Soccer Statistics Foundation: las temporadas de Primera División de la Argentina"
+ ],
+ "actualizacion": "Se actualiza después de cada torneo de Primera División.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 2026,
+ "anio_hasta": 2026,
+ "filas": 3104,
+ "columnas": [
+  {
+   "nombre": "club_a",
+   "tipo": "Texto",
+   "valores": "164 valores distintos"
+  },
+  {
+   "nombre": "club_b",
+   "tipo": "Texto",
+   "valores": "161 valores distintos"
+  },
+  {
+   "nombre": "partidos",
+   "tipo": "Número",
+   "valores": "1 a 227"
+  },
+  {
+   "nombre": "ganados_a",
+   "tipo": "Número",
+   "valores": "0 a 113"
+  },
+  {
+   "nombre": "empatados",
+   "tipo": "Número",
+   "valores": "0 a 79"
+  },
+  {
+   "nombre": "ganados_b",
+   "tipo": "Número",
+   "valores": "0 a 101"
+  },
+  {
+   "nombre": "goles_a",
+   "tipo": "Número",
+   "valores": "0 a 345"
+  },
+  {
+   "nombre": "goles_b",
+   "tipo": "Número",
+   "valores": "0 a 363"
+  },
+  {
+   "nombre": "desde",
+   "tipo": "Número",
+   "valores": "1.891 a 2.026"
+  },
+  {
+   "nombre": "hasta",
+   "tipo": "Número",
+   "valores": "1.891 a 2.026"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/futbol_partidos_historia.csv",
+   "nombre": "Partidos de Primera División desde 1891, transcriptos de las páginas de cada temporada de la RSSSF",
+   "organismo": "RSSSF",
+   "armado": "2026-12-14",
+   "url": "https://www.rsssf.org/tablesa/argchamp.html"
+  }
+ ],
+ "licencia": "Partidos de Primera División transcriptos de las temporadas de la Argentina de la RSSSF (Rec.Sport.Soccer Statistics Foundation), que se pueden copiar citando a sus autores. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Qué tan parejos son los clásicos? Con datos de RSSSF (Rec.Sport.Soccer Statistics Foundation), las temporadas de Primera División de la Argentina, partido por partido. https://datina.com.ar/deportes#f-historial-clasicos. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.rsssf.org/tablesa/argchamp.html",
+ "datos_actualizados": "05/12/2026"
+}

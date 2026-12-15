@@ -1,0 +1,3105 @@
+club_a,club_b,partidos,ganados_a,empatados,ganados_b,goles_a,goles_b,desde,hasta
+Boca Juniors,River Plate,227,83,70,74,304,285,1913,2026
+Independiente,Racing Club,224,86,73,65,336,284,1915,2026
+River Plate,San Lorenzo,217,84,75,58,345,272,1915,2026
+Boca Juniors,Estudiantes de La Plata,211,113,50,48,344,216,1915,2026
+Racing Club,River Plate,211,56,54,101,285,363,1911,2026
+Boca Juniors,San Lorenzo,208,77,53,78,297,285,1915,2026
+Boca Juniors,Independiente,206,76,64,66,293,277,1915,2026
+River Plate,Vélez Sarsfield,205,99,54,52,341,228,1919,2026
+Independiente,River Plate,202,59,57,86,236,303,1915,2026
+Independiente,San Lorenzo,202,76,58,68,289,256,1915,2026
+Estudiantes de La Plata,Racing Club,201,73,53,75,275,281,1912,2026
+Independiente,Vélez Sarsfield,201,69,65,67,265,255,1919,2026
+Racing Club,San Lorenzo,198,77,52,69,304,277,1915,2025
+Estudiantes de La Plata,Independiente,197,61,58,78,255,296,1912,2026
+Estudiantes de La Plata,San Lorenzo,194,56,58,80,237,304,1915,2026
+Racing Club,Vélez Sarsfield,193,75,64,54,295,240,1919,2024
+Boca Juniors,Racing Club,192,84,49,59,287,234,1913,2026
+San Lorenzo,Vélez Sarsfield,192,81,62,49,290,213,1919,2026
+Gimnasia y Esgrima La Plata,River Plate,189,43,45,101,196,344,1916,2026
+Estudiantes de La Plata,River Plate,186,43,43,100,204,336,1915,2025
+Boca Juniors,Vélez Sarsfield,185,93,46,46,319,217,1927,2026
+Estudiantes de La Plata,Gimnasia y Esgrima La Plata,184,68,68,48,269,214,1916,2026
+Huracán,San Lorenzo,184,47,54,83,221,314,1915,2026
+Newell's Old Boys,Rosario Central,184,44,79,61,183,218,1939,2026
+Boca Juniors,Huracán,183,94,53,36,322,199,1914,2026
+Estudiantes de La Plata,Vélez Sarsfield,181,61,52,68,243,259,1924,2026
+Gimnasia y Esgrima La Plata,San Lorenzo,178,45,46,87,199,313,1916,2025
+Gimnasia y Esgrima La Plata,Independiente,177,62,46,69,227,270,1916,2025
+Huracán,River Plate,176,38,52,86,196,307,1914,2026
+Gimnasia y Esgrima La Plata,Vélez Sarsfield,175,58,40,77,239,282,1919,2026
+Gimnasia y Esgrima La Plata,Racing Club,170,44,58,68,209,264,1916,2026
+Boca Juniors,Newell's Old Boys,169,76,49,44,264,192,1939,2026
+Estudiantes de La Plata,Huracán,169,71,47,51,278,239,1915,2025
+Huracán,Independiente,169,50,36,83,215,289,1915,2025
+Independiente,Rosario Central,166,63,49,54,253,236,1939,2026
+River Plate,Rosario Central,165,84,47,34,298,191,1939,2026
+Huracán,Racing Club,164,38,48,78,184,253,1914,2026
+Newell's Old Boys,San Lorenzo,164,49,53,62,203,234,1939,2026
+Boca Juniors,Rosario Central,163,72,41,50,247,206,1939,2026
+Huracán,Vélez Sarsfield,163,56,45,62,222,220,1927,2025
+Newell's Old Boys,Racing Club,162,50,51,61,199,216,1939,2025
+Newell's Old Boys,River Plate,162,42,41,79,189,255,1939,2024
+Rosario Central,Vélez Sarsfield,161,50,52,59,216,235,1939,2025
+Boca Juniors,Gimnasia y Esgrima La Plata,160,87,37,36,300,173,1916,2026
+Estudiantes de La Plata,Newell's Old Boys,157,58,44,55,229,220,1939,2026
+Ferro Carril Oeste,Independiente,157,35,38,84,153,273,1915,2000
+Rosario Central,San Lorenzo,157,45,52,60,192,244,1939,2025
+Estudiantes de La Plata,Rosario Central,156,55,48,53,213,219,1939,2025
+Newell's Old Boys,Vélez Sarsfield,154,43,43,68,178,212,1939,2026
+Independiente,Newell's Old Boys,152,62,42,48,224,181,1939,2026
+Ferro Carril Oeste,Vélez Sarsfield,151,48,44,59,191,237,1920,2000
+Racing Club,Rosario Central,151,60,40,51,240,236,1939,2026
+Argentinos Juniors,Boca Juniors,150,34,44,72,176,263,1922,2025
+Argentinos Juniors,Vélez Sarsfield,150,39,42,69,167,236,1927,2025
+Ferro Carril Oeste,San Lorenzo,150,31,44,75,165,273,1915,2000
+Lanús,San Lorenzo,150,48,38,64,221,287,1920,2026
+Gimnasia y Esgrima La Plata,Huracán,148,55,42,51,220,236,1916,2026
+Platense,River Plate,148,21,33,94,148,293,1913,2025
+Boca Juniors,Lanús,147,80,41,26,299,158,1920,2026
+Ferro Carril Oeste,River Plate,146,26,34,86,121,279,1913,2000
+Lanús,Racing Club,146,39,34,73,185,282,1920,2024
+Argentinos Juniors,Independiente,145,37,47,61,171,236,1927,2026
+Argentinos Juniors,River Plate,145,31,38,76,169,272,1927,2026
+Independiente,Lanús,145,64,45,36,266,183,1920,2026
+Lanús,Vélez Sarsfield,145,34,44,67,166,242,1920,2026
+Argentinos Juniors,Racing Club,142,32,43,67,153,235,1927,2026
+Estudiantes de La Plata,Lanús,142,58,45,39,232,176,1920,2026
+Argentinos Juniors,San Lorenzo,141,34,38,69,161,245,1927,2025
+Ferro Carril Oeste,Racing Club,141,26,46,69,144,267,1913,2000
+Lanús,River Plate,141,27,33,81,146,275,1920,2026
+Platense,Racing Club,141,35,37,69,143,239,1913,2025
+Gimnasia y Esgrima La Plata,Rosario Central,140,41,39,60,188,229,1939,2026
+Platense,San Lorenzo,140,32,42,66,164,243,1915,2026
+Boca Juniors,Ferro Carril Oeste,139,69,46,24,242,135,1913,2000
+Gimnasia y Esgrima La Plata,Newell's Old Boys,138,50,36,52,185,211,1939,2026
+Argentinos Juniors,Estudiantes de La Plata,137,48,39,50,188,204,1922,2025
+Argentinos Juniors,Huracán,136,35,45,56,158,208,1922,2026
+Huracán,Rosario Central,136,54,36,46,202,188,1939,2026
+Estudiantes de La Plata,Ferro Carril Oeste,135,54,43,38,214,165,1915,2000
+Argentinos Juniors,Gimnasia y Esgrima La Plata,134,41,45,48,189,205,1927,2026
+Gimnasia y Esgrima La Plata,Lanús,133,51,35,47,195,194,1920,2025
+Huracán,Newell's Old Boys,133,50,36,47,197,204,1939,2025
+Independiente,Platense,132,63,37,32,252,173,1915,2026
+Boca Juniors,Platense,130,57,45,28,229,139,1913,2026
+Platense,Vélez Sarsfield,128,32,36,60,151,219,1919,2026
+Argentinos Juniors,Newell's Old Boys,127,37,41,49,138,170,1956,2025
+Ferro Carril Oeste,Gimnasia y Esgrima La Plata,126,34,42,50,178,219,1916,2000
+Huracán,Lanús,126,60,23,43,227,179,1920,2024
+Estudiantes de La Plata,Platense,125,59,31,35,228,160,1915,2026
+Ferro Carril Oeste,Platense,122,39,38,45,155,181,1913,1999
+Banfield,Racing Club,121,34,31,56,128,195,1913,2026
+Ferro Carril Oeste,Huracán,120,26,32,62,153,233,1914,1999
+Huracán,Platense,120,53,28,39,204,173,1914,2025
+Lanús,Newell's Old Boys,120,46,32,42,167,170,1939,2026
+Banfield,Independiente,119,34,32,53,135,169,1915,2025
+Banfield,River Plate,119,21,27,71,133,238,1913,2026
+Gimnasia y Esgrima La Plata,Platense,119,47,34,38,188,175,1916,2025
+Chacarita Juniors,San Lorenzo,117,24,26,67,138,239,1927,2018
+Boca Juniors,Chacarita Juniors,116,74,26,16,254,121,1926,2018
+Chacarita Juniors,Independiente,116,27,28,61,137,215,1927,2018
+Banfield,Gimnasia y Esgrima La Plata,115,44,32,39,149,139,1916,2026
+Atlanta,Independiente,114,26,18,70,130,252,1912,1984
+Banfield,San Lorenzo,113,32,33,48,141,173,1915,2024
+Banfield,Boca Juniors,112,21,24,67,90,200,1913,2025
+Banfield,Estudiantes de La Plata,112,38,30,44,139,174,1915,2025
+Argentinos Juniors,Rosario Central,111,36,31,44,144,149,1956,2026
+Chacarita Juniors,River Plate,109,18,27,64,106,222,1927,2018
+Ferro Carril Oeste,Newell's Old Boys,109,25,46,38,128,160,1939,2000
+Atlanta,Estudiantes de La Plata,108,31,26,51,148,210,1912,1984
+Lanús,Rosario Central,108,38,32,38,159,162,1939,2025
+Banfield,Lanús,107,42,33,32,133,116,1920,2026
+Chacarita Juniors,Estudiantes de La Plata,107,29,32,46,153,188,1927,2018
+Chacarita Juniors,Racing Club,106,24,27,55,115,207,1927,2018
+Atlanta,San Lorenzo,105,18,28,59,132,226,1915,1984
+Chacarita Juniors,Vélez Sarsfield,105,29,30,46,140,176,1927,2018
+Atlanta,Racing Club,104,20,31,53,127,223,1915,1978
+Chacarita Juniors,Huracán,104,38,29,37,154,166,1925,2018
+Banfield,Rosario Central,103,28,37,38,134,145,1940,2026
+Banfield,Vélez Sarsfield,103,24,32,47,117,155,1921,2024
+Atlanta,River Plate,102,16,21,65,101,233,1915,1984
+Chacarita Juniors,Gimnasia y Esgrima La Plata,102,40,21,41,163,154,1927,2018
+Newell's Old Boys,Platense,102,43,39,20,159,107,1939,2026
+Ferro Carril Oeste,Rosario Central,101,38,25,38,129,152,1939,2000
+Banfield,Newell's Old Boys,100,29,34,37,115,129,1940,2026
+Argentinos Juniors,Ferro Carril Oeste,98,31,34,33,117,122,1927,2000
+Atlanta,Chacarita Juniors,98,30,25,43,119,156,1927,1984
+Banfield,Huracán,98,24,31,43,118,159,1914,2026
+Atlanta,Gimnasia y Esgrima La Plata,97,38,24,35,177,160,1916,1979
+Lanús,Platense,97,34,28,35,151,154,1920,2026
+Atlanta,Boca Juniors,96,14,27,55,105,224,1915,1984
+Atlanta,Vélez Sarsfield,96,21,29,46,110,163,1919,1984
+Racing Club,Tigre,95,48,20,27,204,127,1915,2026
+Atlanta,Ferro Carril Oeste,94,33,27,34,142,146,1915,1984
+Atlanta,Huracán,94,27,17,50,127,189,1915,1984
+Ferro Carril Oeste,Lanús,94,30,31,33,138,146,1920,2000
+Argentinos Juniors,Lanús,93,25,29,39,105,135,1927,2026
+Quilmes,River Plate,92,15,21,56,99,197,1909,2017
+Argentinos Juniors,Platense,91,24,36,31,97,110,1927,2026
+Platense,Rosario Central,90,29,28,33,119,123,1939,2025
+Chacarita Juniors,Ferro Carril Oeste,88,31,27,30,145,150,1927,2000
+Independiente,Tigre,88,55,23,10,208,91,1913,2024
+River Plate,Tigre,88,56,17,15,200,94,1915,2026
+San Lorenzo,Tigre,88,50,17,21,182,111,1915,2025
+Chacarita Juniors,Newell's Old Boys,87,21,24,42,93,141,1939,2018
+Tigre,Vélez Sarsfield,87,23,19,45,115,162,1919,2026
+Colón,San Lorenzo,86,26,27,33,90,121,1966,2023
+Chacarita Juniors,Rosario Central,85,35,18,32,125,135,1939,2018
+Estudiantes de La Plata,Tigre,83,44,16,23,184,114,1913,2025
+Boca Juniors,Colón,82,47,17,18,133,69,1966,2023
+Boca Juniors,Tigre,82,54,13,15,190,87,1915,2025
+Colón,Estudiantes de La Plata,82,36,27,19,118,100,1966,2023
+Colón,Newell's Old Boys,82,27,32,23,108,117,1966,2023
+Colón,Independiente,81,24,20,37,96,136,1966,2023
+Colón,Racing Club,81,23,30,28,109,115,1966,2023
+Gimnasia y Esgrima La Plata,Tigre,81,38,17,26,143,112,1916,2026
+Chacarita Juniors,Platense,79,25,24,30,118,134,1925,1986
+Lanús,Tigre,79,36,21,22,143,103,1920,2025
+Quilmes,Racing Club,79,15,17,47,76,159,1911,2017
+Atlanta,Lanús,78,30,16,32,132,140,1920,1977
+Atlanta,Platense,78,19,29,30,98,121,1915,1984
+Chacarita Juniors,Lanús,78,29,24,25,111,102,1927,2018
+Argentinos Juniors,Chacarita Juniors,77,28,17,32,102,105,1925,2018
+Banfield,Platense,77,24,25,28,99,109,1913,2024
+Colón,River Plate,77,17,22,38,96,135,1966,2023
+Colón,Vélez Sarsfield,77,19,24,34,93,127,1966,2023
+Huracán,Tigre,77,42,15,20,144,93,1915,2026
+Argentinos Juniors,Colón,75,31,15,29,107,102,1966,2023
+Colón,Rosario Central,75,27,27,21,76,78,1966,2023
+Estudiantes de La Plata,Quilmes,75,38,19,18,110,70,1912,2017
+Newell's Old Boys,Unión de Santa Fe,75,29,24,22,94,78,1967,2026
+Newell's Old Boys,Talleres de Córdoba,74,30,25,19,115,94,1970,2026
+Argentinos Juniors,Unión de Santa Fe,73,25,19,29,99,100,1967,2025
+Atlanta,Rosario Central,73,28,17,28,97,100,1939,1984
+Banfield,Ferro Carril Oeste,73,24,30,19,108,96,1913,1997
+Independiente,Unión de Santa Fe,73,30,31,12,107,81,1967,2026
+Quilmes,Vélez Sarsfield,73,21,11,41,75,122,1920,2017
+Argentinos Juniors,Banfield,72,32,19,21,103,90,1927,2026
+Boca Juniors,Unión de Santa Fe,72,37,19,16,111,68,1969,2026
+Independiente,Quilmes,72,41,20,11,140,65,1915,2017
+River Plate,Unión de Santa Fe,72,31,25,16,109,78,1967,2024
+Estudiantes de La Plata,Unión de Santa Fe,71,35,22,14,107,73,1969,2026
+Atlanta,Banfield,70,30,13,27,111,113,1915,1978
+Colón,Gimnasia y Esgrima La Plata,70,16,24,30,78,106,1966,2023
+Quilmes,San Lorenzo,70,17,18,35,64,114,1915,2017
+Unión de Santa Fe,Vélez Sarsfield,70,17,23,30,56,92,1969,2026
+Racing Club,Unión de Santa Fe,69,25,25,19,90,79,1969,2025
+San Lorenzo,Unión de Santa Fe,69,28,19,22,90,91,1967,2026
+Gimnasia y Esgrima La Plata,Quilmes,68,31,19,18,106,77,1916,2017
+Boca Juniors,Quilmes,67,41,19,7,144,54,1913,2017
+Banfield,Chacarita Juniors,66,21,20,25,95,107,1927,2018
+Banfield,Colón,66,19,25,22,67,91,1966,2023
+Huracán,Unión de Santa Fe,66,28,19,19,84,76,1969,2025
+River Plate,Talleres de Córdoba,66,32,15,19,101,65,1969,2025
+Atlanta,Newell's Old Boys,65,19,21,25,69,95,1939,1984
+Platense,Tigre,65,26,21,18,108,93,1915,2024
+Argentinos Juniors,Atlanta,63,24,20,19,100,90,1927,1984
+Colón,Lanús,63,18,18,27,74,94,1966,2023
+Independiente,Talleres de Córdoba,63,29,17,17,97,75,1969,2026
+Boca Juniors,Talleres de Córdoba,62,26,21,15,84,65,1969,2026
+Colón,Huracán,62,25,17,20,91,86,1966,2023
+Colón,Unión de Santa Fe,61,13,31,17,55,62,1967,2023
+San Lorenzo,Talleres de Córdoba,61,32,18,11,107,65,1969,2026
+Rosario Central,Unión de Santa Fe,60,15,22,23,65,78,1967,2024
+Atlanta,Tigre,59,25,11,23,94,95,1913,1968
+Gimnasia y Esgrima La Plata,Unión de Santa Fe,59,20,16,23,73,85,1967,2025
+Newell's Old Boys,Tigre,59,32,16,11,122,72,1939,2025
+Talleres de Córdoba,Vélez Sarsfield,59,19,16,24,57,75,1969,2026
+Estudiantes de La Plata,Talleres de Córdoba,58,21,18,19,65,67,1969,2026
+Lanús,Quilmes,58,23,14,21,87,79,1920,2017
+Platense,Unión de Santa Fe,58,20,19,19,59,70,1967,2026
+Rosario Central,Talleres de Córdoba,58,17,20,21,76,84,1974,2026
+Argentinos Juniors,Quilmes,57,13,23,21,69,82,1927,2015
+Ferro Carril Oeste,Tigre,57,19,12,26,92,99,1915,1980
+Huracán,Quilmes,56,30,11,15,109,66,1914,2017
+Argentinos Juniors,Talleres de Córdoba,55,22,12,21,81,78,1974,2024
+Ferro Carril Oeste,Quilmes,55,25,13,17,73,58,1913,1992
+Platense,Quilmes,54,22,12,20,88,89,1913,1992
+Racing Club,Talleres de Córdoba,54,22,14,18,69,63,1969,2024
+Argentinos Juniors,Tigre,53,24,16,13,74,60,1927,2026
+Banfield,Tigre,53,21,10,22,87,84,1915,2026
+Huracán,Talleres de Córdoba,51,13,17,21,68,84,1969,2024
+Talleres de Córdoba,Unión de Santa Fe,50,19,19,12,80,61,1969,2026
+Gimnasia y Esgrima La Plata,Talleres de Córdoba,49,17,14,18,64,66,1970,2025
+Newell's Old Boys,Quilmes,49,25,14,10,76,51,1950,2017
+Rosario Central,Tigre,49,18,10,21,88,93,1939,2026
+Atlanta,Quilmes,46,20,5,21,76,74,1915,1978
+Chacarita Juniors,Tigre,46,23,11,12,94,63,1927,2018
+Argentinos Juniors,Belgrano de Córdoba,45,13,15,17,45,50,1971,2026
+Belgrano de Córdoba,Racing Club,45,8,19,18,38,59,1968,2026
+Ferro Carril Oeste,Talleres de Córdoba,45,13,21,11,52,46,1974,2000
+Belgrano de Córdoba,Rosario Central,44,7,17,20,31,62,1968,2026
+Ferro Carril Oeste,Unión de Santa Fe,44,19,13,12,71,53,1967,2000
+Platense,Talleres de Córdoba,44,17,12,15,56,58,1969,2026
+Quilmes,Tigre,44,19,8,17,64,57,1915,2017
+Belgrano de Córdoba,Newell's Old Boys,43,18,11,14,50,45,1971,2025
+Belgrano de Córdoba,Boca Juniors,42,13,8,21,47,68,1968,2025
+Lanús,Unión de Santa Fe,42,13,19,10,57,51,1969,2026
+Chacarita Juniors,Quilmes,41,16,10,15,79,67,1927,2004
+Banfield,Quilmes,40,19,8,13,63,47,1913,2017
+Belgrano de Córdoba,Independiente,40,7,13,20,33,56,1968,2024
+Belgrano de Córdoba,River Plate,40,7,7,26,33,84,1968,2026
+Belgrano de Córdoba,Estudiantes de La Plata,39,13,14,12,47,53,1968,2025
+Instituto,Talleres de Córdoba,39,13,12,14,54,52,1979,2026
+All Boys,Argentinos Juniors,38,4,14,20,32,51,1923,2014
+Belgrano de Córdoba,Vélez Sarsfield,38,15,7,16,46,51,1968,2026
+Colón,Ferro Carril Oeste,38,12,14,12,48,51,1966,2000
+Independiente,Instituto,38,20,10,8,67,42,1980,2026
+Instituto,River Plate,38,7,10,21,39,65,1973,2026
+Belgrano de Córdoba,San Lorenzo,37,4,15,18,27,46,1968,2024
+Chacarita Juniors,Colón,37,14,11,12,54,51,1966,2018
+Estudiantes de Buenos Aires,Quilmes,37,20,8,9,66,46,1904,1978
+Estudiantes de La Plata,Instituto,37,15,12,10,48,37,1973,2026
+Quilmes,Rosario Central,37,9,10,18,31,47,1950,2017
+Belgrano de Córdoba,Lanús,36,7,14,15,27,41,1968,2024
+Boca Juniors,Instituto,36,14,13,9,63,48,1979,2026
+Estudiantes de Buenos Aires,San Isidro,36,11,9,16,46,65,1906,1930
+Arsenal,Colón,35,15,9,11,37,32,2003,2023
+Arsenal,Racing Club,35,10,11,14,33,41,2003,2023
+Arsenal,Vélez Sarsfield,35,5,15,15,28,50,2003,2023
+Instituto,Vélez Sarsfield,35,13,9,13,40,35,1973,2026
+Arsenal,Boca Juniors,34,8,9,17,41,58,2003,2023
+Arsenal,Estudiantes de La Plata,34,8,10,16,27,47,2003,2023
+Arsenal,Independiente,34,12,9,13,39,44,2003,2023
+Arsenal,River Plate,34,6,12,16,31,56,2003,2023
+Arsenal,San Lorenzo,34,9,9,16,36,50,2003,2023
+Belgrano de Córdoba,Gimnasia y Esgrima La Plata,34,12,11,11,44,40,1971,2026
+Belgrano de Córdoba,Huracán,34,11,12,11,39,36,1968,2026
+Colón,Quilmes,34,12,13,9,47,38,1966,2017
+Colón,Talleres de Córdoba,34,12,6,16,42,47,1974,2023
+Instituto,San Lorenzo,34,9,12,13,38,46,1973,2026
+Lanús,Talleres de Córdoba,34,14,9,11,45,49,1969,2026
+Argentinos Juniors,Instituto,33,10,10,13,32,38,1981,2025
+Arsenal,Lanús,33,11,7,15,44,52,2003,2023
+Banfield,Unión de Santa Fe,33,8,8,17,31,44,1967,2025
+Arsenal,Newell's Old Boys,32,9,13,10,40,40,2003,2023
+Atlanta,Colón,32,5,11,16,43,52,1966,1979
+Deportivo Español,Ferro Carril Oeste,32,10,13,9,29,29,1967,1998
+Deportivo Español,Platense,32,8,13,11,35,37,1967,1998
+Deportivo Español,River Plate,32,5,6,21,26,61,1967,1998
+Estudiantes de Buenos Aires,River Plate,32,7,5,20,25,57,1909,1978
+Godoy Cruz,San Lorenzo,32,7,10,15,27,37,1974,2025
+Arsenal,Banfield,31,13,12,6,31,30,2003,2023
+Belgrano de Córdoba,Talleres de Córdoba,31,7,19,5,24,24,1974,2026
+Chacarita Juniors,Unión de Santa Fe,31,9,14,8,33,38,1967,2018
+Colón,Platense,31,11,7,13,41,43,1966,2023
+Instituto,Newell's Old Boys,31,9,8,14,34,54,1973,2026
+All Boys,Estudiantes de La Plata,30,7,6,17,30,51,1923,2014
+Arsenal,Gimnasia y Esgrima La Plata,30,11,12,7,29,22,2003,2023
+Arsenal,Rosario Central,30,11,6,13,37,49,2003,2023
+Banfield,Belgrano de Córdoba,30,5,8,17,27,49,1971,2026
+Belgrano Athletic,Quilmes,30,15,6,9,69,42,1900,1916
+Boca Juniors,Deportivo Español,30,11,13,6,47,32,1986,1998
+Boca Juniors,Godoy Cruz,30,18,8,4,56,34,2007,2024
+Deportivo Español,Newell's Old Boys,30,5,14,11,24,32,1967,1998
+Estudiantes de La Plata,Godoy Cruz,30,15,4,11,36,28,2007,2024
+Gimnasia y Esgrima de Jujuy,Rosario Central,30,9,9,12,35,42,1970,2009
+Godoy Cruz,Racing Club,30,9,5,16,32,49,1974,2024
+Godoy Cruz,Vélez Sarsfield,30,8,8,14,33,45,2007,2025
+Instituto,Platense,30,12,7,11,41,34,1980,2026
+Instituto,Rosario Central,30,2,16,12,26,50,1979,2025
+Quilmes,San Isidro,30,11,6,13,56,54,1907,1930
+Quilmes,Unión de Santa Fe,30,8,12,10,30,34,1968,2017
+Argentinos Juniors,Arsenal,29,11,9,9,38,35,2005,2023
+Belgrano de Córdoba,Unión de Santa Fe,29,14,12,3,41,22,1975,2026
+Deportivo Español,Gimnasia y Esgrima La Plata,29,9,10,10,28,27,1967,1998
+Godoy Cruz,Lanús,29,8,8,13,39,49,2007,2025
+River Plate,San Isidro,29,13,9,7,41,35,1909,1930
+Almagro,Atlanta,28,11,9,8,32,26,1913,1968
+Belgrano de Córdoba,Colón,28,8,8,12,23,31,1968,2023
+Colón,Tigre,28,10,7,11,43,38,1968,2023
+Deportivo Español,Independiente,28,6,10,12,18,36,1967,1998
+Deportivo Español,San Lorenzo,28,10,7,11,33,41,1967,1998
+Godoy Cruz,River Plate,28,9,5,14,28,50,2007,2025
+Racing Club,San Isidro,28,20,5,3,68,27,1911,1930
+Deportivo Español,Vélez Sarsfield,27,9,9,9,31,32,1986,1998
+Estudiantes de Buenos Aires,Racing Club,27,4,4,19,21,73,1911,1978
+Gimnasia y Esgrima de Jujuy,Independiente,27,6,8,13,33,48,1970,2009
+Godoy Cruz,Newell's Old Boys,27,7,14,6,31,30,2007,2024
+All Boys,Huracán,26,4,6,16,31,56,1923,2011
+All Boys,Racing Club,26,6,6,14,17,34,1973,2014
+All Boys,Vélez Sarsfield,26,7,11,8,21,27,1973,2014
+Almagro,Independiente,26,2,8,16,22,63,1913,2005
+Argentinos Juniors,Deportivo Español,26,7,6,13,31,31,1967,1998
+Banfield,Estudiantes de Buenos Aires,26,11,8,7,40,32,1913,1978
+Belgrano Athletic,Lomas Athletic,26,17,4,5,48,25,1896,1909
+Deportivo Español,Rosario Central,26,5,12,9,27,30,1967,1998
+Estudiantes de Buenos Aires,Estudiantil Porteño,26,10,6,10,43,44,1913,1934
+Gimnasia y Esgrima de Jujuy,Racing Club,26,6,6,14,23,36,1977,2009
+Gimnasia y Esgrima de Jujuy,Vélez Sarsfield,26,3,5,18,16,49,1970,2009
+Godoy Cruz,Independiente,26,9,11,6,36,33,2007,2025
+Instituto,Unión de Santa Fe,26,8,10,8,26,30,1981,2026
+All Boys,Boca Juniors,25,6,4,15,21,49,1923,2014
+All Boys,Colón,25,7,7,11,24,32,1973,2014
+Almagro,Tigre,25,7,8,10,32,38,1913,1968
+Alumni,Quilmes,25,23,0,2,82,13,1900,1912
+Arsenal,Godoy Cruz,25,9,4,12,32,32,2007,2023
+Banfield,Barracas Central,25,7,10,8,25,29,1921,2026
+Banfield,Godoy Cruz,25,7,9,9,27,31,2007,2024
+Boca Juniors,Gimnasia y Esgrima de Jujuy,25,17,4,4,53,22,1970,2009
+Colón,Godoy Cruz,25,12,4,9,32,31,2007,2023
+Deportivo Español,Estudiantes de La Plata,25,6,9,10,25,30,1985,1998
+Deportivo Español,Racing Club,25,9,8,8,27,25,1987,1998
+Gimnasia y Esgrima de Jujuy,River Plate,25,3,6,16,16,55,1975,2009
+Godoy Cruz,Rosario Central,25,9,6,10,25,29,2007,2025
+Almagro,Banfield,24,9,5,10,36,32,1915,2005
+Almagro,Gimnasia y Esgrima La Plata,24,5,9,10,20,30,1916,2005
+Almagro,Racing Club,24,4,5,15,17,50,1915,2005
+Alumni,Belgrano Athletic,24,14,4,6,53,25,1900,1911
+Atlético Tucumán,Gimnasia y Esgrima La Plata,24,13,2,9,31,22,1973,2026
+Estudiantes de La Plata,Olimpo,24,13,9,2,42,19,1984,2018
+Ferro Carril Oeste,Instituto,24,13,6,5,41,23,1981,2000
+Independiente,Racing de Córdoba,24,9,10,5,31,27,1978,1990
+Platense,Racing de Córdoba,24,8,9,7,26,30,1981,1990
+Racing de Córdoba,Vélez Sarsfield,24,4,8,12,23,40,1978,1990
+Tigre,Unión de Santa Fe,24,9,7,8,33,25,1967,2025
+Almagro,Estudiantes de La Plata,23,3,3,17,24,53,1913,2005
+Almagro,Estudiantil Porteño,23,5,5,13,31,41,1915,1934
+Almagro,River Plate,23,4,6,13,24,45,1915,2005
+Argentinos Juniors,Godoy Cruz,23,8,8,7,23,21,2007,2024
+Estudiantes de Buenos Aires,Gimnasia y Esgrima La Plata,23,4,6,13,15,42,1916,1978
+Estudiantes de Buenos Aires,Platense,23,6,4,13,17,39,1913,1978
+Estudiantes de La Plata,Gimnasia y Esgrima de Jujuy,23,12,6,5,35,20,1970,2009
+Gimnasia y Esgrima La Plata,Gimnasia y Esgrima de Jujuy,23,12,4,7,40,32,1973,2009
+Gimnasia y Esgrima La Plata,Godoy Cruz,23,11,4,8,33,28,2007,2025
+Godoy Cruz,Tigre,23,8,5,10,30,30,2009,2024
+Instituto,Racing Club,23,5,6,12,24,37,1973,2024
+All Boys,Independiente,22,4,9,9,24,32,1973,2013
+All Boys,Rosario Central,22,5,6,11,20,37,1973,2014
+Almagro,Estudiantes de Buenos Aires,22,8,7,7,31,30,1915,1934
+Almagro,Platense,22,7,5,10,26,36,1915,1968
+Almagro,San Lorenzo,22,4,5,13,20,34,1915,2005
+Alumni,Lomas Athletic,22,16,2,4,62,33,1893,1909
+Argentino de Quilmes,Porteño,22,7,5,10,32,43,1907,1928
+Argentinos Juniors,Racing de Córdoba,22,5,14,3,23,21,1978,1990
+Argentinos Juniors,Temperley,22,8,6,8,24,26,1923,2018
+Atlético Tucumán,Independiente,22,9,4,9,28,29,1973,2025
+Banfield,Talleres de Córdoba,22,9,7,6,25,20,1988,2024
+Boca Juniors,Olimpo,22,13,7,2,38,19,1986,2018
+Boca Juniors,Temperley,22,12,7,3,37,20,1923,2018
+Colón,Olimpo,22,15,2,5,39,19,1967,2018
+Defensores de Belgrano,Estudiantes de Buenos Aires,22,16,2,4,38,17,1915,1934
+Defensores de Belgrano,Estudiantil Porteño,22,7,6,9,23,32,1915,1934
+Estudiantes de Buenos Aires,San Lorenzo,22,4,4,14,15,41,1915,1978
+Estudiantes de La Plata,Racing de Córdoba,22,9,7,6,29,23,1980,1990
+Estudiantil Porteño,San Isidro,22,5,6,11,27,34,1913,1930
+Gimnasia y Esgrima La Plata,Instituto,22,7,8,7,21,22,1986,2025
+Gimnasia y Esgrima de Jujuy,Newell's Old Boys,22,5,6,11,22,27,1982,2009
+Newell's Old Boys,Olimpo,22,8,6,8,21,19,1984,2018
+Platense,San Isidro,22,13,3,6,43,18,1913,1930
+All Boys,Banfield,21,6,6,9,29,34,1932,2012
+All Boys,Newell's Old Boys,21,5,5,11,22,41,1973,2014
+All Boys,River Plate,21,5,3,13,17,44,1973,2014
+All Boys,San Lorenzo,21,2,6,13,16,43,1973,2014
+Almagro,Defensores de Belgrano,21,9,3,9,27,27,1915,1967
+Argentinos Juniors,Gimnasia y Esgrima de Jujuy,21,6,8,7,26,24,1973,2009
+Arsenal,Olimpo,21,11,6,4,26,13,2003,2018
+Arsenal,Tigre,21,12,4,5,29,18,2008,2023
+Atlanta,Estudiantes de Buenos Aires,21,12,3,6,38,25,1915,1978
+Atlético Tucumán,Boca Juniors,21,8,3,10,25,32,1973,2024
+Atlético Tucumán,Huracán,21,6,9,6,21,25,1973,2026
+Atlético Tucumán,River Plate,21,4,8,9,18,27,1975,2026
+Banfield,Estudiantil Porteño,21,11,2,8,36,33,1913,1934
+Banfield,Olimpo,21,10,5,6,44,23,1967,2018
+Barracas Central,Gimnasia y Esgrima La Plata,21,5,3,13,20,35,1920,2026
+Barracas Central,River Plate,21,4,4,13,14,41,1920,2026
+Boca Juniors,Nueva Chicago,21,13,6,2,42,16,1920,2015
+Defensores de Belgrano,Tigre,21,8,8,5,22,16,1915,1967
+Estudiantes de Buenos Aires,Independiente,21,2,6,13,18,56,1915,1978
+Estudiantes de La Plata,Nueva Chicago,21,12,5,4,29,14,1920,2015
+Gimnasia y Esgrima La Plata,Olimpo,21,10,7,4,29,19,1967,2018
+Gimnasia y Esgrima de Jujuy,San Lorenzo,21,5,4,12,27,41,1975,2009
+Newell's Old Boys,Temperley,21,4,9,8,21,27,1975,2018
+Olimpo,San Lorenzo,21,5,5,11,21,29,2003,2018
+Olimpo,Vélez Sarsfield,21,6,2,13,17,33,2003,2018
+River Plate,San Martín de Tucumán,21,16,4,1,43,19,1968,2019
+Almagro,Ferro Carril Oeste,20,10,3,7,24,18,1915,1968
+Argentino de Quilmes,Estudiantes de Buenos Aires,20,6,4,10,31,51,1907,1934
+Argentinos Juniors,Atlético Tucumán,20,8,6,6,29,28,1973,2026
+Arsenal,Huracán,20,7,7,6,20,18,2003,2023
+Atlanta,San Isidro,20,8,5,7,28,21,1915,1930
+Atlético Tucumán,Racing Club,20,8,3,9,28,38,1979,2026
+Atlético Tucumán,Rosario Central,20,2,10,8,19,31,1973,2026
+Barracas Central,Independiente,20,5,7,8,11,29,1920,2024
+Barracas Central,Racing Club,20,4,4,12,15,36,1920,2026
+Barracas Central,Tigre,20,8,6,6,28,27,1920,2026
+Barracas Central,Vélez Sarsfield,20,3,7,10,15,29,1920,2024
+Belgrano Athletic,Estudiantes de Buenos Aires,20,9,6,5,39,35,1904,1916
+Colón,Gimnasia y Esgrima de Jujuy,20,6,4,10,25,31,1977,2009
+Deportivo Español,Talleres de Córdoba,20,6,4,10,24,21,1986,1995
+Deportivo Español,Unión de Santa Fe,20,8,7,5,23,20,1967,1998
+Estudiantes de La Plata,Temperley,20,14,2,4,42,17,1923,2018
+Estudiantil Porteño,Ferro Carril Oeste,20,7,3,10,21,26,1913,1930
+Estudiantil Porteño,Platense,20,3,6,11,14,30,1913,1930
+Estudiantil Porteño,Racing Club,20,2,4,14,14,52,1913,1930
+Estudiantil Porteño,River Plate,20,0,7,13,15,38,1913,1930
+Gimnasia y Esgrima de Jujuy,Lanús,20,5,5,10,16,25,1995,2009
+Huracán,Nueva Chicago,20,8,4,8,26,23,1920,2015
+Lanús,Olimpo,20,7,7,6,27,21,2003,2018
+Newell's Old Boys,Racing de Córdoba,20,10,3,7,36,27,1981,1990
+Olimpo,Racing Club,20,5,6,9,21,27,2003,2018
+Racing de Córdoba,Rosario Central,20,10,4,6,27,22,1978,1990
+Racing de Córdoba,Talleres de Córdoba,20,6,8,6,25,24,1982,1990
+River Plate,Sarmiento de Junín,20,12,5,3,38,18,1981,2026
+San Isidro,Tigre,20,6,6,8,24,27,1915,1930
+San Lorenzo,San Martín de Tucumán,20,10,8,2,39,19,1968,2019
+San Lorenzo,Temperley,20,13,3,4,39,21,1975,2018
+San Martín de Tucumán,Vélez Sarsfield,20,5,5,10,21,31,1968,2019
+Temperley,Vélez Sarsfield,20,6,7,7,18,22,1975,2018
+Almagro,Lanús,19,6,7,6,25,26,1920,2005
+Atlanta,Talleres de Remedios de Escalada,19,8,2,9,31,44,1926,1938
+Atlético Tucumán,San Lorenzo,19,4,6,9,15,27,1975,2025
+Atlético Tucumán,Unión de Santa Fe,19,6,6,7,19,23,1978,2024
+Atlético Tucumán,Vélez Sarsfield,19,2,6,11,14,27,1974,2025
+Barracas Central,Defensores de Belgrano,19,6,8,5,20,19,1920,1934
+Barracas Central,Estudiantil Porteño,19,5,5,9,20,26,1920,1934
+Barracas Central,Sportivo Buenos Aires,19,9,5,5,22,20,1920,1934
+Belgrano de Córdoba,Tigre,19,5,8,6,16,17,2012,2026
+Boca Juniors,Defensa y Justicia,19,11,5,3,25,9,2015,2026
+Defensa y Justicia,Newell's Old Boys,19,12,2,5,21,13,2015,2026
+Defensa y Justicia,Unión de Santa Fe,19,8,6,5,22,19,2015,2026
+Defensores de Belgrano,Sportivo Buenos Aires,19,8,6,5,29,17,1920,1934
+Estudiantes de Buenos Aires,Ferro Carril Oeste,19,7,3,9,36,30,1913,1930
+Estudiantes de Buenos Aires,Tigre,19,3,4,12,14,33,1915,1930
+Estudiantes de La Plata,Talleres de Remedios de Escalada,19,10,3,6,46,28,1926,1938
+Estudiantil Porteño,Independiente,19,4,4,11,21,47,1915,1930
+Estudiantil Porteño,Quilmes,19,6,4,9,23,24,1913,1930
+Estudiantil Porteño,San Lorenzo,19,3,4,12,17,31,1915,1930
+Estudiantil Porteño,Sportivo Buenos Aires,19,8,3,8,33,30,1920,1934
+Ferro Carril Oeste,San Isidro,19,8,6,5,39,29,1913,1930
+Gimnasia y Esgrima La Plata,Talleres de Remedios de Escalada,19,12,4,3,44,24,1926,1938
+Independiente,Olimpo,19,12,5,2,34,14,2003,2018
+Independiente,Temperley,19,10,7,2,26,13,1975,2018
+Lanús,Talleres de Remedios de Escalada,19,8,3,8,36,31,1926,1938
+Olimpo,River Plate,19,4,4,11,20,29,2003,2018
+Platense,Talleres de Remedios de Escalada,19,14,1,4,38,16,1926,1938
+Racing Club,San Martín de Tucumán,19,10,4,5,36,15,1968,2019
+Racing Club,Talleres de Remedios de Escalada,19,13,4,2,47,17,1926,1938
+Racing de Córdoba,Unión de Santa Fe,19,7,7,5,20,19,1982,1990
+River Plate,Talleres de Remedios de Escalada,19,15,2,2,48,14,1926,1938
+Talleres de Remedios de Escalada,Tigre,19,8,5,6,33,26,1926,1938
+Almagro,Quilmes,18,9,2,7,29,21,1915,2005
+Almagro,Vélez Sarsfield,18,7,3,8,17,25,1920,2005
+Arsenal,Quilmes,18,7,3,8,20,25,2004,2017
+Atlanta,Defensores de Belgrano,18,6,4,8,14,20,1915,1967
+Atlanta,Estudiantil Porteño,18,9,5,4,28,17,1915,1930
+Atlético Tucumán,Talleres de Córdoba,18,5,4,9,23,30,1975,2025
+Banfield,Gimnasia y Esgrima de Jujuy,18,7,7,4,24,21,1970,2009
+Barracas Central,Estudiantes de Buenos Aires,18,10,2,6,29,23,1920,1934
+Barracas Central,Platense,18,5,6,7,19,21,1920,2026
+Belgrano de Córdoba,Godoy Cruz,18,5,5,8,16,20,2007,2024
+Chacarita Juniors,Talleres de Córdoba,18,4,8,6,25,24,1969,2018
+Defensa y Justicia,Estudiantes de La Plata,18,8,4,6,17,17,2015,2026
+Deportivo Español,Huracán,18,3,8,7,18,27,1986,1998
+Deportivo Mandiyú,San Lorenzo,18,5,8,5,22,25,1974,1995
+Estudiantes de Buenos Aires,Sportivo Buenos Aires,18,8,3,7,24,23,1920,1934
+Estudiantes de La Plata,Porteño,18,9,4,5,39,28,1912,1928
+Estudiantes de La Plata,San Martín de Tucumán,18,9,6,3,29,17,1968,2019
+Estudiantil Porteño,Gimnasia y Esgrima La Plata,18,3,3,12,20,38,1916,1930
+Estudiantil Porteño,Tigre,18,9,5,4,38,22,1915,1930
+Gimnasia y Esgrima La Plata,San Isidro,18,8,5,5,25,19,1916,1930
+Godoy Cruz,Huracán,18,6,7,5,24,22,2007,2024
+Huracán,Talleres de Remedios de Escalada,18,9,7,2,48,25,1927,1938
+Huracán,Temperley,18,12,3,3,32,18,1923,2018
+Independiente,San Isidro,18,8,3,7,35,27,1915,1930
+Independiente,Talleres de Remedios de Escalada,18,15,1,2,46,18,1926,1938
+Lomas Athletic,Quilmes,18,6,3,9,27,45,1900,1909
+River Plate,Temperley,18,12,4,2,45,17,1975,2018
+San Isidro,San Lorenzo,18,2,2,14,18,40,1915,1930
+San Lorenzo,Talleres de Remedios de Escalada,18,11,3,4,47,35,1926,1938
+Talleres de Remedios de Escalada,Vélez Sarsfield,18,2,3,13,20,41,1926,1938
+Temperley,Unión de Santa Fe,18,2,5,11,11,27,1975,2018
+All Boys,Atlanta,17,5,7,5,22,24,1973,1979
+All Boys,Ferro Carril Oeste,17,3,6,8,13,20,1973,1980
+Almagro,Barracas Central,17,9,2,6,22,15,1920,1934
+Almagro,San Isidro,17,8,4,5,27,24,1915,1930
+Almagro,Sportivo Buenos Aires,17,10,5,2,24,16,1920,1934
+Argentinos Juniors,Los Andes,17,6,7,4,24,23,1961,2001
+Banfield,Defensores de Belgrano,17,10,3,4,29,13,1915,1934
+Banfield,San Isidro,17,6,1,10,22,30,1913,1930
+Barracas Central,San Lorenzo,17,2,3,12,12,32,1920,2024
+Belgrano de Córdoba,Ferro Carril Oeste,17,6,5,6,24,21,1971,2000
+Boca Juniors,Talleres de Remedios de Escalada,17,12,4,1,49,21,1927,1938
+Central Córdoba de Santiago del Estero,Estudiantes de La Plata,17,2,6,9,17,35,1967,2026
+Chacarita Juniors,Talleres de Remedios de Escalada,17,4,6,7,27,30,1927,1938
+Defensa y Justicia,Lanús,17,6,6,5,21,19,2015,2026
+Defensores de Belgrano,Independiente,17,4,7,6,12,21,1915,1930
+Defensores de Belgrano,San Lorenzo,17,2,0,15,13,39,1915,1930
+Estudiantes de Buenos Aires,Porteño,17,6,3,8,35,32,1907,1928
+Ferro Carril Oeste,Talleres de Remedios de Escalada,17,8,2,7,33,31,1926,1938
+Gimnasia y Esgrima de Jujuy,Huracán,17,6,4,7,28,29,1973,2009
+Huracán,Instituto,17,5,4,8,17,22,1981,2026
+Nueva Chicago,River Plate,17,5,7,5,22,25,1982,2015
+Olimpo,Rosario Central,17,3,9,5,14,21,2003,2018
+Porteño,San Isidro,17,3,5,9,22,38,1907,1928
+Racing Club,Temperley,17,9,1,7,26,25,1975,2018
+Aldosivi,Racing Club,16,2,3,11,16,37,1974,2026
+All Boys,Unión de Santa Fe,16,4,6,6,17,20,1975,2013
+Almagro,Boca Juniors,16,3,2,11,15,31,1915,2005
+Argentino de Quilmes,Quilmes,16,7,3,6,28,28,1906,1930
+Argentinos Juniors,Nueva Chicago,16,4,5,7,18,18,1922,2015
+Arsenal,Unión de Santa Fe,16,7,5,4,20,13,2003,2023
+Atlético Tucumán,Banfield,16,4,9,3,14,15,2010,2026
+Atlético Tucumán,Estudiantes de La Plata,16,4,5,7,16,20,1975,2024
+Banfield,Nueva Chicago,16,11,2,3,30,13,1920,2015
+Banfield,Sportivo Buenos Aires,16,6,5,5,19,19,1921,1934
+Barracas Central,Lanús,16,3,5,8,19,29,1920,2024
+Belgrano Athletic,San Isidro,16,5,1,10,26,46,1907,1916
+Belgrano de Córdoba,Platense,16,2,10,4,13,14,1992,2024
+Boca Juniors,Racing de Córdoba,16,6,5,5,22,20,1982,1990
+Defensa y Justicia,Racing Club,16,3,9,4,25,27,2015,2025
+Defensores de Belgrano,Ferro Carril Oeste,16,5,4,7,16,14,1915,1930
+Defensores de Belgrano,Platense,16,2,8,6,11,16,1915,1930
+Defensores de Belgrano,Racing Club,16,2,2,12,6,35,1915,1930
+Defensores de Belgrano,River Plate,16,2,3,11,14,33,1915,1930
+Defensores de Belgrano,San Isidro,16,6,4,6,15,24,1915,1930
+Deportivo Mandiyú,Ferro Carril Oeste,16,3,7,6,7,15,1974,1995
+Deportivo Mandiyú,Newell's Old Boys,16,5,3,8,16,21,1989,1995
+Deportivo Mandiyú,Racing Club,16,4,5,7,16,23,1974,1995
+Deportivo Mandiyú,River Plate,16,1,6,9,18,33,1989,1995
+Deportivo Mandiyú,Vélez Sarsfield,16,3,8,5,13,15,1989,1995
+Estudiantes de Buenos Aires,Vélez Sarsfield,16,3,6,7,15,26,1919,1978
+Estudiantes de La Plata,Sarmiento de Junín,16,8,4,4,16,12,1981,2026
+Ferro Carril Oeste,Racing de Córdoba,16,7,5,4,30,17,1982,1990
+Gimnasia y Esgrima La Plata,Racing de Córdoba,16,8,6,2,29,13,1967,1990
+Huracán,Los Andes,16,6,3,7,21,22,1961,2001
+Instituto,Racing de Córdoba,16,5,4,7,19,26,1982,1990
+Newell's Old Boys,Sarmiento de Junín,16,4,8,4,16,15,1981,2024
+Quilmes,Talleres de Remedios de Escalada,16,7,6,3,25,15,1926,1937
+Racing Club,Racing de Córdoba,16,7,5,4,25,23,1980,1990
+Racing de Córdoba,River Plate,16,4,2,10,12,32,1982,1990
+Racing de Córdoba,San Lorenzo,16,3,6,7,13,19,1983,1990
+Rosario Central,Temperley,16,7,6,3,26,13,1975,2018
+Sarmiento de Junín,Unión de Santa Fe,16,6,2,8,16,20,1981,2026
+Aldosivi,Argentinos Juniors,15,6,2,7,20,25,1975,2026
+Aldosivi,Rosario Central,15,4,3,8,15,23,1976,2026
+Aldosivi,Unión de Santa Fe,15,3,4,8,15,24,1976,2026
+Almagro,Huracán,15,1,2,12,6,27,1915,2001
+Alumni,Estudiantes de Buenos Aires,15,7,4,4,40,21,1904,1912
+Argentino de Quilmes,Estudiantes de La Plata,15,4,5,6,20,24,1912,1939
+Argentino de Quilmes,San Isidro,15,4,4,7,16,24,1907,1930
+Argentino de Quilmes,Sportivo Barracas,15,3,4,8,16,28,1917,1934
+Argentinos Juniors,Talleres de Remedios de Escalada,15,5,5,5,24,29,1927,1937
+Atlanta,Unión de Santa Fe,15,8,2,5,20,15,1967,1984
+Atlético Tucumán,Newell's Old Boys,15,3,6,6,15,24,2010,2025
+Banfield,Defensa y Justicia,15,2,4,9,12,20,1986,2025
+Belgrano de Córdoba,Gimnasia y Esgrima de Jujuy,15,5,4,6,15,18,1973,2007
+Boca Juniors,Sportivo Barracas,15,10,3,2,23,11,1917,1930
+Central Córdoba de Santiago del Estero,Newell's Old Boys,15,3,1,11,14,30,1968,2026
+Chacarita Juniors,Temperley,15,6,2,7,20,23,1925,2018
+Defensa y Justicia,Independiente,15,4,5,6,10,12,2015,2026
+Defensa y Justicia,San Lorenzo,15,6,3,6,22,19,2015,2026
+Defensores de Belgrano,Gimnasia y Esgrima La Plata,15,5,2,8,13,21,1918,1930
+Defensores de Belgrano,Quilmes,15,7,3,5,18,16,1915,1930
+Defensores de Belgrano,Vélez Sarsfield,15,5,4,6,17,15,1919,1930
+Estudiantil Porteño,Vélez Sarsfield,15,5,3,7,22,21,1919,1930
+Ferro Carril Oeste,Gimnasia y Esgrima de Jujuy,15,7,6,2,27,16,1973,2000
+Ferro Carril Oeste,Temperley,15,6,6,3,20,15,1975,1987
+Gimnasia y Esgrima La Plata,Temperley,15,6,7,2,19,14,1975,2018
+Godoy Cruz,Unión de Santa Fe,15,4,5,6,14,17,2012,2024
+Huracán,Porteño,15,12,0,3,44,11,1915,1928
+Independiente,Nueva Chicago,15,8,7,0,23,11,1982,2015
+Newell's Old Boys,Nueva Chicago,15,5,5,5,21,21,1982,2015
+Olimpo,Quilmes,15,7,3,5,15,12,2004,2017
+Porteño,Quilmes,15,8,1,6,34,28,1907,1928
+Racing Club,Sarmiento de Junín,15,7,5,3,23,15,1981,2026
+Rosario Central,Sarmiento de Junín,15,9,4,2,25,15,1981,2026
+Sarmiento de Junín,Talleres de Córdoba,15,0,5,10,8,23,1981,2025
+Talleres de Córdoba,Temperley,15,3,7,5,15,21,1975,2018
+Aldosivi,Huracán,14,3,3,8,10,22,1976,2026
+All Boys,Gimnasia y Esgrima La Plata,14,5,1,8,19,25,1973,2014
+Almagro,Argentino de Quilmes,14,6,1,7,23,28,1913,1934
+Argentino de Quilmes,Independiente,14,3,2,9,14,34,1912,1939
+Argentinos Juniors,Deportivo Mandiyú,14,5,7,2,13,13,1989,1995
+Argentinos Juniors,Olimpo,14,5,5,4,12,12,2005,2018
+Arsenal,Belgrano de Córdoba,14,4,3,7,13,23,2007,2023
+Arsenal,Defensa y Justicia,14,5,4,5,10,10,2015,2023
+Atlético Tucumán,Lanús,14,3,4,7,13,21,2010,2025
+Banfield,Temperley,14,6,4,4,22,16,1975,2018
+Barracas Central,Ferro Carril Oeste,14,7,4,3,19,14,1920,1930
+Barracas Central,Quilmes,14,8,2,4,20,17,1920,1930
+Belgrano de Córdoba,Quilmes,14,5,6,3,16,10,1992,2017
+Boca Juniors,Central Córdoba de Santiago del Estero,14,9,3,2,35,12,1967,2026
+Boca Juniors,Deportivo Mandiyú,14,8,5,1,25,12,1989,1995
+Boca Juniors,Porteño,14,11,3,0,41,7,1915,1928
+Colegiales,El Porvenir,14,8,3,3,23,16,1921,1934
+Colegiales,Sportivo Barracas,14,8,2,4,16,20,1920,1934
+Defensa y Justicia,Gimnasia y Esgrima La Plata,14,8,3,3,21,14,2015,2024
+Deportivo Español,Deportivo Mandiyú,14,4,7,3,14,10,1989,1995
+Deportivo Español,Lanús,14,5,2,7,14,19,1991,1998
+Deportivo Mandiyú,Gimnasia y Esgrima La Plata,14,3,9,2,16,13,1989,1995
+Deportivo Mandiyú,Independiente,14,3,6,5,14,17,1989,1995
+Deportivo Mandiyú,Platense,14,3,7,4,16,18,1989,1995
+Deportivo Mandiyú,Rosario Central,14,5,4,5,20,22,1989,1995
+Estudiantes de Buenos Aires,Estudiantes de La Plata,14,3,0,11,19,34,1912,1978
+Ferro Carril Oeste,Sportivo Buenos Aires,14,5,3,6,16,18,1920,1930
+Godoy Cruz,San Martín de San Juan,14,6,5,3,14,11,2012,2025
+Independiente,San Martín de San Juan,14,5,5,4,19,12,1970,2025
+Independiente,San Martín de Tucumán,14,10,2,2,30,7,1968,2019
+Independiente,Sarmiento de Junín,14,6,8,0,23,11,1981,2025
+Independiente,Sportivo Buenos Aires,14,11,3,0,27,5,1920,1930
+Nueva Chicago,Sportivo Barracas,14,9,2,3,24,16,1920,1934
+Platense,Sarmiento de Junín,14,6,6,2,14,9,1981,2025
+Quilmes,Sportivo Buenos Aires,14,6,3,5,15,19,1920,1930
+Racing Club,Sportivo Buenos Aires,14,12,2,0,31,6,1920,1930
+San Isidro,Vélez Sarsfield,14,5,2,7,17,21,1919,1930
+San Lorenzo,Sarmiento de Junín,14,7,4,3,17,11,1981,2025
+San Lorenzo,Sportivo Buenos Aires,14,7,5,2,34,19,1920,1930
+San Martín de San Juan,Vélez Sarsfield,14,4,0,10,14,27,1970,2025
+Sarmiento de Junín,Vélez Sarsfield,14,2,5,7,8,18,1981,2025
+Sportivo Buenos Aires,Vélez Sarsfield,14,5,4,5,20,19,1920,1930
+Aldosivi,Banfield,13,5,2,6,15,20,2015,2026
+Aldosivi,Estudiantes de La Plata,13,3,2,8,12,18,2015,2025
+Aldosivi,San Lorenzo,13,4,2,7,10,22,1974,2022
+All Boys,Chacarita Juniors,13,3,5,5,16,20,1925,1979
+Argentino de Quilmes,Atlanta,13,5,3,5,30,27,1912,1939
+Argentino de Quilmes,Boca Juniors,13,1,1,11,5,43,1915,1939
+Argentino de Quilmes,Estudiantil Porteño,13,2,5,6,21,24,1915,1934
+Argentino de Quilmes,Huracán,13,0,1,12,8,40,1915,1939
+Argentino de Quilmes,River Plate,13,3,2,8,14,29,1909,1939
+Argentinos Juniors,Barracas Central,13,3,5,5,15,15,1927,2026
+Argentinos Juniors,Defensa y Justicia,13,4,2,7,15,19,2015,2025
+Atlanta,Barracas Central,13,8,1,4,17,11,1920,1930
+Atlanta,Sportivo Buenos Aires,13,7,3,3,30,12,1920,1930
+Atlético Tucumán,Central Córdoba de Santiago del Estero,13,4,4,5,9,9,2020,2026
+Atlético Tucumán,Colón,13,5,5,3,15,12,1979,2023
+Atlético Tucumán,San Martín de Tucumán,13,6,4,3,21,15,1973,2019
+Atlético Tucumán,Tigre,13,3,5,5,10,18,2010,2026
+Barracas Central,Estudiantes de La Plata,13,1,6,6,15,30,1924,2025
+Barracas Central,Huracán,13,4,4,5,10,19,1927,2026
+Barracas Central,San Isidro,13,8,2,3,20,9,1920,1930
+Belgrano Athletic,Porteño,13,4,2,7,14,25,1907,1916
+Belgrano Athletic,River Plate,13,3,3,7,25,15,1909,1916
+Belgrano de Córdoba,Defensa y Justicia,13,4,4,5,15,13,2015,2026
+Boca Juniors,San Martín de San Juan,13,9,3,1,23,13,1970,2019
+Boca Juniors,Sarmiento de Junín,13,9,2,2,21,8,1981,2024
+Central Córdoba de Santiago del Estero,Defensa y Justicia,13,6,5,2,21,16,2020,2026
+Central Córdoba de Santiago del Estero,Racing Club,13,2,6,5,10,15,1967,2025
+Central Córdoba de Santiago del Estero,San Lorenzo,13,4,2,7,13,20,1967,2026
+Colegiales,Nueva Chicago,13,3,3,7,16,21,1920,1934
+Colón,Instituto,13,3,3,7,14,21,1973,2023
+Defensa y Justicia,Huracán,13,1,5,7,11,22,2015,2025
+Defensa y Justicia,Tigre,13,7,4,2,17,7,2015,2025
+Defensa y Justicia,Vélez Sarsfield,13,2,6,5,10,16,2015,2026
+El Porvenir,Sportivo Barracas,13,7,2,4,21,19,1921,1934
+Estudiantes de Buenos Aires,Lanús,13,1,3,9,10,24,1920,1930
+Estudiantes de La Plata,San Isidro,13,7,2,4,30,18,1912,1930
+Estudiantes de La Plata,San Martín de San Juan,13,6,2,5,20,15,1970,2019
+Estudiantil Porteño,Sportivo Barracas,13,5,2,6,18,15,1917,1934
+Gimnasia y Esgrima La Plata,Sarmiento de Junín,13,5,6,2,11,7,2015,2026
+Gimnasia y Esgrima La Plata,Sportivo Buenos Aires,13,7,1,5,18,14,1920,1930
+Gimnasia y Esgrima de Buenos Aires,Porteño,13,2,5,6,15,22,1910,1917
+Huracán,Sarmiento de Junín,13,8,3,2,20,8,1981,2026
+Huracán,Sportivo Barracas,13,11,0,2,37,13,1917,1930
+Independiente,Porteño,13,4,6,3,18,12,1912,1928
+Lanús,San Isidro,13,5,4,4,22,16,1920,1930
+Lanús,San Martín de San Juan,13,4,7,2,15,14,2008,2025
+Newell's Old Boys,San Martín de San Juan,13,8,2,3,22,8,1968,2019
+Nueva Chicago,Racing Club,13,2,4,7,8,24,1982,2015
+Nueva Chicago,Rosario Central,13,2,2,9,9,24,1982,2015
+Nueva Chicago,Vélez Sarsfield,13,2,3,8,11,23,1982,2015
+Platense,Sportivo Buenos Aires,13,7,5,1,24,11,1920,1930
+Platense,Temperley,13,4,5,4,10,11,1977,1987
+Porteño,River Plate,13,3,4,6,17,19,1909,1928
+River Plate,Sportivo Buenos Aires,13,8,3,2,25,9,1920,1930
+San Isidro,Sportivo Buenos Aires,13,7,1,5,24,24,1920,1930
+Sportivo Barracas,Sportivo Palermo,13,5,4,4,21,16,1920,1932
+Sportivo Buenos Aires,Tigre,13,7,1,5,23,19,1920,1930
+Aldosivi,Boca Juniors,12,2,1,9,11,27,1975,2025
+Aldosivi,Defensa y Justicia,12,2,4,6,9,24,2015,2026
+All Boys,Quilmes,12,7,2,3,22,14,1977,2014
+Almagro,Porteño,12,5,1,6,18,18,1913,1928
+Almagro,Sportivo Barracas,12,5,1,6,12,16,1917,1934
+Argentino de Quilmes,Belgrano Athletic,12,5,2,5,17,30,1906,1916
+Argentinos Juniors,San Martín de San Juan,12,2,6,4,11,14,1968,2019
+Argentinos Juniors,Sarmiento de Junín,12,4,4,4,13,12,1981,2026
+Atlanta,Porteño,12,5,1,6,16,23,1912,1928
+Atlético Tucumán,Belgrano de Córdoba,12,2,5,5,8,14,1973,2026
+Atlético Tucumán,Godoy Cruz,12,6,3,3,15,12,2010,2025
+Atlético Tucumán,Instituto,12,4,3,5,13,17,1979,2026
+Atlético de Rafaela,Boca Juniors,12,2,3,7,10,17,2004,2017
+Atlético de Rafaela,Estudiantes de La Plata,12,4,3,5,12,16,2004,2017
+Atlético de Rafaela,Lanús,12,4,2,6,15,18,2004,2017
+Atlético de Rafaela,Newell's Old Boys,12,1,4,7,7,20,2004,2017
+Atlético de Rafaela,Racing Club,12,5,3,4,22,21,2004,2017
+Banfield,Deportivo Español,12,5,5,2,18,8,1967,1997
+Banfield,San Martín de San Juan,12,6,3,3,27,17,1968,2019
+Barracas Athletic,Lomas Athletic,12,6,1,5,13,13,1902,1907
+Belgrano de Córdoba,Chacarita Juniors,12,5,3,4,22,23,1972,2018
+Boca Juniors,Estudiantes de Buenos Aires,12,9,2,1,28,6,1913,1978
+Boca Juniors,San Martín de Tucumán,12,9,1,2,27,12,1968,2019
+Chaco For Ever,Independiente,12,0,4,8,6,28,1967,1991
+Defensa y Justicia,Godoy Cruz,12,4,5,3,16,15,2015,2024
+Defensa y Justicia,Talleres de Córdoba,12,5,3,4,21,13,2017,2026
+Defensores de Belgrano,Lanús,12,3,3,6,16,21,1920,1930
+Deportivo Español,Instituto,12,5,2,5,17,18,1985,1990
+Deportivo Mandiyú,Estudiantes de La Plata,12,3,6,3,8,10,1989,1994
+Deportivo Mandiyú,Talleres de Córdoba,12,3,4,5,16,17,1989,1995
+Estudiantes de Buenos Aires,Lomas Athletic,12,7,2,3,23,10,1904,1909
+Estudiantes de Buenos Aires,Sportivo Barracas,12,1,3,8,14,27,1917,1934
+Estudiantes de La Plata,Sportivo Barracas,12,7,2,3,24,18,1917,1930
+Estudiantes de La Plata,Sportivo Palermo,12,4,1,7,19,26,1920,1930
+Estudiantil Porteño,Excursionistas,12,3,5,4,10,13,1925,1934
+Estudiantil Porteño,Lanús,12,6,1,5,12,10,1920,1930
+Flores,Lomas Athletic,12,1,1,10,11,37,1893,1903
+Gimnasia y Esgrima La Plata,San Martín de Tucumán,12,7,3,2,18,13,1970,2019
+Gimnasia y Esgrima de Jujuy,Platense,12,5,5,2,16,12,1977,1999
+Gimnasia y Esgrima de Jujuy,Unión de Santa Fe,12,4,3,5,11,15,1975,2008
+Godoy Cruz,Quilmes,12,4,5,3,13,7,2007,2017
+Godoy Cruz,Talleres de Córdoba,12,1,4,7,6,18,2017,2025
+Huracán,Racing de Córdoba,12,5,4,3,20,17,1967,1986
+Instituto,Lanús,12,4,4,4,17,20,2000,2026
+Lanús,Sportivo Buenos Aires,12,2,2,8,11,20,1920,1930
+Los Andes,River Plate,12,2,2,8,10,23,1961,2001
+Los Andes,Rosario Central,12,0,5,7,7,20,1961,2001
+Newell's Old Boys,San Martín de Tucumán,12,5,2,5,21,13,1970,2019
+Olimpo,Tigre,12,1,4,7,9,21,2008,2018
+Porteño,Sportivo Barracas,12,1,3,8,9,21,1917,1928
+Quilmes,Talleres de Córdoba,12,3,4,5,12,15,1969,2017
+Rosario Central,San Martín de San Juan,12,5,6,1,12,8,1970,2025
+Rosario Central,San Martín de Tucumán,12,9,2,1,26,10,1968,2019
+San Lorenzo,San Martín de San Juan,12,6,2,4,16,12,2008,2025
+San Martín de Tucumán,Talleres de Córdoba,12,5,4,3,12,12,1969,2019
+Aldosivi,River Plate,11,0,2,9,5,26,2015,2026
+Almagro,Sportivo Palermo,11,3,2,6,15,14,1920,1932
+Alumni,Porteño,11,7,3,1,31,14,1907,1911
+Argentino de Quilmes,Banfield,11,5,2,4,17,18,1915,1934
+Argentino de Quilmes,Defensores de Belgrano,11,3,2,6,15,16,1915,1934
+Argentino de Quilmes,El Porvenir,11,1,2,8,12,29,1923,1934
+Argentino de Quilmes,Tigre,11,5,1,5,30,19,1913,1939
+Arsenal,Atlético Tucumán,11,2,3,6,10,13,2010,2023
+Arsenal,Atlético de Rafaela,11,3,5,3,18,13,2004,2017
+Arsenal,Talleres de Córdoba,11,1,5,5,10,13,2003,2023
+Atlético Tucumán,Defensa y Justicia,11,2,4,5,13,19,2016,2024
+Atlético Tucumán,Sarmiento de Junín,11,5,1,5,16,16,2017,2026
+Atlético de Rafaela,Colón,11,3,4,4,10,11,2004,2017
+Atlético de Rafaela,San Lorenzo,11,3,4,4,11,11,2004,2017
+Atlético de Rafaela,Vélez Sarsfield,11,2,3,6,11,19,2004,2017
+Banfield,Sportivo Barracas,11,4,2,5,17,20,1917,1934
+Banfield,Sportivo Palermo,11,7,0,4,22,15,1920,1932
+Barracas Central,Excursionistas,11,3,4,4,18,19,1925,1934
+Belgrano de Córdoba,Olimpo,11,3,5,3,10,13,2006,2018
+Boca Juniors,Estudiantil Porteño,11,6,3,2,24,17,1913,1930
+Central Córdoba de Santiago del Estero,Independiente,11,2,2,7,4,18,1967,2026
+Central Córdoba de Santiago del Estero,Lanús,11,1,7,3,11,13,1967,2026
+Central Córdoba de Santiago del Estero,Unión de Santa Fe,11,7,2,2,18,7,2020,2026
+Central Córdoba de Santiago del Estero,Vélez Sarsfield,11,1,2,8,4,24,1967,2026
+Chacarita Juniors,Los Andes,11,7,1,3,22,14,1961,2001
+Colegiales,Huracán,11,0,3,8,6,25,1920,1930
+Defensa y Justicia,River Plate,11,3,4,4,11,15,2015,2024
+Defensa y Justicia,Rosario Central,11,5,3,3,17,13,2015,2024
+Defensores de Belgrano,Excursionistas,11,5,2,4,14,13,1925,1934
+Defensores de Belgrano,Sportivo Barracas,11,4,2,5,17,15,1918,1934
+Defensores de Belgrano,Sportivo Palermo,11,2,4,5,11,16,1919,1932
+El Porvenir,Nueva Chicago,11,5,4,2,17,11,1921,1934
+Estudiantes de Buenos Aires,Huracán,11,3,2,6,11,23,1914,1978
+Excursionistas,Sportivo Buenos Aires,11,7,2,2,20,13,1925,1934
+Gimnasia y Esgrima La Plata,Los Andes,11,5,3,3,16,13,1961,2001
+Gimnasia y Esgrima La Plata,Nueva Chicago,11,5,4,2,16,13,1968,2015
+Gimnasia y Esgrima La Plata,Patronato,11,7,3,1,21,7,2016,2022
+Godoy Cruz,Olimpo,11,2,4,5,10,18,2011,2018
+Godoy Cruz,Sarmiento de Junín,11,3,8,0,9,6,2015,2025
+Huracán,Olimpo,11,3,1,7,12,19,1967,2018
+Huracán,Patronato,11,5,3,3,12,9,1978,2022
+Lanús,Nueva Chicago,11,3,4,4,11,8,1920,2015
+Lanús,Sarmiento de Junín,11,6,3,2,13,7,2015,2025
+Los Andes,Newell's Old Boys,11,2,7,2,11,11,1967,2001
+Nueva Chicago,Quilmes,11,2,3,6,8,18,1968,2015
+Nueva Chicago,San Lorenzo,11,1,3,7,14,23,1983,2015
+Nueva Chicago,Unión de Santa Fe,11,4,4,3,18,16,1968,2015
+Patronato,Unión de Santa Fe,11,4,3,4,10,12,1978,2022
+Quilmes,Temperley,11,4,6,1,10,7,1976,2017
+Racing Club,San Martín de San Juan,11,7,3,1,17,5,2008,2019
+San Martín de San Juan,Tigre,11,4,4,3,16,16,2008,2019
+Sarmiento de Junín,Tigre,11,3,3,5,7,8,2015,2026
+Aldosivi,Atlético Tucumán,10,2,4,4,11,12,1975,2026
+Aldosivi,Gimnasia y Esgrima La Plata,10,1,2,7,6,21,1975,2026
+Aldosivi,Godoy Cruz,10,3,0,7,13,19,1974,2022
+Aldosivi,Tigre,10,1,2,7,3,15,2015,2026
+All Boys,Belgrano de Córdoba,10,2,4,4,7,16,1974,2014
+All Boys,Lanús,10,2,2,6,7,14,1977,2014
+All Boys,Tigre,10,2,5,3,11,13,1980,2014
+Almagro,Excursionistas,10,5,2,3,20,14,1925,1934
+Alumni,Argentino de Quilmes,10,10,0,0,35,6,1906,1910
+Alumni,Barracas Athletic,10,10,0,0,30,3,1902,1907
+Alumni,San Isidro,10,6,3,1,30,6,1907,1911
+Argentino de Quilmes,Ferro Carril Oeste,10,2,2,6,11,21,1915,1939
+Argentino de Quilmes,Platense,10,2,3,5,8,21,1915,1939
+Argentino de Quilmes,San Lorenzo,10,0,1,9,6,29,1915,1939
+Argentinos Juniors,Atlético de Rafaela,10,3,3,4,12,11,2005,2016
+Argentinos Juniors,Central Córdoba de Santiago del Estero,10,5,4,1,11,6,1968,2025
+Argentinos Juniors,San Martín de Tucumán,10,2,6,2,10,10,1983,2019
+Atlético Tucumán,Patronato,10,4,3,3,15,13,1978,2022
+Atlético de Rafaela,Belgrano de Córdoba,10,0,5,5,7,15,2012,2017
+Atlético de Rafaela,Tigre,10,2,3,5,11,15,2012,2017
+Banfield,Central Córdoba de Santiago del Estero,10,4,6,0,17,7,1968,2025
+Banfield,Excursionistas,10,8,2,0,19,6,1925,1934
+Banfield,Instituto,10,3,5,2,10,9,1988,2024
+Banfield,Sarmiento de Junín,10,2,7,1,8,6,2015,2026
+Barracas Athletic,Belgrano Athletic,10,3,0,7,9,12,1902,1907
+Barracas Athletic,Quilmes,10,4,0,6,14,16,1902,1907
+Barracas Central,Boca Juniors,10,0,1,9,4,30,1927,2025
+Barracas Central,Sarmiento de Junín,10,2,6,2,13,12,2022,2026
+Barracas Central,Sportivo Palermo,10,3,3,4,13,17,1924,1932
+Belgrano de Córdoba,Deportivo Español,10,2,4,4,7,12,1992,1996
+Belgrano de Córdoba,San Martín de San Juan,10,2,5,3,7,10,2012,2025
+Boca Juniors,Chaco For Ever,10,5,5,0,15,4,1967,1991
+Boca Juniors,San Isidro,10,4,3,3,17,15,1913,1930
+Boca Juniors,Sportivo Palermo,10,8,0,2,19,7,1920,1930
+Central Córdoba de Santiago del Estero,Godoy Cruz,10,2,3,5,6,9,2020,2024
+Central Córdoba de Santiago del Estero,Platense,10,2,3,5,11,17,1967,2026
+Central Córdoba de Santiago del Estero,Tigre,10,3,3,4,9,9,2022,2026
+Colegiales,Sportivo Palermo,10,5,3,2,17,12,1920,1932
+Colón,Defensa y Justicia,10,5,2,3,14,11,2015,2023
+Colón,Los Andes,10,2,2,6,14,17,1968,2001
+Colón,San Martín de San Juan,10,2,8,0,12,10,2008,2019
+Defensa y Justicia,Platense,10,3,4,3,9,8,2021,2026
+Defensa y Justicia,Sarmiento de Junín,10,3,2,5,15,16,2015,2024
+Deportivo Español,Racing de Córdoba,10,5,3,2,12,9,1986,1990
+Deportivo Mandiyú,Huracán,10,1,3,6,11,17,1991,1995
+El Porvenir,Huracán,10,1,4,5,4,23,1921,1930
+Estudiantes de Buenos Aires,Excursionistas,10,1,4,5,16,19,1925,1934
+Estudiantes de Buenos Aires,Reformer,10,7,2,1,36,14,1905,1909
+Estudiantes de La Plata,Estudiantil Porteño,10,5,3,2,19,12,1915,1930
+Estudiantes de La Plata,Los Andes,10,7,1,2,18,8,1961,2001
+Estudiantil Porteño,Sportivo Palermo,10,2,2,6,12,22,1924,1932
+Ferro Carril Oeste,San Martín de Tucumán,10,4,4,2,11,8,1974,1993
+Godoy Cruz,Platense,10,5,3,2,17,11,2021,2025
+Huracán,San Fernando,10,7,1,2,18,7,1922,1930
+Independiente,Los Andes,10,8,1,1,23,5,1961,2001
+Instituto,Sarmiento de Junín,10,4,3,3,15,12,1981,2025
+Lomas Athletic,Reformer,10,3,4,3,19,17,1905,1909
+Los Andes,Racing Club,10,1,4,5,8,17,1961,2001
+Los Andes,Vélez Sarsfield,10,1,1,8,8,25,1961,2001
+Nueva Chicago,Talleres de Córdoba,10,6,1,3,16,10,1982,2004
+Patronato,Vélez Sarsfield,10,1,6,3,6,7,2016,2022
+River Plate,San Martín de San Juan,10,7,1,2,20,8,2008,2025
+Sportivo Buenos Aires,Sportivo Palermo,10,3,4,3,11,9,1924,1932
+Talleres de Córdoba,Tigre,10,2,5,3,12,11,1980,2025
+Aldosivi,Lanús,9,5,1,3,12,9,2015,2022
+Aldosivi,Newell's Old Boys,9,1,3,5,3,10,2015,2025
+Aldosivi,Vélez Sarsfield,9,1,3,5,7,16,1976,2022
+All Boys,Temperley,9,3,3,3,6,9,1923,1977
+Almagro,Argentinos Juniors,9,2,4,3,8,8,1927,2005
+Almagro,Chacarita Juniors,9,4,3,2,11,8,1927,2001
+Almagro,Colegiales,9,3,3,3,18,14,1920,1934
+Almagro,Liberal Argentino,9,5,2,2,16,12,1924,1934
+Almagro,Nueva Chicago,9,3,1,5,8,11,1920,1968
+Argentino de Banfield,Argentino de Quilmes,9,6,1,2,14,9,1923,1931
+Argentino de Quilmes,Barracas Central,9,3,1,5,14,8,1927,1934
+Argentino de Quilmes,Colegiales,9,5,2,2,14,9,1923,1934
+Argentino de Quilmes,Excursionistas,9,2,0,7,14,24,1927,1934
+Argentino de Quilmes,Gimnasia y Esgrima de Buenos Aires,9,4,1,4,9,19,1910,1917
+Argentino de Quilmes,Racing Club,9,1,1,7,9,29,1915,1939
+Argentino de Quilmes,Sportivo Buenos Aires,9,2,3,4,10,11,1927,1934
+Argentino del Sud,Ferro Carril Oeste,9,3,2,4,8,8,1923,1930
+Argentino del Sud,Quilmes,9,2,2,5,7,20,1923,1930
+Argentinos Juniors,Independiente Rivadavia,9,4,1,4,16,12,1973,2026
+Arsenal,San Martín de San Juan,9,4,2,3,12,11,2008,2018
+Atlanta,Gimnasia y Esgrima de Buenos Aires,9,2,0,7,12,18,1912,1917
+Atlanta,Los Andes,9,4,1,4,12,10,1961,1971
+Atlanta,Temperley,9,3,1,5,13,18,1975,1984
+Atlético Tucumán,Chacarita Juniors,9,4,2,3,14,10,1976,2018
+Atlético Tucumán,Platense,9,4,3,2,14,11,1978,2025
+Atlético de Rafaela,Gimnasia y Esgrima La Plata,9,6,1,2,17,9,2004,2017
+Atlético de Rafaela,Godoy Cruz,9,3,0,6,13,19,2012,2017
+Atlético de Rafaela,Independiente,9,2,1,6,7,16,2004,2017
+Atlético de Rafaela,Olimpo,9,4,2,3,10,8,2004,2017
+Atlético de Rafaela,Quilmes,9,0,7,2,11,15,2004,2017
+Atlético de Rafaela,River Plate,9,0,3,6,4,16,2004,2017
+Banfield,Colegiales,9,5,3,1,22,11,1920,1934
+Banfield,Liberal Argentino,9,5,2,2,12,5,1924,1934
+Banfield,Los Andes,9,4,3,2,10,7,1968,1971
+Barracas Central,Liberal Argentino,9,4,0,5,9,10,1924,1934
+Barracas Central,Rosario Central,9,3,3,3,10,11,2022,2026
+Barracas Central,Sportivo Barracas,9,0,3,6,6,20,1927,1934
+Belgrano Athletic,Racing Club,9,0,2,7,4,23,1911,1916
+Belgrano de Córdoba,Sarmiento de Junín,9,4,4,1,16,5,2015,2026
+Boca Juniors,Del Plata,9,6,2,1,24,5,1920,1926
+Boca Juniors,Gimnasia y Esgrima de Mendoza,9,2,4,3,9,13,1972,2026
+Boca Juniors,Patronato,9,6,1,2,11,6,1978,2022
+Central Córdoba de Santiago del Estero,Colón,9,2,2,5,7,13,1971,2023
+Central Córdoba de Santiago del Estero,Rosario Central,9,1,2,6,8,13,1967,2024
+Colegiales,Del Plata,9,4,1,4,10,11,1920,1925
+Colón,Nueva Chicago,9,3,2,4,10,8,2002,2015
+Colón,Temperley,9,4,2,3,12,11,1975,2018
+Defensa y Justicia,Patronato,9,6,1,2,13,9,2017,2022
+Defensores de Belgrano,Estudiantes de La Plata,9,3,2,4,10,28,1915,1930
+Defensores de Belgrano,Liberal Argentino,9,6,2,1,18,10,1924,1934
+Del Plata,Huracán,9,0,0,9,6,28,1920,1926
+Del Plata,Porteño,9,7,0,2,17,6,1920,1926
+Del Plata,Sportivo Barracas,9,2,1,6,5,15,1920,1925
+El Porvenir,San Fernando,9,4,3,2,17,11,1922,1931
+El Porvenir,Sportivo Palermo,9,4,4,1,17,10,1921,1932
+Estudiantes de Buenos Aires,Liberal Argentino,9,4,2,3,18,11,1924,1934
+Estudiantes de Buenos Aires,Sportivo Palermo,9,2,2,5,6,15,1924,1932
+Estudiantes de La Plata,Gimnasia y Esgrima de Buenos Aires,9,4,1,4,12,8,1912,1917
+Estudiantil Porteño,Liberal Argentino,9,4,2,3,11,7,1924,1934
+Excursionistas,Sportivo Barracas,9,2,2,5,13,20,1927,1934
+Excursionistas,Sportivo Palermo,9,3,1,5,11,18,1925,1932
+Gimnasia y Esgrima La Plata,San Martín de San Juan,9,4,2,3,12,9,2008,2025
+Gimnasia y Esgrima de Buenos Aires,Independiente,9,2,4,3,13,15,1912,1917
+Gimnasia y Esgrima de Jujuy,Talleres de Córdoba,9,2,3,4,9,16,1975,2000
+Gimnasia y Esgrima de Mendoza,Huracán,9,2,2,5,10,14,1972,1982
+Godoy Cruz,Patronato,9,5,3,1,15,5,2016,2022
+Huracán,San Isidro,9,5,2,2,25,9,1914,1930
+Huracán,San Martín de Tucumán,9,6,0,3,21,11,1968,2019
+Independiente Rivadavia,River Plate,9,3,1,5,10,24,1968,2026
+Lanús Athletic,Lomas Athletic,9,1,4,4,5,8,1897,1899
+Liberal Argentino,Sportivo Buenos Aires,9,2,3,4,12,13,1924,1934
+Los Andes,Unión de Santa Fe,9,3,2,4,20,19,1967,2001
+Nueva Chicago,Temperley,9,4,3,2,13,11,1923,2015
+Patronato,San Lorenzo,9,2,3,4,11,17,2016,2022
+Platense,San Martín de Tucumán,9,0,5,4,4,10,1969,1993
+Porteño,Racing Club,9,1,0,8,9,33,1911,1928
+Porteño,Tigre,9,3,1,5,11,11,1913,1928
+San Martín de San Juan,Unión de Santa Fe,9,4,5,0,11,4,2012,2019
+Sportivo Barracas,Sportivo Buenos Aires,9,4,1,4,13,14,1927,1934
+Aldosivi,Colón,8,4,2,2,14,7,2015,2022
+Aldosivi,Patronato,8,2,3,3,6,8,2017,2022
+Aldosivi,Sarmiento de Junín,8,1,2,5,8,16,2015,2026
+All Boys,Arsenal,8,2,3,3,5,10,2011,2014
+All Boys,Colegiales,8,3,3,2,13,9,1923,1934
+All Boys,El Porvenir,8,3,2,3,7,4,1923,1934
+All Boys,Godoy Cruz,8,0,5,3,6,14,2011,2014
+All Boys,Nueva Chicago,8,1,2,5,11,21,1923,1934
+All Boys,Platense,8,1,5,2,6,7,1976,1980
+All Boys,Sportivo Barracas,8,2,2,4,8,12,1923,1934
+Almagro,El Porvenir,8,4,1,3,13,16,1928,1934
+Alumni,Reformer,8,8,0,0,51,1,1905,1909
+Argentino de Quilmes,Argentinos Juniors,8,1,2,5,7,14,1923,1930
+Argentino de Quilmes,Chacarita Juniors,8,3,1,4,11,16,1925,1939
+Argentino de Quilmes,Gimnasia y Esgrima La Plata,8,3,4,1,11,11,1916,1939
+Argentino de Quilmes,Nueva Chicago,8,4,1,3,9,12,1923,1934
+Argentino de Quilmes,San Fernando,8,5,1,2,18,11,1923,1931
+Argentino de Quilmes,Sportivo Palermo,8,5,0,3,15,11,1923,1932
+Argentino del Sud,Atlanta,8,3,1,4,11,11,1923,1930
+Argentino del Sud,Banfield,8,1,3,4,5,12,1923,1930
+Argentino del Sud,Estudiantes de Buenos Aires,8,4,1,3,7,5,1923,1930
+Argentino del Sud,Gimnasia y Esgrima La Plata,8,0,1,7,3,17,1923,1930
+Argentino del Sud,Lanús,8,3,2,3,8,14,1923,1930
+Argentino del Sud,Platense,8,3,1,4,4,10,1923,1930
+Argentino del Sud,Racing Club,8,0,0,8,3,22,1923,1930
+Argentino del Sud,River Plate,8,2,1,5,6,20,1923,1930
+Argentino del Sud,San Isidro,8,5,0,3,11,12,1923,1930
+Argentino del Sud,Tigre,8,2,1,5,6,16,1923,1930
+Argentinos Juniors,Porteño,8,5,1,2,20,12,1922,1928
+Argentinos Juniors,San Fernando,8,1,2,5,8,11,1922,1930
+Argentinos Juniors,San Lorenzo de Mar del Plata,8,7,1,0,22,7,1968,1982
+Argentinos Juniors,Sportivo Barracas,8,1,5,2,6,3,1922,1930
+Arsenal,Gimnasia y Esgrima de Jujuy,8,2,3,3,8,11,2006,2009
+Banfield,El Porvenir,8,3,1,4,19,14,1928,1934
+Banfield,Independiente Rivadavia,8,3,2,3,11,11,1977,2026
+Banfield,Patronato,8,3,4,1,8,6,2016,2022
+Barracas Athletic,Estudiantes de Buenos Aires,8,2,0,6,9,13,1904,1907
+Belgrano Athletic,Reformer,8,6,1,1,27,9,1905,1909
+Belgrano de Córdoba,Deportivo Mandiyú,8,1,4,3,9,8,1992,1995
+Boca Juniors,Colegiales,8,8,0,0,33,5,1920,1930
+Boca Juniors,Los Andes,8,5,1,2,10,4,1961,2001
+Boca Juniors,San Fernando,8,8,0,0,30,4,1922,1930
+Central Córdoba de Santiago del Estero,Huracán,8,2,3,3,8,9,2020,2025
+Central Norte,Rosario Central,8,0,1,7,4,21,1974,1984
+Chaco For Ever,Ferro Carril Oeste,8,2,2,4,8,16,1967,1991
+Chaco For Ever,Rosario Central,8,0,1,7,8,22,1967,1991
+Colegiales,Estudiantes de La Plata,8,4,1,3,15,15,1920,1930
+Colegiales,Porteño,8,4,3,1,11,6,1920,1925
+Colón,San Martín de Tucumán,8,3,4,1,12,10,1968,2019
+Colón,Sarmiento de Junín,8,2,2,4,9,10,1981,2023
+Del Plata,Nueva Chicago,8,4,2,2,13,8,1920,1925
+Deportivo Español,Gimnasia y Esgrima de Jujuy,8,1,3,4,11,16,1995,1998
+Deportivo Mandiyú,Lanús,8,0,4,4,6,13,1991,1995
+El Porvenir,Estudiantes de Buenos Aires,8,5,1,2,20,10,1928,1934
+Estudiantil Porteño,Huracán,8,1,1,6,5,14,1914,1930
+Excursionistas,Liberal Argentino,8,1,2,5,12,16,1925,1934
+Gimnasia y Esgrima de Buenos Aires,River Plate,8,2,2,4,6,16,1910,1917
+Gimnasia y Esgrima de Buenos Aires,San Isidro,8,0,6,2,6,10,1910,1917
+Gimnasia y Esgrima de Jujuy,Quilmes,8,3,2,3,11,11,1976,2007
+Gimnasia y Esgrima de Mendoza,Platense,8,4,2,2,11,8,1970,2026
+Gimnasia y Tiro,Newell's Old Boys,8,1,2,5,5,14,1979,1998
+Huracán,Independiente Rivadavia,8,2,2,4,8,11,1968,2026
+Huracán,San Martín de Mendoza,8,0,5,3,11,16,1969,1980
+Huracán,Sportivo Palermo,8,4,2,2,18,12,1920,1930
+Independiente,Patronato,8,5,1,2,14,7,2016,2022
+Independiente,Sportivo Palermo,8,5,2,1,14,6,1919,1930
+Instituto,Quilmes,8,2,2,4,6,11,1982,2006
+Instituto,Temperley,8,2,2,4,8,9,1983,1987
+Lanús,Los Andes,8,2,1,5,17,19,1961,2001
+Lanús,Patronato,8,3,3,2,14,10,2017,2022
+Lanús,San Martín de Tucumán,8,6,2,0,12,5,1968,2019
+Lanús,Sportivo Palermo,8,3,2,3,11,5,1920,1930
+Lomas Athletic,San Isidro,8,3,1,4,10,22,1906,1909
+Los Andes,San Lorenzo,8,1,1,6,8,18,1961,2001
+Newell's Old Boys,Patronato,8,4,4,0,10,4,2017,2022
+Nueva Chicago,Porteño,8,4,2,2,10,4,1920,1925
+Nueva Chicago,Sportivo Buenos Aires,8,2,4,2,18,19,1931,1934
+Nueva Chicago,Sportivo Palermo,8,4,2,2,7,7,1920,1932
+Patronato,River Plate,8,3,0,5,8,16,2016,2022
+Patronato,Rosario Central,8,3,2,3,10,11,2016,2022
+Patronato,Talleres de Córdoba,8,2,3,3,8,9,2017,2022
+Porteño,Sportivo Palermo,8,2,3,3,10,13,1919,1928
+Quilmes,Reformer,8,5,0,3,30,11,1905,1909
+Racing de Córdoba,Temperley,8,3,3,2,15,8,1983,1987
+Reformer,San Isidro,8,2,1,5,13,18,1906,1909
+San Fernando,Sportivo Barracas,8,2,4,2,8,11,1922,1931
+San Lorenzo,San Lorenzo de Mar del Plata,8,4,1,3,18,12,1967,1981
+San Lorenzo,Sportivo Palermo,8,8,0,0,20,4,1919,1930
+San Lorenzo de Mar del Plata,San Martín de Mendoza,8,2,2,4,18,14,1967,1980
+San Martín de Mendoza,Vélez Sarsfield,8,2,4,2,12,11,1967,1976
+Aldosivi,Arsenal,7,4,0,3,11,11,2015,2022
+Aldosivi,Belgrano de Córdoba,7,3,2,2,4,3,2015,2026
+Aldosivi,Central Córdoba de Santiago del Estero,7,0,3,4,1,8,2020,2025
+Aldosivi,Independiente,7,2,3,2,3,6,2015,2022
+All Boys,Argentino de Quilmes,7,4,3,0,10,4,1923,1934
+Almagro,Argentino del Sud,7,6,1,0,12,5,1923,1930
+Almagro,Gimnasia y Esgrima de Buenos Aires,7,2,1,4,9,15,1913,1917
+Almagro,Talleres de Remedios de Escalada,7,4,1,2,14,7,1926,1938
+Argentino de Banfield,Argentinos Juniors,7,2,3,2,11,12,1923,1930
+Argentino de Banfield,Boca Juniors,7,1,0,6,5,18,1923,1930
+Argentino de Banfield,El Porvenir,7,1,2,4,4,10,1923,1931
+Argentino de Banfield,San Fernando,7,1,2,4,11,15,1923,1931
+Argentino de Banfield,Sportivo Barracas,7,2,2,3,9,14,1923,1931
+Argentino del Sud,Barracas Central,7,4,1,2,11,13,1923,1930
+Argentino del Sud,Defensores de Belgrano,7,4,2,1,9,4,1923,1930
+Argentino del Sud,Estudiantes de La Plata,7,1,1,5,7,21,1924,1930
+Argentino del Sud,Estudiantil Porteño,7,2,4,1,11,8,1923,1930
+Argentino del Sud,Independiente,7,0,0,7,1,19,1923,1930
+Argentino del Sud,San Lorenzo,7,1,2,4,8,15,1923,1930
+Argentino del Sud,Sportivo Buenos Aires,7,1,0,6,5,12,1923,1930
+Argentino del Sud,Vélez Sarsfield,7,3,0,4,10,15,1923,1930
+Argentinos Juniors,Chaco For Ever,7,5,1,1,13,6,1973,1991
+Arsenal,Chacarita Juniors,7,1,4,2,5,8,2003,2018
+Arsenal,Nueva Chicago,7,2,3,2,11,8,2003,2015
+Atlanta,Kimberley de Buenos Aires,7,3,0,4,18,15,1912,1915
+Atlanta,Sportivo Barracas,7,1,3,3,8,12,1917,1930
+Atlético Palermo,Colegiales,7,2,2,3,4,3,1920,1934
+Atlético Palermo,Nueva Chicago,7,1,1,5,7,10,1920,1934
+Atlético Palermo,Sportivo Barracas,7,5,1,1,13,8,1920,1934
+Atlético Tucumán,Barracas Central,7,3,1,3,11,8,2022,2026
+Atlético Tucumán,Independiente Rivadavia,7,2,3,2,9,8,1973,2026
+Atlético de Rafaela,Banfield,7,2,3,2,9,8,2004,2017
+Atlético de Rafaela,Rosario Central,7,2,2,3,11,10,2004,2017
+Atlético de Rafaela,San Martín de San Juan,7,4,1,2,13,8,2012,2017
+Atlético de Rafaela,Unión de Santa Fe,7,3,2,2,8,6,2012,2017
+Banfield,Porteño,7,3,1,3,12,6,1915,1928
+Banfield,San Martín de Tucumán,7,2,4,1,9,7,1976,2019
+Barracas Central,El Porvenir,7,4,1,2,12,7,1928,1934
+Belgrano de Córdoba,Central Córdoba de Santiago del Estero,7,3,2,2,10,12,1971,2025
+Belgrano de Córdoba,Independiente Rivadavia,7,2,2,3,4,8,1968,2026
+Boca Juniors,Defensores de Belgrano,7,5,1,1,17,4,1915,1930
+Boca Juniors,El Porvenir,7,6,1,0,21,7,1921,1930
+Central Córdoba de Santiago del Estero,River Plate,7,0,0,7,1,19,1967,2024
+Central Córdoba de Santiago del Estero,Talleres de Córdoba,7,3,2,2,9,8,2020,2026
+Chacarita Juniors,Instituto,7,3,2,2,8,7,1973,2000
+Chacarita Juniors,Nueva Chicago,7,3,2,2,9,7,1925,2004
+Chacarita Juniors,San Martín de Tucumán,7,4,1,2,7,7,1969,1974
+Chaco For Ever,Estudiantes de La Plata,7,1,1,5,6,11,1967,1991
+Chaco For Ever,River Plate,7,0,1,6,5,18,1967,1991
+Chaco For Ever,San Lorenzo,7,2,1,4,5,14,1967,1991
+Chaco For Ever,Vélez Sarsfield,7,1,2,4,6,18,1967,1991
+Cipolletti,Estudiantes de La Plata,7,1,2,4,5,16,1973,1979
+Cipolletti,Instituto,7,0,3,4,2,12,1973,1985
+Cipolletti,River Plate,7,0,0,7,10,26,1973,1985
+Colegiales,Dock Sud,7,1,3,3,4,11,1922,1934
+Colegiales,Estudiantes de Buenos Aires,7,2,3,2,7,7,1929,1934
+Colegiales,San Fernando,7,2,2,3,4,7,1922,1931
+Colón,Patronato,7,2,2,3,7,6,2016,2022
+Defensores de Belgrano,El Porvenir,7,4,0,3,19,16,1928,1934
+Dock Sud,El Porvenir,7,5,1,1,10,5,1922,1934
+Dock Sud,Nueva Chicago,7,4,2,1,13,5,1922,1934
+El Porvenir,Estudiantil Porteño,7,1,2,4,11,14,1928,1934
+El Porvenir,Excursionistas,7,3,2,2,11,7,1928,1934
+El Porvenir,Porteño,7,5,1,1,10,5,1921,1928
+El Porvenir,Sportivo Buenos Aires,7,2,2,3,12,15,1928,1934
+Estudiantes de Buenos Aires,Gimnasia y Esgrima de Buenos Aires,7,2,2,3,13,21,1910,1917
+Estudiantes de La Plata,Gimnasia y Esgrima de Mendoza,7,4,2,1,11,6,1972,2026
+Estudiantes de La Plata,Kimberley de Buenos Aires,7,3,2,2,13,9,1912,1915
+Estudiantil Porteño,Porteño,7,2,3,2,6,9,1915,1928
+Ferro Carril Oeste,Sportivo Palermo,7,2,2,3,9,13,1924,1930
+Gimnasia y Esgrima La Plata,Independiente Rivadavia,7,1,3,3,11,13,1973,2026
+Gimnasia y Esgrima La Plata,Sportivo Palermo,7,3,2,2,14,9,1919,1930
+Gimnasia y Esgrima de Buenos Aires,Kimberley de Buenos Aires,7,4,3,0,24,12,1912,1915
+Gimnasia y Esgrima de Buenos Aires,Quilmes,7,2,2,3,10,11,1910,1916
+Gimnasia y Esgrima de Mendoza,San Lorenzo,7,2,1,4,12,16,1970,2026
+Huracán,San Martín de San Juan,7,5,0,2,12,10,2008,2019
+Independiente,Independiente Rivadavia,7,3,1,3,9,6,1968,2026
+Independiente,Kimberley de Buenos Aires,7,5,1,1,21,6,1912,1915
+Independiente,San Lorenzo de Mar del Plata,7,5,2,0,20,3,1967,1982
+Independiente,Sportivo Barracas,7,3,2,2,10,7,1917,1930
+Independiente Rivadavia,Newell's Old Boys,7,2,2,3,5,14,1977,2025
+Independiente Rivadavia,Racing Club,7,1,3,3,5,12,1968,2026
+Kimberley de Buenos Aires,Porteño,7,1,0,6,9,28,1912,1915
+Liberal Argentino,Sportivo Palermo,7,2,4,1,4,4,1924,1932
+Lobos,Lomas Athletic,7,2,2,3,4,11,1894,1899
+Los Andes,Quilmes,7,4,1,2,12,9,1968,1970
+Nueva Chicago,Platense,7,2,0,5,8,11,1925,1983
+Olimpo,San Martín de San Juan,7,2,1,4,5,11,2008,2018
+Olimpo,Unión de Santa Fe,7,1,1,5,4,10,2003,2018
+Patronato,Racing Club,7,0,1,6,4,17,2017,2022
+Patronato,Sarmiento de Junín,7,3,1,3,9,8,2016,2022
+Platense,Porteño,7,2,2,3,4,7,1915,1928
+Platense,Sportivo Barracas,7,2,2,3,7,11,1917,1930
+Porteño,San Fernando,7,1,2,4,6,16,1922,1928
+Quilmes,Sarmiento de Junín,7,1,3,3,11,17,1982,2017
+Quilmes,Sportivo Palermo,7,2,2,3,5,4,1924,1930
+River Plate,San Martín de Mendoza,7,5,0,2,22,10,1967,1978
+River Plate,Sportivo Palermo,7,4,0,3,12,6,1919,1930
+San Lorenzo,Sportivo Barracas,7,3,2,2,11,7,1917,1930
+San Lorenzo de Mar del Plata,Unión de Santa Fe,7,1,1,5,5,16,1969,1982
+San Martín de Mendoza,Talleres de Córdoba,7,0,3,4,3,12,1969,2003
+San Martín de San Juan,Talleres de Córdoba,7,2,2,3,6,8,2017,2025
+Sportivo Barracas,Tigre,7,5,0,2,12,9,1917,1930
+Sportivo Palermo,Vélez Sarsfield,7,3,1,3,14,15,1924,1930
+Aldosivi,Barracas Central,6,1,1,4,5,9,2022,2026
+Aldosivi,San Martín de San Juan,6,4,1,1,13,6,2015,2025
+All Boys,Atlético de Rafaela,6,2,2,2,7,7,2012,2014
+All Boys,Estudiantes de Buenos Aires,6,1,3,2,11,12,1932,1978
+All Boys,Olimpo,6,3,1,2,6,5,2011,2014
+Almagro,Newell's Old Boys,6,3,1,2,6,5,1967,2005
+Almagro,Unión de Santa Fe,6,0,4,2,6,11,1967,2001
+Altos Hornos Zapla,Argentinos Juniors,6,1,1,4,10,15,1974,1979
+Alumni,Flores,6,2,0,4,18,13,1893,1903
+Alumni,River Plate,6,5,0,1,17,3,1909,1911
+Alvear,Boca Alumni,6,1,2,3,7,11,1922,1926
+Alvear,Del Plata,6,1,1,4,6,10,1922,1926
+Alvear,San Fernando,6,2,0,4,7,9,1922,1926
+Alvear,Universal,6,3,1,2,6,5,1922,1926
+Argentino de Banfield,Huracán,6,0,1,5,6,20,1923,1930
+Argentino de Banfield,Porteño,6,5,0,1,18,7,1923,1928
+Argentino de Quilmes,Atlético Palermo,6,3,0,3,13,11,1923,1934
+Argentino de Quilmes,Dock Sud,6,2,0,4,5,11,1923,1934
+Argentino de Quilmes,General San Martín,6,2,3,1,10,8,1923,1934
+Argentino de Quilmes,Liberal Argentino,6,3,1,2,9,6,1927,1934
+Argentino de Quilmes,Lomas Athletic,6,4,1,1,14,6,1907,1909
+Argentino de Quilmes,Reformer,6,3,1,2,12,7,1907,1909
+Argentino de Quilmes,Vélez Sarsfield,6,0,2,4,6,13,1927,1939
+Argentino del Sud,Sportivo Palermo,6,0,1,5,5,16,1924,1930
+Argentinos Juniors,Colegiales,6,3,3,0,8,3,1922,1930
+Argentinos Juniors,Defensores de Belgrano,6,2,2,2,8,9,1927,1967
+Argentinos Juniors,El Porvenir,6,1,2,3,2,5,1922,1930
+Argentinos Juniors,Patronato,6,1,3,2,5,6,2018,2022
+Argentinos Juniors,Sportivo Palermo,6,1,4,1,6,6,1922,1930
+Arsenal,Central Córdoba de Santiago del Estero,6,1,3,2,8,12,2020,2023
+Arsenal,Instituto,6,3,1,2,6,5,2005,2023
+Arsenal,Patronato,6,1,4,1,8,9,2016,2022
+Arsenal,Sarmiento de Junín,6,2,0,4,3,6,2015,2023
+Atlanta,San Martín de Tucumán,6,4,1,1,14,4,1971,1978
+Atlanta,Sportivo Palermo,6,2,2,2,9,11,1924,1930
+Atlético Palermo,Banfield,6,0,0,6,6,17,1920,1934
+Atlético Palermo,Boca Juniors,6,0,0,6,2,15,1920,1926
+Atlético Palermo,Del Plata,6,2,2,2,8,5,1920,1926
+Atlético Palermo,Dock Sud,6,1,2,3,3,7,1923,1934
+Atlético Palermo,General San Martín,6,4,0,2,8,10,1923,1934
+Atlético Palermo,Huracán,6,1,1,4,2,12,1920,1926
+Atlético Palermo,Porteño,6,2,1,3,10,10,1920,1926
+Atlético Tucumán,San Martín de San Juan,6,5,0,1,12,7,2016,2025
+Atlético Tucumán,Temperley,6,2,3,1,10,8,1975,2018
+Banfield,San Telmo,6,3,2,1,15,9,1969,1976
+Barracas Athletic,Reformer,6,1,0,5,7,29,1905,1907
+Barracas Central,Belgrano de Córdoba,6,1,5,0,7,5,2023,2026
+Barracas Central,Central Córdoba de Santiago del Estero,6,0,4,2,9,12,2022,2025
+Barracas Central,Colegiales,6,3,2,1,10,8,1930,1934
+Barracas Central,Defensa y Justicia,6,2,2,2,6,6,2022,2026
+Barracas Central,Godoy Cruz,6,3,1,2,8,5,2022,2025
+Barracas Central,Independiente Rivadavia,6,2,2,2,6,7,2024,2026
+Belgrano Athletic,Flores,6,5,0,1,16,6,1896,1903
+Belgrano Athletic,Gimnasia y Esgrima de Buenos Aires,6,2,2,2,8,11,1910,1916
+Belgrano Athletic,Lanús Athletic,6,5,0,1,10,3,1897,1899
+Belgrano de Córdoba,Central Norte,6,4,2,0,11,6,1974,1985
+Boca Alumni,Boca Juniors,6,1,0,5,3,22,1922,1926
+Boca Alumni,Dock Sud,6,1,2,3,2,4,1922,1926
+Boca Alumni,Progresista,6,1,2,3,7,10,1922,1926
+Boca Juniors,Central Norte,6,5,0,1,13,3,1974,1982
+Boca Juniors,Deportivo Armenio,6,2,3,1,8,6,1987,1989
+Boca Juniors,Independiente Rivadavia,6,3,2,1,9,3,1968,2026
+Boca Juniors,San Lorenzo de Mar del Plata,6,5,0,1,16,4,1967,1981
+Central Córdoba de Santiago del Estero,Sarmiento de Junín,6,4,1,1,10,3,2021,2024
+Central Norte,Estudiantes de La Plata,6,0,1,5,5,16,1974,1982
+Chacarita Juniors,Defensores de Belgrano,6,4,1,1,10,1,1927,1967
+Chacarita Juniors,Deportivo Español,6,3,2,1,10,6,1967,1986
+Chacarita Juniors,Gimnasia y Esgrima de Jujuy,6,2,1,3,7,9,1975,2000
+Chacarita Juniors,Gimnasia y Esgrima de Mendoza,6,4,1,1,12,7,1970,1978
+Chaco For Ever,Deportivo Mandiyú,6,2,1,3,6,7,1974,1991
+Chaco For Ever,Newell's Old Boys,6,1,0,5,7,14,1980,1991
+Colegiales,Defensores de Belgrano,6,1,3,2,4,8,1930,1934
+Colegiales,Estudiantil Porteño,6,2,2,2,10,7,1930,1934
+Colegiales,Excursionistas,6,1,1,4,6,14,1930,1934
+Colegiales,Sportivo Buenos Aires,6,1,1,4,9,12,1930,1934
+Colón,Deportivo Español,6,0,4,2,2,5,1996,1998
+Defensa y Justicia,Deportivo Riestra,6,3,3,0,7,4,2024,2026
+Defensores de Belgrano,Huracán,6,1,1,4,4,15,1915,1930
+Del Plata,El Porvenir,6,3,1,2,6,4,1921,1925
+Del Plata,Estudiantes de La Plata,6,5,0,1,15,8,1920,1923
+Del Plata,Progresista,6,2,1,3,8,12,1922,1926
+Del Plata,Sportivo Palermo,6,5,0,1,13,8,1920,1923
+Deportivo Armenio,Ferro Carril Oeste,6,0,5,1,2,3,1988,1989
+Deportivo Armenio,Platense,6,1,4,1,5,7,1988,1989
+Deportivo Mandiyú,San Martín de Tucumán,6,0,1,5,4,11,1974,1993
+Deportivo Mandiyú,Unión de Santa Fe,6,2,2,2,6,3,1990,1992
+Deportivo Riestra,Independiente,6,2,1,3,5,6,2024,2026
+Deportivo Riestra,Instituto,6,1,1,4,2,7,2024,2026
+Deportivo Riestra,Talleres de Córdoba,6,1,2,3,1,6,2024,2026
+Deportivo Riestra,Vélez Sarsfield,6,1,4,1,6,6,2024,2026
+Dock Sud,Porteño,6,4,2,0,16,7,1922,1926
+Dock Sud,San Fernando,6,3,0,3,10,8,1922,1926
+Dock Sud,Sportivo Barracas,6,1,3,2,6,7,1922,1934
+El Porvenir,Estudiantes de La Plata,6,1,1,4,8,13,1921,1930
+Estudiantes de Buenos Aires,San Martín Athletic,6,4,1,1,7,7,1906,1908
+Estudiantes de La Plata,Patronato,6,6,0,0,7,1,2017,2022
+Estudiantes de La Plata,San Fernando,6,4,1,1,14,6,1922,1930
+Estudiantes de La Plata,Sportivo Buenos Aires,6,1,2,3,7,6,1924,1930
+Excursionistas,Ferro Carril Oeste,6,3,1,2,6,12,1925,1930
+Excursionistas,Independiente,6,1,0,5,8,24,1925,1930
+Excursionistas,Quilmes,6,2,1,3,4,6,1925,1930
+Excursionistas,San Lorenzo,6,0,1,5,2,22,1925,1930
+Excursionistas,Vélez Sarsfield,6,2,1,3,6,8,1925,1930
+Ferro Carril Oeste,Nueva Chicago,6,4,1,1,5,3,1968,1983
+Ferro Carril Oeste,Porteño,6,3,2,1,15,7,1915,1928
+Ferro Carril Oeste,Sarmiento de Junín,6,3,2,1,9,6,1981,1982
+Ferro Carril Oeste,Sportivo Barracas,6,3,3,0,11,5,1917,1930
+Flores,Retiro Athletic,6,6,0,0,23,3,1894,1896
+Gimnasia y Esgrima La Plata,Sportivo Barracas,6,0,2,4,8,13,1917,1930
+Gimnasia y Esgrima de Buenos Aires,Racing Club,6,1,0,5,4,17,1911,1917
+Gimnasia y Esgrima de Jujuy,Instituto,6,2,2,2,8,7,1982,2006
+Gimnasia y Esgrima de Mendoza,Talleres de Córdoba,6,3,2,1,13,9,1970,2026
+Gimnasia y Tiro,Huracán,6,1,1,4,5,12,1979,1998
+Gimnasia y Tiro,Independiente,6,0,2,4,5,18,1981,1998
+Gimnasia y Tiro,Platense,6,2,2,2,6,8,1981,1998
+Gimnasia y Tiro,River Plate,6,0,2,4,2,10,1979,1998
+Gimnasia y Tiro,Vélez Sarsfield,6,1,2,3,5,10,1981,1998
+Godoy Cruz,Instituto,6,3,3,0,12,6,2023,2025
+Huracán,Progresista,6,5,1,0,16,6,1922,1926
+Independiente,Kimberley de Mar del Plata,6,4,1,1,10,8,1970,1984
+Independiente,San Martín de Mendoza,6,3,2,1,12,7,1967,1974
+Independiente Rivadavia,Instituto,6,1,2,3,7,13,1980,2024
+Independiente Rivadavia,Rosario Central,6,1,1,4,4,12,1968,2026
+Independiente Rivadavia,San Lorenzo,6,1,3,2,5,6,1968,2024
+Instituto,Nueva Chicago,6,2,2,2,7,6,1982,1983
+Juventud Antoniana,Newell's Old Boys,6,0,2,4,2,9,1971,1978
+Lanús,Temperley,6,4,2,0,14,7,1977,2018
+Ledesma,Unión de Santa Fe,6,0,2,4,6,14,1977,1984
+Liberal Argentino,Sportivo Barracas,6,2,1,3,7,8,1927,1934
+Lomas Athletic,Porteño,6,2,1,3,8,14,1907,1909
+Lomas Athletic,Retiro Athletic,6,5,1,0,20,3,1894,1896
+Lomas Athletic,San Martín Athletic,6,2,1,3,9,12,1906,1908
+Olimpo,Talleres de Córdoba,6,1,2,3,5,8,2003,2018
+Platense,Sportivo Palermo,6,3,1,2,8,2,1924,1930
+Porteño,Progresista,6,1,2,3,4,11,1922,1926
+Porteño,Reformer,6,4,1,1,18,10,1907,1909
+Porteño,San Lorenzo,6,2,1,3,8,12,1915,1928
+Progresista,Universal,6,1,2,3,7,6,1922,1926
+Racing Club,Sportivo Barracas,6,5,1,0,11,4,1917,1930
+Racing Club,Sportivo Palermo,6,4,1,1,16,7,1924,1930
+Reformer,San Martín Athletic,6,3,0,3,6,13,1906,1908
+River Plate,Sportivo Barracas,6,4,1,1,10,4,1917,1930
+San Fernando,Sportivo Palermo,6,2,1,3,8,12,1922,1931
+San Isidro,San Martín Athletic,6,5,0,1,16,3,1906,1908
+San Isidro,Sportivo Barracas,6,1,1,4,4,13,1917,1930
+San Isidro,Sportivo Palermo,6,2,1,3,7,8,1924,1930
+San Lorenzo,San Martín de Mendoza,6,4,0,2,12,6,1967,1978
+San Lorenzo de Mar del Plata,Vélez Sarsfield,6,0,2,4,4,24,1967,1974
+San Martín de Tucumán,Unión de Santa Fe,6,1,4,1,5,7,1969,2019
+Sportivo Palermo,Tigre,6,3,2,1,14,9,1924,1930
+Aldosivi,Olimpo,5,1,0,4,5,10,2015,2017
+Aldosivi,Platense,5,3,2,0,6,2,1976,2022
+Aldosivi,Talleres de Córdoba,5,1,1,3,4,8,2017,2022
+All Boys,Atlético Palermo,5,5,0,0,8,2,1923,1934
+All Boys,Dock Sud,5,2,0,3,5,3,1923,1934
+Almagro,Atlético Palermo,5,3,1,1,10,7,1920,1934
+Almagro,Kimberley de Buenos Aires,5,2,0,3,7,9,1913,1915
+Almagro,San Fernando,5,4,1,0,14,3,1927,1931
+Altos Hornos Zapla,Boca Juniors,5,2,0,3,5,9,1983,1985
+Alvear,Argentinos Juniors,5,1,0,4,5,4,1922,1926
+Alvear,Boca Juniors,5,1,1,3,4,11,1922,1926
+Alvear,Colegiales,5,1,1,3,2,4,1922,1925
+Alvear,Dock Sud,5,1,2,2,1,6,1922,1926
+Alvear,El Porvenir,5,0,3,2,5,9,1922,1925
+Alvear,Porteño,5,1,3,1,5,4,1922,1926
+Alvear,Progresista,5,4,0,1,8,2,1922,1926
+Argentino de Banfield,Chacarita Juniors,5,0,0,5,2,7,1925,1930
+Argentino de Banfield,Colegiales,5,2,1,2,5,5,1923,1931
+Argentino de Banfield,Progresista,5,3,1,1,10,5,1923,1926
+Argentino de Banfield,Sportivo Palermo,5,1,3,1,4,3,1923,1931
+Argentino de Quilmes,Boca Alumni,5,1,3,1,6,9,1923,1926
+Argentino de Quilmes,Kimberley de Buenos Aires,5,4,0,1,16,6,1912,1915
+Argentino de Quilmes,Lanús,5,1,1,3,7,15,1927,1939
+Argentino del Sud,Excursionistas,5,0,1,4,4,11,1925,1930
+Argentino del Sud,Liberal Argentino,5,1,3,1,4,4,1924,1928
+Argentino del Sud,Talleres de Remedios de Escalada,5,1,0,4,5,11,1926,1930
+Argentinos Juniors,Atlético Palermo,5,0,2,3,2,6,1923,1926
+Argentinos Juniors,Boca Alumni,5,3,1,1,5,2,1922,1926
+Argentinos Juniors,Del Plata,5,3,0,2,5,3,1922,1926
+Argentinos Juniors,Dock Sud,5,2,2,1,7,3,1922,1926
+Argentinos Juniors,Estudiantes de Buenos Aires,5,1,3,1,8,7,1927,1978
+Argentinos Juniors,General San Martín,5,4,0,1,8,1,1923,1926
+Argentinos Juniors,Gimnasia y Esgrima de Mendoza,5,2,2,1,7,7,1972,1984
+Argentinos Juniors,Progresista,5,3,0,2,4,4,1922,1926
+Argentinos Juniors,Universal,5,2,2,1,6,2,1922,1926
+Atlanta,Excursionistas,5,1,2,2,3,3,1925,1930
+Atlanta,Liberal Argentino,5,1,2,2,3,5,1924,1928
+Atlanta,San Martín de Mendoza,5,0,4,1,4,5,1972,1978
+Atlanta,San Telmo,5,3,2,0,7,2,1976,1976
+Atlético Palermo,Boca Alumni,5,3,2,0,5,2,1923,1926
+Atlético Palermo,El Porvenir,5,1,0,4,2,13,1923,1934
+Atlético Palermo,San Fernando,5,5,0,0,10,3,1923,1926
+Atlético Tucumán,Gimnasia y Esgrima de Jujuy,5,1,2,2,8,8,1975,1980
+Banfield,Belgrano Athletic,5,2,2,1,3,9,1913,1916
+Banfield,San Fernando,5,2,1,2,9,11,1927,1931
+Banfield,Talleres de Remedios de Escalada,5,1,3,1,0,4,1926,1930
+Barracas Central,Deportivo Riestra,5,3,2,0,4,1,2024,2026
+Barracas Central,Newell's Old Boys,5,2,1,2,5,4,2022,2025
+Barracas Central,Nueva Chicago,5,3,1,1,11,8,1931,1934
+Barracas Central,Talleres de Córdoba,5,2,1,2,5,9,2022,2024
+Barracas Central,Unión de Santa Fe,5,1,2,2,4,6,2022,2025
+Belgrano Athletic,Platense,5,1,0,4,2,6,1913,1916
+Belgrano de Córdoba,Instituto,5,3,0,2,8,5,1973,2024
+Belgrano de Córdoba,Nueva Chicago,5,1,1,3,6,8,2002,2015
+Belgrano de Córdoba,San Martín de Tucumán,5,3,2,0,11,4,1968,2019
+Boca Alumni,Colegiales,5,4,0,1,10,5,1922,1925
+Boca Alumni,Del Plata,5,2,0,3,4,7,1922,1926
+Boca Alumni,Huracán,5,0,2,3,1,5,1922,1926
+Boca Alumni,Porteño,5,3,2,0,14,6,1922,1926
+Boca Alumni,San Fernando,5,2,1,2,2,5,1922,1926
+Boca Juniors,Desamparados,5,4,1,0,13,3,1969,1974
+Boca Juniors,General San Martín,5,4,1,0,15,1,1923,1926
+Boca Juniors,Progresista,5,5,0,0,16,3,1922,1926
+Central Córdoba de Santiago del Estero,Deportivo Riestra,5,1,2,2,2,4,2024,2026
+Central Córdoba de Santiago del Estero,Gimnasia y Esgrima La Plata,5,1,3,1,4,4,2020,2024
+Chacarita Juniors,Estudiantes de Buenos Aires,5,2,2,1,7,5,1927,1978
+Chacarita Juniors,Godoy Cruz,5,3,0,2,5,3,1974,2018
+Chacarita Juniors,Olimpo,5,0,0,5,1,9,2003,2018
+Chacarita Juniors,San Fernando,5,2,2,1,10,6,1925,1930
+Chacarita Juniors,Sportivo Barracas,5,2,0,3,7,10,1925,1930
+Chaco For Ever,Gimnasia y Esgrima La Plata,5,0,2,3,1,8,1973,1991
+Chaco For Ever,Huracán,5,0,2,3,8,11,1973,1991
+Chaco For Ever,Platense,5,2,1,2,5,7,1967,1991
+Chaco For Ever,Racing Club,5,1,3,1,1,1,1967,1991
+Chaco For Ever,Racing de Córdoba,5,3,1,1,8,3,1980,1990
+Cipolletti,San Lorenzo,5,1,1,3,2,8,1973,1980
+Colón,Independiente Rivadavia,5,3,2,0,11,5,1968,1980
+Defensa y Justicia,San Martín de San Juan,5,1,3,1,3,3,2015,2019
+Defensores de Belgrano,Nueva Chicago,5,1,1,3,10,7,1931,1934
+Del Plata,Dock Sud,5,2,1,2,5,5,1922,1926
+Del Plata,San Fernando,5,2,1,2,7,10,1922,1926
+Del Plata,Universal,5,2,1,2,5,3,1922,1926
+Deportivo Riestra,Huracán,5,1,3,1,3,3,2024,2026
+Deportivo Riestra,Lanús,5,3,1,1,6,4,2024,2026
+Deportivo Riestra,Platense,5,1,4,0,3,2,2024,2026
+Deportivo Riestra,San Lorenzo,5,1,2,2,2,3,2024,2026
+Dock Sud,General San Martín,5,2,1,2,4,4,1923,1934
+Dock Sud,Huracán,5,1,0,4,2,14,1922,1926
+Dock Sud,Progresista,5,3,2,0,10,6,1922,1926
+El Porvenir,Liberal Argentino,5,3,2,0,16,4,1928,1934
+El Porvenir,Progresista,5,2,2,1,9,4,1922,1925
+Estudiantes de Buenos Aires,Nueva Chicago,5,3,1,1,5,9,1931,1934
+Estudiantes de Buenos Aires,San Fernando,5,3,0,2,6,12,1927,1931
+Estudiantes de Buenos Aires,Talleres de Remedios de Escalada,5,1,0,4,4,10,1926,1930
+Estudiantes de La Plata,Excursionistas,5,3,0,2,14,5,1925,1930
+Estudiantes de La Plata,Liberal Argentino,5,2,0,3,6,8,1924,1928
+Estudiantes de La Plata,San Lorenzo de Mar del Plata,5,3,1,1,9,5,1967,1981
+Estudiantes de Río Cuarto,Temperley,5,1,0,4,7,7,1983,1985
+Estudiantil Porteño,Nueva Chicago,5,4,1,0,10,5,1931,1934
+Excursionistas,Gimnasia y Esgrima La Plata,5,1,3,1,6,5,1925,1930
+Excursionistas,Lanús,5,2,0,3,3,6,1925,1930
+Excursionistas,Nueva Chicago,5,1,1,3,6,8,1931,1934
+Excursionistas,Platense,5,1,0,4,5,10,1925,1930
+Excursionistas,Racing Club,5,0,1,4,1,19,1925,1930
+Excursionistas,River Plate,5,1,1,3,5,7,1925,1930
+Excursionistas,San Isidro,5,2,1,2,7,8,1925,1930
+Excursionistas,Tigre,5,0,1,4,4,9,1925,1930
+Ferro Carril Oeste,Juventud Antoniana,5,5,0,0,12,3,1971,1985
+Ferro Carril Oeste,Liberal Argentino,5,2,1,2,7,6,1924,1928
+Ferro Carril Oeste,San Lorenzo de Mar del Plata,5,4,1,0,21,9,1967,1982
+General San Martín,Huracán,5,1,0,4,1,10,1923,1926
+General San Martín,Porteño,5,2,0,3,6,7,1923,1926
+General San Martín,San Fernando,5,2,1,2,8,8,1923,1926
+General San Martín,Sportivo Barracas,5,1,2,2,2,5,1923,1934
+General San Martín,Universal,5,2,1,2,8,6,1923,1926
+Gimnasia y Esgrima La Plata,Liberal Argentino,5,2,1,2,8,5,1924,1928
+Gimnasia y Esgrima La Plata,Porteño,5,3,0,2,11,5,1916,1928
+Gimnasia y Esgrima de Buenos Aires,Tigre,5,4,0,1,13,6,1913,1917
+Gimnasia y Esgrima de Mendoza,Newell's Old Boys,5,3,0,2,8,7,1970,2026
+Gimnasia y Esgrima de Mendoza,Racing Club,5,0,2,3,6,11,1970,1981
+Gimnasia y Esgrima de Mendoza,Rosario Central,5,1,0,4,6,14,1981,2026
+Gimnasia y Esgrima de Mendoza,Vélez Sarsfield,5,2,2,1,7,5,1971,2026
+Godoy Cruz,San Martín de Tucumán,5,2,2,1,8,8,1974,2019
+Guaraní Antonio Franco,San Martín de Tucumán,5,1,2,2,10,14,1971,1982
+Huracán,San Lorenzo de Mar del Plata,5,4,0,1,14,6,1969,1980
+Independiente,Liberal Argentino,5,5,0,0,16,0,1924,1928
+Independiente Rivadavia,Sarmiento de Junín,5,4,0,1,8,5,1982,2026
+Independiente Rivadavia,Tigre,5,2,2,1,8,7,2024,2026
+Independiente Rivadavia,Unión de Santa Fe,5,1,1,3,6,9,2024,2026
+Juventud Antoniana,Racing Club,5,0,1,4,7,14,1973,1978
+Kimberley de Mar del Plata,Newell's Old Boys,5,0,0,5,3,20,1971,1983
+Lanús,Liberal Argentino,5,4,0,1,8,1,1924,1928
+Lanús,Sportivo Barracas,5,3,1,1,3,0,1920,1930
+Liberal Argentino,Platense,5,2,0,3,6,8,1924,1928
+Liberal Argentino,Quilmes,5,1,3,1,4,5,1924,1928
+Liberal Argentino,Racing Club,5,0,0,5,2,12,1924,1928
+Liberal Argentino,River Plate,5,1,0,4,4,14,1924,1928
+Liberal Argentino,San Isidro,5,1,1,3,6,9,1924,1928
+Liberal Argentino,San Lorenzo,5,0,1,4,3,12,1924,1928
+Liberal Argentino,Tigre,5,3,2,0,11,5,1924,1928
+Liberal Argentino,Vélez Sarsfield,5,1,2,2,7,6,1924,1928
+Los Andes,Platense,5,2,3,0,8,6,1969,1971
+Newell's Old Boys,San Lorenzo de Mar del Plata,5,4,0,1,18,4,1968,1976
+Nueva Chicago,Olimpo,5,1,4,0,8,5,2003,2015
+Nueva Chicago,San Fernando,5,3,2,0,8,2,1922,1931
+Nueva Chicago,Sarmiento de Junín,5,1,4,0,6,5,1982,2015
+Nueva Chicago,Tigre,5,0,1,4,2,8,1968,2015
+Patronato,Platense,5,3,2,0,7,4,1978,2022
+Platense,San Fernando,5,3,1,1,6,4,1925,1930
+Porteño,Universal,5,1,1,3,5,9,1922,1926
+Progresista,San Fernando,5,0,4,1,4,4,1922,1926
+San Fernando,Tigre,5,2,2,1,6,7,1927,1930
+San Fernando,Universal,5,1,2,2,6,6,1922,1926
+San Isidro,Talleres de Remedios de Escalada,5,1,1,3,4,9,1926,1930
+San Lorenzo de Mar del Plata,Talleres de Córdoba,5,1,0,4,4,14,1969,1980
+San Martín de Mendoza,San Martín de Tucumán,5,4,0,1,8,5,1969,1978
+San Martín de Mendoza,Unión de Santa Fe,5,0,1,4,5,13,1969,1980
+Sportivo Barracas,Vélez Sarsfield,5,1,1,3,4,5,1919,1930
+Aldosivi,Ferro Carril Oeste,4,1,0,3,3,5,1974,1975
+Aldosivi,Independiente Rivadavia,4,1,1,2,7,7,2025,2026
+Aldosivi,San Lorenzo de Mar del Plata,4,2,2,0,8,5,1974,1976
+All Boys,Almagro,4,1,2,1,3,3,1932,1934
+All Boys,Alvear,4,1,1,2,4,6,1923,1925
+All Boys,Argentino de Temperley,4,3,1,0,13,3,1932,1934
+All Boys,Barracas Central,4,1,0,3,4,13,1932,1934
+All Boys,Boca Alumni,4,2,1,1,7,1,1923,1925
+All Boys,Defensores de Belgrano,4,2,1,1,5,4,1932,1934
+All Boys,Del Plata,4,3,1,0,7,3,1923,1925
+All Boys,Estudiantil Porteño,4,2,0,2,13,8,1932,1934
+All Boys,Excursionistas,4,1,0,3,9,10,1932,1934
+All Boys,General San Martín,4,3,1,0,5,1,1923,1934
+All Boys,Ledesma,4,1,2,1,5,6,1977,1978
+All Boys,Liberal Argentino,4,3,0,1,9,5,1932,1934
+All Boys,San Martín de San Juan,4,1,2,1,3,3,2012,2013
+All Boys,Sportivo Buenos Aires,4,2,2,0,10,5,1932,1934
+All Boys,Talleres de Córdoba,4,0,2,2,2,6,1978,1980
+Almagro,Argentino de Temperley,4,1,2,1,6,6,1932,1934
+Almagro,Colón,4,2,1,1,5,8,2001,2005
+Almagro,Los Andes,4,0,4,0,6,6,1967,2001
+Almagro,Rosario Central,4,1,1,2,4,8,2001,2005
+Altos Hornos Zapla,Colón,4,1,0,3,5,9,1974,1979
+Altos Hornos Zapla,Gimnasia y Esgrima La Plata,4,3,0,1,8,5,1974,1978
+Altos Hornos Zapla,Newell's Old Boys,4,1,3,0,8,7,1974,1983
+Altos Hornos Zapla,Racing Club,4,0,0,4,1,7,1979,1983
+Altos Hornos Zapla,Talleres de Córdoba,4,1,2,1,3,3,1974,1983
+Altos Hornos Zapla,Vélez Sarsfield,4,0,1,3,2,7,1978,1983
+Alumni,Gimnasia y Esgrima de Buenos Aires,4,2,2,0,14,4,1910,1911
+Alumni,San Martín Athletic,4,4,0,0,20,3,1907,1908
+Alvear,Argentino de Banfield,4,2,0,2,3,5,1923,1926
+Alvear,Atlético Palermo,4,0,0,4,1,8,1923,1926
+Alvear,General San Martín,4,3,0,1,9,5,1923,1926
+Alvear,Huracán,4,0,0,4,4,12,1922,1926
+Alvear,Nueva Chicago,4,1,0,3,4,8,1922,1925
+Alvear,Sportivo Barracas,4,1,0,3,6,8,1922,1925
+Argentino de Banfield,Atlético Palermo,4,1,1,2,9,10,1923,1926
+Argentino de Banfield,Barracas Central,4,2,0,2,7,8,1928,1931
+Argentino de Banfield,Boca Alumni,4,1,1,2,8,8,1923,1926
+Argentino de Banfield,Defensores de Belgrano,4,3,1,0,10,4,1928,1931
+Argentino de Banfield,Del Plata,4,1,2,1,5,5,1923,1926
+Argentino de Banfield,Dock Sud,4,2,0,2,6,7,1923,1926
+Argentino de Banfield,Estudiantil Porteño,4,1,1,2,3,6,1928,1931
+Argentino de Banfield,Excursionistas,4,0,3,1,3,5,1928,1931
+Argentino de Banfield,General San Martín,4,2,1,1,5,4,1923,1926
+Argentino de Banfield,Nueva Chicago,4,1,2,1,6,6,1923,1931
+Argentino de Banfield,Sportivo Buenos Aires,4,0,0,4,1,5,1928,1931
+Argentino de Banfield,Temperley,4,0,0,4,4,8,1923,1925
+Argentino de Banfield,Universal,4,2,0,2,5,3,1923,1926
+Argentino de Quilmes,Argentino de Temperley,4,0,2,2,6,8,1932,1934
+Argentino de Quilmes,Del Plata,4,2,2,0,10,4,1923,1926
+Argentino de Quilmes,Progresista,4,2,1,1,7,7,1923,1926
+Argentino de Quilmes,San Martín Athletic,4,3,1,0,9,3,1907,1908
+Argentino de Quilmes,Sportiva Argentina,4,4,0,0,8,3,1912,1913
+Argentino de Temperley,Banfield,4,1,0,3,3,7,1932,1934
+Argentino de Temperley,Barracas Central,4,1,1,2,4,8,1932,1934
+Argentino de Temperley,Colegiales,4,1,1,2,5,7,1932,1934
+Argentino de Temperley,Defensores de Belgrano,4,2,1,1,8,8,1932,1934
+Argentino de Temperley,El Porvenir,4,2,0,2,3,6,1932,1934
+Argentino de Temperley,Estudiantes de Buenos Aires,4,2,1,1,3,4,1932,1934
+Argentino de Temperley,Estudiantil Porteño,4,1,0,3,6,8,1932,1934
+Argentino de Temperley,Excursionistas,4,1,1,2,4,8,1932,1934
+Argentino de Temperley,Liberal Argentino,4,1,1,2,5,8,1932,1934
+Argentino de Temperley,Nueva Chicago,4,1,1,2,5,9,1932,1934
+Argentino de Temperley,Sportivo Barracas,4,2,2,0,3,1,1932,1934
+Argentino de Temperley,Sportivo Buenos Aires,4,1,2,1,9,12,1932,1934
+Argentino del Sud,Huracán,4,1,1,2,2,7,1927,1930
+Argentino del Sud,San Fernando,4,0,1,3,3,10,1927,1930
+Argentinos Juniors,Central Córdoba de Rosario,4,2,1,1,9,4,1958,1959
+Argentinos Juniors,Central Norte,4,2,1,1,12,2,1976,1985
+Argentinos Juniors,Deportivo Armenio,4,4,0,0,13,2,1988,1989
+Argentinos Juniors,Deportivo Morón,4,1,0,3,4,6,1969,1969
+Argentinos Juniors,Estudiantil Porteño,4,1,1,2,7,7,1927,1930
+Argentinos Juniors,Excursionistas,4,2,2,0,7,3,1927,1930
+Argentinos Juniors,Gimnasia y Tiro,4,1,2,1,1,1,1994,1998
+Argentinos Juniors,Ledesma,4,2,1,1,7,6,1977,1984
+Argentinos Juniors,Sportivo Buenos Aires,4,2,1,1,2,2,1927,1930
+Arsenal,Barracas Central,4,0,1,3,2,5,2022,2023
+Arsenal,Platense,4,0,2,2,2,5,2021,2023
+Arsenal,Temperley,4,2,1,1,5,3,2015,2018
+Atlanta,Central Córdoba de Rosario,4,2,1,1,6,6,1958,1959
+Atlanta,Deportivo Morón,4,3,1,0,7,2,1968,1969
+Atlanta,Ledesma,4,1,2,1,7,5,1976,1977
+Atlanta,San Fernando,4,0,1,3,2,6,1927,1930
+Atlanta,Sportiva Argentina,4,3,1,0,14,5,1912,1913
+Atlanta,Talleres de Córdoba,4,0,1,3,5,14,1975,1984
+Atlético Concepción,Ferro Carril Oeste,4,1,1,2,4,7,1980,1982
+Atlético Concepción,Independiente,4,1,0,3,2,6,1980,1982
+Atlético Palermo,Barracas Central,4,2,0,2,8,8,1922,1934
+Atlético Palermo,Defensores de Belgrano,4,1,0,3,4,8,1922,1934
+Atlético Palermo,Estudiantes de Buenos Aires,4,2,0,2,8,8,1922,1934
+Atlético Palermo,Estudiantil Porteño,4,0,0,4,2,9,1922,1934
+Atlético Palermo,Progresista,4,2,1,1,6,6,1923,1926
+Atlético Palermo,Sportivo Buenos Aires,4,2,1,1,5,8,1922,1934
+Atlético Tucumán,Deportivo Riestra,4,0,0,4,0,7,2024,2025
+Atlético Tucumán,San Lorenzo de Mar del Plata,4,2,0,2,6,5,1974,1981
+Atlético de Rafaela,Defensa y Justicia,4,1,0,3,4,8,2015,2017
+Banfield,Deportivo Mandiyú,4,1,1,2,3,5,1994,1995
+Banfield,Huracán Corrientes,4,2,2,0,6,3,1968,1997
+Banfield,Racing de Córdoba,4,1,0,3,4,9,1967,1988
+Banfield Athletic,Belgrano Athletic,4,0,0,4,1,9,1897,1898
+Banfield Athletic,Lanús Athletic,4,0,0,4,3,22,1897,1898
+Banfield Athletic,Lomas Athletic,4,0,0,4,0,15,1897,1898
+Banfield Athletic,Palermo Athletic,4,0,0,4,2,5,1897,1898
+Barracas Athletic,San Isidro,4,0,0,4,3,11,1906,1907
+Barracas Athletic,San Martín Athletic,4,1,1,2,9,2,1906,1907
+Barracas Central,Chacarita Juniors,4,1,1,2,4,9,1927,1930
+Barracas Central,Colón,4,2,1,1,5,4,2022,2023
+Barracas Central,Instituto,4,3,1,0,7,2,2023,2024
+Barracas Central,San Fernando,4,1,1,2,9,9,1927,1931
+Barracas Central,Talleres de Remedios de Escalada,4,1,1,2,4,7,1926,1930
+Belgrano Athletic,Belgrano Extra,4,4,0,0,17,8,1897,1906
+Belgrano Athletic,Boca Juniors,4,2,1,1,9,6,1913,1916
+Belgrano Athletic,Estudiantil Porteño,4,1,0,3,10,11,1913,1916
+Belgrano Athletic,Ferro Carril Oeste,4,2,1,1,4,4,1913,1916
+Belgrano Athletic,Lobos,4,2,1,1,4,4,1898,1899
+Belgrano Athletic,Palermo Athletic,4,4,0,0,31,2,1897,1898
+Belgrano Athletic,San Martín Athletic,4,4,0,0,23,6,1907,1908
+Belgrano de Córdoba,Desamparados,4,0,3,1,6,8,1972,1974
+Belgrano de Córdoba,Patronato,4,1,2,1,7,5,2016,2019
+Boca Alumni,El Porvenir,4,0,1,3,2,4,1922,1925
+Boca Alumni,General San Martín,4,2,0,2,4,4,1923,1926
+Boca Alumni,Nueva Chicago,4,0,1,3,5,10,1922,1925
+Boca Alumni,Sportivo Barracas,4,0,3,1,3,5,1922,1925
+Boca Alumni,Temperley,4,0,0,4,1,5,1923,1925
+Boca Alumni,Universal,4,2,0,2,5,4,1922,1926
+Boca Juniors,Central Córdoba de Rosario,4,3,0,1,8,4,1958,1959
+Boca Juniors,Cipolletti,4,2,1,1,9,7,1977,1979
+Boca Juniors,Comercio,4,4,0,0,7,1,1913,1915
+Boca Juniors,Dock Sud,4,4,0,0,13,3,1922,1926
+Boca Juniors,Excursionistas,4,2,2,0,6,4,1927,1930
+Boca Juniors,Gimnasia y Tiro,4,4,0,0,11,0,1994,1998
+Boca Juniors,San Martín de Mendoza,4,0,2,2,1,3,1967,1980
+Boca Juniors,Sportivo Buenos Aires,4,4,0,0,10,2,1927,1930
+Boca Juniors,Universal,4,3,1,0,12,1,1922,1926
+Central Córdoba de Rosario,Estudiantes de La Plata,4,2,0,2,9,11,1958,1959
+Central Córdoba de Rosario,Gimnasia y Esgrima La Plata,4,2,1,1,10,10,1958,1959
+Central Córdoba de Rosario,Huracán,4,1,2,1,4,8,1958,1959
+Central Córdoba de Rosario,Independiente,4,0,1,3,3,11,1958,1959
+Central Córdoba de Rosario,Lanús,4,2,1,1,13,11,1958,1959
+Central Córdoba de Rosario,Newell's Old Boys,4,2,0,2,5,5,1958,1959
+Central Córdoba de Rosario,Racing Club,4,1,0,3,6,12,1958,1959
+Central Córdoba de Rosario,River Plate,4,1,0,3,6,11,1958,1959
+Central Córdoba de Rosario,Rosario Central,4,2,1,1,5,4,1958,1959
+Central Córdoba de Rosario,San Lorenzo,4,0,0,4,2,12,1958,1959
+Central Córdoba de Rosario,Vélez Sarsfield,4,1,1,2,7,8,1958,1959
+Central Córdoba de Santiago del Estero,Instituto,4,2,0,2,4,4,2023,2026
+Central Norte,Chacarita Juniors,4,2,0,2,5,10,1977,1985
+Central Norte,Ferro Carril Oeste,4,0,1,3,2,7,1976,1980
+Central Norte,Gimnasia y Esgrima de Jujuy,4,1,3,0,7,5,1980,1982
+Central Norte,Newell's Old Boys,4,1,1,2,4,9,1976,1980
+Central Norte,Quilmes,4,1,0,3,2,6,1977,1980
+Central Norte,Talleres de Córdoba,4,0,1,3,4,9,1976,1982
+Chacarita Juniors,Estudiantil Porteño,4,2,2,0,9,4,1927,1930
+Chacarita Juniors,Excursionistas,4,3,0,1,7,5,1927,1930
+Chacarita Juniors,Porteño,4,3,1,0,10,4,1925,1928
+Chacarita Juniors,Racing de Córdoba,4,0,2,2,1,4,1984,1986
+Chacarita Juniors,San Lorenzo de Mar del Plata,4,3,1,0,9,4,1968,1973
+Chacarita Juniors,Sportivo Buenos Aires,4,3,1,0,9,5,1927,1930
+Chacarita Juniors,Sportivo Palermo,4,2,1,1,3,4,1927,1930
+Chaco For Ever,Deportivo Español,4,2,1,1,5,5,1990,1991
+Chaco For Ever,Instituto,4,0,1,3,2,10,1979,1990
+Chaco For Ever,Talleres de Córdoba,4,1,1,2,5,7,1990,1991
+Chaco For Ever,Unión de Santa Fe,4,2,2,0,7,5,1990,1991
+Cipolletti,Rosario Central,4,1,0,3,6,11,1977,1979
+Colegiales,General San Martín,4,2,1,1,5,3,1923,1934
+Colegiales,Lanús,4,1,1,2,4,9,1920,1930
+Colegiales,Liberal Argentino,4,1,3,0,5,4,1932,1934
+Colegiales,Progresista,4,2,0,2,3,4,1922,1925
+Comercio,Estudiantes de Buenos Aires,4,0,1,3,4,12,1913,1915
+Comercio,Estudiantil Porteño,4,1,2,1,6,6,1913,1915
+Comercio,Quilmes,4,1,0,3,1,9,1913,1915
+Comercio,San Isidro,4,0,1,3,3,11,1913,1915
+Círculo Deportivo,Newell's Old Boys,4,0,0,4,2,8,1977,1985
+Círculo Deportivo,San Lorenzo,4,0,1,3,0,9,1977,1985
+Defensa y Justicia,Instituto,4,1,0,3,2,7,2023,2026
+Defensa y Justicia,Olimpo,4,0,4,0,2,2,2015,2018
+Defensa y Justicia,Quilmes,4,2,1,1,5,2,2015,2017
+Defensa y Justicia,Temperley,4,3,0,1,9,5,2015,2018
+Defensores de Belgrano,Porteño,4,1,1,2,7,8,1915,1928
+Defensores de Belgrano,San Fernando,4,1,1,2,2,11,1927,1931
+Defensores de Belgrano,Talleres de Remedios de Escalada,4,1,1,2,4,5,1926,1930
+Del Plata,General San Martín,4,2,1,1,8,3,1923,1926
+Deportivo Armenio,Deportivo Español,4,0,2,2,1,4,1988,1989
+Deportivo Armenio,Estudiantes de La Plata,4,0,1,3,3,9,1988,1989
+Deportivo Armenio,Gimnasia y Esgrima La Plata,4,0,3,1,1,2,1988,1989
+Deportivo Armenio,Independiente,4,0,2,2,3,8,1988,1989
+Deportivo Armenio,Instituto,4,2,1,1,4,3,1988,1989
+Deportivo Armenio,Newell's Old Boys,4,1,1,2,8,8,1988,1989
+Deportivo Armenio,Racing Club,4,0,3,1,4,6,1988,1989
+Deportivo Armenio,Racing de Córdoba,4,1,2,1,2,3,1988,1989
+Deportivo Armenio,River Plate,4,1,1,2,6,8,1988,1989
+Deportivo Armenio,Rosario Central,4,0,2,2,4,6,1988,1989
+Deportivo Armenio,San Lorenzo,4,0,2,2,2,6,1988,1989
+Deportivo Armenio,Talleres de Córdoba,4,2,0,2,8,5,1988,1989
+Deportivo Armenio,Vélez Sarsfield,4,0,3,1,3,6,1988,1989
+Deportivo Español,Gimnasia y Tiro,4,2,1,1,5,5,1994,1998
+Deportivo Español,Quilmes,4,2,1,1,8,6,1967,1992
+Deportivo Español,San Martín de Tucumán,4,2,1,1,5,4,1989,1993
+Deportivo Español,Temperley,4,2,2,0,4,0,1986,1987
+Deportivo Mandiyú,Instituto,4,3,0,1,9,5,1989,1990
+Deportivo Mandiyú,Racing de Córdoba,4,2,2,0,6,1,1989,1990
+Deportivo Morón,Gimnasia y Esgrima La Plata,4,1,1,2,5,7,1968,1969
+Deportivo Morón,Los Andes,4,2,1,1,7,4,1969,1969
+Deportivo Morón,Newell's Old Boys,4,3,0,1,5,1,1969,1969
+Deportivo Morón,Platense,4,1,0,3,8,7,1968,1969
+Deportivo Morón,Quilmes,4,0,1,3,0,4,1968,1969
+Deportivo Morón,Unión de Santa Fe,4,0,3,1,3,6,1968,1969
+Deportivo Riestra,Gimnasia y Esgrima La Plata,4,1,2,1,3,3,2024,2025
+Deportivo Riestra,River Plate,4,2,1,1,4,4,2024,2025
+Deportivo Riestra,Rosario Central,4,0,3,1,2,4,2024,2025
+Desamparados,Estudiantes de La Plata,4,0,2,2,2,7,1969,1974
+Dock Sud,Universal,4,1,2,1,3,1,1922,1926
+El Porvenir,General San Martín,4,2,1,1,4,2,1923,1934
+El Porvenir,Platense,4,0,1,3,4,9,1925,1930
+El Porvenir,Temperley,4,1,1,2,2,3,1923,1925
+El Porvenir,Universal,4,3,1,0,4,2,1922,1924
+Estudiantes de Buenos Aires,Newell's Old Boys,4,0,2,2,4,9,1977,1978
+Estudiantes de La Plata,Gimnasia y Tiro,4,2,1,1,7,5,1994,1998
+Estudiantes de La Plata,Independiente Rivadavia,4,2,2,0,6,4,1968,2025
+Estudiantes de La Plata,Ledesma,4,1,1,2,4,6,1976,1978
+Estudiantes de La Plata,San Telmo,4,3,1,0,7,4,1976,1976
+Estudiantes de La Plata,Sportiva Argentina,4,4,0,0,13,1,1912,1913
+Estudiantes de La Plata,Unión San Vicente,4,4,0,0,14,4,1983,1984
+Estudiantes de Río Cuarto,Huracán,4,1,1,2,4,5,1984,2026
+Estudiantes de Río Cuarto,River Plate,4,0,1,3,4,8,1984,2026
+Estudiantil Porteño,San Fernando,4,2,1,1,5,3,1927,1931
+Estudiantil Porteño,Talleres de Remedios de Escalada,4,1,0,3,5,8,1926,1930
+Excursionistas,San Fernando,4,1,1,2,6,12,1927,1931
+Excursionistas,Talleres de Remedios de Escalada,4,1,1,2,3,4,1926,1930
+Ferro Carril Oeste,Gimnasia y Tiro,4,2,2,0,7,5,1994,1998
+Ferro Carril Oeste,Ledesma,4,3,0,1,8,6,1978,1979
+Ferro Carril Oeste,Los Andes,4,2,0,2,9,11,1961,1971
+General Roca,Racing de Córdoba,4,1,1,2,5,6,1978,1982
+General Roca,Vélez Sarsfield,4,0,2,2,2,8,1978,1982
+General San Martín,Nueva Chicago,4,0,2,2,2,6,1923,1934
+General San Martín,Progresista,4,1,1,2,1,7,1923,1926
+Gimnasia y Esgrima La Plata,Gimnasia y Esgrima de Mendoza,4,2,1,1,7,5,1970,2026
+Gimnasia y Esgrima La Plata,Gimnasia y Tiro,4,2,1,1,7,3,1994,1998
+Gimnasia y Esgrima La Plata,Juventud Alianza,4,3,0,1,12,5,1967,1975
+Gimnasia y Esgrima La Plata,San Fernando,4,1,0,3,4,6,1927,1930
+Gimnasia y Esgrima de Buenos Aires,Sportiva Argentina,4,3,1,0,11,3,1912,1913
+Gimnasia y Esgrima de Jujuy,Gimnasia y Tiro,4,1,3,0,1,0,1981,1998
+Gimnasia y Esgrima de Jujuy,Godoy Cruz,4,2,2,0,6,4,2007,2009
+Gimnasia y Esgrima de Jujuy,Nueva Chicago,4,2,1,1,6,3,1982,2007
+Gimnasia y Esgrima de Jujuy,Olimpo,4,1,0,3,2,7,2006,2008
+Gimnasia y Esgrima de Jujuy,San Martín de San Juan,4,1,1,2,10,12,1970,2008
+Gimnasia y Esgrima de Jujuy,San Martín de Tucumán,4,2,1,1,4,3,1970,2009
+Gimnasia y Esgrima de Jujuy,Tigre,4,0,1,3,1,6,2008,2009
+Gimnasia y Esgrima de Mendoza,Independiente Rivadavia,4,0,2,2,4,10,1982,2026
+Gimnasia y Esgrima de Mendoza,Instituto,4,2,0,2,2,2,1983,2026
+Gimnasia y Esgrima de Mendoza,River Plate,4,1,1,2,4,6,1970,1975
+Gimnasia y Esgrima de Mendoza,San Martín de Tucumán,4,3,1,0,10,4,1970,1975
+Gimnasia y Esgrima de Mendoza,Unión de Santa Fe,4,1,1,2,3,7,1978,2026
+Gimnasia y Tiro,Lanús,4,0,1,3,2,9,1994,1998
+Gimnasia y Tiro,Racing Club,4,0,2,2,4,6,1994,1998
+Gimnasia y Tiro,Rosario Central,4,1,1,2,2,4,1994,1998
+Gimnasia y Tiro,San Lorenzo,4,0,1,3,2,10,1994,1998
+Guaraní Antonio Franco,Platense,4,0,2,2,1,4,1982,1985
+Guaraní Antonio Franco,Talleres de Córdoba,4,1,1,2,5,8,1981,1985
+Huracán,Kimberley de Mar del Plata,4,2,1,1,9,4,1971,1979
+Huracán Corrientes,Newell's Old Boys,4,1,0,3,5,7,1968,1997
+Huracán de Comodoro Rivadavia,San Lorenzo de Mar del Plata,4,2,1,1,5,6,1974,1976
+Huracán de San Rafael,Newell's Old Boys,4,0,0,4,2,15,1974,1981
+Huracán de Tres Arroyos,Lanús,4,0,1,3,4,9,2002,2005
+Independiente,Ledesma,4,3,0,1,8,2,1977,1979
+Independiente,Sportiva Argentina,4,4,0,0,12,1,1912,1913
+Independiente Rivadavia,Lanús,4,1,1,2,3,4,1968,2025
+Instituto,Olimpo,4,0,3,1,2,4,2005,2006
+Instituto,San Martín de Tucumán,4,0,1,3,2,6,1973,1989
+Juventud Antoniana,Talleres de Córdoba,4,0,1,3,6,15,1975,1978
+Kimberley de Buenos Aires,Sportiva Argentina,4,4,0,0,6,0,1912,1913
+Kimberley de Mar del Plata,Talleres de Córdoba,4,1,1,2,10,8,1970,1979
+Kimberley de Mar del Plata,Vélez Sarsfield,4,0,2,2,5,10,1970,1983
+Lanús,Porteño,4,2,1,1,12,2,1920,1928
+Lanús,San Fernando,4,1,3,0,7,6,1927,1930
+Lanús Athletic,Lobos,4,0,0,4,1,4,1898,1899
+Lanús Athletic,Palermo Athletic,4,4,0,0,17,1,1897,1898
+Ledesma,Racing Club,4,0,1,3,3,7,1976,1978
+Ledesma,San Martín de Tucumán,4,1,1,2,2,4,1976,1979
+Liberal Argentino,Nueva Chicago,4,0,1,3,3,10,1932,1934
+Loma Negra,River Plate,4,0,3,1,0,1,1981,1983
+Lomas Academicals,Lomas Athletic,4,2,0,2,6,7,1895,1896
+Lomas Academicals,Retiro Athletic,4,4,0,0,9,1,1895,1896
+Lomas Athletic,Palermo Athletic,4,4,0,0,18,2,1897,1898
+Los Andes,Tigre,4,2,1,1,7,3,1967,1968
+Nueva Chicago,Progresista,4,1,2,1,10,10,1922,1925
+Nueva Chicago,Racing de Córdoba,4,2,0,2,6,10,1982,1983
+Nueva Chicago,Universal,4,3,1,0,7,3,1922,1924
+Olimpo,Sarmiento de Junín,4,1,2,1,2,2,2015,2017
+Patronato,Tigre,4,2,0,2,5,5,2017,2022
+Platense,San Martín de Mendoza,4,1,2,1,7,5,1967,1976
+Porteño,San Martín Athletic,4,1,1,2,6,8,1907,1908
+Porteño,Sportiva Argentina,4,4,0,0,8,4,1912,1913
+Progresista,Sportivo Barracas,4,1,1,2,8,10,1922,1925
+Quilmes,San Martín Athletic,4,4,0,0,18,3,1907,1908
+Quilmes,San Martín de Mendoza,4,2,1,1,14,6,1967,1978
+Quilmes,San Martín de San Juan,4,1,1,2,2,5,2013,2017
+Quilmes,San Telmo,4,3,1,0,10,4,1976,1976
+Quilmes,Sportivo Barracas,4,2,2,0,2,1,1927,1930
+Racing Club,Renato Cesarini,4,1,0,3,3,8,1982,1983
+Racing Club,San Fernando,4,1,2,1,8,5,1927,1930
+Racing de Córdoba,Renato Cesarini,4,2,1,1,9,8,1982,1983
+Racing de Córdoba,San Martín de Tucumán,4,2,1,1,3,1,1982,1989
+Racing de Córdoba,Unión San Vicente,4,2,2,0,9,2,1982,1983
+River Plate,San Fernando,4,2,1,1,4,2,1927,1930
+River Plate,San Lorenzo de Mar del Plata,4,3,0,1,13,5,1967,1973
+Rosario Central,San Martín de Mendoza,4,3,0,1,8,4,1967,1976
+San Fernando,San Isidro,4,2,1,1,7,7,1927,1930
+San Fernando,Sportivo Buenos Aires,4,1,0,3,2,5,1927,1931
+San Fernando,Talleres de Remedios de Escalada,4,0,0,4,1,8,1927,1930
+San Martín de San Juan,Sarmiento de Junín,4,1,1,2,5,5,2015,2025
+San Martín de San Juan,Temperley,4,2,0,2,3,2,2015,2018
+Sportivo Barracas,Universal,4,1,1,2,5,5,1922,1925
+Sportivo Buenos Aires,Talleres de Remedios de Escalada,4,1,0,3,4,7,1926,1930
+Sportivo Palermo,Talleres de Remedios de Escalada,4,2,1,1,6,5,1926,1930
+Temperley,Tigre,4,3,1,0,8,3,2015,2018
+Unión San Vicente,Unión de Santa Fe,4,0,1,3,0,5,1982,1983
+Aldosivi,Atlético de Rafaela,3,2,0,1,4,3,2015,2017
+Aldosivi,San Martín de Tucumán,3,1,1,1,3,2,1974,2019
+Aldosivi,Temperley,3,0,2,1,1,2,2015,2017
+All Boys,Argentino de Banfield,3,0,1,2,3,6,1923,1925
+All Boys,Cipolletti,3,1,1,1,9,10,1973,1975
+All Boys,Juventud Antoniana,3,2,1,0,5,3,1973,1978
+All Boys,Porteño,3,1,2,0,6,4,1923,1925
+All Boys,Progresista,3,1,1,1,4,2,1923,1925
+All Boys,San Fernando,3,2,1,0,6,4,1923,1925
+All Boys,San Martín de Mendoza,3,1,0,2,2,4,1973,1976
+All Boys,San Martín de Tucumán,3,1,1,1,5,4,1973,1975
+All Boys,San Telmo,3,2,0,1,5,4,1976,1976
+All Boys,Sportivo Palermo,3,2,0,1,4,6,1923,1932
+All Boys,Universal,3,1,2,0,2,1,1923,1925
+Almagro,Argentino de Banfield,3,1,2,0,4,0,1928,1931
+Almagro,Floresta,3,2,1,0,6,2,1914,1915
+Alvear,Argentino de Quilmes,3,2,1,0,2,1,1923,1926
+Alvear,Sportsman,3,0,2,1,5,6,1924,1926
+Alvear,Temperley,3,0,0,3,2,9,1923,1925
+Argentino de Banfield,Banfield,3,1,1,1,4,5,1928,1931
+Argentino de Banfield,Estudiantes de Buenos Aires,3,1,0,2,6,5,1928,1931
+Argentino de Banfield,Estudiantes de La Plata,3,0,1,2,2,7,1923,1930
+Argentino de Banfield,Ferro Carril Oeste,3,1,1,1,7,9,1928,1930
+Argentino de Banfield,Independiente,3,0,0,3,3,12,1928,1930
+Argentino de Banfield,Quilmes,3,0,0,3,3,8,1928,1930
+Argentino de Banfield,San Lorenzo,3,0,0,3,3,12,1928,1930
+Argentino de Banfield,Sportsman,3,3,0,0,6,3,1924,1926
+Argentino de Banfield,Vélez Sarsfield,3,1,1,1,5,3,1928,1930
+Argentino de Quilmes,Argentino del Sud,3,0,2,1,3,4,1927,1930
+Argentino de Quilmes,Sportsman,3,2,1,0,4,2,1924,1926
+Argentino de Quilmes,Talleres de Remedios de Escalada,3,0,1,2,1,2,1927,1930
+Argentino de Quilmes,Temperley,3,2,0,1,4,3,1923,1925
+Argentino de Quilmes,Universal,3,1,1,1,3,3,1923,1926
+Argentino del Sud,Argentinos Juniors,3,0,0,3,1,9,1927,1930
+Argentino del Sud,Boca Juniors,3,0,0,3,0,12,1927,1930
+Argentino del Sud,Chacarita Juniors,3,1,1,1,3,4,1927,1930
+Argentino del Sud,El Porvenir,3,0,1,2,1,3,1928,1930
+Argentino del Sud,Sportivo Barracas,3,0,0,3,1,6,1927,1930
+Argentinos Juniors,Huracán de Comodoro Rivadavia,3,3,0,0,6,0,1971,1976
+Argentinos Juniors,Juventud Antoniana,3,3,0,0,7,2,1971,1983
+Argentinos Juniors,San Isidro,3,2,1,0,5,1,1927,1930
+Argentinos Juniors,San Martín de Mendoza,3,2,1,0,7,4,1971,1980
+Argentinos Juniors,Sportsman,3,1,2,0,3,1,1924,1926
+Argentinos Juniors,Unión Talleres,3,0,1,2,2,7,1934,1934
+Atlanta,Atlético Tucumán,3,0,0,3,2,11,1973,1974
+Atlanta,Bartolomé Mitre,3,2,1,0,14,4,1972,1975
+Atlanta,Belgrano de Córdoba,3,1,0,2,3,5,1973,1977
+Atlanta,Chaco For Ever,3,1,2,0,4,2,1973,1974
+Atlanta,El Porvenir,3,1,0,2,4,2,1928,1930
+Atlanta,Floresta,3,2,1,0,5,1,1914,1915
+Atlanta,Gimnasia y Esgrima de Jujuy,3,1,1,1,8,4,1970,1973
+Atlanta,Kimberley de Mar del Plata,3,1,0,2,1,5,1970,1973
+Atlanta,San Lorenzo de Mar del Plata,3,1,0,2,3,6,1972,1974
+Atlético Palermo,Estudiantes de La Plata,3,0,0,3,1,6,1920,1923
+Atlético Palermo,Lanús,3,0,1,2,4,9,1920,1922
+Atlético Palermo,Sportsman,3,1,1,1,3,4,1924,1926
+Atlético Palermo,Temperley,3,1,1,1,3,5,1923,1925
+Atlético Palermo,Universal,3,2,0,1,8,3,1923,1926
+Atlético Tucumán,Atlético de Rafaela,3,2,0,1,4,1,2016,2017
+Atlético Tucumán,Chaco For Ever,3,1,2,0,5,2,1973,1974
+Atlético Tucumán,Ferro Carril Oeste,3,2,1,0,5,3,1973,1975
+Atlético Tucumán,Kimberley de Mar del Plata,3,1,2,0,4,3,1973,1984
+Atlético Tucumán,Quilmes,3,1,0,2,5,4,1976,2017
+Atlético de Rafaela,Huracán,3,1,1,1,4,4,2015,2017
+Atlético de Rafaela,Nueva Chicago,3,1,2,0,5,3,2004,2015
+Atlético de Rafaela,Patronato,3,2,0,1,7,3,2016,2017
+Atlético de Rafaela,Talleres de Córdoba,3,1,0,2,1,5,2004,2017
+Atlético de Rafaela,Temperley,3,1,1,1,2,3,2015,2017
+Banfield,Comercio,3,3,0,0,10,4,1913,1915
+Banfield,Deportivo Morón,3,3,0,0,6,2,1969,1969
+Banfield,Desamparados,3,3,0,0,11,1,1972,1974
+Banfield,Gimnasia y Esgrima de Buenos Aires,3,2,0,1,4,4,1915,1917
+Banfield,Kimberley de Mar del Plata,3,1,2,0,7,2,1970,1971
+Bartolomé Mitre,Colón,3,0,0,3,3,8,1972,1975
+Belgrano Athletic,Comercio,3,2,1,0,7,5,1913,1915
+Belgrano Athletic,Estudiantes de La Plata,3,0,1,2,3,6,1912,1916
+Belgrano Athletic,Huracán,3,1,0,2,3,6,1914,1916
+Belgrano de Córdoba,Gimnasia y Esgrima de Mendoza,3,1,1,1,2,2,1972,1981
+Belgrano de Córdoba,Los Andes,3,0,2,1,3,6,1968,2001
+Belgrano de Córdoba,Temperley,3,0,1,2,3,5,2015,2018
+Boca Alumni,Sportsman,3,1,1,1,2,3,1924,1926
+Boca Juniors,Deportivo Riestra,3,1,1,1,2,4,2024,2026
+Boca Juniors,Gimnasia y Esgrima de Buenos Aires,3,1,2,0,4,2,1915,1917
+Boca Juniors,Kimberley de Mar del Plata,3,3,0,0,6,1,1970,1973
+Boca Juniors,Unión Talleres,3,2,0,1,6,3,1934,1934
+Caledonians,Saint Andrew's,3,0,1,2,4,10,1891,1891
+Central Córdoba de Santiago del Estero,Chacarita Juniors,3,1,1,1,5,5,1968,1971
+Central Córdoba de Santiago del Estero,Gimnasia y Esgrima de Mendoza,3,0,0,3,1,4,1971,2026
+Central Córdoba de Santiago del Estero,Independiente Rivadavia,3,1,1,1,3,2,2024,2025
+Central Córdoba de Santiago del Estero,Patronato,3,1,0,2,4,6,2020,2022
+Central Córdoba de Santiago del Estero,San Lorenzo de Mar del Plata,3,3,0,0,7,2,1967,1968
+Chacarita Juniors,Cipolletti,3,0,1,2,1,3,1973,1977
+Chacarita Juniors,El Porvenir,3,3,0,0,12,4,1925,1930
+Chacarita Juniors,Patronato,3,0,1,2,3,7,1978,2018
+Chacarita Juniors,San Isidro,3,2,1,0,9,5,1927,1930
+Chacarita Juniors,San Martín de San Juan,3,1,0,2,4,6,1968,2018
+Chacarita Juniors,Unión Talleres,3,1,1,1,2,3,1934,1934
+Chaco For Ever,Lanús,3,1,0,2,4,6,1967,1991
+Chaco For Ever,Quilmes,3,0,0,3,5,10,1967,1980
+Chaco For Ever,San Lorenzo de Mar del Plata,3,2,1,0,6,2,1967,1974
+Chaco For Ever,San Martín de Mendoza,3,1,0,2,3,4,1967,1974
+Cipolletti,Colón,3,1,1,1,4,3,1973,1980
+Cipolletti,San Lorenzo de Mar del Plata,3,2,1,0,5,3,1973,1980
+Cipolletti,San Martín de Tucumán,3,0,1,2,2,4,1973,1975
+Cipolletti,Vélez Sarsfield,3,1,1,1,3,4,1973,1975
+Colegiales,Platense,3,1,1,1,1,2,1925,1930
+Colegiales,Temperley,3,0,0,3,2,8,1923,1925
+Colegiales,Universal,3,2,1,0,5,3,1922,1924
+Colón,Juventud Antoniana,3,2,1,0,7,4,1973,1975
+Colón,San Lorenzo de Mar del Plata,3,2,0,1,3,3,1973,1976
+Colón,San Martín de Mendoza,3,1,0,2,5,6,1973,1978
+Comercio,Ferro Carril Oeste,3,1,0,2,7,11,1913,1915
+Comercio,Platense,3,0,1,2,3,9,1913,1915
+Comercio,Racing Club,3,0,0,3,1,11,1913,1915
+Comercio,River Plate,3,0,0,3,2,10,1913,1915
+Defensa y Justicia,Independiente Rivadavia,3,0,0,3,2,6,2024,2025
+Del Plata,Sportsman,3,0,1,2,2,5,1924,1926
+Del Plata,Temperley,3,2,1,0,3,1,1923,1924
+Deportivo Morón,Ferro Carril Oeste,3,0,3,0,1,1,1968,1969
+Deportivo Riestra,Estudiantes de La Plata,3,1,0,2,2,3,2024,2026
+Deportivo Riestra,Godoy Cruz,3,1,1,1,5,5,2024,2025
+Deportivo Riestra,Newell's Old Boys,3,0,2,1,4,6,2024,2026
+Deportivo Riestra,Sarmiento de Junín,3,2,0,1,6,3,2024,2025
+Deportivo Riestra,Unión de Santa Fe,3,0,2,1,1,3,2024,2026
+Desamparados,Huracán,3,1,0,2,6,6,1969,1973
+Desamparados,Rosario Central,3,0,0,3,1,4,1973,1974
+Dock Sud,Sportsman,3,0,3,0,1,1,1924,1926
+Dock Sud,Temperley,3,1,1,1,2,1,1923,1925
+El Porvenir,Gimnasia y Esgrima La Plata,3,1,0,2,4,7,1928,1930
+El Porvenir,Lanús,3,0,1,2,1,5,1928,1930
+El Porvenir,Racing Club,3,1,1,1,3,4,1928,1930
+El Porvenir,River Plate,3,0,0,3,2,8,1928,1930
+El Porvenir,San Isidro,3,1,2,0,4,3,1928,1930
+El Porvenir,Talleres de Remedios de Escalada,3,0,1,2,1,7,1928,1930
+El Porvenir,Tigre,3,0,1,2,3,10,1928,1930
+Estudiantes de La Plata,Floresta,3,3,0,0,9,0,1914,1915
+Estudiantes de La Plata,Juventud Antoniana,3,3,0,0,13,3,1973,1978
+Estudiantes de La Plata,San Martín de Mendoza,3,3,0,0,8,1,1967,1973
+Estudiantes de La Plata,Unión Talleres,3,2,1,0,4,1,1934,1934
+Estudiantil Porteño,Gimnasia y Esgrima de Buenos Aires,3,2,0,1,10,6,1915,1917
+Excursionistas,Huracán,3,2,0,1,4,2,1927,1930
+Ferro Carril Oeste,Gimnasia y Esgrima de Buenos Aires,3,0,2,1,3,7,1915,1917
+Ferro Carril Oeste,Huracán de Comodoro Rivadavia,3,3,0,0,5,0,1971,1976
+Ferro Carril Oeste,Independiente Rivadavia,3,2,1,0,3,1,1973,1982
+Ferro Carril Oeste,San Fernando,3,2,1,0,8,3,1927,1930
+Ferro Carril Oeste,San Telmo,3,1,1,1,7,6,1976,1976
+Ferro Carril Oeste,Unión Talleres,3,2,1,0,9,5,1934,1934
+Flores,Lomas Academicals,3,2,0,1,8,3,1895,1896
+Floresta,Gimnasia y Esgrima de Buenos Aires,3,1,1,1,2,5,1914,1915
+Floresta,Independiente,3,0,0,3,1,7,1914,1915
+Floresta,Kimberley de Buenos Aires,3,0,1,2,5,7,1914,1915
+Floresta,Porteño,3,0,0,3,3,11,1914,1915
+General San Martín,Sportsman,3,0,2,1,2,2,1924,1926
+General San Martín,Temperley,3,0,1,2,2,12,1923,1925
+Gimnasia y Esgrima La Plata,Juventud Antoniana,3,1,0,2,4,7,1971,1985
+Gimnasia y Esgrima La Plata,Unión Talleres,3,0,2,1,5,6,1934,1934
+Gimnasia y Esgrima de Buenos Aires,Huracán,3,1,1,1,7,6,1915,1917
+Gimnasia y Esgrima de Buenos Aires,Platense,3,2,0,1,3,2,1915,1917
+Gimnasia y Esgrima de Buenos Aires,San Lorenzo,3,1,1,1,5,4,1915,1917
+Gimnasia y Esgrima de Jujuy,Independiente Rivadavia,3,0,2,1,1,2,1973,1982
+Gimnasia y Esgrima de Jujuy,Juventud Antoniana,3,0,3,0,1,1,1973,1975
+Gimnasia y Esgrima de Jujuy,Kimberley de Mar del Plata,3,2,0,1,6,6,1970,1973
+Gimnasia y Esgrima de Jujuy,Temperley,3,3,0,0,9,4,1975,1976
+Godoy Cruz,Independiente Rivadavia,3,0,3,0,1,1,2024,2025
+Godoy Cruz,Nueva Chicago,3,2,1,0,6,0,2007,2015
+Godoy Cruz,Temperley,3,2,0,1,6,1,2015,2018
+Guaraní Antonio Franco,Racing Club,3,0,2,1,3,4,1971,1982
+Guaraní Antonio Franco,San Lorenzo,3,1,0,2,4,9,1971,1986
+Guaraní Antonio Franco,Vélez Sarsfield,3,0,0,3,3,9,1971,1982
+Huracán,Huracán de Comodoro Rivadavia,3,2,0,1,9,5,1971,1974
+Huracán,Sportivo Buenos Aires,3,0,1,2,4,6,1927,1930
+Huracán,Universal,3,2,1,0,12,3,1922,1926
+Huracán,Unión Talleres,3,1,2,0,6,3,1934,1934
+Huracán Las Heras,San Lorenzo,3,1,2,0,6,5,1985,1985
+Huracán de Comodoro Rivadavia,Independiente,3,0,0,3,3,14,1971,1974
+Huracán de Comodoro Rivadavia,Newell's Old Boys,3,1,0,2,3,14,1971,1976
+Huracán de Comodoro Rivadavia,San Martín de Mendoza,3,1,0,2,1,8,1971,1974
+Independiente,San Fernando,3,2,0,1,8,5,1927,1930
+Independiente,Unión Talleres,3,3,0,0,7,1,1934,1934
+Independiente Rivadavia,Platense,3,0,0,3,0,7,1980,2024
+Independiente Rivadavia,San Martín de Mendoza,3,0,2,1,2,3,1973,1980
+Independiente Rivadavia,San Martín de Tucumán,3,0,3,0,2,2,1968,1977
+Independiente Rivadavia,Vélez Sarsfield,3,0,0,3,0,6,1968,2024
+Instituto,Juventud Antoniana,3,2,0,1,4,3,1973,1985
+Instituto,San Lorenzo de Mar del Plata,3,2,1,0,6,1,1973,1981
+Juventud Antoniana,San Lorenzo,3,0,1,2,4,9,1973,1983
+Kimberley de Buenos Aires,Tigre,3,1,1,1,6,4,1913,1915
+Kimberley de Mar del Plata,River Plate,3,1,1,1,5,7,1971,1979
+Kimberley de Mar del Plata,Rosario Central,3,0,1,2,1,6,1970,1973
+Lanús,San Lorenzo de Mar del Plata,3,0,1,2,1,6,1967,1972
+Lanús,San Martín de Mendoza,3,1,1,1,5,5,1967,1972
+Liberal Argentino,Talleres de Remedios de Escalada,3,1,0,2,2,3,1926,1928
+Olimpo,Patronato,3,1,0,2,4,5,2016,2018
+Olimpo,Temperley,3,0,3,0,1,1,2015,2018
+Patronato,San Martín de San Juan,3,1,0,2,3,3,2017,2019
+Platense,Unión Talleres,3,1,2,0,7,5,1934,1934
+Porteño,Sportsman,3,1,1,1,5,7,1924,1926
+Porteño,Temperley,3,1,1,1,5,7,1923,1925
+Progresista,Sportsman,3,0,2,1,2,3,1924,1926
+Progresista,Temperley,3,0,1,2,2,6,1923,1925
+Quilmes,San Fernando,3,1,2,0,7,3,1927,1930
+Quilmes,San Martín de Tucumán,3,2,1,0,3,2,1969,1978
+Racing Club,San Lorenzo de Mar del Plata,3,0,2,1,3,4,1967,1973
+Racing Club,San Martín de Mendoza,3,1,1,1,4,4,1967,1973
+Racing Club,San Telmo,3,2,1,0,6,4,1976,1976
+Racing Club,Unión Talleres,3,2,0,1,8,6,1934,1934
+River Plate,Unión Talleres,3,3,0,0,14,1,1934,1934
+San Fernando,San Lorenzo,3,0,0,3,4,10,1927,1930
+San Fernando,Sportsman,3,0,0,3,0,3,1924,1926
+San Fernando,Temperley,3,0,1,2,3,6,1923,1925
+San Fernando,Vélez Sarsfield,3,1,1,1,5,5,1927,1930
+San Lorenzo,Unión Talleres,3,1,0,2,5,6,1934,1934
+San Lorenzo de Mar del Plata,San Martín de Tucumán,3,1,1,1,2,2,1969,1973
+San Martín de Tucumán,Tigre,3,1,2,0,6,5,2009,2019
+Sportivo Barracas,Talleres de Remedios de Escalada,3,1,2,0,4,3,1927,1930
+Sportivo Barracas,Temperley,3,1,1,1,5,3,1923,1925
+Temperley,Universal,3,2,1,0,4,3,1923,1925
+Unión Talleres,Vélez Sarsfield,3,0,1,2,3,6,1934,1934
+Acassuso,All Boys,2,1,1,0,5,2,1933,1934
+Acassuso,Almagro,2,1,0,1,5,5,1933,1934
+Acassuso,Argentino de Quilmes,2,0,1,1,5,6,1933,1934
+Acassuso,Argentino de Temperley,2,0,1,1,0,3,1933,1934
+Acassuso,Atlético Palermo,2,1,0,1,4,2,1933,1934
+Acassuso,Banfield,2,1,0,1,3,7,1933,1934
+Acassuso,Barracas Central,2,1,0,1,2,3,1933,1934
+Acassuso,Colegiales,2,0,1,1,2,3,1933,1934
+Acassuso,Defensores de Belgrano,2,1,0,1,0,4,1933,1934
+Acassuso,Dock Sud,2,0,1,1,1,3,1933,1934
+Acassuso,El Porvenir,2,1,1,0,4,0,1933,1934
+Acassuso,Estudiantes de Buenos Aires,2,0,2,0,3,3,1933,1934
+Acassuso,Estudiantil Porteño,2,1,0,1,4,3,1933,1934
+Acassuso,Excursionistas,2,2,0,0,3,0,1933,1934
+Acassuso,Liberal Argentino,2,1,1,0,3,1,1933,1934
+Acassuso,Nueva Chicago,2,0,0,2,0,2,1933,1934
+Acassuso,Sportivo Alsina,2,2,0,0,2,0,1933,1934
+Acassuso,Sportivo Barracas,2,1,1,0,4,1,1933,1934
+Acassuso,Sportivo Buenos Aires,2,1,0,1,4,3,1933,1934
+Aldosivi,All Boys,2,1,0,1,4,2,1976,1976
+Aldosivi,Chacarita Juniors,2,0,1,1,3,6,1974,1974
+Aldosivi,Cipolletti,2,1,1,0,2,1,1975,1975
+Aldosivi,Crucero del Norte,2,2,0,0,4,0,2015,2015
+Aldosivi,Deportivo Mandiyú,2,1,1,0,3,1,1974,1974
+Aldosivi,Estudiantes de Río Cuarto,2,0,1,1,1,2,2026,2026
+Aldosivi,Juventud Alianza,2,2,0,0,7,1,1975,1975
+Aldosivi,Quilmes,2,0,1,1,1,2,2015,2017
+Aldosivi,Regina,2,2,0,0,4,1,1974,1974
+Aldosivi,San Martín de Mendoza,2,1,0,1,3,5,1976,1976
+Aldosivi,Sportivo Patria,2,2,0,0,5,1,1976,1976
+Alfredo Guzmán,Banfield,2,1,1,0,5,3,1967,1967
+Alfredo Guzmán,Colón,2,0,1,1,2,7,1967,1967
+Alfredo Guzmán,Gimnasia y Esgrima La Plata,2,0,0,2,1,5,1967,1967
+Alfredo Guzmán,Huracán,2,0,0,2,0,6,1967,1967
+Alfredo Guzmán,Juventud Alianza,2,1,1,0,4,2,1967,1967
+Alfredo Guzmán,Olimpo,2,1,1,0,5,1,1967,1967
+Alfredo Guzmán,Racing de Córdoba,2,1,1,0,3,0,1967,1967
+Alianza de Cutral Co,Boca Juniors,2,0,0,2,2,4,1986,1986
+All Boys,Altos Hornos Zapla,2,1,1,0,4,1,1979,1979
+All Boys,Atlético Tucumán,2,1,1,0,2,1,1979,1979
+All Boys,Central Norte,2,0,0,2,1,4,1974,1974
+All Boys,Desamparados,2,0,2,0,2,2,1974,1974
+All Boys,Gimnasia y Esgrima de Mendoza,2,0,1,1,0,2,1975,1975
+All Boys,Independiente Rivadavia,2,1,0,1,1,4,1979,1979
+All Boys,Puerto Comercial,2,1,0,1,7,5,1974,1974
+All Boys,Sportivo Alsina,2,1,0,1,6,9,1933,1934
+All Boys,Sportivo Patria,2,0,0,2,2,5,1976,1976
+All Boys,Sportsman,2,1,1,0,1,0,1924,1925
+Almagro,Arsenal,2,0,1,1,3,4,2005,2005
+Almagro,Belgrano Athletic,2,1,1,0,5,0,1915,1916
+Almagro,Belgrano de Córdoba,2,1,0,1,4,1,2001,2001
+Almagro,Del Plata,2,0,0,2,0,0,1920,1920
+Almagro,Deportivo Español,2,1,0,1,1,2,1967,1967
+Almagro,Deportivo Morón,2,0,0,2,2,5,1968,1968
+Almagro,Dock Sud,2,0,0,2,1,4,1933,1934
+Almagro,Huracán de Tres Arroyos,2,0,2,0,2,2,2005,2005
+Almagro,Instituto,2,1,0,1,5,4,2005,2005
+Almagro,Olimpo,2,0,1,1,1,2,2005,2005
+Almagro,Sportiva Argentina,2,2,0,0,2,1,1913,1913
+Almagro,Sportivo Alsina,2,0,2,0,2,2,1933,1934
+Almagro,Talleres de Córdoba,2,0,1,1,2,3,2001,2001
+Altos Hornos Zapla,Argentino de Firmat,2,1,0,1,3,2,1985,1985
+Altos Hornos Zapla,Atlético Tucumán,2,0,1,1,2,4,1979,1979
+Altos Hornos Zapla,Central Norte,2,0,2,0,2,2,1974,1974
+Altos Hornos Zapla,Estudiantes de Río Cuarto,2,0,0,2,1,4,1985,1985
+Altos Hornos Zapla,Ferro Carril Oeste,2,0,0,2,0,3,1984,1984
+Altos Hornos Zapla,General Roca,2,0,0,2,0,3,1978,1978
+Altos Hornos Zapla,Huracán de San Rafael,2,2,0,0,3,0,1974,1974
+Altos Hornos Zapla,Independiente,2,0,0,2,2,6,1978,1978
+Altos Hornos Zapla,Independiente Rivadavia,2,0,2,0,2,2,1979,1979
+Altos Hornos Zapla,Instituto,2,0,0,2,0,7,1984,1984
+Altos Hornos Zapla,Jorge Newbery de Junín,2,0,2,0,2,2,1974,1974
+Altos Hornos Zapla,Kimberley de Mar del Plata,2,1,0,1,3,3,1983,1983
+Altos Hornos Zapla,Ledesma,2,1,1,0,4,3,1979,1979
+Altos Hornos Zapla,Platense,2,0,1,1,2,3,1984,1984
+Altos Hornos Zapla,Racing de Córdoba,2,0,1,1,2,4,1978,1978
+Altos Hornos Zapla,River Plate,2,0,1,1,2,5,1974,1974
+Altos Hornos Zapla,Rosario Central,2,0,2,0,1,1,1978,1978
+Altos Hornos Zapla,Temperley,2,1,0,1,2,3,1985,1985
+Alumni,Belgrano Extra,2,2,0,0,14,1,1906,1906
+Alumni,Buenos Aires and Rosario Railway,2,1,1,0,2,0,1893,1893
+Alumni,Lomas Academicals,2,0,1,1,0,0,1895,1895
+Alumni,Quilmes Club,2,0,1,1,2,2,1893,1893
+Alumni,Quilmes Rovers,2,2,0,0,11,1,1895,1895
+Alumni,Racing Club,2,1,0,1,6,4,1911,1911
+Alumni,Retiro Athletic,2,1,0,1,0,0,1895,1895
+Alvarado,Atlanta,2,1,1,0,6,5,1978,1978
+Alvarado,Colón,2,0,0,2,1,4,1978,1978
+Alvarado,Quilmes,2,0,2,0,2,2,1978,1978
+Alvarado,River Plate,2,0,0,2,0,6,1978,1978
+Alvarado,San Lorenzo,2,1,1,0,5,0,1978,1978
+Alvarado,San Martín de Mendoza,2,1,0,1,3,3,1978,1978
+Alvarado,San Martín de Tucumán,2,0,0,2,3,8,1978,1978
+Alvear,Chacarita Juniors,2,1,0,1,0,2,1925,1926
+Alvear,Estudiantes de La Plata,2,0,1,1,2,6,1922,1923
+Alvear,Sportivo Palermo,2,0,0,2,2,4,1922,1923
+Andino,Loma Negra,2,0,0,2,1,5,1983,1983
+Andino,Nueva Chicago,2,0,0,2,0,5,1983,1983
+Andino,River Plate,2,1,0,1,2,3,1983,1983
+Argentino de Banfield,Argentino del Sud,2,1,0,1,1,2,1928,1930
+Argentino de Banfield,Atlanta,2,0,1,1,2,3,1928,1930
+Argentino de Banfield,Gimnasia y Esgrima La Plata,2,0,0,2,1,9,1928,1930
+Argentino de Banfield,Lanús,2,1,1,0,4,3,1928,1930
+Argentino de Banfield,Platense,2,1,0,1,2,1,1928,1930
+Argentino de Banfield,Racing Club,2,0,0,2,1,4,1928,1930
+Argentino de Banfield,River Plate,2,0,0,2,2,7,1928,1930
+Argentino de Banfield,San Isidro,2,0,1,1,1,3,1928,1930
+Argentino de Banfield,Talleres de Remedios de Escalada,2,0,0,2,2,5,1928,1930
+Argentino de Banfield,Tigre,2,0,1,1,2,6,1928,1930
+Argentino de Firmat,Juventud Alianza,2,1,0,1,3,3,1985,1985
+Argentino de Firmat,San Martín de Tucumán,2,1,0,1,1,4,1985,1985
+Argentino de Firmat,Vélez Sarsfield,2,0,1,1,1,3,1985,1985
+Argentino de Quilmes,Barracas Athletic,2,2,0,0,2,1,1907,1907
+Argentino de Quilmes,Belgrano Extra,2,1,0,1,3,2,1906,1906
+Argentino de Quilmes,Newell's Old Boys,2,0,0,2,0,7,1939,1939
+Argentino de Quilmes,Rosario Central,2,0,1,1,3,5,1939,1939
+Argentino de Quilmes,Sportivo Alsina,2,0,0,2,0,4,1933,1934
+Argentino de Temperley,Atlético Palermo,2,1,1,0,3,0,1933,1934
+Argentino de Temperley,Dock Sud,2,0,0,2,1,4,1933,1934
+Argentino de Temperley,Sportivo Alsina,2,0,2,0,3,3,1933,1934
+Argentino de Temperley,Sportivo Palermo,2,1,0,1,0,2,1932,1932
+Argentino del Sud,Colegiales,2,0,0,2,2,5,1929,1930
+Argentino del Sud,Porteño,2,2,0,0,4,0,1927,1928
+Argentinos Juniors,Atlético Concepción,2,1,1,0,3,2,1982,1982
+Argentinos Juniors,Deportivo Riestra,2,1,0,1,2,2,2024,2024
+Argentinos Juniors,Desamparados,2,2,0,0,10,1,1972,1973
+Argentinos Juniors,Estudiantes de Río Cuarto,2,1,1,0,3,0,2026,2026
+Argentinos Juniors,Estudiantes de Santiago del Estero,2,2,0,0,7,3,1982,1982
+Argentinos Juniors,General Roca,2,1,0,1,2,1,1978,1978
+Argentinos Juniors,Huracán Corrientes,2,0,2,0,1,1,1968,1968
+Argentinos Juniors,Huracán de San Rafael,2,2,0,0,4,1,1974,1974
+Argentinos Juniors,Huracán de Tres Arroyos,2,1,0,1,6,4,2005,2005
+Argentinos Juniors,Jorge Newbery de Junín,2,1,1,0,3,1,1974,1974
+Argentinos Juniors,Juventud Alianza,2,1,0,1,4,5,1975,1975
+Argentinos Juniors,Kimberley de Mar del Plata,2,2,0,0,8,1,1971,1973
+Argentinos Juniors,Liberal Argentino,2,2,0,0,2,0,1927,1928
+Argentinos Juniors,Loma Negra,2,0,2,0,3,3,1983,1983
+Argentinos Juniors,Sportivo Italiano,2,1,1,0,5,1,1987,1987
+Argentinos Juniors,Tiro Federal,2,2,0,0,8,1,2006,2006
+Argentinos Juniors,Unión San Vicente,2,0,2,0,3,3,1982,1982
+Arsenal,Huracán de Tres Arroyos,2,0,2,0,2,2,2005,2005
+Arsenal,San Martín de Tucumán,2,0,1,1,1,2,2009,2009
+Arsenal,Tiro Federal,2,2,0,0,5,0,2006,2006
+Atlanta,Atlético Palermo,2,0,2,0,0,0,1922,1922
+Atlanta,Belgrano Athletic,2,0,0,2,1,7,1915,1916
+Atlanta,Colegiales,2,0,2,0,1,1,1929,1930
+Atlanta,Deportivo Español,2,2,0,0,6,0,1967,1967
+Atlanta,Huracán de Comodoro Rivadavia,2,0,1,1,1,2,1974,1974
+Atlanta,Instituto,2,0,1,1,3,5,1984,1984
+Atlanta,Juventud Antoniana,2,2,0,0,4,1,1975,1975
+Atlanta,Nueva Chicago,2,0,2,0,1,1,1968,1968
+Atlanta,Olimpo,2,1,0,1,2,2,1984,1984
+Atlanta,Racing de Córdoba,2,0,0,2,0,2,1984,1984
+Atlanta,San Martín de San Juan,2,1,1,0,6,1,1970,1970
+Atlanta,Unión San Vicente,2,1,1,0,5,2,1984,1984
+Atlético Concepción,Atlético Tucumán,2,0,0,2,0,4,1980,1980
+Atlético Concepción,Central Norte,2,1,0,1,1,1,1980,1980
+Atlético Concepción,Chaco For Ever,2,1,0,1,5,5,1980,1980
+Atlético Concepción,Estudiantes de Santiago del Estero,2,2,0,0,3,1,1982,1982
+Atlético Concepción,Huracán,2,1,0,1,2,2,1983,1983
+Atlético Concepción,Newell's Old Boys,2,1,0,1,4,3,1980,1980
+Atlético Concepción,Quilmes,2,1,1,0,1,0,1980,1980
+Atlético Concepción,Racing Club,2,0,1,1,1,3,1983,1983
+Atlético Concepción,Renato Cesarini,2,0,1,1,3,5,1983,1983
+Atlético Concepción,San Lorenzo de Mar del Plata,2,0,1,1,4,6,1982,1982
+Atlético Concepción,San Martín de Tucumán,2,0,0,2,0,2,1982,1982
+Atlético Concepción,Unión San Vicente,2,2,0,0,6,3,1982,1982
+Atlético Concepción,Unión de Santa Fe,2,0,1,1,2,3,1982,1982
+Atlético Palermo,Chacarita Juniors,2,1,0,1,4,4,1925,1926
+Atlético Palermo,Excursionistas,2,0,0,2,1,5,1933,1934
+Atlético Palermo,Ferro Carril Oeste,2,1,0,1,4,3,1922,1922
+Atlético Palermo,Gimnasia y Esgrima La Plata,2,0,1,1,2,4,1922,1922
+Atlético Palermo,Independiente,2,0,0,2,0,8,1922,1922
+Atlético Palermo,Liberal Argentino,2,0,1,1,3,4,1933,1934
+Atlético Palermo,Platense,2,0,0,2,0,6,1922,1922
+Atlético Palermo,Quilmes,2,1,1,0,1,1,1922,1922
+Atlético Palermo,Racing Club,2,0,0,2,1,4,1922,1922
+Atlético Palermo,River Plate,2,0,0,2,1,8,1922,1922
+Atlético Palermo,San Isidro,2,0,0,2,0,6,1922,1922
+Atlético Palermo,San Lorenzo,2,0,1,1,1,3,1922,1922
+Atlético Palermo,Sportivo Alsina,2,0,1,1,1,3,1933,1934
+Atlético Palermo,Sportivo Palermo,2,1,0,1,2,1,1920,1920
+Atlético Palermo,Tigre,2,1,0,1,4,4,1922,1922
+Atlético Palermo,Vélez Sarsfield,2,0,1,1,1,3,1922,1922
+Atlético Tucumán,Estudiantes de Río Cuarto,2,2,0,0,5,0,2026,2026
+Atlético Tucumán,Gimnasia y Esgrima de Mendoza,2,2,0,0,7,2,1978,1978
+Atlético Tucumán,Huracán de Comodoro Rivadavia,2,0,1,1,3,5,1974,1974
+Atlético Tucumán,Juventud Alianza,2,1,0,1,4,4,1975,1975
+Atlético Tucumán,Olimpo,2,0,1,1,2,3,2017,2018
+Atlético Tucumán,Racing de Córdoba,2,0,0,2,0,4,1980,1980
+Atlético Tucumán,San Martín de Mendoza,2,1,0,1,3,2,1974,1974
+Atlético Uruguay,Estudiantes de Río Cuarto,2,0,1,1,1,4,1984,1984
+Atlético Uruguay,Huracán,2,0,0,2,1,9,1984,1984
+Atlético Uruguay,River Plate,2,0,0,2,0,11,1984,1984
+Atlético de Rafaela,Chacarita Juniors,2,1,1,0,4,2,2004,2004
+Atlético de Rafaela,Huracán de Tres Arroyos,2,0,0,2,3,5,2004,2004
+Atlético de Rafaela,Sarmiento de Junín,2,1,0,1,3,3,2015,2017
+Banfield,Central Norte,2,1,1,0,4,2,1974,1974
+Banfield,Círculo Deportivo,2,2,0,0,4,1,1977,1977
+Banfield,Del Plata,2,0,2,0,0,0,1920,1920
+Banfield,Deportivo Armenio,2,0,0,2,1,3,1988,1988
+Banfield,Deportivo Riestra,2,1,1,0,3,1,2024,2024
+Banfield,Dock Sud,2,0,1,1,1,2,1933,1934
+Banfield,Estudiantes de Río Cuarto,2,1,1,0,2,1,2026,2026
+Banfield,Gimnasia y Tiro,2,1,0,1,3,3,1994,1994
+Banfield,Huracán de Tres Arroyos,2,2,0,0,5,1,2005,2005
+Banfield,Jorge Newbery de Junín,2,1,0,1,3,3,1975,1975
+Banfield,Juventud Alianza,2,2,0,0,11,3,1967,1967
+Banfield,Ledesma,2,1,0,1,2,2,1976,1976
+Banfield,Puerto Comercial,2,2,0,0,17,1,1974,1974
+Banfield,San Lorenzo de Mar del Plata,2,2,0,0,4,0,1968,1968
+Banfield,Sportivo Alsina,2,1,1,0,6,2,1933,1934
+Banfield,Tiro Federal,2,2,0,0,3,1,2006,2006
+Banfield Athletic,Belgrano Extra,2,0,1,1,2,4,1897,1897
+Banfield Athletic,Flores,2,0,0,2,1,11,1897,1897
+Banfield Athletic,Lobos,2,0,0,2,0,3,1898,1898
+Banfield Athletic,United Banks,2,0,0,2,0,7,1898,1898
+Barracas Athletic,Flores,2,2,0,0,12,0,1903,1903
+Barracas Athletic,Porteño,2,0,0,2,0,0,1907,1907
+Barracas Central,Dock Sud,2,0,1,1,2,8,1933,1934
+Barracas Central,Estudiantes de Río Cuarto,2,2,0,0,4,2,2026,2026
+Barracas Central,Porteño,2,1,0,1,8,4,1927,1928
+Barracas Central,Sportivo Alsina,2,1,0,1,4,5,1933,1934
+Bartolomé Mitre,Jorge Newbery de Junín,2,0,0,2,1,5,1975,1975
+Bartolomé Mitre,Juventud Antoniana,2,0,0,2,2,4,1975,1975
+Bartolomé Mitre,Newell's Old Boys,2,0,0,2,0,5,1975,1975
+Bartolomé Mitre,Racing Club,2,0,0,2,2,10,1975,1975
+Bartolomé Mitre,Talleres de Córdoba,2,0,0,2,0,10,1975,1975
+Bartolomé Mitre,Temperley,2,0,0,2,0,4,1975,1975
+Belgrano Athletic,Independiente,2,1,0,1,2,2,1915,1916
+Belgrano Athletic,Lomas Academicals,2,1,0,1,4,6,1896,1896
+Belgrano Athletic,Retiro Athletic,2,1,1,0,3,2,1896,1896
+Belgrano Athletic,San Lorenzo,2,0,0,2,1,4,1915,1916
+Belgrano Athletic,Tigre,2,0,0,2,0,3,1915,1916
+Belgrano Athletic,United Banks,2,1,1,0,3,1,1898,1898
+Belgrano Extra,Flores,2,0,0,2,0,11,1897,1897
+Belgrano Extra,Lanús Athletic,2,0,0,2,0,10,1897,1897
+Belgrano Extra,Lomas Athletic,2,0,0,2,1,19,1897,1897
+Belgrano Extra,Palermo Athletic,2,0,0,2,2,6,1897,1897
+Belgrano Extra,Quilmes,2,0,0,2,1,12,1906,1906
+Belgrano Football Club,Buenos Aires Football Club,2,1,0,1,3,6,1891,1891
+Belgrano Football Club,Buenos Aires and Rosario Railway,2,0,1,1,6,7,1891,1891
+Belgrano Football Club,Caledonians,2,0,0,2,0,13,1891,1891
+Belgrano Football Club,Saint Andrew's,2,0,0,2,1,7,1891,1891
+Belgrano de Córdoba,Estudiantes de Río Cuarto,2,2,0,0,3,1,2026,2026
+Belgrano de Córdoba,Gimnasia y Tiro,2,1,0,1,3,4,1994,1994
+Belgrano de Córdoba,Huracán Las Heras,2,1,0,1,3,4,1985,1985
+Belgrano de Córdoba,Jorge Newbery de Junín,2,2,0,0,4,1,1975,1975
+Belgrano de Córdoba,Kimberley de Mar del Plata,2,2,0,0,9,3,1971,1973
+Belgrano de Córdoba,Ledesma,2,1,1,0,2,0,1977,1977
+Belgrano de Córdoba,Puerto Comercial,2,2,0,0,6,0,1974,1974
+Belgrano de Córdoba,Racing de Córdoba,2,1,0,1,3,3,1981,1981
+Boca Alumni,Chacarita Juniors,2,0,1,1,0,1,1925,1926
+Boca Alumni,Estudiantes de La Plata,2,1,0,1,3,3,1922,1923
+Boca Alumni,Sportivo Palermo,2,1,0,1,5,5,1922,1923
+Boca Juniors,Estudiantes de Río Cuarto,2,1,1,0,8,2,1985,1985
+Boca Juniors,Ferro Carril Oeste de General Pico,2,1,1,0,1,0,1984,1984
+Boca Juniors,Huracán Corrientes,2,2,0,0,7,2,1997,1997
+Boca Juniors,Huracán de Tres Arroyos,2,2,0,0,6,3,2005,2005
+Boca Juniors,Juventud Alianza,2,2,0,0,6,0,1975,1975
+Boca Juniors,Liberal Argentino,2,1,1,0,4,1,1927,1928
+Boca Juniors,Los Andes de Villa Krause,2,0,1,1,4,5,1977,1977
+Boca Juniors,Mariano Moreno,2,2,0,0,6,1,1982,1982
+Boca Juniors,Puerto Comercial,2,2,0,0,12,2,1974,1974
+Boca Juniors,San Telmo,2,1,0,1,3,4,1976,1976
+Boca Juniors,Sportivo Italiano,2,1,1,0,1,0,1987,1987
+Boca Juniors,Sportsman,2,2,0,0,9,0,1924,1926
+Boca Juniors,Tiro Federal,2,1,1,0,2,1,2006,2006
+Buenos Aires Football Club,Buenos Aires and Rosario Railway,2,1,1,0,7,5,1891,1891
+Buenos Aires Football Club,Caledonians,2,0,0,2,3,8,1891,1891
+Buenos Aires Football Club,Saint Andrew's,2,0,0,2,2,6,1891,1891
+Buenos Aires and Rosario Railway,Caledonians,2,0,0,2,1,8,1891,1891
+Buenos Aires and Rosario Railway,Flores,2,0,0,2,2,8,1893,1893
+Buenos Aires and Rosario Railway,Lomas Athletic,2,0,0,2,0,5,1893,1893
+Buenos Aires and Rosario Railway,Quilmes Club,2,0,1,1,2,4,1893,1893
+Buenos Aires and Rosario Railway,Saint Andrew's,2,1,0,1,6,3,1891,1891
+Central Córdoba de Rosario,Ferro Carril Oeste,2,0,1,1,1,5,1959,1959
+Central Córdoba de Rosario,Tigre,2,2,0,0,4,0,1958,1958
+Central Córdoba de Santiago del Estero,Huracán Corrientes,2,1,1,0,4,1,1968,1968
+Central Córdoba de Santiago del Estero,San Martín de San Juan,2,0,0,2,0,4,1968,1968
+Central Norte,Chaco For Ever,2,1,1,0,3,2,1980,1980
+Central Norte,Cipolletti,2,0,1,1,0,2,1977,1977
+Central Norte,Colón,2,1,0,1,3,2,1976,1976
+Central Norte,Círculo Deportivo,2,1,1,0,3,2,1985,1985
+Central Norte,Desamparados,2,1,0,1,1,4,1974,1974
+Central Norte,Gimnasia y Esgrima de Mendoza,2,0,1,1,2,3,1982,1982
+Central Norte,Huracán,2,1,1,0,2,1,1982,1982
+Central Norte,Huracán de Comodoro Rivadavia,2,0,1,1,0,2,1976,1976
+Central Norte,Independiente,2,0,0,2,1,9,1980,1980
+Central Norte,Los Andes de Villa Krause,2,1,0,1,5,3,1977,1977
+Central Norte,Mariano Moreno,2,2,0,0,4,0,1982,1982
+Central Norte,Puerto Comercial,2,2,0,0,7,1,1974,1974
+Central Norte,San Lorenzo,2,0,1,1,1,2,1976,1976
+Central Norte,San Lorenzo de Mar del Plata,2,1,1,0,3,2,1976,1976
+Central Norte,Sportivo Patria,2,1,1,0,2,1,1976,1976
+Central Norte,Vélez Sarsfield,2,0,0,2,0,5,1984,1984
+Chacarita Juniors,Colegiales,2,2,0,0,7,0,1925,1930
+Chacarita Juniors,Del Plata,2,2,0,0,3,0,1925,1926
+Chacarita Juniors,Deportivo Mandiyú,2,2,0,0,8,2,1974,1974
+Chacarita Juniors,Desamparados,2,2,0,0,6,2,1969,1972
+Chacarita Juniors,Dock Sud,2,1,1,0,6,2,1925,1926
+Chacarita Juniors,General San Martín,2,2,0,0,3,0,1925,1926
+Chacarita Juniors,Huracán Corrientes,2,2,0,0,9,0,1968,1968
+Chacarita Juniors,Jorge Newbery de Junín,2,0,2,0,0,0,1975,1975
+Chacarita Juniors,Kimberley de Mar del Plata,2,2,0,0,10,0,1984,1984
+Chacarita Juniors,Liberal Argentino,2,1,1,0,2,0,1927,1928
+Chacarita Juniors,Los Andes de Villa Krause,2,1,1,0,3,1,1977,1977
+Chacarita Juniors,Progresista,2,1,0,1,4,3,1925,1926
+Chacarita Juniors,Regina,2,0,1,1,0,1,1974,1974
+Chacarita Juniors,San Martín de Mendoza,2,1,1,0,6,3,1969,1973
+Chacarita Juniors,Sportsman,2,1,1,0,5,0,1925,1926
+Chaco For Ever,Cipolletti,2,2,0,0,3,1,1979,1979
+Chaco For Ever,Gimnasia y Tiro,2,1,1,0,4,1,1979,1979
+Chaco For Ever,Huracán de Comodoro Rivadavia,2,0,2,0,3,3,1974,1974
+Chaco For Ever,San Martín de Tucumán,2,1,0,1,1,3,1983,1983
+Cipolletti,Gimnasia y Esgrima La Plata,2,0,2,0,2,2,1985,1985
+Cipolletti,Gimnasia y Esgrima de Mendoza,2,0,0,2,2,5,1975,1975
+Cipolletti,Huracán,2,0,0,2,1,3,1975,1975
+Cipolletti,Independiente Rivadavia,2,1,1,0,4,2,1980,1980
+Cipolletti,Kimberley de Mar del Plata,2,1,0,1,2,4,1979,1979
+Cipolletti,Los Andes de Villa Krause,2,0,0,2,2,8,1977,1977
+Cipolletti,Platense,2,0,1,1,0,5,1980,1980
+Cipolletti,Quilmes,2,1,0,1,4,3,1977,1977
+Cipolletti,Unión de Santa Fe,2,0,2,0,1,1,1985,1985
+Colegiales,Gimnasia y Esgrima La Plata,2,1,0,1,3,3,1929,1930
+Colegiales,Racing Club,2,0,1,1,3,4,1929,1930
+Colegiales,River Plate,2,0,0,2,0,5,1929,1930
+Colegiales,San Isidro,2,1,1,0,3,1,1929,1930
+Colegiales,Sportivo Alsina,2,1,0,1,2,2,1933,1934
+Colegiales,Sportsman,2,1,0,1,1,1,1924,1925
+Colegiales,Talleres de Remedios de Escalada,2,0,1,1,1,3,1929,1930
+Colegiales,Tigre,2,1,1,0,2,1,1929,1930
+Colón,Deportivo Morón,2,1,0,1,5,3,1969,1969
+Colón,Estudiantes de Buenos Aires,2,1,1,0,3,2,1978,1978
+Colón,Gimnasia y Tiro,2,1,0,1,2,2,1998,1998
+Colón,Huracán Corrientes,2,0,2,0,3,3,1997,1997
+Colón,Huracán de Comodoro Rivadavia,2,0,0,2,1,3,1976,1976
+Colón,Huracán de Ingeniero White,2,2,0,0,8,1,1968,1971
+Colón,Huracán de San Rafael,2,1,1,0,3,2,1974,1974
+Colón,Huracán de Tres Arroyos,2,2,0,0,6,2,2005,2005
+Colón,Jorge Newbery de Junín,2,0,2,0,0,0,1974,1974
+Colón,Juventud Alianza,2,2,0,0,4,2,1967,1967
+Colón,Racing de Córdoba,2,1,1,0,2,1,1967,1967
+Colón,San Telmo,2,0,0,2,1,4,1976,1976
+Colón,Sarmiento de Resistencia,2,0,0,2,2,6,1977,1977
+Colón,Tiro Federal,2,2,0,0,5,3,2006,2006
+Comercio,Huracán,2,0,1,1,2,11,1914,1915
+Concepción FC,Vélez Sarsfield,2,0,0,2,1,5,1986,1986
+Círculo Deportivo,Estudiantes de Buenos Aires,2,0,1,1,2,3,1977,1977
+Círculo Deportivo,Gimnasia y Esgrima La Plata,2,0,1,1,0,1,1977,1977
+Círculo Deportivo,Huracán Las Heras,2,1,0,1,4,3,1985,1985
+Círculo Deportivo,Independiente Rivadavia,2,1,0,1,3,4,1977,1977
+Círculo Deportivo,San Martín de Tucumán,2,0,1,1,1,3,1977,1977
+Defensa y Justicia,Gimnasia y Esgrima de Mendoza,2,1,0,1,3,2,2026,2026
+Defensores de Belgrano,Deportivo Español,2,1,0,1,1,3,1967,1967
+Defensores de Belgrano,Dock Sud,2,1,1,0,2,1,1933,1934
+Defensores de Belgrano,Los Andes,2,0,0,2,1,4,1967,1967
+Defensores de Belgrano,Newell's Old Boys,2,0,1,1,2,4,1967,1967
+Defensores de Belgrano,Sportivo Alsina,2,1,0,1,2,2,1933,1934
+Defensores de Belgrano,Unión de Santa Fe,2,0,1,1,0,1,1967,1967
+Del Plata,Lanús,2,1,1,0,0,0,1920,1920
+Deportivo Armenio,Deportivo Mandiyú,2,0,2,0,0,0,1989,1989
+Deportivo Armenio,Los Andes,2,0,1,1,2,3,1986,1986
+Deportivo Armenio,San Martín de Tucumán,2,1,1,0,2,0,1989,1989
+Deportivo Armenio,Unión de Santa Fe,2,1,0,1,3,4,1988,1988
+Deportivo Español,Huracán Corrientes,2,1,1,0,3,2,1997,1997
+Deportivo Español,Juventud Antoniana,2,2,0,0,6,1,1985,1985
+Deportivo Español,Los Andes,2,1,1,0,2,0,1967,1967
+Deportivo Español,Sportivo Italiano,2,2,0,0,2,0,1987,1987
+Deportivo Español,Tigre,2,0,2,0,1,1,1967,1967
+Deportivo Mandiyú,Gimnasia y Esgrima de Jujuy,2,1,1,0,4,1,1995,1995
+Deportivo Mandiyú,Gimnasia y Tiro,2,0,1,1,0,1,1994,1994
+Deportivo Mandiyú,Godoy Cruz,2,1,0,1,5,3,1974,1974
+Deportivo Mandiyú,Quilmes,2,1,0,1,4,3,1992,1992
+Deportivo Mandiyú,Regina,2,1,0,1,3,2,1974,1974
+Deportivo Morón,Estudiantes de La Plata,2,0,1,1,1,4,1969,1969
+Deportivo Morón,Huracán,2,1,0,1,3,5,1969,1969
+Deportivo Morón,Nueva Chicago,2,0,2,0,1,1,1968,1968
+Deportivo Morón,Racing Club,2,0,0,2,0,5,1969,1969
+Deportivo Morón,River Plate,2,0,0,2,1,6,1969,1969
+Deportivo Morón,Rosario Central,2,1,0,1,3,2,1969,1969
+Deportivo Morón,Tigre,2,1,1,0,2,1,1968,1968
+Deportivo Morón,Vélez Sarsfield,2,0,0,2,0,2,1969,1969
+Deportivo Riestra,Gimnasia y Esgrima de Mendoza,2,0,2,0,0,0,2026,2026
+Deportivo Riestra,Independiente Rivadavia,2,1,1,0,2,1,2024,2024
+Deportivo Riestra,San Martín de San Juan,2,0,1,1,2,3,2025,2025
+Desamparados,Ferro Carril Oeste,2,0,2,0,1,1,1972,1973
+Desamparados,Huracán de San Rafael,2,1,1,0,7,4,1974,1974
+Desamparados,Independiente,2,1,0,1,2,4,1969,1973
+Desamparados,Puerto Comercial,2,2,0,0,11,3,1974,1974
+Desamparados,Racing Club,2,1,0,1,2,2,1969,1972
+Desamparados,San Lorenzo de Mar del Plata,2,2,0,0,6,2,1969,1972
+Dock Sud,Estudiantes de Buenos Aires,2,2,0,0,6,0,1933,1934
+Dock Sud,Estudiantes de La Plata,2,0,1,1,2,3,1922,1923
+Dock Sud,Estudiantil Porteño,2,2,0,0,5,0,1933,1934
+Dock Sud,Excursionistas,2,1,1,0,6,3,1933,1934
+Dock Sud,Liberal Argentino,2,1,0,1,3,2,1933,1934
+Dock Sud,Sportivo Alsina,2,0,1,1,2,4,1933,1934
+Dock Sud,Sportivo Buenos Aires,2,1,1,0,4,2,1933,1934
+Dock Sud,Sportivo Palermo,2,2,0,0,4,1,1922,1923
+El Porvenir,Ferro Carril Oeste,2,2,0,0,5,3,1928,1930
+El Porvenir,Independiente,2,0,1,1,1,3,1928,1930
+El Porvenir,Quilmes,2,0,1,1,4,5,1928,1930
+El Porvenir,San Lorenzo,2,0,0,2,0,9,1928,1930
+El Porvenir,Sportivo Alsina,2,0,0,2,1,4,1933,1934
+El Porvenir,Sportsman,2,1,1,0,2,1,1924,1925
+El Porvenir,Vélez Sarsfield,2,1,0,1,5,2,1928,1930
+Estudiantes de Buenos Aires,Independiente Rivadavia,2,0,0,2,2,5,1977,1977
+Estudiantes de Buenos Aires,Rosario Central,2,1,0,1,2,3,1978,1978
+Estudiantes de Buenos Aires,San Martín de Tucumán,2,0,2,0,2,2,1977,1977
+Estudiantes de Buenos Aires,Sportivo Alsina,2,1,0,1,5,3,1933,1934
+Estudiantes de Buenos Aires,Unión de Santa Fe,2,0,0,2,2,6,1978,1978
+Estudiantes de La Plata,Huracán Corrientes,2,0,2,0,4,4,1997,1997
+Estudiantes de La Plata,Huracán de Ingeniero White,2,0,1,1,0,1,1968,1971
+Estudiantes de La Plata,Huracán de Tres Arroyos,2,1,1,0,2,1,2005,2005
+Estudiantes de La Plata,Kimberley de Mar del Plata,2,1,1,0,4,1,1970,1970
+Estudiantes de La Plata,Los Andes de Villa Krause,2,1,1,0,4,2,1977,1977
+Estudiantes de La Plata,Mariano Moreno,2,1,1,0,3,2,1982,1982
+Estudiantes de La Plata,Progresista,2,1,1,0,4,1,1922,1923
+Estudiantes de La Plata,Puerto Comercial,2,2,0,0,5,1,1974,1974
+Estudiantes de La Plata,Ramón Santamarina,2,1,1,0,2,1,1985,1985
+Estudiantes de La Plata,Sportivo Italiano,2,0,2,0,1,1,1987,1987
+Estudiantes de La Plata,Tiro Federal,2,1,0,1,1,3,2006,2006
+Estudiantes de La Plata,Universal,2,1,1,0,3,2,1922,1923
+Estudiantes de Río Cuarto,Ferro Carril Oeste,2,0,1,1,2,3,1983,1983
+Estudiantes de Río Cuarto,Gimnasia y Esgrima La Plata,2,0,0,2,1,3,2026,2026
+Estudiantes de Río Cuarto,Independiente Rivadavia,2,0,0,2,1,3,2026,2026
+Estudiantes de Río Cuarto,Instituto,2,0,0,2,1,4,2026,2026
+Estudiantes de Río Cuarto,Racing Club,2,0,0,2,1,4,2026,2026
+Estudiantes de Río Cuarto,Rosario Central,2,0,0,2,1,4,2026,2026
+Estudiantes de Río Cuarto,San Lorenzo,2,0,1,1,0,2,2026,2026
+Estudiantes de Río Cuarto,San Martín de Tucumán,2,0,1,1,2,4,1985,1985
+Estudiantes de Río Cuarto,Sarmiento de Junín,2,0,0,2,0,3,2026,2026
+Estudiantes de Río Cuarto,Talleres de Córdoba,2,0,0,2,1,6,1983,1983
+Estudiantes de Río Cuarto,Tigre,2,1,0,1,1,2,2026,2026
+Estudiantes de Santiago del Estero,Ferro Carril Oeste,2,0,0,2,0,6,1982,1982
+Estudiantes de Santiago del Estero,Guaraní Antonio Franco,2,0,0,2,1,5,1982,1982
+Estudiantes de Santiago del Estero,Independiente,2,0,0,2,1,7,1982,1982
+Estudiantes de Santiago del Estero,San Lorenzo de Mar del Plata,2,0,1,1,1,4,1982,1982
+Estudiantes de Santiago del Estero,Unión San Vicente,2,1,0,1,4,5,1982,1982
+Estudiantes de Santiago del Estero,Unión de Santa Fe,2,0,1,1,2,4,1982,1982
+Estudiantil Porteño,Sportivo Alsina,2,1,0,1,4,4,1933,1934
+Excursionistas,Porteño,2,1,1,0,3,2,1927,1928
+Excursionistas,Sportivo Alsina,2,0,0,2,1,6,1933,1934
+Ferro Carril Oeste,Ferrocarril Sud,2,1,0,1,4,2,1913,1913
+Ferro Carril Oeste,Godoy Cruz,2,2,0,0,3,0,1974,1974
+Ferro Carril Oeste,Guaraní Antonio Franco,2,2,0,0,5,3,1981,1981
+Ferro Carril Oeste,Güemes,2,2,0,0,4,2,1986,1986
+Ferro Carril Oeste,Huracán Corrientes,2,1,0,1,6,3,1997,1997
+Ferro Carril Oeste,Juventud Alianza,2,1,0,1,4,2,1975,1975
+Ferro Carril Oeste,Juventud Pringles,2,1,0,1,4,4,1979,1979
+Ferro Carril Oeste,Kimberley de Mar del Plata,2,2,0,0,5,3,1971,1973
+Ferro Carril Oeste,Loma Negra,2,1,0,1,4,2,1981,1981
+Ferro Carril Oeste,Olivos,2,0,2,0,2,2,1913,1913
+Ferro Carril Oeste,Regina,2,1,1,0,3,1,1974,1974
+Ferro Carril Oeste,Riachuelo,2,1,1,0,6,5,1913,1913
+Ferro Carril Oeste,San Martín de Mendoza,2,1,1,0,3,2,1967,1971
+Ferro Carril Oeste,Sportivo Italiano,2,1,1,0,3,1,1987,1987
+Ferro Carril Oeste,Unión San Vicente,2,1,1,0,5,1,1982,1982
+Ferro Carril Oeste de General Pico,Newell's Old Boys,2,0,1,1,3,4,1984,1984
+Ferro Carril Oeste de General Pico,Talleres de Córdoba,2,0,0,2,3,7,1984,1984
+Ferrocarril Sud,Olivos,2,2,0,0,4,2,1913,1913
+Ferrocarril Sud,Riachuelo,2,0,1,1,3,4,1913,1913
+Flores,Lanús Athletic,2,0,0,2,1,6,1897,1897
+Flores,Lobos,2,1,0,1,6,0,1894,1894
+Flores,Palermo Athletic,2,2,0,0,14,1,1897,1897
+Flores,Quilmes,2,0,0,2,1,5,1903,1903
+Flores,Quilmes Club,2,1,0,1,4,4,1893,1893
+Flores,Rosario Athletic,2,1,0,1,4,4,1894,1894
+Flores,Saint Andrew's,2,1,0,1,5,5,1894,1894
+General Roca,Gimnasia y Esgrima La Plata,2,0,2,0,1,1,1978,1978
+General Roca,Guaraní Antonio Franco,2,1,0,1,2,3,1982,1982
+General Roca,Independiente,2,0,0,2,1,6,1978,1978
+General Roca,Platense,2,0,0,2,0,4,1982,1982
+General Roca,Racing Club,2,2,0,0,5,1,1982,1982
+General Roca,Renato Cesarini,2,0,1,1,2,4,1982,1982
+General Roca,Rosario Central,2,1,1,0,2,1,1978,1978
+General Roca,San Lorenzo de Mar del Plata,2,1,0,1,4,4,1982,1982
+General Roca,San Martín de Tucumán,2,1,1,0,2,1,1982,1982
+Gimnasia y Esgrima La Plata,Gimnasia y Esgrima de Buenos Aires,2,2,0,0,3,1,1916,1917
+Gimnasia y Esgrima La Plata,Huracán Corrientes,2,1,0,1,6,4,1997,1997
+Gimnasia y Esgrima La Plata,Huracán de San Rafael,2,2,0,0,8,1,1974,1974
+Gimnasia y Esgrima La Plata,Huracán de Tres Arroyos,2,2,0,0,4,1,2005,2005
+Gimnasia y Esgrima La Plata,Jorge Newbery de Junín,2,1,1,0,3,2,1974,1974
+Gimnasia y Esgrima La Plata,Kimberley de Mar del Plata,2,1,1,0,8,3,1971,1973
+Gimnasia y Esgrima La Plata,San Martín de Mendoza,2,1,0,1,1,4,1971,1972
+Gimnasia y Esgrima La Plata,Sportivo Italiano,2,0,0,2,0,3,1987,1987
+Gimnasia y Esgrima La Plata,Tiro Federal,2,1,1,0,3,1,2006,2006
+Gimnasia y Esgrima de Concepción del Uruguay,Unión de Santa Fe,2,1,0,1,3,4,2002,2002
+Gimnasia y Esgrima de Jujuy,Gimnasia y Esgrima de Mendoza,2,1,1,0,1,0,1981,1981
+Gimnasia y Esgrima de Jujuy,Huracán Corrientes,2,0,2,0,1,1,1997,1997
+Gimnasia y Esgrima de Jujuy,Jorge Newbery de Junín,2,2,0,0,6,1,1975,1975
+Gimnasia y Esgrima de Jujuy,Ledesma,2,1,0,1,2,2,1976,1976
+Gimnasia y Esgrima de Jujuy,Racing de Córdoba,2,0,1,1,2,3,1980,1980
+Gimnasia y Esgrima de Jujuy,Sarmiento de Junín,2,0,1,1,2,3,1982,1982
+Gimnasia y Esgrima de Jujuy,Sarmiento de Resistencia,2,0,1,1,0,1,1977,1977
+Gimnasia y Esgrima de Jujuy,Tiro Federal,2,1,1,0,2,1,2006,2006
+Gimnasia y Esgrima de Mendoza,Huracán de San Rafael,2,1,1,0,2,1,1981,1981
+Gimnasia y Esgrima de Mendoza,Juventud Alianza,2,1,0,1,4,2,1975,1975
+Gimnasia y Esgrima de Mendoza,Kimberley de Mar del Plata,2,1,1,0,5,2,1970,1970
+Gimnasia y Esgrima de Mendoza,Lanús,2,1,1,0,2,1,2026,2026
+Gimnasia y Esgrima de Mendoza,Mariano Moreno,2,2,0,0,5,0,1982,1982
+Gimnasia y Esgrima de Mendoza,Patronato,2,0,1,1,3,5,1978,1978
+Gimnasia y Esgrima de Mendoza,San Martín de Mendoza,2,0,2,0,3,3,1971,1972
+Gimnasia y Esgrima de Mendoza,San Martín de San Juan,2,1,0,1,2,2,1970,1970
+Gimnasia y Esgrima de Mendoza,Temperley,2,0,2,0,3,3,1984,1984
+Gimnasia y Esgrima de Mendoza,Unión de General Pinedo,2,0,2,0,3,3,1984,1984
+Gimnasia y Tiro,Huracán de San Rafael,2,0,1,1,3,5,1981,1981
+Gimnasia y Tiro,Kimberley de Mar del Plata,2,0,1,1,1,5,1979,1979
+Gimnasia y Tiro,Quilmes,2,1,0,1,1,1,1979,1979
+Gimnasia y Tiro,Racing de Córdoba,2,1,0,1,4,5,1981,1981
+Gimnasia y Tiro,Talleres de Córdoba,2,0,0,2,3,9,1979,1979
+Gimnasia y Tiro,Unión de Santa Fe,2,1,0,1,1,1,1998,1998
+Godoy Cruz,Regina,2,1,1,0,3,2,1974,1974
+Godoy Cruz,San Martín de Mendoza,2,0,0,2,3,5,1974,1974
+Guaraní Antonio Franco,Huracán,2,1,1,0,3,2,1985,1985
+Guaraní Antonio Franco,Independiente,2,1,0,1,1,3,1985,1985
+Guaraní Antonio Franco,Loma Negra,2,0,2,0,1,1,1981,1981
+Guaraní Antonio Franco,Racing de Córdoba,2,0,0,2,0,3,1982,1982
+Guaraní Antonio Franco,Renato Cesarini,2,0,2,0,1,1,1982,1982
+Guaraní Antonio Franco,River Plate,2,0,1,1,2,6,1981,1981
+Guaraní Antonio Franco,Sarmiento de Junín,2,1,0,1,2,2,1981,1981
+Guaraní Antonio Franco,Unión de Santa Fe,2,1,0,1,1,2,1981,1981
+Huracán,Huracán Corrientes,2,0,2,0,2,2,1997,1997
+Huracán,Juventud Alianza,2,2,0,0,11,3,1967,1967
+Huracán,Ledesma,2,1,1,0,3,2,1977,1977
+Huracán,Liberal Argentino,2,2,0,0,5,1,1927,1928
+Huracán,Mariano Moreno,2,1,1,0,5,2,1982,1982
+Huracán,Renato Cesarini,2,2,0,0,6,2,1983,1983
+Huracán,San Telmo,2,2,0,0,3,1,1976,1976
+Huracán,Sportivo Italiano,2,1,0,1,2,2,1986,1986
+Huracán,Sportivo Patria,2,2,0,0,9,3,1976,1976
+Huracán,Sportsman,2,0,0,2,0,2,1925,1926
+Huracán Corrientes,Independiente,2,2,0,0,6,4,1997,1997
+Huracán Corrientes,Lanús,2,1,1,0,3,2,1997,1997
+Huracán Corrientes,Platense,2,1,1,0,2,1,1997,1997
+Huracán Corrientes,Racing Club,2,0,0,2,2,5,1997,1997
+Huracán Corrientes,River Plate,2,0,0,2,2,5,1997,1997
+Huracán Corrientes,Rosario Central,2,0,2,0,1,1,1997,1997
+Huracán Corrientes,San Lorenzo,2,0,0,2,2,6,1997,1997
+Huracán Corrientes,San Lorenzo de Mar del Plata,2,1,0,1,2,3,1968,1968
+Huracán Corrientes,San Martín de San Juan,2,0,0,2,3,5,1968,1968
+Huracán Corrientes,Unión de Santa Fe,2,0,1,1,3,6,1997,1997
+Huracán Corrientes,Vélez Sarsfield,2,1,0,1,3,1,1997,1997
+Huracán Las Heras,Newell's Old Boys,2,0,2,0,2,2,1985,1985
+Huracán de Comodoro Rivadavia,Platense,2,1,0,1,5,2,1976,1976
+Huracán de Comodoro Rivadavia,Regina,2,0,1,1,1,4,1974,1974
+Huracán de Comodoro Rivadavia,San Lorenzo,2,0,1,1,2,6,1976,1976
+Huracán de Comodoro Rivadavia,Talleres de Córdoba,2,0,1,1,2,3,1976,1976
+Huracán de Comodoro Rivadavia,Vélez Sarsfield,2,0,1,1,0,5,1974,1974
+Huracán de Ingeniero White,Racing Club,2,0,1,1,3,4,1968,1971
+Huracán de Ingeniero White,Rosario Central,2,0,0,2,0,6,1968,1971
+Huracán de Ingeniero White,San Lorenzo,2,0,0,2,2,5,1968,1971
+Huracán de Ingeniero White,San Martín de Tucumán,2,1,0,1,1,2,1968,1971
+Huracán de Ingeniero White,Vélez Sarsfield,2,0,0,2,0,12,1968,1971
+Huracán de San Rafael,Independiente,2,0,1,1,2,6,1981,1981
+Huracán de San Rafael,Jorge Newbery de Junín,2,1,1,0,3,1,1974,1974
+Huracán de San Rafael,Platense,2,0,1,1,2,3,1981,1981
+Huracán de San Rafael,Racing de Córdoba,2,0,1,1,1,2,1981,1981
+Huracán de San Rafael,River Plate,2,0,1,1,1,10,1974,1974
+Huracán de San Rafael,Talleres de Córdoba,2,0,0,2,0,8,1974,1974
+Huracán de San Rafael,Vélez Sarsfield,2,0,0,2,1,7,1981,1981
+Huracán de Tres Arroyos,Independiente,2,0,0,2,0,5,2005,2005
+Huracán de Tres Arroyos,Instituto,2,0,1,1,3,6,2005,2005
+Huracán de Tres Arroyos,Newell's Old Boys,2,0,0,2,0,3,2005,2005
+Huracán de Tres Arroyos,Olimpo,2,1,0,1,3,4,2005,2005
+Huracán de Tres Arroyos,Quilmes,2,0,0,2,0,4,2005,2005
+Huracán de Tres Arroyos,Racing Club,2,0,1,1,0,1,2005,2005
+Huracán de Tres Arroyos,River Plate,2,0,1,1,0,1,2005,2005
+Huracán de Tres Arroyos,Rosario Central,2,0,2,0,4,4,2005,2005
+Huracán de Tres Arroyos,San Lorenzo,2,0,1,1,3,6,2005,2005
+Huracán de Tres Arroyos,Vélez Sarsfield,2,0,0,2,0,3,2005,2005
+Independiente,Jorge Newbery de Junín,2,1,1,0,3,2,1975,1975
+Independiente,Juventud Pringles,2,2,0,0,7,3,1979,1979
+Independiente,Ramón Santamarina,2,2,0,0,6,3,1985,1985
+Independiente,San Telmo,2,2,0,0,4,0,1976,1976
+Independiente,Sportivo Italiano,2,2,0,0,3,0,1987,1987
+Independiente,Tiro Federal,2,2,0,0,3,0,2006,2006
+Independiente,Unión San Vicente,2,2,0,0,4,2,1982,1982
+Independiente Rivadavia,Juventud Pringles,2,0,1,1,1,2,1979,1979
+Independiente Rivadavia,Nueva Chicago,2,2,0,0,5,3,1982,1982
+Independiente Rivadavia,Quilmes,2,0,0,2,4,6,1982,1982
+Independiente Rivadavia,Talleres de Córdoba,2,0,1,1,2,3,2024,2024
+Instituto,San Martín de San Juan,2,1,1,0,1,0,2025,2025
+Instituto,Sportivo Italiano,2,1,1,0,5,4,1987,1987
+Instituto,Tigre,2,0,1,1,0,1,2023,2024
+Instituto,Tiro Federal,2,0,0,2,4,6,2006,2006
+Jorge Newbery de Junín,Newell's Old Boys,2,0,2,0,0,0,1974,1974
+Jorge Newbery de Junín,Puerto Comercial,2,1,0,1,1,1,1974,1974
+Jorge Newbery de Junín,River Plate,2,1,0,1,2,3,1974,1974
+Jorge Newbery de Junín,Rosario Central,2,0,0,2,1,3,1975,1975
+Jorge Newbery de Junín,Talleres de Córdoba,2,0,0,2,0,3,1974,1974
+Jorge Newbery de Junín,Unión de Santa Fe,2,0,0,2,1,4,1975,1975
+Juventud Alianza,Olimpo,2,0,0,2,3,8,1967,1967
+Juventud Alianza,Racing de Córdoba,2,2,0,0,5,3,1967,1967
+Juventud Alianza,San Lorenzo,2,1,0,1,5,5,1975,1975
+Juventud Alianza,San Martín de Tucumán,2,0,1,1,0,4,1985,1985
+Juventud Alianza,Temperley,2,1,0,1,5,7,1985,1985
+Juventud Alianza,Vélez Sarsfield,2,0,0,2,1,5,1985,1985
+Juventud Antoniana,Ledesma,2,0,1,1,3,4,1978,1978
+Juventud Antoniana,Loma Negra,2,0,0,2,0,7,1983,1983
+Juventud Antoniana,Racing de Córdoba,2,0,0,2,3,5,1983,1983
+Juventud Antoniana,River Plate,2,0,1,1,1,2,1971,1973
+Juventud Antoniana,Rosario Central,2,0,1,1,1,6,1983,1983
+Juventud Antoniana,San Martín de Mendoza,2,0,1,1,3,6,1971,1973
+Juventud Antoniana,San Martín de Tucumán,2,0,1,1,2,4,1971,1973
+Juventud Antoniana,Santa Rosa,2,2,0,0,9,1,1983,1983
+Juventud Antoniana,Temperley,2,0,2,0,2,2,1975,1975
+Juventud Pringles,Ledesma,2,1,1,0,3,2,1979,1979
+Juventud Pringles,San Martín de Tucumán,2,0,2,0,1,1,1979,1979
+Juventud Pringles,Unión de Santa Fe,2,0,0,2,0,3,1979,1979
+Juventud Pringles,Vélez Sarsfield,2,0,1,1,2,3,1979,1979
+Kimberley de Mar del Plata,Quilmes,2,1,0,1,1,2,1979,1979
+Kimberley de Mar del Plata,San Martín de San Juan,2,0,1,1,4,7,1970,1970
+Lanús,Tiro Federal,2,1,0,1,1,2,2006,2006
+Lanús Athletic,United Banks,2,2,0,0,6,0,1898,1898
+Ledesma,Newell's Old Boys,2,1,1,0,4,1,1978,1978
+Ledesma,Racing de Córdoba,2,1,1,0,4,2,1984,1984
+Ledesma,River Plate,2,0,0,2,0,4,1976,1976
+Ledesma,San Telmo,2,2,0,0,7,1,1976,1976
+Ledesma,Talleres de Córdoba,2,0,0,2,3,9,1978,1978
+Ledesma,Vélez Sarsfield,2,0,1,1,0,5,1979,1979
+Liberal Argentino,Porteño,2,1,0,1,1,2,1927,1928
+Liberal Argentino,San Fernando,2,0,1,1,3,5,1927,1928
+Liberal Argentino,Sportivo Alsina,2,2,0,0,3,1,1933,1934
+Lobos,Palermo Athletic,2,2,0,0,7,1,1898,1898
+Lobos,Retiro Athletic,2,1,1,0,4,1,1894,1894
+Lobos,Rosario Athletic,2,0,0,2,1,7,1894,1894
+Lobos,Saint Andrew's,2,2,0,0,9,0,1894,1894
+Lobos,United Banks,2,2,0,0,4,1,1898,1898
+Loma Negra,Nueva Chicago,2,1,1,0,2,0,1983,1983
+Loma Negra,Racing Club,2,1,0,1,2,5,1983,1983
+Loma Negra,Renato Cesarini,2,2,0,0,6,0,1983,1983
+Loma Negra,San Lorenzo de Mar del Plata,2,1,0,1,2,3,1981,1981
+Loma Negra,San Martín de Tucumán,2,2,0,0,2,0,1981,1981
+Loma Negra,Sarmiento de Junín,2,2,0,0,6,1,1981,1981
+Loma Negra,Talleres de Córdoba,2,1,1,0,2,1,1981,1981
+Lomas Academicals,Quilmes Rovers,2,2,0,0,9,1,1895,1895
+Lomas Athletic,Quilmes Club,2,1,1,0,3,2,1893,1893
+Lomas Athletic,Quilmes Rovers,2,1,1,0,4,0,1895,1895
+Lomas Athletic,River Plate,2,0,1,1,1,3,1909,1909
+Lomas Athletic,Rosario Athletic,2,0,2,0,3,3,1894,1894
+Lomas Athletic,Saint Andrew's,2,2,0,0,8,1,1894,1894
+Lomas Athletic,United Banks,2,1,1,0,4,1,1898,1898
+Los Andes,Talleres de Córdoba,2,1,0,1,5,3,2001,2001
+Los Andes de Villa Krause,Quilmes,2,1,0,1,2,1,1977,1977
+Los Andes de Villa Krause,Rosario Central,2,1,1,0,1,0,1977,1977
+Mariano Moreno,Rosario Central,2,0,0,2,1,11,1982,1982
+Mariano Moreno,Sarmiento de Junín,2,0,0,2,2,8,1982,1982
+Mariano Moreno,Talleres de Córdoba,2,0,0,2,3,11,1982,1982
+Newell's Old Boys,Renato Cesarini,2,2,0,0,4,2,1983,1983
+Newell's Old Boys,San Martín de Mendoza,2,1,1,0,2,1,1971,1973
+Newell's Old Boys,Sportivo Italiano,2,1,1,0,5,2,1987,1987
+Newell's Old Boys,Tiro Federal,2,1,0,1,3,3,2006,2006
+Nueva Chicago,Sportivo Alsina,2,1,0,1,3,4,1933,1934
+Nueva Chicago,Sportsman,2,1,1,0,1,0,1924,1925
+Olimpo,Racing de Córdoba,2,1,0,1,4,3,1967,1967
+Olimpo,Tiro Federal,2,1,1,0,4,1,2006,2006
+Olimpo,Unión San Vicente,2,2,0,0,7,2,1984,1984
+Olivos,Riachuelo,2,1,1,0,6,3,1913,1913
+Palermo Athletic,United Banks,2,0,0,2,3,6,1898,1898
+Patronato,Quilmes,2,1,1,0,3,2,2016,2017
+Patronato,Temperley,2,1,0,1,2,2,2017,2018
+Platense,Ramón Santamarina,2,1,0,1,2,2,1985,1985
+Platense,Renato Cesarini,2,1,1,0,4,1,1982,1982
+Platense,San Lorenzo de Mar del Plata,2,1,1,0,4,2,1967,1969
+Platense,San Martín de San Juan,2,1,1,0,4,2,2025,2025
+Platense,Sarmiento de Resistencia,2,1,1,0,5,2,1977,1977
+Platense,Sportivo Italiano,2,2,0,0,4,2,1987,1987
+Platense,Sportivo Patria,2,1,0,1,4,6,1976,1976
+Porteño,Sportivo Buenos Aires,2,0,0,2,1,6,1927,1928
+Porteño,Talleres de Remedios de Escalada,2,0,0,2,1,4,1927,1928
+Porteño,Vélez Sarsfield,2,0,1,1,2,6,1927,1928
+Progresista,Sportivo Palermo,2,0,0,2,0,3,1922,1923
+Puerto Comercial,Rosario Central,2,0,0,2,0,9,1974,1974
+Quilmes,Racing de Córdoba,2,0,1,1,2,5,1982,1982
+Quilmes,San Lorenzo de Mar del Plata,2,2,0,0,7,3,1967,1969
+Quilmes,Tiro Federal,2,0,1,1,2,3,2006,2006
+Racing Club,Regina,2,1,1,0,5,1,1974,1974
+Racing Club,Sarmiento de Resistencia,2,1,0,1,5,2,1977,1977
+Racing Club,Sportivo Italiano,2,1,1,0,4,1,1987,1987
+Racing Club,Tiro Federal,2,2,0,0,4,1,2006,2006
+Racing de Córdoba,Ramón Santamarina,2,1,0,1,2,2,1985,1985
+Racing de Córdoba,Sarmiento de Junín,2,2,0,0,4,1,1982,1982
+Racing de Córdoba,Sportivo Italiano,2,1,1,0,3,2,1987,1987
+Reformer,River Plate,2,0,0,2,0,3,1909,1909
+Regina,San Lorenzo,2,0,0,2,0,5,1974,1974
+Regina,San Martín de Tucumán,2,0,1,1,1,6,1974,1974
+Renato Cesarini,San Martín de Tucumán,2,0,0,2,1,4,1982,1982
+Renato Cesarini,Vélez Sarsfield,2,1,1,0,3,2,1982,1982
+Retiro Athletic,Rosario Athletic,2,0,0,2,0,5,1894,1894
+Retiro Athletic,Saint Andrew's,2,0,0,2,0,5,1894,1894
+River Plate,San Telmo,2,2,0,0,12,3,1976,1976
+River Plate,Sarmiento de Resistencia,2,1,1,0,4,1,1977,1977
+River Plate,Sportivo Italiano,2,2,0,0,7,2,1987,1987
+River Plate,Tiro Federal,2,2,0,0,7,0,2006,2006
+Rosario Athletic,Saint Andrew's,2,2,0,0,2,0,1894,1894
+Rosario Central,San Lorenzo de Mar del Plata,2,2,0,0,6,0,1967,1972
+Rosario Central,San Telmo,2,1,1,0,5,3,1976,1976
+Rosario Central,Santa Rosa,2,2,0,0,8,1,1983,1983
+Rosario Central,Sportivo Italiano,2,2,0,0,3,0,1987,1987
+Rosario Central,Sportivo Patria,2,0,1,1,1,2,1976,1976
+Rosario Central,Tiro Federal,2,1,0,1,3,4,2006,2006
+San Lorenzo,Santa Rosa,2,2,0,0,7,2,1983,1983
+San Lorenzo,Sportivo Italiano,2,1,0,1,2,2,1987,1987
+San Lorenzo,Tiro Federal,2,2,0,0,6,3,2006,2006
+San Lorenzo,Unión de General Pinedo,2,1,1,0,3,2,1984,1984
+San Lorenzo de Mar del Plata,San Martín de San Juan,2,0,0,2,1,5,1968,1968
+San Lorenzo de Mar del Plata,Unión San Vicente,2,0,2,0,4,4,1982,1982
+San Martín de Mendoza,Sportivo Patria,2,2,0,0,5,2,1976,1976
+San Martín de Tucumán,San Telmo,2,1,0,1,5,2,1976,1976
+San Martín de Tucumán,Sarmiento de Junín,2,1,0,1,4,4,1981,1981
+Sarmiento de Junín,Temperley,2,1,1,0,2,1,2015,2017
+Sarmiento de Resistencia,Talleres de Córdoba,2,0,1,1,3,5,1977,1977
+Sarmiento de Resistencia,Vélez Sarsfield,2,0,0,2,3,8,1977,1977
+Sportiva Argentina,Tigre,2,0,0,2,3,7,1913,1913
+Sportivo Alsina,Sportivo Barracas,2,1,1,0,2,1,1933,1934
+Sportivo Alsina,Sportivo Buenos Aires,2,2,0,0,8,3,1933,1934
+Sportivo Barracas,Sportsman,2,2,0,0,5,2,1924,1925
+Sportivo Italiano,Talleres de Córdoba,2,0,1,1,1,4,1987,1987
+Sportivo Italiano,Temperley,2,2,0,0,4,2,1987,1987
+Sportivo Italiano,Tigre,2,2,0,0,4,1,1986,1986
+Sportivo Italiano,Unión de Santa Fe,2,1,0,1,2,2,1987,1987
+Sportivo Italiano,Vélez Sarsfield,2,0,1,1,1,3,1987,1987
+Sportivo Palermo,Universal,2,2,0,0,9,2,1922,1923
+Sportivo Patria,Unión de Santa Fe,2,0,1,1,2,5,1976,1976
+Sportivo Patria,Vélez Sarsfield,2,0,1,1,2,4,1976,1976
+Sportsman,Temperley,2,0,1,1,2,3,1924,1925
+Sportsman,Universal,2,0,2,0,2,2,1924,1926
+Temperley,Unión de General Pinedo,2,0,2,0,1,1,1984,1984
+Tiro Federal,Vélez Sarsfield,2,0,1,1,3,4,2006,2006
+Acassuso,General San Martín,1,0,1,0,0,0,1934,1934
+Acassuso,Gutenberg,1,0,0,1,0,2,1934,1934
+Acassuso,Ramsar,1,0,1,0,1,1,1934,1934
+Aldosivi,Nueva Chicago,1,0,0,1,1,3,2015,2015
+All Boys,Gutenberg,1,0,0,1,0,0,1934,1934
+All Boys,Instituto,1,0,0,1,1,3,1973,1973
+All Boys,Ramsar,1,0,1,0,1,1,1934,1934
+All Boys,San Lorenzo de Mar del Plata,1,0,0,1,1,2,1973,1973
+Almagro,Comercio,1,1,0,0,6,1,1915,1915
+Almagro,General San Martín,1,1,0,0,2,0,1934,1934
+Almagro,Gutenberg,1,1,0,0,3,1,1934,1934
+Almagro,Honor y Patria,1,1,0,0,3,1,1930,1930
+Almagro,Ramsar,1,1,0,0,3,1,1934,1934
+Almirante Brown de San Justo,Colón,1,0,0,1,2,5,1970,1970
+Almirante Brown de San Justo,Ferro Carril Oeste,1,0,0,1,1,3,1970,1970
+Almirante Brown de San Justo,Quilmes,1,0,0,1,1,2,1970,1970
+Alvear,Sportivo Balcarce,1,0,0,1,1,3,1926,1926
+Argentino de Banfield,Honor y Patria,1,0,1,0,1,1,1930,1930
+Argentino de Banfield,Liberal Argentino,1,1,0,0,2,1,1928,1928
+Argentino de Banfield,Sportivo Balcarce,1,0,1,0,2,2,1926,1926
+Argentino de Quilmes,Comercio,1,1,0,0,0,0,1915,1915
+Argentino de Quilmes,Floresta,1,1,0,0,3,2,1915,1915
+Argentino de Quilmes,Gutenberg,1,1,0,0,5,0,1934,1934
+Argentino de Quilmes,Honor y Patria,1,1,0,0,2,1,1930,1930
+Argentino de Quilmes,Ramsar,1,1,0,0,9,2,1934,1934
+Argentino de Quilmes,Sportivo Balcarce,1,1,0,0,2,1,1926,1926
+Argentino de Temperley,General San Martín,1,0,0,1,1,2,1934,1934
+Argentino de Temperley,Gutenberg,1,1,0,0,5,0,1934,1934
+Argentino de Temperley,Ramsar,1,1,0,0,2,0,1934,1934
+Argentino del Sud,Honor y Patria,1,0,0,1,1,2,1930,1930
+Argentinos Juniors,Crucero del Norte,1,1,0,0,4,0,2015,2015
+Argentinos Juniors,Don Orione,1,1,0,0,2,1,1971,1971
+Argentinos Juniors,Honor y Patria,1,1,0,0,1,0,1930,1930
+Argentinos Juniors,Independiente de Trelew,1,0,1,0,2,2,1972,1972
+Argentinos Juniors,San Telmo,1,0,1,0,1,1,1976,1976
+Argentinos Juniors,Sportivo Balcarce,1,0,1,0,0,0,1926,1926
+Arsenal,Crucero del Norte,1,1,0,0,1,0,2015,2015
+Atlanta,Central Córdoba de Santiago del Estero,1,1,0,0,4,0,1971,1971
+Atlanta,Comercio,1,1,0,0,1,0,1915,1915
+Atlanta,Desamparados,1,0,1,0,2,2,1973,1973
+Atlanta,Gimnasia y Esgrima de Mendoza,1,1,0,0,3,1,1971,1971
+Atlanta,Guaraní Antonio Franco,1,0,1,0,1,1,1971,1971
+Atlanta,Honor y Patria,1,1,0,0,2,1,1930,1930
+Atlanta,Huracán de Ingeniero White,1,1,0,0,5,0,1971,1971
+Atlanta,Independiente Rivadavia,1,1,0,0,3,1,1973,1973
+Atlanta,Independiente de Trelew,1,1,0,0,4,0,1972,1972
+Atlético Palermo,Gutenberg,1,1,0,0,0,0,1934,1934
+Atlético Palermo,Ramsar,1,0,0,1,0,1,1934,1934
+Atlético Palermo,Sportivo Balcarce,1,0,1,0,2,2,1926,1926
+Atlético Tucumán,Desamparados,1,1,0,0,2,1,1973,1973
+Atlético de Rafaela,Crucero del Norte,1,0,1,0,1,1,2015,2015
+Banfield,Crucero del Norte,1,1,0,0,2,1,2015,2015
+Banfield,Don Orione,1,0,0,1,0,1,1971,1971
+Banfield,Ferrocarril Sud,1,0,1,0,2,2,1913,1913
+Banfield,Floresta,1,1,0,0,3,2,1915,1915
+Banfield,General San Martín,1,1,0,0,4,0,1934,1934
+Banfield,Gimnasia y Esgrima de Mendoza,1,0,1,0,2,2,1972,1972
+Banfield,Gutenberg,1,0,1,0,1,1,1934,1934
+Banfield,Honor y Patria,1,0,0,1,1,2,1930,1930
+Banfield,Huracán de Comodoro Rivadavia,1,1,0,0,8,1,1971,1971
+Banfield,Juventud Antoniana,1,0,0,1,1,3,1971,1971
+Banfield,Kimberley de Buenos Aires,1,0,0,1,0,1,1915,1915
+Banfield,Olivos,1,0,0,1,0,1,1913,1913
+Banfield,Ramsar,1,1,0,0,2,0,1934,1934
+Banfield,Riachuelo,1,1,0,0,3,1,1913,1913
+Banfield,San Martín de Mendoza,1,0,1,0,1,1,1971,1971
+Banfield,Sportivo Italiano,1,0,1,0,1,1,1986,1986
+Barracas Central,General San Martín,1,0,0,1,1,3,1934,1934
+Barracas Central,Gutenberg,1,0,0,1,2,4,1934,1934
+Barracas Central,Honor y Patria,1,0,1,0,2,2,1930,1930
+Barracas Central,Patronato,1,1,0,0,2,1,2022,2022
+Barracas Central,Ramsar,1,0,0,1,0,3,1934,1934
+Bartolomé Mitre,Gimnasia y Esgrima La Plata,1,0,1,0,0,0,1972,1972
+Bartolomé Mitre,Independiente,1,0,0,1,0,5,1972,1972
+Bartolomé Mitre,Independiente de Trelew,1,0,1,0,2,2,1972,1972
+Bartolomé Mitre,Lanús,1,0,0,1,0,1,1972,1972
+Bartolomé Mitre,River Plate,1,0,0,1,1,7,1972,1972
+Bartolomé Mitre,Rosario Central,1,1,0,0,2,1,1972,1972
+Bartolomé Mitre,San Lorenzo,1,0,0,1,1,3,1972,1972
+Bartolomé Mitre,San Lorenzo de Mar del Plata,1,0,0,1,1,2,1972,1972
+Bartolomé Mitre,San Martín de Mendoza,1,0,0,1,0,1,1972,1972
+Bartolomé Mitre,San Martín de Tucumán,1,0,0,1,1,3,1972,1972
+Bartolomé Mitre,Vélez Sarsfield,1,0,0,1,1,3,1972,1972
+Belgrano Athletic,Defensores de Belgrano,1,1,0,0,3,2,1915,1915
+Belgrano Athletic,Ferrocarril Sud,1,1,0,0,9,0,1913,1913
+Belgrano Athletic,Floresta,1,0,0,1,0,1,1915,1915
+Belgrano Athletic,Gimnasia y Esgrima La Plata,1,0,0,1,1,2,1916,1916
+Belgrano Athletic,Kimberley de Buenos Aires,1,1,0,0,1,0,1915,1915
+Belgrano Athletic,Olivos,1,1,0,0,6,0,1913,1913
+Belgrano Athletic,Riachuelo,1,1,0,0,2,0,1913,1913
+Belgrano de Córdoba,Chaco For Ever,1,1,0,0,2,0,1973,1973
+Belgrano de Córdoba,Crucero del Norte,1,1,0,0,1,0,2015,2015
+Belgrano de Córdoba,Deportivo Riestra,1,1,0,0,2,1,2024,2024
+Belgrano de Córdoba,Don Orione,1,1,0,0,2,0,1971,1971
+Belgrano de Córdoba,Huracán de Comodoro Rivadavia,1,1,0,0,5,1,1971,1971
+Belgrano de Córdoba,Huracán de Ingeniero White,1,0,1,0,2,2,1968,1968
+Belgrano de Córdoba,Juventud Antoniana,1,1,0,0,3,2,1971,1971
+Belgrano de Córdoba,San Martín de Mendoza,1,0,1,0,0,0,1971,1971
+Boca Alumni,Platense,1,1,0,0,1,0,1925,1925
+Boca Alumni,Sportivo Balcarce,1,0,0,1,1,3,1926,1926
+Boca Juniors,Crucero del Norte,1,1,0,0,1,0,2015,2015
+Boca Juniors,Ferrocarril Sud,1,1,0,0,6,0,1913,1913
+Boca Juniors,Floresta,1,1,0,0,3,0,1915,1915
+Boca Juniors,Guaraní Antonio Franco,1,1,0,0,1,0,1971,1971
+Boca Juniors,Honor y Patria,1,1,0,0,9,1,1930,1930
+Boca Juniors,Huracán de Ingeniero White,1,1,0,0,8,0,1968,1968
+Boca Juniors,Kimberley de Buenos Aires,1,1,0,0,1,0,1915,1915
+Boca Juniors,Olivos,1,1,0,0,0,0,1913,1913
+Boca Juniors,Riachuelo,1,1,0,0,3,0,1913,1913
+Boca Juniors,Sportivo Balcarce,1,1,0,0,2,0,1926,1926
+Central Córdoba de Santiago del Estero,Chaco For Ever,1,0,0,1,1,2,1967,1967
+Central Córdoba de Santiago del Estero,Ferro Carril Oeste,1,0,1,0,1,1,1967,1967
+Central Córdoba de Santiago del Estero,Guaraní Antonio Franco,1,1,0,0,3,1,1971,1971
+Central Córdoba de Santiago del Estero,Huracán de Ingeniero White,1,0,0,1,0,2,1971,1971
+Central Córdoba de Santiago del Estero,Quilmes,1,0,0,1,0,3,1967,1967
+Central Córdoba de Santiago del Estero,San Martín de Mendoza,1,0,1,0,0,0,1967,1967
+Central Córdoba de Santiago del Estero,San Martín de Tucumán,1,1,0,0,4,1,1971,1971
+Central Norte,Ramón Santamarina,1,0,1,0,1,1,1985,1985
+Central Norte,Unión de Santa Fe,1,0,1,0,0,0,1985,1985
+Chacarita Juniors,Defensa y Justicia,1,0,0,1,2,4,2018,2018
+Chacarita Juniors,Guaraní Antonio Franco,1,0,0,1,0,1,1971,1971
+Chacarita Juniors,Honor y Patria,1,0,0,1,1,2,1930,1930
+Chacarita Juniors,Huracán de Ingeniero White,1,1,0,0,3,0,1971,1971
+Chacarita Juniors,Juventud Antoniana,1,0,0,1,2,3,1973,1973
+Chacarita Juniors,San Telmo,1,1,0,0,1,0,1976,1976
+Chacarita Juniors,Sportivo Balcarce,1,0,0,1,0,0,1926,1926
+Chacarita Juniors,Universal,1,1,0,0,2,0,1926,1926
+Chaco For Ever,Colón,1,1,0,0,4,1,1973,1973
+Chaco For Ever,Desamparados,1,1,0,0,3,1,1973,1973
+Chaco For Ever,Gimnasia y Esgrima de Jujuy,1,0,0,1,2,4,1973,1973
+Chaco For Ever,Independiente Rivadavia,1,1,0,0,2,1,1973,1973
+Chaco For Ever,Kimberley de Mar del Plata,1,0,1,0,1,1,1973,1973
+Cipolletti,Desamparados,1,0,1,0,2,2,1973,1973
+Cipolletti,Juventud Antoniana,1,1,0,0,5,0,1973,1973
+Cipolletti,Newell's Old Boys,1,0,0,1,1,2,1973,1973
+Cipolletti,Racing Club,1,0,0,1,0,4,1973,1973
+Cipolletti,San Martín de Mendoza,1,1,0,0,3,1,1973,1973
+Colegiales,Ferro Carril Oeste,1,1,0,0,3,1,1930,1930
+Colegiales,Gutenberg,1,0,0,1,0,3,1934,1934
+Colegiales,Honor y Patria,1,0,1,0,0,0,1930,1930
+Colegiales,Independiente,1,0,0,1,1,4,1930,1930
+Colegiales,Quilmes,1,0,0,1,2,3,1930,1930
+Colegiales,Ramsar,1,0,0,1,1,2,1934,1934
+Colegiales,San Lorenzo,1,0,0,1,0,3,1930,1930
+Colegiales,Vélez Sarsfield,1,0,0,1,1,2,1930,1930
+Colón,Crucero del Norte,1,0,1,0,0,0,2015,2015
+Colón,Desamparados,1,0,0,1,1,2,1972,1972
+Colón,Gimnasia y Esgrima de Mendoza,1,1,0,0,3,1,1972,1972
+Colón,Guaraní Antonio Franco,1,0,1,0,2,2,1971,1971
+Colón,Kimberley de Mar del Plata,1,0,1,0,1,1,1971,1971
+Comercio,Defensores de Belgrano,1,0,1,0,2,2,1915,1915
+Comercio,Estudiantes de La Plata,1,0,0,1,0,1,1915,1915
+Comercio,Ferrocarril Sud,1,1,0,0,2,0,1913,1913
+Comercio,Floresta,1,1,0,0,0,0,1915,1915
+Comercio,Gimnasia y Esgrima de Buenos Aires,1,0,0,1,1,5,1915,1915
+Comercio,Independiente,1,0,0,1,0,7,1915,1915
+Comercio,Kimberley de Buenos Aires,1,1,0,0,3,2,1915,1915
+Comercio,Olivos,1,1,0,0,6,1,1913,1913
+Comercio,Porteño,1,0,0,1,1,6,1915,1915
+Comercio,Riachuelo,1,1,0,0,5,1,1913,1913
+Comercio,San Lorenzo,1,0,0,1,2,4,1915,1915
+Comercio,Tigre,1,0,1,0,1,1,1915,1915
+Crucero del Norte,Defensa y Justicia,1,1,0,0,3,1,2015,2015
+Crucero del Norte,Estudiantes de La Plata,1,0,0,1,1,2,2015,2015
+Crucero del Norte,Gimnasia y Esgrima La Plata,1,0,0,1,1,2,2015,2015
+Crucero del Norte,Godoy Cruz,1,0,0,1,0,3,2015,2015
+Crucero del Norte,Huracán,1,0,1,0,3,3,2015,2015
+Crucero del Norte,Independiente,1,0,0,1,0,4,2015,2015
+Crucero del Norte,Lanús,1,0,0,1,1,3,2015,2015
+Crucero del Norte,Newell's Old Boys,1,0,0,1,0,2,2015,2015
+Crucero del Norte,Nueva Chicago,1,0,0,1,0,1,2015,2015
+Crucero del Norte,Olimpo,1,0,1,0,0,0,2015,2015
+Crucero del Norte,Quilmes,1,0,0,1,1,3,2015,2015
+Crucero del Norte,Racing Club,1,0,0,1,0,3,2015,2015
+Crucero del Norte,River Plate,1,0,0,1,0,1,2015,2015
+Crucero del Norte,Rosario Central,1,0,0,1,0,1,2015,2015
+Crucero del Norte,San Lorenzo,1,0,0,1,1,2,2015,2015
+Crucero del Norte,San Martín de San Juan,1,1,0,0,3,1,2015,2015
+Crucero del Norte,Sarmiento de Junín,1,0,0,1,1,2,2015,2015
+Crucero del Norte,Temperley,1,1,0,0,1,0,2015,2015
+Crucero del Norte,Tigre,1,0,1,0,0,0,2015,2015
+Crucero del Norte,Unión de Santa Fe,1,0,0,1,2,5,2015,2015
+Crucero del Norte,Vélez Sarsfield,1,0,0,1,1,2,2015,2015
+Defensa y Justicia,Nueva Chicago,1,1,0,0,2,1,2015,2015
+Defensa y Justicia,San Martín de Tucumán,1,1,0,0,2,1,2019,2019
+Defensores de Belgrano,Floresta,1,1,0,0,2,1,1915,1915
+Defensores de Belgrano,General San Martín,1,1,0,0,2,1,1934,1934
+Defensores de Belgrano,Gimnasia y Esgrima de Buenos Aires,1,1,0,0,2,0,1915,1915
+Defensores de Belgrano,Gutenberg,1,1,0,0,3,1,1934,1934
+Defensores de Belgrano,Honor y Patria,1,1,0,0,3,0,1930,1930
+Defensores de Belgrano,Kimberley de Buenos Aires,1,0,0,1,1,3,1915,1915
+Defensores de Belgrano,Ramsar,1,1,0,0,1,0,1934,1934
+Del Plata,Sportivo Balcarce,1,0,0,1,0,3,1926,1926
+Deportivo Morón,San Telmo,1,1,0,0,2,1,1969,1969
+Deportivo Riestra,Racing Club,1,0,0,1,0,1,2024,2024
+Deportivo Riestra,Tigre,1,0,0,1,1,2,2024,2024
+Desamparados,Gimnasia y Esgrima La Plata,1,1,0,0,4,1,1973,1973
+Desamparados,Gimnasia y Esgrima de Jujuy,1,1,0,0,3,1,1973,1973
+Desamparados,Gimnasia y Esgrima de Mendoza,1,1,0,0,3,2,1972,1972
+Desamparados,Independiente Rivadavia,1,0,1,0,0,0,1973,1973
+Desamparados,Kimberley de Mar del Plata,1,0,1,0,0,0,1973,1973
+Desamparados,Lanús,1,1,0,0,4,2,1969,1969
+Desamparados,Newell's Old Boys,1,0,1,0,1,1,1972,1972
+Desamparados,Platense,1,1,0,0,3,0,1969,1969
+Desamparados,Quilmes,1,0,0,1,2,4,1969,1969
+Desamparados,River Plate,1,0,0,1,0,7,1969,1969
+Desamparados,San Lorenzo,1,0,0,1,2,3,1969,1969
+Desamparados,San Martín de Mendoza,1,0,1,0,0,0,1969,1969
+Desamparados,San Martín de Tucumán,1,0,0,1,2,3,1969,1969
+Desamparados,Talleres de Córdoba,1,0,0,1,0,2,1969,1969
+Desamparados,Unión de Santa Fe,1,1,0,0,2,1,1969,1969
+Desamparados,Vélez Sarsfield,1,0,1,0,1,1,1969,1969
+Dock Sud,Gutenberg,1,0,0,1,0,4,1934,1934
+Dock Sud,Platense,1,0,1,0,1,1,1925,1925
+Dock Sud,Ramsar,1,1,0,0,3,0,1934,1934
+Dock Sud,Sportivo Balcarce,1,1,0,0,3,0,1926,1926
+Don Orione,Ferro Carril Oeste,1,1,0,0,1,0,1971,1971
+Don Orione,Gimnasia y Esgrima La Plata,1,0,0,1,1,5,1971,1971
+Don Orione,Guaraní Antonio Franco,1,0,0,1,1,2,1971,1971
+Don Orione,Huracán,1,1,0,0,3,2,1971,1971
+Don Orione,Huracán de Comodoro Rivadavia,1,1,0,0,5,2,1971,1971
+Don Orione,Independiente,1,0,0,1,0,2,1971,1971
+Don Orione,Juventud Antoniana,1,0,0,1,2,3,1971,1971
+Don Orione,Kimberley de Mar del Plata,1,0,0,1,1,5,1971,1971
+Don Orione,Newell's Old Boys,1,0,0,1,0,4,1971,1971
+Don Orione,River Plate,1,0,0,1,0,3,1971,1971
+Don Orione,San Martín de Mendoza,1,0,0,1,0,2,1971,1971
+El Porvenir,Gutenberg,1,1,0,0,2,1,1934,1934
+El Porvenir,Honor y Patria,1,1,0,0,4,0,1930,1930
+El Porvenir,Ramsar,1,1,0,0,1,0,1934,1934
+Estudiantes de Buenos Aires,Ferrocarril Sud,1,1,0,0,4,0,1913,1913
+Estudiantes de Buenos Aires,Floresta,1,1,0,0,6,1,1915,1915
+Estudiantes de Buenos Aires,General San Martín,1,0,0,1,1,2,1934,1934
+Estudiantes de Buenos Aires,Gutenberg,1,1,0,0,2,0,1934,1934
+Estudiantes de Buenos Aires,Honor y Patria,1,1,0,0,1,0,1930,1930
+Estudiantes de Buenos Aires,Kimberley de Buenos Aires,1,1,0,0,2,0,1915,1915
+Estudiantes de Buenos Aires,Olivos,1,1,0,0,2,0,1913,1913
+Estudiantes de Buenos Aires,Ramsar,1,0,1,0,1,1,1934,1934
+Estudiantes de Buenos Aires,Riachuelo,1,1,0,0,3,0,1913,1913
+Estudiantes de La Plata,General San Martín,1,0,0,1,0,0,1923,1923
+Estudiantes de La Plata,Guaraní Antonio Franco,1,1,0,0,1,0,1971,1971
+Estudiantes de La Plata,Honor y Patria,1,1,0,0,4,2,1930,1930
+Estudiantil Porteño,Ferrocarril Sud,1,1,0,0,6,3,1913,1913
+Estudiantil Porteño,Floresta,1,1,0,0,3,1,1915,1915
+Estudiantil Porteño,General San Martín,1,1,0,0,3,0,1934,1934
+Estudiantil Porteño,Gutenberg,1,1,0,0,3,1,1934,1934
+Estudiantil Porteño,Honor y Patria,1,0,0,1,1,2,1930,1930
+Estudiantil Porteño,Kimberley de Buenos Aires,1,1,0,0,3,1,1915,1915
+Estudiantil Porteño,Olivos,1,1,0,0,1,0,1913,1913
+Estudiantil Porteño,Ramsar,1,1,0,0,3,0,1934,1934
+Estudiantil Porteño,Riachuelo,1,1,0,0,8,1,1913,1913
+Excursionistas,General San Martín,1,0,0,1,1,2,1934,1934
+Excursionistas,Gutenberg,1,0,1,0,2,2,1934,1934
+Excursionistas,Honor y Patria,1,0,1,0,1,1,1930,1930
+Excursionistas,Ramsar,1,0,1,0,1,1,1934,1934
+Ferro Carril Oeste,Floresta,1,1,0,0,3,0,1915,1915
+Ferro Carril Oeste,Gimnasia y Esgrima de Mendoza,1,0,0,1,1,2,1972,1972
+Ferro Carril Oeste,Honor y Patria,1,1,0,0,0,0,1930,1930
+Ferro Carril Oeste,Kimberley de Buenos Aires,1,1,0,0,2,1,1915,1915
+Ferrocarril Sud,Platense,1,0,0,1,3,4,1913,1913
+Ferrocarril Sud,Quilmes,1,0,0,1,2,4,1913,1913
+Ferrocarril Sud,Racing Club,1,0,0,1,0,0,1913,1913
+Ferrocarril Sud,River Plate,1,0,0,1,0,2,1913,1913
+Ferrocarril Sud,San Isidro,1,0,0,1,0,5,1913,1913
+Flores,Quilmes Rovers,1,1,0,0,4,0,1895,1895
+Floresta,Huracán,1,0,0,1,1,2,1915,1915
+Floresta,Platense,1,0,0,1,0,1,1915,1915
+Floresta,Quilmes,1,0,0,1,0,1,1915,1915
+Floresta,Racing Club,1,0,0,1,0,3,1915,1915
+Floresta,River Plate,1,0,0,1,0,7,1915,1915
+Floresta,San Isidro,1,0,0,1,2,3,1915,1915
+Floresta,San Lorenzo,1,0,0,1,1,3,1915,1915
+Floresta,Tigre,1,0,1,0,0,0,1915,1915
+General San Martín,Gutenberg,1,1,0,0,4,1,1934,1934
+General San Martín,Liberal Argentino,1,1,0,0,3,1,1934,1934
+General San Martín,Ramsar,1,1,0,0,4,0,1934,1934
+General San Martín,Sportivo Alsina,1,0,0,1,1,3,1934,1934
+General San Martín,Sportivo Balcarce,1,0,0,1,0,1,1926,1926
+General San Martín,Sportivo Buenos Aires,1,1,0,0,2,1,1934,1934
+General San Martín,Sportivo Palermo,1,0,0,1,0,1,1923,1923
+Gimnasia y Esgrima La Plata,Honor y Patria,1,1,0,0,5,1,1930,1930
+Gimnasia y Esgrima La Plata,Huracán de Comodoro Rivadavia,1,1,0,0,5,1,1971,1971
+Gimnasia y Esgrima La Plata,Independiente de Trelew,1,1,0,0,1,0,1972,1972
+Gimnasia y Esgrima La Plata,San Lorenzo de Mar del Plata,1,0,0,1,0,1,1972,1972
+Gimnasia y Esgrima de Buenos Aires,Sportivo Barracas,1,0,0,1,1,3,1917,1917
+Gimnasia y Esgrima de Mendoza,Huracán de Ingeniero White,1,0,1,0,0,0,1971,1971
+Gimnasia y Esgrima de Mendoza,Independiente,1,0,1,0,1,1,2026,2026
+Guaraní Antonio Franco,Huracán de Ingeniero White,1,0,0,1,2,3,1971,1971
+Guaraní Antonio Franco,Rosario Central,1,0,0,1,0,1,1971,1971
+Gutenberg,Liberal Argentino,1,0,0,1,0,4,1934,1934
+Gutenberg,Nueva Chicago,1,0,0,1,3,4,1934,1934
+Gutenberg,Ramsar,1,0,1,0,2,2,1934,1934
+Gutenberg,Sportivo Alsina,1,1,0,0,2,0,1934,1934
+Gutenberg,Sportivo Barracas,1,1,0,0,7,0,1934,1934
+Gutenberg,Sportivo Buenos Aires,1,0,0,1,1,2,1934,1934
+Honor y Patria,Huracán,1,0,0,1,1,2,1930,1930
+Honor y Patria,Independiente,1,0,0,1,1,2,1930,1930
+Honor y Patria,Lanús,1,0,0,1,0,2,1930,1930
+Honor y Patria,Platense,1,0,0,1,1,3,1930,1930
+Honor y Patria,Quilmes,1,0,0,1,0,6,1930,1930
+Honor y Patria,Racing Club,1,0,0,1,1,4,1930,1930
+Honor y Patria,River Plate,1,0,0,1,0,5,1930,1930
+Honor y Patria,San Fernando,1,0,0,1,3,4,1930,1930
+Honor y Patria,San Isidro,1,0,1,0,1,1,1930,1930
+Honor y Patria,San Lorenzo,1,0,0,1,1,4,1930,1930
+Honor y Patria,Sportivo Barracas,1,0,0,1,0,4,1930,1930
+Honor y Patria,Sportivo Buenos Aires,1,0,0,1,1,6,1930,1930
+Honor y Patria,Sportivo Palermo,1,0,0,1,0,2,1930,1930
+Honor y Patria,Talleres de Remedios de Escalada,1,0,0,1,0,2,1930,1930
+Honor y Patria,Tigre,1,0,1,0,1,1,1930,1930
+Honor y Patria,Vélez Sarsfield,1,0,0,1,0,1,1930,1930
+Huracán,Huracán de Ingeniero White,1,1,0,0,3,0,1968,1968
+Huracán,Juventud Antoniana,1,1,0,0,2,1,1971,1971
+Huracán,Kimberley de Buenos Aires,1,0,1,0,2,2,1915,1915
+Huracán,Sportivo Balcarce,1,1,0,0,3,1,1926,1926
+Huracán de Comodoro Rivadavia,Huracán de Ingeniero White,1,0,1,0,1,1,1971,1971
+Huracán de Comodoro Rivadavia,Juventud Antoniana,1,1,0,0,2,0,1971,1971
+Huracán de Comodoro Rivadavia,Kimberley de Mar del Plata,1,0,0,1,1,4,1971,1971
+Huracán de Comodoro Rivadavia,River Plate,1,0,0,1,0,1,1971,1971
+Huracán de Ingeniero White,Independiente,1,0,0,1,0,8,1968,1968
+Huracán de Ingeniero White,Independiente Rivadavia,1,0,1,0,1,1,1968,1968
+Huracán de Ingeniero White,Lanús,1,0,0,1,0,3,1968,1968
+Huracán de Ingeniero White,Los Andes,1,0,0,1,0,5,1968,1968
+Huracán de Ingeniero White,River Plate,1,0,0,1,1,3,1968,1968
+Independiente,Independiente de Trelew,1,0,1,0,0,0,1972,1972
+Independiente,Juventud Antoniana,1,1,0,0,2,0,1971,1971
+Independiente Rivadavia,Kimberley de Mar del Plata,1,1,0,0,2,1,1973,1973
+Independiente Rivadavia,Los Andes,1,0,1,0,0,0,1968,1968
+Independiente de Trelew,Lanús,1,0,0,1,0,3,1972,1972
+Independiente de Trelew,River Plate,1,0,0,1,0,8,1972,1972
+Independiente de Trelew,Rosario Central,1,0,0,1,1,6,1972,1972
+Independiente de Trelew,San Lorenzo,1,0,0,1,0,1,1972,1972
+Independiente de Trelew,San Lorenzo de Mar del Plata,1,0,0,1,3,8,1972,1972
+Independiente de Trelew,San Martín de Mendoza,1,0,0,1,0,1,1972,1972
+Independiente de Trelew,San Martín de Tucumán,1,0,0,1,1,3,1972,1972
+Independiente de Trelew,Vélez Sarsfield,1,0,0,1,1,7,1972,1972
+Instituto,San Martín de Mendoza,1,1,0,0,2,1,1973,1973
+Juventud Antoniana,Kimberley de Mar del Plata,1,0,1,0,1,1,1971,1971
+Juventud Antoniana,San Lorenzo de Mar del Plata,1,1,0,0,2,1,1973,1973
+Juventud Antoniana,Vélez Sarsfield,1,0,0,1,1,2,1973,1973
+Kimberley de Buenos Aires,Platense,1,0,0,1,0,1,1915,1915
+Kimberley de Buenos Aires,Quilmes,1,0,1,0,0,0,1915,1915
+Kimberley de Buenos Aires,Racing Club,1,0,0,1,0,4,1915,1915
+Kimberley de Buenos Aires,River Plate,1,0,1,0,0,0,1915,1915
+Kimberley de Buenos Aires,San Isidro,1,0,0,1,0,6,1915,1915
+Kimberley de Buenos Aires,San Lorenzo,1,0,0,1,0,1,1915,1915
+Kimberley de Mar del Plata,San Lorenzo de Mar del Plata,1,0,1,0,0,0,1973,1973
+Kimberley de Mar del Plata,San Martín de Mendoza,1,1,0,0,2,0,1971,1971
+Liberal Argentino,Ramsar,1,1,0,0,1,0,1934,1934
+Los Andes,San Martín de Tucumán,1,1,0,0,2,0,1968,1968
+Nueva Chicago,Ramsar,1,1,0,0,7,0,1934,1934
+Nueva Chicago,San Martín de San Juan,1,0,1,0,0,0,2015,2015
+Olivos,Platense,1,0,0,1,1,3,1913,1913
+Olivos,Quilmes,1,0,0,1,1,4,1913,1913
+Olivos,Racing Club,1,0,0,1,0,5,1913,1913
+Olivos,River Plate,1,0,0,1,0,5,1913,1913
+Olivos,San Isidro,1,0,0,1,1,10,1913,1913
+Patronato,San Martín de Tucumán,1,0,1,0,3,3,2019,2019
+Platense,Riachuelo,1,1,0,0,7,0,1913,1913
+Platense,Sportsman,1,0,1,0,0,0,1925,1925
+Porteño,Sportivo Balcarce,1,0,0,1,2,6,1926,1926
+Progresista,Sportivo Balcarce,1,0,0,1,0,0,1926,1926
+Quilmes,Riachuelo,1,1,0,0,2,0,1913,1913
+Quilmes Rovers,Retiro Athletic,1,0,0,1,0,3,1895,1895
+Racing Club,Riachuelo,1,1,0,0,3,1,1913,1913
+Ramsar,Sportivo Alsina,1,0,0,1,2,3,1934,1934
+Ramsar,Sportivo Barracas,1,0,1,0,2,2,1934,1934
+Ramsar,Sportivo Buenos Aires,1,1,0,0,3,1,1934,1934
+Renato Cesarini,Unión de Santa Fe,1,0,0,1,0,3,1982,1982
+Riachuelo,River Plate,1,0,0,1,0,4,1913,1913
+Riachuelo,San Isidro,1,0,0,1,0,7,1913,1913
+San Fernando,Sportivo Balcarce,1,0,0,1,0,2,1926,1926
+San Martín de San Juan,San Martín de Tucumán,1,0,0,1,0,2,2019,2019
+San Telmo,Temperley,1,0,1,0,1,1,1976,1976
+San Telmo,Vélez Sarsfield,1,1,0,0,2,0,1976,1976
+Sportivo Balcarce,Sportsman,1,1,0,0,2,0,1926,1926
+Sportivo Balcarce,Universal,1,1,0,0,3,1,1926,1926
+Sportivo Palermo,Temperley,1,0,1,0,0,0,1923,1923

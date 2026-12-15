@@ -1312,6 +1312,13 @@ const notaDist = (c, cod) => { const d = c.dist && DIST[c.dist]?.[NOMBRES[cod]],
   if (IDIOMA === "en") return EN.f.notaDist(d ? c.dist : null, cod, a);
   return [d ? d.corto || d.motivo : "", a ? `Dato de ${a}, el último que publicó.` : ""].filter(Boolean).join(" "); };
 const sinContar = (clave, terrs) => terrs.length ? `, sin contar ${terrs.join(" y ")}: ${terrs.map(t => DIST[clave][t].motivo).join(". ")}` : "";
+// el historial entre dos clubes de Deportes (14 de diciembre de 2026, quinto PR de Deportes): el texto del par que se ve. Lo usan TX, con el
+// par que se abre (Boca Juniors y River Plate, que calcula 02_procesar.py), y la parte de Deportes, con el par que se elige: los mismos
+// números (scripts/futbol_historial_sitio.py, duelo) dan el mismo texto
+const textoHistorial = s => !s.pj ? `${s.a} ${yE(s.b)} no se enfrentaron en Primera División.` :
+  `Desde ${s.desde}, ${s.a} ${yE(s.b)} jugaron ${n0(s.pj)} ${s.pj === 1 ? "partido" : "partidos"} de Primera División: ${s.a} ganó ` +
+  `${n0(s.ga)}, ${s.b} ganó ${n0(s.gb)} y empataron ${n0(s.e)}. ` +
+  (s.adelante ? `${s.adelante} va adelante en el historial desde ${s.adelante_desde}.` : "El historial está empatado.");
 const TX = {
   "olim-medallas": `De las ${n0(dpt.olim_medallas)} medallas olímpicas de la Argentina, ${n0(dpt.olim_oro)} fueron de oro, ${n0(dpt.olim_plata)} de plata ${yE(`${n0(dpt.olim_bronce)} de bronce`)}. ` +
     // Deportes, Juegos Olímpicos (12 de diciembre de 2026). La cifra destacada ya dice el total: el texto lo reparte y nombra las mejores
@@ -1363,6 +1370,19 @@ const TX = {
     (dpt.tit_dec_todos.length ? ` En ${dpt.tit_dec_todos.length > 1 ? "las décadas de " + lista(dpt.tit_dec_todos.map(String)) : "la década de " + dpt.tit_dec_todos[0]} ` +
       `ganaron todos los títulos.` : "") +
     ` Desde ${dpt.tit_rec_desde} ganaron ${n0(dpt.tit_rec_cinco)} de los ${n0(dpt.tit_rec_n)}, y hubo ${n0(dpt.tit_rec_clubes)} campeones distintos.`,
+  // el historial entre clubes (14 de diciembre de 2026): el par que se abre. La parte de Deportes lo reescribe con el que se elige
+  "hc-duelo": textoHistorial(dpt.hc_def),
+  // los clásicos, del más parejo (la menor diferencia entre los partidos que ganó cada uno, como parte de los jugados) al menos parejo
+  "hc-series": (() => {
+    const c = dpt.hc_cl, p = c[0], u = c[c.length - 1], s = dpt.hc_s1;
+    const orden = x => x.ga >= x.gb ? [x.a, x.ga, x.b, x.gb] : [x.b, x.gb, x.a, x.ga];
+    const [p1, pg1, p2, pg2] = orden(p), [u1, ug1, u2, ug2] = orden(u);
+    return `De los ${n0(c.length)} clásicos, el más parejo es el de ${p.a} ${yE(p.b)}: en ${n0(p.pj)} partidos de Primera División, ${p1} ` +
+      `ganó ${n0(pg1)}, ${p2} ganó ${n0(pg2)} y empataron ${n0(p.e)}. El menos parejo es el de ${u.a} ${yE(u.b)}: de ${n0(u.pj)} partidos, ` +
+      `${u1} ganó ${n0(ug1)} y ${u2}, ${n0(ug2)}. ` + (s.a === p.a && s.b === p.b
+        ? `${p.a} ${yE(p.b)} son también los dos clubes que más veces se enfrentaron en Primera.`
+        : `Los dos clubes que más veces se enfrentaron en Primera son ${s.a} ${yE(s.b)}: ${n0(s.pj)} partidos.`);
+  })(),
   // ---- construcción y vivienda (etapa 18)
   // la cifra destacada ya dice la variación frente al mismo mes del año anterior: el texto empieza por lo que va del año
   isac: `Entre enero y ${MESES[CN.isac_ytd.mes - 1]} de ${CN.isac_ytd.anio}, la actividad de la construcción medida por el ISAC ${creceCae(CN.isac_ytd.var)} contra los mismos meses de ${CN.isac_ytd.anio - 1}. ` +
@@ -2423,7 +2443,7 @@ function franjas(el, cfg) {
 function apiladasH(el, cfg) {
   const data = enNombres(cfg.data), angosto = el.clientWidth < 520, fila = angosto ? 20 : 24;
   // con banderas, el lugar de los nombres crece lo que ocupa la bandera y un poco más ("Fernández de Kirchner" entra entero en el celular)
-  const izq = cfg.izq ? cfg.izq(angosto) : cfg.bandera ? (angosto ? 172 : 190) : (angosto ? 112 : 150), xNom = cfg.bandera ? -40 : -10;
+  const izq = cfg.izq ? cfg.izq(angosto) : cfg.bandera ? (angosto ? 172 : 190) : (angosto ? 112 : 150), xNom = cfg.bandera || cfg.marca ? -40 : -10;
   // a la derecha, lugar para que el "100%" del eje no se corte
   const C = lienzo(el, data.length * fila + 30, {t:22, r:18, b:6, l: izq});
   const {g, iw} = C;
@@ -2456,6 +2476,12 @@ function apiladasH(el, cfg) {
         .attr("clip-path", `url(#${esquinas})`);
       s.append("rect").attr("class", "bandera-borde").attr("x", -33.5).attr("y", y0 + .5).attr("width", 23).attr("height", 15).attr("rx", 2.5);
     }
+  });
+  // una marca cuadrada antes del nombre, en el lugar de la bandera (los escudos de los clubes de Deportes, 14 de diciembre de 2026):
+  // cfg.marca(g, d, lado) dibuja en g, que ya está en su lugar
+  if (cfg.marca) f.each(function(d) {
+    const lado = Math.min(20, fila - 4);
+    cfg.marca(d3.select(this).append("g").attr("class", "marca").attr("transform", `translate(${-12 - lado},${(y.bandwidth() - lado) / 2})`), d, lado);
   });
   el.resaltar = () => { nombres.attr("class", clase); f.each(function(d) { pasar(d3.select(this).selectAll("rect.parte")).attr("opacity", opac(d)); }); };
   f.each(function(d) {
