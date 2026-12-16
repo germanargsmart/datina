@@ -1,0 +1,23 @@
+{
+  "anioIni": 2014,
+  "anioFin": 2024,
+  "pregunta": "¿Cuántos chicos nacen por año?",
+  "piso": 40,
+  "toma": "a",
+  "de": "natalidad-prueba-a",
+  "sin": [
+    "pais.cifras"
+  ],
+  "frases": [
+    {
+      "parte": "pais",
+      "id": "pregunta",
+      "texto": "¿Cuántos chicos nacen por año en la Argentina? Casi la mitad que hace 10 años."
+    },
+    {
+      "parte": "provincias",
+      "id": "todas",
+      "texto": "Y pasó en todo el país: contando los nacidos cada mil habitantes, la natalidad bajó en las 24 jurisdicciones, en todas más de 40%."
+    }
+  ]
+}

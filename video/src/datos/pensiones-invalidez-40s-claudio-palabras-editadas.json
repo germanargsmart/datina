@@ -1,0 +1,621 @@
+{
+  "duracionMs": 46006,
+  "tramos": [
+    [
+      0,
+      46006
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Cuántas",
+      "inicioMs": 60,
+      "finMs": 357
+    },
+    {
+      "texto": "pensiones",
+      "inicioMs": 429,
+      "finMs": 857
+    },
+    {
+      "texto": "por",
+      "inicioMs": 929,
+      "finMs": 1000
+    },
+    {
+      "texto": "invalidez",
+      "inicioMs": 1071,
+      "finMs": 1500
+    },
+    {
+      "texto": "paga",
+      "inicioMs": 1643,
+      "finMs": 1786
+    },
+    {
+      "texto": "el",
+      "inicioMs": 1821,
+      "finMs": 1857
+    },
+    {
+      "texto": "Estado?",
+      "inicioMs": 1929,
+      "finMs": 2464
+    },
+    {
+      "texto": "En",
+      "inicioMs": 2680,
+      "finMs": 2714
+    },
+    {
+      "texto": "2001,",
+      "inicioMs": 2786,
+      "finMs": 3500
+    },
+    {
+      "texto": "76",
+      "inicioMs": 3571,
+      "finMs": 4143
+    },
+    {
+      "texto": "mil",
+      "inicioMs": 4286,
+      "finMs": 4357
+    },
+    {
+      "texto": "por",
+      "inicioMs": 4500,
+      "finMs": 4643
+    },
+    {
+      "texto": "mes.",
+      "inicioMs": 4714,
+      "finMs": 5214
+    },
+    {
+      "texto": "En",
+      "inicioMs": 5250,
+      "finMs": 5286
+    },
+    {
+      "texto": "2024,",
+      "inicioMs": 5357,
+      "finMs": 6429
+    },
+    {
+      "texto": "1,2",
+      "inicioMs": 6500,
+      "finMs": 7000
+    },
+    {
+      "texto": "millones:",
+      "inicioMs": 7143,
+      "finMs": 7857
+    },
+    {
+      "texto": "se",
+      "inicioMs": 7893,
+      "finMs": 7929
+    },
+    {
+      "texto": "multiplicaron",
+      "inicioMs": 8000,
+      "finMs": 8571
+    },
+    {
+      "texto": "por",
+      "inicioMs": 8643,
+      "finMs": 8714
+    },
+    {
+      "texto": "16.",
+      "inicioMs": 8786,
+      "finMs": 9714
+    },
+    {
+      "texto": "Desde",
+      "inicioMs": 9786,
+      "finMs": 9857
+    },
+    {
+      "texto": "entonces",
+      "inicioMs": 9929,
+      "finMs": 10357
+    },
+    {
+      "texto": "bajaron.",
+      "inicioMs": 10500,
+      "finMs": 11214
+    },
+    {
+      "texto": "Son",
+      "inicioMs": 11250,
+      "finMs": 11286
+    },
+    {
+      "texto": "las",
+      "inicioMs": 11357,
+      "finMs": 11429
+    },
+    {
+      "texto": "que",
+      "inicioMs": 11464,
+      "finMs": 11500
+    },
+    {
+      "texto": "se",
+      "inicioMs": 11571,
+      "finMs": 11643
+    },
+    {
+      "texto": "conocen",
+      "inicioMs": 11714,
+      "finMs": 12000
+    },
+    {
+      "texto": "como",
+      "inicioMs": 12071,
+      "finMs": 12214
+    },
+    {
+      "texto": "pensiones",
+      "inicioMs": 12286,
+      "finMs": 12714
+    },
+    {
+      "texto": "por",
+      "inicioMs": 12786,
+      "finMs": 12857
+    },
+    {
+      "texto": "discapacidad:",
+      "inicioMs": 12964,
+      "finMs": 13786
+    },
+    {
+      "texto": "las",
+      "inicioMs": 13857,
+      "finMs": 13929
+    },
+    {
+      "texto": "paga",
+      "inicioMs": 14000,
+      "finMs": 14143
+    },
+    {
+      "texto": "ANSES",
+      "inicioMs": 14250,
+      "finMs": 14643
+    },
+    {
+      "texto": "a",
+      "inicioMs": 14679,
+      "finMs": 14714
+    },
+    {
+      "texto": "quienes",
+      "inicioMs": 14786,
+      "finMs": 15000
+    },
+    {
+      "texto": "no",
+      "inicioMs": 15071,
+      "finMs": 15143
+    },
+    {
+      "texto": "pueden",
+      "inicioMs": 15214,
+      "finMs": 15429
+    },
+    {
+      "texto": "trabajar",
+      "inicioMs": 15500,
+      "finMs": 15857
+    },
+    {
+      "texto": "por",
+      "inicioMs": 15929,
+      "finMs": 16000
+    },
+    {
+      "texto": "una",
+      "inicioMs": 16071,
+      "finMs": 16143
+    },
+    {
+      "texto": "incapacidad",
+      "inicioMs": 16214,
+      "finMs": 16714
+    },
+    {
+      "texto": "y",
+      "inicioMs": 16929,
+      "finMs": 16964
+    },
+    {
+      "texto": "no",
+      "inicioMs": 17000,
+      "finMs": 17143
+    },
+    {
+      "texto": "tienen",
+      "inicioMs": 17214,
+      "finMs": 17429
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 17571,
+      "finMs": 17786
+    },
+    {
+      "texto": "ingresos",
+      "inicioMs": 17857,
+      "finMs": 18143
+    },
+    {
+      "texto": "que",
+      "inicioMs": 18214,
+      "finMs": 18286
+    },
+    {
+      "texto": "alcancen.",
+      "inicioMs": 18357,
+      "finMs": 18964
+    },
+    {
+      "texto": "¿Dónde",
+      "inicioMs": 19143,
+      "finMs": 19357
+    },
+    {
+      "texto": "hay",
+      "inicioMs": 19429,
+      "finMs": 19500
+    },
+    {
+      "texto": "más?",
+      "inicioMs": 19536,
+      "finMs": 19929
+    },
+    {
+      "texto": "En",
+      "inicioMs": 20080,
+      "finMs": 20214
+    },
+    {
+      "texto": "mayo",
+      "inicioMs": 20321,
+      "finMs": 20464
+    },
+    {
+      "texto": "de",
+      "inicioMs": 20500,
+      "finMs": 20571
+    },
+    {
+      "texto": "2026,",
+      "inicioMs": 20607,
+      "finMs": 21500
+    },
+    {
+      "texto": "en",
+      "inicioMs": 21536,
+      "finMs": 21571
+    },
+    {
+      "texto": "el",
+      "inicioMs": 21607,
+      "finMs": 21643
+    },
+    {
+      "texto": "país",
+      "inicioMs": 21714,
+      "finMs": 21929
+    },
+    {
+      "texto": "había",
+      "inicioMs": 22000,
+      "finMs": 22214
+    },
+    {
+      "texto": "24,7",
+      "inicioMs": 22357,
+      "finMs": 23500
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 23643,
+      "finMs": 23786
+    },
+    {
+      "texto": "mil",
+      "inicioMs": 23929,
+      "finMs": 24071
+    },
+    {
+      "texto": "habitantes.",
+      "inicioMs": 24214,
+      "finMs": 24821
+    },
+    {
+      "texto": "La",
+      "inicioMs": 24960,
+      "finMs": 25000
+    },
+    {
+      "texto": "proporción",
+      "inicioMs": 25071,
+      "finMs": 25357
+    },
+    {
+      "texto": "más",
+      "inicioMs": 25429,
+      "finMs": 25500
+    },
+    {
+      "texto": "baja",
+      "inicioMs": 25571,
+      "finMs": 25857
+    },
+    {
+      "texto": "es",
+      "inicioMs": 25929,
+      "finMs": 26000
+    },
+    {
+      "texto": "la",
+      "inicioMs": 26071,
+      "finMs": 26143
+    },
+    {
+      "texto": "de",
+      "inicioMs": 26179,
+      "finMs": 26214
+    },
+    {
+      "texto": "Tierra",
+      "inicioMs": 26286,
+      "finMs": 26500
+    },
+    {
+      "texto": "del",
+      "inicioMs": 26536,
+      "finMs": 26571
+    },
+    {
+      "texto": "Fuego:",
+      "inicioMs": 26714,
+      "finMs": 27214
+    },
+    {
+      "texto": "7,1.",
+      "inicioMs": 27286,
+      "finMs": 28286
+    },
+    {
+      "texto": "Las",
+      "inicioMs": 28357,
+      "finMs": 28429
+    },
+    {
+      "texto": "más",
+      "inicioMs": 28500,
+      "finMs": 28643
+    },
+    {
+      "texto": "altas",
+      "inicioMs": 28750,
+      "finMs": 29071
+    },
+    {
+      "texto": "están",
+      "inicioMs": 29143,
+      "finMs": 29286
+    },
+    {
+      "texto": "en",
+      "inicioMs": 29357,
+      "finMs": 29429
+    },
+    {
+      "texto": "el",
+      "inicioMs": 29464,
+      "finMs": 29500
+    },
+    {
+      "texto": "norte:",
+      "inicioMs": 29571,
+      "finMs": 30071
+    },
+    {
+      "texto": "Misiones,",
+      "inicioMs": 30107,
+      "finMs": 30714
+    },
+    {
+      "texto": "Formosa,",
+      "inicioMs": 30786,
+      "finMs": 31429
+    },
+    {
+      "texto": "Santiago",
+      "inicioMs": 31500,
+      "finMs": 31857
+    },
+    {
+      "texto": "del",
+      "inicioMs": 31929,
+      "finMs": 32000
+    },
+    {
+      "texto": "Estero",
+      "inicioMs": 32071,
+      "finMs": 32357
+    },
+    {
+      "texto": "y",
+      "inicioMs": 32500,
+      "finMs": 32571
+    },
+    {
+      "texto": "Chaco.",
+      "inicioMs": 32643,
+      "finMs": 33143
+    },
+    {
+      "texto": "En",
+      "inicioMs": 33179,
+      "finMs": 33214
+    },
+    {
+      "texto": "Chaco",
+      "inicioMs": 33357,
+      "finMs": 33643
+    },
+    {
+      "texto": "hay",
+      "inicioMs": 33714,
+      "finMs": 33857
+    },
+    {
+      "texto": "76,6",
+      "inicioMs": 33929,
+      "finMs": 35143
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 35286,
+      "finMs": 35429
+    },
+    {
+      "texto": "mil:",
+      "inicioMs": 35500,
+      "finMs": 35929
+    },
+    {
+      "texto": "más",
+      "inicioMs": 35964,
+      "finMs": 36071
+    },
+    {
+      "texto": "de",
+      "inicioMs": 36107,
+      "finMs": 36143
+    },
+    {
+      "texto": "3",
+      "inicioMs": 36286,
+      "finMs": 36500
+    },
+    {
+      "texto": "veces",
+      "inicioMs": 36571,
+      "finMs": 36786
+    },
+    {
+      "texto": "la",
+      "inicioMs": 36857,
+      "finMs": 36929
+    },
+    {
+      "texto": "proporción",
+      "inicioMs": 37000,
+      "finMs": 37286
+    },
+    {
+      "texto": "del",
+      "inicioMs": 37357,
+      "finMs": 37429
+    },
+    {
+      "texto": "país.",
+      "inicioMs": 37500,
+      "finMs": 38071
+    },
+    {
+      "texto": "Estas",
+      "inicioMs": 38143,
+      "finMs": 38286
+    },
+    {
+      "texto": "cifras",
+      "inicioMs": 38357,
+      "finMs": 38714
+    },
+    {
+      "texto": "cuentan",
+      "inicioMs": 38786,
+      "finMs": 39071
+    },
+    {
+      "texto": "pensiones",
+      "inicioMs": 39107,
+      "finMs": 39429
+    },
+    {
+      "texto": "nacionales,",
+      "inicioMs": 39500,
+      "finMs": 40286
+    },
+    {
+      "texto": "no",
+      "inicioMs": 40357,
+      "finMs": 40429
+    },
+    {
+      "texto": "cuántas",
+      "inicioMs": 40571,
+      "finMs": 40857
+    },
+    {
+      "texto": "personas",
+      "inicioMs": 40929,
+      "finMs": 41429
+    },
+    {
+      "texto": "tienen",
+      "inicioMs": 41524,
+      "finMs": 41714
+    },
+    {
+      "texto": "una",
+      "inicioMs": 41786,
+      "finMs": 41857
+    },
+    {
+      "texto": "discapacidad.",
+      "inicioMs": 41929,
+      "finMs": 42571
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 43000,
+      "finMs": 43786
+    },
+    {
+      "texto": "Las",
+      "inicioMs": 43857,
+      "finMs": 43929
+    },
+    {
+      "texto": "24",
+      "inicioMs": 43964,
+      "finMs": 44429
+    },
+    {
+      "texto": "Argentinas",
+      "inicioMs": 44500,
+      "finMs": 45214
+    },
+    {
+      "texto": "en",
+      "inicioMs": 45286,
+      "finMs": 45357
+    },
+    {
+      "texto": "números.",
+      "inicioMs": 45393,
+      "finMs": 46006
+    }
+  ]
+}

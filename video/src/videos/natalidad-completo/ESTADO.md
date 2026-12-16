@@ -171,6 +171,19 @@ las edades, subir los efectos y sacar la nota sobre el mapa. El formato propio q
   `renglones`) y `npm run lint` sin errores. Exportado a `natalidad-completo-v5.mp4` y masterizado: 72,15 s, el mismo sonido que la v4 (−14 LUFS y
   pico de −2,4 dB después de masterizar).
 
+## La música hasta el Himno (15 de diciembre de 2026)
+
+- Hasta el 14 de diciembre "Tango de Manzana" era un recorte de 44 s, y de ahí al Himno (65 s) el video iba sin música.
+  Ahora es la grabación entera, con sus primeros 42 s idénticos (`public/sonidos/ORIGEN.md`), y se apaga antes del Himno
+  como siempre (`musica-curva.ts`). El autor pidió rehacer este video así ("Sí, rehacelos").
+- **Control antes de mezclar:** el sonido armado de nuevo con la música de 44 s dio igual al de la v5 en todo el largo
+  (la diferencia, entre −45 y −63 dB cada 5 s, es el ruido de la compresión): los golpes, las campanitas y el "whoosh"
+  no cambiaron desde esa exportación. Con la música entera, idéntico muestra por muestra hasta los 42 s.
+- **Exportado:** `out/natalidad-completo/natalidad-completo-v6.mp4`, su `-master` y su `-celular`: la imagen de la v5 (la
+  misma, controlada) con el sonido nuevo (`--codec=wav`). Pico de −1,2 dBFS antes de masterizar, sin saturar (el golpe,
+  como en la v4). Master: −14 LUFS y pico de −2,3 dB. Los picos de la diferencia del control (−16 dBFS, cada uno de
+  50 ms a −32 dB) caen en el ataque de las teclas y los tics, sin ningún corrimiento: la compresión los redondea.
+
 ## Pendiente
 
 - Del comentario del 13 de diciembre de 2026: que el autor escuche el sonido de las cajas en el video entero, y que

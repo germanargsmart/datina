@@ -69,14 +69,18 @@ const TARJETA = [0.64, 0.81, 0.9, 0.94, 0.97, 0.99, 1];
 // La pregunta, palabra por palabra (5 cuadros entre una y otra), y la fuente debajo, que sube enfocándose cuando la
 // pregunta está casi entera. Con `papel`, la hoja entra antes, creciendo. Termina igual que Encabezado (Bocetos.tsx).
 // `tiempos`: el cuadro de cada palabra, para que entre cuando la dice la voz (uno por palabra de la pregunta).
-export const EncabezadoAnimado: React.FC<{ f: number; desde: number; pregunta: string; fuente: string; papel?: boolean; tiempos?: number[] }> = ({
-  f,
-  desde,
-  pregunta,
-  fuente,
-  papel = true,
-  tiempos,
-}) => {
+// Sin `fuente`, solo la pregunta (los videos de otros datos la ponen abajo del todo: otros-datos/fuente.tsx)
+// `tamano`: la letra de la pregunta, en partes del lado corto (0,075 si no se dice; una pregunta larga puede ir más chica
+// para entrar en dos renglones, y entonces finPregunta lleva el mismo tamaño)
+export const EncabezadoAnimado: React.FC<{
+  f: number;
+  desde: number;
+  pregunta: string;
+  fuente?: string;
+  papel?: boolean;
+  tiempos?: number[];
+  tamano?: number;
+}> = ({ f, desde, pregunta, fuente, papel = true, tiempos, tamano = 0.075 }) => {
   const { width: W, height: H, fps } = useVideoConfig();
   const z = zona(W, H);
   const L = Math.min(W, H);
@@ -101,7 +105,7 @@ export const EncabezadoAnimado: React.FC<{ f: number; desde: number; pregunta: s
         opacity: papel ? (pose < 0 ? 0 : Math.min(1, (pose + 1) / 2)) : undefined,
       }}
     >
-      <div style={{ fontFamily: PLAYFAIR, fontStyle: "italic", fontWeight: 800, fontSize: 0.075 * L, lineHeight: 1.08, color: TINTA }}>
+      <div style={{ fontFamily: PLAYFAIR, fontStyle: "italic", fontWeight: 800, fontSize: tamano * L, lineHeight: 1.08, color: TINTA }}>
         {palabras.map((p, i) => (
           <React.Fragment key={i}>
             {i ? " " : null}
@@ -111,9 +115,11 @@ export const EncabezadoAnimado: React.FC<{ f: number; desde: number; pregunta: s
           </React.Fragment>
         ))}
       </div>
-      <Bajada f={f} desde={fuenteDesde} L={L} H={H} style={{ marginTop: 0.012 * L, fontFamily: COURIER, fontStyle: "italic", fontSize: 0.025 * L, lineHeight: 1.3, color: GRIS }}>
-        {fuente}
-      </Bajada>
+      {fuente ? (
+        <Bajada f={f} desde={fuenteDesde} L={L} H={H} style={{ marginTop: 0.012 * L, fontFamily: COURIER, fontStyle: "italic", fontSize: 0.025 * L, lineHeight: 1.3, color: GRIS }}>
+          {fuente}
+        </Bajada>
+      ) : null}
     </div>
   );
 };
@@ -134,13 +140,13 @@ export type MomentosGris = { mapa: number; titulo: number; color: number; leyend
 
 // La geometría del mapa gris y dónde van los rótulos y la referencia. La usan la pieza y un video que agrega algo
 // encima (como el detalle de una jurisdicción), para saber dónde queda lugar.
-export const useMapaGris = (rotulos: string[]) => {
+export const useMapaGris = (rotulos: string[], alCostado = false) => {
   const { width: W0, height: H0 } = useVideoConfig();
   const z = zona(W0, H0);
   const mapa = useMapa(z.left + 0.04 * W0, 0.36 * H0, W0 - z.right - 0.26 * W0, H0 - z.bottom - 0.02 * H0);
   const { W, H, proyeccion, camino } = mapa;
   const clave = rotulos.join(",");
-  const disposicion = useMemo(() => disposicionGris(clave ? clave.split(",") : [], proyeccion, camino, W, H), [clave, proyeccion, camino, W, H]);
+  const disposicion = useMemo(() => disposicionGris(clave ? clave.split(",") : [], proyeccion, camino, W, H, alCostado), [clave, proyeccion, camino, W, H, alCostado]);
   return { ...mapa, z, ...disposicion };
 };
 
@@ -179,14 +185,16 @@ export const MapaGrisAnimado: React.FC<{
   // sola pieza (12 cuadros, con la curva de la provincia que se pinta). Sin esto, los límites están desde el comienzo.
   marco?: boolean;
   bordes?: number;
+  // todos los rótulos en la columna del costado y la referencia debajo (disposicionGris)
+  alCostado?: boolean;
   // cuánto se ven los rótulos con sus líneas, de 0 a 1 (NatalidadCompleto los apaga mientras la cámara se acerca a una
   // jurisdicción, porque se agrandarían con el mapa)
   luzRotulos?: number;
-}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos, pasajero, foco, marco = true, bordes, luzRotulos = 1 }) => {
+}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos, pasajero, foco, marco = true, bordes, alCostado = false, luzRotulos = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const f = enPoses(frame, fps);
-  const { W, H, L, camino, proyeccion, z, rotulos: lugares, referencia } = useMapaGris(rotulos);
+  const { W, H, L, camino, proyeccion, z, rotulos: lugares, referencia } = useMapaGris(rotulos, alCostado);
   const m = momentos ?? momentosGris(rotulos.length);
   if (m.rotulos.length !== rotulos.length) throw new Error("Cada rótulo necesita su momento");
   if (pasajero && m.rotulos.some((t) => t < pasajero.hasta + SALIDA_ROTULO)) throw new Error("El rótulo pasajero tiene que irse antes de que entren los demás");
@@ -336,7 +344,8 @@ export const DetalleAnios: React.FC<{
   unidad: string;
   desde: number; // el nombre
   desdeUnidad: number;
-  filas: { anio: number; valor: number; texto: string; desde: number; cifraDesde?: number; color: string }[];
+  // `anio`: el rótulo de la fila, un año o un nombre corto ("País")
+  filas: { anio: number | string; valor: number; texto: string; desde: number; cifraDesde?: number; color: string }[];
   cifraAncho: number;
   children?: React.ReactNode; // debajo de las filas
 }> = ({ f, x, y, ancho, nombre, unidad, desde, desdeUnidad, filas, cifraAncho, children }) => {

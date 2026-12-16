@@ -7,7 +7,8 @@
 //
 // Dos pasadas: la primera mide la mezcla con loudnorm y la segunda sube o baja todo el sonido lo mismo hasta
 // −14 LUFS, sin cambiar el equilibrio entre voz, efectos y música. Un limitador recorta solo los picos que pasarían
-// de −2 dB (medio decibel de margen para el pico real de −1,5). No se usa la segunda pasada de loudnorm con
+// de −2,5 dB (un decibel de margen para el pico real de −1,5: con medio, el 13/12/2026 el video del petróleo, con los
+// efectos más altos, quedó en −1,2 al comprimirse el sonido). No se usa la segunda pasada de loudnorm con
 // linear=true: en las pruebas del 11/12/2026 pasó solo a su modo dinámico, que comprime toda la mezcla, aun con
 // margen de sobra (un tono a −41,8 LUFS con el pico en −37,4 dB).
 import { execFileSync, spawnSync } from "node:child_process";
@@ -34,10 +35,10 @@ const m = jsonDe(ffmpeg(["-i", entrada, "-vn", "-af", `${filtro}:print_format=js
 
 // 2. Corregir con lo medido
 const ganancia = OBJETIVO.I - Number(m.input_i);
-const recorta = Number(m.input_tp) + ganancia > -2;
+const recorta = Number(m.input_tp) + ganancia > -2.5;
 ffmpeg([
   "-y", "-i", entrada,
-  "-af", `volume=${ganancia.toFixed(2)}dB,alimiter=limit=${Math.pow(10, -2 / 20).toFixed(4)}:attack=1:release=50:level=false`,
+  "-af", `volume=${ganancia.toFixed(2)}dB,alimiter=limit=${Math.pow(10, -2.5 / 20).toFixed(4)}:attack=1:release=50:level=false`,
   "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", salida,
 ]);
 const tipo = `ganancia de ${ganancia.toFixed(1)} dB${recorta ? ", con picos recortados por el limitador" : ", sin picos que recortar"}`;

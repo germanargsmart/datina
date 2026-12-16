@@ -1,0 +1,90 @@
+{
+  "mes": "agosto de 2026",
+  "decimos": 7,
+  "crecio": 55,
+  "exportado": {
+    "anio": 2025,
+    "base": 2019,
+    "veces": "8,8",
+    "comprador": {
+      "n": 6,
+      "casi": true
+    },
+    "segundo": {
+      "n": 3,
+      "casi": false
+    }
+  },
+  "preguntas": {
+    "mundo": "¿Es la Argentina un país petrolero?",
+    "neuquen": "¿De qué provincias sale el petróleo?",
+    "barco": "¿Quién compra el petróleo que se exporta?"
+  },
+  "frases": [
+    {
+      "parte": "mundo",
+      "id": "pregunta",
+      "texto": "¿Es la Argentina un país petrolero?"
+    },
+    {
+      "parte": "mundo",
+      "id": "puesto",
+      "texto": "En 2025 fue el productor número 21 del mundo, con menos del 1% del petróleo del planeta."
+    },
+    {
+      "parte": "mundo",
+      "id": "crecio",
+      "texto": "Pero en seis años su producción creció un 55%: de 519 mil barriles por día en 2019 a 803 mil en 2025."
+    },
+    {
+      "parte": "mundo",
+      "id": "vacaMuerta",
+      "texto": "Todo el aumento vino de Vaca Muerta. El resto bajó."
+    },
+    {
+      "parte": "mundo",
+      "id": "record",
+      "texto": "En agosto de 2026 llegó a 928 mil por día, el mes más alto desde 2006."
+    },
+    {
+      "parte": "neuquen",
+      "id": "pregunta",
+      "texto": "¿De qué provincias sale el petróleo?"
+    },
+    {
+      "parte": "neuquen",
+      "id": "donde",
+      "texto": "De cada 10 barriles, 7 salen de una sola: Neuquén."
+    },
+    {
+      "parte": "neuquen",
+      "id": "pais",
+      "texto": "Si fuera un país, en 2025 habría estado en el puesto 28 del mundo."
+    },
+    {
+      "parte": "barco",
+      "id": "pregunta",
+      "texto": "¿Quién compra el petróleo que se exporta?"
+    },
+    {
+      "parte": "barco",
+      "id": "cuanto",
+      "texto": "En 2025 la Argentina exportó petróleo crudo por 5.959 millones de dólares: 8,8 veces lo de 2019."
+    },
+    {
+      "parte": "barco",
+      "id": "comprador",
+      "texto": "Casi 6 de cada 10 dólares los pagó Estados Unidos, adonde viaja en barco."
+    },
+    {
+      "parte": "barco",
+      "id": "segundo",
+      "texto": "Otros 3 los pagó Chile, del otro lado de la cordillera."
+    },
+    {
+      "parte": "cierre",
+      "id": "cierre",
+      "texto": "Datina. Las 24 Argentinas en números."
+    }
+  ]
+}

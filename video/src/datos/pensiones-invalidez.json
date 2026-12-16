@@ -1,0 +1,339 @@
+{
+  "pregunta": "¿Cuántas personas cobran una pensión por invalidez?",
+  "fuente": "Secretaría de Seguridad Social, Boletín Estadístico de la Seguridad Social (capítulo III y edición por provincia), con datos de ANSES",
+  "fuenteCorta": "Secretaría de Seguridad Social",
+  "unidad": "pensiones cada 1.000 habitantes",
+  "provAnio": 2026,
+  "provMes": "mayo",
+  "provAnioAnt": 2025,
+  "paisCada1000": 24.65,
+  "paisPensiones": 1145404,
+  "serie": [
+    {
+      "anio": 2001,
+      "meses": 12,
+      "pensiones": 75947,
+      "mes": null
+    },
+    {
+      "anio": 2002,
+      "meses": 12,
+      "pensiones": 76899,
+      "mes": null
+    },
+    {
+      "anio": 2003,
+      "meses": 12,
+      "pensiones": 80593,
+      "mes": null
+    },
+    {
+      "anio": 2004,
+      "meses": 12,
+      "pensiones": 89407,
+      "mes": null
+    },
+    {
+      "anio": 2005,
+      "meses": 12,
+      "pensiones": 123458,
+      "mes": null
+    },
+    {
+      "anio": 2006,
+      "meses": 12,
+      "pensiones": 154694,
+      "mes": null
+    },
+    {
+      "anio": 2007,
+      "meses": 12,
+      "pensiones": 201477,
+      "mes": null
+    },
+    {
+      "anio": 2008,
+      "meses": 12,
+      "pensiones": 264311,
+      "mes": null
+    },
+    {
+      "anio": 2009,
+      "meses": 12,
+      "pensiones": 372715,
+      "mes": null
+    },
+    {
+      "anio": 2010,
+      "meses": 12,
+      "pensiones": 504946,
+      "mes": null
+    },
+    {
+      "anio": 2011,
+      "meses": 12,
+      "pensiones": 654735,
+      "mes": null
+    },
+    {
+      "anio": 2012,
+      "meses": 12,
+      "pensiones": 795775,
+      "mes": null
+    },
+    {
+      "anio": 2013,
+      "meses": 12,
+      "pensiones": 917394,
+      "mes": null
+    },
+    {
+      "anio": 2014,
+      "meses": 12,
+      "pensiones": 1018165,
+      "mes": null
+    },
+    {
+      "anio": 2015,
+      "meses": 12,
+      "pensiones": 1058835,
+      "mes": null
+    },
+    {
+      "anio": 2016,
+      "meses": 12,
+      "pensiones": 1059616,
+      "mes": null
+    },
+    {
+      "anio": 2017,
+      "meses": 12,
+      "pensiones": 1073921,
+      "mes": null
+    },
+    {
+      "anio": 2018,
+      "meses": 12,
+      "pensiones": 1055057,
+      "mes": null
+    },
+    {
+      "anio": 2019,
+      "meses": 12,
+      "pensiones": 1040461,
+      "mes": null
+    },
+    {
+      "anio": 2020,
+      "meses": 12,
+      "pensiones": 1033453,
+      "mes": null
+    },
+    {
+      "anio": 2021,
+      "meses": 12,
+      "pensiones": 1088813,
+      "mes": null
+    },
+    {
+      "anio": 2022,
+      "meses": 12,
+      "pensiones": 1130725,
+      "mes": null
+    },
+    {
+      "anio": 2023,
+      "meses": 12,
+      "pensiones": 1208487,
+      "mes": null
+    },
+    {
+      "anio": 2024,
+      "meses": 12,
+      "pensiones": 1221971,
+      "mes": null
+    },
+    {
+      "anio": 2025,
+      "meses": 12,
+      "pensiones": 1180306,
+      "mes": null
+    },
+    {
+      "anio": 2026,
+      "meses": 9,
+      "pensiones": 1136814,
+      "mes": "septiembre"
+    }
+  ],
+  "provincias": [
+    {
+      "codigo": "22",
+      "nombre": "Chaco",
+      "pensiones": 92973,
+      "valor": 76.5664,
+      "pensionesAnioAnt": 95870.25
+    },
+    {
+      "codigo": "86",
+      "nombre": "Santiago del Estero",
+      "pensiones": 77525,
+      "valor": 73.1418,
+      "pensionesAnioAnt": 80793.1667
+    },
+    {
+      "codigo": "34",
+      "nombre": "Formosa",
+      "pensiones": 38487,
+      "valor": 61.1997,
+      "pensionesAnioAnt": 39365.5833
+    },
+    {
+      "codigo": "54",
+      "nombre": "Misiones",
+      "pensiones": 76772,
+      "valor": 56.6571,
+      "pensionesAnioAnt": 78865.75
+    },
+    {
+      "codigo": "18",
+      "nombre": "Corrientes",
+      "pensiones": 67791,
+      "valor": 56.1029,
+      "pensionesAnioAnt": 69665.5833
+    },
+    {
+      "codigo": "46",
+      "nombre": "La Rioja",
+      "pensiones": 15948,
+      "valor": 39.3544,
+      "pensionesAnioAnt": 16490.6667
+    },
+    {
+      "codigo": "10",
+      "nombre": "Catamarca",
+      "pensiones": 16672,
+      "valor": 37.8476,
+      "pensionesAnioAnt": 17039.4167
+    },
+    {
+      "codigo": "66",
+      "nombre": "Salta",
+      "pensiones": 54776,
+      "valor": 36.7066,
+      "pensionesAnioAnt": 56428.25
+    },
+    {
+      "codigo": "90",
+      "nombre": "Tucumán",
+      "pensiones": 64152,
+      "valor": 36.0712,
+      "pensionesAnioAnt": 65877.1667
+    },
+    {
+      "codigo": "74",
+      "nombre": "San Luis",
+      "pensiones": 15821,
+      "valor": 29.3606,
+      "pensionesAnioAnt": 16411.0833
+    },
+    {
+      "codigo": "30",
+      "nombre": "Entre Ríos",
+      "pensiones": 41803,
+      "valor": 28.59,
+      "pensionesAnioAnt": 43058
+    },
+    {
+      "codigo": "70",
+      "nombre": "San Juan",
+      "pensiones": 23627,
+      "valor": 27.7069,
+      "pensionesAnioAnt": 24411.0833
+    },
+    {
+      "codigo": "38",
+      "nombre": "Jujuy",
+      "pensiones": 21766,
+      "valor": 27.1085,
+      "pensionesAnioAnt": 22511.9167
+    },
+    {
+      "codigo": "62",
+      "nombre": "Río Negro",
+      "pensiones": 17266,
+      "valor": 21.7844,
+      "pensionesAnioAnt": 17772.5833
+    },
+    {
+      "codigo": "50",
+      "nombre": "Mendoza",
+      "pensiones": 44506,
+      "valor": 21.69,
+      "pensionesAnioAnt": 45844.0833
+    },
+    {
+      "codigo": "14",
+      "nombre": "Córdoba",
+      "pensiones": 83746,
+      "valor": 21.1036,
+      "pensionesAnioAnt": 86556.0833
+    },
+    {
+      "codigo": "42",
+      "nombre": "La Pampa",
+      "pensiones": 7677,
+      "valor": 20.3276,
+      "pensionesAnioAnt": 7845.3333
+    },
+    {
+      "codigo": "06",
+      "nombre": "Buenos Aires",
+      "pensiones": 286538,
+      "valor": 16.4177,
+      "pensionesAnioAnt": 294880.0833
+    },
+    {
+      "codigo": "58",
+      "nombre": "Neuquén",
+      "pensiones": 11376,
+      "valor": 16.0884,
+      "pensionesAnioAnt": 11833.9167
+    },
+    {
+      "codigo": "26",
+      "nombre": "Chubut",
+      "pensiones": 9126,
+      "valor": 15.111,
+      "pensionesAnioAnt": 9347.4167
+    },
+    {
+      "codigo": "78",
+      "nombre": "Santa Cruz",
+      "pensiones": 4444,
+      "valor": 13.2619,
+      "pensionesAnioAnt": 4571
+    },
+    {
+      "codigo": "82",
+      "nombre": "Santa Fe",
+      "pensiones": 45975,
+      "valor": 12.4638,
+      "pensionesAnioAnt": 47622.0833
+    },
+    {
+      "codigo": "02",
+      "nombre": "CABA",
+      "pensiones": 25333,
+      "valor": 8.2626,
+      "pensionesAnioAnt": 25767.25
+    },
+    {
+      "codigo": "94",
+      "nombre": "Tierra del Fuego",
+      "pensiones": 1304,
+      "valor": 7.1357,
+      "pensionesAnioAnt": 1325.5
+    }
+  ]
+}

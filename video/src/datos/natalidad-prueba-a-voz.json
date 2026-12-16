@@ -1,0 +1,26 @@
+{
+  "anioIni": 2014,
+  "anioFin": 2024,
+  "pregunta": "¿Cuántos chicos nacen por año?",
+  "piso": 40,
+  "toma": "a",
+  "estabilidad": 0.5,
+  "pausa": 500,
+  "frases": [
+    {
+      "parte": "pais",
+      "id": "pregunta",
+      "texto": "¿Cuántos chicos nacen por año en la Argentina? Casi la mitad que hace 10 años."
+    },
+    {
+      "parte": "pais",
+      "id": "cifras",
+      "texto": "En 2014 se registraron 777 mil nacimientos. En 2024, 413 mil: 46,8% menos."
+    },
+    {
+      "parte": "provincias",
+      "id": "todas",
+      "texto": "Y pasó en todo el país: contando los nacidos cada mil habitantes, la natalidad bajó en las 24 jurisdicciones, en todas más de 40%."
+    }
+  ]
+}

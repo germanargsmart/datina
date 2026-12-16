@@ -1,0 +1,366 @@
+[
+  {
+    "text": "¿Cuántos",
+    "startMs": 0,
+    "endMs": 286,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "chicos",
+    "startMs": 357,
+    "endMs": 643,
+    "timestampMs": 357,
+    "confidence": 1
+  },
+  {
+    "text": "nacen",
+    "startMs": 714,
+    "endMs": 1000,
+    "timestampMs": 714,
+    "confidence": 1
+  },
+  {
+    "text": "por",
+    "startMs": 1071,
+    "endMs": 1143,
+    "timestampMs": 1071,
+    "confidence": 1
+  },
+  {
+    "text": "año",
+    "startMs": 1214,
+    "endMs": 1357,
+    "timestampMs": 1214,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 1429,
+    "endMs": 1464,
+    "timestampMs": 1429,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 1500,
+    "endMs": 1536,
+    "timestampMs": 1500,
+    "confidence": 1
+  },
+  {
+    "text": "Argentina?",
+    "startMs": 1571,
+    "endMs": 2286,
+    "timestampMs": 1571,
+    "confidence": 1
+  },
+  {
+    "text": "Casi",
+    "startMs": 2500,
+    "endMs": 2714,
+    "timestampMs": 2500,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 2750,
+    "endMs": 2786,
+    "timestampMs": 2750,
+    "confidence": 1
+  },
+  {
+    "text": "mitad",
+    "startMs": 2857,
+    "endMs": 3214,
+    "timestampMs": 2857,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 3357,
+    "endMs": 3429,
+    "timestampMs": 3357,
+    "confidence": 1
+  },
+  {
+    "text": "hace",
+    "startMs": 3500,
+    "endMs": 3643,
+    "timestampMs": 3500,
+    "confidence": 1
+  },
+  {
+    "text": "10",
+    "startMs": 3714,
+    "endMs": 3929,
+    "timestampMs": 3714,
+    "confidence": 1
+  },
+  {
+    "text": "años.",
+    "startMs": 4071,
+    "endMs": 4571,
+    "timestampMs": 4071,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 4714,
+    "endMs": 4786,
+    "timestampMs": 4714,
+    "confidence": 1
+  },
+  {
+    "text": "2014",
+    "startMs": 4821,
+    "endMs": 5500,
+    "timestampMs": 4821,
+    "confidence": 1
+  },
+  {
+    "text": "se",
+    "startMs": 5643,
+    "endMs": 5714,
+    "timestampMs": 5643,
+    "confidence": 1
+  },
+  {
+    "text": "registraron",
+    "startMs": 5786,
+    "endMs": 6286,
+    "timestampMs": 5786,
+    "confidence": 1
+  },
+  {
+    "text": "777",
+    "startMs": 6357,
+    "endMs": 7571,
+    "timestampMs": 6357,
+    "confidence": 1
+  },
+  {
+    "text": "mil",
+    "startMs": 7714,
+    "endMs": 7786,
+    "timestampMs": 7714,
+    "confidence": 1
+  },
+  {
+    "text": "nacimientos.",
+    "startMs": 7857,
+    "endMs": 8714,
+    "timestampMs": 7857,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 8750,
+    "endMs": 8786,
+    "timestampMs": 8750,
+    "confidence": 1
+  },
+  {
+    "text": "2024,",
+    "startMs": 8857,
+    "endMs": 9857,
+    "timestampMs": 8857,
+    "confidence": 1
+  },
+  {
+    "text": "413",
+    "startMs": 9893,
+    "endMs": 10786,
+    "timestampMs": 9893,
+    "confidence": 1
+  },
+  {
+    "text": "mil:",
+    "startMs": 10857,
+    "endMs": 11357,
+    "timestampMs": 10857,
+    "confidence": 1
+  },
+  {
+    "text": "46,8%",
+    "startMs": 11393,
+    "endMs": 13000,
+    "timestampMs": 11393,
+    "confidence": 1
+  },
+  {
+    "text": "menos.",
+    "startMs": 13071,
+    "endMs": 13607,
+    "timestampMs": 13071,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 13714,
+    "endMs": 13786,
+    "timestampMs": 13714,
+    "confidence": 1
+  },
+  {
+    "text": "pasó",
+    "startMs": 13893,
+    "endMs": 14036,
+    "timestampMs": 13893,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 14071,
+    "endMs": 14214,
+    "timestampMs": 14071,
+    "confidence": 1
+  },
+  {
+    "text": "todo",
+    "startMs": 14286,
+    "endMs": 14357,
+    "timestampMs": 14286,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 14429,
+    "endMs": 14500,
+    "timestampMs": 14429,
+    "confidence": 1
+  },
+  {
+    "text": "país:",
+    "startMs": 14571,
+    "endMs": 15071,
+    "timestampMs": 14571,
+    "confidence": 1
+  },
+  {
+    "text": "contando",
+    "startMs": 15143,
+    "endMs": 15357,
+    "timestampMs": 15143,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 15429,
+    "endMs": 15500,
+    "timestampMs": 15429,
+    "confidence": 1
+  },
+  {
+    "text": "nacidos",
+    "startMs": 15571,
+    "endMs": 15929,
+    "timestampMs": 15571,
+    "confidence": 1
+  },
+  {
+    "text": "cada",
+    "startMs": 15976,
+    "endMs": 16071,
+    "timestampMs": 15976,
+    "confidence": 1
+  },
+  {
+    "text": "mil",
+    "startMs": 16143,
+    "endMs": 16286,
+    "timestampMs": 16143,
+    "confidence": 1
+  },
+  {
+    "text": "habitantes,",
+    "startMs": 16393,
+    "endMs": 17000,
+    "timestampMs": 16393,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 17036,
+    "endMs": 17071,
+    "timestampMs": 17036,
+    "confidence": 1
+  },
+  {
+    "text": "natalidad",
+    "startMs": 17214,
+    "endMs": 17500,
+    "timestampMs": 17214,
+    "confidence": 1
+  },
+  {
+    "text": "bajó",
+    "startMs": 17571,
+    "endMs": 17786,
+    "timestampMs": 17571,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 17821,
+    "endMs": 17857,
+    "timestampMs": 17821,
+    "confidence": 1
+  },
+  {
+    "text": "las",
+    "startMs": 17893,
+    "endMs": 17929,
+    "timestampMs": 17893,
+    "confidence": 1
+  },
+  {
+    "text": "24",
+    "startMs": 18000,
+    "endMs": 18500,
+    "timestampMs": 18000,
+    "confidence": 1
+  },
+  {
+    "text": "jurisdicciones,",
+    "startMs": 18571,
+    "endMs": 19500,
+    "timestampMs": 18571,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 19607,
+    "endMs": 19714,
+    "timestampMs": 19607,
+    "confidence": 1
+  },
+  {
+    "text": "todas",
+    "startMs": 19821,
+    "endMs": 20143,
+    "timestampMs": 19821,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 20286,
+    "endMs": 20429,
+    "timestampMs": 20286,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 20464,
+    "endMs": 20500,
+    "timestampMs": 20464,
+    "confidence": 1
+  },
+  {
+    "text": "40%.",
+    "startMs": 20643,
+    "endMs": 21786,
+    "timestampMs": 20643,
+    "confidence": 1
+  }
+]

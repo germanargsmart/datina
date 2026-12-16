@@ -28,7 +28,10 @@ const MODELO = "eleven_v4"; // el más natural en español. No tiene ajuste de v
 // Palabra escrita (sin signos alrededor) -> cómo se le manda a la voz. Las cifras se mandan en palabras (cifra()):
 // con dígitos, los tiempos por carácter de ElevenLabs le dan a "2014" 0,16 s y el "dos mil catorce" queda dentro
 // de la palabra siguiente (prueba del 11 de diciembre de 2026).
-const DECIR = { OCDE: "o ce de e" };
+const DECIR = { OCDE: "o ce de e", ANSES: "Anses", CABA: "Caba" };
+// "41 habitantes" se lee "cuarenta y un habitantes" (14/12/2026, pensiones): "uno" pierde la o delante de estas palabras.
+// Solo estas: "puesto 21 del mundo" sigue siendo "veintiuno".
+const APOCOPE = /^(habitantes|años|países|millones)\b/;
 
 // 2014 -> "dos mil catorce", 46,8% -> "cuarenta y seis coma ocho por ciento" (hasta 999.999)
 const UNIDADES = [
@@ -107,10 +110,11 @@ const enPalabras = (n) => {
   throw new Error(`Cifra demasiado grande para leer: ${n}`);
 };
 const cifra = (s) => {
-  const m = s.match(/^(\d+)(?:,(\d+))?(%?)$/);
+  // "5.959" (con punto de miles, como lo escribe el sitio) también es una cifra (13/12/2026, video del petróleo)
+  const m = s.match(/^(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(%?)$/);
   if (!m) return null;
   const [, entero, decimales, porciento] = m;
-  let r = enPalabras(Number(entero));
+  let r = enPalabras(Number(entero.replaceAll(".", "")));
   if (decimales)
     r += ` coma ${decimales
       .split("")
@@ -164,7 +168,9 @@ let enviado = "";
 const rangos = escritas.map((palabra, i) => {
   const m = palabra.match(/^([¿¡"(]*)(.*?)([.,;:?!")]*)$/);
   const [, antes, nucleo, despues] = m;
-  const decir = DECIR[nucleo] ?? cifra(nucleo);
+  let decir = DECIR[nucleo] ?? cifra(nucleo);
+  if (decir && /\d$/.test(nucleo) && !despues && APOCOPE.test(escritas[i + 1] ?? ""))
+    decir = decir.replace(/veintiuno$/, "veintiún").replace(/uno$/, "un");
   const dicha = decir !== null ? `${antes}${decir}${despues}` : palabra;
   if (i > 0) enviado += " ";
   const desde = enviado.length;

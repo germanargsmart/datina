@@ -1,0 +1,117 @@
+{
+  "nota": "Transcripta a mano el 14/12/2026 para el video PensionesMil: estas cifras no están en el sitio (excepción anotada en BITACORA.md). Cada fila, con su fuente leída en el original. 'cada' lo calcula guion-voz-pensiones-mil.mjs: población / beneficiarios, redondeado a 'redondeo'. Los rangos no son datos publicados: son el margen de una cifra redondeada por su fuente o de una población de otro año, para controlar que el redondeo no cambie.",
+  "limite": "Cada país las define a su manera: se parecen, pero no son iguales.",
+  "paises": [
+    {
+      "id": "uruguay",
+      "nombre": "Uruguay",
+      "programa": "Pensión por invalidez del Banco de Previsión Social (BPS)",
+      "que": "No contributiva. Pide incapacidad total para todo trabajo, por dictamen del BPS. Con incapacidad común se controlan los ingresos propios y de la familia, con incapacidad severa no. Promedio anual de beneficiarios",
+      "fecha": "promedio de 2025",
+      "beneficiarios": 68197,
+      "poblacion": 3485931,
+      "poblacionFuente": "INE de Uruguay, estimación al 30 de junio de 2025 (revisión 2025)",
+      "fuente": "BPS, Principales Indicadores 2026",
+      "url": "https://www.bps.gub.uy/bps/file/23114/4/principales-indicadores-2026.pdf",
+      "texto": "En Uruguay, una cada {cada}.",
+      "corto": "Pensión por invalidez del BPS",
+      "fuenteCorta": "BPS"
+    },
+    {
+      "id": "chile",
+      "nombre": "Chile",
+      "programa": "Pensión Básica Solidaria de Invalidez (PBSI)",
+      "que": "No contributiva: para quien no tiene derecho a pensión en ningún régimen, con focalización socioeconómica (Ley 20.255) e invalidez declarada por una comisión médica, de 18 a 64 años. Sin el Aporte Previsional Solidario de Invalidez, que complementa pensiones contributivas",
+      "fecha": "noviembre de 2025",
+      "beneficiarios": 204192,
+      "poblacion": 20150948,
+      "poblacionFuente": "INE de Chile, proyección para 2026 (base 2024): no publica la de 2025",
+      "fuente": "Superintendencia de Pensiones, estadísticas del Pilar Solidario",
+      "url": "https://www.spensiones.cl/portal/institucional/594/w3-article-16913.html",
+      "texto": "En Chile, una cada {cada}.",
+      "redondeo": 10,
+      "poblacionRango": [
+        20050000,
+        20150948
+      ],
+      "margen": "La población es la proyección de 2026 y el dato, de noviembre de 2025: el rango baja la población un 0,5% para cubrir la de 2025",
+      "corto": "Pensión Básica Solidaria de Invalidez",
+      "edades": [
+        18,
+        64
+      ],
+      "fuenteCorta": "Superintendencia de Pensiones"
+    },
+    {
+      "id": "espana",
+      "nombre": "España",
+      "programa": "Pensión no contributiva (PNC) de invalidez del IMSERSO",
+      "que": "No contributiva, con control de ingresos del hogar. Pide 65% o más de discapacidad, de 18 a 64 años (a los 65 pasa a la jubilación no contributiva)",
+      "fecha": "nómina de junio de 2026",
+      "beneficiarios": 164772,
+      "poblacion": 49618622,
+      "poblacionFuente": "INE de España, población al 1 de enero de 2026",
+      "fuente": "IMSERSO, informe mensual de pensiones no contributivas, junio de 2026 (anexo 1, total del Estado)",
+      "url": "https://imserso.es/documents/20123/11215244/infjun2026.pdf/0900be7c-f3bb-c7b2-f3be-b9fbc6d940e6",
+      "texto": "En España, una cada {cada}.",
+      "redondeo": 10,
+      "poblacionRango": [
+        49618622,
+        49900000
+      ],
+      "margen": "La población es del 1 de enero de 2026 y el dato, de junio de 2026: el rango la sube hasta 49,9 millones",
+      "corto": "Pensión no contributiva de invalidez",
+      "edades": [
+        18,
+        64
+      ],
+      "fuenteCorta": "IMSERSO"
+    },
+    {
+      "id": "britanica",
+      "nombre": "Gran Bretaña",
+      "programa": "Universal Credit con LCWRA (limited capability for work and work-related activity)",
+      "que": "Personas evaluadas sin capacidad de trabajar ni de prepararse para hacerlo, dentro del Universal Credit, que controla los ingresos del hogar. Evaluación funcional, sin porcentaje. Algunas tuvieron aportes. Cifra redondeada por el DWP (78% de 3,6 millones con UC por salud). Sin la ESA, que suma otros programas y llega a 3,9 millones en marzo de 2026",
+      "fecha": "junio de 2026",
+      "beneficiarios": 2800000,
+      "poblacion": 67555500,
+      "poblacionFuente": "ONS, estimación de mitad de 2025 de Inglaterra (58.834.800), Gales (3.175.200) y Escocia (5.545.500): las cifras del DWP son de Gran Bretaña",
+      "fuente": "Department for Work and Pensions, Universal Credit health statistics, April 2019 to June 2026 (15 de septiembre de 2026)",
+      "url": "https://www.gov.uk/government/statistics/universal-credit-health-statistics-april-2019-to-june-2026/universal-credit-health-statistics-april-2019-to-june-2026",
+      "texto": "En Gran Bretaña, el subsidio para quienes no pueden trabajar por una enfermedad o una discapacidad lo cobra alrededor de una persona cada {cada}.",
+      "beneficiariosRango": [
+        2750000,
+        2850000
+      ],
+      "poblacionRango": [
+        67555500,
+        68100000
+      ],
+      "margen": "2,8 millones está redondeado por el DWP (de 2,75 a 2,85) y la población es de mitad de 2025: el rango la sube un 0,8% para mitad de 2026",
+      "corto": "Universal Credit, sin capacidad de trabajar",
+      "fuenteCorta": "DWP"
+    },
+    {
+      "id": "guerra",
+      "nombre": "Gran Bretaña, 1922",
+      "programa": "Pensiones por invalidez de guerra de la Primera Guerra Mundial (Ministry of Pensions)",
+      "que": "Oficiales, soldados y enfermeras con una invalidez de guerra, sin viudas, hijos ni otros deudos. Según una respuesta de 1935, la de soldados incluye asignaciones temporarias y grados de menos de 20%. El ministerio pagaba también a pensionados en Irlanda y en el exterior, así que la proporción sobre Gran Bretaña queda algo alta",
+      "fecha": "abril de 1922, cifra aproximada",
+      "beneficiarios": 923400,
+      "poblacion": 42769196,
+      "poblacionFuente": "censo de Gran Bretaña del 19 de junio de 1921: Inglaterra y Gales 37.886.699 y Escocia 4.882.497",
+      "fuente": "Hansard, Cámara de los Comunes, 26 de abril de 1922",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1922/apr/26/statistics",
+      "texto": "Y en 1922, después de la Primera Guerra Mundial, alrededor de una persona cada {cada} cobraba en Gran Bretaña una pensión por invalidez de guerra.",
+      "poblacionRango": [
+        42769196,
+        44100000
+      ],
+      "margen": "La cifra es aproximada y el ministerio pagaba también en Irlanda y en el exterior: sobre la población de Gran Bretaña la proporción queda algo alta. El rango sube la población un 3% para cubrirlo en parte",
+      "corto": "Pensión por invalidez de guerra",
+      "fuenteCorta": "Hansard"
+    }
+  ],
+  "sinDato": "Ucrania (país en guerra): el Fondo de Pensiones no separa las pensiones por invalidez y las ayudas sociales suman 39 tipos. Brasil: solo una proyección del MDS, sin el número de beneficiarios activos. Buscado el 14/12/2026.",
+  "pantalla": "corto, edades y fuenteCorta: lo que muestra el video en cada fila (PensionesMil, 14/12/2026). Las edades, solo donde el programa las limita"
+}

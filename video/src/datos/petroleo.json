@@ -1,0 +1,158 @@
+{
+  "fuente": "Secretaría de Energía, producción que declaran las empresas (Capítulo IV), agrupada por yacimiento y formación productiva",
+  "fuenteCorta": "Secretaría de Energía",
+  "unidad": "miles de barriles por día",
+  "mes": "agosto de 2026",
+  "kbd": 928.1633,
+  "record": true,
+  "anioIni": 2006,
+  "desde": "septiembre de 2025",
+  "hasta": "agosto de 2026",
+  "desdeAntes": "septiembre de 2015",
+  "hastaAntes": "agosto de 2016",
+  "totalPais": 887.6754,
+  "mar": {
+    "kbd": 4.398,
+    "antes": 4.6049
+  },
+  "provincias": [
+    {
+      "codigo": "58",
+      "nombre": "Neuquén",
+      "kbd": 619.2686,
+      "antes": 108.242,
+      "vacaMuerta": 598.727,
+      "pctPais": 69.763
+    },
+    {
+      "codigo": "26",
+      "nombre": "Chubut",
+      "kbd": 117.7276,
+      "antes": 154.2236,
+      "vacaMuerta": 0,
+      "pctPais": 13.2625
+    },
+    {
+      "codigo": "78",
+      "nombre": "Santa Cruz",
+      "kbd": 58.1259,
+      "antes": 109.4797,
+      "vacaMuerta": 0,
+      "pctPais": 6.5481
+    },
+    {
+      "codigo": "50",
+      "nombre": "Mendoza",
+      "kbd": 50.3101,
+      "antes": 80.6613,
+      "vacaMuerta": 0.6784,
+      "pctPais": 5.6676
+    },
+    {
+      "codigo": "62",
+      "nombre": "Río Negro",
+      "kbd": 22.06,
+      "antes": 35.3113,
+      "vacaMuerta": 5.8025,
+      "pctPais": 2.4851
+    },
+    {
+      "codigo": "42",
+      "nombre": "La Pampa",
+      "kbd": 10.3899,
+      "antes": 20.4439,
+      "vacaMuerta": 0,
+      "pctPais": 1.1705
+    },
+    {
+      "codigo": "94",
+      "nombre": "Tierra del Fuego",
+      "kbd": 2.7723,
+      "antes": 7.1485,
+      "vacaMuerta": 0,
+      "pctPais": 0.3123
+    },
+    {
+      "codigo": "66",
+      "nombre": "Salta",
+      "kbd": 1.948,
+      "antes": 5.488,
+      "vacaMuerta": 0,
+      "pctPais": 0.2194
+    },
+    {
+      "codigo": "34",
+      "nombre": "Formosa",
+      "kbd": 0.5028,
+      "antes": 2.0605,
+      "vacaMuerta": 0,
+      "pctPais": 0.0566
+    },
+    {
+      "codigo": "38",
+      "nombre": "Jujuy",
+      "kbd": 0.1722,
+      "antes": 0.2182,
+      "vacaMuerta": 0,
+      "pctPais": 0.0194
+    }
+  ],
+  "mundo": {
+    "fuente": "Administración de Información Energética de los Estados Unidos (EIA), estadísticas internacionales de energía, y Secretaría de Energía para Neuquén",
+    "anio": 2025,
+    "puesto": 21,
+    "paises": 99,
+    "pct": 0.9400667474287817,
+    "neuquen": {
+      "anio": 2025,
+      "kbd": 521,
+      "puesto": 28,
+      "arriba": "Azerbaiyán",
+      "abajo": "Malasia"
+    }
+  },
+  "evolucion": [
+    {
+      "anio": 2019,
+      "vacaMuerta": 90.7577,
+      "resto": 428.3949,
+      "total": 519.1526
+    },
+    {
+      "anio": 2020,
+      "vacaMuerta": 113.3464,
+      "resto": 377.2176,
+      "total": 490.564
+    },
+    {
+      "anio": 2021,
+      "vacaMuerta": 162.7283,
+      "resto": 360.4886,
+      "total": 523.2169
+    },
+    {
+      "anio": 2022,
+      "vacaMuerta": 242.8329,
+      "resto": 349.12750000000005,
+      "total": 591.9604
+    },
+    {
+      "anio": 2023,
+      "vacaMuerta": 305.6888,
+      "resto": 339.1027,
+      "total": 644.7915
+    },
+    {
+      "anio": 2024,
+      "vacaMuerta": 389.8552,
+      "resto": 320.0709,
+      "total": 709.9261
+    },
+    {
+      "anio": 2025,
+      "vacaMuerta": 501.8081,
+      "resto": 301.618,
+      "total": 803.4261
+    }
+  ]
+}

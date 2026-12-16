@@ -12,7 +12,7 @@ Duraciones en cuadros a 30 por segundo. Medidas como fracción de W o H, con su 
 | B. Archivo | Fundido encadenado largo (T5) | Corte en dos pasos (T6) |
 | C. Grabado | Corte seco con entrada en movimiento (T1) | Empuje vertical a través del corte (T7) |
 | D. Gráfico | No tiene: es una sola escena que se construye. Si hay varias, T1 |
-| E. Mapas | Corte seco (T1) | Panel que sube (T8), zoom a color y corte por color (T9), paneo que acelera (T10), empuje vertical con desenfoque (T11), oscurecer y desenfocar (T12) |
+| E. Mapas | Corte seco (T1) | Panel que sube (T8), zoom a color y corte por color (T9), paneo que acelera (T10), empuje vertical con desenfoque (T11), oscurecer y desenfocar (T12), corte por coincidencia del satélite al mapa gris (T15) |
 | F. Años | Iris de anillos (T13) y desplazamiento continuo (T14) | — |
 
 ## T1. Corte seco con entrada en movimiento (C, E, todas)
@@ -96,3 +96,15 @@ Tres círculos llenos centrados, en orden: malva #a08282, rosa claro #c0adab y e
 ## T14. Desplazamiento continuo (F)
 
 Sin cortes: todo el contenido sube como una página. Arranca de 0 y acelera en 0,24 s hasta 1,07 H por segundo (0,018 H por cuadro a 60, unos 1150 px por segundo a 1080), y después sigue constante. Los elementos fijos salen por su lado (un encabezado se desliza 0,3 H hacia la izquierda en 0,16 s).
+
+## T15. Corte por coincidencia (E)
+
+Del satélite al mapa gris con el mismo encuadre. La cámara se aleja y, en su pose más rápida, una imagen cambia por la otra sin que el país se mueva de lugar. Es la receta que Chris Moran mostró sobre un video de Vox (`fuentes/informe-v8-instagram-atencion.md`, punto 6). El autor la eligió el 15 de diciembre de 2026 entre tres pruebas (`src/videos/corte-coincidencia/`, `PruebaCorteAlejarse`). **Los valores son nuestros:** no se midieron en el video de Vox.
+
+1. **El mismo encuadre:** las dos imágenes salen de la misma proyección (`useMapaGris`) y van dentro de la misma capa que se agranda. El papel, la cuadrícula y la firma quedan quietos afuera.
+2. **Una sola escala para las dos, de pose en pose:** de 1,8 a 1 en 12 poses (30 cuadros), repartida en proporción (logarítmica). Al empezar cada pose vale 1,8, 1,769, 1,697 y 1,563 en el satélite, y 1,406, 1,28, 1,186, 1,118, 1,073, 1,042, 1,021, 1,009 y 1 en el mapa gris.
+3. **Corte seco** en la pose del salto más grande, de 1,563 a 1,406 (un 11%, como el empuje de escala T3), después de 3 poses acelerando. Sin fundido ni desenfoque.
+4. **Frena en 8 poses** (unos 20 cuadros, como la entrada de T3) hasta escala 1, el lugar de siempre del mapa gris.
+
+- **Alejarse, no acercarse:** con la imagen de la NASA de hoy, acercarse deja solo un 2,5% en el corte (más lejos que 1 / 1,15 asoma arriba el borde norte de la imagen), y el corte se nota.
+- **Todavía no está en ningún video:** reemplazaría el fundido de 14 cuadros del satélite al mapa gris (`FUNDIDO` de `ArranqueSatelite`), que usan NatalidadCompleto, NatalidadPreguntas, NatalidadPrueba y NatalidadCorto.

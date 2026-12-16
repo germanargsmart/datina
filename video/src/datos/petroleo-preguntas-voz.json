@@ -1,0 +1,105 @@
+{
+  "mes": "agosto de 2026",
+  "decimos": 7,
+  "crecio": 55,
+  "balanza": {
+    "desde": 2024,
+    "ultimo": 2025,
+    "saldo": "7.800",
+    "antesDesde": 2011,
+    "salvo": [
+      2020
+    ]
+  },
+  "complejos": {
+    "periodo": "primer semestre de 2026",
+    "petroleo": 13.6953,
+    "soja": 18.3433
+  },
+  "exportado": {
+    "anio": 2025,
+    "comprador": {
+      "n": 6,
+      "casi": true
+    },
+    "segundo": {
+      "n": 3,
+      "casi": false
+    }
+  },
+  "preguntas": {
+    "gancho": "¿Es la Argentina un país petrolero?"
+  },
+  "frases": [
+    {
+      "parte": "gancho",
+      "id": "pregunta",
+      "texto": "¿Es la Argentina un país petrolero?"
+    },
+    {
+      "parte": "gancho",
+      "id": "tres",
+      "texto": "Para saberlo, hay que mirar tres cosas: cuánto produce, si vende más combustibles de los que compra y cuánto pesa en lo que exporta."
+    },
+    {
+      "parte": "produce",
+      "id": "puesto",
+      "texto": "Frente al mundo, produce poco: en 2025 fue el productor número 21, con menos del 1% del petróleo del planeta."
+    },
+    {
+      "parte": "produce",
+      "id": "crecio",
+      "texto": "Pero entre 2019 y 2025 su producción creció un 55%, y todo el aumento vino de Vaca Muerta."
+    },
+    {
+      "parte": "produce",
+      "id": "neuquen",
+      "texto": "De Neuquén salen 7 de cada 10 barriles del país."
+    },
+    {
+      "parte": "dolares",
+      "id": "vuelta",
+      "texto": "En dólares, la cuenta de los combustibles dio vuelta."
+    },
+    {
+      "parte": "dolares",
+      "id": "antes",
+      "texto": "De 2011 a 2023, la Argentina compró afuera más combustibles de los que vendió todos los años, salvo 2020."
+    },
+    {
+      "parte": "dolares",
+      "id": "ahora",
+      "texto": "Desde 2024 es al revés: en 2025 vendió 7.800 millones de dólares más de lo que compró."
+    },
+    {
+      "parte": "exporta",
+      "id": "segundo",
+      "texto": "Y entre todo lo que la Argentina le vende al mundo, el petróleo es lo segundo, detrás de la soja."
+    },
+    {
+      "parte": "exporta",
+      "id": "cadena",
+      "texto": "Contando del crudo a la nafta, fue el 13,7% de lo exportado en el primer semestre de 2026. La soja, el 18,3%."
+    },
+    {
+      "parte": "exporta",
+      "id": "barco",
+      "texto": "En 2025, casi 6 de cada 10 dólares del crudo exportado los pagó Estados Unidos, adonde viaja en barco. Otros 3, Chile."
+    },
+    {
+      "parte": "cierre",
+      "id": "repaso",
+      "texto": "Entonces: el número 21 del mundo, que vende más combustibles de los que compra y para el que el petróleo es lo segundo que más exporta."
+    },
+    {
+      "parte": "cierre",
+      "id": "comentarios",
+      "texto": "¿Vos pensás que la Argentina es un país petrolero? Dejá tu respuesta en los comentarios."
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Conocé más datos de tu provincia en Datina. Las 24 Argentinas en números."
+    }
+  ]
+}

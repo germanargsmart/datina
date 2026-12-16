@@ -73,3 +73,5 @@ Lo que no se diga se toma de la familia. Lo que se diga y contradiga la guía, g
 Las tipografías de los informes son siempre candidatas por parecido, nunca identificaciones. Esta guía propone alternativas de licencia abierta de Google Fonts.
 
 `fuentes/informe-v7-motor-vox.md` no analiza un video: reúne los repositorios y bibliotecas del motor Vox v2 (diciembre de 2026), con su licencia y lo que se tomó de cada uno. Las reglas que salieron de ahí están en `../BITACORA.md`, "Motor Vox v2", y lo que vale hoy en `../REGLAS.md`.
+
+`fuentes/informe-v8-instagram-atencion.md` mira tres cuentas de Instagram sobre ganchos, ritmo y edición (Kallaway, Chris Moran y seo.bros, del 1 al 15 de diciembre de 2026): los tres reels que pasó el autor cuadro por cuadro, lo que publicaron esas dos semanas, un video largo de Kallaway sobre los ganchos y su marco de los "ladrillos", qué le sirve a Datina y una receta propuesta de corte por coincidencia. Es nivel C y no cambia ninguna regla: el resumen está en `../ATENCION.md`, punto 9.

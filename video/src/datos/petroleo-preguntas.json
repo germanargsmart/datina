@@ -1,0 +1,187 @@
+{
+  "balanza": {
+    "fuente": "INDEC, Intercambio Comercial Argentino, vía API de Series de Tiempo",
+    "fuenteCorta": "INDEC",
+    "unidad": "millones de dólares de cada año",
+    "queCuenta": "exportaciones de combustibles y energía e importaciones de combustibles y lubricantes",
+    "serie": [
+      {
+        "anio": 2004,
+        "expo": 6181.0259,
+        "impo": 1003.3207,
+        "saldo": 5177.7051
+      },
+      {
+        "anio": 2005,
+        "expo": 7150.0563,
+        "impo": 1545.3909,
+        "saldo": 5604.6654
+      },
+      {
+        "anio": 2006,
+        "expo": 7812.9908,
+        "impo": 1732.1513,
+        "saldo": 6080.8395
+      },
+      {
+        "anio": 2007,
+        "expo": 6948.878,
+        "impo": 2844.5915,
+        "saldo": 4104.2865
+      },
+      {
+        "anio": 2008,
+        "expo": 7847.7571,
+        "impo": 4333.2571,
+        "saldo": 3514.4999
+      },
+      {
+        "anio": 2009,
+        "expo": 6456.6046,
+        "impo": 2626.1914,
+        "saldo": 3830.4132
+      },
+      {
+        "anio": 2010,
+        "expo": 6525.1619,
+        "impo": 4765.2177,
+        "saldo": 1759.9442
+      },
+      {
+        "anio": 2011,
+        "expo": 6681.6798,
+        "impo": 9796.2015,
+        "saldo": -3114.5217
+      },
+      {
+        "anio": 2012,
+        "expo": 6978.0164,
+        "impo": 9128.3355,
+        "saldo": -2150.319
+      },
+      {
+        "anio": 2013,
+        "expo": 5561.5745,
+        "impo": 12464.0622,
+        "saldo": -6902.4878
+      },
+      {
+        "anio": 2014,
+        "expo": 4942.605,
+        "impo": 11420.1988,
+        "saldo": -6477.5938
+      },
+      {
+        "anio": 2015,
+        "expo": 2245.623,
+        "impo": 6951.5367,
+        "saldo": -4705.9137
+      },
+      {
+        "anio": 2016,
+        "expo": 2034.7115,
+        "impo": 4914,
+        "saldo": -2879.2885
+      },
+      {
+        "anio": 2017,
+        "expo": 2477,
+        "impo": 5722,
+        "saldo": -3245
+      },
+      {
+        "anio": 2018,
+        "expo": 4200,
+        "impo": 6555,
+        "saldo": -2355
+      },
+      {
+        "anio": 2019,
+        "expo": 4421,
+        "impo": 4447,
+        "saldo": -26
+      },
+      {
+        "anio": 2020,
+        "expo": 3593,
+        "impo": 2640,
+        "saldo": 953
+      },
+      {
+        "anio": 2021,
+        "expo": 5284,
+        "impo": 5842,
+        "saldo": -558
+      },
+      {
+        "anio": 2022,
+        "expo": 8509,
+        "impo": 12868,
+        "saldo": -4359
+      },
+      {
+        "anio": 2023,
+        "expo": 7910.6576,
+        "impo": 7924.022,
+        "saldo": -13.3643
+      },
+      {
+        "anio": 2024,
+        "expo": 9717.0831,
+        "impo": 3987.0877,
+        "saldo": 5729.9954
+      },
+      {
+        "anio": 2025,
+        "expo": 11100.1631,
+        "impo": 3271.1,
+        "saldo": 7829.0631
+      }
+    ]
+  },
+  "complejos": {
+    "fuente": "INDEC, complejos exportadores (anexo del Origen Provincial de las Exportaciones, provisorio)",
+    "fuenteCorta": "INDEC",
+    "periodo": "primer semestre de 2026",
+    "unidad": "% de las exportaciones de bienes",
+    "queCuenta": "cada complejo reúne los productos de una misma cadena, de la materia prima a las manufacturas",
+    "lista": [
+      {
+        "nombre": "Complejo soja",
+        "grupo": "Sector oleaginoso",
+        "musd": 9081.9889,
+        "pct": 18.3433
+      },
+      {
+        "nombre": "Petróleo",
+        "grupo": "Complejo petrolero-petroquímico",
+        "musd": 6780.7344,
+        "pct": 13.6953
+      },
+      {
+        "nombre": "Complejo maicero",
+        "grupo": "Sector cerealero",
+        "musd": 4240.6373,
+        "pct": 8.565
+      },
+      {
+        "nombre": "Complejo oro y plata",
+        "grupo": "Sector minero metalífero y litio",
+        "musd": 3503.8522,
+        "pct": 7.0769
+      },
+      {
+        "nombre": "Vehículos para transporte de mercancías",
+        "grupo": "Complejo automotriz",
+        "musd": 2714.8908,
+        "pct": 5.4834
+      },
+      {
+        "nombre": "Complejo carne y cuero bovinos",
+        "grupo": "Sector bovino",
+        "musd": 2692.1469,
+        "pct": 5.4374
+      }
+    ]
+  }
+}

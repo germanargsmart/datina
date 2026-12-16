@@ -308,9 +308,13 @@ export const useMapa = (izquierda: number, arriba: number, derecha: number, abaj
 // a su altura (con las Malvinas, para que el de Tierra del Fuego no quede encima de las islas). Si la línea derecha
 // hacia el costado pasaría por otra provincia marcada, el rótulo va arriba del mapa y la línea sale primero hacia el
 // norte (Jujuy, rodeada por Salta). La referencia del degradé va a la derecha, entre los rótulos del norte y los del sur.
-export const disposicionGris = (codigos: string[], proyeccion: Proyeccion, camino: Camino, W: number, H: number) => {
+// Con `todosAlCostado` (pedido del 13/12/2026, para provincias vecinas como Chaco, Santiago del Estero, Formosa y Misiones),
+// todos van en la columna del costado con su línea en diagonal, aunque pase por otra marcada, y la referencia va debajo
+// del último rótulo: arriba del mapa no entran dos rótulos sin tapar el título.
+export const disposicionGris = (codigos: string[], proyeccion: Proyeccion, camino: Camino, W: number, H: number, todosAlCostado = false) => {
   const z = zona(W, H);
-  const paso = 0.075 * H;
+  // en la columna de los vecinos, más juntos: si no, la referencia queda muy abajo
+  const paso = (todosAlCostado ? 0.062 : 0.075) * H;
   const alto = 0.036 * H; // medio alto de un rótulo
   const arribaDelMapa = camino.bounds(geo)[0][1] - 0.012 * H;
   const cajas = geo.features.map((f) => camino.bounds(f));
@@ -324,7 +328,7 @@ export const disposicionGris = (codigos: string[], proyeccion: Proyeccion, camin
     return false;
   };
   const todos = codigos.map((codigo) => ({ codigo, punto: ancla({ codigo }, proyeccion, camino) }));
-  const porArriba = todos.filter(({ codigo, punto }) => cruzaOtra(codigo, punto)).map((r, k) => ({ ...r, y: arribaDelMapa - k * paso, vertical: true }));
+  const porArriba = todosAlCostado ? [] : todos.filter(({ codigo, punto }) => cruzaOtra(codigo, punto)).map((r, k) => ({ ...r, y: arribaDelMapa - k * paso, vertical: true }));
   const alCostado = enColumna(
     todos.filter(({ codigo }) => !porArriba.some((r) => r.codigo === codigo)),
     paso,
@@ -332,7 +336,7 @@ export const disposicionGris = (codigos: string[], proyeccion: Proyeccion, camin
     H - z.bottom - 0.04 * H,
   ).map((r) => ({ ...r, vertical: false }));
   const rotulos = [...porArriba, ...alCostado].map((r) => ({ ...r, x: borde(r.y, r.punto[0]) }));
-  const yRef = 0.52 * H;
+  const yRef = todosAlCostado && rotulos.length ? Math.max(0.52 * H, ...rotulos.map((r) => r.y + 0.8 * paso)) : 0.52 * H;
   const xRef = borde(yRef + 0.04 * H, 0);
   return { rotulos, referencia: { x: xRef, y: yRef, ancho: W - z.right - xRef } };
 };

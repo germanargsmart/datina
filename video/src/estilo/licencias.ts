@@ -194,6 +194,64 @@ export const IMAGENES = {
     cambios: "archivo de diciembre de 2004. Recorte de world.topo.bathy.200412.3x21600x10800.jpg al sur de los 50° Sur, achicado a 5400x600 px (15 px por grado)",
     credito: "Imagen satelital: NASA, Blue Marble.",
   },
+  // Vaca Muerta (pedido del autor del 13/12/2026 para el video del petróleo: "fotos de Neuquén, la Patagonia"). Las
+  // fotos libres de cigüeñas y de equipos de perforación de la Argentina que hay en Wikimedia Commons son CC BY-SA. Las
+  // máquinas fueron dibujos en el código hasta el 14/12/2026 y desde ese día son recortes de papel de fotos de dominio
+  // público (abajo, "collage-...": pedido del autor de ese día).
+  "anelo-estepa": {
+    archivo: "anelo-estepa.jpg",
+    que: "Estepa y bardas del departamento Añelo, Neuquén",
+    autor: "Gervacio Rosales",
+    fecha: "2014",
+    licencia: "CC BY 3.0",
+    origen: "https://commons.wikimedia.org/wiki/File:A%C3%B1elo_Department,_Neuquen,_Argentina_-_panoramio_(12).jpg",
+    bajado: "2026-12-13",
+    cambios: "achicada de la miniatura de 3840x2560 a 3240x2160 px, JPEG",
+  },
+  "anelo-bardas": {
+    archivo: "anelo-bardas.jpg",
+    que: "Bardas del departamento Añelo, Neuquén",
+    autor: "Gervacio Rosales",
+    fecha: "2014",
+    licencia: "CC BY 3.0",
+    origen: "https://commons.wikimedia.org/wiki/File:A%C3%B1elo_Department,_Neuquen,_Argentina_-_panoramio_(28).jpg",
+    bajado: "2026-12-13",
+    cambios: "achicada de la miniatura de 3840x2560 a 3240x2160 px, JPEG",
+  },
+  // Las máquinas del video del petróleo en collage (pedido del autor del 14/12/2026: "en formato bricolaje o collage
+  // con textura de imágenes reales que pueden ser antiguas"). Las recorta scripts/preparar-collage-petroleo.py: sin el
+  // cielo, en una sola tinta con grano y con un borde de papel. Ninguna es de Añelo: lo dicen los créditos.
+  "collage-ciguena-texas": {
+    archivo: "collage-ciguena-texas.png",
+    que: "Cigüeña petrolera en Electra, Texas, Estados Unidos",
+    autor: "Carol M. Highsmith (Biblioteca del Congreso de los Estados Unidos)",
+    fecha: "2014",
+    licencia: "Dominio público",
+    origen: "https://commons.wikimedia.org/wiki/File:A_pumpjack,_sometimes_called_a_%22grasshopper%22_oil_pump_because_of_its_appearance,_on_the_outskirts_of_Electra,_a_small_city_in_Wichita_County,_Texas_LCCN2014633920.tif",
+    bajado: "2026-12-14",
+    cambios: "de la miniatura de 3840x4023 px: recortada sin el cielo ni el fondo, en una sola tinta con grano, achicada al 42% y con un borde de papel. Hoja de piezas: la máquina sin la biela (la caja de engranajes rellenada donde la tapaba), la biela y el puente del cable aparte",
+  },
+  "collage-torre-comodoro-1907": {
+    archivo: "collage-torre-comodoro-1907.png",
+    que: "Torre del primer pozo de petróleo de Comodoro Rivadavia, Chubut",
+    autor: "Archivo General de la Nación Argentina (inventario 45883)",
+    fecha: "1907",
+    licencia: "Dominio público",
+    origen: "https://commons.wikimedia.org/wiki/File:Comodoro_Rivadavia_-_Primer_pozo_de_petr%C3%B3leo.jpg",
+    bajado: "2026-12-14",
+    cambios: "de la miniatura de 3840x2678 px: la torre sola, sin el cielo, cortada arriba de la gente, en una sola tinta con grano, achicada al 80% y con un borde de papel",
+  },
+  // El barco del viaje del petróleo, en collage desde el 14/12/2026 (antes, dibujado desde arriba)
+  "collage-barco-standard-arrow": {
+    archivo: "collage-barco-standard-arrow.png",
+    que: "El petrolero Standard Arrow en la bahía de San Francisco, Estados Unidos",
+    autor: "Autor desconocido",
+    fecha: "1916-1917",
+    licencia: "Dominio público",
+    origen: "https://commons.wikimedia.org/wiki/File:Arrow-class_oil_tanker_generic_(Standard_Arrow).jpg",
+    bajado: "2026-12-14",
+    cambios: "del original de 900x568 px: el barco solo, sin el cielo, con una franja de su agua cortada con filo ondulado, el nombre del casco y la letra de la chimenea tapados con el color del casco, en una sola tinta con grano y con un borde de papel",
+  },
 } satisfies Record<string, Imagen>;
 
 export type IdImagen = keyof typeof IMAGENES;

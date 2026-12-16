@@ -14,6 +14,8 @@ Lo que vale hoy. De dónde sale cada regla: `BITACORA.md`. Cómo se escribe en c
 | El sello no repite la cifra del titular | a mano | no (escenas 2 y 4) |
 | Una metáfora visual por video, salvo repetición a propósito | a mano | sí |
 | Suicidio no entra en los videos | a mano | no aplica |
+| El guion dice por qué le importa a quien mira en los primeros 3 s y le habla de vos todo el video, según lo que sostiene cada dato (nunca "lo pagás vos") | `scripts/guion-voz-*.mjs` | no |
+| Una sola pregunta al comienzo (o todas anunciadas al inicio) y después un hilo sin cortes: el video contesta en voz alta la pregunta de su título y cierra con "Entonces" y un llamado a Datina | `scripts/guion-voz-petroleo-preguntas.mjs` | no |
 
 ## Identidad
 | Regla | Lo cumple | N40 |
@@ -24,6 +26,10 @@ Lo que vale hoy. De dónde sale cada regla: `BITACORA.md`. Cómo se escribe en c
 | DATINA con la letra angosta del sitio ("wdth" 25, "opsz" 144) | `LogoDatina` | sí |
 | Cierre solo con Datina y el sol, a velocidad 1,5 en los videos de 40 s | `CierreSol` | sí |
 | Sin créditos en el video: lo que una licencia obliga a nombrar va en la descripción de la publicación | `guiones/<tema>-descripcion.md` | sí |
+| La descripción de la publicación lleva la pregunta en la primera línea, el texto entero de la voz, la pregunta para los comentarios y, al final, los créditos (15/12/2026) | habilidad `descripcion-reel` | no aplica |
+| Videos de otros datos: nombres y rótulos a 0,04 L y notas a 0,035 L (letra B) | `LETRAS` (`otros-datos/letra.tsx`) | no aplica |
+| Videos de otros datos: la fuente abajo del todo, a 0,025 L, con el organismo y el año entre paréntesis, cuando no tapa una foto ni un dato. La entera, en la descripción | `FuenteAbajo` (`otros-datos/fuente.tsx`) | no aplica |
+| Videos de otros datos: los renglones de cada texto, parejos | `ConLetra` (`textWrap: "balance"`) | no aplica |
 
 | Color | Hex | Alcance |
 |---|---|---|
@@ -45,6 +51,7 @@ A corregir en la fase 6 (no son del sitio): #62a3c9 y #75b3d5 en `PruebaGraficoP
 | Salidas más rápidas que las entradas | a mano | sin revisar |
 | Escalonado de 8 a 18 cuadros en grupos de hasta 6, y los valores de `02-movimiento.md` en grupos grandes | a mano | sin revisar |
 | Acercamiento lento en la espera y al menos una escena quieta | `CamaraEditorial` | sí (solo la portada, ver Abierto) |
+| **En prueba (15/12/2026, Natalidad):** un cambio visible por frase dentro del mismo tema, y ningún tramo de más de 5 o 6 s sin un cambio grande. El umbral es nuestro, sin estudios que lo respalden. Si el autor lo aprueba, reemplaza la espera casi quieta de cada escena | `scripts/medir-atencion.py` | no |
 | En el cuadro 15 algo ocupa la mitad de abajo | a mano | no |
 | Cada rótulo se ve entero 1,2 s antes de su corte | hoja de contacto | no ("CADA VEZ MENOS", aceptado por el autor) |
 | Texturas y trazos que hierven cambian cada 3 cuadros | `TexturaPapelViva` †, `TrazoMarcador` † | no aplica |

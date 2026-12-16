@@ -1,0 +1,84 @@
+{
+  "mes": "agosto de 2026",
+  "primera": "58",
+  "puesto": 3,
+  "delante": [
+    "Chubut",
+    "Santa Cruz"
+  ],
+  "veces": "5,7",
+  "decimos": 7,
+  "crecio": 55,
+  "preguntas": {
+    "mundo": "¿Es la Argentina un país petrolero?",
+    "mapa": "¿De qué provincias sale el petróleo?",
+    "diez": "¿Qué provincias producen más que hace diez años?"
+  },
+  "frases": [
+    {
+      "parte": "mundo",
+      "id": "pregunta",
+      "texto": "¿Es la Argentina un país petrolero?"
+    },
+    {
+      "parte": "mundo",
+      "id": "puesto",
+      "texto": "En 2025 fue el productor número 21 del mundo, con menos del 1% del petróleo del planeta."
+    },
+    {
+      "parte": "mundo",
+      "id": "crecio",
+      "texto": "Pero en seis años su producción creció un 55%: de 519 mil barriles por día en 2019 a 803 mil en 2025."
+    },
+    {
+      "parte": "mundo",
+      "id": "vacaMuerta",
+      "texto": "Todo el aumento vino de Vaca Muerta. El resto bajó."
+    },
+    {
+      "parte": "mundo",
+      "id": "record",
+      "texto": "En agosto de 2026 llegó a 928 mil por día, el mes más alto desde 2006."
+    },
+    {
+      "parte": "mapa",
+      "id": "pregunta",
+      "texto": "¿De qué provincias sale el petróleo?"
+    },
+    {
+      "parte": "mapa",
+      "id": "donde",
+      "texto": "De cada 10 barriles, 7 salen de una sola: Neuquén."
+    },
+    {
+      "parte": "mapa",
+      "id": "pais",
+      "texto": "Si fuera un país, en 2025 habría estado en el puesto 28 del mundo."
+    },
+    {
+      "parte": "diez",
+      "id": "pregunta",
+      "texto": "¿Qué provincias producen más que hace diez años?"
+    },
+    {
+      "parte": "diez",
+      "id": "antes",
+      "texto": "Solo Neuquén. Hace diez años era la tercera: producía 108 mil barriles por día."
+    },
+    {
+      "parte": "diez",
+      "id": "hoy",
+      "texto": "En el último año, 619 mil: 5,7 veces lo de entonces."
+    },
+    {
+      "parte": "diez",
+      "id": "demas",
+      "texto": "En las demás, la producción bajó."
+    },
+    {
+      "parte": "cierre",
+      "id": "cierre",
+      "texto": "Datina. Las 24 Argentinas en números."
+    }
+  ]
+}

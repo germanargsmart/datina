@@ -158,3 +158,149 @@ El autor pidió "videos de otros datos: petróleo, discapacidad, etc". Se hicier
 2. **Sin la comparación con una guerra:** pidió comparar las pensiones con las de alguna guerra. Esa comparación es la de una de las partes del debate político y el dato no la sostiene (el Reino Unido de 1922 tenía 21,6 pensiones de guerra cada mil habitantes y la Argentina hoy, 24,7): eligió dejarla afuera.
 3. **Piezas que comparten:** `src/videos/otros-datos/voz.tsx` tiene lo que NatalidadCompleto escribe adentro (la voz comparada palabra por palabra con el texto, `cue()`, el orden de los momentos y el bloque de sonido). `MapaGrisAnimado` y `disposicionGris` suman `alCostado`, para poner los rótulos al costado del mapa cuando arriba no entran: los videos anteriores dan los mismos cuadros.
 4. **Cuadro 15:** las barras de pensiones y los cien cuadrados de petróleo entran con la pregunta, para que la mitad de abajo no quede vacía en la vista previa.
+5. **Efectos que se oyen:** como en NatalidadCompleto (sección anterior, punto 2), los efectos se multiplican por el mismo nivel provisorio (`NIVEL_EFECTOS` en `src/videos/otros-datos/voz.tsx`, 2,5) y cada palabra de los títulos lleva la tecla. Cuando el autor elija el nivel entre las tres mezclas, cambia en los dos lugares.
+6. **Pendiente del autor:** estos dos videos se armaron con el formato de NatalidadProvincias, que el autor aprobó en esta sesión. La sesión del comentario sobre NatalidadCompleto anotó, el mismo día, que los próximos videos busquen un formato propio y que la cámara vaya a cada cifra que nombra la voz. Queda que el autor diga si estos dos quedan así o se rehacen con otro formato (la voz sirve igual).
+
+## El petróleo con otro formato: el viaje del barril (13 de diciembre de 2026)
+
+Sobre el primer video del petróleo el autor pidió "dando una vuelta de tuerca" cigüeñas ("vigías"), torres, fotos de Neuquén y la Patagonia, y un barco hacia el principal comprador. Se hizo un video nuevo, `PetroleoViaje`, y el primero quedó como estaba. Detalle: `src/videos/petroleo-viaje/ESTADO.md`.
+
+1. **Una metáfora, el barril:** el puesto en el mundo con cien barriles, cada año como una columna de barriles y Neuquén como siete de diez. Las cifras sin la caja amarilla.
+2. **El lugar con fotos libres:** dos fotos CC BY 3.0 de Gervacio Rosales de Añelo (Neuquén), en `licencias.ts`. Las cigüeñas, la torre y el barco se dibujan en el código: las fotos libres de cigüeñas argentinas son CC BY-SA.
+3. **El barco reemplaza los diez años:** quién compra el petróleo crudo que se exporta (INDEC, en dólares), con un petrolero de Bahía Blanca a Houston por el recorrido estimado de Rutas comerciales, aclarado en pantalla. La voz dice "compra", no "consume": casi todo el petróleo se refina en el país. Chile, el segundo, sin recorrido.
+4. **Pendiente del autor:** que lo mire y diga si este formato sirve para los próximos videos, y si las cigüeñas dibujadas alcanzan o prefiere otra cosa.
+
+## El formato del petróleo para las pensiones y las máquinas nuevas (13 de diciembre de 2026)
+
+Después de ver `PetroleoViaje` el autor dijo del formato "me gusta" y pidió dos cosas: hacer las pensiones con el mismo formato y rehacer las máquinas del petróleo ("no están buenas, tiene que estar más pro, elaborada"). Detalle: `src/videos/pensiones-mil/ESTADO.md` y la última sección de `src/videos/petroleo-viaje/ESTADO.md`.
+
+1. **El formato aprobado:** una sola unidad que se repite en todo el video (el barril, el cuadrito), el lugar de verdad al comienzo, la hoja que sube y lo tapa, las cifras en Anton sin caja y la cámara a la provincia. Responde al pendiente de la sección "Otros datos" (punto 6) y del viaje del barril (punto 4).
+2. **Las máquinas dibujadas, con oficio:** ilustraciones planas de costado con luz, base y sombra, sombra en el piso y mecánica legible. Los dibujos simples de la primera versión no alcanzan.
+3. **Pensiones, sin foto:** ninguna foto libre del Chaco sirve. El lugar es el satélite de la NASA, que se aleja del Chaco al comienzo y llena Chaco en el mapa. El video nuevo, `PensionesMil`, usa la voz del primero sin grabar otra, y `PensionesInvalidez` queda como estaba.
+4. **Cuadritos neutros:** ni personas ni sillas de ruedas para contar pensiones.
+
+## Las máquinas del petróleo en collage y un guion nuevo para las pensiones (14 de diciembre de 2026)
+
+1. **Collage, no dibujo:** el autor rechazó también las máquinas dibujadas con oficio: "tiene que ser en formato bricolaje o collage con textura de imágenes reales que pueden ser antiguas", con dos referencias de Instagram (recortes de papel animados y texturas de imprenta). Las máquinas pasan a ser recortes de fotos de dominio público (una cigüeña de Texas de 2014 y la torre del primer pozo de Comodoro Rivadavia, de 1907), en una sola tinta con grano y borde de papel, movidos como títeres a 12 poses por segundo. Se rehízo solo el comienzo para que lo apruebe, con dos fondos para elegir: la foto de Añelo a sangre o la foto rasgada sobre papel. Detalle: última sección de `src/videos/petroleo-viaje/ESTADO.md`.
+2. **Pensiones, guion nuevo:** del texto de las pensiones le gustó solo cuánto crecieron desde 2001. Pidió las provincias en números absolutos (la que más y la que menos, "como hiciste con las otras") y no cada mil, cerrar con otro dato, un texto más largo y trabajado, y comparar con otros países: el Reino Unido y "algún país en guerra también". Revierte la decisión del 13/12 de dejar afuera la comparación con una guerra (sección "Otros datos", punto 2): la pidió dos veces. Para que no quede como el argumento de una de las partes del debate (la usaron Manuel Adorni en 2024 y Santiago Caputo en 2026), va un caso de guerra entre varios países de hoy, cada uno con lo que cuenta, sin conclusión y con la aclaración de que los programas se parecen pero no son iguales.
+3. **Excepción a "ninguna cifra a mano":** las cifras de otros países no están en el sitio. Van en `src/datos/pensiones-otros-paises.json`, transcriptas de la fuente original con su fecha, su población y lo que cuenta cada una, y las lee `scripts/guion-voz-pensiones-mil.mjs`. Las de la Argentina siguen saliendo del sitio. La voz del primer video no se toca: el texto nuevo se graba solo con la aprobación del autor.
+4. **El fondo de papel y todo el petróleo en collage:** el autor eligió el fondo de papel con la foto rasgada ("me gustó la b"). Con eso la lupa de Añelo y el barco pasaron también a collage: la lupa con los mismos recortes del comienzo y el barco con un recorte de perfil del petrolero Standard Arrow (1916-1917, dominio público), que va derecho por el recorrido y se da vuelta como una tarjeta al doblar por Brasil. El nombre del barco y la letra de la chimenea se taparon para que no se lea ninguna marca. De `maquinas.tsx` el video usa solo el barril y los aros: los dibujos de la cigüeña, la torre y el barco quedan en el archivo, sin uso.
+5. **Pensiones, grabado y armado:** aprobó el texto ("avanzá también con el de pensiones"), con Gran Bretaña en 1922 como única comparación de guerra (Hansard da oficiales, enfermeras y soldados por separado y "aproximados": suman los 923.400 de la tabla). Las provincias van en filas con barras en números absolutos (las que se comparan, en gris), los países en el orden de la voz con lo que cuenta cada uno y una barra que crece con las pensiones por habitante, 1922 en una tira de papel viejo con la barra rayada, y el cierre con las 24 jurisdicciones que bajaron. Se exportó a un archivo nuevo para comparar con el anterior. Detalle: `src/videos/pensiones-mil/ESTADO.md`.
+6. **La voz lee "cuarenta y un habitantes":** `voz-elevenlabs.mjs` corta "uno" en "un" delante de habitantes, años, países y millones (no en "puesto 21 del mundo"), y lee CABA como "Caba". Los textos ya grabados se mandarían igual.
+
+## Por qué te importa, la letra B y la fuente abajo (14 de diciembre de 2026)
+
+1. **Por qué te importa:** una persona que vio los videos escribió que quería saber por qué le importan los datos y en qué la afectan. El autor eligió: el ángulo según lo que sostiene cada dato (natalidad: los chicos de 5 a 14 años en 2040, `chicos_escuela_provincias`; petróleo: los dólares de los combustibles; salarios: el tuyo frente a otra provincia o a 2017; pensiones: a cuántos alcanza y quién puede pedirla, nunca "lo pagás vos", que es el encuadre de una parte del debate), "vos" en todo el video, ese gancho en los primeros 3 segundos y un llamado a Datina al final ("Conocé más datos de tu provincia en Datina": "Conocé" no va en los títulos, en un cierre sí). Dos datos lado a lado sí, decir que uno causa el otro no: por eso el costo de criar no va junto a la baja de nacimientos.
+2. **Cada video contesta su pregunta:** otro comentario sobre el petróleo fue que "¿Es la Argentina un país petrolero?" nunca se respondía. El sitio no define "país petrolero": el video mira tres cosas (cuánto produce, si vende más combustibles de los que compra y cuánto pesa en lo que exporta) y cierra sin veredicto, con un repaso que el autor aprobó ("Entonces: el número 21 del mundo, que vende más combustibles de los que compra y para el que el petróleo es lo segundo que más exporta") y la pregunta para los comentarios.
+3. **Una sola pregunta y un hilo:** un tercer comentario pidió un guion "más audiovisual": a lo sumo una pregunta al comienzo bien enunciada, o todas anunciadas al inicio, después un hilo sin cortarlo con otra pregunta y su respuesta, y una conclusión que empiece con "Entonces". Revierte "cada una con su pregunta" (sección "Otros datos", punto 1). El texto del petróleo lo escribe `scripts/guion-voz-petroleo-preguntas.mjs` (con `scripts/preparar-petroleo-preguntas.mjs`, que suma la balanza energética y los complejos exportadores del sitio) y se grabó con Claudio Antoci a 1,12: 86 s. Falta rehacer la escena: cada animación de `PetroleoViaje` entra con una palabra de la voz vieja, y hay dos partes nuevas (los dólares de los combustibles y lo segundo que más exporta, detrás de la soja).
+4. **La letra B:** al autor le dijeron que las letras chicas no se leían (iban de 0,0175 a 0,027 L). Entre dos juegos, A (nombres a 0,034 L) y B (0,04 L), eligió B para `PensionesMil` y `PetroleoViaje`. `LETRAS` guarda A para comparar.
+5. **La fuente abajo, chica y resumida:** pidió la fuente "abajo del todo cuando no se superponga con imágenes o información y lo ponés en pequeño", después "pequeñas, resumidas y abajo" y por último "entre paréntesis el año". Va a 0,025 L (excepción al piso de los rótulos), con el organismo y el año de lo que se muestra de él ("Fuente: Secretaría de Seguridad Social (2001 a 2026)"), y la entera en `guiones/<tema>-descripcion.md`. Tres quedan más largas porque ningún rótulo dice su período: Neuquén ("doce meses hasta agosto de 2026", dos renglones: en la nota del 7 de cada 10 no entraban), el mapa de pensiones ("mayo de 2026") y otros países ("Fuentes oficiales de cada país (1922, 2025 y 2026)"). La del barco perdió "en dólares de cada año", que queda en la descripción: con eso eran tres renglones y tapaba a Chile.
+6. **Renglones parejos:** pidió "balanceá un poco más el texto". Se leyó como el corte de los renglones: `ConLetra` pone `textWrap: "balance"` y el navegador reparte las palabras para que el último renglón no quede con una sola ("De cada / 10 barriles"). Deja la misma cantidad de renglones, así que `renglones()` y los controles de "no entran" siguen valiendo.
+7. **Exportado:** `out/otros-datos/pensiones-mil-v3.mp4` (y su `-master`). `PetroleoViaje` no se exportó: espera la escena nueva con la voz nueva.
+
+## Natalidad y pensiones con una sola pregunta (14 de diciembre de 2026)
+
+Después del petróleo el autor pidió "pasá al de natalidad y el de pensiones de discapacidad", con el mismo formato. Detalle: `src/videos/natalidad-preguntas/ESTADO.md` y `src/videos/pensiones-preguntas/ESTADO.md`.
+
+1. **Videos nuevos, los aprobados quedan:** `NatalidadPreguntas` y `PensionesPreguntas` son copias de `NatalidadCompleto` y `PensionesMil`, que quedan como estaban. Cada uno con su voz nueva (Claudio Antoci a 1,12: 79 s y 103 s), la pregunta fija arriba todo el video, la parte del hilo debajo y "Entonces" con las respuestas, sin veredicto.
+2. **Sin "Si vivís en...":** en los dos se sacó el gancho personal, como en el petróleo.
+3. **La pregunta para los comentarios:** natalidad, "¿Vos por qué creés que nacen menos chicos?", después de que los datos no dicen las causas. Pensiones, "¿Qué otro dato querés que miremos? Dejalo en los comentarios", que eligió el autor: pedir una opinión sobre pensiones podía leerse como tomar partido.
+4. **Las cifras nuevas de la voz, con control:** "casi a la mitad" y "casi el triple que en la OCDE" (natalidad) y "más que en Uruguay, Chile y España, y menos que en Gran Bretaña" (pensiones) salen de los datos, y los generadores del guion y los videos frenan si dejan de ser ciertas.
+5. **La pregunta de pensiones, más chica:** "¿Cuántas pensiones por invalidez paga el Estado?" va a 0,062 L en tres renglones (con la letra de siempre eran cuatro) y, después del satélite, sin su hoja. Las filas de las provincias y de los países van más finas y más juntas que en `PensionesMil` para entrar debajo de la pregunta y la parte.
+6. **La música, hasta el Himno:** "Tango de Manzana" era un recorte de 44 s, y en los videos de más de 44 s (los de otros datos, NatalidadCompleto y NatalidadPreguntas, de 50 a 107 s) la segunda mitad iba sin música. El autor: "Sí, que siga". No se repite el recorte (se oiría el corte cada 44 s): el archivo es ahora la grabación entera, del mismo original y con la misma ganancia, así que sus primeros 42 s dan idénticos y los videos ya aprobados no cambian hasta ahí. No cambió nada del código: `musica-curva.ts` ya la apagaba antes del Himno. Se volvieron a exportar `NatalidadPreguntas` (v2), `PensionesPreguntas` (v2) y `PetroleoPreguntas` (v5) con la misma imagen y el sonido nuevo, y el 15 de diciembre, a pedido del autor ("Sí, rehacelos"), `PensionesMil` (v4) y `NatalidadCompleto` (v6). En estos dos, antes de mezclar, el sonido armado de nuevo con la música de 44 s dio igual al exportado en todo el largo (solo el ruido de la compresión): nada de lo que suena había cambiado. Los demás (`PensionesInvalidez`, `Petroleo` y `PetroleoViaje`) la toman cuando se vuelvan a exportar.
+
+## La atención: una prueba con Natalidad (15 de diciembre de 2026)
+
+El autor recibió una devolución: los videos y los datos están bien, pero "falta un poco de ritmo" y "más hook", en la voz y en los ganchos. Pidió "investigar mucho más las reglas de la atención y de instagram para iterar y mejorar". La investigación y las medidas de los tres videos de una sola pregunta están en `ATENCION.md`, y las medidas se repiten con `scripts/medir-atencion.py`. Sobre eso eligió, para una prueba con Natalidad que no se publica:
+
+1. **"Cifra a los 3 s":** el primer cuadro ya muestra el mapa claro, la pregunta escrita entera y la cifra de 2014 grande. La voz dice la pregunta y enseguida "casi la mitad que hace diez años". La pregunta sigue siendo el título, pero deja de escribirse palabra por palabra.
+2. **"Un cambio por frase":** dentro del mismo tema (la cámara va a lo que se nombra, entra la cifra grande o cambia el encuadre), ningún tramo de más de 5 o 6 s sin un cambio grande. En la prueba reemplaza "llegada, una o dos acciones y espera". El umbral es nuestro: no hay estudios con un número.
+3. **"Tres tomas cortas":** la misma voz, para escuchar sin saber cuál es cuál. Una como hoy, una con una pausa antes de la cifra y una palabra marcada por frase, y una más expresiva (stability más baja).
+4. **Además:** "Final de 6 a 7 s" (la pregunta para los comentarios y Datina en una sola frase, con el Himno debajo), "Versión de 60 segundos" para comparar con la de 83 s, y "Bajar 4 o 5 referencias" para medirlas igual que los nuestros, diciendo antes el tamaño.
+
+## Tres cuentas de Instagram: la descripción, el corte de Vox y los diseños alternados (15 de diciembre de 2026)
+
+El autor pasó tres reels (Kallaway, Chris Moran y seo.bros), un video largo de Kallaway en YouTube sobre los ganchos y un texto con su marco de los "ladrillos", y pidió mirar todo lo que esas cuentas publicaron en los últimos 14 días. El análisis está en `estilo/fuentes/informe-v8-instagram-atencion.md` y el resumen, en `ATENCION.md`, punto 9. Todo es nivel C. Sobre eso eligió:
+
+1. **La descripción con el texto de la voz:** la pregunta en la primera línea, el texto entero de la voz, la pregunta para los comentarios y los créditos al final. Reemplaza la descripción con solo los créditos, y sirve también a quien mira sin sonido. La arma la habilidad `descripcion-reel` (`.claude/skills/` en la raíz del repositorio).
+2. **El corte por coincidencia, probado aparte:** una escena de prueba de pocos segundos, del satélite al mapa gris con el mismo encuadre y el corte en el momento más rápido del acercamiento, antes de decidir si entra al catálogo de transiciones como T15. No toca NatalidadPrueba, que ya prueba otras cosas.
+3. **Alternar dos o tres diseños de pantalla, en una maqueta:** en lugar de llenar siempre el mismo plano. Se mira antes de que entre a un video.
+4. **Más adelante:** los lazos abiertos entre partes (cada parte termina con una frase que abre la siguiente). Siguen como propuesta.
+5. **Sin elegir:** las figuritas por frase. Siguen como propuesta.
+
+Lo que el informe no recomienda (pedir comentarios a cambio de algo, promesas con superlativo, sacar los signos de la pregunta) no se le preguntó.
+
+## La prueba de Natalidad: la toma, el comienzo corto y el final (15 de diciembre de 2026)
+
+Después de ver la primera prueba (`out/natalidad-prueba/natalidad-prueba-v1.mp4`) y escuchar las tres tomas sin saber cuál era cuál, el autor eligió:
+
+1. **La toma A, la de hoy** (era la toma 3 de las copias). Las tres medían casi igual: `eleven_v4` no hizo caso a los "..." y stability 0,3 no dio más variación de tono. Se anota como "la voz no cambia", no como una preferencia por un ajuste.
+2. **Sacar la frase de las cifras** ("En 2014 se registraron 777 mil nacimientos. En 2024, 413 mil: 46,8% menos."), para que el mapa llegue antes. Las cifras quedan escritas en la hoja del país. Es la toma A recortada con `scripts/recortar-voz.mjs`, sin grabar de nuevo. El corte al mapa pasó de "Y" a "todo el país", porque con "Y" la caja no se veía entera 1,2 s antes de fundirse. El mapa llega a los 5,4 s, y no a los 13,7 s.
+3. **El final 2:** "Contanos en los comentarios por qué creés que nacen menos chicos. Más datos, en Datina." (se recomendaba el 1). Queda en el texto del guion corto, sin grabar.
+4. **Bajar las referencias** con yt-dlp, instalado desde PyPI, sin iniciar sesión ni cookies, primero las versiones de YouTube Shorts y fuera del repositorio. Fueron cinco, 15 MB en total. Las medidas están en `ATENCION.md`, punto 1.
+
+El guion corto empieza igual que la prueba (`guiones/natalidad-prueba-voz.md`). La revisión con `revisar-guion-video` propuso otro "Entonces", que diga cuántos nacieron en 2024 y deje "casi la mitad" solo para el país, porque las de 40 años o más bajaron 20,2% y no la mitad. También sacó el "38" escrito a mano de "los 38 países de la OCDE". "La madre" en las edades no se tomó: el autor pidió no decirlo el 13/12/2026.
+
+## El guion corto, grabado: NatalidadCorto (15 de diciembre de 2026)
+
+Con el "Entonces" nuevo citado entero ("Entonces: en 2024 se registraron 413 mil nacimientos, casi la mitad que hace 10 años. La baja llegó a las 24 jurisdicciones y a todas las edades."), el autor respondió "Sí, grabalo".
+
+1. **Una sola grabación,** con los ajustes de la toma A (Claudio Antoci, `eleven_v4`, 1,12, stability 0,5): 1.068 caracteres y 56,8 s de voz, como se había calculado. Toda la voz es nueva, también el comienzo, que no se recortó de la prueba.
+2. **El video,** `NatalidadCorto` (detalle en `src/videos/natalidad-corto/ESTADO.md`):
+   - el comienzo de NatalidadPrueba v2
+   - el medio de NatalidadPreguntas (Tierra del Fuego, la OCDE y las edades)
+   - la hoja de "Entonces" con tres respuestas (la primera, cuántos nacieron en 2024)
+   - el final 2, con la frase del Himno desde "Contanos".
+   - Dura 59,7 s.
+3. **Lo que cambió para que entre:**
+   - La cámara va a Tierra del Fuego y se queda hasta el corte a la OCDE: para volver no había tiempo, porque la caja de cuánto bajó no se habría visto entera 1,2 s antes del corte.
+   - La hoja de "Entonces" sube con "en 2024" y no con "Entonces", por la misma regla, con la marca del último grupo de edad.
+   - El detalle de Tierra del Fuego sube 0,06 H: con su caja, tapaba las Malvinas.
+   - Las filas de las edades entran cada 8 cuadros y no cada 20: con esta voz, el foco en las más jóvenes llegaba con medio gráfico sin dibujar, y las últimas filas se apagaban y volvían a encenderse en menos de un segundo (versión 1). La versión 2 es la que va.
+
+## El corte por coincidencia: alejarse (15 de diciembre de 2026)
+
+Entre las tres pruebas del corte por coincidencia (`src/videos/corte-coincidencia/`, tres clips de 4,4 s sin texto ni sonido), el autor eligió "A, alejarse":
+
+- la cámara se aleja del satélite
+- en su pose más rápida corta seco al mapa gris
+- el mapa gris termina de alejarse y frena en su lugar de siempre.
+
+No eligió acercarse ni el fundido de hoy. Al acercarse, el salto en el corte era de solo un 2,5%, por el borde de la imagen de la NASA.
+
+1. **Entra al catálogo de transiciones como T15** (`estilo/03-transiciones.md`), con los valores de la prueba: de 1,8 a 1 en 12 poses, con el corte en un salto del 11%. Son nuestros, no se midieron en el video de Vox.
+2. **Todavía no está en ningún video.** NatalidadCompleto, NatalidadPreguntas, NatalidadPrueba y NatalidadCorto siguen con el fundido de 14 cuadros hasta que se pruebe en su arranque, donde el satélite tiene encima la hoja del título.
+
+## Guion de natalidad con técnica y ganchos (15 de diciembre de 2026)
+
+El autor vio NatalidadCorto con el corte por coincidencia y respondió: "el guion es una cagada". Pidió:
+
+- **una técnica de guion para este tipo de video,** con ganchos que sigan una metodología, no sueltos
+- **lenguaje variado:** "repetís mil veces bajó, bajaron", con sinónimos
+- **una flecha de baja que llame la atención**
+- **el zoom del comienzo** y, "quizás", nubes medianas de collage sobre el satélite
+- **todo sobre NatalidadPreguntas v2,** el video que más le gustó (`out/otros-datos/natalidad-preguntas-v2-celular.mp4`, que guardó como "Elegido natalidad.mp4").
+
+**Lo propuesto, sin aprobar todavía:**
+
+- **El guion:** `scripts/guion-voz-natalidad-ganchos.mjs` (`guiones/natalidad-ganchos-voz.md`). Usa "Y, Pero, Entonces" (ABT, de Randy Olson), el gancho con su tamaño en 3 s, lazos abiertos al final de cada parte, una cifra con escala humana ("por cada 10 que nacían entonces, ahora nacen poco más de 5") y un cierre en espejo. El programa frena si "bajar" vuelve o si otro verbo de la caída se repite más de dos veces.
+- **Las nubes y la flecha:** en una maqueta de cuadro fijo (`MaquetaNubesFlechaCurva` y `MaquetaNubesFlechaRecta`, `out/natalidad-ganchos/maqueta-nubes-flechas.png`).
+
+La voz no se grabó: espera su sí.
+
+**Lo que eligió (el mismo día):**
+
+- **El guion:** "grabalo de nuevo, pero aclará que es la ocde [...] o desarrollados, y hacelo más corto". La OCDE se presenta como "los 38 países de la OCDE, la mayoría desarrollados", y el guion quedó en 16 frases y 200 palabras (71,4 s de voz, contra 79 de la v2).
+- **La flecha:** curva, del final de la barra de 2014 al final de la de 2024, dibujada de la cola a la punta en 10 cuadros cuando la voz dice "413 mil", en el color del borde del sol (nunca rojo).
+- **Las nubes:** "que se muevan". Tres nubes de papel recortado (dibujadas en el código, sin imágenes de afuera) derivan despacio y, cuando la cámara se aleja, se achican más rápido que la Tierra.
+- **El zoom:** "se va con el corte". Con "Por cada 10 bebés" la cámara se acerca a la hoja de la Argentina y, con "Pero el cambio no fue igual en todo el mapa", se aleja con T15 y corta seco al mapa gris en "mapa". La hoja y la caja se ven hasta el último cuadro.
+
+Se armó como `NatalidadGanchos` (`src/videos/natalidad-ganchos/`), una copia de NatalidadPreguntas, que no se tocó. En pantalla tampoco dice "bajó": "Cuánto cayó", "Menos en las 24", "Menos en todas". Los tres lazos se dicen sobre la parte que terminan y cortan en su última palabra ("mapa", "ritmo" y "edades"). Video: `out/natalidad-ganchos/natalidad-ganchos-master.mp4` (75,5 s). Espera su opinión.
+
+Después pidió sumar en pantalla la respuesta del comienzo ("Sí, sumalo"): en los primeros 4,5 s solo se veían el título y el satélite. Ahora "Casi la mitad / que hace 10 años", con el texto de la voz, entra en un recorte de papel debajo de la hoja del título, sobre Bolivia y el Pacífico, con la caja de sol barrida en "mitad" y su golpe de sello. Va dentro de la cámara del país, así que sale sola cuando la cámara se acerca a la hoja de la Argentina.
+
+**16 de diciembre de 2026.** Al verlo: "ahora repetís mucho menos, más que nada en la parte final, fijate de cambiar eso", y pidió nubes "más lindas, full collage, [...] algunas blancas otras grises" y mejorar la flecha.
+
+- **El final, sin ecos:** "Entonces: en una década, los nacimientos anotados quedaron en poco más de la mitad, con retrocesos en todo el territorio y en cada grupo de edad. Estas cifras dicen cuánto, no por qué. ¿Y vos, a qué lo atribuís?". El lazo a las edades pasó a "Y donde más se nota es en las edades" (antes, "cambio" tres veces). El programa del guion ahora frena si el cierre repite una palabra de cinco letras o más de lo anterior, salvo el tema ("nacimientos") y el espejo con el gancho ("mitad"). En pantalla, las respuestas de Entonces son "−46,8%", "24 de 24" y "Todos los grupos". La voz se volvió a grabar (69,1 s).
+- **Las nubes:** cinco, en cuatro papeles (blanco, gris claro, gris y gris celeste), con trama de puntos, renglones, grano o lisas, cuatro formas de bultos separados sobre una base plana, el rasgado con su fibra blanca de ancho desparejo y, en dos, un recorte más chico pegado encima.
+- **La flecha:** de papel recortado como las nubes: una cinta que engorda hacia la punta llena, con borde blanco y sombra. Sale del final de la barra de 2014, da la vuelta por afuera de la hoja y llega derecho a la barra de 2024.

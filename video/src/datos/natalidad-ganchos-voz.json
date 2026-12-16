@@ -1,0 +1,98 @@
+{
+  "anioIni": 2014,
+  "anioFin": 2024,
+  "pregunta": "¿Cuántos chicos nacen por año?",
+  "cuatro": [
+    "66",
+    "38",
+    "78",
+    "94"
+  ],
+  "mayor": "94",
+  "menor": "22",
+  "piso": 40,
+  "grupoIni": "20 a 24",
+  "grupoFin": "25 a 29",
+  "frases": [
+    {
+      "parte": "pais",
+      "id": "pregunta",
+      "texto": "¿Cuántos chicos nacen por año en la Argentina? Casi la mitad que hace 10 años."
+    },
+    {
+      "parte": "pais",
+      "id": "cifras",
+      "texto": "En 2014 se registraron 777 mil nacimientos. En 2024, 413 mil."
+    },
+    {
+      "parte": "pais",
+      "id": "diez",
+      "texto": "Por cada 10 bebés que nacían entonces, ahora nacen poco más de 5."
+    },
+    {
+      "parte": "pais",
+      "id": "lazo",
+      "texto": "Pero el cambio no fue igual en todo el mapa."
+    },
+    {
+      "parte": "provincias",
+      "id": "todas",
+      "texto": "Contando los nacidos cada mil habitantes, la natalidad cayó en las 24 jurisdicciones."
+    },
+    {
+      "parte": "provincias",
+      "id": "mayores",
+      "texto": "Los mayores descensos están en el norte, en Salta y Jujuy, y en el sur, en Santa Cruz y Tierra del Fuego."
+    },
+    {
+      "parte": "provincias",
+      "id": "mayor",
+      "texto": "Tierra del Fuego encabeza la lista: de 20,5 a 6,9 nacidos cada mil habitantes, 66,3% menos."
+    },
+    {
+      "parte": "provincias",
+      "id": "lazo",
+      "texto": "Afuera también nacen menos chicos, pero a otro ritmo."
+    },
+    {
+      "parte": "ocde",
+      "id": "ocde",
+      "texto": "En los 38 países de la OCDE, la mayoría desarrollados, los nacimientos se redujeron 15,7%."
+    },
+    {
+      "parte": "ocde",
+      "id": "triple",
+      "texto": "En la Argentina, fue casi el triple."
+    },
+    {
+      "parte": "ocde",
+      "id": "lazo",
+      "texto": "Y donde más se nota es en las edades."
+    },
+    {
+      "parte": "edades",
+      "id": "jovenes",
+      "texto": "Entre los menores de 20, la caída llega a 69,8%."
+    },
+    {
+      "parte": "cierre",
+      "id": "repaso",
+      "texto": "Entonces: en una década, los nacimientos anotados quedaron en poco más de la mitad, con retrocesos en todo el territorio y en cada grupo de edad."
+    },
+    {
+      "parte": "cierre",
+      "id": "limite",
+      "texto": "Estas cifras dicen cuánto, no por qué."
+    },
+    {
+      "parte": "cierre",
+      "id": "comentarios",
+      "texto": "¿Y vos, a qué lo atribuís? Contanos en los comentarios."
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Conocé más datos de tu provincia en Datina."
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "duracionMs": 21861,
+  "tramos": [
+    [
+      0,
+      21861
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Cuántos",
+      "inicioMs": 40,
+      "finMs": 286
+    },
+    {
+      "texto": "chicos",
+      "inicioMs": 357,
+      "finMs": 643
+    },
+    {
+      "texto": "nacen",
+      "inicioMs": 679,
+      "finMs": 929
+    },
+    {
+      "texto": "por",
+      "inicioMs": 1000,
+      "finMs": 1143
+    },
+    {
+      "texto": "año",
+      "inicioMs": 1179,
+      "finMs": 1286
+    },
+    {
+      "texto": "en",
+      "inicioMs": 1357,
+      "finMs": 1393
+    },
+    {
+      "texto": "la",
+      "inicioMs": 1429,
+      "finMs": 1619
+    },
+    {
+      "texto": "Argentina?",
+      "inicioMs": 1810,
+      "finMs": 2071
+    },
+    {
+      "texto": "Casi",
+      "inicioMs": 2440,
+      "finMs": 2643
+    },
+    {
+      "texto": "la",
+      "inicioMs": 2679,
+      "finMs": 2714
+    },
+    {
+      "texto": "mitad",
+      "inicioMs": 2786,
+      "finMs": 3143
+    },
+    {
+      "texto": "que",
+      "inicioMs": 3214,
+      "finMs": 3286
+    },
+    {
+      "texto": "hace",
+      "inicioMs": 3357,
+      "finMs": 3500
+    },
+    {
+      "texto": "10",
+      "inicioMs": 3571,
+      "finMs": 3786
+    },
+    {
+      "texto": "años.",
+      "inicioMs": 3857,
+      "finMs": 4286
+    },
+    {
+      "texto": "En",
+      "inicioMs": 4540,
+      "finMs": 4571
+    },
+    {
+      "texto": "2014",
+      "inicioMs": 4643,
+      "finMs": 5286
+    },
+    {
+      "texto": "se",
+      "inicioMs": 5500,
+      "finMs": 5571
+    },
+    {
+      "texto": "registraron",
+      "inicioMs": 5750,
+      "finMs": 6143
+    },
+    {
+      "texto": "777",
+      "inicioMs": 6214,
+      "finMs": 7357
+    },
+    {
+      "texto": "mil",
+      "inicioMs": 7500,
+      "finMs": 7571
+    },
+    {
+      "texto": "nacimientos.",
+      "inicioMs": 7643,
+      "finMs": 8571
+    },
+    {
+      "texto": "En",
+      "inicioMs": 8607,
+      "finMs": 8643
+    },
+    {
+      "texto": "2024,",
+      "inicioMs": 8714,
+      "finMs": 9714
+    },
+    {
+      "texto": "413",
+      "inicioMs": 9750,
+      "finMs": 10643
+    },
+    {
+      "texto": "mil:",
+      "inicioMs": 10786,
+      "finMs": 11286
+    },
+    {
+      "texto": "46,8%",
+      "inicioMs": 11381,
+      "finMs": 12929
+    },
+    {
+      "texto": "menos.",
+      "inicioMs": 13000,
+      "finMs": 13643
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 13680,
+      "finMs": 13714
+    },
+    {
+      "texto": "pasó",
+      "inicioMs": 13786,
+      "finMs": 14000
+    },
+    {
+      "texto": "en",
+      "inicioMs": 14071,
+      "finMs": 14143
+    },
+    {
+      "texto": "todo",
+      "inicioMs": 14214,
+      "finMs": 14286
+    },
+    {
+      "texto": "el",
+      "inicioMs": 14357,
+      "finMs": 14429
+    },
+    {
+      "texto": "país:",
+      "inicioMs": 14500,
+      "finMs": 15000
+    },
+    {
+      "texto": "contando",
+      "inicioMs": 15107,
+      "finMs": 15357
+    },
+    {
+      "texto": "los",
+      "inicioMs": 15429,
+      "finMs": 15500
+    },
+    {
+      "texto": "nacidos",
+      "inicioMs": 15547,
+      "finMs": 15857
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 15929,
+      "finMs": 16071
+    },
+    {
+      "texto": "mil",
+      "inicioMs": 16143,
+      "finMs": 16286
+    },
+    {
+      "texto": "habitantes,",
+      "inicioMs": 16429,
+      "finMs": 17000
+    },
+    {
+      "texto": "la",
+      "inicioMs": 17036,
+      "finMs": 17071
+    },
+    {
+      "texto": "natalidad",
+      "inicioMs": 17143,
+      "finMs": 17571
+    },
+    {
+      "texto": "bajó",
+      "inicioMs": 17607,
+      "finMs": 17857
+    },
+    {
+      "texto": "en",
+      "inicioMs": 17893,
+      "finMs": 17929
+    },
+    {
+      "texto": "las",
+      "inicioMs": 17964,
+      "finMs": 18000
+    },
+    {
+      "texto": "24",
+      "inicioMs": 18071,
+      "finMs": 18571
+    },
+    {
+      "texto": "jurisdicciones,",
+      "inicioMs": 18714,
+      "finMs": 19571
+    },
+    {
+      "texto": "en",
+      "inicioMs": 19714,
+      "finMs": 19857
+    },
+    {
+      "texto": "todas",
+      "inicioMs": 19929,
+      "finMs": 20286
+    },
+    {
+      "texto": "más",
+      "inicioMs": 20429,
+      "finMs": 20500
+    },
+    {
+      "texto": "de",
+      "inicioMs": 20571,
+      "finMs": 20714
+    },
+    {
+      "texto": "40%.",
+      "inicioMs": 20750,
+      "finMs": 21861
+    }
+  ]
+}
