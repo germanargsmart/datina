@@ -1,0 +1,72 @@
+{
+ "anio": 2025,
+ "desde": 1991,
+ "sinPais": 7.531518308684381,
+ "fuente": "INDEC (2025)",
+ "china": {
+  "nombre": "China",
+  "parte": 16.60992401135687,
+  "usd": 27057.951,
+  "va": {
+   "producto": "Soja y otras semillas",
+   "pct": 51.013108332279344
+  },
+  "viene": {
+   "producto": "Máquinas, equipos y piezas",
+   "pct": 48.917035393642735
+  }
+ },
+ "eeuu": {
+  "nombre": "Estados Unidos",
+  "parte": 8.844133098104754,
+  "usd": 14407.2977,
+  "va": {
+   "producto": "Petróleo crudo",
+   "pct": 44.7362229243521
+  },
+  "viene": {
+   "producto": "Máquinas, equipos y piezas",
+   "pct": 38.12836345734751
+  }
+ },
+ "brasil": {
+  "nombre": "Brasil",
+  "parte": 19.148160781895225,
+  "usd": 31192.7975,
+  "va": {
+   "producto": "Vehículos y autopartes",
+   "pct": 43.922721229948685
+  },
+  "viene": {
+   "producto": "Vienen de Brasil",
+   "pct": 67.98253660023913
+  }
+ },
+ "mayores": [
+  {
+   "nombre": "Brasil",
+   "parte": 19.148160781895225,
+   "usd": 31192.7975
+  },
+  {
+   "nombre": "China",
+   "parte": 16.60992401135687,
+   "usd": 27057.951
+  },
+  {
+   "nombre": "Estados Unidos",
+   "parte": 8.844133098104754,
+   "usd": 14407.2977
+  },
+  {
+   "nombre": "Chile",
+   "parte": 4.370072966783088,
+   "usd": 7118.9501
+  },
+  {
+   "nombre": "India",
+   "parte": 3.826244850344871,
+   "usd": 6233.0415
+  }
+ ]
+}

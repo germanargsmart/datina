@@ -1,0 +1,74 @@
+{
+  "titulo": "¿Cuánto tarda la Argentina en duplicar lo que produce?",
+  "bajada": "PBI por persona, al ritmo de 1972 a 2022",
+  "cierre": {
+    "antes": "",
+    "pregunta": "¿Qué tiene que cambiar para que no nos lleve una vida entera?",
+    "leemos": "Te leemos en los comentarios"
+  },
+  "temaVariedad": [
+    "ritmo"
+  ],
+  "frases": [
+    {
+      "parte": "gancho",
+      "id": "cuanto",
+      "texto": "¿Cuánto tarda la Argentina en duplicar lo que produce?",
+      "pausa": 450,
+      "ve": "Portada: \"2107\" enorme, la pregunta y la bandera en collage"
+    },
+    {
+      "parte": "gancho",
+      "id": "anio",
+      "texto": "A este ritmo, hasta 2107.",
+      "pausa": 400,
+      "ve": "Sigue la portada",
+      "enfasis": "2107."
+    },
+    {
+      "parte": "ritmo",
+      "id": "promedio",
+      "texto": "En medio siglo, el PBI por persona creció 0,8% por año.",
+      "pausa": 400,
+      "ve": "La línea de Maddison (1972 a 2022), con su escala en dólares de 2011. La cifra: +0,8% por año",
+      "enfasis": "0,8%"
+    },
+    {
+      "parte": "doble",
+      "id": "llegar",
+      "texto": "Así, llegar al doble del nivel de 2022 lleva 85 años.",
+      "pausa": 350,
+      "ve": "El gráfico se abre hasta 2107: la curva punteada sube hasta \"El doble de 2022\" (36.585 dólares de 2011). \"85 AÑOS\" enorme",
+      "enfasis": "85"
+    },
+    {
+      "parte": "doble",
+      "id": "vecinos",
+      "texto": "Al paso de Chile o de Uruguay, menos de la mitad.",
+      "pausa": 1350,
+      "ve": "Otra curva punteada, al ritmo de Chile (2% por año: 35 años) y de Uruguay (2%: 36 años). La cámara se acerca a la distancia entre las dos llegadas",
+      "enfasis": "mitad."
+    },
+    {
+      "parte": "cierre",
+      "id": "pregunta",
+      "texto": "¿Qué tiene que cambiar para que no nos lleve una vida entera?",
+      "pausa": 300,
+      "ve": "La pregunta para los comentarios, grande y sola"
+    },
+    {
+      "parte": "cierre",
+      "id": "leemos",
+      "texto": "Te leemos en los comentarios.",
+      "pausa": 300,
+      "ve": "\"Te leemos en los comentarios\" debajo de la pregunta, con el Himno que entra"
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Más datos, en Datina.",
+      "pausa": 0,
+      "ve": "El cierre del sol y Datina, con el Himno"
+    }
+  ]
+}

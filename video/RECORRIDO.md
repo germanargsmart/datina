@@ -144,3 +144,56 @@ Cada parte termina con una frase que abre la siguiente, sin hacer otra pregunta:
 12. **La cadencia.** Una vez que haya un primer video afuera, el cuello de botella va a ser hacer seguido: datos → guion → muestra de voz → maqueta → video → hoja de contacto → descripción (`descripcion-reel`) → Buffer. Con ese orden escrito se puede medir cuánto lleva cada video y fijar una cadencia con ese dato. El canal de Instagram en Buffer tiene cargada una meta de 3 por semana, la misma del marco de Kallaway (nivel C).
 
 **Lo que no se recomienda,** porque el autor ya lo descartó o choca con el tono de Datina: "comentá la palabra y te mando", promesas con superlativo, sacar los signos de la pregunta, decir "lo pagás vos" y volver a proponer lo que cerró con "dejalos así".
+
+## 7. Paso a paso para el guion (16 de diciembre de 2026)
+
+**Por qué el guion primero:** los tres rechazos del guion llegaron después de grabar y armar el video. El guion se aprueba leyendo una tabla y se rechaza escuchándolo. Los controles del programa miran que cada frase sea cierta y que no repita palabras, y `revisar-guion-video` mira las reglas. Nada mira si hay una historia. Este orden pone la escucha antes del video.
+
+| Paso | Vos | Yo | Cómo sabés que está bien |
+|---|---|---|---|
+| 1. La premisa en una línea | Elegís una entre tres | Propongo tres, con la forma "Y... Pero... Entonces...", solo con datos que existen | La podés decir sin cifras, y a "¿y entonces?" le sigue una respuesta que no es "bajó" |
+| 2. El presupuesto | Aprobás la cifra protagonista | Elijo una cifra que manda y tres de apoyo como mucho, y el resto va a pantalla o a la descripción. 60 s son unas 170 palabras | En la voz hay cuatro cifras como mucho. El guion de hoy dice unas doce |
+| 3. Las partes | Aprobás una lista de una línea por parte | Armo gancho (0 a 3 s), prueba (3 a 8 s), dos o tres partes de 10 a 15 s, "Entonces" y cierre de 6 a 7 s | Cada parte trae un dato nuevo y termina abriendo la siguiente |
+| 4. El texto, para el oído | Leés el texto | Lo escribo en el programa: frases de 8 a 12 palabras, una cifra por frase, dos nombres propios como mucho, sin palabras de oficina ("contando", "anotados") | Pasa las tres pruebas de abajo y `scripts/variedad.mjs` (ninguna palabra más de dos veces, regla del 16/12/2026) |
+| 5. Las dos columnas | Mirás la tabla | Al lado de cada frase, qué se ve, la pausa que la sigue y dónde cae el golpe visual (la partitura) | Ninguna frase sin algo nuevo en pantalla. Si una frase no tiene imagen, sobra. La pausa larga va donde la imagen necesita tiempo |
+| 6. Escucharlo solo | Lo escuchás una vez en el celular, sin mirar nada, y anotás el segundo en que te aburriste | Grabo solo la voz, sin armar el video, y le pongo las pausas de la partitura con `pausar-voz.py`. Un guion entero son unos 1.100 caracteres, y quedan unos 149 mil este mes | Podés contar de qué trata en una frase y no hay un segundo anotado |
+| 7. Recién ahí, el video | Aprobás la voz | Maqueta, hoja de contacto y video | Lo que no te guste ya no es el guion |
+| 8. Publicar y comparar | Publicás | Preparo dos primeras frases para dos Reels de prueba | Cambia solo el gancho: es la pieza más barata de probar |
+
+**Las tres pruebas del paso 4:**
+
+1. **Dato nuevo por frase:** marcar cuáles traen algo que no se dijo.
+2. **El "pero" es un giro:** después del "pero" tiene que venir una diferencia, no lo mismo.
+3. **El "Entonces" es una consecuencia, no un repaso:** dice algo que el video no dijo antes.
+
+### Las tres pruebas sobre el guion de NatalidadGanchos (`guiones/natalidad-ganchos-voz.md`)
+
+| Prueba | Qué pasa hoy |
+|---|---|
+| Dato nuevo por frase | La idea de "la mitad" vuelve en las frases 1, 3 y 13 (la 2 es su prueba, y eso está bien). Las frases 14, 15 y 16 no traen datos |
+| El "pero" | La frase 4 promete que "no fue igual en todo el mapa" y la 5 abre con lo que es igual ("cayó en las 24"). La diferencia llega recién en la 6. El "pero" de la 8 sí es un giro |
+| El "Entonces" | La frase 13 repasa lo dicho y la 14 dice "cuánto, no por qué". El video termina sin decir qué significa |
+| Largo de las frases | La 6 tiene 22 palabras y cuatro nombres de provincias, y la 13 tiene 26 |
+| Cifras por frase | La 7 tiene tres ("de 20,5 a 6,9 nacidos cada mil habitantes, 66,3% menos") |
+| Palabras de oficina | "Contando los nacidos cada mil habitantes" (frase 5) y "los nacimientos anotados" (frase 13) |
+| Se puede oír mal | "Entre los menores de 20" (frase 12) puede entenderse como chicos y no como madres |
+
+### Para decidir (no son cambios hechos)
+
+- **Una consecuencia para el "Entonces":** el sitio tiene la proyección del INDEC de chicos de 5 a 14 años (`chicos_escuela_provincias`): 6,9 millones en 2026 y 4,4 millones en 2040, 36,3% menos. Es el ángulo que se eligió para natalidad el 14 de diciembre ("por qué te importa"), pero después se sacó el gancho personal. Se diría como proyección ("proyecta el INDEC") y sin decir que una cosa causa la otra.
+- **La frase 12:** cómo decir las madres menores de 20 sin "madre", que el autor pidió no usar.
+- **Las menores de 20 como premisa:** son unos 22 de cada 100 nacimientos menos. No explican la caída sola.
+
+**Ejemplo, sin aprobar** (solo cifras que ya salen de los datos), de un "Entonces" con consecuencia:
+
+> Entonces: nacen poco más de la mitad de chicos que hace 10 años. Y el INDEC proyecta que en 2040 va a haber 4,4 millones de chicos en edad escolar, contra 6,9 millones hoy.
+
+### Lo que quedó de la primera prueba del método (16 de diciembre de 2026)
+
+Se probó con natalidad ("diez años seguidos") y el autor la descartó el mismo día. Quedan las herramientas, para el próximo guion:
+
+- **`scripts/variedad.mjs`:** el control de palabras repetidas, por familia. Un programa de guion nuevo lo llama con la familia de su tema (`controlarVariedad(frases, { tema: ["nacer"] })`), y `node scripts/variedad.mjs <tema>` revisa una voz ya escrita. Sobre el texto descartado frenaba con "año: 7 veces" y "nacer: 6".
+- **La partitura en el `-voz.json`:** cada frase con `ve` (qué se ve), `pausa` (ms de silencio después) y, si hace falta, `enfasis` (la palabra donde cae el golpe visual).
+- **`scripts/pausar-voz.py`:** pone esas pausas en la voz editada y corre los tiempos de cada palabra (escribe `-final.wav` y `-palabras-final.json`). No gasta créditos y se corre las veces que haga falta.
+- **Cómo se arregla una repetición:** primero se saca la palabra que sobra y después se busca una común, nunca una técnica, y sin cambiar lo que mide la cifra ("bebés" para los que nacen, "chicos" para los de 5 a 14 años).
+- **Ojo con el cambio de forma:** "diez años seguidos" se puede decir "una década", pero el control que la ata al dato tiene que seguir.

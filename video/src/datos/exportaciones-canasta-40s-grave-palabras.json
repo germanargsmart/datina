@@ -1,0 +1,618 @@
+[
+  {
+    "text": "¿Qué",
+    "startMs": 0,
+    "endMs": 143,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "vendemos",
+    "startMs": 214,
+    "endMs": 500,
+    "timestampMs": 214,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 571,
+    "endMs": 643,
+    "timestampMs": 571,
+    "confidence": 1
+  },
+  {
+    "text": "argentinos",
+    "startMs": 714,
+    "endMs": 1143,
+    "timestampMs": 714,
+    "confidence": 1
+  },
+  {
+    "text": "al",
+    "startMs": 1214,
+    "endMs": 1286,
+    "timestampMs": 1214,
+    "confidence": 1
+  },
+  {
+    "text": "mundo?",
+    "startMs": 1357,
+    "endMs": 2000,
+    "timestampMs": 1357,
+    "confidence": 1
+  },
+  {
+    "text": "Esta",
+    "startMs": 2179,
+    "endMs": 2357,
+    "timestampMs": 2179,
+    "confidence": 1
+  },
+  {
+    "text": "es",
+    "startMs": 2500,
+    "endMs": 2571,
+    "timestampMs": 2500,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 2607,
+    "endMs": 2643,
+    "timestampMs": 2607,
+    "confidence": 1
+  },
+  {
+    "text": "canasta",
+    "startMs": 2714,
+    "endMs": 2929,
+    "timestampMs": 2714,
+    "confidence": 1
+  },
+  {
+    "text": "exportadora",
+    "startMs": 3071,
+    "endMs": 3500,
+    "timestampMs": 3071,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 3536,
+    "endMs": 3571,
+    "timestampMs": 3536,
+    "confidence": 1
+  },
+  {
+    "text": "2025.",
+    "startMs": 3643,
+    "endMs": 4857,
+    "timestampMs": 3643,
+    "confidence": 1
+  },
+  {
+    "text": "La",
+    "startMs": 4893,
+    "endMs": 4929,
+    "timestampMs": 4893,
+    "confidence": 1
+  },
+  {
+    "text": "soja,",
+    "startMs": 5000,
+    "endMs": 5500,
+    "timestampMs": 5000,
+    "confidence": 1
+  },
+  {
+    "text": "25%.",
+    "startMs": 5571,
+    "endMs": 6929,
+    "timestampMs": 5571,
+    "confidence": 1
+  },
+  {
+    "text": "Se",
+    "startMs": 6964,
+    "endMs": 7000,
+    "timestampMs": 6964,
+    "confidence": 1
+  },
+  {
+    "text": "cosecha,",
+    "startMs": 7071,
+    "endMs": 7500,
+    "timestampMs": 7071,
+    "confidence": 1
+  },
+  {
+    "text": "principalmente,",
+    "startMs": 7643,
+    "endMs": 7953,
+    "timestampMs": 7643,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 7976,
+    "endMs": 8000,
+    "timestampMs": 7976,
+    "confidence": 1
+  },
+  {
+    "text": "Buenos",
+    "startMs": 8047,
+    "endMs": 8214,
+    "timestampMs": 8047,
+    "confidence": 1
+  },
+  {
+    "text": "Aires,",
+    "startMs": 8286,
+    "endMs": 8714,
+    "timestampMs": 8286,
+    "confidence": 1
+  },
+  {
+    "text": "Córdoba",
+    "startMs": 8738,
+    "endMs": 9000,
+    "timestampMs": 8738,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 9071,
+    "endMs": 9107,
+    "timestampMs": 9071,
+    "confidence": 1
+  },
+  {
+    "text": "Santa",
+    "startMs": 9143,
+    "endMs": 9357,
+    "timestampMs": 9143,
+    "confidence": 1
+  },
+  {
+    "text": "Fe,",
+    "startMs": 9429,
+    "endMs": 9714,
+    "timestampMs": 9429,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 9738,
+    "endMs": 9762,
+    "timestampMs": 9738,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 9786,
+    "endMs": 9821,
+    "timestampMs": 9786,
+    "confidence": 1
+  },
+  {
+    "text": "mayor",
+    "startMs": 9857,
+    "endMs": 10071,
+    "timestampMs": 9857,
+    "confidence": 1
+  },
+  {
+    "text": "parte",
+    "startMs": 10143,
+    "endMs": 10357,
+    "timestampMs": 10143,
+    "confidence": 1
+  },
+  {
+    "text": "viaja",
+    "startMs": 10464,
+    "endMs": 10643,
+    "timestampMs": 10464,
+    "confidence": 1
+  },
+  {
+    "text": "hecha",
+    "startMs": 10714,
+    "endMs": 10857,
+    "timestampMs": 10714,
+    "confidence": 1
+  },
+  {
+    "text": "harina",
+    "startMs": 10929,
+    "endMs": 11214,
+    "timestampMs": 10929,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 11250,
+    "endMs": 11286,
+    "timestampMs": 11250,
+    "confidence": 1
+  },
+  {
+    "text": "aceite.",
+    "startMs": 11393,
+    "endMs": 12071,
+    "timestampMs": 11393,
+    "confidence": 1
+  },
+  {
+    "text": "El",
+    "startMs": 12107,
+    "endMs": 12143,
+    "timestampMs": 12107,
+    "confidence": 1
+  },
+  {
+    "text": "petróleo,",
+    "startMs": 12214,
+    "endMs": 12786,
+    "timestampMs": 12214,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 12857,
+    "endMs": 12929,
+    "timestampMs": 12857,
+    "confidence": 1
+  },
+  {
+    "text": "gas",
+    "startMs": 13000,
+    "endMs": 13143,
+    "timestampMs": 13000,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 13179,
+    "endMs": 13214,
+    "timestampMs": 13179,
+    "confidence": 1
+  },
+  {
+    "text": "sus",
+    "startMs": 13286,
+    "endMs": 13357,
+    "timestampMs": 13286,
+    "confidence": 1
+  },
+  {
+    "text": "derivados,",
+    "startMs": 13464,
+    "endMs": 14000,
+    "timestampMs": 13464,
+    "confidence": 1
+  },
+  {
+    "text": "14%.",
+    "startMs": 14036,
+    "endMs": 15214,
+    "timestampMs": 14036,
+    "confidence": 1
+  },
+  {
+    "text": "La",
+    "startMs": 15250,
+    "endMs": 15286,
+    "timestampMs": 15250,
+    "confidence": 1
+  },
+  {
+    "text": "mayoría",
+    "startMs": 15357,
+    "endMs": 15643,
+    "timestampMs": 15357,
+    "confidence": 1
+  },
+  {
+    "text": "sale",
+    "startMs": 15750,
+    "endMs": 15857,
+    "timestampMs": 15750,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 15893,
+    "endMs": 15929,
+    "timestampMs": 15893,
+    "confidence": 1
+  },
+  {
+    "text": "Neuquén.",
+    "startMs": 16000,
+    "endMs": 16643,
+    "timestampMs": 16000,
+    "confidence": 1
+  },
+  {
+    "text": "Autos,",
+    "startMs": 16714,
+    "endMs": 17107,
+    "timestampMs": 16714,
+    "confidence": 1
+  },
+  {
+    "text": "camionetas",
+    "startMs": 17143,
+    "endMs": 17571,
+    "timestampMs": 17143,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 17607,
+    "endMs": 17643,
+    "timestampMs": 17607,
+    "confidence": 1
+  },
+  {
+    "text": "autopartes,",
+    "startMs": 17750,
+    "endMs": 18357,
+    "timestampMs": 17750,
+    "confidence": 1
+  },
+  {
+    "text": "10%.",
+    "startMs": 18429,
+    "endMs": 19357,
+    "timestampMs": 18429,
+    "confidence": 1
+  },
+  {
+    "text": "Salen,",
+    "startMs": 19429,
+    "endMs": 19596,
+    "timestampMs": 19429,
+    "confidence": 1
+  },
+  {
+    "text": "sobre",
+    "startMs": 19619,
+    "endMs": 19857,
+    "timestampMs": 19619,
+    "confidence": 1
+  },
+  {
+    "text": "todo,",
+    "startMs": 19929,
+    "endMs": 20036,
+    "timestampMs": 19929,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 20071,
+    "endMs": 20107,
+    "timestampMs": 20071,
+    "confidence": 1
+  },
+  {
+    "text": "Buenos",
+    "startMs": 20143,
+    "endMs": 20357,
+    "timestampMs": 20143,
+    "confidence": 1
+  },
+  {
+    "text": "Aires",
+    "startMs": 20429,
+    "endMs": 20643,
+    "timestampMs": 20429,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 20714,
+    "endMs": 20750,
+    "timestampMs": 20714,
+    "confidence": 1
+  },
+  {
+    "text": "Córdoba.",
+    "startMs": 20786,
+    "endMs": 21500,
+    "timestampMs": 20786,
+    "confidence": 1
+  },
+  {
+    "text": "¿Y",
+    "startMs": 21518,
+    "endMs": 21554,
+    "timestampMs": 21518,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 21571,
+    "endMs": 21607,
+    "timestampMs": 21571,
+    "confidence": 1
+  },
+  {
+    "text": "famosa",
+    "startMs": 21643,
+    "endMs": 21929,
+    "timestampMs": 21643,
+    "confidence": 1
+  },
+  {
+    "text": "carne?",
+    "startMs": 22000,
+    "endMs": 22571,
+    "timestampMs": 22000,
+    "confidence": 1
+  },
+  {
+    "text": "5%.",
+    "startMs": 22643,
+    "endMs": 23714,
+    "timestampMs": 22643,
+    "confidence": 1
+  },
+  {
+    "text": "Entonces:",
+    "startMs": 23821,
+    "endMs": 24429,
+    "timestampMs": 23821,
+    "confidence": 1
+  },
+  {
+    "text": "al",
+    "startMs": 24500,
+    "endMs": 24571,
+    "timestampMs": 24500,
+    "confidence": 1
+  },
+  {
+    "text": "mundo",
+    "startMs": 24643,
+    "endMs": 24786,
+    "timestampMs": 24643,
+    "confidence": 1
+  },
+  {
+    "text": "le",
+    "startMs": 24857,
+    "endMs": 24929,
+    "timestampMs": 24857,
+    "confidence": 1
+  },
+  {
+    "text": "vendemos",
+    "startMs": 24976,
+    "endMs": 25286,
+    "timestampMs": 24976,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 25429,
+    "endMs": 25500,
+    "timestampMs": 25429,
+    "confidence": 1
+  },
+  {
+    "text": "vehículos",
+    "startMs": 25571,
+    "endMs": 25929,
+    "timestampMs": 25571,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 26000,
+    "endMs": 26071,
+    "timestampMs": 26000,
+    "confidence": 1
+  },
+  {
+    "text": "carne",
+    "startMs": 26179,
+    "endMs": 26429,
+    "timestampMs": 26179,
+    "confidence": 1
+  },
+  {
+    "text": "y,",
+    "startMs": 26571,
+    "endMs": 26714,
+    "timestampMs": 26571,
+    "confidence": 1
+  },
+  {
+    "text": "sobre",
+    "startMs": 26786,
+    "endMs": 26929,
+    "timestampMs": 26786,
+    "confidence": 1
+  },
+  {
+    "text": "todo,",
+    "startMs": 27000,
+    "endMs": 27429,
+    "timestampMs": 27000,
+    "confidence": 1
+  },
+  {
+    "text": "soja.",
+    "startMs": 27536,
+    "endMs": 28071,
+    "timestampMs": 27536,
+    "confidence": 1
+  },
+  {
+    "text": "¿Qué",
+    "startMs": 28096,
+    "endMs": 28143,
+    "timestampMs": 28096,
+    "confidence": 1
+  },
+  {
+    "text": "te",
+    "startMs": 28179,
+    "endMs": 28214,
+    "timestampMs": 28179,
+    "confidence": 1
+  },
+  {
+    "text": "sorprendió?",
+    "startMs": 28286,
+    "endMs": 29000,
+    "timestampMs": 28286,
+    "confidence": 1
+  },
+  {
+    "text": "Te",
+    "startMs": 29036,
+    "endMs": 29071,
+    "timestampMs": 29036,
+    "confidence": 1
+  },
+  {
+    "text": "leemos.",
+    "startMs": 29143,
+    "endMs": 29786,
+    "timestampMs": 29143,
+    "confidence": 1
+  },
+  {
+    "text": "Más",
+    "startMs": 29821,
+    "endMs": 29929,
+    "timestampMs": 29821,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 30143,
+    "endMs": 30500,
+    "timestampMs": 30143,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 30536,
+    "endMs": 30571,
+    "timestampMs": 30536,
+    "confidence": 1
+  },
+  {
+    "text": "Datina.",
+    "startMs": 30679,
+    "endMs": 31286,
+    "timestampMs": 30679,
+    "confidence": 1
+  }
+]

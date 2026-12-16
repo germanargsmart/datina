@@ -1,0 +1,443 @@
+[
+  {
+    "text": "¿Qué",
+    "startMs": 0,
+    "endMs": 143,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "vendemos",
+    "startMs": 179,
+    "endMs": 571,
+    "timestampMs": 179,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 643,
+    "endMs": 714,
+    "timestampMs": 643,
+    "confidence": 1
+  },
+  {
+    "text": "argentinos",
+    "startMs": 857,
+    "endMs": 1214,
+    "timestampMs": 857,
+    "confidence": 1
+  },
+  {
+    "text": "al",
+    "startMs": 1250,
+    "endMs": 1286,
+    "timestampMs": 1250,
+    "confidence": 1
+  },
+  {
+    "text": "mundo?",
+    "startMs": 1357,
+    "endMs": 1714,
+    "timestampMs": 1357,
+    "confidence": 1
+  },
+  {
+    "text": "De",
+    "startMs": 2071,
+    "endMs": 2143,
+    "timestampMs": 2071,
+    "confidence": 1
+  },
+  {
+    "text": "todo",
+    "startMs": 2214,
+    "endMs": 2357,
+    "timestampMs": 2214,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 2393,
+    "endMs": 2429,
+    "timestampMs": 2393,
+    "confidence": 1
+  },
+  {
+    "text": "exportado",
+    "startMs": 2571,
+    "endMs": 2857,
+    "timestampMs": 2571,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 2893,
+    "endMs": 2929,
+    "timestampMs": 2893,
+    "confidence": 1
+  },
+  {
+    "text": "2025,",
+    "startMs": 2964,
+    "endMs": 3929,
+    "timestampMs": 2964,
+    "confidence": 1
+  },
+  {
+    "text": "medido",
+    "startMs": 4000,
+    "endMs": 4214,
+    "timestampMs": 4000,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 4286,
+    "endMs": 4357,
+    "timestampMs": 4286,
+    "confidence": 1
+  },
+  {
+    "text": "plata:",
+    "startMs": 4393,
+    "endMs": 5071,
+    "timestampMs": 4393,
+    "confidence": 1
+  },
+  {
+    "text": "La",
+    "startMs": 5107,
+    "endMs": 5143,
+    "timestampMs": 5107,
+    "confidence": 1
+  },
+  {
+    "text": "soja,",
+    "startMs": 5214,
+    "endMs": 5714,
+    "timestampMs": 5214,
+    "confidence": 1
+  },
+  {
+    "text": "25%,",
+    "startMs": 5750,
+    "endMs": 6929,
+    "timestampMs": 5750,
+    "confidence": 1
+  },
+  {
+    "text": "principalmente",
+    "startMs": 7107,
+    "endMs": 7500,
+    "timestampMs": 7107,
+    "confidence": 1
+  },
+  {
+    "text": "harina",
+    "startMs": 7571,
+    "endMs": 7786,
+    "timestampMs": 7571,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 7857,
+    "endMs": 7929,
+    "timestampMs": 7857,
+    "confidence": 1
+  },
+  {
+    "text": "aceite.",
+    "startMs": 8000,
+    "endMs": 8571,
+    "timestampMs": 8000,
+    "confidence": 1
+  },
+  {
+    "text": "El",
+    "startMs": 8607,
+    "endMs": 8643,
+    "timestampMs": 8607,
+    "confidence": 1
+  },
+  {
+    "text": "petróleo,",
+    "startMs": 8714,
+    "endMs": 9286,
+    "timestampMs": 8714,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 9321,
+    "endMs": 9357,
+    "timestampMs": 9321,
+    "confidence": 1
+  },
+  {
+    "text": "gas",
+    "startMs": 9429,
+    "endMs": 9643,
+    "timestampMs": 9429,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 9679,
+    "endMs": 9714,
+    "timestampMs": 9679,
+    "confidence": 1
+  },
+  {
+    "text": "sus",
+    "startMs": 9786,
+    "endMs": 9857,
+    "timestampMs": 9786,
+    "confidence": 1
+  },
+  {
+    "text": "derivados,",
+    "startMs": 9964,
+    "endMs": 10500,
+    "timestampMs": 9964,
+    "confidence": 1
+  },
+  {
+    "text": "14%.",
+    "startMs": 10536,
+    "endMs": 11714,
+    "timestampMs": 10536,
+    "confidence": 1
+  },
+  {
+    "text": "Autos,",
+    "startMs": 11786,
+    "endMs": 12179,
+    "timestampMs": 11786,
+    "confidence": 1
+  },
+  {
+    "text": "camionetas",
+    "startMs": 12214,
+    "endMs": 12643,
+    "timestampMs": 12214,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 12714,
+    "endMs": 12810,
+    "timestampMs": 12714,
+    "confidence": 1
+  },
+  {
+    "text": "autopartes,",
+    "startMs": 12904,
+    "endMs": 13500,
+    "timestampMs": 12904,
+    "confidence": 1
+  },
+  {
+    "text": "10%.",
+    "startMs": 13571,
+    "endMs": 14500,
+    "timestampMs": 13571,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 14524,
+    "endMs": 14547,
+    "timestampMs": 14524,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 14571,
+    "endMs": 14643,
+    "timestampMs": 14571,
+    "confidence": 1
+  },
+  {
+    "text": "famosa",
+    "startMs": 14714,
+    "endMs": 14929,
+    "timestampMs": 14714,
+    "confidence": 1
+  },
+  {
+    "text": "carne",
+    "startMs": 15000,
+    "endMs": 15214,
+    "timestampMs": 15000,
+    "confidence": 1
+  },
+  {
+    "text": "vacuna:",
+    "startMs": 15286,
+    "endMs": 15929,
+    "timestampMs": 15286,
+    "confidence": 1
+  },
+  {
+    "text": "5%.",
+    "startMs": 16000,
+    "endMs": 17000,
+    "timestampMs": 16000,
+    "confidence": 1
+  },
+  {
+    "text": "Entonces:",
+    "startMs": 17107,
+    "endMs": 17786,
+    "timestampMs": 17107,
+    "confidence": 1
+  },
+  {
+    "text": "al",
+    "startMs": 17821,
+    "endMs": 17857,
+    "timestampMs": 17821,
+    "confidence": 1
+  },
+  {
+    "text": "mundo",
+    "startMs": 17929,
+    "endMs": 18071,
+    "timestampMs": 17929,
+    "confidence": 1
+  },
+  {
+    "text": "le",
+    "startMs": 18107,
+    "endMs": 18143,
+    "timestampMs": 18107,
+    "confidence": 1
+  },
+  {
+    "text": "vendemos",
+    "startMs": 18214,
+    "endMs": 18500,
+    "timestampMs": 18214,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 18571,
+    "endMs": 18714,
+    "timestampMs": 18571,
+    "confidence": 1
+  },
+  {
+    "text": "vehículos",
+    "startMs": 18786,
+    "endMs": 19143,
+    "timestampMs": 18786,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 19179,
+    "endMs": 19214,
+    "timestampMs": 19179,
+    "confidence": 1
+  },
+  {
+    "text": "carne",
+    "startMs": 19286,
+    "endMs": 19571,
+    "timestampMs": 19286,
+    "confidence": 1
+  },
+  {
+    "text": "y,",
+    "startMs": 19786,
+    "endMs": 19857,
+    "timestampMs": 19786,
+    "confidence": 1
+  },
+  {
+    "text": "sobre",
+    "startMs": 19929,
+    "endMs": 20071,
+    "timestampMs": 19929,
+    "confidence": 1
+  },
+  {
+    "text": "todo,",
+    "startMs": 20143,
+    "endMs": 20571,
+    "timestampMs": 20143,
+    "confidence": 1
+  },
+  {
+    "text": "soja.",
+    "startMs": 20643,
+    "endMs": 21286,
+    "timestampMs": 20643,
+    "confidence": 1
+  },
+  {
+    "text": "¿Qué",
+    "startMs": 21310,
+    "endMs": 21357,
+    "timestampMs": 21310,
+    "confidence": 1
+  },
+  {
+    "text": "te",
+    "startMs": 21393,
+    "endMs": 21429,
+    "timestampMs": 21393,
+    "confidence": 1
+  },
+  {
+    "text": "sorprendió?",
+    "startMs": 21500,
+    "endMs": 22214,
+    "timestampMs": 21500,
+    "confidence": 1
+  },
+  {
+    "text": "Te",
+    "startMs": 22250,
+    "endMs": 22286,
+    "timestampMs": 22250,
+    "confidence": 1
+  },
+  {
+    "text": "leemos.",
+    "startMs": 22357,
+    "endMs": 23000,
+    "timestampMs": 22357,
+    "confidence": 1
+  },
+  {
+    "text": "Más",
+    "startMs": 23036,
+    "endMs": 23107,
+    "timestampMs": 23036,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 23143,
+    "endMs": 23714,
+    "timestampMs": 23143,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 23786,
+    "endMs": 23857,
+    "timestampMs": 23786,
+    "confidence": 1
+  },
+  {
+    "text": "Datina.",
+    "startMs": 23964,
+    "endMs": 24500,
+    "timestampMs": 23964,
+    "confidence": 1
+  }
+]

@@ -57,6 +57,32 @@ export const MUSICAS = {
     credito:
       "Tango de Manzana Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
   },
+  // "Evil Plan": piano solo, rápido y oscuro (172 pulsos por minuto en la ficha de incompetech). El autor la eligió el 16
+  // de diciembre de 2026 para el video del PBI, entre tres, porque pidió una música "mucho más movida" y con congoja.
+  // Dura menos de un minuto: no alcanza para un video de más de 55 segundos
+  evilPlan: {
+    archivo: "sonidos/musica-evil-plan.wav",
+    obra: "Evil Plan",
+    compositor: "Kevin MacLeod (vive)",
+    interprete: "Kevin MacLeod, 2006",
+    licencia: "CC BY 3.0",
+    origen: "https://commons.wikimedia.org/wiki/File:Evil_Plan_(ISRC_USUAN1100234).mp3",
+    bajado: "2026-12-16",
+    credito:
+      "Evil Plan Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  },
+  // Para el reel de Messi: el autor pidió "algo más alegre" y el 21 de diciembre de 2026 la eligió entre tres
+  upbeatForever: {
+    archivo: "sonidos/musica-upbeat-forever.wav",
+    obra: "Upbeat Forever",
+    compositor: "Kevin MacLeod (vive)",
+    interprete: "Kevin MacLeod, 2015",
+    licencia: "CC BY 3.0",
+    origen: "https://commons.wikimedia.org/wiki/File:Upbeat_Forever_(ISRC_USUAN1500063).mp3",
+    bajado: "2026-12-21",
+    credito:
+      "Upbeat Forever Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  },
 } satisfies Record<string, Musica>;
 
 export type IdMusica = keyof typeof MUSICAS;

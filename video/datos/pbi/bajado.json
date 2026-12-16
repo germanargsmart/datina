@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-12-16",
+  "fmi": {
+    "base": "FMI, World Economic Outlook (octubre de 2026), DataMapper",
+    "paises": "ARG/BOL/BRA/CHL/COL/ECU/GUY/PRY/PER/SUR/URY/VEN",
+    "NGDP_RPCH.json": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/ARG/BOL/BRA/CHL/COL/ECU/GUY/PRY/PER/SUR/URY/VEN",
+    "LP.json": "https://www.imf.org/external/datamapper/api/v1/LP/ARG/BOL/BRA/CHL/COL/ECU/GUY/PRY/PER/SUR/URY/VEN",
+    "PPPPC.json": "https://www.imf.org/external/datamapper/api/v1/PPPPC/ARG/BOL/BRA/CHL/COL/ECU/GUY/PRY/PER/SUR/URY/VEN"
+  },
+  "maddison": {
+    "base": "Maddison Project Database 2023 (Bolt y van Zanden, 2024, CC BY 4.0), dólares internacionales de 2011",
+    "origen": "datos/manual/maddison_2023.csv de main (dbd39c632), los 11 países desde 1970"
+  },
+  "banco_mundial": {
+    "base": "Banco Mundial, World Development Indicators",
+    "uso": "Surinam: población de 1980 a 1989 (el FMI empieza en 1990) y PBI por persona en dólares constantes de 2015 de 1983, para ubicarlo frente a la Argentina",
+    "bm_SP.POP.TOTL.json": "https://api.worldbank.org/v2/country/SUR;ARG/indicator/SP.POP.TOTL?format=json&date=1980:2025&per_page=500",
+    "bm_NY.GDP.PCAP.KD.json": "https://api.worldbank.org/v2/country/SUR;ARG/indicator/NY.GDP.PCAP.KD?format=json&date=1980:2025&per_page=500",
+    "uso_medio_siglo": "PBI por persona en dólares constantes de 2015 desde 1960, para el video del estancamiento (bajado el 2026-12-16)",
+    "bm_NY.GDP.PCAP.KD_1960.json": "https://api.worldbank.org/v2/country/ARG;BOL;BRA;CHL;COL;ECU;PRY;PER;SUR;URY;VEN/indicator/NY.GDP.PCAP.KD?date=1960:2025&format=json&per_page=2000"
+  }
+}

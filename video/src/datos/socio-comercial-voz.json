@@ -1,0 +1,93 @@
+{
+ "titulo": "¿Quién es el mayor socio comercial de la Argentina?",
+ "conclusion": "El mayor socio es un vecino, y la ruta es de doble mano",
+ "temaVariedad": [
+  "compr"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Quién es el mayor socio comercial de la Argentina?",
+   "pausa": 1300,
+   "ve": "Las siluetas de China, Estados Unidos, Brasil y Chile toman su bandera de a una, con \"Elegí uno\"",
+   "enfasis": ""
+  },
+  {
+   "id": "medida",
+   "texto": "Sumemos lo que vendemos y lo que compramos, en 2025.",
+   "pausa": 900,
+   "ve": "Una ruta al medio: \"Lo que VENDEMOS\" sale para un lado y \"lo que COMPRAMOS\" entra por el otro",
+   "enfasis": "compramos,"
+  },
+  {
+   "id": "china",
+   "texto": "China se lleva soja y nos manda máquinas.",
+   "pausa": 1500,
+   "ve": "La bandera de China, su silueta llena de porotos y el cartel \"Vendemos y compramos: US$ 27.058 millones\". Va: \"Soja y otras semillas, 51%\". Viene: \"Máquinas, equipos y piezas, 48,9%\"",
+   "enfasis": "soja"
+  },
+  {
+   "id": "eeuu",
+   "texto": "Estados Unidos busca, sobre todo, petróleo.",
+   "pausa": 1700,
+   "ve": "La bandera, la silueta llena de petróleo y el cartel \"Vendemos y compramos: US$ 14.407 millones\". Va: \"Petróleo crudo, 44,7%\". Viene: \"Máquinas, equipos y piezas, 38,1%\"",
+   "enfasis": "petróleo."
+  },
+  {
+   "id": "brasil",
+   "texto": "Pero el primero está acá al lado: Brasil.",
+   "pausa": 500,
+   "ve": "La bandera de Brasil y \"19,1% de todo lo que vendemos y compramos. Primero todos los años desde 1991\"",
+   "enfasis": "Brasil."
+  },
+  {
+   "id": "plata",
+   "texto": "Más de treinta y un mil millones de dólares, en un año.",
+   "pausa": 1900,
+   "ve": "El cartel \"Vendemos y compramos: US$ 31.193 millones\" se pega al lado de \"Desde 1991\"",
+   "enfasis": "millones"
+  },
+  {
+   "id": "curioso",
+   "texto": "Y lo curioso es qué intercambiamos:",
+   "pausa": 700,
+   "ve": "La cámara entra en el círculo azul y la cinta blanca de la bandera se vuelve una ruta vacía",
+   "enfasis": ""
+  },
+  {
+   "id": "autos",
+   "texto": "Les vendemos autos y les compramos autos.",
+   "pausa": 1600,
+   "ve": "Dos camionetas van por una mano y un camión con autos viene por la otra. De lo que le vendemos: \"Vehículos y autopartes, 43,9%\". De los autos que importamos: \"Vienen de Brasil, 68%\"",
+   "enfasis": "autos"
+  },
+  {
+   "id": "significa",
+   "texto": "Entonces: el mayor socio es un vecino, y la ruta es de doble mano.",
+   "pausa": 1700,
+   "ve": "Se escribe \"El mayor socio es un vecino, y la ruta es de doble mano\". Debajo, los cinco mayores socios, cada barra con su bandera: Brasil 19,1%, China 16,6%, Estados Unidos 8,8%, Chile 4,4%, India 3,8%",
+   "enfasis": "vecino,"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Y vos, quién pensabas que era?",
+   "pausa": 250,
+   "ve": "Vuelven las cuatro siluetas con su bandera, para elegir",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0,
+   "ve": "El cierre del sol y Datina, con el Himno",
+   "enfasis": ""
+  }
+ ]
+}

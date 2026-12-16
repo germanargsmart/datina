@@ -1,0 +1,350 @@
+{
+ "titulos": [
+  {
+   "equipo": "Barcelona",
+   "anio": 2005
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2006
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2009
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2010
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2011
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2013
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2015
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2016
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2018
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2019
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2009
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2012
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2015
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2016
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2017
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2018
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2021
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2006
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2009
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2011
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2015
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2005
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2006
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2009
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2010
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2011
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2013
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2016
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2018
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2009
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2011
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2015
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2009
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2011
+  },
+  {
+   "equipo": "Barcelona",
+   "anio": 2015
+  },
+  {
+   "equipo": "PSG",
+   "anio": 2022
+  },
+  {
+   "equipo": "PSG",
+   "anio": 2023
+  },
+  {
+   "equipo": "PSG",
+   "anio": 2022
+  },
+  {
+   "equipo": "Inter Miami",
+   "anio": 2023
+  },
+  {
+   "equipo": "Inter Miami",
+   "anio": 2024
+  },
+  {
+   "equipo": "Inter Miami",
+   "anio": 2025
+  },
+  {
+   "equipo": "Inter Miami",
+   "anio": 2026
+  },
+  {
+   "equipo": "Selección",
+   "anio": 2021
+  },
+  {
+   "equipo": "Selección",
+   "anio": 2024
+  },
+  {
+   "equipo": "Selección",
+   "anio": 2022
+  },
+  {
+   "equipo": "Selección",
+   "anio": 2022
+  },
+  {
+   "equipo": "Selección juvenil y olímpica",
+   "anio": 2005
+  },
+  {
+   "equipo": "Selección juvenil y olímpica",
+   "anio": 2008
+  }
+ ],
+ "mundiales": [
+  {
+   "anio": 2006,
+   "sede": "Alemania",
+   "bandera": "de",
+   "partidos": [
+    "ganó",
+    "empató",
+    "ganó"
+   ]
+  },
+  {
+   "anio": 2010,
+   "sede": "Sudáfrica",
+   "bandera": "za",
+   "partidos": [
+    "ganó",
+    "ganó",
+    "ganó",
+    "ganó",
+    "perdió"
+   ]
+  },
+  {
+   "anio": 2014,
+   "sede": "Brasil",
+   "bandera": "br",
+   "partidos": [
+    "ganó",
+    "ganó",
+    "ganó",
+    "ganó",
+    "ganó",
+    "empató",
+    "perdió"
+   ]
+  },
+  {
+   "anio": 2018,
+   "sede": "Rusia",
+   "bandera": "ru",
+   "partidos": [
+    "empató",
+    "perdió",
+    "ganó",
+    "perdió"
+   ]
+  },
+  {
+   "anio": 2022,
+   "sede": "Qatar",
+   "bandera": "qa",
+   "partidos": [
+    "perdió",
+    "ganó",
+    "ganó",
+    "ganó",
+    "empató",
+    "ganó",
+    "empató"
+   ]
+  },
+  {
+   "anio": 2026,
+   "sede": "América del Norte",
+   "bandera": "us",
+   "partidos": [
+    "ganó",
+    "ganó",
+    "ganó",
+    "ganó",
+    "ganó",
+    "ganó",
+    "ganó",
+    "perdió"
+   ]
+  }
+ ],
+ "marquinhos": [
+  43,
+  45
+ ],
+ "ganados": 23,
+ "klose": 17,
+ "balones": 8,
+ "balonesCristiano": 5,
+ "goles": 21,
+ "golesMbappe": 22,
+ "asistencias": [
+  {
+   "anio": 2006,
+   "a": "Crespo"
+  },
+  {
+   "anio": 2010,
+   "a": "Tevez"
+  },
+  {
+   "anio": 2014,
+   "a": "Di María"
+  },
+  {
+   "anio": 2018,
+   "a": "Mercado"
+  },
+  {
+   "anio": 2018,
+   "a": "Agüero"
+  },
+  {
+   "anio": 2022,
+   "a": "Fernández"
+  },
+  {
+   "anio": 2022,
+   "a": "Molina"
+  },
+  {
+   "anio": 2022,
+   "a": "Álvarez"
+  },
+  {
+   "anio": 2026,
+   "a": "Romero"
+  },
+  {
+   "anio": 2026,
+   "a": "Mac Allister"
+  },
+  {
+   "anio": 2026,
+   "a": "Fernández"
+  },
+  {
+   "anio": 2026,
+   "a": "Martínez"
+  }
+ ],
+ "asistenciasMaradona": 8,
+ "gambetasPiso": 130,
+ "gambetasMaradona": 105,
+ "remates": 53,
+ "carrera": {
+  "goles": 937,
+  "golesCristiano": 991,
+  "asistPiso": 400,
+  "asist": 405,
+  "puskas": 404,
+  "asistCristiano": 261,
+  "suma": 1300,
+  "sumaCristiano": 1240,
+  "en2012": 91,
+  "muller": 85
+ }
+}

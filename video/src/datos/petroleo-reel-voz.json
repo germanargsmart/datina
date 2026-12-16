@@ -1,0 +1,107 @@
+{
+  "titulo": "¿Quién compra el petróleo argentino?",
+  "bajada": "Petróleo crudo exportado, 2025 y 2026, en dólares",
+  "otrasPortadas": [
+    "¿Adónde va el petróleo que exporta la Argentina?",
+    "¿Adónde va el petróleo que exportamos?"
+  ],
+  "cierre": {
+    "antes": "Con estos datos,",
+    "pregunta": "¿Pensás que somos un país petrolero?",
+    "dicha": "Con estos datos, ¿pensás que somos un país petrolero?",
+    "otrasPreguntas": [
+      "¿Adónde creías que iba?",
+      "¿Sabías que Chile recibía tanto?"
+    ],
+    "leemos": "Te leemos en los comentarios"
+  },
+  "temaVariedad": [
+    "petro"
+  ],
+  "frases": [
+    {
+      "parte": "gancho",
+      "id": "pregunta",
+      "texto": "¿Quién compra el petróleo argentino?",
+      "pausa": 2500,
+      "ve": "Portada: una gota de petróleo cae, revienta y cubre la pantalla, y de ahí sale la pregunta gigante. Después el petróleo escurre y queda el petrolero en collage sobre un mar de papel"
+    },
+    {
+      "parte": "saldo",
+      "id": "antes",
+      "texto": "De 2011 a 2023 las importaciones de combustible superaron a las ventas, salvo 2020.",
+      "pausa": 300,
+      "ve": "Un solo gráfico, de 2004 a 2026, que no se va: por año, lo exportado en combustibles y energía hacia arriba y lo importado hacia abajo. Una franja marca 2011 a 2023, cuando se importó más (salvo 2020)",
+      "enfasis": "importaciones"
+    },
+    {
+      "parte": "monto",
+      "id": "produccion",
+      "texto": "Desde 2017, la producción de petróleo creció 65%.",
+      "pausa": 250,
+      "ve": "Sobre las mismas barras se dibuja la línea de la producción de petróleo, de 488 mil barriles por día en 2017 a 803 mil en 2025: 64,6% más",
+      "enfasis": "65%."
+    },
+    {
+      "parte": "monto",
+      "id": "total",
+      "texto": "En 2026, el crudo vendido afuera ya superó a todo 2025.",
+      "pausa": 400,
+      "ve": "En las mismas barras se pinta la parte del crudo desde 2015 y entra la barra rayada de 2026 (solo crudo, enero a octubre): \"7.834 millones de dólares\", más que todo 2025 (5.959)",
+      "enfasis": "superó"
+    },
+    {
+      "parte": "neuquen",
+      "id": "origen",
+      "texto": "Más de la mitad del combustible exportado sale de Neuquén.",
+      "pausa": 300,
+      "ve": "Corte al mapa, muy cerca: Neuquén está hecho de la foto de las bardas de Añelo, con 55,5% de lo exportado en combustibles y energía en 2025. Después la cámara se aleja",
+      "enfasis": "Neuquén."
+    },
+    {
+      "parte": "barco",
+      "id": "comprador",
+      "texto": "En 2025, el mayor comprador fue Estados Unidos.",
+      "pausa": 1150,
+      "ve": "La cámara va de Neuquén a Bahía Blanca: el petrolero zarpa, la cámara lo sigue por el Atlántico mientras se dibuja el recorrido y corren los kilómetros (12.594 km, recorrido estimado, que la voz no dice), y al llegar a Houston se aleja: Estados Unidos se pinta en amarillo con 58,5% de los dólares de 2025",
+      "enfasis": "Unidos."
+    },
+    {
+      "parte": "chile",
+      "id": "tercio",
+      "texto": "Casi un tercio fue a Chile, por tierra.",
+      "pausa": 350,
+      "ve": "Chile se pinta en azul: 32,3% de los dólares, por tierra",
+      "enfasis": "Chile,"
+    },
+    {
+      "parte": "chile",
+      "id": "suma",
+      "texto": "Juntos, 9 de cada 10 dólares.",
+      "pausa": 900,
+      "ve": "El mapa se apaga y entran diez monedas: seis amarillas, tres azules y una gris. \"9 de cada 10 dólares\" enorme (90,8%)",
+      "enfasis": "9"
+    },
+    {
+      "parte": "cierre",
+      "id": "pregunta",
+      "texto": "Con estos datos, ¿pensás que somos un país petrolero?",
+      "pausa": 250,
+      "ve": "La pregunta para los comentarios, grande y sola"
+    },
+    {
+      "parte": "cierre",
+      "id": "leemos",
+      "texto": "Te leemos.",
+      "pausa": 250,
+      "ve": "\"Te leemos en los comentarios\" debajo de la pregunta, con el Himno que entra"
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Más datos, en Datina.",
+      "pausa": 0,
+      "ve": "El cierre del sol y Datina, con el Himno"
+    }
+  ]
+}

@@ -5,6 +5,9 @@ const f1 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFra
 
 export const n0 = (v: number) => f0.format(v);
 export const n1 = (v: number) => f1.format(v);
+// con centavos, para precios: "996,60" (el boleto del video de la inflación, 16/12/2026)
+const f2 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const n2 = (v: number) => f2.format(v);
 // sin el ",0" final: "3,0" da "3"
 const sin0 = (s: string) => s.replace(/,0$/, "");
 // como pct() del sitio desde el 2 de diciembre de 2026: "10%" y no "10,0%"

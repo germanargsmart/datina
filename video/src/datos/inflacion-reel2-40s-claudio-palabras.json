@@ -1,0 +1,471 @@
+[
+  {
+    "text": "Perú",
+    "startMs": 0,
+    "endMs": 214,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "también",
+    "startMs": 286,
+    "endMs": 643,
+    "timestampMs": 286,
+    "confidence": 1
+  },
+  {
+    "text": "tuvo",
+    "startMs": 714,
+    "endMs": 857,
+    "timestampMs": 714,
+    "confidence": 1
+  },
+  {
+    "text": "hiperinflación,",
+    "startMs": 929,
+    "endMs": 1786,
+    "timestampMs": 929,
+    "confidence": 1
+  },
+  {
+    "text": "igual",
+    "startMs": 1857,
+    "endMs": 2071,
+    "timestampMs": 1857,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 2107,
+    "endMs": 2143,
+    "timestampMs": 2107,
+    "confidence": 1
+  },
+  {
+    "text": "nosotros.",
+    "startMs": 2214,
+    "endMs": 2786,
+    "timestampMs": 2214,
+    "confidence": 1
+  },
+  {
+    "text": "Mirá",
+    "startMs": 3071,
+    "endMs": 3214,
+    "timestampMs": 3071,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 3250,
+    "endMs": 3286,
+    "timestampMs": 3250,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 3357,
+    "endMs": 3429,
+    "timestampMs": 3357,
+    "confidence": 1
+  },
+  {
+    "text": "pasó",
+    "startMs": 3500,
+    "endMs": 3643,
+    "timestampMs": 3500,
+    "confidence": 1
+  },
+  {
+    "text": "después",
+    "startMs": 3750,
+    "endMs": 4000,
+    "timestampMs": 3750,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 4036,
+    "endMs": 4071,
+    "timestampMs": 4036,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 4107,
+    "endMs": 4143,
+    "timestampMs": 4107,
+    "confidence": 1
+  },
+  {
+    "text": "región.",
+    "startMs": 4214,
+    "endMs": 4714,
+    "timestampMs": 4214,
+    "confidence": 1
+  },
+  {
+    "text": "Perú",
+    "startMs": 4857,
+    "endMs": 5071,
+    "timestampMs": 4857,
+    "confidence": 1
+  },
+  {
+    "text": "bajó",
+    "startMs": 5214,
+    "endMs": 5500,
+    "timestampMs": 5214,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 5536,
+    "endMs": 5571,
+    "timestampMs": 5536,
+    "confidence": 1
+  },
+  {
+    "text": "inflación",
+    "startMs": 5643,
+    "endMs": 6143,
+    "timestampMs": 5643,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 6214,
+    "endMs": 6286,
+    "timestampMs": 6214,
+    "confidence": 1
+  },
+  {
+    "text": "ya",
+    "startMs": 6357,
+    "endMs": 6429,
+    "timestampMs": 6357,
+    "confidence": 1
+  },
+  {
+    "text": "lleva",
+    "startMs": 6476,
+    "endMs": 6643,
+    "timestampMs": 6476,
+    "confidence": 1
+  },
+  {
+    "text": "29",
+    "startMs": 6714,
+    "endMs": 7286,
+    "timestampMs": 6714,
+    "confidence": 1
+  },
+  {
+    "text": "años",
+    "startMs": 7429,
+    "endMs": 7643,
+    "timestampMs": 7429,
+    "confidence": 1
+  },
+  {
+    "text": "seguidos",
+    "startMs": 7714,
+    "endMs": 8071,
+    "timestampMs": 7714,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 8107,
+    "endMs": 8143,
+    "timestampMs": 8107,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 8214,
+    "endMs": 8250,
+    "timestampMs": 8214,
+    "confidence": 1
+  },
+  {
+    "text": "dígito.",
+    "startMs": 8286,
+    "endMs": 9000,
+    "timestampMs": 8286,
+    "confidence": 1
+  },
+  {
+    "text": "Uruguay,",
+    "startMs": 9071,
+    "endMs": 9643,
+    "timestampMs": 9071,
+    "confidence": 1
+  },
+  {
+    "text": "22.",
+    "startMs": 9679,
+    "endMs": 10500,
+    "timestampMs": 9679,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 10536,
+    "endMs": 10571,
+    "timestampMs": 10536,
+    "confidence": 1
+  },
+  {
+    "text": "esos",
+    "startMs": 10643,
+    "endMs": 10857,
+    "timestampMs": 10643,
+    "confidence": 1
+  },
+  {
+    "text": "mismos",
+    "startMs": 10929,
+    "endMs": 11143,
+    "timestampMs": 10929,
+    "confidence": 1
+  },
+  {
+    "text": "22",
+    "startMs": 11214,
+    "endMs": 11643,
+    "timestampMs": 11214,
+    "confidence": 1
+  },
+  {
+    "text": "años,",
+    "startMs": 11714,
+    "endMs": 12214,
+    "timestampMs": 11714,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 12286,
+    "endMs": 12429,
+    "timestampMs": 12286,
+    "confidence": 1
+  },
+  {
+    "text": "Argentina",
+    "startMs": 12571,
+    "endMs": 12714,
+    "timestampMs": 12571,
+    "confidence": 1
+  },
+  {
+    "text": "estuvo",
+    "startMs": 12786,
+    "endMs": 13000,
+    "timestampMs": 12786,
+    "confidence": 1
+  },
+  {
+    "text": "debajo",
+    "startMs": 13071,
+    "endMs": 13286,
+    "timestampMs": 13071,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 13357,
+    "endMs": 13429,
+    "timestampMs": 13357,
+    "confidence": 1
+  },
+  {
+    "text": "10%",
+    "startMs": 13500,
+    "endMs": 14143,
+    "timestampMs": 13500,
+    "confidence": 1
+  },
+  {
+    "text": "solo",
+    "startMs": 14357,
+    "endMs": 14571,
+    "timestampMs": 14357,
+    "confidence": 1
+  },
+  {
+    "text": "2",
+    "startMs": 14714,
+    "endMs": 14857,
+    "timestampMs": 14714,
+    "confidence": 1
+  },
+  {
+    "text": "veces.",
+    "startMs": 14929,
+    "endMs": 15464,
+    "timestampMs": 14929,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 15571,
+    "endMs": 15643,
+    "timestampMs": 15571,
+    "confidence": 1
+  },
+  {
+    "text": "fueron",
+    "startMs": 15714,
+    "endMs": 15929,
+    "timestampMs": 15714,
+    "confidence": 1
+  },
+  {
+    "text": "años",
+    "startMs": 15964,
+    "endMs": 16143,
+    "timestampMs": 15964,
+    "confidence": 1
+  },
+  {
+    "text": "sueltos.",
+    "startMs": 16214,
+    "endMs": 16714,
+    "timestampMs": 16214,
+    "confidence": 1
+  },
+  {
+    "text": "¿Qué",
+    "startMs": 16929,
+    "endMs": 17000,
+    "timestampMs": 16929,
+    "confidence": 1
+  },
+  {
+    "text": "hicieron",
+    "startMs": 17071,
+    "endMs": 17357,
+    "timestampMs": 17071,
+    "confidence": 1
+  },
+  {
+    "text": "distinto",
+    "startMs": 17464,
+    "endMs": 17786,
+    "timestampMs": 17464,
+    "confidence": 1
+  },
+  {
+    "text": "Perú",
+    "startMs": 17857,
+    "endMs": 18071,
+    "timestampMs": 17857,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 18143,
+    "endMs": 18179,
+    "timestampMs": 18143,
+    "confidence": 1
+  },
+  {
+    "text": "Uruguay",
+    "startMs": 18214,
+    "endMs": 18571,
+    "timestampMs": 18214,
+    "confidence": 1
+  },
+  {
+    "text": "para",
+    "startMs": 18643,
+    "endMs": 18786,
+    "timestampMs": 18643,
+    "confidence": 1
+  },
+  {
+    "text": "sostener",
+    "startMs": 18821,
+    "endMs": 19143,
+    "timestampMs": 18821,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 19214,
+    "endMs": 19286,
+    "timestampMs": 19214,
+    "confidence": 1
+  },
+  {
+    "text": "dígito?",
+    "startMs": 19321,
+    "endMs": 19929,
+    "timestampMs": 19321,
+    "confidence": 1
+  },
+  {
+    "text": "Te",
+    "startMs": 20000,
+    "endMs": 20071,
+    "timestampMs": 20000,
+    "confidence": 1
+  },
+  {
+    "text": "leemos",
+    "startMs": 20107,
+    "endMs": 20357,
+    "timestampMs": 20107,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 20429,
+    "endMs": 20464,
+    "timestampMs": 20429,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 20500,
+    "endMs": 20571,
+    "timestampMs": 20500,
+    "confidence": 1
+  },
+  {
+    "text": "comentarios.",
+    "startMs": 20643,
+    "endMs": 21500,
+    "timestampMs": 20643,
+    "confidence": 1
+  },
+  {
+    "text": "Más",
+    "startMs": 21536,
+    "endMs": 21643,
+    "timestampMs": 21536,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 21857,
+    "endMs": 22286,
+    "timestampMs": 21857,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 22321,
+    "endMs": 22357,
+    "timestampMs": 22321,
+    "confidence": 1
+  },
+  {
+    "text": "Datina.",
+    "startMs": 22429,
+    "endMs": 23000,
+    "timestampMs": 22429,
+    "confidence": 1
+  }
+]

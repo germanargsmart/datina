@@ -1,0 +1,135 @@
+{
+ "titulo": "¿Quién es el mejor deportista argentino de la historia?",
+ "conclusion": "la mejor de todos es Luciana Aymar",
+ "temaVariedad": [
+  "mejor"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Quién es el mejor deportista argentino de la historia?",
+   "pausa": 900,
+   "ve": "Un afiche de papel con la pregunta sola, en letras grandes. Sin fotos: ella no aparece hasta el giro",
+   "enfasis": ""
+  },
+  {
+   "id": "pensaste",
+   "texto": "Seguro pensaste en Maradona o en Fangio.",
+   "pausa": 500,
+   "ve": "Se pegan dos figuritas: Maradona y Fangio",
+   "enfasis": "Fangio."
+  },
+  {
+   "id": "balones",
+   "texto": "O en Messi, que ganó 8 Balones de Oro.",
+   "pausa": 700,
+   "ve": "La figurita de Messi, un 8 grande y 8 balones dorados que caen de a uno",
+   "enfasis": "8"
+  },
+  {
+   "id": "duena",
+   "texto": "Pero ese número tiene otra dueña.",
+   "pausa": 700,
+   "ve": "\"Ese número tiene OTRA DUEÑA\"",
+   "enfasis": "dueña."
+  },
+  {
+   "id": "aymar",
+   "texto": "Luciana Aymar fue elegida 8 veces la mejor jugadora de hockey del mundo.",
+   "pausa": 700,
+   "ve": "Primera vez que se la ve: entra corriendo, recortada, y caen los 8 años del premio",
+   "enfasis": "8"
+  },
+  {
+   "id": "varones",
+   "texto": "El varón que más premios juntó llegó a 5.",
+   "pausa": 1300,
+   "ve": "Dos columnas: Aymar 8, Jamie Dwyer (Australia) 5. Abajo, \"NADIE ganó más, ni varones ni mujeres\"",
+   "enfasis": "5"
+  },
+  {
+   "id": "titulos",
+   "texto": "Con la Selección levantó 14 títulos.",
+   "pausa": 500,
+   "ve": "Una repisa vacía y un 14 grande. Las copas entran con las frases que siguen",
+   "enfasis": "14"
+  },
+  {
+   "id": "mundiales",
+   "texto": "2 fueron Mundiales, y en los dos la eligieron figura.",
+   "pausa": 500,
+   "ve": "2 copas con su año, 2002 y 2010, cada una con el sello \"mejor jugadora\"",
+   "enfasis": "figura"
+  },
+  {
+   "id": "champions",
+   "texto": "Otros 6, Champions Trophy: récord Guinness.",
+   "pausa": 500,
+   "ve": "Se suman 6 copas",
+   "enfasis": "Guinness."
+  },
+  {
+   "id": "america",
+   "texto": "Los 6 restantes, en torneos de toda América.",
+   "pausa": 900,
+   "ve": "Las últimas 6: 3 Juegos Panamericanos y 3 Copas Panamericanas. La repisa queda llena",
+   "enfasis": "6"
+  },
+  {
+   "id": "medallas",
+   "texto": "Fue a 4 Juegos Olímpicos y siempre volvió con medalla.",
+   "pausa": 800,
+   "ve": "4 medallas con su año y su metal: plata 2000 y 2012 · bronce 2004 y 2008. Abajo: \"récord argentino, con Carlos Espínola\"",
+   "enfasis": "siempre"
+  },
+  {
+   "id": "partidos",
+   "texto": "En 376 partidos metió 161 goles.",
+   "pausa": 700,
+   "ve": "376 puntos, uno por partido, y debajo 161 bochas, una por gol",
+   "enfasis": "161"
+  },
+  {
+   "id": "edad",
+   "texto": "A los 36 años seguía siendo la número uno.",
+   "pausa": 1200,
+   "ve": "Los ocho años del premio y el último, 2013, más grande: \"36 años, la mayor en ganar el premio hasta ese momento\". Abajo, una foto suya en juego, con su año (2010)",
+   "enfasis": "36"
+  },
+  {
+   "id": "retiro",
+   "texto": "Y se despidió campeona, con un gol suyo en los penales.",
+   "pausa": 1000,
+   "ve": "\"Mendoza, 7 de diciembre de 2014\": un arco, la bocha que entra y el resultado de la definición contra Australia",
+   "enfasis": "campeona,"
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: la mejor de todos es Luciana Aymar.",
+   "pausa": 1200,
+   "ve": "La foto de Aymar saludando con la medalla. \"LA MEJOR\"",
+   "enfasis": "todos"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Estás de acuerdo?",
+   "pausa": 300,
+   "ve": "La pregunta sola, grande, con las cuatro figuritas: Aymar, Fangio, Maradona y Messi",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0,
+   "ve": "El cierre del sol y Datina, con el Himno",
+   "enfasis": ""
+  }
+ ]
+}

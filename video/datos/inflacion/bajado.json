@@ -1,0 +1,8 @@
+{
+  "fecha": "2026-12-16",
+  "urls": {
+    "historico.csv": "https://apis.datos.gob.ar/series/api/series/?collapse=year&collapse_aggregation=end_of_period&representation_mode=percent_change&format=csv&limit=1000&ids=178.1_NL_GENERAL_0_0_13",
+    "sanluis.csv": "https://apis.datos.gob.ar/series/api/series/?collapse=year&collapse_aggregation=end_of_period&representation_mode=percent_change&format=csv&limit=1000&ids=197.1_NIVEL_GENERAL_2014_0_13",
+    "fmi_fin_de_periodo.json": "https://www.imf.org/external/datamapper/api/v1/PCPIEPCH"
+  }
+}

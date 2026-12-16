@@ -33,6 +33,7 @@ Los estados de abajo son los del 15 de diciembre de 2026. **Cada vez, volver a s
 |---|---|---|
 | El título es una pregunta sobre el país, sin cifras ni años | Regla | La primera frase del guion y el título del video |
 | Una sola pregunta, un hilo sin cortes, cierre con "Entonces" | Regla | Ninguna otra pregunta en el medio, salvo la de los comentarios al final |
+| Variedad de palabras | Regla (16/12/2026) | `node scripts/variedad.mjs <tema>` desde `video/`: cada familia de palabras como mucho 2 veces, la del tema 3, ninguna en dos frases seguidas. Para cada problema, proponer primero sacar la palabra y después una palabra común, nunca un sinónimo técnico ("alumbramientos", "período") ni una que cambie lo que mide la cifra |
 | Tono neutro | Regla | Sin "te importa" dicho en voz alta, sin dramatismo, sin causas: "Estos datos muestran..., no sus causas" |
 | Redacción | Regla | Sin punto y coma. "y" pasa a "e" delante del sonido de la i. Nada de suicidio |
 | Ninguna cifra a mano | Regla | Cada cifra del `.md` tiene que salir de `video/src/datos/` por el programa. Una cifra que está en el `.md` y no en el programa es un error |

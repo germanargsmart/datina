@@ -1,0 +1,105 @@
+{
+  "titulo": "En 50 años, casi toda Sudamérica creció más que la Argentina",
+  "bajada": "Crecimiento del PBI por persona, 1972 a 2022",
+  "cierre": {
+    "antes": "Chile y Uruguay estaban atrás y hoy nos pasan.",
+    "pregunta": "¿Qué hicieron distinto?",
+    "leemos": "Te leemos en los comentarios"
+  },
+  "temaVariedad": [
+    "creci"
+  ],
+  "frases": [
+    {
+      "parte": "gancho",
+      "id": "economia",
+      "texto": "Hablemos de economía.",
+      "pausa": 300,
+      "ve": "Portada: \"Crecimiento económico\" arriba del titular gigante, con la bandera en collage"
+    },
+    {
+      "parte": "gancho",
+      "id": "toda",
+      "texto": "En medio siglo, el PBI por persona de casi toda Sudamérica",
+      "pausa": 0,
+      "ve": "La misma portada, con \"PBI por persona\" debajo del titular",
+      "enfasis": "PBI"
+    },
+    {
+      "parte": "gancho",
+      "id": "mas",
+      "texto": "creció más que el de la Argentina.",
+      "pausa": 350,
+      "ve": "La portada, hasta que entran las barras"
+    },
+    {
+      "parte": "barras",
+      "id": "paraguay",
+      "texto": "Paraguay sumó 190% a lo que produce cada habitante.",
+      "pausa": 250,
+      "ve": "Las diez barras. La cámara sube a Paraguay (+190%)",
+      "enfasis": "190%"
+    },
+    {
+      "parte": "barras",
+      "id": "siguen",
+      "texto": "Colombia, Brasil, Chile y Uruguay, arriba de 160%.",
+      "pausa": 350,
+      "ve": "Baja por Colombia (+171%), Brasil (+167%), Chile (+167%), Uruguay (+164%). Chile y Uruguay, en amarillo",
+      "enfasis": "160%."
+    },
+    {
+      "parte": "barras",
+      "id": "argentina",
+      "texto": "La Argentina, 50%.",
+      "pausa": 300,
+      "ve": "Baja hasta la Argentina, en azul: +50%",
+      "enfasis": "50%."
+    },
+    {
+      "parte": "barras",
+      "id": "venezuela",
+      "texto": "Debajo, solo Venezuela.",
+      "pausa": 900,
+      "ve": "Debajo, solo Venezuela (−65%). La cámara se aleja y se ven las diez",
+      "enfasis": "Venezuela."
+    },
+    {
+      "parte": "cruce",
+      "id": "atras",
+      "texto": "Chile y Uruguay arrancaron atrás en 1972.",
+      "pausa": 300,
+      "ve": "Las tres líneas en dólares de 2011, con su escala. En 1972: Argentina 12.170, Chile 8.520, Uruguay 7.643",
+      "enfasis": "atrás"
+    },
+    {
+      "parte": "cruce",
+      "id": "superan",
+      "texto": "Hoy nos superan.",
+      "pausa": 1750,
+      "ve": "La cámara se acerca a donde nos pasan para no volver atrás (Chile en 2012, Uruguay en 2016). En 2022: Chile 22.741, Uruguay 20.182, Argentina 18.292",
+      "enfasis": "superan."
+    },
+    {
+      "parte": "cierre",
+      "id": "pregunta",
+      "texto": "¿Qué hicieron distinto?",
+      "pausa": 300,
+      "ve": "La pregunta para los comentarios, grande, debajo de \"Chile y Uruguay estaban atrás y hoy nos pasan.\" (no se lee)"
+    },
+    {
+      "parte": "cierre",
+      "id": "leemos",
+      "texto": "Te leemos en los comentarios.",
+      "pausa": 300,
+      "ve": "\"Te leemos en los comentarios\" debajo de la pregunta, con el Himno que entra"
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Más datos, en Datina.",
+      "pausa": 0,
+      "ve": "El cierre del sol y Datina, con el Himno"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "titulo": "3 de cada 4 años, la Argentina quedó atrás de sí misma",
+  "bajada": "PBI por persona, 1972 a 2022",
+  "cierre": {
+    "antes": "Hoy cada argentino produce casi lo mismo que hace 18 años.",
+    "pregunta": "¿Por qué creés que no salimos del estancamiento?",
+    "leemos": "Te leemos en los comentarios"
+  },
+  "temaVariedad": [
+    "produ"
+  ],
+  "frases": [
+    {
+      "parte": "gancho",
+      "id": "hoy",
+      "texto": "Hoy cada argentino produce casi lo mismo que hace dieciocho años.",
+      "pausa": 250,
+      "ve": "Portada: el titular gigante con la bandera en collage"
+    },
+    {
+      "parte": "gancho",
+      "id": "patron",
+      "texto": "Y no es una excepción: es un patrón.",
+      "pausa": 400,
+      "ve": "Sigue la portada",
+      "enfasis": "patrón."
+    },
+    {
+      "parte": "foto",
+      "id": "pico",
+      "texto": "En 2025 producimos 9,7% menos por habitante que en 2011.",
+      "pausa": 300,
+      "ve": "La línea del FMI de 2000 a 2025, con su escala (índice, 1983 = 100). Se marcan 2011 y 2025: −9,7%",
+      "enfasis": "9,7%"
+    },
+    {
+      "parte": "foto",
+      "id": "parecido",
+      "texto": "Y casi lo mismo que en 2007.",
+      "pausa": 1100,
+      "ve": "Una línea punteada desde 2025 hasta 2007 (−1,5%). Después el gráfico se abre hasta 1980",
+      "enfasis": "2007."
+    },
+    {
+      "parte": "siglo",
+      "id": "tres",
+      "texto": "En medio siglo, tres de cada cuatro años quedamos debajo de algún récord anterior.",
+      "pausa": 350,
+      "ve": "Corte: la serie larga de Maddison (1972 a 2022), en dólares de 2011. \"3 DE CADA 4 AÑOS\" enorme y los 38 de 50 años debajo de un máximo anterior, en amarillo. La cámara se acerca a un tramo y se aleja",
+      "enfasis": "cuatro"
+    },
+    {
+      "parte": "siglo",
+      "id": "serrucho",
+      "texto": "Crecemos, caemos y volvemos a empezar.",
+      "pausa": 900,
+      "ve": "El gráfico despejado y un punto que recorre la línea: sube, cae, vuelve a subir",
+      "enfasis": "empezar."
+    },
+    {
+      "parte": "cierre",
+      "id": "pregunta",
+      "texto": "¿Por qué creés que no salimos del estancamiento?",
+      "pausa": 300,
+      "ve": "La pregunta para los comentarios, grande, debajo de \"Hoy cada argentino produce casi lo mismo que hace 18 años.\" (no se lee)"
+    },
+    {
+      "parte": "cierre",
+      "id": "leemos",
+      "texto": "Te leemos en los comentarios.",
+      "pausa": 300,
+      "ve": "\"Te leemos en los comentarios\" debajo de la pregunta, con el Himno que entra"
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Más datos, en Datina.",
+      "pausa": 0,
+      "ve": "El cierre del sol y Datina, con el Himno"
+    }
+  ]
+}

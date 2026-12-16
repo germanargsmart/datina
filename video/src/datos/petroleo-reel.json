@@ -1,0 +1,267 @@
+{
+  "anio": 2025,
+  "fuente": "INDEC, exportaciones por producto y país de destino",
+  "parcial": {
+    "anio": 2026,
+    "meses": 10,
+    "hasta": "octubre",
+    "musd": 7834
+  },
+  "neuquen": {
+    "anio": 2025,
+    "musd": 6148.7,
+    "pct": 55.5,
+    "fuente": "INDEC, Origen Provincial de las Exportaciones"
+  },
+  "produccion": {
+    "fuente": "Secretaría de Energía",
+    "unidad": "miles de barriles por día",
+    "piso": 2017,
+    "pct": 64.6,
+    "serie": [
+      {
+        "anio": 2006,
+        "kbd": 643
+      },
+      {
+        "anio": 2007,
+        "kbd": 632.4
+      },
+      {
+        "anio": 2008,
+        "kbd": 617
+      },
+      {
+        "anio": 2009,
+        "kbd": 609.7
+      },
+      {
+        "anio": 2010,
+        "kbd": 596
+      },
+      {
+        "anio": 2011,
+        "kbd": 560.7
+      },
+      {
+        "anio": 2012,
+        "kbd": 556.4
+      },
+      {
+        "anio": 2013,
+        "kbd": 547.2
+      },
+      {
+        "anio": 2014,
+        "kbd": 539.5
+      },
+      {
+        "anio": 2015,
+        "kbd": 540.6
+      },
+      {
+        "anio": 2016,
+        "kbd": 518.6
+      },
+      {
+        "anio": 2017,
+        "kbd": 488.2
+      },
+      {
+        "anio": 2018,
+        "kbd": 498.6
+      },
+      {
+        "anio": 2019,
+        "kbd": 519.2
+      },
+      {
+        "anio": 2020,
+        "kbd": 490.6
+      },
+      {
+        "anio": 2021,
+        "kbd": 523.2
+      },
+      {
+        "anio": 2022,
+        "kbd": 592
+      },
+      {
+        "anio": 2023,
+        "kbd": 644.8
+      },
+      {
+        "anio": 2024,
+        "kbd": 709.9
+      },
+      {
+        "anio": 2025,
+        "kbd": 803.4
+      }
+    ]
+  },
+  "balanza": {
+    "fuente": "INDEC",
+    "unidad": "millones de dólares de cada año",
+    "desde": 2011,
+    "hasta": 2023,
+    "serie": [
+      {
+        "anio": 2004,
+        "saldo": 5177.7,
+        "expo": 6181,
+        "impo": 1003.3
+      },
+      {
+        "anio": 2005,
+        "saldo": 5604.7,
+        "expo": 7150.1,
+        "impo": 1545.4
+      },
+      {
+        "anio": 2006,
+        "saldo": 6080.8,
+        "expo": 7813,
+        "impo": 1732.2
+      },
+      {
+        "anio": 2007,
+        "saldo": 4104.3,
+        "expo": 6948.9,
+        "impo": 2844.6
+      },
+      {
+        "anio": 2008,
+        "saldo": 3514.5,
+        "expo": 7847.8,
+        "impo": 4333.3
+      },
+      {
+        "anio": 2009,
+        "saldo": 3830.4,
+        "expo": 6456.6,
+        "impo": 2626.2
+      },
+      {
+        "anio": 2010,
+        "saldo": 1759.9,
+        "expo": 6525.2,
+        "impo": 4765.2
+      },
+      {
+        "anio": 2011,
+        "saldo": -3114.5,
+        "expo": 6681.7,
+        "impo": 9796.2
+      },
+      {
+        "anio": 2012,
+        "saldo": -2150.3,
+        "expo": 6978,
+        "impo": 9128.3
+      },
+      {
+        "anio": 2013,
+        "saldo": -6902.5,
+        "expo": 5561.6,
+        "impo": 12464.1
+      },
+      {
+        "anio": 2014,
+        "saldo": -6477.6,
+        "expo": 4942.6,
+        "impo": 11420.2
+      },
+      {
+        "anio": 2015,
+        "saldo": -4705.9,
+        "expo": 2245.6,
+        "impo": 6951.5
+      },
+      {
+        "anio": 2016,
+        "saldo": -2879.3,
+        "expo": 2034.7,
+        "impo": 4914
+      },
+      {
+        "anio": 2017,
+        "saldo": -3245,
+        "expo": 2477,
+        "impo": 5722
+      },
+      {
+        "anio": 2018,
+        "saldo": -2355,
+        "expo": 4200,
+        "impo": 6555
+      },
+      {
+        "anio": 2019,
+        "saldo": -26,
+        "expo": 4421,
+        "impo": 4447
+      },
+      {
+        "anio": 2020,
+        "saldo": 953,
+        "expo": 3593,
+        "impo": 2640
+      },
+      {
+        "anio": 2021,
+        "saldo": -558,
+        "expo": 5284,
+        "impo": 5842
+      },
+      {
+        "anio": 2022,
+        "saldo": -4359,
+        "expo": 8509,
+        "impo": 12868
+      },
+      {
+        "anio": 2023,
+        "saldo": -13.4,
+        "expo": 7910.7,
+        "impo": 7924
+      },
+      {
+        "anio": 2024,
+        "saldo": 5730,
+        "expo": 9717.1,
+        "impo": 3987.1
+      },
+      {
+        "anio": 2025,
+        "saldo": 7829.1,
+        "expo": 11100.2,
+        "impo": 3271.1
+      }
+    ],
+    "salvo": [
+      2020
+    ]
+  },
+  "primero": {
+    "codigo": "US",
+    "salida": "Bahía Blanca",
+    "firmeza": "prensa",
+    "modo": "mar",
+    "destino": "Houston",
+    "musd": 3488.1853
+  },
+  "segundo": {
+    "codigo": "CL",
+    "salida": "Bahía Blanca",
+    "firmeza": "prensa",
+    "modo": "tierra",
+    "destino": "Cristo Redentor",
+    "musd": 1927.3858,
+    "paso": [
+      -70.07,
+      -32.82
+    ]
+  }
+}

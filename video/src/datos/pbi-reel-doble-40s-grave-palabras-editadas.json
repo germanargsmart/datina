@@ -1,0 +1,351 @@
+{
+  "duracionMs": 21079,
+  "tramos": [
+    [
+      0,
+      21079
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Cuánto",
+      "inicioMs": 40,
+      "finMs": 250
+    },
+    {
+      "texto": "tarda",
+      "inicioMs": 286,
+      "finMs": 571
+    },
+    {
+      "texto": "la",
+      "inicioMs": 607,
+      "finMs": 643
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 857,
+      "finMs": 1071
+    },
+    {
+      "texto": "en",
+      "inicioMs": 1107,
+      "finMs": 1143
+    },
+    {
+      "texto": "duplicar",
+      "inicioMs": 1214,
+      "finMs": 1571
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 1607,
+      "finMs": 1643
+    },
+    {
+      "texto": "que",
+      "inicioMs": 1714,
+      "finMs": 1786
+    },
+    {
+      "texto": "produce?",
+      "inicioMs": 2000,
+      "finMs": 2286
+    },
+    {
+      "texto": "A",
+      "inicioMs": 2600,
+      "finMs": 2643
+    },
+    {
+      "texto": "este",
+      "inicioMs": 2750,
+      "finMs": 2857
+    },
+    {
+      "texto": "ritmo,",
+      "inicioMs": 2964,
+      "finMs": 3429
+    },
+    {
+      "texto": "hasta",
+      "inicioMs": 3480,
+      "finMs": 3643
+    },
+    {
+      "texto": "2107.",
+      "inicioMs": 3714,
+      "finMs": 5143
+    },
+    {
+      "texto": "En",
+      "inicioMs": 5179,
+      "finMs": 5214
+    },
+    {
+      "texto": "medio",
+      "inicioMs": 5286,
+      "finMs": 5500
+    },
+    {
+      "texto": "siglo,",
+      "inicioMs": 5607,
+      "finMs": 6000
+    },
+    {
+      "texto": "el",
+      "inicioMs": 6036,
+      "finMs": 6071
+    },
+    {
+      "texto": "PBI",
+      "inicioMs": 6143,
+      "finMs": 6429
+    },
+    {
+      "texto": "por",
+      "inicioMs": 6500,
+      "finMs": 6571
+    },
+    {
+      "texto": "persona",
+      "inicioMs": 6643,
+      "finMs": 6929
+    },
+    {
+      "texto": "creció",
+      "inicioMs": 7000,
+      "finMs": 7286
+    },
+    {
+      "texto": "0,8%",
+      "inicioMs": 7429,
+      "finMs": 8429
+    },
+    {
+      "texto": "por",
+      "inicioMs": 8500,
+      "finMs": 8571
+    },
+    {
+      "texto": "año.",
+      "inicioMs": 8643,
+      "finMs": 9143
+    },
+    {
+      "texto": "Así,",
+      "inicioMs": 9250,
+      "finMs": 9571
+    },
+    {
+      "texto": "llegar",
+      "inicioMs": 9643,
+      "finMs": 9857
+    },
+    {
+      "texto": "al",
+      "inicioMs": 9929,
+      "finMs": 10000
+    },
+    {
+      "texto": "doble",
+      "inicioMs": 10071,
+      "finMs": 10286
+    },
+    {
+      "texto": "del",
+      "inicioMs": 10357,
+      "finMs": 10429
+    },
+    {
+      "texto": "nivel",
+      "inicioMs": 10536,
+      "finMs": 10643
+    },
+    {
+      "texto": "de",
+      "inicioMs": 10714,
+      "finMs": 10750
+    },
+    {
+      "texto": "2022",
+      "inicioMs": 10786,
+      "finMs": 11357
+    },
+    {
+      "texto": "lleva",
+      "inicioMs": 11571,
+      "finMs": 11857
+    },
+    {
+      "texto": "85",
+      "inicioMs": 11964,
+      "finMs": 12714
+    },
+    {
+      "texto": "años.",
+      "inicioMs": 12857,
+      "finMs": 13429
+    },
+    {
+      "texto": "Al",
+      "inicioMs": 13500,
+      "finMs": 13571
+    },
+    {
+      "texto": "paso",
+      "inicioMs": 13607,
+      "finMs": 13786
+    },
+    {
+      "texto": "de",
+      "inicioMs": 13821,
+      "finMs": 13857
+    },
+    {
+      "texto": "Chile",
+      "inicioMs": 13929,
+      "finMs": 14143
+    },
+    {
+      "texto": "o",
+      "inicioMs": 14179,
+      "finMs": 14214
+    },
+    {
+      "texto": "de",
+      "inicioMs": 14250,
+      "finMs": 14286
+    },
+    {
+      "texto": "Uruguay,",
+      "inicioMs": 14357,
+      "finMs": 14929
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 15000,
+      "finMs": 15107
+    },
+    {
+      "texto": "de",
+      "inicioMs": 15143,
+      "finMs": 15179
+    },
+    {
+      "texto": "la",
+      "inicioMs": 15214,
+      "finMs": 15250
+    },
+    {
+      "texto": "mitad.",
+      "inicioMs": 15286,
+      "finMs": 15857
+    },
+    {
+      "texto": "¿Qué",
+      "inicioMs": 15920,
+      "finMs": 15929
+    },
+    {
+      "texto": "tiene",
+      "inicioMs": 16000,
+      "finMs": 16143
+    },
+    {
+      "texto": "que",
+      "inicioMs": 16214,
+      "finMs": 16286
+    },
+    {
+      "texto": "cambiar",
+      "inicioMs": 16357,
+      "finMs": 16714
+    },
+    {
+      "texto": "para",
+      "inicioMs": 16786,
+      "finMs": 16857
+    },
+    {
+      "texto": "que",
+      "inicioMs": 16893,
+      "finMs": 16929
+    },
+    {
+      "texto": "no",
+      "inicioMs": 17000,
+      "finMs": 17036
+    },
+    {
+      "texto": "nos",
+      "inicioMs": 17071,
+      "finMs": 17143
+    },
+    {
+      "texto": "lleve",
+      "inicioMs": 17214,
+      "finMs": 17357
+    },
+    {
+      "texto": "una",
+      "inicioMs": 17429,
+      "finMs": 17500
+    },
+    {
+      "texto": "vida",
+      "inicioMs": 17571,
+      "finMs": 17643
+    },
+    {
+      "texto": "entera?",
+      "inicioMs": 17714,
+      "finMs": 18357
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 18420,
+      "finMs": 18429
+    },
+    {
+      "texto": "leemos",
+      "inicioMs": 18500,
+      "finMs": 18786
+    },
+    {
+      "texto": "en",
+      "inicioMs": 18821,
+      "finMs": 18857
+    },
+    {
+      "texto": "los",
+      "inicioMs": 18893,
+      "finMs": 18929
+    },
+    {
+      "texto": "comentarios.",
+      "inicioMs": 19000,
+      "finMs": 19714
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 19750,
+      "finMs": 19857
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 20036,
+      "finMs": 20429
+    },
+    {
+      "texto": "en",
+      "inicioMs": 20464,
+      "finMs": 20500
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 20571,
+      "finMs": 21079
+    }
+  ]
+}

@@ -23,15 +23,20 @@ const video = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Las voces de ElevenLabs que se usan (la elegida por el autor el 11 de diciembre de 2026: Claudio Antoci)
 const VOCES = {
   claudio: { id: "hVXoK5zuQfMOQB7NrIFY", nombre: "Claudio Antoci" },
+  // voz diseñada en ElevenLabs que eligió el autor el 17 de diciembre de 2026 (vista previa s9GtCYvVNi3u3UZ3vYVh, guardada en su biblioteca)
+  grave: { id: "s9GtCYvVNi3u3UZ3vYVh", nombre: "Datina - voz grave" },
 };
 const MODELO = "eleven_v4"; // el más natural en español. No tiene ajuste de velocidad: las pausas se acortan después
 // Palabra escrita (sin signos alrededor) -> cómo se le manda a la voz. Las cifras se mandan en palabras (cifra()):
 // con dígitos, los tiempos por carácter de ElevenLabs le dan a "2014" 0,16 s y el "dos mil catorce" queda dentro
 // de la palabra siguiente (prueba del 11 de diciembre de 2026).
-const DECIR = { OCDE: "o ce de e", ANSES: "Anses", CABA: "Caba" };
+const DECIR = { OCDE: "o ce de e", ANSES: "Anses", CABA: "Caba", INDEC: "Indec", FMI: "Fondo Monetario", PBI: "pe be i" };
 // "41 habitantes" se lee "cuarenta y un habitantes" (14/12/2026, pensiones): "uno" pierde la o delante de estas palabras.
 // Solo estas: "puesto 21 del mundo" sigue siendo "veintiuno".
 const APOCOPE = /^(habitantes|años|países|millones)\b/;
+// "51 víctimas" se lee "cincuenta y una víctimas" (21/12/2026, homicidios). Solo cambia "uno": "200 víctimas" todavía no
+// dice "doscientas". Sin \b, que en JavaScript no reconoce las letras con tilde
+const FEMENINO = /^víctimas/;
 
 // 2014 -> "dos mil catorce", 46,8% -> "cuarenta y seis coma ocho por ciento" (hasta 999.999)
 const UNIDADES = [
@@ -136,6 +141,9 @@ const ESTABILIDAD = opcion("--estabilidad", 0.5);
 // eleven_v4 no tiene ajuste de velocidad y lee con pausas cortas (editar-voz.mjs casi no tiene qué acortar):
 // el audio se acelera con ffmpeg (atempo, sin cambiar el tono) y los tiempos se dividen por lo mismo.
 const VELOCIDAD = opcion("--velocidad", 1);
+// --enfasis: la palabra `enfasis` de cada frase (la escribe el programa del guion) se manda en mayúsculas. La palabra
+// escrita no cambia: cue() la sigue buscando igual. En la muestra del 16/12/2026 no cambió la lectura: queda como opción
+const ENFASIS = args.includes("--enfasis");
 // --reusar: rearma el WAV y las palabras con el audio y los tiempos ya bajados, sin pedir otra voz ni gastar créditos
 const REUSAR = args.includes("--reusar");
 
@@ -164,6 +172,20 @@ const { frases } = JSON.parse(
   readFileSync(join(video, "src", "datos", `${tema}-voz.json`), "utf8"),
 );
 const escritas = frases.flatMap((f) => f.texto.trim().split(/\s+/));
+// Qué palabra escrita va con énfasis: la primera de su frase que coincide
+const conEnfasis = new Set();
+if (ENFASIS) {
+  let base = 0;
+  for (const f of frases) {
+    const ws = f.texto.trim().split(/\s+/);
+    if (f.enfasis) {
+      const j = ws.findIndex((w) => w.replace(/[^\p{L}\p{N},%]/gu, "") === f.enfasis);
+      if (j < 0) throw new Error(`"${f.enfasis}" no está en la frase "${f.id}"`);
+      conEnfasis.add(base + j);
+    }
+    base += ws.length;
+  }
+}
 let enviado = "";
 const rangos = escritas.map((palabra, i) => {
   const m = palabra.match(/^([¿¡"(]*)(.*?)([.,;:?!")]*)$/);
@@ -171,7 +193,10 @@ const rangos = escritas.map((palabra, i) => {
   let decir = DECIR[nucleo] ?? cifra(nucleo);
   if (decir && /\d$/.test(nucleo) && !despues && APOCOPE.test(escritas[i + 1] ?? ""))
     decir = decir.replace(/veintiuno$/, "veintiún").replace(/uno$/, "un");
-  const dicha = decir !== null ? `${antes}${decir}${despues}` : palabra;
+  if (decir && /\d$/.test(nucleo) && !despues && FEMENINO.test(escritas[i + 1] ?? ""))
+    decir = decir.replace(/uno$/, "una");
+  let dicha = decir !== null ? `${antes}${decir}${despues}` : palabra;
+  if (conEnfasis.has(i)) dicha = dicha.toLocaleUpperCase("es");
   if (i > 0) enviado += " ";
   const desde = enviado.length;
   enviado += dicha;

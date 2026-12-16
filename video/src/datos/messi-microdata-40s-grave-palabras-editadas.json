@@ -1,0 +1,941 @@
+{
+  "duracionMs": 59009,
+  "tramos": [
+    [
+      0,
+      59009
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Qué",
+      "inicioMs": 20,
+      "finMs": 107
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 143,
+      "finMs": 214
+    },
+    {
+      "texto": "hace",
+      "inicioMs": 250,
+      "finMs": 429
+    },
+    {
+      "texto": "a",
+      "inicioMs": 453,
+      "finMs": 476
+    },
+    {
+      "texto": "Messi",
+      "inicioMs": 500,
+      "finMs": 750
+    },
+    {
+      "texto": "el",
+      "inicioMs": 786,
+      "finMs": 857
+    },
+    {
+      "texto": "mejor",
+      "inicioMs": 929,
+      "finMs": 1143
+    },
+    {
+      "texto": "futbolista",
+      "inicioMs": 1150,
+      "finMs": 1574
+    },
+    {
+      "texto": "de",
+      "inicioMs": 1603,
+      "finMs": 1638
+    },
+    {
+      "texto": "la",
+      "inicioMs": 1674,
+      "finMs": 1710
+    },
+    {
+      "texto": "historia?",
+      "inicioMs": 1853,
+      "finMs": 2495
+    },
+    {
+      "texto": "Empecemos",
+      "inicioMs": 2567,
+      "finMs": 2924
+    },
+    {
+      "texto": "por",
+      "inicioMs": 2960,
+      "finMs": 2995
+    },
+    {
+      "texto": "los",
+      "inicioMs": 3067,
+      "finMs": 3138
+    },
+    {
+      "texto": "títulos:",
+      "inicioMs": 3186,
+      "finMs": 3781
+    },
+    {
+      "texto": "son",
+      "inicioMs": 3888,
+      "finMs": 3995
+    },
+    {
+      "texto": "48,",
+      "inicioMs": 4031,
+      "finMs": 4995
+    },
+    {
+      "texto": "ningún",
+      "inicioMs": 5138,
+      "finMs": 5353
+    },
+    {
+      "texto": "futbolista",
+      "inicioMs": 5388,
+      "finMs": 5781
+    },
+    {
+      "texto": "juntó",
+      "inicioMs": 5853,
+      "finMs": 6067
+    },
+    {
+      "texto": "tantos.",
+      "inicioMs": 6138,
+      "finMs": 6781
+    },
+    {
+      "texto": "En",
+      "inicioMs": 6820,
+      "finMs": 6853
+    },
+    {
+      "texto": "los",
+      "inicioMs": 6888,
+      "finMs": 6924
+    },
+    {
+      "texto": "Mundiales",
+      "inicioMs": 6995,
+      "finMs": 7424
+    },
+    {
+      "texto": "ganó",
+      "inicioMs": 7495,
+      "finMs": 7638
+    },
+    {
+      "texto": "23",
+      "inicioMs": 7674,
+      "finMs": 8103
+    },
+    {
+      "texto": "partidos,",
+      "inicioMs": 8138,
+      "finMs": 8853
+    },
+    {
+      "texto": "récord.",
+      "inicioMs": 8924,
+      "finMs": 9495
+    },
+    {
+      "texto": "Klose",
+      "inicioMs": 9614,
+      "finMs": 9853
+    },
+    {
+      "texto": "llegó",
+      "inicioMs": 9924,
+      "finMs": 10091
+    },
+    {
+      "texto": "a",
+      "inicioMs": 10114,
+      "finMs": 10138
+    },
+    {
+      "texto": "17.",
+      "inicioMs": 10210,
+      "finMs": 11067
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 11091,
+      "finMs": 11114
+    },
+    {
+      "texto": "suma",
+      "inicioMs": 11138,
+      "finMs": 11353
+    },
+    {
+      "texto": "8",
+      "inicioMs": 11495,
+      "finMs": 11710
+    },
+    {
+      "texto": "Balones",
+      "inicioMs": 11781,
+      "finMs": 12067
+    },
+    {
+      "texto": "de",
+      "inicioMs": 12103,
+      "finMs": 12138
+    },
+    {
+      "texto": "Oro:",
+      "inicioMs": 12210,
+      "finMs": 12567
+    },
+    {
+      "texto": "el",
+      "inicioMs": 12603,
+      "finMs": 12638
+    },
+    {
+      "texto": "que",
+      "inicioMs": 12674,
+      "finMs": 12710
+    },
+    {
+      "texto": "sigue",
+      "inicioMs": 12781,
+      "finMs": 13067
+    },
+    {
+      "texto": "es",
+      "inicioMs": 13103,
+      "finMs": 13138
+    },
+    {
+      "texto": "Cristiano",
+      "inicioMs": 13210,
+      "finMs": 13567
+    },
+    {
+      "texto": "Ronaldo,",
+      "inicioMs": 13638,
+      "finMs": 14031
+    },
+    {
+      "texto": "con",
+      "inicioMs": 14067,
+      "finMs": 14210
+    },
+    {
+      "texto": "5.",
+      "inicioMs": 14317,
+      "finMs": 14853
+    },
+    {
+      "texto": "En",
+      "inicioMs": 14900,
+      "finMs": 14924
+    },
+    {
+      "texto": "la",
+      "inicioMs": 14995,
+      "finMs": 15031
+    },
+    {
+      "texto": "cancha",
+      "inicioMs": 15067,
+      "finMs": 15424
+    },
+    {
+      "texto": "hace",
+      "inicioMs": 15495,
+      "finMs": 15638
+    },
+    {
+      "texto": "de",
+      "inicioMs": 15710,
+      "finMs": 15781
+    },
+    {
+      "texto": "todo:",
+      "inicioMs": 15853,
+      "finMs": 16281
+    },
+    {
+      "texto": "define,",
+      "inicioMs": 16495,
+      "finMs": 16781
+    },
+    {
+      "texto": "habilita",
+      "inicioMs": 16853,
+      "finMs": 17281
+    },
+    {
+      "texto": "y",
+      "inicioMs": 17424,
+      "finMs": 17460
+    },
+    {
+      "texto": "gambetea.",
+      "inicioMs": 17495,
+      "finMs": 18210
+    },
+    {
+      "texto": "En",
+      "inicioMs": 18281,
+      "finMs": 18353
+    },
+    {
+      "texto": "toda",
+      "inicioMs": 18424,
+      "finMs": 18567
+    },
+    {
+      "texto": "su",
+      "inicioMs": 18603,
+      "finMs": 18638
+    },
+    {
+      "texto": "carrera",
+      "inicioMs": 18710,
+      "finMs": 18995
+    },
+    {
+      "texto": "convirtió",
+      "inicioMs": 19067,
+      "finMs": 19353
+    },
+    {
+      "texto": "937",
+      "inicioMs": 19424,
+      "finMs": 20567
+    },
+    {
+      "texto": "goles:",
+      "inicioMs": 20638,
+      "finMs": 21138
+    },
+    {
+      "texto": "solo",
+      "inicioMs": 21186,
+      "finMs": 21281
+    },
+    {
+      "texto": "Cristiano",
+      "inicioMs": 21353,
+      "finMs": 21781
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 21853,
+      "finMs": 21924
+    },
+    {
+      "texto": "supera.",
+      "inicioMs": 21995,
+      "finMs": 22495
+    },
+    {
+      "texto": "Pero",
+      "inicioMs": 22520,
+      "finMs": 22567
+    },
+    {
+      "texto": "en",
+      "inicioMs": 22603,
+      "finMs": 22638
+    },
+    {
+      "texto": "asistencias",
+      "inicioMs": 22710,
+      "finMs": 23281
+    },
+    {
+      "texto": "es",
+      "inicioMs": 23353,
+      "finMs": 23495
+    },
+    {
+      "texto": "récord:",
+      "inicioMs": 23531,
+      "finMs": 23995
+    },
+    {
+      "texto": "lleva",
+      "inicioMs": 24040,
+      "finMs": 24210
+    },
+    {
+      "texto": "400",
+      "inicioMs": 24281,
+      "finMs": 24924
+    },
+    {
+      "texto": "y",
+      "inicioMs": 24995,
+      "finMs": 25067
+    },
+    {
+      "texto": "pico.",
+      "inicioMs": 25103,
+      "finMs": 25567
+    },
+    {
+      "texto": "Sumando",
+      "inicioMs": 25638,
+      "finMs": 25853
+    },
+    {
+      "texto": "una",
+      "inicioMs": 25924,
+      "finMs": 25995
+    },
+    {
+      "texto": "cosa",
+      "inicioMs": 26103,
+      "finMs": 26210
+    },
+    {
+      "texto": "y",
+      "inicioMs": 26245,
+      "finMs": 26281
+    },
+    {
+      "texto": "la",
+      "inicioMs": 26317,
+      "finMs": 26353
+    },
+    {
+      "texto": "otra,",
+      "inicioMs": 26424,
+      "finMs": 26781
+    },
+    {
+      "texto": "supera",
+      "inicioMs": 26853,
+      "finMs": 27067
+    },
+    {
+      "texto": "los",
+      "inicioMs": 27138,
+      "finMs": 27210
+    },
+    {
+      "texto": "1.300:",
+      "inicioMs": 27281,
+      "finMs": 28353
+    },
+    {
+      "texto": "nadie",
+      "inicioMs": 28424,
+      "finMs": 28710
+    },
+    {
+      "texto": "llegó",
+      "inicioMs": 28781,
+      "finMs": 28948
+    },
+    {
+      "texto": "a",
+      "inicioMs": 28971,
+      "finMs": 28995
+    },
+    {
+      "texto": "tanto.",
+      "inicioMs": 29067,
+      "finMs": 29638
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 29662,
+      "finMs": 29686
+    },
+    {
+      "texto": "en",
+      "inicioMs": 29710,
+      "finMs": 29745
+    },
+    {
+      "texto": "2012",
+      "inicioMs": 29781,
+      "finMs": 30424
+    },
+    {
+      "texto": "la",
+      "inicioMs": 30460,
+      "finMs": 30495
+    },
+    {
+      "texto": "metió",
+      "inicioMs": 30567,
+      "finMs": 30781
+    },
+    {
+      "texto": "91",
+      "inicioMs": 30853,
+      "finMs": 31424
+    },
+    {
+      "texto": "veces:",
+      "inicioMs": 31495,
+      "finMs": 32031
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 32067,
+      "finMs": 32210
+    },
+    {
+      "texto": "máximo",
+      "inicioMs": 32281,
+      "finMs": 32567
+    },
+    {
+      "texto": "en",
+      "inicioMs": 32638,
+      "finMs": 32674
+    },
+    {
+      "texto": "un",
+      "inicioMs": 32710,
+      "finMs": 32781
+    },
+    {
+      "texto": "año.",
+      "inicioMs": 32853,
+      "finMs": 33353
+    },
+    {
+      "texto": "Ahora,",
+      "inicioMs": 33424,
+      "finMs": 33745
+    },
+    {
+      "texto": "los",
+      "inicioMs": 33781,
+      "finMs": 33853
+    },
+    {
+      "texto": "Mundiales:",
+      "inicioMs": 33924,
+      "finMs": 34638
+    },
+    {
+      "texto": "desde",
+      "inicioMs": 34710,
+      "finMs": 34781
+    },
+    {
+      "texto": "1966",
+      "inicioMs": 34853,
+      "finMs": 36067
+    },
+    {
+      "texto": "se",
+      "inicioMs": 36138,
+      "finMs": 36174
+    },
+    {
+      "texto": "anota",
+      "inicioMs": 36210,
+      "finMs": 36495
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 36567,
+      "finMs": 36781
+    },
+    {
+      "texto": "jugada.",
+      "inicioMs": 36924,
+      "finMs": 37388
+    },
+    {
+      "texto": "En",
+      "inicioMs": 37424,
+      "finMs": 37495
+    },
+    {
+      "texto": "goles",
+      "inicioMs": 37567,
+      "finMs": 37900
+    },
+    {
+      "texto": "hizo",
+      "inicioMs": 37948,
+      "finMs": 38067
+    },
+    {
+      "texto": "21:",
+      "inicioMs": 38138,
+      "finMs": 38853
+    },
+    {
+      "texto": "uno",
+      "inicioMs": 38995,
+      "finMs": 39067
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 39138,
+      "finMs": 39245
+    },
+    {
+      "texto": "que",
+      "inicioMs": 39281,
+      "finMs": 39353
+    },
+    {
+      "texto": "Mbappé.",
+      "inicioMs": 39424,
+      "finMs": 39888
+    },
+    {
+      "texto": "En",
+      "inicioMs": 39924,
+      "finMs": 39995
+    },
+    {
+      "texto": "asistencias",
+      "inicioMs": 40067,
+      "finMs": 40638
+    },
+    {
+      "texto": "está",
+      "inicioMs": 40710,
+      "finMs": 40853
+    },
+    {
+      "texto": "arriba",
+      "inicioMs": 40924,
+      "finMs": 41103
+    },
+    {
+      "texto": "de",
+      "inicioMs": 41138,
+      "finMs": 41281
+    },
+    {
+      "texto": "todos:",
+      "inicioMs": 41567,
+      "finMs": 41853
+    },
+    {
+      "texto": "dio",
+      "inicioMs": 41924,
+      "finMs": 41995
+    },
+    {
+      "texto": "12.",
+      "inicioMs": 42210,
+      "finMs": 42603
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 42638,
+      "finMs": 42674
+    },
+    {
+      "texto": "en",
+      "inicioMs": 42710,
+      "finMs": 42757
+    },
+    {
+      "texto": "gambetas",
+      "inicioMs": 42805,
+      "finMs": 43281
+    },
+    {
+      "texto": "dejó",
+      "inicioMs": 43353,
+      "finMs": 43495
+    },
+    {
+      "texto": "atrás",
+      "inicioMs": 43567,
+      "finMs": 43674
+    },
+    {
+      "texto": "a",
+      "inicioMs": 43710,
+      "finMs": 43781
+    },
+    {
+      "texto": "Maradona,",
+      "inicioMs": 43853,
+      "finMs": 44234
+    },
+    {
+      "texto": "que",
+      "inicioMs": 44281,
+      "finMs": 44317
+    },
+    {
+      "texto": "tenía",
+      "inicioMs": 44353,
+      "finMs": 44567
+    },
+    {
+      "texto": "105.",
+      "inicioMs": 44638,
+      "finMs": 45567
+    },
+    {
+      "texto": "En",
+      "inicioMs": 45638,
+      "finMs": 45674
+    },
+    {
+      "texto": "Qatar,",
+      "inicioMs": 45710,
+      "finMs": 46103
+    },
+    {
+      "texto": "más",
+      "inicioMs": 46138,
+      "finMs": 46245
+    },
+    {
+      "texto": "de",
+      "inicioMs": 46281,
+      "finMs": 46353
+    },
+    {
+      "texto": "la",
+      "inicioMs": 46388,
+      "finMs": 46424
+    },
+    {
+      "texto": "mitad",
+      "inicioMs": 46567,
+      "finMs": 46745
+    },
+    {
+      "texto": "de",
+      "inicioMs": 46781,
+      "finMs": 46817
+    },
+    {
+      "texto": "los",
+      "inicioMs": 46853,
+      "finMs": 46924
+    },
+    {
+      "texto": "remates",
+      "inicioMs": 46995,
+      "finMs": 47353
+    },
+    {
+      "texto": "argentinos",
+      "inicioMs": 47495,
+      "finMs": 47710
+    },
+    {
+      "texto": "pasó",
+      "inicioMs": 47853,
+      "finMs": 47924
+    },
+    {
+      "texto": "por",
+      "inicioMs": 48067,
+      "finMs": 48138
+    },
+    {
+      "texto": "él.",
+      "inicioMs": 48420,
+      "finMs": 48495
+    },
+    {
+      "texto": "Los",
+      "inicioMs": 48567,
+      "finMs": 48638
+    },
+    {
+      "texto": "hizo",
+      "inicioMs": 48710,
+      "finMs": 48853
+    },
+    {
+      "texto": "él",
+      "inicioMs": 48924,
+      "finMs": 49067
+    },
+    {
+      "texto": "o",
+      "inicioMs": 49138,
+      "finMs": 49210
+    },
+    {
+      "texto": "dio",
+      "inicioMs": 49281,
+      "finMs": 49317
+    },
+    {
+      "texto": "el",
+      "inicioMs": 49353,
+      "finMs": 49388
+    },
+    {
+      "texto": "último",
+      "inicioMs": 49424,
+      "finMs": 49674
+    },
+    {
+      "texto": "pase.",
+      "inicioMs": 49710,
+      "finMs": 50245
+    },
+    {
+      "texto": "Entonces:",
+      "inicioMs": 50353,
+      "finMs": 50924
+    },
+    {
+      "texto": "segundo,",
+      "inicioMs": 50995,
+      "finMs": 51531
+    },
+    {
+      "texto": "primero",
+      "inicioMs": 51638,
+      "finMs": 51995
+    },
+    {
+      "texto": "y",
+      "inicioMs": 52067,
+      "finMs": 52138
+    },
+    {
+      "texto": "primero.",
+      "inicioMs": 52353,
+      "finMs": 52745
+    },
+    {
+      "texto": "En",
+      "inicioMs": 52781,
+      "finMs": 52853
+    },
+    {
+      "texto": "los",
+      "inicioMs": 52888,
+      "finMs": 52924
+    },
+    {
+      "texto": "Mundiales,",
+      "inicioMs": 52995,
+      "finMs": 53638
+    },
+    {
+      "texto": "nadie",
+      "inicioMs": 53710,
+      "finMs": 53853
+    },
+    {
+      "texto": "está",
+      "inicioMs": 53924,
+      "finMs": 54138
+    },
+    {
+      "texto": "tan",
+      "inicioMs": 54210,
+      "finMs": 54281
+    },
+    {
+      "texto": "arriba",
+      "inicioMs": 54353,
+      "finMs": 54567
+    },
+    {
+      "texto": "en",
+      "inicioMs": 54603,
+      "finMs": 54638
+    },
+    {
+      "texto": "las",
+      "inicioMs": 54710,
+      "finMs": 54781
+    },
+    {
+      "texto": "tres",
+      "inicioMs": 54924,
+      "finMs": 54960
+    },
+    {
+      "texto": "a",
+      "inicioMs": 54995,
+      "finMs": 55031
+    },
+    {
+      "texto": "la",
+      "inicioMs": 55067,
+      "finMs": 55138
+    },
+    {
+      "texto": "vez.",
+      "inicioMs": 55600,
+      "finMs": 55614
+    },
+    {
+      "texto": "¿Para",
+      "inicioMs": 55662,
+      "finMs": 55817
+    },
+    {
+      "texto": "vos",
+      "inicioMs": 55924,
+      "finMs": 55995
+    },
+    {
+      "texto": "hay",
+      "inicioMs": 56067,
+      "finMs": 56138
+    },
+    {
+      "texto": "alguien",
+      "inicioMs": 56210,
+      "finMs": 56353
+    },
+    {
+      "texto": "mejor?",
+      "inicioMs": 56424,
+      "finMs": 56888
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 56924,
+      "finMs": 56995
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 57067,
+      "finMs": 57662
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 57686,
+      "finMs": 57781
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 58138,
+      "finMs": 58317
+    },
+    {
+      "texto": "en",
+      "inicioMs": 58353,
+      "finMs": 58424
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 58567,
+      "finMs": 59009
+    }
+  ]
+}

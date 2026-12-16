@@ -1,0 +1,431 @@
+{
+ "borrador": true,
+ "duracionMs": 40721,
+ "palabras": [
+  {
+   "texto": "¿Quién",
+   "inicioMs": 300,
+   "finMs": 578
+  },
+  {
+   "texto": "compra",
+   "inicioMs": 655,
+   "finMs": 989
+  },
+  {
+   "texto": "el",
+   "inicioMs": 1066,
+   "finMs": 1177
+  },
+  {
+   "texto": "petróleo",
+   "inicioMs": 1254,
+   "finMs": 1699
+  },
+  {
+   "texto": "argentino?",
+   "inicioMs": 1776,
+   "finMs": 2276
+  },
+  {
+   "texto": "De",
+   "inicioMs": 4776,
+   "finMs": 4887
+  },
+  {
+   "texto": "2011",
+   "inicioMs": 4964,
+   "finMs": 5520
+  },
+  {
+   "texto": "a",
+   "inicioMs": 5597,
+   "finMs": 5707
+  },
+  {
+   "texto": "2023",
+   "inicioMs": 5784,
+   "finMs": 6674
+  },
+  {
+   "texto": "las",
+   "inicioMs": 6751,
+   "finMs": 6918
+  },
+  {
+   "texto": "importaciones",
+   "inicioMs": 6995,
+   "finMs": 7718
+  },
+  {
+   "texto": "de",
+   "inicioMs": 7795,
+   "finMs": 7906
+  },
+  {
+   "texto": "combustible",
+   "inicioMs": 7983,
+   "finMs": 8595
+  },
+  {
+   "texto": "superaron",
+   "inicioMs": 8672,
+   "finMs": 9172
+  },
+  {
+   "texto": "a",
+   "inicioMs": 9249,
+   "finMs": 9359
+  },
+  {
+   "texto": "las",
+   "inicioMs": 9436,
+   "finMs": 9603
+  },
+  {
+   "texto": "ventas,",
+   "inicioMs": 9680,
+   "finMs": 10014
+  },
+  {
+   "texto": "salvo",
+   "inicioMs": 10164,
+   "finMs": 10442
+  },
+  {
+   "texto": "2020.",
+   "inicioMs": 10519,
+   "finMs": 11186
+  },
+  {
+   "texto": "Desde",
+   "inicioMs": 11486,
+   "finMs": 11764
+  },
+  {
+   "texto": "2017,",
+   "inicioMs": 11841,
+   "finMs": 12731
+  },
+  {
+   "texto": "la",
+   "inicioMs": 12881,
+   "finMs": 12992
+  },
+  {
+   "texto": "producción",
+   "inicioMs": 13069,
+   "finMs": 13625
+  },
+  {
+   "texto": "de",
+   "inicioMs": 13702,
+   "finMs": 13813
+  },
+  {
+   "texto": "petróleo",
+   "inicioMs": 13890,
+   "finMs": 14335
+  },
+  {
+   "texto": "creció",
+   "inicioMs": 14412,
+   "finMs": 14746
+  },
+  {
+   "texto": "65%.",
+   "inicioMs": 14823,
+   "finMs": 16046
+  },
+  {
+   "texto": "En",
+   "inicioMs": 16296,
+   "finMs": 16407
+  },
+  {
+   "texto": "2026,",
+   "inicioMs": 16484,
+   "finMs": 17374
+  },
+  {
+   "texto": "el",
+   "inicioMs": 17524,
+   "finMs": 17635
+  },
+  {
+   "texto": "crudo",
+   "inicioMs": 17712,
+   "finMs": 17990
+  },
+  {
+   "texto": "vendido",
+   "inicioMs": 18067,
+   "finMs": 18456
+  },
+  {
+   "texto": "afuera",
+   "inicioMs": 18533,
+   "finMs": 18867
+  },
+  {
+   "texto": "ya",
+   "inicioMs": 18944,
+   "finMs": 19055
+  },
+  {
+   "texto": "superó",
+   "inicioMs": 19132,
+   "finMs": 19466
+  },
+  {
+   "texto": "a",
+   "inicioMs": 19543,
+   "finMs": 19653
+  },
+  {
+   "texto": "todo",
+   "inicioMs": 19730,
+   "finMs": 19952
+  },
+  {
+   "texto": "2025.",
+   "inicioMs": 20029,
+   "finMs": 20974
+  },
+  {
+   "texto": "Más",
+   "inicioMs": 21374,
+   "finMs": 21541
+  },
+  {
+   "texto": "de",
+   "inicioMs": 21618,
+   "finMs": 21729
+  },
+  {
+   "texto": "la",
+   "inicioMs": 21806,
+   "finMs": 21917
+  },
+  {
+   "texto": "mitad",
+   "inicioMs": 21994,
+   "finMs": 22272
+  },
+  {
+   "texto": "del",
+   "inicioMs": 22349,
+   "finMs": 22516
+  },
+  {
+   "texto": "combustible",
+   "inicioMs": 22593,
+   "finMs": 23205
+  },
+  {
+   "texto": "exportado",
+   "inicioMs": 23282,
+   "finMs": 23782
+  },
+  {
+   "texto": "sale",
+   "inicioMs": 23859,
+   "finMs": 24081
+  },
+  {
+   "texto": "de",
+   "inicioMs": 24158,
+   "finMs": 24269
+  },
+  {
+   "texto": "Neuquén.",
+   "inicioMs": 24346,
+   "finMs": 24735
+  },
+  {
+   "texto": "En",
+   "inicioMs": 25035,
+   "finMs": 25146
+  },
+  {
+   "texto": "2025,",
+   "inicioMs": 25223,
+   "finMs": 26168
+  },
+  {
+   "texto": "el",
+   "inicioMs": 26318,
+   "finMs": 26429
+  },
+  {
+   "texto": "mayor",
+   "inicioMs": 26506,
+   "finMs": 26784
+  },
+  {
+   "texto": "comprador",
+   "inicioMs": 26861,
+   "finMs": 27361
+  },
+  {
+   "texto": "fue",
+   "inicioMs": 27438,
+   "finMs": 27605
+  },
+  {
+   "texto": "Estados",
+   "inicioMs": 27682,
+   "finMs": 28071
+  },
+  {
+   "texto": "Unidos.",
+   "inicioMs": 28148,
+   "finMs": 28482
+  },
+  {
+   "texto": "Casi",
+   "inicioMs": 29632,
+   "finMs": 29854
+  },
+  {
+   "texto": "un",
+   "inicioMs": 29931,
+   "finMs": 30042
+  },
+  {
+   "texto": "tercio",
+   "inicioMs": 30119,
+   "finMs": 30453
+  },
+  {
+   "texto": "fue",
+   "inicioMs": 30530,
+   "finMs": 30697
+  },
+  {
+   "texto": "a",
+   "inicioMs": 30774,
+   "finMs": 30884
+  },
+  {
+   "texto": "Chile,",
+   "inicioMs": 30961,
+   "finMs": 31239
+  },
+  {
+   "texto": "por",
+   "inicioMs": 31389,
+   "finMs": 31556
+  },
+  {
+   "texto": "tierra.",
+   "inicioMs": 31633,
+   "finMs": 31967
+  },
+  {
+   "texto": "Juntos,",
+   "inicioMs": 32317,
+   "finMs": 32651
+  },
+  {
+   "texto": "9",
+   "inicioMs": 32801,
+   "finMs": 33079
+  },
+  {
+   "texto": "de",
+   "inicioMs": 33156,
+   "finMs": 33267
+  },
+  {
+   "texto": "cada",
+   "inicioMs": 33344,
+   "finMs": 33566
+  },
+  {
+   "texto": "10",
+   "inicioMs": 33643,
+   "finMs": 33865
+  },
+  {
+   "texto": "dólares.",
+   "inicioMs": 33942,
+   "finMs": 34331
+  },
+  {
+   "texto": "Con",
+   "inicioMs": 35231,
+   "finMs": 35398
+  },
+  {
+   "texto": "estos",
+   "inicioMs": 35475,
+   "finMs": 35753
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 35830,
+   "finMs": 36108
+  },
+  {
+   "texto": "¿pensás",
+   "inicioMs": 36258,
+   "finMs": 36592
+  },
+  {
+   "texto": "que",
+   "inicioMs": 36669,
+   "finMs": 36836
+  },
+  {
+   "texto": "somos",
+   "inicioMs": 36913,
+   "finMs": 37191
+  },
+  {
+   "texto": "un",
+   "inicioMs": 37268,
+   "finMs": 37379
+  },
+  {
+   "texto": "país",
+   "inicioMs": 37456,
+   "finMs": 37678
+  },
+  {
+   "texto": "petrolero?",
+   "inicioMs": 37755,
+   "finMs": 38255
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 38505,
+   "finMs": 38616
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 38693,
+   "finMs": 39027
+  },
+  {
+   "texto": "Más",
+   "inicioMs": 39277,
+   "finMs": 39444
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 39521,
+   "finMs": 39799
+  },
+  {
+   "texto": "en",
+   "inicioMs": 39949,
+   "finMs": 40060
+  },
+  {
+   "texto": "Datina.",
+   "inicioMs": 40137,
+   "finMs": 40471
+  }
+ ]
+}

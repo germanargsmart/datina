@@ -1,0 +1,149 @@
+{
+ "titulo": "¿Qué lo hace a Messi el mejor futbolista de la historia?",
+ "conclusion": "En los Mundiales, nadie está tan arriba en las tres a la vez",
+ "temaVariedad": [
+  "mundi"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Qué lo hace a Messi el mejor futbolista de la historia?",
+   "pausa": 900,
+   "ve": "Messi recortado, en el mismo lugar, cambia de camiseta: de los Juegos de 2008 a Qatar 2022",
+   "enfasis": ""
+  },
+  {
+   "id": "titulos",
+   "texto": "Empecemos por los títulos: son 48, ningún futbolista juntó tantos.",
+   "pausa": 1500,
+   "ve": "Una línea de tiempo de 2005 a 2026, con un carril por equipo, que suma copas hasta 48. Abajo: \"Lo sigue Marquinhos, con 43 a 45\"",
+   "enfasis": "48,"
+  },
+  {
+   "id": "victorias",
+   "texto": "En los Mundiales ganó 23 partidos, récord. Klose llegó a 17.",
+   "pausa": 1500,
+   "ve": "Sus seis Mundiales, cada uno con su foto y una pelota por partido: 23 pintadas de 34. Después entra Klose, con 17",
+   "enfasis": "23"
+  },
+  {
+   "id": "balones",
+   "texto": "Y suma 8 Balones de Oro: el que sigue es Cristiano Ronaldo, con 5.",
+   "pausa": 1300,
+   "ve": "Messi recortado y 8 pelotas doradas que caen de a una. Abajo, Cristiano Ronaldo con 5",
+   "enfasis": "8"
+  },
+  {
+   "id": "trabajos",
+   "texto": "En la cancha hace de todo: define, habilita y gambetea.",
+   "pausa": 900,
+   "ve": "Tres franjas, cada una con una foto de Messi en esa jugada: Goles, Asistencias, Gambetas",
+   "enfasis": "todo:"
+  },
+  {
+   "id": "carrera",
+   "texto": "En toda su carrera convirtió 937 goles: solo Cristiano lo supera.",
+   "pausa": 900,
+   "ve": "Dos barras de goles oficiales que crecen, cada una con su jugador: Messi llega a 937 y Cristiano Ronaldo a 991",
+   "enfasis": "937"
+  },
+  {
+   "id": "pases",
+   "texto": "Pero en asistencias es récord: lleva 400 y pico.",
+   "pausa": 900,
+   "ve": "Encima de cada barra crece la de asistencias: \"Más de 400\" para Messi y 261 para Cristiano Ronaldo. Arriba: \"Récord de asistencias: pasó a Puskás, con 404\"",
+   "enfasis": "récord:"
+  },
+  {
+   "id": "suma",
+   "texto": "Sumando una cosa y la otra, supera los 1.300: nadie llegó a tanto.",
+   "pausa": 1100,
+   "ve": "Una raya en 1.300: la barra de Messi la pasa y la de Cristiano Ronaldo, con unos 1.250, no llega",
+   "enfasis": "1.300:"
+  },
+  {
+   "id": "doce",
+   "texto": "Y en 2012 la metió 91 veces: lo máximo en un año.",
+   "pausa": 1200,
+   "ve": "Un contador y 91 pelotas que se encienden: desde la 86 son doradas. Abajo: \"Antes: Gerd Müller, 85 en 1972\"",
+   "enfasis": "91"
+  },
+  {
+   "id": "donde",
+   "texto": "Ahora, los Mundiales: desde 1966 se anota cada jugada.",
+   "pausa": 800,
+   "ve": "Un álbum con una figurita por Mundial, de 1966 a 2026, con la bandera de la sede. Las seis de Messi, en dorado",
+   "enfasis": "1966"
+  },
+  {
+   "id": "goles",
+   "texto": "En goles hizo 21: uno menos que Mbappé.",
+   "pausa": 1100,
+   "ve": "Arriba, \"Segundo\" con su medalla. Una carrera de pelotas: Mbappé llega a 22 y Messi a 21",
+   "enfasis": "21:"
+  },
+  {
+   "id": "asistencias",
+   "texto": "En asistencias está arriba de todos: dio 12.",
+   "pausa": 1500,
+   "ve": "Una cancha con los 12 pases dibujados, cada uno con quien hizo el gol y el año. Al lado, Maradona con 8",
+   "enfasis": "arriba"
+  },
+  {
+   "id": "gambetas",
+   "texto": "Y en gambetas dejó atrás a Maradona, que tenía 105.",
+   "pausa": 1200,
+   "ve": "Messi sube esquivando conos, pasa la marca de 105 de Maradona y sigue: \"Más de 130\"",
+   "enfasis": "atrás"
+  },
+  {
+   "id": "qatar",
+   "texto": "En Qatar, más de la mitad de los remates argentinos pasó por él.",
+   "pausa": 600,
+   "ve": "Cien pelotas, cada una el 1% de los remates argentinos de 2022. Se encienden 53",
+   "enfasis": "mitad"
+  },
+  {
+   "id": "como",
+   "texto": "Los hizo él o dio el último pase.",
+   "pausa": 1400,
+   "ve": "Messi recortado sobre las pelotas. Sin cifras por grupo",
+   "enfasis": "pase."
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: segundo, primero y primero.",
+   "pausa": 1450,
+   "ve": "Goles, asistencias y gambetas, cada una con su medalla cuando la voz dice el puesto",
+   "enfasis": ""
+  },
+  {
+   "id": "tres",
+   "texto": "En los Mundiales, nadie está tan arriba en las tres a la vez.",
+   "pausa": 1500,
+   "ve": "Los tres puestos se unen a Messi",
+   "enfasis": "tres"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Para vos hay alguien mejor?",
+   "pausa": 300,
+   "ve": "La pregunta, grande, con cuatro figuritas para elegir: Cristiano Ronaldo, Maradona, Messi y Pelé",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0,
+   "ve": "El cierre del sol y Datina, con el Himno",
+   "enfasis": ""
+  }
+ ]
+}

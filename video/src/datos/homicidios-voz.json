@@ -1,0 +1,122 @@
+{
+ "titulo": "¿Somos un país más seguro que hace 25 años?",
+ "conclusion": "En homicidios mejoramos, pero la seguridad no termina ahí",
+ "temaVariedad": [
+  "homic",
+  "victi"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Somos un país más seguro que hace 25 años?",
+   "pausa": 600,
+   "ve": "La pregunta, grande, sobre papel claro",
+   "enfasis": ""
+  },
+  {
+   "id": "pais",
+   "texto": "En homicidios, sí: en 2000 hubo 7,6 víctimas cada 100.000 habitantes.",
+   "pausa": 700,
+   "ve": "La línea del país arranca en 2000: 7,6 víctimas cada 100.000 habitantes",
+   "enfasis": "7,6"
+  },
+  {
+   "id": "ahora",
+   "texto": "En 2025, 3,6: menos de la mitad.",
+   "pausa": 800,
+   "ve": "La línea llega a 2025 y queda la cifra grande: 3,6",
+   "enfasis": "3,6:"
+  },
+  {
+   "id": "robos",
+   "texto": "En robos, el cambio es menor: de 873 a 778.",
+   "pausa": 800,
+   "ve": "Al lado, la línea de los robos registrados: 873 y 778 cada 100.000 habitantes, 11% menos",
+   "enfasis": "778."
+  },
+  {
+   "id": "promedio",
+   "texto": "En las provincias, el promedio de homicidios pasó de 6,4 a 3.",
+   "pausa": 600,
+   "ve": "La línea se abre en 24 líneas finas, con el promedio en celeste: de 6,4 a 3",
+   "enfasis": "3."
+  },
+  {
+   "id": "todas",
+   "texto": "Bajaron en 23 de las 24 jurisdicciones.",
+   "pausa": 700,
+   "ve": "El mapa pasa de 2000 a 2025. La excepción, rotulada: Jujuy, 18 y 30 víctimas",
+   "enfasis": "23"
+  },
+  {
+   "id": "corrientes",
+   "texto": "La mayor caída, en Corrientes: de 5,5 a 0,9.",
+   "pausa": 700,
+   "ve": "El mapa se acerca a Corrientes: 5,5 y 0,9. Chico: 51 víctimas en 2000, 11 en 2025",
+   "enfasis": "0,9."
+  },
+  {
+   "id": "baires",
+   "texto": "Buenos Aires encabezaba la lista, y ahora está cuarta.",
+   "pausa": 700,
+   "ve": "Las 24 en orden por su tasa: Buenos Aires baja del puesto 1 al 4 (9,8 y 4,4)",
+   "enfasis": "cuarta."
+  },
+  {
+   "id": "santafe",
+   "texto": "Santa Fe fue al revés: en 2023 superaba su nivel de 2000.",
+   "pausa": 600,
+   "ve": "La línea de Santa Fe sube mientras la del país baja: 8,1 y 10,9",
+   "enfasis": "revés:"
+  },
+  {
+   "id": "salto",
+   "texto": "En 2024, de golpe, bajó de 10,9 a 4,9.",
+   "pausa": 500,
+   "ve": "La línea cae: 10,9 y 4,9. Chico: 399 víctimas, 179 víctimas",
+   "enfasis": "4,9."
+  },
+  {
+   "id": "nueve",
+   "texto": "Nueve de cada diez víctimas menos en el país fueron de ahí.",
+   "pausa": 1200,
+   "ve": "Diez marcas grandes: nueve se pintan de celeste. Debajo: \"220 de 243\"",
+   "enfasis": "Nueve"
+  },
+  {
+   "id": "hoy",
+   "texto": "Hoy, por habitante, está primera junto a Neuquén.",
+   "pausa": 900,
+   "ve": "Las 24 por su tasa de 2025: Neuquén 5,7 y Santa Fe 5,6, en la punta",
+   "enfasis": "Neuquén."
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: en homicidios mejoramos, pero la seguridad no termina ahí.",
+   "pausa": 1300,
+   "ve": "Vuelven las dos líneas del comienzo, homicidios y robos",
+   "enfasis": "mejoramos,"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Cómo lo ves en tu provincia?",
+   "pausa": 250,
+   "ve": "La pregunta para los comentarios, grande",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0,
+   "ve": "El cierre del sol y Datina, con el Himno",
+   "enfasis": ""
+  }
+ ]
+}

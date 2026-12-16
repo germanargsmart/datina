@@ -1,0 +1,110 @@
+{
+  "pregunta": "¿Por qué dejamos de crecer?",
+  "temaVariedad": [
+    "produ"
+  ],
+  "pico": 2011,
+  "parecido": 2007,
+  "frases": [
+    {
+      "parte": "gancho",
+      "id": "pregunta",
+      "texto": "¿Por qué dejamos de crecer?",
+      "pausa": 300,
+      "ve": "La línea del PBI por persona de la Argentina, de 1970 a hoy, sin dibujar todavía. La pregunta arriba"
+    },
+    {
+      "parte": "y",
+      "id": "2011",
+      "texto": "Hoy, cada habitante produce menos que en 2011.",
+      "pausa": 400,
+      "ve": "La línea se dibuja hasta 2025. Se marca 2011 y la caída hasta hoy (−9,6%, FMI)",
+      "enfasis": "2011"
+    },
+    {
+      "parte": "y",
+      "id": "2000",
+      "texto": "Y casi lo mismo que a fines de la década de 2000.",
+      "pausa": 500,
+      "ve": "Una regla horizontal desde hoy toca 2007 (−1,5%, FMI)",
+      "enfasis": "2000"
+    },
+    {
+      "parte": "pero",
+      "id": "nuevo",
+      "texto": "Pero no es algo nuevo.",
+      "pausa": 300,
+      "ve": "La cámara se aleja: la línea completa desde 1972",
+      "enfasis": "nuevo"
+    },
+    {
+      "parte": "pero",
+      "id": "mitad",
+      "texto": "En medio siglo, lo producido por persona creció, como mucho, la mitad.",
+      "pausa": 400,
+      "ve": "La línea de 1972 a hoy, con lo que creció en total: +50% (Maddison, 1972 a 2022) y +34% (Banco Mundial, 1975 a 2025)",
+      "enfasis": "mitad"
+    },
+    {
+      "parte": "pero",
+      "id": "record",
+      "texto": "Tres de cada cuatro de esos años quedamos debajo de alguno anterior.",
+      "pausa": 300,
+      "ve": "Se pintan de gris los años debajo de un récord anterior: 38 de 50 (Maddison, 1973 a 2022)",
+      "enfasis": "cuatro"
+    },
+    {
+      "parte": "pero",
+      "id": "serrucho",
+      "texto": "Crecemos, caemos y volvemos a empezar.",
+      "pausa": 600,
+      "ve": "Los dientes de la línea, uno por uno: sube, cae, vuelve a subir",
+      "enfasis": "empezar"
+    },
+    {
+      "parte": "pero",
+      "id": "venezuela",
+      "texto": "En ese tiempo, casi toda Sudamérica creció a mayor ritmo que nosotros.",
+      "pausa": 400,
+      "ve": "Barras de cuánto se multiplicó cada país de 1972 a 2022 (Maddison): Venezuela ×0,3, Argentina ×1,5, Bolivia ×1,8, Perú ×2, Ecuador ×2,1, Uruguay ×2,6, Chile ×2,7, Brasil ×2,7, Colombia ×2,7, Paraguay ×2,9",
+      "enfasis": "Sudamérica"
+    },
+    {
+      "parte": "pero",
+      "id": "pasaron",
+      "texto": "Chile y Uruguay, que estaban atrás, hoy nos superan.",
+      "pausa": 700,
+      "ve": "Chile y Uruguay, atrás en 1972, cruzan la línea argentina",
+      "enfasis": "superan"
+    },
+    {
+      "parte": "entonces",
+      "id": "ochenta",
+      "texto": "Entonces, a este ritmo, duplicar nuestro nivel llevaría más de ochenta años.",
+      "pausa": 800,
+      "ve": "Un reloj de arena: a 0,8% por año (Maddison), duplicar lleva 85 años. Al ritmo de Chile, 35",
+      "enfasis": "ochenta"
+    },
+    {
+      "parte": "cierre",
+      "id": "causa",
+      "texto": "¿Qué creés que nos frena?",
+      "pausa": 300,
+      "ve": "La pregunta para los comentarios, con el Himno que entra"
+    },
+    {
+      "parte": "cierre",
+      "id": "leemos",
+      "texto": "Te leemos en los comentarios.",
+      "pausa": 300,
+      "ve": "\"Te leemos en los comentarios\" debajo de la pregunta"
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Más datos, en Datina.",
+      "pausa": 0,
+      "ve": "Datina y el sol"
+    }
+  ]
+}

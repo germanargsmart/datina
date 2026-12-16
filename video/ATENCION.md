@@ -159,6 +159,7 @@ La voz se graba con `eleven_v4`, con stability 0,5 y similarity 0,75, en un solo
   - Las etiquetas explícitas dan resultados más predecibles que el contexto solo.
   - https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
 - **Riesgo a controlar:** las etiquetas y las mayúsculas van en el texto que se manda. Pueden aparecer en los tiempos de cada palabra, de los que dependen `cue()` y los controles del guion. Probarlo en una muestra antes de grabar un video entero.
+- **[A] Probado el 16/12/2026:** las mayúsculas no cambiaron nada medible (duración, volumen y tono de "diez" y "triple", una toma de cada una). Las pausas se ponen después de grabar, con `scripts/pausar-voz.py`, a la medida de lo que se ve (`BITACORA.md`, 16/12/2026). Las etiquetas `[short pause]` no se probaron: con la pausa por edición no hacen falta.
 - **[C] Escribir para el oído** (manuales de redacción para radio y televisión):
   - una idea por frase, de 8 a 12 palabras
   - cifras redondeadas en la voz ("casi la mitad") cuando el exacto no importa, con el exacto en pantalla.
@@ -307,3 +308,12 @@ El detalle, cuadro por cuadro y reel por reel, está en `estilo/fuentes/informe-
 - los diseños alternados, en una maqueta.
 
 Los lazos abiertos quedaron para más adelante y las figuritas, sin elegir.
+
+## 10. @argenmetricas: los rankings de provincias (20 de diciembre de 2026)
+
+Informe completo: `estilo/fuentes/informe-v10-argenmetricas.md`. Nivel C: una sola cuenta, 44 reels, sin datos de retención.
+
+- **Seis de 44 reels juntan el 88% de las vistas.** Los cinco grandes de diciembre (de 111 mil a 590 mil) son todos "qué provincia o ciudad está primera o última" en plata o en seguridad. En las mismas semanas, los de temas del mundo o de historia quedaron debajo de 5 mil. Lo que los separa es el tema, como en el informe v9.
+- **El gancho que se repite, sin separar a los grandes:** decir a los 4 o 5 s la respuesta "que todos darían" y desmentirla, con la verdadera a la mitad. Tres reels chicos hacen lo mismo. Es distinto de la incógnita del informe v9, que guarda la respuesta hasta el final.
+- **Para Datina, sin decidir:** la respuesta descartada tendría que salir de otro dato, no de "lo que todos dirían", que no tiene fuente. El texto de a una o dos palabras, los títulos con valoración, las portadas generadas, el fondo oscuro y el final que vuelve al comienzo se le preguntan al autor (informe v10, punto 9).
+- **Datina tiene tablas de 7 de los 10 temas,** y en tres (maestros, tránsito y desocupación) la respuesta cambia según la medida o el período. El informe propone cinco ideas con un corte propio, sin guion, cifras ni voz.
