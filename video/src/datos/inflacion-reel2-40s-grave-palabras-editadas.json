@@ -1,0 +1,346 @@
+{
+  "duracionMs": 20794,
+  "tramos": [
+    [
+      0,
+      20794
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Perú",
+      "inicioMs": 20,
+      "finMs": 214
+    },
+    {
+      "texto": "también",
+      "inicioMs": 286,
+      "finMs": 643
+    },
+    {
+      "texto": "tuvo",
+      "inicioMs": 714,
+      "finMs": 857
+    },
+    {
+      "texto": "hiperinflación,",
+      "inicioMs": 929,
+      "finMs": 1714
+    },
+    {
+      "texto": "igual",
+      "inicioMs": 1786,
+      "finMs": 1929
+    },
+    {
+      "texto": "que",
+      "inicioMs": 1964,
+      "finMs": 2000
+    },
+    {
+      "texto": "nosotros.",
+      "inicioMs": 2071,
+      "finMs": 2607
+    },
+    {
+      "texto": "Mirá",
+      "inicioMs": 2760,
+      "finMs": 2893
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 2929,
+      "finMs": 2964
+    },
+    {
+      "texto": "que",
+      "inicioMs": 3000,
+      "finMs": 3071
+    },
+    {
+      "texto": "pasó",
+      "inicioMs": 3143,
+      "finMs": 3286
+    },
+    {
+      "texto": "después",
+      "inicioMs": 3357,
+      "finMs": 3571
+    },
+    {
+      "texto": "en",
+      "inicioMs": 3607,
+      "finMs": 3643
+    },
+    {
+      "texto": "la",
+      "inicioMs": 3679,
+      "finMs": 3714
+    },
+    {
+      "texto": "región.",
+      "inicioMs": 3786,
+      "finMs": 4179
+    },
+    {
+      "texto": "Perú",
+      "inicioMs": 4340,
+      "finMs": 4500
+    },
+    {
+      "texto": "bajó",
+      "inicioMs": 4547,
+      "finMs": 4714
+    },
+    {
+      "texto": "la",
+      "inicioMs": 4786,
+      "finMs": 4821
+    },
+    {
+      "texto": "inflación",
+      "inicioMs": 4857,
+      "finMs": 5286
+    },
+    {
+      "texto": "y",
+      "inicioMs": 5429,
+      "finMs": 5476
+    },
+    {
+      "texto": "ya",
+      "inicioMs": 5524,
+      "finMs": 5571
+    },
+    {
+      "texto": "lleva",
+      "inicioMs": 5607,
+      "finMs": 5786
+    },
+    {
+      "texto": "29",
+      "inicioMs": 5857,
+      "finMs": 6429
+    },
+    {
+      "texto": "años",
+      "inicioMs": 6500,
+      "finMs": 6714
+    },
+    {
+      "texto": "seguidos",
+      "inicioMs": 6786,
+      "finMs": 7071
+    },
+    {
+      "texto": "de",
+      "inicioMs": 7107,
+      "finMs": 7143
+    },
+    {
+      "texto": "un",
+      "inicioMs": 7179,
+      "finMs": 7214
+    },
+    {
+      "texto": "dígito.",
+      "inicioMs": 7250,
+      "finMs": 7857
+    },
+    {
+      "texto": "Uruguay,",
+      "inicioMs": 7929,
+      "finMs": 8500
+    },
+    {
+      "texto": "22.",
+      "inicioMs": 8536,
+      "finMs": 9357
+    },
+    {
+      "texto": "En",
+      "inicioMs": 9440,
+      "finMs": 9500
+    },
+    {
+      "texto": "esos",
+      "inicioMs": 9536,
+      "finMs": 9714
+    },
+    {
+      "texto": "mismos",
+      "inicioMs": 9750,
+      "finMs": 10000
+    },
+    {
+      "texto": "22",
+      "inicioMs": 10036,
+      "finMs": 10357
+    },
+    {
+      "texto": "años,",
+      "inicioMs": 10500,
+      "finMs": 10929
+    },
+    {
+      "texto": "la",
+      "inicioMs": 11000,
+      "finMs": 11119
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 11238,
+      "finMs": 11357
+    },
+    {
+      "texto": "estuvo",
+      "inicioMs": 11429,
+      "finMs": 11571
+    },
+    {
+      "texto": "debajo",
+      "inicioMs": 11643,
+      "finMs": 11857
+    },
+    {
+      "texto": "del",
+      "inicioMs": 11929,
+      "finMs": 12000
+    },
+    {
+      "texto": "10%",
+      "inicioMs": 12071,
+      "finMs": 12571
+    },
+    {
+      "texto": "solo",
+      "inicioMs": 12714,
+      "finMs": 12929
+    },
+    {
+      "texto": "2",
+      "inicioMs": 13071,
+      "finMs": 13214
+    },
+    {
+      "texto": "veces.",
+      "inicioMs": 13286,
+      "finMs": 13857
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 13893,
+      "finMs": 13929
+    },
+    {
+      "texto": "fueron",
+      "inicioMs": 13964,
+      "finMs": 14143
+    },
+    {
+      "texto": "años",
+      "inicioMs": 14179,
+      "finMs": 14357
+    },
+    {
+      "texto": "sueltos.",
+      "inicioMs": 14429,
+      "finMs": 14964
+    },
+    {
+      "texto": "¿Qué",
+      "inicioMs": 15100,
+      "finMs": 15143
+    },
+    {
+      "texto": "hicieron",
+      "inicioMs": 15214,
+      "finMs": 15500
+    },
+    {
+      "texto": "distinto",
+      "inicioMs": 15571,
+      "finMs": 15857
+    },
+    {
+      "texto": "Perú",
+      "inicioMs": 16000,
+      "finMs": 16214
+    },
+    {
+      "texto": "y",
+      "inicioMs": 16286,
+      "finMs": 16321
+    },
+    {
+      "texto": "Uruguay",
+      "inicioMs": 16357,
+      "finMs": 16714
+    },
+    {
+      "texto": "para",
+      "inicioMs": 16786,
+      "finMs": 16857
+    },
+    {
+      "texto": "sostener",
+      "inicioMs": 16929,
+      "finMs": 17214
+    },
+    {
+      "texto": "un",
+      "inicioMs": 17286,
+      "finMs": 17357
+    },
+    {
+      "texto": "dígito?",
+      "inicioMs": 17429,
+      "finMs": 18000
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 18036,
+      "finMs": 18071
+    },
+    {
+      "texto": "leemos",
+      "inicioMs": 18107,
+      "finMs": 18357
+    },
+    {
+      "texto": "en",
+      "inicioMs": 18393,
+      "finMs": 18429
+    },
+    {
+      "texto": "los",
+      "inicioMs": 18464,
+      "finMs": 18500
+    },
+    {
+      "texto": "comentarios.",
+      "inicioMs": 18571,
+      "finMs": 19357
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 19393,
+      "finMs": 19464
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 19500,
+      "finMs": 20071
+    },
+    {
+      "texto": "en",
+      "inicioMs": 20143,
+      "finMs": 20214
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 20321,
+      "finMs": 20794
+    }
+  ]
+}

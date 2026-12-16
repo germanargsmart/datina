@@ -1,0 +1,727 @@
+{
+  "duracionMs": 48646,
+  "tramos": [
+    [
+      0,
+      40926
+    ]
+  ],
+  "pausas": [
+    [
+      2405,
+      530
+    ],
+    [
+      4550,
+      280
+    ],
+    [
+      6735,
+      430
+    ],
+    [
+      8715,
+      430
+    ],
+    [
+      12885,
+      430
+    ],
+    [
+      15225,
+      1070
+    ],
+    [
+      17485,
+      370
+    ],
+    [
+      20395,
+      310
+    ],
+    [
+      22920,
+      340
+    ],
+    [
+      25300,
+      660
+    ],
+    [
+      28315,
+      610
+    ],
+    [
+      31950,
+      500
+    ],
+    [
+      34580,
+      1000
+    ],
+    [
+      37325,
+      690
+    ],
+    [
+      38675,
+      10
+    ],
+    [
+      39455,
+      60
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Quién",
+      "inicioMs": 40,
+      "finMs": 214
+    },
+    {
+      "texto": "es",
+      "inicioMs": 286,
+      "finMs": 357
+    },
+    {
+      "texto": "el",
+      "inicioMs": 393,
+      "finMs": 429
+    },
+    {
+      "texto": "mejor",
+      "inicioMs": 500,
+      "finMs": 643
+    },
+    {
+      "texto": "deportista",
+      "inicioMs": 714,
+      "finMs": 1143
+    },
+    {
+      "texto": "argentino",
+      "inicioMs": 1286,
+      "finMs": 1571
+    },
+    {
+      "texto": "de",
+      "inicioMs": 1607,
+      "finMs": 1643
+    },
+    {
+      "texto": "la",
+      "inicioMs": 1679,
+      "finMs": 1714
+    },
+    {
+      "texto": "historia?",
+      "inicioMs": 1857,
+      "finMs": 2214
+    },
+    {
+      "texto": "Seguro",
+      "inicioMs": 3110,
+      "finMs": 3316
+    },
+    {
+      "texto": "pensaste",
+      "inicioMs": 3351,
+      "finMs": 3673
+    },
+    {
+      "texto": "en",
+      "inicioMs": 3709,
+      "finMs": 3744
+    },
+    {
+      "texto": "Maradona",
+      "inicioMs": 3816,
+      "finMs": 4244
+    },
+    {
+      "texto": "o",
+      "inicioMs": 4316,
+      "finMs": 4387
+    },
+    {
+      "texto": "en",
+      "inicioMs": 4423,
+      "finMs": 4459
+    },
+    {
+      "texto": "Fangio.",
+      "inicioMs": 4530,
+      "finMs": 5066
+    },
+    {
+      "texto": "O",
+      "inicioMs": 5470,
+      "finMs": 5524
+    },
+    {
+      "texto": "en",
+      "inicioMs": 5560,
+      "finMs": 5596
+    },
+    {
+      "texto": "Messi,",
+      "inicioMs": 5739,
+      "finMs": 6024
+    },
+    {
+      "texto": "que",
+      "inicioMs": 6060,
+      "finMs": 6096
+    },
+    {
+      "texto": "ganó",
+      "inicioMs": 6167,
+      "finMs": 6453
+    },
+    {
+      "texto": "8",
+      "inicioMs": 6524,
+      "finMs": 6667
+    },
+    {
+      "texto": "Balones",
+      "inicioMs": 6739,
+      "finMs": 7024
+    },
+    {
+      "texto": "de",
+      "inicioMs": 7060,
+      "finMs": 7096
+    },
+    {
+      "texto": "Oro.",
+      "inicioMs": 7167,
+      "finMs": 7667
+    },
+    {
+      "texto": "Pero",
+      "inicioMs": 8121,
+      "finMs": 8169
+    },
+    {
+      "texto": "ese",
+      "inicioMs": 8276,
+      "finMs": 8383
+    },
+    {
+      "texto": "número",
+      "inicioMs": 8419,
+      "finMs": 8669
+    },
+    {
+      "texto": "tiene",
+      "inicioMs": 8811,
+      "finMs": 9097
+    },
+    {
+      "texto": "otra",
+      "inicioMs": 9204,
+      "finMs": 9383
+    },
+    {
+      "texto": "dueña.",
+      "inicioMs": 9454,
+      "finMs": 9954
+    },
+    {
+      "texto": "Luciana",
+      "inicioMs": 10527,
+      "finMs": 10813
+    },
+    {
+      "texto": "Aymar",
+      "inicioMs": 10849,
+      "finMs": 11170
+    },
+    {
+      "texto": "fue",
+      "inicioMs": 11241,
+      "finMs": 11313
+    },
+    {
+      "texto": "elegida",
+      "inicioMs": 11349,
+      "finMs": 11813
+    },
+    {
+      "texto": "8",
+      "inicioMs": 11920,
+      "finMs": 12099
+    },
+    {
+      "texto": "veces",
+      "inicioMs": 12170,
+      "finMs": 12527
+    },
+    {
+      "texto": "la",
+      "inicioMs": 12599,
+      "finMs": 12670
+    },
+    {
+      "texto": "mejor",
+      "inicioMs": 12741,
+      "finMs": 13027
+    },
+    {
+      "texto": "jugadora",
+      "inicioMs": 13099,
+      "finMs": 13456
+    },
+    {
+      "texto": "de",
+      "inicioMs": 13491,
+      "finMs": 13527
+    },
+    {
+      "texto": "hockey",
+      "inicioMs": 13599,
+      "finMs": 13884
+    },
+    {
+      "texto": "del",
+      "inicioMs": 13956,
+      "finMs": 14027
+    },
+    {
+      "texto": "mundo.",
+      "inicioMs": 14099,
+      "finMs": 14670
+    },
+    {
+      "texto": "El",
+      "inicioMs": 15136,
+      "finMs": 15171
+    },
+    {
+      "texto": "varón",
+      "inicioMs": 15243,
+      "finMs": 15386
+    },
+    {
+      "texto": "que",
+      "inicioMs": 15457,
+      "finMs": 15529
+    },
+    {
+      "texto": "más",
+      "inicioMs": 15564,
+      "finMs": 15671
+    },
+    {
+      "texto": "premios",
+      "inicioMs": 15743,
+      "finMs": 15957
+    },
+    {
+      "texto": "juntó",
+      "inicioMs": 16029,
+      "finMs": 16314
+    },
+    {
+      "texto": "llegó",
+      "inicioMs": 16457,
+      "finMs": 16671
+    },
+    {
+      "texto": "a",
+      "inicioMs": 16707,
+      "finMs": 16743
+    },
+    {
+      "texto": "5.",
+      "inicioMs": 16814,
+      "finMs": 17386
+    },
+    {
+      "texto": "Con",
+      "inicioMs": 18510,
+      "finMs": 18527
+    },
+    {
+      "texto": "la",
+      "inicioMs": 18599,
+      "finMs": 18634
+    },
+    {
+      "texto": "Selección",
+      "inicioMs": 18670,
+      "finMs": 19170
+    },
+    {
+      "texto": "levantó",
+      "inicioMs": 19313,
+      "finMs": 19599
+    },
+    {
+      "texto": "14",
+      "inicioMs": 19634,
+      "finMs": 20027
+    },
+    {
+      "texto": "títulos.",
+      "inicioMs": 20099,
+      "finMs": 20741
+    },
+    {
+      "texto": "2",
+      "inicioMs": 21254,
+      "finMs": 21397
+    },
+    {
+      "texto": "fueron",
+      "inicioMs": 21540,
+      "finMs": 21683
+    },
+    {
+      "texto": "Mundiales,",
+      "inicioMs": 21754,
+      "finMs": 22326
+    },
+    {
+      "texto": "y",
+      "inicioMs": 22361,
+      "finMs": 22397
+    },
+    {
+      "texto": "en",
+      "inicioMs": 22433,
+      "finMs": 22469
+    },
+    {
+      "texto": "los",
+      "inicioMs": 22540,
+      "finMs": 22611
+    },
+    {
+      "texto": "dos",
+      "inicioMs": 22683,
+      "finMs": 22897
+    },
+    {
+      "texto": "la",
+      "inicioMs": 22969,
+      "finMs": 23040
+    },
+    {
+      "texto": "eligieron",
+      "inicioMs": 23147,
+      "finMs": 23397
+    },
+    {
+      "texto": "figura.",
+      "inicioMs": 23469,
+      "finMs": 23933
+    },
+    {
+      "texto": "Otros",
+      "inicioMs": 24350,
+      "finMs": 24564
+    },
+    {
+      "texto": "6,",
+      "inicioMs": 24636,
+      "finMs": 24993
+    },
+    {
+      "texto": "Champions",
+      "inicioMs": 25029,
+      "finMs": 25350
+    },
+    {
+      "texto": "Trophy:",
+      "inicioMs": 25421,
+      "finMs": 25921
+    },
+    {
+      "texto": "récord",
+      "inicioMs": 25993,
+      "finMs": 26279
+    },
+    {
+      "texto": "Guinness.",
+      "inicioMs": 26314,
+      "finMs": 26850
+    },
+    {
+      "texto": "Los",
+      "inicioMs": 27226,
+      "finMs": 27261
+    },
+    {
+      "texto": "6",
+      "inicioMs": 27333,
+      "finMs": 27404
+    },
+    {
+      "texto": "restantes,",
+      "inicioMs": 27476,
+      "finMs": 28047
+    },
+    {
+      "texto": "en",
+      "inicioMs": 28083,
+      "finMs": 28119
+    },
+    {
+      "texto": "torneos",
+      "inicioMs": 28190,
+      "finMs": 28476
+    },
+    {
+      "texto": "de",
+      "inicioMs": 28511,
+      "finMs": 28547
+    },
+    {
+      "texto": "toda",
+      "inicioMs": 28690,
+      "finMs": 28833
+    },
+    {
+      "texto": "América.",
+      "inicioMs": 28904,
+      "finMs": 29547
+    },
+    {
+      "texto": "Fue",
+      "inicioMs": 30270,
+      "finMs": 30350
+    },
+    {
+      "texto": "a",
+      "inicioMs": 30421,
+      "finMs": 30493
+    },
+    {
+      "texto": "4",
+      "inicioMs": 30529,
+      "finMs": 30779
+    },
+    {
+      "texto": "Juegos",
+      "inicioMs": 30850,
+      "finMs": 31064
+    },
+    {
+      "texto": "Olímpicos",
+      "inicioMs": 31136,
+      "finMs": 31564
+    },
+    {
+      "texto": "y",
+      "inicioMs": 31707,
+      "finMs": 31779
+    },
+    {
+      "texto": "siempre",
+      "inicioMs": 31850,
+      "finMs": 32207
+    },
+    {
+      "texto": "volvió",
+      "inicioMs": 32279,
+      "finMs": 32493
+    },
+    {
+      "texto": "con",
+      "inicioMs": 32529,
+      "finMs": 32564
+    },
+    {
+      "texto": "medalla.",
+      "inicioMs": 32636,
+      "finMs": 33207
+    },
+    {
+      "texto": "En",
+      "inicioMs": 33889,
+      "finMs": 33960
+    },
+    {
+      "texto": "376",
+      "inicioMs": 34031,
+      "finMs": 34996
+    },
+    {
+      "texto": "partidos",
+      "inicioMs": 35031,
+      "finMs": 35460
+    },
+    {
+      "texto": "metió",
+      "inicioMs": 35603,
+      "finMs": 35960
+    },
+    {
+      "texto": "161",
+      "inicioMs": 35996,
+      "finMs": 36853
+    },
+    {
+      "texto": "goles.",
+      "inicioMs": 36889,
+      "finMs": 37460
+    },
+    {
+      "texto": "A",
+      "inicioMs": 38000,
+      "finMs": 38031
+    },
+    {
+      "texto": "los",
+      "inicioMs": 38103,
+      "finMs": 38174
+    },
+    {
+      "texto": "36",
+      "inicioMs": 38210,
+      "finMs": 38603
+    },
+    {
+      "texto": "años",
+      "inicioMs": 38746,
+      "finMs": 39031
+    },
+    {
+      "texto": "seguía",
+      "inicioMs": 39103,
+      "finMs": 39460
+    },
+    {
+      "texto": "siendo",
+      "inicioMs": 39531,
+      "finMs": 39746
+    },
+    {
+      "texto": "la",
+      "inicioMs": 39781,
+      "finMs": 39817
+    },
+    {
+      "texto": "número",
+      "inicioMs": 39889,
+      "finMs": 40103
+    },
+    {
+      "texto": "uno.",
+      "inicioMs": 40246,
+      "finMs": 40603
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 41640,
+      "finMs": 41674
+    },
+    {
+      "texto": "se",
+      "inicioMs": 41710,
+      "finMs": 41746
+    },
+    {
+      "texto": "despidió",
+      "inicioMs": 41817,
+      "finMs": 42103
+    },
+    {
+      "texto": "campeona,",
+      "inicioMs": 42174,
+      "finMs": 42746
+    },
+    {
+      "texto": "con",
+      "inicioMs": 42817,
+      "finMs": 42889
+    },
+    {
+      "texto": "un",
+      "inicioMs": 42924,
+      "finMs": 42960
+    },
+    {
+      "texto": "gol",
+      "inicioMs": 43031,
+      "finMs": 43174
+    },
+    {
+      "texto": "suyo",
+      "inicioMs": 43246,
+      "finMs": 43460
+    },
+    {
+      "texto": "en",
+      "inicioMs": 43496,
+      "finMs": 43531
+    },
+    {
+      "texto": "los",
+      "inicioMs": 43567,
+      "finMs": 43603
+    },
+    {
+      "texto": "penales.",
+      "inicioMs": 43674,
+      "finMs": 44389
+    },
+    {
+      "texto": "¿Y",
+      "inicioMs": 45130,
+      "finMs": 45150
+    },
+    {
+      "texto": "para",
+      "inicioMs": 45221,
+      "finMs": 45293
+    },
+    {
+      "texto": "vos,",
+      "inicioMs": 45364,
+      "finMs": 45721
+    },
+    {
+      "texto": "quién",
+      "inicioMs": 45770,
+      "finMs": 45936
+    },
+    {
+      "texto": "es?",
+      "inicioMs": 46043,
+      "finMs": 46436
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 46481,
+      "finMs": 46517
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 46589,
+      "finMs": 47231
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 47327,
+      "finMs": 47399
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 47434,
+      "finMs": 47934
+    },
+    {
+      "texto": "en",
+      "inicioMs": 48006,
+      "finMs": 48077
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 48184,
+      "finMs": 48646
+    }
+  ]
+}

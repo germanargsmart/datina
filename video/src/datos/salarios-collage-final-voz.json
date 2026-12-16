@@ -1,0 +1,13 @@
+{
+  "mes": "2026-09",
+  "frases": [
+    {
+      "id": "publico",
+      "texto": "¿Cuánto se gana en tu provincia?"
+    },
+    {
+      "id": "sitio",
+      "texto": "Buscala en datina.com.ar."
+    }
+  ]
+}

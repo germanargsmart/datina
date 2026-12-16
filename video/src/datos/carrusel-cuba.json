@@ -1,0 +1,14 @@
+{
+  "nota": "Millones de dólares. Relevado el 30 de diciembre de 2026. Registros del BICE citados por La Nación (no se pudo leer el registro original).",
+  "usado_hasta_1983": 513.4,
+  "pago_1988": 102,
+  "pago_1989": 98.6,
+  "capital_1995": 1278.75,
+  "intereses": 1722.06,
+  "corte": "agosto de 2025",
+  "fuentes": {
+    "nota_2019": "https://www.lanacion.com.ar/economia/dolares-ruegos-charla-fidel-la-deuda-millonaria-nid2292683/",
+    "nota_2025": "https://www.lanacion.com.ar/economia/us3000-millones-crece-la-deuda-perdida-que-cuba-y-otras-dos-naciones-nunca-le-pagaron-a-la-argentina-nid19102025/",
+    "total_repetido_el_29_12_2026": "https://www.ambito.com/economia/cuba-arrastra-una-deuda-us3000-millones-la-argentina-hace-53-anos-que-podria-cambiar-el-ataque-eeuu-n6360685"
+  }
+}

@@ -1,0 +1,191 @@
+{
+ "titulo": "¿Cuándo va a duplicar la Argentina lo que produce por persona?",
+ "conclusion": "A ese ritmo, recién duplicaría en 2094.",
+ "temaVariedad": [
+  "producir"
+ ],
+ "frases": [
+  {
+   "id": "gancho",
+   "texto": "A este ritmo, la Argentina va a duplicar recién en 2094",
+   "pausa": 150,
+   "ve": "El año, enorme, y la línea de los años",
+   "enfasis": "2094"
+  },
+  {
+   "id": "base",
+   "texto": "lo que producía por persona en 1975.",
+   "pausa": 700,
+   "ve": "Lo que producía por persona en 1975",
+   "enfasis": ""
+  },
+  {
+   "id": "exagera",
+   "texto": "No es una exageración:",
+   "pausa": 200,
+   "ve": "No es una exageración",
+   "enfasis": ""
+  },
+  {
+   "id": "pasaron",
+   "texto": "ya pasaron 50 años desde 1975",
+   "pausa": 200,
+   "ve": "Los 50 años, en la tela de la bandera",
+   "enfasis": "50"
+  },
+  {
+   "id": "faltan",
+   "texto": "y todavía nos faltarían 69 más.",
+   "pausa": 700,
+   "ve": "Los 69 que faltan, vacíos",
+   "enfasis": "69"
+  },
+  {
+   "id": "vecinos",
+   "texto": "Mientras tanto, Chile y Uruguay ya nos pasaron por arriba.",
+   "pausa": 900,
+   "ve": "Chile y Uruguay, arriba de la Argentina",
+   "enfasis": "arriba"
+  },
+  {
+   "id": "salida",
+   "texto": "En 1975, descontando la inflación,",
+   "pausa": 150,
+   "ve": "Las columnas de 1975",
+   "enfasis": ""
+  },
+  {
+   "id": "lideraba",
+   "texto": "la Argentina lideraba cómoda con casi 10.000 dólares por habitante.",
+   "pausa": 500,
+   "ve": "La columna más alta es la de la Argentina",
+   "enfasis": "10.000"
+  },
+  {
+   "id": "ury75",
+   "texto": "Uruguay tenía 7.200 dólares.",
+   "pausa": 350,
+   "ve": "La de Uruguay",
+   "enfasis": "7.200"
+  },
+  {
+   "id": "chl75",
+   "texto": "Chile, apenas 3.400 dólares.",
+   "pausa": 600,
+   "ve": "La de Chile",
+   "enfasis": "3.400"
+  },
+  {
+   "id": "ventaja",
+   "texto": "Parecía una ventaja imposible de perder.",
+   "pausa": 800,
+   "ve": "Las tres columnas de 1975",
+   "enfasis": ""
+  },
+  {
+   "id": "reloj",
+   "texto": "Pero mirá qué pasó cuando empezó a correr el reloj.",
+   "pausa": 700,
+   "ve": "El año corre y las columnas crecen",
+   "enfasis": "reloj"
+  },
+  {
+   "id": "chlDuplico",
+   "texto": "Chile duplicó lo que produce por persona en 20 años.",
+   "pausa": 400,
+   "ve": "La barra de Chile, a escala de años",
+   "enfasis": "20"
+  },
+  {
+   "id": "uryDuplico",
+   "texto": "Uruguay, en 35.",
+   "pausa": 400,
+   "ve": "La de Uruguay",
+   "enfasis": "35"
+  },
+  {
+   "id": "colDuplico",
+   "texto": "Colombia, en 38.",
+   "pausa": 800,
+   "ve": "La de Colombia",
+   "enfasis": "38"
+  },
+  {
+   "id": "ury25",
+   "texto": "Hoy Uruguay superó los 19.000 dólares por habitante",
+   "pausa": 200,
+   "ve": "La columna de Uruguay, la más alta",
+   "enfasis": "19.000"
+  },
+  {
+   "id": "chl25",
+   "texto": "y Chile roza los 15.000 dólares.",
+   "pausa": 700,
+   "ve": "La de Chile",
+   "enfasis": "15.000"
+  },
+  {
+   "id": "arg",
+   "texto": "¿La Argentina?",
+   "pausa": 350,
+   "ve": "La de la Argentina",
+   "enfasis": ""
+  },
+  {
+   "id": "tercio",
+   "texto": "Creció apenas un tercio, pasó los 13.000 dólares",
+   "pausa": 200,
+   "ve": "Lo que creció, marcado en la columna",
+   "enfasis": "13.000"
+  },
+  {
+   "id": "detras",
+   "texto": "y quedó detrás de Uruguay y Chile.",
+   "pausa": 700,
+   "ve": "Detrás de Uruguay y Chile",
+   "enfasis": "detrás"
+  },
+  {
+   "id": "ritmo",
+   "texto": "A ese ritmo, recién duplicaría en 2094.",
+   "pausa": 900,
+   "ve": "Las cuatro barras de años juntas",
+   "enfasis": "2094"
+  },
+  {
+   "id": "medio",
+   "texto": "Medio siglo estancados",
+   "pausa": 150,
+   "ve": "Cuánto creció la Argentina",
+   "enfasis": "estancados"
+  },
+  {
+   "id": "mas",
+   "texto": "mientras Chile y Uruguay crecieron mucho más.",
+   "pausa": 800,
+   "ve": "Cuánto crecieron Chile y Uruguay",
+   "enfasis": "más"
+  },
+  {
+   "id": "brecha",
+   "texto": "¿Qué creés que explica esta brecha:",
+   "pausa": 200,
+   "ve": "La pregunta",
+   "enfasis": "brecha"
+  },
+  {
+   "id": "opciones",
+   "texto": "la inflación, la política o la falta de reglas claras?",
+   "pausa": 1000,
+   "ve": "Las tres opciones",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

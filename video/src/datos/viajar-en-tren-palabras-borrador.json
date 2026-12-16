@@ -1,0 +1,626 @@
+{
+ "borrador": true,
+ "duracionMs": 45798,
+ "palabras": [
+  {
+   "texto": "¿A",
+   "inicioMs": 300,
+   "finMs": 331
+  },
+  {
+   "texto": "dónde",
+   "inicioMs": 361,
+   "finMs": 637
+  },
+  {
+   "texto": "se",
+   "inicioMs": 667,
+   "finMs": 760
+  },
+  {
+   "texto": "puede",
+   "inicioMs": 790,
+   "finMs": 1066
+  },
+  {
+   "texto": "viajar",
+   "inicioMs": 1096,
+   "finMs": 1433
+  },
+  {
+   "texto": "en",
+   "inicioMs": 1463,
+   "finMs": 1555
+  },
+  {
+   "texto": "tren",
+   "inicioMs": 1585,
+   "finMs": 1800
+  },
+  {
+   "texto": "en",
+   "inicioMs": 1830,
+   "finMs": 1922
+  },
+  {
+   "texto": "la",
+   "inicioMs": 1952,
+   "finMs": 2045
+  },
+  {
+   "texto": "Argentina?",
+   "inicioMs": 2075,
+   "finMs": 2596
+  },
+  {
+   "texto": "Desde",
+   "inicioMs": 3226,
+   "finMs": 3502
+  },
+  {
+   "texto": "Buenos",
+   "inicioMs": 3532,
+   "finMs": 3869
+  },
+  {
+   "texto": "Aires,",
+   "inicioMs": 3899,
+   "finMs": 4175
+  },
+  {
+   "texto": "a",
+   "inicioMs": 4205,
+   "finMs": 4236
+  },
+  {
+   "texto": "Mar",
+   "inicioMs": 4266,
+   "finMs": 4420
+  },
+  {
+   "texto": "del",
+   "inicioMs": 4450,
+   "finMs": 4603
+  },
+  {
+   "texto": "Plata,",
+   "inicioMs": 4633,
+   "finMs": 4909
+  },
+  {
+   "texto": "Rosario,",
+   "inicioMs": 4939,
+   "finMs": 5338
+  },
+  {
+   "texto": "Junín",
+   "inicioMs": 5368,
+   "finMs": 5644
+  },
+  {
+   "texto": "y",
+   "inicioMs": 5674,
+   "finMs": 5705
+  },
+  {
+   "texto": "Bragado.",
+   "inicioMs": 5735,
+   "finMs": 6133
+  },
+  {
+   "texto": "En",
+   "inicioMs": 6863,
+   "finMs": 6956
+  },
+  {
+   "texto": "la",
+   "inicioMs": 6986,
+   "finMs": 7078
+  },
+  {
+   "texto": "Patagonia,",
+   "inicioMs": 7108,
+   "finMs": 7629
+  },
+  {
+   "texto": "de",
+   "inicioMs": 7659,
+   "finMs": 7751
+  },
+  {
+   "texto": "Viedma",
+   "inicioMs": 7781,
+   "finMs": 8118
+  },
+  {
+   "texto": "a",
+   "inicioMs": 8148,
+   "finMs": 8180
+  },
+  {
+   "texto": "Bariloche:",
+   "inicioMs": 8210,
+   "finMs": 8730
+  },
+  {
+   "texto": "unos",
+   "inicioMs": 8760,
+   "finMs": 8975
+  },
+  {
+   "texto": "820",
+   "inicioMs": 9005,
+   "finMs": 10016
+  },
+  {
+   "texto": "kilómetros,",
+   "inicioMs": 10046,
+   "finMs": 10628
+  },
+  {
+   "texto": "el",
+   "inicioMs": 10658,
+   "finMs": 10750
+  },
+  {
+   "texto": "más",
+   "inicioMs": 10780,
+   "finMs": 10934
+  },
+  {
+   "texto": "largo.",
+   "inicioMs": 10964,
+   "finMs": 11240
+  },
+  {
+   "texto": "Y",
+   "inicioMs": 11970,
+   "finMs": 12001
+  },
+  {
+   "texto": "en",
+   "inicioMs": 12031,
+   "finMs": 12123
+  },
+  {
+   "texto": "el",
+   "inicioMs": 12153,
+   "finMs": 12246
+  },
+  {
+   "texto": "Chaco",
+   "inicioMs": 12276,
+   "finMs": 12552
+  },
+  {
+   "texto": "funcionan",
+   "inicioMs": 12582,
+   "finMs": 13102
+  },
+  {
+   "texto": "dos",
+   "inicioMs": 13132,
+   "finMs": 13286
+  },
+  {
+   "texto": "recorridos.",
+   "inicioMs": 13316,
+   "finMs": 13898
+  },
+  {
+   "texto": "Hasta",
+   "inicioMs": 14628,
+   "finMs": 14904
+  },
+  {
+   "texto": "2025",
+   "inicioMs": 14934,
+   "finMs": 15944
+  },
+  {
+   "texto": "también",
+   "inicioMs": 15974,
+   "finMs": 16373
+  },
+  {
+   "texto": "se",
+   "inicioMs": 16403,
+   "finMs": 16495
+  },
+  {
+   "texto": "llegaba",
+   "inicioMs": 16525,
+   "finMs": 16924
+  },
+  {
+   "texto": "a",
+   "inicioMs": 16954,
+   "finMs": 16985
+  },
+  {
+   "texto": "Córdoba",
+   "inicioMs": 17015,
+   "finMs": 17413
+  },
+  {
+   "texto": "y",
+   "inicioMs": 17443,
+   "finMs": 17474
+  },
+  {
+   "texto": "Tucumán.",
+   "inicioMs": 17504,
+   "finMs": 17903
+  },
+  {
+   "texto": "Pero",
+   "inicioMs": 18733,
+   "finMs": 18948
+  },
+  {
+   "texto": "el",
+   "inicioMs": 18978,
+   "finMs": 19070
+  },
+  {
+   "texto": "tren",
+   "inicioMs": 19100,
+   "finMs": 19315
+  },
+  {
+   "texto": "más",
+   "inicioMs": 19345,
+   "finMs": 19498
+  },
+  {
+   "texto": "usado",
+   "inicioMs": 19528,
+   "finMs": 19804
+  },
+  {
+   "texto": "del",
+   "inicioMs": 19834,
+   "finMs": 19988
+  },
+  {
+   "texto": "interior",
+   "inicioMs": 20018,
+   "finMs": 20478
+  },
+  {
+   "texto": "cruza",
+   "inicioMs": 20508,
+   "finMs": 20784
+  },
+  {
+   "texto": "a",
+   "inicioMs": 20814,
+   "finMs": 20845
+  },
+  {
+   "texto": "otro",
+   "inicioMs": 20875,
+   "finMs": 21090
+  },
+  {
+   "texto": "país.",
+   "inicioMs": 21120,
+   "finMs": 21334
+  },
+  {
+   "texto": "Une",
+   "inicioMs": 22064,
+   "finMs": 22218
+  },
+  {
+   "texto": "Posadas",
+   "inicioMs": 22248,
+   "finMs": 22646
+  },
+  {
+   "texto": "con",
+   "inicioMs": 22676,
+   "finMs": 22830
+  },
+  {
+   "texto": "Encarnación,",
+   "inicioMs": 22860,
+   "finMs": 23503
+  },
+  {
+   "texto": "en",
+   "inicioMs": 23533,
+   "finMs": 23626
+  },
+  {
+   "texto": "Paraguay.",
+   "inicioMs": 23656,
+   "finMs": 24115
+  },
+  {
+   "texto": "En",
+   "inicioMs": 25045,
+   "finMs": 25138
+  },
+  {
+   "texto": "2025",
+   "inicioMs": 25168,
+   "finMs": 26178
+  },
+  {
+   "texto": "llevó",
+   "inicioMs": 26208,
+   "finMs": 26484
+  },
+  {
+   "texto": "el",
+   "inicioMs": 26514,
+   "finMs": 26606
+  },
+  {
+   "texto": "doble",
+   "inicioMs": 26636,
+   "finMs": 26912
+  },
+  {
+   "texto": "de",
+   "inicioMs": 26942,
+   "finMs": 27035
+  },
+  {
+   "texto": "pasajeros",
+   "inicioMs": 27065,
+   "finMs": 27586
+  },
+  {
+   "texto": "que",
+   "inicioMs": 27616,
+   "finMs": 27769
+  },
+  {
+   "texto": "el",
+   "inicioMs": 27799,
+   "finMs": 27892
+  },
+  {
+   "texto": "de",
+   "inicioMs": 27922,
+   "finMs": 28014
+  },
+  {
+   "texto": "Mar",
+   "inicioMs": 28044,
+   "finMs": 28198
+  },
+  {
+   "texto": "del",
+   "inicioMs": 28228,
+   "finMs": 28381
+  },
+  {
+   "texto": "Plata.",
+   "inicioMs": 28411,
+   "finMs": 28687
+  },
+  {
+   "texto": "Igual,",
+   "inicioMs": 29617,
+   "finMs": 29893
+  },
+  {
+   "texto": "99",
+   "inicioMs": 29923,
+   "finMs": 30689
+  },
+  {
+   "texto": "de",
+   "inicioMs": 30719,
+   "finMs": 30811
+  },
+  {
+   "texto": "cada",
+   "inicioMs": 30841,
+   "finMs": 31056
+  },
+  {
+   "texto": "100",
+   "inicioMs": 31086,
+   "finMs": 31301
+  },
+  {
+   "texto": "viajes",
+   "inicioMs": 31331,
+   "finMs": 31668
+  },
+  {
+   "texto": "son",
+   "inicioMs": 31698,
+   "finMs": 31852
+  },
+  {
+   "texto": "en",
+   "inicioMs": 31882,
+   "finMs": 31974
+  },
+  {
+   "texto": "el",
+   "inicioMs": 32004,
+   "finMs": 32096
+  },
+  {
+   "texto": "Área",
+   "inicioMs": 32126,
+   "finMs": 32341
+  },
+  {
+   "texto": "Metropolitana",
+   "inicioMs": 32371,
+   "finMs": 33137
+  },
+  {
+   "texto": "de",
+   "inicioMs": 33167,
+   "finMs": 33259
+  },
+  {
+   "texto": "Buenos",
+   "inicioMs": 33289,
+   "finMs": 33626
+  },
+  {
+   "texto": "Aires.",
+   "inicioMs": 33656,
+   "finMs": 33932
+  },
+  {
+   "texto": "Entonces:",
+   "inicioMs": 34962,
+   "finMs": 35422
+  },
+  {
+   "texto": "todavía",
+   "inicioMs": 35452,
+   "finMs": 35850
+  },
+  {
+   "texto": "se",
+   "inicioMs": 35880,
+   "finMs": 35973
+  },
+  {
+   "texto": "puede",
+   "inicioMs": 36003,
+   "finMs": 36279
+  },
+  {
+   "texto": "ir",
+   "inicioMs": 36309,
+   "finMs": 36401
+  },
+  {
+   "texto": "lejos,",
+   "inicioMs": 36431,
+   "finMs": 36707
+  },
+  {
+   "texto": "pero",
+   "inicioMs": 36737,
+   "finMs": 36952
+  },
+  {
+   "texto": "a",
+   "inicioMs": 36982,
+   "finMs": 37013
+  },
+  {
+   "texto": "pocos",
+   "inicioMs": 37043,
+   "finMs": 37319
+  },
+  {
+   "texto": "lugares.",
+   "inicioMs": 37349,
+   "finMs": 37748
+  },
+  {
+   "texto": "¿A",
+   "inicioMs": 38778,
+   "finMs": 38809
+  },
+  {
+   "texto": "qué",
+   "inicioMs": 38839,
+   "finMs": 38992
+  },
+  {
+   "texto": "ciudad",
+   "inicioMs": 39022,
+   "finMs": 39360
+  },
+  {
+   "texto": "te",
+   "inicioMs": 39390,
+   "finMs": 39482
+  },
+  {
+   "texto": "gustaría",
+   "inicioMs": 39512,
+   "finMs": 39972
+  },
+  {
+   "texto": "llegar",
+   "inicioMs": 40002,
+   "finMs": 40339
+  },
+  {
+   "texto": "en",
+   "inicioMs": 40369,
+   "finMs": 40461
+  },
+  {
+   "texto": "tren?",
+   "inicioMs": 40491,
+   "finMs": 40706
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 41136,
+   "finMs": 41228
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 41258,
+   "finMs": 41596
+  },
+  {
+   "texto": "Estos",
+   "inicioMs": 41876,
+   "finMs": 42152
+  },
+  {
+   "texto": "y",
+   "inicioMs": 42182,
+   "finMs": 42213
+  },
+  {
+   "texto": "otros",
+   "inicioMs": 42243,
+   "finMs": 42519
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 42549,
+   "finMs": 42825
+  },
+  {
+   "texto": "encontralos",
+   "inicioMs": 42855,
+   "finMs": 43498
+  },
+  {
+   "texto": "en",
+   "inicioMs": 43528,
+   "finMs": 43620
+  },
+  {
+   "texto": "la",
+   "inicioMs": 43650,
+   "finMs": 43743
+  },
+  {
+   "texto": "página",
+   "inicioMs": 43773,
+   "finMs": 44110
+  },
+  {
+   "texto": "de",
+   "inicioMs": 44140,
+   "finMs": 44232
+  },
+  {
+   "texto": "datina.com.ar.",
+   "inicioMs": 44262,
+   "finMs": 45518
+  }
+ ]
+}

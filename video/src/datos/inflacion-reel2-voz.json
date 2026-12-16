@@ -1,0 +1,90 @@
+{
+  "pregunta": "Perú y Uruguay domaron la inflación. ¿Y la Argentina?",
+  "cierre": {
+    "pregunta": "¿Qué hicieron distinto Perú y Uruguay para sostener un dígito?",
+    "leemos": "Te leemos en los comentarios"
+  },
+  "temaVariedad": [
+    "peru"
+  ],
+  "anioUlt": 2025,
+  "region": {
+    "peru": {
+      "codigo": "PER",
+      "nombre": "Perú",
+      "desde": 1982,
+      "ultimoAlto": 1996,
+      "seguidosUnDigito": 29
+    },
+    "uruguay": {
+      "codigo": "URY",
+      "nombre": "Uruguay",
+      "desde": 1980,
+      "ultimoAlto": 2003,
+      "seguidosUnDigito": 22
+    },
+    "unDigito": [
+      2004,
+      2006
+    ]
+  },
+  "frases": [
+    {
+      "parte": "gancho",
+      "id": "tambien",
+      "texto": "Perú también tuvo hiperinflación, igual que nosotros.",
+      "pausa": 250
+    },
+    {
+      "parte": "gancho",
+      "id": "mira",
+      "texto": "Mirá lo que pasó después en la región.",
+      "pausa": 400
+    },
+    {
+      "parte": "region",
+      "id": "peru",
+      "texto": "Perú bajó la inflación y ya lleva 29 años seguidos de un dígito.",
+      "pausa": 350,
+      "enfasis": "29"
+    },
+    {
+      "parte": "region",
+      "id": "uruguay",
+      "texto": "Uruguay, 22.",
+      "pausa": 450,
+      "enfasis": "22."
+    },
+    {
+      "parte": "region",
+      "id": "argentina",
+      "texto": "En esos mismos 22 años, la Argentina estuvo debajo del 10% solo 2 veces.",
+      "pausa": 300,
+      "enfasis": "2"
+    },
+    {
+      "parte": "region",
+      "id": "sueltos",
+      "texto": "Y fueron años sueltos.",
+      "pausa": 900
+    },
+    {
+      "parte": "cierre",
+      "id": "pregunta",
+      "texto": "¿Qué hicieron distinto Perú y Uruguay para sostener un dígito?",
+      "pausa": 300
+    },
+    {
+      "parte": "cierre",
+      "id": "leemos",
+      "texto": "Te leemos en los comentarios.",
+      "pausa": 300
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Más datos, en Datina.",
+      "pausa": 0
+    }
+  ]
+}

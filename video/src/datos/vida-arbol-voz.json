@@ -1,0 +1,59 @@
+{
+  "temaVariedad": [
+    "nacer"
+  ],
+  "frases": [
+    {
+      "id": "e1",
+      "texto": "En la Argentina, el lugar donde nacés puede definir cuántos años vivís."
+    },
+    {
+      "id": "e2",
+      "texto": "No es una exageración: según los datos del INDEC, la diferencia en la esperanza de vida llega a más de 7 años."
+    },
+    {
+      "id": "e3",
+      "texto": "Una persona nacida en la Ciudad de Buenos Aires viviría, en promedio, 79 años."
+    },
+    {
+      "id": "e4",
+      "texto": "En Córdoba, 77."
+    },
+    {
+      "id": "e5",
+      "texto": "En Chaco, 72."
+    },
+    {
+      "id": "e6",
+      "texto": "¿Por qué tanta diferencia?"
+    },
+    {
+      "id": "e7",
+      "texto": "Una explicación posible: la cobertura de salud, sea obra social, prepaga o plan estatal."
+    },
+    {
+      "id": "e8",
+      "texto": "En la Ciudad de Buenos Aires, la tienen 84 de cada 100 personas."
+    },
+    {
+      "id": "e9",
+      "texto": "En Córdoba, 66."
+    },
+    {
+      "id": "e10",
+      "texto": "En Chaco, 48."
+    },
+    {
+      "id": "e11",
+      "texto": "Tres realidades muy distintas dentro del mismo país."
+    },
+    {
+      "id": "e12",
+      "texto": "Contame de qué otra provincia querés saber."
+    },
+    {
+      "id": "e13",
+      "texto": "Estos y otros datos, encontralos en la página de datina.com.ar."
+    }
+  ]
+}

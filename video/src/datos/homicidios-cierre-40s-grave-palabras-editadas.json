@@ -1,0 +1,101 @@
+{
+  "duracionMs": 6302,
+  "tramos": [
+    [
+      0,
+      6302
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Cómo",
+      "inicioMs": 60,
+      "finMs": 214
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 250,
+      "finMs": 286
+    },
+    {
+      "texto": "ves",
+      "inicioMs": 357,
+      "finMs": 500
+    },
+    {
+      "texto": "en",
+      "inicioMs": 536,
+      "finMs": 571
+    },
+    {
+      "texto": "tu",
+      "inicioMs": 607,
+      "finMs": 643
+    },
+    {
+      "texto": "provincia?",
+      "inicioMs": 714,
+      "finMs": 1429
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 1480,
+      "finMs": 1500
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 1571,
+      "finMs": 2286
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 2429,
+      "finMs": 2714
+    },
+    {
+      "texto": "y",
+      "inicioMs": 2750,
+      "finMs": 2786
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 2893,
+      "finMs": 3000
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 3071,
+      "finMs": 3571
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 3643,
+      "finMs": 4000
+    },
+    {
+      "texto": "en",
+      "inicioMs": 4071,
+      "finMs": 4107
+    },
+    {
+      "texto": "la",
+      "inicioMs": 4143,
+      "finMs": 4179
+    },
+    {
+      "texto": "página",
+      "inicioMs": 4214,
+      "finMs": 4500
+    },
+    {
+      "texto": "de",
+      "inicioMs": 4571,
+      "finMs": 4643
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 4750,
+      "finMs": 6302
+    }
+  ]
+}

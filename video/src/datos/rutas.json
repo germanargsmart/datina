@@ -1,0 +1,111 @@
+{
+ "red": {
+  "nacional": {
+   "red": "nacional",
+   "pavimento": "36558",
+   "ripio": "2731",
+   "tierra": "909",
+   "total": "40198",
+   "pct_pavimento": "90.9448",
+   "pct_ripio": "6.7939",
+   "pct_tierra": "2.2613",
+   "": ""
+  },
+  "provincial": {
+   "red": "provincial",
+   "pavimento": "48457",
+   "ripio": "40369",
+   "tierra": "109965",
+   "total": "198791",
+   "pct_pavimento": "24.3759",
+   "pct_ripio": "20.3073",
+   "pct_tierra": "55.3169",
+   "": ""
+  },
+  "las dos": {
+   "red": "las dos",
+   "pavimento": "85015",
+   "ripio": "43100",
+   "tierra": "110874",
+   "total": "238989",
+   "pct_pavimento": "35.5728",
+   "pct_ripio": "18.0343",
+   "pct_tierra": "46.3929",
+   "": ""
+  }
+ },
+ "historia": {
+  "1940": {
+   "anio": "1940",
+   "pavimento": "4566",
+   "ripio": "8321",
+   "tierra": "27627",
+   "total": "40514",
+   "pct_pavimento": "11.2702",
+   "": ""
+  },
+  "1950": {
+   "anio": "1950",
+   "pavimento": "7322",
+   "ripio": "7401",
+   "tierra": "45921",
+   "total": "60643",
+   "pct_pavimento": "12.0739",
+   "": ""
+  },
+  "1960": {
+   "anio": "1960",
+   "pavimento": "9699",
+   "ripio": "14264",
+   "tierra": "33093",
+   "total": "57056",
+   "pct_pavimento": "16.9991",
+   "": ""
+  },
+  "1970": {
+   "anio": "1970",
+   "pavimento": "20778",
+   "ripio": "8773",
+   "tierra": "16622",
+   "total": "46173",
+   "pct_pavimento": "45.0003",
+   "": ""
+  },
+  "1980": {
+   "anio": "1980",
+   "pavimento": "26475",
+   "ripio": "6808",
+   "tierra": "4538",
+   "total": "37821",
+   "pct_pavimento": "70.0008",
+   "": ""
+  },
+  "1990": {
+   "anio": "1990",
+   "pavimento": "28309",
+   "ripio": "6196",
+   "tierra": "3238",
+   "total": "37743",
+   "pct_pavimento": "75.0046",
+   "": ""
+  },
+  "1996": {
+   "anio": "1996",
+   "pavimento": "29327",
+   "ripio": "6277",
+   "tierra": "3197",
+   "total": "38801",
+   "pct_pavimento": "75.5831",
+   "": ""
+  },
+  "2023": {
+   "anio": "2023",
+   "pavimento": "36558",
+   "ripio": "2731",
+   "tierra": "909",
+   "total": "40198",
+   "pct_pavimento": "90.9448",
+   "": ""
+  }
+ }
+}

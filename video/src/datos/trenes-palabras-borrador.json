@@ -1,0 +1,601 @@
+{
+ "borrador": true,
+ "duracionMs": 51789,
+ "palabras": [
+  {
+   "texto": "¿Cuántas",
+   "inicioMs": 300,
+   "finMs": 698
+  },
+  {
+   "texto": "vías",
+   "inicioMs": 728,
+   "finMs": 943
+  },
+  {
+   "texto": "de",
+   "inicioMs": 973,
+   "finMs": 1066
+  },
+  {
+   "texto": "tren",
+   "inicioMs": 1096,
+   "finMs": 1310
+  },
+  {
+   "texto": "siguen",
+   "inicioMs": 1340,
+   "finMs": 1678
+  },
+  {
+   "texto": "activas",
+   "inicioMs": 1708,
+   "finMs": 2106
+  },
+  {
+   "texto": "en",
+   "inicioMs": 2136,
+   "finMs": 2228
+  },
+  {
+   "texto": "la",
+   "inicioMs": 2258,
+   "finMs": 2351
+  },
+  {
+   "texto": "Argentina?",
+   "inicioMs": 2381,
+   "finMs": 2902
+  },
+  {
+   "texto": "21",
+   "inicioMs": 3432,
+   "finMs": 3891
+  },
+  {
+   "texto": "mil",
+   "inicioMs": 3921,
+   "finMs": 4075
+  },
+  {
+   "texto": "kilómetros:",
+   "inicioMs": 4105,
+   "finMs": 4687
+  },
+  {
+   "texto": "poco",
+   "inicioMs": 4717,
+   "finMs": 4932
+  },
+  {
+   "texto": "más",
+   "inicioMs": 4962,
+   "finMs": 5115
+  },
+  {
+   "texto": "de",
+   "inicioMs": 5145,
+   "finMs": 5238
+  },
+  {
+   "texto": "la",
+   "inicioMs": 5268,
+   "finMs": 5360
+  },
+  {
+   "texto": "mitad.",
+   "inicioMs": 5390,
+   "finMs": 5666
+  },
+  {
+   "texto": "El",
+   "inicioMs": 6446,
+   "finMs": 6538
+  },
+  {
+   "texto": "resto",
+   "inicioMs": 6568,
+   "finMs": 6844
+  },
+  {
+   "texto": "figura",
+   "inicioMs": 6874,
+   "finMs": 7212
+  },
+  {
+   "texto": "abandonado",
+   "inicioMs": 7242,
+   "finMs": 7824
+  },
+  {
+   "texto": "o",
+   "inicioMs": 7854,
+   "finMs": 7885
+  },
+  {
+   "texto": "desmantelado",
+   "inicioMs": 7915,
+   "finMs": 8619
+  },
+  {
+   "texto": "en",
+   "inicioMs": 8649,
+   "finMs": 8742
+  },
+  {
+   "texto": "el",
+   "inicioMs": 8772,
+   "finMs": 8864
+  },
+  {
+   "texto": "mapa",
+   "inicioMs": 8894,
+   "finMs": 9109
+  },
+  {
+   "texto": "oficial.",
+   "inicioMs": 9139,
+   "finMs": 9537
+  },
+  {
+   "texto": "En",
+   "inicioMs": 10317,
+   "finMs": 10410
+  },
+  {
+   "texto": "1860,",
+   "inicioMs": 10440,
+   "finMs": 11695
+  },
+  {
+   "texto": "la",
+   "inicioMs": 11725,
+   "finMs": 11817
+  },
+  {
+   "texto": "red",
+   "inicioMs": 11847,
+   "finMs": 12001
+  },
+  {
+   "texto": "medía",
+   "inicioMs": 12031,
+   "finMs": 12307
+  },
+  {
+   "texto": "39",
+   "inicioMs": 12337,
+   "finMs": 13102
+  },
+  {
+   "texto": "kilómetros.",
+   "inicioMs": 13132,
+   "finMs": 13714
+  },
+  {
+   "texto": "En",
+   "inicioMs": 14344,
+   "finMs": 14437
+  },
+  {
+   "texto": "1952",
+   "inicioMs": 14467,
+   "finMs": 16089
+  },
+  {
+   "texto": "llegó",
+   "inicioMs": 16119,
+   "finMs": 16395
+  },
+  {
+   "texto": "a",
+   "inicioMs": 16425,
+   "finMs": 16456
+  },
+  {
+   "texto": "su",
+   "inicioMs": 16486,
+   "finMs": 16579
+  },
+  {
+   "texto": "máximo:",
+   "inicioMs": 16609,
+   "finMs": 16946
+  },
+  {
+   "texto": "casi",
+   "inicioMs": 16976,
+   "finMs": 17191
+  },
+  {
+   "texto": "44",
+   "inicioMs": 17221,
+   "finMs": 18109
+  },
+  {
+   "texto": "mil.",
+   "inicioMs": 18139,
+   "finMs": 18292
+  },
+  {
+   "texto": "Después",
+   "inicioMs": 19022,
+   "finMs": 19421
+  },
+  {
+   "texto": "se",
+   "inicioMs": 19451,
+   "finMs": 19543
+  },
+  {
+   "texto": "achicó.",
+   "inicioMs": 19573,
+   "finMs": 19910
+  },
+  {
+   "texto": "Y",
+   "inicioMs": 20540,
+   "finMs": 20572
+  },
+  {
+   "texto": "muchos",
+   "inicioMs": 20602,
+   "finMs": 20939
+  },
+  {
+   "texto": "pueblos",
+   "inicioMs": 20969,
+   "finMs": 21367
+  },
+  {
+   "texto": "dejaron",
+   "inicioMs": 21397,
+   "finMs": 21796
+  },
+  {
+   "texto": "de",
+   "inicioMs": 21826,
+   "finMs": 21918
+  },
+  {
+   "texto": "tener",
+   "inicioMs": 21948,
+   "finMs": 22224
+  },
+  {
+   "texto": "tren",
+   "inicioMs": 22254,
+   "finMs": 22469
+  },
+  {
+   "texto": "de",
+   "inicioMs": 22499,
+   "finMs": 22591
+  },
+  {
+   "texto": "pasajeros.",
+   "inicioMs": 22621,
+   "finMs": 23142
+  },
+  {
+   "texto": "En",
+   "inicioMs": 23672,
+   "finMs": 23764
+  },
+  {
+   "texto": "1980",
+   "inicioMs": 23794,
+   "finMs": 25050
+  },
+  {
+   "texto": "paraba",
+   "inicioMs": 25080,
+   "finMs": 25417
+  },
+  {
+   "texto": "en",
+   "inicioMs": 25447,
+   "finMs": 25539
+  },
+  {
+   "texto": "719",
+   "inicioMs": 25569,
+   "finMs": 26824
+  },
+  {
+   "texto": "localidades.",
+   "inicioMs": 26854,
+   "finMs": 27498
+  },
+  {
+   "texto": "En",
+   "inicioMs": 27528,
+   "finMs": 27620
+  },
+  {
+   "texto": "1998,",
+   "inicioMs": 27650,
+   "finMs": 29211
+  },
+  {
+   "texto": "en",
+   "inicioMs": 29241,
+   "finMs": 29334
+  },
+  {
+   "texto": "159.",
+   "inicioMs": 29364,
+   "finMs": 30619
+  },
+  {
+   "texto": "Pero",
+   "inicioMs": 31649,
+   "finMs": 31864
+  },
+  {
+   "texto": "no",
+   "inicioMs": 31894,
+   "finMs": 31986
+  },
+  {
+   "texto": "quedó",
+   "inicioMs": 32016,
+   "finMs": 32292
+  },
+  {
+   "texto": "igual",
+   "inicioMs": 32322,
+   "finMs": 32598
+  },
+  {
+   "texto": "en",
+   "inicioMs": 32628,
+   "finMs": 32720
+  },
+  {
+   "texto": "todo",
+   "inicioMs": 32750,
+   "finMs": 32965
+  },
+  {
+   "texto": "el",
+   "inicioMs": 32995,
+   "finMs": 33088
+  },
+  {
+   "texto": "mapa.",
+   "inicioMs": 33118,
+   "finMs": 33332
+  },
+  {
+   "texto": "Buenos",
+   "inicioMs": 33862,
+   "finMs": 34200
+  },
+  {
+   "texto": "Aires,",
+   "inicioMs": 34230,
+   "finMs": 34506
+  },
+  {
+   "texto": "Santa",
+   "inicioMs": 34536,
+   "finMs": 34812
+  },
+  {
+   "texto": "Fe",
+   "inicioMs": 34842,
+   "finMs": 34934
+  },
+  {
+   "texto": "y",
+   "inicioMs": 34964,
+   "finMs": 34995
+  },
+  {
+   "texto": "Córdoba",
+   "inicioMs": 35025,
+   "finMs": 35424
+  },
+  {
+   "texto": "concentran",
+   "inicioMs": 35454,
+   "finMs": 36036
+  },
+  {
+   "texto": "el",
+   "inicioMs": 36066,
+   "finMs": 36158
+  },
+  {
+   "texto": "62%",
+   "inicioMs": 36188,
+   "finMs": 37382
+  },
+  {
+   "texto": "de",
+   "inicioMs": 37412,
+   "finMs": 37504
+  },
+  {
+   "texto": "las",
+   "inicioMs": 37534,
+   "finMs": 37688
+  },
+  {
+   "texto": "activas.",
+   "inicioMs": 37718,
+   "finMs": 38116
+  },
+  {
+   "texto": "En",
+   "inicioMs": 38846,
+   "finMs": 38939
+  },
+  {
+   "texto": "Formosa",
+   "inicioMs": 38969,
+   "finMs": 39367
+  },
+  {
+   "texto": "no",
+   "inicioMs": 39397,
+   "finMs": 39490
+  },
+  {
+   "texto": "hay",
+   "inicioMs": 39520,
+   "finMs": 39673
+  },
+  {
+   "texto": "ninguna.",
+   "inicioMs": 39703,
+   "finMs": 40102
+  },
+  {
+   "texto": "Entonces:",
+   "inicioMs": 41032,
+   "finMs": 41491
+  },
+  {
+   "texto": "tener",
+   "inicioMs": 41521,
+   "finMs": 41797
+  },
+  {
+   "texto": "vías",
+   "inicioMs": 41827,
+   "finMs": 42042
+  },
+  {
+   "texto": "cerca",
+   "inicioMs": 42072,
+   "finMs": 42348
+  },
+  {
+   "texto": "depende",
+   "inicioMs": 42378,
+   "finMs": 42776
+  },
+  {
+   "texto": "de",
+   "inicioMs": 42806,
+   "finMs": 42899
+  },
+  {
+   "texto": "la",
+   "inicioMs": 42929,
+   "finMs": 43021
+  },
+  {
+   "texto": "provincia",
+   "inicioMs": 43051,
+   "finMs": 43572
+  },
+  {
+   "texto": "donde",
+   "inicioMs": 43602,
+   "finMs": 43878
+  },
+  {
+   "texto": "vivas.",
+   "inicioMs": 43908,
+   "finMs": 44184
+  },
+  {
+   "texto": "¿Todavía",
+   "inicioMs": 45014,
+   "finMs": 45412
+  },
+  {
+   "texto": "pasa",
+   "inicioMs": 45442,
+   "finMs": 45657
+  },
+  {
+   "texto": "el",
+   "inicioMs": 45687,
+   "finMs": 45780
+  },
+  {
+   "texto": "tren",
+   "inicioMs": 45810,
+   "finMs": 46024
+  },
+  {
+   "texto": "por",
+   "inicioMs": 46054,
+   "finMs": 46208
+  },
+  {
+   "texto": "tu",
+   "inicioMs": 46238,
+   "finMs": 46330
+  },
+  {
+   "texto": "ciudad?",
+   "inicioMs": 46360,
+   "finMs": 46698
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 47128,
+   "finMs": 47220
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 47250,
+   "finMs": 47587
+  },
+  {
+   "texto": "Estos",
+   "inicioMs": 47867,
+   "finMs": 48143
+  },
+  {
+   "texto": "y",
+   "inicioMs": 48173,
+   "finMs": 48204
+  },
+  {
+   "texto": "otros",
+   "inicioMs": 48234,
+   "finMs": 48510
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 48540,
+   "finMs": 48816
+  },
+  {
+   "texto": "encontralos",
+   "inicioMs": 48846,
+   "finMs": 49490
+  },
+  {
+   "texto": "en",
+   "inicioMs": 49520,
+   "finMs": 49612
+  },
+  {
+   "texto": "la",
+   "inicioMs": 49642,
+   "finMs": 49734
+  },
+  {
+   "texto": "página",
+   "inicioMs": 49764,
+   "finMs": 50102
+  },
+  {
+   "texto": "de",
+   "inicioMs": 50132,
+   "finMs": 50224
+  },
+  {
+   "texto": "datina.com.ar.",
+   "inicioMs": 50254,
+   "finMs": 51509
+  }
+ ]
+}

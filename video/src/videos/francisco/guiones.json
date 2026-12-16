@@ -1,0 +1,74 @@
+{
+ "a": {
+  "titulo": "¿Hubo más católicos en la Argentina durante el papado de Francisco?",
+  "pregunta": "¿Hubo más católicos en la Argentina durante el papado de Francisco?"
+ },
+ "b": {
+  "titulo": "Con un papa argentino, la Argentina se volvió menos católica.",
+  "pregunta": "Con un papa argentino, la Argentina se volvió menos católica."
+ },
+ "c": {
+  "titulo": "¿En qué creemos los argentinos?",
+  "pregunta": "¿En qué creemos los argentinos?",
+  "cambia": {
+   "eligieron": "En 2013, cuando eligieron a Francisco, 77 se decían católicos."
+  }
+ },
+ "resto": [
+  {
+   "id": "vagon",
+   "texto": "Imaginate un vagón de subte con 100 adultos de todo el país.",
+   "pausa": 500
+  },
+  {
+   "id": "eligieron",
+   "texto": "En 2013, cuando lo eligieron, 77 se decían católicos.",
+   "pausa": 900
+  },
+  {
+   "id": "falta",
+   "texto": "Y en 2024:",
+   "pausa": 1100
+  },
+  {
+   "id": "respuesta",
+   "texto": "63.",
+   "pausa": 1100
+  },
+  {
+   "id": "evangelicos",
+   "texto": "Los evangélicos casi no se movieron: de 7 a 9.",
+   "pausa": 600
+  },
+  {
+   "id": "sin",
+   "texto": "El grupo que creció fue el que no tiene religión: de 13 a 26.",
+   "pausa": 1000
+  },
+  {
+   "id": "antes",
+   "texto": "Pero ese viaje venía de lejos: en 1995, los católicos eran 87.",
+   "pausa": 900
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces, con un papa de Flores, siguieron siendo mayoría, aunque cada vez menor.",
+   "pausa": 1100
+  },
+  {
+   "id": "familia",
+   "texto": "¿Y en tu familia, cambió algo entre tus abuelos y vos?",
+   "pausa": 400
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 300
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0
+  }
+ ]
+}

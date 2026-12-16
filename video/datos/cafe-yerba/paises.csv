@@ -1,0 +1,14 @@
+pais,anio,kg,poblacion,kg_hab,metodo
+Argentina,2023,285300595,45538401,6.2651,salida de molino al mercado interno (INYM)
+Uruguay,2023,29524711,3388081,8.7143,"importado menos exportado (ONU, por WITS)"
+Chile,2023,4445798,19658835,0.2261,"importado menos exportado (ONU, por WITS)"
+Siria,2023,26658850,23594623,1.1299,lo que le vendió la Argentina (INDEC): Siria no informa
+Líbano,2023,1151400,5773493,0.1994,"importado (ONU, por WITS)"
+Argentina,2024,258789745,45696159,5.6633,salida de molino al mercado interno (INYM)
+Uruguay,2024,31669405,3386588,9.3514,"importado menos exportado (ONU, por WITS)"
+Siria,2024,31912222,24637063,1.2953,lo que le vendió la Argentina (INDEC): Siria no informa
+Líbano,2024,792464,5805962,0.1365,"importado (ONU, por WITS)"
+Argentina,2025,266888011,45851378,5.8207,salida de molino al mercado interno (INYM)
+Uruguay,2025,31555497,3384688,9.323,"importado menos exportado (ONU, por WITS)"
+Chile,2025,5361699,19859921,0.27,"importado menos exportado (ONU, por WITS)"
+Siria,2025,44588526,25731836,1.7328,lo que le vendió la Argentina (INDEC): Siria no informa

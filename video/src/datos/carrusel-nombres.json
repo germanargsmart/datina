@@ -1,0 +1,607 @@
+{
+ "anio": 2024,
+ "pais": {
+  "nena": {
+   "nombres": [
+    "Isabella"
+   ],
+   "cantidad": 8347,
+   "sigue": "Valentina",
+   "sigueCantidad": 7517
+  },
+  "varon": {
+   "nombres": [
+    "Benjamín"
+   ],
+   "cantidad": 8818,
+   "sigue": "Mateo",
+   "sigueCantidad": 7894
+  }
+ },
+ "nenas": [
+  {
+   "nombre": "Isabella",
+   "codigos": [
+    "06",
+    "10",
+    "26",
+    "14",
+    "30",
+    "46",
+    "50",
+    "58",
+    "62",
+    "78",
+    "82",
+    "90"
+   ]
+  },
+  {
+   "nombre": "Valentina",
+   "codigos": [
+    "22",
+    "18",
+    "34",
+    "38",
+    "54",
+    "66",
+    "70"
+   ]
+  },
+  {
+   "nombre": "Olivia",
+   "codigos": [
+    "42",
+    "74",
+    "94",
+    "90"
+   ]
+  },
+  {
+   "nombre": "Sofía",
+   "codigos": [
+    "02"
+   ]
+  },
+  {
+   "nombre": "Victoria",
+   "codigos": [
+    "86"
+   ]
+  }
+ ],
+ "varones": [
+  {
+   "nombre": "Benjamín",
+   "codigos": [
+    "06",
+    "02",
+    "14",
+    "30",
+    "42",
+    "46",
+    "58",
+    "74",
+    "82",
+    "86"
+   ]
+  },
+  {
+   "nombre": "Gael",
+   "codigos": [
+    "26",
+    "18",
+    "34",
+    "54",
+    "62",
+    "70",
+    "78",
+    "94"
+   ]
+  },
+  {
+   "nombre": "Mateo",
+   "codigos": [
+    "22",
+    "38",
+    "50",
+    "66"
+   ]
+  },
+  {
+   "nombre": "Bautista",
+   "codigos": [
+    "90"
+   ]
+  },
+  {
+   "nombre": "Liam",
+   "codigos": [
+    "10"
+   ]
+  }
+ ],
+ "filas": [
+  {
+   "codigo": "06",
+   "nombre": "Buenos Aires",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 3467,
+    "sigue": "Valentina",
+    "sigueCantidad": 2864
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 3474,
+    "sigue": "Mateo",
+    "sigueCantidad": 2875
+   }
+  },
+  {
+   "codigo": "02",
+   "nombre": "CABA",
+   "nena": {
+    "nombres": [
+     "Sofía"
+    ],
+    "cantidad": 436,
+    "sigue": "Isabella",
+    "sigueCantidad": 347
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 431,
+    "sigue": "Mateo",
+    "sigueCantidad": 428
+   }
+  },
+  {
+   "codigo": "10",
+   "nombre": "Catamarca",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 93,
+    "sigue": "Valentina",
+    "sigueCantidad": 90
+   },
+   "varon": {
+    "nombres": [
+     "Liam"
+    ],
+    "cantidad": 80,
+    "sigue": "Mateo",
+    "sigueCantidad": 77
+   }
+  },
+  {
+   "codigo": "22",
+   "nombre": "Chaco",
+   "nena": {
+    "nombres": [
+     "Valentina"
+    ],
+    "cantidad": 200,
+    "sigue": "Sofía",
+    "sigueCantidad": 179
+   },
+   "varon": {
+    "nombres": [
+     "Mateo"
+    ],
+    "cantidad": 202,
+    "sigue": "Gael",
+    "sigueCantidad": 190
+   }
+  },
+  {
+   "codigo": "26",
+   "nombre": "Chubut",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 111,
+    "sigue": "Valentina",
+    "sigueCantidad": 96
+   },
+   "varon": {
+    "nombres": [
+     "Gael"
+    ],
+    "cantidad": 104,
+    "sigue": "Benjamín",
+    "sigueCantidad": 101
+   }
+  },
+  {
+   "codigo": "14",
+   "nombre": "Córdoba",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 690,
+    "sigue": "Emilia",
+    "sigueCantidad": 626
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 726,
+    "sigue": "Bautista",
+    "sigueCantidad": 688
+   }
+  },
+  {
+   "codigo": "18",
+   "nombre": "Corrientes",
+   "nena": {
+    "nombres": [
+     "Valentina"
+    ],
+    "cantidad": 243,
+    "sigue": "Jazmín",
+    "sigueCantidad": 196
+   },
+   "varon": {
+    "nombres": [
+     "Gael"
+    ],
+    "cantidad": 303,
+    "sigue": "Benjamín",
+    "sigueCantidad": 299
+   }
+  },
+  {
+   "codigo": "30",
+   "nombre": "Entre Ríos",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 229,
+    "sigue": "Sofía",
+    "sigueCantidad": 225
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 272,
+    "sigue": "Mateo",
+    "sigueCantidad": 245
+   }
+  },
+  {
+   "codigo": "34",
+   "nombre": "Formosa",
+   "nena": {
+    "nombres": [
+     "Valentina"
+    ],
+    "cantidad": 123,
+    "sigue": "Sofía",
+    "sigueCantidad": 116
+   },
+   "varon": {
+    "nombres": [
+     "Gael"
+    ],
+    "cantidad": 156,
+    "sigue": "Benjamín",
+    "sigueCantidad": 152
+   }
+  },
+  {
+   "codigo": "38",
+   "nombre": "Jujuy",
+   "nena": {
+    "nombres": [
+     "Valentina"
+    ],
+    "cantidad": 137,
+    "sigue": "Isabella",
+    "sigueCantidad": 121
+   },
+   "varon": {
+    "nombres": [
+     "Mateo"
+    ],
+    "cantidad": 125,
+    "sigue": "Gael",
+    "sigueCantidad": 122
+   }
+  },
+  {
+   "codigo": "42",
+   "nombre": "La Pampa",
+   "nena": {
+    "nombres": [
+     "Olivia"
+    ],
+    "cantidad": 57,
+    "sigue": "Emilia",
+    "sigueCantidad": 45
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 52,
+    "sigue": "Felipe",
+    "sigueCantidad": 48
+   }
+  },
+  {
+   "codigo": "46",
+   "nombre": "La Rioja",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 94,
+    "sigue": "Valentina",
+    "sigueCantidad": 82
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 81,
+    "sigue": "Gael",
+    "sigueCantidad": 80
+   }
+  },
+  {
+   "codigo": "50",
+   "nombre": "Mendoza",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 483,
+    "sigue": "Sofía",
+    "sigueCantidad": 366
+   },
+   "varon": {
+    "nombres": [
+     "Mateo"
+    ],
+    "cantidad": 440,
+    "sigue": "Julián",
+    "sigueCantidad": 395
+   }
+  },
+  {
+   "codigo": "54",
+   "nombre": "Misiones",
+   "nena": {
+    "nombres": [
+     "Valentina"
+    ],
+    "cantidad": 447,
+    "sigue": "Abigail",
+    "sigueCantidad": 359
+   },
+   "varon": {
+    "nombres": [
+     "Gael"
+    ],
+    "cantidad": 490,
+    "sigue": "Benjamín",
+    "sigueCantidad": 420
+   }
+  },
+  {
+   "codigo": "58",
+   "nombre": "Neuquén",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 157,
+    "sigue": "Sofía",
+    "sigueCantidad": 140
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 158,
+    "sigue": "Mateo",
+    "sigueCantidad": 140
+   }
+  },
+  {
+   "codigo": "62",
+   "nombre": "Río Negro",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 136,
+    "sigue": "Valentina",
+    "sigueCantidad": 129
+   },
+   "varon": {
+    "nombres": [
+     "Gael"
+    ],
+    "cantidad": 134,
+    "sigue": "Mateo",
+    "sigueCantidad": 126
+   }
+  },
+  {
+   "codigo": "66",
+   "nombre": "Salta",
+   "nena": {
+    "nombres": [
+     "Valentina"
+    ],
+    "cantidad": 301,
+    "sigue": "Isabella",
+    "sigueCantidad": 269
+   },
+   "varon": {
+    "nombres": [
+     "Mateo"
+    ],
+    "cantidad": 287,
+    "sigue": "Benjamín",
+    "sigueCantidad": 269
+   }
+  },
+  {
+   "codigo": "70",
+   "nombre": "San Juan",
+   "nena": {
+    "nombres": [
+     "Valentina"
+    ],
+    "cantidad": 209,
+    "sigue": "Isabella",
+    "sigueCantidad": 182
+   },
+   "varon": {
+    "nombres": [
+     "Gael"
+    ],
+    "cantidad": 212,
+    "sigue": "Bautista",
+    "sigueCantidad": 207
+   }
+  },
+  {
+   "codigo": "74",
+   "nombre": "San Luis",
+   "nena": {
+    "nombres": [
+     "Olivia"
+    ],
+    "cantidad": 98,
+    "sigue": "Valentina",
+    "sigueCantidad": 91
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 104,
+    "sigue": "Bautista",
+    "sigueCantidad": 96
+   }
+  },
+  {
+   "codigo": "78",
+   "nombre": "Santa Cruz",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 66,
+    "sigue": "Valentina",
+    "sigueCantidad": 56
+   },
+   "varon": {
+    "nombres": [
+     "Gael"
+    ],
+    "cantidad": 60,
+    "sigue": "Benjamín",
+    "sigueCantidad": 57
+   }
+  },
+  {
+   "codigo": "82",
+   "nombre": "Santa Fe",
+   "nena": {
+    "nombres": [
+     "Isabella"
+    ],
+    "cantidad": 544,
+    "sigue": "Emilia",
+    "sigueCantidad": 537
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 675,
+    "sigue": "Mateo",
+    "sigueCantidad": 565
+   }
+  },
+  {
+   "codigo": "86",
+   "nombre": "Santiago del Estero",
+   "nena": {
+    "nombres": [
+     "Victoria"
+    ],
+    "cantidad": 238,
+    "sigue": "Isabella",
+    "sigueCantidad": 224
+   },
+   "varon": {
+    "nombres": [
+     "Benjamín"
+    ],
+    "cantidad": 287,
+    "sigue": "Mateo",
+    "sigueCantidad": 247
+   }
+  },
+  {
+   "codigo": "94",
+   "nombre": "Tierra del Fuego",
+   "nena": {
+    "nombres": [
+     "Olivia"
+    ],
+    "cantidad": 30,
+    "sigue": "Isabella",
+    "sigueCantidad": 28
+   },
+   "varon": {
+    "nombres": [
+     "Gael"
+    ],
+    "cantidad": 28,
+    "sigue": "Benjamín",
+    "sigueCantidad": 27
+   }
+  },
+  {
+   "codigo": "90",
+   "nombre": "Tucumán",
+   "nena": {
+    "nombres": [
+     "Isabella",
+     "Olivia"
+    ],
+    "cantidad": 328,
+    "sigue": "Victoria",
+    "sigueCantidad": 321
+   },
+   "varon": {
+    "nombres": [
+     "Bautista"
+    ],
+    "cantidad": 312,
+    "sigue": "Gael",
+    "sigueCantidad": 302
+   }
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "titulo": "¿Cuánto se tarda en recorrer la ruta más larga de la Argentina?",
+ "conclusion": "Para hacer la 40 entera, calculá más de 8 días",
+ "temaVariedad": [
+  "ruta"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Cuánto se tarda en recorrer la ruta más larga de la Argentina?",
+   "pausa": 600,
+   "ve": "Desde adentro de un auto: una ruta recta, la cordillera al fondo y un cartel que se acerca",
+   "enfasis": ""
+  },
+  {
+   "id": "respuesta",
+   "texto": "A 80 por hora, 8 días de 8 horas al volante.",
+   "pausa": 900,
+   "ve": "El cielo pasa del día a la noche ocho veces y un contador va de \"Día 1\" a \"Día 8\". \"80 km por hora, 8 horas por día\"",
+   "enfasis": "días"
+  },
+  {
+   "id": "la40",
+   "texto": "Es la 40: pasa los 5 mil kilómetros y une 11 provincias.",
+   "pausa": 700,
+   "ve": "El cartel de la 40 llena la pantalla y se abre en el mapa del país, con la línea entera",
+   "enfasis": "40:"
+  },
+  {
+   "id": "santa-cruz",
+   "texto": "Empieza en Santa Cruz, junto al mar, y solo ahí se van 2 días.",
+   "pausa": 700,
+   "ve": "El auto avanza por la estepa. Santa Cruz se enciende en el mapa: \"1.317 km\". El contador llega a \"Día 2\"",
+   "enfasis": "2"
+  },
+  {
+   "id": "tucuman",
+   "texto": "Tucumán, en cambio, se cruza en unos 30 minutos.",
+   "pausa": 800,
+   "ve": "La línea sube rápido por siete provincias y pasa por Tucumán en un parpadeo: \"38 km\"",
+   "enfasis": "30"
+  },
+  {
+   "id": "giro",
+   "texto": "Pero la cuenta tiene una trampa: supone que todo es asfalto.",
+   "pausa": 500,
+   "ve": "El auto pasa del asfalto al ripio: la imagen tiembla y el contador se frena",
+   "enfasis": "trampa."
+  },
+  {
+   "id": "excepcion",
+   "texto": "Entre las rutas nacionales, 9 de cada 10 kilómetros están pavimentados.",
+   "pausa": 800,
+   "ve": "Diez tramos en fila, nueve grises y uno de tierra. \"90,9% pavimentado, 2023\"",
+   "enfasis": "9"
+  },
+  {
+   "id": "tramos",
+   "texto": "En la 40 todavía quedan partes sin asfaltar, sobre todo en el norte.",
+   "pausa": 800,
+   "ve": "Un camino de montaña con la huella marcada. En el mapa, la línea se vuelve punteada en Salta y Jujuy. \"Al menos 750 km, según el mapa del IGN\"",
+   "enfasis": "norte."
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: para hacer la 40 entera, calculá más de 8 días.",
+   "pausa": 1000,
+   "ve": "El auto llega a La Quiaca, en el límite con Bolivia. El contador queda en \"Día 8\" y la línea del mapa, completa",
+   "enfasis": "más"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Vos por qué provincia arrancarías?",
+   "pausa": 400,
+   "ve": "Las once provincias con su nombre y la pregunta en grande",
+   "enfasis": "provincia"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

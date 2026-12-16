@@ -1,0 +1,3779 @@
+{
+ "anio": 2025,
+ "mesSueldos": "2026-09",
+ "mesPetroleo": "2026-08",
+ "mesPetroleoAntes": "2016-08",
+ "produccion": [
+  {
+   "nombre": "CABA",
+   "anio": 2022,
+   "vab": 119005.6,
+   "petroleo": 0.6,
+   "indice": 290.8
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2022,
+   "vab": 196508.7,
+   "petroleo": 0.1,
+   "indice": 86.1
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2022,
+   "vab": 3822.8,
+   "petroleo": 0,
+   "indice": 67.1
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2022,
+   "vab": 51702.6,
+   "petroleo": 0,
+   "indice": 100.5
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2022,
+   "vab": 7697.1,
+   "petroleo": 0,
+   "indice": 49.4
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2022,
+   "vab": 9739.4,
+   "petroleo": 0,
+   "indice": 62.4
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2022,
+   "vab": 11501.8,
+   "petroleo": 26.7,
+   "indice": 146.9
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2022,
+   "vab": 16833.7,
+   "petroleo": 0,
+   "indice": 88.6
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2022,
+   "vab": 3605.8,
+   "petroleo": 0.4,
+   "indice": 44.3
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2022,
+   "vab": 6528.9,
+   "petroleo": 0.1,
+   "indice": 62.6
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2022,
+   "vab": 6448.6,
+   "petroleo": 7.4,
+   "indice": 131.5
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2022,
+   "vab": 3480.6,
+   "petroleo": 0,
+   "indice": 66.6
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2022,
+   "vab": 19870.1,
+   "petroleo": 7.3,
+   "indice": 74.6
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2022,
+   "vab": 8042.8,
+   "petroleo": 0,
+   "indice": 46.7
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2022,
+   "vab": 20644.8,
+   "petroleo": 49.7,
+   "indice": 228.5
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2022,
+   "vab": 8519.6,
+   "petroleo": 8.3,
+   "indice": 83.7
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2022,
+   "vab": 11115.3,
+   "petroleo": 1.9,
+   "indice": 57.8
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2022,
+   "vab": 7867.5,
+   "petroleo": 0,
+   "indice": 71.7
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2022,
+   "vab": 6238.6,
+   "petroleo": 0,
+   "indice": 90.2
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2022,
+   "vab": 8355.6,
+   "petroleo": 24.6,
+   "indice": 190.6
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2022,
+   "vab": 48267.8,
+   "petroleo": 0,
+   "indice": 100.3
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2022,
+   "vab": 10959.1,
+   "petroleo": 0,
+   "indice": 80
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2022,
+   "vab": 11887.8,
+   "petroleo": 0,
+   "indice": 51.6
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2022,
+   "vab": 5859.8,
+   "petroleo": 6.2,
+   "indice": 248.8
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2023,
+   "vab": 119427.6,
+   "petroleo": 0.6,
+   "indice": 298.2
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2023,
+   "vab": 192839.6,
+   "petroleo": 0.1,
+   "indice": 85.9
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2023,
+   "vab": 4046.5,
+   "petroleo": 0,
+   "indice": 72
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2023,
+   "vab": 48115.7,
+   "petroleo": 0,
+   "indice": 94.9
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2023,
+   "vab": 7849.6,
+   "petroleo": 0,
+   "indice": 51
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2023,
+   "vab": 9488.9,
+   "petroleo": 0,
+   "indice": 61.6
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2023,
+   "vab": 11290,
+   "petroleo": 26.9,
+   "indice": 146.3
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2023,
+   "vab": 16144.8,
+   "petroleo": 0,
+   "indice": 86.2
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2023,
+   "vab": 3498.8,
+   "petroleo": 0.4,
+   "indice": 43.6
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2023,
+   "vab": 6700.4,
+   "petroleo": 0,
+   "indice": 65.2
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2023,
+   "vab": 6125.9,
+   "petroleo": 7.4,
+   "indice": 126.8
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2023,
+   "vab": 3459.7,
+   "petroleo": 0,
+   "indice": 67.1
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2023,
+   "vab": 19742.5,
+   "petroleo": 7.3,
+   "indice": 75.2
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2023,
+   "vab": 7924.6,
+   "petroleo": 0,
+   "indice": 46.5
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2023,
+   "vab": 23058,
+   "petroleo": 52.6,
+   "indice": 257.8
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2023,
+   "vab": 8512.8,
+   "petroleo": 7.8,
+   "indice": 84.6
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2023,
+   "vab": 11474.9,
+   "petroleo": 1.7,
+   "indice": 60.4
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2023,
+   "vab": 7762.2,
+   "petroleo": 0,
+   "indice": 71.6
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2023,
+   "vab": 6114.7,
+   "petroleo": 0,
+   "indice": 89.4
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2023,
+   "vab": 8377.1,
+   "petroleo": 24.5,
+   "indice": 194.3
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2023,
+   "vab": 46566.7,
+   "petroleo": 0,
+   "indice": 98.3
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2023,
+   "vab": 9486.7,
+   "petroleo": 0,
+   "indice": 70.1
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2023,
+   "vab": 11569,
+   "petroleo": 0,
+   "indice": 50.9
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2023,
+   "vab": 5614.2,
+   "petroleo": 5.6,
+   "indice": 241.3
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2024,
+   "vab": 116657.1,
+   "petroleo": 0.7,
+   "indice": 297.4
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2024,
+   "vab": 186573.2,
+   "petroleo": 0.1,
+   "indice": 84.4
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2024,
+   "vab": 3821.5,
+   "petroleo": 0,
+   "indice": 68.9
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2024,
+   "vab": 50079.3,
+   "petroleo": 0,
+   "indice": 100.1
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2024,
+   "vab": 7425.6,
+   "petroleo": 0,
+   "indice": 48.8
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2024,
+   "vab": 8858.9,
+   "petroleo": 0,
+   "indice": 58.2
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2024,
+   "vab": 11059.3,
+   "petroleo": 25.4,
+   "indice": 145.2
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2024,
+   "vab": 16147.7,
+   "petroleo": 0,
+   "indice": 87.5
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2024,
+   "vab": 3054.2,
+   "petroleo": 0.4,
+   "indice": 38.6
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2024,
+   "vab": 6056.4,
+   "petroleo": 0.1,
+   "indice": 59.8
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2024,
+   "vab": 6118.8,
+   "petroleo": 6.5,
+   "indice": 128.4
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2024,
+   "vab": 3212.2,
+   "petroleo": 0,
+   "indice": 63.1
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2024,
+   "vab": 19535.1,
+   "petroleo": 7.4,
+   "indice": 75.5
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2024,
+   "vab": 7502.8,
+   "petroleo": 0,
+   "indice": 44.4
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2024,
+   "vab": 25739.7,
+   "petroleo": 56.4,
+   "indice": 290.7
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2024,
+   "vab": 8443.4,
+   "petroleo": 7.4,
+   "indice": 84.9
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2024,
+   "vab": 11136,
+   "petroleo": 1.5,
+   "indice": 59.3
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2024,
+   "vab": 7686.9,
+   "petroleo": 0,
+   "indice": 71.7
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2024,
+   "vab": 5564.5,
+   "petroleo": 0,
+   "indice": 82.3
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2024,
+   "vab": 8002.2,
+   "petroleo": 24.6,
+   "indice": 188.6
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2024,
+   "vab": 48708.2,
+   "petroleo": 0,
+   "indice": 104.4
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2024,
+   "vab": 9284.5,
+   "petroleo": 0,
+   "indice": 69.5
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2024,
+   "vab": 11101.5,
+   "petroleo": 0,
+   "indice": 49.5
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2024,
+   "vab": 4881.8,
+   "petroleo": 5.4,
+   "indice": 212.4
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2025,
+   "vab": 121664.7,
+   "petroleo": 0.7,
+   "indice": 301.4
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2025,
+   "vab": 189939.3,
+   "petroleo": 0.1,
+   "indice": 83.1
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2025,
+   "vab": 3927.3,
+   "petroleo": 0,
+   "indice": 68.2
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2025,
+   "vab": 53083.7,
+   "petroleo": 0,
+   "indice": 102.3
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2025,
+   "vab": 7857.9,
+   "petroleo": 0,
+   "indice": 49.8
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2025,
+   "vab": 8934,
+   "petroleo": 0,
+   "indice": 56.4
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2025,
+   "vab": 11020.5,
+   "petroleo": 24.1,
+   "indice": 139.6
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2025,
+   "vab": 16732.4,
+   "petroleo": 0,
+   "indice": 87.5
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2025,
+   "vab": 3407.3,
+   "petroleo": 0.3,
+   "indice": 41.5
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2025,
+   "vab": 6400.2,
+   "petroleo": 0,
+   "indice": 61
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2025,
+   "vab": 5943,
+   "petroleo": 5.8,
+   "indice": 120.3
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2025,
+   "vab": 3288.8,
+   "petroleo": 0,
+   "indice": 62.2
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2025,
+   "vab": 20378.7,
+   "petroleo": 6.6,
+   "indice": 75.9
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2025,
+   "vab": 7742.6,
+   "petroleo": 0,
+   "indice": 43.9
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2025,
+   "vab": 29267.5,
+   "petroleo": 58.3,
+   "indice": 317.7
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2025,
+   "vab": 8850.6,
+   "petroleo": 7.1,
+   "indice": 85.6
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2025,
+   "vab": 11170.6,
+   "petroleo": 1.2,
+   "indice": 57.3
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2025,
+   "vab": 8036,
+   "petroleo": 0,
+   "indice": 72.2
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2025,
+   "vab": 5588.1,
+   "petroleo": 0,
+   "indice": 79.5
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2025,
+   "vab": 7810.9,
+   "petroleo": 22.8,
+   "indice": 177.9
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2025,
+   "vab": 50693.3,
+   "petroleo": 0,
+   "indice": 105
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2025,
+   "vab": 9182.8,
+   "petroleo": 0,
+   "indice": 66.3
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2025,
+   "vab": 11737.3,
+   "petroleo": 0,
+   "indice": 50.5
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2025,
+   "vab": 5168.8,
+   "petroleo": 3.5,
+   "indice": 216.6
+  }
+ ],
+ "serieFundar": [
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2004,
+   "indice": 83.6
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2005,
+   "indice": 83.6
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2006,
+   "indice": 83.3
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2007,
+   "indice": 82.5
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2008,
+   "indice": 83.2
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2009,
+   "indice": 82.6
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2010,
+   "indice": 84
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2011,
+   "indice": 84.6
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2012,
+   "indice": 85.4
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2013,
+   "indice": 85.1
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2014,
+   "indice": 83.6
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2015,
+   "indice": 84
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2016,
+   "indice": 84
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2017,
+   "indice": 84
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2018,
+   "indice": 83.5
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2019,
+   "indice": 82.7
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2020,
+   "indice": 83.3
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2021,
+   "indice": 83.8
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2022,
+   "indice": 84.1
+  },
+  {
+   "nombre": "Buenos Aires",
+   "anio": 2023,
+   "indice": 83.8
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2004,
+   "indice": 265.1
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2005,
+   "indice": 267.2
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2006,
+   "indice": 272.5
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2007,
+   "indice": 280.8
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2008,
+   "indice": 285.7
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2009,
+   "indice": 297.6
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2010,
+   "indice": 289.3
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2011,
+   "indice": 290.8
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2012,
+   "indice": 293.4
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2013,
+   "indice": 290.1
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2014,
+   "indice": 292
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2015,
+   "indice": 291.2
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2016,
+   "indice": 297.9
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2017,
+   "indice": 299.6
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2018,
+   "indice": 305.9
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2019,
+   "indice": 298.8
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2020,
+   "indice": 293.8
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2021,
+   "indice": 292.9
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2022,
+   "indice": 295.2
+  },
+  {
+   "nombre": "CABA",
+   "anio": 2023,
+   "indice": 303.5
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2004,
+   "indice": 102.7
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2005,
+   "indice": 105.7
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2006,
+   "indice": 103.3
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2007,
+   "indice": 98.5
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2008,
+   "indice": 91.1
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2009,
+   "indice": 88
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2010,
+   "indice": 81.7
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2011,
+   "indice": 77.1
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2012,
+   "indice": 80
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2013,
+   "indice": 75
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2014,
+   "indice": 78.7
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2015,
+   "indice": 69.4
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2016,
+   "indice": 71.1
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2017,
+   "indice": 68.3
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2018,
+   "indice": 67
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2019,
+   "indice": 61.6
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2020,
+   "indice": 61.7
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2021,
+   "indice": 65.1
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2022,
+   "indice": 69
+  },
+  {
+   "nombre": "Catamarca",
+   "anio": 2023,
+   "indice": 75.2
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2004,
+   "indice": 51
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2005,
+   "indice": 52.2
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2006,
+   "indice": 53.3
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2007,
+   "indice": 53.8
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2008,
+   "indice": 54.8
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2009,
+   "indice": 55.4
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2010,
+   "indice": 56.8
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2011,
+   "indice": 59.5
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2012,
+   "indice": 55
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2013,
+   "indice": 56.5
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2014,
+   "indice": 62.1
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2015,
+   "indice": 59.7
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2016,
+   "indice": 60.3
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2017,
+   "indice": 61.1
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2018,
+   "indice": 62
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2019,
+   "indice": 59.6
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2020,
+   "indice": 61.8
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2021,
+   "indice": 59.8
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2022,
+   "indice": 61.4
+  },
+  {
+   "nombre": "Chaco",
+   "anio": 2023,
+   "indice": 60.7
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2004,
+   "indice": 196
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2005,
+   "indice": 185.4
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2006,
+   "indice": 188.2
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2007,
+   "indice": 175.5
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2008,
+   "indice": 169.3
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2009,
+   "indice": 168.2
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2010,
+   "indice": 161.8
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2011,
+   "indice": 158.2
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2012,
+   "indice": 153.4
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2013,
+   "indice": 153.4
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2014,
+   "indice": 159
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2015,
+   "indice": 154.9
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2016,
+   "indice": 151.1
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2017,
+   "indice": 150.3
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2018,
+   "indice": 152.6
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2019,
+   "indice": 155.8
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2020,
+   "indice": 154.1
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2021,
+   "indice": 144
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2022,
+   "indice": 138
+  },
+  {
+   "nombre": "Chubut",
+   "anio": 2023,
+   "indice": 136.2
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2004,
+   "indice": 46
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2005,
+   "indice": 47.9
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2006,
+   "indice": 46.9
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2007,
+   "indice": 46.4
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2008,
+   "indice": 46.7
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2009,
+   "indice": 48
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2010,
+   "indice": 46.2
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2011,
+   "indice": 48.2
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2012,
+   "indice": 49.2
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2013,
+   "indice": 49.4
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2014,
+   "indice": 50.5
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2015,
+   "indice": 50.6
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2016,
+   "indice": 50.7
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2017,
+   "indice": 51.9
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2018,
+   "indice": 54
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2019,
+   "indice": 53
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2020,
+   "indice": 53.7
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2021,
+   "indice": 53.2
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2022,
+   "indice": 51.7
+  },
+  {
+   "nombre": "Corrientes",
+   "anio": 2023,
+   "indice": 53.6
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2004,
+   "indice": 93.5
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2005,
+   "indice": 99.8
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2006,
+   "indice": 98.8
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2007,
+   "indice": 103.9
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2008,
+   "indice": 102.8
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2009,
+   "indice": 99.3
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2010,
+   "indice": 102.1
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2011,
+   "indice": 101.2
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2012,
+   "indice": 97.9
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2013,
+   "indice": 103
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2014,
+   "indice": 103.5
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2015,
+   "indice": 104.7
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2016,
+   "indice": 105.4
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2017,
+   "indice": 104.8
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2018,
+   "indice": 100.6
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2019,
+   "indice": 104.6
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2020,
+   "indice": 103.3
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2021,
+   "indice": 104.8
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2022,
+   "indice": 102.8
+  },
+  {
+   "nombre": "Córdoba",
+   "anio": 2023,
+   "indice": 96.8
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2004,
+   "indice": 80.8
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2005,
+   "indice": 83.2
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2006,
+   "indice": 82.6
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2007,
+   "indice": 84.7
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2008,
+   "indice": 83.9
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2009,
+   "indice": 82.4
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2010,
+   "indice": 86.3
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2011,
+   "indice": 85.7
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2012,
+   "indice": 86.7
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2013,
+   "indice": 87.7
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2014,
+   "indice": 88.2
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2015,
+   "indice": 88.9
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2016,
+   "indice": 86.8
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2017,
+   "indice": 88.9
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2018,
+   "indice": 87.8
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2019,
+   "indice": 90.6
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2020,
+   "indice": 93.8
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2021,
+   "indice": 90.7
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2022,
+   "indice": 91.2
+  },
+  {
+   "nombre": "Entre Ríos",
+   "anio": 2023,
+   "indice": 88.8
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2004,
+   "indice": 41.3
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2005,
+   "indice": 42.6
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2006,
+   "indice": 42.2
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2007,
+   "indice": 42.2
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2008,
+   "indice": 40.4
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2009,
+   "indice": 42.7
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2010,
+   "indice": 40.7
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2011,
+   "indice": 42.1
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2012,
+   "indice": 42.8
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2013,
+   "indice": 42.9
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2014,
+   "indice": 43.3
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2015,
+   "indice": 44.7
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2016,
+   "indice": 45.6
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2017,
+   "indice": 45.6
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2018,
+   "indice": 46.7
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2019,
+   "indice": 44.8
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2020,
+   "indice": 46.2
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2021,
+   "indice": 46.9
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2022,
+   "indice": 48.2
+  },
+  {
+   "nombre": "Formosa",
+   "anio": 2023,
+   "indice": 48
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2004,
+   "indice": 53.2
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2005,
+   "indice": 51.3
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2006,
+   "indice": 50.7
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2007,
+   "indice": 50.7
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2008,
+   "indice": 51.1
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2009,
+   "indice": 53.5
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2010,
+   "indice": 53.6
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2011,
+   "indice": 53.4
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2012,
+   "indice": 55.4
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2013,
+   "indice": 54.3
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2014,
+   "indice": 55.7
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2015,
+   "indice": 56.7
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2016,
+   "indice": 55.8
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2017,
+   "indice": 55.9
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2018,
+   "indice": 56.8
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2019,
+   "indice": 58.4
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2020,
+   "indice": 60.1
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2021,
+   "indice": 61.2
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2022,
+   "indice": 64
+  },
+  {
+   "nombre": "Jujuy",
+   "anio": 2023,
+   "indice": 67.3
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2004,
+   "indice": 113.7
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2005,
+   "indice": 125.7
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2006,
+   "indice": 117.4
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2007,
+   "indice": 122.1
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2008,
+   "indice": 127.4
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2009,
+   "indice": 125.5
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2010,
+   "indice": 122.2
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2011,
+   "indice": 124.2
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2012,
+   "indice": 126.3
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2013,
+   "indice": 124.9
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2014,
+   "indice": 121.4
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2015,
+   "indice": 124.8
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2016,
+   "indice": 132.3
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2017,
+   "indice": 125.3
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2018,
+   "indice": 126.8
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2019,
+   "indice": 132.1
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2020,
+   "indice": 131.9
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2021,
+   "indice": 129.1
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2022,
+   "indice": 134.8
+  },
+  {
+   "nombre": "La Pampa",
+   "anio": 2023,
+   "indice": 130.6
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2004,
+   "indice": 75.6
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2005,
+   "indice": 74.2
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2006,
+   "indice": 71.9
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2007,
+   "indice": 72.5
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2008,
+   "indice": 68.5
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2009,
+   "indice": 69.6
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2010,
+   "indice": 69.4
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2011,
+   "indice": 69.2
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2012,
+   "indice": 67.4
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2013,
+   "indice": 68.9
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2014,
+   "indice": 67.5
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2015,
+   "indice": 66.9
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2016,
+   "indice": 67.2
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2017,
+   "indice": 67.4
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2018,
+   "indice": 66.6
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2019,
+   "indice": 65.8
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2020,
+   "indice": 64.3
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2021,
+   "indice": 64.1
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2022,
+   "indice": 65.7
+  },
+  {
+   "nombre": "La Rioja",
+   "anio": 2023,
+   "indice": 66.2
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2004,
+   "indice": 91.3
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2005,
+   "indice": 86.5
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2006,
+   "indice": 88.2
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2007,
+   "indice": 86.8
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2008,
+   "indice": 86.7
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2009,
+   "indice": 86.6
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2010,
+   "indice": 82.2
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2011,
+   "indice": 82.3
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2012,
+   "indice": 84.1
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2013,
+   "indice": 82.7
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2014,
+   "indice": 82
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2015,
+   "indice": 82.6
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2016,
+   "indice": 80.4
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2017,
+   "indice": 79.2
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2018,
+   "indice": 81.4
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2019,
+   "indice": 81.5
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2020,
+   "indice": 78.2
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2021,
+   "indice": 75.5
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2022,
+   "indice": 74.3
+  },
+  {
+   "nombre": "Mendoza",
+   "anio": 2023,
+   "indice": 75
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2004,
+   "indice": 49.4
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2005,
+   "indice": 48
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2006,
+   "indice": 46.8
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2007,
+   "indice": 45.2
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2008,
+   "indice": 42.9
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2009,
+   "indice": 43
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2010,
+   "indice": 42.1
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2011,
+   "indice": 42.4
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2012,
+   "indice": 43.4
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2013,
+   "indice": 44.2
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2014,
+   "indice": 45.4
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2015,
+   "indice": 45.4
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2016,
+   "indice": 45.2
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2017,
+   "indice": 45
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2018,
+   "indice": 45.5
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2019,
+   "indice": 45.1
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2020,
+   "indice": 47.8
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2021,
+   "indice": 48.5
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2022,
+   "indice": 47.7
+  },
+  {
+   "nombre": "Misiones",
+   "anio": 2023,
+   "indice": 47.6
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2004,
+   "indice": 242.1
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2005,
+   "indice": 217.1
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2006,
+   "indice": 206.8
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2007,
+   "indice": 194.5
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2008,
+   "indice": 187
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2009,
+   "indice": 187.2
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2010,
+   "indice": 169.5
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2011,
+   "indice": 159.9
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2012,
+   "indice": 154.9
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2013,
+   "indice": 150.6
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2014,
+   "indice": 158.1
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2015,
+   "indice": 161.3
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2016,
+   "indice": 161.3
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2017,
+   "indice": 155.6
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2018,
+   "indice": 169
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2019,
+   "indice": 186.9
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2020,
+   "indice": 194.3
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2021,
+   "indice": 205.5
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2022,
+   "indice": 231.8
+  },
+  {
+   "nombre": "Neuquén",
+   "anio": 2023,
+   "indice": 262
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2004,
+   "indice": 91
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2005,
+   "indice": 91
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2006,
+   "indice": 92.4
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2007,
+   "indice": 89.3
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2008,
+   "indice": 87.5
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2009,
+   "indice": 89.7
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2010,
+   "indice": 86
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2011,
+   "indice": 87.4
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2012,
+   "indice": 90
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2013,
+   "indice": 90.6
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2014,
+   "indice": 90
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2015,
+   "indice": 90
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2016,
+   "indice": 89
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2017,
+   "indice": 87.5
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2018,
+   "indice": 90.1
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2019,
+   "indice": 89.8
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2020,
+   "indice": 89.9
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2021,
+   "indice": 86.5
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2022,
+   "indice": 84.8
+  },
+  {
+   "nombre": "Río Negro",
+   "anio": 2023,
+   "indice": 85.8
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2004,
+   "indice": 59.6
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2005,
+   "indice": 58.4
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2006,
+   "indice": 59.3
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2007,
+   "indice": 58.7
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2008,
+   "indice": 58.7
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2009,
+   "indice": 59.3
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2010,
+   "indice": 58
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2011,
+   "indice": 57.8
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2012,
+   "indice": 55.4
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2013,
+   "indice": 51.8
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2014,
+   "indice": 55.4
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2015,
+   "indice": 57.9
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2016,
+   "indice": 57.1
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2017,
+   "indice": 57.5
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2018,
+   "indice": 58.3
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2019,
+   "indice": 59.7
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2020,
+   "indice": 60.6
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2021,
+   "indice": 59.1
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2022,
+   "indice": 58.4
+  },
+  {
+   "nombre": "Salta",
+   "anio": 2023,
+   "indice": 61.6
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2004,
+   "indice": 68.6
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2005,
+   "indice": 68.8
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2006,
+   "indice": 71.4
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2007,
+   "indice": 70.4
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2008,
+   "indice": 72.4
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2009,
+   "indice": 77.5
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2010,
+   "indice": 82
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2011,
+   "indice": 81.8
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2012,
+   "indice": 83.7
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2013,
+   "indice": 83.9
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2014,
+   "indice": 81.2
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2015,
+   "indice": 76.4
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2016,
+   "indice": 74.4
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2017,
+   "indice": 74.1
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2018,
+   "indice": 74.9
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2019,
+   "indice": 73.8
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2020,
+   "indice": 73.5
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2021,
+   "indice": 74.2
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2022,
+   "indice": 75.1
+  },
+  {
+   "nombre": "San Juan",
+   "anio": 2023,
+   "indice": 75.2
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2004,
+   "indice": 105.6
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2005,
+   "indice": 102.1
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2006,
+   "indice": 97.3
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2007,
+   "indice": 95.3
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2008,
+   "indice": 94.3
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2009,
+   "indice": 94.1
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2010,
+   "indice": 90.8
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2011,
+   "indice": 91.2
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2012,
+   "indice": 90.9
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2013,
+   "indice": 94.9
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2014,
+   "indice": 94.2
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2015,
+   "indice": 96.6
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2016,
+   "indice": 95.4
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2017,
+   "indice": 94
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2018,
+   "indice": 91
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2019,
+   "indice": 90
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2020,
+   "indice": 86.8
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2021,
+   "indice": 92.3
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2022,
+   "indice": 91.5
+  },
+  {
+   "nombre": "San Luis",
+   "anio": 2023,
+   "indice": 90.3
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2004,
+   "indice": 312.3
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2005,
+   "indice": 284.4
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2006,
+   "indice": 280
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2007,
+   "indice": 252.6
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2008,
+   "indice": 237.3
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2009,
+   "indice": 250.6
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2010,
+   "indice": 226.8
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2011,
+   "indice": 210.3
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2012,
+   "indice": 224.2
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2013,
+   "indice": 217.6
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2014,
+   "indice": 220.3
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2015,
+   "indice": 230.3
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2016,
+   "indice": 214
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2017,
+   "indice": 200.5
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2018,
+   "indice": 200
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2019,
+   "indice": 195.8
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2020,
+   "indice": 185.2
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2021,
+   "indice": 175.6
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2022,
+   "indice": 167.3
+  },
+  {
+   "nombre": "Santa Cruz",
+   "anio": 2023,
+   "indice": 167.6
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2004,
+   "indice": 103.2
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2005,
+   "indice": 105
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2006,
+   "indice": 103
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2007,
+   "indice": 102.6
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2008,
+   "indice": 102.2
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2009,
+   "indice": 97.5
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2010,
+   "indice": 103
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2011,
+   "indice": 100.8
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2012,
+   "indice": 98.9
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2013,
+   "indice": 101.3
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2014,
+   "indice": 99.8
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2015,
+   "indice": 99.4
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2016,
+   "indice": 96.4
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2017,
+   "indice": 99.7
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2018,
+   "indice": 98
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2019,
+   "indice": 100.9
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2020,
+   "indice": 103.5
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2021,
+   "indice": 105.8
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2022,
+   "indice": 102.7
+  },
+  {
+   "nombre": "Santa Fe",
+   "anio": 2023,
+   "indice": 100.6
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2004,
+   "indice": 57.8
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2005,
+   "indice": 53.3
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2006,
+   "indice": 61.1
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2007,
+   "indice": 63.3
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2008,
+   "indice": 63.6
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2009,
+   "indice": 57.7
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2010,
+   "indice": 69.1
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2011,
+   "indice": 69.5
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2012,
+   "indice": 64.9
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2013,
+   "indice": 71.4
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2014,
+   "indice": 84.2
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2015,
+   "indice": 80.6
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2016,
+   "indice": 84.8
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2017,
+   "indice": 87.5
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2018,
+   "indice": 79.3
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2019,
+   "indice": 84.7
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2020,
+   "indice": 84.7
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2021,
+   "indice": 82.5
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2022,
+   "indice": 84.2
+  },
+  {
+   "nombre": "Santiago del Estero",
+   "anio": 2023,
+   "indice": 73.8
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2004,
+   "indice": 280.2
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2005,
+   "indice": 274.1
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2006,
+   "indice": 282.7
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2007,
+   "indice": 266.7
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2008,
+   "indice": 251.9
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2009,
+   "indice": 236.3
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2010,
+   "indice": 264.8
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2011,
+   "indice": 305.6
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2012,
+   "indice": 327.8
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2013,
+   "indice": 315.3
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2014,
+   "indice": 280.7
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2015,
+   "indice": 277.8
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2016,
+   "indice": 266.2
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2017,
+   "indice": 256.9
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2018,
+   "indice": 257.4
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2019,
+   "indice": 233.3
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2020,
+   "indice": 238.3
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2021,
+   "indice": 243.8
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2022,
+   "indice": 245.5
+  },
+  {
+   "nombre": "Tierra del Fuego",
+   "anio": 2023,
+   "indice": 234.5
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2004,
+   "indice": 49.4
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2005,
+   "indice": 49.9
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2006,
+   "indice": 51.4
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2007,
+   "indice": 51.1
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2008,
+   "indice": 51.9
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2009,
+   "indice": 52.7
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2010,
+   "indice": 50.9
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2011,
+   "indice": 52.3
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2012,
+   "indice": 52.4
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2013,
+   "indice": 50.9
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2014,
+   "indice": 50.7
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2015,
+   "indice": 50.6
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2016,
+   "indice": 52.5
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2017,
+   "indice": 52.7
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2018,
+   "indice": 54.6
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2019,
+   "indice": 55.8
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2020,
+   "indice": 55.7
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2021,
+   "indice": 54.9
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2022,
+   "indice": 52.6
+  },
+  {
+   "nombre": "Tucumán",
+   "anio": 2023,
+   "indice": 51.9
+  }
+ ],
+ "petroleo": {
+  "antes": 21.071552468831822,
+  "hoy": 72.94850401045446
+ },
+ "sueldos": {
+  "neuquen": 4488822,
+  "santaCruz": 4095453,
+  "caba": 2830951,
+  "pais": 2368158,
+  "petroleo": 9684511,
+  "comercio": 2123239,
+  "sinPetroleo": 3515934.913601855
+ },
+ "puestos": {
+  "petroleo": 25355,
+  "total": 160763,
+  "trimestre": "2T2026",
+  "cuota": 0.1577166387788235,
+  "masa": 0.34026934530630587
+ },
+ "lineaSueldos": [
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-01",
+   "sueldo": 387987
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-01",
+   "sueldo": 407343
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-01",
+   "sueldo": 241706
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-02",
+   "sueldo": 421044
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-02",
+   "sueldo": 473547
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-02",
+   "sueldo": 249423
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-03",
+   "sueldo": 466247
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-03",
+   "sueldo": 500151
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-03",
+   "sueldo": 276740
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-04",
+   "sueldo": 486359
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-04",
+   "sueldo": 493882
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-04",
+   "sueldo": 287935
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-05",
+   "sueldo": 524166
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-05",
+   "sueldo": 549986
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-05",
+   "sueldo": 303250
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-06",
+   "sueldo": 795957
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-06",
+   "sueldo": 879460
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-06",
+   "sueldo": 458848
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-07",
+   "sueldo": 640029
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-07",
+   "sueldo": 709218
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-07",
+   "sueldo": 352070
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-08",
+   "sueldo": 664035
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-08",
+   "sueldo": 742638
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-08",
+   "sueldo": 389265
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-09",
+   "sueldo": 728615
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-09",
+   "sueldo": 810311
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-09",
+   "sueldo": 431695
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-10",
+   "sueldo": 796245
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-10",
+   "sueldo": 840371
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-10",
+   "sueldo": 473146
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-11",
+   "sueldo": 870212
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-11",
+   "sueldo": 890707
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-11",
+   "sueldo": 521739
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2023-12",
+   "sueldo": 1382093
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2023-12",
+   "sueldo": 1417625
+  },
+  {
+   "zona": "Total",
+   "mes": "2023-12",
+   "sueldo": 841142
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-01",
+   "sueldo": 1190052
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-01",
+   "sueldo": 1317570
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-01",
+   "sueldo": 756220
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-02",
+   "sueldo": 1446742
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-02",
+   "sueldo": 1660175
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-02",
+   "sueldo": 858707
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-03",
+   "sueldo": 1627214
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-03",
+   "sueldo": 1649110
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-03",
+   "sueldo": 948559
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-04",
+   "sueldo": 1881753
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-04",
+   "sueldo": 1925700
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-04",
+   "sueldo": 1056040
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-05",
+   "sueldo": 1947590
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-05",
+   "sueldo": 1989746
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-05",
+   "sueldo": 1076244
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-06",
+   "sueldo": 2952613
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-06",
+   "sueldo": 3215023
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-06",
+   "sueldo": 1627775
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-07",
+   "sueldo": 2157378
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-07",
+   "sueldo": 2370315
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-07",
+   "sueldo": 1219882
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-08",
+   "sueldo": 2236147
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-08",
+   "sueldo": 2493067
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-08",
+   "sueldo": 1259287
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-09",
+   "sueldo": 2302708
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-09",
+   "sueldo": 2443860
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-09",
+   "sueldo": 1304721
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-10",
+   "sueldo": 2445337
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-10",
+   "sueldo": 2408795
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-10",
+   "sueldo": 1377017
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-11",
+   "sueldo": 2622250
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-11",
+   "sueldo": 2497841
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-11",
+   "sueldo": 1411222
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2024-12",
+   "sueldo": 3704001
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2024-12",
+   "sueldo": 3660550
+  },
+  {
+   "zona": "Total",
+   "mes": "2024-12",
+   "sueldo": 2126400
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-01",
+   "sueldo": 2687301
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-01",
+   "sueldo": 2829831
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-01",
+   "sueldo": 1597652
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-02",
+   "sueldo": 2784712
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-02",
+   "sueldo": 3202216
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-02",
+   "sueldo": 1595767
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-03",
+   "sueldo": 3003650
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-03",
+   "sueldo": 2955128
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-03",
+   "sueldo": 1676933
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-04",
+   "sueldo": 3113407
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-04",
+   "sueldo": 2816485
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-04",
+   "sueldo": 1682470
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-05",
+   "sueldo": 3013277
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-05",
+   "sueldo": 2800975
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-05",
+   "sueldo": 1636413
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-06",
+   "sueldo": 4558699
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-06",
+   "sueldo": 4216268
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-06",
+   "sueldo": 2423360
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-07",
+   "sueldo": 3131144
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-07",
+   "sueldo": 2905542
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-07",
+   "sueldo": 1745114
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-08",
+   "sueldo": 3190181
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-08",
+   "sueldo": 3172802
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-08",
+   "sueldo": 1751317
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-09",
+   "sueldo": 3262450
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-09",
+   "sueldo": 3182769
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-09",
+   "sueldo": 1788882
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-10",
+   "sueldo": 3272508
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-10",
+   "sueldo": 3196465
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-10",
+   "sueldo": 1832054
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-11",
+   "sueldo": 3268662
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-11",
+   "sueldo": 3038463
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-11",
+   "sueldo": 1845030
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2025-12",
+   "sueldo": 4756169
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2025-12",
+   "sueldo": 4486353
+  },
+  {
+   "zona": "Total",
+   "mes": "2025-12",
+   "sueldo": 2798897
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2026-01",
+   "sueldo": 3594082
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2026-01",
+   "sueldo": 3568798
+  },
+  {
+   "zona": "Total",
+   "mes": "2026-01",
+   "sueldo": 2095230
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2026-02",
+   "sueldo": 3775225
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2026-02",
+   "sueldo": 4470362
+  },
+  {
+   "zona": "Total",
+   "mes": "2026-02",
+   "sueldo": 2101331
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2026-03",
+   "sueldo": 3802219
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2026-03",
+   "sueldo": 3769974
+  },
+  {
+   "zona": "Total",
+   "mes": "2026-03",
+   "sueldo": 2170796
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2026-04",
+   "sueldo": 4207389
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2026-04",
+   "sueldo": 3733248
+  },
+  {
+   "zona": "Total",
+   "mes": "2026-04",
+   "sueldo": 2229493
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2026-05",
+   "sueldo": 4094026
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2026-05",
+   "sueldo": 3759835
+  },
+  {
+   "zona": "Total",
+   "mes": "2026-05",
+   "sueldo": 2149542
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2026-06",
+   "sueldo": 5662574
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2026-06",
+   "sueldo": 5578652
+  },
+  {
+   "zona": "Total",
+   "mes": "2026-06",
+   "sueldo": 3182544
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2026-07",
+   "sueldo": 4103165
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2026-07",
+   "sueldo": 4242397
+  },
+  {
+   "zona": "Total",
+   "mes": "2026-07",
+   "sueldo": 2256104
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2026-08",
+   "sueldo": 4301761
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2026-08",
+   "sueldo": 4215753
+  },
+  {
+   "zona": "Total",
+   "mes": "2026-08",
+   "sueldo": 2303207
+  },
+  {
+   "zona": "NEUQUEN",
+   "mes": "2026-09",
+   "sueldo": 4488822
+  },
+  {
+   "zona": "SANTA CRUZ",
+   "mes": "2026-09",
+   "sueldo": 4095453
+  },
+  {
+   "zona": "Total",
+   "mes": "2026-09",
+   "sueldo": 2368158
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "borrador": true,
+ "duracionMs": 24707,
+ "palabras": [
+  {
+   "texto": "¿Consumimos",
+   "inicioMs": 300,
+   "finMs": 882
+  },
+  {
+   "texto": "más",
+   "inicioMs": 912,
+   "finMs": 1066
+  },
+  {
+   "texto": "café",
+   "inicioMs": 1096,
+   "finMs": 1310
+  },
+  {
+   "texto": "por",
+   "inicioMs": 1340,
+   "finMs": 1494
+  },
+  {
+   "texto": "persona",
+   "inicioMs": 1524,
+   "finMs": 1922
+  },
+  {
+   "texto": "que",
+   "inicioMs": 1952,
+   "finMs": 2106
+  },
+  {
+   "texto": "hace",
+   "inicioMs": 2136,
+   "finMs": 2351
+  },
+  {
+   "texto": "veinte",
+   "inicioMs": 2381,
+   "finMs": 2718
+  },
+  {
+   "texto": "años?",
+   "inicioMs": 2748,
+   "finMs": 2963
+  },
+  {
+   "texto": "Parece",
+   "inicioMs": 3443,
+   "finMs": 3780
+  },
+  {
+   "texto": "que",
+   "inicioMs": 3810,
+   "finMs": 3964
+  },
+  {
+   "texto": "abren",
+   "inicioMs": 3994,
+   "finMs": 4270
+  },
+  {
+   "texto": "una",
+   "inicioMs": 4300,
+   "finMs": 4453
+  },
+  {
+   "texto": "cafetería",
+   "inicioMs": 4483,
+   "finMs": 5004
+  },
+  {
+   "texto": "nueva",
+   "inicioMs": 5034,
+   "finMs": 5310
+  },
+  {
+   "texto": "en",
+   "inicioMs": 5340,
+   "finMs": 5432
+  },
+  {
+   "texto": "cada",
+   "inicioMs": 5462,
+   "finMs": 5677
+  },
+  {
+   "texto": "esquina.",
+   "inicioMs": 5707,
+   "finMs": 6106
+  },
+  {
+   "texto": "Pero",
+   "inicioMs": 6486,
+   "finMs": 6700
+  },
+  {
+   "texto": "no",
+   "inicioMs": 6730,
+   "finMs": 6823
+  },
+  {
+   "texto": "creció:",
+   "inicioMs": 6853,
+   "finMs": 7190
+  },
+  {
+   "texto": "sigue",
+   "inicioMs": 7220,
+   "finMs": 7496
+  },
+  {
+   "texto": "en",
+   "inicioMs": 7526,
+   "finMs": 7618
+  },
+  {
+   "texto": "menos",
+   "inicioMs": 7648,
+   "finMs": 7924
+  },
+  {
+   "texto": "de",
+   "inicioMs": 7954,
+   "finMs": 8047
+  },
+  {
+   "texto": "un",
+   "inicioMs": 8077,
+   "finMs": 8169
+  },
+  {
+   "texto": "kilo",
+   "inicioMs": 8199,
+   "finMs": 8414
+  },
+  {
+   "texto": "al",
+   "inicioMs": 8444,
+   "finMs": 8536
+  },
+  {
+   "texto": "año",
+   "inicioMs": 8566,
+   "finMs": 8720
+  },
+  {
+   "texto": "por",
+   "inicioMs": 8750,
+   "finMs": 8904
+  },
+  {
+   "texto": "persona.",
+   "inicioMs": 8934,
+   "finMs": 9332
+  },
+  {
+   "texto": "Y",
+   "inicioMs": 9912,
+   "finMs": 9943
+  },
+  {
+   "texto": "al",
+   "inicioMs": 9973,
+   "finMs": 10066
+  },
+  {
+   "texto": "lado",
+   "inicioMs": 10096,
+   "finMs": 10310
+  },
+  {
+   "texto": "del",
+   "inicioMs": 10340,
+   "finMs": 10494
+  },
+  {
+   "texto": "mate",
+   "inicioMs": 10524,
+   "finMs": 10739
+  },
+  {
+   "texto": "es",
+   "inicioMs": 10769,
+   "finMs": 10861
+  },
+  {
+   "texto": "poco.",
+   "inicioMs": 10891,
+   "finMs": 11106
+  },
+  {
+   "texto": "Por",
+   "inicioMs": 11386,
+   "finMs": 11540
+  },
+  {
+   "texto": "cada",
+   "inicioMs": 11570,
+   "finMs": 11784
+  },
+  {
+   "texto": "kilo",
+   "inicioMs": 11814,
+   "finMs": 12029
+  },
+  {
+   "texto": "de",
+   "inicioMs": 12059,
+   "finMs": 12152
+  },
+  {
+   "texto": "café,",
+   "inicioMs": 12182,
+   "finMs": 12396
+  },
+  {
+   "texto": "siete",
+   "inicioMs": 12426,
+   "finMs": 12702
+  },
+  {
+   "texto": "de",
+   "inicioMs": 12732,
+   "finMs": 12825
+  },
+  {
+   "texto": "yerba.",
+   "inicioMs": 12855,
+   "finMs": 13131
+  },
+  {
+   "texto": "Entonces:",
+   "inicioMs": 13761,
+   "finMs": 14220
+  },
+  {
+   "texto": "las",
+   "inicioMs": 14250,
+   "finMs": 14404
+  },
+  {
+   "texto": "tazas",
+   "inicioMs": 14434,
+   "finMs": 14710
+  },
+  {
+   "texto": "están",
+   "inicioMs": 14740,
+   "finMs": 15016
+  },
+  {
+   "texto": "de",
+   "inicioMs": 15046,
+   "finMs": 15138
+  },
+  {
+   "texto": "moda,",
+   "inicioMs": 15168,
+   "finMs": 15383
+  },
+  {
+   "texto": "pero",
+   "inicioMs": 15413,
+   "finMs": 15628
+  },
+  {
+   "texto": "el",
+   "inicioMs": 15658,
+   "finMs": 15750
+  },
+  {
+   "texto": "termo",
+   "inicioMs": 15780,
+   "finMs": 16056
+  },
+  {
+   "texto": "sigue",
+   "inicioMs": 16086,
+   "finMs": 16362
+  },
+  {
+   "texto": "mandando.",
+   "inicioMs": 16392,
+   "finMs": 16852
+  },
+  {
+   "texto": "¿Y",
+   "inicioMs": 17482,
+   "finMs": 17513
+  },
+  {
+   "texto": "vos,",
+   "inicioMs": 17543,
+   "finMs": 17697
+  },
+  {
+   "texto": "qué",
+   "inicioMs": 17727,
+   "finMs": 17880
+  },
+  {
+   "texto": "tomás",
+   "inicioMs": 17910,
+   "finMs": 18186
+  },
+  {
+   "texto": "primero",
+   "inicioMs": 18216,
+   "finMs": 18615
+  },
+  {
+   "texto": "a",
+   "inicioMs": 18645,
+   "finMs": 18676
+  },
+  {
+   "texto": "la",
+   "inicioMs": 18706,
+   "finMs": 18798
+  },
+  {
+   "texto": "mañana?",
+   "inicioMs": 18828,
+   "finMs": 19166
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 19696,
+   "finMs": 19788
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 19818,
+   "finMs": 20155
+  },
+  {
+   "texto": "Estos",
+   "inicioMs": 20785,
+   "finMs": 21061
+  },
+  {
+   "texto": "y",
+   "inicioMs": 21091,
+   "finMs": 21122
+  },
+  {
+   "texto": "otros",
+   "inicioMs": 21152,
+   "finMs": 21428
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 21458,
+   "finMs": 21734
+  },
+  {
+   "texto": "encontralos",
+   "inicioMs": 21764,
+   "finMs": 22408
+  },
+  {
+   "texto": "en",
+   "inicioMs": 22438,
+   "finMs": 22530
+  },
+  {
+   "texto": "la",
+   "inicioMs": 22560,
+   "finMs": 22652
+  },
+  {
+   "texto": "página",
+   "inicioMs": 22682,
+   "finMs": 23020
+  },
+  {
+   "texto": "de",
+   "inicioMs": 23050,
+   "finMs": 23142
+  },
+  {
+   "texto": "datina.com.ar.",
+   "inicioMs": 23172,
+   "finMs": 24427
+  }
+ ]
+}

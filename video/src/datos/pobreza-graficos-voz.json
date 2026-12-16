@@ -1,0 +1,213 @@
+{
+  "palabras": 112,
+  "temaVariedad": [
+    "pobre",
+    "pobreza"
+  ],
+  "frases": [
+    {
+      "bloque": "Portada",
+      "id": "portada",
+      "texto": "La Argentina triplicó la cantidad de personas pobres en medio siglo.",
+      "pausa": 400
+    },
+    {
+      "bloque": "Los millones",
+      "id": "entonces",
+      "texto": "En 1974 había, como mucho, cinco millones.",
+      "pausa": 300
+    },
+    {
+      "bloque": "Los millones",
+      "id": "hoy",
+      "texto": "Hoy son alrededor de quince.",
+      "pausa": 300
+    },
+    {
+      "bloque": "Los millones",
+      "id": "poblacion",
+      "texto": "Y en ese tiempo, la población ni siquiera llegó a duplicarse.",
+      "pausa": 500
+    },
+    {
+      "bloque": "La región",
+      "id": "reves",
+      "texto": "El resto de América Latina hizo el camino al revés.",
+      "pausa": 300
+    },
+    {
+      "bloque": "La región",
+      "id": "region",
+      "texto": "En 1980, cuatro de cada diez habitantes de la región eran pobres.",
+      "pausa": 250
+    },
+    {
+      "bloque": "La región",
+      "id": "argentina",
+      "texto": "En la Argentina, apenas uno de cada diez.",
+      "pausa": 400
+    },
+    {
+      "bloque": "La región",
+      "id": "cruce",
+      "texto": "Después las curvas se cruzaron, y desde 2022 estamos por encima.",
+      "pausa": 300
+    },
+    {
+      "bloque": "Los países",
+      "id": "ocho",
+      "texto": "Desde 2011, la pobreza bajó en ocho países de Sudamérica.",
+      "pausa": 350
+    },
+    {
+      "bloque": "Los países",
+      "id": "uno",
+      "texto": "Subió en uno solo: la Argentina.",
+      "pausa": 500
+    },
+    {
+      "bloque": "Cierre",
+      "id": "comentarios",
+      "texto": "¿Qué creés que hace falta para volver a bajarla?",
+      "pausa": 200
+    },
+    {
+      "bloque": "Cierre",
+      "id": "leemos",
+      "texto": "Te leemos.",
+      "pausa": 250
+    },
+    {
+      "bloque": "Cierre",
+      "id": "datina",
+      "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+      "pausa": 0
+    }
+  ],
+  "grabadas": [
+    {
+      "bloque": "Portada",
+      "id": "portada",
+      "texto": "La Argentina triplicó la cantidad de personas pobres en medio siglo.",
+      "pausa": 400
+    },
+    {
+      "bloque": "Los millones",
+      "id": "entonces",
+      "texto": "En 1974 había, como mucho, cinco millones,",
+      "pausa": 300
+    },
+    {
+      "bloque": "Los millones",
+      "id": "segun",
+      "texto": "según nuestro cálculo.",
+      "pausa": 0,
+      "fuera": true,
+      "corte": {
+        "grave": 6.667
+      }
+    },
+    {
+      "bloque": "Los millones",
+      "id": "hoy",
+      "texto": "Hoy son alrededor de quince.",
+      "pausa": 300
+    },
+    {
+      "bloque": "Los millones",
+      "id": "poblacion",
+      "texto": "Y en ese tiempo, la población ni siquiera llegó a duplicarse.",
+      "pausa": 500
+    },
+    {
+      "bloque": "La región",
+      "id": "reves",
+      "texto": "El resto de América Latina hizo el camino al revés.",
+      "pausa": 300
+    },
+    {
+      "bloque": "La región",
+      "id": "region",
+      "texto": "En 1980, cuatro de cada diez habitantes de la región eran pobres.",
+      "pausa": 250
+    },
+    {
+      "bloque": "La región",
+      "id": "argentina",
+      "texto": "En la Argentina, apenas uno de cada diez.",
+      "pausa": 400
+    },
+    {
+      "bloque": "La región",
+      "id": "cruce",
+      "texto": "Después las curvas se cruzaron, y desde 2022 estamos por encima.",
+      "pausa": 300
+    },
+    {
+      "bloque": "La región",
+      "id": "niveles",
+      "texto": "Hoy la región está en 24 de cada 100, y nosotros en 26.",
+      "pausa": 500,
+      "fuera": true
+    },
+    {
+      "bloque": "Los países",
+      "id": "ocho",
+      "texto": "Desde 2011, la pobreza bajó en ocho países de Sudamérica.",
+      "pausa": 350
+    },
+    {
+      "bloque": "Los países",
+      "id": "uno",
+      "texto": "Subió en uno solo: la Argentina.",
+      "pausa": 500
+    },
+    {
+      "bloque": "Los puestos",
+      "id": "baja",
+      "texto": "En 1980 teníamos la pobreza más baja de los diez países que midió la CEPAL.",
+      "pausa": 350,
+      "fuera": true
+    },
+    {
+      "bloque": "Los puestos",
+      "id": "alta",
+      "texto": "Hoy está entre las tres más altas.",
+      "pausa": 500,
+      "fuera": true
+    },
+    {
+      "bloque": "Cierre",
+      "id": "comentarios",
+      "texto": "¿Qué creés que hace falta para volver a bajarla?",
+      "pausa": 200
+    },
+    {
+      "bloque": "Cierre",
+      "id": "leemos",
+      "texto": "Te leemos.",
+      "pausa": 250
+    },
+    {
+      "bloque": "Cierre",
+      "id": "datina",
+      "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+      "pausa": 0
+    }
+  ],
+  "pantalla": {
+    "pobres_1974_max": 5.1009,
+    "poblacion_1974": 25.628,
+    "poblacion_hoy": 46.467,
+    "region_1980": 40.5,
+    "argentina_1980": 10.4,
+    "region_2025": 24.4,
+    "argentina_2025": 26.1,
+    "ocho_desde_2011": -18.1114,
+    "ocho_desde_2012": -12.2293,
+    "argentina_desde_2011": 2.244,
+    "hoy": 15.008840999999997,
+    "tasaHoy": 32.3,
+    "periodoHoy": "1S2026"
+  }
+}

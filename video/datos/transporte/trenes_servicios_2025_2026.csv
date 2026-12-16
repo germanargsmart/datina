@@ -1,0 +1,28 @@
+tipo,linea,servicio,pasajeros_2025,pasajeros_2026_ene_nov,con_pasajeros_en_noviembre_2026,ultimo_mes_con_pasajeros
+Larga Distancia,Belgrano,Los Amores - Charadai - Cacuí,18638,16227,sí,Nov 2026
+Larga Distancia,Belgrano,Resistencia-Cacuí-Los Amores (Chaco),15207,0,no,Abr 2025
+Larga Distancia,Belgrano,Sáenz Peña–Chorotis (Chaco),101500,67246,sí,Nov 2026
+Larga Distancia,Mitre,Retiro-Córdoba (Bs.As.-Córdoba),58211,0,no,Sep 2025
+Larga Distancia,Mitre,Retiro-Rosario (Bs.As.-Santa Fé),190006,159721,sí,Nov 2026
+Larga Distancia,Mitre,Retiro-Tucumán (Bs.As.-Tucumán),64981,0,no,Sep 2025
+Larga Distancia,Mitre,Villa María-Córdoba (Córdoba),34396,0,no,Sep 2025
+Larga Distancia,Roca,Gral. Guido-Pinamar (Buenos Aires),13118,0,no,Mar 2025
+Larga Distancia,Roca,Ingeniero Jacobacci-Bariloche (Río Negro),12628,5912,sí,Nov 2026
+Larga Distancia,Roca,P. Constitución-Mar del Plata (Buenos Aires),532496,550577,sí,Nov 2026
+Larga Distancia,Roca,Viedma-Bariloche (Río Negro),20222,15868,sí,Nov 2026
+Larga Distancia,San Martín,Retiro-Junín (Buenos Aires),140462,150210,sí,Nov 2026
+Larga Distancia,Sarmiento,Once-Bragado (Buenos Aires),56548,81762,sí,Nov 2026
+Regional,Belgrano,Resistencia - Cacuí - Puerto Tirol (Metropolitano),31810,39977,sí,Nov 2026
+Regional,Belgrano,Salta-Güemes-Campo Quijano (Salta),220446,192056,sí,Nov 2026
+Regional,Belgrano,Tren de las Sierras (Cosquín-Alta Córdoba) (Córdoba),266679,0,no,Dic 2025
+Regional,Belgrano,Tren de las Sierras,0,169210,sí,Nov 2026
+Regional,Roca,Tren del Valle (Neuquén-Cipolleti) (Neuquén),288769,217914,sí,Nov 2026
+Regional,Urquiza,C. Avellaneda-Paraná-Enrique Berduc-J. Méndez (Entre Ríos),79169,20955,no,May 2026
+Regional,Urquiza,Posadas-Encarnación (Misiones-Internacional),1087364,883853,sí,Nov 2026
+Turístico,Belgrano,Tren Solar de la Quebrada (Jujuy),53517,50008,sí,Nov 2026
+Turístico,Belgrano,Tren a las Nubes (Salta),44754,36592,sí,Nov 2026
+Turístico,Roca,La Trochita (Río Negro),150,0,no,Abr 2025
+Turístico,Roca,La Trochita-El Maiten-Desvio Thomé (Chubut),1104,2505,sí,Nov 2026
+Turístico,Roca,La Trochita-El Maiten-Km 228 (Chubut),2543,0,no,Dic 2025
+Turístico,Roca,La Trochita-Esquel-Nahuel Pan (Chubut),17086,13803,sí,Nov 2026
+Turístico,Roca,Perito Moreno (Río Negro),3120,633,no,Abr 2026

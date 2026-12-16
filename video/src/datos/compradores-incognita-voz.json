@@ -1,0 +1,86 @@
+{
+ "titulo": "¿Quién nos compra y qué se lleva?",
+ "conclusion": "El mayor cliente es un vecino, y busca, sobre todo, productos de fábrica",
+ "temaVariedad": [
+  "compr"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Quién nos compra y qué se lleva?",
+   "pausa": 1500,
+   "ve": "Sobre azul, un globo terráqueo que gira, con la Argentina en amarillo y un \"?\" en otros países",
+   "enfasis": ""
+  },
+  {
+   "id": "china",
+   "texto": "En 2025, China vino, sobre todo, por soja.",
+   "pausa": 1550,
+   "ve": "El globo gira hasta China, sobre amarillo. Arriba, en todas las escenas de países: \"Lo que más compró cada uno, 2025\". La silueta se llena de vainas hasta la mitad, que es lo que pesó la soja: \"Soja y otras semillas, 51% de lo que compró\"",
+   "enfasis": "soja."
+  },
+  {
+   "id": "eeuu",
+   "texto": "Estados Unidos, por petróleo.",
+   "pausa": 1450,
+   "ve": "El globo cruza el Pacífico, sobre celeste. La silueta se llena de barriles en la misma proporción: \"Petróleo crudo, 44,7% de lo que compró\"",
+   "enfasis": "petróleo."
+  },
+  {
+   "id": "suiza",
+   "texto": "Suiza, por oro y plata.",
+   "pausa": 1300,
+   "ve": "El globo se acerca mucho, sobre azul. La silueta se llena casi entera de lingotes: \"Oro, plata y otros metales preciosos, 98,1% de lo que compró\"",
+   "enfasis": "oro"
+  },
+  {
+   "id": "brasil",
+   "texto": "Pero nadie nos compra tanto como Brasil.",
+   "pausa": 1500,
+   "ve": "El globo se aleja y vuelve al vecino, sobre celeste: Brasil, pegado a la Argentina y todavía vacío. \"14,7% de todo lo exportado\" y \"El que más compró todos los años desde 1991, entre los países informados\"",
+   "enfasis": "Brasil."
+  },
+  {
+   "id": "falta",
+   "texto": "Y lo que más se lleva son:",
+   "pausa": 1300,
+   "ve": "La silueta de Brasil vacía, con un \"?\" adentro. Nada más se mueve",
+   "enfasis": ""
+  },
+  {
+   "id": "respuesta",
+   "texto": "Autos, camionetas y autopartes.",
+   "pausa": 1400,
+   "ve": "Brasil se llena de golpe de camionetas: \"Vehículos y autopartes, 43,9% de lo que compró\"",
+   "enfasis": "Autos,"
+  },
+  {
+   "id": "significa",
+   "texto": "Entonces: el mayor cliente es un vecino, y busca, sobre todo, productos de fábrica.",
+   "pausa": 1700,
+   "ve": "Se escribe \"El mayor cliente es un vecino, y busca, sobre todo, productos de fábrica\". Debajo, sobre hueso, los cinco mayores compradores con su barra y su producto principal: Brasil 14,7%, China 10,5%, Estados Unidos 9%, Chile 7,2%, India 5,5%",
+   "enfasis": "vecino,"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Vos qué pensabas que era?",
+   "pausa": 250,
+   "ve": "Sobre amarillo, la pregunta para los comentarios, grande",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0,
+   "ve": "El cierre del sol y Datina, con el Himno",
+   "enfasis": ""
+  }
+ ]
+}

@@ -1,0 +1,631 @@
+{
+  "duracionMs": 41758,
+  "tramos": [
+    [
+      0,
+      41758
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "En",
+      "inicioMs": 20,
+      "finMs": 80
+    },
+    {
+      "texto": "la",
+      "inicioMs": 120,
+      "finMs": 160
+    },
+    {
+      "texto": "Argentina,",
+      "inicioMs": 480,
+      "finMs": 960
+    },
+    {
+      "texto": "el",
+      "inicioMs": 1020,
+      "finMs": 1040
+    },
+    {
+      "texto": "lugar",
+      "inicioMs": 1120,
+      "finMs": 1280
+    },
+    {
+      "texto": "donde",
+      "inicioMs": 1360,
+      "finMs": 1520
+    },
+    {
+      "texto": "nacés",
+      "inicioMs": 1600,
+      "finMs": 2080
+    },
+    {
+      "texto": "puede",
+      "inicioMs": 2260,
+      "finMs": 2400
+    },
+    {
+      "texto": "definir",
+      "inicioMs": 2480,
+      "finMs": 2800
+    },
+    {
+      "texto": "cuántos",
+      "inicioMs": 2960,
+      "finMs": 3360
+    },
+    {
+      "texto": "años",
+      "inicioMs": 3440,
+      "finMs": 3600
+    },
+    {
+      "texto": "vivís.",
+      "inicioMs": 3640,
+      "finMs": 4240
+    },
+    {
+      "texto": "No",
+      "inicioMs": 4400,
+      "finMs": 4480
+    },
+    {
+      "texto": "es",
+      "inicioMs": 4520,
+      "finMs": 4560
+    },
+    {
+      "texto": "una",
+      "inicioMs": 4640,
+      "finMs": 4720
+    },
+    {
+      "texto": "exageración:",
+      "inicioMs": 4800,
+      "finMs": 5600
+    },
+    {
+      "texto": "según",
+      "inicioMs": 5680,
+      "finMs": 5840
+    },
+    {
+      "texto": "los",
+      "inicioMs": 5880,
+      "finMs": 5920
+    },
+    {
+      "texto": "datos",
+      "inicioMs": 6000,
+      "finMs": 6240
+    },
+    {
+      "texto": "del",
+      "inicioMs": 6280,
+      "finMs": 6320
+    },
+    {
+      "texto": "INDEC,",
+      "inicioMs": 6400,
+      "finMs": 6880
+    },
+    {
+      "texto": "la",
+      "inicioMs": 6920,
+      "finMs": 6960
+    },
+    {
+      "texto": "diferencia",
+      "inicioMs": 7040,
+      "finMs": 7440
+    },
+    {
+      "texto": "en",
+      "inicioMs": 7480,
+      "finMs": 7520
+    },
+    {
+      "texto": "la",
+      "inicioMs": 7560,
+      "finMs": 7600
+    },
+    {
+      "texto": "esperanza",
+      "inicioMs": 7720,
+      "finMs": 8000
+    },
+    {
+      "texto": "de",
+      "inicioMs": 8080,
+      "finMs": 8160
+    },
+    {
+      "texto": "vida",
+      "inicioMs": 8280,
+      "finMs": 8400
+    },
+    {
+      "texto": "llega",
+      "inicioMs": 8480,
+      "finMs": 8693
+    },
+    {
+      "texto": "a",
+      "inicioMs": 8747,
+      "finMs": 8800
+    },
+    {
+      "texto": "más",
+      "inicioMs": 8840,
+      "finMs": 8920
+    },
+    {
+      "texto": "de",
+      "inicioMs": 8960,
+      "finMs": 9120
+    },
+    {
+      "texto": "7",
+      "inicioMs": 9200,
+      "finMs": 9440
+    },
+    {
+      "texto": "años.",
+      "inicioMs": 9600,
+      "finMs": 10240
+    },
+    {
+      "texto": "Si",
+      "inicioMs": 10300,
+      "finMs": 10320
+    },
+    {
+      "texto": "la",
+      "inicioMs": 10400,
+      "finMs": 10440
+    },
+    {
+      "texto": "mortalidad",
+      "inicioMs": 10480,
+      "finMs": 10960
+    },
+    {
+      "texto": "se",
+      "inicioMs": 11000,
+      "finMs": 11040
+    },
+    {
+      "texto": "mantuviera",
+      "inicioMs": 11160,
+      "finMs": 11520
+    },
+    {
+      "texto": "como",
+      "inicioMs": 11600,
+      "finMs": 11680
+    },
+    {
+      "texto": "en",
+      "inicioMs": 11720,
+      "finMs": 11760
+    },
+    {
+      "texto": "2022,",
+      "inicioMs": 11840,
+      "finMs": 12880
+    },
+    {
+      "texto": "una",
+      "inicioMs": 12960,
+      "finMs": 13040
+    },
+    {
+      "texto": "persona",
+      "inicioMs": 13200,
+      "finMs": 13360
+    },
+    {
+      "texto": "nacida",
+      "inicioMs": 13400,
+      "finMs": 13760
+    },
+    {
+      "texto": "en",
+      "inicioMs": 13800,
+      "finMs": 13840
+    },
+    {
+      "texto": "la",
+      "inicioMs": 13880,
+      "finMs": 13920
+    },
+    {
+      "texto": "Ciudad",
+      "inicioMs": 14000,
+      "finMs": 14160
+    },
+    {
+      "texto": "de",
+      "inicioMs": 14200,
+      "finMs": 14240
+    },
+    {
+      "texto": "Buenos",
+      "inicioMs": 14320,
+      "finMs": 14480
+    },
+    {
+      "texto": "Aires",
+      "inicioMs": 14560,
+      "finMs": 14880
+    },
+    {
+      "texto": "viviría,",
+      "inicioMs": 15040,
+      "finMs": 15600
+    },
+    {
+      "texto": "en",
+      "inicioMs": 15640,
+      "finMs": 15680
+    },
+    {
+      "texto": "promedio,",
+      "inicioMs": 15760,
+      "finMs": 16480
+    },
+    {
+      "texto": "79",
+      "inicioMs": 16600,
+      "finMs": 17280
+    },
+    {
+      "texto": "años.",
+      "inicioMs": 17440,
+      "finMs": 18080
+    },
+    {
+      "texto": "En",
+      "inicioMs": 18120,
+      "finMs": 18160
+    },
+    {
+      "texto": "Chaco,",
+      "inicioMs": 18240,
+      "finMs": 18800
+    },
+    {
+      "texto": "72.",
+      "inicioMs": 18880,
+      "finMs": 19760
+    },
+    {
+      "texto": "¿Qué",
+      "inicioMs": 20180,
+      "finMs": 20240
+    },
+    {
+      "texto": "más",
+      "inicioMs": 20320,
+      "finMs": 20480
+    },
+    {
+      "texto": "cambia",
+      "inicioMs": 20520,
+      "finMs": 20800
+    },
+    {
+      "texto": "entre",
+      "inicioMs": 20880,
+      "finMs": 20960
+    },
+    {
+      "texto": "un",
+      "inicioMs": 21040,
+      "finMs": 21080
+    },
+    {
+      "texto": "lugar",
+      "inicioMs": 21120,
+      "finMs": 21360
+    },
+    {
+      "texto": "y",
+      "inicioMs": 21387,
+      "finMs": 21413
+    },
+    {
+      "texto": "el",
+      "inicioMs": 21440,
+      "finMs": 21520
+    },
+    {
+      "texto": "otro?",
+      "inicioMs": 21600,
+      "finMs": 22160
+    },
+    {
+      "texto": "La",
+      "inicioMs": 22200,
+      "finMs": 22240
+    },
+    {
+      "texto": "cobertura",
+      "inicioMs": 22320,
+      "finMs": 22720
+    },
+    {
+      "texto": "de",
+      "inicioMs": 22760,
+      "finMs": 22800
+    },
+    {
+      "texto": "salud.",
+      "inicioMs": 22880,
+      "finMs": 23440
+    },
+    {
+      "texto": "En",
+      "inicioMs": 23480,
+      "finMs": 23520
+    },
+    {
+      "texto": "Chaco,",
+      "inicioMs": 23600,
+      "finMs": 24160
+    },
+    {
+      "texto": "52",
+      "inicioMs": 24240,
+      "finMs": 24800
+    },
+    {
+      "texto": "de",
+      "inicioMs": 24880,
+      "finMs": 24960
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 25013,
+      "finMs": 25120
+    },
+    {
+      "texto": "100",
+      "inicioMs": 25280,
+      "finMs": 25360
+    },
+    {
+      "texto": "personas",
+      "inicioMs": 25520,
+      "finMs": 26080
+    },
+    {
+      "texto": "no",
+      "inicioMs": 26240,
+      "finMs": 26320
+    },
+    {
+      "texto": "tienen",
+      "inicioMs": 26400,
+      "finMs": 26640
+    },
+    {
+      "texto": "obra",
+      "inicioMs": 26760,
+      "finMs": 26880
+    },
+    {
+      "texto": "social,",
+      "inicioMs": 27120,
+      "finMs": 27440
+    },
+    {
+      "texto": "prepaga",
+      "inicioMs": 27520,
+      "finMs": 28000
+    },
+    {
+      "texto": "ni",
+      "inicioMs": 28160,
+      "finMs": 28240
+    },
+    {
+      "texto": "plan",
+      "inicioMs": 28320,
+      "finMs": 28480
+    },
+    {
+      "texto": "estatal.",
+      "inicioMs": 28560,
+      "finMs": 29200
+    },
+    {
+      "texto": "En",
+      "inicioMs": 29240,
+      "finMs": 29280
+    },
+    {
+      "texto": "la",
+      "inicioMs": 29320,
+      "finMs": 29360
+    },
+    {
+      "texto": "Ciudad",
+      "inicioMs": 29440,
+      "finMs": 29600
+    },
+    {
+      "texto": "de",
+      "inicioMs": 29640,
+      "finMs": 29680
+    },
+    {
+      "texto": "Buenos",
+      "inicioMs": 29733,
+      "finMs": 29920
+    },
+    {
+      "texto": "Aires",
+      "inicioMs": 30000,
+      "finMs": 30400
+    },
+    {
+      "texto": "son",
+      "inicioMs": 30480,
+      "finMs": 30560
+    },
+    {
+      "texto": "16.",
+      "inicioMs": 30640,
+      "finMs": 31600
+    },
+    {
+      "texto": "Dos",
+      "inicioMs": 31680,
+      "finMs": 31760
+    },
+    {
+      "texto": "realidades",
+      "inicioMs": 31880,
+      "finMs": 32400
+    },
+    {
+      "texto": "muy",
+      "inicioMs": 32480,
+      "finMs": 32640
+    },
+    {
+      "texto": "distintas",
+      "inicioMs": 32720,
+      "finMs": 33120
+    },
+    {
+      "texto": "dentro",
+      "inicioMs": 33240,
+      "finMs": 33440
+    },
+    {
+      "texto": "del",
+      "inicioMs": 33520,
+      "finMs": 33600
+    },
+    {
+      "texto": "mismo",
+      "inicioMs": 33680,
+      "finMs": 33840
+    },
+    {
+      "texto": "país.",
+      "inicioMs": 33920,
+      "finMs": 34480
+    },
+    {
+      "texto": "¿Vos",
+      "inicioMs": 34540,
+      "finMs": 34640
+    },
+    {
+      "texto": "qué",
+      "inicioMs": 34720,
+      "finMs": 34800
+    },
+    {
+      "texto": "creés",
+      "inicioMs": 34880,
+      "finMs": 35040
+    },
+    {
+      "texto": "que",
+      "inicioMs": 35080,
+      "finMs": 35120
+    },
+    {
+      "texto": "pesa",
+      "inicioMs": 35280,
+      "finMs": 35547
+    },
+    {
+      "texto": "en",
+      "inicioMs": 35573,
+      "finMs": 35600
+    },
+    {
+      "texto": "esos",
+      "inicioMs": 35680,
+      "finMs": 35840
+    },
+    {
+      "texto": "7",
+      "inicioMs": 35880,
+      "finMs": 36080
+    },
+    {
+      "texto": "años?",
+      "inicioMs": 36240,
+      "finMs": 36800
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 36840,
+      "finMs": 36880
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 36960,
+      "finMs": 37680
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 37800,
+      "finMs": 38000
+    },
+    {
+      "texto": "y",
+      "inicioMs": 38040,
+      "finMs": 38080
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 38200,
+      "finMs": 38320
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 38520,
+      "finMs": 38880
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 38960,
+      "finMs": 39440
+    },
+    {
+      "texto": "en",
+      "inicioMs": 39480,
+      "finMs": 39520
+    },
+    {
+      "texto": "la",
+      "inicioMs": 39560,
+      "finMs": 39600
+    },
+    {
+      "texto": "página",
+      "inicioMs": 39680,
+      "finMs": 40000
+    },
+    {
+      "texto": "de",
+      "inicioMs": 40040,
+      "finMs": 40080
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 40200,
+      "finMs": 41758
+    }
+  ]
+}

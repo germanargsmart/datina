@@ -1,0 +1,375 @@
+{
+  "duracionMs": 30046,
+  "tramos": [
+    [
+      0,
+      27776
+    ]
+  ],
+  "pausas": [
+    [
+      6840,
+      50
+    ],
+    [
+      14945,
+      60
+    ],
+    [
+      17150,
+      40
+    ],
+    [
+      18910,
+      560
+    ],
+    [
+      22295,
+      30
+    ],
+    [
+      23380,
+      1470
+    ],
+    [
+      24630,
+      20
+    ],
+    [
+      26120,
+      40
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Hablemos",
+      "inicioMs": 20,
+      "finMs": 429
+    },
+    {
+      "texto": "de",
+      "inicioMs": 464,
+      "finMs": 500
+    },
+    {
+      "texto": "economía.",
+      "inicioMs": 536,
+      "finMs": 1250
+    },
+    {
+      "texto": "En",
+      "inicioMs": 1429,
+      "finMs": 1500
+    },
+    {
+      "texto": "medio",
+      "inicioMs": 1571,
+      "finMs": 1786
+    },
+    {
+      "texto": "siglo,",
+      "inicioMs": 1857,
+      "finMs": 2357
+    },
+    {
+      "texto": "el",
+      "inicioMs": 2464,
+      "finMs": 2571
+    },
+    {
+      "texto": "PBI",
+      "inicioMs": 2643,
+      "finMs": 3000
+    },
+    {
+      "texto": "por",
+      "inicioMs": 3071,
+      "finMs": 3143
+    },
+    {
+      "texto": "persona",
+      "inicioMs": 3214,
+      "finMs": 3571
+    },
+    {
+      "texto": "de",
+      "inicioMs": 3643,
+      "finMs": 3714
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 3750,
+      "finMs": 4000
+    },
+    {
+      "texto": "toda",
+      "inicioMs": 4071,
+      "finMs": 4286
+    },
+    {
+      "texto": "Sudamérica",
+      "inicioMs": 4357,
+      "finMs": 4929
+    },
+    {
+      "texto": "creció",
+      "inicioMs": 5071,
+      "finMs": 5429
+    },
+    {
+      "texto": "más",
+      "inicioMs": 5571,
+      "finMs": 5714
+    },
+    {
+      "texto": "que",
+      "inicioMs": 5786,
+      "finMs": 5857
+    },
+    {
+      "texto": "el",
+      "inicioMs": 5893,
+      "finMs": 5929
+    },
+    {
+      "texto": "de",
+      "inicioMs": 5964,
+      "finMs": 6000
+    },
+    {
+      "texto": "la",
+      "inicioMs": 6071,
+      "finMs": 6262
+    },
+    {
+      "texto": "Argentina.",
+      "inicioMs": 6453,
+      "finMs": 6786
+    },
+    {
+      "texto": "Paraguay",
+      "inicioMs": 7030,
+      "finMs": 7407
+    },
+    {
+      "texto": "sumó",
+      "inicioMs": 7514,
+      "finMs": 7693
+    },
+    {
+      "texto": "190%",
+      "inicioMs": 7764,
+      "finMs": 8907
+    },
+    {
+      "texto": "a",
+      "inicioMs": 8979,
+      "finMs": 9003
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 9026,
+      "finMs": 9050
+    },
+    {
+      "texto": "que",
+      "inicioMs": 9121,
+      "finMs": 9193
+    },
+    {
+      "texto": "produce",
+      "inicioMs": 9371,
+      "finMs": 9550
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 9693,
+      "finMs": 9836
+    },
+    {
+      "texto": "habitante.",
+      "inicioMs": 9979,
+      "finMs": 10479
+    },
+    {
+      "texto": "Colombia,",
+      "inicioMs": 10730,
+      "finMs": 11300
+    },
+    {
+      "texto": "Brasil,",
+      "inicioMs": 11336,
+      "finMs": 11979
+    },
+    {
+      "texto": "Chile",
+      "inicioMs": 12050,
+      "finMs": 12264
+    },
+    {
+      "texto": "y",
+      "inicioMs": 12336,
+      "finMs": 12371
+    },
+    {
+      "texto": "Uruguay,",
+      "inicioMs": 12407,
+      "finMs": 12979
+    },
+    {
+      "texto": "arriba",
+      "inicioMs": 13050,
+      "finMs": 13264
+    },
+    {
+      "texto": "de",
+      "inicioMs": 13336,
+      "finMs": 13407
+    },
+    {
+      "texto": "160%.",
+      "inicioMs": 13479,
+      "finMs": 14979
+    },
+    {
+      "texto": "La",
+      "inicioMs": 15190,
+      "finMs": 15253
+    },
+    {
+      "texto": "Argentina,",
+      "inicioMs": 15503,
+      "finMs": 16039
+    },
+    {
+      "texto": "50%.",
+      "inicioMs": 16110,
+      "finMs": 17396
+    },
+    {
+      "texto": "Debajo,",
+      "inicioMs": 17507,
+      "finMs": 18079
+    },
+    {
+      "texto": "solo",
+      "inicioMs": 18150,
+      "finMs": 18293
+    },
+    {
+      "texto": "Venezuela.",
+      "inicioMs": 18364,
+      "finMs": 18936
+    },
+    {
+      "texto": "Chile",
+      "inicioMs": 19790,
+      "finMs": 19996
+    },
+    {
+      "texto": "y",
+      "inicioMs": 20031,
+      "finMs": 20067
+    },
+    {
+      "texto": "Uruguay",
+      "inicioMs": 20103,
+      "finMs": 20496
+    },
+    {
+      "texto": "arrancaron",
+      "inicioMs": 20567,
+      "finMs": 20996
+    },
+    {
+      "texto": "atrás",
+      "inicioMs": 21103,
+      "finMs": 21353
+    },
+    {
+      "texto": "en",
+      "inicioMs": 21424,
+      "finMs": 21496
+    },
+    {
+      "texto": "1972.",
+      "inicioMs": 21567,
+      "finMs": 23139
+    },
+    {
+      "texto": "Hoy",
+      "inicioMs": 23204,
+      "finMs": 23311
+    },
+    {
+      "texto": "nos",
+      "inicioMs": 23383,
+      "finMs": 23454
+    },
+    {
+      "texto": "superan.",
+      "inicioMs": 23633,
+      "finMs": 24097
+    },
+    {
+      "texto": "¿Qué",
+      "inicioMs": 25730,
+      "finMs": 25781
+    },
+    {
+      "texto": "hicieron",
+      "inicioMs": 25853,
+      "finMs": 26139
+    },
+    {
+      "texto": "distinto?",
+      "inicioMs": 26210,
+      "finMs": 26924
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 27010,
+      "finMs": 27016
+    },
+    {
+      "texto": "leemos",
+      "inicioMs": 27087,
+      "finMs": 27373
+    },
+    {
+      "texto": "en",
+      "inicioMs": 27409,
+      "finMs": 27444
+    },
+    {
+      "texto": "los",
+      "inicioMs": 27480,
+      "finMs": 27516
+    },
+    {
+      "texto": "comentarios.",
+      "inicioMs": 27587,
+      "finMs": 28444
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 28556,
+      "finMs": 28663
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 28699,
+      "finMs": 29341
+    },
+    {
+      "texto": "en",
+      "inicioMs": 29377,
+      "finMs": 29413
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 29484,
+      "finMs": 30046
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "nota": "Transcripto a mano el 29/12/2026: no está en el sitio. 'dias' es la cifra del IARAF. 'antes' y 'reparto' son cuentas propias con sus alícuotas (guiones/impuestos-dias-propuesta.md).",
+  "fuente": "IARAF",
+  "fecha": "2026-07-01",
+  "caso": "Familia tipo, un sueldo bruto con aguinaldo",
+  "bruto": 2058400,
+  "parte": 49.2,
+  "anio": 365,
+  "dias": 180,
+  "antes": 120,
+  "reparto": {
+    "nacion": 139,
+    "provincias": 27,
+    "municipios": 14
+  }
+}

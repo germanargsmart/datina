@@ -1,0 +1,86 @@
+{
+ "titulo": "¿Cuánto tardaría la Argentina en duplicar lo que produce por persona?",
+ "conclusion": "Entonces: tardaría 119 años en total.",
+ "temaVariedad": [
+  "duplicar"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Cuánto tardaría la Argentina en duplicar lo que produce por persona?",
+   "pausa": 500,
+   "ve": "La pregunta y, abajo, qué se mide: PBI por persona",
+   "enfasis": ""
+  },
+  {
+   "id": "largada",
+   "texto": "Empecemos a contar en 1975.",
+   "pausa": 600,
+   "ve": "1975: los cuatro países arrancan de lo mismo",
+   "enfasis": "1975."
+  },
+  {
+   "id": "chile",
+   "texto": "Chile lo duplicó en 20 años.",
+   "pausa": 700,
+   "ve": "Chile, 20 años, en 1995",
+   "enfasis": "20"
+  },
+  {
+   "id": "otros",
+   "texto": "Uruguay, en 35. Colombia, en 38.",
+   "pausa": 900,
+   "ve": "Uruguay, 35 (2010). Colombia, 38 (2013)",
+   "enfasis": "35"
+  },
+  {
+   "id": "argentina",
+   "texto": "La Argentina ya lleva 50 y todavía le falta: creció un tercio.",
+   "pausa": 1000,
+   "ve": "La Argentina en 2025, un tercio arriba de 1975 y lejos del doble",
+   "enfasis": "tercio."
+  },
+  {
+   "id": "llegada",
+   "texto": "A ese ritmo, llegaría al doble en 2094.",
+   "pausa": 900,
+   "ve": "Los años corren hasta 2094. Se lee \"0,6% por año, en promedio\"",
+   "enfasis": "2094."
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: tardaría 119 años en total.",
+   "pausa": 600,
+   "ve": "119 años",
+   "enfasis": "119"
+  },
+  {
+   "id": "resto",
+   "texto": "Los 50 que ya pasaron y 69 más.",
+   "pausa": 1300,
+   "ve": "50 y 69, a escala. Debajo, \"No es un pronóstico\" y entre cuánto da con otros períodos",
+   "enfasis": "69"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Vos pensás que podemos llegar antes?",
+   "pausa": 400,
+   "ve": "La pregunta",
+   "enfasis": "antes?"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

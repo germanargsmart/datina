@@ -1,0 +1,78 @@
+{
+  "palabras": 117,
+  "temaVariedad": [
+    "pobre",
+    "millon"
+  ],
+  "frases": [
+    {
+      "bloque": "Pregunta",
+      "id": "pregunta",
+      "texto": "¿Cuántas personas pobres más hay en la Argentina que hace medio siglo?",
+      "pausa": 300
+    },
+    {
+      "bloque": "El país, entonces y ahora",
+      "id": "entonces",
+      "texto": "En 1974 eran, como mucho, unos cinco millones, según nuestro cálculo.",
+      "pausa": 300
+    },
+    {
+      "bloque": "El país, entonces y ahora",
+      "id": "hoy",
+      "texto": "Hoy son unos quince millones. El triple, y la población no llegó a duplicarse.",
+      "pausa": 500
+    },
+    {
+      "bloque": "La región hizo el camino contrario",
+      "id": "region",
+      "texto": "¿Y en América Latina? En 1980 eran pobres cuatro de cada diez personas. En la Argentina, una de cada diez.",
+      "pausa": 400
+    },
+    {
+      "bloque": "La región hizo el camino contrario",
+      "id": "cruce",
+      "texto": "En 2025, las dos llegaron al mismo lugar: una de cada cuatro. La región, bajando. Nosotros, subiendo.",
+      "pausa": 600
+    },
+    {
+      "bloque": "Los otros ocho países",
+      "id": "ocho",
+      "texto": "Desde 2011, ocho países de Sudamérica suman más de diez millones de personas pobres menos. La Argentina, más de dos millones más.",
+      "pausa": 600
+    },
+    {
+      "bloque": "Cierre",
+      "id": "comentarios",
+      "texto": "¿Qué creés que hace falta para volver a bajarla?",
+      "pausa": 200
+    },
+    {
+      "bloque": "Cierre",
+      "id": "leemos",
+      "texto": "Te leemos.",
+      "pausa": 250
+    },
+    {
+      "bloque": "Cierre",
+      "id": "datina",
+      "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+      "pausa": 0
+    }
+  ],
+  "pantalla": {
+    "pobres_1974_max": 5.1009,
+    "poblacion_1974": 25.628,
+    "poblacion_hoy": 46.467,
+    "region_1980": 40.5,
+    "argentina_1980": 10.4,
+    "region_2025": 24.4,
+    "argentina_2025": 26.1,
+    "ocho_desde_2011": -18.1114,
+    "ocho_desde_2012": -12.2293,
+    "argentina_desde_2011": 2.244,
+    "hoy": 15.008840999999997,
+    "tasaHoy": 32.3,
+    "periodoHoy": "1S2026"
+  }
+}

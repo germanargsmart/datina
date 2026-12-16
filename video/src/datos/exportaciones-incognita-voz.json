@@ -1,0 +1,86 @@
+{
+ "titulo": "¿Qué vendemos los argentinos al mundo?",
+ "conclusion": "Al mundo le vendemos más vehículos que carne y, sobre todo, soja",
+ "temaVariedad": [
+  "vender"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Qué vendemos los argentinos al mundo?",
+   "pausa": 1500,
+   "ve": "Sobre azul, un buque visto de frente que llega con 100 contenedores cerrados, todos grises: una pared de 10 por 10",
+   "enfasis": ""
+  },
+  {
+   "id": "total",
+   "texto": "De todo lo exportado en 2025, medido en plata:",
+   "pausa": 700,
+   "ve": "Los contenedores saltan de a uno. \"100 contenedores: todo lo exportado en 2025\", y más chico: \"Cada uno es 1% del valor\"",
+   "enfasis": "plata:"
+  },
+  {
+   "id": "soja",
+   "texto": "La soja, 25%, principalmente harina y aceite.",
+   "pausa": 1200,
+   "ve": "Fondo celeste. 25 contenedores se pintan y se abren: harina y aceite en casi tres de cada cuatro, poroto y lo demás en el resto. \"Soja, 24,6%\"",
+   "enfasis": "25%,"
+  },
+  {
+   "id": "petroleo",
+   "texto": "El petróleo, el gas y sus derivados, 14%.",
+   "pausa": 1000,
+   "ve": "Fondo amarillo. Otros 14 se pintan, con barriles: \"Petróleo, gas y petroquímica, 13,5%\"",
+   "enfasis": "14%."
+  },
+  {
+   "id": "autos",
+   "texto": "Autos, camionetas y autopartes, 10%.",
+   "pausa": 1000,
+   "ve": "Fondo celeste claro. Otros 10 se pintan, con camionetas: \"Autos, camionetas y autopartes, 10,1%\"",
+   "enfasis": "10%."
+  },
+  {
+   "id": "falta",
+   "texto": "Y la famosa carne vacuna:",
+   "pausa": 1300,
+   "ve": "Fondo azul. El buque se va hacia abajo y queda un contenedor frigorífico cerrado, solo, con un \"?\"",
+   "enfasis": "carne"
+  },
+  {
+   "id": "respuesta",
+   "texto": "5%.",
+   "pausa": 1500,
+   "ve": "El buque vuelve y el contenedor ocupa su lugar con otros 4: \"Carne vacuna, 5%\"",
+   "enfasis": "5%."
+  },
+  {
+   "id": "significa",
+   "texto": "Entonces: al mundo le vendemos más vehículos que carne y, sobre todo, soja.",
+   "pausa": 1700,
+   "ve": "El buque entero, con sus colores y el nombre de cada parte. Se escribe \"Al mundo le vendemos más vehículos que carne y, sobre todo, soja\" y cada grupo salta con su palabra. Sobre los 46 que quedaron grises: \"Maíz, oro y plata, trigo, girasol, pescado y todo lo demás\"",
+   "enfasis": "soja."
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Qué te sorprendió?",
+   "pausa": 250,
+   "ve": "Sobre amarillo, \"La carne vacuna es la sexta: antes están también el maíz, y el oro y la plata\", y la pregunta para los comentarios, grande",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0,
+   "ve": "El cierre del sol y Datina, con el Himno",
+   "enfasis": ""
+  }
+ ]
+}

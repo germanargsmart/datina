@@ -1,0 +1,11 @@
+// Propuesta del 27 de diciembre de 2026: el guion de la esperanza de vida con una provincia más. No graba nada. Desde video/: node scripts/guion-propuesta-esperanza-tres.mjs
+import { readFileSync, writeFileSync } from "node:fs";
+import { controlarVariedad } from "./variedad.mjs";
+const lee = (f) => JSON.parse(readFileSync(new URL(`../src/datos/${f}.json`, import.meta.url), "utf8"));
+const v = Object.fromEntries(lee("esperanza-vida").jurisdicciones.map((j) => [j.codigo, j.anios])), c = Object.fromEntries(lee("cobertura-24").map((j) => [j.codigo, j.con]));
+const r = Math.round, todos = Object.values(v);
+if (v["02"] !== Math.max(...todos) || v["22"] !== Math.min(...todos) || v["02"] - v["22"] <= 7) throw new Error("La diferencia entre la primera y la última ya no es la del guion");
+const frases = ["En la Argentina, el lugar donde nacés puede definir cuántos años vivís.", "No es una exageración:", "según los datos del INDEC,", "la diferencia en la esperanza de vida llega a más de 7 años.", "Si la mortalidad se mantuviera como en 2022,", "una persona nacida en la Ciudad de Buenos Aires", `viviría, en promedio, ${r(v["02"])} años.`, `En Córdoba, ${r(v["14"])}.`, `En Chaco, ${r(v["22"])}.`, "¿Qué más cambia de un lugar a otro?", "La cobertura de salud.", "En la Ciudad de Buenos Aires,", `la tienen ${r(c["02"])} de cada 100 personas.`, `En Córdoba, ${r(c["14"])}.`, `En Chaco, ${r(c["22"])}.`, "Tres realidades muy distintas dentro del mismo país.", "¿Vos qué creés que pesa en esos 7 años?", "Te leemos.", "Estos y otros datos, encontralos en la página de datina.com.ar."];
+try { controlarVariedad(frases.map((texto, i) => ({ id: String(i), texto })), { tema: ["vida"] }); console.log("variedad: bien"); } catch (e) { console.log(String(e.message)); }
+writeFileSync(new URL("../guiones/esperanza-vida-tres-provincias.md", import.meta.url), `# Guion con una provincia más (propuesta, sin grabar)\n\nLo escribe \`node scripts/guion-propuesta-esperanza-tres.mjs\`. Cambia cuatro cosas del guion grabado: suma "En Córdoba, ${r(v["14"])}", suma "En Córdoba, ${r(c["14"])}", "Dos realidades" pasa a "Tres realidades" y "entre un lugar y el otro" pasa a "de un lugar a otro".\n\n${frases.join("\n\n")}\n`);
+console.log(frases.join(" "));

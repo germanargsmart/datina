@@ -1,0 +1,93 @@
+{
+ "titulo": "¿Un voto vale lo mismo en toda la Argentina?",
+ "conclusion": "Para elegir diputados, un voto fueguino pesa más que seis bonaerenses",
+ "temaVariedad": [
+  "diputado"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Un voto vale lo mismo en toda la Argentina?",
+   "pausa": 1500,
+   "ve": "Sobre azul, una urna con el mapa de la Argentina que recibe sobres, cada uno con la silueta de una provincia",
+   "enfasis": ""
+  },
+  {
+   "id": "medida",
+   "texto": "Fijate a cuántos habitantes representa un diputado nacional.",
+   "pausa": 900,
+   "ve": "Fondo celeste y una banca del Congreso, sola. En grande, se escribe con la voz: \"Habitantes por diputado nacional\"",
+   "enfasis": "diputado"
+  },
+  {
+   "id": "mayor",
+   "texto": "El de la provincia de Buenos Aires, a 249 mil.",
+   "pausa": 1000,
+   "ve": "La silueta de la provincia se llena con 249 figuras, una cada mil personas: \"Provincia de Buenos Aires, 249 mil habitantes por diputado nacional\"",
+   "enfasis": "mil."
+  },
+  {
+   "id": "falta",
+   "texto": "Y el de Tierra del Fuego:",
+   "pausa": 1300,
+   "ve": "Buenos Aires se corre hacia arriba y entra el amarillo, con la silueta vacía de Tierra del Fuego y un \"?\"",
+   "enfasis": "Fuego:"
+  },
+  {
+   "id": "respuesta",
+   "texto": "A 37 mil.",
+   "pausa": 1500,
+   "ve": "La silueta se llena con 37 figuras del mismo tamaño que las otras: \"Tierra del Fuego, 37 mil habitantes por diputado\"",
+   "enfasis": "mil."
+  },
+  {
+   "id": "significa",
+   "texto": "Entonces, para elegir diputados, un voto fueguino pesa más que seis bonaerenses.",
+   "pausa": 1500,
+   "ve": "Con \"Entonces\" cae un sobre fueguino y, al lado, seis bonaerenses que se apilan de a uno. El alto de cada sobre es lo que pesa, y el fueguino queda más alto que los seis. Arriba, \"Para elegir diputados\" y, escrito con la voz, \"Un voto fueguino pesa más que seis bonaerenses\"",
+   "enfasis": "seis"
+  },
+  {
+   "id": "porque",
+   "texto": "¿Por qué?",
+   "pausa": 450,
+   "ve": "Sobre azul, \"¿Por qué?\". Abajo, en amarillo, los 183 mil habitantes de Tierra del Fuego juntos, una figura cada mil",
+   "enfasis": ""
+  },
+  {
+   "id": "tocaria",
+   "texto": "Por su población, a Tierra del Fuego le tocaría un solo diputado.",
+   "pausa": 1300,
+   "ve": "Cae una sola banca sobre toda esa gente. Arriba, escrito con la voz, \"Por su población, le tocaría un solo diputado\"",
+   "enfasis": "solo"
+  },
+  {
+   "id": "causa",
+   "texto": "Pero tiene 5, el mínimo que la ley les da a todas las provincias.",
+   "pausa": 1700,
+   "ve": "Caen las otras 4 bancas y la misma gente se reparte en 5 grupos. Arriba, \"Pero tiene 5, el mínimo de todas las provincias\". Abajo, \"Tierra del Fuego, 183 mil habitantes\" y \"Para presidente, cada voto cuenta igual\"",
+   "enfasis": "5"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Vos dejarías esa regla o la cambiarías?",
+   "pausa": 250,
+   "ve": "La pregunta para los comentarios, grande y sola, con \"Cada provincia elige al menos 5 diputados nacionales\" arriba",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0,
+   "ve": "El cierre del sol y Datina, con el Himno",
+   "enfasis": ""
+  }
+ ]
+}

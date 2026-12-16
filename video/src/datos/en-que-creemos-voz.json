@@ -1,0 +1,136 @@
+{
+ "titulo": "¿En qué creemos los argentinos?",
+ "conclusion": "¿Qué cambió entre las creencias de tus abuelos y las tuyas?",
+ "temaVariedad": [
+  "creer",
+  "argen"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿En qué creemos los argentinos?",
+   "pausa": 900,
+   "ve": "El collage de templos de todo el país",
+   "enfasis": ""
+  },
+  {
+   "id": "dios",
+   "texto": "En Dios, la gran mayoría.",
+   "pausa": 1100,
+   "ve": "Una vela de 81,9% sobre su silueta de 100%, con rayos de luz detrás. Chico: 81,9% (CONICET, 2019) y 90% (Pew, 2024)",
+   "enfasis": "mayoría."
+  },
+  {
+   "id": "distinto",
+   "texto": "Pero creer no es lo mismo que tener religión.",
+   "pausa": 1000,
+   "ve": "El papel se rasga en dos: arriba CREER, con la vela. Abajo TENER RELIGIÓN, con los templos",
+   "enfasis": "religión."
+  },
+  {
+   "id": "antes",
+   "texto": "En 1995, el 6% de los adultos argentinos no tenía ninguna.",
+   "pausa": 700,
+   "ve": "Desde acá, la altura de cada vela es el porcentaje, sobre su silueta de 100%. Sin religión, 1995: 6%",
+   "enfasis": "6%"
+  },
+  {
+   "id": "hoy",
+   "texto": "En 2024, el 26%: uno de cada cuatro.",
+   "pausa": 1200,
+   "ve": "Al lado, la vela de 2024: 26%. Chapa: 1 de cada 4",
+   "enfasis": "26%:"
+  },
+  {
+   "id": "papa",
+   "texto": "En el medio de ese cambio, un argentino llegó a ser papa.",
+   "pausa": 900,
+   "ve": "El retrato de Francisco en collage",
+   "enfasis": "papa."
+  },
+  {
+   "id": "era",
+   "texto": "Era 2013, y los católicos eran el 77% del país.",
+   "pausa": 700,
+   "ve": "Velas de católicos. 2013: 77%. Chico, al costado, 1995: 87%",
+   "enfasis": "77%"
+  },
+  {
+   "id": "ahora",
+   "texto": "En 2024, el 63%.",
+   "pausa": 1200,
+   "ve": "La vela de 2024, más baja: 63%",
+   "enfasis": "63%."
+  },
+  {
+   "id": "evangelicos",
+   "texto": "Los evangélicos son el 9%.",
+   "pausa": 600,
+   "ve": "Un templo evangélico y su vela. 2024: 9%",
+   "enfasis": "9%."
+  },
+  {
+   "id": "otros",
+   "texto": "Judíos, musulmanes, budistas y otros credos, juntos, no llegan al 3%.",
+   "pausa": 900,
+   "ve": "La sinagoga, la mezquita y el templo budista, del mismo tamaño, con su nombre. Chico: judíos 0,4%, musulmanes 0,9% y budistas menos de 0,1% (Pew, 2020, todas las edades)",
+   "enfasis": "3%."
+  },
+  {
+   "id": "islam",
+   "texto": "En el mundo, el islam reúne a una de cada cuatro personas.",
+   "pausa": 600,
+   "ve": "Dos velas a la misma escala. El mundo: 25,6% (2020, todas las edades)",
+   "enfasis": "cuatro"
+  },
+  {
+   "id": "aca",
+   "texto": "Acá, a menos del 1%.",
+   "pausa": 1200,
+   "ve": "La Argentina: 0,9% (2020, todas las edades)",
+   "enfasis": "1%."
+  },
+  {
+   "id": "territorio",
+   "texto": "Y el territorio cuenta dos historias.",
+   "pausa": 700,
+   "ve": "El mapa del país con las dos regiones pintadas",
+   "enfasis": "dos"
+  },
+  {
+   "id": "noroeste",
+   "texto": "En el Noroeste, el 80% es católico.",
+   "pausa": 600,
+   "ve": "Se enciende el Noroeste y su vela: 80% de católicos (2017 a 2024)",
+   "enfasis": "80%"
+  },
+  {
+   "id": "patagonia",
+   "texto": "En la Patagonia, el 55%.",
+   "pausa": 1300,
+   "ve": "Se enciende la Patagonia y su vela: 55% de católicos (2017 a 2024)",
+   "enfasis": "55%."
+  },
+  {
+   "id": "abuelos",
+   "texto": "¿Qué cambió entre las creencias de tus abuelos y las tuyas?",
+   "pausa": 1000,
+   "ve": "Dos velas iguales, sin cifra: TUS ABUELOS y VOS",
+   "enfasis": "abuelos"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

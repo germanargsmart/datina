@@ -1,0 +1,142 @@
+{
+ "titulo": "Si el empleo privado en blanco no crece, ¿dónde trabaja la gente?",
+ "conclusion": "Son catorce años casi sin sumar empleo privado en blanco.",
+ "temaVariedad": [
+  "blanc"
+ ],
+ "frases": [
+  {
+   "id": "techo",
+   "texto": "Desde 2012, la Argentina chocó contra un techo invisible:",
+   "pausa": 250,
+   "ve": "El techo",
+   "enfasis": "techo"
+  },
+  {
+   "id": "seis",
+   "texto": "no logra despegarse de los 6 millones de empleos privados en blanco.",
+   "pausa": 700,
+   "ve": "6 millones de asalariados privados en blanco",
+   "enfasis": "6"
+  },
+  {
+   "id": "poblacion",
+   "texto": "Mientras la población siguió creciendo durante catorce años,",
+   "pausa": 200,
+   "ve": "Más gente, catorce años",
+   "enfasis": "catorce"
+  },
+  {
+   "id": "lugar",
+   "texto": "el sector privado formal quedó casi en el mismo lugar.",
+   "pausa": 800,
+   "ve": "La curva entera, con el máximo de 6,4 millones de agosto de 2023",
+   "enfasis": "mismo"
+  },
+  {
+   "id": "como",
+   "texto": "¿Cómo hizo entonces el país para que no explotara el desempleo,",
+   "pausa": 150,
+   "ve": "El desempleo",
+   "enfasis": "desempleo"
+  },
+  {
+   "id": "desempleo",
+   "texto": "que hoy marca 8,3%?",
+   "pausa": 700,
+   "ve": "8,3%, tercer trimestre de 2026",
+   "enfasis": "8,3%"
+  },
+  {
+   "id": "respuesta",
+   "texto": "La respuesta está en otro lado:",
+   "pausa": 250,
+   "ve": "Otro lado",
+   "enfasis": ""
+  },
+  {
+   "id": "nocrearon",
+   "texto": "el trabajo en blanco que no crearon las empresas privadas",
+   "pausa": 0,
+   "ve": "Lo que no crearon las empresas",
+   "enfasis": ""
+  },
+  {
+   "id": "sumaron",
+   "texto": "lo sumaron el Estado y el monotributo,",
+   "pausa": 100,
+   "ve": "El Estado, 3,4 millones, y el monotributo, 2,2 millones",
+   "enfasis": "Estado"
+  },
+  {
+   "id": "mono",
+   "texto": "que creció un 66% desde 2012.",
+   "pausa": 850,
+   "ve": "El monotributo, 66%",
+   "enfasis": "66%"
+  },
+  {
+   "id": "mapa",
+   "texto": "Mirá cómo quedó partido el mapa laboral hoy:",
+   "pausa": 300,
+   "ve": "Los puestos de trabajo",
+   "enfasis": "partido"
+  },
+  {
+   "id": "cien",
+   "texto": "de cada 100 puestos de trabajo,",
+   "pausa": 200,
+   "ve": "100 puestos, de los 22,6 millones del país",
+   "enfasis": "100"
+  },
+  {
+   "id": "blanco",
+   "texto": "menos de la mitad, 48, son asalariados en blanco, entre empresas y Estado.",
+   "pausa": 600,
+   "ve": "48,2%, en blanco",
+   "enfasis": "48"
+  },
+  {
+   "id": "negro",
+   "texto": "Otros 25 son asalariados en negro,",
+   "pausa": 350,
+   "ve": "24,8%, en negro",
+   "enfasis": "25"
+  },
+  {
+   "id": "cuenta",
+   "texto": "y 27 trabajan por su cuenta.",
+   "pausa": 850,
+   "ve": "27%, por su cuenta",
+   "enfasis": "27"
+  },
+  {
+   "id": "catorce",
+   "texto": "Son catorce años casi sin sumar empleo privado en blanco.",
+   "pausa": 700,
+   "ve": "La línea casi en el mismo lugar",
+   "enfasis": "catorce"
+  },
+  {
+   "id": "traba",
+   "texto": "¿Qué traba más hoy contratar en blanco en la Argentina?",
+   "pausa": 600,
+   "ve": "La pregunta",
+   "enfasis": "traba"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol, DATINA y datina.com.ar en blanco, sin la frase escrita, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

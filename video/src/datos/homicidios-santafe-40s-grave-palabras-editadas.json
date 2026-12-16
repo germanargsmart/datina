@@ -1,0 +1,111 @@
+{
+  "duracionMs": 6156,
+  "tramos": [
+    [
+      0,
+      6156
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Nueve",
+      "inicioMs": 0,
+      "finMs": 286
+    },
+    {
+      "texto": "de",
+      "inicioMs": 357,
+      "finMs": 429
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 464,
+      "finMs": 643
+    },
+    {
+      "texto": "diez",
+      "inicioMs": 714,
+      "finMs": 821
+    },
+    {
+      "texto": "víctimas",
+      "inicioMs": 857,
+      "finMs": 1214
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 1286,
+      "finMs": 1500
+    },
+    {
+      "texto": "en",
+      "inicioMs": 1571,
+      "finMs": 1643
+    },
+    {
+      "texto": "el",
+      "inicioMs": 1679,
+      "finMs": 1714
+    },
+    {
+      "texto": "país",
+      "inicioMs": 1786,
+      "finMs": 2071
+    },
+    {
+      "texto": "fueron",
+      "inicioMs": 2214,
+      "finMs": 2429
+    },
+    {
+      "texto": "de",
+      "inicioMs": 2464,
+      "finMs": 2500
+    },
+    {
+      "texto": "ahí.",
+      "inicioMs": 2571,
+      "finMs": 2786
+    },
+    {
+      "texto": "Hoy,",
+      "inicioMs": 3180,
+      "finMs": 3500
+    },
+    {
+      "texto": "por",
+      "inicioMs": 3536,
+      "finMs": 3571
+    },
+    {
+      "texto": "habitante,",
+      "inicioMs": 3643,
+      "finMs": 4286
+    },
+    {
+      "texto": "está",
+      "inicioMs": 4357,
+      "finMs": 4464
+    },
+    {
+      "texto": "segunda,",
+      "inicioMs": 4500,
+      "finMs": 5214
+    },
+    {
+      "texto": "detrás",
+      "inicioMs": 5262,
+      "finMs": 5429
+    },
+    {
+      "texto": "de",
+      "inicioMs": 5500,
+      "finMs": 5547
+    },
+    {
+      "texto": "Neuquén.",
+      "inicioMs": 5596,
+      "finMs": 6156
+    }
+  ]
+}

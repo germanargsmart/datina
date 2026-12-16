@@ -1,0 +1,142 @@
+[
+  {
+    "text": "Nueve",
+    "startMs": 0,
+    "endMs": 286,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 357,
+    "endMs": 429,
+    "timestampMs": 357,
+    "confidence": 1
+  },
+  {
+    "text": "cada",
+    "startMs": 464,
+    "endMs": 643,
+    "timestampMs": 464,
+    "confidence": 1
+  },
+  {
+    "text": "diez",
+    "startMs": 714,
+    "endMs": 821,
+    "timestampMs": 714,
+    "confidence": 1
+  },
+  {
+    "text": "víctimas",
+    "startMs": 857,
+    "endMs": 1214,
+    "timestampMs": 857,
+    "confidence": 1
+  },
+  {
+    "text": "menos",
+    "startMs": 1286,
+    "endMs": 1500,
+    "timestampMs": 1286,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 1571,
+    "endMs": 1643,
+    "timestampMs": 1571,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 1679,
+    "endMs": 1714,
+    "timestampMs": 1679,
+    "confidence": 1
+  },
+  {
+    "text": "país",
+    "startMs": 1786,
+    "endMs": 2071,
+    "timestampMs": 1786,
+    "confidence": 1
+  },
+  {
+    "text": "fueron",
+    "startMs": 2214,
+    "endMs": 2429,
+    "timestampMs": 2214,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 2464,
+    "endMs": 2500,
+    "timestampMs": 2464,
+    "confidence": 1
+  },
+  {
+    "text": "ahí.",
+    "startMs": 2571,
+    "endMs": 2786,
+    "timestampMs": 2571,
+    "confidence": 1
+  },
+  {
+    "text": "Hoy,",
+    "startMs": 3143,
+    "endMs": 3500,
+    "timestampMs": 3143,
+    "confidence": 1
+  },
+  {
+    "text": "por",
+    "startMs": 3536,
+    "endMs": 3571,
+    "timestampMs": 3536,
+    "confidence": 1
+  },
+  {
+    "text": "habitante,",
+    "startMs": 3643,
+    "endMs": 4286,
+    "timestampMs": 3643,
+    "confidence": 1
+  },
+  {
+    "text": "está",
+    "startMs": 4357,
+    "endMs": 4464,
+    "timestampMs": 4357,
+    "confidence": 1
+  },
+  {
+    "text": "segunda,",
+    "startMs": 4500,
+    "endMs": 5214,
+    "timestampMs": 4500,
+    "confidence": 1
+  },
+  {
+    "text": "detrás",
+    "startMs": 5262,
+    "endMs": 5429,
+    "timestampMs": 5262,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 5500,
+    "endMs": 5547,
+    "timestampMs": 5500,
+    "confidence": 1
+  },
+  {
+    "text": "Neuquén.",
+    "startMs": 5596,
+    "endMs": 6214,
+    "timestampMs": 5596,
+    "confidence": 1
+  }
+]

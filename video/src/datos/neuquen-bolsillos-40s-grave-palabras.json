@@ -1,0 +1,100 @@
+[
+  {
+    "text": "Entonces:",
+    "startMs": 0,
+    "endMs": 857,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 893,
+    "endMs": 929,
+    "timestampMs": 893,
+    "confidence": 1
+  },
+  {
+    "text": "riqueza",
+    "startMs": 1000,
+    "endMs": 1429,
+    "timestampMs": 1000,
+    "confidence": 1
+  },
+  {
+    "text": "sale",
+    "startMs": 1536,
+    "endMs": 1643,
+    "timestampMs": 1536,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 1714,
+    "endMs": 1786,
+    "timestampMs": 1714,
+    "confidence": 1
+  },
+  {
+    "text": "subsuelo,",
+    "startMs": 1857,
+    "endMs": 2643,
+    "timestampMs": 1857,
+    "confidence": 1
+  },
+  {
+    "text": "pero",
+    "startMs": 2714,
+    "endMs": 2857,
+    "timestampMs": 2714,
+    "confidence": 1
+  },
+  {
+    "text": "no",
+    "startMs": 3000,
+    "endMs": 3071,
+    "timestampMs": 3000,
+    "confidence": 1
+  },
+  {
+    "text": "llega",
+    "startMs": 3107,
+    "endMs": 3286,
+    "timestampMs": 3107,
+    "confidence": 1
+  },
+  {
+    "text": "igual",
+    "startMs": 3357,
+    "endMs": 3571,
+    "timestampMs": 3357,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 3607,
+    "endMs": 3643,
+    "timestampMs": 3607,
+    "confidence": 1
+  },
+  {
+    "text": "todos",
+    "startMs": 3750,
+    "endMs": 3857,
+    "timestampMs": 3750,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 3893,
+    "endMs": 3929,
+    "timestampMs": 3893,
+    "confidence": 1
+  },
+  {
+    "text": "bolsillos.",
+    "startMs": 4000,
+    "endMs": 4714,
+    "timestampMs": 4000,
+    "confidence": 1
+  }
+]

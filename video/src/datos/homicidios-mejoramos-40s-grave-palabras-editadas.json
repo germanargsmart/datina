@@ -1,0 +1,126 @@
+{
+  "duracionMs": 7296,
+  "tramos": [
+    [
+      0,
+      7296
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Hoy,",
+      "inicioMs": 0,
+      "finMs": 357
+    },
+    {
+      "texto": "por",
+      "inicioMs": 429,
+      "finMs": 500
+    },
+    {
+      "texto": "habitante,",
+      "inicioMs": 607,
+      "finMs": 1071
+    },
+    {
+      "texto": "está",
+      "inicioMs": 1143,
+      "finMs": 1286
+    },
+    {
+      "texto": "segunda,",
+      "inicioMs": 1393,
+      "finMs": 2000
+    },
+    {
+      "texto": "detrás",
+      "inicioMs": 2040,
+      "finMs": 2286
+    },
+    {
+      "texto": "de",
+      "inicioMs": 2321,
+      "finMs": 2357
+    },
+    {
+      "texto": "Neuquén.",
+      "inicioMs": 2393,
+      "finMs": 3000
+    },
+    {
+      "texto": "En",
+      "inicioMs": 3036,
+      "finMs": 3071
+    },
+    {
+      "texto": "homicidios",
+      "inicioMs": 3107,
+      "finMs": 3571
+    },
+    {
+      "texto": "mejoramos.",
+      "inicioMs": 3643,
+      "finMs": 4429
+    },
+    {
+      "texto": "Pero",
+      "inicioMs": 4453,
+      "finMs": 4500
+    },
+    {
+      "texto": "la",
+      "inicioMs": 4571,
+      "finMs": 4643
+    },
+    {
+      "texto": "seguridad",
+      "inicioMs": 4714,
+      "finMs": 5000
+    },
+    {
+      "texto": "no",
+      "inicioMs": 5071,
+      "finMs": 5143
+    },
+    {
+      "texto": "termina",
+      "inicioMs": 5214,
+      "finMs": 5571
+    },
+    {
+      "texto": "ahí.",
+      "inicioMs": 5607,
+      "finMs": 6000
+    },
+    {
+      "texto": "¿Cómo",
+      "inicioMs": 6047,
+      "finMs": 6143
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 6214,
+      "finMs": 6250
+    },
+    {
+      "texto": "ves",
+      "inicioMs": 6286,
+      "finMs": 6429
+    },
+    {
+      "texto": "en",
+      "inicioMs": 6464,
+      "finMs": 6500
+    },
+    {
+      "texto": "tu",
+      "inicioMs": 6536,
+      "finMs": 6571
+    },
+    {
+      "texto": "provincia?",
+      "inicioMs": 6643,
+      "finMs": 7296
+    }
+  ]
+}

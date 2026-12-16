@@ -1,0 +1,114 @@
+{
+ "titulo": "¿Qué vendemos los argentinos al mundo?",
+ "conclusion": "Al mundo le vendemos más vehículos que carne y, sobre todo, soja",
+ "temaVariedad": [
+  "vender"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Qué vendemos los argentinos al mundo?",
+   "pausa": 900,
+   "ve": "Afiche amarillo: la pregunta con letras de afiche y cursiva, y un buque de Rosario que entra por abajo, sobre un río de papel",
+   "enfasis": ""
+  },
+  {
+   "id": "total",
+   "texto": "Esta es la canasta exportadora de 2025.",
+   "pausa": 600,
+   "ve": "Una mesa de papel madera: caen los recortes de la soja, el petróleo, la camioneta y la vaca, todavía sin cifras",
+   "enfasis": "canasta"
+  },
+  {
+   "id": "soja",
+   "texto": "La soja, 25%.",
+   "pausa": 450,
+   "ve": "Los porotos llenan la pantalla: \"Soja, 25%, del valor exportado\"",
+   "enfasis": "25%."
+  },
+  {
+   "id": "cosecha",
+   "texto": "Se cosecha, principalmente, en Buenos Aires, Córdoba y Santa Fe,",
+   "pausa": 250,
+   "ve": "La etiqueta de embarque con el mapa: cada provincia se pinta con su nombre y su parte de la cosecha",
+   "enfasis": "Santa"
+  },
+  {
+   "id": "harina",
+   "texto": "y la mayor parte viaja hecha harina y aceite.",
+   "pausa": 850,
+   "ve": "En la misma etiqueta: \"Sale, sobre todo, como harina y aceite\"",
+   "enfasis": "harina"
+  },
+  {
+   "id": "petroleo",
+   "texto": "El petróleo, el gas y sus derivados, 14%.",
+   "pausa": 450,
+   "ve": "Petróleo líquido y una cigüeña que sube y baja",
+   "enfasis": "14%."
+  },
+  {
+   "id": "neuquen",
+   "texto": "La mayoría sale de Neuquén.",
+   "pausa": 900,
+   "ve": "La silueta de Neuquén con la foto de una torre adentro: \"55% de los combustibles y la energía exportados\"",
+   "enfasis": "Neuquén."
+  },
+  {
+   "id": "autos",
+   "texto": "Autos, camionetas y autopartes, 10%.",
+   "pausa": 450,
+   "ve": "Afiche celeste: una camioneta recortada entra de costado",
+   "enfasis": "10%."
+  },
+  {
+   "id": "fabricas",
+   "texto": "Salen, sobre todo, de Buenos Aires y Córdoba.",
+   "pausa": 900,
+   "ve": "La etiqueta con las dos provincias pintadas en el mapa, y un camión cargado de autos",
+   "enfasis": "Córdoba."
+  },
+  {
+   "id": "falta",
+   "texto": "¿Y la famosa carne?",
+   "pausa": 900,
+   "ve": "Afiche rojo: las vacas miran a cámara, con CARNE repetido detrás del film",
+   "enfasis": "carne?"
+  },
+  {
+   "id": "respuesta",
+   "texto": "5%.",
+   "pausa": 1200,
+   "ve": "La etiqueta cae de golpe: \"Carne vacuna, 5%\", con su origen",
+   "enfasis": "5%."
+  },
+  {
+   "id": "significa",
+   "texto": "Entonces: al mundo le vendemos más vehículos que carne y, sobre todo, soja.",
+   "pausa": 1300,
+   "ve": "Los recortes en fila, con una barra del material de cada uno: 25%, 14%, 10% y 5%",
+   "enfasis": "soja."
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Qué te sorprendió?",
+   "pausa": 250,
+   "ve": "La pregunta para los comentarios, grande",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0,
+   "ve": "El cierre del sol y Datina, con el Himno",
+   "enfasis": ""
+  }
+ ]
+}

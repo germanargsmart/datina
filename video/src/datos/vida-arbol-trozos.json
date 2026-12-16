@@ -1,0 +1,585 @@
+[
+ {
+  "escena": 0,
+  "archivo": "voz-00.wav",
+  "ms": 3660,
+  "palabras": [
+   {
+    "texto": "En",
+    "ms": 0
+   },
+   {
+    "texto": "la",
+    "ms": 107
+   },
+   {
+    "texto": "Argentina,",
+    "ms": 393
+   },
+   {
+    "texto": "el",
+    "ms": 893
+   },
+   {
+    "texto": "lugar",
+    "ms": 964
+   },
+   {
+    "texto": "donde",
+    "ms": 1214
+   },
+   {
+    "texto": "nacés",
+    "ms": 1393
+   },
+   {
+    "texto": "puede",
+    "ms": 1857
+   },
+   {
+    "texto": "definir",
+    "ms": 2143
+   },
+   {
+    "texto": "cuántos",
+    "ms": 2571
+   },
+   {
+    "texto": "años",
+    "ms": 2964
+   },
+   {
+    "texto": "vivís.",
+    "ms": 3179
+   }
+  ]
+ },
+ {
+  "escena": 1,
+  "archivo": "voz-01.wav",
+  "ms": 5060,
+  "palabras": [
+   {
+    "texto": "No",
+    "ms": 37
+   },
+   {
+    "texto": "es",
+    "ms": 144
+   },
+   {
+    "texto": "una",
+    "ms": 251
+   },
+   {
+    "texto": "exageración:",
+    "ms": 394
+   },
+   {
+    "texto": "según",
+    "ms": 1180
+   },
+   {
+    "texto": "los",
+    "ms": 1359
+   },
+   {
+    "texto": "datos",
+    "ms": 1501
+   },
+   {
+    "texto": "del",
+    "ms": 1680
+   },
+   {
+    "texto": "INDEC,",
+    "ms": 1823
+   },
+   {
+    "texto": "la",
+    "ms": 2287
+   },
+   {
+    "texto": "diferencia",
+    "ms": 2394
+   },
+   {
+    "texto": "en",
+    "ms": 2751
+   },
+   {
+    "texto": "la",
+    "ms": 2823
+   },
+   {
+    "texto": "esperanza",
+    "ms": 2966
+   },
+   {
+    "texto": "de",
+    "ms": 3251
+   },
+   {
+    "texto": "vida",
+    "ms": 3430
+   },
+   {
+    "texto": "llega",
+    "ms": 3573
+   },
+   {
+    "texto": "a",
+    "ms": 3787
+   },
+   {
+    "texto": "más",
+    "ms": 3859
+   },
+   {
+    "texto": "de",
+    "ms": 4037
+   },
+   {
+    "texto": "7",
+    "ms": 4180
+   },
+   {
+    "texto": "años.",
+    "ms": 4537
+   }
+  ]
+ },
+ {
+  "escena": 2,
+  "archivo": "voz-02.wav",
+  "ms": 4410,
+  "palabras": [
+   {
+    "texto": "Una",
+    "ms": 20
+   },
+   {
+    "texto": "persona",
+    "ms": 163
+   },
+   {
+    "texto": "nacida",
+    "ms": 496
+   },
+   {
+    "texto": "en",
+    "ms": 770
+   },
+   {
+    "texto": "la",
+    "ms": 841
+   },
+   {
+    "texto": "Ciudad",
+    "ms": 949
+   },
+   {
+    "texto": "de",
+    "ms": 1127
+   },
+   {
+    "texto": "Buenos",
+    "ms": 1234
+   },
+   {
+    "texto": "Aires",
+    "ms": 1484
+   },
+   {
+    "texto": "viviría,",
+    "ms": 1877
+   },
+   {
+    "texto": "en",
+    "ms": 2413
+   },
+   {
+    "texto": "promedio,",
+    "ms": 2520
+   },
+   {
+    "texto": "79",
+    "ms": 3199
+   },
+   {
+    "texto": "años.",
+    "ms": 3949
+   }
+  ]
+ },
+ {
+  "escena": 3,
+  "archivo": "voz-03.wav",
+  "ms": 625,
+  "palabras": [
+   {
+    "texto": "En",
+    "ms": 15
+   },
+   {
+    "texto": "Córdoba,",
+    "ms": 158
+   }
+  ]
+ },
+ {
+  "escena": 3,
+  "archivo": "voz-04.wav",
+  "ms": 960,
+  "palabras": [
+   {
+    "texto": "77.",
+    "ms": 74
+   }
+  ]
+ },
+ {
+  "escena": 4,
+  "archivo": "voz-05.wav",
+  "ms": 620,
+  "palabras": [
+   {
+    "texto": "En",
+    "ms": 35
+   },
+   {
+    "texto": "Chaco,",
+    "ms": 214
+   }
+  ]
+ },
+ {
+  "escena": 4,
+  "archivo": "voz-06.wav",
+  "ms": 1040,
+  "palabras": [
+   {
+    "texto": "72.",
+    "ms": 171
+   }
+  ]
+ },
+ {
+  "escena": 5,
+  "archivo": "voz-07.wav",
+  "ms": 1190,
+  "palabras": [
+   {
+    "texto": "¿Por",
+    "ms": 25
+   },
+   {
+    "texto": "qué",
+    "ms": 139
+   },
+   {
+    "texto": "tanta",
+    "ms": 282
+   },
+   {
+    "texto": "diferencia?",
+    "ms": 532
+   }
+  ]
+ },
+ {
+  "escena": 6,
+  "archivo": "voz-08.wav",
+  "ms": 4800,
+  "palabras": [
+   {
+    "texto": "Una",
+    "ms": 34
+   },
+   {
+    "texto": "explicación",
+    "ms": 176
+   },
+   {
+    "texto": "posible:",
+    "ms": 641
+   },
+   {
+    "texto": "la",
+    "ms": 1212
+   },
+   {
+    "texto": "cobertura",
+    "ms": 1319
+   },
+   {
+    "texto": "de",
+    "ms": 1784
+   },
+   {
+    "texto": "salud,",
+    "ms": 1891
+   },
+   {
+    "texto": "sea",
+    "ms": 2462
+   },
+   {
+    "texto": "obra",
+    "ms": 2676
+   },
+   {
+    "texto": "social,",
+    "ms": 2891
+   },
+   {
+    "texto": "prepaga",
+    "ms": 3498
+   },
+   {
+    "texto": "o",
+    "ms": 3962
+   },
+   {
+    "texto": "plan",
+    "ms": 4034
+   },
+   {
+    "texto": "estatal.",
+    "ms": 4319
+   }
+  ]
+ },
+ {
+  "escena": 7,
+  "archivo": "voz-09.wav",
+  "ms": 3290,
+  "palabras": [
+   {
+    "texto": "En",
+    "ms": 16
+   },
+   {
+    "texto": "la",
+    "ms": 88
+   },
+   {
+    "texto": "Ciudad",
+    "ms": 195
+   },
+   {
+    "texto": "de",
+    "ms": 374
+   },
+   {
+    "texto": "Buenos",
+    "ms": 445
+   },
+   {
+    "texto": "Aires,",
+    "ms": 695
+   },
+   {
+    "texto": "la",
+    "ms": 1088
+   },
+   {
+    "texto": "tienen",
+    "ms": 1195
+   },
+   {
+    "texto": "84",
+    "ms": 1481
+   },
+   {
+    "texto": "de",
+    "ms": 2124
+   },
+   {
+    "texto": "cada",
+    "ms": 2231
+   },
+   {
+    "texto": "100",
+    "ms": 2481
+   },
+   {
+    "texto": "personas.",
+    "ms": 2624
+   }
+  ]
+ },
+ {
+  "escena": 8,
+  "archivo": "voz-10.wav",
+  "ms": 610,
+  "palabras": [
+   {
+    "texto": "En",
+    "ms": 60
+   },
+   {
+    "texto": "Córdoba,",
+    "ms": 167
+   }
+  ]
+ },
+ {
+  "escena": 8,
+  "archivo": "voz-11.wav",
+  "ms": 1040,
+  "palabras": [
+   {
+    "texto": "66.",
+    "ms": 119
+   }
+  ]
+ },
+ {
+  "escena": 9,
+  "archivo": "voz-12.wav",
+  "ms": 630,
+  "palabras": [
+   {
+    "texto": "En",
+    "ms": 39
+   },
+   {
+    "texto": "Chaco,",
+    "ms": 146
+   }
+  ]
+ },
+ {
+  "escena": 9,
+  "archivo": "voz-13.wav",
+  "ms": 890,
+  "palabras": [
+   {
+    "texto": "48.",
+    "ms": 28
+   }
+  ]
+ },
+ {
+  "escena": 10,
+  "archivo": "voz-14.wav",
+  "ms": 2570,
+  "palabras": [
+   {
+    "texto": "Tres",
+    "ms": 70
+   },
+   {
+    "texto": "realidades",
+    "ms": 273
+   },
+   {
+    "texto": "muy",
+    "ms": 809
+   },
+   {
+    "texto": "distintas",
+    "ms": 951
+   },
+   {
+    "texto": "dentro",
+    "ms": 1451
+   },
+   {
+    "texto": "del",
+    "ms": 1737
+   },
+   {
+    "texto": "mismo",
+    "ms": 1880
+   },
+   {
+    "texto": "país.",
+    "ms": 2094
+   }
+  ]
+ },
+ {
+  "escena": 11,
+  "archivo": "voz-15.wav",
+  "ms": 1640,
+  "palabras": [
+   {
+    "texto": "Contame",
+    "ms": 52
+   },
+   {
+    "texto": "de",
+    "ms": 338
+   },
+   {
+    "texto": "qué",
+    "ms": 445
+   },
+   {
+    "texto": "otra",
+    "ms": 516
+   },
+   {
+    "texto": "provincia",
+    "ms": 766
+   },
+   {
+    "texto": "querés",
+    "ms": 1124
+   },
+   {
+    "texto": "saber.",
+    "ms": 1302
+   }
+  ]
+ },
+ {
+  "escena": 12,
+  "archivo": "voz-16.wav",
+  "ms": 3760,
+  "palabras": [
+   {
+    "texto": "Estos",
+    "ms": 119
+   },
+   {
+    "texto": "y",
+    "ms": 440
+   },
+   {
+    "texto": "otros",
+    "ms": 619
+   },
+   {
+    "texto": "datos,",
+    "ms": 904
+   },
+   {
+    "texto": "encontralos",
+    "ms": 1297
+   },
+   {
+    "texto": "en",
+    "ms": 1761
+   },
+   {
+    "texto": "la",
+    "ms": 1833
+   },
+   {
+    "texto": "página",
+    "ms": 1940
+   },
+   {
+    "texto": "de",
+    "ms": 2261
+   },
+   {
+    "texto": "datina.com.ar.",
+    "ms": 2404
+   }
+  ]
+ }
+]

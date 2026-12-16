@@ -1,0 +1,184 @@
+{
+ "titulo": "¿Por qué no crece el empleo privado en blanco en la Argentina?",
+ "conclusion": "Pero el empleo privado en blanco sigue casi donde estaba hace catorce años.",
+ "temaVariedad": [
+  "blanc"
+ ],
+ "frases": [
+  {
+   "id": "crisis",
+   "texto": "La Argentina no volvió a tener una crisis de desempleo como la de 2002.",
+   "pausa": 450,
+   "ve": "La desocupación de 2002 a hoy",
+   "enfasis": ""
+  },
+  {
+   "id": "silencioso",
+   "texto": "Pero le pasó algo más silencioso:",
+   "pausa": 250,
+   "ve": "Algo más silencioso",
+   "enfasis": ""
+  },
+  {
+   "id": "nocrece",
+   "texto": "desde 2012, el empleo privado en blanco casi no crece.",
+   "pausa": 800,
+   "ve": "El empleo privado en blanco, casi quieto",
+   "enfasis": "2012"
+  },
+  {
+   "id": "lleva",
+   "texto": "Ya lleva catorce años.",
+   "pausa": 800,
+   "ve": "Los catorce años",
+   "enfasis": "catorce"
+  },
+  {
+   "id": "todo",
+   "texto": "Desde 1996 hubo de todo:",
+   "pausa": 300,
+   "ve": "La serie larga empieza en 1996",
+   "enfasis": "todo"
+  },
+  {
+   "id": "cayo",
+   "texto": "creció, cayó con la crisis",
+   "pausa": 0,
+   "ve": "Sube hasta 1998 y cae hasta 2002",
+   "enfasis": "cayó"
+  },
+  {
+   "id": "crecia",
+   "texto": "y volvió a crecer hasta 2011.",
+   "pausa": 600,
+   "ve": "Sube hasta 2011",
+   "enfasis": "2011"
+  },
+  {
+   "id": "motor",
+   "texto": "Después, ese motor se frenó:",
+   "pausa": 250,
+   "ve": "El motor frena",
+   "enfasis": "frenó"
+  },
+  {
+   "id": "despego",
+   "texto": "subió, bajó y no despegó.",
+   "pausa": 700,
+   "ve": "La curva entera, con el máximo de 6,4 millones de agosto de 2023",
+   "enfasis": "despegó"
+  },
+  {
+   "id": "fecha",
+   "texto": "En septiembre de 2026",
+   "pausa": 0,
+   "ve": "Septiembre de 2026",
+   "enfasis": ""
+  },
+  {
+   "id": "millones",
+   "texto": "había algo más de 6 millones de asalariados privados en blanco,",
+   "pausa": 200,
+   "ve": "6 millones de asalariados privados en blanco",
+   "enfasis": "6"
+  },
+  {
+   "id": "mismos",
+   "texto": "casi los mismos que en 2012.",
+   "pausa": 800,
+   "ve": "Los de 2012 al lado",
+   "enfasis": "2012"
+  },
+  {
+   "id": "poblacion",
+   "texto": "Pero la población siguió creciendo.",
+   "pausa": 400,
+   "ve": "Más gente",
+   "enfasis": ""
+  },
+  {
+   "id": "donde",
+   "texto": "¿Dónde trabaja toda esa gente?",
+   "pausa": 800,
+   "ve": "¿Dónde trabaja toda esa gente?",
+   "enfasis": ""
+  },
+  {
+   "id": "publico",
+   "texto": "Desde 2012, el empleo público creció casi un 29%.",
+   "pausa": 500,
+   "ve": "El empleo público, 3,4 millones de personas",
+   "enfasis": "29%"
+  },
+  {
+   "id": "independiente",
+   "texto": "Y el trabajo independiente, un 46%, sobre todo por el monotributo.",
+   "pausa": 850,
+   "ve": "El independiente, 2,8 millones de personas",
+   "enfasis": "46%"
+  },
+  {
+   "id": "cien",
+   "texto": "Hoy, de cada 100 puestos de trabajo,",
+   "pausa": 200,
+   "ve": "100 puestos, de los 22,6 millones del país",
+   "enfasis": "100"
+  },
+  {
+   "id": "blanco",
+   "texto": "48 son de empleados en blanco, entre empresas y Estado.",
+   "pausa": 600,
+   "ve": "48,2%, en blanco",
+   "enfasis": "48"
+  },
+  {
+   "id": "negro",
+   "texto": "Otros 25 son de empleados en negro.",
+   "pausa": 500,
+   "ve": "24,8%, en negro",
+   "enfasis": "25"
+  },
+  {
+   "id": "cuenta",
+   "texto": "Y los 27 que quedan son de gente que trabaja por su cuenta.",
+   "pausa": 850,
+   "ve": "27%, por su cuenta",
+   "enfasis": "27"
+  },
+  {
+   "id": "desempleo",
+   "texto": "El desempleo es del 8,3%, lejos del de 2002.",
+   "pausa": 500,
+   "ve": "El desempleo de hoy",
+   "enfasis": "8,3%"
+  },
+  {
+   "id": "sigue",
+   "texto": "Pero el empleo privado en blanco sigue casi donde estaba hace catorce años.",
+   "pausa": 800,
+   "ve": "La línea casi en el mismo lugar, año por año",
+   "enfasis": "catorce"
+  },
+  {
+   "id": "freno",
+   "texto": "¿Qué creés que lo frenó?",
+   "pausa": 600,
+   "ve": "La pregunta",
+   "enfasis": "frenó"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol, DATINA y datina.com.ar en blanco, sin la frase escrita, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "fuente": "Monitor de Inseguridad N.º 13, Observatorio de Psicología Social Aplicada (OPSA), Facultad de Psicología, UBA",
+ "url": "https://www.psi.uba.ar/opsa/documentos/informes/Monitor%20de%20Inseguridad%20N%C2%BA%2013_1.pdf",
+ "campo": "8 al 16 de febrero de 2026",
+ "modo": "encuesta en línea, 1.547 casos, 11 grandes conglomerados urbanos, mayores de 18 años",
+ "pregunta": "¿Cómo evalúas la situación actual de inseguridad si la comparamos con la de 1 año atrás?",
+ "respuestas": { "aumentoMucho": 30, "aumentoAlgo": 28, "igual": 32, "disminuyoAlgo": 8, "disminuyoMucho": 2 }
+}

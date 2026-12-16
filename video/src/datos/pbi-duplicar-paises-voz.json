@@ -1,0 +1,27 @@
+{
+ "titulo": "¿Cuánto tardaría la Argentina en duplicar lo que produce?",
+ "conclusion": "119 años, si todo sigue igual",
+ "frases": [
+  {
+   "id": "vecinos",
+   "texto": "A su propio ritmo, Chile tarda 24 años. Uruguay, 35. Colombia, 39.",
+   "pausa": 900,
+   "ve": "Cuatro autos, uno por país, y un contador de años: cada uno llega al doble en los años que tarda y la Argentina sigue en camino",
+   "enfasis": "Chile"
+  },
+  {
+   "id": "lograron",
+   "texto": "Los tres ya lo lograron: en 1995, en 2010 y en 2013.",
+   "pausa": 950,
+   "ve": "Una fila de autos por país. Un auto es lo que producía en 1975, y una línea marca el doble",
+   "enfasis": "lograron:"
+  },
+  {
+   "id": "todavia",
+   "texto": "La Argentina, todavía no.",
+   "pausa": 1200,
+   "ve": "La fila de la Argentina: un auto y un tercio, antes de la línea",
+   "enfasis": "todavía"
+  }
+ ]
+}

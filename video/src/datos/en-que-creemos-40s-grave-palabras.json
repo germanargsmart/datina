@@ -1,0 +1,968 @@
+[
+  {
+    "text": "¿En",
+    "startMs": 0,
+    "endMs": 143,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "qué",
+    "startMs": 214,
+    "endMs": 286,
+    "timestampMs": 214,
+    "confidence": 1
+  },
+  {
+    "text": "creemos",
+    "startMs": 393,
+    "endMs": 714,
+    "timestampMs": 393,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 786,
+    "endMs": 857,
+    "timestampMs": 786,
+    "confidence": 1
+  },
+  {
+    "text": "argentinos?",
+    "startMs": 1000,
+    "endMs": 1714,
+    "timestampMs": 1000,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 1786,
+    "endMs": 1857,
+    "timestampMs": 1786,
+    "confidence": 1
+  },
+  {
+    "text": "Dios,",
+    "startMs": 1893,
+    "endMs": 2429,
+    "timestampMs": 1893,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 2464,
+    "endMs": 2500,
+    "timestampMs": 2464,
+    "confidence": 1
+  },
+  {
+    "text": "gran",
+    "startMs": 2571,
+    "endMs": 2714,
+    "timestampMs": 2571,
+    "confidence": 1
+  },
+  {
+    "text": "mayoría.",
+    "startMs": 2786,
+    "endMs": 3429,
+    "timestampMs": 2786,
+    "confidence": 1
+  },
+  {
+    "text": "Pero",
+    "startMs": 3476,
+    "endMs": 3571,
+    "timestampMs": 3476,
+    "confidence": 1
+  },
+  {
+    "text": "creer",
+    "startMs": 3679,
+    "endMs": 4071,
+    "timestampMs": 3679,
+    "confidence": 1
+  },
+  {
+    "text": "no",
+    "startMs": 4143,
+    "endMs": 4286,
+    "timestampMs": 4143,
+    "confidence": 1
+  },
+  {
+    "text": "es",
+    "startMs": 4357,
+    "endMs": 4429,
+    "timestampMs": 4357,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 4464,
+    "endMs": 4500,
+    "timestampMs": 4464,
+    "confidence": 1
+  },
+  {
+    "text": "mismo",
+    "startMs": 4571,
+    "endMs": 4786,
+    "timestampMs": 4571,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 4821,
+    "endMs": 4857,
+    "timestampMs": 4821,
+    "confidence": 1
+  },
+  {
+    "text": "tener",
+    "startMs": 4929,
+    "endMs": 5143,
+    "timestampMs": 4929,
+    "confidence": 1
+  },
+  {
+    "text": "religión.",
+    "startMs": 5214,
+    "endMs": 5857,
+    "timestampMs": 5214,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 5893,
+    "endMs": 5929,
+    "timestampMs": 5893,
+    "confidence": 1
+  },
+  {
+    "text": "1995,",
+    "startMs": 5964,
+    "endMs": 7286,
+    "timestampMs": 5964,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 7393,
+    "endMs": 7500,
+    "timestampMs": 7393,
+    "confidence": 1
+  },
+  {
+    "text": "6%",
+    "startMs": 7536,
+    "endMs": 8143,
+    "timestampMs": 7536,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 8179,
+    "endMs": 8214,
+    "timestampMs": 8179,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 8286,
+    "endMs": 8357,
+    "timestampMs": 8286,
+    "confidence": 1
+  },
+  {
+    "text": "adultos",
+    "startMs": 8429,
+    "endMs": 8714,
+    "timestampMs": 8429,
+    "confidence": 1
+  },
+  {
+    "text": "argentinos",
+    "startMs": 8857,
+    "endMs": 9286,
+    "timestampMs": 8857,
+    "confidence": 1
+  },
+  {
+    "text": "no",
+    "startMs": 9357,
+    "endMs": 9429,
+    "timestampMs": 9357,
+    "confidence": 1
+  },
+  {
+    "text": "tenía",
+    "startMs": 9500,
+    "endMs": 9714,
+    "timestampMs": 9500,
+    "confidence": 1
+  },
+  {
+    "text": "ninguna.",
+    "startMs": 9821,
+    "endMs": 10357,
+    "timestampMs": 9821,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 10429,
+    "endMs": 10500,
+    "timestampMs": 10429,
+    "confidence": 1
+  },
+  {
+    "text": "2024,",
+    "startMs": 10536,
+    "endMs": 11429,
+    "timestampMs": 10536,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 11500,
+    "endMs": 11571,
+    "timestampMs": 11500,
+    "confidence": 1
+  },
+  {
+    "text": "26%:",
+    "startMs": 11643,
+    "endMs": 13000,
+    "timestampMs": 11643,
+    "confidence": 1
+  },
+  {
+    "text": "uno",
+    "startMs": 13071,
+    "endMs": 13214,
+    "timestampMs": 13071,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 13286,
+    "endMs": 13357,
+    "timestampMs": 13286,
+    "confidence": 1
+  },
+  {
+    "text": "cada",
+    "startMs": 13404,
+    "endMs": 13500,
+    "timestampMs": 13404,
+    "confidence": 1
+  },
+  {
+    "text": "cuatro.",
+    "startMs": 13643,
+    "endMs": 14214,
+    "timestampMs": 13643,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 14250,
+    "endMs": 14286,
+    "timestampMs": 14250,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 14321,
+    "endMs": 14357,
+    "timestampMs": 14321,
+    "confidence": 1
+  },
+  {
+    "text": "medio",
+    "startMs": 14429,
+    "endMs": 14571,
+    "timestampMs": 14429,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 14607,
+    "endMs": 14643,
+    "timestampMs": 14607,
+    "confidence": 1
+  },
+  {
+    "text": "ese",
+    "startMs": 14714,
+    "endMs": 14786,
+    "timestampMs": 14714,
+    "confidence": 1
+  },
+  {
+    "text": "cambio,",
+    "startMs": 14857,
+    "endMs": 15286,
+    "timestampMs": 14857,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 15357,
+    "endMs": 15429,
+    "timestampMs": 15357,
+    "confidence": 1
+  },
+  {
+    "text": "argentino",
+    "startMs": 15571,
+    "endMs": 15857,
+    "timestampMs": 15571,
+    "confidence": 1
+  },
+  {
+    "text": "llegó",
+    "startMs": 15929,
+    "endMs": 16096,
+    "timestampMs": 15929,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 16119,
+    "endMs": 16143,
+    "timestampMs": 16119,
+    "confidence": 1
+  },
+  {
+    "text": "ser",
+    "startMs": 16214,
+    "endMs": 16286,
+    "timestampMs": 16214,
+    "confidence": 1
+  },
+  {
+    "text": "papa.",
+    "startMs": 16357,
+    "endMs": 16857,
+    "timestampMs": 16357,
+    "confidence": 1
+  },
+  {
+    "text": "Era",
+    "startMs": 16893,
+    "endMs": 17000,
+    "timestampMs": 16893,
+    "confidence": 1
+  },
+  {
+    "text": "2013,",
+    "startMs": 17036,
+    "endMs": 17786,
+    "timestampMs": 17036,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 17821,
+    "endMs": 17857,
+    "timestampMs": 17821,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 17893,
+    "endMs": 17929,
+    "timestampMs": 17893,
+    "confidence": 1
+  },
+  {
+    "text": "católicos",
+    "startMs": 18000,
+    "endMs": 18500,
+    "timestampMs": 18000,
+    "confidence": 1
+  },
+  {
+    "text": "eran",
+    "startMs": 18571,
+    "endMs": 18714,
+    "timestampMs": 18571,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 18786,
+    "endMs": 18857,
+    "timestampMs": 18786,
+    "confidence": 1
+  },
+  {
+    "text": "77%",
+    "startMs": 18929,
+    "endMs": 20000,
+    "timestampMs": 18929,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 20071,
+    "endMs": 20143,
+    "timestampMs": 20071,
+    "confidence": 1
+  },
+  {
+    "text": "país.",
+    "startMs": 20214,
+    "endMs": 20786,
+    "timestampMs": 20214,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 20821,
+    "endMs": 20857,
+    "timestampMs": 20821,
+    "confidence": 1
+  },
+  {
+    "text": "2024,",
+    "startMs": 20929,
+    "endMs": 21786,
+    "timestampMs": 20929,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 21857,
+    "endMs": 21929,
+    "timestampMs": 21857,
+    "confidence": 1
+  },
+  {
+    "text": "63%.",
+    "startMs": 22000,
+    "endMs": 23429,
+    "timestampMs": 22000,
+    "confidence": 1
+  },
+  {
+    "text": "Los",
+    "startMs": 23464,
+    "endMs": 23500,
+    "timestampMs": 23464,
+    "confidence": 1
+  },
+  {
+    "text": "evangélicos",
+    "startMs": 23571,
+    "endMs": 24143,
+    "timestampMs": 23571,
+    "confidence": 1
+  },
+  {
+    "text": "son",
+    "startMs": 24214,
+    "endMs": 24357,
+    "timestampMs": 24214,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 24429,
+    "endMs": 24500,
+    "timestampMs": 24429,
+    "confidence": 1
+  },
+  {
+    "text": "9%.",
+    "startMs": 24536,
+    "endMs": 25500,
+    "timestampMs": 24536,
+    "confidence": 1
+  },
+  {
+    "text": "Judíos,",
+    "startMs": 25571,
+    "endMs": 26071,
+    "timestampMs": 25571,
+    "confidence": 1
+  },
+  {
+    "text": "musulmanes,",
+    "startMs": 26143,
+    "endMs": 26714,
+    "timestampMs": 26143,
+    "confidence": 1
+  },
+  {
+    "text": "budistas",
+    "startMs": 26786,
+    "endMs": 27214,
+    "timestampMs": 26786,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 27286,
+    "endMs": 27357,
+    "timestampMs": 27286,
+    "confidence": 1
+  },
+  {
+    "text": "otros",
+    "startMs": 27464,
+    "endMs": 27571,
+    "timestampMs": 27464,
+    "confidence": 1
+  },
+  {
+    "text": "credos,",
+    "startMs": 27643,
+    "endMs": 28071,
+    "timestampMs": 27643,
+    "confidence": 1
+  },
+  {
+    "text": "juntos,",
+    "startMs": 28107,
+    "endMs": 28643,
+    "timestampMs": 28107,
+    "confidence": 1
+  },
+  {
+    "text": "no",
+    "startMs": 28714,
+    "endMs": 28786,
+    "timestampMs": 28714,
+    "confidence": 1
+  },
+  {
+    "text": "llegan",
+    "startMs": 28821,
+    "endMs": 29000,
+    "timestampMs": 28821,
+    "confidence": 1
+  },
+  {
+    "text": "al",
+    "startMs": 29071,
+    "endMs": 29143,
+    "timestampMs": 29071,
+    "confidence": 1
+  },
+  {
+    "text": "3%.",
+    "startMs": 29214,
+    "endMs": 30143,
+    "timestampMs": 29214,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 30179,
+    "endMs": 30214,
+    "timestampMs": 30179,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 30286,
+    "endMs": 30321,
+    "timestampMs": 30286,
+    "confidence": 1
+  },
+  {
+    "text": "mundo,",
+    "startMs": 30357,
+    "endMs": 30786,
+    "timestampMs": 30357,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 30857,
+    "endMs": 30929,
+    "timestampMs": 30857,
+    "confidence": 1
+  },
+  {
+    "text": "islam",
+    "startMs": 31000,
+    "endMs": 31214,
+    "timestampMs": 31000,
+    "confidence": 1
+  },
+  {
+    "text": "reúne",
+    "startMs": 31286,
+    "endMs": 31500,
+    "timestampMs": 31286,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 31536,
+    "endMs": 31571,
+    "timestampMs": 31536,
+    "confidence": 1
+  },
+  {
+    "text": "una",
+    "startMs": 31643,
+    "endMs": 31786,
+    "timestampMs": 31643,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 31821,
+    "endMs": 31857,
+    "timestampMs": 31821,
+    "confidence": 1
+  },
+  {
+    "text": "cada",
+    "startMs": 31929,
+    "endMs": 32071,
+    "timestampMs": 31929,
+    "confidence": 1
+  },
+  {
+    "text": "cuatro",
+    "startMs": 32214,
+    "endMs": 32429,
+    "timestampMs": 32214,
+    "confidence": 1
+  },
+  {
+    "text": "personas.",
+    "startMs": 32500,
+    "endMs": 33214,
+    "timestampMs": 32500,
+    "confidence": 1
+  },
+  {
+    "text": "Acá,",
+    "startMs": 33286,
+    "endMs": 33643,
+    "timestampMs": 33286,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 33679,
+    "endMs": 33714,
+    "timestampMs": 33679,
+    "confidence": 1
+  },
+  {
+    "text": "menos",
+    "startMs": 33857,
+    "endMs": 34071,
+    "timestampMs": 33857,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 34143,
+    "endMs": 34214,
+    "timestampMs": 34143,
+    "confidence": 1
+  },
+  {
+    "text": "1%.",
+    "startMs": 34286,
+    "endMs": 35143,
+    "timestampMs": 34286,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 35167,
+    "endMs": 35190,
+    "timestampMs": 35167,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 35214,
+    "endMs": 35250,
+    "timestampMs": 35214,
+    "confidence": 1
+  },
+  {
+    "text": "territorio",
+    "startMs": 35286,
+    "endMs": 35786,
+    "timestampMs": 35286,
+    "confidence": 1
+  },
+  {
+    "text": "cuenta",
+    "startMs": 35821,
+    "endMs": 36071,
+    "timestampMs": 35821,
+    "confidence": 1
+  },
+  {
+    "text": "dos",
+    "startMs": 36214,
+    "endMs": 36357,
+    "timestampMs": 36214,
+    "confidence": 1
+  },
+  {
+    "text": "historias.",
+    "startMs": 36500,
+    "endMs": 37143,
+    "timestampMs": 36500,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 37179,
+    "endMs": 37214,
+    "timestampMs": 37179,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 37250,
+    "endMs": 37286,
+    "timestampMs": 37250,
+    "confidence": 1
+  },
+  {
+    "text": "Noroeste,",
+    "startMs": 37321,
+    "endMs": 37857,
+    "timestampMs": 37321,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 37929,
+    "endMs": 38000,
+    "timestampMs": 37929,
+    "confidence": 1
+  },
+  {
+    "text": "80%",
+    "startMs": 38071,
+    "endMs": 38786,
+    "timestampMs": 38071,
+    "confidence": 1
+  },
+  {
+    "text": "es",
+    "startMs": 38821,
+    "endMs": 38857,
+    "timestampMs": 38821,
+    "confidence": 1
+  },
+  {
+    "text": "católico.",
+    "startMs": 38929,
+    "endMs": 39571,
+    "timestampMs": 38929,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 39607,
+    "endMs": 39643,
+    "timestampMs": 39607,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 39679,
+    "endMs": 39714,
+    "timestampMs": 39679,
+    "confidence": 1
+  },
+  {
+    "text": "Patagonia,",
+    "startMs": 39786,
+    "endMs": 40357,
+    "timestampMs": 39786,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 40393,
+    "endMs": 40429,
+    "timestampMs": 40393,
+    "confidence": 1
+  },
+  {
+    "text": "55%.",
+    "startMs": 40571,
+    "endMs": 42143,
+    "timestampMs": 40571,
+    "confidence": 1
+  },
+  {
+    "text": "¿Qué",
+    "startMs": 42167,
+    "endMs": 42214,
+    "timestampMs": 42167,
+    "confidence": 1
+  },
+  {
+    "text": "cambió",
+    "startMs": 42286,
+    "endMs": 42571,
+    "timestampMs": 42286,
+    "confidence": 1
+  },
+  {
+    "text": "entre",
+    "startMs": 42643,
+    "endMs": 42714,
+    "timestampMs": 42643,
+    "confidence": 1
+  },
+  {
+    "text": "las",
+    "startMs": 42786,
+    "endMs": 42857,
+    "timestampMs": 42786,
+    "confidence": 1
+  },
+  {
+    "text": "creencias",
+    "startMs": 42929,
+    "endMs": 43214,
+    "timestampMs": 42929,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 43250,
+    "endMs": 43286,
+    "timestampMs": 43250,
+    "confidence": 1
+  },
+  {
+    "text": "tus",
+    "startMs": 43321,
+    "endMs": 43429,
+    "timestampMs": 43321,
+    "confidence": 1
+  },
+  {
+    "text": "abuelos",
+    "startMs": 43500,
+    "endMs": 43929,
+    "timestampMs": 43500,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 44071,
+    "endMs": 44107,
+    "timestampMs": 44071,
+    "confidence": 1
+  },
+  {
+    "text": "las",
+    "startMs": 44143,
+    "endMs": 44214,
+    "timestampMs": 44143,
+    "confidence": 1
+  },
+  {
+    "text": "tuyas?",
+    "startMs": 44286,
+    "endMs": 44821,
+    "timestampMs": 44286,
+    "confidence": 1
+  },
+  {
+    "text": "Te",
+    "startMs": 44929,
+    "endMs": 45000,
+    "timestampMs": 44929,
+    "confidence": 1
+  },
+  {
+    "text": "leemos.",
+    "startMs": 45071,
+    "endMs": 45714,
+    "timestampMs": 45071,
+    "confidence": 1
+  },
+  {
+    "text": "Estos",
+    "startMs": 45821,
+    "endMs": 46000,
+    "timestampMs": 45821,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 46036,
+    "endMs": 46071,
+    "timestampMs": 46036,
+    "confidence": 1
+  },
+  {
+    "text": "otros",
+    "startMs": 46179,
+    "endMs": 46286,
+    "timestampMs": 46179,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 46464,
+    "endMs": 46786,
+    "timestampMs": 46464,
+    "confidence": 1
+  },
+  {
+    "text": "encontralos",
+    "startMs": 46857,
+    "endMs": 47286,
+    "timestampMs": 46857,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 47321,
+    "endMs": 47357,
+    "timestampMs": 47321,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 47429,
+    "endMs": 47500,
+    "timestampMs": 47429,
+    "confidence": 1
+  },
+  {
+    "text": "página",
+    "startMs": 47596,
+    "endMs": 47786,
+    "timestampMs": 47596,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 47821,
+    "endMs": 47857,
+    "timestampMs": 47821,
+    "confidence": 1
+  },
+  {
+    "text": "datina.com.ar.",
+    "startMs": 47929,
+    "endMs": 49571,
+    "timestampMs": 47929,
+    "confidence": 1
+  }
+]

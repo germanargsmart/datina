@@ -1,0 +1,20 @@
+{
+ "fuente": "Banco Mundial, PBI por habitante en dólares constantes de 2015",
+ "ini": 1975,
+ "fin": 2025,
+ "arg": {
+  "inicial": 9936.4958,
+  "final": 13287.116,
+  "veces": 1.3372034032359776
+ },
+ "chl": {
+  "inicial": 3419.828,
+  "final": 14904.6436,
+  "veces": 4.358302113439623
+ },
+ "ury": {
+  "inicial": 7218.4736,
+  "final": 19374.5158,
+  "veces": 2.6840183775140494
+ }
+}

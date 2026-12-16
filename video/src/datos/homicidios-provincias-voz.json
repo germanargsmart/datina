@@ -1,0 +1,39 @@
+{
+ "frases": [
+  {
+   "id": "f0",
+   "texto": "En robos, el cambio es menor: de 873 a 778.",
+   "pausa": 0
+  },
+  {
+   "id": "f1",
+   "texto": "Volvamos a los homicidios.",
+   "pausa": 0
+  },
+  {
+   "id": "f2",
+   "texto": "En las provincias, el promedio pasó de 6,4 a 3.",
+   "pausa": 0
+  },
+  {
+   "id": "f3",
+   "texto": "Bajaron en 23 de las 24 jurisdicciones.",
+   "pausa": 0
+  },
+  {
+   "id": "f4",
+   "texto": "La mayor caída de homicidios, en Corrientes: de 5,5 a 0,9.",
+   "pausa": 0
+  },
+  {
+   "id": "f5",
+   "texto": "Buenos Aires tenía la tasa de homicidios más alta, y ahora está cuarta.",
+   "pausa": 0
+  },
+  {
+   "id": "f6",
+   "texto": "Santa Fe fue al revés: en 2023 superaba su nivel de 2000.",
+   "pausa": 0
+  }
+ ]
+}

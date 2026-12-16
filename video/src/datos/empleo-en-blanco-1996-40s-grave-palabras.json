@@ -1,0 +1,114 @@
+[
+  {
+    "text": "Desde",
+    "startMs": 0,
+    "endMs": 214,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "1996",
+    "startMs": 286,
+    "endMs": 1500,
+    "timestampMs": 286,
+    "confidence": 1
+  },
+  {
+    "text": "hubo",
+    "startMs": 1643,
+    "endMs": 1857,
+    "timestampMs": 1643,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 1964,
+    "endMs": 2071,
+    "timestampMs": 1964,
+    "confidence": 1
+  },
+  {
+    "text": "todo:",
+    "startMs": 2214,
+    "endMs": 2643,
+    "timestampMs": 2214,
+    "confidence": 1
+  },
+  {
+    "text": "creció,",
+    "startMs": 2750,
+    "endMs": 3357,
+    "timestampMs": 2750,
+    "confidence": 1
+  },
+  {
+    "text": "cayó",
+    "startMs": 3393,
+    "endMs": 3607,
+    "timestampMs": 3393,
+    "confidence": 1
+  },
+  {
+    "text": "con",
+    "startMs": 3643,
+    "endMs": 3714,
+    "timestampMs": 3643,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 3750,
+    "endMs": 3786,
+    "timestampMs": 3750,
+    "confidence": 1
+  },
+  {
+    "text": "crisis",
+    "startMs": 3857,
+    "endMs": 4286,
+    "timestampMs": 3857,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 4429,
+    "endMs": 4500,
+    "timestampMs": 4429,
+    "confidence": 1
+  },
+  {
+    "text": "volvió",
+    "startMs": 4571,
+    "endMs": 4738,
+    "timestampMs": 4571,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 4762,
+    "endMs": 4786,
+    "timestampMs": 4762,
+    "confidence": 1
+  },
+  {
+    "text": "crecer",
+    "startMs": 4857,
+    "endMs": 5071,
+    "timestampMs": 4857,
+    "confidence": 1
+  },
+  {
+    "text": "hasta",
+    "startMs": 5143,
+    "endMs": 5286,
+    "timestampMs": 5143,
+    "confidence": 1
+  },
+  {
+    "text": "2011.",
+    "startMs": 5357,
+    "endMs": 6214,
+    "timestampMs": 5357,
+    "confidence": 1
+  }
+]

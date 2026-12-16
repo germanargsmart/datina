@@ -1,0 +1,124 @@
+{
+  "pregunta": "¿Cuántos ceros le sacó la Argentina a su moneda?",
+  "temaVariedad": [
+    "peso"
+  ],
+  "anioMide": 1943,
+  "anioUlt": 2025,
+  "region": {
+    "uruguay": {
+      "codigo": "URY",
+      "nombre": "Uruguay",
+      "desde": 1980,
+      "ultimoAlto": 2003,
+      "seguidosUnDigito": 22
+    },
+    "peru": {
+      "codigo": "PER",
+      "nombre": "Perú",
+      "desde": 1982,
+      "ultimoAlto": 1996,
+      "seguidosUnDigito": 29
+    },
+    "argUnDigito": 2
+  },
+  "mesUlt": "2026-10",
+  "frases": [
+    {
+      "parte": "gancho",
+      "id": "pregunta",
+      "texto": "¿Cuántos ceros le sacó la Argentina a su moneda?",
+      "pausa": 250
+    },
+    {
+      "parte": "gancho",
+      "id": "respuesta",
+      "texto": "13 desde 1970, y 7 desde la vuelta de la democracia.",
+      "pausa": 350,
+      "enfasis": "7"
+    },
+    {
+      "parte": "gancho",
+      "id": "millones",
+      "texto": "Un peso de hoy equivale a diez millones de los de fines de 1983.",
+      "pausa": 350,
+      "enfasis": "millones"
+    },
+    {
+      "parte": "gancho",
+      "id": "fila",
+      "texto": "En billetes de entonces, la fila iría del Obelisco a La Quiaca.",
+      "pausa": 700,
+      "enfasis": "Quiaca"
+    },
+    {
+      "parte": "fondo",
+      "id": "detras",
+      "texto": "Cada moneda nueva vino a borrar lo que sumó la inflación.",
+      "pausa": 300
+    },
+    {
+      "parte": "fondo",
+      "id": "registro",
+      "texto": "Hay datos oficiales de precios desde 1943.",
+      "pausa": 300
+    },
+    {
+      "parte": "fondo",
+      "id": "vivimos",
+      "texto": "En casi 8 de cada 10 años, tuvimos subas de al menos dos dígitos.",
+      "pausa": 800,
+      "enfasis": "dígitos"
+    },
+    {
+      "parte": "giro",
+      "id": "monedas",
+      "texto": "Entre el austral y el peso actual, llegó la hiperinflación.",
+      "pausa": 700
+    },
+    {
+      "parte": "region",
+      "id": "peru",
+      "texto": "Perú también la tuvo, pero ya lleva 29 años con un dígito.",
+      "pausa": 350
+    },
+    {
+      "parte": "region",
+      "id": "uruguay",
+      "texto": "Uruguay, 22.",
+      "pausa": 350,
+      "enfasis": "22"
+    },
+    {
+      "parte": "region",
+      "id": "argentina",
+      "texto": "En esos mismos 22 años, la Argentina estuvo así solo 2 veces.",
+      "pausa": 800
+    },
+    {
+      "parte": "entonces",
+      "id": "hoy",
+      "texto": "Entonces, en democracia, los precios se multiplicaron por más de 4.000 millones.",
+      "pausa": 800,
+      "enfasis": "millones"
+    },
+    {
+      "parte": "cierre",
+      "id": "causa",
+      "texto": "¿Por qué creés que tuvimos tantos años de inflación?",
+      "pausa": 250
+    },
+    {
+      "parte": "cierre",
+      "id": "leemos",
+      "texto": "Te leemos en los comentarios.",
+      "pausa": 300
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Más datos, en Datina.",
+      "pausa": 0
+    }
+  ]
+}

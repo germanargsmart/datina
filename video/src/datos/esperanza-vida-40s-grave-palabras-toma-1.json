@@ -1,0 +1,1269 @@
+[
+  {
+    "text": "En",
+    "startMs": 0,
+    "endMs": 80,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 120,
+    "endMs": 160,
+    "timestampMs": 120,
+    "confidence": 1
+  },
+  {
+    "text": "Argentina,",
+    "startMs": 480,
+    "endMs": 1040,
+    "timestampMs": 480,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 1080,
+    "endMs": 1120,
+    "timestampMs": 1080,
+    "confidence": 1
+  },
+  {
+    "text": "lugar",
+    "startMs": 1160,
+    "endMs": 1360,
+    "timestampMs": 1160,
+    "confidence": 1
+  },
+  {
+    "text": "donde",
+    "startMs": 1440,
+    "endMs": 1600,
+    "timestampMs": 1440,
+    "confidence": 1
+  },
+  {
+    "text": "nacés",
+    "startMs": 1680,
+    "endMs": 2160,
+    "timestampMs": 1680,
+    "confidence": 1
+  },
+  {
+    "text": "puede",
+    "startMs": 2200,
+    "endMs": 2400,
+    "timestampMs": 2200,
+    "confidence": 1
+  },
+  {
+    "text": "definir",
+    "startMs": 2480,
+    "endMs": 2880,
+    "timestampMs": 2480,
+    "confidence": 1
+  },
+  {
+    "text": "cuánto",
+    "startMs": 2960,
+    "endMs": 3240,
+    "timestampMs": 2960,
+    "confidence": 1
+  },
+  {
+    "text": "vivís.",
+    "startMs": 3280,
+    "endMs": 4080,
+    "timestampMs": 3280,
+    "confidence": 1
+  },
+  {
+    "text": "Entre",
+    "startMs": 4160,
+    "endMs": 4240,
+    "timestampMs": 4160,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 4320,
+    "endMs": 4360,
+    "timestampMs": 4320,
+    "confidence": 1
+  },
+  {
+    "text": "capital",
+    "startMs": 4400,
+    "endMs": 4720,
+    "timestampMs": 4400,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 4760,
+    "endMs": 4800,
+    "timestampMs": 4760,
+    "confidence": 1
+  },
+  {
+    "text": "país",
+    "startMs": 4880,
+    "endMs": 5200,
+    "timestampMs": 4880,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 5280,
+    "endMs": 5360,
+    "timestampMs": 5280,
+    "confidence": 1
+  },
+  {
+    "text": "Chaco",
+    "startMs": 5440,
+    "endMs": 5840,
+    "timestampMs": 5440,
+    "confidence": 1
+  },
+  {
+    "text": "hay",
+    "startMs": 6000,
+    "endMs": 6160,
+    "timestampMs": 6000,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 6200,
+    "endMs": 6280,
+    "timestampMs": 6200,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 6320,
+    "endMs": 6480,
+    "timestampMs": 6320,
+    "confidence": 1
+  },
+  {
+    "text": "7",
+    "startMs": 6560,
+    "endMs": 6800,
+    "timestampMs": 6560,
+    "confidence": 1
+  },
+  {
+    "text": "años",
+    "startMs": 6880,
+    "endMs": 7120,
+    "timestampMs": 6880,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 7160,
+    "endMs": 7200,
+    "timestampMs": 7160,
+    "confidence": 1
+  },
+  {
+    "text": "diferencia,",
+    "startMs": 7280,
+    "endMs": 7920,
+    "timestampMs": 7280,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 8000,
+    "endMs": 8080,
+    "timestampMs": 8000,
+    "confidence": 1
+  },
+  {
+    "text": "promedio.",
+    "startMs": 8160,
+    "endMs": 8880,
+    "timestampMs": 8160,
+    "confidence": 1
+  },
+  {
+    "text": "Pero",
+    "startMs": 8907,
+    "endMs": 8960,
+    "timestampMs": 8907,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 9000,
+    "endMs": 9040,
+    "timestampMs": 9000,
+    "confidence": 1
+  },
+  {
+    "text": "inquietante",
+    "startMs": 9120,
+    "endMs": 9520,
+    "timestampMs": 9120,
+    "confidence": 1
+  },
+  {
+    "text": "es",
+    "startMs": 9600,
+    "endMs": 9680,
+    "timestampMs": 9600,
+    "confidence": 1
+  },
+  {
+    "text": "otra",
+    "startMs": 9760,
+    "endMs": 9920,
+    "timestampMs": 9760,
+    "confidence": 1
+  },
+  {
+    "text": "cosa:",
+    "startMs": 10000,
+    "endMs": 10560,
+    "timestampMs": 10000,
+    "confidence": 1
+  },
+  {
+    "text": "ya",
+    "startMs": 10640,
+    "endMs": 10720,
+    "timestampMs": 10640,
+    "confidence": 1
+  },
+  {
+    "text": "se",
+    "startMs": 10800,
+    "endMs": 10840,
+    "timestampMs": 10800,
+    "confidence": 1
+  },
+  {
+    "text": "había",
+    "startMs": 10880,
+    "endMs": 11120,
+    "timestampMs": 10880,
+    "confidence": 1
+  },
+  {
+    "text": "reducido",
+    "startMs": 11160,
+    "endMs": 11600,
+    "timestampMs": 11160,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 11627,
+    "endMs": 11653,
+    "timestampMs": 11627,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 11680,
+    "endMs": 11720,
+    "timestampMs": 11680,
+    "confidence": 1
+  },
+  {
+    "text": "mitad,",
+    "startMs": 11760,
+    "endMs": 12480,
+    "timestampMs": 11760,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 12560,
+    "endMs": 12640,
+    "timestampMs": 12560,
+    "confidence": 1
+  },
+  {
+    "text": "casi",
+    "startMs": 12747,
+    "endMs": 12960,
+    "timestampMs": 12747,
+    "confidence": 1
+  },
+  {
+    "text": "todo",
+    "startMs": 13040,
+    "endMs": 13200,
+    "timestampMs": 13040,
+    "confidence": 1
+  },
+  {
+    "text": "ese",
+    "startMs": 13280,
+    "endMs": 13440,
+    "timestampMs": 13280,
+    "confidence": 1
+  },
+  {
+    "text": "avance",
+    "startMs": 13480,
+    "endMs": 13840,
+    "timestampMs": 13480,
+    "confidence": 1
+  },
+  {
+    "text": "se",
+    "startMs": 14080,
+    "endMs": 14240,
+    "timestampMs": 14080,
+    "confidence": 1
+  },
+  {
+    "text": "perdió.",
+    "startMs": 14320,
+    "endMs": 14960,
+    "timestampMs": 14320,
+    "confidence": 1
+  },
+  {
+    "text": "Lo",
+    "startMs": 15000,
+    "endMs": 15040,
+    "timestampMs": 15000,
+    "confidence": 1
+  },
+  {
+    "text": "muestran",
+    "startMs": 15120,
+    "endMs": 15360,
+    "timestampMs": 15120,
+    "confidence": 1
+  },
+  {
+    "text": "las",
+    "startMs": 15440,
+    "endMs": 15520,
+    "timestampMs": 15440,
+    "confidence": 1
+  },
+  {
+    "text": "últimas",
+    "startMs": 15600,
+    "endMs": 15840,
+    "timestampMs": 15600,
+    "confidence": 1
+  },
+  {
+    "text": "tablas",
+    "startMs": 15920,
+    "endMs": 16160,
+    "timestampMs": 15920,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 16200,
+    "endMs": 16240,
+    "timestampMs": 16200,
+    "confidence": 1
+  },
+  {
+    "text": "INDEC.",
+    "startMs": 16320,
+    "endMs": 16960,
+    "timestampMs": 16320,
+    "confidence": 1
+  },
+  {
+    "text": "Si",
+    "startMs": 17000,
+    "endMs": 17040,
+    "timestampMs": 17000,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 17120,
+    "endMs": 17160,
+    "timestampMs": 17120,
+    "confidence": 1
+  },
+  {
+    "text": "mortalidad",
+    "startMs": 17200,
+    "endMs": 17680,
+    "timestampMs": 17200,
+    "confidence": 1
+  },
+  {
+    "text": "siguiera",
+    "startMs": 17760,
+    "endMs": 18080,
+    "timestampMs": 17760,
+    "confidence": 1
+  },
+  {
+    "text": "como",
+    "startMs": 18160,
+    "endMs": 18240,
+    "timestampMs": 18160,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 18280,
+    "endMs": 18320,
+    "timestampMs": 18280,
+    "confidence": 1
+  },
+  {
+    "text": "2022,",
+    "startMs": 18360,
+    "endMs": 19360,
+    "timestampMs": 18360,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 19400,
+    "endMs": 19440,
+    "timestampMs": 19400,
+    "confidence": 1
+  },
+  {
+    "text": "bebé",
+    "startMs": 19520,
+    "endMs": 19680,
+    "timestampMs": 19520,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 19760,
+    "endMs": 19800,
+    "timestampMs": 19760,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 19840,
+    "endMs": 19880,
+    "timestampMs": 19840,
+    "confidence": 1
+  },
+  {
+    "text": "Ciudad",
+    "startMs": 19920,
+    "endMs": 20160,
+    "timestampMs": 19920,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 20200,
+    "endMs": 20240,
+    "timestampMs": 20200,
+    "confidence": 1
+  },
+  {
+    "text": "Buenos",
+    "startMs": 20280,
+    "endMs": 20480,
+    "timestampMs": 20280,
+    "confidence": 1
+  },
+  {
+    "text": "Aires",
+    "startMs": 20560,
+    "endMs": 20800,
+    "timestampMs": 20560,
+    "confidence": 1
+  },
+  {
+    "text": "viviría,",
+    "startMs": 20840,
+    "endMs": 21360,
+    "timestampMs": 20840,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 21400,
+    "endMs": 21440,
+    "timestampMs": 21400,
+    "confidence": 1
+  },
+  {
+    "text": "promedio,",
+    "startMs": 21520,
+    "endMs": 22240,
+    "timestampMs": 21520,
+    "confidence": 1
+  },
+  {
+    "text": "79,4",
+    "startMs": 22320,
+    "endMs": 23600,
+    "timestampMs": 22320,
+    "confidence": 1
+  },
+  {
+    "text": "años.",
+    "startMs": 23760,
+    "endMs": 24400,
+    "timestampMs": 23760,
+    "confidence": 1
+  },
+  {
+    "text": "Uno",
+    "startMs": 24480,
+    "endMs": 24560,
+    "timestampMs": 24480,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 24600,
+    "endMs": 24640,
+    "timestampMs": 24600,
+    "confidence": 1
+  },
+  {
+    "text": "Chaco,",
+    "startMs": 24720,
+    "endMs": 25360,
+    "timestampMs": 24720,
+    "confidence": 1
+  },
+  {
+    "text": "72,1.",
+    "startMs": 25440,
+    "endMs": 26880,
+    "timestampMs": 25440,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 26920,
+    "endMs": 26960,
+    "timestampMs": 26920,
+    "confidence": 1
+  },
+  {
+    "text": "1980",
+    "startMs": 27000,
+    "endMs": 28000,
+    "timestampMs": 27000,
+    "confidence": 1
+  },
+  {
+    "text": "esa",
+    "startMs": 28160,
+    "endMs": 28320,
+    "timestampMs": 28160,
+    "confidence": 1
+  },
+  {
+    "text": "distancia",
+    "startMs": 28440,
+    "endMs": 28800,
+    "timestampMs": 28440,
+    "confidence": 1
+  },
+  {
+    "text": "era",
+    "startMs": 28880,
+    "endMs": 28960,
+    "timestampMs": 28880,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 29000,
+    "endMs": 29040,
+    "timestampMs": 29000,
+    "confidence": 1
+  },
+  {
+    "text": "casi",
+    "startMs": 29120,
+    "endMs": 29360,
+    "timestampMs": 29120,
+    "confidence": 1
+  },
+  {
+    "text": "8",
+    "startMs": 29520,
+    "endMs": 29760,
+    "timestampMs": 29520,
+    "confidence": 1
+  },
+  {
+    "text": "años.",
+    "startMs": 29920,
+    "endMs": 30440,
+    "timestampMs": 29920,
+    "confidence": 1
+  },
+  {
+    "text": "Hacia",
+    "startMs": 30560,
+    "endMs": 30720,
+    "timestampMs": 30560,
+    "confidence": 1
+  },
+  {
+    "text": "2009",
+    "startMs": 30800,
+    "endMs": 31280,
+    "timestampMs": 30800,
+    "confidence": 1
+  },
+  {
+    "text": "había",
+    "startMs": 31520,
+    "endMs": 31760,
+    "timestampMs": 31520,
+    "confidence": 1
+  },
+  {
+    "text": "caído",
+    "startMs": 31840,
+    "endMs": 32080,
+    "timestampMs": 31840,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 32120,
+    "endMs": 32160,
+    "timestampMs": 32120,
+    "confidence": 1
+  },
+  {
+    "text": "unos",
+    "startMs": 32280,
+    "endMs": 32400,
+    "timestampMs": 32280,
+    "confidence": 1
+  },
+  {
+    "text": "4.",
+    "startMs": 32480,
+    "endMs": 33120,
+    "timestampMs": 32480,
+    "confidence": 1
+  },
+  {
+    "text": "Antes",
+    "startMs": 33240,
+    "endMs": 33400,
+    "timestampMs": 33240,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 33440,
+    "endMs": 33480,
+    "timestampMs": 33440,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 33520,
+    "endMs": 33600,
+    "timestampMs": 33520,
+    "confidence": 1
+  },
+  {
+    "text": "pandemia",
+    "startMs": 33653,
+    "endMs": 34000,
+    "timestampMs": 33653,
+    "confidence": 1
+  },
+  {
+    "text": "volvió",
+    "startMs": 34080,
+    "endMs": 34267,
+    "timestampMs": 34080,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 34293,
+    "endMs": 34320,
+    "timestampMs": 34293,
+    "confidence": 1
+  },
+  {
+    "text": "subir,",
+    "startMs": 34400,
+    "endMs": 34880,
+    "timestampMs": 34400,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 34920,
+    "endMs": 34960,
+    "timestampMs": 34920,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 35000,
+    "endMs": 35040,
+    "timestampMs": 35000,
+    "confidence": 1
+  },
+  {
+    "text": "2022",
+    "startMs": 35120,
+    "endMs": 35760,
+    "timestampMs": 35120,
+    "confidence": 1
+  },
+  {
+    "text": "superaba",
+    "startMs": 36080,
+    "endMs": 36480,
+    "timestampMs": 36080,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 36560,
+    "endMs": 36640,
+    "timestampMs": 36560,
+    "confidence": 1
+  },
+  {
+    "text": "7.",
+    "startMs": 36720,
+    "endMs": 37360,
+    "timestampMs": 36720,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 37400,
+    "endMs": 37440,
+    "timestampMs": 37400,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 37480,
+    "endMs": 37520,
+    "timestampMs": 37480,
+    "confidence": 1
+  },
+  {
+    "text": "contraste",
+    "startMs": 37600,
+    "endMs": 38000,
+    "timestampMs": 37600,
+    "confidence": 1
+  },
+  {
+    "text": "también",
+    "startMs": 38040,
+    "endMs": 38320,
+    "timestampMs": 38040,
+    "confidence": 1
+  },
+  {
+    "text": "aparece",
+    "startMs": 38400,
+    "endMs": 38640,
+    "timestampMs": 38400,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 38720,
+    "endMs": 38760,
+    "timestampMs": 38720,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 38800,
+    "endMs": 38840,
+    "timestampMs": 38800,
+    "confidence": 1
+  },
+  {
+    "text": "cobertura",
+    "startMs": 38880,
+    "endMs": 39280,
+    "timestampMs": 38880,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 39320,
+    "endMs": 39360,
+    "timestampMs": 39320,
+    "confidence": 1
+  },
+  {
+    "text": "salud.",
+    "startMs": 39440,
+    "endMs": 40000,
+    "timestampMs": 39440,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 40080,
+    "endMs": 40160,
+    "timestampMs": 40080,
+    "confidence": 1
+  },
+  {
+    "text": "Chaco,",
+    "startMs": 40240,
+    "endMs": 40800,
+    "timestampMs": 40240,
+    "confidence": 1
+  },
+  {
+    "text": "52",
+    "startMs": 40840,
+    "endMs": 41520,
+    "timestampMs": 40840,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 41600,
+    "endMs": 41680,
+    "timestampMs": 41600,
+    "confidence": 1
+  },
+  {
+    "text": "cada",
+    "startMs": 41733,
+    "endMs": 41840,
+    "timestampMs": 41733,
+    "confidence": 1
+  },
+  {
+    "text": "100",
+    "startMs": 42000,
+    "endMs": 42080,
+    "timestampMs": 42000,
+    "confidence": 1
+  },
+  {
+    "text": "personas",
+    "startMs": 42240,
+    "endMs": 42800,
+    "timestampMs": 42240,
+    "confidence": 1
+  },
+  {
+    "text": "no",
+    "startMs": 42960,
+    "endMs": 43040,
+    "timestampMs": 42960,
+    "confidence": 1
+  },
+  {
+    "text": "tienen",
+    "startMs": 43120,
+    "endMs": 43360,
+    "timestampMs": 43120,
+    "confidence": 1
+  },
+  {
+    "text": "obra",
+    "startMs": 43440,
+    "endMs": 43600,
+    "timestampMs": 43440,
+    "confidence": 1
+  },
+  {
+    "text": "social,",
+    "startMs": 43840,
+    "endMs": 44160,
+    "timestampMs": 43840,
+    "confidence": 1
+  },
+  {
+    "text": "prepaga",
+    "startMs": 44320,
+    "endMs": 44800,
+    "timestampMs": 44320,
+    "confidence": 1
+  },
+  {
+    "text": "ni",
+    "startMs": 44880,
+    "endMs": 44960,
+    "timestampMs": 44880,
+    "confidence": 1
+  },
+  {
+    "text": "plan",
+    "startMs": 45040,
+    "endMs": 45200,
+    "timestampMs": 45040,
+    "confidence": 1
+  },
+  {
+    "text": "estatal.",
+    "startMs": 45280,
+    "endMs": 45920,
+    "timestampMs": 45280,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 45960,
+    "endMs": 46000,
+    "timestampMs": 45960,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 46080,
+    "endMs": 46120,
+    "timestampMs": 46080,
+    "confidence": 1
+  },
+  {
+    "text": "Ciudad",
+    "startMs": 46160,
+    "endMs": 46320,
+    "timestampMs": 46160,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 46360,
+    "endMs": 46400,
+    "timestampMs": 46360,
+    "confidence": 1
+  },
+  {
+    "text": "Buenos",
+    "startMs": 46480,
+    "endMs": 46640,
+    "timestampMs": 46480,
+    "confidence": 1
+  },
+  {
+    "text": "Aires",
+    "startMs": 46720,
+    "endMs": 47200,
+    "timestampMs": 46720,
+    "confidence": 1
+  },
+  {
+    "text": "son",
+    "startMs": 47280,
+    "endMs": 47440,
+    "timestampMs": 47280,
+    "confidence": 1
+  },
+  {
+    "text": "16.",
+    "startMs": 47560,
+    "endMs": 48560,
+    "timestampMs": 47560,
+    "confidence": 1
+  },
+  {
+    "text": "Estos",
+    "startMs": 48640,
+    "endMs": 48800,
+    "timestampMs": 48640,
+    "confidence": 1
+  },
+  {
+    "text": "datos",
+    "startMs": 49040,
+    "endMs": 49280,
+    "timestampMs": 49040,
+    "confidence": 1
+  },
+  {
+    "text": "no",
+    "startMs": 49360,
+    "endMs": 49440,
+    "timestampMs": 49360,
+    "confidence": 1
+  },
+  {
+    "text": "muestran",
+    "startMs": 49520,
+    "endMs": 49760,
+    "timestampMs": 49520,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 49840,
+    "endMs": 49920,
+    "timestampMs": 49840,
+    "confidence": 1
+  },
+  {
+    "text": "causa.",
+    "startMs": 50000,
+    "endMs": 50560,
+    "timestampMs": 50000,
+    "confidence": 1
+  },
+  {
+    "text": "Pero",
+    "startMs": 50613,
+    "endMs": 50720,
+    "timestampMs": 50613,
+    "confidence": 1
+  },
+  {
+    "text": "sí",
+    "startMs": 50800,
+    "endMs": 50880,
+    "timestampMs": 50800,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 50960,
+    "endMs": 51040,
+    "timestampMs": 50960,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 51080,
+    "endMs": 51120,
+    "timestampMs": 51080,
+    "confidence": 1
+  },
+  {
+    "text": "brecha",
+    "startMs": 51200,
+    "endMs": 51440,
+    "timestampMs": 51200,
+    "confidence": 1
+  },
+  {
+    "text": "se",
+    "startMs": 51520,
+    "endMs": 51600,
+    "timestampMs": 51520,
+    "confidence": 1
+  },
+  {
+    "text": "puede",
+    "startMs": 51680,
+    "endMs": 51840,
+    "timestampMs": 51680,
+    "confidence": 1
+  },
+  {
+    "text": "achicar:",
+    "startMs": 51920,
+    "endMs": 52560,
+    "timestampMs": 51920,
+    "confidence": 1
+  },
+  {
+    "text": "ya",
+    "startMs": 52640,
+    "endMs": 52720,
+    "timestampMs": 52640,
+    "confidence": 1
+  },
+  {
+    "text": "llegó",
+    "startMs": 52800,
+    "endMs": 52987,
+    "timestampMs": 52800,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 53013,
+    "endMs": 53040,
+    "timestampMs": 53013,
+    "confidence": 1
+  },
+  {
+    "text": "ser",
+    "startMs": 53120,
+    "endMs": 53280,
+    "timestampMs": 53120,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 53320,
+    "endMs": 53360,
+    "timestampMs": 53320,
+    "confidence": 1
+  },
+  {
+    "text": "mitad.",
+    "startMs": 53440,
+    "endMs": 54080,
+    "timestampMs": 53440,
+    "confidence": 1
+  },
+  {
+    "text": "¿Qué",
+    "startMs": 54107,
+    "endMs": 54160,
+    "timestampMs": 54107,
+    "confidence": 1
+  },
+  {
+    "text": "habría",
+    "startMs": 54200,
+    "endMs": 54400,
+    "timestampMs": 54200,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 54480,
+    "endMs": 54560,
+    "timestampMs": 54480,
+    "confidence": 1
+  },
+  {
+    "text": "cambiar",
+    "startMs": 54613,
+    "endMs": 54880,
+    "timestampMs": 54613,
+    "confidence": 1
+  },
+  {
+    "text": "primero",
+    "startMs": 55040,
+    "endMs": 55360,
+    "timestampMs": 55040,
+    "confidence": 1
+  },
+  {
+    "text": "para",
+    "startMs": 55440,
+    "endMs": 55520,
+    "timestampMs": 55440,
+    "confidence": 1
+  },
+  {
+    "text": "volver",
+    "startMs": 55600,
+    "endMs": 55760,
+    "timestampMs": 55600,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 55800,
+    "endMs": 55840,
+    "timestampMs": 55800,
+    "confidence": 1
+  },
+  {
+    "text": "acortarla?",
+    "startMs": 55880,
+    "endMs": 56640,
+    "timestampMs": 55880,
+    "confidence": 1
+  },
+  {
+    "text": "Te",
+    "startMs": 56680,
+    "endMs": 56720,
+    "timestampMs": 56680,
+    "confidence": 1
+  },
+  {
+    "text": "leemos.",
+    "startMs": 56800,
+    "endMs": 57520,
+    "timestampMs": 56800,
+    "confidence": 1
+  },
+  {
+    "text": "Estos",
+    "startMs": 57640,
+    "endMs": 57920,
+    "timestampMs": 57640,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 57960,
+    "endMs": 58000,
+    "timestampMs": 57960,
+    "confidence": 1
+  },
+  {
+    "text": "otros",
+    "startMs": 58120,
+    "endMs": 58240,
+    "timestampMs": 58120,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 58440,
+    "endMs": 58800,
+    "timestampMs": 58440,
+    "confidence": 1
+  },
+  {
+    "text": "encontralos",
+    "startMs": 58880,
+    "endMs": 59360,
+    "timestampMs": 58880,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 59440,
+    "endMs": 59480,
+    "timestampMs": 59440,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 59520,
+    "endMs": 59600,
+    "timestampMs": 59520,
+    "confidence": 1
+  },
+  {
+    "text": "página",
+    "startMs": 59707,
+    "endMs": 59920,
+    "timestampMs": 59707,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 59960,
+    "endMs": 60000,
+    "timestampMs": 59960,
+    "confidence": 1
+  },
+  {
+    "text": "datina.com.ar.",
+    "startMs": 60080,
+    "endMs": 61920,
+    "timestampMs": 60080,
+    "confidence": 1
+  }
+]

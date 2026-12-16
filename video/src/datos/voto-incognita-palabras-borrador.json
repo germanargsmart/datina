@@ -1,0 +1,451 @@
+{
+ "borrador": true,
+ "duracionMs": 37414,
+ "palabras": [
+  {
+   "texto": "¿Un",
+   "inicioMs": 300,
+   "finMs": 392
+  },
+  {
+   "texto": "voto",
+   "inicioMs": 422,
+   "finMs": 637
+  },
+  {
+   "texto": "vale",
+   "inicioMs": 667,
+   "finMs": 882
+  },
+  {
+   "texto": "lo",
+   "inicioMs": 912,
+   "finMs": 1004
+  },
+  {
+   "texto": "mismo",
+   "inicioMs": 1034,
+   "finMs": 1310
+  },
+  {
+   "texto": "en",
+   "inicioMs": 1340,
+   "finMs": 1433
+  },
+  {
+   "texto": "toda",
+   "inicioMs": 1463,
+   "finMs": 1678
+  },
+  {
+   "texto": "la",
+   "inicioMs": 1708,
+   "finMs": 1800
+  },
+  {
+   "texto": "Argentina?",
+   "inicioMs": 1830,
+   "finMs": 2351
+  },
+  {
+   "texto": "Fijate",
+   "inicioMs": 3881,
+   "finMs": 4218
+  },
+  {
+   "texto": "a",
+   "inicioMs": 4248,
+   "finMs": 4279
+  },
+  {
+   "texto": "cuántos",
+   "inicioMs": 4309,
+   "finMs": 4708
+  },
+  {
+   "texto": "habitantes",
+   "inicioMs": 4738,
+   "finMs": 5320
+  },
+  {
+   "texto": "representa",
+   "inicioMs": 5350,
+   "finMs": 5932
+  },
+  {
+   "texto": "un",
+   "inicioMs": 5962,
+   "finMs": 6054
+  },
+  {
+   "texto": "diputado",
+   "inicioMs": 6084,
+   "finMs": 6544
+  },
+  {
+   "texto": "nacional.",
+   "inicioMs": 6574,
+   "finMs": 7033
+  },
+  {
+   "texto": "El",
+   "inicioMs": 7963,
+   "finMs": 8056
+  },
+  {
+   "texto": "de",
+   "inicioMs": 8086,
+   "finMs": 8178
+  },
+  {
+   "texto": "la",
+   "inicioMs": 8208,
+   "finMs": 8300
+  },
+  {
+   "texto": "provincia",
+   "inicioMs": 8330,
+   "finMs": 8851
+  },
+  {
+   "texto": "de",
+   "inicioMs": 8881,
+   "finMs": 8974
+  },
+  {
+   "texto": "Buenos",
+   "inicioMs": 9004,
+   "finMs": 9341
+  },
+  {
+   "texto": "Aires,",
+   "inicioMs": 9371,
+   "finMs": 9647
+  },
+  {
+   "texto": "a",
+   "inicioMs": 9677,
+   "finMs": 9708
+  },
+  {
+   "texto": "249",
+   "inicioMs": 9738,
+   "finMs": 11177
+  },
+  {
+   "texto": "mil.",
+   "inicioMs": 11207,
+   "finMs": 11360
+  },
+  {
+   "texto": "Y",
+   "inicioMs": 12390,
+   "finMs": 12422
+  },
+  {
+   "texto": "el",
+   "inicioMs": 12452,
+   "finMs": 12544
+  },
+  {
+   "texto": "de",
+   "inicioMs": 12574,
+   "finMs": 12666
+  },
+  {
+   "texto": "Tierra",
+   "inicioMs": 12696,
+   "finMs": 13034
+  },
+  {
+   "texto": "del",
+   "inicioMs": 13064,
+   "finMs": 13217
+  },
+  {
+   "texto": "Fuego:",
+   "inicioMs": 13247,
+   "finMs": 13523
+  },
+  {
+   "texto": "A",
+   "inicioMs": 14853,
+   "finMs": 14884
+  },
+  {
+   "texto": "37",
+   "inicioMs": 14914,
+   "finMs": 15680
+  },
+  {
+   "texto": "mil.",
+   "inicioMs": 15710,
+   "finMs": 15864
+  },
+  {
+   "texto": "Entonces,",
+   "inicioMs": 17394,
+   "finMs": 17853
+  },
+  {
+   "texto": "para",
+   "inicioMs": 17883,
+   "finMs": 18098
+  },
+  {
+   "texto": "elegir",
+   "inicioMs": 18128,
+   "finMs": 18465
+  },
+  {
+   "texto": "diputados,",
+   "inicioMs": 18495,
+   "finMs": 19016
+  },
+  {
+   "texto": "un",
+   "inicioMs": 19046,
+   "finMs": 19138
+  },
+  {
+   "texto": "voto",
+   "inicioMs": 19168,
+   "finMs": 19383
+  },
+  {
+   "texto": "fueguino",
+   "inicioMs": 19413,
+   "finMs": 19873
+  },
+  {
+   "texto": "pesa",
+   "inicioMs": 19903,
+   "finMs": 20118
+  },
+  {
+   "texto": "más",
+   "inicioMs": 20148,
+   "finMs": 20301
+  },
+  {
+   "texto": "que",
+   "inicioMs": 20331,
+   "finMs": 20485
+  },
+  {
+   "texto": "seis",
+   "inicioMs": 20515,
+   "finMs": 20730
+  },
+  {
+   "texto": "bonaerenses.",
+   "inicioMs": 20760,
+   "finMs": 21403
+  },
+  {
+   "texto": "¿Por",
+   "inicioMs": 22933,
+   "finMs": 23086
+  },
+  {
+   "texto": "qué?",
+   "inicioMs": 23116,
+   "finMs": 23270
+  },
+  {
+   "texto": "Por",
+   "inicioMs": 23750,
+   "finMs": 23904
+  },
+  {
+   "texto": "su",
+   "inicioMs": 23934,
+   "finMs": 24026
+  },
+  {
+   "texto": "población,",
+   "inicioMs": 24056,
+   "finMs": 24577
+  },
+  {
+   "texto": "a",
+   "inicioMs": 24607,
+   "finMs": 24638
+  },
+  {
+   "texto": "Tierra",
+   "inicioMs": 24668,
+   "finMs": 25005
+  },
+  {
+   "texto": "del",
+   "inicioMs": 25035,
+   "finMs": 25189
+  },
+  {
+   "texto": "Fuego",
+   "inicioMs": 25219,
+   "finMs": 25495
+  },
+  {
+   "texto": "le",
+   "inicioMs": 25525,
+   "finMs": 25617
+  },
+  {
+   "texto": "tocaría",
+   "inicioMs": 25647,
+   "finMs": 26046
+  },
+  {
+   "texto": "un",
+   "inicioMs": 26076,
+   "finMs": 26168
+  },
+  {
+   "texto": "solo",
+   "inicioMs": 26198,
+   "finMs": 26413
+  },
+  {
+   "texto": "diputado.",
+   "inicioMs": 26443,
+   "finMs": 26902
+  },
+  {
+   "texto": "Pero",
+   "inicioMs": 28232,
+   "finMs": 28447
+  },
+  {
+   "texto": "tiene",
+   "inicioMs": 28477,
+   "finMs": 28753
+  },
+  {
+   "texto": "5,",
+   "inicioMs": 28783,
+   "finMs": 29059
+  },
+  {
+   "texto": "el",
+   "inicioMs": 29089,
+   "finMs": 29182
+  },
+  {
+   "texto": "mínimo",
+   "inicioMs": 29212,
+   "finMs": 29549
+  },
+  {
+   "texto": "que",
+   "inicioMs": 29579,
+   "finMs": 29732
+  },
+  {
+   "texto": "la",
+   "inicioMs": 29762,
+   "finMs": 29855
+  },
+  {
+   "texto": "ley",
+   "inicioMs": 29885,
+   "finMs": 30038
+  },
+  {
+   "texto": "les",
+   "inicioMs": 30068,
+   "finMs": 30222
+  },
+  {
+   "texto": "da",
+   "inicioMs": 30252,
+   "finMs": 30344
+  },
+  {
+   "texto": "a",
+   "inicioMs": 30374,
+   "finMs": 30406
+  },
+  {
+   "texto": "todas",
+   "inicioMs": 30436,
+   "finMs": 30712
+  },
+  {
+   "texto": "las",
+   "inicioMs": 30742,
+   "finMs": 30895
+  },
+  {
+   "texto": "provincias.",
+   "inicioMs": 30925,
+   "finMs": 31507
+  },
+  {
+   "texto": "¿Vos",
+   "inicioMs": 33237,
+   "finMs": 33391
+  },
+  {
+   "texto": "dejarías",
+   "inicioMs": 33421,
+   "finMs": 33880
+  },
+  {
+   "texto": "esa",
+   "inicioMs": 33910,
+   "finMs": 34064
+  },
+  {
+   "texto": "regla",
+   "inicioMs": 34094,
+   "finMs": 34370
+  },
+  {
+   "texto": "o",
+   "inicioMs": 34400,
+   "finMs": 34431
+  },
+  {
+   "texto": "la",
+   "inicioMs": 34461,
+   "finMs": 34554
+  },
+  {
+   "texto": "cambiarías?",
+   "inicioMs": 34584,
+   "finMs": 35166
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 35446,
+   "finMs": 35538
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 35568,
+   "finMs": 35905
+  },
+  {
+   "texto": "Más",
+   "inicioMs": 36185,
+   "finMs": 36339
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 36369,
+   "finMs": 36645
+  },
+  {
+   "texto": "en",
+   "inicioMs": 36675,
+   "finMs": 36767
+  },
+  {
+   "texto": "Datina.",
+   "inicioMs": 36797,
+   "finMs": 37134
+  }
+ ]
+}

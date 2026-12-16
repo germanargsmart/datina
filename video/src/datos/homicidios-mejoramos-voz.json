@@ -1,0 +1,24 @@
+{
+ "frases": [
+  {
+   "id": "f0",
+   "texto": "Hoy, por habitante, está segunda, detrás de Neuquén.",
+   "pausa": 0
+  },
+  {
+   "id": "f1",
+   "texto": "En homicidios mejoramos.",
+   "pausa": 0
+  },
+  {
+   "id": "f2",
+   "texto": "Pero la seguridad no termina ahí.",
+   "pausa": 0
+  },
+  {
+   "id": "f3",
+   "texto": "¿Cómo lo ves en tu provincia?",
+   "pausa": 0
+  }
+ ]
+}

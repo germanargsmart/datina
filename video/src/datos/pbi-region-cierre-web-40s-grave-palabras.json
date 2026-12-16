@@ -1,0 +1,107 @@
+[
+  {
+    "text": "Te",
+    "startMs": 0,
+    "endMs": 71,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "leemos",
+    "startMs": 107,
+    "endMs": 357,
+    "timestampMs": 107,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 393,
+    "endMs": 429,
+    "timestampMs": 393,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 500,
+    "endMs": 571,
+    "timestampMs": 500,
+    "confidence": 1
+  },
+  {
+    "text": "comentarios.",
+    "startMs": 607,
+    "endMs": 1429,
+    "timestampMs": 607,
+    "confidence": 1
+  },
+  {
+    "text": "Estos",
+    "startMs": 1571,
+    "endMs": 1857,
+    "timestampMs": 1571,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 1929,
+    "endMs": 1964,
+    "timestampMs": 1929,
+    "confidence": 1
+  },
+  {
+    "text": "otros",
+    "startMs": 2000,
+    "endMs": 2214,
+    "timestampMs": 2000,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 2393,
+    "endMs": 2714,
+    "timestampMs": 2393,
+    "confidence": 1
+  },
+  {
+    "text": "encontralos",
+    "startMs": 2786,
+    "endMs": 3214,
+    "timestampMs": 2786,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 3286,
+    "endMs": 3321,
+    "timestampMs": 3286,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 3357,
+    "endMs": 3429,
+    "timestampMs": 3357,
+    "confidence": 1
+  },
+  {
+    "text": "página",
+    "startMs": 3464,
+    "endMs": 3714,
+    "timestampMs": 3464,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 3786,
+    "endMs": 3857,
+    "timestampMs": 3786,
+    "confidence": 1
+  },
+  {
+    "text": "datina.com.ar.",
+    "startMs": 3964,
+    "endMs": 5571,
+    "timestampMs": 3964,
+    "confidence": 1
+  }
+]

@@ -1,0 +1,980 @@
+{
+  "duracionMs": 63525,
+  "tramos": [
+    [
+      0,
+      61580
+    ]
+  ],
+  "pausas": [
+    [
+      4450,
+      320
+    ],
+    [
+      8260,
+      400
+    ],
+    [
+      11060,
+      250
+    ],
+    [
+      17050,
+      520
+    ],
+    [
+      18295,
+      160
+    ],
+    [
+      20725,
+      450
+    ],
+    [
+      23175,
+      200
+    ],
+    [
+      26975,
+      430
+    ],
+    [
+      29645,
+      350
+    ],
+    [
+      33550,
+      350
+    ],
+    [
+      35195,
+      110
+    ],
+    [
+      37410,
+      120
+    ],
+    [
+      41190,
+      440
+    ],
+    [
+      44140,
+      220
+    ],
+    [
+      46565,
+      650
+    ],
+    [
+      48955,
+      210
+    ],
+    [
+      53100,
+      110
+    ],
+    [
+      53855,
+      420
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Por",
+      "inicioMs": 20,
+      "finMs": 143
+    },
+    {
+      "texto": "habitante,",
+      "inicioMs": 250,
+      "finMs": 857
+    },
+    {
+      "texto": "la",
+      "inicioMs": 893,
+      "finMs": 929
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 1143,
+      "finMs": 1357
+    },
+    {
+      "texto": "tiene",
+      "inicioMs": 1393,
+      "finMs": 1571
+    },
+    {
+      "texto": "hoy",
+      "inicioMs": 1643,
+      "finMs": 1786
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 1857,
+      "finMs": 2000
+    },
+    {
+      "texto": "de",
+      "inicioMs": 2071,
+      "finMs": 2107
+    },
+    {
+      "texto": "la",
+      "inicioMs": 2143,
+      "finMs": 2214
+    },
+    {
+      "texto": "mitad",
+      "inicioMs": 2321,
+      "finMs": 2571
+    },
+    {
+      "texto": "de",
+      "inicioMs": 2607,
+      "finMs": 2643
+    },
+    {
+      "texto": "homicidios",
+      "inicioMs": 2679,
+      "finMs": 3071
+    },
+    {
+      "texto": "que",
+      "inicioMs": 3143,
+      "finMs": 3214
+    },
+    {
+      "texto": "hace",
+      "inicioMs": 3262,
+      "finMs": 3357
+    },
+    {
+      "texto": "25",
+      "inicioMs": 3393,
+      "finMs": 3857
+    },
+    {
+      "texto": "años.",
+      "inicioMs": 3929,
+      "finMs": 4571
+    },
+    {
+      "texto": "Pero",
+      "inicioMs": 4939,
+      "finMs": 5034
+    },
+    {
+      "texto": "solo",
+      "inicioMs": 5130,
+      "finMs": 5320
+    },
+    {
+      "texto": "uno",
+      "inicioMs": 5391,
+      "finMs": 5606
+    },
+    {
+      "texto": "de",
+      "inicioMs": 5641,
+      "finMs": 5677
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 5749,
+      "finMs": 5891
+    },
+    {
+      "texto": "diez",
+      "inicioMs": 5963,
+      "finMs": 6320
+    },
+    {
+      "texto": "siente",
+      "inicioMs": 6356,
+      "finMs": 6606
+    },
+    {
+      "texto": "que",
+      "inicioMs": 6641,
+      "finMs": 6677
+    },
+    {
+      "texto": "la",
+      "inicioMs": 6713,
+      "finMs": 6749
+    },
+    {
+      "texto": "inseguridad",
+      "inicioMs": 6784,
+      "finMs": 7249
+    },
+    {
+      "texto": "bajó",
+      "inicioMs": 7284,
+      "finMs": 7534
+    },
+    {
+      "texto": "en",
+      "inicioMs": 7606,
+      "finMs": 7677
+    },
+    {
+      "texto": "el",
+      "inicioMs": 7713,
+      "finMs": 7749
+    },
+    {
+      "texto": "último",
+      "inicioMs": 7820,
+      "finMs": 8034
+    },
+    {
+      "texto": "año.",
+      "inicioMs": 8106,
+      "finMs": 8749
+    },
+    {
+      "texto": "Una",
+      "inicioMs": 9180,
+      "finMs": 9243
+    },
+    {
+      "texto": "pista:",
+      "inicioMs": 9314,
+      "finMs": 9886
+    },
+    {
+      "texto": "los",
+      "inicioMs": 9957,
+      "finMs": 10029
+    },
+    {
+      "texto": "robos",
+      "inicioMs": 10136,
+      "finMs": 10457
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 10640,
+      "finMs": 10886
+    },
+    {
+      "texto": "no",
+      "inicioMs": 11029,
+      "finMs": 11100
+    },
+    {
+      "texto": "bajaron.",
+      "inicioMs": 11171,
+      "finMs": 11886
+    },
+    {
+      "texto": "Entre",
+      "inicioMs": 12243,
+      "finMs": 12350
+    },
+    {
+      "texto": "2000",
+      "inicioMs": 12421,
+      "finMs": 12636
+    },
+    {
+      "texto": "y",
+      "inicioMs": 12707,
+      "finMs": 12743
+    },
+    {
+      "texto": "2025",
+      "inicioMs": 12779,
+      "finMs": 13493
+    },
+    {
+      "texto": "pasaron",
+      "inicioMs": 13707,
+      "finMs": 13993
+    },
+    {
+      "texto": "de",
+      "inicioMs": 14029,
+      "finMs": 14064
+    },
+    {
+      "texto": "873",
+      "inicioMs": 14136,
+      "finMs": 15136
+    },
+    {
+      "texto": "a",
+      "inicioMs": 15350,
+      "finMs": 15421
+    },
+    {
+      "texto": "778",
+      "inicioMs": 15493,
+      "finMs": 16564
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 16636,
+      "finMs": 16850
+    },
+    {
+      "texto": "100.000",
+      "inicioMs": 16886,
+      "finMs": 17207
+    },
+    {
+      "texto": "habitantes.",
+      "inicioMs": 17350,
+      "finMs": 18136
+    },
+    {
+      "texto": "Los",
+      "inicioMs": 18691,
+      "finMs": 18727
+    },
+    {
+      "texto": "homicidios,",
+      "inicioMs": 18799,
+      "finMs": 19274
+    },
+    {
+      "texto": "en",
+      "inicioMs": 19323,
+      "finMs": 19370
+    },
+    {
+      "texto": "cambio,",
+      "inicioMs": 19466,
+      "finMs": 19799
+    },
+    {
+      "texto": "bajaron",
+      "inicioMs": 19994,
+      "finMs": 20316
+    },
+    {
+      "texto": "de",
+      "inicioMs": 20387,
+      "finMs": 20459
+    },
+    {
+      "texto": "7,6",
+      "inicioMs": 20494,
+      "finMs": 21101
+    },
+    {
+      "texto": "a",
+      "inicioMs": 21316,
+      "finMs": 21459
+    },
+    {
+      "texto": "3,6.",
+      "inicioMs": 21530,
+      "finMs": 22459
+    },
+    {
+      "texto": "Cayeron",
+      "inicioMs": 22985,
+      "finMs": 23199
+    },
+    {
+      "texto": "en",
+      "inicioMs": 23235,
+      "finMs": 23271
+    },
+    {
+      "texto": "23",
+      "inicioMs": 23342,
+      "finMs": 23806
+    },
+    {
+      "texto": "de",
+      "inicioMs": 23842,
+      "finMs": 23914
+    },
+    {
+      "texto": "las",
+      "inicioMs": 23949,
+      "finMs": 23985
+    },
+    {
+      "texto": "24",
+      "inicioMs": 24056,
+      "finMs": 24414
+    },
+    {
+      "texto": "jurisdicciones,",
+      "inicioMs": 24485,
+      "finMs": 25271
+    },
+    {
+      "texto": "con",
+      "inicioMs": 25545,
+      "finMs": 25614
+    },
+    {
+      "texto": "Corrientes",
+      "inicioMs": 25685,
+      "finMs": 26042
+    },
+    {
+      "texto": "liderando",
+      "inicioMs": 26114,
+      "finMs": 26399
+    },
+    {
+      "texto": "el",
+      "inicioMs": 26435,
+      "finMs": 26471
+    },
+    {
+      "texto": "descenso,",
+      "inicioMs": 26578,
+      "finMs": 27114
+    },
+    {
+      "texto": "de",
+      "inicioMs": 27185,
+      "finMs": 27256
+    },
+    {
+      "texto": "5,5",
+      "inicioMs": 27328,
+      "finMs": 27971
+    },
+    {
+      "texto": "a",
+      "inicioMs": 28265,
+      "finMs": 28399
+    },
+    {
+      "texto": "0,9.",
+      "inicioMs": 28471,
+      "finMs": 29328
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 29846,
+      "finMs": 29869
+    },
+    {
+      "texto": "en",
+      "inicioMs": 29894,
+      "finMs": 29929
+    },
+    {
+      "texto": "el",
+      "inicioMs": 29965,
+      "finMs": 30001
+    },
+    {
+      "texto": "mapa",
+      "inicioMs": 30036,
+      "finMs": 30215
+    },
+    {
+      "texto": "de",
+      "inicioMs": 30251,
+      "finMs": 30275
+    },
+    {
+      "texto": "homicidios",
+      "inicioMs": 30298,
+      "finMs": 30751
+    },
+    {
+      "texto": "pasó",
+      "inicioMs": 30822,
+      "finMs": 30965
+    },
+    {
+      "texto": "algo",
+      "inicioMs": 31036,
+      "finMs": 31108
+    },
+    {
+      "texto": "todavía",
+      "inicioMs": 31179,
+      "finMs": 31536
+    },
+    {
+      "texto": "más",
+      "inicioMs": 31608,
+      "finMs": 31679
+    },
+    {
+      "texto": "llamativo.",
+      "inicioMs": 31715,
+      "finMs": 32465
+    },
+    {
+      "texto": "Buenos",
+      "inicioMs": 32862,
+      "finMs": 33029
+    },
+    {
+      "texto": "Aires",
+      "inicioMs": 33101,
+      "finMs": 33315
+    },
+    {
+      "texto": "tenía",
+      "inicioMs": 33386,
+      "finMs": 33529
+    },
+    {
+      "texto": "la",
+      "inicioMs": 33565,
+      "finMs": 33601
+    },
+    {
+      "texto": "tasa",
+      "inicioMs": 33672,
+      "finMs": 33886
+    },
+    {
+      "texto": "más",
+      "inicioMs": 33958,
+      "finMs": 34101
+    },
+    {
+      "texto": "alta",
+      "inicioMs": 34208,
+      "finMs": 34315
+    },
+    {
+      "texto": "del",
+      "inicioMs": 34386,
+      "finMs": 34458
+    },
+    {
+      "texto": "país",
+      "inicioMs": 34529,
+      "finMs": 34815
+    },
+    {
+      "texto": "y",
+      "inicioMs": 35035,
+      "finMs": 35101
+    },
+    {
+      "texto": "hoy",
+      "inicioMs": 35136,
+      "finMs": 35386
+    },
+    {
+      "texto": "cayó",
+      "inicioMs": 35422,
+      "finMs": 35601
+    },
+    {
+      "texto": "al",
+      "inicioMs": 35672,
+      "finMs": 35744
+    },
+    {
+      "texto": "cuarto",
+      "inicioMs": 35779,
+      "finMs": 36029
+    },
+    {
+      "texto": "puesto.",
+      "inicioMs": 36101,
+      "finMs": 36744
+    },
+    {
+      "texto": "Santa",
+      "inicioMs": 37201,
+      "finMs": 37308
+    },
+    {
+      "texto": "Fe",
+      "inicioMs": 37379,
+      "finMs": 37594
+    },
+    {
+      "texto": "hizo",
+      "inicioMs": 37629,
+      "finMs": 37736
+    },
+    {
+      "texto": "el",
+      "inicioMs": 37808,
+      "finMs": 37844
+    },
+    {
+      "texto": "camino",
+      "inicioMs": 37879,
+      "finMs": 38022
+    },
+    {
+      "texto": "inverso:",
+      "inicioMs": 38094,
+      "finMs": 38665
+    },
+    {
+      "texto": "en",
+      "inicioMs": 38815,
+      "finMs": 38846
+    },
+    {
+      "texto": "2023",
+      "inicioMs": 38918,
+      "finMs": 39561
+    },
+    {
+      "texto": "estaba",
+      "inicioMs": 39632,
+      "finMs": 39918
+    },
+    {
+      "texto": "peor",
+      "inicioMs": 39989,
+      "finMs": 40132
+    },
+    {
+      "texto": "que",
+      "inicioMs": 40204,
+      "finMs": 40275
+    },
+    {
+      "texto": "en",
+      "inicioMs": 40311,
+      "finMs": 40346
+    },
+    {
+      "texto": "el",
+      "inicioMs": 40382,
+      "finMs": 40418
+    },
+    {
+      "texto": "2000,",
+      "inicioMs": 40489,
+      "finMs": 40989
+    },
+    {
+      "texto": "pero",
+      "inicioMs": 41155,
+      "finMs": 41205
+    },
+    {
+      "texto": "en",
+      "inicioMs": 41228,
+      "finMs": 41252
+    },
+    {
+      "texto": "2024",
+      "inicioMs": 41324,
+      "finMs": 41966
+    },
+    {
+      "texto": "se",
+      "inicioMs": 42181,
+      "finMs": 42252
+    },
+    {
+      "texto": "desplomó",
+      "inicioMs": 42324,
+      "finMs": 42609
+    },
+    {
+      "texto": "de",
+      "inicioMs": 42681,
+      "finMs": 42824
+    },
+    {
+      "texto": "10,9",
+      "inicioMs": 42859,
+      "finMs": 43466
+    },
+    {
+      "texto": "a",
+      "inicioMs": 43752,
+      "finMs": 43895
+    },
+    {
+      "texto": "4,9.",
+      "inicioMs": 43931,
+      "finMs": 44966
+    },
+    {
+      "texto": "Nueve",
+      "inicioMs": 45478,
+      "finMs": 45692
+    },
+    {
+      "texto": "de",
+      "inicioMs": 45764,
+      "finMs": 45835
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 45871,
+      "finMs": 45978
+    },
+    {
+      "texto": "diez",
+      "inicioMs": 46049,
+      "finMs": 46192
+    },
+    {
+      "texto": "víctimas",
+      "inicioMs": 46228,
+      "finMs": 46621
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 46728,
+      "finMs": 46906
+    },
+    {
+      "texto": "en",
+      "inicioMs": 46942,
+      "finMs": 46978
+    },
+    {
+      "texto": "el",
+      "inicioMs": 47049,
+      "finMs": 47121
+    },
+    {
+      "texto": "país",
+      "inicioMs": 47156,
+      "finMs": 47478
+    },
+    {
+      "texto": "salieron",
+      "inicioMs": 47549,
+      "finMs": 47835
+    },
+    {
+      "texto": "de",
+      "inicioMs": 47871,
+      "finMs": 47906
+    },
+    {
+      "texto": "ahí,",
+      "inicioMs": 47978,
+      "finMs": 48264
+    },
+    {
+      "texto": "aunque",
+      "inicioMs": 48535,
+      "finMs": 48698
+    },
+    {
+      "texto": "por",
+      "inicioMs": 48734,
+      "finMs": 48769
+    },
+    {
+      "texto": "habitante",
+      "inicioMs": 48841,
+      "finMs": 49269
+    },
+    {
+      "texto": "sigue",
+      "inicioMs": 49341,
+      "finMs": 49484
+    },
+    {
+      "texto": "segunda,",
+      "inicioMs": 49555,
+      "finMs": 50055
+    },
+    {
+      "texto": "detrás",
+      "inicioMs": 50102,
+      "finMs": 50269
+    },
+    {
+      "texto": "de",
+      "inicioMs": 50305,
+      "finMs": 50341
+    },
+    {
+      "texto": "Neuquén.",
+      "inicioMs": 50376,
+      "finMs": 51055
+    },
+    {
+      "texto": "Menos",
+      "inicioMs": 51776,
+      "finMs": 51919
+    },
+    {
+      "texto": "muertes,",
+      "inicioMs": 51991,
+      "finMs": 52634
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 52685,
+      "finMs": 52919
+    },
+    {
+      "texto": "los",
+      "inicioMs": 52991,
+      "finMs": 53062
+    },
+    {
+      "texto": "mismos",
+      "inicioMs": 53134,
+      "finMs": 53348
+    },
+    {
+      "texto": "robos.",
+      "inicioMs": 53455,
+      "finMs": 53991
+    },
+    {
+      "texto": "Con",
+      "inicioMs": 54275,
+      "finMs": 54344
+    },
+    {
+      "texto": "estos",
+      "inicioMs": 54415,
+      "finMs": 54522
+    },
+    {
+      "texto": "datos",
+      "inicioMs": 54558,
+      "finMs": 54772
+    },
+    {
+      "texto": "en",
+      "inicioMs": 54808,
+      "finMs": 54844
+    },
+    {
+      "texto": "la",
+      "inicioMs": 54879,
+      "finMs": 54915
+    },
+    {
+      "texto": "mesa,",
+      "inicioMs": 54986,
+      "finMs": 55486
+    },
+    {
+      "texto": "¿en",
+      "inicioMs": 55535,
+      "finMs": 55629
+    },
+    {
+      "texto": "tu",
+      "inicioMs": 55665,
+      "finMs": 55701
+    },
+    {
+      "texto": "provincia",
+      "inicioMs": 55772,
+      "finMs": 56129
+    },
+    {
+      "texto": "te",
+      "inicioMs": 56165,
+      "finMs": 56201
+    },
+    {
+      "texto": "sentís",
+      "inicioMs": 56272,
+      "finMs": 56558
+    },
+    {
+      "texto": "más",
+      "inicioMs": 56605,
+      "finMs": 56701
+    },
+    {
+      "texto": "seguro",
+      "inicioMs": 56772,
+      "finMs": 57058
+    },
+    {
+      "texto": "o",
+      "inicioMs": 57295,
+      "finMs": 57344
+    },
+    {
+      "texto": "todo",
+      "inicioMs": 57415,
+      "finMs": 57558
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 57594,
+      "finMs": 57629
+    },
+    {
+      "texto": "contrario?",
+      "inicioMs": 57701,
+      "finMs": 58344
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 58505,
+      "finMs": 58525
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 58596,
+      "finMs": 59239
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 59766,
+      "finMs": 60016
+    },
+    {
+      "texto": "y",
+      "inicioMs": 60088,
+      "finMs": 60159
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 60266,
+      "finMs": 60374
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 60552,
+      "finMs": 60874
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 60945,
+      "finMs": 61374
+    },
+    {
+      "texto": "en",
+      "inicioMs": 61445,
+      "finMs": 61481
+    },
+    {
+      "texto": "la",
+      "inicioMs": 61516,
+      "finMs": 61588
+    },
+    {
+      "texto": "página",
+      "inicioMs": 61683,
+      "finMs": 61874
+    },
+    {
+      "texto": "de",
+      "inicioMs": 61909,
+      "finMs": 61945
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 62088,
+      "finMs": 63525
+    }
+  ]
+}

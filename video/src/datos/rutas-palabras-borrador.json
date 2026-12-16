@@ -1,0 +1,526 @@
+{
+ "borrador": true,
+ "duracionMs": 40836,
+ "palabras": [
+  {
+   "texto": "¿Cuánto",
+   "inicioMs": 300,
+   "finMs": 637
+  },
+  {
+   "texto": "de",
+   "inicioMs": 667,
+   "finMs": 760
+  },
+  {
+   "texto": "las",
+   "inicioMs": 790,
+   "finMs": 943
+  },
+  {
+   "texto": "rutas",
+   "inicioMs": 973,
+   "finMs": 1249
+  },
+  {
+   "texto": "argentinas",
+   "inicioMs": 1279,
+   "finMs": 1861
+  },
+  {
+   "texto": "está",
+   "inicioMs": 1891,
+   "finMs": 2106
+  },
+  {
+   "texto": "pavimentado?",
+   "inicioMs": 2136,
+   "finMs": 2779
+  },
+  {
+   "texto": "Poco",
+   "inicioMs": 3309,
+   "finMs": 3524
+  },
+  {
+   "texto": "más",
+   "inicioMs": 3554,
+   "finMs": 3708
+  },
+  {
+   "texto": "de",
+   "inicioMs": 3738,
+   "finMs": 3830
+  },
+  {
+   "texto": "un",
+   "inicioMs": 3860,
+   "finMs": 3952
+  },
+  {
+   "texto": "tercio:",
+   "inicioMs": 3982,
+   "finMs": 4320
+  },
+  {
+   "texto": "el",
+   "inicioMs": 4350,
+   "finMs": 4442
+  },
+  {
+   "texto": "36%.",
+   "inicioMs": 4472,
+   "finMs": 5727
+  },
+  {
+   "texto": "Es",
+   "inicioMs": 6457,
+   "finMs": 6550
+  },
+  {
+   "texto": "la",
+   "inicioMs": 6580,
+   "finMs": 6672
+  },
+  {
+   "texto": "suma",
+   "inicioMs": 6702,
+   "finMs": 6917
+  },
+  {
+   "texto": "de",
+   "inicioMs": 6947,
+   "finMs": 7039
+  },
+  {
+   "texto": "las",
+   "inicioMs": 7069,
+   "finMs": 7223
+  },
+  {
+   "texto": "nacionales",
+   "inicioMs": 7253,
+   "finMs": 7835
+  },
+  {
+   "texto": "y",
+   "inicioMs": 7865,
+   "finMs": 7896
+  },
+  {
+   "texto": "las",
+   "inicioMs": 7926,
+   "finMs": 8080
+  },
+  {
+   "texto": "provinciales.",
+   "inicioMs": 8110,
+   "finMs": 8814
+  },
+  {
+   "texto": "En",
+   "inicioMs": 9444,
+   "finMs": 9536
+  },
+  {
+   "texto": "las",
+   "inicioMs": 9566,
+   "finMs": 9720
+  },
+  {
+   "texto": "primeras,",
+   "inicioMs": 9750,
+   "finMs": 10210
+  },
+  {
+   "texto": "la",
+   "inicioMs": 10240,
+   "finMs": 10332
+  },
+  {
+   "texto": "gran",
+   "inicioMs": 10362,
+   "finMs": 10577
+  },
+  {
+   "texto": "mayoría:",
+   "inicioMs": 10607,
+   "finMs": 11005
+  },
+  {
+   "texto": "91%.",
+   "inicioMs": 11035,
+   "finMs": 12229
+  },
+  {
+   "texto": "Pero",
+   "inicioMs": 12959,
+   "finMs": 13174
+  },
+  {
+   "texto": "las",
+   "inicioMs": 13204,
+   "finMs": 13358
+  },
+  {
+   "texto": "otras",
+   "inicioMs": 13388,
+   "finMs": 13664
+  },
+  {
+   "texto": "suman",
+   "inicioMs": 13694,
+   "finMs": 13970
+  },
+  {
+   "texto": "casi",
+   "inicioMs": 14000,
+   "finMs": 14214
+  },
+  {
+   "texto": "5",
+   "inicioMs": 14244,
+   "finMs": 14520
+  },
+  {
+   "texto": "veces",
+   "inicioMs": 14550,
+   "finMs": 14826
+  },
+  {
+   "texto": "esos",
+   "inicioMs": 14856,
+   "finMs": 15071
+  },
+  {
+   "texto": "kilómetros.",
+   "inicioMs": 15101,
+   "finMs": 15683
+  },
+  {
+   "texto": "Y",
+   "inicioMs": 16413,
+   "finMs": 16444
+  },
+  {
+   "texto": "ahí,",
+   "inicioMs": 16474,
+   "finMs": 16628
+  },
+  {
+   "texto": "la",
+   "inicioMs": 16658,
+   "finMs": 16750
+  },
+  {
+   "texto": "proporción",
+   "inicioMs": 16780,
+   "finMs": 17362
+  },
+  {
+   "texto": "es",
+   "inicioMs": 17392,
+   "finMs": 17485
+  },
+  {
+   "texto": "mucho",
+   "inicioMs": 17515,
+   "finMs": 17791
+  },
+  {
+   "texto": "menor:",
+   "inicioMs": 17821,
+   "finMs": 18097
+  },
+  {
+   "texto": "24%.",
+   "inicioMs": 18127,
+   "finMs": 19382
+  },
+  {
+   "texto": "Más",
+   "inicioMs": 20012,
+   "finMs": 20166
+  },
+  {
+   "texto": "de",
+   "inicioMs": 20196,
+   "finMs": 20288
+  },
+  {
+   "texto": "la",
+   "inicioMs": 20318,
+   "finMs": 20410
+  },
+  {
+   "texto": "mitad",
+   "inicioMs": 20440,
+   "finMs": 20716
+  },
+  {
+   "texto": "es",
+   "inicioMs": 20746,
+   "finMs": 20839
+  },
+  {
+   "texto": "de",
+   "inicioMs": 20869,
+   "finMs": 20961
+  },
+  {
+   "texto": "tierra.",
+   "inicioMs": 20991,
+   "finMs": 21328
+  },
+  {
+   "texto": "Así",
+   "inicioMs": 22258,
+   "finMs": 22412
+  },
+  {
+   "texto": "estaban",
+   "inicioMs": 22442,
+   "finMs": 22840
+  },
+  {
+   "texto": "las",
+   "inicioMs": 22870,
+   "finMs": 23024
+  },
+  {
+   "texto": "nacionales",
+   "inicioMs": 23054,
+   "finMs": 23636
+  },
+  {
+   "texto": "en",
+   "inicioMs": 23666,
+   "finMs": 23758
+  },
+  {
+   "texto": "1940.",
+   "inicioMs": 23788,
+   "finMs": 25105
+  },
+  {
+   "texto": "El",
+   "inicioMs": 25835,
+   "finMs": 25927
+  },
+  {
+   "texto": "gran",
+   "inicioMs": 25957,
+   "finMs": 26172
+  },
+  {
+   "texto": "cambio",
+   "inicioMs": 26202,
+   "finMs": 26539
+  },
+  {
+   "texto": "llegó",
+   "inicioMs": 26569,
+   "finMs": 26845
+  },
+  {
+   "texto": "en",
+   "inicioMs": 26875,
+   "finMs": 26968
+  },
+  {
+   "texto": "los",
+   "inicioMs": 26998,
+   "finMs": 27151
+  },
+  {
+   "texto": "60:",
+   "inicioMs": 27181,
+   "finMs": 27580
+  },
+  {
+   "texto": "el",
+   "inicioMs": 27610,
+   "finMs": 27702
+  },
+  {
+   "texto": "pavimento",
+   "inicioMs": 27732,
+   "finMs": 28253
+  },
+  {
+   "texto": "se",
+   "inicioMs": 28283,
+   "finMs": 28375
+  },
+  {
+   "texto": "duplicó.",
+   "inicioMs": 28405,
+   "finMs": 28804
+  },
+  {
+   "texto": "Entonces:",
+   "inicioMs": 29734,
+   "finMs": 30193
+  },
+  {
+   "texto": "fuera",
+   "inicioMs": 30223,
+   "finMs": 30499
+  },
+  {
+   "texto": "de",
+   "inicioMs": 30529,
+   "finMs": 30622
+  },
+  {
+   "texto": "la",
+   "inicioMs": 30652,
+   "finMs": 30744
+  },
+  {
+   "texto": "red",
+   "inicioMs": 30774,
+   "finMs": 30928
+  },
+  {
+   "texto": "nacional,",
+   "inicioMs": 30958,
+   "finMs": 31417
+  },
+  {
+   "texto": "lo",
+   "inicioMs": 31447,
+   "finMs": 31540
+  },
+  {
+   "texto": "habitual",
+   "inicioMs": 31570,
+   "finMs": 32029
+  },
+  {
+   "texto": "todavía",
+   "inicioMs": 32059,
+   "finMs": 32458
+  },
+  {
+   "texto": "es",
+   "inicioMs": 32488,
+   "finMs": 32580
+  },
+  {
+   "texto": "la",
+   "inicioMs": 32610,
+   "finMs": 32702
+  },
+  {
+   "texto": "tierra.",
+   "inicioMs": 32732,
+   "finMs": 33070
+  },
+  {
+   "texto": "¿Cómo",
+   "inicioMs": 34000,
+   "finMs": 34214
+  },
+  {
+   "texto": "es",
+   "inicioMs": 34244,
+   "finMs": 34337
+  },
+  {
+   "texto": "la",
+   "inicioMs": 34367,
+   "finMs": 34459
+  },
+  {
+   "texto": "ruta",
+   "inicioMs": 34489,
+   "finMs": 34704
+  },
+  {
+   "texto": "que",
+   "inicioMs": 34734,
+   "finMs": 34888
+  },
+  {
+   "texto": "llega",
+   "inicioMs": 34918,
+   "finMs": 35194
+  },
+  {
+   "texto": "a",
+   "inicioMs": 35224,
+   "finMs": 35255
+  },
+  {
+   "texto": "tu",
+   "inicioMs": 35285,
+   "finMs": 35377
+  },
+  {
+   "texto": "ciudad?",
+   "inicioMs": 35407,
+   "finMs": 35744
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 36174,
+   "finMs": 36267
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 36297,
+   "finMs": 36634
+  },
+  {
+   "texto": "Estos",
+   "inicioMs": 36914,
+   "finMs": 37190
+  },
+  {
+   "texto": "y",
+   "inicioMs": 37220,
+   "finMs": 37251
+  },
+  {
+   "texto": "otros",
+   "inicioMs": 37281,
+   "finMs": 37557
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 37587,
+   "finMs": 37863
+  },
+  {
+   "texto": "encontralos",
+   "inicioMs": 37893,
+   "finMs": 38536
+  },
+  {
+   "texto": "en",
+   "inicioMs": 38566,
+   "finMs": 38659
+  },
+  {
+   "texto": "la",
+   "inicioMs": 38689,
+   "finMs": 38781
+  },
+  {
+   "texto": "página",
+   "inicioMs": 38811,
+   "finMs": 39148
+  },
+  {
+   "texto": "de",
+   "inicioMs": 39178,
+   "finMs": 39271
+  },
+  {
+   "texto": "datina.com.ar.",
+   "inicioMs": 39301,
+   "finMs": 40556
+  }
+ ]
+}

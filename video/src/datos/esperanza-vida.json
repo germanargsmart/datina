@@ -1,0 +1,141 @@
+{
+ "fuentes": {
+  "vida": "INDEC, tablas de mortalidad, por jurisdicción de residencia",
+  "cobertura": "INDEC, Censo 2022"
+ },
+ "fin": {
+  "periodo": "2022",
+  "caba": 79.4408,
+  "chaco": 72.0958
+ },
+ "jurisdicciones": [
+  {
+   "codigo": "02",
+   "territorio": "CABA",
+   "anios": 79.4408
+  },
+  {
+   "codigo": "06",
+   "territorio": "Buenos Aires",
+   "anios": 76.0091
+  },
+  {
+   "codigo": "10",
+   "territorio": "Catamarca",
+   "anios": 76.4123
+  },
+  {
+   "codigo": "14",
+   "territorio": "Córdoba",
+   "anios": 76.6492
+  },
+  {
+   "codigo": "18",
+   "territorio": "Corrientes",
+   "anios": 74.7882
+  },
+  {
+   "codigo": "22",
+   "territorio": "Chaco",
+   "anios": 72.0958
+  },
+  {
+   "codigo": "26",
+   "territorio": "Chubut",
+   "anios": 77.052
+  },
+  {
+   "codigo": "30",
+   "territorio": "Entre Ríos",
+   "anios": 75.6588
+  },
+  {
+   "codigo": "34",
+   "territorio": "Formosa",
+   "anios": 73.2707
+  },
+  {
+   "codigo": "38",
+   "territorio": "Jujuy",
+   "anios": 75.5526
+  },
+  {
+   "codigo": "42",
+   "territorio": "La Pampa",
+   "anios": 78.892
+  },
+  {
+   "codigo": "46",
+   "territorio": "La Rioja",
+   "anios": 75.6587
+  },
+  {
+   "codigo": "50",
+   "territorio": "Mendoza",
+   "anios": 77.1186
+  },
+  {
+   "codigo": "54",
+   "territorio": "Misiones",
+   "anios": 73.55
+  },
+  {
+   "codigo": "58",
+   "territorio": "Neuquén",
+   "anios": 77.8382
+  },
+  {
+   "codigo": "62",
+   "territorio": "Río Negro",
+   "anios": 77.5571
+  },
+  {
+   "codigo": "66",
+   "territorio": "Salta",
+   "anios": 75.5182
+  },
+  {
+   "codigo": "70",
+   "territorio": "San Juan",
+   "anios": 76.5119
+  },
+  {
+   "codigo": "74",
+   "territorio": "San Luis",
+   "anios": 76.1164
+  },
+  {
+   "codigo": "78",
+   "territorio": "Santa Cruz",
+   "anios": 75.2793
+  },
+  {
+   "codigo": "82",
+   "territorio": "Santa Fe",
+   "anios": 75.958
+  },
+  {
+   "codigo": "86",
+   "territorio": "Santiago del Estero",
+   "anios": 74.923
+  },
+  {
+   "codigo": "90",
+   "territorio": "Tucumán",
+   "anios": 74.9614
+  },
+  {
+   "codigo": "94",
+   "territorio": "Tierra del Fuego",
+   "anios": 78.2434
+  }
+ ],
+ "sinCobertura": {
+  "caba": 16.31,
+  "chaco": 52.22
+ },
+ "conCobertura": {
+  "caba": 83.68,
+  "chaco": 47.78
+ }
+}

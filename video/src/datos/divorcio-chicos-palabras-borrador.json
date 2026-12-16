@@ -1,0 +1,566 @@
+{
+ "borrador": true,
+ "duracionMs": 43765,
+ "palabras": [
+  {
+   "texto": "¿Con",
+   "inicioMs": 300,
+   "finMs": 454
+  },
+  {
+   "texto": "quién",
+   "inicioMs": 484,
+   "finMs": 760
+  },
+  {
+   "texto": "viven",
+   "inicioMs": 790,
+   "finMs": 1066
+  },
+  {
+   "texto": "los",
+   "inicioMs": 1096,
+   "finMs": 1249
+  },
+  {
+   "texto": "chicos",
+   "inicioMs": 1279,
+   "finMs": 1616
+  },
+  {
+   "texto": "cuando",
+   "inicioMs": 1646,
+   "finMs": 1984
+  },
+  {
+   "texto": "una",
+   "inicioMs": 2014,
+   "finMs": 2167
+  },
+  {
+   "texto": "pareja",
+   "inicioMs": 2197,
+   "finMs": 2534
+  },
+  {
+   "texto": "se",
+   "inicioMs": 2564,
+   "finMs": 2657
+  },
+  {
+   "texto": "separa?",
+   "inicioMs": 2687,
+   "finMs": 3024
+  },
+  {
+   "texto": "De",
+   "inicioMs": 3654,
+   "finMs": 3746
+  },
+  {
+   "texto": "cada",
+   "inicioMs": 3776,
+   "finMs": 3991
+  },
+  {
+   "texto": "100,",
+   "inicioMs": 4021,
+   "finMs": 4236
+  },
+  {
+   "texto": "86",
+   "inicioMs": 4266,
+   "finMs": 4970
+  },
+  {
+   "texto": "están",
+   "inicioMs": 5000,
+   "finMs": 5276
+  },
+  {
+   "texto": "con",
+   "inicioMs": 5306,
+   "finMs": 5460
+  },
+  {
+   "texto": "la",
+   "inicioMs": 5490,
+   "finMs": 5582
+  },
+  {
+   "texto": "madre.",
+   "inicioMs": 5612,
+   "finMs": 5888
+  },
+  {
+   "texto": "Con",
+   "inicioMs": 6618,
+   "finMs": 6772
+  },
+  {
+   "texto": "el",
+   "inicioMs": 6802,
+   "finMs": 6894
+  },
+  {
+   "texto": "padre,",
+   "inicioMs": 6924,
+   "finMs": 7200
+  },
+  {
+   "texto": "14.",
+   "inicioMs": 7230,
+   "finMs": 7629
+  },
+  {
+   "texto": "¿Cambió",
+   "inicioMs": 8559,
+   "finMs": 8896
+  },
+  {
+   "texto": "con",
+   "inicioMs": 8926,
+   "finMs": 9080
+  },
+  {
+   "texto": "el",
+   "inicioMs": 9110,
+   "finMs": 9202
+  },
+  {
+   "texto": "tiempo?",
+   "inicioMs": 9232,
+   "finMs": 9569
+  },
+  {
+   "texto": "Un",
+   "inicioMs": 10099,
+   "finMs": 10192
+  },
+  {
+   "texto": "poco:",
+   "inicioMs": 10222,
+   "finMs": 10436
+  },
+  {
+   "texto": "entre",
+   "inicioMs": 10466,
+   "finMs": 10742
+  },
+  {
+   "texto": "2016",
+   "inicioMs": 10772,
+   "finMs": 11660
+  },
+  {
+   "texto": "y",
+   "inicioMs": 11690,
+   "finMs": 11722
+  },
+  {
+   "texto": "2019",
+   "inicioMs": 11752,
+   "finMs": 12701
+  },
+  {
+   "texto": "eran",
+   "inicioMs": 12731,
+   "finMs": 12946
+  },
+  {
+   "texto": "90.",
+   "inicioMs": 12976,
+   "finMs": 13374
+  },
+  {
+   "texto": "¿Y",
+   "inicioMs": 14304,
+   "finMs": 14335
+  },
+  {
+   "texto": "con",
+   "inicioMs": 14365,
+   "finMs": 14519
+  },
+  {
+   "texto": "la",
+   "inicioMs": 14549,
+   "finMs": 14641
+  },
+  {
+   "texto": "edad?",
+   "inicioMs": 14671,
+   "finMs": 14886
+  },
+  {
+   "texto": "Hasta",
+   "inicioMs": 15416,
+   "finMs": 15692
+  },
+  {
+   "texto": "los",
+   "inicioMs": 15722,
+   "finMs": 15876
+  },
+  {
+   "texto": "5",
+   "inicioMs": 15906,
+   "finMs": 16182
+  },
+  {
+   "texto": "años,",
+   "inicioMs": 16212,
+   "finMs": 16426
+  },
+  {
+   "texto": "91.",
+   "inicioMs": 16456,
+   "finMs": 17100
+  },
+  {
+   "texto": "En",
+   "inicioMs": 17630,
+   "finMs": 17722
+  },
+  {
+   "texto": "la",
+   "inicioMs": 17752,
+   "finMs": 17844
+  },
+  {
+   "texto": "adolescencia,",
+   "inicioMs": 17874,
+   "finMs": 18579
+  },
+  {
+   "texto": "85.",
+   "inicioMs": 18609,
+   "finMs": 19374
+  },
+  {
+   "texto": "Ahora",
+   "inicioMs": 20304,
+   "finMs": 20580
+  },
+  {
+   "texto": "mirá",
+   "inicioMs": 20610,
+   "finMs": 20825
+  },
+  {
+   "texto": "a",
+   "inicioMs": 20855,
+   "finMs": 20886
+  },
+  {
+   "texto": "los",
+   "inicioMs": 20916,
+   "finMs": 21070
+  },
+  {
+   "texto": "separados",
+   "inicioMs": 21100,
+   "finMs": 21621
+  },
+  {
+   "texto": "de",
+   "inicioMs": 21651,
+   "finMs": 21743
+  },
+  {
+   "texto": "entre",
+   "inicioMs": 21773,
+   "finMs": 22049
+  },
+  {
+   "texto": "30",
+   "inicioMs": 22079,
+   "finMs": 22478
+  },
+  {
+   "texto": "y",
+   "inicioMs": 22508,
+   "finMs": 22539
+  },
+  {
+   "texto": "49.",
+   "inicioMs": 22569,
+   "finMs": 23396
+  },
+  {
+   "texto": "Siete",
+   "inicioMs": 23926,
+   "finMs": 24202
+  },
+  {
+   "texto": "de",
+   "inicioMs": 24232,
+   "finMs": 24324
+  },
+  {
+   "texto": "cada",
+   "inicioMs": 24354,
+   "finMs": 24569
+  },
+  {
+   "texto": "diez",
+   "inicioMs": 24599,
+   "finMs": 24814
+  },
+  {
+   "texto": "mujeres",
+   "inicioMs": 24844,
+   "finMs": 25242
+  },
+  {
+   "texto": "están",
+   "inicioMs": 25272,
+   "finMs": 25548
+  },
+  {
+   "texto": "al",
+   "inicioMs": 25578,
+   "finMs": 25670
+  },
+  {
+   "texto": "frente",
+   "inicioMs": 25700,
+   "finMs": 26038
+  },
+  {
+   "texto": "de",
+   "inicioMs": 26068,
+   "finMs": 26160
+  },
+  {
+   "texto": "un",
+   "inicioMs": 26190,
+   "finMs": 26282
+  },
+  {
+   "texto": "hogar",
+   "inicioMs": 26312,
+   "finMs": 26588
+  },
+  {
+   "texto": "con",
+   "inicioMs": 26618,
+   "finMs": 26772
+  },
+  {
+   "texto": "hijos",
+   "inicioMs": 26802,
+   "finMs": 27078
+  },
+  {
+   "texto": "menores.",
+   "inicioMs": 27108,
+   "finMs": 27506
+  },
+  {
+   "texto": "De",
+   "inicioMs": 28136,
+   "finMs": 28229
+  },
+  {
+   "texto": "los",
+   "inicioMs": 28259,
+   "finMs": 28412
+  },
+  {
+   "texto": "varones,",
+   "inicioMs": 28442,
+   "finMs": 28841
+  },
+  {
+   "texto": "la",
+   "inicioMs": 28871,
+   "finMs": 28963
+  },
+  {
+   "texto": "cuarta",
+   "inicioMs": 28993,
+   "finMs": 29330
+  },
+  {
+   "texto": "parte.",
+   "inicioMs": 29360,
+   "finMs": 29636
+  },
+  {
+   "texto": "La",
+   "inicioMs": 30766,
+   "finMs": 30859
+  },
+  {
+   "texto": "encuesta",
+   "inicioMs": 30889,
+   "finMs": 31348
+  },
+  {
+   "texto": "anota",
+   "inicioMs": 31378,
+   "finMs": 31654
+  },
+  {
+   "texto": "una",
+   "inicioMs": 31684,
+   "finMs": 31838
+  },
+  {
+   "texto": "sola",
+   "inicioMs": 31868,
+   "finMs": 32083
+  },
+  {
+   "texto": "casa:",
+   "inicioMs": 32113,
+   "finMs": 32328
+  },
+  {
+   "texto": "no",
+   "inicioMs": 32358,
+   "finMs": 32450
+  },
+  {
+   "texto": "dice",
+   "inicioMs": 32480,
+   "finMs": 32695
+  },
+  {
+   "texto": "quiénes",
+   "inicioMs": 32725,
+   "finMs": 33123
+  },
+  {
+   "texto": "reparten",
+   "inicioMs": 33153,
+   "finMs": 33613
+  },
+  {
+   "texto": "la",
+   "inicioMs": 33643,
+   "finMs": 33735
+  },
+  {
+   "texto": "semana.",
+   "inicioMs": 33765,
+   "finMs": 34102
+  },
+  {
+   "texto": "Entonces:",
+   "inicioMs": 35132,
+   "finMs": 35592
+  },
+  {
+   "texto": "con",
+   "inicioMs": 35622,
+   "finMs": 35776
+  },
+  {
+   "texto": "papá",
+   "inicioMs": 35806,
+   "finMs": 36020
+  },
+  {
+   "texto": "viven",
+   "inicioMs": 36050,
+   "finMs": 36326
+  },
+  {
+   "texto": "algunos",
+   "inicioMs": 36356,
+   "finMs": 36755
+  },
+  {
+   "texto": "más,",
+   "inicioMs": 36785,
+   "finMs": 36938
+  },
+  {
+   "texto": "pero",
+   "inicioMs": 36968,
+   "finMs": 37183
+  },
+  {
+   "texto": "la",
+   "inicioMs": 37213,
+   "finMs": 37306
+  },
+  {
+   "texto": "gran",
+   "inicioMs": 37336,
+   "finMs": 37550
+  },
+  {
+   "texto": "mayoría",
+   "inicioMs": 37580,
+   "finMs": 37979
+  },
+  {
+   "texto": "sigue",
+   "inicioMs": 38009,
+   "finMs": 38285
+  },
+  {
+   "texto": "con",
+   "inicioMs": 38315,
+   "finMs": 38468
+  },
+  {
+   "texto": "mamá.",
+   "inicioMs": 38498,
+   "finMs": 38713
+  },
+  {
+   "texto": "Estos",
+   "inicioMs": 39843,
+   "finMs": 40119
+  },
+  {
+   "texto": "y",
+   "inicioMs": 40149,
+   "finMs": 40180
+  },
+  {
+   "texto": "otros",
+   "inicioMs": 40210,
+   "finMs": 40486
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 40516,
+   "finMs": 40792
+  },
+  {
+   "texto": "encontralos",
+   "inicioMs": 40822,
+   "finMs": 41466
+  },
+  {
+   "texto": "en",
+   "inicioMs": 41496,
+   "finMs": 41588
+  },
+  {
+   "texto": "la",
+   "inicioMs": 41618,
+   "finMs": 41710
+  },
+  {
+   "texto": "página",
+   "inicioMs": 41740,
+   "finMs": 42078
+  },
+  {
+   "texto": "de",
+   "inicioMs": 42108,
+   "finMs": 42200
+  },
+  {
+   "texto": "datina.com.ar.",
+   "inicioMs": 42230,
+   "finMs": 43485
+  }
+ ]
+}

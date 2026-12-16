@@ -1,0 +1,104 @@
+{
+ "frases": [
+  {
+   "id": "gancho",
+   "texto": "Por habitante, la Argentina tiene hoy menos de la mitad de homicidios que hace 25 años.",
+   "pausa": 600
+  },
+  {
+   "id": "siente",
+   "texto": "Pero solo uno de cada diez siente que la inseguridad bajó en el último año.",
+   "pausa": 800
+  },
+  {
+   "id": "pista",
+   "texto": "Una pista:",
+   "pausa": 250
+  },
+  {
+   "id": "casi",
+   "texto": "los robos casi no bajaron.",
+   "pausa": 550
+  },
+  {
+   "id": "robos",
+   "texto": "Entre 2000 y 2025 pasaron de 873 a 778 cada 100.000 habitantes.",
+   "pausa": 800
+  },
+  {
+   "id": "cambio",
+   "texto": "Los homicidios, en cambio,",
+   "pausa": 250
+  },
+  {
+   "id": "baja",
+   "texto": "bajaron de 7,6 a 3,6.",
+   "pausa": 700
+  },
+  {
+   "id": "todas",
+   "texto": "Cayeron en 23 de las 24 jurisdicciones,",
+   "pausa": 350
+  },
+  {
+   "id": "corrientes",
+   "texto": "con Corrientes liderando el descenso, de 5,5 a 0,9.",
+   "pausa": 700
+  },
+  {
+   "id": "regancho",
+   "texto": "Y en el mapa de homicidios pasó algo todavía más llamativo.",
+   "pausa": 600
+  },
+  {
+   "id": "baires",
+   "texto": "Buenos Aires tenía la tasa más alta del país y hoy cayó al cuarto puesto.",
+   "pausa": 650
+  },
+  {
+   "id": "santafe",
+   "texto": "Santa Fe hizo el camino inverso:",
+   "pausa": 300
+  },
+  {
+   "id": "sf2023",
+   "texto": "en 2023 estaba peor que en el 2000,",
+   "pausa": 300
+  },
+  {
+   "id": "sf2024",
+   "texto": "pero en 2024 se desplomó de 10,9 a 4,9.",
+   "pausa": 700
+  },
+  {
+   "id": "nueve",
+   "texto": "Nueve de cada diez víctimas menos en el país salieron de ahí,",
+   "pausa": 400
+  },
+  {
+   "id": "hoy",
+   "texto": "aunque por habitante sigue segunda, detrás de Neuquén.",
+   "pausa": 900
+  },
+  {
+   "id": "cierre",
+   "texto": "Menos muertes, casi los mismos robos.",
+   "pausa": 500
+  },
+  {
+   "id": "pregunta",
+   "texto": "Con estos datos en la mesa, ¿en tu provincia te sentís más seguro o todo lo contrario?",
+   "pausa": 350
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 650
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0
+  }
+ ]
+}

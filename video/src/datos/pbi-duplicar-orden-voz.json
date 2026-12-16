@@ -1,0 +1,90 @@
+{
+ "titulo": "¿Cuánto tardaría la Argentina en duplicar lo que produce?",
+ "conclusion": "119 años, si todo sigue igual",
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Cuánto tardaría la Argentina en duplicar lo que produce?",
+   "pausa": 500,
+   "ve": "",
+   "enfasis": ""
+  },
+  {
+   "id": "respuesta",
+   "texto": "Al ritmo de los últimos 50 años, le llevaría 119.",
+   "pausa": 650,
+   "ve": "",
+   "enfasis": "119"
+  },
+  {
+   "id": "llegada",
+   "texto": "Llegaría recién en 2144.",
+   "pausa": 600,
+   "ve": "",
+   "enfasis": "2144."
+  },
+  {
+   "id": "vecinos",
+   "texto": "A su propio ritmo, Chile tarda 24 años. Uruguay, 35. Colombia, 39.",
+   "pausa": 900,
+   "ve": "",
+   "enfasis": "Chile"
+  },
+  {
+   "id": "lograron",
+   "texto": "Los tres ya lo lograron: en 1995, en 2010 y en 2013.",
+   "pausa": 950,
+   "ve": "",
+   "enfasis": "lograron:"
+  },
+  {
+   "id": "todavia",
+   "texto": "La Argentina, todavía no.",
+   "pausa": 1200,
+   "ve": "",
+   "enfasis": "todavía"
+  },
+  {
+   "id": "medida",
+   "texto": "Se mide con el PBI por persona: el total del país, repartido entre todos.",
+   "pausa": 1000,
+   "ve": "",
+   "enfasis": "PBI"
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: 119 años, si todo sigue igual.",
+   "pausa": 650,
+   "ve": "",
+   "enfasis": "igual."
+  },
+  {
+   "id": "limite",
+   "texto": "No es un pronóstico: es la cuenta de medio siglo.",
+   "pausa": 600,
+   "ve": "",
+   "enfasis": "pronóstico:"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Vos pensás que podemos ir más rápido?",
+   "pausa": 400,
+   "ve": "",
+   "enfasis": "rápido?"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "",
+   "enfasis": ""
+  }
+ ]
+}

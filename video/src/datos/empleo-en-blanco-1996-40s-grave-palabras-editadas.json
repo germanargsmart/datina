@@ -1,0 +1,91 @@
+{
+  "duracionMs": 6157,
+  "tramos": [
+    [
+      0,
+      6157
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Desde",
+      "inicioMs": 20,
+      "finMs": 214
+    },
+    {
+      "texto": "1996",
+      "inicioMs": 286,
+      "finMs": 1500
+    },
+    {
+      "texto": "hubo",
+      "inicioMs": 1643,
+      "finMs": 1857
+    },
+    {
+      "texto": "de",
+      "inicioMs": 1964,
+      "finMs": 2071
+    },
+    {
+      "texto": "todo:",
+      "inicioMs": 2214,
+      "finMs": 2643
+    },
+    {
+      "texto": "creció,",
+      "inicioMs": 2750,
+      "finMs": 3357
+    },
+    {
+      "texto": "cayó",
+      "inicioMs": 3420,
+      "finMs": 3607
+    },
+    {
+      "texto": "con",
+      "inicioMs": 3643,
+      "finMs": 3714
+    },
+    {
+      "texto": "la",
+      "inicioMs": 3750,
+      "finMs": 3786
+    },
+    {
+      "texto": "crisis",
+      "inicioMs": 3857,
+      "finMs": 4286
+    },
+    {
+      "texto": "y",
+      "inicioMs": 4460,
+      "finMs": 4500
+    },
+    {
+      "texto": "volvió",
+      "inicioMs": 4571,
+      "finMs": 4738
+    },
+    {
+      "texto": "a",
+      "inicioMs": 4762,
+      "finMs": 4786
+    },
+    {
+      "texto": "crecer",
+      "inicioMs": 4857,
+      "finMs": 5071
+    },
+    {
+      "texto": "hasta",
+      "inicioMs": 5143,
+      "finMs": 5286
+    },
+    {
+      "texto": "2011.",
+      "inicioMs": 5357,
+      "finMs": 6157
+    }
+  ]
+}

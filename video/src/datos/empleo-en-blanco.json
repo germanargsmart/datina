@@ -1,0 +1,1877 @@
+{
+ "fuentes": {
+  "sipa": "Secretaría de Trabajo, SIPA, septiembre de 2026 (provisorio)",
+  "oede": "Secretaría de Trabajo, OEDE",
+  "puestos": "INDEC, Cuenta de generación del ingreso, segundo trimestre de 2026",
+  "desempleo": "INDEC, EPH, tercer trimestre de 2026"
+ },
+ "ini": {
+  "anio": 2012,
+  "mes": 9,
+  "privado": 6022.8,
+  "publico": 2633.695,
+  "casas": 401.792,
+  "autonomos": 409.444,
+  "monotributo": 1352.378,
+  "social": 182.364,
+  "independiente": 1944.186,
+  "total": 11002.473
+ },
+ "fin": {
+  "anio": 2026,
+  "mes": 9,
+  "privado": 6068.258,
+  "publico": 3387.447,
+  "casas": 441.909,
+  "autonomos": 380.891,
+  "monotributo": 2244.563,
+  "social": 214.491,
+  "independiente": 2839.945,
+  "total": 12737.559
+ },
+ "crece": {
+  "privado": 0.7547652254765058,
+  "publico": 28.61956300938415,
+  "independiente": 46.07372957114186,
+  "monotributo": 65.97157007877976
+ },
+ "maximo": {
+  "anio": 2023,
+  "mes": 8,
+  "privado": 6387.707,
+  "publico": 3470.394,
+  "casas": 469.401,
+  "autonomos": 411.216,
+  "monotributo": 2017.037,
+  "social": 594.985,
+  "independiente": 3023.2380000000003,
+  "total": 13350.740000000002
+ },
+ "serie": [
+  {
+   "anio": 2012,
+   "mes": 1,
+   "privado": 6105.953,
+   "publico": 2543.717,
+   "independiente": 1892.408,
+   "monotributo": 1314.711
+  },
+  {
+   "anio": 2012,
+   "mes": 2,
+   "privado": 6103.382,
+   "publico": 2598.154,
+   "independiente": 1892.3709999999999,
+   "monotributo": 1314.532
+  },
+  {
+   "anio": 2012,
+   "mes": 3,
+   "privado": 6112.372,
+   "publico": 2602.057,
+   "independiente": 1891.191,
+   "monotributo": 1314.626
+  },
+  {
+   "anio": 2012,
+   "mes": 4,
+   "privado": 6055.047,
+   "publico": 2605.39,
+   "independiente": 1897.977,
+   "monotributo": 1317.796
+  },
+  {
+   "anio": 2012,
+   "mes": 5,
+   "privado": 6042.617,
+   "publico": 2591.278,
+   "independiente": 1902.3949999999998,
+   "monotributo": 1321.841
+  },
+  {
+   "anio": 2012,
+   "mes": 6,
+   "privado": 6033.331,
+   "publico": 2648.546,
+   "independiente": 1914.632,
+   "monotributo": 1332.556
+  },
+  {
+   "anio": 2012,
+   "mes": 7,
+   "privado": 6026.877,
+   "publico": 2626.379,
+   "independiente": 1928.464,
+   "monotributo": 1342.079
+  },
+  {
+   "anio": 2012,
+   "mes": 8,
+   "privado": 6029.591,
+   "publico": 2634.373,
+   "independiente": 1935.856,
+   "monotributo": 1346.925
+  },
+  {
+   "anio": 2012,
+   "mes": 9,
+   "privado": 6022.8,
+   "publico": 2633.695,
+   "independiente": 1944.186,
+   "monotributo": 1352.378
+  },
+  {
+   "anio": 2012,
+   "mes": 10,
+   "privado": 6063.455,
+   "publico": 2648.297,
+   "independiente": 1952.78,
+   "monotributo": 1360.189
+  },
+  {
+   "anio": 2012,
+   "mes": 11,
+   "privado": 6087.135,
+   "publico": 2672.631,
+   "independiente": 1959.3890000000001,
+   "monotributo": 1365.476
+  },
+  {
+   "anio": 2012,
+   "mes": 12,
+   "privado": 6112.677,
+   "publico": 2691.67,
+   "independiente": 1959.9579999999999,
+   "monotributo": 1364.714
+  },
+  {
+   "anio": 2013,
+   "mes": 1,
+   "privado": 6129.521,
+   "publico": 2707.367,
+   "independiente": 1969.834,
+   "monotributo": 1370.088
+  },
+  {
+   "anio": 2013,
+   "mes": 2,
+   "privado": 6136.717,
+   "publico": 2705.757,
+   "independiente": 1980.3629999999998,
+   "monotributo": 1370.248
+  },
+  {
+   "anio": 2013,
+   "mes": 3,
+   "privado": 6139.607,
+   "publico": 2701.171,
+   "independiente": 1988.391,
+   "monotributo": 1376.771
+  },
+  {
+   "anio": 2013,
+   "mes": 4,
+   "privado": 6121.609,
+   "publico": 2724.588,
+   "independiente": 1999.098,
+   "monotributo": 1384.022
+  },
+  {
+   "anio": 2013,
+   "mes": 5,
+   "privado": 6085.388,
+   "publico": 2804.973,
+   "independiente": 2010.966,
+   "monotributo": 1393.872
+  },
+  {
+   "anio": 2013,
+   "mes": 6,
+   "privado": 6065.404,
+   "publico": 2815.202,
+   "independiente": 2022.339,
+   "monotributo": 1402.481
+  },
+  {
+   "anio": 2013,
+   "mes": 7,
+   "privado": 6077.981,
+   "publico": 2809.164,
+   "independiente": 2041.171,
+   "monotributo": 1411.92
+  },
+  {
+   "anio": 2013,
+   "mes": 8,
+   "privado": 6092.965,
+   "publico": 2810.962,
+   "independiente": 2095.183,
+   "monotributo": 1424.168
+  },
+  {
+   "anio": 2013,
+   "mes": 9,
+   "privado": 6085.84,
+   "publico": 2821.541,
+   "independiente": 2142.6749999999997,
+   "monotributo": 1437.754
+  },
+  {
+   "anio": 2013,
+   "mes": 10,
+   "privado": 6116.573,
+   "publico": 2846.241,
+   "independiente": 2169.6690000000003,
+   "monotributo": 1454.92
+  },
+  {
+   "anio": 2013,
+   "mes": 11,
+   "privado": 6141.608,
+   "publico": 2857.023,
+   "independiente": 2177.794,
+   "monotributo": 1461.073
+  },
+  {
+   "anio": 2013,
+   "mes": 12,
+   "privado": 6147.924,
+   "publico": 2888.375,
+   "independiente": 2177.1820000000002,
+   "monotributo": 1461.135
+  },
+  {
+   "anio": 2014,
+   "mes": 1,
+   "privado": 6153.747,
+   "publico": 2848.963,
+   "independiente": 2181.677,
+   "monotributo": 1462.699
+  },
+  {
+   "anio": 2014,
+   "mes": 2,
+   "privado": 6147.955,
+   "publico": 2846.69,
+   "independiente": 2182.7160000000003,
+   "monotributo": 1463.739
+  },
+  {
+   "anio": 2014,
+   "mes": 3,
+   "privado": 6127.053,
+   "publico": 2786.489,
+   "independiente": 2185.819,
+   "monotributo": 1462.85
+  },
+  {
+   "anio": 2014,
+   "mes": 4,
+   "privado": 6096.44,
+   "publico": 2852.608,
+   "independiente": 2193.5020000000004,
+   "monotributo": 1466.967
+  },
+  {
+   "anio": 2014,
+   "mes": 5,
+   "privado": 6076.792,
+   "publico": 2878.588,
+   "independiente": 2200.191,
+   "monotributo": 1473.127
+  },
+  {
+   "anio": 2014,
+   "mes": 6,
+   "privado": 6075.213,
+   "publico": 2909.724,
+   "independiente": 2206.1440000000002,
+   "monotributo": 1479.749
+  },
+  {
+   "anio": 2014,
+   "mes": 7,
+   "privado": 6080.495,
+   "publico": 2901.133,
+   "independiente": 2209.1890000000003,
+   "monotributo": 1480.131
+  },
+  {
+   "anio": 2014,
+   "mes": 8,
+   "privado": 6076.87,
+   "publico": 2905.859,
+   "independiente": 2211.0679999999998,
+   "monotributo": 1480.849
+  },
+  {
+   "anio": 2014,
+   "mes": 9,
+   "privado": 6097.036,
+   "publico": 2928.337,
+   "independiente": 2218.636,
+   "monotributo": 1484.559
+  },
+  {
+   "anio": 2014,
+   "mes": 10,
+   "privado": 6128.903,
+   "publico": 2940.668,
+   "independiente": 2223.233,
+   "monotributo": 1484.514
+  },
+  {
+   "anio": 2014,
+   "mes": 11,
+   "privado": 6145.246,
+   "publico": 2963.705,
+   "independiente": 2215.306,
+   "monotributo": 1474.006
+  },
+  {
+   "anio": 2014,
+   "mes": 12,
+   "privado": 6169.026,
+   "publico": 2977.701,
+   "independiente": 2196.218,
+   "monotributo": 1452.972
+  },
+  {
+   "anio": 2015,
+   "mes": 1,
+   "privado": 6197.18,
+   "publico": 2948.386,
+   "independiente": 2189.857,
+   "monotributo": 1439.653
+  },
+  {
+   "anio": 2015,
+   "mes": 2,
+   "privado": 6215.585,
+   "publico": 2946.084,
+   "independiente": 2189.294,
+   "monotributo": 1429.638
+  },
+  {
+   "anio": 2015,
+   "mes": 3,
+   "privado": 6228.762,
+   "publico": 2943.737,
+   "independiente": 2190.597,
+   "monotributo": 1432.931
+  },
+  {
+   "anio": 2015,
+   "mes": 4,
+   "privado": 6224.325,
+   "publico": 2965.771,
+   "independiente": 2193.053,
+   "monotributo": 1433.379
+  },
+  {
+   "anio": 2015,
+   "mes": 5,
+   "privado": 6197.655,
+   "publico": 2997.54,
+   "independiente": 2201.328,
+   "monotributo": 1439.336
+  },
+  {
+   "anio": 2015,
+   "mes": 6,
+   "privado": 6216.048,
+   "publico": 3032.831,
+   "independiente": 2216.897,
+   "monotributo": 1451.923
+  },
+  {
+   "anio": 2015,
+   "mes": 7,
+   "privado": 6223.407,
+   "publico": 3056.814,
+   "independiente": 2220.448,
+   "monotributo": 1454.479
+  },
+  {
+   "anio": 2015,
+   "mes": 8,
+   "privado": 6234.44,
+   "publico": 3066.395,
+   "independiente": 2221.101,
+   "monotributo": 1455.487
+  },
+  {
+   "anio": 2015,
+   "mes": 9,
+   "privado": 6237.559,
+   "publico": 3073.579,
+   "independiente": 2225.3450000000003,
+   "monotributo": 1457.814
+  },
+  {
+   "anio": 2015,
+   "mes": 10,
+   "privado": 6262.833,
+   "publico": 3096.694,
+   "independiente": 2221.1349999999998,
+   "monotributo": 1455.253
+  },
+  {
+   "anio": 2015,
+   "mes": 11,
+   "privado": 6266.76,
+   "publico": 3113.438,
+   "independiente": 2217.093,
+   "monotributo": 1453.259
+  },
+  {
+   "anio": 2015,
+   "mes": 12,
+   "privado": 6246.526,
+   "publico": 3124.699,
+   "independiente": 2205.021,
+   "monotributo": 1446.308
+  },
+  {
+   "anio": 2016,
+   "mes": 1,
+   "privado": 6237.176,
+   "publico": 3073.291,
+   "independiente": 2207.7110000000002,
+   "monotributo": 1443.829
+  },
+  {
+   "anio": 2016,
+   "mes": 2,
+   "privado": 6247.531,
+   "publico": 3066.227,
+   "independiente": 2204.505,
+   "monotributo": 1440.19
+  },
+  {
+   "anio": 2016,
+   "mes": 3,
+   "privado": 6241.277,
+   "publico": 3067.795,
+   "independiente": 2205.593,
+   "monotributo": 1441.639
+  },
+  {
+   "anio": 2016,
+   "mes": 4,
+   "privado": 6188.543,
+   "publico": 3079.613,
+   "independiente": 2213.191,
+   "monotributo": 1448.036
+  },
+  {
+   "anio": 2016,
+   "mes": 5,
+   "privado": 6152.616,
+   "publico": 3096.813,
+   "independiente": 2228.882,
+   "monotributo": 1455.686
+  },
+  {
+   "anio": 2016,
+   "mes": 6,
+   "privado": 6136.474,
+   "publico": 3126.225,
+   "independiente": 2248.965,
+   "monotributo": 1472.388
+  },
+  {
+   "anio": 2016,
+   "mes": 7,
+   "privado": 6135.345,
+   "publico": 3114.366,
+   "independiente": 2252.638,
+   "monotributo": 1474.76
+  },
+  {
+   "anio": 2016,
+   "mes": 8,
+   "privado": 6146.284,
+   "publico": 3116.876,
+   "independiente": 2258.309,
+   "monotributo": 1478.183
+  },
+  {
+   "anio": 2016,
+   "mes": 9,
+   "privado": 6151.241,
+   "publico": 3121.785,
+   "independiente": 2269.591,
+   "monotributo": 1484.971
+  },
+  {
+   "anio": 2016,
+   "mes": 10,
+   "privado": 6175.397,
+   "publico": 3126.188,
+   "independiente": 2282.307,
+   "monotributo": 1489.758
+  },
+  {
+   "anio": 2016,
+   "mes": 11,
+   "privado": 6200.06,
+   "publico": 3136.944,
+   "independiente": 2288.36,
+   "monotributo": 1490.911
+  },
+  {
+   "anio": 2016,
+   "mes": 12,
+   "privado": 6206.518,
+   "publico": 3156.944,
+   "independiente": 2284.312,
+   "monotributo": 1490.71
+  },
+  {
+   "anio": 2017,
+   "mes": 1,
+   "privado": 6224.427,
+   "publico": 3114.388,
+   "independiente": 2298.707,
+   "monotributo": 1507.949
+  },
+  {
+   "anio": 2017,
+   "mes": 2,
+   "privado": 6226.59,
+   "publico": 3098.882,
+   "independiente": 2309.652,
+   "monotributo": 1522.655
+  },
+  {
+   "anio": 2017,
+   "mes": 3,
+   "privado": 6248.45,
+   "publico": 3091.019,
+   "independiente": 2307.506,
+   "monotributo": 1519.37
+  },
+  {
+   "anio": 2017,
+   "mes": 4,
+   "privado": 6190.308,
+   "publico": 3108.997,
+   "independiente": 2305.177,
+   "monotributo": 1520.005
+  },
+  {
+   "anio": 2017,
+   "mes": 5,
+   "privado": 6188.84,
+   "publico": 3134.373,
+   "independiente": 2318.793,
+   "monotributo": 1533.33
+  },
+  {
+   "anio": 2017,
+   "mes": 6,
+   "privado": 6193.17,
+   "publico": 3157.87,
+   "independiente": 2332.131,
+   "monotributo": 1540.106
+  },
+  {
+   "anio": 2017,
+   "mes": 7,
+   "privado": 6202.014,
+   "publico": 3149.145,
+   "independiente": 2349.962,
+   "monotributo": 1550.805
+  },
+  {
+   "anio": 2017,
+   "mes": 8,
+   "privado": 6212.041,
+   "publico": 3153.202,
+   "independiente": 2370.089,
+   "monotributo": 1570.571
+  },
+  {
+   "anio": 2017,
+   "mes": 9,
+   "privado": 6221.484,
+   "publico": 3165.682,
+   "independiente": 2393.4759999999997,
+   "monotributo": 1582.271
+  },
+  {
+   "anio": 2017,
+   "mes": 10,
+   "privado": 6255.264,
+   "publico": 3169.486,
+   "independiente": 2412.445,
+   "monotributo": 1599.334
+  },
+  {
+   "anio": 2017,
+   "mes": 11,
+   "privado": 6282.184,
+   "publico": 3179.026,
+   "independiente": 2415.869,
+   "monotributo": 1598.816
+  },
+  {
+   "anio": 2017,
+   "mes": 12,
+   "privado": 6296.864,
+   "publico": 3201.175,
+   "independiente": 2416.786,
+   "monotributo": 1593.897
+  },
+  {
+   "anio": 2018,
+   "mes": 1,
+   "privado": 6309.334,
+   "publico": 3168.449,
+   "independiente": 2419.907,
+   "monotributo": 1595.67
+  },
+  {
+   "anio": 2018,
+   "mes": 2,
+   "privado": 6308.065,
+   "publico": 3135.351,
+   "independiente": 2422.482,
+   "monotributo": 1594.605
+  },
+  {
+   "anio": 2018,
+   "mes": 3,
+   "privado": 6322.588,
+   "publico": 3128.163,
+   "independiente": 2417.0020000000004,
+   "monotributo": 1593.803
+  },
+  {
+   "anio": 2018,
+   "mes": 4,
+   "privado": 6279.701,
+   "publico": 3143.568,
+   "independiente": 2413.434,
+   "monotributo": 1596.03
+  },
+  {
+   "anio": 2018,
+   "mes": 5,
+   "privado": 6251.076,
+   "publico": 3154.119,
+   "independiente": 2414.9010000000003,
+   "monotributo": 1600.804
+  },
+  {
+   "anio": 2018,
+   "mes": 6,
+   "privado": 6216.704,
+   "publico": 3171.985,
+   "independiente": 2413.633,
+   "monotributo": 1606.964
+  },
+  {
+   "anio": 2018,
+   "mes": 7,
+   "privado": 6215.106,
+   "publico": 3159.062,
+   "independiente": 2351.799,
+   "monotributo": 1606.353
+  },
+  {
+   "anio": 2018,
+   "mes": 8,
+   "privado": 6212.924,
+   "publico": 3170.304,
+   "independiente": 2358.01,
+   "monotributo": 1609.538
+  },
+  {
+   "anio": 2018,
+   "mes": 9,
+   "privado": 6181.243,
+   "publico": 3164.946,
+   "independiente": 2364.779,
+   "monotributo": 1615.725
+  },
+  {
+   "anio": 2018,
+   "mes": 10,
+   "privado": 6194.592,
+   "publico": 3174.11,
+   "independiente": 2328.7709999999997,
+   "monotributo": 1577.672
+  },
+  {
+   "anio": 2018,
+   "mes": 11,
+   "privado": 6182.767,
+   "publico": 3176.555,
+   "independiente": 2328.308,
+   "monotributo": 1573.171
+  },
+  {
+   "anio": 2018,
+   "mes": 12,
+   "privado": 6167.38,
+   "publico": 3195.377,
+   "independiente": 2327.754,
+   "monotributo": 1566.903
+  },
+  {
+   "anio": 2019,
+   "mes": 1,
+   "privado": 6179.231,
+   "publico": 3155.838,
+   "independiente": 2337.94,
+   "monotributo": 1582.264
+  },
+  {
+   "anio": 2019,
+   "mes": 2,
+   "privado": 6187.63,
+   "publico": 3145.172,
+   "independiente": 2342.529,
+   "monotributo": 1596.128
+  },
+  {
+   "anio": 2019,
+   "mes": 3,
+   "privado": 6177.311,
+   "publico": 3136.216,
+   "independiente": 2331.5319999999997,
+   "monotributo": 1576.591
+  },
+  {
+   "anio": 2019,
+   "mes": 4,
+   "privado": 6126.454,
+   "publico": 3164.348,
+   "independiente": 2332.045,
+   "monotributo": 1578.335
+  },
+  {
+   "anio": 2019,
+   "mes": 5,
+   "privado": 6097.027,
+   "publico": 3180.134,
+   "independiente": 2334.7670000000003,
+   "monotributo": 1585.064
+  },
+  {
+   "anio": 2019,
+   "mes": 6,
+   "privado": 6070.263,
+   "publico": 3199.996,
+   "independiente": 2333.965,
+   "monotributo": 1582.443
+  },
+  {
+   "anio": 2019,
+   "mes": 7,
+   "privado": 6079.692,
+   "publico": 3189.073,
+   "independiente": 2343.343,
+   "monotributo": 1595.982
+  },
+  {
+   "anio": 2019,
+   "mes": 8,
+   "privado": 6071.154,
+   "publico": 3192.26,
+   "independiente": 2374.208,
+   "monotributo": 1605.902
+  },
+  {
+   "anio": 2019,
+   "mes": 9,
+   "privado": 6041.85,
+   "publico": 3208.574,
+   "independiente": 2384.485,
+   "monotributo": 1622.095
+  },
+  {
+   "anio": 2019,
+   "mes": 10,
+   "privado": 6039.439,
+   "publico": 3218.932,
+   "independiente": 2385.529,
+   "monotributo": 1629.358
+  },
+  {
+   "anio": 2019,
+   "mes": 11,
+   "privado": 6033.144,
+   "publico": 3222.095,
+   "independiente": 2392.1530000000002,
+   "monotributo": 1620.946
+  },
+  {
+   "anio": 2019,
+   "mes": 12,
+   "privado": 6020.703,
+   "publico": 3249.054,
+   "independiente": 2395.942,
+   "monotributo": 1625.314
+  },
+  {
+   "anio": 2020,
+   "mes": 1,
+   "privado": 6021.939,
+   "publico": 3195.502,
+   "independiente": 2401.172,
+   "monotributo": 1630.375
+  },
+  {
+   "anio": 2020,
+   "mes": 2,
+   "privado": 6028.392,
+   "publico": 3186.023,
+   "independiente": 2392.341,
+   "monotributo": 1627.921
+  },
+  {
+   "anio": 2020,
+   "mes": 3,
+   "privado": 5994.42,
+   "publico": 3186.373,
+   "independiente": 2357.766,
+   "monotributo": 1606.356
+  },
+  {
+   "anio": 2020,
+   "mes": 4,
+   "privado": 5836.865,
+   "publico": 3190.561,
+   "independiente": 2321.777,
+   "monotributo": 1586.071
+  },
+  {
+   "anio": 2020,
+   "mes": 5,
+   "privado": 5787.439,
+   "publico": 3195.153,
+   "independiente": 2281.885,
+   "monotributo": 1551.608
+  },
+  {
+   "anio": 2020,
+   "mes": 6,
+   "privado": 5776.556,
+   "publico": 3210.314,
+   "independiente": 2299.4539999999997,
+   "monotributo": 1569.694
+  },
+  {
+   "anio": 2020,
+   "mes": 7,
+   "privado": 5768.547,
+   "publico": 3199.241,
+   "independiente": 2341.0550000000003,
+   "monotributo": 1593.849
+  },
+  {
+   "anio": 2020,
+   "mes": 8,
+   "privado": 5770.021,
+   "publico": 3207.493,
+   "independiente": 2372.074,
+   "monotributo": 1625.234
+  },
+  {
+   "anio": 2020,
+   "mes": 9,
+   "privado": 5780.89,
+   "publico": 3211.527,
+   "independiente": 2392.702,
+   "monotributo": 1645.964
+  },
+  {
+   "anio": 2020,
+   "mes": 10,
+   "privado": 5795.055,
+   "publico": 3215.029,
+   "independiente": 2405.085,
+   "monotributo": 1665.129
+  },
+  {
+   "anio": 2020,
+   "mes": 11,
+   "privado": 5816.818,
+   "publico": 3237.801,
+   "independiente": 2388.248,
+   "monotributo": 1652.335
+  },
+  {
+   "anio": 2020,
+   "mes": 12,
+   "privado": 5826.014,
+   "publico": 3257.579,
+   "independiente": 2376.138,
+   "monotributo": 1645.718
+  },
+  {
+   "anio": 2021,
+   "mes": 1,
+   "privado": 5850.593,
+   "publico": 3211.243,
+   "independiente": 2385.8289999999997,
+   "monotributo": 1648.911
+  },
+  {
+   "anio": 2021,
+   "mes": 2,
+   "privado": 5872.011,
+   "publico": 3215.865,
+   "independiente": 2397.727,
+   "monotributo": 1655.519
+  },
+  {
+   "anio": 2021,
+   "mes": 3,
+   "privado": 5907.382,
+   "publico": 3229.345,
+   "independiente": 2404.388,
+   "monotributo": 1663.803
+  },
+  {
+   "anio": 2021,
+   "mes": 4,
+   "privado": 5895.112,
+   "publico": 3246.771,
+   "independiente": 2425.636,
+   "monotributo": 1686.952
+  },
+  {
+   "anio": 2021,
+   "mes": 5,
+   "privado": 5869.969,
+   "publico": 3270.698,
+   "independiente": 2437.632,
+   "monotributo": 1693.213
+  },
+  {
+   "anio": 2021,
+   "mes": 6,
+   "privado": 5869.182,
+   "publico": 3293.56,
+   "independiente": 2454.561,
+   "monotributo": 1708.858
+  },
+  {
+   "anio": 2021,
+   "mes": 7,
+   "privado": 5876.034,
+   "publico": 3287.465,
+   "independiente": 2477.4129999999996,
+   "monotributo": 1732.469
+  },
+  {
+   "anio": 2021,
+   "mes": 8,
+   "privado": 5895.277,
+   "publico": 3303.205,
+   "independiente": 2518.457,
+   "monotributo": 1736.687
+  },
+  {
+   "anio": 2021,
+   "mes": 9,
+   "privado": 5916.087,
+   "publico": 3314.079,
+   "independiente": 2557.759,
+   "monotributo": 1767.665
+  },
+  {
+   "anio": 2021,
+   "mes": 10,
+   "privado": 5940.33,
+   "publico": 3329.046,
+   "independiente": 2570.725,
+   "monotributo": 1785.084
+  },
+  {
+   "anio": 2021,
+   "mes": 11,
+   "privado": 5988.541,
+   "publico": 3345.096,
+   "independiente": 2580.414,
+   "monotributo": 1800.237
+  },
+  {
+   "anio": 2021,
+   "mes": 12,
+   "privado": 6027.687,
+   "publico": 3372.906,
+   "independiente": 2595.3869999999997,
+   "monotributo": 1769.927
+  },
+  {
+   "anio": 2022,
+   "mes": 1,
+   "privado": 6069.317,
+   "publico": 3320.327,
+   "independiente": 2603.739,
+   "monotributo": 1777.073
+  },
+  {
+   "anio": 2022,
+   "mes": 2,
+   "privado": 6095.135,
+   "publico": 3311.745,
+   "independiente": 2629.076,
+   "monotributo": 1799.685
+  },
+  {
+   "anio": 2022,
+   "mes": 3,
+   "privado": 6129.715,
+   "publico": 3317.378,
+   "independiente": 2642.6189999999997,
+   "monotributo": 1818.827
+  },
+  {
+   "anio": 2022,
+   "mes": 4,
+   "privado": 6110.171,
+   "publico": 3333.896,
+   "independiente": 2667.478,
+   "monotributo": 1844.415
+  },
+  {
+   "anio": 2022,
+   "mes": 5,
+   "privado": 6117.962,
+   "publico": 3353.545,
+   "independiente": 2695.882,
+   "monotributo": 1873.585
+  },
+  {
+   "anio": 2022,
+   "mes": 6,
+   "privado": 6134.032,
+   "publico": 3381.302,
+   "independiente": 2729.8100000000004,
+   "monotributo": 1824.604
+  },
+  {
+   "anio": 2022,
+   "mes": 7,
+   "privado": 6169.348,
+   "publico": 3375.799,
+   "independiente": 2766.107,
+   "monotributo": 1862.02
+  },
+  {
+   "anio": 2022,
+   "mes": 8,
+   "privado": 6186.755,
+   "publico": 3372.531,
+   "independiente": 2797.972,
+   "monotributo": 1899.632
+  },
+  {
+   "anio": 2022,
+   "mes": 9,
+   "privado": 6210.839,
+   "publico": 3381.981,
+   "independiente": 2833.383,
+   "monotributo": 1879.555
+  },
+  {
+   "anio": 2022,
+   "mes": 10,
+   "privado": 6236.623,
+   "publico": 3387.399,
+   "independiente": 2858.25,
+   "monotributo": 1908.434
+  },
+  {
+   "anio": 2022,
+   "mes": 11,
+   "privado": 6278.154,
+   "publico": 3405.218,
+   "independiente": 2888.8590000000004,
+   "monotributo": 1943.228
+  },
+  {
+   "anio": 2022,
+   "mes": 12,
+   "privado": 6296.204,
+   "publico": 3422.983,
+   "independiente": 2903.92,
+   "monotributo": 1895.843
+  },
+  {
+   "anio": 2023,
+   "mes": 1,
+   "privado": 6333.404,
+   "publico": 3382.838,
+   "independiente": 2919.428,
+   "monotributo": 1910.522
+  },
+  {
+   "anio": 2023,
+   "mes": 2,
+   "privado": 6348.193,
+   "publico": 3388.385,
+   "independiente": 2925.09,
+   "monotributo": 1920.933
+  },
+  {
+   "anio": 2023,
+   "mes": 3,
+   "privado": 6377.525,
+   "publico": 3392.44,
+   "independiente": 2919.142,
+   "monotributo": 1920.406
+  },
+  {
+   "anio": 2023,
+   "mes": 4,
+   "privado": 6339.738,
+   "publico": 3412.166,
+   "independiente": 2929.712,
+   "monotributo": 1926.381
+  },
+  {
+   "anio": 2023,
+   "mes": 5,
+   "privado": 6347.788,
+   "publico": 3437.853,
+   "independiente": 2967.933,
+   "monotributo": 1967.51
+  },
+  {
+   "anio": 2023,
+   "mes": 6,
+   "privado": 6353.117,
+   "publico": 3467.521,
+   "independiente": 2985.338,
+   "monotributo": 1987.601
+  },
+  {
+   "anio": 2023,
+   "mes": 7,
+   "privado": 6374.49,
+   "publico": 3458.262,
+   "independiente": 3004.5150000000003,
+   "monotributo": 1984.376
+  },
+  {
+   "anio": 2023,
+   "mes": 8,
+   "privado": 6387.707,
+   "publico": 3470.394,
+   "independiente": 3023.2380000000003,
+   "monotributo": 2017.037
+  },
+  {
+   "anio": 2023,
+   "mes": 9,
+   "privado": 6371.65,
+   "publico": 3473.853,
+   "independiente": 3046.3199999999997,
+   "monotributo": 2010.057
+  },
+  {
+   "anio": 2023,
+   "mes": 10,
+   "privado": 6374.399,
+   "publico": 3477.664,
+   "independiente": 3058.3419999999996,
+   "monotributo": 2042.447
+  },
+  {
+   "anio": 2023,
+   "mes": 11,
+   "privado": 6385.764,
+   "publico": 3484.305,
+   "independiente": 3058.255,
+   "monotributo": 2037.762
+  },
+  {
+   "anio": 2023,
+   "mes": 12,
+   "privado": 6379.12,
+   "publico": 3508.43,
+   "independiente": 3065.006,
+   "monotributo": 2044.814
+  },
+  {
+   "anio": 2024,
+   "mes": 1,
+   "privado": 6363.884,
+   "publico": 3426.424,
+   "independiente": 3098.0530000000003,
+   "monotributo": 2064.337
+  },
+  {
+   "anio": 2024,
+   "mes": 2,
+   "privado": 6337.933,
+   "publico": 3420.829,
+   "independiente": 3131.415,
+   "monotributo": 2079.465
+  },
+  {
+   "anio": 2024,
+   "mes": 3,
+   "privado": 6306.558,
+   "publico": 3415.527,
+   "independiente": 3117.701,
+   "monotributo": 2077.508
+  },
+  {
+   "anio": 2024,
+   "mes": 4,
+   "privado": 6257.457,
+   "publico": 3420.249,
+   "independiente": 3119.585,
+   "monotributo": 2077.369
+  },
+  {
+   "anio": 2024,
+   "mes": 5,
+   "privado": 6227.984,
+   "publico": 3424.867,
+   "independiente": 3132.753,
+   "monotributo": 2072.457
+  },
+  {
+   "anio": 2024,
+   "mes": 6,
+   "privado": 6199.484,
+   "publico": 3442.817,
+   "independiente": 3136.5119999999997,
+   "monotributo": 2069.413
+  },
+  {
+   "anio": 2024,
+   "mes": 7,
+   "privado": 6210.704,
+   "publico": 3422.64,
+   "independiente": 3144.532,
+   "monotributo": 2088.884
+  },
+  {
+   "anio": 2024,
+   "mes": 8,
+   "privado": 6215.334,
+   "publico": 3421.882,
+   "independiente": 3167.001,
+   "monotributo": 2111.035
+  },
+  {
+   "anio": 2024,
+   "mes": 9,
+   "privado": 6224.246,
+   "publico": 3426.985,
+   "independiente": 3167.108,
+   "monotributo": 2110.734
+  },
+  {
+   "anio": 2024,
+   "mes": 10,
+   "privado": 6249.844,
+   "publico": 3430.854,
+   "independiente": 3149.496,
+   "monotributo": 2097.846
+  },
+  {
+   "anio": 2024,
+   "mes": 11,
+   "privado": 6267.843,
+   "publico": 3434.221,
+   "independiente": 3137.6180000000004,
+   "monotributo": 2086.574
+  },
+  {
+   "anio": 2024,
+   "mes": 12,
+   "privado": 6285.719,
+   "publico": 3446.932,
+   "independiente": 2743.683,
+   "monotributo": 2084.244
+  },
+  {
+   "anio": 2025,
+   "mes": 1,
+   "privado": 6290.114,
+   "publico": 3402.741,
+   "independiente": 2754.8039999999996,
+   "monotributo": 2102.006
+  },
+  {
+   "anio": 2025,
+   "mes": 2,
+   "privado": 6298.957,
+   "publico": 3386.045,
+   "independiente": 2761.102,
+   "monotributo": 2119.664
+  },
+  {
+   "anio": 2025,
+   "mes": 3,
+   "privado": 6285.043,
+   "publico": 3383.296,
+   "independiente": 2758.6600000000003,
+   "monotributo": 2129.683
+  },
+  {
+   "anio": 2025,
+   "mes": 4,
+   "privado": 6258.727,
+   "publico": 3392.047,
+   "independiente": 2763.767,
+   "monotributo": 2138.43
+  },
+  {
+   "anio": 2025,
+   "mes": 5,
+   "privado": 6244.075,
+   "publico": 3396.905,
+   "independiente": 2779.219,
+   "monotributo": 2155.663
+  },
+  {
+   "anio": 2025,
+   "mes": 6,
+   "privado": 6216.843,
+   "publico": 3426.428,
+   "independiente": 2786.9610000000002,
+   "monotributo": 2166.291
+  },
+  {
+   "anio": 2025,
+   "mes": 7,
+   "privado": 6216.831,
+   "publico": 3407.607,
+   "independiente": 2797.998,
+   "monotributo": 2156.085
+  },
+  {
+   "anio": 2025,
+   "mes": 8,
+   "privado": 6204.933,
+   "publico": 3406.383,
+   "independiente": 2807.257,
+   "monotributo": 2165.824
+  },
+  {
+   "anio": 2025,
+   "mes": 9,
+   "privado": 6199.436,
+   "publico": 3415.305,
+   "independiente": 2818.476,
+   "monotributo": 2183.422
+  },
+  {
+   "anio": 2025,
+   "mes": 10,
+   "privado": 6197.821,
+   "publico": 3413.452,
+   "independiente": 2814.718,
+   "monotributo": 2183.461
+  },
+  {
+   "anio": 2025,
+   "mes": 11,
+   "privado": 6193.329,
+   "publico": 3412.642,
+   "independiente": 2826.363,
+   "monotributo": 2187.424
+  },
+  {
+   "anio": 2025,
+   "mes": 12,
+   "privado": 6197.52,
+   "publico": 3427.929,
+   "independiente": 2843.706,
+   "monotributo": 2192.947
+  },
+  {
+   "anio": 2026,
+   "mes": 1,
+   "privado": 6190.729,
+   "publico": 3374.454,
+   "independiente": 2856.7329999999997,
+   "monotributo": 2205.805
+  },
+  {
+   "anio": 2026,
+   "mes": 2,
+   "privado": 6190.595,
+   "publico": 3373.031,
+   "independiente": 2859.537,
+   "monotributo": 2210.676
+  },
+  {
+   "anio": 2026,
+   "mes": 3,
+   "privado": 6183.157,
+   "publico": 3371.169,
+   "independiente": 2843.0409999999997,
+   "monotributo": 2209.852
+  },
+  {
+   "anio": 2026,
+   "mes": 4,
+   "privado": 6130.79,
+   "publico": 3370.256,
+   "independiente": 2828.376,
+   "monotributo": 2204.148
+  },
+  {
+   "anio": 2026,
+   "mes": 5,
+   "privado": 6103.127,
+   "publico": 3380.032,
+   "independiente": 2825.535,
+   "monotributo": 2208.939
+  },
+  {
+   "anio": 2026,
+   "mes": 6,
+   "privado": 6089.811,
+   "publico": 3396.578,
+   "independiente": 2823.839,
+   "monotributo": 2214.15
+  },
+  {
+   "anio": 2026,
+   "mes": 7,
+   "privado": 6077.706,
+   "publico": 3385.271,
+   "independiente": 2818.71,
+   "monotributo": 2216.926
+  },
+  {
+   "anio": 2026,
+   "mes": 8,
+   "privado": 6069.737,
+   "publico": 3378.322,
+   "independiente": 2833.946,
+   "monotributo": 2234.527
+  },
+  {
+   "anio": 2026,
+   "mes": 9,
+   "privado": 6068.258,
+   "publico": 3387.447,
+   "independiente": 2839.945,
+   "monotributo": 2244.563
+  }
+ ],
+ "oede": {
+  "1996": 3543.9862500000004,
+  "1997": 3851.5955000000017,
+  "1998": 4136.3065,
+  "1999": 4128.219499999999,
+  "2000": 4018.8407500000003,
+  "2001": 3950.4797500000004,
+  "2002": 3544.195250000001,
+  "2003": 3749.3732499999974,
+  "2004": 4205.518999999999,
+  "2005": 4721.566750000001,
+  "2006": 5166.9175,
+  "2007": 5613.854750000001,
+  "2008": 5952.174500000002,
+  "2009": 5868.595250000003,
+  "2010": 6015.4205000000065,
+  "2011": 6302.222749999999,
+  "2012": 6387.670749999998,
+  "2013": 6444.418999999996,
+  "2014": 6456.2655,
+  "2015": 6601.473000000001,
+  "2016": 6569.848250000003,
+  "2017": 6635.186499999998,
+  "2018": 6654.426750000001,
+  "2019": 6507.442249999999,
+  "2020": 6216.489500000004,
+  "2021": 6314.075499999997,
+  "2022": 6647.97825,
+  "2023": 6845.031000000001,
+  "2024": 6717.371749999995,
+  "2025": 6697.144499999998
+ },
+ "puestos": {
+  "total": 22565.799419200936,
+  "blanco": 48.213177052872,
+  "negro": 24.819355334975423,
+  "cuenta": 26.967467612152586
+ },
+ "desempleo": 8.3,
+ "eph": [
+  {
+   "t": "2003-01-01",
+   "v": 20.4
+  },
+  {
+   "t": "2003-04-01",
+   "v": 17.8
+  },
+  {
+   "t": "2003-07-01",
+   "v": 16.14696649200896
+  },
+  {
+   "t": "2003-10-01",
+   "v": 14.44716694204933
+  },
+  {
+   "t": "2004-01-01",
+   "v": 14.276928695265859
+  },
+  {
+   "t": "2004-04-01",
+   "v": 14.65347815131445
+  },
+  {
+   "t": "2004-07-01",
+   "v": 13.131339344451609
+  },
+  {
+   "t": "2004-10-01",
+   "v": 12.0218792820011
+  },
+  {
+   "t": "2005-01-01",
+   "v": 12.91846311664872
+  },
+  {
+   "t": "2005-04-01",
+   "v": 11.964514734733001
+  },
+  {
+   "t": "2005-07-01",
+   "v": 11.121767199314279
+  },
+  {
+   "t": "2005-10-01",
+   "v": 10.035494804566989
+  },
+  {
+   "t": "2006-01-01",
+   "v": 11.30833634825018
+  },
+  {
+   "t": "2006-04-01",
+   "v": 10.324909838759408
+  },
+  {
+   "t": "2006-07-01",
+   "v": 10.09459815221814
+  },
+  {
+   "t": "2006-10-01",
+   "v": 8.62436738102024
+  },
+  {
+   "t": "2007-01-01",
+   "v": 9.68933553822826
+  },
+  {
+   "t": "2007-04-01",
+   "v": 8.287783693364439
+  },
+  {
+   "t": "2007-07-01",
+   "v": 8.1
+  },
+  {
+   "t": "2007-10-01",
+   "v": 7.5224668666614996
+  },
+  {
+   "t": "2008-01-01",
+   "v": 8.31057162943377
+  },
+  {
+   "t": "2008-04-01",
+   "v": 7.954059900313851
+  },
+  {
+   "t": "2008-07-01",
+   "v": 7.77491756762088
+  },
+  {
+   "t": "2008-10-01",
+   "v": 7.278622275069919
+  },
+  {
+   "t": "2009-01-01",
+   "v": 8.361046824143
+  },
+  {
+   "t": "2009-04-01",
+   "v": 8.73917902564734
+  },
+  {
+   "t": "2009-07-01",
+   "v": 9.08752735518406
+  },
+  {
+   "t": "2009-10-01",
+   "v": 8.37217812970275
+  },
+  {
+   "t": "2010-01-01",
+   "v": 8.3
+  },
+  {
+   "t": "2010-04-01",
+   "v": 7.9
+  },
+  {
+   "t": "2010-07-01",
+   "v": 7.5
+  },
+  {
+   "t": "2010-10-01",
+   "v": 7.3
+  },
+  {
+   "t": "2011-01-01",
+   "v": 7.3999999999999995
+  },
+  {
+   "t": "2011-04-01",
+   "v": 7.3
+  },
+  {
+   "t": "2011-07-01",
+   "v": 7.199999999999999
+  },
+  {
+   "t": "2011-10-01",
+   "v": 6.7
+  },
+  {
+   "t": "2012-01-01",
+   "v": 7.1
+  },
+  {
+   "t": "2012-04-01",
+   "v": 7.199999999999999
+  },
+  {
+   "t": "2012-07-01",
+   "v": 7.6
+  },
+  {
+   "t": "2012-10-01",
+   "v": 6.9
+  },
+  {
+   "t": "2013-01-01",
+   "v": 7.9
+  },
+  {
+   "t": "2013-04-01",
+   "v": 7.199999999999999
+  },
+  {
+   "t": "2013-07-01",
+   "v": 6.800000000000001
+  },
+  {
+   "t": "2013-10-01",
+   "v": 6.4
+  },
+  {
+   "t": "2014-01-01",
+   "v": 7.1
+  },
+  {
+   "t": "2014-04-01",
+   "v": 7.1
+  },
+  {
+   "t": "2014-07-01",
+   "v": 7.5
+  },
+  {
+   "t": "2014-10-01",
+   "v": 6.9
+  },
+  {
+   "t": "2015-01-01",
+   "v": 7.1
+  },
+  {
+   "t": "2015-04-01",
+   "v": 6.6000000000000005
+  },
+  {
+   "t": "2015-07-01",
+   "v": 5.8999999999999995
+  },
+  {
+   "t": "2016-04-01",
+   "v": 9.3
+  },
+  {
+   "t": "2016-07-01",
+   "v": 8.5
+  },
+  {
+   "t": "2016-10-01",
+   "v": 7.6
+  },
+  {
+   "t": "2017-01-01",
+   "v": 9.2
+  },
+  {
+   "t": "2017-04-01",
+   "v": 8.7
+  },
+  {
+   "t": "2017-07-01",
+   "v": 8.3
+  },
+  {
+   "t": "2017-10-01",
+   "v": 7.199999999999999
+  },
+  {
+   "t": "2018-01-01",
+   "v": 9.1
+  },
+  {
+   "t": "2018-04-01",
+   "v": 9.6
+  },
+  {
+   "t": "2018-07-01",
+   "v": 9
+  },
+  {
+   "t": "2018-10-01",
+   "v": 9.1
+  },
+  {
+   "t": "2019-01-01",
+   "v": 10.100000000000001
+  },
+  {
+   "t": "2019-04-01",
+   "v": 10.6
+  },
+  {
+   "t": "2019-07-01",
+   "v": 9.700000000000001
+  },
+  {
+   "t": "2019-10-01",
+   "v": 8.9
+  },
+  {
+   "t": "2020-01-01",
+   "v": 10.4
+  },
+  {
+   "t": "2020-04-01",
+   "v": 13.100000000000001
+  },
+  {
+   "t": "2020-07-01",
+   "v": 11.700000000000001
+  },
+  {
+   "t": "2020-10-01",
+   "v": 10.9579322139272
+  },
+  {
+   "t": "2021-01-01",
+   "v": 10.2
+  },
+  {
+   "t": "2021-04-01",
+   "v": 9.60090333606911
+  },
+  {
+   "t": "2021-07-01",
+   "v": 8.19999999999999
+  },
+  {
+   "t": "2021-10-01",
+   "v": 7.000000000000001
+  },
+  {
+   "t": "2022-01-01",
+   "v": 7.000000000000001
+  },
+  {
+   "t": "2022-04-01",
+   "v": 6.9
+  },
+  {
+   "t": "2022-07-01",
+   "v": 7.1
+  },
+  {
+   "t": "2022-10-01",
+   "v": 6.281803915884609
+  },
+  {
+   "t": "2023-01-01",
+   "v": 6.87452753758732
+  },
+  {
+   "t": "2023-04-01",
+   "v": 6.2
+  },
+  {
+   "t": "2023-07-01",
+   "v": 5.72602987094246
+  },
+  {
+   "t": "2023-10-01",
+   "v": 5.7
+  },
+  {
+   "t": "2024-01-01",
+   "v": 7.7
+  },
+  {
+   "t": "2024-04-01",
+   "v": 7.56441257608806
+  },
+  {
+   "t": "2024-07-01",
+   "v": 6.9
+  },
+  {
+   "t": "2024-10-01",
+   "v": 6.4
+  },
+  {
+   "t": "2025-01-01",
+   "v": 7.9
+  },
+  {
+   "t": "2025-04-01",
+   "v": 7.57623890941418
+  },
+  {
+   "t": "2025-07-01",
+   "v": 6.6000000000000005
+  },
+  {
+   "t": "2025-10-01",
+   "v": 7.5
+  },
+  {
+   "t": "2026-01-01",
+   "v": 7.8
+  },
+  {
+   "t": "2026-04-01",
+   "v": 7.9
+  }
+ ]
+}

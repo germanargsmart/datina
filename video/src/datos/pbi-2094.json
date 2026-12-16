@@ -1,0 +1,44 @@
+{
+ "fuente": "Banco Mundial, PBI por habitante en dólares constantes de 2015",
+ "ini": 1975,
+ "fin": 2025,
+ "anio": 2094,
+ "lleva": 50,
+ "faltan": 69,
+ "arg": {
+  "inicial": 9936.4958,
+  "final": 13287.116,
+  "veces": 1.3372034032359776,
+  "duplico": null,
+  "anios": 119
+ },
+ "chl": {
+  "inicial": 3419.828,
+  "final": 14904.6436,
+  "veces": 4.358302113439623,
+  "duplico": 1995,
+  "anios": 20
+ },
+ "ury": {
+  "inicial": 7218.4736,
+  "final": 19374.5158,
+  "veces": 2.6840183775140494,
+  "duplico": 2010,
+  "anios": 35
+ },
+ "col": {
+  "inicial": 2843.731,
+  "final": 6975.567,
+  "veces": 2.45296302639033,
+  "duplico": 2013,
+  "anios": 38
+ },
+ "cifras": {
+  "arg75": "10.000",
+  "ury75": "7.200",
+  "chl75": "3.400",
+  "arg25": "13.000",
+  "ury25": "19.000",
+  "chl25": "15.000"
+ }
+}

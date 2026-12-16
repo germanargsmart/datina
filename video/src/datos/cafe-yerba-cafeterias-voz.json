@@ -1,0 +1,72 @@
+{
+ "titulo": "¿Consumimos más café por persona que hace veinte años?",
+ "conclusion": "Entonces: las tazas están de moda, pero el termo sigue mandando.",
+ "temaVariedad": [
+  "cafe"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Consumimos más café por persona que hace veinte años?",
+   "pausa": 450,
+   "ve": "Vasos de cartón que llenan la pantalla",
+   "enfasis": ""
+  },
+  {
+   "id": "cafeterias",
+   "texto": "Parece que abren una cafetería nueva en cada esquina.",
+   "pausa": 350,
+   "ve": "Cada vaso, en una esquina de un plano de calles",
+   "enfasis": ""
+  },
+  {
+   "id": "igual",
+   "texto": "Pero no creció: sigue en menos de un kilo al año por persona.",
+   "pausa": 550,
+   "ve": "El café de una persona en un año, hace veinte años y hoy, con 0,8 kilos",
+   "enfasis": "no creció"
+  },
+  {
+   "id": "poco",
+   "texto": "Y al lado del mate es poco.",
+   "pausa": 250,
+   "ve": "El kilo de café, solo",
+   "enfasis": ""
+  },
+  {
+   "id": "pila",
+   "texto": "Por cada kilo de café, siete de yerba.",
+   "pausa": 600,
+   "ve": "Un kilo de café contra siete de yerba, dichos en kilos y nunca en paquetes, y 5,8 kilos al año por persona",
+   "enfasis": "siete"
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: las tazas están de moda, pero el termo sigue mandando.",
+   "pausa": 600,
+   "ve": "Un termo de pie en el medio de los vasos",
+   "enfasis": ""
+  },
+  {
+   "id": "vos",
+   "texto": "¿Y vos, qué tomás primero a la mañana?",
+   "pausa": 500,
+   "ve": "Un mate y una taza, lado a lado",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 600,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol, DATINA y datina.com.ar en blanco, sin la frase escrita, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

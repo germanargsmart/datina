@@ -1,0 +1,25 @@
+{
+ "frases": [
+  {
+   "id": "todo",
+   "texto": "Desde 1996 hubo de todo:",
+   "pausa": 300,
+   "ve": "La serie larga empieza en 1996",
+   "enfasis": "todo"
+  },
+  {
+   "id": "cayo",
+   "texto": "creció, cayó con la crisis",
+   "pausa": 0,
+   "ve": "Sube hasta 1998 y cae hasta 2002",
+   "enfasis": "cayó"
+  },
+  {
+   "id": "crecia",
+   "texto": "y volvió a crecer hasta 2011.",
+   "pausa": 600,
+   "ve": "Sube hasta 2011",
+   "enfasis": "2011"
+  }
+ ]
+}

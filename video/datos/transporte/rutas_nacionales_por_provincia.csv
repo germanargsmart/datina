@@ -1,0 +1,187 @@
+ruta,provincia,km_medidos_en_la_capa
+40,Neuquén,755.7
+40,Jujuy,408.5
+40,Santa Cruz,1317.0
+40,Chubut,584.9
+40,Río Negro,144.3
+40,Mendoza,618.3
+40,San Juan,331.2
+40,La Rioja,289.8
+40,Catamarca,271.2
+40,Tucumán,38.2
+40,Salta,333.3
+3,Chubut,543.5
+3,Tierra del Fuego,392.1
+3,Buenos Aires,942.1
+3,Río Negro,342.8
+3,Santa Cruz,808.6
+9,Salta,274.9
+9,Buenos Aires,224.8
+9,Santa Fe,162.5
+9,Córdoba,495.5
+9,Santiago del Estero,309.9
+9,Tucumán,146.8
+9,Jujuy,326.0
+12,Corrientes,677.6
+12,Buenos Aires,31.9
+12,Entre Ríos,565.0
+12,Misiones,315.5
+34,Santiago del Estero,495.8
+34,Santa Fe,399.0
+34,Tucumán,10.0
+34,Salta,417.7
+34,Jujuy,137.4
+7,Mendoza,379.3
+7,Buenos Aires,359.8
+7,Santa Fe,59.0
+7,Córdoba,221.0
+7,San Luis,211.7
+14,Corrientes,437.8
+14,Entre Ríos,342.9
+14,Misiones,328.1
+188,La Pampa,158.1
+188,Buenos Aires,398.0
+188,San Luis,126.2
+188,Mendoza,336.8
+11,Santa Fe,621.1
+11,Chaco,172.0
+11,Formosa,190.0
+38,La Rioja,296.5
+38,Córdoba,210.3
+38,Catamarca,144.1
+38,Tucumán,145.7
+33,Buenos Aires,511.1
+33,Córdoba,2.6
+33,Santa Fe,275.1
+60,Catamarca,504.8
+60,Córdoba,155.8
+60,La Rioja,128.1
+95,Chaco,341.8
+95,Santa Fe,245.4
+95,Formosa,121.7
+16,Santiago del Estero,165.0
+16,Corrientes,1.3
+16,Chaco,336.2
+16,Salta,204.5
+35,La Pampa,382.5
+35,Buenos Aires,117.2
+35,Córdoba,204.3
+8,Santa Fe,119.1
+8,Buenos Aires,250.9
+8,Córdoba,291.2
+8,San Luis,33.1
+22,Río Negro,359.3
+22,Buenos Aires,74.1
+22,La Pampa,63.9
+22,Neuquén,187.2
+81,Formosa,501.0
+81,Salta,182.7
+143,Mendoza,325.0
+143,La Pampa,301.7
+226,Buenos Aires,620.6
+23,Río Negro,601.5
+5,Buenos Aires,458.7
+5,La Pampa,84.4
+25,Chubut,527.8
+281,Santa Cruz,512.2
+86,Formosa,482.5
+20,Córdoba,41.1
+20,San Juan,167.2
+20,San Luis,197.0
+146,San Luis,220.7
+146,Mendoza,176.4
+150,San Juan,298.1
+150,La Rioja,87.5
+76,La Rioja,372.0
+79,La Rioja,311.1
+79,San Luis,40.1
+79,Catamarca,14.9
+237,Neuquén,354.4
+237,Río Negro,4.7
+89,Santiago del Estero,211.6
+89,Chaco,136.3
+149,San Juan,285.6
+149,Mendoza,60.0
+19,Córdoba,210.1
+19,Santa Fe,127.4
+151,Río Negro,150.5
+151,La Pampa,165.4
+157,Tucumán,123.7
+157,Catamarca,95.6
+157,Santiago del Estero,87.4
+152,La Pampa,292.8
+205,Buenos Aires,290.1
+51,Salta,261.5
+51,Jujuy,27.7
+250,Río Negro,286.3
+158,Córdoba,285.9
+288,Santa Cruz,269.6
+127,Entre Ríos,228.6
+127,Corrientes,32.1
+98,Santa Fe,155.3
+98,Santiago del Estero,103.8
+52,Jujuy,233.3
+52,Salta,23.6
+18,Entre Ríos,225.7
+36,Córdoba,216.4
+123,Corrientes,213.0
+26,Chubut,209.5
+178,Santa Fe,158.9
+178,Buenos Aires,46.8
+141,San Juan,122.6
+141,La Rioja,81.3
+251,Río Negro,203.7
+118,Corrientes,195.8
+68,Salta,177.3
+64,Santiago del Estero,106.4
+64,Catamarca,56.0
+64,Tucumán,2.2
+153,Mendoza,52.1
+153,San Juan,87.0
+228,Buenos Aires,138.9
+101,Misiones,136.6
+154,La Pampa,136.8
+144,Mendoza,131.2
+75,La Rioja,123.2
+147,San Luis,118.1
+232,Río Negro,40.0
+232,La Pampa,76.2
+74,La Rioja,112.7
+119,Corrientes,109.4
+260,Chubut,104.7
+77,La Rioja,97.6
+77,Córdoba,4.4
+130,Entre Ríos,81.8
+78,La Rioja,81.2
+142,Mendoza,75.8
+142,San Juan,1.5
+259,Chubut,75.0
+145,Mendoza,74.3
+50,Salta,72.0
+174,Entre Ríos,56.7
+174,Santa Fe,2.6
+242,Neuquén,58.7
+234,Neuquén,58.0
+120,Corrientes,57.4
+65,Tucumán,52.0
+1,Buenos Aires,47.7
+1,CABA,2.1
+148,Córdoba,41.2
+73,La Rioja,40.9
+131,Entre Ríos,40.8
+66,Jujuy,37.9
+105,Misiones,34.5
+136,Entre Ríos,33.8
+193,Buenos Aires,31.6
+231,Neuquén,31.3
+249,Buenos Aires,19.4
+168,Santa Fe,18.1
+229,Buenos Aires,14.9
+135,Entre Ríos,14.7
+117,Corrientes,12.3
+293,Santa Cruz,9.9
+252,Buenos Aires,9.6
+121,Corrientes,8.3
+122,Corrientes,5.9
+173,Santa Fe,5.6
+175,Santa Fe,3.0

@@ -110,11 +110,13 @@ export const FirmaDatina: React.FC<{ color?: string; zonaSegura?: boolean }> = (
 // guiña un ojo y debajo sale el logo. Se pone ENCIMA de la última escena, que sigue debajo. Dura 150 cuadros a 30.
 export const DURACION_CIERRE_SOL = 150;
 // `velocidad` lo acelera sin cambiar las poses por segundo: a 1,5 dura 100 cuadros (el video de natalidad de 40 s).
-export const CierreSol: React.FC<{ fondo?: string; colorLogo?: string; colorTexto?: string; velocidad?: number }> = ({
+// `sinDireccion`: sin el "datina.com.ar" chico debajo del logo, para el cierre que lo escribe grande (CierreSitio)
+export const CierreSol: React.FC<{ fondo?: string; colorLogo?: string; colorTexto?: string; velocidad?: number; sinDireccion?: boolean }> = ({
   fondo = DATINA.celeste,
   colorLogo = "#ffffff",
   colorTexto = "rgba(255,255,255,0.92)",
   velocidad = 1,
+  sinDireccion = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width: W, height: H } = useVideoConfig();
@@ -183,7 +185,7 @@ export const CierreSol: React.FC<{ fondo?: string; colorLogo?: string; colorText
         }}
       >
         <LogoDatina alto={0.15 * L} color={colorLogo} />
-        <span style={{ fontFamily: robotoMono, fontSize: 0.04 * L, color: colorTexto, letterSpacing: "0.02em" }}>datina.com.ar</span>
+        {sinDireccion ? null : <span style={{ fontFamily: robotoMono, fontSize: 0.04 * L, color: colorTexto, letterSpacing: "0.02em" }}>datina.com.ar</span>}
       </div>
     </AbsoluteFill>
   );

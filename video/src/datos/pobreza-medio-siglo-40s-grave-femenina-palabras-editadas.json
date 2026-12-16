@@ -1,0 +1,596 @@
+{
+  "duracionMs": 49430,
+  "tramos": [
+    [
+      0,
+      49430
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Cuántas",
+      "inicioMs": 40,
+      "finMs": 357
+    },
+    {
+      "texto": "personas",
+      "inicioMs": 500,
+      "finMs": 786
+    },
+    {
+      "texto": "pobres",
+      "inicioMs": 857,
+      "finMs": 1143
+    },
+    {
+      "texto": "más",
+      "inicioMs": 1286,
+      "finMs": 1571
+    },
+    {
+      "texto": "hay",
+      "inicioMs": 1643,
+      "finMs": 1786
+    },
+    {
+      "texto": "en",
+      "inicioMs": 1821,
+      "finMs": 1857
+    },
+    {
+      "texto": "la",
+      "inicioMs": 1929,
+      "finMs": 2119
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 2310,
+      "finMs": 2500
+    },
+    {
+      "texto": "que",
+      "inicioMs": 2536,
+      "finMs": 2571
+    },
+    {
+      "texto": "hace",
+      "inicioMs": 2643,
+      "finMs": 2857
+    },
+    {
+      "texto": "medio",
+      "inicioMs": 2929,
+      "finMs": 3143
+    },
+    {
+      "texto": "siglo?",
+      "inicioMs": 3286,
+      "finMs": 3893
+    },
+    {
+      "texto": "En",
+      "inicioMs": 4143,
+      "finMs": 4286
+    },
+    {
+      "texto": "1974",
+      "inicioMs": 4357,
+      "finMs": 5714
+    },
+    {
+      "texto": "eran,",
+      "inicioMs": 5929,
+      "finMs": 6357
+    },
+    {
+      "texto": "como",
+      "inicioMs": 6464,
+      "finMs": 6571
+    },
+    {
+      "texto": "mucho,",
+      "inicioMs": 6643,
+      "finMs": 7286
+    },
+    {
+      "texto": "unos",
+      "inicioMs": 7393,
+      "finMs": 7500
+    },
+    {
+      "texto": "cinco",
+      "inicioMs": 7643,
+      "finMs": 7857
+    },
+    {
+      "texto": "millones,",
+      "inicioMs": 7929,
+      "finMs": 8643
+    },
+    {
+      "texto": "según",
+      "inicioMs": 8714,
+      "finMs": 8857
+    },
+    {
+      "texto": "nuestro",
+      "inicioMs": 8929,
+      "finMs": 9143
+    },
+    {
+      "texto": "cálculo.",
+      "inicioMs": 9214,
+      "finMs": 9714
+    },
+    {
+      "texto": "Hoy",
+      "inicioMs": 10143,
+      "finMs": 10357
+    },
+    {
+      "texto": "son",
+      "inicioMs": 10571,
+      "finMs": 10714
+    },
+    {
+      "texto": "unos",
+      "inicioMs": 10786,
+      "finMs": 11000
+    },
+    {
+      "texto": "quince",
+      "inicioMs": 11071,
+      "finMs": 11429
+    },
+    {
+      "texto": "millones.",
+      "inicioMs": 11500,
+      "finMs": 12250
+    },
+    {
+      "texto": "El",
+      "inicioMs": 12429,
+      "finMs": 12571
+    },
+    {
+      "texto": "triple,",
+      "inicioMs": 12714,
+      "finMs": 13429
+    },
+    {
+      "texto": "y",
+      "inicioMs": 13500,
+      "finMs": 13536
+    },
+    {
+      "texto": "la",
+      "inicioMs": 13571,
+      "finMs": 13643
+    },
+    {
+      "texto": "población",
+      "inicioMs": 13714,
+      "finMs": 14214
+    },
+    {
+      "texto": "no",
+      "inicioMs": 14357,
+      "finMs": 14429
+    },
+    {
+      "texto": "llegó",
+      "inicioMs": 14571,
+      "finMs": 14738
+    },
+    {
+      "texto": "a",
+      "inicioMs": 14762,
+      "finMs": 14786
+    },
+    {
+      "texto": "duplicarse.",
+      "inicioMs": 14821,
+      "finMs": 15500
+    },
+    {
+      "texto": "¿Y",
+      "inicioMs": 15940,
+      "finMs": 16000
+    },
+    {
+      "texto": "en",
+      "inicioMs": 16036,
+      "finMs": 16071
+    },
+    {
+      "texto": "América",
+      "inicioMs": 16143,
+      "finMs": 16429
+    },
+    {
+      "texto": "Latina?",
+      "inicioMs": 16500,
+      "finMs": 17179
+    },
+    {
+      "texto": "En",
+      "inicioMs": 17440,
+      "finMs": 17571
+    },
+    {
+      "texto": "1980",
+      "inicioMs": 17643,
+      "finMs": 18786
+    },
+    {
+      "texto": "eran",
+      "inicioMs": 19000,
+      "finMs": 19143
+    },
+    {
+      "texto": "pobres",
+      "inicioMs": 19286,
+      "finMs": 19571
+    },
+    {
+      "texto": "cuatro",
+      "inicioMs": 19714,
+      "finMs": 20000
+    },
+    {
+      "texto": "de",
+      "inicioMs": 20071,
+      "finMs": 20214
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 20250,
+      "finMs": 20429
+    },
+    {
+      "texto": "diez",
+      "inicioMs": 20500,
+      "finMs": 20714
+    },
+    {
+      "texto": "personas.",
+      "inicioMs": 20786,
+      "finMs": 21429
+    },
+    {
+      "texto": "En",
+      "inicioMs": 21720,
+      "finMs": 21786
+    },
+    {
+      "texto": "la",
+      "inicioMs": 21857,
+      "finMs": 22047
+    },
+    {
+      "texto": "Argentina,",
+      "inicioMs": 22238,
+      "finMs": 22714
+    },
+    {
+      "texto": "una",
+      "inicioMs": 22786,
+      "finMs": 22929
+    },
+    {
+      "texto": "de",
+      "inicioMs": 23000,
+      "finMs": 23071
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 23143,
+      "finMs": 23286
+    },
+    {
+      "texto": "diez.",
+      "inicioMs": 23357,
+      "finMs": 23786
+    },
+    {
+      "texto": "En",
+      "inicioMs": 24143,
+      "finMs": 24214
+    },
+    {
+      "texto": "2025,",
+      "inicioMs": 24286,
+      "finMs": 25429
+    },
+    {
+      "texto": "las",
+      "inicioMs": 25536,
+      "finMs": 25643
+    },
+    {
+      "texto": "dos",
+      "inicioMs": 25714,
+      "finMs": 25857
+    },
+    {
+      "texto": "llegaron",
+      "inicioMs": 25893,
+      "finMs": 26214
+    },
+    {
+      "texto": "al",
+      "inicioMs": 26286,
+      "finMs": 26429
+    },
+    {
+      "texto": "mismo",
+      "inicioMs": 26500,
+      "finMs": 26714
+    },
+    {
+      "texto": "lugar:",
+      "inicioMs": 26786,
+      "finMs": 27500
+    },
+    {
+      "texto": "una",
+      "inicioMs": 27571,
+      "finMs": 27714
+    },
+    {
+      "texto": "de",
+      "inicioMs": 27786,
+      "finMs": 27857
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 27929,
+      "finMs": 28071
+    },
+    {
+      "texto": "cuatro.",
+      "inicioMs": 28214,
+      "finMs": 28786
+    },
+    {
+      "texto": "La",
+      "inicioMs": 29000,
+      "finMs": 29071
+    },
+    {
+      "texto": "región,",
+      "inicioMs": 29143,
+      "finMs": 29714
+    },
+    {
+      "texto": "bajando.",
+      "inicioMs": 29857,
+      "finMs": 30429
+    },
+    {
+      "texto": "Nosotros,",
+      "inicioMs": 30714,
+      "finMs": 31357
+    },
+    {
+      "texto": "subiendo.",
+      "inicioMs": 31571,
+      "finMs": 32143
+    },
+    {
+      "texto": "Desde",
+      "inicioMs": 32571,
+      "finMs": 32786
+    },
+    {
+      "texto": "2011,",
+      "inicioMs": 32857,
+      "finMs": 33786
+    },
+    {
+      "texto": "ocho",
+      "inicioMs": 33857,
+      "finMs": 34000
+    },
+    {
+      "texto": "países",
+      "inicioMs": 34071,
+      "finMs": 34429
+    },
+    {
+      "texto": "de",
+      "inicioMs": 34464,
+      "finMs": 34500
+    },
+    {
+      "texto": "Sudamérica",
+      "inicioMs": 34571,
+      "finMs": 35143
+    },
+    {
+      "texto": "suman",
+      "inicioMs": 35286,
+      "finMs": 35571
+    },
+    {
+      "texto": "más",
+      "inicioMs": 35607,
+      "finMs": 35714
+    },
+    {
+      "texto": "de",
+      "inicioMs": 35750,
+      "finMs": 35786
+    },
+    {
+      "texto": "diez",
+      "inicioMs": 35929,
+      "finMs": 36143
+    },
+    {
+      "texto": "millones",
+      "inicioMs": 36214,
+      "finMs": 36571
+    },
+    {
+      "texto": "de",
+      "inicioMs": 36643,
+      "finMs": 36714
+    },
+    {
+      "texto": "personas",
+      "inicioMs": 36857,
+      "finMs": 37071
+    },
+    {
+      "texto": "pobres",
+      "inicioMs": 37214,
+      "finMs": 37500
+    },
+    {
+      "texto": "menos.",
+      "inicioMs": 37571,
+      "finMs": 38000
+    },
+    {
+      "texto": "La",
+      "inicioMs": 38300,
+      "finMs": 38357
+    },
+    {
+      "texto": "Argentina,",
+      "inicioMs": 38643,
+      "finMs": 39286
+    },
+    {
+      "texto": "más",
+      "inicioMs": 39321,
+      "finMs": 39429
+    },
+    {
+      "texto": "de",
+      "inicioMs": 39500,
+      "finMs": 39571
+    },
+    {
+      "texto": "dos",
+      "inicioMs": 39714,
+      "finMs": 39857
+    },
+    {
+      "texto": "millones",
+      "inicioMs": 39929,
+      "finMs": 40286
+    },
+    {
+      "texto": "más.",
+      "inicioMs": 40357,
+      "finMs": 40714
+    },
+    {
+      "texto": "¿Qué",
+      "inicioMs": 41071,
+      "finMs": 41143
+    },
+    {
+      "texto": "creés",
+      "inicioMs": 41214,
+      "finMs": 41500
+    },
+    {
+      "texto": "que",
+      "inicioMs": 41536,
+      "finMs": 41571
+    },
+    {
+      "texto": "hace",
+      "inicioMs": 41619,
+      "finMs": 41714
+    },
+    {
+      "texto": "falta",
+      "inicioMs": 41857,
+      "finMs": 42071
+    },
+    {
+      "texto": "para",
+      "inicioMs": 42143,
+      "finMs": 42286
+    },
+    {
+      "texto": "volver",
+      "inicioMs": 42321,
+      "finMs": 42571
+    },
+    {
+      "texto": "a",
+      "inicioMs": 42596,
+      "finMs": 42619
+    },
+    {
+      "texto": "bajarla?",
+      "inicioMs": 42643,
+      "finMs": 43393
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 43643,
+      "finMs": 43714
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 43786,
+      "finMs": 44464
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 44643,
+      "finMs": 45000
+    },
+    {
+      "texto": "y",
+      "inicioMs": 45071,
+      "finMs": 45143
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 45286,
+      "finMs": 45429
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 45643,
+      "finMs": 46000
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 46071,
+      "finMs": 46571
+    },
+    {
+      "texto": "en",
+      "inicioMs": 46643,
+      "finMs": 46714
+    },
+    {
+      "texto": "la",
+      "inicioMs": 46786,
+      "finMs": 46857
+    },
+    {
+      "texto": "página",
+      "inicioMs": 46976,
+      "finMs": 47214
+    },
+    {
+      "texto": "de",
+      "inicioMs": 47321,
+      "finMs": 47429
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 47500,
+      "finMs": 49430
+    }
+  ]
+}

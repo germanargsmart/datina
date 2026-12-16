@@ -1,0 +1,100 @@
+{
+ "titulo": "¿Cuánto de las rutas argentinas está pavimentado?",
+ "conclusion": "Fuera de la red nacional, lo habitual todavía es la tierra",
+ "temaVariedad": [
+  "nacio"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Cuánto de las rutas argentinas está pavimentado?",
+   "pausa": 500,
+   "ve": "Una ruta recta vista desde arriba. El asfalto se corta y sigue la tierra",
+   "enfasis": ""
+  },
+  {
+   "id": "respuesta",
+   "texto": "Poco más de un tercio: el 36%.",
+   "pausa": 700,
+   "ve": "La misma ruta como barra: el asfalto cubre un tramo y entra \"36%\"",
+   "enfasis": "36%."
+  },
+  {
+   "id": "suma",
+   "texto": "Es la suma de las nacionales y las provinciales.",
+   "pausa": 600,
+   "ve": "Dos carteles de chapa, uno por red. Abajo: \"238.989 km en 2023, sin los caminos rurales\"",
+   "enfasis": "suma"
+  },
+  {
+   "id": "nacionales",
+   "texto": "En las primeras, la gran mayoría: 91%.",
+   "pausa": 700,
+   "ve": "El cartel de la ruta 40 y una cinta de asfalto que se desenrolla casi hasta el borde: \"91%\"",
+   "enfasis": "91%."
+  },
+  {
+   "id": "otras",
+   "texto": "Pero las otras suman casi 5 veces esos kilómetros.",
+   "pausa": 700,
+   "ve": "La cinta nacional, corta, y al lado la provincial, que se sale del cuadro: \"40.198 km\" y \"198.791 km\"",
+   "enfasis": "5"
+  },
+  {
+   "id": "provinciales",
+   "texto": "Y ahí, la proporción es mucho menor: 24%.",
+   "pausa": 600,
+   "ve": "En la cinta larga, el asfalto se corta temprano: \"24%\"",
+   "enfasis": "24%."
+  },
+  {
+   "id": "tierra",
+   "texto": "Más de la mitad es de tierra.",
+   "pausa": 900,
+   "ve": "Un camino de tierra después de la lluvia, con la huella marcada: \"55% de tierra\"",
+   "enfasis": "tierra."
+  },
+  {
+   "id": "antes",
+   "texto": "Así estaban las nacionales en 1940.",
+   "pausa": 700,
+   "ve": "Una foto de archivo de un auto en el barro. \"68% de tierra, 11% de pavimento\"",
+   "enfasis": "1940."
+  },
+  {
+   "id": "salto",
+   "texto": "El gran cambio llegó en los 60: el pavimento se duplicó.",
+   "pausa": 900,
+   "ve": "Una aplanadora de época y el contador: de 9.699 km en 1960 a 20.778 en 1970",
+   "enfasis": "duplicó."
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: fuera de la red nacional, lo habitual todavía es la tierra.",
+   "pausa": 900,
+   "ve": "La ruta del comienzo: un auto pasa del asfalto a la tierra y levanta polvo",
+   "enfasis": "tierra."
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Cómo es la ruta que llega a tu ciudad?",
+   "pausa": 400,
+   "ve": "El auto se aleja y la pregunta queda sobre el polvo",
+   "enfasis": "ciudad?"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

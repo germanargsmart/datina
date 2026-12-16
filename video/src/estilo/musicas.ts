@@ -4,7 +4,9 @@
 //
 // Solo dominio público, CC0 o CC BY, y libres las dos cosas: la obra (en la Argentina, 70 años desde la muerte del
 // autor) y la grabación (70 años desde que se publicó, salvo licencia libre de quien la grabó). Nada con NC ni ND.
-// Una CC BY se nombra en el cierre del video (`credito`).
+// El autor decidió el 21 de diciembre de 2026 no nombrar la música en el video ni en la publicación: `credito` queda
+// como registro. Una CC BY pide que se la nombre, y el autor lo sabe: si la pieza va a llevar anuncios, preferir
+// dominio público o CC0.
 
 export type Musica = {
   archivo: string; // en public/sonidos/, ya recortada y pareja a −14 LUFS
@@ -14,12 +16,12 @@ export type Musica = {
   licencia: "Dominio público" | "CC0 1.0" | `CC BY ${string}`;
   origen: string; // la página de origen
   bajado: string; // AAAA-MM-DD
-  credito?: string; // lo que va en el cierre si la licencia pide nombrarla
+  credito?: string; // lo que pide la licencia. Es un registro: no se publica (REGLAS.md)
 };
 
 // Las dos primeras, aprobadas por el autor para probar el 11 de diciembre de 2026. Grabaciones acústicas de la guardia
 // vieja del tango: las únicas de música argentina que se encontraron con la obra y la grabación libres (motor-v2.md).
-// Ninguna licencia pide nombrarlas: el crédito va igual, como el del Himno.
+// Ninguna licencia pide nombrarlas.
 export const MUSICAS = {
   adiosBuenosAires: {
     archivo: "sonidos/musica-adios-buenos-aires.wav",
@@ -43,8 +45,8 @@ export const MUSICAS = {
   },
   // Elegida por el autor el 12 de diciembre de 2026, después de rechazar las dos anteriores ("no me gusta para nada"):
   // ninguna grabación moderna de música argentina tenía licencia que sirviera (las que hay son CC BY-SA). Grabación
-  // moderna y limpia, sin `--limpiar`. CC BY: el crédito es obligatorio. En Natalidad40 va en la descripción de la
-  // publicación, no en el video (decisión del autor del mismo día). Commons la declara CC BY 3.0 y la página de preguntas
+  // moderna y limpia, sin `--limpiar`. CC BY: la licencia pide el crédito. Desde el 21 de
+  // diciembre de 2026 no se publica (decisión del autor). Commons la declara CC BY 3.0 y la página de preguntas
   // de incompetech.com pide hoy este texto, con la 4.0.
   tangoDeManzana: {
     archivo: "sonidos/musica-tango-de-manzana.wav",
@@ -56,6 +58,57 @@ export const MUSICAS = {
     bajado: "2026-12-12",
     credito:
       "Tango de Manzana Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  },
+  // "Evil Plan": piano solo, rápido y oscuro (172 pulsos por minuto en la ficha de incompetech). El autor la eligió el 16
+  // de diciembre de 2026 para el video del PBI, entre tres, porque pidió una música "mucho más movida" y con congoja.
+  // Dura menos de un minuto: no alcanza para un video de más de 55 segundos
+  evilPlan: {
+    archivo: "sonidos/musica-evil-plan.wav",
+    obra: "Evil Plan",
+    compositor: "Kevin MacLeod (vive)",
+    interprete: "Kevin MacLeod, 2006",
+    licencia: "CC BY 3.0",
+    origen: "https://commons.wikimedia.org/wiki/File:Evil_Plan_(ISRC_USUAN1100234).mp3",
+    bajado: "2026-12-16",
+    credito:
+      "Evil Plan Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  },
+  // Para el reel de Messi: el autor pidió "algo más alegre" y el 21 de diciembre de 2026 la eligió entre tres
+  upbeatForever: {
+    archivo: "sonidos/musica-upbeat-forever.wav",
+    obra: "Upbeat Forever",
+    compositor: "Kevin MacLeod (vive)",
+    interprete: "Kevin MacLeod, 2015",
+    licencia: "CC BY 3.0",
+    origen: "https://commons.wikimedia.org/wiki/File:Upbeat_Forever_(ISRC_USUAN1500063).mp3",
+    bajado: "2026-12-21",
+    credito:
+      "Upbeat Forever Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  },
+  // Para el reel del empleo en blanco (26 de diciembre de 2026): el autor pidió una libre parecida a "Sirens", de Ludwig Göransson, que tiene derechos.
+  // Cuerdas sostenidas y flauta, y un coro que crece desde el segundo 40 del recorte. Dura 78 segundos
+  temptingSecrets: {
+    archivo: "sonidos/musica-tempting-secrets.wav",
+    obra: "Tempting Secrets",
+    compositor: "Kevin MacLeod (vive)",
+    interprete: "Kevin MacLeod, 2013",
+    licencia: "CC BY 4.0",
+    origen: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Tempting%20Secrets.mp3",
+    bajado: "2026-12-26",
+    credito:
+      "Tempting Secrets Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  },
+  // La otra opción para lo mismo: sintetizador, voces y percusión lenta. Dura 90 segundos
+  spellbound: {
+    archivo: "sonidos/musica-spellbound.wav",
+    obra: "Spellbound",
+    compositor: "Kevin MacLeod (vive)",
+    interprete: "Kevin MacLeod, 2015",
+    licencia: "CC BY 4.0",
+    origen: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Spellbound.mp3",
+    bajado: "2026-12-26",
+    credito:
+      "Spellbound Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
   },
 } satisfies Record<string, Musica>;
 

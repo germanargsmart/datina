@@ -2,520 +2,1780 @@
   "pregunta": "¿Dónde se gana más en un empleo privado registrado?",
   "mide": "Salario bruto promedio de los asalariados registrados del sector privado",
   "unidad": "pesos por mes",
-  "mes": "mayo de 2026",
-  "mesIso": "2026-05",
-  "ant": "mayo de 2025",
-  "varReal12m": -1.3,
+  "mes": "septiembre de 2026",
+  "mesIso": "2026-09",
+  "ant": "septiembre de 2025",
+  "varReal12m": -0.7,
   "nSuben": 5,
-  "realVsIni": -12,
-  "realIniMes": "mayo de 2017",
-  "realIniIso": "2017-05",
+  "realVsIni": -11.4,
+  "realIniMes": "septiembre de 2017",
+  "realIniIso": "2017-09",
   "realDesde": "enero de 2017",
   "serie": [
     {
       "periodo": "2017-01",
-      "valor": 2645127.7
+      "valor": 2851762.3
     },
     {
       "periodo": "2017-02",
-      "valor": 2495011
+      "valor": 2689918.6
     },
     {
       "periodo": "2017-03",
-      "valor": 2561027.3
+      "valor": 2761092
     },
     {
       "periodo": "2017-04",
-      "valor": 2456032.5
+      "valor": 2647895.1
     },
     {
       "periodo": "2017-05",
-      "valor": 2444285.1
+      "valor": 2635230.1
     },
     {
       "periodo": "2017-07",
-      "valor": 2538139.8
+      "valor": 2736416.6
     },
     {
       "periodo": "2017-08",
-      "valor": 2506119.6
+      "valor": 2701894.9
     },
     {
       "periodo": "2017-09",
-      "valor": 2479842
+      "valor": 2673564.6
     },
     {
       "periodo": "2017-10",
-      "valor": 2512697.2
+      "valor": 2708986.4
     },
     {
       "periodo": "2017-11",
-      "valor": 2501531.8
+      "valor": 2696948.7
     },
     {
       "periodo": "2018-01",
-      "valor": 2632017.9
+      "valor": 2837628.3
     },
     {
       "periodo": "2018-02",
-      "valor": 2474335.8
+      "valor": 2667628.2
     },
     {
       "periodo": "2018-03",
-      "valor": 2544152
+      "valor": 2742898.4
     },
     {
       "periodo": "2018-04",
-      "valor": 2473943
+      "valor": 2667204.7
     },
     {
       "periodo": "2018-05",
-      "valor": 2449163.2
+      "valor": 2640489.2
     },
     {
       "periodo": "2018-07",
-      "valor": 2378430.1
+      "valor": 2564230.5
     },
     {
       "periodo": "2018-08",
-      "valor": 2341870.9
+      "valor": 2524815.4
     },
     {
       "periodo": "2018-09",
-      "valor": 2250336
+      "valor": 2426129.8
     },
     {
       "periodo": "2018-10",
-      "valor": 2238662.7
+      "valor": 2413544.6
     },
     {
       "periodo": "2018-11",
-      "valor": 2276111.1
+      "valor": 2453918.5
     },
     {
       "periodo": "2019-01",
-      "valor": 2415297.7
+      "valor": 2603978.2
     },
     {
       "periodo": "2019-02",
-      "valor": 2263421.2
+      "valor": 2440237.2
     },
     {
       "periodo": "2019-03",
-      "valor": 2335444.9
+      "valor": 2517887.3
     },
     {
       "periodo": "2019-04",
-      "valor": 2241044.9
+      "valor": 2416112.9
     },
     {
       "periodo": "2019-05",
-      "valor": 2244734.4
+      "valor": 2420090.6
     },
     {
       "periodo": "2019-07",
-      "valor": 2270713.1
+      "valor": 2448098.7
     },
     {
       "periodo": "2019-08",
-      "valor": 2235657
+      "valor": 2410304.2
     },
     {
       "periodo": "2019-09",
-      "valor": 2172912.8
+      "valor": 2342658.4
     },
     {
       "periodo": "2019-10",
-      "valor": 2262671.1
+      "valor": 2439428.5
     },
     {
       "periodo": "2019-11",
-      "valor": 2179777.3
+      "valor": 2350059.2
     },
     {
       "periodo": "2020-01",
-      "valor": 2369880.7
+      "valor": 2555013.3
     },
     {
       "periodo": "2020-02",
-      "valor": 2350002.8
+      "valor": 2533582.4
     },
     {
       "periodo": "2020-03",
-      "valor": 2351348.2
+      "valor": 2535033
     },
     {
       "periodo": "2020-04",
-      "valor": 2165043.8
+      "valor": 2334174.7
     },
     {
       "periodo": "2020-05",
-      "valor": 2113620.4
+      "valor": 2278734.1
     },
     {
       "periodo": "2020-07",
-      "valor": 2152713.9
+      "valor": 2320881.6
     },
     {
       "periodo": "2020-08",
-      "valor": 2132100.5
+      "valor": 2298657.9
     },
     {
       "periodo": "2020-09",
-      "valor": 2148604.2
+      "valor": 2316450.8
     },
     {
       "periodo": "2020-10",
-      "valor": 2198107.8
+      "valor": 2369821.6
     },
     {
       "periodo": "2020-11",
-      "valor": 2168310.5
+      "valor": 2337696.6
     },
     {
       "periodo": "2021-01",
-      "valor": 2279598.9
+      "valor": 2457678.7
     },
     {
       "periodo": "2021-02",
-      "valor": 2227067.6
+      "valor": 2401043.7
     },
     {
       "periodo": "2021-03",
-      "valor": 2279891.5
+      "valor": 2457994.2
     },
     {
       "periodo": "2021-04",
-      "valor": 2204164.7
+      "valor": 2376351.7
     },
     {
       "periodo": "2021-05",
-      "valor": 2146946.7
+      "valor": 2314663.9
     },
     {
       "periodo": "2021-07",
-      "valor": 2201256
+      "valor": 2373215.8
     },
     {
       "periodo": "2021-08",
-      "valor": 2198332.8
+      "valor": 2370064.2
     },
     {
       "periodo": "2021-09",
-      "valor": 2194463
+      "valor": 2365892.1
     },
     {
       "periodo": "2021-10",
-      "valor": 2216232.9
+      "valor": 2389362.7
     },
     {
       "periodo": "2021-11",
-      "valor": 2240673.9
+      "valor": 2415713
     },
     {
       "periodo": "2022-01",
-      "valor": 2353985.2
+      "valor": 2537876
     },
     {
       "periodo": "2022-02",
-      "valor": 2260163.9
+      "valor": 2436725.5
     },
     {
       "periodo": "2022-03",
-      "valor": 2351075.6
+      "valor": 2534739.1
     },
     {
       "periodo": "2022-04",
-      "valor": 2238363.5
+      "valor": 2413222
     },
     {
       "periodo": "2022-05",
-      "valor": 2226788.6
+      "valor": 2400742.9
     },
     {
       "periodo": "2022-07",
-      "valor": 2140240.2
+      "valor": 2307433.4
     },
     {
       "periodo": "2022-08",
-      "valor": 2134964
+      "valor": 2301745.1
     },
     {
       "periodo": "2022-09",
-      "valor": 2153212.6
+      "valor": 2321419.2
     },
     {
       "periodo": "2022-10",
-      "valor": 2133839.8
+      "valor": 2300533.1
     },
     {
       "periodo": "2022-11",
-      "valor": 2184502.8
+      "valor": 2355153.8
     },
     {
       "periodo": "2023-01",
-      "valor": 2332194
+      "valor": 2514382.5
     },
     {
       "periodo": "2023-02",
-      "valor": 2257057.2
+      "valor": 2433376.1
     },
     {
       "periodo": "2023-03",
-      "valor": 2325745.9
+      "valor": 2507430.7
     },
     {
       "periodo": "2023-04",
-      "valor": 2232257.9
+      "valor": 2406639.5
     },
     {
       "periodo": "2023-05",
-      "valor": 2181432.9
+      "valor": 2351844
     },
     {
       "periodo": "2023-07",
-      "valor": 2247759.8
+      "valor": 2423352.4
     },
     {
       "periodo": "2023-08",
-      "valor": 2210239.3
+      "valor": 2382900.8
     },
     {
       "periodo": "2023-09",
-      "valor": 2173978.2
+      "valor": 2343807
     },
     {
       "periodo": "2023-10",
-      "valor": 2200078
+      "valor": 2371945.8
     },
     {
       "periodo": "2023-11",
-      "valor": 2150530.7
+      "valor": 2318527.9
     },
     {
       "periodo": "2024-01",
-      "valor": 2059763.3
+      "valor": 2220669.8
     },
     {
       "periodo": "2024-02",
-      "valor": 2065434.6
+      "valor": 2226784.1
     },
     {
       "periodo": "2024-03",
-      "valor": 2055273.7
+      "valor": 2215829.5
     },
     {
       "periodo": "2024-04",
-      "valor": 2102469.9
+      "valor": 2266712.5
     },
     {
       "periodo": "2024-05",
-      "valor": 2056793.7
+      "valor": 2217468.2
     },
     {
       "periodo": "2024-07",
-      "valor": 2142886
+      "valor": 2310286
     },
     {
       "periodo": "2024-08",
-      "valor": 2123508.4
+      "valor": 2289394.5
     },
     {
       "periodo": "2024-09",
-      "valor": 2126353.8
+      "valor": 2292462.3
     },
     {
       "periodo": "2024-10",
-      "valor": 2185353.7
+      "valor": 2356071.1
     },
     {
       "periodo": "2024-11",
-      "valor": 2186579
+      "valor": 2357392.2
     },
     {
       "periodo": "2025-01",
-      "valor": 2358123.6
+      "valor": 2542337.6
     },
     {
       "periodo": "2025-02",
-      "valor": 2300100.4
+      "valor": 2479781.7
     },
     {
       "periodo": "2025-03",
-      "valor": 2330191.6
+      "valor": 2512223.7
     },
     {
       "periodo": "2025-04",
-      "valor": 2274631.6
+      "valor": 2452323.4
     },
     {
       "periodo": "2025-05",
-      "valor": 2179644.9
+      "valor": 2349916.4
     },
     {
       "periodo": "2025-07",
-      "valor": 2244712.5
+      "valor": 2420067
     },
     {
       "periodo": "2025-08",
-      "valor": 2211213.5
+      "valor": 2383951.2
     },
     {
       "periodo": "2025-09",
-      "valor": 2212708.2
+      "valor": 2385562.6
     },
     {
       "periodo": "2025-10",
-      "valor": 2214252
+      "valor": 2387227
     },
     {
       "periodo": "2025-11",
-      "valor": 2176121.4
+      "valor": 2346117.7
     },
     {
       "periodo": "2026-01",
-      "valor": 2337129.8
+      "valor": 2518001.1
     },
     {
       "periodo": "2026-02",
-      "valor": 2275817.5
+      "valor": 2454250.6
     },
     {
       "periodo": "2026-03",
-      "valor": 2276053.9
+      "valor": 2452425.4
     },
     {
       "periodo": "2026-04",
-      "valor": 2279190.6
+      "valor": 2455336.7
     },
     {
       "periodo": "2026-05",
-      "valor": 2151326.7
+      "valor": 2317462.3
+    },
+    {
+      "periodo": "2026-07",
+      "valor": 2337885.9
+    },
+    {
+      "periodo": "2026-08",
+      "valor": 2347741.8
+    },
+    {
+      "periodo": "2026-09",
+      "valor": 2368158.4
     }
   ],
+  "largo": {
+    "desde": "enero de 1996",
+    "iniIso": "1996-09",
+    "iniMes": "septiembre de 1996",
+    "vsIni": 18.8,
+    "maxIso": "2013-01",
+    "maxMes": "enero de 2013",
+    "vsMax": -19.9,
+    "minIso": "2002-09",
+    "minMes": "septiembre de 2002",
+    "vsMin": 48.8,
+    "ipc": "IPC-GBA del INDEC hasta 2006, IPC de San Luis de 2007 a julio de 2012, IPC de la Ciudad de Buenos Aires hasta 2016 e IPC nacional del INDEC desde 2017",
+    "nota": "Inflación: IPC del INDEC hasta 2006 y desde 2017. De 2007 a 2016, cuando el del INDEC estuvo intervenido, los IPC de San Luis y de la Ciudad de Buenos Aires",
+    "serie": [
+      {
+        "periodo": "1996-01",
+        "valor": 2137877.3
+      },
+      {
+        "periodo": "1996-02",
+        "valor": 2024873.4
+      },
+      {
+        "periodo": "1996-03",
+        "valor": 2015650
+      },
+      {
+        "periodo": "1996-04",
+        "valor": 1989123.4
+      },
+      {
+        "periodo": "1996-05",
+        "valor": 2010376.3
+      },
+      {
+        "periodo": "1996-07",
+        "valor": 1989672.5
+      },
+      {
+        "periodo": "1996-08",
+        "valor": 1994222.7
+      },
+      {
+        "periodo": "1996-09",
+        "valor": 1993982.4
+      },
+      {
+        "periodo": "1996-10",
+        "valor": 1992053.4
+      },
+      {
+        "periodo": "1996-11",
+        "valor": 1977747.4
+      },
+      {
+        "periodo": "1997-01",
+        "valor": 2099596.4
+      },
+      {
+        "periodo": "1997-02",
+        "valor": 1975028
+      },
+      {
+        "periodo": "1997-03",
+        "valor": 1980018.3
+      },
+      {
+        "periodo": "1997-04",
+        "valor": 1965465
+      },
+      {
+        "periodo": "1997-05",
+        "valor": 1981411.8
+      },
+      {
+        "periodo": "1997-07",
+        "valor": 1970378.9
+      },
+      {
+        "periodo": "1997-08",
+        "valor": 1950202.3
+      },
+      {
+        "periodo": "1997-09",
+        "valor": 1976840.8
+      },
+      {
+        "periodo": "1997-10",
+        "valor": 2015199.7
+      },
+      {
+        "periodo": "1997-11",
+        "valor": 1961968.4
+      },
+      {
+        "periodo": "1998-01",
+        "valor": 2097404.4
+      },
+      {
+        "periodo": "1998-02",
+        "valor": 1983072.8
+      },
+      {
+        "periodo": "1998-03",
+        "valor": 2002130.3
+      },
+      {
+        "periodo": "1998-04",
+        "valor": 1977869.1
+      },
+      {
+        "periodo": "1998-05",
+        "valor": 1960542.1
+      },
+      {
+        "periodo": "1998-07",
+        "valor": 1964102.3
+      },
+      {
+        "periodo": "1998-08",
+        "valor": 1955999.6
+      },
+      {
+        "periodo": "1998-09",
+        "valor": 1958506.7
+      },
+      {
+        "periodo": "1998-10",
+        "valor": 2002185
+      },
+      {
+        "periodo": "1998-11",
+        "valor": 1968560.6
+      },
+      {
+        "periodo": "1999-01",
+        "valor": 2094906.9
+      },
+      {
+        "periodo": "1999-02",
+        "valor": 2009462.6
+      },
+      {
+        "periodo": "1999-03",
+        "valor": 2037289.7
+      },
+      {
+        "periodo": "1999-04",
+        "valor": 2010209.4
+      },
+      {
+        "periodo": "1999-05",
+        "valor": 1994310.3
+      },
+      {
+        "periodo": "1999-07",
+        "valor": 1997217.8
+      },
+      {
+        "periodo": "1999-08",
+        "valor": 2004913.8
+      },
+      {
+        "periodo": "1999-09",
+        "valor": 2016162.3
+      },
+      {
+        "periodo": "1999-10",
+        "valor": 2029579.4
+      },
+      {
+        "periodo": "1999-11",
+        "valor": 2022123.5
+      },
+      {
+        "periodo": "2000-01",
+        "valor": 2159043.3
+      },
+      {
+        "periodo": "2000-02",
+        "valor": 2066359.7
+      },
+      {
+        "periodo": "2000-03",
+        "valor": 2092662.8
+      },
+      {
+        "periodo": "2000-04",
+        "valor": 2066600.4
+      },
+      {
+        "periodo": "2000-05",
+        "valor": 2037491.5
+      },
+      {
+        "periodo": "2000-07",
+        "valor": 2029615.4
+      },
+      {
+        "periodo": "2000-08",
+        "valor": 2041378.6
+      },
+      {
+        "periodo": "2000-09",
+        "valor": 2039727.8
+      },
+      {
+        "periodo": "2000-10",
+        "valor": 2048950.3
+      },
+      {
+        "periodo": "2000-11",
+        "valor": 2019193.3
+      },
+      {
+        "periodo": "2001-01",
+        "valor": 2194838.5
+      },
+      {
+        "periodo": "2001-02",
+        "valor": 2105460.5
+      },
+      {
+        "periodo": "2001-03",
+        "valor": 2123957.8
+      },
+      {
+        "periodo": "2001-04",
+        "valor": 2054725.4
+      },
+      {
+        "periodo": "2001-05",
+        "valor": 2044793.9
+      },
+      {
+        "periodo": "2001-07",
+        "valor": 2027790.3
+      },
+      {
+        "periodo": "2001-08",
+        "valor": 2050962.5
+      },
+      {
+        "periodo": "2001-09",
+        "valor": 2029952.3
+      },
+      {
+        "periodo": "2001-10",
+        "valor": 2061967
+      },
+      {
+        "periodo": "2001-11",
+        "valor": 2056606.3
+      },
+      {
+        "periodo": "2002-01",
+        "valor": 2140401.5
+      },
+      {
+        "periodo": "2002-02",
+        "valor": 2066513.2
+      },
+      {
+        "periodo": "2002-03",
+        "valor": 1957035.3
+      },
+      {
+        "periodo": "2002-04",
+        "valor": 1767952
+      },
+      {
+        "periodo": "2002-05",
+        "valor": 1706535.7
+      },
+      {
+        "periodo": "2002-07",
+        "valor": 1651220.5
+      },
+      {
+        "periodo": "2002-08",
+        "valor": 1610308.1
+      },
+      {
+        "periodo": "2002-09",
+        "valor": 1591233.4
+      },
+      {
+        "periodo": "2002-10",
+        "valor": 1648837.5
+      },
+      {
+        "periodo": "2002-11",
+        "valor": 1610629.3
+      },
+      {
+        "periodo": "2003-01",
+        "valor": 1755166
+      },
+      {
+        "periodo": "2003-02",
+        "valor": 1687045.2
+      },
+      {
+        "periodo": "2003-03",
+        "valor": 1702078.7
+      },
+      {
+        "periodo": "2003-04",
+        "valor": 1677538.8
+      },
+      {
+        "periodo": "2003-05",
+        "valor": 1684335.7
+      },
+      {
+        "periodo": "2003-07",
+        "valor": 1712908.7
+      },
+      {
+        "periodo": "2003-08",
+        "valor": 1717234.9
+      },
+      {
+        "periodo": "2003-09",
+        "valor": 1744193.5
+      },
+      {
+        "periodo": "2003-10",
+        "valor": 1791634.1
+      },
+      {
+        "periodo": "2003-11",
+        "valor": 1777296.6
+      },
+      {
+        "periodo": "2004-01",
+        "valor": 1998035.6
+      },
+      {
+        "periodo": "2004-02",
+        "valor": 1970182.9
+      },
+      {
+        "periodo": "2004-03",
+        "valor": 2011242.3
+      },
+      {
+        "periodo": "2004-04",
+        "valor": 1943259.7
+      },
+      {
+        "periodo": "2004-05",
+        "valor": 1887874.3
+      },
+      {
+        "periodo": "2004-07",
+        "valor": 1864185.6
+      },
+      {
+        "periodo": "2004-08",
+        "valor": 1860776.3
+      },
+      {
+        "periodo": "2004-09",
+        "valor": 1853666.8
+      },
+      {
+        "periodo": "2004-10",
+        "valor": 1872669.8
+      },
+      {
+        "periodo": "2004-11",
+        "valor": 1856927.8
+      },
+      {
+        "periodo": "2005-01",
+        "valor": 2077755
+      },
+      {
+        "periodo": "2005-02",
+        "valor": 1956606.1
+      },
+      {
+        "periodo": "2005-03",
+        "valor": 2014953
+      },
+      {
+        "periodo": "2005-04",
+        "valor": 1994440.1
+      },
+      {
+        "periodo": "2005-05",
+        "valor": 1965804.2
+      },
+      {
+        "periodo": "2005-07",
+        "valor": 1978456.7
+      },
+      {
+        "periodo": "2005-08",
+        "valor": 2016981.7
+      },
+      {
+        "periodo": "2005-09",
+        "valor": 2067421.5
+      },
+      {
+        "periodo": "2005-10",
+        "valor": 2060883.1
+      },
+      {
+        "periodo": "2005-11",
+        "valor": 2083401.2
+      },
+      {
+        "periodo": "2006-01",
+        "valor": 2245589.8
+      },
+      {
+        "periodo": "2006-02",
+        "valor": 2142965.6
+      },
+      {
+        "periodo": "2006-03",
+        "valor": 2205438
+      },
+      {
+        "periodo": "2006-04",
+        "valor": 2159758.2
+      },
+      {
+        "periodo": "2006-05",
+        "valor": 2183613
+      },
+      {
+        "periodo": "2006-07",
+        "valor": 2212869.6
+      },
+      {
+        "periodo": "2006-08",
+        "valor": 2248786.5
+      },
+      {
+        "periodo": "2006-09",
+        "valor": 2262023.4
+      },
+      {
+        "periodo": "2006-10",
+        "valor": 2250470.8
+      },
+      {
+        "periodo": "2006-11",
+        "valor": 2236832.7
+      },
+      {
+        "periodo": "2007-01",
+        "valor": 2439445.1
+      },
+      {
+        "periodo": "2007-02",
+        "valor": 2315070.9
+      },
+      {
+        "periodo": "2007-03",
+        "valor": 2408030.6
+      },
+      {
+        "periodo": "2007-04",
+        "valor": 2324470.6
+      },
+      {
+        "periodo": "2007-05",
+        "valor": 2308135.3
+      },
+      {
+        "periodo": "2007-07",
+        "valor": 2277057.1
+      },
+      {
+        "periodo": "2007-08",
+        "valor": 2260879.8
+      },
+      {
+        "periodo": "2007-09",
+        "valor": 2236443.9
+      },
+      {
+        "periodo": "2007-10",
+        "valor": 2264141.8
+      },
+      {
+        "periodo": "2007-11",
+        "valor": 2274059.4
+      },
+      {
+        "periodo": "2008-01",
+        "valor": 2480388.6
+      },
+      {
+        "periodo": "2008-02",
+        "valor": 2365182.6
+      },
+      {
+        "periodo": "2008-03",
+        "valor": 2341169.9
+      },
+      {
+        "periodo": "2008-04",
+        "valor": 2342436
+      },
+      {
+        "periodo": "2008-05",
+        "valor": 2369076.9
+      },
+      {
+        "periodo": "2008-07",
+        "valor": 2393210.7
+      },
+      {
+        "periodo": "2008-08",
+        "valor": 2399318.5
+      },
+      {
+        "periodo": "2008-09",
+        "valor": 2450751.8
+      },
+      {
+        "periodo": "2008-10",
+        "valor": 2476152.3
+      },
+      {
+        "periodo": "2008-11",
+        "valor": 2422002.4
+      },
+      {
+        "periodo": "2009-01",
+        "valor": 2622849.7
+      },
+      {
+        "periodo": "2009-02",
+        "valor": 2518756.9
+      },
+      {
+        "periodo": "2009-03",
+        "valor": 2530389.5
+      },
+      {
+        "periodo": "2009-04",
+        "valor": 2498831.9
+      },
+      {
+        "periodo": "2009-05",
+        "valor": 2478412.1
+      },
+      {
+        "periodo": "2009-07",
+        "valor": 2529304.2
+      },
+      {
+        "periodo": "2009-08",
+        "valor": 2512595.5
+      },
+      {
+        "periodo": "2009-09",
+        "valor": 2544327.5
+      },
+      {
+        "periodo": "2009-10",
+        "valor": 2521493.7
+      },
+      {
+        "periodo": "2009-11",
+        "valor": 2472543.9
+      },
+      {
+        "periodo": "2010-01",
+        "valor": 2614103.6
+      },
+      {
+        "periodo": "2010-02",
+        "valor": 2438523.8
+      },
+      {
+        "periodo": "2010-03",
+        "valor": 2518371.2
+      },
+      {
+        "periodo": "2010-04",
+        "valor": 2462134.5
+      },
+      {
+        "periodo": "2010-05",
+        "valor": 2443315.5
+      },
+      {
+        "periodo": "2010-07",
+        "valor": 2529581.8
+      },
+      {
+        "periodo": "2010-08",
+        "valor": 2554967.7
+      },
+      {
+        "periodo": "2010-09",
+        "valor": 2604788.1
+      },
+      {
+        "periodo": "2010-10",
+        "valor": 2548983.7
+      },
+      {
+        "periodo": "2010-11",
+        "valor": 2528528
+      },
+      {
+        "periodo": "2011-01",
+        "valor": 2764464.4
+      },
+      {
+        "periodo": "2011-02",
+        "valor": 2590447
+      },
+      {
+        "periodo": "2011-03",
+        "valor": 2749980.2
+      },
+      {
+        "periodo": "2011-04",
+        "valor": 2610672.4
+      },
+      {
+        "periodo": "2011-05",
+        "valor": 2692663.8
+      },
+      {
+        "periodo": "2011-07",
+        "valor": 2691764.2
+      },
+      {
+        "periodo": "2011-08",
+        "valor": 2677834.7
+      },
+      {
+        "periodo": "2011-09",
+        "valor": 2710749.7
+      },
+      {
+        "periodo": "2011-10",
+        "valor": 2709545.1
+      },
+      {
+        "periodo": "2011-11",
+        "valor": 2707302.4
+      },
+      {
+        "periodo": "2012-01",
+        "valor": 2931536.9
+      },
+      {
+        "periodo": "2012-02",
+        "valor": 2791631
+      },
+      {
+        "periodo": "2012-03",
+        "valor": 2848671.3
+      },
+      {
+        "periodo": "2012-04",
+        "valor": 2766357.7
+      },
+      {
+        "periodo": "2012-05",
+        "valor": 2799827.4
+      },
+      {
+        "periodo": "2012-07",
+        "valor": 2839381.2
+      },
+      {
+        "periodo": "2012-08",
+        "valor": 2774166.7
+      },
+      {
+        "periodo": "2012-09",
+        "valor": 2768924.5
+      },
+      {
+        "periodo": "2012-10",
+        "valor": 2795010
+      },
+      {
+        "periodo": "2012-11",
+        "valor": 2797166.3
+      },
+      {
+        "periodo": "2013-01",
+        "valor": 2955769.4
+      },
+      {
+        "periodo": "2013-02",
+        "valor": 2811730.6
+      },
+      {
+        "periodo": "2013-03",
+        "valor": 2923006.3
+      },
+      {
+        "periodo": "2013-04",
+        "valor": 2825552.3
+      },
+      {
+        "periodo": "2013-05",
+        "valor": 2894478.4
+      },
+      {
+        "periodo": "2013-07",
+        "valor": 2885834.2
+      },
+      {
+        "periodo": "2013-08",
+        "valor": 2802165.1
+      },
+      {
+        "periodo": "2013-09",
+        "valor": 2799094.4
+      },
+      {
+        "periodo": "2013-10",
+        "valor": 2796839.2
+      },
+      {
+        "periodo": "2013-11",
+        "valor": 2778824.7
+      },
+      {
+        "periodo": "2014-01",
+        "valor": 2866319
+      },
+      {
+        "periodo": "2014-02",
+        "valor": 2665556
+      },
+      {
+        "periodo": "2014-03",
+        "valor": 2754268.3
+      },
+      {
+        "periodo": "2014-04",
+        "valor": 2731653.1
+      },
+      {
+        "periodo": "2014-05",
+        "valor": 2683722.6
+      },
+      {
+        "periodo": "2014-07",
+        "valor": 2736876.9
+      },
+      {
+        "periodo": "2014-08",
+        "valor": 2653861.9
+      },
+      {
+        "periodo": "2014-09",
+        "valor": 2685248.6
+      },
+      {
+        "periodo": "2014-10",
+        "valor": 2715917.2
+      },
+      {
+        "periodo": "2014-11",
+        "valor": 2693499.3
+      },
+      {
+        "periodo": "2015-01",
+        "valor": 2876308.3
+      },
+      {
+        "periodo": "2015-02",
+        "valor": 2749563.8
+      },
+      {
+        "periodo": "2015-03",
+        "valor": 2841678.2
+      },
+      {
+        "periodo": "2015-04",
+        "valor": 2724951
+      },
+      {
+        "periodo": "2015-05",
+        "valor": 2739601
+      },
+      {
+        "periodo": "2015-07",
+        "valor": 2871279.8
+      },
+      {
+        "periodo": "2015-08",
+        "valor": 2790798.5
+      },
+      {
+        "periodo": "2015-09",
+        "valor": 2844823.1
+      },
+      {
+        "periodo": "2015-10",
+        "valor": 2807683.9
+      },
+      {
+        "periodo": "2015-11",
+        "valor": 2807102.5
+      },
+      {
+        "periodo": "2016-01",
+        "valor": 2858787.8
+      },
+      {
+        "periodo": "2016-02",
+        "valor": 2735484.6
+      },
+      {
+        "periodo": "2016-03",
+        "valor": 2773397.1
+      },
+      {
+        "periodo": "2016-04",
+        "valor": 2635981.5
+      },
+      {
+        "periodo": "2016-05",
+        "valor": 2556161.9
+      },
+      {
+        "periodo": "2016-07",
+        "valor": 2560275.9
+      },
+      {
+        "periodo": "2016-08",
+        "valor": 2601041.3
+      },
+      {
+        "periodo": "2016-09",
+        "valor": 2597695.6
+      },
+      {
+        "periodo": "2016-10",
+        "valor": 2611101.1
+      },
+      {
+        "periodo": "2016-11",
+        "valor": 2620017
+      },
+      {
+        "periodo": "2017-01",
+        "valor": 2851762.3
+      },
+      {
+        "periodo": "2017-02",
+        "valor": 2689918.6
+      },
+      {
+        "periodo": "2017-03",
+        "valor": 2761092
+      },
+      {
+        "periodo": "2017-04",
+        "valor": 2647895.1
+      },
+      {
+        "periodo": "2017-05",
+        "valor": 2635230.1
+      },
+      {
+        "periodo": "2017-07",
+        "valor": 2736416.6
+      },
+      {
+        "periodo": "2017-08",
+        "valor": 2701894.9
+      },
+      {
+        "periodo": "2017-09",
+        "valor": 2673564.6
+      },
+      {
+        "periodo": "2017-10",
+        "valor": 2708986.4
+      },
+      {
+        "periodo": "2017-11",
+        "valor": 2696948.7
+      },
+      {
+        "periodo": "2018-01",
+        "valor": 2837628.3
+      },
+      {
+        "periodo": "2018-02",
+        "valor": 2667628.2
+      },
+      {
+        "periodo": "2018-03",
+        "valor": 2742898.4
+      },
+      {
+        "periodo": "2018-04",
+        "valor": 2667204.7
+      },
+      {
+        "periodo": "2018-05",
+        "valor": 2640489.2
+      },
+      {
+        "periodo": "2018-07",
+        "valor": 2564230.5
+      },
+      {
+        "periodo": "2018-08",
+        "valor": 2524815.4
+      },
+      {
+        "periodo": "2018-09",
+        "valor": 2426129.8
+      },
+      {
+        "periodo": "2018-10",
+        "valor": 2413544.6
+      },
+      {
+        "periodo": "2018-11",
+        "valor": 2453918.5
+      },
+      {
+        "periodo": "2019-01",
+        "valor": 2603978.2
+      },
+      {
+        "periodo": "2019-02",
+        "valor": 2440237.2
+      },
+      {
+        "periodo": "2019-03",
+        "valor": 2517887.3
+      },
+      {
+        "periodo": "2019-04",
+        "valor": 2416112.9
+      },
+      {
+        "periodo": "2019-05",
+        "valor": 2420090.6
+      },
+      {
+        "periodo": "2019-07",
+        "valor": 2448098.7
+      },
+      {
+        "periodo": "2019-08",
+        "valor": 2410304.2
+      },
+      {
+        "periodo": "2019-09",
+        "valor": 2342658.4
+      },
+      {
+        "periodo": "2019-10",
+        "valor": 2439428.5
+      },
+      {
+        "periodo": "2019-11",
+        "valor": 2350059.2
+      },
+      {
+        "periodo": "2020-01",
+        "valor": 2555013.3
+      },
+      {
+        "periodo": "2020-02",
+        "valor": 2533582.4
+      },
+      {
+        "periodo": "2020-03",
+        "valor": 2535033
+      },
+      {
+        "periodo": "2020-04",
+        "valor": 2334174.7
+      },
+      {
+        "periodo": "2020-05",
+        "valor": 2278734.1
+      },
+      {
+        "periodo": "2020-07",
+        "valor": 2320881.6
+      },
+      {
+        "periodo": "2020-08",
+        "valor": 2298657.9
+      },
+      {
+        "periodo": "2020-09",
+        "valor": 2316450.8
+      },
+      {
+        "periodo": "2020-10",
+        "valor": 2369821.6
+      },
+      {
+        "periodo": "2020-11",
+        "valor": 2337696.6
+      },
+      {
+        "periodo": "2021-01",
+        "valor": 2457678.7
+      },
+      {
+        "periodo": "2021-02",
+        "valor": 2401043.7
+      },
+      {
+        "periodo": "2021-03",
+        "valor": 2457994.2
+      },
+      {
+        "periodo": "2021-04",
+        "valor": 2376351.7
+      },
+      {
+        "periodo": "2021-05",
+        "valor": 2314663.9
+      },
+      {
+        "periodo": "2021-07",
+        "valor": 2373215.8
+      },
+      {
+        "periodo": "2021-08",
+        "valor": 2370064.2
+      },
+      {
+        "periodo": "2021-09",
+        "valor": 2365892.1
+      },
+      {
+        "periodo": "2021-10",
+        "valor": 2389362.7
+      },
+      {
+        "periodo": "2021-11",
+        "valor": 2415713
+      },
+      {
+        "periodo": "2022-01",
+        "valor": 2537876
+      },
+      {
+        "periodo": "2022-02",
+        "valor": 2436725.5
+      },
+      {
+        "periodo": "2022-03",
+        "valor": 2534739.1
+      },
+      {
+        "periodo": "2022-04",
+        "valor": 2413222
+      },
+      {
+        "periodo": "2022-05",
+        "valor": 2400742.9
+      },
+      {
+        "periodo": "2022-07",
+        "valor": 2307433.4
+      },
+      {
+        "periodo": "2022-08",
+        "valor": 2301745.1
+      },
+      {
+        "periodo": "2022-09",
+        "valor": 2321419.2
+      },
+      {
+        "periodo": "2022-10",
+        "valor": 2300533.1
+      },
+      {
+        "periodo": "2022-11",
+        "valor": 2355153.8
+      },
+      {
+        "periodo": "2023-01",
+        "valor": 2514382.5
+      },
+      {
+        "periodo": "2023-02",
+        "valor": 2433376.1
+      },
+      {
+        "periodo": "2023-03",
+        "valor": 2507430.7
+      },
+      {
+        "periodo": "2023-04",
+        "valor": 2406639.5
+      },
+      {
+        "periodo": "2023-05",
+        "valor": 2351844
+      },
+      {
+        "periodo": "2023-07",
+        "valor": 2423352.4
+      },
+      {
+        "periodo": "2023-08",
+        "valor": 2382900.8
+      },
+      {
+        "periodo": "2023-09",
+        "valor": 2343807
+      },
+      {
+        "periodo": "2023-10",
+        "valor": 2371945.8
+      },
+      {
+        "periodo": "2023-11",
+        "valor": 2318527.9
+      },
+      {
+        "periodo": "2024-01",
+        "valor": 2220669.8
+      },
+      {
+        "periodo": "2024-02",
+        "valor": 2226784.1
+      },
+      {
+        "periodo": "2024-03",
+        "valor": 2215829.5
+      },
+      {
+        "periodo": "2024-04",
+        "valor": 2266712.5
+      },
+      {
+        "periodo": "2024-05",
+        "valor": 2217468.2
+      },
+      {
+        "periodo": "2024-07",
+        "valor": 2310286
+      },
+      {
+        "periodo": "2024-08",
+        "valor": 2289394.5
+      },
+      {
+        "periodo": "2024-09",
+        "valor": 2292462.3
+      },
+      {
+        "periodo": "2024-10",
+        "valor": 2356071.1
+      },
+      {
+        "periodo": "2024-11",
+        "valor": 2357392.2
+      },
+      {
+        "periodo": "2025-01",
+        "valor": 2542337.6
+      },
+      {
+        "periodo": "2025-02",
+        "valor": 2479781.7
+      },
+      {
+        "periodo": "2025-03",
+        "valor": 2512223.7
+      },
+      {
+        "periodo": "2025-04",
+        "valor": 2452323.4
+      },
+      {
+        "periodo": "2025-05",
+        "valor": 2349916.4
+      },
+      {
+        "periodo": "2025-07",
+        "valor": 2420067
+      },
+      {
+        "periodo": "2025-08",
+        "valor": 2383951.2
+      },
+      {
+        "periodo": "2025-09",
+        "valor": 2385562.6
+      },
+      {
+        "periodo": "2025-10",
+        "valor": 2387227
+      },
+      {
+        "periodo": "2025-11",
+        "valor": 2346117.7
+      },
+      {
+        "periodo": "2026-01",
+        "valor": 2518001.1
+      },
+      {
+        "periodo": "2026-02",
+        "valor": 2454250.6
+      },
+      {
+        "periodo": "2026-03",
+        "valor": 2452425.4
+      },
+      {
+        "periodo": "2026-04",
+        "valor": 2455336.7
+      },
+      {
+        "periodo": "2026-05",
+        "valor": 2317462.3
+      },
+      {
+        "periodo": "2026-07",
+        "valor": 2337885.9
+      },
+      {
+        "periodo": "2026-08",
+        "valor": 2347741.8
+      },
+      {
+        "periodo": "2026-09",
+        "valor": 2368158.4
+      }
+    ]
+  },
   "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA), e INDEC, índice de precios al consumidor",
   "fuenteCorta": "OEDE, Secretaría de Trabajo (SIPA)",
-  "pais": 2151326.68,
+  "pais": 2368158.44,
   "provincias": [
     {
       "codigo": "58",
       "nombre": "Neuquén",
-      "valor": 4094578.93
+      "valor": 4488821.8
     },
     {
       "codigo": "78",
       "nombre": "Santa Cruz",
-      "valor": 3759773.92
+      "valor": 4095452.88
     },
     {
       "codigo": "26",
       "nombre": "Chubut",
-      "valor": 3183553.12
+      "valor": 3542446.94
     },
     {
       "codigo": "94",
       "nombre": "Tierra del Fuego",
-      "valor": 2818765.54
+      "valor": 3058623.7
     },
     {
       "codigo": "02",
       "nombre": "CABA",
-      "valor": 2565443.84
+      "valor": 2830950.53
     },
     {
       "codigo": "62",
       "nombre": "Río Negro",
-      "valor": 2301875.16
+      "valor": 2542037.34
     },
     {
       "codigo": "06",
       "nombre": "Buenos Aires",
-      "valor": 2058708.0544
+      "valor": 2258942.7502
     },
     {
       "codigo": "82",
       "nombre": "Santa Fe",
-      "valor": 1953382.41
+      "valor": 2153178.24
     },
     {
       "codigo": "42",
       "nombre": "La Pampa",
-      "valor": 1908754.42
+      "valor": 2115864.39
     },
     {
       "codigo": "74",
       "nombre": "San Luis",
-      "valor": 1843204.56
+      "valor": 2055991.2
     },
     {
       "codigo": "70",
       "nombre": "San Juan",
-      "valor": 1838779.85
-    },
-    {
-      "codigo": "66",
-      "nombre": "Salta",
-      "valor": 1828079.74
-    },
-    {
-      "codigo": "14",
-      "nombre": "Córdoba",
-      "valor": 1809787.68
-    },
-    {
-      "codigo": "38",
-      "nombre": "Jujuy",
-      "valor": 1755030.59
+      "valor": 2027233.73
     },
     {
       "codigo": "10",
       "nombre": "Catamarca",
-      "valor": 1754353.46
+      "valor": 1990758.29
+    },
+    {
+      "codigo": "14",
+      "nombre": "Córdoba",
+      "valor": 1966948.03
+    },
+    {
+      "codigo": "66",
+      "nombre": "Salta",
+      "valor": 1964422.51
+    },
+    {
+      "codigo": "38",
+      "nombre": "Jujuy",
+      "valor": 1919218.23
     },
     {
       "codigo": "50",
       "nombre": "Mendoza",
-      "valor": 1728036.29
+      "valor": 1865016.89
     },
     {
       "codigo": "30",
       "nombre": "Entre Ríos",
-      "valor": 1676440.89
+      "valor": 1802202.66
     },
     {
       "codigo": "34",
       "nombre": "Formosa",
-      "valor": 1609224.08
-    },
-    {
-      "codigo": "22",
-      "nombre": "Chaco",
-      "valor": 1492626.45
-    },
-    {
-      "codigo": "18",
-      "nombre": "Corrientes",
-      "valor": 1482859.04
+      "valor": 1744385.57
     },
     {
       "codigo": "46",
       "nombre": "La Rioja",
-      "valor": 1449916.26
+      "valor": 1720811.67
     },
     {
-      "codigo": "54",
-      "nombre": "Misiones",
-      "valor": 1409004.8
+      "codigo": "22",
+      "nombre": "Chaco",
+      "valor": 1630529.04
+    },
+    {
+      "codigo": "18",
+      "nombre": "Corrientes",
+      "valor": 1618325.37
     },
     {
       "codigo": "90",
       "nombre": "Tucumán",
-      "valor": 1378982.31
+      "valor": 1559343.36
+    },
+    {
+      "codigo": "54",
+      "nombre": "Misiones",
+      "valor": 1530460.15
     },
     {
       "codigo": "86",
       "nombre": "Santiago del Estero",
-      "valor": 1377564.66
+      "valor": 1524600.48
     }
   ]
 }

@@ -1,0 +1,100 @@
+{
+ "titulo": "¿A dónde se puede viajar en tren en la Argentina?",
+ "conclusion": "Todavía se puede ir lejos, pero a pocos lugares",
+ "temaVariedad": [
+  "tren"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿A dónde se puede viajar en tren en la Argentina?",
+   "pausa": 600,
+   "ve": "El tablero de una estación: las letras giran y no terminan de formar un destino",
+   "enfasis": ""
+  },
+  {
+   "id": "salen",
+   "texto": "Desde Buenos Aires, a Mar del Plata, Rosario, Junín y Bragado.",
+   "pausa": 700,
+   "ve": "El tablero escribe cada nombre con la voz y, en el mapa, sale su línea. \"Con pasajeros en noviembre de 2026\"",
+   "enfasis": "Mar"
+  },
+  {
+   "id": "sur",
+   "texto": "En la Patagonia, de Viedma a Bariloche: unos 820 kilómetros, el más largo.",
+   "pausa": 700,
+   "ve": "Una ventanilla: pasa el mar, pasa la estepa y aparece la montaña",
+   "enfasis": "820"
+  },
+  {
+   "id": "chaco",
+   "texto": "Y en el Chaco funcionan dos recorridos.",
+   "pausa": 700,
+   "ve": "En el mapa se dibujan las dos líneas chaqueñas, con sus puntas: Sáenz Peña y Chorotis, Cacuí y Los Amores",
+   "enfasis": "dos."
+  },
+  {
+   "id": "norte",
+   "texto": "Hasta 2025 también se llegaba a Córdoba y Tucumán.",
+   "pausa": 800,
+   "ve": "Dos líneas largas salen de Retiro y se vuelven punteadas. \"Último mes con pasajeros: septiembre de 2025\"",
+   "enfasis": "Tucumán."
+  },
+  {
+   "id": "giro",
+   "texto": "Pero el tren más usado del interior cruza a otro país.",
+   "pausa": 700,
+   "ve": "Un puente visto desde arriba, con un tren que entra de un lado y no se ve a dónde sale",
+   "enfasis": "otro"
+  },
+  {
+   "id": "paraguay",
+   "texto": "Une Posadas con Encarnación, en Paraguay.",
+   "pausa": 900,
+   "ve": "El tren termina de cruzar el Paraná y aparecen los dos nombres, uno en cada orilla",
+   "enfasis": "Encarnación,"
+  },
+  {
+   "id": "doble",
+   "texto": "En 2025 llevó el doble de pasajeros que el de Mar del Plata.",
+   "pausa": 900,
+   "ve": "Dos pilas de boletos: \"Posadas-Encarnación, 1,1 millones\" y \"Mar del Plata, 0,5 millones\"",
+   "enfasis": "doble"
+  },
+  {
+   "id": "casi-todos",
+   "texto": "Igual, 99 de cada 100 viajes son en el Área Metropolitana de Buenos Aires.",
+   "pausa": 1000,
+   "ve": "Cien boletos sobre una mesa: 99 se juntan de un lado y queda uno para todo el resto. \"Viajes en tren, 2025\"",
+   "enfasis": "99"
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: todavía se puede ir lejos, pero a pocos lugares.",
+   "pausa": 1000,
+   "ve": "El mapa del país con todas las líneas que quedaron encendidas",
+   "enfasis": "pocos"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿A qué ciudad te gustaría llegar en tren?",
+   "pausa": 400,
+   "ve": "El tablero del comienzo, con un renglón en blanco que titila",
+   "enfasis": "ciudad"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

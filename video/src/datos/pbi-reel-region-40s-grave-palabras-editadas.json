@@ -1,0 +1,341 @@
+{
+  "duracionMs": 25085,
+  "tramos": [
+    [
+      0,
+      25085
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Hablemos",
+      "inicioMs": 20,
+      "finMs": 357
+    },
+    {
+      "texto": "de",
+      "inicioMs": 381,
+      "finMs": 404
+    },
+    {
+      "texto": "economía.",
+      "inicioMs": 429,
+      "finMs": 1214
+    },
+    {
+      "texto": "En",
+      "inicioMs": 1286,
+      "finMs": 1357
+    },
+    {
+      "texto": "medio",
+      "inicioMs": 1393,
+      "finMs": 1571
+    },
+    {
+      "texto": "siglo,",
+      "inicioMs": 1643,
+      "finMs": 2143
+    },
+    {
+      "texto": "el",
+      "inicioMs": 2214,
+      "finMs": 2286
+    },
+    {
+      "texto": "PBI",
+      "inicioMs": 2357,
+      "finMs": 2714
+    },
+    {
+      "texto": "por",
+      "inicioMs": 2786,
+      "finMs": 2857
+    },
+    {
+      "texto": "persona",
+      "inicioMs": 2929,
+      "finMs": 3214
+    },
+    {
+      "texto": "de",
+      "inicioMs": 3286,
+      "finMs": 3357
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 3453,
+      "finMs": 3643
+    },
+    {
+      "texto": "toda",
+      "inicioMs": 3714,
+      "finMs": 3857
+    },
+    {
+      "texto": "Sudamérica",
+      "inicioMs": 3929,
+      "finMs": 4500
+    },
+    {
+      "texto": "creció",
+      "inicioMs": 4571,
+      "finMs": 5000
+    },
+    {
+      "texto": "más",
+      "inicioMs": 5036,
+      "finMs": 5143
+    },
+    {
+      "texto": "que",
+      "inicioMs": 5179,
+      "finMs": 5214
+    },
+    {
+      "texto": "el",
+      "inicioMs": 5250,
+      "finMs": 5286
+    },
+    {
+      "texto": "de",
+      "inicioMs": 5357,
+      "finMs": 5393
+    },
+    {
+      "texto": "la",
+      "inicioMs": 5429,
+      "finMs": 5619
+    },
+    {
+      "texto": "Argentina.",
+      "inicioMs": 5810,
+      "finMs": 6286
+    },
+    {
+      "texto": "Paraguay",
+      "inicioMs": 6321,
+      "finMs": 6643
+    },
+    {
+      "texto": "sumó",
+      "inicioMs": 6714,
+      "finMs": 6929
+    },
+    {
+      "texto": "190%",
+      "inicioMs": 6964,
+      "finMs": 8000
+    },
+    {
+      "texto": "a",
+      "inicioMs": 8024,
+      "finMs": 8047
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 8071,
+      "finMs": 8143
+    },
+    {
+      "texto": "que",
+      "inicioMs": 8179,
+      "finMs": 8214
+    },
+    {
+      "texto": "produce",
+      "inicioMs": 8393,
+      "finMs": 8571
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 8643,
+      "finMs": 8786
+    },
+    {
+      "texto": "habitante.",
+      "inicioMs": 8929,
+      "finMs": 9571
+    },
+    {
+      "texto": "Colombia,",
+      "inicioMs": 9643,
+      "finMs": 10036
+    },
+    {
+      "texto": "Brasil,",
+      "inicioMs": 10071,
+      "finMs": 10571
+    },
+    {
+      "texto": "Chile",
+      "inicioMs": 10607,
+      "finMs": 10786
+    },
+    {
+      "texto": "y",
+      "inicioMs": 10857,
+      "finMs": 10893
+    },
+    {
+      "texto": "Uruguay,",
+      "inicioMs": 10929,
+      "finMs": 11429
+    },
+    {
+      "texto": "arriba",
+      "inicioMs": 11536,
+      "finMs": 11786
+    },
+    {
+      "texto": "de",
+      "inicioMs": 11857,
+      "finMs": 12000
+    },
+    {
+      "texto": "160%.",
+      "inicioMs": 12036,
+      "finMs": 13500
+    },
+    {
+      "texto": "La",
+      "inicioMs": 13524,
+      "finMs": 13547
+    },
+    {
+      "texto": "Argentina,",
+      "inicioMs": 13571,
+      "finMs": 14286
+    },
+    {
+      "texto": "50%.",
+      "inicioMs": 14357,
+      "finMs": 15571
+    },
+    {
+      "texto": "Debajo,",
+      "inicioMs": 15607,
+      "finMs": 16214
+    },
+    {
+      "texto": "solo",
+      "inicioMs": 16250,
+      "finMs": 16429
+    },
+    {
+      "texto": "Venezuela.",
+      "inicioMs": 16500,
+      "finMs": 17214
+    },
+    {
+      "texto": "Chile",
+      "inicioMs": 17250,
+      "finMs": 17429
+    },
+    {
+      "texto": "y",
+      "inicioMs": 17464,
+      "finMs": 17500
+    },
+    {
+      "texto": "Uruguay",
+      "inicioMs": 17536,
+      "finMs": 17857
+    },
+    {
+      "texto": "arrancaron",
+      "inicioMs": 17929,
+      "finMs": 18357
+    },
+    {
+      "texto": "atrás",
+      "inicioMs": 18464,
+      "finMs": 18643
+    },
+    {
+      "texto": "en",
+      "inicioMs": 18714,
+      "finMs": 18786
+    },
+    {
+      "texto": "1972.",
+      "inicioMs": 18821,
+      "finMs": 20214
+    },
+    {
+      "texto": "Hoy",
+      "inicioMs": 20250,
+      "finMs": 20357
+    },
+    {
+      "texto": "nos",
+      "inicioMs": 20429,
+      "finMs": 20500
+    },
+    {
+      "texto": "superan.",
+      "inicioMs": 20643,
+      "finMs": 21143
+    },
+    {
+      "texto": "¿Qué",
+      "inicioMs": 21180,
+      "finMs": 21214
+    },
+    {
+      "texto": "hicieron",
+      "inicioMs": 21286,
+      "finMs": 21571
+    },
+    {
+      "texto": "distinto?",
+      "inicioMs": 21643,
+      "finMs": 22214
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 22250,
+      "finMs": 22286
+    },
+    {
+      "texto": "leemos",
+      "inicioMs": 22357,
+      "finMs": 22643
+    },
+    {
+      "texto": "en",
+      "inicioMs": 22679,
+      "finMs": 22714
+    },
+    {
+      "texto": "los",
+      "inicioMs": 22750,
+      "finMs": 22786
+    },
+    {
+      "texto": "comentarios.",
+      "inicioMs": 22857,
+      "finMs": 23643
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 23679,
+      "finMs": 23750
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 23786,
+      "finMs": 24357
+    },
+    {
+      "texto": "en",
+      "inicioMs": 24393,
+      "finMs": 24429
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 24500,
+      "finMs": 25085
+    }
+  ]
+}

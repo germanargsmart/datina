@@ -1,0 +1,502 @@
+{
+  "duracionMs": 35785,
+  "tramos": [
+    [
+      0,
+      26875
+    ]
+  ],
+  "pausas": [
+    [
+      2400,
+      1120
+    ],
+    [
+      5280,
+      660
+    ],
+    [
+      8390,
+      740
+    ],
+    [
+      9520,
+      1120
+    ],
+    [
+      10830,
+      1200
+    ],
+    [
+      15335,
+      1250
+    ],
+    [
+      15885,
+      200
+    ],
+    [
+      19155,
+      1090
+    ],
+    [
+      22420,
+      1460
+    ],
+    [
+      24650,
+      10
+    ],
+    [
+      25395,
+      60
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Un",
+      "inicioMs": 20,
+      "finMs": 143
+    },
+    {
+      "texto": "voto",
+      "inicioMs": 179,
+      "finMs": 429
+    },
+    {
+      "texto": "vale",
+      "inicioMs": 643,
+      "finMs": 786
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 857,
+      "finMs": 929
+    },
+    {
+      "texto": "mismo",
+      "inicioMs": 1000,
+      "finMs": 1214
+    },
+    {
+      "texto": "en",
+      "inicioMs": 1286,
+      "finMs": 1357
+    },
+    {
+      "texto": "toda",
+      "inicioMs": 1429,
+      "finMs": 1571
+    },
+    {
+      "texto": "la",
+      "inicioMs": 1643,
+      "finMs": 1810
+    },
+    {
+      "texto": "Argentina?",
+      "inicioMs": 1976,
+      "finMs": 2214
+    },
+    {
+      "texto": "Fijate",
+      "inicioMs": 3700,
+      "finMs": 3906
+    },
+    {
+      "texto": "a",
+      "inicioMs": 3977,
+      "finMs": 4049
+    },
+    {
+      "texto": "cuántos",
+      "inicioMs": 4084,
+      "finMs": 4334
+    },
+    {
+      "texto": "habitantes",
+      "inicioMs": 4406,
+      "finMs": 4834
+    },
+    {
+      "texto": "representa",
+      "inicioMs": 5049,
+      "finMs": 5287
+    },
+    {
+      "texto": "un",
+      "inicioMs": 5310,
+      "finMs": 5334
+    },
+    {
+      "texto": "diputado",
+      "inicioMs": 5370,
+      "finMs": 5763
+    },
+    {
+      "texto": "nacional.",
+      "inicioMs": 5799,
+      "finMs": 6477
+    },
+    {
+      "texto": "El",
+      "inicioMs": 7180,
+      "finMs": 7209
+    },
+    {
+      "texto": "de",
+      "inicioMs": 7280,
+      "finMs": 7316
+    },
+    {
+      "texto": "la",
+      "inicioMs": 7351,
+      "finMs": 7387
+    },
+    {
+      "texto": "provincia",
+      "inicioMs": 7423,
+      "finMs": 7709
+    },
+    {
+      "texto": "de",
+      "inicioMs": 7744,
+      "finMs": 7780
+    },
+    {
+      "texto": "Buenos",
+      "inicioMs": 7804,
+      "finMs": 7994
+    },
+    {
+      "texto": "Aires,",
+      "inicioMs": 8066,
+      "finMs": 8494
+    },
+    {
+      "texto": "a",
+      "inicioMs": 8540,
+      "finMs": 8566
+    },
+    {
+      "texto": "249",
+      "inicioMs": 8637,
+      "finMs": 9709
+    },
+    {
+      "texto": "mil.",
+      "inicioMs": 9851,
+      "finMs": 10280
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 11044,
+      "finMs": 11067
+    },
+    {
+      "texto": "el",
+      "inicioMs": 11091,
+      "finMs": 11127
+    },
+    {
+      "texto": "de",
+      "inicioMs": 11163,
+      "finMs": 11199
+    },
+    {
+      "texto": "Tierra",
+      "inicioMs": 11234,
+      "finMs": 11449
+    },
+    {
+      "texto": "del",
+      "inicioMs": 11484,
+      "finMs": 11520
+    },
+    {
+      "texto": "Fuego:",
+      "inicioMs": 11591,
+      "finMs": 12091
+    },
+    {
+      "texto": "A",
+      "inicioMs": 13247,
+      "finMs": 13283
+    },
+    {
+      "texto": "37",
+      "inicioMs": 13426,
+      "finMs": 13997
+    },
+    {
+      "texto": "mil.",
+      "inicioMs": 14069,
+      "finMs": 14569
+    },
+    {
+      "texto": "Entonces,",
+      "inicioMs": 15876,
+      "finMs": 16411
+    },
+    {
+      "texto": "para",
+      "inicioMs": 16483,
+      "finMs": 16554
+    },
+    {
+      "texto": "elegir",
+      "inicioMs": 16626,
+      "finMs": 16804
+    },
+    {
+      "texto": "diputados,",
+      "inicioMs": 16840,
+      "finMs": 17554
+    },
+    {
+      "texto": "un",
+      "inicioMs": 17626,
+      "finMs": 17697
+    },
+    {
+      "texto": "voto",
+      "inicioMs": 17733,
+      "finMs": 17911
+    },
+    {
+      "texto": "fueguino",
+      "inicioMs": 17983,
+      "finMs": 18340
+    },
+    {
+      "texto": "pesa",
+      "inicioMs": 18483,
+      "finMs": 18697
+    },
+    {
+      "texto": "más",
+      "inicioMs": 18733,
+      "finMs": 18840
+    },
+    {
+      "texto": "que",
+      "inicioMs": 18947,
+      "finMs": 19054
+    },
+    {
+      "texto": "seis",
+      "inicioMs": 19126,
+      "finMs": 19269
+    },
+    {
+      "texto": "bonaerenses.",
+      "inicioMs": 19340,
+      "finMs": 20269
+    },
+    {
+      "texto": "¿Por",
+      "inicioMs": 21550,
+      "finMs": 21590
+    },
+    {
+      "texto": "qué?",
+      "inicioMs": 21661,
+      "finMs": 22090
+    },
+    {
+      "texto": "Por",
+      "inicioMs": 22326,
+      "finMs": 22361
+    },
+    {
+      "texto": "su",
+      "inicioMs": 22397,
+      "finMs": 22433
+    },
+    {
+      "texto": "población,",
+      "inicioMs": 22504,
+      "finMs": 23147
+    },
+    {
+      "texto": "a",
+      "inicioMs": 23183,
+      "finMs": 23219
+    },
+    {
+      "texto": "Tierra",
+      "inicioMs": 23254,
+      "finMs": 23433
+    },
+    {
+      "texto": "del",
+      "inicioMs": 23504,
+      "finMs": 23576
+    },
+    {
+      "texto": "Fuego",
+      "inicioMs": 23647,
+      "finMs": 23790
+    },
+    {
+      "texto": "le",
+      "inicioMs": 23826,
+      "finMs": 23861
+    },
+    {
+      "texto": "tocaría",
+      "inicioMs": 23933,
+      "finMs": 24290
+    },
+    {
+      "texto": "un",
+      "inicioMs": 24361,
+      "finMs": 24576
+    },
+    {
+      "texto": "solo",
+      "inicioMs": 24611,
+      "finMs": 24790
+    },
+    {
+      "texto": "diputado.",
+      "inicioMs": 24826,
+      "finMs": 25504
+    },
+    {
+      "texto": "Pero",
+      "inicioMs": 26642,
+      "finMs": 26737
+    },
+    {
+      "texto": "tiene",
+      "inicioMs": 26773,
+      "finMs": 26951
+    },
+    {
+      "texto": "5,",
+      "inicioMs": 27059,
+      "finMs": 27523
+    },
+    {
+      "texto": "el",
+      "inicioMs": 27559,
+      "finMs": 27594
+    },
+    {
+      "texto": "mínimo",
+      "inicioMs": 27737,
+      "finMs": 28023
+    },
+    {
+      "texto": "que",
+      "inicioMs": 28059,
+      "finMs": 28094
+    },
+    {
+      "texto": "la",
+      "inicioMs": 28166,
+      "finMs": 28201
+    },
+    {
+      "texto": "ley",
+      "inicioMs": 28237,
+      "finMs": 28380
+    },
+    {
+      "texto": "les",
+      "inicioMs": 28451,
+      "finMs": 28523
+    },
+    {
+      "texto": "da",
+      "inicioMs": 28594,
+      "finMs": 28666
+    },
+    {
+      "texto": "a",
+      "inicioMs": 28737,
+      "finMs": 28809
+    },
+    {
+      "texto": "todas",
+      "inicioMs": 28880,
+      "finMs": 28987
+    },
+    {
+      "texto": "las",
+      "inicioMs": 29023,
+      "finMs": 29094
+    },
+    {
+      "texto": "provincias.",
+      "inicioMs": 29166,
+      "finMs": 29880
+    },
+    {
+      "texto": "¿Vos",
+      "inicioMs": 31380,
+      "finMs": 31483
+    },
+    {
+      "texto": "dejarías",
+      "inicioMs": 31519,
+      "finMs": 31911
+    },
+    {
+      "texto": "esa",
+      "inicioMs": 31983,
+      "finMs": 32054
+    },
+    {
+      "texto": "regla",
+      "inicioMs": 32126,
+      "finMs": 32411
+    },
+    {
+      "texto": "o",
+      "inicioMs": 32554,
+      "finMs": 32626
+    },
+    {
+      "texto": "la",
+      "inicioMs": 32661,
+      "finMs": 32697
+    },
+    {
+      "texto": "cambiarías?",
+      "inicioMs": 32769,
+      "finMs": 33554
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 33610,
+      "finMs": 33636
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 33707,
+      "finMs": 34350
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 34434,
+      "finMs": 34481
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 34553,
+      "finMs": 35053
+    },
+    {
+      "texto": "en",
+      "inicioMs": 35124,
+      "finMs": 35196
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 35303,
+      "finMs": 35785
+    }
+  ]
+}

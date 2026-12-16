@@ -1,0 +1,81 @@
+{
+  "duracionMs": 4719,
+  "tramos": [
+    [
+      0,
+      4719
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Entonces:",
+      "inicioMs": 20,
+      "finMs": 857
+    },
+    {
+      "texto": "la",
+      "inicioMs": 893,
+      "finMs": 929
+    },
+    {
+      "texto": "riqueza",
+      "inicioMs": 1000,
+      "finMs": 1429
+    },
+    {
+      "texto": "sale",
+      "inicioMs": 1536,
+      "finMs": 1643
+    },
+    {
+      "texto": "del",
+      "inicioMs": 1714,
+      "finMs": 1786
+    },
+    {
+      "texto": "subsuelo,",
+      "inicioMs": 1857,
+      "finMs": 2643
+    },
+    {
+      "texto": "pero",
+      "inicioMs": 2714,
+      "finMs": 2857
+    },
+    {
+      "texto": "no",
+      "inicioMs": 3000,
+      "finMs": 3071
+    },
+    {
+      "texto": "llega",
+      "inicioMs": 3107,
+      "finMs": 3286
+    },
+    {
+      "texto": "igual",
+      "inicioMs": 3357,
+      "finMs": 3571
+    },
+    {
+      "texto": "a",
+      "inicioMs": 3607,
+      "finMs": 3643
+    },
+    {
+      "texto": "todos",
+      "inicioMs": 3750,
+      "finMs": 3857
+    },
+    {
+      "texto": "los",
+      "inicioMs": 3893,
+      "finMs": 3929
+    },
+    {
+      "texto": "bolsillos.",
+      "inicioMs": 4000,
+      "finMs": 4714
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+ "borrador": true,
+ "duracionMs": 30926,
+ "palabras": [
+  {
+   "texto": "¿Quién",
+   "inicioMs": 300,
+   "finMs": 576
+  },
+  {
+   "texto": "nos",
+   "inicioMs": 606,
+   "finMs": 760
+  },
+  {
+   "texto": "compra",
+   "inicioMs": 790,
+   "finMs": 1127
+  },
+  {
+   "texto": "y",
+   "inicioMs": 1157,
+   "finMs": 1188
+  },
+  {
+   "texto": "qué",
+   "inicioMs": 1218,
+   "finMs": 1372
+  },
+  {
+   "texto": "se",
+   "inicioMs": 1402,
+   "finMs": 1494
+  },
+  {
+   "texto": "lleva?",
+   "inicioMs": 1524,
+   "finMs": 1800
+  },
+  {
+   "texto": "En",
+   "inicioMs": 3330,
+   "finMs": 3422
+  },
+  {
+   "texto": "2025,",
+   "inicioMs": 3452,
+   "finMs": 4463
+  },
+  {
+   "texto": "China",
+   "inicioMs": 4493,
+   "finMs": 4769
+  },
+  {
+   "texto": "vino,",
+   "inicioMs": 4799,
+   "finMs": 5014
+  },
+  {
+   "texto": "sobre",
+   "inicioMs": 5044,
+   "finMs": 5320
+  },
+  {
+   "texto": "todo,",
+   "inicioMs": 5350,
+   "finMs": 5564
+  },
+  {
+   "texto": "por",
+   "inicioMs": 5594,
+   "finMs": 5748
+  },
+  {
+   "texto": "soja.",
+   "inicioMs": 5778,
+   "finMs": 5993
+  },
+  {
+   "texto": "Estados",
+   "inicioMs": 7573,
+   "finMs": 7971
+  },
+  {
+   "texto": "Unidos,",
+   "inicioMs": 8001,
+   "finMs": 8338
+  },
+  {
+   "texto": "por",
+   "inicioMs": 8368,
+   "finMs": 8522
+  },
+  {
+   "texto": "petróleo.",
+   "inicioMs": 8552,
+   "finMs": 9012
+  },
+  {
+   "texto": "Suiza,",
+   "inicioMs": 10492,
+   "finMs": 10768
+  },
+  {
+   "texto": "por",
+   "inicioMs": 10798,
+   "finMs": 10951
+  },
+  {
+   "texto": "oro",
+   "inicioMs": 10981,
+   "finMs": 11135
+  },
+  {
+   "texto": "y",
+   "inicioMs": 11165,
+   "finMs": 11196
+  },
+  {
+   "texto": "plata.",
+   "inicioMs": 11226,
+   "finMs": 11502
+  },
+  {
+   "texto": "Pero",
+   "inicioMs": 12832,
+   "finMs": 13047
+  },
+  {
+   "texto": "nadie",
+   "inicioMs": 13077,
+   "finMs": 13353
+  },
+  {
+   "texto": "nos",
+   "inicioMs": 13383,
+   "finMs": 13536
+  },
+  {
+   "texto": "compra",
+   "inicioMs": 13566,
+   "finMs": 13904
+  },
+  {
+   "texto": "tanto",
+   "inicioMs": 13934,
+   "finMs": 14210
+  },
+  {
+   "texto": "como",
+   "inicioMs": 14240,
+   "finMs": 14454
+  },
+  {
+   "texto": "Brasil.",
+   "inicioMs": 14484,
+   "finMs": 14822
+  },
+  {
+   "texto": "Y",
+   "inicioMs": 16352,
+   "finMs": 16383
+  },
+  {
+   "texto": "lo",
+   "inicioMs": 16413,
+   "finMs": 16505
+  },
+  {
+   "texto": "que",
+   "inicioMs": 16535,
+   "finMs": 16689
+  },
+  {
+   "texto": "más",
+   "inicioMs": 16719,
+   "finMs": 16872
+  },
+  {
+   "texto": "se",
+   "inicioMs": 16902,
+   "finMs": 16995
+  },
+  {
+   "texto": "lleva",
+   "inicioMs": 17025,
+   "finMs": 17301
+  },
+  {
+   "texto": "son:",
+   "inicioMs": 17331,
+   "finMs": 17484
+  },
+  {
+   "texto": "Autos,",
+   "inicioMs": 18814,
+   "finMs": 19090
+  },
+  {
+   "texto": "camionetas",
+   "inicioMs": 19120,
+   "finMs": 19702
+  },
+  {
+   "texto": "y",
+   "inicioMs": 19732,
+   "finMs": 19764
+  },
+  {
+   "texto": "autopartes.",
+   "inicioMs": 19794,
+   "finMs": 20376
+  },
+  {
+   "texto": "Entonces:",
+   "inicioMs": 21806,
+   "finMs": 22265
+  },
+  {
+   "texto": "el",
+   "inicioMs": 22295,
+   "finMs": 22388
+  },
+  {
+   "texto": "mayor",
+   "inicioMs": 22418,
+   "finMs": 22694
+  },
+  {
+   "texto": "cliente",
+   "inicioMs": 22724,
+   "finMs": 23122
+  },
+  {
+   "texto": "es",
+   "inicioMs": 23152,
+   "finMs": 23244
+  },
+  {
+   "texto": "un",
+   "inicioMs": 23274,
+   "finMs": 23367
+  },
+  {
+   "texto": "vecino,",
+   "inicioMs": 23397,
+   "finMs": 23734
+  },
+  {
+   "texto": "y",
+   "inicioMs": 23764,
+   "finMs": 23795
+  },
+  {
+   "texto": "busca,",
+   "inicioMs": 23825,
+   "finMs": 24101
+  },
+  {
+   "texto": "sobre",
+   "inicioMs": 24131,
+   "finMs": 24407
+  },
+  {
+   "texto": "todo,",
+   "inicioMs": 24437,
+   "finMs": 24652
+  },
+  {
+   "texto": "productos",
+   "inicioMs": 24682,
+   "finMs": 25203
+  },
+  {
+   "texto": "de",
+   "inicioMs": 25233,
+   "finMs": 25325
+  },
+  {
+   "texto": "fábrica.",
+   "inicioMs": 25355,
+   "finMs": 25754
+  },
+  {
+   "texto": "¿Vos",
+   "inicioMs": 27484,
+   "finMs": 27637
+  },
+  {
+   "texto": "qué",
+   "inicioMs": 27667,
+   "finMs": 27821
+  },
+  {
+   "texto": "pensabas",
+   "inicioMs": 27851,
+   "finMs": 28310
+  },
+  {
+   "texto": "que",
+   "inicioMs": 28340,
+   "finMs": 28494
+  },
+  {
+   "texto": "era?",
+   "inicioMs": 28524,
+   "finMs": 28678
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 28958,
+   "finMs": 29050
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 29080,
+   "finMs": 29417
+  },
+  {
+   "texto": "Más",
+   "inicioMs": 29697,
+   "finMs": 29851
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 29881,
+   "finMs": 30157
+  },
+  {
+   "texto": "en",
+   "inicioMs": 30187,
+   "finMs": 30279
+  },
+  {
+   "texto": "Datina.",
+   "inicioMs": 30309,
+   "finMs": 30646
+  }
+ ]
+}

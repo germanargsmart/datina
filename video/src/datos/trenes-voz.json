@@ -1,0 +1,114 @@
+{
+ "titulo": "¿Cuántas vías de tren siguen activas en la Argentina?",
+ "conclusion": "Tener vías cerca depende de la provincia donde vivas",
+ "temaVariedad": [
+  "tren"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Cuántas vías de tren siguen activas en la Argentina?",
+   "pausa": 500,
+   "ve": "Unas vías que se pierden en el pasto, a la altura de los rieles",
+   "enfasis": ""
+  },
+  {
+   "id": "respuesta",
+   "texto": "21 mil kilómetros: poco más de la mitad.",
+   "pausa": 750,
+   "ve": "Un tramo de vía visto desde arriba: los durmientes de la mitad se borran. \"54,2% de las vías del mapa\"",
+   "enfasis": "mitad."
+  },
+  {
+   "id": "resto",
+   "texto": "El resto figura abandonado o desmantelado en el mapa oficial.",
+   "pausa": 750,
+   "ve": "El mapa del país con todas las vías. Se apagan 12.652 km abandonados y 5.220 desmantelados. Abajo: \"Instituto Geográfico Nacional, sin fecha\"",
+   "enfasis": "abandonado"
+  },
+  {
+   "id": "inicio",
+   "texto": "En 1860, la red medía 39 kilómetros.",
+   "pausa": 600,
+   "ve": "Una locomotora a vapor de archivo, recortada, sobre un riel corto",
+   "enfasis": "39"
+  },
+  {
+   "id": "maximo",
+   "texto": "En 1952 llegó a su máximo: casi 44 mil.",
+   "pausa": 700,
+   "ve": "El riel crece hasta cruzar el cuadro y el contador sube a 43.968",
+   "enfasis": "máximo:"
+  },
+  {
+   "id": "achico",
+   "texto": "Después se achicó.",
+   "pausa": 600,
+   "ve": "El riel se acorta. La curva de los estudios históricos termina en 1998",
+   "enfasis": "achicó."
+  },
+  {
+   "id": "pasajeros",
+   "texto": "Y muchos pueblos dejaron de tener tren de pasajeros.",
+   "pausa": 500,
+   "ve": "Un andén vacío con su cartel de estación",
+   "enfasis": "pueblos"
+  },
+  {
+   "id": "localidades",
+   "texto": "En 1980 paraba en 719 localidades. En 1998, en 159.",
+   "pausa": 1000,
+   "ve": "Una pared de 719 boletos de cartón: se caen hasta que quedan 159",
+   "enfasis": "159."
+  },
+  {
+   "id": "giro",
+   "texto": "Pero no quedó igual en todo el mapa.",
+   "pausa": 500,
+   "ve": "Vuelve el mapa, solo con las vías activas",
+   "enfasis": "igual"
+  },
+  {
+   "id": "tres",
+   "texto": "Buenos Aires, Santa Fe y Córdoba concentran el 62% de las activas.",
+   "pausa": 700,
+   "ve": "Las tres provincias se encienden, con sus kilómetros: 6.723, 3.203, 3.072",
+   "enfasis": "62%"
+  },
+  {
+   "id": "formosa",
+   "texto": "En Formosa no hay ninguna.",
+   "pausa": 900,
+   "ve": "La cámara va a Formosa: 506 km punteados, todos desmantelados",
+   "enfasis": "ninguna."
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: tener vías cerca depende de la provincia donde vivas.",
+   "pausa": 800,
+   "ve": "El mapa entero, cada provincia con su kilometraje activo",
+   "enfasis": "provincia"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Todavía pasa el tren por tu ciudad?",
+   "pausa": 400,
+   "ve": "Una barrera baja y un tren cruza el cuadro",
+   "enfasis": "tren"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

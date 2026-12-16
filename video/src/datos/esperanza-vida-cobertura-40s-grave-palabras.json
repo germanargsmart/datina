@@ -1,0 +1,142 @@
+[
+  {
+    "text": "La",
+    "startMs": 0,
+    "endMs": 160,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "cobertura",
+    "startMs": 240,
+    "endMs": 640,
+    "timestampMs": 240,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 680,
+    "endMs": 720,
+    "timestampMs": 680,
+    "confidence": 1
+  },
+  {
+    "text": "salud.",
+    "startMs": 800,
+    "endMs": 1400,
+    "timestampMs": 800,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 1600,
+    "endMs": 1680,
+    "timestampMs": 1600,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 1720,
+    "endMs": 1760,
+    "timestampMs": 1720,
+    "confidence": 1
+  },
+  {
+    "text": "Ciudad",
+    "startMs": 1800,
+    "endMs": 2000,
+    "timestampMs": 1800,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 2040,
+    "endMs": 2080,
+    "timestampMs": 2040,
+    "confidence": 1
+  },
+  {
+    "text": "Buenos",
+    "startMs": 2120,
+    "endMs": 2320,
+    "timestampMs": 2120,
+    "confidence": 1
+  },
+  {
+    "text": "Aires,",
+    "startMs": 2400,
+    "endMs": 2880,
+    "timestampMs": 2400,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 2920,
+    "endMs": 2960,
+    "timestampMs": 2920,
+    "confidence": 1
+  },
+  {
+    "text": "tienen",
+    "startMs": 3040,
+    "endMs": 3360,
+    "timestampMs": 3040,
+    "confidence": 1
+  },
+  {
+    "text": "84",
+    "startMs": 3440,
+    "endMs": 4240,
+    "timestampMs": 3440,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 4320,
+    "endMs": 4480,
+    "timestampMs": 4320,
+    "confidence": 1
+  },
+  {
+    "text": "cada",
+    "startMs": 4533,
+    "endMs": 4640,
+    "timestampMs": 4533,
+    "confidence": 1
+  },
+  {
+    "text": "100",
+    "startMs": 4800,
+    "endMs": 4960,
+    "timestampMs": 4800,
+    "confidence": 1
+  },
+  {
+    "text": "personas.",
+    "startMs": 5040,
+    "endMs": 5920,
+    "timestampMs": 5040,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 5960,
+    "endMs": 6000,
+    "timestampMs": 5960,
+    "confidence": 1
+  },
+  {
+    "text": "Chaco,",
+    "startMs": 6080,
+    "endMs": 6640,
+    "timestampMs": 6080,
+    "confidence": 1
+  },
+  {
+    "text": "48.",
+    "startMs": 6720,
+    "endMs": 7760,
+    "timestampMs": 6720,
+    "confidence": 1
+  }
+]

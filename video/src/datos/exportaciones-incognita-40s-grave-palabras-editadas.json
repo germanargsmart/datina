@@ -1,0 +1,326 @@
+{
+  "duracionMs": 24444,
+  "tramos": [
+    [
+      0,
+      24444
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Qué",
+      "inicioMs": 60,
+      "finMs": 143
+    },
+    {
+      "texto": "vendemos",
+      "inicioMs": 179,
+      "finMs": 571
+    },
+    {
+      "texto": "los",
+      "inicioMs": 643,
+      "finMs": 714
+    },
+    {
+      "texto": "argentinos",
+      "inicioMs": 857,
+      "finMs": 1214
+    },
+    {
+      "texto": "al",
+      "inicioMs": 1250,
+      "finMs": 1286
+    },
+    {
+      "texto": "mundo?",
+      "inicioMs": 1357,
+      "finMs": 1714
+    },
+    {
+      "texto": "De",
+      "inicioMs": 2071,
+      "finMs": 2143
+    },
+    {
+      "texto": "todo",
+      "inicioMs": 2214,
+      "finMs": 2357
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 2393,
+      "finMs": 2429
+    },
+    {
+      "texto": "exportado",
+      "inicioMs": 2571,
+      "finMs": 2857
+    },
+    {
+      "texto": "en",
+      "inicioMs": 2893,
+      "finMs": 2929
+    },
+    {
+      "texto": "2025,",
+      "inicioMs": 2964,
+      "finMs": 3929
+    },
+    {
+      "texto": "medido",
+      "inicioMs": 4000,
+      "finMs": 4214
+    },
+    {
+      "texto": "en",
+      "inicioMs": 4286,
+      "finMs": 4357
+    },
+    {
+      "texto": "plata:",
+      "inicioMs": 4393,
+      "finMs": 5071
+    },
+    {
+      "texto": "La",
+      "inicioMs": 5107,
+      "finMs": 5143
+    },
+    {
+      "texto": "soja,",
+      "inicioMs": 5214,
+      "finMs": 5714
+    },
+    {
+      "texto": "25%,",
+      "inicioMs": 5750,
+      "finMs": 6929
+    },
+    {
+      "texto": "principalmente",
+      "inicioMs": 7107,
+      "finMs": 7500
+    },
+    {
+      "texto": "harina",
+      "inicioMs": 7571,
+      "finMs": 7786
+    },
+    {
+      "texto": "y",
+      "inicioMs": 7857,
+      "finMs": 7929
+    },
+    {
+      "texto": "aceite.",
+      "inicioMs": 8000,
+      "finMs": 8571
+    },
+    {
+      "texto": "El",
+      "inicioMs": 8607,
+      "finMs": 8643
+    },
+    {
+      "texto": "petróleo,",
+      "inicioMs": 8714,
+      "finMs": 9286
+    },
+    {
+      "texto": "el",
+      "inicioMs": 9321,
+      "finMs": 9357
+    },
+    {
+      "texto": "gas",
+      "inicioMs": 9429,
+      "finMs": 9643
+    },
+    {
+      "texto": "y",
+      "inicioMs": 9679,
+      "finMs": 9714
+    },
+    {
+      "texto": "sus",
+      "inicioMs": 9786,
+      "finMs": 9857
+    },
+    {
+      "texto": "derivados,",
+      "inicioMs": 9964,
+      "finMs": 10500
+    },
+    {
+      "texto": "14%.",
+      "inicioMs": 10540,
+      "finMs": 11714
+    },
+    {
+      "texto": "Autos,",
+      "inicioMs": 11786,
+      "finMs": 12179
+    },
+    {
+      "texto": "camionetas",
+      "inicioMs": 12214,
+      "finMs": 12643
+    },
+    {
+      "texto": "y",
+      "inicioMs": 12714,
+      "finMs": 12810
+    },
+    {
+      "texto": "autopartes,",
+      "inicioMs": 12904,
+      "finMs": 13500
+    },
+    {
+      "texto": "10%.",
+      "inicioMs": 13571,
+      "finMs": 14500
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 14524,
+      "finMs": 14547
+    },
+    {
+      "texto": "la",
+      "inicioMs": 14571,
+      "finMs": 14643
+    },
+    {
+      "texto": "famosa",
+      "inicioMs": 14714,
+      "finMs": 14929
+    },
+    {
+      "texto": "carne",
+      "inicioMs": 15000,
+      "finMs": 15214
+    },
+    {
+      "texto": "vacuna:",
+      "inicioMs": 15286,
+      "finMs": 15929
+    },
+    {
+      "texto": "5%.",
+      "inicioMs": 16000,
+      "finMs": 17000
+    },
+    {
+      "texto": "Entonces:",
+      "inicioMs": 17107,
+      "finMs": 17786
+    },
+    {
+      "texto": "al",
+      "inicioMs": 17821,
+      "finMs": 17857
+    },
+    {
+      "texto": "mundo",
+      "inicioMs": 17929,
+      "finMs": 18071
+    },
+    {
+      "texto": "le",
+      "inicioMs": 18107,
+      "finMs": 18143
+    },
+    {
+      "texto": "vendemos",
+      "inicioMs": 18214,
+      "finMs": 18500
+    },
+    {
+      "texto": "más",
+      "inicioMs": 18571,
+      "finMs": 18714
+    },
+    {
+      "texto": "vehículos",
+      "inicioMs": 18786,
+      "finMs": 19143
+    },
+    {
+      "texto": "que",
+      "inicioMs": 19179,
+      "finMs": 19214
+    },
+    {
+      "texto": "carne",
+      "inicioMs": 19286,
+      "finMs": 19571
+    },
+    {
+      "texto": "y,",
+      "inicioMs": 19786,
+      "finMs": 19857
+    },
+    {
+      "texto": "sobre",
+      "inicioMs": 19929,
+      "finMs": 20071
+    },
+    {
+      "texto": "todo,",
+      "inicioMs": 20143,
+      "finMs": 20571
+    },
+    {
+      "texto": "soja.",
+      "inicioMs": 20643,
+      "finMs": 21286
+    },
+    {
+      "texto": "¿Qué",
+      "inicioMs": 21320,
+      "finMs": 21357
+    },
+    {
+      "texto": "te",
+      "inicioMs": 21393,
+      "finMs": 21429
+    },
+    {
+      "texto": "sorprendió?",
+      "inicioMs": 21500,
+      "finMs": 22214
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 22250,
+      "finMs": 22286
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 22357,
+      "finMs": 23000
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 23036,
+      "finMs": 23107
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 23143,
+      "finMs": 23714
+    },
+    {
+      "texto": "en",
+      "inicioMs": 23786,
+      "finMs": 23857
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 23964,
+      "finMs": 24444
+    }
+  ]
+}

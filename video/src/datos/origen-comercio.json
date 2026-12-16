@@ -1,0 +1,68 @@
+{
+ "soja": {
+  "medida": "% de la cosecha del país, campaña 2024/25",
+  "provincias": [
+   {
+    "codigo": "06",
+    "nombre": "Buenos Aires",
+    "pct": 30.4921
+   },
+   {
+    "codigo": "14",
+    "nombre": "Córdoba",
+    "pct": 25.6446
+   },
+   {
+    "codigo": "82",
+    "nombre": "Santa Fe",
+    "pct": 18.8343
+   }
+  ]
+ },
+ "petroleo": {
+  "medida": "% de los combustibles y la energía exportados, 2025",
+  "provincias": [
+   {
+    "codigo": "58",
+    "nombre": "Neuquén",
+    "pct": 55.3929091367723
+   },
+   {
+    "codigo": "06",
+    "nombre": "Buenos Aires",
+    "pct": 29.121914019567214
+   },
+   {
+    "codigo": "26",
+    "nombre": "Chubut",
+    "pct": 6.870114952883731
+   }
+  ]
+ },
+ "autos": {
+  "medida": "las dos primeras, primer semestre de 2025 y de 2026",
+  "provincias": [
+   {
+    "codigo": "06",
+    "nombre": "Buenos Aires"
+   },
+   {
+    "codigo": "14",
+    "nombre": "Córdoba"
+   }
+  ]
+ },
+ "carne": {
+  "medida": "las dos primeras, primer semestre de 2025 y de 2026, con carne de ave",
+  "provincias": [
+   {
+    "codigo": "06",
+    "nombre": "Buenos Aires"
+   },
+   {
+    "codigo": "82",
+    "nombre": "Santa Fe"
+   }
+  ]
+ }
+}

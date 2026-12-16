@@ -1,0 +1,31 @@
+{
+ "km": 5092,
+ "kmOficial": 5194,
+ "velocidad": 80,
+ "horas": 8,
+ "porProvincia": {
+  "Neuquén": 755.7,
+  "Jujuy": 408.5,
+  "Santa Cruz": 1317,
+  "Chubut": 584.9,
+  "Río Negro": 144.3,
+  "Mendoza": 618.3,
+  "San Juan": 331.2,
+  "La Rioja": 289.8,
+  "Catamarca": 271.2,
+  "Tucumán": 38.2,
+  "Salta": 333.3
+ },
+ "sinPavimentoIgn": 750,
+ "nacional": {
+  "red": "nacional",
+  "pavimento": "36558",
+  "ripio": "2731",
+  "tierra": "909",
+  "total": "40198",
+  "pct_pavimento": "90.9448",
+  "pct_ripio": "6.7939",
+  "pct_tierra": "2.2613",
+  "": ""
+ }
+}

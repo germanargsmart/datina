@@ -1,0 +1,111 @@
+{
+  "duracionMs": 7677,
+  "tramos": [
+    [
+      0,
+      7677
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "La",
+      "inicioMs": 20,
+      "finMs": 160
+    },
+    {
+      "texto": "cobertura",
+      "inicioMs": 240,
+      "finMs": 640
+    },
+    {
+      "texto": "de",
+      "inicioMs": 680,
+      "finMs": 720
+    },
+    {
+      "texto": "salud.",
+      "inicioMs": 800,
+      "finMs": 1400
+    },
+    {
+      "texto": "En",
+      "inicioMs": 1620,
+      "finMs": 1680
+    },
+    {
+      "texto": "la",
+      "inicioMs": 1720,
+      "finMs": 1760
+    },
+    {
+      "texto": "Ciudad",
+      "inicioMs": 1800,
+      "finMs": 2000
+    },
+    {
+      "texto": "de",
+      "inicioMs": 2040,
+      "finMs": 2080
+    },
+    {
+      "texto": "Buenos",
+      "inicioMs": 2120,
+      "finMs": 2320
+    },
+    {
+      "texto": "Aires,",
+      "inicioMs": 2400,
+      "finMs": 2880
+    },
+    {
+      "texto": "la",
+      "inicioMs": 2920,
+      "finMs": 2960
+    },
+    {
+      "texto": "tienen",
+      "inicioMs": 3040,
+      "finMs": 3360
+    },
+    {
+      "texto": "84",
+      "inicioMs": 3440,
+      "finMs": 4240
+    },
+    {
+      "texto": "de",
+      "inicioMs": 4320,
+      "finMs": 4480
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 4533,
+      "finMs": 4640
+    },
+    {
+      "texto": "100",
+      "inicioMs": 4800,
+      "finMs": 4960
+    },
+    {
+      "texto": "personas.",
+      "inicioMs": 5040,
+      "finMs": 5920
+    },
+    {
+      "texto": "En",
+      "inicioMs": 5960,
+      "finMs": 6000
+    },
+    {
+      "texto": "Chaco,",
+      "inicioMs": 6080,
+      "finMs": 6640
+    },
+    {
+      "texto": "48.",
+      "inicioMs": 6720,
+      "finMs": 7677
+    }
+  ]
+}

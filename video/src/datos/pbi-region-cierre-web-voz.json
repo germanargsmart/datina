@@ -1,0 +1,16 @@
+{
+  "frases": [
+    {
+      "parte": "cierre",
+      "id": "leemos",
+      "texto": "Te leemos en los comentarios.",
+      "pausa": 400
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+      "pausa": 0
+    }
+  ]
+}

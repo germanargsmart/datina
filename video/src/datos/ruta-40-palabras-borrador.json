@@ -1,0 +1,611 @@
+{
+ "borrador": true,
+ "duracionMs": 42333,
+ "palabras": [
+  {
+   "texto": "¿Cuánto",
+   "inicioMs": 300,
+   "finMs": 637
+  },
+  {
+   "texto": "se",
+   "inicioMs": 667,
+   "finMs": 760
+  },
+  {
+   "texto": "tarda",
+   "inicioMs": 790,
+   "finMs": 1066
+  },
+  {
+   "texto": "en",
+   "inicioMs": 1096,
+   "finMs": 1188
+  },
+  {
+   "texto": "recorrer",
+   "inicioMs": 1218,
+   "finMs": 1678
+  },
+  {
+   "texto": "la",
+   "inicioMs": 1708,
+   "finMs": 1800
+  },
+  {
+   "texto": "ruta",
+   "inicioMs": 1830,
+   "finMs": 2045
+  },
+  {
+   "texto": "más",
+   "inicioMs": 2075,
+   "finMs": 2228
+  },
+  {
+   "texto": "larga",
+   "inicioMs": 2258,
+   "finMs": 2534
+  },
+  {
+   "texto": "de",
+   "inicioMs": 2564,
+   "finMs": 2657
+  },
+  {
+   "texto": "la",
+   "inicioMs": 2687,
+   "finMs": 2779
+  },
+  {
+   "texto": "Argentina?",
+   "inicioMs": 2809,
+   "finMs": 3330
+  },
+  {
+   "texto": "A",
+   "inicioMs": 3960,
+   "finMs": 3991
+  },
+  {
+   "texto": "80",
+   "inicioMs": 4021,
+   "finMs": 4420
+  },
+  {
+   "texto": "por",
+   "inicioMs": 4450,
+   "finMs": 4603
+  },
+  {
+   "texto": "hora,",
+   "inicioMs": 4633,
+   "finMs": 4848
+  },
+  {
+   "texto": "8",
+   "inicioMs": 4878,
+   "finMs": 5093
+  },
+  {
+   "texto": "días",
+   "inicioMs": 5123,
+   "finMs": 5338
+  },
+  {
+   "texto": "de",
+   "inicioMs": 5368,
+   "finMs": 5460
+  },
+  {
+   "texto": "8",
+   "inicioMs": 5490,
+   "finMs": 5705
+  },
+  {
+   "texto": "horas",
+   "inicioMs": 5735,
+   "finMs": 6011
+  },
+  {
+   "texto": "al",
+   "inicioMs": 6041,
+   "finMs": 6133
+  },
+  {
+   "texto": "volante.",
+   "inicioMs": 6163,
+   "finMs": 6562
+  },
+  {
+   "texto": "Es",
+   "inicioMs": 7492,
+   "finMs": 7584
+  },
+  {
+   "texto": "la",
+   "inicioMs": 7614,
+   "finMs": 7706
+  },
+  {
+   "texto": "40:",
+   "inicioMs": 7736,
+   "finMs": 8196
+  },
+  {
+   "texto": "pasa",
+   "inicioMs": 8226,
+   "finMs": 8441
+  },
+  {
+   "texto": "los",
+   "inicioMs": 8471,
+   "finMs": 8624
+  },
+  {
+   "texto": "5",
+   "inicioMs": 8654,
+   "finMs": 8930
+  },
+  {
+   "texto": "mil",
+   "inicioMs": 8960,
+   "finMs": 9114
+  },
+  {
+   "texto": "kilómetros",
+   "inicioMs": 9144,
+   "finMs": 9726
+  },
+  {
+   "texto": "y",
+   "inicioMs": 9756,
+   "finMs": 9787
+  },
+  {
+   "texto": "une",
+   "inicioMs": 9817,
+   "finMs": 9971
+  },
+  {
+   "texto": "11",
+   "inicioMs": 10001,
+   "finMs": 10216
+  },
+  {
+   "texto": "provincias.",
+   "inicioMs": 10246,
+   "finMs": 10828
+  },
+  {
+   "texto": "Empieza",
+   "inicioMs": 11558,
+   "finMs": 11956
+  },
+  {
+   "texto": "en",
+   "inicioMs": 11986,
+   "finMs": 12078
+  },
+  {
+   "texto": "Santa",
+   "inicioMs": 12108,
+   "finMs": 12384
+  },
+  {
+   "texto": "Cruz,",
+   "inicioMs": 12414,
+   "finMs": 12629
+  },
+  {
+   "texto": "junto",
+   "inicioMs": 12659,
+   "finMs": 12935
+  },
+  {
+   "texto": "al",
+   "inicioMs": 12965,
+   "finMs": 13058
+  },
+  {
+   "texto": "mar,",
+   "inicioMs": 13088,
+   "finMs": 13241
+  },
+  {
+   "texto": "y",
+   "inicioMs": 13271,
+   "finMs": 13302
+  },
+  {
+   "texto": "solo",
+   "inicioMs": 13332,
+   "finMs": 13547
+  },
+  {
+   "texto": "ahí",
+   "inicioMs": 13577,
+   "finMs": 13731
+  },
+  {
+   "texto": "se",
+   "inicioMs": 13761,
+   "finMs": 13853
+  },
+  {
+   "texto": "van",
+   "inicioMs": 13883,
+   "finMs": 14037
+  },
+  {
+   "texto": "2",
+   "inicioMs": 14067,
+   "finMs": 14220
+  },
+  {
+   "texto": "días.",
+   "inicioMs": 14250,
+   "finMs": 14465
+  },
+  {
+   "texto": "Tucumán,",
+   "inicioMs": 15195,
+   "finMs": 15594
+  },
+  {
+   "texto": "en",
+   "inicioMs": 15624,
+   "finMs": 15716
+  },
+  {
+   "texto": "cambio,",
+   "inicioMs": 15746,
+   "finMs": 16083
+  },
+  {
+   "texto": "se",
+   "inicioMs": 16113,
+   "finMs": 16206
+  },
+  {
+   "texto": "cruza",
+   "inicioMs": 16236,
+   "finMs": 16512
+  },
+  {
+   "texto": "en",
+   "inicioMs": 16542,
+   "finMs": 16634
+  },
+  {
+   "texto": "unos",
+   "inicioMs": 16664,
+   "finMs": 16879
+  },
+  {
+   "texto": "30",
+   "inicioMs": 16909,
+   "finMs": 17307
+  },
+  {
+   "texto": "minutos.",
+   "inicioMs": 17337,
+   "finMs": 17736
+  },
+  {
+   "texto": "Pero",
+   "inicioMs": 18566,
+   "finMs": 18780
+  },
+  {
+   "texto": "la",
+   "inicioMs": 18810,
+   "finMs": 18903
+  },
+  {
+   "texto": "cuenta",
+   "inicioMs": 18933,
+   "finMs": 19270
+  },
+  {
+   "texto": "tiene",
+   "inicioMs": 19300,
+   "finMs": 19576
+  },
+  {
+   "texto": "una",
+   "inicioMs": 19606,
+   "finMs": 19760
+  },
+  {
+   "texto": "trampa:",
+   "inicioMs": 19790,
+   "finMs": 20127
+  },
+  {
+   "texto": "supone",
+   "inicioMs": 20157,
+   "finMs": 20494
+  },
+  {
+   "texto": "que",
+   "inicioMs": 20524,
+   "finMs": 20678
+  },
+  {
+   "texto": "todo",
+   "inicioMs": 20708,
+   "finMs": 20922
+  },
+  {
+   "texto": "es",
+   "inicioMs": 20952,
+   "finMs": 21045
+  },
+  {
+   "texto": "asfalto.",
+   "inicioMs": 21075,
+   "finMs": 21473
+  },
+  {
+   "texto": "Entre",
+   "inicioMs": 22003,
+   "finMs": 22279
+  },
+  {
+   "texto": "las",
+   "inicioMs": 22309,
+   "finMs": 22463
+  },
+  {
+   "texto": "rutas",
+   "inicioMs": 22493,
+   "finMs": 22769
+  },
+  {
+   "texto": "nacionales,",
+   "inicioMs": 22799,
+   "finMs": 23381
+  },
+  {
+   "texto": "9",
+   "inicioMs": 23411,
+   "finMs": 23687
+  },
+  {
+   "texto": "de",
+   "inicioMs": 23717,
+   "finMs": 23809
+  },
+  {
+   "texto": "cada",
+   "inicioMs": 23839,
+   "finMs": 24054
+  },
+  {
+   "texto": "10",
+   "inicioMs": 24084,
+   "finMs": 24299
+  },
+  {
+   "texto": "kilómetros",
+   "inicioMs": 24329,
+   "finMs": 24911
+  },
+  {
+   "texto": "están",
+   "inicioMs": 24941,
+   "finMs": 25217
+  },
+  {
+   "texto": "pavimentados.",
+   "inicioMs": 25247,
+   "finMs": 25951
+  },
+  {
+   "texto": "En",
+   "inicioMs": 26781,
+   "finMs": 26874
+  },
+  {
+   "texto": "la",
+   "inicioMs": 26904,
+   "finMs": 26996
+  },
+  {
+   "texto": "40",
+   "inicioMs": 27026,
+   "finMs": 27486
+  },
+  {
+   "texto": "todavía",
+   "inicioMs": 27516,
+   "finMs": 27914
+  },
+  {
+   "texto": "quedan",
+   "inicioMs": 27944,
+   "finMs": 28281
+  },
+  {
+   "texto": "partes",
+   "inicioMs": 28311,
+   "finMs": 28648
+  },
+  {
+   "texto": "sin",
+   "inicioMs": 28678,
+   "finMs": 28832
+  },
+  {
+   "texto": "asfaltar,",
+   "inicioMs": 28862,
+   "finMs": 29322
+  },
+  {
+   "texto": "sobre",
+   "inicioMs": 29352,
+   "finMs": 29628
+  },
+  {
+   "texto": "todo",
+   "inicioMs": 29658,
+   "finMs": 29872
+  },
+  {
+   "texto": "en",
+   "inicioMs": 29902,
+   "finMs": 29995
+  },
+  {
+   "texto": "el",
+   "inicioMs": 30025,
+   "finMs": 30117
+  },
+  {
+   "texto": "norte.",
+   "inicioMs": 30147,
+   "finMs": 30423
+  },
+  {
+   "texto": "Entonces:",
+   "inicioMs": 31253,
+   "finMs": 31713
+  },
+  {
+   "texto": "para",
+   "inicioMs": 31743,
+   "finMs": 31958
+  },
+  {
+   "texto": "hacer",
+   "inicioMs": 31988,
+   "finMs": 32264
+  },
+  {
+   "texto": "la",
+   "inicioMs": 32294,
+   "finMs": 32386
+  },
+  {
+   "texto": "40",
+   "inicioMs": 32416,
+   "finMs": 32876
+  },
+  {
+   "texto": "entera,",
+   "inicioMs": 32906,
+   "finMs": 33243
+  },
+  {
+   "texto": "calculá",
+   "inicioMs": 33273,
+   "finMs": 33671
+  },
+  {
+   "texto": "más",
+   "inicioMs": 33701,
+   "finMs": 33855
+  },
+  {
+   "texto": "de",
+   "inicioMs": 33885,
+   "finMs": 33977
+  },
+  {
+   "texto": "8",
+   "inicioMs": 34007,
+   "finMs": 34222
+  },
+  {
+   "texto": "días.",
+   "inicioMs": 34252,
+   "finMs": 34467
+  },
+  {
+   "texto": "¿Vos",
+   "inicioMs": 35497,
+   "finMs": 35650
+  },
+  {
+   "texto": "por",
+   "inicioMs": 35680,
+   "finMs": 35834
+  },
+  {
+   "texto": "qué",
+   "inicioMs": 35864,
+   "finMs": 36018
+  },
+  {
+   "texto": "provincia",
+   "inicioMs": 36048,
+   "finMs": 36568
+  },
+  {
+   "texto": "arrancarías?",
+   "inicioMs": 36598,
+   "finMs": 37242
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 37672,
+   "finMs": 37764
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 37794,
+   "finMs": 38131
+  },
+  {
+   "texto": "Estos",
+   "inicioMs": 38411,
+   "finMs": 38687
+  },
+  {
+   "texto": "y",
+   "inicioMs": 38717,
+   "finMs": 38748
+  },
+  {
+   "texto": "otros",
+   "inicioMs": 38778,
+   "finMs": 39054
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 39084,
+   "finMs": 39360
+  },
+  {
+   "texto": "encontralos",
+   "inicioMs": 39390,
+   "finMs": 40034
+  },
+  {
+   "texto": "en",
+   "inicioMs": 40064,
+   "finMs": 40156
+  },
+  {
+   "texto": "la",
+   "inicioMs": 40186,
+   "finMs": 40278
+  },
+  {
+   "texto": "página",
+   "inicioMs": 40308,
+   "finMs": 40646
+  },
+  {
+   "texto": "de",
+   "inicioMs": 40676,
+   "finMs": 40768
+  },
+  {
+   "texto": "datina.com.ar.",
+   "inicioMs": 40798,
+   "finMs": 42053
+  }
+ ]
+}

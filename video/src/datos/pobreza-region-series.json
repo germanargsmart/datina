@@ -1,0 +1,362 @@
+{
+ "region": [
+  [
+   2001,
+   44.1
+  ],
+  [
+   2002,
+   45.4
+  ],
+  [
+   2003,
+   45.6
+  ],
+  [
+   2004,
+   42.6
+  ],
+  [
+   2005,
+   40.0
+  ],
+  [
+   2006,
+   35.8
+  ],
+  [
+   2007,
+   34.8
+  ],
+  [
+   2008,
+   33.5
+  ],
+  [
+   2009,
+   32.5
+  ],
+  [
+   2010,
+   31.5
+  ],
+  [
+   2011,
+   30.3
+  ],
+  [
+   2012,
+   28.6
+  ],
+  [
+   2013,
+   28.4
+  ],
+  [
+   2014,
+   27.7
+  ],
+  [
+   2015,
+   28.9
+  ],
+  [
+   2016,
+   29.8
+  ],
+  [
+   2017,
+   29.9
+  ],
+  [
+   2018,
+   29.7
+  ],
+  [
+   2019,
+   30.2
+  ],
+  [
+   2020,
+   32.8
+  ],
+  [
+   2021,
+   32.5
+  ],
+  [
+   2022,
+   29.0
+  ],
+  [
+   2023,
+   27.8
+  ],
+  [
+   2024,
+   25.5
+  ],
+  [
+   2025,
+   24.4
+  ]
+ ],
+ "argentina": [
+  [
+   2000,
+   41.0
+  ],
+  [
+   2001,
+   46.8
+  ],
+  [
+   2002,
+   62.4
+  ],
+  [
+   2003,
+   50.5
+  ],
+  [
+   2004,
+   43.9
+  ],
+  [
+   2005,
+   38.9
+  ],
+  [
+   2006,
+   31.7
+  ],
+  [
+   2007,
+   30.3
+  ],
+  [
+   2008,
+   28.1
+  ],
+  [
+   2009,
+   25.2
+  ],
+  [
+   2010,
+   25.6
+  ],
+  [
+   2011,
+   23.3
+  ],
+  [
+   2012,
+   22.1
+  ],
+  [
+   2013,
+   21.6
+  ],
+  [
+   2014,
+   25.0
+  ],
+  [
+   2016,
+   21.8
+  ],
+  [
+   2017,
+   18.8
+  ],
+  [
+   2018,
+   22.3
+  ],
+  [
+   2019,
+   25.8
+  ],
+  [
+   2020,
+   32.7
+  ],
+  [
+   2021,
+   28.3
+  ],
+  [
+   2022,
+   29.6
+  ],
+  [
+   2023,
+   29.6
+  ],
+  [
+   2024,
+   31.3
+  ],
+  [
+   2025,
+   26.1
+  ]
+ ],
+ "cruce": 2022,
+ "paises": [
+  {
+   "codigo": "BOL",
+   "nombre": "Bolivia",
+   "antes": 36.3,
+   "hoy": 34.9,
+   "anio": 2025,
+   "poblacion": 12.6,
+   "millones": 0.63
+  },
+  {
+   "codigo": "BRA",
+   "nombre": "Brasil",
+   "antes": 21.0,
+   "hoy": 13.7,
+   "anio": 2025,
+   "poblacion": 212.8,
+   "millones": -11.85
+  },
+  {
+   "codigo": "CHL",
+   "nombre": "Chile",
+   "antes": 24.8,
+   "hoy": 6.5,
+   "anio": 2024,
+   "poblacion": 19.9,
+   "millones": -3.01
+  },
+  {
+   "codigo": "COL",
+   "nombre": "Colombia",
+   "antes": 36.1,
+   "hoy": 28.4,
+   "anio": 2025,
+   "poblacion": 53.4,
+   "millones": -1.17
+  },
+  {
+   "codigo": "ECU",
+   "nombre": "Ecuador",
+   "antes": 29.2,
+   "hoy": 23.6,
+   "anio": 2025,
+   "poblacion": 18.3,
+   "millones": -0.16
+  },
+  {
+   "codigo": "PRY",
+   "nombre": "Paraguay",
+   "antes": 31.6,
+   "hoy": 12.8,
+   "anio": 2025,
+   "poblacion": 7.0,
+   "millones": -0.94
+  },
+  {
+   "codigo": "PER",
+   "nombre": "Perú",
+   "antes": 23.1,
+   "hoy": 15.2,
+   "anio": 2025,
+   "poblacion": 34.6,
+   "millones": -1.51
+  },
+  {
+   "codigo": "URY",
+   "nombre": "Uruguay",
+   "antes": 6.9,
+   "hoy": 3.8,
+   "anio": 2025,
+   "poblacion": 3.4,
+   "millones": -0.1
+  },
+  {
+   "codigo": "ARG",
+   "nombre": "Argentina",
+   "antes": 23.3,
+   "hoy": 26.1,
+   "anio": 2025,
+   "poblacion": 45.9,
+   "millones": 2.24
+  }
+ ],
+ "diez": [
+  {
+   "nombre": "Argentina",
+   "antes": 10.4,
+   "anioAntes": 1980,
+   "hoy": 26.1,
+   "anio": 2025
+  },
+  {
+   "nombre": "Brasil",
+   "antes": 45.1,
+   "anioAntes": 1979,
+   "hoy": 13.7,
+   "anio": 2025
+  },
+  {
+   "nombre": "Colombia",
+   "antes": 42.3,
+   "anioAntes": 1980,
+   "hoy": 28.4,
+   "anio": 2025
+  },
+  {
+   "nombre": "Costa Rica",
+   "antes": 23.6,
+   "anioAntes": 1981,
+   "hoy": 10.1,
+   "anio": 2025
+  },
+  {
+   "nombre": "Guatemala",
+   "antes": 71.1,
+   "anioAntes": 1980,
+   "hoy": 54.5,
+   "anio": 2023
+  },
+  {
+   "nombre": "México",
+   "antes": 39.5,
+   "anioAntes": 1977,
+   "hoy": 22.5,
+   "anio": 2024
+  },
+  {
+   "nombre": "Panamá",
+   "antes": 42.1,
+   "anioAntes": 1979,
+   "hoy": 13.9,
+   "anio": 2025
+  },
+  {
+   "nombre": "Perú",
+   "antes": 52.9,
+   "anioAntes": 1980,
+   "hoy": 15.2,
+   "anio": 2025
+  },
+  {
+   "nombre": "Uruguay",
+   "antes": 14.6,
+   "anioAntes": 1981,
+   "hoy": 3.8,
+   "anio": 2025
+  },
+  {
+   "nombre": "Venezuela",
+   "antes": 25.0,
+   "anioAntes": 1981,
+   "hoy": null,
+   "anio": null
+  }
+ ]
+}

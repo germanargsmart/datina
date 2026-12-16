@@ -1,0 +1,625 @@
+[
+  {
+    "text": "¿Un",
+    "startMs": 0,
+    "endMs": 143,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "voto",
+    "startMs": 179,
+    "endMs": 429,
+    "timestampMs": 179,
+    "confidence": 1
+  },
+  {
+    "text": "vale",
+    "startMs": 643,
+    "endMs": 786,
+    "timestampMs": 643,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 857,
+    "endMs": 929,
+    "timestampMs": 857,
+    "confidence": 1
+  },
+  {
+    "text": "mismo",
+    "startMs": 1000,
+    "endMs": 1214,
+    "timestampMs": 1000,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 1286,
+    "endMs": 1357,
+    "timestampMs": 1286,
+    "confidence": 1
+  },
+  {
+    "text": "toda",
+    "startMs": 1429,
+    "endMs": 1571,
+    "timestampMs": 1429,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 1643,
+    "endMs": 1810,
+    "timestampMs": 1643,
+    "confidence": 1
+  },
+  {
+    "text": "Argentina?",
+    "startMs": 1976,
+    "endMs": 2214,
+    "timestampMs": 1976,
+    "confidence": 1
+  },
+  {
+    "text": "Fijate",
+    "startMs": 2571,
+    "endMs": 2786,
+    "timestampMs": 2571,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 2857,
+    "endMs": 2929,
+    "timestampMs": 2857,
+    "confidence": 1
+  },
+  {
+    "text": "cuántos",
+    "startMs": 2964,
+    "endMs": 3214,
+    "timestampMs": 2964,
+    "confidence": 1
+  },
+  {
+    "text": "habitantes",
+    "startMs": 3286,
+    "endMs": 3714,
+    "timestampMs": 3286,
+    "confidence": 1
+  },
+  {
+    "text": "representa",
+    "startMs": 3929,
+    "endMs": 4167,
+    "timestampMs": 3929,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 4190,
+    "endMs": 4214,
+    "timestampMs": 4190,
+    "confidence": 1
+  },
+  {
+    "text": "diputado",
+    "startMs": 4250,
+    "endMs": 4643,
+    "timestampMs": 4250,
+    "confidence": 1
+  },
+  {
+    "text": "nacional.",
+    "startMs": 4679,
+    "endMs": 5357,
+    "timestampMs": 4679,
+    "confidence": 1
+  },
+  {
+    "text": "El",
+    "startMs": 5393,
+    "endMs": 5429,
+    "timestampMs": 5393,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 5500,
+    "endMs": 5536,
+    "timestampMs": 5500,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 5571,
+    "endMs": 5607,
+    "timestampMs": 5571,
+    "confidence": 1
+  },
+  {
+    "text": "provincia",
+    "startMs": 5643,
+    "endMs": 5929,
+    "timestampMs": 5643,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 5964,
+    "endMs": 6000,
+    "timestampMs": 5964,
+    "confidence": 1
+  },
+  {
+    "text": "Buenos",
+    "startMs": 6024,
+    "endMs": 6214,
+    "timestampMs": 6024,
+    "confidence": 1
+  },
+  {
+    "text": "Aires,",
+    "startMs": 6286,
+    "endMs": 6714,
+    "timestampMs": 6286,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 6750,
+    "endMs": 6786,
+    "timestampMs": 6750,
+    "confidence": 1
+  },
+  {
+    "text": "249",
+    "startMs": 6857,
+    "endMs": 7929,
+    "timestampMs": 6857,
+    "confidence": 1
+  },
+  {
+    "text": "mil.",
+    "startMs": 8071,
+    "endMs": 8500,
+    "timestampMs": 8071,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 8524,
+    "endMs": 8547,
+    "timestampMs": 8524,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 8571,
+    "endMs": 8607,
+    "timestampMs": 8571,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 8643,
+    "endMs": 8679,
+    "timestampMs": 8643,
+    "confidence": 1
+  },
+  {
+    "text": "Tierra",
+    "startMs": 8714,
+    "endMs": 8929,
+    "timestampMs": 8714,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 8964,
+    "endMs": 9000,
+    "timestampMs": 8964,
+    "confidence": 1
+  },
+  {
+    "text": "Fuego:",
+    "startMs": 9071,
+    "endMs": 9571,
+    "timestampMs": 9071,
+    "confidence": 1
+  },
+  {
+    "text": "A",
+    "startMs": 9607,
+    "endMs": 9643,
+    "timestampMs": 9607,
+    "confidence": 1
+  },
+  {
+    "text": "37",
+    "startMs": 9786,
+    "endMs": 10357,
+    "timestampMs": 9786,
+    "confidence": 1
+  },
+  {
+    "text": "mil.",
+    "startMs": 10429,
+    "endMs": 10929,
+    "timestampMs": 10429,
+    "confidence": 1
+  },
+  {
+    "text": "Entonces,",
+    "startMs": 11036,
+    "endMs": 11571,
+    "timestampMs": 11036,
+    "confidence": 1
+  },
+  {
+    "text": "para",
+    "startMs": 11643,
+    "endMs": 11714,
+    "timestampMs": 11643,
+    "confidence": 1
+  },
+  {
+    "text": "elegir",
+    "startMs": 11786,
+    "endMs": 11964,
+    "timestampMs": 11786,
+    "confidence": 1
+  },
+  {
+    "text": "diputados,",
+    "startMs": 12000,
+    "endMs": 12714,
+    "timestampMs": 12000,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 12786,
+    "endMs": 12857,
+    "timestampMs": 12786,
+    "confidence": 1
+  },
+  {
+    "text": "voto",
+    "startMs": 12893,
+    "endMs": 13071,
+    "timestampMs": 12893,
+    "confidence": 1
+  },
+  {
+    "text": "fueguino",
+    "startMs": 13143,
+    "endMs": 13500,
+    "timestampMs": 13143,
+    "confidence": 1
+  },
+  {
+    "text": "pesa",
+    "startMs": 13643,
+    "endMs": 13857,
+    "timestampMs": 13643,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 13893,
+    "endMs": 14000,
+    "timestampMs": 13893,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 14107,
+    "endMs": 14214,
+    "timestampMs": 14107,
+    "confidence": 1
+  },
+  {
+    "text": "seis",
+    "startMs": 14286,
+    "endMs": 14429,
+    "timestampMs": 14286,
+    "confidence": 1
+  },
+  {
+    "text": "bonaerenses.",
+    "startMs": 14500,
+    "endMs": 15429,
+    "timestampMs": 14500,
+    "confidence": 1
+  },
+  {
+    "text": "¿Por",
+    "startMs": 15453,
+    "endMs": 15500,
+    "timestampMs": 15453,
+    "confidence": 1
+  },
+  {
+    "text": "qué?",
+    "startMs": 15571,
+    "endMs": 16000,
+    "timestampMs": 15571,
+    "confidence": 1
+  },
+  {
+    "text": "Por",
+    "startMs": 16036,
+    "endMs": 16071,
+    "timestampMs": 16036,
+    "confidence": 1
+  },
+  {
+    "text": "su",
+    "startMs": 16107,
+    "endMs": 16143,
+    "timestampMs": 16107,
+    "confidence": 1
+  },
+  {
+    "text": "población,",
+    "startMs": 16214,
+    "endMs": 16857,
+    "timestampMs": 16214,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 16893,
+    "endMs": 16929,
+    "timestampMs": 16893,
+    "confidence": 1
+  },
+  {
+    "text": "Tierra",
+    "startMs": 16964,
+    "endMs": 17143,
+    "timestampMs": 16964,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 17214,
+    "endMs": 17286,
+    "timestampMs": 17214,
+    "confidence": 1
+  },
+  {
+    "text": "Fuego",
+    "startMs": 17357,
+    "endMs": 17500,
+    "timestampMs": 17357,
+    "confidence": 1
+  },
+  {
+    "text": "le",
+    "startMs": 17536,
+    "endMs": 17571,
+    "timestampMs": 17536,
+    "confidence": 1
+  },
+  {
+    "text": "tocaría",
+    "startMs": 17643,
+    "endMs": 18000,
+    "timestampMs": 17643,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 18071,
+    "endMs": 18286,
+    "timestampMs": 18071,
+    "confidence": 1
+  },
+  {
+    "text": "solo",
+    "startMs": 18321,
+    "endMs": 18500,
+    "timestampMs": 18321,
+    "confidence": 1
+  },
+  {
+    "text": "diputado.",
+    "startMs": 18536,
+    "endMs": 19214,
+    "timestampMs": 18536,
+    "confidence": 1
+  },
+  {
+    "text": "Pero",
+    "startMs": 19262,
+    "endMs": 19357,
+    "timestampMs": 19262,
+    "confidence": 1
+  },
+  {
+    "text": "tiene",
+    "startMs": 19393,
+    "endMs": 19571,
+    "timestampMs": 19393,
+    "confidence": 1
+  },
+  {
+    "text": "5,",
+    "startMs": 19679,
+    "endMs": 20143,
+    "timestampMs": 19679,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 20179,
+    "endMs": 20214,
+    "timestampMs": 20179,
+    "confidence": 1
+  },
+  {
+    "text": "mínimo",
+    "startMs": 20357,
+    "endMs": 20643,
+    "timestampMs": 20357,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 20679,
+    "endMs": 20714,
+    "timestampMs": 20679,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 20786,
+    "endMs": 20821,
+    "timestampMs": 20786,
+    "confidence": 1
+  },
+  {
+    "text": "ley",
+    "startMs": 20857,
+    "endMs": 21000,
+    "timestampMs": 20857,
+    "confidence": 1
+  },
+  {
+    "text": "les",
+    "startMs": 21071,
+    "endMs": 21143,
+    "timestampMs": 21071,
+    "confidence": 1
+  },
+  {
+    "text": "da",
+    "startMs": 21214,
+    "endMs": 21286,
+    "timestampMs": 21214,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 21357,
+    "endMs": 21429,
+    "timestampMs": 21357,
+    "confidence": 1
+  },
+  {
+    "text": "todas",
+    "startMs": 21500,
+    "endMs": 21607,
+    "timestampMs": 21500,
+    "confidence": 1
+  },
+  {
+    "text": "las",
+    "startMs": 21643,
+    "endMs": 21714,
+    "timestampMs": 21643,
+    "confidence": 1
+  },
+  {
+    "text": "provincias.",
+    "startMs": 21786,
+    "endMs": 22500,
+    "timestampMs": 21786,
+    "confidence": 1
+  },
+  {
+    "text": "¿Vos",
+    "startMs": 22524,
+    "endMs": 22643,
+    "timestampMs": 22524,
+    "confidence": 1
+  },
+  {
+    "text": "dejarías",
+    "startMs": 22679,
+    "endMs": 23071,
+    "timestampMs": 22679,
+    "confidence": 1
+  },
+  {
+    "text": "esa",
+    "startMs": 23143,
+    "endMs": 23214,
+    "timestampMs": 23143,
+    "confidence": 1
+  },
+  {
+    "text": "regla",
+    "startMs": 23286,
+    "endMs": 23571,
+    "timestampMs": 23286,
+    "confidence": 1
+  },
+  {
+    "text": "o",
+    "startMs": 23714,
+    "endMs": 23786,
+    "timestampMs": 23714,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 23821,
+    "endMs": 23857,
+    "timestampMs": 23821,
+    "confidence": 1
+  },
+  {
+    "text": "cambiarías?",
+    "startMs": 23929,
+    "endMs": 24714,
+    "timestampMs": 23929,
+    "confidence": 1
+  },
+  {
+    "text": "Te",
+    "startMs": 24750,
+    "endMs": 24786,
+    "timestampMs": 24750,
+    "confidence": 1
+  },
+  {
+    "text": "leemos.",
+    "startMs": 24857,
+    "endMs": 25500,
+    "timestampMs": 24857,
+    "confidence": 1
+  },
+  {
+    "text": "Más",
+    "startMs": 25524,
+    "endMs": 25571,
+    "timestampMs": 25524,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 25643,
+    "endMs": 26143,
+    "timestampMs": 25643,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 26214,
+    "endMs": 26286,
+    "timestampMs": 26214,
+    "confidence": 1
+  },
+  {
+    "text": "Datina.",
+    "startMs": 26393,
+    "endMs": 26929,
+    "timestampMs": 26393,
+    "confidence": 1
+  }
+]

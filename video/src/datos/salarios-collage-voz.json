@@ -1,0 +1,89 @@
+{
+  "mes": "2026-09",
+  "palabras": 175,
+  "frases": [
+    {
+      "id": "portada",
+      "texto": "Mismo país, casi el triple de sueldo."
+    },
+    {
+      "id": "pregunta",
+      "texto": "¿Dónde se gana más en un empleo privado registrado?"
+    },
+    {
+      "id": "pais",
+      "texto": "En todo el país, el salario bruto promedio fue de 2,4 millones de pesos por mes en septiembre de 2026."
+    },
+    {
+      "id": "primera",
+      "texto": "Donde más se gana es Neuquén: 4,5 millones, casi el doble del promedio del país."
+    },
+    {
+      "id": "patagonia",
+      "texto": "Le siguen Santa Cruz, Chubut y Tierra del Fuego: las cuatro que más pagan están en la Patagonia."
+    },
+    {
+      "id": "ultima",
+      "texto": "En el otro extremo, donde menos se gana es Santiago del Estero: 1,5 millones."
+    },
+    {
+      "id": "veces",
+      "texto": "En Neuquén se gana casi el triple que en Santiago del Estero."
+    },
+    {
+      "id": "barras",
+      "texto": "De las 24 jurisdicciones, solo 6 superan el promedio del país: las cinco de la Patagonia y CABA."
+    },
+    {
+      "id": "regiones",
+      "texto": "El centro, Cuyo y el norte quedan debajo. Y las siete que menos pagan están todas en el norte."
+    },
+    {
+      "id": "gancho",
+      "texto": "¿Y se gana más que antes?"
+    },
+    {
+      "id": "tiempo",
+      "texto": "Si descontamos la inflación, hoy el sueldo promedio compra 18,8% más que en septiembre de 1996."
+    },
+    {
+      "id": "maximo",
+      "texto": "Pero está 19,9% debajo de su mejor momento, en enero de 2013."
+    },
+    {
+      "id": "publico",
+      "texto": "¿Cuánto se gana en tu provincia?"
+    },
+    {
+      "id": "sitio",
+      "texto": "Buscala en datina.com.ar."
+    }
+  ],
+  "pantalla": {
+    "portada": {
+      "a": "Mismo país,",
+      "b": "CASI EL TRIPLE",
+      "c": "de sueldo"
+    },
+    "vecesPais": "Casi el doble del promedio",
+    "fraseVeces": "En Neuquén se gana casi el triple que en Santiago del Estero",
+    "tiempo": "Si descontamos la inflación, hoy el sueldo promedio compra 18,8% más que en septiembre de 1996.",
+    "encima": [
+      "58",
+      "78",
+      "26",
+      "94",
+      "02",
+      "62"
+    ],
+    "norte": [
+      "86",
+      "54",
+      "90",
+      "18",
+      "22",
+      "46",
+      "34"
+    ]
+  }
+}

@@ -13,3 +13,7 @@ public/voz
 # remotion-dev/skills no tiene licencia y en Windows los accesos directos se vuelven copias.
 .agents/
 .claude/skills/
+
+# Fotos que pasó el autor para los reels de comercio: sin licencia verificada, no se suben
+datos/comercio-fotos/originales/
+public/comercio-fotos/

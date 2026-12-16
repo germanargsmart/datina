@@ -1,0 +1,616 @@
+{
+  "duracionMs": 42061,
+  "tramos": [
+    [
+      0,
+      35511
+    ]
+  ],
+  "pausas": [
+    [
+      2095,
+      290
+    ],
+    [
+      4445,
+      210
+    ],
+    [
+      6095,
+      650
+    ],
+    [
+      7765,
+      530
+    ],
+    [
+      9965,
+      250
+    ],
+    [
+      13845,
+      450
+    ],
+    [
+      16810,
+      960
+    ],
+    [
+      19135,
+      490
+    ],
+    [
+      23495,
+      430
+    ],
+    [
+      24965,
+      710
+    ],
+    [
+      27755,
+      790
+    ],
+    [
+      31755,
+      790
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Hay",
+      "inicioMs": 20,
+      "finMs": 143
+    },
+    {
+      "texto": "más",
+      "inicioMs": 179,
+      "finMs": 286
+    },
+    {
+      "texto": "separados",
+      "inicioMs": 357,
+      "finMs": 786
+    },
+    {
+      "texto": "y",
+      "inicioMs": 821,
+      "finMs": 857
+    },
+    {
+      "texto": "divorciados",
+      "inicioMs": 929,
+      "finMs": 1357
+    },
+    {
+      "texto": "que",
+      "inicioMs": 1429,
+      "finMs": 1500
+    },
+    {
+      "texto": "antes?",
+      "inicioMs": 1714,
+      "finMs": 2214
+    },
+    {
+      "texto": "De",
+      "inicioMs": 2540,
+      "finMs": 2576
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 2647,
+      "finMs": 2790
+    },
+    {
+      "texto": "100",
+      "inicioMs": 2861,
+      "finMs": 3004
+    },
+    {
+      "texto": "adultos",
+      "inicioMs": 3076,
+      "finMs": 3361
+    },
+    {
+      "texto": "de",
+      "inicioMs": 3397,
+      "finMs": 3433
+    },
+    {
+      "texto": "las",
+      "inicioMs": 3469,
+      "finMs": 3504
+    },
+    {
+      "texto": "ciudades,",
+      "inicioMs": 3576,
+      "finMs": 4219
+    },
+    {
+      "texto": "8.",
+      "inicioMs": 4290,
+      "finMs": 4861
+    },
+    {
+      "texto": "Casi",
+      "inicioMs": 5143,
+      "finMs": 5286
+    },
+    {
+      "texto": "los",
+      "inicioMs": 5357,
+      "finMs": 5429
+    },
+    {
+      "texto": "mismos",
+      "inicioMs": 5500,
+      "finMs": 5714
+    },
+    {
+      "texto": "que",
+      "inicioMs": 5750,
+      "finMs": 5786
+    },
+    {
+      "texto": "hace",
+      "inicioMs": 5821,
+      "finMs": 5929
+    },
+    {
+      "texto": "una",
+      "inicioMs": 6000,
+      "finMs": 6071
+    },
+    {
+      "texto": "década.",
+      "inicioMs": 6143,
+      "finMs": 6714
+    },
+    {
+      "texto": "Lo",
+      "inicioMs": 7388,
+      "finMs": 7412
+    },
+    {
+      "texto": "que",
+      "inicioMs": 7436,
+      "finMs": 7507
+    },
+    {
+      "texto": "cambió",
+      "inicioMs": 7543,
+      "finMs": 8007
+    },
+    {
+      "texto": "es",
+      "inicioMs": 8079,
+      "finMs": 8150
+    },
+    {
+      "texto": "el",
+      "inicioMs": 8186,
+      "finMs": 8221
+    },
+    {
+      "texto": "matrimonio.",
+      "inicioMs": 8293,
+      "finMs": 9007
+    },
+    {
+      "texto": "Mirá",
+      "inicioMs": 9609,
+      "finMs": 9704
+    },
+    {
+      "texto": "a",
+      "inicioMs": 9727,
+      "finMs": 9751
+    },
+    {
+      "texto": "los",
+      "inicioMs": 9787,
+      "finMs": 9823
+    },
+    {
+      "texto": "que",
+      "inicioMs": 9894,
+      "finMs": 9930
+    },
+    {
+      "texto": "tienen",
+      "inicioMs": 9966,
+      "finMs": 10180
+    },
+    {
+      "texto": "entre",
+      "inicioMs": 10287,
+      "finMs": 10394
+    },
+    {
+      "texto": "40",
+      "inicioMs": 10466,
+      "finMs": 10776
+    },
+    {
+      "texto": "y",
+      "inicioMs": 10799,
+      "finMs": 10823
+    },
+    {
+      "texto": "49.",
+      "inicioMs": 10894,
+      "finMs": 11751
+    },
+    {
+      "texto": "En",
+      "inicioMs": 12037,
+      "finMs": 12073
+    },
+    {
+      "texto": "2016,",
+      "inicioMs": 12109,
+      "finMs": 12930
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 13001,
+      "finMs": 13144
+    },
+    {
+      "texto": "la",
+      "inicioMs": 13180,
+      "finMs": 13216
+    },
+    {
+      "texto": "mitad",
+      "inicioMs": 13287,
+      "finMs": 13573
+    },
+    {
+      "texto": "estaba",
+      "inicioMs": 13644,
+      "finMs": 13859
+    },
+    {
+      "texto": "casada:",
+      "inicioMs": 13930,
+      "finMs": 14430
+    },
+    {
+      "texto": "el",
+      "inicioMs": 14466,
+      "finMs": 14501
+    },
+    {
+      "texto": "47%.",
+      "inicioMs": 14573,
+      "finMs": 15859
+    },
+    {
+      "texto": "Ahora,",
+      "inicioMs": 16416,
+      "finMs": 16880
+    },
+    {
+      "texto": "cerca",
+      "inicioMs": 16951,
+      "finMs": 17094
+    },
+    {
+      "texto": "de",
+      "inicioMs": 17166,
+      "finMs": 17237
+    },
+    {
+      "texto": "un",
+      "inicioMs": 17273,
+      "finMs": 17309
+    },
+    {
+      "texto": "tercio:",
+      "inicioMs": 17380,
+      "finMs": 17880
+    },
+    {
+      "texto": "el",
+      "inicioMs": 17951,
+      "finMs": 18023
+    },
+    {
+      "texto": "32%.",
+      "inicioMs": 18094,
+      "finMs": 19309
+    },
+    {
+      "texto": "Los",
+      "inicioMs": 20304,
+      "finMs": 20340
+    },
+    {
+      "texto": "separados",
+      "inicioMs": 20411,
+      "finMs": 20840
+    },
+    {
+      "texto": "siguen",
+      "inicioMs": 20983,
+      "finMs": 21197
+    },
+    {
+      "texto": "siendo",
+      "inicioMs": 21233,
+      "finMs": 21483
+    },
+    {
+      "texto": "uno",
+      "inicioMs": 21554,
+      "finMs": 21697
+    },
+    {
+      "texto": "de",
+      "inicioMs": 21733,
+      "finMs": 21769
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 21840,
+      "finMs": 21983
+    },
+    {
+      "texto": "diez.",
+      "inicioMs": 22054,
+      "finMs": 22554
+    },
+    {
+      "texto": "Crecieron",
+      "inicioMs": 23116,
+      "finMs": 23473
+    },
+    {
+      "texto": "los",
+      "inicioMs": 23509,
+      "finMs": 23544
+    },
+    {
+      "texto": "que",
+      "inicioMs": 23616,
+      "finMs": 23687
+    },
+    {
+      "texto": "conviven",
+      "inicioMs": 23794,
+      "finMs": 24044
+    },
+    {
+      "texto": "sin",
+      "inicioMs": 24116,
+      "finMs": 24187
+    },
+    {
+      "texto": "libreta:",
+      "inicioMs": 24259,
+      "finMs": 24830
+    },
+    {
+      "texto": "del",
+      "inicioMs": 24866,
+      "finMs": 24901
+    },
+    {
+      "texto": "26%",
+      "inicioMs": 24973,
+      "finMs": 25830
+    },
+    {
+      "texto": "al",
+      "inicioMs": 25973,
+      "finMs": 26116
+    },
+    {
+      "texto": "36%.",
+      "inicioMs": 26151,
+      "finMs": 27401
+    },
+    {
+      "texto": "Ya",
+      "inicioMs": 27903,
+      "finMs": 27974
+    },
+    {
+      "texto": "superan",
+      "inicioMs": 28117,
+      "finMs": 28331
+    },
+    {
+      "texto": "a",
+      "inicioMs": 28367,
+      "finMs": 28403
+    },
+    {
+      "texto": "los",
+      "inicioMs": 28439,
+      "finMs": 28474
+    },
+    {
+      "texto": "matrimonios.",
+      "inicioMs": 28546,
+      "finMs": 29331
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 30095,
+      "finMs": 30149
+    },
+    {
+      "texto": "hay",
+      "inicioMs": 30202,
+      "finMs": 30256
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 30327,
+      "finMs": 30470
+    },
+    {
+      "texto": "casados",
+      "inicioMs": 30541,
+      "finMs": 30899
+    },
+    {
+      "texto": "en",
+      "inicioMs": 30970,
+      "finMs": 31006
+    },
+    {
+      "texto": "las",
+      "inicioMs": 31041,
+      "finMs": 31113
+    },
+    {
+      "texto": "31",
+      "inicioMs": 31149,
+      "finMs": 31541
+    },
+    {
+      "texto": "ciudades",
+      "inicioMs": 31577,
+      "finMs": 31899
+    },
+    {
+      "texto": "que",
+      "inicioMs": 31970,
+      "finMs": 32041
+    },
+    {
+      "texto": "mide",
+      "inicioMs": 32089,
+      "finMs": 32184
+    },
+    {
+      "texto": "el",
+      "inicioMs": 32220,
+      "finMs": 32256
+    },
+    {
+      "texto": "INDEC.",
+      "inicioMs": 32327,
+      "finMs": 32827
+    },
+    {
+      "texto": "Entonces:",
+      "inicioMs": 33724,
+      "finMs": 34331
+    },
+    {
+      "texto": "la",
+      "inicioMs": 34367,
+      "finMs": 34403
+    },
+    {
+      "texto": "gran",
+      "inicioMs": 34474,
+      "finMs": 34546
+    },
+    {
+      "texto": "diferencia",
+      "inicioMs": 34617,
+      "finMs": 35117
+    },
+    {
+      "texto": "no",
+      "inicioMs": 35260,
+      "finMs": 35331
+    },
+    {
+      "texto": "está",
+      "inicioMs": 35403,
+      "finMs": 35510
+    },
+    {
+      "texto": "en",
+      "inicioMs": 35546,
+      "finMs": 35581
+    },
+    {
+      "texto": "los",
+      "inicioMs": 35617,
+      "finMs": 35689
+    },
+    {
+      "texto": "separados,",
+      "inicioMs": 35760,
+      "finMs": 36474
+    },
+    {
+      "texto": "está",
+      "inicioMs": 36581,
+      "finMs": 36724
+    },
+    {
+      "texto": "en",
+      "inicioMs": 36760,
+      "finMs": 36831
+    },
+    {
+      "texto": "la",
+      "inicioMs": 36867,
+      "finMs": 36903
+    },
+    {
+      "texto": "libreta.",
+      "inicioMs": 37010,
+      "finMs": 37617
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 38514,
+      "finMs": 38693
+    },
+    {
+      "texto": "y",
+      "inicioMs": 38729,
+      "finMs": 38764
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 38871,
+      "finMs": 38979
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 39121,
+      "finMs": 39407
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 39479,
+      "finMs": 39907
+    },
+    {
+      "texto": "en",
+      "inicioMs": 39943,
+      "finMs": 39979
+    },
+    {
+      "texto": "la",
+      "inicioMs": 40014,
+      "finMs": 40050
+    },
+    {
+      "texto": "página",
+      "inicioMs": 40121,
+      "finMs": 40336
+    },
+    {
+      "texto": "de",
+      "inicioMs": 40407,
+      "finMs": 40479
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 40586,
+      "finMs": 42061
+    }
+  ]
+}

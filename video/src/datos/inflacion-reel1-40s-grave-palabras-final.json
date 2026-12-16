@@ -1,0 +1,490 @@
+{
+  "duracionMs": 30537,
+  "tramos": [
+    [
+      0,
+      28657
+    ]
+  ],
+  "pausas": [
+    [
+      3755,
+      20
+    ],
+    [
+      5960,
+      90
+    ],
+    [
+      9395,
+      570
+    ],
+    [
+      14340,
+      110
+    ],
+    [
+      19450,
+      210
+    ],
+    [
+      23635,
+      670
+    ],
+    [
+      25930,
+      100
+    ],
+    [
+      27185,
+      110
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "La",
+      "inicioMs": 40,
+      "finMs": 71
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 286,
+      "finMs": 500
+    },
+    {
+      "texto": "le",
+      "inicioMs": 536,
+      "finMs": 571
+    },
+    {
+      "texto": "sacó",
+      "inicioMs": 643,
+      "finMs": 929
+    },
+    {
+      "texto": "13",
+      "inicioMs": 1000,
+      "finMs": 1286
+    },
+    {
+      "texto": "ceros",
+      "inicioMs": 1393,
+      "finMs": 1571
+    },
+    {
+      "texto": "a",
+      "inicioMs": 1607,
+      "finMs": 1643
+    },
+    {
+      "texto": "su",
+      "inicioMs": 1714,
+      "finMs": 1786
+    },
+    {
+      "texto": "moneda",
+      "inicioMs": 1857,
+      "finMs": 2143
+    },
+    {
+      "texto": "desde",
+      "inicioMs": 2214,
+      "finMs": 2357
+    },
+    {
+      "texto": "1970.",
+      "inicioMs": 2429,
+      "finMs": 3857
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 3949,
+      "finMs": 4020
+    },
+    {
+      "texto": "7",
+      "inicioMs": 4056,
+      "finMs": 4377
+    },
+    {
+      "texto": "desde",
+      "inicioMs": 4591,
+      "finMs": 4734
+    },
+    {
+      "texto": "la",
+      "inicioMs": 4770,
+      "finMs": 4806
+    },
+    {
+      "texto": "vuelta",
+      "inicioMs": 4877,
+      "finMs": 5091
+    },
+    {
+      "texto": "de",
+      "inicioMs": 5127,
+      "finMs": 5163
+    },
+    {
+      "texto": "la",
+      "inicioMs": 5199,
+      "finMs": 5234
+    },
+    {
+      "texto": "democracia.",
+      "inicioMs": 5306,
+      "finMs": 6091
+    },
+    {
+      "texto": "Cuatro",
+      "inicioMs": 6217,
+      "finMs": 6467
+    },
+    {
+      "texto": "cambios",
+      "inicioMs": 6539,
+      "finMs": 6824
+    },
+    {
+      "texto": "de",
+      "inicioMs": 6896,
+      "finMs": 6931
+    },
+    {
+      "texto": "moneda",
+      "inicioMs": 6967,
+      "finMs": 7181
+    },
+    {
+      "texto": "distintos",
+      "inicioMs": 7253,
+      "finMs": 7681
+    },
+    {
+      "texto": "para",
+      "inicioMs": 7753,
+      "finMs": 7824
+    },
+    {
+      "texto": "borrar",
+      "inicioMs": 7896,
+      "finMs": 8181
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 8253,
+      "finMs": 8324
+    },
+    {
+      "texto": "que",
+      "inicioMs": 8360,
+      "finMs": 8396
+    },
+    {
+      "texto": "fue",
+      "inicioMs": 8431,
+      "finMs": 8539
+    },
+    {
+      "texto": "sumando",
+      "inicioMs": 8610,
+      "finMs": 8824
+    },
+    {
+      "texto": "la",
+      "inicioMs": 8860,
+      "finMs": 8896
+    },
+    {
+      "texto": "inflación.",
+      "inicioMs": 8931,
+      "finMs": 9610
+    },
+    {
+      "texto": "Desde",
+      "inicioMs": 10251,
+      "finMs": 10323
+    },
+    {
+      "texto": "1943,",
+      "inicioMs": 10394,
+      "finMs": 11609
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 11704,
+      "finMs": 11894
+    },
+    {
+      "texto": "8",
+      "inicioMs": 11966,
+      "finMs": 12180
+    },
+    {
+      "texto": "de",
+      "inicioMs": 12251,
+      "finMs": 12323
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 12394,
+      "finMs": 12537
+    },
+    {
+      "texto": "10",
+      "inicioMs": 12609,
+      "finMs": 12823
+    },
+    {
+      "texto": "años",
+      "inicioMs": 12894,
+      "finMs": 13180
+    },
+    {
+      "texto": "cerraron",
+      "inicioMs": 13323,
+      "finMs": 13680
+    },
+    {
+      "texto": "con",
+      "inicioMs": 13716,
+      "finMs": 13751
+    },
+    {
+      "texto": "al",
+      "inicioMs": 13823,
+      "finMs": 13894
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 13966,
+      "finMs": 14109
+    },
+    {
+      "texto": "dos",
+      "inicioMs": 14180,
+      "finMs": 14323
+    },
+    {
+      "texto": "dígitos.",
+      "inicioMs": 14430,
+      "finMs": 15109
+    },
+    {
+      "texto": "El",
+      "inicioMs": 15254,
+      "finMs": 15290
+    },
+    {
+      "texto": "pico",
+      "inicioMs": 15361,
+      "finMs": 15576
+    },
+    {
+      "texto": "llegó",
+      "inicioMs": 15719,
+      "finMs": 15933
+    },
+    {
+      "texto": "con",
+      "inicioMs": 15969,
+      "finMs": 16004
+    },
+    {
+      "texto": "la",
+      "inicioMs": 16076,
+      "finMs": 16111
+    },
+    {
+      "texto": "hiperinflación",
+      "inicioMs": 16147,
+      "finMs": 16719
+    },
+    {
+      "texto": "de",
+      "inicioMs": 16754,
+      "finMs": 16790
+    },
+    {
+      "texto": "1989:",
+      "inicioMs": 16861,
+      "finMs": 18361
+    },
+    {
+      "texto": "cerca",
+      "inicioMs": 18469,
+      "finMs": 18647
+    },
+    {
+      "texto": "de",
+      "inicioMs": 18719,
+      "finMs": 18790
+    },
+    {
+      "texto": "5.000",
+      "inicioMs": 18861,
+      "finMs": 19433
+    },
+    {
+      "texto": "por",
+      "inicioMs": 19504,
+      "finMs": 19719
+    },
+    {
+      "texto": "ciento.",
+      "inicioMs": 19837,
+      "finMs": 20361
+    },
+    {
+      "texto": "Entonces,",
+      "inicioMs": 20643,
+      "finMs": 21143
+    },
+    {
+      "texto": "en",
+      "inicioMs": 21179,
+      "finMs": 21214
+    },
+    {
+      "texto": "democracia,",
+      "inicioMs": 21286,
+      "finMs": 21929
+    },
+    {
+      "texto": "los",
+      "inicioMs": 22000,
+      "finMs": 22071
+    },
+    {
+      "texto": "precios",
+      "inicioMs": 22143,
+      "finMs": 22357
+    },
+    {
+      "texto": "se",
+      "inicioMs": 22393,
+      "finMs": 22429
+    },
+    {
+      "texto": "multiplicaron",
+      "inicioMs": 22536,
+      "finMs": 22929
+    },
+    {
+      "texto": "por",
+      "inicioMs": 23000,
+      "finMs": 23071
+    },
+    {
+      "texto": "más",
+      "inicioMs": 23143,
+      "finMs": 23214
+    },
+    {
+      "texto": "de",
+      "inicioMs": 23286,
+      "finMs": 23357
+    },
+    {
+      "texto": "4.000",
+      "inicioMs": 23393,
+      "finMs": 23857
+    },
+    {
+      "texto": "millones.",
+      "inicioMs": 23929,
+      "finMs": 24714
+    },
+    {
+      "texto": "¿Por",
+      "inicioMs": 25410,
+      "finMs": 25456
+    },
+    {
+      "texto": "qué",
+      "inicioMs": 25527,
+      "finMs": 25599
+    },
+    {
+      "texto": "creés",
+      "inicioMs": 25670,
+      "finMs": 25813
+    },
+    {
+      "texto": "que",
+      "inicioMs": 25849,
+      "finMs": 25884
+    },
+    {
+      "texto": "tuvimos",
+      "inicioMs": 25956,
+      "finMs": 26313
+    },
+    {
+      "texto": "tantos",
+      "inicioMs": 26456,
+      "finMs": 26670
+    },
+    {
+      "texto": "años",
+      "inicioMs": 26741,
+      "finMs": 26884
+    },
+    {
+      "texto": "de",
+      "inicioMs": 26920,
+      "finMs": 26956
+    },
+    {
+      "texto": "inflación?",
+      "inicioMs": 26991,
+      "finMs": 27670
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 27810,
+      "finMs": 27841
+    },
+    {
+      "texto": "leemos",
+      "inicioMs": 27877,
+      "finMs": 28127
+    },
+    {
+      "texto": "en",
+      "inicioMs": 28163,
+      "finMs": 28199
+    },
+    {
+      "texto": "los",
+      "inicioMs": 28234,
+      "finMs": 28270
+    },
+    {
+      "texto": "comentarios.",
+      "inicioMs": 28341,
+      "finMs": 29056
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 29190,
+      "finMs": 29237
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 29309,
+      "finMs": 29809
+    },
+    {
+      "texto": "en",
+      "inicioMs": 29844,
+      "finMs": 29880
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 29951,
+      "finMs": 30537
+    }
+  ]
+}

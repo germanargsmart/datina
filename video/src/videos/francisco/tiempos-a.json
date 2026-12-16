@@ -1,0 +1,566 @@
+{
+ "duracionMs": 39020,
+ "tramos": [],
+ "pausas": [
+  [
+   2860,
+   1000
+  ],
+  [
+   6540,
+   500
+  ],
+  [
+   10700,
+   900
+  ],
+  [
+   12820,
+   1100
+  ],
+  [
+   14780,
+   1100
+  ],
+  [
+   18400,
+   600
+  ],
+  [
+   22040,
+   1000
+  ],
+  [
+   27880,
+   900
+  ],
+  [
+   32840,
+   1100
+  ],
+  [
+   36360,
+   400
+  ],
+  [
+   37380,
+   300
+  ],
+  [
+   39020,
+   0
+  ]
+ ],
+ "palabras": [
+  {
+   "texto": "¿Hubo",
+   "inicioMs": 50,
+   "finMs": 276
+  },
+  {
+   "texto": "más",
+   "inicioMs": 293,
+   "finMs": 450
+  },
+  {
+   "texto": "católicos",
+   "inicioMs": 462,
+   "finMs": 827
+  },
+  {
+   "texto": "en",
+   "inicioMs": 854,
+   "finMs": 976
+  },
+  {
+   "texto": "la",
+   "inicioMs": 985,
+   "finMs": 1107
+  },
+  {
+   "texto": "Argentina",
+   "inicioMs": 1116,
+   "finMs": 1482
+  },
+  {
+   "texto": "durante",
+   "inicioMs": 1509,
+   "finMs": 1805
+  },
+  {
+   "texto": "el",
+   "inicioMs": 1827,
+   "finMs": 1949
+  },
+  {
+   "texto": "papado",
+   "inicioMs": 1958,
+   "finMs": 2219
+  },
+  {
+   "texto": "de",
+   "inicioMs": 2239,
+   "finMs": 2361
+  },
+  {
+   "texto": "Francisco?",
+   "inicioMs": 2370,
+   "finMs": 2770
+  },
+  {
+   "texto": "Imaginate",
+   "inicioMs": 3910,
+   "finMs": 4279
+  },
+  {
+   "texto": "un",
+   "inicioMs": 4307,
+   "finMs": 4430
+  },
+  {
+   "texto": "vagón",
+   "inicioMs": 4439,
+   "finMs": 4668
+  },
+  {
+   "texto": "de",
+   "inicioMs": 4685,
+   "finMs": 4808
+  },
+  {
+   "texto": "subte",
+   "inicioMs": 4817,
+   "finMs": 5046
+  },
+  {
+   "texto": "con",
+   "inicioMs": 5063,
+   "finMs": 5221
+  },
+  {
+   "texto": "100",
+   "inicioMs": 5233,
+   "finMs": 5426
+  },
+  {
+   "texto": "adultos",
+   "inicioMs": 5441,
+   "finMs": 5739
+  },
+  {
+   "texto": "de",
+   "inicioMs": 5762,
+   "finMs": 5885
+  },
+  {
+   "texto": "todo",
+   "inicioMs": 5894,
+   "finMs": 6088
+  },
+  {
+   "texto": "el",
+   "inicioMs": 6102,
+   "finMs": 6225
+  },
+  {
+   "texto": "país.",
+   "inicioMs": 6234,
+   "finMs": 6463
+  },
+  {
+   "texto": "En",
+   "inicioMs": 7090,
+   "finMs": 7224
+  },
+  {
+   "texto": "2013,",
+   "inicioMs": 7234,
+   "finMs": 7940
+  },
+  {
+   "texto": "cuando",
+   "inicioMs": 7993,
+   "finMs": 8279
+  },
+  {
+   "texto": "lo",
+   "inicioMs": 8301,
+   "finMs": 8434
+  },
+  {
+   "texto": "eligieron,",
+   "inicioMs": 8444,
+   "finMs": 8998
+  },
+  {
+   "texto": "77",
+   "inicioMs": 9039,
+   "finMs": 9669
+  },
+  {
+   "texto": "se",
+   "inicioMs": 9717,
+   "finMs": 9850
+  },
+  {
+   "texto": "decían",
+   "inicioMs": 9860,
+   "finMs": 10146
+  },
+  {
+   "texto": "católicos.",
+   "inicioMs": 10168,
+   "finMs": 10607
+  },
+  {
+   "texto": "Y",
+   "inicioMs": 11650,
+   "finMs": 11732
+  },
+  {
+   "texto": "en",
+   "inicioMs": 11738,
+   "finMs": 11853
+  },
+  {
+   "texto": "2024:",
+   "inicioMs": 11861,
+   "finMs": 12697
+  },
+  {
+   "texto": "63.",
+   "inicioMs": 13970,
+   "finMs": 14668
+  },
+  {
+   "texto": "Los",
+   "inicioMs": 15930,
+   "finMs": 16090
+  },
+  {
+   "texto": "evangélicos",
+   "inicioMs": 16102,
+   "finMs": 16547
+  },
+  {
+   "texto": "casi",
+   "inicioMs": 16580,
+   "finMs": 16776
+  },
+  {
+   "texto": "no",
+   "inicioMs": 16791,
+   "finMs": 16915
+  },
+  {
+   "texto": "se",
+   "inicioMs": 16925,
+   "finMs": 17049
+  },
+  {
+   "texto": "movieron:",
+   "inicioMs": 17058,
+   "finMs": 17539
+  },
+  {
+   "texto": "de",
+   "inicioMs": 17575,
+   "finMs": 17699
+  },
+  {
+   "texto": "7",
+   "inicioMs": 17709,
+   "finMs": 17940
+  },
+  {
+   "texto": "a",
+   "inicioMs": 17957,
+   "finMs": 18046
+  },
+  {
+   "texto": "9.",
+   "inicioMs": 18053,
+   "finMs": 18320
+  },
+  {
+   "texto": "El",
+   "inicioMs": 19050,
+   "finMs": 19165
+  },
+  {
+   "texto": "grupo",
+   "inicioMs": 19174,
+   "finMs": 19387
+  },
+  {
+   "texto": "que",
+   "inicioMs": 19403,
+   "finMs": 19551
+  },
+  {
+   "texto": "creció",
+   "inicioMs": 19562,
+   "finMs": 19808
+  },
+  {
+   "texto": "fue",
+   "inicioMs": 19827,
+   "finMs": 19974
+  },
+  {
+   "texto": "el",
+   "inicioMs": 19985,
+   "finMs": 20100
+  },
+  {
+   "texto": "que",
+   "inicioMs": 20109,
+   "finMs": 20257
+  },
+  {
+   "texto": "no",
+   "inicioMs": 20268,
+   "finMs": 20383
+  },
+  {
+   "texto": "tiene",
+   "inicioMs": 20391,
+   "finMs": 20605
+  },
+  {
+   "texto": "religión:",
+   "inicioMs": 20621,
+   "finMs": 21064
+  },
+  {
+   "texto": "de",
+   "inicioMs": 21097,
+   "finMs": 21212
+  },
+  {
+   "texto": "13",
+   "inicioMs": 21221,
+   "finMs": 21434
+  },
+  {
+   "texto": "a",
+   "inicioMs": 21450,
+   "finMs": 21533
+  },
+  {
+   "texto": "26.",
+   "inicioMs": 21539,
+   "finMs": 21949
+  },
+  {
+   "texto": "Pero",
+   "inicioMs": 23090,
+   "finMs": 23300
+  },
+  {
+   "texto": "ese",
+   "inicioMs": 23316,
+   "finMs": 23488
+  },
+  {
+   "texto": "viaje",
+   "inicioMs": 23501,
+   "finMs": 23750
+  },
+  {
+   "texto": "venía",
+   "inicioMs": 23769,
+   "finMs": 24017
+  },
+  {
+   "texto": "de",
+   "inicioMs": 24036,
+   "finMs": 24170
+  },
+  {
+   "texto": "lejos:",
+   "inicioMs": 24180,
+   "finMs": 24582
+  },
+  {
+   "texto": "en",
+   "inicioMs": 24612,
+   "finMs": 24746
+  },
+  {
+   "texto": "1995,",
+   "inicioMs": 24756,
+   "finMs": 26152
+  },
+  {
+   "texto": "los",
+   "inicioMs": 26257,
+   "finMs": 26429
+  },
+  {
+   "texto": "católicos",
+   "inicioMs": 26442,
+   "finMs": 26844
+  },
+  {
+   "texto": "eran",
+   "inicioMs": 26874,
+   "finMs": 27084
+  },
+  {
+   "texto": "87.",
+   "inicioMs": 27100,
+   "finMs": 27770
+  },
+  {
+   "texto": "Entonces,",
+   "inicioMs": 28830,
+   "finMs": 29339
+  },
+  {
+   "texto": "con",
+   "inicioMs": 29377,
+   "finMs": 29546
+  },
+  {
+   "texto": "un",
+   "inicioMs": 29559,
+   "finMs": 29691
+  },
+  {
+   "texto": "papa",
+   "inicioMs": 29701,
+   "finMs": 29908
+  },
+  {
+   "texto": "de",
+   "inicioMs": 29924,
+   "finMs": 30056
+  },
+  {
+   "texto": "Flores,",
+   "inicioMs": 30066,
+   "finMs": 30499
+  },
+  {
+   "texto": "siguieron",
+   "inicioMs": 30532,
+   "finMs": 30927
+  },
+  {
+   "texto": "siendo",
+   "inicioMs": 30957,
+   "finMs": 31240
+  },
+  {
+   "texto": "mayoría,",
+   "inicioMs": 31261,
+   "finMs": 31732
+  },
+  {
+   "texto": "aunque",
+   "inicioMs": 31767,
+   "finMs": 32050
+  },
+  {
+   "texto": "cada",
+   "inicioMs": 32071,
+   "finMs": 32278
+  },
+  {
+   "texto": "vez",
+   "inicioMs": 32294,
+   "finMs": 32463
+  },
+  {
+   "texto": "menor.",
+   "inicioMs": 32476,
+   "finMs": 32759
+  },
+  {
+   "texto": "¿Y",
+   "inicioMs": 33990,
+   "finMs": 34108
+  },
+  {
+   "texto": "en",
+   "inicioMs": 34117,
+   "finMs": 34236
+  },
+  {
+   "texto": "tu",
+   "inicioMs": 34245,
+   "finMs": 34363
+  },
+  {
+   "texto": "familia,",
+   "inicioMs": 34372,
+   "finMs": 34795
+  },
+  {
+   "texto": "cambió",
+   "inicioMs": 34827,
+   "finMs": 35080
+  },
+  {
+   "texto": "algo",
+   "inicioMs": 35100,
+   "finMs": 35286
+  },
+  {
+   "texto": "entre",
+   "inicioMs": 35300,
+   "finMs": 35520
+  },
+  {
+   "texto": "tus",
+   "inicioMs": 35536,
+   "finMs": 35688
+  },
+  {
+   "texto": "abuelos",
+   "inicioMs": 35700,
+   "finMs": 35987
+  },
+  {
+   "texto": "y",
+   "inicioMs": 36009,
+   "finMs": 36094
+  },
+  {
+   "texto": "vos?",
+   "inicioMs": 36100,
+   "finMs": 36286
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 36810,
+   "finMs": 36948
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 36959,
+   "finMs": 37295
+  },
+  {
+   "texto": "Más",
+   "inicioMs": 37730,
+   "finMs": 37921
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 37935,
+   "finMs": 38380
+  },
+  {
+   "texto": "en",
+   "inicioMs": 38413,
+   "finMs": 38562
+  },
+  {
+   "texto": "Datina.",
+   "inicioMs": 38573,
+   "finMs": 38933
+  }
+ ]
+}

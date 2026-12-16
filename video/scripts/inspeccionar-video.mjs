@@ -64,7 +64,11 @@ const correr = (programa, argumentos, opciones = {}) => {
 const inputProps = conGuias ? { mostrarGuias: true } : {};
 console.log("Armando el proyecto...");
 const serveUrl = await bundle({ entryPoint: "src/index.ts", rspack: true, outDir: `${CARPETA}/.armado` });
-const comp = await selectComposition({ serveUrl, id, inputProps });
+// En la nube el navegador que baja Remotion no confía en el certificado del proxy (no llegan las letras de Google): con
+// CHROME=$PWD/scripts/chrome-nube.sh usa ese otro
+// (22 de diciembre de 2026), que pasa por el proxy con su certificado
+const navegador = process.env.CHROME || null;
+const comp = await selectComposition({ serveUrl, id, inputProps, browserExecutable: navegador });
 const { durationInFrames: dur, fps } = comp;
 const marcas = comp.props?.marcas;
 
@@ -111,6 +115,7 @@ const remotion = [
   "--timeout=120000",
   `--concurrency=${concurrencia}`,
 ];
+if (navegador) remotion.push(`--browser-executable=${navegador}`);
 if (conGuias) {
   writeFileSync(`${trabajoDir}/props.json`, JSON.stringify(inputProps));
   remotion.push(`--props=${trabajoDir}/props.json`);

@@ -1,0 +1,569 @@
+[
+  {
+    "text": "25",
+    "startMs": 0,
+    "endMs": 560,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 640,
+    "endMs": 720,
+    "timestampMs": 640,
+    "confidence": 1
+  },
+  {
+    "text": "mayo",
+    "startMs": 800,
+    "endMs": 1040,
+    "timestampMs": 800,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 1080,
+    "endMs": 1120,
+    "timestampMs": 1080,
+    "confidence": 1
+  },
+  {
+    "text": "1810.",
+    "startMs": 1280,
+    "endMs": 2720,
+    "timestampMs": 1280,
+    "confidence": 1
+  },
+  {
+    "text": "Llevás",
+    "startMs": 2773,
+    "endMs": 3040,
+    "timestampMs": 2773,
+    "confidence": 1
+  },
+  {
+    "text": "una",
+    "startMs": 3120,
+    "endMs": 3200,
+    "timestampMs": 3120,
+    "confidence": 1
+  },
+  {
+    "text": "hoja",
+    "startMs": 3280,
+    "endMs": 3440,
+    "timestampMs": 3280,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 3520,
+    "endMs": 3680,
+    "timestampMs": 3520,
+    "confidence": 1
+  },
+  {
+    "text": "puede",
+    "startMs": 3760,
+    "endMs": 3920,
+    "timestampMs": 3760,
+    "confidence": 1
+  },
+  {
+    "text": "cambiar",
+    "startMs": 3960,
+    "endMs": 4240,
+    "timestampMs": 3960,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 4280,
+    "endMs": 4320,
+    "timestampMs": 4280,
+    "confidence": 1
+  },
+  {
+    "text": "gobierno.",
+    "startMs": 4400,
+    "endMs": 5200,
+    "timestampMs": 4400,
+    "confidence": 1
+  },
+  {
+    "text": "French",
+    "startMs": 5440,
+    "endMs": 5760,
+    "timestampMs": 5440,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 5787,
+    "endMs": 5813,
+    "timestampMs": 5787,
+    "confidence": 1
+  },
+  {
+    "text": "Beruti",
+    "startMs": 5840,
+    "endMs": 6240,
+    "timestampMs": 5840,
+    "confidence": 1
+  },
+  {
+    "text": "te",
+    "startMs": 6320,
+    "endMs": 6400,
+    "timestampMs": 6320,
+    "confidence": 1
+  },
+  {
+    "text": "abren",
+    "startMs": 6440,
+    "endMs": 6720,
+    "timestampMs": 6440,
+    "confidence": 1
+  },
+  {
+    "text": "paso.",
+    "startMs": 6827,
+    "endMs": 7360,
+    "timestampMs": 6827,
+    "confidence": 1
+  },
+  {
+    "text": "Golpean",
+    "startMs": 7400,
+    "endMs": 7760,
+    "timestampMs": 7400,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 7800,
+    "endMs": 7840,
+    "timestampMs": 7800,
+    "confidence": 1
+  },
+  {
+    "text": "puerta",
+    "startMs": 7920,
+    "endMs": 8160,
+    "timestampMs": 7920,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 8240,
+    "endMs": 8320,
+    "timestampMs": 8240,
+    "confidence": 1
+  },
+  {
+    "text": "Cabildo.",
+    "startMs": 8400,
+    "endMs": 9120,
+    "timestampMs": 8400,
+    "confidence": 1
+  },
+  {
+    "text": "Leiva",
+    "startMs": 9200,
+    "endMs": 9440,
+    "timestampMs": 9200,
+    "confidence": 1
+  },
+  {
+    "text": "sale",
+    "startMs": 9560,
+    "endMs": 9680,
+    "timestampMs": 9560,
+    "confidence": 1
+  },
+  {
+    "text": "al",
+    "startMs": 9720,
+    "endMs": 9760,
+    "timestampMs": 9720,
+    "confidence": 1
+  },
+  {
+    "text": "balcón,",
+    "startMs": 9840,
+    "endMs": 10480,
+    "timestampMs": 9840,
+    "confidence": 1
+  },
+  {
+    "text": "mira",
+    "startMs": 10520,
+    "endMs": 10640,
+    "timestampMs": 10520,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 10720,
+    "endMs": 10800,
+    "timestampMs": 10720,
+    "confidence": 1
+  },
+  {
+    "text": "plaza",
+    "startMs": 10880,
+    "endMs": 11200,
+    "timestampMs": 10880,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 11360,
+    "endMs": 11440,
+    "timestampMs": 11360,
+    "confidence": 1
+  },
+  {
+    "text": "pregunta:",
+    "startMs": 11520,
+    "endMs": 12000,
+    "timestampMs": 11520,
+    "confidence": 1
+  },
+  {
+    "text": "¿dónde",
+    "startMs": 12240,
+    "endMs": 12480,
+    "timestampMs": 12240,
+    "confidence": 1
+  },
+  {
+    "text": "está",
+    "startMs": 12560,
+    "endMs": 12680,
+    "timestampMs": 12560,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 12720,
+    "endMs": 12760,
+    "timestampMs": 12720,
+    "confidence": 1
+  },
+  {
+    "text": "pueblo?",
+    "startMs": 12800,
+    "endMs": 13600,
+    "timestampMs": 12800,
+    "confidence": 1
+  },
+  {
+    "text": "La",
+    "startMs": 13640,
+    "endMs": 13680,
+    "timestampMs": 13640,
+    "confidence": 1
+  },
+  {
+    "text": "campana",
+    "startMs": 13760,
+    "endMs": 14160,
+    "timestampMs": 13760,
+    "confidence": 1
+  },
+  {
+    "text": "no",
+    "startMs": 14240,
+    "endMs": 14320,
+    "timestampMs": 14240,
+    "confidence": 1
+  },
+  {
+    "text": "tiene",
+    "startMs": 14400,
+    "endMs": 14640,
+    "timestampMs": 14400,
+    "confidence": 1
+  },
+  {
+    "text": "badajo.",
+    "startMs": 14720,
+    "endMs": 15360,
+    "timestampMs": 14720,
+    "confidence": 1
+  },
+  {
+    "text": "No",
+    "startMs": 15400,
+    "endMs": 15440,
+    "timestampMs": 15400,
+    "confidence": 1
+  },
+  {
+    "text": "puede",
+    "startMs": 15600,
+    "endMs": 15760,
+    "timestampMs": 15600,
+    "confidence": 1
+  },
+  {
+    "text": "llamar",
+    "startMs": 15800,
+    "endMs": 16000,
+    "timestampMs": 15800,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 16040,
+    "endMs": 16080,
+    "timestampMs": 16040,
+    "confidence": 1
+  },
+  {
+    "text": "nadie.",
+    "startMs": 16160,
+    "endMs": 16800,
+    "timestampMs": 16160,
+    "confidence": 1
+  },
+  {
+    "text": "Entonces,",
+    "startMs": 16920,
+    "endMs": 17600,
+    "timestampMs": 16920,
+    "confidence": 1
+  },
+  {
+    "text": "desde",
+    "startMs": 17680,
+    "endMs": 17800,
+    "timestampMs": 17680,
+    "confidence": 1
+  },
+  {
+    "text": "abajo,",
+    "startMs": 17840,
+    "endMs": 18400,
+    "timestampMs": 17840,
+    "confidence": 1
+  },
+  {
+    "text": "amenazan",
+    "startMs": 18560,
+    "endMs": 18960,
+    "timestampMs": 18560,
+    "confidence": 1
+  },
+  {
+    "text": "con",
+    "startMs": 19040,
+    "endMs": 19120,
+    "timestampMs": 19040,
+    "confidence": 1
+  },
+  {
+    "text": "abrir",
+    "startMs": 19160,
+    "endMs": 19360,
+    "timestampMs": 19160,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 19400,
+    "endMs": 19440,
+    "timestampMs": 19400,
+    "confidence": 1
+  },
+  {
+    "text": "cuarteles.",
+    "startMs": 19520,
+    "endMs": 20400,
+    "timestampMs": 19520,
+    "confidence": 1
+  },
+  {
+    "text": "Leen",
+    "startMs": 20480,
+    "endMs": 20720,
+    "timestampMs": 20480,
+    "confidence": 1
+  },
+  {
+    "text": "tu",
+    "startMs": 20800,
+    "endMs": 20880,
+    "timestampMs": 20800,
+    "confidence": 1
+  },
+  {
+    "text": "hoja",
+    "startMs": 20960,
+    "endMs": 21120,
+    "timestampMs": 20960,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 21160,
+    "endMs": 21200,
+    "timestampMs": 21160,
+    "confidence": 1
+  },
+  {
+    "text": "voz",
+    "startMs": 21280,
+    "endMs": 21400,
+    "timestampMs": 21280,
+    "confidence": 1
+  },
+  {
+    "text": "alta.",
+    "startMs": 21440,
+    "endMs": 22000,
+    "timestampMs": 21440,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 22040,
+    "endMs": 22080,
+    "timestampMs": 22040,
+    "confidence": 1
+  },
+  {
+    "text": "todos",
+    "startMs": 22240,
+    "endMs": 22560,
+    "timestampMs": 22240,
+    "confidence": 1
+  },
+  {
+    "text": "gritan",
+    "startMs": 22600,
+    "endMs": 22880,
+    "timestampMs": 22600,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 22920,
+    "endMs": 22960,
+    "timestampMs": 22920,
+    "confidence": 1
+  },
+  {
+    "text": "sí.",
+    "startMs": 23040,
+    "endMs": 23600,
+    "timestampMs": 23040,
+    "confidence": 1
+  },
+  {
+    "text": "Esa",
+    "startMs": 23640,
+    "endMs": 23760,
+    "timestampMs": 23640,
+    "confidence": 1
+  },
+  {
+    "text": "tarde",
+    "startMs": 23840,
+    "endMs": 24160,
+    "timestampMs": 23840,
+    "confidence": 1
+  },
+  {
+    "text": "juran",
+    "startMs": 24200,
+    "endMs": 24480,
+    "timestampMs": 24200,
+    "confidence": 1
+  },
+  {
+    "text": "Saavedra,",
+    "startMs": 24560,
+    "endMs": 25200,
+    "timestampMs": 24560,
+    "confidence": 1
+  },
+  {
+    "text": "Belgrano,",
+    "startMs": 25320,
+    "endMs": 25920,
+    "timestampMs": 25320,
+    "confidence": 1
+  },
+  {
+    "text": "Castelli",
+    "startMs": 26080,
+    "endMs": 26480,
+    "timestampMs": 26080,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 26560,
+    "endMs": 26640,
+    "timestampMs": 26560,
+    "confidence": 1
+  },
+  {
+    "text": "Moreno.",
+    "startMs": 26800,
+    "endMs": 27360,
+    "timestampMs": 26800,
+    "confidence": 1
+  },
+  {
+    "text": "Preguntaban",
+    "startMs": 27413,
+    "endMs": 27920,
+    "timestampMs": 27413,
+    "confidence": 1
+  },
+  {
+    "text": "dónde",
+    "startMs": 28000,
+    "endMs": 28240,
+    "timestampMs": 28000,
+    "confidence": 1
+  },
+  {
+    "text": "estaba",
+    "startMs": 28320,
+    "endMs": 28480,
+    "timestampMs": 28320,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 28560,
+    "endMs": 28640,
+    "timestampMs": 28560,
+    "confidence": 1
+  },
+  {
+    "text": "pueblo.",
+    "startMs": 28680,
+    "endMs": 29360,
+    "timestampMs": 28680,
+    "confidence": 1
+  },
+  {
+    "text": "Estaba",
+    "startMs": 29480,
+    "endMs": 29760,
+    "timestampMs": 29480,
+    "confidence": 1
+  },
+  {
+    "text": "ahí.",
+    "startMs": 29840,
+    "endMs": 30320,
+    "timestampMs": 29840,
+    "confidence": 1
+  }
+]

@@ -1,0 +1,12 @@
+territorio,anio,divorcios,poblacion,tasa_por_mil,origen_tasa,divorcios_cada_100_matrimonios,que_cuenta,fuente
+Costa Rica,2024,13181,,2.5,publicada,,registrados,"ONU, Demographic Yearbook 2024, tabla 24"
+Brasil,2024,428301,212583750,2.01,calculada,45.7,judiciales de primera instancia y por escritura,"IBGE, Registro Civil 2024, por Agencia Gov (y poblacion IBGE 2024)"
+Cuba,2023,20570,,2.0,publicada,,registrados,"ONU, Demographic Yearbook 2024, tabla 24"
+Chile,2023,38093,19658835,1.94,calculada,59.3,registrados,"Registro Civil de Chile, por Emol (poblacion Banco Mundial)"
+Ciudad de Buenos Aires,2025,5351,,1.7,publicada,56.0,inscriptos,"IDECBA, informe 2068"
+Ecuador,2024,25555,,1.42,publicada (vista solo en prensa),,registrados,"INEC, por prensa y buscador"
+Provincia de Buenos Aires,2025,23621,17443372,1.35,calculada,51.4,sin aclarar en la fuente,"Registro de las Personas, datos abiertos PBA (poblacion INDEC)"
+Mexico,2025,155254,131946900,1.18,calculada,31.6,registrados,"INEGI, Estadistica de Divorcios 2025 (poblacion Banco Mundial)"
+Panama,2023,3281,,0.7,publicada,,registrados,"ONU, Demographic Yearbook 2024, tabla 24"
+Guatemala,2023,10250,,0.6,publicada,,registrados,"ONU, Demographic Yearbook 2024, tabla 24"
+Peru,2023,16538,,0.5,publicada,,registrados,"ONU, Demographic Yearbook 2024, tabla 24"

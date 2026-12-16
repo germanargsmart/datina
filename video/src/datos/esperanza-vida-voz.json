@@ -1,0 +1,128 @@
+{
+ "titulo": "¿Se vive lo mismo en toda la Argentina?",
+ "conclusion": "La diferencia en la esperanza de vida llega a más de 7 años.",
+ "temaVariedad": [
+  "vida"
+ ],
+ "frases": [
+  {
+   "id": "nacer",
+   "texto": "En la Argentina, el lugar donde nacés puede definir cuántos años vivís.",
+   "pausa": 700,
+   "ve": "El lugar donde nacés puede definir cuántos años vivís",
+   "enfasis": ""
+  },
+  {
+   "id": "exageracion",
+   "texto": "No es una exageración:",
+   "pausa": 350,
+   "ve": "No es una exageración",
+   "enfasis": ""
+  },
+  {
+   "id": "indec",
+   "texto": "según los datos del INDEC,",
+   "pausa": 0,
+   "ve": "INDEC, 2022, por jurisdicción de residencia",
+   "enfasis": ""
+  },
+  {
+   "id": "siete",
+   "texto": "la diferencia en la esperanza de vida llega a más de 7 años.",
+   "pausa": 850,
+   "ve": "Esperanza de vida, más de 7 años de diferencia",
+   "enfasis": "7"
+  },
+  {
+   "id": "condicion",
+   "texto": "Si la mortalidad se mantuviera como en 2022,",
+   "pausa": 200,
+   "ve": "Si la mortalidad se mantuviera como en 2022",
+   "enfasis": "2022"
+  },
+  {
+   "id": "nacida",
+   "texto": "una persona nacida en la Ciudad de Buenos Aires",
+   "pausa": 0,
+   "ve": "Ciudad de Buenos Aires",
+   "enfasis": ""
+  },
+  {
+   "id": "caba",
+   "texto": "viviría, en promedio, 79 años.",
+   "pausa": 600,
+   "ve": "79 años, en promedio",
+   "enfasis": "79"
+  },
+  {
+   "id": "chaco",
+   "texto": "En Chaco, 72.",
+   "pausa": 950,
+   "ve": "Chaco, 72 años",
+   "enfasis": "72"
+  },
+  {
+   "id": "cambia",
+   "texto": "¿Qué más cambia entre un lugar y el otro?",
+   "pausa": 500,
+   "ve": "¿Qué más cambia?",
+   "enfasis": ""
+  },
+  {
+   "id": "cobertura",
+   "texto": "La cobertura de salud.",
+   "pausa": 600,
+   "ve": "La cobertura de salud. Con obra social, prepaga o plan estatal. Censo 2022",
+   "enfasis": ""
+  },
+  {
+   "id": "lugar",
+   "texto": "En la Ciudad de Buenos Aires,",
+   "pausa": 0,
+   "ve": "El mapa de la Ciudad se entinta",
+   "enfasis": ""
+  },
+  {
+   "id": "cien",
+   "texto": "la tienen 84 de cada 100 personas.",
+   "pausa": 700,
+   "ve": "84 de cada 100 en la Ciudad de Buenos Aires",
+   "enfasis": "84"
+  },
+  {
+   "id": "cien-chaco",
+   "texto": "En Chaco, 48.",
+   "pausa": 1100,
+   "ve": "48 de cada 100 en Chaco",
+   "enfasis": "48"
+  },
+  {
+   "id": "realidades",
+   "texto": "Dos realidades muy distintas dentro del mismo país.",
+   "pausa": 750,
+   "ve": "Dos realidades muy distintas dentro del mismo país",
+   "enfasis": ""
+  },
+  {
+   "id": "pregunta",
+   "texto": "¿Vos qué creés que pesa en esos 7 años?",
+   "pausa": 600,
+   "ve": "La pregunta. Estos datos no muestran la causa",
+   "enfasis": "7"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol, DATINA y datina.com.ar en blanco, sin la frase escrita, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

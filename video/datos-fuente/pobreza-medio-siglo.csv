@@ -1,0 +1,11 @@
+dato,valor,fuente
+pobres_1974_max,5.1009,"Datina, a partir de la EPH del Gran Buenos Aires"
+poblacion_1974,25.6280,"INDEC-CELADE"
+poblacion_hoy,46.4670,"INDEC, proyecciones base Censo 2022"
+region_1980,40.5000,"CEPAL, Panorama Social 2014"
+argentina_1980,10.4000,"CEPAL, Magnitud de la pobreza en los años ochenta"
+region_2025,24.4000,"CEPALSTAT 3328, total nacional"
+argentina_2025,26.1000,"CEPALSTAT 3328, área urbana"
+ocho_desde_2011,-18.1114,"CEPALSTAT 3328 y población del Banco Mundial"
+ocho_desde_2012,-12.2293,"CEPALSTAT 3328 y población del Banco Mundial"
+argentina_desde_2011,2.2440,"CEPALSTAT 3328 y población del Banco Mundial"

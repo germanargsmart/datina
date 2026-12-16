@@ -1,0 +1,24 @@
+{
+ "anio": 2026,
+ "fuente": "Ley 22.847 e INDEC (2026)",
+ "diputados": 257,
+ "jurisdicciones": 24,
+ "piso": 5,
+ "menorPorPoblacion": 1,
+ "mayor": {
+  "codigo": "06",
+  "nombre": "Buenos Aires",
+  "bancas": 70,
+  "poblacion": 17453039,
+  "hab": 249329
+ },
+ "menor": {
+  "codigo": "94",
+  "nombre": "Tierra del Fuego",
+  "bancas": 5,
+  "poblacion": 182744,
+  "hab": 36549
+ },
+ "veces": 6.821773509535144,
+ "vecesElectores": 6.256726670329456
+}

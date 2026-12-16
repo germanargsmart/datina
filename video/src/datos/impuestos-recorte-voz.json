@@ -1,0 +1,93 @@
+{
+ "titulo": "¿Cuántos días del año trabajás para el Estado?",
+ "conclusion": "Recién el 30 de junio empezás a trabajar para vos.",
+ "temaVariedad": [
+  "estad"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Cuántos días del año trabajás para el Estado?",
+   "pausa": 550,
+   "ve": "1-portada",
+   "enfasis": ""
+  },
+  {
+   "id": "fichas",
+   "texto": "Para un sueldo bruto de dos millones de pesos, la respuesta está en este laberinto: 365 fichas, una por día.",
+   "pausa": 500,
+   "ve": "1-portada",
+   "enfasis": ""
+  },
+  {
+   "id": "imagina",
+   "texto": "Imaginá que los impuestos y aportes se pagan juntos, desde el comienzo.",
+   "pausa": 450,
+   "ve": "2-enero-abril",
+   "enfasis": ""
+  },
+  {
+   "id": "meses",
+   "texto": "Enero, febrero, marzo y abril se van antes de que cobres: lo que te descuentan y lo que paga tu empleador por tenerte en blanco.",
+   "pausa": 600,
+   "ve": "2-enero-abril",
+   "enfasis": ""
+  },
+  {
+   "id": "mayo",
+   "texto": "Mayo y casi todo junio se consumen en cada compra, con impuestos metidos en los precios, como el IVA.",
+   "pausa": 650,
+   "ve": "3-mayo-junio",
+   "enfasis": ""
+  },
+  {
+   "id": "total",
+   "texto": "Son unos 180 días.",
+   "pausa": 650,
+   "ve": "3-mayo-junio",
+   "enfasis": ""
+  },
+  {
+   "id": "nacion",
+   "texto": "La mayor parte va a la Nación, sobre todo a jubilaciones, y a las obras sociales.",
+   "pausa": 450,
+   "ve": "4-reparto",
+   "enfasis": ""
+  },
+  {
+   "id": "resto",
+   "texto": "El resto, a provincias y municipios, que también sostienen escuelas y hospitales.",
+   "pausa": 700,
+   "ve": "4-reparto",
+   "enfasis": ""
+  },
+  {
+   "id": "junio",
+   "texto": "Recién el 30 de junio empezás a trabajar para vos.",
+   "pausa": 700,
+   "ve": "5-final",
+   "enfasis": ""
+  },
+  {
+   "id": "parece",
+   "texto": "¿Te parece mucho, poco o lo justo?",
+   "pausa": 500,
+   "ve": "5-final",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 600,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol, DATINA y datina.com.ar en blanco, sin la frase escrita, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

@@ -17,7 +17,7 @@ Lo que no se analizó: el sonido (v1 y v4 tienen pista de audio). Las tipografí
 2. `01-base.md`: lo que comparten todas las familias (cadencia, unidades, ritmo, color).
 3. El archivo de la familia que se va a usar, en `familias/`.
 4. `05-remotion.md`: cómo se escribe en código.
-5. `../REGLAS.md`: lo que vale hoy cuando el video es de Datina (identidad del sitio, sonido, zonas y decisiones abiertas). De dónde sale cada regla, con su fecha: `../BITACORA.md`. `07-datina.md` solo dice dónde quedó cada cosa.
+5. `../REGLAS.md`: lo que vale hoy cuando el video es de Datina (identidad del sitio, sonido, zonas y decisiones abiertas). De dónde sale cada regla, con su fecha: `../BITACORA.md`. `07-datina.md` solo dice dónde quedó cada cosa. Cómo se guarda el trabajo en el repositorio privado: `08-copia-privada.md`.
 
 `02-movimiento.md`, `03-transiciones.md` y `04-texturas.md` son catálogos: se consultan por la receta que haga falta.
 
@@ -75,3 +75,8 @@ Las tipografías de los informes son siempre candidatas por parecido, nunca iden
 `fuentes/informe-v7-motor-vox.md` no analiza un video: reúne los repositorios y bibliotecas del motor Vox v2 (diciembre de 2026), con su licencia y lo que se tomó de cada uno. Las reglas que salieron de ahí están en `../BITACORA.md`, "Motor Vox v2", y lo que vale hoy en `../REGLAS.md`.
 
 `fuentes/informe-v8-instagram-atencion.md` mira tres cuentas de Instagram sobre ganchos, ritmo y edición (Kallaway, Chris Moran y seo.bros, del 1 al 15 de diciembre de 2026): los tres reels que pasó el autor cuadro por cuadro, lo que publicaron esas dos semanas, un video largo de Kallaway sobre los ganchos y su marco de los "ladrillos", qué le sirve a Datina y una receta propuesta de corte por coincidencia. Es nivel C y no cambia ninguna regla: el resumen está en `../ATENCION.md`, punto 9.
+
+`fuentes/informe-v10-argenmetricas.md` mira los 44 reels de @argenmetricas (del 13 de noviembre al 19 de diciembre de 2026): los 10 más vistos y tres de contraste cuadro por cuadro, qué tienen en común los más vistos (rankings de provincias en plata y seguridad, descartar temprano una respuesta y un final que vuelve al comienzo), qué tablas de Datina cubren esos temas y cinco ideas de reels con un corte propio. Es nivel C y no cambia ninguna regla: el resumen está en `../ATENCION.md`, punto 10.
+
+`fuentes/informe-v14-mapas-y-datos-en-instagram.md` mira reels de datos y de animación con producción alta (@matiasalegim, @histo.viz, @monachalabi y otros, 27 de diciembre de 2026), los compara con los reels aprobados de Datina y lista las herramientas para hacer 3D. Es investigación, no reglas.
+

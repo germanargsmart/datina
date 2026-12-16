@@ -1,0 +1,151 @@
+{
+  "duracionMs": 12656,
+  "tramos": [
+    [
+      0,
+      12656
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "A",
+      "inicioMs": 20,
+      "finMs": 71
+    },
+    {
+      "texto": "su",
+      "inicioMs": 143,
+      "finMs": 214
+    },
+    {
+      "texto": "propio",
+      "inicioMs": 286,
+      "finMs": 429
+    },
+    {
+      "texto": "ritmo,",
+      "inicioMs": 500,
+      "finMs": 1071
+    },
+    {
+      "texto": "Chile",
+      "inicioMs": 1143,
+      "finMs": 1357
+    },
+    {
+      "texto": "tarda",
+      "inicioMs": 1393,
+      "finMs": 1643
+    },
+    {
+      "texto": "24",
+      "inicioMs": 1714,
+      "finMs": 2286
+    },
+    {
+      "texto": "años.",
+      "inicioMs": 2429,
+      "finMs": 2929
+    },
+    {
+      "texto": "Uruguay,",
+      "inicioMs": 3071,
+      "finMs": 3643
+    },
+    {
+      "texto": "35.",
+      "inicioMs": 3714,
+      "finMs": 4643
+    },
+    {
+      "texto": "Colombia,",
+      "inicioMs": 4714,
+      "finMs": 5286
+    },
+    {
+      "texto": "39.",
+      "inicioMs": 5321,
+      "finMs": 6286
+    },
+    {
+      "texto": "Los",
+      "inicioMs": 6357,
+      "finMs": 6429
+    },
+    {
+      "texto": "tres",
+      "inicioMs": 6536,
+      "finMs": 6643
+    },
+    {
+      "texto": "ya",
+      "inicioMs": 6786,
+      "finMs": 6857
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 6893,
+      "finMs": 6929
+    },
+    {
+      "texto": "lograron:",
+      "inicioMs": 7000,
+      "finMs": 7643
+    },
+    {
+      "texto": "en",
+      "inicioMs": 7679,
+      "finMs": 7714
+    },
+    {
+      "texto": "1995,",
+      "inicioMs": 7786,
+      "finMs": 9071
+    },
+    {
+      "texto": "en",
+      "inicioMs": 9143,
+      "finMs": 9214
+    },
+    {
+      "texto": "2010",
+      "inicioMs": 9250,
+      "finMs": 9786
+    },
+    {
+      "texto": "y",
+      "inicioMs": 9929,
+      "finMs": 9964
+    },
+    {
+      "texto": "en",
+      "inicioMs": 10000,
+      "finMs": 10071
+    },
+    {
+      "texto": "2013.",
+      "inicioMs": 10107,
+      "finMs": 11000
+    },
+    {
+      "texto": "La",
+      "inicioMs": 11040,
+      "finMs": 11071
+    },
+    {
+      "texto": "Argentina,",
+      "inicioMs": 11357,
+      "finMs": 11929
+    },
+    {
+      "texto": "todavía",
+      "inicioMs": 12000,
+      "finMs": 12286
+    },
+    {
+      "texto": "no.",
+      "inicioMs": 12357,
+      "finMs": 12656
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "frases": [
+  {
+   "id": "f0",
+   "texto": "¿Cómo lo ves en tu provincia?",
+   "pausa": 0
+  },
+  {
+   "id": "f1",
+   "texto": "Te leemos.",
+   "pausa": 0
+  },
+  {
+   "id": "f2",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0
+  }
+ ]
+}

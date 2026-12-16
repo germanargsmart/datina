@@ -1,0 +1,77 @@
+{
+  "pregunta": "¿Cuántos ceros le sacó la Argentina a su moneda?",
+  "cierre": {
+    "pregunta": "¿Por qué creés que tuvimos tantos años de inflación?",
+    "leemos": "Te leemos en los comentarios"
+  },
+  "temaVariedad": [
+    "cero"
+  ],
+  "anioMide": 1943,
+  "anioUlt": 2025,
+  "mesUlt": "2026-10",
+  "conDos": 65,
+  "casi": 5000,
+  "frases": [
+    {
+      "parte": "gancho",
+      "id": "respuesta",
+      "texto": "La Argentina le sacó 13 ceros a su moneda desde 1970.",
+      "pausa": 250,
+      "enfasis": "13"
+    },
+    {
+      "parte": "gancho",
+      "id": "democracia",
+      "texto": "Y 7 desde la vuelta de la democracia.",
+      "pausa": 350,
+      "enfasis": "7"
+    },
+    {
+      "parte": "fondo",
+      "id": "cambios",
+      "texto": "Cuatro cambios de moneda distintos para borrar lo que fue sumando la inflación.",
+      "pausa": 800,
+      "enfasis": "Cuatro"
+    },
+    {
+      "parte": "fondo",
+      "id": "vivimos",
+      "texto": "Desde 1943, casi 8 de cada 10 años cerraron con al menos dos dígitos.",
+      "pausa": 350,
+      "enfasis": "8"
+    },
+    {
+      "parte": "giro",
+      "id": "pico",
+      "texto": "El pico llegó con la hiperinflación de 1989: cerca de 5.000 por ciento.",
+      "pausa": 450,
+      "enfasis": "5.000"
+    },
+    {
+      "parte": "entonces",
+      "id": "hoy",
+      "texto": "Entonces, en democracia, los precios se multiplicaron por más de 4.000 millones.",
+      "pausa": 900,
+      "enfasis": "4.000"
+    },
+    {
+      "parte": "cierre",
+      "id": "pregunta",
+      "texto": "¿Por qué creés que tuvimos tantos años de inflación?",
+      "pausa": 300
+    },
+    {
+      "parte": "cierre",
+      "id": "leemos",
+      "texto": "Te leemos en los comentarios.",
+      "pausa": 300
+    },
+    {
+      "parte": "cierre",
+      "id": "datina",
+      "texto": "Más datos, en Datina.",
+      "pausa": 0
+    }
+  ]
+}

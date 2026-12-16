@@ -1,0 +1,61 @@
+{
+ "anio": 2025,
+ "desde": 1991,
+ "fuente": "INDEC (2025)",
+ "china": {
+  "nombre": "China",
+  "parte": 10.466076780917694,
+  "pct": 51.013108332279344,
+  "producto": "Soja y otras semillas"
+ },
+ "eeuu": {
+  "nombre": "Estados Unidos",
+  "parte": 8.95089072614322,
+  "pct": 44.7362229243521,
+  "producto": "Petróleo crudo"
+ },
+ "suiza": {
+  "nombre": "Suiza",
+  "parte": 2.36199568486239,
+  "pct": 98.07737086213703,
+  "producto": "Oro, plata y otros metales preciosos"
+ },
+ "brasil": {
+  "nombre": "Brasil",
+  "parte": 14.658576311322491,
+  "pct": 43.922721229948685,
+  "producto": "Vehículos y autopartes"
+ },
+ "mayores": [
+  {
+   "nombre": "Brasil",
+   "parte": 14.658576311322491,
+   "pct": 43.922721229948685,
+   "producto": "Vehículos y autopartes"
+  },
+  {
+   "nombre": "China",
+   "parte": 10.466076780917694,
+   "pct": 51.013108332279344,
+   "producto": "Soja y otras semillas"
+  },
+  {
+   "nombre": "Estados Unidos",
+   "parte": 8.95089072614322,
+   "pct": 44.7362229243521,
+   "producto": "Petróleo crudo"
+  },
+  {
+   "nombre": "Chile",
+   "parte": 7.173282147689575,
+   "pct": 30.84443101167455,
+   "producto": "Petróleo crudo"
+  },
+  {
+   "nombre": "India",
+   "parte": 5.506584455543081,
+   "pct": 93.80009171015423,
+   "producto": "Aceites"
+  }
+ ]
+}

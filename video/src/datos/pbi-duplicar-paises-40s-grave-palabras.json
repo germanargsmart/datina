@@ -1,0 +1,198 @@
+[
+  {
+    "text": "A",
+    "startMs": 0,
+    "endMs": 71,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "su",
+    "startMs": 143,
+    "endMs": 214,
+    "timestampMs": 143,
+    "confidence": 1
+  },
+  {
+    "text": "propio",
+    "startMs": 286,
+    "endMs": 429,
+    "timestampMs": 286,
+    "confidence": 1
+  },
+  {
+    "text": "ritmo,",
+    "startMs": 500,
+    "endMs": 1071,
+    "timestampMs": 500,
+    "confidence": 1
+  },
+  {
+    "text": "Chile",
+    "startMs": 1143,
+    "endMs": 1357,
+    "timestampMs": 1143,
+    "confidence": 1
+  },
+  {
+    "text": "tarda",
+    "startMs": 1393,
+    "endMs": 1643,
+    "timestampMs": 1393,
+    "confidence": 1
+  },
+  {
+    "text": "24",
+    "startMs": 1714,
+    "endMs": 2286,
+    "timestampMs": 1714,
+    "confidence": 1
+  },
+  {
+    "text": "años.",
+    "startMs": 2429,
+    "endMs": 2929,
+    "timestampMs": 2429,
+    "confidence": 1
+  },
+  {
+    "text": "Uruguay,",
+    "startMs": 3071,
+    "endMs": 3643,
+    "timestampMs": 3071,
+    "confidence": 1
+  },
+  {
+    "text": "35.",
+    "startMs": 3714,
+    "endMs": 4643,
+    "timestampMs": 3714,
+    "confidence": 1
+  },
+  {
+    "text": "Colombia,",
+    "startMs": 4714,
+    "endMs": 5286,
+    "timestampMs": 4714,
+    "confidence": 1
+  },
+  {
+    "text": "39.",
+    "startMs": 5321,
+    "endMs": 6286,
+    "timestampMs": 5321,
+    "confidence": 1
+  },
+  {
+    "text": "Los",
+    "startMs": 6357,
+    "endMs": 6429,
+    "timestampMs": 6357,
+    "confidence": 1
+  },
+  {
+    "text": "tres",
+    "startMs": 6536,
+    "endMs": 6643,
+    "timestampMs": 6536,
+    "confidence": 1
+  },
+  {
+    "text": "ya",
+    "startMs": 6786,
+    "endMs": 6857,
+    "timestampMs": 6786,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 6893,
+    "endMs": 6929,
+    "timestampMs": 6893,
+    "confidence": 1
+  },
+  {
+    "text": "lograron:",
+    "startMs": 7000,
+    "endMs": 7643,
+    "timestampMs": 7000,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 7679,
+    "endMs": 7714,
+    "timestampMs": 7679,
+    "confidence": 1
+  },
+  {
+    "text": "1995,",
+    "startMs": 7786,
+    "endMs": 9071,
+    "timestampMs": 7786,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 9143,
+    "endMs": 9214,
+    "timestampMs": 9143,
+    "confidence": 1
+  },
+  {
+    "text": "2010",
+    "startMs": 9250,
+    "endMs": 9786,
+    "timestampMs": 9250,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 9929,
+    "endMs": 9964,
+    "timestampMs": 9929,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 10000,
+    "endMs": 10071,
+    "timestampMs": 10000,
+    "confidence": 1
+  },
+  {
+    "text": "2013.",
+    "startMs": 10107,
+    "endMs": 11000,
+    "timestampMs": 10107,
+    "confidence": 1
+  },
+  {
+    "text": "La",
+    "startMs": 11036,
+    "endMs": 11071,
+    "timestampMs": 11036,
+    "confidence": 1
+  },
+  {
+    "text": "Argentina,",
+    "startMs": 11357,
+    "endMs": 11929,
+    "timestampMs": 11357,
+    "confidence": 1
+  },
+  {
+    "text": "todavía",
+    "startMs": 12000,
+    "endMs": 12286,
+    "timestampMs": 12000,
+    "confidence": 1
+  },
+  {
+    "text": "no.",
+    "startMs": 12357,
+    "endMs": 12714,
+    "timestampMs": 12357,
+    "confidence": 1
+  }
+]

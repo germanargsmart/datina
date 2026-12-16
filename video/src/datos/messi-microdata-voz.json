@@ -1,0 +1,149 @@
+{
+ "titulo": "¿Qué lo hace a Messi el mejor futbolista de la historia?",
+ "conclusion": "En los Mundiales, nadie está tan arriba en las tres a la vez",
+ "temaVariedad": [
+  "mundi"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Qué lo hace a Messi el mejor futbolista de la historia?",
+   "pausa": 900,
+   "ve": "Messi recortado, en el mismo lugar, cambia de camiseta: de los Juegos de 2008 a Qatar 2022",
+   "enfasis": ""
+  },
+  {
+   "id": "titulos",
+   "texto": "Empecemos por los títulos: son 48, ningún otro juntó tantos.",
+   "pausa": 1500,
+   "ve": "Una línea de tiempo de 2005 a 2026, con un carril por equipo, que suma copas hasta 48. Abajo: \"Lo sigue Marquinhos, con 43 a 45\"",
+   "enfasis": "48,"
+  },
+  {
+   "id": "victorias",
+   "texto": "En los Mundiales ganó 23 partidos, récord. Klose llegó a 17.",
+   "pausa": 1500,
+   "ve": "Sus seis Mundiales, cada uno con su foto y una pelota por partido: 23 pintadas de 34. Después entra Klose, con 17",
+   "enfasis": "23"
+  },
+  {
+   "id": "balones",
+   "texto": "Y suma 8 Balones de Oro: el que sigue tiene 5.",
+   "pausa": 1300,
+   "ve": "Messi recortado y 8 pelotas doradas que caen de a una. Abajo, Cristiano Ronaldo con 5",
+   "enfasis": "8"
+  },
+  {
+   "id": "carrera",
+   "texto": "En toda su carrera convirtió 937 goles: solo Cristiano lo supera.",
+   "pausa": 900,
+   "ve": "Dos barras de goles oficiales que crecen, cada una con su jugador: Messi llega a 937 y Cristiano Ronaldo a 991",
+   "enfasis": "937"
+  },
+  {
+   "id": "pases",
+   "texto": "Pero en asistencias lidera: lleva 400 y pico.",
+   "pausa": 1200,
+   "ve": "Encima de cada barra crece la de asistencias: \"Más de 400\" para Messi y 261 para Cristiano Ronaldo. Arriba: \"Lidera en asistencias: pasó a Puskás, con 404\"",
+   "enfasis": "lidera:"
+  },
+  {
+   "id": "doce",
+   "texto": "Y en 2012 la metió 91 veces: lo máximo en un año.",
+   "pausa": 1200,
+   "ve": "Un contador y 91 pelotas que se encienden: desde la 86 son doradas. Abajo: \"Antes: Gerd Müller, 85 en 1972\"",
+   "enfasis": "91"
+  },
+  {
+   "id": "figura",
+   "texto": "Desde 2009 fue la figura en uno de cada dos partidos.",
+   "pausa": 1400,
+   "ve": "Un punto por partido, 756: se encienden 389, más de la mitad. Abajo, Cristiano Ronaldo con 190, según WhoScored",
+   "enfasis": "dos"
+  },
+  {
+   "id": "mvp",
+   "texto": "En las Copas del Mundo lo premiaron 16 veces: otro récord.",
+   "pausa": 1400,
+   "ve": "Una fila por Copa con sus premios: 1 en 2010, 4 en 2014, 1 en 2018, 5 en 2022, 5 en 2026. Abajo, Cristiano Ronaldo con 9",
+   "enfasis": "16"
+  },
+  {
+   "id": "joven",
+   "texto": "Con 18 años, fue el más joven en hacer y dar un gol ahí.",
+   "pausa": 900,
+   "ve": "La mitad de arriba: su camiseta de 2006, \"18 años\" y \"Un gol y una asistencia en el mismo partido, contra Serbia y Montenegro\"",
+   "enfasis": "18"
+  },
+  {
+   "id": "viejo",
+   "texto": "Lo repitió a los 39: a esa edad, nadie lo había hecho.",
+   "pausa": 1300,
+   "ve": "La mitad de abajo: Messi en 2026, \"39 años\" y \"contra Egipto\"",
+   "enfasis": "39:"
+  },
+  {
+   "id": "corre",
+   "texto": "En la fase de grupos de 2026 corrió menos que todos: último entre 618.",
+   "pausa": 700,
+   "ve": "Una fila de 618 jugadores, uno por punto. El último es Messi, parado",
+   "enfasis": "último"
+  },
+  {
+   "id": "goleador",
+   "texto": "Pero fue el goleador de esa etapa.",
+   "pausa": 1400,
+   "ve": "\"Goleador\", con la medalla del primer puesto y 6 pelotas. Abajo: \"Los que siguen, 4\"",
+   "enfasis": "goleador"
+  },
+  {
+   "id": "goles",
+   "texto": "Entre sus seis Mundiales convirtió 21: uno menos que Mbappé.",
+   "pausa": 1100,
+   "ve": "Arriba, \"21 goles\" con la medalla del segundo puesto. Una carrera de pelotas: Mbappé llega a 22 y Messi a 21",
+   "enfasis": "21:"
+  },
+  {
+   "id": "asistencias",
+   "texto": "En asistencias está arriba de todos: dio 12.",
+   "pausa": 1500,
+   "ve": "Una cancha con los 12 pases dibujados, cada uno con quien hizo el gol y el año. Al lado, Maradona con 8",
+   "enfasis": "arriba"
+  },
+  {
+   "id": "gambetas",
+   "texto": "Y en gambetas dejó atrás a Maradona, que tenía 105.",
+   "pausa": 1300,
+   "ve": "Messi sube esquivando conos, pasa la marca de 105 de Maradona y sigue: \"Más de 130\"",
+   "enfasis": "atrás"
+  },
+  {
+   "id": "tres",
+   "texto": "En los Mundiales, nadie está tan arriba en las tres a la vez.",
+   "pausa": 1500,
+   "ve": "Los tres puestos, segundo, primero y primero, se unen a Messi. La fuente dice desde 1966, que es desde cuando hay registro",
+   "enfasis": "tres"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Para vos hay alguien mejor?",
+   "pausa": 300,
+   "ve": "La pregunta, grande, con cuatro figuritas para elegir: Cristiano Ronaldo, Maradona, Messi y Pelé",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Más datos, en Datina.",
+   "pausa": 0,
+   "ve": "El cierre del sol y Datina, con el Himno",
+   "enfasis": ""
+  }
+ ]
+}

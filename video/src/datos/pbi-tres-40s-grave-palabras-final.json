@@ -1,0 +1,740 @@
+{
+  "duracionMs": 55177,
+  "tramos": [
+    [
+      0,
+      4030
+    ],
+    [
+      4270,
+      10570
+    ],
+    [
+      10590,
+      18490
+    ],
+    [
+      18650,
+      31950
+    ],
+    [
+      32070,
+      38150
+    ],
+    [
+      38210,
+      43990
+    ],
+    [
+      44010,
+      48477
+    ]
+  ],
+  "pausas": [
+    [
+      4030,
+      600
+    ],
+    [
+      10315,
+      570
+    ],
+    [
+      14535,
+      100
+    ],
+    [
+      16465,
+      220
+    ],
+    [
+      18230,
+      800
+    ],
+    [
+      21715,
+      650
+    ],
+    [
+      26510,
+      530
+    ],
+    [
+      31525,
+      790
+    ],
+    [
+      33570,
+      460
+    ],
+    [
+      37610,
+      680
+    ],
+    [
+      40145,
+      940
+    ],
+    [
+      43390,
+      980
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Quién",
+      "inicioMs": 40,
+      "finMs": 240
+    },
+    {
+      "texto": "produce",
+      "inicioMs": 440,
+      "finMs": 640
+    },
+    {
+      "texto": "más",
+      "inicioMs": 680,
+      "finMs": 800
+    },
+    {
+      "texto": "por",
+      "inicioMs": 840,
+      "finMs": 880
+    },
+    {
+      "texto": "habitante:",
+      "inicioMs": 960,
+      "finMs": 1760
+    },
+    {
+      "texto": "la",
+      "inicioMs": 1800,
+      "finMs": 1840
+    },
+    {
+      "texto": "Argentina,",
+      "inicioMs": 2160,
+      "finMs": 2720
+    },
+    {
+      "texto": "Chile",
+      "inicioMs": 2800,
+      "finMs": 3120
+    },
+    {
+      "texto": "o",
+      "inicioMs": 3280,
+      "finMs": 3360
+    },
+    {
+      "texto": "Uruguay?",
+      "inicioMs": 3440,
+      "finMs": 4160
+    },
+    {
+      "texto": "En",
+      "inicioMs": 4800,
+      "finMs": 4840
+    },
+    {
+      "texto": "1975,",
+      "inicioMs": 4920,
+      "finMs": 6440
+    },
+    {
+      "texto": "y",
+      "inicioMs": 6480,
+      "finMs": 6520
+    },
+    {
+      "texto": "descontada",
+      "inicioMs": 6600,
+      "finMs": 7000
+    },
+    {
+      "texto": "la",
+      "inicioMs": 7040,
+      "finMs": 7080
+    },
+    {
+      "texto": "inflación,",
+      "inicioMs": 7120,
+      "finMs": 7800
+    },
+    {
+      "texto": "la",
+      "inicioMs": 7840,
+      "finMs": 7880
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 8120,
+      "finMs": 8360
+    },
+    {
+      "texto": "iba",
+      "inicioMs": 8480,
+      "finMs": 8600
+    },
+    {
+      "texto": "primera,",
+      "inicioMs": 8720,
+      "finMs": 9240
+    },
+    {
+      "texto": "con",
+      "inicioMs": 9320,
+      "finMs": 9400
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 9480,
+      "finMs": 9640
+    },
+    {
+      "texto": "10.000",
+      "inicioMs": 9720,
+      "finMs": 10120
+    },
+    {
+      "texto": "dólares.",
+      "inicioMs": 10280,
+      "finMs": 11060
+    },
+    {
+      "texto": "Es",
+      "inicioMs": 11710,
+      "finMs": 11790
+    },
+    {
+      "texto": "el",
+      "inicioMs": 11910,
+      "finMs": 12030
+    },
+    {
+      "texto": "PBI",
+      "inicioMs": 12110,
+      "finMs": 12510
+    },
+    {
+      "texto": "por",
+      "inicioMs": 12590,
+      "finMs": 12670
+    },
+    {
+      "texto": "habitante:",
+      "inicioMs": 12790,
+      "finMs": 13470
+    },
+    {
+      "texto": "el",
+      "inicioMs": 13510,
+      "finMs": 13550
+    },
+    {
+      "texto": "valor",
+      "inicioMs": 13710,
+      "finMs": 13870
+    },
+    {
+      "texto": "de",
+      "inicioMs": 13910,
+      "finMs": 13950
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 14030,
+      "finMs": 14057
+    },
+    {
+      "texto": "que",
+      "inicioMs": 14083,
+      "finMs": 14110
+    },
+    {
+      "texto": "se",
+      "inicioMs": 14190,
+      "finMs": 14270
+    },
+    {
+      "texto": "produce",
+      "inicioMs": 14430,
+      "finMs": 14590
+    },
+    {
+      "texto": "en",
+      "inicioMs": 14630,
+      "finMs": 14670
+    },
+    {
+      "texto": "un",
+      "inicioMs": 14710,
+      "finMs": 14750
+    },
+    {
+      "texto": "país",
+      "inicioMs": 14830,
+      "finMs": 15070
+    },
+    {
+      "texto": "en",
+      "inicioMs": 15110,
+      "finMs": 15150
+    },
+    {
+      "texto": "un",
+      "inicioMs": 15230,
+      "finMs": 15310
+    },
+    {
+      "texto": "año,",
+      "inicioMs": 15390,
+      "finMs": 15790
+    },
+    {
+      "texto": "dividido",
+      "inicioMs": 15970,
+      "finMs": 16370
+    },
+    {
+      "texto": "por",
+      "inicioMs": 16450,
+      "finMs": 16530
+    },
+    {
+      "texto": "toda",
+      "inicioMs": 16690,
+      "finMs": 16850
+    },
+    {
+      "texto": "su",
+      "inicioMs": 16930,
+      "finMs": 17010
+    },
+    {
+      "texto": "población.",
+      "inicioMs": 17090,
+      "finMs": 17810
+    },
+    {
+      "texto": "Es",
+      "inicioMs": 18110,
+      "finMs": 18190
+    },
+    {
+      "texto": "un",
+      "inicioMs": 18230,
+      "finMs": 18270
+    },
+    {
+      "texto": "promedio,",
+      "inicioMs": 18350,
+      "finMs": 18910
+    },
+    {
+      "texto": "no",
+      "inicioMs": 18990,
+      "finMs": 19070
+    },
+    {
+      "texto": "un",
+      "inicioMs": 19110,
+      "finMs": 19150
+    },
+    {
+      "texto": "sueldo.",
+      "inicioMs": 19230,
+      "finMs": 19870
+    },
+    {
+      "texto": "En",
+      "inicioMs": 20710,
+      "finMs": 20750
+    },
+    {
+      "texto": "2025,",
+      "inicioMs": 20790,
+      "finMs": 21870
+    },
+    {
+      "texto": "la",
+      "inicioMs": 21910,
+      "finMs": 21950
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 22150,
+      "finMs": 22350
+    },
+    {
+      "texto": "pasó",
+      "inicioMs": 22430,
+      "finMs": 22590
+    },
+    {
+      "texto": "los",
+      "inicioMs": 22670,
+      "finMs": 22750
+    },
+    {
+      "texto": "13.000",
+      "inicioMs": 22830,
+      "finMs": 23310
+    },
+    {
+      "texto": "dólares.",
+      "inicioMs": 23390,
+      "finMs": 24110
+    },
+    {
+      "texto": "Pero",
+      "inicioMs": 24813,
+      "finMs": 24920
+    },
+    {
+      "texto": "Chile,",
+      "inicioMs": 25000,
+      "finMs": 25480
+    },
+    {
+      "texto": "que",
+      "inicioMs": 25520,
+      "finMs": 25560
+    },
+    {
+      "texto": "tenía",
+      "inicioMs": 25640,
+      "finMs": 25880
+    },
+    {
+      "texto": "3.400",
+      "inicioMs": 25960,
+      "finMs": 26800
+    },
+    {
+      "texto": "dólares,",
+      "inicioMs": 26840,
+      "finMs": 27400
+    },
+    {
+      "texto": "llegó",
+      "inicioMs": 27453,
+      "finMs": 27600
+    },
+    {
+      "texto": "a",
+      "inicioMs": 27640,
+      "finMs": 27680
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 27720,
+      "finMs": 27960
+    },
+    {
+      "texto": "15.000",
+      "inicioMs": 28040,
+      "finMs": 28760
+    },
+    {
+      "texto": "dólares.",
+      "inicioMs": 28840,
+      "finMs": 29560
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 30117,
+      "finMs": 30143
+    },
+    {
+      "texto": "Uruguay,",
+      "inicioMs": 30170,
+      "finMs": 30810
+    },
+    {
+      "texto": "que",
+      "inicioMs": 30850,
+      "finMs": 30890
+    },
+    {
+      "texto": "tenía",
+      "inicioMs": 30970,
+      "finMs": 31210
+    },
+    {
+      "texto": "7.200",
+      "inicioMs": 31290,
+      "finMs": 32130
+    },
+    {
+      "texto": "dólares,",
+      "inicioMs": 32170,
+      "finMs": 32730
+    },
+    {
+      "texto": "superó",
+      "inicioMs": 32890,
+      "finMs": 33090
+    },
+    {
+      "texto": "los",
+      "inicioMs": 33130,
+      "finMs": 33290
+    },
+    {
+      "texto": "19.000",
+      "inicioMs": 33410,
+      "finMs": 34250
+    },
+    {
+      "texto": "dólares.",
+      "inicioMs": 34330,
+      "finMs": 35090
+    },
+    {
+      "texto": "Cuando",
+      "inicioMs": 35940,
+      "finMs": 36120
+    },
+    {
+      "texto": "un",
+      "inicioMs": 36160,
+      "finMs": 36200
+    },
+    {
+      "texto": "país",
+      "inicioMs": 36240,
+      "finMs": 36440
+    },
+    {
+      "texto": "produce",
+      "inicioMs": 36640,
+      "finMs": 36840
+    },
+    {
+      "texto": "más",
+      "inicioMs": 36880,
+      "finMs": 37000
+    },
+    {
+      "texto": "por",
+      "inicioMs": 37080,
+      "finMs": 37160
+    },
+    {
+      "texto": "habitante,",
+      "inicioMs": 37280,
+      "finMs": 37880
+    },
+    {
+      "texto": "suelen",
+      "inicioMs": 38380,
+      "finMs": 38580
+    },
+    {
+      "texto": "mejorar",
+      "inicioMs": 38660,
+      "finMs": 38900
+    },
+    {
+      "texto": "los",
+      "inicioMs": 38980,
+      "finMs": 39060
+    },
+    {
+      "texto": "ingresos",
+      "inicioMs": 39140,
+      "finMs": 39540
+    },
+    {
+      "texto": "y",
+      "inicioMs": 39580,
+      "finMs": 39620
+    },
+    {
+      "texto": "el",
+      "inicioMs": 39660,
+      "finMs": 39700
+    },
+    {
+      "texto": "nivel",
+      "inicioMs": 39820,
+      "finMs": 39940
+    },
+    {
+      "texto": "de",
+      "inicioMs": 39980,
+      "finMs": 40020
+    },
+    {
+      "texto": "vida,",
+      "inicioMs": 40180,
+      "finMs": 40580
+    },
+    {
+      "texto": "aunque",
+      "inicioMs": 40620,
+      "finMs": 40980
+    },
+    {
+      "texto": "no",
+      "inicioMs": 41140,
+      "finMs": 41300
+    },
+    {
+      "texto": "a",
+      "inicioMs": 41340,
+      "finMs": 41380
+    },
+    {
+      "texto": "todos",
+      "inicioMs": 41460,
+      "finMs": 41700
+    },
+    {
+      "texto": "por",
+      "inicioMs": 41740,
+      "finMs": 41780
+    },
+    {
+      "texto": "igual.",
+      "inicioMs": 41860,
+      "finMs": 42440
+    },
+    {
+      "texto": "Entonces:",
+      "inicioMs": 43240,
+      "finMs": 44000
+    },
+    {
+      "texto": "hoy",
+      "inicioMs": 44040,
+      "finMs": 44240
+    },
+    {
+      "texto": "la",
+      "inicioMs": 44400,
+      "finMs": 44480
+    },
+    {
+      "texto": "primera",
+      "inicioMs": 44560,
+      "finMs": 44800
+    },
+    {
+      "texto": "es",
+      "inicioMs": 44840,
+      "finMs": 44880
+    },
+    {
+      "texto": "Uruguay,",
+      "inicioMs": 44960,
+      "finMs": 45600
+    },
+    {
+      "texto": "y",
+      "inicioMs": 46580,
+      "finMs": 46620
+    },
+    {
+      "texto": "la",
+      "inicioMs": 46700,
+      "finMs": 46887
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 47073,
+      "finMs": 47260
+    },
+    {
+      "texto": "pasó",
+      "inicioMs": 47420,
+      "finMs": 47660
+    },
+    {
+      "texto": "de",
+      "inicioMs": 47740,
+      "finMs": 47820
+    },
+    {
+      "texto": "primera",
+      "inicioMs": 47940,
+      "finMs": 48380
+    },
+    {
+      "texto": "a",
+      "inicioMs": 48460,
+      "finMs": 48540
+    },
+    {
+      "texto": "última",
+      "inicioMs": 48620,
+      "finMs": 48940
+    },
+    {
+      "texto": "de",
+      "inicioMs": 49020,
+      "finMs": 49060
+    },
+    {
+      "texto": "los",
+      "inicioMs": 49100,
+      "finMs": 49180
+    },
+    {
+      "texto": "tres.",
+      "inicioMs": 49260,
+      "finMs": 49880
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 51020,
+      "finMs": 51260
+    },
+    {
+      "texto": "y",
+      "inicioMs": 51300,
+      "finMs": 51340
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 51460,
+      "finMs": 51580
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 51780,
+      "finMs": 52140
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 52220,
+      "finMs": 52700
+    },
+    {
+      "texto": "en",
+      "inicioMs": 52740,
+      "finMs": 52780
+    },
+    {
+      "texto": "la",
+      "inicioMs": 52820,
+      "finMs": 52860
+    },
+    {
+      "texto": "página",
+      "inicioMs": 52940,
+      "finMs": 53180
+    },
+    {
+      "texto": "de",
+      "inicioMs": 53260,
+      "finMs": 53340
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 53460,
+      "finMs": 55177
+    }
+  ]
+}

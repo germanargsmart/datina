@@ -1,0 +1,466 @@
+{
+ "borrador": true,
+ "duracionMs": 37146,
+ "palabras": [
+  {
+   "texto": "¿Quién",
+   "inicioMs": 300,
+   "finMs": 576
+  },
+  {
+   "texto": "es",
+   "inicioMs": 606,
+   "finMs": 698
+  },
+  {
+   "texto": "el",
+   "inicioMs": 728,
+   "finMs": 821
+  },
+  {
+   "texto": "mayor",
+   "inicioMs": 851,
+   "finMs": 1127
+  },
+  {
+   "texto": "socio",
+   "inicioMs": 1157,
+   "finMs": 1433
+  },
+  {
+   "texto": "comercial",
+   "inicioMs": 1463,
+   "finMs": 1984
+  },
+  {
+   "texto": "de",
+   "inicioMs": 2014,
+   "finMs": 2106
+  },
+  {
+   "texto": "la",
+   "inicioMs": 2136,
+   "finMs": 2228
+  },
+  {
+   "texto": "Argentina?",
+   "inicioMs": 2258,
+   "finMs": 2779
+  },
+  {
+   "texto": "Sumemos",
+   "inicioMs": 4109,
+   "finMs": 4508
+  },
+  {
+   "texto": "lo",
+   "inicioMs": 4538,
+   "finMs": 4630
+  },
+  {
+   "texto": "que",
+   "inicioMs": 4660,
+   "finMs": 4814
+  },
+  {
+   "texto": "vendemos",
+   "inicioMs": 4844,
+   "finMs": 5303
+  },
+  {
+   "texto": "y",
+   "inicioMs": 5333,
+   "finMs": 5364
+  },
+  {
+   "texto": "lo",
+   "inicioMs": 5394,
+   "finMs": 5487
+  },
+  {
+   "texto": "que",
+   "inicioMs": 5517,
+   "finMs": 5670
+  },
+  {
+   "texto": "compramos,",
+   "inicioMs": 5700,
+   "finMs": 6221
+  },
+  {
+   "texto": "en",
+   "inicioMs": 6251,
+   "finMs": 6344
+  },
+  {
+   "texto": "2025.",
+   "inicioMs": 6374,
+   "finMs": 7384
+  },
+  {
+   "texto": "China",
+   "inicioMs": 8314,
+   "finMs": 8590
+  },
+  {
+   "texto": "se",
+   "inicioMs": 8620,
+   "finMs": 8712
+  },
+  {
+   "texto": "lleva",
+   "inicioMs": 8742,
+   "finMs": 9018
+  },
+  {
+   "texto": "soja",
+   "inicioMs": 9048,
+   "finMs": 9263
+  },
+  {
+   "texto": "y",
+   "inicioMs": 9293,
+   "finMs": 9324
+  },
+  {
+   "texto": "nos",
+   "inicioMs": 9354,
+   "finMs": 9508
+  },
+  {
+   "texto": "manda",
+   "inicioMs": 9538,
+   "finMs": 9814
+  },
+  {
+   "texto": "máquinas.",
+   "inicioMs": 9844,
+   "finMs": 10304
+  },
+  {
+   "texto": "Estados",
+   "inicioMs": 11834,
+   "finMs": 12232
+  },
+  {
+   "texto": "Unidos",
+   "inicioMs": 12262,
+   "finMs": 12599
+  },
+  {
+   "texto": "busca,",
+   "inicioMs": 12629,
+   "finMs": 12905
+  },
+  {
+   "texto": "sobre",
+   "inicioMs": 12935,
+   "finMs": 13211
+  },
+  {
+   "texto": "todo,",
+   "inicioMs": 13241,
+   "finMs": 13456
+  },
+  {
+   "texto": "petróleo.",
+   "inicioMs": 13486,
+   "finMs": 13946
+  },
+  {
+   "texto": "Pero",
+   "inicioMs": 15676,
+   "finMs": 15890
+  },
+  {
+   "texto": "el",
+   "inicioMs": 15920,
+   "finMs": 16013
+  },
+  {
+   "texto": "primero",
+   "inicioMs": 16043,
+   "finMs": 16441
+  },
+  {
+   "texto": "está",
+   "inicioMs": 16471,
+   "finMs": 16686
+  },
+  {
+   "texto": "acá",
+   "inicioMs": 16716,
+   "finMs": 16870
+  },
+  {
+   "texto": "al",
+   "inicioMs": 16900,
+   "finMs": 16992
+  },
+  {
+   "texto": "lado:",
+   "inicioMs": 17022,
+   "finMs": 17237
+  },
+  {
+   "texto": "Brasil.",
+   "inicioMs": 17267,
+   "finMs": 17604
+  },
+  {
+   "texto": "Más",
+   "inicioMs": 18134,
+   "finMs": 18288
+  },
+  {
+   "texto": "de",
+   "inicioMs": 18318,
+   "finMs": 18410
+  },
+  {
+   "texto": "treinta",
+   "inicioMs": 18440,
+   "finMs": 18838
+  },
+  {
+   "texto": "y",
+   "inicioMs": 18868,
+   "finMs": 18900
+  },
+  {
+   "texto": "un",
+   "inicioMs": 18930,
+   "finMs": 19022
+  },
+  {
+   "texto": "mil",
+   "inicioMs": 19052,
+   "finMs": 19206
+  },
+  {
+   "texto": "millones",
+   "inicioMs": 19236,
+   "finMs": 19695
+  },
+  {
+   "texto": "de",
+   "inicioMs": 19725,
+   "finMs": 19818
+  },
+  {
+   "texto": "dólares,",
+   "inicioMs": 19848,
+   "finMs": 20246
+  },
+  {
+   "texto": "en",
+   "inicioMs": 20276,
+   "finMs": 20368
+  },
+  {
+   "texto": "un",
+   "inicioMs": 20398,
+   "finMs": 20491
+  },
+  {
+   "texto": "año.",
+   "inicioMs": 20521,
+   "finMs": 20674
+  },
+  {
+   "texto": "Y",
+   "inicioMs": 22604,
+   "finMs": 22636
+  },
+  {
+   "texto": "lo",
+   "inicioMs": 22666,
+   "finMs": 22758
+  },
+  {
+   "texto": "curioso",
+   "inicioMs": 22788,
+   "finMs": 23186
+  },
+  {
+   "texto": "es",
+   "inicioMs": 23216,
+   "finMs": 23309
+  },
+  {
+   "texto": "qué",
+   "inicioMs": 23339,
+   "finMs": 23492
+  },
+  {
+   "texto": "intercambiamos:",
+   "inicioMs": 23522,
+   "finMs": 24349
+  },
+  {
+   "texto": "Les",
+   "inicioMs": 25079,
+   "finMs": 25233
+  },
+  {
+   "texto": "vendemos",
+   "inicioMs": 25263,
+   "finMs": 25722
+  },
+  {
+   "texto": "autos",
+   "inicioMs": 25752,
+   "finMs": 26028
+  },
+  {
+   "texto": "y",
+   "inicioMs": 26058,
+   "finMs": 26090
+  },
+  {
+   "texto": "les",
+   "inicioMs": 26120,
+   "finMs": 26273
+  },
+  {
+   "texto": "compramos",
+   "inicioMs": 26303,
+   "finMs": 26824
+  },
+  {
+   "texto": "autos.",
+   "inicioMs": 26854,
+   "finMs": 27130
+  },
+  {
+   "texto": "Entonces:",
+   "inicioMs": 28760,
+   "finMs": 29220
+  },
+  {
+   "texto": "el",
+   "inicioMs": 29250,
+   "finMs": 29342
+  },
+  {
+   "texto": "mayor",
+   "inicioMs": 29372,
+   "finMs": 29648
+  },
+  {
+   "texto": "socio",
+   "inicioMs": 29678,
+   "finMs": 29954
+  },
+  {
+   "texto": "es",
+   "inicioMs": 29984,
+   "finMs": 30076
+  },
+  {
+   "texto": "un",
+   "inicioMs": 30106,
+   "finMs": 30199
+  },
+  {
+   "texto": "vecino,",
+   "inicioMs": 30229,
+   "finMs": 30566
+  },
+  {
+   "texto": "y",
+   "inicioMs": 30596,
+   "finMs": 30627
+  },
+  {
+   "texto": "la",
+   "inicioMs": 30657,
+   "finMs": 30750
+  },
+  {
+   "texto": "ruta",
+   "inicioMs": 30780,
+   "finMs": 30994
+  },
+  {
+   "texto": "es",
+   "inicioMs": 31024,
+   "finMs": 31117
+  },
+  {
+   "texto": "de",
+   "inicioMs": 31147,
+   "finMs": 31239
+  },
+  {
+   "texto": "doble",
+   "inicioMs": 31269,
+   "finMs": 31545
+  },
+  {
+   "texto": "mano.",
+   "inicioMs": 31575,
+   "finMs": 31790
+  },
+  {
+   "texto": "¿Y",
+   "inicioMs": 33520,
+   "finMs": 33551
+  },
+  {
+   "texto": "vos,",
+   "inicioMs": 33581,
+   "finMs": 33735
+  },
+  {
+   "texto": "quién",
+   "inicioMs": 33765,
+   "finMs": 34041
+  },
+  {
+   "texto": "pensabas",
+   "inicioMs": 34071,
+   "finMs": 34530
+  },
+  {
+   "texto": "que",
+   "inicioMs": 34560,
+   "finMs": 34714
+  },
+  {
+   "texto": "era?",
+   "inicioMs": 34744,
+   "finMs": 34898
+  },
+  {
+   "texto": "Te",
+   "inicioMs": 35178,
+   "finMs": 35270
+  },
+  {
+   "texto": "leemos.",
+   "inicioMs": 35300,
+   "finMs": 35637
+  },
+  {
+   "texto": "Más",
+   "inicioMs": 35917,
+   "finMs": 36071
+  },
+  {
+   "texto": "datos,",
+   "inicioMs": 36101,
+   "finMs": 36377
+  },
+  {
+   "texto": "en",
+   "inicioMs": 36407,
+   "finMs": 36499
+  },
+  {
+   "texto": "Datina.",
+   "inicioMs": 36529,
+   "finMs": 36866
+  }
+ ]
+}

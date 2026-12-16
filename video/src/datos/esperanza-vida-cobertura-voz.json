@@ -1,0 +1,32 @@
+{
+ "frases": [
+  {
+   "id": "cobertura",
+   "texto": "La cobertura de salud.",
+   "pausa": 600,
+   "ve": "",
+   "enfasis": ""
+  },
+  {
+   "id": "lugar",
+   "texto": "En la Ciudad de Buenos Aires,",
+   "pausa": 0,
+   "ve": "",
+   "enfasis": ""
+  },
+  {
+   "id": "cien",
+   "texto": "la tienen 84 de cada 100 personas.",
+   "pausa": 700,
+   "ve": "",
+   "enfasis": ""
+  },
+  {
+   "id": "cien-chaco",
+   "texto": "En Chaco, 48.",
+   "pausa": 1100,
+   "ve": "",
+   "enfasis": ""
+  }
+ ]
+}

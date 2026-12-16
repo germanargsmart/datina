@@ -1,0 +1,13 @@
+{
+  "frases": [
+    { "id": "hoja", "texto": "25 de mayo de 1810. Llevás una hoja que puede cambiar un gobierno." },
+    { "id": "french", "texto": "French y Beruti te abren paso." },
+    { "id": "puerta", "texto": "Golpean la puerta del Cabildo." },
+    { "id": "leiva", "texto": "Leiva sale al balcón, mira la plaza y pregunta: ¿dónde está el pueblo?" },
+    { "id": "campana", "texto": "La campana no tiene badajo. No puede llamar a nadie." },
+    { "id": "cuarteles", "texto": "Entonces, desde abajo, amenazan con abrir los cuarteles." },
+    { "id": "lectura", "texto": "Leen tu hoja en voz alta. Y todos gritan que sí." },
+    { "id": "jura", "texto": "Esa tarde juran Saavedra, Belgrano, Castelli y Moreno." },
+    { "id": "final", "texto": "Preguntaban dónde estaba el pueblo. Estaba ahí." }
+  ]
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "text": "Te",
+    "startMs": 0,
+    "endMs": 71,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "leemos",
+    "startMs": 107,
+    "endMs": 357,
+    "timestampMs": 107,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 429,
+    "endMs": 464,
+    "timestampMs": 429,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 500,
+    "endMs": 571,
+    "timestampMs": 500,
+    "confidence": 1
+  },
+  {
+    "text": "comentarios.",
+    "startMs": 643,
+    "endMs": 1429,
+    "timestampMs": 643,
+    "confidence": 1
+  },
+  {
+    "text": "Estos",
+    "startMs": 1571,
+    "endMs": 1857,
+    "timestampMs": 1571,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 1893,
+    "endMs": 1929,
+    "timestampMs": 1893,
+    "confidence": 1
+  },
+  {
+    "text": "otros",
+    "startMs": 2000,
+    "endMs": 2214,
+    "timestampMs": 2000,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 2393,
+    "endMs": 2714,
+    "timestampMs": 2393,
+    "confidence": 1
+  },
+  {
+    "text": "encontralos",
+    "startMs": 2786,
+    "endMs": 3214,
+    "timestampMs": 2786,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 3250,
+    "endMs": 3286,
+    "timestampMs": 3250,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 3321,
+    "endMs": 3357,
+    "timestampMs": 3321,
+    "confidence": 1
+  },
+  {
+    "text": "página",
+    "startMs": 3429,
+    "endMs": 3643,
+    "timestampMs": 3429,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 3714,
+    "endMs": 3786,
+    "timestampMs": 3714,
+    "confidence": 1
+  },
+  {
+    "text": "datina.com.ar,",
+    "startMs": 3893,
+    "endMs": 5357,
+    "timestampMs": 3893,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 5393,
+    "endMs": 5429,
+    "timestampMs": 5393,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 5500,
+    "endMs": 5571,
+    "timestampMs": 5500,
+    "confidence": 1
+  },
+  {
+    "text": "link",
+    "startMs": 5679,
+    "endMs": 5786,
+    "timestampMs": 5679,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 5821,
+    "endMs": 5857,
+    "timestampMs": 5821,
+    "confidence": 1
+  },
+  {
+    "text": "mi",
+    "startMs": 5929,
+    "endMs": 6000,
+    "timestampMs": 5929,
+    "confidence": 1
+  },
+  {
+    "text": "perfil.",
+    "startMs": 6179,
+    "endMs": 6571,
+    "timestampMs": 6179,
+    "confidence": 1
+  }
+]

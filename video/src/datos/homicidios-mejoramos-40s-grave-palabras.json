@@ -1,0 +1,163 @@
+[
+  {
+    "text": "Hoy,",
+    "startMs": 0,
+    "endMs": 357,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "por",
+    "startMs": 429,
+    "endMs": 500,
+    "timestampMs": 429,
+    "confidence": 1
+  },
+  {
+    "text": "habitante,",
+    "startMs": 607,
+    "endMs": 1071,
+    "timestampMs": 607,
+    "confidence": 1
+  },
+  {
+    "text": "está",
+    "startMs": 1143,
+    "endMs": 1286,
+    "timestampMs": 1143,
+    "confidence": 1
+  },
+  {
+    "text": "segunda,",
+    "startMs": 1393,
+    "endMs": 2000,
+    "timestampMs": 1393,
+    "confidence": 1
+  },
+  {
+    "text": "detrás",
+    "startMs": 2036,
+    "endMs": 2286,
+    "timestampMs": 2036,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 2321,
+    "endMs": 2357,
+    "timestampMs": 2321,
+    "confidence": 1
+  },
+  {
+    "text": "Neuquén.",
+    "startMs": 2393,
+    "endMs": 3000,
+    "timestampMs": 2393,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 3036,
+    "endMs": 3071,
+    "timestampMs": 3036,
+    "confidence": 1
+  },
+  {
+    "text": "homicidios",
+    "startMs": 3107,
+    "endMs": 3571,
+    "timestampMs": 3107,
+    "confidence": 1
+  },
+  {
+    "text": "mejoramos.",
+    "startMs": 3643,
+    "endMs": 4429,
+    "timestampMs": 3643,
+    "confidence": 1
+  },
+  {
+    "text": "Pero",
+    "startMs": 4453,
+    "endMs": 4500,
+    "timestampMs": 4453,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 4571,
+    "endMs": 4643,
+    "timestampMs": 4571,
+    "confidence": 1
+  },
+  {
+    "text": "seguridad",
+    "startMs": 4714,
+    "endMs": 5000,
+    "timestampMs": 4714,
+    "confidence": 1
+  },
+  {
+    "text": "no",
+    "startMs": 5071,
+    "endMs": 5143,
+    "timestampMs": 5071,
+    "confidence": 1
+  },
+  {
+    "text": "termina",
+    "startMs": 5214,
+    "endMs": 5571,
+    "timestampMs": 5214,
+    "confidence": 1
+  },
+  {
+    "text": "ahí.",
+    "startMs": 5607,
+    "endMs": 6000,
+    "timestampMs": 5607,
+    "confidence": 1
+  },
+  {
+    "text": "¿Cómo",
+    "startMs": 6047,
+    "endMs": 6143,
+    "timestampMs": 6047,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 6214,
+    "endMs": 6250,
+    "timestampMs": 6214,
+    "confidence": 1
+  },
+  {
+    "text": "ves",
+    "startMs": 6286,
+    "endMs": 6429,
+    "timestampMs": 6286,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 6464,
+    "endMs": 6500,
+    "timestampMs": 6464,
+    "confidence": 1
+  },
+  {
+    "text": "tu",
+    "startMs": 6536,
+    "endMs": 6571,
+    "timestampMs": 6536,
+    "confidence": 1
+  },
+  {
+    "text": "provincia?",
+    "startMs": 6643,
+    "endMs": 7357,
+    "timestampMs": 6643,
+    "confidence": 1
+  }
+]

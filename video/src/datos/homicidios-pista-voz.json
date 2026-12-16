@@ -1,0 +1,44 @@
+{
+ "frases": [
+  {
+   "id": "siente",
+   "texto": "Pero solo uno de cada diez siente que la inseguridad bajó en el último año.",
+   "pausa": 800
+  },
+  {
+   "id": "pista",
+   "texto": "Una pista:",
+   "pausa": 250
+  },
+  {
+   "id": "casi",
+   "texto": "los robos casi no bajaron.",
+   "pausa": 550
+  },
+  {
+   "id": "robos",
+   "texto": "Entre 2000 y 2025 pasaron de 873 a 778 cada 100.000 habitantes.",
+   "pausa": 800
+  },
+  {
+   "id": "cambio",
+   "texto": "Los homicidios, en cambio,",
+   "pausa": 250
+  },
+  {
+   "id": "baja",
+   "texto": "bajaron de 7,6 a 3,6.",
+   "pausa": 700
+  },
+  {
+   "id": "todas",
+   "texto": "Cayeron en 23 de las 24 jurisdicciones,",
+   "pausa": 350
+  },
+  {
+   "id": "corrientes",
+   "texto": "con Corrientes liderando el descenso, de 5,5 a 0,9.",
+   "pausa": 700
+  }
+ ]
+}

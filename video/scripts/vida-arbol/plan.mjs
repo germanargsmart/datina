@@ -1,0 +1,4 @@
+// El plan de tiempos del reel de los arbolitos: qué escena y qué tramo de voz va en cada cuadro. Desde video/: node scripts/vida-arbol/plan.mjs [json]
+import { build } from "esbuild"; import { pathToFileURL } from "node:url"; import path from "node:path"; import os from "node:os";
+const o=path.join(os.tmpdir(),"plan-vida.mjs"); await build({entryPoints:["src/videos/vida-arbol/voces.ts"],bundle:true,format:"esm",outfile:o,logLevel:"error"});
+const m=await import(pathToFileURL(o)); if (process.argv[2] === "json") console.log(JSON.stringify(m.PLANES.cien.flatMap((e) => e.voz.map((t) => [t.archivo, e.desde + t.en])))); else { for(const e of m.PLANES.cien) console.log(e.id,e.desde,e.dura,JSON.stringify(e.voz.map(t=>[t.archivo,t.en,t.dura]))); console.log(m.duracion("cien"),JSON.stringify(m.CAMPOS)); }

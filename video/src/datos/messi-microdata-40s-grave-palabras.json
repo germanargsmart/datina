@@ -1,0 +1,1367 @@
+[
+  {
+    "text": "¿Qué",
+    "startMs": 0,
+    "endMs": 107,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 143,
+    "endMs": 214,
+    "timestampMs": 143,
+    "confidence": 1
+  },
+  {
+    "text": "hace",
+    "startMs": 250,
+    "endMs": 429,
+    "timestampMs": 250,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 453,
+    "endMs": 476,
+    "timestampMs": 453,
+    "confidence": 1
+  },
+  {
+    "text": "Messi",
+    "startMs": 500,
+    "endMs": 786,
+    "timestampMs": 500,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 821,
+    "endMs": 857,
+    "timestampMs": 821,
+    "confidence": 1
+  },
+  {
+    "text": "mejor",
+    "startMs": 929,
+    "endMs": 1214,
+    "timestampMs": 929,
+    "confidence": 1
+  },
+  {
+    "text": "futbolista",
+    "startMs": 1286,
+    "endMs": 1714,
+    "timestampMs": 1286,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 1750,
+    "endMs": 1786,
+    "timestampMs": 1750,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 1821,
+    "endMs": 1857,
+    "timestampMs": 1821,
+    "confidence": 1
+  },
+  {
+    "text": "historia?",
+    "startMs": 2000,
+    "endMs": 2643,
+    "timestampMs": 2000,
+    "confidence": 1
+  },
+  {
+    "text": "Empecemos",
+    "startMs": 2679,
+    "endMs": 3000,
+    "timestampMs": 2679,
+    "confidence": 1
+  },
+  {
+    "text": "por",
+    "startMs": 3036,
+    "endMs": 3071,
+    "timestampMs": 3036,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 3143,
+    "endMs": 3214,
+    "timestampMs": 3143,
+    "confidence": 1
+  },
+  {
+    "text": "títulos:",
+    "startMs": 3286,
+    "endMs": 3857,
+    "timestampMs": 3286,
+    "confidence": 1
+  },
+  {
+    "text": "son",
+    "startMs": 3964,
+    "endMs": 4071,
+    "timestampMs": 3964,
+    "confidence": 1
+  },
+  {
+    "text": "48,",
+    "startMs": 4143,
+    "endMs": 5071,
+    "timestampMs": 4143,
+    "confidence": 1
+  },
+  {
+    "text": "ningún",
+    "startMs": 5214,
+    "endMs": 5500,
+    "timestampMs": 5214,
+    "confidence": 1
+  },
+  {
+    "text": "otro",
+    "startMs": 5571,
+    "endMs": 5714,
+    "timestampMs": 5571,
+    "confidence": 1
+  },
+  {
+    "text": "juntó",
+    "startMs": 5750,
+    "endMs": 6000,
+    "timestampMs": 5750,
+    "confidence": 1
+  },
+  {
+    "text": "tantos.",
+    "startMs": 6143,
+    "endMs": 6643,
+    "timestampMs": 6143,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 6679,
+    "endMs": 6714,
+    "timestampMs": 6679,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 6750,
+    "endMs": 6786,
+    "timestampMs": 6750,
+    "confidence": 1
+  },
+  {
+    "text": "Mundiales",
+    "startMs": 6821,
+    "endMs": 7143,
+    "timestampMs": 6821,
+    "confidence": 1
+  },
+  {
+    "text": "ganó",
+    "startMs": 7214,
+    "endMs": 7429,
+    "timestampMs": 7214,
+    "confidence": 1
+  },
+  {
+    "text": "23",
+    "startMs": 7464,
+    "endMs": 7929,
+    "timestampMs": 7464,
+    "confidence": 1
+  },
+  {
+    "text": "partidos,",
+    "startMs": 8036,
+    "endMs": 8571,
+    "timestampMs": 8036,
+    "confidence": 1
+  },
+  {
+    "text": "récord.",
+    "startMs": 8643,
+    "endMs": 9214,
+    "timestampMs": 8643,
+    "confidence": 1
+  },
+  {
+    "text": "Klose",
+    "startMs": 9310,
+    "endMs": 9500,
+    "timestampMs": 9310,
+    "confidence": 1
+  },
+  {
+    "text": "llegó",
+    "startMs": 9643,
+    "endMs": 9810,
+    "timestampMs": 9643,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 9833,
+    "endMs": 9857,
+    "timestampMs": 9833,
+    "confidence": 1
+  },
+  {
+    "text": "17.",
+    "startMs": 9929,
+    "endMs": 10643,
+    "timestampMs": 9929,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 10679,
+    "endMs": 10714,
+    "timestampMs": 10679,
+    "confidence": 1
+  },
+  {
+    "text": "suma",
+    "startMs": 10786,
+    "endMs": 11000,
+    "timestampMs": 10786,
+    "confidence": 1
+  },
+  {
+    "text": "8",
+    "startMs": 11214,
+    "endMs": 11357,
+    "timestampMs": 11214,
+    "confidence": 1
+  },
+  {
+    "text": "Balones",
+    "startMs": 11429,
+    "endMs": 11714,
+    "timestampMs": 11429,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 11786,
+    "endMs": 11821,
+    "timestampMs": 11786,
+    "confidence": 1
+  },
+  {
+    "text": "Oro:",
+    "startMs": 11857,
+    "endMs": 12214,
+    "timestampMs": 11857,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 12250,
+    "endMs": 12286,
+    "timestampMs": 12250,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 12357,
+    "endMs": 12429,
+    "timestampMs": 12357,
+    "confidence": 1
+  },
+  {
+    "text": "sigue",
+    "startMs": 12500,
+    "endMs": 12714,
+    "timestampMs": 12500,
+    "confidence": 1
+  },
+  {
+    "text": "tiene",
+    "startMs": 12857,
+    "endMs": 13071,
+    "timestampMs": 12857,
+    "confidence": 1
+  },
+  {
+    "text": "5.",
+    "startMs": 13179,
+    "endMs": 13714,
+    "timestampMs": 13179,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 13786,
+    "endMs": 13857,
+    "timestampMs": 13786,
+    "confidence": 1
+  },
+  {
+    "text": "toda",
+    "startMs": 13929,
+    "endMs": 14071,
+    "timestampMs": 13929,
+    "confidence": 1
+  },
+  {
+    "text": "su",
+    "startMs": 14143,
+    "endMs": 14214,
+    "timestampMs": 14143,
+    "confidence": 1
+  },
+  {
+    "text": "carrera",
+    "startMs": 14310,
+    "endMs": 14500,
+    "timestampMs": 14310,
+    "confidence": 1
+  },
+  {
+    "text": "convirtió",
+    "startMs": 14571,
+    "endMs": 14929,
+    "timestampMs": 14571,
+    "confidence": 1
+  },
+  {
+    "text": "937",
+    "startMs": 15000,
+    "endMs": 16143,
+    "timestampMs": 15000,
+    "confidence": 1
+  },
+  {
+    "text": "goles:",
+    "startMs": 16214,
+    "endMs": 16714,
+    "timestampMs": 16214,
+    "confidence": 1
+  },
+  {
+    "text": "solo",
+    "startMs": 16762,
+    "endMs": 16857,
+    "timestampMs": 16762,
+    "confidence": 1
+  },
+  {
+    "text": "Cristiano",
+    "startMs": 16929,
+    "endMs": 17357,
+    "timestampMs": 16929,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 17393,
+    "endMs": 17429,
+    "timestampMs": 17393,
+    "confidence": 1
+  },
+  {
+    "text": "supera.",
+    "startMs": 17500,
+    "endMs": 18071,
+    "timestampMs": 17500,
+    "confidence": 1
+  },
+  {
+    "text": "Pero",
+    "startMs": 18096,
+    "endMs": 18143,
+    "timestampMs": 18096,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 18179,
+    "endMs": 18214,
+    "timestampMs": 18179,
+    "confidence": 1
+  },
+  {
+    "text": "asistencias",
+    "startMs": 18286,
+    "endMs": 18786,
+    "timestampMs": 18286,
+    "confidence": 1
+  },
+  {
+    "text": "lidera:",
+    "startMs": 18964,
+    "endMs": 19429,
+    "timestampMs": 18964,
+    "confidence": 1
+  },
+  {
+    "text": "lleva",
+    "startMs": 19476,
+    "endMs": 19643,
+    "timestampMs": 19476,
+    "confidence": 1
+  },
+  {
+    "text": "400",
+    "startMs": 19714,
+    "endMs": 20286,
+    "timestampMs": 19714,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 20357,
+    "endMs": 20429,
+    "timestampMs": 20357,
+    "confidence": 1
+  },
+  {
+    "text": "pico.",
+    "startMs": 20464,
+    "endMs": 20929,
+    "timestampMs": 20464,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 20953,
+    "endMs": 20976,
+    "timestampMs": 20953,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 21000,
+    "endMs": 21036,
+    "timestampMs": 21000,
+    "confidence": 1
+  },
+  {
+    "text": "2012",
+    "startMs": 21071,
+    "endMs": 21500,
+    "timestampMs": 21071,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 21714,
+    "endMs": 21750,
+    "timestampMs": 21714,
+    "confidence": 1
+  },
+  {
+    "text": "metió",
+    "startMs": 21786,
+    "endMs": 22000,
+    "timestampMs": 21786,
+    "confidence": 1
+  },
+  {
+    "text": "91",
+    "startMs": 22071,
+    "endMs": 22643,
+    "timestampMs": 22071,
+    "confidence": 1
+  },
+  {
+    "text": "veces:",
+    "startMs": 22714,
+    "endMs": 23286,
+    "timestampMs": 22714,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 23357,
+    "endMs": 23429,
+    "timestampMs": 23357,
+    "confidence": 1
+  },
+  {
+    "text": "máximo",
+    "startMs": 23500,
+    "endMs": 23857,
+    "timestampMs": 23500,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 23893,
+    "endMs": 23929,
+    "timestampMs": 23893,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 24000,
+    "endMs": 24071,
+    "timestampMs": 24000,
+    "confidence": 1
+  },
+  {
+    "text": "año.",
+    "startMs": 24107,
+    "endMs": 24571,
+    "timestampMs": 24107,
+    "confidence": 1
+  },
+  {
+    "text": "Desde",
+    "startMs": 24643,
+    "endMs": 24714,
+    "timestampMs": 24643,
+    "confidence": 1
+  },
+  {
+    "text": "2009",
+    "startMs": 24786,
+    "endMs": 25214,
+    "timestampMs": 24786,
+    "confidence": 1
+  },
+  {
+    "text": "fue",
+    "startMs": 25429,
+    "endMs": 25500,
+    "timestampMs": 25429,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 25536,
+    "endMs": 25571,
+    "timestampMs": 25536,
+    "confidence": 1
+  },
+  {
+    "text": "figura",
+    "startMs": 25643,
+    "endMs": 25857,
+    "timestampMs": 25643,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 25929,
+    "endMs": 26000,
+    "timestampMs": 25929,
+    "confidence": 1
+  },
+  {
+    "text": "uno",
+    "startMs": 26071,
+    "endMs": 26214,
+    "timestampMs": 26071,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 26250,
+    "endMs": 26286,
+    "timestampMs": 26250,
+    "confidence": 1
+  },
+  {
+    "text": "cada",
+    "startMs": 26357,
+    "endMs": 26500,
+    "timestampMs": 26357,
+    "confidence": 1
+  },
+  {
+    "text": "dos",
+    "startMs": 26571,
+    "endMs": 26643,
+    "timestampMs": 26571,
+    "confidence": 1
+  },
+  {
+    "text": "partidos.",
+    "startMs": 26714,
+    "endMs": 27429,
+    "timestampMs": 26714,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 27464,
+    "endMs": 27500,
+    "timestampMs": 27464,
+    "confidence": 1
+  },
+  {
+    "text": "las",
+    "startMs": 27536,
+    "endMs": 27571,
+    "timestampMs": 27536,
+    "confidence": 1
+  },
+  {
+    "text": "Copas",
+    "startMs": 27643,
+    "endMs": 27786,
+    "timestampMs": 27643,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 27857,
+    "endMs": 27929,
+    "timestampMs": 27857,
+    "confidence": 1
+  },
+  {
+    "text": "Mundo",
+    "startMs": 27964,
+    "endMs": 28143,
+    "timestampMs": 27964,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 28214,
+    "endMs": 28286,
+    "timestampMs": 28214,
+    "confidence": 1
+  },
+  {
+    "text": "premiaron",
+    "startMs": 28321,
+    "endMs": 28643,
+    "timestampMs": 28321,
+    "confidence": 1
+  },
+  {
+    "text": "16",
+    "startMs": 28714,
+    "endMs": 29214,
+    "timestampMs": 28714,
+    "confidence": 1
+  },
+  {
+    "text": "veces:",
+    "startMs": 29286,
+    "endMs": 29857,
+    "timestampMs": 29286,
+    "confidence": 1
+  },
+  {
+    "text": "otro",
+    "startMs": 29929,
+    "endMs": 30143,
+    "timestampMs": 29929,
+    "confidence": 1
+  },
+  {
+    "text": "récord.",
+    "startMs": 30214,
+    "endMs": 30714,
+    "timestampMs": 30214,
+    "confidence": 1
+  },
+  {
+    "text": "Con",
+    "startMs": 30786,
+    "endMs": 30857,
+    "timestampMs": 30786,
+    "confidence": 1
+  },
+  {
+    "text": "18",
+    "startMs": 30929,
+    "endMs": 31214,
+    "timestampMs": 30929,
+    "confidence": 1
+  },
+  {
+    "text": "años,",
+    "startMs": 31286,
+    "endMs": 31643,
+    "timestampMs": 31286,
+    "confidence": 1
+  },
+  {
+    "text": "fue",
+    "startMs": 31714,
+    "endMs": 31786,
+    "timestampMs": 31714,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 31821,
+    "endMs": 31857,
+    "timestampMs": 31821,
+    "confidence": 1
+  },
+  {
+    "text": "más",
+    "startMs": 31929,
+    "endMs": 32036,
+    "timestampMs": 31929,
+    "confidence": 1
+  },
+  {
+    "text": "joven",
+    "startMs": 32071,
+    "endMs": 32357,
+    "timestampMs": 32071,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 32393,
+    "endMs": 32429,
+    "timestampMs": 32393,
+    "confidence": 1
+  },
+  {
+    "text": "hacer",
+    "startMs": 32464,
+    "endMs": 32786,
+    "timestampMs": 32464,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 32929,
+    "endMs": 33000,
+    "timestampMs": 32929,
+    "confidence": 1
+  },
+  {
+    "text": "dar",
+    "startMs": 33107,
+    "endMs": 33214,
+    "timestampMs": 33107,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 33250,
+    "endMs": 33286,
+    "timestampMs": 33250,
+    "confidence": 1
+  },
+  {
+    "text": "gol",
+    "startMs": 33357,
+    "endMs": 33500,
+    "timestampMs": 33357,
+    "confidence": 1
+  },
+  {
+    "text": "ahí.",
+    "startMs": 33571,
+    "endMs": 33929,
+    "timestampMs": 33571,
+    "confidence": 1
+  },
+  {
+    "text": "Lo",
+    "startMs": 33964,
+    "endMs": 34000,
+    "timestampMs": 33964,
+    "confidence": 1
+  },
+  {
+    "text": "repitió",
+    "startMs": 34071,
+    "endMs": 34310,
+    "timestampMs": 34071,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 34333,
+    "endMs": 34357,
+    "timestampMs": 34333,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 34393,
+    "endMs": 34429,
+    "timestampMs": 34393,
+    "confidence": 1
+  },
+  {
+    "text": "39:",
+    "startMs": 34500,
+    "endMs": 35214,
+    "timestampMs": 34500,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 35250,
+    "endMs": 35286,
+    "timestampMs": 35250,
+    "confidence": 1
+  },
+  {
+    "text": "esa",
+    "startMs": 35393,
+    "endMs": 35500,
+    "timestampMs": 35393,
+    "confidence": 1
+  },
+  {
+    "text": "edad,",
+    "startMs": 35607,
+    "endMs": 35929,
+    "timestampMs": 35607,
+    "confidence": 1
+  },
+  {
+    "text": "nadie",
+    "startMs": 36000,
+    "endMs": 36214,
+    "timestampMs": 36000,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 36286,
+    "endMs": 36357,
+    "timestampMs": 36286,
+    "confidence": 1
+  },
+  {
+    "text": "había",
+    "startMs": 36393,
+    "endMs": 36571,
+    "timestampMs": 36393,
+    "confidence": 1
+  },
+  {
+    "text": "hecho.",
+    "startMs": 36643,
+    "endMs": 37071,
+    "timestampMs": 36643,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 37107,
+    "endMs": 37143,
+    "timestampMs": 37107,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 37179,
+    "endMs": 37214,
+    "timestampMs": 37179,
+    "confidence": 1
+  },
+  {
+    "text": "fase",
+    "startMs": 37286,
+    "endMs": 37429,
+    "timestampMs": 37286,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 37464,
+    "endMs": 37500,
+    "timestampMs": 37464,
+    "confidence": 1
+  },
+  {
+    "text": "grupos",
+    "startMs": 37571,
+    "endMs": 37786,
+    "timestampMs": 37571,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 37821,
+    "endMs": 37857,
+    "timestampMs": 37821,
+    "confidence": 1
+  },
+  {
+    "text": "2026",
+    "startMs": 37929,
+    "endMs": 38607,
+    "timestampMs": 37929,
+    "confidence": 1
+  },
+  {
+    "text": "corrió",
+    "startMs": 38714,
+    "endMs": 39000,
+    "timestampMs": 38714,
+    "confidence": 1
+  },
+  {
+    "text": "menos",
+    "startMs": 39071,
+    "endMs": 39286,
+    "timestampMs": 39071,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 39321,
+    "endMs": 39357,
+    "timestampMs": 39321,
+    "confidence": 1
+  },
+  {
+    "text": "todos:",
+    "startMs": 39429,
+    "endMs": 40000,
+    "timestampMs": 39429,
+    "confidence": 1
+  },
+  {
+    "text": "último",
+    "startMs": 40036,
+    "endMs": 40357,
+    "timestampMs": 40036,
+    "confidence": 1
+  },
+  {
+    "text": "entre",
+    "startMs": 40464,
+    "endMs": 40571,
+    "timestampMs": 40464,
+    "confidence": 1
+  },
+  {
+    "text": "618.",
+    "startMs": 40607,
+    "endMs": 41786,
+    "timestampMs": 40607,
+    "confidence": 1
+  },
+  {
+    "text": "Pero",
+    "startMs": 41833,
+    "endMs": 41929,
+    "timestampMs": 41833,
+    "confidence": 1
+  },
+  {
+    "text": "fue",
+    "startMs": 41964,
+    "endMs": 42036,
+    "timestampMs": 41964,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 42071,
+    "endMs": 42107,
+    "timestampMs": 42071,
+    "confidence": 1
+  },
+  {
+    "text": "goleador",
+    "startMs": 42143,
+    "endMs": 42500,
+    "timestampMs": 42143,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 42571,
+    "endMs": 42607,
+    "timestampMs": 42571,
+    "confidence": 1
+  },
+  {
+    "text": "esa",
+    "startMs": 42643,
+    "endMs": 42714,
+    "timestampMs": 42643,
+    "confidence": 1
+  },
+  {
+    "text": "etapa.",
+    "startMs": 42786,
+    "endMs": 43357,
+    "timestampMs": 42786,
+    "confidence": 1
+  },
+  {
+    "text": "Entre",
+    "startMs": 43429,
+    "endMs": 43500,
+    "timestampMs": 43429,
+    "confidence": 1
+  },
+  {
+    "text": "sus",
+    "startMs": 43571,
+    "endMs": 43714,
+    "timestampMs": 43571,
+    "confidence": 1
+  },
+  {
+    "text": "seis",
+    "startMs": 43750,
+    "endMs": 43929,
+    "timestampMs": 43750,
+    "confidence": 1
+  },
+  {
+    "text": "Mundiales",
+    "startMs": 43964,
+    "endMs": 44357,
+    "timestampMs": 43964,
+    "confidence": 1
+  },
+  {
+    "text": "convirtió",
+    "startMs": 44429,
+    "endMs": 44857,
+    "timestampMs": 44429,
+    "confidence": 1
+  },
+  {
+    "text": "21:",
+    "startMs": 44929,
+    "endMs": 45786,
+    "timestampMs": 44929,
+    "confidence": 1
+  },
+  {
+    "text": "uno",
+    "startMs": 45857,
+    "endMs": 45929,
+    "timestampMs": 45857,
+    "confidence": 1
+  },
+  {
+    "text": "menos",
+    "startMs": 46071,
+    "endMs": 46214,
+    "timestampMs": 46071,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 46286,
+    "endMs": 46321,
+    "timestampMs": 46286,
+    "confidence": 1
+  },
+  {
+    "text": "Mbappé.",
+    "startMs": 46357,
+    "endMs": 46857,
+    "timestampMs": 46357,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 46893,
+    "endMs": 46929,
+    "timestampMs": 46893,
+    "confidence": 1
+  },
+  {
+    "text": "asistencias",
+    "startMs": 47000,
+    "endMs": 47571,
+    "timestampMs": 47000,
+    "confidence": 1
+  },
+  {
+    "text": "está",
+    "startMs": 47643,
+    "endMs": 47786,
+    "timestampMs": 47643,
+    "confidence": 1
+  },
+  {
+    "text": "arriba",
+    "startMs": 47857,
+    "endMs": 48071,
+    "timestampMs": 47857,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 48107,
+    "endMs": 48143,
+    "timestampMs": 48107,
+    "confidence": 1
+  },
+  {
+    "text": "todos:",
+    "startMs": 48286,
+    "endMs": 48786,
+    "timestampMs": 48286,
+    "confidence": 1
+  },
+  {
+    "text": "dio",
+    "startMs": 48893,
+    "endMs": 49000,
+    "timestampMs": 48893,
+    "confidence": 1
+  },
+  {
+    "text": "12.",
+    "startMs": 49071,
+    "endMs": 49571,
+    "timestampMs": 49071,
+    "confidence": 1
+  },
+  {
+    "text": "Y",
+    "startMs": 49607,
+    "endMs": 49643,
+    "timestampMs": 49607,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 49679,
+    "endMs": 49714,
+    "timestampMs": 49679,
+    "confidence": 1
+  },
+  {
+    "text": "gambetas",
+    "startMs": 49750,
+    "endMs": 50214,
+    "timestampMs": 49750,
+    "confidence": 1
+  },
+  {
+    "text": "dejó",
+    "startMs": 50286,
+    "endMs": 50429,
+    "timestampMs": 50286,
+    "confidence": 1
+  },
+  {
+    "text": "atrás",
+    "startMs": 50500,
+    "endMs": 50643,
+    "timestampMs": 50500,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 50679,
+    "endMs": 50714,
+    "timestampMs": 50679,
+    "confidence": 1
+  },
+  {
+    "text": "Maradona,",
+    "startMs": 50786,
+    "endMs": 51214,
+    "timestampMs": 50786,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 51250,
+    "endMs": 51286,
+    "timestampMs": 51250,
+    "confidence": 1
+  },
+  {
+    "text": "tenía",
+    "startMs": 51357,
+    "endMs": 51643,
+    "timestampMs": 51357,
+    "confidence": 1
+  },
+  {
+    "text": "105.",
+    "startMs": 51679,
+    "endMs": 52571,
+    "timestampMs": 51679,
+    "confidence": 1
+  },
+  {
+    "text": "En",
+    "startMs": 52607,
+    "endMs": 52643,
+    "timestampMs": 52607,
+    "confidence": 1
+  },
+  {
+    "text": "los",
+    "startMs": 52714,
+    "endMs": 52786,
+    "timestampMs": 52714,
+    "confidence": 1
+  },
+  {
+    "text": "Mundiales,",
+    "startMs": 52833,
+    "endMs": 53429,
+    "timestampMs": 52833,
+    "confidence": 1
+  },
+  {
+    "text": "nadie",
+    "startMs": 53536,
+    "endMs": 53714,
+    "timestampMs": 53536,
+    "confidence": 1
+  },
+  {
+    "text": "está",
+    "startMs": 53786,
+    "endMs": 54000,
+    "timestampMs": 53786,
+    "confidence": 1
+  },
+  {
+    "text": "tan",
+    "startMs": 54071,
+    "endMs": 54143,
+    "timestampMs": 54071,
+    "confidence": 1
+  },
+  {
+    "text": "arriba",
+    "startMs": 54214,
+    "endMs": 54429,
+    "timestampMs": 54214,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 54464,
+    "endMs": 54500,
+    "timestampMs": 54464,
+    "confidence": 1
+  },
+  {
+    "text": "las",
+    "startMs": 54571,
+    "endMs": 54643,
+    "timestampMs": 54571,
+    "confidence": 1
+  },
+  {
+    "text": "tres",
+    "startMs": 54714,
+    "endMs": 54786,
+    "timestampMs": 54714,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 54857,
+    "endMs": 54893,
+    "timestampMs": 54857,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 54929,
+    "endMs": 55000,
+    "timestampMs": 54929,
+    "confidence": 1
+  },
+  {
+    "text": "vez.",
+    "startMs": 55107,
+    "endMs": 55429,
+    "timestampMs": 55107,
+    "confidence": 1
+  },
+  {
+    "text": "¿Para",
+    "startMs": 55476,
+    "endMs": 55571,
+    "timestampMs": 55476,
+    "confidence": 1
+  },
+  {
+    "text": "vos",
+    "startMs": 55643,
+    "endMs": 55786,
+    "timestampMs": 55643,
+    "confidence": 1
+  },
+  {
+    "text": "hay",
+    "startMs": 55929,
+    "endMs": 56000,
+    "timestampMs": 55929,
+    "confidence": 1
+  },
+  {
+    "text": "alguien",
+    "startMs": 56071,
+    "endMs": 56214,
+    "timestampMs": 56071,
+    "confidence": 1
+  },
+  {
+    "text": "mejor?",
+    "startMs": 56286,
+    "endMs": 56786,
+    "timestampMs": 56286,
+    "confidence": 1
+  },
+  {
+    "text": "Te",
+    "startMs": 56821,
+    "endMs": 56857,
+    "timestampMs": 56821,
+    "confidence": 1
+  },
+  {
+    "text": "leemos.",
+    "startMs": 56929,
+    "endMs": 57571,
+    "timestampMs": 56929,
+    "confidence": 1
+  },
+  {
+    "text": "Más",
+    "startMs": 57607,
+    "endMs": 57679,
+    "timestampMs": 57607,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 57714,
+    "endMs": 58286,
+    "timestampMs": 57714,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 58357,
+    "endMs": 58429,
+    "timestampMs": 58357,
+    "confidence": 1
+  },
+  {
+    "text": "Datina.",
+    "startMs": 58536,
+    "endMs": 59071,
+    "timestampMs": 58536,
+    "confidence": 1
+  }
+]

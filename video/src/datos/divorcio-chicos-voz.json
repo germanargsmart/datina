@@ -1,0 +1,109 @@
+{
+ "titulo": "¿Con quién viven los chicos cuando una pareja se separa?",
+ "conclusion": "Entonces: con papá viven algunos más, pero la gran mayoría sigue con mamá.",
+ "temaVariedad": {
+  "tema": [
+   "chico"
+  ]
+ },
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Con quién viven los chicos cuando una pareja se separa?",
+   "pausa": 600,
+   "ve": "Una mochila de colegio en el piso, entre dos puertas cerradas. La pregunta, grande",
+   "enfasis": ""
+  },
+  {
+   "id": "madre",
+   "texto": "De cada 100, 86 están con la madre.",
+   "pausa": 700,
+   "ve": "Se abre una puerta y entran las mochilas: 86 DE CADA 100. Abajo, desde acá: menores de 18 que viven con su madre o su padre separado, sin otra pareja en la casa. INDEC, 31 aglomerados urbanos, 2025",
+   "enfasis": "86"
+  },
+  {
+   "id": "padre",
+   "texto": "Con el padre, 14.",
+   "pausa": 900,
+   "ve": "Se abre la otra puerta: 14 DE CADA 100. Las cien mochilas quedan repartidas",
+   "enfasis": "14."
+  },
+  {
+   "id": "tiempo",
+   "texto": "¿Cambió con el tiempo?",
+   "pausa": 500,
+   "ve": "Las mochilas de hoy se corren y aparecen al lado las de antes",
+   "enfasis": ""
+  },
+  {
+   "id": "antes",
+   "texto": "Un poco: entre 2016 y 2019 eran 90.",
+   "pausa": 900,
+   "ve": "DE 90 A 86. Unas pocas mochilas cruzan de una puerta a la otra",
+   "enfasis": "90."
+  },
+  {
+   "id": "crecen",
+   "texto": "¿Y con la edad?",
+   "pausa": 500,
+   "ve": "Una mochila de jardín crece hasta ser una de secundario",
+   "enfasis": ""
+  },
+  {
+   "id": "bebes",
+   "texto": "Hasta los 5 años, 91.",
+   "pausa": 500,
+   "ve": "HASTA LOS 5 AÑOS: 91 DE CADA 100, CON LA MADRE",
+   "enfasis": "91."
+  },
+  {
+   "id": "adolescentes",
+   "texto": "En la adolescencia, 85.",
+   "pausa": 900,
+   "ve": "DE 13 A 17 AÑOS: 85 DE CADA 100, CON LA MADRE",
+   "enfasis": "85."
+  },
+  {
+   "id": "adultos",
+   "texto": "Ahora mirá a los separados de entre 30 y 49.",
+   "pausa": 500,
+   "ve": "Las puertas se dan vuelta: del otro lado están los adultos. DE 30 A 49 AÑOS",
+   "enfasis": "30"
+  },
+  {
+   "id": "ellas",
+   "texto": "Siete de cada diez mujeres están al frente de un hogar con hijos menores.",
+   "pausa": 600,
+   "ve": "Diez puertas, siete con una mochila colgada. Chico: 69%, jefas de un hogar con al menos un hijo de menos de 18",
+   "enfasis": "Siete"
+  },
+  {
+   "id": "ellos",
+   "texto": "De los varones, la cuarta parte.",
+   "pausa": 1100,
+   "ve": "Cuatro puertas, una con una mochila colgada. Chico: 24%, jefes de un hogar con al menos un hijo de menos de 18",
+   "enfasis": "cuarta"
+  },
+  {
+   "id": "limite",
+   "texto": "La encuesta anota una sola casa: no dice quiénes reparten la semana.",
+   "pausa": 1000,
+   "ve": "Una mochila va y viene entre las dos puertas, sin cifra",
+   "enfasis": "semana."
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: con papá viven algunos más, pero la gran mayoría sigue con mamá.",
+   "pausa": 1100,
+   "ve": "Las cien mochilas otra vez, 86 de un lado y 14 del otro",
+   "enfasis": "mamá."
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

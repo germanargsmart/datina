@@ -1,0 +1,21 @@
+// Las láminas de src/videos/pbi-duplicar/propuestas.tsx, en PNG. Uso, desde video/: node scripts/propuestas-pbi-duplicar.mjs [A2 C3 ...]
+import { bundle } from "@remotion/bundler";
+import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
+import { spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, rmSync } from "node:fs";
+import { resolve } from "node:path";
+const base = "out/pbi-duplicar/propuestas", temporal = resolve(base, ".armado"), publicDir = `${temporal}/publico`;
+for (const d of ["texturas", "fuentes"]) cpSync(`public/${d}`, `${publicDir}/${d}`, { recursive: true });
+mkdirSync(publicDir, { recursive: true });
+if (spawnSync("python", ["-I", "scripts/preparar-horizonte-duplicar.py", publicDir], { stdio: "inherit" }).status) process.exit(1);
+const serveUrl = await bundle({ entryPoint: "src/videos/pbi-duplicar/propuestas.tsx", rspack: true, outDir: `${temporal}/sitio`, publicDir });
+const puppeteerInstance = await openBrowser("chrome");
+const comun = { serveUrl, puppeteerInstance, logLevel: "error" };
+const composition = await selectComposition({ ...comun, id: "Propuestas" });
+const todas = "ABCD".split("").flatMap((l) => [1, 2, 3].map((n) => l + n));
+const van = process.argv.slice(2).length ? process.argv.slice(2) : todas;
+for (const id of van) await renderStill({ ...comun, composition, frame: todas.indexOf(id), scale: 0.5, imageFormat: "png", output: `${base}/${id}.png` });
+await puppeteerInstance.close({ silent: true });
+rmSync(temporal, { recursive: true, force: true });
+console.log("listo", van.join(" "));
+process.exit(0);

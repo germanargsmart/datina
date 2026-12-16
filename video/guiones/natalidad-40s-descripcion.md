@@ -1,9 +1,5 @@
-# Natalidad40: créditos para la descripción de la publicación
+# Natalidad40: fuentes del video
 
-Desde el 12 de diciembre de 2026 el video no lleva créditos en el cierre (decisión del autor). La licencia CC BY de la música obliga a nombrarla donde se encuentre fácil: estas líneas van al final de la descripción de cada publicación (Instagram, TikTok, YouTube, X). Si cambia la música (`musica` en `src/Root.tsx`), cambia su crédito: sale de `credito` en `src/estilo/musicas.ts`.
+Nada de este archivo se copia en la publicación, salvo un texto que diga "para publicar". El autor pidió el 21 de diciembre de 2026 sacar los créditos de todos los copys, en Instagram y en X. Tampoco van las fuentes. El registro de la música y de las imágenes está en `src/estilo/musicas.ts` y `src/estilo/licencias.ts`.
 
-```
-Datos: DEIS, Ministerio de Salud, estadísticas vitales. Más en datina.com.ar
-Música: "Tango de Manzana" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
-Himno Nacional Argentino: Banda de la Marina de los Estados Unidos, dominio público.
-```
+Fuentes de los datos: DEIS, Ministerio de Salud, estadísticas vitales.

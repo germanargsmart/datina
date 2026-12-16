@@ -1,0 +1,48 @@
+{
+ "fuente": "Banco Mundial, PBI por persona en dólares constantes de 2015",
+ "ini": 1975,
+ "fin": 2025,
+ "arg": {
+  "codigo": "ARG",
+  "inicial": 9936.4958,
+  "final": 13287.116,
+  "veces": 1.3372034032359776,
+  "anual": 0.582852857020355,
+  "duplico": null,
+  "anios": 119,
+  "exacto": 119.26942274916755,
+  "anio": 2094,
+  "faltan": 69
+ },
+ "chl": {
+  "codigo": "CHL",
+  "inicial": 3419.828,
+  "final": 14904.6436,
+  "veces": 4.358302113439623,
+  "anual": 2.9879341453640462,
+  "duplico": 1995,
+  "anios": 20
+ },
+ "ury": {
+  "codigo": "URY",
+  "inicial": 7218.4736,
+  "final": 19374.5158,
+  "veces": 2.6840183775140494,
+  "anual": 1.9942549125316456,
+  "duplico": 2010,
+  "anios": 35
+ },
+ "col": {
+  "codigo": "COL",
+  "inicial": 2843.731,
+  "final": 6975.567,
+  "veces": 2.45296302639033,
+  "anual": 1.8107929722627647,
+  "duplico": 2013,
+  "anios": 38
+ },
+ "otrosTramos": [
+  50,
+  166
+ ]
+}

@@ -11,9 +11,9 @@ Por orden de preferencia:
 1. **Material propio:** fotos y escaneos hechos para el video (manos, objetos, papel). No tiene problemas de licencia y da el control total.
 2. **Dominio público o licencia libre (CC0, CC BY):** archivos de museos y bibliotecas con colecciones abiertas, Wikimedia Commons y archivos públicos argentinos. Sirven sobre todo para los grabados, pinturas y fotos de época de las familias C y E, y para objetos de A y B.
 3. **Bancos de fotos con licencia de uso libre:** para objetos y manos. Revisar las condiciones de cada sitio: no todas permiten todo.
-4. **Imágenes generadas:** posibles para objetos genéricos. No para personas reales ni documentos que parezcan auténticos. Avisar en los créditos.
+4. **Imágenes generadas:** posibles para objetos genéricos. No para personas reales ni documentos que parezcan auténticos. Sin decidir: ver "Abierto" en `../REGLAS.md`.
 
-Para cada archivo, **verificar la licencia en la página de origen** y anotarla. Si la licencia pide atribución, va en los créditos del video.
+Para cada archivo, **verificar la licencia en la página de origen** y anotarla. Si la licencia pide atribución, va en una línea al final del texto de la publicación, nunca en el video (22 de diciembre de 2026).
 
 ## Imágenes de archivo en los videos con voz (desde el 11 de diciembre de 2026)
 

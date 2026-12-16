@@ -1,0 +1,177 @@
+{
+ "titulo": "¿Se vive lo mismo en toda la Argentina?",
+ "conclusion": "La brecha se puede achicar: ya llegó a ser la mitad.",
+ "temaVariedad": [
+  "chaco"
+ ],
+ "frases": [
+  {
+   "id": "nacer",
+   "texto": "En la Argentina, el lugar donde nacés puede definir cuánto vivís.",
+   "pausa": 700,
+   "ve": "El lugar donde nacés puede definir cuánto vivís",
+   "enfasis": ""
+  },
+  {
+   "id": "lugares",
+   "texto": "Entre la capital del país y Chaco",
+   "pausa": 0,
+   "ve": "La Ciudad de Buenos Aires y Chaco",
+   "enfasis": "Chaco"
+  },
+  {
+   "id": "siete",
+   "texto": "hay más de 7 años de diferencia, en promedio.",
+   "pausa": 800,
+   "ve": "Más de 7 años de diferencia, en promedio",
+   "enfasis": "7"
+  },
+  {
+   "id": "inquietante",
+   "texto": "Pero lo inquietante es otra cosa:",
+   "pausa": 300,
+   "ve": "Lo inquietante es otra cosa",
+   "enfasis": ""
+  },
+  {
+   "id": "mitad",
+   "texto": "ya se había reducido a la mitad,",
+   "pausa": 250,
+   "ve": "La diferencia, a la mitad",
+   "enfasis": "mitad"
+  },
+  {
+   "id": "perdio",
+   "texto": "y casi todo ese avance se perdió.",
+   "pausa": 850,
+   "ve": "Casi todo ese avance se perdió",
+   "enfasis": "perdió"
+  },
+  {
+   "id": "indec",
+   "texto": "Lo muestran las últimas tablas del INDEC.",
+   "pausa": 450,
+   "ve": "INDEC, 2022, por provincia de residencia",
+   "enfasis": "INDEC"
+  },
+  {
+   "id": "condicion",
+   "texto": "Si la mortalidad siguiera como en 2022,",
+   "pausa": 200,
+   "ve": "Si la mortalidad siguiera como en 2022",
+   "enfasis": "2022"
+  },
+  {
+   "id": "caba",
+   "texto": "un bebé de la Ciudad de Buenos Aires viviría, en promedio, 79,4 años.",
+   "pausa": 550,
+   "ve": "Ciudad de Buenos Aires, 79,4 años",
+   "enfasis": "79,4"
+  },
+  {
+   "id": "chaco",
+   "texto": "Uno de Chaco, 72,1.",
+   "pausa": 900,
+   "ve": "Chaco, 72,1 años",
+   "enfasis": "72,1"
+  },
+  {
+   "id": "ochenta",
+   "texto": "En 1980 esa distancia era de casi 8 años.",
+   "pausa": 500,
+   "ve": "1980, casi 8 años",
+   "enfasis": "1980"
+  },
+  {
+   "id": "nueve",
+   "texto": "Hacia 2009 había caído a unos 4.",
+   "pausa": 600,
+   "ve": "2009, unos 4",
+   "enfasis": "2009"
+  },
+  {
+   "id": "pandemia",
+   "texto": "Antes de la pandemia volvió a subir,",
+   "pausa": 200,
+   "ve": "La distancia vuelve a subir",
+   "enfasis": "subir"
+  },
+  {
+   "id": "supera",
+   "texto": "y en 2022 superaba los 7.",
+   "pausa": 900,
+   "ve": "2022, más de 7",
+   "enfasis": "2022"
+  },
+  {
+   "id": "contraste",
+   "texto": "Y el contraste también aparece en la cobertura de salud.",
+   "pausa": 500,
+   "ve": "La cobertura de salud",
+   "enfasis": "salud"
+  },
+  {
+   "id": "cien",
+   "texto": "En Chaco, 52 de cada 100 personas",
+   "pausa": 0,
+   "ve": "Chaco, 52 de cada 100",
+   "enfasis": "52"
+  },
+  {
+   "id": "plan",
+   "texto": "no tienen obra social, prepaga ni plan estatal.",
+   "pausa": 600,
+   "ve": "Sin obra social, prepaga ni plan estatal",
+   "enfasis": ""
+  },
+  {
+   "id": "dieciseis",
+   "texto": "En la Ciudad de Buenos Aires son 16.",
+   "pausa": 850,
+   "ve": "Ciudad de Buenos Aires, 16 de cada 100",
+   "enfasis": "16"
+  },
+  {
+   "id": "causa",
+   "texto": "Estos datos no muestran la causa.",
+   "pausa": 450,
+   "ve": "Estos datos no muestran la causa",
+   "enfasis": ""
+  },
+  {
+   "id": "achicar",
+   "texto": "Pero sí que la brecha se puede achicar:",
+   "pausa": 250,
+   "ve": "La brecha se puede achicar",
+   "enfasis": "achicar"
+  },
+  {
+   "id": "llego",
+   "texto": "ya llegó a ser la mitad.",
+   "pausa": 800,
+   "ve": "Ya llegó a ser la mitad",
+   "enfasis": "mitad"
+  },
+  {
+   "id": "pregunta",
+   "texto": "¿Qué habría que cambiar primero para volver a acortarla?",
+   "pausa": 600,
+   "ve": "La pregunta",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol, DATINA y datina.com.ar en blanco, sin la frase escrita, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

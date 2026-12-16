@@ -1,0 +1,351 @@
+{
+  "duracionMs": 18444,
+  "tramos": [
+    [
+      0,
+      18444
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Por",
+      "inicioMs": 20,
+      "finMs": 143
+    },
+    {
+      "texto": "habitante,",
+      "inicioMs": 250,
+      "finMs": 857
+    },
+    {
+      "texto": "la",
+      "inicioMs": 893,
+      "finMs": 929
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 1143,
+      "finMs": 1357
+    },
+    {
+      "texto": "tiene",
+      "inicioMs": 1393,
+      "finMs": 1571
+    },
+    {
+      "texto": "hoy",
+      "inicioMs": 1643,
+      "finMs": 1786
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 1857,
+      "finMs": 2000
+    },
+    {
+      "texto": "de",
+      "inicioMs": 2071,
+      "finMs": 2107
+    },
+    {
+      "texto": "la",
+      "inicioMs": 2143,
+      "finMs": 2214
+    },
+    {
+      "texto": "mitad",
+      "inicioMs": 2321,
+      "finMs": 2571
+    },
+    {
+      "texto": "de",
+      "inicioMs": 2607,
+      "finMs": 2643
+    },
+    {
+      "texto": "homicidios",
+      "inicioMs": 2679,
+      "finMs": 3071
+    },
+    {
+      "texto": "que",
+      "inicioMs": 3143,
+      "finMs": 3214
+    },
+    {
+      "texto": "hace",
+      "inicioMs": 3262,
+      "finMs": 3357
+    },
+    {
+      "texto": "25",
+      "inicioMs": 3393,
+      "finMs": 3857
+    },
+    {
+      "texto": "años.",
+      "inicioMs": 3929,
+      "finMs": 4571
+    },
+    {
+      "texto": "Pero",
+      "inicioMs": 4619,
+      "finMs": 4714
+    },
+    {
+      "texto": "solo",
+      "inicioMs": 4810,
+      "finMs": 5000
+    },
+    {
+      "texto": "uno",
+      "inicioMs": 5071,
+      "finMs": 5286
+    },
+    {
+      "texto": "de",
+      "inicioMs": 5321,
+      "finMs": 5357
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 5429,
+      "finMs": 5571
+    },
+    {
+      "texto": "diez",
+      "inicioMs": 5643,
+      "finMs": 6000
+    },
+    {
+      "texto": "siente",
+      "inicioMs": 6036,
+      "finMs": 6286
+    },
+    {
+      "texto": "que",
+      "inicioMs": 6321,
+      "finMs": 6357
+    },
+    {
+      "texto": "la",
+      "inicioMs": 6393,
+      "finMs": 6429
+    },
+    {
+      "texto": "inseguridad",
+      "inicioMs": 6464,
+      "finMs": 6929
+    },
+    {
+      "texto": "bajó",
+      "inicioMs": 6964,
+      "finMs": 7214
+    },
+    {
+      "texto": "en",
+      "inicioMs": 7286,
+      "finMs": 7357
+    },
+    {
+      "texto": "el",
+      "inicioMs": 7393,
+      "finMs": 7429
+    },
+    {
+      "texto": "último",
+      "inicioMs": 7500,
+      "finMs": 7714
+    },
+    {
+      "texto": "año.",
+      "inicioMs": 7786,
+      "finMs": 8429
+    },
+    {
+      "texto": "Los",
+      "inicioMs": 8500,
+      "finMs": 8571
+    },
+    {
+      "texto": "números",
+      "inicioMs": 8714,
+      "finMs": 9000
+    },
+    {
+      "texto": "dan",
+      "inicioMs": 9071,
+      "finMs": 9143
+    },
+    {
+      "texto": "una",
+      "inicioMs": 9214,
+      "finMs": 9286
+    },
+    {
+      "texto": "pista.",
+      "inicioMs": 9357,
+      "finMs": 9929
+    },
+    {
+      "texto": "Mientras",
+      "inicioMs": 10000,
+      "finMs": 10143
+    },
+    {
+      "texto": "un",
+      "inicioMs": 10214,
+      "finMs": 10250
+    },
+    {
+      "texto": "delito",
+      "inicioMs": 10286,
+      "finMs": 10500
+    },
+    {
+      "texto": "se",
+      "inicioMs": 10571,
+      "finMs": 10643
+    },
+    {
+      "texto": "desplomó",
+      "inicioMs": 10714,
+      "finMs": 11000
+    },
+    {
+      "texto": "en",
+      "inicioMs": 11036,
+      "finMs": 11071
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 11143,
+      "finMs": 11357
+    },
+    {
+      "texto": "todo",
+      "inicioMs": 11429,
+      "finMs": 11571
+    },
+    {
+      "texto": "el",
+      "inicioMs": 11643,
+      "finMs": 11714
+    },
+    {
+      "texto": "país,",
+      "inicioMs": 11786,
+      "finMs": 12286
+    },
+    {
+      "texto": "el",
+      "inicioMs": 12321,
+      "finMs": 12357
+    },
+    {
+      "texto": "que",
+      "inicioMs": 12393,
+      "finMs": 12429
+    },
+    {
+      "texto": "ves",
+      "inicioMs": 12500,
+      "finMs": 12643
+    },
+    {
+      "texto": "todos",
+      "inicioMs": 12714,
+      "finMs": 12857
+    },
+    {
+      "texto": "los",
+      "inicioMs": 12929,
+      "finMs": 13000
+    },
+    {
+      "texto": "días",
+      "inicioMs": 13036,
+      "finMs": 13214
+    },
+    {
+      "texto": "en",
+      "inicioMs": 13250,
+      "finMs": 13286
+    },
+    {
+      "texto": "la",
+      "inicioMs": 13321,
+      "finMs": 13357
+    },
+    {
+      "texto": "calle",
+      "inicioMs": 13429,
+      "finMs": 13643
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 13880,
+      "finMs": 14071
+    },
+    {
+      "texto": "no",
+      "inicioMs": 14143,
+      "finMs": 14214
+    },
+    {
+      "texto": "bajó.",
+      "inicioMs": 14262,
+      "finMs": 14857
+    },
+    {
+      "texto": "En",
+      "inicioMs": 14893,
+      "finMs": 14929
+    },
+    {
+      "texto": "el",
+      "inicioMs": 15000,
+      "finMs": 15036
+    },
+    {
+      "texto": "año",
+      "inicioMs": 15071,
+      "finMs": 15214
+    },
+    {
+      "texto": "2000",
+      "inicioMs": 15250,
+      "finMs": 15643
+    },
+    {
+      "texto": "había",
+      "inicioMs": 15714,
+      "finMs": 16000
+    },
+    {
+      "texto": "7,6",
+      "inicioMs": 16036,
+      "finMs": 16643
+    },
+    {
+      "texto": "homicidios",
+      "inicioMs": 16714,
+      "finMs": 17143
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 17179,
+      "finMs": 17357
+    },
+    {
+      "texto": "100.000",
+      "inicioMs": 17393,
+      "finMs": 17643
+    },
+    {
+      "texto": "habitantes,",
+      "inicioMs": 17714,
+      "finMs": 18429
+    }
+  ]
+}

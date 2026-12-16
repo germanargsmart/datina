@@ -1,0 +1,86 @@
+{
+ "evangelicos": 8.75,
+ "desde": 1995,
+ "papa": 2013,
+ "hasta": 2024,
+ "sinReligion": {
+  "antes": 6.25,
+  "hoy": 26.21
+ },
+ "catolicos": {
+  "antes": 86.58,
+  "papa": 77.26,
+  "hoy": 63.01
+ },
+ "periodo": "2017-2024",
+ "regiones": [
+  {
+   "nombre": "Noroeste",
+   "porcentaje": 80.22,
+   "margen": 4.1
+  },
+  {
+   "nombre": "Cuyo",
+   "porcentaje": 75.69,
+   "margen": 4.75
+  },
+  {
+   "nombre": "Noreste",
+   "porcentaje": 70.55,
+   "margen": 4.57
+  },
+  {
+   "nombre": "Pampeana",
+   "porcentaje": 63.97,
+   "margen": 2.35
+  },
+  {
+   "nombre": "Gran Buenos Aires",
+   "porcentaje": 63.02,
+   "margen": 2.28
+  },
+  {
+   "nombre": "Patagonia",
+   "porcentaje": 54.66,
+   "margen": 4.75
+  }
+ ],
+ "mundo": {
+  "nota": "Transcripta a mano el 22/12/2026 para el reel '¿En qué creemos los argentinos?': no están en el sitio. El autor eligió el guion que las usa ese día. Leídas en el texto del informe.",
+  "fuente": "Pew Research Center, How the Global Religious Landscape Changed From 2010 to 2020 (9 de junio de 2025)",
+  "anio": 2020,
+  "poblacion": "todas las edades",
+  "sinReligion": {
+   "mundo": 24.2,
+   "argentina": 9.2
+  },
+  "enDios": [
+   {
+    "porcentaje": 81.9,
+    "anio": 2019,
+    "fuente": "CEIL-CONICET, informe de investigación 25, página 18"
+   },
+   {
+    "porcentaje": 90,
+    "anio": 2024,
+    "fuente": "Pew Research Center (enero de 2026)"
+   }
+  ],
+  "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+  "musulmanes": {
+   "mundo": 25.6,
+   "argentina": 0.9
+  },
+  "judios": {
+   "mundo": 0.2,
+   "argentina": 0.4
+  },
+  "otras": {
+   "mundo": 2.2,
+   "argentina": 1
+  },
+  "budistasHindues": "menos de 0,1% cada uno en la Argentina",
+  "urlPaises": "https://www.pewresearch.org/feature/religious-composition-by-country-2010-2070/ (leída el 22/12/2026, columna 2020)",
+  "cuidado": "Pew estima 9,2% sin religión en la Argentina en 2020, de todas las edades y con censos y encuestas anteriores. Latinobarómetro da 26,2% de los adultos en 2024. Por eso el guion no compara 'sin religión' con el mundo: las dos cifras no miden lo mismo."
+ }
+}

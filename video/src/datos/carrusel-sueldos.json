@@ -1,0 +1,152 @@
+{
+ "mes": "septiembre de 2026",
+ "anio": "2026",
+ "pais": 2368158.0,
+ "arriba": 6,
+ "filas": [
+  {
+   "codigo": "58",
+   "nombre": "Neuquén",
+   "sueldo": 4488822.0,
+   "patagonia": true
+  },
+  {
+   "codigo": "78",
+   "nombre": "Santa Cruz",
+   "sueldo": 4095453.0,
+   "patagonia": true
+  },
+  {
+   "codigo": "26",
+   "nombre": "Chubut",
+   "sueldo": 3542447.0,
+   "patagonia": true
+  },
+  {
+   "codigo": "94",
+   "nombre": "Tierra del Fuego",
+   "sueldo": 3058624.0,
+   "patagonia": true
+  },
+  {
+   "codigo": "02",
+   "nombre": "CABA",
+   "sueldo": 2830951.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "62",
+   "nombre": "Río Negro",
+   "sueldo": 2542037.0,
+   "patagonia": true
+  },
+  {
+   "codigo": "06",
+   "nombre": "Buenos Aires",
+   "sueldo": 2258942.54,
+   "patagonia": false
+  },
+  {
+   "codigo": "82",
+   "nombre": "Santa Fe",
+   "sueldo": 2153178.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "42",
+   "nombre": "La Pampa",
+   "sueldo": 2115864.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "74",
+   "nombre": "San Luis",
+   "sueldo": 2055991.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "70",
+   "nombre": "San Juan",
+   "sueldo": 2027234.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "10",
+   "nombre": "Catamarca",
+   "sueldo": 1990758.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "14",
+   "nombre": "Córdoba",
+   "sueldo": 1966948.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "66",
+   "nombre": "Salta",
+   "sueldo": 1964423.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "38",
+   "nombre": "Jujuy",
+   "sueldo": 1919218.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "50",
+   "nombre": "Mendoza",
+   "sueldo": 1865017.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "30",
+   "nombre": "Entre Ríos",
+   "sueldo": 1802203.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "34",
+   "nombre": "Formosa",
+   "sueldo": 1744386.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "46",
+   "nombre": "La Rioja",
+   "sueldo": 1720812.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "22",
+   "nombre": "Chaco",
+   "sueldo": 1630529.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "18",
+   "nombre": "Corrientes",
+   "sueldo": 1618325.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "90",
+   "nombre": "Tucumán",
+   "sueldo": 1559343.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "54",
+   "nombre": "Misiones",
+   "sueldo": 1530460.0,
+   "patagonia": false
+  },
+  {
+   "codigo": "86",
+   "nombre": "Santiago del Estero",
+   "sueldo": 1524600.0,
+   "patagonia": false
+  }
+ ]
+}

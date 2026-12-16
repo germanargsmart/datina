@@ -1,0 +1,72 @@
+{
+ "titulo": "¿En la Argentina consumimos más café o yerba?",
+ "conclusion": "Entonces: está de moda, pero en los kilos no se nota.",
+ "temaVariedad": [
+  "cafe"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿En la Argentina consumimos más café o yerba?",
+   "pausa": 450,
+   "ve": "Un paquete de papel contra otro, sin marcas",
+   "enfasis": ""
+  },
+  {
+   "id": "gana",
+   "texto": "Gana el mate: siete kilos contra uno.",
+   "pausa": 400,
+   "ve": "Una balanza de platos: los paquetes de yerba caen uno por uno contra uno solo de café, y 5,8 contra 0,8 kilos al año por persona",
+   "enfasis": "siete"
+  },
+  {
+   "id": "cafeterias",
+   "texto": "Y eso que parece que abren una cafetería nueva en cada esquina.",
+   "pausa": 350,
+   "ve": "Vasos de cartón que aparecen alrededor de la balanza",
+   "enfasis": ""
+  },
+  {
+   "id": "juraria",
+   "texto": "Cualquiera juraría que el café se disparó.",
+   "pausa": 500,
+   "ve": "Los vasos tapan la balanza",
+   "enfasis": ""
+  },
+  {
+   "id": "igual",
+   "texto": "Sin embargo, por habitante sigue casi igual que hace veinte años.",
+   "pausa": 650,
+   "ve": "El paquete de hace veinte años al lado del de hoy, casi del mismo tamaño",
+   "enfasis": "igual"
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: está de moda, pero en los kilos no se nota.",
+   "pausa": 600,
+   "ve": "El paquete solo, entre los vasos",
+   "enfasis": ""
+  },
+  {
+   "id": "vos",
+   "texto": "¿Y vos, qué tomás primero a la mañana?",
+   "pausa": 500,
+   "ve": "Un mate y una taza, lado a lado",
+   "enfasis": ""
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 600,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol, DATINA y datina.com.ar en blanco, sin la frase escrita, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

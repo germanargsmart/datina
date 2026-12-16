@@ -1,0 +1,214 @@
+{
+  "palabras": 161,
+  "temaVariedad": [
+    "pobre",
+    "canas",
+    "pais"
+  ],
+  "frases": [
+    {
+      "bloque": "Hook",
+      "id": "pregunta",
+      "texto": "¿Cuánta pobreza habría en otros países de la región si se midieran con la canasta argentina?",
+      "pausa": 300
+    },
+    {
+      "bloque": "La vara argentina en la región",
+      "id": "aca",
+      "texto": "En las ciudades argentinas que mide el INDEC, el 32,3% de la población no cubrió la canasta básica total en el primer semestre de 2026.",
+      "pausa": 400
+    },
+    {
+      "bloque": "La vara argentina en la región",
+      "id": "linea",
+      "texto": "Como cada país mide distinto, ajustamos la nuestra por precios locales: unos 15 dólares por día por persona.",
+      "pausa": 400
+    },
+    {
+      "bloque": "La vara argentina en la región",
+      "id": "paises",
+      "texto": "Con esa misma vara, estimamos que Perú tendría 68% de pobreza. Brasil, 43%. Y Chile y Uruguay, cerca del 20%.",
+      "pausa": 600
+    },
+    {
+      "bloque": "Rehook",
+      "id": "giro",
+      "texto": "Ahora, lo más fuerte no es la foto de hoy: es lo que pasó desde 2017.",
+      "pausa": 500
+    },
+    {
+      "bloque": "La región avanzó, la Argentina no",
+      "id": "antes",
+      "texto": "Ese año, de 16 países, éramos el segundo con menos pobreza.",
+      "pausa": 300
+    },
+    {
+      "bloque": "La región avanzó, la Argentina no",
+      "id": "puesto",
+      "texto": "Hoy caímos al cuarto lugar, superados por Chile y Costa Rica.",
+      "pausa": 400
+    },
+    {
+      "bloque": "La región avanzó, la Argentina no",
+      "id": "mejoraron",
+      "texto": "En este tiempo, 11 de los otros 15 países lograron bajarla más de dos puntos... y la Argentina no.",
+      "pausa": 700
+    },
+    {
+      "bloque": "Cierre",
+      "id": "comentarios",
+      "texto": "¿Por qué creés que la región logró bajar la pobreza y nosotros no?",
+      "pausa": 200
+    },
+    {
+      "bloque": "Cierre",
+      "id": "leemos",
+      "texto": "Te leemos.",
+      "pausa": 250
+    },
+    {
+      "bloque": "Cierre",
+      "id": "datina",
+      "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+      "pausa": 0
+    }
+  ],
+  "pantalla": {
+    "anio": 2026,
+    "anteriorAnio": 2017,
+    "linea": 15,
+    "puesto": 4,
+    "puestoAntes": 2,
+    "mejoraron": 11,
+    "paises": [
+      {
+        "codigo": "URY",
+        "nombre": "Uruguay",
+        "valor": 19.62,
+        "antes": 19.64,
+        "estimado": true
+      },
+      {
+        "codigo": "CHL",
+        "nombre": "Chile",
+        "valor": 20.64,
+        "antes": 34.4,
+        "estimado": true
+      },
+      {
+        "codigo": "CRI",
+        "nombre": "Costa Rica",
+        "valor": 27.7,
+        "antes": 41.04,
+        "estimado": true
+      },
+      {
+        "codigo": "ARG",
+        "nombre": "Argentina",
+        "valor": 32.3,
+        "antes": 27.8,
+        "estimado": false
+      },
+      {
+        "codigo": "PAN",
+        "nombre": "Panamá",
+        "valor": 38.96,
+        "antes": 41.13,
+        "estimado": true
+      },
+      {
+        "codigo": "DOM",
+        "nombre": "República Dominicana",
+        "valor": 38.98,
+        "antes": 58.09,
+        "estimado": true
+      },
+      {
+        "codigo": "BRA",
+        "nombre": "Brasil",
+        "valor": 43.1,
+        "antes": 53.12,
+        "estimado": true
+      },
+      {
+        "codigo": "BOL",
+        "nombre": "Bolivia",
+        "valor": 46.62,
+        "antes": 47.3,
+        "estimado": true
+      },
+      {
+        "codigo": "PRY",
+        "nombre": "Paraguay",
+        "valor": 46.78,
+        "antes": 56.8,
+        "estimado": true
+      },
+      {
+        "codigo": "MEX",
+        "nombre": "México",
+        "valor": 52.46,
+        "antes": 67.84,
+        "estimado": true
+      },
+      {
+        "codigo": "ECU",
+        "nombre": "Ecuador",
+        "valor": 55.86,
+        "antes": 56.9,
+        "estimado": true
+      },
+      {
+        "codigo": "SLV",
+        "nombre": "El Salvador",
+        "valor": 59.07,
+        "antes": 76.48,
+        "estimado": true
+      },
+      {
+        "codigo": "COL",
+        "nombre": "Colombia",
+        "valor": 60.58,
+        "antes": 67.03,
+        "estimado": true
+      },
+      {
+        "codigo": "PER",
+        "nombre": "Perú",
+        "valor": 67.74,
+        "antes": 67.22,
+        "estimado": true
+      },
+      {
+        "codigo": "GTM",
+        "nombre": "Guatemala",
+        "valor": 71.78,
+        "antes": 74.18,
+        "estimado": true
+      },
+      {
+        "codigo": "HND",
+        "nombre": "Honduras",
+        "valor": 74.4,
+        "antes": 79.35,
+        "estimado": true
+      }
+    ],
+    "canasta": {
+      "hogar": 1690000.413,
+      "periodo": "2026-10",
+      "precio": "1.690.000 pesos en octubre, para cuatro personas en el Gran Buenos Aires",
+      "incluye": [
+        "Comida",
+        "Ropa",
+        "Vivienda",
+        "Transporte",
+        "Salud",
+        "Educación"
+      ]
+    },
+    "fuenteIndec": "INDEC, primer semestre de 2026, 31 aglomerados urbanos",
+    "fuenteCanasta": "INDEC, canasta básica total, Gran Buenos Aires, octubre de 2026",
+    "fuenteRegion": "Cálculo de Datina con estimaciones del Banco Mundial (PIP) para 2026. Línea de 15 dólares por persona por día, PPA de 2021. Argentina: INDEC"
+  }
+}

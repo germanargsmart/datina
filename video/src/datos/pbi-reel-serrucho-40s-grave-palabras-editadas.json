@@ -1,0 +1,376 @@
+{
+  "duracionMs": 22872,
+  "tramos": [
+    [
+      0,
+      22872
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Hoy",
+      "inicioMs": 0,
+      "finMs": 214
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 286,
+      "finMs": 429
+    },
+    {
+      "texto": "argentino",
+      "inicioMs": 571,
+      "finMs": 929
+    },
+    {
+      "texto": "produce",
+      "inicioMs": 1107,
+      "finMs": 1286
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 1357,
+      "finMs": 1571
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 1643,
+      "finMs": 1714
+    },
+    {
+      "texto": "mismo",
+      "inicioMs": 1786,
+      "finMs": 1929
+    },
+    {
+      "texto": "que",
+      "inicioMs": 1964,
+      "finMs": 2000
+    },
+    {
+      "texto": "hace",
+      "inicioMs": 2036,
+      "finMs": 2214
+    },
+    {
+      "texto": "dieciocho",
+      "inicioMs": 2321,
+      "finMs": 2714
+    },
+    {
+      "texto": "años.",
+      "inicioMs": 2786,
+      "finMs": 3357
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 3400,
+      "finMs": 3429
+    },
+    {
+      "texto": "no",
+      "inicioMs": 3464,
+      "finMs": 3500
+    },
+    {
+      "texto": "es",
+      "inicioMs": 3571,
+      "finMs": 3643
+    },
+    {
+      "texto": "una",
+      "inicioMs": 3679,
+      "finMs": 3714
+    },
+    {
+      "texto": "excepción:",
+      "inicioMs": 3750,
+      "finMs": 4357
+    },
+    {
+      "texto": "es",
+      "inicioMs": 4429,
+      "finMs": 4500
+    },
+    {
+      "texto": "un",
+      "inicioMs": 4536,
+      "finMs": 4571
+    },
+    {
+      "texto": "patrón.",
+      "inicioMs": 4643,
+      "finMs": 5357
+    },
+    {
+      "texto": "En",
+      "inicioMs": 5393,
+      "finMs": 5429
+    },
+    {
+      "texto": "2025",
+      "inicioMs": 5464,
+      "finMs": 6143
+    },
+    {
+      "texto": "producimos",
+      "inicioMs": 6286,
+      "finMs": 6786
+    },
+    {
+      "texto": "9,7%",
+      "inicioMs": 6857,
+      "finMs": 7929
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 8071,
+      "finMs": 8286
+    },
+    {
+      "texto": "por",
+      "inicioMs": 8357,
+      "finMs": 8429
+    },
+    {
+      "texto": "habitante",
+      "inicioMs": 8536,
+      "finMs": 8786
+    },
+    {
+      "texto": "que",
+      "inicioMs": 8857,
+      "finMs": 8929
+    },
+    {
+      "texto": "en",
+      "inicioMs": 8964,
+      "finMs": 9000
+    },
+    {
+      "texto": "2011.",
+      "inicioMs": 9036,
+      "finMs": 9786
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 9857,
+      "finMs": 9929
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 9964,
+      "finMs": 10214
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 10286,
+      "finMs": 10357
+    },
+    {
+      "texto": "mismo",
+      "inicioMs": 10429,
+      "finMs": 10571
+    },
+    {
+      "texto": "que",
+      "inicioMs": 10607,
+      "finMs": 10643
+    },
+    {
+      "texto": "en",
+      "inicioMs": 10679,
+      "finMs": 10714
+    },
+    {
+      "texto": "2007.",
+      "inicioMs": 10750,
+      "finMs": 11571
+    },
+    {
+      "texto": "En",
+      "inicioMs": 11643,
+      "finMs": 11714
+    },
+    {
+      "texto": "medio",
+      "inicioMs": 11786,
+      "finMs": 11929
+    },
+    {
+      "texto": "siglo,",
+      "inicioMs": 12000,
+      "finMs": 12500
+    },
+    {
+      "texto": "tres",
+      "inicioMs": 12607,
+      "finMs": 12714
+    },
+    {
+      "texto": "de",
+      "inicioMs": 12750,
+      "finMs": 12786
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 12857,
+      "finMs": 13000
+    },
+    {
+      "texto": "cuatro",
+      "inicioMs": 13071,
+      "finMs": 13286
+    },
+    {
+      "texto": "años",
+      "inicioMs": 13357,
+      "finMs": 13643
+    },
+    {
+      "texto": "quedamos",
+      "inicioMs": 13714,
+      "finMs": 14000
+    },
+    {
+      "texto": "debajo",
+      "inicioMs": 14107,
+      "finMs": 14357
+    },
+    {
+      "texto": "de",
+      "inicioMs": 14393,
+      "finMs": 14429
+    },
+    {
+      "texto": "algún",
+      "inicioMs": 14500,
+      "finMs": 14643
+    },
+    {
+      "texto": "récord",
+      "inicioMs": 14679,
+      "finMs": 14929
+    },
+    {
+      "texto": "anterior.",
+      "inicioMs": 14964,
+      "finMs": 15571
+    },
+    {
+      "texto": "Crecemos,",
+      "inicioMs": 15643,
+      "finMs": 16286
+    },
+    {
+      "texto": "caemos",
+      "inicioMs": 16357,
+      "finMs": 16857
+    },
+    {
+      "texto": "y",
+      "inicioMs": 17040,
+      "finMs": 17071
+    },
+    {
+      "texto": "volvemos",
+      "inicioMs": 17143,
+      "finMs": 17429
+    },
+    {
+      "texto": "a",
+      "inicioMs": 17464,
+      "finMs": 17500
+    },
+    {
+      "texto": "empezar.",
+      "inicioMs": 17536,
+      "finMs": 18000
+    },
+    {
+      "texto": "¿Por",
+      "inicioMs": 18180,
+      "finMs": 18214
+    },
+    {
+      "texto": "qué",
+      "inicioMs": 18286,
+      "finMs": 18357
+    },
+    {
+      "texto": "creés",
+      "inicioMs": 18429,
+      "finMs": 18571
+    },
+    {
+      "texto": "que",
+      "inicioMs": 18643,
+      "finMs": 18714
+    },
+    {
+      "texto": "no",
+      "inicioMs": 18750,
+      "finMs": 18786
+    },
+    {
+      "texto": "salimos",
+      "inicioMs": 18857,
+      "finMs": 19071
+    },
+    {
+      "texto": "del",
+      "inicioMs": 19143,
+      "finMs": 19214
+    },
+    {
+      "texto": "estancamiento?",
+      "inicioMs": 19250,
+      "finMs": 20071
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 20107,
+      "finMs": 20143
+    },
+    {
+      "texto": "leemos",
+      "inicioMs": 20179,
+      "finMs": 20429
+    },
+    {
+      "texto": "en",
+      "inicioMs": 20464,
+      "finMs": 20500
+    },
+    {
+      "texto": "los",
+      "inicioMs": 20536,
+      "finMs": 20571
+    },
+    {
+      "texto": "comentarios.",
+      "inicioMs": 20643,
+      "finMs": 21429
+    },
+    {
+      "texto": "Más",
+      "inicioMs": 21464,
+      "finMs": 21571
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 21786,
+      "finMs": 22143
+    },
+    {
+      "texto": "en",
+      "inicioMs": 22200,
+      "finMs": 22214
+    },
+    {
+      "texto": "Datina.",
+      "inicioMs": 22286,
+      "finMs": 22872
+    }
+  ]
+}

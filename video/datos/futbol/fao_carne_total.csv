@@ -1,0 +1,19 @@
+pais,anio,kg_por_habitante,puesto,paises
+United States,2000,123.0,2,199
+Australia,2000,111.8,4,199
+Spain,2000,111.2,5,199
+France,2000,99.6,10,199
+Argentina,2000,97.9,17,199
+Italy,2000,88.2,27,199
+Germany,2000,84.5,31,199
+Uruguay,2000,80.1,37,199
+Brazil,2000,79.2,38,199
+United States,2024,124.4,3,208
+Australia,2024,120.4,6,208
+Argentina,2024,115.1,10,208
+Spain,2024,108.1,15,208
+Brazil,2024,89.8,36,208
+France,2024,83.8,48,208
+Italy,2024,74.4,65,208
+Germany,2024,70.5,73,208
+Uruguay,2024,70.2,76,208

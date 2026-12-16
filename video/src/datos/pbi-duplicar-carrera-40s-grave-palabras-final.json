@@ -1,0 +1,453 @@
+{
+  "duracionMs": 33628,
+  "tramos": [
+    [
+      0,
+      29158
+    ]
+  ],
+  "pausas": [
+    [
+      3055,
+      150
+    ],
+    [
+      5635,
+      290
+    ],
+    [
+      7605,
+      490
+    ],
+    [
+      10800,
+      640
+    ],
+    [
+      14840,
+      720
+    ],
+    [
+      17525,
+      650
+    ],
+    [
+      20405,
+      370
+    ],
+    [
+      23045,
+      1030
+    ],
+    [
+      24605,
+      110
+    ],
+    [
+      25385,
+      20
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Cuánto",
+      "inicioMs": 60,
+      "finMs": 250
+    },
+    {
+      "texto": "tardaría",
+      "inicioMs": 286,
+      "finMs": 643
+    },
+    {
+      "texto": "la",
+      "inicioMs": 679,
+      "finMs": 714
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 929,
+      "finMs": 1143
+    },
+    {
+      "texto": "en",
+      "inicioMs": 1179,
+      "finMs": 1214
+    },
+    {
+      "texto": "duplicar",
+      "inicioMs": 1286,
+      "finMs": 1714
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 1750,
+      "finMs": 1786
+    },
+    {
+      "texto": "que",
+      "inicioMs": 1857,
+      "finMs": 1929
+    },
+    {
+      "texto": "produce",
+      "inicioMs": 2000,
+      "finMs": 2286
+    },
+    {
+      "texto": "por",
+      "inicioMs": 2321,
+      "finMs": 2357
+    },
+    {
+      "texto": "persona?",
+      "inicioMs": 2429,
+      "finMs": 2929
+    },
+    {
+      "texto": "Empecemos",
+      "inicioMs": 3370,
+      "finMs": 3721
+    },
+    {
+      "texto": "a",
+      "inicioMs": 3757,
+      "finMs": 3793
+    },
+    {
+      "texto": "contar",
+      "inicioMs": 3900,
+      "finMs": 4079
+    },
+    {
+      "texto": "en",
+      "inicioMs": 4150,
+      "finMs": 4221
+    },
+    {
+      "texto": "1975.",
+      "inicioMs": 4293,
+      "finMs": 5936
+    },
+    {
+      "texto": "Chile",
+      "inicioMs": 6261,
+      "finMs": 6511
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 6654,
+      "finMs": 6726
+    },
+    {
+      "texto": "duplicó",
+      "inicioMs": 6821,
+      "finMs": 7047
+    },
+    {
+      "texto": "en",
+      "inicioMs": 7083,
+      "finMs": 7154
+    },
+    {
+      "texto": "20",
+      "inicioMs": 7226,
+      "finMs": 7440
+    },
+    {
+      "texto": "años.",
+      "inicioMs": 7583,
+      "finMs": 8047
+    },
+    {
+      "texto": "Uruguay,",
+      "inicioMs": 8644,
+      "finMs": 9144
+    },
+    {
+      "texto": "en",
+      "inicioMs": 9180,
+      "finMs": 9216
+    },
+    {
+      "texto": "35.",
+      "inicioMs": 9287,
+      "finMs": 10216
+    },
+    {
+      "texto": "Colombia,",
+      "inicioMs": 10287,
+      "finMs": 10787
+    },
+    {
+      "texto": "en",
+      "inicioMs": 10823,
+      "finMs": 10859
+    },
+    {
+      "texto": "38.",
+      "inicioMs": 10930,
+      "finMs": 11859
+    },
+    {
+      "texto": "La",
+      "inicioMs": 12523,
+      "finMs": 12546
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 12570,
+      "finMs": 12927
+    },
+    {
+      "texto": "ya",
+      "inicioMs": 12999,
+      "finMs": 13070
+    },
+    {
+      "texto": "lleva",
+      "inicioMs": 13117,
+      "finMs": 13284
+    },
+    {
+      "texto": "50",
+      "inicioMs": 13356,
+      "finMs": 13927
+    },
+    {
+      "texto": "y",
+      "inicioMs": 14070,
+      "finMs": 14106
+    },
+    {
+      "texto": "todavía",
+      "inicioMs": 14141,
+      "finMs": 14427
+    },
+    {
+      "texto": "le",
+      "inicioMs": 14499,
+      "finMs": 14570
+    },
+    {
+      "texto": "falta:",
+      "inicioMs": 14606,
+      "finMs": 15141
+    },
+    {
+      "texto": "creció",
+      "inicioMs": 15213,
+      "finMs": 15499
+    },
+    {
+      "texto": "un",
+      "inicioMs": 15641,
+      "finMs": 15784
+    },
+    {
+      "texto": "tercio.",
+      "inicioMs": 15856,
+      "finMs": 16499
+    },
+    {
+      "texto": "A",
+      "inicioMs": 17270,
+      "finMs": 17290
+    },
+    {
+      "texto": "ese",
+      "inicioMs": 17397,
+      "finMs": 17504
+    },
+    {
+      "texto": "ritmo,",
+      "inicioMs": 17576,
+      "finMs": 17933
+    },
+    {
+      "texto": "llegaría",
+      "inicioMs": 17980,
+      "finMs": 18219
+    },
+    {
+      "texto": "al",
+      "inicioMs": 18290,
+      "finMs": 18361
+    },
+    {
+      "texto": "doble",
+      "inicioMs": 18397,
+      "finMs": 18576
+    },
+    {
+      "texto": "en",
+      "inicioMs": 18647,
+      "finMs": 18719
+    },
+    {
+      "texto": "2094.",
+      "inicioMs": 18754,
+      "finMs": 19933
+    },
+    {
+      "texto": "Entonces:",
+      "inicioMs": 20654,
+      "finMs": 21226
+    },
+    {
+      "texto": "tardaría",
+      "inicioMs": 21273,
+      "finMs": 21583
+    },
+    {
+      "texto": "119",
+      "inicioMs": 21654,
+      "finMs": 22440
+    },
+    {
+      "texto": "años",
+      "inicioMs": 22511,
+      "finMs": 22726
+    },
+    {
+      "texto": "en",
+      "inicioMs": 22797,
+      "finMs": 22869
+    },
+    {
+      "texto": "total.",
+      "inicioMs": 23047,
+      "finMs": 23440
+    },
+    {
+      "texto": "Los",
+      "inicioMs": 23846,
+      "finMs": 23881
+    },
+    {
+      "texto": "50",
+      "inicioMs": 23953,
+      "finMs": 24239
+    },
+    {
+      "texto": "que",
+      "inicioMs": 24274,
+      "finMs": 24310
+    },
+    {
+      "texto": "ya",
+      "inicioMs": 24381,
+      "finMs": 24453
+    },
+    {
+      "texto": "pasaron",
+      "inicioMs": 24560,
+      "finMs": 24881
+    },
+    {
+      "texto": "y",
+      "inicioMs": 25024,
+      "finMs": 25096
+    },
+    {
+      "texto": "69",
+      "inicioMs": 25167,
+      "finMs": 25810
+    },
+    {
+      "texto": "más.",
+      "inicioMs": 25953,
+      "finMs": 26239
+    },
+    {
+      "texto": "¿Vos",
+      "inicioMs": 27520,
+      "finMs": 27554
+    },
+    {
+      "texto": "pensás",
+      "inicioMs": 27626,
+      "finMs": 27840
+    },
+    {
+      "texto": "que",
+      "inicioMs": 27876,
+      "finMs": 27911
+    },
+    {
+      "texto": "podemos",
+      "inicioMs": 27983,
+      "finMs": 28197
+    },
+    {
+      "texto": "llegar",
+      "inicioMs": 28244,
+      "finMs": 28411
+    },
+    {
+      "texto": "antes?",
+      "inicioMs": 28590,
+      "finMs": 29054
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 29200,
+      "finMs": 29236
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 29307,
+      "finMs": 29950
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 30077,
+      "finMs": 30256
+    },
+    {
+      "texto": "y",
+      "inicioMs": 30327,
+      "finMs": 30399
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 30470,
+      "finMs": 30541
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 30720,
+      "finMs": 30970
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 31041,
+      "finMs": 31470
+    },
+    {
+      "texto": "en",
+      "inicioMs": 31506,
+      "finMs": 31541
+    },
+    {
+      "texto": "la",
+      "inicioMs": 31577,
+      "finMs": 31613
+    },
+    {
+      "texto": "página",
+      "inicioMs": 31684,
+      "finMs": 31970
+    },
+    {
+      "texto": "de",
+      "inicioMs": 32006,
+      "finMs": 32041
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 32149,
+      "finMs": 33628
+    }
+  ]
+}

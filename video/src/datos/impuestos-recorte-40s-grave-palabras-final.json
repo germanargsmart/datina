@@ -1,0 +1,782 @@
+{
+  "duracionMs": 47490,
+  "tramos": [
+    [
+      0,
+      44150
+    ]
+  ],
+  "pausas": [
+    [
+      2165,
+      120
+    ],
+    [
+      9175,
+      150
+    ],
+    [
+      12565,
+      180
+    ],
+    [
+      19215,
+      310
+    ],
+    [
+      24455,
+      440
+    ],
+    [
+      26380,
+      390
+    ],
+    [
+      30255,
+      220
+    ],
+    [
+      34185,
+      490
+    ],
+    [
+      37145,
+      430
+    ],
+    [
+      39370,
+      200
+    ],
+    [
+      40175,
+      410
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Cuántos",
+      "inicioMs": 40,
+      "finMs": 286
+    },
+    {
+      "texto": "días",
+      "inicioMs": 321,
+      "finMs": 500
+    },
+    {
+      "texto": "del",
+      "inicioMs": 571,
+      "finMs": 643
+    },
+    {
+      "texto": "año",
+      "inicioMs": 679,
+      "finMs": 857
+    },
+    {
+      "texto": "trabajás",
+      "inicioMs": 929,
+      "finMs": 1286
+    },
+    {
+      "texto": "para",
+      "inicioMs": 1357,
+      "finMs": 1429
+    },
+    {
+      "texto": "el",
+      "inicioMs": 1464,
+      "finMs": 1500
+    },
+    {
+      "texto": "Estado?",
+      "inicioMs": 1714,
+      "finMs": 2143
+    },
+    {
+      "texto": "Para",
+      "inicioMs": 2500,
+      "finMs": 2549
+    },
+    {
+      "texto": "un",
+      "inicioMs": 2620,
+      "finMs": 2656
+    },
+    {
+      "texto": "sueldo",
+      "inicioMs": 2691,
+      "finMs": 2906
+    },
+    {
+      "texto": "bruto",
+      "inicioMs": 2941,
+      "finMs": 3191
+    },
+    {
+      "texto": "de",
+      "inicioMs": 3263,
+      "finMs": 3334
+    },
+    {
+      "texto": "dos",
+      "inicioMs": 3406,
+      "finMs": 3477
+    },
+    {
+      "texto": "millones",
+      "inicioMs": 3549,
+      "finMs": 3834
+    },
+    {
+      "texto": "de",
+      "inicioMs": 3906,
+      "finMs": 3941
+    },
+    {
+      "texto": "pesos,",
+      "inicioMs": 3977,
+      "finMs": 4477
+    },
+    {
+      "texto": "la",
+      "inicioMs": 4549,
+      "finMs": 4620
+    },
+    {
+      "texto": "respuesta",
+      "inicioMs": 4834,
+      "finMs": 5049
+    },
+    {
+      "texto": "está",
+      "inicioMs": 5191,
+      "finMs": 5406
+    },
+    {
+      "texto": "en",
+      "inicioMs": 5477,
+      "finMs": 5549
+    },
+    {
+      "texto": "este",
+      "inicioMs": 5656,
+      "finMs": 5763
+    },
+    {
+      "texto": "laberinto:",
+      "inicioMs": 5834,
+      "finMs": 6549
+    },
+    {
+      "texto": "365",
+      "inicioMs": 6656,
+      "finMs": 7691
+    },
+    {
+      "texto": "fichas,",
+      "inicioMs": 7763,
+      "finMs": 8406
+    },
+    {
+      "texto": "una",
+      "inicioMs": 8477,
+      "finMs": 8620
+    },
+    {
+      "texto": "por",
+      "inicioMs": 8691,
+      "finMs": 8763
+    },
+    {
+      "texto": "día.",
+      "inicioMs": 8834,
+      "finMs": 9299
+    },
+    {
+      "texto": "Imaginá",
+      "inicioMs": 9627,
+      "finMs": 9877
+    },
+    {
+      "texto": "que",
+      "inicioMs": 9913,
+      "finMs": 9984
+    },
+    {
+      "texto": "los",
+      "inicioMs": 10020,
+      "finMs": 10056
+    },
+    {
+      "texto": "impuestos",
+      "inicioMs": 10127,
+      "finMs": 10484
+    },
+    {
+      "texto": "y",
+      "inicioMs": 10520,
+      "finMs": 10556
+    },
+    {
+      "texto": "aportes",
+      "inicioMs": 10627,
+      "finMs": 10984
+    },
+    {
+      "texto": "se",
+      "inicioMs": 11056,
+      "finMs": 11199
+    },
+    {
+      "texto": "pagan",
+      "inicioMs": 11270,
+      "finMs": 11413
+    },
+    {
+      "texto": "juntos,",
+      "inicioMs": 11484,
+      "finMs": 11984
+    },
+    {
+      "texto": "desde",
+      "inicioMs": 12056,
+      "finMs": 12151
+    },
+    {
+      "texto": "el",
+      "inicioMs": 12174,
+      "finMs": 12199
+    },
+    {
+      "texto": "comienzo.",
+      "inicioMs": 12270,
+      "finMs": 12841
+    },
+    {
+      "texto": "Enero,",
+      "inicioMs": 13164,
+      "finMs": 13664
+    },
+    {
+      "texto": "febrero,",
+      "inicioMs": 13736,
+      "finMs": 14307
+    },
+    {
+      "texto": "marzo",
+      "inicioMs": 14379,
+      "finMs": 14664
+    },
+    {
+      "texto": "y",
+      "inicioMs": 14700,
+      "finMs": 14736
+    },
+    {
+      "texto": "abril",
+      "inicioMs": 14807,
+      "finMs": 15093
+    },
+    {
+      "texto": "se",
+      "inicioMs": 15236,
+      "finMs": 15307
+    },
+    {
+      "texto": "van",
+      "inicioMs": 15379,
+      "finMs": 15450
+    },
+    {
+      "texto": "antes",
+      "inicioMs": 15664,
+      "finMs": 15879
+    },
+    {
+      "texto": "de",
+      "inicioMs": 15950,
+      "finMs": 15986
+    },
+    {
+      "texto": "que",
+      "inicioMs": 16021,
+      "finMs": 16093
+    },
+    {
+      "texto": "cobres:",
+      "inicioMs": 16164,
+      "finMs": 16736
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 16771,
+      "finMs": 16807
+    },
+    {
+      "texto": "que",
+      "inicioMs": 16843,
+      "finMs": 16879
+    },
+    {
+      "texto": "te",
+      "inicioMs": 16914,
+      "finMs": 16950
+    },
+    {
+      "texto": "descuentan",
+      "inicioMs": 17021,
+      "finMs": 17450
+    },
+    {
+      "texto": "y",
+      "inicioMs": 17593,
+      "finMs": 17629
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 17664,
+      "finMs": 17700
+    },
+    {
+      "texto": "que",
+      "inicioMs": 17736,
+      "finMs": 17807
+    },
+    {
+      "texto": "paga",
+      "inicioMs": 17879,
+      "finMs": 18021
+    },
+    {
+      "texto": "tu",
+      "inicioMs": 18057,
+      "finMs": 18093
+    },
+    {
+      "texto": "empleador",
+      "inicioMs": 18164,
+      "finMs": 18521
+    },
+    {
+      "texto": "por",
+      "inicioMs": 18593,
+      "finMs": 18736
+    },
+    {
+      "texto": "tenerte",
+      "inicioMs": 18807,
+      "finMs": 19021
+    },
+    {
+      "texto": "en",
+      "inicioMs": 19093,
+      "finMs": 19129
+    },
+    {
+      "texto": "blanco.",
+      "inicioMs": 19164,
+      "finMs": 19700
+    },
+    {
+      "texto": "Mayo",
+      "inicioMs": 20189,
+      "finMs": 20546
+    },
+    {
+      "texto": "y",
+      "inicioMs": 20581,
+      "finMs": 20617
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 20689,
+      "finMs": 20903
+    },
+    {
+      "texto": "todo",
+      "inicioMs": 20974,
+      "finMs": 21189
+    },
+    {
+      "texto": "junio",
+      "inicioMs": 21260,
+      "finMs": 21617
+    },
+    {
+      "texto": "se",
+      "inicioMs": 21689,
+      "finMs": 21760
+    },
+    {
+      "texto": "consumen",
+      "inicioMs": 21831,
+      "finMs": 22117
+    },
+    {
+      "texto": "en",
+      "inicioMs": 22189,
+      "finMs": 22331
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 22403,
+      "finMs": 22546
+    },
+    {
+      "texto": "compra,",
+      "inicioMs": 22617,
+      "finMs": 23117
+    },
+    {
+      "texto": "con",
+      "inicioMs": 23153,
+      "finMs": 23189
+    },
+    {
+      "texto": "impuestos",
+      "inicioMs": 23260,
+      "finMs": 23546
+    },
+    {
+      "texto": "metidos",
+      "inicioMs": 23617,
+      "finMs": 23903
+    },
+    {
+      "texto": "en",
+      "inicioMs": 23939,
+      "finMs": 23974
+    },
+    {
+      "texto": "los",
+      "inicioMs": 24010,
+      "finMs": 24046
+    },
+    {
+      "texto": "precios,",
+      "inicioMs": 24117,
+      "finMs": 24617
+    },
+    {
+      "texto": "como",
+      "inicioMs": 24689,
+      "finMs": 24760
+    },
+    {
+      "texto": "el",
+      "inicioMs": 24796,
+      "finMs": 24831
+    },
+    {
+      "texto": "IVA.",
+      "inicioMs": 24903,
+      "finMs": 25331
+    },
+    {
+      "texto": "Son",
+      "inicioMs": 25843,
+      "finMs": 25914
+    },
+    {
+      "texto": "unos",
+      "inicioMs": 26057,
+      "finMs": 26200
+    },
+    {
+      "texto": "180",
+      "inicioMs": 26343,
+      "finMs": 26986
+    },
+    {
+      "texto": "días.",
+      "inicioMs": 27057,
+      "finMs": 27700
+    },
+    {
+      "texto": "La",
+      "inicioMs": 28126,
+      "finMs": 28161
+    },
+    {
+      "texto": "mayor",
+      "inicioMs": 28233,
+      "finMs": 28376
+    },
+    {
+      "texto": "parte",
+      "inicioMs": 28447,
+      "finMs": 28661
+    },
+    {
+      "texto": "va",
+      "inicioMs": 28697,
+      "finMs": 28733
+    },
+    {
+      "texto": "a",
+      "inicioMs": 28804,
+      "finMs": 28840
+    },
+    {
+      "texto": "la",
+      "inicioMs": 28876,
+      "finMs": 28947
+    },
+    {
+      "texto": "Nación,",
+      "inicioMs": 28983,
+      "finMs": 29519
+    },
+    {
+      "texto": "sobre",
+      "inicioMs": 29554,
+      "finMs": 29733
+    },
+    {
+      "texto": "todo",
+      "inicioMs": 29804,
+      "finMs": 29876
+    },
+    {
+      "texto": "a",
+      "inicioMs": 29911,
+      "finMs": 29947
+    },
+    {
+      "texto": "jubilaciones,",
+      "inicioMs": 30019,
+      "finMs": 30733
+    },
+    {
+      "texto": "y",
+      "inicioMs": 30769,
+      "finMs": 30804
+    },
+    {
+      "texto": "a",
+      "inicioMs": 30840,
+      "finMs": 30876
+    },
+    {
+      "texto": "las",
+      "inicioMs": 30911,
+      "finMs": 30947
+    },
+    {
+      "texto": "obras",
+      "inicioMs": 31019,
+      "finMs": 31161
+    },
+    {
+      "texto": "sociales.",
+      "inicioMs": 31233,
+      "finMs": 31947
+    },
+    {
+      "texto": "El",
+      "inicioMs": 32203,
+      "finMs": 32239
+    },
+    {
+      "texto": "resto,",
+      "inicioMs": 32310,
+      "finMs": 32739
+    },
+    {
+      "texto": "a",
+      "inicioMs": 32763,
+      "finMs": 32786
+    },
+    {
+      "texto": "provincias",
+      "inicioMs": 32810,
+      "finMs": 33239
+    },
+    {
+      "texto": "y",
+      "inicioMs": 33310,
+      "finMs": 33346
+    },
+    {
+      "texto": "municipios,",
+      "inicioMs": 33381,
+      "finMs": 34024
+    },
+    {
+      "texto": "que",
+      "inicioMs": 34070,
+      "finMs": 34096
+    },
+    {
+      "texto": "también",
+      "inicioMs": 34167,
+      "finMs": 34453
+    },
+    {
+      "texto": "sostienen",
+      "inicioMs": 34489,
+      "finMs": 34810
+    },
+    {
+      "texto": "escuelas",
+      "inicioMs": 34881,
+      "finMs": 35239
+    },
+    {
+      "texto": "y",
+      "inicioMs": 35263,
+      "finMs": 35286
+    },
+    {
+      "texto": "hospitales.",
+      "inicioMs": 35310,
+      "finMs": 36096
+    },
+    {
+      "texto": "Recién",
+      "inicioMs": 36693,
+      "finMs": 36871
+    },
+    {
+      "texto": "el",
+      "inicioMs": 36943,
+      "finMs": 37014
+    },
+    {
+      "texto": "30",
+      "inicioMs": 37086,
+      "finMs": 37371
+    },
+    {
+      "texto": "de",
+      "inicioMs": 37443,
+      "finMs": 37514
+    },
+    {
+      "texto": "junio",
+      "inicioMs": 37586,
+      "finMs": 38014
+    },
+    {
+      "texto": "empezás",
+      "inicioMs": 38086,
+      "finMs": 38371
+    },
+    {
+      "texto": "a",
+      "inicioMs": 38443,
+      "finMs": 38479
+    },
+    {
+      "texto": "trabajar",
+      "inicioMs": 38514,
+      "finMs": 38800
+    },
+    {
+      "texto": "para",
+      "inicioMs": 38871,
+      "finMs": 39014
+    },
+    {
+      "texto": "vos.",
+      "inicioMs": 39157,
+      "finMs": 39514
+    },
+    {
+      "texto": "¿Te",
+      "inicioMs": 40010,
+      "finMs": 40016
+    },
+    {
+      "texto": "parece",
+      "inicioMs": 40087,
+      "finMs": 40301
+    },
+    {
+      "texto": "mucho,",
+      "inicioMs": 40373,
+      "finMs": 40873
+    },
+    {
+      "texto": "poco",
+      "inicioMs": 40910,
+      "finMs": 41159
+    },
+    {
+      "texto": "o",
+      "inicioMs": 41390,
+      "finMs": 41444
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 41480,
+      "finMs": 41516
+    },
+    {
+      "texto": "justo?",
+      "inicioMs": 41587,
+      "finMs": 42230
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 42466,
+      "finMs": 42501
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 42573,
+      "finMs": 43216
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 43733,
+      "finMs": 43911
+    },
+    {
+      "texto": "y",
+      "inicioMs": 43983,
+      "finMs": 44019
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 44054,
+      "finMs": 44197
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 44269,
+      "finMs": 44697
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 44769,
+      "finMs": 45197
+    },
+    {
+      "texto": "en",
+      "inicioMs": 45269,
+      "finMs": 45340
+    },
+    {
+      "texto": "la",
+      "inicioMs": 45387,
+      "finMs": 45436
+    },
+    {
+      "texto": "página",
+      "inicioMs": 45483,
+      "finMs": 45769
+    },
+    {
+      "texto": "de",
+      "inicioMs": 45804,
+      "finMs": 45840
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 45947,
+      "finMs": 47490
+    }
+  ]
+}

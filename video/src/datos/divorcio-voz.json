@@ -1,0 +1,103 @@
+{
+ "titulo": "¿Hay más separados y divorciados que antes?",
+ "conclusion": "Entonces: la gran diferencia no está en los separados, está en la libreta.",
+ "temaVariedad": {
+  "tema": [
+   "separ",
+   "casad"
+  ]
+ },
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Hay más separados y divorciados que antes?",
+   "pausa": 600,
+   "ve": "Una torta de casamiento vista desde arriba. Un cuchillo la corta. La pregunta, grande",
+   "enfasis": ""
+  },
+  {
+   "id": "ocho",
+   "texto": "De cada 100 adultos de las ciudades, 8.",
+   "pausa": 500,
+   "ve": "La torta es el 100% de los adultos. Se separa una porción fina: 8 DE CADA 100. Chico: 8,2% en 2026. Abajo, desde acá: INDEC, 31 aglomerados urbanos, segundo trimestre de 2016 y 2026",
+   "enfasis": "8."
+  },
+  {
+   "id": "igual",
+   "texto": "Casi los mismos que hace una década.",
+   "pausa": 900,
+   "ve": "Al lado, la porción de 2016, del mismo tamaño. Chico: 7,7%",
+   "enfasis": "mismos"
+  },
+  {
+   "id": "giro",
+   "texto": "Lo que cambió es el matrimonio.",
+   "pausa": 800,
+   "ve": "Las dos porciones se corren y quedan los muñequitos de la torta, en el centro",
+   "enfasis": "matrimonio."
+  },
+  {
+   "id": "edad",
+   "texto": "Mirá a los que tienen entre 40 y 49.",
+   "pausa": 500,
+   "ve": "Torta nueva, solo de esa edad: DE 40 A 49 AÑOS",
+   "enfasis": "40"
+  },
+  {
+   "id": "antes",
+   "texto": "En 2016, casi la mitad estaba casada: el 47%.",
+   "pausa": 700,
+   "ve": "La porción de los casados, con los muñequitos arriba, ocupa casi media torta: 47%",
+   "enfasis": "47%."
+  },
+  {
+   "id": "hoy",
+   "texto": "Ahora, cerca de un tercio: el 32%.",
+   "pausa": 1200,
+   "ve": "El cuchillo le saca una parte. La cifra, muy grande: 32%",
+   "enfasis": "32%."
+  },
+  {
+   "id": "separados",
+   "texto": "Los separados siguen siendo uno de cada diez.",
+   "pausa": 700,
+   "ve": "Su porción queda quieta. Chico: 11,1% en 2016 y 10,2% en 2026",
+   "enfasis": "diez."
+  },
+  {
+   "id": "conviven",
+   "texto": "Crecieron los que conviven sin libreta: del 26% al 36%.",
+   "pausa": 600,
+   "ve": "Entra otra porción, sin muñequitos: 26% y 36%",
+   "enfasis": "36%."
+  },
+  {
+   "id": "superan",
+   "texto": "Ya superan a los matrimonios.",
+   "pausa": 900,
+   "ve": "Las dos porciones, una al lado de la otra: CONVIVEN 36%, CASADOS 32%. Chico, los solteros: 15% y 21%",
+   "enfasis": "superan"
+  },
+  {
+   "id": "mapa",
+   "texto": "Y hay menos casados en las 31 ciudades que mide el INDEC.",
+   "pausa": 1000,
+   "ve": "El mapa del país con 31 tortas chicas: a cada una le falta una porción. Chico: 31 aglomerados urbanos, adultos casados, 2016 a 2018 contra 2025",
+   "enfasis": "31"
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: la gran diferencia no está en los separados, está en la libreta.",
+   "pausa": 1000,
+   "ve": "Las tortas de todos los adultos, 2016 y 2026. La porción de los separados, igual. La de los casados, de 34% a 27%",
+   "enfasis": "libreta."
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

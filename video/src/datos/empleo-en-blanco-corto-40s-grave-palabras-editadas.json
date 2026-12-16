@@ -1,0 +1,781 @@
+{
+  "duracionMs": 47939,
+  "tramos": [
+    [
+      0,
+      47939
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Desde",
+      "inicioMs": 20,
+      "finMs": 193
+    },
+    {
+      "texto": "2012,",
+      "inicioMs": 214,
+      "finMs": 786
+    },
+    {
+      "texto": "la",
+      "inicioMs": 1000,
+      "finMs": 1071
+    },
+    {
+      "texto": "Argentina",
+      "inicioMs": 1250,
+      "finMs": 1429
+    },
+    {
+      "texto": "chocó",
+      "inicioMs": 1500,
+      "finMs": 1714
+    },
+    {
+      "texto": "contra",
+      "inicioMs": 1821,
+      "finMs": 1929
+    },
+    {
+      "texto": "un",
+      "inicioMs": 2000,
+      "finMs": 2036
+    },
+    {
+      "texto": "techo",
+      "inicioMs": 2071,
+      "finMs": 2214
+    },
+    {
+      "texto": "invisible:",
+      "inicioMs": 2286,
+      "finMs": 3071
+    },
+    {
+      "texto": "no",
+      "inicioMs": 3143,
+      "finMs": 3214
+    },
+    {
+      "texto": "logra",
+      "inicioMs": 3286,
+      "finMs": 3500
+    },
+    {
+      "texto": "despegarse",
+      "inicioMs": 3571,
+      "finMs": 4071
+    },
+    {
+      "texto": "de",
+      "inicioMs": 4107,
+      "finMs": 4143
+    },
+    {
+      "texto": "los",
+      "inicioMs": 4214,
+      "finMs": 4286
+    },
+    {
+      "texto": "6",
+      "inicioMs": 4357,
+      "finMs": 4500
+    },
+    {
+      "texto": "millones",
+      "inicioMs": 4571,
+      "finMs": 4857
+    },
+    {
+      "texto": "de",
+      "inicioMs": 4893,
+      "finMs": 4929
+    },
+    {
+      "texto": "empleos",
+      "inicioMs": 5036,
+      "finMs": 5214
+    },
+    {
+      "texto": "privados",
+      "inicioMs": 5286,
+      "finMs": 5571
+    },
+    {
+      "texto": "en",
+      "inicioMs": 5643,
+      "finMs": 5714
+    },
+    {
+      "texto": "blanco.",
+      "inicioMs": 5750,
+      "finMs": 6357
+    },
+    {
+      "texto": "Mientras",
+      "inicioMs": 6429,
+      "finMs": 6571
+    },
+    {
+      "texto": "la",
+      "inicioMs": 6607,
+      "finMs": 6643
+    },
+    {
+      "texto": "población",
+      "inicioMs": 6714,
+      "finMs": 7000
+    },
+    {
+      "texto": "siguió",
+      "inicioMs": 7071,
+      "finMs": 7286
+    },
+    {
+      "texto": "creciendo",
+      "inicioMs": 7321,
+      "finMs": 7714
+    },
+    {
+      "texto": "durante",
+      "inicioMs": 7786,
+      "finMs": 8000
+    },
+    {
+      "texto": "catorce",
+      "inicioMs": 8036,
+      "finMs": 8357
+    },
+    {
+      "texto": "años,",
+      "inicioMs": 8429,
+      "finMs": 8857
+    },
+    {
+      "texto": "el",
+      "inicioMs": 8900,
+      "finMs": 8929
+    },
+    {
+      "texto": "sector",
+      "inicioMs": 9071,
+      "finMs": 9214
+    },
+    {
+      "texto": "privado",
+      "inicioMs": 9286,
+      "finMs": 9500
+    },
+    {
+      "texto": "formal",
+      "inicioMs": 9571,
+      "finMs": 9929
+    },
+    {
+      "texto": "quedó",
+      "inicioMs": 9964,
+      "finMs": 10286
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 10357,
+      "finMs": 10500
+    },
+    {
+      "texto": "en",
+      "inicioMs": 10571,
+      "finMs": 10607
+    },
+    {
+      "texto": "el",
+      "inicioMs": 10643,
+      "finMs": 10714
+    },
+    {
+      "texto": "mismo",
+      "inicioMs": 10786,
+      "finMs": 10929
+    },
+    {
+      "texto": "lugar.",
+      "inicioMs": 10964,
+      "finMs": 11500
+    },
+    {
+      "texto": "¿Cómo",
+      "inicioMs": 11571,
+      "finMs": 11714
+    },
+    {
+      "texto": "hizo",
+      "inicioMs": 11750,
+      "finMs": 11929
+    },
+    {
+      "texto": "entonces",
+      "inicioMs": 12000,
+      "finMs": 12286
+    },
+    {
+      "texto": "el",
+      "inicioMs": 12321,
+      "finMs": 12357
+    },
+    {
+      "texto": "país",
+      "inicioMs": 12429,
+      "finMs": 12643
+    },
+    {
+      "texto": "para",
+      "inicioMs": 12714,
+      "finMs": 12786
+    },
+    {
+      "texto": "que",
+      "inicioMs": 12821,
+      "finMs": 12857
+    },
+    {
+      "texto": "no",
+      "inicioMs": 13000,
+      "finMs": 13071
+    },
+    {
+      "texto": "explotara",
+      "inicioMs": 13143,
+      "finMs": 13500
+    },
+    {
+      "texto": "el",
+      "inicioMs": 13536,
+      "finMs": 13571
+    },
+    {
+      "texto": "desempleo,",
+      "inicioMs": 13643,
+      "finMs": 14286
+    },
+    {
+      "texto": "que",
+      "inicioMs": 14321,
+      "finMs": 14357
+    },
+    {
+      "texto": "hoy",
+      "inicioMs": 14404,
+      "finMs": 14500
+    },
+    {
+      "texto": "marca",
+      "inicioMs": 14643,
+      "finMs": 14786
+    },
+    {
+      "texto": "8,3%?",
+      "inicioMs": 14857,
+      "finMs": 16214
+    },
+    {
+      "texto": "La",
+      "inicioMs": 16260,
+      "finMs": 16286
+    },
+    {
+      "texto": "respuesta",
+      "inicioMs": 16357,
+      "finMs": 16643
+    },
+    {
+      "texto": "está",
+      "inicioMs": 16679,
+      "finMs": 16786
+    },
+    {
+      "texto": "en",
+      "inicioMs": 16821,
+      "finMs": 16857
+    },
+    {
+      "texto": "otro",
+      "inicioMs": 16929,
+      "finMs": 17071
+    },
+    {
+      "texto": "lado:",
+      "inicioMs": 17107,
+      "finMs": 17571
+    },
+    {
+      "texto": "el",
+      "inicioMs": 17620,
+      "finMs": 17643
+    },
+    {
+      "texto": "trabajo",
+      "inicioMs": 17714,
+      "finMs": 18000
+    },
+    {
+      "texto": "en",
+      "inicioMs": 18036,
+      "finMs": 18071
+    },
+    {
+      "texto": "blanco",
+      "inicioMs": 18143,
+      "finMs": 18429
+    },
+    {
+      "texto": "que",
+      "inicioMs": 18500,
+      "finMs": 18571
+    },
+    {
+      "texto": "no",
+      "inicioMs": 18643,
+      "finMs": 18786
+    },
+    {
+      "texto": "crearon",
+      "inicioMs": 18857,
+      "finMs": 19143
+    },
+    {
+      "texto": "las",
+      "inicioMs": 19214,
+      "finMs": 19286
+    },
+    {
+      "texto": "empresas",
+      "inicioMs": 19357,
+      "finMs": 19571
+    },
+    {
+      "texto": "privadas",
+      "inicioMs": 19643,
+      "finMs": 20071
+    },
+    {
+      "texto": "lo",
+      "inicioMs": 20260,
+      "finMs": 20286
+    },
+    {
+      "texto": "sumaron",
+      "inicioMs": 20357,
+      "finMs": 20571
+    },
+    {
+      "texto": "el",
+      "inicioMs": 20643,
+      "finMs": 20714
+    },
+    {
+      "texto": "Estado",
+      "inicioMs": 20929,
+      "finMs": 21143
+    },
+    {
+      "texto": "y",
+      "inicioMs": 21214,
+      "finMs": 21250
+    },
+    {
+      "texto": "el",
+      "inicioMs": 21286,
+      "finMs": 21357
+    },
+    {
+      "texto": "monotributo,",
+      "inicioMs": 21429,
+      "finMs": 22143
+    },
+    {
+      "texto": "que",
+      "inicioMs": 22179,
+      "finMs": 22214
+    },
+    {
+      "texto": "creció",
+      "inicioMs": 22286,
+      "finMs": 22500
+    },
+    {
+      "texto": "un",
+      "inicioMs": 22536,
+      "finMs": 22571
+    },
+    {
+      "texto": "66%",
+      "inicioMs": 22643,
+      "finMs": 23857
+    },
+    {
+      "texto": "desde",
+      "inicioMs": 23929,
+      "finMs": 24071
+    },
+    {
+      "texto": "2012.",
+      "inicioMs": 24143,
+      "finMs": 25000
+    },
+    {
+      "texto": "Mirá",
+      "inicioMs": 25071,
+      "finMs": 25179
+    },
+    {
+      "texto": "cómo",
+      "inicioMs": 25214,
+      "finMs": 25357
+    },
+    {
+      "texto": "quedó",
+      "inicioMs": 25404,
+      "finMs": 25536
+    },
+    {
+      "texto": "partido",
+      "inicioMs": 25571,
+      "finMs": 25857
+    },
+    {
+      "texto": "el",
+      "inicioMs": 25893,
+      "finMs": 25929
+    },
+    {
+      "texto": "mapa",
+      "inicioMs": 26000,
+      "finMs": 26143
+    },
+    {
+      "texto": "laboral",
+      "inicioMs": 26179,
+      "finMs": 26500
+    },
+    {
+      "texto": "hoy:",
+      "inicioMs": 26536,
+      "finMs": 26929
+    },
+    {
+      "texto": "de",
+      "inicioMs": 26964,
+      "finMs": 27000
+    },
+    {
+      "texto": "cada",
+      "inicioMs": 27036,
+      "finMs": 27214
+    },
+    {
+      "texto": "100",
+      "inicioMs": 27286,
+      "finMs": 27429
+    },
+    {
+      "texto": "puestos",
+      "inicioMs": 27500,
+      "finMs": 27714
+    },
+    {
+      "texto": "de",
+      "inicioMs": 27750,
+      "finMs": 27786
+    },
+    {
+      "texto": "trabajo,",
+      "inicioMs": 27857,
+      "finMs": 28429
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 28500,
+      "finMs": 28643
+    },
+    {
+      "texto": "de",
+      "inicioMs": 28714,
+      "finMs": 28750
+    },
+    {
+      "texto": "la",
+      "inicioMs": 28786,
+      "finMs": 28821
+    },
+    {
+      "texto": "mitad,",
+      "inicioMs": 28857,
+      "finMs": 29357
+    },
+    {
+      "texto": "48,",
+      "inicioMs": 29393,
+      "finMs": 30143
+    },
+    {
+      "texto": "son",
+      "inicioMs": 30214,
+      "finMs": 30286
+    },
+    {
+      "texto": "asalariados",
+      "inicioMs": 30357,
+      "finMs": 30786
+    },
+    {
+      "texto": "en",
+      "inicioMs": 30857,
+      "finMs": 30929
+    },
+    {
+      "texto": "blanco,",
+      "inicioMs": 31000,
+      "finMs": 31500
+    },
+    {
+      "texto": "entre",
+      "inicioMs": 31580,
+      "finMs": 31714
+    },
+    {
+      "texto": "empresas",
+      "inicioMs": 31821,
+      "finMs": 32214
+    },
+    {
+      "texto": "y",
+      "inicioMs": 32357,
+      "finMs": 32500
+    },
+    {
+      "texto": "Estado.",
+      "inicioMs": 32643,
+      "finMs": 33000
+    },
+    {
+      "texto": "Otros",
+      "inicioMs": 33071,
+      "finMs": 33214
+    },
+    {
+      "texto": "25",
+      "inicioMs": 33250,
+      "finMs": 33786
+    },
+    {
+      "texto": "son",
+      "inicioMs": 34000,
+      "finMs": 34071
+    },
+    {
+      "texto": "asalariados",
+      "inicioMs": 34143,
+      "finMs": 34571
+    },
+    {
+      "texto": "en",
+      "inicioMs": 34643,
+      "finMs": 34714
+    },
+    {
+      "texto": "negro,",
+      "inicioMs": 34786,
+      "finMs": 35286
+    },
+    {
+      "texto": "y",
+      "inicioMs": 35321,
+      "finMs": 35357
+    },
+    {
+      "texto": "27",
+      "inicioMs": 35393,
+      "finMs": 35929
+    },
+    {
+      "texto": "trabajan",
+      "inicioMs": 36143,
+      "finMs": 36500
+    },
+    {
+      "texto": "por",
+      "inicioMs": 36536,
+      "finMs": 36571
+    },
+    {
+      "texto": "su",
+      "inicioMs": 36643,
+      "finMs": 36714
+    },
+    {
+      "texto": "cuenta.",
+      "inicioMs": 36786,
+      "finMs": 37357
+    },
+    {
+      "texto": "Son",
+      "inicioMs": 37464,
+      "finMs": 37571
+    },
+    {
+      "texto": "catorce",
+      "inicioMs": 37607,
+      "finMs": 38071
+    },
+    {
+      "texto": "años",
+      "inicioMs": 38214,
+      "finMs": 38429
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 38600,
+      "finMs": 38857
+    },
+    {
+      "texto": "sin",
+      "inicioMs": 38929,
+      "finMs": 39071
+    },
+    {
+      "texto": "sumar",
+      "inicioMs": 39143,
+      "finMs": 39357
+    },
+    {
+      "texto": "empleo",
+      "inicioMs": 39464,
+      "finMs": 39643
+    },
+    {
+      "texto": "privado",
+      "inicioMs": 39714,
+      "finMs": 39929
+    },
+    {
+      "texto": "en",
+      "inicioMs": 40000,
+      "finMs": 40071
+    },
+    {
+      "texto": "blanco.",
+      "inicioMs": 40107,
+      "finMs": 40714
+    },
+    {
+      "texto": "¿Qué",
+      "inicioMs": 40760,
+      "finMs": 40786
+    },
+    {
+      "texto": "traba",
+      "inicioMs": 40857,
+      "finMs": 41071
+    },
+    {
+      "texto": "más",
+      "inicioMs": 41143,
+      "finMs": 41357
+    },
+    {
+      "texto": "hoy",
+      "inicioMs": 41393,
+      "finMs": 41500
+    },
+    {
+      "texto": "contratar",
+      "inicioMs": 41571,
+      "finMs": 41929
+    },
+    {
+      "texto": "en",
+      "inicioMs": 41964,
+      "finMs": 42000
+    },
+    {
+      "texto": "blanco",
+      "inicioMs": 42036,
+      "finMs": 42214
+    },
+    {
+      "texto": "en",
+      "inicioMs": 42250,
+      "finMs": 42286
+    },
+    {
+      "texto": "la",
+      "inicioMs": 42321,
+      "finMs": 42357
+    },
+    {
+      "texto": "Argentina?",
+      "inicioMs": 42607,
+      "finMs": 43071
+    },
+    {
+      "texto": "Te",
+      "inicioMs": 43120,
+      "finMs": 43143
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 43214,
+      "finMs": 43857
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 44000,
+      "finMs": 44286
+    },
+    {
+      "texto": "y",
+      "inicioMs": 44321,
+      "finMs": 44357
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 44429,
+      "finMs": 44643
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 44821,
+      "finMs": 45143
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 45214,
+      "finMs": 45571
+    },
+    {
+      "texto": "en",
+      "inicioMs": 45643,
+      "finMs": 45679
+    },
+    {
+      "texto": "la",
+      "inicioMs": 45714,
+      "finMs": 45786
+    },
+    {
+      "texto": "página",
+      "inicioMs": 45821,
+      "finMs": 46071
+    },
+    {
+      "texto": "de",
+      "inicioMs": 46143,
+      "finMs": 46214
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 46357,
+      "finMs": 47939
+    }
+  ]
+}

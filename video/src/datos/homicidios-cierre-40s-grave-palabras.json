@@ -1,0 +1,128 @@
+[
+  {
+    "text": "¿Cómo",
+    "startMs": 0,
+    "endMs": 214,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "lo",
+    "startMs": 250,
+    "endMs": 286,
+    "timestampMs": 250,
+    "confidence": 1
+  },
+  {
+    "text": "ves",
+    "startMs": 357,
+    "endMs": 500,
+    "timestampMs": 357,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 536,
+    "endMs": 571,
+    "timestampMs": 536,
+    "confidence": 1
+  },
+  {
+    "text": "tu",
+    "startMs": 607,
+    "endMs": 643,
+    "timestampMs": 607,
+    "confidence": 1
+  },
+  {
+    "text": "provincia?",
+    "startMs": 714,
+    "endMs": 1429,
+    "timestampMs": 714,
+    "confidence": 1
+  },
+  {
+    "text": "Te",
+    "startMs": 1464,
+    "endMs": 1500,
+    "timestampMs": 1464,
+    "confidence": 1
+  },
+  {
+    "text": "leemos.",
+    "startMs": 1571,
+    "endMs": 2286,
+    "timestampMs": 1571,
+    "confidence": 1
+  },
+  {
+    "text": "Estos",
+    "startMs": 2429,
+    "endMs": 2714,
+    "timestampMs": 2429,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 2750,
+    "endMs": 2786,
+    "timestampMs": 2750,
+    "confidence": 1
+  },
+  {
+    "text": "otros",
+    "startMs": 2893,
+    "endMs": 3000,
+    "timestampMs": 2893,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 3071,
+    "endMs": 3571,
+    "timestampMs": 3071,
+    "confidence": 1
+  },
+  {
+    "text": "encontralos",
+    "startMs": 3643,
+    "endMs": 4000,
+    "timestampMs": 3643,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 4071,
+    "endMs": 4107,
+    "timestampMs": 4071,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 4143,
+    "endMs": 4179,
+    "timestampMs": 4143,
+    "confidence": 1
+  },
+  {
+    "text": "página",
+    "startMs": 4214,
+    "endMs": 4500,
+    "timestampMs": 4214,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 4571,
+    "endMs": 4643,
+    "timestampMs": 4571,
+    "confidence": 1
+  },
+  {
+    "text": "datina.com.ar.",
+    "startMs": 4750,
+    "endMs": 6357,
+    "timestampMs": 4750,
+    "confidence": 1
+  }
+]

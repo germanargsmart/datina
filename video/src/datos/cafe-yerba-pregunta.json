@@ -1,0 +1,11 @@
+{
+ "nota": "Lo escribe scripts/guion-voz-cafe-yerba.mjs",
+ "anio": 2025,
+ "yerba": 5.7535,
+ "cafe": 0.7875,
+ "cafeSinPreparaciones": 0.7154,
+ "cambio": {
+  "kilos": -0.09862910798122082,
+  "verde": 0.024831461256284326
+ }
+}

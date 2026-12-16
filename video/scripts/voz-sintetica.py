@@ -21,6 +21,7 @@ video/BITACORA.md). Se entrenó con OpenSLR 61 (Google, grabaciones de voluntari
 CC BY-SA 4.0): el video que la usa lo nombra en el cierre. TTSLibre, la otra que se probó, cambiaba las cifras.
 """
 import argparse
+import os
 import json
 import re
 import subprocess
@@ -33,7 +34,7 @@ import soundfile as sf
 from num2words import num2words
 
 VIDEO = Path(__file__).resolve().parent.parent
-VOCES = Path("C:/Users/GCBA/tts-datina")
+VOCES = Path(os.environ.get("TTS_DATINA", "C:/Users/GCBA/tts-datina"))  # donde está instalada la voz
 TASA = 48000
 PAUSA_FRASE = 0.45  # silencio entre frases del guion
 # Pausas mínimas dentro de una frase, en cuadros del modelo (256 muestras a 24 kHz: 10,7 ms)
@@ -147,6 +148,26 @@ def motor_alpa(voz: str):
     return decir
 
 
+def motor_piper(voz: str):
+    """Piper (https://github.com/OHF-Voice/piper1-gpl), la voz es_AR "daniela" de calidad alta: femenina, rioplatense, entrenada
+    con OpenSLR 61 como alpa-es (CC BY-SA 4.0, el mismo crédito). Se instala con `pip install piper-tts` y el modelo
+    (es_AR-daniela-high.onnx y su .json, de huggingface.co/rhasspy/piper-voices) va en <TTS_DATINA>/piper/. No tiene
+    ajuste de tono ni de las cifras: --tono y --numeros no hacen nada con esta voz."""
+    try:
+        from piper_tts import PiperVoice, SynthesisConfig
+    except ImportError:  # las versiones anteriores a 1.4
+        from piper import PiperVoice, SynthesisConfig
+
+    modelo = PiperVoice.load(str(VOCES / "piper" / f"es_AR-{voz}-high.onnx"))
+
+    def decir(texto: str, velocidad: float, lento: float, tono: float):
+        cfg = SynthesisConfig(length_scale=1 / velocidad, sentence_silence=0.0)
+        partes = [c.audio_float_array for c in modelo.synthesize(texto, cfg)]
+        return np.concatenate(partes), modelo.config.sample_rate
+
+    return decir
+
+
 def recortar(onda: np.ndarray, tasa: int, margen: float = 0.06) -> np.ndarray:
     """Saca el silencio que el modelo deja antes y después (casi un segundo de cada lado). Mide el volumen en
     ventanas de 20 ms y busca la primera y la última racha de al menos 60 ms a menos de 30 dB del pico."""
@@ -172,22 +193,32 @@ def remuestrear(onda: np.ndarray, tasa: int) -> np.ndarray:
         return sf.read(b, dtype="float32")[0]
 
 
-def leer(decir, frases, velocidad, lento, tono):
+def leer(decir, frases, velocidad, lento, tono, tiempos=None):
+    """Lee todas las frases. Si recibe una lista en `tiempos`, anota ahí dónde empieza y termina cada frase (en segundos)."""
     partes = []
+    largo = 0
     for frase in frases:
         texto = frase["texto"]
         for patron, cambio in RETOQUES:
             texto = re.sub(patron, cambio, texto)
         onda, tasa = decir(en_palabras(texto), velocidad, lento, tono)
-        partes.append(remuestrear(recortar(np.asarray(onda, dtype="float32"), tasa), tasa))
+        pieza = remuestrear(recortar(np.asarray(onda, dtype="float32"), tasa), tasa)
+        if tiempos is not None:
+            tiempos.append({"id": frase["id"], "desde": round(largo / TASA, 3), "hasta": round((largo + len(pieza)) / TASA, 3)})
+        partes.append(pieza)
         partes.append(np.zeros(int(TASA * PAUSA_FRASE), dtype="float32"))
+        largo += len(pieza) + int(TASA * PAUSA_FRASE)
     return np.concatenate(partes[:-1])
+
+
+def nombre_voz(voz: str) -> str:
+    return "piper-daniela" if voz == "daniela" else f"alpa-{voz}"
 
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("tema")
-    a.add_argument("--voz", default="masculina", choices=["masculina", "femenina"])
+    a.add_argument("--voz", default="masculina", choices=["masculina", "femenina", "daniela"])
     a.add_argument("--velocidad", type=float, default=1.14)
     a.add_argument("--numeros", type=float, default=1.0)
     a.add_argument("--tono", type=float, default=1.0)
@@ -196,7 +227,7 @@ def main():
     a.add_argument("--nombre", help="nombre del archivo (por defecto alpa-<voz>)")
     o = a.parse_args()
     frases = json.loads((VIDEO / "src" / "datos" / f"{o.tema}-voz.json").read_text(encoding="utf-8"))["frases"]
-    decir = motor_alpa(o.voz)
+    decir = motor_piper(o.voz) if o.voz == "daniela" else motor_alpa(o.voz)
     velocidad = o.velocidad
     if o.objetivo:
         # la duración baja con la velocidad casi en proporción inversa: pocas vueltas alcanzan
@@ -209,11 +240,15 @@ def main():
     if o.solo:
         ids = o.solo.split(",")
         frases = [f for f in frases if f["id"] in ids]
-    todo = leer(decir, frases, velocidad, o.numeros, o.tono)
+    tiempos = []
+    todo = leer(decir, frases, velocidad, o.numeros, o.tono, tiempos)
     todo = todo / max(1e-6, float(np.abs(todo).max())) * 0.89  # pico en -1 dB
-    salida = VIDEO / "public" / "voz" / f"{o.tema}-40s-{o.nombre or 'alpa-' + o.voz}.wav"
+    salida = VIDEO / "public" / "voz" / f"{o.tema}-40s-{o.nombre or nombre_voz(o.voz)}.wav"
     salida.parent.mkdir(parents=True, exist_ok=True)
     sf.write(salida, todo, TASA, subtype="PCM_16")
+    # dónde empieza cada frase, para que cada escena entre con la suya
+    (VIDEO / "src" / "datos" / f"{o.tema}-{o.nombre or nombre_voz(o.voz)}-frases.json").write_text(
+        json.dumps({"archivo": salida.name, "duracion": round(len(todo) / TASA, 3), "frases": tiempos}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(todo) / TASA:.1f} s: {salida.name} (velocidad {velocidad:.3f}, números {o.numeros}, tono {o.tono})")
 
 

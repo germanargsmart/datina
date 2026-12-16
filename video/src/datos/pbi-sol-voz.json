@@ -1,0 +1,107 @@
+{
+ "titulo": "¿Cuánto tardaría la Argentina en duplicar lo que produce por persona?",
+ "conclusion": "Entonces: a ese ritmo, le faltarían 69 años más para duplicarlo.",
+ "temaVariedad": [
+  "duplicar"
+ ],
+ "frases": [
+  {
+   "id": "pregunta",
+   "texto": "¿Cuánto tardaría la Argentina en duplicar lo que produce por persona?",
+   "pausa": 950,
+   "ve": "La pregunta, con el sol a un tercio del aro",
+   "enfasis": ""
+  },
+  {
+   "id": "lleva",
+   "texto": "Lleva 50 años, desde 1975, y todavía no lo logró.",
+   "pausa": 1250,
+   "ve": "El sol de la Argentina arranca como un punto, crece y no llena el aro",
+   "enfasis": "50"
+  },
+  {
+   "id": "chile",
+   "texto": "Chile lo hizo en 20.",
+   "pausa": 1000,
+   "ve": "El sol de Chile llena su aro en el año 20",
+   "enfasis": "20"
+  },
+  {
+   "id": "uruguay",
+   "texto": "Uruguay, en 35.",
+   "pausa": 650,
+   "ve": "Uruguay, 35, en grande (2010)",
+   "enfasis": "35"
+  },
+  {
+   "id": "colombia",
+   "texto": "Colombia, en 38.",
+   "pausa": 1200,
+   "ve": "Colombia, 38, en grande (2013)",
+   "enfasis": "38"
+  },
+  {
+   "id": "importa",
+   "texto": "Esto importa porque, cuando un país produce más por persona,",
+   "pausa": 560,
+   "ve": "PRODUCE MÁS, con el sol que sube sobre la ciudad",
+   "enfasis": "más"
+  },
+  {
+   "id": "vida",
+   "texto": "suelen mejorar los ingresos y el nivel de vida,",
+   "pausa": 150,
+   "ve": "Los ingresos y el nivel de vida",
+   "enfasis": "vida,"
+  },
+  {
+   "id": "igual",
+   "texto": "aunque no a todos por igual.",
+   "pausa": 700,
+   "ve": "La misma frase, en un cartel",
+   "enfasis": ""
+  },
+  {
+   "id": "ritmos",
+   "texto": "El PBI por habitante de Chile creció 3% por año, en promedio.",
+   "pausa": 450,
+   "ve": "El sol de Chile. Escrito: lo que genera el país en un año, dividido por su población",
+   "enfasis": "3%"
+  },
+  {
+   "id": "ritmo",
+   "texto": "El de la Argentina, 0,6%.",
+   "pausa": 1000,
+   "ve": "Al lado, el sol de la Argentina",
+   "enfasis": "0,6%."
+  },
+  {
+   "id": "entonces",
+   "texto": "Entonces: a ese ritmo, le faltarían 69 años más para duplicarlo.",
+   "pausa": 1300,
+   "ve": "El sol crece hasta el aro mientras los años corren de 2025 a 2094. Debajo, \"No es un pronóstico\"",
+   "enfasis": "69"
+  },
+  {
+   "id": "comentarios",
+   "texto": "¿Vos pensás que podemos llegar antes?",
+   "pausa": 400,
+   "ve": "La pregunta, con el amanecer",
+   "enfasis": "antes?"
+  },
+  {
+   "id": "leemos",
+   "texto": "Te leemos.",
+   "pausa": 250,
+   "ve": "\"Te leemos en los comentarios\", debajo",
+   "enfasis": ""
+  },
+  {
+   "id": "datina",
+   "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+   "pausa": 0,
+   "ve": "El sol con la frase escrita, cada renglón con su palabra, y el Himno",
+   "enfasis": ""
+  }
+ ]
+}

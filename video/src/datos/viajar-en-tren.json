@@ -1,0 +1,290 @@
+{
+ "andan": [
+  "Los Amores - Charadai - Cacuí",
+  "Sáenz Peña–Chorotis (Chaco)",
+  "Retiro-Rosario (Bs.As.-Santa Fé)",
+  "Ingeniero Jacobacci-Bariloche (Río Negro)",
+  "P. Constitución-Mar del Plata (Buenos Aires)",
+  "Viedma-Bariloche (Río Negro)",
+  "Retiro-Junín (Buenos Aires)",
+  "Once-Bragado (Buenos Aires)"
+ ],
+ "deBuenosAires": [
+  "Retiro-Rosario (Bs.As.-Santa Fé)",
+  "P. Constitución-Mar del Plata (Buenos Aires)",
+  "Retiro-Junín (Buenos Aires)",
+  "Once-Bragado (Buenos Aires)"
+ ],
+ "larga": [
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Belgrano",
+   "servicio": "Los Amores - Charadai - Cacuí",
+   "pasajeros_2025": "18638",
+   "pasajeros_2026_ene_nov": "16227",
+   "con_pasajeros_en_noviembre_2026": "sí",
+   "ultimo_mes_con_pasajeros": "Nov 2026",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Belgrano",
+   "servicio": "Resistencia-Cacuí-Los Amores (Chaco)",
+   "pasajeros_2025": "15207",
+   "pasajeros_2026_ene_nov": "0",
+   "con_pasajeros_en_noviembre_2026": "no",
+   "ultimo_mes_con_pasajeros": "Abr 2025",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Belgrano",
+   "servicio": "Sáenz Peña–Chorotis (Chaco)",
+   "pasajeros_2025": "101500",
+   "pasajeros_2026_ene_nov": "67246",
+   "con_pasajeros_en_noviembre_2026": "sí",
+   "ultimo_mes_con_pasajeros": "Nov 2026",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Mitre",
+   "servicio": "Retiro-Córdoba (Bs.As.-Córdoba)",
+   "pasajeros_2025": "58211",
+   "pasajeros_2026_ene_nov": "0",
+   "con_pasajeros_en_noviembre_2026": "no",
+   "ultimo_mes_con_pasajeros": "Sep 2025",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Mitre",
+   "servicio": "Retiro-Rosario (Bs.As.-Santa Fé)",
+   "pasajeros_2025": "190006",
+   "pasajeros_2026_ene_nov": "159721",
+   "con_pasajeros_en_noviembre_2026": "sí",
+   "ultimo_mes_con_pasajeros": "Nov 2026",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Mitre",
+   "servicio": "Retiro-Tucumán (Bs.As.-Tucumán)",
+   "pasajeros_2025": "64981",
+   "pasajeros_2026_ene_nov": "0",
+   "con_pasajeros_en_noviembre_2026": "no",
+   "ultimo_mes_con_pasajeros": "Sep 2025",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Mitre",
+   "servicio": "Villa María-Córdoba (Córdoba)",
+   "pasajeros_2025": "34396",
+   "pasajeros_2026_ene_nov": "0",
+   "con_pasajeros_en_noviembre_2026": "no",
+   "ultimo_mes_con_pasajeros": "Sep 2025",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Roca",
+   "servicio": "Gral. Guido-Pinamar (Buenos Aires)",
+   "pasajeros_2025": "13118",
+   "pasajeros_2026_ene_nov": "0",
+   "con_pasajeros_en_noviembre_2026": "no",
+   "ultimo_mes_con_pasajeros": "Mar 2025",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Roca",
+   "servicio": "Ingeniero Jacobacci-Bariloche (Río Negro)",
+   "pasajeros_2025": "12628",
+   "pasajeros_2026_ene_nov": "5912",
+   "con_pasajeros_en_noviembre_2026": "sí",
+   "ultimo_mes_con_pasajeros": "Nov 2026",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Roca",
+   "servicio": "P. Constitución-Mar del Plata (Buenos Aires)",
+   "pasajeros_2025": "532496",
+   "pasajeros_2026_ene_nov": "550577",
+   "con_pasajeros_en_noviembre_2026": "sí",
+   "ultimo_mes_con_pasajeros": "Nov 2026",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Roca",
+   "servicio": "Viedma-Bariloche (Río Negro)",
+   "pasajeros_2025": "20222",
+   "pasajeros_2026_ene_nov": "15868",
+   "con_pasajeros_en_noviembre_2026": "sí",
+   "ultimo_mes_con_pasajeros": "Nov 2026",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "San Martín",
+   "servicio": "Retiro-Junín (Buenos Aires)",
+   "pasajeros_2025": "140462",
+   "pasajeros_2026_ene_nov": "150210",
+   "con_pasajeros_en_noviembre_2026": "sí",
+   "ultimo_mes_con_pasajeros": "Nov 2026",
+   "": ""
+  },
+  {
+   "tipo": "Larga Distancia",
+   "linea": "Sarmiento",
+   "servicio": "Once-Bragado (Buenos Aires)",
+   "pasajeros_2025": "56548",
+   "pasajeros_2026_ene_nov": "81762",
+   "con_pasajeros_en_noviembre_2026": "sí",
+   "ultimo_mes_con_pasajeros": "Nov 2026",
+   "": ""
+  }
+ ],
+ "amba": 301159883,
+ "otros": 3354924,
+ "total": 304514807,
+ "fuera": [
+  {
+   "servicio": "Posadas-Encarnación (Misiones-Internacional)",
+   "y2025": 1087364,
+   "y2026": 883853
+  },
+  {
+   "servicio": "P. Constitución-Mar del Plata (Buenos Aires)",
+   "y2025": 532496,
+   "y2026": 550577
+  },
+  {
+   "servicio": "Tren del Valle (Neuquén-Cipolleti) (Neuquén)",
+   "y2025": 288769,
+   "y2026": 217914
+  },
+  {
+   "servicio": "Tren de las Sierras (Cosquín-Alta Córdoba) (Córdoba)",
+   "y2025": 266679,
+   "y2026": 0
+  },
+  {
+   "servicio": "Salta-Güemes-Campo Quijano (Salta)",
+   "y2025": 220446,
+   "y2026": 192056
+  },
+  {
+   "servicio": "Retiro-Rosario (Bs.As.-Santa Fé)",
+   "y2025": 190006,
+   "y2026": 159721
+  },
+  {
+   "servicio": "Retiro-Junín (Buenos Aires)",
+   "y2025": 140462,
+   "y2026": 150210
+  },
+  {
+   "servicio": "Sáenz Peña–Chorotis (Chaco)",
+   "y2025": 101500,
+   "y2026": 67246
+  },
+  {
+   "servicio": "C. Avellaneda-Paraná-Enrique Berduc-J. Méndez (Entre Ríos)",
+   "y2025": 79169,
+   "y2026": 20955
+  },
+  {
+   "servicio": "Retiro-Tucumán (Bs.As.-Tucumán)",
+   "y2025": 64981,
+   "y2026": 0
+  },
+  {
+   "servicio": "Retiro-Córdoba (Bs.As.-Córdoba)",
+   "y2025": 58211,
+   "y2026": 0
+  },
+  {
+   "servicio": "Once-Bragado (Buenos Aires)",
+   "y2025": 56548,
+   "y2026": 81762
+  },
+  {
+   "servicio": "Tren Solar de la Quebrada (Jujuy)",
+   "y2025": 53517,
+   "y2026": 50008
+  },
+  {
+   "servicio": "Tren a las Nubes (Salta)",
+   "y2025": 44754,
+   "y2026": 36592
+  },
+  {
+   "servicio": "Villa María-Córdoba (Córdoba)",
+   "y2025": 34396,
+   "y2026": 0
+  },
+  {
+   "servicio": "Resistencia - Cacuí - Puerto Tirol (Metropolitano)",
+   "y2025": 31810,
+   "y2026": 39977
+  },
+  {
+   "servicio": "Viedma-Bariloche (Río Negro)",
+   "y2025": 20222,
+   "y2026": 15868
+  },
+  {
+   "servicio": "Los Amores - Charadai - Cacuí",
+   "y2025": 18638,
+   "y2026": 16227
+  },
+  {
+   "servicio": "La Trochita-Esquel-Nahuel Pan (Chubut)",
+   "y2025": 17086,
+   "y2026": 13803
+  },
+  {
+   "servicio": "Resistencia-Cacuí-Los Amores (Chaco)",
+   "y2025": 15207,
+   "y2026": 0
+  },
+  {
+   "servicio": "Gral. Guido-Pinamar (Buenos Aires)",
+   "y2025": 13118,
+   "y2026": 0
+  },
+  {
+   "servicio": "Ingeniero Jacobacci-Bariloche (Río Negro)",
+   "y2025": 12628,
+   "y2026": 5912
+  },
+  {
+   "servicio": "Perito Moreno (Río Negro)",
+   "y2025": 3120,
+   "y2026": 633
+  },
+  {
+   "servicio": "La Trochita-El Maiten-Km 228 (Chubut)",
+   "y2025": 2543,
+   "y2026": 0
+  },
+  {
+   "servicio": "La Trochita-El Maiten-Desvio Thomé (Chubut)",
+   "y2025": 1104,
+   "y2026": 2505
+  },
+  {
+   "servicio": "La Trochita (Río Negro)",
+   "y2025": 150,
+   "y2026": 0
+  },
+  {
+   "servicio": "Tren de las Sierras",
+   "y2025": 0,
+   "y2026": 169210
+  }
+ ]
+}
