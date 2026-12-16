@@ -1,5 +1,5 @@
 {
- "datos_actualizados": "05/12/2026",
+ "datos_actualizados": "16/12/2026",
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "indicadores": [
@@ -2276,8 +2276,8 @@
    "unidad": "índice, diciembre de 2016 = 100",
    "fuente": "INDEC, Índice de precios al consumidor",
    "desde": "2016-12",
-   "hasta": "2026-10",
-   "filas": 119,
+   "hasta": "2026-11",
+   "filas": 120,
    "jurisdicciones": [
     "00"
    ],
@@ -3866,8 +3866,8 @@
    "unidad": "%",
    "fuente": "Consejo Nacional del Empleo, la Productividad y el Salario Mínimo, Vital y Móvil, e INDEC",
    "desde": "2016-04",
-   "hasta": "2026-10",
-   "filas": 127,
+   "hasta": "2026-11",
+   "filas": 128,
    "jurisdicciones": [
     "00"
    ],
@@ -3878,8 +3878,8 @@
    "unidad": "pesos corrientes por mes",
    "fuente": "Consejo Nacional del Empleo, la Productividad y el Salario Mínimo, Vital y Móvil",
    "desde": "2016-04",
-   "hasta": "2026-10",
-   "filas": 127,
+   "hasta": "2026-11",
+   "filas": 128,
    "jurisdicciones": [
     "00"
    ],

@@ -230,10 +230,20 @@ YV = "https://datos.yvera.gob.ar"  # datos abiertos del Ministerio de Turismo (S
 def femicidios():
     """Bases de victimas del Registro Nacional de Femicidios de la Justicia Argentina (Corte Suprema), una por anio.
     Se usa el archivo .sav, que existe para todos los anios, y se busca en el catalogo para sumar los anios nuevos."""
+    # El 16 de diciembre de 2026 el catálogo respondía 403: sin esto, los años bajados antes quedaban sin fila en el registro y el
+    # Explorador de relaciones frenaba el armado. Si no responde o no trae ninguna base, se usan las direcciones de la descarga anterior
+    # (si esas también fallan, queda el archivo de antes)
+    def previas(motivo):
+        print(f"femicidios: {motivo}, se usan las direcciones del registro anterior")
+        if not (CRUDO / "_registro.csv").exists():
+            return {}
+        with open(CRUDO / "_registro.csv", newline="", encoding="utf-8") as f:
+            return {r["archivo"]: r["url"] for r in csv.DictReader(f)
+                    if re.fullmatch(r"csjn_femicidios_20\d{2}\.sav", r["archivo"]) and r["url"].startswith("http")}
     try:
         res = json.loads(leer("https://datos.csjn.gob.ar/api/3/action/package_search?q=femicidio&rows=50", 60))["result"]["results"]
-    except Exception:
-        return {}
+    except Exception as e:
+        return previas(f"el catálogo de la Corte no respondió ({e})")
     salida = {}
     for paq in res:
         anio = re.search(r"(20\d{2})", paq["name"])
@@ -243,7 +253,7 @@ def femicidios():
             if r["url"].lower().endswith(".sav") and "victima" in r["url"].lower():
                 salida[f"csjn_femicidios_{anio.group(1)}.sav"] = r["url"]
                 break
-    return salida
+    return salida or previas("el catálogo de la Corte no trajo ninguna base")
 
 
 APRENDER = {}  # anio y nivel de la ultima evaluacion Aprender encontrada, para los textos del sitio

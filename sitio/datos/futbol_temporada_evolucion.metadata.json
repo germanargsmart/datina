@@ -38,8 +38,8 @@
    "archivo": "datos/crudo/futbol_lpf_partidos.csv",
    "nombre": "ESPN: partidos de la Liga Profesional de Fútbol de la temporada anterior y la actual, con su resultado y su fase",
    "organismo": "ESPN",
-   "descargado": "2026-12-14",
-   "ultimo_intento": "2026-12-14",
+   "descargado": "2026-12-16",
+   "ultimo_intento": "2026-12-16",
    "estado": "ok",
    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
   }
@@ -48,5 +48,5 @@
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cómo sumaron puntos los primeros de la tabla? Con datos de ESPN, resultados de la Liga Profesional de Fútbol. https://datina.com.ar/deportes#f-temporada-puntos. Consultado el día de la consulta.",
  "licencia_datos_de_base": "https://www.espn.com.ar/futbol/posiciones/_/liga/arg.1",
- "datos_actualizados": "05/12/2026"
+ "datos_actualizados": "16/12/2026"
 }

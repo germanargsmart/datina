@@ -167,7 +167,10 @@ for (const pg of PAGINAS) {
   }
 }
 await ch.cerrar(); servidor.close();
-for (const id of Object.keys(EXCEPCIONES)) if (!usadas.has(id)) fallas.push(`${id} está en una lista pero su cifra ya está en la vista inicial: sacarla`);
+// las de EXCEPCIONES cuya cifra a veces aparece de casualidad en otra celda de «Ver tabla», según el mes: no se pide sacarlas por eso
+// (16 de diciembre de 2026: con el ISAC de octubre, -3,2%, el mismo número estaba en otra fila y la actualización quedó en rojo)
+const A_VECES = new Set(["f-isac"]);
+for (const id of Object.keys(EXCEPCIONES)) if (!usadas.has(id) && !A_VECES.has(id)) fallas.push(`${id} está en una lista pero su cifra ya está en la vista inicial: sacarla`);
 for (const id of Object.keys(SIN_CIFRA)) if (!usadas.has(id)) fallas.push(`${id} está en SIN_CIFRA pero tiene cifra destacada o ya no existe: sacarla`);
 if (fallas.length) {
   console.error(`Cifras destacadas: ${fallas.length} con problemas`);

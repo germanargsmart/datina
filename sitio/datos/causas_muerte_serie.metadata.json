@@ -65,8 +65,8 @@
    "archivo": "datos/crudo/deis_defunciones_AAAA.csv",
    "nombre": "Defunciones por causa CIE-10, provincia, sexo y edad (un archivo por año)",
    "organismo": "DEIS",
-   "descargado": "2026-12-05",
-   "ultimo_intento": "2026-12-07",
+   "descargado": "2026-12-16",
+   "ultimo_intento": "2026-12-16",
    "estado": "ok",
    "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
   },
@@ -86,8 +86,8 @@
    "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
    "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
    "organismo": "INDEC",
-   "descargado": "2026-12-05",
-   "ultimo_intento": "2026-12-05",
+   "descargado": "2026-12-16",
+   "ultimo_intento": "2026-12-16",
    "estado": "ok",
    "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
   }
@@ -96,5 +96,5 @@
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cómo cambió de qué se muere la gente? Con datos de Organización Mundial de la Salud, Base de Mortalidad, de 1979 a 2004, DEIS, Ministerio de Salud, desde 2005, e INDEC, estimaciones y proyecciones de población. https://datina.com.ar/salud#f-causas-historia. Consultado el día de la consulta.",
  "licencia_datos_de_base": "https://www.who.int/data/data-collection-tools/who-mortality-database",
- "datos_actualizados": "05/12/2026"
+ "datos_actualizados": "16/12/2026"
 }

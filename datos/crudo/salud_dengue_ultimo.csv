@@ -3095,10 +3095,13 @@ id_depto_indec_residencia;departamento_residencia;id_prov_indec_residencia;provi
 012;COMUNA 12;02;CABA;2026;Dengue;11;De 45 a 65 años;30;1
 013;COMUNA 13;02;CABA;2026;Dengue;10;De 35 a 44 años;1;1
 013;COMUNA 13;02;CABA;2026;Dengue;10;De 35 a 44 años;45;1
+014;COMUNA 14;02;CABA;2026;Dengue;10;De 35 a 44 años;46;1
 014;COMUNA 14;02;CABA;2026;Dengue;11;De 45 a 65 años;16;1
+028;Almirante Brown;06;Buenos Aires;2026;Dengue;10;De 35 a 44 años;47;1
 412;José C. Paz;06;Buenos Aires;2026;Dengue;9;De 25 a 34 años;14;1
 427;La Matanza;06;Buenos Aires;2026;Dengue;9;De 25 a 34 años;45;1
 427;La Matanza;06;Buenos Aires;2026;Dengue;10;De 35 a 44 años;9;1
+434;Lanús;06;Buenos Aires;2026;Dengue;9;De 25 a 34 años;46;1
 434;Lanús;06;Buenos Aires;2026;Dengue;11;De 45 a 65 años;32;1
 490;Lomas de Zamora;06;Buenos Aires;2026;Dengue;8;De 20 a 24 años;31;1
 568;Morón;06;Buenos Aires;2026;Dengue;11;De 45 a 65 años;2;1
@@ -3110,6 +3113,7 @@ id_depto_indec_residencia;departamento_residencia;id_prov_indec_residencia;provi
 840;Tres de Febrero;06;Buenos Aires;2026;Dengue;10;De 35 a 44 años;13;1
 014;Ancasti;10;Catamarca;2026;Dengue;6;De 10 a 14 años;9;1
 014;Capital;14;Córdoba;2026;Dengue;7;De 15 a 19 años;9;1
+014;Capital;14;Córdoba;2026;Dengue;7;De 15 a 19 años;47;1
 014;Capital;14;Córdoba;2026;Dengue;9;De 25 a 34 años;10;1
 014;Capital;14;Córdoba;2026;Dengue;11;De 45 a 65 años;44;1
 021;Colón;14;Córdoba;2026;Dengue;9;De 25 a 34 años;45;1
@@ -3129,4 +3133,6 @@ id_depto_indec_residencia;departamento_residencia;id_prov_indec_residencia;provi
 028;Lago Argentino;78;Santa Cruz;2026;Dengue;9;De 25 a 34 años;38;1
 084;Rosario;82;Santa Fe;2026;Dengue;9;De 25 a 34 años;17;1
 084;Rosario;82;Santa Fe;2026;Dengue;10;De 35 a 44 años;39;1
+084;Rosario;82;Santa Fe;2026;Dengue;12;Mayores de 65 años;47;1
 091;San Cristóbal;82;Santa Fe;2026;Dengue;11;De 45 a 65 años;10;1
+084;Capital;90;Tucumán;2026;Dengue;10;De 35 a 44 años;47;1
