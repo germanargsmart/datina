@@ -1,18 +1,18 @@
 codigo,grupo,rubro,corto,interanual,mensual,interanual_gba,interanual_pampeana,interanual_noreste,interanual_noroeste,interanual_cuyo,interanual_patagonia
-01,division,Alimentos y bebidas no alcohólicas,Alimentos,34.6,2.0,33.9,35.2,41.0,36.2,34.6,30.0
-02,division,Bebidas alcohólicas y tabaco,Alcohol y tabaco,20.6,0.8,21.0,20.2,19.8,19.2,20.4,21.3
-03,division,Prendas de vestir y calzado,Ropa y calzado,10.0,2.2,9.4,10.3,9.7,10.6,13.6,10.4
-04,division,"Vivienda, agua, electricidad, gas y otros combustibles","Vivienda, agua, luz y gas",51.1,4.2,46.3,53.9,71.8,52.2,52.1,52.2
-05,division,Equipamiento y mantenimiento del hogar,Equipamiento del hogar,23.5,1.4,24.0,24.0,20.0,23.4,21.7,19.7
-06,division,Salud,Salud,33.1,1.7,33.9,33.0,31.1,31.9,31.2,33.5
-07,division,Transporte,Transporte,34.4,2.1,35.5,33.0,26.8,36.6,39.4,32.8
-08,division,Comunicación,Comunicación,36.9,2.0,38.4,36.3,35.1,35.2,33.7,34.0
-09,division,Recreación y cultura,Recreación y cultura,34.3,3.3,33.6,38.3,29.4,31.0,29.6,26.4
-10,division,Educación,Educación,39.4,1.3,40.5,36.7,47.1,41.2,37.1,37.4
-11,division,Restaurantes y hoteles,Restaurantes y hoteles,33.6,1.5,33.3,35.7,36.9,30.2,28.6,29.1
-12,division,Bienes y servicios varios,Otros bienes y servicios,32.3,2.3,35.2,30.7,27.8,29.2,30.3,26.7
-Estacional,categoria,Estacionales,Estacionales,28.2,5.5,24.8,29.5,39.7,34.5,37.6,24.3
-Núcleo,categoria,Núcleo,Núcleo,30.7,1.5,31.1,31.4,30.8,29.2,28.2,27.1
-Regulados,categoria,Regulados,Regulados,43.7,2.9,42.6,43.4,51.4,45.4,46.4,43.2
-B,bienes_servicios,Bienes,Bienes,28.7,1.9,28.1,29.2,32.3,29.3,29.0,25.3
-S,bienes_servicios,Servicios,Servicios,42.2,2.7,40.4,43.7,47.3,42.9,42.4,42.8
+01,division,Alimentos y bebidas no alcohólicas,Alimentos,31.1,0.1,30.5,31.7,35.2,30.9,29.6,29.4
+02,division,Bebidas alcohólicas y tabaco,Alcohol y tabaco,19.9,0.6,20.5,19.5,19.4,18.4,19.7,20.8
+03,division,Prendas de vestir y calzado,Ropa y calzado,11.0,1.4,10.7,10.5,13.4,10.5,14.3,11.7
+04,division,"Vivienda, agua, electricidad, gas y otros combustibles","Vivienda, agua, luz y gas",51.3,3.5,45.9,55.6,68.4,49.8,55.4,52.1
+05,division,Equipamiento y mantenimiento del hogar,Equipamiento del hogar,25.2,2.6,26.2,25.6,21.2,24.5,24.2,19.4
+06,division,Salud,Salud,32.6,2.0,33.8,32.0,30.7,30.2,30.8,33.6
+07,division,Transporte,Transporte,32.4,1.5,34.3,30.8,24.1,34.6,34.0,31.1
+08,division,Comunicación,Comunicación,36.1,2.1,37.8,35.4,33.9,34.4,33.0,32.4
+09,division,Recreación y cultura,Recreación y cultura,34.7,2.7,33.8,37.9,31.3,32.8,31.9,28.0
+10,division,Educación,Educación,38.8,1.8,38.9,37.2,48.3,41.0,38.0,36.5
+11,division,Restaurantes y hoteles,Restaurantes y hoteles,32.6,1.7,32.8,33.6,34.9,31.2,28.4,27.9
+12,division,Bienes y servicios varios,Otros bienes y servicios,31.4,1.9,34.3,30.1,29.1,27.1,29.0,26.1
+Estacional,categoria,Estacionales,Estacionales,27.1,-0.4,25.3,27.7,33.2,29.1,34.4,25.7
+Núcleo,categoria,Núcleo,Núcleo,29.2,1.4,29.7,29.6,29.3,27.4,26.6,26.7
+Regulados,categoria,Regulados,Regulados,43.3,2.6,42.4,43.6,48.4,43.5,45.5,42.4
+B,bienes_servicios,Bienes,Bienes,26.8,0.8,26.5,27.2,29.8,26.7,26.7,25.1
+S,bienes_servicios,Servicios,Servicios,42.1,2.8,40.5,43.7,45.6,42.2,42.5,42.2
