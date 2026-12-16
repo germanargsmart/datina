@@ -995,7 +995,12 @@ codigo = lambda t: COD_NOMBRE.get(norm(t))
 pz = pd.read_csv(CRUDO / "pisa_owid.csv")
 AREAS = {"pisa_math_all_average": "mat", "pisa_reading_all_average": "lec", "pisa_science_all_average": "cie"}
 arg_p = pz[pz.code == "ARG"].set_index("year")[list(AREAS)].rename(columns=AREAS)
-ocde_p = pz[pz.entity == "OECD average"].set_index("year")[list(AREAS)].rename(columns=AREAS)
+# En diciembre de 2026, con los resultados de 2025, Our World in Data renombró "OECD average" como "OECD countries"
+# (mismos valores en 2022): se aceptan los dos nombres, y sin ninguno frena con un mensaje claro
+_pisa_ocde = [n for n in ("OECD countries", "OECD average") if (pz.entity == n).any()]
+if not _pisa_ocde:
+    raise SystemExit("PISA: pisa_owid.csv no trae el promedio de la OCDE ('OECD countries' ni 'OECD average')")
+ocde_p = pz[pz.entity == _pisa_ocde[0]].set_index("year")[list(AREAS)].rename(columns=AREAS)
 pisa = arg_p.add_prefix("arg_").join(ocde_p.add_prefix("ocde_"), how="left").reset_index().rename(columns={"year": "anio"})
 # La OCDE excluyo de las comparaciones el resultado nacional de 2015 por la cobertura de la muestra
 pisa["arg_comparable"] = pisa.anio != 2015
