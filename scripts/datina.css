@@ -3546,4 +3546,4 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
   .dep-mm>span{min-width:30px}
   .dep-mm .emo{--lado:24px!important}
 }
-@media (prefers-reduced-motion:reduce){.dep-lista li>button,.dep-signo,.dep-ed{transition:none}}
+@media (prefers-reduced-motion:reduce){.grafico .dep-lista li>button,.grafico .dep-signo,.grafico .dep-ed{transition:none}}
