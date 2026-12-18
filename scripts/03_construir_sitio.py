@@ -2751,7 +2751,7 @@ if URL_SITIO:
         _llista.append(a)
         _t, _d = PAGINA_INFO[a]
         # la descripción de las secciones empieza con el mismo título: no se repite
-        _d = _d.removeprefix(_t).strip()
+        _d = _d.removeprefix(_t).lstrip(". ").strip()
         return f"- [{_t}]({_llu(a)})" + (f": {_d}" if _d else "")
     _lltab = [t for t in CATALOGO if not t["sensible"] and t["uso_libre"]]
     _llej = next((t for t in _lltab if t["tabla"] == "empleo_provincias"), _lltab[0])["tabla"]
