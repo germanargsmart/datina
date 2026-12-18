@@ -477,6 +477,48 @@ base = base.replace("<!--ESCUDOS-->",
     'reconocer a cada club. Son marcas de cada club y no tienen la licencia de Datina. Los clubes sin un escudo libre llevan sus iniciales.</p>'
     f'<details class="glosario creditos"><summary>Autores y licencias</summary><ul>{_cred_esc}</ul></details>')
 
+# Las caras de los jugadores y de los medallistas de Deportes (18 de diciembre de 2026, pedido del autor: "mini caras de cada jugador que
+# aparezca en una tabla"): las bajó, recortó y achicó una vez scripts/caras.py de Wikimedia Commons (datos/manual/caras/), cada una por el
+# elemento de Wikidata de la persona. Van a sitio/img/caras/, su autor y licencia a Sobre nosotros, y la lista de las que hay, a la parte de
+# Deportes (CARAS, abajo): quien no tiene una foto libre lleva sus iniciales, nunca un pedido a un archivo que no existe
+DIR_CARAS = RAIZ / "datos" / "manual" / "caras"
+with open(DIR_CARAS / "fuentes.csv", encoding="utf-8") as f:
+    CARAS_F = [x for x in csv.DictReader(f) if x["archivo"]]
+CARAS = {x["persona"]: x["elemento"] for x in CARAS_F}
+(SITIO / "img" / "caras").mkdir(parents=True, exist_ok=True)
+for _f in (SITIO / "img" / "caras").glob("*.webp"):
+    if _f.stem not in CARAS.values():
+        _f.unlink()
+for _q in CARAS.values():
+    shutil.copy(DIR_CARAS / f"{_q}.webp", SITIO / "img" / "caras" / f"{_q}.webp")
+_cred_car = "".join(
+    f'<li>{e(x["persona"])}: <a href="{e(x["pagina"])}" target="_blank" rel="noopener">{e(x["autor"] or "autor sin datos")}</a>, '
+    + (f'<a href="{e(x["url_licencia"])}" target="_blank" rel="noopener">{e(x["licencia"])}</a>' if x["url_licencia"] else e(x["licencia"])) + "</li>"
+    for x in CARAS_F)
+# las banderas de los rivales y de las sedes, y el emoji de cada deporte olímpico: datos/manual/deportes_imagenes.json. Un rival, una sede o
+# un deporte sin su imagen frena el armado, salvo en la actualización automática (los textos van igual, y el rival nuevo lleva sus iniciales)
+IMAGENES_DEP = json.loads((RAIZ / "datos" / "manual" / "deportes_imagenes.json").read_text(encoding="utf-8"))
+_dep_t = json.loads(FICHAS_JSON.read_text(encoding="utf-8"))["datos"]
+_dep_falta = sorted(
+    {f'rival {x["rival"]}' for x in _dep_t["futbol_seleccion_rivales"] if x["rival"] not in IMAGENES_DEP["paises"] and x["rival"] not in IMAGENES_DEP["sin_bandera"]}
+    | {f'sede {x["sede"]}' for t in ("futbol_mundiales", "olimpicos_ediciones", "olimpicos_medallas") for x in _dep_t[t]
+       if x.get("temporada", "verano") == "verano" and x["sede"] not in IMAGENES_DEP["sedes"] and x["sede"] not in IMAGENES_DEP["paises"]}
+    | {f'deporte {x["deporte"]}' for x in _dep_t["olimpicos_deportes"] if x["deporte"] not in IMAGENES_DEP["deportes"]}
+    | {f"archivo {_a}" for _a in [f"banderas_paises/{i}.svg" for i in [*IMAGENES_DEP["paises"].values(), *sum(IMAGENES_DEP["sedes"].values(), [])]]
+       + [f"emojis/{i}.webp" for i in IMAGENES_DEP["deportes"].values()] if not (RAIZ / "scripts" / _a).exists()})
+if _dep_falta:
+    _msg = f"Deportes: sin imagen en datos/manual/deportes_imagenes.json: {_dep_falta}"
+    if not __import__("os").environ.get("DATINA_INGLES_TOLERANTE"):
+        sys.exit(_msg)
+    print("AVISO: " + _msg)
+assert "<!--CARAS-->" in base
+base = base.replace("<!--CARAS-->",
+    '<h2>Las caras, las banderas y los emojis de Deportes</h2><p>Las fotos de los jugadores y de los medallistas vienen de Wikimedia Commons, con '
+    'licencias libres. Datina las recortó alrededor de la cara y las achicó, y cada miniatura conserva la licencia de su foto. Quien no tiene una foto libre '
+    'lleva sus iniciales. Las banderas redondas de los países son de <a href="https://github.com/HatScripts/circle-flags" target="_blank" rel="noopener">circle-flags</a>, '
+    'y los emojis, de <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Fluent Emoji, de Microsoft</a>, con licencia MIT.</p>'
+    f'<details class="glosario creditos"><summary>Autores y licencias de las fotos</summary><ul>{_cred_car}</ul></details>')
+
 # Historia de cada jurisdicción en Tu provincia (11 de octubre de 2026, pedido del autor: "cuando entro a una provincia pongas año de
 # fundación, antecedente, a las que corresponda si formó parte de las guerras civiles y la formación del estado nacional argentino, un
 # breve resumen de quiénes fueron y son, cantidad de habitantes y algún fun fact"). Los textos y sus fuentes están en
@@ -817,7 +859,7 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "defunciones_1914", "mortalidad_historica",
              # Deportes (13 de diciembre de 2026): los deportistas con más medallas y las tablas de la Selección, que solo usan sus fichas
              "olimpicos_medallistas", "futbol_mundiales", "futbol_mundiales_goleadores", "futbol_mundiales_goles", "futbol_seleccion_rivales",
-             "futbol_seleccion_partidos",
+             "futbol_seleccion_partidos", "futbol_mundiales_asistencias",
              # los títulos de Primera de cada club (13 de diciembre de 2026), que solo usan sus fichas
              "futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas",
              # la temporada de la Liga Profesional (13 de diciembre de 2026), que solo usan sus fichas
@@ -982,6 +1024,10 @@ TABLAS_SIN_LICENCIA_DATINA = {
     **{t: ("Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. "
            "Lo que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.olympedia.org/countries/ARG")
        for t in ("olimpicos_ediciones", "olimpicos_medallas", "olimpicos_deportes", "olimpicos_medallistas")},
+    # las asistencias de la Selección en los Mundiales (18 de diciembre de 2026): los datos de Opta que publica Sporting Life, sin una licencia
+    # declarada. Fuera de la API, los Dataset y llms.txt, como Olympedia. Los goles, en otra tabla, siguen siendo de uso libre
+    "futbol_mundiales_asistencias": ("Asistencias registradas por Opta que publica Sporting Life, que no publica una licencia: se citan con su enlace. "
+                                     "Lo que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.sportinglife.com/football"),
     # los títulos de Primera de cada club (13 de diciembre de 2026): la lista de la AFA comparada con la de la RSSSF, que se puede copiar
     # citando a sus autores pero se reserva los demás derechos. Fuera de la API, los Dataset y llms.txt, como Olympedia
     **{t: ("Lista de campeones de Primera División de la AFA, comparada con la de la RSSSF (Osvaldo José Gorgazzi y Héctor Villa Martínez), "
@@ -1201,6 +1247,10 @@ for _f in sorted((RAIZ / "scripts" / "partes").glob("*.js")):
     if _f.stem == "deportes":   # los clubes con escudo (arriba, ESCUDOS)
         assert "/*ESCUDOS*/{}" in _src
         _src = _src.replace("/*ESCUDOS*/{}", json.dumps(ESCUDOS, ensure_ascii=False))
+        # las caras, las banderas y los emojis de la Selección y de los Juegos
+        assert "/*CARAS*/{}" in _src and "/*IMAGENES*/{}" in _src
+        _src = _src.replace("/*CARAS*/{}", json.dumps(CARAS, ensure_ascii=False)).replace(
+            "/*IMAGENES*/{}", json.dumps({k: IMAGENES_DEP[k] for k in ("paises", "sedes", "deportes")}, ensure_ascii=False))
     _t = achicar_js.achicar(_src)
     (SITIO / "partes" / _f.name).write_text(_t, encoding="utf-8", newline="\n")
     PARTES_V[_f.stem] = huella(_t)
@@ -1239,6 +1289,11 @@ for _f in (RAIZ / "scripts" / "imagenes").iterdir():
 (SITIO / "img" / "paises").mkdir(exist_ok=True)
 for _f in (RAIZ / "scripts" / "banderas_paises").iterdir():
     shutil.copyfile(_f, SITIO / "img" / "paises" / _f.name)
+# Los emojis de Deportes (18 de diciembre de 2026, pedido del autor: "emoticones de calidad"): Fluent Emoji 3D de Microsoft, con su licencia
+# (MIT), achicados a 96 píxeles. Se copian de scripts/emojis/ a sitio/img/emojis/
+(SITIO / "img" / "emojis").mkdir(exist_ok=True)
+for _f in (RAIZ / "scripts" / "emojis").iterdir():
+    shutil.copyfile(_f, SITIO / "img" / "emojis" / _f.name)
 V_LIBS["__V_PIE__"] = hashlib.sha1((SITIO / "img" / "pie-llanura.webp").read_bytes()).hexdigest()[:10]
 # El mapa del mundo de la tarjeta de Rutas comerciales en el menú Temas (menús en cajas, elegidos por el autor el 30 de noviembre de 2026):
 # un SVG fijo con los recorridos de los cinco destinos principales del último año, que piden todas las páginas con su huella

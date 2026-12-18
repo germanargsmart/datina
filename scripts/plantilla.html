@@ -254,6 +254,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p>El gorro frigio sobre la i y el Sol de Mayo vienen del escudo y de la bandera nacionales. El mapa de la portada usa una proyección azimutal equidistante centrada en la Argentina: cada anillo marca la misma distancia desde el centro del país.</p>
       <!--BANDERAS-->
       <!--ESCUDOS-->
+      <!--CARAS-->
     </div>
   </section>
 
@@ -3129,40 +3130,54 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="deportes">
     <h2>Deportes</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántas medallas y Mundiales ganó?">¿Cuántas medallas olímpicas y Copas del Mundo ganó la Argentina?</p>
-      <p>Olympedia, la base histórica de los Juegos que arma un grupo de historiadores olímpicos, registra a cada atleta argentino que compitió desde {{deportes.olim_ini}}: en qué prueba, en qué puesto y con qué medalla. Con esa base se cuentan las medallas de cada edición, de cada deporte y de cada deportista. Para el fútbol, una base pública de resultados internacionales registra cada partido de la Selección mayor desde {{deportes.fut_sel_ini}}, y los goles de cada Mundial con quién los hizo. Los títulos de los clubes salen de la lista de campeones de Primera División de la AFA, comparada año por año con la que arma la RSSSF, una fundación de estadísticos del fútbol. La temporada de la Liga Profesional sale de los resultados que publica ESPN, que se bajan durante cada torneo.</p>
+      <p class="pregunta" data-corta="¿Cuántas medallas y Mundiales ganó?">Historia del deporte argentino</p>
+      <p class="dep-bajada">La Selección en los Mundiales y en todos sus partidos desde {{deportes.fut_sel_ini}}, los Juegos Olímpicos, los títulos y los clásicos de los clubes, y la temporada de la Liga Profesional.</p>
     </div>
 
     <h2 class="bloque-grupo" id="g-olimpicos">Juegos Olímpicos</h2>
 
-    <article class="ficha" id="f-olimpicos-medallas">
+    <article class="ficha ancha" id="f-olimpicos-medallas">
       <h2>¿Cuántas medallas ganó la Argentina en cada Juego Olímpico?</h2>
       <p class="ficha-sub">Medallas de oro, plata y bronce de la Argentina en los Juegos Olímpicos de verano, {{deportes.olim_ini}} a {{deportes.olim_ult}}</p>
-      <div class="pol-ley" id="olim-medallas-ley" aria-hidden="true"></div>
-      <div class="grafico" data-g="olim-medallas" data-forma="columnas"></div>
+      <div class="dep-filtros">
+        <div class="conmutador" role="group" aria-label="Medalla" data-g="olim-medalla" data-dib="olim-medallas" style="--n:4">
+          <button type="button" data-m="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-m="oro" aria-pressed="false"><img class="emo" src="img/emojis/oro.webp" style="--lado:18px" width="18" height="18" alt="" decoding="async">Oro</button>
+          <button type="button" data-m="plata" aria-pressed="false"><img class="emo" src="img/emojis/plata.webp" style="--lado:18px" width="18" height="18" alt="" decoding="async">Plata</button>
+          <button type="button" data-m="bronce" aria-pressed="false"><img class="emo" src="img/emojis/bronce.webp" style="--lado:18px" width="18" height="18" alt="" decoding="async">Bronce</button>
+        </div>
+        <label class="selector-ficha"><span>Deporte</span><select id="olim-deporte" data-g="olim-deporte" data-dib="olim-medallas"><option value="todos">Todos los deportes</option></select></label>
+      </div>
+      <div class="grafico dep-tablero" data-g="olim-medallas" data-forma="columnas"></div>
       <p class="lead" data-t="olim-medallas"></p>
       <p class="nota" data-t="olim-medallas-nota"></p>
       <div class="pie"><span>Fuente: Olympedia (OlyMADMen), Argentina en los Juegos Olímpicos</span><a href="datos/olimpicos_ediciones.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha ancha" id="f-olimpicos-medallistas">
+      <h2>¿Quiénes ganaron más medallas olímpicas?</h2>
+      <p class="ficha-sub">Deportistas de la Argentina con dos medallas olímpicas o más, Juegos de verano de {{deportes.olim_ini}} a {{deportes.olim_ult}}</p>
+      <div class="dep-filtros">
+        <div class="conmutador" role="group" aria-label="Ordenar" data-g="olim-mt-orden" data-dib="olim-medallistas" style="--n:2">
+          <button type="button" data-m="medallas" aria-pressed="true"><img class="emo" src="img/emojis/medalla.webp" style="--lado:18px" width="18" height="18" alt="" decoding="async">Más medallas</button>
+          <button type="button" data-m="oro" aria-pressed="false"><img class="emo" src="img/emojis/oro.webp" style="--lado:18px" width="18" height="18" alt="" decoding="async">Más oros</button>
+        </div>
+        <label class="selector-ficha"><span>Deporte</span><select id="olim-mt-deporte" data-g="olim-mt-deporte" data-dib="olim-medallistas"><option value="todos">Todos los deportes</option></select></label>
+      </div>
+      <div class="grafico dep-tablero" data-g="olim-medallistas" data-forma="barras" style="--filas:20"></div>
+      <p class="lead" data-t="olim-medallistas"></p>
+      <p class="nota" data-t="olim-medallistas-nota"></p>
+      <div class="pie"><span>Fuente: Olympedia (OlyMADMen), medallistas argentinos de cada edición</span><a href="datos/olimpicos_medallistas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
     <article class="ficha" id="f-olimpicos-deportes">
       <h2>¿En qué deportes ganó más medallas?</h2>
       <p class="ficha-sub">Medallas olímpicas de la Argentina por deporte, Juegos de verano de {{deportes.olim_ini}} a {{deportes.olim_ult}}</p>
       <div class="pol-ley" id="olim-deportes-ley" aria-hidden="true"></div>
-      <div class="grafico" data-g="olim-deportes" data-forma="barras"></div>
+      <div class="grafico dep-tablero" data-g="olim-deportes" data-forma="barras" style="--filas:18"></div>
       <p class="lead" data-t="olim-deportes"></p>
       <p class="nota" data-t="olim-deportes-nota"></p>
       <div class="pie"><span>Fuente: Olympedia (OlyMADMen), medallistas argentinos de cada edición</span><a href="datos/olimpicos_medallas.csv" download>Descargar tabla (CSV)</a></div>
-    </article>
-
-    <article class="ficha" id="f-olimpicos-medallistas">
-      <h2>¿Quiénes ganaron más medallas olímpicas?</h2>
-      <p class="ficha-sub">Deportistas de la Argentina con tres medallas olímpicas o más, Juegos de verano de {{deportes.olim_ini}} a {{deportes.olim_ult}}</p>
-      <div class="pol-ley" id="olim-medallistas-ley" aria-hidden="true"></div>
-      <div class="grafico" data-g="olim-medallistas" data-forma="barras"></div>
-      <p class="lead" data-t="olim-medallistas"></p>
-      <p class="nota" data-t="olim-medallistas-nota"></p>
-      <div class="pie"><span>Fuente: Olympedia (OlyMADMen), medallistas argentinos de cada edición</span><a href="datos/olimpicos_medallistas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
     <article class="ficha" id="f-olimpicos-atletas">
@@ -3177,13 +3192,29 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
     <h2 class="bloque-grupo" id="g-seleccion">La Selección</h2>
 
-    <article class="ficha" id="f-mundiales-instancia">
+    <article class="ficha ancha" id="f-mundiales-instancia">
       <h2>¿Hasta dónde llegó la Argentina en cada Mundial?</h2>
       <p class="ficha-sub">Instancia que alcanzó la Selección argentina en cada Copa del Mundo, {{deportes.fut_mund_ini}} a {{deportes.fut_mund_ult}}</p>
-      <div class="grafico" data-g="mund-instancia" data-forma="barras"></div>
+      <div class="grafico dep-tablero" data-g="mund-instancia" data-forma="columnas"></div>
       <p class="lead" data-t="mund-instancia"></p>
       <p class="nota" data-t="mund-instancia-nota"></p>
       <div class="pie"><span>Fuente: FIFA, historia de la Copa del Mundo, y base de resultados internacionales de Mart Jürisoo (CC0)</span><a href="datos/futbol_mundiales.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha ancha" id="f-mundiales-goleadores">
+      <h2>¿Quiénes tienen más goles y asistencias en los Mundiales?</h2>
+      <p class="ficha-sub">Goles y asistencias de los jugadores de la Selección argentina en las Copas del Mundo. Goles, {{deportes.fut_mund_ini}} a {{deportes.fut_mund_ult}}. Asistencias, {{deportes.fut_asi_ini}} a {{deportes.fut_mund_ult}}</p>
+      <div class="dep-filtros">
+        <div class="conmutador" role="group" aria-label="Qué se cuenta" data-g="mund-que" data-dib="mund-goleadores" style="--n:2">
+          <button type="button" data-m="goles" aria-pressed="true"><img class="emo" src="img/emojis/futbol.webp" style="--lado:18px" width="18" height="18" alt="" decoding="async">Goles</button>
+          <button type="button" data-m="asistencias" aria-pressed="false"><img class="emo" src="img/emojis/atletismo.webp" style="--lado:18px" width="18" height="18" alt="" decoding="async">Asistencias</button>
+        </div>
+        <label class="selector-ficha"><span>Mundial</span><select id="mund-edicion" data-g="mund-edicion" data-dib="mund-goleadores"><option value="todos">Todos los Mundiales</option></select></label>
+      </div>
+      <div class="grafico dep-tablero" data-g="mund-goleadores" data-forma="barras" style="--filas:20"></div>
+      <p class="lead" data-t="mund-goleadores"></p>
+      <p class="nota" data-t="mund-goleadores-nota"></p>
+      <div class="pie"><span>Fuente: base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo, y Sporting Life, con datos de Opta, asistencias</span><a href="datos/futbol_mundiales_goleadores.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
     <article class="ficha" id="f-mundiales-partidos">
@@ -3196,21 +3227,12 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuente: base de resultados internacionales de Mart Jürisoo (CC0), partidos de la Copa del Mundo</span><a href="datos/futbol_mundiales.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
-    <article class="ficha" id="f-mundiales-goleadores">
-      <h2>¿Quiénes hicieron más goles en los Mundiales?</h2>
-      <p class="ficha-sub">Goleadores de la Selección argentina en las Copas del Mundo con cuatro goles o más, de jugada y de penal, {{deportes.fut_mund_ini}} a {{deportes.fut_mund_ult}}</p>
-      <div class="pol-ley" id="mund-goleadores-ley" aria-hidden="true"></div>
-      <div class="grafico" data-g="mund-goleadores" data-forma="barras"></div>
-      <p class="lead" data-t="mund-goleadores"></p>
-      <p class="nota" data-t="mund-goleadores-nota"></p>
-      <div class="pie"><span>Fuente: base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo</span><a href="datos/futbol_mundiales_goleadores.csv" download>Descargar tabla (CSV)</a></div>
-    </article>
-
     <article class="ficha" id="f-seleccion-rivales">
       <h2>¿Contra qué rivales ganó y perdió más la Selección?</h2>
       <p class="ficha-sub">Partidos de la Selección mayor contra los rivales que más enfrentó, ganados, empatados y perdidos, {{deportes.fut_sel_ini}} a {{deportes.fut_sel_ult_anio}}</p>
+      <label class="selector-ficha"><span>Torneo</span><select id="sel-torneo" data-g="sel-torneo" data-dib="sel-rivales"><option value="todos">Todos los partidos</option><option value="mundial">Mundiales</option><option value="eliminatorias">Eliminatorias del Mundial</option><option value="america">Copa América</option><option value="amistoso">Amistosos</option><option value="otros">Los demás torneos</option></select></label>
       <div class="pol-ley" id="sel-rivales-ley" aria-hidden="true"></div>
-      <div class="grafico" data-g="sel-rivales" data-forma="barras"></div>
+      <div class="grafico dep-tablero" data-g="sel-rivales" data-forma="barras" style="--filas:18"></div>
       <p class="lead" data-t="sel-rivales"></p>
       <p class="nota" data-t="sel-rivales-nota"></p>
       <div class="pie"><span>Fuente: base de resultados internacionales de Mart Jürisoo (CC0), todos los partidos de la Selección mayor</span><a href="datos/futbol_seleccion_rivales.csv" download>Descargar tabla (CSV)</a></div>

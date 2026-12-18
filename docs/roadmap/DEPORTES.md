@@ -17,6 +17,8 @@ Pedido del autor del 12 de diciembre de 2026: "Agregar deportes, datos sobre med
 4. **Fecha a fecha** (PR #226, rama `claude/deportes-fecha-a-fecha`, 13 de diciembre de 2026, desde `main` después de unir el PR #225, unido a `main` el 14 de diciembre de 2026): la temporada de la Liga Profesional con la API de ESPN, por la actualización de los días 5, 15 y 23. El flujo semanal queda propuesto, sin subir, para la revisión del autor. Ver abajo. Encima, el 14 de diciembre de 2026 (rama `claude/deportes-ultimos-partidos`, pedido del autor: "Sí, sumalas"), dos fichas que tenía una versión anterior del mismo PR: los partidos de los últimos días y el último torneo por zona, con el campeón y hasta dónde llegó cada club.
 5. **Historial entre clubes desde 1891** (rama `claude/deportes-historial`, 14 de diciembre de 2026): las temporadas de la RSSSF transcriptas, el tablero de dos clubes, las listas de clásicos y de series más jugadas, y los escudos en todas las fichas del fútbol. Ver «Historial entre clubes (quinto PR)».
 
+6. **Caras, banderas, asistencias y filtros** (rama `claude/deportes-caras`, 18 de diciembre de 2026, desde `main`): la Selección y los Juegos Olímpicos rehechos. Ver «Caras, banderas y filtros (sexto PR)».
+
 Fuera de la primera pasada: Juegos Paralímpicos y Juegos Olímpicos de la Juventud.
 
 ## Juegos Olímpicos (primer PR)
@@ -68,12 +70,34 @@ Pedido del autor del 13 de diciembre de 2026: "sumá los personajes con mayor ca
 
 - `f-mundiales-instancia`: hasta dónde llegó en cada Mundial, con campeón en `--sol` y subcampeón en `--plata` (frecuencia `mundial`).
 - `f-mundiales-partidos`: ganados, empatados y perdidos en cada Mundial (`mundial`).
-- `f-mundiales-goleadores`: los goleadores con cuatro goles o más, de jugada y de penal (`mundial`). Desde el tercer PR lo dice también la descripción de la ficha.
+- `f-mundiales-goleadores`: los goleadores, de jugada y de penal, y desde el sexto PR las asistencias (`mundial`).
 - `f-seleccion-rivales`: los diez rivales que más enfrentó la Selección, ganados, empatados y perdidos (`a_mano`).
 
 **En inglés**: la página sigue en castellano, pero sus cifras destacadas y sus preguntas salen en inglés en Datos destacados y en el menú. Van con "soccer" (inglés de Estados Unidos, decisión 2 de `INGLES.md`) y la Selección es "Argentina's men's national soccer team": sin el deporte, "World Cups" podía ser el hockey, que también ganó Mundiales. Revisado por `editor-ingles`.
 
 **Lo que no dice**: la base no tiene los partidos de la Selección femenina ni de las juveniles. Los partidos de Copa América y de eliminatorias están en `futbol_seleccion_partidos.csv`, pero esta primera pasada no los grafica.
+
+## Caras, banderas y filtros (sexto PR)
+
+Pedido del autor del 18 de diciembre de 2026: "mini caras de cada jugador que aparezca en una tabla", "goles y asistencias, separados por filtros", "usá el criterio de rutas comerciales", "en la parte de países poné la bandera, unificá criterios", "en la descripción de deportes poné historia del deporte argentino y abajo la descripción resumida [...] más pequeño", los Juegos Olímpicos "todo de nuevo también", "sumá emoticones de calidad" y "hacé todo mucho más lindo, interactivo, ux ui".
+
+**Título de la página**: "Historia del deporte argentino", sin pregunta, como lo pidió el autor. Es la excepción a la regla de que el título de cada página es una pregunta (las fichas la siguen). La barra y la portada conservan la pregunta corta (`data-corta`).
+
+**Un solo componente** (`scripts/partes/deportes.js`): `depLista` (una fila por persona, país o deporte) y `depTiempo` (una columna por Mundial o por Juego, y en el celular una fila, con el más nuevo arriba). Cada fila es un botón que abre su detalle: al lado o abajo en la computadora, y debajo de la fila en el celular. Con las flechas del teclado se pasa de una a otra. Las cifras usan las clases de Rutas comerciales (`.rt-kpi`, `.rt-b-*`). "Ver tabla" lleva las mismas caras, banderas y emojis (`CELDA_PROPIA`, en `datina.js` junto a `TABLA_PROPIA`), y "Descargar imagen" dibuja su propio SVG (`el.paraImagen`).
+
+**Caras**: `scripts/caras.py` busca la foto de cada deportista en Wikipedia y Wikimedia Commons, acepta solo licencias libres (dominio público, CC0, CC BY y CC BY-SA), recorta la cara y la guarda en `datos/manual/caras/` (WebP chico), con el autor, la licencia y la dirección de cada una en `fuentes.csv`. De 213 personas hay 163 con foto, y las demás llevan sus iniciales. Se miraron las 163 una por una: `NO_USAR` tiene las que no se pueden recortar o no son de esa persona, y `RECORTES` las que se recortan a mano. Los créditos están en Sobre nosotros. Se corre a mano cuando aparece un deportista nuevo, y `--hoja ARCHIVO.html` arma la hoja para mirarlas todas. Hace falta Pillow y OpenCV en un entorno aparte.
+
+**Banderas y emojis**: las banderas son las de `scripts/banderas_paises/` (se sumaron Inglaterra, Escocia, Gales, Irlanda del Norte, la Unión Soviética, Yugoslavia, Cataluña y el País Vasco). Los emojis son 24 de Fluent 3D, de Microsoft (licencia MIT), en `scripts/emojis/`, servidos desde el sitio para que se vean igual en todos los teléfonos. Qué bandera lleva cada país y sede y qué emoji cada deporte está en `datos/manual/deportes_imagenes.json`: 03 frena si un país, una sede o un deporte de los datos no tiene la suya (en la actualización automática solo avisa).
+
+**Asistencias**: `scripts/futbol_asistencias.py` las tomó una vez de los relatos de partidos de Sporting Life, con datos de Opta, y las cruzó con los goles de la base de Jürisoo. Escribe `datos/manual/futbol_mundiales_asistencias.csv`: cada gol de la Argentina en los Mundiales desde 1966 con quién dio el pase. Los totales calzan con los que publica Opta (Messi 12, Maradona 8). Antes de 1966 no hay registro, y el filtro lo dice. La FIFA cuenta distinto algún pase de 2006, y la nota de la ficha lo aclara.
+
+- **Pendiente del autor**: Sporting Life no publica condiciones de reutilización claras. La tabla va en `TABLAS_SIN_LICENCIA_DATINA` de 03, con su fuente a la vista, y queda fuera del MCP, la API y los Dataset. Si el autor prefiere no publicarla, se saca el conmutador "Asistencias" y su columna.
+
+**Filtros**: goles o asistencias y Mundial (goleadores), torneo (rivales), medalla y deporte (medallas), "Más medallas" o "Más oros" y deporte (medallistas).
+
+**Movimiento**: las barras crecen y las filas entran una sola vez, la primera vez que se ven, y el detalle entra con un fundido corto. Todo dura 300 ms o menos, y con movimiento reducido quedan solo los fundidos. Con las flechas del teclado el detalle cambia de una vez, sin fundido.
+
+**Lo que queda afuera**: las caras de los goleadores de la temporada de la Liga Profesional (`f-temporada-goleadores`), que cambian todas las semanas.
 
 ## Títulos por club (tercer PR)
 

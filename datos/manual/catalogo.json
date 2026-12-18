@@ -390,7 +390,7 @@
    ],
    "evidencia": {
     "archivo": "scripts/partes/deportes.js",
-    "contiene": "const filas = T.olimpicos_deportes.map(r => ({...r, codigo_indec: r.deporte, territorio: r.deporte}));"
+    "contiene": "const filas = T.olimpicos_deportes, max = d3.max(filas, d => d.medallas), claves = OLIM_COLORES(), valor = d => d.medallas;"
    }
   },
   "parques_nacionales_lista": {

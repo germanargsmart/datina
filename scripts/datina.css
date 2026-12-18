@@ -3379,3 +3379,169 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
   .hc-ultimos time{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.hc-club{transition:none}}
+
+/* ---------- la Selección y los Juegos Olímpicos (18 de diciembre de 2026) ----------
+   Pedido del autor: caras, banderas, emojis de calidad, filtros y el criterio de Rutas comerciales. Dos piezas con sus estilos (.rt-*): la lista
+   (cada fila es un botón) y la línea de tiempo (cada edición es un botón), con el detalle de lo elegido en un panel o debajo de la fila. Lo
+   arma scripts/partes/deportes.js, que decide si hay lugar para el panel (760 píxeles de gráfico). Movimiento: cada cosa que cambia usa uno
+   solo, todo por debajo de 300 ms, y con movimiento reducido quedan los fundidos */
+.tema-intro .dep-bajada{max-width:60ch;margin-top:calc(var(--e-2)*-1);font-size:var(--t-4);line-height:var(--i-texto)}
+.cara,.bandera-r,.emo{display:block;flex:none;width:var(--lado,28px);height:var(--lado,28px)}
+.cara,.bandera-r{border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(24,33,43,.12)}
+.cara{background:var(--superficie-3)}
+.cara-sin{display:inline-flex;align-items:center;justify-content:center;background:var(--celeste-suave);font:600 calc(var(--lado,28px) * .36)/1 var(--mono);color:var(--azul-hondo)}
+.emo{object-fit:contain}
+.dep-sedes{display:inline-flex;flex:none;align-items:center;vertical-align:middle}
+.dep-varias{position:relative;width:var(--lado);height:var(--lado)}
+.dep-varias>*{position:absolute;top:0;left:0}
+.dep-varias>:nth-child(2){left:auto;right:0}
+.dep-varias>:nth-child(3){top:auto;bottom:0;left:22%}
+.dep-varias>:first-child:nth-last-child(2),.dep-varias>:first-child:nth-last-child(2)+*{top:22%}
+.conmutador button:has(.emo){display:inline-flex;align-items:center;justify-content:center;gap:var(--e-2)}
+.dep-filtros{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--e-3) var(--e-6);margin-top:var(--e-6)}
+.dep-filtros .conmutador{margin:0}
+.dep-filtros .selector-ficha{flex:0 1 300px;margin:0}
+.grafico.dep-tablero{margin-top:var(--e-4)}
+.ancha>.dep-tablero{margin-bottom:var(--e-6)}
+.dep-tablero>.pol-ley{margin:0 0 var(--e-2)}
+.dep-kpis{grid-template-columns:repeat(4,minmax(0,1fr));min-height:0;margin-bottom:var(--e-4)}
+/* la lista y su panel */
+.dep-con-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23rem);gap:var(--e-6);align-items:start}
+.dep-lista{margin:0 calc(var(--e-2)*-1);padding:0;list-style:none}
+.dep-lista>li+li{border-top:1px solid var(--line)}
+.dep-lista li>button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--e-3);row-gap:var(--e-1);align-items:center;width:100%;min-height:56px;padding:var(--e-2);
+  border:0;border-radius:var(--r-control);background:none;font:inherit;text-align:left;color:inherit;cursor:pointer;
+  transition:background var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out)}
+.dep-lista li>button:active{transform:scale(.985)}
+.dep-lista li>button:focus-visible,.dep-ed:focus-visible,.dep-plantel summary:focus-visible,.dep-detalle:focus-visible{outline:2px solid var(--sol);outline-offset:-2px}
+.dep-lista li>button>:is(.cara,.bandera-r,.emo,.esc){grid-row:1/span 2}
+.dep-con-panel li>button[aria-pressed="true"]{background:var(--celeste-suave)}
+.dep-con-panel li>button[aria-pressed="true"] .rt-b-barra{background:var(--bg)}
+.dep-lado:not(.dep-con-panel>*) li>button,.dep-filas li>button{grid-template-columns:auto minmax(0,1fr) auto 18px}
+.grafico .dep-signo{grid-column:4;grid-row:1/span 2;width:18px;height:18px;fill:none;stroke:var(--azul);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-2) var(--ease-out)}
+[aria-expanded="true"]>.dep-signo,.dep-plantel[open] .dep-signo{transform:rotate(180deg)}
+.dep-lista .rt-b-barra{height:8px;border-radius:4px}
+.dep-lista .rt-b-d{min-width:6.6em}
+.dep-tramos{display:flex}
+.dep-tramos i{flex:none;min-width:2px;border-radius:0!important}
+.dep-tramos i:first-child{border-radius:4px 0 0 4px!important}
+.dep-tramos i+i{box-shadow:inset 1px 0 0 var(--bg)}
+.dep-mas{margin-top:var(--e-3)}
+@media (hover:hover) and (pointer:fine){.dep-lista li>button:hover{background:var(--superficie-2)}
+  .dep-con-panel li>button[aria-pressed="true"]:hover{background:var(--celeste-suave)}}
+/* los medallistas: cada medalla con su año debajo, en lugar de una barra */
+.dep-mt .rt-b-n{grid-row:1/span 2}
+.dep-mt .rt-b-n small{display:flex;align-items:center;gap:var(--e-1);margin-top:2px;font-size:var(--t-2);font-weight:400;color:var(--muted)}
+.dep-mm{display:flex;grid-row:1/span 2;gap:var(--e-2)}
+.dep-mm>span{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:36px}
+.dep-mm small{font:400 var(--t-1)/1.2 var(--mono);color:var(--muted)}
+/* el detalle */
+.dep-con-panel>.dep-detalle{position:sticky;top:88px;max-height:min(680px,calc(100vh - 112px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.dep-acordeon{overflow:hidden}
+.dep-acordeon>.dep-detalle{padding:var(--e-2) var(--e-2) var(--e-4)}
+.dep-cierra{overflow:hidden}
+/* debajo de una fila, que ya tiene la cara y el nombre, la cabeza del detalle deja solo su renglón */
+.dep-acordeon .dep-cab>:first-child,.dep-acordeon .dep-cab h3{display:none}
+.dep-cab{display:flex;align-items:center;gap:var(--e-3)}
+.dep-cab-marca{display:flex;flex:none}
+.dep-detalle .dep-cab h3{margin:0;font:600 var(--t-5)/1.2 var(--f);color:var(--ink)}
+.ficha .dep-cab p{margin:2px 0 0;font-size:var(--t-2);line-height:1.4;text-align:left;color:var(--muted)}
+.dep-cab p .emo{display:inline-block;margin-right:var(--e-1);vertical-align:-4px}
+.dep-cab p strong{font-weight:600;color:var(--ink)}
+.dep-detalle .rt-f-datos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dep-abajo .rt-f-datos{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-8)}
+.dep-detalle .rt-f-datos div:nth-child(odd):last-child{grid-column:auto}
+.dep-detalle h4{display:flex;align-items:center;gap:var(--e-2);margin:var(--e-4) 0 0;padding-bottom:var(--e-1);border-bottom:1px solid var(--borde);font:600 var(--t-2)/1.3 var(--f);color:var(--ink)}
+.dep-detalle h4>span:last-of-type{flex:1}
+.dep-detalle h4 b{font-variant-numeric:tabular-nums}
+.dep-goles{margin:0;padding:0;list-style:none;font-size:var(--t-2)}
+.dep-goles li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--e-2);align-items:center;padding:var(--e-2) 0;border-bottom:1px solid var(--line);line-height:1.3}
+.dep-goles li:last-child{border-bottom:0}
+.dep-goles small{display:flex;align-items:center;gap:var(--e-1);margin-top:2px;font-size:var(--t-1);color:var(--muted)}
+.dep-goles :is(b,time){font-variant-numeric:tabular-nums}
+.dep-goles b{font-weight:600;color:var(--ink)}
+.dep-goles time{font-size:var(--t-1);color:var(--muted)}
+.dep-ult b{min-width:3.4em;padding:2px var(--e-2);border-radius:var(--r-interno);background:var(--superficie-2);text-align:center}
+/* la línea de tiempo: una columna por edición, con la bandera de la sede y el año debajo */
+.dep-tiempo{position:relative}
+.dep-con-niveles{padding-left:92px}
+.dep-eds{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.dep-ed{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:var(--e-2) 2px;border:0;border-radius:var(--r-control);background:none;font:inherit;color:inherit;cursor:pointer;
+  transition:background var(--dur-1) var(--ease-out)}
+.dep-ed[aria-pressed="true"]{background:var(--celeste-suave)}
+@media (hover:hover) and (pointer:fine){.dep-ed:hover:not([aria-pressed="true"]){background:var(--superficie-2)}}
+.dep-pila{display:flex;flex-direction:column-reverse;align-items:center;width:100%;height:var(--alto);border-bottom:1px solid var(--borde)}
+.dep-ficha{display:block;margin-bottom:2px}
+.dep-col{display:flex;justify-content:center;width:calc(100% - 4px);height:calc(var(--v) * 100%);padding-top:var(--e-1);border-radius:var(--r-interno) var(--r-interno) 0 0;background:var(--c);transform-origin:bottom}
+.dep-pie{display:flex;flex-direction:column;align-items:center;gap:var(--e-1);padding-top:var(--e-2)}
+.dep-pie>span{display:flex;align-items:center;height:20px}
+.dep-pie b{font:500 var(--t-1)/1.2 var(--mono);color:var(--muted)}
+.dep-ed[aria-pressed="true"] .dep-pie b{font-weight:600;color:var(--ink)}
+.dep-ausente{filter:grayscale(1);opacity:.5}
+.dep-niveles{position:absolute;inset:var(--e-2) 0 auto 0;height:var(--alto)}
+.dep-niveles span{position:absolute;bottom:calc(var(--v) * 100%);left:0;right:0;height:0;font-size:var(--t-2);line-height:0;color:var(--muted)}
+.dep-niveles span::after{content:"";position:absolute;top:0;left:92px;right:0;border-top:1px solid var(--line)}
+.dep-abajo{margin-top:var(--e-3)}
+.dep-abajo .dep-cab{display:inline-flex;max-width:100%}
+/* los partidos de un Mundial y las medallas de unos Juegos */
+.dep-cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--e-3);margin:var(--e-4) 0 0;padding:0;list-style:none}
+.dep-una{grid-template-columns:minmax(0,1fr)}
+.dep-cartas>li{min-width:0;padding:var(--e-3);border:1px solid var(--borde);border-radius:var(--r-control);background:var(--bg)}
+.ficha .dep-cartas p{margin:0;text-align:left}
+.dep-p-cab{display:flex;justify-content:space-between;gap:var(--e-2);font-size:var(--t-1);line-height:1.3;color:var(--muted)}
+.dep-g .dep-p-cab span{font-weight:600;color:var(--ink)}
+.ficha .dep-cartas .dep-p-res{display:flex;align-items:center;gap:var(--e-2);margin-top:var(--e-2);font-size:var(--t-3);line-height:1.2;color:var(--ink)}
+.dep-p-res b{font-size:var(--t-5);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+:is(.dep-p-goles,.dep-gente){display:flex;flex-direction:column;gap:var(--e-1);margin:var(--e-3) 0 0;padding:0;list-style:none}
+:is(.dep-p-goles,.dep-gente) li{display:flex;align-items:center;gap:var(--e-2);font-size:var(--t-2);line-height:1.3;color:var(--muted)}
+.dep-p-goles b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.dep-cartas:has(details[open]){align-items:start}
+.dep-medalla{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--e-3);align-items:start}
+.ficha .dep-cartas .dep-m-dep{display:flex;align-items:center;gap:var(--e-2);font-size:var(--t-3);line-height:1.25;color:var(--ink)}
+.dep-m-dep b{font-weight:600}
+.ficha .dep-cartas .dep-m-pru{margin-top:2px;font-size:var(--t-2);line-height:1.35;color:var(--muted)}
+.dep-medalla .dep-gente{margin-top:var(--e-2)}
+.dep-gente li{color:var(--ink)}
+.dep-plantel{margin-top:var(--e-2);font-size:var(--t-2);line-height:1.4}
+.dep-plantel summary{display:flex;align-items:center;gap:var(--e-2);border-radius:var(--r-interno);color:var(--azul);cursor:pointer;list-style:none}
+.dep-plantel summary::-webkit-details-marker{display:none}
+.dep-plantel summary>span:nth-child(2){white-space:nowrap}
+.dep-plantel .dep-signo{margin-left:auto}
+.dep-caras{display:flex}
+.dep-caras .cara{box-shadow:0 0 0 2px var(--bg)}
+.dep-caras .cara+.cara{margin-left:-10px}
+/* en el celular (o en la columna de una ficha), cada edición es una fila */
+.dep-filas li>button{grid-template-columns:auto auto minmax(0,1fr) auto 18px;min-height:44px}
+.grafico .dep-filas .dep-signo{grid-column:5;grid-row:1}
+.dep-f-anio{font:500 var(--t-2)/1.2 var(--mono);color:var(--ink)}
+.dep-f-sede{font-size:var(--t-3);line-height:1.25}
+.dep-f-cual{display:flex;align-items:center;gap:var(--e-1);font-size:var(--t-2);font-weight:500;color:var(--ink)}
+.dep-f-med{gap:0}
+.dep-f-med .emo+.emo{margin-left:-5px}
+.dep-f-no{font-weight:400;color:var(--muted)}
+/* "Ver tabla": la cara, la bandera o el emoji antes del nombre */
+.dep-celda{display:inline-flex;align-items:center;gap:var(--e-2);vertical-align:middle}
+/* la entrada, una sola vez: las columnas y las barras crecen desde su base y las medallas caen en su lugar, de a una edición (hasta 150 ms entre
+   la primera y la última). Al cambiar un filtro no se repite: el tablero nuevo funde sobre el anterior (cambiarVista) */
+@media (prefers-reduced-motion:no-preference){
+  .dep-entra .dep-col{animation:dep-sube var(--dur-4) var(--ease-out) calc(var(--i)*6ms) both}
+  .dep-entra .dep-ficha{animation:dep-cae var(--dur-4) var(--ease-out) calc(var(--i)*4ms + var(--j)*8ms) both}
+  .dep-entra .dep-mm>span{animation:dep-cae var(--dur-4) var(--ease-out) calc(var(--i)*15ms) both}
+  .dep-entra .rt-b-barra{animation:dep-crece var(--dur-4) var(--ease-out) calc(var(--i)*15ms) both;transform-origin:left}
+}
+@keyframes dep-sube{from{transform:scaleY(0)}}
+@keyframes dep-crece{from{transform:scaleX(0)}}
+@keyframes dep-cae{from{opacity:0;transform:translateY(-8px) scale(.9)}}
+@media (max-width:900px){.dep-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dep-kpis .rt-kpi:nth-child(odd){border-left:0}.dep-kpis .rt-kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:767px){
+  .dep-filtros .selector-ficha{flex:1 1 100%;max-width:none}
+  .dep-kpis .rt-kpi,.dep-kpis .rt-kpi:nth-child(n+3){grid-column:auto;padding:var(--e-3)}
+  .ficha .dep-kpis .rt-k-sub{text-align:left}
+  .dep-filtros .conmutador{width:100%}
+  .dep-filtros .conmutador button{gap:var(--e-1);padding-inline:var(--e-1)}
+  .dep-mt li>button{column-gap:var(--e-2)}
+  .dep-mm{gap:2px}
+  .dep-mm>span{min-width:30px}
+  .dep-mm .emo{--lado:24px!important}
+}
+@media (prefers-reduced-motion:reduce){.dep-lista li>button,.dep-signo,.dep-ed{transition:none}}
