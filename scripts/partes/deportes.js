@@ -66,7 +66,7 @@ function escudoSvg(g, club, lado) {
 }
 // el escudo antes del nombre en las barras (apiladasH, cfg.marca): el de la fila, o el primero de un jugador que cambió de club
 const marcaClub = clave => (g, d, lado) => escudoSvg(g, String(d[clave]).split(" · ")[0], lado);
-// Las imágenes de la Selección y de los Juegos (18 de diciembre de 2026). Las caras: 03 pone acá las que hay (persona: archivo de
+// Las imágenes de la Selección y de los Juegos (18 de diciembre de 2026). Las caras: 03 pone acá las que hay (persona: archivo, con su huella, de
 // sitio/img/caras/, scripts/caras.py), y quien no tiene una foto libre lleva sus iniciales en el mismo círculo. Las banderas redondas de los rivales
 // y de las sedes, las de Rutas comerciales (circle-flags, sitio/img/paises/), y el emoji de cada deporte (Fluent Emoji de Microsoft,
 // sitio/img/emojis/): salen de datos/manual/deportes_imagenes.json. Todas van junto al nombre: ninguna lleva texto alternativo
@@ -74,7 +74,7 @@ const CARAS = /*CARAS*/{};
 const IMAGENES = /*IMAGENES*/{};
 const caraDe = n => CARAS[dpt.olim_apodos[n] || n];
 const imagen = (clase, src, lado, despues) => `<img class="${clase}" src="${RAIZ}img/${src}" style="--lado:${lado}px" width="${lado}" height="${lado}" alt="" decoding="async"${despues ? ' loading="lazy"' : ""}>`;
-const cara = (n, lado = 40, despues) => caraDe(n) ? imagen("cara", `caras/${caraDe(n)}.webp`, lado, despues)
+const cara = (n, lado = 40, despues) => caraDe(n) ? imagen("cara", `caras/${caraDe(n)}`, lado, despues)
   : `<span class="cara cara-sin" style="--lado:${lado}px" aria-hidden="true">${iniciales(n)}</span>`;
 const pais = (n, lado = 28) => IMAGENES.paises[n] ? imagen("bandera-r", `paises/${IMAGENES.paises[n]}.svg`, lado)
   : `<span class="esc esc-sin" style="--lado:${lado}px" aria-hidden="true">${iniciales(n)}</span>`;
@@ -93,7 +93,7 @@ function redondaSvg(g, src, lado) {
   g.append("image").attr("href", `${RAIZ}img/${src}`).attr("width", lado).attr("height", lado).attr("clip-path", `url(#${id})`);
   g.append("circle").attr("cx", lado / 2).attr("cy", lado / 2).attr("r", lado / 2 - .5).attr("fill", "none").attr("stroke", "var(--borde)");
 }
-const caraSvg = (g, n, lado) => caraDe(n) ? redondaSvg(g, `caras/${caraDe(n)}.webp`, lado) : escudoSvg(g, n, lado);
+const caraSvg = (g, n, lado) => caraDe(n) ? redondaSvg(g, `caras/${caraDe(n)}`, lado) : escudoSvg(g, n, lado);
 const paisSvg = (g, n, lado) => IMAGENES.paises[n] ? redondaSvg(g, `paises/${IMAGENES.paises[n]}.svg`, lado) : escudoSvg(g, n, lado);
 const emojiSvg = (g, archivo, lado) => g.append("image").attr("href", `${RAIZ}img/emojis/${archivo}.webp`).attr("width", lado).attr("height", lado);
 function sedeSvg(g, s, lado) {

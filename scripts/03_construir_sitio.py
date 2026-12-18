@@ -468,8 +468,17 @@ for _club, _arch in ESCUDOS.items():
 SIN_ESCUDO = {"Aldosivi": "no tiene un escudo libre en Wikimedia Commons", "Liberal Argentino": "no tiene un escudo libre en Wikimedia Commons",
               "Argentino de Banfield": "la imagen de su artículo es una foto del equipo", "Alumni": "su escudo está desteñido y casi no se ve"}
 assert not set(SIN_ESCUDO) & set(ESCUDOS), f"clubes con escudo en SIN_ESCUDO: {set(SIN_ESCUDO) & set(ESCUDOS)}"
+# los créditos de Wikimedia Commons, en castellano: lo que la página de cada archivo dice en inglés cuando no se sabe quién lo hizo
+def autor_commons(t):
+    for viejo, nuevo in [(r"^(Unknown author Unknown author|Unknown author|Unknown|Not credited|)$", "autor desconocido"),
+                         (r"^Unknown \(registered by (.+?) ?\)$", r"autor desconocido (registrada por \1)"), (r" ?\( ?talk ?\).*$", ""),
+                         (r"^.*? : (.+?) derivative work: (.+)$", r"\1, y \2 (obra derivada)"), (r"^Photo by ", ""),
+                         (r", Casa Rosada's official photographer$", ", fotógrafo oficial de la Casa Rosada")]:
+        t = re.sub(viejo, nuevo, t.strip())
+    return t
+licencia_commons = lambda t: {"Public domain": "dominio público", "Attribution": "uso libre con atribución"}.get(t, t)
 _cred_esc = "".join(
-    f'<li>{e(x["club"])}: <a href="{e(x["pagina"])}" target="_blank" rel="noopener">{e(x["autor"] or "autor sin datos")}</a>, {e(x["licencia"])}</li>'
+    f'<li>{e(x["club"])}: <a href="{e(x["pagina"])}" target="_blank" rel="noopener">{e(autor_commons(x["autor"]))}</a>, {e(licencia_commons(x["licencia"]))}</li>'
     for x in ESCUDOS_F)
 assert "<!--ESCUDOS-->" in base
 base = base.replace("<!--ESCUDOS-->",
@@ -492,8 +501,8 @@ for _f in (SITIO / "img" / "caras").glob("*.webp"):
 for _q in CARAS.values():
     shutil.copy(DIR_CARAS / f"{_q}.webp", SITIO / "img" / "caras" / f"{_q}.webp")
 _cred_car = "".join(
-    f'<li>{e(x["persona"])}: <a href="{e(x["pagina"])}" target="_blank" rel="noopener">{e(x["autor"] or "autor sin datos")}</a>, '
-    + (f'<a href="{e(x["url_licencia"])}" target="_blank" rel="noopener">{e(x["licencia"])}</a>' if x["url_licencia"] else e(x["licencia"])) + "</li>"
+    f'<li>{e(x["persona"])}: <a href="{e(x["pagina"])}" target="_blank" rel="noopener">{e(autor_commons(x["autor"]))}</a>, '
+    + (f'<a href="{e(x["url_licencia"])}" target="_blank" rel="noopener">{e(licencia_commons(x["licencia"]))}</a>' if x["url_licencia"] else e(licencia_commons(x["licencia"]))) + "</li>"
     for x in CARAS_F)
 # las banderas de los rivales y de las sedes, y el emoji de cada deporte olímpico: datos/manual/deportes_imagenes.json. Un rival, una sede o
 # un deporte sin su imagen frena el armado, salvo en la actualización automática (los textos van igual, y el rival nuevo lleva sus iniciales)
@@ -1249,7 +1258,9 @@ for _f in sorted((RAIZ / "scripts" / "partes").glob("*.js")):
         _src = _src.replace("/*ESCUDOS*/{}", json.dumps(ESCUDOS, ensure_ascii=False))
         # las caras, las banderas y los emojis de la Selección y de los Juegos
         assert "/*CARAS*/{}" in _src and "/*IMAGENES*/{}" in _src
-        _src = _src.replace("/*CARAS*/{}", json.dumps(CARAS, ensure_ascii=False)).replace(
+        # cada foto, con su huella: sitio/img/ se guarda un año en el navegador, y así una cara corregida llega a todos
+        _caras_v = {p: f"{q}.webp?v={hashlib.sha1((DIR_CARAS / f'{q}.webp').read_bytes()).hexdigest()[:6]}" for p, q in CARAS.items()}
+        _src = _src.replace("/*CARAS*/{}", json.dumps(_caras_v, ensure_ascii=False)).replace(
             "/*IMAGENES*/{}", json.dumps({k: IMAGENES_DEP[k] for k in ("paises", "sedes", "deportes")}, ensure_ascii=False))
     _t = achicar_js.achicar(_src)
     (SITIO / "partes" / _f.name).write_text(_t, encoding="utf-8", newline="\n")
