@@ -132,6 +132,9 @@ const cargarTabla = n => T[n] ? Promise.resolve(T[n]) : (pedidas[n] ||= d3.json(
 // una promesa, las filas de lo que muestra su gráfico en ese momento. Si la tabla está abierta y cambia lo elegido, su dibujo llama a
 // refrescarTabla. Va acá arriba porque esas fichas se arman antes que el pie de las fichas
 const TABLA_PROPIA = {};
+// Las celdas con una imagen (Deportes, 18 de diciembre de 2026, pedido del autor: "mini caras de cada jugador que aparezca en una tabla"):
+// id de la ficha -> {columna: (valor, fila) => html}. La función escapa el texto: lo que devuelve va tal cual a la celda
+const CELDA_PROPIA = {};
 const refrescarTabla = id => {
   const f = document.getElementById((SITIO.alias || {})[id] || id), caja = f?.querySelector(".tabla-datos");
   if (caja && TABLA_PROPIA[id] && vistaDe(f) === id) TABLA_PROPIA[id]().then(filas => { caja.innerHTML = tablaPropia(filas, id); }, () => {});
@@ -1349,7 +1352,10 @@ const TX = {
     `En ${dpt.fut_mund_ult} ganó ${n0(dpt.fut_ult_g)} de sus ${n0(dpt.fut_ult_pj)} partidos.`,
   "mund-goleadores": `${dpt.fut_gol_1} es el argentino con más goles en los Mundiales: ${n0(dpt.fut_gol_1_n)}, con goles en ${n0(dpt.fut_gol_1_mund)} ediciones ` +
     `y ${n0(dpt.fut_gol_1_ult_n)} en la de ${dpt.fut_gol_1_ult}. Le sigue ${dpt.fut_gol_2}, con ${n0(dpt.fut_gol_2_n)}. ` +
-    `En total, ${n0(dpt.fut_goleadores)} jugadores hicieron goles para la Argentina en un Mundial.`,
+    `En total, ${n0(dpt.fut_goleadores)} jugadores hicieron goles para la Argentina en un Mundial. ` +
+    // las asistencias (18 de diciembre de 2026): solo desde 1966, y el texto lo dice siempre
+    `En asistencias, que se registran desde ${dpt.fut_asi_ini}, ${dpt.fut_asi_1 === dpt.fut_gol_1 ? "también es el primero" : `el primero es ${dpt.fut_asi_1}`}, ` +
+    `con ${n0(dpt.fut_asi_1_n)}, y le sigue ${dpt.fut_asi_2}, con ${n0(dpt.fut_asi_2_n)}.`,
   "sel-rivales": `Desde ${dpt.fut_sel_ini}, la Selección mayor jugó ${n0(dpt.fut_sel_pj)} partidos contra ${n0(dpt.fut_rivales)} selecciones: ganó ${n0(dpt.fut_sel_g)}, ` +
     `empató ${n0(dpt.fut_sel_e)} ${yE(`perdió ${n0(dpt.fut_sel_p)}`)}. ${dpt.fut_riv_1} es el rival que más enfrentó: ${n0(dpt.fut_riv_1_pj)} partidos, con ` +
     `${n0(dpt.fut_riv_1_g)} victorias argentinas, ${n0(dpt.fut_riv_1_e)} empates ${yE(`${n0(dpt.fut_riv_1_p)} derrotas`)}. ` +
@@ -2511,7 +2517,10 @@ function apiladasH(el, cfg) {
 /* Columnas apiladas por año (composición del Congreso) */
 function columnasApiladas(el, cfg) {
   const data = cfg.data, angosto = el.clientWidth < 520;
-  const C = lienzo(el, angosto ? 300 : 340, {t:14, r:8, b:28, l: cfg.l || 36});
+  // cfg.marca(g, d, lado): una marca cuadrada debajo de cada columna, sobre el año (las banderas de las sedes en Deportes, 18 de diciembre de
+  // 2026). Donde las columnas son muy angostas no va
+  const lado = cfg.marca ? Math.min(20, Math.floor(Math.max(300, el.clientWidth) / data.length * .8)) : 0, conMarca = lado >= 11;
+  const C = lienzo(el, (angosto ? 300 : 340) + (conMarca ? lado + 6 : 0), {t:14, r:8, b:28 + (conMarca ? lado + 6 : 0), l: cfg.l || 36});
   const {g, iw, ih} = C;
   const x = d3.scaleBand().domain(data.map(d => d.anio)).range([0, iw]).padding(.18);
   const tot = d => d3.sum(cfg.claves, k => d[k.k] || 0);
@@ -2520,7 +2529,7 @@ function columnasApiladas(el, cfg) {
   g.append("g").attr("class","eje").call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(6).tickFormat(cfg.af || null)).call(a => a.select(".domain").remove());
   g.append("g").attr("class","eje").attr("transform",`translate(0,${ih})`)
     .call(d3.axisBottom(x).tickValues(data.map(d => d.anio).filter((a, i) => cfg.cadaTick ? i % (angosto ? cfg.cadaTick * 2 : cfg.cadaTick) === 0 : a % (angosto ? 8 : 4) === 0))
-      .tickSize(0).tickPadding(8)).call(a => a.select(".domain").remove());
+      .tickSize(0).tickPadding(8 + (conMarca ? lado + 6 : 0))).call(a => a.select(".domain").remove());
   const col = g.selectAll("g.c").data(data).join("g").attr("class","c").attr("transform", d => `translate(${x(d.anio)},0)`);
   col.each(function(d) {
     let acc = 0;
@@ -2531,7 +2540,8 @@ function columnasApiladas(el, cfg) {
     if (cfg.anim) r.attr("y", ih).attr("height", 0).transition().delay(x(d.anio) / iw * 150).duration(DUR_G).ease(EASE)
       .attr("y", p => y(p.y0 + p.v)).attr("height", p => y(p.y0) - y(p.y0 + p.v));
   });
-  col.append("rect").attr("width", x.bandwidth() + 2).attr("x", -1).attr("height", ih).attr("fill","transparent")
+  if (conMarca) col.each(function(d) { cfg.marca(d3.select(this).append("g").attr("transform", `translate(${(x.bandwidth() - lado) / 2},${ih + 7})`), d, lado); });
+  col.append("rect").attr("width", x.bandwidth() + 2).attr("x", -1).attr("height", ih + (conMarca ? lado + 8 : 0)).attr("fill","transparent")
     .on("pointerenter", function(ev, d) {
       mostrarTip(el, `<b>${d.periodo || d.anio}</b>, ${(cfg.vf || (v => v))(tot(d))} ${cfg.unidad || "bancas"}<br>` + cfg.claves.filter(k => d[k.k]).map(k => `<span style="color:${k.c}">■</span> ${k.lab}: ${(cfg.vf || (v => v))(d[k.k])}`).join("<br>"), (cfg.l || 36) + x(d.anio) + x.bandwidth() / 2, 10); })
     .on("pointerleave", ocultarSiMouse);
@@ -3104,7 +3114,8 @@ function dibujarTodo() { Object.keys(DIB).forEach(k => { const el = G(k); if (el
 
 $("ar-sel").addEventListener("change", ev => { MED.arArea = ev.target.value; cambiarVista("areas-hidro"); });
 document.querySelectorAll(".selector-ficha select[data-g]").forEach(sel => sel.addEventListener("change", () => {
-  MED[sel.dataset.g] = sel.value; cambiarVista(sel.dataset.g);
+  // data-dib: el gráfico que se vuelve a dibujar, si una ficha tiene más de un filtro (Deportes, 18 de diciembre de 2026), como en los conmutadores
+  MED[sel.dataset.g] = sel.value; cambiarVista(sel.dataset.dib || sel.dataset.g);
 }));
 
 /* ---------- la OCDE dentro de cada gráfico, al estilo de las páginas de país del Banco Mundial ----------
@@ -4279,7 +4290,7 @@ function tablaDatos(filas, ficha = "") {
   const nombreTabla = esc(document.getElementById(ficha)?.querySelector("h2, h3")?.textContent || tr("Datos"));
   return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${tr("Tabla: ")}${nombreTabla}"><table class="tabla-areas"><caption class="solo-lector">${nombreTabla}</caption><thead><tr>${cols.map(c => `<th${num[c] ? ' class="n"' : ""}>${esc(IDIOMA === "en" ? EN.col(c, ficha) : c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>` +
     vistas.map(r => `<tr${prov && r.codigo_indec === prov ? ' class="elegida"' : ""}>${cols.map(c => `<td${num[c] ? ` class="n${clase(r, c)}"` : ""}>${
-      c === "territorio" && (NOMBRES[r.codigo_indec] || r.codigo_indec === "00") ? conBandera(r.codigo_indec, v(r, c)) : esc(v(r, c))}</td>`).join("")}</tr>`).join("") +
+      CELDA_PROPIA[ficha]?.[c] && r[c] ? CELDA_PROPIA[ficha][c](r[c], r) : c === "territorio" && (NOMBRES[r.codigo_indec] || r.codigo_indec === "00") ? conBandera(r.codigo_indec, v(r, c)) : esc(v(r, c))}</td>`).join("")}</tr>`).join("") +
     `</tbody></table></div><p class="tabla-nota">${IDIOMA === "en" ? EN.f.notaTabla(filas.length, MAX, Object.keys(corte).length > 0) : (filas.length > MAX ? `Primeras ${MAX} filas de ${n0(filas.length)}. ` : "") + "La tabla completa está en el CSV." +
     (Object.keys(corte).length ? ` En cada columna de números, en azul y negrita el 20% de los valores más altos y en gris los que quedan debajo de la mitad${filas.length > MAX ? " (entre las filas que se ven)" : ""}.` : "")}</p>`;
 }
@@ -4293,6 +4304,10 @@ const svgUnico = f => { const v = [...f.querySelectorAll(".grafico svg")].filter
 const SIN_IMAGEN = new Set(["f-suicidio-prov"]);
 const fuenteImagen = f => {
   if (SIN_IMAGEN.has(f.id)) return null;
+  // un gráfico hecho con botones y fotos (los tableros de Deportes, 18 de diciembre de 2026) dice cómo se dibuja su imagen: una función que
+  // recibe un lugar vacío y hace ahí el SVG de lo que se ve
+  const propio = [...f.querySelectorAll(".grafico[data-g]")].find(g => g.paraImagen && g.getClientRects().length);
+  if (propio) return {dibujo: propio.paraImagen, en: propio.parentElement};
   const s = svgUnico(f); if (s) return {svgs: [s]};
   const vis = e => e.getBoundingClientRect().width > 0;
   const svgs = [...f.querySelectorAll(".grafico svg")].filter(x => vis(x) && x.viewBox?.baseVal?.width);
@@ -4441,6 +4456,13 @@ const leyesDeBloque = fu => {
 };
 // el gráfico de la ficha en una sola imagen: el SVG, el canvas, o varios SVG en el lugar que ocupan en la página con el título de cada uno
 async function graficoImagen(fu, urls) {
+  if (fu.dibujo) {
+    // fuera de la pantalla, con un ancho fijo: la imagen sale igual desde el celular y desde la computadora
+    const caja = document.createElement("div");
+    caja.className = "grafico"; caja.setAttribute("aria-hidden", "true"); caja.style.cssText = "position:absolute;left:-9999px;top:0;width:680px";
+    fu.en.appendChild(caja);
+    try { fu.dibujo(caja); return await svgImagen(caja.querySelector("svg"), urls); } finally { caja.remove(); }
+  }
   if (fu.canvas) {
     // sin las filas vacías de arriba y de abajo: el relieve de las cumbres reserva lugar para girar y quedaba un hueco en blanco
     const c = fu.canvas, E = c.width / c.clientWidth, px = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;

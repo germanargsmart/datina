@@ -1,0 +1,194 @@
+{
+ "nota": "Las imágenes de la página Deportes (18 de diciembre de 2026): la bandera de cada rival de la Selección y de cada sede (scripts/banderas_paises/) y el emoji de cada deporte olímpico (scripts/emojis/). 03 las pone en scripts/partes/deportes.js y no arma el sitio si un rival, una sede o un deporte no está. La Alemania Federal usaba la bandera de hoy y Checoslovaquia, la de la República Checa.",
+ "paises": {
+  "Albania": "al",
+  "Alemania": "de",
+  "Alemania Federal": "de",
+  "Angola": "ao",
+  "Arabia Saudita": "sa",
+  "Argelia": "dz",
+  "Argentina": "ar",
+  "Australia": "au",
+  "Austria": "at",
+  "Benín": "bj",
+  "Bielorrusia": "by",
+  "Bolivia": "bo",
+  "Bosnia y Herzegovina": "ba",
+  "Brasil": "br",
+  "Bulgaria": "bg",
+  "Burkina Faso": "bf",
+  "Bélgica": "be",
+  "Cabo Verde": "cv",
+  "Camerún": "cm",
+  "Canadá": "ca",
+  "Cataluña": "es-ct",
+  "Catar": "qa",
+  "Checoslovaquia": "cz",
+  "Chile": "cl",
+  "China": "cn",
+  "Colombia": "co",
+  "Corea del Sur": "kr",
+  "Costa Rica": "cr",
+  "Costa de Marfil": "ci",
+  "Croacia": "hr",
+  "Curazao": "cw",
+  "Dinamarca": "dk",
+  "Ecuador": "ec",
+  "Egipto": "eg",
+  "El Salvador": "sv",
+  "Emiratos Árabes Unidos": "ae",
+  "Escocia": "gb-sct",
+  "Eslovenia": "si",
+  "España": "es",
+  "Estados Unidos": "us",
+  "Estonia": "ee",
+  "Francia": "fr",
+  "Gales": "gb-wls",
+  "Ghana": "gh",
+  "Grecia": "gr",
+  "Guatemala": "gt",
+  "Haití": "ht",
+  "Honduras": "hn",
+  "Hong Kong": "hk",
+  "Hungría": "hu",
+  "India": "in",
+  "Indonesia": "id",
+  "Inglaterra": "gb-eng",
+  "Irak": "iq",
+  "Irlanda": "ie",
+  "Irlanda del Norte": "gb-nir",
+  "Irán": "ir",
+  "Islandia": "is",
+  "Israel": "il",
+  "Italia": "it",
+  "Jamaica": "jm",
+  "Japón": "jp",
+  "Jordania": "jo",
+  "Libia": "ly",
+  "Lituania": "lt",
+  "Marruecos": "ma",
+  "Mauritania": "mr",
+  "México": "mx",
+  "Nicaragua": "ni",
+  "Nigeria": "ng",
+  "Noruega": "no",
+  "Panamá": "pa",
+  "Paraguay": "py",
+  "País Vasco": "es-pv",
+  "Países Bajos": "nl",
+  "Perú": "pe",
+  "Polonia": "pl",
+  "Portugal": "pt",
+  "Puerto Rico": "pr",
+  "Rumania": "ro",
+  "Rusia": "ru",
+  "Serbia": "rs",
+  "Singapur": "sg",
+  "Sudáfrica": "za",
+  "Suecia": "se",
+  "Suiza": "ch",
+  "Trinidad y Tobago": "tt",
+  "Túnez": "tn",
+  "Unión Soviética": "su",
+  "Uruguay": "uy",
+  "Venezuela": "ve",
+  "Yugoslavia": "yu",
+  "Zambia": "zm"
+ },
+ "sin_bandera": {
+  "Alemania Oriental": "circle-flags no tiene su bandera: va con sus iniciales"
+ },
+ "sedes": {
+  "París": [
+   "fr"
+  ],
+  "Londres": [
+   "gb"
+  ],
+  "Amberes": [
+   "be"
+  ],
+  "Ámsterdam": [
+   "nl"
+  ],
+  "Los Ángeles": [
+   "us"
+  ],
+  "Berlín": [
+   "de"
+  ],
+  "Helsinki": [
+   "fi"
+  ],
+  "Melbourne": [
+   "au"
+  ],
+  "Roma": [
+   "it"
+  ],
+  "Tokio": [
+   "jp"
+  ],
+  "Ciudad de México": [
+   "mx"
+  ],
+  "Múnich": [
+   "de"
+  ],
+  "Montreal": [
+   "ca"
+  ],
+  "Seúl": [
+   "kr"
+  ],
+  "Barcelona": [
+   "es"
+  ],
+  "Atlanta": [
+   "us"
+  ],
+  "Sídney": [
+   "au"
+  ],
+  "Atenas": [
+   "gr"
+  ],
+  "Pekín": [
+   "cn"
+  ],
+  "Río de Janeiro": [
+   "br"
+  ],
+  "Corea del Sur y Japón": [
+   "kr",
+   "jp"
+  ],
+  "Estados Unidos, México y Canadá": [
+   "us",
+   "mx",
+   "ca"
+  ]
+ },
+ "deportes": {
+  "Boxeo": "boxeo",
+  "Vela": "vela",
+  "Hockey sobre césped": "hockey",
+  "Atletismo": "atletismo",
+  "Tenis": "tenis",
+  "Fútbol": "futbol",
+  "Remo": "remo",
+  "Natación": "natacion",
+  "Polo": "polo",
+  "Básquet": "basquet",
+  "Judo": "artes-marciales",
+  "Halterofilia": "halterofilia",
+  "Vóley": "voley",
+  "Ciclismo BMX estilo libre": "bmx",
+  "Ciclismo de pista": "ciclismo",
+  "Taekwondo": "artes-marciales",
+  "Equitación": "equitacion",
+  "Tiro": "tiro",
+  "Esgrima": "esgrima",
+  "Rugby 7": "rugby"
+ }
+}

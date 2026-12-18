@@ -721,6 +721,17 @@
    ]
   },
   {
+   "id": "org:sportinglife",
+   "nombre": "Sporting Life, fichas de los partidos de los Mundiales, con datos de Opta",
+   "sigla": "Sporting Life",
+   "depende": "Sporting Life (Flutter) y Opta (Stats Perform)",
+   "url": "https://www.sportinglife.com/football",
+   "alias": [
+    "Sporting Life",
+    "Opta"
+   ]
+  },
+  {
    "id": "org:afa",
    "nombre": "AFA, Asociación del Fútbol Argentino",
    "sigla": "AFA",
@@ -3104,6 +3115,18 @@
    }
   },
   {
+   "id": "ds:futbol_mundiales_asistencias.csv",
+   "nombre": "Asistencias de la Argentina en las Copas del Mundo desde 1966, gol por gol",
+   "fuente": "org:sportinglife",
+   "ruta": "datos/manual/futbol_mundiales_asistencias.csv",
+   "armado": "2026-12-18",
+   "url": "https://www.sportinglife.com/football",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "\"manual\" / \"futbol_mundiales_asistencias.csv\""
+   }
+  },
+  {
    "id": "ds:futbol_titulos.csv",
    "nombre": "Campeones de Primera División de la AFA desde 1891, comparados año por año con la lista de la RSSSF",
    "fuente": "org:afa",
@@ -3426,6 +3449,22 @@
   {
    "tipo": "alimenta",
    "de": "ds:olimpicos_medallas.csv",
+   "a": "f-olimpicos-medallas",
+   "tabla": "olimpicos_medallas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"olimpicos_medallas.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"olimpicos_medallas\": olim_"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:olimpicos_medallas.csv",
    "a": "f-olimpicos-deportes",
    "tabla": "olimpicos_medallas",
    "evidencia": [
@@ -3564,6 +3603,22 @@
     {
      "archivo": "scripts/02_procesar.py",
      "contiene": "\"futbol_mundiales_goleadores\": futbol_mundiales_goleadores"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:futbol_mundiales_asistencias.csv",
+   "a": "f-mundiales-goleadores",
+   "tabla": "futbol_mundiales_asistencias",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"futbol_mundiales_asistencias.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"futbol_mundiales_asistencias\": futbol_mundiales_asistencias"
     }
    ]
   },

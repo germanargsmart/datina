@@ -1,10 +1,10 @@
 {
  "tabla": "futbol_mundiales_goleadores.csv",
- "titulo": "¿Quiénes hicieron más goles en los Mundiales?",
- "descripcion": "Goleadores de la Selección argentina en las Copas del Mundo con cuatro goles o más, de jugada y de penal, 1930 a 2026",
+ "titulo": "¿Quiénes tienen más goles y asistencias en los Mundiales?",
+ "descripcion": "Goles y asistencias de los jugadores de la Selección argentina en las Copas del Mundo. Goles, 1930 a 2026. Asistencias, 1966 a 2026",
  "seccion": "Deportes",
  "ficha": "https://datina.com.ar/deportes#f-mundiales-goleadores",
- "fuente": "base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo.",
+ "fuente": "base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo, y Sporting Life, con datos de Opta, asistencias.",
  "organismos": [
   "Resultados del fútbol internacional, base pública de Mart Jürisoo"
  ],
@@ -69,6 +69,6 @@
  ],
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
- "como_citar": "Datina (año de la consulta). ¿Quiénes hicieron más goles en los Mundiales? Con datos de base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo. https://datina.com.ar/deportes#f-mundiales-goleadores. Consultado el día de la consulta.",
+ "como_citar": "Datina (año de la consulta). ¿Quiénes tienen más goles y asistencias en los Mundiales? Con datos de base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo, y Sporting Life, con datos de Opta, asistencias. https://datina.com.ar/deportes#f-mundiales-goleadores. Consultado el día de la consulta.",
  "datos_actualizados": "16/12/2026"
 }

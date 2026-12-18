@@ -9,21 +9,11 @@ window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["deportes"] = () => {
 // los textos de los gráficos de esta página (si la página pasa al inglés, scripts/en/partes/deportes.js los reemplaza con las mismas claves)
 const L = TXP.deportes = {
-  oro: "Oro", plata: "Plata", bronce: "Bronce", varones: "Varones", mujeres: "Mujeres", medallas: "medallas", atletas: "atletas",
+  oro: "Oro", plata: "Plata", bronce: "Bronce", varones: "Varones", mujeres: "Mujeres", atletas: "atletas",
   periodo: d => `${d.sede} ${d.anio}`,
-  entre: d => d.primera === d.ultima ? `<br>En ${d.primera}` : `<br>De ${d.primera} a ${d.ultima}`,
   ganados: "Ganados", empatados: "Empatados", perdidos: "Perdidos", partidos: "partidos", deJugada: "De jugada", dePenal: "De penal",
-  medallaEn: (m, sede, anio, dep) => `${{oro: "Oro", plata: "Plata", bronce: "Bronce"}[m]} en ${sede} ${anio}, ${inicialMin(dep)}`,
   noFue: {no_participo: "No participó", no_clasifico: "No clasificó"},
   instancia: d => d.instancia_texto,
-  resumenEd: d => `${n0(d.partidos)} ${d.partidos === 1 ? "partido" : "partidos"}: ${n0(d.ganados)} ${d.ganados === 1 ? "ganado" : "ganados"}, ` +
-    `${n0(d.empatados)} ${d.empatados === 1 ? "empatado" : "empatados"} ${yE(`${n0(d.perdidos)} ${d.perdidos === 1 ? "perdido" : "perdidos"}`)}` +
-    (d.penales_ganados + d.penales_perdidos ? `<br>Por penales: ${n0(d.penales_ganados)} ${d.penales_ganados === 1 ? "ganado" : "ganados"} y ` +
-      `${n0(d.penales_perdidos)} ${d.penales_perdidos === 1 ? "perdido" : "perdidos"}` : ""),
-  goleadorEd: d => d.goleador ? `<br>${d.goleador.includes(" · ") ? "Goleadores" : "Goleador"}: ${lista(d.goleador.split(" · "))}, ` +
-    `${n0(d.goles_goleador)} ${d.goles_goleador === 1 ? "gol" : "goles"}` : "",
-  ediciones: d => `<br>${d.mundiales === 1 ? "En el Mundial de" : "En los Mundiales de"} ${lista(d.ediciones.split(" · "))}`,
-  rival: d => `<br>${n0(d.goles_favor)} goles a favor y ${n0(d.goles_contra)} en contra<br>De ${d.primero} a ${d.ultimo}`,
   profesional: "Profesionalismo", amateur: "Era amateur", disidente: "Ligas disidentes", titulos: "títulos",
   deLosCinco: "De los cinco clubes con más títulos", deLosDemas: "De los demás clubes",
   tituloEntre: d => `<br>Primer título: ${d.primero}<br>Último: ${d.ultimo}`,
@@ -76,26 +66,42 @@ function escudoSvg(g, club, lado) {
 }
 // el escudo antes del nombre en las barras (apiladasH, cfg.marca): el de la fila, o el primero de un jugador que cambió de club
 const marcaClub = clave => (g, d, lado) => escudoSvg(g, String(d[clave]).split(" · ")[0], lado);
-// las banderas redondas de los rivales de la Selección, las de Rutas comerciales (circle-flags, sitio/img/paises/), con el mismo borde. La
-// Alemania Federal tenía la bandera de hoy. Los seleccionados que ya no existen o que no son de un país (la Unión Soviética, Inglaterra,
-// Cataluña...) llevan sus iniciales, como un club sin escudo
-const BANDERA_PAIS = {"Uruguay": "uy", "Paraguay": "py", "Brasil": "br", "Chile": "cl", "Perú": "pe", "Bolivia": "bo", "Colombia": "co", "Ecuador": "ec",
-  "México": "mx", "Venezuela": "ve", "Italia": "it", "España": "es", "Francia": "fr", "Alemania Federal": "de", "Polonia": "pl", "Alemania": "de",
-  "Estados Unidos": "us", "Países Bajos": "nl", "Australia": "au", "Bulgaria": "bg", "Nigeria": "ng", "Costa Rica": "cr", "Portugal": "pt", "Suiza": "ch",
-  "Hungría": "hu", "Japón": "jp", "Croacia": "hr", "Rumania": "ro", "Arabia Saudita": "sa", "Bélgica": "be", "Irlanda": "ie", "Israel": "il",
-  "Jamaica": "jm", "Serbia": "rs", "Austria": "at", "Bosnia y Herzegovina": "ba", "Canadá": "ca", "Corea del Sur": "kr", "Egipto": "eg",
-  "El Salvador": "sv", "Guatemala": "gt", "Haití": "ht", "Honduras": "hn", "Marruecos": "ma", "Panamá": "pa", "Sudáfrica": "za", "Suecia": "se",
-  "Angola": "ao", "Argelia": "dz", "Camerún": "cm", "Catar": "qa", "Costa de Marfil": "ci", "Dinamarca": "dk", "Grecia": "gr", "Irán": "ir",
-  "Islandia": "is", "Noruega": "no", "Rusia": "ru", "Albania": "al", "Benín": "bj", "Bielorrusia": "by", "Burkina Faso": "bf", "Cabo Verde": "cv",
-  "China": "cn", "Curazao": "cw", "Emiratos Árabes Unidos": "ae", "Eslovenia": "si", "Estonia": "ee", "Ghana": "gh", "Hong Kong": "hk", "India": "in",
-  "Indonesia": "id", "Irak": "iq", "Jordania": "jo", "Libia": "ly", "Lituania": "lt", "Mauritania": "mr", "Nicaragua": "ni", "Puerto Rico": "pr",
-  "Singapur": "sg", "Trinidad y Tobago": "tt", "Túnez": "tn", "Zambia": "zm"};
-const marcaPais = clave => (g, d, lado) => {
-  const iso = BANDERA_PAIS[d[clave]];
-  if (!iso) return escudoSvg(g, d[clave], lado);
-  g.append("image").attr("href", `${RAIZ}img/paises/${iso}.svg`).attr("width", lado).attr("height", lado);
-  g.append("circle").attr("cx", lado / 2).attr("cy", lado / 2).attr("r", lado / 2 - .5).attr("fill", "none").attr("stroke", "var(--borde)");
+// Las imágenes de la Selección y de los Juegos (18 de diciembre de 2026). Las caras: 03 pone acá las que hay (persona: archivo, con su huella, de
+// sitio/img/caras/, scripts/caras.py), y quien no tiene una foto libre lleva sus iniciales en el mismo círculo. Las banderas redondas de los rivales
+// y de las sedes, las de Rutas comerciales (circle-flags, sitio/img/paises/), y el emoji de cada deporte (Fluent Emoji de Microsoft,
+// sitio/img/emojis/): salen de datos/manual/deportes_imagenes.json. Todas van junto al nombre: ninguna lleva texto alternativo
+const CARAS = /*CARAS*/{};
+const IMAGENES = /*IMAGENES*/{};
+const caraDe = n => CARAS[dpt.olim_apodos[n] || n];
+const imagen = (clase, src, lado, despues) => `<img class="${clase}" src="${RAIZ}img/${src}" style="--lado:${lado}px" width="${lado}" height="${lado}" alt="" decoding="async"${despues ? ' loading="lazy"' : ""}>`;
+const cara = (n, lado = 40, despues) => caraDe(n) ? imagen("cara", `caras/${caraDe(n)}`, lado, despues)
+  : `<span class="cara cara-sin" style="--lado:${lado}px" aria-hidden="true">${iniciales(n)}</span>`;
+const pais = (n, lado = 28) => IMAGENES.paises[n] ? imagen("bandera-r", `paises/${IMAGENES.paises[n]}.svg`, lado)
+  : `<span class="esc esc-sin" style="--lado:${lado}px" aria-hidden="true">${iniciales(n)}</span>`;
+// la sede de un Mundial o de unos Juegos: la bandera de su país, o las de los que lo organizaron juntos, más chicas y en triángulo
+const sedeIso = s => IMAGENES.sedes[s] || [IMAGENES.paises[s]];
+const sedes = (s, lado = 20) => {
+  const isos = sedeIso(s), m = isos.length > 1 ? Math.round(lado * .56) : lado;
+  return `<span class="dep-sedes${isos.length > 1 ? " dep-varias" : ""}" style="--lado:${lado}px">${isos.map(iso => imagen("bandera-r", `paises/${iso}.svg`, m)).join("")}</span>`;
 };
+const emoji = (archivo, lado = 28) => imagen("emo", `emojis/${archivo}.webp`, lado);
+const emojiDep = (d, lado) => emoji(IMAGENES.deportes[d], lado);
+// lo mismo en un gráfico: g ya está en su lugar, y la imagen ocupa un cuadrado de lado x lado
+function redondaSvg(g, src, lado) {
+  const id = `red${++nRecorte}`;
+  g.append("clipPath").attr("id", id).append("circle").attr("cx", lado / 2).attr("cy", lado / 2).attr("r", lado / 2);
+  g.append("image").attr("href", `${RAIZ}img/${src}`).attr("width", lado).attr("height", lado).attr("clip-path", `url(#${id})`);
+  g.append("circle").attr("cx", lado / 2).attr("cy", lado / 2).attr("r", lado / 2 - .5).attr("fill", "none").attr("stroke", "var(--borde)");
+}
+const caraSvg = (g, n, lado) => caraDe(n) ? redondaSvg(g, `caras/${caraDe(n)}`, lado) : escudoSvg(g, n, lado);
+const paisSvg = (g, n, lado) => IMAGENES.paises[n] ? redondaSvg(g, `paises/${IMAGENES.paises[n]}.svg`, lado) : escudoSvg(g, n, lado);
+const emojiSvg = (g, archivo, lado) => g.append("image").attr("href", `${RAIZ}img/emojis/${archivo}.webp`).attr("width", lado).attr("height", lado);
+function sedeSvg(g, s, lado) {
+  const isos = sedeIso(s), m = isos.length === 1 ? lado : lado * .56;
+  isos.forEach((iso, i) => redondaSvg(g.append("g").attr("transform", isos.length === 1 ? null :
+    `translate(${i === 2 ? (lado - m) / 2 : i * (lado - m)},${isos.length === 2 ? (lado - m) / 2 : i === 2 ? lado - m : 0})`), `paises/${iso}.svg`, m));
+}
+const marcaSede = (g, d, lado) => sedeSvg(g, d.sede, lado);
 // la temporada de la Liga Profesional: los cinco equipos con más puntos en las líneas, y los diez goleadores (con los que empatan con el
 // décimo). Al comienzo de un torneo, cuando los empatados con el décimo hacen pasar el gráfico de quince barras, solo los que hicieron más
 // goles que el décimo. Van antes de las notas, que las usan
@@ -142,21 +148,22 @@ textosParte({
     `que ganó cada uno, como parte de los que jugaron. En cada barra, a la izquierda van los partidos que ganó el club que más ganó, en el medio ` +
     `los empates y a la derecha los del otro: las marcas arriba y abajo de la barra señalan la mitad. Cuentan los mismos partidos que en «¿Quién ganó más partidos entre dos ` +
     `clubes?». Al tocar una barra se ve ese historial. El CSV tiene los ${n0(dpt.hc_pares)} pares de clubes que se enfrentaron en Primera.`,
-  "olim-medallas-nota": `Las medallas de los deportes por equipos cuentan una vez, como en los medalleros. Antes de ${dpt.olim_ini_oficial}, cuando todavía no existía el Comité Olímpico Argentino, tres atletas argentinos compitieron por su cuenta, uno en cada edición: Olympedia los cuenta como participaciones de la Argentina, y por eso la serie empieza en ${dpt.olim_ini}. Los Juegos ecuestres de Estocolmo, que en 1956 se hicieron aparte por la cuarentena de caballos de Australia, se suman a Melbourne. En 1980 la Argentina no fue a Moscú. En los Juegos de invierno no ganó medallas.`,
-  "olim-deportes-nota": `Cada medalla cuenta una vez, aunque la gane un equipo. La tabla tiene cada medalla con su edición, su prueba, quién la ganó y los integrantes de los equipos, como los nombra Olympedia, que marca con "(no jugó)" a quienes estaban en el plantel y no jugaron. Al tocar o pasar sobre una barra se ven el primer y el último año con medalla en ese deporte.`,
+  "olim-medallas-nota": `Las medallas de los deportes por equipos cuentan una vez, como en los medalleros. Antes de ${dpt.olim_ini_oficial}, cuando todavía no existía el Comité Olímpico Argentino, tres atletas argentinos compitieron por su cuenta, uno en cada edición: Olympedia los cuenta como participaciones de la Argentina, y por eso la serie empieza en ${dpt.olim_ini}. Las banderas en gris son las de los Juegos sin medallas. Los Juegos ecuestres de Estocolmo, que en 1956 se hicieron aparte por la cuarentena de caballos de Australia, se suman a Melbourne. En 1980 la Argentina no fue a Moscú. En los Juegos de invierno no ganó medallas.`,
+  "olim-deportes-nota": `Cada medalla cuenta una vez, aunque la gane un equipo. La tabla tiene cada medalla con su edición, su prueba, quién la ganó y los integrantes de los equipos, como los nombra Olympedia, que marca con "(no jugó)" a quienes estaban en el plantel y no jugaron. Al tocar un deporte se ve cada una de sus medallas.`,
   "olim-atletas-nota": `Atletas de la Argentina en cada edición, como los cuenta Olympedia. Los Juegos ecuestres de Estocolmo 1956 se suman a Melbourne.`,
   "olim-medallistas-nota": `A diferencia del medallero, acá una medalla de equipo cuenta para cada integrante, como en la tabla de deportistas de Olympedia. ` +
     `Como en esa tabla, no cuentan quienes estaban en el plantel y no jugaron. Algunas deportistas van con el nombre con el que se las conoce y no ` +
-    `con el apodo que usa Olympedia (Luciana Aymar y no Lucha Aymar). La tabla tiene a los ${n0(dpt.olim_mt_2)} deportistas con dos medallas o más.`,
-  "mund-instancia-nota": `Cada barra llega hasta la última instancia que jugó la Selección. En 1934 el torneo empezó con partidos de eliminación directa, ` +
+    `con el apodo que usa Olympedia (Luciana Aymar y no Lucha Aymar). Son ${n0(dpt.olim_mt_2)} los deportistas con dos medallas o más.`,
+  "mund-instancia-nota": `Cada columna llega hasta la última instancia que jugó la Selección, y las banderas en gris son las de los Mundiales que no jugó. En 1934 el torneo empezó con partidos de eliminación directa, ` +
     `y en 1974 y 1982 la segunda fase se jugó en grupos. La instancia de cada Mundial sale de la FIFA, y los partidos y los goles, de la base de ` +
-    `resultados internacionales de Mart Jürisoo, de uso libre (CC0). Al tocar o pasar sobre una barra se ven los partidos y el goleador de ese Mundial.`,
+    `resultados internacionales de Mart Jürisoo, de uso libre (CC0). Al tocar un Mundial se ven sus partidos, con los goles y quién los hizo.`,
   "mund-partidos-nota": `Como lo cuenta la FIFA, un partido que se definió por penales es un empate, y la definición va aparte, en la tabla. Los goles ` +
     `del alargue sí cuentan.`,
-  "mund-goleadores-nota": `Los goleadores con cuatro goles o más. Los goles de cada partido suman su resultado. ${n0(dpt.fut_goles_en_contra)} goles a favor ` +
-    `de la Argentina fueron en contra, de un jugador rival, y no son de ningún argentino. La base tiene a todos los goleadores de los Mundiales, pero no ` +
-    `a los de todos los amistosos: por eso no hay acá una tabla de goleadores de la Selección en todos sus partidos. La tabla tiene a los ` +
-    `${n0(dpt.fut_goleadores)} argentinos que hicieron goles en un Mundial.`,
+  "mund-goleadores-nota": `Los goles de cada partido suman su resultado. ${n0(dpt.fut_goles_en_contra)} goles a favor de la Argentina fueron en ` +
+    `contra, de un jugador rival, y no son de ningún argentino. Las asistencias son las que registra Opta y publica Sporting Life, partido por ` +
+    `partido, y empiezan en ${dpt.fut_asi_ini}: antes no hay un registro. Son el último pase de un compañero antes del gol, y un gol de penal no ` +
+    `lleva asistencia. La FIFA las cuenta con otro criterio en algunos partidos: en 2006 le da dos a Javier Saviola y ninguna a Gabriel Heinze. No hay acá una tabla de ` +
+    `goleadores de la Selección en todos sus partidos, porque la base no tiene a los de todos los amistosos.`,
   // los títulos de Primera de cada club (13 de diciembre de 2026, tercer PR de Deportes): qué cuenta la AFA y qué no
   "tit-clubes-nota": `Cuenta los títulos de campeón de Primera División como los lista la AFA en «Campeones de Primera División»: los ` +
     `campeonatos de la era amateur, desde ${dpt.tit_ini}, los de las dos ligas disidentes que la AFA reconoce (la Federación Argentina de ` +
@@ -180,7 +187,7 @@ textosParte({
   "sel-rivales-nota": `Los partidos de la Selección mayor masculina que registra la base de resultados internacionales de Mart Jürisoo, con las copas de las ` +
     `primeras décadas, como la Lipton y la Newton, y el fútbol de los Juegos Olímpicos de 1928, que jugó el seleccionado mayor. Otras fuentes, como la ` +
     `AFA, cuentan algunos partidos de otra manera. Un partido definido por penales es un empate. La Unión Soviética y la Alemania Federal van con su ` +
-    `nombre de entonces. El gráfico muestra los diez rivales que más enfrentó, y la tabla, los ${n0(dpt.fut_rivales)}.`,
+    `nombre de entonces. Al elegir un torneo se cuentan solo sus partidos, y al tocar un rival se ven los últimos.`,
 });
 const OLIM_COLORES = () => [{k: "oro", lab: L.oro, c: css("--sol"), texto: css("--ink")}, {k: "plata", lab: L.plata, c: css("--plata"), texto: css("--ink")},
   {k: "bronce", lab: L.bronce, c: css("--bronce"), texto: css("--ink")}];
@@ -189,9 +196,7 @@ const olimVerano = () => T.olimpicos_ediciones.filter(r => r.temporada === "vera
 // bueno indiscutido para todos los que leen)
 const FUT_COLORES = () => [{k: "ganados", lab: L.ganados, c: NAR}, {k: "empatados", lab: L.empatados, c: css("--celeste"), texto: css("--ink")},
   {k: "perdidos", lab: L.perdidos, c: css("--plata"), texto: css("--ink")}];
-const MEDALLA_COLOR = () => ({oro: css("--sol"), plata: css("--plata"), bronce: css("--bronce")});
-// los deportistas del gráfico: los que tienen al menos tres medallas, y los Mundiales con un goleador de al menos cuatro goles
-const MEDALLISTAS_MIN = 3, GOLES_MIN = 4, RIVALES_GRAFICO = 10, TITULOS_MIN = 3;
+const TITULOS_MIN = 3;
 const TEMP_TRAMOS = () => [{k: "puntos_apertura", lab: L.apertura, c: NAR}, {k: "puntos_clausura", lab: L.clausura, c: css("--celeste"), texto: css("--ink")}];
 // el último torneo por zona: los puntos de partidos ganados y de empates (14 de diciembre de 2026)
 const ZONA_PUNTOS = () => [{k: "de_ganados", lab: L.deGanados, c: NAR}, {k: "de_empates", lab: L.deEmpates, c: css("--celeste"), texto: css("--ink")}];
@@ -214,90 +219,6 @@ const TIT_TRAMOS = () => [{k: "profesional", lab: L.profesional, c: NAR}, {k: "a
 const TIT_LINEAS = () => [{c: NAR, w: 2.6}, {c: FRI, ct: "--sol-texto", w: 2.6}, {c: css("--celeste"), ct: "--azul-hondo", w: 1.8},
   {c: css("--bronce"), ct: "--sol-borde", w: 1.8}, {c: css("--ink"), w: 1.8}, {c: css("--faint"), ct: "--faint-texto", w: 1.8, dash: "5 4"}];
 Object.assign(DIB, {
-  "olim-medallas": a => {
-    leyenda("olim-medallas-ley", OLIM_COLORES());
-    columnasApiladas(G("olim-medallas"), {anim: a, data: olimVerano(), claves: OLIM_COLORES(), cadaTick: 3, vf: n0, af: n0, l: 28, unidad: L.medallas});
-  },
-  "olim-deportes": a => {
-    leyenda("olim-deportes-ley", OLIM_COLORES());
-    const filas = T.olimpicos_deportes.map(r => ({...r, codigo_indec: r.deporte, territorio: r.deporte}));
-    const max = d3.max(filas, r => r.medallas), paso = max > 20 ? 5 : 2;
-    apiladasH(G("olim-deportes"), {anim: a, data: filas, claves: OLIM_COLORES(), sinProv: true, recortar: true,
-      // los nombres largos ("Ciclismo BMX estilo libre") entran enteros desde 420 píxeles de gráfico: la columna de la ficha mide menos de 520
-      izq: () => G("olim-deportes").clientWidth >= 420 ? 192 : 150,
-      max, ticks: d3.range(0, max + 1, paso), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(d.medallas), tipExtra: L.entre, fuerte: () => false});
-  },
-  // una fila por deportista: el nombre y el deporte a la izquierda, y una medalla por cada una que ganó, en orden, con su año debajo
-  // (pedido del autor del 13 de diciembre de 2026). Los conteos son chicos: un círculo por medalla se lee mejor que una barra
-  "olim-medallistas": conTablas("olim-medallistas", ["olimpicos_medallistas"], a => {
-    leyenda("olim-medallistas-ley", OLIM_COLORES());
-    const el = G("olim-medallistas"); if (!el) return;
-    const filas = T.olimpicos_medallistas.filter(r => r.medallas >= MEDALLISTAS_MIN);
-    const sedes = Object.fromEntries(T.olimpicos_ediciones.filter(r => r.temporada === "verano").map(r => [r.anio, r.sede]));
-    const angosto = el.clientWidth < 520, alto = 50, izq = angosto ? 150 : 210, paso = angosto ? 44 : 52, r = angosto ? 12 : 13;
-    const C = lienzo(el, filas.length * alto + 8, {t: 4, r: 4, b: 4, l: 0});
-    const col = MEDALLA_COLOR();
-    const f = C.g.selectAll("g.f").data(filas).join("g").attr("class", "f").attr("transform", (d, i) => `translate(0,${i * alto})`);
-    f.append("text").attr("class", "etq-fuerte").attr("x", 0).attr("y", 18).text(d => d.deportista).each(function() { recortarEtq(this, izq - 12); });
-    f.append("text").attr("class", "etq-suave").attr("x", 0).attr("y", 36).text(d => d.deportes);
-    f.each(function(d) {
-      const anios = d.detalle.split(" · ").map(x => ({anio: +x.slice(0, 4), m: x.slice(5)}));
-      const m = d3.select(this).selectAll("g.m").data(anios).join("g").attr("class", "m").attr("transform", (x, i) => `translate(${izq + r + i * paso},0)`);
-      const c = m.append("circle").attr("cy", r + 2).attr("r", r).attr("fill", x => col[x.m]).attr("stroke", "var(--bg)").attr("stroke-width", 1.5);
-      const t = m.append("text").attr("y", 2 * r + 17).attr("text-anchor", "middle").attr("font-family", "var(--mono)").attr("font-size", 11)
-        .attr("fill", "var(--faint-texto)").text(x => x.anio);
-      if (a) { c.attr("r", 0).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("r", r); aparecer(t, 100); }
-      m.on("pointerenter", (ev, x) => mostrarTip(el, `<b>${d.deportista}</b><br>${L.medallaEn(x.m, sedes[x.anio] || "", x.anio, d.deportes)}`,
-        izq + r + anios.indexOf(x) * paso, filas.indexOf(d) * alto + 4)).on("pointerleave", ocultarSiMouse);
-    });
-  }),
-  // una fila por Mundial: hasta dónde llegó la Selección. Campeón en el amarillo del sol y subcampeón en el gris de la plata, como en los
-  // podios. Los Mundiales que no jugó van con su motivo, sin barra
-  "mund-instancia": conTablas("mund-instancia", ["futbol_mundiales"], a => {
-    const el = G("mund-instancia"); if (!el) return;
-    const data = T.futbol_mundiales, angosto = el.clientWidth < 520, fila = angosto ? 21 : 23, izq = angosto ? 44 : 200;
-    const C = lienzo(el, data.length * fila + 8, {t: 4, r: 8, b: 4, l: izq});
-    const {g, iw} = C, maxN = d3.max(data, d => d.nivel);
-    const x = d3.scaleLinear().domain([0, maxN]).range([0, Math.max(60, iw - 128)]);
-    const y = d3.scaleBand().domain(data.map(d => d.anio)).range([0, data.length * fila]).padding(.24);
-    const color = d => d.instancia === "campeon" ? css("--sol") : d.instancia === "final" ? css("--plata") : css("--celeste");
-    const f = g.selectAll("g.f").data(data).join("g").attr("class", "f").attr("transform", d => `translate(0,${y(d.anio)})`);
-    f.append("text").attr("x", -10).attr("y", y.bandwidth() / 2).attr("dy", ".35em").attr("text-anchor", "end").attr("font-family", "var(--mono)")
-      .attr("font-size", 12).attr("fill", "var(--ink)").attr("font-weight", d => d.instancia === "campeon" ? 650 : 400).text(d => d.anio);
-    if (!angosto) f.append("text").attr("class", "etq-suave").attr("x", -52).attr("y", y.bandwidth() / 2).attr("dy", ".35em").attr("text-anchor", "end")
-      .text(d => d.sede).each(function() { recortarEtq(this, izq - 60); });
-    const jugo = f.filter(d => d.nivel > 0);
-    const b = jugo.append("rect").attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth())).attr("fill", color).attr("width", d => x(d.nivel));
-    const t = f.append("text").attr("y", y.bandwidth() / 2).attr("dy", ".35em").attr("font-family", "var(--mono)").attr("font-size", 11.5)
-      .attr("x", d => d.nivel > 0 ? x(d.nivel) + 6 : 0).attr("fill", d => d.nivel > 0 ? "var(--ink)" : "var(--faint-texto)")
-      .attr("font-weight", d => d.instancia === "campeon" ? 650 : 400).text(d => d.nivel > 0 ? L.instancia(d) : L.noFue[d.instancia]);
-    if (a) { b.attr("width", 0).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("width", d => x(d.nivel)); aparecer(t, 150); }
-    jugo.append("rect").attr("width", iw).attr("height", y.bandwidth()).attr("fill", "transparent")
-      .on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.sede} ${d.anio}</b><br>${L.instancia(d)}<br>${L.resumenEd(d)}${L.goleadorEd(d)}`,
-        izq + x(d.nivel) / 2, y(d.anio) + 4))
-      .on("pointerleave", ocultarSiMouse);
-  }),
-  "mund-partidos": conTablas("mund-partidos", ["futbol_mundiales"], a => {
-    leyenda("mund-partidos-ley", FUT_COLORES());
-    const data = T.futbol_mundiales.filter(d => d.partidos > 0).map(d => ({...d, periodo: L.periodo(d)}));
-    columnasApiladas(G("mund-partidos"), {anim: a, data, claves: FUT_COLORES(), cadaTick: 2, vf: n0, af: n0, l: 28, unidad: L.partidos});
-  }),
-  "mund-goleadores": conTablas("mund-goleadores", ["futbol_mundiales_goleadores"], a => {
-    const claves = [{k: "de_jugada", lab: L.deJugada, c: NAR}, {k: "de_penal", lab: L.dePenal, c: css("--celeste"), texto: css("--ink")}];
-    leyenda("mund-goleadores-ley", claves);
-    const filas = T.futbol_mundiales_goleadores.filter(r => r.goles >= GOLES_MIN).map(r => ({...r, codigo_indec: r.goleador, territorio: r.goleador}));
-    const max = d3.max(filas, r => r.goles);
-    apiladasH(G("mund-goleadores"), {anim: a, data: filas, claves, sinProv: true, recortar: true, izq: angosto => angosto ? 128 : 160,
-      max, ticks: d3.range(0, max + 1, 5), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(d.goles), tipExtra: L.ediciones, fuerte: () => false});
-  }),
-  "sel-rivales": conTablas("sel-rivales", ["futbol_seleccion_rivales"], a => {
-    leyenda("sel-rivales-ley", FUT_COLORES());
-    const filas = T.futbol_seleccion_rivales.slice(0, RIVALES_GRAFICO).map(r => ({...r, codigo_indec: r.rival, territorio: r.rival}));
-    const max = d3.max(filas, r => r.partidos);
-    apiladasH(G("sel-rivales"), {anim: a, data: filas, claves: FUT_COLORES(), sinProv: true, izq: angosto => angosto ? 114 : 140,
-      marca: marcaPais("rival"),
-      max, ticks: d3.range(0, max + 1, 50), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(d.partidos), tipExtra: L.rival, fuerte: () => false});
-  }),
   // los títulos de cada club, con sus tramos: el profesionalismo, la era amateur y las ligas disidentes
   "tit-clubes": conTablas("tit-clubes", ["futbol_titulos_clubes"], a => {
     leyenda("tit-clubes-ley", TIT_TRAMOS());
@@ -413,11 +334,6 @@ Object.assign(DIB, {
       izq: angosto => angosto ? 158 : 190, marca: marcaClub("club"), max, ticks: d3.range(0, max + 1, paso), ejeF: n0, valF: n0, tipF: n0,
       alFinal: d => n0(d.goles), tipExtra: L.goleadorTip, fuerte: () => false});
   }),
-  "olim-atletas": a => {
-    const claves = [{k: "hombres", lab: L.varones, c: NAR}, {k: "mujeres", lab: L.mujeres, c: FRI}];
-    leyenda("olim-atletas-ley", claves);
-    columnasApiladas(G("olim-atletas"), {anim: a, data: olimVerano(), claves, cadaTick: 3, vf: n0, af: n0, l: 36, unidad: L.atletas});
-  },
 });
 // ---- El historial entre clubes (14 de diciembre de 2026, quinto PR de Deportes, docs/roadmap/DEPORTES.md) ----
 // Diseño elegido por el autor ese día ("Tablero, variante A"): los dos clubes con sus escudos y un botón para darlos vuelta, la tira de
@@ -664,5 +580,430 @@ Object.assign(DIB, {
     if (!el.querySelector("svg")) esperando(el);
     hcIndice().then(I => hcSeries(el, I, a)).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
   },
+});
+// ---- La Selección y los Juegos Olímpicos (18 de diciembre de 2026) ----
+// Pedido del autor: "mini caras de cada jugador que aparezca en una tabla", "goles y asistencias, separados por filtros", "usá el criterio de
+// rutas comerciales, en la parte de países poné la bandera, unificá criterios", y lo mismo en los Juegos, con "emoticones de calidad". Las
+// fichas son dos piezas con los estilos de Rutas comerciales (.rt-*): una lista (personas, rivales, deportes) y una línea de tiempo (Mundiales,
+// Juegos). En las dos se toca algo y se abre su detalle: con lugar, en un panel que está siempre (al costado de la lista o debajo de la línea
+// de tiempo) y, si el gráfico mide menos de DEP_ANCHO, debajo de lo que se tocó. Todo son botones: anda con el mouse, el dedo y el teclado
+const DEP_ANCHO = 760, DEP_FILAS = 10;
+const DEP = {};  // lo elegido en cada tablero: {clave, abiertas, todos}
+const SIGNO = '<svg class="dep-signo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const plural = (n, uno, varios) => `${n0(n)} ${n === 1 ? uno : varios}`;
+Object.entries({"olim-medalla": "todas", "olim-deporte": "todos", "olim-mt-orden": "medallas", "olim-mt-deporte": "todos", "mund-que": "goles",
+  "mund-edicion": "todos", "sel-torneo": "todos"}).forEach(([k, v]) => { MED[k] = MED[k] || v; });
+// las opciones de una lista desplegable, que salen de los datos: se suman una sola vez
+const opciones = (id, pares) => {
+  const s = document.getElementById(id);
+  if (s && s.options.length === 1) pares.forEach(([v, t]) => s.add(new Option(t, v)));
+  return s;
+};
+// cuántas filas se ven al empezar: diez, y las que empatan con la décima si no pasan de catorce
+const depVisibles = (filas, valor) => {
+  if (filas.length <= DEP_FILAS) return filas.length;
+  const corte = valor(filas[DEP_FILAS - 1]), con = filas.filter(d => valor(d) >= corte).length;
+  return con <= DEP_FILAS + 4 ? con : DEP_FILAS;
+};
+// el detalle entra con un fundido y 4 píxeles hacia arriba. Con las flechas del teclado cambia de una vez
+const DEP_OUT = "cubic-bezier(.23,1,.32,1)";
+const depEntra = p => p.animate(REDUCIR ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: "translateY(4px)"}, {opacity: 1, transform: "none"}],
+  {duration: 200, easing: DEP_OUT});
+// abrir y cerrar el detalle debajo de una fila: crece o se achica hasta su alto
+function depAcordeon(li, b, html, quieto) {
+  const buscar = () => li.querySelector(".dep-acordeon:not(.dep-cierra)"), abierto = buscar();
+  b.setAttribute("aria-expanded", String(!abierto));
+  if (abierto) {
+    abierto.classList.add("dep-cierra");
+    abierto.inert = true;
+    const a = abierto.animate([{height: `${abierto.offsetHeight}px`, opacity: 1}, {height: "0px", opacity: 0}], {duration: REDUCIR ? 0 : 200, easing: DEP_OUT});
+    a.finished.finally(() => abierto.remove());
+    return;
+  }
+  li.insertAdjacentHTML("beforeend", `<div class="dep-acordeon"><div class="dep-detalle">${html}</div></div>`);
+  const caja = buscar();
+  if (quieto) return;
+  if (!REDUCIR) caja.animate([{height: "0px"}, {height: `${caja.offsetHeight}px`}], {duration: 250, easing: DEP_OUT});
+  depEntra(caja.firstElementChild);
+}
+const depEstado = g => (DEP[g] ||= {clave: null, abiertas: new Set(), todos: false});
+// la fila con el foco, antes de redibujar por otro ancho: depEnlazar se lo devuelve a la misma
+const depFoco = el => el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+// Lo que comparten la lista y la línea de tiempo. o: {g, items, clave(d), nombre(d), etiqueta(d), panel(d), imagen, tiempo}
+function depEnlazar(el, o, ancho, foco) {
+  const est = depEstado(o.g), bs = [...el.querySelectorAll("[data-i]")], det = document.getElementById(`dep-${o.g}`);
+  const elegir = (i, quieto) => {
+    const d = o.items[i];
+    est.clave = o.clave(d);
+    bs.forEach((b, j) => { b.setAttribute("aria-pressed", String(i === j)); if (o.tiempo) b.tabIndex = i === j ? 0 : -1; });
+    det.innerHTML = o.panel(d); det.scrollTop = 0;
+    if (!quieto) { depEntra(det); avisar(o.etiqueta(d)); }  // con las flechas, el foco ya lee la edición
+  };
+  bs.forEach((b, i) => {
+    b.addEventListener("click", () => {
+      if (ancho) { if (b.getAttribute("aria-pressed") !== "true") elegir(i); return; }
+      const k = o.clave(o.items[i]);
+      depAcordeon(b.parentElement, b, o.panel(o.items[i]));
+      if (est.abiertas.has(k)) est.abiertas.delete(k); else est.abiertas.add(k);
+    });
+    // en la línea de tiempo, Tab entra una sola vez y las flechas pasan de una edición a otra
+    if (ancho && o.tiempo) b.addEventListener("keydown", ev => {
+      const j = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: bs.length - 1}[ev.key];
+      if (j == null || !bs[j]) return;
+      ev.preventDefault(); elegir(j, true); bs[j].focus();
+    });
+  });
+  if (!ancho) bs.forEach((b, i) => { if (est.abiertas.has(o.clave(o.items[i]))) depAcordeon(b.parentElement, b, o.panel(o.items[i]), true); });
+  if (foco != null) bs.find(b => b.dataset.k === foco)?.focus({preventScroll: true});
+  const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen");
+  el.paraImagen = o.imagen;
+  if (bi) bi.hidden = !fuenteImagen(f);
+}
+// los atributos del botón: elegido (con el panel a la vista) o abierto (el detalle debajo)
+const depAtrib = (o, ancho, i, elegido) => `type="button" data-i="${i}" data-k="${esc(String(o.clave(o.items[i])))}" aria-label="${esc(o.etiqueta(o.items[i]))}" ` +
+  (ancho ? `aria-pressed="${elegido}" aria-controls="dep-${o.g}"` : 'aria-expanded="false"');
+// una lista: o suma {fila(d), valor(d), todos (el texto del botón), vacio, kpis, claves (la leyenda), clase}
+function depLista(el, o, anim) {
+  const est = depEstado(o.g), ancho = el.clientWidth >= DEP_ANCHO, todas = o.items, foco = depFoco(el);
+  el.removeAttribute("aria-busy");
+  el.classList.toggle("dep-entra", !!anim);
+  if (!todas.length) { el.innerHTML = (o.kpis || "") + `<p class="rt-nada">${o.vacio}</p>`; el.paraImagen = null; return; }
+  const ven = est.todos ? todas.length : depVisibles(todas, o.valor);
+  o = {...o, items: todas.slice(0, ven)};
+  if (!o.items.some(d => o.clave(d) === est.clave)) est.clave = null;
+  const i0 = est.clave == null ? 0 : o.items.findIndex(d => o.clave(d) === est.clave);
+  const ley = o.claves ? `<div class="pol-ley" aria-hidden="true">${o.claves.map(k => `<span><i style="background:${k.c}"></i>${k.lab}</span>`).join("")}</div>` : "";
+  el.innerHTML = (o.kpis || "") + ley + `<div${ancho ? ' class="dep-con-panel"' : ""}><div class="dep-lado"><ol class="dep-lista ${o.clase || ""}">` +
+    o.items.map((d, i) => `<li style="--i:${Math.min(i, 9)}"><button ${depAtrib(o, ancho, i, i === i0)}>${o.fila(d)}${ancho ? "" : SIGNO}</button></li>`).join("") + "</ol>" +
+    (todas.length > ven || (est.todos && depVisibles(todas, o.valor) < todas.length)
+      ? `<button type="button" class="boton chico dep-mas" aria-expanded="${est.todos}">${est.todos ? "Ver menos" : o.todos}</button>` : "") + "</div>" +
+    (ancho ? `<section class="rt-card dep-detalle" id="dep-${o.g}" tabindex="0" aria-label="Detalle de lo elegido en la lista">${o.panel(o.items[i0])}</section>` : "") + "</div>";
+  el.querySelector(".dep-mas")?.addEventListener("click", () => {
+    est.todos = !est.todos;
+    // al abrir, el foco va a la primera fila nueva, que queda donde estaba el botón. Al cerrar, al botón
+    cambiarVista(o.g, () => { DIB[o.g](false); el.querySelector(est.todos ? `[data-i="${ven}"]` : ".dep-mas")?.focus({preventScroll: est.todos}); });
+  });
+  depEnlazar(el, o, ancho, foco);
+}
+// una línea de tiempo: o suma {columna(d, lado), pie(d, lado), fila(d), alto(lado), niveles, grupo, inicial, kpis}. Con lugar, una columna por edición, y
+// si no, una fila, con la más nueva arriba
+function depTiempo(el, o, anim) {
+  const est = depEstado(o.g), w = el.clientWidth, ancho = w >= DEP_ANCHO, foco = depFoco(el);
+  o = {...o, tiempo: true, items: ancho ? o.items : [...o.items].reverse()};
+  el.removeAttribute("aria-busy");
+  el.classList.toggle("dep-entra", !!anim);
+  const i0 = Math.max(0, o.items.findIndex(d => o.clave(d) === (est.clave ?? o.inicial)));
+  if (ancho) {
+    const n = o.items.length, lado = Math.min(30, Math.floor((w - (o.niveles ? 92 : 0)) / n) - 8);
+    el.innerHTML = (o.kpis || "") + `<div class="dep-tiempo${o.niveles ? " dep-con-niveles" : ""}" style="--n:${n};--alto:${o.alto(lado)}px">${o.niveles || ""}` +
+      `<div class="dep-eds" role="group" aria-label="${esc(o.grupo)}">` + o.items.map((d, i) => `<button class="dep-ed" style="--i:${i}" tabindex="${i === i0 ? 0 : -1}" ` +
+        `${depAtrib(o, true, i, i === i0)}><span class="dep-pila">${o.columna(d, lado)}</span><span class="dep-pie">${o.pie(d, Math.min(20, lado))}</span></button>`).join("") + "</div></div>" +
+      `<section class="rt-card dep-detalle dep-abajo" id="dep-${o.g}" aria-label="Detalle de la edición elegida">${o.panel(o.items[i0])}</section>`;
+  } else {
+    el.innerHTML = (o.kpis || "") + '<ol class="dep-lista dep-filas">' + o.items.map((d, i) =>
+      `<li style="--i:${Math.min(i, 9)}"><button ${depAtrib(o, false, i)}>${o.fila(d)}${SIGNO}</button></li>`).join("") + "</ol>";
+  }
+  depEnlazar(el, o, ancho, foco);
+}
+const depKpis = ks => `<div class="rt-kpis dep-kpis">${ks.map(k => hcKpi(...k)).join("")}</div>`;
+const depCab = (marca, tit, sub) => `<div class="dep-cab">${marca}<div><h3>${tit}</h3><p>${sub}</p></div></div>`;
+const depDatos = ds => `<dl class="rt-f-datos">${ds.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+const barra = (d, claves, max) => `<span class="rt-b-barra dep-tramos">${claves.filter(k => d[k.k]).map(k => `<i style="width:${(100 * d[k.k] / max).toFixed(2)}%;background:${k.c}"></i>`).join("")}</span>`;
+// "18 dic", o "18 dic 2022" donde el año no se sabe por el lugar
+const fechaCorta = (f, conAnio) => `${+String(f).slice(8)} ${MES_C[+String(f).slice(5, 7) - 1]}${conAnio ? ` ${String(f).slice(0, 4)}` : ""}`;
+
+// -- los Mundiales --
+const mundPartidos = anio => T.futbol_seleccion_partidos.filter(r => r.torneo === "Copa del Mundo" && r.anio === anio);
+const golesDe = p => T.futbol_mundiales_goles.filter(g => g.fecha === p.fecha && g.rival === p.rival);
+// los goles de un partido, un renglón por jugador: "Lionel Messi 23' (penal), 108'"
+const golesPartido = p => d3.groups(golesDe(p), g => g.goleador || g.en_contra_de).map(([n, gs]) => {
+  const min = gs.map(g => `${g.minuto}'${g.penal === "sí" ? " (penal)" : ""}`).join(", ");
+  return gs[0].goleador ? `<li>${cara(n, 22)}<span>${esc(n)} <b>${min}</b></span></li>` : `<li>${pais(p.rival, 22)}<span>${esc(n)}, en contra <b>${min}</b></span></li>`;
+}).join("");
+const resultadoDe = p => `${mayus(p.resultado)}${p.penales ? `, y ${p.penales} por penales` : ""}`;
+const partidoCarta = p => `<li class="dep-partido"><p class="dep-p-cab"><time datetime="${p.fecha}">${fechaCorta(p.fecha)}</time>` +
+  `<span>${resultadoDe(p)}</span></p><p class="dep-p-res">${pais("Argentina", 24)}<b>${p.goles_argentina} - ${p.goles_rival}</b>${pais(p.rival, 24)}<span>${esc(p.rival)}</span></p>` +
+  `${p.goles_argentina ? `<ul class="dep-p-goles">${golesPartido(p)}</ul>` : ""}</li>`;
+function mundPanel(d) {
+  const marca = `<span class="dep-cab-marca">${d.instancia === "campeon" ? emoji("copa", 48) : sedes(d.sede, 40)}</span>`, tit = `${esc(d.sede)} ${d.anio}`;
+  if (!d.partidos) return depCab(marca, tit, L.noFue[d.instancia]);
+  const quienes = d.goleador ? `. ${d.goleador.includes(" · ") ? "Goleadores" : "Goleador"}: ${esc(lista(d.goleador.split(" · ")))}, ${plural(d.goles_goleador, "gol", "goles")}` : "";
+  return depCab(marca, tit, `<strong>${d.instancia_texto}</strong>${quienes}${d.nota ? `. ${esc(d.nota)}` : ""}`) +
+    depDatos([["Partidos", n0(d.partidos)], ["Ganados", n0(d.ganados)], ["Empatados", n0(d.empatados)], ["Perdidos", n0(d.perdidos)],
+      ["Goles a favor", n0(d.goles_favor)], ["Goles en contra", n0(d.goles_contra)]]) +
+    `<ol class="dep-cartas">${mundPartidos(d.anio).map(partidoCarta).join("")}</ol>`;
+}
+const mundColor = d => d.instancia === "campeon" ? "--sol" : d.instancia === "final" ? "--plata" : "--celeste";
+const mundMarca = (d, lado) => d.instancia === "campeon" ? emoji("copa", lado) : d.instancia === "final" ? emoji("plata", lado) : "";
+// los niveles del eje, con el nombre de cada instancia
+const NIVELES = [[1, "Primera fase"], [2, "Octavos"], [3, "Segunda fase"], [4, "Cuartos"], [6, "Final"], [7, "Campeón"]];
+// goles o asistencias, del Mundial elegido o de todos
+const conAsis = () => MED["mund-que"] === "asistencias";
+const enEdicion = r => MED["mund-edicion"] === "todos" || String(r.anio) === MED["mund-edicion"];
+function mundFilas() {
+  const a = conAsis(), k = a ? "asistente" : "goleador";
+  const rs = (a ? T.futbol_mundiales_asistencias : T.futbol_mundiales_goles).filter(r => r[k] && enEdicion(r));
+  return d3.groups(rs, r => r[k]).map(([nombre, xs]) => ({nombre, n: xs.length, jugada: xs.filter(x => x.penal !== "sí").length, penal: xs.filter(x => x.penal === "sí").length,
+    anios: [...new Set(xs.map(x => x.anio))]})).sort((p, q) => q.n - p.n || p.anios[0] - q.anios[0] || d3.ascending(p.nombre, q.nombre));
+}
+const asistenteDe = g => T.futbol_mundiales_asistencias.find(x => x.fecha === g.fecha && x.rival === g.rival && x.goleador === g.goleador && x.minuto === g.minuto)?.asistente;
+function jugadorPanel(d) {
+  const a = conAsis(), goles = T.futbol_mundiales_goles.filter(r => r.goleador === d.nombre && enEdicion(r));
+  const asis = T.futbol_mundiales_asistencias.filter(r => r.asistente === d.nombre && enEdicion(r));
+  const ult = d3.max([...goles, ...asis], r => r.anio), sede = Object.fromEntries(dpt.fut_jug_lista);
+  return depCab(cara(d.nombre, 72), esc(d.nombre), `${a ? "Asistencias" : "Goles"} en ${d.anios.length > 1 ? "los Mundiales" : "el Mundial"} de ${lista(d.anios.map(String))}`) +
+    depDatos([["Goles", n0(goles.length)], ["De penal", n0(goles.filter(g => g.penal === "sí").length)],
+      ["Asistencias", ult < dpt.fut_asi_ini ? `Sin registro antes de ${dpt.fut_asi_ini}` : n0(asis.length)]]) +
+    d3.groups(a ? asis : goles, r => r.anio).reverse().map(([anio, rs]) => `<h4>${sedes(sede[anio], 18)}<span>${esc(sede[anio])} ${anio}</span><b>${n0(rs.length)}</b></h4><ul class="dep-goles">` +
+      rs.map(r => {
+        const de = a ? r.goleador : asistenteDe(r);
+        return `<li>${pais(r.rival, 24)}<span>${esc(r.rival)}${a ? `<small>${cara(de, 18)}Gol de ${esc(de)}</small>` : r.penal === "sí" ? "<small>De penal</small>" :
+          de ? `<small>${cara(de, 18)}Asistencia de ${esc(de)}</small>` : ""}</span><b>${r.minuto}'</b></li>`;
+      }).join("") + "</ul>").join("");
+}
+function mundKpis() {
+  const ed = MED["mund-edicion"], goles = T.futbol_mundiales_goles.filter(enEdicion), as = T.futbol_mundiales_asistencias.filter(enEdicion), filas = mundFilas();
+  if (conAsis()) return depKpis([["Asistencias", n0(as.filter(r => r.asistente).length), ed === "todos" ? `De ${dpt.fut_asi_ini} a ${dpt.fut_mund_ult}` : `En ${ed}`],
+    ["Jugadores", n0(filas.length), "Dieron al menos una"], ["Goles sin asistencia", n0(as.filter(r => r.sin_asistente === "sin asistencia registrada").length), "De jugada, sin una registrada"],
+    ["De penal o en contra", n0(as.filter(r => ["penal", "en contra"].includes(r.sin_asistente)).length), "No llevan asistencia"]]);
+  return depKpis([["Goles de la Argentina", n0(goles.length), ed === "todos" ? `De ${dpt.fut_mund_ini} a ${dpt.fut_mund_ult}` : `En ${ed}`],
+    ["Jugadores", n0(filas.length), "Hicieron al menos uno"], ["De penal", n0(goles.filter(g => g.penal === "sí").length), "Sin las definiciones"],
+    ["En contra", n0(goles.filter(g => g.en_contra === "sí").length), "De un jugador rival"]]);
+}
+// la cifra destacada dice lo que se mira: los goles o las asistencias
+function mundClave() {
+  const c = document.querySelector("#f-mundiales-goleadores .clave"), a = conAsis(), k = CLAVE["f-mundiales-goleadores"];
+  if (!c) return;
+  c.querySelector(".num").textContent = a ? n0(dpt.fut_asi_1_n) : k[0];
+  c.querySelector(".txt").textContent = a ? `asistencias de ${dpt.fut_asi_1}, el que más dio desde ${dpt.fut_asi_ini}` : k[2] || k[1];
+}
+// -- los rivales --
+const TORNEO = {mundial: t => t === "Copa del Mundo", eliminatorias: t => t === "Eliminatorias del Mundial", america: t => t === "Copa América",
+  amistoso: t => t === "Amistoso", otros: t => !["Copa del Mundo", "Eliminatorias del Mundial", "Copa América", "Amistoso"].includes(t)};
+const selPartidos = () => MED["sel-torneo"] === "todos" ? T.futbol_seleccion_partidos : T.futbol_seleccion_partidos.filter(r => TORNEO[MED["sel-torneo"]](r.torneo));
+// con todos los partidos, la tabla que arma 02. Con un torneo, la misma cuenta sobre sus partidos
+function rivalFilas() {
+  if (MED["sel-torneo"] === "todos") return T.futbol_seleccion_rivales;
+  const c = (xs, r) => xs.filter(x => x.resultado === r).length;
+  return d3.groups(selPartidos(), r => r.rival).map(([rival, xs]) => ({rival, partidos: xs.length, ganados: c(xs, "ganó"), empatados: c(xs, "empató"), perdidos: c(xs, "perdió"),
+    goles_favor: d3.sum(xs, x => x.goles_argentina), goles_contra: d3.sum(xs, x => x.goles_rival), primero: xs[0].anio, ultimo: xs[xs.length - 1].anio}))
+    .sort((p, q) => q.partidos - p.partidos || d3.ascending(p.rival, q.rival));
+}
+function rivalPanel(d) {
+  const xs = selPartidos().filter(r => r.rival === d.rival), dif = d.goles_favor - d.goles_contra;
+  return depCab(pais(d.rival, 44), esc(d.rival), `${plural(d.partidos, "partido", "partidos")}, ${hcEntre(d.primero, d.ultimo)}`) +
+    depDatos([["Ganados", n0(d.ganados)], ["Empatados", n0(d.empatados)], ["Perdidos", n0(d.perdidos)], ["Goles a favor", n0(d.goles_favor)], ["Goles en contra", n0(d.goles_contra)],
+      ["Diferencia de gol", (dif > 0 ? "+" : dif < 0 ? "−" : "") + n0(Math.abs(dif))]]) +
+    `<h4><span>${xs.length > 5 ? "Los últimos cinco partidos" : xs.length > 1 ? "Los partidos" : "El partido"}</span></h4><ul class="dep-goles dep-ult">` + xs.slice(-5).reverse().map(p =>
+      `<li><b>${p.goles_argentina} - ${p.goles_rival}</b><span>${resultadoDe(p)}<small>${esc(p.torneo)}</small></span><time datetime="${p.fecha}">${fechaCorta(p.fecha, true)}</time></li>`).join("") + "</ul>";
+}
+// -- los Juegos Olímpicos --
+const MEDALLAS = ["oro", "plata", "bronce"];
+const nombreOlim = n => dpt.olim_apodos[n] || n;
+const jugaron = r => (r.integrantes ? r.integrantes.split(" · ") : [r.ganador]).filter(n => !n.endsWith("(no jugó)")).map(nombreOlim);
+const CATEGORIA = {"Hombres": "varones", "Mujeres": "mujeres", "Mixto": "mixto"};
+const pruebaDe = r => mayus([r.prueba !== r.deporte ? r.prueba : "", CATEGORIA[r.categoria]].filter(Boolean).join(", ") || r.deporte);
+// quiénes la ganaron: hasta seis, uno por uno. Los planteles, en un desplegable con tres de las caras a la vista
+function gente(r) {
+  const ns = jugaron(r);
+  const todos = `<ul class="dep-gente">${ns.map(n => `<li>${cara(n, 30, ns.length > 6)}<span>${esc(n)}</span></li>`).join("")}</ul>`;
+  if (ns.length <= 6) return todos;
+  const con = ns.filter(caraDe).slice(0, 3);
+  return `<details class="dep-plantel"><summary><span class="dep-caras">${con.map(n => cara(n, 30)).join("")}</span><span>Plantel de ${n0(ns.length)}</span>${SIGNO}</summary>${todos}</details>`;
+}
+// la tarjeta de una medalla: con el deporte (en una edición) o con la sede y el año (en un deportista, que no repite su nombre, o en un deporte)
+const medallaCarta = (r, que = "deporte") => `<li class="dep-medalla">${emoji(r.medalla, 36)}<div><p class="dep-m-dep"><span class="solo-lector">Medalla de ${r.medalla}. </span>${que === "deporte" ? emojiDep(r.deporte, 20) : sedes(r.sede, 18)}` +
+  `<b>${que === "deporte" ? esc(r.deporte) : `${esc(r.sede)} ${r.anio}`}</b></p><p class="dep-m-pru">${esc(pruebaDe(r))}</p>${que === "persona" ? "" : gente(r)}</div></li>`;
+const olimFiltro = r => (MED["olim-medalla"] === "todas" || r.medalla === MED["olim-medalla"]) && (MED["olim-deporte"] === "todos" || r.deporte === MED["olim-deporte"]);
+const olimDe = d => T.olimpicos_medallas.filter(r => r.anio === d.anio && r.temporada === "verano" && olimFiltro(r));
+// de abajo hacia arriba: primero los bronces, y arriba los oros
+const apiladas = d => olimDe(d).sort((p, q) => MEDALLAS.indexOf(q.medalla) - MEDALLAS.indexOf(p.medalla));
+const cuentaMedallas = ms => lista(MEDALLAS.map(m => [m, ms.filter(r => r.medalla === m).length]).filter(x => x[1]).map(([m, n]) => `${n0(n)} de ${m}`));
+function olimPanel(d) {
+  const ms = olimDe(d), filtrado = MED["olim-medalla"] !== "todas" || MED["olim-deporte"] !== "todos";
+  return depCab(`<span class="dep-cab-marca">${sedes(d.sede, 40)}</span>`, `${esc(d.sede)} ${d.anio}`, ms.length ? `${plural(ms.length, "medalla", "medallas")}: ${cuentaMedallas(ms)}` :
+    filtrado ? "Sin medallas para lo elegido" : "Sin medallas") +
+    depDatos([["Atletas", n0(d.atletas)], ["Varones", n0(d.hombres)], ["Mujeres", n0(d.mujeres)]]) +
+    (ms.length ? `<ol class="dep-cartas">${ms.map(r => medallaCarta(r)).join("")}</ol>` : "");
+}
+// las medallas de un deportista, con su prueba: las de olimpicos_medallas en las que jugó
+const medallasDe = n => T.olimpicos_medallas.filter(r => jugaron(r).includes(n));
+const enDeporte = d => MED["olim-mt-deporte"] === "todos" || d.deportes.split(" · ").includes(MED["olim-mt-deporte"]);
+const mtFilas = () => {
+  const f = T.olimpicos_medallistas.filter(enDeporte);
+  return MED["olim-mt-orden"] === "oro" ? [...f].sort((p, q) => q.oro - p.oro || q.plata - p.plata || q.bronce - p.bronce) : f;
+};
+const mtMedallas = d => d.detalle.split(" · ").map(x => ({anio: +x.slice(0, 4), m: x.slice(5)}));
+const mtPanel = d => depCab(cara(d.deportista, 72), esc(d.deportista), `${emojiDep(d.deportes.split(" · ")[0], 18)} ${esc(lista(d.deportes.split(" · ")))}`) +
+  depDatos(MEDALLAS.map(m => [mayus(m), n0(d[m])])) +
+  `<ol class="dep-cartas dep-una">${medallasDe(d.deportista).map(r => medallaCarta(r, "persona")).join("")}</ol>`;
+const deportePanel = d => depCab(emojiDep(d.deporte, 48), esc(d.deporte), `${plural(d.medallas, "medalla", "medallas")}, ${hcEntre(d.primera, d.ultima)}: ${cuentaMedallas(T.olimpicos_medallas.filter(r => r.deporte === d.deporte))}`) +
+  `<ol class="dep-cartas dep-una">${T.olimpicos_medallas.filter(r => r.deporte === d.deporte).reverse().map(r => medallaCarta(r, "edicion")).join("")}</ol>`;
+
+// -- "Descargar imagen": lo que se ve, dibujado aparte (el tablero son botones, fotos y texto, y la imagen se hace con un SVG) --
+const imagenBarras = (filas, nombre, claves, total, marca, izq = 200) => caja => {
+  const max = d3.max(filas, total);
+  apiladasH(caja, {anim: false, data: filas.map(d => ({...d, codigo_indec: nombre(d), territorio: nombre(d)})), claves, sinProv: true, recortar: true, sinValores: true, izq: () => izq,
+    marca: (g, d, lado) => marca(g, nombre(d), lado), max, ticks: d3.ticks(0, max, 5).filter(Number.isInteger), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(total(d)), fuerte: () => false});
+};
+// las ediciones en columnas: pintar(g, d, ancho de la columna, alto) dibuja desde la base, y debajo van la bandera de la sede y el año
+const imagenTiempo = (items, alto, izq, pintar, eje) => caja => {
+  const C = lienzo(caja, alto + 60, {t: 10, r: 4, b: 50, l: izq}), x = d3.scaleBand().domain(items.map(d => d.anio)).range([0, C.iw]).padding(.14), b = x.bandwidth();
+  if (eje) eje(C.g, C.iw, alto);
+  const c = C.g.selectAll("g.c").data(items).join("g").attr("transform", d => `translate(${x(d.anio)},0)`);
+  c.each(function(d) { pintar(d3.select(this), d, b, alto); sedeSvg(d3.select(this).append("g").attr("transform", `translate(${(b - 16) / 2},${alto + 6})`), d.sede, 16); });
+  c.filter((d, i) => i % 2 === (items.length - 1) % 2).append("text").attr("x", b / 2).attr("y", alto + 40).attr("text-anchor", "middle").attr("font-family", "var(--mono)").attr("font-size", 10.5)
+    .attr("fill", "var(--muted)").text(d => d.anio);
+};
+const imagenMedallistas = filas => caja => {
+  const C = lienzo(caja, filas.length * 50 + 8, {t: 4, r: 4, b: 4, l: 0});
+  const f = C.g.selectAll("g.f").data(filas).join("g").attr("transform", (d, i) => `translate(0,${i * 50})`);
+  f.each(function(d) {
+    const g = d3.select(this);
+    caraSvg(g.append("g").attr("transform", "translate(0,4)"), d.deportista, 36);
+    g.append("text").attr("class", "etq-fuerte").attr("x", 48).attr("y", 19).text(d.deportista);
+    g.append("text").attr("class", "etq-suave").attr("x", 48).attr("y", 36).text(d.deportes);
+    mtMedallas(d).forEach((m, i) => {
+      emojiSvg(g.append("g").attr("transform", `translate(${290 + i * 56},0)`), m.m, 28);
+      g.append("text").attr("x", 304 + i * 56).attr("y", 41).attr("text-anchor", "middle").attr("font-family", "var(--mono)").attr("font-size", 11).attr("fill", "var(--faint-texto)").text(m.anio);
+    });
+  });
+};
+// -- los dibujos --
+Object.assign(DIB, {
+  "mund-instancia": conTablas("mund-instancia", ["futbol_mundiales", "futbol_seleccion_partidos", "futbol_mundiales_goles"], a => {
+    const el = G("mund-instancia"); if (!el) return;
+    const items = T.futbol_mundiales, perdidas = dpt.fut_finales_perdidas.length, ganadas = dpt.fut_titulos.length;
+    const cual = d => d.nivel ? L.instancia(d) : L.noFue[d.instancia], alto = 224;
+    depTiempo(el, {g: "mund-instancia", items, clave: d => d.anio, grupo: "Los Mundiales, del primero al último", alto: () => alto, inicial: dpt.fut_mund_ult,
+      etiqueta: d => `${L.periodo(d)}: ${cual(d).toLowerCase()}`, panel: mundPanel,
+      kpis: depKpis([["Mundiales jugados", n0(dpt.fut_jugados), `De los ${n0(dpt.fut_mundiales)} que hubo`],
+        ["Finales jugadas", n0(ganadas + perdidas), `Ganó ${n0(ganadas)} ${yE(`perdió ${n0(perdidas)}`)}`],
+        ["Partidos", n0(dpt.fut_pj), `De ${dpt.fut_mund_ini} a ${dpt.fut_mund_ult}`], ["Goles a favor", n0(dpt.fut_gf), `Y ${n0(dpt.fut_gc)} en contra`]]),
+      niveles: `<div class="dep-niveles" aria-hidden="true">${NIVELES.map(([n, t]) => `<span style="--v:${(n / 7).toFixed(4)}">${t}</span>`).join("")}</div>`,
+      columna: (d, lado) => d.nivel ? `<span class="dep-col" style="--v:${(d.nivel / 7).toFixed(4)};--c:var(${mundColor(d)})">${mundMarca(d, lado)}</span>` : "",
+      pie: (d, lado) => `<span class="${d.nivel ? "" : "dep-ausente"}">${sedes(d.sede, lado)}</span><b>${d.anio}</b>`,
+      fila: d => `<b class="dep-f-anio">${d.anio}</b><span class="${d.nivel ? "" : "dep-ausente"}">${sedes(d.sede, 22)}</span><span class="dep-f-sede">${esc(d.sede)}</span>` +
+        `<span class="dep-f-cual${d.nivel ? "" : " dep-f-no"}">${mundMarca(d, 20)}${cual(d)}</span>`,
+      imagen: imagenTiempo(items, alto, 84, (g, d, b) => {
+        if (!d.nivel) return;
+        const h = alto * d.nivel / 7;
+        g.append("rect").attr("y", alto - h).attr("width", b).attr("height", h).attr("rx", 3).attr("fill", css(mundColor(d)));
+        if (d.nivel >= 6) emojiSvg(g.append("g").attr("transform", `translate(${(b - 20) / 2},${alto - h + 4})`), d.instancia === "campeon" ? "copa" : "plata", 20);
+      }, (g, iw) => NIVELES.forEach(([n, t]) => {
+        g.append("line").attr("x2", iw).attr("y1", alto - alto * n / 7).attr("y2", alto - alto * n / 7).attr("stroke", "var(--line)");
+        g.append("text").attr("class", "etq-suave").attr("x", -8).attr("y", alto - alto * n / 7).attr("dy", ".35em").attr("text-anchor", "end").text(t);
+      }))}, a);
+  }),
+  "mund-goleadores": conTablas("mund-goleadores", ["futbol_mundiales_goles", "futbol_mundiales_asistencias"], a => {
+    const el = G("mund-goleadores"); if (!el) return;
+    const s = opciones("mund-edicion", dpt.fut_jug_lista.map(([anio, sede]) => [String(anio), `${sede} ${anio}`])), asis = conAsis();
+    // las asistencias se registran desde 1966: los Mundiales anteriores no se pueden elegir
+    if (s) [...s.options].forEach(o => { o.disabled = asis && o.value !== "todos" && +o.value < dpt.fut_asi_ini; });
+    if (asis && s?.selectedOptions[0]?.disabled) { s.value = "todos"; MED["mund-edicion"] = "todos"; }
+    const filas = mundFilas(), max = d3.max(filas, d => d.n), valor = d => d.n;
+    const claves = asis ? [{k: "n", lab: "Asistencias", c: NAR}] : [{k: "jugada", lab: "De jugada", c: NAR}, {k: "penal", lab: "De penal", c: css("--celeste")}];
+    const que = n => asis ? plural(n, "asistencia", "asistencias") : plural(n, "gol", "goles");
+    mundClave();
+    depLista(el, {g: "mund-goleadores", items: filas, clave: d => d.nombre, valor, panel: jugadorPanel, kpis: mundKpis(), claves: asis ? null : claves,
+      etiqueta: d => `${d.nombre}: ${que(d.n)}${d.penal ? `, ${n0(d.penal)} de penal` : ""}`, todos: `Ver a los ${n0(filas.length)} jugadores`,
+      vacio: asis ? "Ningún gol de la Argentina en ese Mundial tiene una asistencia registrada." : "La Argentina no hizo goles en ese Mundial.",
+      fila: d => `${cara(d.nombre, 40)}<span class="rt-b-n">${esc(d.nombre)}</span><span class="rt-b-x">${n0(d.n)}</span>${barra(d, claves, max)}` +
+        `<span class="rt-b-d">${d.anios.length > 1 ? `En ${n0(d.anios.length)} Mundiales` : `Mundial ${d.anios[0]}`}</span>`,
+      imagen: imagenBarras(filas.slice(0, depVisibles(filas, valor)), d => d.nombre, claves, valor, caraSvg)}, a);
+    refrescarTabla("f-mundiales-goleadores");
+  }),
+  "mund-partidos": conTablas("mund-partidos", ["futbol_mundiales"], a => {
+    leyenda("mund-partidos-ley", FUT_COLORES());
+    const data = T.futbol_mundiales.filter(d => d.partidos > 0).map(d => ({...d, periodo: L.periodo(d)}));
+    columnasApiladas(G("mund-partidos"), {anim: a, data, claves: FUT_COLORES(), cadaTick: 2, vf: n0, af: n0, l: 28, unidad: L.partidos, marca: marcaSede});
+  }),
+  "sel-rivales": conTablas("sel-rivales", ["futbol_seleccion_rivales", "futbol_seleccion_partidos"], a => {
+    const el = G("sel-rivales"); if (!el) return;
+    leyenda("sel-rivales-ley", FUT_COLORES());
+    const filas = rivalFilas(), max = d3.max(filas, d => d.partidos), claves = FUT_COLORES(), valor = d => d.partidos;
+    depLista(el, {g: "sel-rivales", items: filas, clave: d => d.rival, valor, panel: rivalPanel, vacio: "No hay partidos de ese torneo.", todos: `Ver los ${n0(filas.length)} rivales`,
+      etiqueta: d => `${d.rival}: ${plural(d.partidos, "partido", "partidos")}, ${plural(d.ganados, "ganado", "ganados")}, ${plural(d.empatados, "empatado", "empatados")} ${yE(plural(d.perdidos, "perdido", "perdidos"))}`,
+      fila: d => `${pais(d.rival, 32)}<span class="rt-b-n">${esc(d.rival)}</span><span class="rt-b-x">${n0(d.partidos)}</span>${barra(d, claves, max)}<span class="rt-b-d">Ganó ${n0(d.ganados)}</span>`,
+      imagen: imagenBarras(filas.slice(0, depVisibles(filas, valor)), d => d.rival, claves, valor, paisSvg, 170)}, a);
+    refrescarTabla("f-seleccion-rivales");
+  }),
+  // cada medalla, un emoji: los conteos son chicos (hasta siete por edición) y así se ve cuántas y cuáles sin leer un eje
+  "olim-medallas": a => {
+    const el = G("olim-medallas"); if (!el) return;
+    opciones("olim-deporte", T.olimpicos_deportes.map(d => [d.deporte, d.deporte]));
+    const items = olimVerano(), dep = MED["olim-deporte"], ms = T.olimpicos_medallas.filter(r => r.temporada === "verano" && (dep === "todos" || r.deporte === dep));
+    const con = items.filter(d => olimDe(d).length), est = depEstado("olim-medallas");
+    // con un filtro, la edición elegida pasa a ser la última que tiene una medalla de esas
+    if (est.clave != null && !con.some(d => d.anio === est.clave) && (dep !== "todos" || MED["olim-medalla"] !== "todas")) est.clave = null;
+    depTiempo(el, {g: "olim-medallas", items, clave: d => d.anio, grupo: "Los Juegos Olímpicos, del primero al último", alto: lado => dpt.olim_max * (lado + 2) + 4,
+      inicial: con.length ? con[con.length - 1].anio : dpt.olim_ult, panel: olimPanel,
+      etiqueta: d => { const x = olimDe(d); return `${d.periodo}: ${x.length ? cuentaMedallas(x) : "sin medallas"}`; },
+      kpis: depKpis([...MEDALLAS.map(m => [mayus(m), emoji(m, 30) + n0(ms.filter(r => r.medalla === m).length), dep === "todos" ? "En todos los deportes" : `En ${inicialMin(dep)}`, " hc-k-esc"]),
+        dep === "todos" ? ["Deportes con medalla", n0(new Set(ms.map(r => r.deporte)).size), `De ${dpt.olim_ini} a ${dpt.olim_ult}`] :
+          ["Juegos con medalla", n0(new Set(ms.map(r => r.anio)).size), `De los ${n0(items.length)} en los que participó`]]),
+      columna: (d, lado) => apiladas(d).map((r, i) => `<span class="dep-ficha" style="--j:${i}">${emoji(r.medalla, lado)}</span>`).join(""),
+      pie: (d, lado) => `<span class="${olimDe(d).length ? "" : "dep-ausente"}">${sedes(d.sede, lado)}</span><b>${d.anio}</b>`,
+      fila: d => `<b class="dep-f-anio">${d.anio}</b><span class="${olimDe(d).length ? "" : "dep-ausente"}">${sedes(d.sede, 22)}</span><span class="dep-f-sede">${esc(d.sede)}</span>` +
+        `<span class="dep-f-cual dep-f-med">${apiladas(d).reverse().map(r => emoji(r.medalla, 20)).join("") || '<span class="dep-f-no">Sin medallas</span>'}</span>`,
+      imagen: imagenTiempo(items, 24 * dpt.olim_max, 4, (g, d, b, alto) => apiladas(d).forEach((r, i) =>
+        emojiSvg(g.append("g").attr("transform", `translate(${(b - 21) / 2},${alto - 24 * (i + 1) + 2})`), r.medalla, 21)))}, a);
+    refrescarTabla("f-olimpicos-medallas");
+  },
+  "olim-medallistas": conTablas("olim-medallistas", ["olimpicos_medallistas"], a => {
+    const el = G("olim-medallistas"); if (!el) return;
+    opciones("olim-mt-deporte", [...new Set(T.olimpicos_medallistas.flatMap(d => d.deportes.split(" · ")))].sort(d3.ascending).map(d => [d, d]));
+    const filas = mtFilas(), valor = d => MED["olim-mt-orden"] === "oro" ? d.oro * 1e4 + d.plata * 100 + d.bronce : d.medallas;
+    depLista(el, {g: "olim-medallistas", items: filas, clave: d => d.deportista, valor, panel: mtPanel, clase: "dep-mt",
+      vacio: "Nadie ganó dos medallas o más en ese deporte.", todos: `Ver a los ${n0(filas.length)} deportistas`,
+      etiqueta: d => `${d.deportista}, ${inicialMin(d.deportes)}: ${plural(d.medallas, "medalla", "medallas")}, ${lista(mtMedallas(d).map(x => `${x.m} en ${x.anio}`))}`,
+      fila: d => `${cara(d.deportista, 44)}<span class="rt-b-n">${esc(d.deportista)}<small>${emojiDep(d.deportes.split(" · ")[0], 16)}${esc(d.deportes)}</small></span>` +
+        `<span class="dep-mm">${mtMedallas(d).map(x => `<span>${emoji(x.m, 28)}<small>${x.anio}</small></span>`).join("")}</span>`,
+      imagen: imagenMedallistas(filas.slice(0, depVisibles(filas, valor)))}, a);
+    refrescarTabla("f-olimpicos-medallistas");
+  }),
+  "olim-deportes": a => {
+    const el = G("olim-deportes"); if (!el) return;
+    leyenda("olim-deportes-ley", OLIM_COLORES());
+    const filas = T.olimpicos_deportes, max = d3.max(filas, d => d.medallas), claves = OLIM_COLORES(), valor = d => d.medallas;
+    depLista(el, {g: "olim-deportes", items: filas, clave: d => d.deporte, valor, panel: deportePanel, todos: `Ver los ${n0(filas.length)} deportes`,
+      etiqueta: d => `${d.deporte}: ${plural(d.medallas, "medalla", "medallas")}, ${lista(MEDALLAS.filter(m => d[m]).map(m => `${n0(d[m])} de ${m}`))}`,
+      fila: d => `${emojiDep(d.deporte, 34)}<span class="rt-b-n">${esc(d.deporte)}</span><span class="rt-b-x">${n0(d.medallas)}</span>${barra(d, claves, max)}` +
+        `<span class="rt-b-d">${d.primera === d.ultima ? d.primera : `${d.primera} a ${d.ultima}`}</span>`,
+      imagen: imagenBarras(filas.slice(0, depVisibles(filas, valor)), d => d.deporte, claves, valor, (g, n, lado) => emojiSvg(g, IMAGENES.deportes[n], lado), 210)}, a);
+  },
+  "olim-atletas": a => {
+    const claves = [{k: "hombres", lab: L.varones, c: NAR}, {k: "mujeres", lab: L.mujeres, c: FRI}];
+    leyenda("olim-atletas-ley", claves);
+    columnasApiladas(G("olim-atletas"), {anim: a, data: olimVerano(), claves, cadaTick: 3, vf: n0, af: n0, l: 36, unidad: L.atletas, marca: marcaSede});
+  },
+});
+// -- "Ver tabla": lo que se ve en el tablero, y en todas las tablas la cara, la bandera o el emoji antes del nombre --
+Object.assign(TABLA_PROPIA, {
+  "f-mundiales-instancia": () => cargarTabla("futbol_mundiales").then(t => t.map(d => ({año: d.anio, sede: d.sede, instancia: d.nivel ? L.instancia(d) : L.noFue[d.instancia], partidos: d.partidos,
+    ganados: d.ganados, empatados: d.empatados, perdidos: d.perdidos, "goles a favor": d.goles_favor, "goles en contra": d.goles_contra, goleador: d.goleador, "goles del goleador": d.goles_goleador || ""}))),
+  "f-mundiales-goleadores": () => Promise.all(["futbol_mundiales_goles", "futbol_mundiales_asistencias"].map(cargarTabla)).then(() => mundFilas().map(d => conAsis()
+    ? {jugador: d.nombre, asistencias: d.n, mundiales: d.anios.join(" · ")} : {jugador: d.nombre, goles: d.n, "de jugada": d.n - d.penal, "de penal": d.penal, mundiales: d.anios.join(" · ")})),
+  "f-seleccion-rivales": () => Promise.all(["futbol_seleccion_rivales", "futbol_seleccion_partidos"].map(cargarTabla)).then(() => rivalFilas()),
+  // las medallas de lo elegido en cada edición, con sus deportes
+  "f-olimpicos-medallas": () => Promise.all(["olimpicos_ediciones", "olimpicos_medallas"].map(cargarTabla)).then(() => olimVerano().map(d => {
+    const ms = olimDe(d), de = MED["olim-medalla"] === "todas" ? MEDALLAS : [MED["olim-medalla"]];
+    return {año: d.anio, sede: d.sede, ...Object.fromEntries(de.map(m => [m, ms.filter(r => r.medalla === m).length])), ...(de.length > 1 ? {medallas: ms.length} : {}),
+      deportes: [...new Set(ms.map(r => r.deporte))].join(" · "), atletas: d.atletas, varones: d.hombres, mujeres: d.mujeres};
+  })),
+  "f-olimpicos-medallistas": () => cargarTabla("olimpicos_medallistas").then(() => mtFilas()),
+});
+const celda = (marca, t) => `<span class="dep-celda">${marca}${esc(t)}</span>`;
+const celdaPersona = t => String(t).split(" · ").map(n => celda(cara(n, 24, true), n)).join(" ");
+// los integrantes de un equipo: la cara solo de los que tienen (son hasta veinte, y casi todos irían con sus iniciales)
+const celdaEquipo = t => String(t).split(" · ").map(n => caraDe(n) ? celda(cara(n, 24, true), n) : esc(n)).join(" · ");
+const celdaSede = t => celda(sedes(t, 18), t), celdaDep = t => String(t).split(" · ").filter(Boolean).map(d => celda(emojiDep(d, 20), d)).join(" ");
+const celdaMundial = {sede: celdaSede, goleador: celdaPersona};
+Object.assign(CELDA_PROPIA, {
+  "f-mundiales-instancia": celdaMundial, "f-mundiales-partidos": celdaMundial, "f-mundiales-goleadores": {jugador: celdaPersona},
+  "f-seleccion-rivales": {rival: t => celda(pais(t, 20), t)}, "f-olimpicos-medallas": {sede: celdaSede, deportes: celdaDep}, "f-olimpicos-atletas": {sede: celdaSede},
+  "f-olimpicos-medallistas": {deportista: celdaPersona, deportes: celdaDep},
+  "f-olimpicos-deportes": {deporte: celdaDep, sede: celdaSede, medalla: t => celda(emoji(t, 20), t), integrantes: celdaEquipo,
+    ganador: (t, r) => r.equipo === "sí" ? celda(pais("Argentina", 20), t) : celdaPersona(t)},
 });
 };

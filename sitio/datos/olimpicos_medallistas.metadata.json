@@ -1,7 +1,7 @@
 {
  "tabla": "olimpicos_medallistas.csv",
  "titulo": "¿Quiénes ganaron más medallas olímpicas?",
- "descripcion": "Deportistas de la Argentina con tres medallas olímpicas o más, Juegos de verano de 1900 a 2024",
+ "descripcion": "Deportistas de la Argentina con dos medallas olímpicas o más, Juegos de verano de 1900 a 2024",
  "seccion": "Deportes",
  "ficha": "https://datina.com.ar/deportes#f-olimpicos-medallistas",
  "fuente": "Olympedia (OlyMADMen), medallistas argentinos de cada edición.",

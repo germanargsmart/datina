@@ -9797,6 +9797,21 @@ futbol_mundiales_goleadores = (fut_gj.groupby("goleador")
                                     primero=("anio", "min"), ultimo=("anio", "max")).reset_index())
 futbol_mundiales_goleadores["de_jugada"] = futbol_mundiales_goleadores.goles - futbol_mundiales_goleadores.de_penal
 futbol_mundiales_goleadores = futbol_mundiales_goleadores.sort_values(["goles", "primero", "goleador"], ascending=[False, True, True]).reset_index(drop=True)
+# las asistencias de la Argentina en los Mundiales, gol por gol, desde 1966 (18 de diciembre de 2026, pedido del autor: "goles y asistencias,
+# separados por filtros"): las arma scripts/futbol_asistencias.py con los datos de Opta que publica Sporting Life. Va en su propia tabla, y no
+# como una columna de los goles, porque los goles son de uso libre (CC0) y estas no tienen una licencia declarada. Cada gol de esos Mundiales
+# está una vez, con su asistente o con el motivo por el que no tiene
+futbol_mundiales_asistencias = pd.read_csv(RAIZ / "datos" / "manual" / "futbol_mundiales_asistencias.csv", keep_default_na=False)
+_fas = ["fecha", "rival", "goleador", "minuto"]
+fut_asi_ini = int(futbol_mundiales_asistencias.anio.min())
+_fas_g = fut_goles[fut_goles.anio >= fut_asi_ini]
+assert sorted(futbol_mundiales_asistencias[_fas].astype(str).itertuples(index=False, name=None)) == \
+    sorted(_fas_g[_fas].astype(str).itertuples(index=False, name=None)), "Mundiales: las asistencias no son de los mismos goles"
+assert ((futbol_mundiales_asistencias.asistente == "") != (futbol_mundiales_asistencias.sin_asistente == "")).all(), \
+    "Mundiales: un gol sin asistente ni motivo, o con los dos"
+fut_asi = (futbol_mundiales_asistencias[futbol_mundiales_asistencias.asistente != ""].groupby("asistente")
+           .agg(asistencias=("anio", "size"), mundiales=("anio", "nunique"), primero=("anio", "min")).reset_index()
+           .sort_values(["asistencias", "primero", "asistente"], ascending=[False, True, True]).reset_index(drop=True))
 # los rivales de la Selección en todos sus partidos, desde el primero, en 1902
 futbol_seleccion_rivales = (fut_partidos.groupby("rival")
                             .agg(partidos=("resultado", "size"), ganados=("resultado", lambda r: int((r == "ganó").sum())),
@@ -10144,6 +10159,7 @@ tablas = {
     "futbol_mundiales": futbol_mundiales,
     "futbol_mundiales_goleadores": futbol_mundiales_goleadores,
     "futbol_mundiales_goles": fut_goles,
+    "futbol_mundiales_asistencias": futbol_mundiales_asistencias,
     "futbol_seleccion_rivales": futbol_seleccion_rivales,
     "futbol_seleccion_partidos": fut_partidos,
     "futbol_titulos": futbol_titulos,
@@ -10474,6 +10490,8 @@ resumen = {
         "olim_mt_3": int(len(olim_mt_3)), "olim_mt_3_dep": olim_mt_dep3.index[0], "olim_mt_3_dep_n": int(olim_mt_dep3.iloc[0]),
         "olim_mt_2": int(len(olim_medallistas)), "olim_mt_oro_max": int(olim_mt_oro.oro.iloc[0]), "olim_mt_oro_quienes": list(olim_mt_oro.deportista),
         "olim_mt_oro_deportes": list(olim_mt_oro.deportes), "olim_mt_oro_detalle": list(olim_mt_oro.detalle),
+        # los apodos con los que Olympedia nombra a algunas medallistas, para mostrarlas con el nombre con el que se las conoce
+        "olim_apodos": OLIM_NOMBRE,
         # la Selección en los Mundiales
         "fut_mund_ini": int(futbol_mundiales.anio.min()), "fut_mund_ult": int(fut_ult.anio), "fut_mund_ult_sede": fut_ult.sede,
         "fut_mund_ult_instancia": fut_ult.instancia_texto, "fut_mundiales": int(len(futbol_mundiales)), "fut_jugados": int(len(fut_jug)),
@@ -10489,6 +10507,11 @@ resumen = {
         "fut_gol_1_ult": int(fut_gol.ultimo.iloc[0]), "fut_gol_1_ult_n": int(((fut_gj.goleador == fut_gol.goleador.iloc[0]) & (fut_gj.anio == fut_gol.ultimo.iloc[0])).sum()),
         "fut_gol_2": fut_gol.goleador.iloc[1], "fut_gol_2_n": int(fut_gol.goles.iloc[1]),
         "fut_goleadores": int(len(fut_gol)), "fut_goles_en_contra": int((fut_goles.en_contra == "sí").sum()),
+        # las asistencias en los Mundiales, desde 1966 (los goles sin asistencia registrada, de penal o en contra no tienen)
+        "fut_jug_lista": [[int(a), s] for a, s in zip(fut_jug.anio[::-1], fut_jug.sede[::-1])],
+        "fut_asi_ini": fut_asi_ini, "fut_asi_goles": int(len(futbol_mundiales_asistencias)), "fut_asi_n": int(fut_asi.asistencias.sum()),
+        "fut_asi_jug": int(len(fut_asi)), "fut_asi_1": fut_asi.asistente.iloc[0], "fut_asi_1_n": int(fut_asi.asistencias.iloc[0]),
+        "fut_asi_2": fut_asi.asistente.iloc[1], "fut_asi_2_n": int(fut_asi.asistencias.iloc[1]),
         # todos los partidos de la Selección
         "fut_sel_ini": int(fut_partidos.anio.min()), "fut_sel_ult_anio": int(fut_sel_ult.anio), "fut_sel_ult_fecha": fut_sel_ult.fecha,
         "fut_sel_pj": int(len(fut_partidos)), "fut_sel_g": int((fut_partidos.resultado == "ganó").sum()),

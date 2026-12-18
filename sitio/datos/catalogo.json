@@ -23716,6 +23716,88 @@
    "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG"
   },
   {
+   "tabla": "olimpicos_medallistas",
+   "csv": "https://datina.com.ar/datos/olimpicos_medallistas.csv",
+   "metadatos": "https://datina.com.ar/datos/olimpicos_medallistas.metadata.json",
+   "titulo": "¿Quiénes ganaron más medallas olímpicas?",
+   "descripcion": "Deportistas de la Argentina con dos medallas olímpicas o más, Juegos de verano de 1900 a 2024",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-olimpicos-medallistas",
+   "fuente": "Olympedia (OlyMADMen), medallistas argentinos de cada edición.",
+   "organismos": [
+    "Olympedia, base histórica de los Juegos Olímpicos"
+   ],
+   "actualizacion": "Se actualiza después de cada edición de los Juegos Olímpicos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 1900,
+   "anio_hasta": 2024,
+   "filas": 46,
+   "columnas": [
+    {
+     "nombre": "deportista",
+     "tipo": "Texto",
+     "valores": "46 valores distintos"
+    },
+    {
+     "nombre": "medallas",
+     "tipo": "Número",
+     "valores": "2 a 4"
+    },
+    {
+     "nombre": "oro",
+     "tipo": "Número",
+     "valores": "0 a 2"
+    },
+    {
+     "nombre": "plata",
+     "tipo": "Número",
+     "valores": "0 a 2"
+    },
+    {
+     "nombre": "bronce",
+     "tipo": "Número",
+     "valores": "0 a 2"
+    },
+    {
+     "nombre": "deportes",
+     "tipo": "Texto",
+     "valores": "8 valores distintos"
+    },
+    {
+     "nombre": "primera",
+     "tipo": "Número",
+     "valores": "1.952 a 2.020"
+    },
+    {
+     "nombre": "ultima",
+     "tipo": "Número",
+     "valores": "1.956 a 2.024"
+    },
+    {
+     "nombre": "detalle",
+     "tipo": "Texto",
+     "valores": "20 valores distintos"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/olimpicos_medallas.csv",
+     "nombre": "Medallas olímpicas de la Argentina, con su prueba y quién la ganó",
+     "organismo": "Olympedia",
+     "armado": "2026-12-12"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Quiénes ganaron más medallas olímpicas? Con datos de Olympedia (OlyMADMen), medallistas argentinos de cada edición. https://datina.com.ar/deportes#f-olimpicos-medallistas. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG"
+  },
+  {
    "tabla": "olimpicos_medallas",
    "csv": "https://datina.com.ar/datos/olimpicos_medallas.csv",
    "metadatos": "https://datina.com.ar/datos/olimpicos_medallas.metadata.json",
@@ -23877,88 +23959,6 @@
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": false,
    "como_citar": "Datina (año de la consulta). ¿En qué deportes ganó más medallas? Con datos de Olympedia (OlyMADMen), medallistas argentinos de cada edición. https://datina.com.ar/deportes#f-olimpicos-deportes. Consultado el día de la consulta.",
-   "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG"
-  },
-  {
-   "tabla": "olimpicos_medallistas",
-   "csv": "https://datina.com.ar/datos/olimpicos_medallistas.csv",
-   "metadatos": "https://datina.com.ar/datos/olimpicos_medallistas.metadata.json",
-   "titulo": "¿Quiénes ganaron más medallas olímpicas?",
-   "descripcion": "Deportistas de la Argentina con tres medallas olímpicas o más, Juegos de verano de 1900 a 2024",
-   "seccion": "Deportes",
-   "ficha": "https://datina.com.ar/deportes#f-olimpicos-medallistas",
-   "fuente": "Olympedia (OlyMADMen), medallistas argentinos de cada edición.",
-   "organismos": [
-    "Olympedia, base histórica de los Juegos Olímpicos"
-   ],
-   "actualizacion": "Se actualiza después de cada edición de los Juegos Olímpicos.",
-   "cobertura": "Sin desglose territorial",
-   "periodo": "",
-   "anio_desde": 1900,
-   "anio_hasta": 2024,
-   "filas": 46,
-   "columnas": [
-    {
-     "nombre": "deportista",
-     "tipo": "Texto",
-     "valores": "46 valores distintos"
-    },
-    {
-     "nombre": "medallas",
-     "tipo": "Número",
-     "valores": "2 a 4"
-    },
-    {
-     "nombre": "oro",
-     "tipo": "Número",
-     "valores": "0 a 2"
-    },
-    {
-     "nombre": "plata",
-     "tipo": "Número",
-     "valores": "0 a 2"
-    },
-    {
-     "nombre": "bronce",
-     "tipo": "Número",
-     "valores": "0 a 2"
-    },
-    {
-     "nombre": "deportes",
-     "tipo": "Texto",
-     "valores": "8 valores distintos"
-    },
-    {
-     "nombre": "primera",
-     "tipo": "Número",
-     "valores": "1.952 a 2.020"
-    },
-    {
-     "nombre": "ultima",
-     "tipo": "Número",
-     "valores": "1.956 a 2.024"
-    },
-    {
-     "nombre": "detalle",
-     "tipo": "Texto",
-     "valores": "20 valores distintos"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/manual/olimpicos_medallas.csv",
-     "nombre": "Medallas olímpicas de la Argentina, con su prueba y quién la ganó",
-     "organismo": "Olympedia",
-     "armado": "2026-12-12"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": false,
-   "como_citar": "Datina (año de la consulta). ¿Quiénes ganaron más medallas olímpicas? Con datos de Olympedia (OlyMADMen), medallistas argentinos de cada edición. https://datina.com.ar/deportes#f-olimpicos-medallistas. Consultado el día de la consulta.",
    "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG"
   },
   {
@@ -24168,6 +24168,161 @@
    "como_citar": "Datina (año de la consulta). ¿Hasta dónde llegó la Argentina en cada Mundial? Con datos de FIFA, historia de la Copa del Mundo, y base de resultados internacionales de Mart Jürisoo (CC0). https://datina.com.ar/deportes#f-mundiales-instancia. Consultado el día de la consulta."
   },
   {
+   "tabla": "futbol_mundiales_goleadores",
+   "csv": "https://datina.com.ar/datos/futbol_mundiales_goleadores.csv",
+   "metadatos": "https://datina.com.ar/datos/futbol_mundiales_goleadores.metadata.json",
+   "titulo": "¿Quiénes tienen más goles y asistencias en los Mundiales?",
+   "descripcion": "Goles y asistencias de los jugadores de la Selección argentina en las Copas del Mundo. Goles, 1930 a 2026. Asistencias, 1966 a 2026",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-mundiales-goleadores",
+   "fuente": "base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo, y Sporting Life, con datos de Opta, asistencias.",
+   "organismos": [
+    "Resultados del fútbol internacional, base pública de Mart Jürisoo"
+   ],
+   "actualizacion": "Se actualiza después de cada Copa del Mundo.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 1930,
+   "anio_hasta": 2026,
+   "filas": 67,
+   "columnas": [
+    {
+     "nombre": "goleador",
+     "tipo": "Texto",
+     "valores": "67 valores distintos"
+    },
+    {
+     "nombre": "goles",
+     "tipo": "Número",
+     "valores": "1 a 21"
+    },
+    {
+     "nombre": "de_penal",
+     "tipo": "Número",
+     "valores": "0 a 4"
+    },
+    {
+     "nombre": "mundiales",
+     "tipo": "Número",
+     "valores": "1 a 5"
+    },
+    {
+     "nombre": "ediciones",
+     "tipo": "Texto",
+     "valores": "30 valores distintos"
+    },
+    {
+     "nombre": "primero",
+     "tipo": "Número",
+     "valores": "1.930 a 2.026"
+    },
+    {
+     "nombre": "ultimo",
+     "tipo": "Número",
+     "valores": "1.930 a 2.026"
+    },
+    {
+     "nombre": "de_jugada",
+     "tipo": "Número",
+     "valores": "1 a 17"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/futbol_mundiales_goles.csv",
+     "nombre": "Goles de la Argentina en las Copas del Mundo, con quién los hizo y en qué minuto",
+     "organismo": "Jürisoo",
+     "armado": "2026-12-13",
+     "url": "https://github.com/martj42/international_results/tree/ca84241bb3eed854a1956a2fab442fe4daad40dd"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Quiénes tienen más goles y asistencias en los Mundiales? Con datos de base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo, y Sporting Life, con datos de Opta, asistencias. https://datina.com.ar/deportes#f-mundiales-goleadores. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "futbol_mundiales_asistencias",
+   "csv": "https://datina.com.ar/datos/futbol_mundiales_asistencias.csv",
+   "metadatos": "https://datina.com.ar/datos/futbol_mundiales_asistencias.metadata.json",
+   "titulo": "¿Quiénes tienen más goles y asistencias en los Mundiales?",
+   "descripcion": "Goles y asistencias de los jugadores de la Selección argentina en las Copas del Mundo. Goles, 1930 a 2026. Asistencias, 1966 a 2026",
+   "seccion": "Deportes",
+   "ficha": "https://datina.com.ar/deportes#f-mundiales-goleadores",
+   "fuente": "base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo, y Sporting Life, con datos de Opta, asistencias.",
+   "organismos": [
+    "Sporting Life, fichas de los partidos de los Mundiales, con datos de Opta"
+   ],
+   "actualizacion": "Se actualiza después de cada Copa del Mundo.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "13 de julio de 1966 a 15 de julio de 2026",
+   "anio_desde": 1966,
+   "anio_hasta": 2026,
+   "filas": 144,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1966 a 2026"
+    },
+    {
+     "nombre": "fecha",
+     "tipo": "Fecha",
+     "valores": "13 de julio de 1966 a 15 de julio de 2026"
+    },
+    {
+     "nombre": "rival",
+     "tipo": "Texto",
+     "valores": "40 valores distintos"
+    },
+    {
+     "nombre": "goleador",
+     "tipo": "Texto",
+     "valores": "53 valores distintos (3 celdas vacías)"
+    },
+    {
+     "nombre": "minuto",
+     "tipo": "Número",
+     "valores": "2 a 120"
+    },
+    {
+     "nombre": "asistente",
+     "tipo": "Texto",
+     "valores": "53 valores distintos (49 celdas vacías)"
+    },
+    {
+     "nombre": "sin_asistente",
+     "tipo": "Texto",
+     "valores": "en contra, penal, sin asistencia registrada (95 celdas vacías)"
+    },
+    {
+     "nombre": "ficha",
+     "tipo": "Texto",
+     "valores": "67 valores distintos"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/futbol_mundiales_asistencias.csv",
+     "nombre": "Asistencias de la Argentina en las Copas del Mundo desde 1966, gol por gol",
+     "organismo": "Sporting Life",
+     "armado": "2026-12-18",
+     "url": "https://www.sportinglife.com/football"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Asistencias registradas por Opta que publica Sporting Life, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": false,
+   "como_citar": "Datina (año de la consulta). ¿Quiénes tienen más goles y asistencias en los Mundiales? Con datos de base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo, y Sporting Life, con datos de Opta, asistencias. https://datina.com.ar/deportes#f-mundiales-goleadores. Consultado el día de la consulta.",
+   "licencia_datos_de_base": "https://www.sportinglife.com/football"
+  },
+  {
    "tabla": "futbol_seleccion_partidos",
    "csv": "https://datina.com.ar/datos/futbol_seleccion_partidos.csv",
    "metadatos": "https://datina.com.ar/datos/futbol_seleccion_partidos.metadata.json",
@@ -24253,83 +24408,6 @@
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
    "como_citar": "Datina (año de la consulta). ¿Cuántos partidos ganó en los Mundiales? Con datos de base de resultados internacionales de Mart Jürisoo (CC0), partidos de la Copa del Mundo. https://datina.com.ar/deportes#f-mundiales-partidos. Consultado el día de la consulta."
-  },
-  {
-   "tabla": "futbol_mundiales_goleadores",
-   "csv": "https://datina.com.ar/datos/futbol_mundiales_goleadores.csv",
-   "metadatos": "https://datina.com.ar/datos/futbol_mundiales_goleadores.metadata.json",
-   "titulo": "¿Quiénes hicieron más goles en los Mundiales?",
-   "descripcion": "Goleadores de la Selección argentina en las Copas del Mundo con cuatro goles o más, de jugada y de penal, 1930 a 2026",
-   "seccion": "Deportes",
-   "ficha": "https://datina.com.ar/deportes#f-mundiales-goleadores",
-   "fuente": "base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo.",
-   "organismos": [
-    "Resultados del fútbol internacional, base pública de Mart Jürisoo"
-   ],
-   "actualizacion": "Se actualiza después de cada Copa del Mundo.",
-   "cobertura": "Sin desglose territorial",
-   "periodo": "",
-   "anio_desde": 1930,
-   "anio_hasta": 2026,
-   "filas": 67,
-   "columnas": [
-    {
-     "nombre": "goleador",
-     "tipo": "Texto",
-     "valores": "67 valores distintos"
-    },
-    {
-     "nombre": "goles",
-     "tipo": "Número",
-     "valores": "1 a 21"
-    },
-    {
-     "nombre": "de_penal",
-     "tipo": "Número",
-     "valores": "0 a 4"
-    },
-    {
-     "nombre": "mundiales",
-     "tipo": "Número",
-     "valores": "1 a 5"
-    },
-    {
-     "nombre": "ediciones",
-     "tipo": "Texto",
-     "valores": "30 valores distintos"
-    },
-    {
-     "nombre": "primero",
-     "tipo": "Número",
-     "valores": "1.930 a 2.026"
-    },
-    {
-     "nombre": "ultimo",
-     "tipo": "Número",
-     "valores": "1.930 a 2.026"
-    },
-    {
-     "nombre": "de_jugada",
-     "tipo": "Número",
-     "valores": "1 a 17"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/manual/futbol_mundiales_goles.csv",
-     "nombre": "Goles de la Argentina en las Copas del Mundo, con quién los hizo y en qué minuto",
-     "organismo": "Jürisoo",
-     "armado": "2026-12-13",
-     "url": "https://github.com/martj42/international_results/tree/ca84241bb3eed854a1956a2fab442fe4daad40dd"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Quiénes hicieron más goles en los Mundiales? Con datos de base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo. https://datina.com.ar/deportes#f-mundiales-goleadores. Consultado el día de la consulta."
   },
   {
    "tabla": "futbol_seleccion_rivales",

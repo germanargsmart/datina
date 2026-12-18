@@ -328,6 +328,14 @@ FALLAR = [];
 await p.eval(`(() => { const s = document.getElementById("hc-b"); s.value = "racing-club"; s.dispatchEvent(new Event("change")); })()`);
 r = await hcEsperar(x => x.kpis === 5);
 caso("Historial: al elegir otro club, vuelve a pedir el archivo y se dibuja", r.kpis === 5, JSON.stringify(r).slice(0, 160));
+// la Selección (18 de diciembre de 2026): sin las asistencias, el tablero de goleadores avisa y los Mundiales y los rivales se dibujan igual
+FALLAR = ["futbol_mundiales_asistencias.json"];
+await p.ir(BASE + "deportes.html?caso=asistencias#g-seleccion", 1500);
+for (const id of ["f-mundiales-instancia", "f-mundiales-goleadores", "f-seleccion-rivales"]) { await p.eval(`document.getElementById("${id}").scrollIntoView()`); await espera(1500); }
+r = JSON.parse(await p.eval(`JSON.stringify({gol: document.querySelector('.grafico[data-g="mund-goleadores"]').textContent, ed: document.querySelectorAll('.grafico[data-g="mund-instancia"] .dep-ed').length,
+  riv: document.querySelectorAll('.grafico[data-g="sel-rivales"] li').length})`));
+caso("Selección sin las asistencias: el tablero de goleadores avisa y los otros se dibujan", /No se pudieron cargar los datos/.test(sinNbsp(r.gol)) && r.ed > 20 && r.riv >= 10, JSON.stringify(r).slice(0, 160));
+FALLAR = [];
 
 console.log(res.every(Boolean) ? "Todo bien" : "HAY FALLAS");
 await ch.cerrar(); servidor.close(); process.exit(res.every(Boolean) ? 0 : 1);

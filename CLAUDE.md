@@ -27,6 +27,10 @@ scripts/lib/                   D3 7.8.5, topojson-client 3.1.0, Leaflet 1.9.4 (s
                                sitio/lib/ (ninguna página los pide a una CDN)
 scripts/imagenes/              desde el 24 de noviembre de 2026, las imágenes del diseño: por ahora, el paisaje del pie de todas las páginas (la llanura
                                pampeana grabada en celeste, elegida por el autor entre doce maquetas). 03 las copia a sitio/img/ y las pide con su huella
+scripts/caras.py               desde el 18 de diciembre de 2026, las fotos chicas de los deportistas de la página Deportes (Wikimedia Commons, solo licencias libres) en
+                               datos/manual/caras/, con su autor y su licencia. Se corre a mano cuando aparece un deportista nuevo. 03 las copia a sitio/img/caras/
+scripts/emojis/                desde el 18 de diciembre de 2026, los emojis Fluent 3D de Microsoft (MIT) de la página Deportes: 03 los copia a sitio/img/emojis/
+scripts/futbol_asistencias.py  se corrió una vez: las asistencias de la Argentina en los Mundiales desde 1966 (docs/roadmap/DEPORTES.md)
 scripts/fuentes/web/           desde el 17 de noviembre de 2026, Roboto Flex y Roboto Mono (latín y latín extendido, los mismos archivos que daba Google Fonts)
                                con sus licencias: 03 los copia a sitio/fuentes/ y escribe sus @font-face en cada página. Ninguna página pide letras a Google
 scripts/achicar_js.py          saca comentarios y sangría de sitio/datina.js, sin cambiar el código: los comentarios se leen en scripts/datina.js
@@ -135,7 +139,7 @@ docs/roadmap/                  plan vigente, estado, decisiones, criterios de ac
 
 ## Reglas de redacción (obligatorias)
 
-- Español rioplatense. Desde la etapa 37, el título de cada ficha y el de cada página es una pregunta. Regla del autor: "Pregunta concreta + respuesta cuantificable" ("¿Dónde se gana más?", nunca "Conocé…", "Descubrí…" o "Mirá…"). Neutra, sin cifras ni años, nunca retórica. Debajo va la descripción con su período (`p.ficha-sub`, "Tasa de mortalidad infantil por provincia, 2021 a 2023"), fija y con `{{ruta}}`. Las fichas de suicidio y la de muertes violentas conservan su título descriptivo, sin pregunta.
+- Español rioplatense. Desde la etapa 37, el título de cada ficha y el de cada página es una pregunta. Regla del autor: "Pregunta concreta + respuesta cuantificable" ("¿Dónde se gana más?", nunca "Conocé…", "Descubrí…" o "Mirá…"). Neutra, sin cifras ni años, nunca retórica. Debajo va la descripción con su período (`p.ficha-sub`, "Tasa de mortalidad infantil por provincia, 2021 a 2023"), fija y con `{{ruta}}`. Las fichas de suicidio y la de muertes violentas conservan su título descriptivo, sin pregunta, y la página Deportes se titula "Historia del deporte argentino" (pedido del autor del 18 de diciembre de 2026).
 - Orden de prioridad visual del autor, que no se invierte: la pregunta, el dato o el gráfico, la interpretación, la fuente y la metodología. En la plantilla el texto (`p.lead`) va después del gráfico (el constructor lo controla), salvo en las fichas de suicidio y las anchas.
 - Toda cifra se explica completa: qué mide, unidad, año y población de referencia.
 - Usar siempre el dato más reciente disponible.

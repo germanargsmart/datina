@@ -279,6 +279,101 @@ const hcPar1 = await p.eval(`(d => [d.izq, d.der])(document.querySelector('.graf
 if (hcTec.a !== hcPar1[0] || hcTec.b !== hcPar1[1]) problemas.push(`deportes.html, Enter sobre la primera serie lleva ${hcPar1.join(" y ")} al tablero: ${hcTec.a} y ${hcTec.b}`);
 p.errores.forEach(e => problemas.push(`deportes.html, el historial entre clubes: ${e}`));
 
+// la Selección y los Juegos Olímpicos de Deportes (18 de diciembre de 2026): las caras, las banderas y los emojis llegan todos, cada tablero abre el
+// detalle de lo que se toca, los filtros cambian las cifras, la lista y "Ver tabla", y lo calculado en la página da lo mismo que las tablas de 02
+const DEP_ROTAS = `[...document.querySelectorAll("#deportes img")].filter(i => i.complete && !i.naturalWidth).map(i => i.getAttribute("src"))`;
+const depTablero = g => `.grafico[data-g="${g}"]`;
+const depN = sel => p.eval(`document.querySelectorAll(${JSON.stringify(sel)}).length`);
+const depTocar = async (sel, ms = 350) => { await p.eval(`document.querySelector(${JSON.stringify(sel)}).click()`); await espera(ms); };
+const depElegir = async (id, v) => { await p.eval(`(s => { s.value = ${JSON.stringify(v)}; s.dispatchEvent(new Event("change")); })(document.getElementById("${id}"))`); await espera(400); };
+const depFilasTabla = async ficha => { await p.eval(`(b => { if (b.getAttribute("aria-expanded") !== "true") b.click(); })(document.querySelector("#${ficha} .ver-tabla"))`); await espera(700);
+  return depN(`#${ficha} .tabla-datos tbody tr`); };
+// el SVG de "Descargar imagen", que cada tablero dibuja aparte: con todas sus marcas
+const depImagen = g => p.eval(`(() => { const c = document.createElement("div"); c.style.cssText = "position:absolute;left:-9999px;width:680px"; document.body.append(c);
+  document.querySelector('${depTablero(g)}').paraImagen(c); const n = c.querySelectorAll("svg image, svg .etq-suave").length; c.remove(); return n; })()`);
+await p.tamano(1440, 900);
+await p.ir(B + "deportes.html#g-seleccion", 1500);
+await antVer("f-mundiales-instancia"); await espera(800);
+const DEP_ED = `(() => { const b = document.querySelector('${depTablero("mund-instancia")} .dep-ed[aria-pressed="true"]'); return {n: document.querySelectorAll('${depTablero("mund-instancia")} .dep-ed').length,
+  elegida: b?.getAttribute("aria-label"), tab: document.querySelectorAll('${depTablero("mund-instancia")} .dep-ed[tabindex="0"]').length, foco: document.activeElement === b,
+  partidos: document.querySelectorAll("#dep-mund-instancia .dep-partido").length, tit: document.querySelector("#dep-mund-instancia h3")?.textContent}; })()`;
+let dep = await p.eval(DEP_ED);
+const depUlt = await p.eval(`({n: T.futbol_mundiales.length, pj: T.futbol_mundiales.at(-1).partidos, ant: T.futbol_mundiales.at(-2)})`);
+if (dep.n !== depUlt.n || dep.tab !== 1 || dep.partidos !== depUlt.pj) problemas.push(`deportes.html, los Mundiales al abrir: ${JSON.stringify(dep)}`);
+// con el teclado: la flecha lleva a la edición anterior, con el foco y su detalle
+await p.eval(`(b => { b.focus(); b.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowLeft", bubbles: true, cancelable: true})); })(document.querySelector('${depTablero("mund-instancia")} .dep-ed[aria-pressed="true"]'))`);
+dep = await p.eval(DEP_ED);
+if (!dep.foco || dep.tit !== `${depUlt.ant.sede} ${depUlt.ant.anio}` || dep.partidos !== depUlt.ant.partidos || dep.tab !== 1) problemas.push(`deportes.html, la flecha en los Mundiales: ${JSON.stringify(dep)}`);
+// goles y asistencias: el conmutador y el Mundial cambian la lista, la cifra destacada y "Ver tabla". Antes de las primeras asistencias no hay para elegir
+await antVer("f-mundiales-goleadores"); await espera(800);
+const DEP_GOL = `({clave: document.querySelector("#f-mundiales-goleadores .clave .num").textContent, kpi: document.querySelector('${depTablero("mund-goleadores")} .rt-k-cifra').textContent,
+  jug: document.querySelectorAll('${depTablero("mund-goleadores")} .rt-k-cifra')[1].textContent, apagadas: document.querySelectorAll("#mund-edicion option:disabled").length,
+  panel: document.querySelectorAll("#dep-mund-goleadores .dep-goles li").length, primero: document.querySelector('${depTablero("mund-goleadores")} .rt-b-x').textContent})`;
+const depGol = await p.eval(DEP_GOL), depGolT = await depFilasTabla("f-mundiales-goleadores");
+await depTocar('.conmutador[data-g="mund-que"] [data-m="asistencias"]', 900);
+const depAsi = await p.eval(DEP_GOL), depAsiT = await depFilasTabla("f-mundiales-goleadores");
+if (+depGol.jug !== depGolT || depGol.clave !== depGol.primero || +depGol.primero !== depGol.panel || depGol.apagadas) problemas.push(`deportes.html, los goleadores: ${JSON.stringify(depGol)}, ${depGolT} filas en la tabla`);
+if (+depAsi.jug !== depAsiT || depAsi.clave !== depAsi.primero || +depAsi.primero !== depAsi.panel || depAsi.kpi === depGol.kpi || !depAsi.apagadas) problemas.push(`deportes.html, las asistencias: ${JSON.stringify(depAsi)}, ${depAsiT} filas en la tabla`);
+await depElegir("mund-edicion", "1986");
+const depEd = await p.eval(DEP_GOL), depEdOk = await p.eval(`T.futbol_mundiales_asistencias.filter(r => r.anio === 1986 && r.asistente).length`);
+if (+depEd.kpi !== depEdOk) problemas.push(`deportes.html, las asistencias de 1986: ${depEd.kpi} en el tablero y ${depEdOk} en la tabla`);
+await depElegir("mund-edicion", "todos");
+// los rivales: con cada torneo se cuentan sus partidos, y entre todos suman los de la tabla de 02
+await antVer("f-seleccion-rivales"); await espera(800);
+let depSuma = 0;
+for (const t of ["mundial", "eliminatorias", "america", "amistoso", "otros"]) {
+  await depElegir("sel-torneo", t);
+  if (await depN(`${depTablero("sel-rivales")} .dep-mas[aria-expanded="false"]`)) await depTocar(`${depTablero("sel-rivales")} .dep-mas`, 500);
+  depSuma += await p.eval(`d3.sum([...document.querySelectorAll('${depTablero("sel-rivales")} .rt-b-x')], e => +e.textContent.replace(/[^0-9]/g, ""))`);
+}
+const depPj = await p.eval(`[d3.sum(T.futbol_seleccion_rivales, r => r.partidos), T.futbol_seleccion_partidos.length]`);
+// "Ver los N rivales" lleva el foco a la primera fila nueva
+await depElegir("sel-torneo", "todos");
+if (await depN(`${depTablero("sel-rivales")} .dep-mas[aria-expanded="true"]`)) await depTocar(`${depTablero("sel-rivales")} .dep-mas`, 500);
+const depAntes = await depN(`${depTablero("sel-rivales")} [data-i]`);
+await depTocar(`${depTablero("sel-rivales")} .dep-mas`, 500);
+const depFocoEn = await p.eval("document.activeElement.dataset.i");
+if (+depFocoEn !== depAntes) problemas.push(`deportes.html, "Ver los rivales" deja el foco en ${depFocoEn}, y la primera fila nueva es la ${depAntes}`);
+if (depSuma !== depPj[0] || depSuma !== depPj[1]) problemas.push(`deportes.html, los rivales: los cinco torneos suman ${depSuma} partidos, y las tablas, ${depPj.join(" y ")}`);
+for (const g of ["mund-instancia", "mund-goleadores", "sel-rivales"]) if (await depImagen(g) < 8) problemas.push(`deportes.html, la imagen de ${g} sale sin sus marcas`);
+(await p.eval(DEP_ROTAS)).forEach(x => problemas.push(`deportes.html, la Selección: la imagen ${x} no llega`));
+p.errores.forEach(e => problemas.push(`deportes.html, la Selección: ${e}`));
+
+// los Juegos Olímpicos (con otra dirección: la misma con otro "#" no vuelve a cargar la página): una medalla dibujada por cada una ganada, el filtro por medalla y por deporte, y las medallas de cada deportista
+await p.ir(B + "deportes.html?juegos#g-olimpicos", 1500);
+await antVer("f-olimpicos-medallas"); await espera(800);
+const DEP_MED = `({n: document.querySelectorAll('${depTablero("olim-medallas")} .dep-ficha').length, kpi: d3.sum([...document.querySelectorAll('${depTablero("olim-medallas")} .rt-k-cifra')].slice(0, 3), e => +e.textContent),
+  cartas: document.querySelectorAll("#dep-olim-medallas .dep-medalla").length, tit: document.querySelector("#dep-olim-medallas h3").textContent})`;
+const depMed = await p.eval(DEP_MED), depMedT = await p.eval(`({n: T.olimpicos_medallas.length, oro: T.olimpicos_medallas.filter(r => r.medalla === "oro").length, box: T.olimpicos_medallas.filter(r => r.deporte === "Boxeo").length})`);
+if (depMed.n !== depMedT.n || depMed.kpi !== depMedT.n || !depMed.cartas) problemas.push(`deportes.html, las medallas: ${JSON.stringify(depMed)}, y son ${depMedT.n}`);
+await depTocar('.conmutador[data-g="olim-medalla"] [data-m="oro"]', 700);
+const depOro = await p.eval(DEP_MED);
+await depTocar('.conmutador[data-g="olim-medalla"] [data-m="todas"]', 700); await depElegir("olim-deporte", "Boxeo");
+const depBox = await p.eval(DEP_MED);
+// "Ver tabla" sigue los filtros: lo que suman sus columnas de medallas es lo del tablero
+await depFilasTabla("f-olimpicos-medallas");
+const depTabla = await p.eval(`(t => { const i = [...t.querySelectorAll("thead th")].findIndex(h => h.textContent.trim() === "medallas"); return d3.sum([...t.querySelectorAll("tbody tr")], r => +r.cells[i].textContent); })(document.querySelector("#f-olimpicos-medallas .tabla-datos table"))`);
+if (depTabla !== depMedT.box) problemas.push(`deportes.html, "Ver tabla" de las medallas en boxeo suma ${depTabla}, y son ${depMedT.box}`);
+if (depOro.n !== depMedT.oro || depBox.n !== depMedT.box || depBox.kpi !== depMedT.box || !depBox.cartas) problemas.push(`deportes.html, los filtros de las medallas: ${depOro.n} oros (son ${depMedT.oro}) y ${depBox.n} en boxeo (son ${depMedT.box})`);
+await antVer("f-olimpicos-medallistas"); await espera(800);
+await depTocar(`${depTablero("olim-medallistas")} .dep-mas`, 700);
+const depMt = await p.eval(`(async () => { const mal = [], bs = [...document.querySelectorAll('${depTablero("olim-medallistas")} li > button')];
+  for (const b of bs) { b.click(); const n = document.querySelectorAll("#dep-olim-medallistas .dep-medalla").length, m = b.querySelectorAll(".dep-mm > span").length; if (n !== m) mal.push(b.getAttribute("aria-label") + " -> " + n); }
+  return {n: bs.length, mal}; })()`);
+if (depMt.n !== await p.eval("T.olimpicos_medallistas.length") || depMt.mal.length) problemas.push(`deportes.html, los medallistas: ${depMt.n} filas, y no coinciden sus medallas en ${depMt.mal.join(" | ") || "ninguna"}`);
+for (const g of ["olim-medallas", "olim-medallistas", "olim-deportes"]) { await antVer(`f-${g.replace("olim-", "olimpicos-")}`); await espera(300); if (await depImagen(g) < 8) problemas.push(`deportes.html, la imagen de ${g} sale sin sus marcas`); }
+(await p.eval(DEP_ROTAS)).forEach(x => problemas.push(`deportes.html, los Juegos Olímpicos: la imagen ${x} no llega`));
+// en el celular, el detalle se abre debajo de la fila y se cierra al volver a tocarla, y ningún tablero se corre de costado
+await p.tamano(390, 800); await p.ir(B + "deportes.html?celular#g-olimpicos", 1500); await antVer("f-olimpicos-medallas"); await espera(800);
+const depB = `${depTablero("olim-medallas")} .dep-filas li > button`;
+await depTocar(depB, 400);
+const depAb = [await depN(`${depTablero("olim-medallas")} .dep-acordeon .dep-medalla`), await p.eval(`document.querySelector(${JSON.stringify(depB)}).getAttribute("aria-expanded")`)];
+await depTocar(depB, 500);
+const depCe = [await depN(`${depTablero("olim-medallas")} .dep-acordeon, ${depTablero("olim-medallas")} .dep-cierra`), await p.eval(`document.querySelector(${JSON.stringify(depB)}).getAttribute("aria-expanded")`)];
+if (!depAb[0] || depAb[1] !== "true" || depCe[0] || depCe[1] !== "false") problemas.push(`deportes.html en 390 píxeles, abrir y cerrar unos Juegos: ${JSON.stringify([depAb, depCe])}`);
+p.errores.forEach(e => problemas.push(`deportes.html, los Juegos Olímpicos: ${e}`));
+await p.tamano(1440, 900);
+
 // la dirección con la vista de cada ficha (plan de mejora, F1, 28 de octubre de 2026): "Copiar enlace" suma la vista elegida
 // (?vista=desempleo:serie) y abrir esa dirección la vuelve a elegir
 await p.ir(B + "trabajo.html", 1000);
