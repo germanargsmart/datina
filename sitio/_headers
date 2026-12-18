@@ -262,6 +262,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /datos/futbol_seleccion_partidos.json
   Cache-Control: public, max-age=31536000, immutable
+/datos/futbol_mundiales_asistencias.json
+  Cache-Control: public, max-age=31536000, immutable
 /datos/futbol_titulos.json
   Cache-Control: public, max-age=31536000, immutable
 /datos/futbol_titulos_clubes.json

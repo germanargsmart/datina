@@ -1,0 +1,75 @@
+{
+ "tabla": "futbol_mundiales_asistencias.csv",
+ "titulo": "¿Quiénes tienen más goles y asistencias en los Mundiales?",
+ "descripcion": "Goles y asistencias de los jugadores de la Selección argentina en las Copas del Mundo. Goles, 1930 a 2026. Asistencias, 1966 a 2026",
+ "seccion": "Deportes",
+ "ficha": "https://datina.com.ar/deportes#f-mundiales-goleadores",
+ "fuente": "base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo, y Sporting Life, con datos de Opta, asistencias.",
+ "organismos": [
+  "Sporting Life, fichas de los partidos de los Mundiales, con datos de Opta"
+ ],
+ "actualizacion": "Se actualiza después de cada Copa del Mundo.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "13 de julio de 1966 a 15 de julio de 2026",
+ "anio_desde": 1966,
+ "anio_hasta": 2026,
+ "filas": 144,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1966 a 2026"
+  },
+  {
+   "nombre": "fecha",
+   "tipo": "Fecha",
+   "valores": "13 de julio de 1966 a 15 de julio de 2026"
+  },
+  {
+   "nombre": "rival",
+   "tipo": "Texto",
+   "valores": "40 valores distintos"
+  },
+  {
+   "nombre": "goleador",
+   "tipo": "Texto",
+   "valores": "53 valores distintos (3 celdas vacías)"
+  },
+  {
+   "nombre": "minuto",
+   "tipo": "Número",
+   "valores": "2 a 120"
+  },
+  {
+   "nombre": "asistente",
+   "tipo": "Texto",
+   "valores": "53 valores distintos (49 celdas vacías)"
+  },
+  {
+   "nombre": "sin_asistente",
+   "tipo": "Texto",
+   "valores": "en contra, penal, sin asistencia registrada (95 celdas vacías)"
+  },
+  {
+   "nombre": "ficha",
+   "tipo": "Texto",
+   "valores": "67 valores distintos"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/futbol_mundiales_asistencias.csv",
+   "nombre": "Asistencias de la Argentina en las Copas del Mundo desde 1966, gol por gol",
+   "organismo": "Sporting Life",
+   "armado": "2026-12-18",
+   "url": "https://www.sportinglife.com/football"
+  }
+ ],
+ "licencia": "Asistencias registradas por Opta que publica Sporting Life, que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Quiénes tienen más goles y asistencias en los Mundiales? Con datos de base de resultados internacionales de Mart Jürisoo (CC0), goles de la Copa del Mundo, y Sporting Life, con datos de Opta, asistencias. https://datina.com.ar/deportes#f-mundiales-goleadores. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.sportinglife.com/football",
+ "datos_actualizados": "16/12/2026"
+}
