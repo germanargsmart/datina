@@ -327,6 +327,13 @@ for (const t of ["mundial", "eliminatorias", "america", "amistoso", "otros"]) {
   depSuma += await p.eval(`d3.sum([...document.querySelectorAll('${depTablero("sel-rivales")} .rt-b-x')], e => +e.textContent.replace(/[^0-9]/g, ""))`);
 }
 const depPj = await p.eval(`[d3.sum(T.futbol_seleccion_rivales, r => r.partidos), T.futbol_seleccion_partidos.length]`);
+// "Ver los N rivales" lleva el foco a la primera fila nueva
+await depElegir("sel-torneo", "todos");
+if (await depN(`${depTablero("sel-rivales")} .dep-mas[aria-expanded="true"]`)) await depTocar(`${depTablero("sel-rivales")} .dep-mas`, 500);
+const depAntes = await depN(`${depTablero("sel-rivales")} [data-i]`);
+await depTocar(`${depTablero("sel-rivales")} .dep-mas`, 500);
+const depFocoEn = await p.eval("document.activeElement.dataset.i");
+if (+depFocoEn !== depAntes) problemas.push(`deportes.html, "Ver los rivales" deja el foco en ${depFocoEn}, y la primera fila nueva es la ${depAntes}`);
 if (depSuma !== depPj[0] || depSuma !== depPj[1]) problemas.push(`deportes.html, los rivales: los cinco torneos suman ${depSuma} partidos, y las tablas, ${depPj.join(" y ")}`);
 for (const g of ["mund-instancia", "mund-goleadores", "sel-rivales"]) if (await depImagen(g) < 8) problemas.push(`deportes.html, la imagen de ${g} sale sin sus marcas`);
 (await p.eval(DEP_ROTAS)).forEach(x => problemas.push(`deportes.html, la Selección: la imagen ${x} no llega`));
@@ -343,6 +350,10 @@ await depTocar('.conmutador[data-g="olim-medalla"] [data-m="oro"]', 700);
 const depOro = await p.eval(DEP_MED);
 await depTocar('.conmutador[data-g="olim-medalla"] [data-m="todas"]', 700); await depElegir("olim-deporte", "Boxeo");
 const depBox = await p.eval(DEP_MED);
+// "Ver tabla" sigue los filtros: lo que suman sus columnas de medallas es lo del tablero
+await depFilasTabla("f-olimpicos-medallas");
+const depTabla = await p.eval(`(t => { const i = [...t.querySelectorAll("thead th")].findIndex(h => h.textContent.trim() === "medallas"); return d3.sum([...t.querySelectorAll("tbody tr")], r => +r.cells[i].textContent); })(document.querySelector("#f-olimpicos-medallas .tabla-datos table"))`);
+if (depTabla !== depMedT.box) problemas.push(`deportes.html, "Ver tabla" de las medallas en boxeo suma ${depTabla}, y son ${depMedT.box}`);
 if (depOro.n !== depMedT.oro || depBox.n !== depMedT.box || depBox.kpi !== depMedT.box || !depBox.cartas) problemas.push(`deportes.html, los filtros de las medallas: ${depOro.n} oros (son ${depMedT.oro}) y ${depBox.n} en boxeo (son ${depMedT.box})`);
 await antVer("f-olimpicos-medallistas"); await espera(800);
 await depTocar(`${depTablero("olim-medallistas")} .dep-mas`, 700);

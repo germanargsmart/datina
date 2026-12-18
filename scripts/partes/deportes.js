@@ -9,7 +9,7 @@ window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["deportes"] = () => {
 // los textos de los gráficos de esta página (si la página pasa al inglés, scripts/en/partes/deportes.js los reemplaza con las mismas claves)
 const L = TXP.deportes = {
-  oro: "Oro", plata: "Plata", bronce: "Bronce", varones: "Varones", mujeres: "Mujeres", medallas: "medallas", atletas: "atletas",
+  oro: "Oro", plata: "Plata", bronce: "Bronce", varones: "Varones", mujeres: "Mujeres", atletas: "atletas",
   periodo: d => `${d.sede} ${d.anio}`,
   ganados: "Ganados", empatados: "Empatados", perdidos: "Perdidos", partidos: "partidos", deJugada: "De jugada", dePenal: "De penal",
   noFue: {no_participo: "No participó", no_clasifico: "No clasificó"},
@@ -611,32 +611,33 @@ const depEntra = p => p.animate(REDUCIR ? [{opacity: 0}, {opacity: 1}] : [{opaci
   {duration: 200, easing: DEP_OUT});
 // abrir y cerrar el detalle debajo de una fila: crece o se achica hasta su alto
 function depAcordeon(li, b, html, quieto) {
-  const abierto = li.querySelector(".dep-acordeon");
+  const buscar = () => li.querySelector(".dep-acordeon:not(.dep-cierra)"), abierto = buscar();
   b.setAttribute("aria-expanded", String(!abierto));
   if (abierto) {
-    abierto.className = "dep-cierra";
+    abierto.classList.add("dep-cierra");
     abierto.inert = true;
     const a = abierto.animate([{height: `${abierto.offsetHeight}px`, opacity: 1}, {height: "0px", opacity: 0}], {duration: REDUCIR ? 0 : 200, easing: DEP_OUT});
     a.finished.finally(() => abierto.remove());
     return;
   }
   li.insertAdjacentHTML("beforeend", `<div class="dep-acordeon"><div class="dep-detalle">${html}</div></div>`);
-  const caja = li.querySelector(".dep-acordeon");
+  const caja = buscar();
   if (quieto) return;
   if (!REDUCIR) caja.animate([{height: "0px"}, {height: `${caja.offsetHeight}px`}], {duration: 250, easing: DEP_OUT});
   depEntra(caja.firstElementChild);
 }
 const depEstado = g => (DEP[g] ||= {clave: null, abiertas: new Set(), todos: false});
+// la fila con el foco, antes de redibujar por otro ancho: depEnlazar se lo devuelve a la misma
+const depFoco = el => el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
 // Lo que comparten la lista y la línea de tiempo. o: {g, items, clave(d), nombre(d), etiqueta(d), panel(d), imagen, tiempo}
-function depEnlazar(el, o, ancho) {
+function depEnlazar(el, o, ancho, foco) {
   const est = depEstado(o.g), bs = [...el.querySelectorAll("[data-i]")], det = document.getElementById(`dep-${o.g}`);
   const elegir = (i, quieto) => {
     const d = o.items[i];
     est.clave = o.clave(d);
     bs.forEach((b, j) => { b.setAttribute("aria-pressed", String(i === j)); if (o.tiempo) b.tabIndex = i === j ? 0 : -1; });
     det.innerHTML = o.panel(d); det.scrollTop = 0;
-    if (!quieto) depEntra(det);
-    avisar(o.etiqueta(d));
+    if (!quieto) { depEntra(det); avisar(o.etiqueta(d)); }  // con las flechas, el foco ya lee la edición
   };
   bs.forEach((b, i) => {
     b.addEventListener("click", () => {
@@ -653,16 +654,17 @@ function depEnlazar(el, o, ancho) {
     });
   });
   if (!ancho) bs.forEach((b, i) => { if (est.abiertas.has(o.clave(o.items[i]))) depAcordeon(b.parentElement, b, o.panel(o.items[i]), true); });
+  if (foco != null) bs.find(b => b.dataset.k === foco)?.focus({preventScroll: true});
   const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen");
   el.paraImagen = o.imagen;
   if (bi) bi.hidden = !fuenteImagen(f);
 }
 // los atributos del botón: elegido (con el panel a la vista) o abierto (el detalle debajo)
-const depAtrib = (o, ancho, i, elegido) => `type="button" data-i="${i}" aria-label="${esc(o.etiqueta(o.items[i]))}" ` +
+const depAtrib = (o, ancho, i, elegido) => `type="button" data-i="${i}" data-k="${esc(String(o.clave(o.items[i])))}" aria-label="${esc(o.etiqueta(o.items[i]))}" ` +
   (ancho ? `aria-pressed="${elegido}" aria-controls="dep-${o.g}"` : 'aria-expanded="false"');
 // una lista: o suma {fila(d), valor(d), todos (el texto del botón), vacio, kpis, claves (la leyenda), clase}
 function depLista(el, o, anim) {
-  const est = depEstado(o.g), ancho = el.clientWidth >= DEP_ANCHO, todas = o.items;
+  const est = depEstado(o.g), ancho = el.clientWidth >= DEP_ANCHO, todas = o.items, foco = depFoco(el);
   el.removeAttribute("aria-busy");
   el.classList.toggle("dep-entra", !!anim);
   if (!todas.length) { el.innerHTML = (o.kpis || "") + `<p class="rt-nada">${o.vacio}</p>`; el.paraImagen = null; return; }
@@ -671,21 +673,22 @@ function depLista(el, o, anim) {
   if (!o.items.some(d => o.clave(d) === est.clave)) est.clave = null;
   const i0 = est.clave == null ? 0 : o.items.findIndex(d => o.clave(d) === est.clave);
   const ley = o.claves ? `<div class="pol-ley" aria-hidden="true">${o.claves.map(k => `<span><i style="background:${k.c}"></i>${k.lab}</span>`).join("")}</div>` : "";
-  el.innerHTML = (o.kpis || "") + ley + `<div class="dep-dos${ancho ? " dep-con-panel" : ""}"><div class="dep-lado"><ol class="dep-lista ${o.clase || ""}">` +
+  el.innerHTML = (o.kpis || "") + ley + `<div${ancho ? ' class="dep-con-panel"' : ""}><div class="dep-lado"><ol class="dep-lista ${o.clase || ""}">` +
     o.items.map((d, i) => `<li style="--i:${Math.min(i, 9)}"><button ${depAtrib(o, ancho, i, i === i0)}>${o.fila(d)}${ancho ? "" : SIGNO}</button></li>`).join("") + "</ol>" +
     (todas.length > ven || (est.todos && depVisibles(todas, o.valor) < todas.length)
       ? `<button type="button" class="boton chico dep-mas" aria-expanded="${est.todos}">${est.todos ? "Ver menos" : o.todos}</button>` : "") + "</div>" +
     (ancho ? `<section class="rt-card dep-detalle" id="dep-${o.g}" tabindex="0" aria-label="Detalle de lo elegido en la lista">${o.panel(o.items[i0])}</section>` : "") + "</div>";
   el.querySelector(".dep-mas")?.addEventListener("click", () => {
     est.todos = !est.todos;
-    cambiarVista(o.g, () => { DIB[o.g](false); el.querySelector(".dep-mas")?.focus({preventScroll: est.todos}); });
+    // al abrir, el foco va a la primera fila nueva, que queda donde estaba el botón. Al cerrar, al botón
+    cambiarVista(o.g, () => { DIB[o.g](false); el.querySelector(est.todos ? `[data-i="${ven}"]` : ".dep-mas")?.focus({preventScroll: est.todos}); });
   });
-  depEnlazar(el, o, ancho);
+  depEnlazar(el, o, ancho, foco);
 }
 // una línea de tiempo: o suma {columna(d, lado), pie(d, lado), fila(d), alto(lado), niveles, grupo, inicial, kpis}. Con lugar, una columna por edición, y
 // si no, una fila, con la más nueva arriba
 function depTiempo(el, o, anim) {
-  const est = depEstado(o.g), w = el.clientWidth, ancho = w >= DEP_ANCHO;
+  const est = depEstado(o.g), w = el.clientWidth, ancho = w >= DEP_ANCHO, foco = depFoco(el);
   o = {...o, tiempo: true, items: ancho ? o.items : [...o.items].reverse()};
   el.removeAttribute("aria-busy");
   el.classList.toggle("dep-entra", !!anim);
@@ -700,7 +703,7 @@ function depTiempo(el, o, anim) {
     el.innerHTML = (o.kpis || "") + '<ol class="dep-lista dep-filas">' + o.items.map((d, i) =>
       `<li style="--i:${Math.min(i, 9)}"><button ${depAtrib(o, false, i)}>${o.fila(d)}${SIGNO}</button></li>`).join("") + "</ol>";
   }
-  depEnlazar(el, o, ancho);
+  depEnlazar(el, o, ancho, foco);
 }
 const depKpis = ks => `<div class="rt-kpis dep-kpis">${ks.map(k => hcKpi(...k)).join("")}</div>`;
 const depCab = (marca, tit, sub) => `<div class="dep-cab">${marca}<div><h3>${tit}</h3><p>${sub}</p></div></div>`;
@@ -718,7 +721,7 @@ const golesPartido = p => d3.groups(golesDe(p), g => g.goleador || g.en_contra_d
   return gs[0].goleador ? `<li>${cara(n, 22)}<span>${esc(n)} <b>${min}</b></span></li>` : `<li>${pais(p.rival, 22)}<span>${esc(n)}, en contra <b>${min}</b></span></li>`;
 }).join("");
 const resultadoDe = p => `${mayus(p.resultado)}${p.penales ? `, y ${p.penales} por penales` : ""}`;
-const partidoCarta = p => `<li class="dep-partido dep-${{"ganó": "g", "empató": "e", "perdió": "p"}[p.penales || p.resultado]}"><p class="dep-p-cab"><time datetime="${p.fecha}">${fechaCorta(p.fecha)}</time>` +
+const partidoCarta = p => `<li class="dep-partido"><p class="dep-p-cab"><time datetime="${p.fecha}">${fechaCorta(p.fecha)}</time>` +
   `<span>${resultadoDe(p)}</span></p><p class="dep-p-res">${pais("Argentina", 24)}<b>${p.goles_argentina} - ${p.goles_rival}</b>${pais(p.rival, 24)}<span>${esc(p.rival)}</span></p>` +
   `${p.goles_argentina ? `<ul class="dep-p-goles">${golesPartido(p)}</ul>` : ""}</li>`;
 function mundPanel(d) {
@@ -809,7 +812,7 @@ function gente(r) {
   return `<details class="dep-plantel"><summary><span class="dep-caras">${con.map(n => cara(n, 30)).join("")}</span><span>Plantel de ${n0(ns.length)}</span>${SIGNO}</summary>${todos}</details>`;
 }
 // la tarjeta de una medalla: con el deporte (en una edición) o con la sede y el año (en un deportista, que no repite su nombre, o en un deporte)
-const medallaCarta = (r, que = "deporte") => `<li class="dep-medalla">${emoji(r.medalla, 36)}<div><p class="dep-m-dep">${que === "deporte" ? emojiDep(r.deporte, 20) : sedes(r.sede, 18)}` +
+const medallaCarta = (r, que = "deporte") => `<li class="dep-medalla">${emoji(r.medalla, 36)}<div><p class="dep-m-dep"><span class="solo-lector">Medalla de ${r.medalla}. </span>${que === "deporte" ? emojiDep(r.deporte, 20) : sedes(r.sede, 18)}` +
   `<b>${que === "deporte" ? esc(r.deporte) : `${esc(r.sede)} ${r.anio}`}</b></p><p class="dep-m-pru">${esc(pruebaDe(r))}</p>${que === "persona" ? "" : gente(r)}</div></li>`;
 const olimFiltro = r => (MED["olim-medalla"] === "todas" || r.medalla === MED["olim-medalla"]) && (MED["olim-deporte"] === "todos" || r.deporte === MED["olim-deporte"]);
 const olimDe = d => T.olimpicos_medallas.filter(r => r.anio === d.anio && r.temporada === "verano" && olimFiltro(r));
@@ -834,7 +837,7 @@ const mtMedallas = d => d.detalle.split(" · ").map(x => ({anio: +x.slice(0, 4),
 const mtPanel = d => depCab(cara(d.deportista, 72), esc(d.deportista), `${emojiDep(d.deportes.split(" · ")[0], 18)} ${esc(lista(d.deportes.split(" · ")))}`) +
   depDatos(MEDALLAS.map(m => [mayus(m), n0(d[m])])) +
   `<ol class="dep-cartas dep-una">${medallasDe(d.deportista).map(r => medallaCarta(r, "persona")).join("")}</ol>`;
-const deportePanel = d => depCab(emojiDep(d.deporte, 48), esc(d.deporte), `${plural(d.medallas, "medalla", "medallas")}, ${hcEntre(d.primera, d.ultima)}`) +
+const deportePanel = d => depCab(emojiDep(d.deporte, 48), esc(d.deporte), `${plural(d.medallas, "medalla", "medallas")}, ${hcEntre(d.primera, d.ultima)}: ${cuentaMedallas(T.olimpicos_medallas.filter(r => r.deporte === d.deporte))}`) +
   `<ol class="dep-cartas dep-una">${T.olimpicos_medallas.filter(r => r.deporte === d.deporte).reverse().map(r => medallaCarta(r, "edicion")).join("")}</ol>`;
 
 // -- "Descargar imagen": lo que se ve, dibujado aparte (el tablero son botones, fotos y texto, y la imagen se hace con un SVG) --
@@ -906,7 +909,7 @@ Object.assign(DIB, {
       etiqueta: d => `${d.nombre}: ${que(d.n)}${d.penal ? `, ${n0(d.penal)} de penal` : ""}`, todos: `Ver a los ${n0(filas.length)} jugadores`,
       vacio: asis ? "Ningún gol de la Argentina en ese Mundial tiene una asistencia registrada." : "La Argentina no hizo goles en ese Mundial.",
       fila: d => `${cara(d.nombre, 40)}<span class="rt-b-n">${esc(d.nombre)}</span><span class="rt-b-x">${n0(d.n)}</span>${barra(d, claves, max)}` +
-        `<span class="rt-b-d">${d.anios.length > 1 ? `${n0(d.anios.length)} Mundiales` : `Mundial ${d.anios[0]}`}</span>`,
+        `<span class="rt-b-d">${d.anios.length > 1 ? `En ${n0(d.anios.length)} Mundiales` : `Mundial ${d.anios[0]}`}</span>`,
       imagen: imagenBarras(filas.slice(0, depVisibles(filas, valor)), d => d.nombre, claves, valor, caraSvg)}, a);
     refrescarTabla("f-mundiales-goleadores");
   }),
@@ -945,6 +948,7 @@ Object.assign(DIB, {
         `<span class="dep-f-cual dep-f-med">${apiladas(d).reverse().map(r => emoji(r.medalla, 20)).join("") || '<span class="dep-f-no">Sin medallas</span>'}</span>`,
       imagen: imagenTiempo(items, 24 * dpt.olim_max, 4, (g, d, b, alto) => apiladas(d).forEach((r, i) =>
         emojiSvg(g.append("g").attr("transform", `translate(${(b - 21) / 2},${alto - 24 * (i + 1) + 2})`), r.medalla, 21)))}, a);
+    refrescarTabla("f-olimpicos-medallas");
   },
   "olim-medallistas": conTablas("olim-medallistas", ["olimpicos_medallistas"], a => {
     const el = G("olim-medallistas"); if (!el) return;
@@ -956,6 +960,7 @@ Object.assign(DIB, {
       fila: d => `${cara(d.deportista, 44)}<span class="rt-b-n">${esc(d.deportista)}<small>${emojiDep(d.deportes.split(" · ")[0], 16)}${esc(d.deportes)}</small></span>` +
         `<span class="dep-mm">${mtMedallas(d).map(x => `<span>${emoji(x.m, 28)}<small>${x.anio}</small></span>`).join("")}</span>`,
       imagen: imagenMedallistas(filas.slice(0, depVisibles(filas, valor)))}, a);
+    refrescarTabla("f-olimpicos-medallistas");
   }),
   "olim-deportes": a => {
     const el = G("olim-deportes"); if (!el) return;
@@ -980,16 +985,23 @@ Object.assign(TABLA_PROPIA, {
   "f-mundiales-goleadores": () => Promise.all(["futbol_mundiales_goles", "futbol_mundiales_asistencias"].map(cargarTabla)).then(() => mundFilas().map(d => conAsis()
     ? {jugador: d.nombre, asistencias: d.n, mundiales: d.anios.join(" · ")} : {jugador: d.nombre, goles: d.n, "de jugada": d.n - d.penal, "de penal": d.penal, mundiales: d.anios.join(" · ")})),
   "f-seleccion-rivales": () => Promise.all(["futbol_seleccion_rivales", "futbol_seleccion_partidos"].map(cargarTabla)).then(() => rivalFilas()),
+  // las medallas de lo elegido en cada edición, con sus deportes
+  "f-olimpicos-medallas": () => Promise.all(["olimpicos_ediciones", "olimpicos_medallas"].map(cargarTabla)).then(() => olimVerano().map(d => {
+    const ms = olimDe(d), de = MED["olim-medalla"] === "todas" ? MEDALLAS : [MED["olim-medalla"]];
+    return {año: d.anio, sede: d.sede, ...Object.fromEntries(de.map(m => [m, ms.filter(r => r.medalla === m).length])), ...(de.length > 1 ? {medallas: ms.length} : {}),
+      deportes: [...new Set(ms.map(r => r.deporte))].join(" · "), atletas: d.atletas, varones: d.hombres, mujeres: d.mujeres};
+  })),
+  "f-olimpicos-medallistas": () => cargarTabla("olimpicos_medallistas").then(() => mtFilas()),
 });
 const celda = (marca, t) => `<span class="dep-celda">${marca}${esc(t)}</span>`;
 const celdaPersona = t => String(t).split(" · ").map(n => celda(cara(n, 24, true), n)).join(" ");
 // los integrantes de un equipo: la cara solo de los que tienen (son hasta veinte, y casi todos irían con sus iniciales)
 const celdaEquipo = t => String(t).split(" · ").map(n => caraDe(n) ? celda(cara(n, 24, true), n) : esc(n)).join(" · ");
-const celdaSede = t => celda(sedes(t, 18), t), celdaDep = t => celda(emojiDep(String(t).split(" · ")[0], 20), t);
+const celdaSede = t => celda(sedes(t, 18), t), celdaDep = t => String(t).split(" · ").filter(Boolean).map(d => celda(emojiDep(d, 20), d)).join(" ");
 const celdaMundial = {sede: celdaSede, goleador: celdaPersona};
 Object.assign(CELDA_PROPIA, {
   "f-mundiales-instancia": celdaMundial, "f-mundiales-partidos": celdaMundial, "f-mundiales-goleadores": {jugador: celdaPersona},
-  "f-seleccion-rivales": {rival: t => celda(pais(t, 20), t)}, "f-olimpicos-medallas": {sede: celdaSede}, "f-olimpicos-atletas": {sede: celdaSede},
+  "f-seleccion-rivales": {rival: t => celda(pais(t, 20), t)}, "f-olimpicos-medallas": {sede: celdaSede, deportes: celdaDep}, "f-olimpicos-atletas": {sede: celdaSede},
   "f-olimpicos-medallistas": {deportista: celdaPersona, deportes: celdaDep},
   "f-olimpicos-deportes": {deporte: celdaDep, sede: celdaSede, medalla: t => celda(emoji(t, 20), t), integrantes: celdaEquipo,
     ganador: (t, r) => r.equipo === "sí" ? celda(pais("Argentina", 20), t) : celdaPersona(t)},
