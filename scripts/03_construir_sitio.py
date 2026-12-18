@@ -2597,10 +2597,12 @@ HTML_ES = {}  # cada página de sección tal como la arma pagina(), para la edic
 HTML_ES["inicio"] = _h_inicio
 for id_, titulo, preg, _, es_herr, *_ in SECCIONES:
     preg = preg or PREG_SOLO_META.get(id_, "")
+    if preg and not preg.startswith("¿"):  # un título que no es una pregunta (Deportes) sigue a los dos puntos en minúscula
+        preg = preg[0].lower() + preg[1:]
     cola = ("Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones." if es_herr else
             "Cada artículo cruza datos públicos y dice sus fuentes y sus límites." if id_ == "articulos" else
             "Cada dato con su fuente, su período y su tabla para descargar.")
-    descr = f"{titulo}: {preg} {cola}" if preg else f"{titulo} en Datina."
+    descr = f"{titulo}: {preg}{'' if preg.endswith('?') else '.'} {cola}" if preg else f"{titulo} en Datina."
     HTML_ES[id_] = pagina(id_, titulo, descr, {id_}, lista_articulos if id_ == "articulos" else None, titulo_social=f"{titulo}: {preg}" if preg else None)
 HTML_ES.update(_HTML_PROV)
 
