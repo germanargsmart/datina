@@ -14,10 +14,10 @@ Igual que con Messi: "la mejor" no se puede demostrar con datos. Se muestra en q
 | Gabriela Sabatini | Tenis | La única argentina campeona de Grand Slam en singles (US Open 1990). La única mujer con el Konex de Brillante (premio a la figura de la década). La única con dos Olimpia de Oro individuales | Un solo Grand Slam. Número 3 del mundo, nunca la 1 |
 | Paula Pareto | Judo | La primera argentina campeona olímpica (2016) y la única con dos medallas olímpicas individuales. Campeona mundial 2015 | No fue la primera campeona mundial de judo: Daniela Krukower, en 2003 |
 | Jeannette Campbell | Natación | La primera argentina en unos Juegos y la primera con una medalla olímpica (1936) | Una sola medalla |
-| Noemí Simonetto | Atletismo | La primera sudamericana con medalla olímpica en atletismo (1948). Atleta del siglo del atletismo argentino (1999) | Una sola medalla |
+| Noemí Simonetto | Atletismo | La primera sudamericana con medalla olímpica en atletismo (1948). Elegida atleta del siglo del atletismo argentino en 1999, según un resumen del buscador que no se pudo abrir | Una sola medalla |
 | Cecilia Carranza | Vela | Oro olímpico 2016, en dupla mixta con Santiago Lange | Una sola medalla, en dupla |
 | Delfina Brea | Pádel | Número 1 del mundo FIP desde agosto de 2025, cerró 2025 y 2026 en el primer puesto | En pareja. El circuito Premier Padel existe desde 2022. No es deporte olímpico |
-| Paola Suárez | Tenis | La argentina con más semanas como número 1 del mundo en dobles (87). 8 Grand Slam en dobles | En dobles |
+| Paola Suárez | Tenis | La argentina con más semanas como número 1 del mundo en dobles (87, contra 24 de Gisela Dulko). 8 Grand Slam en dobles | En dobles |
 
 **También aparecieron:** Cecilia Rognoni, Delfina Merino y Sofía Cairó (Jugadoras del Año de la FIH en 2002, 2017 y 2026), Las Leonas como equipo (Mundiales 2002, 2010 y 2026, 6 medallas olímpicas), Norma Baylon (primera mujer con el Olimpia de Oro, 1962), Nora Vega (patín, dos Konex de Platino), Alejandra "Locomotora" Oliveras (campeona mundial de boxeo en cuatro categorías, murió el 28 de julio de 2025), Daniela Krukower (campeona mundial de judo 2003), Georgina Bardach y Serena Amato (bronces olímpicos de 2004 y 2000), y Mary Terán de Weiss e Ingeborg Mello (oros en los Panamericanos de 1951).
 
@@ -28,7 +28,7 @@ Igual que con Messi: "la mejor" no se puede demostrar con datos. Se muestra en q
 - **Encuesta Poliarquía de 2014** (1.000 casos, mejor deportista entre varones y mujeres): Aymar fue quinta con 9% y la única mujer entre los cinco primeros. Antes que ella quedaron Fangio (23%), Maradona (22%) y Messi (15%).
 - **Sondeo de lectores de La Nación de 2012:** Aymar 57% y Sabatini 32%. No es una muestra.
 - **Elección del deportista del siglo del Círculo de Periodistas Deportivos, diciembre de 1999:** las cinco candidaturas eran de varones. Sabatini y Simonetto recibieron distinciones especiales.
-- **Olimpia de Oro:** de 1954 a 2025 lo ganó una mujer o un equipo de mujeres en 11 ediciones. En las otras 61, solo varones.
+- **Olimpia de Oro:** de 1954 a 2025 lo ganó una mujer o un equipo de mujeres en al menos 11 ediciones (cuatro, 1995, 1998, 2015 y 2017, solo están en Wikipedia). El de 2026 se entrega el 21 de diciembre.
 - **Konex de Brillante:** Sabatini es la única mujer en cinco ediciones.
 
 ## Contexto (de las tablas de Datina)
@@ -41,13 +41,13 @@ Igual que con Messi: "la mejor" no se puede demostrar con datos. Se muestra en q
 ## Tres premisas posibles para el guion
 
 1. **La de Messi:** "¿Quién es la mejor deportista argentina de la historia?". Aymar, Sabatini y Pareto, cada una primera en algo distinto: la mejor del mundo más veces, el único Grand Slam, el único oro individual. Termina en "¿Para vos quién es?".
-2. **La de los 40 años:** "¿Por qué pasaron 40 años sin medallas olímpicas de mujeres?". De Campbell (1936) y Simonetto (1948) a Sabatini (1988), y lo que cambió después: 13 de las 16 medallas con mujeres llegaron desde 2000.
-3. **La de las encuestas:** "¿Por qué la mejor deportista argentina nunca gana la encuesta del mejor deportista?". En 1999 no hubo ninguna mujer entre los cinco candidatos al deportista del siglo, y en 2014 Aymar fue quinta. Los premios a la mejor del mundo los tiene Aymar: 8, más que cualquier argentino.
+2. **La de los 40 años:** "¿Cuántas medallas olímpicas ganaron las argentinas?". De Campbell (1936) y Simonetto (1948) a Sabatini (1988), y lo que cambió después: 13 de las 16 medallas con mujeres llegaron desde 2000.
+3. **La de las encuestas:** "¿Cuántas mujeres entran entre los mejores deportistas argentinos?". En 1999 no hubo ninguna mujer entre los cinco candidatos al deportista del siglo, y en 2014 Aymar fue quinta. Los premios a la mejor del mundo los tiene Aymar: 8, más que cualquier argentino.
 
 ## Antes de grabar o publicar
 
 - **Olympedia estuvo caída durante la investigación.** Las medallas salen de la tabla que Datina ya bajó, pero las fichas de cada deportista conviene verlas de nuevo.
-- **Tienen confianza baja:** los títulos mundiales de Nora Vega, las defensas de Yésica Bopp y las semanas de Gisela Dulko como número 1. Quedan fuera de la voz.
+- **Tienen confianza baja:** los títulos mundiales de Nora Vega, las defensas de Yésica Bopp y lo de Simonetto atleta del siglo. Quedan fuera de la voz.
 - **Brea, Suárez y Dulko** llegaron al número 1 jugando en pareja. **Carranza y Bosco** ganaron en dupla mixta.
 - **Premios que no existían antes:** el de la FIH es de 1998, el ranking de la WTA de 1975 y el boxeo femenino profesional se habilitó en la Argentina en 2001. Una deportista de los años 40 no podía ganar nada de eso.
 - **El Olimpia 2026** se entrega el 21 de diciembre de 2026 y puede cambiar la cuenta.
