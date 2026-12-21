@@ -158,3 +158,13 @@ El autor pidió "videos de otros datos: petróleo, discapacidad, etc". Se hicier
 2. **Sin la comparación con una guerra:** pidió comparar las pensiones con las de alguna guerra. Esa comparación es la de una de las partes del debate político y el dato no la sostiene (el Reino Unido de 1922 tenía 21,6 pensiones de guerra cada mil habitantes y la Argentina hoy, 24,7): eligió dejarla afuera.
 3. **Piezas que comparten:** `src/videos/otros-datos/voz.tsx` tiene lo que NatalidadCompleto escribe adentro (la voz comparada palabra por palabra con el texto, `cue()`, el orden de los momentos y el bloque de sonido). `MapaGrisAnimado` y `disposicionGris` suman `alCostado`, para poner los rótulos al costado del mapa cuando arriba no entran: los videos anteriores dan los mismos cuadros.
 4. **Cuadro 15:** las barras de pensiones y los cien cuadrados de petróleo entran con la pregunta, para que la mitad de abajo no quede vacía en la vista previa.
+
+## PISA y sueldo docente, guiones gancheros (21 de diciembre de 2026)
+
+El autor pidió "sigamos explotando formatos populares: dos guiones gancheros de pruebas PISA en Argentina y en las provincias y sueldo docente en las provincias". Los dos siguen el de Salarios collage: una frase de portada que engancha, la pregunta de la ficha, dos o tres partes que empiezan con una pregunta y el final hacia datina.com.ar. Solo la voz: las escenas se piensan cuando el autor apruebe el texto.
+
+1. **PISA:** `scripts/guion-voz-pisa.mjs` escribe `guiones/pisa-voz.md`. Portada: "La nota más baja de la Argentina en matemática" (frena si el último puntaje deja de ser el más bajo de la serie, que empieza en 2006). El giro: la OCDE bajó más que la Argentina desde 2006, y por eso la distancia se achicó sin que la Argentina mejorara.
+2. **PISA no tiene provincias en el sitio:** la parte de las provincias usa Aprender 2025 (6° grado, la prueba nacional) y la voz lo dice. Nunca se comparan las dos pruebas.
+3. **Sueldo docente:** `scripts/guion-voz-docentes.mjs` escribe `guiones/docentes-voz.md`. Portada: "Mismo trabajo, casi el triple de sueldo" (Neuquén contra Misiones, un maestro de grado con 10 años de antigüedad). Dice la suma extraordinaria de Neuquén y frena si sin ella dejara de ser la primera.
+4. **Un cruce que el sitio no publica:** el sueldo de cada provincia en septiembre de 2025 contra Aprender 2025 en matemática. La correlación es casi nula (0,03, con la escala de `fuerza()` del sitio) y Neuquén, la que más pagaba, quedó 17 de 24. La voz dice que una relación no dice qué causa qué. Queda para que el autor decida si entra: es la parte más discutible.
+5. **Los datos:** los dos programas leen el sitio armado de `main` (`DATINA_RAIZ`), porque el `sitio/` de esta rama es anterior al sueldo de septiembre de 2026.

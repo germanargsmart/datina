@@ -1,0 +1,330 @@
+{
+  "trimestre": "septiembre de 2026",
+  "palabras": 217,
+  "frases": [
+    {
+      "id": "portada",
+      "texto": "Mismo trabajo, casi el triple de sueldo."
+    },
+    {
+      "id": "pregunta",
+      "texto": "¿Cuánto cobra un maestro en cada provincia?"
+    },
+    {
+      "id": "cargo",
+      "texto": "Un maestro de grado con 10 años de antigüedad cobró en promedio 1,4 millones de pesos brutos por mes en septiembre de 2026."
+    },
+    {
+      "id": "primera",
+      "texto": "Donde más se cobra es Neuquén: 3,1 millones, más del doble del promedio del país."
+    },
+    {
+      "id": "extra",
+      "texto": "Con una suma extraordinaria de 645 mil pesos. Sin ella, igual sería la primera."
+    },
+    {
+      "id": "ultima",
+      "texto": "En el otro extremo está Misiones, con 1,1 millones."
+    },
+    {
+      "id": "veces",
+      "texto": "Un maestro de Neuquén cobra casi el triple de lo que cobra uno de Misiones."
+    },
+    {
+      "id": "gancho-tiempo",
+      "texto": "¿Y cobran más que antes?"
+    },
+    {
+      "id": "tiempo",
+      "texto": "Descontada la inflación, el sueldo promedio de un maestro está 25,4% debajo del de septiembre de 2017."
+    },
+    {
+      "id": "fonid",
+      "texto": "El peor momento fue marzo de 2024, el primer trimestre sin el Fondo Nacional de Incentivo Docente."
+    },
+    {
+      "id": "anio",
+      "texto": "En el último año casi no cambió: 0,7% menos."
+    },
+    {
+      "id": "gancho-cruce",
+      "texto": "¿Las provincias que pagan más tienen mejores resultados?"
+    },
+    {
+      "id": "cruce",
+      "texto": "En 2025, Neuquén era la que más pagaba. En la prueba Aprender de ese año, en matemática de sexto grado, quedó en el puesto 17 de 24."
+    },
+    {
+      "id": "relacion",
+      "texto": "Entre las 24, la relación entre el sueldo del maestro y el resultado es casi nula."
+    },
+    {
+      "id": "causa",
+      "texto": "Lo que sale en una prueba depende de muchas cosas. Y una relación no dice qué causa qué."
+    },
+    {
+      "id": "publico",
+      "texto": "¿Cuánto cobra un maestro en tu provincia?"
+    },
+    {
+      "id": "sitio",
+      "texto": "Buscalo en datina.com.ar."
+    }
+  ],
+  "pantalla": {
+    "portada": {
+      "a": "Mismo trabajo,",
+      "b": "CASI EL TRIPLE",
+      "c": "de sueldo"
+    },
+    "provincias": [
+      {
+        "codigo": "58",
+        "valor": 3054407.2811,
+        "extra": 644817.7202
+      },
+      {
+        "codigo": "78",
+        "valor": 2046992.9794,
+        "extra": 0
+      },
+      {
+        "codigo": "94",
+        "valor": 1745341.9928,
+        "extra": 0
+      },
+      {
+        "codigo": "14",
+        "valor": 1695704.3589,
+        "extra": 0
+      },
+      {
+        "codigo": "62",
+        "valor": 1558498.2766,
+        "extra": 0
+      },
+      {
+        "codigo": "42",
+        "valor": 1532120.8274,
+        "extra": 0
+      },
+      {
+        "codigo": "82",
+        "valor": 1516358.4014,
+        "extra": 0
+      },
+      {
+        "codigo": "26",
+        "valor": 1515199.9255,
+        "extra": 0
+      },
+      {
+        "codigo": "70",
+        "valor": 1479189.7513,
+        "extra": 0
+      },
+      {
+        "codigo": "18",
+        "valor": 1469723.3893,
+        "extra": 0
+      },
+      {
+        "codigo": "02",
+        "valor": 1453021.0665,
+        "extra": 0
+      },
+      {
+        "codigo": "66",
+        "valor": 1441723,
+        "extra": 0
+      },
+      {
+        "codigo": "34",
+        "valor": 1380412.453,
+        "extra": 0
+      },
+      {
+        "codigo": "74",
+        "valor": 1312915.0642,
+        "extra": 0
+      },
+      {
+        "codigo": "22",
+        "valor": 1299677.1501,
+        "extra": 0
+      },
+      {
+        "codigo": "86",
+        "valor": 1293191.2463,
+        "extra": 0
+      },
+      {
+        "codigo": "50",
+        "valor": 1291566.6131,
+        "extra": 100000
+      },
+      {
+        "codigo": "06",
+        "valor": 1278014.252,
+        "extra": 0
+      },
+      {
+        "codigo": "90",
+        "valor": 1200714.1611,
+        "extra": 0
+      },
+      {
+        "codigo": "38",
+        "valor": 1194719.878,
+        "extra": 0
+      },
+      {
+        "codigo": "46",
+        "valor": 1181330.92,
+        "extra": 0
+      },
+      {
+        "codigo": "30",
+        "valor": 1158234.3457,
+        "extra": 0
+      },
+      {
+        "codigo": "10",
+        "valor": 1127400.7165,
+        "extra": 0
+      },
+      {
+        "codigo": "54",
+        "valor": 1089087.5743,
+        "extra": 0
+      }
+    ],
+    "pais": 1396119,
+    "cruce": {
+      "periodo": "2025-09",
+      "r": 0.03,
+      "puntos": [
+        {
+          "codigo": "06",
+          "sueldo": 1315584.2,
+          "aprender": 56.3
+        },
+        {
+          "codigo": "10",
+          "sueldo": 1111180.7,
+          "aprender": 45.8
+        },
+        {
+          "codigo": "22",
+          "sueldo": 1571221.1,
+          "aprender": 38.4
+        },
+        {
+          "codigo": "26",
+          "sueldo": 1441726.7,
+          "aprender": 56
+        },
+        {
+          "codigo": "02",
+          "sueldo": 1478587.2,
+          "aprender": 74.5
+        },
+        {
+          "codigo": "14",
+          "sueldo": 1582048.3,
+          "aprender": 64.3
+        },
+        {
+          "codigo": "18",
+          "sueldo": 1647477.8,
+          "aprender": 51.3
+        },
+        {
+          "codigo": "30",
+          "sueldo": 1233917,
+          "aprender": 53.5
+        },
+        {
+          "codigo": "34",
+          "sueldo": 1291552.3,
+          "aprender": 57.3
+        },
+        {
+          "codigo": "38",
+          "sueldo": 1207730.3,
+          "aprender": 54.6
+        },
+        {
+          "codigo": "42",
+          "sueldo": 1478754.9,
+          "aprender": 57.4
+        },
+        {
+          "codigo": "46",
+          "sueldo": 1225870.1,
+          "aprender": 46.4
+        },
+        {
+          "codigo": "50",
+          "sueldo": 1312918.2,
+          "aprender": 55
+        },
+        {
+          "codigo": "54",
+          "sueldo": 1104683.3,
+          "aprender": 46.5
+        },
+        {
+          "codigo": "58",
+          "sueldo": 2669641.6,
+          "aprender": 48.2
+        },
+        {
+          "codigo": "62",
+          "sueldo": 1718876.2,
+          "aprender": 53.7
+        },
+        {
+          "codigo": "66",
+          "sueldo": 1484705.7,
+          "aprender": 51
+        },
+        {
+          "codigo": "70",
+          "sueldo": 1438719.6,
+          "aprender": 48
+        },
+        {
+          "codigo": "74",
+          "sueldo": 1379370,
+          "aprender": 54.2
+        },
+        {
+          "codigo": "78",
+          "sueldo": 2125246.5,
+          "aprender": 49.1
+        },
+        {
+          "codigo": "82",
+          "sueldo": 1405736.9,
+          "aprender": 54.2
+        },
+        {
+          "codigo": "86",
+          "sueldo": 1225239.9,
+          "aprender": 46.2
+        },
+        {
+          "codigo": "94",
+          "sueldo": 1991457.2,
+          "aprender": 56.2
+        },
+        {
+          "codigo": "90",
+          "sueldo": 1152214.9,
+          "aprender": 44.7
+        }
+      ]
+    }
+  }
+}
