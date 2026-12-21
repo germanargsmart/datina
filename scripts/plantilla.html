@@ -3996,14 +3996,16 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <h2>Mapa de creencias</h2>
     <div class="tema-intro">
       <p class="pregunta">¿En qué creen los argentinos?</p>
-      <p>Lo que contestan sobre su religión en cuatro encuestas, Latinobarómetro desde {{mapa_creencias.lb_desde}}, LAPOP, Pew y el CEIL-CONICET, por año y por zona, y lo que dicen los expertos de V-Dem sobre la libertad de religión desde {{mapa_creencias.vdem_desde}}. Lo que piensan de la democracia está en <a href="salud-democratica">Salud democrática</a>.</p>
+      <p>Lo que contestan sobre su religión en cuatro encuestas, Latinobarómetro desde {{mapa_creencias.lb_desde}}, LAPOP, Pew y el CEIL-CONICET, por año y por zona, cómo cambió en otros países de América Latina, y lo que dicen los expertos de V-Dem sobre la libertad de religión desde {{mapa_creencias.vdem_desde}}. Lo que piensan de la democracia está en <a href="salud-democratica">Salud democrática</a>.</p>
     </div>
     <!-- 29 de noviembre de 2026 (pedido del autor): docs/roadmap/DEMOCRACIA_RELIGION.md. El mismo diseño que Salud democrática (la propuesta A
          de las maquetas), con lo común en encuestas.js. Lo que cambia con los datos lo escribe creencias.js, desde datos/mapa_creencias.json -->
     <div class="rt sd" id="mc" aria-busy="true">
       <div class="rt-barra sd-barra">
-        <div class="conmutador sd-vistas" role="group" aria-label="Qué se muestra" data-propio style="--n:2">
+        <!-- Países: 21 de diciembre de 2026, pedido del autor -->
+        <div class="conmutador sd-vistas" role="group" aria-label="Qué se muestra" data-propio style="--n:3">
           <button type="button" data-vista="encuestas" aria-pressed="true">Encuestas</button>
+          <button type="button" data-vista="paises" aria-pressed="false">Países</button>
           <button type="button" data-vista="libertad" aria-pressed="false">Libertad</button>
         </div>
         <label class="selector-ficha sd-sel" id="mc-ind-caja"><span class="solo-lector">Pregunta</span><select id="mc-ind"></select></label>
@@ -4036,7 +4038,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie rt-pie sd-pie">
         <div><p class="sd-pie-tit">Fuentes</p>
           <dl class="sd-pie-lista">
-            <div><dt>Latinobarómetro</dt><dd>{{mapa_creencias.lb_desde}} a {{mapa_creencias.lb_hasta}}, calculado con los microdatos de cada oleada.</dd></div>
+            <div><dt>Latinobarómetro</dt><dd>{{mapa_creencias.lb_desde}} a {{mapa_creencias.lb_hasta}}, calculado con los microdatos de cada oleada. En Países, la última medición es la que publica su informe <a href="https://www.latinobarometro.org/documents/religion-en-2025-2026--visita-del-papa-a-america-latina.pdf" rel="noopener">La religión en América Latina</a>.</dd></div>
             <div><dt>LAPOP</dt><dd>Barómetro de las Américas, Vanderbilt University, calculado con los microdatos de cada ronda (cada una con su DOI en la tabla).</dd></div>
             <div><dt>Pew Research Center</dt><dd>Global Attitudes y Religion in Latin America, con las bases de la ARDA (Association of Religion Data Archives), y las cifras publicadas de su encuesta de religión más reciente y de sus índices de restricciones a la religión de {{mapa_creencias.pew_restricciones}}. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</dd></div>
             <div><dt>CEIL-CONICET</dt><dd>Encuestas sobre Creencias y Actitudes Religiosas de {{mapa_creencias.conicet_desde}} y {{mapa_creencias.conicet_hasta}} (Mallimaci, Esquivel y Giménez Béliveau, Sociedad y Religión, con licencia CC BY-NC-SA 4.0).</dd></div>
@@ -4057,6 +4059,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
           <li>La oleada 2020 de Latinobarómetro va hueca en las preguntas de religión: muchos no contestan, y la región y la ciudad de la encuesta no coinciden.</li>
           <li>El margen de LAPOP sale del diseño de su muestra. El de Latinobarómetro y Pew es el de una muestra simple, un piso: el real es mayor. Las cifras publicadas por Pew y por el CEIL-CONICET no tienen margen.</li>
           <li>Las zonas son las cuatro de Pew. Ninguna encuesta está diseñada para dar cifras por zona: se juntan varios años y cada zona se compara con el país en esos mismos años. Las regiones del CEIL-CONICET son otras.</li>
+          <li>Países compara solo los que Latinobarómetro encuestó en su primera oleada. El promedio es simple: cada país pesa lo mismo, tenga la población que tenga. La última medición no tiene microdatos ni margen, y no está en la vista Encuestas.</li>
           <li>La libertad de religión de V-Dem sale de lo que contestan unos pocos expertos por año: un solo cambio de respuesta mueve el valor.</li>
         </ul>
       </details>
