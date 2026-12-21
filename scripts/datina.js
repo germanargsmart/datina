@@ -1342,6 +1342,12 @@ const TX = {
     (dpt.olim_mt_oro_max > 1 ? ` ${lista(dpt.olim_mt_oro_quienes.map((q, i) => `${q} (${inicialMin(dpt.olim_mt_oro_deportes[i])}, ` +
       `${lista(dpt.olim_mt_oro_detalle[i].split(" · ").filter(x => x.endsWith("oro")).map(x => x.slice(0, 4)))})`))} ` +
       `${dpt.olim_mt_oro_quienes.length > 1 ? "son los únicos" : "es el único"} con ${n0(dpt.olim_mt_oro_max)} medallas de oro.` : ""),
+  // las candidatas a mejor deportista argentina (20 de diciembre de 2026): los oros con una mujer pueden ser de años distintos
+  "dep-candidatas": `${dpt.dpc_fih_quien} fue elegida ${n0(dpt.dpc_fih_max)} veces la mejor jugadora del mundo de la FIH, más que cualquier otra persona en el hockey. ` +
+    `${lista(dpt.dpc_oros.map((q, i) => `${q} (${inicialMin(dpt.dpc_oros_dep[i])})`))} ${dpt.dpc_oros.length > 1 ? "ganaron" : "ganó"}` +
+    `${new Set(dpt.dpc_oros_anios).size === 1 ? ` en ${dpt.dpc_oros_anios[0]}` : ""} ${dpt.dpc_oros.length > 1 ? "los únicos oros olímpicos" : "el único oro olímpico"} con una mujer argentina. ` +
+    `De las ${n0(dpt.olim_medallas)} medallas olímpicas de verano de la Argentina, ${n0(dpt.dpc_med_mujeres)} son de pruebas de mujeres o mixtas, ` +
+    `y antes de 2000 hubo ${n0(dpt.dpc_med_siglo20)}${dpt.dpc_med_siglo20_plata ? ", todas de plata" : ""}.`,
   // la Selección en los Mundiales (13 de diciembre de 2026, segundo PR de Deportes)
   "mund-instancia": `La Argentina jugó ${n0(dpt.fut_jugados)} de los ${n0(dpt.fut_mundiales)} Mundiales y fue campeona en ${lista(dpt.fut_titulos.map(String))}. ` +
     `Perdió la final en ${lista(dpt.fut_finales_perdidas.map(String))}` +
@@ -3999,6 +4005,8 @@ const CLAVE = {
   "f-olimpicos-medallistas": [n0(dpt.olim_mt_max), `medallas olímpicas ganó${dpt.olim_mt_max_quienes.length > 1 ? "ron" : ""} ${lista(dpt.olim_mt_max_quienes)}` +
     `${dpt.olim_mt_max_quienes.length > 1 ? " cada uno" : ""}, la mayor cantidad entre los deportistas argentinos, de ${dpt.olim_ini} a ${dpt.olim_ult}`,
     `medallas${dpt.olim_mt_max_quienes.length > 1 ? " cada uno" : ""}: ${lista(dpt.olim_mt_max_quienes)}`],
+  "f-deportistas-candidatas": [n0(dpt.dpc_fih_max), `veces fue elegida ${dpt.dpc_fih_quien} la mejor jugadora del mundo de la FIH, de ${dpt.dpc_fih_ini} a ${dpt.dpc_fih_fin}, más que cualquier otra persona en el hockey`,
+    `veces la mejor del mundo: ${dpt.dpc_fih_quien}`],
   "f-mundiales-instancia": [n0(dpt.fut_titulos.length), `Copas del Mundo ganó la Argentina: ${lista(dpt.fut_titulos.map(String))}`,
     `Copas del Mundo: ${lista(dpt.fut_titulos.map(String))}`],
   "f-mundiales-partidos": [n0(dpt.fut_g), `partidos ganó la Argentina en los Mundiales, de los ${n0(dpt.fut_pj)} que jugó de ${dpt.fut_mund_ini} a ${dpt.fut_mund_ult}`,

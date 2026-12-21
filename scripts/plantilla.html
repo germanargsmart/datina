@@ -3190,6 +3190,17 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuente: Olympedia (OlyMADMen), Argentina en los Juegos Olímpicos</span><a href="datos/olimpicos_ediciones.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
+    <h2 class="bloque-grupo" id="g-deportistas">Las deportistas</h2>
+
+    <article class="ficha ancha" id="f-deportistas-candidatas">
+      <h2>¿En qué es primera cada candidata a mejor deportista argentina?</h2>
+      <p class="ficha-sub">Récords, premios y medallas olímpicas de las deportistas argentinas que más se nombran como las mejores de la historia, {{deportes.dpc_ini}} a {{deportes.dpc_fin}}</p>
+      <div class="grafico dep-tablero" data-g="dep-candidatas" data-forma="barras" style="--filas:12"></div>
+      <p class="lead" data-t="dep-candidatas"></p>
+      <p class="nota" data-t="dep-candidatas-nota"></p>
+      <div class="pie"><span>Fuentes: Olympedia (OlyMADMen) para las medallas olímpicas, y FIH, WTA, IJF, Fundación Konex, Guinness World Records, FIP, Comité Olímpico Argentino y la prensa con fecha para lo demás, citados en cada fila</span><a href="datos/deportistas_marcas.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
     <h2 class="bloque-grupo" id="g-seleccion">La Selección</h2>
 
     <article class="ficha ancha" id="f-mundiales-instancia">
