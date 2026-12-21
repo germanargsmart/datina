@@ -1,8 +1,8 @@
 # Voz: ¿Cuánto cobra un maestro en cada provincia?
 
-Lo escribe `node scripts/guion-voz-docentes.mjs` con el dato de septiembre de 2026 y Aprender 2025: no se edita a mano.
+Lo escribe `node scripts/guion-voz-docentes.mjs` con el dato de septiembre de 2026: no se edita a mano.
 
-217 palabras, unos 87 segundos a ritmo tranquilo.
+148 palabras, unos 59 segundos a ritmo tranquilo.
 
 1. Mismo trabajo, casi el triple de sueldo.
 
@@ -26,19 +26,10 @@ Lo escribe `node scripts/guion-voz-docentes.mjs` con el dato de septiembre de 20
 
 11. En el último año casi no cambió: 0,7% menos.
 
-12. ¿Las provincias que pagan más tienen mejores resultados?
+12. ¿Cuánto cobra un maestro en tu provincia?
 
-13. En 2025, Neuquén era la que más pagaba. En la prueba Aprender de ese año, en matemática de sexto grado, quedó en el puesto 17 de 24.
-
-14. Entre las 24, la relación entre el sueldo del maestro y el resultado es casi nula.
-
-15. Lo que sale en una prueba depende de muchas cosas. Y una relación no dice qué causa qué.
-
-16. ¿Cuánto cobra un maestro en tu provincia?
-
-17. Buscalo en datina.com.ar.
+13. Buscalo en datina.com.ar.
 
 ## Fuentes, para la pantalla y la descripción
 
 - Sueldo: Coordinación General de Estudio de Costos del Sistema Educativo (CGECSE), Secretaría de Educación, series del salario docente, e INDEC, índice de precios al consumidor. Es un cargo de referencia, no el promedio de lo que cobran los docentes. El país es el promedio ponderado de la fuente.
-- Cruce: el sueldo de 2025 (trimestre de septiembre, descontada la inflación) contra Aprender 2025, 6 grado de primaria, porcentaje con nivel satisfactorio o avanzado en matemática. Correlación de 0,03 entre las 24 jurisdicciones (casi nula, con la escala del sitio). El sitio no publica este cruce: es solo del video.

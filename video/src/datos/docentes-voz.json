@@ -1,6 +1,6 @@
 {
   "trimestre": "septiembre de 2026",
-  "palabras": 217,
+  "palabras": 148,
   "frases": [
     {
       "id": "portada",
@@ -45,22 +45,6 @@
     {
       "id": "anio",
       "texto": "En el último año casi no cambió: 0,7% menos."
-    },
-    {
-      "id": "gancho-cruce",
-      "texto": "¿Las provincias que pagan más tienen mejores resultados?"
-    },
-    {
-      "id": "cruce",
-      "texto": "En 2025, Neuquén era la que más pagaba. En la prueba Aprender de ese año, en matemática de sexto grado, quedó en el puesto 17 de 24."
-    },
-    {
-      "id": "relacion",
-      "texto": "Entre las 24, la relación entre el sueldo del maestro y el resultado es casi nula."
-    },
-    {
-      "id": "causa",
-      "texto": "Lo que sale en una prueba depende de muchas cosas. Y una relación no dice qué causa qué."
     },
     {
       "id": "publico",
@@ -199,132 +183,6 @@
         "extra": 0
       }
     ],
-    "pais": 1396119,
-    "cruce": {
-      "periodo": "2025-09",
-      "r": 0.03,
-      "puntos": [
-        {
-          "codigo": "06",
-          "sueldo": 1315584.2,
-          "aprender": 56.3
-        },
-        {
-          "codigo": "10",
-          "sueldo": 1111180.7,
-          "aprender": 45.8
-        },
-        {
-          "codigo": "22",
-          "sueldo": 1571221.1,
-          "aprender": 38.4
-        },
-        {
-          "codigo": "26",
-          "sueldo": 1441726.7,
-          "aprender": 56
-        },
-        {
-          "codigo": "02",
-          "sueldo": 1478587.2,
-          "aprender": 74.5
-        },
-        {
-          "codigo": "14",
-          "sueldo": 1582048.3,
-          "aprender": 64.3
-        },
-        {
-          "codigo": "18",
-          "sueldo": 1647477.8,
-          "aprender": 51.3
-        },
-        {
-          "codigo": "30",
-          "sueldo": 1233917,
-          "aprender": 53.5
-        },
-        {
-          "codigo": "34",
-          "sueldo": 1291552.3,
-          "aprender": 57.3
-        },
-        {
-          "codigo": "38",
-          "sueldo": 1207730.3,
-          "aprender": 54.6
-        },
-        {
-          "codigo": "42",
-          "sueldo": 1478754.9,
-          "aprender": 57.4
-        },
-        {
-          "codigo": "46",
-          "sueldo": 1225870.1,
-          "aprender": 46.4
-        },
-        {
-          "codigo": "50",
-          "sueldo": 1312918.2,
-          "aprender": 55
-        },
-        {
-          "codigo": "54",
-          "sueldo": 1104683.3,
-          "aprender": 46.5
-        },
-        {
-          "codigo": "58",
-          "sueldo": 2669641.6,
-          "aprender": 48.2
-        },
-        {
-          "codigo": "62",
-          "sueldo": 1718876.2,
-          "aprender": 53.7
-        },
-        {
-          "codigo": "66",
-          "sueldo": 1484705.7,
-          "aprender": 51
-        },
-        {
-          "codigo": "70",
-          "sueldo": 1438719.6,
-          "aprender": 48
-        },
-        {
-          "codigo": "74",
-          "sueldo": 1379370,
-          "aprender": 54.2
-        },
-        {
-          "codigo": "78",
-          "sueldo": 2125246.5,
-          "aprender": 49.1
-        },
-        {
-          "codigo": "82",
-          "sueldo": 1405736.9,
-          "aprender": 54.2
-        },
-        {
-          "codigo": "86",
-          "sueldo": 1225239.9,
-          "aprender": 46.2
-        },
-        {
-          "codigo": "94",
-          "sueldo": 1991457.2,
-          "aprender": 56.2
-        },
-        {
-          "codigo": "90",
-          "sueldo": 1152214.9,
-          "aprender": 44.7
-        }
-      ]
-    }
+    "pais": 1396119
   }
 }
