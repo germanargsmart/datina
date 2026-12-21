@@ -1347,7 +1347,7 @@ const TX = {
     `${lista(dpt.dpc_oros.map((q, i) => `${q} (${inicialMin(dpt.dpc_oros_dep[i])})`))} ${dpt.dpc_oros.length > 1 ? "ganaron" : "ganó"}` +
     `${new Set(dpt.dpc_oros_anios).size === 1 ? ` en ${dpt.dpc_oros_anios[0]}` : ""} ${dpt.dpc_oros.length > 1 ? "los únicos oros olímpicos" : "el único oro olímpico"} con una mujer argentina. ` +
     `De las ${n0(dpt.olim_medallas)} medallas olímpicas de verano de la Argentina, ${n0(dpt.dpc_med_mujeres)} son de pruebas de mujeres o mixtas, ` +
-    `y en el siglo XX hubo ${n0(dpt.dpc_med_siglo20)}${dpt.dpc_med_siglo20_plata ? ", todas de plata" : ""}.`,
+    `y antes de 2000 hubo ${n0(dpt.dpc_med_siglo20)}${dpt.dpc_med_siglo20_plata ? ", todas de plata" : ""}.`,
   // la Selección en los Mundiales (13 de diciembre de 2026, segundo PR de Deportes)
   "mund-instancia": `La Argentina jugó ${n0(dpt.fut_jugados)} de los ${n0(dpt.fut_mundiales)} Mundiales y fue campeona en ${lista(dpt.fut_titulos.map(String))}. ` +
     `Perdió la final en ${lista(dpt.fut_finales_perdidas.map(String))}` +

@@ -35,7 +35,7 @@ Igual que con Messi: "la mejor" no se puede demostrar con datos. Se muestra en q
 
 - **El reparto de las 80 medallas olímpicas de verano** (de 1924 a 2024): 14 son en pruebas de mujeres y 2 en vela mixta.
 - **Los oros con mujeres son dos, los dos de 2016:** Pareto y Carranza.
-- **Siglo XX:** las mujeres ganaron tres medallas, todas de plata e individuales (Campbell, Simonetto y Sabatini). Entre 1948 y 1988 pasaron 40 años sin ninguna.
+- **Antes de 2000** (sin contar Sídney 2000, que todavía era siglo XX): las mujeres ganaron tres medallas, todas de plata e individuales (Campbell, Simonetto y Sabatini). Entre 1948 y 1988 pasaron 40 años sin ninguna.
 - **Delegaciones:** hasta 1932 la Argentina no llevó mujeres a los Juegos. En 1936 llevó una: Campbell.
 
 ## Tres premisas posibles para el guion
