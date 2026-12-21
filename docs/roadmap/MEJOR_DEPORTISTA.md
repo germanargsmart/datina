@@ -68,6 +68,6 @@ Igual que con Messi: "la mejor" no se puede demostrar con datos. Se muestra en q
 
 ## El guion (20 de diciembre de 2026)
 
-- **La premisa que eligió el autor:** Luciana Aymar, con la pregunta en masculino genérico, "¿Quién es el mejor deportista argentino de la historia?". La voz va de Messi, Maradona y Fangio al número que comparten Messi y Aymar: 8 Balones de Oro y 8 premios de la FIH.
+- **La premisa que eligió el autor:** Luciana Aymar, con la pregunta en masculino genérico, "¿Quién es el mejor deportista argentino de la historia?". La voz va de Messi, Maradona y Fangio al número que comparten Messi y Aymar: 8 Balones de Oro y 8 premios de la FIH. El cierre toma partido, por pedido del autor ("me gustaría que diga que es la mejor para polemizar"): "Entonces: la mejor de todos es Luciana Aymar". Es una opinión sostenida por una medida, y el título sigue siendo una pregunta.
 - **La portada:** el autor pidió un video de Aymar abrazada o ganando algo que se congele en la pregunta. No hay video libre, así que se arma con cinco fotos de Wikimedia Commons (CC BY 2.0) de la final del Champions Trophy 2010, pasadas como un video y congeladas en Aymar abrazada con Soledad García y la copa.
 - **Dónde está:** en `video/`, que vive en la rama de los videos (`claude/remotion`) y no en esta. El programa es `video/scripts/guion-voz-aymar.mjs` y escribe `video/guiones/aymar-voz.md`. Lee una copia del CSV de las candidatas en `video/datos/deportes/`. Los tres archivos están sin commit en esa rama.
