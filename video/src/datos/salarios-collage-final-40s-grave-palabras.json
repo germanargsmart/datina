@@ -1,0 +1,65 @@
+[
+  {
+    "text": "¿Cuánto",
+    "startMs": 0,
+    "endMs": 250,
+    "timestampMs": 0,
+    "confidence": 1
+  },
+  {
+    "text": "se",
+    "startMs": 286,
+    "endMs": 357,
+    "timestampMs": 286,
+    "confidence": 1
+  },
+  {
+    "text": "gana",
+    "startMs": 393,
+    "endMs": 571,
+    "timestampMs": 393,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 607,
+    "endMs": 643,
+    "timestampMs": 607,
+    "confidence": 1
+  },
+  {
+    "text": "tu",
+    "startMs": 679,
+    "endMs": 714,
+    "timestampMs": 679,
+    "confidence": 1
+  },
+  {
+    "text": "provincia?",
+    "startMs": 786,
+    "endMs": 1571,
+    "timestampMs": 786,
+    "confidence": 1
+  },
+  {
+    "text": "Buscala",
+    "startMs": 1643,
+    "endMs": 1929,
+    "timestampMs": 1643,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 1964,
+    "endMs": 2000,
+    "timestampMs": 1964,
+    "confidence": 1
+  },
+  {
+    "text": "datina.com.ar.",
+    "startMs": 2107,
+    "endMs": 3714,
+    "timestampMs": 2107,
+    "confidence": 1
+  }
+]

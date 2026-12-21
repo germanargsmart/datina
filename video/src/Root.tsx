@@ -20,6 +20,7 @@ import {
   DURACION_ACTO_TIEMPO,
 } from "./videos/salarios/historia/ActosPapel";
 import { conGuias } from "./estilo/zonas";
+import { DURACION_SALARIOS_COLLAGE, marcasSalariosCollage, SalariosCollage } from "./videos/salarios-collage/SalariosCollage";
 import { DURACION_PIEZAS_V2, PiezasV2 } from "./videos/prueba-piezas/PiezasV2";
 
 // Cada composición acepta la prop opcional mostrarGuias, que dibuja las zonas seguras (src/estilo/zonas.tsx)
@@ -54,6 +55,16 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1080}
           height={1920}
+        />
+        {/* collage de papel con la historia de SalariosHistoria y el cierre de marca (pedido del autor del 20/12/2026) */}
+        <Composition
+          id="SalariosCollage"
+          component={conGuias(SalariosCollage)}
+          durationInFrames={DURACION_SALARIOS_COLLAGE}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ marcas: marcasSalariosCollage }}
         />
         <Composition id="ActoMapa" component={ActoMapaG} durationInFrames={DURACION_ACTO_MAPA} fps={30} width={1080} height={1920} />
         <Composition

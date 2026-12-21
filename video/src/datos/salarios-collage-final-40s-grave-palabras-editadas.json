@@ -1,0 +1,56 @@
+{
+  "duracionMs": 3659,
+  "tramos": [
+    [
+      0,
+      3659
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "¿Cuánto",
+      "inicioMs": 40,
+      "finMs": 250
+    },
+    {
+      "texto": "se",
+      "inicioMs": 286,
+      "finMs": 357
+    },
+    {
+      "texto": "gana",
+      "inicioMs": 393,
+      "finMs": 571
+    },
+    {
+      "texto": "en",
+      "inicioMs": 607,
+      "finMs": 643
+    },
+    {
+      "texto": "tu",
+      "inicioMs": 679,
+      "finMs": 714
+    },
+    {
+      "texto": "provincia?",
+      "inicioMs": 786,
+      "finMs": 1571
+    },
+    {
+      "texto": "Buscala",
+      "inicioMs": 1643,
+      "finMs": 1929
+    },
+    {
+      "texto": "en",
+      "inicioMs": 1964,
+      "finMs": 2000
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 2107,
+      "finMs": 3659
+    }
+  ]
+}

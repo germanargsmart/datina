@@ -1,0 +1,886 @@
+{
+  "duracionMs": 56476,
+  "tramos": [
+    [
+      0,
+      56476
+    ]
+  ],
+  "palabras": [
+    {
+      "texto": "Mismo",
+      "inicioMs": 0,
+      "finMs": 232
+    },
+    {
+      "texto": "país,",
+      "inicioMs": 286,
+      "finMs": 643
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 920,
+      "finMs": 1071
+    },
+    {
+      "texto": "el",
+      "inicioMs": 1143,
+      "finMs": 1304
+    },
+    {
+      "texto": "triple",
+      "inicioMs": 1357,
+      "finMs": 1643
+    },
+    {
+      "texto": "de",
+      "inicioMs": 1714,
+      "finMs": 1768
+    },
+    {
+      "texto": "sueldo.",
+      "inicioMs": 1786,
+      "finMs": 2393
+    },
+    {
+      "texto": "¿Dónde",
+      "inicioMs": 2600,
+      "finMs": 2786
+    },
+    {
+      "texto": "se",
+      "inicioMs": 2821,
+      "finMs": 2857
+    },
+    {
+      "texto": "gana",
+      "inicioMs": 2929,
+      "finMs": 3071
+    },
+    {
+      "texto": "más",
+      "inicioMs": 3143,
+      "finMs": 3286
+    },
+    {
+      "texto": "en",
+      "inicioMs": 3357,
+      "finMs": 3429
+    },
+    {
+      "texto": "un",
+      "inicioMs": 3464,
+      "finMs": 3500
+    },
+    {
+      "texto": "empleo",
+      "inicioMs": 3607,
+      "finMs": 3786
+    },
+    {
+      "texto": "privado",
+      "inicioMs": 3857,
+      "finMs": 4143
+    },
+    {
+      "texto": "registrado?",
+      "inicioMs": 4321,
+      "finMs": 5143
+    },
+    {
+      "texto": "En",
+      "inicioMs": 5214,
+      "finMs": 5286
+    },
+    {
+      "texto": "todo",
+      "inicioMs": 5357,
+      "finMs": 5429
+    },
+    {
+      "texto": "el",
+      "inicioMs": 5464,
+      "finMs": 5500
+    },
+    {
+      "texto": "país,",
+      "inicioMs": 5571,
+      "finMs": 5929
+    },
+    {
+      "texto": "el",
+      "inicioMs": 5964,
+      "finMs": 6000
+    },
+    {
+      "texto": "salario",
+      "inicioMs": 6071,
+      "finMs": 6357
+    },
+    {
+      "texto": "bruto",
+      "inicioMs": 6393,
+      "finMs": 6571
+    },
+    {
+      "texto": "promedio",
+      "inicioMs": 6643,
+      "finMs": 7000
+    },
+    {
+      "texto": "fue",
+      "inicioMs": 7071,
+      "finMs": 7143
+    },
+    {
+      "texto": "de",
+      "inicioMs": 7214,
+      "finMs": 7286
+    },
+    {
+      "texto": "2,4",
+      "inicioMs": 7429,
+      "finMs": 8071
+    },
+    {
+      "texto": "millones",
+      "inicioMs": 8143,
+      "finMs": 8429
+    },
+    {
+      "texto": "de",
+      "inicioMs": 8500,
+      "finMs": 8571
+    },
+    {
+      "texto": "pesos",
+      "inicioMs": 8643,
+      "finMs": 8786
+    },
+    {
+      "texto": "por",
+      "inicioMs": 8857,
+      "finMs": 8929
+    },
+    {
+      "texto": "mes",
+      "inicioMs": 9000,
+      "finMs": 9214
+    },
+    {
+      "texto": "en",
+      "inicioMs": 9286,
+      "finMs": 9357
+    },
+    {
+      "texto": "septiembre",
+      "inicioMs": 9429,
+      "finMs": 9857
+    },
+    {
+      "texto": "de",
+      "inicioMs": 9893,
+      "finMs": 9929
+    },
+    {
+      "texto": "2026.",
+      "inicioMs": 10000,
+      "finMs": 11143
+    },
+    {
+      "texto": "Donde",
+      "inicioMs": 11214,
+      "finMs": 11429
+    },
+    {
+      "texto": "más",
+      "inicioMs": 11464,
+      "finMs": 11571
+    },
+    {
+      "texto": "se",
+      "inicioMs": 11643,
+      "finMs": 11714
+    },
+    {
+      "texto": "gana",
+      "inicioMs": 11786,
+      "finMs": 12000
+    },
+    {
+      "texto": "es",
+      "inicioMs": 12143,
+      "finMs": 12214
+    },
+    {
+      "texto": "Neuquén:",
+      "inicioMs": 12286,
+      "finMs": 13000
+    },
+    {
+      "texto": "4,5",
+      "inicioMs": 13040,
+      "finMs": 13786
+    },
+    {
+      "texto": "millones,",
+      "inicioMs": 13929,
+      "finMs": 14571
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 14643,
+      "finMs": 14786
+    },
+    {
+      "texto": "el",
+      "inicioMs": 14893,
+      "finMs": 15000
+    },
+    {
+      "texto": "doble",
+      "inicioMs": 15096,
+      "finMs": 15286
+    },
+    {
+      "texto": "del",
+      "inicioMs": 15357,
+      "finMs": 15429
+    },
+    {
+      "texto": "promedio",
+      "inicioMs": 15500,
+      "finMs": 15786
+    },
+    {
+      "texto": "del",
+      "inicioMs": 15857,
+      "finMs": 15929
+    },
+    {
+      "texto": "país.",
+      "inicioMs": 16000,
+      "finMs": 16571
+    },
+    {
+      "texto": "Le",
+      "inicioMs": 16607,
+      "finMs": 16643
+    },
+    {
+      "texto": "siguen",
+      "inicioMs": 16714,
+      "finMs": 16929
+    },
+    {
+      "texto": "Santa",
+      "inicioMs": 17000,
+      "finMs": 17214
+    },
+    {
+      "texto": "Cruz,",
+      "inicioMs": 17286,
+      "finMs": 17643
+    },
+    {
+      "texto": "Chubut",
+      "inicioMs": 17679,
+      "finMs": 18071
+    },
+    {
+      "texto": "y",
+      "inicioMs": 18107,
+      "finMs": 18143
+    },
+    {
+      "texto": "Tierra",
+      "inicioMs": 18214,
+      "finMs": 18429
+    },
+    {
+      "texto": "del",
+      "inicioMs": 18500,
+      "finMs": 18571
+    },
+    {
+      "texto": "Fuego:",
+      "inicioMs": 18643,
+      "finMs": 19143
+    },
+    {
+      "texto": "las",
+      "inicioMs": 19250,
+      "finMs": 19357
+    },
+    {
+      "texto": "cuatro",
+      "inicioMs": 19393,
+      "finMs": 19643
+    },
+    {
+      "texto": "que",
+      "inicioMs": 19714,
+      "finMs": 19786
+    },
+    {
+      "texto": "más",
+      "inicioMs": 19857,
+      "finMs": 20000
+    },
+    {
+      "texto": "pagan",
+      "inicioMs": 20036,
+      "finMs": 20286
+    },
+    {
+      "texto": "están",
+      "inicioMs": 20429,
+      "finMs": 20643
+    },
+    {
+      "texto": "en",
+      "inicioMs": 20679,
+      "finMs": 20714
+    },
+    {
+      "texto": "la",
+      "inicioMs": 20750,
+      "finMs": 20786
+    },
+    {
+      "texto": "Patagonia.",
+      "inicioMs": 20857,
+      "finMs": 21536
+    },
+    {
+      "texto": "En",
+      "inicioMs": 21720,
+      "finMs": 21786
+    },
+    {
+      "texto": "el",
+      "inicioMs": 21821,
+      "finMs": 21857
+    },
+    {
+      "texto": "otro",
+      "inicioMs": 21893,
+      "finMs": 22000
+    },
+    {
+      "texto": "extremo,",
+      "inicioMs": 22071,
+      "finMs": 22500
+    },
+    {
+      "texto": "donde",
+      "inicioMs": 22571,
+      "finMs": 22786
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 22857,
+      "finMs": 23071
+    },
+    {
+      "texto": "se",
+      "inicioMs": 23143,
+      "finMs": 23214
+    },
+    {
+      "texto": "gana",
+      "inicioMs": 23286,
+      "finMs": 23429
+    },
+    {
+      "texto": "es",
+      "inicioMs": 23571,
+      "finMs": 23643
+    },
+    {
+      "texto": "Santiago",
+      "inicioMs": 23714,
+      "finMs": 24071
+    },
+    {
+      "texto": "del",
+      "inicioMs": 24143,
+      "finMs": 24214
+    },
+    {
+      "texto": "Estero:",
+      "inicioMs": 24286,
+      "finMs": 24786
+    },
+    {
+      "texto": "1,5",
+      "inicioMs": 24857,
+      "finMs": 25500
+    },
+    {
+      "texto": "millones.",
+      "inicioMs": 25571,
+      "finMs": 26286
+    },
+    {
+      "texto": "En",
+      "inicioMs": 26340,
+      "finMs": 26357
+    },
+    {
+      "texto": "Neuquén",
+      "inicioMs": 26429,
+      "finMs": 26714
+    },
+    {
+      "texto": "se",
+      "inicioMs": 26786,
+      "finMs": 26857
+    },
+    {
+      "texto": "gana",
+      "inicioMs": 26904,
+      "finMs": 27000
+    },
+    {
+      "texto": "casi",
+      "inicioMs": 27071,
+      "finMs": 27286
+    },
+    {
+      "texto": "el",
+      "inicioMs": 27393,
+      "finMs": 27500
+    },
+    {
+      "texto": "triple",
+      "inicioMs": 27536,
+      "finMs": 27786
+    },
+    {
+      "texto": "que",
+      "inicioMs": 27821,
+      "finMs": 27857
+    },
+    {
+      "texto": "en",
+      "inicioMs": 27893,
+      "finMs": 27929
+    },
+    {
+      "texto": "Santiago",
+      "inicioMs": 28000,
+      "finMs": 28286
+    },
+    {
+      "texto": "del",
+      "inicioMs": 28357,
+      "finMs": 28429
+    },
+    {
+      "texto": "Estero.",
+      "inicioMs": 28500,
+      "finMs": 29071
+    },
+    {
+      "texto": "De",
+      "inicioMs": 29107,
+      "finMs": 29143
+    },
+    {
+      "texto": "las",
+      "inicioMs": 29214,
+      "finMs": 29250
+    },
+    {
+      "texto": "24",
+      "inicioMs": 29286,
+      "finMs": 29643
+    },
+    {
+      "texto": "jurisdicciones,",
+      "inicioMs": 29714,
+      "finMs": 30500
+    },
+    {
+      "texto": "solo",
+      "inicioMs": 30571,
+      "finMs": 30714
+    },
+    {
+      "texto": "6",
+      "inicioMs": 30857,
+      "finMs": 31071
+    },
+    {
+      "texto": "superan",
+      "inicioMs": 31214,
+      "finMs": 31500
+    },
+    {
+      "texto": "el",
+      "inicioMs": 31571,
+      "finMs": 31643
+    },
+    {
+      "texto": "promedio",
+      "inicioMs": 31714,
+      "finMs": 31929
+    },
+    {
+      "texto": "del",
+      "inicioMs": 32000,
+      "finMs": 32071
+    },
+    {
+      "texto": "país:",
+      "inicioMs": 32143,
+      "finMs": 32643
+    },
+    {
+      "texto": "las",
+      "inicioMs": 32714,
+      "finMs": 32786
+    },
+    {
+      "texto": "cinco",
+      "inicioMs": 32857,
+      "finMs": 33000
+    },
+    {
+      "texto": "de",
+      "inicioMs": 33071,
+      "finMs": 33143
+    },
+    {
+      "texto": "la",
+      "inicioMs": 33179,
+      "finMs": 33214
+    },
+    {
+      "texto": "Patagonia",
+      "inicioMs": 33286,
+      "finMs": 33714
+    },
+    {
+      "texto": "y",
+      "inicioMs": 33857,
+      "finMs": 33929
+    },
+    {
+      "texto": "CABA.",
+      "inicioMs": 34000,
+      "finMs": 34500
+    },
+    {
+      "texto": "El",
+      "inicioMs": 34571,
+      "finMs": 34643
+    },
+    {
+      "texto": "centro,",
+      "inicioMs": 34714,
+      "finMs": 35143
+    },
+    {
+      "texto": "Cuyo",
+      "inicioMs": 35179,
+      "finMs": 35429
+    },
+    {
+      "texto": "y",
+      "inicioMs": 35500,
+      "finMs": 35536
+    },
+    {
+      "texto": "el",
+      "inicioMs": 35571,
+      "finMs": 35607
+    },
+    {
+      "texto": "norte",
+      "inicioMs": 35643,
+      "finMs": 35929
+    },
+    {
+      "texto": "quedan",
+      "inicioMs": 36071,
+      "finMs": 36286
+    },
+    {
+      "texto": "debajo.",
+      "inicioMs": 36357,
+      "finMs": 36929
+    },
+    {
+      "texto": "Y",
+      "inicioMs": 36980,
+      "finMs": 37000
+    },
+    {
+      "texto": "las",
+      "inicioMs": 37071,
+      "finMs": 37214
+    },
+    {
+      "texto": "siete",
+      "inicioMs": 37250,
+      "finMs": 37500
+    },
+    {
+      "texto": "que",
+      "inicioMs": 37571,
+      "finMs": 37643
+    },
+    {
+      "texto": "menos",
+      "inicioMs": 37714,
+      "finMs": 37929
+    },
+    {
+      "texto": "pagan",
+      "inicioMs": 38000,
+      "finMs": 38286
+    },
+    {
+      "texto": "están",
+      "inicioMs": 38429,
+      "finMs": 38786
+    },
+    {
+      "texto": "todas",
+      "inicioMs": 38857,
+      "finMs": 39071
+    },
+    {
+      "texto": "en",
+      "inicioMs": 39143,
+      "finMs": 39179
+    },
+    {
+      "texto": "el",
+      "inicioMs": 39214,
+      "finMs": 39286
+    },
+    {
+      "texto": "norte.",
+      "inicioMs": 39321,
+      "finMs": 39929
+    },
+    {
+      "texto": "¿Y",
+      "inicioMs": 40000,
+      "finMs": 40143
+    },
+    {
+      "texto": "se",
+      "inicioMs": 40214,
+      "finMs": 40286
+    },
+    {
+      "texto": "gana",
+      "inicioMs": 40357,
+      "finMs": 40500
+    },
+    {
+      "texto": "más",
+      "inicioMs": 40571,
+      "finMs": 40643
+    },
+    {
+      "texto": "que",
+      "inicioMs": 40714,
+      "finMs": 40786
+    },
+    {
+      "texto": "antes?",
+      "inicioMs": 41000,
+      "finMs": 41500
+    },
+    {
+      "texto": "Si",
+      "inicioMs": 41540,
+      "finMs": 41571
+    },
+    {
+      "texto": "descontamos",
+      "inicioMs": 41643,
+      "finMs": 42000
+    },
+    {
+      "texto": "la",
+      "inicioMs": 42036,
+      "finMs": 42071
+    },
+    {
+      "texto": "inflación,",
+      "inicioMs": 42107,
+      "finMs": 42714
+    },
+    {
+      "texto": "hoy",
+      "inicioMs": 42750,
+      "finMs": 42929
+    },
+    {
+      "texto": "el",
+      "inicioMs": 42964,
+      "finMs": 43000
+    },
+    {
+      "texto": "sueldo",
+      "inicioMs": 43071,
+      "finMs": 43286
+    },
+    {
+      "texto": "promedio",
+      "inicioMs": 43393,
+      "finMs": 43643
+    },
+    {
+      "texto": "compra",
+      "inicioMs": 43714,
+      "finMs": 44000
+    },
+    {
+      "texto": "18,8%",
+      "inicioMs": 44107,
+      "finMs": 45357
+    },
+    {
+      "texto": "más",
+      "inicioMs": 45500,
+      "finMs": 45643
+    },
+    {
+      "texto": "que",
+      "inicioMs": 45714,
+      "finMs": 45786
+    },
+    {
+      "texto": "en",
+      "inicioMs": 45821,
+      "finMs": 45857
+    },
+    {
+      "texto": "septiembre",
+      "inicioMs": 45929,
+      "finMs": 46357
+    },
+    {
+      "texto": "de",
+      "inicioMs": 46393,
+      "finMs": 46429
+    },
+    {
+      "texto": "1996.",
+      "inicioMs": 46500,
+      "finMs": 47929
+    },
+    {
+      "texto": "Pero",
+      "inicioMs": 47960,
+      "finMs": 48000
+    },
+    {
+      "texto": "está",
+      "inicioMs": 48071,
+      "finMs": 48214
+    },
+    {
+      "texto": "19,9%",
+      "inicioMs": 48321,
+      "finMs": 49714
+    },
+    {
+      "texto": "debajo",
+      "inicioMs": 49786,
+      "finMs": 50071
+    },
+    {
+      "texto": "de",
+      "inicioMs": 50107,
+      "finMs": 50143
+    },
+    {
+      "texto": "su",
+      "inicioMs": 50214,
+      "finMs": 50286
+    },
+    {
+      "texto": "mejor",
+      "inicioMs": 50357,
+      "finMs": 50571
+    },
+    {
+      "texto": "momento,",
+      "inicioMs": 50750,
+      "finMs": 51143
+    },
+    {
+      "texto": "en",
+      "inicioMs": 51214,
+      "finMs": 51286
+    },
+    {
+      "texto": "enero",
+      "inicioMs": 51393,
+      "finMs": 51571
+    },
+    {
+      "texto": "de",
+      "inicioMs": 51607,
+      "finMs": 51643
+    },
+    {
+      "texto": "2013.",
+      "inicioMs": 51714,
+      "finMs": 52557
+    },
+    {
+      "texto": "¿Cuánto",
+      "inicioMs": 52857,
+      "finMs": 53067
+    },
+    {
+      "texto": "se",
+      "inicioMs": 53103,
+      "finMs": 53174
+    },
+    {
+      "texto": "gana",
+      "inicioMs": 53210,
+      "finMs": 53388
+    },
+    {
+      "texto": "en",
+      "inicioMs": 53424,
+      "finMs": 53460
+    },
+    {
+      "texto": "tu",
+      "inicioMs": 53496,
+      "finMs": 53531
+    },
+    {
+      "texto": "provincia?",
+      "inicioMs": 53603,
+      "finMs": 54388
+    },
+    {
+      "texto": "Buscala",
+      "inicioMs": 54460,
+      "finMs": 54746
+    },
+    {
+      "texto": "en",
+      "inicioMs": 54781,
+      "finMs": 54817
+    },
+    {
+      "texto": "datina.com.ar.",
+      "inicioMs": 54924,
+      "finMs": 56476
+    }
+  ]
+}

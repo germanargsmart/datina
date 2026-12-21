@@ -23,12 +23,15 @@ const video = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Las voces de ElevenLabs que se usan (la elegida por el autor el 11 de diciembre de 2026: Claudio Antoci)
 const VOCES = {
   claudio: { id: "hVXoK5zuQfMOQB7NrIFY", nombre: "Claudio Antoci" },
+  // La voz diseñada que el autor eligió el 17 de diciembre de 2026 y usan los reels de inflación, petróleo y PBI.
+  // Se lee con --velocidad 1.12 --estabilidad 0.3
+  grave: { id: "s9GtCYvVNi3u3UZ3vYVh", nombre: "Datina - voz grave" },
 };
 const MODELO = "eleven_v4"; // el más natural en español. No tiene ajuste de velocidad: las pausas se acortan después
 // Palabra escrita (sin signos alrededor) -> cómo se le manda a la voz. Las cifras se mandan en palabras (cifra()):
 // con dígitos, los tiempos por carácter de ElevenLabs le dan a "2014" 0,16 s y el "dos mil catorce" queda dentro
 // de la palabra siguiente (prueba del 11 de diciembre de 2026).
-const DECIR = { OCDE: "o ce de e" };
+const DECIR = { OCDE: "o ce de e", CABA: "Caba", "datina.com.ar": "datina punto com punto ar" };
 
 // 2014 -> "dos mil catorce", 46,8% -> "cuarenta y seis coma ocho por ciento" (hasta 999.999)
 const UNIDADES = [

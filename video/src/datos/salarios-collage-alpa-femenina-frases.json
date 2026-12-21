@@ -1,0 +1,56 @@
+{
+  "archivo": "salarios-collage-40s-alpa-femenina.wav",
+  "duracion": 42.75,
+  "frases": [
+    {
+      "id": "pregunta",
+      "desde": 0.0,
+      "hasta": 2.34
+    },
+    {
+      "id": "pais",
+      "desde": 2.79,
+      "hasta": 8.39
+    },
+    {
+      "id": "primera",
+      "desde": 8.84,
+      "hasta": 13.4
+    },
+    {
+      "id": "patagonia",
+      "desde": 13.85,
+      "hasta": 16.43
+    },
+    {
+      "id": "ultima",
+      "desde": 16.88,
+      "hasta": 20.1
+    },
+    {
+      "id": "veces",
+      "desde": 20.55,
+      "hasta": 23.41
+    },
+    {
+      "id": "pilas",
+      "desde": 23.86,
+      "hasta": 27.04
+    },
+    {
+      "id": "tiempo",
+      "desde": 27.49,
+      "hasta": 34.97
+    },
+    {
+      "id": "maximo",
+      "desde": 35.42,
+      "hasta": 39.84
+    },
+    {
+      "id": "cierre",
+      "desde": 40.29,
+      "hasta": 42.75
+    }
+  ]
+}

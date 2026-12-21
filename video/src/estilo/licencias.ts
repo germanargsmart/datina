@@ -118,6 +118,38 @@ export const IMAGENES = {
     bajado: "2026-12-12",
     cambios: "achicada de 5184x2916 a 3840x2160 px, JPEG",
   },
+  // Dentro de las provincias del video de salarios (pedido del autor del 21/12/2026: imágenes autóctonas adentro de
+  // cada provincia marcada)
+  "araucarias-neuquen": {
+    archivo: "araucarias-neuquen.jpg",
+    que: "Araucarias junto a un lago, Neuquén",
+    autor: "pruxo",
+    fecha: "2007",
+    licencia: "CC BY 2.5",
+    origen: "https://commons.wikimedia.org/wiki/File:Araucaria_araucana_pulmari.jpg",
+    bajado: "2026-12-21",
+    cambios: "la miniatura de 1920x1288 px de Wikimedia (original 2303x1545), JPEG",
+  },
+  "faro-les-eclaireurs": {
+    archivo: "faro-les-eclaireurs.jpg",
+    que: "Faro Les Éclaireurs, canal Beagle, Tierra del Fuego",
+    autor: "Ricardo Martins",
+    fecha: "2007",
+    licencia: "CC BY 2.0",
+    origen: "https://commons.wikimedia.org/wiki/File:Les_Eclaireurs_Lighthouse.jpg",
+    bajado: "2026-12-21",
+    cambios: "la miniatura de 1920x1440 px de Wikimedia (original 3072x2304), JPEG",
+  },
+  "monte-santiago-del-estero": {
+    archivo: "monte-santiago-del-estero.jpg",
+    que: "El río Dulce y el monte desde el dique, Santiago del Estero",
+    autor: "gustavochavez",
+    fecha: "sin fecha",
+    licencia: "CC BY 3.0",
+    origen: "https://commons.wikimedia.org/wiki/File:Santiago_desde_el_dique_-_panoramio.jpg",
+    bajado: "2026-12-21",
+    cambios: "la miniatura de 1920x1425 px de Wikimedia (original 2080x1544), JPEG",
+  },
   "mar-del-plata": {
     archivo: "mar-del-plata.jpg",
     que: "Mar del Plata, Buenos Aires",
