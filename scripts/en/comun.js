@@ -245,6 +245,9 @@ EN.anotar("CLAVE", () => {
     "f-olimpicos-medallistas": [n0(R.deportes.olim_mt_max), `Olympic medals won by ${R.deportes.olim_mt_max_quienes.length > 1 ? "each of " : ""}` +
       `${EN.lista(R.deportes.olim_mt_max_quienes)}, the most of any Argentine athlete from ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`,
       `medals${R.deportes.olim_mt_max_quienes.length > 1 ? " each" : ""}: ${EN.lista(R.deportes.olim_mt_max_quienes)}`],
+    // las candidatas a mejor deportista argentina (20 de diciembre de 2026)
+    "f-deportistas-candidatas": [n0(R.deportes.dpc_fih_max), `times ${R.deportes.dpc_fih_quien} was named FIH Player of the Year, from ${R.deportes.dpc_fih_ini} to ${R.deportes.dpc_fih_fin}, more than anyone else in field hockey`,
+      `times FIH Player of the Year: ${R.deportes.dpc_fih_quien}`],
     "f-mundiales-instancia": [n0(R.deportes.fut_titulos.length), `World Cups won by Argentina's men's national soccer team: ${EN.lista(R.deportes.fut_titulos.map(String))}`,
       `World Cups: ${EN.lista(R.deportes.fut_titulos.map(String))}`],
     "f-mundiales-partidos": [n0(R.deportes.fut_g), `World Cup matches won by Argentina out of the ${n0(R.deportes.fut_pj)} it played from ` +

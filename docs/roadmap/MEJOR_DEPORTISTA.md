@@ -51,3 +51,23 @@ Igual que con Messi: "la mejor" no se puede demostrar con datos. Se muestra en q
 - **Brea, Suárez y Dulko** llegaron al número 1 jugando en pareja. **Carranza y Bosco** ganaron en dupla mixta.
 - **Premios que no existían antes:** el de la FIH es de 1998, el ranking de la WTA de 1975 y el boxeo femenino profesional se habilitó en la Argentina en 2001. Una deportista de los años 40 no podía ganar nada de eso.
 - **El Olimpia 2026** se entrega el 21 de diciembre de 2026 y puede cambiar la cuenta.
+
+## La ficha en Deportes (rama `claude/mejor-deportista`)
+
+- **Dónde va:** un capítulo nuevo de `deportes.html`, "Las deportistas", después de los Juegos Olímpicos. Tiene una sola ficha, `f-deportistas-candidatas`: "¿En qué es primera cada candidata a mejor deportista argentina?".
+- **Cómo se arma:** el bloque `dpc_` de `02_procesar.py` lee `deportistas_candidatas.csv` y publica dos tablas, `deportistas_candidatas` (una fila por candidata) y `deportistas_marcas` (sus cifras con la fuente).
+  - Entran solo las filas de confianza alta. Quedan afuera las de `DPC_FUERA`: Las Leonas (equipo), las paralímpicas y Nora Vega.
+  - Las medallas olímpicas salen de Olympedia. Si una fila a mano sobre medallas no da lo mismo, el armado frena.
+- **Cómo se ve:** usa el componente de la lista de medallistas (`depLista`), con la cara, el deporte, los años y las medallas de cada candidata. Al tocar una se abren sus marcas con su fuente.
+  - El orden es por época, no de mejor a peor.
+  - Brea y Cairó no tienen foto libre y van con sus iniciales.
+- **Licencia:** las dos tablas van en `TABLAS_SIN_LICENCIA_DATINA`, como Olympedia.
+- **Para cambiar:**
+  - Una candidata nueva o una cifra nueva es una fila del CSV, con su fuente abierta y confianza alta.
+  - Para sacar a alguien, se suma a `DPC_FUERA` con su motivo.
+
+## El guion (20 de diciembre de 2026)
+
+- **La premisa que eligió el autor:** Luciana Aymar, con la pregunta en masculino genérico, "¿Quién es el mejor deportista argentino de la historia?". La voz va de Messi, Maradona y Fangio al número que comparten Messi y Aymar: 8 Balones de Oro y 8 premios de la FIH.
+- **La portada:** el autor pidió un video de Aymar abrazada o ganando algo que se congele en la pregunta. No hay video libre, así que se arma con cinco fotos de Wikimedia Commons (CC BY 2.0) de la final del Champions Trophy 2010, pasadas como un video y congeladas en Aymar abrazada con Soledad García y la copa.
+- **Dónde está:** en `video/`, que vive en la rama de los videos (`claude/remotion`) y no en esta. El programa es `video/scripts/guion-voz-aymar.mjs` y escribe `video/guiones/aymar-voz.md`. Lee una copia del CSV de las candidatas en `video/datos/deportes/`. Los tres archivos están sin commit en esa rama.

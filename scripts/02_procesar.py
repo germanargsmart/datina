@@ -9759,6 +9759,52 @@ olim_mt_3 = olim_medallistas[olim_medallistas.medallas >= 3]
 olim_mt_oro = olim_medallistas[olim_medallistas.oro == olim_medallistas.oro.max()]
 olim_mt_dep3 = olim_mt_3.deportes.value_counts()
 
+# Candidatas a mejor deportista argentina (sección Deportes, pedido del autor del 20 de diciembre de 2026: "la mejor y mayor deportista
+# de la historia argentina [...] quiénes pueden ser las candidatas"). La investigación está en docs/roadmap/MEJOR_DEPORTISTA.md y sus
+# cifras en datos/manual/deportistas_candidatas.csv, una fila por candidata y medida, con su fuente y la confianza que da. Se publican
+# solo las filas de confianza alta, y fuera quedan las que no son de una deportista sola o que Deportes todavía no cubre (DPC_FUERA). Las
+# medallas olímpicas de cada candidata salen de la tabla de Olympedia (olim_mt, una medalla de equipo para cada integrante), y las filas
+# a mano que hablan de medallas olímpicas tienen que dar lo mismo
+DPC_FUERA = {"Las Leonas": "es un equipo", "Silvia Cochetti": "Deportes todavía no cubre los Juegos Paralímpicos",
+             "Yanina Martínez": "Deportes todavía no cubre los Juegos Paralímpicos",
+             "Nora Vega": "sus títulos mundiales solo tienen fuentes de prensa sin fecha de World Skate"}
+dpc_todo = pd.read_csv(RAIZ / "datos" / "manual" / "deportistas_candidatas.csv", keep_default_na=False)
+assert set(dpc_todo.confianza) <= {"alta", "media", "baja"}, "Candidatas: una confianza desconocida"
+assert set(DPC_FUERA) <= set(dpc_todo.candidata), "Candidatas: un nombre de DPC_FUERA no está en la tabla"
+dpc_marcas = dpc_todo[(dpc_todo.confianza == "alta") & ~dpc_todo.candidata.isin(DPC_FUERA)].reset_index(drop=True)
+assert (dpc_marcas.url.str.startswith("https://")).all(), "Candidatas: una fila de confianza alta sin dirección de su fuente"
+dpc_filas = []
+for _dpc_q, _dpc_g in dpc_marcas.groupby("candidata", sort=False):
+    _dpc_m = olim_mt[olim_mt.deportista == _dpc_q]
+    for _dpc_r in _dpc_g.itertuples():
+        _dpc_n = int(re.match(r"\d+", _dpc_r.valor).group()) if re.match(r"\d+", _dpc_r.valor) else None
+        if _dpc_r.medida == "Medallas olímpicas":
+            assert _dpc_n == len(_dpc_m), f"Candidatas: {_dpc_q} tiene {len(_dpc_m)} medallas olímpicas en Olympedia y no {_dpc_n}"
+        elif _dpc_r.medida == "Medalla olímpica":
+            assert len(_dpc_m) == 1, f"Candidatas: {_dpc_q} tiene {len(_dpc_m)} medallas olímpicas en Olympedia y no una"
+        elif _dpc_r.medida == "Oro olímpico":
+            assert _dpc_n == int((_dpc_m.medalla == "oro").sum()), f"Candidatas: los oros olímpicos de {_dpc_q} no dan lo de Olympedia"
+    _dpc_d, _dpc_h = (int(x) for x in _dpc_g.epoca.iloc[0].split("-"))
+    assert len(set(_dpc_g.deporte)) == 1 and len(set(_dpc_g.epoca)) == 1, f"Candidatas: {_dpc_q} tiene dos deportes o dos épocas"
+    dpc_filas.append({"deportista": _dpc_q, "deporte": _dpc_g.deporte.iloc[0], "desde": _dpc_d, "hasta": _dpc_h,
+                      "medallas": len(_dpc_m), "oro": int((_dpc_m.medalla == "oro").sum()), "plata": int((_dpc_m.medalla == "plata").sum()),
+                      "bronce": int((_dpc_m.medalla == "bronce").sum()),
+                      "olimpicas": " · ".join(f"{a} {m}" for a, m in zip(_dpc_m.anio, _dpc_m.medalla)),
+                      "marcas": len(_dpc_g), "destacada": f"{_dpc_g.medida.iloc[0]}: {_dpc_g.valor.iloc[0]}"})
+deportistas_candidatas = pd.DataFrame(dpc_filas).sort_values(["desde", "deportista"]).reset_index(drop=True)
+deportistas_marcas = dpc_marcas.drop(columns=["deporte", "epoca", "confianza"]).rename(columns={"candidata": "deportista"})
+# las mujeres en el medallero de verano: las pruebas femeninas y las mixtas (las "abiertas" de la Argentina las ganaron varones)
+dpc_mv_muj = olim_mv[olim_mv.categoria.isin(["Mujeres", "Mixto"])]
+assert set(olim_mv.categoria) == {"Hombres", "Mujeres", "Mixto", "Abierto"}, "Candidatas: una categoría nueva en las medallas olímpicas"
+dpc_mv_oros = dpc_mv_muj[dpc_mv_muj.medalla == "oro"]
+dpc_fih = dpc_marcas[dpc_marcas.medida == "Jugadora del Año de la FIH"].copy()
+dpc_fih["n"] = dpc_fih.valor.str.extract(r"^(\d+)", expand=False).astype(int)
+dpc_fih_max = dpc_fih[dpc_fih.n == dpc_fih.n.max()]
+assert len(dpc_fih_max) == 1, "Candidatas: dos deportistas empatan en premios de la FIH"
+dpc_fih_anios = [int(a) for a in re.findall(r"\b(?:19|20)\d\d\b", dpc_fih_max.valor.iloc[0])]
+assert len(dpc_fih_anios) == dpc_fih_max.n.iloc[0], "Candidatas: los años de los premios de la FIH no coinciden con la cuenta"
+dpc_siglo20 = dpc_mv_muj[dpc_mv_muj.anio < 2000]
+
 # La Selección argentina de fútbol y los Mundiales (sección Deportes, segundo PR de docs/roadmap/DEPORTES.md): los partidos y los goles
 # en Mundiales que arma scripts/futbol_seleccion.py (base CC0 de M. Jürisoo) y la instancia de cada Mundial, escrita a mano con la FIFA.
 # Un partido definido por penales es un empate, como lo cuenta la FIFA, y la definición va aparte
@@ -10156,6 +10202,8 @@ tablas = {
     "olimpicos_medallas": olim_medallas,
     "olimpicos_deportes": olim_deportes,
     "olimpicos_medallistas": olim_medallistas,
+    "deportistas_candidatas": deportistas_candidatas,
+    "deportistas_marcas": deportistas_marcas,
     "futbol_mundiales": futbol_mundiales,
     "futbol_mundiales_goleadores": futbol_mundiales_goleadores,
     "futbol_mundiales_goles": fut_goles,
@@ -10492,6 +10540,14 @@ resumen = {
         "olim_mt_oro_deportes": list(olim_mt_oro.deportes), "olim_mt_oro_detalle": list(olim_mt_oro.detalle),
         # los apodos con los que Olympedia nombra a algunas medallistas, para mostrarlas con el nombre con el que se las conoce
         "olim_apodos": OLIM_NOMBRE,
+        # las candidatas a mejor deportista argentina (20 de diciembre de 2026)
+        "dpc_n": int(len(deportistas_candidatas)), "dpc_ini": int(deportistas_candidatas.desde.min()), "dpc_fin": int(deportistas_candidatas.hasta.max()),
+        "dpc_fih_max": int(dpc_fih_max.n.iloc[0]), "dpc_fih_ini": min(dpc_fih_anios), "dpc_fih_fin": max(dpc_fih_anios), "dpc_fih_quien": dpc_fih_max.candidata.iloc[0], "dpc_fih_n": int(len(dpc_fih)),
+        "dpc_med_mujeres": int(len(dpc_mv_muj)), "dpc_med_mixtas": int((dpc_mv_muj.categoria == "Mixto").sum()),
+        "dpc_med_siglo20": int(len(dpc_siglo20)), "dpc_med_siglo20_plata": bool((dpc_siglo20.medalla == "plata").all()),
+        "dpc_oros": [g if e == "no" else i.split(" · ")[-1] for g, e, i in zip(dpc_mv_oros.ganador, dpc_mv_oros.equipo, dpc_mv_oros.integrantes)],
+        "dpc_oros_anios": [int(a) for a in dpc_mv_oros.anio], "dpc_oros_dep": list(dpc_mv_oros.deporte),
+        "dpc_fuera": DPC_FUERA,
         # la Selección en los Mundiales
         "fut_mund_ini": int(futbol_mundiales.anio.min()), "fut_mund_ult": int(fut_ult.anio), "fut_mund_ult_sede": fut_ult.sede,
         "fut_mund_ult_instancia": fut_ult.instancia_texto, "fut_mundiales": int(len(futbol_mundiales)), "fut_jugados": int(len(fut_jug)),
