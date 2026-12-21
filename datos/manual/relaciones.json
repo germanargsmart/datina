@@ -3080,6 +3080,17 @@
    }
   },
   {
+   "id": "ds:deportistas_candidatas.csv",
+   "nombre": "Candidatas a mejor deportista argentina: récords, premios y medallas, con la fuente de cada cifra",
+   "fuente": "org:datina",
+   "ruta": "datos/manual/deportistas_candidatas.csv",
+   "armado": "2026-12-20",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "\"manual\" / \"deportistas_candidatas.csv\""
+   }
+  },
+  {
    "id": "ds:futbol_mundiales.csv",
    "nombre": "La Argentina en cada Copa del Mundo: sede, si participó y hasta dónde llegó",
    "fuente": "org:fifa",
@@ -3507,6 +3518,38 @@
     {
      "archivo": "scripts/02_procesar.py",
      "contiene": "\"olimpicos_medallistas\": olim_medallistas"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:deportistas_candidatas.csv",
+   "a": "f-deportistas-candidatas",
+   "tabla": "deportistas_marcas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"deportistas_candidatas.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"deportistas_marcas\": deportistas_marcas"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:olimpicos_medallas.csv",
+   "a": "f-deportistas-candidatas",
+   "tabla": "deportistas_candidatas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"manual\" / \"olimpicos_medallas.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"deportistas_candidatas\": deportistas_candidatas"
     }
    ]
   },

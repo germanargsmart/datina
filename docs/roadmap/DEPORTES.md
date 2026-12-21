@@ -19,6 +19,8 @@ Pedido del autor del 12 de diciembre de 2026: "Agregar deportes, datos sobre med
 
 6. **Caras, banderas, asistencias y filtros** (rama `claude/deportes-caras`, 18 de diciembre de 2026, desde `main`): la Selección y los Juegos Olímpicos rehechos. Ver «Caras, banderas y filtros (sexto PR)».
 
+7. **Candidatas a mejor deportista argentina** (rama `claude/mejor-deportista`, 20 de diciembre de 2026, desde `main`): un capítulo nuevo, "Las deportistas", con la ficha `f-deportistas-candidatas`. La investigación, las decisiones y lo que queda afuera están en `MEJOR_DEPORTISTA.md`.
+
 Fuera de la primera pasada: Juegos Paralímpicos y Juegos Olímpicos de la Juventud.
 
 ## Juegos Olímpicos (primer PR)

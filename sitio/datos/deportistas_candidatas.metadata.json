@@ -1,0 +1,89 @@
+{
+ "tabla": "deportistas_candidatas.csv",
+ "titulo": "¿En qué es primera cada candidata a mejor deportista argentina?",
+ "descripcion": "Récords, premios y medallas olímpicas de las deportistas argentinas que más se nombran como las mejores de la historia, 1932 a 2026",
+ "seccion": "Deportes",
+ "ficha": "https://datina.com.ar/deportes#f-deportistas-candidatas",
+ "fuente": "Olympedia (OlyMADMen) para las medallas olímpicas, y FIH, WTA, IJF, Fundación Konex, Guinness World Records, FIP, Comité Olímpico Argentino y la prensa con fecha para lo demás, citados en cada fila.",
+ "organismos": [
+  "Olympedia, base histórica de los Juegos Olímpicos"
+ ],
+ "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 1932,
+ "anio_hasta": 2026,
+ "filas": 11,
+ "columnas": [
+  {
+   "nombre": "deportista",
+   "tipo": "Texto",
+   "valores": "11 valores distintos"
+  },
+  {
+   "nombre": "deporte",
+   "tipo": "Texto",
+   "valores": "7 valores distintos"
+  },
+  {
+   "nombre": "desde",
+   "tipo": "Número",
+   "valores": "1.932 a 2.020"
+  },
+  {
+   "nombre": "hasta",
+   "tipo": "Número",
+   "valores": "1.940 a 2.026"
+  },
+  {
+   "nombre": "medallas",
+   "tipo": "Número",
+   "valores": "0 a 4"
+  },
+  {
+   "nombre": "oro",
+   "tipo": "Número",
+   "valores": "0 a 1"
+  },
+  {
+   "nombre": "plata",
+   "tipo": "Número",
+   "valores": "0 a 2"
+  },
+  {
+   "nombre": "bronce",
+   "tipo": "Número",
+   "valores": "0 a 2"
+  },
+  {
+   "nombre": "olimpicas",
+   "tipo": "Texto",
+   "valores": "10 valores distintos (1 celda vacía)"
+  },
+  {
+   "nombre": "marcas",
+   "tipo": "Número",
+   "valores": "1 a 7"
+  },
+  {
+   "nombre": "destacada",
+   "tipo": "Texto",
+   "valores": "11 valores distintos"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/olimpicos_medallas.csv",
+   "nombre": "Medallas olímpicas de la Argentina, con su prueba y quién la ganó",
+   "organismo": "Olympedia",
+   "armado": "2026-12-12"
+  }
+ ],
+ "licencia": "Cifras reunidas por Datina de las fuentes que cita cada fila (federaciones, Fundación Konex, Guinness World Records y la prensa) y medallas de Olympedia (OlyMADMen), que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿En qué es primera cada candidata a mejor deportista argentina? Con datos de Olympedia (OlyMADMen) para las medallas olímpicas, y FIH, WTA, IJF, Fundación Konex, Guinness World Records, FIP, Comité Olímpico Argentino y la prensa con fecha para lo demás, citados en cada fila. https://datina.com.ar/deportes#f-deportistas-candidatas. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG",
+ "datos_actualizados": "16/12/2026"
+}

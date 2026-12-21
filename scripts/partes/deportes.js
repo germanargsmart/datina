@@ -154,6 +154,12 @@ textosParte({
   "olim-medallistas-nota": `A diferencia del medallero, acá una medalla de equipo cuenta para cada integrante, como en la tabla de deportistas de Olympedia. ` +
     `Como en esa tabla, no cuentan quienes estaban en el plantel y no jugaron. Algunas deportistas van con el nombre con el que se las conoce y no ` +
     `con el apodo que usa Olympedia (Luciana Aymar y no Lucha Aymar). Son ${n0(dpt.olim_mt_2)} los deportistas con dos medallas o más.`,
+  // las candidatas a mejor deportista argentina (20 de diciembre de 2026): quién queda fuera y por qué sale del resumen (dpc_fuera)
+  "dep-candidatas-nota": `Son las deportistas que se nombran en los premios argentinos (Olimpia y Konex), en las encuestas y en los premios ` +
+    `a la mejor del mundo de cada deporte. Cada cifra entra solo si su fuente se pudo abrir y la confirma, y la tabla tiene la dirección de cada una. ` +
+    `Las medallas olímpicas son las de Olympedia, y una de equipo cuenta para cada integrante. Quedan fuera ` +
+    `${lista(Object.entries(dpt.dpc_fuera).map(([q, m]) => `${q}, porque ${m}`))}. Ningún dato dice cuál es la mejor: varios premios no existían ` +
+    `cuando compitieron las primeras. Al tocar una candidata se ven sus marcas con su fuente.`,
   "mund-instancia-nota": `Cada columna llega hasta la última instancia que jugó la Selección, y las banderas en gris son las de los Mundiales que no jugó. En 1934 el torneo empezó con partidos de eliminación directa, ` +
     `y en 1974 y 1982 la segunda fase se jugó en grupos. La instancia de cada Mundial sale de la FIFA, y los partidos y los goles, de la base de ` +
     `resultados internacionales de Mart Jürisoo, de uso libre (CC0). Al tocar un Mundial se ven sus partidos, con los goles y quién los hizo.`,
@@ -833,10 +839,18 @@ const mtFilas = () => {
   const f = T.olimpicos_medallistas.filter(enDeporte);
   return MED["olim-mt-orden"] === "oro" ? [...f].sort((p, q) => q.oro - p.oro || q.plata - p.plata || q.bronce - p.bronce) : f;
 };
-const mtMedallas = d => d.detalle.split(" · ").map(x => ({anio: +x.slice(0, 4), m: x.slice(5)}));
+const mtMedallas = d => d.detalle ? d.detalle.split(" · ").map(x => ({anio: +x.slice(0, 4), m: x.slice(5)})) : [];
 const mtPanel = d => depCab(cara(d.deportista, 72), esc(d.deportista), `${emojiDep(d.deportes.split(" · ")[0], 18)} ${esc(lista(d.deportes.split(" · ")))}`) +
   depDatos(MEDALLAS.map(m => [mayus(m), n0(d[m])])) +
   `<ol class="dep-cartas dep-una">${medallasDe(d.deportista).map(r => medallaCarta(r, "persona")).join("")}</ol>`;
+// las candidatas: sus medallas olímpicas (las de Olympedia) y sus marcas, cada una con su fuente
+const dpcComo = d => ({...d, deportes: `${d.deporte}, ${d.desde} a ${d.hasta}`, detalle: d.olimpicas});
+const dpcCarta = r => `<li class="dep-medalla">${emoji("medalla", 28)}<div><p class="dep-m-dep"><b>${esc(r.medida)}</b></p>` +
+  `<p class="dep-m-pru">${esc(r.valor)}${r.comparacion ? `. ${esc(r.comparacion)}` : ""}.</p>` +
+  `<p class="dep-m-pru">${esc(r.alcance)}. Fuente: <a href="${esc(r.url)}" rel="noopener">${esc(r.fuente)}</a></p></div></li>`;
+const dpcPanel = d => depCab(cara(d.deportista, 72), esc(d.deportista), `${emojiDep(d.deporte, 18)} ${esc(d.deporte)}, ${d.desde} a ${d.hasta}`) +
+  depDatos([["Medallas olímpicas", n0(d.medallas)], ...MEDALLAS.map(m => [mayus(m), n0(d[m])])]) +
+  `<ol class="dep-cartas dep-una">${T.deportistas_marcas.filter(r => r.deportista === d.deportista).map(dpcCarta).join("")}</ol>`;
 const deportePanel = d => depCab(emojiDep(d.deporte, 48), esc(d.deporte), `${plural(d.medallas, "medalla", "medallas")}, ${hcEntre(d.primera, d.ultima)}: ${cuentaMedallas(T.olimpicos_medallas.filter(r => r.deporte === d.deporte))}`) +
   `<ol class="dep-cartas dep-una">${T.olimpicos_medallas.filter(r => r.deporte === d.deporte).reverse().map(r => medallaCarta(r, "edicion")).join("")}</ol>`;
 
@@ -962,6 +976,18 @@ Object.assign(DIB, {
       imagen: imagenMedallistas(filas.slice(0, depVisibles(filas, valor)))}, a);
     refrescarTabla("f-olimpicos-medallistas");
   }),
+  // en orden de época, de la primera a la última: la lista no ordena a las candidatas de mejor a peor
+  "dep-candidatas": conTablas("dep-candidatas", ["deportistas_candidatas", "deportistas_marcas"], a => {
+    const el = G("dep-candidatas"); if (!el) return;
+    const filas = T.deportistas_candidatas.map(dpcComo), valor = () => 1;
+    depLista(el, {g: "dep-candidatas", items: filas, clave: d => d.deportista, valor, panel: dpcPanel, clase: "dep-mt",
+      vacio: "No hay candidatas.", todos: `Ver a las ${n0(filas.length)} candidatas`,
+      etiqueta: d => `${d.deportista}, ${inicialMin(d.deporte)}, ${d.desde} a ${d.hasta}: ${d.destacada}`,
+      fila: d => `${cara(d.deportista, 44)}<span class="rt-b-n">${esc(d.deportista)}<small>${emojiDep(d.deporte, 16)}${esc(d.deportes)}</small></span>` +
+        `<span class="dep-mm">${mtMedallas(d).map(x => `<span>${emoji(x.m, 28)}<small>${x.anio}</small></span>`).join("")}</span>`,
+      imagen: imagenMedallistas(filas)}, a);
+    refrescarTabla("f-deportistas-candidatas");
+  }),
   "olim-deportes": a => {
     const el = G("olim-deportes"); if (!el) return;
     leyenda("olim-deportes-ley", OLIM_COLORES());
@@ -992,6 +1018,8 @@ Object.assign(TABLA_PROPIA, {
       deportes: [...new Set(ms.map(r => r.deporte))].join(" · "), atletas: d.atletas, varones: d.hombres, mujeres: d.mujeres};
   })),
   "f-olimpicos-medallistas": () => cargarTabla("olimpicos_medallistas").then(() => mtFilas()),
+  "f-deportistas-candidatas": () => Promise.all(["deportistas_candidatas", "deportistas_marcas"].map(cargarTabla)).then(() => T.deportistas_marcas.map(r =>
+    ({deportista: r.deportista, medida: r.medida, valor: r.valor, "con qué se compara": r.comparacion, alcance: r.alcance, corte: r.corte, fuente: r.fuente}))),
 });
 const celda = (marca, t) => `<span class="dep-celda">${marca}${esc(t)}</span>`;
 const celdaPersona = t => String(t).split(" · ").map(n => celda(cara(n, 24, true), n)).join(" ");
@@ -1002,7 +1030,7 @@ const celdaMundial = {sede: celdaSede, goleador: celdaPersona};
 Object.assign(CELDA_PROPIA, {
   "f-mundiales-instancia": celdaMundial, "f-mundiales-partidos": celdaMundial, "f-mundiales-goleadores": {jugador: celdaPersona},
   "f-seleccion-rivales": {rival: t => celda(pais(t, 20), t)}, "f-olimpicos-medallas": {sede: celdaSede, deportes: celdaDep}, "f-olimpicos-atletas": {sede: celdaSede},
-  "f-olimpicos-medallistas": {deportista: celdaPersona, deportes: celdaDep},
+  "f-olimpicos-medallistas": {deportista: celdaPersona, deportes: celdaDep}, "f-deportistas-candidatas": {deportista: celdaPersona},
   "f-olimpicos-deportes": {deporte: celdaDep, sede: celdaSede, medalla: t => celda(emoji(t, 20), t), integrantes: celdaEquipo,
     ganador: (t, r) => r.equipo === "sí" ? celda(pais("Argentina", 20), t) : celdaPersona(t)},
 });

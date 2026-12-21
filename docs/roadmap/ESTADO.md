@@ -2,9 +2,11 @@
 
 Plan: `DATINA_LAB.md`. Aprobado por el autor el 11 de noviembre de 2026: `PLAN_TECNICO.md`, que reúne el trabajo técnico nuevo y lo pendiente. Solo la próxima tarea y lo necesario para retomarla.
 
-## Trabajo en curso (18 de diciembre de 2026)
+## Trabajo en curso (21 de diciembre de 2026)
 
-- **Mapa de creencias, la vista Países (21 de diciembre de 2026, rama `claude/creencias-paises`, desde `main`, sin subir)**: pedido del autor ("Armame el gráfico comparativo para Datina", "podes mover este a datina?"). Los católicos en los ocho países de la primera oleada de Latinobarómetro, de 1995 a la medición 2025/2026 del informe de religión. Espera a que se una el PR #231 para abrir el suyo. Ver `DEMOCRACIA_RELIGION.md`, «La vista Países».
+- **Mapa de creencias, la vista Países (21 de diciembre de 2026, rama `claude/creencias-paises`, desde `main` después de unir el PR #231)**: pedido del autor ("Armame el gráfico comparativo para Datina", "podes mover este a datina?"). Los católicos en los ocho países de la primera oleada de Latinobarómetro, de 1995 a la medición 2025/2026 del informe de religión. El autor pidió subirla el mismo día. Ver `DEMOCRACIA_RELIGION.md`, «La vista Países».
+
+- **Candidatas a mejor deportista argentina (pedido del autor del 20 de diciembre de 2026)**: rama `claude/mejor-deportista`, desde `main`. El capítulo "Las deportistas" de Deportes, con la ficha `f-deportistas-candidatas`, la investigación y las tres premisas para el guion del video: `MEJOR_DEPORTISTA.md`. El guion se escribe en `video/guiones/` cuando el autor elija la premisa.
 
 - **Deportes, sexto PR: caras, banderas, asistencias y filtros en la Selección y los Juegos Olímpicos (18 de diciembre de 2026, rama `claude/deportes-caras`, desde `main`)**: pedido del autor ("mini caras de cada jugador", "goles y asistencias, separados por filtros", "el criterio de rutas comerciales", "en la parte de países poné la bandera", "sumá emoticones de calidad", "todo mucho más lindo, interactivo"). Seis de las ocho fichas de los dos capítulos son tableros en los que se toca algo y se abre su detalle, cuatro de ellos con filtros, y las otras dos (partidos de cada Mundial y atletas de cada Juego) siguen siendo columnas, con la bandera de cada sede. El título de la página pasa a "Historia del deporte argentino", sin pregunta, por pedido suyo. Datos nuevos: las asistencias en los Mundiales desde 1966 y 163 fotos libres de deportistas. **Falta que el autor lo mire antes de unirlo** y decida si se publican las asistencias, que salen de Sporting Life (Opta) sin condiciones de reutilización claras. Ver `DEPORTES.md`, «Caras, banderas y filtros (sexto PR)».
 

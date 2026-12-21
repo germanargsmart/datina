@@ -225,6 +225,7 @@ FRASE_FRECUENCIA = {
 FRECUENCIA = {
     # Deportes
     "f-olimpicos-medallas": "juegos", "f-olimpicos-deportes": "juegos", "f-olimpicos-atletas": "juegos", "f-olimpicos-medallistas": "juegos",
+    "f-deportistas-candidatas": "a_mano",
     "f-mundiales-instancia": "mundial", "f-mundiales-partidos": "mundial", "f-mundiales-goleadores": "mundial", "f-seleccion-rivales": "a_mano",
     "f-titulos-clubes": "torneo", "f-titulos-historia": "torneo", "f-titulos-decadas": "torneo",
     "f-temporada-tabla": "fecha", "f-temporada-puntos": "fecha", "f-temporada-goleadores": "fecha",
@@ -869,6 +870,8 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              # Deportes (13 de diciembre de 2026): los deportistas con más medallas y las tablas de la Selección, que solo usan sus fichas
              "olimpicos_medallistas", "futbol_mundiales", "futbol_mundiales_goleadores", "futbol_mundiales_goles", "futbol_seleccion_rivales",
              "futbol_seleccion_partidos", "futbol_mundiales_asistencias",
+             # las candidatas a mejor deportista argentina (20 de diciembre de 2026), que solo usa su ficha
+             "deportistas_candidatas", "deportistas_marcas",
              # los títulos de Primera de cada club (13 de diciembre de 2026), que solo usan sus fichas
              "futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas",
              # la temporada de la Liga Profesional (13 de diciembre de 2026), que solo usan sus fichas
@@ -1033,6 +1036,12 @@ TABLAS_SIN_LICENCIA_DATINA = {
     **{t: ("Datos de Olympedia (OlyMADMen), la base histórica de los Juegos Olímpicos, que no publica una licencia: se citan con su enlace. "
            "Lo que suma Datina tiene licencia Creative Commons Atribución 4.0", "https://www.olympedia.org/countries/ARG")
        for t in ("olimpicos_ediciones", "olimpicos_medallas", "olimpicos_deportes", "olimpicos_medallistas")},
+    # las candidatas a mejor deportista argentina (20 de diciembre de 2026): cifras reunidas a mano de fuentes distintas, cada una con su
+    # enlace, y las medallas de Olympedia. Fuera de la API, los Dataset y llms.txt, como Olympedia
+    **{t: ("Cifras reunidas por Datina de las fuentes que cita cada fila (federaciones, Fundación Konex, Guinness World Records y la prensa) "
+           "y medallas de Olympedia (OlyMADMen), que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia "
+           "Creative Commons Atribución 4.0", "https://www.olympedia.org/countries/ARG")
+       for t in ("deportistas_candidatas", "deportistas_marcas")},
     # las asistencias de la Selección en los Mundiales (18 de diciembre de 2026): los datos de Opta que publica Sporting Life, sin una licencia
     # declarada. Fuera de la API, los Dataset y llms.txt, como Olympedia. Los goles, en otra tabla, siguen siendo de uso libre
     "futbol_mundiales_asistencias": ("Asistencias registradas por Opta que publica Sporting Life, que no publica una licencia: se citan con su enlace. "

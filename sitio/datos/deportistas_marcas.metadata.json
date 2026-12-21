@@ -1,0 +1,74 @@
+{
+ "tabla": "deportistas_marcas.csv",
+ "titulo": "¿En qué es primera cada candidata a mejor deportista argentina?",
+ "descripcion": "Récords, premios y medallas olímpicas de las deportistas argentinas que más se nombran como las mejores de la historia, 1932 a 2026",
+ "seccion": "Deportes",
+ "ficha": "https://datina.com.ar/deportes#f-deportistas-candidatas",
+ "fuente": "Olympedia (OlyMADMen) para las medallas olímpicas, y FIH, WTA, IJF, Fundación Konex, Guinness World Records, FIP, Comité Olímpico Argentino y la prensa con fecha para lo demás, citados en cada fila.",
+ "organismos": [
+  "Datina (selección propia)"
+ ],
+ "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 1932,
+ "anio_hasta": 2026,
+ "filas": 24,
+ "columnas": [
+  {
+   "nombre": "deportista",
+   "tipo": "Texto",
+   "valores": "11 valores distintos"
+  },
+  {
+   "nombre": "medida",
+   "tipo": "Texto",
+   "valores": "16 valores distintos"
+  },
+  {
+   "nombre": "valor",
+   "tipo": "Texto",
+   "valores": "24 valores distintos"
+  },
+  {
+   "nombre": "comparacion",
+   "tipo": "Texto",
+   "valores": "16 valores distintos (8 celdas vacías)"
+  },
+  {
+   "nombre": "alcance",
+   "tipo": "Texto",
+   "valores": "14 valores distintos"
+  },
+  {
+   "nombre": "corte",
+   "tipo": "Texto",
+   "valores": "14 valores distintos"
+  },
+  {
+   "nombre": "fuente",
+   "tipo": "Texto",
+   "valores": "14 valores distintos"
+  },
+  {
+   "nombre": "url",
+   "tipo": "Texto",
+   "valores": "17 valores distintos"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/deportistas_candidatas.csv",
+   "nombre": "Candidatas a mejor deportista argentina: récords, premios y medallas, con la fuente de cada cifra",
+   "organismo": "Datina",
+   "armado": "2026-12-20"
+  }
+ ],
+ "licencia": "Cifras reunidas por Datina de las fuentes que cita cada fila (federaciones, Fundación Konex, Guinness World Records y la prensa) y medallas de Olympedia (OlyMADMen), que no publica una licencia: se citan con su enlace. Lo que suma Datina tiene licencia Creative Commons Atribución 4.0",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿En qué es primera cada candidata a mejor deportista argentina? Con datos de Olympedia (OlyMADMen) para las medallas olímpicas, y FIH, WTA, IJF, Fundación Konex, Guinness World Records, FIP, Comité Olímpico Argentino y la prensa con fecha para lo demás, citados en cada fila. https://datina.com.ar/deportes#f-deportistas-candidatas. Consultado el día de la consulta.",
+ "licencia_datos_de_base": "https://www.olympedia.org/countries/ARG",
+ "datos_actualizados": "16/12/2026"
+}
