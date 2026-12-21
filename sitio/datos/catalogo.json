@@ -6668,7 +6668,7 @@
    "csv": "https://datina.com.ar/datos/salarios_provincias.csv",
    "metadatos": "https://datina.com.ar/datos/salarios_provincias.metadata.json",
    "titulo": "¿Dónde se gana más en un empleo privado registrado?",
-   "descripcion": "Salario bruto promedio de los asalariados registrados del sector privado, por provincia, mayo de 2026",
+   "descripcion": "Salario bruto promedio de los asalariados registrados del sector privado, por provincia, septiembre de 2026",
    "seccion": "Trabajo",
    "ficha": "https://datina.com.ar/trabajo#f-salarios",
    "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA), e INDEC, índice de precios al consumidor.",
@@ -6676,7 +6676,7 @@
     "INDEC (Instituto Nacional de Estadística y Censos)",
     "OEDE (Observatorio de Empleo y Dinámica Empresarial)"
    ],
-   "actualizacion": "Se actualiza cada tres meses. El último dato es de mayo de 2026, más atrasado que lo habitual.",
+   "actualizacion": "Se actualiza cada tres meses.",
    "cobertura": "Las 24 jurisdicciones y el total del país",
    "periodo": "",
    "anio_desde": 2026,
@@ -6696,17 +6696,17 @@
     {
      "nombre": "salario",
      "tipo": "Número",
-     "valores": "1.377.564,66 a 4.094.578,93"
+     "valores": "1.524.600,48 a 4.488.821,8"
     },
     {
      "nombre": "salario_ant",
      "tipo": "Número",
-     "valores": "1.053.955,12 a 3.013.276,59"
+     "valores": "1.128.780,34 a 3.262.450,43"
     },
     {
      "nombre": "var_real_12m",
      "tipo": "Número",
-     "valores": "-3,7 a 2,69"
+     "valores": "-3,51 a 5,17"
     }
    ],
    "unidades": [],
@@ -6716,8 +6716,8 @@
      "archivo": "datos/crudo/oede_remuneraciones_provincias.csv",
      "nombre": "Remuneración promedio de asalariados registrados privados por provincia y mes",
      "organismo": "OEDE",
-     "descargado": "2026-12-16",
-     "ultimo_intento": "2026-12-16",
+     "descargado": "2026-12-21",
+     "ultimo_intento": "2026-12-21",
      "estado": "ok",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
     },
@@ -6751,7 +6751,7 @@
    "csv": "https://datina.com.ar/datos/salarios_serie.csv",
    "metadatos": "https://datina.com.ar/datos/salarios_serie.metadata.json",
    "titulo": "¿Dónde se gana más en un empleo privado registrado?",
-   "descripcion": "Salario bruto promedio de los asalariados registrados del sector privado, por provincia, mayo de 2026",
+   "descripcion": "Salario bruto promedio de los asalariados registrados del sector privado, por provincia, septiembre de 2026",
    "seccion": "Trabajo",
    "ficha": "https://datina.com.ar/trabajo#f-salarios",
    "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA), e INDEC, índice de precios al consumidor.",
@@ -6759,17 +6759,17 @@
     "INDEC (Instituto Nacional de Estadística y Censos)",
     "OEDE (Observatorio de Empleo y Dinámica Empresarial)"
    ],
-   "actualizacion": "Se actualiza cada tres meses. El último dato es de mayo de 2026, más atrasado que lo habitual.",
+   "actualizacion": "Se actualiza cada tres meses.",
    "cobertura": "Las 24 jurisdicciones y el total del país",
-   "periodo": "enero de 2017 a mayo de 2026",
+   "periodo": "enero de 2017 a septiembre de 2026",
    "anio_desde": 2017,
    "anio_hasta": 2026,
-   "filas": 2375,
+   "filas": 2450,
    "columnas": [
     {
      "nombre": "periodo",
      "tipo": "Fecha",
-     "valores": "enero de 2017 a mayo de 2026"
+     "valores": "enero de 2017 a septiembre de 2026"
     },
     {
      "nombre": "codigo_indec",
@@ -6779,7 +6779,7 @@
     {
      "nombre": "salario_real",
      "tipo": "Número",
-     "valores": "1.173.321,7 a 4.943.440,4"
+     "valores": "1.264.980,4 a 5.329.616,6"
     }
    ],
    "unidades": [],
@@ -6789,8 +6789,8 @@
      "archivo": "datos/crudo/oede_remuneraciones_provincias.csv",
      "nombre": "Remuneración promedio de asalariados registrados privados por provincia y mes",
      "organismo": "OEDE",
-     "descargado": "2026-12-16",
-     "ultimo_intento": "2026-12-16",
+     "descargado": "2026-12-21",
+     "ultimo_intento": "2026-12-21",
      "estado": "ok",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
     },
@@ -9175,7 +9175,7 @@
    "csv": "https://datina.com.ar/datos/canasta_crianza.csv",
    "metadatos": "https://datina.com.ar/datos/canasta_crianza.metadata.json",
    "titulo": "¿Cuánto cuesta por mes criar a un chico?",
-   "descripcion": "Canasta de crianza por edad, en pesos por mes, octubre de 2026, mes a mes descontada la inflación desde enero de 2020, y frente al salario registrado de cada provincia, mayo de 2026",
+   "descripcion": "Canasta de crianza por edad, en pesos por mes, octubre de 2026, mes a mes descontada la inflación desde enero de 2020, y frente al salario registrado de cada provincia, septiembre de 2026",
    "seccion": "Precios y actividad",
    "ficha": "https://datina.com.ar/economia#f-crianza",
    "fuente": "INDEC, valorización de la canasta de crianza (Catálogo API-INDEC) e índice de precios al consumidor, y Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
@@ -9308,7 +9308,7 @@
    "csv": "https://datina.com.ar/datos/crianza_salario.csv",
    "metadatos": "https://datina.com.ar/datos/crianza_salario.metadata.json",
    "titulo": "¿Cuánto cuesta por mes criar a un chico?",
-   "descripcion": "Canasta de crianza por edad, en pesos por mes, octubre de 2026, mes a mes descontada la inflación desde enero de 2020, y frente al salario registrado de cada provincia, mayo de 2026",
+   "descripcion": "Canasta de crianza por edad, en pesos por mes, octubre de 2026, mes a mes descontada la inflación desde enero de 2020, y frente al salario registrado de cada provincia, septiembre de 2026",
    "seccion": "Precios y actividad",
    "ficha": "https://datina.com.ar/economia#f-crianza",
    "fuente": "INDEC, valorización de la canasta de crianza (Catálogo API-INDEC) e índice de precios al consumidor, y Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
@@ -9335,27 +9335,27 @@
     {
      "nombre": "salario",
      "tipo": "Número",
-     "valores": "1.377.564,66 a 4.094.578,93"
+     "valores": "1.524.600,48 a 4.488.821,8"
     },
     {
      "nombre": "pct_men1",
      "tipo": "Número",
-     "valores": "12,71 a 37,79"
+     "valores": "12,72 a 37,44"
     },
     {
      "nombre": "pct_1a3",
      "tipo": "Número",
-     "valores": "15,14 a 45,02"
+     "valores": "15,14 a 44,59"
     },
     {
      "nombre": "pct_4a5",
      "tipo": "Número",
-     "valores": "12,94 a 38,46"
+     "valores": "12,92 a 38,03"
     },
     {
      "nombre": "pct_6a12",
      "tipo": "Número",
-     "valores": "16,26 a 48,34"
+     "valores": "16,24 a 47,81"
     }
    ],
    "unidades": [],
@@ -9365,8 +9365,8 @@
      "archivo": "datos/crudo/oede_remuneraciones_provincias.csv",
      "nombre": "Remuneración promedio de asalariados registrados privados por provincia y mes",
      "organismo": "OEDE",
-     "descargado": "2026-12-16",
-     "ultimo_intento": "2026-12-16",
+     "descargado": "2026-12-21",
+     "ultimo_intento": "2026-12-21",
      "estado": "ok",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
     }
@@ -26803,7 +26803,7 @@
     {
      "nombre": "salario",
      "tipo": "Número",
-     "valores": "1.377.564,66 a 4.094.578,93"
+     "valores": "1.524.600,48 a 4.488.821,8"
     },
     {
      "nombre": "salario_docente",

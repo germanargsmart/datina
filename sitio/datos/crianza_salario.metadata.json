@@ -1,7 +1,7 @@
 {
  "tabla": "crianza_salario.csv",
  "titulo": "¿Cuánto cuesta por mes criar a un chico?",
- "descripcion": "Canasta de crianza por edad, en pesos por mes, octubre de 2026, mes a mes descontada la inflación desde enero de 2020, y frente al salario registrado de cada provincia, mayo de 2026",
+ "descripcion": "Canasta de crianza por edad, en pesos por mes, octubre de 2026, mes a mes descontada la inflación desde enero de 2020, y frente al salario registrado de cada provincia, septiembre de 2026",
  "seccion": "Precios y actividad",
  "ficha": "https://datina.com.ar/economia#f-crianza",
  "fuente": "INDEC, valorización de la canasta de crianza (Catálogo API-INDEC) e índice de precios al consumidor, y Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
@@ -28,27 +28,27 @@
   {
    "nombre": "salario",
    "tipo": "Número",
-   "valores": "1.377.564,66 a 4.094.578,93"
+   "valores": "1.524.600,48 a 4.488.821,8"
   },
   {
    "nombre": "pct_men1",
    "tipo": "Número",
-   "valores": "12,71 a 37,79"
+   "valores": "12,72 a 37,44"
   },
   {
    "nombre": "pct_1a3",
    "tipo": "Número",
-   "valores": "15,14 a 45,02"
+   "valores": "15,14 a 44,59"
   },
   {
    "nombre": "pct_4a5",
    "tipo": "Número",
-   "valores": "12,94 a 38,46"
+   "valores": "12,92 a 38,03"
   },
   {
    "nombre": "pct_6a12",
    "tipo": "Número",
-   "valores": "16,26 a 48,34"
+   "valores": "16,24 a 47,81"
   }
  ],
  "unidades": [],
@@ -58,8 +58,8 @@
    "archivo": "datos/crudo/oede_remuneraciones_provincias.csv",
    "nombre": "Remuneración promedio de asalariados registrados privados por provincia y mes",
    "organismo": "OEDE",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-21",
+   "ultimo_intento": "2026-12-21",
    "estado": "ok",
    "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
   }

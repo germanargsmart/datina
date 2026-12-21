@@ -2954,7 +2954,10 @@ SOLO_FUNCIONES = {"jus_sociedades_resumen.csv": sociedades, "eph_poblacion_aglom
                   "enre_cuadros.json.gz": enre_tarifas,
                   "riesgo_pais_bcrp.csv": riesgo_pais, "riesgo_pais_argentinadatos.csv": riesgo_pais,
                   "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo,
-                  "futbol_lpf_partidos.csv": lambda: futbol_lpf.bajar(CRUDO)}
+                  "futbol_lpf_partidos.csv": lambda: futbol_lpf.bajar(CRUDO),
+                  # con el nombre de su fila del registro (21 de diciembre de 2026): el boletín sale cada tres meses y conviene
+                  # poder bajarlo apenas aparece, sin esperar la actualización del 5, el 15 o el 23
+                  "remuneraciones por provincia (OEDE)": oede_remuneraciones}
 # las tablas de la API del INDEC (2 de noviembre de 2026, scripts/indec_api.py y docs/deploy/INDEC_API.md), una por una
 SOLO_FUNCIONES.update({indec_api.archivo(t): (lambda t=t: indec_api.bajar(CRUDO, [t])) for t in indec_api.TABLAS})
 

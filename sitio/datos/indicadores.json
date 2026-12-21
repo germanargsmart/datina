@@ -3639,8 +3639,8 @@
    "unidad": "pesos corrientes por mes, promedio por puesto, con aguinaldo en junio y diciembre",
    "fuente": "OEDE, Secretaría de Trabajo (SIPA)",
    "desde": "2017-01",
-   "hasta": "2026-06",
-   "filas": 2850,
+   "hasta": "2026-09",
+   "filas": 2925,
    "jurisdicciones": [
     "00",
     "02",
