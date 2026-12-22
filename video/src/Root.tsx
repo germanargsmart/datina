@@ -21,6 +21,8 @@ import {
 } from "./videos/salarios/historia/ActosPapel";
 import { conGuias } from "./estilo/zonas";
 import { DURACION_SALARIOS_COLLAGE, marcasSalariosCollage, SalariosCollage } from "./videos/salarios-collage/SalariosCollage";
+import { DocentesCollage, DURACION_DOCENTES_COLLAGE, marcasDocentesCollage } from "./videos/docentes-collage/DocentesCollage";
+import { DURACION_PISA_COLLAGE, marcasPisaCollage, PisaCollage } from "./videos/pisa-collage/PisaCollage";
 import { DURACION_PIEZAS_V2, PiezasV2 } from "./videos/prueba-piezas/PiezasV2";
 
 // Cada composición acepta la prop opcional mostrarGuias, que dibuja las zonas seguras (src/estilo/zonas.tsx)
@@ -65,6 +67,26 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           defaultProps={{ marcas: marcasSalariosCollage }}
+        />
+        {/* sueldo docente en collage, con la voz grave femenina (pedido del autor del 21 y 22/12/2026) */}
+        <Composition
+          id="DocentesCollage"
+          component={conGuias(DocentesCollage)}
+          durationInFrames={DURACION_DOCENTES_COLLAGE}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ marcas: marcasDocentesCollage }}
+        />
+        {/* PISA y Aprender en collage, con la voz grave femenina (pedido del autor del 21 y 22/12/2026) */}
+        <Composition
+          id="PisaCollage"
+          component={conGuias(PisaCollage)}
+          durationInFrames={DURACION_PISA_COLLAGE}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ marcas: marcasPisaCollage }}
         />
         <Composition id="ActoMapa" component={ActoMapaG} durationInFrames={DURACION_ACTO_MAPA} fps={30} width={1080} height={1920} />
         <Composition

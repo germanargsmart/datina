@@ -64,125 +64,157 @@
     "provincias": [
       {
         "codigo": "58",
+        "nombre": "Neuquén",
         "valor": 3054407.2811,
         "extra": 644817.7202
       },
       {
         "codigo": "78",
+        "nombre": "Santa Cruz",
         "valor": 2046992.9794,
         "extra": 0
       },
       {
         "codigo": "94",
+        "nombre": "Tierra del Fuego",
         "valor": 1745341.9928,
         "extra": 0
       },
       {
         "codigo": "14",
+        "nombre": "Córdoba",
         "valor": 1695704.3589,
         "extra": 0
       },
       {
         "codigo": "62",
+        "nombre": "Río Negro",
         "valor": 1558498.2766,
         "extra": 0
       },
       {
         "codigo": "42",
+        "nombre": "La Pampa",
         "valor": 1532120.8274,
         "extra": 0
       },
       {
         "codigo": "82",
+        "nombre": "Santa Fe",
         "valor": 1516358.4014,
         "extra": 0
       },
       {
         "codigo": "26",
+        "nombre": "Chubut",
         "valor": 1515199.9255,
         "extra": 0
       },
       {
         "codigo": "70",
+        "nombre": "San Juan",
         "valor": 1479189.7513,
         "extra": 0
       },
       {
         "codigo": "18",
+        "nombre": "Corrientes",
         "valor": 1469723.3893,
         "extra": 0
       },
       {
         "codigo": "02",
+        "nombre": "CABA",
         "valor": 1453021.0665,
         "extra": 0
       },
       {
         "codigo": "66",
+        "nombre": "Salta",
         "valor": 1441723,
         "extra": 0
       },
       {
         "codigo": "34",
+        "nombre": "Formosa",
         "valor": 1380412.453,
         "extra": 0
       },
       {
         "codigo": "74",
+        "nombre": "San Luis",
         "valor": 1312915.0642,
         "extra": 0
       },
       {
         "codigo": "22",
+        "nombre": "Chaco",
         "valor": 1299677.1501,
         "extra": 0
       },
       {
         "codigo": "86",
+        "nombre": "Santiago del Estero",
         "valor": 1293191.2463,
         "extra": 0
       },
       {
         "codigo": "50",
+        "nombre": "Mendoza",
         "valor": 1291566.6131,
         "extra": 100000
       },
       {
         "codigo": "06",
+        "nombre": "Buenos Aires",
         "valor": 1278014.252,
         "extra": 0
       },
       {
         "codigo": "90",
+        "nombre": "Tucumán",
         "valor": 1200714.1611,
         "extra": 0
       },
       {
         "codigo": "38",
+        "nombre": "Jujuy",
         "valor": 1194719.878,
         "extra": 0
       },
       {
         "codigo": "46",
+        "nombre": "La Rioja",
         "valor": 1181330.92,
         "extra": 0
       },
       {
         "codigo": "30",
+        "nombre": "Entre Ríos",
         "valor": 1158234.3457,
         "extra": 0
       },
       {
         "codigo": "10",
+        "nombre": "Catamarca",
         "valor": 1127400.7165,
         "extra": 0
       },
       {
         "codigo": "54",
+        "nombre": "Misiones",
         "valor": 1089087.5743,
         "extra": 0
       }
     ],
+    "mes": "septiembre de 2026",
+    "veces": "casi el triple",
+    "vecesPais": "más del doble",
+    "anios": 20,
+    "vsHace": -12.418796699632074,
+    "vsMejor": -29.93633381491686,
+    "fuente": "CGECSE, Secretaría de Educación, septiembre de 2026. Maestro de grado, jornada simple, 10 años de antigüedad",
+    "fuenteSerie": "CGECSE, Secretaría de Educación. Inflación: IPC del INDEC hasta 2006 y desde 2017. De 2007 a 2016, cuando el del INDEC estuvo intervenido, los IPC de San Luis y de la Ciudad de Buenos Aires",
     "pais": 1396119,
     "serie": [
       {

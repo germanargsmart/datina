@@ -104,7 +104,15 @@ const frases = [
 // lo que el video escribe en pantalla, con las mismas palabras que la voz
 const pantalla = {
   portada: { a: "Mismo trabajo,", b: aprox(top.bruto, bajo.bruto).toLocaleUpperCase("es"), c: "de sueldo" },
-  provincias: prov.map((p) => ({ codigo: p.codigo, valor: p.bruto, extra: p.extra })),
+  provincias: prov.map((p) => ({ codigo: p.codigo, nombre: p.nombre, valor: p.bruto, extra: p.extra })),
+  mes: D.trim,
+  veces: aprox(top.bruto, bajo.bruto),
+  vecesPais: aprox(top.bruto, pais.bruto),
+  anios: ANIOS,
+  vsHace: vsHace,
+  vsMejor: vsMejor,
+  fuente: `CGECSE, Secretaría de Educación, ${D.trim}. Maestro de grado, jornada simple, 10 años de antigüedad`,
+  fuenteSerie: `CGECSE, Secretaría de Educación. ${IPC_NOTA}`,
   pais: pais.bruto,
   serie: real.map((x) => ({ periodo: x.per, valor: Math.round(x.real) })),
   hace: { periodo: hace.per, valor: Math.round(hace.real) },

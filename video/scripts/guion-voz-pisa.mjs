@@ -99,7 +99,17 @@ const pantalla = {
   portada: { a: "La nota más baja", b: `${P.mat} PUNTOS`, c: "en matemática" },
   puntaje: { argentina: P.mat, ocde: P.ocde_mat, anio: P.anio },
   serie: conMat.map((r) => ({ anio: r.anio, argentina: r.mat, ocde: r.ocde })),
-  aprender: ap.map((p) => ({ codigo: p.codigo, valor: p.logra })),
+  baja: { puntos: Number(n0(-P.var_mat)), anterior: P.anio_prev, ediciones: conMat.length, desde: pri.anio },
+  materias: { lectura: Number(n0(-P.var_lec)), ciencias: Number(n0(-P.var_cie)) },
+  ocde: { baja: Number(n0(bajaOcde)), bajaLarga: Number(n0(bajaOcdeLarga)), bajaArgLarga: Number(n0(bajaArgLarga)) },
+  brecha: { ini: Number(n0(brechaIni)), ult: Number(n0(brechaUlt)) },
+  aprender: ap.map((p) => ({ codigo: p.codigo, nombre: p.nombre, valor: p.logra, debajo: p.debajo })),
+  aprenderAnio: A.anio,
+  pais: { logra: A.mat, debajo: A.mat_debajo, unoDeCada: unoDeCada(A.mat_debajo) },
+  bajo: { unoDeCada: unoDeCada(bajo.debajo) },
+  veces: aprox(top.logra, bajo.logra),
+  fuentePisa: `OCDE, PISA ${P.anio}, vía Our World in Data. Sin la edición 2015 de la Argentina, que la OCDE excluyó`,
+  fuenteAprender: `Secretaría de Educación, Aprender ${A.anio}, 6.º grado de primaria`,
 };
 
 if (frases.some((f) => f.texto.includes(";"))) throw new Error("Una frase tiene punto y coma");

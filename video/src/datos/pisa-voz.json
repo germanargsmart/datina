@@ -110,103 +110,182 @@
         "ocde": 463
       }
     ],
+    "baja": {
+      "puntos": 11,
+      "anterior": 2022,
+      "ediciones": 6,
+      "desde": 2006
+    },
+    "materias": {
+      "lectura": 12,
+      "ciencias": 13
+    },
+    "ocde": {
+      "baja": 9,
+      "bajaLarga": 27,
+      "bajaArgLarga": 15
+    },
+    "brecha": {
+      "ini": 109,
+      "ult": 96
+    },
     "aprender": [
       {
         "codigo": "02",
-        "valor": 74.5
+        "nombre": "CABA",
+        "valor": 74.5,
+        "debajo": 9.2
       },
       {
         "codigo": "14",
-        "valor": 64.3
+        "nombre": "Córdoba",
+        "valor": 64.3,
+        "debajo": 14.3
       },
       {
         "codigo": "42",
-        "valor": 57.4
+        "nombre": "La Pampa",
+        "valor": 57.4,
+        "debajo": 17.5
       },
       {
         "codigo": "34",
-        "valor": 57.3
+        "nombre": "Formosa",
+        "valor": 57.3,
+        "debajo": 20.4
       },
       {
         "codigo": "06",
-        "valor": 56.3
+        "nombre": "Buenos Aires",
+        "valor": 56.3,
+        "debajo": 19.2
       },
       {
         "codigo": "94",
-        "valor": 56.2
+        "nombre": "Tierra del Fuego",
+        "valor": 56.2,
+        "debajo": 19.2
       },
       {
         "codigo": "26",
-        "valor": 56
+        "nombre": "Chubut",
+        "valor": 56,
+        "debajo": 18.5
       },
       {
         "codigo": "50",
-        "valor": 55
+        "nombre": "Mendoza",
+        "valor": 55,
+        "debajo": 19.3
       },
       {
         "codigo": "38",
-        "valor": 54.6
+        "nombre": "Jujuy",
+        "valor": 54.6,
+        "debajo": 20
       },
       {
         "codigo": "74",
-        "valor": 54.2
+        "nombre": "San Luis",
+        "valor": 54.2,
+        "debajo": 19.5
       },
       {
         "codigo": "82",
-        "valor": 54.2
+        "nombre": "Santa Fe",
+        "valor": 54.2,
+        "debajo": 21
       },
       {
         "codigo": "62",
-        "valor": 53.7
+        "nombre": "Río Negro",
+        "valor": 53.7,
+        "debajo": 20.3
       },
       {
         "codigo": "30",
-        "valor": 53.5
+        "nombre": "Entre Ríos",
+        "valor": 53.5,
+        "debajo": 20.3
       },
       {
         "codigo": "18",
-        "valor": 51.3
+        "nombre": "Corrientes",
+        "valor": 51.3,
+        "debajo": 22.4
       },
       {
         "codigo": "66",
-        "valor": 51
+        "nombre": "Salta",
+        "valor": 51,
+        "debajo": 22.6
       },
       {
         "codigo": "78",
-        "valor": 49.1
+        "nombre": "Santa Cruz",
+        "valor": 49.1,
+        "debajo": 22.5
       },
       {
         "codigo": "58",
-        "valor": 48.2
+        "nombre": "Neuquén",
+        "valor": 48.2,
+        "debajo": 23.5
       },
       {
         "codigo": "70",
-        "valor": 48
+        "nombre": "San Juan",
+        "valor": 48,
+        "debajo": 24
       },
       {
         "codigo": "54",
-        "valor": 46.5
+        "nombre": "Misiones",
+        "valor": 46.5,
+        "debajo": 24.9
       },
       {
         "codigo": "46",
-        "valor": 46.4
+        "nombre": "La Rioja",
+        "valor": 46.4,
+        "debajo": 25.2
       },
       {
         "codigo": "86",
-        "valor": 46.2
+        "nombre": "Santiago del Estero",
+        "valor": 46.2,
+        "debajo": 26.7
       },
       {
         "codigo": "10",
-        "valor": 45.8
+        "nombre": "Catamarca",
+        "valor": 45.8,
+        "debajo": 25.8
       },
       {
         "codigo": "90",
-        "valor": 44.7
+        "nombre": "Tucumán",
+        "valor": 44.7,
+        "debajo": 28.3
       },
       {
         "codigo": "22",
-        "valor": 38.4
+        "nombre": "Chaco",
+        "valor": 38.4,
+        "debajo": 32.1
       }
-    ]
+    ],
+    "aprenderAnio": 2025,
+    "pais": {
+      "logra": 55,
+      "debajo": 20.2,
+      "unoDeCada": "uno de cada cinco"
+    },
+    "bajo": {
+      "unoDeCada": "casi uno de cada tres"
+    },
+    "veces": "casi el doble",
+    "fuentePisa": "OCDE, PISA 2025, vía Our World in Data. Sin la edición 2015 de la Argentina, que la OCDE excluyó",
+    "fuenteAprender": "Secretaría de Educación, Aprender 2025, 6.º grado de primaria"
   }
 }

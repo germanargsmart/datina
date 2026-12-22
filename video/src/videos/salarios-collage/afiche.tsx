@@ -136,7 +136,8 @@ export const clicsRodillo = (en: number, cifras: number, dur = DUR_RODILLO) => {
 // que se acomoda y no como números al azar. Sube si la cifra nueva es mayor y baja si es menor.
 // Los separadores y el signo no giran. Si la cifra anterior tiene otra cantidad de dígitos, se parte de ceros y
 // cada columna aparece al arrancar.
-export const Rodillo: React.FC<{ t: number; en: number; valor: number; desde?: number; dur?: number; tam: number; color: string; peso?: number }> = ({
+// `formato` escribe la cifra (pesos, si no se dice otra cosa): los dígitos giran y el resto queda quieto.
+export const Rodillo: React.FC<{ t: number; en: number; valor: number; desde?: number; dur?: number; tam: number; color: string; peso?: number; formato?: (v: number) => string }> = ({
   t,
   en,
   valor,
@@ -145,9 +146,10 @@ export const Rodillo: React.FC<{ t: number; en: number; valor: number; desde?: n
   tam,
   color,
   peso = 900,
+  formato = pesos,
 }) => {
-  const fin = pesos(valor);
-  const ini = desde === undefined ? null : pesos(desde);
+  const fin = formato(valor);
+  const ini = desde === undefined ? null : formato(desde);
   const mismo = ini !== null && ini.length === fin.length;
   const sube = desde === undefined || valor >= desde;
   const cifras = [...fin].filter((c) => /\d/.test(c)).length;
@@ -157,7 +159,7 @@ export const Rodillo: React.FC<{ t: number; en: number; valor: number; desde?: n
       {[...fin].map((c, i) => {
         if (!/\d/.test(c)) {
           return (
-            <span key={i} style={{ display: "inline-block", width: c === "$" ? "0.5em" : "0.22em", textAlign: "center" }}>
+            <span key={i} style={{ display: "inline-block", width: c === "$" ? "0.5em" : c === "%" ? "0.62em" : "0.22em", textAlign: "center" }}>
               {c}
             </span>
           );
