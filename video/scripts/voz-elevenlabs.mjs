@@ -26,6 +26,10 @@ const VOCES = {
   // La voz diseñada que el autor eligió el 17 de diciembre de 2026 y usan los reels de inflación, petróleo y PBI.
   // Se lee con --velocidad 1.12 --estabilidad 0.3
   grave: { id: "s9GtCYvVNi3u3UZ3vYVh", nombre: "Datina - voz grave" },
+  // La versión femenina, pedida por el autor el 22 de diciembre de 2026 para PISA y el sueldo docente ("grave como los
+  // últimos videos, pero de mujer"): diseñada en ElevenLabs, la tercera de tres vistas previas (mediana de 158 Hz).
+  // Lee más despacio que la grave: --velocidad 1.3 --estabilidad 0.3
+  "grave-femenina": { id: "CouPjIhBOlyluP1b2LK3", nombre: "Datina - voz grave femenina" },
 };
 const MODELO = "eleven_v4"; // el más natural en español. No tiene ajuste de velocidad: las pausas se acortan después
 // Palabra escrita (sin signos alrededor) -> cómo se le manda a la voz. Las cifras se mandan en palabras (cifra()):

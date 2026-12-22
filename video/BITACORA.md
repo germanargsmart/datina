@@ -168,3 +168,12 @@ El autor pidió "sigamos explotando formatos populares: dos guiones gancheros de
 3. **Sueldo docente:** `scripts/guion-voz-docentes.mjs` escribe `guiones/docentes-voz.md`. Portada: "Mismo trabajo, casi el triple de sueldo" (Neuquén contra Misiones, un maestro de grado con 10 años de antigüedad). Dice la suma extraordinaria de Neuquén y frena si sin ella dejara de ser la primera.
 4. **Sin el cruce con Aprender:** la primera versión cerraba con el sueldo de cada provincia en septiembre de 2025 contra Aprender 2025 en matemática (correlación casi nula, 0,03, y Neuquén, la que más pagaba, en el puesto 17 de 24). El autor eligió sacarlo el mismo día: el video termina en la serie descontada la inflación y queda en unos 59 segundos.
 5. **Los datos:** los dos programas leen el sitio armado de `main` (`DATINA_RAIZ`), porque el `sitio/` de esta rama es anterior al sueldo de septiembre de 2026.
+
+## La voz grave femenina (22 de diciembre de 2026)
+
+El autor aprobó los guiones de PISA y del sueldo docente y pidió grabarlos con una voz "grave como los últimos videos, pero de mujer".
+
+1. **La voz:** "Datina - voz grave femenina" (`grave-femenina` en `voz-elevenlabs.mjs`), diseñada en ElevenLabs como la grave: voz femenina rioplatense, grave, de narradora de documental. De tres vistas previas (medianas de 172, 146 y 158 Hz) se eligió la tercera: grave y con más variación de tono que la segunda, que casi no cambiaba. Grabada, la mediana queda en unos 176 Hz (una voz femenina suele andar por los 200).
+2. **Velocidad 1,3, no 1,12:** lee más despacio que la grave masculina (143 palabras por minuto contra 186). A 1,3, con la misma grabación (`--reusar`, sin gastar créditos), PISA dura 72,7 s y el sueldo docente 52,9 s. `editar-voz.mjs` no acortó ninguna pausa: ninguna pasa de 450 ms.
+3. **Control:** Whisper (faster-whisper small) entiende los dos guiones enteros. Solo escribe "Cava" y "Neuken", que suenan igual que CABA y Neuquén.
+4. **Comandos:** `node scripts/voz-elevenlabs.mjs <pisa|docentes> grave-femenina --velocidad 1.3 --estabilidad 0.3`, `node scripts/editar-voz.mjs <tema>-40s-grave-femenina` y `node scripts/usar-voz.mjs <tema> grave-femenina`. Las voces quedan en `public/voz/`, fuera de git.
