@@ -1,6 +1,6 @@
 {
   "trimestre": "septiembre de 2026",
-  "palabras": 148,
+  "palabras": 146,
   "frases": [
     {
       "id": "portada",
@@ -12,11 +12,11 @@
     },
     {
       "id": "cargo",
-      "texto": "Un maestro de grado con 10 años de antigüedad cobró en promedio 1,4 millones de pesos brutos por mes en septiembre de 2026."
+      "texto": "Un maestro de grado con 10 años de antigüedad cobró en promedio 1.400.000 pesos brutos por mes en septiembre de 2026."
     },
     {
       "id": "primera",
-      "texto": "Donde más se cobra es Neuquén: 3,1 millones, más del doble del promedio del país."
+      "texto": "Donde más se cobra es Neuquén: 3.050.000 pesos, más del doble del promedio del país."
     },
     {
       "id": "extra",
@@ -24,7 +24,7 @@
     },
     {
       "id": "ultima",
-      "texto": "En el otro extremo está Misiones, con 1,1 millones."
+      "texto": "En el otro extremo está Misiones, con 1.090.000 pesos."
     },
     {
       "id": "veces",

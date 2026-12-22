@@ -27,7 +27,10 @@ const pregunta = (id) => plantilla.slice(plantilla.indexOf(`id="${id}"`)).match(
 const f1 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const r1 = (v) => Math.round(v * 10 + 1e-9) / 10;
 const n1 = (v) => f1.format(r1(v)).replace(/,0$/, "");
-const millones = (v) => `${n1(v / 1e6)} millones`;
+// La plata en cifras completas, redondeadas a decenas de miles: la voz dice "un millón cuatrocientos mil pesos" y no
+// "uno coma cuatro millones" (pedido del autor del 22 de diciembre de 2026)
+const fMiles = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
+const pesos = (v) => `${fMiles.format(Math.round(v / 1e4) * 1e4)} pesos`;
 const miles = (v) => `${Math.round(v / 1e3)} mil`;
 const VECES = { 2: "el doble", 3: "el triple", 4: "el cuádruple" };
 const aprox = (a, b) => {
@@ -60,10 +63,10 @@ const portada = `Mismo trabajo, ${aprox(top.bruto, bajo.bruto)} de sueldo.`;
 const frases = [
   { id: "portada", texto: portada },
   { id: "pregunta", texto: pregunta("f-salario-docente") },
-  { id: "cargo", texto: `Un maestro de grado con 10 años de antigüedad cobró en promedio ${millones(pais.bruto)} de pesos brutos por mes en ${D.trim}.` },
-  { id: "primera", texto: `Donde más se cobra es ${top.nombre}: ${millones(top.bruto)}, ${aprox(top.bruto, pais.bruto)} del promedio del país.` },
+  { id: "cargo", texto: `Un maestro de grado con 10 años de antigüedad cobró en promedio ${pesos(pais.bruto)} brutos por mes en ${D.trim}.` },
+  { id: "primera", texto: `Donde más se cobra es ${top.nombre}: ${pesos(top.bruto)}, ${aprox(top.bruto, pais.bruto)} del promedio del país.` },
   ...(top.extra > 0 ? [{ id: "extra", texto: `Con una suma extraordinaria de ${miles(top.extra)} pesos. Sin ella, igual sería la primera.` }] : []),
-  { id: "ultima", texto: `En el otro extremo está ${bajo.nombre}, con ${millones(bajo.bruto)}.` },
+  { id: "ultima", texto: `En el otro extremo está ${bajo.nombre}, con ${pesos(bajo.bruto)}.` },
   { id: "veces", texto: `Un maestro de ${top.nombre} cobra ${conDe(aprox(top.bruto, bajo.bruto))} cobra uno de ${bajo.nombre}.` },
   { id: "gancho-tiempo", texto: "¿Y cobran más que antes?" },
   { id: "tiempo", texto: `Descontada la inflación, el sueldo promedio de un maestro está ${n1(Math.abs(D.real_vs_ini))}% debajo del de ${D.real_ini}.` },

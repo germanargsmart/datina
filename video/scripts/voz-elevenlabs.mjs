@@ -28,16 +28,18 @@ const VOCES = {
   grave: { id: "s9GtCYvVNi3u3UZ3vYVh", nombre: "Datina - voz grave" },
   // La versión femenina, pedida por el autor el 22 de diciembre de 2026 para PISA y el sueldo docente ("grave como los
   // últimos videos, pero de mujer"): diseñada en ElevenLabs, la tercera de tres vistas previas (mediana de 158 Hz).
-  // Lee más despacio que la grave: --velocidad 1.3 --estabilidad 0.3
+  // Desde el 22 de diciembre de 2026, segunda toma: --velocidad 1.2 --estabilidad 0.5 (más pareja, se trababa menos)
   "grave-femenina": { id: "CouPjIhBOlyluP1b2LK3", nombre: "Datina - voz grave femenina" },
 };
 const MODELO = "eleven_v4"; // el más natural en español. No tiene ajuste de velocidad: las pausas se acortan después
 // Palabra escrita (sin signos alrededor) -> cómo se le manda a la voz. Las cifras se mandan en palabras (cifra()):
 // con dígitos, los tiempos por carácter de ElevenLabs le dan a "2014" 0,16 s y el "dos mil catorce" queda dentro
 // de la palabra siguiente (prueba del 11 de diciembre de 2026).
-const DECIR = { OCDE: "o ce de e", CABA: "Caba", "datina.com.ar": "datina punto com punto ar" };
+// OCDE va tal cual: con "o ce de e" la voz grave femenina lo juntaba en "ocedee" (autor, 22 de diciembre de 2026)
+const DECIR = { CABA: "Caba", "datina.com.ar": "datina punto com punto ar" };
 
-// 2014 -> "dos mil catorce", 46,8% -> "cuarenta y seis coma ocho por ciento" (hasta 999.999)
+// 2014 -> "dos mil catorce", 46,8% -> "cuarenta y seis coma ocho por ciento", 1.400.000 -> "un millón cuatrocientos mil"
+// (hasta 999.999.999)
 const UNIDADES = [
   "cero",
   "uno",
@@ -111,13 +113,19 @@ const enPalabras = (n) => {
       m === 1 ? "mil" : `${enPalabras(m).replace(/uno$/, "un")} mil`;
     return miles + (n % 1000 ? ` ${enPalabras(n % 1000)}` : "");
   }
+  if (n < 1e9) {
+    const m = Math.floor(n / 1e6);
+    const millones = m === 1 ? "un millón" : `${enPalabras(m).replace(/uno$/, "un")} millones`;
+    return millones + (n % 1e6 ? ` ${enPalabras(n % 1e6)}` : "");
+  }
   throw new Error(`Cifra demasiado grande para leer: ${n}`);
 };
 const cifra = (s) => {
-  const m = s.match(/^(\d+)(?:,(\d+))?(%?)$/);
+  // con el punto de miles del sitio ("1.400.000") o sin él ("2014")
+  const m = s.match(/^(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(%?)$/);
   if (!m) return null;
   const [, entero, decimales, porciento] = m;
-  let r = enPalabras(Number(entero));
+  let r = enPalabras(Number(entero.replaceAll(".", "")));
   if (decimales)
     r += ` coma ${decimales
       .split("")
