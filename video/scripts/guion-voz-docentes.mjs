@@ -1,15 +1,20 @@
 // Escribe el texto de la voz del video "Sueldo docente", frase por frase, con las cifras del sitio armado: la ficha
 // "¿Cuánto cobra un maestro en cada provincia?" (un cargo de referencia: maestro de grado de primaria, jornada simple,
 // 10 años de antigüedad, no el promedio de lo que cobran los docentes). Sin el cruce con Aprender: el autor lo sacó el
-// 21 de diciembre de 2026.
+// 21 de diciembre de 2026. La parte del tiempo compara con hace 20 años y con el mejor momento de la serie larga, desde
+// 2003, con el índice de precios empalmado de los videos (scripts/ipc-empalme.mjs). El sitio empieza en 2017 porque usa
+// solo el IPC del INDEC: desde 2017 la serie larga tiene que dar la del sitio (22 de diciembre de 2026).
 // Ninguna cifra a mano: si el dato cambia, se corre otra vez. Si lo que dice una frase deja de ser cierto, el programa frena.
 // Uso, desde video/:  node scripts/guion-voz-docentes.mjs            (con el sitio armado en la carpeta de arriba)
 //                     DATINA_RAIZ=/otra/copia node scripts/guion-voz-docentes.mjs
-// Lee: sitio/datos/salario_docente.csv, sitio/datos/fichas.js (resumen) y scripts/plantilla.html (la pregunta de la ficha)
+// Lee: sitio/datos/salario_docente.csv, sitio/datos/salario_docente_serie.csv, sitio/datos/inflacion_mensual.csv,
+//      datos/crudo/cgecse_salario_docente.csv (la serie desde 2003), sitio/datos/fichas.js (resumen), scripts/plantilla.html
+//      (la pregunta de la ficha) y datos-fuente/ipc-empalme.csv (de este proyecto)
 // Escribe: src/datos/docentes-voz.json (las frases, que lee voz-elevenlabs.mjs) y guiones/docentes-voz.md
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { crearPrecio, IPC_NOTA } from "./ipc-empalme.mjs";
 
 const video = join(dirname(fileURLToPath(import.meta.url)), "..");
 const raiz = process.env.DATINA_RAIZ || join(video, "..");
@@ -53,25 +58,46 @@ if (top.nombre !== D.top[0] || bajo.nombre !== D.bajo[0]) throw new Error("La pr
 // la suma extraordinaria de la que más paga: el video la dice, y sin ella tiene que seguir primera
 if (top.extra > 0 && top.bruto - top.extra <= prov[1].bruto) throw new Error(`Sin la suma extraordinaria, ${top.nombre} ya no es la que más paga: reescribir esa frase`);
 
-// ---- La serie descontada la inflación -------------------------------------------------------------------------------
-if (!(D.real_vs_ini < 0)) throw new Error("El salario real ya no está debajo del primer año: reescribir la frase del tiempo");
-if (D.real_min_trim !== D.fonid_ini) throw new Error("El trimestre más bajo ya no es el primero sin el FONID: reescribir la frase del FONID");
-if (Math.abs(D.var_real_12m) >= 2) throw new Error("En el último año el salario cambió más de 2%: reescribir \"casi no cambió\"");
-
+// ---- La serie descontada la inflación, desde 2003 -------------------------------------------------------------------
+const precio = crearPrecio(leer("sitio/datos/inflacion_mensual.csv"));
+const largo = tabla("datos/crudo/cgecse_salario_docente.csv")
+  .filter((r) => r.jurisdiccion === "Promedio Ponderado" && r.bruto !== "")
+  .map((r) => ({ per: `${r.anio}-${String(r.mes).padStart(2, "0")}`, nominal: Number(r.bruto) }));
+const ultLargo = largo.at(-1);
+if (Math.abs(ultLargo.nominal - pais.bruto) > 0.5) throw new Error("El último trimestre de la serie larga no es el del sitio");
+const pUlt = precio(ultLargo.per);
+const real = largo.map((f) => ({ ...f, real: (f.nominal * pUlt) / precio(f.per) }));
+// Control: desde 2017 la serie larga tiene que dar la del sitio (los dos usan el IPC del INDEC desde ahí)
+for (const r of tabla("sitio/datos/salario_docente_serie.csv").filter((x) => x.codigo_indec === "00")) {
+  const l = real.find((x) => x.per === r.periodo);
+  if (!l || Math.abs(l.real / Number(r.bruto_real) - 1) > 1e-4) throw new Error(`La serie larga da ${l?.real} en ${r.periodo} y el sitio ${r.bruto_real}`);
+}
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const mesTexto = (per) => `${MESES[Number(per.slice(5)) - 1]} de ${per.slice(0, 4)}`;
+const ANIOS = 20;
+const hace = real.find((x) => x.per === `${Number(ultLargo.per.slice(0, 4)) - ANIOS}${ultLargo.per.slice(4)}`);
+if (!hace) throw new Error(`La serie larga no tiene el trimestre de hace ${ANIOS} años`);
+const mejor = real.reduce((a, b) => (b.real > a.real ? b : a));
+const vsHace = (pais.bruto / hace.real - 1) * 100, vsMejor = (pais.bruto / mejor.real - 1) * 100;
+if (!(vsHace < 0)) throw new Error(`Hoy ya no se cobra menos que hace ${ANIOS} años: reescribir la frase del tiempo`);
+if (mejor.per === ultLargo.per) throw new Error("El último trimestre es el mejor de la serie: reescribir la frase del mejor momento");
+// la Patagonia: frena si las tres que más pagan dejan de ser de ahí
+const PATAGONIA = new Set(["26", "58", "62", "78", "94"]);
+if (!prov.slice(0, 3).every((p) => PATAGONIA.has(p.codigo))) throw new Error("Las tres que más pagan ya no son de la Patagonia: reescribir esa frase");
 
 const portada = `Mismo trabajo, ${aprox(top.bruto, bajo.bruto)} de sueldo.`;
 const frases = [
   { id: "portada", texto: portada },
   { id: "pregunta", texto: pregunta("f-salario-docente") },
-  { id: "cargo", texto: `Un maestro de grado con 10 años de antigüedad cobró en promedio ${pesos(pais.bruto)} brutos por mes en ${D.trim}.` },
+  { id: "cargo", texto: `En ${D.trim}, un maestro de grado con 10 años de antigüedad cobró en promedio ${pesos(pais.bruto)} brutos por mes.` },
   { id: "primera", texto: `Donde más se cobra es ${top.nombre}: ${pesos(top.bruto)}, ${aprox(top.bruto, pais.bruto)} del promedio del país.` },
-  ...(top.extra > 0 ? [{ id: "extra", texto: `Con una suma extraordinaria de ${miles(top.extra)} pesos. Sin ella, igual sería la primera.` }] : []),
+  ...(top.extra > 0 ? [{ id: "extra", texto: `Eso incluye un pago extraordinario de ${miles(top.extra)} pesos. Aun sin él, sigue primera.` }] : []),
+  { id: "patagonia", texto: `Le siguen ${prov[1].nombre} y ${prov[2].nombre}: las tres que más pagan están en la Patagonia.` },
   { id: "ultima", texto: `En el otro extremo está ${bajo.nombre}, con ${pesos(bajo.bruto)}.` },
-  { id: "veces", texto: `Un maestro de ${top.nombre} cobra ${conDe(aprox(top.bruto, bajo.bruto))} cobra uno de ${bajo.nombre}.` },
+  { id: "veces", texto: `Mismo cargo, misma antigüedad: en ${top.nombre} se cobra ${conDe(aprox(top.bruto, bajo.bruto)).replace(/ de lo que$/, " que")} en ${bajo.nombre}.` },
   { id: "gancho-tiempo", texto: "¿Y cobran más que antes?" },
-  { id: "tiempo", texto: `Descontada la inflación, el sueldo promedio de un maestro está ${n1(Math.abs(D.real_vs_ini))}% debajo del de ${D.real_ini}.` },
-  { id: "fonid", texto: `El peor momento fue ${D.real_min_trim}, el primer trimestre sin el Fondo Nacional de Incentivo Docente.` },
-  { id: "anio", texto: `En el último año casi no cambió: ${n1(Math.abs(D.var_real_12m))}% ${D.var_real_12m < 0 ? "menos" : "más"}.` },
+  { id: "tiempo", texto: `No. Descontada la inflación, un maestro cobra hoy ${n1(Math.abs(vsHace))}% menos que hace ${ANIOS} años, en ${mesTexto(hace.per)}.` },
+  { id: "mejor", texto: `Y ${n1(Math.abs(vsMejor))}% menos que en su mejor momento, en ${mesTexto(mejor.per)}.` },
   { id: "publico", texto: "¿Cuánto cobra un maestro en tu provincia?" },
   { id: "sitio", texto: "Buscalo en datina.com.ar." },
 ];
@@ -80,6 +106,9 @@ const pantalla = {
   portada: { a: "Mismo trabajo,", b: aprox(top.bruto, bajo.bruto).toLocaleUpperCase("es"), c: "de sueldo" },
   provincias: prov.map((p) => ({ codigo: p.codigo, valor: p.bruto, extra: p.extra })),
   pais: pais.bruto,
+  serie: real.map((x) => ({ periodo: x.per, valor: Math.round(x.real) })),
+  hace: { periodo: hace.per, valor: Math.round(hace.real) },
+  mejor: { periodo: mejor.per, valor: Math.round(mejor.real) },
 };
 
 if (frases.some((f) => f.texto.includes(";"))) throw new Error("Una frase tiene punto y coma");
@@ -91,7 +120,8 @@ writeFileSync(
   `# Voz: ¿Cuánto cobra un maestro en cada provincia?\n\nLo escribe \`node scripts/guion-voz-docentes.mjs\` con el dato de ${D.trim}: no se edita a mano.\n\n` +
     `${palabras} palabras, unos ${segundos} segundos a ritmo tranquilo.\n\n${frases.map((f, i) => `${i + 1}. ${f.texto}`).join("\n\n")}\n\n` +
     `## Fuentes, para la pantalla y la descripción\n\n- Sueldo: Coordinación General de Estudio de Costos del Sistema Educativo (CGECSE), Secretaría de Educación, series del salario docente, ` +
-    `e INDEC, índice de precios al consumidor. Es un cargo de referencia, no el promedio de lo que cobran los docentes. El país es el promedio ponderado de la fuente.\n`,
+    `e INDEC, índice de precios al consumidor. Es un cargo de referencia, no el promedio de lo que cobran los docentes. El país es el promedio ponderado de la fuente.\n` +
+    `- Serie desde 2003, en pesos de ${D.trim}: la misma fuente. ${IPC_NOTA}. Desde 2017 da la serie del sitio.\n`,
 );
 console.log(`${frases.length} frases, ${palabras} palabras, unos ${segundos} s`);
 frases.forEach((f) => console.log(`- ${f.texto}`));

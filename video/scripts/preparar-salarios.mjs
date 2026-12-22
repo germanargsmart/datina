@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { crearPrecio, IPC_ARCHIVO, IPC_DESCRIPCION, IPC_NOTA } from "./ipc-empalme.mjs";
 
 const video = join(dirname(fileURLToPath(import.meta.url)), "..");
 const raiz = process.env.DATINA_RAIZ || join(video, "..");
@@ -73,7 +74,6 @@ if (Math.abs(varCalc - res.real_vs_ini) > 0.1) {
 // "IPC alternativos"). Las tres primeras series salen de la API de Series de Tiempo (datos.gob.ar). Cambiar San Luis por la
 // Ciudad desde agosto de 2012 mueve la comparación con 1996 menos de un punto.
 const IPC_IDS = { gba: "178.1_NL_GENERAL_0_0_13", sanLuis: "197.1_NIVEL_GENERAL_2014_0_13", caba: "193.1_NIVEL_GENERAL_JULI_0_13" };
-const IPC_ARCHIVO = join(video, "datos-fuente", "ipc-empalme.csv");
 if (process.argv.includes("--bajar-ipc")) {
   const url = `https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=1995-01-01&ids=${Object.values(IPC_IDS).join(",")}`;
   const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
@@ -89,29 +89,8 @@ const tabla = (txt) => {
   const cab = l[0].split(",");
   return l.slice(1).map((x) => Object.fromEntries(x.split(",").map((v, i) => [cab[i], v])));
 };
-const emp = Object.fromEntries(tabla(readFileSync(IPC_ARCHIVO, "utf8")).map((f) => [f.mes, f]));
-const nac = Object.fromEntries(tabla(leer("sitio/datos/inflacion_mensual.csv")).map((f) => [f.periodo, Number(f.indice)]));
-const num = (mes, col) => {
-  const v = Number(emp[mes]?.[col]);
-  if (!emp[mes]?.[col] || !Number.isFinite(v)) throw new Error(`Falta ${col} de ${mes} en ipc-empalme.csv`);
-  return v;
-};
-// índice empalmado, 1 en diciembre de 2006
-const precio = (mes) => {
-  if (mes <= "2006-12") return num(mes, "ipc_gba_indec") / num("2006-12", "ipc_gba_indec");
-  if (mes <= "2012-07") return num(mes, "ipc_san_luis") / num("2006-12", "ipc_san_luis");
-  const k12 = num("2012-07", "ipc_san_luis") / num("2006-12", "ipc_san_luis");
-  if (mes <= "2016-12") return (k12 * num(mes, "ipc_caba")) / num("2012-07", "ipc_caba");
-  const k16 = (k12 * num("2016-12", "ipc_caba")) / num("2012-07", "ipc_caba");
-  if (!nac[mes] || !nac["2016-12"]) throw new Error(`Falta el IPC nacional de ${mes}`);
-  return (k16 * nac[mes]) / nac["2016-12"];
-};
-// Control del empalme: la inflación de diciembre a diciembre de cada tramo tiene que dar la que publicó su organismo
-// (INDEC 2002: 41,0%. San Luis 2010: 27,0%. Ciudad 2014: 38,0%).
-for (const [anio, esperado] of [["2002", 41.0], ["2010", 27.0], ["2014", 38.0]]) {
-  const v = Math.round((precio(`${anio}-12`) / precio(`${Number(anio) - 1}-12`) - 1) * 1000) / 10;
-  if (Math.abs(v - esperado) > 0.1) throw new Error(`El índice empalmado da ${v}% en ${anio} y su organismo publicó ${esperado}%`);
-}
+// índice empalmado, 1 en diciembre de 2006, con sus controles (scripts/ipc-empalme.mjs)
+const precio = crearPrecio(leer("sitio/datos/inflacion_mensual.csv"));
 const nominal = tabla(leer("datos/crudo/oede_remuneraciones_provincias.csv")).filter((f) => f.zona === "Total");
 const pUlt = precio(res.mes_iso);
 const serieLarga = nominal
@@ -139,8 +118,8 @@ const largo = {
   minIso: largoMin.periodo,
   minMes: mesTexto(largoMin.periodo),
   vsMin: Math.round((ult.valor / largoMin.valor - 1) * 1000) / 10,
-  ipc: "IPC-GBA del INDEC hasta 2006, IPC de San Luis de 2007 a julio de 2012, IPC de la Ciudad de Buenos Aires hasta 2016 e IPC nacional del INDEC desde 2017",
-  nota: "Inflación: IPC del INDEC hasta 2006 y desde 2017. De 2007 a 2016, cuando el del INDEC estuvo intervenido, los IPC de San Luis y de la Ciudad de Buenos Aires",
+  ipc: IPC_DESCRIPCION,
+  nota: IPC_NOTA,
   serie: serieLarga,
 };
 
