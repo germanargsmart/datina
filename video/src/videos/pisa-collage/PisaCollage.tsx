@@ -1,7 +1,10 @@
 // "¿Qué puntaje saca la Argentina en las pruebas PISA?" en collage de papel, con el formato de SalariosCollage (pedido
 // del autor del 21 y 22 de diciembre de 2026): la portada que provoca, la pregunta con la Argentina y la OCDE, la serie
 // de PISA en matemática desde 2006 y el mapa de Aprender por provincia. PISA y Aprender no se comparan: son pruebas
-// distintas, con otra edad y otra escala, y el video lo dice con la voz. Cierre con CierreSol y el Himno.
+// distintas, con otra edad y otra escala, y el video lo dice con la voz. Pedido del autor del 22/12/2026: explicar qué
+// es cada prueba y ser objetivo y sensible. La voz dice qué es PISA, qué es Aprender y sus cuatro niveles, que la OCDE
+// reúne sobre todo a países de ingresos altos, y cierra con que los datos muestran diferencias, no sus causas. Neuquén
+// lleva su aviso: su dato de Aprender es solo informativo. Cierre con CierreSol y el Himno.
 // La voz manda: el texto lo escribe scripts/guion-voz-pisa.mjs con los datos del sitio, y cada escena entra con su
 // palabra. Ninguna cifra escrita a mano: salen de src/datos/pisa-voz.json (pantalla). El violeta es solo la OCDE.
 // Vertical 1080x1920, 30 cuadros por segundo, todo a 12 poses por segundo.
@@ -73,8 +76,13 @@ const T = (() => {
   fin = v("pregunta", pregunta);
   const pisa = pregunta + pal("pregunta", "PISA") - 0.15;
   const despeja = fin + 0.3;
-  const enPuntaje = despeja + 0.45;
+  // qué es PISA
+  const enQue = despeja + 0.45;
+  fin = v("que-es", enQue);
+  const queEs = [enQue + pal("que-es", "internacional") - 0.15, enQue + pal("que-es", "muestra") - 0.15, enQue + pal("que-es", "van") - 0.15];
+  const enPuntaje = fin + 0.35;
   fin = v("puntaje", enPuntaje);
+  const ingresos = enPuntaje + pal("puntaje", "reúne") - 0.1;
   const arg = enPuntaje + pal("puntaje", "Argentina") - 0.1;
   const cifraArg = enPuntaje + pal("puntaje", "367") - 0.25;
   const ocde = enPuntaje + pal("puntaje", "OCDE") - 0.1;
@@ -110,6 +118,10 @@ const T = (() => {
   fin = v("aprender", enAprender);
   const pisaPais = enAprender;
   const aprender = enAprender + pal("aprender", "Aprender") - 0.1;
+  const tomo = enAprender + pal("aprender", "tomó") - 0.1;
+  const enNiveles = fin + 0.3;
+  fin = v("niveles", enNiveles);
+  const niveles = [pal("niveles", "debajo"), pal("niveles", "básico", 2), pal("niveles", "satisfactorio"), pal("niveles", "avanzado")].map((x) => enNiveles + x - 0.1);
   const enPais = fin + 0.3;
   fin = v("pais", enPais);
   const pinta = enPais + pal("pais", "55%") - 0.2;
@@ -117,13 +129,15 @@ const T = (() => {
   fin = v("extremos", enExtremos);
   const top = enExtremos + pal("extremos", TOP.nombre) - 0.1;
   const bajo = enExtremos + pal("extremos", BAJO.nombre) - 0.1;
-  const veces = enExtremos + pal("extremos", TOP.nombre, 2) - 0.1;
   const enDebajo = fin + 0.35;
   fin = v("debajo", enDebajo);
   const debajo = enDebajo;
   const debPais = enDebajo + pal("debajo", "uno") - 0.1;
   const debBajo = enDebajo + pal("debajo", "uno", 2) - 0.1;
-  const publico = Math.max(debBajo + 1.8, fin + 0.45);
+  const enLimite = Math.max(fin + 0.35, debBajo + 1.8);
+  fin = v("limite", enLimite);
+  const limite = enLimite;
+  const publico = Math.max(enLimite + 3.2, fin + 0.45);
   fin = v("publico", publico);
   const sitio = fin + 0.1;
   const enSitio = sitio + pal("sitio", "datina.com.ar") - 0.1;
@@ -131,9 +145,9 @@ const T = (() => {
   const himno = fin + 0.5;
   const cierre = himno + 1.4;
   return {
-    portada, fuerte, materia, w0, abre: w0 + 0.08, pregunta, pisa, despeja, arg, cifraArg, ocde, cifraOcde,
+    portada, fuerte, materia, w0, abre: w0 + 0.08, pregunta, pisa, despeja, queEs, ingresos, arg, cifraArg, ocde, cifraOcde,
     w1, carta, traza, baja, masBajo, materias, gancho, lineaOcde, bajaOcde, giro, brechaIni, brechaUlt, achico,
-    w2, pisaPais, aprender, pinta, top, bajo, veces, debajo, debPais, debBajo, publico, sitio, enSitio, himno, cierre,
+    w2, pisaPais, aprender, tomo, niveles, pinta, top, bajo, debajo, debPais, debBajo, limite, publico, sitio, enSitio, himno, cierre,
   };
 })();
 const MUSICA = { archivo: "sonidos/musica-tango-de-manzana.wav", desde: 3.3 };
@@ -156,28 +170,30 @@ const PORT = G.portada;
 const [PORT_CIFRA, ...PORT_RESTO] = PORT.b.split(" ");
 const Portada: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill>
-    <Entra t={t} en={T.portada - 0.1} dy={36}>
-      <Cursiva x={64} y={470} tam={124} color={CREMA}>
-        {PORT.a}
-      </Cursiva>
-    </Entra>
-    <Entra t={t} en={T.fuerte} dur={0.4} desdeEscala={1.25} origen="490px 800px">
-      <Afiche x={52} y={890} tam={440} color={DATINA.sol}>
+    {partir(PORT.a, 12).map((l, i) => (
+      <Entra key={l} t={t} en={T.portada - 0.1 + i * 0.1} dy={36}>
+        <Cursiva x={64} y={470 + i * 130} tam={124} color={CREMA}>
+          {l}
+        </Cursiva>
+      </Entra>
+    ))}
+    <Entra t={t} en={T.fuerte} dur={0.4} desdeEscala={1.25} origen="490px 930px">
+      <Afiche x={52} y={1020} tam={440} color={DATINA.sol}>
         {PORT_CIFRA}
       </Afiche>
     </Entra>
-    <Entra t={t} en={T.fuerte + 0.15} dur={0.35} desdeEscala={1.2} origen="300px 1040px">
-      <Afiche x={58} y={1060} tam={170} color={DATINA.sol}>
+    <Entra t={t} en={T.fuerte + 0.15} dur={0.35} desdeEscala={1.2} origen="300px 1170px">
+      <Afiche x={58} y={1190} tam={170} color={DATINA.sol}>
         {PORT_RESTO.join(" ")}
       </Afiche>
     </Entra>
     <Entra t={t} en={T.materia} dy={30}>
-      <Cursiva x={64} y={1190} tam={120} color={CREMA}>
+      <Cursiva x={64} y={1320} tam={120} color={CREMA}>
         {PORT.c}
       </Cursiva>
     </Entra>
     <Entra t={t} en={T.materia + 0.2} dy={14}>
-      <div style={{ position: "absolute", left: 66, top: 1240, width: 840, fontFamily: mono, fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: CREMA }}>
+      <div style={{ position: "absolute", left: 66, top: 1370, width: 840, fontFamily: mono, fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: CREMA }}>
         {`Puntaje de la Argentina en PISA ${G.puntaje.anio}, chicos de 15 años. El más bajo desde ${PRI.anio}`}
       </div>
     </Entra>
@@ -188,6 +204,7 @@ const Portada: React.FC<{ t: number }> = ({ t }) => (
 const PARTES = texto("pregunta").match(/^(.*?)(PISA)(.*)$/);
 if (!PARTES) throw new Error(`La pregunta no dice "PISA": ${texto("pregunta")}`);
 const PREG_A = partir(PARTES[1].trim(), 20);
+const QUE_ES = ["Prueba internacional de la OCDE", "Una muestra de chicos de 15 años", "que van a la escuela"];
 const Apertura: React.FC<{ t: number }> = ({ t }) => {
   const sube = vaivenSuave(avance(t, T.despeja, 0.7));
   return (
@@ -206,6 +223,11 @@ const Apertura: React.FC<{ t: number }> = ({ t }) => {
           </Afiche>
         </Entra>
       </div>
+      {QUE_ES.map((l, i) => (
+        <Tira key={l} t={t} desde={T.queEs[i]} x={50} y={700 + i * 100} ancla="izquierda" giro={[-1.2, 0.9, -0.6][i]} k={10 + i} sale={T.arg - 0.4 + i * 0.04} semilla={`que${i}`} fondo={i === 0 ? DATINA.sol : i === 1 ? CREMA : "#ffffff"} style={{ ...TITULO, fontSize: 50 }}>
+          {l}
+        </Tira>
+      ))}
       <Tira t={t} desde={T.arg} x={50} y={690} ancla="izquierda" giro={-1.6} k={2} semilla="arg" fondo={DATINA.sol} style={ROTULO}>
         Argentina
       </Tira>
@@ -222,8 +244,13 @@ const Apertura: React.FC<{ t: number }> = ({ t }) => {
           <Rodillo t={t} en={T.cifraOcde + 0.08} valor={G.puntaje.ocde} formato={puntos} tam={150} color={CREMA} />
         </div>
       </Entra>
+      <Entra t={t} en={T.ingresos} dy={14}>
+        <div style={{ position: "absolute", left: 66, top: 1300, width: 840, fontFamily: mono, fontWeight: 700, fontSize: 30, lineHeight: 1.35, color: CREMA }}>
+          La OCDE reúne sobre todo a países de ingresos altos
+        </div>
+      </Entra>
       <Entra t={t} en={T.cifraOcde + 0.4} dy={14}>
-        <div style={{ position: "absolute", left: 66, top: 1330, width: 840, fontFamily: mono, fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: CREMA }}>
+        <div style={{ position: "absolute", left: 66, top: 1390, width: 840, fontFamily: mono, fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: CREMA }}>
           {`Puntaje promedio en matemática, chicos de 15 años escolarizados, ${G.puntaje.anio}`}
         </div>
       </Entra>
@@ -409,6 +436,13 @@ const cuantos = (u: string) => {
 };
 const N_PAIS = cuantos(G.pais.unoDeCada);
 const N_BAJO = cuantos(G.bajo.unoDeCada);
+const NIVELES = ["Debajo del básico", "Básico", "Satisfactorio", "Avanzado"];
+const LIMITE = partir(texto("limite"), 24);
+const INFORMATIVO = G.informativo.map((cod) => {
+  const p = AP.find((x) => x.codigo === cod);
+  if (!p) throw new Error(`Aprender no tiene la jurisdicción ${cod}`);
+  return p.nombre;
+});
 // una fila de chicos (figuras de personas, en naranja la que cuenta)
 const NARANJA = "#f0861a";
 const Chicos: React.FC<{ t: number; desde: number; n: number; x: number; y: number }> = ({ t, desde, n, x, y }) => (
@@ -449,8 +483,14 @@ const EscenaMapa: React.FC<{ t: number }> = ({ t }) => {
         {`Las provincias, con Aprender ${G.aprenderAnio}`}
       </Tira>
       <Tira t={t} desde={T.aprender + 0.5} x={540} y={580} giro={-0.6} k={3} sale={T.pinta - 0.22} semilla="sexto" style={{ ...TITULO, fontSize: 40 }}>
-        La prueba nacional de 6.º grado
+        Se tomó a todo 6.º grado
       </Tira>
+      {/* los cuatro niveles de Aprender */}
+      {NIVELES.map((n, i) => (
+        <Tira key={n} t={t} desde={T.niveles[i]} x={60} y={720 + i * 92} ancla="izquierda" giro={[-1, 0.8, -0.6, 1][i]} k={30 + i} sale={T.pinta - 0.3 + i * 0.03} semilla={`nivel${i}`} fondo={[TINTA, "#ffffff", DATINA.celeste, DATINA.celesteFuerte][i]} style={{ ...TITULO, fontSize: 46, color: i === 0 || i === 3 ? "#ffffff" : TINTA }}>
+          {n}
+        </Tira>
+      ))}
       {/* el país y la escala de colores */}
       <Tira t={t} desde={T.pinta - 0.4} x={60} y={420} ancla="izquierda" giro={-1.4} k={4} sale={T.top - 0.3} semilla="todo" fondo={DATINA.sol} style={ROTULO}>
         Todo el país
@@ -468,14 +508,20 @@ const EscenaMapa: React.FC<{ t: number }> = ({ t }) => {
             <stop offset="1" stopColor={DATINA.celesteFuerte} />
           </linearGradient>
         </defs>
-        <rect x={66} y={1430} width={360} height={26} fill="url(#pisa-escala)" stroke={TINTA} strokeWidth={2} />
-        <text x={66} y={1490} fontFamily={mono} fontSize={22} fill={TINTA}>
+        <rect x={66} y={1370} width={360} height={26} fill="url(#pisa-escala)" stroke={TINTA} strokeWidth={2} />
+        <text x={66} y={1428} fontFamily={mono} fontSize={22} fill={TINTA}>
           {pct(MIN)}
         </text>
-        <text x={426} y={1490} textAnchor="end" fontFamily={mono} fontSize={22} fill={TINTA}>
+        <text x={426} y={1428} textAnchor="end" fontFamily={mono} fontSize={22} fill={TINTA}>
           {pct(MAX)}
         </text>
       </svg>
+      {/* Neuquén: la Secretaría de Educación publica su dato solo a título informativo */}
+      {INFORMATIVO.length ? (
+        <div style={{ position: "absolute", left: 66, top: 1448, width: 420, fontFamily: mono, fontWeight: 500, fontSize: 21, lineHeight: 1.3, color: TINTA, opacity: avance(t, T.pinta, 0.4) * (1 - avance(t, T.limite - 0.2, 0.3)) }}>
+          {`${INFORMATIVO.join(", ")}: participación debajo del mínimo, dato solo informativo`}
+        </div>
+      ) : null}
       {/* la primera y la última */}
       <Tira t={t} desde={T.top} x={60} y={420} ancla="izquierda" giro={1.4} k={6} sale={T.bajo - 0.3} semilla="top" fondo={DATINA.sol} style={ROTULO}>
         {TOP.nombre}
@@ -489,20 +535,22 @@ const EscenaMapa: React.FC<{ t: number }> = ({ t }) => {
       <Tira t={t} desde={T.bajo + 0.15} x={60} y={575} ancla="izquierda" giro={1} k={9} dy={700} sale={T.debajo + 0.04} semilla="bajo-cifra" fondo={CREMA} style={CIFRA}>
         <Rodillo t={t} en={T.bajo + 0.2} valor={BAJO.valor} desde={TOP.valor} formato={pct} tam={130} color={TINTA} />
       </Tira>
-      <Tira t={t} desde={T.veces} x={60} y={730} ancla="izquierda" giro={-0.8} k={10} sale={T.debajo + 0.08} semilla="veces" fondo={DATINA.celesteFuerte} style={{ ...TITULO, fontSize: 52, color: "#ffffff" }}>
-        {`${TOP.nombre} tiene ${G.veces}`}
-      </Tira>
       {/* debajo del nivel básico */}
-      <Tira t={t} desde={T.debajo} x={540} y={385} giro={-1} k={11} sale={T.publico - 0.2} semilla="debajo" fondo={DATINA.sol} style={{ ...TITULO, fontSize: 50 }}>
+      <Tira t={t} desde={T.debajo} x={540} y={385} giro={-1} k={11} sale={T.limite - 0.2} semilla="debajo" fondo={DATINA.sol} style={{ ...TITULO, fontSize: 50 }}>
         Debajo del nivel básico
       </Tira>
-      <Tira t={t} desde={T.debPais} x={60} y={520} ancla="izquierda" giro={0.8} k={12} sale={T.publico - 0.16} semilla="deb-pais" style={{ ...TITULO, fontSize: 40 }}>
+      <Tira t={t} desde={T.debPais} x={60} y={520} ancla="izquierda" giro={0.8} k={12} sale={T.limite - 0.16} semilla="deb-pais" style={{ ...TITULO, fontSize: 40 }}>
         {`Todo el país: ${G.pais.unoDeCada}`}
       </Tira>
-      <Tira t={t} desde={T.debBajo} x={60} y={760} ancla="izquierda" giro={-0.9} k={13} sale={T.publico - 0.12} semilla="deb-bajo" fondo={TINTA} style={{ ...TITULO, fontSize: 40, color: CREMA }}>
+      <Tira t={t} desde={T.debBajo} x={60} y={760} ancla="izquierda" giro={-0.9} k={13} sale={T.limite - 0.12} semilla="deb-bajo" fondo={TINTA} style={{ ...TITULO, fontSize: 40, color: CREMA }}>
         {`${BAJO.nombre}: ${G.bajo.unoDeCada}`}
       </Tira>
-      <div style={{ position: "absolute", inset: 0, opacity: 1 - avance(t, T.publico - 0.2, 0.3) }}>
+      {LIMITE.map((l, i) => (
+        <Tira key={l} t={t} desde={T.limite + i * 0.45} x={540 + [-12, 16, -6][i % 3]} y={400 + i * 86} giro={[1, -0.9, 0.7][i % 3]} k={40 + i} sale={T.publico - 0.2 + i * 0.03} semilla={`limite${i}`} fondo={i === 0 ? TINTA : "#ffffff"} style={{ ...TITULO, fontSize: 50, color: i === 0 ? CREMA : TINTA }}>
+          {l}
+        </Tira>
+      ))}
+      <div style={{ position: "absolute", inset: 0, opacity: 1 - avance(t, T.limite - 0.2, 0.3) }}>
         <Chicos t={t} desde={T.debPais + 0.2} n={N_PAIS} x={110} y={640} />
         <Chicos t={t} desde={T.debBajo + 0.2} n={N_BAJO} x={110} y={880} />
       </div>
@@ -530,6 +578,7 @@ const EFECTOS = (() => {
   pon("whoosh-camara", T.despeja, 0.8);
   papel(T.arg, 0.36);
   conteo(T.cifraArg + 0.08, 3);
+  T.queEs.forEach((x, i) => papel(x, 0.3 - i * 0.03));
   papel(T.ocde, 0.36);
   conteo(T.cifraOcde + 0.08, 3);
   for (const w of [T.w0, T.w1, T.w2]) pon("whoosh-camara", w - 0.4, 0.75);
@@ -554,16 +603,18 @@ const EFECTOS = (() => {
   for (let i = 0; i < 24; i += 3) papel(T.w2 + 0.55 + i * 0.05, 0.18);
   papel(T.pisaPais, 0.3);
   papel(T.aprender, 0.3);
+  papel(T.tomo, 0.26);
+  T.niveles.forEach((x) => papel(x, 0.26));
   pon("lapiz", T.pinta, 0.3);
   conteo(T.pinta, 2);
   pon("caja-pop", T.top + 0.1, 0.35);
   conteo(T.top + 0.2, 3);
   pon("caja-pop", T.bajo + 0.1, 0.35);
   conteo(T.bajo + 0.2, 3);
-  pon("sello", T.veces + 0.25, 0.4);
   papel(T.debajo, 0.32);
   papel(T.debPais, 0.28);
   papel(T.debBajo, 0.28);
+  LIMITE.forEach((_, i) => papel(T.limite + i * 0.45, 0.3));
   papel(T.publico, 0.36);
   papel(T.sitio, 0.3);
   pon("caja-golpe", T.enSitio + 0.05, 0.4);

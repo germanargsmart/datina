@@ -1,10 +1,10 @@
 {
   "trimestre": "septiembre de 2026",
-  "palabras": 149,
+  "palabras": 180,
   "frases": [
     {
       "id": "portada",
-      "texto": "Mismo trabajo, casi el triple de sueldo."
+      "texto": "Un maestro cobra hoy menos que hace 20 años."
     },
     {
       "id": "pregunta",
@@ -16,11 +16,11 @@
     },
     {
       "id": "primera",
-      "texto": "Donde más se cobra es Neuquén: 3.050.000 pesos, más del doble del promedio del país."
+      "texto": "Donde más se cobra es Neuquén: 3.050.000 pesos."
     },
     {
       "id": "extra",
-      "texto": "Eso incluye un pago extraordinario de 645 mil pesos. Aun sin él, sigue primera."
+      "texto": "Eso incluye un pago extraordinario de 645 mil pesos. Sin él, son 2.410.000, y sigue primera."
     },
     {
       "id": "patagonia",
@@ -32,19 +32,23 @@
     },
     {
       "id": "veces",
-      "texto": "Mismo cargo, misma antigüedad: en Neuquén se cobra casi el triple que en Misiones."
+      "texto": "Sin el pago extraordinario, en Neuquén se cobra más del doble que en Misiones."
+    },
+    {
+      "id": "costo",
+      "texto": "Pero vivir no cuesta lo mismo: la canasta básica de la Patagonia es 40% más cara que la del Noreste."
+    },
+    {
+      "id": "rinde",
+      "texto": "Con eso en cuenta, el sueldo de Neuquén compra 58% más que el de Misiones."
     },
     {
       "id": "gancho-tiempo",
-      "texto": "¿Y cobran más que antes?"
+      "texto": "¿Y cuánto menos que antes?"
     },
     {
       "id": "tiempo",
-      "texto": "No. Descontada la inflación, un maestro cobra hoy 12,4% menos que hace 20 años, en septiembre de 2006."
-    },
-    {
-      "id": "mejor",
-      "texto": "Y 29,9% menos que en su mejor momento, en marzo de 2015."
+      "texto": "Descontada la inflación, un maestro cobra hoy 12,4% menos que hace 20 años, en septiembre de 2006. Y 29,9% menos que en su mejor momento, en marzo de 2015."
     },
     {
       "id": "publico",
@@ -57,9 +61,9 @@
   ],
   "pantalla": {
     "portada": {
-      "a": "Mismo trabajo,",
-      "b": "CASI EL TRIPLE",
-      "c": "de sueldo"
+      "a": "Un maestro cobra hoy",
+      "b": "MENOS",
+      "c": "que hace 20 años"
     },
     "provincias": [
       {
@@ -208,8 +212,22 @@
       }
     ],
     "mes": "septiembre de 2026",
-    "veces": "casi el triple",
-    "vecesPais": "más del doble",
+    "veces": "más del doble",
+    "base": 2409589.5609,
+    "canasta": {
+      "top": {
+        "region": "Patagonia",
+        "cbt": 577632.94
+      },
+      "bajo": {
+        "region": "Noreste",
+        "cbt": 412321.91
+      },
+      "periodo": "2026-06",
+      "caro": 40,
+      "rinde": 58
+    },
+    "fuenteCanasta": "INDEC, canasta básica total por adulto equivalente, junio de 2026. Sueldo sin el pago extraordinario",
     "anios": 20,
     "vsHace": -12.418796699632074,
     "vsMejor": -29.93633381491686,

@@ -2,11 +2,15 @@
 // "¿Qué puntaje saca la Argentina en las pruebas PISA?" y, para las provincias, "¿Cuántos chicos de 6° grado tienen un
 // nivel satisfactorio en Aprender?". PISA no tiene resultados por provincia en el sitio: el video lo dice y pasa a Aprender,
 // que es otra prueba (otra edad, otra escala). Nunca se comparan entre sí.
+// El 22 de diciembre de 2026 el autor pidió explicar qué es cada prueba y "tener sensibilidad en el tema y ser
+// objetivo": la voz dice qué es PISA (una muestra de chicos de 15 años que van a la escuela), que la OCDE reúne sobre
+// todo a países de ingresos altos, qué es Aprender (censal en 2025, con lo que dice el sitio en Para entender los
+// datos) y sus cuatro niveles, y cierra con que los datos muestran diferencias, no sus causas. Sin "casi el doble".
 // Ninguna cifra a mano: si el dato cambia, se corre otra vez. Si lo que dice una frase deja de ser cierto, el programa frena.
 // Uso, desde video/:  node scripts/guion-voz-pisa.mjs            (con el sitio armado en la carpeta de arriba)
 //                     DATINA_RAIZ=/otra/copia node scripts/guion-voz-pisa.mjs
 // Lee: sitio/datos/pisa_argentina_ocde.csv, sitio/datos/aprender_provincias.csv, sitio/datos/fichas.js (resumen) y
-//      scripts/plantilla.html (las preguntas de las fichas)
+//      scripts/plantilla.html (las preguntas de las fichas) y datos/manual/explicadores.json (qué es Aprender y Neuquén)
 // Escribe: src/datos/pisa-voz.json (las frases, que lee voz-elevenlabs.mjs) y guiones/pisa-voz.md
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -29,13 +33,6 @@ const f1 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFra
 const r1 = (v) => Math.round(v * 10 + 1e-9) / 10;
 const n1 = (v) => f1.format(r1(v)).replace(/,0$/, "");
 const n0 = (v) => String(Math.round(r1(v) + 1e-9));
-const VECES = { 2: "el doble", 3: "el triple", 4: "el cuádruple" };
-const aprox = (a, b) => {
-  const r = a / b, e = Math.round(r), nombre = VECES[e] ?? `${e} veces`;
-  if (Math.abs(r - e) < 0.05) return nombre;
-  if (e - r >= 0.05 && e - r <= 0.2) return `casi ${nombre}`;
-  return `${n1(r)} veces`;
-};
 // "uno de cada cinco" si el porcentaje queda a menos de un punto de 100/n, "casi uno de cada tres" si queda entre uno y
 // tres puntos por debajo. Si no, frena
 const unoDeCada = (pct) => {
@@ -74,12 +71,21 @@ const top = ap[0], bajo = ap.at(-1);
 if (top.nombre !== A.top || bajo.nombre !== A.low) throw new Error("La primera y la última de Aprender no son las del resumen del sitio");
 if (!/^6/.test(A.nivel)) throw new Error(`Aprender ${A.anio} ya no es de 6° grado: reescribir las frases de Aprender`);
 
+// Lo que la voz dice de Aprender sale de "Para entender los datos" del sitio: si el texto cambia, el programa frena
+const EXP = JSON.parse(leer("datos/manual/explicadores.json"));
+const expTexto = JSON.stringify(EXP.diagnostico ?? {});
+if (!expTexto.includes(`En ${A.anio} se aplicó de manera censal a estudiantes de 6° grado`)) throw new Error(`El sitio ya no dice que Aprender ${A.anio} fue censal en 6° grado: reescribir la frase de Aprender`);
+const neuquenInformativo = /En Neuquén la participación quedó por debajo del umbral mínimo de representatividad/.test(expTexto);
+if (!ap.some((p) => p.codigo === "58")) throw new Error("La tabla de Aprender no tiene a Neuquén");
+if (bajo.codigo === "58" || top.codigo === "58") throw new Error("Neuquén es un extremo y su dato es solo informativo: reescribir la frase de los extremos");
+
 const NUM = ["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"];
-const portada = "La nota más baja de la Argentina en matemática.";
+const portada = "El puntaje más bajo de la Argentina en matemática.";
 const frases = [
   { id: "portada", texto: portada },
   { id: "pregunta", texto: pregunta("f-pisa") },
-  { id: "puntaje", texto: `En ${P.anio}, los chicos de 15 años de la Argentina sacaron ${P.mat} puntos en matemática. El promedio de los países de la OCDE fue de ${P.ocde_mat}.` },
+  { id: "que-es", texto: "PISA es la prueba internacional de la OCDE: la rinde una muestra de chicos de 15 años que van a la escuela." },
+  { id: "puntaje", texto: `En ${P.anio}, la Argentina sacó ${P.mat} puntos en matemática. El promedio de la OCDE, que reúne sobre todo a países de ingresos altos, fue de ${P.ocde_mat}.` },
   { id: "baja", texto: `Son ${n0(-P.var_mat)} puntos menos que en ${P.anio_prev}: el más bajo de las ${NUM[conMat.length]} ediciones desde ${pri.anio}.` },
   { id: "materias", texto: `En lectura y en ciencias también bajó: ${n0(-P.var_lec)} y ${n0(-P.var_cie)} puntos.` },
   { id: "gancho-ocde", texto: "¿Le pasó solo a la Argentina?" },
@@ -87,16 +93,18 @@ const frases = [
   { id: "giro", texto: `Y desde ${pri.anio} bajó más que la Argentina: ${n0(bajaOcdeLarga)} puntos contra ${n0(bajaArgLarga)}.` },
   { id: "brecha", texto: `Por eso la distancia pasó de ${n0(brechaIni)} a ${n0(brechaUlt)} puntos. Se achicó, pero no porque la Argentina mejorara.` },
   { id: "gancho-provincias", texto: "¿Y en las provincias?" },
-  { id: "aprender", texto: `PISA mide al país entero. Las provincias se comparan con Aprender, la prueba nacional de sexto grado.` },
-  { id: "pais", texto: `En ${A.anio}, ${n1(A.mat)}% de los chicos del país llegó al nivel satisfactorio o avanzado en matemática.` },
-  { id: "extremos", texto: `En ${top.nombre}, ${n1(top.logra)}%. En ${bajo.nombre}, ${n1(bajo.logra)}%: ${top.nombre} tiene ${aprox(top.logra, bajo.logra)}.` },
+  { id: "aprender", texto: `PISA mide al país entero. Para las provincias está Aprender, la prueba nacional, que en ${A.anio} se tomó a todo sexto grado.` },
+  { id: "niveles", texto: "Cada chico queda en uno de cuatro niveles: debajo del básico, básico, satisfactorio o avanzado." },
+  { id: "pais", texto: `En matemática, ${n1(A.mat)}% de los chicos del país llegó al nivel satisfactorio o avanzado.` },
+  { id: "extremos", texto: `En ${top.nombre}, ${n1(top.logra)}%. En ${bajo.nombre}, ${n1(bajo.logra)}%.` },
   { id: "debajo", texto: `Y debajo del nivel básico quedó ${unoDeCada(A.mat_debajo)} chicos del país. En ${bajo.nombre}, ${unoDeCada(bajo.debajo)}.` },
+  { id: "limite", texto: "Son diferencias: estos datos no explican por qué cada provincia está donde está." },
   { id: "publico", texto: "¿Cómo le fue a tu provincia?" },
   { id: "sitio", texto: "Buscala en datina.com.ar." },
 ];
 // lo que el video escribe en pantalla, con las mismas palabras que la voz
 const pantalla = {
-  portada: { a: "La nota más baja", b: `${P.mat} PUNTOS`, c: "en matemática" },
+  portada: { a: "El puntaje más bajo", b: `${P.mat} PUNTOS`, c: "en matemática" },
   puntaje: { argentina: P.mat, ocde: P.ocde_mat, anio: P.anio },
   serie: conMat.map((r) => ({ anio: r.anio, argentina: r.mat, ocde: r.ocde })),
   baja: { puntos: Number(n0(-P.var_mat)), anterior: P.anio_prev, ediciones: conMat.length, desde: pri.anio },
@@ -107,7 +115,8 @@ const pantalla = {
   aprenderAnio: A.anio,
   pais: { logra: A.mat, debajo: A.mat_debajo, unoDeCada: unoDeCada(A.mat_debajo) },
   bajo: { unoDeCada: unoDeCada(bajo.debajo) },
-  veces: aprox(top.logra, bajo.logra),
+  // Neuquén: la participación quedó debajo del umbral y la Secretaría publica su dato solo a título informativo
+  informativo: neuquenInformativo ? ["58"] : [],
   fuentePisa: `OCDE, PISA ${P.anio}, vía Our World in Data. Sin la edición 2015 de la Argentina, que la OCDE excluyó`,
   fuenteAprender: `Secretaría de Educación, Aprender ${A.anio}, 6.º grado de primaria`,
 };

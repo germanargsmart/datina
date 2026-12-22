@@ -1,7 +1,9 @@
 // Escribe el texto de la voz del video "Sueldo docente", frase por frase, con las cifras del sitio armado: la ficha
 // "¿Cuánto cobra un maestro en cada provincia?" (un cargo de referencia: maestro de grado de primaria, jornada simple,
 // 10 años de antigüedad, no el promedio de lo que cobran los docentes). Sin el cruce con Aprender: el autor lo sacó el
-// 21 de diciembre de 2026. La parte del tiempo compara con hace 20 años y con el mejor momento de la serie larga, desde
+// 21 de diciembre de 2026. El 22 de diciembre de 2026 el autor pidió empezar con otra cosa ("no es el mismo trabajo, y el
+// triple de sueldo parece al de Neuquén"): la portada es la caída frente a hace 20 años, la comparación entre provincias
+// va sin el pago extraordinario y suma lo que cuesta vivir en cada región (la canasta básica total del INDEC). La parte del tiempo compara con hace 20 años y con el mejor momento de la serie larga, desde
 // 2003, con el índice de precios empalmado de los videos (scripts/ipc-empalme.mjs). El sitio empieza en 2017 porque usa
 // solo el IPC del INDEC: desde 2017 la serie larga tiene que dar la del sitio (22 de diciembre de 2026).
 // Ninguna cifra a mano: si el dato cambia, se corre otra vez. Si lo que dice una frase deja de ser cierto, el programa frena.
@@ -9,7 +11,7 @@
 //                     DATINA_RAIZ=/otra/copia node scripts/guion-voz-docentes.mjs
 // Lee: sitio/datos/salario_docente.csv, sitio/datos/salario_docente_serie.csv, sitio/datos/inflacion_mensual.csv,
 //      datos/crudo/cgecse_salario_docente.csv (la serie desde 2003), sitio/datos/fichas.js (resumen), scripts/plantilla.html
-//      (la pregunta de la ficha) y datos-fuente/ipc-empalme.csv (de este proyecto)
+//      (la pregunta de la ficha), sitio/datos/canasta_regiones.csv y datos-fuente/ipc-empalme.csv (de este proyecto)
 // Escribe: src/datos/docentes-voz.json (las frases, que lee voz-elevenlabs.mjs) y guiones/docentes-voz.md
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -58,6 +60,30 @@ if (top.nombre !== D.top[0] || bajo.nombre !== D.bajo[0]) throw new Error("La pr
 // la suma extraordinaria de la que más paga: el video la dice, y sin ella tiene que seguir primera
 if (top.extra > 0 && top.bruto - top.extra <= prov[1].bruto) throw new Error(`Sin la suma extraordinaria, ${top.nombre} ya no es la que más paga: reescribir esa frase`);
 
+// ---- Lo que cuesta vivir en cada región: la canasta básica total del INDEC (por adulto equivalente) --------------------
+// Las regiones del INDEC. Buenos Aires está partida entre el Gran Buenos Aires y la Pampeana: si llega a ser la primera o
+// la última, el programa frena.
+const REGION = {
+  "02": "gba", "14": "pampeana", "30": "pampeana", "42": "pampeana", "82": "pampeana",
+  "10": "noroeste", "38": "noroeste", "46": "noroeste", "66": "noroeste", "86": "noroeste", "90": "noroeste",
+  "18": "noreste", "22": "noreste", "34": "noreste", "54": "noreste",
+  "50": "cuyo", "70": "cuyo", "74": "cuyo",
+  "26": "patagonia", "58": "patagonia", "62": "patagonia", "78": "patagonia", "94": "patagonia",
+};
+const canastas = tabla("sitio/datos/canasta_regiones.csv");
+const canasta = (p) => {
+  const c = canastas.find((x) => x.codigo === REGION[p.codigo]);
+  if (!c) throw new Error(`No sé en qué región del INDEC está ${p.nombre}: reescribir la frase de la canasta`);
+  return { region: c.region, cbt: Number(c.cbt), periodo: c.periodo };
+};
+const cTop = canasta(top), cBajo = canasta(bajo);
+if (cTop.region === cBajo.region) throw new Error("La primera y la última están en la misma región: reescribir la frase de la canasta");
+const baseTop = top.bruto - top.extra;
+const caroPct = (cTop.cbt / cBajo.cbt - 1) * 100;
+const rindePct = ((baseTop / cTop.cbt) / (bajo.bruto / cBajo.cbt) - 1) * 100;
+if (!(caroPct > 0 && rindePct > 0)) throw new Error("La canasta o el rendimiento cambiaron de signo: reescribir esas frases");
+const REG_NOMBRE = { Noreste: "el Noreste", Noroeste: "el Noroeste", Patagonia: "la Patagonia", Cuyo: "Cuyo", Pampeana: "la región pampeana", "Gran Buenos Aires": "el Gran Buenos Aires" };
+
 // ---- La serie descontada la inflación, desde 2003 -------------------------------------------------------------------
 const precio = crearPrecio(leer("sitio/datos/inflacion_mensual.csv"));
 const largo = tabla("datos/crudo/cgecse_salario_docente.csv")
@@ -85,29 +111,33 @@ if (mejor.per === ultLargo.per) throw new Error("El último trimestre es el mejo
 const PATAGONIA = new Set(["26", "58", "62", "78", "94"]);
 if (!prov.slice(0, 3).every((p) => PATAGONIA.has(p.codigo))) throw new Error("Las tres que más pagan ya no son de la Patagonia: reescribir esa frase");
 
-const portada = `Mismo trabajo, ${aprox(top.bruto, bajo.bruto)} de sueldo.`;
+const portada = `Un maestro cobra hoy menos que hace ${ANIOS} años.`;
 const frases = [
   { id: "portada", texto: portada },
   { id: "pregunta", texto: pregunta("f-salario-docente") },
   { id: "cargo", texto: `En ${D.trim}, un maestro de grado con 10 años de antigüedad cobró en promedio ${pesos(pais.bruto)} brutos por mes.` },
-  { id: "primera", texto: `Donde más se cobra es ${top.nombre}: ${pesos(top.bruto)}, ${aprox(top.bruto, pais.bruto)} del promedio del país.` },
-  ...(top.extra > 0 ? [{ id: "extra", texto: `Eso incluye un pago extraordinario de ${miles(top.extra)} pesos. Aun sin él, sigue primera.` }] : []),
+  { id: "primera", texto: `Donde más se cobra es ${top.nombre}: ${pesos(top.bruto)}.` },
+  ...(top.extra > 0 ? [{ id: "extra", texto: `Eso incluye un pago extraordinario de ${miles(top.extra)} pesos. Sin él, son ${pesos(baseTop).replace(/ pesos$/, "")}, y sigue primera.` }] : []),
   { id: "patagonia", texto: `Le siguen ${prov[1].nombre} y ${prov[2].nombre}: las tres que más pagan están en la Patagonia.` },
   { id: "ultima", texto: `En el otro extremo está ${bajo.nombre}, con ${pesos(bajo.bruto)}.` },
-  { id: "veces", texto: `Mismo cargo, misma antigüedad: en ${top.nombre} se cobra ${conDe(aprox(top.bruto, bajo.bruto)).replace(/ de lo que$/, " que")} en ${bajo.nombre}.` },
-  { id: "gancho-tiempo", texto: "¿Y cobran más que antes?" },
-  { id: "tiempo", texto: `No. Descontada la inflación, un maestro cobra hoy ${n1(Math.abs(vsHace))}% menos que hace ${ANIOS} años, en ${mesTexto(hace.per)}.` },
-  { id: "mejor", texto: `Y ${n1(Math.abs(vsMejor))}% menos que en su mejor momento, en ${mesTexto(mejor.per)}.` },
+  { id: "veces", texto: `${top.extra > 0 ? "Sin el pago extraordinario, en" : "En"} ${top.nombre} se cobra ${conDe(aprox(baseTop, bajo.bruto)).replace(/ de lo que$/, " que")} en ${bajo.nombre}.` },
+  { id: "costo", texto: `Pero vivir no cuesta lo mismo: la canasta básica de ${REG_NOMBRE[cTop.region]} es ${Math.round(caroPct)}% más cara que la ${`de ${REG_NOMBRE[cBajo.region]}`.replace(/^de el /, "del ")}.` },
+  { id: "rinde", texto: `Con eso en cuenta, el sueldo de ${top.nombre} compra ${Math.round(rindePct)}% más que el de ${bajo.nombre}.` },
+  { id: "gancho-tiempo", texto: "¿Y cuánto menos que antes?" },
+  // una sola frase: la voz lee las dos oraciones pegadas, sin silencio para cortarlas (22/12/2026)
+  { id: "tiempo", texto: `Descontada la inflación, un maestro cobra hoy ${n1(Math.abs(vsHace))}% menos que hace ${ANIOS} años, en ${mesTexto(hace.per)}. Y ${n1(Math.abs(vsMejor))}% menos que en su mejor momento, en ${mesTexto(mejor.per)}.` },
   { id: "publico", texto: "¿Cuánto cobra un maestro en tu provincia?" },
   { id: "sitio", texto: "Buscalo en datina.com.ar." },
 ];
 // lo que el video escribe en pantalla, con las mismas palabras que la voz
 const pantalla = {
-  portada: { a: "Mismo trabajo,", b: aprox(top.bruto, bajo.bruto).toLocaleUpperCase("es"), c: "de sueldo" },
+  portada: { a: "Un maestro cobra hoy", b: "MENOS", c: `que hace ${ANIOS} años` },
   provincias: prov.map((p) => ({ codigo: p.codigo, nombre: p.nombre, valor: p.bruto, extra: p.extra })),
   mes: D.trim,
-  veces: aprox(top.bruto, bajo.bruto),
-  vecesPais: aprox(top.bruto, pais.bruto),
+  veces: aprox(baseTop, bajo.bruto),
+  base: baseTop,
+  canasta: { top: { region: cTop.region, cbt: cTop.cbt }, bajo: { region: cBajo.region, cbt: cBajo.cbt }, periodo: cTop.periodo, caro: Math.round(caroPct), rinde: Math.round(rindePct) },
+  fuenteCanasta: `INDEC, canasta básica total por adulto equivalente, ${mesTexto(cTop.periodo)}. Sueldo sin el pago extraordinario`,
   anios: ANIOS,
   vsHace: vsHace,
   vsMejor: vsMejor,
@@ -129,6 +159,7 @@ writeFileSync(
     `${palabras} palabras, unos ${segundos} segundos a ritmo tranquilo.\n\n${frases.map((f, i) => `${i + 1}. ${f.texto}`).join("\n\n")}\n\n` +
     `## Fuentes, para la pantalla y la descripción\n\n- Sueldo: Coordinación General de Estudio de Costos del Sistema Educativo (CGECSE), Secretaría de Educación, series del salario docente, ` +
     `e INDEC, índice de precios al consumidor. Es un cargo de referencia, no el promedio de lo que cobran los docentes. El país es el promedio ponderado de la fuente.\n` +
+    `- Canasta: INDEC, canasta básica total por adulto equivalente de cada región, ${mesTexto(cTop.periodo)}. "Compra más" es el sueldo dividido por la canasta de su región, sin el pago extraordinario. No es un índice de costo de vida completo: la canasta es la que usa el INDEC para la línea de pobreza.\n` +
     `- Serie desde 2003, en pesos de ${D.trim}: la misma fuente. ${IPC_NOTA}. Desde 2017 da la serie del sitio.\n`,
 );
 console.log(`${frases.length} frases, ${palabras} palabras, unos ${segundos} s`);

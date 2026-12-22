@@ -1,6 +1,8 @@
 // "¿Cuánto cobra un maestro en cada provincia?" en collage de papel, con el formato de SalariosCollage (pedido del autor
-// del 21 y 22 de diciembre de 2026): la portada que provoca, la pregunta y el país, el mapa satelital con la que más
-// paga, la Patagonia y la que menos, y el sueldo descontada la inflación desde 2003. Cierre con CierreSol y el Himno.
+// del 21 y 22 de diciembre de 2026): la portada (hoy se cobra menos que hace 20 años), la pregunta y el país, el mapa
+// satelital con la que más paga, la Patagonia y la que menos, lo que cuesta vivir en cada región (la canasta básica del
+// INDEC, pedido del autor del 22/12: "no es el mismo trabajo") y el sueldo descontada la inflación desde 2003.
+// Cierre con CierreSol y el Himno.
 // La voz manda: el texto lo escribe scripts/guion-voz-docentes.mjs con los datos del sitio, y cada escena entra con su
 // palabra. Ninguna cifra escrita a mano: salen de src/datos/docentes-voz.json (pantalla).
 // Vertical 1080x1920, 30 cuadros por segundo, todo a 12 poses por segundo.
@@ -68,8 +70,8 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const T = (() => {
   const portada = 0.35;
   let fin = v("portada", portada);
-  const fuerte = portada + pal("portada", "casi") - 0.1;
-  const sueldo = portada + pal("portada", "de") - 0.1;
+  const fuerte = portada + pal("portada", "menos") - 0.1;
+  const sueldo = portada + pal("portada", "que") - 0.1;
   const w0 = Math.max(fin + 0.6, sueldo + 1.6);
   const pregunta = w0 + 0.5;
   fin = v("pregunta", pregunta);
@@ -86,10 +88,9 @@ const T = (() => {
   const enPrimera = Math.max(fin + 0.35, alta - pal("primera", ALTA.nombre.split(" ")[0]));
   fin = v("primera", enPrimera);
   const cifraAlta = enPrimera + pal("primera", "3.050.000") - 0.2;
-  const vecesPais = enPrimera + pal("primera", "más", 2) - 0.1;
   const enExtra = fin + 0.3;
   fin = v("extra", enExtra);
-  const sinEl = enExtra + pal("extra", "Aun");
+  const sinEl = enExtra + pal("extra", "Sin");
   const aleja = fin + 0.15;
   const enPatagonia = Math.max(fin + 0.35, aleja + 0.5);
   fin = v("patagonia", enPatagonia);
@@ -102,17 +103,25 @@ const T = (() => {
   const cifraBaja = enUltima + pal("ultima", "1.090.000") - 0.2;
   const enVeces = fin + 0.35;
   fin = v("veces", enVeces);
-  const w2 = Math.max(fin + 0.5, enVeces + 4.6);
+  // lo que cuesta vivir: la cámara se aleja hasta ver las dos provincias
+  const enCosto = Math.max(fin + 0.35, enVeces + 4.4);
+  const aDos = enCosto - 0.25;
+  fin = v("costo", enCosto);
+  const canasta = enCosto + pal("costo", "canasta") - 0.1;
+  const filas = [enCosto + pal("costo", G.canasta.top.region) - 0.1, enCosto + pal("costo", G.canasta.bajo.region) - 0.1];
+  const caro = enCosto + pal("costo", `${G.canasta.caro}%`) - 0.2;
+  const enRinde = fin + 0.3;
+  fin = v("rinde", enRinde);
+  const rinde = enRinde + pal("rinde", "compra") - 0.1;
+  const w2 = Math.max(fin + 0.5, rinde + 2.6);
   fin = v("gancho-tiempo", w2 + 0.3);
   const enTiempo = fin + 0.25;
   fin = v("tiempo", enTiempo);
   const hoy = enTiempo + pal("tiempo", "hoy") - 0.1;
   const textoHace = enTiempo + pal("tiempo", "12,4%") - 0.2;
   const hace = enTiempo + pal("tiempo", "septiembre") - 0.1;
-  const enMejor = fin + 0.3;
-  fin = v("mejor", enMejor);
-  const textoMejor = enMejor + pal("mejor", "29,9%") - 0.2;
-  const mejor = enMejor + pal("mejor", "marzo") - 0.1;
+  const textoMejor = enTiempo + pal("tiempo", "29,9%") - 0.2;
+  const mejor = enTiempo + pal("tiempo", "marzo") - 0.1;
   const publico = Math.max(mejor + 2.2, fin + 0.45);
   fin = v("publico", publico);
   const sitio = fin + 0.1;
@@ -122,7 +131,8 @@ const T = (() => {
   const cierre = himno + 1.4;
   return {
     portada, fuerte, sueldo, w0, abre: w0 + 0.08, pregunta, sub: w0 + 1.45, despeja, cargo, pais, cifra, unidad,
-    w1, piezas: w1 + 0.55, aAlta, alta, cifraAlta, vecesPais, enExtra, sinEl, aleja, lista, patagonia, aBaja, baja, cifraBaja, enVeces,
+    w1, piezas: w1 + 0.55, aAlta, alta, cifraAlta, enExtra, sinEl, aleja, lista, patagonia, aBaja, baja, cifraBaja, enVeces,
+    aDos, canasta, filas, caro, rinde,
     w2, carta: w2 + 0.4, traza: w2 + 1.0, hoy, textoHace, hace, textoMejor, mejor, publico, sitio, enSitio, himno, cierre,
   };
 })();
@@ -141,34 +151,30 @@ const Fuente: React.FC<{ texto: string; color: string; op?: number; fondo?: stri
   );
 };
 
-// ---------- escena 0: la portada que provoca. "Mismo trabajo, / CASI EL / TRIPLE / de sueldo"
+// ---------- escena 0: la portada. "Un maestro cobra hoy / MENOS / que hace 20 años"
 const PORT = G.portada;
-const PORT_FUERTE = PORT.b.split(" ");
 const Portada: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill>
-    <Entra t={t} en={T.portada - 0.1} dy={36}>
-      <Cursiva x={64} y={470} tam={124} color={CREMA}>
-        {PORT.a}
-      </Cursiva>
-    </Entra>
-    <Entra t={t} en={T.fuerte} dur={0.35} desdeEscala={1.2} origen="300px 640px">
-      <Afiche x={58} y={690} tam={200} color={DATINA.sol}>
-        {PORT_FUERTE.slice(0, -1).join(" ")}
-      </Afiche>
-    </Entra>
-    <Entra t={t} en={T.fuerte + 0.12} dur={0.4} desdeEscala={1.25} origen="490px 900px">
-      <Afiche x={52} y={1010} tam={360} ancho={876} color={DATINA.sol}>
-        {PORT_FUERTE[PORT_FUERTE.length - 1]}
+    {partir(PORT.a, 13).map((l, i) => (
+      <Entra key={l} t={t} en={T.portada - 0.1 + i * 0.1} dy={36}>
+        <Cursiva x={64} y={470 + i * 130} tam={124} color={CREMA}>
+          {l}
+        </Cursiva>
+      </Entra>
+    ))}
+    <Entra t={t} en={T.fuerte} dur={0.4} desdeEscala={1.25} origen="490px 900px">
+      <Afiche x={52} y={1000} tam={330} ancho={876} color={DATINA.sol}>
+        {PORT.b}
       </Afiche>
     </Entra>
     <Entra t={t} en={T.sueldo} dy={30}>
-      <Cursiva x={64} y={1140} tam={120} color={CREMA}>
+      <Cursiva x={64} y={1135} tam={110} color={CREMA}>
         {PORT.c}
       </Cursiva>
     </Entra>
     <Entra t={t} en={T.sueldo + 0.2} dy={14}>
-      <div style={{ position: "absolute", left: 66, top: 1190, width: 840, fontFamily: mono, fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: CREMA }}>
-        {`Sueldo bruto por mes de un maestro de grado con 10 años de antigüedad, ${MES}`}
+      <div style={{ position: "absolute", left: 66, top: 1185, width: 840, fontFamily: mono, fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: CREMA }}>
+        {`Sueldo bruto de un maestro de grado con 10 años de antigüedad, descontada la inflación: ${MES} frente a ${mesTexto(G.hace.periodo)}`}
       </div>
     </Entra>
     <Pegote t={t} desde={T.sueldo + 0.45} x={230} y={1440} giro={-8} escala={0.62} />
@@ -240,11 +246,13 @@ const CAM = {
   alta: camEn(ALTA.codigo, 2.6, 1230),
   tres: camSobre(TRES.map((p) => p.codigo), 680, 820, 1250),
   baja: camEn(BAJA.codigo, 3.4, 1240),
+  dos: camSobre([ALTA.codigo, BAJA.codigo], 370, 860, 1330),
 };
 const TRAMOS: Parameters<typeof camara>[1] = [
   [T.aAlta, CAM_ENTERO, CAM.alta],
   [T.aleja, CAM.alta, CAM.tres],
   [T.aBaja, CAM.tres, CAM.baja],
+  [T.aDos, CAM.baja, CAM.dos],
 ];
 const desdeDe = (cod: string) => {
   if (cod === ALTA.codigo) return T.alta;
@@ -271,6 +279,7 @@ const piezaDocente = (cod: string, t: number): Pieza => {
 };
 const ARRIBA = [...TRES.map((p) => p.codigo), BAJA.codigo];
 const FRASE = partir(texto("veces"), 24);
+const RINDE = partir(texto("rinde").replace(/\.$/, ""), 26);
 const EscenaMapa: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill>
     <MapaPapel t={t} entra={T.piezas} cam={camara(t, TRAMOS)} pieza={piezaDocente} arriba={ARRIBA} satelite />
@@ -291,16 +300,13 @@ const EscenaMapa: React.FC<{ t: number }> = ({ t }) => (
     <Tira t={t} desde={T.cifraAlta} x={540} y={645} giro={-1.2} k={3} dy={700} sale={T.aleja + 0.05} semilla="alta-cifra" fondo={CREMA} style={CIFRA}>
       <Rodillo t={t} en={T.cifraAlta + 0.15} valor={ALTA.valor} desde={G.pais} tam={138} color={TINTA} />
     </Tira>
-    <Tira t={t} desde={T.vecesPais} x={540} y={790} giro={0.8} k={4} sale={T.aleja + 0.1} semilla="alta-veces" fondo={DATINA.celesteFuerte} style={{ ...TITULO, fontSize: 46, color: "#ffffff" }}>
-      {`${may(G.vecesPais)} del promedio del país`}
-    </Tira>
     {ALTA.extra > 0 ? (
       <>
-        <Tira t={t} desde={T.enExtra} x={540} y={880} giro={-0.9} k={5} sale={T.aleja + 0.12} semilla="alta-extra" style={{ ...MONO, fontSize: 32 }}>
+        <Tira t={t} desde={T.enExtra} x={540} y={780} giro={-0.9} k={5} sale={T.aleja + 0.12} semilla="alta-extra" style={{ ...MONO, fontSize: 32 }}>
           {`Incluye ${pesos(ALTA.extra)} de un pago extraordinario`}
         </Tira>
-        <Tira t={t} desde={T.sinEl} x={540} y={960} giro={1.1} k={6} sale={T.aleja + 0.14} semilla="alta-sin" fondo={DATINA.sol} style={{ ...TITULO, fontSize: 46 }}>
-          Aun sin él, sigue primera
+        <Tira t={t} desde={T.sinEl} x={540} y={870} giro={1.1} k={6} sale={T.aleja + 0.14} semilla="alta-sin" fondo={DATINA.sol} style={{ ...TITULO, fontSize: 46 }}>
+          {`Sin él, ${pesos(G.base)}: sigue primera`}
         </Tira>
       </>
     ) : null}
@@ -316,21 +322,44 @@ const EscenaMapa: React.FC<{ t: number }> = ({ t }) => (
       Las tres que más pagan están en la Patagonia
     </Tira>
     {/* la que menos paga */}
-    <Tira t={t} desde={T.baja - 0.2} x={540} y={385} giro={1.1} k={1} dy={420} semilla="baja-rotulo" fondo={DATINA.sol} style={{ ...TITULO, fontSize: 46 }}>
+    <Tira t={t} desde={T.baja - 0.2} x={540} y={385} giro={1.1} k={1} dy={420} sale={T.aDos} semilla="baja-rotulo" fondo={DATINA.sol} style={{ ...TITULO, fontSize: 46 }}>
       Donde menos se cobra
     </Tira>
-    <Tira t={t} desde={T.baja} x={540} y={490} giro={-1.4} k={2} semilla="baja-nombre" fondo={TINTA} style={{ ...ROTULO, color: CREMA }}>
+    <Tira t={t} desde={T.baja} x={540} y={490} giro={-1.4} k={2} sale={T.aDos + 0.04} semilla="baja-nombre" fondo={TINTA} style={{ ...ROTULO, color: CREMA }}>
       {BAJA.nombre}
     </Tira>
-    <Tira t={t} desde={T.cifraBaja} x={540} y={645} giro={1.2} k={3} dy={700} semilla="baja-cifra" fondo={CREMA} style={CIFRA}>
+    <Tira t={t} desde={T.cifraBaja} x={540} y={645} giro={1.2} k={3} dy={700} sale={T.aDos + 0.08} semilla="baja-cifra" fondo={CREMA} style={CIFRA}>
       <Rodillo t={t} en={T.cifraBaja + 0.15} valor={BAJA.valor} desde={ALTA.valor} tam={138} color={TINTA} />
     </Tira>
     {FRASE.map((l, i) => (
-      <Tira key={l} t={t} desde={T.enVeces + i * 0.6} x={540 + [-14, 20, -6][i % 3]} y={800 + i * 84} giro={[1.2, -1, 0.8][i % 3]} k={i + 12} semilla={`frase${i}`} fondo={i === FRASE.length - 1 ? DATINA.sol : i % 2 ? CREMA : "#ffffff"} style={{ ...TITULO, fontSize: 56 }}>
+      <Tira key={l} t={t} desde={T.enVeces + i * 0.6} x={540 + [-14, 20, -6][i % 3]} y={800 + i * 84} giro={[1.2, -1, 0.8][i % 3]} k={i + 12} sale={T.aDos + 0.1 + i * 0.03} semilla={`frase${i}`} fondo={i === FRASE.length - 1 ? DATINA.sol : i % 2 ? CREMA : "#ffffff"} style={{ ...TITULO, fontSize: 56 }}>
         {l}
       </Tira>
     ))}
-    <Fuente texto={G.fuente} color="#3a3f47" fondo="rgba(246,238,219,.88)" op={avance(t, T.alta, 0.4)} />
+    {/* lo que cuesta vivir en cada región */}
+    <Tira t={t} desde={T.aDos + 0.2} x={540} y={385} giro={-1} k={20} semilla="costo" fondo={TINTA} style={{ ...TITULO, fontSize: 48, color: CREMA }}>
+      Vivir no cuesta lo mismo
+    </Tira>
+    <Tira t={t} desde={T.canasta} x={540} y={478} giro={0.9} k={21} semilla="canasta" style={{ ...MONO, fontSize: 30 }}>
+      {`Canasta básica total por adulto, ${mesTexto(G.canasta.periodo)}`}
+    </Tira>
+    {[G.canasta.top, G.canasta.bajo].map((c, i) => (
+      <Tira key={c.region} t={t} desde={T.filas[i]} x={150} y={572 + i * 88} ancla="izquierda" giro={[-0.8, 0.7][i]} k={22 + i} dy={500} semilla={`fila${i}`} fondo={i ? "#ffffff" : CREMA} style={{ fontSize: 46, fontWeight: 800, display: "flex", alignItems: "center", gap: 22, padding: "8px 28px 12px" }}>
+        <span style={{ width: 26, height: 26, borderRadius: 13, background: i ? TINTA : DATINA.sol, display: "inline-block" }} />
+        <span style={{ width: 390 }}>{`${c.region} (${i ? BAJA.nombre : ALTA.nombre})`}</span>
+        <span style={{ fontVariantNumeric: "tabular-nums", fontWeight: 900 }}>{pesos(c.cbt)}</span>
+      </Tira>
+    ))}
+    <Tira t={t} desde={T.caro} x={540} y={772} giro={-1.2} k={24} semilla="caro" fondo={DATINA.celesteFuerte} style={{ ...TITULO, fontSize: 46, color: "#ffffff" }}>
+      {`${pct(G.canasta.caro)} más cara en ${G.canasta.top.region}`}
+    </Tira>
+    {RINDE.map((l, i) => (
+      <Tira key={l} t={t} desde={T.rinde + i * 0.35} x={540 + [-10, 14][i % 2]} y={880 + i * 84} giro={[1, -0.9][i % 2]} k={25 + i} semilla={`rinde${i}`} fondo={i === RINDE.length - 1 ? DATINA.sol : "#ffffff"} style={{ ...TITULO, fontSize: 54 }}>
+        {l}
+      </Tira>
+    ))}
+    <Fuente texto={G.fuente} color="#3a3f47" fondo="rgba(246,238,219,.88)" op={avance(t, T.alta, 0.4) * (1 - avance(t, T.aDos, 0.25))} />
+    <Fuente texto={G.fuenteCanasta} color="#3a3f47" fondo="rgba(246,238,219,.88)" op={avance(t, T.aDos + 0.25, 0.3)} />
   </AbsoluteFill>
 );
 
@@ -381,7 +410,7 @@ const EscenaTiempo: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: "absolute", inset: 0, opacity: 1 - deja, transform: `translateY(${(deja * 260).toFixed(1)}px)` }}>
         <Entra t={t} en={T.w2 + 0.25} dy={30}>
           <Cursiva x={64} y={330} tam={92} color={TINTA}>
-            ¿Y cobran más
+            ¿Y cuánto menos
           </Cursiva>
         </Entra>
         <Entra t={t} en={T.w2 + 0.5} dur={0.4} desdeEscala={1.12} origen="480px 440px">
@@ -468,7 +497,6 @@ const EFECTOS = (() => {
   pon("caja-pop", T.alta + 0.1, 0.35);
   papel(T.alta);
   conteo(T.cifraAlta + 0.15, CIFRAS(ALTA.valor));
-  pon("sello", T.vecesPais + 0.25, 0.4);
   if (ALTA.extra > 0) {
     papel(T.enExtra, 0.28);
     pon("sello", T.sinEl + 0.25, 0.35);
@@ -485,6 +513,13 @@ const EFECTOS = (() => {
   conteo(T.cifraBaja + 0.15, CIFRAS(BAJA.valor));
   FRASE.forEach((_, i) => papel(T.enVeces + i * 0.6, 0.3));
   pon("sello", T.enVeces + FRASE.length * 0.6, 0.45);
+  pon("whoosh-camara", T.aDos, 0.6);
+  papel(T.aDos + 0.2, 0.32);
+  papel(T.canasta, 0.26);
+  T.filas.forEach((s) => papel(s, 0.28));
+  pon("caja-pop", T.caro + 0.1, 0.35);
+  RINDE.forEach((_, i) => papel(T.rinde + i * 0.35, 0.3));
+  pon("sello", T.rinde + RINDE.length * 0.35 + 0.1, 0.42);
   papel(T.w2 + 0.25, 0.22);
   pon("caja-golpe", T.w2 + 0.54, 0.45);
   papel(T.carta, 0.36);

@@ -2,39 +2,45 @@
 
 Lo escribe `node scripts/guion-voz-pisa.mjs` con PISA 2025 y Aprender 2025: no se edita a mano.
 
-199 palabras, unos 80 segundos a ritmo tranquilo.
+247 palabras, unos 99 segundos a ritmo tranquilo.
 
-1. La nota más baja de la Argentina en matemática.
+1. El puntaje más bajo de la Argentina en matemática.
 
 2. ¿Qué puntaje saca la Argentina en las pruebas PISA?
 
-3. En 2025, los chicos de 15 años de la Argentina sacaron 367 puntos en matemática. El promedio de los países de la OCDE fue de 463.
+3. PISA es la prueba internacional de la OCDE: la rinde una muestra de chicos de 15 años que van a la escuela.
 
-4. Son 11 puntos menos que en 2022: el más bajo de las seis ediciones desde 2006.
+4. En 2025, la Argentina sacó 367 puntos en matemática. El promedio de la OCDE, que reúne sobre todo a países de ingresos altos, fue de 463.
 
-5. En lectura y en ciencias también bajó: 12 y 13 puntos.
+5. Son 11 puntos menos que en 2022: el más bajo de las seis ediciones desde 2006.
 
-6. ¿Le pasó solo a la Argentina?
+6. En lectura y en ciencias también bajó: 12 y 13 puntos.
 
-7. No. El promedio de la OCDE también bajó: 9 puntos en matemática frente a 2022.
+7. ¿Le pasó solo a la Argentina?
 
-8. Y desde 2006 bajó más que la Argentina: 27 puntos contra 15.
+8. No. El promedio de la OCDE también bajó: 9 puntos en matemática frente a 2022.
 
-9. Por eso la distancia pasó de 109 a 96 puntos. Se achicó, pero no porque la Argentina mejorara.
+9. Y desde 2006 bajó más que la Argentina: 27 puntos contra 15.
 
-10. ¿Y en las provincias?
+10. Por eso la distancia pasó de 109 a 96 puntos. Se achicó, pero no porque la Argentina mejorara.
 
-11. PISA mide al país entero. Las provincias se comparan con Aprender, la prueba nacional de sexto grado.
+11. ¿Y en las provincias?
 
-12. En 2025, 55% de los chicos del país llegó al nivel satisfactorio o avanzado en matemática.
+12. PISA mide al país entero. Para las provincias está Aprender, la prueba nacional, que en 2025 se tomó a todo sexto grado.
 
-13. En CABA, 74,5%. En Chaco, 38,4%: CABA tiene casi el doble.
+13. Cada chico queda en uno de cuatro niveles: debajo del básico, básico, satisfactorio o avanzado.
 
-14. Y debajo del nivel básico quedó uno de cada cinco chicos del país. En Chaco, casi uno de cada tres.
+14. En matemática, 55% de los chicos del país llegó al nivel satisfactorio o avanzado.
 
-15. ¿Cómo le fue a tu provincia?
+15. En CABA, 74,5%. En Chaco, 38,4%.
 
-16. Buscala en datina.com.ar.
+16. Y debajo del nivel básico quedó uno de cada cinco chicos del país. En Chaco, casi uno de cada tres.
+
+17. Son diferencias: estos datos no explican por qué cada provincia está donde está.
+
+18. ¿Cómo le fue a tu provincia?
+
+19. Buscala en datina.com.ar.
 
 ## Fuentes, para la pantalla y la descripción
 

@@ -1,18 +1,22 @@
 {
   "anio": 2025,
-  "palabras": 199,
+  "palabras": 247,
   "frases": [
     {
       "id": "portada",
-      "texto": "La nota más baja de la Argentina en matemática."
+      "texto": "El puntaje más bajo de la Argentina en matemática."
     },
     {
       "id": "pregunta",
       "texto": "¿Qué puntaje saca la Argentina en las pruebas PISA?"
     },
     {
+      "id": "que-es",
+      "texto": "PISA es la prueba internacional de la OCDE: la rinde una muestra de chicos de 15 años que van a la escuela."
+    },
+    {
       "id": "puntaje",
-      "texto": "En 2025, los chicos de 15 años de la Argentina sacaron 367 puntos en matemática. El promedio de los países de la OCDE fue de 463."
+      "texto": "En 2025, la Argentina sacó 367 puntos en matemática. El promedio de la OCDE, que reúne sobre todo a países de ingresos altos, fue de 463."
     },
     {
       "id": "baja",
@@ -44,19 +48,27 @@
     },
     {
       "id": "aprender",
-      "texto": "PISA mide al país entero. Las provincias se comparan con Aprender, la prueba nacional de sexto grado."
+      "texto": "PISA mide al país entero. Para las provincias está Aprender, la prueba nacional, que en 2025 se tomó a todo sexto grado."
+    },
+    {
+      "id": "niveles",
+      "texto": "Cada chico queda en uno de cuatro niveles: debajo del básico, básico, satisfactorio o avanzado."
     },
     {
       "id": "pais",
-      "texto": "En 2025, 55% de los chicos del país llegó al nivel satisfactorio o avanzado en matemática."
+      "texto": "En matemática, 55% de los chicos del país llegó al nivel satisfactorio o avanzado."
     },
     {
       "id": "extremos",
-      "texto": "En CABA, 74,5%. En Chaco, 38,4%: CABA tiene casi el doble."
+      "texto": "En CABA, 74,5%. En Chaco, 38,4%."
     },
     {
       "id": "debajo",
       "texto": "Y debajo del nivel básico quedó uno de cada cinco chicos del país. En Chaco, casi uno de cada tres."
+    },
+    {
+      "id": "limite",
+      "texto": "Son diferencias: estos datos no explican por qué cada provincia está donde está."
     },
     {
       "id": "publico",
@@ -69,7 +81,7 @@
   ],
   "pantalla": {
     "portada": {
-      "a": "La nota más baja",
+      "a": "El puntaje más bajo",
       "b": "367 PUNTOS",
       "c": "en matemática"
     },
@@ -284,7 +296,9 @@
     "bajo": {
       "unoDeCada": "casi uno de cada tres"
     },
-    "veces": "casi el doble",
+    "informativo": [
+      "58"
+    ],
     "fuentePisa": "OCDE, PISA 2025, vía Our World in Data. Sin la edición 2015 de la Argentina, que la OCDE excluyó",
     "fuenteAprender": "Secretaría de Educación, Aprender 2025, 6.º grado de primaria"
   }
