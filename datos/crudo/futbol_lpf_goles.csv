@@ -1,7 +1,7 @@
 id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 727953,2025,Apertura,regular,Barracas Central,Facundo Bruera,264821,21',no,no
 727953,2025,Apertura,regular,Racing Club,Luciano Vietto,168277,30',no,no
-727953,2025,Apertura,regular,Racing Club,Adrián Martínez,3038,74',no,no
+727953,2025,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,74',no,no
 727953,2025,Apertura,regular,Racing Club,Adrián Balboa,208638,90'+2',no,no
 727954,2025,Apertura,regular,Belgrano de Córdoba,Daniel Zabala,360998,34',no,sí
 727954,2025,Apertura,regular,Huracán,Walter Mazzantti,250387,38',no,no
@@ -44,9 +44,9 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 727971,2025,Apertura,regular,Central Córdoba de Santiago del Estero,Ivan Gomez,166297,55',no,no
 727973,2025,Apertura,regular,San Lorenzo,Andrés Vombergar,212843,74',no,no
 727973,2025,Apertura,regular,San Lorenzo,Emanuel Cecchini,187337,83',no,no
-727976,2025,Apertura,regular,Racing Club,Adrián Martínez,3038,20',no,no
+727976,2025,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,20',no,no
 727976,2025,Apertura,regular,Racing Club,Luciano Vietto,168277,62',no,no
-727976,2025,Apertura,regular,Racing Club,Adrián Martínez,3038,68',no,no
+727976,2025,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,68',no,no
 727976,2025,Apertura,regular,Racing Club,Adrián Balboa,208638,82',no,no
 727977,2025,Apertura,regular,River Plate,Gonzalo Montiel,228262,90',no,no
 727978,2025,Apertura,regular,Rosario Central,Jáminton Campaz,255295,10',no,no
@@ -104,7 +104,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728004,2025,Apertura,regular,Independiente Rivadavia,Fabrizio Sartori Prieto,309496,83',no,no
 728005,2025,Apertura,regular,Platense,Augusto Lotti,206681,56',no,no
 728006,2025,Apertura,regular,Racing Club,Luciano Vietto,168277,16',no,no
-728006,2025,Apertura,regular,Racing Club,Adrián Martínez,3038,87',no,no
+728006,2025,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,87',no,no
 728007,2025,Apertura,regular,River Plate,Facundo Colidio,275941,51',no,no
 728007,2025,Apertura,regular,River Plate,Facundo Colidio,275941,90'+2',no,no
 728008,2025,Apertura,regular,Rosario Central,Víctor Malcorra,200353,36',sí,no
@@ -168,7 +168,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728037,2025,Apertura,regular,Independiente,Ignacio Vázquez,3518,76',no,sí
 728037,2025,Apertura,regular,Platense,Franco Paredes,290507,89',no,sí
 728038,2025,Apertura,regular,Argentinos Juniors,Alan Lescano,336485,22',no,no
-728038,2025,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,28',no,no
+728038,2025,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,28',no,no
 728038,2025,Apertura,regular,Argentinos Juniors,Sebastián Prieto,218629,47',no,no
 728038,2025,Apertura,regular,Racing Club,Martín Barrios,287496,82',no,no
 728038,2025,Apertura,regular,Racing Club,Marco Di Cesare,301950,88',no,no
@@ -177,13 +177,13 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728040,2025,Apertura,regular,Sarmiento de Junín,Gabriel Carabajal,200429,84',sí,no
 728040,2025,Apertura,regular,Sarmiento de Junín,Gabriel Carabajal,200429,90'+5',sí,no
 728041,2025,Apertura,regular,Godoy Cruz,Francisco Pizzini,166477,18',no,sí
-728041,2025,Apertura,regular,Godoy Cruz,Facundo Altamira,206740,28',no,no
+728041,2025,Apertura,regular,Godoy Cruz,Facundo Altamirano,206740,28',no,no
 728042,2025,Apertura,regular,Boca Juniors,Lautaro Di Lollo,341457,86',no,no
 728043,2025,Apertura,regular,Rosario Central,Agustín Sández,307599,6',no,no
 728044,2025,Apertura,regular,River Plate,Miguel Borja,167195,56',no,no
 728044,2025,Apertura,regular,River Plate,Franco Mastantuono,376473,69',no,no
 728045,2025,Apertura,regular,Tigre,Ignacio Russo,309475,59',no,no
-728046,2025,Apertura,regular,Racing Club,Adrián Martínez,3038,58',no,no
+728046,2025,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,58',no,no
 728048,2025,Apertura,regular,Gimnasia y Esgrima La Plata,Rodrigo Castillo,116395,5',no,no
 728049,2025,Apertura,regular,Barracas Central,Jhonatan Candia,252705,2',no,no
 728049,2025,Apertura,regular,Barracas Central,Manuel Duarte,318201,90'+1',no,no
@@ -224,7 +224,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728065,2025,Apertura,regular,Sarmiento de Junín,Iván Morales,242437,23',no,no
 728065,2025,Apertura,regular,Sarmiento de Junín,Valentín Burgoa,269806,37',no,no
 728066,2025,Apertura,regular,Argentinos Juniors,Alan Rodríguez,363477,55',no,no
-728066,2025,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,74',no,no
+728066,2025,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,74',no,no
 728067,2025,Apertura,regular,Newell's Old Boys,Mateo Silvetti,387661,4',no,no
 728067,2025,Apertura,regular,Atlético Tucumán,Nicolás Laméndola,276224,41',no,no
 728067,2025,Apertura,regular,Newell's Old Boys,Mateo Silvetti,387661,45'+1',no,no
@@ -247,7 +247,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728080,2025,Apertura,regular,Tigre,Ignacio Russo,309475,7',no,no
 728080,2025,Apertura,regular,Tigre,Lucas Besozzi,309456,81',no,no
 728081,2025,Apertura,regular,Banfield,Diego Rodríguez,200275,7',no,sí
-728081,2025,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,62',no,no
+728081,2025,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,62',no,no
 728081,2025,Apertura,regular,Argentinos Juniors,Lucas Gómez,361411,90'+1',no,no
 728082,2025,Apertura,regular,Boca Juniors,Milton Gimenez,310767,16',no,no
 728082,2025,Apertura,regular,Boca Juniors,José Florentín,217153,36',no,sí
@@ -319,7 +319,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728114,2025,Apertura,regular,Defensa y Justicia,Juan Miritello,298576,52',no,no
 728114,2025,Apertura,regular,Tigre,Nehuén Paz,189800,58',no,no
 728114,2025,Apertura,regular,Tigre,Sebastián Medina,310747,79',no,no
-728115,2025,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,68',no,no
+728115,2025,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,68',no,no
 728115,2025,Apertura,regular,Central Córdoba de Santiago del Estero,Matías Perello,318182,80',no,no
 728116,2025,Apertura,regular,Talleres de Córdoba,Rick,288678,19',no,no
 728116,2025,Apertura,regular,Belgrano de Córdoba,Franco Jara,70182,66',sí,no
@@ -328,7 +328,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728117,2025,Apertura,regular,Unión de Santa Fe,Lucas Gamba,137566,89',no,no
 728118,2025,Apertura,regular,Argentinos Juniors,Emiliano Viveros,318247,5',no,no
 728118,2025,Apertura,regular,Argentinos Juniors,Leandro Lozano,338991,12',no,no
-728118,2025,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,24',no,no
+728118,2025,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,24',no,no
 728118,2025,Apertura,regular,Argentinos Juniors,Román Vega,316426,31',no,no
 728118,2025,Apertura,regular,Defensa y Justicia,Abiel Osorio,336840,52',no,no
 728119,2025,Apertura,regular,Talleres de Córdoba,Augusto Schott,276302,16',no,no
@@ -346,9 +346,9 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728124,2025,Apertura,regular,Aldosivi,Justo Giani,264810,80',no,no
 728125,2025,Apertura,regular,Independiente,Pablo Galdames,34390,3',no,no
 728125,2025,Apertura,regular,Lanús,Eduardo Salvio,124364,61',sí,no
-728126,2025,Apertura,regular,Racing Club,Adrián Martínez,3038,42',no,no
-728126,2025,Apertura,regular,Racing Club,Adrián Martínez,3038,46',no,no
-728126,2025,Apertura,regular,Racing Club,Adrián Martínez,3038,55',no,no
+728126,2025,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,42',no,no
+728126,2025,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,46',no,no
+728126,2025,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,55',no,no
 728126,2025,Apertura,regular,Racing Club,Santiago Solari,315926,75',no,no
 728126,2025,Apertura,regular,Banfield,Agustín Alaniz,381389,90',no,no
 728127,2025,Apertura,regular,Vélez Sarsfield,Braian Romero,171861,10',no,no
@@ -365,7 +365,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728132,2025,Apertura,regular,Instituto,Alex Luna,70912,56',sí,no
 728132,2025,Apertura,regular,Instituto,Alex Luna,70912,81',no,no
 728132,2025,Apertura,regular,Atlético Tucumán,Nicolás Laméndola,276224,90'+1',no,no
-728133,2025,Apertura,regular,Racing Club,Adrián Martínez,3038,13',sí,no
+728133,2025,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,13',sí,no
 728133,2025,Apertura,regular,Racing Club,Santiago Solari,315926,35',no,no
 728134,2025,Apertura,regular,Banfield,Santiago López Garcia,283756,12',no,no
 728134,2025,Apertura,regular,Independiente Rivadavia,Fabrizio Sartori Prieto,309496,84',no,no
@@ -388,7 +388,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728145,2025,Apertura,regular,River Plate,Miguel Borja,167195,87',no,no
 728146,2025,Apertura,regular,San Lorenzo,Andrés Vombergar,212843,57',no,no
 728147,2025,Apertura,regular,Sarmiento de Junín,Franco Farías,309472,71',no,no
-728148,2025,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,31',no,no
+728148,2025,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,31',no,no
 728148,2025,Apertura,regular,Argentinos Juniors,Kevin Jappert,341509,42',no,sí
 728148,2025,Apertura,regular,Argentinos Juniors,José Herrera,335360,47',no,no
 728149,2025,Apertura,regular,Atlético Tucumán,Mateo Bajamich,278611,24',no,no
@@ -440,8 +440,8 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 728177,2025,Apertura,regular,Unión de Santa Fe,Julián Palacios,298859,33',no,no
 728177,2025,Apertura,regular,Barracas Central,Jhonatan Candia,252705,43',no,no
 728177,2025,Apertura,regular,Barracas Central,Facundo Bruera,264821,86',no,no
-728178,2025,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,26',no,no
-728178,2025,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,27',no,no
+728178,2025,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,26',no,no
+728178,2025,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,27',no,no
 728178,2025,Apertura,regular,Argentinos Juniors,Alan Lescano,336485,60',no,no
 728178,2025,Apertura,regular,Argentinos Juniors,José Herrera,335360,65',no,no
 728179,2025,Apertura,regular,Atlético Tucumán,Franco Albanell,335314,90'+2',no,no
@@ -669,8 +669,8 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 729085,2025,Clausura,regular,Godoy Cruz,Roberto Fernández,241215,10',no,no
 729085,2025,Clausura,regular,Platense,Franco Baldassarra,285699,55',no,no
 729085,2025,Clausura,regular,Godoy Cruz,Daniel Barrea,335876,67',no,no
-729085,2025,Clausura,regular,Godoy Cruz,Facundo Altamira,206740,90'+7',no,no
-729086,2025,Clausura,regular,Racing Club,Adrián Martínez,3038,23',no,no
+729085,2025,Clausura,regular,Godoy Cruz,Facundo Altamirano,206740,90'+7',no,no
+729086,2025,Clausura,regular,Racing Club,Adrián Nahuel Martínez,3038,23',no,no
 729086,2025,Clausura,regular,Unión de Santa Fe,Marcelo Estigarribia,96687,29',no,no
 729086,2025,Clausura,regular,Unión de Santa Fe,Cristian Tarragona,212444,42',no,no
 729086,2025,Clausura,regular,Unión de Santa Fe,Augusto Solari,155009,83',no,no
@@ -706,8 +706,8 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 729104,2025,Clausura,regular,Rosario Central,Ángel Di María,108223,24',no,no
 729105,2025,Clausura,regular,Sarmiento de Junín,Joel Godoy,218780,39',no,no
 729105,2025,Clausura,regular,Sarmiento de Junín,Iván Morales,242437,59',no,no
-729107,2025,Clausura,regular,Argentinos Juniors,Tomas Molina,233932,51',sí,no
-729107,2025,Clausura,regular,Argentinos Juniors,Tomas Molina,233932,74',no,no
+729107,2025,Clausura,regular,Argentinos Juniors,Tomás Molina,233932,51',sí,no
+729107,2025,Clausura,regular,Argentinos Juniors,Tomás Molina,233932,74',no,no
 729107,2025,Clausura,regular,Argentinos Juniors,Alan Lescano,336485,80',no,no
 729108,2025,Clausura,regular,Atlético Tucumán,Clever Ferreira,381162,12',no,no
 729108,2025,Clausura,regular,Atlético Tucumán,Leandro Díaz,206959,68',sí,no
@@ -950,7 +950,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 735661,2025,Apertura,octavos,River Plate,Marcos Acuña,157557,88',no,no
 735662,2025,Apertura,octavos,Rosario Central,Carlos Quintana,105823,88',no,no
 735662,2025,Apertura,octavos,Rosario Central,Jáminton Campaz,255295,90'+5',no,no
-735664,2025,Apertura,octavos,Argentinos Juniors,Tomas Molina,233932,61',no,no
+735664,2025,Apertura,octavos,Argentinos Juniors,Tomás Molina,233932,61',no,no
 735664,2025,Apertura,octavos,Argentinos Juniors,José Herrera,335360,64',no,no
 735664,2025,Apertura,octavos,Instituto,Gonzalo Requena,360436,71',no,no
 735664,2025,Apertura,octavos,Argentinos Juniors,Ismael Sosa,67239,89',no,no
@@ -961,7 +961,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 735665,2025,Apertura,octavos,Deportivo Riestra,Nicolás Benegas,235785,82',no,no
 735759,2025,Apertura,cuartos,Huracán,Walter Mazzantti,250387,21',no,no
 735760,2025,Apertura,cuartos,San Lorenzo,Andrés Vombergar,212843,69',no,no
-735760,2025,Apertura,cuartos,Argentinos Juniors,Tomas Molina,233932,90'+5',no,no
+735760,2025,Apertura,cuartos,Argentinos Juniors,Tomás Molina,233932,90'+5',no,no
 735761,2025,Apertura,cuartos,Independiente,Álvaro Angulo,217532,64',no,no
 735763,2025,Apertura,cuartos,Platense,Vicente Taborda,324043,29',no,no
 735763,2025,Apertura,cuartos,River Plate,Franco Mastantuono,376473,90'+12',sí,no
@@ -989,11 +989,11 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 761967,2025,Clausura,cuartos,Boca Juniors,Ayrton Costa,286902,5',no,no
 762062,2025,Clausura,cuartos,Gimnasia y Esgrima La Plata,Manuel Panaro,309117,22',no,no
 762062,2025,Clausura,cuartos,Gimnasia y Esgrima La Plata,Franco Torres,312612,90'+3',no,no
-762356,2025,Clausura,semifinal,Racing Club,Adrián Martínez,3038,75',no,no
+762356,2025,Clausura,semifinal,Racing Club,Adrián Nahuel Martínez,3038,75',no,no
 762357,2025,Clausura,semifinal,Estudiantes de La Plata,Tiago Palacios,302051,62',no,no
-762487,2025,Clausura,final,Racing Club,Adrián Martínez,3038,81',no,no
+762487,2025,Clausura,final,Racing Club,Adrián Nahuel Martínez,3038,81',no,no
 762487,2025,Clausura,final,Estudiantes de La Plata,Guido Carrillo,154738,90'+3',no,no
-762775,2026,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,90'+7',no,no
+762775,2026,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,90'+7',no,no
 762776,2026,Apertura,regular,Banfield,Mauro Méndez,287026,47',no,no
 762776,2026,Apertura,regular,Huracán,Jordy Caicedo,217079,84',no,no
 762777,2026,Apertura,regular,River Plate,Gonzalo Montiel,228262,59',no,no
@@ -1042,7 +1042,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 762799,2026,Apertura,regular,Platense,Tomás Nasif,382915,75',no,no
 762800,2026,Apertura,regular,Rosario Central,Ángel Di María,108223,24',no,no
 762800,2026,Apertura,regular,Rosario Central,Alejo Veliz,318291,35',no,no
-762800,2026,Apertura,regular,Racing Club,Adrián Martínez,3038,45'+1',no,no
+762800,2026,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,45'+1',no,no
 762801,2026,Apertura,regular,River Plate,Juan Fernando Quintero,177780,41',no,no
 762801,2026,Apertura,regular,River Plate,Juan Fernando Quintero,177780,50',no,no
 762802,2026,Apertura,regular,Talleres de Córdoba,Augusto Schott,276302,27',no,no
@@ -1120,7 +1120,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 762835,2026,Apertura,regular,Atlético Tucumán,Leandro Díaz,206959,83',no,no
 762835,2026,Apertura,regular,Atlético Tucumán,Nicolás Laméndola,276224,89',no,no
 762836,2026,Apertura,regular,Racing Club,Marco Di Cesare,301950,27',no,no
-762836,2026,Apertura,regular,Racing Club,Adrián Martínez,3038,45'+1',sí,no
+762836,2026,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,45'+1',sí,no
 762838,2026,Apertura,regular,Defensa y Justicia,Juan Gutiérrez,284845,14',no,no
 762838,2026,Apertura,regular,Vélez Sarsfield,Matías Pellegrini,276287,60',no,no
 762839,2026,Apertura,regular,Deportivo Riestra,Nicolás Benegas,235785,35',no,no
@@ -1310,8 +1310,8 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 762931,2026,Apertura,regular,Lanús,Eduardo Salvio,124364,55',no,no
 762932,2026,Apertura,regular,Vélez Sarsfield,Florián Monzón,309574,8',no,no
 762932,2026,Apertura,regular,Vélez Sarsfield,Lucas Robertone,241823,49',no,no
-762933,2026,Apertura,regular,Racing Club,Adrián Martínez,3038,55',no,no
-762933,2026,Apertura,regular,Racing Club,Adrián Martínez,3038,90'+3',no,no
+762933,2026,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,55',no,no
+762933,2026,Apertura,regular,Racing Club,Adrián Nahuel Martínez,3038,90'+3',no,no
 762934,2026,Apertura,regular,River Plate,Sebastián Driussi,195334,41',no,no
 762934,2026,Apertura,regular,River Plate,Ian Subiabre,371489,71',no,no
 762935,2026,Apertura,regular,Banfield,Mauro Méndez,287026,35',no,no
@@ -1430,7 +1430,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 762985,2026,Apertura,regular,Huracán,Jordy Caicedo,217079,65',no,no
 762986,2026,Apertura,regular,Aldosivi,Felipe Anso,420160,43',no,no
 762986,2026,Apertura,regular,Racing Club,Matías Zaracho,241988,83',no,no
-762987,2026,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,61',no,no
+762987,2026,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,61',no,no
 762990,2026,Apertura,regular,Platense,Franco Zapiola,322911,20',no,no
 762990,2026,Apertura,regular,Central Córdoba de Santiago del Estero,Alejandro Maciel,262493,24',no,no
 762990,2026,Apertura,regular,Central Córdoba de Santiago del Estero,Fernando Martínez,317313,35',no,no
@@ -1472,7 +1472,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 763006,2026,Apertura,regular,Independiente Rivadavia,Leonard Costa,358754,79',no,no
 763006,2026,Apertura,regular,Independiente Rivadavia,Leonel Bucca,290595,83',no,no
 763007,2026,Apertura,regular,Huracán,Facundo Waller,241479,13',no,no
-763007,2026,Apertura,regular,Argentinos Juniors,Tomas Molina,233932,34',no,no
+763007,2026,Apertura,regular,Argentinos Juniors,Tomás Molina,233932,34',no,no
 763007,2026,Apertura,regular,Argentinos Juniors,Iván Morales,242437,65',no,no
 763009,2026,Apertura,regular,Rosario Central,Enzo Copetti,241544,6',no,no
 763009,2026,Apertura,regular,Rosario Central,Julián Fernández,335238,55',no,no
@@ -1580,7 +1580,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 401841480,2026,Clausura,regular,Deportivo Riestra,Milton Céliz,195672,12',sí,no
 401841480,2026,Clausura,regular,Deportivo Riestra,Antony Alonso,310778,73',no,no
 401841481,2026,Clausura,regular,Defensa y Justicia,Fernando Román,225153,32',no,no
-401841481,2026,Clausura,regular,Defensa y Justicia,Tomás Pérez,361299,68',no,no
+401841481,2026,Clausura,regular,Defensa y Justicia,Tomas Perez,361299,68',no,no
 401841481,2026,Clausura,regular,Newell's Old Boys,Bruno Cabrera,420806,83',no,no
 401841482,2026,Clausura,regular,Vélez Sarsfield,Diego Valdés,70983,12',no,no
 401841482,2026,Clausura,regular,Boca Juniors,Santiago Ascacibar,233734,39',no,no
@@ -1589,7 +1589,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 401841484,2026,Clausura,regular,Sarmiento de Junín,Junior Marabel,253308,69',sí,no
 401841484,2026,Clausura,regular,Sarmiento de Junín,Julián Mavilla,379769,71',no,no
 401841484,2026,Clausura,regular,Atlético Tucumán,Luciano Vallejo,399375,81',no,no
-401841485,2026,Clausura,regular,Argentinos Juniors,Tomas Molina,233932,9',no,no
+401841485,2026,Clausura,regular,Argentinos Juniors,Tomás Molina,233932,9',no,no
 401841485,2026,Clausura,regular,Racing Club,Ezequiel Cannavo,311747,28',no,no
 401841485,2026,Clausura,regular,Argentinos Juniors,Hernan Lopez,160646,77',no,no
 401841486,2026,Clausura,regular,Platense,Guido Mainero,213170,65',no,no
@@ -1812,7 +1812,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 401841579,2026,Clausura,regular,Huracán,Lucas Blondel,241547,80',no,no
 401841580,2026,Clausura,regular,Racing Club,Gonzalo Escudero,361553,23',no,no
 401841580,2026,Clausura,regular,Sarmiento de Junín,Junior Marabel,253308,26',no,no
-401841580,2026,Clausura,regular,Racing Club,Adrián Martínez,3038,52',no,no
+401841580,2026,Clausura,regular,Racing Club,Adrián Nahuel Martínez,3038,52',no,no
 401841580,2026,Clausura,regular,Racing Club,Ignacio Agustin Rodríguez,317430,80',no,no
 401841581,2026,Clausura,regular,Newell's Old Boys,Santiago Solari,315926,18',no,no
 401841582,2026,Clausura,regular,Lanús,Gonzalo Lobos,419156,13',no,no
@@ -1836,7 +1836,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 401841590,2026,Clausura,regular,Estudiantes de La Plata,Fabricio Pérez,316649,90',no,no
 401841590,2026,Clausura,regular,Estudiantes de La Plata,Fabricio Pérez,316649,90'+4',no,no
 401841591,2026,Clausura,regular,Racing Club,Tomás Conechny,228388,10',no,no
-401841591,2026,Clausura,regular,Racing Club,Adrián Martínez,3038,38',no,no
+401841591,2026,Clausura,regular,Racing Club,Adrián Nahuel Martínez,3038,38',no,no
 401841591,2026,Clausura,regular,Estudiantes de Río Cuarto,Mauro Valiente,280382,88',no,no
 401841592,2026,Clausura,regular,Deportivo Riestra,Milton Céliz,195672,3',no,no
 401841592,2026,Clausura,regular,Central Córdoba de Santiago del Estero,Michael Santos,131758,38',no,no
@@ -1975,7 +1975,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 401841647,2026,Clausura,regular,Rosario Central,Gastón Ávila,285885,29',no,no
 401841647,2026,Clausura,regular,Rosario Central,Gastón Ávila,285885,90'+5',no,no
 401841648,2026,Clausura,regular,Aldosivi,Andrés Vombergar,212843,20',no,no
-401841648,2026,Clausura,regular,Racing Club,Adrián Martínez,3038,24',no,no
+401841648,2026,Clausura,regular,Racing Club,Adrián Nahuel Martínez,3038,24',no,no
 401841648,2026,Clausura,regular,Racing Club,Ignacio Agustin Rodríguez,317430,60',sí,no
 401841649,2026,Clausura,regular,Platense,Guido Mainero,213170,58',no,no
 401841649,2026,Clausura,regular,Platense,Víctor Cuesta,200303,74',no,no
@@ -2064,7 +2064,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 401872179,2026,Apertura,cuartos,Rosario Central,Enzo Copetti,241544,106',no,no
 401872290,2026,Apertura,cuartos,Belgrano de Córdoba,Adrián Sánchez,3494,65',no,no
 401872290,2026,Apertura,cuartos,Belgrano de Córdoba,Ramiro Hernandes,382886,90'+6',no,no
-401872291,2026,Apertura,cuartos,Argentinos Juniors,Tomas Molina,233932,95',no,no
+401872291,2026,Apertura,cuartos,Argentinos Juniors,Tomás Molina,233932,95',no,no
 401872546,2026,Apertura,cuartos,River Plate,Sebastián Driussi,195334,27',no,no
 401872546,2026,Apertura,cuartos,River Plate,Lucas Martínez Quarta,219086,65',no,no
 401872650,2026,Apertura,semifinal,River Plate,Facundo Colidio,275941,62',sí,no
@@ -2102,7 +2102,7 @@ id,temporada,torneo,fase,club,jugador,jugador_id,minuto,penal,en_contra
 401933762,2026,Clausura,octavos,Instituto,Alex Luna,70912,1',no,no
 401933762,2026,Clausura,octavos,Instituto,Facundo Suárez,292010,20',no,no
 401933762,2026,Clausura,octavos,Huracán,Jordy Caicedo,217079,65',no,no
-401936353,2026,Clausura,cuartos,Independiente,Sebastián Valdez,236681,92',no,no
+401936353,2026,Clausura,cuartos,Independiente,Sebastian Valdez,236681,92',no,no
 401936353,2026,Clausura,cuartos,Vélez Sarsfield,Ronaldo Martínez,252617,104',no,no
 401936373,2026,Clausura,cuartos,Barracas Central,Nicolás Orsini,193531,15',no,no
 401936373,2026,Clausura,cuartos,Rosario Central,Agustín Sández,307599,35',no,no

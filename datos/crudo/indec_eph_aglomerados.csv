@@ -40,6 +40,7 @@ Total 31 aglomerados urbanos,2025T3,empleo,45.4
 Total 31 aglomerados urbanos,2025T4,empleo,45.0
 Total 31 aglomerados urbanos,2026T1,empleo,44.8
 Total 31 aglomerados urbanos,2026T2,empleo,45.0
+Total 31 aglomerados urbanos,2026T3,empleo,44.6
 Aglomerados del interior,2016T2,empleo,40.5
 Aglomerados del interior,2016T3,empleo,40.8
 Aglomerados del interior,2016T4,empleo,40.7
@@ -81,6 +82,7 @@ Aglomerados del interior,2025T3,empleo,44.5
 Aglomerados del interior,2025T4,empleo,44.8
 Aglomerados del interior,2026T1,empleo,44.7
 Aglomerados del interior,2026T2,empleo,44.6
+Aglomerados del interior,2026T3,empleo,44.5
 Gran Buenos Aires,2016T2,empleo,42.7
 Gran Buenos Aires,2016T3,empleo,43.2
 Gran Buenos Aires,2016T4,empleo,43.0
@@ -122,6 +124,7 @@ Gran Buenos Aires,2025T3,empleo,46.1
 Gran Buenos Aires,2025T4,empleo,45.1
 Gran Buenos Aires,2026T1,empleo,44.8
 Gran Buenos Aires,2026T2,empleo,45.3
+Gran Buenos Aires,2026T3,empleo,44.6
 Ciudad Autónoma de Buenos Aires,2016T2,empleo,51.4
 Ciudad Autónoma de Buenos Aires,2016T3,empleo,51.3
 Ciudad Autónoma de Buenos Aires,2016T4,empleo,51.5
@@ -163,6 +166,7 @@ Ciudad Autónoma de Buenos Aires,2025T3,empleo,54.1
 Ciudad Autónoma de Buenos Aires,2025T4,empleo,52.0
 Ciudad Autónoma de Buenos Aires,2026T1,empleo,50.8
 Ciudad Autónoma de Buenos Aires,2026T2,empleo,53.1
+Ciudad Autónoma de Buenos Aires,2026T3,empleo,54.2
 Partidos del Gran Buenos Aires,2016T2,empleo,40.5
 Partidos del Gran Buenos Aires,2016T3,empleo,41.2
 Partidos del Gran Buenos Aires,2016T4,empleo,40.8
@@ -204,6 +208,7 @@ Partidos del Gran Buenos Aires,2025T3,empleo,44.3
 Partidos del Gran Buenos Aires,2025T4,empleo,43.5
 Partidos del Gran Buenos Aires,2026T1,empleo,43.4
 Partidos del Gran Buenos Aires,2026T2,empleo,43.6
+Partidos del Gran Buenos Aires,2026T3,empleo,42.4
 Cuyo,2016T2,empleo,40.4
 Cuyo,2016T3,empleo,40.8
 Cuyo,2016T4,empleo,39.5
@@ -245,6 +250,7 @@ Cuyo,2025T3,empleo,45.2
 Cuyo,2025T4,empleo,44.9
 Cuyo,2026T1,empleo,45.1
 Cuyo,2026T2,empleo,46.5
+Cuyo,2026T3,empleo,46.8
 Gran Mendoza,2016T2,empleo,41.9
 Gran Mendoza,2016T3,empleo,44.1
 Gran Mendoza,2016T4,empleo,43.9
@@ -286,6 +292,7 @@ Gran Mendoza,2025T3,empleo,46.3
 Gran Mendoza,2025T4,empleo,45.2
 Gran Mendoza,2026T1,empleo,44.8
 Gran Mendoza,2026T2,empleo,46.2
+Gran Mendoza,2026T3,empleo,47.6
 Gran San Juan,2016T2,empleo,38.0
 Gran San Juan,2016T3,empleo,35.3
 Gran San Juan,2016T4,empleo,31.9
@@ -327,6 +334,7 @@ Gran San Juan,2025T3,empleo,43.5
 Gran San Juan,2025T4,empleo,44.5
 Gran San Juan,2026T1,empleo,46.9
 Gran San Juan,2026T2,empleo,46.9
+Gran San Juan,2026T3,empleo,45.6
 Gran San Luis,2016T2,empleo,39.1
 Gran San Luis,2016T3,empleo,38.9
 Gran San Luis,2016T4,empleo,38.2
@@ -368,6 +376,7 @@ Gran San Luis,2025T3,empleo,44.4
 Gran San Luis,2025T4,empleo,44.6
 Gran San Luis,2026T1,empleo,42.5
 Gran San Luis,2026T2,empleo,46.9
+Gran San Luis,2026T3,empleo,46.3
 Noreste,2016T2,empleo,38.5
 Noreste,2016T3,empleo,39.0
 Noreste,2016T4,empleo,37.7
@@ -409,6 +418,7 @@ Noreste,2025T3,empleo,40.8
 Noreste,2025T4,empleo,41.8
 Noreste,2026T1,empleo,42.1
 Noreste,2026T2,empleo,42.2
+Noreste,2026T3,empleo,42.2
 Corrientes,2016T2,empleo,40.2
 Corrientes,2016T3,empleo,42.0
 Corrientes,2016T4,empleo,42.1
@@ -450,6 +460,7 @@ Corrientes,2025T3,empleo,38.1
 Corrientes,2025T4,empleo,41.5
 Corrientes,2026T1,empleo,42.4
 Corrientes,2026T2,empleo,40.8
+Corrientes,2026T3,empleo,40.3
 Formosa,2016T2,empleo,32.2
 Formosa,2016T3,empleo,31.6
 Formosa,2016T4,empleo,28.8
@@ -491,6 +502,7 @@ Formosa,2025T3,empleo,37.9
 Formosa,2025T4,empleo,38.6
 Formosa,2026T1,empleo,40.4
 Formosa,2026T2,empleo,42.3
+Formosa,2026T3,empleo,40.4
 Gran Resistencia,2016T2,empleo,37.5
 Gran Resistencia,2016T3,empleo,38.1
 Gran Resistencia,2016T4,empleo,36.1
@@ -531,6 +543,7 @@ Gran Resistencia,2025T3,empleo,41.7
 Gran Resistencia,2025T4,empleo,41.6
 Gran Resistencia,2026T1,empleo,41.0
 Gran Resistencia,2026T2,empleo,41.3
+Gran Resistencia,2026T3,empleo,42.3
 Posadas,2016T2,empleo,42.2
 Posadas,2016T3,empleo,41.9
 Posadas,2016T4,empleo,40.8
@@ -572,6 +585,7 @@ Posadas,2025T3,empleo,44.3
 Posadas,2025T4,empleo,44.6
 Posadas,2026T1,empleo,44.3
 Posadas,2026T2,empleo,44.5
+Posadas,2026T3,empleo,45.0
 Noroeste,2016T2,empleo,39.6
 Noroeste,2016T3,empleo,39.6
 Noroeste,2016T4,empleo,39.5
@@ -613,6 +627,7 @@ Noroeste,2025T3,empleo,43.6
 Noroeste,2025T4,empleo,44.7
 Noroeste,2026T1,empleo,44.3
 Noroeste,2026T2,empleo,43.7
+Noroeste,2026T3,empleo,44.2
 Gran Catamarca,2016T2,empleo,43.4
 Gran Catamarca,2016T3,empleo,40.6
 Gran Catamarca,2016T4,empleo,40.0
@@ -654,6 +669,7 @@ Gran Catamarca,2025T3,empleo,42.9
 Gran Catamarca,2025T4,empleo,43.9
 Gran Catamarca,2026T1,empleo,44.0
 Gran Catamarca,2026T2,empleo,41.1
+Gran Catamarca,2026T3,empleo,43.7
 Gran Tucumán-Tafí Viejo,2016T2,empleo,40.7
 Gran Tucumán-Tafí Viejo,2016T3,empleo,40.7
 Gran Tucumán-Tafí Viejo,2016T4,empleo,41.0
@@ -695,6 +711,7 @@ Gran Tucumán-Tafí Viejo,2025T3,empleo,45.7
 Gran Tucumán-Tafí Viejo,2025T4,empleo,46.5
 Gran Tucumán-Tafí Viejo,2026T1,empleo,44.0
 Gran Tucumán-Tafí Viejo,2026T2,empleo,45.9
+Gran Tucumán-Tafí Viejo,2026T3,empleo,46.8
 Jujuy-Palpalá,2016T2,empleo,40.4
 Jujuy-Palpalá,2016T3,empleo,40.6
 Jujuy-Palpalá,2016T4,empleo,40.0
@@ -736,6 +753,7 @@ Jujuy-Palpalá,2025T3,empleo,45.4
 Jujuy-Palpalá,2025T4,empleo,46.5
 Jujuy-Palpalá,2026T1,empleo,48.9
 Jujuy-Palpalá,2026T2,empleo,45.9
+Jujuy-Palpalá,2026T3,empleo,46.7
 La Rioja,2016T2,empleo,39.9
 La Rioja,2016T3,empleo,40.2
 La Rioja,2016T4,empleo,39.3
@@ -777,6 +795,7 @@ La Rioja,2025T3,empleo,44.2
 La Rioja,2025T4,empleo,47.2
 La Rioja,2026T1,empleo,45.5
 La Rioja,2026T2,empleo,43.9
+La Rioja,2026T3,empleo,44.2
 Salta,2016T2,empleo,38.2
 Salta,2016T3,empleo,38.6
 Salta,2016T4,empleo,39.2
@@ -818,6 +837,7 @@ Salta,2025T3,empleo,41.7
 Salta,2025T4,empleo,43.2
 Salta,2026T1,empleo,43.2
 Salta,2026T2,empleo,43.2
+Salta,2026T3,empleo,42.1
 Santiago del Estero-La Banda,2016T2,empleo,36.1
 Santiago del Estero-La Banda,2016T3,empleo,37.1
 Santiago del Estero-La Banda,2016T4,empleo,35.8
@@ -859,6 +879,7 @@ Santiago del Estero-La Banda,2025T3,empleo,40.5
 Santiago del Estero-La Banda,2025T4,empleo,41.0
 Santiago del Estero-La Banda,2026T1,empleo,42.3
 Santiago del Estero-La Banda,2026T2,empleo,39.4
+Santiago del Estero-La Banda,2026T3,empleo,40.2
 Pampeana,2016T2,empleo,41.4
 Pampeana,2016T3,empleo,41.6
 Pampeana,2016T4,empleo,42.1
@@ -900,6 +921,7 @@ Pampeana,2025T3,empleo,46.1
 Pampeana,2025T4,empleo,46.0
 Pampeana,2026T1,empleo,45.8
 Pampeana,2026T2,empleo,45.3
+Pampeana,2026T3,empleo,44.8
 Bahía Blanca-Cerri,2016T2,empleo,41.7
 Bahía Blanca-Cerri,2016T3,empleo,41.6
 Bahía Blanca-Cerri,2016T4,empleo,42.5
@@ -941,6 +963,7 @@ Bahía Blanca-Cerri,2025T3,empleo,44.3
 Bahía Blanca-Cerri,2025T4,empleo,43.4
 Bahía Blanca-Cerri,2026T1,empleo,43.9
 Bahía Blanca-Cerri,2026T2,empleo,45.8
+Bahía Blanca-Cerri,2026T3,empleo,42.6
 Concordia,2016T2,empleo,37.2
 Concordia,2016T3,empleo,37.7
 Concordia,2016T4,empleo,37.7
@@ -982,6 +1005,7 @@ Concordia,2025T3,empleo,39.4
 Concordia,2025T4,empleo,40.7
 Concordia,2026T1,empleo,39.8
 Concordia,2026T2,empleo,39.4
+Concordia,2026T3,empleo,38.0
 Gran Córdoba,2016T2,empleo,42.0
 Gran Córdoba,2016T3,empleo,42.7
 Gran Córdoba,2016T4,empleo,41.0
@@ -1023,6 +1047,7 @@ Gran Córdoba,2025T3,empleo,46.9
 Gran Córdoba,2025T4,empleo,46.3
 Gran Córdoba,2026T1,empleo,47.6
 Gran Córdoba,2026T2,empleo,45.5
+Gran Córdoba,2026T3,empleo,45.3
 Gran La Plata,2016T2,empleo,42.7
 Gran La Plata,2016T3,empleo,42.0
 Gran La Plata,2016T4,empleo,42.0
@@ -1064,6 +1089,7 @@ Gran La Plata,2025T3,empleo,46.6
 Gran La Plata,2025T4,empleo,44.9
 Gran La Plata,2026T1,empleo,46.0
 Gran La Plata,2026T2,empleo,47.0
+Gran La Plata,2026T3,empleo,45.7
 Gran Rosario,2016T2,empleo,42.3
 Gran Rosario,2016T3,empleo,43.0
 Gran Rosario,2016T4,empleo,44.6
@@ -1105,6 +1131,7 @@ Gran Rosario,2025T3,empleo,48.6
 Gran Rosario,2025T4,empleo,49.1
 Gran Rosario,2026T1,empleo,47.6
 Gran Rosario,2026T2,empleo,46.9
+Gran Rosario,2026T3,empleo,47.3
 Gran Paraná,2016T2,empleo,41.8
 Gran Paraná,2016T3,empleo,42.7
 Gran Paraná,2016T4,empleo,42.1
@@ -1146,6 +1173,7 @@ Gran Paraná,2025T3,empleo,44.2
 Gran Paraná,2025T4,empleo,44.4
 Gran Paraná,2026T1,empleo,42.1
 Gran Paraná,2026T2,empleo,43.3
+Gran Paraná,2026T3,empleo,44.5
 Gran Santa Fe,2016T2,empleo,39.3
 Gran Santa Fe,2016T3,empleo,39.0
 Gran Santa Fe,2016T4,empleo,41.4
@@ -1187,6 +1215,7 @@ Gran Santa Fe,2025T3,empleo,41.7
 Gran Santa Fe,2025T4,empleo,43.7
 Gran Santa Fe,2026T1,empleo,41.3
 Gran Santa Fe,2026T2,empleo,41.0
+Gran Santa Fe,2026T3,empleo,42.2
 Mar del Plata,2016T2,empleo,40.3
 Mar del Plata,2016T3,empleo,39.7
 Mar del Plata,2016T4,empleo,42.1
@@ -1228,6 +1257,7 @@ Mar del Plata,2025T3,empleo,47.0
 Mar del Plata,2025T4,empleo,47.2
 Mar del Plata,2026T1,empleo,46.9
 Mar del Plata,2026T2,empleo,46.0
+Mar del Plata,2026T3,empleo,44.0
 Río Cuarto,2016T2,empleo,41.1
 Río Cuarto,2016T3,empleo,42.3
 Río Cuarto,2016T4,empleo,43.6
@@ -1269,6 +1299,7 @@ Río Cuarto,2025T3,empleo,43.8
 Río Cuarto,2025T4,empleo,44.3
 Río Cuarto,2026T1,empleo,45.1
 Río Cuarto,2026T2,empleo,42.6
+Río Cuarto,2026T3,empleo,41.7
 Santa Rosa - Toay,2016T2,empleo,38.7
 Santa Rosa - Toay,2016T3,empleo,39.3
 Santa Rosa - Toay,2016T4,empleo,38.2
@@ -1310,6 +1341,7 @@ Santa Rosa - Toay,2025T3,empleo,47.1
 Santa Rosa - Toay,2025T4,empleo,48.2
 Santa Rosa - Toay,2026T1,empleo,47.0
 Santa Rosa - Toay,2026T2,empleo,47.6
+Santa Rosa - Toay,2026T3,empleo,45.3
 San Nicolás-Villa Constitución,2016T2,empleo,36.6
 San Nicolás-Villa Constitución,2016T3,empleo,36.6
 San Nicolás-Villa Constitución,2016T4,empleo,40.7
@@ -1351,6 +1383,7 @@ San Nicolás-Villa Constitución,2025T3,empleo,41.5
 San Nicolás-Villa Constitución,2025T4,empleo,39.6
 San Nicolás-Villa Constitución,2026T1,empleo,39.2
 San Nicolás-Villa Constitución,2026T2,empleo,41.1
+San Nicolás-Villa Constitución,2026T3,empleo,41.4
 Patagonia,2016T2,empleo,41.0
 Patagonia,2016T3,empleo,41.7
 Patagonia,2016T4,empleo,41.0
@@ -1392,6 +1425,7 @@ Patagonia,2025T3,empleo,42.0
 Patagonia,2025T4,empleo,42.3
 Patagonia,2026T1,empleo,42.8
 Patagonia,2026T2,empleo,43.1
+Patagonia,2026T3,empleo,43.0
 Comodoro Rivadavia-Rada Tilly,2016T2,empleo,39.8
 Comodoro Rivadavia-Rada Tilly,2016T3,empleo,39.8
 Comodoro Rivadavia-Rada Tilly,2016T4,empleo,39.5
@@ -1433,6 +1467,7 @@ Comodoro Rivadavia-Rada Tilly,2025T3,empleo,39.2
 Comodoro Rivadavia-Rada Tilly,2025T4,empleo,38.3
 Comodoro Rivadavia-Rada Tilly,2026T1,empleo,40.4
 Comodoro Rivadavia-Rada Tilly,2026T2,empleo,38.5
+Comodoro Rivadavia-Rada Tilly,2026T3,empleo,37.4
 Neuquén-Plottier,2016T2,empleo,42.2
 Neuquén-Plottier,2016T3,empleo,42.6
 Neuquén-Plottier,2016T4,empleo,39.3
@@ -1474,6 +1509,7 @@ Neuquén-Plottier,2025T3,empleo,43.7
 Neuquén-Plottier,2025T4,empleo,44.6
 Neuquén-Plottier,2026T1,empleo,45.9
 Neuquén-Plottier,2026T2,empleo,48.9
+Neuquén-Plottier,2026T3,empleo,48.5
 Río Gallegos,2016T2,empleo,42.7
 Río Gallegos,2016T3,empleo,42.1
 Río Gallegos,2016T4,empleo,42.2
@@ -1515,6 +1551,7 @@ Río Gallegos,2025T3,empleo,40.9
 Río Gallegos,2025T4,empleo,44.1
 Río Gallegos,2026T1,empleo,44.2
 Río Gallegos,2026T2,empleo,44.5
+Río Gallegos,2026T3,empleo,43.8
 Ushuaia-Río Grande,2016T2,empleo,41.9
 Ushuaia-Río Grande,2016T3,empleo,44.1
 Ushuaia-Río Grande,2016T4,empleo,44.5
@@ -1555,6 +1592,7 @@ Ushuaia-Río Grande,2025T3,empleo,45.7
 Ushuaia-Río Grande,2025T4,empleo,46.6
 Ushuaia-Río Grande,2026T1,empleo,43.6
 Ushuaia-Río Grande,2026T2,empleo,44.5
+Ushuaia-Río Grande,2026T3,empleo,43.8
 Rawson-Trelew,2016T2,empleo,40.9
 Rawson-Trelew,2016T3,empleo,43.6
 Rawson-Trelew,2016T4,empleo,45.0
@@ -1596,6 +1634,7 @@ Rawson-Trelew,2025T3,empleo,42.1
 Rawson-Trelew,2025T4,empleo,40.9
 Rawson-Trelew,2026T1,empleo,40.2
 Rawson-Trelew,2026T2,empleo,37.5
+Rawson-Trelew,2026T3,empleo,40.8
 Viedma-Carmen de Patagones,2016T2,empleo,36.8
 Viedma-Carmen de Patagones,2016T3,empleo,36.4
 Viedma-Carmen de Patagones,2016T4,empleo,36.6
@@ -1637,6 +1676,7 @@ Viedma-Carmen de Patagones,2025T3,empleo,37.9
 Viedma-Carmen de Patagones,2025T4,empleo,36.8
 Viedma-Carmen de Patagones,2026T1,empleo,39.4
 Viedma-Carmen de Patagones,2026T2,empleo,39.6
+Viedma-Carmen de Patagones,2026T3,empleo,39.5
 Total aglomerados de 500.000 y más habitantes,2016T2,empleo,42.2
 Total aglomerados de 500.000 y más habitantes,2016T3,empleo,42.7
 Total aglomerados de 500.000 y más habitantes,2016T4,empleo,42.7
@@ -1678,6 +1718,7 @@ Total aglomerados de 500.000 y más habitantes,2025T3,empleo,46.1
 Total aglomerados de 500.000 y más habitantes,2025T4,empleo,45.4
 Total aglomerados de 500.000 y más habitantes,2026T1,empleo,45.1
 Total aglomerados de 500.000 y más habitantes,2026T2,empleo,45.4
+Total aglomerados de 500.000 y más habitantes,2026T3,empleo,44.9
 Total aglomerados de menos de 500.000 habitantes,2016T2,empleo,39.5
 Total aglomerados de menos de 500.000 habitantes,2016T3,empleo,39.5
 Total aglomerados de menos de 500.000 habitantes,2016T4,empleo,38.7
@@ -1719,6 +1760,7 @@ Total aglomerados de menos de 500.000 habitantes,2025T3,empleo,42.4
 Total aglomerados de menos de 500.000 habitantes,2025T4,empleo,43.0
 Total aglomerados de menos de 500.000 habitantes,2026T1,empleo,43.1
 Total aglomerados de menos de 500.000 habitantes,2026T2,empleo,43.0
+Total aglomerados de menos de 500.000 habitantes,2026T3,empleo,42.9
 Total 31 aglomerados urbanos,2016T2,desocupacion,9.3
 Total 31 aglomerados urbanos,2016T3,desocupacion,8.5
 Total 31 aglomerados urbanos,2016T4,desocupacion,7.6
@@ -1760,6 +1802,7 @@ Total 31 aglomerados urbanos,2025T3,desocupacion,6.6
 Total 31 aglomerados urbanos,2025T4,desocupacion,7.5
 Total 31 aglomerados urbanos,2026T1,desocupacion,7.8
 Total 31 aglomerados urbanos,2026T2,desocupacion,7.9
+Total 31 aglomerados urbanos,2026T3,desocupacion,8.3
 Aglomerados del interior,2016T2,desocupacion,7.7
 Aglomerados del interior,2016T3,desocupacion,6.6
 Aglomerados del interior,2016T4,desocupacion,6.4
@@ -1801,6 +1844,7 @@ Aglomerados del interior,2025T3,desocupacion,6.3
 Aglomerados del interior,2025T4,desocupacion,6.2
 Aglomerados del interior,2026T1,desocupacion,6.8
 Aglomerados del interior,2026T2,desocupacion,7.6
+Aglomerados del interior,2026T3,desocupacion,7.4
 Gran Buenos Aires,2016T2,desocupacion,10.6
 Gran Buenos Aires,2016T3,desocupacion,10.0
 Gran Buenos Aires,2016T4,desocupacion,8.5
@@ -1842,6 +1886,7 @@ Gran Buenos Aires,2025T3,desocupacion,6.8
 Gran Buenos Aires,2025T4,desocupacion,8.6
 Gran Buenos Aires,2026T1,desocupacion,8.7
 Gran Buenos Aires,2026T2,desocupacion,8.2
+Gran Buenos Aires,2026T3,desocupacion,9.1
 Ciudad Autónoma de Buenos Aires,2016T2,desocupacion,8.5
 Ciudad Autónoma de Buenos Aires,2016T3,desocupacion,7.9
 Ciudad Autónoma de Buenos Aires,2016T4,desocupacion,5.7
@@ -1883,6 +1928,7 @@ Ciudad Autónoma de Buenos Aires,2025T3,desocupacion,3.9
 Ciudad Autónoma de Buenos Aires,2025T4,desocupacion,4.8
 Ciudad Autónoma de Buenos Aires,2026T1,desocupacion,4.8
 Ciudad Autónoma de Buenos Aires,2026T2,desocupacion,5.6
+Ciudad Autónoma de Buenos Aires,2026T3,desocupacion,5.1
 Partidos del Gran Buenos Aires,2016T2,desocupacion,11.2
 Partidos del Gran Buenos Aires,2016T3,desocupacion,10.6
 Partidos del Gran Buenos Aires,2016T4,desocupacion,9.4
@@ -1924,6 +1970,7 @@ Partidos del Gran Buenos Aires,2025T3,desocupacion,7.6
 Partidos del Gran Buenos Aires,2025T4,desocupacion,9.5
 Partidos del Gran Buenos Aires,2026T1,desocupacion,9.7
 Partidos del Gran Buenos Aires,2026T2,desocupacion,8.8
+Partidos del Gran Buenos Aires,2026T3,desocupacion,10.2
 Cuyo,2016T2,desocupacion,5.2
 Cuyo,2016T3,desocupacion,4.3
 Cuyo,2016T4,desocupacion,3.8
@@ -1965,6 +2012,7 @@ Cuyo,2025T3,desocupacion,5.1
 Cuyo,2025T4,desocupacion,4.9
 Cuyo,2026T1,desocupacion,5.5
 Cuyo,2026T2,desocupacion,5.9
+Cuyo,2026T3,desocupacion,6.4
 Gran Mendoza,2016T2,desocupacion,4.4
 Gran Mendoza,2016T3,desocupacion,4.2
 Gran Mendoza,2016T4,desocupacion,3.3
@@ -2006,6 +2054,7 @@ Gran Mendoza,2025T3,desocupacion,6.2
 Gran Mendoza,2025T4,desocupacion,6.7
 Gran Mendoza,2026T1,desocupacion,7.3
 Gran Mendoza,2026T2,desocupacion,8.1
+Gran Mendoza,2026T3,desocupacion,8.1
 Gran San Juan,2016T2,desocupacion,7.8
 Gran San Juan,2016T3,desocupacion,4.8
 Gran San Juan,2016T4,desocupacion,5.1
@@ -2047,6 +2096,7 @@ Gran San Juan,2025T3,desocupacion,3.5
 Gran San Juan,2025T4,desocupacion,2.7
 Gran San Juan,2026T1,desocupacion,3.1
 Gran San Juan,2026T2,desocupacion,3.2
+Gran San Juan,2026T3,desocupacion,4.5
 Gran San Luis,2016T2,desocupacion,2.8
 Gran San Luis,2016T3,desocupacion,4.0
 Gran San Luis,2016T4,desocupacion,3.6
@@ -2088,6 +2138,7 @@ Gran San Luis,2025T3,desocupacion,3.2
 Gran San Luis,2025T4,desocupacion,1.5
 Gran San Luis,2026T1,desocupacion,2.7
 Gran San Luis,2026T2,desocupacion,2.6
+Gran San Luis,2026T3,desocupacion,2.8
 Noreste,2016T2,desocupacion,4.9
 Noreste,2016T3,desocupacion,3.8
 Noreste,2016T4,desocupacion,3.0
@@ -2129,6 +2180,7 @@ Noreste,2025T3,desocupacion,6.4
 Noreste,2025T4,desocupacion,5.6
 Noreste,2026T1,desocupacion,7.2
 Noreste,2026T2,desocupacion,7.0
+Noreste,2026T3,desocupacion,6.3
 Corrientes,2016T2,desocupacion,5.1
 Corrientes,2016T3,desocupacion,4.2
 Corrientes,2016T4,desocupacion,3.7
@@ -2170,6 +2222,7 @@ Corrientes,2025T3,desocupacion,6.7
 Corrientes,2025T4,desocupacion,6.1
 Corrientes,2026T1,desocupacion,6.0
 Corrientes,2026T2,desocupacion,9.1
+Corrientes,2026T3,desocupacion,5.1
 Formosa,2016T2,desocupacion,5.6
 Formosa,2016T3,desocupacion,4.2
 Formosa,2016T4,desocupacion,3.5
@@ -2211,6 +2264,7 @@ Formosa,2025T3,desocupacion,3.2
 Formosa,2025T4,desocupacion,3.3
 Formosa,2026T1,desocupacion,8.7
 Formosa,2026T2,desocupacion,4.8
+Formosa,2026T3,desocupacion,5.2
 Gran Resistencia,2016T2,desocupacion,4.3
 Gran Resistencia,2016T3,desocupacion,3.3
 Gran Resistencia,2016T4,desocupacion,2.5
@@ -2251,6 +2305,7 @@ Gran Resistencia,2025T3,desocupacion,9.7
 Gran Resistencia,2025T4,desocupacion,8.2
 Gran Resistencia,2026T1,desocupacion,9.7
 Gran Resistencia,2026T2,desocupacion,7.5
+Gran Resistencia,2026T3,desocupacion,8.9
 Posadas,2016T2,desocupacion,5.1
 Posadas,2016T3,desocupacion,3.7
 Posadas,2016T4,desocupacion,2.7
@@ -2292,6 +2347,7 @@ Posadas,2025T3,desocupacion,4.4
 Posadas,2025T4,desocupacion,3.8
 Posadas,2026T1,desocupacion,4.7
 Posadas,2026T2,desocupacion,5.9
+Posadas,2026T3,desocupacion,5.3
 Noroeste,2016T2,desocupacion,6.8
 Noroeste,2016T3,desocupacion,6.2
 Noroeste,2016T4,desocupacion,6.0
@@ -2333,6 +2389,7 @@ Noroeste,2025T3,desocupacion,4.7
 Noroeste,2025T4,desocupacion,4.2
 Noroeste,2026T1,desocupacion,4.9
 Noroeste,2026T2,desocupacion,4.3
+Noroeste,2026T3,desocupacion,4.5
 Gran Catamarca,2016T2,desocupacion,8.5
 Gran Catamarca,2016T3,desocupacion,6.0
 Gran Catamarca,2016T4,desocupacion,6.2
@@ -2374,6 +2431,7 @@ Gran Catamarca,2025T3,desocupacion,4.9
 Gran Catamarca,2025T4,desocupacion,3.8
 Gran Catamarca,2026T1,desocupacion,4.9
 Gran Catamarca,2026T2,desocupacion,6.4
+Gran Catamarca,2026T3,desocupacion,6.2
 Gran Tucumán-Tafí Viejo,2016T2,desocupacion,7.4
 Gran Tucumán-Tafí Viejo,2016T3,desocupacion,7.7
 Gran Tucumán-Tafí Viejo,2016T4,desocupacion,7.9
@@ -2415,6 +2473,7 @@ Gran Tucumán-Tafí Viejo,2025T3,desocupacion,6.2
 Gran Tucumán-Tafí Viejo,2025T4,desocupacion,5.6
 Gran Tucumán-Tafí Viejo,2026T1,desocupacion,7.1
 Gran Tucumán-Tafí Viejo,2026T2,desocupacion,5.5
+Gran Tucumán-Tafí Viejo,2026T3,desocupacion,6.5
 Jujuy-Palpalá,2016T2,desocupacion,4.5
 Jujuy-Palpalá,2016T3,desocupacion,2.6
 Jujuy-Palpalá,2016T4,desocupacion,3.7
@@ -2456,6 +2515,7 @@ Jujuy-Palpalá,2025T3,desocupacion,2.7
 Jujuy-Palpalá,2025T4,desocupacion,2.2
 Jujuy-Palpalá,2026T1,desocupacion,2.0
 Jujuy-Palpalá,2026T2,desocupacion,3.4
+Jujuy-Palpalá,2026T3,desocupacion,2.3
 La Rioja,2016T2,desocupacion,4.4
 La Rioja,2016T3,desocupacion,4.8
 La Rioja,2016T4,desocupacion,4.2
@@ -2497,6 +2557,7 @@ La Rioja,2025T3,desocupacion,4.6
 La Rioja,2025T4,desocupacion,3.4
 La Rioja,2026T1,desocupacion,6.1
 La Rioja,2026T2,desocupacion,4.5
+La Rioja,2026T3,desocupacion,3.7
 Salta,2016T2,desocupacion,8.9
 Salta,2016T3,desocupacion,7.5
 Salta,2016T4,desocupacion,7.1
@@ -2538,6 +2599,7 @@ Salta,2025T3,desocupacion,5.5
 Salta,2025T4,desocupacion,5.9
 Salta,2026T1,desocupacion,5.4
 Salta,2026T2,desocupacion,4.3
+Salta,2026T3,desocupacion,4.5
 Santiago del Estero-La Banda,2016T2,desocupacion,3.9
 Santiago del Estero-La Banda,2016T3,desocupacion,4.6
 Santiago del Estero-La Banda,2016T4,desocupacion,1.8
@@ -2579,6 +2641,7 @@ Santiago del Estero-La Banda,2025T3,desocupacion,1.4
 Santiago del Estero-La Banda,2025T4,desocupacion,0.6
 Santiago del Estero-La Banda,2026T1,desocupacion,0.7
 Santiago del Estero-La Banda,2026T2,desocupacion,0.9
+Santiago del Estero-La Banda,2026T3,desocupacion,0.8
 Pampeana,2016T2,desocupacion,9.6
 Pampeana,2016T3,desocupacion,8.4
 Pampeana,2016T4,desocupacion,8.0
@@ -2620,6 +2683,7 @@ Pampeana,2025T3,desocupacion,7.5
 Pampeana,2025T4,desocupacion,7.7
 Pampeana,2026T1,desocupacion,8.2
 Pampeana,2026T2,desocupacion,9.7
+Pampeana,2026T3,desocupacion,9.2
 Bahía Blanca-Cerri,2016T2,desocupacion,7.7
 Bahía Blanca-Cerri,2016T3,desocupacion,7.4
 Bahía Blanca-Cerri,2016T4,desocupacion,9.2
@@ -2661,6 +2725,7 @@ Bahía Blanca-Cerri,2025T3,desocupacion,7.4
 Bahía Blanca-Cerri,2025T4,desocupacion,6.4
 Bahía Blanca-Cerri,2026T1,desocupacion,10.1
 Bahía Blanca-Cerri,2026T2,desocupacion,9.7
+Bahía Blanca-Cerri,2026T3,desocupacion,9.1
 Concordia,2016T2,desocupacion,5.8
 Concordia,2016T3,desocupacion,5.8
 Concordia,2016T4,desocupacion,5.6
@@ -2702,6 +2767,7 @@ Concordia,2025T3,desocupacion,5.3
 Concordia,2025T4,desocupacion,5.6
 Concordia,2026T1,desocupacion,6.1
 Concordia,2026T2,desocupacion,6.1
+Concordia,2026T3,desocupacion,4.0
 Gran Córdoba,2016T2,desocupacion,11.5
 Gran Córdoba,2016T3,desocupacion,9.8
 Gran Córdoba,2016T4,desocupacion,8.0
@@ -2743,6 +2809,7 @@ Gran Córdoba,2025T3,desocupacion,7.4
 Gran Córdoba,2025T4,desocupacion,8.8
 Gran Córdoba,2026T1,desocupacion,8.8
 Gran Córdoba,2026T2,desocupacion,10.5
+Gran Córdoba,2026T3,desocupacion,10.9
 Gran La Plata,2016T2,desocupacion,6.9
 Gran La Plata,2016T3,desocupacion,6.7
 Gran La Plata,2016T4,desocupacion,7.1
@@ -2784,6 +2851,7 @@ Gran La Plata,2025T3,desocupacion,8.1
 Gran La Plata,2025T4,desocupacion,9.5
 Gran La Plata,2026T1,desocupacion,7.8
 Gran La Plata,2026T2,desocupacion,8.7
+Gran La Plata,2026T3,desocupacion,8.5
 Gran Rosario,2016T2,desocupacion,11.7
 Gran Rosario,2016T3,desocupacion,9.3
 Gran Rosario,2016T4,desocupacion,8.6
@@ -2825,6 +2893,7 @@ Gran Rosario,2025T3,desocupacion,8.9
 Gran Rosario,2025T4,desocupacion,6.5
 Gran Rosario,2026T1,desocupacion,8.2
 Gran Rosario,2026T2,desocupacion,11.5
+Gran Rosario,2026T3,desocupacion,9.9
 Gran Paraná,2016T2,desocupacion,4.1
 Gran Paraná,2016T3,desocupacion,3.6
 Gran Paraná,2016T4,desocupacion,5.0
@@ -2866,6 +2935,7 @@ Gran Paraná,2025T3,desocupacion,5.0
 Gran Paraná,2025T4,desocupacion,4.1
 Gran Paraná,2026T1,desocupacion,6.5
 Gran Paraná,2026T2,desocupacion,6.7
+Gran Paraná,2026T3,desocupacion,8.8
 Gran Santa Fe,2016T2,desocupacion,5.0
 Gran Santa Fe,2016T3,desocupacion,3.8
 Gran Santa Fe,2016T4,desocupacion,5.1
@@ -2907,6 +2977,7 @@ Gran Santa Fe,2025T3,desocupacion,6.2
 Gran Santa Fe,2025T4,desocupacion,4.8
 Gran Santa Fe,2026T1,desocupacion,6.5
 Gran Santa Fe,2026T2,desocupacion,8.6
+Gran Santa Fe,2026T3,desocupacion,4.5
 Mar del Plata,2016T2,desocupacion,11.6
 Mar del Plata,2016T3,desocupacion,12.1
 Mar del Plata,2016T4,desocupacion,10.6
@@ -2948,6 +3019,7 @@ Mar del Plata,2025T3,desocupacion,6.8
 Mar del Plata,2025T4,desocupacion,9.5
 Mar del Plata,2026T1,desocupacion,9.3
 Mar del Plata,2026T2,desocupacion,9.9
+Mar del Plata,2026T3,desocupacion,8.9
 Río Cuarto,2016T2,desocupacion,10.5
 Río Cuarto,2016T3,desocupacion,6.2
 Río Cuarto,2016T4,desocupacion,9.1
@@ -2989,6 +3061,7 @@ Río Cuarto,2025T3,desocupacion,6.9
 Río Cuarto,2025T4,desocupacion,8.6
 Río Cuarto,2026T1,desocupacion,5.6
 Río Cuarto,2026T2,desocupacion,6.4
+Río Cuarto,2026T3,desocupacion,6.9
 Santa Rosa - Toay,2016T2,desocupacion,4.7
 Santa Rosa - Toay,2016T3,desocupacion,5.9
 Santa Rosa - Toay,2016T4,desocupacion,7.6
@@ -3030,6 +3103,7 @@ Santa Rosa - Toay,2025T3,desocupacion,8.5
 Santa Rosa - Toay,2025T4,desocupacion,7.3
 Santa Rosa - Toay,2026T1,desocupacion,5.0
 Santa Rosa - Toay,2026T2,desocupacion,6.7
+Santa Rosa - Toay,2026T3,desocupacion,13.1
 San Nicolás-Villa Constitución,2016T2,desocupacion,8.4
 San Nicolás-Villa Constitución,2016T3,desocupacion,9.2
 San Nicolás-Villa Constitución,2016T4,desocupacion,6.3
@@ -3071,6 +3145,7 @@ San Nicolás-Villa Constitución,2025T3,desocupacion,5.4
 San Nicolás-Villa Constitución,2025T4,desocupacion,9.4
 San Nicolás-Villa Constitución,2026T1,desocupacion,10.4
 San Nicolás-Villa Constitución,2026T2,desocupacion,8.4
+San Nicolás-Villa Constitución,2026T3,desocupacion,7.7
 Patagonia,2016T2,desocupacion,6.3
 Patagonia,2016T3,desocupacion,4.0
 Patagonia,2016T4,desocupacion,5.3
@@ -3112,6 +3187,7 @@ Patagonia,2025T3,desocupacion,5.0
 Patagonia,2025T4,desocupacion,4.8
 Patagonia,2026T1,desocupacion,5.0
 Patagonia,2026T2,desocupacion,6.3
+Patagonia,2026T3,desocupacion,7.0
 Comodoro Rivadavia-Rada Tilly,2016T2,desocupacion,2.4
 Comodoro Rivadavia-Rada Tilly,2016T3,desocupacion,3.6
 Comodoro Rivadavia-Rada Tilly,2016T4,desocupacion,3.4
@@ -3153,6 +3229,7 @@ Comodoro Rivadavia-Rada Tilly,2025T3,desocupacion,2.7
 Comodoro Rivadavia-Rada Tilly,2025T4,desocupacion,4.7
 Comodoro Rivadavia-Rada Tilly,2026T1,desocupacion,2.7
 Comodoro Rivadavia-Rada Tilly,2026T2,desocupacion,9.2
+Comodoro Rivadavia-Rada Tilly,2026T3,desocupacion,8.9
 Neuquén-Plottier,2016T2,desocupacion,8.6
 Neuquén-Plottier,2016T3,desocupacion,2.5
 Neuquén-Plottier,2016T4,desocupacion,6.7
@@ -3194,6 +3271,7 @@ Neuquén-Plottier,2025T3,desocupacion,3.3
 Neuquén-Plottier,2025T4,desocupacion,2.3
 Neuquén-Plottier,2026T1,desocupacion,3.7
 Neuquén-Plottier,2026T2,desocupacion,3.2
+Neuquén-Plottier,2026T3,desocupacion,5.4
 Río Gallegos,2016T2,desocupacion,6.3
 Río Gallegos,2016T3,desocupacion,5.5
 Río Gallegos,2016T4,desocupacion,6.4
@@ -3235,6 +3313,7 @@ Río Gallegos,2025T3,desocupacion,10.8
 Río Gallegos,2025T4,desocupacion,9.5
 Río Gallegos,2026T1,desocupacion,8.5
 Río Gallegos,2026T2,desocupacion,8.8
+Río Gallegos,2026T3,desocupacion,8.1
 Ushuaia-Río Grande,2016T2,desocupacion,6.9
 Ushuaia-Río Grande,2016T3,desocupacion,5.6
 Ushuaia-Río Grande,2016T4,desocupacion,5.9
@@ -3275,6 +3354,7 @@ Ushuaia-Río Grande,2025T3,desocupacion,6.8
 Ushuaia-Río Grande,2025T4,desocupacion,6.6
 Ushuaia-Río Grande,2026T1,desocupacion,7.5
 Ushuaia-Río Grande,2026T2,desocupacion,8.1
+Ushuaia-Río Grande,2026T3,desocupacion,7.9
 Rawson-Trelew,2016T2,desocupacion,7.0
 Rawson-Trelew,2016T3,desocupacion,5.6
 Rawson-Trelew,2016T4,desocupacion,5.9
@@ -3316,6 +3396,7 @@ Rawson-Trelew,2025T3,desocupacion,6.9
 Rawson-Trelew,2025T4,desocupacion,5.4
 Rawson-Trelew,2026T1,desocupacion,7.1
 Rawson-Trelew,2026T2,desocupacion,7.7
+Rawson-Trelew,2026T3,desocupacion,8.2
 Viedma-Carmen de Patagones,2016T2,desocupacion,4.6
 Viedma-Carmen de Patagones,2016T3,desocupacion,2.7
 Viedma-Carmen de Patagones,2016T4,desocupacion,0.8
@@ -3356,6 +3437,7 @@ Viedma-Carmen de Patagones,2025T2,desocupacion,0.9
 Viedma-Carmen de Patagones,2025T4,desocupacion,1.3
 Viedma-Carmen de Patagones,2026T1,desocupacion,2.1
 Viedma-Carmen de Patagones,2026T2,desocupacion,0.7
+Viedma-Carmen de Patagones,2026T3,desocupacion,1.5
 Total aglomerados de 500.000 y más habitantes,2016T2,desocupacion,10.1
 Total aglomerados de 500.000 y más habitantes,2016T3,desocupacion,9.3
 Total aglomerados de 500.000 y más habitantes,2016T4,desocupacion,8.1
@@ -3397,6 +3479,7 @@ Total aglomerados de 500.000 y más habitantes,2025T3,desocupacion,6.9
 Total aglomerados de 500.000 y más habitantes,2025T4,desocupacion,8.0
 Total aglomerados de 500.000 y más habitantes,2026T1,desocupacion,8.3
 Total aglomerados de 500.000 y más habitantes,2026T2,desocupacion,8.3
+Total aglomerados de 500.000 y más habitantes,2026T3,desocupacion,8.8
 Total aglomerados de menos de 500.000 habitantes,2016T2,desocupacion,5.9
 Total aglomerados de menos de 500.000 habitantes,2016T3,desocupacion,4.6
 Total aglomerados de menos de 500.000 habitantes,2016T4,desocupacion,4.8
@@ -3438,3 +3521,4 @@ Total aglomerados de menos de 500.000 habitantes,2025T3,desocupacion,5.2
 Total aglomerados de menos de 500.000 habitantes,2025T4,desocupacion,4.7
 Total aglomerados de menos de 500.000 habitantes,2026T1,desocupacion,5.7
 Total aglomerados de menos de 500.000 habitantes,2026T2,desocupacion,6.0
+Total aglomerados de menos de 500.000 habitantes,2026T3,desocupacion,6.0

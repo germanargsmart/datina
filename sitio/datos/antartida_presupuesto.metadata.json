@@ -23,27 +23,27 @@
   {
    "nombre": "total",
    "tipo": "Número",
-   "valores": "7,98 a 137,4"
+   "valores": "7,99 a 137,7"
   },
   {
    "nombre": "sosten_logistico",
    "tipo": "Número",
-   "valores": "0 a 97,65"
+   "valores": "0 a 97,87"
   },
   {
    "nombre": "plan_antartico",
    "tipo": "Número",
-   "valores": "5,39 a 15,92"
+   "valores": "5,41 a 15,95"
   },
   {
    "nombre": "fuerzas",
    "tipo": "Número",
-   "valores": "0 a 13,72"
+   "valores": "0 a 13,75"
   },
   {
    "nombre": "irizar",
    "tipo": "Número",
-   "valores": "0 a 69,87"
+   "valores": "0 a 70,02"
   },
   {
    "nombre": "pct_del_gasto_nacional",
@@ -64,5 +64,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cuánto gasta el Estado en la Antártida? Con datos de Presupuesto Abierto, Secretaría de Hacienda. Deflactor del PBI: INDEC, vía Banco Mundial. https://datina.com.ar/naturaleza#f-ant-presupuesto. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

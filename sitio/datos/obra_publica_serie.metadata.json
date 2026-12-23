@@ -25,22 +25,22 @@
   {
    "nombre": "obras",
    "tipo": "Número",
-   "valores": "371,3 a 4.893,9"
+   "valores": "372,1 a 4.904,6"
   },
   {
    "nombre": "transf",
    "tipo": "Número",
-   "valores": "138,5 a 9.118,2"
+   "valores": "138,7 a 9.138,1"
   },
   {
    "nombre": "total",
    "tipo": "Número",
-   "valores": "661,7 a 13.225,4"
+   "valores": "662,5 a 13.254,2"
   },
   {
    "nombre": "obras_sin_provincia",
    "tipo": "Número",
-   "valores": "22 a 1.555,8"
+   "valores": "22 a 1.559,2"
   }
  ],
  "unidades": [],
@@ -57,16 +57,16 @@
    "archivo": "datos/crudo/bm_NY.GDP.DEFL.ZS.json",
    "nombre": "Deflactor del PBI de la Argentina (Banco Mundial, NY.GDP.DEFL.ZS)",
    "organismo": "Banco Mundial",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok"
   },
   {
    "archivo": "datos/crudo/snic_provincias.csv",
    "nombre": "Estadísticas criminales por provincia y año",
    "organismo": "SNIC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-provincias.csv"
   }
@@ -74,5 +74,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cuánta obra pública paga la Nación en cada provincia? Con datos de Presupuesto Abierto, Secretaría de Hacienda del Ministerio de Economía, ejecución del gasto de la Administración Pública Nacional (crédito devengado). https://datina.com.ar/construccion#f-obra-publica. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

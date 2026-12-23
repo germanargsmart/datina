@@ -1,27 +1,27 @@
 origen,origen_nombre,millones_usd,millones_usd_anterior,pct,variacion
-brasil,Brasil,13439.6896,16070.6409,21.4143,-16.3712
-china,China,14772.9117,14953.34,23.5387,-1.2066
-eeuu,Estados Unidos,5731.0281,5810.2852,9.1316,-1.3641
-paraguay,Paraguay,3919.1031,2656.1345,6.2446,47.5491
-alemania,Alemania,2621.6607,2682.983,4.1773,-2.2856
-italia,Italia,1319.3158,1299.2198,2.1022,1.5468
-tailandia,Tailandia,1664.6453,1774.9839,2.6524,-6.2163
-india,India,1068.4103,1236.6323,1.7024,-13.6032
-espana,España,870.0343,972.3846,1.3863,-10.5257
-vietnam,Vietnam,916.1858,1189.5393,1.4598,-22.9798
-chile,Chile,778.5358,726.8794,1.2405,7.1066
-uruguay,Uruguay,528.8928,521.7947,0.8427,1.3603
-paises_bajos,Países Bajos,283.8033,380.3916,0.4522,-25.3918
-indonesia,Indonesia,371.436,405.5087,0.5918,-8.4025
-peru,Perú,252.369,289.038,0.4021,-12.6866
-malasia,Malasia,187.4862,235.7675,0.2987,-20.4784
-resto_ue,Resto de la Unión Europea,3411.829,3521.4025,5.4363,-3.1116
-mexico_canada,México y Canadá,1693.7049,1774.2936,2.6987,-4.542
-resto_mercosur,Resto del Mercosur,15.7217,13.615,0.0251,15.4735
-resto_aladi,Resto de América Latina,1014.9487,778.2578,1.6172,30.4129
-resto_asean,Resto del Sudeste Asiático,256.5993,274.3873,0.4089,-6.4828
-medio_oriente,Medio Oriente,474.3942,564.3484,0.7559,-15.9395
-magreb_egipto,Magreb y Egipto,603.2547,542.598,0.9612,11.1789
-africa_sur,África austral (SACU),153.0222,116.5364,0.2438,31.3084
-oceania,Oceanía,311.1285,343.1114,0.4957,-9.3214
-resto_mundo,Resto del mundo,6100.1224,5503.1477,9.7197,10.8479
+brasil,Brasil,14741.544,17286.0058,21.4547,-14.7198
+china,China,16438.2737,16431.8614,23.9241,0.039
+eeuu,Estados Unidos,6207.4741,6234.796,9.0343,-0.4382
+paraguay,Paraguay,4168.263,2856.6986,6.0664,45.9119
+alemania,Alemania,2846.3608,2902.2381,4.1426,-1.9253
+italia,Italia,1468.7914,1418.1169,2.1377,3.5734
+tailandia,Tailandia,1827.3893,1945.101,2.6596,-6.0517
+india,India,1166.6666,1328.902,1.698,-12.2082
+espana,España,947.4784,1052.4436,1.379,-9.9735
+vietnam,Vietnam,1017.148,1259.3225,1.4803,-19.2305
+chile,Chile,894.384,790.6283,1.3017,13.1232
+uruguay,Uruguay,570.987,566.7341,0.831,0.7504
+paises_bajos,Países Bajos,314.2745,426.5985,0.4574,-26.3301
+indonesia,Indonesia,415.8085,448.0754,0.6052,-7.2012
+peru,Perú,273.4545,320.6536,0.398,-14.7196
+malasia,Malasia,209.3783,254.4373,0.3047,-17.7093
+resto_ue,Resto de la Unión Europea,3711.8774,3824.6333,5.4022,-2.9481
+mexico_canada,México y Canadá,1826.2995,2003.9935,2.658,-8.867
+resto_mercosur,Resto del Mercosur,16.4724,14.2929,0.024,15.249
+resto_aladi,Resto de América Latina,1093.1103,848.4562,1.5909,28.8352
+resto_asean,Resto del Sudeste Asiático,291.0663,295.101,0.4236,-1.3672
+medio_oriente,Medio Oriente,487.322,627.6517,0.7092,-22.3579
+magreb_egipto,Magreb y Egipto,643.6753,588.4973,0.9368,9.3761
+africa_sur,África austral (SACU),162.5008,125.3501,0.2365,29.6376
+oceania,Oceanía,317.4762,369.0069,0.4621,-13.9647
+resto_mundo,Resto del mundo,6652.6284,6015.6185,9.6822,10.5893

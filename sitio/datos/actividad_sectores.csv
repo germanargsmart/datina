@@ -1,16 +1,16 @@
 letra,sector,corto,doce_meses,interanual
-A,"Agricultura, ganadería, caza y silvicultura",Agro,10.2374,-2.0326
-B,Pesca,Pesca,22.4509,-48.6305
-C,Explotación de minas y canteras,Minas y canteras,11.8798,11.1085
-D,Industria manufacturera,Industria,-3.1499,-1.7917
-E,"Electricidad, gas y agua","Electricidad, gas y agua",2.9759,4.0093
-F,Construcción,Construcción,0.5503,3.4585
-G,"Comercio mayorista, minorista y reparaciones",Comercio,-1.4275,-2.151
-H,Hoteles y restaurantes,Hoteles y restaurantes,2.453,3.3539
-I,Transporte y comunicaciones,Transporte,1.1351,-0.7094
-J,Intermediación financiera,Finanzas,5.1812,-11.4909
-K,"Actividades inmobiliarias, empresariales y de alquiler",Inmobiliarias,0.8614,-0.2768
-L,"Administración pública, defensa y seguridad social obligatoria",Administración pública,-1.4452,-1.6632
-M,Enseñanza,Enseñanza,0.0293,-0.4644
-N,Servicios sociales y de salud,Salud,0.321,0.6532
-O,"Otros servicios comunitarios, sociales y personales",Otros servicios,0.0053,-2.2136
+A,"Agricultura, ganadería, caza y silvicultura",Agro,10.0331,-0.9401
+B,Pesca,Pesca,16.0553,-51.1007
+C,Explotación de minas y canteras,Minas y canteras,12.1567,11.5323
+D,Industria manufacturera,Industria,-3.2683,-2.6129
+E,"Electricidad, gas y agua","Electricidad, gas y agua",3.0222,2.5879
+F,Construcción,Construcción,0.4411,-0.1101
+G,"Comercio mayorista, minorista y reparaciones",Comercio,-1.6969,-5.6268
+H,Hoteles y restaurantes,Hoteles y restaurantes,4.4654,8.4412
+I,Transporte y comunicaciones,Transporte,0.3606,-3.2026
+J,Intermediación financiera,Finanzas,3.3106,-2.6842
+K,"Actividades inmobiliarias, empresariales y de alquiler",Inmobiliarias,0.4726,-0.4065
+L,"Administración pública, defensa y seguridad social obligatoria",Administración pública,-1.4773,-1.5634
+M,Enseñanza,Enseñanza,-0.023,-0.0945
+N,Servicios sociales y de salud,Salud,0.2423,0.5714
+O,"Otros servicios comunitarios, sociales y personales",Otros servicios,-0.0079,-0.0006

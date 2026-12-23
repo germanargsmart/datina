@@ -1,218 +1,217 @@
 archivo,url,descargado,estado,ultima_ok
-votaciones nominales,github.com/rquiroga7/como_voto,2026-12-16T14:26:08,ok,2026-12-16T14:26:08
-exportaciones por semestre,https://www.indec.gob.ar/ftp/cuadros/economia/opex_anexo_cuadros_02_09_26.xls,2026-12-16T14:26:33,ok,2026-12-16T14:26:33
-seguridad social (BESS),https://www.argentina.gob.ar/sites/default/files/estadisticas_de_seguridad_social_indicadores_09-2026.xlsx,2026-12-16T14:26:43,ok,2026-12-16T14:26:43
-EPH antiguedad en el empleo,"indec.gob.ar EPH bases usuarias 3T2025, 4T2025, 1T2026, 2T2026",2026-12-16T14:26:56,ok,2026-12-16T14:26:56
-"EPH, pobreza y mercado de trabajo por aglomerado",https://www.indec.gob.ar/ftp/cuadros/sociedad/cuadros_informe_pobreza_09_26.xls y https://www.indec.gob.ar/ftp/cuadros/sociedad/cuadros_eph_informe_09_26.xls,2026-12-16T14:27:00,ok,2026-12-16T14:27:00
-empresas por provincia (OEDE),https://www.argentina.gob.ar/sites/default/files/provinciales_serie_empresas2_2.xlsx,2026-12-16T14:27:04,ok,2026-12-16T14:27:04
-petróleo y gas (resúmenes del Capítulo IV),,2026-12-16T14:28:04,error: <urlopen error timed out>,
-reservas de petróleo y gas,,2026-12-16T14:29:05,error: <urlopen error timed out>,
-empleo por rama y provincia (OEDE),https://www.argentina.gob.ar/sites/default/files/provinciales_serie_empleo_trimestral_2dig_7.xlsx,2026-12-16T14:29:09,ok,2026-12-16T14:29:09
-producción de petróleo y gas por país (EIA),https://www.eia.gov/opendata/bulk/INTL.zip,2026-12-16T14:29:13,ok,2026-12-16T14:29:13
-producción por pozo no convencional,,2026-12-16T14:30:13,error: <urlopen error timed out>,
-centrales de generación eléctrica,,2026-12-16T14:31:14,error: <urlopen error timed out>,
-gas entregado por provincia (ENARGAS),https://www.enargas.gob.ar/secciones/transporte-y-distribucion/datos-estadisticos/GED/GED.xlsx,2026-12-16T14:31:17,ok,2026-12-16T14:31:17
-consumo de gas por medidor en Gran Bretaña (DESNZ),https://assets.publishing.service.gov.uk/media/69f9bf208f3213f7384ecae6/Subnational_gas_consumption_statistics_2005-2024.xlsx,2026-12-16T14:31:21,ok,2026-12-16T14:31:21
-permisos de edificación (INDEC),https://www.indec.gob.ar/ftp/cuadros/economia/sh_isac_2026.xls,2026-12-16T14:31:23,ok,2026-12-16T14:31:23
-créditos hipotecarios UVA (BCRA),https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/finuva_mensual.xls,2026-12-16T14:31:24,ok,2026-12-16T14:31:24
-crédito a los hogares por país (BIS),https://stats.bis.org/api/v1/data/WS_TC/Q..H.A.M.770.A?format=csv&startPeriod=2000-Q1,2026-12-16T14:31:26,ok,2026-12-16T14:31:26
-"electricidad por país (Ember, vía Our World in Data)",https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv,2026-12-16T14:31:26,ok,2026-12-16T14:31:26
-precios de los combustibles por estación (Res. 1104/2004),,2026-12-16T14:32:27,error: <urlopen error timed out>,
-enre_cuadros.json.gz,https://www.enre.gov.ar/web/TARIFASD.nsf/todoscuadros?OpenView,2026-12-16T14:32:47,ok,2026-12-16T14:32:47
-demanda eléctrica por provincia y tipo de usuario (CAMMESA),https://cammesaweb.cammesa.com/?wpdmdl=41426,2026-12-16T14:32:58,ok,2026-12-16T14:32:58
-tipo de cambio real multilateral (BCRA),https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/ITCRMSerie.xlsx,2026-12-16T14:33:03,ok,2026-12-16T14:33:03
-remuneraciones por provincia (OEDE),https://www.argentina.gob.ar/sites/default/files/provinciales_serie_remuneraciones_mensual_2dig_9.xlsx,2026-12-16T14:33:06,ok,2026-12-16T14:33:06
-salario docente por provincia (CECE),https://www.argentina.gob.ar/sites/default/files/1._salario_bruto_mg10_0.xlsx,2026-12-16T14:33:09,ok,2026-12-16T14:33:09
-inversión educativa por provincia (CECE),https://www.argentina.gob.ar/sites/default/files/2018/01/indicadores_seleccionados.zip,2026-12-16T14:33:11,ok,2026-12-16T14:33:11
-precio del petróleo Brent (EIA),https://www.eia.gov/dnav/pet/hist_xls/RBRTEm.xls,2026-12-16T14:33:12,ok,2026-12-16T14:33:12
-canastas básicas por región (INDEC),https://www.indec.gob.ar/ftp/cuadros/sociedad/cuadros_informe_pobreza_09_26.xls,2026-12-16T14:33:13,ok,2026-12-16T14:33:13
-residencias otorgadas por la Dirección Nacional de Migraciones,https://datos.mininterior.gob.ar,2026-12-16T14:33:28,ok,2026-12-16T14:33:28
-personas nacidas en la Argentina que viven en otro país (Naciones Unidas),https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx,2026-12-16T14:33:34,ok,2026-12-16T14:33:34
-personas refugiadas y solicitantes de asilo (ACNUR),https://api.unhcr.org/population/v1/population/?limit=10000&cf_type=ISO&yearFrom=2000&yearTo=2100&,2026-12-16T14:33:46,ok,2026-12-16T14:33:46
-deuda pública de la Administración Central (Secretaría de Finanzas),https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx,2026-12-16T14:33:48,ok,2026-12-16T14:33:48
-cargos en las administraciones provinciales (DNAP),https://www.argentina.gob.ar/sites/default/files/ocupacion_salarios_2017_2025.xlsx,2026-12-16T14:33:53,ok,2026-12-16T14:33:53
-recursos tributarios de origen provincial (DNAP),https://www.argentina.gob.ar/sites/default/files/serie_top_1984_2025_0.xlsx,2026-12-16T14:33:55,ok,2026-12-16T14:33:55
-"intercambio comercial argentino, anexo de cuadros (INDEC)",https://www.indec.gob.ar/ftp/cuadros/economia/ica_cuadros_19_11_26.xls,2026-12-16T14:34:25,ok,2026-12-16T14:34:25
-"balanza de pagos, anexo de cuadros (INDEC)",https://www.indec.gob.ar/ftp/cuadros/economia/cin_II_2026.xls,2026-12-16T14:34:31,ok,2026-12-16T14:34:31
-series del sector externo (API de Series de Tiempo),"apis.datos.gob.ar (M: 193 series, Q: 224 series, A: 329 series)",2026-12-16T14:39:24,ok,2026-12-16T14:39:24
-estadísticas monetarias y reservas (API del BCRA),https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias (70 variables),2026-12-16T14:40:56,ok,2026-12-16T14:40:56
-planilla de reservas internacionales y liquidez (BCRA),"https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/tempMMAA.pdf (2 meses leídos, 238 en la tabla)",2026-12-16T14:41:02,ok,2026-12-16T14:41:02
-riesgo_pais_bcrp.csv,estadisticas.bcrp.gob.pe (PD04710XD) y api.argentinadatos.com,2026-12-16T14:41:05,ok,2026-12-16T14:41:05
-índices de la Universidad Torcuato Di Tella,https://www.utdt.edu/ver_contenido.php?id_contenido=8513&id_item_menu=16458,2026-12-16T14:41:13,ok,2026-12-16T14:41:13
-sociedades constituidas por año y provincia (Registro Nacional de Sociedades),https://datos.jus.gob.ar/dataset/ee83de85-4305-4c53-9a9f-fd3d15e42c36/resource/13a1a66f-9f49-4d2d-9582-7b4540ef1b83/download/registro-nacional-sociedades-2026.zip,2026-12-16T14:43:11,ok,2026-12-16T14:43:11
-calendario de difusión (INDEC),https://www.indec.gob.ar/indec/web/Calendario-Fecha-0,2026-12-16T14:43:16,ok,2026-12-16T14:43:16
-futbol_lpf_partidos.csv,https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?dates=2025 y 2026 (con las tablas de standings),2026-12-16T14:43:18,ok,2026-12-16T14:43:18
-tablas de la API del INDEC,"api.indec.gob.ar (estimaciones_poblacion_departamento_2022_2035 (14784 filas), canasta-crianza (82 filas), ipi_manufacturero (41990 filas), ipi_minero (17936 filas), proyecciones_poblacion_jurisdiccion_2022_2040 (19152 filas), comercio_exterior_exportacion_bienes (70061 filas), comercio_exterior_importacion_bienes (57198 filas), comercio_exterior_nomenclaturas (325 filas), comercio_exterior_exportacion_bienes:anio_rubro_pais (20480 filas), comercio_exterior_importacion_bienes:anio_uso_pais (26029 filas), comercio_exterior_exportacion_bienes:anio_subrubro_pais (38586 filas), comercio_exterior_importacion_bienes:anio_gce_pais (17046 filas))",2026-12-16T14:51:57,ok,2026-12-16T14:51:57
-departamentos (resumen),SNIC y RENAPER por departamento,2026-12-16T14:52:06,ok,2026-12-16T14:52:06
-trabajo_registrado_modalidad.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=151.1_TL_ESTADAD_2012_M_20,151.1_AARIADODAD_2012_M_31,151.1_AARIADODAD_2012_M_30,151.1_AARIADODAD_2012_M_45,151.1_IPENDIEDAD_2012_M_39,151.1_IPENDIEDAD_2012_M_41,151.1_IPENDIEDAD_2012_M_48",2026-12-16T14:52:09,ok,2026-12-16T14:52:09
-indec_cgi_puestos.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=324.1_TOTAL_GENEAJO__29,324.1_TOTAL_GENEADO__51,324.1_TOTAL_GENEREG__32,324.1_TOTAL_GENESAL__34",2026-12-16T14:52:11,ok,2026-12-16T14:52:11
-energia_emae.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=367.3_DEMANDA_TOTAL__13,367.3_DEMANDA_REIAL__19,143.3_NO_PR_2004_A_21",2026-12-16T14:52:13,ok,2026-12-16T14:52:13
-sipa_provincias.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=154.1_CABA_C_0_0_4,154.1_BOS_AIRRES_C_0_0_12,154.1_CMARCARCA_C_0_0_9,154.1_COACO_C_0_0_5,154.1_CUTBUT_C_0_0_6,154.1_COBAOBA_C_0_0_7,154.1_CIENTESTES_C_0_0_10,154.1_EE_RIOSIOS_C_0_0_10,154.1_FOSAOSA_C_0_0_7,154.1_JYJUY_C_0_0_5,154.1_LAMPAMPA_C_0_0_8,154.1_LIOJAOJA_C_0_0_8,154.1_MOZAOZA_C_0_0_7,154.1_MONESNES_C_0_0_8,154.1_NUENUEN_C_0_0_7,154.1_RNEGROGRO_C_0_0_9,154.1_SALTA_C_0_0_5,154.1_SJUANUAN_C_0_0_8,154.1_SLUISUIS_C_0_0_8,154.1_SA_CRUZRUZ_C_0_0_10,154.1_SA_FE_FE_C_0_0_8,154.1_SIAGO_EERO_C_0_0_15,154.1_TRA_FUEEGO_C_0_0_12,154.1_TMANMAN_C_0_0_7",2026-12-16T14:52:22,ok,2026-12-16T14:52:22
-snic_provincias.csv,https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-provincias.csv,2026-12-16T14:52:26,ok,2026-12-16T14:52:26
-snic_pais.csv,https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-pais.csv,2026-12-16T14:52:27,ok,2026-12-16T14:52:27
-snic_sat_suicidios.csv,https://cloud-snic.minseg.gob.ar/Bases/SAT/SS/SAT-SS-BU_2017-2024.csv,2026-12-16T14:52:30,error: HTTP Error 404: Not Found,2026-11-23T23:40:50
-deis_mortalidad_infantil.csv,https://datos.salud.gob.ar/dataset/2eff770c-1c2b-4a22-9281-c3b5e9412086/resource/c1253897-d507-41f7-a3e1-6ed756e7243b/download/tasa-mortalidad-infantil-deis-1990-2024.csv,2026-12-16T14:52:31,ok,2026-12-16T14:52:31
-sube_usuarios_dia.csv,https://archivos-datos.transporte.gob.ar/upload/Sube/total-usuarios-por-dia.csv,2026-12-16T14:52:32,ok,2026-12-16T14:52:32
-pisa_owid.csv,https://ourworldindata.org/grapher/average-performance-of-15-year-olds-in-mathematics-reading-and-science.csv?v=1&csvType=full&useColumnShortNames=true,2026-12-16T14:52:33,ok,2026-12-16T14:52:33
-educ_escolarizacion.zip,https://www.argentina.gob.ar/sites/default/files/2018/04/tasas_de_escolarizacion_1.zip,2026-12-16T14:52:35,ok,2026-12-16T14:52:35
-educ_abandono.zip,https://www.argentina.gob.ar/sites/default/files/2018/04/tasa_de_abandono_interanual.zip,2026-12-16T14:52:36,ok,2026-12-16T14:52:36
-educ_repitencia.zip,https://www.argentina.gob.ar/sites/default/files/2018/04/tasa_de_repitencia.zip,2026-12-16T14:52:37,ok,2026-12-16T14:52:37
-aprender_primaria_matematica.csv,,2026-12-16T14:52:37,error: no se encontro la direccion en el catalogo,2026-11-15T20:18:38
-aprender_primaria_lengua.csv,,2026-12-16T14:52:37,error: no se encontro la direccion en el catalogo,2026-11-15T20:18:40
-ciam_areas_protegidas_provincias.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=394,2026-12-16T14:52:39,ok,2026-12-16T14:52:39
-ciam_superficie_provincias.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=596,2026-12-16T14:52:39,ok,2026-12-16T14:52:39
-sib_areas_protegidas.json,https://sib.gob.ar/api/2.0.0/ficha-area-protegida/areas-protegidas,2026-12-16T14:52:41,ok,2026-12-16T14:52:41
-sinta_visitas_parques.csv,https://datos.yvera.gob.ar/dataset/458bcbe1-855c-4bc3-a1c9-cd4e84fedbbc/resource/a570af75-ed33-427c-9797-980fc0cd8fd1/download/visitas-residentes-y-no-residentes.csv,2026-12-16T14:52:41,error: HTTP Error 403: Forbidden,
-sinta_turistas_residentes.csv,https://datos.yvera.gob.ar/dataset/4cbf7d4a-702a-4911-8c1e-717a45214902/resource/fd710cb7-1981-43ea-aba3-7a14c356446b/download/turistas-residentes-serie.csv,2026-12-16T14:52:42,error: HTTP Error 403: Forbidden,
-sinta_turistas_no_residentes.csv,https://datos.yvera.gob.ar/dataset/4cbf7d4a-702a-4911-8c1e-717a45214902/resource/fdfe0ae4-4acc-4421-aa48-6149a02bc615/download/turistas-no-residentes-serie.csv,2026-12-16T14:52:42,error: HTTP Error 403: Forbidden,
-sinta_eoh_viajeros_region.csv,https://datos.yvera.gob.ar/dataset/93db331e-6970-4d74-8589-c1223ac9c282/resource/1f6b78aa-d3b4-440a-bd7d-30d76e1728aa/download/viajeros-hospedados-residentes-y-no-residentes-por-destino.csv,2026-12-16T14:52:42,error: HTTP Error 403: Forbidden,
-sinta_eti_provincias.csv,https://datos.yvera.gob.ar/dataset/78b880c1-50d5-4a0c-9c87-7350e70548c2/resource/4af57562-9ca5-4301-8865-e04e9bfdf327/download/turistas_pernoctes_por_provincia_segun_origen_y_destinos_visitados_ezeiza_aeroparque.csv,2026-12-16T14:52:42,error: HTTP Error 403: Forbidden,
-sspmi_carne_vacuna.csv,https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/carnica-vacuna.csv,2026-12-16T14:54:59,error: <urlopen error [Errno 110] Connection timed out>,2026-11-23T21:02:37
-sspmi_vitivinicultura.csv,https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/vitivinicultura.csv,2026-12-16T14:57:14,error: <urlopen error [Errno 110] Connection timed out>,2026-11-23T21:02:41
-sspmi_yerba_mate.csv,https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/yerba-mate.csv,2026-12-16T14:59:29,error: <urlopen error [Errno 110] Connection timed out>,2026-11-23T21:02:44
-magyp_estimaciones_agricolas.csv,https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv,2026-12-16T14:59:34,ok,2026-12-16T14:59:34
-mapbiomas_provincias.zip,https://argentina.mapbiomas.org/wp-content/uploads/sites/8/2026/09/Estadisticas_por_Provincia.zip,2026-12-16T14:59:34,ok,2026-12-16T14:59:34
-ingei_pais.xlsx,https://inventariogei.ambiente.gob.ar/files/inventario-nacional-gei-emisiones_hasta_2022.xlsx,2026-12-16T14:59:39,ok,2026-12-16T14:59:39
-ingei_provincias.xlsx,https://inventariogei.ambiente.gob.ar/files/desagregacion-provincial_hasta_2022.xlsx,2026-12-16T14:59:43,ok,2026-12-16T14:59:43
-renaper_nombres_frecuentes.csv,https://datosabiertos.renaper.gob.ar/nombres_propios_frecuentes_anio_sexo_provincia_2012_2024.csv,2026-12-16T14:59:48,ok,2026-12-16T14:59:48
-ciam_glaciares.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=383,2026-12-16T14:59:49,ok,2026-12-16T14:59:49
-ciam_anomalia_temperatura.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=467,2026-12-16T14:59:50,ok,2026-12-16T14:59:50
-ciam_desembarques_especie.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=572,2026-12-16T14:59:51,ok,2026-12-16T14:59:51
-ciam_pesca_continental.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=574,2026-12-16T14:59:52,ok,2026-12-16T14:59:52
-dnrpa_autos_nuevos.csv,https://datos.jus.gob.ar/dataset/1ab0cc03-ab9b-4520-975c-5757d87d1061/resource/4358c995-bb04-4ad9-be4a-a9076dc3e42c/download/estadistica-inscripciones-iniciales-automotores-2000-01-2026-11.csv,2026-12-16T14:59:53,ok,2026-12-16T14:59:53
-dnrpa_motos_nuevas.csv,https://datos.jus.gob.ar/dataset/72d85f23-b751-4d12-935b-25e32ed9445e/resource/d523dd08-5c12-467e-b947-aa3206a24d21/download/estadistica-inscripciones-iniciales-motovehiculos-2007-01-2026-11.csv,2026-12-16T14:59:55,ok,2026-12-16T14:59:55
-jus_magistrados.csv,https://datos.jus.gob.ar/dataset/3c18d46e-729e-4973-8efd-f54cab18b7e3/resource/b12bdbb7-646f-4701-99b7-1109ce919dd5/download/magistrados-justicia-federal-nacional-jueces-20260605.csv,2026-12-16T14:59:57,ok,2026-12-16T14:59:57
-jus_magistrados_2024.zip,https://datos.jus.gob.ar/dataset/3c18d46e-729e-4973-8efd-f54cab18b7e3/resource/6f12c193-8502-449b-a04f-458ca0eb770f/download/magistrados-justicia-federal-nacional-2024.zip,2026-12-16T14:59:59,ok,2026-12-16T14:59:59
-csjn_femicidios_2021.sav,https://datos.csjn.gob.ar/dataset/155cba1c-0668-440c-9465-74e64e12576e/resource/2483c379-1d87-4f71-830a-5fa1032150ca/download/victimas-2021--datos-abiertos.sav,2026-12-16T15:00:01,ok,2026-12-16T15:00:01
-csjn_femicidios_2020.sav,https://datos.csjn.gob.ar/dataset/781fce25-5fa1-47fb-94ad-883bd0f13031/resource/74ffd753-1f38-462b-bc02-241b2ccb368d/download/victimas-2020--datos-abiertos.sav,2026-12-16T15:00:02,ok,2026-12-16T15:00:02
-csjn_femicidios_2019.sav,https://datos.csjn.gob.ar/dataset/d50f22df-3891-4dc8-a14c-2486d654e721/resource/67eb3889-1dd4-4cd7-bf4c-b197ba20ff45/download/victimas-2019--datos-abiertos.sav,2026-12-16T15:00:03,ok,2026-12-16T15:00:03
-csjn_femicidios_2018.sav,https://datos.csjn.gob.ar/dataset/29bf7928-4abb-42af-b105-b65f095d0b6d/resource/e8ccb5dc-5072-488c-9af5-f559826f97f9/download/victimas-2018--datos-abiertos.sav,2026-12-16T15:00:04,ok,2026-12-16T15:00:04
-csjn_femicidios_2017.sav,https://datos.csjn.gob.ar/dataset/dfb4f68f-c385-4a41-a52a-3a430994f7db/resource/a7388b4f-7914-45a7-9bc3-41c69bb69cdf/download/victimas-2017--datos-abiertos.sav,2026-12-16T15:00:06,ok,2026-12-16T15:00:06
-csjn_femicidios_2024.sav,https://datos.csjn.gob.ar/dataset/6f32e12b-c0f6-4d41-b648-0d1fd8986e28/resource/024d4484-9931-4d28-852f-b287b9e14fbb/download/victimas-2024-datos-abiertos.sav,2026-12-16T15:00:07,ok,2026-12-16T15:00:07
-csjn_femicidios_2023.sav,https://datos.csjn.gob.ar/dataset/967fd750-7e34-4797-ab1d-72516aa070ba/resource/26f63218-59c4-4831-a01a-1e906bc076ff/download/victimas-femicidios-2023-datos-abiertos.sav,2026-12-16T15:00:08,ok,2026-12-16T15:00:08
-csjn_femicidios_2022.sav,https://datos.csjn.gob.ar/dataset/80077204-cb1c-44b8-8051-492f05747911/resource/4c619040-0720-49bb-97ce-f8eb00b19c04/download/victimas-2022-datos-abiertos.sav,2026-12-16T15:00:10,ok,2026-12-16T15:00:10
-se_petroleo_cuenca.csv,http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c/resource/af8c50bb-fde0-43b7-98eb-7cd14daf586c/download/serie-histrica-de-produccin-de-petrleo-por-cuenca-y-sub-tipo-de-recurso-captulo-iv-.csv,2026-12-16T15:02:25,error: <urlopen error [Errno 110] Connection timed out>,
-se_gas_cuenca.csv,http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c/resource/a3244ddd-38bc-4800-a700-360b649d2f3a/download/serie-histrica-de-produccin-de-gas-natural-por-cuenca-y-sub-tipo-de-recurso-captulo-iv-.csv,2026-12-16T15:04:40,error: <urlopen error [Errno 110] Connection timed out>,
-se_regalias_crudo.zip,https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/informacion_estadistica/regalias/Regalias_CRUDO.zip,2026-12-16T15:06:56,error: <urlopen error [Errno 110] Connection timed out>,2026-11-05T20:10:56
-indec_ica_energia.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=74.3_IECE_0_M_35,74.3_IICL_0_M_42",2026-12-16T15:06:57,ok,2026-12-16T15:06:57
-smvm.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=57.1_SMVMM_0_M_34,2026-12-16T15:06:58,ok,2026-12-16T15:06:58
-isac.csv,https://infra.datos.gob.ar/catalog/sspm/dataset/33/distribution/33.2/download/indicador-sintetico-actividad-construccion-valores-mensuales-base-2004.csv,2026-12-16T15:06:59,ok,2026-12-16T15:06:59
-isac_insumos.csv,https://infra.datos.gob.ar/catalog/sspm/dataset/33/distribution/33.3/download/indicador-sintetico-actividad-construccion-insumos-serie-original.csv,2026-12-16T15:07:00,ok,2026-12-16T15:07:00
-indec_icc.xls,https://www.indec.gob.ar/ftp/cuadros/economia/icc_variaciones_indices_2016.xls,2026-12-16T15:07:01,ok,2026-12-16T15:07:01
-gas_residencial_pais.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=364.1_RESIDENCIAIAL__11,2026-12-16T15:07:02,ok,2026-12-16T15:07:02
-subsidios_energia.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=452.2_ENERGIAGIA_0_T_7_56,2026-12-16T15:07:03,ok,2026-12-16T15:07:03
-pib_corriente.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=4.4_OGP_2004_T_17,2026-12-16T15:07:03,ok,2026-12-16T15:07:03
-tipo_cambio_a3500.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=168.1_T_CAMBI500_D_0_0_17&collapse=month&collapse_aggregation=avg,2026-12-16T15:07:04,ok,2026-12-16T15:07:04
-inversion_trimestral.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=4.2_DGIT_2004_T_25,4.2_DGIC_2004_T_32,4.2_DGIEDPI_2004_T_55,4.2_DGIEDPN_2004_T_54,4.4_DGIC_2004_T_32&header=ids",2026-12-16T15:07:06,ok,2026-12-16T15:07:06
-compras_dolares_privados.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=182.1_C_K_FINC_CINC_0_M_57,182.1_C_K_FINC_CINC_NO_FINAN_0_M_56&header=ids",2026-12-16T15:07:07,ok,2026-12-16T15:07:07
-sneep_poblacion.csv,https://datos.jus.gob.ar/dataset/70fc10e1-aa70-4dc9-9dfb-478875f684d8/resource/7d10bdae-a3a8-416e-96ce-094c96ecf7d9/download/sneep-poblacion-total.csv,2026-12-16T15:07:09,ok,2026-12-16T15:07:09
-sneep_condenados.csv,https://datos.jus.gob.ar/dataset/70fc10e1-aa70-4dc9-9dfb-478875f684d8/resource/414604b9-4937-4568-aba8-c346d8f38ade/download/sneep-situacion-legal-condenados-condenadas.csv,2026-12-16T15:07:10,ok,2026-12-16T15:07:10
-exportaciones_cantidades.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=80.2_IICENG_0_T_47,80.2_IICENPP_0_T_59,80.2_IICENA_0_T_44,80.2_IICENI_0_T_49,80.2_IICENC_0_T_52&header=ids",2026-12-16T15:07:12,ok,2026-12-16T15:07:12
-exportaciones_rubros.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=74.3_IET_0_M_16,74.3_IEPP_0_M_35,74.3_IEMOA_0_M_48,74.3_IEMOI_0_M_46,74.3_IECE_0_M_35&header=ids",2026-12-16T15:07:14,ok,2026-12-16T15:07:14
-indec_ipc_divisiones.csv,https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv,2026-12-16T15:07:16,ok,2026-12-16T15:07:16
-indec_ipc_aperturas.csv,https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_aperturas.csv,2026-12-16T15:07:18,ok,2026-12-16T15:07:18
-indec_ipim.csv,https://www.indec.gob.ar/ftp/cuadros/economia/indice_ipim.csv,2026-12-16T15:07:20,ok,2026-12-16T15:07:20
-indec_ipc_precios_promedio.xls,https://www.indec.gob.ar/ftp/cuadros/economia/sh_ipc_precios_promedio.xls,2026-12-16T15:07:22,ok,2026-12-16T15:07:22
-indec_indice_salarios.csv,https://www.indec.gob.ar/ftp/cuadros/sociedad/indice_salarios.csv,2026-12-16T15:07:23,ok,2026-12-16T15:07:23
-indec_canastas.xls,https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_cba_cbt.xls,2026-12-16T15:07:24,ok,2026-12-16T15:07:24
-indec_emae.xls,https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_mensual_base2004.xls,2026-12-16T15:07:26,ok,2026-12-16T15:07:26
-indec_emae_actividad.xls,https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_actividad_base2004.xls,2026-12-16T15:07:27,ok,2026-12-16T15:07:27
-indec_supermercados.xlsx,https://www.indec.gob.ar/ftp/cuadros/economia/serie_supermercados.xlsx,2026-12-16T15:07:28,ok,2026-12-16T15:07:28
-censo2022_migraciones_c1.xlsx,https://censo.gob.ar/wp-content/uploads/2024/01/c2022_tp_migraciones_c1.xlsx,2026-12-16T15:07:35,ok,2026-12-16T15:07:35
-censo2022_migraciones_c10.xlsx,https://censo.gob.ar/wp-content/uploads/2024/01/c2022_tp_migraciones_c10.xlsx,2026-12-16T15:07:37,ok,2026-12-16T15:07:37
-indec_gobiernos_locales.xlsx,https://www.indec.gob.ar/ftp/cuadros/poblacion/c2022_tp_gobierno_local_c1.xlsx,2026-12-16T15:07:39,ok,2026-12-16T15:07:39
-imig_mensual.csv,https://infra.datos.gob.ar/catalog/sspm/dataset/452/distribution/452.3/download/imig-mensual.csv,2026-12-16T15:07:40,ok,2026-12-16T15:07:40
-recaudacion_mensual.csv,https://infra.datos.gob.ar/catalog/sspm/dataset/142/distribution/142.3/download/recursos-tributarios-totales-por-tributo-mensual-base-2001.csv,2026-12-16T15:07:41,ok,2026-12-16T15:07:41
-indec_dotacion_apn.xlsx,https://www.indec.gob.ar/ftp/cuadros/economia/serie_dotacion_apn.xlsx,2026-12-16T15:07:43,ok,2026-12-16T15:07:43
-se_fracturas.csv,http://datos.energia.gob.ar/dataset/71fa2e84-0316-4a1b-af68-7f35e41f58d7/resource/2280ad92-6ed3-403e-a095-50139863ab0d/download/datos-de-fractura-de-pozos-de-hidrocarburos-adjunto-iv-actualizacin-diaria.csv,2026-12-16T15:09:56,error: <urlopen error [Errno 110] Connection timed out>,
-potencia_instalada.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=367.1_POTENCIA_ITAL__24,367.1_POTENCIA_IDOS__36,367.1_POTENCIA_IGAS__32,367.1_POTENCIA_IPOR__29,367.1_POTENCIA_ISEL__31,367.1_POTENCIA_IICA__29,367.1_POTENCIA_IBLE__39,367.1_POTENCIA_IEAR__26,367.1_POTENCIA_IICA__25,367.1_POTENCIA_ILAR__24,367.1_POTENCIA_IGAS__25",2026-12-16T15:10:02,ok,2026-12-16T15:10:02
-se_pozos_terminados.csv,http://datos.energia.gob.ar/dataset/7ea2ac77-d7a0-4129-9fbf-6f1a25d94e21/resource/66b0266a-b028-4812-b95f-1da31835b0aa/download/pozos-terminados-por-tipo-de-pozo-y-provincia.csv,2026-12-16T15:12:19,error: <urlopen error [Errno 110] Connection timed out>,
-indec_tablas_mortalidad.csv,https://censo.gob.ar/wp-content/uploads/2025/10/tabla_mortalidad_2020_2022_base_csv.csv,2026-12-16T15:12:34,ok,2026-12-16T15:12:34
-enacom_internet_accesos.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/internet_accesos_penetracion_provincias.csv,2026-12-16T15:12:35,ok,2026-12-16T15:12:35
-enacom_internet_velocidad.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/internet_velocidad_media_descarga_provincias.csv,2026-12-16T15:12:36,ok,2026-12-16T15:12:36
-enacom_internet_pais.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/internet_accesos_penetracion.csv,2026-12-16T15:12:36,ok,2026-12-16T15:12:36
-enacom_telefonia_fija_provincias.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/telefonia_fija_penetracion_provincias.csv,2026-12-16T15:12:37,ok,2026-12-16T15:12:37
-enacom_telefonia_fija_pais.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/telefonia_fija_penetracion.csv,2026-12-16T15:12:38,ok,2026-12-16T15:12:38
-enacom_tv_provincias.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/tv_penetracion_provincias.csv,2026-12-16T15:12:39,ok,2026-12-16T15:12:39
-enacom_tv_pais.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/tv_penetracion.csv,2026-12-16T15:12:40,ok,2026-12-16T15:12:40
-indec_servicios_pais.csv,https://www.indec.gob.ar/ftp/cuadros/economia/Base_servicios_internacionales_pais_CABPS.csv,2026-12-16T15:12:44,ok,2026-12-16T15:12:44
-exportaciones_provincias.xls,https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_grubros_1993_2025.xls,2026-12-16T15:12:45,ok,2026-12-16T15:12:45
-renaper_extranjeros.csv,https://datosabiertos.renaper.gob.ar/poblacion_extranjera_identificada_provincia_junio_206.csv,2026-12-16T15:12:47,ok,2026-12-16T15:12:47
-deis_defunciones_2005.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb05.csv,2026-12-16T15:12:48,ok,2026-12-16T15:12:48
-deis_defunciones_2006.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb06.csv,2026-12-16T15:12:50,ok,2026-12-16T15:12:50
-deis_defunciones_2007.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb07.csv,2026-12-16T15:12:52,ok,2026-12-16T15:12:52
-deis_defunciones_2008.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb08.csv,2026-12-16T15:12:54,ok,2026-12-16T15:12:54
-deis_defunciones_2009.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb09.csv,2026-12-16T15:12:55,ok,2026-12-16T15:12:55
-deis_defunciones_2010.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb10.csv,2026-12-16T15:12:57,ok,2026-12-16T15:12:57
-deis_defunciones_2011.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb11.csv,2026-12-16T15:12:59,ok,2026-12-16T15:12:59
-deis_defunciones_2012.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb12.csv,2026-12-16T15:13:00,ok,2026-12-16T15:13:00
-deis_defunciones_2013.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb13.csv,2026-12-16T15:13:02,ok,2026-12-16T15:13:02
-deis_defunciones_2014.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb14.csv,2026-12-16T15:13:04,ok,2026-12-16T15:13:04
-deis_defunciones_2015.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb15.csv,2026-12-16T15:13:06,ok,2026-12-16T15:13:06
-deis_defunciones_2016.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb16.csv,2026-12-16T15:13:07,ok,2026-12-16T15:13:07
-deis_defunciones_2017.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb17.csv,2026-12-16T15:13:09,ok,2026-12-16T15:13:09
-deis_defunciones_2018.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb18.csv,2026-12-16T15:13:11,ok,2026-12-16T15:13:11
-deis_defunciones_2019.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb19.csv,2026-12-16T15:13:12,ok,2026-12-16T15:13:12
-deis_defunciones_2020.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb20_0.csv,2026-12-16T15:13:14,ok,2026-12-16T15:13:14
-deis_defunciones_2021.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb21_0.csv,2026-12-16T15:13:15,ok,2026-12-16T15:13:15
-deis_defunciones_2022.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb22_0.csv,2026-12-16T15:13:17,ok,2026-12-16T15:13:17
-deis_defunciones_2023.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb23.csv,2026-12-16T15:13:19,ok,2026-12-16T15:13:19
-deis_defunciones_2024.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/datos_sobre_defunciones_2024.csv,2026-12-16T15:13:19,ok,2026-12-16T15:13:19
-deis_defunciones_1914.csv,https://datos.salud.gob.ar/dataset/76ce7d19-921d-4d17-bb20-73c1fe55f07e/resource/a4d3c1c7-63c3-4ad6-91e7-ffef6198c8c0/download/serie-historica-ocurrida-argentina-jurisdiccion-1914-2023.csv,2026-12-16T15:13:21,ok,2026-12-16T15:13:21
-deis_nacidos_2012.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb12.csv,2026-12-16T15:13:22,ok,2026-12-16T15:13:22
-deis_nacidos_2013.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb13.csv,2026-12-16T15:13:24,ok,2026-12-16T15:13:24
-deis_nacidos_2014.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb14.csv,2026-12-16T15:13:26,ok,2026-12-16T15:13:26
-deis_nacidos_2015.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb15.csv,2026-12-16T15:13:28,ok,2026-12-16T15:13:28
-deis_nacidos_2016.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb16.csv,2026-12-16T15:13:29,ok,2026-12-16T15:13:29
-deis_nacidos_2017.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb17.csv,2026-12-16T15:13:31,ok,2026-12-16T15:13:31
-deis_nacidos_2018.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb18.csv,2026-12-16T15:13:33,ok,2026-12-16T15:13:33
-deis_nacidos_2019.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb19.csv,2026-12-16T15:13:34,ok,2026-12-16T15:13:34
-deis_nacidos_2020.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb20_0.csv,2026-12-16T15:13:35,ok,2026-12-16T15:13:35
-deis_nacidos_2021.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb21_0.csv,2026-12-16T15:13:37,ok,2026-12-16T15:13:37
-deis_nacidos_2022.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb22_0.csv,2026-12-16T15:13:38,ok,2026-12-16T15:13:38
-deis_nacidos_2023.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb23.csv,2026-12-16T15:13:40,ok,2026-12-16T15:13:40
-deis_nacidos_2024.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/datos_sobre_nacidos_vivos_2024.csv,2026-12-16T15:13:41,ok,2026-12-16T15:13:41
-indec_proyecciones_provincias.csv,https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv,2026-12-16T15:13:46,ok,2026-12-16T15:13:46
-aif_provincias.xlsx,https://www.argentina.gob.ar/sites/default/files/serie_aif-apnf-2025.xlsx,2026-12-16T15:13:48,ok,2026-12-16T15:13:48
-deis_natalidad.csv,https://datos.salud.gob.ar/dataset/314e08d7-70a1-4704-aa2f-e86ce03b359d/resource/0f68d5c6-e667-40ca-90fd-4784336e092e/download/tasa-natalidad-deis-2000-2024.csv,2026-12-16T15:13:49,ok,2026-12-16T15:13:49
-salud_dengue_2018.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/255440b0-d8b2-4247-87d2-91dfec29eb0f/download/informacion-publica-dengue-zika-nacional-hasta-20181231.csv,2026-12-16T15:13:51,ok,2026-12-16T15:13:51
-salud_dengue_2019.xlsx,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/ab93dc4b-4e6c-499b-9335-c548a701a870/download/informacion-publica-dengue-zika-nacional-hasta-20191231_3.xlsx,2026-12-16T15:13:52,ok,2026-12-16T15:13:52
-salud_dengue_2020.xlsx,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/3e11a05a-8287-4954-ab08-f698dc0ff3e1/download/informacion-publica-dengue-zika-nacional-hasta-20201231_1.xlsx,2026-12-16T15:13:54,ok,2026-12-16T15:13:54
-salud_dengue_2021.xlsx,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/8275ff70-94e5-4ee0-9cbb-630587daa618/download/1648473440-6ff92f5b32926ebfb17725a0ab8e991652470725-informacion-publica-dengue-zika-nacional-ha.xlsx,2026-12-16T15:13:56,ok,2026-12-16T15:13:56
-salud_dengue_2022.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/30d76bcb-b8eb-4bf3-863e-c87d41724647/download/informacion-publica-dengue-zika-nacional-anio-2022.csv,2026-12-16T15:13:57,ok,2026-12-16T15:13:57
-salud_dengue_2023.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/19075374-b180-48a0-aaaf-e0e44cd6816f/download/informacion-publica-dengue-zika-nacional-se-1-a-52-de-2023-2024-06-10.csv,2026-12-16T15:14:00,ok,2026-12-16T15:14:00
-salud_dengue_2024.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/e57edd84-096d-4348-9137-2f5dae9c8f55/download/informacion-publica-dengue-zika-nacional-se-1-a-52-de-2024-2025-05-05.csv,2026-12-16T15:14:02,ok,2026-12-16T15:14:02
-salud_dengue_2025.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/937f34bc-dc3d-4fa1-bb0b-09a749a69d23/download/informacion-publica-dengue-zika-nacional-se-1-a-53-de-2025-2026-01-12.csv,2026-12-16T15:14:04,ok,2026-12-16T15:14:04
-salud_dengue_ultimo.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/33e12e9f-1d14-4bc7-b34c-a1f88ab7b990/download/informacion-publica-dengue-zika-nacional-se-1-2025-a-se48-2026-2026-12-14.csv,2026-12-16T15:14:05,ok,2026-12-16T15:14:05
-salud_vacuna_triple_viral.xls,https://datos.salud.gob.ar/dataset/f70b1357-b57e-4077-9746-af8193243207/resource/2e316239-2718-4ee8-b896-9d23f79f104c/download/dicei-vacunas-srp-2009-2024.xls,2026-12-16T15:14:07,ok,2026-12-16T15:14:07
-cfp_stock_deuda_provincial.xlsx,https://www.argentina.gob.ar/sites/default/files/stock_ii_trim_2026.xlsx,2026-12-16T15:14:08,ok,2026-12-16T15:14:08
-bm_paises.json,https://api.worldbank.org/v2/es/country?format=json&per_page=400,2026-12-16T15:14:08,ok,2026-12-16T15:14:08
-bm_mundo_SP.DYN.LE00.IN.json,https://api.worldbank.org/v2/es/country/all/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=2015:2030,2026-12-16T15:14:09,ok,2026-12-16T15:14:09
-bm_mundo_SP.DYN.IMRT.IN.json,https://api.worldbank.org/v2/es/country/all/indicator/SP.DYN.IMRT.IN?format=json&per_page=20000&date=2015:2030,2026-12-16T15:14:09,ok,2026-12-16T15:14:09
-bm_SP.DYN.TFRT.IN.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:09,ok,2026-12-16T15:14:09
-bm_SP.ADO.TFRT.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.ADO.TFRT?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:09,ok,2026-12-16T15:14:09
-bm_SP.DYN.IMRT.IN.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.DYN.IMRT.IN?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:09,ok,2026-12-16T15:14:09
-bm_SP.DYN.LE00.IN.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:10,ok,2026-12-16T15:14:10
-bm_SH.XPD.CHEX.GD.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SH.XPD.CHEX.GD.ZS?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:10,ok,2026-12-16T15:14:10
-bm_SH.STA.SUIC.P5.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SH.STA.SUIC.P5?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:10,ok,2026-12-16T15:14:10
-bm_VC.IHR.PSRC.P5.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/VC.IHR.PSRC.P5?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:10,ok,2026-12-16T15:14:10
-bm_SH.STA.TRAF.P5.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SH.STA.TRAF.P5?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:10,ok,2026-12-16T15:14:10
-bm_SL.UEM.TOTL.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:10,ok,2026-12-16T15:14:10
-bm_SL.EMP.TOTL.SP.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SL.EMP.TOTL.SP.ZS?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:11,ok,2026-12-16T15:14:11
-bm_EG.USE.ELEC.KH.PC.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/EG.USE.ELEC.KH.PC?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:11,ok,2026-12-16T15:14:11
-bm_EN.GHG.CO2.PC.CE.AR5.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/EN.GHG.CO2.PC.CE.AR5?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:11,ok,2026-12-16T15:14:11
-bm_ER.LND.PTLD.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/ER.LND.PTLD.ZS?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:11,ok,2026-12-16T15:14:11
-bm_ST.INT.ARVL.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/ST.INT.ARVL?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:11,ok,2026-12-16T15:14:11
-bm_ER.FSH.CAPT.MT.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/ER.FSH.CAPT.MT?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:12,ok,2026-12-16T15:14:12
-bm_SP.POP.TOTL.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.POP.TOTL?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:12,ok,2026-12-16T15:14:12
-bm_SI.DST.50MD.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SI.DST.50MD?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:12,ok,2026-12-16T15:14:12
-bm_SI.POV.GINI.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SI.POV.GINI?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:12,ok,2026-12-16T15:14:12
-bm_SE.SEC.CMPT.LO.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SE.SEC.CMPT.LO.ZS?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:12,ok,2026-12-16T15:14:12
-bm_IT.NET.USER.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/IT.NET.USER.ZS?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:13,ok,2026-12-16T15:14:13
-bm_SP.DYN.CBRT.IN.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.DYN.CBRT.IN?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:13,ok,2026-12-16T15:14:13
-bm_NY.GDP.DEFL.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/NY.GDP.DEFL.ZS?format=json&per_page=20000&date=1990:2030,2026-12-16T15:14:13,ok,2026-12-16T15:14:13
-idecba_divorcios_matrimonios.xlsx,https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/12/DivMat.xlsx,2026-12-23T01:14:19,ok,2026-12-23T01:14:19
-pba_divorcios.csv,https://catalogo.datos.gba.gob.ar/dataset/2e29c7d5-aadc-4cbb-90bd-c2aed5906449/resource/b44b3961-4aec-49bb-9800-63c080a2ddcd/download/divorcios_anuales_2020-112026.csv,2026-12-23T01:14:20,ok,2026-12-23T01:14:20
-pba_matrimonios.csv,https://catalogo.datos.gba.gob.ar/dataset/2e29c7d5-aadc-4cbb-90bd-c2aed5906449/resource/03e0a88a-163d-46c8-bb0c-077ee8d6f8cf/download/matrimonios_anual_2020-2026.csv,2026-12-23T01:14:20,ok,2026-12-23T01:14:20
-pba_matrimonios_1996_2019.csv,https://catalogo.datos.gba.gob.ar/dataset/2e29c7d5-aadc-4cbb-90bd-c2aed5906449/resource/abb411b3-059a-46cb-9500-3a5c674412fc/download/matrimonios-anual-1996_2019.csv,2026-12-23T01:14:20,ok,2026-12-23T01:14:20
-eph_estado_conyugal.csv,https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_2_Trim_2026_txt.zip,2026-12-23T01:14:43,ok,2026-12-23T01:14:43
+votaciones nominales,github.com/rquiroga7/como_voto,2026-12-23T18:33:30,ok,2026-12-23T18:33:30
+exportaciones por semestre,https://www.indec.gob.ar/ftp/cuadros/economia/opex_anexo_cuadros_02_09_26.xls,2026-12-23T18:33:58,ok,2026-12-23T18:33:58
+seguridad social (BESS),https://www.argentina.gob.ar/sites/default/files/estadisticas_de_seguridad_social_indicadores_09-2026.xlsx,2026-12-23T18:34:02,ok,2026-12-23T18:34:02
+EPH antiguedad en el empleo,"indec.gob.ar EPH bases usuarias 3T2025, 4T2025, 1T2026, 2T2026",2026-12-23T18:34:15,ok,2026-12-23T18:34:15
+"EPH, pobreza y mercado de trabajo por aglomerado",https://www.indec.gob.ar/ftp/cuadros/sociedad/cuadros_informe_pobreza_09_26.xls y https://www.indec.gob.ar/ftp/cuadros/sociedad/cuadros_eph_informe_12_26.xls,2026-12-23T18:34:18,ok,2026-12-23T18:34:18
+empresas por provincia (OEDE),https://www.argentina.gob.ar/sites/default/files/provinciales_serie_empresas2_2.xlsx,2026-12-23T18:34:20,ok,2026-12-23T18:34:20
+petróleo y gas (resúmenes del Capítulo IV),,2026-12-23T18:35:20,error: <urlopen error timed out>,
+reservas de petróleo y gas,,2026-12-23T18:36:21,error: <urlopen error timed out>,
+empleo por rama y provincia (OEDE),,2026-12-23T18:36:23,error: 'NoneType' object has no attribute 'groups',2026-12-16T14:29:09
+producción de petróleo y gas por país (EIA),,2026-12-23T18:36:23,error: HTTP Error 403: Forbidden,2026-12-16T14:29:13
+producción por pozo no convencional,,2026-12-23T18:37:24,error: <urlopen error timed out>,
+centrales de generación eléctrica,,2026-12-23T18:38:25,error: <urlopen error timed out>,
+gas entregado por provincia (ENARGAS),https://www.enargas.gob.ar/secciones/transporte-y-distribucion/datos-estadisticos/GED/GED.xlsx,2026-12-23T18:38:28,ok,2026-12-23T18:38:28
+consumo de gas por medidor en Gran Bretaña (DESNZ),https://assets.publishing.service.gov.uk/media/6b224945151adcdc01d0c87d/Subnational_gas_consumption_statistics_2005-2025.xlsx,2026-12-23T18:38:31,ok,2026-12-23T18:38:31
+permisos de edificación (INDEC),https://www.indec.gob.ar/ftp/cuadros/economia/sh_isac_2026.xls,2026-12-23T18:38:33,ok,2026-12-23T18:38:33
+créditos hipotecarios UVA (BCRA),https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/finuva_mensual.xls,2026-12-23T18:38:36,ok,2026-12-23T18:38:36
+crédito a los hogares por país (BIS),,2026-12-23T18:38:36,error: HTTP Error 503: Service Unavailable,2026-12-16T14:31:26
+"electricidad por país (Ember, vía Our World in Data)",https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv,2026-12-23T18:38:37,ok,2026-12-23T18:38:37
+precios de los combustibles por estación (Res. 1104/2004),,2026-12-23T18:39:38,error: <urlopen error timed out>,
+enre_cuadros.json.gz,,2026-12-23T18:45:53,error: <urlopen error timed out>,2026-12-16T14:32:47
+demanda eléctrica por provincia y tipo de usuario (CAMMESA),https://cammesaweb.cammesa.com/?wpdmdl=41426,2026-12-23T18:46:01,ok,2026-12-23T18:46:01
+tipo de cambio real multilateral (BCRA),https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/ITCRMSerie.xlsx,2026-12-23T18:46:05,ok,2026-12-23T18:46:05
+remuneraciones por provincia (OEDE),https://www.argentina.gob.ar/sites/default/files/provinciales_serie_remuneraciones_mensual_2dig_10.xlsx,2026-12-23T18:46:05,ok,2026-12-23T18:46:05
+salario docente por provincia (CECE),https://www.argentina.gob.ar/sites/default/files/1._salario_bruto_mg10_0.xlsx,2026-12-23T18:46:10,ok,2026-12-23T18:46:10
+inversión educativa por provincia (CECE),https://www.argentina.gob.ar/sites/default/files/2018/01/indicadores_seleccionados.zip,2026-12-23T18:46:12,ok,2026-12-23T18:46:12
+precio del petróleo Brent (EIA),,2026-12-23T18:46:12,error: HTTP Error 403: Forbidden,2026-12-16T14:33:12
+canastas básicas por región (INDEC),https://www.indec.gob.ar/ftp/cuadros/sociedad/cuadros_informe_pobreza_09_26.xls,2026-12-23T18:46:14,ok,2026-12-23T18:46:14
+residencias otorgadas por la Dirección Nacional de Migraciones,https://datos.mininterior.gob.ar,2026-12-23T18:46:27,ok,2026-12-23T18:46:27
+personas nacidas en la Argentina que viven en otro país (Naciones Unidas),https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx,2026-12-23T18:46:31,ok,2026-12-23T18:46:31
+personas refugiadas y solicitantes de asilo (ACNUR),https://api.unhcr.org/population/v1/population/?limit=10000&cf_type=ISO&yearFrom=2000&yearTo=2100&,2026-12-23T18:46:37,ok,2026-12-23T18:46:37
+deuda pública de la Administración Central (Secretaría de Finanzas),https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx,2026-12-23T18:46:37,ok,2026-12-23T18:46:37
+cargos en las administraciones provinciales (DNAP),https://www.argentina.gob.ar/sites/default/files/ocupacion_salarios_2017_2025.xlsx,2026-12-23T18:46:42,ok,2026-12-23T18:46:42
+recursos tributarios de origen provincial (DNAP),https://www.argentina.gob.ar/sites/default/files/serie_top_1984_2025_0.xlsx,2026-12-23T18:46:43,ok,2026-12-23T18:46:43
+"intercambio comercial argentino, anexo de cuadros (INDEC)",https://www.indec.gob.ar/ftp/cuadros/economia/ica_cuadros_18_12_26.xls,2026-12-23T18:46:51,ok,2026-12-23T18:46:51
+"balanza de pagos, anexo de cuadros (INDEC)",https://www.indec.gob.ar/ftp/cuadros/economia/cin_III_2026.xls,2026-12-23T18:46:54,ok,2026-12-23T18:46:54
+series del sector externo (API de Series de Tiempo),"apis.datos.gob.ar (M: 193 series, Q: 224 series, A: 329 series)",2026-12-23T18:51:44,ok,2026-12-23T18:51:44
+estadísticas monetarias y reservas (API del BCRA),https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias (70 variables),2026-12-23T18:53:22,ok,2026-12-23T18:53:22
+planilla de reservas internacionales y liquidez (BCRA),"https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/tempMMAA.pdf (3 meses leídos, 239 en la tabla)",2026-12-23T18:53:26,ok,2026-12-23T18:53:26
+riesgo_pais_bcrp.csv,estadisticas.bcrp.gob.pe (PD04710XD) y api.argentinadatos.com,2026-12-23T18:53:29,ok,2026-12-23T18:53:29
+índices de la Universidad Torcuato Di Tella,,2026-12-23T18:53:29,error: de la Di Tella no se bajaron icc: HTTP Error 403: Forbidden; expectativas: HTTP Error 403: Forbidden; icg: HTTP Error 403: Forbidden (se bajaron 0 de 3),2026-12-16T14:41:13
+sociedades constituidas por año y provincia (Registro Nacional de Sociedades),https://datos.jus.gob.ar/dataset/ee83de85-4305-4c53-9a9f-fd3d15e42c36/resource/13a1a66f-9f49-4d2d-9582-7b4540ef1b83/download/registro-nacional-sociedades-2026.zip,2026-12-23T18:54:27,ok,2026-12-23T18:54:27
+calendario de difusión (INDEC),https://www.indec.gob.ar/indec/web/Calendario-Fecha-0,2026-12-23T18:54:31,ok,2026-12-23T18:54:31
+futbol_lpf_partidos.csv,https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?dates=2025 y 2026 (con las tablas de standings),2026-12-23T18:54:34,ok,2026-12-23T18:54:34
+tablas de la API del INDEC,"api.indec.gob.ar (estimaciones_poblacion_departamento_2022_2035 (14784 filas), canasta-crianza (83 filas), ipi_manufacturero (41990 filas), ipi_minero (17936 filas), proyecciones_poblacion_jurisdiccion_2022_2040 (19152 filas), comercio_exterior_exportacion_bienes (70224 filas), comercio_exterior_importacion_bienes (57345 filas), comercio_exterior_nomenclaturas (325 filas), comercio_exterior_exportacion_bienes:anio_rubro_pais (20485 filas), comercio_exterior_importacion_bienes:anio_uso_pais (26040 filas), comercio_exterior_exportacion_bienes:anio_subrubro_pais (38629 filas), comercio_exterior_importacion_bienes:anio_gce_pais (17068 filas))",2026-12-23T19:02:28,ok,2026-12-23T19:02:28
+departamentos (resumen),SNIC y RENAPER por departamento,2026-12-23T19:02:37,ok,2026-12-23T19:02:37
+trabajo_registrado_modalidad.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=151.1_TL_ESTADAD_2012_M_20,151.1_AARIADODAD_2012_M_31,151.1_AARIADODAD_2012_M_30,151.1_AARIADODAD_2012_M_45,151.1_IPENDIEDAD_2012_M_39,151.1_IPENDIEDAD_2012_M_41,151.1_IPENDIEDAD_2012_M_48",2026-12-23T19:02:43,ok,2026-12-23T19:02:43
+indec_cgi_puestos.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=324.1_TOTAL_GENEAJO__29,324.1_TOTAL_GENEADO__51,324.1_TOTAL_GENEREG__32,324.1_TOTAL_GENESAL__34",2026-12-23T19:02:52,ok,2026-12-23T19:02:52
+idecba_divorcios_matrimonios.xlsx,https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/12/DivMat.xlsx,2026-12-23T19:02:53,ok,2026-12-23T19:02:53
+pba_divorcios.csv,https://catalogo.datos.gba.gob.ar/dataset/2e29c7d5-aadc-4cbb-90bd-c2aed5906449/resource/b44b3961-4aec-49bb-9800-63c080a2ddcd/download/divorcios_anuales_2020-112026.csv,2026-12-23T19:02:54,ok,2026-12-23T19:02:54
+pba_matrimonios.csv,https://catalogo.datos.gba.gob.ar/dataset/2e29c7d5-aadc-4cbb-90bd-c2aed5906449/resource/03e0a88a-163d-46c8-bb0c-077ee8d6f8cf/download/matrimonios_anual_2020-2026.csv,2026-12-23T19:02:55,ok,2026-12-23T19:02:55
+pba_matrimonios_1996_2019.csv,https://catalogo.datos.gba.gob.ar/dataset/2e29c7d5-aadc-4cbb-90bd-c2aed5906449/resource/abb411b3-059a-46cb-9500-3a5c674412fc/download/matrimonios-anual-1996_2019.csv,2026-12-23T19:02:56,ok,2026-12-23T19:02:56
+energia_emae.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=367.3_DEMANDA_TOTAL__13,367.3_DEMANDA_REIAL__19,143.3_NO_PR_2004_A_21",2026-12-23T19:03:00,ok,2026-12-23T19:03:00
+sipa_provincias.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=154.1_CABA_C_0_0_4,154.1_BOS_AIRRES_C_0_0_12,154.1_CMARCARCA_C_0_0_9,154.1_COACO_C_0_0_5,154.1_CUTBUT_C_0_0_6,154.1_COBAOBA_C_0_0_7,154.1_CIENTESTES_C_0_0_10,154.1_EE_RIOSIOS_C_0_0_10,154.1_FOSAOSA_C_0_0_7,154.1_JYJUY_C_0_0_5,154.1_LAMPAMPA_C_0_0_8,154.1_LIOJAOJA_C_0_0_8,154.1_MOZAOZA_C_0_0_7,154.1_MONESNES_C_0_0_8,154.1_NUENUEN_C_0_0_7,154.1_RNEGROGRO_C_0_0_9,154.1_SALTA_C_0_0_5,154.1_SJUANUAN_C_0_0_8,154.1_SLUISUIS_C_0_0_8,154.1_SA_CRUZRUZ_C_0_0_10,154.1_SA_FE_FE_C_0_0_8,154.1_SIAGO_EERO_C_0_0_15,154.1_TRA_FUEEGO_C_0_0_12,154.1_TMANMAN_C_0_0_7",2026-12-23T19:03:13,ok,2026-12-23T19:03:13
+snic_provincias.csv,https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-provincias.csv,2026-12-23T19:03:15,ok,2026-12-23T19:03:15
+snic_pais.csv,https://cloud-snic.minseg.gob.ar/Bases/SNIC/snic-pais.csv,2026-12-23T19:03:16,ok,2026-12-23T19:03:16
+snic_sat_suicidios.csv,https://cloud-snic.minseg.gob.ar/Bases/SAT/SS/SAT-SS-BU_2017-2024.csv,2026-12-23T19:03:18,error: HTTP Error 404: Not Found,2026-11-23T23:40:50
+deis_mortalidad_infantil.csv,https://datos.salud.gob.ar/dataset/2eff770c-1c2b-4a22-9281-c3b5e9412086/resource/c1253897-d507-41f7-a3e1-6ed756e7243b/download/tasa-mortalidad-infantil-deis-1990-2024.csv,2026-12-23T19:03:19,ok,2026-12-23T19:03:19
+sube_usuarios_dia.csv,https://archivos-datos.transporte.gob.ar/upload/Sube/total-usuarios-por-dia.csv,2026-12-23T19:03:20,error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>,2026-12-16T14:52:32
+pisa_owid.csv,https://ourworldindata.org/grapher/average-performance-of-15-year-olds-in-mathematics-reading-and-science.csv?v=1&csvType=full&useColumnShortNames=true,2026-12-23T19:03:21,ok,2026-12-23T19:03:21
+educ_escolarizacion.zip,https://www.argentina.gob.ar/sites/default/files/2018/04/tasas_de_escolarizacion_1.zip,2026-12-23T19:03:23,ok,2026-12-23T19:03:23
+educ_abandono.zip,https://www.argentina.gob.ar/sites/default/files/2018/04/tasa_de_abandono_interanual.zip,2026-12-23T19:03:23,ok,2026-12-23T19:03:23
+educ_repitencia.zip,https://www.argentina.gob.ar/sites/default/files/2018/04/tasa_de_repitencia.zip,2026-12-23T19:03:24,ok,2026-12-23T19:03:24
+aprender_primaria_matematica.csv,,2026-12-23T19:03:24,error: no se encontro la direccion en el catalogo,2026-11-15T20:18:38
+aprender_primaria_lengua.csv,,2026-12-23T19:03:24,error: no se encontro la direccion en el catalogo,2026-11-15T20:18:40
+ciam_areas_protegidas_provincias.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=394,2026-12-23T19:03:25,ok,2026-12-23T19:03:25
+ciam_superficie_provincias.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=596,2026-12-23T19:03:26,ok,2026-12-23T19:03:26
+sib_areas_protegidas.json,https://sib.gob.ar/api/2.0.0/ficha-area-protegida/areas-protegidas,2026-12-23T19:03:28,ok,2026-12-23T19:03:28
+sinta_visitas_parques.csv,https://datos.yvera.gob.ar/dataset/458bcbe1-855c-4bc3-a1c9-cd4e84fedbbc/resource/a570af75-ed33-427c-9797-980fc0cd8fd1/download/visitas-residentes-y-no-residentes.csv,2026-12-23T19:03:28,error: HTTP Error 403: Forbidden,
+sinta_turistas_residentes.csv,https://datos.yvera.gob.ar/dataset/4cbf7d4a-702a-4911-8c1e-717a45214902/resource/fd710cb7-1981-43ea-aba3-7a14c356446b/download/turistas-residentes-serie.csv,2026-12-23T19:03:28,error: HTTP Error 403: Forbidden,
+sinta_turistas_no_residentes.csv,https://datos.yvera.gob.ar/dataset/4cbf7d4a-702a-4911-8c1e-717a45214902/resource/fdfe0ae4-4acc-4421-aa48-6149a02bc615/download/turistas-no-residentes-serie.csv,2026-12-23T19:03:28,error: HTTP Error 403: Forbidden,
+sinta_eoh_viajeros_region.csv,https://datos.yvera.gob.ar/dataset/93db331e-6970-4d74-8589-c1223ac9c282/resource/1f6b78aa-d3b4-440a-bd7d-30d76e1728aa/download/viajeros-hospedados-residentes-y-no-residentes-por-destino.csv,2026-12-23T19:03:28,error: HTTP Error 403: Forbidden,
+sinta_eti_provincias.csv,https://datos.yvera.gob.ar/dataset/78b880c1-50d5-4a0c-9c87-7350e70548c2/resource/4af57562-9ca5-4301-8865-e04e9bfdf327/download/turistas_pernoctes_por_provincia_segun_origen_y_destinos_visitados_ezeiza_aeroparque.csv,2026-12-23T19:03:28,error: HTTP Error 403: Forbidden,
+sspmi_carne_vacuna.csv,https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/carnica-vacuna.csv,2026-12-23T19:05:46,error: <urlopen error [Errno 110] Connection timed out>,2026-11-23T21:02:37
+sspmi_vitivinicultura.csv,https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/vitivinicultura.csv,2026-12-23T19:08:01,error: <urlopen error [Errno 110] Connection timed out>,2026-11-23T21:02:41
+sspmi_yerba_mate.csv,https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/yerba-mate.csv,2026-12-23T19:10:16,error: <urlopen error [Errno 110] Connection timed out>,2026-11-23T21:02:44
+magyp_estimaciones_agricolas.csv,https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv,2026-12-23T19:10:19,ok,2026-12-23T19:10:19
+mapbiomas_provincias.zip,https://argentina.mapbiomas.org/wp-content/uploads/sites/8/2026/09/Estadisticas_por_Provincia.zip,2026-12-23T19:10:19,ok,2026-12-23T19:10:19
+ingei_pais.xlsx,https://inventariogei.ambiente.gob.ar/files/inventario-nacional-gei-emisiones_hasta_2022.xlsx,2026-12-23T19:10:24,ok,2026-12-23T19:10:24
+ingei_provincias.xlsx,https://inventariogei.ambiente.gob.ar/files/desagregacion-provincial_hasta_2022.xlsx,2026-12-23T19:10:29,ok,2026-12-23T19:10:29
+renaper_nombres_frecuentes.csv,https://datosabiertos.renaper.gob.ar/nombres_propios_frecuentes_anio_sexo_provincia_2012_2024.csv,2026-12-23T19:10:34,ok,2026-12-23T19:10:34
+ciam_glaciares.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=383,2026-12-23T19:10:35,ok,2026-12-23T19:10:35
+ciam_anomalia_temperatura.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=467,2026-12-23T19:10:36,ok,2026-12-23T19:10:36
+ciam_desembarques_especie.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=572,2026-12-23T19:10:36,ok,2026-12-23T19:10:36
+ciam_pesca_continental.csv,https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=574,2026-12-23T19:10:37,ok,2026-12-23T19:10:37
+dnrpa_autos_nuevos.csv,https://datos.jus.gob.ar/dataset/1ab0cc03-ab9b-4520-975c-5757d87d1061/resource/4358c995-bb04-4ad9-be4a-a9076dc3e42c/download/estadistica-inscripciones-iniciales-automotores-2000-01-2026-11.csv,2026-12-23T19:10:39,ok,2026-12-23T19:10:39
+dnrpa_motos_nuevas.csv,https://datos.jus.gob.ar/dataset/72d85f23-b751-4d12-935b-25e32ed9445e/resource/d523dd08-5c12-467e-b947-aa3206a24d21/download/estadistica-inscripciones-iniciales-motovehiculos-2007-01-2026-11.csv,2026-12-23T19:10:41,ok,2026-12-23T19:10:41
+jus_magistrados.csv,https://datos.jus.gob.ar/dataset/3c18d46e-729e-4973-8efd-f54cab18b7e3/resource/b12bdbb7-646f-4701-99b7-1109ce919dd5/download/magistrados-justicia-federal-nacional-jueces-20260605.csv,2026-12-23T19:10:43,ok,2026-12-23T19:10:43
+jus_magistrados_2024.zip,https://datos.jus.gob.ar/dataset/3c18d46e-729e-4973-8efd-f54cab18b7e3/resource/6f12c193-8502-449b-a04f-458ca0eb770f/download/magistrados-justicia-federal-nacional-2024.zip,2026-12-23T19:10:44,ok,2026-12-23T19:10:44
+csjn_femicidios_2021.sav,https://datos.csjn.gob.ar/dataset/155cba1c-0668-440c-9465-74e64e12576e/resource/2483c379-1d87-4f71-830a-5fa1032150ca/download/victimas-2021--datos-abiertos.sav,2026-12-23T19:10:46,ok,2026-12-23T19:10:46
+csjn_femicidios_2020.sav,https://datos.csjn.gob.ar/dataset/781fce25-5fa1-47fb-94ad-883bd0f13031/resource/74ffd753-1f38-462b-bc02-241b2ccb368d/download/victimas-2020--datos-abiertos.sav,2026-12-23T19:10:47,ok,2026-12-23T19:10:47
+csjn_femicidios_2019.sav,https://datos.csjn.gob.ar/dataset/d50f22df-3891-4dc8-a14c-2486d654e721/resource/67eb3889-1dd4-4cd7-bf4c-b197ba20ff45/download/victimas-2019--datos-abiertos.sav,2026-12-23T19:10:48,ok,2026-12-23T19:10:48
+csjn_femicidios_2018.sav,https://datos.csjn.gob.ar/dataset/29bf7928-4abb-42af-b105-b65f095d0b6d/resource/e8ccb5dc-5072-488c-9af5-f559826f97f9/download/victimas-2018--datos-abiertos.sav,2026-12-23T19:10:49,ok,2026-12-23T19:10:49
+csjn_femicidios_2017.sav,https://datos.csjn.gob.ar/dataset/dfb4f68f-c385-4a41-a52a-3a430994f7db/resource/a7388b4f-7914-45a7-9bc3-41c69bb69cdf/download/victimas-2017--datos-abiertos.sav,2026-12-23T19:10:50,ok,2026-12-23T19:10:50
+csjn_femicidios_2024.sav,https://datos.csjn.gob.ar/dataset/6f32e12b-c0f6-4d41-b648-0d1fd8986e28/resource/024d4484-9931-4d28-852f-b287b9e14fbb/download/victimas-2024-datos-abiertos.sav,2026-12-23T19:10:51,ok,2026-12-23T19:10:51
+csjn_femicidios_2023.sav,https://datos.csjn.gob.ar/dataset/967fd750-7e34-4797-ab1d-72516aa070ba/resource/26f63218-59c4-4831-a01a-1e906bc076ff/download/victimas-femicidios-2023-datos-abiertos.sav,2026-12-23T19:10:53,ok,2026-12-23T19:10:53
+csjn_femicidios_2022.sav,https://datos.csjn.gob.ar/dataset/80077204-cb1c-44b8-8051-492f05747911/resource/4c619040-0720-49bb-97ce-f8eb00b19c04/download/victimas-2022-datos-abiertos.sav,2026-12-23T19:10:54,ok,2026-12-23T19:10:54
+se_petroleo_cuenca.csv,http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c/resource/af8c50bb-fde0-43b7-98eb-7cd14daf586c/download/serie-histrica-de-produccin-de-petrleo-por-cuenca-y-sub-tipo-de-recurso-captulo-iv-.csv,2026-12-23T19:13:08,error: <urlopen error [Errno 110] Connection timed out>,
+se_gas_cuenca.csv,http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c/resource/a3244ddd-38bc-4800-a700-360b649d2f3a/download/serie-histrica-de-produccin-de-gas-natural-por-cuenca-y-sub-tipo-de-recurso-captulo-iv-.csv,2026-12-23T19:15:23,error: <urlopen error [Errno 110] Connection timed out>,
+se_regalias_crudo.zip,https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/informacion_estadistica/regalias/Regalias_CRUDO.zip,2026-12-23T19:17:38,error: <urlopen error [Errno 110] Connection timed out>,2026-11-05T20:10:56
+indec_ica_energia.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=74.3_IECE_0_M_35,74.3_IICL_0_M_42",2026-12-23T19:17:41,ok,2026-12-23T19:17:41
+smvm.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=57.1_SMVMM_0_M_34,2026-12-23T19:17:43,ok,2026-12-23T19:17:43
+isac.csv,https://infra.datos.gob.ar/catalog/sspm/dataset/33/distribution/33.2/download/indicador-sintetico-actividad-construccion-valores-mensuales-base-2004.csv,2026-12-23T19:17:44,ok,2026-12-23T19:17:44
+isac_insumos.csv,https://infra.datos.gob.ar/catalog/sspm/dataset/33/distribution/33.3/download/indicador-sintetico-actividad-construccion-insumos-serie-original.csv,2026-12-23T19:17:45,ok,2026-12-23T19:17:45
+indec_icc.xls,https://www.indec.gob.ar/ftp/cuadros/economia/icc_variaciones_indices_2016.xls,2026-12-23T19:17:47,ok,2026-12-23T19:17:47
+gas_residencial_pais.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=364.1_RESIDENCIAIAL__11,2026-12-23T19:17:49,ok,2026-12-23T19:17:49
+subsidios_energia.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=452.2_ENERGIAGIA_0_T_7_56,2026-12-23T19:17:50,ok,2026-12-23T19:17:50
+pib_corriente.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=4.4_OGP_2004_T_17,2026-12-23T19:17:51,ok,2026-12-23T19:17:51
+tipo_cambio_a3500.csv,https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=168.1_T_CAMBI500_D_0_0_17&collapse=month&collapse_aggregation=avg,2026-12-23T19:17:52,ok,2026-12-23T19:17:52
+inversion_trimestral.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=4.2_DGIT_2004_T_25,4.2_DGIC_2004_T_32,4.2_DGIEDPI_2004_T_55,4.2_DGIEDPN_2004_T_54,4.4_DGIC_2004_T_32&header=ids",2026-12-23T19:17:54,ok,2026-12-23T19:17:54
+compras_dolares_privados.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=182.1_C_K_FINC_CINC_0_M_57,182.1_C_K_FINC_CINC_NO_FINAN_0_M_56&header=ids",2026-12-23T19:17:55,ok,2026-12-23T19:17:55
+sneep_poblacion.csv,https://datos.jus.gob.ar/dataset/70fc10e1-aa70-4dc9-9dfb-478875f684d8/resource/7d10bdae-a3a8-416e-96ce-094c96ecf7d9/download/sneep-poblacion-total.csv,2026-12-23T19:17:56,ok,2026-12-23T19:17:56
+sneep_condenados.csv,https://datos.jus.gob.ar/dataset/70fc10e1-aa70-4dc9-9dfb-478875f684d8/resource/414604b9-4937-4568-aba8-c346d8f38ade/download/sneep-situacion-legal-condenados-condenadas.csv,2026-12-23T19:17:57,ok,2026-12-23T19:17:57
+exportaciones_cantidades.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=80.2_IICENG_0_T_47,80.2_IICENPP_0_T_59,80.2_IICENA_0_T_44,80.2_IICENI_0_T_49,80.2_IICENC_0_T_52&header=ids",2026-12-23T19:17:59,ok,2026-12-23T19:17:59
+exportaciones_rubros.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=74.3_IET_0_M_16,74.3_IEPP_0_M_35,74.3_IEMOA_0_M_48,74.3_IEMOI_0_M_46,74.3_IECE_0_M_35&header=ids",2026-12-23T19:18:02,ok,2026-12-23T19:18:02
+indec_ipc_divisiones.csv,https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv,2026-12-23T19:18:04,ok,2026-12-23T19:18:04
+indec_ipc_aperturas.csv,https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_aperturas.csv,2026-12-23T19:18:07,ok,2026-12-23T19:18:07
+indec_ipim.csv,https://www.indec.gob.ar/ftp/cuadros/economia/indice_ipim.csv,2026-12-23T19:18:08,ok,2026-12-23T19:18:08
+indec_ipc_precios_promedio.xls,https://www.indec.gob.ar/ftp/cuadros/economia/sh_ipc_precios_promedio.xls,2026-12-23T19:18:10,ok,2026-12-23T19:18:10
+indec_indice_salarios.csv,https://www.indec.gob.ar/ftp/cuadros/sociedad/indice_salarios.csv,2026-12-23T19:18:11,ok,2026-12-23T19:18:11
+indec_canastas.xls,https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_cba_cbt.xls,2026-12-23T19:18:13,ok,2026-12-23T19:18:13
+indec_emae.xls,https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_mensual_base2004.xls,2026-12-23T19:18:14,ok,2026-12-23T19:18:14
+indec_emae_actividad.xls,https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_actividad_base2004.xls,2026-12-23T19:18:15,ok,2026-12-23T19:18:15
+indec_supermercados.xlsx,https://www.indec.gob.ar/ftp/cuadros/economia/serie_supermercados.xlsx,2026-12-23T19:18:17,ok,2026-12-23T19:18:17
+censo2022_migraciones_c1.xlsx,https://censo.gob.ar/wp-content/uploads/2024/01/c2022_tp_migraciones_c1.xlsx,2026-12-23T19:18:22,ok,2026-12-23T19:18:22
+censo2022_migraciones_c10.xlsx,https://censo.gob.ar/wp-content/uploads/2024/01/c2022_tp_migraciones_c10.xlsx,2026-12-23T19:18:29,ok,2026-12-23T19:18:29
+indec_gobiernos_locales.xlsx,https://www.indec.gob.ar/ftp/cuadros/poblacion/c2022_tp_gobierno_local_c1.xlsx,2026-12-23T19:18:30,ok,2026-12-23T19:18:30
+imig_mensual.csv,https://infra.datos.gob.ar/catalog/sspm/dataset/452/distribution/452.3/download/imig-mensual.csv,2026-12-23T19:18:30,ok,2026-12-23T19:18:30
+recaudacion_mensual.csv,https://infra.datos.gob.ar/catalog/sspm/dataset/142/distribution/142.3/download/recursos-tributarios-totales-por-tributo-mensual-base-2001.csv,2026-12-23T19:18:32,ok,2026-12-23T19:18:32
+indec_dotacion_apn.xlsx,https://www.indec.gob.ar/ftp/cuadros/economia/serie_dotacion_apn.xlsx,2026-12-23T19:18:33,ok,2026-12-23T19:18:33
+se_fracturas.csv,http://datos.energia.gob.ar/dataset/71fa2e84-0316-4a1b-af68-7f35e41f58d7/resource/2280ad92-6ed3-403e-a095-50139863ab0d/download/datos-de-fractura-de-pozos-de-hidrocarburos-adjunto-iv-actualizacin-diaria.csv,2026-12-23T19:20:47,error: <urlopen error [Errno 110] Connection timed out>,
+potencia_instalada.csv,"https://apis.datos.gob.ar/series/api/series/?format=csv&limit=5000&start_date=2004-01-01&ids=367.1_POTENCIA_ITAL__24,367.1_POTENCIA_IDOS__36,367.1_POTENCIA_IGAS__32,367.1_POTENCIA_IPOR__29,367.1_POTENCIA_ISEL__31,367.1_POTENCIA_IICA__29,367.1_POTENCIA_IBLE__39,367.1_POTENCIA_IEAR__26,367.1_POTENCIA_IICA__25,367.1_POTENCIA_ILAR__24,367.1_POTENCIA_IGAS__25",2026-12-23T19:20:52,ok,2026-12-23T19:20:52
+se_pozos_terminados.csv,http://datos.energia.gob.ar/dataset/7ea2ac77-d7a0-4129-9fbf-6f1a25d94e21/resource/66b0266a-b028-4812-b95f-1da31835b0aa/download/pozos-terminados-por-tipo-de-pozo-y-provincia.csv,2026-12-23T19:23:06,error: <urlopen error [Errno 110] Connection timed out>,
+indec_tablas_mortalidad.csv,https://censo.gob.ar/wp-content/uploads/2025/10/tabla_mortalidad_2020_2022_base_csv.csv,2026-12-23T19:23:12,ok,2026-12-23T19:23:12
+enacom_internet_accesos.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/internet_accesos_penetracion_provincias.csv,2026-12-23T19:23:13,ok,2026-12-23T19:23:13
+enacom_internet_velocidad.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/internet_velocidad_media_descarga_provincias.csv,2026-12-23T19:23:14,ok,2026-12-23T19:23:14
+enacom_internet_pais.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/internet_accesos_penetracion.csv,2026-12-23T19:23:15,ok,2026-12-23T19:23:15
+enacom_telefonia_fija_provincias.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/telefonia_fija_penetracion_provincias.csv,2026-12-23T19:23:16,ok,2026-12-23T19:23:16
+enacom_telefonia_fija_pais.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/telefonia_fija_penetracion.csv,2026-12-23T19:23:17,ok,2026-12-23T19:23:17
+enacom_tv_provincias.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/tv_penetracion_provincias.csv,2026-12-23T19:23:18,ok,2026-12-23T19:23:18
+enacom_tv_pais.csv,https://indicadores.enacom.gob.ar/Files/DatosAbiertos/tv_penetracion.csv,2026-12-23T19:23:18,ok,2026-12-23T19:23:18
+indec_servicios_pais.csv,https://www.indec.gob.ar/ftp/cuadros/economia/Base_servicios_internacionales_pais_CABPS.csv,2026-12-23T19:23:22,ok,2026-12-23T19:23:22
+exportaciones_provincias.xls,https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_grubros_1993_2025.xls,2026-12-23T19:23:24,ok,2026-12-23T19:23:24
+renaper_extranjeros.csv,https://datosabiertos.renaper.gob.ar/poblacion_extranjera_identificada_provincia_junio_206.csv,2026-12-23T19:23:26,ok,2026-12-23T19:23:26
+deis_defunciones_2005.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb05.csv,2026-12-23T19:23:28,ok,2026-12-23T19:23:28
+deis_defunciones_2006.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb06.csv,2026-12-23T19:23:30,ok,2026-12-23T19:23:30
+deis_defunciones_2007.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb07.csv,2026-12-23T19:23:34,ok,2026-12-23T19:23:34
+deis_defunciones_2008.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb08.csv,2026-12-23T19:23:35,ok,2026-12-23T19:23:35
+deis_defunciones_2009.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb09.csv,2026-12-23T19:23:43,ok,2026-12-23T19:23:43
+deis_defunciones_2010.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb10.csv,2026-12-23T19:23:45,ok,2026-12-23T19:23:45
+deis_defunciones_2011.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb11.csv,2026-12-23T19:23:47,ok,2026-12-23T19:23:47
+deis_defunciones_2012.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb12.csv,2026-12-23T19:23:49,ok,2026-12-23T19:23:49
+deis_defunciones_2013.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb13.csv,2026-12-23T19:23:50,ok,2026-12-23T19:23:50
+deis_defunciones_2014.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb14.csv,2026-12-23T19:23:52,ok,2026-12-23T19:23:52
+deis_defunciones_2015.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb15.csv,2026-12-23T19:23:54,ok,2026-12-23T19:23:54
+deis_defunciones_2016.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb16.csv,2026-12-23T19:23:57,ok,2026-12-23T19:23:57
+deis_defunciones_2017.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb17.csv,2026-12-23T19:23:59,ok,2026-12-23T19:23:59
+deis_defunciones_2018.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb18.csv,2026-12-23T19:24:01,ok,2026-12-23T19:24:01
+deis_defunciones_2019.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb19.csv,2026-12-23T19:24:03,ok,2026-12-23T19:24:03
+deis_defunciones_2020.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb20_0.csv,2026-12-23T19:24:05,ok,2026-12-23T19:24:05
+deis_defunciones_2021.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb21_0.csv,2026-12-23T19:24:06,ok,2026-12-23T19:24:06
+deis_defunciones_2022.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb22_0.csv,2026-12-23T19:24:07,ok,2026-12-23T19:24:07
+deis_defunciones_2023.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/defweb23.csv,2026-12-23T19:24:08,ok,2026-12-23T19:24:08
+deis_defunciones_2024.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/datos_sobre_defunciones_2024.csv,2026-12-23T19:24:09,ok,2026-12-23T19:24:09
+deis_defunciones_1914.csv,https://datos.salud.gob.ar/dataset/76ce7d19-921d-4d17-bb20-73c1fe55f07e/resource/a4d3c1c7-63c3-4ad6-91e7-ffef6198c8c0/download/serie-historica-ocurrida-argentina-jurisdiccion-1914-2023.csv,2026-12-23T19:24:11,ok,2026-12-23T19:24:11
+deis_nacidos_2012.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb12.csv,2026-12-23T19:24:12,ok,2026-12-23T19:24:12
+deis_nacidos_2013.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb13.csv,2026-12-23T19:24:15,ok,2026-12-23T19:24:15
+deis_nacidos_2014.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb14.csv,2026-12-23T19:24:16,ok,2026-12-23T19:24:16
+deis_nacidos_2015.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb15.csv,2026-12-23T19:24:17,ok,2026-12-23T19:24:17
+deis_nacidos_2016.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb16.csv,2026-12-23T19:24:20,ok,2026-12-23T19:24:20
+deis_nacidos_2017.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb17.csv,2026-12-23T19:24:21,ok,2026-12-23T19:24:21
+deis_nacidos_2018.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb18.csv,2026-12-23T19:24:24,ok,2026-12-23T19:24:24
+deis_nacidos_2019.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb19.csv,2026-12-23T19:24:25,ok,2026-12-23T19:24:25
+deis_nacidos_2020.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb20_0.csv,2026-12-23T19:24:26,ok,2026-12-23T19:24:26
+deis_nacidos_2021.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb21_0.csv,2026-12-23T19:24:28,ok,2026-12-23T19:24:28
+deis_nacidos_2022.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb22_0.csv,2026-12-23T19:24:30,ok,2026-12-23T19:24:30
+deis_nacidos_2023.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/nacweb23.csv,2026-12-23T19:24:31,ok,2026-12-23T19:24:31
+deis_nacidos_2024.csv,https://www.argentina.gob.ar/sites/default/files/2021/03/datos_sobre_nacidos_vivos_2024.csv,2026-12-23T19:24:32,ok,2026-12-23T19:24:32
+indec_proyecciones_provincias.csv,https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv,2026-12-23T19:24:39,ok,2026-12-23T19:24:39
+aif_provincias.xlsx,https://www.argentina.gob.ar/sites/default/files/serie_aif-apnf-2025.xlsx,2026-12-23T19:24:40,ok,2026-12-23T19:24:40
+deis_natalidad.csv,https://datos.salud.gob.ar/dataset/314e08d7-70a1-4704-aa2f-e86ce03b359d/resource/0f68d5c6-e667-40ca-90fd-4784336e092e/download/tasa-natalidad-deis-2000-2024.csv,2026-12-23T19:24:41,ok,2026-12-23T19:24:41
+salud_dengue_2018.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/255440b0-d8b2-4247-87d2-91dfec29eb0f/download/informacion-publica-dengue-zika-nacional-hasta-20181231.csv,2026-12-23T19:24:43,ok,2026-12-23T19:24:43
+salud_dengue_2019.xlsx,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/ab93dc4b-4e6c-499b-9335-c548a701a870/download/informacion-publica-dengue-zika-nacional-hasta-20191231_3.xlsx,2026-12-23T19:24:44,ok,2026-12-23T19:24:44
+salud_dengue_2020.xlsx,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/3e11a05a-8287-4954-ab08-f698dc0ff3e1/download/informacion-publica-dengue-zika-nacional-hasta-20201231_1.xlsx,2026-12-23T19:24:47,ok,2026-12-23T19:24:47
+salud_dengue_2021.xlsx,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/8275ff70-94e5-4ee0-9cbb-630587daa618/download/1648473440-6ff92f5b32926ebfb17725a0ab8e991652470725-informacion-publica-dengue-zika-nacional-ha.xlsx,2026-12-23T19:24:48,ok,2026-12-23T19:24:48
+salud_dengue_2022.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/30d76bcb-b8eb-4bf3-863e-c87d41724647/download/informacion-publica-dengue-zika-nacional-anio-2022.csv,2026-12-23T19:24:50,ok,2026-12-23T19:24:50
+salud_dengue_2023.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/19075374-b180-48a0-aaaf-e0e44cd6816f/download/informacion-publica-dengue-zika-nacional-se-1-a-52-de-2023-2024-06-10.csv,2026-12-23T19:24:52,ok,2026-12-23T19:24:52
+salud_dengue_2024.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/e57edd84-096d-4348-9137-2f5dae9c8f55/download/informacion-publica-dengue-zika-nacional-se-1-a-52-de-2024-2025-05-05.csv,2026-12-23T19:24:55,ok,2026-12-23T19:24:55
+salud_dengue_2025.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/937f34bc-dc3d-4fa1-bb0b-09a749a69d23/download/informacion-publica-dengue-zika-nacional-se-1-a-53-de-2025-2026-01-12.csv,2026-12-23T19:24:57,ok,2026-12-23T19:24:57
+salud_dengue_ultimo.csv,https://datos.salud.gob.ar/dataset/ceaa8e87-297e-4348-84b8-5c643e172500/resource/33e12e9f-1d14-4bc7-b34c-a1f88ab7b990/download/informacion-publica-dengue-zika-nacional-se-1-2025-a-se48-2026-2026-12-14.csv,2026-12-23T19:24:59,ok,2026-12-23T19:24:59
+salud_vacuna_triple_viral.xls,https://datos.salud.gob.ar/dataset/f70b1357-b57e-4077-9746-af8193243207/resource/2e316239-2718-4ee8-b896-9d23f79f104c/download/dicei-vacunas-srp-2009-2024.xls,2026-12-23T19:25:00,ok,2026-12-23T19:25:00
+cfp_stock_deuda_provincial.xlsx,https://www.argentina.gob.ar/sites/default/files/stock_ii_trim_2026.xlsx,2026-12-23T19:25:00,ok,2026-12-23T19:25:00
+bm_paises.json,https://api.worldbank.org/v2/es/country?format=json&per_page=400,2026-12-23T19:25:00,ok,2026-12-23T19:25:00
+bm_mundo_SP.DYN.LE00.IN.json,https://api.worldbank.org/v2/es/country/all/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=2015:2030,2026-12-23T19:26:49,ok,2026-12-23T19:26:49
+bm_mundo_SP.DYN.IMRT.IN.json,https://api.worldbank.org/v2/es/country/all/indicator/SP.DYN.IMRT.IN?format=json&per_page=20000&date=2015:2030,2026-12-23T19:26:59,ok,2026-12-23T19:26:59
+bm_SP.DYN.TFRT.IN.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:05,ok,2026-12-23T19:27:05
+bm_SP.ADO.TFRT.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.ADO.TFRT?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:10,ok,2026-12-23T19:27:10
+bm_SP.DYN.IMRT.IN.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.DYN.IMRT.IN?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:18,ok,2026-12-23T19:27:18
+bm_SP.DYN.LE00.IN.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:26,ok,2026-12-23T19:27:26
+bm_SH.XPD.CHEX.GD.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SH.XPD.CHEX.GD.ZS?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:32,ok,2026-12-23T19:27:32
+bm_SH.STA.SUIC.P5.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SH.STA.SUIC.P5?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:38,ok,2026-12-23T19:27:38
+bm_VC.IHR.PSRC.P5.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/VC.IHR.PSRC.P5?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:41,ok,2026-12-23T19:27:41
+bm_SH.STA.TRAF.P5.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SH.STA.TRAF.P5?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:43,ok,2026-12-23T19:27:43
+bm_SL.UEM.TOTL.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:45,ok,2026-12-23T19:27:45
+bm_SL.EMP.TOTL.SP.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SL.EMP.TOTL.SP.ZS?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:49,ok,2026-12-23T19:27:49
+bm_EG.USE.ELEC.KH.PC.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/EG.USE.ELEC.KH.PC?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:51,ok,2026-12-23T19:27:51
+bm_EN.GHG.CO2.PC.CE.AR5.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/EN.GHG.CO2.PC.CE.AR5?format=json&per_page=20000&date=1990:2030,2026-12-23T19:27:54,ok,2026-12-23T19:27:54
+bm_ER.LND.PTLD.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/ER.LND.PTLD.ZS?format=json&per_page=20000&date=1990:2030,2026-12-23T19:28:02,ok,2026-12-23T19:28:02
+bm_ST.INT.ARVL.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/ST.INT.ARVL?format=json&per_page=20000&date=1990:2030,2026-12-23T19:28:05,ok,2026-12-23T19:28:05
+bm_ER.FSH.CAPT.MT.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/ER.FSH.CAPT.MT?format=json&per_page=20000&date=1990:2030,2026-12-23T19:28:22,ok,2026-12-23T19:28:22
+bm_SP.POP.TOTL.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.POP.TOTL?format=json&per_page=20000&date=1990:2030,2026-12-23T19:28:33,ok,2026-12-23T19:28:33
+bm_SI.DST.50MD.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SI.DST.50MD?format=json&per_page=20000&date=1990:2030,2026-12-23T19:28:53,ok,2026-12-23T19:28:53
+bm_SI.POV.GINI.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SI.POV.GINI?format=json&per_page=20000&date=1990:2030,2026-12-23T19:29:12,ok,2026-12-23T19:29:12
+bm_SE.SEC.CMPT.LO.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SE.SEC.CMPT.LO.ZS?format=json&per_page=20000&date=1990:2030,2026-12-23T19:29:20,ok,2026-12-23T19:29:20
+bm_IT.NET.USER.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/IT.NET.USER.ZS?format=json&per_page=20000&date=1990:2030,2026-12-23T19:29:27,ok,2026-12-23T19:29:27
+bm_SP.DYN.CBRT.IN.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.DYN.CBRT.IN?format=json&per_page=20000&date=1990:2030,2026-12-23T19:29:36,ok,2026-12-23T19:29:36
+bm_NY.GDP.DEFL.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/NY.GDP.DEFL.ZS?format=json&per_page=20000&date=1990:2030,2026-12-23T19:29:57,ok,2026-12-23T19:29:57

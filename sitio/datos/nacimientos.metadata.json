@@ -44,12 +44,12 @@
   {
    "nombre": "idx_ocde",
    "tipo": "Número",
-   "valores": "83,57 a 100"
+   "valores": "83,61 a 100"
   },
   {
    "nombre": "nacimientos_ocde",
    "tipo": "Número",
-   "valores": "13.481.156 a 16.132.101"
+   "valores": "13.488.026 a 16.132.241"
   }
  ],
  "unidades": [],
@@ -59,8 +59,8 @@
    "archivo": "datos/crudo/deis_nacidos_AAAA.csv",
    "nombre": "Nacidos vivos por provincia de residencia (un archivo por año)",
    "organismo": "DEIS",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://www.argentina.gob.ar/sites/default/files/2021/03/"
   },
@@ -68,21 +68,21 @@
    "archivo": "datos/crudo/bm_SP.DYN.CBRT.IN.json",
    "nombre": "Tasa bruta de natalidad (Banco Mundial, SP.DYN.CBRT.IN), Argentina y OCDE",
    "organismo": "Banco Mundial",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok"
   },
   {
    "archivo": "datos/crudo/bm_SP.POP.TOTL.json",
    "nombre": "Población total (Banco Mundial, SP.POP.TOTL), Argentina y OCDE",
    "organismo": "Banco Mundial",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok"
   }
  ],
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cuántos chicos nacen por año? Con datos de DEIS, Ministerio de Salud, estadísticas vitales. https://datina.com.ar/poblacion#f-nacimientos. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }
