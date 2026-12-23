@@ -2981,6 +2981,50 @@ def enre_tarifas():
     return f"{base}/web/TARIFASD.nsf/todoscuadros?OpenView"
 
 
+def cnrt_trenes():
+    """Pasajeros y cargas de los trenes (Comisión Nacional de Regulación del Transporte, 23 de diciembre de 2026, docs/roadmap/TRANSPORTE.md): tres
+    planillas que cambian de nombre cada mes, así que se lee el enlace de su página. Se guarda lo que usa el sitio, por mes: los pasajeros pagos de
+    cada línea del AMBA desde 1993, los de larga distancia, regionales y turísticos desde 2007 (y por año desde 1994, sin mes) y las toneladas de
+    cada operador de cargas desde 1994. Si una planilla cambia de forma o viene incompleta, falla entera y quedan los tres archivos anteriores."""
+    import io, openpyxl, warnings
+    warnings.filterwarnings("ignore", module="openpyxl")
+    pagina = "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+    meses = {m: i for i, m in enumerate(["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"], 1)}
+
+    def hoja(patron, nombre, columnas):
+        """Las filas de una hoja como diccionarios, desde la fila de los títulos, solo con las columnas pedidas."""
+        url = _enlaces_en_pagina(pagina, patron)[0]
+        libro = openpyxl.load_workbook(io.BytesIO(leer(url, 180)), data_only=True, read_only=True)
+        filas = libro[nombre].iter_rows(values_only=True)
+        cab = next(([str(x or "").strip() for x in f] for f in filas if f and str(f[0]).strip() == "Año"), None)
+        if not cab or not set(columnas) <= set(cab):
+            raise ValueError(f"la hoja {nombre} de {url.rsplit('/', 1)[-1]} cambió de formato")
+        return [{c: f[cab.index(c)] for c in columnas} for f in filas if isinstance(f[0], int)], libro, url
+
+    numero = lambda v: round(float(v), 2) if isinstance(v, (int, float)) else None
+    limpio = lambda t: " ".join(str(t or "").split())
+    c, _, url = hoja(r"cargas_explotacion[^/]*\.xlsx$", "DATOS", ["Año", "Mes", "Operador", "Toneladas (Ton)", "Toneladas Km (Ton.Km)"])
+    a, _, _ = hoja(r"ffcc_amba_pax_metropolitanos[^/]*\.xlsx$", "DATOS Dash. FFCC", ["Año", "Mes", "Línea", "PAX"])
+    i, libro, _ = hoja(r"pax_ldregionales_tur[^/]*\.xlsx$", "DATOS", ["Año", "Mes", "Línea", "Tipo de Servicio", "Servicio", "PAX"])
+    viejas = [f for f in libro["DATOS (1994-2007anuales)"].iter_rows(values_only=True) if isinstance(f[0], int)]
+    salidas = {
+        "cnrt_trenes_cargas.csv": (["anio", "mes", "operador", "toneladas", "toneladas_km"],
+            [[f["Año"], meses[f["Mes"]], limpio(f["Operador"]), numero(f["Toneladas (Ton)"]), numero(f["Toneladas Km (Ton.Km)"])] for f in c]),
+        "cnrt_trenes_amba.csv": (["anio", "mes", "linea", "pasajeros"], [[f["Año"], meses[f["Mes"]], limpio(f["Línea"]), numero(f["PAX"])] for f in a]),
+        "cnrt_trenes_interurbanos.csv": (["anio", "mes", "linea", "tipo", "servicio", "pasajeros"],
+            [[f[0], "", limpio(f[1]), limpio(f[3]), limpio(f[5]), numero(f[6])] for f in viejas if f[0] < 2007] +
+            [[f["Año"], meses[f["Mes"]], limpio(f["Línea"]), limpio(f["Tipo de Servicio"]), limpio(f["Servicio"]), numero(f["PAX"])] for f in i]),
+    }
+    for (nombre, (_, filas)), desde, minimo in zip(salidas.items(), (1994, 1993, 1994), (2500, 3200, 5700)):
+        anios = {f[0] for f in filas}
+        if min(anios) != desde or anios != set(range(desde, max(anios) + 1)) or len(filas) < minimo:
+            raise ValueError(f"{nombre}: faltan años o filas ({min(anios)} a {max(anios)}, {len(filas)} filas)")
+    for nombre, (cabeza, filas) in salidas.items():
+        with open(CRUDO / nombre, "w", newline="", encoding="utf-8") as f:
+            csv.writer(f, lineterminator="\n").writerows([cabeza, *filas])
+    return url
+
+
 # los tipos societarios de la Ley General de Sociedades (19.550) y las sociedades por acciones simplificadas (Ley 27.349), como los escribe el registro
 TIPOS_SOCIEDAD = {"SOCIEDAD DE RESPONSABILIDAD LIMITADA", "SOCIEDAD POR ACCION SIMPLIFICADA", "SOCIEDAD ANONIMA", "SOCIEDAD ANONIMA UNIPERSONAL",
                   "SOCIEDAD LEY 19550 CAPITULO I SECCION IV", "SOCIEDAD EN COMANDITA SIMPLE", "SOCIEDAD EN COMANDITA POR ACCIONES",
@@ -2991,6 +3035,7 @@ SOLO_FUNCIONES = {"jus_sociedades_resumen.csv": sociedades, "eph_poblacion_aglom
                   "enre_cuadros.json.gz": enre_tarifas,
                   "riesgo_pais_bcrp.csv": riesgo_pais, "riesgo_pais_argentinadatos.csv": riesgo_pais,
                   "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo,
+                  "cnrt_trenes_cargas.csv": cnrt_trenes,
                   "futbol_lpf_partidos.csv": lambda: futbol_lpf.bajar(CRUDO)}
 # las tablas de la API del INDEC (2 de noviembre de 2026, scripts/indec_api.py y docs/deploy/INDEC_API.md), una por una
 SOLO_FUNCIONES.update({indec_api.archivo(t): (lambda t=t: indec_api.bajar(CRUDO, [t])) for t in indec_api.TABLAS})
@@ -3041,6 +3086,7 @@ if "--solo" in sys.argv:
 # frena el armado. Tiene que quedar como un diccionario escrito tal cual, sin cuentas (catalogo.py lo lee sin correr este programa). El "*" vale
 # por cualquier texto. Una función nueva en la lista de abajo, o un archivo nuevo de una que ya está, va también acá
 ARCHIVOS_DEL_REGISTRO = {
+    "cnrt_trenes_cargas.csv": ["cnrt_trenes_cargas.csv", "cnrt_trenes_amba.csv", "cnrt_trenes_interurbanos.csv"],
     "futbol_lpf_partidos.csv": ["futbol_lpf_partidos.csv", "futbol_lpf_goles.csv", "futbol_lpf_zonas.csv"],
     "votaciones nominales": ["congreso_votaciones_diputados.json.gz", "congreso_votaciones_senadores.json.gz", "congreso_votaciones_meta.json"],
     "exportaciones por semestre": ["exportaciones_semestre.xls", "exportaciones_semestre_meta.json"],
@@ -3125,6 +3171,8 @@ for _nombre, _f in [("votaciones nominales", votaciones), ("exportaciones por se
                     ("índices de la Universidad Torcuato Di Tella", utdt_series),
                     ("sociedades constituidas por año y provincia (Registro Nacional de Sociedades)", sociedades),
                     ("calendario de difusión (INDEC)", indec_calendario),
+                    # los trenes de la CNRT, tres archivos en una sola fila, con el nombre del primero, como --solo
+                    ("cnrt_trenes_cargas.csv", cnrt_trenes),
                     # los partidos y los goles de la Liga Profesional de este año y del anterior (API de ESPN, scripts/futbol_lpf.py), con el nombre
                     # del archivo, como --solo. Si algo no cierra, quedan los archivos anteriores
                     ("futbol_lpf_partidos.csv", lambda: futbol_lpf.bajar(CRUDO)),

@@ -1,0 +1,70 @@
+{
+ "tabla": "trenes_pasajeros.csv",
+ "titulo": "¿Cuántos pasajeros viajan en tren?",
+ "descripcion": "Pasajeros que pagaron boleto por año en los trenes del Área Metropolitana de Buenos Aires, 1993 a 2025, y en los de larga distancia y regionales, 1994 a 2025",
+ "seccion": "Movilidad",
+ "ficha": "https://datina.com.ar/movilidad#f-trenes-pasajeros",
+ "fuente": "Comisión Nacional de Regulación del Transporte (CNRT).",
+ "organismos": [
+  "CNRT (Comisión Nacional de Regulación del Transporte)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1993 a 2025",
+ "anio_desde": 1993,
+ "anio_hasta": 2025,
+ "filas": 33,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1993 a 2025"
+  },
+  {
+   "nombre": "amba",
+   "tipo": "Número",
+   "valores": "141.478.296 a 481.037.601"
+  },
+  {
+   "nombre": "larga_distancia",
+   "tipo": "Número",
+   "valores": "531.969 a 2.579.235 (1 celda vacía)"
+  },
+  {
+   "nombre": "regionales",
+   "tipo": "Número",
+   "valores": "145.615 a 2.297.828 (15 celdas vacías)"
+  },
+  {
+   "nombre": "turisticos",
+   "tipo": "Número",
+   "valores": "6.573 a 122.274 (1 celda vacía)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/cnrt_trenes_amba.csv",
+   "nombre": "Pasajeros pagos de cada línea de trenes del área metropolitana por mes, desde 1993",
+   "organismo": "CNRT",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "ok",
+   "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+  },
+  {
+   "archivo": "datos/crudo/cnrt_trenes_interurbanos.csv",
+   "nombre": "Pasajeros de los trenes de larga distancia, regionales y turísticos, desde 1994",
+   "organismo": "CNRT",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "ok",
+   "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántos pasajeros viajan en tren? Con datos de Comisión Nacional de Regulación del Transporte (CNRT). https://datina.com.ar/movilidad#f-trenes-pasajeros. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

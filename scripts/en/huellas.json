@@ -44,7 +44,7 @@
     "CLAVE.f-inflacion": "e1f4cf12",
     "CLAVE.f-sin-condena": "689eed68",
     "CLAVE.f-ant-bases": "d8879d5c",
-    "CLAVE.f-pobreza": "048a8e63",
+    "CLAVE.f-pobreza": "762804bd",
     "CLAVE.f-jueces-federales": "72e9c36d",
     "CLAVE.f-combustibles": "1bee63b9",
     "INDP.f-esperanza|total": "40147bd8",
@@ -338,6 +338,8 @@
     "SERIE_CIFRA.f-sube": "13ef008f",
     "SERIE_CIFRA.x-sube-var": "4ddac02c",
     "SERIE_CIFRA.x-sube-trenes": "a115f008",
+    "SERIE_CIFRA.f-trenes-pasajeros": "e1ee8737",
+    "SERIE_CIFRA.f-trenes-cargas": "5a022434",
     "SERIE_CIFRA.f-patentes": "68d462c0",
     "SERIE_CIFRA.f-patentes-prov": "3aa14e05",
     "SERIE_CIFRA.f-combustibles": "4d4aa21e",
@@ -381,7 +383,15 @@
     "CLAVE.f-divorcios-duracion": "59c4f5de",
     "CLAVE.f-estado-conyugal": "9f4278e3",
     "CLAVE.f-separados-aglomerados": "9946394c",
-    "CLAVE.f-hijos-separados": "df1c7f41"
+    "CLAVE.f-hijos-separados": "df1c7f41",
+    "CLAVE.f-red-vial": "f4aa1f94",
+    "CLAVE.f-red-vial-historia": "fff4828a",
+    "CLAVE.f-rutas-nacionales": "d9a4d7f5",
+    "CLAVE.f-red-vial-provincias": "6393c711",
+    "CLAVE.f-vias-historia": "40c89c74",
+    "CLAVE.f-vias-mapa": "bb408d1a",
+    "CLAVE.f-trenes-pasajeros": "03b0f96c",
+    "CLAVE.f-trenes-cargas": "39646c42"
   },
   "provincia": {
     "parte": "79290312"
@@ -586,7 +596,7 @@
     "TX.presupuesto": "a3078230"
   },
   "movilidad": {
-    "parte": "d34e1b7a",
+    "parte": "7c39024d",
     "TX.sube": "72da4483",
     "TX.patentes": "1b0678be",
     "TX.patentes-prov": "426991f3",

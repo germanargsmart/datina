@@ -1,0 +1,53 @@
+{
+ "tabla": "vial_rutas.csv",
+ "titulo": "¿Por dónde pasa cada ruta nacional?",
+ "descripcion": "Trazado y largo de las 98 rutas nacionales numeradas, en kilómetros, según el mapa de Vialidad Nacional de 2018",
+ "seccion": "Movilidad",
+ "ficha": "https://datina.com.ar/movilidad#f-rutas-nacionales",
+ "fuente": "Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional.",
+ "organismos": [
+  "DNV (Dirección Nacional de Vialidad)"
+ ],
+ "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 2018,
+ "anio_hasta": 2018,
+ "filas": 98,
+ "columnas": [
+  {
+   "nombre": "ruta",
+   "tipo": "Número",
+   "valores": "1 a 293"
+  },
+  {
+   "nombre": "km",
+   "tipo": "Número",
+   "valores": "3 a 5.092,4"
+  },
+  {
+   "nombre": "provincias",
+   "tipo": "Número",
+   "valores": "1 a 11"
+  },
+  {
+   "nombre": "recorrido",
+   "tipo": "Texto",
+   "valores": "58 valores distintos"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/transporte/rutas_nacionales.csv",
+   "nombre": "Kilómetros de cada ruta nacional en cada provincia, medidos sobre el mapa de Vialidad Nacional",
+   "organismo": "DNV",
+   "armado": "2026-12-23"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Por dónde pasa cada ruta nacional? Con datos de Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional. https://datina.com.ar/movilidad#f-rutas-nacionales. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

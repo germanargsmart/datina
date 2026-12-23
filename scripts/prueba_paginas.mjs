@@ -216,6 +216,50 @@ const antRec = await p.eval(`[...document.querySelectorAll('.grafico[data-g="ant
 for (const n of ["Argentina", "Chile", "Reino Unido", "Noruega", "Australia", "Francia", "Nueva Zelanda", "Sin reclamar"]) if (!antRec.includes(n)) problemas.push(`naturaleza.html, mapa de los reclamos: falta ${n}`);
 p.errores.forEach(e => problemas.push(`naturaleza.html, la Antártida: ${e}`));
 
+// los capítulos Rutas y Trenes de Movilidad (23 de diciembre de 2026): las cuatro cifras de cada uno, y el tablero: el mapa, el cuadro, la lista y
+// el selector eligen lo mismo. En Rutas, elegir la 3 en el selector, la 14 tocando su trazo, la 9 en la lista y una que no está entre las primeras
+// filas, que entra al final, y "Ver las … rutas" las abre todas. En Trenes, los tres estados en el mapa, sacar uno y elegir una provincia
+const TT_EST = (g, sel) => `(() => { const f = document.querySelector('.grafico[data-g="${g}"]'), s = document.getElementById("${sel}"), m = f.querySelectorAll('.tt-fila[aria-pressed="true"]');
+  return {opciones: s.options.length, elegida: s.value, filas: f.querySelectorAll(".tt-fila").length, marcadas: m.length, fila: m[0]?.dataset.k, cuadro: f.querySelector(".tt-cuadro").textContent, trazos: f.querySelectorAll(".tt-toques path").length,
+    azul: f.querySelector(".tt-elegida path:last-child")?.getAttribute("d")?.length || 0, nombre: f.querySelector(".tt-lienzo svg").getAttribute("aria-label"), texto: f.closest(".ficha").querySelector("p.lead").textContent,
+    pasa: new Set([...f.querySelectorAll(".tt-provs path")].map(p => p.getAttribute("fill"))).size, vecinos: f.querySelectorAll(".tt-lienzo svg > g:first-of-type path").length}; })()`;
+const KPIS = c => `[...document.querySelectorAll("#kpis-${c} .rt-kpi")].map(k => k.innerText.replace(/\\s+/g, " ").trim()).filter(x => x && !/undefined|NaN|null/.test(x)).length`;
+const ttDice = (e, r, donde) => { if (e.elegida !== r || e.fila !== r || e.marcadas !== 1 || !e.cuadro.includes(`Ruta ${r}`) || !e.nombre.includes(`ruta ${r} `) || !e.texto.startsWith(`La ruta nacional ${r} `))
+  problemas.push(`movilidad.html, el tablero de rutas con la ${r} elegida ${donde}: ${JSON.stringify(e)}`); };
+await p.ir(B + "movilidad.html#g-rutas", 1500);
+await antVer("f-rutas-nacionales"); await espera(1200);
+const RUTAS = TT_EST("rutas-nacionales", "ruta-nacional-sel"), r40 = await p.eval(RUTAS);
+ttDice(r40, "40", "al abrir");
+if (r40.opciones < 90 || r40.trazos !== r40.opciones || r40.pasa !== 2 || r40.vecinos < 5) problemas.push(`movilidad.html, el mapa de rutas al abrir: ${JSON.stringify(r40)}`);
+if (await p.eval(KPIS("rutas")) !== 4) problemas.push("movilidad.html, Rutas: no están sus cuatro cifras");
+const elegirSel = (id, v) => p.eval(`(() => { const s = document.getElementById("${id}"); s.value = "${v}"; s.dispatchEvent(new Event("change", {bubbles: true})); })()`);
+await elegirSel("ruta-nacional-sel", "3"); await espera(300);
+const r3 = await p.eval(RUTAS); ttDice(r3, "3", "en el selector");
+if (r3.azul === r40.azul) problemas.push("movilidad.html, el mapa de rutas: con la 3 sigue marcado el trazo de la 40");
+await p.eval(`(() => { const t = [...document.querySelectorAll('.grafico[data-g="rutas-nacionales"] .tt-toques path')].find(e => e.__data__.properties.r === "14"); t.dispatchEvent(new MouseEvent("click", {bubbles: true})); })()`); await espera(300);
+ttDice(await p.eval(RUTAS), "14", "tocando el mapa");
+await p.eval(`(() => { const b = document.querySelector('.grafico[data-g="rutas-nacionales"] .tt-fila[data-k="9"]'); b.focus(); b.click(); })()`); await espera(300);
+ttDice(await p.eval(RUTAS), "9", "en la lista");
+if (await p.eval(`document.activeElement?.dataset.k`) !== "9") problemas.push("movilidad.html, la lista de rutas: al elegir una fila se pierde el foco");
+await elegirSel("ruta-nacional-sel", "237"); await espera(300);
+const r237 = await p.eval(RUTAS); ttDice(r237, "237", "fuera de las primeras filas");
+if (r237.filas !== r40.filas + 1) problemas.push(`movilidad.html, la lista de rutas con la 237: ${r237.filas} filas, en lugar de ${r40.filas + 1}`);
+await p.eval(`document.querySelector('.grafico[data-g="rutas-nacionales"] .tt-mas').click()`); await espera(300);
+const rTodas = await p.eval(RUTAS);
+if (rTodas.filas !== rTodas.opciones || rTodas.marcadas !== 1) problemas.push(`movilidad.html, "Ver las rutas": ${rTodas.filas} filas de ${rTodas.opciones}`);
+await p.ir(B + "movilidad.html#g-trenes", 1500);
+await antVer("f-vias-mapa"); await espera(1200);
+if (await p.eval(KPIS("trenes")) !== 4) problemas.push("movilidad.html, Trenes: no están sus cuatro cifras");
+const VIAS = `[...document.querySelectorAll('.grafico[data-g="vias-mapa"] .tt-vias path')].filter(e => (e.getAttribute("d") || "").length > 1000 && e.getAttribute("display") !== "none").length`;
+const vias = await p.eval(VIAS);
+if (vias !== 3) problemas.push(`movilidad.html, el mapa de vías: ${vias} estados dibujados, en lugar de 3 (activas, abandonadas y desmanteladas)`);
+await p.eval(`document.querySelector('.tt-estados button[data-e="abandonada"]').click()`); await espera(200);
+if (await p.eval(VIAS) !== 2 || await p.eval(`document.querySelector('.tt-estados button[data-e="abandonada"]').getAttribute("aria-pressed")`) !== "false") problemas.push("movilidad.html, el mapa de vías: el botón Abandonadas no las saca del mapa");
+await elegirSel("vias-prov-sel", "14"); await espera(300);
+const vCba = await p.eval(TT_EST("vias-mapa", "vias-prov-sel"));
+if (vCba.fila !== "14" || vCba.marcadas !== 1 || !vCba.cuadro.includes("Córdoba") || vCba.pasa !== 2) problemas.push(`movilidad.html, el tablero de vías con Córdoba: ${JSON.stringify(vCba)}`);
+p.errores.forEach(e => problemas.push(`movilidad.html, rutas y trenes: ${e}`));
+
 // el último torneo de la Liga Profesional por zona y los últimos partidos (14 de diciembre de 2026), en el capítulo La temporada de Deportes:
 // la Zona A y, con el conmutador, la B (la misma cantidad de equipos, ninguno en las dos), "Ver tabla" con las dos zonas y los partidos
 await p.ir(B + "deportes.html#g-temporada", 1500);
@@ -567,7 +611,7 @@ const enFoco = () => q.eval("(document.activeElement.id || '') + '|' + document.
 // datina.js), en el orden de GRUPOS, ninguna de un tema sensible. Cada dato con su tema, su pregunta, la cifra sola en su línea, su texto con el año y el enlace a
 // una ficha que existe. Una sola columna, sin tarjetas, una familia y hasta cuatro tamaños. SIN_ANIO: las cifras cuya fuente no da una fecha
 const SIN_ANIO = {"f-especies": "el Sistema de Información de Biodiversidad no fecha sus registros", "f-glaciares": "el inventario no da una sola fecha",
-  "f-cumbres": "el IGN no publica la fecha de su tabla de alturas",
+  "f-cumbres": "el IGN no publica la fecha de su tabla de alturas", "f-vias-mapa": "la capa de vías del IGN no declara su fecha",
   "f-ant-reclamos": "cada país reclama por una norma de otro año: están en la tabla"};
 const SENSIBLES = ["f-muertes", "f-suicidio", "f-suicidio-prov", "f-edad"];
 const jsSitio = readFileSync(join(SITIO, "datina.js"), "utf8"), iniClave = jsSitio.indexOf("const CLAVE = {");

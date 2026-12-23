@@ -1,0 +1,67 @@
+{
+ "tabla": "trenes_vias.csv",
+ "titulo": "¿Cuántos kilómetros de vías de tren hubo en cada época?",
+ "descripcion": "Kilómetros de vías de tren, 1860 a 1998, y de rutas nacionales pavimentadas, 1940 a 1996",
+ "seccion": "Movilidad",
+ "ficha": "https://datina.com.ar/movilidad#f-vias-historia",
+ "fuente": "Benedetti, con datos de Roccatagliata y de la Secretaría de Transporte, para las vías, y CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, para las rutas.",
+ "organismos": [
+  "CEPAL (Comisión Económica para América Latina y el Caribe)",
+  "Estudios sobre los ferrocarriles de Benedetti, Müller y Regalsky"
+ ],
+ "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1860 a 1998",
+ "anio_desde": 1860,
+ "anio_hasta": 1998,
+ "filas": 56,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1860 a 1998"
+  },
+  {
+   "nombre": "vias_km",
+   "tipo": "Número",
+   "valores": "39 a 43.958 (46 celdas vacías)"
+  },
+  {
+   "nombre": "vias_km_muller",
+   "tipo": "Número",
+   "valores": "34.011 a 43.968 (14 celdas vacías)"
+  },
+  {
+   "nombre": "vias_km_regalsky",
+   "tipo": "Número",
+   "valores": "61 a 33.586 (49 celdas vacías)"
+  },
+  {
+   "nombre": "rutas_nacionales_pavimentadas_km",
+   "tipo": "Número",
+   "valores": "4.566 a 29.327 (49 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/transporte/vias_historia.csv",
+   "nombre": "Kilómetros de vías de tren por año, transcriptos de tres estudios, cada uno con su dirección",
+   "organismo": "Estudios sobre los ferrocarriles de Benedetti, Müller y Regalsky",
+   "armado": "2026-12-23",
+   "url": "https://www.iade.org.ar/system/files/2850-6089-1-sm.pdf"
+  },
+  {
+   "archivo": "datos/manual/transporte/red_nacional_historia.csv",
+   "nombre": "Kilómetros de la red vial nacional por superficie, 1940 a 1996, transcriptos de un estudio de la CEPAL",
+   "organismo": "CEPAL",
+   "armado": "2026-12-23",
+   "url": "https://repositorio.cepal.org/server/api/core/bitstreams/e2c7aee1-dc38-41c2-9237-a6eec4af0c58/content"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántos kilómetros de vías de tren hubo en cada época? Con datos de Benedetti, con datos de Roccatagliata y de la Secretaría de Transporte, para las vías, y CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, para las rutas. https://datina.com.ar/movilidad#f-vias-historia. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

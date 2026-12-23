@@ -542,6 +542,18 @@
    "ficha": "https://datina.com.ar/naturaleza#f-cobertura-suelo"
   },
   {
+   "variable": "cargas_trenes_toneladas",
+   "unidad": "toneladas",
+   "fuente": "Comisión Nacional de Regulación del Transporte (CNRT)",
+   "desde": "1994",
+   "hasta": "2025",
+   "filas": 32,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/movilidad#f-trenes-cargas"
+  },
+  {
    "variable": "cargos_administracion_provincial_cada_1000_habitantes",
    "unidad": "cargos cada 1.000 habitantes",
    "fuente": "Dirección Nacional de Asuntos Provinciales e INDEC",
@@ -3029,6 +3041,42 @@
    "ficha": "https://datina.com.ar/politica#f-elecciones"
   },
   {
+   "variable": "pasajeros_trenes_amba",
+   "unidad": "pasajeros",
+   "fuente": "Comisión Nacional de Regulación del Transporte (CNRT)",
+   "desde": "1993",
+   "hasta": "2025",
+   "filas": 33,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/movilidad#f-trenes-pasajeros"
+  },
+  {
+   "variable": "pasajeros_trenes_larga_distancia",
+   "unidad": "pasajeros",
+   "fuente": "Comisión Nacional de Regulación del Transporte (CNRT)",
+   "desde": "1994",
+   "hasta": "2025",
+   "filas": 32,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/movilidad#f-trenes-pasajeros"
+  },
+  {
+   "variable": "pasajeros_trenes_regionales",
+   "unidad": "pasajeros",
+   "fuente": "Comisión Nacional de Regulación del Transporte (CNRT)",
+   "desde": "2008",
+   "hasta": "2025",
+   "filas": 18,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/movilidad#f-trenes-pasajeros"
+  },
+  {
    "variable": "pct_nacimientos_madres_menores_20",
    "unidad": "%",
    "fuente": "DEIS, Ministerio de Salud",
@@ -3712,6 +3760,74 @@
     "94"
    ],
    "ficha": "https://datina.com.ar/gobierno#f-impuestos-provinciales"
+  },
+  {
+   "variable": "red_vial_pavimentada_km",
+   "unidad": "kilómetros",
+   "fuente": "Consejo Vial Federal",
+   "desde": "2023",
+   "hasta": "2023",
+   "filas": 23,
+   "jurisdicciones": [
+    "06",
+    "10",
+    "14",
+    "18",
+    "22",
+    "26",
+    "30",
+    "34",
+    "38",
+    "42",
+    "46",
+    "50",
+    "54",
+    "58",
+    "62",
+    "66",
+    "70",
+    "74",
+    "78",
+    "82",
+    "86",
+    "90",
+    "94"
+   ],
+   "ficha": "https://datina.com.ar/movilidad#f-red-vial-provincias"
+  },
+  {
+   "variable": "red_vial_total_km",
+   "unidad": "kilómetros",
+   "fuente": "Consejo Vial Federal",
+   "desde": "2023",
+   "hasta": "2023",
+   "filas": 23,
+   "jurisdicciones": [
+    "06",
+    "10",
+    "14",
+    "18",
+    "22",
+    "26",
+    "30",
+    "34",
+    "38",
+    "42",
+    "46",
+    "50",
+    "54",
+    "58",
+    "62",
+    "66",
+    "70",
+    "74",
+    "78",
+    "82",
+    "86",
+    "90",
+    "94"
+   ],
+   "ficha": "https://datina.com.ar/movilidad#f-red-vial-provincias"
   },
   {
    "variable": "regalias_pct_ingresos",

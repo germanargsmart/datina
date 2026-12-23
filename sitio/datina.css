@@ -1797,7 +1797,7 @@ dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)
 .ver-mas[hidden]{display:none}
 .grafico{position:relative;min-height:120px;margin:var(--e-6) 0 var(--e-2)}
 .grafico svg{display:block;width:100%;height:auto;overflow:visible}
-.grafico[data-g="presidentes"]{min-height:0}
+.grafico:is([data-g="presidentes"],[data-g="red-vial"]){min-height:0}
 .contexto-grafico{margin:var(--e-3) 0 0;font-size:var(--t-2);color:var(--muted)}
 /* lectura fija de las series: el último dato, o el que está debajo del mouse o del dedo */
 .lectura-serie{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--e-3);min-height:1.6em;margin:0 0 var(--e-1);
@@ -3547,3 +3547,70 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
   .dep-mm .emo{--lado:24px!important}
 }
 @media (prefers-reduced-motion:reduce){.grafico .dep-lista li>button,.grafico .dep-signo,.grafico .dep-ed{transition:none}}
+
+/* Rutas y Trenes, en Movilidad (23 de diciembre de 2026, maqueta "Tablero por capítulo", elegida por el autor): las cuatro cifras de cada
+   capítulo, con las tarjetas de Rutas comerciales, y el mapa con el cuadro de lo elegido y la lista al costado (scripts/partes/movilidad.js) */
+:root{--tt-mar:#DCE7F1;--tt-vecino:#EEF1F4;--tt-frontera:#D5DCE3;--tt-limite:#C3D2E0;--tt-pasa:#E3EFFA;--tt-ruta:#4A90CF}
+html:not(.js) .tt-kpis{display:none}
+@container (min-width:520px) and (max-width:699px){.js .grafico:is([data-g="rutas-nacionales"],[data-g="vias-mapa"])::before{height:var(--alto-m)}}
+.tema>.tt-kpis{grid-template-columns:repeat(4,minmax(0,1fr));min-height:122px;margin:var(--e-6) 0}
+.tt-kpis .rt-kpi{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+.tt-kpis p{text-align:left}
+.tema>.tt-kpis .rt-kpi:nth-child(even){border-left:1px solid var(--line)}
+.tt-cifra{display:flex;align-items:center;gap:var(--e-2);min-height:44px;font-size:var(--t-6);white-space:nowrap}
+.tt-cifra .tt-prov{min-width:0;white-space:normal;line-height:1.15}
+.tt-cifra .bandera{width:36px;height:24px}
+.tt-anillo{flex:none;width:40px;height:40px;fill:none;stroke:var(--superficie-3);stroke-width:6}
+.tt-anillo .v{stroke:var(--azul)}
+.tt-cartel{display:block;flex:none}
+.grafico .tt-cartel{width:30px;height:30px}
+.grafico .tt-c-cab .tt-cartel{width:40px;height:40px}
+.ficha .tt-tablero{display:grid;gap:var(--e-6);align-items:start}
+.ficha .tt-ancho{grid-template-columns:minmax(0,1fr) 320px}
+.tt-mapa{position:relative;overflow:hidden;border:1px solid var(--borde);border-radius:var(--r-panel);background:var(--tt-mar)}
+.grafico .tt-lienzo>svg{display:block;width:100%;height:auto;overflow:hidden}
+.tt-toques path{pointer-events:stroke;cursor:pointer}
+.tt-carteles>g{cursor:pointer}
+.ficha .tt-cuadro{padding:var(--e-4);background:var(--bg);border-top:1px solid var(--borde)}
+.ficha .tt-ancho .tt-cuadro{position:absolute;right:var(--e-3);top:53%;width:212px;border:1px solid var(--borde);border-radius:var(--r-panel);box-shadow:var(--sombra-panel)}
+.tt-c-cab{display:flex;align-items:center;gap:var(--e-3)}
+.tt-c-cab .bandera{width:42px;height:28px}
+.ficha :is(.tt-cuadro,.tt-lado) h3{margin:0;font:600 var(--t-4)/1.25 var(--f);letter-spacing:0;color:var(--ink)}
+.ficha :is(.tt-cuadro,.tt-lado) p{margin:2px 0 0;max-width:none;font-size:var(--t-2);line-height:1.35;text-align:left;color:var(--muted)}
+.ficha .tt-cuadro .tt-c-num{margin-top:var(--e-2);font:600 var(--t-7)/1.15 var(--f);color:var(--ink);font-variant-numeric:tabular-nums}
+.ficha .tt-cuadro .tt-c-txt{margin-top:var(--e-1);color:var(--ink)}
+.tt-mapa{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px + var(--e-3))}
+.tt-ancho .tt-mapa{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px + var(--e-3))}
+.tt-lista{margin:var(--e-2) calc(var(--e-2)*-1) 0;padding:0;list-style:none}
+.tt-fila{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:var(--e-1) var(--e-3);align-items:center;width:100%;min-height:48px;padding:var(--e-2);border:0;border-radius:var(--r-control);background:none;
+  font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:background var(--dur-1) var(--ease-out)}
+.tt-fila>:first-child{grid-row:1/span 2;justify-self:center}
+.tt-fila .bandera{width:30px;height:20px}
+.tt-n{font-size:var(--t-2);font-weight:500;line-height:1.25}
+.tt-v{font-size:var(--t-2);font-weight:600;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tt-barra{grid-column:2/-1;display:flex;height:7px;border-radius:4px;background:var(--superficie-2);overflow:hidden}
+.tt-barra i{flex:none;min-width:2px;height:100%}
+.tt-fila[aria-pressed="true"]{background:var(--celeste-suave)}
+.tt-fila[aria-pressed="true"] .tt-barra{background:var(--bg)}
+.tt-fila:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
+.tt-mas{margin-top:var(--e-2)}
+.pol-ley.tt-estados{gap:var(--e-2);margin:0 0 var(--e-3)}
+.tt-estados button{display:inline-flex;align-items:center;gap:var(--e-2);min-height:36px;padding:0 var(--e-3);font:500 var(--t-2)/1.2 var(--f);color:var(--ink);background:var(--bg);border:1px solid var(--borde);
+  border-radius:var(--r-control);cursor:pointer;transition:background var(--dur-1) var(--ease-out)}
+.tt-estados i{width:22px;height:4px;border-radius:2px}
+.tt-estados .tt-raya{mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px)}
+.tt-estados small{font-weight:400;font-variant-numeric:tabular-nums}
+.tt-estados button[aria-pressed="false"]{color:var(--muted);text-decoration:line-through}
+.tt-estados button[aria-pressed="false"] i{background:none!important;box-shadow:inset 0 0 0 1px var(--muted)}
+@media (hover:hover) and (pointer:fine){.tt-fila:hover:not([aria-pressed="true"]),.tt-estados button:hover{background:var(--superficie-2)}}
+@media (max-width:1000px){.tema>.tt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tt-kpis .rt-kpi:nth-child(odd){border-left:0}.tt-kpis .rt-kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:767px){
+  .tt-kpis .rt-kpi,.tt-kpis .rt-kpi:nth-child(n+3){grid-column:auto;padding:var(--e-3)}
+  .tt-cifra{font-size:var(--t-4);gap:var(--e-1)}
+  .tt-anillo,.tt-cifra .tt-cartel{width:32px;height:32px}
+  .tt-cifra .bandera{width:28px;height:19px}
+  .tt-estados button{padding:0 var(--e-2);gap:var(--e-1)}
+  .tt-estados i{width:14px}
+  .tt-estados small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tt-fila,.tt-estados button{transition:none}}

@@ -1,0 +1,74 @@
+{
+ "tabla": "vial_red.csv",
+ "titulo": "¿Cuántos kilómetros de rutas hay y cuántos están pavimentados?",
+ "descripcion": "Kilómetros de la red vial nacional y de las redes provinciales según su superficie, 2023",
+ "seccion": "Movilidad",
+ "ficha": "https://datina.com.ar/movilidad#f-red-vial",
+ "fuente": "Consejo Vial Federal. Es el último dato que publicó la fuente.",
+ "organismos": [
+  "CVF (Consejo Vial Federal)"
+ ],
+ "actualizacion": "",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 2023,
+ "anio_hasta": 2023,
+ "filas": 3,
+ "columnas": [
+  {
+   "nombre": "red",
+   "tipo": "Texto",
+   "valores": "las dos, nacional, provincial"
+  },
+  {
+   "nombre": "pavimento",
+   "tipo": "Número",
+   "valores": "36.558 a 85.015"
+  },
+  {
+   "nombre": "ripio",
+   "tipo": "Número",
+   "valores": "2.731 a 43.100"
+  },
+  {
+   "nombre": "tierra",
+   "tipo": "Número",
+   "valores": "909 a 110.874"
+  },
+  {
+   "nombre": "total",
+   "tipo": "Número",
+   "valores": "40.198 a 238.989"
+  },
+  {
+   "nombre": "pct_pavimento",
+   "tipo": "Número",
+   "valores": "24,38 a 90,94"
+  },
+  {
+   "nombre": "pct_ripio",
+   "tipo": "Número",
+   "valores": "6,79 a 20,31"
+  },
+  {
+   "nombre": "pct_tierra",
+   "tipo": "Número",
+   "valores": "2,26 a 55,32"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/transporte/red_vial.csv",
+   "nombre": "Kilómetros de la red nacional y de las redes provinciales por provincia y superficie, transcriptos de los cuadros del Consejo Vial Federal",
+   "organismo": "CVF",
+   "armado": "2026-12-23",
+   "url": "https://www.cvf.gov.ar/wp/red-vial-nacional/"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántos kilómetros de rutas hay y cuántos están pavimentados? Con datos de Consejo Vial Federal. Es el último dato que publicó la fuente. https://datina.com.ar/movilidad#f-red-vial. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

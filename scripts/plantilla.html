@@ -2322,10 +2322,12 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="movilidad">
     <h2>Movilidad</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuánto se usa el transporte público?">¿Cuánto se usa el transporte público, cuántos autos y motos se patentan y cuánto cuesta la nafta?</p>
-      <p>Las fichas de esta página muestran cuántas tarjetas SUBE se usan por día en colectivos, trenes y subtes, cuántos autos y motos nuevos se inscriben cada año y en cada provincia, y cuánto cuestan la nafta y el gasoil en el surtidor.</p>
+      <p class="pregunta" data-corta="¿Cuánto se usa el transporte público?">¿Cuánto se usa el transporte público y cuántas rutas y vías de tren hay?</p>
+      <p>Las fichas de esta página muestran cuántas tarjetas SUBE se usan por día en colectivos, trenes y subtes, cuántos autos y motos nuevos se inscriben cada año y en cada provincia, y cuánto cuestan la nafta y el gasoil en el surtidor. También cuántos kilómetros de rutas y de vías de tren hay, por dónde pasan, cómo cambiaron y cuántos pasajeros y cuánta carga llevan los trenes.</p>
     </div>
     <!--EXPLICADOR:movilidad-->
+
+    <h2 class="bloque-grupo" id="g-transporte-publico">Transporte público y vehículos</h2>
 
     <!-- f-sube y f-sube-modos, unidas (plan de mejora, R7, decisión del autor del 28 de octubre de 2026): la dirección vieja lleva a la pestaña de los trenes y los subtes -->
     <article class="ficha con-vistas" id="f-sube">
@@ -2386,6 +2388,114 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="lead" data-t="combustibles"></p>
       <p class="nota" data-t="combustibles-nota"></p>
       <div class="pie"><span>Fuente: Secretaría de Energía, precios y volúmenes de las estaciones de servicio (Resolución 1104/2004)</span><a href="datos/combustibles_provincias.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <!-- Rutas y trenes (23 de diciembre de 2026, pedido del autor): docs/roadmap/TRANSPORTE.md -->
+    <h2 class="bloque-grupo" id="g-rutas">Rutas</h2>
+
+    <!-- las cifras de arriba de cada capítulo y el mapa con su lista (23 de diciembre de 2026, maqueta elegida por el autor): scripts/partes/movilidad.js -->
+    <div class="rt-kpis tt-kpis" id="kpis-rutas"></div>
+
+    <article class="ficha ancha" id="f-rutas-nacionales">
+      <h2>¿Por dónde pasa cada ruta nacional?</h2>
+      <p class="ficha-sub">Trazado y largo de las {{vial.rutas.n}} rutas nacionales numeradas, en kilómetros, según el mapa de Vialidad Nacional de {{vial.rutas.anio_mapa}}</p>
+      <label class="selector-ficha"><span>Ruta nacional</span><select id="ruta-nacional-sel"></select></label>
+      <div class="grafico" data-g="rutas-nacionales" data-forma="mapa" style="--alto:763px;--alto-c:990px;--alto-m:1314px"></div>
+      <p class="lead" data-t="rutas-nacionales"></p>
+      <p class="nota" data-t="rutas-nacionales-nota"></p>
+      <div class="pie"><span>Fuentes: Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional</span><a href="datos/vial_rutas.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-red-vial">
+      <h2>¿Cuántos kilómetros de rutas hay y cuántos están pavimentados?</h2>
+      <p class="ficha-sub">Kilómetros de la red vial nacional y de las redes provinciales según su superficie, {{vial.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="red-vial">
+        <button type="button" data-m="km" aria-pressed="true">Kilómetros</button>
+        <button type="button" data-m="pct" aria-pressed="false">Porcentaje</button>
+      </div>
+      <div class="pol-ley" id="red-vial-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="red-vial" data-forma="barras" style="--filas:3"></div>
+      <p class="lead" data-t="red-vial"></p>
+      <p class="nota" data-t="red-vial-nota"></p>
+      <div class="pie"><span>Fuente: Consejo Vial Federal</span><a href="datos/vial_red.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-red-vial-historia">
+      <h2>¿Cuándo se pavimentaron las rutas nacionales?</h2>
+      <p class="ficha-sub">Kilómetros de la red vial nacional según su superficie, {{vial.historia.ini}} a {{vial.historia.previo}} y {{vial.anio}}</p>
+      <div class="pol-ley" id="red-vial-historia-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="red-vial-historia" data-forma="columnas"></div>
+      <p class="lead" data-t="red-vial-historia"></p>
+      <p class="nota" data-t="red-vial-historia-nota"></p>
+      <div class="pie"><span>Fuentes: CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, hasta {{vial.historia.previo}}, y Consejo Vial Federal, {{vial.anio}}</span><a href="datos/vial_historia.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-red-vial-provincias">
+      <h2>¿Qué provincias tienen más rutas pavimentadas?</h2>
+      <p class="ficha-sub">Kilómetros pavimentados de rutas nacionales y provinciales en las 23 provincias, en total, cada 1.000 km² de superficie y como parte de su red, {{vial.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="red-vial-provincias" style="--n:3">
+        <button type="button" data-m="km" aria-pressed="true">Kilómetros</button>
+        <button type="button" data-m="densidad" aria-pressed="false">Cada 1.000 km²</button>
+        <button type="button" data-m="pct" aria-pressed="false">% pavimentado</button>
+      </div>
+      <div class="grafico" data-g="red-vial-provincias" data-forma="barras" style="--filas:23"></div>
+      <p class="lead" data-t="red-vial-provincias"></p>
+      <p class="nota" data-t="red-vial-provincias-nota"></p>
+      <div class="pie"><span>Fuentes: Consejo Vial Federal y, para la superficie, Centro de Información Ambiental</span><a href="datos/vial_provincias.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <h2 class="bloque-grupo" id="g-trenes">Trenes</h2>
+
+    <div class="rt-kpis tt-kpis" id="kpis-trenes"></div>
+
+    <article class="ficha ancha" id="f-vias-mapa">
+      <h2>¿Dónde quedan vías de tren activas y dónde se abandonaron?</h2>
+      <p class="ficha-sub">Kilómetros de vías de tren activas, abandonadas y desmanteladas, según el mapa del Instituto Geográfico Nacional</p>
+      <label class="selector-ficha"><span>Provincia</span><select id="vias-prov-sel"></select></label>
+      <div class="grafico" data-g="vias-mapa" data-forma="mapa" style="--alto:828px;--alto-c:1117px;--alto-m:1372px"></div>
+      <p class="lead" data-t="vias-mapa"></p>
+      <p class="nota" data-t="vias-mapa-nota"></p>
+      <div class="pie"><span>Fuente: Instituto Geográfico Nacional, líneas de transporte ferroviario</span><a href="datos/trenes_vias_provincias.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-vias-historia">
+      <h2>¿Cuántos kilómetros de vías de tren hubo en cada época?</h2>
+      <p class="ficha-sub">Kilómetros de vías de tren, {{trenes.vias.ini}} a {{trenes.vias.fin}}, y de rutas nacionales pavimentadas, {{vial.historia.ini}} a {{vial.historia.previo}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="vias-historia">
+        <button type="button" data-m="vias" aria-pressed="true">Vías</button>
+        <button type="button" data-m="rutas" aria-pressed="false">Vías y rutas</button>
+      </div>
+      <div class="grafico" data-g="vias-historia" data-forma="lineas"></div>
+      <p class="lead" data-t="vias-historia"></p>
+      <p class="nota" data-t="vias-historia-nota"></p>
+      <div class="pie"><span>Fuentes: Benedetti, con datos de Roccatagliata y de la Secretaría de Transporte, para las vías, y CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, para las rutas</span><a href="datos/trenes_vias.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-trenes-pasajeros">
+      <h2>¿Cuántos pasajeros viajan en tren?</h2>
+      <p class="ficha-sub">Pasajeros que pagaron boleto por año en los trenes del Área Metropolitana de Buenos Aires, {{trenes.amba.desde}} a {{trenes.amba.hasta}}, y en los de larga distancia y regionales, {{trenes.larga.desde}} a {{trenes.larga.hasta}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="trenes-pasajeros">
+        <button type="button" data-m="amba" aria-pressed="true">Área metropolitana</button>
+        <button type="button" data-m="larga" aria-pressed="false">Larga distancia y regionales</button>
+      </div>
+      <div class="grafico" data-g="trenes-pasajeros" data-forma="lineas"></div>
+      <p class="lead" data-t="trenes-pasajeros"></p>
+      <p class="nota" data-t="trenes-pasajeros-nota"></p>
+      <div class="pie"><span>Fuente: Comisión Nacional de Regulación del Transporte (CNRT)</span><a href="datos/trenes_pasajeros.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-trenes-cargas">
+      <h2>¿Cuánta carga llevan los trenes y cuántas de sus vías se usan?</h2>
+      <p class="ficha-sub">Toneladas transportadas por año en los trenes de carga, {{trenes.cargas.desde}} a {{trenes.cargas.hasta}}, y kilómetros de vías en uso y sin operación de cada empresa, {{trenes.red_cargas.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="trenes-cargas">
+        <button type="button" data-m="anio" aria-pressed="true">Toneladas por año</button>
+        <button type="button" data-m="red" aria-pressed="false">Vías de cada empresa</button>
+      </div>
+      <div class="pol-ley" id="trenes-cargas-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="trenes-cargas" data-forma="lineas"></div>
+      <p class="lead" data-t="trenes-cargas"></p>
+      <p class="nota" data-t="trenes-cargas-nota"></p>
+      <div class="pie"><span>Fuente: Comisión Nacional de Regulación del Transporte (CNRT)</span><a href="datos/trenes_cargas.csv" download>Toneladas por año (CSV)</a><a href="datos/trenes_operadores.csv" download>Vías de cada empresa (CSV)</a></div>
     </article>
 
   </section>
