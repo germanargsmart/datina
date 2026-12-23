@@ -1,650 +1,402 @@
-// "¿Qué puntaje saca la Argentina en las pruebas PISA?" en collage de papel, con el formato de SalariosCollage (pedido
-// del autor del 21 y 22 de diciembre de 2026): la portada que provoca, la pregunta con la Argentina y la OCDE, la serie
-// de PISA en matemática desde 2006 y el mapa de Aprender por provincia. PISA y Aprender no se comparan: son pruebas
-// distintas, con otra edad y otra escala, y el video lo dice con la voz. Pedido del autor del 22/12/2026: explicar qué
-// es cada prueba y ser objetivo y sensible. La voz dice qué es PISA, qué es Aprender y sus cuatro niveles, que la OCDE
-// reúne sobre todo a países de ingresos altos, y cierra con que los datos muestran diferencias, no sus causas. Neuquén
-// lleva su aviso: su dato de Aprender es solo informativo. Cierre con CierreSol y el Himno.
-// La voz manda: el texto lo escribe scripts/guion-voz-pisa.mjs con los datos del sitio, y cada escena entra con su
-// palabra. Ninguna cifra escrita a mano: salen de src/datos/pisa-voz.json (pantalla). El violeta es solo la OCDE.
-// Vertical 1080x1920, 30 cuadros por segundo, todo a 12 poses por segundo.
+// "¿Qué puntaje saca la Argentina en las pruebas PISA?" en el formato de afiches del reel de Neuquén (pedido del autor del
+// 23 de diciembre de 2026: "el de PISA es larguísimo"). Qué es cada prueba, la Argentina frente a la OCDE, las provincias
+// en Aprender y el cierre que no explica causas. La metáfora, una sola: los chicos de papel, en naranja los que llegan al
+// nivel satisfactorio o avanzado, y las pilas de hojas de examen para el puntaje.
+// La voz manda: el texto lo escribe scripts/guion-voz-pisa.mjs con los datos del sitio y cada pieza cae en su palabra.
+// Ninguna cifra escrita a mano: salen de src/datos/pisa-voz.json. Vertical 1080x1920, 30 cuadros, 12 poses por segundo.
 import React from "react";
-import { AbsoluteFill, interpolateColors, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import vozFrases from "../../datos/pisa-frases.json"; // la voz elegida: node scripts/usar-voz.mjs pisa grave-femenina
 import guion from "../../datos/pisa-voz.json";
-import { enPoses } from "../../estilo/reloj";
-import { CierreSol, DATINA, DURACION_CIERRE_SOL, FirmaDatina } from "../../estilo/datina";
-import { n0, pct } from "../../estilo/textos";
-import { cajaFuente } from "../../estilo/zonas";
-import { Afiche, avance, clicsRodillo, CREMA, Cursiva, Entra, Fondo, FiltrosAfiche, mono, Rodillo, saira, vaivenSuave } from "../salarios-collage/afiche";
+import { n0 } from "../../estilo/textos";
+import { cuadro, efectos, Filtros, Grano, MAPA, piezaMapa, Sonido } from "../collage/piezas";
+import { FiltrosAfiche } from "../salarios-collage/afiche";
 import {
-  back,
-  type Cam,
-  CIFRA,
-  cl,
-  corte,
-  Cortina,
-  crearVoz,
-  cuadro,
-  efectos,
-  Filtros,
-  Final,
-  Grano,
-  HIMNO,
-  io,
-  lerp,
-  MAPA,
-  MapaPapel,
+  Afiche,
+  ARENA,
+  armarVoz,
+  AZUL,
+  Cae,
+  CELESTE,
+  CierreSitio,
+  controlarLectura,
+  cortes,
+  CREMA,
+  Cursiva,
+  Escenas,
+  Firma,
+  Fuente,
+  Gente,
+  LADRILLO,
+  Late,
+  Leemos,
+  NARANJA,
+  Nota,
   OCDE,
-  P,
-  piezaMapa,
-  partir,
-  type Pieza,
-  ROTULO,
-  Sonido,
-  TARJETA,
+  posado,
+  SOL,
   TINTA,
-  Tira,
-  TITULO,
-} from "../collage/piezas";
+} from "../reels/afiche-reel";
 
 const G = guion.pantalla;
-const VOZ = crearVoz(vozFrases, guion.frases);
-const { v, pal } = VOZ;
-const texto = (id: string) => {
-  const f = guion.frases.find((x) => x.id === id);
-  if (!f) throw new Error(`El guion no tiene la frase ${id}`);
-  return f.texto;
-};
+const P = G.puntaje;
 const AP = G.aprender;
 const TOP = AP[0];
 const BAJO = AP[AP.length - 1];
 const SERIE = G.serie;
-const PRI = SERIE[0];
-const ULT = SERIE[SERIE.length - 1];
-if (ULT.anio !== G.puntaje.anio) throw new Error(`La serie termina en ${ULT.anio} y el puntaje es de ${G.puntaje.anio}`);
-const puntos = (x: number) => n0(Math.round(x));
-
-// ---------- los tiempos, en segundos: cada escena entra con su frase
-const T = (() => {
-  const portada = 0.35;
-  let fin = v("portada", portada);
-  const fuerte = portada + pal("portada", "más") - 0.1;
-  const materia = portada + pal("portada", "en") - 0.1;
-  const w0 = Math.max(fin + 0.6, materia + 1.6);
-  const pregunta = w0 + 0.5;
-  fin = v("pregunta", pregunta);
-  const pisa = pregunta + pal("pregunta", "PISA") - 0.15;
-  const despeja = fin + 0.3;
-  // qué es PISA
-  const enQue = despeja + 0.45;
-  fin = v("que-es", enQue);
-  const queEs = [enQue + pal("que-es", "internacional") - 0.15, enQue + pal("que-es", "muestra") - 0.15, enQue + pal("que-es", "van") - 0.15];
-  const enPuntaje = fin + 0.35;
-  fin = v("puntaje", enPuntaje);
-  const ingresos = enPuntaje + pal("puntaje", "reúne") - 0.1;
-  const arg = enPuntaje + pal("puntaje", "Argentina") - 0.1;
-  const cifraArg = enPuntaje + pal("puntaje", "367") - 0.25;
-  const ocde = enPuntaje + pal("puntaje", "OCDE") - 0.1;
-  const cifraOcde = enPuntaje + pal("puntaje", "463") - 0.25;
-  const w1 = Math.max(fin + 0.6, cifraOcde + 2.2);
-  // el gráfico: la Argentina se dibuja con "Son 11 puntos menos"
-  const carta = w1 + 0.4;
-  const enBaja = Math.max(fin + 0.35, w1 + 1.0);
-  fin = v("baja", enBaja);
-  const traza = enBaja;
-  const baja = enBaja + pal("baja", "Son") - 0.1;
-  const masBajo = enBaja + pal("baja", "más") - 0.1;
-  const enMaterias = fin + 0.3;
-  fin = v("materias", enMaterias);
-  const materias = enMaterias + pal("materias", "lectura") - 0.1;
-  const gancho = fin + 0.5;
-  fin = v("gancho-ocde", gancho);
-  const enOcde = fin + 0.35;
-  fin = v("ocde", enOcde);
-  const lineaOcde = enOcde + pal("ocde", "OCDE") - 0.2;
-  const bajaOcde = enOcde + pal("ocde", "9") - 0.2;
-  const enGiro = fin + 0.3;
-  fin = v("giro", enGiro);
-  const giro = enGiro + pal("giro", "27") - 0.2;
-  const enBrecha = fin + 0.3;
-  fin = v("brecha", enBrecha);
-  const brechaIni = enBrecha + pal("brecha", "109") - 0.15;
-  const brechaUlt = enBrecha + pal("brecha", "96") - 0.15;
-  const achico = enBrecha + pal("brecha", "Se") - 0.1;
-  const w2 = Math.max(fin + 0.5, achico + 2.6);
-  fin = v("gancho-provincias", w2 + 0.3);
-  const enAprender = fin + 0.3;
-  fin = v("aprender", enAprender);
-  const pisaPais = enAprender;
-  const aprender = enAprender + pal("aprender", "Aprender") - 0.1;
-  const tomo = enAprender + pal("aprender", "tomó") - 0.1;
-  const enNiveles = fin + 0.3;
-  fin = v("niveles", enNiveles);
-  const niveles = [pal("niveles", "debajo"), pal("niveles", "básico", 2), pal("niveles", "satisfactorio"), pal("niveles", "avanzado")].map((x) => enNiveles + x - 0.1);
-  const enPais = fin + 0.3;
-  fin = v("pais", enPais);
-  const pinta = enPais + pal("pais", "55%") - 0.2;
-  const enExtremos = Math.max(fin + 0.3, pinta + 3.2);
-  fin = v("extremos", enExtremos);
-  const top = enExtremos + pal("extremos", TOP.nombre) - 0.1;
-  const bajo = enExtremos + pal("extremos", BAJO.nombre) - 0.1;
-  const enDebajo = fin + 0.35;
-  fin = v("debajo", enDebajo);
-  const debajo = enDebajo;
-  const debPais = enDebajo + pal("debajo", "uno") - 0.1;
-  const debBajo = enDebajo + pal("debajo", "uno", 2) - 0.1;
-  const enLimite = Math.max(fin + 0.35, debBajo + 1.8);
-  fin = v("limite", enLimite);
-  const limite = enLimite;
-  const publico = Math.max(enLimite + 3.2, fin + 0.45);
-  fin = v("publico", publico);
-  const sitio = fin + 0.1;
-  const enSitio = sitio + pal("sitio", "datina.com.ar") - 0.1;
-  fin = v("sitio", sitio);
-  const himno = fin + 0.5;
-  const cierre = himno + 1.4;
-  return {
-    portada, fuerte, materia, w0, abre: w0 + 0.08, pregunta, pisa, despeja, queEs, ingresos, arg, cifraArg, ocde, cifraOcde,
-    w1, carta, traza, baja, masBajo, materias, gancho, lineaOcde, bajaOcde, giro, brechaIni, brechaUlt, achico,
-    w2, pisaPais, aprender, tomo, niveles, pinta, top, bajo, debajo, debPais, debBajo, limite, publico, sitio, enSitio, himno, cierre,
-  };
-})();
-const MUSICA = { archivo: "sonidos/musica-tango-de-manzana.wav", desde: 3.3 };
-export const DURACION_PISA_COLLAGE = Math.max(cuadro(T.cierre) + DURACION_CIERRE_SOL, cuadro(T.himno + HIMNO.segundos) + 6);
-export const marcasPisaCollage = { escenas: [0, cuadro(T.w0), cuadro(T.w1), cuadro(T.w2)], cierre: cuadro(T.cierre) };
-
-// la fuente, encima de la línea de abajo de la zona segura
-const Fuente: React.FC<{ texto: string; color: string; op?: number; fondo?: string }> = ({ texto, color, op = 1, fondo }) => {
-  const { width: W, height: H } = useVideoConfig();
-  const c = cajaFuente(W, H, { zonaSegura: true });
-  return (
-    <div style={{ position: "absolute", left: c.left, right: c.right, bottom: c.bottom + 8, fontFamily: mono, fontWeight: 500, fontSize: 21, lineHeight: 1.3, color, opacity: op, ...(fondo ? { backgroundColor: fondo, padding: "6px 10px" } : {}) }}>
-      {`Fuente: ${texto}`}
-    </div>
-  );
-};
-
-// ---------- escena 0: la portada. "La nota más baja / 367 / PUNTOS / en matemática"
-const PORT = G.portada;
-const [PORT_CIFRA, ...PORT_RESTO] = PORT.b.split(" ");
-const Portada: React.FC<{ t: number }> = ({ t }) => (
-  <AbsoluteFill>
-    {partir(PORT.a, 12).map((l, i) => (
-      <Entra key={l} t={t} en={T.portada - 0.1 + i * 0.1} dy={36}>
-        <Cursiva x={64} y={470 + i * 130} tam={124} color={CREMA}>
-          {l}
-        </Cursiva>
-      </Entra>
-    ))}
-    <Entra t={t} en={T.fuerte} dur={0.4} desdeEscala={1.25} origen="490px 930px">
-      <Afiche x={52} y={1020} tam={440} color={DATINA.sol}>
-        {PORT_CIFRA}
-      </Afiche>
-    </Entra>
-    <Entra t={t} en={T.fuerte + 0.15} dur={0.35} desdeEscala={1.2} origen="300px 1170px">
-      <Afiche x={58} y={1190} tam={170} color={DATINA.sol}>
-        {PORT_RESTO.join(" ")}
-      </Afiche>
-    </Entra>
-    <Entra t={t} en={T.materia} dy={30}>
-      <Cursiva x={64} y={1320} tam={120} color={CREMA}>
-        {PORT.c}
-      </Cursiva>
-    </Entra>
-    <Entra t={t} en={T.materia + 0.2} dy={14}>
-      <div style={{ position: "absolute", left: 66, top: 1370, width: 840, fontFamily: mono, fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: CREMA }}>
-        {`Puntaje de la Argentina en PISA ${G.puntaje.anio}, chicos de 15 años. El más bajo desde ${PRI.anio}`}
-      </div>
-    </Entra>
-  </AbsoluteFill>
-);
-
-// ---------- escena 1: la pregunta, la Argentina y la OCDE
-const PARTES = texto("pregunta").match(/^(.*?)(PISA)(.*)$/);
-if (!PARTES) throw new Error(`La pregunta no dice "PISA": ${texto("pregunta")}`);
-const PREG_A = partir(PARTES[1].trim(), 20);
-const QUE_ES = ["Prueba internacional de la OCDE", "Una muestra de chicos de 15 años", "que van a la escuela"];
-const Apertura: React.FC<{ t: number }> = ({ t }) => {
-  const sube = vaivenSuave(avance(t, T.despeja, 0.7));
-  return (
-    <AbsoluteFill>
-      <div style={{ position: "absolute", inset: 0, transformOrigin: "64px 420px", transform: `translateY(${(-200 * sube).toFixed(1)}px) scale(${lerp(1, 0.5, sube).toFixed(4)})` }}>
-        {PREG_A.map((l, i) => (
-          <Entra key={l} t={t} en={T.abre + i * 0.1} dy={36}>
-            <Cursiva x={64} y={520 + i * 112} tam={104} color={CREMA}>
-              {l}
-            </Cursiva>
-          </Entra>
-        ))}
-        <Entra t={t} en={T.pisa} dur={0.4} desdeEscala={1.16} origen="490px 720px">
-          <Afiche x={58} y={520 + PREG_A.length * 112 + 250} tam={330} ancho={866} color={DATINA.sol}>
-            {`${PARTES[2]}${PARTES[3]}`}
-          </Afiche>
-        </Entra>
-      </div>
-      {QUE_ES.map((l, i) => (
-        <Tira key={l} t={t} desde={T.queEs[i]} x={50} y={700 + i * 100} ancla="izquierda" giro={[-1.2, 0.9, -0.6][i]} k={10 + i} sale={T.arg - 0.4 + i * 0.04} semilla={`que${i}`} fondo={i === 0 ? DATINA.sol : i === 1 ? CREMA : "#ffffff"} style={{ ...TITULO, fontSize: 50 }}>
-          {l}
-        </Tira>
-      ))}
-      <Tira t={t} desde={T.arg} x={50} y={690} ancla="izquierda" giro={-1.6} k={2} semilla="arg" fondo={DATINA.sol} style={ROTULO}>
-        Argentina
-      </Tira>
-      <Entra t={t} en={T.cifraArg} dy={60} dur={0.4} desdeEscala={0.96}>
-        <div style={{ position: "absolute", left: 56, top: 750 }}>
-          <Rodillo t={t} en={T.cifraArg + 0.08} valor={G.puntaje.argentina} formato={puntos} tam={200} color={CREMA} />
-        </div>
-      </Entra>
-      <Tira t={t} desde={T.ocde} x={50} y={1060} ancla="izquierda" giro={1.2} k={3} semilla="ocde" fondo={OCDE} style={{ ...ROTULO, color: "#ffffff" }}>
-        Promedio de la OCDE
-      </Tira>
-      <Entra t={t} en={T.cifraOcde} dy={60} dur={0.4} desdeEscala={0.96}>
-        <div style={{ position: "absolute", left: 56, top: 1120 }}>
-          <Rodillo t={t} en={T.cifraOcde + 0.08} valor={G.puntaje.ocde} formato={puntos} tam={150} color={CREMA} />
-        </div>
-      </Entra>
-      <Entra t={t} en={T.ingresos} dy={14}>
-        <div style={{ position: "absolute", left: 66, top: 1300, width: 840, fontFamily: mono, fontWeight: 700, fontSize: 30, lineHeight: 1.35, color: CREMA }}>
-          La OCDE reúne sobre todo a países de ingresos altos
-        </div>
-      </Entra>
-      <Entra t={t} en={T.cifraOcde + 0.4} dy={14}>
-        <div style={{ position: "absolute", left: 66, top: 1390, width: 840, fontFamily: mono, fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: CREMA }}>
-          {`Puntaje promedio en matemática, chicos de 15 años escolarizados, ${G.puntaje.anio}`}
-        </div>
-      </Entra>
-      <Fuente texto={G.fuentePisa} color={CREMA} op={avance(t, T.cifraArg, 0.4)} />
-    </AbsoluteFill>
-  );
-};
-
-// ---------- escena 2: PISA en matemática desde 2006, la Argentina y la OCDE
-const GRAF = { x: 200, y: 720, ancho: 640, alto: 420, min: 340, max: 500 };
-if (Math.min(...SERIE.map((s) => s.argentina)) < GRAF.min || Math.max(...SERIE.map((s) => s.ocde)) > GRAF.max) throw new Error("La serie de PISA se sale del eje: cambiar GRAF.min o GRAF.max");
-const gx = (anio: number) => GRAF.x + ((anio - PRI.anio) / (ULT.anio - PRI.anio)) * GRAF.ancho;
-const gy = (x: number) => GRAF.y + GRAF.alto - ((x - GRAF.min) / (GRAF.max - GRAF.min)) * GRAF.alto;
-const ruta = (k: "argentina" | "ocde") => SERIE.map((s, i) => `${i ? "L" : "M"}${gx(s.anio).toFixed(1)},${gy(s[k]).toFixed(1)}`).join("");
-const RUTA_ARG = ruta("argentina");
-const RUTA_OCDE = ruta("ocde");
-const TIRA_CHICA: React.CSSProperties = { ...TARJETA, fontSize: 40, fontWeight: 800, width: undefined, whiteSpace: "nowrap", padding: "12px 32px 16px" };
-const SLOT = [1360, 1450, 1540];
-// la llave de la distancia entre las dos líneas en un año, con su cifra
-const Distancia: React.FC<{ t: number; desde: number; anio: number; valor: number; lado: "izq" | "der" }> = ({ t, desde, anio, valor, lado }) => {
-  const a = back(P(t, desde, 0.4), 1.6);
-  if (a <= 0) return null;
-  const s = SERIE.find((x) => x.anio === anio);
-  if (!s) throw new Error(`La serie no tiene ${anio}`);
-  const x = gx(anio) + (lado === "izq" ? 22 : -22);
-  const y0 = gy(s.ocde) + 12, y1 = gy(s.argentina) - 12;
-  const ym = lerp(y0, y1, 0.5);
-  return (
-    <g opacity={cl(a)}>
-      <path d={`M${x - (lado === "izq" ? 10 : -10)},${y0} H${x} V${lerp(y0, y1, cl(a))} H${x - (lado === "izq" ? 10 : -10)}`} fill="none" stroke={TINTA} strokeWidth={3} />
-      <text x={x + (lado === "izq" ? 14 : -14)} y={ym + 12} textAnchor={lado === "izq" ? "start" : "end"} fontFamily={saira} fontWeight={900} fontSize={40} fill={TINTA}>
-        {n0(valor)}
-      </text>
-    </g>
-  );
-};
-const EscenaSerie: React.FC<{ t: number }> = ({ t }) => {
-  const pc = P(t, T.carta, 0.55);
-  const bc = back(pc);
-  const trazaArg = io(P(t, T.traza, 1.4));
-  const trazaOcde = io(P(t, T.lineaOcde, 1.2));
-  const ultimo = back(P(t, T.masBajo, 0.4), 2);
-  return (
-    <AbsoluteFill>
-      <Entra t={t} en={T.w1 + 0.25} dy={30}>
-        <Cursiva x={64} y={330} tam={92} color={TINTA}>
-          Matemática en PISA
-        </Cursiva>
-      </Entra>
-      <Entra t={t} en={T.w1 + 0.5} dur={0.4} desdeEscala={1.12} origen="480px 440px">
-        <Afiche x={60} y={490} tam={160} ancho={860} color={TINTA}>
-          {`${PRI.anio} A ${ULT.anio}`}
-        </Afiche>
-      </Entra>
-      {pc > 0 ? (
-        <div style={{ position: "absolute", left: GRAF.x - 160, top: GRAF.y - 140, transform: `translateY(${(800 * (1 - bc)).toFixed(1)}px) rotate(${(-0.6 + 8 * (1 - bc)).toFixed(2)}deg)`, filter: "drop-shadow(0 14px 12px rgba(24,33,43,.2))" }}>
-          <div style={{ width: GRAF.ancho + 280, height: GRAF.alto + 300, clipPath: corte("carta-pisa", 30, 8), backgroundColor: CREMA, position: "relative" }}>
-            <Grano />
-          </div>
-        </div>
-      ) : null}
-      {pc >= 1 ? (
-        <svg width={1080} height={1920} style={{ position: "absolute", overflow: "visible" }}>
-          <text x={GRAF.x - 120} y={GRAF.y - 90} fontFamily={mono} fontWeight={500} fontSize={22} fill="#56606c">
-            Puntaje promedio, chicos de 15 años
-          </text>
-          {[350, 400, 450, 500].map((m) => (
-            <g key={m}>
-              <line x1={GRAF.x} x2={GRAF.x + GRAF.ancho} y1={gy(m)} y2={gy(m)} stroke="#ddd3bb" strokeWidth={2} />
-              <text x={GRAF.x - 12} y={gy(m) + 8} textAnchor="end" fontFamily={mono} fontSize={22} fill="#56606c">
-                {n0(m)}
-              </text>
-            </g>
-          ))}
-          {SERIE.map((s) => (
-            <text key={s.anio} x={gx(s.anio)} y={GRAF.y + GRAF.alto + 40} textAnchor="middle" fontFamily={mono} fontSize={22} fill="#56606c">
-              {s.anio}
-            </text>
-          ))}
-          {/* la OCDE, en violeta, entra cuando la voz la nombra */}
-          {trazaOcde > 0 ? (
-            <>
-              <path d={RUTA_OCDE} fill="none" stroke={OCDE} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - trazaOcde} />
-              <text x={gx(PRI.anio)} y={gy(PRI.ocde) - 22} fontFamily={mono} fontWeight={700} fontSize={24} fill={OCDE} opacity={cl(trazaOcde * 3)}>
-                OCDE
-              </text>
-            </>
-          ) : null}
-          <path d={RUTA_ARG} fill="none" stroke={DATINA.celesteFuerte} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - trazaArg} />
-          <text x={gx(PRI.anio)} y={gy(PRI.argentina) + 44} fontFamily={mono} fontWeight={700} fontSize={24} fill={DATINA.celesteFuerte} opacity={cl(trazaArg * 3)}>
-            Argentina
-          </text>
-          {SERIE.map((s) => (
-            <circle key={s.anio} cx={gx(s.anio)} cy={gy(s.argentina)} r={7} fill={DATINA.celesteFuerte} opacity={cl((trazaArg - (s.anio - PRI.anio) / (ULT.anio - PRI.anio)) * 8)} />
-          ))}
-          {ultimo > 0 ? (
-            <g>
-              <circle cx={gx(ULT.anio)} cy={gy(ULT.argentina)} r={14 * ultimo} fill={DATINA.sol} stroke={TINTA} strokeWidth={3} />
-              <text x={gx(ULT.anio) - 6} y={gy(ULT.argentina) + 50} textAnchor="end" fontFamily={mono} fontWeight={700} fontSize={24} fill={TINTA} opacity={cl(ultimo)}>
-                {`${puntos(ULT.argentina)} en ${ULT.anio}`}
-              </text>
-            </g>
-          ) : null}
-          <text fontFamily={mono} fontSize={19} fill="#56606c">
-            {partir(`Fuente: ${G.fuentePisa}`, 70).map((r, i) => (
-              <tspan key={r} x={GRAF.x - 130} y={GRAF.y + GRAF.alto + 85 + i * 25}>
-                {r}
-              </tspan>
-            ))}
-          </text>
-          <Distancia t={t} desde={T.brechaIni} anio={PRI.anio} valor={G.brecha.ini} lado="izq" />
-          <Distancia t={t} desde={T.brechaUlt} anio={ULT.anio} valor={G.brecha.ult} lado="der" />
-        </svg>
-      ) : null}
-      {/* abajo del gráfico, lo que dice la voz */}
-      <Tira t={t} desde={T.baja} x={540} y={SLOT[0]} giro={-0.8} k={4} sale={T.gancho} semilla="baja" fondo={TINTA} style={{ ...TIRA_CHICA, color: CREMA }}>
-        {`${G.baja.puntos} puntos menos que en ${G.baja.anterior}`}
-      </Tira>
-      <Tira t={t} desde={T.masBajo} x={540} y={SLOT[1]} giro={1} k={5} sale={T.gancho + 0.04} semilla="masbajo" fondo={DATINA.sol} style={TIRA_CHICA}>
-        {`El más bajo desde ${G.baja.desde}`}
-      </Tira>
-      <Tira t={t} desde={T.materias} x={540} y={SLOT[2]} giro={-0.6} k={6} sale={T.gancho + 0.08} semilla="materias" style={{ ...TIRA_CHICA, fontSize: 36 }}>
-        {`En lectura, ${G.materias.lectura} menos. En ciencias, ${G.materias.ciencias} menos`}
-      </Tira>
-      <Tira t={t} desde={T.gancho} x={540} y={SLOT[1]} giro={-1.2} k={7} sale={T.bajaOcde} semilla="gancho" fondo={TINTA} style={{ ...TIRA_CHICA, color: CREMA, fontSize: 50 }}>
-        {texto("gancho-ocde")}
-      </Tira>
-      <Tira t={t} desde={T.bajaOcde} x={540} y={SLOT[0]} giro={0.8} k={8} semilla="bajaocde" fondo={OCDE} style={{ ...TIRA_CHICA, color: "#ffffff" }}>
-        {`OCDE: ${G.ocde.baja} puntos menos que en ${G.baja.anterior}`}
-      </Tira>
-      <Tira t={t} desde={T.giro} x={540} y={SLOT[1]} giro={-0.7} k={9} semilla="giro" style={{ ...TIRA_CHICA, fontSize: 36 }}>
-        {`Desde ${PRI.anio}: OCDE, ${G.ocde.bajaLarga} menos. Argentina, ${G.ocde.bajaArgLarga} menos`}
-      </Tira>
-      <Tira t={t} desde={T.achico} x={540} y={SLOT[2]} giro={1.1} k={10} semilla="achico" fondo={DATINA.sol} style={{ ...TIRA_CHICA, fontSize: 38 }}>
-        Se achicó, pero no porque la Argentina mejorara
-      </Tira>
-    </AbsoluteFill>
-  );
-};
-
-// ---------- escena 3: Aprender por provincia, en un mapa de papel
-const VALOR = Object.fromEntries(AP.map((p) => [p.codigo, p.valor]));
-const MIN = BAJO.valor, MAX = TOP.valor;
-const escala = (x: number) => interpolateColors((x - MIN) / (MAX - MIN), [0, 1], [DATINA.celesteSuave, DATINA.celesteFuerte]);
-const CAM_PAIS: Cam = { fx: MAPA.ancho / 2, fy: MAPA.alto / 2, s: 1.0, sx: 715, sy: 1080 };
-// dónde queda en el cuadro el centro de una jurisdicción, con la cámara del país
-const enCuadro = (cod: string) => {
-  const c = piezaMapa(cod).c;
-  return { x: CAM_PAIS.sx + (c[0] - CAM_PAIS.fx) * CAM_PAIS.s, y: CAM_PAIS.sy + (c[1] - CAM_PAIS.fy) * CAM_PAIS.s };
-};
-// un anillo alrededor de una jurisdicción chica, que se dibuja con la voz
-const Anillo: React.FC<{ t: number; desde: number; hasta: number; cod: string; color: string }> = ({ t, desde, hasta, cod, color }) => {
-  const a = back(P(t, desde, 0.4), 1.6) * (1 - avance(t, hasta, 0.25));
-  if (a <= 0) return null;
-  const { x, y } = enCuadro(cod);
-  return (
-    <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
-      <circle cx={x} cy={y} r={34 * a} fill="none" stroke={color} strokeWidth={7} />
-      <circle cx={x} cy={y} r={34 * a} fill="none" stroke={TINTA} strokeWidth={2} />
-    </svg>
-  );
-};
-const piezaAprender = (cod: string, t: number): Pieza => {
-  const pinta = P(t, T.pinta + (AP.findIndex((p) => p.codigo === cod) / AP.length) * 0.8, 0.3);
-  const x = VALOR[cod];
-  if (x === undefined) throw new Error(`Aprender no tiene la jurisdicción ${cod}`);
-  if (cod === TOP.codigo) {
-    const p = P(t, T.top, 0.3);
-    return { color: interpolateColors(p, [0, 1], [interpolateColors(pinta, [0, 1], ["#ffffff", escala(x)]), DATINA.sol]), op: lerp(0.55, 0.95, Math.max(pinta, p)), levanta: back(P(t, T.top, 0.45), 2) };
-  }
-  if (cod === BAJO.codigo) {
-    const p = P(t, T.bajo, 0.3);
-    return { color: interpolateColors(pinta, [0, 1], ["#ffffff", escala(x)]), op: lerp(0.55, 0.95, pinta), levanta: back(P(t, T.bajo, 0.45), 2), tinta: p };
-  }
-  return { color: interpolateColors(pinta, [0, 1], ["#ffffff", escala(x)]), op: lerp(0.55, 0.95, pinta) };
-};
-// "uno de cada cinco": cuántos chicos dibujar
-const NUMEROS: Record<string, number> = { dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10 };
-const cuantos = (u: string) => {
-  const n = NUMEROS[u.split(" ").at(-1) ?? ""];
-  if (!n) throw new Error(`No sé cuántos chicos dibujar para "${u}"`);
-  return n;
-};
-const N_PAIS = cuantos(G.pais.unoDeCada);
-const N_BAJO = cuantos(G.bajo.unoDeCada);
-const NIVELES = ["Debajo del básico", "Básico", "Satisfactorio", "Avanzado"];
-const LIMITE = partir(texto("limite"), 24);
+const V = armarVoz(vozFrases, guion.frases);
+const { w, cifra } = V;
+const mayus = (s: string) => s.toLocaleUpperCase("es-AR");
 const INFORMATIVO = G.informativo.map((cod) => {
   const p = AP.find((x) => x.codigo === cod);
   if (!p) throw new Error(`Aprender no tiene la jurisdicción ${cod}`);
   return p.nombre;
 });
-// una fila de chicos (figuras de personas, en naranja la que cuenta)
-const NARANJA = "#f0861a";
-const Chicos: React.FC<{ t: number; desde: number; n: number; x: number; y: number }> = ({ t, desde, n, x, y }) => (
-  <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-    {Array.from({ length: n }, (_, i) => {
-      const a = back(P(t, desde + i * 0.08, 0.4), 1.8);
-      if (a <= 0) return null;
-      const cx = x + i * 92;
-      const color = i === 0 ? NARANJA : "#c9c2b0";
-      return (
-        <g key={i} transform={`translate(${cx} ${y + 40 * (1 - a)}) scale(${a})`}>
-          <circle cx={0} cy={-58} r={20} fill={color} stroke={TINTA} strokeWidth={3} />
-          <path d="M-30,30 V-12 Q-30,-32 -10,-32 H10 Q30,-32 30,-12 V30 Z" fill={color} stroke={TINTA} strokeWidth={3} />
-        </g>
-      );
-    })}
-  </svg>
+// los chicos: uno cada 5% (20 por fila doble)
+const DE20 = (pct: number) => Math.round(pct / 5);
+if (Math.min(...SERIE.map((s) => s.argentina)) !== SERIE[SERIE.length - 1].argentina) throw new Error("La última edición ya no es la más baja de la serie");
+
+const ESCENAS = [
+  { frase: "pregunta", color: CELESTE },
+  { frase: "que-es", color: OCDE },
+  { frase: "muestra", color: ARENA },
+  { frase: "puntaje", color: TINTA },
+  { frase: "ocde", color: SOL },
+  { frase: "provincias", color: CELESTE },
+  { frase: "aprender", color: ARENA },
+  { frase: "pais", color: AZUL },
+  { frase: "extremos", color: SOL },
+  { frase: "entonces", color: LADRILLO },
+  { frase: "comentarios", color: SOL },
+  { frase: "datina", color: CELESTE },
+];
+const CORTES = cortes(V, ESCENAS);
+const FIN = V.finVoz + 1.7;
+const T = {
+  puntaje: w("pregunta", "puntaje"),
+  argentina: w("pregunta", "Argentina"),
+  pisa: w("pregunta", "PISA"),
+  evaluacion: w("que-es", "evaluación"),
+  ocde: w("que-es", "OCDE"),
+  muestra: w("muestra", "muestra"),
+  quince: w("muestra", cifra("muestra")),
+  anio: w("puntaje", cifra("puntaje")),
+  saco: w("puntaje", cifra("puntaje", 2)),
+  bajo: w("puntaje", "bajo"),
+  promedio: w("ocde", "promedio"),
+  ingresos: w("ocde", "ingresos"),
+  cifraOcde: w("ocde", cifra("ocde")),
+  entero: w("provincias", "entero"),
+  provincias: w("provincias", "provincias"),
+  aprender: w("provincias", "Aprender"),
+  nacional: w("aprender", "nacional"),
+  todo: w("aprender", "todo"),
+  tomo: w("aprender", "tomó"),
+  matematica: w("pais", "matemática"),
+  logra: w("pais", cifra("pais")),
+  nivel: w("pais", "nivel"),
+  top: w("extremos", TOP.nombre.split(" ")[0]),
+  cifraTop: w("extremos", cifra("extremos")),
+  bajoNombre: w("extremos", BAJO.nombre.split(" ")[0]),
+  cifraBajo: w("extremos", cifra("extremos", 2)),
+  entonces: w("entonces", "Entonces"),
+  diferencias: w("entonces", "diferencias"),
+  datos: w("entonces", "estos"),
+  provincia: w("comentarios", "provincia"),
+  leemos: w("leemos", "Te"),
+  estos: w("datina", "Estos"),
+  encontralos: w("datina", "encontralos"),
+  sitio: w("datina", "datina.com.ar"),
+};
+const GOLPES = [
+  { en: T.pisa, fuerza: 0.6 },
+  { en: T.ocde, fuerza: 0.7 },
+  { en: T.saco, fuerza: 1 },
+  { en: T.cifraOcde, fuerza: 0.8 },
+  { en: T.aprender, fuerza: 0.7 },
+  { en: T.logra, fuerza: 0.8 },
+  { en: T.diferencias, fuerza: 0.6 },
+];
+controlarLectura(CORTES, FIN, [
+  { escena: "muestra", en: T.quince + 0.25, que: "que van a la escuela" },
+  { escena: "puntaje", en: T.bajo, que: "su puntaje más bajo" },
+  { escena: "ocde", en: T.cifraOcde, que: "la OCDE" },
+  { escena: "aprender", en: T.tomo, que: "sexto grado" },
+  { escena: "pais", en: T.nivel, que: "el nivel" },
+  { escena: "extremos", en: T.cifraBajo, que: "la última" },
+  { escena: "entonces", en: T.datos, que: "no explican sus causas" },
+  { escena: "comentarios", en: T.leemos, que: "Te leemos" },
+]);
+
+// ---------- las escenas
+const Pregunta: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Late t={t} en={T.puntaje} origen="20% 25%">
+      <Cursiva x={60} y={470} tam={118} color={TINTA}>¿Qué puntaje saca</Cursiva>
+    </Late>
+    <Late t={t} en={T.argentina} origen="20% 32%">
+      <Cursiva x={60} y={610} tam={118} color={TINTA}>la Argentina en</Cursiva>
+      <Cursiva x={60} y={750} tam={118} color={TINTA}>las pruebas</Cursiva>
+    </Late>
+    <Late t={t} en={T.pisa} origen="45% 58%">
+      <Afiche x={60} y={1240} tam={560} ancho={888} color={CREMA}>PISA?</Afiche>
+    </Late>
+  </>
 );
-const EscenaMapa: React.FC<{ t: number }> = ({ t }) => {
-  const deja = io(P(t, T.publico - 0.2, 0.35));
-  const leyenda = avance(t, T.pinta, 0.4) * (1 - avance(t, T.top - 0.3, 0.3));
+const QueEs: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={V.en["que-es"]} desde="izquierda">
+      <Cursiva x={60} y={520} tam={110} color={CREMA}>Es la evaluación</Cursiva>
+      <Cursiva x={60} y={650} tam={110} color={CREMA}>internacional de la</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.ocde}>
+      <Afiche x={60} y={1060} tam={440} ancho={888} color={CREMA}>OCDE</Afiche>
+    </Cae>
+    <Nota x={60} y={1140} color={CREMA} tam={25}>Organización para la Cooperación y el Desarrollo Económicos</Nota>
+  </>
+);
+const Muestra: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={V.en.muestra} desde="izquierda">
+      <Cursiva x={60} y={450} tam={84} color={TINTA}>La rinde una muestra</Cursiva>
+      <Cursiva x={60} y={550} tam={84} color={TINTA}>de chicos de</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.quince}>
+      <Afiche x={60} y={830} tam={300} ancho={700} color={LADRILLO}>{`${cifra("muestra")} AÑOS`}</Afiche>
+    </Cae>
+    <Cae t={t} en={T.quince + 0.25} desde="derecha">
+      <Cursiva x={60} y={930} tam={74} color={TINTA}>que van a la escuela.</Cursiva>
+    </Cae>
+    {/* muchos chicos y, en la palabra "muestra", algunos al azar con semilla: no todos rinden */}
+    <Gente t={t} en={V.en.muestra} n={40} prendidos={0} cols={10} x={70} y={1010} ancho={880} paso={0.015} />
+    <MuestraPrendida t={t} />
+  </>
+);
+const ELEGIDOS = [3, 8, 12, 17, 21, 26, 30, 35, 39];
+const MuestraPrendida: React.FC<{ t: number }> = ({ t }) => {
+  const celda = 88;
+  if (t < T.muestra) return null;
   return (
-    <AbsoluteFill>
-      <div style={{ position: "absolute", inset: 0, opacity: 1 - deja }}>
-        <MapaPapel t={t} entra={T.w2 + 0.55} cam={CAM_PAIS} pieza={piezaAprender} arriba={[TOP.codigo, BAJO.codigo]} />
-      </div>
-      <div style={{ position: "absolute", inset: 0, opacity: 1 - avance(t, T.pisaPais, 0.3) }}>
-        <Entra t={t} en={T.w2 + 0.25} dy={30}>
-          <Cursiva x={540} y={370} tam={100} ancla="middle" color={DATINA.celesteFuerte}>
-            {texto("gancho-provincias")}
-          </Cursiva>
-        </Entra>
-      </div>
-      <Tira t={t} desde={T.pisaPais} x={540} y={385} giro={-1} k={1} sale={T.pinta - 0.3} semilla="pisapais" style={{ ...TITULO, fontSize: 48 }}>
-        PISA mide al país entero
-      </Tira>
-      <Tira t={t} desde={T.aprender} x={540} y={490} giro={1.2} k={2} sale={T.pinta - 0.26} semilla="aprender" fondo={DATINA.sol} style={{ ...TITULO, fontSize: 48 }}>
-        {`Las provincias, con Aprender ${G.aprenderAnio}`}
-      </Tira>
-      <Tira t={t} desde={T.aprender + 0.5} x={540} y={580} giro={-0.6} k={3} sale={T.pinta - 0.22} semilla="sexto" style={{ ...TITULO, fontSize: 40 }}>
-        Se tomó a todo 6.º grado
-      </Tira>
-      {/* los cuatro niveles de Aprender */}
-      {NIVELES.map((n, i) => (
-        <Tira key={n} t={t} desde={T.niveles[i]} x={60} y={720 + i * 92} ancla="izquierda" giro={[-1, 0.8, -0.6, 1][i]} k={30 + i} sale={T.pinta - 0.3 + i * 0.03} semilla={`nivel${i}`} fondo={[TINTA, "#ffffff", DATINA.celeste, DATINA.celesteFuerte][i]} style={{ ...TITULO, fontSize: 46, color: i === 0 || i === 3 ? "#ffffff" : TINTA }}>
-          {n}
-        </Tira>
-      ))}
-      {/* el país y la escala de colores */}
-      <Tira t={t} desde={T.pinta - 0.4} x={60} y={420} ancla="izquierda" giro={-1.4} k={4} sale={T.top - 0.3} semilla="todo" fondo={DATINA.sol} style={ROTULO}>
-        Todo el país
-      </Tira>
-      <Tira t={t} desde={T.pinta - 0.2} x={60} y={560} ancla="izquierda" giro={1} k={5} dy={700} sale={T.top - 0.26} semilla="todo-cifra" fondo={CREMA} style={CIFRA}>
-        <Rodillo t={t} en={T.pinta} valor={G.pais.logra} formato={pct} tam={120} color={TINTA} />
-      </Tira>
-      <div style={{ position: "absolute", left: 66, top: 660, width: 400, fontFamily: mono, fontWeight: 500, fontSize: 25, lineHeight: 1.3, color: TINTA, opacity: leyenda }}>
-        {`llegó al nivel satisfactorio o avanzado en matemática, 6.º grado, ${G.aprenderAnio}`}
-      </div>
-      <svg width={1080} height={1920} style={{ position: "absolute", opacity: leyenda }}>
-        <defs>
-          <linearGradient id="pisa-escala">
-            <stop offset="0" stopColor={DATINA.celesteSuave} />
-            <stop offset="1" stopColor={DATINA.celesteFuerte} />
-          </linearGradient>
-        </defs>
-        <rect x={66} y={1370} width={360} height={26} fill="url(#pisa-escala)" stroke={TINTA} strokeWidth={2} />
-        <text x={66} y={1428} fontFamily={mono} fontSize={22} fill={TINTA}>
-          {pct(MIN)}
-        </text>
-        <text x={426} y={1428} textAnchor="end" fontFamily={mono} fontSize={22} fill={TINTA}>
-          {pct(MAX)}
-        </text>
-      </svg>
-      {/* Neuquén: la Secretaría de Educación publica su dato solo a título informativo */}
-      {INFORMATIVO.length ? (
-        <div style={{ position: "absolute", left: 66, top: 1448, width: 420, fontFamily: mono, fontWeight: 500, fontSize: 21, lineHeight: 1.3, color: TINTA, opacity: avance(t, T.pinta, 0.4) * (1 - avance(t, T.limite - 0.2, 0.3)) }}>
-          {`${INFORMATIVO.join(", ")}: participación debajo del mínimo, dato solo informativo`}
-        </div>
-      ) : null}
-      {/* la primera y la última */}
-      <Tira t={t} desde={T.top} x={60} y={420} ancla="izquierda" giro={1.4} k={6} sale={T.bajo - 0.3} semilla="top" fondo={DATINA.sol} style={ROTULO}>
-        {TOP.nombre}
-      </Tira>
-      <Tira t={t} desde={T.top + 0.15} x={60} y={575} ancla="izquierda" giro={-1.1} k={7} dy={700} sale={T.bajo - 0.26} semilla="top-cifra" fondo={CREMA} style={CIFRA}>
-        <Rodillo t={t} en={T.top + 0.2} valor={TOP.valor} formato={pct} tam={130} color={TINTA} />
-      </Tira>
-      <Tira t={t} desde={T.bajo} x={60} y={420} ancla="izquierda" giro={-1.3} k={8} sale={T.debajo} semilla="bajo" fondo={TINTA} style={{ ...ROTULO, color: CREMA }}>
-        {BAJO.nombre}
-      </Tira>
-      <Tira t={t} desde={T.bajo + 0.15} x={60} y={575} ancla="izquierda" giro={1} k={9} dy={700} sale={T.debajo + 0.04} semilla="bajo-cifra" fondo={CREMA} style={CIFRA}>
-        <Rodillo t={t} en={T.bajo + 0.2} valor={BAJO.valor} desde={TOP.valor} formato={pct} tam={130} color={TINTA} />
-      </Tira>
-      {/* debajo del nivel básico */}
-      <Tira t={t} desde={T.debajo} x={540} y={385} giro={-1} k={11} sale={T.limite - 0.2} semilla="debajo" fondo={DATINA.sol} style={{ ...TITULO, fontSize: 50 }}>
-        Debajo del nivel básico
-      </Tira>
-      <Tira t={t} desde={T.debPais} x={60} y={520} ancla="izquierda" giro={0.8} k={12} sale={T.limite - 0.16} semilla="deb-pais" style={{ ...TITULO, fontSize: 40 }}>
-        {`Todo el país: ${G.pais.unoDeCada}`}
-      </Tira>
-      <Tira t={t} desde={T.debBajo} x={60} y={760} ancla="izquierda" giro={-0.9} k={13} sale={T.limite - 0.12} semilla="deb-bajo" fondo={TINTA} style={{ ...TITULO, fontSize: 40, color: CREMA }}>
-        {`${BAJO.nombre}: ${G.bajo.unoDeCada}`}
-      </Tira>
-      {LIMITE.map((l, i) => (
-        <Tira key={l} t={t} desde={T.limite + i * 0.45} x={540 + [-12, 16, -6][i % 3]} y={400 + i * 86} giro={[1, -0.9, 0.7][i % 3]} k={40 + i} sale={T.publico - 0.2 + i * 0.03} semilla={`limite${i}`} fondo={i === 0 ? TINTA : "#ffffff"} style={{ ...TITULO, fontSize: 50, color: i === 0 ? CREMA : TINTA }}>
-          {l}
-        </Tira>
-      ))}
-      <div style={{ position: "absolute", inset: 0, opacity: 1 - avance(t, T.limite - 0.2, 0.3) }}>
-        <Chicos t={t} desde={T.debPais + 0.2} n={N_PAIS} x={110} y={640} />
-        <Chicos t={t} desde={T.debBajo + 0.2} n={N_BAJO} x={110} y={880} />
-      </div>
-      <Anillo t={t} desde={T.top} hasta={T.debajo} cod={TOP.codigo} color={DATINA.sol} />
-      <Fuente texto={G.fuenteAprender} color="#3a3f47" fondo="rgba(246,238,219,.88)" op={avance(t, T.pinta, 0.4) * (1 - deja)} />
-      <Final t={t} publico={T.publico} sitio={T.sitio} enSitio={T.enSitio} pregunta={texto("publico")} busca="Buscala en" />
-    </AbsoluteFill>
+    <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      {ELEGIDOS.map((i, k) =>
+        t >= T.muestra + k * 0.05 ? (
+          <path
+            key={i}
+            d="M30 4a15 15 0 1 1 0 30a15 15 0 1 1 0-30ZM8 112L10 58Q12 40 30 40Q48 40 50 58L52 112Z"
+            transform={`translate(${70 + (i % 10) * celda + celda * 0.07} ${1010 + Math.floor(i / 10) * celda * 2.05}) scale(${(celda * 0.86) / 60})`}
+            fill={NARANJA}
+            stroke={CREMA}
+            strokeWidth={6 / ((celda * 0.86) / 60)}
+          />
+        ) : null,
+      )}
+    </svg>
   );
 };
+// las hojas de examen apiladas: el alto es el puntaje, desde cero
+const HOJA = 1.15; // píxeles por punto
+const BASE = 1440;
+const Hojas: React.FC<{ t: number; en: number; x: number; ancho: number; puntos: number; color: string; rotulo: string; colorRotulo?: string }> = ({ t, en, x, ancho, puntos, color, rotulo, colorRotulo = CREMA }) => {
+  if (t < en) return null;
+  const p = Math.min(1, (t - en) / 0.45);
+  const alto = puntos * HOJA * (1 - Math.pow(1 - p, 3));
+  return (
+    <>
+      <div style={{ position: "absolute", left: x, top: BASE - alto, width: ancho, height: alto, backgroundColor: color, background: `repeating-linear-gradient(180deg, ${color} 0 5px, rgba(0,0,0,.18) 5px 6px)`, boxShadow: "0 10px 16px rgba(0,0,0,.35)", borderRadius: 3 }} />
+      <Nota x={x + ancho / 2} y={BASE + 44} ancla="middle" tam={26} color={colorRotulo}>{rotulo}</Nota>
+    </>
+  );
+};
+const Puntaje: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={V.en.puntaje} desde="izquierda">
+      <Cursiva x={60} y={450} tam={64} color={CREMA}>{`En ${cifra("puntaje")}, la Argentina sacó`}</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.saco}>
+      <Afiche x={60} y={790} tam={380} ancho={520} color={SOL}>{cifra("puntaje", 2)}</Afiche>
+    </Cae>
+    <Cae t={t} en={T.saco + 0.3} desde="derecha">
+      <Cursiva x={60} y={890} tam={74} color={CREMA}>en matemática:</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.bajo} desde="derecha">
+      <Cursiva x={60} y={975} tam={60} color={SOL}>{`su puntaje más bajo desde ${SERIE[0].anio}.`}</Cursiva>
+    </Cae>
+    {SERIE.map((s, i) => (
+      <Hojas key={s.anio} t={t} en={V.en.puntaje + 0.2 + i * 0.12} x={70 + i * 146} ancho={118} puntos={s.argentina} color={i === SERIE.length - 1 ? SOL : CREMA} rotulo={String(s.anio)} />
+    ))}
+    <Fuente color={CREMA} texto={`OCDE, PISA (${P.anio}). Sin la edición 2015 de la Argentina, que la OCDE excluyó`} />
+  </>
+);
+const Ocde: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={T.promedio} desde="izquierda">
+      <Cursiva x={60} y={450} tam={80} color={TINTA}>El promedio de la OCDE,</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.ingresos} desde="izquierda">
+      <Cursiva x={60} y={530} tam={54} color={TINTA}>sobre todo naciones de ingresos altos,</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.cifraOcde}>
+      <Afiche x={60} y={840} tam={300} ancho={430} color={OCDE}>{cifra("ocde")}</Afiche>
+    </Cae>
+    <Hojas t={t} en={-1} x={560} ancho={170} puntos={P.argentina} color={CREMA} rotulo="ARGENTINA" colorRotulo={TINTA} />
+    <Hojas t={t} en={T.promedio} x={760} ancho={170} puntos={P.ocde} color={OCDE} rotulo="OCDE" colorRotulo={TINTA} />
+    <Nota x={645} y={BASE - P.argentina * HOJA - 22} ancla="middle" tam={30}>{n0(P.argentina)}</Nota>
+    <Nota x={60} y={930} tam={25}>{`Puntaje en matemática, ${P.anio}`}</Nota>
+    <Fuente texto={`OCDE, PISA (${P.anio})`} />
+  </>
+);
+// el país entero y, en "provincias", las 24 piezas se separan
+const CODIGOS = AP.map((a) => a.codigo);
+const Mapa: React.FC<{ t: number; parte: number; color: string; x: number; y: number; esc: number }> = ({ t, parte, color, x, y, esc }) => {
+  const p = t < parte ? 0 : Math.min(1, (t - parte) / 0.5);
+  const e = 1 - Math.pow(1 - p, 3);
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: "drop-shadow(0 14px 14px rgba(0,0,0,.35))" }}>
+      <g transform={`translate(${x} ${y}) scale(${esc})`}>
+        {CODIGOS.map((c) => {
+          const pz = piezaMapa(c);
+          const dx = (pz.c[0] - MAPA.ancho / 2) * 0.12 * e;
+          const dy = (pz.c[1] - MAPA.alto / 2) * 0.06 * e;
+          return <path key={c} d={pz.d} transform={`translate(${dx} ${dy})`} fill={color} stroke={CREMA} strokeWidth={(0.5 + 3 * e) / esc} strokeLinejoin="round" />;
+        })}
+      </g>
+    </svg>
+  );
+};
+const Provincias: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={V.en.provincias} desde="izquierda">
+      <Cursiva x={60} y={440} tam={72} color={TINTA}>PISA mide al país entero.</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.provincias - 0.4} desde="izquierda">
+      <Cursiva x={60} y={540} tam={72} color={TINTA}>Para las provincias está</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.aprender}>
+      <Afiche x={60} y={790} tam={270} ancho={888} color={CREMA}>APRENDER</Afiche>
+    </Cae>
+    <Mapa t={t} parte={T.provincias} color={AZUL} x={330} y={850} esc={0.78} />
+  </>
+);
+const Aprender: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={V.en.aprender} desde="izquierda">
+      <Cursiva x={60} y={450} tam={84} color={TINTA}>Es la prueba nacional,</Cursiva>
+      <Cursiva x={60} y={550} tam={72} color={TINTA}>{`y en ${cifra("aprender")} se tomó a todo`}</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.tomo}>
+      <Afiche x={60} y={830} tam={280} ancho={888} color={LADRILLO}>SEXTO GRADO</Afiche>
+    </Cae>
+    <Gente t={t} en={T.tomo} n={40} prendidos={40} cols={10} x={70} y={930} ancho={880} paso={0.012} />
+    <Fuente texto={`Secretaría de Educación, Aprender (${G.aprenderAnio})`} />
+  </>
+);
+const Pais: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={T.matematica} desde="izquierda">
+      <Cursiva x={60} y={450} tam={84} color={CREMA}>En matemática,</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.logra}>
+      <Afiche x={60} y={790} tam={380} ancho={560} color={SOL}>{cifra("pais")}</Afiche>
+      <Cursiva x={60} y={880} tam={68} color={CREMA}>de los chicos del país</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.nivel} desde="derecha">
+      <Cursiva x={60} y={960} tam={56} color={CREMA}>llegó al nivel satisfactorio o avanzado.</Cursiva>
+    </Cae>
+    <Gente t={t} en={V.en.pais} n={20} prendidos={DE20(G.pais.logra)} cols={10} x={70} y={1040} ancho={880} prende={T.logra} apagado="#5f7f9f" />
+    <Nota x={60} y={1500} color={CREMA} tam={24}>Cada figura, 5% de los chicos de 6.º grado</Nota>
+    <Fuente color={CREMA} texto={`Secretaría de Educación, Aprender (${G.aprenderAnio})`} />
+  </>
+);
+const Extremos: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={T.top}>
+      <Afiche x={60} y={540} tam={220} ancho={430} color={TINTA}>{mayus(TOP.nombre)}</Afiche>
+    </Cae>
+    <Cae t={t} en={T.cifraTop}>
+      <Afiche x={950} y={540} tam={220} ancho={430} ancla="end" color={CREMA}>{cifra("extremos")}</Afiche>
+    </Cae>
+    <Gente t={t} en={T.top} n={20} prendidos={DE20(TOP.valor)} cols={10} x={70} y={580} ancho={880} prende={T.cifraTop} />
+    <Cae t={t} en={T.bajoNombre}>
+      <Afiche x={60} y={1120} tam={220} ancho={430} color={TINTA}>{mayus(BAJO.nombre)}</Afiche>
+    </Cae>
+    <Cae t={t} en={T.cifraBajo}>
+      <Afiche x={950} y={1120} tam={220} ancho={430} ancla="end" color={CREMA}>{cifra("extremos", 2)}</Afiche>
+    </Cae>
+    <Gente t={t} en={T.bajoNombre} n={20} prendidos={DE20(BAJO.valor)} cols={10} x={70} y={1160} ancho={880} prende={T.cifraBajo} />
+    {INFORMATIVO.length ? <Nota x={60} y={1530} tam={22}>{`${INFORMATIVO.join(", ")}: participación debajo del mínimo, dato solo informativo`}</Nota> : null}
+    <Fuente texto={`Secretaría de Educación, Aprender (${G.aprenderAnio}). Matemática, 6.º grado`} />
+  </>
+);
+const Entonces: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={T.entonces} desde="izquierda">
+      <Cursiva x={60} y={480} tam={120} color={CREMA}>Entonces: hay</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.diferencias - 0.3}>
+      <Afiche x={60} y={760} tam={290} ancho={888} color={CREMA}>GRANDES</Afiche>
+      <Afiche x={60} y={980} tam={230} ancho={888} color={SOL}>DIFERENCIAS,</Afiche>
+    </Cae>
+    <Cae t={t} en={T.datos} desde="derecha">
+      <Cursiva x={60} y={1130} tam={84} color={CREMA}>y estos datos no</Cursiva>
+      <Cursiva x={60} y={1240} tam={84} color={CREMA}>explican sus causas.</Cursiva>
+    </Cae>
+  </>
+);
+const Comentarios: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    <Cae t={t} en={V.en.comentarios} desde="izquierda">
+      <Cursiva x={60} y={500} tam={170} color={TINTA}>¿Cómo le fue</Cursiva>
+      <Cursiva x={60} y={680} tam={170} color={TINTA}>a tu</Cursiva>
+    </Cae>
+    <Cae t={t} en={T.provincia}>
+      <Afiche x={60} y={1000} tam={320} ancho={860} color={CREMA}>PROVINCIA?</Afiche>
+    </Cae>
+    <Leemos t={t} en={T.leemos} />
+  </>
+);
+const ESCENA: Record<string, React.FC<{ t: number }>> = {
+  pregunta: Pregunta,
+  "que-es": QueEs,
+  muestra: Muestra,
+  puntaje: Puntaje,
+  ocde: Ocde,
+  provincias: Provincias,
+  aprender: Aprender,
+  pais: Pais,
+  extremos: Extremos,
+  entonces: Entonces,
+  comentarios: Comentarios,
+};
+const FIRMA: Record<string, string> = { "que-es": CREMA, puntaje: CREMA, pais: CREMA, entonces: CREMA };
 
-// ---------- sonido
 const EFECTOS = (() => {
   const { e, pon, papel } = efectos();
-  const conteo = (desde: number, cifras: number) => {
-    const c = clicsRodillo(desde, cifras);
-    c.forEach((s, i) => pon("tick-dato", s, 0.34 - i * 0.02));
-    pon("caja-campana", c[c.length - 1] + 0.12, 0.35);
-  };
-  pon("whoosh-camara", T.portada - 0.25, 0.6);
-  pon("caja-golpe", T.fuerte + 0.04, 0.55);
-  pon("caja-golpe", T.fuerte + 0.19, 0.35);
-  papel(T.materia, 0.3);
-  pon("whoosh-camara", T.abre, 0.7);
-  pon("caja-golpe", T.pisa + 0.04, 0.5);
-  pon("whoosh-camara", T.despeja, 0.8);
-  papel(T.arg, 0.36);
-  conteo(T.cifraArg + 0.08, 3);
-  T.queEs.forEach((x, i) => papel(x, 0.3 - i * 0.03));
-  papel(T.ocde, 0.36);
-  conteo(T.cifraOcde + 0.08, 3);
-  for (const w of [T.w0, T.w1, T.w2]) pon("whoosh-camara", w - 0.4, 0.75);
-  papel(T.w1 + 0.25, 0.22);
-  pon("caja-golpe", T.w1 + 0.54, 0.45);
-  papel(T.carta, 0.36);
-  pon("lapiz", T.traza, 0.3);
-  papel(T.baja, 0.32);
-  pon("caja-pop", T.masBajo, 0.35);
-  papel(T.masBajo, 0.28);
-  papel(T.materias, 0.28);
-  papel(T.gancho, 0.36);
-  pon("sello", T.gancho + 0.3, 0.4);
-  pon("lapiz", T.lineaOcde, 0.3);
-  papel(T.bajaOcde, 0.32);
-  papel(T.giro, 0.32);
-  pon("caja-pop", T.brechaIni, 0.3);
-  pon("caja-pop", T.brechaUlt, 0.3);
-  papel(T.achico, 0.32);
-  pon("sello", T.achico + 0.3, 0.4);
-  papel(T.w2 + 0.25, 0.22);
-  for (let i = 0; i < 24; i += 3) papel(T.w2 + 0.55 + i * 0.05, 0.18);
-  papel(T.pisaPais, 0.3);
-  papel(T.aprender, 0.3);
-  papel(T.tomo, 0.26);
-  T.niveles.forEach((x) => papel(x, 0.26));
-  pon("lapiz", T.pinta, 0.3);
-  conteo(T.pinta, 2);
-  pon("caja-pop", T.top + 0.1, 0.35);
-  conteo(T.top + 0.2, 3);
-  pon("caja-pop", T.bajo + 0.1, 0.35);
-  conteo(T.bajo + 0.2, 3);
-  papel(T.debajo, 0.32);
-  papel(T.debPais, 0.28);
-  papel(T.debBajo, 0.28);
-  LIMITE.forEach((_, i) => papel(T.limite + i * 0.45, 0.3));
-  papel(T.publico, 0.36);
-  papel(T.sitio, 0.3);
-  pon("caja-golpe", T.enSitio + 0.05, 0.4);
+  CORTES.slice(1).forEach((c) => papel(c.desde - 0.22, 0.3));
+  for (const s of [T.saco, T.cifraOcde, T.logra]) if (s < 33) pon("caja-dato", s, 0.32);
+  pon("whoosh-camara", T.provincias, 0.25);
   return e;
 })();
+const MUSICA = { archivo: "sonidos/musica-tango-de-manzana.wav", desde: 0.4 };
+export const DURACION_PISA_COLLAGE = cuadro(FIN);
+export const marcasPisaCollage = { escenas: CORTES.map((c) => cuadro(c.desde)), cierre: cuadro(V.en.datina) };
 
-// la portada en tinta, la pregunta en celeste, la serie en el amarillo del sol y el mapa sobre papel crema
-const FONDOS = [TINTA, DATINA.celesteFuerte, DATINA.sol, CREMA];
 export const PisaCollage: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = enPoses(frame, fps) / fps;
-  const escena = t < T.w0 ? 0 : t < T.w1 ? 1 : t < T.w2 ? 2 : 3;
+  const f = useCurrentFrame();
+  const t = posado(f) / 30;
+  const id = CORTES.reduce((k, c) => (f / 30 >= c.desde ? c.id : k), CORTES[0].id);
   return (
-    <AbsoluteFill style={{ fontFamily: saira }}>
+    <AbsoluteFill style={{ backgroundColor: CELESTE }}>
       <Filtros />
       <FiltrosAfiche />
-      <Fondo color={FONDOS[escena]} />
-      {escena === 0 ? <Portada t={t} /> : null}
-      {escena === 1 ? <Apertura t={t} /> : null}
-      {escena === 2 ? <EscenaSerie t={t} /> : null}
-      {escena === 3 ? <EscenaMapa t={t} /> : null}
-      <Cortina t={t} medio={T.w0} color={DATINA.celeste} semilla="cortina0" />
-      <Cortina t={t} medio={T.w1} color={DATINA.celesteFuerte} semilla="cortina1" />
-      <Cortina t={t} medio={T.w2} color={DATINA.sol} semilla="cortina2" />
-      {frame < cuadro(T.cierre) + 40 ? <FirmaDatina zonaSegura color={escena < 2 ? CREMA : "#5d5b54"} /> : null}
-      <Sequence from={cuadro(T.cierre)}>
-        <CierreSol />
-      </Sequence>
-      <Sonido voz={vozFrases} en={VOZ.en} efectos={EFECTOS} musica={MUSICA} himno={T.himno} cierre={T.cierre} />
+      <Escenas cortes={CORTES.slice(0, -1)} fin={FIN} golpes={GOLPES}>
+        {(esc, tt) => {
+          const E = ESCENA[esc];
+          return E ? <E t={tt} /> : null;
+        }}
+      </Escenas>
+      {id === "datina" ? <CierreSitio t={t} desde={CORTES[CORTES.length - 1].desde} renglones={[T.estos, T.encontralos, T.sitio]} fin={FIN} /> : <Firma color={FIRMA[id] ?? TINTA} />}
+      <Grano />
+      <Sonido voz={vozFrases} en={V.en} efectos={EFECTOS} musica={MUSICA} himno={V.finVoz - 3} cierre={V.en.datina} />
     </AbsoluteFill>
   );
 };

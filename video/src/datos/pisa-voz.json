@@ -1,90 +1,77 @@
 {
   "anio": 2025,
-  "palabras": 247,
+  "palabras": 129,
+  "temaVariedad": [
+    "pisa"
+  ],
   "frases": [
     {
-      "id": "portada",
-      "texto": "El puntaje más bajo de la Argentina en matemática."
-    },
-    {
       "id": "pregunta",
-      "texto": "¿Qué puntaje saca la Argentina en las pruebas PISA?"
+      "texto": "¿Qué puntaje saca la Argentina en las pruebas PISA?",
+      "pausa": 500
     },
     {
       "id": "que-es",
-      "texto": "PISA es la prueba internacional de la OCDE: la rinde una muestra de chicos de 15 años que van a la escuela."
+      "texto": "Es la evaluación internacional de la OCDE.",
+      "pausa": 300
+    },
+    {
+      "id": "muestra",
+      "texto": "La rinde una muestra de chicos de 15 años que van a la escuela.",
+      "pausa": 600
     },
     {
       "id": "puntaje",
-      "texto": "En 2025, la Argentina sacó 367 puntos en matemática. El promedio de la OCDE, que reúne sobre todo a países de ingresos altos, fue de 463."
-    },
-    {
-      "id": "baja",
-      "texto": "Son 11 puntos menos que en 2022: el más bajo de las seis ediciones desde 2006."
-    },
-    {
-      "id": "materias",
-      "texto": "En lectura y en ciencias también bajó: 12 y 13 puntos."
-    },
-    {
-      "id": "gancho-ocde",
-      "texto": "¿Le pasó solo a la Argentina?"
+      "texto": "En 2025, la Argentina sacó 367 en matemática: su puntaje más bajo desde 2006.",
+      "pausa": 600
     },
     {
       "id": "ocde",
-      "texto": "No. El promedio de la OCDE también bajó: 9 puntos en matemática frente a 2022."
+      "texto": "El promedio de la OCDE, sobre todo naciones de ingresos altos, fue 463.",
+      "pausa": 900
     },
     {
-      "id": "giro",
-      "texto": "Y desde 2006 bajó más que la Argentina: 27 puntos contra 15."
-    },
-    {
-      "id": "brecha",
-      "texto": "Por eso la distancia pasó de 109 a 96 puntos. Se achicó, pero no porque la Argentina mejorara."
-    },
-    {
-      "id": "gancho-provincias",
-      "texto": "¿Y en las provincias?"
+      "id": "provincias",
+      "texto": "PISA mide al país entero. Para las provincias está Aprender.",
+      "pausa": 300
     },
     {
       "id": "aprender",
-      "texto": "PISA mide al país entero. Para las provincias está Aprender, la prueba nacional, que en 2025 se tomó a todo sexto grado."
-    },
-    {
-      "id": "niveles",
-      "texto": "Cada chico queda en uno de cuatro niveles: debajo del básico, básico, satisfactorio o avanzado."
+      "texto": "Es la prueba nacional, y en 2025 se tomó a todo sexto grado.",
+      "pausa": 600
     },
     {
       "id": "pais",
-      "texto": "En matemática, 55% de los chicos del país llegó al nivel satisfactorio o avanzado."
+      "texto": "En matemática, 55% de los chicos del país llegó al nivel satisfactorio o avanzado.",
+      "pausa": 600
     },
     {
       "id": "extremos",
-      "texto": "En CABA, 74,5%. En Chaco, 38,4%."
+      "texto": "En CABA, 74,5%. En Chaco, 38,4%.",
+      "pausa": 900
     },
     {
-      "id": "debajo",
-      "texto": "Y debajo del nivel básico quedó uno de cada cinco chicos del país. En Chaco, casi uno de cada tres."
+      "id": "entonces",
+      "texto": "Entonces: hay grandes diferencias, y estos datos no explican sus causas.",
+      "pausa": 1100
     },
     {
-      "id": "limite",
-      "texto": "Son diferencias: estos datos no explican por qué cada provincia está donde está."
+      "id": "comentarios",
+      "texto": "¿Cómo le fue a tu provincia?",
+      "pausa": 300
     },
     {
-      "id": "publico",
-      "texto": "¿Cómo le fue a tu provincia?"
+      "id": "leemos",
+      "texto": "Te leemos.",
+      "pausa": 250
     },
     {
-      "id": "sitio",
-      "texto": "Buscala en datina.com.ar."
+      "id": "datina",
+      "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+      "pausa": 0
     }
   ],
   "pantalla": {
-    "portada": {
-      "a": "El puntaje más bajo",
-      "b": "367 PUNTOS",
-      "c": "en matemática"
-    },
     "puntaje": {
       "argentina": 367,
       "ocde": 463,

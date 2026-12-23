@@ -1,15 +1,15 @@
 {
-  "duracionMs": 97201,
+  "duracionMs": 55338,
   "tramos": [
     [
       0,
-      97201
+      55338
     ]
   ],
   "palabras": [
     {
-      "texto": "El",
-      "inicioMs": 20,
+      "texto": "¿Qué",
+      "inicioMs": 60,
       "finMs": 133
     },
     {
@@ -18,1229 +18,639 @@
       "finMs": 600
     },
     {
-      "texto": "más",
-      "inicioMs": 733,
+      "texto": "saca",
+      "inicioMs": 633,
       "finMs": 867
     },
     {
-      "texto": "bajo",
-      "inicioMs": 933,
-      "finMs": 1200
-    },
-    {
-      "texto": "de",
-      "inicioMs": 1233,
-      "finMs": 1267
-    },
-    {
       "texto": "la",
-      "inicioMs": 1333,
-      "finMs": 1367
+      "inicioMs": 900,
+      "finMs": 933
     },
     {
       "texto": "Argentina",
-      "inicioMs": 1400,
-      "finMs": 1867
+      "inicioMs": 1200,
+      "finMs": 1467
     },
     {
       "texto": "en",
-      "inicioMs": 1900,
-      "finMs": 1933
-    },
-    {
-      "texto": "matemática.",
-      "inicioMs": 2000,
-      "finMs": 2667
-    },
-    {
-      "texto": "¿Qué",
-      "inicioMs": 3140,
-      "finMs": 3200
-    },
-    {
-      "texto": "puntaje",
-      "inicioMs": 3267,
-      "finMs": 3667
-    },
-    {
-      "texto": "saca",
-      "inicioMs": 3733,
-      "finMs": 3933
-    },
-    {
-      "texto": "la",
-      "inicioMs": 3967,
-      "finMs": 4000
-    },
-    {
-      "texto": "Argentina",
-      "inicioMs": 4267,
-      "finMs": 4533
-    },
-    {
-      "texto": "en",
-      "inicioMs": 4567,
-      "finMs": 4600
+      "inicioMs": 1500,
+      "finMs": 1533
     },
     {
       "texto": "las",
-      "inicioMs": 4667,
-      "finMs": 4733
+      "inicioMs": 1600,
+      "finMs": 1667
     },
     {
       "texto": "pruebas",
-      "inicioMs": 4800,
-      "finMs": 5067
+      "inicioMs": 1733,
+      "finMs": 2000
     },
     {
       "texto": "PISA?",
-      "inicioMs": 5133,
-      "finMs": 6000
+      "inicioMs": 2067,
+      "finMs": 2633
     },
     {
-      "texto": "PISA",
-      "inicioMs": 6033,
-      "finMs": 6333
-    },
-    {
-      "texto": "es",
-      "inicioMs": 6467,
-      "finMs": 6600
+      "texto": "Es",
+      "inicioMs": 2867,
+      "finMs": 3000
     },
     {
       "texto": "la",
-      "inicioMs": 6633,
-      "finMs": 6667
+      "inicioMs": 3033,
+      "finMs": 3067
     },
     {
-      "texto": "prueba",
-      "inicioMs": 6733,
-      "finMs": 6933
+      "texto": "evaluación",
+      "inicioMs": 3167,
+      "finMs": 3600
     },
     {
       "texto": "internacional",
-      "inicioMs": 7067,
-      "finMs": 7600
+      "inicioMs": 3733,
+      "finMs": 4267
     },
     {
       "texto": "de",
-      "inicioMs": 7667,
-      "finMs": 7733
+      "inicioMs": 4333,
+      "finMs": 4400
     },
     {
       "texto": "la",
-      "inicioMs": 7767,
-      "finMs": 7800
+      "inicioMs": 4467,
+      "finMs": 4533
     },
     {
-      "texto": "OCDE:",
-      "inicioMs": 8000,
-      "finMs": 9133
+      "texto": "OCDE.",
+      "inicioMs": 4667,
+      "finMs": 5467
     },
     {
-      "texto": "la",
-      "inicioMs": 9200,
-      "finMs": 9267
+      "texto": "La",
+      "inicioMs": 5867,
+      "finMs": 5933
     },
     {
       "texto": "rinde",
-      "inicioMs": 9333,
-      "finMs": 9600
+      "inicioMs": 6000,
+      "finMs": 6267
     },
     {
       "texto": "una",
-      "inicioMs": 9667,
-      "finMs": 9733
+      "inicioMs": 6333,
+      "finMs": 6400
     },
     {
       "texto": "muestra",
-      "inicioMs": 9800,
-      "finMs": 10067
+      "inicioMs": 6467,
+      "finMs": 6733
     },
     {
       "texto": "de",
-      "inicioMs": 10133,
-      "finMs": 10200
+      "inicioMs": 6800,
+      "finMs": 6867
     },
     {
       "texto": "chicos",
-      "inicioMs": 10267,
-      "finMs": 10533
+      "inicioMs": 6933,
+      "finMs": 7200
     },
     {
       "texto": "de",
+      "inicioMs": 7233,
+      "finMs": 7267
+    },
+    {
+      "texto": "15",
+      "inicioMs": 7400,
+      "finMs": 7667
+    },
+    {
+      "texto": "años",
+      "inicioMs": 7733,
+      "finMs": 8000
+    },
+    {
+      "texto": "que",
+      "inicioMs": 8067,
+      "finMs": 8133
+    },
+    {
+      "texto": "van",
+      "inicioMs": 8200,
+      "finMs": 8267
+    },
+    {
+      "texto": "a",
+      "inicioMs": 8300,
+      "finMs": 8333
+    },
+    {
+      "texto": "la",
+      "inicioMs": 8367,
+      "finMs": 8400
+    },
+    {
+      "texto": "escuela.",
+      "inicioMs": 8467,
+      "finMs": 8867
+    },
+    {
+      "texto": "En",
+      "inicioMs": 9267,
+      "finMs": 9333
+    },
+    {
+      "texto": "2025,",
+      "inicioMs": 9400,
+      "finMs": 10533
+    },
+    {
+      "texto": "la",
       "inicioMs": 10567,
       "finMs": 10600
     },
     {
-      "texto": "15",
-      "inicioMs": 10733,
-      "finMs": 11000
-    },
-    {
-      "texto": "años",
-      "inicioMs": 11067,
-      "finMs": 11333
-    },
-    {
-      "texto": "que",
-      "inicioMs": 11400,
-      "finMs": 11467
-    },
-    {
-      "texto": "van",
-      "inicioMs": 11533,
-      "finMs": 11667
-    },
-    {
-      "texto": "a",
-      "inicioMs": 11700,
-      "finMs": 11733
-    },
-    {
-      "texto": "la",
-      "inicioMs": 11767,
-      "finMs": 11800
-    },
-    {
-      "texto": "escuela.",
-      "inicioMs": 11867,
-      "finMs": 12267
-    },
-    {
-      "texto": "En",
-      "inicioMs": 12760,
-      "finMs": 12867
-    },
-    {
-      "texto": "2025,",
-      "inicioMs": 12933,
-      "finMs": 14067
-    },
-    {
-      "texto": "la",
-      "inicioMs": 14100,
-      "finMs": 14133
-    },
-    {
       "texto": "Argentina",
-      "inicioMs": 14367,
-      "finMs": 14600
+      "inicioMs": 10833,
+      "finMs": 11067
     },
     {
       "texto": "sacó",
-      "inicioMs": 14667,
-      "finMs": 14933
+      "inicioMs": 11133,
+      "finMs": 11400
     },
     {
       "texto": "367",
-      "inicioMs": 15067,
-      "finMs": 16267
-    },
-    {
-      "texto": "puntos",
-      "inicioMs": 16400,
-      "finMs": 16667
+      "inicioMs": 11467,
+      "finMs": 12667
     },
     {
       "texto": "en",
-      "inicioMs": 16733,
-      "finMs": 16800
+      "inicioMs": 12733,
+      "finMs": 12800
     },
     {
-      "texto": "matemática.",
-      "inicioMs": 16867,
-      "finMs": 17467
+      "texto": "matemática:",
+      "inicioMs": 12867,
+      "finMs": 13867
     },
     {
-      "texto": "El",
-      "inicioMs": 17880,
-      "finMs": 17933
+      "texto": "su",
+      "inicioMs": 13933,
+      "finMs": 14000
     },
     {
-      "texto": "promedio",
-      "inicioMs": 18067,
-      "finMs": 18400
-    },
-    {
-      "texto": "de",
-      "inicioMs": 18467,
-      "finMs": 18533
-    },
-    {
-      "texto": "la",
-      "inicioMs": 18600,
-      "finMs": 18667
-    },
-    {
-      "texto": "OCDE,",
-      "inicioMs": 18800,
-      "finMs": 19667
-    },
-    {
-      "texto": "que",
-      "inicioMs": 19700,
-      "finMs": 19733
-    },
-    {
-      "texto": "reúne",
-      "inicioMs": 19800,
-      "finMs": 20067
-    },
-    {
-      "texto": "sobre",
-      "inicioMs": 20133,
-      "finMs": 20333
-    },
-    {
-      "texto": "todo",
-      "inicioMs": 20467,
-      "finMs": 20667
-    },
-    {
-      "texto": "a",
-      "inicioMs": 20700,
-      "finMs": 20733
-    },
-    {
-      "texto": "países",
-      "inicioMs": 20800,
-      "finMs": 21133
-    },
-    {
-      "texto": "de",
-      "inicioMs": 21200,
-      "finMs": 21233
-    },
-    {
-      "texto": "ingresos",
-      "inicioMs": 21267,
-      "finMs": 21600
-    },
-    {
-      "texto": "altos,",
-      "inicioMs": 21667,
-      "finMs": 22333
-    },
-    {
-      "texto": "fue",
-      "inicioMs": 22400,
-      "finMs": 22467
-    },
-    {
-      "texto": "de",
-      "inicioMs": 22533,
-      "finMs": 22600
-    },
-    {
-      "texto": "463.",
-      "inicioMs": 22667,
-      "finMs": 24533
-    },
-    {
-      "texto": "Son",
-      "inicioMs": 24667,
-      "finMs": 24800
-    },
-    {
-      "texto": "11",
-      "inicioMs": 24867,
-      "finMs": 25133
-    },
-    {
-      "texto": "puntos",
-      "inicioMs": 25267,
-      "finMs": 25533
-    },
-    {
-      "texto": "menos",
-      "inicioMs": 25600,
-      "finMs": 25867
-    },
-    {
-      "texto": "que",
-      "inicioMs": 25933,
-      "finMs": 26000
-    },
-    {
-      "texto": "en",
-      "inicioMs": 26067,
-      "finMs": 26133
-    },
-    {
-      "texto": "2022:",
-      "inicioMs": 26200,
-      "finMs": 27400
-    },
-    {
-      "texto": "el",
-      "inicioMs": 27467,
-      "finMs": 27600
+      "texto": "puntaje",
+      "inicioMs": 14067,
+      "finMs": 14467
     },
     {
       "texto": "más",
-      "inicioMs": 27667,
-      "finMs": 27800
+      "inicioMs": 14600,
+      "finMs": 14733
     },
     {
       "texto": "bajo",
-      "inicioMs": 27867,
-      "finMs": 28067
+      "inicioMs": 14867,
+      "finMs": 15133
+    },
+    {
+      "texto": "desde",
+      "inicioMs": 15200,
+      "finMs": 15400
+    },
+    {
+      "texto": "2006.",
+      "inicioMs": 15467,
+      "finMs": 16600
+    },
+    {
+      "texto": "El",
+      "inicioMs": 16667,
+      "finMs": 16733
+    },
+    {
+      "texto": "promedio",
+      "inicioMs": 16800,
+      "finMs": 17133
     },
     {
       "texto": "de",
+      "inicioMs": 17167,
+      "finMs": 17200
+    },
+    {
+      "texto": "la",
+      "inicioMs": 17267,
+      "finMs": 17333
+    },
+    {
+      "texto": "OCDE,",
+      "inicioMs": 17467,
+      "finMs": 18267
+    },
+    {
+      "texto": "sobre",
+      "inicioMs": 18300,
+      "finMs": 18467
+    },
+    {
+      "texto": "todo",
+      "inicioMs": 18533,
+      "finMs": 18667
+    },
+    {
+      "texto": "naciones",
+      "inicioMs": 18733,
+      "finMs": 19067
+    },
+    {
+      "texto": "de",
+      "inicioMs": 19133,
+      "finMs": 19167
+    },
+    {
+      "texto": "ingresos",
+      "inicioMs": 19200,
+      "finMs": 19533
+    },
+    {
+      "texto": "altos,",
+      "inicioMs": 19600,
+      "finMs": 20200
+    },
+    {
+      "texto": "fue",
+      "inicioMs": 20267,
+      "finMs": 20400
+    },
+    {
+      "texto": "463.",
+      "inicioMs": 20467,
+      "finMs": 22400
+    },
+    {
+      "texto": "PISA",
+      "inicioMs": 22433,
+      "finMs": 22733
+    },
+    {
+      "texto": "mide",
+      "inicioMs": 22933,
+      "finMs": 23133
+    },
+    {
+      "texto": "al",
+      "inicioMs": 23167,
+      "finMs": 23200
+    },
+    {
+      "texto": "país",
+      "inicioMs": 23267,
+      "finMs": 23533
+    },
+    {
+      "texto": "entero.",
+      "inicioMs": 23700,
+      "finMs": 24000
+    },
+    {
+      "texto": "Para",
+      "inicioMs": 24360,
+      "finMs": 24467
+    },
+    {
+      "texto": "las",
+      "inicioMs": 24533,
+      "finMs": 24600
+    },
+    {
+      "texto": "provincias",
+      "inicioMs": 24667,
+      "finMs": 25267
+    },
+    {
+      "texto": "está",
+      "inicioMs": 25333,
+      "finMs": 25600
+    },
+    {
+      "texto": "Aprender.",
+      "inicioMs": 25800,
+      "finMs": 26400
+    },
+    {
+      "texto": "Es",
+      "inicioMs": 26760,
+      "finMs": 26867
+    },
+    {
+      "texto": "la",
+      "inicioMs": 26900,
+      "finMs": 26933
+    },
+    {
+      "texto": "prueba",
+      "inicioMs": 27000,
+      "finMs": 27200
+    },
+    {
+      "texto": "nacional,",
+      "inicioMs": 27267,
+      "finMs": 28000
+    },
+    {
+      "texto": "y",
+      "inicioMs": 28067,
+      "finMs": 28100
+    },
+    {
+      "texto": "en",
       "inicioMs": 28133,
       "finMs": 28200
     },
     {
-      "texto": "las",
+      "texto": "2025",
       "inicioMs": 28267,
-      "finMs": 28333
+      "finMs": 29067
     },
     {
-      "texto": "seis",
-      "inicioMs": 28400,
-      "finMs": 28600
-    },
-    {
-      "texto": "ediciones",
-      "inicioMs": 28667,
-      "finMs": 29200
-    },
-    {
-      "texto": "desde",
+      "texto": "se",
       "inicioMs": 29267,
-      "finMs": 29400
+      "finMs": 29333
     },
     {
-      "texto": "2006.",
-      "inicioMs": 29467,
-      "finMs": 30533
+      "texto": "tomó",
+      "inicioMs": 29400,
+      "finMs": 29667
+    },
+    {
+      "texto": "a",
+      "inicioMs": 29700,
+      "finMs": 29733
+    },
+    {
+      "texto": "todo",
+      "inicioMs": 29867,
+      "finMs": 30067
+    },
+    {
+      "texto": "sexto",
+      "inicioMs": 30133,
+      "finMs": 30400
+    },
+    {
+      "texto": "grado.",
+      "inicioMs": 30467,
+      "finMs": 30867
     },
     {
       "texto": "En",
-      "inicioMs": 30600,
-      "finMs": 30667
+      "inicioMs": 31220,
+      "finMs": 31333
     },
     {
-      "texto": "lectura",
-      "inicioMs": 30800,
-      "finMs": 31133
-    },
-    {
-      "texto": "y",
-      "inicioMs": 31167,
-      "finMs": 31200
-    },
-    {
-      "texto": "en",
-      "inicioMs": 31233,
-      "finMs": 31267
-    },
-    {
-      "texto": "ciencias",
+      "texto": "matemática,",
       "inicioMs": 31400,
-      "finMs": 31800
-    },
-    {
-      "texto": "también",
-      "inicioMs": 31867,
       "finMs": 32133
     },
     {
-      "texto": "bajó:",
+      "texto": "55%",
       "inicioMs": 32200,
-      "finMs": 32933
-    },
-    {
-      "texto": "12",
-      "inicioMs": 33033,
-      "finMs": 33267
-    },
-    {
-      "texto": "y",
-      "inicioMs": 33467,
-      "finMs": 33533
-    },
-    {
-      "texto": "13",
-      "inicioMs": 33600,
-      "finMs": 33800
-    },
-    {
-      "texto": "puntos.",
-      "inicioMs": 33867,
-      "finMs": 34400
-    },
-    {
-      "texto": "¿Le",
-      "inicioMs": 34800,
-      "finMs": 34933
-    },
-    {
-      "texto": "pasó",
-      "inicioMs": 35033,
-      "finMs": 35200
-    },
-    {
-      "texto": "solo",
-      "inicioMs": 35267,
-      "finMs": 35467
-    },
-    {
-      "texto": "a",
-      "inicioMs": 35500,
-      "finMs": 35533
-    },
-    {
-      "texto": "la",
-      "inicioMs": 35600,
-      "finMs": 35778
-    },
-    {
-      "texto": "Argentina?",
-      "inicioMs": 35956,
-      "finMs": 36200
-    },
-    {
-      "texto": "No.",
-      "inicioMs": 36733,
-      "finMs": 37133
-    },
-    {
-      "texto": "El",
-      "inicioMs": 37333,
-      "finMs": 37400
-    },
-    {
-      "texto": "promedio",
-      "inicioMs": 37467,
-      "finMs": 37800
+      "finMs": 33333
     },
     {
       "texto": "de",
-      "inicioMs": 37867,
-      "finMs": 37933
+      "inicioMs": 33400,
+      "finMs": 33467
     },
     {
-      "texto": "la",
-      "inicioMs": 37967,
-      "finMs": 38000
+      "texto": "los",
+      "inicioMs": 33533,
+      "finMs": 33600
     },
     {
-      "texto": "OCDE",
-      "inicioMs": 38200,
-      "finMs": 38800
+      "texto": "chicos",
+      "inicioMs": 33667,
+      "finMs": 33867
     },
     {
-      "texto": "también",
-      "inicioMs": 38867,
-      "finMs": 39200
+      "texto": "del",
+      "inicioMs": 33933,
+      "finMs": 34000
     },
     {
-      "texto": "bajó:",
-      "inicioMs": 39267,
-      "finMs": 39933
+      "texto": "país",
+      "inicioMs": 34067,
+      "finMs": 34333
     },
     {
-      "texto": "9",
-      "inicioMs": 40000,
+      "texto": "llegó",
+      "inicioMs": 34600,
+      "finMs": 34833
+    },
+    {
+      "texto": "al",
+      "inicioMs": 34867,
+      "finMs": 34933
+    },
+    {
+      "texto": "nivel",
+      "inicioMs": 35033,
+      "finMs": 35133
+    },
+    {
+      "texto": "satisfactorio",
+      "inicioMs": 35200,
+      "finMs": 36000
+    },
+    {
+      "texto": "o",
+      "inicioMs": 36133,
+      "finMs": 36200
+    },
+    {
+      "texto": "avanzado.",
+      "inicioMs": 36267,
+      "finMs": 36867
+    },
+    {
+      "texto": "En",
+      "inicioMs": 37267,
+      "finMs": 37333
+    },
+    {
+      "texto": "CABA,",
+      "inicioMs": 37400,
+      "finMs": 37867
+    },
+    {
+      "texto": "74,5%.",
+      "inicioMs": 37933,
       "finMs": 40200
     },
     {
-      "texto": "puntos",
-      "inicioMs": 40333,
-      "finMs": 40600
+      "texto": "En",
+      "inicioMs": 40267,
+      "finMs": 40333
     },
     {
-      "texto": "en",
-      "inicioMs": 40667,
-      "finMs": 40733
+      "texto": "Chaco,",
+      "inicioMs": 40400,
+      "finMs": 41000
     },
     {
-      "texto": "matemática",
-      "inicioMs": 40800,
-      "finMs": 41333
+      "texto": "38,4%.",
+      "inicioMs": 41067,
+      "finMs": 43200
     },
     {
-      "texto": "frente",
-      "inicioMs": 41400,
-      "finMs": 41600
+      "texto": "Entonces:",
+      "inicioMs": 43300,
+      "finMs": 44033
     },
     {
-      "texto": "a",
-      "inicioMs": 41667,
-      "finMs": 41700
-    },
-    {
-      "texto": "2022.",
-      "inicioMs": 41733,
-      "finMs": 43000
-    },
-    {
-      "texto": "Y",
-      "inicioMs": 43067,
-      "finMs": 43100
-    },
-    {
-      "texto": "desde",
-      "inicioMs": 43133,
-      "finMs": 43333
-    },
-    {
-      "texto": "2006",
-      "inicioMs": 43400,
-      "finMs": 44000
-    },
-    {
-      "texto": "bajó",
+      "texto": "hay",
       "inicioMs": 44200,
       "finMs": 44400
     },
     {
-      "texto": "más",
+      "texto": "grandes",
       "inicioMs": 44533,
-      "finMs": 44667
-    },
-    {
-      "texto": "que",
-      "inicioMs": 44700,
       "finMs": 44733
     },
     {
-      "texto": "la",
-      "inicioMs": 44800,
-      "finMs": 44833
+      "texto": "diferencias,",
+      "inicioMs": 44767,
+      "finMs": 45667
     },
     {
-      "texto": "Argentina:",
-      "inicioMs": 44867,
-      "finMs": 45733
-    },
-    {
-      "texto": "27",
-      "inicioMs": 45767,
-      "finMs": 46267
-    },
-    {
-      "texto": "puntos",
-      "inicioMs": 46400,
-      "finMs": 46667
-    },
-    {
-      "texto": "contra",
-      "inicioMs": 46733,
-      "finMs": 46933
-    },
-    {
-      "texto": "15.",
-      "inicioMs": 47067,
-      "finMs": 47800
-    },
-    {
-      "texto": "Por",
-      "inicioMs": 47867,
-      "finMs": 47933
-    },
-    {
-      "texto": "eso",
-      "inicioMs": 48000,
-      "finMs": 48200
-    },
-    {
-      "texto": "la",
-      "inicioMs": 48333,
-      "finMs": 48400
-    },
-    {
-      "texto": "distancia",
-      "inicioMs": 48500,
-      "finMs": 48800
-    },
-    {
-      "texto": "pasó",
-      "inicioMs": 48867,
-      "finMs": 49133
-    },
-    {
-      "texto": "de",
-      "inicioMs": 49167,
-      "finMs": 49200
-    },
-    {
-      "texto": "109",
-      "inicioMs": 49333,
-      "finMs": 49867
-    },
-    {
-      "texto": "a",
-      "inicioMs": 50067,
-      "finMs": 50133
-    },
-    {
-      "texto": "96",
-      "inicioMs": 50200,
-      "finMs": 50833
-    },
-    {
-      "texto": "puntos.",
-      "inicioMs": 50933,
-      "finMs": 51733
-    },
-    {
-      "texto": "Se",
-      "inicioMs": 51800,
-      "finMs": 51867
-    },
-    {
-      "texto": "achicó,",
-      "inicioMs": 51933,
-      "finMs": 52600
-    },
-    {
-      "texto": "pero",
-      "inicioMs": 52667,
-      "finMs": 52800
-    },
-    {
-      "texto": "no",
-      "inicioMs": 52933,
-      "finMs": 53000
-    },
-    {
-      "texto": "porque",
-      "inicioMs": 53067,
-      "finMs": 53267
-    },
-    {
-      "texto": "la",
-      "inicioMs": 53300,
-      "finMs": 53333
-    },
-    {
-      "texto": "Argentina",
-      "inicioMs": 53533,
-      "finMs": 53733
-    },
-    {
-      "texto": "mejorara.",
-      "inicioMs": 53800,
-      "finMs": 54567
-    },
-    {
-      "texto": "¿Y",
-      "inicioMs": 54800,
-      "finMs": 54844
-    },
-    {
-      "texto": "en",
-      "inicioMs": 54867,
-      "finMs": 54933
-    },
-    {
-      "texto": "las",
-      "inicioMs": 55000,
-      "finMs": 55067
-    },
-    {
-      "texto": "provincias?",
-      "inicioMs": 55133,
-      "finMs": 55967
-    },
-    {
-      "texto": "PISA",
-      "inicioMs": 56200,
-      "finMs": 56533
-    },
-    {
-      "texto": "mide",
-      "inicioMs": 56667,
-      "finMs": 56867
-    },
-    {
-      "texto": "al",
-      "inicioMs": 56900,
-      "finMs": 56933
-    },
-    {
-      "texto": "país",
-      "inicioMs": 57000,
-      "finMs": 57267
-    },
-    {
-      "texto": "entero.",
-      "inicioMs": 57333,
-      "finMs": 57800
-    },
-    {
-      "texto": "Para",
-      "inicioMs": 58133,
-      "finMs": 58267
-    },
-    {
-      "texto": "las",
-      "inicioMs": 58333,
-      "finMs": 58400
-    },
-    {
-      "texto": "provincias",
-      "inicioMs": 58467,
-      "finMs": 59000
-    },
-    {
-      "texto": "está",
-      "inicioMs": 59067,
-      "finMs": 59267
-    },
-    {
-      "texto": "Aprender,",
-      "inicioMs": 59467,
-      "finMs": 60267
-    },
-    {
-      "texto": "la",
-      "inicioMs": 60300,
-      "finMs": 60333
-    },
-    {
-      "texto": "prueba",
-      "inicioMs": 60467,
-      "finMs": 60667
-    },
-    {
-      "texto": "nacional,",
-      "inicioMs": 60733,
-      "finMs": 61467
-    },
-    {
-      "texto": "que",
-      "inicioMs": 61500,
-      "finMs": 61533
-    },
-    {
-      "texto": "en",
-      "inicioMs": 61567,
-      "finMs": 61600
-    },
-    {
-      "texto": "2025",
-      "inicioMs": 61667,
-      "finMs": 62467
-    },
-    {
-      "texto": "se",
-      "inicioMs": 62600,
-      "finMs": 62667
-    },
-    {
-      "texto": "tomó",
-      "inicioMs": 62733,
-      "finMs": 62933
-    },
-    {
-      "texto": "a",
-      "inicioMs": 62967,
-      "finMs": 63000
-    },
-    {
-      "texto": "todo",
-      "inicioMs": 63133,
-      "finMs": 63333
-    },
-    {
-      "texto": "sexto",
-      "inicioMs": 63400,
-      "finMs": 63667
-    },
-    {
-      "texto": "grado.",
-      "inicioMs": 63733,
-      "finMs": 64267
-    },
-    {
-      "texto": "Cada",
-      "inicioMs": 64467,
-      "finMs": 64600
-    },
-    {
-      "texto": "chico",
-      "inicioMs": 64733,
-      "finMs": 65000
-    },
-    {
-      "texto": "queda",
-      "inicioMs": 65067,
-      "finMs": 65200
-    },
-    {
-      "texto": "en",
-      "inicioMs": 65267,
-      "finMs": 65333
-    },
-    {
-      "texto": "uno",
-      "inicioMs": 65400,
-      "finMs": 65533
-    },
-    {
-      "texto": "de",
-      "inicioMs": 65567,
-      "finMs": 65600
-    },
-    {
-      "texto": "cuatro",
-      "inicioMs": 65733,
-      "finMs": 65933
-    },
-    {
-      "texto": "niveles:",
-      "inicioMs": 66000,
-      "finMs": 66800
-    },
-    {
-      "texto": "debajo",
-      "inicioMs": 66900,
-      "finMs": 67133
-    },
-    {
-      "texto": "del",
-      "inicioMs": 67200,
-      "finMs": 67267
-    },
-    {
-      "texto": "básico,",
-      "inicioMs": 67333,
-      "finMs": 68000
-    },
-    {
-      "texto": "básico,",
-      "inicioMs": 68067,
-      "finMs": 68667
-    },
-    {
-      "texto": "satisfactorio",
-      "inicioMs": 68733,
-      "finMs": 69467
-    },
-    {
-      "texto": "o",
-      "inicioMs": 69600,
-      "finMs": 69667
-    },
-    {
-      "texto": "avanzado.",
-      "inicioMs": 69733,
-      "finMs": 70333
-    },
-    {
-      "texto": "En",
-      "inicioMs": 70700,
-      "finMs": 70800
-    },
-    {
-      "texto": "matemática,",
-      "inicioMs": 70867,
-      "finMs": 71600
-    },
-    {
-      "texto": "55%",
-      "inicioMs": 71667,
-      "finMs": 72800
-    },
-    {
-      "texto": "de",
-      "inicioMs": 72867,
-      "finMs": 72933
-    },
-    {
-      "texto": "los",
-      "inicioMs": 73000,
-      "finMs": 73067
-    },
-    {
-      "texto": "chicos",
-      "inicioMs": 73133,
-      "finMs": 73333
-    },
-    {
-      "texto": "del",
-      "inicioMs": 73400,
-      "finMs": 73467
-    },
-    {
-      "texto": "país",
-      "inicioMs": 73533,
-      "finMs": 73867
-    },
-    {
-      "texto": "llegó",
-      "inicioMs": 74000,
-      "finMs": 74200
-    },
-    {
-      "texto": "al",
-      "inicioMs": 74233,
-      "finMs": 74267
-    },
-    {
-      "texto": "nivel",
-      "inicioMs": 74333,
-      "finMs": 74533
-    },
-    {
-      "texto": "satisfactorio",
-      "inicioMs": 74600,
-      "finMs": 75333
-    },
-    {
-      "texto": "o",
-      "inicioMs": 75467,
-      "finMs": 75533
-    },
-    {
-      "texto": "avanzado.",
-      "inicioMs": 75600,
-      "finMs": 76200
-    },
-    {
-      "texto": "En",
-      "inicioMs": 76540,
-      "finMs": 76667
-    },
-    {
-      "texto": "CABA,",
-      "inicioMs": 76733,
-      "finMs": 77200
-    },
-    {
-      "texto": "74,5%.",
-      "inicioMs": 77267,
-      "finMs": 79467
-    },
-    {
-      "texto": "En",
-      "inicioMs": 79533,
-      "finMs": 79600
-    },
-    {
-      "texto": "Chaco,",
-      "inicioMs": 79667,
-      "finMs": 80200
-    },
-    {
-      "texto": "38,4%.",
-      "inicioMs": 80267,
-      "finMs": 82333
-    },
-    {
-      "texto": "Y",
-      "inicioMs": 82367,
-      "finMs": 82400
-    },
-    {
-      "texto": "debajo",
-      "inicioMs": 82467,
-      "finMs": 82733
-    },
-    {
-      "texto": "del",
-      "inicioMs": 82800,
-      "finMs": 82867
-    },
-    {
-      "texto": "nivel",
-      "inicioMs": 82933,
-      "finMs": 83133
-    },
-    {
-      "texto": "básico",
-      "inicioMs": 83200,
-      "finMs": 83600
-    },
-    {
-      "texto": "quedó",
-      "inicioMs": 83667,
-      "finMs": 83967
-    },
-    {
-      "texto": "uno",
-      "inicioMs": 84067,
-      "finMs": 84200
-    },
-    {
-      "texto": "de",
-      "inicioMs": 84267,
-      "finMs": 84333
-    },
-    {
-      "texto": "cada",
-      "inicioMs": 84400,
-      "finMs": 84600
-    },
-    {
-      "texto": "cinco",
-      "inicioMs": 84733,
-      "finMs": 84933
-    },
-    {
-      "texto": "chicos",
-      "inicioMs": 85067,
-      "finMs": 85267
-    },
-    {
-      "texto": "del",
-      "inicioMs": 85333,
-      "finMs": 85400
-    },
-    {
-      "texto": "país.",
-      "inicioMs": 85467,
-      "finMs": 86200
-    },
-    {
-      "texto": "En",
-      "inicioMs": 86267,
-      "finMs": 86333
-    },
-    {
-      "texto": "Chaco,",
-      "inicioMs": 86400,
-      "finMs": 86933
-    },
-    {
-      "texto": "casi",
-      "inicioMs": 87023,
-      "finMs": 87200
-    },
-    {
-      "texto": "uno",
-      "inicioMs": 87333,
-      "finMs": 87533
-    },
-    {
-      "texto": "de",
-      "inicioMs": 87567,
-      "finMs": 87600
-    },
-    {
-      "texto": "cada",
-      "inicioMs": 87667,
-      "finMs": 87867
-    },
-    {
-      "texto": "tres.",
-      "inicioMs": 87933,
-      "finMs": 88667
-    },
-    {
-      "texto": "Son",
-      "inicioMs": 88733,
-      "finMs": 88867
-    },
-    {
-      "texto": "diferencias:",
-      "inicioMs": 88900,
-      "finMs": 89933
+      "texto": "y",
+      "inicioMs": 45733,
+      "finMs": 45767
     },
     {
       "texto": "estos",
-      "inicioMs": 90033,
-      "finMs": 90200
+      "inicioMs": 45800,
+      "finMs": 46000
     },
     {
       "texto": "datos",
-      "inicioMs": 90367,
-      "finMs": 90533
+      "inicioMs": 46200,
+      "finMs": 46400
     },
     {
       "texto": "no",
-      "inicioMs": 90600,
-      "finMs": 90667
+      "inicioMs": 46533,
+      "finMs": 46600
     },
     {
       "texto": "explican",
-      "inicioMs": 90767,
-      "finMs": 91133
+      "inicioMs": 46733,
+      "finMs": 47067
     },
     {
-      "texto": "por",
-      "inicioMs": 91200,
-      "finMs": 91267
+      "texto": "sus",
+      "inicioMs": 47133,
+      "finMs": 47267
     },
     {
-      "texto": "qué",
-      "inicioMs": 91400,
-      "finMs": 91533
-    },
-    {
-      "texto": "cada",
-      "inicioMs": 91600,
-      "finMs": 91733
-    },
-    {
-      "texto": "provincia",
-      "inicioMs": 91800,
-      "finMs": 92267
-    },
-    {
-      "texto": "está",
-      "inicioMs": 92333,
-      "finMs": 92467
-    },
-    {
-      "texto": "donde",
-      "inicioMs": 92533,
-      "finMs": 92667
-    },
-    {
-      "texto": "está.",
-      "inicioMs": 92733,
-      "finMs": 93000
+      "texto": "causas.",
+      "inicioMs": 47333,
+      "finMs": 48000
     },
     {
       "texto": "¿Cómo",
-      "inicioMs": 93400,
-      "finMs": 93533
+      "inicioMs": 48200,
+      "finMs": 48333
     },
     {
       "texto": "le",
-      "inicioMs": 93600,
-      "finMs": 93667
+      "inicioMs": 48400,
+      "finMs": 48467
     },
     {
       "texto": "fue",
-      "inicioMs": 93733,
-      "finMs": 93800
+      "inicioMs": 48533,
+      "finMs": 48600
     },
     {
       "texto": "a",
-      "inicioMs": 93867,
-      "finMs": 93900
+      "inicioMs": 48633,
+      "finMs": 48667
     },
     {
       "texto": "tu",
-      "inicioMs": 93933,
-      "finMs": 94000
+      "inicioMs": 48733,
+      "finMs": 48800
     },
     {
       "texto": "provincia?",
-      "inicioMs": 94067,
-      "finMs": 94600
+      "inicioMs": 48867,
+      "finMs": 49533
     },
     {
-      "texto": "Buscala",
-      "inicioMs": 95000,
-      "finMs": 95400
+      "texto": "Te",
+      "inicioMs": 49733,
+      "finMs": 49800
+    },
+    {
+      "texto": "leemos.",
+      "inicioMs": 49867,
+      "finMs": 50400
+    },
+    {
+      "texto": "Estos",
+      "inicioMs": 50740,
+      "finMs": 51133
+    },
+    {
+      "texto": "y",
+      "inicioMs": 51200,
+      "finMs": 51233
+    },
+    {
+      "texto": "otros",
+      "inicioMs": 51267,
+      "finMs": 51467
+    },
+    {
+      "texto": "datos,",
+      "inicioMs": 51667,
+      "finMs": 52000
+    },
+    {
+      "texto": "encontralos",
+      "inicioMs": 52100,
+      "finMs": 52600
     },
     {
       "texto": "en",
-      "inicioMs": 95467,
-      "finMs": 95533
+      "inicioMs": 52633,
+      "finMs": 52667
+    },
+    {
+      "texto": "la",
+      "inicioMs": 52733,
+      "finMs": 52800
+    },
+    {
+      "texto": "página",
+      "inicioMs": 52911,
+      "finMs": 53133
+    },
+    {
+      "texto": "de",
+      "inicioMs": 53200,
+      "finMs": 53333
     },
     {
       "texto": "datina.com.ar.",
-      "inicioMs": 95633,
-      "finMs": 97201
+      "inicioMs": 53533,
+      "finMs": 55338
     }
   ]
 }

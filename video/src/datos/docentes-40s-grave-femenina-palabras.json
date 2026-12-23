@@ -1,1262 +1,765 @@
 [
   {
-    "text": "Un",
+    "text": "¿Dónde",
     "startMs": 0,
-    "endMs": 100,
+    "endMs": 267,
     "timestampMs": 0,
     "confidence": 1
   },
   {
-    "text": "maestro",
-    "startMs": 133,
-    "endMs": 533,
-    "timestampMs": 133,
-    "confidence": 1
-  },
-  {
     "text": "cobra",
-    "startMs": 600,
-    "endMs": 880,
-    "timestampMs": 600,
-    "confidence": 1
-  },
-  {
-    "text": "hoy",
-    "startMs": 933,
-    "endMs": 1133,
-    "timestampMs": 933,
+    "startMs": 333,
+    "endMs": 533,
+    "timestampMs": 333,
     "confidence": 1
   },
   {
     "text": "menos",
-    "startMs": 1200,
-    "endMs": 1533,
-    "timestampMs": 1200,
-    "confidence": 1
-  },
-  {
-    "text": "que",
-    "startMs": 1600,
-    "endMs": 1667,
-    "timestampMs": 1600,
-    "confidence": 1
-  },
-  {
-    "text": "hace",
-    "startMs": 1700,
-    "endMs": 1933,
-    "timestampMs": 1700,
-    "confidence": 1
-  },
-  {
-    "text": "20",
-    "startMs": 2000,
-    "endMs": 2267,
-    "timestampMs": 2000,
-    "confidence": 1
-  },
-  {
-    "text": "años.",
-    "startMs": 2400,
-    "endMs": 3033,
-    "timestampMs": 2400,
-    "confidence": 1
-  },
-  {
-    "text": "¿Cuánto",
-    "startMs": 3267,
-    "endMs": 3500,
-    "timestampMs": 3267,
-    "confidence": 1
-  },
-  {
-    "text": "cobra",
-    "startMs": 3533,
-    "endMs": 3800,
-    "timestampMs": 3533,
+    "startMs": 600,
+    "endMs": 867,
+    "timestampMs": 600,
     "confidence": 1
   },
   {
     "text": "un",
-    "startMs": 3833,
-    "endMs": 3867,
-    "timestampMs": 3833,
+    "startMs": 933,
+    "endMs": 1000,
+    "timestampMs": 933,
     "confidence": 1
   },
   {
     "text": "maestro",
-    "startMs": 3933,
-    "endMs": 4267,
-    "timestampMs": 3933,
+    "startMs": 1067,
+    "endMs": 1400,
+    "timestampMs": 1067,
     "confidence": 1
   },
   {
     "text": "en",
-    "startMs": 4333,
-    "endMs": 4400,
-    "timestampMs": 4333,
+    "startMs": 1433,
+    "endMs": 1467,
+    "timestampMs": 1433,
     "confidence": 1
   },
   {
-    "text": "cada",
-    "startMs": 4444,
-    "endMs": 4533,
-    "timestampMs": 4444,
+    "text": "la",
+    "startMs": 1500,
+    "endMs": 1533,
+    "timestampMs": 1500,
     "confidence": 1
   },
   {
-    "text": "provincia?",
-    "startMs": 4600,
-    "endMs": 5200,
-    "timestampMs": 4600,
+    "text": "Argentina?",
+    "startMs": 1800,
+    "endMs": 2300,
+    "timestampMs": 1800,
     "confidence": 1
   },
   {
     "text": "En",
-    "startMs": 5800,
-    "endMs": 5933,
-    "timestampMs": 5800,
+    "startMs": 2533,
+    "endMs": 2600,
+    "timestampMs": 2533,
     "confidence": 1
   },
   {
-    "text": "septiembre",
-    "startMs": 6000,
-    "endMs": 6333,
-    "timestampMs": 6000,
+    "text": "Misiones:",
+    "startMs": 2667,
+    "endMs": 3600,
+    "timestampMs": 2667,
     "confidence": 1
   },
   {
-    "text": "de",
-    "startMs": 6400,
-    "endMs": 6467,
-    "timestampMs": 6400,
+    "text": "1.090.000",
+    "startMs": 3633,
+    "endMs": 4600,
+    "timestampMs": 3633,
     "confidence": 1
   },
   {
-    "text": "2026,",
-    "startMs": 6533,
-    "endMs": 7800,
-    "timestampMs": 6533,
+    "text": "pesos",
+    "startMs": 4667,
+    "endMs": 4933,
+    "timestampMs": 4667,
     "confidence": 1
   },
   {
-    "text": "un",
-    "startMs": 7867,
-    "endMs": 7933,
-    "timestampMs": 7867,
+    "text": "brutos",
+    "startMs": 5000,
+    "endMs": 5267,
+    "timestampMs": 5000,
     "confidence": 1
   },
   {
-    "text": "maestro",
-    "startMs": 8000,
-    "endMs": 8333,
-    "timestampMs": 8000,
+    "text": "por",
+    "startMs": 5333,
+    "endMs": 5400,
+    "timestampMs": 5333,
     "confidence": 1
   },
   {
-    "text": "de",
-    "startMs": 8367,
-    "endMs": 8400,
-    "timestampMs": 8367,
-    "confidence": 1
-  },
-  {
-    "text": "grado",
-    "startMs": 8467,
-    "endMs": 8733,
-    "timestampMs": 8467,
+    "text": "mes,",
+    "startMs": 5467,
+    "endMs": 5867,
+    "timestampMs": 5467,
     "confidence": 1
   },
   {
     "text": "con",
-    "startMs": 8800,
-    "endMs": 8933,
-    "timestampMs": 8800,
+    "startMs": 5933,
+    "endMs": 6000,
+    "timestampMs": 5933,
     "confidence": 1
   },
   {
     "text": "10",
-    "startMs": 9000,
-    "endMs": 9200,
-    "timestampMs": 9000,
+    "startMs": 6067,
+    "endMs": 6267,
+    "timestampMs": 6067,
     "confidence": 1
   },
   {
     "text": "años",
-    "startMs": 9267,
-    "endMs": 9467,
-    "timestampMs": 9267,
+    "startMs": 6333,
+    "endMs": 6533,
+    "timestampMs": 6333,
     "confidence": 1
   },
   {
     "text": "de",
-    "startMs": 9500,
-    "endMs": 9533,
-    "timestampMs": 9500,
+    "startMs": 6567,
+    "endMs": 6600,
+    "timestampMs": 6567,
     "confidence": 1
   },
   {
-    "text": "antigüedad",
-    "startMs": 9600,
-    "endMs": 10133,
-    "timestampMs": 9600,
+    "text": "antigüedad.",
+    "startMs": 6667,
+    "endMs": 7200,
+    "timestampMs": 6667,
     "confidence": 1
   },
   {
-    "text": "cobró",
-    "startMs": 10467,
+    "text": "En",
+    "startMs": 7533,
+    "endMs": 7600,
+    "timestampMs": 7533,
+    "confidence": 1
+  },
+  {
+    "text": "Neuquén,",
+    "startMs": 7667,
+    "endMs": 8400,
+    "timestampMs": 7667,
+    "confidence": 1
+  },
+  {
+    "text": "2.410.000,",
+    "startMs": 8467,
+    "endMs": 10200,
+    "timestampMs": 8467,
+    "confidence": 1
+  },
+  {
+    "text": "sin",
+    "startMs": 10300,
+    "endMs": 10400,
+    "timestampMs": 10300,
+    "confidence": 1
+  },
+  {
+    "text": "contar",
+    "startMs": 10500,
     "endMs": 10667,
-    "timestampMs": 10467,
+    "timestampMs": 10500,
     "confidence": 1
   },
   {
-    "text": "en",
+    "text": "un",
     "startMs": 10733,
     "endMs": 10800,
     "timestampMs": 10733,
     "confidence": 1
   },
   {
-    "text": "promedio",
-    "startMs": 10900,
-    "endMs": 11267,
-    "timestampMs": 10900,
-    "confidence": 1
-  },
-  {
-    "text": "1.400.000",
-    "startMs": 11400,
-    "endMs": 12667,
-    "timestampMs": 11400,
-    "confidence": 1
-  },
-  {
-    "text": "pesos",
-    "startMs": 12800,
-    "endMs": 13067,
-    "timestampMs": 12800,
-    "confidence": 1
-  },
-  {
-    "text": "brutos",
-    "startMs": 13133,
-    "endMs": 13400,
-    "timestampMs": 13133,
-    "confidence": 1
-  },
-  {
-    "text": "por",
-    "startMs": 13467,
-    "endMs": 13533,
-    "timestampMs": 13467,
-    "confidence": 1
-  },
-  {
-    "text": "mes.",
-    "startMs": 13600,
-    "endMs": 13933,
-    "timestampMs": 13600,
-    "confidence": 1
-  },
-  {
-    "text": "Donde",
-    "startMs": 14467,
-    "endMs": 14667,
-    "timestampMs": 14467,
-    "confidence": 1
-  },
-  {
-    "text": "más",
-    "startMs": 14733,
-    "endMs": 14867,
-    "timestampMs": 14733,
-    "confidence": 1
-  },
-  {
-    "text": "se",
-    "startMs": 14933,
-    "endMs": 15000,
-    "timestampMs": 14933,
-    "confidence": 1
-  },
-  {
-    "text": "cobra",
-    "startMs": 15167,
-    "endMs": 15333,
-    "timestampMs": 15167,
-    "confidence": 1
-  },
-  {
-    "text": "es",
-    "startMs": 15467,
-    "endMs": 15600,
-    "timestampMs": 15467,
-    "confidence": 1
-  },
-  {
-    "text": "Neuquén:",
-    "startMs": 15667,
-    "endMs": 16467,
-    "timestampMs": 15667,
-    "confidence": 1
-  },
-  {
-    "text": "3.050.000",
-    "startMs": 16533,
-    "endMs": 17667,
-    "timestampMs": 16533,
-    "confidence": 1
-  },
-  {
-    "text": "pesos.",
-    "startMs": 17733,
-    "endMs": 18267,
-    "timestampMs": 17733,
-    "confidence": 1
-  },
-  {
-    "text": "Eso",
-    "startMs": 18733,
-    "endMs": 18867,
-    "timestampMs": 18733,
-    "confidence": 1
-  },
-  {
-    "text": "incluye",
-    "startMs": 18933,
-    "endMs": 19267,
-    "timestampMs": 18933,
-    "confidence": 1
-  },
-  {
-    "text": "un",
-    "startMs": 19300,
-    "endMs": 19333,
-    "timestampMs": 19300,
-    "confidence": 1
-  },
-  {
     "text": "pago",
-    "startMs": 19400,
-    "endMs": 19600,
-    "timestampMs": 19400,
+    "startMs": 10867,
+    "endMs": 11000,
+    "timestampMs": 10867,
     "confidence": 1
   },
   {
-    "text": "extraordinario",
-    "startMs": 19733,
-    "endMs": 20267,
-    "timestampMs": 19733,
+    "text": "extraordinario.",
+    "startMs": 11067,
+    "endMs": 11967,
+    "timestampMs": 11067,
     "confidence": 1
   },
   {
-    "text": "de",
-    "startMs": 20333,
-    "endMs": 20400,
-    "timestampMs": 20333,
-    "confidence": 1
-  },
-  {
-    "text": "645",
-    "startMs": 20467,
-    "endMs": 21667,
-    "timestampMs": 20467,
-    "confidence": 1
-  },
-  {
-    "text": "mil",
-    "startMs": 21800,
-    "endMs": 21867,
-    "timestampMs": 21800,
-    "confidence": 1
-  },
-  {
-    "text": "pesos.",
-    "startMs": 22000,
-    "endMs": 22800,
-    "timestampMs": 22000,
-    "confidence": 1
-  },
-  {
-    "text": "Sin",
-    "startMs": 22900,
-    "endMs": 23000,
-    "timestampMs": 22900,
-    "confidence": 1
-  },
-  {
-    "text": "él,",
-    "startMs": 23100,
-    "endMs": 23367,
-    "timestampMs": 23100,
-    "confidence": 1
-  },
-  {
-    "text": "son",
-    "startMs": 23533,
-    "endMs": 23667,
-    "timestampMs": 23533,
-    "confidence": 1
-  },
-  {
-    "text": "2.410.000,",
-    "startMs": 23800,
-    "endMs": 25667,
-    "timestampMs": 23800,
-    "confidence": 1
-  },
-  {
-    "text": "y",
-    "startMs": 25700,
-    "endMs": 25733,
-    "timestampMs": 25700,
-    "confidence": 1
-  },
-  {
-    "text": "sigue",
-    "startMs": 25800,
-    "endMs": 26000,
-    "timestampMs": 25800,
-    "confidence": 1
-  },
-  {
-    "text": "primera.",
-    "startMs": 26067,
-    "endMs": 26533,
-    "timestampMs": 26067,
-    "confidence": 1
-  },
-  {
-    "text": "Le",
-    "startMs": 27133,
-    "endMs": 27200,
-    "timestampMs": 27133,
-    "confidence": 1
-  },
-  {
-    "text": "siguen",
-    "startMs": 27267,
-    "endMs": 27467,
-    "timestampMs": 27267,
-    "confidence": 1
-  },
-  {
-    "text": "Santa",
-    "startMs": 27533,
-    "endMs": 27733,
-    "timestampMs": 27533,
-    "confidence": 1
-  },
-  {
-    "text": "Cruz",
-    "startMs": 27867,
-    "endMs": 28133,
-    "timestampMs": 27867,
-    "confidence": 1
-  },
-  {
-    "text": "y",
-    "startMs": 28200,
-    "endMs": 28267,
-    "timestampMs": 28200,
-    "confidence": 1
-  },
-  {
-    "text": "Tierra",
-    "startMs": 28333,
-    "endMs": 28533,
-    "timestampMs": 28333,
-    "confidence": 1
-  },
-  {
-    "text": "del",
-    "startMs": 28600,
-    "endMs": 28667,
-    "timestampMs": 28600,
-    "confidence": 1
-  },
-  {
-    "text": "Fuego:",
-    "startMs": 28733,
-    "endMs": 29467,
-    "timestampMs": 28733,
-    "confidence": 1
-  },
-  {
-    "text": "las",
-    "startMs": 29533,
-    "endMs": 29667,
-    "timestampMs": 29533,
-    "confidence": 1
-  },
-  {
-    "text": "tres",
-    "startMs": 29733,
-    "endMs": 29867,
-    "timestampMs": 29733,
-    "confidence": 1
-  },
-  {
-    "text": "que",
-    "startMs": 29933,
-    "endMs": 30000,
-    "timestampMs": 29933,
-    "confidence": 1
-  },
-  {
-    "text": "más",
-    "startMs": 30067,
-    "endMs": 30267,
-    "timestampMs": 30067,
-    "confidence": 1
-  },
-  {
-    "text": "pagan",
-    "startMs": 30333,
-    "endMs": 30600,
-    "timestampMs": 30333,
-    "confidence": 1
-  },
-  {
-    "text": "están",
-    "startMs": 30733,
-    "endMs": 30933,
-    "timestampMs": 30733,
-    "confidence": 1
-  },
-  {
-    "text": "en",
-    "startMs": 31000,
-    "endMs": 31067,
-    "timestampMs": 31000,
+    "text": "Pero",
+    "startMs": 12133,
+    "endMs": 12267,
+    "timestampMs": 12133,
     "confidence": 1
   },
   {
     "text": "la",
+    "startMs": 12300,
+    "endMs": 12333,
+    "timestampMs": 12300,
+    "confidence": 1
+  },
+  {
+    "text": "canasta",
+    "startMs": 12400,
+    "endMs": 12733,
+    "timestampMs": 12400,
+    "confidence": 1
+  },
+  {
+    "text": "básica",
+    "startMs": 12767,
+    "endMs": 13067,
+    "timestampMs": 12767,
+    "confidence": 1
+  },
+  {
+    "text": "patagónica",
+    "startMs": 13167,
+    "endMs": 13733,
+    "timestampMs": 13167,
+    "confidence": 1
+  },
+  {
+    "text": "supera",
+    "startMs": 13867,
+    "endMs": 14133,
+    "timestampMs": 13867,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 14200,
+    "endMs": 14267,
+    "timestampMs": 14200,
+    "confidence": 1
+  },
+  {
+    "text": "40%",
+    "startMs": 14300,
+    "endMs": 15133,
+    "timestampMs": 14300,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 15167,
+    "endMs": 15200,
+    "timestampMs": 15167,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 15233,
+    "endMs": 15267,
+    "timestampMs": 15233,
+    "confidence": 1
+  },
+  {
+    "text": "del",
+    "startMs": 15333,
+    "endMs": 15400,
+    "timestampMs": 15333,
+    "confidence": 1
+  },
+  {
+    "text": "Noreste.",
+    "startMs": 15467,
+    "endMs": 16100,
+    "timestampMs": 15467,
+    "confidence": 1
+  },
+  {
+    "text": "Con",
+    "startMs": 16267,
+    "endMs": 16333,
+    "timestampMs": 16267,
+    "confidence": 1
+  },
+  {
+    "text": "eso",
+    "startMs": 16400,
+    "endMs": 16533,
+    "timestampMs": 16400,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 16567,
+    "endMs": 16600,
+    "timestampMs": 16567,
+    "confidence": 1
+  },
+  {
+    "text": "cuenta,",
+    "startMs": 16667,
+    "endMs": 17133,
+    "timestampMs": 16667,
+    "confidence": 1
+  },
+  {
+    "text": "el",
+    "startMs": 17200,
+    "endMs": 17267,
+    "timestampMs": 17200,
+    "confidence": 1
+  },
+  {
+    "text": "sueldo",
+    "startMs": 17333,
+    "endMs": 17533,
+    "timestampMs": 17333,
+    "confidence": 1
+  },
+  {
+    "text": "de",
+    "startMs": 17600,
+    "endMs": 17667,
+    "timestampMs": 17600,
+    "confidence": 1
+  },
+  {
+    "text": "Neuquén",
+    "startMs": 17700,
+    "endMs": 18067,
+    "timestampMs": 17700,
+    "confidence": 1
+  },
+  {
+    "text": "compra",
+    "startMs": 18133,
+    "endMs": 18333,
+    "timestampMs": 18133,
+    "confidence": 1
+  },
+  {
+    "text": "58%",
+    "startMs": 18467,
+    "endMs": 19600,
+    "timestampMs": 18467,
+    "confidence": 1
+  },
+  {
+    "text": "más.",
+    "startMs": 19667,
+    "endMs": 20133,
+    "timestampMs": 19667,
+    "confidence": 1
+  },
+  {
+    "text": "Descontada",
+    "startMs": 20333,
+    "endMs": 20800,
+    "timestampMs": 20333,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 20833,
+    "endMs": 20867,
+    "timestampMs": 20833,
+    "confidence": 1
+  },
+  {
+    "text": "inflación,",
+    "startMs": 20900,
+    "endMs": 21600,
+    "timestampMs": 20900,
+    "confidence": 1
+  },
+  {
+    "text": "un",
+    "startMs": 21667,
+    "endMs": 21733,
+    "timestampMs": 21667,
+    "confidence": 1
+  },
+  {
+    "text": "maestro",
+    "startMs": 21800,
+    "endMs": 22067,
+    "timestampMs": 21800,
+    "confidence": 1
+  },
+  {
+    "text": "promedio",
+    "startMs": 22133,
+    "endMs": 22533,
+    "timestampMs": 22133,
+    "confidence": 1
+  },
+  {
+    "text": "gana",
+    "startMs": 22600,
+    "endMs": 22800,
+    "timestampMs": 22600,
+    "confidence": 1
+  },
+  {
+    "text": "12,4%",
+    "startMs": 22867,
+    "endMs": 24133,
+    "timestampMs": 22867,
+    "confidence": 1
+  },
+  {
+    "text": "menos",
+    "startMs": 24267,
+    "endMs": 24467,
+    "timestampMs": 24267,
+    "confidence": 1
+  },
+  {
+    "text": "que",
+    "startMs": 24533,
+    "endMs": 24600,
+    "timestampMs": 24533,
+    "confidence": 1
+  },
+  {
+    "text": "hace",
+    "startMs": 24633,
+    "endMs": 24800,
+    "timestampMs": 24633,
+    "confidence": 1
+  },
+  {
+    "text": "20",
+    "startMs": 24867,
+    "endMs": 25133,
+    "timestampMs": 24867,
+    "confidence": 1
+  },
+  {
+    "text": "años.",
+    "startMs": 25267,
+    "endMs": 25767,
+    "timestampMs": 25267,
+    "confidence": 1
+  },
+  {
+    "text": "Frente",
+    "startMs": 25933,
+    "endMs": 26133,
+    "timestampMs": 25933,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 26200,
+    "endMs": 26233,
+    "timestampMs": 26200,
+    "confidence": 1
+  },
+  {
+    "text": "2015,",
+    "startMs": 26267,
+    "endMs": 27067,
+    "timestampMs": 26267,
+    "confidence": 1
+  },
+  {
+    "text": "su",
+    "startMs": 27100,
+    "endMs": 27133,
+    "timestampMs": 27100,
+    "confidence": 1
+  },
+  {
+    "text": "mejor",
+    "startMs": 27200,
+    "endMs": 27400,
+    "timestampMs": 27200,
+    "confidence": 1
+  },
+  {
+    "text": "momento,",
+    "startMs": 27467,
+    "endMs": 28133,
+    "timestampMs": 27467,
+    "confidence": 1
+  },
+  {
+    "text": "la",
+    "startMs": 28167,
+    "endMs": 28200,
+    "timestampMs": 28167,
+    "confidence": 1
+  },
+  {
+    "text": "caída",
+    "startMs": 28267,
+    "endMs": 28600,
+    "timestampMs": 28267,
+    "confidence": 1
+  },
+  {
+    "text": "llega",
+    "startMs": 28667,
+    "endMs": 28867,
+    "timestampMs": 28667,
+    "confidence": 1
+  },
+  {
+    "text": "a",
+    "startMs": 28900,
+    "endMs": 28933,
+    "timestampMs": 28900,
+    "confidence": 1
+  },
+  {
+    "text": "29,9%.",
+    "startMs": 29000,
+    "endMs": 31000,
+    "timestampMs": 29000,
+    "confidence": 1
+  },
+  {
+    "text": "Entonces:",
     "startMs": 31100,
-    "endMs": 31133,
+    "endMs": 31933,
     "timestampMs": 31100,
     "confidence": 1
   },
   {
-    "text": "Patagonia.",
-    "startMs": 31200,
-    "endMs": 32000,
-    "timestampMs": 31200,
+    "text": "dónde",
+    "startMs": 32000,
+    "endMs": 32200,
+    "timestampMs": 32000,
     "confidence": 1
   },
   {
-    "text": "En",
-    "startMs": 32267,
-    "endMs": 32333,
-    "timestampMs": 32267,
+    "text": "enseña",
+    "startMs": 32367,
+    "endMs": 32733,
+    "timestampMs": 32367,
     "confidence": 1
   },
   {
-    "text": "el",
-    "startMs": 32400,
-    "endMs": 32467,
-    "timestampMs": 32400,
+    "text": "cambia",
+    "startMs": 32867,
+    "endMs": 33133,
+    "timestampMs": 32867,
     "confidence": 1
   },
   {
-    "text": "otro",
-    "startMs": 32533,
-    "endMs": 32633,
-    "timestampMs": 32533,
-    "confidence": 1
-  },
-  {
-    "text": "extremo",
-    "startMs": 32667,
-    "endMs": 33067,
-    "timestampMs": 32667,
-    "confidence": 1
-  },
-  {
-    "text": "está",
+    "text": "mucho",
     "startMs": 33200,
-    "endMs": 33367,
+    "endMs": 33400,
     "timestampMs": 33200,
     "confidence": 1
   },
   {
-    "text": "Misiones,",
-    "startMs": 33400,
-    "endMs": 34200,
-    "timestampMs": 33400,
+    "text": "el",
+    "startMs": 33433,
+    "endMs": 33467,
+    "timestampMs": 33433,
     "confidence": 1
   },
   {
-    "text": "con",
-    "startMs": 34267,
-    "endMs": 34333,
-    "timestampMs": 34267,
+    "text": "sueldo,",
+    "startMs": 33533,
+    "endMs": 34133,
+    "timestampMs": 33533,
     "confidence": 1
   },
   {
-    "text": "1.090.000",
-    "startMs": 34367,
-    "endMs": 35333,
-    "timestampMs": 34367,
+    "text": "pero",
+    "startMs": 34200,
+    "endMs": 34300,
+    "timestampMs": 34200,
     "confidence": 1
   },
   {
-    "text": "pesos.",
+    "text": "en",
+    "startMs": 34333,
+    "endMs": 34400,
+    "timestampMs": 34333,
+    "confidence": 1
+  },
+  {
+    "text": "promedio",
+    "startMs": 34500,
+    "endMs": 34867,
+    "timestampMs": 34500,
+    "confidence": 1
+  },
+  {
+    "text": "todavía",
+    "startMs": 35000,
+    "endMs": 35400,
+    "timestampMs": 35000,
+    "confidence": 1
+  },
+  {
+    "text": "no",
     "startMs": 35467,
-    "endMs": 35933,
+    "endMs": 35533,
     "timestampMs": 35467,
     "confidence": 1
   },
   {
-    "text": "Sin",
-    "startMs": 36467,
-    "endMs": 36600,
-    "timestampMs": 36467,
+    "text": "se",
+    "startMs": 35600,
+    "endMs": 35667,
+    "timestampMs": 35600,
     "confidence": 1
   },
   {
-    "text": "el",
+    "text": "recuperó.",
+    "startMs": 35733,
+    "endMs": 36533,
+    "timestampMs": 35733,
+    "confidence": 1
+  },
+  {
+    "text": "¿Y",
+    "startMs": 36556,
+    "endMs": 36600,
+    "timestampMs": 36556,
+    "confidence": 1
+  },
+  {
+    "text": "en",
     "startMs": 36633,
     "endMs": 36667,
     "timestampMs": 36633,
     "confidence": 1
   },
   {
-    "text": "pago",
+    "text": "tu",
     "startMs": 36733,
-    "endMs": 36867,
+    "endMs": 36800,
     "timestampMs": 36733,
     "confidence": 1
   },
   {
-    "text": "extraordinario,",
-    "startMs": 36933,
-    "endMs": 37933,
-    "timestampMs": 36933,
-    "confidence": 1
-  },
-  {
-    "text": "en",
-    "startMs": 37967,
-    "endMs": 38000,
-    "timestampMs": 37967,
-    "confidence": 1
-  },
-  {
-    "text": "Neuquén",
-    "startMs": 38067,
-    "endMs": 38400,
-    "timestampMs": 38067,
-    "confidence": 1
-  },
-  {
-    "text": "se",
-    "startMs": 38467,
-    "endMs": 38533,
-    "timestampMs": 38467,
-    "confidence": 1
-  },
-  {
-    "text": "cobra",
-    "startMs": 38600,
-    "endMs": 38800,
-    "timestampMs": 38600,
-    "confidence": 1
-  },
-  {
-    "text": "más",
-    "startMs": 38933,
-    "endMs": 39067,
-    "timestampMs": 38933,
-    "confidence": 1
-  },
-  {
-    "text": "del",
-    "startMs": 39133,
-    "endMs": 39267,
-    "timestampMs": 39133,
-    "confidence": 1
-  },
-  {
-    "text": "doble",
-    "startMs": 39333,
-    "endMs": 39533,
-    "timestampMs": 39333,
-    "confidence": 1
-  },
-  {
-    "text": "que",
-    "startMs": 39600,
-    "endMs": 39667,
-    "timestampMs": 39600,
-    "confidence": 1
-  },
-  {
-    "text": "en",
-    "startMs": 39700,
-    "endMs": 39733,
-    "timestampMs": 39700,
-    "confidence": 1
-  },
-  {
-    "text": "Misiones.",
-    "startMs": 39800,
-    "endMs": 40400,
-    "timestampMs": 39800,
-    "confidence": 1
-  },
-  {
-    "text": "Pero",
-    "startMs": 40867,
-    "endMs": 41000,
-    "timestampMs": 40867,
-    "confidence": 1
-  },
-  {
-    "text": "vivir",
-    "startMs": 41033,
-    "endMs": 41333,
-    "timestampMs": 41033,
-    "confidence": 1
-  },
-  {
-    "text": "no",
-    "startMs": 41533,
-    "endMs": 41600,
-    "timestampMs": 41533,
-    "confidence": 1
-  },
-  {
-    "text": "cuesta",
-    "startMs": 41667,
-    "endMs": 41933,
-    "timestampMs": 41667,
-    "confidence": 1
-  },
-  {
-    "text": "lo",
-    "startMs": 42000,
-    "endMs": 42067,
-    "timestampMs": 42000,
-    "confidence": 1
-  },
-  {
-    "text": "mismo:",
-    "startMs": 42100,
-    "endMs": 42800,
-    "timestampMs": 42100,
-    "confidence": 1
-  },
-  {
-    "text": "la",
-    "startMs": 42867,
-    "endMs": 42933,
-    "timestampMs": 42867,
-    "confidence": 1
-  },
-  {
-    "text": "canasta",
-    "startMs": 43000,
-    "endMs": 43267,
-    "timestampMs": 43000,
-    "confidence": 1
-  },
-  {
-    "text": "básica",
-    "startMs": 43333,
-    "endMs": 43600,
-    "timestampMs": 43333,
-    "confidence": 1
-  },
-  {
-    "text": "de",
-    "startMs": 43667,
-    "endMs": 43733,
-    "timestampMs": 43667,
-    "confidence": 1
-  },
-  {
-    "text": "la",
-    "startMs": 43767,
-    "endMs": 43800,
-    "timestampMs": 43767,
-    "confidence": 1
-  },
-  {
-    "text": "Patagonia",
-    "startMs": 43867,
-    "endMs": 44400,
-    "timestampMs": 43867,
-    "confidence": 1
-  },
-  {
-    "text": "es",
-    "startMs": 44467,
-    "endMs": 44600,
-    "timestampMs": 44467,
-    "confidence": 1
-  },
-  {
-    "text": "40%",
-    "startMs": 44667,
-    "endMs": 45467,
-    "timestampMs": 44667,
-    "confidence": 1
-  },
-  {
-    "text": "más",
-    "startMs": 45667,
-    "endMs": 45800,
-    "timestampMs": 45667,
-    "confidence": 1
-  },
-  {
-    "text": "cara",
-    "startMs": 45867,
-    "endMs": 46067,
-    "timestampMs": 45867,
-    "confidence": 1
-  },
-  {
-    "text": "que",
-    "startMs": 46133,
-    "endMs": 46200,
-    "timestampMs": 46133,
-    "confidence": 1
-  },
-  {
-    "text": "la",
-    "startMs": 46233,
-    "endMs": 46267,
-    "timestampMs": 46233,
-    "confidence": 1
-  },
-  {
-    "text": "del",
-    "startMs": 46333,
-    "endMs": 46400,
-    "timestampMs": 46333,
-    "confidence": 1
-  },
-  {
-    "text": "Noreste.",
-    "startMs": 46467,
-    "endMs": 46933,
-    "timestampMs": 46467,
-    "confidence": 1
-  },
-  {
-    "text": "Con",
-    "startMs": 47400,
-    "endMs": 47467,
-    "timestampMs": 47400,
-    "confidence": 1
-  },
-  {
-    "text": "eso",
-    "startMs": 47533,
-    "endMs": 47667,
-    "timestampMs": 47533,
-    "confidence": 1
-  },
-  {
-    "text": "en",
-    "startMs": 47700,
-    "endMs": 47733,
-    "timestampMs": 47700,
-    "confidence": 1
-  },
-  {
-    "text": "cuenta,",
-    "startMs": 47800,
-    "endMs": 48400,
-    "timestampMs": 47800,
-    "confidence": 1
-  },
-  {
-    "text": "el",
-    "startMs": 48433,
-    "endMs": 48467,
-    "timestampMs": 48433,
-    "confidence": 1
-  },
-  {
-    "text": "sueldo",
-    "startMs": 48600,
-    "endMs": 48800,
-    "timestampMs": 48600,
-    "confidence": 1
-  },
-  {
-    "text": "de",
-    "startMs": 48833,
-    "endMs": 48867,
-    "timestampMs": 48833,
-    "confidence": 1
-  },
-  {
-    "text": "Neuquén",
-    "startMs": 48933,
-    "endMs": 49333,
-    "timestampMs": 48933,
-    "confidence": 1
-  },
-  {
-    "text": "compra",
-    "startMs": 49433,
-    "endMs": 49667,
-    "timestampMs": 49433,
-    "confidence": 1
-  },
-  {
-    "text": "58%",
-    "startMs": 49733,
-    "endMs": 50867,
-    "timestampMs": 49733,
-    "confidence": 1
-  },
-  {
-    "text": "más",
-    "startMs": 51000,
-    "endMs": 51133,
-    "timestampMs": 51000,
-    "confidence": 1
-  },
-  {
-    "text": "que",
-    "startMs": 51200,
-    "endMs": 51267,
-    "timestampMs": 51200,
-    "confidence": 1
-  },
-  {
-    "text": "el",
-    "startMs": 51300,
-    "endMs": 51333,
-    "timestampMs": 51300,
-    "confidence": 1
-  },
-  {
-    "text": "de",
-    "startMs": 51400,
-    "endMs": 51467,
-    "timestampMs": 51400,
-    "confidence": 1
-  },
-  {
-    "text": "Misiones.",
-    "startMs": 51500,
-    "endMs": 52300,
-    "timestampMs": 51500,
-    "confidence": 1
-  },
-  {
-    "text": "¿Y",
-    "startMs": 52533,
-    "endMs": 52623,
-    "timestampMs": 52533,
+    "text": "provincia,",
+    "startMs": 36867,
+    "endMs": 37467,
+    "timestampMs": 36867,
     "confidence": 1
   },
   {
     "text": "cuánto",
-    "startMs": 52667,
-    "endMs": 52933,
-    "timestampMs": 52667,
+    "startMs": 37500,
+    "endMs": 37700,
+    "timestampMs": 37500,
     "confidence": 1
   },
   {
-    "text": "menos",
-    "startMs": 53000,
-    "endMs": 53133,
-    "timestampMs": 53000,
+    "text": "cobra",
+    "startMs": 37733,
+    "endMs": 38000,
+    "timestampMs": 37733,
     "confidence": 1
   },
   {
-    "text": "que",
-    "startMs": 53200,
-    "endMs": 53267,
-    "timestampMs": 53200,
+    "text": "un",
+    "startMs": 38033,
+    "endMs": 38067,
+    "timestampMs": 38033,
     "confidence": 1
   },
   {
-    "text": "antes?",
-    "startMs": 53333,
-    "endMs": 53800,
-    "timestampMs": 53333,
+    "text": "maestro?",
+    "startMs": 38133,
+    "endMs": 38733,
+    "timestampMs": 38133,
     "confidence": 1
   },
   {
-    "text": "Descontada",
-    "startMs": 54200,
-    "endMs": 54667,
-    "timestampMs": 54200,
+    "text": "Te",
+    "startMs": 38933,
+    "endMs": 39000,
+    "timestampMs": 38933,
+    "confidence": 1
+  },
+  {
+    "text": "leemos.",
+    "startMs": 39067,
+    "endMs": 39700,
+    "timestampMs": 39067,
+    "confidence": 1
+  },
+  {
+    "text": "Estos",
+    "startMs": 39867,
+    "endMs": 40200,
+    "timestampMs": 39867,
+    "confidence": 1
+  },
+  {
+    "text": "y",
+    "startMs": 40233,
+    "endMs": 40267,
+    "timestampMs": 40233,
+    "confidence": 1
+  },
+  {
+    "text": "otros",
+    "startMs": 40367,
+    "endMs": 40467,
+    "timestampMs": 40367,
+    "confidence": 1
+  },
+  {
+    "text": "datos,",
+    "startMs": 40533,
+    "endMs": 41000,
+    "timestampMs": 40533,
+    "confidence": 1
+  },
+  {
+    "text": "encontralos",
+    "startMs": 41067,
+    "endMs": 41533,
+    "timestampMs": 41067,
+    "confidence": 1
+  },
+  {
+    "text": "en",
+    "startMs": 41600,
+    "endMs": 41667,
+    "timestampMs": 41600,
     "confidence": 1
   },
   {
     "text": "la",
-    "startMs": 54700,
-    "endMs": 54733,
-    "timestampMs": 54700,
+    "startMs": 41733,
+    "endMs": 41800,
+    "timestampMs": 41733,
     "confidence": 1
   },
   {
-    "text": "inflación,",
-    "startMs": 54800,
-    "endMs": 55600,
-    "timestampMs": 54800,
-    "confidence": 1
-  },
-  {
-    "text": "un",
-    "startMs": 55667,
-    "endMs": 55733,
-    "timestampMs": 55667,
-    "confidence": 1
-  },
-  {
-    "text": "maestro",
-    "startMs": 55800,
-    "endMs": 56133,
-    "timestampMs": 55800,
-    "confidence": 1
-  },
-  {
-    "text": "cobra",
-    "startMs": 56200,
-    "endMs": 56467,
-    "timestampMs": 56200,
-    "confidence": 1
-  },
-  {
-    "text": "hoy",
-    "startMs": 56500,
-    "endMs": 56733,
-    "timestampMs": 56500,
-    "confidence": 1
-  },
-  {
-    "text": "12,4%",
-    "startMs": 56867,
-    "endMs": 58200,
-    "timestampMs": 56867,
-    "confidence": 1
-  },
-  {
-    "text": "menos",
-    "startMs": 58267,
-    "endMs": 58533,
-    "timestampMs": 58267,
-    "confidence": 1
-  },
-  {
-    "text": "que",
-    "startMs": 58600,
-    "endMs": 58667,
-    "timestampMs": 58600,
-    "confidence": 1
-  },
-  {
-    "text": "hace",
-    "startMs": 58733,
-    "endMs": 58867,
-    "timestampMs": 58733,
-    "confidence": 1
-  },
-  {
-    "text": "20",
-    "startMs": 59000,
-    "endMs": 59267,
-    "timestampMs": 59000,
-    "confidence": 1
-  },
-  {
-    "text": "años,",
-    "startMs": 59333,
-    "endMs": 59933,
-    "timestampMs": 59333,
-    "confidence": 1
-  },
-  {
-    "text": "en",
-    "startMs": 59967,
-    "endMs": 60000,
-    "timestampMs": 59967,
-    "confidence": 1
-  },
-  {
-    "text": "septiembre",
-    "startMs": 60067,
-    "endMs": 60533,
-    "timestampMs": 60067,
+    "text": "página",
+    "startMs": 41911,
+    "endMs": 42133,
+    "timestampMs": 41911,
     "confidence": 1
   },
   {
     "text": "de",
-    "startMs": 60567,
-    "endMs": 60600,
-    "timestampMs": 60567,
-    "confidence": 1
-  },
-  {
-    "text": "2006.",
-    "startMs": 60667,
-    "endMs": 61867,
-    "timestampMs": 60667,
-    "confidence": 1
-  },
-  {
-    "text": "Y",
-    "startMs": 61900,
-    "endMs": 61933,
-    "timestampMs": 61900,
-    "confidence": 1
-  },
-  {
-    "text": "29,9%",
-    "startMs": 61967,
-    "endMs": 63400,
-    "timestampMs": 61967,
-    "confidence": 1
-  },
-  {
-    "text": "menos",
-    "startMs": 63533,
-    "endMs": 63800,
-    "timestampMs": 63533,
-    "confidence": 1
-  },
-  {
-    "text": "que",
-    "startMs": 63833,
-    "endMs": 63867,
-    "timestampMs": 63833,
-    "confidence": 1
-  },
-  {
-    "text": "en",
-    "startMs": 63933,
-    "endMs": 64000,
-    "timestampMs": 63933,
-    "confidence": 1
-  },
-  {
-    "text": "su",
-    "startMs": 64033,
-    "endMs": 64067,
-    "timestampMs": 64033,
-    "confidence": 1
-  },
-  {
-    "text": "mejor",
-    "startMs": 64133,
-    "endMs": 64400,
-    "timestampMs": 64133,
-    "confidence": 1
-  },
-  {
-    "text": "momento,",
-    "startMs": 64467,
-    "endMs": 65133,
-    "timestampMs": 64467,
-    "confidence": 1
-  },
-  {
-    "text": "en",
-    "startMs": 65200,
-    "endMs": 65267,
-    "timestampMs": 65200,
-    "confidence": 1
-  },
-  {
-    "text": "marzo",
-    "startMs": 65333,
-    "endMs": 65600,
-    "timestampMs": 65333,
-    "confidence": 1
-  },
-  {
-    "text": "de",
-    "startMs": 65667,
-    "endMs": 65733,
-    "timestampMs": 65667,
-    "confidence": 1
-  },
-  {
-    "text": "2015.",
-    "startMs": 65800,
-    "endMs": 66533,
-    "timestampMs": 65800,
-    "confidence": 1
-  },
-  {
-    "text": "¿Cuánto",
-    "startMs": 67000,
-    "endMs": 67267,
-    "timestampMs": 67000,
-    "confidence": 1
-  },
-  {
-    "text": "cobra",
-    "startMs": 67333,
-    "endMs": 67533,
-    "timestampMs": 67333,
-    "confidence": 1
-  },
-  {
-    "text": "un",
-    "startMs": 67600,
-    "endMs": 67667,
-    "timestampMs": 67600,
-    "confidence": 1
-  },
-  {
-    "text": "maestro",
-    "startMs": 67733,
-    "endMs": 68000,
-    "timestampMs": 67733,
-    "confidence": 1
-  },
-  {
-    "text": "en",
-    "startMs": 68033,
-    "endMs": 68067,
-    "timestampMs": 68033,
-    "confidence": 1
-  },
-  {
-    "text": "tu",
-    "startMs": 68133,
-    "endMs": 68167,
-    "timestampMs": 68133,
-    "confidence": 1
-  },
-  {
-    "text": "provincia?",
-    "startMs": 68200,
-    "endMs": 68733,
-    "timestampMs": 68200,
-    "confidence": 1
-  },
-  {
-    "text": "Buscalo",
-    "startMs": 69200,
-    "endMs": 69600,
-    "timestampMs": 69200,
-    "confidence": 1
-  },
-  {
-    "text": "en",
-    "startMs": 69667,
-    "endMs": 69733,
-    "timestampMs": 69667,
+    "startMs": 42267,
+    "endMs": 42400,
+    "timestampMs": 42267,
     "confidence": 1
   },
   {
     "text": "datina.com.ar.",
-    "startMs": 69867,
-    "endMs": 71600,
-    "timestampMs": 69867,
+    "startMs": 42533,
+    "endMs": 44067,
+    "timestampMs": 42533,
     "confidence": 1
   }
 ]
