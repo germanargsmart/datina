@@ -122,24 +122,33 @@ const CIERRE = [
   { id: "datina", texto: "Estos y otros datos, encontralos en la página de datina.com.ar.", pausa: 0 },
 ];
 const REG_DE = (r) => `de ${REG_NOMBRE[r]}`.replace(/^de el /, "del ");
+// Cuarta versión (pedido del autor del 23 de diciembre de 2026: "debería decir primero el promedio, y después lo otro",
+// con un guion parecido al primero): la pregunta, el promedio del país, la que más paga y la que menos, lo que cuesta vivir
+// en cada una, y el promedio frente a hace 20 años y a su mejor momento.
 const frases = [
-  { id: "pregunta", texto: "¿Dónde cobra menos un maestro en la Argentina?", pausa: 500 },
-  { id: "ultima", texto: `En ${bajo.nombre}: ${pesos(bajo.bruto)} brutos por mes, con 10 años de antigüedad.`, pausa: 600 },
-  { id: "primera", texto: `En ${top.nombre}, ${pesos(baseTop).replace(/ pesos$/, "")}${top.extra > 0 ? ", sin contar un pago extraordinario" : ""}.`, pausa: 700 },
-  { id: "costo", texto: `Pero la canasta básica ${REG_DE(cTop.region).replace(/^de la Patagonia$/, "patagónica")} supera en ${Math.round(caroPct)}% a la ${REG_DE(cBajo.region)}.`, pausa: 600 },
-  { id: "rinde", texto: `Con eso en cuenta, el sueldo de ${top.nombre} compra ${Math.round(rindePct)}% más.`, pausa: 900 },
-  { id: "tiempo", texto: `Descontada la inflación, un maestro promedio gana ${n1(Math.abs(vsHace))}% menos que hace ${ANIOS} años.`, pausa: 600 },
-  { id: "mejor", texto: `Frente a ${mejor.per.slice(0, 4)}, su mejor momento, la caída llega a ${n1(Math.abs(vsMejor))}%.`, pausa: 900 },
-  { id: "entonces", texto: "Entonces: dónde enseña cambia mucho el sueldo, pero en promedio todavía no se recuperó.", pausa: 1100 },
+  { id: "pregunta", texto: "¿Cuánto cobra un maestro en la Argentina?", pausa: 500 },
+  { id: "promedio", texto: `En promedio, ${pesos(pais.bruto)} brutos por mes, con 10 años de antigüedad.`, pausa: 700 },
+  { id: "depende", texto: "Pero depende mucho de la provincia.", pausa: 600 },
+  { id: "primera", texto: `Arriba de todo está ${top.nombre}: ${pesos(baseTop)}, sin contar un pago extraordinario.`, pausa: 600 },
+  { id: "ultima", texto: `En el otro extremo está ${bajo.nombre}, con ${pesos(bajo.bruto).replace(/ pesos$/, "")}.`, pausa: 800 },
+  { id: "costo", texto: `Claro que la canasta básica patagónica supera en ${Math.round(caroPct)}% a la ${REG_DE(cBajo.region)}.`, pausa: 500 },
+  { id: "rinde", texto: `Aun así, el sueldo de ${top.nombre} compra ${Math.round(rindePct)}% más que el de ${bajo.nombre}.`, pausa: 900 },
+  { id: "antes", texto: "¿Y cobran mejor que antes?", pausa: 500 },
+  { id: "tiempo", texto: `No. Descontada la inflación, ganan ${n1(Math.abs(vsHace))}% menos que hace ${ANIOS} años.`, pausa: 500 },
+  { id: "mejor", texto: `Y frente a ${mejor.per.slice(0, 4)}, su mejor momento, la caída es de ${n1(Math.abs(vsMejor))}%.`, pausa: 1000 },
+  { id: "entonces", texto: "Entonces: el lugar cambia mucho el sueldo, y el promedio todavía no se recuperó.", pausa: 1200 },
   { id: "comentarios", texto: "¿Y en tu provincia, cuánto cobra un maestro?", pausa: 300 },
   ...CIERRE,
 ];
+// "sin contar un pago extraordinario": sin él, sigue siendo la que más paga
+if (!(baseTop > prov[1].bruto)) throw new Error(`Sin el pago extraordinario, ${top.nombre} ya no es la que más paga`);
+if (cTop.region !== "Patagonia") throw new Error("La que más paga ya no está en la Patagonia: reescribir la frase de la canasta");
 if (!(baseTop / bajo.bruto > 2)) throw new Error(`${top.nombre} ya no cobra más del doble que ${bajo.nombre}: la pantalla lo dice`);
 for (const f of frases) {
   const n = f.texto.split(/\s+/).length;
   if (n > 14) throw new Error(`La frase "${f.id}" tiene ${n} palabras: partirla`);
 }
-controlarVariedad(frases, { tema: ["maest"] });
+controlarVariedad(frases, { tema: ["maest", "cobra"] });
 // lo que el video escribe en pantalla, con las mismas palabras que la voz
 const pantalla = {
   provincias: prov.map((p) => ({ codigo: p.codigo, nombre: p.nombre, valor: p.bruto, extra: p.extra })),
@@ -162,7 +171,7 @@ const pantalla = {
 if (frases.some((f) => f.texto.includes(";"))) throw new Error("Una frase tiene punto y coma");
 const palabras = frases.map((f) => f.texto).join(" ").split(/\s+/).length;
 const segundos = Math.round((palabras / 150) * 60 / 1.2 + frases.reduce((a, f) => a + f.pausa, 0) / 1000);
-writeFileSync(join(video, "src", "datos", "docentes-voz.json"), JSON.stringify({ trimestre: D.trim, palabras, temaVariedad: ["maest"], frases, pantalla }, null, 2) + "\n");
+writeFileSync(join(video, "src", "datos", "docentes-voz.json"), JSON.stringify({ trimestre: D.trim, palabras, temaVariedad: ["maest", "cobra"], frases, pantalla }, null, 2) + "\n");
 writeFileSync(
   join(video, "guiones", "docentes-voz.md"),
   `# Voz: ¿Cuánto cobra un maestro en cada provincia?\n\nLo escribe \`node scripts/guion-voz-docentes.mjs\` con el dato de ${D.trim}: no se edita a mano.\n\n` +
