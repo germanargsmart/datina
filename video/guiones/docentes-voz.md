@@ -2,29 +2,35 @@
 
 Lo escribe `node scripts/guion-voz-docentes.mjs` con el dato de septiembre de 2026: no se edita a mano.
 
-109 palabras, unos 43 segundos con la voz a 1,2 y las pausas.
+133 palabras, unos 53 segundos con la voz a 1,2 y las pausas.
 
-1. ¿Dónde cobra menos un maestro en la Argentina?
+1. ¿Cuánto cobra un maestro en la Argentina?
 
-2. En Misiones: 1.090.000 pesos brutos por mes, con 10 años de antigüedad.
+2. En promedio, 1.400.000 pesos brutos por mes, con 10 años de antigüedad.
 
-3. En Neuquén, 2.410.000, sin contar un pago extraordinario.
+3. Pero depende mucho de la provincia.
 
-4. Pero la canasta básica patagónica supera en 40% a la del Noreste.
+4. Arriba de todo está Neuquén: 2.410.000 pesos, sin contar un pago extraordinario.
 
-5. Con eso en cuenta, el sueldo de Neuquén compra 58% más.
+5. En el otro extremo está Misiones, con 1.090.000.
 
-6. Descontada la inflación, un maestro promedio gana 12,4% menos que hace 20 años.
+6. Claro que la canasta básica patagónica supera en 40% a la del Noreste.
 
-7. Frente a 2015, su mejor momento, la caída llega a 29,9%.
+7. Aun así, el sueldo de Neuquén compra 58% más que el de Misiones.
 
-8. Entonces: dónde enseña cambia mucho el sueldo, pero en promedio todavía no se recuperó.
+8. ¿Y cobran mejor que antes?
 
-9. ¿Y en tu provincia, cuánto cobra un maestro?
+9. No. Descontada la inflación, ganan 12,4% menos que hace 20 años.
 
-10. Te leemos.
+10. Y frente a 2015, su mejor momento, la caída es de 29,9%.
 
-11. Estos y otros datos, encontralos en la página de datina.com.ar.
+11. Entonces: el lugar cambia mucho el sueldo, y el promedio todavía no se recuperó.
+
+12. ¿Y en tu provincia, cuánto cobra un maestro?
+
+13. Te leemos.
+
+14. Estos y otros datos, encontralos en la página de datina.com.ar.
 
 ## Fuentes, para la pantalla y la descripción
 
