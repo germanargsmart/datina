@@ -38,6 +38,7 @@ const EXCEPCIONES = {
   "f-vias-mapa": "el mapa muestra el trazado y «Ver tabla», cada provincia, y el total del país, que contesta la pregunta, va en el texto",
   // revisadas una por una el 28 de octubre de 2026
   "f-isac": "es la variación interanual del último mes de la serie del gráfico: «Ver tabla» la da con dos decimales y signo",
+  "f-emae": "la vista inicial muestra cada sector en los últimos doce meses, y la cifra, el total de la economía frente al mismo mes del año anterior, que es la serie del minigráfico de los datos destacados",
   "f-insumos": "cuenta las barras del gráfico que están por encima de cero",
   "f-obra-publica": "el gráfico muestra el gasto por habitante de cada provincia, y el total del país, en los mismos pesos y el mismo año, va en el texto",
   "f-empleo-construccion": "el gráfico muestra los puestos cada 1.000 habitantes de cada provincia y la tabla, la cantidad de cada una: el total del país va en el texto",
@@ -175,7 +176,8 @@ for (const pg of PAGINAS) {
 await ch.cerrar(); servidor.close();
 // las de EXCEPCIONES cuya cifra a veces aparece de casualidad en otra celda de «Ver tabla», según el mes: no se pide sacarlas por eso
 // (16 de diciembre de 2026: con el ISAC de octubre, -3,2%, el mismo número estaba en otra fila y la actualización quedó en rojo)
-const A_VECES = new Set(["f-isac"]);
+// (23 de diciembre de 2026: lo mismo con el EMAE. El -1,2% de septiembre estaba de casualidad en un sector y el -1,8% de octubre no)
+const A_VECES = new Set(["f-isac", "f-emae"]);
 for (const id of Object.keys(EXCEPCIONES)) if (!usadas.has(id) && !A_VECES.has(id)) fallas.push(`${id} está en una lista pero su cifra ya está en la vista inicial: sacarla`);
 for (const id of Object.keys(SIN_CIFRA)) if (!usadas.has(id)) fallas.push(`${id} está en SIN_CIFRA pero tiene cifra destacada o ya no existe: sacarla`);
 if (fallas.length) {

@@ -1,5 +1,5 @@
 {
- "datos_actualizados": "16/12/2026",
+ "datos_actualizados": "23/12/2026",
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "indicadores": [
@@ -474,8 +474,8 @@
    "unidad": "% de la población en edad de terminarlo",
    "fuente": "Banco Mundial (SE.SEC.CMPT.LO.ZS), Instituto de Estadística de la UNESCO",
    "desde": "1999",
-   "hasta": "2023",
-   "filas": 25,
+   "hasta": "2024",
+   "filas": 26,
    "jurisdicciones": [
     "00"
    ],
@@ -1851,8 +1851,8 @@
    "unidad": "índice, 2004 = 100",
    "fuente": "INDEC, Estimador Mensual de Actividad Económica",
    "desde": "2004-01",
-   "hasta": "2026-09",
-   "filas": 273,
+   "hasta": "2026-10",
+   "filas": 274,
    "jurisdicciones": [
     "00"
    ],
@@ -3869,8 +3869,8 @@
    "unidad": "pesos corrientes por mes, promedio por puesto, con aguinaldo en junio y diciembre",
    "fuente": "OEDE, Secretaría de Trabajo (SIPA)",
    "desde": "2017-01",
-   "hasta": "2026-06",
-   "filas": 2850,
+   "hasta": "2026-09",
+   "filas": 2925,
    "jurisdicciones": [
     "00",
     "02",
@@ -3965,8 +3965,8 @@
    "unidad": "millones de dólares",
    "fuente": "BCRA, planilla de reservas internacionales y liquidez en moneda extranjera",
    "desde": "2007-01",
-   "hasta": "2026-10",
-   "filas": 238,
+   "hasta": "2026-11",
+   "filas": 239,
    "jurisdicciones": [
     "00"
    ],
@@ -4232,7 +4232,7 @@
    "fuente": "INDEC, Encuesta Permanente de Hogares",
    "desde": "1T2017",
    "hasta": "4T2025",
-   "filas": 41,
+   "filas": 42,
    "jurisdicciones": [
     "AGLO"
    ],

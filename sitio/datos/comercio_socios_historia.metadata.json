@@ -58,8 +58,8 @@
    "archivo": "datos/crudo/indec_api_comercio_exterior_exportacion_bienes_mes_pais.json",
    "nombre": "Exportaciones de bienes por rubros y países de destino, sumadas por mes y país (Catálogo API-INDEC)",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://api.indec.gob.ar/v1/comercio_exterior_exportacion_bienes"
   },
@@ -67,8 +67,8 @@
    "archivo": "datos/crudo/indec_api_comercio_exterior_importacion_bienes_mes_pais.json",
    "nombre": "Importaciones de bienes por uso económico y país de origen, sumadas por mes y país (Catálogo API-INDEC)",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://api.indec.gob.ar/v1/comercio_exterior_importacion_bienes"
   },
@@ -76,8 +76,8 @@
    "archivo": "datos/crudo/indec_api_comercio_exterior_nomenclaturas.json",
    "nombre": "Códigos y denominaciones de comercio exterior (Catálogo API-INDEC)",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://api.indec.gob.ar/v1/comercio_exterior_nomenclaturas"
   }
@@ -85,5 +85,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cómo cambiaron los principales socios comerciales de la Argentina? Con datos de INDEC, exportaciones e importaciones de bienes por país, vía el Catálogo API-INDEC. https://datina.com.ar/externo#f-socios-hist. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

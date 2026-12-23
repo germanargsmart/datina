@@ -29,17 +29,17 @@
   {
    "nombre": "sociedades",
    "tipo": "Número",
-   "valores": "91 a 11.220"
+   "valores": "92 a 11.205"
   },
   {
    "nombre": "sociedades_anterior",
    "tipo": "Número",
-   "valores": "85 a 9.431"
+   "valores": "85 a 9.422"
   },
   {
    "nombre": "pct_sas",
    "tipo": "Número",
-   "valores": "7,97 a 90,56"
+   "valores": "8,11 a 90,64"
   },
   {
    "nombre": "poblacion",
@@ -49,7 +49,7 @@
   {
    "nombre": "cada_100000",
    "tipo": "Número",
-   "valores": "15,62 a 364,32"
+   "valores": "16,22 a 363,84"
   }
  ],
  "unidades": [],
@@ -59,8 +59,8 @@
    "archivo": "datos/crudo/jus_sociedades_resumen.csv",
    "nombre": "Sociedades comerciales constituidas por año del contrato, provincia del domicilio fiscal y tipo",
    "organismo": "RNS",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://datos.jus.gob.ar/dataset/registro-nacional-de-sociedades"
   },
@@ -68,8 +68,8 @@
    "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
    "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
   }
@@ -77,5 +77,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Dónde se crean más empresas? Con datos de Registro Nacional de Sociedades, Ministerio de Justicia, e INDEC, proyecciones de población. https://datina.com.ar/empresas#f-sociedades. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

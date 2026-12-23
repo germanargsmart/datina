@@ -1,7 +1,7 @@
 {
  "tabla": "desocupacion_serie.csv",
  "titulo": "¿Cuánta gente busca trabajo y no consigue en cada ciudad?",
- "descripcion": "Tasa de desocupación en los 31 aglomerados urbanos de la EPH, promedio de los cuatro trimestres hasta el segundo de 2026, y en el total de los 31, trimestre a trimestre, del segundo trimestre de 2016 al segundo trimestre de 2026",
+ "descripcion": "Tasa de desocupación en los 31 aglomerados urbanos de la EPH, promedio de los cuatro trimestres hasta el tercero de 2026, y en el total de los 31, trimestre a trimestre, del segundo trimestre de 2016 al tercer trimestre de 2026",
  "seccion": "Trabajo",
  "ficha": "https://datina.com.ar/trabajo#f-desocupacion",
  "fuente": "INDEC, Encuesta Permanente de Hogares, mercado de trabajo, tasas e indicadores socioeconómicos.",
@@ -14,12 +14,12 @@
  "periodo": "",
  "anio_desde": 2016,
  "anio_hasta": 2026,
- "filas": 41,
+ "filas": 42,
  "columnas": [
   {
    "nombre": "periodo",
    "tipo": "Texto",
-   "valores": "41 valores distintos"
+   "valores": "42 valores distintos"
   },
   {
    "nombre": "desocupacion",
@@ -39,8 +39,8 @@
    "archivo": "datos/crudo/bm_SL.UEM.TOTL.ZS.json",
    "nombre": "Tasa de desocupación: Argentina y países de la OCDE",
    "organismo": "Banco Mundial",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://api.worldbank.org/v2/country/ARG;.../indicator/SL.UEM.TOTL.ZS?format=json"
   },
@@ -48,8 +48,8 @@
    "archivo": "datos/crudo/indec_eph_aglomerados.csv",
    "nombre": "Tasas de empleo y desocupación de los 31 aglomerados de la EPH, por trimestre desde 2016",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://www.indec.gob.ar/ftp/cuadros/sociedad/cuadros_eph_informe_{mes}_{anio}.xls"
   }
@@ -57,5 +57,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cuánta gente busca trabajo y no consigue en cada ciudad? Con datos de INDEC, Encuesta Permanente de Hogares, mercado de trabajo, tasas e indicadores socioeconómicos. https://datina.com.ar/trabajo#f-desocupacion. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

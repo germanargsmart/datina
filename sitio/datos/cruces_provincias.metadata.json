@@ -254,7 +254,7 @@
   {
    "nombre": "atn_hab",
    "tipo": "Número",
-   "valores": "243,58 a 33.123,08"
+   "valores": "244,12 a 33.175,85"
   },
   {
    "nombre": "transf_no_aut_hab",
@@ -319,7 +319,7 @@
   {
    "nombre": "salario",
    "tipo": "Número",
-   "valores": "1.377.564,66 a 4.094.578,93"
+   "valores": "1.524.600,48 a 4.488.821,8"
   },
   {
    "nombre": "salario_docente",
@@ -353,5 +353,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cómo se relacionan dos indicadores entre las provincias? Con datos de las de cada indicador, que figuran debajo del gráfico. https://datina.com.ar/cruces#f-cruces. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

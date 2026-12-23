@@ -1,7 +1,7 @@
 {
  "tabla": "canasta_crianza.csv",
  "titulo": "¿Cuánto cuesta por mes criar a un chico?",
- "descripcion": "Canasta de crianza por edad, en pesos por mes, octubre de 2026, mes a mes descontada la inflación desde enero de 2020, y frente al salario registrado de cada provincia, mayo de 2026",
+ "descripcion": "Canasta de crianza por edad, en pesos por mes, noviembre de 2026, mes a mes descontada la inflación desde enero de 2020, y frente al salario registrado de cada provincia, septiembre de 2026",
  "seccion": "Precios y actividad",
  "ficha": "https://datina.com.ar/economia#f-crianza",
  "fuente": "INDEC, valorización de la canasta de crianza (Catálogo API-INDEC) e índice de precios al consumidor, y Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
@@ -10,95 +10,95 @@
  ],
  "actualizacion": "Se actualiza cada mes.",
  "cobertura": "Sin desglose territorial",
- "periodo": "enero de 2020 a octubre de 2026",
+ "periodo": "enero de 2020 a noviembre de 2026",
  "anio_desde": 2020,
  "anio_hasta": 2026,
- "filas": 82,
+ "filas": 83,
  "columnas": [
   {
    "nombre": "periodo",
    "tipo": "Fecha",
-   "valores": "enero de 2020 a octubre de 2026"
+   "valores": "enero de 2020 a noviembre de 2026"
   },
   {
    "nombre": "bys_men1",
    "tipo": "Número",
-   "valores": "4.572,99 a 191.423,99"
+   "valores": "4.572,99 a 192.231"
   },
   {
    "nombre": "cuid_men1",
    "tipo": "Número",
-   "valores": "13.390,41 a 399.896,31"
+   "valores": "13.390,41 a 409.999"
   },
   {
    "nombre": "tot_men1",
    "tipo": "Número",
-   "valores": "17.963,41 a 591.320,3"
+   "valores": "17.963,41 a 602.230"
   },
   {
    "nombre": "bys_1a3",
    "tipo": "Número",
-   "valores": "5.904,8 a 247.173,2"
+   "valores": "5.904,8 a 248.216"
   },
   {
    "nombre": "cuid_1a3",
    "tipo": "Número",
-   "valores": "15.303,33 a 457.024,35"
+   "valores": "15.303,33 a 468.570"
   },
   {
    "nombre": "tot_1a3",
    "tipo": "Número",
-   "valores": "21.208,14 a 704.197,56"
+   "valores": "21.208,14 a 716.786"
   },
   {
    "nombre": "bys_4a5",
    "tipo": "Número",
-   "valores": "7.520,48 a 314.804,7"
+   "valores": "7.520,48 a 316.132"
   },
   {
    "nombre": "cuid_4a5",
    "tipo": "Número",
-   "valores": "9.564,58 a 285.640,22"
+   "valores": "9.564,58 a 292.856"
   },
   {
    "nombre": "tot_4a5",
    "tipo": "Número",
-   "valores": "17.085,06 a 600.444,93"
+   "valores": "17.085,06 a 608.989"
   },
   {
    "nombre": "bys_6a12",
    "tipo": "Número",
-   "valores": "9.329,18 a 390.516,44"
+   "valores": "9.329,18 a 392.164"
   },
   {
    "nombre": "cuid_6a12",
    "tipo": "Número",
-   "valores": "12.096 a 364.352,52"
+   "valores": "12.096 a 373.557"
   },
   {
    "nombre": "tot_6a12",
    "tipo": "Número",
-   "valores": "21.425,18 a 754.868,96"
+   "valores": "21.425,18 a 765.721"
   },
   {
    "nombre": "real_men1",
    "tipo": "Número",
-   "valores": "570.634 a 850.739"
+   "valores": "579.325 a 863.696"
   },
   {
    "nombre": "real_1a3",
    "tipo": "Número",
-   "valores": "679.981 a 1.001.698"
+   "valores": "690.338 a 1.016.956"
   },
   {
    "nombre": "real_4a5",
    "tipo": "Número",
-   "valores": "582.061 a 792.156"
+   "valores": "590.927 a 804.222"
   },
   {
    "nombre": "real_6a12",
    "tipo": "Número",
-   "valores": "731.643 a 998.866"
+   "valores": "742.787 a 1.014.080"
   }
  ],
  "unidades": [],
@@ -108,8 +108,8 @@
    "archivo": "datos/crudo/indec_api_canasta_crianza.json",
    "nombre": "Valorización de la canasta de crianza (Catálogo API-INDEC)",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://api.indec.gob.ar/v1/canasta-crianza"
   },
@@ -117,8 +117,8 @@
    "archivo": "datos/crudo/indec_ipc_divisiones.csv",
    "nombre": "Índice de precios al consumidor por región, división, categoría y bienes y servicios",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv"
   }
@@ -126,5 +126,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Cuánto cuesta por mes criar a un chico? Con datos de INDEC, valorización de la canasta de crianza (Catálogo API-INDEC) e índice de precios al consumidor, y Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA). https://datina.com.ar/economia#f-crianza. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

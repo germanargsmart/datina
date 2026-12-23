@@ -153,14 +153,14 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
     <article class="ficha" id="f-mayoristas">
       <h2>Do wholesale prices rise before consumer prices?</h2>
-      <p class="ficha-sub">Wholesale prices (IPIM), consumer prices (IPC) and the wholesale dollar, change over 12 months and level with December 2016 = 100, through October 2026</p>
+      <p class="ficha-sub">Wholesale prices (IPIM), consumer prices (IPC) and the wholesale dollar, change over 12 months and level with December 2016 = 100, through November 2026</p>
       <div class="conmutador" role="group" aria-label="Measure" data-g="mayoristas">
         <button type="button" data-m="doce" aria-pressed="true">Over 12 months</button>
         <button type="button" data-m="nivel" aria-pressed="false">Level</button>
       </div>
       <div class="grafico" data-g="mayoristas" data-forma="lineas"></div>
-      <p class="lead" data-t="mayoristas">Over the same 12 months, consumer prices rose 33.1% and the wholesale dollar 6.5%. Within wholesale prices, domestic products rose 31% and imported products 14.4%. An increase in wholesale prices in one month goes with an increase in consumer prices 3 months later (correlation of 0.68, strong). In the other direction the link is weaker: an increase in consumer prices goes less closely with an increase in wholesale prices 3 months later (0.44, moderate). That they move together does not prove that one causes the other: both may respond to the same general inflation.</p>
-      <p class="nota" data-t="mayoristas-nota">INDEC's domestic wholesale price index (IPIM) measures the prices of domestic and imported products sold in the domestic market. The consumer price index (IPC) measures what households pay, including services, which the IPIM does not count. The dollar is the Central Bank's reference wholesale rate, the last value of each month. Level: each series with December 2016 = 100, the first month of the national IPC. The correlation is a rank correlation between monthly increases, over 118 months since 2017: in the same month, it is 0.74. That one increase comes before another does not prove that it causes it.</p>
+      <p class="lead" data-t="mayoristas">Over the same 12 months, consumer prices rose 31.9% and the wholesale dollar 10.9%. Within wholesale prices, domestic products rose 28.6% and imported products 15.8%. An increase in wholesale prices in one month goes with an increase in consumer prices 3 months later (correlation of 0.68, strong). In the other direction the link is weaker: an increase in consumer prices goes less closely with an increase in wholesale prices 3 months later (0.45, moderate). That they move together does not prove that one causes the other: both may respond to the same general inflation.</p>
+      <p class="nota" data-t="mayoristas-nota">INDEC's domestic wholesale price index (IPIM) measures the prices of domestic and imported products sold in the domestic market. The consumer price index (IPC) measures what households pay, including services, which the IPIM does not count. The dollar is the Central Bank's reference wholesale rate, the last value of each month. Level: each series with December 2016 = 100, the first month of the national IPC. The correlation is a rank correlation between monthly increases, over 119 months since 2017: in the same month, it is 0.74. That one increase comes before another does not prove that it causes it.</p>
       <div class="pie"><span>Sources: INDEC (National Institute of Statistics and Censuses), domestic wholesale price index and consumer price index, and the Central Bank, reference wholesale exchange rate. Updated monthly.</span><a href="../datos/mayoristas_mensual.csv" download>Download table (CSV)</a></div>
     </article>
 
@@ -201,14 +201,14 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <!-- la canasta de crianza del INDEC, de su API (3 de noviembre de 2026) -->
     <article class="ficha" id="f-crianza">
       <h2>How much does it cost each month to raise a child?</h2>
-      <p class="ficha-sub">Child-rearing basket by age, in pesos a month, October 2026, month by month adjusted for inflation since January 2020, and compared with each province's average registered monthly salary, May 2026</p>
+      <p class="ficha-sub">Child-rearing basket by age, in pesos a month, November 2026, month by month adjusted for inflation since January 2020, and compared with each province's average registered monthly salary, September 2026</p>
       <div class="conmutador" role="group" aria-label="View" data-g="crianza" style="--n:3">
         <button type="button" data-m="edad" aria-pressed="true">By age</button>
         <button type="button" data-m="mes" aria-pressed="false">Month by month</button>
         <button type="button" data-m="salario" aria-pressed="false">Versus salary</button>
       </div>
       <div class="grafico" data-g="crianza" data-forma="barras" style="--filas:4"></div>
-      <p class="lead" data-t="crianza">Of the 754,868 pesos it cost in October 2026 to raise a child ages 6 to 12, 390,516 were goods and services and 364,352 the value of care time. It is the most expensive age. The least expensive is for children under 1, at 591,320 pesos. Care accounts for 67.6% of the total for children under 1 and 48.3% for ages 6 to 12.</p>
+      <p class="lead" data-t="crianza">Of the 765,721 pesos it cost in November 2026 to raise a child ages 6 to 12, 392,164 were goods and services and 373,557 the value of care time. It is the most expensive age. The least expensive is for children under 1, at 602,230 pesos. Care accounts for 68.1% of the total for children under 1 and 48.8% for ages 6 to 12.</p>
       <p class="nota" data-t="crianza-nota">INDEC's child-rearing basket measures the monthly cost of raising a child by age. Goods and services (food, clothing, health care, education, transportation and housing) come from the total basic basket. Care is the time the child needs from an adult, valued at the wage of domestic workers who care for people. It is not what any particular family spends but a benchmark, used for example to set child support payments. Month by month, in pesos of the latest month with price data, adjusted for inflation with the national consumer price index. Versus salary: the basket for ages 6 to 12 in the salary month divided by the average gross monthly salary of registered private-sector employees in each province (OEDE, with SIPA data), the latest month without the aguinaldo, a mandatory bonus of half a month's pay paid in June and December. The gross monthly salary includes the contributions deducted from the worker. The basket is built with Greater Buenos Aires prices and is the same for the whole country.</p>
       <div class="pie"><span>Sources: INDEC (National Institute of Statistics and Censuses), child-rearing basket (INDEC API catalog) and consumer price index, and the Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System). Updated monthly.</span><a href="../datos/canasta_crianza.csv" download>Download table (CSV)</a></div>
     </article>
@@ -217,7 +217,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <h2>How much has the purchasing power of registered wages changed?</h2>
       <p class="ficha-sub">Wage index for registered private-sector and public-sector workers, adjusted for inflation (December 2016 = 100), 2016 through 2026</p>
       <div class="grafico" data-g="salario-real" data-forma="lineas"></div>
-      <p class="lead" data-t="salario-real">In the public sector, the registered wage fell 1.6% in the 12 months through September 2026, adjusted for inflation. Before adjusting for inflation, according to INDEC's wage index, private-sector wages rose 31.2% and public-sector wages 31.2%, while prices rose 33.4%. Adjusted for inflation, compared with December 2016, private-sector wages are 19.6% lower and public-sector wages 34% lower. Adjusted for inflation, registered private-sector wages peaked in August 2017 and were lowest in March 2024.</p>
+      <p class="lead" data-t="salario-real">In the public sector, the registered wage fell 1.3% in the 12 months through October 2026, adjusted for inflation. Before adjusting for inflation, according to INDEC's wage index, private-sector wages rose 31.2% and public-sector wages 31.4%, while prices rose 33.1%. Adjusted for inflation, compared with December 2016, private-sector wages are 19.6% lower and public-sector wages 34% lower. Adjusted for inflation, registered private-sector wages peaked in August 2017 and were lowest in March 2024.</p>
       <p class="nota" data-t="salario-real-nota">INDEC's wage index divided by the national consumer price index, with December 2016 = 100, the first month of the national price index. The wage index has fixed weights: it measures how much wages change, not how much each person earns on average. INDEC also publishes one for the unregistered private sector, which the chart does not show: it comes from the Permanent Household Survey and arrives five months late, so it cannot be compared with prices in the same month. Average monthly salaries in each province are under Jobs: they are a different measure, the average per job from OEDE, and they can move differently.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), wage index and consumer price index. Updated monthly.</span><a href="../datos/salario_real_mensual.csv" download>Download table (CSV)</a></div>
     </article>
@@ -232,7 +232,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <button type="button" data-m="sector" aria-pressed="false">By sector</button>
       </div>
       <div class="grafico" data-g="emae" data-forma="lineas"></div>
-      <p class="lead" data-t="emae">Compared with the previous month and seasonally adjusted, activity rose 1.1%, according to INDEC's Monthly Economic Activity Estimator. Year to date, it rose 1% from the same months a year earlier, and over the past 12 months it rose 1.3%. In 2025, it rose 4.5%.</p>
+      <p class="lead" data-t="emae">Compared with the previous month and seasonally adjusted, activity was unchanged, according to INDEC's Monthly Economic Activity Estimator. Year to date, it rose 0.7% from the same months a year earlier, and over the past 12 months it rose 0.9%. In 2025, it rose 4.5%.</p>
       <p class="nota" data-t="emae-nota">INDEC's Monthly Economic Activity Estimator, base 2004 = 100: a provisional indicator of how gross domestic product changes at constant prices, built from partial information. INDEC revises the whole series with each release. The seasonally adjusted series removes the effect of the time of year, so each month can be compared with the previous one. By sector, the latest 12 months compared with the previous 12, because some sectors, such as fishing and agriculture, change a lot from one month to the next. The sector view does not include taxes net of subsidies, which INDEC adds to the total.</p>
       <div class="pie"><span>Source: INDEC (National Institute of Statistics and Censuses), Monthly Economic Activity Estimator. Updated monthly.</span><a href="../datos/actividad_mensual.csv" download>Download table (CSV)</a></div>
     </article>
@@ -411,9 +411,9 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="../datos/fichas.js?v=182e1e2f60" defer></script>
+<script src="../datos/fichas.js?v=5d7fe1a8ec" defer></script>
 <script src="../partes/economia.js?v=4ea3276139" defer></script>
-<script src="nucleo.js?v=57a207f97a" defer></script>
+<script src="nucleo.js?v=8048302d56" defer></script>
 <script src="comun.js?v=99f3e96b4c" defer></script>
 <script src="partes/economia.js?v=5f91db8d97" defer></script>
 <script src="../datina.js?v=b7a8852760" defer></script>

@@ -1,7 +1,7 @@
 {
  "tabla": "importaciones_origen.csv",
  "titulo": "¿De dónde vienen las importaciones?",
- "descripcion": "Importaciones de bienes por origen, en % del total, enero a octubre de 2026",
+ "descripcion": "Importaciones de bienes por origen, en % del total, enero a noviembre de 2026",
  "seccion": "Sector externo",
  "ficha": "https://datina.com.ar/externo#f-origen",
  "fuente": "INDEC, intercambio comercial argentino, importaciones por zona económica y país (provisorio).",
@@ -28,22 +28,22 @@
   {
    "nombre": "millones_usd",
    "tipo": "Número",
-   "valores": "15,72 a 14.772,91"
+   "valores": "16,47 a 16.438,27"
   },
   {
    "nombre": "millones_usd_anterior",
    "tipo": "Número",
-   "valores": "13,62 a 16.070,64"
+   "valores": "14,29 a 17.286,01"
   },
   {
    "nombre": "pct",
    "tipo": "Número",
-   "valores": "0,03 a 23,54"
+   "valores": "0,02 a 23,92"
   },
   {
    "nombre": "variacion",
    "tipo": "Número",
-   "valores": "-25,39 a 47,55"
+   "valores": "-26,33 a 45,91"
   }
  ],
  "unidades": [],
@@ -53,13 +53,13 @@
    "archivo": "datos/crudo/indec_ica_cuadros.xls",
    "nombre": "Anexo de cuadros del informe de intercambio comercial argentino (importaciones acumuladas por zona económica y país)",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok"
   }
  ],
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿De dónde vienen las importaciones? Con datos de INDEC, intercambio comercial argentino, importaciones por zona económica y país (provisorio). https://datina.com.ar/externo#f-origen. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

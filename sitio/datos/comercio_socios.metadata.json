@@ -1,7 +1,7 @@
 {
  "tabla": "comercio_socios.csv",
  "titulo": "¿Con qué países la Argentina vende más de lo que compra?",
- "descripcion": "Exportaciones e importaciones de bienes y su saldo con los 15 países con más comercio, en millones de dólares, noviembre de 2025 a octubre de 2026",
+ "descripcion": "Exportaciones e importaciones de bienes y su saldo con los 15 países con más comercio, en millones de dólares, diciembre de 2025 a noviembre de 2026",
  "seccion": "Sector externo",
  "ficha": "https://datina.com.ar/externo#f-socios",
  "fuente": "INDEC, exportaciones e importaciones de bienes por país, vía el Catálogo API-INDEC.",
@@ -33,22 +33,22 @@
   {
    "nombre": "exportaciones",
    "tipo": "Número",
-   "valores": "0 a 13.075,7"
+   "valores": "0 a 13.103,7"
   },
   {
    "nombre": "importaciones",
    "tipo": "Número",
-   "valores": "0 a 17.765,6"
+   "valores": "0 a 17.952,4"
   },
   {
    "nombre": "saldo",
    "tipo": "Número",
-   "valores": "-8.001,3 a 11.213,3"
+   "valores": "-8.492,4 a 11.270,2"
   },
   {
    "nombre": "intercambio",
    "tipo": "Número",
-   "valores": "0 a 28.868,3"
+   "valores": "0 a 28.982,8"
   }
  ],
  "unidades": [],
@@ -58,8 +58,8 @@
    "archivo": "datos/crudo/indec_api_comercio_exterior_exportacion_bienes_mes_pais.json",
    "nombre": "Exportaciones de bienes por rubros y países de destino, sumadas por mes y país (Catálogo API-INDEC)",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://api.indec.gob.ar/v1/comercio_exterior_exportacion_bienes"
   },
@@ -67,8 +67,8 @@
    "archivo": "datos/crudo/indec_api_comercio_exterior_importacion_bienes_mes_pais.json",
    "nombre": "Importaciones de bienes por uso económico y país de origen, sumadas por mes y país (Catálogo API-INDEC)",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://api.indec.gob.ar/v1/comercio_exterior_importacion_bienes"
   },
@@ -76,8 +76,8 @@
    "archivo": "datos/crudo/indec_api_comercio_exterior_nomenclaturas.json",
    "nombre": "Códigos y denominaciones de comercio exterior (Catálogo API-INDEC)",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://api.indec.gob.ar/v1/comercio_exterior_nomenclaturas"
   }
@@ -85,5 +85,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Con qué países la Argentina vende más de lo que compra? Con datos de INDEC, exportaciones e importaciones de bienes por país, vía el Catálogo API-INDEC. https://datina.com.ar/externo#f-socios. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

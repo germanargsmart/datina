@@ -8,8 +8,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-03",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 49688.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 51833.0
  },
  {
   "idVariable": 4,
@@ -20,8 +20,8 @@
   "unidadExpresion": "Pesos argentinos por dólar estadounidense",
   "moneda": "ML",
   "primerFechaInformada": "2010-06-01",
-  "ultFechaInformada": "2026-12-15",
-  "ultValorInformado": 1653.98
+  "ultFechaInformada": "2026-12-22",
+  "ultValorInformado": 1653.81
  },
  {
   "idVariable": 5,
@@ -32,8 +32,8 @@
   "unidadExpresion": "Pesos argentinos por dólar estadounidense",
   "moneda": "ML",
   "primerFechaInformada": "2002-03-04",
-  "ultFechaInformada": "2026-12-15",
-  "ultValorInformado": 1627.9758
+  "ultFechaInformada": "2026-12-22",
+  "ultValorInformado": 1627.707
  },
  {
   "idVariable": 7,
@@ -44,8 +44,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "1999-01-04",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 22.8125
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 23.25
  },
  {
   "idVariable": 8,
@@ -56,8 +56,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2017-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 23.375
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 23.6875
  },
  {
   "idVariable": 11,
@@ -68,8 +68,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "1999-01-05",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 24.07
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 22.61
  },
  {
   "idVariable": 12,
@@ -80,8 +80,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "1985-08-26",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 21.41
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 21.9
  },
  {
   "idVariable": 13,
@@ -92,8 +92,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2009-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 29.57
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 28.45
  },
  {
   "idVariable": 14,
@@ -104,8 +104,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-07-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 65.99
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 65.28
  },
  {
   "idVariable": 15,
@@ -116,8 +116,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 51677879.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 51367009.0
  },
  {
   "idVariable": 16,
@@ -128,8 +128,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 31037775.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 32124940.0
  },
  {
   "idVariable": 17,
@@ -140,8 +140,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 28235885.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 29328501.0
  },
  {
   "idVariable": 18,
@@ -152,8 +152,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1984-03-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2801890.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2796439.0
  },
  {
   "idVariable": 19,
@@ -164,8 +164,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2001-06-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 20640104.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 19242069.0
  },
  {
   "idVariable": 21,
@@ -176,8 +176,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 264370276.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 268556696.0
  },
  {
   "idVariable": 22,
@@ -188,8 +188,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 38954644.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 37511611.0
  },
  {
   "idVariable": 23,
@@ -200,8 +200,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 87215923.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 92913689.0
  },
  {
   "idVariable": 24,
@@ -212,8 +212,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 120243726.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 120447577.0
  },
  {
   "idVariable": 25,
@@ -224,8 +224,8 @@
   "unidadExpresion": "En porcentaje",
   "moneda": "ML",
   "primerFechaInformada": "2004-02-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 23.5
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 21.7
  },
  {
   "idVariable": 26,
@@ -236,8 +236,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 157504675.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 159579484.0
  },
  {
   "idVariable": 27,
@@ -284,8 +284,8 @@
   "unidadExpresion": "Índice base 2.2.02=1",
   "moneda": "ML",
   "primerFechaInformada": "2002-02-02",
-  "ultFechaInformada": "2026-12-16",
-  "ultValorInformado": 890.27605952688
+  "ultFechaInformada": "2026-12-23",
+  "ultValorInformado": 893.27415534958
  },
  {
   "idVariable": 31,
@@ -296,8 +296,8 @@
   "unidadExpresion": "En ARS",
   "moneda": "ML",
   "primerFechaInformada": "2016-03-31",
-  "ultFechaInformada": "2026-12-16",
-  "ultValorInformado": 2247.16
+  "ultFechaInformada": "2026-12-23",
+  "ultValorInformado": 2254.73
  },
  {
   "idVariable": 32,
@@ -308,8 +308,8 @@
   "unidadExpresion": "En ARS",
   "moneda": "ML",
   "primerFechaInformada": "2016-03-31",
-  "ultFechaInformada": "2026-12-16",
-  "ultValorInformado": 1635.26
+  "ultFechaInformada": "2026-12-23",
+  "ultValorInformado": 1642.7
  },
  {
   "idVariable": 35,
@@ -320,8 +320,8 @@
   "unidadExpresion": "En porcentaje efectivo anual",
   "moneda": "ML",
   "primerFechaInformada": "2020-01-23",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 25.34
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 25.88
  },
  {
   "idVariable": 40,
@@ -332,8 +332,8 @@
   "unidadExpresion": "Índice base 30.6.20=1",
   "moneda": "ML",
   "primerFechaInformada": "2020-07-01",
-  "ultFechaInformada": "2026-12-16",
-  "ultValorInformado": 38.27
+  "ultFechaInformada": "2026-12-23",
+  "ultValorInformado": 38.47
  },
  {
   "idVariable": 43,
@@ -344,8 +344,8 @@
   "unidadExpresion": "En porcentaje",
   "moneda": "ML",
   "primerFechaInformada": "1991-04-01",
-  "ultFechaInformada": "2026-12-16",
-  "ultValorInformado": 28324.7235
+  "ultFechaInformada": "2026-12-23",
+  "ultValorInformado": 28426.9207
  },
  {
   "idVariable": 44,
@@ -356,8 +356,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2024-10-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 25.3125
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 24.9375
  },
  {
   "idVariable": 45,
@@ -368,8 +368,8 @@
   "unidadExpresion": "En porcentaje efectivo anual",
   "moneda": "ML",
   "primerFechaInformada": "2024-10-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 28.45
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 27.98
  },
  {
   "idVariable": 46,
@@ -380,8 +380,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 349237.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": -445999.0
  },
  {
   "idVariable": 47,
@@ -392,8 +392,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 0.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 58336.925
  },
  {
   "idVariable": 48,
@@ -404,7 +404,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -416,7 +416,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -428,7 +428,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -440,8 +440,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 72278.3386
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": -296.1265
  },
  {
   "idVariable": 52,
@@ -452,7 +452,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -464,7 +464,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -476,7 +476,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -488,7 +488,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -500,7 +500,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -512,7 +512,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -524,7 +524,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -536,8 +536,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 276958.6614
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": -504039.7985
  },
  {
   "idVariable": 60,
@@ -548,8 +548,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 55251.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 286315.0
  },
  {
   "idVariable": 61,
@@ -560,8 +560,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": -14111.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 14453.0
  },
  {
   "idVariable": 62,
@@ -572,7 +572,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -584,8 +584,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 308097.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": -746767.0
  },
  {
   "idVariable": 64,
@@ -596,8 +596,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 349237.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": -445999.0
  },
  {
   "idVariable": 65,
@@ -608,7 +608,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -620,8 +620,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 349237.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": -445999.0
  },
  {
   "idVariable": 67,
@@ -632,8 +632,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 28042101.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 28997120.0
  },
  {
   "idVariable": 68,
@@ -644,8 +644,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 3003446.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 2733324.0
  },
  {
   "idVariable": 69,
@@ -656,7 +656,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -668,8 +668,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 19334617.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 19398833.0
  },
  {
   "idVariable": 71,
@@ -680,8 +680,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 50380164.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 51129277.0
  },
  {
   "idVariable": 72,
@@ -692,7 +692,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -704,8 +704,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 50380164.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 51129277.0
  },
  {
   "idVariable": 74,
@@ -716,8 +716,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 49601.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 51577.0
  },
  {
   "idVariable": 75,
@@ -728,8 +728,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 49601.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 51577.0
  },
  {
   "idVariable": 76,
@@ -740,7 +740,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -752,8 +752,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 279.441
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 1326.5608
  },
  {
   "idVariable": 78,
@@ -764,8 +764,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 0.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 36.05
  },
  {
   "idVariable": 79,
@@ -776,8 +776,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 179.3679
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 842.6209
  },
  {
   "idVariable": 80,
@@ -788,8 +788,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 44.72
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": -1.6857
  },
  {
   "idVariable": 81,
@@ -800,8 +800,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 30.4794
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 265.9936
  },
  {
   "idVariable": 82,
@@ -812,8 +812,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 24.8738
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 183.582
  },
  {
   "idVariable": 83,
@@ -824,7 +824,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -836,8 +836,8 @@
   "unidadExpresion": "Pesos argentinos por dólar estadounidense",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 1628.0915
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 1617.6793
  },
  {
   "idVariable": 85,
@@ -848,8 +848,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 38702495.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 39658679.0
  },
  {
   "idVariable": 86,
@@ -860,8 +860,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 32538328.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 35124780.0
  },
  {
   "idVariable": 87,
@@ -872,8 +872,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 95808329.668
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 95838552.787
  },
  {
   "idVariable": 88,
@@ -884,8 +884,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 2054965.332
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 2288478.213
  },
  {
   "idVariable": 89,
@@ -896,8 +896,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 3911124.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 4722164.0
  },
  {
   "idVariable": 90,
@@ -908,7 +908,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -920,8 +920,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 173015242.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 177632654.0
  },
  {
   "idVariable": 92,
@@ -932,7 +932,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -944,8 +944,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 173015242.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 177632654.0
  },
  {
   "idVariable": 94,
@@ -956,8 +956,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 23558020.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 24900636.0
  },
  {
   "idVariable": 95,
@@ -968,8 +968,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 31791450.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 34413779.0
  },
  {
   "idVariable": 96,
@@ -980,8 +980,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 71066228.668
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 71290565.787
  },
  {
   "idVariable": 97,
@@ -992,8 +992,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 1360981.332
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 1409492.213
  },
  {
   "idVariable": 98,
@@ -1004,8 +1004,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 2594640.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 2505704.0
  },
  {
   "idVariable": 99,
@@ -1016,7 +1016,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -1028,8 +1028,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 130371320.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 134520177.0
  },
  {
   "idVariable": 101,
@@ -1040,7 +1040,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 0.0
  },
  {
@@ -1052,8 +1052,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 130371320.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 134520177.0
  },
  {
   "idVariable": 103,
@@ -1064,8 +1064,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 76139327.089
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 76153870.7268
  },
  {
   "idVariable": 104,
@@ -1076,8 +1076,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 72329592.979
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 72616006.0977
  },
  {
   "idVariable": 105,
@@ -1088,8 +1088,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 249154569.089
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 253786524.7268
  },
  {
   "idVariable": 106,
@@ -1100,8 +1100,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 202700912.979
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 207136183.0977
  },
  {
   "idVariable": 107,
@@ -1112,8 +1112,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 46766.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 47076.0
  },
  {
   "idVariable": 108,
@@ -1124,8 +1124,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 44426.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 44889.0
  },
  {
   "idVariable": 109,
@@ -1136,8 +1136,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 99282924.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 103780579.0
  },
  {
   "idVariable": 110,
@@ -1148,8 +1148,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 13542197.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 12581976.0
  },
  {
   "idVariable": 111,
@@ -1160,8 +1160,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 29058626.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 29614765.0
  },
  {
   "idVariable": 112,
@@ -1172,8 +1172,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 10250065.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 10404016.0
  },
  {
   "idVariable": 113,
@@ -1184,8 +1184,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 6757864.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 6805094.0
  },
  {
   "idVariable": 114,
@@ -1196,8 +1196,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 22857457.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 23129084.0
  },
  {
   "idVariable": 115,
@@ -1208,8 +1208,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 23523365.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 24606564.0
  },
  {
   "idVariable": 116,
@@ -1220,8 +1220,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 7650540.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 7636396.0
  },
  {
   "idVariable": 117,
@@ -1232,8 +1232,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 113640114.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 114777895.0
  },
  {
   "idVariable": 118,
@@ -1244,8 +1244,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 351.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 378.0
  },
  {
   "idVariable": 119,
@@ -1256,8 +1256,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 19377.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 19115.0
  },
  {
   "idVariable": 120,
@@ -1268,8 +1268,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 937.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 943.0
  },
  {
   "idVariable": 121,
@@ -1280,7 +1280,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 1405.0
  },
  {
@@ -1292,8 +1292,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 4.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 5.0
  },
  {
   "idVariable": 123,
@@ -1304,8 +1304,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 580.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 695.0
  },
  {
   "idVariable": 124,
@@ -1316,8 +1316,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 4075.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 4083.0
  },
  {
   "idVariable": 125,
@@ -1328,8 +1328,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 26729.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 26624.0
  },
  {
   "idVariable": 126,
@@ -1340,8 +1340,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 43517257.7035
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 43069093.6832
  },
  {
   "idVariable": 127,
@@ -1352,8 +1352,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "2002-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 157157371.7035
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 157846988.6832
  },
  {
   "idVariable": 135,
@@ -1364,7 +1364,7 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2024-10-01",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 23.8125
  },
  {
@@ -1376,8 +1376,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2024-10-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 25.3125
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 24.9375
  },
  {
   "idVariable": 137,
@@ -1388,8 +1388,8 @@
   "unidadExpresion": "En porcentaje efectivo anual",
   "moneda": "ML",
   "primerFechaInformada": "2024-10-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 28.4484
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 27.978
  },
  {
   "idVariable": 138,
@@ -1400,8 +1400,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 21.875
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 22.4375
  },
  {
   "idVariable": 139,
@@ -1412,8 +1412,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 22.8125
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 23.25
  },
  {
   "idVariable": 140,
@@ -1424,8 +1424,8 @@
   "unidadExpresion": "En porcentaje efectivo anual",
   "moneda": "ML",
   "primerFechaInformada": "2020-01-23",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 25.3417
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 25.8804
  },
  {
   "idVariable": 141,
@@ -1436,8 +1436,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2017-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 22.375
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 22.8125
  },
  {
   "idVariable": 142,
@@ -1448,8 +1448,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2017-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 23.375
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 23.6875
  },
  {
   "idVariable": 143,
@@ -1460,8 +1460,8 @@
   "unidadExpresion": "En porcentaje efectivo anual",
   "moneda": "ML",
   "primerFechaInformada": "2020-01-23",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 26.0347
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 26.4212
  },
  {
   "idVariable": 144,
@@ -1472,8 +1472,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-07-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 65.99
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 65.28
  },
  {
   "idVariable": 145,
@@ -1484,8 +1484,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2009-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 29.57
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 28.45
  },
  {
   "idVariable": 146,
@@ -1496,8 +1496,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 24.07
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 22.61
  },
  {
   "idVariable": 147,
@@ -1508,8 +1508,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 226207.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 224328.0
  },
  {
   "idVariable": 148,
@@ -1520,8 +1520,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 23.4
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 22.54
  },
  {
   "idVariable": 149,
@@ -1532,8 +1532,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 488288.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 520904.0
  },
  {
   "idVariable": 150,
@@ -1544,8 +1544,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2008-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 24.62
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 23.26
  },
  {
   "idVariable": 151,
@@ -1556,8 +1556,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2008-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 2505030.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 2082198.0
  },
  {
   "idVariable": 152,
@@ -1568,7 +1568,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2004-05-28",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 0.0
  },
  {
@@ -1580,7 +1580,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2014-01-02",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 0.0
  },
  {
@@ -1592,7 +1592,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2004-05-28",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 0.0
  },
  {
@@ -1604,7 +1604,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2018-01-11",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 0.0
  },
  {
@@ -1616,8 +1616,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 229266.6303
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 236494.5675
  },
  {
   "idVariable": 157,
@@ -1628,7 +1628,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2008-07-04",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 0.0
  },
  {
@@ -1640,7 +1640,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "USD",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 4889.69
  },
  {
@@ -1652,7 +1652,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2018-10-11",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 0.0
  },
  {
@@ -2108,8 +2108,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2021-01-04",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 69553835.546
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 73512903.715
  },
  {
   "idVariable": 198,
@@ -2120,8 +2120,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2025-07-15",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": -415729.0082
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 1813413.8533
  },
  {
   "idVariable": 199,
@@ -13988,8 +13988,8 @@
   "unidadExpresion": "Pesos argentinos por dólar estadounidense",
   "moneda": "ML",
   "primerFechaInformada": "2025-04-14",
-  "ultFechaInformada": "2026-12-16",
-  "ultValorInformado": 690.47
+  "ultFechaInformada": "2026-12-23",
+  "ultValorInformado": 687.01
  },
  {
   "idVariable": 1188,
@@ -14000,8 +14000,8 @@
   "unidadExpresion": "Pesos argentinos por dólar estadounidense",
   "moneda": "ML",
   "primerFechaInformada": "2025-04-14",
-  "ultFechaInformada": "2026-12-16",
-  "ultValorInformado": 2011.58
+  "ultFechaInformada": "2026-12-23",
+  "ultValorInformado": 2021.49
  },
  {
   "idVariable": 1189,
@@ -14012,8 +14012,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 22.38
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 22.88
  },
  {
   "idVariable": 1190,
@@ -14024,8 +14024,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-01-04",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 20.25
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 20.87
  },
  {
   "idVariable": 1191,
@@ -14036,8 +14036,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-01-04",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 25.5
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 25.26
  },
  {
   "idVariable": 1192,
@@ -14048,8 +14048,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-01-04",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 23.14
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 23.84
  },
  {
   "idVariable": 1193,
@@ -14060,8 +14060,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 1.01
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 1.17
  },
  {
   "idVariable": 1194,
@@ -14072,8 +14072,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ME",
   "primerFechaInformada": "2010-01-04",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 1.07
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 1.19
  },
  {
   "idVariable": 1195,
@@ -14084,8 +14084,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ME",
   "primerFechaInformada": "2010-01-04",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 0.98
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 1.16
  },
  {
   "idVariable": 1196,
@@ -14096,8 +14096,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2018-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 15.43
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 14.71
  },
  {
   "idVariable": 1197,
@@ -14108,8 +14108,8 @@
   "unidadExpresion": "En porcentaje",
   "moneda": "ML",
   "primerFechaInformada": "1993-06-03",
-  "ultFechaInformada": "2026-12-16",
-  "ultValorInformado": 177246.4642
+  "ultFechaInformada": "2026-12-23",
+  "ultValorInformado": 177989.0115
  },
  {
   "idVariable": 1198,
@@ -14120,8 +14120,8 @@
   "unidadExpresion": "En porcentaje",
   "moneda": "ML",
   "primerFechaInformada": "1993-06-03",
-  "ultFechaInformada": "2026-12-16",
-  "ultValorInformado": 100253.4124
+  "ultFechaInformada": "2026-12-23",
+  "ultValorInformado": 100683.2341
  },
  {
   "idVariable": 1199,
@@ -14144,8 +14144,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 4475.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 4283.0
  },
  {
   "idVariable": 1201,
@@ -14156,8 +14156,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2134.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2132.0
  },
  {
   "idVariable": 1202,
@@ -14168,8 +14168,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 597.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 426.0
  },
  {
   "idVariable": 1203,
@@ -14180,8 +14180,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "1990-01-05",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 5.48
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 4.67
  },
  {
   "idVariable": 1204,
@@ -14192,8 +14192,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "1993-04-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 22.38
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 22.88
  },
  {
   "idVariable": 1205,
@@ -14204,8 +14204,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "1993-04-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 22.39
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 22.94
  },
  {
   "idVariable": 1207,
@@ -14216,8 +14216,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "1985-08-26",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 21.41
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 21.9
  },
  {
   "idVariable": 1208,
@@ -14228,8 +14228,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "1993-04-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 22.24
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 21.36
  },
  {
   "idVariable": 1209,
@@ -14240,7 +14240,7 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ME",
   "primerFechaInformada": "1994-01-03",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 0.24
  },
  {
@@ -14252,8 +14252,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ME",
   "primerFechaInformada": "1994-01-03",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 1.01
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 1.17
  },
  {
   "idVariable": 1211,
@@ -14264,8 +14264,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ME",
   "primerFechaInformada": "1994-01-03",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 0.91
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 0.99
  },
  {
   "idVariable": 1213,
@@ -14276,8 +14276,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ME",
   "primerFechaInformada": "1994-08-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 0.92
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 0.97
  },
  {
   "idVariable": 1214,
@@ -14288,8 +14288,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ME",
   "primerFechaInformada": "1994-01-03",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 1.57
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 1.71
  },
  {
   "idVariable": 1215,
@@ -14372,8 +14372,8 @@
   "unidadExpresion": "Porcentaje de depósitos",
   "moneda": "ML",
   "primerFechaInformada": "2017-07-03",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 48.65
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 47.26
  },
  {
   "idVariable": 1222,
@@ -14384,7 +14384,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2018-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-17",
   "ultValorInformado": 16.0
  },
  {
@@ -14396,8 +14396,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2021-02-08",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 229266.6303
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 237347.2471
  },
  {
   "idVariable": 1224,
@@ -14408,8 +14408,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2011-11-11",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 42738.223
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 47925.424
  },
  {
   "idVariable": 1225,
@@ -14420,7 +14420,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 4091100.3704
  },
  {
@@ -14432,8 +14432,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 81037344.9857
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 84121745.9614
  },
  {
   "idVariable": 1227,
@@ -14444,8 +14444,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2016-06-23",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 4.65
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1.02
  },
  {
   "idVariable": 1228,
@@ -14456,8 +14456,8 @@
   "unidadExpresion": "Porcentaje de depósitos",
   "moneda": "MEyML",
   "primerFechaInformada": "2004-12-31",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 47.88
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 47.08
  },
  {
   "idVariable": 1229,
@@ -14468,8 +14468,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 42641485.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 43066846.0
  },
  {
   "idVariable": 1230,
@@ -14480,8 +14480,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 15888928.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 15429164.0
  },
  {
   "idVariable": 1231,
@@ -14492,8 +14492,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 25436085.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 25421405.0
  },
  {
   "idVariable": 1232,
@@ -14504,8 +14504,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 66721602.9686
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 68606880.3998
  },
  {
   "idVariable": 1233,
@@ -14516,8 +14516,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 99246279.9686
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 103781053.3998
  },
  {
   "idVariable": 1234,
@@ -14528,8 +14528,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 201020708.9686
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 206588357.3998
  },
  {
   "idVariable": 1235,
@@ -14540,8 +14540,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 74719931.112
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 73730187.5949
  },
  {
   "idVariable": 1236,
@@ -14552,8 +14552,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 47329631.436
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 48867010.51
  },
  {
   "idVariable": 1237,
@@ -14564,8 +14564,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 20821630.293
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 21009449.6757
  },
  {
   "idVariable": 1238,
@@ -14576,8 +14576,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "MEyML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 14280194.588
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 14236494.544
  },
  {
   "idVariable": 1239,
@@ -14588,8 +14588,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2017-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 86492668.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 93722789.0
  },
  {
   "idVariable": 1240,
@@ -14612,8 +14612,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 55320662.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 59354875.0
  },
  {
   "idVariable": 1242,
@@ -14624,8 +14624,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-10",
-  "ultValorInformado": 72427210.0
+  "ultFechaInformada": "2026-12-17",
+  "ultValorInformado": 72638065.0
  },
  {
   "idVariable": 1243,
@@ -14636,8 +14636,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 16941.6973
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 17580.4111
  },
  {
   "idVariable": 1244,
@@ -14648,8 +14648,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-03",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 49688.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 51833.0
  },
  {
   "idVariable": 1245,
@@ -14660,8 +14660,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 49688.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 51833.0
  },
  {
   "idVariable": 1246,
@@ -14684,8 +14684,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 79304310.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 79924961.0
  },
  {
   "idVariable": 1248,
@@ -14696,8 +14696,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 51677879.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 51367009.0
  },
  {
   "idVariable": 1249,
@@ -14708,8 +14708,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 31037775.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 32124940.0
  },
  {
   "idVariable": 1250,
@@ -14720,8 +14720,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2001-06-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 20640104.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 19242069.0
  },
  {
   "idVariable": 1251,
@@ -14732,7 +14732,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2001-06-01",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -14744,8 +14744,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2001-06-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 20640104.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 19242069.0
  },
  {
   "idVariable": 1253,
@@ -14756,7 +14756,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2001-12-28",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -14768,8 +14768,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 27626431.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 28557952.0
  },
  {
   "idVariable": 1255,
@@ -14780,7 +14780,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "2001-12-28",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -14792,8 +14792,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 27600385.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 28532005.0
  },
  {
   "idVariable": 1257,
@@ -14804,8 +14804,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "2010-11-23",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 26046.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 25947.0
  },
  {
   "idVariable": 1258,
@@ -14816,8 +14816,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-03-15",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 224963.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 237347.0
  },
  {
   "idVariable": 1259,
@@ -14828,8 +14828,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "2002-03-15",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 7965980.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 7935682.0
  },
  {
   "idVariable": 1260,
@@ -14840,7 +14840,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2018-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -14852,7 +14852,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -14864,7 +14864,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -14876,7 +14876,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -14888,8 +14888,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 5231234.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 6281977.0
  },
  {
   "idVariable": 1265,
@@ -14900,8 +14900,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2024-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 4363854.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 3635477.0
  },
  {
   "idVariable": 1266,
@@ -14912,8 +14912,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ME",
   "primerFechaInformada": "2024-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 867380.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2646501.0
  },
  {
   "idVariable": 1267,
@@ -14924,7 +14924,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2002-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -14936,7 +14936,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 4091100.3704
  },
  {
@@ -14972,8 +14972,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1984-03-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2801890000.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2796439000.0
  },
  {
   "idVariable": 1272,
@@ -14984,8 +14984,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 20610248.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 19199281.0
  },
  {
   "idVariable": 1273,
@@ -14996,8 +14996,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 113032233.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 112706093.0
  },
  {
   "idVariable": 1274,
@@ -15008,8 +15008,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1228198.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1228384.0
  },
  {
   "idVariable": 1275,
@@ -15020,8 +15020,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 120034630.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 122267446.0
  },
  {
   "idVariable": 1276,
@@ -15032,8 +15032,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 119500124.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 121724758.0
  },
  {
   "idVariable": 1277,
@@ -15044,8 +15044,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 12745930.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 12200312.0
  },
  {
   "idVariable": 1278,
@@ -15056,8 +15056,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 813873.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 733030.0
  },
  {
   "idVariable": 1279,
@@ -15068,8 +15068,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 19729552.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 20161616.0
  },
  {
   "idVariable": 1280,
@@ -15080,8 +15080,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 9138006.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 9374730.0
  },
  {
   "idVariable": 1281,
@@ -15092,8 +15092,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 3051843.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 3079892.0
  },
  {
   "idVariable": 1282,
@@ -15104,8 +15104,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 10271718.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 10457363.0
  },
  {
   "idVariable": 1283,
@@ -15116,8 +15116,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 6798796.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 6958770.0
  },
  {
   "idVariable": 1284,
@@ -15128,8 +15128,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 22889257.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 23040721.0
  },
  {
   "idVariable": 1285,
@@ -15140,8 +15140,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 23440074.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 24719813.0
  },
  {
   "idVariable": 1286,
@@ -15152,7 +15152,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 576.0
  },
  {
@@ -15164,8 +15164,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 10620498.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 10997935.0
  },
  {
   "idVariable": 1288,
@@ -15176,8 +15176,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 534505.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 542287.0
  },
  {
   "idVariable": 1289,
@@ -15188,7 +15188,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15200,8 +15200,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 0.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 400.0
  },
  {
   "idVariable": 1291,
@@ -15212,8 +15212,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1053853.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1109172.0
  },
  {
   "idVariable": 1292,
@@ -15224,8 +15224,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 4475.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 4283.0
  },
  {
   "idVariable": 1293,
@@ -15236,8 +15236,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 16775.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 17448.0
  },
  {
   "idVariable": 1294,
@@ -15248,8 +15248,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 8081.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 8218.0
  },
  {
   "idVariable": 1295,
@@ -15260,8 +15260,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 43.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 30.0
  },
  {
   "idVariable": 1296,
@@ -15272,8 +15272,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 26855.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 27039.0
  },
  {
   "idVariable": 1297,
@@ -15284,8 +15284,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 26825.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 27009.0
  },
  {
   "idVariable": 1298,
@@ -15296,7 +15296,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15308,8 +15308,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 363.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 380.0
  },
  {
   "idVariable": 1300,
@@ -15320,8 +15320,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 19246.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 19213.0
  },
  {
   "idVariable": 1301,
@@ -15332,7 +15332,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15344,8 +15344,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 12.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 15.0
  },
  {
   "idVariable": 1303,
@@ -15356,8 +15356,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 939.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 947.0
  },
  {
   "idVariable": 1304,
@@ -15368,8 +15368,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1402.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1409.0
  },
  {
   "idVariable": 1305,
@@ -15380,8 +15380,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 4.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 5.0
  },
  {
   "idVariable": 1306,
@@ -15392,8 +15392,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 596.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 706.0
  },
  {
   "idVariable": 1307,
@@ -15404,8 +15404,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 116.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 119.0
  },
  {
   "idVariable": 1308,
@@ -15416,8 +15416,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 4146.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 4215.0
  },
  {
   "idVariable": 1309,
@@ -15428,8 +15428,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 30.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 31.0
  },
  {
   "idVariable": 1310,
@@ -15440,7 +15440,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15452,7 +15452,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15464,8 +15464,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 3.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 4.0
  },
  {
   "idVariable": 1313,
@@ -15476,8 +15476,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1083883.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1111109.0
  },
  {
   "idVariable": 1314,
@@ -15488,8 +15488,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1083883.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1111109.0
  },
  {
   "idVariable": 1315,
@@ -15500,8 +15500,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 477733.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 287478.0
  },
  {
   "idVariable": 1316,
@@ -15512,8 +15512,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 5589.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 10252.0
  },
  {
   "idVariable": 1317,
@@ -15524,8 +15524,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 49805.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 49234.0
  },
  {
   "idVariable": 1318,
@@ -15536,7 +15536,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 26088.0
  },
  {
@@ -15548,7 +15548,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 7417.0
  },
  {
@@ -15560,7 +15560,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15572,8 +15572,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 27350.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 27456.0
  },
  {
   "idVariable": 1322,
@@ -15584,7 +15584,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15596,8 +15596,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 32456.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 35980.0
  },
  {
   "idVariable": 1324,
@@ -15608,7 +15608,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15620,8 +15620,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 457446.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 667205.0
  },
  {
   "idVariable": 1326,
@@ -15632,7 +15632,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 152.0
  },
  {
@@ -15644,7 +15644,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 95.0
  },
  {
@@ -15656,7 +15656,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 95.0
  },
  {
@@ -15668,7 +15668,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15680,7 +15680,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15692,7 +15692,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15704,7 +15704,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15716,7 +15716,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15728,7 +15728,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15740,7 +15740,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15752,7 +15752,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15764,7 +15764,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15776,7 +15776,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15788,7 +15788,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 94.0
  },
  {
@@ -15800,7 +15800,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -15812,8 +15812,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 114582518.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 116574977.0
  },
  {
   "idVariable": 1342,
@@ -15824,8 +15824,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 114114179.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 116211201.0
  },
  {
   "idVariable": 1343,
@@ -15836,8 +15836,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 12267147.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 11912192.0
  },
  {
   "idVariable": 1344,
@@ -15848,8 +15848,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 805984.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 720478.0
  },
  {
   "idVariable": 1345,
@@ -15860,8 +15860,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 18986139.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 19417790.0
  },
  {
   "idVariable": 1346,
@@ -15872,8 +15872,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 8618033.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 8845177.0
  },
  {
   "idVariable": 1347,
@@ -15884,8 +15884,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1551917.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1619425.0
  },
  {
   "idVariable": 1348,
@@ -15896,8 +15896,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 10271718.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 10457363.0
  },
  {
   "idVariable": 1349,
@@ -15908,8 +15908,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 6771446.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 6931314.0
  },
  {
   "idVariable": 1350,
@@ -15920,8 +15920,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 22889257.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 23040721.0
  },
  {
   "idVariable": 1351,
@@ -15932,8 +15932,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 23407198.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 24683323.0
  },
  {
   "idVariable": 1352,
@@ -15944,7 +15944,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 576.0
  },
  {
@@ -15956,8 +15956,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 8544764.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 8582842.0
  },
  {
   "idVariable": 1354,
@@ -15968,8 +15968,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 898388.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 953311.0
  },
  {
   "idVariable": 1355,
@@ -15980,8 +15980,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 26664.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 26753.0
  },
  {
   "idVariable": 1356,
@@ -15992,8 +15992,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 26634.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 26722.0
  },
  {
   "idVariable": 1357,
@@ -16004,7 +16004,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16016,8 +16016,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 363.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 380.0
  },
  {
   "idVariable": 1359,
@@ -16028,8 +16028,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 19221.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 19188.0
  },
  {
   "idVariable": 1360,
@@ -16040,7 +16040,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16052,8 +16052,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 8.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 11.0
  },
  {
   "idVariable": 1362,
@@ -16064,8 +16064,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 939.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 947.0
  },
  {
   "idVariable": 1363,
@@ -16076,8 +16076,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-04-01",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1402.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1409.0
  },
  {
   "idVariable": 1364,
@@ -16088,8 +16088,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 4.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 5.0
  },
  {
   "idVariable": 1365,
@@ -16100,8 +16100,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 596.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 705.0
  },
  {
   "idVariable": 1366,
@@ -16112,8 +16112,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 116.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 119.0
  },
  {
   "idVariable": 1367,
@@ -16124,8 +16124,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 3984.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 3958.0
  },
  {
   "idVariable": 1368,
@@ -16136,8 +16136,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 3.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 4.0
  },
  {
   "idVariable": 1369,
@@ -16148,8 +16148,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 188144312.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 191867844.0
  },
  {
   "idVariable": 1370,
@@ -16160,8 +16160,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 187768146.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 191554542.0
  },
  {
   "idVariable": 1371,
@@ -16172,8 +16172,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 38881333.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 37389890.0
  },
  {
   "idVariable": 1372,
@@ -16196,8 +16196,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2175214.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2218428.0
  },
  {
   "idVariable": 1374,
@@ -16220,8 +16220,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 33452697.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 38856704.0
  },
  {
   "idVariable": 1376,
@@ -16244,8 +16244,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 82322203.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 81709144.0
  },
  {
   "idVariable": 1378,
@@ -16256,8 +16256,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 73797971.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 73981315.0
  },
  {
   "idVariable": 1379,
@@ -16268,8 +16268,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 3296990.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 3377210.0
  },
  {
   "idVariable": 1380,
@@ -16280,8 +16280,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 3348470.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2319932.0
  },
  {
   "idVariable": 1381,
@@ -16292,8 +16292,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1010047.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 932664.0
  },
  {
   "idVariable": 1382,
@@ -16304,8 +16304,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 868725.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1098023.0
  },
  {
   "idVariable": 1383,
@@ -16328,8 +16328,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-31",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1322276.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1519167.0
  },
  {
   "idVariable": 1385,
@@ -16352,8 +16352,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1610967.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1605583.0
  },
  {
   "idVariable": 1387,
@@ -16364,7 +16364,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16376,8 +16376,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 16123639.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 16927702.0
  },
  {
   "idVariable": 1389,
@@ -16388,7 +16388,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16400,8 +16400,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 190225.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 205966.0
  },
  {
   "idVariable": 1391,
@@ -16412,8 +16412,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 17402.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 5867.0
  },
  {
   "idVariable": 1392,
@@ -16424,8 +16424,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 55145.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 56274.0
  },
  {
   "idVariable": 1393,
@@ -16436,7 +16436,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16448,8 +16448,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1782886.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 984136.0
  },
  {
   "idVariable": 1395,
@@ -16496,8 +16496,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 376166.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 313303.0
  },
  {
   "idVariable": 1399,
@@ -16508,7 +16508,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16520,7 +16520,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16532,7 +16532,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16544,8 +16544,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 32.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 34.0
  },
  {
   "idVariable": 1403,
@@ -16556,8 +16556,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 32.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 34.0
  },
  {
   "idVariable": 1404,
@@ -16568,7 +16568,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16580,8 +16580,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2311923.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2478130.0
  },
  {
   "idVariable": 1406,
@@ -16592,8 +16592,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2311923.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2478130.0
  },
  {
   "idVariable": 1407,
@@ -16604,7 +16604,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16616,8 +16616,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2631772.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2610757.0
  },
  {
   "idVariable": 1409,
@@ -16628,7 +16628,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 5839.0
  },
  {
@@ -16640,8 +16640,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 68356.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 4040.0
  },
  {
   "idVariable": 1411,
@@ -16652,8 +16652,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 3912382.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1241754.0
  },
  {
   "idVariable": 1412,
@@ -16664,8 +16664,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2427109.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2989298.0
  },
  {
   "idVariable": 1413,
@@ -16676,8 +16676,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 96263.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 101931.0
  },
  {
   "idVariable": 1414,
@@ -16688,8 +16688,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 47251.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 47685.0
  },
  {
   "idVariable": 1415,
@@ -16700,8 +16700,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 47020.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 47446.0
  },
  {
   "idVariable": 1416,
@@ -16712,8 +16712,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 45.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 75.0
  },
  {
   "idVariable": 1417,
@@ -16736,8 +16736,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 304.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 306.0
  },
  {
   "idVariable": 1419,
@@ -16760,8 +16760,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 33001.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 33308.0
  },
  {
   "idVariable": 1421,
@@ -16784,8 +16784,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 13318.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 13377.0
  },
  {
   "idVariable": 1423,
@@ -16796,8 +16796,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 7670.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 7620.0
  },
  {
   "idVariable": 1424,
@@ -16808,8 +16808,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1368.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1461.0
  },
  {
   "idVariable": 1425,
@@ -16820,8 +16820,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2001.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2000.0
  },
  {
   "idVariable": 1426,
@@ -16832,8 +16832,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1813.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1830.0
  },
  {
   "idVariable": 1427,
@@ -16844,8 +16844,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 464.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 466.0
  },
  {
   "idVariable": 1428,
@@ -16868,8 +16868,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 533.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 529.0
  },
  {
   "idVariable": 1430,
@@ -16880,7 +16880,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16892,7 +16892,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 62.0
  },
  {
@@ -16904,7 +16904,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16916,8 +16916,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 158.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 163.0
  },
  {
   "idVariable": 1434,
@@ -16928,7 +16928,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16940,7 +16940,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 3.0
  },
  {
@@ -16952,7 +16952,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -16964,8 +16964,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 130.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 152.0
  },
  {
   "idVariable": 1438,
@@ -16988,8 +16988,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 231.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 239.0
  },
  {
   "idVariable": 1440,
@@ -17000,7 +17000,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17012,7 +17012,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17024,7 +17024,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17036,8 +17036,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2135.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2133.0
  },
  {
   "idVariable": 1444,
@@ -17048,7 +17048,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 1.0
  },
  {
@@ -17060,8 +17060,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2134.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2132.0
  },
  {
   "idVariable": 1446,
@@ -17072,8 +17072,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 662.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 492.0
  },
  {
   "idVariable": 1447,
@@ -17084,7 +17084,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 65.0
  },
  {
@@ -17096,8 +17096,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2001-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 597.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 426.0
  },
  {
   "idVariable": 1449,
@@ -17108,8 +17108,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 3325.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 3357.0
  },
  {
   "idVariable": 1450,
@@ -17120,7 +17120,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 278.0
  },
  {
@@ -17132,8 +17132,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1.0
  },
  {
   "idVariable": 1452,
@@ -17144,8 +17144,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 4.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 43.0
  },
  {
   "idVariable": 1453,
@@ -17156,7 +17156,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17168,8 +17168,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 4.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 227.0
  },
  {
   "idVariable": 1455,
@@ -17180,8 +17180,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 56420042.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 54158742.0
  },
  {
   "idVariable": 1456,
@@ -17192,8 +17192,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 56420042.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 54158742.0
  },
  {
   "idVariable": 1457,
@@ -17204,8 +17204,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 28400269.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 26854566.0
  },
  {
   "idVariable": 1458,
@@ -17228,8 +17228,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 779220.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 777367.0
  },
  {
   "idVariable": 1460,
@@ -17252,8 +17252,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 767988.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 644122.0
  },
  {
   "idVariable": 1462,
@@ -17276,8 +17276,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 10532325.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 9522829.0
  },
  {
   "idVariable": 1464,
@@ -17288,8 +17288,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 8177349.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 8006025.0
  },
  {
   "idVariable": 1465,
@@ -17300,8 +17300,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 335328.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 334016.0
  },
  {
   "idVariable": 1466,
@@ -17312,8 +17312,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1267272.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 270435.0
  },
  {
   "idVariable": 1467,
@@ -17324,8 +17324,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 190060.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 120033.0
  },
  {
   "idVariable": 1468,
@@ -17336,8 +17336,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 562316.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 792320.0
  },
  {
   "idVariable": 1469,
@@ -17360,8 +17360,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-31",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 678984.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 868986.0
  },
  {
   "idVariable": 1471,
@@ -17384,8 +17384,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 744873.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 750253.0
  },
  {
   "idVariable": 1473,
@@ -17396,7 +17396,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17408,8 +17408,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 15229272.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 16029375.0
  },
  {
   "idVariable": 1475,
@@ -17420,7 +17420,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17432,8 +17432,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2415.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 9260.0
  },
  {
   "idVariable": 1477,
@@ -17444,7 +17444,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 41.0
  },
  {
@@ -17456,8 +17456,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 922.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 914.0
  },
  {
   "idVariable": 1479,
@@ -17468,7 +17468,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17480,8 +17480,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 707590.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 320267.0
  },
  {
   "idVariable": 1481,
@@ -17528,7 +17528,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17540,7 +17540,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17552,7 +17552,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17564,8 +17564,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 12767403.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 13200431.0
  },
  {
   "idVariable": 1488,
@@ -17576,7 +17576,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17588,7 +17588,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17600,7 +17600,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17612,8 +17612,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 31992.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 16007.0
  },
  {
   "idVariable": 1492,
@@ -17624,7 +17624,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17636,8 +17636,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2331.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2168.0
  },
  {
   "idVariable": 1494,
@@ -17648,8 +17648,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2331.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2168.0
  },
  {
   "idVariable": 1495,
@@ -17660,7 +17660,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17684,7 +17684,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 132.0
  },
  {
@@ -17708,8 +17708,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1289.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1140.0
  },
  {
   "idVariable": 1500,
@@ -17732,8 +17732,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 910.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 895.0
  },
  {
   "idVariable": 1502,
@@ -17744,8 +17744,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 265.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 285.0
  },
  {
   "idVariable": 1503,
@@ -17756,8 +17756,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 182.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 170.0
  },
  {
   "idVariable": 1504,
@@ -17768,8 +17768,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 194.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 173.0
  },
  {
   "idVariable": 1505,
@@ -17780,7 +17780,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 267.0
  },
  {
@@ -17792,7 +17792,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 1.0
  },
  {
@@ -17816,7 +17816,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 139.0
  },
  {
@@ -17828,7 +17828,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17840,7 +17840,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17852,7 +17852,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17864,8 +17864,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 0.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1.0
  },
  {
   "idVariable": 1513,
@@ -17876,7 +17876,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17888,7 +17888,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17900,7 +17900,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17912,7 +17912,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17936,7 +17936,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17948,7 +17948,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17960,7 +17960,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17972,7 +17972,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17984,7 +17984,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -17996,7 +17996,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18008,7 +18008,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18020,7 +18020,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18032,8 +18032,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 130619390.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 136782008.0
  },
  {
   "idVariable": 1527,
@@ -18044,8 +18044,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 130533310.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 136697866.0
  },
  {
   "idVariable": 1528,
@@ -18056,8 +18056,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1996-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 23113919.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 23647752.0
  },
  {
   "idVariable": 1529,
@@ -18080,8 +18080,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1386381.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1430058.0
  },
  {
   "idVariable": 1531,
@@ -18104,8 +18104,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 32340974.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 37950097.0
  },
  {
   "idVariable": 1533,
@@ -18128,8 +18128,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 71482391.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 71873158.0
  },
  {
   "idVariable": 1535,
@@ -18140,8 +18140,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 65333617.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 65682624.0
  },
  {
   "idVariable": 1536,
@@ -18152,8 +18152,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2961577.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 3043111.0
  },
  {
   "idVariable": 1537,
@@ -18164,8 +18164,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2060898.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 2029197.0
  },
  {
   "idVariable": 1538,
@@ -18176,8 +18176,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 819912.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 812543.0
  },
  {
   "idVariable": 1539,
@@ -18188,8 +18188,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 306388.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 305682.0
  },
  {
   "idVariable": 1540,
@@ -18212,8 +18212,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-31",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 627975.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 634864.0
  },
  {
   "idVariable": 1542,
@@ -18236,8 +18236,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 863879.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 853096.0
  },
  {
   "idVariable": 1544,
@@ -18248,7 +18248,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18260,8 +18260,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 894367.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 898327.0
  },
  {
   "idVariable": 1546,
@@ -18272,7 +18272,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18284,8 +18284,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 187780.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 196676.0
  },
  {
   "idVariable": 1548,
@@ -18296,8 +18296,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 17362.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 5826.0
  },
  {
   "idVariable": 1549,
@@ -18308,8 +18308,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 54218.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 55355.0
  },
  {
   "idVariable": 1550,
@@ -18320,7 +18320,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18332,8 +18332,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1055918.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 640617.0
  },
  {
   "idVariable": 1552,
@@ -18380,8 +18380,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 86080.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 84142.0
  },
  {
   "idVariable": 1556,
@@ -18392,7 +18392,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18404,7 +18404,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18416,7 +18416,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18428,8 +18428,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2377.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 0.0
  },
  {
   "idVariable": 1560,
@@ -18440,8 +18440,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1115110.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 563182.0
  },
  {
   "idVariable": 1561,
@@ -18452,8 +18452,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 19295.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 0.0
  },
  {
   "idVariable": 1562,
@@ -18464,8 +18464,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 4.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 72.0
  },
  {
   "idVariable": 1563,
@@ -18476,8 +18476,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 44578.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 45171.0
  },
  {
   "idVariable": 1564,
@@ -18488,8 +18488,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 44566.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 45158.0
  },
  {
   "idVariable": 1565,
@@ -18500,8 +18500,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 44.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 75.0
  },
  {
   "idVariable": 1566,
@@ -18524,8 +18524,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 140.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 142.0
  },
  {
   "idVariable": 1568,
@@ -18548,8 +18548,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 31626.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 32085.0
  },
  {
   "idVariable": 1570,
@@ -18572,8 +18572,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 12404.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 12477.0
  },
  {
   "idVariable": 1572,
@@ -18584,8 +18584,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 7402.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 7331.0
  },
  {
   "idVariable": 1573,
@@ -18596,8 +18596,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1186.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1291.0
  },
  {
   "idVariable": 1574,
@@ -18608,8 +18608,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1807.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1827.0
  },
  {
   "idVariable": 1575,
@@ -18620,8 +18620,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 1547.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1563.0
  },
  {
   "idVariable": 1576,
@@ -18632,8 +18632,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 463.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 464.0
  },
  {
   "idVariable": 1577,
@@ -18656,8 +18656,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "2003-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 391.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 386.0
  },
  {
   "idVariable": 1579,
@@ -18668,7 +18668,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18680,7 +18680,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 62.0
  },
  {
@@ -18692,7 +18692,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18704,8 +18704,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 157.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 163.0
  },
  {
   "idVariable": 1583,
@@ -18716,7 +18716,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18728,7 +18728,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 3.0
  },
  {
@@ -18740,7 +18740,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18752,8 +18752,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 129.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 152.0
  },
  {
   "idVariable": 1587,
@@ -18776,8 +18776,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 11.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 13.0
  },
  {
   "idVariable": 1589,
@@ -18788,7 +18788,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18800,7 +18800,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18812,7 +18812,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18824,8 +18824,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 2.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 0.0
  },
  {
   "idVariable": 1593,
@@ -18836,8 +18836,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 0.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 1.0
  },
  {
   "idVariable": 1594,
@@ -18848,7 +18848,7 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18860,8 +18860,8 @@
   "unidadExpresion": "En millones de USD",
   "moneda": "ME",
   "primerFechaInformada": "1999-12-30",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 495.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 511.0
  },
  {
   "idVariable": 1596,
@@ -18884,8 +18884,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2018-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 777401.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 781132.0
  },
  {
   "idVariable": 1598,
@@ -18908,7 +18908,7 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2018-01-02",
-  "ultFechaInformada": "2026-12-11",
+  "ultFechaInformada": "2026-12-18",
   "ultValorInformado": 0.0
  },
  {
@@ -18932,8 +18932,8 @@
   "unidadExpresion": "En millones de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2018-01-02",
-  "ultFechaInformada": "2026-12-11",
-  "ultValorInformado": 777401.0
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 781132.0
  },
  {
   "idVariable": 1602,
@@ -20360,8 +20360,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2009-01-02",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 29.57
+  "ultFechaInformada": "2026-12-18",
+  "ultValorInformado": 30.17
  },
  {
   "idVariable": 1721,
@@ -34508,8 +34508,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-07-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 65.99
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 65.28
  },
  {
   "idVariable": 2900,
@@ -34532,8 +34532,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-07-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 66.01
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 65.3
  },
  {
   "idVariable": 2902,
@@ -34580,8 +34580,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-07-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 83.49
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 85.51
  },
  {
   "idVariable": 2906,
@@ -34604,8 +34604,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-07-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 83.51
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 85.53
  },
  {
   "idVariable": 2908,
@@ -34652,8 +34652,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-07-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 61.28
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 61.57
  },
  {
   "idVariable": 2912,
@@ -34676,8 +34676,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2010-07-01",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 61.3
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 61.6
  },
  {
   "idVariable": 2914,
@@ -47252,8 +47252,8 @@
   "unidadExpresion": "En miles de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2010-01-04",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 3839997182.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 3980778.0
  },
  {
   "idVariable": 3962,
@@ -47264,8 +47264,8 @@
   "unidadExpresion": "En miles de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2016-05-12",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 22594789.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 27057202.0
  },
  {
   "idVariable": 3963,
@@ -47276,7 +47276,7 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2016-05-12",
-  "ultFechaInformada": "2026-12-14",
+  "ultFechaInformada": "2026-12-21",
   "ultValorInformado": 7.02
  },
  {
@@ -47288,8 +47288,8 @@
   "unidadExpresion": "En días",
   "moneda": "ML",
   "primerFechaInformada": "2016-05-12",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 8577.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 8559.0
  },
  {
   "idVariable": 3965,
@@ -47300,8 +47300,8 @@
   "unidadExpresion": "En miles de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2016-12-27",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 9621807.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 10637440.0
  },
  {
   "idVariable": 3966,
@@ -47312,8 +47312,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2016-12-27",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 16.21
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 13.82
  },
  {
   "idVariable": 3967,
@@ -47324,8 +47324,8 @@
   "unidadExpresion": "En días",
   "moneda": "ML",
   "primerFechaInformada": "2016-12-27",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 1257.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 1221.0
  },
  {
   "idVariable": 3968,
@@ -47336,8 +47336,8 @@
   "unidadExpresion": "En miles de ARS",
   "moneda": "ML",
   "primerFechaInformada": "2017-03-16",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 1426615.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 1673405.0
  },
  {
   "idVariable": 3969,
@@ -47348,8 +47348,8 @@
   "unidadExpresion": "En porcentaje nominal anual",
   "moneda": "ML",
   "primerFechaInformada": "2017-03-16",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 15.65
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 14.21
  },
  {
   "idVariable": 3970,
@@ -47360,8 +47360,8 @@
   "unidadExpresion": "En días",
   "moneda": "ML",
   "primerFechaInformada": "2017-03-16",
-  "ultFechaInformada": "2026-12-14",
-  "ultValorInformado": 932.0
+  "ultFechaInformada": "2026-12-21",
+  "ultValorInformado": 969.0
  },
  {
   "idVariable": 3971,

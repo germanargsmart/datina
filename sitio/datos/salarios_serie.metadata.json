@@ -1,7 +1,7 @@
 {
  "tabla": "salarios_serie.csv",
  "titulo": "¿Dónde se gana más en un empleo privado registrado?",
- "descripcion": "Salario bruto promedio de los asalariados registrados del sector privado, por provincia, mayo de 2026",
+ "descripcion": "Salario bruto promedio de los asalariados registrados del sector privado, por provincia, septiembre de 2026",
  "seccion": "Trabajo",
  "ficha": "https://datina.com.ar/trabajo#f-salarios",
  "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA), e INDEC, índice de precios al consumidor.",
@@ -9,17 +9,17 @@
   "INDEC (Instituto Nacional de Estadística y Censos)",
   "OEDE (Observatorio de Empleo y Dinámica Empresarial)"
  ],
- "actualizacion": "Se actualiza cada tres meses. El último dato es de mayo de 2026, más atrasado que lo habitual.",
+ "actualizacion": "Se actualiza cada tres meses.",
  "cobertura": "Las 24 jurisdicciones y el total del país",
- "periodo": "enero de 2017 a mayo de 2026",
+ "periodo": "enero de 2017 a septiembre de 2026",
  "anio_desde": 2017,
  "anio_hasta": 2026,
- "filas": 2375,
+ "filas": 2450,
  "columnas": [
   {
    "nombre": "periodo",
    "tipo": "Fecha",
-   "valores": "enero de 2017 a mayo de 2026"
+   "valores": "enero de 2017 a septiembre de 2026"
   },
   {
    "nombre": "codigo_indec",
@@ -29,7 +29,7 @@
   {
    "nombre": "salario_real",
    "tipo": "Número",
-   "valores": "1.173.321,7 a 4.943.440,4"
+   "valores": "1.264.980,4 a 5.329.616,6"
   }
  ],
  "unidades": [],
@@ -39,8 +39,8 @@
    "archivo": "datos/crudo/oede_remuneraciones_provincias.csv",
    "nombre": "Remuneración promedio de asalariados registrados privados por provincia y mes",
    "organismo": "OEDE",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
   },
@@ -49,16 +49,16 @@
    "nombre": "Empleo registrado privado por provincia y rama (construcción, petróleo y gas, total)",
    "organismo": "OEDE",
    "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
-   "estado": "ok",
+   "ultimo_intento": "2026-12-23",
+   "estado": "error: 'NoneType' object has no attribute 'groups'",
    "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
   },
   {
    "archivo": "datos/crudo/indec_ipc_divisiones.csv",
    "nombre": "Índice de precios al consumidor por región, división, categoría y bienes y servicios",
    "organismo": "INDEC",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-16",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
    "estado": "ok",
    "url": "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv"
   }
@@ -66,5 +66,5 @@
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
  "como_citar": "Datina (año de la consulta). ¿Dónde se gana más en un empleo privado registrado? Con datos de Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA), e INDEC, índice de precios al consumidor. https://datina.com.ar/trabajo#f-salarios. Consultado el día de la consulta.",
- "datos_actualizados": "16/12/2026"
+ "datos_actualizados": "23/12/2026"
 }

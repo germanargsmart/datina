@@ -255,16 +255,16 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
     <article class="ficha" id="f-gas-consumo">
       <h2>How much gas does a residential customer use in each province?</h2>
-      <p class="ficha-sub">Natural gas use per residential customer, in cubic meters (m³), 1993 through September 2026</p>
+      <p class="ficha-sub">Natural gas use per residential customer, in cubic meters (m³), 1993 through October 2026</p>
       <div class="conmutador" role="group" aria-label="View" data-g="gas-consumo" style="--n:3">
         <button type="button" data-m="prov" aria-pressed="true">By province</button>
         <button type="button" data-m="mes" aria-pressed="false">Month by month</button>
         <button type="button" data-m="serie" aria-pressed="false">Year by year</button>
       </div>
       <div class="grafico" data-g="gas-consumo" data-forma="barras" style="--filas:20"></div>
-      <p class="lead" data-t="gas-consumo">In 2025, a residential customer in Tierra del Fuego used an average of 7,743 cubic meters of natural gas, 6.8 times the national average, and one in Santiago del Estero used 412, the lowest figure. The five Patagonian provinces had 8% of residential customers and used 27.9% of residential gas. From January through September 2026, use per customer nationwide rose 5.5% from the same months of 2025. Corrientes and Chaco are left out because they have fewer than 1,000 residential customers. Formosa and Misiones do not appear in the distributors' data.</p>
-      <p class="nota" data-t="gas-consumo-nota">Gas that distributors delivered during the year to their residential customers, divided by the average number of those customers, according to operating data from ENARGAS, the national gas regulator. ENARGAS counts customers, not households: a building with a central boiler for heating or hot water is a single customer, and customers of subdistributors, which carry gas from a distributor's network to a group of users, are not included. It is the gas delivered each month, which does not exactly match what was billed. Use depends on each place's climate and on how cold each winter is, and also on the rate: Patagonia, Malargüe department and the Puna highlands have the cold-zone rate scheme (see Understanding the data). Corrientes (148 customers) and Chaco (68 customers) have fewer than 1,000 residential customers and are not compared. Formosa and Misiones do not appear in the distributors' data. For reference, in Great Britain a residential meter used an average of 11,359 kilowatt-hours of gas in 2024, weather-corrected by the source, the UK Department for Energy Security and Net Zero: about 1,050 cubic meters of 9,300-kilocalorie gas, in a rough conversion. That year, a residential customer in Argentina used 1,151 cubic meters.</p>
-      <div class="pie"><span>Source: ENARGAS, the national gas regulator, natural gas operating data (gas delivered and customers by province and type of user). Updated monthly. The latest figure is for September 2026, more out of date than usual.</span><a href="../datos/gas_usuario_provincias.csv" download>Download table (CSV)</a></div>
+      <p class="lead" data-t="gas-consumo">In 2025, a residential customer in Tierra del Fuego used an average of 7,743 cubic meters of natural gas, 6.8 times the national average, and one in Santiago del Estero used 412, the lowest figure. The five Patagonian provinces had 8% of residential customers and used 27.9% of residential gas. From January through October 2026, use per customer nationwide rose 9.8% from the same months of 2025. Corrientes and Chaco are left out because they have fewer than 1,000 residential customers. Formosa and Misiones do not appear in the distributors' data.</p>
+      <p class="nota" data-t="gas-consumo-nota">Gas that distributors delivered during the year to their residential customers, divided by the average number of those customers, according to operating data from ENARGAS, the national gas regulator. ENARGAS counts customers, not households: a building with a central boiler for heating or hot water is a single customer, and customers of subdistributors, which carry gas from a distributor's network to a group of users, are not included. It is the gas delivered each month, which does not exactly match what was billed. Use depends on each place's climate and on how cold each winter is, and also on the rate: Patagonia, Malargüe department and the Puna highlands have the cold-zone rate scheme (see Understanding the data). Corrientes (148 customers) and Chaco (68 customers) have fewer than 1,000 residential customers and are not compared. Formosa and Misiones do not appear in the distributors' data. For reference, in Great Britain a residential meter used an average of 11,569 kilowatt-hours of gas in 2025, weather-corrected by the source, the UK Department for Energy Security and Net Zero: about 1,070 cubic meters of 9,300-kilocalorie gas, in a rough conversion. That year, a residential customer in Argentina used 1,131 cubic meters.</p>
+      <div class="pie"><span>Source: ENARGAS, the national gas regulator, natural gas operating data (gas delivered and customers by province and type of user). Updated monthly.</span><a href="../datos/gas_usuario_provincias.csv" download>Download table (CSV)</a></div>
     </article>
 
     <h2 class="bloque-grupo" id="g-subsidios">Energy subsidies</h2>
@@ -352,9 +352,9 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="../datos/fichas.js?v=182e1e2f60" defer></script>
+<script src="../datos/fichas.js?v=5d7fe1a8ec" defer></script>
 <script src="../partes/energia.js?v=a9a4e2c370" defer></script>
-<script src="nucleo.js?v=57a207f97a" defer></script>
+<script src="nucleo.js?v=8048302d56" defer></script>
 <script src="comun.js?v=99f3e96b4c" defer></script>
 <script src="partes/energia.js?v=07acfe99eb" defer></script>
 <script src="../datina.js?v=b7a8852760" defer></script>
