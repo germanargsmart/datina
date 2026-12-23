@@ -396,7 +396,7 @@ export const PisaCollage: React.FC = () => {
       </Escenas>
       {id === "datina" ? <CierreSitio t={t} desde={CORTES[CORTES.length - 1].desde} renglones={[T.estos, T.encontralos, T.sitio]} fin={FIN} /> : <Firma color={FIRMA[id] ?? TINTA} />}
       <Grano />
-      <Sonido voz={vozFrases} en={V.en} efectos={EFECTOS} musica={MUSICA} himno={V.finVoz - 3} cierre={V.en.datina} />
+      <Sonido voz={vozFrases} en={V.en} efectos={EFECTOS} musica={MUSICA} himno={V.en.datina - 1.5} cierre={V.en.datina + 0.5} />
     </AbsoluteFill>
   );
 };
