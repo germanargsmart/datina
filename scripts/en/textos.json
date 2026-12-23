@@ -981,7 +981,7 @@
     },
     "movilidad": {
       "titulo": "Transportation",
-      "descripcion": "Transportation: How much is public transit used, how many cars are registered, how much does gasoline cost and how many kilometers of roads and railroad track are there? Every figure comes with its source, its period and a downloadable table.",
+      "descripcion": "Transportation: How much is public transit used, and how many kilometers of roads and railroad track are there? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-sube",
         "f-patentes",
@@ -1011,8 +1011,8 @@
       ],
       "textos": [
         [
-          "b42718a8",
-          "How much is public transit used, how many cars are registered, how much does gasoline cost and how many kilometers of roads and railroad track are there?"
+          "73a858b5",
+          "How much is public transit used, and how many kilometers of roads and railroad track are there?"
         ],
         [
           "fe97fe3e",
@@ -1539,6 +1539,8 @@
     "SERIE_CIFRA.f-sube",
     "SERIE_CIFRA.x-sube-var",
     "SERIE_CIFRA.x-sube-trenes",
+    "SERIE_CIFRA.f-trenes-pasajeros",
+    "SERIE_CIFRA.f-trenes-cargas",
     "SERIE_CIFRA.f-patentes",
     "SERIE_CIFRA.f-patentes-prov",
     "SERIE_CIFRA.f-combustibles",
@@ -9629,14 +9631,6 @@
         "82a0fd12",
         "Route and length of the {{vial.rutas.n}} numbered national highways, in kilometers, from the National Highway Administration's {{vial.rutas.anio_mapa}} map"
       ],
-      "m.mapa": [
-        "b74e0f23",
-        "Map"
-      ],
-      "m.largas": [
-        "117f480e",
-        "Longest"
-      ],
       "fuente": [
         "df0477de",
         "Sources: National Highway Administration (Vialidad Nacional) and Secretariat of Transportation, national highways, and National Geographic Institute (IGN), provincial boundaries"
@@ -9698,14 +9692,6 @@
       "sub": [
         "8d5375ea",
         "Kilometers of active, abandoned and dismantled railroad track, from the National Geographic Institute map"
-      ],
-      "m.mapa": [
-        "b74e0f23",
-        "Map"
-      ],
-      "m.prov": [
-        "618acd59",
-        "By province"
       ],
       "fuente": [
         "d28f7179",

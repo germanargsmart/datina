@@ -35,7 +35,6 @@ const EXCEPCIONES = {
   // rutas y trenes (23 de diciembre de 2026)
   "f-red-vial": "el gráfico muestra los kilómetros de cada red, y «Ver tabla» da el mismo porcentaje con dos decimales",
   "f-red-vial-historia": "el gráfico muestra los kilómetros de cada año, y «Ver tabla» da el mismo porcentaje con dos decimales",
-  "f-rutas-nacionales": "el mapa muestra el trazado, y «Ver tabla» da el mismo largo con un decimal",
   "f-vias-mapa": "el mapa muestra el trazado y «Ver tabla», cada provincia, y el total del país, que contesta la pregunta, va en el texto",
   // revisadas una por una el 28 de octubre de 2026
   "f-isac": "es la variación interanual del último mes de la serie del gráfico: «Ver tabla» la da con dos decimales y signo",

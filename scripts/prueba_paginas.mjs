@@ -216,28 +216,48 @@ const antRec = await p.eval(`[...document.querySelectorAll('.grafico[data-g="ant
 for (const n of ["Argentina", "Chile", "Reino Unido", "Noruega", "Australia", "Francia", "Nueva Zelanda", "Sin reclamar"]) if (!antRec.includes(n)) problemas.push(`naturaleza.html, mapa de los reclamos: falta ${n}`);
 p.errores.forEach(e => problemas.push(`naturaleza.html, la Antártida: ${e}`));
 
-// los capítulos Rutas y Trenes de Movilidad (23 de diciembre de 2026): el mapa con todas las rutas de la lista y la 40 elegida, elegir otra en
-// la lista y tocando su trazo cambia el texto y la línea marcada, "Las más largas" esconde la lista, y el mapa de vías con sus tres estados
+// los capítulos Rutas y Trenes de Movilidad (23 de diciembre de 2026): las cuatro cifras de cada uno, y el tablero: el mapa, el cuadro, la lista y
+// el selector eligen lo mismo. En Rutas, elegir la 3 en el selector, la 14 tocando su trazo, la 9 en la lista y una que no está entre las primeras
+// filas, que entra al final, y "Ver las … rutas" las abre todas. En Trenes, los tres estados en el mapa, sacar uno y elegir una provincia
+const TT_EST = (g, sel) => `(() => { const f = document.querySelector('.grafico[data-g="${g}"]'), s = document.getElementById("${sel}"), m = f.querySelectorAll('.tt-fila[aria-pressed="true"]');
+  return {opciones: s.options.length, elegida: s.value, filas: f.querySelectorAll(".tt-fila").length, marcadas: m.length, fila: m[0]?.dataset.k, cuadro: f.querySelector(".tt-cuadro").textContent, trazos: f.querySelectorAll(".tt-toques path").length,
+    azul: f.querySelector(".tt-elegida path:last-child")?.getAttribute("d")?.length || 0, nombre: f.querySelector(".tt-lienzo svg").getAttribute("aria-label"), texto: f.closest(".ficha").querySelector("p.lead").textContent,
+    pasa: new Set([...f.querySelectorAll(".tt-provs path")].map(p => p.getAttribute("fill"))).size, vecinos: f.querySelectorAll(".tt-lienzo svg > g:first-of-type path").length}; })()`;
+const KPIS = c => `[...document.querySelectorAll("#kpis-${c} .rt-kpi")].map(k => k.innerText.replace(/\\s+/g, " ").trim()).filter(x => x && !/undefined|NaN|null/.test(x)).length`;
+const ttDice = (e, r, donde) => { if (e.elegida !== r || e.fila !== r || e.marcadas !== 1 || !e.cuadro.includes(`Ruta ${r}`) || !e.nombre.includes(`ruta ${r} `) || !e.texto.startsWith(`La ruta nacional ${r} `))
+  problemas.push(`movilidad.html, el tablero de rutas con la ${r} elegida ${donde}: ${JSON.stringify(e)}`); };
 await p.ir(B + "movilidad.html#g-rutas", 1500);
 await antVer("f-rutas-nacionales"); await espera(1200);
-const RUTA_EST = `(() => { const s = document.getElementById("ruta-nacional-sel"), g = [...document.querySelectorAll('.grafico[data-g="rutas-nacionales"] svg > g')];
-  return {lista: s.options.length, elegida: s.value, oculta: s.closest("label").hidden, trazos: g[2]?.querySelectorAll("path").length || 0, marcada: g[1]?.lastElementChild?.getAttribute("d")?.length || 0,
-    texto: document.querySelector("#f-rutas-nacionales p.lead").textContent}; })()`;
-const r40 = await p.eval(RUTA_EST);
-if (r40.lista < 90 || r40.trazos !== r40.lista || r40.elegida !== "40" || !r40.texto.startsWith("La ruta nacional 40 ")) problemas.push(`movilidad.html, el mapa de rutas al abrir: ${JSON.stringify(r40)}`);
-await p.eval(`(() => { const s = document.getElementById("ruta-nacional-sel"); s.value = "3"; s.dispatchEvent(new Event("change", {bubbles: true})); })()`); await espera(500);
-const r3 = await p.eval(RUTA_EST);
-if (!r3.texto.startsWith("La ruta nacional 3 ") || r3.marcada === r40.marcada) problemas.push(`movilidad.html, el mapa de rutas con la 3 elegida en la lista: ${JSON.stringify(r3)}`);
-await p.eval(`(() => { const t = [...document.querySelectorAll('.grafico[data-g="rutas-nacionales"] svg > g:last-of-type path')].find(e => e.__data__.properties.r === "14"); t.dispatchEvent(new MouseEvent("click", {bubbles: true})); })()`); await espera(500);
-const r14 = await p.eval(RUTA_EST);
-if (r14.elegida !== "14" || !r14.texto.startsWith("La ruta nacional 14 ")) problemas.push(`movilidad.html, el mapa de rutas después de tocar la 14: ${JSON.stringify(r14)}`);
-await p.eval(`document.querySelector('.conmutador[data-g="rutas-nacionales-vista"] button[data-m="largas"]').click()`); await espera(600);
-const rLargas = await p.eval(RUTA_EST);
-if (!rLargas.oculta) problemas.push("movilidad.html, las rutas más largas: la lista de rutas sigue a la vista");
+const RUTAS = TT_EST("rutas-nacionales", "ruta-nacional-sel"), r40 = await p.eval(RUTAS);
+ttDice(r40, "40", "al abrir");
+if (r40.opciones < 90 || r40.trazos !== r40.opciones || r40.pasa !== 2 || r40.vecinos < 5) problemas.push(`movilidad.html, el mapa de rutas al abrir: ${JSON.stringify(r40)}`);
+if (await p.eval(KPIS("rutas")) !== 4) problemas.push("movilidad.html, Rutas: no están sus cuatro cifras");
+const elegirSel = (id, v) => p.eval(`(() => { const s = document.getElementById("${id}"); s.value = "${v}"; s.dispatchEvent(new Event("change", {bubbles: true})); })()`);
+await elegirSel("ruta-nacional-sel", "3"); await espera(300);
+const r3 = await p.eval(RUTAS); ttDice(r3, "3", "en el selector");
+if (r3.azul === r40.azul) problemas.push("movilidad.html, el mapa de rutas: con la 3 sigue marcado el trazo de la 40");
+await p.eval(`(() => { const t = [...document.querySelectorAll('.grafico[data-g="rutas-nacionales"] .tt-toques path')].find(e => e.__data__.properties.r === "14"); t.dispatchEvent(new MouseEvent("click", {bubbles: true})); })()`); await espera(300);
+ttDice(await p.eval(RUTAS), "14", "tocando el mapa");
+await p.eval(`(() => { const b = document.querySelector('.grafico[data-g="rutas-nacionales"] .tt-fila[data-k="9"]'); b.focus(); b.click(); })()`); await espera(300);
+ttDice(await p.eval(RUTAS), "9", "en la lista");
+if (await p.eval(`document.activeElement?.dataset.k`) !== "9") problemas.push("movilidad.html, la lista de rutas: al elegir una fila se pierde el foco");
+await elegirSel("ruta-nacional-sel", "237"); await espera(300);
+const r237 = await p.eval(RUTAS); ttDice(r237, "237", "fuera de las primeras filas");
+if (r237.filas !== r40.filas + 1) problemas.push(`movilidad.html, la lista de rutas con la 237: ${r237.filas} filas, en lugar de ${r40.filas + 1}`);
+await p.eval(`document.querySelector('.grafico[data-g="rutas-nacionales"] .tt-mas').click()`); await espera(300);
+const rTodas = await p.eval(RUTAS);
+if (rTodas.filas !== rTodas.opciones || rTodas.marcadas !== 1) problemas.push(`movilidad.html, "Ver las rutas": ${rTodas.filas} filas de ${rTodas.opciones}`);
 await p.ir(B + "movilidad.html#g-trenes", 1500);
 await antVer("f-vias-mapa"); await espera(1200);
-const vias = await p.eval(`[...document.querySelectorAll('.grafico[data-g="vias-mapa"] svg > g:last-of-type path')].filter(e => (e.getAttribute("d") || "").length > 1000).length`);
+if (await p.eval(KPIS("trenes")) !== 4) problemas.push("movilidad.html, Trenes: no están sus cuatro cifras");
+const VIAS = `[...document.querySelectorAll('.grafico[data-g="vias-mapa"] .tt-vias path')].filter(e => (e.getAttribute("d") || "").length > 1000 && e.getAttribute("display") !== "none").length`;
+const vias = await p.eval(VIAS);
 if (vias !== 3) problemas.push(`movilidad.html, el mapa de vías: ${vias} estados dibujados, en lugar de 3 (activas, abandonadas y desmanteladas)`);
+await p.eval(`document.querySelector('.tt-estados button[data-e="abandonada"]').click()`); await espera(200);
+if (await p.eval(VIAS) !== 2 || await p.eval(`document.querySelector('.tt-estados button[data-e="abandonada"]').getAttribute("aria-pressed")`) !== "false") problemas.push("movilidad.html, el mapa de vías: el botón Abandonadas no las saca del mapa");
+await elegirSel("vias-prov-sel", "14"); await espera(300);
+const vCba = await p.eval(TT_EST("vias-mapa", "vias-prov-sel"));
+if (vCba.fila !== "14" || vCba.marcadas !== 1 || !vCba.cuadro.includes("Córdoba") || vCba.pasa !== 2) problemas.push(`movilidad.html, el tablero de vías con Córdoba: ${JSON.stringify(vCba)}`);
 p.errores.forEach(e => problemas.push(`movilidad.html, rutas y trenes: ${e}`));
 
 // el último torneo de la Liga Profesional por zona y los últimos partidos (14 de diciembre de 2026), en el capítulo La temporada de Deportes:

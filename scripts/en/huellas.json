@@ -338,6 +338,8 @@
     "SERIE_CIFRA.f-sube": "13ef008f",
     "SERIE_CIFRA.x-sube-var": "4ddac02c",
     "SERIE_CIFRA.x-sube-trenes": "a115f008",
+    "SERIE_CIFRA.f-trenes-pasajeros": "e1ee8737",
+    "SERIE_CIFRA.f-trenes-cargas": "5a022434",
     "SERIE_CIFRA.f-patentes": "68d462c0",
     "SERIE_CIFRA.f-patentes-prov": "3aa14e05",
     "SERIE_CIFRA.f-combustibles": "4d4aa21e",
@@ -594,7 +596,7 @@
     "TX.presupuesto": "a3078230"
   },
   "movilidad": {
-    "parte": "a3831a44",
+    "parte": "7c39024d",
     "TX.sube": "72da4483",
     "TX.patentes": "1b0678be",
     "TX.patentes-prov": "426991f3",

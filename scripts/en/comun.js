@@ -799,6 +799,8 @@ EN.anotar("SERIE_CIFRA", () => ({
   "f-sube": "SUBE cards per weekday, millions, by month",
   "x-sube-var": "SUBE cards per weekday, millions, by month",
   "x-sube-trenes": "SUBE cards on trains per weekday, thousands, by month",
+  "f-trenes-pasajeros": "Paying passengers on trains in the Buenos Aires metropolitan area, millions, by year",
+  "f-trenes-cargas": "Rail freight, millions of metric tons, by year",
   "f-patentes": "New motorcycles registered per year",
   "f-patentes-prov": "New cars per 1,000 residents",
   "f-combustibles": `Regular gasoline, pesos a liter, median of stations, ${per(R.combustibles.mes)}`,

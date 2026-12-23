@@ -21995,6 +21995,62 @@
    "como_citar": "Datina (año de la consulta). ¿Cuánto cuesta la nafta en cada provincia? Con datos de Secretaría de Energía, precios y volúmenes de las estaciones de servicio (Resolución 1104/2004). https://datina.com.ar/movilidad#f-combustibles. Consultado el día de la consulta."
   },
   {
+   "tabla": "vial_rutas",
+   "csv": "https://datina.com.ar/datos/vial_rutas.csv",
+   "metadatos": "https://datina.com.ar/datos/vial_rutas.metadata.json",
+   "titulo": "¿Por dónde pasa cada ruta nacional?",
+   "descripcion": "Trazado y largo de las 98 rutas nacionales numeradas, en kilómetros, según el mapa de Vialidad Nacional de 2018",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-rutas-nacionales",
+   "fuente": "Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional.",
+   "organismos": [
+    "DNV (Dirección Nacional de Vialidad)"
+   ],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2018,
+   "anio_hasta": 2018,
+   "filas": 98,
+   "columnas": [
+    {
+     "nombre": "ruta",
+     "tipo": "Número",
+     "valores": "1 a 293"
+    },
+    {
+     "nombre": "km",
+     "tipo": "Número",
+     "valores": "3 a 5.092,4"
+    },
+    {
+     "nombre": "provincias",
+     "tipo": "Número",
+     "valores": "1 a 11"
+    },
+    {
+     "nombre": "recorrido",
+     "tipo": "Texto",
+     "valores": "58 valores distintos"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/transporte/rutas_nacionales.csv",
+     "nombre": "Kilómetros de cada ruta nacional en cada provincia, medidos sobre el mapa de Vialidad Nacional",
+     "organismo": "DNV",
+     "armado": "2026-12-23"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Por dónde pasa cada ruta nacional? Con datos de Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional. https://datina.com.ar/movilidad#f-rutas-nacionales. Consultado el día de la consulta."
+  },
+  {
    "tabla": "vial_red",
    "csv": "https://datina.com.ar/datos/vial_red.csv",
    "metadatos": "https://datina.com.ar/datos/vial_red.metadata.json",
@@ -22147,62 +22203,6 @@
    "como_citar": "Datina (año de la consulta). ¿Cuándo se pavimentaron las rutas nacionales? Con datos de CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, hasta 1996, y Consejo Vial Federal, 2023. Es el último dato que publicó la fuente. https://datina.com.ar/movilidad#f-red-vial-historia. Consultado el día de la consulta."
   },
   {
-   "tabla": "vial_rutas",
-   "csv": "https://datina.com.ar/datos/vial_rutas.csv",
-   "metadatos": "https://datina.com.ar/datos/vial_rutas.metadata.json",
-   "titulo": "¿Por dónde pasa cada ruta nacional?",
-   "descripcion": "Trazado y largo de las 98 rutas nacionales numeradas, en kilómetros, según el mapa de Vialidad Nacional de 2018",
-   "seccion": "Movilidad",
-   "ficha": "https://datina.com.ar/movilidad#f-rutas-nacionales",
-   "fuente": "Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional.",
-   "organismos": [
-    "DNV (Dirección Nacional de Vialidad)"
-   ],
-   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
-   "cobertura": "Sin desglose territorial",
-   "periodo": "",
-   "anio_desde": 2018,
-   "anio_hasta": 2018,
-   "filas": 98,
-   "columnas": [
-    {
-     "nombre": "ruta",
-     "tipo": "Número",
-     "valores": "1 a 293"
-    },
-    {
-     "nombre": "km",
-     "tipo": "Número",
-     "valores": "3 a 5.092,4"
-    },
-    {
-     "nombre": "provincias",
-     "tipo": "Número",
-     "valores": "1 a 11"
-    },
-    {
-     "nombre": "recorrido",
-     "tipo": "Texto",
-     "valores": "58 valores distintos"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/manual/transporte/rutas_nacionales.csv",
-     "nombre": "Kilómetros de cada ruta nacional en cada provincia, medidos sobre el mapa de Vialidad Nacional",
-     "organismo": "DNV",
-     "armado": "2026-12-23"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Por dónde pasa cada ruta nacional? Con datos de Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional. https://datina.com.ar/movilidad#f-rutas-nacionales. Consultado el día de la consulta."
-  },
-  {
    "tabla": "vial_provincias",
    "csv": "https://datina.com.ar/datos/vial_provincias.csv",
    "metadatos": "https://datina.com.ar/datos/vial_provincias.metadata.json",
@@ -22305,6 +22305,72 @@
    "como_citar": "Datina (año de la consulta). ¿Qué provincias tienen más rutas pavimentadas? Con datos de Consejo Vial Federal y, para la superficie, Centro de Información Ambiental. Es el último dato que publicó la fuente. https://datina.com.ar/movilidad#f-red-vial-provincias. Consultado el día de la consulta."
   },
   {
+   "tabla": "trenes_vias_provincias",
+   "csv": "https://datina.com.ar/datos/trenes_vias_provincias.csv",
+   "metadatos": "https://datina.com.ar/datos/trenes_vias_provincias.metadata.json",
+   "titulo": "¿Dónde quedan vías de tren activas y dónde se abandonaron?",
+   "descripcion": "Kilómetros de vías de tren activas, abandonadas y desmanteladas, según el mapa del Instituto Geográfico Nacional",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-vias-mapa",
+   "fuente": "Instituto Geográfico Nacional, líneas de transporte ferroviario.",
+   "organismos": [
+    "IGN (Instituto Geográfico Nacional)"
+   ],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Las 24 jurisdicciones",
+   "periodo": "",
+   "anio_desde": null,
+   "anio_hasta": null,
+   "filas": 24,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "24 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "24 valores distintos"
+    },
+    {
+     "nombre": "activas_km",
+     "tipo": "Número",
+     "valores": "0 a 6.723,3"
+    },
+    {
+     "nombre": "abandonadas_km",
+     "tipo": "Número",
+     "valores": "0 a 4.592"
+    },
+    {
+     "nombre": "desmanteladas_km",
+     "tipo": "Número",
+     "valores": "0 a 1.324,4"
+    },
+    {
+     "nombre": "total_km",
+     "tipo": "Número",
+     "valores": "5,1 a 12.639,7"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/transporte/vias_provincias.csv",
+     "nombre": "Kilómetros de vías activas, abandonadas y desmanteladas por provincia, medidos sobre el mapa del IGN",
+     "organismo": "IGN",
+     "armado": "2026-12-23"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Dónde quedan vías de tren activas y dónde se abandonaron? Con datos de Instituto Geográfico Nacional, líneas de transporte ferroviario. https://datina.com.ar/movilidad#f-vias-mapa. Consultado el día de la consulta."
+  },
+  {
    "tabla": "trenes_vias",
    "csv": "https://datina.com.ar/datos/trenes_vias.csv",
    "metadatos": "https://datina.com.ar/datos/trenes_vias.metadata.json",
@@ -22373,72 +22439,6 @@
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
    "como_citar": "Datina (año de la consulta). ¿Cuántos kilómetros de vías de tren hubo en cada época? Con datos de Benedetti, con datos de Roccatagliata y de la Secretaría de Transporte, para las vías, y CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, para las rutas. https://datina.com.ar/movilidad#f-vias-historia. Consultado el día de la consulta."
-  },
-  {
-   "tabla": "trenes_vias_provincias",
-   "csv": "https://datina.com.ar/datos/trenes_vias_provincias.csv",
-   "metadatos": "https://datina.com.ar/datos/trenes_vias_provincias.metadata.json",
-   "titulo": "¿Dónde quedan vías de tren activas y dónde se abandonaron?",
-   "descripcion": "Kilómetros de vías de tren activas, abandonadas y desmanteladas, según el mapa del Instituto Geográfico Nacional",
-   "seccion": "Movilidad",
-   "ficha": "https://datina.com.ar/movilidad#f-vias-mapa",
-   "fuente": "Instituto Geográfico Nacional, líneas de transporte ferroviario.",
-   "organismos": [
-    "IGN (Instituto Geográfico Nacional)"
-   ],
-   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
-   "cobertura": "Las 24 jurisdicciones",
-   "periodo": "",
-   "anio_desde": null,
-   "anio_hasta": null,
-   "filas": 24,
-   "columnas": [
-    {
-     "nombre": "codigo_indec",
-     "tipo": "Código",
-     "valores": "24 códigos"
-    },
-    {
-     "nombre": "territorio",
-     "tipo": "Texto",
-     "valores": "24 valores distintos"
-    },
-    {
-     "nombre": "activas_km",
-     "tipo": "Número",
-     "valores": "0 a 6.723,3"
-    },
-    {
-     "nombre": "abandonadas_km",
-     "tipo": "Número",
-     "valores": "0 a 4.592"
-    },
-    {
-     "nombre": "desmanteladas_km",
-     "tipo": "Número",
-     "valores": "0 a 1.324,4"
-    },
-    {
-     "nombre": "total_km",
-     "tipo": "Número",
-     "valores": "5,1 a 12.639,7"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/manual/transporte/vias_provincias.csv",
-     "nombre": "Kilómetros de vías activas, abandonadas y desmanteladas por provincia, medidos sobre el mapa del IGN",
-     "organismo": "IGN",
-     "armado": "2026-12-23"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Dónde quedan vías de tren activas y dónde se abandonaron? Con datos de Instituto Geográfico Nacional, líneas de transporte ferroviario. https://datina.com.ar/movilidad#f-vias-mapa. Consultado el día de la consulta."
   },
   {
    "tabla": "trenes_pasajeros",

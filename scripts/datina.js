@@ -4262,7 +4262,7 @@ const EN_CIFRAS = {
   migraciones: ["f-nacidos-otro-pais", "x-primer-pais", "f-radicaciones", "f-argentinos-exterior", "f-migracion-interna", "f-migracion-historia"],
   politica: ["x-balotaje", "x-representacion", "x-congreso", "x-atn", "x-presidentes"],
   justicia: ["f-corte-casos", "f-jueces-federales", "f-fiscalias-federales", "f-cortes-provinciales", "f-justicia-provincial"],
-  movilidad: ["f-sube", "f-combustibles", "x-sube-var", "f-patentes", "x-sube-trenes", "f-patentes-prov"],
+  movilidad: ["f-sube", "f-combustibles", "f-red-vial", "f-trenes-pasajeros", "f-patentes", "x-sube-var"],
   // Energía y Petróleo y gas, en dos páginas desde la etapa 22: Energía tiene datos por provincia (la electricidad y el gas de los
   // hogares) y suma la tarjeta "Tu provincia", Petróleo y gas no
   energia: ["f-hogares", "f-electricidad-provincias", "x-demanda-ytd", "f-gas-hogares", "f-subsidios", "x-hogares-crec", "f-gas-consumo",
@@ -5992,6 +5992,8 @@ const SERIE_CIFRA = {
   "x-sube-var": () => SERIE_CIFRA["f-sube"](),
   "x-sube-trenes": () => serieM("Tarjetas SUBE en trenes por día hábil, en miles, por mes", T.sube_dia_habil.map(r => [mesCorto(r.periodo), r.tren == null ? null : r.tren / 1e3]), n0),
   "f-patentes": () => serieM("Motos nuevas inscriptas por año", T.patentamientos_anual.map(r => [r.anio, r.motos]), n0),
+  "f-trenes-pasajeros": () => T.trenes_pasajeros && serieM("Pasajeros de los trenes del Área Metropolitana, en millones, por año", T.trenes_pasajeros.map(r => [r.anio, r.amba == null ? null : r.amba / 1e6]), n1),
+  "f-trenes-cargas": () => T.trenes_cargas && serieM("Carga de los trenes, en millones de toneladas, por año", T.trenes_cargas.map(r => [r.anio, r.toneladas / 1e6]), n1),
   "f-patentes-prov": () => provM("Autos nuevos cada 1.000 habitantes", T.patentamientos_provincias, "autos_1000", au.pais_1000, n1),
   "f-combustibles": () => provM(`Nafta súper, pesos por litro, mediana de las estaciones, ${CB.mes}`, T.combustibles_provincias, "nafta", CB.nafta, n0),
   "f-hogares": () => serieM(`Demanda eléctrica total, índice ${T.energia_hogares[0].anio} = 100`, T.energia_hogares.map(r => [r.anio, r.idx_demanda]), n0),

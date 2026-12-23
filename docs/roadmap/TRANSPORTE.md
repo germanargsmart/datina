@@ -8,12 +8,24 @@ Pedido del autor del 23 de diciembre de 2026: "primero armá la página de datin
 |---|---|---|
 | `f-red-vial` | Red nacional y redes provinciales por superficie, en kilómetros o en porcentaje | `vial_red` |
 | `f-red-vial-historia` | La red nacional por superficie, 1940 a 1996 y 2023 | `vial_historia` |
-| `f-rutas-nacionales` | El mapa de las rutas numeradas, con una para elegir, y las quince más largas | `vial_rutas` |
+| `f-rutas-nacionales` | El tablero de Rutas: el mapa de las rutas numeradas, un cuadro con la elegida y la lista por largo | `vial_rutas` |
 | `f-red-vial-provincias` | Kilómetros pavimentados por provincia: total, cada 1.000 km² y como parte de su red | `vial_provincias` |
 | `f-vias-historia` | Kilómetros de vías, 1860 a 1998, solos o con las rutas nacionales pavimentadas | `trenes_vias` |
-| `f-vias-mapa` | Vías activas, abandonadas y desmanteladas, en el mapa y por provincia | `trenes_vias_provincias` |
+| `f-vias-mapa` | El tablero de Trenes: el mapa de las vías activas, abandonadas y desmanteladas, un cuadro con la provincia elegida y la lista por provincia | `trenes_vias_provincias` |
 | `f-trenes-pasajeros` | Pasajeros pagos por año: área metropolitana, y larga distancia y regionales | `trenes_pasajeros` |
 | `f-trenes-cargas` | Toneladas por año, y vías en uso y sin operación de cada empresa | `trenes_cargas`, `trenes_operadores` |
+
+## El diseño: un tablero por capítulo
+
+El 23 de diciembre de 2026 el autor pidió repensar los dos capítulos con el diseño de Rutas comerciales y eligió, entre tres maquetas, "Tablero por capítulo":
+
+- Arriba, cuatro cifras (`#kpis-rutas` y `#kpis-trenes`, con las tarjetas `.rt-kpi`). Salen del resumen: nada escrito a mano.
+- Después, la primera ficha a todo el ancho (`f-rutas-nacionales` y `f-vias-mapa`): el mapa con los países de alrededor (`vecinos.topo.json`, el de Migración interna), el cuadro de lo elegido y la lista al costado. El mapa, la lista y el selector eligen lo mismo, y al elegir no se vuelve a dibujar: el foco del teclado queda en su lugar.
+- La lista muestra 14 filas en la computadora y 6 en el celular, y un botón abre el resto. Si lo elegido no está entre las primeras, va al final.
+- En Trenes, los tres estados son botones: cada uno se saca o se pone en el mapa.
+- Las otras tres fichas de cada capítulo siguen debajo, con sus direcciones de siempre.
+
+El código está en `scripts/partes/movilidad.js` (`tablero()`, `mapaTablero()`, `capasRutas()` y `capasVias()`) y los estilos, al final de `datina.css` (`.tt-*`).
 
 Las tablas se llaman `vial_*` y `trenes_*` porque `rutas_*` es de Rutas comerciales. En `02_procesar.py`, el prefijo del bloque es `tyr_`.
 

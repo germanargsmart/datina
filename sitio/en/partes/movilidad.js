@@ -64,13 +64,32 @@ const enLoQueVa = (o, que, menos = "fewer") => o ? ` From January through ${mes(
 const rt = {
 pavimento: "Paved", ripio: "Gravel", tierra: "Dirt", km, kmUnidad: "km",
 red: {nacional: "National highways", provincial: "Provincial roads", "las dos": "Both networks"},
-ruta: r => `Highway ${r}`, rutaTip: (r, v, ps) => `<b>National Highway ${r}</b><br>${km(v)}<br>${ps.length === 1 ? "1 province" : `${ps.length} ${ps.includes("CABA") ? "jurisdictions" : "provinces"}`}`,
-mapaRutas: r => `Map of the national highways, with Highway ${r} highlighted`, mapaVias: "Map of active, abandoned and dismantled railroad track",
+ruta: r => `Highway ${r}`, rutaTip: (r, v, ps) => `<b>National Highway ${r}</b><br>${km(v)}<br>${ps.length === 1 ? "1 province" : `${ps.length} ${ps.some(p => COD_PROV[p] === "02") ? "jurisdictions" : "provinces"}`}`,
+mapaRutas: r => `Map of the national highways, with Highway ${r} highlighted`, mapaVias: p => `Map of active, abandoned and dismantled railroad track, with ${p} highlighted`,
+kpisRutas: () => { const p = VIAL.prov.km[0];
+return [[`National network, ${VIAL.anio}`, {anillo: VIAL.nacional.pct}, km(VIAL.nacional.total), `${pct(VIAL.nacional.pct)} paved`],
+[`Provincial networks, ${VIAL.anio}`, {anillo: VIAL.provincial.pct}, km(VIAL.provincial.total), `${pct(VIAL.provincial.pct)} paved`],
+["Longest national highway", {ruta: VRT[0][0]}, km(VRT[0][1]), `Crosses ${VRT[0][2].length} provinces`],
+["Most kilometers of paved roads", {prov: p[0]}, p[0], `${km(p[1])} in ${VIAL.anio}`]]; },
+kpisTrenes: () => { const a = TREN.amba, k = TREN.cargas, p = TMP.mas[0], m = v => `${n1(v / 1e6)} million`;
+return [["Active railroad track", {anillo: TMP.pct_activas}, km(TMP.activas), `${pct(TMP.pct_activas)} of all track on the map`],
+[`Buenos Aires area train passengers, ${a.ult[0]}`, null, m(a.ult[1]), a.ult[0] === a.max[0] ? "The highest in the series" : `${pct((1 - a.ult[1] / a.max[1]) * 100)} fewer than in ${a.max[0]}`],
+[`Metric tons of freight, ${k.ult[0]}`, null, m(k.ult[1]), k.ult[0] === k.max[0] ? "The highest in the series" : `Peak: ${m(k.max[1])} in ${k.max[0]}`],
+["Most kilometers of active track", {prov: p[0]}, p[0], km(p[1])]]; },
+deA: ps => ps.length > 1 ? `${nom(ps[0])} to ${nom(ps.at(-1))}` : nom(ps[0]),
+rutasTit: "Longest highways", rutasSub: () => `The ${VIAL.rutas.n} highways add up to ${km(VIAL.rutas.km)}`, rutasTodas: n => `See all ${n} highways`,
+rutaFila: (r, v, ps) => `Highway ${r}, ${rt.deA(ps)}, ${km(v)}`,
+rutaPuesto: (i, n) => i === 1 ? "The longest in the country" : `No. ${i} of ${n} by length`,
+rutaPaso: ps => ps.length === 1 ? `Lies entirely within ${nom(ps[0])}.` : `Crosses ${ps.length} ${ps.some(p => COD_PROV[p] === "02") ? "jurisdictions" : "provinces"}, from ${rt.deA(ps)}.`,
+viasTit: "Track by province", viasSub: "The figure counts active track only. The bar adds up all three categories", viasTodas: n => `See all ${n} jurisdictions`,
+viasFila: d => `${nom(d.territorio)}, ${km(d.activas_km)} of active track, ${n0(d.abandonadas_km)} abandoned and ${n0(d.desmanteladas_km)} dismantled`,
+viasPuesto: (i, n) => i === 1 ? "The most kilometers of active track" : `No. ${i} of ${n} by active track`,
+viasResto: d => d.total_km === d.activas_km ? "of active track. The map records no abandoned or dismantled track." : `of active track, ${n0(d.abandonadas_km)} abandoned and ${n0(d.desmanteladas_km)} dismantled.`,
+viasTip: d => `<b>${nom(d.territorio)}</b><br>${km(d.activas_km)} active<br>${km(d.abandonadas_km)} abandoned<br>${km(d.desmanteladas_km)} dismantled`,
+viasEstados: "Track shown on the map", elegido: "Current selection", nomTerr: v => nom(v), nomCorto: v => EN.corto(nom(v)),
 sinMapa: "The map could not be loaded. The data is in the table.",
-rutaTexto: (r, v, ps) => `National Highway ${r} is ${km(v)} long on the National Highway Administration map and ${ps.length === 1 ? `lies entirely within ${nom(ps[0])}` : `crosses ${ps.length} ${ps.includes("CABA") ? "jurisdictions" : "provinces"}: ${lista(ps.map(nom))}`}.` +
+rutaTexto: (r, v, ps) => `National Highway ${r} is ${km(v)} long on the National Highway Administration map and ${ps.length === 1 ? `lies entirely within ${nom(ps[0])}` : `crosses ${ps.length} ${ps.some(p => COD_PROV[p] === "02") ? "jurisdictions" : "provinces"}: ${lista(ps.map(nom))}`}.` +
 (r === VRT[0][0] ? ` It is the longest in the country, followed by ${lista(VRT.slice(1, 4).map(x => `Highway ${x[0]} (${km(x[1])})`))}.` : ""),
-largas: () => `The three longest national highways are ${lista(VRT.slice(0, 3).map(x => `Highway ${x[0]} (${km(x[1])})`))}. The ${VIAL.rutas.n} numbered highways total ${km(VIAL.rutas.km)}. ` +
-`Highway ${VRT[0][0]} crosses the most provinces, ${VRT[0][2].length}.`,
 vialProv: k => { const x = f => ([t, v]) => `${nom(t)} (${f(v)})`, p = VIAL.prov;
 return k === "km" ? `In ${VIAL.anio}, ${lista(p.km.map(x(km)))} had the most kilometers of paved roads, counting national and provincial roads together. ${lista(p.km_menos.map(x(km)))} had the fewest.`
 : k === "densidad" ? `Relative to their size, ${lista(p.densidad.map(x(n1)))} had the most kilometers of paved roads per 1,000 square kilometers of land in ${VIAL.anio}. ${lista(p.densidad_menos.map(x(n1)))} had the fewest. ` +
@@ -85,9 +104,8 @@ viasTexto: k => k === "vias"
 : `In ${TREN.vias.pav_ini[0]}, there were ${km(TREN.vias.pav_ini[1])} of paved national highways. By ${TREN.vias.pav_fin[0]}, there were ${n0(TREN.vias.pav_fin[1])}, almost the same as the railroad track that remained in ${TREN.vias.fin}: ${n0(TVK[TREN.vias.fin])}. ` +
 `That one network grew while the other shrank is not enough to say that one caused the other.`,
 activas: "Active", abandonadas: "Abandoned", desmanteladas: "Dismantled",
-viasMapa: k => `The National Geographic Institute records ${km(TMP.total)} of railroad track: ${n0(TMP.activas)} active (${pct(TMP.pct_activas)}), ${n0(TMP.abandonadas)} abandoned and ${n0(TMP.desmanteladas)} dismantled. ` +
-(k === "mapa" ? "" : `The provinces with the most active track are ${lista(TMP.mas.map(([t, v]) => `${nom(t)} (${km(v)})`))}. `) +
-(TMP.sin.length ? `${lista(TMP.sin.map(nom))} ${TMP.sin.length > 1 ? "have" : "has"} no active track.` : ""),
+viasMapa: () => `The National Geographic Institute records ${km(TMP.total)} of railroad track: ${n0(TMP.activas)} active (${pct(TMP.pct_activas)}), ${n0(TMP.abandonadas)} abandoned and ${n0(TMP.desmanteladas)} dismantled. ` +
+`The provinces with the most kilometers of active track are ${lista(TMP.mas.map(([t, v]) => `${nom(t)} (${km(v)})`))}. ` + (TMP.sin.length ? `${lista(TMP.sin.map(nom))} ${TMP.sin.length > 1 ? "have" : "has"} no active track.` : ""),
 larga: "Long-distance", regionales: "Regional",
 pasajeros: k => { const a = TREN.amba, l = TREN.larga, r = TREN.regionales;
 return k === "amba" ? `The series peaked in ${a.max[0]}, at ${M(a.max[1])} million paying passengers. In ${a.ult[0]}, there were ${pct(Math.abs(a.ult[1] / a.max[1] - 1) * 100)} fewer.` + enLoQueVa(a.va, v => `there were ${v} million`)
@@ -111,15 +129,15 @@ EN.notas({
 `That makes the comparison between ${VIAL.anio} and earlier years approximate. We found no official series covering every year. Only the national network is counted, not provincial roads.`,
 "rutas-nacionales": rt.rutaTexto(...VRT[0]),
 "rutas-nacionales-nota": `Length is measured along the route drawn on the National Highway Administration's ${VIAL.rutas.anio_mapa} map, counted once on divided highways, and may differ from the official figure: for Highway 40, the national government reports ${km(VIAL.rutas.oficial_40)}. ` +
-`Stretches that run through cities are included. For Highway 3, the crossing of the Strait of Magellan and the stretch through Chile are not counted. Provincial roads, access roads and alternate routes are left out. Tap a highway on the map to select it.`,
+`Stretches that run through cities are included. For Highway 3, the crossing of the Strait of Magellan and the stretch through Chile are not counted. Provincial roads, access roads and alternate routes are left out. Choose a highway on the map, in the list or in the menu.`,
 "red-vial-provincias": rt.vialProv("km"),
 "red-vial-provincias-nota": `The figures add up the national highways and provincial roads in each province, according to the Federal Road Council as of ${fecha}. Buenos Aires City does not appear in its tables. Rural roads run by municipalities are not included. ` +
 `Each province decides which roads belong to its network, so the paved share is not strictly comparable: a province that includes many dirt roads ends up with a lower share. For Tierra del Fuego, land area is that of the island, without Antarctica or the South Atlantic islands.`,
 "vias-historia": rt.viasTexto("vias"),
 "vias-historia-nota": `The chart connects the figures for 10 separate years compiled in a study by the geographer Alejandro Benedetti, with data from Juan Roccatagliata and the Secretariat of Transportation. Other studies give similar but not identical figures: they are in the table, each in its own column. ` +
-`We found no complete official series. The line cannot be extended to today, because the current figures count something else: the map in the next chart measures the lines as drawn, and the National Transportation Regulatory Commission counts only freight track. ` +
+`We found no complete official series. The line cannot be extended to today, because the current figures count something else: the map in this chapter measures the lines as drawn, and the National Transportation Regulatory Commission counts only freight track. ` +
 `Highways are the paved national ones, without provincial roads. The drop in the number of towns and cities measures those that lost train service, not those that disappeared.`,
-"vias-mapa": rt.viasMapa("mapa"),
+"vias-mapa": rt.viasMapa(),
 "vias-mapa-nota": `Length is measured along the lines drawn on the National Geographic Institute map, which gives no date. "Active" is the status the institute gives the track and does not mean a train runs on it today: according to the National Transportation Regulatory Commission, ${pct(TREN.red_cargas.pct_sin)} of freight track ` +
 `was out of operation in ${TREN.red_cargas.anio}. "Dismantled" means the track was removed. The map does not include the subway.`,
 "trenes-pasajeros": rt.pasajeros("amba"),
