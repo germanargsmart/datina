@@ -25,7 +25,7 @@ Las tablas se llaman `vial_*` y `trenes_*` porque `rutas_*` es de Rutas comercia
   - `red_nacional_historia.csv`: un estudio de la CEPAL, 1940 a 1996.
   - `vias_historia.csv`: Benedetti, Müller y Regalsky, cada cifra con su dirección.
   - `trenes_red_cargas.csv`: el informe de la CNRT de 2025.
-- **Medido sobre los mapas**, una sola vez, con `scripts/transporte_mapa.py`: `rutas_nacionales.csv` (capa de Vialidad Nacional), `vias_provincias.csv` (capa del IGN) y `sitio/datos/transporte.topo.json`, el trazado simplificado que dibujan los dos mapas. Se vuelve a correr si cambian las capas.
+- **Medido sobre los mapas**, una sola vez, con `scripts/transporte_mapa.py`: `rutas_nacionales.csv` (capa de Vialidad Nacional), `vias_provincias.csv` (capa del IGN) y `sitio/datos/transporte.topo.json`, el trazado simplificado que dibujan los dos mapas. Se vuelve a correr si cambian las capas. La de Vialidad dice en su resumen que es de 2018 (`anio_mapa` en `02_procesar.py`, y va en la descripción de la ficha). La del IGN no declara fecha.
 
 Qué revisar una vez por año, desde marzo: si el CVF publicó cuadros nuevos (con `TYR_RED` y la fecha del resumen en `02_procesar.py`) y si salió el informe anual de cargas de la CNRT.
 

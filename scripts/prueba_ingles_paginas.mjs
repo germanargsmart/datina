@@ -217,7 +217,7 @@ const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANS
   "Color"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
-const PROPIOS = ["Carmen de Patagones", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
+const PROPIOS = ["Carmen de Patagones", "TAC, Belgrano", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
   "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Comodoro Rivadavia", "de facto", "de jure", "De jure", "Greater Buenos Aires suburbs", "Greater BA suburbs",
   // Salud: el nombre del centro de las líneas de ayuda y el del informe de los médicos, con su traducción al lado
   "Centro de Asistencia al Suicida", "Médicos activos en Argentina",

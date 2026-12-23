@@ -9626,8 +9626,8 @@
         "Where does each national highway go?"
       ],
       "sub": [
-        "eb5487ec",
-        "Route and length of the {{vial.rutas.n}} numbered national highways, in kilometers, from the National Highway Administration map"
+        "82a0fd12",
+        "Route and length of the {{vial.rutas.n}} numbered national highways, in kilometers, from the National Highway Administration's {{vial.rutas.anio_mapa}} map"
       ],
       "m.mapa": [
         "b74e0f23",

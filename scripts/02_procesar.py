@@ -9379,7 +9379,7 @@ resumen_vial = {
     **{k.replace("las dos", "dos"): {**{c: int(tyr_red.loc[k, c]) for c in [*TYR_SUP, "total"]}, "pct": r1(tyr_red.loc[k, "pct_pavimento"])} for k in tyr_red.index},
     "historia": {"ini": int(vial_historia.anio.iloc[0]), "previo": int(vial_historia.anio.iloc[-2]), "filas": [[int(f.anio), int(f.pavimento), int(f.total), r1(f.pct_pavimento)] for f in vial_historia.itertuples()]},
     "rutas": {"n": len(vial_rutas), "km": int(round(vial_rutas.km.sum())), "top": [[f.ruta, int(round(f.km)), f.recorrido.split(", ")] for f in vial_rutas.head(10).itertuples()],
-              "oficial_40": 5194},
+              "oficial_40": 5194, "anio_mapa": 2018},  # el año, del resumen de la capa en el servidor de la Secretaría de Transporte. La del IGN no da fecha
     "prov": {"km": tyr_d("pavimento_km", 3), "km_menos": tyr_d("pavimento_km", 2, True), "densidad": tyr_d("pavimento_km_cada_1000_km2", 3), "densidad_menos": tyr_d("pavimento_km_cada_1000_km2", 3, True),
              "pct": tyr_d("pct_pavimento", 3), "pct_menos": tyr_d("pct_pavimento", 3, True),
              "pais_densidad": r1(vial_provincias.pavimento_km.sum() / vial_provincias.superficie_km2.sum() * 1000)},

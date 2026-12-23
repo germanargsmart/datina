@@ -130,7 +130,7 @@ textosParte({
 "red-vial-historia-nota": `Un dato cada diez años hasta 1990, y después los de ${VIAL.historia.previo} y ${VIAL.anio}: entre las dos últimas columnas pasan ${VIAL.anio - VIAL.historia.previo} años. Hasta ${VIAL.historia.previo} los reunió un estudio de la CEPAL con datos de FIEL y de Vialidad Nacional, y el de ${VIAL.anio} es del Consejo Vial Federal. ` +
 `Por eso la comparación de ${VIAL.anio} con los años anteriores es aproximada. No encontramos una serie oficial de todos los años. Solo cuenta la red nacional, no las rutas provinciales.`,
 "rutas-nacionales": L.rutaTexto(...VRT[0]),
-"rutas-nacionales-nota": `El largo se mide sobre el trazado del mapa de Vialidad Nacional, una sola vez en las rutas con dos manos separadas, y puede diferir del oficial: para la ruta 40, la Nación informa ${n0(VIAL.rutas.oficial_40)} km. ` +
+"rutas-nacionales-nota": `El largo se mide sobre el trazado del mapa de Vialidad Nacional, que es de ${VIAL.rutas.anio_mapa}, una sola vez en las rutas con dos manos separadas, y puede diferir del oficial: para la ruta 40, la Nación informa ${n0(VIAL.rutas.oficial_40)} km. ` +
 `El trazado incluye los tramos que atraviesan ciudades. En la ruta 3 no se cuenta el cruce del estrecho de Magallanes ni el tramo que pasa por Chile. No entran las rutas provinciales, los accesos ni las variantes. En el mapa se puede tocar una ruta para elegirla.`,
 "red-vial-provincias": L.vialProv("km"),
 "red-vial-provincias-nota": `Suma las rutas nacionales y las provinciales que pasan por cada provincia, según el Consejo Vial Federal al ${VIAL.fecha}. CABA no figura en sus cuadros. No están los caminos rurales de los municipios. ` +
@@ -140,7 +140,7 @@ textosParte({
 `No encontramos una serie oficial completa. No se puede seguir la línea hasta hoy con los datos actuales, porque cuentan otra cosa: el mapa de la ficha siguiente mide el trazado, y la Comisión Nacional de Regulación del Transporte, solo las vías de carga. ` +
 `Las rutas son las nacionales pavimentadas, sin las provinciales. La baja del total de localidades mide las que se quedaron sin servicio, no las que desaparecieron.`,
 "vias-mapa": L.viasMapa("mapa"),
-"vias-mapa-nota": `El largo se mide sobre el trazado del mapa del Instituto Geográfico Nacional. "Activa" es el estado que le da el Instituto a la vía y no dice que hoy pase un tren: según la Comisión Nacional de Regulación del Transporte, el ${pct(TREN.red_cargas.pct_sin)} de las vías de carga ` +
+"vias-mapa-nota": `El largo se mide sobre el trazado del mapa del Instituto Geográfico Nacional, que no dice de qué fecha es. "Activa" es el estado que le da el Instituto a la vía y no dice que hoy pase un tren: según la Comisión Nacional de Regulación del Transporte, el ${pct(TREN.red_cargas.pct_sin)} de las vías de carga ` +
 `no tenía operación en ${TREN.red_cargas.anio}. "Desmantelada" es la vía que se levantó. El mapa no incluye los subtes.`,
 "trenes-pasajeros": L.pasajeros("amba"),
 "trenes-pasajeros-nota": `Cuenta los pasajeros que pagaron boleto, y no personas distintas: quien viaja dos veces suma dos. Quien viaja sin pagar no figura. No es lo mismo que las tarjetas SUBE del primer capítulo, que cuentan cada tarjeta una vez por día. El área metropolitana suma las líneas Mitre, Sarmiento, Roca, San Martín, Belgrano Norte, Belgrano Sur, Urquiza y Tren de la Costa. ` +

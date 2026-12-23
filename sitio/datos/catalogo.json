@@ -22151,7 +22151,7 @@
    "csv": "https://datina.com.ar/datos/vial_rutas.csv",
    "metadatos": "https://datina.com.ar/datos/vial_rutas.metadata.json",
    "titulo": "¿Por dónde pasa cada ruta nacional?",
-   "descripcion": "Trazado y largo de las 98 rutas nacionales numeradas, en kilómetros, según el mapa de Vialidad Nacional",
+   "descripcion": "Trazado y largo de las 98 rutas nacionales numeradas, en kilómetros, según el mapa de Vialidad Nacional de 2018",
    "seccion": "Movilidad",
    "ficha": "https://datina.com.ar/movilidad#f-rutas-nacionales",
    "fuente": "Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional.",
@@ -22161,8 +22161,8 @@
    "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
    "cobertura": "Sin desglose territorial",
    "periodo": "",
-   "anio_desde": null,
-   "anio_hasta": null,
+   "anio_desde": 2018,
+   "anio_hasta": 2018,
    "filas": 98,
    "columnas": [
     {

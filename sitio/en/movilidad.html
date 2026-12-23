@@ -240,7 +240,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
     <article class="ficha" id="f-rutas-nacionales">
       <h2>Where does each national highway go?</h2>
-      <p class="ficha-sub">Route and length of the 98 numbered national highways, in kilometers, from the National Highway Administration map</p>
+      <p class="ficha-sub">Route and length of the 98 numbered national highways, in kilometers, from the National Highway Administration's 2018 map</p>
       <div class="conmutador" role="group" aria-label="View" data-g="rutas-nacionales-vista" data-dib="rutas-nacionales">
         <button type="button" data-m="mapa" aria-pressed="true">Map</button>
         <button type="button" data-m="largas" aria-pressed="false">Longest</button>
@@ -248,7 +248,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <label class="selector-ficha"><span>National highway</span><select data-g="ruta-nacional" data-dib="rutas-nacionales" id="ruta-nacional-sel"></select></label>
       <div class="grafico" data-g="rutas-nacionales" data-forma="mapa" style="--alto:820px;--alto-c:500px"></div>
       <p class="lead" data-t="rutas-nacionales">National Highway 40 is 5,092 km long on the National Highway Administration map and crosses 11 provinces: Santa Cruz, Chubut, Río Negro, Neuquén, Mendoza, San Juan, La Rioja, Catamarca, Tucumán, Salta and Jujuy. It is the longest in the country, followed by Highway 3 (3,029 km), Highway 9 (1,940 km) and Highway 12 (1,590 km).</p>
-      <p class="nota" data-t="rutas-nacionales-nota">Length is measured along the route drawn on the National Highway Administration map, counted once on divided highways, and may differ from the official figure: for Highway 40, the national government reports 5,194 km. Stretches that run through cities are included. For Highway 3, the crossing of the Strait of Magellan and the stretch through Chile are not counted. Provincial roads, access roads and alternate routes are left out. Tap a highway on the map to select it.</p>
+      <p class="nota" data-t="rutas-nacionales-nota">Length is measured along the route drawn on the National Highway Administration's 2018 map, counted once on divided highways, and may differ from the official figure: for Highway 40, the national government reports 5,194 km. Stretches that run through cities are included. For Highway 3, the crossing of the Strait of Magellan and the stretch through Chile are not counted. Provincial roads, access roads and alternate routes are left out. Tap a highway on the map to select it.</p>
       <div class="pie"><span>Sources: National Highway Administration (Vialidad Nacional) and Secretariat of Transportation, national highways, and National Geographic Institute (IGN), provincial boundaries. Updated by hand when the source publishes new data.</span><a href="../datos/vial_rutas.csv" download>Download table (CSV)</a></div>
     </article>
 
@@ -291,7 +291,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pol-ley" id="vias-mapa-ley" aria-hidden="true"></div>
       <div class="grafico" data-g="vias-mapa" data-forma="mapa" style="--alto:820px;--alto-c:500px"></div>
       <p class="lead" data-t="vias-mapa">The National Geographic Institute records 38,978 km of railroad track: 21,107 active (54.2%), 12,652 abandoned and 5,220 dismantled. Formosa has no active track.</p>
-      <p class="nota" data-t="vias-mapa-nota">Length is measured along the lines drawn on the National Geographic Institute map. "Active" is the status the institute gives the track and does not mean a train runs on it today: according to the National Transportation Regulatory Commission, 47.8% of freight track was out of operation in 2025. "Dismantled" means the track was removed. The map does not include the subway.</p>
+      <p class="nota" data-t="vias-mapa-nota">Length is measured along the lines drawn on the National Geographic Institute map, which gives no date. "Active" is the status the institute gives the track and does not mean a train runs on it today: according to the National Transportation Regulatory Commission, 47.8% of freight track was out of operation in 2025. "Dismantled" means the track was removed. The map does not include the subway.</p>
       <div class="pie"><span>Source: National Geographic Institute (IGN), railroad lines. Updated by hand when the source publishes new data.</span><a href="../datos/trenes_vias_provincias.csv" download>Download table (CSV)</a></div>
     </article>
 
@@ -396,11 +396,11 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="../datos/fichas.js?v=457fefde91" defer></script>
-<script src="../partes/movilidad.js?v=d0286d416f" defer></script>
+<script src="../datos/fichas.js?v=6a10c7758b" defer></script>
+<script src="../partes/movilidad.js?v=8346add4e3" defer></script>
 <script src="nucleo.js?v=57a207f97a" defer></script>
-<script src="comun.js?v=fecf7d958e" defer></script>
-<script src="partes/movilidad.js?v=e5c5f9c32d" defer></script>
-<script src="../datina.js?v=c2b548184d" defer></script>
+<script src="comun.js?v=2996e6020b" defer></script>
+<script src="partes/movilidad.js?v=2eb67744c2" defer></script>
+<script src="../datina.js?v=6b3dc81276" defer></script>
 </body>
 </html>
