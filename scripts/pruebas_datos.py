@@ -37,6 +37,14 @@ PROV24 = [f"{c:02d}" for c in (2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50,
 
 # Hallazgos explicados: clave -> motivo. La clave es la que imprime cada prueba.
 ACEPTADAS = {
+    "gobiernos|continuidad|rondeau-1819|aguirre-1820": "Aguirre fue director sustituto en la capital mientras Rondeau estaba en campaña",
+    "gobiernos|continuidad|vacante-1820|martin-rodriguez-1820": "en esos años hubo a la vez una fila de la Nación y otra de la provincia de Buenos Aires, a cargo de las relaciones exteriores (docs/roadmap/GOBIERNOS.md)",
+    "gobiernos|continuidad|lopez-y-planes-1827|dorrego-1827": "en esos años hubo a la vez una fila de la Nación y otra de la provincia de Buenos Aires, a cargo de las relaciones exteriores (docs/roadmap/GOBIERNOS.md)",
+    "gobiernos|continuidad|dorrego-1827|vacante-1827": "en esos años hubo a la vez una fila de la Nación y otra de la provincia de Buenos Aires, a cargo de las relaciones exteriores (docs/roadmap/GOBIERNOS.md)",
+    "gobiernos|continuidad|vacante-1827|lavalle-1828": "en esos años hubo a la vez una fila de la Nación y otra de la provincia de Buenos Aires, a cargo de las relaciones exteriores (docs/roadmap/GOBIERNOS.md)",
+    "gobiernos|continuidad|urquiza-director-1852|gobierno-delegado-nacional-1853": "el Gobierno Delegado actuó por encargo de Urquiza, que seguía siendo director provisorio",
+    "gobiernos|continuidad|viola-1981|liendo-1981": "Liendo ejerció por delegación de Viola, que siguió siendo presidente hasta que la Junta lo removió",
+    "gobiernos|presidentes_fuerza.csv|fin|Roberto Eduardo Viola|1981-11-21": "presidentes_fuerza.csv corta a Viola cuando delegó el mando en Liendo, y esta tabla, cuando la Junta lo removió",
     "faltan|estado_conyugal_casados_31_aglomerados|AGLO": "la ficha compara el segundo trimestre de cada año y no usa los otros, y el de 2020 se relevó por teléfono (docs/roadmap/DIVORCIOS.md)",
     "faltan|estado_conyugal_conviven_31_aglomerados|AGLO": "la ficha compara el segundo trimestre de cada año y no usa los otros, y el de 2020 se relevó por teléfono (docs/roadmap/DIVORCIOS.md)",
     "faltan|estado_conyugal_separados_31_aglomerados|AGLO": "la ficha compara el segundo trimestre de cada año y no usa los otros, y el de 2020 se relevó por teléfono (docs/roadmap/DIVORCIOS.md)",
@@ -801,11 +809,18 @@ def prueba_mismo_dato(d, t):
     return sale
 
 
+def prueba_gobiernos(d, t):
+    """Historia de los gobiernos (23 de diciembre de 2026): mandatos sin huecos ni superposiciones, edades posibles, cada uno con su fuente y su
+    retrato, y las mismas fechas que presidentes.csv y presidentes_fuerza.csv, que usan Instituciones políticas y la Corte Suprema"""
+    import datetime, gobiernos_sitio
+    return gobiernos_sitio.problemas(SITIO / "datos", datetime.datetime.strptime(d["resumen"]["actualizado"], "%d/%m/%Y").date())
+
+
 PRUEBAS = [("Sumas de control", prueba_sumas), ("Tasas y porcentajes fuera de rango", prueba_rango), ("Períodos faltantes", prueba_faltantes),
            ("Más de cinco veces la mediana", None), ("Dos fuentes para lo mismo", prueba_fuentes), ("Mandatos presidenciales", prueba_mandatos),
            ("La Corte Suprema", prueba_corte), ("Errores que ya pasaron", prueba_errores), ("Puestos de cada provincia", lambda d, t: prueba_puestos()), ("Unidades conocidas", prueba_unidades),
            ("Formato de la tabla larga", prueba_formato), ("Población del mismo año que el dato", prueba_poblacion),
-           ("La tabla larga y las tablas de las fichas", prueba_mismo_dato)]
+           ("La tabla larga y las tablas de las fichas", prueba_mismo_dato), ("Historia de los gobiernos", prueba_gobiernos)]
 
 
 def correr(mostrar=True):

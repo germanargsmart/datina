@@ -3547,3 +3547,59 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
   .dep-mm .emo{--lado:24px!important}
 }
 @media (prefers-reduced-motion:reduce){.grafico .dep-lista li>button,.grafico .dep-signo,.grafico .dep-ed{transition:none}}
+
+/* Historia de los gobiernos (23 de diciembre de 2026, docs/roadmap/GOBIERNOS.md, el tablero 3 de las maquetas, elegido por el autor). Usa las tarjetas,
+   la tira de cifras y las barras de Rutas comerciales (.rt-*). Lo propio lleva gb-: la fila de épocas, la lista con caras, la ficha, las tres tarjetas
+   del Estado y los gráficos de cómo cambió */
+.gb{--gb-rey:var(--sol-fuerte);--gb-cuerpo:var(--rt-avion);--gb-electores:var(--celeste);--gb-directo:var(--azul);--gb-sucesion:var(--faint);--gb-fuerza:var(--ink);--gb-gobernador:var(--rt-tierra);--gb-sin:var(--borde)}
+.gb [data-k=rey]{--k:var(--gb-rey)}.gb [data-k=cuerpo]{--k:var(--gb-cuerpo)}.gb [data-k=electores]{--k:var(--gb-electores)}.gb [data-k=directo]{--k:var(--gb-directo)}.gb [data-k=sucesion]{--k:var(--gb-sucesion)}.gb [data-k=fuerza]{--k:var(--gb-fuerza)}.gb [data-k=gobernador]{--k:var(--gb-gobernador)}.gb [data-k=sin]{--k:var(--gb-sin)}
+.gb-cara{display:block;flex:none;overflow:hidden;background:var(--superficie-3)}.gb-cara img{display:block;width:100%;height:100%;object-fit:cover}
+.gb-32{width:32px;height:32px;border-radius:50%}.gb-40{width:40px;height:40px;border-radius:50%}.gb-retrato{width:100%;aspect-ratio:4/5;align-self:start;border-radius:var(--r-control)}
+.gb-sin-foto{display:grid;place-items:center;color:var(--muted)}.gb-sin-foto svg{width:60%}
+/* época: la fila de capítulos de Deportes, con su año */
+.gb-epocas{display:grid;grid-template-columns:repeat(12,auto);column-gap:var(--e-3);justify-content:space-between;border-bottom:1px solid var(--borde)}
+.gb-epocas button{display:flex;flex-direction:column;gap:var(--e-1);max-width:6.6em;margin-bottom:-1px;padding:var(--e-2) 0 var(--e-3);border:0;border-bottom:2px solid transparent;background:none;text-align:left;font:500 var(--t-2)/1.25 var(--f);color:var(--azul);cursor:pointer}
+.gb-epocas b{font:500 var(--t-2)/1.2 var(--mono);color:var(--muted)}.gb-epocas button:hover{border-color:var(--borde-claro)}.gb-epocas [aria-pressed=true]{border-color:var(--sol);color:var(--ink)}
+.gb-epoca-m{display:none;grid-template-columns:44px minmax(0,1fr) 44px;gap:var(--e-2)}.gb-epoca-m :is(select,button){min-height:44px;min-width:0;padding:0 var(--e-3);border:1px solid var(--azul);border-radius:var(--r-control);background:var(--bg);font:500 var(--t-3)/1 var(--f);color:var(--ink)}.gb-epoca-m button{padding:0;color:var(--azul)}
+.gb-tit{margin:var(--e-7) 0 0;font:600 var(--t-7)/var(--i-titulo) var(--f-c75);font-variation-settings:"wdth" 75;color:var(--azul)}.gb-tit small{margin-left:var(--e-2);font:400 var(--t-4)/1 var(--f);color:var(--muted)}
+/* cifras de la época: la tira de Rutas */
+.gb-kpis{margin-top:var(--e-4);grid-template-columns:minmax(0,.8fr) minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.1fr)}
+.gb-llegada{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-4);margin:var(--e-1) 0 0;padding:0;list-style:none;font-size:var(--t-3);line-height:1.3}.gb-llegada li{display:flex;gap:var(--e-2);align-items:center}.gb-llegada b{font-weight:600;font-variant-numeric:tabular-nums}
+.gb-pto{flex:none;width:var(--e-3);height:var(--e-3);border-radius:3px;background:var(--k)}
+/* lista y ficha */
+.gb-tablero{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:var(--e-4);align-items:start;margin-top:var(--e-4)}.gb-der{display:grid;gap:var(--e-4);min-width:0;scroll-margin-top:var(--e-10)}
+.gb-lista{margin:var(--e-2) calc(var(--e-2)*-1) 0;padding:0;list-style:none}.gb-lista button{display:grid;grid-template-columns:40px minmax(0,1fr) 8.75em;gap:var(--e-1) var(--e-3);align-items:center;width:100%;min-height:56px;padding:var(--e-2);border:0;border-radius:var(--r-control);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.gb-lista .gb-cara{grid-row:1/span 2}.gb-lista button:hover{background:var(--superficie-2)}.gb-lista [aria-pressed=true],.gb-lista [aria-pressed=true]:hover{background:var(--celeste-suave)}.gb-lista [aria-pressed=true] .rt-b-barra{background:var(--bg)}
+.gb-lista .rt-b-barra{height:var(--e-2);border-radius:var(--e-1)}.gb-lista .rt-b-barra i{background:var(--k);border-radius:var(--e-1)}.gb-lista .rt-b-x{font-weight:500;white-space:nowrap}.gb-lista .rt-b-d{min-width:0;font-size:var(--t-2)}.gb-lista .sin .rt-b-n{color:var(--muted);font-weight:400}
+.gb-grupo{margin:var(--e-6) 0 0;font:600 var(--t-3)/1.3 var(--f)}.gb-grupo:first-of-type{margin-top:var(--e-4)}
+.gb-ficha{padding:var(--e-6)}.gb-cab{display:grid;grid-template-columns:176px minmax(0,1fr);gap:var(--e-6)}.gb-cab h3{margin:0;font:600 var(--t-8)/1.08 var(--f-c75);font-variation-settings:"wdth" 75;color:var(--ink)}.gb-cargo{margin:var(--e-2) 0 0;font-size:var(--t-3);line-height:1.4;color:var(--muted)}
+.gb-llego{display:flex;gap:var(--e-2);align-items:center;margin:var(--e-3) 0 0;font-size:var(--t-3);font-weight:500;line-height:1.3}
+.gb-datos{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:var(--e-3) var(--e-7);margin:var(--e-4) 0 0}.gb-datos dt{font-size:var(--t-2);line-height:1.3;color:var(--muted)}.gb-datos dd{margin:0;font-size:var(--t-4);line-height:1.35;font-weight:600}
+.gb-ficha .conmutador{display:grid;margin-top:0}.gb-txt{margin-top:var(--e-4)}.gb-txt p{max-width:68ch;margin:0;font-size:var(--t-4);line-height:var(--i-texto)}.gb-txt h4{margin:var(--e-4) 0 var(--e-1);font:600 var(--t-3)/1.3 var(--f)}.gb-txt h4:first-child{margin-top:0}.gb-txt .gb-cred{margin-top:var(--e-3);font-size:var(--t-2);color:var(--muted)}
+.gb-hechos{margin:0;padding:0;list-style:none;font-size:var(--t-3);line-height:1.45}.gb-hechos li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:var(--e-4);padding:var(--e-3) 0;border-top:1px solid var(--line)}.gb-hechos li:first-child{border:0;padding-top:0}.gb-cuando{color:var(--muted);font-variant-numeric:tabular-nums}
+.gb-nav{display:flex;justify-content:space-between;gap:var(--e-2);margin-top:var(--e-6);padding-top:var(--e-4);border-top:1px solid var(--line)}.gb-nav .boton{margin:0}.gb-volver{display:none}
+/* el Estado de ese gobierno: tres tarjetas */
+.gb-sub{margin:var(--e-2) 0 0;font:600 var(--t-5)/1.25 var(--f);color:var(--ink)}
+.gb-estado{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e-4)}.gb-estado .rt-card{display:flex;flex-direction:column;gap:var(--e-1)}.gb-e-tit{display:flex;gap:var(--e-2);align-items:center;margin:0;font-size:var(--t-3);line-height:1.3;color:var(--muted)}.gb-ico{flex:none;width:22px;height:22px;fill:none;stroke:var(--azul);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.gb-e-cifra{margin:var(--e-1) 0 0;font:600 var(--t-7)/1.15 var(--f);color:var(--ink)}.gb-estado .rt-k-sub{flex:1;font-size:var(--t-3);line-height:1.4}.gb-ver{align-self:start;margin:var(--e-2) 0 0;padding:var(--e-1) 0;font-size:var(--t-3);text-align:left}
+.gb-estado .rt-card.abierta{border-color:var(--azul)}
+.gb-det h4{margin:0;font:600 var(--t-4)/1.25 var(--f)}.gb-det p{max-width:68ch;margin:var(--e-2) 0 0;font-size:var(--t-3);line-height:1.5}
+.gb-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--e-6);margin:var(--e-3) 0 0;padding:0;list-style:none}.gb-dos li{padding:var(--e-2) 0;border-top:1px solid var(--line);font-size:var(--t-3);font-weight:500;line-height:1.35;overflow-wrap:anywhere}.gb-dos small{display:block;font-size:var(--t-2);font-weight:400;color:var(--muted)}.gb-jueces .suyo b{color:var(--azul)}.gb-jueces b{font-weight:500}.gb-jueces .suyo b{font-weight:600}
+.gb-izq{display:grid;gap:var(--e-4);min-width:0}@media (min-width:1081px) and (min-height:800px){.gb-izq.fija{position:sticky;top:calc(var(--e-9) + var(--e-2))}}.gb-epo-txt p{margin:var(--e-2) 0 0;font-size:var(--t-3);line-height:var(--i-texto)}.gb-tabla-c{margin-top:var(--e-4);scroll-margin-top:var(--e-10)}.gb-tabla-cab{display:flex;flex-wrap:wrap;gap:var(--e-2);align-items:center;justify-content:space-between;margin-bottom:var(--e-3)}.gb-tabla-cab .boton{margin:0}.gb-tabla-c .gb-tabla{margin:0}.gb-ficha{scroll-margin-top:var(--e-10)}
+/* cómo cambió: un gráfico por vez */
+.gb-cambio{margin-top:var(--capitulo)}.gb-cambio>h2{margin:0;font:600 var(--t-9)/var(--i-titulo) var(--f-c75);font-variation-settings:"wdth" 75;color:var(--azul)}.gb-cambio .conmutador{margin-top:var(--e-4)}.gb-cambio .rt-card{margin-top:var(--e-4);padding:var(--e-6)}.gb-cambio h3{margin:0;font:600 var(--t-6)/1.25 var(--f);color:var(--ink)}
+.gb-graf{margin-top:var(--e-4)}.gb-graf svg{display:block;width:100%;overflow:visible}.gb-graf text{font:400 var(--t-2)/1 var(--f);fill:var(--muted)}.gb-graf .v{font-size:var(--t-3);font-weight:600;fill:var(--ink)}.gb-graf .s{font-weight:600;fill:var(--ink)}
+.gb-graf .linea{fill:none;stroke:var(--azul);stroke-width:2.5;stroke-linejoin:round}.gb-graf .area{fill:var(--celeste-suave)}.gb-graf .guia{stroke:var(--line)}.gb-graf .sel{fill:var(--sol);fill-opacity:.28}
+.gb-cierres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--e-7)}
+.gb-ley{margin:var(--e-3) 0 0;font-size:var(--t-2);line-height:1.5;color:var(--muted)}
+.gb-tabla{overflow-x:auto;margin-top:var(--e-4)}.gb-tabla table{width:100%;border-collapse:collapse;font-size:var(--t-3)}.gb-tabla :is(th,td){padding:var(--e-2) var(--e-3) var(--e-2) 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.gb-acc{display:flex;justify-content:flex-end;margin-top:var(--e-4)}.gb-acc .boton{margin:0}
+@media (max-width:1080px){.gb-epocas{display:none}.gb-epoca-m{display:grid}.gb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gb-tablero{grid-template-columns:minmax(0,1fr)}.gb-izq,.gb-der{display:contents}.gb-epo-txt{order:9}.gb-volver{display:inline-flex}}
+@media (max-width:767px){.gb-lista button{grid-template-columns:40px minmax(0,1fr) 7em}.gb-lista .rt-b-x{font-size:var(--t-2);white-space:normal}.gb-tit small{display:block;margin:var(--e-2) 0 0}.gb-kpis .rt-kpi:nth-child(2){order:4;grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.gb-kpis .rt-kpi:nth-child(3){grid-column:1/-1;order:3;border-left:0;border-top:1px solid var(--line)}.gb-ficha,.gb-cambio .rt-card{padding:var(--e-4)}.gb-cab{grid-template-columns:112px minmax(0,1fr);gap:var(--e-4)}.gb-datos{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e-3)}.gb-estado,.gb-dos,.gb-cierres{grid-template-columns:minmax(0,1fr)}.gb-cambio .conmutador{display:grid}.gb-cambio .conmutador button{padding:0 var(--e-1)}.gb-hechos li{grid-template-columns:5.5em minmax(0,1fr);gap:var(--e-2)}.gb-nav{flex-wrap:wrap}.gb-cierres .gb-lista+.gb-lista{margin-top:0}}
+@media (max-width:360px){.gb-cab{grid-template-columns:minmax(0,1fr)}.gb-lista button{grid-template-columns:40px minmax(0,1fr) 7em;column-gap:var(--e-2);padding-inline:var(--e-1)}.gb-lista .rt-b-n{font-size:var(--t-2)}}
+/* las fuentes de cada gobierno y la norma de los ministerios */
+.gb-fuentes{margin-top:var(--e-4);font-size:var(--t-2);line-height:1.5;color:var(--muted)}.gb-fuentes summary{width:max-content;max-width:100%;color:var(--azul);cursor:pointer}.gb-fuentes ul{margin:var(--e-2) 0 0;padding:0;list-style:none}.gb-fuentes li{overflow-wrap:anywhere}
+.gb-det .gb-norma{font-size:var(--t-2);color:var(--muted)}
+.gb-tabla tbody th{font-weight:500}
+/* sin los datos quedan el aviso, las fuentes y las descargas */
+.gb-sin :is(.gb-epocas,.gb-epoca-m){display:none}

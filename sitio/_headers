@@ -16,6 +16,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /creencias.js
   Cache-Control: public, max-age=31536000, immutable
+/gobiernos.js
+  Cache-Control: public, max-age=31536000, immutable
 /datos/fichas.js
   Cache-Control: public, max-age=31536000, immutable
 /datos/relieve/*

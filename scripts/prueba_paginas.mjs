@@ -1417,6 +1417,63 @@ await q.tamano(1280, 900);
   await q.tamano(1280, 900);
   q.errores.slice(antes).forEach(e => problemas.push(`Mapa de creencias: ${e}`));
 }
+// Historia de los gobiernos (23 de diciembre de 2026, docs/roadmap/GOBIERNOS.md): las doce épocas, las cuatro cifras, la lista con sus caras y sus
+// barras, la ficha, las tres tarjetas con su detalle, las tres pestañas, "Ver tabla", los tres gráficos, la dirección, Anterior y Siguiente, y
+// los gobiernos de cada época abiertos uno por uno: ninguno sin biografía, con "undefined" o con un retrato que no está
+{
+  const antes = q.errores.length, P = "gobiernos.html";
+  const GB = `JSON.stringify({epocas: document.querySelectorAll("#gb-epocas button").length, epoca: document.querySelector('#gb-epocas [aria-pressed="true"]')?.innerText || "", kpis: document.querySelectorAll("#gb-vista .gb-kpis .rt-kpi").length,
+    filas: document.querySelectorAll("#gb-lista [data-gob]").length, elegido: document.querySelector('#gb-lista [aria-pressed="true"]')?.dataset.gob || "", ficha: document.querySelector("#gb-f-t")?.textContent || "",
+    tarjetas: document.querySelectorAll("#gb-ficha ~ .gb-estado > .rt-card").length, detalle: document.querySelectorAll("#gb-det").length, jueces: document.querySelectorAll("#gb-det .gb-jueces li").length,
+    texto: document.querySelector(".gb-txt")?.innerText || "", tabla: document.querySelectorAll("#gb-tabla tbody tr").length, cambio: document.querySelector("#gb-cam-caja h3")?.textContent || "",
+    cierres: document.querySelectorAll("#gb-cam-graf [data-gob]").length, linea: document.querySelectorAll("#gb-cam-graf svg path.linea").length, foco: document.activeElement?.dataset?.tab || document.activeElement?.dataset?.ver || document.activeElement?.id || "",
+    dir: location.search, ocupado: document.getElementById("gb").getAttribute("aria-busy"), ancho: document.documentElement.scrollWidth - document.documentElement.clientWidth})`;
+  const gb = async () => JSON.parse(await q.eval(GB));
+  const tocar = async s => { await q.eval(`document.querySelector(${JSON.stringify(s)}).click()`); await espera(150); };
+  await q.ir(B + "gobiernos", 1800);
+  let r = await gb();
+  if (r.epocas !== 12 || r.kpis !== 4 || r.filas < 10 || r.tarjetas !== 3 || r.ocupado !== "false" || !r.elegido || !r.ficha || r.ancho > 0) problemas.push(`${P}: la vista inicial sin sus épocas, sus cifras, su lista, su ficha o sus tarjetas (${JSON.stringify(r).slice(0, 240)})`);
+  await tocar('#gb-epocas [data-epoca="4"]'); r = await gb();
+  if (!/1880/.test(r.epoca) || !r.dir.startsWith("?gobierno=")) problemas.push(`${P}: elegir una época no la marca o no cambia la dirección (${r.epoca}, ${r.dir})`);
+  const roca = r.elegido;
+  await tocar('[data-ver="cor"]'); r = await gb();
+  if (r.detalle !== 1 || r.jueces < 5 || r.foco !== "cor") problemas.push(`${P}: la tarjeta de la Corte no abre sus jueces o pierde el foco (${r.detalle}, ${r.jueces}, ${r.foco})`);
+  await tocar('[data-ver="cor"]');
+  await tocar('[data-tab="hec"]'); r = await gb();
+  if (!/\d{4}/.test(r.texto) || r.foco !== "hec") problemas.push(`${P}: la pestaña Hechos no trae fechas o pierde el foco (${r.foco})`);
+  await tocar('[data-tab="vida"]');
+  await tocar('[data-paso="1"]'); r = await gb();
+  if (r.elegido === roca) problemas.push(`${P}: Siguiente no cambia el gobierno`);
+  await tocar("#gb-lista [data-tabla]"); r = await gb();
+  if (r.tabla !== r.filas || r.foco !== "gb-tabla") problemas.push(`${P}: "Ver tabla" no trae los gobiernos de la época o no lleva el foco (${r.tabla}, ${r.filas}, ${r.foco})`);
+  await tocar("#gb-tabla [data-tabla]"); r = await gb();
+  if (r.tabla) problemas.push(`${P}: la tabla no se oculta`);
+  if (r.cierres < 5) problemas.push(`${P}: el gráfico del Congreso no trae sus cierres (${r.cierres})`);
+  for (const k of ["min", "cor"]) { await tocar(`[data-cam="${k}"]`); r = await gb(); if (r.linea !== 1) problemas.push(`${P}: el gráfico "${k}" no se dibuja`); }
+  // los gobiernos uno por uno
+  const malos = JSON.parse(await q.eval(`(async () => {
+    const d = await (await fetch("datos/gobiernos.json")).json(), malos = [], fotos = new Set();
+    const caja = document.getElementById("gb");
+    for (let i = 0; i < d.epocas.length; i++) {
+      document.querySelector('#gb-epocas [data-epoca="' + i + '"]').click();
+      for (const id of d.epocas[i].grupos.flatMap(g => g[1])) {
+        document.querySelector('#gb-lista [data-gob="' + id + '"]').click();
+        for (const t of ["lle", "hec", "vida"]) { document.querySelector('[data-tab="' + t + '"]').click(); if (document.querySelector(".gb-txt").innerText.trim().length < 20) malos.push(id + ": la pestaña " + t + " está vacía"); }
+        if (/undefined|NaN|null|;/.test(caja.innerText)) malos.push(id + ": dice undefined, NaN, null o lleva punto y coma");
+        if (d.g[id].f) fotos.add(d.g[id].f);
+      }
+    }
+    for (const f of fotos) for (const n of [f, f.replace(".webp", "-c.webp")]) if (!(await fetch("img/gobiernos/" + n, {method: "HEAD"})).ok) malos.push("falta el retrato " + n);
+    return JSON.stringify(malos);
+  })()`));
+  malos.slice(0, 8).forEach(m => problemas.push(`${P}: ${m}`));
+  await q.tamano(390, 844); await q.ir(B + "gobiernos?gobierno=" + roca, 1800); r = await gb();
+  if (r.ancho > 0 || r.elegido !== roca) problemas.push(`${P} en 390 píxeles: se corre de costado o no abre el gobierno de la dirección (${r.ancho}, ${r.elegido})`);
+  await tocar('[data-ver="min"]'); r = await gb();
+  if (r.detalle !== 1) problemas.push(`${P} en 390 píxeles: la tarjeta de los ministerios no abre su detalle`);
+  await q.tamano(1280, 900);
+  q.errores.slice(antes).forEach(e => problemas.push(`Historia de los gobiernos: ${e}`));
+}
 // "Límites de estos datos" (pedido del autor del 26 de noviembre de 2026: "Qué no dice este dato" no se entendía y llevaba a confusión): un
 // desplegable cerrado al llegar, con su nombre, que se abre con el teclado, en los siete lugares donde está armado distinto: artículo, cruce,
 // Corte Suprema, Elecciones por mesa, Diagnóstico, Rutas comerciales y Migración interna. En los artículos y la Corte va en "Fuentes y metodología", y en el
@@ -1430,7 +1487,7 @@ const LIMITES = `(() => {
 })()`;
 const LIMITES_PAG = {"a-salario-real.html": "Límites de estos datos", "a-alquiler-pobreza.html": "Límites de estos datos", "corte-suprema.html": "Límites de estos datos",
   "mesas.html": "Límites de estos datos", "diagnostico.html": "Límites de este diagnóstico", "rutas.html": "Límites de estos datos",
-  "migracion-interna.html": "Límites de estos datos", "salud-democratica.html": "Límites de estos datos", "mapa-de-creencias.html": "Límites de estos datos"};
+  "migracion-interna.html": "Límites de estos datos", "salud-democratica.html": "Límites de estos datos", "mapa-de-creencias.html": "Límites de estos datos", "gobiernos.html": "Límites de estos datos"};
 await q.tamano(1280, 900);
 for (const [pag, nombre] of Object.entries(LIMITES_PAG)) {
   await q.ir(B + pag, 1500);

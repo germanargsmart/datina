@@ -1,0 +1,59 @@
+{
+ "tabla": "gobiernos_congreso.csv",
+ "titulo": "¿Cuántas veces estuvo cerrado el Congreso?",
+ "descripcion": "Cierres del Congreso nacional, con la fecha en que dejó de funcionar y la fecha en que volvió a sesionar",
+ "seccion": "Historia de los gobiernos",
+ "ficha": "https://datina.com.ar/gobiernos",
+ "fuente": "Decretos y diarios de sesiones, reunidos por Datina",
+ "organismos": [],
+ "actualizacion": "Se actualiza si el Congreso deja de funcionar.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": null,
+ "anio_hasta": null,
+ "filas": 6,
+ "columnas": [
+  {
+   "nombre": "cierre",
+   "tipo": "Fecha",
+   "valores": "6 de septiembre de 1930 a 24 de marzo de 1976"
+  },
+  {
+   "nombre": "reapertura",
+   "tipo": "Fecha",
+   "valores": "20 de enero de 1932 a 29 de noviembre de 1983"
+  },
+  {
+   "nombre": "dias",
+   "tipo": "Número",
+   "valores": "450 a 2.806"
+  },
+  {
+   "nombre": "gobierno",
+   "tipo": "Texto",
+   "valores": "Arturo Rawson, Eduardo Lonardi, Jorge Rafael Videla, José Félix Uriburu, José María Guido, Juan Carlos Onganía"
+  },
+  {
+   "nombre": "norma_cierre",
+   "tipo": "Texto",
+   "valores": "Acta de la Revolución Argentina del 28 …, Acta para el Proceso de Reorganización …, Decreto 4419 del 19 de mayo de 1962 (re…, Decreto de disolución del 6 de septiemb…, Decreto de disolución firmado por Rawso…, Disolución dispuesta por Lonardi al asu…"
+  },
+  {
+   "nombre": "norma_reapertura",
+   "tipo": "Texto",
+   "valores": "Elección del presidente de la Cámara de…"
+  },
+  {
+   "nombre": "url",
+   "tipo": "Texto",
+   "valores": "https://backend.educ.ar/refactor_resour…, https://hrlibrary.umn.edu/iachr/country…, https://perio.unlp.edu.ar/ojs/index.php…, https://www.aacademica.org/000-108/562.…, https://www.encyclopedia.com/humanities…, https://www.encyclopedia.com/humanities…"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Cada cierre se cuenta hasta el día en que el Congreso volvió a sesionar. El de 1962 fue un receso por decreto.",
+ "origen": [],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántas veces estuvo cerrado el Congreso? Con datos de Decretos y diarios de sesiones, reunidos por Datina. https://datina.com.ar/gobiernos. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

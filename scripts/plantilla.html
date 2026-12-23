@@ -4168,6 +4168,51 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <!-- Catálogo de datos (11 de octubre de 2026, propuesta aprobada por el autor: docs/roadmap/PROPUESTA_CATALOGO.md). La lista, los filtros y
        el diccionario de cada tabla los escribe scripts/catalogo.py en lugar de la marca de abajo, desde la plantilla, datina.js, el catálogo
        del Explorador de relaciones y datos/manual/catalogo.json. datina.js filtra, guarda la búsqueda en el enlace y muestra la vista previa -->
+  <section class="tema herramienta" id="gobiernos">
+    <h2>Historia de los gobiernos</h2>
+    <div class="tema-intro">
+      <p class="pregunta">¿Quién gobernó la Argentina y con qué reglas?</p>
+      <p>Los gobiernos desde el Virreinato hasta hoy: quién los encabezó, cómo llegó, cuánto duró y qué Congreso, qué ministerios y qué jueces había.</p>
+    </div>
+    <!-- 23 de diciembre de 2026 (pedido del autor, tablero 3 de las maquetas): docs/roadmap/GOBIERNOS.md. Todo lo que cambia con los datos lo
+         escribe gobiernos.js, desde datos/gobiernos.json -->
+    <div class="rt gb" id="gb" aria-busy="true">
+      <p class="solo-lector" id="gb-estado" role="status">Cargando los datos.</p>
+      <p class="rt-falla" id="gb-falla" role="alert" hidden>No se pudieron cargar los gobiernos. Probá de nuevo en unos minutos. Abajo siguen las fuentes y las tablas para descargar.</p>
+      <div class="gb-epocas" id="gb-epocas" role="group" aria-label="Época"></div>
+      <div class="gb-epoca-m"><button type="button" data-salto="-1" aria-label="Época anterior">‹</button><select id="gb-epoca" aria-label="Época"></select><button type="button" data-salto="1" aria-label="Época siguiente">›</button></div>
+      <div id="gb-vista"></div>
+      <section class="gb-cambio" id="gb-cambio"></section>
+      <div class="pie rt-pie sd-pie">
+        <div><p class="sd-pie-tit">Fuentes</p>
+          <dl class="sd-pie-lista">
+            <div><dt>Gobiernos y biografías</dt><dd>Armado por Datina con normas, archivos oficiales, diccionarios biográficos y trabajos de historia. Cada gobierno lleva las suyas al final de su ficha.</dd></div>
+            <div><dt>Períodos</dt><dd>Según José Luis Romero, Luis Alberto Romero, Tulio Halperín Donghi, Noemí Goldman, José Carlos Chiaramonte, Natalio Botana, Hilda Sabato y Liliana De Riz, entre otros. A algunos se los leyó en reseñas de su obra y no en sus libros. Cada época lo aclara y dice quiénes la cortan igual y quiénes no.</dd></div>
+            <div><dt>Ministerios</dt><dd>Constituciones, leyes de ministerios y decretos, hasta el {{gobiernos.hoy}}.</dd></div>
+            <div><dt>Corte Suprema</dt><dd>Las tablas de <a href="corte-suprema">La Corte Suprema</a> de Datina.</dd></div>
+            <div><dt>Retratos</dt><dd>Wikimedia Commons. El autor y la licencia van debajo de cada biografía.</dd></div>
+          </dl>
+        </div>
+        <div class="sd-pie-bajar"><p class="sd-pie-tit">Descargar los datos</p>
+          <p class="sd-descargas"><a href="datos/gobiernos.csv" download>Gobiernos (CSV)</a> <a href="datos/gobiernos_ministerios.csv" download>Ministerios (CSV)</a> <a href="datos/gobiernos_congreso.csv" download>Cierres del Congreso (CSV)</a></p>
+        </div>
+      </div>
+      <details class="nota-calculo nota-limites rt-limites">
+        <summary>Límites de estos datos</summary>
+        <ul>
+          <li>Entre 1820 y 1853 no hubo un gobierno nacional permanente. Para esos años van las autoridades de Buenos Aires encargadas de las relaciones exteriores, que no gobernaban las demás provincias.</li>
+          <li>Entre 1852 y 1861 hubo dos Estados: la Confederación y el Estado de Buenos Aires. Se muestran por separado.</li>
+          <li>Los períodos son una forma de ordenar la historia y los historiadores no coinciden en todos los cortes.</li>
+          <li>La cantidad de ministerios es la que fijaba la norma vigente. No siempre coincide con los ministros que asumieron.</li>
+          <li>Los cargos de la Corte Suprema son los previstos por la ley, no los ocupados. Desde 2006 la ley fijó cinco y mantuvo por un tiempo a los siete que estaban en funciones, hasta que las vacantes los llevaron a cinco en 2014.</li>
+          <li>Donde las fuentes dan fechas distintas, se usa la del documento oficial o la del trabajo más especializado.</li>
+          <li>Parte de las biografías y de los hechos se comprobó solo en Wikipedia. Las fuentes de cada gobierno están al final de su ficha.</li>
+        </ul>
+      </details>
+    </div>
+    <script src="gobiernos.js?v=__V_GOBIERNOS_JS__" defer></script>
+  </section>
+
   <section class="tema herramienta" id="catalogo">
     <h2>Catálogo de datos</h2>
     <div class="tema-intro">

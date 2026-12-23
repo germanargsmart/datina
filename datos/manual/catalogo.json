@@ -756,6 +756,48 @@
     "archivo": "scripts/democracia_sitio.py",
     "contiene": "\"mapa_creencias_libertad\": libertad"
    }
+  },
+  "gobiernos": {
+   "en": [
+    "gobiernos"
+   ],
+   "titulo": "¿Quién gobernó la Argentina desde el Virreinato?",
+   "sub": "Gobiernos desde 1776 hasta hoy, con sus fechas, cómo llegaron, cómo terminaron y qué Congreso, qué ministerios y qué Corte había",
+   "fuente": "Normas, archivos oficiales, diccionarios biográficos y trabajos de historia, reunidos por Datina",
+   "frecuencia": "Se actualiza cuando cambia el gobierno.",
+   "nota": "Entre 1820 y 1853 son las autoridades de Buenos Aires encargadas de las relaciones exteriores, y entre 1852 y 1861 hay dos Estados: la columna ambito dice cuál es cada una. Las fuentes de cada fila van en la columna fuentes.",
+   "evidencia": {
+    "archivo": "scripts/gobiernos_sitio.py",
+    "contiene": "\"gobiernos\": gob, "
+   }
+  },
+  "gobiernos_ministerios": {
+   "en": [
+    "gobiernos"
+   ],
+   "titulo": "¿Cuántos ministerios tuvo el Gobierno nacional?",
+   "sub": "Cantidad de ministerios que fijaba la norma vigente, por fecha, desde la Constitución de 1853",
+   "fuente": "Constitución nacional, leyes de ministerios y decretos, reunidos por Datina",
+   "frecuencia": "Se actualiza cuando cambia la norma de ministerios.",
+   "nota": "Es la cantidad que fijaba la norma, que no siempre coincide con los ministros que asumieron.",
+   "evidencia": {
+    "archivo": "scripts/gobiernos_sitio.py",
+    "contiene": "\"gobiernos_ministerios\": m, "
+   }
+  },
+  "gobiernos_congreso": {
+   "en": [
+    "gobiernos"
+   ],
+   "titulo": "¿Cuántas veces estuvo cerrado el Congreso?",
+   "sub": "Cierres del Congreso nacional, con la fecha en que dejó de funcionar y la fecha en que volvió a sesionar",
+   "fuente": "Decretos y diarios de sesiones, reunidos por Datina",
+   "frecuencia": "Se actualiza si el Congreso deja de funcionar.",
+   "nota": "Cada cierre se cuenta hasta el día en que el Congreso volvió a sesionar. El de 1962 fue un receso por decreto.",
+   "evidencia": {
+    "archivo": "scripts/gobiernos_sitio.py",
+    "contiene": "\"gobiernos_congreso\": c}"
+   }
   }
  }
 }
