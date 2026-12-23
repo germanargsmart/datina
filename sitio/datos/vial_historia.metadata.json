@@ -1,0 +1,72 @@
+{
+ "tabla": "vial_historia.csv",
+ "titulo": "¿Cuándo se pavimentaron las rutas nacionales?",
+ "descripcion": "Kilómetros de la red vial nacional según su superficie, 1940 a 1996 y 2023",
+ "seccion": "Movilidad",
+ "ficha": "https://datina.com.ar/movilidad#f-red-vial-historia",
+ "fuente": "CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, hasta 1996, y Consejo Vial Federal, 2023. Es el último dato que publicó la fuente.",
+ "organismos": [
+  "CEPAL (Comisión Económica para América Latina y el Caribe)",
+  "CVF (Consejo Vial Federal)"
+ ],
+ "actualizacion": "",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1940 a 2023",
+ "anio_desde": 1940,
+ "anio_hasta": 2023,
+ "filas": 8,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1940 a 2023"
+  },
+  {
+   "nombre": "pavimento",
+   "tipo": "Número",
+   "valores": "4.566 a 36.558"
+  },
+  {
+   "nombre": "ripio",
+   "tipo": "Número",
+   "valores": "2.731 a 14.264"
+  },
+  {
+   "nombre": "tierra",
+   "tipo": "Número",
+   "valores": "909 a 45.921"
+  },
+  {
+   "nombre": "total",
+   "tipo": "Número",
+   "valores": "37.743 a 60.643"
+  },
+  {
+   "nombre": "pct_pavimento",
+   "tipo": "Número",
+   "valores": "11,27 a 90,94"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/transporte/red_nacional_historia.csv",
+   "nombre": "Kilómetros de la red vial nacional por superficie, 1940 a 1996, transcriptos de un estudio de la CEPAL",
+   "organismo": "CEPAL",
+   "armado": "2026-12-23",
+   "url": "https://repositorio.cepal.org/server/api/core/bitstreams/e2c7aee1-dc38-41c2-9237-a6eec4af0c58/content"
+  },
+  {
+   "archivo": "datos/manual/transporte/red_vial.csv",
+   "nombre": "Kilómetros de la red nacional y de las redes provinciales por provincia y superficie, transcriptos de los cuadros del Consejo Vial Federal",
+   "organismo": "CVF",
+   "armado": "2026-12-23",
+   "url": "https://www.cvf.gov.ar/wp/red-vial-nacional/"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuándo se pavimentaron las rutas nacionales? Con datos de CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, hasta 1996, y Consejo Vial Federal, 2023. Es el último dato que publicó la fuente. https://datina.com.ar/movilidad#f-red-vial-historia. Consultado el día de la consulta.",
+ "datos_actualizados": "16/12/2026"
+}

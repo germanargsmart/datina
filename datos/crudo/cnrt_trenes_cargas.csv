@@ -1,0 +1,2586 @@
+anio,mes,operador,toneladas,toneladas_km
+1994,1,Ferroexpreso Pampeano S.A.,254739.0,89668000.0
+1994,1,Ferrosur Roca S.A.,198321.0,75422000.0
+1994,1,Ferrocarril Mesopotámico Gral. Urquiza S.A.,63435.0,36872000.0
+1994,1,Nuevo Central Argentino S.A.,155828.0,66001000.0
+1994,1,Buenos Aires Al Pacífico S.A.,190169.0,169200000.0
+1994,2,Ferroexpreso Pampeano S.A.,225661.0,84849000.0
+1994,2,Ferrosur Roca S.A.,192042.0,83250000.0
+1994,2,Ferrocarril Mesopotámico Gral. Urquiza S.A.,68817.0,40711000.0
+1994,2,Nuevo Central Argentino S.A.,187628.0,69875000.0
+1994,2,Buenos Aires Al Pacífico S.A.,148502.0,139400000.0
+1994,3,Ferroexpreso Pampeano S.A.,186146.0,80043000.0
+1994,3,Ferrosur Roca S.A.,203083.0,87245000.0
+1994,3,Ferrocarril Mesopotámico Gral. Urquiza S.A.,90392.0,56449000.0
+1994,3,Nuevo Central Argentino S.A.,262904.0,87092000.0
+1994,3,Buenos Aires Al Pacífico S.A.,221712.0,196300000.0
+1994,4,Ferroexpreso Pampeano S.A.,256363.0,106647000.0
+1994,4,Ferrosur Roca S.A.,175962.0,80234000.0
+1994,4,Ferrocarril Mesopotámico Gral. Urquiza S.A.,94370.0,54693000.0
+1994,4,Nuevo Central Argentino S.A.,277226.0,88081000.0
+1994,4,Buenos Aires Al Pacífico S.A.,234472.0,225500000.0
+1994,5,Ferroexpreso Pampeano S.A.,276020.0,112892000.0
+1994,5,Ferrosur Roca S.A.,171275.0,80722000.0
+1994,5,Ferrocarril Mesopotámico Gral. Urquiza S.A.,108114.0,53460000.0
+1994,5,Nuevo Central Argentino S.A.,362061.0,116713000.0
+1994,5,Buenos Aires Al Pacífico S.A.,240673.0,184400000.0
+1994,6,Ferroexpreso Pampeano S.A.,290365.0,119600000.0
+1994,6,Ferrosur Roca S.A.,172445.0,84800000.0
+1994,6,Ferrocarril Mesopotámico Gral. Urquiza S.A.,87072.0,40919000.0
+1994,6,Nuevo Central Argentino S.A.,406560.0,140096000.0
+1994,6,Buenos Aires Al Pacífico S.A.,226859.0,170700000.0
+1994,7,Ferroexpreso Pampeano S.A.,209658.0,87600000.0
+1994,7,Ferrosur Roca S.A.,201183.0,87650000.0
+1994,7,Ferrocarril Mesopotámico Gral. Urquiza S.A.,112610.0,54656000.0
+1994,7,Nuevo Central Argentino S.A.,363707.0,121632000.0
+1994,7,Buenos Aires Al Pacífico S.A.,197785.0,144400000.0
+1994,8,Ferroexpreso Pampeano S.A.,149884.0,55300000.0
+1994,8,Ferrosur Roca S.A.,217850.0,83393000.0
+1994,8,Ferrocarril Mesopotámico Gral. Urquiza S.A.,114322.0,54091000.0
+1994,8,Nuevo Central Argentino S.A.,357248.0,127461000.0
+1994,8,Buenos Aires Al Pacífico S.A.,175868.0,150200000.0
+1994,9,Ferroexpreso Pampeano S.A.,153354.0,63300000.0
+1994,9,Ferrosur Roca S.A.,230014.0,89355000.0
+1994,9,Ferrocarril Mesopotámico Gral. Urquiza S.A.,108355.0,54126000.0
+1994,9,Nuevo Central Argentino S.A.,327348.0,110234000.0
+1994,9,Buenos Aires Al Pacífico S.A.,172234.0,163400000.0
+1994,10,Ferroexpreso Pampeano S.A.,132727.0,65000000.0
+1994,10,Ferrosur Roca S.A.,221320.0,88900000.0
+1994,10,Ferrocarril Mesopotámico Gral. Urquiza S.A.,106822.0,53530000.0
+1994,10,Nuevo Central Argentino S.A.,306504.0,103451000.0
+1994,10,Buenos Aires Al Pacífico S.A.,172177.0,171100000.0
+1994,11,Ferroexpreso Pampeano S.A.,102126.0,50900000.0
+1994,11,Ferrosur Roca S.A.,248358.0,93800000.0
+1994,11,Ferrocarril Mesopotámico Gral. Urquiza S.A.,112186.0,60951000.0
+1994,11,Nuevo Central Argentino S.A.,256817.0,85448000.0
+1994,11,Buenos Aires Al Pacífico S.A.,189297.0,166152000.0
+1994,12,Ferroexpreso Pampeano S.A.,242440.0,97768000.0
+1994,12,Ferrosur Roca S.A.,241153.0,91216000.0
+1994,12,Ferrocarril Mesopotámico Gral. Urquiza S.A.,101340.0,59955000.0
+1994,12,Nuevo Central Argentino S.A.,211808.0,73749000.0
+1994,12,Buenos Aires Al Pacífico S.A.,269981.0,185425000.0
+1995,1,Ferroexpreso Pampeano S.A.,242303.0,81600000.0
+1995,1,Ferrosur Roca S.A.,277287.0,101886000.0
+1995,1,Ferrocarril Mesopotámico Gral. Urquiza S.A.,97845.0,57800000.0
+1995,1,Nuevo Central Argentino S.A.,252129.0,78540000.0
+1995,1,Buenos Aires Al Pacífico S.A.,199904.0,142680000.0
+1995,2,Ferroexpreso Pampeano S.A.,238118.0,94340000.0
+1995,2,Ferrosur Roca S.A.,253126.0,97021000.0
+1995,2,Ferrocarril Mesopotámico Gral. Urquiza S.A.,101494.0,61505000.0
+1995,2,Nuevo Central Argentino S.A.,211471.0,75050000.0
+1995,2,Buenos Aires Al Pacífico S.A.,192448.0,159910000.0
+1995,3,Ferroexpreso Pampeano S.A.,360678.0,124585000.0
+1995,3,Ferrosur Roca S.A.,303812.0,109800000.0
+1995,3,Ferrocarril Mesopotámico Gral. Urquiza S.A.,104040.0,56463000.0
+1995,3,Nuevo Central Argentino S.A.,301821.0,92360000.0
+1995,3,Buenos Aires Al Pacífico S.A.,229881.0,175350000.0
+1995,4,Ferroexpreso Pampeano S.A.,310510.0,121410000.0
+1995,4,Ferrosur Roca S.A.,241540.0,91356000.0
+1995,4,Ferrocarril Mesopotámico Gral. Urquiza S.A.,96343.0,56342000.0
+1995,4,Nuevo Central Argentino S.A.,286185.0,88280000.0
+1995,4,Buenos Aires Al Pacífico S.A.,267537.0,193730000.0
+1995,5,Ferroexpreso Pampeano S.A.,327446.0,127501000.0
+1995,5,Ferrosur Roca S.A.,295686.0,111874000.0
+1995,5,Ferrocarril Mesopotámico Gral. Urquiza S.A.,117602.0,72690000.0
+1995,5,Nuevo Central Argentino S.A.,390871.0,129489000.0
+1995,5,Buenos Aires Al Pacífico S.A.,249510.0,170486000.0
+1995,6,Ferroexpreso Pampeano S.A.,297638.0,115780000.0
+1995,6,Ferrosur Roca S.A.,288984.0,110984000.0
+1995,6,Ferrocarril Mesopotámico Gral. Urquiza S.A.,114946.0,63700000.0
+1995,6,Nuevo Central Argentino S.A.,351273.0,129060000.0
+1995,6,Buenos Aires Al Pacífico S.A.,240627.0,192670000.0
+1995,7,Ferroexpreso Pampeano S.A.,260051.0,104020000.0
+1995,7,Ferrosur Roca S.A.,281935.0,109972000.0
+1995,7,Ferrocarril Mesopotámico Gral. Urquiza S.A.,119404.0,62264000.0
+1995,7,Nuevo Central Argentino S.A.,329151.0,116200000.0
+1995,7,Buenos Aires Al Pacífico S.A.,237316.0,201580000.0
+1995,8,Ferroexpreso Pampeano S.A.,157162.0,68680000.0
+1995,8,Ferrosur Roca S.A.,272562.0,108230000.0
+1995,8,Ferrocarril Mesopotámico Gral. Urquiza S.A.,107062.0,54511000.0
+1995,8,Nuevo Central Argentino S.A.,307430.0,107170000.0
+1995,8,Buenos Aires Al Pacífico S.A.,197212.0,182660000.0
+1995,9,Ferroexpreso Pampeano S.A.,142114.0,65800000.0
+1995,9,Ferrosur Roca S.A.,286700.0,112866000.0
+1995,9,Ferrocarril Mesopotámico Gral. Urquiza S.A.,108792.0,50803000.0
+1995,9,Nuevo Central Argentino S.A.,288329.0,97320000.0
+1995,9,Buenos Aires Al Pacífico S.A.,251352.0,216260000.0
+1995,10,Ferroexpreso Pampeano S.A.,163731.0,79082000.0
+1995,10,Ferrosur Roca S.A.,254067.0,101874000.0
+1995,10,Ferrocarril Mesopotámico Gral. Urquiza S.A.,95173.0,56240000.0
+1995,10,Nuevo Central Argentino S.A.,318094.0,104550000.0
+1995,10,Buenos Aires Al Pacífico S.A.,253477.0,216900000.0
+1995,11,Ferroexpreso Pampeano S.A.,132634.0,58144000.0
+1995,11,Ferrosur Roca S.A.,258658.0,102458000.0
+1995,11,Ferrocarril Mesopotámico Gral. Urquiza S.A.,90452.0,52674000.0
+1995,11,Nuevo Central Argentino S.A.,255546.0,79370000.0
+1995,11,Buenos Aires Al Pacífico S.A.,257710.0,228530000.0
+1995,12,Ferroexpreso Pampeano S.A.,277347.0,122401000.0
+1995,12,Ferrosur Roca S.A.,303834.0,104500000.0
+1995,12,Ferrocarril Mesopotámico Gral. Urquiza S.A.,68415.0,45343000.0
+1995,12,Nuevo Central Argentino S.A.,241099.0,68103000.0
+1995,12,Buenos Aires Al Pacífico S.A.,275037.0,229430000.0
+1995,1,Ferrocarril Belgrano Cargas S.A.,94442.0,
+1995,2,Ferrocarril Belgrano Cargas S.A.,87079.0,
+1995,3,Ferrocarril Belgrano Cargas S.A.,91311.0,
+1995,4,Ferrocarril Belgrano Cargas S.A.,81983.0,
+1995,5,Ferrocarril Belgrano Cargas S.A.,138674.0,
+1995,6,Ferrocarril Belgrano Cargas S.A.,140122.0,
+1995,7,Ferrocarril Belgrano Cargas S.A.,146034.0,
+1995,8,Ferrocarril Belgrano Cargas S.A.,127450.0,
+1995,9,Ferrocarril Belgrano Cargas S.A.,112457.0,
+1995,10,Ferrocarril Belgrano Cargas S.A.,108003.0,
+1995,11,Ferrocarril Belgrano Cargas S.A.,122413.0,
+1995,12,Ferrocarril Belgrano Cargas S.A.,107596.0,
+1996,1,Ferroexpreso Pampeano S.A.,191653.0,81498000.0
+1996,1,Ferrosur Roca S.A.,358627.0,123484000.0
+1996,1,Ferrocarril Mesopotámico Gral. Urquiza S.A.,61580.0,34374547.0
+1996,1,Nuevo Central Argentino S.A.,197109.0,70961363.0
+1996,1,Buenos Aires Al Pacífico S.A.,246091.78,215593000.0
+1996,2,Ferroexpreso Pampeano S.A.,150677.0,65750000.0
+1996,2,Ferrosur Roca S.A.,362400.0,120235000.0
+1996,2,Ferrocarril Mesopotámico Gral. Urquiza S.A.,56301.0,34500000.0
+1996,2,Nuevo Central Argentino S.A.,163047.0,50695000.0
+1996,2,Buenos Aires Al Pacífico S.A.,199523.0,182016000.0
+1996,3,Ferroexpreso Pampeano S.A.,301937.0,114434000.0
+1996,3,Ferrosur Roca S.A.,376520.0,134020000.0
+1996,3,Ferrocarril Mesopotámico Gral. Urquiza S.A.,70877.43,37721000.0
+1996,3,Nuevo Central Argentino S.A.,230892.0,67095709.2
+1996,3,Buenos Aires Al Pacífico S.A.,250324.77,187103000.0
+1996,4,Ferroexpreso Pampeano S.A.,301830.0,127975920.0
+1996,4,Ferrosur Roca S.A.,377089.0,137144000.0
+1996,4,Ferrocarril Mesopotámico Gral. Urquiza S.A.,111085.0,53215733.0
+1996,4,Nuevo Central Argentino S.A.,344022.0,96558000.0
+1996,4,Buenos Aires Al Pacífico S.A.,264029.03,182113000.0
+1996,5,Ferroexpreso Pampeano S.A.,306815.0,130704000.0
+1996,5,Ferrosur Roca S.A.,359877.0,129332000.0
+1996,5,Ferrocarril Mesopotámico Gral. Urquiza S.A.,135001.0,61193000.0
+1996,5,Nuevo Central Argentino S.A.,454449.0,135443000.0
+1996,5,Buenos Aires Al Pacífico S.A.,304791.0,220829000.0
+1996,6,Ferroexpreso Pampeano S.A.,241621.0,102931000.0
+1996,6,Ferrosur Roca S.A.,336682.0,121312000.0
+1996,6,Ferrocarril Mesopotámico Gral. Urquiza S.A.,108388.0,45222000.0
+1996,6,Nuevo Central Argentino S.A.,438901.0,173394000.0
+1996,6,Buenos Aires Al Pacífico S.A.,255196.0,212186000.0
+1996,7,Ferroexpreso Pampeano S.A.,254090.0,92489000.0
+1996,7,Ferrosur Roca S.A.,331775.0,116757000.0
+1996,7,Ferrocarril Mesopotámico Gral. Urquiza S.A.,97250.35,44567284.0
+1996,7,Nuevo Central Argentino S.A.,445572.0,179626586.0
+1996,7,Buenos Aires Al Pacífico S.A.,259321.47,214537000.0
+1996,8,Ferroexpreso Pampeano S.A.,230363.0,100898000.0
+1996,8,Ferrosur Roca S.A.,311437.0,113794000.0
+1996,8,Ferrocarril Mesopotámico Gral. Urquiza S.A.,103476.0,52196000.0
+1996,8,Nuevo Central Argentino S.A.,439049.0,171161381.0
+1996,8,Buenos Aires Al Pacífico S.A.,293024.0,240003000.0
+1996,9,Ferroexpreso Pampeano S.A.,221945.0,101873000.0
+1996,9,Ferrosur Roca S.A.,326138.0,122571000.0
+1996,9,Ferrocarril Mesopotámico Gral. Urquiza S.A.,105650.39,49781947.0
+1996,9,Nuevo Central Argentino S.A.,402286.0,137214083.0
+1996,9,Buenos Aires Al Pacífico S.A.,256313.82,222563000.0
+1996,10,Ferroexpreso Pampeano S.A.,223762.0,84134512.0
+1996,10,Ferrosur Roca S.A.,337812.0,127229000.0
+1996,10,Ferrocarril Mesopotámico Gral. Urquiza S.A.,82966.09,42342485.0
+1996,10,Nuevo Central Argentino S.A.,358262.0,126801871.0
+1996,10,Buenos Aires Al Pacífico S.A.,279964.07,226152000.0
+1996,11,Ferroexpreso Pampeano S.A.,170538.0,74355000.0
+1996,11,Ferrosur Roca S.A.,340823.0,130675000.0
+1996,11,Ferrocarril Mesopotámico Gral. Urquiza S.A.,90827.0,39512000.0
+1996,11,Nuevo Central Argentino S.A.,324444.0,101123603.0
+1996,11,Buenos Aires Al Pacífico S.A.,258042.97,227620000.0
+1996,12,Ferroexpreso Pampeano S.A.,307297.0,126143470.0
+1996,12,Ferrosur Roca S.A.,351281.0,133591000.0
+1996,12,Ferrocarril Mesopotámico Gral. Urquiza S.A.,71545.0,29015000.0
+1996,12,Nuevo Central Argentino S.A.,310554.0,88365790.6
+1996,12,Buenos Aires Al Pacífico S.A.,305819.03,245795000.0
+1996,1,Ferrocarril Belgrano Cargas S.A.,97253.0,
+1996,2,Ferrocarril Belgrano Cargas S.A.,95714.0,
+1996,3,Ferrocarril Belgrano Cargas S.A.,114563.0,
+1996,4,Ferrocarril Belgrano Cargas S.A.,109426.0,
+1996,5,Ferrocarril Belgrano Cargas S.A.,139383.0,
+1996,6,Ferrocarril Belgrano Cargas S.A.,153406.0,
+1996,7,Ferrocarril Belgrano Cargas S.A.,171545.0,
+1996,8,Ferrocarril Belgrano Cargas S.A.,152196.0,
+1996,9,Ferrocarril Belgrano Cargas S.A.,140015.0,
+1996,10,Ferrocarril Belgrano Cargas S.A.,140912.0,
+1996,11,Ferrocarril Belgrano Cargas S.A.,132240.0,
+1996,12,Ferrocarril Belgrano Cargas S.A.,117847.0,
+1997,1,Ferroexpreso Pampeano S.A.,342679.0,130460000.0
+1997,1,Ferrosur Roca S.A.,375951.0,125964200.0
+1997,1,Ferrocarril Mesopotámico Gral. Urquiza S.A.,78440.0,29904400.0
+1997,1,Nuevo Central Argentino S.A.,313203.0,103807000.0
+1997,1,Buenos Aires Al Pacífico S.A.,286968.0,229697000.0
+1997,2,Ferroexpreso Pampeano S.A.,288248.0,109826447.0
+1997,2,Ferrosur Roca S.A.,335500.0,119944700.0
+1997,2,Ferrocarril Mesopotámico Gral. Urquiza S.A.,64421.0,23676000.0
+1997,2,Nuevo Central Argentino S.A.,277916.0,91572000.0
+1997,2,Buenos Aires Al Pacífico S.A.,275734.0,221783000.0
+1997,3,Ferroexpreso Pampeano S.A.,361812.0,138030000.0
+1997,3,Ferrosur Roca S.A.,389900.0,138357400.0
+1997,3,Ferrocarril Mesopotámico Gral. Urquiza S.A.,81491.0,27506663.0
+1997,3,Nuevo Central Argentino S.A.,422802.0,119287876.0
+1997,3,Buenos Aires Al Pacífico S.A.,328742.0,259866000.0
+1997,4,Ferroexpreso Pampeano S.A.,363922.0,148244000.0
+1997,4,Ferrosur Roca S.A.,385700.0,138283300.0
+1997,4,Ferrocarril Mesopotámico Gral. Urquiza S.A.,100406.0,42993000.0
+1997,4,Nuevo Central Argentino S.A.,433692.0,134874231.0
+1997,4,Buenos Aires Al Pacífico S.A.,330285.0,272789000.0
+1997,5,Ferroexpreso Pampeano S.A.,364233.0,133820000.0
+1997,5,Ferrosur Roca S.A.,379800.0,133213400.0
+1997,5,Ferrocarril Mesopotámico Gral. Urquiza S.A.,109050.0,45277000.0
+1997,5,Nuevo Central Argentino S.A.,537901.0,241211633.0
+1997,5,Buenos Aires Al Pacífico S.A.,334057.0,259492000.0
+1997,6,Ferroexpreso Pampeano S.A.,235731.0,95590000.0
+1997,6,Ferrosur Roca S.A.,278700.0,100578900.0
+1997,6,Ferrocarril Mesopotámico Gral. Urquiza S.A.,94047.0,46324000.0
+1997,6,Nuevo Central Argentino S.A.,465902.0,211356121.0
+1997,6,Buenos Aires Al Pacífico S.A.,303852.0,249670000.0
+1997,7,Ferroexpreso Pampeano S.A.,298824.0,127170000.0
+1997,7,Ferrosur Roca S.A.,348200.0,132376600.0
+1997,7,Ferrocarril Mesopotámico Gral. Urquiza S.A.,112906.0,54052000.0
+1997,7,Nuevo Central Argentino S.A.,467253.0,204536000.0
+1997,7,Buenos Aires Al Pacífico S.A.,314494.0,266211000.0
+1997,8,Ferroexpreso Pampeano S.A.,225274.0,90870000.0
+1997,8,Ferrosur Roca S.A.,402500.0,147902200.0
+1997,8,Ferrocarril Mesopotámico Gral. Urquiza S.A.,108070.0,46076000.0
+1997,8,Nuevo Central Argentino S.A.,447688.0,193460967.0
+1997,8,Buenos Aires Al Pacífico S.A.,284671.0,251116000.0
+1997,9,Ferroexpreso Pampeano S.A.,211472.0,87850000.0
+1997,9,Ferrosur Roca S.A.,395200.0,144822700.0
+1997,9,Ferrocarril Mesopotámico Gral. Urquiza S.A.,96214.0,42818000.0
+1997,9,Nuevo Central Argentino S.A.,431360.0,167203744.0
+1997,9,Buenos Aires Al Pacífico S.A.,280433.0,249405000.0
+1997,10,Ferroexpreso Pampeano S.A.,207571.0,85990000.0
+1997,10,Ferrosur Roca S.A.,434900.0,162576300.0
+1997,10,Ferrocarril Mesopotámico Gral. Urquiza S.A.,77080.0,34146000.0
+1997,10,Nuevo Central Argentino S.A.,419401.0,174127333.0
+1997,10,Buenos Aires Al Pacífico S.A.,300437.0,261284000.0
+1997,11,Ferroexpreso Pampeano S.A.,165157.0,72660000.0
+1997,11,Ferrosur Roca S.A.,389100.0,149712600.0
+1997,11,Ferrocarril Mesopotámico Gral. Urquiza S.A.,63272.0,33062000.0
+1997,11,Nuevo Central Argentino S.A.,324243.0,143350965.0
+1997,11,Buenos Aires Al Pacífico S.A.,256754.0,219375000.0
+1997,12,Ferroexpreso Pampeano S.A.,174295.0,69070000.0
+1997,12,Ferrosur Roca S.A.,394200.0,146920400.0
+1997,12,Ferrocarril Mesopotámico Gral. Urquiza S.A.,54510.0,28768000.0
+1997,12,Nuevo Central Argentino S.A.,318666.0,116246277.0
+1997,12,Buenos Aires Al Pacífico S.A.,309135.0,266688000.0
+1997,1,Ferrocarril Belgrano Cargas S.A.,122031.0,106457639.0
+1997,2,Ferrocarril Belgrano Cargas S.A.,96355.0,78673483.0
+1997,3,Ferrocarril Belgrano Cargas S.A.,117031.0,93071096.0
+1997,4,Ferrocarril Belgrano Cargas S.A.,134046.0,115310694.0
+1997,5,Ferrocarril Belgrano Cargas S.A.,170419.0,149848059.0
+1997,6,Ferrocarril Belgrano Cargas S.A.,162793.0,159145087.0
+1997,7,Ferrocarril Belgrano Cargas S.A.,154058.0,156947418.0
+1997,8,Ferrocarril Belgrano Cargas S.A.,152478.0,160066795.0
+1997,9,Ferrocarril Belgrano Cargas S.A.,153646.0,153889532.0
+1997,10,Ferrocarril Belgrano Cargas S.A.,146348.0,144747437.0
+1997,11,Ferrocarril Belgrano Cargas S.A.,133043.0,124310005.0
+1997,12,Ferrocarril Belgrano Cargas S.A.,111142.0,98868317.0
+1998,1,Ferroexpreso Pampeano S.A.,288105.0,89250000.0
+1998,1,Ferrosur Roca S.A.,347000.0,130209600.0
+1998,1,Ferrocarril Mesopotámico Gral. Urquiza S.A.,40919.0,20440000.0
+1998,1,Nuevo Central Argentino S.A.,280433.0,115024321.0
+1998,1,Buenos Aires Al Pacífico S.A.,294358.0,253320000.0
+1998,2,Ferroexpreso Pampeano S.A.,236568.0,77240000.0
+1998,2,Ferrosur Roca S.A.,349900.0,127827600.0
+1998,2,Ferrocarril Mesopotámico Gral. Urquiza S.A.,42982.0,20881000.0
+1998,2,Nuevo Central Argentino S.A.,169138.0,90893000.0
+1998,2,Buenos Aires Al Pacífico S.A.,250504.0,223868000.0
+1998,3,Ferroexpreso Pampeano S.A.,322389.0,112230000.0
+1998,3,Ferrosur Roca S.A.,402900.0,142303500.0
+1998,3,Ferrocarril Mesopotámico Gral. Urquiza S.A.,76670.0,32322000.0
+1998,3,Nuevo Central Argentino S.A.,368310.0,128138074.0
+1998,3,Buenos Aires Al Pacífico S.A.,350786.0,274288000.0
+1998,4,Ferroexpreso Pampeano S.A.,372713.0,139740000.0
+1998,4,Ferrosur Roca S.A.,384700.0,137843900.0
+1998,4,Ferrocarril Mesopotámico Gral. Urquiza S.A.,79358.0,36419000.0
+1998,4,Nuevo Central Argentino S.A.,458092.0,155567407.0
+1998,4,Buenos Aires Al Pacífico S.A.,335466.0,263207000.0
+1998,5,Ferroexpreso Pampeano S.A.,332768.0,131460000.0
+1998,5,Ferrosur Roca S.A.,367700.0,130019900.0
+1998,5,Ferrocarril Mesopotámico Gral. Urquiza S.A.,78410.0,37759000.0
+1998,5,Nuevo Central Argentino S.A.,547514.0,240881549.0
+1998,5,Buenos Aires Al Pacífico S.A.,260425.0,210310000.0
+1998,6,Ferroexpreso Pampeano S.A.,331140.0,124740000.0
+1998,6,Ferrosur Roca S.A.,357800.0,132894000.0
+1998,6,Ferrocarril Mesopotámico Gral. Urquiza S.A.,97188.0,43670000.0
+1998,6,Nuevo Central Argentino S.A.,522460.0,241584579.0
+1998,6,Buenos Aires Al Pacífico S.A.,198402.0,164821000.0
+1998,7,Ferroexpreso Pampeano S.A.,311259.0,115520000.0
+1998,7,Ferrosur Roca S.A.,364500.0,137169900.0
+1998,7,Ferrocarril Mesopotámico Gral. Urquiza S.A.,111148.0,55419000.0
+1998,7,Nuevo Central Argentino S.A.,573434.0,270919106.0
+1998,7,Buenos Aires Al Pacífico S.A.,230920.0,200003000.0
+1998,8,Ferroexpreso Pampeano S.A.,314917.0,114060000.0
+1998,8,Ferrosur Roca S.A.,342000.0,127021400.0
+1998,8,Ferrocarril Mesopotámico Gral. Urquiza S.A.,95505.0,43372000.0
+1998,8,Nuevo Central Argentino S.A.,580574.0,273546399.0
+1998,8,Buenos Aires Al Pacífico S.A.,271110.0,216810000.0
+1998,9,Ferroexpreso Pampeano S.A.,240881.0,89840000.0
+1998,9,Ferrosur Roca S.A.,338600.0,131148300.0
+1998,9,Ferrocarril Mesopotámico Gral. Urquiza S.A.,88858.0,42638000.0
+1998,9,Nuevo Central Argentino S.A.,546148.0,251006013.0
+1998,9,Buenos Aires Al Pacífico S.A.,257351.0,205504000.0
+1998,10,Ferroexpreso Pampeano S.A.,252095.0,93890000.0
+1998,10,Ferrosur Roca S.A.,289600.0,118179600.0
+1998,10,Ferrocarril Mesopotámico Gral. Urquiza S.A.,87747.0,44160000.0
+1998,10,Nuevo Central Argentino S.A.,507725.0,221597237.0
+1998,10,Buenos Aires Al Pacífico S.A.,293176.0,238950000.0
+1998,11,Ferroexpreso Pampeano S.A.,160646.0,59030000.0
+1998,11,Ferrosur Roca S.A.,275200.0,115630700.0
+1998,11,Ferrocarril Mesopotámico Gral. Urquiza S.A.,67227.0,36579000.0
+1998,11,Nuevo Central Argentino S.A.,475954.0,209959386.0
+1998,11,Buenos Aires Al Pacífico S.A.,268209.0,226899000.0
+1998,12,Ferroexpreso Pampeano S.A.,118287.0,42130197.0
+1998,12,Ferrosur Roca S.A.,301700.0,117131900.0
+1998,12,Ferrocarril Mesopotámico Gral. Urquiza S.A.,57980.0,33732000.0
+1998,12,Nuevo Central Argentino S.A.,439582.0,183069788.0
+1998,12,Buenos Aires Al Pacífico S.A.,276808.0,233803000.0
+1998,1,Ferrocarril Belgrano Cargas S.A.,111740.0,94056978.0
+1998,2,Ferrocarril Belgrano Cargas S.A.,81463.0,78286143.0
+1998,3,Ferrocarril Belgrano Cargas S.A.,113089.0,110881996.0
+1998,4,Ferrocarril Belgrano Cargas S.A.,140143.0,112876781.0
+1998,5,Ferrocarril Belgrano Cargas S.A.,171483.0,139483107.0
+1998,6,Ferrocarril Belgrano Cargas S.A.,176883.0,149030107.0
+1998,7,Ferrocarril Belgrano Cargas S.A.,181796.0,154043221.0
+1998,8,Ferrocarril Belgrano Cargas S.A.,174336.0,160344551.0
+1998,9,Ferrocarril Belgrano Cargas S.A.,175822.0,159978052.0
+1998,10,Ferrocarril Belgrano Cargas S.A.,165133.0,164050546.0
+1998,11,Ferrocarril Belgrano Cargas S.A.,136268.0,126627339.0
+1998,12,Ferrocarril Belgrano Cargas S.A.,116082.0,96055610.0
+1999,1,Ferroexpreso Pampeano S.A.,73515.0,22370000.0
+1999,1,Ferrosur Roca S.A.,307000.0,112977700.0
+1999,1,Ferrocarril Mesopotámico Gral. Urquiza S.A.,54425.0,30514000.0
+1999,1,Nuevo Central Argentino S.A.,369509.0,156500839.0
+1999,1,Buenos Aires Al Pacífico S.A.,248171.0,219256000.0
+1999,2,Ferroexpreso Pampeano S.A.,100921.0,41970000.0
+1999,2,Ferrosur Roca S.A.,305600.0,111350600.0
+1999,2,Ferrocarril Mesopotámico Gral. Urquiza S.A.,47723.0,26351000.0
+1999,2,Nuevo Central Argentino S.A.,332361.0,156086295.0
+1999,2,Buenos Aires Al Pacífico S.A.,241760.0,202405000.0
+1999,3,Ferroexpreso Pampeano S.A.,207954.0,76180000.0
+1999,3,Ferrosur Roca S.A.,361700.0,138243000.0
+1999,3,Ferrocarril Mesopotámico Gral. Urquiza S.A.,65087.0,33856000.0
+1999,3,Nuevo Central Argentino S.A.,325128.0,130838080.0
+1999,3,Buenos Aires Al Pacífico S.A.,319707.0,247588000.0
+1999,4,Ferroexpreso Pampeano S.A.,291364.0,111910000.0
+1999,4,Ferrosur Roca S.A.,362900.0,136880800.0
+1999,4,Ferrocarril Mesopotámico Gral. Urquiza S.A.,79896.0,41606000.0
+1999,4,Nuevo Central Argentino S.A.,493773.0,185666091.0
+1999,4,Buenos Aires Al Pacífico S.A.,309517.0,226323000.0
+1999,5,Ferroexpreso Pampeano S.A.,297749.0,104610000.0
+1999,5,Ferrosur Roca S.A.,362600.0,138593300.0
+1999,5,Ferrocarril Mesopotámico Gral. Urquiza S.A.,105179.0,48831000.0
+1999,5,Nuevo Central Argentino S.A.,569390.0,261173627.0
+1999,5,Buenos Aires Al Pacífico S.A.,287180.0,210604000.0
+1999,6,Ferroexpreso Pampeano S.A.,277226.0,103380000.0
+1999,6,Ferrosur Roca S.A.,368200.0,137355500.0
+1999,6,Ferrocarril Mesopotámico Gral. Urquiza S.A.,114502.0,57453000.0
+1999,6,Nuevo Central Argentino S.A.,537578.0,266007177.0
+1999,6,Buenos Aires Al Pacífico S.A.,300225.0,233593000.0
+1999,7,Ferroexpreso Pampeano S.A.,261000.09,83600000.0
+1999,7,Ferrosur Roca S.A.,358600.0,147171200.0
+1999,7,Ferrocarril Mesopotámico Gral. Urquiza S.A.,76715.0,39980000.0
+1999,7,Nuevo Central Argentino S.A.,543810.0,255692468.0
+1999,7,Buenos Aires Al Pacífico S.A.,270803.0,212095000.0
+1999,8,Ferroexpreso Pampeano S.A.,213747.0,76100000.0
+1999,8,Ferrosur Roca S.A.,333600.0,133059400.0
+1999,8,Ferrocarril Mesopotámico Gral. Urquiza S.A.,76947.0,36306000.0
+1999,8,Nuevo Central Argentino S.A.,561045.0,269944547.0
+1999,8,Buenos Aires Al Pacífico S.A.,250624.0,195241000.0
+1999,9,Ferroexpreso Pampeano S.A.,246270.0,86770000.0
+1999,9,Ferrosur Roca S.A.,376300.0,152055800.0
+1999,9,Ferrocarril Mesopotámico Gral. Urquiza S.A.,88086.0,36124000.0
+1999,9,Nuevo Central Argentino S.A.,532976.0,248227657.0
+1999,9,Buenos Aires Al Pacífico S.A.,260072.0,200723000.0
+1999,10,Ferroexpreso Pampeano S.A.,214650.0,81050000.0
+1999,10,Ferrosur Roca S.A.,364200.0,146455000.0
+1999,10,Ferrocarril Mesopotámico Gral. Urquiza S.A.,82219.0,30909000.0
+1999,10,Nuevo Central Argentino S.A.,460164.0,199963640.0
+1999,10,Buenos Aires Al Pacífico S.A.,256768.0,223191000.0
+1999,11,Ferroexpreso Pampeano S.A.,153893.0,54290000.0
+1999,11,Ferrosur Roca S.A.,321300.0,135328700.0
+1999,11,Ferrocarril Mesopotámico Gral. Urquiza S.A.,74779.0,23740000.0
+1999,11,Nuevo Central Argentino S.A.,400009.0,169136670.0
+1999,11,Buenos Aires Al Pacífico S.A.,153846.0,133957000.0
+1999,12,Ferroexpreso Pampeano S.A.,147315.0,54800000.0
+1999,12,Ferrosur Roca S.A.,243700.0,104219000.0
+1999,12,Ferrocarril Mesopotámico Gral. Urquiza S.A.,87714.0,31506000.0
+1999,12,Nuevo Central Argentino S.A.,370340.0,144499562.0
+1999,12,Buenos Aires Al Pacífico S.A.,249350.0,205122000.0
+1999,1,Ferrocarril Belgrano Cargas S.A.,100364.0,85299601.0
+1999,2,Ferrocarril Belgrano Cargas S.A.,83592.0,70768085.0
+1999,3,Ferrocarril Belgrano Cargas S.A.,113159.0,91878387.0
+1999,4,Ferrocarril Belgrano Cargas S.A.,105060.0,85719967.0
+1999,5,Ferrocarril Belgrano Cargas S.A.,135287.0,112304038.0
+1999,6,Ferrocarril Belgrano Cargas S.A.,136014.0,120252852.0
+1999,7,Ferrocarril Belgrano Cargas S.A.,125478.0,127947017.0
+1999,8,Ferrocarril Belgrano Cargas S.A.,131729.0,133534579.0
+1999,9,Ferrocarril Belgrano Cargas S.A.,128469.0,130098329.0
+1999,10,Ferrocarril Belgrano Cargas S.A.,101235.0,98500723.0
+1999,11,Ferrocarril Belgrano Cargas S.A.,94788.0,87458561.0
+1999,12,Belgrano Cargas S.A.,83499.0,76359086.0
+2000,1,Ferroexpreso Pampeano S.A.,105522.0,32750000.0
+2000,1,Ferrosur Roca S.A.,256400.0,96817500.0
+2000,1,Ferrocarril Mesopotámico Gral. Urquiza S.A.,86416.0,35836000.0
+2000,1,Nuevo Central Argentino S.A.,288006.0,125011576.0
+2000,1,Buenos Aires Al Pacífico S.A.,253602.0,200418000.0
+2000,2,Ferroexpreso Pampeano S.A.,109030.0,37110000.0
+2000,2,Ferrosur Roca S.A.,285700.0,111063800.0
+2000,2,Ferrocarril Mesopotámico Gral. Urquiza S.A.,90316.0,36877000.0
+2000,2,Nuevo Central Argentino S.A.,258422.0,114843536.0
+2000,2,Buenos Aires Al Pacífico S.A.,259241.0,208455000.0
+2000,3,Ferroexpreso Pampeano S.A.,190175.0,66280000.0
+2000,3,Ferrosur Roca S.A.,298400.0,124241500.0
+2000,3,Ferrocarril Mesopotámico Gral. Urquiza S.A.,97231.0,36139000.0
+2000,3,Nuevo Central Argentino S.A.,376774.0,140819261.0
+2000,3,Buenos Aires Al Pacífico S.A.,289430.0,218776000.0
+2000,4,Ferroexpreso Pampeano S.A.,286760.0,113860000.0
+2000,4,Ferrosur Roca S.A.,273000.0,110709800.0
+2000,4,Ferrocarril Mesopotámico Gral. Urquiza S.A.,100729.0,47518000.0
+2000,4,Nuevo Central Argentino S.A.,444364.0,175157094.0
+2000,4,Buenos Aires Al Pacífico S.A.,274209.0,201153000.0
+2000,5,Ferroexpreso Pampeano S.A.,209724.0,77220000.0
+2000,5,Ferrosur Roca S.A.,218700.0,97098200.0
+2000,5,Ferrocarril Mesopotámico Gral. Urquiza S.A.,86210.0,47472000.0
+2000,5,Nuevo Central Argentino S.A.,539346.0,263687882.0
+2000,5,Buenos Aires Al Pacífico S.A.,280090.0,208380000.0
+2000,6,Ferroexpreso Pampeano S.A.,250059.0,90370000.0
+2000,6,Ferrosur Roca S.A.,241100.0,97889000.0
+2000,6,Ferrocarril Mesopotámico Gral. Urquiza S.A.,80206.0,42077000.0
+2000,6,Nuevo Central Argentino S.A.,520115.0,256230855.0
+2000,6,Buenos Aires Al Pacífico S.A.,227054.0,180293000.0
+2000,7,Ferroexpreso Pampeano S.A.,242008.0,91590000.0
+2000,7,Ferrosur Roca S.A.,229400.0,96374800.0
+2000,7,Ferrocarril Mesopotámico Gral. Urquiza S.A.,80798.0,45793000.0
+2000,7,Nuevo Central Argentino S.A.,522277.0,260797241.0
+2000,7,Buenos Aires Al Pacífico S.A.,181389.0,154396000.0
+2000,8,Ferroexpreso Pampeano S.A.,201669.0,85830000.0
+2000,8,Ferrosur Roca S.A.,235800.0,100943800.0
+2000,8,Ferrocarril Mesopotámico Gral. Urquiza S.A.,87073.0,43014000.0
+2000,8,Nuevo Central Argentino S.A.,559716.0,276636630.0
+2000,8,Buenos Aires Al Pacífico S.A.,210463.0,171363000.0
+2000,9,Ferroexpreso Pampeano S.A.,220437.0,80760000.0
+2000,9,Ferrosur Roca S.A.,229500.0,86368800.0
+2000,9,Ferrocarril Mesopotámico Gral. Urquiza S.A.,69904.0,39974000.0
+2000,9,Nuevo Central Argentino S.A.,526007.0,240445584.0
+2000,9,Buenos Aires Al Pacífico S.A.,213794.0,172098000.0
+2000,10,Ferroexpreso Pampeano S.A.,186209.0,68160000.0
+2000,10,Ferrosur Roca S.A.,261300.0,110945000.0
+2000,10,Ferrocarril Mesopotámico Gral. Urquiza S.A.,74244.0,40531000.0
+2000,10,Nuevo Central Argentino S.A.,512475.0,225720033.0
+2000,10,Buenos Aires Al Pacífico S.A.,234559.0,178929000.0
+2000,11,Ferroexpreso Pampeano S.A.,146180.0,60540000.0
+2000,11,Ferrosur Roca S.A.,274900.0,120295700.0
+2000,11,Ferrocarril Mesopotámico Gral. Urquiza S.A.,72585.0,37284000.0
+2000,11,Nuevo Central Argentino S.A.,478906.0,204560766.0
+2000,11,Buenos Aires Al Pacífico S.A.,237367.0,175815000.0
+2000,12,Ferroexpreso Pampeano S.A.,210980.0,73004300.0
+2000,12,Ferrosur Roca S.A.,275200.0,110535000.0
+2000,12,Ferrocarril Mesopotámico Gral. Urquiza S.A.,74754.0,42017000.0
+2000,12,Nuevo Central Argentino S.A.,494201.0,206662081.0
+2000,12,Buenos Aires Al Pacífico S.A.,266973.0,198252000.0
+2000,1,Belgrano Cargas S.A.,80178.0,66776431.0
+2000,2,Belgrano Cargas S.A.,59691.0,59306001.0
+2000,3,Belgrano Cargas S.A.,62179.0,51077103.0
+2000,4,Belgrano Cargas S.A.,103199.0,85108882.0
+2000,5,Belgrano Cargas S.A.,144635.0,122379854.0
+2000,6,Belgrano Cargas S.A.,150101.0,144722057.0
+2000,7,Belgrano Cargas S.A.,150436.0,154563887.0
+2000,8,Belgrano Cargas S.A.,140726.0,147515085.0
+2000,9,Belgrano Cargas S.A.,141405.0,140270472.0
+2000,10,Belgrano Cargas S.A.,124655.0,120376021.0
+2000,11,Belgrano Cargas S.A.,113574.0,108736418.0
+2000,12,Belgrano Cargas S.A.,106736.0,100568074.0
+2001,1,Ferroexpreso Pampeano S.A.,248409.0,86260000.0
+2001,1,Ferrosur Roca S.A.,259300.0,109599800.0
+2001,1,Ferrocarril Mesopotámico Gral. Urquiza S.A.,61265.0,31063000.0
+2001,1,Nuevo Central Argentino S.A.,392723.0,179465597.0
+2001,1,Buenos Aires Al Pacífico S.A.,253012.0,178754000.0
+2001,2,Ferroexpreso Pampeano S.A.,106072.0,31520500.0
+2001,2,Ferrosur Roca S.A.,259800.0,102156600.0
+2001,2,Ferrocarril Mesopotámico Gral. Urquiza S.A.,39371.0,24048000.0
+2001,2,Nuevo Central Argentino S.A.,223504.0,118486563.0
+2001,2,Buenos Aires Al Pacífico S.A.,228828.0,168325000.0
+2001,3,Ferroexpreso Pampeano S.A.,148880.0,51350000.0
+2001,3,Ferrosur Roca S.A.,306200.0,122362800.0
+2001,3,Ferrocarril Mesopotámico Gral. Urquiza S.A.,52012.0,33816000.0
+2001,3,Nuevo Central Argentino S.A.,347227.0,149266036.0
+2001,3,Buenos Aires Al Pacífico S.A.,295050.0,203944000.0
+2001,4,Ferroexpreso Pampeano S.A.,246995.0,93630000.0
+2001,4,Ferrosur Roca S.A.,303300.0,133845200.0
+2001,4,Ferrocarril Mesopotámico Gral. Urquiza S.A.,70133.0,40469000.0
+2001,4,Nuevo Central Argentino S.A.,591313.0,267021695.0
+2001,4,Buenos Aires Al Pacífico S.A.,277003.0,185030000.0
+2001,5,Ferroexpreso Pampeano S.A.,272794.0,94080000.0
+2001,5,Ferrosur Roca S.A.,307910.0,122180200.0
+2001,5,Ferrocarril Mesopotámico Gral. Urquiza S.A.,79477.0,48051580.0
+2001,5,Nuevo Central Argentino S.A.,643618.0,306290912.0
+2001,5,Buenos Aires Al Pacífico S.A.,290871.0,204637000.0
+2001,6,Ferroexpreso Pampeano S.A.,220900.0,76860000.0
+2001,6,Ferrosur Roca S.A.,300600.0,120854900.0
+2001,6,Ferrocarril Mesopotámico Gral. Urquiza S.A.,80314.0,49917000.0
+2001,6,Nuevo Central Argentino S.A.,600771.0,327817807.0
+2001,6,Buenos Aires Al Pacífico S.A.,241871.0,177002000.0
+2001,7,Ferroexpreso Pampeano S.A.,235210.0,89130000.0
+2001,7,Ferrosur Roca S.A.,361800.0,137770000.0
+2001,7,Ferrocarril Mesopotámico Gral. Urquiza S.A.,60711.0,40365000.0
+2001,7,Nuevo Central Argentino S.A.,632561.0,343375971.0
+2001,7,Buenos Aires Al Pacífico S.A.,222440.0,171317000.0
+2001,8,Ferroexpreso Pampeano S.A.,252439.0,90980000.0
+2001,8,Ferrosur Roca S.A.,340800.0,134050200.0
+2001,8,ALL Mesopotámica S.A.,53049.0,33440000.0
+2001,8,Nuevo Central Argentino S.A.,658360.0,333431952.0
+2001,8,Buenos Aires Al Pacífico S.A.,255452.0,188531000.0
+2001,9,Ferroexpreso Pampeano S.A.,184894.0,68420000.0
+2001,9,Ferrosur Roca S.A.,346100.0,144619000.0
+2001,9,ALL Mesopotámica S.A.,38872.0,23346000.0
+2001,9,Nuevo Central Argentino S.A.,548302.0,239760281.0
+2001,9,Buenos Aires Al Pacífico S.A.,196791.0,145957000.0
+2001,10,Ferroexpreso Pampeano S.A.,151035.0,72200000.0
+2001,10,Ferrosur Roca S.A.,300000.0,135778700.0
+2001,10,ALL Mesopotámica S.A.,47999.0,29760000.0
+2001,10,Nuevo Central Argentino S.A.,539320.0,234816510.0
+2001,10,ALL Central S.A.,207063.0,153298000.0
+2001,11,Ferroexpreso Pampeano S.A.,178256.0,79994000.0
+2001,11,Ferrosur Roca S.A.,330400.0,131167000.0
+2001,11,ALL Mesopotámica S.A.,43834.0,32777000.0
+2001,11,Nuevo Central Argentino S.A.,512475.0,219981016.0
+2001,11,ALL Central S.A.,191403.0,136011000.0
+2001,12,Ferroexpreso Pampeano S.A.,162620.0,79000000.0
+2001,12,Ferrosur Roca S.A.,293500.0,112980500.0
+2001,12,ALL Mesopotámica S.A.,30274.0,24456000.0
+2001,12,Nuevo Central Argentino S.A.,497002.0,207888955.0
+2001,12,ALL Central S.A.,195005.0,142054000.0
+2001,1,Belgrano Cargas S.A.,95415.0,89691357.0
+2001,2,Belgrano Cargas S.A.,60771.0,57825513.0
+2001,3,Belgrano Cargas S.A.,75944.0,75030643.0
+2001,4,Belgrano Cargas S.A.,102571.0,93323504.0
+2001,5,Belgrano Cargas S.A.,106493.0,103984177.0
+2001,6,Belgrano Cargas S.A.,110363.0,107376715.0
+2001,7,Belgrano Cargas S.A.,106244.0,113752272.0
+2001,8,Belgrano Cargas S.A.,110046.0,120535900.0
+2001,9,Belgrano Cargas S.A.,100649.0,109662073.0
+2001,10,Belgrano Cargas S.A.,94139.0,107416200.0
+2001,11,Belgrano Cargas S.A.,104434.0,120084700.0
+2001,12,Belgrano Cargas S.A.,71425.0,74006344.0
+2002,1,Ferroexpreso Pampeano S.A.,147821.0,55611371.0
+2002,1,Ferrosur Roca S.A.,201400.0,88965000.0
+2002,1,ALL Mesopotámica S.A.,45031.0,27151000.0
+2002,1,Nuevo Central Argentino S.A.,451449.0,187849348.0
+2002,1,ALL Central S.A.,192648.0,147696000.0
+2002,2,Ferroexpreso Pampeano S.A.,117161.0,50370000.0
+2002,2,Ferrosur Roca S.A.,189200.0,96139100.0
+2002,2,ALL Mesopotámica S.A.,36534.0,22085000.0
+2002,2,Nuevo Central Argentino S.A.,385147.0,161257575.0
+2002,2,ALL Central S.A.,166961.0,125807000.0
+2002,3,Ferroexpreso Pampeano S.A.,169525.0,77180000.0
+2002,3,Ferrosur Roca S.A.,207870.0,97588600.0
+2002,3,ALL Mesopotámica S.A.,40482.0,19107000.0
+2002,3,Nuevo Central Argentino S.A.,459645.0,192642476.0
+2002,3,ALL Central S.A.,284435.0,174995000.0
+2002,4,Ferroexpreso Pampeano S.A.,219566.0,92310000.0
+2002,4,Ferrosur Roca S.A.,220100.0,104580300.0
+2002,4,ALL Mesopotámica S.A.,44291.0,26848055.0
+2002,4,Nuevo Central Argentino S.A.,555457.0,231652334.0
+2002,4,ALL Central S.A.,282660.0,172982326.0
+2002,5,Ferroexpreso Pampeano S.A.,326486.0,122580364.0
+2002,5,Ferrosur Roca S.A.,249520.0,108345500.0
+2002,5,ALL Mesopotámica S.A.,57559.0,38178000.0
+2002,5,Nuevo Central Argentino S.A.,747912.0,366391874.0
+2002,5,ALL Central S.A.,312045.0,208501000.0
+2002,6,Ferroexpreso Pampeano S.A.,273168.0,106060000.0
+2002,6,Ferrosur Roca S.A.,254400.0,108571600.0
+2002,6,ALL Mesopotámica S.A.,56867.0,40366000.0
+2002,6,Nuevo Central Argentino S.A.,716390.0,391414134.0
+2002,6,ALL Central S.A.,265081.0,185405000.0
+2002,7,Ferroexpreso Pampeano S.A.,225895.0,97180000.0
+2002,7,Ferrosur Roca S.A.,288300.0,126488600.0
+2002,7,ALL Mesopotámica S.A.,68778.0,54043000.0
+2002,7,Nuevo Central Argentino S.A.,753455.0,396245988.0
+2002,7,ALL Central S.A.,294645.0,221532000.0
+2002,8,Ferroexpreso Pampeano S.A.,154714.0,66930000.0
+2002,8,Ferrosur Roca S.A.,294120.0,124950600.0
+2002,8,ALL Mesopotámica S.A.,71411.0,55172000.0
+2002,8,Nuevo Central Argentino S.A.,675964.0,361172985.0
+2002,8,ALL Central S.A.,257323.0,208713000.0
+2002,9,Ferroexpreso Pampeano S.A.,198261.0,103380000.0
+2002,9,Ferrosur Roca S.A.,329200.0,128552900.0
+2002,9,ALL Mesopotámica S.A.,61210.0,42974000.0
+2002,9,Nuevo Central Argentino S.A.,671651.0,310506055.0
+2002,9,ALL Central S.A.,247253.0,195708000.0
+2002,10,Ferroexpreso Pampeano S.A.,202135.0,95640000.0
+2002,10,Ferrosur Roca S.A.,334150.0,132421100.0
+2002,10,ALL Mesopotámica S.A.,62012.0,49325367.0
+2002,10,Nuevo Central Argentino S.A.,694663.0,316810495.0
+2002,10,ALL Central S.A.,238960.0,200715928.0
+2002,11,Ferroexpreso Pampeano S.A.,201036.0,79110000.0
+2002,11,Ferrosur Roca S.A.,348700.0,136532000.0
+2002,11,ALL Mesopotámica S.A.,71689.0,57506988.0
+2002,11,Nuevo Central Argentino S.A.,609818.0,282099948.0
+2002,11,ALL Central S.A.,245846.0,196218530.0
+2002,12,Ferroexpreso Pampeano S.A.,192215.0,79740000.0
+2002,12,Ferrosur Roca S.A.,334001.0,126987400.0
+2002,12,ALL Mesopotámica S.A.,59029.0,48174225.0
+2002,12,Nuevo Central Argentino S.A.,555351.0,238087055.0
+2002,12,ALL Central S.A.,242628.0,202711440.0
+2002,1,Belgrano Cargas S.A.,72324.0,67943812.0
+2002,2,Belgrano Cargas S.A.,45098.0,46664035.0
+2002,3,Belgrano Cargas S.A.,42836.0,47676415.0
+2002,4,Belgrano Cargas S.A.,64063.0,73267422.0
+2002,5,Belgrano Cargas S.A.,75022.0,77215200.0
+2002,6,Belgrano Cargas S.A.,80080.0,88476502.0
+2002,7,Belgrano Cargas S.A.,62775.0,79194174.0
+2002,8,Belgrano Cargas S.A.,71566.0,85911356.0
+2002,9,Belgrano Cargas S.A.,80630.0,92574961.0
+2002,10,Belgrano Cargas S.A.,70291.0,76698922.0
+2002,11,Belgrano Cargas S.A.,76029.0,76959851.0
+2002,12,Belgrano Cargas S.A.,66800.0,67848822.0
+2003,1,Ferroexpreso Pampeano S.A.,191598.0,73780000.0
+2003,1,Ferrosur Roca S.A.,294000.0,107433200.0
+2003,1,ALL Mesopotámica S.A.,67760.0,51543693.0
+2003,1,Nuevo Central Argentino S.A.,480753.0,220948410.0
+2003,1,ALL Central S.A.,259699.0,205278088.0
+2003,2,Ferroexpreso Pampeano S.A.,160564.0,66660000.0
+2003,2,Ferrosur Roca S.A.,321480.0,118828000.0
+2003,2,ALL Mesopotámica S.A.,60056.0,48729852.0
+2003,2,Nuevo Central Argentino S.A.,552892.0,212703763.0
+2003,2,ALL Central S.A.,222665.0,196728188.0
+2003,3,Ferroexpreso Pampeano S.A.,231727.0,95510000.0
+2003,3,Ferrosur Roca S.A.,343350.0,125844700.0
+2003,3,ALL Mesopotámica S.A.,78204.0,49569018.0
+2003,3,Nuevo Central Argentino S.A.,598497.0,224156927.0
+2003,3,ALL Central S.A.,238295.0,192579803.0
+2003,4,Ferroexpreso Pampeano S.A.,263993.0,97150000.0
+2003,4,Ferrosur Roca S.A.,356220.0,135270200.0
+2003,4,ALL Mesopotámica S.A.,108632.0,66489768.0
+2003,4,Nuevo Central Argentino S.A.,678458.0,296446076.0
+2003,4,ALL Central S.A.,265236.0,219857804.0
+2003,5,Ferroexpreso Pampeano S.A.,310282.0,127730000.0
+2003,5,Ferrosur Roca S.A.,378080.0,143333100.0
+2003,5,ALL Mesopotámica S.A.,117383.0,69128102.0
+2003,5,Nuevo Central Argentino S.A.,774302.0,379131412.0
+2003,5,ALL Central S.A.,292833.0,230605874.0
+2003,6,Ferroexpreso Pampeano S.A.,295496.0,113360000.0
+2003,6,Ferrosur Roca S.A.,362650.0,140374100.0
+2003,6,ALL Mesopotámica S.A.,105490.0,64607676.0
+2003,6,Nuevo Central Argentino S.A.,806528.0,407788373.0
+2003,6,ALL Central S.A.,286969.0,235518813.0
+2003,7,Ferroexpreso Pampeano S.A.,247626.0,97400000.0
+2003,7,Ferrosur Roca S.A.,386000.0,144824590.0
+2003,7,ALL Mesopotámica S.A.,120820.0,71356981.0
+2003,7,Nuevo Central Argentino S.A.,802066.0,402794510.0
+2003,7,ALL Central S.A.,298626.0,247143717.0
+2003,8,Ferroexpreso Pampeano S.A.,260305.0,110670000.0
+2003,8,Ferrosur Roca S.A.,370240.0,143070370.0
+2003,8,ALL Mesopotámica S.A.,121511.0,74447017.0
+2003,8,Nuevo Central Argentino S.A.,726855.0,333357390.0
+2003,8,ALL Central S.A.,279635.0,235931218.0
+2003,9,Ferroexpreso Pampeano S.A.,227745.0,103240000.0
+2003,9,Ferrosur Roca S.A.,390090.0,145356320.0
+2003,9,ALL Mesopotámica S.A.,114512.0,71011939.0
+2003,9,Nuevo Central Argentino S.A.,742627.0,357249857.0
+2003,9,ALL Central S.A.,293959.0,257616560.0
+2003,10,Ferroexpreso Pampeano S.A.,195828.0,88820000.0
+2003,10,Ferrosur Roca S.A.,435790.0,161748550.0
+2003,10,ALL Mesopotámica S.A.,113886.0,74017008.0
+2003,10,Nuevo Central Argentino S.A.,754400.0,341626068.0
+2003,10,ALL Central S.A.,278079.0,251306552.0
+2003,11,Ferroexpreso Pampeano S.A.,221464.0,97560000.0
+2003,11,Ferrosur Roca S.A.,383210.0,142370580.0
+2003,11,ALL Mesopotámica S.A.,119026.0,75009100.0
+2003,11,Nuevo Central Argentino S.A.,620104.0,256944109.0
+2003,11,ALL Central S.A.,230054.0,216191696.0
+2003,12,Ferroexpreso Pampeano S.A.,217927.0,83680000.0
+2003,12,Ferrosur Roca S.A.,341690.0,132876910.0
+2003,12,ALL Mesopotámica S.A.,96823.0,62873098.0
+2003,12,Nuevo Central Argentino S.A.,544290.0,280927066.0
+2003,12,ALL Central S.A.,251604.0,239529353.0
+2003,1,Belgrano Cargas S.A.,53757.0,49955442.0
+2003,2,Belgrano Cargas S.A.,38279.0,32350682.0
+2003,3,Belgrano Cargas S.A.,43851.0,36950344.0
+2003,4,Belgrano Cargas S.A.,80783.0,71374803.0
+2003,5,Belgrano Cargas S.A.,82801.0,80039885.0
+2003,6,Belgrano Cargas S.A.,80167.0,83928746.0
+2003,7,Belgrano Cargas S.A.,91582.0,99973425.0
+2003,8,Belgrano Cargas S.A.,101542.0,116925704.0
+2003,9,Belgrano Cargas S.A.,100283.0,116502906.0
+2003,10,Belgrano Cargas S.A.,90718.0,106374281.0
+2003,11,Belgrano Cargas S.A.,80866.0,93716412.0
+2003,12,Belgrano Cargas S.A.,71079.0,82611328.0
+2004,1,Ferroexpreso Pampeano S.A.,91271.0,29740000.0
+2004,1,Ferrosur Roca S.A.,381500.0,139372540.0
+2004,1,ALL Mesopotámica S.A.,97418.0,64006942.0
+2004,1,Nuevo Central Argentino S.A.,654197.0,273240160.0
+2004,1,ALL Central S.A.,261074.0,238027156.0
+2004,2,Ferroexpreso Pampeano S.A.,108791.0,50840000.0
+2004,2,Ferrosur Roca S.A.,342180.0,153918410.0
+2004,2,ALL Mesopotámica S.A.,107353.0,64660107.0
+2004,2,Nuevo Central Argentino S.A.,504758.0,202436783.0
+2004,2,ALL Central S.A.,277815.0,250109363.0
+2004,3,Ferroexpreso Pampeano S.A.,218038.0,98750000.0
+2004,3,Ferrosur Roca S.A.,398920.0,150712230.0
+2004,3,ALL Mesopotámica S.A.,129457.0,78227936.0
+2004,3,Nuevo Central Argentino S.A.,604337.0,216201689.0
+2004,3,ALL Central S.A.,293654.0,268184039.0
+2004,4,Ferroexpreso Pampeano S.A.,333335.0,149070000.0
+2004,4,Ferrosur Roca S.A.,385990.0,149102690.0
+2004,4,ALL Mesopotámica S.A.,104715.0,67097376.0
+2004,4,Nuevo Central Argentino S.A.,664982.0,269014384.0
+2004,4,ALL Central S.A.,310479.0,265438227.0
+2004,5,Ferroexpreso Pampeano S.A.,328596.0,142850000.0
+2004,5,Ferrosur Roca S.A.,402740.0,153953090.0
+2004,5,ALL Mesopotámica S.A.,105988.0,67535057.0
+2004,5,Nuevo Central Argentino S.A.,766780.0,362170612.0
+2004,5,ALL Central S.A.,253164.0,209945318.0
+2004,6,Ferroexpreso Pampeano S.A.,249510.0,117250000.0
+2004,6,Ferrosur Roca S.A.,394850.0,142414770.0
+2004,6,ALL Mesopotámica S.A.,84762.0,58412554.0
+2004,6,Nuevo Central Argentino S.A.,801089.0,386830504.0
+2004,6,ALL Central S.A.,264949.0,234230837.0
+2004,7,Ferroexpreso Pampeano S.A.,272559.0,132080000.0
+2004,7,Ferrosur Roca S.A.,425650.0,152991970.0
+2004,7,ALL Mesopotámica S.A.,125729.0,75907351.0
+2004,7,Nuevo Central Argentino S.A.,809280.0,381827341.0
+2004,7,ALL Central S.A.,288670.0,270097895.0
+2004,8,Ferroexpreso Pampeano S.A.,285198.0,123720000.0
+2004,8,Ferrosur Roca S.A.,380100.0,144020250.0
+2004,8,ALL Mesopotámica S.A.,134319.0,80222344.0
+2004,8,Nuevo Central Argentino S.A.,682637.0,312423298.0
+2004,8,ALL Central S.A.,272408.0,253342698.0
+2004,9,Ferroexpreso Pampeano S.A.,280497.0,146160000.0
+2004,9,Ferrosur Roca S.A.,421920.0,153941690.0
+2004,9,ALL Mesopotámica S.A.,132966.0,79873359.0
+2004,9,Nuevo Central Argentino S.A.,729365.0,327664406.0
+2004,9,ALL Central S.A.,304797.0,267737907.0
+2004,10,Ferroexpreso Pampeano S.A.,296346.0,138040000.0
+2004,10,Ferrosur Roca S.A.,443670.0,155960580.0
+2004,10,ALL Mesopotámica S.A.,127502.0,73407403.0
+2004,10,Nuevo Central Argentino S.A.,771649.0,343111536.0
+2004,10,ALL Central S.A.,311756.0,260732647.0
+2004,11,Ferroexpreso Pampeano S.A.,261725.0,125710000.0
+2004,11,Ferrosur Roca S.A.,434410.0,153587420.0
+2004,11,ALL Mesopotámica S.A.,118939.0,68503980.0
+2004,11,Nuevo Central Argentino S.A.,681990.0,323861671.0
+2004,11,ALL Central S.A.,285441.0,254663744.0
+2004,12,Ferroexpreso Pampeano S.A.,234349.0,102640000.0
+2004,12,Ferrosur Roca S.A.,400000.0,153041930.0
+2004,12,ALL Mesopotámica S.A.,96660.0,65712107.0
+2004,12,Nuevo Central Argentino S.A.,675101.0,301085938.0
+2004,12,ALL Central S.A.,284853.0,245510216.0
+2004,1,Belgrano Cargas S.A.,60378.0,65258279.0
+2004,2,Belgrano Cargas S.A.,34380.0,39916363.0
+2004,3,Belgrano Cargas S.A.,50752.0,52562406.0
+2004,4,Belgrano Cargas S.A.,68310.0,74475029.0
+2004,5,Belgrano Cargas S.A.,100517.0,102772832.0
+2004,6,Belgrano Cargas S.A.,80606.0,82908792.0
+2004,7,Belgrano Cargas S.A.,84376.0,94450733.0
+2004,8,Belgrano Cargas S.A.,71778.0,75590093.0
+2004,9,Belgrano Cargas S.A.,76143.0,82699589.0
+2004,10,Belgrano Cargas S.A.,75169.0,84647622.0
+2004,11,Belgrano Cargas S.A.,77026.0,77503173.0
+2004,12,Belgrano Cargas S.A.,46649.0,49233892.0
+2005,1,Ferroexpreso Pampeano S.A.,285308.0,107590000.0
+2005,1,Ferrosur Roca S.A.,398410.0,150201080.0
+2005,1,ALL Mesopotámica S.A.,106429.0,66658868.0
+2005,1,Nuevo Central Argentino S.A.,685218.0,300982276.0
+2005,1,ALL Central S.A.,277113.0,232216788.0
+2005,2,Ferroexpreso Pampeano S.A.,232170.0,109540000.0
+2005,2,Ferrosur Roca S.A.,378600.0,147150540.0
+2005,2,ALL Mesopotámica S.A.,112890.0,68273402.0
+2005,2,Nuevo Central Argentino S.A.,608024.0,276851507.0
+2005,2,ALL Central S.A.,244336.0,220580999.0
+2005,3,Ferroexpreso Pampeano S.A.,272572.0,117130000.0
+2005,3,Ferrosur Roca S.A.,392700.0,155814240.0
+2005,3,ALL Mesopotámica S.A.,123949.0,74010953.0
+2005,3,Nuevo Central Argentino S.A.,738797.0,285780923.0
+2005,3,ALL Central S.A.,325568.0,270221423.0
+2005,4,Ferroexpreso Pampeano S.A.,379745.0,156500000.0
+2005,4,Ferrosur Roca S.A.,403390.0,155759530.0
+2005,4,ALL Mesopotámica S.A.,118263.0,71773606.0
+2005,4,Nuevo Central Argentino S.A.,814346.0,358969197.0
+2005,4,ALL Central S.A.,287281.0,242879757.0
+2005,5,Ferroexpreso Pampeano S.A.,388656.0,163480000.0
+2005,5,Ferrosur Roca S.A.,449170.0,175388210.0
+2005,5,ALL Mesopotámica S.A.,123039.0,74547384.0
+2005,5,Nuevo Central Argentino S.A.,865147.0,415161323.0
+2005,5,ALL Central S.A.,313738.0,262787355.0
+2005,6,Ferroexpreso Pampeano S.A.,252694.0,108550000.0
+2005,6,Ferrosur Roca S.A.,416820.0,158705560.0
+2005,6,ALL Mesopotámica S.A.,108068.0,64468044.0
+2005,6,Nuevo Central Argentino S.A.,850778.0,405486407.0
+2005,6,ALL Central S.A.,321355.0,265949229.0
+2005,7,Ferroexpreso Pampeano S.A.,277808.0,128630000.0
+2005,7,Ferrosur Roca S.A.,413800.0,156007850.0
+2005,7,ALL Mesopotámica S.A.,120223.0,68202252.0
+2005,7,Nuevo Central Argentino S.A.,792797.0,383511025.0
+2005,7,ALL Central S.A.,291695.0,250928010.0
+2005,8,Ferroexpreso Pampeano S.A.,345725.0,145680000.0
+2005,8,Ferrosur Roca S.A.,444130.0,166884970.0
+2005,8,ALL Mesopotámica S.A.,115019.0,69844771.0
+2005,8,Nuevo Central Argentino S.A.,788819.0,364547190.0
+2005,8,ALL Central S.A.,303452.0,255767086.0
+2005,9,Ferroexpreso Pampeano S.A.,315791.0,146920000.0
+2005,9,Ferrosur Roca S.A.,436020.0,164591480.0
+2005,9,ALL Mesopotámica S.A.,123100.0,71636248.0
+2005,9,Nuevo Central Argentino S.A.,808567.0,392098304.0
+2005,9,ALL Central S.A.,299095.0,245608236.0
+2005,10,Ferroexpreso Pampeano S.A.,326242.0,142690000.0
+2005,10,Ferrosur Roca S.A.,475829.54,178862920.0
+2005,10,ALL Mesopotámica S.A.,121015.0,70793079.0
+2005,10,Nuevo Central Argentino S.A.,722795.0,345733303.0
+2005,10,ALL Central S.A.,285656.0,246033506.0
+2005,11,Ferroexpreso Pampeano S.A.,305749.0,131060000.0
+2005,11,Ferrosur Roca S.A.,463350.0,172875000.0
+2005,11,ALL Mesopotámica S.A.,99885.0,60265810.0
+2005,11,Nuevo Central Argentino S.A.,642441.0,308277519.0
+2005,11,ALL Central S.A.,292101.0,235066622.0
+2005,12,Ferroexpreso Pampeano S.A.,205877.0,89460000.0
+2005,12,Ferrosur Roca S.A.,439760.0,168301130.0
+2005,12,ALL Mesopotámica S.A.,115476.0,68136904.0
+2005,12,Nuevo Central Argentino S.A.,726318.0,318465106.0
+2005,12,ALL Central S.A.,295169.0,244009270.0
+2005,1,Belgrano Cargas S.A.,57310.0,58859290.0
+2005,2,Belgrano Cargas S.A.,37429.0,41433700.0
+2005,3,Belgrano Cargas S.A.,43338.0,46217804.0
+2005,4,Belgrano Cargas S.A.,81339.0,75396803.0
+2005,5,Belgrano Cargas S.A.,84538.0,85464965.0
+2005,6,Belgrano Cargas S.A.,77041.0,77907406.0
+2005,7,Belgrano Cargas S.A.,70634.0,78113202.0
+2005,8,Belgrano Cargas S.A.,70066.0,74473833.0
+2005,9,Belgrano Cargas S.A.,80422.0,86018664.0
+2005,10,Belgrano Cargas S.A.,57053.0,68568331.0
+2005,11,Belgrano Cargas S.A.,60550.0,62801854.0
+2005,12,Belgrano Cargas S.A.,52717.0,52383056.0
+2006,1,Ferroexpreso Pampeano S.A.,166945.0,78690000.0
+2006,1,Ferrosur Roca S.A.,426260.0,165292460.0
+2006,1,ALL Mesopotámica S.A.,112561.0,64303027.0
+2006,1,Nuevo Central Argentino S.A.,675165.0,312369554.0
+2006,1,ALL Central S.A.,297207.0,236501560.0
+2006,2,Ferroexpreso Pampeano S.A.,143122.0,66530000.0
+2006,2,Ferrosur Roca S.A.,404060.0,158585330.0
+2006,2,ALL Mesopotámica S.A.,103772.0,57363644.0
+2006,2,Nuevo Central Argentino S.A.,578481.0,242226524.0
+2006,2,ALL Central S.A.,287827.0,223619015.0
+2006,3,Ferroexpreso Pampeano S.A.,267468.0,127680000.0
+2006,3,Ferrosur Roca S.A.,442730.0,175507300.0
+2006,3,ALL Mesopotámica S.A.,124488.0,72408658.0
+2006,3,Nuevo Central Argentino S.A.,673929.0,276572316.0
+2006,3,ALL Central S.A.,310916.0,262544916.0
+2006,4,Ferroexpreso Pampeano S.A.,376806.0,171910000.0
+2006,4,Ferrosur Roca S.A.,439090.0,174336680.0
+2006,4,ALL Mesopotámica S.A.,106741.0,65002723.0
+2006,4,Nuevo Central Argentino S.A.,745752.0,327031412.0
+2006,4,ALL Central S.A.,319294.0,266160656.0
+2006,5,Ferroexpreso Pampeano S.A.,359425.0,171340000.0
+2006,5,Ferrosur Roca S.A.,501000.0,195843740.0
+2006,5,ALL Mesopotámica S.A.,127289.0,77756274.0
+2006,5,Nuevo Central Argentino S.A.,888260.0,446644744.0
+2006,5,ALL Central S.A.,351392.0,274226826.0
+2006,6,Ferroexpreso Pampeano S.A.,286563.0,124950000.0
+2006,6,Ferrosur Roca S.A.,416820.0,158705560.0
+2006,6,ALL Mesopotámica S.A.,140082.0,84306184.0
+2006,6,Nuevo Central Argentino S.A.,809940.0,411572893.0
+2006,6,ALL Central S.A.,365333.0,286609022.0
+2006,7,Ferroexpreso Pampeano S.A.,325222.0,156500000.0
+2006,7,Ferrosur Roca S.A.,489180.0,187991560.0
+2006,7,ALL Mesopotámica S.A.,140416.0,79666717.0
+2006,7,Nuevo Central Argentino S.A.,806432.0,396022775.0
+2006,7,ALL Central S.A.,391250.0,308842010.0
+2006,8,Ferroexpreso Pampeano S.A.,346734.0,158400000.0
+2006,8,Ferrosur Roca S.A.,495430.0,190898410.0
+2006,8,ALL Mesopotámica S.A.,144968.0,80298677.0
+2006,8,Nuevo Central Argentino S.A.,812140.0,426811185.0
+2006,8,ALL Central S.A.,371265.0,289394880.0
+2006,9,Ferroexpreso Pampeano S.A.,349306.0,162650000.0
+2006,9,Ferrosur Roca S.A.,480870.0,184940260.0
+2006,9,ALL Mesopotámica S.A.,147941.0,79712778.0
+2006,9,Nuevo Central Argentino S.A.,801339.0,405097285.0
+2006,9,ALL Central S.A.,368101.0,288335147.0
+2006,10,Ferroexpreso Pampeano S.A.,274549.0,151720000.0
+2006,10,Ferrosur Roca S.A.,487040.0,190150150.0
+2006,10,ALL Mesopotámica S.A.,125199.0,72553996.0
+2006,10,Nuevo Central Argentino S.A.,606465.0,333952983.0
+2006,10,ALL Central S.A.,365794.0,268946443.0
+2006,11,Ferroexpreso Pampeano S.A.,257319.0,134080000.0
+2006,11,Ferrosur Roca S.A.,493940.0,188509850.0
+2006,11,ALL Mesopotámica S.A.,121152.0,68161365.0
+2006,11,Nuevo Central Argentino S.A.,633719.0,309916391.0
+2006,11,ALL Central S.A.,376667.0,270173470.0
+2006,12,Ferroexpreso Pampeano S.A.,292000.0,124800000.0
+2006,12,Ferrosur Roca S.A.,459040.0,175091510.0
+2006,12,ALL Mesopotámica S.A.,124522.0,72828614.0
+2006,12,Nuevo Central Argentino S.A.,640492.0,269456688.0
+2006,12,ALL Central S.A.,387816.0,255937668.0
+2006,1,Belgrano Cargas S.A.,42545.0,43287568.0
+2006,2,Belgrano Cargas S.A.,27970.0,29924072.0
+2006,3,Belgrano Cargas S.A.,17943.0,21325380.0
+2006,4,Belgrano Cargas S.A.,23190.0,26860855.0
+2006,5,Belgrano Cargas S.A.,40833.0,41426071.0
+2006,6,Belgrano Cargas S.A.,56660.0,62473622.0
+2006,7,Belgrano Cargas S.A.,45544.0,52939018.0
+2006,8,Belgrano Cargas S.A.,60249.0,66399924.0
+2006,9,Belgrano Cargas S.A.,65426.0,71145499.0
+2006,10,Belgrano Cargas S.A.,59906.0,64550832.0
+2006,11,Belgrano Cargas S.A.,56003.0,56879620.0
+2006,12,Belgrano Cargas S.A.,55684.0,52628798.0
+2007,1,Ferroexpreso Pampeano S.A.,251760.0,119714730.0
+2007,1,Ferrosur Roca S.A.,447420.0,170523650.0
+2007,1,ALL Mesopotámica S.A.,106082.0,64705438.0
+2007,1,Nuevo Central Argentino S.A.,588217.0,290864307.0
+2007,1,ALL Central S.A.,366005.0,261172711.0
+2007,2,Ferroexpreso Pampeano S.A.,189010.0,85928020.0
+2007,2,Ferrosur Roca S.A.,434040.0,165917670.0
+2007,2,ALL Mesopotámica S.A.,101405.0,62459577.0
+2007,2,Nuevo Central Argentino S.A.,442749.0,247788589.0
+2007,2,ALL Central S.A.,309826.0,238709701.0
+2007,3,Ferroexpreso Pampeano S.A.,306210.0,128736000.0
+2007,3,Ferrosur Roca S.A.,483100.0,187081400.0
+2007,3,ALL Mesopotámica S.A.,98365.0,68726668.0
+2007,3,Nuevo Central Argentino S.A.,542778.0,217866533.0
+2007,3,ALL Central S.A.,379550.0,267262911.0
+2007,4,Ferroexpreso Pampeano S.A.,439630.0,174663250.0
+2007,4,Ferrosur Roca S.A.,409700.0,160542800.0
+2007,4,ALL Mesopotámica S.A.,90845.0,62338213.0
+2007,4,Nuevo Central Argentino S.A.,554097.0,204674590.0
+2007,4,ALL Central S.A.,418189.0,286452006.0
+2007,5,Ferroexpreso Pampeano S.A.,423160.0,176177170.0
+2007,5,Ferrosur Roca S.A.,466150.0,174847040.0
+2007,5,ALL Mesopotámica S.A.,97931.0,67042770.0
+2007,5,Nuevo Central Argentino S.A.,841232.0,418143818.0
+2007,5,ALL Central S.A.,367150.0,262660571.0
+2007,6,Ferroexpreso Pampeano S.A.,352420.0,148735880.0
+2007,6,Ferrosur Roca S.A.,475020.0,177770400.0
+2007,6,ALL Mesopotámica S.A.,143320.0,103413602.0
+2007,6,Nuevo Central Argentino S.A.,837218.0,421274143.0
+2007,6,ALL Central S.A.,374163.0,269489331.0
+2007,7,Ferroexpreso Pampeano S.A.,371100.0,151564870.0
+2007,7,Ferrosur Roca S.A.,477130.0,171104850.0
+2007,7,ALL Mesopotámica S.A.,145639.0,92648240.0
+2007,7,Nuevo Central Argentino S.A.,755060.0,423169608.0
+2007,7,ALL Central S.A.,385759.0,285580033.0
+2007,8,Ferroexpreso Pampeano S.A.,357810.0,158345810.0
+2007,8,Ferrosur Roca S.A.,483380.0,176633210.0
+2007,8,ALL Mesopotámica S.A.,148306.0,72312842.0
+2007,8,Nuevo Central Argentino S.A.,778737.0,432277429.0
+2007,8,ALL Central S.A.,398430.0,292513321.0
+2007,9,Ferroexpreso Pampeano S.A.,375190.0,167116830.0
+2007,9,Ferrosur Roca S.A.,445510.0,165361000.0
+2007,9,ALL Mesopotámica S.A.,160488.0,80597819.0
+2007,9,Nuevo Central Argentino S.A.,816130.0,411922690.0
+2007,9,ALL Central S.A.,364517.0,271249794.0
+2007,10,Ferroexpreso Pampeano S.A.,370990.0,160959660.0
+2007,10,Ferrosur Roca S.A.,452980.0,165188170.0
+2007,10,ALL Mesopotámica S.A.,159124.0,76144275.0
+2007,10,Nuevo Central Argentino S.A.,841044.0,415962275.0
+2007,10,ALL Central S.A.,358071.0,255765602.0
+2007,11,Ferroexpreso Pampeano S.A.,359330.0,154556120.0
+2007,11,Ferrosur Roca S.A.,496310.0,193463910.0
+2007,11,ALL Mesopotámica S.A.,164022.0,78288900.0
+2007,11,Nuevo Central Argentino S.A.,833885.0,409885126.0
+2007,11,ALL Central S.A.,337582.0,234061955.0
+2007,12,Ferroexpreso Pampeano S.A.,323710.0,127434220.0
+2007,12,Ferrosur Roca S.A.,448240.0,167164690.0
+2007,12,ALL Mesopotámica S.A.,155959.0,77819141.0
+2007,12,Nuevo Central Argentino S.A.,763482.0,362855158.0
+2007,12,ALL Central S.A.,305073.0,214892909.0
+2007,1,Belgrano Cargas S.A.,60029.0,58500024.0
+2007,2,Belgrano Cargas S.A.,36213.0,37748236.0
+2007,3,Belgrano Cargas S.A.,23817.0,26904094.0
+2007,4,Belgrano Cargas S.A.,50025.0,46822652.0
+2007,5,Belgrano Cargas S.A.,70349.0,62652661.0
+2007,6,Belgrano Cargas S.A.,73046.0,66068294.0
+2007,7,Belgrano Cargas S.A.,72897.0,72141085.0
+2007,8,Belgrano Cargas S.A.,74151.0,74915544.0
+2007,9,Belgrano Cargas S.A.,75371.0,75790863.0
+2007,10,Belgrano Cargas S.A.,80184.0,78438404.0
+2007,11,Belgrano Cargas S.A.,68367.0,67956378.0
+2007,12,Belgrano Cargas S.A.,72662.0,70631142.0
+2008,1,Ferroexpreso Pampeano S.A.,350880.0,146643780.0
+2008,1,Ferrosur Roca S.A.,413200.0,159069990.0
+2008,1,ALL Mesopotámica S.A.,103873.0,54651105.0
+2008,1,Nuevo Central Argentino S.A.,736990.0,362912301.0
+2008,1,ALL Central S.A.,355866.0,235475398.0
+2008,2,Ferroexpreso Pampeano S.A.,331690.0,130833520.0
+2008,2,Ferrosur Roca S.A.,431410.0,169082430.0
+2008,2,ALL Mesopotámica S.A.,96644.0,57531051.0
+2008,2,Nuevo Central Argentino S.A.,590199.0,232049094.0
+2008,2,ALL Central S.A.,333715.0,237528589.0
+2008,3,Ferroexpreso Pampeano S.A.,168210.0,69216960.0
+2008,3,Ferrosur Roca S.A.,416840.0,169497000.0
+2008,3,ALL Mesopotámica S.A.,93056.0,57160776.0
+2008,3,Nuevo Central Argentino S.A.,458948.0,189954655.0
+2008,3,ALL Central S.A.,262632.0,185873792.0
+2008,4,Ferroexpreso Pampeano S.A.,388970.0,168481840.0
+2008,4,Ferrosur Roca S.A.,496520.0,191014000.0
+2008,4,ALL Mesopotámica S.A.,99658.0,61016821.0
+2008,4,Nuevo Central Argentino S.A.,712056.0,319395369.0
+2008,4,ALL Central S.A.,369416.0,275316406.0
+2008,5,Ferroexpreso Pampeano S.A.,238900.0,97193470.0
+2008,5,Ferrosur Roca S.A.,504710.0,186893000.0
+2008,5,ALL Mesopotámica S.A.,99736.0,55934031.0
+2008,5,Nuevo Central Argentino S.A.,500819.0,255253937.0
+2008,5,ALL Central S.A.,277987.0,234877582.0
+2008,6,Ferroexpreso Pampeano S.A.,211530.0,89120260.0
+2008,6,Ferrosur Roca S.A.,463680.0,171520000.0
+2008,6,ALL Mesopotámica S.A.,94455.0,51967114.0
+2008,6,Nuevo Central Argentino S.A.,398315.0,201516027.0
+2008,6,ALL Central S.A.,206851.0,178568305.0
+2008,7,Ferroexpreso Pampeano S.A.,457880.0,194002710.0
+2008,7,Ferrosur Roca S.A.,497170.0,178798000.0
+2008,7,ALL Mesopotámica S.A.,117138.0,64890859.0
+2008,7,Nuevo Central Argentino S.A.,903145.0,444534237.0
+2008,7,ALL Central S.A.,385491.0,285419355.0
+2008,8,Ferroexpreso Pampeano S.A.,421200.0,171967610.0
+2008,8,Ferrosur Roca S.A.,486130.0,174543000.0
+2008,8,ALL Mesopotámica S.A.,100328.0,56712107.0
+2008,8,Nuevo Central Argentino S.A.,823993.0,403090441.0
+2008,8,ALL Central S.A.,373531.0,287371896.0
+2008,9,Ferroexpreso Pampeano S.A.,335940.0,143208350.0
+2008,9,Ferrosur Roca S.A.,476070.0,179810000.0
+2008,9,ALL Mesopotámica S.A.,86053.0,51096125.0
+2008,9,Nuevo Central Argentino S.A.,903200.0,417430938.0
+2008,9,ALL Central S.A.,365482.0,275090120.0
+2008,10,Ferroexpreso Pampeano S.A.,328270.0,136607210.0
+2008,10,Ferrosur Roca S.A.,477320.0,175383000.0
+2008,10,ALL Mesopotámica S.A.,133367.0,74536022.0
+2008,10,Nuevo Central Argentino S.A.,882256.0,424970047.0
+2008,10,ALL Central S.A.,304752.0,240786288.0
+2008,11,Ferroexpreso Pampeano S.A.,292590.0,133913380.0
+2008,11,Ferrosur Roca S.A.,434050.0,162279000.0
+2008,11,ALL Mesopotámica S.A.,104068.0,58840052.0
+2008,11,Nuevo Central Argentino S.A.,808478.0,373387532.0
+2008,11,ALL Central S.A.,293541.0,222288667.0
+2008,12,Ferroexpreso Pampeano S.A.,294410.0,143158840.0
+2008,12,Ferrosur Roca S.A.,422180.0,154512510.0
+2008,12,ALL Mesopotámica S.A.,80132.0,45060792.0
+2008,12,Nuevo Central Argentino S.A.,554632.0,312448377.0
+2008,12,ALL Central S.A.,332934.0,253309990.0
+2008,1,Tren Patagónico S.A.,18440.0,
+2008,2,Tren Patagónico S.A.,10160.0,
+2008,3,Tren Patagónico S.A.,6560.0,
+2008,4,Tren Patagónico S.A.,8800.0,
+2008,5,Tren Patagónico S.A.,12280.0,
+2008,6,Tren Patagónico S.A.,15040.0,
+2008,7,Tren Patagónico S.A.,12600.0,
+2008,8,Tren Patagónico S.A.,23300.0,
+2008,9,Tren Patagónico S.A.,16520.0,
+2008,10,Tren Patagónico S.A.,24040.0,
+2008,11,Tren Patagónico S.A.,18120.0,
+2008,12,Tren Patagónico S.A.,2880.0,
+2008,1,Belgrano Cargas S.A.,69755.0,64620935.0
+2008,2,Belgrano Cargas S.A.,57024.0,54999207.0
+2008,3,Belgrano Cargas S.A.,36817.0,32822570.0
+2008,4,Belgrano Cargas S.A.,82351.0,64555237.0
+2008,5,Belgrano Cargas S.A.,57745.0,43803407.0
+2008,6,Belgrano Cargas S.A.,39414.0,39347705.0
+2008,7,Belgrano Cargas S.A.,102527.0,83125635.0
+2008,8,Belgrano Cargas S.A.,102748.0,85378642.0
+2008,9,Belgrano Cargas S.A.,101892.0,82754801.0
+2008,10,Belgrano Cargas S.A.,97417.0,81486265.0
+2008,11,Belgrano Cargas S.A.,84671.0,71973971.0
+2008,12,Belgrano Cargas S.A.,103296.0,85051208.0
+2009,1,Ferroexpreso Pampeano S.A.,254620.0,105133950.0
+2009,1,Ferrosur Roca S.A.,413470.0,139480280.0
+2009,1,ALL Mesopotámica S.A.,61944.0,32861706.0
+2009,1,Nuevo Central Argentino S.A.,508474.0,249992670.0
+2009,1,ALL Central S.A.,261961.0,186690192.0
+2009,2,Ferroexpreso Pampeano S.A.,239730.0,98549430.0
+2009,2,Ferrosur Roca S.A.,425370.0,152957750.0
+2009,2,ALL Mesopotámica S.A.,66291.0,37008345.0
+2009,2,Nuevo Central Argentino S.A.,502885.0,208709042.0
+2009,2,ALL Central S.A.,265933.0,195629999.0
+2009,3,Ferroexpreso Pampeano S.A.,288650.0,125106810.0
+2009,3,Ferrosur Roca S.A.,415360.0,152416670.0
+2009,3,ALL Mesopotámica S.A.,68892.0,38750371.0
+2009,3,Nuevo Central Argentino S.A.,632230.0,237831276.0
+2009,3,ALL Central S.A.,275885.0,198444136.0
+2009,4,Ferroexpreso Pampeano S.A.,318850.0,135696780.0
+2009,4,Ferrosur Roca S.A.,419720.0,159378000.0
+2009,4,ALL Mesopotámica S.A.,68302.0,36509168.0
+2009,4,Nuevo Central Argentino S.A.,730673.0,333098939.0
+2009,4,ALL Central S.A.,324810.0,210167256.0
+2009,5,Ferroexpreso Pampeano S.A.,362340.0,157913540.0
+2009,5,Ferrosur Roca S.A.,449570.0,167890000.0
+2009,5,ALL Mesopotámica S.A.,72635.0,39425314.0
+2009,5,Nuevo Central Argentino S.A.,853893.0,420752029.0
+2009,5,ALL Central S.A.,309108.0,209491225.0
+2009,6,Ferroexpreso Pampeano S.A.,197680.0,90390690.0
+2009,6,Ferrosur Roca S.A.,436200.0,161245000.0
+2009,6,ALL Mesopotámica S.A.,74429.0,39244106.0
+2009,6,Nuevo Central Argentino S.A.,642328.0,319098141.0
+2009,6,ALL Central S.A.,267177.0,196804333.0
+2009,7,Ferroexpreso Pampeano S.A.,220420.0,87255220.0
+2009,7,Ferrosur Roca S.A.,413830.0,153417000.0
+2009,7,ALL Mesopotámica S.A.,73200.0,37918426.0
+2009,7,Nuevo Central Argentino S.A.,584855.0,308953201.0
+2009,7,ALL Central S.A.,317479.0,231587615.0
+2009,8,Ferroexpreso Pampeano S.A.,240050.0,96639800.0
+2009,8,Ferrosur Roca S.A.,422310.0,157594000.0
+2009,8,ALL Mesopotámica S.A.,80709.0,42665221.0
+2009,8,Nuevo Central Argentino S.A.,599377.0,320806907.0
+2009,8,ALL Central S.A.,296931.0,226086920.0
+2009,9,Ferroexpreso Pampeano S.A.,180410.0,91698170.0
+2009,9,Ferrosur Roca S.A.,457780.0,161897000.0
+2009,9,ALL Mesopotámica S.A.,70840.0,38085405.0
+2009,9,Nuevo Central Argentino S.A.,586775.0,287706529.0
+2009,9,ALL Central S.A.,343063.0,266100826.0
+2009,10,Ferroexpreso Pampeano S.A.,225530.0,120490810.0
+2009,10,Ferrosur Roca S.A.,434290.0,159002000.0
+2009,10,ALL Mesopotámica S.A.,59144.0,33603770.0
+2009,10,Nuevo Central Argentino S.A.,567799.0,280048850.0
+2009,10,ALL Central S.A.,307862.0,228980319.0
+2009,11,Ferroexpreso Pampeano S.A.,233800.0,123514490.0
+2009,11,Ferrosur Roca S.A.,449880.0,160884000.0
+2009,11,ALL Mesopotámica S.A.,46814.0,25972671.0
+2009,11,Nuevo Central Argentino S.A.,507061.0,288461646.0
+2009,11,ALL Central S.A.,286350.0,217396437.0
+2009,12,Ferroexpreso Pampeano S.A.,186660.0,97852440.0
+2009,12,Ferrosur Roca S.A.,400200.0,150904000.0
+2009,12,ALL Mesopotámica S.A.,43692.0,21647993.0
+2009,12,Nuevo Central Argentino S.A.,534289.0,264710727.0
+2009,12,ALL Central S.A.,250811.0,192666354.0
+2009,1,Tren Patagónico S.A.,29280.0,
+2009,2,Tren Patagónico S.A.,19840.0,
+2009,3,Tren Patagónico S.A.,12400.0,
+2009,4,Tren Patagónico S.A.,13760.0,
+2009,5,Tren Patagónico S.A.,22000.0,
+2009,6,Tren Patagónico S.A.,10560.0,
+2009,7,Tren Patagónico S.A.,0.0,
+2009,8,Tren Patagónico S.A.,11840.0,
+2009,9,Tren Patagónico S.A.,21840.0,
+2009,10,Tren Patagónico S.A.,31400.0,
+2009,11,Tren Patagónico S.A.,28560.0,
+2009,12,Tren Patagónico S.A.,25320.0,
+2009,1,Belgrano Cargas S.A.,100822.0,82384525.0
+2009,2,Belgrano Cargas S.A.,70376.0,58584708.0
+2009,3,Belgrano Cargas S.A.,68010.0,57872437.0
+2009,4,Belgrano Cargas S.A.,92781.0,65271370.0
+2009,5,Belgrano Cargas S.A.,108020.0,85017467.0
+2009,6,Belgrano Cargas S.A.,107538.0,86650938.0
+2009,7,Belgrano Cargas S.A.,112713.0,99823882.0
+2009,8,Belgrano Cargas S.A.,91064.0,82159024.0
+2009,9,Belgrano Cargas S.A.,100927.0,92368984.0
+2009,10,Belgrano Cargas S.A.,94856.0,84180119.0
+2009,11,Belgrano Cargas S.A.,80457.0,76387784.0
+2009,12,Belgrano Cargas S.A.,75851.0,67240567.0
+2010,1,Ferroexpreso Pampeano S.A.,177680.0,94338740.0
+2010,1,Ferrosur Roca S.A.,377660.0,147813000.0
+2010,1,ALL Mesopotámica S.A.,78823.0,39786411.0
+2010,1,Nuevo Central Argentino S.A.,467867.0,230759804.0
+2010,1,ALL Central S.A.,228781.0,172971425.0
+2010,2,Ferroexpreso Pampeano S.A.,129000.0,69267120.0
+2010,2,Ferrosur Roca S.A.,377100.0,143331000.0
+2010,2,ALL Mesopotámica S.A.,65001.0,36631846.0
+2010,2,Nuevo Central Argentino S.A.,355315.0,189368315.0
+2010,2,ALL Central S.A.,236837.0,190429641.0
+2010,3,Ferroexpreso Pampeano S.A.,281020.0,144819200.0
+2010,3,Ferrosur Roca S.A.,466400.0,178918000.0
+2010,3,ALL Mesopotámica S.A.,78497.0,42263080.0
+2010,3,Nuevo Central Argentino S.A.,553874.0,255343407.0
+2010,3,ALL Central S.A.,360474.0,242712106.0
+2010,4,Ferroexpreso Pampeano S.A.,466520.0,197742270.0
+2010,4,Ferrosur Roca S.A.,460000.0,163829000.0
+2010,4,ALL Mesopotámica S.A.,64144.0,37475085.0
+2010,4,Nuevo Central Argentino S.A.,742657.0,321651010.0
+2010,4,ALL Central S.A.,398835.0,269116336.0
+2010,5,Ferroexpreso Pampeano S.A.,437920.0,192024970.0
+2010,5,Ferrosur Roca S.A.,431000.0,161742000.0
+2010,5,ALL Mesopotámica S.A.,79531.0,44585475.0
+2010,5,Nuevo Central Argentino S.A.,868666.0,393471276.0
+2010,5,ALL Central S.A.,382299.0,260597787.0
+2010,6,Ferroexpreso Pampeano S.A.,421820.0,187389570.0
+2010,6,Ferrosur Roca S.A.,463300.0,170835000.0
+2010,6,ALL Mesopotámica S.A.,83779.0,44008059.0
+2010,6,Nuevo Central Argentino S.A.,841029.0,406768026.0
+2010,6,ALL Central S.A.,382065.0,261462652.0
+2010,7,Ferroexpreso Pampeano S.A.,402030.0,178220730.0
+2010,7,Ferrosur Roca S.A.,454740.0,167785000.0
+2010,7,ALL Mesopotámica S.A.,80368.0,43313812.0
+2010,7,Nuevo Central Argentino S.A.,894343.0,423650116.0
+2010,7,ALL Central S.A.,387813.0,264418627.0
+2010,8,Ferroexpreso Pampeano S.A.,401470.0,176166890.0
+2010,8,Ferrosur Roca S.A.,461060.0,175178000.0
+2010,8,ALL Mesopotámica S.A.,76945.0,42537583.0
+2010,8,Nuevo Central Argentino S.A.,819331.0,402716784.0
+2010,8,ALL Central S.A.,380185.0,257464266.0
+2010,9,Ferroexpreso Pampeano S.A.,345950.0,166537550.0
+2010,9,Ferrosur Roca S.A.,444750.0,166772000.0
+2010,9,ALL Mesopotámica S.A.,65176.0,39876127.0
+2010,9,Nuevo Central Argentino S.A.,755665.0,374343324.0
+2010,9,ALL Central S.A.,368420.0,260289339.0
+2010,10,Ferroexpreso Pampeano S.A.,181610.0,88066140.0
+2010,10,Ferrosur Roca S.A.,448160.0,168309000.0
+2010,10,ALL Mesopotámica S.A.,68960.0,39925595.0
+2010,10,Nuevo Central Argentino S.A.,754418.0,364777231.0
+2010,10,ALL Central S.A.,341266.0,247715411.0
+2010,11,Ferroexpreso Pampeano S.A.,273580.0,137764310.0
+2010,11,Ferrosur Roca S.A.,445120.0,166137000.0
+2010,11,ALL Mesopotámica S.A.,73198.0,40897583.0
+2010,11,Nuevo Central Argentino S.A.,664027.0,372429890.0
+2010,11,ALL Central S.A.,363046.0,263070385.0
+2010,12,Ferroexpreso Pampeano S.A.,287730.0,146964300.0
+2010,12,Ferrosur Roca S.A.,405350.0,142936000.0
+2010,12,ALL Mesopotámica S.A.,63917.0,39586831.0
+2010,12,Nuevo Central Argentino S.A.,607291.0,324495945.0
+2010,12,ALL Central S.A.,319628.0,242571047.0
+2010,1,Tren Patagónico S.A.,25000.0,
+2010,2,Tren Patagónico S.A.,34800.0,
+2010,3,Tren Patagónico S.A.,23600.0,
+2010,4,Tren Patagónico S.A.,25920.0,
+2010,5,Tren Patagónico S.A.,25800.0,
+2010,6,Tren Patagónico S.A.,29160.0,
+2010,7,Tren Patagónico S.A.,30240.0,
+2010,8,Tren Patagónico S.A.,29080.0,
+2010,9,Tren Patagónico S.A.,29120.0,
+2010,10,Tren Patagónico S.A.,28080.0,
+2010,11,Tren Patagónico S.A.,25920.0,
+2010,12,Tren Patagónico S.A.,30200.0,
+2010,1,Belgrano Cargas S.A.,79105.0,69116598.0
+2010,2,Belgrano Cargas S.A.,45606.0,41027462.0
+2010,3,Belgrano Cargas S.A.,47800.0,39520266.0
+2010,4,Belgrano Cargas S.A.,98086.0,59262647.0
+2010,5,Belgrano Cargas S.A.,113913.0,81908918.0
+2010,6,Belgrano Cargas S.A.,120394.0,88514927.0
+2010,7,Belgrano Cargas S.A.,120212.0,95228381.0
+2010,8,Belgrano Cargas S.A.,113674.0,90821555.0
+2010,9,Belgrano Cargas S.A.,110166.0,86376170.0
+2010,10,Belgrano Cargas S.A.,104162.0,83670623.0
+2010,11,Belgrano Cargas S.A.,110030.0,84348168.0
+2010,12,Belgrano Cargas S.A.,94376.0,75781215.0
+2011,1,Ferroexpreso Pampeano S.A.,253130.0,123082010.0
+2011,1,Ferrosur Roca S.A.,454610.0,154937000.0
+2011,1,ALL Mesopotámica S.A.,50052.0,30462884.0
+2011,1,Nuevo Central Argentino S.A.,571343.0,263205371.0
+2011,1,ALL Central S.A.,279403.0,214635574.0
+2011,2,Ferroexpreso Pampeano S.A.,242380.0,121411560.0
+2011,2,Ferrosur Roca S.A.,404880.0,142289000.0
+2011,2,ALL Mesopotámica S.A.,38663.0,23854583.0
+2011,2,Nuevo Central Argentino S.A.,555056.0,254198353.0
+2011,2,ALL Central S.A.,292279.0,220539390.0
+2011,3,Ferroexpreso Pampeano S.A.,287430.0,123854320.0
+2011,3,Ferrosur Roca S.A.,446800.0,153448000.0
+2011,3,ALL Mesopotámica S.A.,43104.0,27064224.0
+2011,3,Nuevo Central Argentino S.A.,685096.0,277585184.0
+2011,3,ALL Central S.A.,334319.0,228021426.0
+2011,4,Ferroexpreso Pampeano S.A.,399640.0,160531270.0
+2011,4,Ferrosur Roca S.A.,474020.0,164210000.0
+2011,4,ALL Mesopotámica S.A.,42610.0,25675773.0
+2011,4,Nuevo Central Argentino S.A.,739354.0,313903611.0
+2011,4,ALL Central S.A.,355555.0,240512406.0
+2011,5,Ferroexpreso Pampeano S.A.,419060.0,172668170.0
+2011,5,Ferrosur Roca S.A.,477000.0,165086000.0
+2011,5,ALL Mesopotámica S.A.,43469.0,25655826.0
+2011,5,Nuevo Central Argentino S.A.,795461.0,370122096.0
+2011,5,ALL Central S.A.,407736.0,278573122.0
+2011,6,Ferroexpreso Pampeano S.A.,379890.0,168466450.0
+2011,6,Ferrosur Roca S.A.,453320.0,169172000.0
+2011,6,ALL Mesopotámica S.A.,47967.0,28582378.0
+2011,6,Nuevo Central Argentino S.A.,830063.0,415840319.0
+2011,6,ALL Central S.A.,408053.0,293767873.0
+2011,7,Ferroexpreso Pampeano S.A.,357370.0,165095170.0
+2011,7,Ferrosur Roca S.A.,429650.0,141799800.0
+2011,7,ALL Mesopotámica S.A.,53118.0,32731996.0
+2011,7,Nuevo Central Argentino S.A.,822023.0,429324334.0
+2011,7,ALL Central S.A.,380458.0,258352269.0
+2011,8,Ferroexpreso Pampeano S.A.,370250.0,166776192.0
+2011,8,Ferrosur Roca S.A.,469070.0,167013000.0
+2011,8,ALL Mesopotámica S.A.,55157.0,31818877.0
+2011,8,Nuevo Central Argentino S.A.,762505.0,436835647.0
+2011,8,ALL Central S.A.,396750.0,275979277.0
+2011,9,Ferroexpreso Pampeano S.A.,371770.0,163445860.0
+2011,9,Ferrosur Roca S.A.,493600.0,176863000.0
+2011,9,ALL Mesopotámica S.A.,56450.0,33901490.0
+2011,9,Nuevo Central Argentino S.A.,785377.0,404946637.0
+2011,9,ALL Central S.A.,389927.0,275628522.0
+2011,10,Ferroexpreso Pampeano S.A.,351610.0,153026780.0
+2011,10,Ferrosur Roca S.A.,518720.0,190602000.0
+2011,10,ALL Mesopotámica S.A.,54373.0,33398262.0
+2011,10,Nuevo Central Argentino S.A.,712629.0,356662139.0
+2011,10,ALL Central S.A.,361361.0,264130816.0
+2011,11,Ferroexpreso Pampeano S.A.,290950.0,125767960.0
+2011,11,Ferrosur Roca S.A.,478800.0,174050000.0
+2011,11,ALL Mesopotámica S.A.,52513.0,32796577.0
+2011,11,Nuevo Central Argentino S.A.,653803.0,322963829.0
+2011,11,ALL Central S.A.,343274.0,270410915.0
+2011,12,Ferroexpreso Pampeano S.A.,266650.0,114133820.0
+2011,12,Ferrosur Roca S.A.,479500.0,168657000.0
+2011,12,ALL Mesopotámica S.A.,49486.0,31716312.0
+2011,12,Nuevo Central Argentino S.A.,703320.0,342863922.0
+2011,12,ALL Central S.A.,320165.0,239678321.0
+2011,1,Tren Patagónico S.A.,36520.0,
+2011,2,Tren Patagónico S.A.,32800.0,
+2011,3,Tren Patagónico S.A.,30880.0,
+2011,4,Tren Patagónico S.A.,33680.0,
+2011,5,Tren Patagónico S.A.,34760.0,
+2011,6,Tren Patagónico S.A.,30080.0,
+2011,7,Tren Patagónico S.A.,19200.0,
+2011,8,Tren Patagónico S.A.,30640.0,
+2011,9,Tren Patagónico S.A.,36360.0,
+2011,10,Tren Patagónico S.A.,27160.0,
+2011,11,Tren Patagónico S.A.,30160.0,
+2011,12,Tren Patagónico S.A.,11360.0,
+2011,1,Belgrano Cargas S.A.,84176.0,63098024.0
+2011,2,Belgrano Cargas S.A.,78404.0,63893084.0
+2011,3,Belgrano Cargas S.A.,78202.0,60432493.0
+2011,4,Belgrano Cargas S.A.,108168.0,62807346.0
+2011,5,Belgrano Cargas S.A.,114475.0,80454874.0
+2011,6,Belgrano Cargas S.A.,115136.0,87563836.0
+2011,7,Belgrano Cargas S.A.,98718.0,76446487.0
+2011,8,Belgrano Cargas S.A.,99103.0,75629707.0
+2011,9,Belgrano Cargas S.A.,104590.0,82773056.0
+2011,10,Belgrano Cargas S.A.,104587.0,80187659.0
+2011,11,Belgrano Cargas S.A.,86277.0,69740370.0
+2011,12,Belgrano Cargas S.A.,80049.0,62546401.0
+2012,1,Ferroexpreso Pampeano S.A.,264050.0,116079080.0
+2012,1,Ferrosur Roca S.A.,459000.0,168657000.0
+2012,1,ALL Mesopotámica S.A.,48688.0,28792773.0
+2012,1,Nuevo Central Argentino S.A.,564529.0,280263362.0
+2012,1,ALL Central S.A.,295858.0,206451661.0
+2012,2,Ferroexpreso Pampeano S.A.,291130.0,119270390.0
+2012,2,Ferrosur Roca S.A.,404560.0,138139000.0
+2012,2,ALL Mesopotámica S.A.,41832.0,23925152.0
+2012,2,Nuevo Central Argentino S.A.,581485.0,270329305.0
+2012,2,ALL Central S.A.,293888.0,212892918.0
+2012,3,Ferroexpreso Pampeano S.A.,360280.0,154399810.0
+2012,3,Ferrosur Roca S.A.,473120.0,169790000.0
+2012,3,ALL Mesopotámica S.A.,47618.0,26380737.0
+2012,3,Nuevo Central Argentino S.A.,625011.0,241098205.0
+2012,3,ALL Central S.A.,309032.0,219364223.0
+2012,4,Ferroexpreso Pampeano S.A.,414170.0,171729620.0
+2012,4,Ferrosur Roca S.A.,381800.0,142562000.0
+2012,4,ALL Mesopotámica S.A.,35290.0,22096553.0
+2012,4,Nuevo Central Argentino S.A.,695879.0,262137401.0
+2012,4,ALL Central S.A.,349121.0,233354451.0
+2012,5,Ferroexpreso Pampeano S.A.,430630.0,173193780.0
+2012,5,Ferrosur Roca S.A.,471400.0,175826000.0
+2012,5,ALL Mesopotámica S.A.,54536.0,34285993.0
+2012,5,Nuevo Central Argentino S.A.,793194.0,342149931.0
+2012,5,ALL Central S.A.,344788.0,227350925.0
+2012,6,Ferroexpreso Pampeano S.A.,424980.0,172948800.0
+2012,6,Ferrosur Roca S.A.,428300.0,154829000.0
+2012,6,ALL Mesopotámica S.A.,51026.0,33632947.0
+2012,6,Nuevo Central Argentino S.A.,830953.0,386737720.0
+2012,6,ALL Central S.A.,388483.0,256619850.0
+2012,7,Ferroexpreso Pampeano S.A.,444000.0,182382880.0
+2012,7,Ferrosur Roca S.A.,444270.0,158280417.0
+2012,7,ALL Mesopotámica S.A.,50089.0,33443336.0
+2012,7,Nuevo Central Argentino S.A.,706698.0,373952767.0
+2012,7,ALL Central S.A.,322505.0,221527907.0
+2012,8,Ferroexpreso Pampeano S.A.,380940.0,162321240.0
+2012,8,Ferrosur Roca S.A.,416911.0,153330509.0
+2012,8,ALL Mesopotámica S.A.,46277.0,29361588.0
+2012,8,Nuevo Central Argentino S.A.,559083.0,292900765.0
+2012,8,ALL Central S.A.,289442.0,198821345.0
+2012,9,Ferroexpreso Pampeano S.A.,312070.0,137378610.0
+2012,9,Ferrosur Roca S.A.,423014.21,156719030.91
+2012,9,ALL Mesopotámica S.A.,42878.0,26016018.0
+2012,9,Nuevo Central Argentino S.A.,640468.0,288962627.0
+2012,9,ALL Central S.A.,312340.0,212264977.0
+2012,10,Ferroexpreso Pampeano S.A.,245000.0,97329850.0
+2012,10,Ferrosur Roca S.A.,464410.0,173649977.0
+2012,10,ALL Mesopotámica S.A.,45115.0,27756118.0
+2012,10,Nuevo Central Argentino S.A.,618712.0,282928025.0
+2012,10,ALL Central S.A.,291892.0,208161345.0
+2012,11,Ferroexpreso Pampeano S.A.,281000.0,124647410.0
+2012,11,Ferrosur Roca S.A.,435227.0,162416242.0
+2012,11,ALL Mesopotámica S.A.,45633.0,28475697.0
+2012,11,Nuevo Central Argentino S.A.,600906.0,267242334.0
+2012,11,ALL Central S.A.,260230.0,192135273.0
+2012,12,Ferroexpreso Pampeano S.A.,260000.0,104465560.0
+2012,12,Ferrosur Roca S.A.,402331.78,146480502.95
+2012,12,ALL Mesopotámica S.A.,34091.0,20611933.0
+2012,12,Nuevo Central Argentino S.A.,525322.0,224008723.0
+2012,12,ALL Central S.A.,211985.0,175044141.0
+2012,1,Tren Patagónico S.A.,16110.0,
+2012,2,Tren Patagónico S.A.,320.0,
+2012,3,Tren Patagónico S.A.,330.0,
+2012,4,Tren Patagónico S.A.,29100.0,
+2012,5,Tren Patagónico S.A.,35960.0,
+2012,6,Tren Patagónico S.A.,28480.0,
+2012,7,Tren Patagónico S.A.,32760.0,
+2012,8,Tren Patagónico S.A.,29868.0,
+2012,9,Tren Patagónico S.A.,31091.0,
+2012,10,Tren Patagónico S.A.,32167.0,
+2012,11,Tren Patagónico S.A.,22017.0,
+2012,12,Tren Patagónico S.A.,27960.0,
+2012,1,Belgrano Cargas S.A.,74322.0,57600462.0
+2012,2,Belgrano Cargas S.A.,70114.0,54118849.0
+2012,3,Belgrano Cargas S.A.,79681.0,58571374.0
+2012,4,Belgrano Cargas S.A.,74418.0,52844128.0
+2012,5,Belgrano Cargas S.A.,88999.0,61442406.0
+2012,6,Belgrano Cargas S.A.,90026.0,65687490.0
+2012,7,Belgrano Cargas S.A.,90879.0,73966681.0
+2012,8,Belgrano Cargas S.A.,67839.0,52834944.0
+2012,9,Belgrano Cargas S.A.,33365.0,18716195.0
+2012,10,Belgrano Cargas S.A.,23605.0,12540788.0
+2012,11,Belgrano Cargas S.A.,26843.0,17797081.0
+2012,12,Belgrano Cargas S.A.,45271.0,28533811.0
+2013,1,Ferrosur Roca S.A.,485118.71,177678508.11
+2013,1,Ferroexpreso Pampeano S.A.,303000.01,124612818.4
+2013,1,Nuevo Central Argentino S.A.,503226.92,221159469.63
+2013,1,Trenes Argentinos CyL - Urquiza,43756.3,25822947.65
+2013,1,Trenes Argentinos CyL - Belgrano,42149.1,29426846.0
+2013,1,Trenes Argentinos CyL - San Martín,272556.73,190044141.71
+2013,2,Ferrosur Roca S.A.,424280.02,149800495.57
+2013,2,Ferroexpreso Pampeano S.A.,282999.97,127199099.61
+2013,2,Nuevo Central Argentino S.A.,342545.82,168034500.95
+2013,2,Trenes Argentinos CyL - Urquiza,29308.5,18341435.42
+2013,2,Trenes Argentinos CyL - Belgrano,12245.0,8502320.0
+2013,2,Trenes Argentinos CyL - San Martín,241930.44,166177608.34
+2013,3,Ferrosur Roca S.A.,474706.79,171587279.59
+2013,3,Ferroexpreso Pampeano S.A.,315999.78,132629679.61
+2013,3,Nuevo Central Argentino S.A.,494679.16,193745534.93
+2013,3,Trenes Argentinos CyL - Urquiza,28192.0,18140672.03
+2013,3,Trenes Argentinos CyL - Belgrano,33328.0,25054135.0
+2013,3,Trenes Argentinos CyL - San Martín,294869.66,197496866.24
+2013,4,Ferrosur Roca S.A.,473921.23,170594826.21
+2013,4,Ferroexpreso Pampeano S.A.,362000.0,145569415.22
+2013,4,Nuevo Central Argentino S.A.,666986.61,250559560.22
+2013,4,Trenes Argentinos CyL - Urquiza,39490.77,23740530.87
+2013,4,Trenes Argentinos CyL - Belgrano,81932.0,54267838.0
+2013,4,Trenes Argentinos CyL - San Martín,293402.94,186352915.76
+2013,5,Ferrosur Roca S.A.,505050.12,181066880.26
+2013,5,Ferroexpreso Pampeano S.A.,463999.05,192936249.41
+2013,5,Nuevo Central Argentino S.A.,720291.82,271788076.32
+2013,5,Trenes Argentinos CyL - Belgrano,71470.0,54748781.0
+2013,5,Trenes Argentinos CyL - Urquiza,42175.76,24389193.28
+2013,5,Trenes Argentinos CyL - San Martín,270372.06,184739221.1
+2013,6,Ferrosur Roca S.A.,453655.04,160976576.87
+2013,6,Ferroexpreso Pampeano S.A.,421000.0,167603455.17
+2013,6,Nuevo Central Argentino S.A.,736578.36,332834979.4
+2013,6,Trenes Argentinos CyL - Belgrano,101072.0,77230613.0
+2013,6,Trenes Argentinos CyL - Urquiza,31433.9,19289755.26
+2013,6,Trenes Argentinos CyL - San Martín,278406.72,186657100.96
+2013,7,Ferrosur Roca S.A.,479437.15,168782647.04
+2013,7,Ferroexpreso Pampeano S.A.,450000.0,184292819.33
+2013,7,Nuevo Central Argentino S.A.,676122.8,343722247.59
+2013,7,Trenes Argentinos CyL - Belgrano,101571.0,79324440.0
+2013,7,Trenes Argentinos CyL - Urquiza,32432.0,21844953.75
+2013,7,Trenes Argentinos CyL - San Martín,278341.29,189466102.12
+2013,8,Ferrosur Roca S.A.,508256.67,180584268.83
+2013,8,Ferroexpreso Pampeano S.A.,410999.0,169570432.31
+2013,8,Nuevo Central Argentino S.A.,760375.27,346963648.43
+2013,8,Trenes Argentinos CyL - Belgrano,100974.0,78469718.0
+2013,8,Trenes Argentinos CyL - Urquiza,41976.93,27850950.9
+2013,8,Trenes Argentinos CyL - San Martín,282558.25,195471807.98
+2013,9,Ferrosur Roca S.A.,491562.36,183664076.31
+2013,9,Ferroexpreso Pampeano S.A.,279000.0,120633164.31
+2013,9,Nuevo Central Argentino S.A.,755714.19,338447908.64
+2013,9,Trenes Argentinos CyL - Belgrano,69956.0,56344699.0
+2013,9,Trenes Argentinos CyL - Urquiza,36625.54,24339836.32
+2013,9,Trenes Argentinos CyL - San Martín,231020.09,169517977.4
+2013,10,Ferrosur Roca S.A.,516422.5,189736515.62
+2013,10,Ferroexpreso Pampeano S.A.,114001.53,60729824.57
+2013,10,Nuevo Central Argentino S.A.,709981.11,307399963.8
+2013,10,Trenes Argentinos CyL - Belgrano,49125.0,40159444.0
+2013,10,Trenes Argentinos CyL - Urquiza,38357.05,25287137.24
+2013,10,Trenes Argentinos CyL - San Martín,199986.37,166332196.2
+2013,11,Ferrosur Roca S.A.,491572.08,177587151.73
+2013,11,Ferroexpreso Pampeano S.A.,70001.0,41003751.19
+2013,11,Nuevo Central Argentino S.A.,445923.34,215471869.07
+2013,11,Trenes Argentinos CyL - Belgrano,44509.07,42518151.0
+2013,11,Trenes Argentinos CyL - Urquiza,32167.19,22329437.96
+2013,11,Trenes Argentinos CyL - San Martín,161815.36,146103377.74
+2013,12,Ferrosur Roca S.A.,446536.18,166749225.41
+2013,12,Ferroexpreso Pampeano S.A.,132999.17,65613367.17
+2013,12,Nuevo Central Argentino S.A.,467193.38,180783973.49
+2013,12,Trenes Argentinos CyL - Belgrano,58372.97,47656942.99
+2013,12,Trenes Argentinos CyL - Urquiza,25844.59,17120293.9
+2013,12,Trenes Argentinos CyL - San Martín,143673.12,121695941.39
+2013,1,Tren Patagónico S.A.,19680.0,0.0
+2013,2,Tren Patagónico S.A.,25120.0,0.0
+2013,3,Tren Patagónico S.A.,23760.0,0.0
+2013,4,Tren Patagónico S.A.,26160.0,0.0
+2013,5,Tren Patagónico S.A.,34400.0,0.0
+2013,6,Tren Patagónico S.A.,30040.0,0.0
+2013,7,Tren Patagónico S.A.,36760.0,0.0
+2013,8,Tren Patagónico S.A.,23360.0,0.0
+2013,9,Tren Patagónico S.A.,21520.0,0.0
+2013,10,Tren Patagónico S.A.,27240.0,0.0
+2013,11,Tren Patagónico S.A.,27640.0,0.0
+2013,12,Tren Patagónico S.A.,19640.0,0.0
+2014,1,Ferrosur Roca S.A.,450826.83,171643542.68
+2014,1,Ferroexpreso Pampeano S.A.,135999.6,53198182.63
+2014,1,Nuevo Central Argentino S.A.,454444.96,178017788.06
+2014,1,Trenes Argentinos CyL - Belgrano,60255.0,57364197.56
+2014,1,Trenes Argentinos CyL - Urquiza,28764.73,18215583.2
+2014,1,Trenes Argentinos CyL - San Martín,155690.82,136073943.16
+2014,2,Ferrosur Roca S.A.,422763.18,160725227.77
+2014,2,Ferroexpreso Pampeano S.A.,109999.94,44394980.38
+2014,2,Nuevo Central Argentino S.A.,300828.49,137056742.0
+2014,2,Trenes Argentinos CyL - Belgrano,44753.0,35751524.0
+2014,2,Trenes Argentinos CyL - Urquiza,28031.44,17545193.09
+2014,2,Trenes Argentinos CyL - San Martín,110545.19,100849669.83
+2014,3,Ferrosur Roca S.A.,456291.29,173945456.32
+2014,3,Ferroexpreso Pampeano S.A.,220999.91,96895602.78
+2014,3,Nuevo Central Argentino S.A.,468810.16,162918231.0
+2014,3,Trenes Argentinos CyL - Belgrano,41245.0,32299305.0
+2014,3,Trenes Argentinos CyL - Urquiza,20912.79,12948696.19
+2014,3,Trenes Argentinos CyL - San Martín,177783.64,123775779.21
+2014,4,Ferrosur Roca S.A.,427733.11,152616047.69
+2014,4,Ferroexpreso Pampeano S.A.,296998.97,115335591.35
+2014,4,Nuevo Central Argentino S.A.,535111.16,188206336.0
+2014,4,Trenes Argentinos CyL - Belgrano,73832.98,43696566.0
+2014,4,Trenes Argentinos CyL - Urquiza,16283.89,9966747.83
+2014,4,Trenes Argentinos CyL - San Martín,167981.44,121076942.63
+2014,5,Ferrosur Roca S.A.,460470.7,164748205.71
+2014,5,Ferroexpreso Pampeano S.A.,472999.9,184753128.56
+2014,5,Nuevo Central Argentino S.A.,640386.5,244551740.0
+2014,5,Trenes Argentinos CyL - Belgrano,92546.0,57603212.0
+2014,5,Trenes Argentinos CyL - Urquiza,22750.57,13463268.61
+2014,5,Trenes Argentinos CyL - San Martín,163907.69,119235259.89
+2014,6,Ferrosur Roca S.A.,412808.95,153662945.28
+2014,6,Ferroexpreso Pampeano S.A.,427999.99,166650155.22
+2014,6,Nuevo Central Argentino S.A.,747819.25,312483387.0
+2014,6,Trenes Argentinos CyL - Belgrano,104954.0,74777140.44
+2014,6,Trenes Argentinos CyL - Urquiza,16973.22,10242903.35
+2014,6,Trenes Argentinos CyL - San Martín,165400.31,122557102.02
+2014,7,Ferrosur Roca S.A.,429068.28,153673076.84
+2014,7,Ferroexpreso Pampeano S.A.,426000.3,171080764.32
+2014,7,Nuevo Central Argentino S.A.,772051.64,356325014.0
+2014,7,Trenes Argentinos CyL - Belgrano,104188.14,76371107.4
+2014,7,Trenes Argentinos CyL - Urquiza,20757.7,13159867.35
+2014,7,Trenes Argentinos CyL - San Martín,168095.32,124357661.7
+2014,8,Ferrosur Roca S.A.,420360.42,155229434.72
+2014,8,Ferroexpreso Pampeano S.A.,394000.0,163812331.64
+2014,8,Nuevo Central Argentino S.A.,753767.2,345720858.0
+2014,8,Trenes Argentinos CyL - Belgrano,101940.48,74642269.44
+2014,8,Trenes Argentinos CyL - Urquiza,17850.84,10330879.09
+2014,8,Trenes Argentinos CyL - San Martín,165357.71,114358496.27
+2014,9,Ferrosur Roca S.A.,469944.81,174203142.07
+2014,9,Ferroexpreso Pampeano S.A.,288000.4,137541730.27
+2014,9,Nuevo Central Argentino S.A.,715452.41,308396297.0
+2014,9,Trenes Argentinos CyL - Belgrano,102777.3,76160370.51
+2014,9,Trenes Argentinos CyL - Urquiza,16933.45,10465981.73
+2014,9,Trenes Argentinos CyL - San Martín,168928.86,119992545.85
+2014,10,Ferrosur Roca S.A.,457358.01,164770097.47
+2014,10,Ferroexpreso Pampeano S.A.,256999.99,116143881.47
+2014,10,Nuevo Central Argentino S.A.,689355.88,361257574.0
+2014,10,Trenes Argentinos CyL - Belgrano,102363.56,84479726.0
+2014,10,Trenes Argentinos CyL - Urquiza,24450.43,14349369.8
+2014,10,Trenes Argentinos CyL - San Martín,168022.81,118002776.51
+2014,11,Ferrosur Roca S.A.,436421.7,163683912.08
+2014,11,Ferroexpreso Pampeano S.A.,240000.0,113902567.64
+2014,11,Nuevo Central Argentino S.A.,724971.0,338031860.0
+2014,11,Trenes Argentinos CyL - Belgrano,85238.0,62531260.0
+2014,11,Trenes Argentinos CyL - Urquiza,24733.53,13691968.57
+2014,11,Trenes Argentinos CyL - San Martín,141143.39,95508905.05
+2014,12,Ferrosur Roca S.A.,414455.88,156503301.89
+2014,12,Ferroexpreso Pampeano S.A.,230000.74,105069541.67
+2014,12,Nuevo Central Argentino S.A.,601194.99,256274675.0
+2014,12,Trenes Argentinos CyL - Belgrano,69983.03,56821670.69
+2014,12,Trenes Argentinos CyL - Urquiza,20711.8,12126179.43
+2014,12,Trenes Argentinos CyL - San Martín,157736.26,109683813.42
+2014,1,Tren Patagónico S.A.,34440.0,0.0
+2014,2,Tren Patagónico S.A.,28200.0,0.0
+2014,3,Tren Patagónico S.A.,30640.0,0.0
+2014,4,Tren Patagónico S.A.,25360.0,0.0
+2014,5,Tren Patagónico S.A.,33480.0,0.0
+2014,6,Tren Patagónico S.A.,30960.0,0.0
+2014,7,Tren Patagónico S.A.,29800.0,0.0
+2014,8,Tren Patagónico S.A.,24760.0,0.0
+2014,9,Tren Patagónico S.A.,30440.0,0.0
+2014,10,Tren Patagónico S.A.,28800.0,0.0
+2014,11,Tren Patagónico S.A.,33200.0,0.0
+2014,12,Tren Patagónico S.A.,21680.0,0.0
+2015,1,Ferrosur Roca S.A.,407873.28,146856575.18
+2015,1,Ferroexpreso Pampeano S.A.,189000.0,85905215.46
+2015,1,Nuevo Central Argentino S.A.,480254.33,215398843.4
+2015,1,Trenes Argentinos CyL - Belgrano,59934.0,57364197.72
+2015,1,Trenes Argentinos CyL - Urquiza,6520.0,4292764.0
+2015,1,Trenes Argentinos CyL - San Martín,171673.0,104721104.0
+2015,2,Ferrosur Roca S.A.,367443.87,139021926.19
+2015,2,Ferroexpreso Pampeano S.A.,147000.0,67055738.9
+2015,2,Nuevo Central Argentino S.A.,480554.1,220391643.15
+2015,2,Trenes Argentinos CyL - Belgrano,56600.0,45313579.85
+2015,2,Trenes Argentinos CyL - Urquiza,10380.0,6018146.0
+2015,2,Trenes Argentinos CyL - San Martín,105296.0,78328823.0
+2015,3,Ferrosur Roca S.A.,413232.62,154822479.37
+2015,3,Ferroexpreso Pampeano S.A.,253000.0,95640855.84
+2015,3,Nuevo Central Argentino S.A.,410269.69,187114624.09
+2015,3,Trenes Argentinos CyL - Belgrano,47889.99,36643484.5
+2015,3,Trenes Argentinos CyL - Urquiza,17462.0,10400744.0
+2015,3,Trenes Argentinos CyL - San Martín,142116.0,92224117.0
+2015,4,Ferrosur Roca S.A.,436717.17,162195715.11
+2015,4,Ferroexpreso Pampeano S.A.,323000.0,127270097.74
+2015,4,Nuevo Central Argentino S.A.,622432.6,235248220.54
+2015,4,Trenes Argentinos CyL - Belgrano,64500.4,43977309.88
+2015,4,Trenes Argentinos CyL - Urquiza,19232.0,11922303.0
+2015,4,Trenes Argentinos CyL - San Martín,123582.0,84176220.0
+2015,5,Ferrosur Roca S.A.,464904.12,171368756.16
+2015,5,Ferroexpreso Pampeano S.A.,372999.99,150824911.77
+2015,5,Nuevo Central Argentino S.A.,599033.28,217762482.06
+2015,5,Trenes Argentinos CyL - Belgrano,80405.55,58556877.89
+2015,5,Trenes Argentinos CyL - Urquiza,15064.0,9770881.0
+2015,5,Trenes Argentinos CyL - San Martín,135887.0,97042333.0
+2015,6,Ferrosur Roca S.A.,439127.76,156716139.73
+2015,6,Ferroexpreso Pampeano S.A.,367000.0,136044662.87
+2015,6,Nuevo Central Argentino S.A.,676463.38,277257064.72
+2015,6,Trenes Argentinos CyL - Belgrano,81381.22,60158382.68
+2015,6,Trenes Argentinos CyL - Urquiza,9478.0,6314853.0
+2015,6,Trenes Argentinos CyL - San Martín,143908.0,100860600.0
+2015,7,Ferrosur Roca S.A.,462630.13,164648653.16
+2015,7,Ferroexpreso Pampeano S.A.,377000.01,155840037.07
+2015,7,Nuevo Central Argentino S.A.,735874.32,306641748.36
+2015,7,Trenes Argentinos CyL - Belgrano,75502.49,58858486.65
+2015,7,Trenes Argentinos CyL - Urquiza,7437.0,4587116.0
+2015,7,Trenes Argentinos CyL - San Martín,155557.0,103346549.0
+2015,8,Ferrosur Roca S.A.,427406.78,160252085.93
+2015,8,Ferroexpreso Pampeano S.A.,320000.0,138888375.38
+2015,8,Nuevo Central Argentino S.A.,683901.99,299429000.77
+2015,8,Trenes Argentinos CyL - Belgrano,66330.26,51880951.11
+2015,8,Trenes Argentinos CyL - Urquiza,0.0,0.0
+2015,8,Trenes Argentinos CyL - San Martín,128942.0,86010412.0
+2015,9,Ferrosur Roca S.A.,437948.19,155299710.68
+2015,9,Ferroexpreso Pampeano S.A.,360000.0,149855355.87
+2015,9,Nuevo Central Argentino S.A.,775302.78,312577643.65
+2015,9,Trenes Argentinos CyL - Belgrano,82932.12,68672693.41
+2015,9,Trenes Argentinos CyL - Urquiza,16099.0,10551490.0
+2015,9,Trenes Argentinos CyL - San Martín,122712.0,89764157.0
+2015,10,Ferrosur Roca S.A.,460224.39,172829274.69
+2015,10,Ferroexpreso Pampeano S.A.,352000.0,142917917.26
+2015,10,Nuevo Central Argentino S.A.,768657.54,361596902.12
+2015,10,Trenes Argentinos CyL - Belgrano,91595.0,72300657.0
+2015,10,Trenes Argentinos CyL - Urquiza,8752.0,4925759.0
+2015,10,Trenes Argentinos CyL - San Martín,95341.0,63672227.0
+2015,11,Ferrosur Roca S.A.,399608.78,153287374.4
+2015,11,Ferroexpreso Pampeano S.A.,279000.46,126558336.53
+2015,11,Nuevo Central Argentino S.A.,575191.73,289273132.1
+2015,11,Trenes Argentinos CyL - Belgrano,70508.53,56760011.59
+2015,11,Trenes Argentinos CyL - Urquiza,6302.0,4218129.0
+2015,11,Trenes Argentinos CyL - San Martín,106953.0,57135239.0
+2015,12,Ferrosur Roca S.A.,356014.5,133957694.78
+2015,12,Ferroexpreso Pampeano S.A.,172000.0,86132422.01
+2015,12,Nuevo Central Argentino S.A.,568961.84,247102725.63
+2015,12,Trenes Argentinos CyL - Belgrano,64101.0,51442467.0
+2015,12,Trenes Argentinos CyL - Urquiza,9598.0,5411837.0
+2015,12,Trenes Argentinos CyL - San Martín,126283.0,72369663.0
+2015,1,Tren Patagónico S.A.,0.0,0.0
+2015,2,Tren Patagónico S.A.,0.0,0.0
+2015,3,Tren Patagónico S.A.,0.0,0.0
+2015,4,Tren Patagónico S.A.,0.0,0.0
+2015,5,Tren Patagónico S.A.,0.0,0.0
+2015,6,Tren Patagónico S.A.,0.0,0.0
+2015,7,Tren Patagónico S.A.,0.0,0.0
+2015,8,Tren Patagónico S.A.,0.0,0.0
+2015,9,Tren Patagónico S.A.,0.0,0.0
+2015,10,Tren Patagónico S.A.,0.0,0.0
+2015,11,Tren Patagónico S.A.,0.0,0.0
+2015,12,Tren Patagónico S.A.,0.0,0.0
+2016,1,Ferrosur Roca S.A.,379489.17,153332616.04
+2016,1,Ferroexpreso Pampeano S.A.,251000.0,113960994.71
+2016,1,Nuevo Central Argentino S.A.,582219.32,251923225.64
+2016,1,Trenes Argentinos CyL - Belgrano,63628.0,51095997.0
+2016,1,Trenes Argentinos CyL - Urquiza,0.0,0.0
+2016,1,Trenes Argentinos CyL - San Martín,103189.0,60529457.0
+2016,2,Ferrosur Roca S.A.,371266.61,150530518.78
+2016,2,Ferroexpreso Pampeano S.A.,241000.45,88454975.09
+2016,2,Nuevo Central Argentino S.A.,528452.05,222144363.07
+2016,2,Trenes Argentinos CyL - Belgrano,51828.52,39858556.76
+2016,2,Trenes Argentinos CyL - Urquiza,5177.0,3571126.0
+2016,2,Trenes Argentinos CyL - San Martín,75003.0,42140381.0
+2016,3,Ferrosur Roca S.A.,384937.19,157970928.83
+2016,3,Ferroexpreso Pampeano S.A.,323000.0,127587350.59
+2016,3,Nuevo Central Argentino S.A.,561304.33,223470428.42
+2016,3,Trenes Argentinos CyL - Belgrano,75233.31,53634549.9
+2016,3,Trenes Argentinos CyL - Urquiza,9599.0,6335656.0
+2016,3,Trenes Argentinos CyL - San Martín,106041.0,67457414.0
+2016,4,Ferrosur Roca S.A.,344162.74,143305394.19
+2016,4,Ferroexpreso Pampeano S.A.,353999.0,141258311.88
+2016,4,Nuevo Central Argentino S.A.,545245.94,227689607.94
+2016,4,Trenes Argentinos CyL - Belgrano,53364.27,40905499.4
+2016,4,Trenes Argentinos CyL - Urquiza,11283.0,7558056.0
+2016,4,Trenes Argentinos CyL - San Martín,71075.0,55560256.0
+2016,5,Ferrosur Roca S.A.,349328.45,148510095.47
+2016,5,Ferroexpreso Pampeano S.A.,414000.0,160298487.46
+2016,5,Nuevo Central Argentino S.A.,721818.26,251655025.0
+2016,5,Trenes Argentinos CyL - Belgrano,76207.73,54598634.06
+2016,5,Trenes Argentinos CyL - Urquiza,7257.0,4918249.0
+2016,5,Trenes Argentinos CyL - San Martín,105512.0,61617352.0
+2016,6,Ferrosur Roca S.A.,380135.46,149207379.02
+2016,6,Ferroexpreso Pampeano S.A.,404000.0,160228134.03
+2016,6,Nuevo Central Argentino S.A.,706910.31,278658930.08
+2016,6,Trenes Argentinos CyL - Belgrano,69300.26,50503967.69
+2016,6,Trenes Argentinos CyL - Urquiza,7415.0,5091249.0
+2016,6,Trenes Argentinos CyL - San Martín,123484.0,77852882.0
+2016,7,Ferrosur Roca S.A.,369314.09,144256969.53
+2016,7,Ferroexpreso Pampeano S.A.,442000.0,165746837.36
+2016,7,Nuevo Central Argentino S.A.,714619.46,329564388.81
+2016,7,Trenes Argentinos CyL - Belgrano,82930.53,62848689.86
+2016,7,Trenes Argentinos CyL - Urquiza,10488.0,9199051.0
+2016,7,Trenes Argentinos CyL - San Martín,136632.0,86236377.0
+2016,8,Ferrosur Roca S.A.,421424.0,161884605.94
+2016,8,Ferroexpreso Pampeano S.A.,469999.0,185260590.36
+2016,8,Nuevo Central Argentino S.A.,700677.74,315970642.01
+2016,8,Trenes Argentinos CyL - Belgrano,98657.55,69740611.7
+2016,8,Trenes Argentinos CyL - Urquiza,8335.0,6547154.0
+2016,8,Trenes Argentinos CyL - San Martín,139600.0,94130038.0
+2016,9,Ferrosur Roca S.A.,428991.45,170517711.15
+2016,9,Ferroexpreso Pampeano S.A.,416999.92,158624510.63
+2016,9,Nuevo Central Argentino S.A.,752669.56,317176960.64
+2016,9,Trenes Argentinos CyL - Belgrano,93492.0,67529335.22
+2016,9,Trenes Argentinos CyL - Urquiza,11089.0,8938302.0
+2016,9,Trenes Argentinos CyL - San Martín,153638.0,101914817.0
+2016,10,Ferrosur Roca S.A.,430692.0,178472618.2
+2016,10,Ferroexpreso Pampeano S.A.,312999.7,118762552.35
+2016,10,Nuevo Central Argentino S.A.,658858.38,328525909.88
+2016,10,Trenes Argentinos CyL - Belgrano,104985.76,69348171.14
+2016,10,Trenes Argentinos CyL - Urquiza,14007.0,11331480.0
+2016,10,Trenes Argentinos CyL - San Martín,136208.0,86766960.0
+2016,11,Ferrosur Roca S.A.,404112.2,166665509.69
+2016,11,Ferroexpreso Pampeano S.A.,314000.87,136422444.27
+2016,11,Nuevo Central Argentino S.A.,600672.86,292534331.67
+2016,11,Trenes Argentinos CyL - Belgrano,121561.55,67310985.29
+2016,11,Trenes Argentinos CyL - Urquiza,9910.0,8182393.0
+2016,11,Trenes Argentinos CyL - San Martín,135528.0,79337091.0
+2016,12,Ferrosur Roca S.A.,380615.5,153006921.93
+2016,12,Ferroexpreso Pampeano S.A.,290999.93,113886464.68
+2016,12,Nuevo Central Argentino S.A.,596968.03,265200415.76
+2016,12,Trenes Argentinos CyL - Belgrano,121417.87,65512354.0
+2016,12,Trenes Argentinos CyL - Urquiza,14745.0,12173297.0
+2016,12,Trenes Argentinos CyL - San Martín,138906.0,85514167.0
+2016,1,Tren Patagónico S.A.,28600.0,0.0
+2016,2,Tren Patagónico S.A.,27553.0,0.0
+2016,3,Tren Patagónico S.A.,24400.0,0.0
+2016,4,Tren Patagónico S.A.,24400.0,0.0
+2016,5,Tren Patagónico S.A.,17600.0,0.0
+2016,6,Tren Patagónico S.A.,20760.0,0.0
+2016,7,Tren Patagónico S.A.,27680.0,0.0
+2016,8,Tren Patagónico S.A.,25000.0,0.0
+2016,9,Tren Patagónico S.A.,29000.0,0.0
+2016,10,Tren Patagónico S.A.,32000.0,0.0
+2016,11,Tren Patagónico S.A.,26240.0,0.0
+2016,12,Tren Patagónico S.A.,21000.0,0.0
+2017,1,Ferrosur Roca S.A.,395701.0,161083531.0
+2017,1,Ferroexpreso Pampeano S.A.,295000.0,111718578.0
+2017,1,Nuevo Central Argentino S.A.,550410.0,229827723.0
+2017,1,Trenes Argentinos CyL - Belgrano,76906.0,32368767.0
+2017,1,Trenes Argentinos CyL - Urquiza,6027.0,4887567.0
+2017,1,Trenes Argentinos CyL - San Martín,68790.0,43613611.0
+2017,2,Ferrosur Roca S.A.,392430.0,157893124.0
+2017,2,Ferroexpreso Pampeano S.A.,242999.0,100620796.0
+2017,2,Nuevo Central Argentino S.A.,501587.0,201674303.0
+2017,2,Trenes Argentinos CyL - Belgrano,84263.0,42467561.0
+2017,2,Trenes Argentinos CyL - Urquiza,8130.0,6134068.0
+2017,2,Trenes Argentinos CyL - San Martín,101001.0,60829478.0
+2017,3,Ferrosur Roca S.A.,437060.0,178369114.0
+2017,3,Ferroexpreso Pampeano S.A.,300000.0,119180311.0
+2017,3,Nuevo Central Argentino S.A.,576421.0,209855544.0
+2017,3,Trenes Argentinos CyL - Belgrano,81131.0,46749810.0
+2017,3,Trenes Argentinos CyL - Urquiza,11366.0,8979417.0
+2017,3,Trenes Argentinos CyL - San Martín,119511.0,80506413.0
+2017,4,Ferrosur Roca S.A.,392818.0,158938320.0
+2017,4,Ferroexpreso Pampeano S.A.,286000.0,109531015.0
+2017,4,Nuevo Central Argentino S.A.,565354.0,201979224.0
+2017,4,Trenes Argentinos CyL - Belgrano,65461.0,32661427.0
+2017,4,Trenes Argentinos CyL - Urquiza,4771.0,3765979.0
+2017,4,Trenes Argentinos CyL - San Martín,71904.0,47911864.0
+2017,5,Ferrosur Roca S.A.,435118.0,172440132.0
+2017,5,Ferroexpreso Pampeano S.A.,339000.0,133592134.0
+2017,5,Nuevo Central Argentino S.A.,713926.0,266288518.0
+2017,5,Trenes Argentinos CyL - Belgrano,90704.0,56953708.0
+2017,5,Trenes Argentinos CyL - Urquiza,7487.0,5806663.0
+2017,5,Trenes Argentinos CyL - San Martín,107831.0,77239923.0
+2017,6,Ferrosur Roca S.A.,402580.0,159039771.0
+2017,6,Ferroexpreso Pampeano S.A.,355000.0,133713618.0
+2017,6,Nuevo Central Argentino S.A.,642501.0,258819344.0
+2017,6,Trenes Argentinos CyL - Belgrano,108330.0,62441206.0
+2017,6,Trenes Argentinos CyL - Urquiza,10463.0,8433521.0
+2017,6,Trenes Argentinos CyL - San Martín,125815.0,91455196.0
+2017,7,Ferrosur Roca S.A.,411423.0,161736838.0
+2017,7,Ferroexpreso Pampeano S.A.,335000.0,127677538.0
+2017,7,Nuevo Central Argentino S.A.,679278.0,283049798.0
+2017,7,Trenes Argentinos CyL - Belgrano,112911.0,69264250.0
+2017,7,Trenes Argentinos CyL - Urquiza,18039.0,12659134.0
+2017,7,Trenes Argentinos CyL - San Martín,120697.0,88049225.0
+2017,8,Ferrosur Roca S.A.,380824.0,155945976.0
+2017,8,Ferroexpreso Pampeano S.A.,350000.0,140298573.0
+2017,8,Nuevo Central Argentino S.A.,686562.0,309275471.0
+2017,8,Trenes Argentinos CyL - Belgrano,121496.0,63810705.0
+2017,8,Trenes Argentinos CyL - Urquiza,22306.0,15319749.0
+2017,8,Trenes Argentinos CyL - San Martín,156704.0,99648373.0
+2017,9,Ferrosur Roca S.A.,440354.0,170989362.0
+2017,9,Ferroexpreso Pampeano S.A.,318000.0,137698696.0
+2017,9,Nuevo Central Argentino S.A.,628110.0,278611002.0
+2017,9,Trenes Argentinos CyL - Belgrano,103298.0,67647626.0
+2017,9,Trenes Argentinos CyL - Urquiza,22445.0,15967686.0
+2017,9,Trenes Argentinos CyL - San Martín,160046.0,107863445.0
+2017,10,Ferrosur Roca S.A.,446642.0,172666994.0
+2017,10,Ferroexpreso Pampeano S.A.,288000.0,132208621.0
+2017,10,Nuevo Central Argentino S.A.,512048.0,276512069.0
+2017,10,Trenes Argentinos CyL - Belgrano,120171.0,80694984.0
+2017,10,Trenes Argentinos CyL - Urquiza,28387.0,19838652.0
+2017,10,Trenes Argentinos CyL - San Martín,171744.0,111457317.0
+2017,11,Ferrosur Roca S.A.,442395.0,179620852.0
+2017,11,Ferroexpreso Pampeano S.A.,222000.0,104156812.0
+2017,11,Nuevo Central Argentino S.A.,626778.0,261320538.0
+2017,11,Trenes Argentinos CyL - Belgrano,151658.0,88027223.0
+2017,11,Trenes Argentinos CyL - Urquiza,29054.0,18981627.0
+2017,11,Trenes Argentinos CyL - San Martín,180165.0,127241460.0
+2017,12,Ferrosur Roca S.A.,402403.0,165719222.0
+2017,12,Ferroexpreso Pampeano S.A.,262000.0,119162850.0
+2017,12,Nuevo Central Argentino S.A.,548403.0,223392460.0
+2017,12,Trenes Argentinos CyL - Belgrano,133559.0,66180733.0
+2017,12,Trenes Argentinos CyL - Urquiza,22474.0,15713172.0
+2017,12,Trenes Argentinos CyL - San Martín,180298.0,131298360.0
+2017,1,Tren Patagónico S.A.,18520.0,0.0
+2017,2,Tren Patagónico S.A.,21000.0,0.0
+2017,3,Tren Patagónico S.A.,22520.0,0.0
+2017,4,Tren Patagónico S.A.,21840.0,0.0
+2017,5,Tren Patagónico S.A.,26040.0,0.0
+2017,6,Tren Patagónico S.A.,23920.0,0.0
+2017,7,Tren Patagónico S.A.,16920.0,0.0
+2017,8,Tren Patagónico S.A.,15840.0,0.0
+2017,9,Tren Patagónico S.A.,14360.0,0.0
+2017,10,Tren Patagónico S.A.,19680.0,0.0
+2017,11,Tren Patagónico S.A.,26440.0,0.0
+2017,12,Tren Patagónico S.A.,0.0,0.0
+2018,1,Ferrosur Roca S.A.,381460.7,169776466.35
+2018,1,Ferroexpreso Pampeano S.A.,286999.0,110273815.76
+2018,1,Nuevo Central Argentino S.A.,477177.42,209266944.49
+2018,1,Trenes Argentinos CyL - Belgrano,115127.2,57690865.25
+2018,1,Trenes Argentinos CyL - Urquiza,20145.0,12954554.0
+2018,1,Trenes Argentinos CyL - San Martín,136204.0,97313968.0
+2018,2,Ferrosur Roca S.A.,347178.2,149717713.14
+2018,2,Ferroexpreso Pampeano S.A.,253000.17,97196001.96
+2018,2,Nuevo Central Argentino S.A.,496219.93,203169106.32
+2018,2,Trenes Argentinos CyL - Belgrano,130858.0,66391043.0
+2018,2,Trenes Argentinos CyL - Urquiza,24716.0,17136000.0
+2018,2,Trenes Argentinos CyL - San Martín,159598.0,108300002.0
+2018,3,Ferrosur Roca S.A.,436441.17,187155842.18
+2018,3,Ferroexpreso Pampeano S.A.,298000.78,118029289.87
+2018,3,Nuevo Central Argentino S.A.,586903.48,223082472.48
+2018,3,Trenes Argentinos CyL - Belgrano,140998.0,69564878.45
+2018,3,Trenes Argentinos CyL - Urquiza,31897.0,22102000.0
+2018,3,Trenes Argentinos CyL - San Martín,186301.0,130548001.0
+2018,4,Ferrosur Roca S.A.,403808.05,177481855.31
+2018,4,Ferroexpreso Pampeano S.A.,270000.09,113181783.4
+2018,4,Nuevo Central Argentino S.A.,557179.9,218628949.3
+2018,4,Trenes Argentinos CyL - Belgrano,142064.48,78067924.82
+2018,4,Trenes Argentinos CyL - Urquiza,25451.0,17844360.0
+2018,4,Trenes Argentinos CyL - San Martín,186778.0,139047011.0
+2018,5,Ferrosur Roca S.A.,363218.76,165275954.03
+2018,5,Ferroexpreso Pampeano S.A.,225001.09,88820659.28
+2018,5,Nuevo Central Argentino S.A.,445560.43,216159835.14
+2018,5,Trenes Argentinos CyL - Belgrano,151060.0,90278144.0
+2018,5,Trenes Argentinos CyL - Urquiza,8761.0,6800292.0
+2018,5,Trenes Argentinos CyL - San Martín,162454.0,118908000.0
+2018,6,Ferrosur Roca S.A.,388996.26,165400466.19
+2018,6,Ferroexpreso Pampeano S.A.,253000.0,100309856.29
+2018,6,Nuevo Central Argentino S.A.,553605.11,231062117.79
+2018,6,Trenes Argentinos CyL - Belgrano,174311.7,101610762.7
+2018,6,Trenes Argentinos CyL - Urquiza,18605.0,12779000.0
+2018,6,Trenes Argentinos CyL - San Martín,175105.0,126759000.0
+2018,7,Ferrosur Roca S.A.,395525.34,173382975.56
+2018,7,Ferroexpreso Pampeano S.A.,285999.66,129688163.9
+2018,7,Nuevo Central Argentino S.A.,555884.54,276410040.25
+2018,7,Trenes Argentinos CyL - Belgrano,180722.09,104224730.59
+2018,7,Trenes Argentinos CyL - Urquiza,18616.0,11372000.0
+2018,7,Trenes Argentinos CyL - San Martín,192231.0,143007000.0
+2018,8,Ferrosur Roca S.A.,416475.41,170548226.57
+2018,8,Ferroexpreso Pampeano S.A.,340000.0,148766967.0
+2018,8,Nuevo Central Argentino S.A.,619225.95,269712318.59
+2018,8,Trenes Argentinos CyL - Belgrano,207138.03,129955615.49
+2018,8,Trenes Argentinos CyL - Urquiza,15563.0,9431166.0
+2018,8,Trenes Argentinos CyL - San Martín,204517.0,145215000.0
+2018,9,Ferrosur Roca S.A.,413089.78,168103364.35
+2018,9,Ferroexpreso Pampeano S.A.,246000.0,109249632.73
+2018,9,Nuevo Central Argentino S.A.,468456.82,239209723.66
+2018,9,Trenes Argentinos CyL - Belgrano,209568.8,130061934.51
+2018,9,Trenes Argentinos CyL - Urquiza,24355.0,14777000.0
+2018,9,Trenes Argentinos CyL - San Martín,204529.0,143470000.0
+2018,10,Ferrosur Roca S.A.,418850.1,176285527.75
+2018,10,Ferroexpreso Pampeano S.A.,300000.0,131543941.29
+2018,10,Nuevo Central Argentino S.A.,574302.58,247076852.97
+2018,10,Trenes Argentinos CyL - Belgrano,224181.81,140148819.06
+2018,10,Trenes Argentinos CyL - Urquiza,30152.0,18295000.0
+2018,10,Trenes Argentinos CyL - San Martín,201624.0,158326000.0
+2018,11,Ferrosur Roca S.A.,400641.43,175415762.92
+2018,11,Ferroexpreso Pampeano S.A.,289000.0,136359279.43
+2018,11,Nuevo Central Argentino S.A.,485417.66,201660295.18
+2018,11,Trenes Argentinos CyL - Belgrano,220560.87,127556181.36
+2018,11,Trenes Argentinos CyL - Urquiza,11171.0,6778000.0
+2018,11,Trenes Argentinos CyL - San Martín,200155.0,153120000.0
+2018,12,Ferrosur Roca S.A.,387252.6,174933597.43
+2018,12,Ferroexpreso Pampeano S.A.,266955.9,113633303.83
+2018,12,Nuevo Central Argentino S.A.,454562.41,202053936.23
+2018,12,Trenes Argentinos CyL - Belgrano,182378.97,100576367.81
+2018,12,Trenes Argentinos CyL - Urquiza,12256.0,6328000.0
+2018,12,Trenes Argentinos CyL - San Martín,164089.0,135041000.0
+2018,1,Tren Patagónico S.A.,20160.0,0.0
+2018,2,Tren Patagónico S.A.,0.0,0.0
+2018,3,Tren Patagónico S.A.,0.0,0.0
+2018,4,Tren Patagónico S.A.,11400.0,0.0
+2018,5,Tren Patagónico S.A.,12440.0,0.0
+2018,6,Tren Patagónico S.A.,17840.0,0.0
+2018,7,Tren Patagónico S.A.,21880.0,0.0
+2018,8,Tren Patagónico S.A.,14600.0,0.0
+2018,9,Tren Patagónico S.A.,19720.0,0.0
+2018,10,Tren Patagónico S.A.,15400.0,0.0
+2018,11,Tren Patagónico S.A.,15920.0,0.0
+2018,12,Tren Patagónico S.A.,15200.0,0.0
+2019,1,Ferrosur Roca S.A.,362951.65,164388115.89
+2019,1,Ferroexpreso Pampeano S.A.,302000.0,122212703.69
+2019,1,Nuevo Central Argentino S.A.,544795.11,235704092.56
+2019,1,Trenes Argentinos CyL - Belgrano,83541.33,64096262.56
+2019,1,Trenes Argentinos CyL - Urquiza,9979.2,5689663.0
+2019,1,Trenes Argentinos CyL - San Martín,187541.0,130410000.0
+2019,2,Ferrosur Roca S.A.,353847.16,159126090.18
+2019,2,Ferroexpreso Pampeano S.A.,256000.0,110346327.09
+2019,2,Nuevo Central Argentino S.A.,528804.1,229767369.95
+2019,2,Trenes Argentinos CyL - Belgrano,119677.89,101123289.21
+2019,2,Trenes Argentinos CyL - Urquiza,25147.0,14265000.0
+2019,2,Trenes Argentinos CyL - San Martín,172468.0,108538000.0
+2019,3,Ferrosur Roca S.A.,384914.72,156612980.68
+2019,3,Ferroexpreso Pampeano S.A.,295000.0,127254815.32
+2019,3,Nuevo Central Argentino S.A.,541454.2,223860939.07
+2019,3,Trenes Argentinos CyL - Belgrano,120811.46,96748503.52
+2019,3,Trenes Argentinos CyL - Urquiza,35510.0,20178000.0
+2019,3,Trenes Argentinos CyL - San Martín,211121.0,150146000.0
+2019,4,Ferrosur Roca S.A.,392543.96,170709326.38
+2019,4,Ferroexpreso Pampeano S.A.,375000.0,164077196.69
+2019,4,Nuevo Central Argentino S.A.,583522.51,244060291.83
+2019,4,Trenes Argentinos CyL - Belgrano,128114.73,95500727.27
+2019,4,Trenes Argentinos CyL - Urquiza,26790.0,14336000.0
+2019,4,Trenes Argentinos CyL - San Martín,231619.0,154969000.0
+2019,5,Ferrosur Roca S.A.,373917.0,160759962.78
+2019,5,Ferroexpreso Pampeano S.A.,392000.2,166309771.35
+2019,5,Nuevo Central Argentino S.A.,613755.56,249476862.76
+2019,5,Trenes Argentinos CyL - Belgrano,148245.97,117673029.1
+2019,5,Trenes Argentinos CyL - Urquiza,33259.05,16742000.0
+2019,5,Trenes Argentinos CyL - San Martín,248294.0,160055000.0
+2019,6,Ferrosur Roca S.A.,362293.84,166355516.21
+2019,6,Ferroexpreso Pampeano S.A.,380000.0,164751929.33
+2019,6,Nuevo Central Argentino S.A.,614079.6,267362234.59
+2019,6,Trenes Argentinos CyL - Belgrano,158588.51,124318513.68
+2019,6,Trenes Argentinos CyL - Urquiza,31074.0,19051000.0
+2019,6,Trenes Argentinos CyL - San Martín,260965.0,172620000.0
+2019,7,Ferrosur Roca S.A.,362520.37,170026818.34
+2019,7,Ferroexpreso Pampeano S.A.,384000.0,171509016.51
+2019,7,Nuevo Central Argentino S.A.,646938.73,278462308.12
+2019,7,Trenes Argentinos CyL - Belgrano,183690.97,145345934.41
+2019,7,Trenes Argentinos CyL - Urquiza,29743.0,22741000.0
+2019,7,Trenes Argentinos CyL - San Martín,284704.0,191217000.0
+2019,8,Ferrosur Roca S.A.,383549.01,178436577.19
+2019,8,Ferroexpreso Pampeano S.A.,413000.0,180343396.23
+2019,8,Nuevo Central Argentino S.A.,660556.56,262478079.85
+2019,8,Trenes Argentinos CyL - Belgrano,173040.05,147004043.18
+2019,8,Trenes Argentinos CyL - Urquiza,28541.0,16332000.0
+2019,8,Trenes Argentinos CyL - San Martín,361380.0,219801000.0
+2019,9,Ferrosur Roca S.A.,382287.69,172886477.06
+2019,9,Ferroexpreso Pampeano S.A.,404000.0,177737958.13
+2019,9,Nuevo Central Argentino S.A.,643764.42,295688655.76
+2019,9,Trenes Argentinos CyL - Belgrano,173028.66,145401579.36
+2019,9,Trenes Argentinos CyL - Urquiza,32343.0,18375000.0
+2019,9,Trenes Argentinos CyL - San Martín,357218.0,221213000.0
+2019,10,Ferrosur Roca S.A.,378734.39,173072884.76
+2019,10,Ferroexpreso Pampeano S.A.,420000.0,194901660.11
+2019,10,Nuevo Central Argentino S.A.,705031.88,285191160.14
+2019,10,Trenes Argentinos CyL - Belgrano,183129.46,153897271.83
+2019,10,Trenes Argentinos CyL - Urquiza,21967.0,12077271.12
+2019,10,Trenes Argentinos CyL - San Martín,358139.0,222070000.0
+2019,11,Ferrosur Roca S.A.,388547.09,175012900.99
+2019,11,Ferroexpreso Pampeano S.A.,385000.0,174449171.53
+2019,11,Nuevo Central Argentino S.A.,581886.26,235688921.17
+2019,11,Trenes Argentinos CyL - Belgrano,139923.5,117150942.58
+2019,11,Trenes Argentinos CyL - Urquiza,17369.0,10823000.0
+2019,11,Trenes Argentinos CyL - San Martín,310306.0,182693000.0
+2019,12,Ferrosur Roca S.A.,348183.56,147088002.52
+2019,12,Ferroexpreso Pampeano S.A.,352000.0,164536215.75
+2019,12,Nuevo Central Argentino S.A.,643931.65,259254025.11
+2019,12,Trenes Argentinos CyL - Belgrano,149669.25,118979382.41
+2019,12,Trenes Argentinos CyL - Urquiza,26354.0,13676000.0
+2019,12,Trenes Argentinos CyL - San Martín,284153.0,176488000.0
+2019,1,Tren Patagónico S.A.,15400.0,0.0
+2019,2,Tren Patagónico S.A.,15600.0,0.0
+2019,3,Tren Patagónico S.A.,13800.0,0.0
+2019,4,Tren Patagónico S.A.,18560.0,0.0
+2019,5,Tren Patagónico S.A.,16360.0,0.0
+2019,6,Tren Patagónico S.A.,13200.0,0.0
+2019,7,Tren Patagónico S.A.,45760.0,0.0
+2019,8,Tren Patagónico S.A.,21120.0,0.0
+2019,9,Tren Patagónico S.A.,18320.0,0.0
+2019,10,Tren Patagónico S.A.,16120.0,0.0
+2019,11,Tren Patagónico S.A.,15840.0,0.0
+2019,12,Tren Patagónico S.A.,17600.0,0.0
+2020,1,Ferrosur Roca S.A.,327631.18,145212779.15
+2020,1,Ferroexpreso Pampeano S.A.,341999.0,158786538.82
+2020,1,Nuevo Central Argentino S.A.,647738.48,262374996.93
+2020,1,Trenes Argentinos CyL - Belgrano,174621.32,147542133.65
+2020,1,Trenes Argentinos CyL - Urquiza,15230.0,9015000.0
+2020,1,Trenes Argentinos CyL - San Martín,309769.79,195465931.21
+2020,2,Ferrosur Roca S.A.,334597.97,148484338.48
+2020,2,Ferroexpreso Pampeano S.A.,226001.0,106275166.0
+2020,2,Nuevo Central Argentino S.A.,589811.44,239737571.27
+2020,2,Trenes Argentinos CyL - Belgrano,126646.98,103705031.12
+2020,2,Trenes Argentinos CyL - Urquiza,11487.0,7399000.0
+2020,2,Trenes Argentinos CyL - San Martín,268029.39,171786204.07
+2020,3,Ferrosur Roca S.A.,275651.2,114151262.13
+2020,3,Ferroexpreso Pampeano S.A.,245000.0,127017159.95
+2020,3,Nuevo Central Argentino S.A.,524227.98,203623158.76
+2020,3,Trenes Argentinos CyL - Belgrano,110198.93,80358689.42
+2020,3,Trenes Argentinos CyL - Urquiza,4212.0,2747600.0
+2020,3,Trenes Argentinos CyL - San Martín,201154.09,135668594.22
+2020,4,Ferrosur Roca S.A.,149198.26,60303815.1
+2020,4,Ferroexpreso Pampeano S.A.,376000.0,164258328.29
+2020,4,Nuevo Central Argentino S.A.,604118.13,232974019.53
+2020,4,Trenes Argentinos CyL - Belgrano,151369.52,111210358.34
+2020,4,Trenes Argentinos CyL - Urquiza,31444.08,16717582.76
+2020,4,Trenes Argentinos CyL - San Martín,257514.06,153327620.84
+2020,5,Ferrosur Roca S.A.,219212.41,86986130.07
+2020,5,Ferroexpreso Pampeano S.A.,424000.0,182213885.41
+2020,5,Nuevo Central Argentino S.A.,697215.3,289040721.98
+2020,5,Trenes Argentinos CyL - Belgrano,197902.09,136373887.09
+2020,5,Trenes Argentinos CyL - Urquiza,31956.0,16954684.59
+2020,5,Trenes Argentinos CyL - San Martín,323085.31,183582969.69
+2020,6,Ferrosur Roca S.A.,259852.38,89099611.89
+2020,6,Ferroexpreso Pampeano S.A.,417000.0,175555330.64
+2020,6,Nuevo Central Argentino S.A.,634173.32,294482943.67
+2020,6,Trenes Argentinos CyL - Belgrano,224772.47,171665752.81
+2020,6,Trenes Argentinos CyL - Urquiza,30725.0,17807790.57
+2020,6,Trenes Argentinos CyL - San Martín,363721.97,195007270.22
+2020,7,Ferrosur Roca S.A.,305491.13,111562087.35
+2020,7,Ferroexpreso Pampeano S.A.,370000.0,160451838.66
+2020,7,Nuevo Central Argentino S.A.,637571.66,307262987.95
+2020,7,Trenes Argentinos CyL - Belgrano,246562.38,188261669.06
+2020,7,Trenes Argentinos CyL - Urquiza,30846.0,19374721.2
+2020,7,Trenes Argentinos CyL - San Martín,362202.68,215377901.11
+2020,8,Ferrosur Roca S.A.,368549.26,141613709.53
+2020,8,Ferroexpreso Pampeano S.A.,430000.0,177281209.58
+2020,8,Nuevo Central Argentino S.A.,682560.37,280952139.38
+2020,8,Trenes Argentinos CyL - Belgrano,243643.35,176211973.07
+2020,8,Trenes Argentinos CyL - Urquiza,31285.48,23364797.35
+2020,8,Trenes Argentinos CyL - San Martín,347603.93,213418508.69
+2020,9,Ferrosur Roca S.A.,388874.74,149196027.33
+2020,9,Ferroexpreso Pampeano S.A.,278000.0,125674128.53
+2020,9,Nuevo Central Argentino S.A.,530685.6,238072246.94
+2020,9,Trenes Argentinos CyL - Belgrano,251550.68,184074496.39
+2020,9,Trenes Argentinos CyL - Urquiza,34430.0,25520092.94
+2020,9,Trenes Argentinos CyL - San Martín,331835.09,214043124.77
+2020,10,Ferrosur Roca S.A.,400113.71,154964881.39
+2020,10,Ferroexpreso Pampeano S.A.,278000.0,133152130.36
+2020,10,Nuevo Central Argentino S.A.,502376.32,236846674.88
+2020,10,Trenes Argentinos CyL - Belgrano,253767.92,174549787.46
+2020,10,Trenes Argentinos CyL - Urquiza,42557.0,30182441.0
+2020,10,Trenes Argentinos CyL - San Martín,309837.07,216338734.78
+2020,11,Ferrosur Roca S.A.,392985.31,156468526.31
+2020,11,Ferroexpreso Pampeano S.A.,240002.68,112067801.39
+2020,11,Nuevo Central Argentino S.A.,479106.59,199560838.34
+2020,11,Trenes Argentinos CyL - Belgrano,215008.14,156036597.21
+2020,11,Trenes Argentinos CyL - Urquiza,40902.06,27808813.94
+2020,11,Trenes Argentinos CyL - San Martín,263784.1,186676913.63
+2020,12,Ferrosur Roca S.A.,372329.29,150004501.52
+2020,12,Ferroexpreso Pampeano S.A.,145622.73,70058693.69
+2020,12,Nuevo Central Argentino S.A.,314866.34,145545992.77
+2020,12,Trenes Argentinos CyL - Belgrano,121952.92,80931413.78
+2020,12,Trenes Argentinos CyL - Urquiza,32186.32,21951455.31
+2020,12,Trenes Argentinos CyL - San Martín,152241.83,141647201.5
+2020,1,Tren Patagónico S.A.,20600.0,1812800.0
+2020,2,Tren Patagónico S.A.,21220.0,1867360.0
+2020,3,Tren Patagónico S.A.,15320.0,1348160.0
+2020,4,Tren Patagónico S.A.,18400.0,1619200.0
+2020,5,Tren Patagónico S.A.,18440.0,1622720.0
+2020,6,Tren Patagónico S.A.,18560.0,1633280.0
+2020,7,Tren Patagónico S.A.,22320.0,1964160.0
+2020,8,Tren Patagónico S.A.,24280.0,2136640.0
+2020,9,Tren Patagónico S.A.,25200.0,2217600.0
+2020,10,Tren Patagónico S.A.,16800.0,1478400.0
+2020,11,Tren Patagónico S.A.,25880.0,2277440.0
+2020,12,Tren Patagónico S.A.,24560.0,2161280.0
+2021,1,Ferrosur Roca S.A.,334168.0,140655033.36
+2021,1,Ferroexpreso Pampeano S.A.,276000.0,110800057.86
+2021,1,Nuevo Central Argentino S.A.,492073.32,208224292.76
+2021,1,Trenes Argentinos CyL - Belgrano,208863.18,149885898.88
+2021,1,Trenes Argentinos CyL - Urquiza,30042.17,19761050.04
+2021,1,Trenes Argentinos CyL - San Martín,221716.19,160328118.17
+2021,2,Ferrosur Roca S.A.,288334.05,125065379.76
+2021,2,Ferroexpreso Pampeano S.A.,379000.0,137896434.87
+2021,2,Nuevo Central Argentino S.A.,519619.87,199804294.33
+2021,2,Trenes Argentinos CyL - Belgrano,176741.21,124420326.09
+2021,2,Trenes Argentinos CyL - Urquiza,30221.08,21123913.32
+2021,2,Trenes Argentinos CyL - San Martín,246738.88,173207600.11
+2021,3,Ferrosur Roca S.A.,362639.46,157386886.05
+2021,3,Ferroexpreso Pampeano S.A.,365000.0,141036322.13
+2021,3,Nuevo Central Argentino S.A.,586549.05,210630589.19
+2021,3,Trenes Argentinos CyL - Belgrano,130834.3,82383802.56
+2021,3,Trenes Argentinos CyL - Urquiza,43585.2,28736475.82
+2021,3,Trenes Argentinos CyL - San Martín,364434.23,223251302.93
+2021,4,Ferrosur Roca S.A.,347436.2,147078605.67
+2021,4,Ferroexpreso Pampeano S.A.,329000.0,143599890.78
+2021,4,Nuevo Central Argentino S.A.,617469.42,208053542.59
+2021,4,Trenes Argentinos CyL - Belgrano,173488.91,105862941.05
+2021,4,Trenes Argentinos CyL - Urquiza,41914.41,29303329.16
+2021,4,Trenes Argentinos CyL - San Martín,444523.5,246368718.96
+2021,5,Ferrosur Roca S.A.,345298.24,142829566.06
+2021,5,Ferroexpreso Pampeano S.A.,388000.0,171653015.83
+2021,5,Nuevo Central Argentino S.A.,618614.32,206773876.07
+2021,5,Trenes Argentinos CyL - Belgrano,226003.91,158254361.16
+2021,5,Trenes Argentinos CyL - Urquiza,40741.22,29375097.98
+2021,5,Trenes Argentinos CyL - San Martín,501939.33,271935091.14
+2021,6,Ferrosur Roca S.A.,370374.62,157140919.59
+2021,6,Ferroexpreso Pampeano S.A.,432989.91,187188855.77
+2021,6,Nuevo Central Argentino S.A.,643208.92,241532628.89
+2021,6,Trenes Argentinos CyL - Belgrano,245722.98,184898178.81
+2021,6,Trenes Argentinos CyL - Urquiza,40092.71,28504086.11
+2021,6,Trenes Argentinos CyL - San Martín,451950.23,255976652.38
+2021,7,Ferrosur Roca S.A.,393006.46,172532124.26
+2021,7,Ferroexpreso Pampeano S.A.,420010.09,184367148.42
+2021,7,Nuevo Central Argentino S.A.,703576.83,272466494.76
+2021,7,Trenes Argentinos CyL - Belgrano,247120.25,192987350.08
+2021,7,Trenes Argentinos CyL - Urquiza,47784.05,31083831.2
+2021,7,Trenes Argentinos CyL - San Martín,507927.98,279502590.44
+2021,8,Ferrosur Roca S.A.,393060.22,166957015.66
+2021,8,Ferroexpreso Pampeano S.A.,420000.0,184440535.67
+2021,8,Nuevo Central Argentino S.A.,665255.02,287502452.46
+2021,8,Trenes Argentinos CyL - Belgrano,253450.6,194157184.99
+2021,8,Trenes Argentinos CyL - Urquiza,43172.19,28856896.89
+2021,8,Trenes Argentinos CyL - San Martín,511610.5,281509325.28
+2021,9,Ferrosur Roca S.A.,364041.37,155872306.9
+2021,9,Ferroexpreso Pampeano S.A.,385000.0,170520871.72
+2021,9,Nuevo Central Argentino S.A.,713957.11,289655693.56
+2021,9,Trenes Argentinos CyL - Belgrano,257510.0,197900599.93
+2021,9,Trenes Argentinos CyL - Urquiza,40319.32,28144474.34
+2021,9,Trenes Argentinos CyL - San Martín,532746.55,299406536.3
+2021,10,Ferrosur Roca S.A.,400250.56,175558731.59
+2021,10,Ferroexpreso Pampeano S.A.,410000.0,183178189.65
+2021,10,Nuevo Central Argentino S.A.,624665.72,258875934.2
+2021,10,Trenes Argentinos CyL - Belgrano,266443.71,199487349.59
+2021,10,Trenes Argentinos CyL - Urquiza,40058.24,27923838.87
+2021,10,Trenes Argentinos CyL - San Martín,543749.76,297598405.15
+2021,11,Ferrosur Roca S.A.,385471.79,153882533.91
+2021,11,Ferroexpreso Pampeano S.A.,299000.0,129372892.48
+2021,11,Nuevo Central Argentino S.A.,541707.27,244156006.08
+2021,11,Trenes Argentinos CyL - Belgrano,252916.41,182537802.21
+2021,11,Trenes Argentinos CyL - Urquiza,42360.07,27936625.13
+2021,11,Trenes Argentinos CyL - San Martín,485486.45,272659012.43
+2021,12,Ferrosur Roca S.A.,344963.32,145892736.81
+2021,12,Ferroexpreso Pampeano S.A.,284000.0,122208072.41
+2021,12,Nuevo Central Argentino S.A.,569670.75,277447876.95
+2021,12,Trenes Argentinos CyL - Belgrano,216313.15,154490304.81
+2021,12,Trenes Argentinos CyL - Urquiza,36550.13,24464249.54
+2021,12,Trenes Argentinos CyL - San Martín,395006.74,228609459.56
+2021,1,Tren Patagónico S.A.,24640.0,2069760.0
+2021,2,Tren Patagónico S.A.,20760.0,1743840.0
+2021,3,Tren Patagónico S.A.,29120.0,2446080.0
+2021,4,Tren Patagónico S.A.,22760.0,1911840.0
+2021,5,Tren Patagónico S.A.,19800.0,1663200.0
+2021,6,Tren Patagónico S.A.,15640.0,1313760.0
+2021,7,Tren Patagónico S.A.,11880.0,997920.0
+2021,8,Tren Patagónico S.A.,22600.0,1898400.0
+2021,9,Tren Patagónico S.A.,20800.0,1747200.0
+2021,10,Tren Patagónico S.A.,26400.0,2217600.0
+2021,11,Tren Patagónico S.A.,22680.0,1905120.0
+2021,12,Tren Patagónico S.A.,10800.0,907200.0
+2022,1,Ferrosur Roca S.A.,325077.2,132004812.73
+2022,1,Ferroexpreso Pampeano S.A.,272012.82,113778811.23
+2022,1,Nuevo Central Argentino S.A.,556753.22,244255889.65
+2022,1,Trenes Argentinos CyL - Belgrano,220595.74,159221554.34
+2022,1,Trenes Argentinos CyL - Urquiza,34856.54,20110458.11
+2022,1,Trenes Argentinos CyL - San Martín,321247.03,209605932.29
+2022,2,Ferrosur Roca S.A.,340918.36,134907668.09
+2022,2,Ferroexpreso Pampeano S.A.,342000.0,139408397.25
+2022,2,Nuevo Central Argentino S.A.,535324.11,214731562.5
+2022,2,Trenes Argentinos CyL - Belgrano,201601.36,162554423.52
+2022,2,Trenes Argentinos CyL - Urquiza,32570.47,23067656.03
+2022,2,Trenes Argentinos CyL - San Martín,304815.89,201055300.26
+2022,3,Ferrosur Roca S.A.,379960.77,154842983.69
+2022,3,Ferroexpreso Pampeano S.A.,317926.57,138610530.55
+2022,3,Nuevo Central Argentino S.A.,570263.86,239198774.91
+2022,3,Trenes Argentinos CyL - Belgrano,169132.04,129982163.98
+2022,3,Trenes Argentinos CyL - Urquiza,40449.98,24781980.87
+2022,3,Trenes Argentinos CyL - San Martín,350832.6,224441086.73
+2022,4,Ferrosur Roca S.A.,372697.36,155630166.47
+2022,4,Ferroexpreso Pampeano S.A.,342500.44,158044187.71
+2022,4,Nuevo Central Argentino S.A.,633572.64,259555052.5
+2022,4,Trenes Argentinos CyL - Belgrano,174017.73,114012840.57
+2022,4,Trenes Argentinos CyL - Urquiza,32192.0,20276000.0
+2022,4,Trenes Argentinos CyL - San Martín,429601.0,257397000.0
+2022,5,Ferrosur Roca S.A.,417740.5,164574001.75
+2022,5,Ferroexpreso Pampeano S.A.,379241.51,167934398.63
+2022,5,Nuevo Central Argentino S.A.,634268.61,241536528.49
+2022,5,Trenes Argentinos CyL - Belgrano,247848.84,176511313.15
+2022,5,Trenes Argentinos CyL - Urquiza,48528.0,34058889.93
+2022,5,Trenes Argentinos CyL - San Martín,440019.51,281184206.44
+2022,6,Ferrosur Roca S.A.,393802.23,159468959.13
+2022,6,Ferroexpreso Pampeano S.A.,341643.4,150597667.68
+2022,6,Nuevo Central Argentino S.A.,705625.76,314636490.39
+2022,6,Trenes Argentinos CyL - Belgrano,270993.88,197275572.42
+2022,6,Trenes Argentinos CyL - Urquiza,45086.94,31145325.82
+2022,6,Trenes Argentinos CyL - San Martín,492459.89,287861343.78
+2022,7,Ferrosur Roca S.A.,403211.91,151251138.87
+2022,7,Ferroexpreso Pampeano S.A.,391867.35,174012919.56
+2022,7,Nuevo Central Argentino S.A.,675784.68,289897497.02
+2022,7,Trenes Argentinos CyL - Belgrano,277603.27,202212323.9
+2022,7,Trenes Argentinos CyL - Urquiza,45147.68,31101420.02
+2022,7,Trenes Argentinos CyL - San Martín,538578.15,284812700.35
+2022,8,Ferrosur Roca S.A.,404074.46,153562094.99
+2022,8,Ferroexpreso Pampeano S.A.,402746.21,178228444.01
+2022,8,Nuevo Central Argentino S.A.,588082.39,299272031.83
+2022,8,Trenes Argentinos CyL - Belgrano,260316.25,194243514.91
+2022,8,Trenes Argentinos CyL - Urquiza,50077.26,34503170.38
+2022,8,Trenes Argentinos CyL - San Martín,528546.37,288988744.28
+2022,9,Ferrosur Roca S.A.,406540.61,148861566.04
+2022,9,Ferroexpreso Pampeano S.A.,377705.64,163417347.0
+2022,9,Nuevo Central Argentino S.A.,398150.71,222798402.94
+2022,9,Trenes Argentinos CyL - Belgrano,271233.05,206060816.55
+2022,9,Trenes Argentinos CyL - Urquiza,49737.0,34979000.0
+2022,9,Trenes Argentinos CyL - San Martín,430284.62,271286843.51
+2022,10,Ferrosur Roca S.A.,390446.54,147387639.84
+2022,10,Ferroexpreso Pampeano S.A.,335136.72,151913964.17
+2022,10,Nuevo Central Argentino S.A.,648792.51,285583286.88
+2022,10,Trenes Argentinos CyL - Belgrano,267716.27,202668481.73
+2022,10,Trenes Argentinos CyL - Urquiza,50131.0,35255652.47
+2022,10,Trenes Argentinos CyL - San Martín,470912.0,267500219.56
+2022,11,Ferrosur Roca S.A.,363566.33,129441018.75
+2022,11,Ferroexpreso Pampeano S.A.,243407.36,105946301.79
+2022,11,Nuevo Central Argentino S.A.,593536.84,254764230.14
+2022,11,Trenes Argentinos CyL - Belgrano,264011.67,198126501.31
+2022,11,Trenes Argentinos CyL - Urquiza,46110.34,32702696.0
+2022,11,Trenes Argentinos CyL - San Martín,430542.13,257594727.48
+2022,12,Ferrosur Roca S.A.,340670.01,118586528.9
+2022,12,Ferroexpreso Pampeano S.A.,219849.01,96939184.73
+2022,12,Nuevo Central Argentino S.A.,574377.31,230260594.1
+2022,12,Trenes Argentinos CyL - Belgrano,218010.72,173937605.15
+2022,12,Trenes Argentinos CyL - Urquiza,34782.6,25768826.72
+2022,12,Trenes Argentinos CyL - San Martín,327766.09,201974514.39
+2022,1,Tren Patagónico S.A.,13760.0,1155840.0
+2022,2,Tren Patagónico S.A.,12000.0,1008000.0
+2022,3,Tren Patagónico S.A.,0.0,0.0
+2022,4,Tren Patagónico S.A.,0.0,0.0
+2022,5,Tren Patagónico S.A.,0.0,0.0
+2022,6,Tren Patagónico S.A.,7200.0,604800.0
+2022,7,Tren Patagónico S.A.,11960.0,1004640.0
+2022,8,Tren Patagónico S.A.,16560.0,1391040.0
+2022,9,Tren Patagónico S.A.,20160.0,1693440.0
+2022,10,Tren Patagónico S.A.,15600.0,1310400.0
+2022,11,Tren Patagónico S.A.,18240.0,1532160.0
+2022,12,Tren Patagónico S.A.,20680.0,1737120.0
+2023,1,Ferrosur Roca S.A.,282460.78,102405183.44
+2023,1,Ferroexpreso Pampeano S.A.,254228.6,105861552.59
+2023,1,Nuevo Central Argentino S.A.,463790.93,219166449.25
+2023,1,Trenes Argentinos CyL - Belgrano,230843.71,180067591.04
+2023,1,Trenes Argentinos CyL - Urquiza,48739.03,33422570.98
+2023,1,Trenes Argentinos CyL - San Martín,301790.23,206817918.23
+2023,2,Ferrosur Roca S.A.,307260.93,113316139.89
+2023,2,Ferroexpreso Pampeano S.A.,234012.9,86417838.87
+2023,2,Nuevo Central Argentino S.A.,385001.07,198335565.61
+2023,2,Trenes Argentinos CyL - Belgrano,227021.52,179702989.94
+2023,2,Trenes Argentinos CyL - Urquiza,34091.42,25100678.19
+2023,2,Trenes Argentinos CyL - San Martín,281311.62,199170622.38
+2023,3,Ferrosur Roca S.A.,379198.01,143557410.71
+2023,3,Ferroexpreso Pampeano S.A.,302905.36,123753285.61
+2023,3,Nuevo Central Argentino S.A.,398887.03,186331145.82
+2023,3,Trenes Argentinos CyL - Belgrano,130392.53,86134777.29
+2023,3,Trenes Argentinos CyL - Urquiza,25375.06,18396592.82
+2023,3,Trenes Argentinos CyL - San Martín,356138.68,218597128.01
+2023,4,Ferrosur Roca S.A.,367304.76,126969057.0
+2023,4,Ferroexpreso Pampeano S.A.,315724.53,139072780.35
+2023,4,Nuevo Central Argentino S.A.,263998.86,114281572.09
+2023,4,Trenes Argentinos CyL - Belgrano,109389.09,59651342.38
+2023,4,Trenes Argentinos CyL - Urquiza,42106.75,31026299.54
+2023,4,Trenes Argentinos CyL - San Martín,395549.84,244803730.41
+2023,5,Ferrosur Roca S.A.,377541.96,134358580.0
+2023,5,Ferroexpreso Pampeano S.A.,329435.24,139682681.85
+2023,5,Nuevo Central Argentino S.A.,433333.95,195883064.31
+2023,5,Trenes Argentinos CyL - Belgrano,255311.92,181783755.53
+2023,5,Trenes Argentinos CyL - Urquiza,45474.68,33442491.9
+2023,5,Trenes Argentinos CyL - San Martín,400469.27,254563415.4
+2023,6,Ferrosur Roca S.A.,334219.67,124711774.0
+2023,6,Ferroexpreso Pampeano S.A.,244834.36,102281038.01
+2023,6,Nuevo Central Argentino S.A.,458939.18,193424214.49
+2023,6,Trenes Argentinos CyL - Belgrano,263907.02,196802013.15
+2023,6,Trenes Argentinos CyL - Urquiza,52409.9,38183625.19
+2023,6,Trenes Argentinos CyL - San Martín,385633.1,239623511.25
+2023,7,Ferrosur Roca S.A.,378517.87,138848197.0
+2023,7,Ferroexpreso Pampeano S.A.,307721.07,136963233.72
+2023,7,Nuevo Central Argentino S.A.,353415.98,208236143.91
+2023,7,Trenes Argentinos CyL - Belgrano,260182.56,193581314.03
+2023,7,Trenes Argentinos CyL - Urquiza,50087.76,36441997.76
+2023,7,Trenes Argentinos CyL - San Martín,345189.4,209566803.46
+2023,8,Ferrosur Roca S.A.,392013.63,144153767.0
+2023,8,Ferroexpreso Pampeano S.A.,306040.82,133785354.54
+2023,8,Nuevo Central Argentino S.A.,518928.19,251795230.77
+2023,8,Trenes Argentinos CyL - Belgrano,271846.08,208648959.88
+2023,8,Trenes Argentinos CyL - Urquiza,51105.96,37500577.17
+2023,8,Trenes Argentinos CyL - San Martín,402320.37,244935415.04
+2023,9,Ferrosur Roca S.A.,391383.2,145318826.0
+2023,9,Ferroexpreso Pampeano S.A.,114539.13,46882395.87
+2023,9,Nuevo Central Argentino S.A.,447783.72,204778460.49
+2023,9,Trenes Argentinos CyL - Belgrano,281078.56,224757754.39
+2023,9,Trenes Argentinos CyL - Urquiza,41282.68,30223078.64
+2023,9,Trenes Argentinos CyL - San Martín,260198.41,198428270.35
+2023,10,Ferrosur Roca S.A.,379854.69,136900606.0
+2023,10,Ferroexpreso Pampeano S.A.,105206.69,45448770.67
+2023,10,Nuevo Central Argentino S.A.,284761.13,141444985.27
+2023,10,Trenes Argentinos CyL - Belgrano,275259.03,204609456.76
+2023,10,Trenes Argentinos CyL - Urquiza,40625.86,25599767.9
+2023,10,Trenes Argentinos CyL - San Martín,260860.11,201968563.4
+2023,11,Ferrosur Roca S.A.,353112.24,132922548.0
+2023,11,Ferroexpreso Pampeano S.A.,54348.83,26645389.74
+2023,11,Nuevo Central Argentino S.A.,338961.08,119450375.82
+2023,11,Trenes Argentinos CyL - Belgrano,232968.65,197046646.91
+2023,11,Trenes Argentinos CyL - Urquiza,35581.59,17918423.5
+2023,11,Trenes Argentinos CyL - San Martín,261646.27,183705556.4
+2023,12,Ferrosur Roca S.A.,253834.65,97714774.0
+2023,12,Ferroexpreso Pampeano S.A.,127765.61,54013407.81
+2023,12,Nuevo Central Argentino S.A.,365005.08,161102625.28
+2023,12,Trenes Argentinos CyL - Belgrano,215964.4,180114166.35
+2023,12,Trenes Argentinos CyL - Urquiza,19851.06,10084647.27
+2023,12,Trenes Argentinos CyL - San Martín,265531.88,190362581.65
+2023,1,Tren Patagónico S.A.,21520.0,1807680.0
+2023,2,Tren Patagónico S.A.,23480.0,1972320.0
+2023,3,Tren Patagónico S.A.,30880.0,2593920.0
+2023,4,Tren Patagónico S.A.,24840.0,2086560.0
+2023,5,Tren Patagónico S.A.,28360.0,2382240.0
+2023,6,Tren Patagónico S.A.,25480.0,2140320.0
+2023,7,Tren Patagónico S.A.,20560.0,1727040.0
+2023,8,Tren Patagónico S.A.,34360.0,2886240.0
+2023,9,Tren Patagónico S.A.,22560.0,1895040.0
+2023,10,Tren Patagónico S.A.,26920.0,2261280.0
+2023,11,Tren Patagónico S.A.,28066.25,2562572.62
+2023,12,Tren Patagónico S.A.,23030.0,2215995.0
+2024,1,Ferrosur Roca S.A.,230073.18,90632717.98
+2024,1,Ferroexpreso Pampeano S.A.,245345.26,99121849.06
+2024,1,Nuevo Central Argentino S.A.,424239.52,212803081.57
+2024,1,Trenes Argentinos CyL - Belgrano,200698.31,174499342.88
+2024,1,Trenes Argentinos CyL - Urquiza,45111.9,27698885.56
+2024,1,Trenes Argentinos CyL - San Martín,300630.38,189975496.2
+2024,2,Ferrosur Roca S.A.,241095.87,105482740.0
+2024,2,Ferroexpreso Pampeano S.A.,269750.63,114382727.75
+2024,2,Nuevo Central Argentino S.A.,453880.25,169990246.87
+2024,2,Trenes Argentinos CyL - Belgrano,216267.6,169621676.92
+2024,2,Trenes Argentinos CyL - Urquiza,25480.34,17615005.08
+2024,2,Trenes Argentinos CyL - San Martín,249112.82,176197260.7
+2024,3,Ferrosur Roca S.A.,229424.38,99166441.0
+2024,3,Ferroexpreso Pampeano S.A.,259280.3,112017966.75
+2024,3,Nuevo Central Argentino S.A.,519223.73,203673344.46
+2024,3,Trenes Argentinos CyL - Belgrano,208644.18,167830824.5
+2024,3,Trenes Argentinos CyL - Urquiza,44854.68,27066787.2
+2024,3,Trenes Argentinos CyL - San Martín,240505.29,141952195.3
+2024,4,Ferrosur Roca S.A.,235532.19,96431137.0
+2024,4,Ferroexpreso Pampeano S.A.,327021.03,143732137.76
+2024,4,Nuevo Central Argentino S.A.,523145.99,194715292.45
+2024,4,Trenes Argentinos CyL - Belgrano,175944.46,120455609.61
+2024,4,Trenes Argentinos CyL - Urquiza,42869.32,25793147.56
+2024,4,Trenes Argentinos CyL - San Martín,304279.77,173179757.72
+2024,5,Ferrosur Roca S.A.,308716.81,118346658.0
+2024,5,Ferroexpreso Pampeano S.A.,368836.15,158356139.71
+2024,5,Nuevo Central Argentino S.A.,597455.56,214641983.58
+2024,5,Trenes Argentinos CyL - Belgrano,239200.17,173060903.0
+2024,5,Trenes Argentinos CyL - Urquiza,37218.59,22956027.94
+2024,5,Trenes Argentinos CyL - San Martín,403020.74,199903209.89
+2024,6,Ferrosur Roca S.A.,295397.61,116918240.0
+2024,6,Ferroexpreso Pampeano S.A.,356106.91,155168799.41
+2024,6,Nuevo Central Argentino S.A.,629754.89,254499488.1
+2024,6,Trenes Argentinos CyL - Belgrano,253548.33,196480732.21
+2024,6,Trenes Argentinos CyL - Urquiza,44415.99,32152780.34
+2024,6,Trenes Argentinos CyL - San Martín,404666.42,204197436.38
+2024,7,Ferrosur Roca S.A.,357849.84,135634622.0
+2024,7,Ferroexpreso Pampeano S.A.,328267.23,144673247.08
+2024,7,Nuevo Central Argentino S.A.,681364.82,291029695.75
+2024,7,Trenes Argentinos CyL - Belgrano,265680.75,203487075.51
+2024,7,Trenes Argentinos CyL - Urquiza,54250.39,39078888.0
+2024,7,Trenes Argentinos CyL - San Martín,448204.97,216456286.6
+2024,8,Ferrosur Roca S.A.,372033.67,140850785.0
+2024,8,Ferroexpreso Pampeano S.A.,348074.77,148123295.58
+2024,8,Nuevo Central Argentino S.A.,530867.26,259490539.25
+2024,8,Trenes Argentinos CyL - Belgrano,244202.18,187067326.61
+2024,8,Trenes Argentinos CyL - Urquiza,35065.24,26890767.44
+2024,8,Trenes Argentinos CyL - San Martín,427636.6,233999875.86
+2024,9,Ferrosur Roca S.A.,363809.92,134353905.0
+2024,9,Ferroexpreso Pampeano S.A.,386401.94,159097768.66
+2024,9,Nuevo Central Argentino S.A.,499735.49,246845995.53
+2024,9,Trenes Argentinos CyL - Belgrano,260726.63,209951112.39
+2024,9,Trenes Argentinos CyL - Urquiza,28446.0,23065662.0
+2024,9,Trenes Argentinos CyL - San Martín,388297.53,200446106.09
+2024,10,Ferrosur Roca S.A.,334011.44,124498369.0
+2024,10,Ferroexpreso Pampeano S.A.,347990.68,141717984.55
+2024,10,Nuevo Central Argentino S.A.,623078.89,257802464.66
+2024,10,Trenes Argentinos CyL - Belgrano,241746.87,203343731.97
+2024,10,Trenes Argentinos CyL - Urquiza,40945.8,29533832.8
+2024,10,Trenes Argentinos CyL - San Martín,365613.46,211494048.54
+2024,11,Ferrosur Roca S.A.,352768.93,131179452.0
+2024,11,Ferroexpreso Pampeano S.A.,327461.16,133759196.02
+2024,11,Nuevo Central Argentino S.A.,493612.69,194757057.62
+2024,11,Trenes Argentinos CyL - Belgrano,226479.71,179249889.57
+2024,11,Trenes Argentinos CyL - Urquiza,38781.98,27447579.88
+2024,11,Trenes Argentinos CyL - San Martín,338522.7,199514393.33
+2024,12,Ferrosur Roca S.A.,330832.02,127630495.0
+2024,12,Ferroexpreso Pampeano S.A.,310537.75,136059833.21
+2024,12,Nuevo Central Argentino S.A.,580729.74,239763533.87
+2024,12,Trenes Argentinos CyL - Belgrano,200674.16,154988347.31
+2024,12,Trenes Argentinos CyL - Urquiza,46292.27,34399096.94
+2024,12,Trenes Argentinos CyL - San Martín,299329.63,181986175.44
+2024,1,Tren Patagónico S.A.,29542.0,2684940.6
+2024,2,Tren Patagónico S.A.,19964.0,2113825.2
+2024,3,Tren Patagónico S.A.,17845.0,1846132.5
+2024,4,Tren Patagónico S.A.,19320.0,1622880.0
+2024,5,Tren Patagónico S.A.,0.0,0.0
+2024,6,Tren Patagónico S.A.,0.0,0.0
+2024,7,Tren Patagónico S.A.,11720.0,984480.0
+2024,8,Tren Patagónico S.A.,8400.0,705600.0
+2024,9,Tren Patagónico S.A.,12600.0,1058400.0
+2024,10,Tren Patagónico S.A.,10680.0,897120.0
+2024,11,Tren Patagónico S.A.,11400.0,1176000.0
+2024,12,Tren Patagónico S.A.,20520.0,1723680.0
+2025,1,Ferrosur Roca S.A.,311289.89,121870372.0
+2025,1,Ferroexpreso Pampeano S.A.,295986.62,124999997.71
+2025,1,Nuevo Central Argentino S.A.,612934.77,258593132.16
+2025,1,Trenes Argentinos CyL - Belgrano,185192.83,135611113.57
+2025,1,Trenes Argentinos CyL - Urquiza,43072.02,29889188.12
+2025,1,Trenes Argentinos CyL - San Martín,332983.93,192323623.66
+2025,1,Tren Patagónico S.A.,18600.0,1562400.0
+2025,2,Ferrosur Roca S.A.,295217.08,109738141.0
+2025,2,Ferroexpreso Pampeano S.A.,282649.93,113850656.3
+2025,2,Nuevo Central Argentino S.A.,495758.68,210265798.23
+2025,2,Trenes Argentinos CyL - Belgrano,160747.42,122450368.48
+2025,2,Trenes Argentinos CyL - Urquiza,40838.8,27918083.2
+2025,2,Trenes Argentinos CyL - San Martín,300639.27,168959049.58
+2025,2,Tren Patagónico S.A.,15120.0,1270080.0
+2025,3,Ferrosur Roca S.A.,225704.32,72077761.0
+2025,3,Ferroexpreso Pampeano S.A.,114921.67,53278479.18
+2025,3,Nuevo Central Argentino S.A.,487680.69,184491847.76
+2025,3,Trenes Argentinos CyL - Belgrano,83165.26,52259456.5
+2025,3,Trenes Argentinos CyL - Urquiza,45333.02,29079640.12
+2025,3,Trenes Argentinos CyL - San Martín,275276.78,172019700.35
+2025,3,Tren Patagónico S.A.,4400.0,369600.0
+2025,4,Ferrosur Roca S.A.,263660.04,88682289.0
+2025,4,Ferroexpreso Pampeano S.A.,127075.14,47309414.65
+2025,4,Nuevo Central Argentino S.A.,522917.03,204034563.13
+2025,4,Trenes Argentinos CyL - Belgrano,137325.75,77352874.82
+2025,4,Trenes Argentinos CyL - Urquiza,51942.02,34650007.56
+2025,4,Trenes Argentinos CyL - San Martín,280355.14,170523274.29
+2025,4,Tren Patagónico S.A.,6560.0,551040.0
+2025,5,Ferrosur Roca S.A.,327531.44,110755758.0
+2025,5,Ferroexpreso Pampeano S.A.,207272.48,80857239.46
+2025,5,Nuevo Central Argentino S.A.,654181.42,259955492.38
+2025,5,Trenes Argentinos CyL - Belgrano,237571.45,169165209.36
+2025,5,Trenes Argentinos CyL - Urquiza,48081.68,31186024.96
+2025,5,Trenes Argentinos CyL - San Martín,318368.25,182931564.27
+2025,5,Tren Patagónico S.A.,16800.0,1411200.0
+2025,6,Ferrosur Roca S.A.,333017.42,109309348.0
+2025,6,Ferroexpreso Pampeano S.A.,333330.24,137543137.91
+2025,6,Nuevo Central Argentino S.A.,653806.14,252494927.31
+2025,6,Trenes Argentinos CyL - Belgrano,222418.14,174794354.83
+2025,6,Trenes Argentinos CyL - Urquiza,37794.66,25790447.96
+2025,6,Trenes Argentinos CyL - San Martín,386598.85,189988585.14
+2025,6,Tren Patagónico S.A.,12500.0,1055040.0
+2025,7,Ferrosur Roca S.A.,388070.44,123284176.0
+2025,7,Ferroexpreso Pampeano S.A.,362947.32,153040248.86
+2025,7,Nuevo Central Argentino S.A.,689440.56,289220593.85
+2025,7,Trenes Argentinos CyL - Belgrano,258249.64,210301027.42
+2025,7,Trenes Argentinos CyL - Urquiza,36745.12,24441770.56
+2025,7,Trenes Argentinos CyL - San Martín,426552.93,226437144.03
+2025,7,Tren Patagónico S.A.,4800.0,403200.0
+2025,8,Ferrosur Roca S.A.,382925.72,123026887.0
+2025,8,Ferroexpreso Pampeano S.A.,395359.37,152344661.76
+2025,8,Nuevo Central Argentino S.A.,664300.35,286380507.25
+2025,8,Trenes Argentinos CyL - Belgrano,257674.9,210824783.99
+2025,8,Trenes Argentinos CyL - Urquiza,39609.66,26570449.56
+2025,8,Trenes Argentinos CyL - San Martín,373259.49,189528983.84
+2025,8,Tren Patagónico S.A.,0.0,0.0
+2025,9,Ferrosur Roca S.A.,359941.35,118536639.0
+2025,9,Ferroexpreso Pampeano S.A.,307689.94,120863816.87
+2025,9,Nuevo Central Argentino S.A.,611506.81,254088557.22
+2025,9,Trenes Argentinos CyL - Belgrano,227784.26,192270435.5
+2025,9,Trenes Argentinos CyL - Urquiza,38052.5,22919251.16
+2025,9,Trenes Argentinos CyL - San Martín,341749.69,191975042.57
+2025,9,Tren Patagónico S.A.,0.0,0.0
+2025,10,Ferrosur Roca S.A.,379451.81,124931748.0
+2025,10,Ferroexpreso Pampeano S.A.,339729.09,136223640.15
+2025,10,Nuevo Central Argentino S.A.,607618.2,266881929.47
+2025,10,Trenes Argentinos CyL - Belgrano,266687.24,206062800.09
+2025,10,Trenes Argentinos CyL - Urquiza,40070.56,27706407.36
+2025,10,Trenes Argentinos CyL - San Martín,356918.91,192563608.46
+2025,10,Tren Patagónico S.A.,0.0,0.0
+2025,11,Ferrosur Roca S.A.,347280.71,116651913.0
+2025,11,Ferroexpreso Pampeano S.A.,285449.99,117828285.06
+2025,11,Nuevo Central Argentino S.A.,479484.7,201214854.56
+2025,11,Trenes Argentinos CyL - Belgrano,241448.07,179227692.48
+2025,11,Trenes Argentinos CyL - Urquiza,45118.31,31319192.09
+2025,11,Trenes Argentinos CyL - San Martín,324938.94,175398140.99
+2025,11,Tren Patagónico S.A.,0.0,0.0
+2025,12,Ferrosur Roca S.A.,308441.66,101651926.0
+2025,12,Ferroexpreso Pampeano S.A.,256380.36,106491126.62
+2025,12,Nuevo Central Argentino S.A.,497913.33,221561131.84
+2025,12,Trenes Argentinos CyL - Belgrano,194065.94,142741191.34
+2025,12,Trenes Argentinos CyL - Urquiza,36194.26,24164219.32
+2025,12,Trenes Argentinos CyL - San Martín,305857.01,176666121.5
+2025,12,Tren Patagónico S.A.,0.0,0.0
+2026,1,Ferrosur Roca S.A.,349109.24,125672043.0
+2026,1,Ferroexpreso Pampeano S.A.,277197.95,118989346.37
+2026,1,Nuevo Central Argentino S.A.,511935.05,226384070.21
+2026,1,Trenes Argentinos CyL - Belgrano,207509.85,151702335.12
+2026,1,Trenes Argentinos CyL - Urquiza,40556.53,27684497.58
+2026,1,Trenes Argentinos CyL - San Martín,297668.74,175112109.02
+2026,1,Tren Patagónico S.A.,0.0,0.0
+2026,2,Ferrosur Roca S.A.,287842.0,107980187.0
+2026,2,Ferroexpreso Pampeano S.A.,235344.71,95744979.63
+2026,2,Nuevo Central Argentino S.A.,430834.0,156386448.32
+2026,2,Trenes Argentinos CyL - Belgrano,175508.57,130485584.97
+2026,2,Trenes Argentinos CyL - Urquiza,35516.14,23569243.4
+2026,2,Trenes Argentinos CyL - San Martín,251760.7,146689186.32
+2026,2,Tren Patagónico S.A.,0.0,0.0
+2026,3,Ferrosur Roca S.A.,340803.19,127799960.0
+2026,3,Ferroexpreso Pampeano S.A.,267566.6,110575734.4
+2026,3,Nuevo Central Argentino S.A.,442285.0,159664623.0
+2026,3,Trenes Argentinos CyL - Belgrano,144762.9,104462036.52
+2026,3,Trenes Argentinos CyL - Urquiza,43184.83,28160417.06
+2026,3,Trenes Argentinos CyL - San Martín,281055.63,171147833.69
+2026,3,Tren Patagónico S.A.,0.0,0.0
+2026,4,Ferrosur Roca S.A.,309895.13,118901827.0
+2026,4,Ferroexpreso Pampeano S.A.,266004.53,111229706.33
+2026,4,Nuevo Central Argentino S.A.,476116.35,178717790.38
+2026,4,Trenes Argentinos CyL - Belgrano,139267.09,80631342.51
+2026,4,Trenes Argentinos CyL - Urquiza,47068.63,31307483.47
+2026,4,Trenes Argentinos CyL - San Martín,321468.05,180915129.83
+2026,4,Tren Patagónico S.A.,0.0,0.0
+2026,5,Ferrosur Roca S.A.,347358.61,131372549.0
+2026,5,Ferroexpreso Pampeano S.A.,315723.96,140838046.88
+2026,5,Nuevo Central Argentino S.A.,657136.94,260190851.98
+2026,5,Trenes Argentinos CyL - Belgrano,260122.67,197142166.29
+2026,5,Trenes Argentinos CyL - Urquiza,45661.41,29308989.34
+2026,5,Trenes Argentinos CyL - San Martín,406558.45,191792203.57
+2026,5,Tren Patagónico S.A.,15880.0,1333920.0
+2026,6,Ferrosur Roca S.A.,359476.07,134570879.0
+2026,6,Ferroexpreso Pampeano S.A.,340906.17,153247968.94
+2026,6,Nuevo Central Argentino S.A.,664947.89,283609364.27
+2026,6,Trenes Argentinos CyL - Belgrano,258642.13,191303499.75
+2026,6,Trenes Argentinos CyL - Urquiza,35844.7,25418288.2
+2026,6,Trenes Argentinos CyL - San Martín,390089.0,198448362.49
+2026,6,Tren Patagónico S.A.,20320.0,1706880.0
+2026,7,Ferrosur Roca S.A.,351804.76,125317509.0
+2026,7,Ferroexpreso Pampeano S.A.,310838.23,145338478.69
+2026,7,Nuevo Central Argentino S.A.,714995.24,297724580.13
+2026,7,Trenes Argentinos CyL - Belgrano,260256.92,207948451.66
+2026,7,Trenes Argentinos CyL - Urquiza,14547.68,11052590.08
+2026,7,Trenes Argentinos CyL - San Martín,396347.33,188428651.98
+2026,7,Tren Patagónico S.A.,12480.0,1048320.0
+2026,8,Ferrosur Roca S.A.,350523.16,127530360.0
+2026,8,Ferroexpreso Pampeano S.A.,334745.42,151219241.98
+2026,8,Nuevo Central Argentino S.A.,704263.5,274222602.3
+2026,8,Trenes Argentinos CyL - Belgrano,245937.8,195891675.55
+2026,8,Trenes Argentinos CyL - Urquiza,16539.02,9897808.0
+2026,8,Trenes Argentinos CyL - San Martín,403102.44,203559000.0
+2026,8,Tren Patagónico S.A.,20600.0,1730400.0
+2026,9,Ferrosur Roca S.A.,346003.99,127392826.0
+2026,9,Ferroexpreso Pampeano S.A.,291132.1,123780233.49
+2026,9,Nuevo Central Argentino S.A.,725888.81,285483450.43
+2026,9,Trenes Argentinos CyL - Belgrano,242372.12,192187129.93
+2026,9,Trenes Argentinos CyL - Urquiza,37376.63,27111000.0
+2026,9,Trenes Argentinos CyL - San Martín,433508.8,219108091.8
+2026,9,Tren Patagónico S.A.,26480.0,2224320.0
+2026,10,Ferrosur Roca S.A.,349875.0,135521539.0
+2026,10,Ferroexpreso Pampeano S.A.,306458.85,129469044.51
+2026,10,Nuevo Central Argentino S.A.,736303.45,288362087.16
+2026,10,Trenes Argentinos CyL - Belgrano,235110.14,189955981.31
+2026,10,Trenes Argentinos CyL - Urquiza,38757.02,26852397.32
+2026,10,Trenes Argentinos CyL - San Martín,429938.09,226069515.2
+2026,10,Tren Patagónico S.A.,22800.0,1915200.0
+2026,11,Ferrosur Roca S.A.,321685.98,122221410.0
+2026,11,Ferroexpreso Pampeano S.A.,302456.04,118876179.4
+2026,11,Nuevo Central Argentino S.A.,583531.42,245637567.32
+2026,11,Trenes Argentinos CyL - Belgrano,245543.26,200110600.74
+2026,11,Trenes Argentinos CyL - Urquiza,35602.24,24382931.44
+2026,11,Trenes Argentinos CyL - San Martín,406834.87,206648651.72
+2026,11,Tren Patagónico S.A.,8600.0,722400.0

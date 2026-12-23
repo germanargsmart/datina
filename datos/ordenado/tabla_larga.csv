@@ -52242,6 +52242,167 @@ AGLO,31 aglomerados urbanos,2T2023,estado_conyugal_separados_31_aglomerados,7.42
 AGLO,31 aglomerados urbanos,2T2024,estado_conyugal_separados_31_aglomerados,8.01,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
 AGLO,31 aglomerados urbanos,2T2025,estado_conyugal_separados_31_aglomerados,7.38,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
 AGLO,31 aglomerados urbanos,2T2026,estado_conyugal_separados_31_aglomerados,7.48,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+06,Buenos Aires,2023,red_vial_pavimentada_km,15018.0,kilómetros,Consejo Vial Federal
+10,Catamarca,2023,red_vial_pavimentada_km,2377.0,kilómetros,Consejo Vial Federal
+14,Córdoba,2023,red_vial_pavimentada_km,8034.0,kilómetros,Consejo Vial Federal
+18,Corrientes,2023,red_vial_pavimentada_km,2619.0,kilómetros,Consejo Vial Federal
+22,Chaco,2023,red_vial_pavimentada_km,1955.0,kilómetros,Consejo Vial Federal
+26,Chubut,2023,red_vial_pavimentada_km,2605.0,kilómetros,Consejo Vial Federal
+30,Entre Ríos,2023,red_vial_pavimentada_km,3637.0,kilómetros,Consejo Vial Federal
+34,Formosa,2023,red_vial_pavimentada_km,3764.0,kilómetros,Consejo Vial Federal
+38,Jujuy,2023,red_vial_pavimentada_km,1219.0,kilómetros,Consejo Vial Federal
+42,La Pampa,2023,red_vial_pavimentada_km,3659.0,kilómetros,Consejo Vial Federal
+46,La Rioja,2023,red_vial_pavimentada_km,3268.0,kilómetros,Consejo Vial Federal
+50,Mendoza,2023,red_vial_pavimentada_km,4532.0,kilómetros,Consejo Vial Federal
+54,Misiones,2023,red_vial_pavimentada_km,2139.0,kilómetros,Consejo Vial Federal
+58,Neuquén,2023,red_vial_pavimentada_km,2437.0,kilómetros,Consejo Vial Federal
+62,Río Negro,2023,red_vial_pavimentada_km,2713.0,kilómetros,Consejo Vial Federal
+66,Salta,2023,red_vial_pavimentada_km,2361.0,kilómetros,Consejo Vial Federal
+70,San Juan,2023,red_vial_pavimentada_km,2849.0,kilómetros,Consejo Vial Federal
+74,San Luis,2023,red_vial_pavimentada_km,4349.0,kilómetros,Consejo Vial Federal
+78,Santa Cruz,2023,red_vial_pavimentada_km,3167.0,kilómetros,Consejo Vial Federal
+82,Santa Fe,2023,red_vial_pavimentada_km,6409.0,kilómetros,Consejo Vial Federal
+86,Santiago del Estero,2023,red_vial_pavimentada_km,3955.0,kilómetros,Consejo Vial Federal
+90,Tucumán,2023,red_vial_pavimentada_km,1653.0,kilómetros,Consejo Vial Federal
+94,Tierra del Fuego,2023,red_vial_pavimentada_km,296.0,kilómetros,Consejo Vial Federal
+06,Buenos Aires,2023,red_vial_total_km,40798.0,kilómetros,Consejo Vial Federal
+10,Catamarca,2023,red_vial_total_km,4863.0,kilómetros,Consejo Vial Federal
+14,Córdoba,2023,red_vial_total_km,19659.0,kilómetros,Consejo Vial Federal
+18,Corrientes,2023,red_vial_total_km,6950.0,kilómetros,Consejo Vial Federal
+22,Chaco,2023,red_vial_total_km,7121.0,kilómetros,Consejo Vial Federal
+26,Chubut,2023,red_vial_total_km,7495.0,kilómetros,Consejo Vial Federal
+30,Entre Ríos,2023,red_vial_total_km,15224.0,kilómetros,Consejo Vial Federal
+34,Formosa,2023,red_vial_total_km,5412.0,kilómetros,Consejo Vial Federal
+38,Jujuy,2023,red_vial_total_km,5039.0,kilómetros,Consejo Vial Federal
+42,La Pampa,2023,red_vial_total_km,9467.0,kilómetros,Consejo Vial Federal
+46,La Rioja,2023,red_vial_total_km,7853.0,kilómetros,Consejo Vial Federal
+50,Mendoza,2023,red_vial_total_km,14643.0,kilómetros,Consejo Vial Federal
+54,Misiones,2023,red_vial_total_km,3601.0,kilómetros,Consejo Vial Federal
+58,Neuquén,2023,red_vial_total_km,8446.0,kilómetros,Consejo Vial Federal
+62,Río Negro,2023,red_vial_total_km,7858.0,kilómetros,Consejo Vial Federal
+66,Salta,2023,red_vial_total_km,8055.0,kilómetros,Consejo Vial Federal
+70,San Juan,2023,red_vial_total_km,7344.0,kilómetros,Consejo Vial Federal
+74,San Luis,2023,red_vial_total_km,9424.0,kilómetros,Consejo Vial Federal
+78,Santa Cruz,2023,red_vial_total_km,9542.0,kilómetros,Consejo Vial Federal
+82,Santa Fe,2023,red_vial_total_km,15559.0,kilómetros,Consejo Vial Federal
+86,Santiago del Estero,2023,red_vial_total_km,20537.0,kilómetros,Consejo Vial Federal
+90,Tucumán,2023,red_vial_total_km,2716.0,kilómetros,Consejo Vial Federal
+94,Tierra del Fuego,2023,red_vial_total_km,1383.0,kilómetros,Consejo Vial Federal
+00,Argentina,1993,pasajeros_trenes_amba,212082975.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1994,pasajeros_trenes_amba,246143027.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1995,pasajeros_trenes_amba,349618127.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1996,pasajeros_trenes_amba,416917841.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1997,pasajeros_trenes_amba,459263712.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1998,pasajeros_trenes_amba,479939858.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1999,pasajeros_trenes_amba,481037601.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2000,pasajeros_trenes_amba,477585480.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2001,pasajeros_trenes_amba,431941202.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2002,pasajeros_trenes_amba,358241045.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2003,pasajeros_trenes_amba,379208459.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2004,pasajeros_trenes_amba,397894919.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2005,pasajeros_trenes_amba,414603359.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2006,pasajeros_trenes_amba,434624523.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2007,pasajeros_trenes_amba,421934994.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2008,pasajeros_trenes_amba,448767910.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2009,pasajeros_trenes_amba,431574057.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2010,pasajeros_trenes_amba,419932220.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2011,pasajeros_trenes_amba,344314729.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2012,pasajeros_trenes_amba,282889307.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2013,pasajeros_trenes_amba,236491221.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2014,pasajeros_trenes_amba,266354355.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2015,pasajeros_trenes_amba,330347361.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2016,pasajeros_trenes_amba,358694192.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2017,pasajeros_trenes_amba,388220321.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2018,pasajeros_trenes_amba,424183532.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2019,pasajeros_trenes_amba,436265519.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2020,pasajeros_trenes_amba,141478296.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2021,pasajeros_trenes_amba,208990093.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2022,pasajeros_trenes_amba,333799203.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2023,pasajeros_trenes_amba,335662181.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2024,pasajeros_trenes_amba,326225433.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2025,pasajeros_trenes_amba,301159883.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1994,pasajeros_trenes_larga_distancia,2205105.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1995,pasajeros_trenes_larga_distancia,2322788.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1996,pasajeros_trenes_larga_distancia,2498276.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1997,pasajeros_trenes_larga_distancia,2579235.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1998,pasajeros_trenes_larga_distancia,2547169.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1999,pasajeros_trenes_larga_distancia,2446647.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2000,pasajeros_trenes_larga_distancia,2343617.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2001,pasajeros_trenes_larga_distancia,1911053.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2002,pasajeros_trenes_larga_distancia,1746165.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2003,pasajeros_trenes_larga_distancia,2402343.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2004,pasajeros_trenes_larga_distancia,2530825.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2005,pasajeros_trenes_larga_distancia,2497835.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2006,pasajeros_trenes_larga_distancia,2478728.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2007,pasajeros_trenes_larga_distancia,2153692.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2008,pasajeros_trenes_larga_distancia,1979197.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2009,pasajeros_trenes_larga_distancia,1608387.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2010,pasajeros_trenes_larga_distancia,1865689.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2011,pasajeros_trenes_larga_distancia,1777382.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2012,pasajeros_trenes_larga_distancia,1639287.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2013,pasajeros_trenes_larga_distancia,1318100.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2014,pasajeros_trenes_larga_distancia,1295288.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2015,pasajeros_trenes_larga_distancia,1363025.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2016,pasajeros_trenes_larga_distancia,911530.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2017,pasajeros_trenes_larga_distancia,870449.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2018,pasajeros_trenes_larga_distancia,1037664.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2019,pasajeros_trenes_larga_distancia,1395774.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2020,pasajeros_trenes_larga_distancia,531969.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2021,pasajeros_trenes_larga_distancia,1661407.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2022,pasajeros_trenes_larga_distancia,2200534.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2023,pasajeros_trenes_larga_distancia,2062781.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2024,pasajeros_trenes_larga_distancia,1706488.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2025,pasajeros_trenes_larga_distancia,1258413.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2008,pasajeros_trenes_regionales,145615.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2009,pasajeros_trenes_regionales,214553.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2010,pasajeros_trenes_regionales,218319.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2011,pasajeros_trenes_regionales,278502.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2012,pasajeros_trenes_regionales,246349.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2013,pasajeros_trenes_regionales,298599.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2014,pasajeros_trenes_regionales,376815.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2015,pasajeros_trenes_regionales,1457941.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2016,pasajeros_trenes_regionales,2183637.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2017,pasajeros_trenes_regionales,2297828.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2018,pasajeros_trenes_regionales,2036792.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2019,pasajeros_trenes_regionales,1686271.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2020,pasajeros_trenes_regionales,335497.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2021,pasajeros_trenes_regionales,316499.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2022,pasajeros_trenes_regionales,792803.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2023,pasajeros_trenes_regionales,1478994.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2024,pasajeros_trenes_regionales,2232994.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2025,pasajeros_trenes_regionales,1974237.0,pasajeros,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1994,cargas_trenes_toneladas,12035692.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1995,cargas_trenes_toneladas,15192465.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1996,cargas_trenes_toneladas,17013464.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1997,cargas_trenes_toneladas,18907755.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1998,cargas_trenes_toneladas,18828477.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,1999,cargas_trenes_toneladas,17487356.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2000,cargas_trenes_toneladas,16264914.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2001,cargas_trenes_toneladas,16955984.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2002,cargas_trenes_toneladas,17468738.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2003,cargas_trenes_toneladas,20606592.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2004,cargas_trenes_toneladas,21719262.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2005,cargas_trenes_toneladas,23440716.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2006,cargas_trenes_toneladas,23916979.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2007,cargas_trenes_toneladas,24926841.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2008,cargas_trenes_toneladas,23787884.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2009,cargas_trenes_toneladas,20961836.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2010,cargas_trenes_toneladas,23887885.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2011,cargas_trenes_toneladas,24547857.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2012,cargas_trenes_toneladas,22318996.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2013,cargas_trenes_toneladas,21088855.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2014,cargas_trenes_toneladas,19668281.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2015,cargas_trenes_toneladas,18488284.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2016,cargas_trenes_toneladas,19399845.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2017,cargas_trenes_toneladas,19036548.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2018,cargas_trenes_toneladas,19000194.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2019,cargas_trenes_toneladas,21715937.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2020,cargas_trenes_toneladas,20808181.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2021,cargas_trenes_toneladas,24601372.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2022,cargas_trenes_toneladas,24173792.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2023,cargas_trenes_toneladas,19073864.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2024,cargas_trenes_toneladas,21633066.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
+00,Argentina,2025,cargas_trenes_toneladas,21286329.0,toneladas,Comisión Nacional de Regulación del Transporte (CNRT)
 02,CABA,1S2026,pobreza_aglomerados_de_la_provincia,11.1,% de la población,"INDEC, Encuesta Permanente de Hogares (cálculo propio con los aglomerados de cada provincia)"
 06,Buenos Aires,1S2026,pobreza_aglomerados_de_la_provincia,36.0049,% de la población,"INDEC, Encuesta Permanente de Hogares (cálculo propio con los aglomerados de cada provincia)"
 10,Catamarca,1S2026,pobreza_aglomerados_de_la_provincia,37.3,% de la población,"INDEC, Encuesta Permanente de Hogares (cálculo propio con los aglomerados de cada provincia)"

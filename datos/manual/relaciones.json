@@ -915,6 +915,56 @@
     "Registros civiles de cada provincia, e INDEC, proyecciones de población",
     "Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
    ]
+  },
+  {
+   "id": "org:cvf",
+   "nombre": "Consejo Vial Federal",
+   "sigla": "CVF",
+   "depende": "Vialidad Nacional y las vialidades de las provincias",
+   "url": "https://www.cvf.gov.ar/wp/red-vial-nacional/",
+   "alias": [
+    "Consejo Vial Federal"
+   ]
+  },
+  {
+   "id": "org:cnrt",
+   "nombre": "Comisión Nacional de Regulación del Transporte",
+   "sigla": "CNRT",
+   "depende": "Secretaría de Transporte",
+   "url": "https://www.argentina.gob.ar/transporte/cnrt",
+   "alias": [
+    "Comisión Nacional de Regulación del Transporte (CNRT)"
+   ]
+  },
+  {
+   "id": "org:vialidad",
+   "nombre": "Dirección Nacional de Vialidad",
+   "sigla": "DNV",
+   "depende": "Ministerio de Economía",
+   "url": "https://www.argentina.gob.ar/obras-publicas/vialidad-nacional",
+   "alias": [
+    "Dirección Nacional de Vialidad"
+   ]
+  },
+  {
+   "id": "org:cepal",
+   "nombre": "Comisión Económica para América Latina y el Caribe",
+   "sigla": "CEPAL",
+   "depende": "Naciones Unidas",
+   "url": "https://www.cepal.org",
+   "alias": [
+    "CEPAL"
+   ]
+  },
+  {
+   "id": "org:estudios-trenes",
+   "nombre": "Estudios sobre los ferrocarriles de Benedetti, Müller y Regalsky",
+   "sigla": "",
+   "depende": "Universidades y congresos",
+   "url": "https://www.iade.org.ar/system/files/2850-6089-1-sm.pdf",
+   "alias": [
+    "Benedetti, con datos de Roccatagliata y de la Secretaría de Transporte"
+   ]
   }
  ],
  "conjuntos": [
@@ -3571,6 +3621,131 @@
     "contiene": "pd.read_csv(DVC / \"eph_historia.csv\")"
    },
    "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+  },
+  {
+   "id": "ds:manual/red_vial.csv",
+   "nombre": "Kilómetros de la red nacional y de las redes provinciales por provincia y superficie, transcriptos de los cuadros del Consejo Vial Federal",
+   "fuente": "org:cvf",
+   "ruta": "datos/manual/transporte/red_vial.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "tyr_v = pd.read_csv(TYR / \"red_vial.csv\""
+   },
+   "url": "https://www.cvf.gov.ar/wp/red-vial-nacional/"
+  },
+  {
+   "id": "ds:manual/red_nacional_historia.csv",
+   "nombre": "Kilómetros de la red vial nacional por superficie, 1940 a 1996, transcriptos de un estudio de la CEPAL",
+   "fuente": "org:cepal",
+   "ruta": "datos/manual/transporte/red_nacional_historia.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "vial_historia = pd.concat([pd.read_csv(TYR / \"red_nacional_historia.csv\")"
+   },
+   "url": "https://repositorio.cepal.org/server/api/core/bitstreams/e2c7aee1-dc38-41c2-9237-a6eec4af0c58/content"
+  },
+  {
+   "id": "ds:manual/rutas_nacionales.csv",
+   "nombre": "Kilómetros de cada ruta nacional en cada provincia, medidos sobre el mapa de Vialidad Nacional",
+   "fuente": "org:vialidad",
+   "ruta": "datos/manual/transporte/rutas_nacionales.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "tyr_r = pd.read_csv(TYR / \"rutas_nacionales.csv\""
+   }
+  },
+  {
+   "id": "ds:manual/vias_historia.csv",
+   "nombre": "Kilómetros de vías de tren por año, transcriptos de tres estudios, cada uno con su dirección",
+   "fuente": "org:estudios-trenes",
+   "ruta": "datos/manual/transporte/vias_historia.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "tyr_h = pd.read_csv(TYR / \"vias_historia.csv\")"
+   },
+   "url": "https://www.iade.org.ar/system/files/2850-6089-1-sm.pdf"
+  },
+  {
+   "id": "ds:manual/vias_provincias.csv",
+   "nombre": "Kilómetros de vías activas, abandonadas y desmanteladas por provincia, medidos sobre el mapa del IGN",
+   "fuente": "org:ign",
+   "ruta": "datos/manual/transporte/vias_provincias.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "trenes_vias_provincias = pd.read_csv(TYR / \"vias_provincias.csv\""
+   }
+  },
+  {
+   "id": "ds:manual/trenes_red_cargas.csv",
+   "nombre": "Kilómetros de vías en explotación y sin operación de cada empresa de cargas, transcriptos del informe de la CNRT",
+   "fuente": "org:cnrt",
+   "ruta": "datos/manual/transporte/trenes_red_cargas.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "trenes_operadores = pd.read_csv(TYR / \"trenes_red_cargas.csv\")"
+   },
+   "url": "https://www.argentina.gob.ar/sites/default/files/datos_generales_de_cargas_-_2025.pdf"
+  },
+  {
+   "id": "ds:transporte.topo.json",
+   "nombre": "Trazado simplificado de las rutas nacionales y de las vías de tren, para los mapas",
+   "fuente": "org:ign",
+   "ruta": "sitio/datos/transporte.topo.json",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/transporte_mapa.py",
+    "contiene": "SALIDA = RAIZ / \"sitio\" / \"datos\" / \"transporte.topo.json\""
+   }
+  },
+  {
+   "id": "ds:ciam_superficie_provincias.csv",
+   "nombre": "Superficie de cada provincia",
+   "fuente": "org:ciam",
+   "ruta": "datos/crudo/ciam_superficie_provincias.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"ciam_superficie_provincias.csv\": \"https://ciam"
+   },
+   "url": "https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=596"
+  },
+  {
+   "id": "ds:cnrt_trenes_cargas.csv",
+   "nombre": "Toneladas transportadas en tren por mes y empresa, desde 1994",
+   "fuente": "org:cnrt",
+   "ruta": "datos/crudo/cnrt_trenes_cargas.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"cnrt_trenes_cargas.csv\": (["
+   },
+   "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+  },
+  {
+   "id": "ds:cnrt_trenes_amba.csv",
+   "nombre": "Pasajeros pagos de cada línea de trenes del área metropolitana por mes, desde 1993",
+   "fuente": "org:cnrt",
+   "ruta": "datos/crudo/cnrt_trenes_amba.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"cnrt_trenes_amba.csv\": (["
+   },
+   "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+  },
+  {
+   "id": "ds:cnrt_trenes_interurbanos.csv",
+   "nombre": "Pasajeros de los trenes de larga distancia, regionales y turísticos, desde 1994",
+   "fuente": "org:cnrt",
+   "ruta": "datos/crudo/cnrt_trenes_interurbanos.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"cnrt_trenes_interurbanos.csv\": (["
+   },
+   "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
   }
  ],
  "aristas": [
@@ -10497,6 +10672,244 @@
     }
    ],
    "tabla": "hijos_padres_separados"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/red_vial.csv",
+   "a": "f-red-vial",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "tyr_v = pd.read_csv(TYR / \"red_vial.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"vial_red\": vial_red,"
+    }
+   ],
+   "tabla": "vial_red"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/red_nacional_historia.csv",
+   "a": "f-red-vial-historia",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "vial_historia = pd.concat([pd.read_csv(TYR / \"red_nacional_historia.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"vial_historia\": vial_historia,"
+    }
+   ],
+   "tabla": "vial_historia"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/red_vial.csv",
+   "a": "f-red-vial-historia",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "tyr_v = pd.read_csv(TYR / \"red_vial.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"vial_historia\": vial_historia,"
+    }
+   ],
+   "tabla": "vial_historia"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/rutas_nacionales.csv",
+   "a": "f-rutas-nacionales",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "tyr_r = pd.read_csv(TYR / \"rutas_nacionales.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"vial_rutas\": vial_rutas,"
+    }
+   ],
+   "tabla": "vial_rutas"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:transporte.topo.json",
+   "a": "f-rutas-nacionales",
+   "evidencia": [
+    {
+     "archivo": "scripts/partes/movilidad.js",
+     "contiene": "d3.json(RAIZ + \"datos/transporte.topo.json\")"
+    },
+    {
+     "archivo": "scripts/partes/movilidad.js",
+     "contiene": "capa: \"rutas\""
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/red_vial.csv",
+   "a": "f-red-vial-provincias",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "tyr_v = pd.read_csv(TYR / \"red_vial.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"vial_provincias\": vial_provincias,"
+    }
+   ],
+   "tabla": "vial_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:ciam_superficie_provincias.csv",
+   "a": "f-red-vial-provincias",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "tyr_s = pd.read_csv(CRUDO / \"ciam_superficie_provincias.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"vial_provincias\": vial_provincias,"
+    }
+   ],
+   "tabla": "vial_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/vias_historia.csv",
+   "a": "f-vias-historia",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "tyr_h = pd.read_csv(TYR / \"vias_historia.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"trenes_vias\": trenes_vias,"
+    }
+   ],
+   "tabla": "trenes_vias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/red_nacional_historia.csv",
+   "a": "f-vias-historia",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "vial_historia = pd.concat([pd.read_csv(TYR / \"red_nacional_historia.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"trenes_vias\": trenes_vias,"
+    }
+   ],
+   "tabla": "trenes_vias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/vias_provincias.csv",
+   "a": "f-vias-mapa",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "trenes_vias_provincias = pd.read_csv(TYR / \"vias_provincias.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"trenes_vias_provincias\": trenes_vias_provincias,"
+    }
+   ],
+   "tabla": "trenes_vias_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:transporte.topo.json",
+   "a": "f-vias-mapa",
+   "evidencia": [
+    {
+     "archivo": "scripts/partes/movilidad.js",
+     "contiene": "d3.json(RAIZ + \"datos/transporte.topo.json\")"
+    },
+    {
+     "archivo": "scripts/partes/movilidad.js",
+     "contiene": "capa: \"vias\""
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:cnrt_trenes_amba.csv",
+   "a": "f-trenes-pasajeros",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "tyr_a = pd.read_csv(CRUDO / \"cnrt_trenes_amba.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"trenes_pasajeros\": trenes_pasajeros,"
+    }
+   ],
+   "tabla": "trenes_pasajeros"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:cnrt_trenes_interurbanos.csv",
+   "a": "f-trenes-pasajeros",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "tyr_i = pd.read_csv(CRUDO / \"cnrt_trenes_interurbanos.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"trenes_pasajeros\": trenes_pasajeros,"
+    }
+   ],
+   "tabla": "trenes_pasajeros"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:cnrt_trenes_cargas.csv",
+   "a": "f-trenes-cargas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "tyr_c = pd.read_csv(CRUDO / \"cnrt_trenes_cargas.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"trenes_cargas\": trenes_cargas,"
+    }
+   ],
+   "tabla": "trenes_cargas"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/trenes_red_cargas.csv",
+   "a": "f-trenes-cargas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "trenes_operadores = pd.read_csv(TYR / \"trenes_red_cargas.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"trenes_operadores\": trenes_operadores,"
+    }
+   ],
+   "tabla": "trenes_operadores"
   }
  ],
  "fichas": {
@@ -11144,6 +11557,24 @@
   },
   "f-hijos-separados": {
    "variables": []
+  },
+  "f-red-vial-provincias": {
+   "variables": [
+    "red_vial_pavimentada_km",
+    "red_vial_total_km"
+   ]
+  },
+  "f-trenes-pasajeros": {
+   "variables": [
+    "pasajeros_trenes_amba",
+    "pasajeros_trenes_larga_distancia",
+    "pasajeros_trenes_regionales"
+   ]
+  },
+  "f-trenes-cargas": {
+   "variables": [
+    "cargas_trenes_toneladas"
+   ]
   }
  }
 }

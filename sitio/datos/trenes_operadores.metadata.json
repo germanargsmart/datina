@@ -1,0 +1,64 @@
+{
+ "tabla": "trenes_operadores.csv",
+ "titulo": "¿Cuánta carga llevan los trenes y cuántas de sus vías se usan?",
+ "descripcion": "Toneladas transportadas por año en los trenes de carga, 1994 a 2025, y kilómetros de vías en uso y sin operación de cada empresa, 2025",
+ "seccion": "Movilidad",
+ "ficha": "https://datina.com.ar/movilidad#f-trenes-cargas",
+ "fuente": "Comisión Nacional de Regulación del Transporte (CNRT).",
+ "organismos": [
+  "CNRT (Comisión Nacional de Regulación del Transporte)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "2025",
+ "anio_desde": 2025,
+ "anio_hasta": 2025,
+ "filas": 7,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "2025"
+  },
+  {
+   "nombre": "operador",
+   "tipo": "Texto",
+   "valores": "7 valores distintos"
+  },
+  {
+   "nombre": "km_en_explotacion",
+   "tipo": "Número",
+   "valores": "1.108 a 4.233"
+  },
+  {
+   "nombre": "km_sin_operacion",
+   "tipo": "Número",
+   "valores": "466 a 3.329"
+  },
+  {
+   "nombre": "total_km",
+   "tipo": "Número",
+   "valores": "1.769 a 7.562"
+  },
+  {
+   "nombre": "pct_sin_operacion",
+   "tipo": "Número",
+   "valores": "26,34 a 59,58"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/transporte/trenes_red_cargas.csv",
+   "nombre": "Kilómetros de vías en explotación y sin operación de cada empresa de cargas, transcriptos del informe de la CNRT",
+   "organismo": "CNRT",
+   "armado": "2026-12-23",
+   "url": "https://www.argentina.gob.ar/sites/default/files/datos_generales_de_cargas_-_2025.pdf"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuánta carga llevan los trenes y cuántas de sus vías se usan? Con datos de Comisión Nacional de Regulación del Transporte (CNRT). https://datina.com.ar/movilidad#f-trenes-cargas. Consultado el día de la consulta.",
+ "datos_actualizados": "16/12/2026"
+}

@@ -981,17 +981,27 @@
     },
     "movilidad": {
       "titulo": "Transportation",
-      "descripcion": "Transportation: How much is public transit used, how many cars and motorcycles are registered and how much does gasoline cost? Every figure comes with its source, its period and a downloadable table.",
+      "descripcion": "Transportation: How much is public transit used, how many cars are registered, how much does gasoline cost and how many kilometers of roads and railroad track are there? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-sube",
         "f-patentes",
         "f-patentes-prov",
-        "f-combustibles"
+        "f-combustibles",
+        "f-red-vial",
+        "f-red-vial-historia",
+        "f-rutas-nacionales",
+        "f-red-vial-provincias",
+        "f-vias-historia",
+        "f-vias-mapa",
+        "f-trenes-pasajeros",
+        "f-trenes-cargas"
       ],
       "resumen": [
         "sube",
         "autos",
-        "combustibles"
+        "combustibles",
+        "vial",
+        "trenes"
       ],
       "js": [
         "TX.sube",
@@ -1001,12 +1011,12 @@
       ],
       "textos": [
         [
-          "96b37d91",
-          "How much is public transit used, how many cars and motorcycles are registered and how much does gasoline cost?"
+          "b42718a8",
+          "How much is public transit used, how many cars are registered, how much does gasoline cost and how many kilometers of roads and railroad track are there?"
         ],
         [
-          "a5a7616f",
-          "The charts on this page show how many SUBE fare cards are used each day on buses, trains and the subway, how many new cars and motorcycles are registered each year and in each province, and how much gasoline and diesel cost at the pump."
+          "fe97fe3e",
+          "The charts on this page show how many SUBE fare cards are used each day on buses, trains and the subway, how many new cars and motorcycles are registered each year and in each province, and how much gasoline and diesel cost at the pump. They also show how many kilometers of roads and railroad track there are, where they run, how they have changed, and how much freight and how many passengers trains carry."
         ],
         [
           "34e7a8d6",
@@ -1572,7 +1582,15 @@
     "CLAVE.f-divorcios-duracion",
     "CLAVE.f-estado-conyugal",
     "CLAVE.f-separados-aglomerados",
-    "CLAVE.f-hijos-separados"
+    "CLAVE.f-hijos-separados",
+    "CLAVE.f-red-vial",
+    "CLAVE.f-red-vial-historia",
+    "CLAVE.f-rutas-nacionales",
+    "CLAVE.f-red-vial-provincias",
+    "CLAVE.f-vias-historia",
+    "CLAVE.f-vias-mapa",
+    "CLAVE.f-trenes-pasajeros",
+    "CLAVE.f-trenes-cargas"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -2042,7 +2060,10 @@
     "Capítulos de esta página": "Chapters on this page",
     "Mortalidad y sus causas": "Mortality and its causes",
     "Nacimientos y edades": "Births and ages",
-    "Matrimonios y divorcios": "Marriages and divorces"
+    "Matrimonios y divorcios": "Marriages and divorces",
+    "Transporte público y vehículos": "Public transit and vehicles",
+    "Rutas": "Roads",
+    "Trenes": "Trains"
   },
   "ui": {
     "Medida": "Measure",
@@ -2193,7 +2214,10 @@
     "Base": "Base",
     "Vista del relieve": "Terrain view",
     "Puestos de trabajo, por trimestre (CSV)": "Jobs, by quarter (CSV)",
-    "Registrados por modalidad, por mes (CSV)": "Registered workers by type, by month (CSV)"
+    "Registrados por modalidad, por mes (CSV)": "Registered workers by type, by month (CSV)",
+    "Ruta nacional": "National highway",
+    "Toneladas por año (CSV)": "Metric tons per year (CSV)",
+    "Vías de cada empresa (CSV)": "Each company's track (CSV)"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -3596,6 +3620,117 @@
       "margen_2016_2019": "Margin of error, 2016 through 2019 (points)",
       "miles_de_chicos": "Children (thousands)",
       "encuestados": "Survey responses"
+    },
+    "f-red-vial": {
+      "pavimento (km)": "Paved (km)",
+      "pavimento (%)": "Paved (%)",
+      "ripio (km)": "Gravel (km)",
+      "ripio (%)": "Gravel (%)",
+      "tierra (km)": "Dirt (km)",
+      "tierra (%)": "Dirt (%)",
+      "total (km)": "Total (km)",
+      "red": "Network",
+      "pavimento": "Paved (km)",
+      "ripio": "Gravel (km)",
+      "tierra": "Dirt (km)",
+      "total": "Total (km)",
+      "pct_pavimento": "Paved (%)",
+      "pct_ripio": "Gravel (%)",
+      "pct_tierra": "Dirt (%)"
+    },
+    "f-red-vial-historia": {
+      "pavimento (km)": "Paved (km)",
+      "pavimento (%)": "Paved (%)",
+      "ripio (km)": "Gravel (km)",
+      "tierra (km)": "Dirt (km)",
+      "año": "Year",
+      "total (km)": "Total (km)",
+      "anio": "Year",
+      "pavimento": "Paved (km)",
+      "ripio": "Gravel (km)",
+      "tierra": "Dirt (km)",
+      "total": "Total (km)",
+      "pct_pavimento": "Paved (%)"
+    },
+    "f-rutas-nacionales": {
+      "ruta nacional": "National highway",
+      "largo en el mapa (km)": "Length on the map (km)",
+      "cantidad de provincias": "Number of provinces",
+      "por dónde pasa": "Where it goes",
+      "ruta": "National highway",
+      "km": "Length on the map (km)",
+      "provincias": "Number of provinces",
+      "recorrido": "Where it goes"
+    },
+    "f-red-vial-provincias": {
+      "pavimento (km)": "Paved (km)",
+      "pavimento de rutas nacionales (km)": "Paved national highways (km)",
+      "pavimento de rutas provinciales (km)": "Paved provincial roads (km)",
+      "ripio (km)": "Gravel (km)",
+      "tierra (km)": "Dirt (km)",
+      "total (km)": "Total (km)",
+      "pavimento (%)": "Paved (%)",
+      "superficie (km²)": "Land area (km²)",
+      "pavimento cada 1.000 km² (km)": "Paved roads per 1,000 km² (km)",
+      "pavimento_km": "Paved (km)",
+      "ripio_km": "Gravel (km)",
+      "tierra_km": "Dirt (km)",
+      "total_km": "Total (km)",
+      "pavimento_nacional_km": "Paved national highways (km)",
+      "pavimento_provincial_km": "Paved provincial roads (km)",
+      "pct_pavimento": "Paved (%)",
+      "superficie_km2": "Land area (km²)",
+      "pavimento_km_cada_1000_km2": "Paved roads per 1,000 km² (km)"
+    },
+    "f-vias-historia": {
+      "año": "Year",
+      "vías, según Benedetti (km)": "Track, per Benedetti (km)",
+      "vías, según Müller (km)": "Track, per Müller (km)",
+      "vías, según Regalsky (km)": "Track, per Regalsky (km)",
+      "rutas nacionales pavimentadas (km)": "Paved national highways (km)",
+      "anio": "Year",
+      "vias_km": "Track, per Benedetti (km)",
+      "vias_km_muller": "Track, per Müller (km)",
+      "vias_km_regalsky": "Track, per Regalsky (km)",
+      "rutas_nacionales_pavimentadas_km": "Paved national highways (km)"
+    },
+    "f-vias-mapa": {
+      "activas (km)": "Active (km)",
+      "abandonadas (km)": "Abandoned (km)",
+      "desmanteladas (km)": "Dismantled (km)",
+      "total (km)": "Total (km)",
+      "activas_km": "Active (km)",
+      "abandonadas_km": "Abandoned (km)",
+      "desmanteladas_km": "Dismantled (km)",
+      "total_km": "Total (km)"
+    },
+    "f-trenes-pasajeros": {
+      "año": "Year",
+      "área metropolitana": "Metropolitan area (passengers)",
+      "larga distancia": "Long-distance (passengers)",
+      "regionales": "Regional (passengers)",
+      "turísticos": "Tourist trains (passengers)",
+      "anio": "Year",
+      "amba": "Metropolitan area (passengers)",
+      "larga_distancia": "Long-distance (passengers)",
+      "turisticos": "Tourist trains (passengers)"
+    },
+    "f-trenes-cargas": {
+      "año": "Year",
+      "empresa": "Company",
+      "en uso (km)": "In use (km)",
+      "sin operación (km)": "Out of operation (km)",
+      "total (km)": "Total (km)",
+      "sin operación (%)": "Out of operation (%)",
+      "toneladas": "Metric tons",
+      "toneladas-kilómetro": "Metric ton-kilometers",
+      "anio": "Year",
+      "operador": "Company",
+      "km_en_explotacion": "In use (km)",
+      "km_sin_operacion": "Out of operation (km)",
+      "total_km": "Total (km)",
+      "pct_sin_operacion": "Out of operation (%)",
+      "toneladas_km": "Metric ton-kilometers"
     }
   },
   "tal_cual": {
@@ -3681,6 +3816,9 @@
     "f-divorcios-duracion": [
       "ubicacion",
       "direccion"
+    ],
+    "f-red-vial": [
+      "red"
     ]
   },
   "leyes": {
@@ -5159,7 +5297,74 @@
     "sentencias": "rulings",
     "sentencias firmes": "final rulings",
     "trámites en el Registro Civil": "civil registry procedures",
-    "toda la ciudad": "entire city"
+    "toda la ciudad": "entire city",
+    "Santa Cruz, Chubut, Río Negro, Neuquén, Mendoza, San Juan, La Rioja, Catamarca, Tucumán, Salta, Jujuy": "Santa Cruz, Chubut, Río Negro, Neuquén, Mendoza, San Juan, La Rioja, Catamarca, Tucumán, Salta, Jujuy",
+    "Buenos Aires, Río Negro, Chubut, Santa Cruz, Tierra del Fuego": "Buenos Aires Province, Río Negro, Chubut, Santa Cruz, Tierra del Fuego",
+    "Buenos Aires, Santa Fe, Córdoba, Santiago del Estero, Tucumán, Salta, Jujuy": "Buenos Aires Province, Santa Fe, Córdoba, Santiago del Estero, Tucumán, Salta, Jujuy",
+    "Buenos Aires, Entre Ríos, Corrientes, Misiones": "Buenos Aires Province, Entre Ríos, Corrientes, Misiones",
+    "Santa Fe, Santiago del Estero, Tucumán, Salta, Jujuy": "Santa Fe, Santiago del Estero, Tucumán, Salta, Jujuy",
+    "Buenos Aires, Santa Fe, Córdoba, San Luis, Mendoza": "Buenos Aires Province, Santa Fe, Córdoba, San Luis, Mendoza",
+    "Entre Ríos, Corrientes, Misiones": "Entre Ríos, Corrientes, Misiones",
+    "Buenos Aires, La Pampa, San Luis, Mendoza": "Buenos Aires Province, La Pampa, San Luis, Mendoza",
+    "Santa Fe, Chaco, Formosa": "Santa Fe, Chaco, Formosa",
+    "Córdoba, La Rioja, Catamarca, Tucumán": "Córdoba, La Rioja, Catamarca, Tucumán",
+    "Buenos Aires, Córdoba, Santa Fe": "Buenos Aires Province, Córdoba, Santa Fe",
+    "Córdoba, Catamarca, La Rioja": "Córdoba, Catamarca, La Rioja",
+    "Corrientes, Chaco, Santiago del Estero, Salta": "Corrientes, Chaco, Santiago del Estero, Salta",
+    "Buenos Aires, La Pampa, Córdoba": "Buenos Aires Province, La Pampa, Córdoba",
+    "Buenos Aires, Santa Fe, Córdoba, San Luis": "Buenos Aires Province, Santa Fe, Córdoba, San Luis",
+    "Buenos Aires, La Pampa, Río Negro, Neuquén": "Buenos Aires Province, La Pampa, Río Negro, Neuquén",
+    "Formosa, Salta": "Formosa, Salta",
+    "La Pampa, Mendoza": "La Pampa, Mendoza",
+    "Buenos Aires": "Buenos Aires Province",
+    "Río Negro": "Río Negro",
+    "Buenos Aires, La Pampa": "Buenos Aires Province, La Pampa",
+    "Chubut": "Chubut",
+    "Santa Cruz": "Santa Cruz",
+    "Formosa": "Formosa",
+    "Córdoba, San Luis, San Juan": "Córdoba, San Luis, San Juan",
+    "San Luis, Mendoza": "San Luis, Mendoza",
+    "La Rioja, San Juan": "La Rioja, San Juan",
+    "La Rioja": "La Rioja",
+    "San Luis, La Rioja, Catamarca": "San Luis, La Rioja, Catamarca",
+    "Neuquén, Río Negro": "Neuquén, Río Negro",
+    "Chaco, Santiago del Estero": "Chaco, Santiago del Estero",
+    "Mendoza, San Juan": "Mendoza, San Juan",
+    "Santa Fe, Córdoba": "Santa Fe, Córdoba",
+    "Río Negro, La Pampa": "Río Negro, La Pampa",
+    "Catamarca, Santiago del Estero, Tucumán": "Catamarca, Santiago del Estero, Tucumán",
+    "La Pampa": "La Pampa",
+    "Salta, Jujuy": "Salta, Jujuy",
+    "Córdoba": "Córdoba",
+    "Entre Ríos, Corrientes": "Entre Ríos, Corrientes",
+    "Santa Fe, Santiago del Estero": "Santa Fe, Santiago del Estero",
+    "Jujuy, Salta": "Jujuy, Salta",
+    "Entre Ríos": "Entre Ríos",
+    "Corrientes": "Corrientes",
+    "Buenos Aires, Santa Fe": "Buenos Aires Province, Santa Fe",
+    "Salta": "Salta",
+    "Santiago del Estero, Catamarca, Tucumán": "Santiago del Estero, Catamarca, Tucumán",
+    "San Juan, Mendoza": "San Juan, Mendoza",
+    "Misiones": "Misiones",
+    "Mendoza": "Mendoza",
+    "San Luis": "San Luis",
+    "La Pampa, Río Negro": "La Pampa, Río Negro",
+    "La Rioja, Córdoba": "La Rioja, Córdoba",
+    "Santa Fe, Entre Ríos": "Santa Fe, Entre Ríos",
+    "Neuquén": "Neuquén",
+    "Tucumán": "Tucumán",
+    "CABA, Buenos Aires": "Buenos Aires City, Buenos Aires Province",
+    "Jujuy": "Jujuy",
+    "Santa Fe": "Santa Fe",
+    "provincial": "Provincial",
+    "las dos": "Both networks",
+    "Ferrosur Roca": "Ferrosur Roca",
+    "Ferroexpreso Pampeano": "Ferroexpreso Pampeano",
+    "Nuevo Central Argentino": "Nuevo Central Argentino",
+    "Trenes Argentinos Cargas, línea Belgrano": "Trenes Argentinos Cargas, Belgrano line",
+    "Trenes Argentinos Cargas, línea Urquiza": "Trenes Argentinos Cargas, Urquiza line",
+    "Trenes Argentinos Cargas, línea San Martín": "Trenes Argentinos Cargas, San Martín line",
+    "Tren Patagónico": "Tren Patagónico"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -9378,6 +9583,178 @@
         "4c895394",
         "Source: INDEC (National Institute of Statistics and Censuses), Permanent Household Survey (EPH), our own processing of the microdata"
       ]
+    },
+    "f-red-vial": {
+      "h2": [
+        "1d5cfdb7",
+        "How many kilometers of roads are there, and how many are paved?"
+      ],
+      "sub": [
+        "7d6ce6f3",
+        "Kilometers of the national highway network and the provincial road networks, by surface, {{vial.anio}}"
+      ],
+      "m.km": [
+        "0a75225e",
+        "Kilometers"
+      ],
+      "m.pct": [
+        "47bcdffc",
+        "Percentage"
+      ],
+      "fuente": [
+        "1616f3d6",
+        "Source: Federal Road Council (Consejo Vial Federal)"
+      ]
+    },
+    "f-red-vial-historia": {
+      "h2": [
+        "367499cd",
+        "When were the national highways paved?"
+      ],
+      "sub": [
+        "c3aa8da6",
+        "Kilometers of the national highway network, by surface, {{vial.historia.ini}} through {{vial.historia.previo}}, and {{vial.anio}}"
+      ],
+      "fuente": [
+        "3be043f0",
+        "Sources: ECLAC (Economic Commission for Latin America and the Caribbean), with data from FIEL and the National Highway Administration, through {{vial.historia.previo}}, and Federal Road Council (Consejo Vial Federal), {{vial.anio}}"
+      ]
+    },
+    "f-rutas-nacionales": {
+      "h2": [
+        "f8e0a05a",
+        "Where does each national highway go?"
+      ],
+      "sub": [
+        "eb5487ec",
+        "Route and length of the {{vial.rutas.n}} numbered national highways, in kilometers, from the National Highway Administration map"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "m.largas": [
+        "117f480e",
+        "Longest"
+      ],
+      "fuente": [
+        "df0477de",
+        "Sources: National Highway Administration (Vialidad Nacional) and Secretariat of Transportation, national highways, and National Geographic Institute (IGN), provincial boundaries"
+      ]
+    },
+    "f-red-vial-provincias": {
+      "h2": [
+        "650ef887",
+        "Which provinces have the most paved roads?"
+      ],
+      "sub": [
+        "519050e0",
+        "Kilometers of paved national and provincial roads in the 23 provinces: total, per 1,000 square kilometers of land and as a share of their network, {{vial.anio}}"
+      ],
+      "m.km": [
+        "0a75225e",
+        "Kilometers"
+      ],
+      "m.densidad": [
+        "a2c19a79",
+        "Per 1,000 km²"
+      ],
+      "m.pct": [
+        "5a1b32ab",
+        "% paved"
+      ],
+      "fuente": [
+        "2130d571",
+        "Sources: Federal Road Council (Consejo Vial Federal) and, for land area, Environmental Information Center (CIAM)"
+      ]
+    },
+    "f-vias-historia": {
+      "h2": [
+        "6658b202",
+        "How many kilometers of railroad track have there been over time?"
+      ],
+      "sub": [
+        "2b51e070",
+        "Kilometers of railroad track, {{trenes.vias.ini}} through {{trenes.vias.fin}}, and of paved national highways, {{vial.historia.ini}} through {{vial.historia.previo}}"
+      ],
+      "m.vias": [
+        "2035cc9d",
+        "Track"
+      ],
+      "m.rutas": [
+        "745adfbe",
+        "Track and highways"
+      ],
+      "fuente": [
+        "33269c9e",
+        "Sources: For track, Benedetti, with data from Roccatagliata and the Secretariat of Transportation. For highways, ECLAC (Economic Commission for Latin America and the Caribbean), with data from FIEL, an economic research foundation, and the National Highway Administration"
+      ]
+    },
+    "f-vias-mapa": {
+      "h2": [
+        "3221a25f",
+        "Where is railroad track still active, and where was it abandoned?"
+      ],
+      "sub": [
+        "8d5375ea",
+        "Kilometers of active, abandoned and dismantled railroad track, from the National Geographic Institute map"
+      ],
+      "m.mapa": [
+        "b74e0f23",
+        "Map"
+      ],
+      "m.prov": [
+        "618acd59",
+        "By province"
+      ],
+      "fuente": [
+        "d28f7179",
+        "Source: National Geographic Institute (IGN), railroad lines"
+      ]
+    },
+    "f-trenes-pasajeros": {
+      "h2": [
+        "92821bc3",
+        "How many passengers travel by train?"
+      ],
+      "sub": [
+        "f3c84bff",
+        "Paying passengers per year on trains in the Buenos Aires metropolitan area, {{trenes.amba.desde}} through {{trenes.amba.hasta}}, and on long-distance and regional trains, {{trenes.larga.desde}} through {{trenes.larga.hasta}}"
+      ],
+      "m.amba": [
+        "335e16ab",
+        "Metropolitan area"
+      ],
+      "m.larga": [
+        "13d93c4b",
+        "Long-distance and regional"
+      ],
+      "fuente": [
+        "c8917a3a",
+        "Source: National Transportation Regulatory Commission (CNRT)"
+      ]
+    },
+    "f-trenes-cargas": {
+      "h2": [
+        "3e165175",
+        "How much freight do trains carry, and how much of their track is in use?"
+      ],
+      "sub": [
+        "551ab7cd",
+        "Metric tons carried per year by freight trains, {{trenes.cargas.desde}} through {{trenes.cargas.hasta}}, and kilometers of track in use and out of operation for each company, {{trenes.red_cargas.anio}}"
+      ],
+      "m.anio": [
+        "98b95115",
+        "Metric tons per year"
+      ],
+      "m.red": [
+        "e78cb529",
+        "Each company's track"
+      ],
+      "fuente": [
+        "c8917a3a",
+        "Source: National Transportation Regulatory Commission (CNRT)"
+      ]
     }
   },
   "historia": {
@@ -11801,6 +12178,7 @@
     "externo.bcra.variables.*.u",
     "votaciones.leyes.*.desenlace",
     "autos.ytd",
-    "naturaleza.ytd_frase"
+    "naturaleza.ytd_frase",
+    "vial.fecha"
   ]
 }

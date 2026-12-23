@@ -1,0 +1,47 @@
+codigo_indec,territorio,red,pavimento,ripio,tierra,total
+06,Buenos Aires,nacional,4672,0,0,4672
+10,Catamarca,nacional,1083,42,0,1125
+14,Córdoba,nacional,2715,0,0,2715
+18,Corrientes,nacional,1754,0,0,1754
+22,Chaco,nacional,987,0,0,987
+26,Chubut,nacional,1874,291,0,2165
+30,Entre Ríos,nacional,1608,0,0,1608
+34,Formosa,nacional,1265,0,42,1307
+38,Jujuy,nacional,750,423,16,1189
+42,La Pampa,nacional,1480,0,191,1671
+46,La Rioja,nacional,1892,0,0,1892
+50,Mendoza,nacional,1674,324,199,2197
+54,Misiones,nacional,744,0,78,822
+58,Neuquén,nacional,1429,0,0,1429
+62,Río Negro,nacional,1901,469,0,2370
+66,Salta,nacional,1398,275,178,1851
+70,San Juan,nacional,1143,64,65,1272
+74,San Luis,nacional,960,0,0,960
+78,Santa Cruz,nacional,2471,433,0,2904
+82,Santa Fe,nacional,2498,0,94,2592
+86,Santiago del Estero,nacional,1435,0,46,1481
+90,Tucumán,nacional,534,41,0,575
+94,Tierra del Fuego,nacional,291,369,0,660
+06,Buenos Aires,provincial,10346,0,25780,36126
+10,Catamarca,provincial,1294,1994,450,3738
+14,Córdoba,provincial,5319,2690,8935,16944
+18,Corrientes,provincial,865,2869,1462,5196
+22,Chaco,provincial,968,456,4710,6134
+26,Chubut,provincial,731,1814,2785,5330
+30,Entre Ríos,provincial,2029,2830,8757,13616
+34,Formosa,provincial,2499,229,1377,4105
+38,Jujuy,provincial,469,275,3106,3850
+42,La Pampa,provincial,2179,386,5231,7796
+46,La Rioja,provincial,1376,2930,1655,5961
+50,Mendoza,provincial,2858,3617,5971,12446
+54,Misiones,provincial,1395,47,1337,2779
+58,Neuquén,provincial,1008,3679,2330,7017
+62,Río Negro,provincial,812,3017,1659,5488
+66,Salta,provincial,963,2620,2621,6204
+70,San Juan,provincial,1706,1978,2388,6072
+74,San Luis,provincial,3389,667,4408,8464
+78,Santa Cruz,provincial,696,3245,2697,6638
+82,Santa Fe,provincial,3911,651,8405,12967
+86,Santiago del Estero,provincial,2520,3500,13036,19056
+90,Tucumán,provincial,1119,875,147,2141
+94,Tierra del Fuego,provincial,5,0,718,723

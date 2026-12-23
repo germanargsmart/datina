@@ -1638,6 +1638,42 @@
    "tabla": "divorcios_matrimonios",
    "columna": "matrimonios",
    "columna_periodo": "anio"
+  },
+  {
+   "variable": "red_vial_pavimentada_km",
+   "tabla": "vial_provincias",
+   "columna": "pavimento_km",
+   "periodo": "ultimo"
+  },
+  {
+   "variable": "red_vial_total_km",
+   "tabla": "vial_provincias",
+   "columna": "total_km",
+   "periodo": "ultimo"
+  },
+  {
+   "variable": "pasajeros_trenes_amba",
+   "tabla": "trenes_pasajeros",
+   "columna": "amba",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "pasajeros_trenes_larga_distancia",
+   "tabla": "trenes_pasajeros",
+   "columna": "larga_distancia",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "pasajeros_trenes_regionales",
+   "tabla": "trenes_pasajeros",
+   "columna": "regionales",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "cargas_trenes_toneladas",
+   "tabla": "trenes_cargas",
+   "columna": "toneladas",
+   "columna_periodo": "anio"
   }
  ]
 }

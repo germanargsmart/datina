@@ -216,6 +216,30 @@ const antRec = await p.eval(`[...document.querySelectorAll('.grafico[data-g="ant
 for (const n of ["Argentina", "Chile", "Reino Unido", "Noruega", "Australia", "Francia", "Nueva Zelanda", "Sin reclamar"]) if (!antRec.includes(n)) problemas.push(`naturaleza.html, mapa de los reclamos: falta ${n}`);
 p.errores.forEach(e => problemas.push(`naturaleza.html, la Antártida: ${e}`));
 
+// los capítulos Rutas y Trenes de Movilidad (23 de diciembre de 2026): el mapa con todas las rutas de la lista y la 40 elegida, elegir otra en
+// la lista y tocando su trazo cambia el texto y la línea marcada, "Las más largas" esconde la lista, y el mapa de vías con sus tres estados
+await p.ir(B + "movilidad.html#g-rutas", 1500);
+await antVer("f-rutas-nacionales"); await espera(1200);
+const RUTA_EST = `(() => { const s = document.getElementById("ruta-nacional-sel"), g = [...document.querySelectorAll('.grafico[data-g="rutas-nacionales"] svg > g')];
+  return {lista: s.options.length, elegida: s.value, oculta: s.closest("label").hidden, trazos: g[2]?.querySelectorAll("path").length || 0, marcada: g[1]?.lastElementChild?.getAttribute("d")?.length || 0,
+    texto: document.querySelector("#f-rutas-nacionales p.lead").textContent}; })()`;
+const r40 = await p.eval(RUTA_EST);
+if (r40.lista < 90 || r40.trazos !== r40.lista || r40.elegida !== "40" || !r40.texto.startsWith("La ruta nacional 40 ")) problemas.push(`movilidad.html, el mapa de rutas al abrir: ${JSON.stringify(r40)}`);
+await p.eval(`(() => { const s = document.getElementById("ruta-nacional-sel"); s.value = "3"; s.dispatchEvent(new Event("change", {bubbles: true})); })()`); await espera(500);
+const r3 = await p.eval(RUTA_EST);
+if (!r3.texto.startsWith("La ruta nacional 3 ") || r3.marcada === r40.marcada) problemas.push(`movilidad.html, el mapa de rutas con la 3 elegida en la lista: ${JSON.stringify(r3)}`);
+await p.eval(`(() => { const t = [...document.querySelectorAll('.grafico[data-g="rutas-nacionales"] svg > g:last-of-type path')].find(e => e.__data__.properties.r === "14"); t.dispatchEvent(new MouseEvent("click", {bubbles: true})); })()`); await espera(500);
+const r14 = await p.eval(RUTA_EST);
+if (r14.elegida !== "14" || !r14.texto.startsWith("La ruta nacional 14 ")) problemas.push(`movilidad.html, el mapa de rutas después de tocar la 14: ${JSON.stringify(r14)}`);
+await p.eval(`document.querySelector('.conmutador[data-g="rutas-nacionales-vista"] button[data-m="largas"]').click()`); await espera(600);
+const rLargas = await p.eval(RUTA_EST);
+if (!rLargas.oculta) problemas.push("movilidad.html, las rutas más largas: la lista de rutas sigue a la vista");
+await p.ir(B + "movilidad.html#g-trenes", 1500);
+await antVer("f-vias-mapa"); await espera(1200);
+const vias = await p.eval(`[...document.querySelectorAll('.grafico[data-g="vias-mapa"] svg > g:last-of-type path')].filter(e => (e.getAttribute("d") || "").length > 1000).length`);
+if (vias !== 3) problemas.push(`movilidad.html, el mapa de vías: ${vias} estados dibujados, en lugar de 3 (activas, abandonadas y desmanteladas)`);
+p.errores.forEach(e => problemas.push(`movilidad.html, rutas y trenes: ${e}`));
+
 // el último torneo de la Liga Profesional por zona y los últimos partidos (14 de diciembre de 2026), en el capítulo La temporada de Deportes:
 // la Zona A y, con el conmutador, la B (la misma cantidad de equipos, ninguno en las dos), "Ver tabla" con las dos zonas y los partidos
 await p.ir(B + "deportes.html#g-temporada", 1500);

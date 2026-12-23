@@ -1,0 +1,99 @@
+{
+ "tabla": "vial_provincias.csv",
+ "titulo": "¿Qué provincias tienen más rutas pavimentadas?",
+ "descripcion": "Kilómetros pavimentados de rutas nacionales y provinciales en las 23 provincias, en total, cada 1.000 km² de superficie y como parte de su red, 2023",
+ "seccion": "Movilidad",
+ "ficha": "https://datina.com.ar/movilidad#f-red-vial-provincias",
+ "fuente": "Consejo Vial Federal y, para la superficie, Centro de Información Ambiental. Es el último dato que publicó la fuente.",
+ "organismos": [
+  "CIAM (Centro de Información Ambiental)",
+  "CVF (Consejo Vial Federal)"
+ ],
+ "actualizacion": "",
+ "cobertura": "23 jurisdicciones",
+ "periodo": "",
+ "anio_desde": 2023,
+ "anio_hasta": 2023,
+ "filas": 23,
+ "columnas": [
+  {
+   "nombre": "codigo_indec",
+   "tipo": "Código",
+   "valores": "23 códigos"
+  },
+  {
+   "nombre": "territorio",
+   "tipo": "Texto",
+   "valores": "23 valores distintos"
+  },
+  {
+   "nombre": "pavimento_km",
+   "tipo": "Número",
+   "valores": "296 a 15.018"
+  },
+  {
+   "nombre": "ripio_km",
+   "tipo": "Número",
+   "valores": "0 a 3.941"
+  },
+  {
+   "nombre": "tierra_km",
+   "tipo": "Número",
+   "valores": "147 a 25.780"
+  },
+  {
+   "nombre": "total_km",
+   "tipo": "Número",
+   "valores": "1.383 a 40.798"
+  },
+  {
+   "nombre": "pavimento_nacional_km",
+   "tipo": "Número",
+   "valores": "291 a 4.672"
+  },
+  {
+   "nombre": "pavimento_provincial_km",
+   "tipo": "Número",
+   "valores": "5 a 10.346"
+  },
+  {
+   "nombre": "pct_pavimento",
+   "tipo": "Número",
+   "valores": "19,26 a 69,55"
+  },
+  {
+   "nombre": "superficie_km2",
+   "tipo": "Número",
+   "valores": "21.571 a 307.571"
+  },
+  {
+   "nombre": "pavimento_km_cada_1000_km2",
+   "tipo": "Número",
+   "valores": "11,59 a 73,39"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/transporte/red_vial.csv",
+   "nombre": "Kilómetros de la red nacional y de las redes provinciales por provincia y superficie, transcriptos de los cuadros del Consejo Vial Federal",
+   "organismo": "CVF",
+   "armado": "2026-12-23",
+   "url": "https://www.cvf.gov.ar/wp/red-vial-nacional/"
+  },
+  {
+   "archivo": "datos/crudo/ciam_superficie_provincias.csv",
+   "nombre": "Superficie de cada provincia",
+   "organismo": "CIAM",
+   "descargado": "2026-12-16",
+   "ultimo_intento": "2026-12-16",
+   "estado": "ok",
+   "url": "https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=596"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Qué provincias tienen más rutas pavimentadas? Con datos de Consejo Vial Federal y, para la superficie, Centro de Información Ambiental. Es el último dato que publicó la fuente. https://datina.com.ar/movilidad#f-red-vial-provincias. Consultado el día de la consulta.",
+ "datos_actualizados": "16/12/2026"
+}

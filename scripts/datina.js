@@ -454,7 +454,7 @@ const depsTop = top => top.every(d => d[1] === top[0][1])
   : lista(top.map(d => `${d[0]} (${d[1]}, ${pct(d[2])})`));
 // Gobierno (etapa 25): las cuentas de la Nación, la recaudación, la deuda, el empleo público y los impuestos de las provincias
 // la desocupación de los aglomerados de la EPH (plan de mejora, etapa 4)
-const DSO = R.desocupacion, PZA = R.pobreza_aglomerados, INF = R.informalidad, DVC = R.divorcios;
+const DSO = R.desocupacion, PZA = R.pobreza_aglomerados, INF = R.informalidad, DVC = R.divorcios, VIAL = R.vial, TREN = R.trenes;
 const GOB = R.gobierno, GBN = GOB.nacion, GRT = GOB.recaudacion, GBD = GOB.deuda, GBC = GOB.empleo, GBP = GOB.provincial, CPA = R.coparticipacion;
 // la deuda de cada provincia (plan de mejora, sección 10, 31 de octubre de 2026): en el texto, "2,48 millones de pesos", "780 mil pesos" o
 // "392 pesos", y en las barras lo mismo sin "pesos", como el eje
@@ -2504,8 +2504,8 @@ function apiladasH(el, cfg) {
       .attr("x", p => x(p.x0)).attr("width", p => Math.max(0, x(p.x0 + p.v) - x(p.x0) - (p.v > 0 ? 1 : 0))).attr("fill", p => p.k.c)
       .attr("opacity", opac(d));
     // con cfg.sinValores, solo el texto del final (los máximos tribunales: "3 de 7" ya dice lo que dirían los tramos). cfg.valF cambia el
-    // formato de los valores (por defecto, sin decimales)
-    const t = d3.select(this).selectAll("text.v").data(partes.filter(p => !cfg.sinValores && x(p.x0 + p.v) - x(p.x0) > 34)).join("text").attr("class","v")
+    // formato de los valores (por defecto, sin decimales) y cfg.minValor, el ancho desde el que se escriben (los de seis cifras no entran en 34)
+    const t = d3.select(this).selectAll("text.v").data(partes.filter(p => !cfg.sinValores && x(p.x0 + p.v) - x(p.x0) > (cfg.minValor || 34))).join("text").attr("class","v")
       .attr("x", p => x(p.x0) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("font-size", 11.5).attr("font-family","var(--mono)")
       .attr("fill", p => p.k.texto || "#fff").text(p => (cfg.valF || n0)(p.v));
     if (cfg.anim) { r.attr("width", 0).transition().duration(DUR_G).ease(EASE).attr("width", p => Math.max(0, x(p.x0 + p.v) - x(p.x0) - (p.v > 0 ? 1 : 0)));
@@ -4081,6 +4081,15 @@ const CLAVE = {
   "f-pobreza": [pct(R.pobreza.pob), `de las personas de los 31 aglomerados urbanos estaba bajo la línea de pobreza en el ${R.pobreza.sem}`,
     `de las personas, bajo la línea de pobreza en el ${R.pobreza.sem}`],
   // sin las motos de las jurisdicciones excluidas en distorsiones.json (E3, 26 de octubre de 2026): el total del país ya viene sin ellas
+  // rutas y trenes (23 de diciembre de 2026, docs/roadmap/TRANSPORTE.md)
+  "f-red-vial": [pct(VIAL.nacional.pct), `de la red vial nacional estaba pavimentado en ${VIAL.anio}. En las redes provinciales, el ${pct(VIAL.provincial.pct)}`, `de la red vial nacional estaba pavimentado en ${VIAL.anio}`],
+  "f-red-vial-historia": (h => [pct(h[0][3]), `de la red vial nacional estaba pavimentado en ${h[0][0]}. En ${h.at(-1)[0]}, el ${pct(h.at(-1)[3])}`, `de la red vial nacional estaba pavimentado en ${h[0][0]}`])(VIAL.historia.filas),
+  "f-rutas-nacionales": (r => [`${n0(r[1])} km`, `mide la ruta nacional ${r[0]}, la más larga del país, en el mapa de Vialidad Nacional. Pasa por ${r[2].length} provincias`, `mide la ruta nacional ${r[0]}, la más larga del país`])(VIAL.rutas.top[0]),
+  "f-red-vial-provincias": [`${n0(VIAL.prov.km[0][1])} km`, `de rutas nacionales y provinciales pavimentadas tenía ${VIAL.prov.km[0][0]} en ${VIAL.anio}, más que ninguna otra provincia`, `de rutas pavimentadas tenía ${VIAL.prov.km[0][0]} en ${VIAL.anio}`],
+  "f-vias-historia": [`${n0(TREN.vias.max[1])} km`, `de vías de tren había en ${TREN.vias.max[0]}, el máximo de la serie. En ${TREN.vias.fin} eran ${n0(TREN.vias.km[TREN.vias.fin])}`, `de vías de tren había en ${TREN.vias.max[0]}, el máximo de la serie`],
+  "f-vias-mapa": [`${n0(TREN.mapa.activas)} km`, `de vías de tren figuran activas en el mapa del Instituto Geográfico Nacional: el ${pct(TREN.mapa.pct_activas)} de las que registra`, `de vías de tren figuran activas en el mapa del IGN`],
+  "f-trenes-pasajeros": [`${n1(TREN.amba.ult[1] / 1e6)} millones`, `de pasajeros pagaron boleto en los trenes del Área Metropolitana de Buenos Aires en ${TREN.amba.ult[0]}`, `de pasajeros en los trenes del Área Metropolitana en ${TREN.amba.ult[0]}`],
+  "f-trenes-cargas": [`${n1(TREN.cargas.ult[1] / 1e6)} millones`, `de toneladas llevaron los trenes de carga en ${TREN.cargas.ult[0]}`, `de toneladas de carga en tren en ${TREN.cargas.ult[0]}`],
   "f-patentes": [n0(au.motos), `motos nuevas se inscribieron en ${au.anio}${au.moto_excluidos.length ? ` (sin contar las de ${lista(au.moto_excluidos)})` : ""}, ` +
     `${au.motos > au.autos ? "más" : "menos"} que autos (${n0(au.autos)})`,
     `motos en ${au.anio}${au.moto_excluidos.length ? ` sin ${lista(au.moto_excluidos)}` : ""}, ${au.motos > au.autos ? "más" : "menos"} que autos (${n0(au.autos)})`],
@@ -6276,7 +6285,7 @@ if (PAGINA !== "inicio") {
     "f-desocupacion": ["desocupacion", "desocupados", "desocupada", "tasa de desocupacion"], "f-empleo-composicion": ["empleo registrado", "trabajo registrado", "trabajo no registrado", "empleo no registrado", "monotributistas", "puestos de trabajo"],
     "f-empresas-tamano": ["pymes", "pyme", "microempresas", "tamano de las empresas", "empresas por sector"],
     "f-pobreza-aglomerados": ["pobreza por region", "pobreza por ciudad", "pobreza por aglomerado"],
-    "f-salario-docente": ["maestro", "maestros", "docente", "docentes", "salario docente", "sueldo docente", "salario maestro", "sueldo maestro"], "f-patentes": ["patentes", "autos"], "f-sube": ["sube"]
+    "f-salario-docente": ["maestro", "maestros", "docente", "docentes", "salario docente", "sueldo docente", "salario maestro", "sueldo maestro"], "f-patentes": ["patentes", "autos"], "f-sube": ["sube"], "f-red-vial": ["rutas", "caminos", "pavimento", "asfalto", "vialidad"], "f-rutas-nacionales": ["ruta", "ruta 40", "ruta nacional", "rutas nacionales", "ruta mas larga"], "f-red-vial-provincias": ["rutas provinciales", "rutas por provincia"], "f-vias-historia": ["vias", "ferrocarril", "ferrocarriles", "vias de tren"], "f-vias-mapa": ["ramales", "vias abandonadas", "mapa de trenes"], "f-trenes-pasajeros": ["tren", "trenes", "pasajeros de tren"], "f-trenes-cargas": ["tren de carga", "trenes de carga", "carga en tren"]
   }).flatMap(([id, ks]) => ks.map(k => [k.split(" "), id]));
   const respuesta = (texto, hall) => {
     let t = ` ${st(texto).replace(/[^a-z0-9]+/g, " ").trim()} `, c = "";

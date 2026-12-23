@@ -21995,6 +21995,646 @@
    "como_citar": "Datina (año de la consulta). ¿Cuánto cuesta la nafta en cada provincia? Con datos de Secretaría de Energía, precios y volúmenes de las estaciones de servicio (Resolución 1104/2004). https://datina.com.ar/movilidad#f-combustibles. Consultado el día de la consulta."
   },
   {
+   "tabla": "vial_red",
+   "csv": "https://datina.com.ar/datos/vial_red.csv",
+   "metadatos": "https://datina.com.ar/datos/vial_red.metadata.json",
+   "titulo": "¿Cuántos kilómetros de rutas hay y cuántos están pavimentados?",
+   "descripcion": "Kilómetros de la red vial nacional y de las redes provinciales según su superficie, 2023",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-red-vial",
+   "fuente": "Consejo Vial Federal. Es el último dato que publicó la fuente.",
+   "organismos": [
+    "CVF (Consejo Vial Federal)"
+   ],
+   "actualizacion": "",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2023,
+   "anio_hasta": 2023,
+   "filas": 3,
+   "columnas": [
+    {
+     "nombre": "red",
+     "tipo": "Texto",
+     "valores": "las dos, nacional, provincial"
+    },
+    {
+     "nombre": "pavimento",
+     "tipo": "Número",
+     "valores": "36.558 a 85.015"
+    },
+    {
+     "nombre": "ripio",
+     "tipo": "Número",
+     "valores": "2.731 a 43.100"
+    },
+    {
+     "nombre": "tierra",
+     "tipo": "Número",
+     "valores": "909 a 110.874"
+    },
+    {
+     "nombre": "total",
+     "tipo": "Número",
+     "valores": "40.198 a 238.989"
+    },
+    {
+     "nombre": "pct_pavimento",
+     "tipo": "Número",
+     "valores": "24,38 a 90,94"
+    },
+    {
+     "nombre": "pct_ripio",
+     "tipo": "Número",
+     "valores": "6,79 a 20,31"
+    },
+    {
+     "nombre": "pct_tierra",
+     "tipo": "Número",
+     "valores": "2,26 a 55,32"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/transporte/red_vial.csv",
+     "nombre": "Kilómetros de la red nacional y de las redes provinciales por provincia y superficie, transcriptos de los cuadros del Consejo Vial Federal",
+     "organismo": "CVF",
+     "armado": "2026-12-23",
+     "url": "https://www.cvf.gov.ar/wp/red-vial-nacional/"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuántos kilómetros de rutas hay y cuántos están pavimentados? Con datos de Consejo Vial Federal. Es el último dato que publicó la fuente. https://datina.com.ar/movilidad#f-red-vial. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "vial_historia",
+   "csv": "https://datina.com.ar/datos/vial_historia.csv",
+   "metadatos": "https://datina.com.ar/datos/vial_historia.metadata.json",
+   "titulo": "¿Cuándo se pavimentaron las rutas nacionales?",
+   "descripcion": "Kilómetros de la red vial nacional según su superficie, 1940 a 1996 y 2023",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-red-vial-historia",
+   "fuente": "CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, hasta 1996, y Consejo Vial Federal, 2023. Es el último dato que publicó la fuente.",
+   "organismos": [
+    "CEPAL (Comisión Económica para América Latina y el Caribe)",
+    "CVF (Consejo Vial Federal)"
+   ],
+   "actualizacion": "",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1940 a 2023",
+   "anio_desde": 1940,
+   "anio_hasta": 2023,
+   "filas": 8,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1940 a 2023"
+    },
+    {
+     "nombre": "pavimento",
+     "tipo": "Número",
+     "valores": "4.566 a 36.558"
+    },
+    {
+     "nombre": "ripio",
+     "tipo": "Número",
+     "valores": "2.731 a 14.264"
+    },
+    {
+     "nombre": "tierra",
+     "tipo": "Número",
+     "valores": "909 a 45.921"
+    },
+    {
+     "nombre": "total",
+     "tipo": "Número",
+     "valores": "37.743 a 60.643"
+    },
+    {
+     "nombre": "pct_pavimento",
+     "tipo": "Número",
+     "valores": "11,27 a 90,94"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/transporte/red_nacional_historia.csv",
+     "nombre": "Kilómetros de la red vial nacional por superficie, 1940 a 1996, transcriptos de un estudio de la CEPAL",
+     "organismo": "CEPAL",
+     "armado": "2026-12-23",
+     "url": "https://repositorio.cepal.org/server/api/core/bitstreams/e2c7aee1-dc38-41c2-9237-a6eec4af0c58/content"
+    },
+    {
+     "archivo": "datos/manual/transporte/red_vial.csv",
+     "nombre": "Kilómetros de la red nacional y de las redes provinciales por provincia y superficie, transcriptos de los cuadros del Consejo Vial Federal",
+     "organismo": "CVF",
+     "armado": "2026-12-23",
+     "url": "https://www.cvf.gov.ar/wp/red-vial-nacional/"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuándo se pavimentaron las rutas nacionales? Con datos de CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, hasta 1996, y Consejo Vial Federal, 2023. Es el último dato que publicó la fuente. https://datina.com.ar/movilidad#f-red-vial-historia. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "vial_rutas",
+   "csv": "https://datina.com.ar/datos/vial_rutas.csv",
+   "metadatos": "https://datina.com.ar/datos/vial_rutas.metadata.json",
+   "titulo": "¿Por dónde pasa cada ruta nacional?",
+   "descripcion": "Trazado y largo de las 98 rutas nacionales numeradas, en kilómetros, según el mapa de Vialidad Nacional",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-rutas-nacionales",
+   "fuente": "Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional.",
+   "organismos": [
+    "DNV (Dirección Nacional de Vialidad)"
+   ],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": null,
+   "anio_hasta": null,
+   "filas": 98,
+   "columnas": [
+    {
+     "nombre": "ruta",
+     "tipo": "Número",
+     "valores": "1 a 293"
+    },
+    {
+     "nombre": "km",
+     "tipo": "Número",
+     "valores": "3 a 5.092,4"
+    },
+    {
+     "nombre": "provincias",
+     "tipo": "Número",
+     "valores": "1 a 11"
+    },
+    {
+     "nombre": "recorrido",
+     "tipo": "Texto",
+     "valores": "58 valores distintos"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/transporte/rutas_nacionales.csv",
+     "nombre": "Kilómetros de cada ruta nacional en cada provincia, medidos sobre el mapa de Vialidad Nacional",
+     "organismo": "DNV",
+     "armado": "2026-12-23"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Por dónde pasa cada ruta nacional? Con datos de Dirección Nacional de Vialidad y Secretaría de Transporte, rutas nacionales, y límites de las provincias del Instituto Geográfico Nacional. https://datina.com.ar/movilidad#f-rutas-nacionales. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "vial_provincias",
+   "csv": "https://datina.com.ar/datos/vial_provincias.csv",
+   "metadatos": "https://datina.com.ar/datos/vial_provincias.metadata.json",
+   "titulo": "¿Qué provincias tienen más rutas pavimentadas?",
+   "descripcion": "Kilómetros pavimentados de rutas nacionales y provinciales en las 23 provincias, en total, cada 1.000 km² de superficie y como parte de su red, 2023",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-red-vial-provincias",
+   "fuente": "Consejo Vial Federal y, para la superficie, Centro de Información Ambiental. Es el último dato que publicó la fuente.",
+   "organismos": [
+    "CIAM (Centro de Información Ambiental)",
+    "CVF (Consejo Vial Federal)"
+   ],
+   "actualizacion": "",
+   "cobertura": "23 jurisdicciones",
+   "periodo": "",
+   "anio_desde": 2023,
+   "anio_hasta": 2023,
+   "filas": 23,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "23 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "23 valores distintos"
+    },
+    {
+     "nombre": "pavimento_km",
+     "tipo": "Número",
+     "valores": "296 a 15.018"
+    },
+    {
+     "nombre": "ripio_km",
+     "tipo": "Número",
+     "valores": "0 a 3.941"
+    },
+    {
+     "nombre": "tierra_km",
+     "tipo": "Número",
+     "valores": "147 a 25.780"
+    },
+    {
+     "nombre": "total_km",
+     "tipo": "Número",
+     "valores": "1.383 a 40.798"
+    },
+    {
+     "nombre": "pavimento_nacional_km",
+     "tipo": "Número",
+     "valores": "291 a 4.672"
+    },
+    {
+     "nombre": "pavimento_provincial_km",
+     "tipo": "Número",
+     "valores": "5 a 10.346"
+    },
+    {
+     "nombre": "pct_pavimento",
+     "tipo": "Número",
+     "valores": "19,26 a 69,55"
+    },
+    {
+     "nombre": "superficie_km2",
+     "tipo": "Número",
+     "valores": "21.571 a 307.571"
+    },
+    {
+     "nombre": "pavimento_km_cada_1000_km2",
+     "tipo": "Número",
+     "valores": "11,59 a 73,39"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/transporte/red_vial.csv",
+     "nombre": "Kilómetros de la red nacional y de las redes provinciales por provincia y superficie, transcriptos de los cuadros del Consejo Vial Federal",
+     "organismo": "CVF",
+     "armado": "2026-12-23",
+     "url": "https://www.cvf.gov.ar/wp/red-vial-nacional/"
+    },
+    {
+     "archivo": "datos/crudo/ciam_superficie_provincias.csv",
+     "nombre": "Superficie de cada provincia",
+     "organismo": "CIAM",
+     "descargado": "2026-12-16",
+     "ultimo_intento": "2026-12-16",
+     "estado": "ok",
+     "url": "https://ciam.ambiente.gob.ar/dt_csv.php?dt_id=596"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Qué provincias tienen más rutas pavimentadas? Con datos de Consejo Vial Federal y, para la superficie, Centro de Información Ambiental. Es el último dato que publicó la fuente. https://datina.com.ar/movilidad#f-red-vial-provincias. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "trenes_vias",
+   "csv": "https://datina.com.ar/datos/trenes_vias.csv",
+   "metadatos": "https://datina.com.ar/datos/trenes_vias.metadata.json",
+   "titulo": "¿Cuántos kilómetros de vías de tren hubo en cada época?",
+   "descripcion": "Kilómetros de vías de tren, 1860 a 1998, y de rutas nacionales pavimentadas, 1940 a 1996",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-vias-historia",
+   "fuente": "Benedetti, con datos de Roccatagliata y de la Secretaría de Transporte, para las vías, y CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, para las rutas.",
+   "organismos": [
+    "CEPAL (Comisión Económica para América Latina y el Caribe)",
+    "Estudios sobre los ferrocarriles de Benedetti, Müller y Regalsky"
+   ],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1860 a 1998",
+   "anio_desde": 1860,
+   "anio_hasta": 1998,
+   "filas": 56,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1860 a 1998"
+    },
+    {
+     "nombre": "vias_km",
+     "tipo": "Número",
+     "valores": "39 a 43.958 (46 celdas vacías)"
+    },
+    {
+     "nombre": "vias_km_muller",
+     "tipo": "Número",
+     "valores": "34.011 a 43.968 (14 celdas vacías)"
+    },
+    {
+     "nombre": "vias_km_regalsky",
+     "tipo": "Número",
+     "valores": "61 a 33.586 (49 celdas vacías)"
+    },
+    {
+     "nombre": "rutas_nacionales_pavimentadas_km",
+     "tipo": "Número",
+     "valores": "4.566 a 29.327 (49 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/transporte/vias_historia.csv",
+     "nombre": "Kilómetros de vías de tren por año, transcriptos de tres estudios, cada uno con su dirección",
+     "organismo": "Estudios sobre los ferrocarriles de Benedetti, Müller y Regalsky",
+     "armado": "2026-12-23",
+     "url": "https://www.iade.org.ar/system/files/2850-6089-1-sm.pdf"
+    },
+    {
+     "archivo": "datos/manual/transporte/red_nacional_historia.csv",
+     "nombre": "Kilómetros de la red vial nacional por superficie, 1940 a 1996, transcriptos de un estudio de la CEPAL",
+     "organismo": "CEPAL",
+     "armado": "2026-12-23",
+     "url": "https://repositorio.cepal.org/server/api/core/bitstreams/e2c7aee1-dc38-41c2-9237-a6eec4af0c58/content"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuántos kilómetros de vías de tren hubo en cada época? Con datos de Benedetti, con datos de Roccatagliata y de la Secretaría de Transporte, para las vías, y CEPAL, con datos de FIEL y de la Dirección Nacional de Vialidad, para las rutas. https://datina.com.ar/movilidad#f-vias-historia. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "trenes_vias_provincias",
+   "csv": "https://datina.com.ar/datos/trenes_vias_provincias.csv",
+   "metadatos": "https://datina.com.ar/datos/trenes_vias_provincias.metadata.json",
+   "titulo": "¿Dónde quedan vías de tren activas y dónde se abandonaron?",
+   "descripcion": "Kilómetros de vías de tren activas, abandonadas y desmanteladas, según el mapa del Instituto Geográfico Nacional",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-vias-mapa",
+   "fuente": "Instituto Geográfico Nacional, líneas de transporte ferroviario.",
+   "organismos": [
+    "IGN (Instituto Geográfico Nacional)"
+   ],
+   "actualizacion": "Se actualiza a mano, cuando la fuente publica datos nuevos.",
+   "cobertura": "Las 24 jurisdicciones",
+   "periodo": "",
+   "anio_desde": null,
+   "anio_hasta": null,
+   "filas": 24,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "24 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "24 valores distintos"
+    },
+    {
+     "nombre": "activas_km",
+     "tipo": "Número",
+     "valores": "0 a 6.723,3"
+    },
+    {
+     "nombre": "abandonadas_km",
+     "tipo": "Número",
+     "valores": "0 a 4.592"
+    },
+    {
+     "nombre": "desmanteladas_km",
+     "tipo": "Número",
+     "valores": "0 a 1.324,4"
+    },
+    {
+     "nombre": "total_km",
+     "tipo": "Número",
+     "valores": "5,1 a 12.639,7"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/transporte/vias_provincias.csv",
+     "nombre": "Kilómetros de vías activas, abandonadas y desmanteladas por provincia, medidos sobre el mapa del IGN",
+     "organismo": "IGN",
+     "armado": "2026-12-23"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Dónde quedan vías de tren activas y dónde se abandonaron? Con datos de Instituto Geográfico Nacional, líneas de transporte ferroviario. https://datina.com.ar/movilidad#f-vias-mapa. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "trenes_pasajeros",
+   "csv": "https://datina.com.ar/datos/trenes_pasajeros.csv",
+   "metadatos": "https://datina.com.ar/datos/trenes_pasajeros.metadata.json",
+   "titulo": "¿Cuántos pasajeros viajan en tren?",
+   "descripcion": "Pasajeros que pagaron boleto por año en los trenes del Área Metropolitana de Buenos Aires, 1993 a 2025, y en los de larga distancia y regionales, 1994 a 2025",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-trenes-pasajeros",
+   "fuente": "Comisión Nacional de Regulación del Transporte (CNRT).",
+   "organismos": [
+    "CNRT (Comisión Nacional de Regulación del Transporte)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1993 a 2025",
+   "anio_desde": 1993,
+   "anio_hasta": 2025,
+   "filas": 33,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1993 a 2025"
+    },
+    {
+     "nombre": "amba",
+     "tipo": "Número",
+     "valores": "141.478.296 a 481.037.601"
+    },
+    {
+     "nombre": "larga_distancia",
+     "tipo": "Número",
+     "valores": "531.969 a 2.579.235 (1 celda vacía)"
+    },
+    {
+     "nombre": "regionales",
+     "tipo": "Número",
+     "valores": "145.615 a 2.297.828 (15 celdas vacías)"
+    },
+    {
+     "nombre": "turisticos",
+     "tipo": "Número",
+     "valores": "6.573 a 122.274 (1 celda vacía)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/cnrt_trenes_amba.csv",
+     "nombre": "Pasajeros pagos de cada línea de trenes del área metropolitana por mes, desde 1993",
+     "organismo": "CNRT",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+    },
+    {
+     "archivo": "datos/crudo/cnrt_trenes_interurbanos.csv",
+     "nombre": "Pasajeros de los trenes de larga distancia, regionales y turísticos, desde 1994",
+     "organismo": "CNRT",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuántos pasajeros viajan en tren? Con datos de Comisión Nacional de Regulación del Transporte (CNRT). https://datina.com.ar/movilidad#f-trenes-pasajeros. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "trenes_cargas",
+   "csv": "https://datina.com.ar/datos/trenes_cargas.csv",
+   "metadatos": "https://datina.com.ar/datos/trenes_cargas.metadata.json",
+   "titulo": "¿Cuánta carga llevan los trenes y cuántas de sus vías se usan?",
+   "descripcion": "Toneladas transportadas por año en los trenes de carga, 1994 a 2025, y kilómetros de vías en uso y sin operación de cada empresa, 2025",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-trenes-cargas",
+   "fuente": "Comisión Nacional de Regulación del Transporte (CNRT).",
+   "organismos": [
+    "CNRT (Comisión Nacional de Regulación del Transporte)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1994 a 2025",
+   "anio_desde": 1994,
+   "anio_hasta": 2025,
+   "filas": 32,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1994 a 2025"
+    },
+    {
+     "nombre": "toneladas",
+     "tipo": "Número",
+     "valores": "12.035.692 a 24.926.841"
+    },
+    {
+     "nombre": "toneladas_km",
+     "tipo": "Número",
+     "valores": "5.915.977.000 a 12.871.093.323"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/cnrt_trenes_cargas.csv",
+     "nombre": "Toneladas transportadas en tren por mes y empresa, desde 1994",
+     "organismo": "CNRT",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánta carga llevan los trenes y cuántas de sus vías se usan? Con datos de Comisión Nacional de Regulación del Transporte (CNRT). https://datina.com.ar/movilidad#f-trenes-cargas. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "trenes_operadores",
+   "csv": "https://datina.com.ar/datos/trenes_operadores.csv",
+   "metadatos": "https://datina.com.ar/datos/trenes_operadores.metadata.json",
+   "titulo": "¿Cuánta carga llevan los trenes y cuántas de sus vías se usan?",
+   "descripcion": "Toneladas transportadas por año en los trenes de carga, 1994 a 2025, y kilómetros de vías en uso y sin operación de cada empresa, 2025",
+   "seccion": "Movilidad",
+   "ficha": "https://datina.com.ar/movilidad#f-trenes-cargas",
+   "fuente": "Comisión Nacional de Regulación del Transporte (CNRT).",
+   "organismos": [
+    "CNRT (Comisión Nacional de Regulación del Transporte)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2025",
+   "anio_desde": 2025,
+   "anio_hasta": 2025,
+   "filas": 7,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2025"
+    },
+    {
+     "nombre": "operador",
+     "tipo": "Texto",
+     "valores": "7 valores distintos"
+    },
+    {
+     "nombre": "km_en_explotacion",
+     "tipo": "Número",
+     "valores": "1.108 a 4.233"
+    },
+    {
+     "nombre": "km_sin_operacion",
+     "tipo": "Número",
+     "valores": "466 a 3.329"
+    },
+    {
+     "nombre": "total_km",
+     "tipo": "Número",
+     "valores": "1.769 a 7.562"
+    },
+    {
+     "nombre": "pct_sin_operacion",
+     "tipo": "Número",
+     "valores": "26,34 a 59,58"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/transporte/trenes_red_cargas.csv",
+     "nombre": "Kilómetros de vías en explotación y sin operación de cada empresa de cargas, transcriptos del informe de la CNRT",
+     "organismo": "CNRT",
+     "armado": "2026-12-23",
+     "url": "https://www.argentina.gob.ar/sites/default/files/datos_generales_de_cargas_-_2025.pdf"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánta carga llevan los trenes y cuántas de sus vías se usan? Con datos de Comisión Nacional de Regulación del Transporte (CNRT). https://datina.com.ar/movilidad#f-trenes-cargas. Consultado el día de la consulta."
+  },
+  {
    "tabla": "areas_protegidas_provincias",
    "csv": "https://datina.com.ar/datos/areas_protegidas_provincias.csv",
    "metadatos": "https://datina.com.ar/datos/areas_protegidas_provincias.metadata.json",

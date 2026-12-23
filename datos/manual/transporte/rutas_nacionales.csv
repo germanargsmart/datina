@@ -1,0 +1,229 @@
+ruta,tipo,orden,codigo_indec,territorio,km
+40,numerada,1,78,Santa Cruz,1317.0
+40,numerada,2,26,Chubut,584.9
+40,numerada,3,62,Río Negro,144.3
+40,numerada,4,58,Neuquén,755.7
+40,numerada,5,50,Mendoza,618.3
+40,numerada,6,70,San Juan,331.2
+40,numerada,7,46,La Rioja,289.8
+40,numerada,8,10,Catamarca,271.2
+40,numerada,9,90,Tucumán,38.2
+40,numerada,10,66,Salta,333.3
+40,numerada,11,38,Jujuy,408.5
+3,numerada,1,06,Buenos Aires,942.1
+3,numerada,2,62,Río Negro,342.8
+3,numerada,3,26,Chubut,543.5
+3,numerada,4,78,Santa Cruz,808.6
+3,numerada,5,94,Tierra del Fuego,392.1
+9,numerada,1,06,Buenos Aires,224.8
+9,numerada,2,82,Santa Fe,162.5
+9,numerada,3,14,Córdoba,495.5
+9,numerada,4,86,Santiago del Estero,309.9
+9,numerada,5,90,Tucumán,146.8
+9,numerada,6,66,Salta,274.9
+9,numerada,7,38,Jujuy,326.0
+12,numerada,1,06,Buenos Aires,31.9
+12,numerada,2,30,Entre Ríos,565.0
+12,numerada,3,18,Corrientes,677.6
+12,numerada,4,54,Misiones,315.5
+34,numerada,1,82,Santa Fe,399.0
+34,numerada,2,86,Santiago del Estero,495.8
+34,numerada,3,90,Tucumán,10.0
+34,numerada,4,66,Salta,417.7
+34,numerada,5,38,Jujuy,137.4
+7,numerada,1,06,Buenos Aires,359.8
+7,numerada,2,82,Santa Fe,59.0
+7,numerada,3,14,Córdoba,221.0
+7,numerada,4,74,San Luis,211.7
+7,numerada,5,50,Mendoza,379.3
+14,numerada,1,30,Entre Ríos,342.9
+14,numerada,2,18,Corrientes,437.8
+14,numerada,3,54,Misiones,328.1
+188,numerada,1,06,Buenos Aires,398.0
+188,numerada,2,42,La Pampa,158.1
+188,numerada,3,74,San Luis,126.2
+188,numerada,4,50,Mendoza,336.8
+11,numerada,1,82,Santa Fe,621.1
+11,numerada,2,22,Chaco,172.0
+11,numerada,3,34,Formosa,190.0
+38,numerada,1,14,Córdoba,210.3
+38,numerada,2,46,La Rioja,296.5
+38,numerada,3,10,Catamarca,144.1
+38,numerada,4,90,Tucumán,145.7
+33,numerada,1,06,Buenos Aires,511.1
+33,numerada,2,14,Córdoba,2.6
+33,numerada,3,82,Santa Fe,275.1
+60,numerada,1,14,Córdoba,155.8
+60,numerada,2,10,Catamarca,504.8
+60,numerada,3,46,La Rioja,128.1
+95,numerada,1,82,Santa Fe,245.4
+95,numerada,2,22,Chaco,341.8
+95,numerada,3,34,Formosa,121.7
+16,numerada,1,18,Corrientes,1.3
+16,numerada,2,22,Chaco,336.2
+16,numerada,3,86,Santiago del Estero,165.0
+16,numerada,4,66,Salta,204.5
+35,numerada,1,06,Buenos Aires,117.2
+35,numerada,2,42,La Pampa,382.5
+35,numerada,3,14,Córdoba,204.3
+8,numerada,1,06,Buenos Aires,250.9
+8,numerada,2,82,Santa Fe,119.1
+8,numerada,3,14,Córdoba,291.2
+8,numerada,4,74,San Luis,33.1
+22,numerada,1,06,Buenos Aires,74.1
+22,numerada,2,42,La Pampa,63.9
+22,numerada,3,62,Río Negro,359.3
+22,numerada,4,58,Neuquén,187.2
+81,numerada,1,34,Formosa,501.0
+81,numerada,2,66,Salta,182.7
+143,numerada,1,42,La Pampa,301.7
+143,numerada,2,50,Mendoza,325.0
+226,numerada,1,06,Buenos Aires,620.6
+23,numerada,1,62,Río Negro,601.5
+5,numerada,1,06,Buenos Aires,458.7
+5,numerada,2,42,La Pampa,84.4
+25,numerada,1,26,Chubut,527.8
+281,numerada,1,78,Santa Cruz,512.2
+86,numerada,1,34,Formosa,482.5
+20,numerada,1,14,Córdoba,41.1
+20,numerada,2,74,San Luis,197.0
+20,numerada,3,70,San Juan,167.2
+1V09,variante,1,82,Santa Fe,107.7
+1V09,variante,2,14,Córdoba,290.3
+146,numerada,1,74,San Luis,220.7
+146,numerada,2,50,Mendoza,176.4
+150,numerada,1,46,La Rioja,87.5
+150,numerada,2,70,San Juan,298.1
+76,numerada,1,46,La Rioja,372.0
+79,numerada,1,74,San Luis,40.1
+79,numerada,2,46,La Rioja,311.1
+79,numerada,3,10,Catamarca,14.9
+237,numerada,1,58,Neuquén,354.4
+237,numerada,2,62,Río Negro,4.7
+89,numerada,1,22,Chaco,136.3
+89,numerada,2,86,Santiago del Estero,211.6
+149,numerada,1,50,Mendoza,60.0
+149,numerada,2,70,San Juan,285.6
+19,numerada,1,82,Santa Fe,127.4
+19,numerada,2,14,Córdoba,210.1
+151,numerada,1,62,Río Negro,150.5
+151,numerada,2,42,La Pampa,165.4
+157,numerada,1,10,Catamarca,95.6
+157,numerada,2,86,Santiago del Estero,87.4
+157,numerada,3,90,Tucumán,123.7
+152,numerada,1,42,La Pampa,292.8
+205,numerada,1,06,Buenos Aires,290.1
+51,numerada,1,66,Salta,261.5
+51,numerada,2,38,Jujuy,27.7
+250,numerada,1,62,Río Negro,286.3
+158,numerada,1,14,Córdoba,285.9
+288,numerada,1,78,Santa Cruz,269.6
+1S40,variante,1,58,Neuquén,4.6
+1S40,variante,2,62,Río Negro,221.7
+1S40,variante,3,26,Chubut,38.7
+127,numerada,1,30,Entre Ríos,228.6
+127,numerada,2,18,Corrientes,32.1
+98,numerada,1,82,Santa Fe,155.3
+98,numerada,2,86,Santiago del Estero,103.8
+52,numerada,1,38,Jujuy,233.3
+52,numerada,2,66,Salta,23.6
+18,numerada,1,30,Entre Ríos,225.7
+36,numerada,1,14,Córdoba,216.4
+123,numerada,1,18,Corrientes,213.0
+26,numerada,1,26,Chubut,209.5
+178,numerada,1,06,Buenos Aires,46.8
+178,numerada,2,82,Santa Fe,158.9
+141,numerada,1,46,La Rioja,81.3
+141,numerada,2,70,San Juan,122.6
+251,numerada,1,62,Río Negro,203.7
+118,numerada,1,18,Corrientes,195.8
+68,numerada,1,66,Salta,177.3
+64,numerada,1,86,Santiago del Estero,106.4
+64,numerada,2,10,Catamarca,56.0
+64,numerada,3,90,Tucumán,2.2
+153,numerada,1,70,San Juan,87.0
+153,numerada,2,50,Mendoza,52.1
+228,numerada,1,06,Buenos Aires,138.9
+154,numerada,1,42,La Pampa,136.8
+101,numerada,1,54,Misiones,136.6
+144,numerada,1,50,Mendoza,131.2
+75,numerada,1,46,La Rioja,123.2
+147,numerada,1,74,San Luis,118.1
+232,numerada,1,42,La Pampa,76.2
+232,numerada,2,62,Río Negro,40.0
+74,numerada,1,46,La Rioja,112.7
+119,numerada,1,18,Corrientes,109.4
+260,numerada,1,26,Chubut,104.7
+77,numerada,1,46,La Rioja,97.6
+77,numerada,2,14,Córdoba,4.4
+130,numerada,1,30,Entre Ríos,81.8
+78,numerada,1,46,La Rioja,81.2
+24CA,variante,1,94,Tierra del Fuego,79.0
+142,numerada,1,50,Mendoza,75.8
+142,numerada,2,70,San Juan,1.5
+259,numerada,1,26,Chubut,75.0
+145,numerada,1,50,Mendoza,74.3
+24CJ,variante,1,94,Tierra del Fuego,73.4
+50,numerada,1,66,Salta,72.0
+1V38,variante,1,90,Tucumán,71.8
+2S40,variante,1,26,Chubut,70.2
+24CB,variante,1,94,Tierra del Fuego,69.9
+A012,acceso,1,82,Santa Fe,66.6
+1V40,variante,1,66,Salta,65.5
+174,numerada,1,82,Santa Fe,2.6
+174,numerada,2,30,Entre Ríos,56.7
+242,numerada,1,58,Neuquén,58.7
+234,numerada,1,58,Neuquén,58.0
+120,numerada,1,18,Corrientes,57.4
+65,numerada,1,90,Tucumán,52.0
+1,numerada,1,02,CABA,2.1
+1,numerada,2,06,Buenos Aires,47.7
+148,numerada,1,14,Córdoba,41.2
+73,numerada,1,46,La Rioja,40.9
+131,numerada,1,30,Entre Ríos,40.8
+66,numerada,1,38,Jujuy,37.9
+A019,acceso,1,14,Córdoba,35.4
+1V26,variante,1,78,Santa Cruz,34.8
+105,numerada,1,54,Misiones,34.5
+136,numerada,1,30,Entre Ríos,33.8
+A001,acceso,1,02,CABA,15.8
+A001,acceso,2,06,Buenos Aires,16.4
+193,numerada,1,06,Buenos Aires,31.6
+231,numerada,1,58,Neuquén,31.3
+A008,acceso,1,82,Santa Fe,29.6
+A025,acceso,1,62,Río Negro,24.2
+249,numerada,1,06,Buenos Aires,19.4
+168,numerada,1,82,Santa Fe,18.1
+A014,acceso,1,70,San Juan,16.0
+2V09,variante,1,14,Córdoba,15.5
+A002,acceso,1,06,Buenos Aires,14.8
+229,numerada,1,06,Buenos Aires,14.9
+A015,acceso,1,30,Entre Ríos,14.8
+135,numerada,1,30,Entre Ríos,14.7
+A004,acceso,1,06,Buenos Aires,14.5
+1V11,variante,1,82,Santa Fe,14.4
+2V03,variante,1,78,Santa Cruz,13.4
+1V66,variante,1,38,Jujuy,13.3
+117,numerada,1,18,Corrientes,12.3
+V143,variante,1,42,La Pampa,12.1
+A009,acceso,1,82,Santa Fe,11.7
+A005,acceso,1,14,Córdoba,11.5
+24CI,variante,1,94,Tierra del Fuego,10.3
+A011,acceso,1,34,Formosa,10.0
+293,numerada,1,78,Santa Cruz,9.9
+V146,variante,1,74,San Luis,9.8
+252,numerada,1,06,Buenos Aires,9.6
+3V09,variante,1,86,Santiago del Estero,9.0
+A026,acceso,1,62,Río Negro,8.9
+A003,acceso,1,06,Buenos Aires,8.9
+121,numerada,1,18,Corrientes,8.3
+A007,acceso,1,82,Santa Fe,7.5
+2V40,variante,1,10,Catamarca,6.9
+A016,acceso,1,90,Tucumán,6.7
+A010,acceso,1,26,Chubut,6.5
+122,numerada,1,18,Corrientes,5.9
+173,numerada,1,82,Santa Fe,5.6
+24CK,variante,1,94,Tierra del Fuego,3.5
+1V03,variante,1,06,Buenos Aires,3.2
+175,numerada,1,82,Santa Fe,3.0
+A013,acceso,1,06,Buenos Aires,0.9

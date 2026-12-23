@@ -267,6 +267,9 @@ FRECUENCIA = {
     "f-fiscal": "anio",
     # Movilidad
     "f-sube": "mes", "f-patentes": "mes", "f-patentes-prov": "mes", "f-combustibles": "mes",
+    # rutas y trenes (docs/roadmap/TRANSPORTE.md): lo de la CNRT se actualiza solo, y lo demás son los últimos cuadros y mapas de cada fuente
+    "f-red-vial": "ultimo", "f-red-vial-historia": "ultimo", "f-rutas-nacionales": "a_mano", "f-red-vial-provincias": "ultimo",
+    "f-vias-historia": "a_mano", "f-vias-mapa": "a_mano", "f-trenes-pasajeros": "anio", "f-trenes-cargas": "anio",
     # Construcción y vivienda
     "f-isac": "mes", "f-permisos": "mes", "f-insumos": "mes", "f-obra-publica": "anio", "f-empleo-construccion": "trimestre",
     "f-costo": "mes", "f-hipotecas": "mes", "f-vivienda": "censo",
@@ -864,7 +867,8 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "puestos_provincias", "reservas_bcra", "riesgo_pais", "voto_legisladores_y_provincia", "dengue_provincias", "inflacion_personal",
              "empresas_tamano_sector", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
              "mortalidad_infantil_causas", "divorcios_matrimonios", "divorcios_provincias", "divorcios_jurisdicciones", "divorcios_duracion", "estado_conyugal_serie", "estado_conyugal_aglomerados",
-             "hijos_padres_separados", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
+             "hijos_padres_separados", "vial_red", "vial_historia", "vial_rutas", "vial_provincias", "trenes_vias", "trenes_vias_provincias", "trenes_pasajeros", "trenes_cargas",
+             "trenes_operadores", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
              "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad",
              "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes",
              # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): solo las usan sus fichas
