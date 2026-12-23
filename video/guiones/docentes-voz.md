@@ -2,35 +2,29 @@
 
 Lo escribe `node scripts/guion-voz-docentes.mjs` con el dato de septiembre de 2026: no se edita a mano.
 
-180 palabras, unos 72 segundos a ritmo tranquilo.
+109 palabras, unos 43 segundos con la voz a 1,2 y las pausas.
 
-1. Un maestro cobra hoy menos que hace 20 años.
+1. ¿Dónde cobra menos un maestro en la Argentina?
 
-2. ¿Cuánto cobra un maestro en cada provincia?
+2. En Misiones: 1.090.000 pesos brutos por mes, con 10 años de antigüedad.
 
-3. En septiembre de 2026, un maestro de grado con 10 años de antigüedad cobró en promedio 1.400.000 pesos brutos por mes.
+3. En Neuquén, 2.410.000, sin contar un pago extraordinario.
 
-4. Donde más se cobra es Neuquén: 3.050.000 pesos.
+4. Pero la canasta básica patagónica supera en 40% a la del Noreste.
 
-5. Eso incluye un pago extraordinario de 645 mil pesos. Sin él, son 2.410.000, y sigue primera.
+5. Con eso en cuenta, el sueldo de Neuquén compra 58% más.
 
-6. Le siguen Santa Cruz y Tierra del Fuego: las tres que más pagan están en la Patagonia.
+6. Descontada la inflación, un maestro promedio gana 12,4% menos que hace 20 años.
 
-7. En el otro extremo está Misiones, con 1.090.000 pesos.
+7. Frente a 2015, su mejor momento, la caída llega a 29,9%.
 
-8. Sin el pago extraordinario, en Neuquén se cobra más del doble que en Misiones.
+8. Entonces: dónde enseña cambia mucho el sueldo, pero en promedio todavía no se recuperó.
 
-9. Pero vivir no cuesta lo mismo: la canasta básica de la Patagonia es 40% más cara que la del Noreste.
+9. ¿Y en tu provincia, cuánto cobra un maestro?
 
-10. Con eso en cuenta, el sueldo de Neuquén compra 58% más que el de Misiones.
+10. Te leemos.
 
-11. ¿Y cuánto menos que antes?
-
-12. Descontada la inflación, un maestro cobra hoy 12,4% menos que hace 20 años, en septiembre de 2006. Y 29,9% menos que en su mejor momento, en marzo de 2015.
-
-13. ¿Cuánto cobra un maestro en tu provincia?
-
-14. Buscalo en datina.com.ar.
+11. Estos y otros datos, encontralos en la página de datina.com.ar.
 
 ## Fuentes, para la pantalla y la descripción
 

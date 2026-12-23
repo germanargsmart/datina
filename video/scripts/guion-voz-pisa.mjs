@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { controlarVariedad } from "./variedad.mjs";
 
 const video = join(dirname(fileURLToPath(import.meta.url)), "..");
 const raiz = process.env.DATINA_RAIZ || join(video, "..");
@@ -79,32 +80,35 @@ const neuquenInformativo = /En Neuquén la participación quedó por debajo del 
 if (!ap.some((p) => p.codigo === "58")) throw new Error("La tabla de Aprender no tiene a Neuquén");
 if (bajo.codigo === "58" || top.codigo === "58") throw new Error("Neuquén es un extremo y su dato es solo informativo: reescribir la frase de los extremos");
 
-const NUM = ["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"];
-const portada = "El puntaje más bajo de la Argentina en matemática.";
-const frases = [
-  { id: "portada", texto: portada },
-  { id: "pregunta", texto: pregunta("f-pisa") },
-  { id: "que-es", texto: "PISA es la prueba internacional de la OCDE: la rinde una muestra de chicos de 15 años que van a la escuela." },
-  { id: "puntaje", texto: `En ${P.anio}, la Argentina sacó ${P.mat} puntos en matemática. El promedio de la OCDE, que reúne sobre todo a países de ingresos altos, fue de ${P.ocde_mat}.` },
-  { id: "baja", texto: `Son ${n0(-P.var_mat)} puntos menos que en ${P.anio_prev}: el más bajo de las ${NUM[conMat.length]} ediciones desde ${pri.anio}.` },
-  { id: "materias", texto: `En lectura y en ciencias también bajó: ${n0(-P.var_lec)} y ${n0(-P.var_cie)} puntos.` },
-  { id: "gancho-ocde", texto: "¿Le pasó solo a la Argentina?" },
-  { id: "ocde", texto: `No. El promedio de la OCDE también bajó: ${n0(bajaOcde)} puntos en matemática frente a ${P.anio_prev}.` },
-  { id: "giro", texto: `Y desde ${pri.anio} bajó más que la Argentina: ${n0(bajaOcdeLarga)} puntos contra ${n0(bajaArgLarga)}.` },
-  { id: "brecha", texto: `Por eso la distancia pasó de ${n0(brechaIni)} a ${n0(brechaUlt)} puntos. Se achicó, pero no porque la Argentina mejorara.` },
-  { id: "gancho-provincias", texto: "¿Y en las provincias?" },
-  { id: "aprender", texto: `PISA mide al país entero. Para las provincias está Aprender, la prueba nacional, que en ${A.anio} se tomó a todo sexto grado.` },
-  { id: "niveles", texto: "Cada chico queda en uno de cuatro niveles: debajo del básico, básico, satisfactorio o avanzado." },
-  { id: "pais", texto: `En matemática, ${n1(A.mat)}% de los chicos del país llegó al nivel satisfactorio o avanzado.` },
-  { id: "extremos", texto: `En ${top.nombre}, ${n1(top.logra)}%. En ${bajo.nombre}, ${n1(bajo.logra)}%.` },
-  { id: "debajo", texto: `Y debajo del nivel básico quedó ${unoDeCada(A.mat_debajo)} chicos del país. En ${bajo.nombre}, ${unoDeCada(bajo.debajo)}.` },
-  { id: "limite", texto: "Son diferencias: estos datos no explican por qué cada provincia está donde está." },
-  { id: "publico", texto: "¿Cómo le fue a tu provincia?" },
-  { id: "sitio", texto: "Buscala en datina.com.ar." },
+// El formato de los reels de Neuquén y del divorcio (pedido del autor del 23 de diciembre de 2026: "el de PISA es
+// larguísimo"): de 114 a unos 50 segundos. Queda qué es cada prueba, la Argentina contra la OCDE, las provincias en Aprender
+// y el cierre que no explica causas. Salen el giro de la distancia con la OCDE, lectura y ciencias, los cuatro niveles y
+// "uno de cada cinco". Frases de 14 palabras como mucho y la variedad de palabras de scripts/variedad.mjs.
+const CIERRE = [
+  { id: "leemos", texto: "Te leemos.", pausa: 250 },
+  { id: "datina", texto: "Estos y otros datos, encontralos en la página de datina.com.ar.", pausa: 0 },
 ];
+const frases = [
+  { id: "pregunta", texto: pregunta("f-pisa"), pausa: 500 },
+  { id: "que-es", texto: "Es la evaluación internacional de la OCDE.", pausa: 300 },
+  { id: "muestra", texto: "La rinde una muestra de chicos de 15 años que van a la escuela.", pausa: 600 },
+  { id: "puntaje", texto: `En ${P.anio}, la Argentina sacó ${P.mat} en matemática: su puntaje más bajo desde ${pri.anio}.`, pausa: 600 },
+  { id: "ocde", texto: `El promedio de la OCDE, sobre todo naciones de ingresos altos, fue ${P.ocde_mat}.`, pausa: 900 },
+  { id: "provincias", texto: "PISA mide al país entero. Para las provincias está Aprender.", pausa: 300 },
+  { id: "aprender", texto: `Es la prueba nacional, y en ${A.anio} se tomó a todo sexto grado.`, pausa: 600 },
+  { id: "pais", texto: `En matemática, ${n1(A.mat)}% de los chicos del país llegó al nivel satisfactorio o avanzado.`, pausa: 600 },
+  { id: "extremos", texto: `En ${top.nombre}, ${n1(top.logra)}%. En ${bajo.nombre}, ${n1(bajo.logra)}%.`, pausa: 900 },
+  { id: "entonces", texto: "Entonces: hay grandes diferencias, y estos datos no explican sus causas.", pausa: 1100 },
+  { id: "comentarios", texto: "¿Cómo le fue a tu provincia?", pausa: 300 },
+  ...CIERRE,
+];
+for (const f of frases) {
+  const n = f.texto.split(/\s+/).length;
+  if (n > 14) throw new Error(`La frase "${f.id}" tiene ${n} palabras: partirla`);
+}
+controlarVariedad(frases, { tema: ["pisa"] });
 // lo que el video escribe en pantalla, con las mismas palabras que la voz
 const pantalla = {
-  portada: { a: "El puntaje más bajo", b: `${P.mat} PUNTOS`, c: "en matemática" },
   puntaje: { argentina: P.mat, ocde: P.ocde_mat, anio: P.anio },
   serie: conMat.map((r) => ({ anio: r.anio, argentina: r.mat, ocde: r.ocde })),
   baja: { puntos: Number(n0(-P.var_mat)), anterior: P.anio_prev, ediciones: conMat.length, desde: pri.anio },
@@ -123,12 +127,12 @@ const pantalla = {
 
 if (frases.some((f) => f.texto.includes(";"))) throw new Error("Una frase tiene punto y coma");
 const palabras = frases.map((f) => f.texto).join(" ").split(/\s+/).length;
-const segundos = Math.round((palabras / 150) * 60);
-writeFileSync(join(video, "src", "datos", "pisa-voz.json"), JSON.stringify({ anio: P.anio, palabras, frases, pantalla }, null, 2) + "\n");
+const segundos = Math.round((palabras / 150) * 60 / 1.2 + frases.reduce((a, f) => a + f.pausa, 0) / 1000);
+writeFileSync(join(video, "src", "datos", "pisa-voz.json"), JSON.stringify({ anio: P.anio, palabras, temaVariedad: ["pisa"], frases, pantalla }, null, 2) + "\n");
 writeFileSync(
   join(video, "guiones", "pisa-voz.md"),
   `# Voz: PISA en la Argentina y Aprender en las provincias\n\nLo escribe \`node scripts/guion-voz-pisa.mjs\` con PISA ${P.anio} y Aprender ${A.anio}: no se edita a mano.\n\n` +
-    `${palabras} palabras, unos ${segundos} segundos a ritmo tranquilo.\n\n${frases.map((f, i) => `${i + 1}. ${f.texto}`).join("\n\n")}\n\n` +
+    `${palabras} palabras, unos ${segundos} segundos con la voz a 1,2 y las pausas.\n\n${frases.map((f, i) => `${i + 1}. ${f.texto}`).join("\n\n")}\n\n` +
     `## Fuentes, para la pantalla y la descripción\n\n- PISA: OCDE, Programa para la Evaluación Internacional de Estudiantes, vía Our World in Data. Estudiantes de 15 años escolarizados. ` +
     `La edición 2015 de la Argentina no entra: la OCDE la excluyó de las comparaciones por la cobertura de la muestra.\n` +
     `- Aprender: Secretaría de Educación, evaluación Aprender ${A.anio}, ${A.nivel}, base agregada.\n` +

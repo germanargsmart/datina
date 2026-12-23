@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crearPrecio, IPC_NOTA } from "./ipc-empalme.mjs";
+import { controlarVariedad } from "./variedad.mjs";
 
 const video = join(dirname(fileURLToPath(import.meta.url)), "..");
 const raiz = process.env.DATINA_RAIZ || join(video, "..");
@@ -111,27 +112,36 @@ if (mejor.per === ultLargo.per) throw new Error("El último trimestre es el mejo
 const PATAGONIA = new Set(["26", "58", "62", "78", "94"]);
 if (!prov.slice(0, 3).every((p) => PATAGONIA.has(p.codigo))) throw new Error("Las tres que más pagan ya no son de la Patagonia: reescribir esa frase");
 
-const portada = `Un maestro cobra hoy menos que hace ${ANIOS} años.`;
-const frases = [
-  { id: "portada", texto: portada },
-  { id: "pregunta", texto: pregunta("f-salario-docente") },
-  { id: "cargo", texto: `En ${D.trim}, un maestro de grado con 10 años de antigüedad cobró en promedio ${pesos(pais.bruto)} brutos por mes.` },
-  { id: "primera", texto: `Donde más se cobra es ${top.nombre}: ${pesos(top.bruto)}.` },
-  ...(top.extra > 0 ? [{ id: "extra", texto: `Eso incluye un pago extraordinario de ${miles(top.extra)} pesos. Sin él, son ${pesos(baseTop).replace(/ pesos$/, "")}, y sigue primera.` }] : []),
-  { id: "patagonia", texto: `Le siguen ${prov[1].nombre} y ${prov[2].nombre}: las tres que más pagan están en la Patagonia.` },
-  { id: "ultima", texto: `En el otro extremo está ${bajo.nombre}, con ${pesos(bajo.bruto)}.` },
-  { id: "veces", texto: `${top.extra > 0 ? "Sin el pago extraordinario, en" : "En"} ${top.nombre} se cobra ${conDe(aprox(baseTop, bajo.bruto)).replace(/ de lo que$/, " que")} en ${bajo.nombre}.` },
-  { id: "costo", texto: `Pero vivir no cuesta lo mismo: la canasta básica de ${REG_NOMBRE[cTop.region]} es ${Math.round(caroPct)}% más cara que la ${`de ${REG_NOMBRE[cBajo.region]}`.replace(/^de el /, "del ")}.` },
-  { id: "rinde", texto: `Con eso en cuenta, el sueldo de ${top.nombre} compra ${Math.round(rindePct)}% más que el de ${bajo.nombre}.` },
-  { id: "gancho-tiempo", texto: "¿Y cuánto menos que antes?" },
-  // una sola frase: la voz lee las dos oraciones pegadas, sin silencio para cortarlas (22/12/2026)
-  { id: "tiempo", texto: `Descontada la inflación, un maestro cobra hoy ${n1(Math.abs(vsHace))}% menos que hace ${ANIOS} años, en ${mesTexto(hace.per)}. Y ${n1(Math.abs(vsMejor))}% menos que en su mejor momento, en ${mesTexto(mejor.per)}.` },
-  { id: "publico", texto: "¿Cuánto cobra un maestro en tu provincia?" },
-  { id: "sitio", texto: "Buscalo en datina.com.ar." },
+// El formato de los reels de Neuquén y del divorcio (pedido del autor del 23 de diciembre de 2026): una pregunta, la respuesta
+// con su cifra, "Pero...", "Entonces:", la pregunta para los comentarios, "Te leemos." y el cierre de todos los videos
+// nuevos. Frases de 14 palabras como mucho y la variedad de palabras de scripts/variedad.mjs.
+// La pregunta es la del reel de maestros más visto de @argenmetricas (590 mil vistas), con el corte propio de Datina: lo
+// que cuesta vivir en cada región, y el promedio del país frente a hace 20 años.
+const CIERRE = [
+  { id: "leemos", texto: "Te leemos.", pausa: 250 },
+  { id: "datina", texto: "Estos y otros datos, encontralos en la página de datina.com.ar.", pausa: 0 },
 ];
+const REG_DE = (r) => `de ${REG_NOMBRE[r]}`.replace(/^de el /, "del ");
+const frases = [
+  { id: "pregunta", texto: "¿Dónde cobra menos un maestro en la Argentina?", pausa: 500 },
+  { id: "ultima", texto: `En ${bajo.nombre}: ${pesos(bajo.bruto)} brutos por mes, con 10 años de antigüedad.`, pausa: 600 },
+  { id: "primera", texto: `En ${top.nombre}, ${pesos(baseTop).replace(/ pesos$/, "")}${top.extra > 0 ? ", sin contar un pago extraordinario" : ""}.`, pausa: 700 },
+  { id: "costo", texto: `Pero la canasta básica ${REG_DE(cTop.region).replace(/^de la Patagonia$/, "patagónica")} supera en ${Math.round(caroPct)}% a la ${REG_DE(cBajo.region)}.`, pausa: 600 },
+  { id: "rinde", texto: `Con eso en cuenta, el sueldo de ${top.nombre} compra ${Math.round(rindePct)}% más.`, pausa: 900 },
+  { id: "tiempo", texto: `Descontada la inflación, un maestro promedio gana ${n1(Math.abs(vsHace))}% menos que hace ${ANIOS} años.`, pausa: 600 },
+  { id: "mejor", texto: `Frente a ${mejor.per.slice(0, 4)}, su mejor momento, la caída llega a ${n1(Math.abs(vsMejor))}%.`, pausa: 900 },
+  { id: "entonces", texto: "Entonces: dónde enseña cambia mucho el sueldo, pero en promedio todavía no se recuperó.", pausa: 1100 },
+  { id: "comentarios", texto: "¿Y en tu provincia, cuánto cobra un maestro?", pausa: 300 },
+  ...CIERRE,
+];
+if (!(baseTop / bajo.bruto > 2)) throw new Error(`${top.nombre} ya no cobra más del doble que ${bajo.nombre}: la pantalla lo dice`);
+for (const f of frases) {
+  const n = f.texto.split(/\s+/).length;
+  if (n > 14) throw new Error(`La frase "${f.id}" tiene ${n} palabras: partirla`);
+}
+controlarVariedad(frases, { tema: ["maest"] });
 // lo que el video escribe en pantalla, con las mismas palabras que la voz
 const pantalla = {
-  portada: { a: "Un maestro cobra hoy", b: "MENOS", c: `que hace ${ANIOS} años` },
   provincias: prov.map((p) => ({ codigo: p.codigo, nombre: p.nombre, valor: p.bruto, extra: p.extra })),
   mes: D.trim,
   veces: aprox(baseTop, bajo.bruto),
@@ -151,12 +161,12 @@ const pantalla = {
 
 if (frases.some((f) => f.texto.includes(";"))) throw new Error("Una frase tiene punto y coma");
 const palabras = frases.map((f) => f.texto).join(" ").split(/\s+/).length;
-const segundos = Math.round((palabras / 150) * 60);
-writeFileSync(join(video, "src", "datos", "docentes-voz.json"), JSON.stringify({ trimestre: D.trim, palabras, frases, pantalla }, null, 2) + "\n");
+const segundos = Math.round((palabras / 150) * 60 / 1.2 + frases.reduce((a, f) => a + f.pausa, 0) / 1000);
+writeFileSync(join(video, "src", "datos", "docentes-voz.json"), JSON.stringify({ trimestre: D.trim, palabras, temaVariedad: ["maest"], frases, pantalla }, null, 2) + "\n");
 writeFileSync(
   join(video, "guiones", "docentes-voz.md"),
   `# Voz: ¿Cuánto cobra un maestro en cada provincia?\n\nLo escribe \`node scripts/guion-voz-docentes.mjs\` con el dato de ${D.trim}: no se edita a mano.\n\n` +
-    `${palabras} palabras, unos ${segundos} segundos a ritmo tranquilo.\n\n${frases.map((f, i) => `${i + 1}. ${f.texto}`).join("\n\n")}\n\n` +
+    `${palabras} palabras, unos ${segundos} segundos con la voz a 1,2 y las pausas.\n\n${frases.map((f, i) => `${i + 1}. ${f.texto}`).join("\n\n")}\n\n` +
     `## Fuentes, para la pantalla y la descripción\n\n- Sueldo: Coordinación General de Estudio de Costos del Sistema Educativo (CGECSE), Secretaría de Educación, series del salario docente, ` +
     `e INDEC, índice de precios al consumidor. Es un cargo de referencia, no el promedio de lo que cobran los docentes. El país es el promedio ponderado de la fuente.\n` +
     `- Canasta: INDEC, canasta básica total por adulto equivalente de cada región, ${mesTexto(cTop.periodo)}. "Compra más" es el sueldo dividido por la canasta de su región, sin el pago extraordinario. No es un índice de costo de vida completo: la canasta es la que usa el INDEC para la línea de pobreza.\n` +
