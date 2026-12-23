@@ -32,6 +32,11 @@ const EXCEPCIONES = {
   "f-titulos-decadas": "el gráfico y «Ver tabla» muestran los títulos de cada década, de los cinco clubes y de los demás, y la parte de los cinco en todos los años, que sale de sumarlos, va en el texto",
   "f-parques": "el gráfico y «Ver tabla» muestran la superficie terrestre y la marina por separado, y la suma, que contesta la pregunta, va en el texto",
   "f-soja": "el mapa y «Ver tabla» muestran cada departamento, y el total del país, en millones de hectáreas, va en el texto de «Evolución» y en la tabla de esa vista",
+  // rutas y trenes (23 de diciembre de 2026)
+  "f-red-vial": "el gráfico muestra los kilómetros de cada red, y «Ver tabla» da el mismo porcentaje con dos decimales",
+  "f-red-vial-historia": "el gráfico muestra los kilómetros de cada año, y «Ver tabla» da el mismo porcentaje con dos decimales",
+  "f-rutas-nacionales": "el mapa muestra el trazado, y «Ver tabla» da el mismo largo con un decimal",
+  "f-vias-mapa": "el mapa muestra el trazado y «Ver tabla», cada provincia, y el total del país, que contesta la pregunta, va en el texto",
   // revisadas una por una el 28 de octubre de 2026
   "f-isac": "es la variación interanual del último mes de la serie del gráfico: «Ver tabla» la da con dos decimales y signo",
   "f-insumos": "cuenta las barras del gráfico que están por encima de cero",
