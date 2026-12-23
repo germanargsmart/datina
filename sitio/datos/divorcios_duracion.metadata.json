@@ -1,0 +1,68 @@
+{
+ "tabla": "divorcios_duracion.csv",
+ "titulo": "¿Cuánto duran los matrimonios que terminan en divorcio?",
+ "descripcion": "Divorcios inscriptos en CABA según los años que duró el matrimonio, en porcentaje, 2016 a 2025",
+ "seccion": "Población",
+ "ficha": "https://datina.com.ar/poblacion#f-divorcios-duracion",
+ "fuente": "Instituto de Estadística y Censos de CABA (IDECBA).",
+ "organismos": [
+  "IDECBA (Instituto de Estadística y Censos de CABA)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "2016 a 2025",
+ "anio_desde": 2016,
+ "anio_hasta": 2025,
+ "filas": 24,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "2016 a 2025"
+  },
+  {
+   "nombre": "duracion",
+   "tipo": "Texto",
+   "valores": "10 a 19 años, 20 años o más, 5 a 9 años, hasta 4 años"
+  },
+  {
+   "nombre": "divorcios",
+   "tipo": "Número",
+   "valores": "367 a 3.312 (4 celdas vacías)"
+  },
+  {
+   "nombre": "pct",
+   "tipo": "Número",
+   "valores": "10 a 43,5"
+  },
+  {
+   "nombre": "pct_mujeres",
+   "tipo": "Número",
+   "valores": "13,2 a 40,3 (20 celdas vacías)"
+  },
+  {
+   "nombre": "ubicacion",
+   "tipo": "Texto",
+   "valores": "Informe 1383, cuadro 6, Informe 1590, cuadro 7, Informe 2068, gráfico 14"
+  },
+  {
+   "nombre": "direccion",
+   "tipo": "Texto",
+   "valores": "https://www.estadisticaciudad.gob.ar/ey…, https://www.estadisticaciudad.gob.ar/ey…, https://www.estadisticaciudad.gob.ar/ey…"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/manual/divorcios/caba_duracion.csv",
+   "nombre": "Divorcios de CABA según los años que duró el matrimonio, transcriptos de los informes del IDECBA",
+   "organismo": "IDECBA",
+   "armado": "2026-12-23"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuánto duran los matrimonios que terminan en divorcio? Con datos de Instituto de Estadística y Censos de CABA (IDECBA). https://datina.com.ar/poblacion#f-divorcios-duracion. Consultado el día de la consulta.",
+ "datos_actualizados": "16/12/2026"
+}

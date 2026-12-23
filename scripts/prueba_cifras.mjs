@@ -48,6 +48,8 @@ const EXCEPCIONES = {
   "f-meses": "compara dos barras del gráfico, enero y abril: es la diferencia entre las dos, en porcentaje",
   "f-centrales": "el mapa muestra cada central, y la parte eólica y solar de la potencia sale de la otra vista, la potencia por tecnología",
   "f-gas-hogares": "el gráfico da el valor del país sin decimales y el texto, con uno",
+  // con quién viven los hijos de padres separados (23 de diciembre de 2026)
+  "f-hijos-separados": "el gráfico da el mismo porcentaje sin decimales y el texto, con uno",
   "f-balanza": "la cifra es lo que va del año, más reciente que el último año completo del gráfico (regla del dato más reciente), y el texto lo explica",
   "f-exporta-rubros": "el gráfico da el mismo total en millones de dólares y la cifra, en miles de millones",
   "f-exporta-provincias": "suma la parte de las tres primeras provincias de la tabla",

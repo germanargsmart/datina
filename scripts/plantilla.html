@@ -1414,6 +1414,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     </div>
     <!--EXPLICADOR:poblacion-->
 
+    <h2 class="bloque-grupo" id="g-edades">Nacimientos y edades</h2>
     <article class="ficha" id="f-nacimientos">
       <h2>¿Cuántos chicos nacen por año?</h2>
       <p class="ficha-sub">Nacimientos por año en la Argentina y en la OCDE, índice {{nacimientos.anio_ini}} = 100, {{nacimientos.anio_ini}} a {{nacimientos.anio_ult}}</p>
@@ -1516,6 +1517,94 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="lead" data-t="adonse"></p>
       <p class="nota" data-t="adonse-nota"></p>
       <div class="pie"><span>Fuentes: DEIS, Ministerio de Salud, e INDEC, Censo 2022</span><a href="datos/madres_adolescentes_nse.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <!-- Matrimonios y divorcios (23 de diciembre de 2026, pedido del autor): docs/roadmap/DIVORCIOS.md -->
+    <h2 class="bloque-grupo" id="g-divorcios">Matrimonios y divorcios</h2>
+    <article class="ficha" id="f-divorcios">
+      <h2>¿Cuántos matrimonios y cuántos divorcios hay por año?</h2>
+      <p class="ficha-sub">Matrimonios y divorcios inscriptos en el Registro Civil, en CABA, {{divorcios.caba.ini}} a {{divorcios.caba.anio}}, y en la provincia de Buenos Aires, {{divorcios.pba.ini}} a {{divorcios.pba.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="divorcios">
+        <button type="button" data-m="caba" aria-pressed="true">CABA</button>
+        <button type="button" data-m="pba" aria-pressed="false">Buenos Aires</button>
+      </div>
+      <div class="grafico" data-g="divorcios" data-forma="lineas"></div>
+      <p class="lead" data-t="divorcios"></p>
+      <p class="nota" data-t="divorcios-nota"></p>
+      <div class="pie"><span>Fuentes: Instituto de Estadística y Censos de CABA (IDECBA), y Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos</span><a href="datos/divorcios_matrimonios.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-divorcios-provincias">
+      <h2>¿Dónde hay más divorcios?</h2>
+      <p class="ficha-sub">Divorcios inscriptos o causas de divorcio cada 1.000 habitantes en las jurisdicciones con datos oficiales que se pueden comparar, último año disponible de cada una, {{divorcios.tasas_ini}} a {{divorcios.tasas_fin}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="divorcios-provincias">
+        <button type="button" data-m="registro" aria-pressed="true">Registro Civil</button>
+        <button type="button" data-m="justicia" aria-pressed="false">Justicia</button>
+      </div>
+      <div class="grafico" data-g="divorcios-provincias" data-forma="barras" style="--filas:4"></div>
+      <p class="lead" data-t="divorcios-provincias"></p>
+      <p class="nota" data-t="divorcios-provincias-nota"></p>
+      <div class="pie"><span>Fuentes: registros civiles y poderes judiciales de cada provincia, e INDEC, proyecciones de población base Censo 2022</span><a href="datos/divorcios_jurisdicciones.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-divorcios-evolucion">
+      <h2>¿Suben o bajan los divorcios en las provincias?</h2>
+      <p class="ficha-sub">Causas de divorcio que entraron en la Justicia de cada provincia por año, provincias con tres años o más de datos oficiales que se pueden comparar, {{divorcios.series_ini}} a {{divorcios.series_fin}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="divorcios-evolucion">
+        <button type="button" data-m="causas" aria-pressed="true">Causas por año</button>
+        <button type="button" data-m="tasa" aria-pressed="false">Cada 1.000 habitantes</button>
+      </div>
+      <div class="grafico" data-g="divorcios-evolucion" data-forma="lineas"></div>
+      <p class="lead" data-t="divorcios-evolucion"></p>
+      <p class="nota" data-t="divorcios-evolucion-nota"></p>
+      <div class="pie"><span>Fuentes: poderes judiciales de cada provincia, e INDEC, proyecciones de población base Censo 2022</span><a href="datos/divorcios_provincias.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-divorcios-duracion">
+      <h2>¿Cuánto duran los matrimonios que terminan en divorcio?</h2>
+      <p class="ficha-sub">Divorcios inscriptos en CABA según los años que duró el matrimonio, en porcentaje, {{divorcios.duracion.ini}} a {{divorcios.duracion.anio}}</p>
+      <div class="pol-ley" id="divorcios-duracion-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="divorcios-duracion" data-forma="barras" style="--filas:6"></div>
+      <p class="lead" data-t="divorcios-duracion"></p>
+      <p class="nota" data-t="divorcios-duracion-nota"></p>
+      <div class="pie"><span>Fuente: Instituto de Estadística y Censos de CABA (IDECBA)</span><a href="datos/divorcios_duracion.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-estado-conyugal">
+      <h2>¿Cuántas personas están casadas, conviven o se separaron?</h2>
+      <p class="ficha-sub">Situación conyugal de las personas en los 31 aglomerados urbanos, en porcentaje, segundo trimestre de cada año, {{divorcios.eph.ini}} a {{divorcios.eph.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="estado-conyugal">
+        <button type="button" data-m="todos" aria-pressed="true">14 años o más</button>
+        <button type="button" data-m="e40" aria-pressed="false">40 a 49 años</button>
+      </div>
+      <div class="grafico" data-g="estado-conyugal" data-forma="lineas"></div>
+      <p class="lead" data-t="estado-conyugal"></p>
+      <p class="nota" data-t="estado-conyugal-nota"></p>
+      <div class="pie"><span>Fuente: INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos</span><a href="datos/estado_conyugal_serie.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-separados-aglomerados">
+      <h2>¿En qué ciudades hay más personas separadas o divorciadas?</h2>
+      <p class="ficha-sub">Parte de las personas de 14 años o más que está separada o divorciada, y parte que está casada, por aglomerado urbano, en porcentaje, promedio de {{divorcios.aglomerados.trimestres}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="separados-aglomerados">
+        <button type="button" data-m="separados" aria-pressed="true">Separadas o divorciadas</button>
+        <button type="button" data-m="casados" aria-pressed="false">Casadas, antes y ahora</button>
+      </div>
+      <p class="clave-color" id="clave-casadas" hidden>Círculo lleno, promedio de los cuatro últimos trimestres. Círculo vacío, segundos trimestres de 2016 a 2018.</p>
+      <div class="grafico" data-g="separados-aglomerados" data-forma="barras" style="--filas:32"></div>
+      <p class="lead" data-t="separados-aglomerados"></p>
+      <p class="nota" data-t="separados-aglomerados-nota"></p>
+      <div class="pie"><span>Fuente: INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos</span><a href="datos/estado_conyugal_aglomerados.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-hijos-separados">
+      <h2>¿Con quién viven los hijos de padres separados?</h2>
+      <p class="ficha-sub">Chicos de 0 a 17 años de los 31 aglomerados urbanos que viven con su madre o con su padre separado o divorciado, en porcentaje, por edad, promedio de {{divorcios.aglomerados.trimestres}}</p>
+      <div class="pol-ley" id="hijos-separados-ley" aria-hidden="true"></div>
+      <div class="grafico" data-g="hijos-separados" data-forma="barras" style="--filas:4"></div>
+      <p class="lead" data-t="hijos-separados"></p>
+      <p class="nota" data-t="hijos-separados-nota"></p>
+      <div class="pie"><span>Fuente: INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos</span><a href="datos/hijos_padres_separados.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
   </section>

@@ -454,7 +454,7 @@ const depsTop = top => top.every(d => d[1] === top[0][1])
   : lista(top.map(d => `${d[0]} (${d[1]}, ${pct(d[2])})`));
 // Gobierno (etapa 25): las cuentas de la Nación, la recaudación, la deuda, el empleo público y los impuestos de las provincias
 // la desocupación de los aglomerados de la EPH (plan de mejora, etapa 4)
-const DSO = R.desocupacion, PZA = R.pobreza_aglomerados, INF = R.informalidad;
+const DSO = R.desocupacion, PZA = R.pobreza_aglomerados, INF = R.informalidad, DVC = R.divorcios;
 const GOB = R.gobierno, GBN = GOB.nacion, GRT = GOB.recaudacion, GBD = GOB.deuda, GBC = GOB.empleo, GBP = GOB.provincial, CPA = R.coparticipacion;
 // la deuda de cada provincia (plan de mejora, sección 10, 31 de octubre de 2026): en el texto, "2,48 millones de pesos", "780 mil pesos" o
 // "392 pesos", y en las barras lo mismo sin "pesos", como el eje
@@ -3964,6 +3964,18 @@ const CLAVE = {
   "f-meses": [sg(e.dif_max_min), `más demanda eléctrica en ${e.mes_max} que en ${e.mes_min}, promedio de ${e.meses_desde} a ${e.meses_hasta}`, `más demanda en ${e.mes_max} que en ${e.mes_min}`],
   "f-adolescentes": [n1(nac.pct_ult), `de cada 100 nacimientos de ${nac.anio_ult} fueron de madres menores de 20 años. En ${nac.anio_ini} eran ${n1(nac.pct_ini)}`,
     `de cada 100 nacimientos del país en ${nac.anio_ult}`],
+  // matrimonios y divorcios (23 de diciembre de 2026, docs/roadmap/DIVORCIOS.md): DVC.series[k] es [provincia, primer año, causas, último año, causas, año del máximo, máximo]
+  "f-divorcios": [n0(DVC.caba.div), `divorcios se inscribieron en CABA en ${DVC.caba.anio}, y ${n0(DVC.caba.mat)} matrimonios`, `divorcios inscriptos en CABA en ${DVC.caba.anio}`],
+  "f-divorcios-provincias": [n1(DVC.tasas.registro[0][2]), `divorcios cada 1.000 habitantes inscribió el Registro Civil de ${DVC.tasas.registro[0][0]} en ${DVC.tasas.registro[0][1]}`,
+    `divorcios inscriptos cada 1.000 habitantes en ${DVC.tasas.registro[0][0]} en ${DVC.tasas.registro[0][1]}`],
+  "f-divorcios-evolucion": (s => [n0(s[4]), `causas de divorcio entraron en la Justicia de ${s[0]} en ${s[3]}. En ${s[1]} habían sido ${n0(s[2])}`, `causas de divorcio en la Justicia de ${s[0]} en ${s[3]}`])(DVC.series[d3.minIndex(DVC.series, s => s[1])]),
+  "f-divorcios-duracion": [pct(DVC.duracion.largos), `de los varones que se divorciaron en CABA en ${DVC.duracion.anio} llevaban 20 años o más de casados`, `de los varones que se divorciaron en CABA llevaban 20 años o más de casados`],
+  "f-estado-conyugal": [pct(DVC.eph.todos.casados[1]), `de las personas de 14 años o más de los 31 aglomerados urbanos estaba casada en el ${DVC.eph.ult}. En el ${DVC.eph.base} era el ${pct(DVC.eph.todos.casados[0])}`,
+    `de las personas de 14 años o más de los 31 aglomerados urbanos estaba casada en el ${DVC.eph.ult}`],
+  "f-separados-aglomerados": [pct(DVC.aglomerados.pais), `de las personas de 14 años o más de los 31 aglomerados urbanos estaba separada o divorciada, en promedio, en ${DVC.aglomerados.trimestres}`,
+    `de las personas de 14 años o más de los 31 aglomerados urbanos estaba separada o divorciada`],
+  "f-hijos-separados": [pct(DVC.hijos.madre), `de los chicos de 0 a 17 años que viven con su madre o con su padre separado o divorciado viven con la madre, en promedio, en ${DVC.aglomerados.trimestres}`,
+    `de los chicos que viven con su madre o su padre separado viven con la madre, en los 31 aglomerados urbanos`],
   "f-chicos-escuela": [conSigno(ESC.var_pct), `${ESC.var_pct < 0 ? "bajan" : "suben"} los chicos de 5 a 14 años del país entre ${ESC.anio} y ${ESC.anio_fin}, según las proyecciones del INDEC`,
     `en todo el país entre ${ESC.anio} y ${ESC.anio_fin}`],
   "f-poblacion-proy": [conSigno(PPY.var_pct), `va a crecer la población del país entre ${PPY.anio} y ${PPY.anio_fin}, de ${n1(PPY.hoy / 1e6)} a ${n1(PPY.fin / 1e6)} millones de personas, según las proyecciones del INDEC`,
@@ -6244,7 +6256,7 @@ if (PAGINA !== "inicio") {
     "f-ant-temperatura": ["temperatura antartida", "temperatura orcadas"], "f-ant-hielo": ["hielo marino"], "f-ant-turismo": ["turismo antartico", "turistas antartida"], "f-ant-presupuesto": ["gasto antartida", "irizar", "rompehielos"],
     "f-bcra": ["dolar"], "f-petroleo": ["petroleo"], "f-gas": ["gas"], "f-gas-consumo": ["consumo gas"], "f-homicidios": ["homicidios", "homicidio", "asesinatos"],
     "f-robos": ["robos", "hurtos"], "f-delitos": ["delitos"], "f-mortalidad": ["mortalidad infantil"], "f-esperanza": ["esperanza vida"],
-    "f-poblacion-proy": ["poblacion", "habitantes"], "f-chicos-escuela": ["chicos en edad escolar", "edad escolar", "alumnos"], "f-nacimientos": ["nacimientos", "natalidad"], "f-exportaciones": ["exportaciones", "exporta"],
+    "f-poblacion-proy": ["poblacion", "habitantes"], "f-chicos-escuela": ["chicos en edad escolar", "edad escolar", "alumnos"], "f-nacimientos": ["nacimientos", "natalidad"], "f-divorcios": ["divorcio", "divorcios", "matrimonio", "matrimonios", "casamiento", "casamientos"], "f-divorcios-provincias": ["divorcios por provincia", "tasa de divorcios"], "f-estado-conyugal": ["casados", "casadas", "convivencia", "estado civil", "solteros"], "f-separados-aglomerados": ["separados", "separadas", "divorciados", "divorciadas"], "f-hijos-separados": ["padres separados", "tenencia", "hijos de padres separados"], "f-exportaciones": ["exportaciones", "exporta"],
     "f-importaciones": ["importaciones"], "f-reservas-bcra": ["reservas"], "f-riesgo-pais": ["riesgo pais", "embi", "bonos"], "f-deuda": ["deuda"], "f-haberes": ["jubilacion", "jubilados", "jubilado"],
     "f-auh": ["auh", "asignacion universal"], "f-desempleo": ["desempleo"], "f-aprender": ["aprender"], "f-escolarizacion": ["escolarizacion", "secundaria"],
     "f-censo": ["cloacas", "agua red"], "f-cobertura": ["obra social", "prepaga", "cobertura de salud", "sin cobertura"], "f-dengue": ["dengue", "mosquito"], "f-vacunas": ["vacuna", "vacunas", "vacunacion", "sarampion", "triple viral"], "f-internet": ["internet"], "f-glaciares": ["glaciares"], "f-cumbres": ["montaña", "montañas", "cerro", "cerros", "cumbre", "cumbres", "aconcagua", "altura"], "f-receptivo": ["turistas", "turismo"], "f-isac": ["construccion"],

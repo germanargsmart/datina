@@ -9089,6 +9089,202 @@ agregar(emc_r.assign(codigo_indec="00", territorio="Argentina", periodo=emc_r.me
 agregar(emc_p.assign(codigo_indec="00", territorio="Argentina", valor=emc_p.asalariados_no_registrados),
         "puestos_asalariados_no_registrados", "miles de puestos de trabajo", "INDEC, Cuenta de Generación del Ingreso, API Series de Tiempo")
 
+# ---------------------------------------------------------------- matrimonios y divorcios (23 de diciembre de 2026, pedido del autor: "con todos los
+# datos de divorcio, lo subas como una parte de sección [...] todos los datos por provincia, evolución y demás"). No hay un total nacional de
+# divorcios: la DEIS no los publica. Lo que hay son registros de cada provincia, y cuentan dos cosas distintas, que nunca se suman ni se ponen en
+# una misma lista: el Registro Civil, las inscripciones (el divorcio se anota en el acta del matrimonio), y la Justicia, las causas que entran.
+# - CABA (IDECBA, desde 1987) y Buenos Aires (catálogo de datos de la provincia, desde 2020, y los matrimonios desde 1996) salen de datos/crudo/
+# - lo de las demás, y los años viejos de Buenos Aires, de datos/manual/divorcios/provincias.csv: cada cifra con su dirección, transcripta a mano
+# - el estado conyugal, los separados por aglomerado y los hijos de padres separados, de las bases de la EPH (scripts/eph_conyugal.py)
+# Qué entra en los gráficos y qué queda solo en la tabla: docs/roadmap/DIVORCIOS.md. Prefijo de este bloque: dvc_
+DVC = RAIZ / "datos" / "manual" / "divorcios"
+dvc_hoy = pd.Timestamp.now()
+# un año entra completo desde abril del siguiente: el catálogo bonaerense publica el año en curso con lo que va
+DVC_COMPLETO = dvc_hoy.year - 1 if dvc_hoy.month >= 4 else dvc_hoy.year - 2
+dvc_c = pd.read_excel(CRUDO / "idecba_divorcios_matrimonios.xlsx", sheet_name="DivMat", header=None)
+dvc_c = dvc_c[pd.to_numeric(dvc_c[0], errors="coerce").between(1987, 2100)].iloc[:, :3].astype(int).set_axis(["anio", "divorcios", "matrimonios"], axis=1)
+assert dvc_c.anio.tolist() == list(range(1987, int(dvc_c.anio.max()) + 1)) and len(dvc_c) >= 39, "la serie de divorcios de CABA vino incompleta"
+assert dvc_c.divorcios.between(2500, 20000).all() and dvc_c.matrimonios.between(3000, 30000).all(), "los divorcios de CABA salieron fuera de lo esperado"
+dvc_p = pd.read_csv(CRUDO / "pba_divorcios.csv", sep=";").set_axis(["anio", "divorcios"], axis=1)
+dvc_pm = pd.concat([pd.read_csv(CRUDO / "pba_matrimonios_1996_2019.csv").groupby("anio").cantidad.sum(),
+                    pd.read_csv(CRUDO / "pba_matrimonios.csv", sep=";").groupby("anio").total_matrimonios.sum()]).rename("matrimonios")
+assert dvc_pm.index.is_unique and dvc_pm.index.min() == 1996 and dvc_p.anio.min() == 2020, "cambiaron los años de los datos de Buenos Aires"
+# 2018 está incompleto en la fuente (21.346 matrimonios, contra 50.775 en 2017 y 43.334 en 2019): va sin dato
+DVC_SIN_2018 = bool(dvc_pm[2018] < 25000)  # si la fuente lo completa, el año entra y la nota deja de decirlo
+if DVC_SIN_2018:
+    dvc_pm[2018] = np.nan
+# el nombre del archivo bonaerense dice hasta qué mes llega ("2020-112026": noviembre de 2026): si el catálogo no se actualizó, ese año no entra
+dvc_mes = re.search(r"-(\d{2})(20\d{2})\.csv$", pd.read_csv(CRUDO / "_registro.csv", dtype=str).set_index("archivo").url["pba_divorcios.csv"])
+DVC_PBA_FIN = min(DVC_COMPLETO, int(dvc_mes[2]) - 1) if dvc_mes and int(dvc_mes[1]) < 12 else DVC_COMPLETO
+dvc_p = dvc_p[dvc_p.anio <= DVC_PBA_FIN]
+dvc_f = pd.read_csv(DVC / "provincias.csv", dtype={"codigo_indec": str}, keep_default_na=False)
+assert set(dvc_f.organismo) == {"Registro Civil", "Justicia"} and set(dvc_f.tipo_de_fuente) == {"oficial", "prensa"} and set(dvc_f.cotejado) <= {"sí", "no"}
+assert dvc_f.direccion.str.startswith("http").all(), "una cifra de divorcios sin su dirección"
+dvc_pv = dvc_f[(dvc_f.codigo_indec == "06") & (dvc_f.organismo == "Registro Civil")][["anio", "divorcios"]]
+assert dvc_pv.anio.max() < dvc_p.anio.min(), "los años viejos de Buenos Aires pisan a los del catálogo"
+dvc_pb = dvc_pm.rename_axis("anio").reset_index().query("anio <= @DVC_PBA_FIN").merge(
+    pd.concat([dvc_pv.assign(fuente_divorcios="prensa"), dvc_p.assign(fuente_divorcios="oficial")]), on="anio", how="left")
+divorcios_matrimonios = pd.concat([dvc_c.assign(codigo_indec="02", territorio="CABA", fuente_divorcios="oficial"),
+                                   dvc_pb.assign(codigo_indec="06", territorio="Buenos Aires")], ignore_index=True)
+divorcios_matrimonios["divorcios_cada_100_matrimonios"] = (divorcios_matrimonios.divorcios / divorcios_matrimonios.matrimonios * 100).round(4)
+divorcios_matrimonios = divorcios_matrimonios[["codigo_indec", "territorio", "anio", "matrimonios", "divorcios", "divorcios_cada_100_matrimonios", "fuente_divorcios"]]
+divorcios_matrimonios["fuente_divorcios"] = divorcios_matrimonios.fuente_divorcios.fillna("")
+for _dvc_k in ["matrimonios", "divorcios"]:
+    divorcios_matrimonios[_dvc_k] = divorcios_matrimonios[_dvc_k].astype("Int64")
+
+# todas las cifras, de las 24 que tienen alguna. "comparable" es lo que entra en los gráficos y en los textos: fuente oficial, cotejada, toda
+# la provincia, el año completo, y que cuente divorcios y nada más. Santa Fe 2025 queda afuera: ese año subieron 29% todas las causas de
+# familia del cuadro, señal de que cambió lo que se cuenta
+dvc_ofi = pd.concat([
+    dvc_c.assign(codigo_indec="02", territorio="CABA", direccion="https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/12/DivMat.xlsx"),
+    dvc_p.assign(codigo_indec="06", territorio="Buenos Aires", direccion="https://catalogo.datos.gba.gob.ar/dataset/matrimonios")])
+dvc_ofi = dvc_ofi.assign(periodo="año completo", organismo="Registro Civil", que_cuenta="inscripciones en el Registro Civil", alcance="toda la provincia",
+                         tipo_de_fuente="oficial", cotejado="sí", nota="")
+divorcios_provincias = pd.concat([dvc_ofi[list(dvc_f.columns)], dvc_f], ignore_index=True)
+DVC_CUENTA = {"Registro Civil": {"inscripciones en el Registro Civil"}, "Justicia": {"causas ingresadas", "trámites"}}
+DVC_NO_COMPARABLE = {("82", 2025)}
+DVC_ENTERA = ("toda la provincia", "toda la ciudad")
+divorcios_provincias["comparable"] = [
+    "sí" if (r.tipo_de_fuente, r.cotejado, r.alcance, r.periodo) == ("oficial", "sí", "toda la provincia", "año completo")
+    and r.que_cuenta in DVC_CUENTA[r.organismo] and (r.codigo_indec, r.anio) not in DVC_NO_COMPARABLE else "no" for r in divorcios_provincias.itertuples()]
+divorcios_provincias.loc[divorcios_provincias.codigo_indec == "02", "alcance"] = divorcios_provincias.alcance.replace("toda la provincia", "toda la ciudad")
+dvc_ok = divorcios_provincias[divorcios_provincias.comparable == "sí"]
+assert not dvc_ok.duplicated(["codigo_indec", "organismo", "anio"]).any(), "dos cifras comparables de divorcios para la misma provincia, organismo y año"
+# cada mil habitantes, con la población del INDEC del mismo año (desde 2022, el comienzo de las proyecciones base Censo 2022)
+divorcios_provincias["cada_1000_habitantes"] = [
+    round(r.divorcios / POB_POR_ANIO[(r.codigo_indec, r.anio)] * 1000, 4) if r.comparable == "sí" and (r.codigo_indec, r.anio) in POB_POR_ANIO else np.nan
+    for r in divorcios_provincias.itertuples()]
+assert divorcios_provincias.cada_1000_habitantes.dropna().between(.5, 4).all(), "la tasa de divorcios salió fuera de lo esperado"
+divorcios_provincias = divorcios_provincias.sort_values(["codigo_indec", "organismo", "anio", "periodo"], kind="stable")[
+    ["codigo_indec", "territorio", "anio", "periodo", "organismo", "que_cuenta", "alcance", "divorcios", "cada_1000_habitantes", "comparable",
+     "tipo_de_fuente", "cotejado", "direccion", "nota"]].reset_index(drop=True)
+# la última cifra comparable de cada provincia y organismo: las dos listas del gráfico
+dvc_u = divorcios_provincias[divorcios_provincias.cada_1000_habitantes.notna()].sort_values("anio").groupby(["organismo", "codigo_indec"]).tail(1)
+dvc_u = dvc_u.sort_values("cada_1000_habitantes", ascending=False)
+
+# las 24: qué se encontró en cada organismo y la última cifra, con su año. Se prefiere la de toda la provincia, de un año
+# terminado y completo, y entre esas la más nueva. Donde las cifras del organismo se contradicen no va ninguna
+dvc_q = pd.read_csv(DVC / "quien_registra.csv", dtype={"codigo_indec": str}, keep_default_na=False)
+assert sorted(dvc_q.codigo_indec) == sorted(POB), "la tabla de quién registra los divorcios no tiene las 24"
+def dvc_ultima(cod, org):
+    d = divorcios_provincias[(divorcios_provincias.codigo_indec == cod) & (divorcios_provincias.organismo == org)]
+    if d.empty:
+        return {}
+    d = d[[(cod, a) not in DVC_NO_COMPARABLE for a in d.anio]]
+    orden = [(r.alcance in DVC_ENTERA, r.anio <= DVC_COMPLETO, r.periodo == "año completo", r.anio, r.que_cuenta != "resoluciones definitivas") for r in d.itertuples()]
+    r = d.iloc[max(range(len(d)), key=lambda i: orden[i])]
+    return {"anio": int(r.anio), "divorcios": int(r.divorcios), "alcance": r.alcance if r.alcance not in DVC_ENTERA else r.periodo, "fuente": r.tipo_de_fuente}
+dvc_filas = []
+for r in dvc_q.itertuples():
+    dvc_x = {k: dvc_ultima(r.codigo_indec, o) for k, o in (("registro_civil", "Registro Civil"), ("justicia", "Justicia"))}
+    if r.registro_civil == "cifras que se contradicen":
+        dvc_x["registro_civil"] = {}
+    dvc_filas.append({"codigo_indec": r.codigo_indec, "territorio": r.territorio, **{c: v for k in dvc_x for c, v in (
+        (k, getattr(r, k)), (f"{k}_anio", dvc_x[k].get("anio")), (f"{k}_divorcios", dvc_x[k].get("divorcios")), (f"{k}_periodo", dvc_x[k].get("alcance", "")),
+        (f"{k}_fuente", dvc_x[k].get("fuente", "")))}})
+    for k in dvc_x:  # lo que dice la tabla de quién registra y las cifras tienen que ir juntos
+        assert bool(dvc_x[k]) == (getattr(r, k) not in ("no encontramos", "dice que no lleva la cuenta", "solo un porcentaje", "solo un número aproximado", "cifras que se contradicen")), \
+            f"divorcios: {r.territorio}, {k}: «{getattr(r, k)}» no va con las cifras"
+divorcios_jurisdicciones = pd.DataFrame(dvc_filas)
+for _dvc_k in [c for c in divorcios_jurisdicciones.columns if c.endswith(("_anio", "_divorcios"))]:
+    divorcios_jurisdicciones[_dvc_k] = divorcios_jurisdicciones[_dvc_k].astype("Int64")
+
+# cuánto duraron los matrimonios que se disolvieron, CABA (IDECBA, transcripto de sus informes)
+DVC_DUR = ["hasta 4 años", "5 a 9 años", "10 a 19 años", "20 años o más"]
+divorcios_duracion = pd.read_csv(DVC / "caba_duracion.csv")
+assert (divorcios_duracion.groupby("anio").duracion.apply(list).map(lambda x: x == DVC_DUR)).all() and \
+    (divorcios_duracion.groupby("anio").pct.sum() - 100).abs().max() < .21, "la duración de los matrimonios no suma 100"
+dvc_d = divorcios_duracion.pivot(index="anio", columns="duracion", values="pct")
+
+# la EPH: el estado conyugal de cada segundo trimestre (el de 2020 se relevó en pandemia y no se compara), los aglomerados y los hijos
+dvc_e = pd.concat([pd.read_csv(DVC / "eph_historia.csv"), pd.read_csv(CRUDO / "eph_estado_conyugal.csv")], ignore_index=True)
+DVC_EST = ["casados", "conviven", "separados", "viudos", "solteros"]
+dvc_t = dvc_e[(dvc_e.dimension == "trimestre") & dvc_e.periodo.str.startswith("2T")].drop_duplicates(["grupo", "periodo", "estado"], keep="last")
+dvc_t = dvc_t.assign(anio=dvc_t.periodo.str[2:].astype(int))
+dvc_t = dvc_t[dvc_t.anio != 2020]
+estado_conyugal_serie = dvc_t.pivot(index=["grupo", "anio"], columns="estado", values="pct")[DVC_EST].reset_index().rename(columns={"grupo": "edad"})
+estado_conyugal_serie = estado_conyugal_serie.merge(dvc_t.pivot(index=["grupo", "anio"], columns="estado", values="margen")[DVC_EST].add_prefix("margen_"),
+                                                    left_on=["edad", "anio"], right_index=True)
+assert (estado_conyugal_serie[DVC_EST].sum(axis=1) - 100).abs().max() < .2 and set(estado_conyugal_serie.edad) == {"14 o más", "40 a 49"}
+assert all(g.anio.tolist() == [a for a in range(2016, g.anio.max() + 1) if a != 2020] for _, g in estado_conyugal_serie.groupby("edad")), "falta un segundo trimestre del estado conyugal"
+dvc_ag = dvc_e[dvc_e.dimension == "aglomerado"].assign(aglomerado=lambda x: x.grupo.astype(int))
+dvc_ap = dvc_ag[dvc_ag.periodo != "2T2016 2T2017 2T2018"].periodo.unique()
+assert len(dvc_ap) == 1 and set(dvc_ag.aglomerado) == set(dso_ag) | {0}, "el estado conyugal no trae los 32 aglomerados"
+dvc_av = {(k, est): g.set_index("aglomerado") for (k, est), g in dvc_ag.assign(k=np.where(dvc_ag.periodo == dvc_ap[0], "hoy", "antes")).groupby(["k", "estado"])}
+estado_conyugal_aglomerados = pd.DataFrame([{
+    "aglomerado": c, "nombre": dso_ag[c][1] if c else "31 aglomerados urbanos", "provincias": dso_ag[c][0] if c else "00",
+    "separados": dvc_av["hoy", "separados"].pct[c], "margen_separados": dvc_av["hoy", "separados"].margen[c],
+    "casados": dvc_av["hoy", "casados"].pct[c], "margen_casados": dvc_av["hoy", "casados"].margen[c],
+    "casados_2016_2018": dvc_av["antes", "casados"].pct[c], "margen_casados_2016_2018": dvc_av["antes", "casados"].margen[c],
+    "encuestados": int(dvc_av["hoy", "casados"].casos[c])} for c in [0, *dso_ag]]).sort_values("separados", ascending=False).reset_index(drop=True)
+dvc_h = {k: g.set_index("grupo") for k, g in dvc_e[dvc_e.dimension == "hijos"].assign(k=lambda x: np.where(x.periodo.str.startswith("2T2016"), "antes", "hoy")).groupby("k")}
+DVC_EDAD = ["0 a 17", "0 a 5", "6 a 12", "13 a 17"]
+hijos_padres_separados = pd.DataFrame([{
+    "edad": e, "con_la_madre": dvc_h["hoy"].pct[e], "con_el_padre": round(100 - dvc_h["hoy"].pct[e], 4), "margen": dvc_h["hoy"].margen[e],
+    "con_la_madre_2016_2019": dvc_h["antes"].pct[e], "margen_2016_2019": dvc_h["antes"].margen[e], "miles_de_chicos": round(float(dvc_h["hoy"].miles[e]) / dvc_h["hoy"].pct[e] * 100, 1),
+    "encuestados": int(dvc_h["hoy"].casos[e])} for e in DVC_EDAD])
+
+dvc_cu, dvc_pu = dvc_c.iloc[-1], dvc_pb.dropna(subset=["divorcios"]).iloc[-1]
+dvc_cr, dvc_c0 = dvc_c.loc[dvc_c.divorcios.idxmax()], dvc_c[dvc_c.anio == 2000].iloc[0]
+dvc_cx = dvc_c[dvc_c.anio >= 2000]
+dvc_cx = dvc_cx.loc[dvc_cx.divorcios.idxmax()]
+dvc_px = dvc_p.loc[dvc_p.divorcios.idxmax()]
+dvc_es = estado_conyugal_serie.set_index(["edad", "anio"])
+dvc_ea = int(estado_conyugal_serie.anio.max())
+dvc_ga = estado_conyugal_aglomerados[estado_conyugal_aglomerados.aglomerado > 0]
+dvc_g0 = estado_conyugal_aglomerados.set_index("aglomerado").loc[0]
+dvc_tt = dvc_ap[0].split()
+dvc_sx = dvc_e[(dvc_e.dimension == "sexo")].set_index("grupo")
+dvc_baja = lambda antes, ma, hoy, mh: abs(antes - hoy) > (ma ** 2 + mh ** 2) ** .5  # la diferencia supera el margen de error de las dos
+dvc_ser = [g for (o, _), g in divorcios_provincias[(divorcios_provincias.organismo == "Justicia") & (divorcios_provincias.comparable == "sí")].groupby(["organismo", "codigo_indec"]) if len(g) >= 3]
+resumen_divorcios = {
+    "caba": {"ini": int(dvc_c.anio.iloc[0]), "anio": int(dvc_cu.anio), "div": int(dvc_cu.divorcios), "mat": int(dvc_cu.matrimonios), "cada100": r1(dvc_cu.divorcios / dvc_cu.matrimonios * 100),
+             "base": 2000, "div_base": int(dvc_c0.divorcios), "mat_base": int(dvc_c0.matrimonios), "cada100_base": r1(dvc_c0.divorcios / dvc_c0.matrimonios * 100),
+             "record": [int(dvc_cr.anio), int(dvc_cr.divorcios)], "pico": [int(dvc_cx.anio), int(dvc_cx.divorcios)]},
+    "pba": {"ini": int(dvc_pb.anio.iloc[0]), "ini_div": int(dvc_p.anio.min()), "anio": int(dvc_pu.anio), "div": int(dvc_pu.divorcios), "mat": int(dvc_pu.matrimonios),
+            "cada100": r1(dvc_pu.divorcios / dvc_pu.matrimonios * 100), "mat_ini": int(dvc_pb.matrimonios.iloc[0]), "pico": [int(dvc_px.anio), int(dvc_px.divorcios)],
+            "sin_2018": DVC_SIN_2018, "prensa": [int(dvc_pv.anio.min()), int(dvc_pv.anio.max())], "prensa_media": int(round(float(dvc_pv.divorcios.mean()), -2))},
+    "tasas": {k: [[r.territorio, int(r.anio), r1(r.cada_1000_habitantes), int(r.divorcios)] for r in dvc_u[dvc_u.organismo == o].itertuples()]
+              for k, o in (("registro", "Registro Civil"), ("justicia", "Justicia"))},
+    "tasas_ini": int(dvc_u.anio.min()), "tasas_fin": int(dvc_u.anio.max()),
+    "sin_cifra": divorcios_jurisdicciones[divorcios_jurisdicciones.registro_civil_divorcios.isna() & divorcios_jurisdicciones.justicia_divorcios.isna()].territorio.tolist(),
+    "con_oficial": int(dvc_u.codigo_indec.nunique()),
+    "series": [[g.territorio.iloc[0], int(g.anio.iloc[0]), int(g.divorcios.iloc[0]), int(g.anio.iloc[-1]), int(g.divorcios.iloc[-1]),
+                int(g.anio[g.divorcios.idxmax()]), int(g.divorcios.max())] for g in dvc_ser],
+    "series_ini": min(int(g.anio.iloc[0]) for g in dvc_ser), "series_fin": max(int(g.anio.iloc[-1]) for g in dvc_ser),
+    "duracion": {"ini": int(dvc_d.index.min()), "anio": int(dvc_d.index.max()), "largos": r1(dvc_d["20 años o más"].iloc[-1]), "largos_ini": r1(dvc_d["20 años o más"].iloc[0]), "previo": int(dvc_d.index[-2]),
+                 "largos_mujeres": r1(divorcios_duracion[(divorcios_duracion.anio == dvc_d.index.max()) & (divorcios_duracion.duracion == DVC_DUR[-1])].pct_mujeres.iloc[0]),
+                 "cortos": r1(dvc_d["hasta 4 años"].iloc[-1]), "menos_de_10": r1(dvc_d["hasta 4 años"].iloc[-1] + dvc_d["5 a 9 años"].iloc[-1]),
+                 "faltan": [a for a in range(int(dvc_d.index.min()), int(dvc_d.index.max())) if a not in dvc_d.index]},
+    "eph": {"ini": 2016, "anio": dvc_ea, "base": dso_tx("2T2016"), "ult": dso_tx(f"2T{dvc_ea}"),
+            **{k: {e: [r1(dvc_es.loc[(ed, 2016), e]), r1(dvc_es.loc[(ed, dvc_ea), e])] for e in DVC_EST} for k, ed in (("todos", "14 o más"), ("e40", "40 a 49"))},
+            "sep_supera": {k: bool(dvc_baja(*[float(dvc_es.loc[(ed, a), c]) for a in (2016, dvc_ea) for c in ("separados", "margen_separados")])) for k, ed in (("todos", "14 o más"), ("e40", "40 a 49"))},
+            "margen_max": r1(estado_conyugal_serie[estado_conyugal_serie.edad == "40 a 49"][["margen_" + e for e in DVC_EST]].max().max())},
+    "aglomerados": {"trimestres": f"los cuatro trimestres hasta el {_eph_ord[int(dvc_tt[-1][0]) - 1]} de {dvc_tt[-1][2:]}", "pais": r1(dvc_g0.separados), "margen": r1(dvc_g0.margen_separados),
+                    "miles": r1(dvc_av["hoy", "separados"].miles[0]), "mujeres": r1(dvc_sx.pct["mujeres"]), "varones": r1(dvc_sx.pct["varones"]),
+                    "mas": [[r.nombre, r1(r.separados)] for r in dvc_ga.head(3).itertuples()], "menos": [[r.nombre, r1(r.separados)] for r in dvc_ga.tail(3).iloc[::-1].itertuples()],
+                    "margen_min": r1(dvc_ga.margen_separados.min()), "margen_max": r1(dvc_ga.margen_separados.max()), "casos_min": int(dvc_ga.encuestados.min()),
+                    "margen_cas_min": r1(dvc_ga.margen_casados.min()), "margen_cas_max": r1(dvc_ga.margen_casados.max()),
+                    "casados": [r1(dvc_g0.casados_2016_2018), r1(dvc_g0.casados)], "bajan": int((dvc_ga.casados < dvc_ga.casados_2016_2018).sum()), "total": len(dvc_ga),
+                    "bajan_seguro": int(sum(r.casados < r.casados_2016_2018 and dvc_baja(r.casados_2016_2018, r.margen_casados_2016_2018, r.casados, r.margen_casados) for r in dvc_ga.itertuples()))},
+    "hijos": {"madre": r1(dvc_h["hoy"].pct["0 a 17"]), "padre": r1(100 - dvc_h["hoy"].pct["0 a 17"]), "margen": r1(dvc_h["hoy"].margen["0 a 17"]), "miles": r1(hijos_padres_separados.miles_de_chicos.iloc[0]),
+              "antes": r1(dvc_h["antes"].pct["0 a 17"]), "margen_antes": r1(dvc_h["antes"].margen["0 a 17"]), "supera": bool(dvc_baja(*[float(dvc_h[k][c]["0 a 17"]) for k in ("antes", "hoy") for c in ("pct", "margen")])),
+              "chicos": r1(dvc_h["hoy"].pct["0 a 5"]), "grandes": r1(dvc_h["hoy"].pct["13 a 17"]), "margen_chicos": r1(dvc_h["hoy"].margen["0 a 5"])},
+}
+DVC_IDECBA, DVC_PBA = "Instituto de Estadística y Censos de CABA (IDECBA)", "Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+agregar(divorcios_matrimonios.dropna(subset=["matrimonios"]).assign(periodo=lambda x: x.anio, valor=lambda x: x.matrimonios.astype(float))[lambda x: x.codigo_indec == "02"],
+        "matrimonios_inscriptos", "matrimonios", DVC_IDECBA)
+agregar(divorcios_matrimonios.dropna(subset=["matrimonios"]).assign(periodo=lambda x: x.anio, valor=lambda x: x.matrimonios.astype(float))[lambda x: x.codigo_indec == "06"],
+        "matrimonios_inscriptos", "matrimonios", DVC_PBA)
+for _dvc_o, _dvc_v, _dvc_n in (("Registro Civil", "divorcios_inscriptos_registro_civil", "Registros civiles"), ("Justicia", "divorcios_causas_judiciales", "Poderes judiciales")):
+    dvc_l = divorcios_provincias[(divorcios_provincias.organismo == _dvc_o) & (divorcios_provincias.comparable == "sí")].assign(periodo=lambda x: x.anio)
+    agregar(dvc_l.assign(valor=dvc_l.divorcios.astype(float)), _dvc_v, "divorcios" if _dvc_o == "Registro Civil" else "causas judiciales", f"{_dvc_n} de cada provincia")
+    agregar(dvc_l.dropna(subset=["cada_1000_habitantes"]).assign(valor=lambda x: x.cada_1000_habitantes), f"{_dvc_v}_cada_1000_hab",
+            "divorcios cada 1.000 habitantes" if _dvc_o == "Registro Civil" else "causas judiciales cada 1.000 habitantes", f"{_dvc_n} de cada provincia, e INDEC, proyecciones de población")
+for _dvc_k in ("casados", "conviven", "separados"):
+    agregar(estado_conyugal_serie[estado_conyugal_serie.edad == "14 o más"].assign(codigo_indec="AGLO", territorio="31 aglomerados urbanos", periodo=lambda x: "2T" + x.anio.astype(str), valor=lambda x: x[_dvc_k]),
+            f"estado_conyugal_{_dvc_k}_31_aglomerados", "% de las personas de 14 años o más", "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases")
+
 # ---------------------------------------------------------------- pobreza por región y por aglomerado (plan de mejora, etapa 4, 27 de octubre de 2026)
 # El mismo cuadro del INDEC que la pobreza de las capitales: las seis regiones de la EPH y los 31 aglomerados (32 áreas, como la desocupación),
 # del último semestre, con el coeficiente de variación que publica el INDEC (pide leer con cuidado de 16% a 25% y no confiar en más de 25%)
@@ -10145,6 +10341,13 @@ tablas = {
     "desocupacion_serie": desocupacion_serie,
     "informalidad_aglomerados": informalidad_aglomerados,
     "informalidad_grupos": informalidad_grupos,
+    "divorcios_matrimonios": divorcios_matrimonios,
+    "divorcios_provincias": divorcios_provincias,
+    "divorcios_jurisdicciones": divorcios_jurisdicciones,
+    "divorcios_duracion": divorcios_duracion,
+    "estado_conyugal_serie": estado_conyugal_serie,
+    "estado_conyugal_aglomerados": estado_conyugal_aglomerados,
+    "hijos_padres_separados": hijos_padres_separados,
     "empleo_puestos": empleo_puestos,
     "empleo_registrado_modalidad": empleo_registrado_modalidad,
     "pobreza_aglomerados": pobreza_aglomerados,
@@ -10983,6 +11186,7 @@ resumen["capitales_pais"] = CAP_PAIS
 resumen["ingresos_aglomerados"] = ipa_res
 resumen["desocupacion"] = dso_res
 resumen["informalidad"] = inf_res
+resumen["divorcios"] = resumen_divorcios
 resumen["empleo_composicion"] = resumen_empleo_composicion
 resumen["cobertura_tipo"] = cbs_res
 resumen["empleo_mujeres"] = EMJ_RES

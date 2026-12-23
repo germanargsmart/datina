@@ -1,0 +1,83 @@
+{
+ "tabla": "hijos_padres_separados.csv",
+ "titulo": "¿Con quién viven los hijos de padres separados?",
+ "descripcion": "Chicos de 0 a 17 años de los 31 aglomerados urbanos que viven con su madre o con su padre separado o divorciado, en porcentaje, por edad, promedio de los cuatro trimestres hasta el segundo de 2026",
+ "seccion": "Población",
+ "ficha": "https://datina.com.ar/poblacion#f-hijos-separados",
+ "fuente": "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos.",
+ "organismos": [
+  "INDEC (Instituto Nacional de Estadística y Censos)"
+ ],
+ "actualizacion": "Se actualiza cada tres meses.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 2026,
+ "anio_hasta": 2026,
+ "filas": 4,
+ "columnas": [
+  {
+   "nombre": "edad",
+   "tipo": "Texto",
+   "valores": "0 a 17, 0 a 5, 13 a 17, 6 a 12"
+  },
+  {
+   "nombre": "con_la_madre",
+   "tipo": "Número",
+   "valores": "83,99 a 89,43"
+  },
+  {
+   "nombre": "con_el_padre",
+   "tipo": "Número",
+   "valores": "10,57 a 16,01"
+  },
+  {
+   "nombre": "margen",
+   "tipo": "Número",
+   "valores": "2,34 a 4,88"
+  },
+  {
+   "nombre": "con_la_madre_2016_2019",
+   "tipo": "Número",
+   "valores": "88,2 a 95,73"
+  },
+  {
+   "nombre": "margen_2016_2019",
+   "tipo": "Número",
+   "valores": "1,66 a 2,49"
+  },
+  {
+   "nombre": "miles_de_chicos",
+   "tipo": "Número",
+   "valores": "111,8 a 801,9"
+  },
+  {
+   "nombre": "encuestados",
+   "tipo": "Número",
+   "valores": "451 a 3.994"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/eph_estado_conyugal.csv",
+   "nombre": "Situación conyugal e hijos de padres separados, resumen de la EPH de cuatro trimestres",
+   "organismo": "INDEC",
+   "descargado": "2026-12-16",
+   "ultimo_intento": "2026-12-23",
+   "estado": "ok",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+  },
+  {
+   "archivo": "datos/manual/divorcios/eph_historia.csv",
+   "nombre": "Situación conyugal en los 31 aglomerados urbanos, segundos trimestres de 2016 a 2025, y base de 2016 a 2019 de los hijos de padres separados",
+   "organismo": "INDEC",
+   "armado": "2026-12-23",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Con quién viven los hijos de padres separados? Con datos de INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos. https://datina.com.ar/poblacion#f-hijos-separados. Consultado el día de la consulta.",
+ "datos_actualizados": "16/12/2026"
+}

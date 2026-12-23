@@ -1,0 +1,130 @@
+{
+ "tabla": "divorcios_jurisdicciones.csv",
+ "titulo": "¿Dónde hay más divorcios?",
+ "descripcion": "Divorcios inscriptos o causas de divorcio cada 1.000 habitantes en las jurisdicciones con datos oficiales que se pueden comparar, último año disponible de cada una, 2023 a 2025",
+ "seccion": "Población",
+ "ficha": "https://datina.com.ar/poblacion#f-divorcios-provincias",
+ "fuente": "registros civiles y poderes judiciales de cada provincia, e INDEC, proyecciones de población base Censo 2022.",
+ "organismos": [
+  "Datina (selección propia)",
+  "IDECBA (Instituto de Estadística y Censos de CABA)",
+  "INDEC (Instituto Nacional de Estadística y Censos)",
+  "Registros civiles y poderes judiciales de las provincias",
+  "RPBA (Registro de las Personas de la provincia de Buenos Aires)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Las 24 jurisdicciones",
+ "periodo": "",
+ "anio_desde": 2023,
+ "anio_hasta": 2025,
+ "filas": 24,
+ "columnas": [
+  {
+   "nombre": "codigo_indec",
+   "tipo": "Código",
+   "valores": "24 códigos"
+  },
+  {
+   "nombre": "territorio",
+   "tipo": "Texto",
+   "valores": "24 valores distintos"
+  },
+  {
+   "nombre": "registro_civil",
+   "tipo": "Texto",
+   "valores": "7 valores distintos"
+  },
+  {
+   "nombre": "registro_civil_anio",
+   "tipo": "Número",
+   "valores": "2.019 a 2.025 (13 celdas vacías)"
+  },
+  {
+   "nombre": "registro_civil_divorcios",
+   "tipo": "Número",
+   "valores": "248 a 23.621 (13 celdas vacías)"
+  },
+  {
+   "nombre": "registro_civil_periodo",
+   "tipo": "Texto",
+   "valores": "año completo, hasta el 22 de diciembre, hasta octubre, promedio anual de 2017 a 2019, solo San Miguel de Tucumán (13 celdas vacías)"
+  },
+  {
+   "nombre": "registro_civil_fuente",
+   "tipo": "Texto",
+   "valores": "oficial, prensa (13 celdas vacías)"
+  },
+  {
+   "nombre": "justicia",
+   "tipo": "Texto",
+   "valores": "no encontramos, publica, publica con separaciones, publica una parte, solo un porcentaje"
+  },
+  {
+   "nombre": "justicia_anio",
+   "tipo": "Número",
+   "valores": "2.024 a 2.025 (12 celdas vacías)"
+  },
+  {
+   "nombre": "justicia_divorcios",
+   "tipo": "Número",
+   "valores": "373 a 6.656 (12 celdas vacías)"
+  },
+  {
+   "nombre": "justicia_periodo",
+   "tipo": "Texto",
+   "valores": "año completo, año sin enero, solo Capital y La Banda, solo los juzgados de la capital (12 celdas vacías)"
+  },
+  {
+   "nombre": "justicia_fuente",
+   "tipo": "Texto",
+   "valores": "oficial (12 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/idecba_divorcios_matrimonios.xlsx",
+   "nombre": "Divorcios y matrimonios inscriptos en CABA por año (IDECBA, DivMat)",
+   "organismo": "IDECBA",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "ok",
+   "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/12/DivMat.xlsx"
+  },
+  {
+   "archivo": "datos/crudo/pba_divorcios.csv",
+   "nombre": "Divorcios inscriptos en la provincia de Buenos Aires por año, desde 2020",
+   "organismo": "RPBA",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "ok",
+   "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios"
+  },
+  {
+   "archivo": "datos/manual/divorcios/provincias.csv",
+   "nombre": "Divorcios por provincia, año y organismo, transcriptos uno por uno de los registros civiles y los poderes judiciales, con su dirección",
+   "organismo": "Registros civiles y poderes judiciales de las provincias",
+   "armado": "2026-12-23"
+  },
+  {
+   "archivo": "datos/manual/divorcios/quien_registra.csv",
+   "nombre": "Qué informan sobre los divorcios el Registro Civil y la Justicia de cada jurisdicción",
+   "organismo": "Datina",
+   "armado": "2026-12-23"
+  },
+  {
+   "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+   "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+   "organismo": "INDEC",
+   "descargado": "2026-12-16",
+   "ultimo_intento": "2026-12-16",
+   "estado": "ok",
+   "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Dónde hay más divorcios? Con datos de registros civiles y poderes judiciales de cada provincia, e INDEC, proyecciones de población base Censo 2022. https://datina.com.ar/poblacion#f-divorcios-provincias. Consultado el día de la consulta.",
+ "datos_actualizados": "16/12/2026"
+}
