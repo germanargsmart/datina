@@ -197,6 +197,23 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Sources: National Directorate of Provincial Affairs, Ministry of Economy, and INDEC, population projections. Updated yearly.</span><a href="../datos/impuestos_provinciales.csv" download>Download table (CSV)</a></div>
     </article>
 
+    <!-- la presión tributaria provincial (pedido del autor, 23 de diciembre de 2026, docs/roadmap/PRESION_TRIBUTARIA.md): los impuestos de la
+         ficha anterior sobre el producto de cada provincia, que arma 02 con la CEPAL y el INDEC -->
+    <article class="ficha" id="f-presion-tributaria">
+      <h2>How large are each province's taxes relative to its economy?</h2>
+      <p class="ficha-sub">Provincial own-source tax revenue as a % of gross geographic product, by province, 2004 through 2025, and in the 12 months through October 2026</p>
+      <div class="conmutador" role="group" aria-label="Measure" data-g="presion-tributaria" style="--n:4">
+        <button type="button" data-m="total" aria-pressed="true">All taxes</button>
+        <button type="button" data-m="iibb" aria-pressed="false">Gross receipts tax</button>
+        <button type="button" data-m="serie" aria-pressed="false">Since 2004</button>
+        <button type="button" data-m="doce" aria-pressed="false">Last 12 months</button>
+      </div>
+      <div class="grafico" data-g="presion-tributaria" data-forma="barras"></div>
+      <p class="lead" data-t="presion-tributaria"></p>
+      <p class="nota" data-t="presion-tributaria-nota">Taxes collected by the provinces themselves (the gross receipts tax, property tax, stamp tax, vehicle tax and others), according to the National Directorate of Provincial Affairs, as a share of each province's gross geographic product (the provincial equivalent of GDP, called output in the charts) at current prices. Gross geographic product comes from the provincial breakdown of gross value added by ECLAC (Economic Commission for Latin America and the Caribbean), at 2004 prices, converted to current prices sector by sector with the implicit price deflators of INDEC (National Institute of Statistics and Censuses) national accounts, and brought to market prices with the national ratio of GDP to gross value added. Taxes on products are not published by province, so they are allocated in proportion to value added. ECLAC labels its 2025 data preliminary and its 2024 data provisional. The last 12 months run from November 2025 through October 2026, measured against INDEC's GDP from the fourth quarter of 2025 through the third quarter of 2026, allocated among provinces as in 2025. Municipal taxes and fees are not included: where a tax such as the vehicle tax is collected by municipalities, the province collects less without residents paying less. La Pampa does not have complete 2025 data from the National Directorate of Provincial Affairs and is left out of that year's total.</p>
+      <div class="pie"><span>Sources: National Directorate of Provincial Affairs, Ministry of Economy, ECLAC (Economic Commission for Latin America and the Caribbean), provincial breakdown of gross value added with 2004 as the base year, and INDEC, national accounts. Updated yearly.</span><a href="../datos/presion_tributaria_serie.csv" download>Download table (CSV)</a></div>
+    </article>
+
     <article class="ficha" id="f-fiscal">
       <h2>How much of its revenue does each province raise on its own?</h2>
       <p class="ficha-sub">Own-source revenue and overall balance as a % of revenue, and payroll as a % of spending, by province, 2025 (La Pampa, 2024)</p>
@@ -323,11 +340,11 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="../datos/fichas.js?v=caca7ef7a0" defer></script>
-<script src="../partes/gobierno.js?v=5ab9ff9cb4" defer></script>
-<script src="nucleo.js?v=86362b01eb" defer></script>
-<script src="comun.js?v=43485188bc" defer></script>
-<script src="partes/gobierno.js?v=2882c752d7" defer></script>
-<script src="../datina.js?v=b8f90d7dbf" defer></script>
+<script src="../datos/fichas.js?v=16d2d93c19" defer></script>
+<script src="../partes/gobierno.js?v=a03457f9ad" defer></script>
+<script src="nucleo.js?v=2df8168ccc" defer></script>
+<script src="comun.js?v=df13e857b7" defer></script>
+<script src="partes/gobierno.js?v=5fa8f5ac0c" defer></script>
+<script src="../datina.js?v=1339e209b6" defer></script>
 </body>
 </html>

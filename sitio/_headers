@@ -32,6 +32,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /datos/relaciones.json
   Cache-Control: public, max-age=31536000, immutable
+/datos/presion_tributaria_serie.json
+  Cache-Control: public, max-age=31536000, immutable
 /datos/antartida_instalaciones.json
   Cache-Control: public, max-age=31536000, immutable
 /datos/antartida_bases.json

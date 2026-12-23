@@ -2398,6 +2398,104 @@ def dnap_recaudacion():
     return url
 
 
+def dnap_recaudacion_mensual():
+    """Recursos tributarios de origen provincial por provincia y mes, en millones de pesos (Dirección Nacional de Asuntos Provinciales, presión
+    tributaria provincial, 23 de diciembre de 2026): las planillas mensuales del año en curso y del anterior (top_mensual_AAAA_N.xlsx, cambian de
+    nombre con cada edición), hojas TOTAL e IIBB. Un mes que una provincia todavía no informó viene en 0 o vacío: queda vacío. Sirve para los
+    últimos doce meses de docs/roadmap/PRESION_TRIBUTARIA.md."""
+    import io, pandas as pd
+    pagina = ("https://www.argentina.gob.ar/economia/sechacienda/asuntosprovinciales/direccion-de-recursos-provinciales/"
+              "recursos-tributarios-de-origen-provincial-top")
+    enlaces = _enlaces_en_pagina(pagina, r"top_mensual_\d{4}[^/]*\.xlsx$")
+    por_anio = {}
+    for u in enlaces:  # de cada año, la edición más nueva (el número después del año)
+        m = re.search(r"top_mensual_(\d{4})_?(\d*)", u)
+        a, n = int(m.group(1)), int(m.group(2) or 0)
+        if a not in por_anio or n > por_anio[a][0]:
+            por_anio[a] = (n, u)
+    anios = sorted(por_anio)[-2:]
+    if len(anios) < 2 or anios[-1] < datetime.date.today().year - 1:
+        raise ValueError("no están las planillas mensuales de recursos tributarios provinciales de los dos últimos años")
+    meses = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"]
+    filas, usadas = [], []
+    for a in anios:
+        url = por_anio[a][1]
+        datos = leer(url, 120)
+        if datos[:2] != b"PK":
+            raise ValueError(f"la planilla mensual {url} no es un Excel")
+        hojas = pd.read_excel(io.BytesIO(datos), sheet_name=["TOTAL", "IIBB"], header=None)
+        for hoja, col in (("TOTAL", "total"), ("IIBB", "ingresos_brutos")):
+            h = hojas[hoja]
+            cab = h.index[h.iloc[:, 1].astype(str).str.strip().str.upper().eq("JURISDICCIÓN")]
+            if len(cab) != 1 or [str(h.iat[cab[0], j]).strip().upper() for j in range(2, 14)] != meses:
+                raise ValueError(f"la hoja {hoja} de {url} cambió de formato")
+            if str(a) not in " ".join(str(x) for x in h.iloc[:cab[0], 1].tolist()):
+                raise ValueError(f"la hoja {hoja} de {url} no es del año {a}")
+            for i in range(cab[0] + 1, h.shape[0]):
+                nom = re.sub(_DNAP_MARCA, "", str(h.iat[i, 1])).replace("*", "").strip()  # "Chubut (*)" en la hoja IIBB
+                if nom in ("", "nan"):
+                    continue
+                if nom.upper() == "TOTAL":
+                    break
+                for k in range(12):
+                    v = pd.to_numeric(h.iat[i, 2 + k], errors="coerce")
+                    filas.append({"provincia": nom, "anio": a, "mes": k + 1, "concepto": col, "millones": v if v and v > 0 else None})
+        usadas.append(url)
+    d = pd.DataFrame(filas).pivot_table(index=["provincia", "anio", "mes"], columns="concepto", values="millones", aggfunc="first", dropna=False).reset_index()
+    if d.provincia.nunique() != 24:
+        raise ValueError("las planillas mensuales de recursos tributarios provinciales no traen las 24 jurisdicciones")
+    d.to_csv(CRUDO / "dnap_recaudacion_mensual.csv", index=False)
+    return " ".join(usadas)
+
+
+def indec_vab_ramas():
+    """Valor agregado bruto a precios básicos por rama de actividad, a precios corrientes y de 2004, por año y trimestre desde 2004 (INDEC,
+    cuentas nacionales, cuadros 3 y 4 de sh_VBP_VAB_MM_AA.xls, presión tributaria provincial, 23 de diciembre de 2026). El nombre cambia con
+    cada edición: se prueba desde el mes en curso hacia atrás. Da el precio de cada rama para pasar a precios corrientes la desagregación
+    provincial de la CEPAL, que viene a precios de 2004."""
+    import io, pandas as pd
+    hoy, datos, url = datetime.date.today(), None, ""
+    for k in range(15):
+        m, a = (hoy.month - 1 - k) % 12 + 1, hoy.year + (hoy.month - 1 - k) // 12
+        url = f"https://www.indec.gob.ar/ftp/cuadros/economia/sh_VBP_VAB_{m:02d}_{a % 100:02d}.xls"
+        try:
+            datos = leer(url, 120)
+        except Exception:
+            continue
+        if datos[:4] == b"\xd0\xcf\x11\xe0":  # un .xls de verdad, no una página de error
+            break
+        datos = None
+    if datos is None:
+        raise ValueError("no se encontró el cuadro de valor agregado por rama del INDEC de los últimos 15 meses")
+    filas = []
+    for hoja, col in (("Cuadro 3", "constante"), ("Cuadro 4", "corriente")):
+        h = pd.read_excel(io.BytesIO(datos), sheet_name=hoja, header=None)
+        if not str(h.iat[6, 0]).startswith("Valor agregado bruto a precios básicos") or "precios " + ("de 2004" if col == "constante" else "corrientes") not in str(h.iat[1, 0]):
+            raise ValueError(f"el {hoja} del cuadro de valor agregado por rama cambió de formato")
+        cols, anio = [], None
+        for j in range(1, h.shape[1]):
+            if pd.notna(h.iat[3, j]):
+                anio = int(re.match(r"\d{4}", str(h.iat[3, j]).strip()).group(0))
+            t = str(h.iat[4, j]).strip()
+            if anio and (t == "Total" or re.match(r"\d", t)):
+                cols.append((j, anio, 0 if t == "Total" else int(t[0])))
+        for i in range(6, h.shape[0]):
+            rama = str(h.iat[i, 0]).strip()
+            if rama in ("", "nan"):
+                continue
+            if rama.startswith("("):
+                break
+            for j, a, t in cols:
+                v = pd.to_numeric(h.iat[i, j], errors="coerce")
+                if pd.notna(v):
+                    filas.append({"rama": rama, "anio": a, "trimestre": t, "concepto": col, "millones": float(v)})
+    d = pd.DataFrame(filas).pivot_table(index=["rama", "anio", "trimestre"], columns="concepto", values="millones", aggfunc="first").reset_index()
+    if d.rama.nunique() < 60 or d[d.trimestre == 0].anio.max() < hoy.year - 2:
+        raise ValueError("el cuadro de valor agregado por rama del INDEC vino incompleto o viejo")
+    d.to_csv(CRUDO / "indec_vab_ramas.csv", index=False)
+    return url
+
+
 def _planilla_por_fecha(urls, destino, que):
     """Baja la primera planilla que exista de una lista de direcciones (de la más nueva a la más vieja). Si el archivo no existe, el
     INDEC responde una página con código 200: se controla que sea una planilla (xls o xlsx)."""
@@ -2954,7 +3052,8 @@ SOLO_FUNCIONES = {"jus_sociedades_resumen.csv": sociedades, "eph_poblacion_aglom
                   "enre_cuadros.json.gz": enre_tarifas,
                   "riesgo_pais_bcrp.csv": riesgo_pais, "riesgo_pais_argentinadatos.csv": riesgo_pais,
                   "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo,
-                  "futbol_lpf_partidos.csv": lambda: futbol_lpf.bajar(CRUDO)}
+                  "futbol_lpf_partidos.csv": lambda: futbol_lpf.bajar(CRUDO),
+                  "dnap_recaudacion_mensual.csv": dnap_recaudacion_mensual, "indec_vab_ramas.csv": indec_vab_ramas}
 # las tablas de la API del INDEC (2 de noviembre de 2026, scripts/indec_api.py y docs/deploy/INDEC_API.md), una por una
 SOLO_FUNCIONES.update({indec_api.archivo(t): (lambda t=t: indec_api.bajar(CRUDO, [t])) for t in indec_api.TABLAS})
 
@@ -3079,6 +3178,8 @@ for _nombre, _f in [("votaciones nominales", votaciones), ("exportaciones por se
                     ("deuda pública de la Administración Central (Secretaría de Finanzas)", deuda_publica),
                     ("cargos en las administraciones provinciales (DNAP)", dnap_cargos),
                     ("recursos tributarios de origen provincial (DNAP)", dnap_recaudacion),
+                    # la presión tributaria provincial (23 de diciembre de 2026), con el nombre del archivo, como --solo
+                    ("dnap_recaudacion_mensual.csv", dnap_recaudacion_mensual), ("indec_vab_ramas.csv", indec_vab_ramas),
                     ("intercambio comercial argentino, anexo de cuadros (INDEC)", ica_cuadros),
                     ("balanza de pagos, anexo de cuadros (INDEC)", balanza_pagos),
                     ("series del sector externo (API de Series de Tiempo)", series_sector_externo),

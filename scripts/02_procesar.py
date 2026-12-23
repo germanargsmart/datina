@@ -8365,7 +8365,93 @@ GBP_RES = {
     "iibb": r1(_gbp_t.codigo_indec.map(_gbp_u.ingresos_brutos).sum() / _gbp_t.millones.sum() * 100),
     "millones": float(_gbp_t.millones.sum()),
 }
-GOB_RES = {"nacion": GBN_RES, "recaudacion": GBR_RES, "deuda": GBD_RES, "empleo": GBC_RES, "provincial": GBP_RES}
+# presión tributaria provincial (pedido del autor, 23 de diciembre de 2026, docs/roadmap/PRESION_TRIBUTARIA.md): los recursos tributarios de
+# origen provincial de la DNAP sobre el valor agregado bruto de cada provincia a precios corrientes. El valor agregado sale de la desagregación
+# de la CEPAL (a precios de 2004, datos/manual/cepal_vab_provincias.csv), pasada a precios corrientes rama por rama con el precio implícito de
+# cada rama del INDEC (cuadros 3 y 4, indec_vab_ramas.csv; las ramas de cada una, en datos/manual/cepal_ramas.csv), y llevado a precios de
+# mercado (el producto bruto geográfico) con la relación entre el PIB y el valor agregado del país de cada año (pib_corriente.csv): los impuestos
+# netos sobre los productos se reparten entre las provincias como su valor agregado, porque nadie los publica por provincia. Así la presión es
+# comparable con la recaudación nacional en % del PIB de la ficha de recaudación. Una provincia sin datos completos de un año en la DNAP queda
+# sin dato ese año (La Pampa en 2025). El país es la suma de las provincias con dato sobre su producto
+_prt_c = pd.read_csv(RAIZ / "datos" / "manual" / "cepal_vab_provincias.csv", dtype={"codigo_indec": str})
+_prt_r = pd.read_csv(RAIZ / "datos" / "manual" / "cepal_ramas.csv", dtype=str)
+_prt_v = pd.read_csv(CRUDO / "indec_vab_ramas.csv")
+_prt_m = pd.DataFrame([(x.rama_id, k) for x in _prt_r.itertuples() for k in x.ramas_indec.split("|")], columns=["rama_id", "rama"])
+assert set(_prt_m.rama) <= set(_prt_v.rama), f"ramas de cepal_ramas.csv que el INDEC no tiene: {sorted(set(_prt_m.rama) - set(_prt_v.rama))}"
+_prt_p = _prt_v[_prt_v.trimestre == 0].merge(_prt_m, on="rama").groupby(["rama_id", "anio"])[["constante", "corriente"]].sum().reset_index()
+_prt_tot = _prt_v[(_prt_v.rama == "Valor agregado bruto a precios básicos")].set_index(["anio", "trimestre"])
+_prt_q = _prt_c.groupby(["rama_id", "anio"]).millones_2004.sum().reset_index().merge(_prt_p, on=["rama_id", "anio"], how="left")
+assert _prt_q.constante.notna().all(), "faltan años o ramas del INDEC para la desagregación de la CEPAL"
+assert ((_prt_q.millones_2004 / _prt_q.constante - 1).abs() < 1e-4).all(), "la CEPAL ya no suma el valor agregado de cada rama del INDEC a precios de 2004"
+_prt_p["precio"] = _prt_p.corriente / _prt_p.constante
+_prt_c = _prt_c.merge(_prt_p[["rama_id", "anio", "precio"]], on=["rama_id", "anio"])
+_prt_c["corriente"] = _prt_c.millones_2004 * _prt_c.precio
+_prt_pib = pd.read_csv(CRUDO / "pib_corriente.csv").assign(anio=lambda x: x.indice_tiempo.str[:4].astype(int),
+    trimestre=lambda x: (x.indice_tiempo.str[5:7].astype(int) - 1) // 3 + 1).set_index(["anio", "trimestre"]).oferta_global_pib
+_prt_pibv = lambda a: _prt_pib.xs(a, level="anio").mean() / _prt_tot.at[(a, 0), "corriente"]  # trimestres anualizados: el año es el promedio
+assert all(len(_prt_pib.xs(a, level="anio")) == 4 for a in sorted(_prt_c.anio.unique())), "al PIB a precios corrientes le faltan trimestres de algún año"
+_prt_vab = _prt_c.groupby(["codigo_indec", "anio"]).corriente.sum()
+_prt_vab = _prt_vab * _prt_vab.index.get_level_values("anio").map(_prt_pibv)
+_prt_anios = sorted(_prt_c.anio.unique())
+assert all(abs(_prt_c[_prt_c.anio == a].corriente.sum() / _prt_tot.at[(a, 0), "corriente"] - 1) < 1e-4 for a in _prt_anios), \
+    "el valor agregado de las provincias a precios corrientes no suma el del país"
+_prt_g = _gbp[_gbp.anio.between(_prt_anios[0], _prt_anios[-1])].set_index(["codigo_indec", "anio"])
+_prt_s = []
+for _prt_a in _prt_anios:
+    _prt_f = [{"codigo_indec": c, "territorio": CORTO[c], "anio": _prt_a, "pbg_millones": float(_prt_vab[(c, _prt_a)]),
+               "recaudacion_millones": _prt_g.total.get((c, _prt_a)), "iibb_millones": _prt_g.ingresos_brutos.get((c, _prt_a))} for c in sorted(POB)]
+    _prt_s += _prt_f
+presion_tributaria_serie = pd.DataFrame(_prt_s)
+presion_tributaria_serie.loc[~(presion_tributaria_serie.recaudacion_millones > 0), ["recaudacion_millones", "iibb_millones"]] = np.nan
+presion_tributaria_serie["pct_total"] = presion_tributaria_serie.recaudacion_millones / presion_tributaria_serie.pbg_millones * 100
+presion_tributaria_serie["pct_iibb"] = presion_tributaria_serie.iibb_millones / presion_tributaria_serie.pbg_millones * 100
+_prt_pa = presion_tributaria_serie.dropna(subset=["pct_total"]).groupby("anio").agg(
+    n=("codigo_indec", "size"), rec=("recaudacion_millones", "sum"), iibb=("iibb_millones", "sum"), pbg=("pbg_millones", "sum")).reset_index()
+presion_tributaria_serie = pd.concat([pd.DataFrame({"codigo_indec": "00", "territorio": "Argentina", "anio": _prt_pa.anio, "pbg_millones": _prt_pa.pbg,
+    "recaudacion_millones": _prt_pa.rec, "iibb_millones": _prt_pa.iibb, "pct_total": _prt_pa.rec / _prt_pa.pbg * 100, "pct_iibb": _prt_pa.iibb / _prt_pa.pbg * 100}),
+    presion_tributaria_serie], ignore_index=True)
+PRT_ULT = _prt_anios[-1]
+assert PRT_ULT == GBP_ULT, f"la CEPAL llega a {PRT_ULT} y la DNAP a {GBP_ULT}: hay que decidir qué año va en la ficha"
+# los últimos doce meses: la recaudación mensual de la DNAP hasta el último mes que informaron las 24, sobre el PIB a precios corrientes de los
+# últimos cuatro trimestres del INDEC (vienen anualizados: el año es el promedio), repartido entre provincias como en el último año de la CEPAL
+_prt_mm = pd.read_csv(CRUDO / "dnap_recaudacion_mensual.csv")
+_prt_mm["codigo_indec"] = _prt_mm.provincia.map(lambda n: {"c.a.b.a.": "02", "sgo. del estero": "86"}.get(norm(n), codigo(n)))
+assert _prt_mm.codigo_indec.notna().all() and _prt_mm.codigo_indec.nunique() == 24, "faltan provincias en la recaudación mensual de la DNAP"
+_prt_mm["t"] = _prt_mm.anio * 12 + _prt_mm.mes - 1
+_prt_hasta = int(_prt_mm[_prt_mm.total > 0].groupby("codigo_indec").t.max().min())
+_prt_12 = _prt_mm[_prt_mm.t.between(_prt_hasta - 11, _prt_hasta)]
+assert len(_prt_12) == 24 * 12 and (_prt_12.total > 0).all(), "a la recaudación mensual le faltan meses de los últimos doce"
+_prt_12 = _prt_12.groupby("codigo_indec")[["total", "ingresos_brutos"]].sum()
+_prt_tq = _prt_tot.reset_index()
+_prt_tq = _prt_tq[_prt_tq.trimestre > 0].assign(tq=lambda x: x.anio * 4 + x.trimestre - 1).sort_values("tq").tail(4)
+assert _prt_tq.tq.diff().dropna().eq(1).all(), "los últimos cuatro trimestres del valor agregado del INDEC no son seguidos"
+_prt_v12 = float(_prt_tq.apply(lambda r: _prt_pib.get((int(r.anio), int(r.trimestre))), axis=1).mean())
+assert _prt_v12 > 0, "al PIB a precios corrientes le faltan los últimos cuatro trimestres del valor agregado"
+_prt_part = _prt_vab.xs(PRT_ULT, level="anio") / _prt_vab.xs(PRT_ULT, level="anio").sum()  # con lo no distribuido ("99") en la suma
+presion_tributaria = presion_tributaria_serie[(presion_tributaria_serie.anio == PRT_ULT) & (presion_tributaria_serie.codigo_indec != "00")].drop(columns="anio").reset_index(drop=True)
+presion_tributaria["recaudacion_12m"] = presion_tributaria.codigo_indec.map(_prt_12.total)
+presion_tributaria["pbg_12m"] = presion_tributaria.codigo_indec.map(_prt_part) * _prt_v12
+presion_tributaria["pct_12m"] = presion_tributaria.recaudacion_12m / presion_tributaria.pbg_12m * 100
+_prt_u = presion_tributaria.dropna(subset=["pct_total"]).sort_values("pct_total")
+_prt_ui = presion_tributaria.dropna(subset=["pct_iibb"]).sort_values("pct_iibb")
+_prt_u12 = presion_tributaria.sort_values("pct_12m")
+_prt_sp = presion_tributaria_serie[presion_tributaria_serie.codigo_indec == "00"].set_index("anio")
+# lo que se publica no lleva el producto de cada provincia, que sale de la serie de la CEPAL (sus condiciones de reutilización están en consulta,
+# docs/roadmap/PRESION_TRIBUTARIA.md): la recaudación y su porcentaje alcanzan para la ficha
+_prt_pub = lambda d: d.drop(columns=[c for c in ("pbg_millones", "pbg_12m") if c in d.columns])
+_prt_tqd = lambda r: f"{['primer', 'segundo', 'tercer', 'cuarto'][int(r.trimestre) - 1]} trimestre de {int(r.anio)}"
+PRT_RES = {
+    "anio": int(PRT_ULT), "ini": int(_prt_anios[0]), "faltan": [CORTO[c] for c in sorted(POB) if c not in set(_prt_u.codigo_indec)],
+    "pais": r1(_prt_sp.at[PRT_ULT, "pct_total"]), "pais_iibb": r1(_prt_sp.at[PRT_ULT, "pct_iibb"]), "pais_ini": r1(_prt_sp.at[_prt_anios[0], "pct_total"]),
+    "max_anio": int(_prt_sp.pct_total.idxmax()), "max": r1(_prt_sp.pct_total.max()),
+    "top": [_prt_u.iloc[-1].territorio, r1(_prt_u.iloc[-1].pct_total)], "bajo": [_prt_u.iloc[0].territorio, r1(_prt_u.iloc[0].pct_total)],
+    "top_iibb": [_prt_ui.iloc[-1].territorio, r1(_prt_ui.iloc[-1].pct_iibb)], "bajo_iibb": [_prt_ui.iloc[0].territorio, r1(_prt_ui.iloc[0].pct_iibb)],
+    "doce_desde": f"{MES[(_prt_hasta - 11) % 12]} de {(_prt_hasta - 11) // 12}", "doce_hasta": f"{MES[_prt_hasta % 12]} de {_prt_hasta // 12}",
+    "doce_pbg_desde": _prt_tqd(_prt_tq.iloc[0]), "doce_pbg_hasta": _prt_tqd(_prt_tq.iloc[-1]),
+    "pais_12m": r1(_prt_12.total.sum() / _prt_v12 * 100),
+    "top_12m": [_prt_u12.iloc[-1].territorio, r1(_prt_u12.iloc[-1].pct_12m)], "bajo_12m": [_prt_u12.iloc[0].territorio, r1(_prt_u12.iloc[0].pct_12m)],
+}
+GOB_RES = {"nacion": GBN_RES, "recaudacion": GBR_RES, "deuda": GBD_RES, "empleo": GBC_RES, "provincial": GBP_RES, "presion": PRT_RES}
 agregar(cuentas_nacion.assign(periodo=cuentas_nacion.anio.astype(str), valor=cuentas_nacion.resultado_primario_pbi, codigo_indec="00", territorio="Argentina"),
         "resultado_primario_sector_publico_nacional_pct_pbi", "% del PBI", "Secretaria de Hacienda (IMIG) e INDEC")
 agregar(cuentas_nacion.assign(periodo=cuentas_nacion.anio.astype(str), valor=cuentas_nacion.resultado_financiero_pbi, codigo_indec="00", territorio="Argentina"),
@@ -10364,6 +10450,8 @@ tablas = {
     "empleo_publico_provincias": empleo_publico_provincias,
     "dotacion_nacion": dotacion_nacion,
     "impuestos_provinciales": impuestos_provinciales,
+    "presion_tributaria": _prt_pub(presion_tributaria),
+    "presion_tributaria_serie": _prt_pub(presion_tributaria_serie),
     "costo_construccion": costo,
     "costo_anual": costo_anual,
     "vivienda_provincias": vivienda_prov,

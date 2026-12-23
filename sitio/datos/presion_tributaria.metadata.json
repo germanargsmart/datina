@@ -1,0 +1,76 @@
+{
+ "tabla": "presion_tributaria.csv",
+ "titulo": "¿Cuánto pesan los impuestos de cada provincia?",
+ "descripcion": "Recursos tributarios de origen provincial en % del producto bruto geográfico, por provincia, 2004 a 2025, y en los doce meses hasta octubre de 2026",
+ "seccion": "Cuentas públicas",
+ "ficha": "https://datina.com.ar/gobierno#f-presion-tributaria",
+ "fuente": "Dirección Nacional de Asuntos Provinciales, Ministerio de Economía, CEPAL, desagregación provincial del valor agregado bruto base 2004, e INDEC, cuentas nacionales.",
+ "organismos": [
+  "DNAP (Dirección Nacional de Asuntos Provinciales)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Las 24 jurisdicciones",
+ "periodo": "",
+ "anio_desde": 2004,
+ "anio_hasta": 2026,
+ "filas": 24,
+ "columnas": [
+  {
+   "nombre": "codigo_indec",
+   "tipo": "Código",
+   "valores": "24 códigos"
+  },
+  {
+   "nombre": "territorio",
+   "tipo": "Texto",
+   "valores": "24 valores distintos"
+  },
+  {
+   "nombre": "recaudacion_millones",
+   "tipo": "Número",
+   "valores": "154.865,2 a 14.036.638,5 (1 celda vacía)"
+  },
+  {
+   "nombre": "iibb_millones",
+   "tipo": "Número",
+   "valores": "123.594 a 10.624.323,5 (1 celda vacía)"
+  },
+  {
+   "nombre": "pct_total",
+   "tipo": "Número",
+   "valores": "2,14 a 9,55 (1 celda vacía)"
+  },
+  {
+   "nombre": "pct_iibb",
+   "tipo": "Número",
+   "valores": "1,6 a 8,79 (1 celda vacía)"
+  },
+  {
+   "nombre": "recaudacion_12m",
+   "tipo": "Número",
+   "valores": "178.753,26 a 17.162.922,25"
+  },
+  {
+   "nombre": "pct_12m",
+   "tipo": "Número",
+   "valores": "2,25 a 8,43"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/dnap_recaudacion_mensual.csv",
+   "nombre": "Recursos tributarios de origen provincial por provincia y mes, del año en curso y del anterior",
+   "organismo": "DNAP",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "ok",
+   "url": "https://www.argentina.gob.ar/economia/sechacienda/asuntosprovinciales/direccion-de-recursos-provinciales/recursos-tributarios-de-origen-provincial-top"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuánto pesan los impuestos de cada provincia? Con datos de Dirección Nacional de Asuntos Provinciales, Ministerio de Economía, CEPAL, desagregación provincial del valor agregado bruto base 2004, e INDEC, cuentas nacionales. https://datina.com.ar/gobierno#f-presion-tributaria. Consultado el día de la consulta.",
+ "datos_actualizados": "16/12/2026"
+}

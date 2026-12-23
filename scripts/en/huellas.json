@@ -202,6 +202,7 @@
     "CLAVE.f-coparticipacion": "598f2ea3",
     "CLAVE.f-deuda-provincias": "fb649975",
     "CLAVE.f-impuestos-provinciales": "b247ace0",
+    "CLAVE.f-presion-tributaria": "193ae0ef",
     "CLAVE.f-fiscal": "d93dab27",
     "INDP.f-fiscal|autonomia": "b9fa0fbc",
     "INDP.f-empleo-publico|cada_1000": "9a567bb8",
@@ -526,7 +527,7 @@
     "TX.vivienda": "fb8c0ec4"
   },
   "gobierno": {
-    "parte": "1e123694",
+    "parte": "3c9726a5",
     "LEAD.cuentas-nacion": "b6d2ead8",
     "LEAD.recaudacion": "a1e4f0fc",
     "LEAD.deuda": "c35ab1c1",

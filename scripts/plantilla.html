@@ -1987,6 +1987,23 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuentes: Dirección Nacional de Asuntos Provinciales, Ministerio de Economía, e INDEC, proyecciones de población</span><a href="datos/impuestos_provinciales.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
+    <!-- la presión tributaria provincial (pedido del autor, 23 de diciembre de 2026, docs/roadmap/PRESION_TRIBUTARIA.md): los impuestos de la
+         ficha anterior sobre el producto de cada provincia, que arma 02 con la CEPAL y el INDEC -->
+    <article class="ficha" id="f-presion-tributaria">
+      <h2>¿Cuánto pesan los impuestos de cada provincia?</h2>
+      <p class="ficha-sub">Recursos tributarios de origen provincial en % del producto bruto geográfico, por provincia, {{gobierno.presion.ini}} a {{gobierno.presion.anio}}, y en los doce meses hasta {{gobierno.presion.doce_hasta}}</p>
+      <div class="conmutador" role="group" aria-label="Medida" data-g="presion-tributaria" style="--n:4">
+        <button type="button" data-m="total" aria-pressed="true">Todos los impuestos</button>
+        <button type="button" data-m="iibb" aria-pressed="false">Ingresos brutos</button>
+        <button type="button" data-m="serie" aria-pressed="false">Desde {{gobierno.presion.ini}}</button>
+        <button type="button" data-m="doce" aria-pressed="false">Últimos 12 meses</button>
+      </div>
+      <div class="grafico" data-g="presion-tributaria" data-forma="barras"></div>
+      <p class="lead" data-t="presion-tributaria"></p>
+      <p class="nota" data-t="presion-tributaria-nota"></p>
+      <div class="pie"><span>Fuentes: Dirección Nacional de Asuntos Provinciales, Ministerio de Economía, CEPAL, desagregación provincial del valor agregado bruto base 2004, e INDEC, cuentas nacionales</span><a href="datos/presion_tributaria_serie.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
     <article class="ficha" id="f-fiscal">
       <h2>¿Qué parte de sus ingresos recauda cada provincia por su cuenta?</h2>
       <p class="ficha-sub">Recursos propios y resultado fiscal en % de los ingresos, y gasto en personal en % del gasto, por provincia, {{fiscal.anio_txt}}</p>

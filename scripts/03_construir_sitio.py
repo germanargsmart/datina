@@ -262,7 +262,7 @@ FRECUENCIA = {
     "f-cortes-provinciales": "anio", "f-justicia-provincial": "anio",
     # Gobierno
     "f-cuentas-nacion": "mes", "f-recaudacion": "mes", "f-deuda": "trimestre", "f-empleo-publico": "anio", "f-impuestos-provinciales": "anio", "f-coparticipacion": "anio", "f-deuda-provincias": "trimestre",
-    "f-fiscal": "anio",
+    "f-fiscal": "anio", "f-presion-tributaria": "anio",
     # Movilidad
     "f-sube": "mes", "f-patentes": "mes", "f-patentes-prov": "mes", "f-combustibles": "mes",
     # Construcción y vivienda
@@ -844,7 +844,7 @@ if CONSULTA_IA:
 # ---------- datos ----------
 # Las tablas mas pesadas, que usan pocas fichas, van en archivos aparte que el navegador baja solo al abrir esas fichas.
 # fichas.js lleva la huella de cada una para que el navegador no use una version vieja.
-DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "antartida_reclamos", "antartida_tratado", "antartida_tratado_serie", "antartida_zonas_paises",
+DIFERIDAS = ["presion_tributaria_serie", "antartida_instalaciones", "antartida_bases", "antartida_paises", "antartida_reclamos", "antartida_tratado", "antartida_tratado_serie", "antartida_zonas_paises",
              "antartida_temperatura", "antartida_hielo", "antartida_turismo", "antartida_presupuesto", "elecciones_presidenciales", "anios_congreso", "transferencias_provincias", "piramide_poblacion", "apoyo_gobierno_provincias", "aprender_departamentos", "privadas_aprender_departamentos",
              "hidrocarburos_mensual", "vivienda_departamentos", "isac_mensual", "costo_construccion",
              "empleo_construccion_serie", "pozos_no_convencionales", "areas_produccion", "centrales",

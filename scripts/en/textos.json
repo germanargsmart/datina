@@ -695,6 +695,7 @@
         "f-deuda",
         "f-empleo-publico",
         "f-impuestos-provinciales",
+        "f-presion-tributaria",
         "f-fiscal",
         "f-coparticipacion",
         "f-deuda-provincias"
@@ -1369,6 +1370,7 @@
     "CLAVE.f-coparticipacion",
     "CLAVE.f-deuda-provincias",
     "CLAVE.f-impuestos-provinciales",
+    "CLAVE.f-presion-tributaria",
     "CLAVE.f-fiscal",
     "INDP.f-fiscal|autonomia",
     "INDP.f-empleo-publico|cada_1000",
@@ -1677,6 +1679,7 @@
   ],
   "comun": {
     "¿Cómo se compara tu provincia con el país?": "How does your province compare with the country?",
+    "¿Cuánto pesan los impuestos de cada provincia?": "How large are each province's taxes relative to its economy?",
     "Provincia": "Province",
     "Todo el país": "Argentina",
     "Ninguna provincia coincide": "No province matches",
@@ -3147,6 +3150,14 @@
     "f-impuestos-provinciales": {
       "millones": "Collected (millions of pesos)",
       "por_habitante": "Per resident (pesos)"
+    },
+    "f-presion-tributaria": {
+      "recaudacion_millones": "Collected (millions of pesos)",
+      "iibb_millones": "Gross receipts tax (millions of pesos)",
+      "pct_total": "All taxes (% of output)",
+      "pct_iibb": "Gross receipts tax (% of output)",
+      "recaudacion_12m": "Collected in the last 12 months (millions of pesos)",
+      "pct_12m": "Last 12 months (% of output)"
     },
     "f-cuentas-nacion": {
       "tipo": "Spending item",
@@ -6909,6 +6920,36 @@
       "fuente": [
         "4251c23e",
         "Sources: National Directorate of Provincial Affairs, Ministry of Economy, and INDEC, population projections"
+      ]
+    },
+    "f-presion-tributaria": {
+      "h2": [
+        "70360e3e",
+        "How large are each province's taxes relative to its economy?"
+      ],
+      "sub": [
+        "217b3715",
+        "Provincial own-source tax revenue as a % of gross geographic product, by province, {{gobierno.presion.ini}} through {{gobierno.presion.anio}}, and in the 12 months through {{gobierno.presion.doce_hasta|per}}"
+      ],
+      "m.total": [
+        "ca2f50e8",
+        "All taxes"
+      ],
+      "m.iibb": [
+        "9656a88d",
+        "Gross receipts tax"
+      ],
+      "m.serie": [
+        "9a3f5a37",
+        "Since {{gobierno.presion.ini}}"
+      ],
+      "m.doce": [
+        "4263954a",
+        "Last 12 months"
+      ],
+      "fuente": [
+        "9e00cd28",
+        "Sources: National Directorate of Provincial Affairs, Ministry of Economy, ECLAC (Economic Commission for Latin America and the Caribbean), provincial breakdown of gross value added with 2004 as the base year, and INDEC, national accounts"
       ]
     },
     "f-fiscal": {

@@ -58,6 +58,24 @@ const L = TXP.gobierno = {
   // los impuestos provinciales
   impProv: fp => ` En ${fp.territorio}, ${n0(fp.por_habitante)} pesos por habitante${conVeces(fp.por_habitante, GBP.pais)}, y el ${pct(fp.pct_ingresos_brutos)} de ingresos brutos.`,
   impProvTip: d => `<b>${d.territorio}</b><br>${n0(d.por_habitante)} pesos por habitante en ${GBP.anio}<br>${billones(d.millones)}<br>${pct(d.pct_ingresos_brutos)} de ingresos brutos`,
+  // la presión tributaria provincial (23 de diciembre de 2026): el texto de cada vista, con lo de la provincia elegida al final
+  presTexto: (v, P) => v === "iibb"
+    ? `Ingresos brutos, el impuesto que más recaudan las provincias, fue el ${pct(P.pais_iibb)} de su producto en ${P.anio}${P.faltan.length ? `, sin contar ${lista(P.faltan)}` : ""}. ` +
+      `Iba del ${pct(P.bajo_iibb[1])} en ${P.bajo_iibb[0]} al ${pct(P.top_iibb[1])} en ${P.top_iibb[0]}.`
+    : v === "serie"
+    ? `Lo que recaudan las provincias y CABA de impuestos propios pasó del ${pct(P.pais_ini)} de su producto en ${P.ini} al ${pct(P.pais)} en ${P.anio}. ` +
+      `El máximo de la serie fue el ${pct(P.max)}, en ${P.max_anio}.`
+    : v === "doce"
+    ? `En los 12 meses de ${P.doce_desde} a ${P.doce_hasta}, las provincias y CABA recaudaron de impuestos propios el ${pct(P.pais_12m)} de su producto. ` +
+      `Iba del ${pct(P.bajo_12m[1])} en ${P.bajo_12m[0]} al ${pct(P.top_12m[1])} en ${P.top_12m[0]}.`
+    : `En ${P.anio}, las provincias y CABA recaudaron de impuestos propios el ${pct(P.pais)} de su producto${P.faltan.length ? `, sin contar ${lista(P.faltan)}` : ""}. ` +
+      `Iba del ${pct(P.bajo[1])} en ${P.bajo[0]} al ${pct(P.top[1])} en ${P.top[0]}. En ${P.ini} era el ${pct(P.pais_ini)}.`,
+  presProv: (v, fp, P) => v === "serie" ? ` En ${fp.territorio}, el ${pct(fp.ini)} en ${P.ini} y el ${pct(fp.ult)} en ${fp.ult_anio}.`
+    : ` En ${fp.territorio}, el ${pct(fp[{iibb: "pct_iibb", doce: "pct_12m"}[v] || "pct_total"])}.`,
+  presSinDato: (fp, P) => ` ${fp.territorio} no tiene datos completos de ${P.anio}.`,
+  presTip: (v, P) => d => `<b>${d.territorio}</b><br>${pct(d.v)} de su producto ${v === "doce" ? `de ${P.doce_desde} a ${P.doce_hasta}` : `en ${P.anio}`}<br>` +
+    `${billones(v === "doce" ? d.recaudacion_12m : v === "iibb" ? d.iibb_millones : d.recaudacion_millones)} recaudados`,
+  presPais: "Provincias y CABA", nomProv: t => t, presPaisCorto: "País",
 };
 textosParte({
   "cuentas-nacion-nota": `Informe mensual de ingresos y gastos del Sector Público Nacional ` +
@@ -97,13 +115,45 @@ textosParte({
     `nacional incluye dos fondos fiduciarios nacionales, el Fondo Fiduciario Federal de Infraestructura Regional y el Fondo Fiduciario para el ` +
     `Desarrollo Provincial. Bancos y otros incluye lo que la fuente llama deuda consolidada. Por habitante, con la población del INDEC de ${DPR.anio}.` +
     (DPR.faltan.length ? ` ${lista(DPR.faltan)} no ${DPR.faltan.length > 1 ? "informaron" : "informó"} su deuda de esa fecha: ${DPR.faltan.length > 1 ? "quedan" : "queda"} sin dato.` : ""),
+  "presion-tributaria-nota": `Recursos tributarios de origen provincial según la Dirección Nacional de Asuntos Provinciales (ingresos brutos, ` +
+    `inmobiliario, sellos, automotor y otros) sobre el producto bruto geográfico de cada provincia a precios corrientes. El producto sale de la ` +
+    `desagregación provincial del valor agregado bruto de la CEPAL, a precios de 2004, pasada a precios corrientes rama por rama con los precios ` +
+    `implícitos de las cuentas nacionales del INDEC, y llevada a precios de mercado con la relación entre el PIB y el valor agregado del país. Los ` +
+    `impuestos sobre los productos no se publican por provincia: se reparten como el valor agregado. La CEPAL da sus datos de ${PRT.anio} como ` +
+    `preliminares y los de ${PRT.anio - 1} como provisorios. Los últimos 12 meses van de ${PRT.doce_desde} a ${PRT.doce_hasta}, sobre el PIB del ` +
+    `INDEC del ${PRT.doce_pbg_desde} al ${PRT.doce_pbg_hasta}, repartido entre las provincias como en ${PRT.anio}. No incluye las tasas ni los ` +
+    `impuestos municipales: donde un impuesto, como el automotor, lo cobran los municipios, la provincia recauda menos sin que se pague menos.` +
+    (PRT.faltan.length ? ` ${lista(PRT.faltan)} no ${PRT.faltan.length > 1 ? "tienen" : "tiene"} datos completos de ${PRT.anio} en la Dirección Nacional de Asuntos Provinciales y no ${PRT.faltan.length > 1 ? "entran" : "entra"} en el total de ese año.` : ""),
   "fiscal-nota": `Administración pública no financiera de cada provincia, ejecución del año completo según el Ministerio de Economía. Recursos propios: ingresos corrientes menos los tributos de origen nacional, como la coparticipación, y las transferencias, más los recursos propios de capital, sobre los ingresos totales. Incluye impuestos provinciales y regalías. Resultado financiero: ingresos totales menos gastos totales, sobre los ingresos totales. Gasto en personal: sueldos y cargas sociales sobre el gasto total. La serie desde ${R.fiscal.ini} está en el explorador de cruces.` +
     Object.entries(R.fiscal.atrasadas).map(([p, a]) => ` ${p} todavía no publicó ${R.fiscal.anio}: figura con ${a}.`).join(""),
 });
 Object.assign(MED, {
   fiscal: "autonomia",
+  "presion-tributaria": "total",
 });
 Object.assign(DIB, {
+  // la presión tributaria provincial (23 de diciembre de 2026): las provincias en barras, con la línea del país, o la serie desde 2004 del país y
+  // de la provincia elegida, que llega aparte (presion_tributaria_serie)
+  "presion-tributaria": a => {
+    const v = MED["presion-tributaria"], el = G("presion-tributaria"), P = PRT;
+    if (v === "serie") return conTablas("presion-tributaria", ["presion_tributaria_serie"], b => {
+      const s = T.presion_tributaria_serie, pa = s.filter(r => r.codigo_indec === "00"), pv = s.filter(r => r.codigo_indec === prov && r.pct_total != null);
+      let txt = L.presTexto(v, P);
+      if (pv.length) txt += L.presProv(v, {territorio: pv[0].territorio, ini: pv[0].pct_total, ult: pv[pv.length - 1].pct_total, ult_anio: pv[pv.length - 1].anio}, P);
+      $t("presion-tributaria").textContent = txt;
+      const porAnio = Object.fromEntries(pv.map(r => [r.anio, r.pct_total]));
+      const series = [{k: "pais", lab: L.presPais, corto: L.presPaisCorto, c: NAR}];
+      if (pv.length) series.push({k: "prov", lab: L.nomProv(pv[0].territorio), c: FRI});
+      lineas(el, {anim: b, data: pa.map(r => ({anio: r.anio, pais: r.pct_total, prov: porAnio[r.anio] ?? null})), x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%", series});
+    })(a);
+    const k = {iibb: "pct_iibb", doce: "pct_12m"}[v] || "pct_total", ref = {iibb: P.pais_iibb, doce: P.pais_12m}[v] ?? P.pais;
+    const fp = T.presion_tributaria.find(r => r.codigo_indec === prov);
+    let txt = L.presTexto(v, P);
+    if (fp) txt += fp[k] == null ? L.presSinDato(fp, P) : L.presProv(v, fp, P);
+    $t("presion-tributaria").textContent = txt;
+    barrasH(el, {anim: a, data: T.presion_tributaria.filter(r => r[k] != null).map(r => ({...r, v: r[k]})), k: "v", vf: pct, af: v => n0(v) + "%",
+      ref, refLab: L.pais(pct(ref)), tip: L.presTip(v, P)});
+  },
   fiscal: a => {
     const k = MED.fiscal, d = T.fiscal_provincias, fz = R.fiscal, ord = [...d].sort((p, q) => q[k] - p[k]);
     document.querySelector('[data-t="fiscal"]').textContent = L.fiscalTexto(k, fz, ord);

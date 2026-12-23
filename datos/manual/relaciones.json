@@ -882,6 +882,17 @@
     "Organización Mundial de la Salud",
     "Organización Mundial de la Salud, Base de Mortalidad"
    ]
+  },
+  {
+   "id": "org:cepal",
+   "nombre": "Comisión Económica para América Latina y el Caribe",
+   "sigla": "CEPAL",
+   "depende": "Naciones Unidas",
+   "url": "https://www.cepal.org/es/sedes-y-oficinas/cepal-buenos-aires",
+   "alias": [
+    "CEPAL",
+    "Comisión Económica para América Latina y el Caribe"
+   ]
   }
  ],
  "conjuntos": [
@@ -3438,6 +3449,40 @@
     "archivo": "scripts/02_procesar.py",
     "contiene": "RAIZ / \"datos\" / \"manual\" / \"mortalidad_historica.csv\""
    }
+  },
+  {
+   "id": "ds:dnap_recaudacion_mensual.csv",
+   "nombre": "Recursos tributarios de origen provincial por provincia y mes, del año en curso y del anterior",
+   "fuente": "org:dnap",
+   "ruta": "datos/crudo/dnap_recaudacion_mensual.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "d.to_csv(CRUDO / \"dnap_recaudacion_mensual.csv\", index=False)"
+   },
+   "url": "https://www.argentina.gob.ar/economia/sechacienda/asuntosprovinciales/direccion-de-recursos-provinciales/recursos-tributarios-de-origen-provincial-top"
+  },
+  {
+   "id": "ds:indec_vab_ramas.csv",
+   "nombre": "Valor agregado bruto por rama de actividad, a precios corrientes y de 2004, por año y trimestre",
+   "fuente": "org:indec",
+   "ruta": "datos/crudo/indec_vab_ramas.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "d.to_csv(CRUDO / \"indec_vab_ramas.csv\", index=False)"
+   },
+   "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-47"
+  },
+  {
+   "id": "ds:manual/cepal_vab_provincias.csv",
+   "nombre": "Valor agregado bruto por provincia y rama de actividad, a precios de 2004, 2004 a 2025",
+   "fuente": "org:cepal",
+   "ruta": "datos/manual/cepal_vab_provincias.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/cepal_vab.py",
+    "contiene": "SALIDA = RAIZ / \"datos\" / \"manual\" / \"cepal_vab_provincias.csv\""
+   },
+   "url": "https://www.cepal.org/es/publicaciones/47900-desagregacion-provincial-valor-agregado-bruto-la-argentina-base-2004"
   }
  ],
  "aristas": [
@@ -10028,6 +10073,97 @@
     }
    ],
    "tabla": "defunciones_1914"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:dnap_recaudacion_provincial.csv",
+   "a": "f-presion-tributaria",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_prt_g = _gbp[_gbp.anio.between(_prt_anios[0], _prt_anios[-1])].set_index([\"codigo_indec\", \"anio\"])"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"presion_tributaria_serie\": _prt_pub(presion_tributaria_serie),"
+    }
+   ],
+   "tabla": "presion_tributaria_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/cepal_vab_provincias.csv",
+   "a": "f-presion-tributaria",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_prt_c = pd.read_csv(RAIZ / \"datos\" / \"manual\" / \"cepal_vab_provincias.csv\", dtype={\"codigo_indec\": str})"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"presion_tributaria_serie\": _prt_pub(presion_tributaria_serie),"
+    }
+   ],
+   "tabla": "presion_tributaria_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_vab_ramas.csv",
+   "a": "f-presion-tributaria",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_prt_v = pd.read_csv(CRUDO / \"indec_vab_ramas.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"presion_tributaria_serie\": _prt_pub(presion_tributaria_serie),"
+    }
+   ],
+   "tabla": "presion_tributaria_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:pib_corriente.csv",
+   "a": "f-presion-tributaria",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_prt_pib = pd.read_csv(CRUDO / \"pib_corriente.csv\").assign(anio=lambda x: x.indice_tiempo.str[:4].astype(int),"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"presion_tributaria_serie\": _prt_pub(presion_tributaria_serie),"
+    }
+   ],
+   "tabla": "presion_tributaria_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:dnap_recaudacion_mensual.csv",
+   "a": "f-presion-tributaria",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_prt_mm = pd.read_csv(CRUDO / \"dnap_recaudacion_mensual.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"presion_tributaria\": _prt_pub(presion_tributaria),"
+    }
+   ],
+   "tabla": "presion_tributaria"
+  },
+  {
+   "tipo": "calcula",
+   "de": "f-impuestos-provinciales",
+   "a": "f-presion-tributaria",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_prt_g = _gbp[_gbp.anio.between(_prt_anios[0], _prt_anios[-1])].set_index([\"codigo_indec\", \"anio\"])"
+    }
+   ]
   }
  ],
  "fichas": {

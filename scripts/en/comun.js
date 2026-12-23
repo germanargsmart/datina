@@ -192,6 +192,8 @@ EN.anotar("CLAVE", () => {
         "f-impuestos-provinciales": [`${n0(GBP.pais)} pesos`, `per resident was what the provinces and Buenos Aires City collected in their ` +
           `own taxes in ${GBP.anio}` + sinAt(GBP.faltan), GBP.faltan.length ? "per resident, average of the jurisdictions with data" :
           "per resident, national average"],
+        "f-presion-tributaria": [pct(PRT.pais), `of their output was what the provinces and Buenos Aires City collected in their own taxes in ` +
+          `${PRT.anio}` + sinAt(PRT.faltan), PRT.faltan.length ? `of output in own taxes, not counting ${EN.lista(PRT.faltan.map(nom))}` : "of output in own taxes"],
         "f-fiscal": [pct(FZ.mediana), `was the median share of revenue that the provinces and Buenos Aires City collected on their own in ` +
           `${FZ.anio}` + sinAt(Object.keys(FZ.atrasadas)) + `: half were below it and half above`],
       };
