@@ -52032,6 +52032,216 @@ AGLO,31 aglomerados urbanos,2T2026,informalidad_ocupados_31_aglomerados,45.03,% 
 00,Argentina,4T2025,puestos_asalariados_no_registrados,5708.5399,miles de puestos de trabajo,"INDEC, Cuenta de Generación del Ingreso, API Series de Tiempo"
 00,Argentina,1T2026,puestos_asalariados_no_registrados,5623.3937,miles de puestos de trabajo,"INDEC, Cuenta de Generación del Ingreso, API Series de Tiempo"
 00,Argentina,2T2026,puestos_asalariados_no_registrados,5600.6859,miles de puestos de trabajo,"INDEC, Cuenta de Generación del Ingreso, API Series de Tiempo"
+02,CABA,1987,matrimonios_inscriptos,19372.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1988,matrimonios_inscriptos,27328.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1989,matrimonios_inscriptos,24476.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1990,matrimonios_inscriptos,21966.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1991,matrimonios_inscriptos,20295.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1992,matrimonios_inscriptos,18472.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1993,matrimonios_inscriptos,17579.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1994,matrimonios_inscriptos,17336.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1995,matrimonios_inscriptos,16966.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1996,matrimonios_inscriptos,16940.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1997,matrimonios_inscriptos,15156.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1998,matrimonios_inscriptos,16366.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,1999,matrimonios_inscriptos,16797.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2000,matrimonios_inscriptos,16766.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2001,matrimonios_inscriptos,15935.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2002,matrimonios_inscriptos,16022.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2003,matrimonios_inscriptos,15946.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2004,matrimonios_inscriptos,14977.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2005,matrimonios_inscriptos,14713.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2006,matrimonios_inscriptos,13798.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2007,matrimonios_inscriptos,13455.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2008,matrimonios_inscriptos,13203.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2009,matrimonios_inscriptos,12404.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2010,matrimonios_inscriptos,13390.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2011,matrimonios_inscriptos,13209.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2012,matrimonios_inscriptos,12667.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2013,matrimonios_inscriptos,11642.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2014,matrimonios_inscriptos,11478.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2015,matrimonios_inscriptos,11715.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2016,matrimonios_inscriptos,11630.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2017,matrimonios_inscriptos,10511.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2018,matrimonios_inscriptos,10893.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2019,matrimonios_inscriptos,11220.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2020,matrimonios_inscriptos,3877.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2021,matrimonios_inscriptos,11989.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2022,matrimonios_inscriptos,13426.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2023,matrimonios_inscriptos,11506.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2024,matrimonios_inscriptos,10446.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+02,CABA,2025,matrimonios_inscriptos,9549.0,matrimonios,Instituto de Estadística y Censos de CABA (IDECBA)
+06,Buenos Aires,1996,matrimonios_inscriptos,57570.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,1997,matrimonios_inscriptos,56580.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,1998,matrimonios_inscriptos,55676.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,1999,matrimonios_inscriptos,55458.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2000,matrimonios_inscriptos,51641.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2001,matrimonios_inscriptos,47626.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2002,matrimonios_inscriptos,43782.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2003,matrimonios_inscriptos,44988.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2004,matrimonios_inscriptos,45084.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2005,matrimonios_inscriptos,46793.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2006,matrimonios_inscriptos,47189.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2007,matrimonios_inscriptos,45160.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2008,matrimonios_inscriptos,48528.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2009,matrimonios_inscriptos,48309.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2010,matrimonios_inscriptos,48848.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2011,matrimonios_inscriptos,47525.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2012,matrimonios_inscriptos,47275.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2013,matrimonios_inscriptos,45406.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2014,matrimonios_inscriptos,43966.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2015,matrimonios_inscriptos,44612.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2016,matrimonios_inscriptos,46010.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2017,matrimonios_inscriptos,50775.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2019,matrimonios_inscriptos,43334.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2020,matrimonios_inscriptos,14266.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2021,matrimonios_inscriptos,44475.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2022,matrimonios_inscriptos,58710.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2023,matrimonios_inscriptos,54331.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2024,matrimonios_inscriptos,50899.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+06,Buenos Aires,2025,matrimonios_inscriptos,45970.0,matrimonios,"Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+02,CABA,1987,divorcios_inscriptos_registro_civil,13056.0,divorcios,Registros civiles de cada provincia
+02,CABA,1988,divorcios_inscriptos_registro_civil,18112.0,divorcios,Registros civiles de cada provincia
+02,CABA,1989,divorcios_inscriptos_registro_civil,11740.0,divorcios,Registros civiles de cada provincia
+02,CABA,1990,divorcios_inscriptos_registro_civil,7993.0,divorcios,Registros civiles de cada provincia
+02,CABA,1991,divorcios_inscriptos_registro_civil,7876.0,divorcios,Registros civiles de cada provincia
+02,CABA,1992,divorcios_inscriptos_registro_civil,6769.0,divorcios,Registros civiles de cada provincia
+02,CABA,1993,divorcios_inscriptos_registro_civil,6063.0,divorcios,Registros civiles de cada provincia
+02,CABA,1994,divorcios_inscriptos_registro_civil,6346.0,divorcios,Registros civiles de cada provincia
+02,CABA,1995,divorcios_inscriptos_registro_civil,6005.0,divorcios,Registros civiles de cada provincia
+02,CABA,1996,divorcios_inscriptos_registro_civil,5866.0,divorcios,Registros civiles de cada provincia
+02,CABA,1997,divorcios_inscriptos_registro_civil,5904.0,divorcios,Registros civiles de cada provincia
+02,CABA,1998,divorcios_inscriptos_registro_civil,5895.0,divorcios,Registros civiles de cada provincia
+02,CABA,1999,divorcios_inscriptos_registro_civil,6421.0,divorcios,Registros civiles de cada provincia
+02,CABA,2000,divorcios_inscriptos_registro_civil,6007.0,divorcios,Registros civiles de cada provincia
+02,CABA,2001,divorcios_inscriptos_registro_civil,5647.0,divorcios,Registros civiles de cada provincia
+02,CABA,2002,divorcios_inscriptos_registro_civil,5348.0,divorcios,Registros civiles de cada provincia
+02,CABA,2003,divorcios_inscriptos_registro_civil,5779.0,divorcios,Registros civiles de cada provincia
+02,CABA,2004,divorcios_inscriptos_registro_civil,6939.0,divorcios,Registros civiles de cada provincia
+02,CABA,2005,divorcios_inscriptos_registro_civil,7045.0,divorcios,Registros civiles de cada provincia
+02,CABA,2006,divorcios_inscriptos_registro_civil,6919.0,divorcios,Registros civiles de cada provincia
+02,CABA,2007,divorcios_inscriptos_registro_civil,7559.0,divorcios,Registros civiles de cada provincia
+02,CABA,2008,divorcios_inscriptos_registro_civil,6918.0,divorcios,Registros civiles de cada provincia
+02,CABA,2009,divorcios_inscriptos_registro_civil,6080.0,divorcios,Registros civiles de cada provincia
+02,CABA,2010,divorcios_inscriptos_registro_civil,6594.0,divorcios,Registros civiles de cada provincia
+02,CABA,2011,divorcios_inscriptos_registro_civil,6664.0,divorcios,Registros civiles de cada provincia
+02,CABA,2012,divorcios_inscriptos_registro_civil,5866.0,divorcios,Registros civiles de cada provincia
+02,CABA,2013,divorcios_inscriptos_registro_civil,5772.0,divorcios,Registros civiles de cada provincia
+02,CABA,2014,divorcios_inscriptos_registro_civil,5539.0,divorcios,Registros civiles de cada provincia
+02,CABA,2015,divorcios_inscriptos_registro_civil,5643.0,divorcios,Registros civiles de cada provincia
+02,CABA,2016,divorcios_inscriptos_registro_civil,5815.0,divorcios,Registros civiles de cada provincia
+02,CABA,2017,divorcios_inscriptos_registro_civil,8217.0,divorcios,Registros civiles de cada provincia
+02,CABA,2018,divorcios_inscriptos_registro_civil,7119.0,divorcios,Registros civiles de cada provincia
+02,CABA,2019,divorcios_inscriptos_registro_civil,5866.0,divorcios,Registros civiles de cada provincia
+02,CABA,2020,divorcios_inscriptos_registro_civil,3243.0,divorcios,Registros civiles de cada provincia
+02,CABA,2021,divorcios_inscriptos_registro_civil,5991.0,divorcios,Registros civiles de cada provincia
+02,CABA,2022,divorcios_inscriptos_registro_civil,6454.0,divorcios,Registros civiles de cada provincia
+02,CABA,2023,divorcios_inscriptos_registro_civil,5564.0,divorcios,Registros civiles de cada provincia
+02,CABA,2024,divorcios_inscriptos_registro_civil,5577.0,divorcios,Registros civiles de cada provincia
+02,CABA,2025,divorcios_inscriptos_registro_civil,5351.0,divorcios,Registros civiles de cada provincia
+06,Buenos Aires,2020,divorcios_inscriptos_registro_civil,12326.0,divorcios,Registros civiles de cada provincia
+06,Buenos Aires,2021,divorcios_inscriptos_registro_civil,24577.0,divorcios,Registros civiles de cada provincia
+06,Buenos Aires,2022,divorcios_inscriptos_registro_civil,30581.0,divorcios,Registros civiles de cada provincia
+06,Buenos Aires,2023,divorcios_inscriptos_registro_civil,25323.0,divorcios,Registros civiles de cada provincia
+06,Buenos Aires,2024,divorcios_inscriptos_registro_civil,25017.0,divorcios,Registros civiles de cada provincia
+06,Buenos Aires,2025,divorcios_inscriptos_registro_civil,23621.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2003,divorcios_inscriptos_registro_civil,398.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2004,divorcios_inscriptos_registro_civil,443.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2005,divorcios_inscriptos_registro_civil,611.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2006,divorcios_inscriptos_registro_civil,733.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2007,divorcios_inscriptos_registro_civil,610.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2008,divorcios_inscriptos_registro_civil,698.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2009,divorcios_inscriptos_registro_civil,588.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2010,divorcios_inscriptos_registro_civil,540.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2011,divorcios_inscriptos_registro_civil,501.0,divorcios,Registros civiles de cada provincia
+58,Neuquén,2012,divorcios_inscriptos_registro_civil,390.0,divorcios,Registros civiles de cada provincia
+66,Salta,2023,divorcios_inscriptos_registro_civil,1977.0,divorcios,Registros civiles de cada provincia
+02,CABA,2022,divorcios_inscriptos_registro_civil_cada_1000_hab,2.0678,divorcios cada 1.000 habitantes,"Registros civiles de cada provincia, e INDEC, proyecciones de población"
+02,CABA,2023,divorcios_inscriptos_registro_civil_cada_1000_hab,1.7903,divorcios cada 1.000 habitantes,"Registros civiles de cada provincia, e INDEC, proyecciones de población"
+02,CABA,2024,divorcios_inscriptos_registro_civil_cada_1000_hab,1.8027,divorcios cada 1.000 habitantes,"Registros civiles de cada provincia, e INDEC, proyecciones de población"
+02,CABA,2025,divorcios_inscriptos_registro_civil_cada_1000_hab,1.7375,divorcios cada 1.000 habitantes,"Registros civiles de cada provincia, e INDEC, proyecciones de población"
+06,Buenos Aires,2022,divorcios_inscriptos_registro_civil_cada_1000_hab,1.7566,divorcios cada 1.000 habitantes,"Registros civiles de cada provincia, e INDEC, proyecciones de población"
+06,Buenos Aires,2023,divorcios_inscriptos_registro_civil_cada_1000_hab,1.4538,divorcios cada 1.000 habitantes,"Registros civiles de cada provincia, e INDEC, proyecciones de población"
+06,Buenos Aires,2024,divorcios_inscriptos_registro_civil_cada_1000_hab,1.4352,divorcios cada 1.000 habitantes,"Registros civiles de cada provincia, e INDEC, proyecciones de población"
+06,Buenos Aires,2025,divorcios_inscriptos_registro_civil_cada_1000_hab,1.3542,divorcios cada 1.000 habitantes,"Registros civiles de cada provincia, e INDEC, proyecciones de población"
+66,Salta,2023,divorcios_inscriptos_registro_civil_cada_1000_hab,1.3414,divorcios cada 1.000 habitantes,"Registros civiles de cada provincia, e INDEC, proyecciones de población"
+14,Córdoba,2023,divorcios_causas_judiciales,6681.0,causas judiciales,Poderes judiciales de cada provincia
+14,Córdoba,2024,divorcios_causas_judiciales,5962.0,causas judiciales,Poderes judiciales de cada provincia
+14,Córdoba,2025,divorcios_causas_judiciales,5632.0,causas judiciales,Poderes judiciales de cada provincia
+34,Formosa,2023,divorcios_causas_judiciales,891.0,causas judiciales,Poderes judiciales de cada provincia
+34,Formosa,2025,divorcios_causas_judiciales,776.0,causas judiciales,Poderes judiciales de cada provincia
+42,La Pampa,2021,divorcios_causas_judiciales,715.0,causas judiciales,Poderes judiciales de cada provincia
+42,La Pampa,2022,divorcios_causas_judiciales,700.0,causas judiciales,Poderes judiciales de cada provincia
+42,La Pampa,2023,divorcios_causas_judiciales,636.0,causas judiciales,Poderes judiciales de cada provincia
+42,La Pampa,2024,divorcios_causas_judiciales,596.0,causas judiciales,Poderes judiciales de cada provincia
+42,La Pampa,2025,divorcios_causas_judiciales,561.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2016,divorcios_causas_judiciales,2135.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2017,divorcios_causas_judiciales,2358.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2018,divorcios_causas_judiciales,2438.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2019,divorcios_causas_judiciales,2188.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2020,divorcios_causas_judiciales,2073.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2021,divorcios_causas_judiciales,2736.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2022,divorcios_causas_judiciales,2744.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2023,divorcios_causas_judiciales,2170.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2024,divorcios_causas_judiciales,1907.0,causas judiciales,Poderes judiciales de cada provincia
+54,Misiones,2025,divorcios_causas_judiciales,1919.0,causas judiciales,Poderes judiciales de cada provincia
+58,Neuquén,2025,divorcios_causas_judiciales,1355.0,causas judiciales,Poderes judiciales de cada provincia
+62,Río Negro,2024,divorcios_causas_judiciales,1240.0,causas judiciales,Poderes judiciales de cada provincia
+62,Río Negro,2025,divorcios_causas_judiciales,1277.0,causas judiciales,Poderes judiciales de cada provincia
+82,Santa Fe,2020,divorcios_causas_judiciales,4758.0,causas judiciales,Poderes judiciales de cada provincia
+82,Santa Fe,2021,divorcios_causas_judiciales,6909.0,causas judiciales,Poderes judiciales de cada provincia
+82,Santa Fe,2022,divorcios_causas_judiciales,7169.0,causas judiciales,Poderes judiciales de cada provincia
+82,Santa Fe,2023,divorcios_causas_judiciales,6815.0,causas judiciales,Poderes judiciales de cada provincia
+82,Santa Fe,2024,divorcios_causas_judiciales,6656.0,causas judiciales,Poderes judiciales de cada provincia
+14,Córdoba,2023,divorcios_causas_judiciales_cada_1000_hab,1.698,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+14,Córdoba,2024,divorcios_causas_judiciales_cada_1000_hab,1.5108,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+14,Córdoba,2025,divorcios_causas_judiciales_cada_1000_hab,1.4231,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+34,Formosa,2023,divorcios_causas_judiciales_cada_1000_hab,1.4315,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+34,Formosa,2025,divorcios_causas_judiciales_cada_1000_hab,1.2383,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+42,La Pampa,2022,divorcios_causas_judiciales_cada_1000_hab,1.8718,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+42,La Pampa,2023,divorcios_causas_judiciales_cada_1000_hab,1.6962,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+42,La Pampa,2024,divorcios_causas_judiciales_cada_1000_hab,1.5856,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+42,La Pampa,2025,divorcios_causas_judiciales_cada_1000_hab,1.4889,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+54,Misiones,2022,divorcios_causas_judiciales_cada_1000_hab,2.0889,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+54,Misiones,2023,divorcios_causas_judiciales_cada_1000_hab,1.6402,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+54,Misiones,2024,divorcios_causas_judiciales_cada_1000_hab,1.4299,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+54,Misiones,2025,divorcios_causas_judiciales_cada_1000_hab,1.4274,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+58,Neuquén,2025,divorcios_causas_judiciales_cada_1000_hab,1.928,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+62,Río Negro,2024,divorcios_causas_judiciales_cada_1000_hab,1.5804,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+62,Río Negro,2025,divorcios_causas_judiciales_cada_1000_hab,1.6192,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+82,Santa Fe,2022,divorcios_causas_judiciales_cada_1000_hab,1.9533,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+82,Santa Fe,2023,divorcios_causas_judiciales_cada_1000_hab,1.8547,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+82,Santa Fe,2024,divorcios_causas_judiciales_cada_1000_hab,1.8089,causas judiciales cada 1.000 habitantes,"Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+AGLO,31 aglomerados urbanos,2T2016,estado_conyugal_casados_31_aglomerados,30.89,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2017,estado_conyugal_casados_31_aglomerados,30.09,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2018,estado_conyugal_casados_31_aglomerados,29.95,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2019,estado_conyugal_casados_31_aglomerados,28.98,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2021,estado_conyugal_casados_31_aglomerados,28.36,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2022,estado_conyugal_casados_31_aglomerados,25.48,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2023,estado_conyugal_casados_31_aglomerados,24.95,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2024,estado_conyugal_casados_31_aglomerados,25.58,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2025,estado_conyugal_casados_31_aglomerados,25.12,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2026,estado_conyugal_casados_31_aglomerados,24.88,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2016,estado_conyugal_conviven_31_aglomerados,20.01,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2017,estado_conyugal_conviven_31_aglomerados,20.79,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2018,estado_conyugal_conviven_31_aglomerados,21.12,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2019,estado_conyugal_conviven_31_aglomerados,21.5,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2021,estado_conyugal_conviven_31_aglomerados,22.0,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2022,estado_conyugal_conviven_31_aglomerados,23.18,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2023,estado_conyugal_conviven_31_aglomerados,23.75,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2024,estado_conyugal_conviven_31_aglomerados,23.06,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2025,estado_conyugal_conviven_31_aglomerados,23.53,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2026,estado_conyugal_conviven_31_aglomerados,22.85,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2016,estado_conyugal_separados_31_aglomerados,7.03,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2017,estado_conyugal_separados_31_aglomerados,7.39,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2018,estado_conyugal_separados_31_aglomerados,7.3,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2019,estado_conyugal_separados_31_aglomerados,7.41,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2021,estado_conyugal_separados_31_aglomerados,7.24,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2022,estado_conyugal_separados_31_aglomerados,7.49,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2023,estado_conyugal_separados_31_aglomerados,7.42,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2024,estado_conyugal_separados_31_aglomerados,8.01,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2025,estado_conyugal_separados_31_aglomerados,7.38,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
+AGLO,31 aglomerados urbanos,2T2026,estado_conyugal_separados_31_aglomerados,7.48,% de las personas de 14 años o más,"INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases"
 02,CABA,1S2026,pobreza_aglomerados_de_la_provincia,11.1,% de la población,"INDEC, Encuesta Permanente de Hogares (cálculo propio con los aglomerados de cada provincia)"
 06,Buenos Aires,1S2026,pobreza_aglomerados_de_la_provincia,36.0049,% de la población,"INDEC, Encuesta Permanente de Hogares (cálculo propio con los aglomerados de cada provincia)"
 10,Catamarca,1S2026,pobreza_aglomerados_de_la_provincia,37.3,% de la población,"INDEC, Encuesta Permanente de Hogares (cálculo propio con los aglomerados de cada provincia)"

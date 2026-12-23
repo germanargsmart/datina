@@ -851,6 +851,743 @@
    "como_citar": "Datina (año de la consulta). ¿Hay más madres adolescentes en las provincias con más carencias? Con datos de DEIS, Ministerio de Salud, e INDEC, Censo 2022. https://datina.com.ar/poblacion#f-adolescentes-nse. Consultado el día de la consulta."
   },
   {
+   "tabla": "divorcios_matrimonios",
+   "csv": "https://datina.com.ar/datos/divorcios_matrimonios.csv",
+   "metadatos": "https://datina.com.ar/datos/divorcios_matrimonios.metadata.json",
+   "titulo": "¿Cuántos matrimonios y cuántos divorcios hay por año?",
+   "descripcion": "Matrimonios y divorcios inscriptos en el Registro Civil, en CABA, 1987 a 2025, y en la provincia de Buenos Aires, 1996 a 2025",
+   "seccion": "Población",
+   "ficha": "https://datina.com.ar/poblacion#f-divorcios",
+   "fuente": "Instituto de Estadística y Censos de CABA (IDECBA), y Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos.",
+   "organismos": [
+    "IDECBA (Instituto de Estadística y Censos de CABA)",
+    "Registros civiles y poderes judiciales de las provincias",
+    "RPBA (Registro de las Personas de la provincia de Buenos Aires)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "2 jurisdicciones",
+   "periodo": "1987 a 2025",
+   "anio_desde": 1987,
+   "anio_hasta": 2025,
+   "filas": 69,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "2 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "Buenos Aires, CABA"
+    },
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1987 a 2025"
+    },
+    {
+     "nombre": "matrimonios",
+     "tipo": "Número",
+     "valores": "3.877 a 58.710 (1 celda vacía)"
+    },
+    {
+     "nombre": "divorcios",
+     "tipo": "Número",
+     "valores": "3.243 a 30.581 (11 celdas vacías)"
+    },
+    {
+     "nombre": "divorcios_cada_100_matrimonios",
+     "tipo": "Número",
+     "valores": "22,18 a 86,4 (12 celdas vacías)"
+    },
+    {
+     "nombre": "fuente_divorcios",
+     "tipo": "Texto",
+     "valores": "oficial, prensa (11 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/idecba_divorcios_matrimonios.xlsx",
+     "nombre": "Divorcios y matrimonios inscriptos en CABA por año (IDECBA, DivMat)",
+     "organismo": "IDECBA",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/12/DivMat.xlsx"
+    },
+    {
+     "archivo": "datos/crudo/pba_divorcios.csv",
+     "nombre": "Divorcios inscriptos en la provincia de Buenos Aires por año, desde 2020",
+     "organismo": "RPBA",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios"
+    },
+    {
+     "archivo": "datos/crudo/pba_matrimonios.csv",
+     "nombre": "Matrimonios inscriptos en la provincia de Buenos Aires por mes y municipio, desde 2020",
+     "organismo": "RPBA",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios"
+    },
+    {
+     "archivo": "datos/crudo/pba_matrimonios_1996_2019.csv",
+     "nombre": "Matrimonios inscriptos en la provincia de Buenos Aires por municipio, 1996 a 2019",
+     "organismo": "RPBA",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios"
+    },
+    {
+     "archivo": "datos/manual/divorcios/provincias.csv",
+     "nombre": "Divorcios por provincia, año y organismo, transcriptos uno por uno de los registros civiles y los poderes judiciales, con su dirección",
+     "organismo": "Registros civiles y poderes judiciales de las provincias",
+     "armado": "2026-12-23"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuántos matrimonios y cuántos divorcios hay por año? Con datos de Instituto de Estadística y Censos de CABA (IDECBA), y Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos. https://datina.com.ar/poblacion#f-divorcios. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "divorcios_jurisdicciones",
+   "csv": "https://datina.com.ar/datos/divorcios_jurisdicciones.csv",
+   "metadatos": "https://datina.com.ar/datos/divorcios_jurisdicciones.metadata.json",
+   "titulo": "¿Dónde hay más divorcios?",
+   "descripcion": "Divorcios inscriptos o causas de divorcio cada 1.000 habitantes en las jurisdicciones con datos oficiales que se pueden comparar, último año disponible de cada una, 2023 a 2025",
+   "seccion": "Población",
+   "ficha": "https://datina.com.ar/poblacion#f-divorcios-provincias",
+   "fuente": "registros civiles y poderes judiciales de cada provincia, e INDEC, proyecciones de población base Censo 2022.",
+   "organismos": [
+    "Datina (selección propia)",
+    "IDECBA (Instituto de Estadística y Censos de CABA)",
+    "INDEC (Instituto Nacional de Estadística y Censos)",
+    "Registros civiles y poderes judiciales de las provincias",
+    "RPBA (Registro de las Personas de la provincia de Buenos Aires)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Las 24 jurisdicciones",
+   "periodo": "",
+   "anio_desde": 2023,
+   "anio_hasta": 2025,
+   "filas": 24,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "24 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "24 valores distintos"
+    },
+    {
+     "nombre": "registro_civil",
+     "tipo": "Texto",
+     "valores": "7 valores distintos"
+    },
+    {
+     "nombre": "registro_civil_anio",
+     "tipo": "Número",
+     "valores": "2.019 a 2.025 (13 celdas vacías)"
+    },
+    {
+     "nombre": "registro_civil_divorcios",
+     "tipo": "Número",
+     "valores": "248 a 23.621 (13 celdas vacías)"
+    },
+    {
+     "nombre": "registro_civil_periodo",
+     "tipo": "Texto",
+     "valores": "año completo, hasta el 22 de diciembre, hasta octubre, promedio anual de 2017 a 2019, solo San Miguel de Tucumán (13 celdas vacías)"
+    },
+    {
+     "nombre": "registro_civil_fuente",
+     "tipo": "Texto",
+     "valores": "oficial, prensa (13 celdas vacías)"
+    },
+    {
+     "nombre": "justicia",
+     "tipo": "Texto",
+     "valores": "no encontramos, publica, publica con separaciones, publica una parte, solo un porcentaje"
+    },
+    {
+     "nombre": "justicia_anio",
+     "tipo": "Número",
+     "valores": "2.024 a 2.025 (12 celdas vacías)"
+    },
+    {
+     "nombre": "justicia_divorcios",
+     "tipo": "Número",
+     "valores": "373 a 6.656 (12 celdas vacías)"
+    },
+    {
+     "nombre": "justicia_periodo",
+     "tipo": "Texto",
+     "valores": "año completo, año sin enero, solo Capital y La Banda, solo los juzgados de la capital (12 celdas vacías)"
+    },
+    {
+     "nombre": "justicia_fuente",
+     "tipo": "Texto",
+     "valores": "oficial (12 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/idecba_divorcios_matrimonios.xlsx",
+     "nombre": "Divorcios y matrimonios inscriptos en CABA por año (IDECBA, DivMat)",
+     "organismo": "IDECBA",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/12/DivMat.xlsx"
+    },
+    {
+     "archivo": "datos/crudo/pba_divorcios.csv",
+     "nombre": "Divorcios inscriptos en la provincia de Buenos Aires por año, desde 2020",
+     "organismo": "RPBA",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios"
+    },
+    {
+     "archivo": "datos/manual/divorcios/provincias.csv",
+     "nombre": "Divorcios por provincia, año y organismo, transcriptos uno por uno de los registros civiles y los poderes judiciales, con su dirección",
+     "organismo": "Registros civiles y poderes judiciales de las provincias",
+     "armado": "2026-12-23"
+    },
+    {
+     "archivo": "datos/manual/divorcios/quien_registra.csv",
+     "nombre": "Qué informan sobre los divorcios el Registro Civil y la Justicia de cada jurisdicción",
+     "organismo": "Datina",
+     "armado": "2026-12-23"
+    },
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-16",
+     "ultimo_intento": "2026-12-16",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Dónde hay más divorcios? Con datos de registros civiles y poderes judiciales de cada provincia, e INDEC, proyecciones de población base Censo 2022. https://datina.com.ar/poblacion#f-divorcios-provincias. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "divorcios_provincias",
+   "csv": "https://datina.com.ar/datos/divorcios_provincias.csv",
+   "metadatos": "https://datina.com.ar/datos/divorcios_provincias.metadata.json",
+   "titulo": "¿Suben o bajan los divorcios en las provincias?",
+   "descripcion": "Causas de divorcio que entraron en la Justicia de cada provincia por año, provincias con tres años o más de datos oficiales que se pueden comparar, 2016 a 2025",
+   "seccion": "Población",
+   "ficha": "https://datina.com.ar/poblacion#f-divorcios-evolucion",
+   "fuente": "poderes judiciales de cada provincia, e INDEC, proyecciones de población base Censo 2022.",
+   "organismos": [
+    "IDECBA (Instituto de Estadística y Censos de CABA)",
+    "INDEC (Instituto Nacional de Estadística y Censos)",
+    "Registros civiles y poderes judiciales de las provincias",
+    "RPBA (Registro de las Personas de la provincia de Buenos Aires)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "19 jurisdicciones",
+   "periodo": "1987 a 2026",
+   "anio_desde": 1987,
+   "anio_hasta": 2026,
+   "filas": 146,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "19 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "19 valores distintos"
+    },
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1987 a 2026"
+    },
+    {
+     "nombre": "periodo",
+     "tipo": "Texto",
+     "valores": "12 valores distintos"
+    },
+    {
+     "nombre": "organismo",
+     "tipo": "Texto",
+     "valores": "Justicia, Registro Civil"
+    },
+    {
+     "nombre": "que_cuenta",
+     "tipo": "Texto",
+     "valores": "10 valores distintos"
+    },
+    {
+     "nombre": "alcance",
+     "tipo": "Texto",
+     "valores": "solo Capital y La Banda, solo San Miguel de Tucumán, solo la ciudad de Neuquén, solo los juzgados de la capital, toda la ciudad, toda la provincia"
+    },
+    {
+     "nombre": "divorcios",
+     "tipo": "Número",
+     "valores": "248 a 30.581"
+    },
+    {
+     "nombre": "cada_1000_habitantes",
+     "tipo": "Número",
+     "valores": "1,24 a 2,09 (118 celdas vacías)"
+    },
+    {
+     "nombre": "comparable",
+     "tipo": "Texto",
+     "valores": "no, sí"
+    },
+    {
+     "nombre": "tipo_de_fuente",
+     "tipo": "Texto",
+     "valores": "oficial, prensa"
+    },
+    {
+     "nombre": "cotejado",
+     "tipo": "Texto",
+     "valores": "no, sí"
+    },
+    {
+     "nombre": "direccion",
+     "tipo": "Texto",
+     "valores": "47 valores distintos"
+    },
+    {
+     "nombre": "nota",
+     "tipo": "Texto",
+     "valores": "21 valores distintos (92 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/idecba_divorcios_matrimonios.xlsx",
+     "nombre": "Divorcios y matrimonios inscriptos en CABA por año (IDECBA, DivMat)",
+     "organismo": "IDECBA",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/12/DivMat.xlsx"
+    },
+    {
+     "archivo": "datos/crudo/pba_divorcios.csv",
+     "nombre": "Divorcios inscriptos en la provincia de Buenos Aires por año, desde 2020",
+     "organismo": "RPBA",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios"
+    },
+    {
+     "archivo": "datos/manual/divorcios/provincias.csv",
+     "nombre": "Divorcios por provincia, año y organismo, transcriptos uno por uno de los registros civiles y los poderes judiciales, con su dirección",
+     "organismo": "Registros civiles y poderes judiciales de las provincias",
+     "armado": "2026-12-23"
+    },
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-16",
+     "ultimo_intento": "2026-12-16",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Suben o bajan los divorcios en las provincias? Con datos de poderes judiciales de cada provincia, e INDEC, proyecciones de población base Censo 2022. https://datina.com.ar/poblacion#f-divorcios-evolucion. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "divorcios_duracion",
+   "csv": "https://datina.com.ar/datos/divorcios_duracion.csv",
+   "metadatos": "https://datina.com.ar/datos/divorcios_duracion.metadata.json",
+   "titulo": "¿Cuánto duran los matrimonios que terminan en divorcio?",
+   "descripcion": "Divorcios inscriptos en CABA según los años que duró el matrimonio, en porcentaje, 2016 a 2025",
+   "seccion": "Población",
+   "ficha": "https://datina.com.ar/poblacion#f-divorcios-duracion",
+   "fuente": "Instituto de Estadística y Censos de CABA (IDECBA).",
+   "organismos": [
+    "IDECBA (Instituto de Estadística y Censos de CABA)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2016 a 2025",
+   "anio_desde": 2016,
+   "anio_hasta": 2025,
+   "filas": 24,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2016 a 2025"
+    },
+    {
+     "nombre": "duracion",
+     "tipo": "Texto",
+     "valores": "10 a 19 años, 20 años o más, 5 a 9 años, hasta 4 años"
+    },
+    {
+     "nombre": "divorcios",
+     "tipo": "Número",
+     "valores": "367 a 3.312 (4 celdas vacías)"
+    },
+    {
+     "nombre": "pct",
+     "tipo": "Número",
+     "valores": "10 a 43,5"
+    },
+    {
+     "nombre": "pct_mujeres",
+     "tipo": "Número",
+     "valores": "13,2 a 40,3 (20 celdas vacías)"
+    },
+    {
+     "nombre": "ubicacion",
+     "tipo": "Texto",
+     "valores": "Informe 1383, cuadro 6, Informe 1590, cuadro 7, Informe 2068, gráfico 14"
+    },
+    {
+     "nombre": "direccion",
+     "tipo": "Texto",
+     "valores": "https://www.estadisticaciudad.gob.ar/ey…, https://www.estadisticaciudad.gob.ar/ey…, https://www.estadisticaciudad.gob.ar/ey…"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/divorcios/caba_duracion.csv",
+     "nombre": "Divorcios de CABA según los años que duró el matrimonio, transcriptos de los informes del IDECBA",
+     "organismo": "IDECBA",
+     "armado": "2026-12-23"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánto duran los matrimonios que terminan en divorcio? Con datos de Instituto de Estadística y Censos de CABA (IDECBA). https://datina.com.ar/poblacion#f-divorcios-duracion. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "estado_conyugal_serie",
+   "csv": "https://datina.com.ar/datos/estado_conyugal_serie.csv",
+   "metadatos": "https://datina.com.ar/datos/estado_conyugal_serie.metadata.json",
+   "titulo": "¿Cuántas personas están casadas, conviven o se separaron?",
+   "descripcion": "Situación conyugal de las personas en los 31 aglomerados urbanos, en porcentaje, segundo trimestre de cada año, 2016 a 2026",
+   "seccion": "Población",
+   "ficha": "https://datina.com.ar/poblacion#f-estado-conyugal",
+   "fuente": "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos.",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2016 a 2026",
+   "anio_desde": 2016,
+   "anio_hasta": 2026,
+   "filas": 20,
+   "columnas": [
+    {
+     "nombre": "edad",
+     "tipo": "Texto",
+     "valores": "14 o más, 40 a 49"
+    },
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2016 a 2026"
+    },
+    {
+     "nombre": "casados",
+     "tipo": "Número",
+     "valores": "24,88 a 46,9"
+    },
+    {
+     "nombre": "conviven",
+     "tipo": "Número",
+     "valores": "20,01 a 37,62"
+    },
+    {
+     "nombre": "separados",
+     "tipo": "Número",
+     "valores": "7,03 a 11,06"
+    },
+    {
+     "nombre": "viudos",
+     "tipo": "Número",
+     "valores": "1,1 a 6,53"
+    },
+    {
+     "nombre": "solteros",
+     "tipo": "Número",
+     "valores": "13,66 a 38,9"
+    },
+    {
+     "nombre": "margen_casados",
+     "tipo": "Número",
+     "valores": "0,8 a 3,62"
+    },
+    {
+     "nombre": "margen_conviven",
+     "tipo": "Número",
+     "valores": "0,76 a 3,5"
+    },
+    {
+     "nombre": "margen_separados",
+     "tipo": "Número",
+     "valores": "0,36 a 1,6"
+    },
+    {
+     "nombre": "margen_viudos",
+     "tipo": "Número",
+     "valores": "0,34 a 0,62"
+    },
+    {
+     "nombre": "margen_solteros",
+     "tipo": "Número",
+     "valores": "0,66 a 1,83"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/eph_estado_conyugal.csv",
+     "nombre": "Situación conyugal e hijos de padres separados, resumen de la EPH de cuatro trimestres",
+     "organismo": "INDEC",
+     "descargado": "2026-12-16",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+    },
+    {
+     "archivo": "datos/manual/divorcios/eph_historia.csv",
+     "nombre": "Situación conyugal en los 31 aglomerados urbanos, segundos trimestres de 2016 a 2025, y base de 2016 a 2019 de los hijos de padres separados",
+     "organismo": "INDEC",
+     "armado": "2026-12-23",
+     "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuántas personas están casadas, conviven o se separaron? Con datos de INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos. https://datina.com.ar/poblacion#f-estado-conyugal. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "estado_conyugal_aglomerados",
+   "csv": "https://datina.com.ar/datos/estado_conyugal_aglomerados.csv",
+   "metadatos": "https://datina.com.ar/datos/estado_conyugal_aglomerados.metadata.json",
+   "titulo": "¿En qué ciudades hay más personas separadas o divorciadas?",
+   "descripcion": "Parte de las personas de 14 años o más que está separada o divorciada, y parte que está casada, por aglomerado urbano, en porcentaje, promedio de los cuatro trimestres hasta el segundo de 2026",
+   "seccion": "Población",
+   "ficha": "https://datina.com.ar/poblacion#f-separados-aglomerados",
+   "fuente": "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos.",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)"
+   ],
+   "actualizacion": "Se actualiza cada tres meses.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2026,
+   "anio_hasta": 2026,
+   "filas": 33,
+   "columnas": [
+    {
+     "nombre": "aglomerado",
+     "tipo": "Número",
+     "valores": "0 a 93"
+    },
+    {
+     "nombre": "nombre",
+     "tipo": "Texto",
+     "valores": "33 valores distintos"
+    },
+    {
+     "nombre": "provincias",
+     "tipo": "Texto",
+     "valores": "26 valores distintos"
+    },
+    {
+     "nombre": "separados",
+     "tipo": "Número",
+     "valores": "3,69 a 11,66"
+    },
+    {
+     "nombre": "margen_separados",
+     "tipo": "Número",
+     "valores": "0,23 a 1,43"
+    },
+    {
+     "nombre": "casados",
+     "tipo": "Número",
+     "valores": "17,91 a 31,07"
+    },
+    {
+     "nombre": "margen_casados",
+     "tipo": "Número",
+     "valores": "0,47 a 2,4"
+    },
+    {
+     "nombre": "casados_2016_2018",
+     "tipo": "Número",
+     "valores": "23,4 a 37,99"
+    },
+    {
+     "nombre": "margen_casados_2016_2018",
+     "tipo": "Número",
+     "valores": "0,46 a 2,52"
+    },
+    {
+     "nombre": "encuestados",
+     "tipo": "Número",
+     "valores": "2.416 a 147.081"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/eph_estado_conyugal.csv",
+     "nombre": "Situación conyugal e hijos de padres separados, resumen de la EPH de cuatro trimestres",
+     "organismo": "INDEC",
+     "descargado": "2026-12-16",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+    },
+    {
+     "archivo": "datos/manual/divorcios/eph_historia.csv",
+     "nombre": "Situación conyugal en los 31 aglomerados urbanos, segundos trimestres de 2016 a 2025, y base de 2016 a 2019 de los hijos de padres separados",
+     "organismo": "INDEC",
+     "armado": "2026-12-23",
+     "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿En qué ciudades hay más personas separadas o divorciadas? Con datos de INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos. https://datina.com.ar/poblacion#f-separados-aglomerados. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "hijos_padres_separados",
+   "csv": "https://datina.com.ar/datos/hijos_padres_separados.csv",
+   "metadatos": "https://datina.com.ar/datos/hijos_padres_separados.metadata.json",
+   "titulo": "¿Con quién viven los hijos de padres separados?",
+   "descripcion": "Chicos de 0 a 17 años de los 31 aglomerados urbanos que viven con su madre o con su padre separado o divorciado, en porcentaje, por edad, promedio de los cuatro trimestres hasta el segundo de 2026",
+   "seccion": "Población",
+   "ficha": "https://datina.com.ar/poblacion#f-hijos-separados",
+   "fuente": "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos.",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)"
+   ],
+   "actualizacion": "Se actualiza cada tres meses.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2026,
+   "anio_hasta": 2026,
+   "filas": 4,
+   "columnas": [
+    {
+     "nombre": "edad",
+     "tipo": "Texto",
+     "valores": "0 a 17, 0 a 5, 13 a 17, 6 a 12"
+    },
+    {
+     "nombre": "con_la_madre",
+     "tipo": "Número",
+     "valores": "83,99 a 89,43"
+    },
+    {
+     "nombre": "con_el_padre",
+     "tipo": "Número",
+     "valores": "10,57 a 16,01"
+    },
+    {
+     "nombre": "margen",
+     "tipo": "Número",
+     "valores": "2,34 a 4,88"
+    },
+    {
+     "nombre": "con_la_madre_2016_2019",
+     "tipo": "Número",
+     "valores": "88,2 a 95,73"
+    },
+    {
+     "nombre": "margen_2016_2019",
+     "tipo": "Número",
+     "valores": "1,66 a 2,49"
+    },
+    {
+     "nombre": "miles_de_chicos",
+     "tipo": "Número",
+     "valores": "111,8 a 801,9"
+    },
+    {
+     "nombre": "encuestados",
+     "tipo": "Número",
+     "valores": "451 a 3.994"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/eph_estado_conyugal.csv",
+     "nombre": "Situación conyugal e hijos de padres separados, resumen de la EPH de cuatro trimestres",
+     "organismo": "INDEC",
+     "descargado": "2026-12-16",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+    },
+    {
+     "archivo": "datos/manual/divorcios/eph_historia.csv",
+     "nombre": "Situación conyugal en los 31 aglomerados urbanos, segundos trimestres de 2016 a 2025, y base de 2016 a 2019 de los hijos de padres separados",
+     "organismo": "INDEC",
+     "armado": "2026-12-23",
+     "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Con quién viven los hijos de padres separados? Con datos de INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos. https://datina.com.ar/poblacion#f-hijos-separados. Consultado el día de la consulta."
+  },
+  {
    "tabla": "migraciones_departamentos",
    "csv": "https://datina.com.ar/datos/migraciones_departamentos.csv",
    "metadatos": "https://datina.com.ar/datos/migraciones_departamentos.metadata.json",

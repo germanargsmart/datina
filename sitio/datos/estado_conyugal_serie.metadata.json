@@ -1,0 +1,103 @@
+{
+ "tabla": "estado_conyugal_serie.csv",
+ "titulo": "¿Cuántas personas están casadas, conviven o se separaron?",
+ "descripcion": "Situación conyugal de las personas en los 31 aglomerados urbanos, en porcentaje, segundo trimestre de cada año, 2016 a 2026",
+ "seccion": "Población",
+ "ficha": "https://datina.com.ar/poblacion#f-estado-conyugal",
+ "fuente": "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos.",
+ "organismos": [
+  "INDEC (Instituto Nacional de Estadística y Censos)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "2016 a 2026",
+ "anio_desde": 2016,
+ "anio_hasta": 2026,
+ "filas": 20,
+ "columnas": [
+  {
+   "nombre": "edad",
+   "tipo": "Texto",
+   "valores": "14 o más, 40 a 49"
+  },
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "2016 a 2026"
+  },
+  {
+   "nombre": "casados",
+   "tipo": "Número",
+   "valores": "24,88 a 46,9"
+  },
+  {
+   "nombre": "conviven",
+   "tipo": "Número",
+   "valores": "20,01 a 37,62"
+  },
+  {
+   "nombre": "separados",
+   "tipo": "Número",
+   "valores": "7,03 a 11,06"
+  },
+  {
+   "nombre": "viudos",
+   "tipo": "Número",
+   "valores": "1,1 a 6,53"
+  },
+  {
+   "nombre": "solteros",
+   "tipo": "Número",
+   "valores": "13,66 a 38,9"
+  },
+  {
+   "nombre": "margen_casados",
+   "tipo": "Número",
+   "valores": "0,8 a 3,62"
+  },
+  {
+   "nombre": "margen_conviven",
+   "tipo": "Número",
+   "valores": "0,76 a 3,5"
+  },
+  {
+   "nombre": "margen_separados",
+   "tipo": "Número",
+   "valores": "0,36 a 1,6"
+  },
+  {
+   "nombre": "margen_viudos",
+   "tipo": "Número",
+   "valores": "0,34 a 0,62"
+  },
+  {
+   "nombre": "margen_solteros",
+   "tipo": "Número",
+   "valores": "0,66 a 1,83"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/eph_estado_conyugal.csv",
+   "nombre": "Situación conyugal e hijos de padres separados, resumen de la EPH de cuatro trimestres",
+   "organismo": "INDEC",
+   "descargado": "2026-12-16",
+   "ultimo_intento": "2026-12-23",
+   "estado": "ok",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+  },
+  {
+   "archivo": "datos/manual/divorcios/eph_historia.csv",
+   "nombre": "Situación conyugal en los 31 aglomerados urbanos, segundos trimestres de 2016 a 2025, y base de 2016 a 2019 de los hijos de padres separados",
+   "organismo": "INDEC",
+   "armado": "2026-12-23",
+   "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántas personas están casadas, conviven o se separaron? Con datos de INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases de microdatos. https://datina.com.ar/poblacion#f-estado-conyugal. Consultado el día de la consulta.",
+ "datos_actualizados": "16/12/2026"
+}

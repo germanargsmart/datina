@@ -1,0 +1,25 @@
+codigo_indec,territorio,registro_civil,registro_civil_anio,registro_civil_divorcios,registro_civil_periodo,registro_civil_fuente,justicia,justicia_anio,justicia_divorcios,justicia_periodo,justicia_fuente
+02,CABA,publica,2025,5351,año completo,oficial,no encontramos,,,,
+06,Buenos Aires,publica,2025,23621,año completo,oficial,no encontramos,,,,
+10,Catamarca,informa a la prensa,2024,445,hasta octubre,prensa,publica una parte,2024,373,solo los juzgados de la capital,oficial
+14,Córdoba,no encontramos,,,,,publica,2025,5632,año completo,oficial
+18,Corrientes,no encontramos,,,,,solo un porcentaje,,,,
+22,Chaco,no encontramos,,,,,publica con separaciones,2025,2023,año completo,oficial
+26,Chubut,dice que no lleva la cuenta,,,,,no encontramos,,,,
+30,Entre Ríos,informa a la prensa,2019,2364,promedio anual de 2017 a 2019,prensa,publica,2025,1713,año sin enero,oficial
+34,Formosa,no encontramos,,,,,publica,2025,776,año completo,oficial
+38,Jujuy,informa a la prensa,2024,760,año completo,prensa,no encontramos,,,,
+42,La Pampa,no encontramos,,,,,publica,2025,561,año completo,oficial
+46,La Rioja,informa a la prensa,2025,248,hasta el 22 de diciembre,prensa,no encontramos,,,,
+50,Mendoza,informa a la prensa,2024,3949,año completo,prensa,no encontramos,,,,
+54,Misiones,informa a la prensa,2024,1855,año completo,prensa,publica,2025,1919,año completo,oficial
+58,Neuquén,informa a la prensa,2019,622,año completo,prensa,publica,2025,1355,año completo,oficial
+62,Río Negro,solo un número aproximado,,,,,publica,2025,1277,año completo,oficial
+66,Salta,informa en su sitio,2023,1977,año completo,oficial,no encontramos,,,,
+70,San Juan,cifras que se contradicen,,,,,publica una parte,2025,1270,solo los juzgados de la capital,oficial
+74,San Luis,no encontramos,,,,,no encontramos,,,,
+78,Santa Cruz,no encontramos,,,,,no encontramos,,,,
+82,Santa Fe,cifras que se contradicen,,,,,publica,2024,6656,año completo,oficial
+86,Santiago del Estero,no encontramos,,,,,publica una parte,2025,981,solo Capital y La Banda,oficial
+90,Tucumán,informa a la prensa,2021,900,solo San Miguel de Tucumán,prensa,no encontramos,,,,
+94,Tierra del Fuego,no encontramos,,,,,no encontramos,,,,

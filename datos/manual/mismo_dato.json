@@ -1626,6 +1626,18 @@
    "tabla": "yerba_molino",
    "columna": "millones_kg",
    "columna_periodo": "anio"
+  },
+  {
+   "variable": "divorcios_inscriptos_registro_civil",
+   "tabla": "divorcios_matrimonios",
+   "columna": "divorcios",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "matrimonios_inscriptos",
+   "tabla": "divorcios_matrimonios",
+   "columna": "matrimonios",
+   "columna_periodo": "anio"
   }
  ]
 }

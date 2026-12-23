@@ -1340,6 +1340,71 @@
    "ficha": "https://datina.com.ar/gobierno#f-deuda-provincias"
   },
   {
+   "variable": "divorcios_causas_judiciales",
+   "unidad": "causas judiciales",
+   "fuente": "Poderes judiciales de cada provincia",
+   "desde": "2016",
+   "hasta": "2025",
+   "filas": 28,
+   "jurisdicciones": [
+    "14",
+    "34",
+    "42",
+    "54",
+    "58",
+    "62",
+    "82"
+   ],
+   "ficha": "https://datina.com.ar/poblacion#f-divorcios-evolucion"
+  },
+  {
+   "variable": "divorcios_causas_judiciales_cada_1000_hab",
+   "unidad": "causas judiciales cada 1.000 habitantes",
+   "fuente": "Poderes judiciales de cada provincia, e INDEC, proyecciones de población",
+   "desde": "2022",
+   "hasta": "2025",
+   "filas": 19,
+   "jurisdicciones": [
+    "14",
+    "34",
+    "42",
+    "54",
+    "58",
+    "62",
+    "82"
+   ],
+   "ficha": "https://datina.com.ar/poblacion#f-divorcios-provincias"
+  },
+  {
+   "variable": "divorcios_inscriptos_registro_civil",
+   "unidad": "divorcios",
+   "fuente": "Registros civiles de cada provincia",
+   "desde": "1987",
+   "hasta": "2025",
+   "filas": 56,
+   "jurisdicciones": [
+    "02",
+    "06",
+    "58",
+    "66"
+   ],
+   "ficha": "https://datina.com.ar/poblacion#f-divorcios"
+  },
+  {
+   "variable": "divorcios_inscriptos_registro_civil_cada_1000_hab",
+   "unidad": "divorcios cada 1.000 habitantes",
+   "fuente": "Registros civiles de cada provincia, e INDEC, proyecciones de población",
+   "desde": "2022",
+   "hasta": "2025",
+   "filas": 9,
+   "jurisdicciones": [
+    "02",
+    "06",
+    "66"
+   ],
+   "ficha": "https://datina.com.ar/poblacion#f-divorcios-provincias"
+  },
+  {
    "variable": "eia_produccion_crudo",
    "unidad": "miles de barriles por día",
    "fuente": "EIA, estadísticas internacionales de energía (estimación)",
@@ -1732,6 +1797,42 @@
     "94"
    ],
    "ficha": "https://datina.com.ar/salud#f-esperanza"
+  },
+  {
+   "variable": "estado_conyugal_casados_31_aglomerados",
+   "unidad": "% de las personas de 14 años o más",
+   "fuente": "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases",
+   "desde": "2T2016",
+   "hasta": "2T2026",
+   "filas": 10,
+   "jurisdicciones": [
+    "AGLO"
+   ],
+   "ficha": "https://datina.com.ar/poblacion#f-estado-conyugal"
+  },
+  {
+   "variable": "estado_conyugal_conviven_31_aglomerados",
+   "unidad": "% de las personas de 14 años o más",
+   "fuente": "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases",
+   "desde": "2T2016",
+   "hasta": "2T2026",
+   "filas": 10,
+   "jurisdicciones": [
+    "AGLO"
+   ],
+   "ficha": "https://datina.com.ar/poblacion#f-estado-conyugal"
+  },
+  {
+   "variable": "estado_conyugal_separados_31_aglomerados",
+   "unidad": "% de las personas de 14 años o más",
+   "fuente": "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases",
+   "desde": "2T2016",
+   "hasta": "2T2026",
+   "filas": 10,
+   "jurisdicciones": [
+    "AGLO"
+   ],
+   "ficha": "https://datina.com.ar/poblacion#f-estado-conyugal"
   },
   {
    "variable": "estimador_mensual_actividad_economica",
@@ -2494,6 +2595,19 @@
     "94"
    ],
    "ficha": "https://datina.com.ar/naturaleza#f-protegida"
+  },
+  {
+   "variable": "matrimonios_inscriptos",
+   "unidad": "matrimonios",
+   "fuente": "Instituto de Estadística y Censos de CABA (IDECBA)",
+   "desde": "1987",
+   "hasta": "2025",
+   "filas": 68,
+   "jurisdicciones": [
+    "02",
+    "06"
+   ],
+   "ficha": "https://datina.com.ar/poblacion#f-divorcios"
   },
   {
    "variable": "mediana_km_escuelas_rurales_a_hospital_publico",

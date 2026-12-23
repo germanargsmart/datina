@@ -135,11 +135,13 @@ assert not _rep, f"ids repetidos en la plantilla: {_rep}"
 # que los rodea. Un año reciente escrito a mano en otro lugar hace que el sitio no se arme.
 # (la SUBE desde diciembre de 2024 y mayo de 2025, la encuesta que el INDEC reformula desde 2026, el cambio de fuente de los nacimientos,
 # el nombre de las proyecciones de población del INDEC, los límites para comprar dólares que rigieron hasta abril de 2025 y, desde el 1 de
-# diciembre de 2026, el año de publicación de las dos citas del artículo de los países ricos: Bolt y van Zanden (2024) y Guthmann (2025))
+# diciembre de 2026, el año de publicación de las dos citas del artículo de los países ricos: Bolt y van Zanden (2024) y Guthmann (2025).
+# Desde el 23 de diciembre de 2026, el año de Santa Fe que cambió de forma de contar, en la nota de los divorcios: docs/roadmap/DIVORCIOS.md)
 FIJOS = ["en 2024 se anunció el pase", "diciembre de 2024 el subte", "diciembre de 2024 parte de los viajes", "mayo de 2025 pagos con qr", "desde 2026 el indec reformula",
          "hasta octubre de 2026 el sitio", "2022 a 2040, base censo", "septiembre de 2019 y abril de 2025",
          "enero de 2026 incluyen la venta", "internet archive de septiembre de 2024",
-         "la revista de la cepal n.° 145 (2025)", "bolt y van zanden, 2024, journal of economic surveys"]
+         "la revista de la cepal n.° 145 (2025)", "bolt y van zanden, 2024, journal of economic surveys",
+         "en santa fe queda afuera 2025"]
 
 
 def anios_a_mano(nombre, fuente):
@@ -249,7 +251,7 @@ FRECUENCIA = {
     # Educación
     "f-escolarizacion": "anio", "f-abandono": "anio", "f-aprender": "aprender", "f-pisa": "pisa", "f-salario-docente": "trimestre", "f-inversion-educativa": "anio", "f-escuelas-primarias": "anio", "f-escuelas-secundarias": "anio", "f-privadas-aprender": "aprender",
     # Población
-    "f-nacimientos": "anio", "f-poblacion-proy": "anio", "f-chicos-escuela": "anio", "f-piramide": "anio", "f-envejecimiento": "anio", "f-haberes": "trimestre", "f-pensiones-invalidez": "trimestre", "f-auh": "trimestre", "f-desocupacion": "trimestre", "f-informalidad": "trimestre", "f-empleo-composicion": "trimestre", "f-pobreza-aglomerados": "semestre", "f-desempleo": "trimestre", "f-adolescentes": "anio",
+    "f-nacimientos": "anio", "f-poblacion-proy": "anio", "f-chicos-escuela": "anio", "f-piramide": "anio", "f-envejecimiento": "anio", "f-haberes": "trimestre", "f-divorcios": "anio", "f-divorcios-provincias": "anio", "f-divorcios-evolucion": "anio", "f-divorcios-duracion": "anio", "f-estado-conyugal": "anio", "f-separados-aglomerados": "trimestre", "f-hijos-separados": "trimestre", "f-pensiones-invalidez": "trimestre", "f-auh": "trimestre", "f-desocupacion": "trimestre", "f-informalidad": "trimestre", "f-empleo-composicion": "trimestre", "f-pobreza-aglomerados": "semestre", "f-desempleo": "trimestre", "f-adolescentes": "anio",
     "f-adolescentes-nse": "anio",
     # Migraciones
     "f-nacidos-otro-pais": "censo", "f-migracion-interna": "censo", "f-migracion-historia": "censo", "f-extranjeros": "anio",
@@ -861,7 +863,8 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              # pueden pasar: el texto de un artículo o una parte del perfil las leen apenas carga la página
              "puestos_provincias", "reservas_bcra", "riesgo_pais", "voto_legisladores_y_provincia", "dengue_provincias", "inflacion_personal",
              "empresas_tamano_sector", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
-             "mortalidad_infantil_causas", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
+             "mortalidad_infantil_causas", "divorcios_matrimonios", "divorcios_provincias", "divorcios_jurisdicciones", "divorcios_duracion", "estado_conyugal_serie", "estado_conyugal_aglomerados",
+             "hijos_padres_separados", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
              "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad",
              "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes",
              # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): solo las usan sus fichas

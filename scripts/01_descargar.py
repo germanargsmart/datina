@@ -13,6 +13,7 @@ sys.stdout.reconfigure(line_buffering=True)
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import indec_api  # noqa: E402  (la API del INDEC, 2 de noviembre de 2026)
+import eph_conyugal  # noqa: E402  (el estado conyugal en la EPH, 23 de diciembre de 2026: docs/roadmap/DIVORCIOS.md)
 import futbol_lpf  # noqa: E402  (los partidos de la Liga Profesional, de la API de ESPN, 13 de diciembre de 2026: docs/roadmap/DEPORTES.md)
 CRUDO = RAIZ / "datos" / "crudo"
 CRUDO.mkdir(parents=True, exist_ok=True)
@@ -322,10 +323,22 @@ TRABAJO_REGISTRADO = ["151.1_TL_ESTADAD_2012_M_20", "151.1_AARIADODAD_2012_M_31"
                       "151.1_IPENDIEDAD_2012_M_39", "151.1_IPENDIEDAD_2012_M_41", "151.1_IPENDIEDAD_2012_M_48"]
 CGI_PUESTOS = ["324.1_TOTAL_GENEAJO__29", "324.1_TOTAL_GENEADO__51", "324.1_TOTAL_GENEREG__32", "324.1_TOTAL_GENESAL__34"]
 
+# el catálogo de datos abiertos de la provincia de Buenos Aires
+PBA = "https://catalogo.datos.gba.gob.ar"
+
 FUENTES = {
     # Trabajadores registrados por modalidad (Secretaría de Trabajo) y puestos de trabajo registrados y no registrados (INDEC, CGI)
     "trabajo_registrado_modalidad.csv": API + ",".join(TRABAJO_REGISTRADO),
     "indec_cgi_puestos.csv": API + ",".join(CGI_PUESTOS),
+    # Divorcios y matrimonios inscriptos (23 de diciembre de 2026, pedido del autor, docs/roadmap/DIVORCIOS.md). CABA: la planilla del Instituto
+    # de Estadística y Censos (IDECBA), desde 1987, que conserva la dirección cuando suma un año. Provincia de Buenos Aires: el Registro de las
+    # Personas en el catálogo de datos abiertos, divorcios desde 2020 y matrimonios por municipio desde 1996
+    "idecba_divorcios_matrimonios.xlsx": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/12/DivMat.xlsx",
+    "pba_divorcios.csv": ckan_id(PBA, "matrimonios", "b44b3961-4aec-49bb-9800-63c080a2ddcd",
+        PBA + "/dataset/2e29c7d5-aadc-4cbb-90bd-c2aed5906449/resource/b44b3961-4aec-49bb-9800-63c080a2ddcd/download/divorcios_anuales_2020-112026.csv"),
+    "pba_matrimonios.csv": ckan_id(PBA, "matrimonios", "03e0a88a-163d-46c8-bb0c-077ee8d6f8cf",
+        PBA + "/dataset/2e29c7d5-aadc-4cbb-90bd-c2aed5906449/resource/03e0a88a-163d-46c8-bb0c-077ee8d6f8cf/download/matrimonios_anual_2020-2026.csv"),
+    "pba_matrimonios_1996_2019.csv": PBA + "/dataset/2e29c7d5-aadc-4cbb-90bd-c2aed5906449/resource/abb411b3-059a-46cb-9500-3a5c674412fc/download/matrimonios-anual-1996_2019.csv",
     # Demanda electrica total y residencial (Secretaria de Energia) y EMAE (INDEC)
     "energia_emae.csv": API + "367.3_DEMANDA_TOTAL__13,367.3_DEMANDA_REIAL__19,143.3_NO_PR_2004_A_21",
     # Empleo privado registrado por provincia
@@ -1156,6 +1169,28 @@ def eph_informalidad_sola():
     return url
 
 
+def eph_conyugal_sola():
+    """El estado conyugal (scripts/eph_conyugal.py) con las bases de personas de los cuatro últimos trimestres, solo con las columnas que necesita
+    (para --solo). La actualización lo arma dentro de eph_antiguedad, con las mismas bases."""
+    import io, zipfile, pandas as pd
+    hoy, bases, url = datetime.date.today(), [], ""
+    for a, t in [(a, t) for a in range(hoy.year, hoy.year - 3, -1) for t in (4, 3, 2, 1)]:
+        u = f"https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{t}_Trim_{a}_txt.zip"
+        try:
+            z = zipfile.ZipFile(io.BytesIO(leer(u, 300)))
+        except Exception:
+            continue
+        ind = next(n for n in z.namelist() if "individual" in n.lower())
+        bases.append(pd.read_csv(z.open(ind), sep=";", low_memory=False, decimal=",", usecols=eph_conyugal.COLUMNAS))
+        url = url or u
+        if len(bases) == 4:
+            break
+    if len(bases) < 4:
+        raise ValueError("no se encontraron cuatro trimestres de la EPH")
+    eph_conyugal.resumen(pd.concat(bases), CRUDO / "eph_estado_conyugal.csv")
+    return url
+
+
 def eph_antiguedad():
     """Encuesta Permanente de Hogares (INDEC), bases usuarias de los cuatro ultimos trimestres publicados.
     Se bajan a memoria y se guarda solo un resumen: porcentaje de asalariados (sin servicio domestico, que no responde
@@ -1180,7 +1215,8 @@ def eph_antiguedad():
         ind = next(n for n in z.namelist() if "individual" in n.lower())
         d = pd.read_csv(z.open(ind), sep=";", low_memory=False, decimal=",",
                         usecols=["ANO4", "TRIMESTRE", "ESTADO", "CAT_OCUP", "PP07A", "PP07H", "CH06", "NIVEL_ED", "P_DECCF", "PONDERA", "PONDIH",
-                                 "PP04A", "PP04C", "PP04C99", "PP04D_COD", "AGLOMERADO", "IPCF", "P21", "PONDIIO", "CH04", "EMPLEO"], dtype={"PP04D_COD": str})
+                                 "PP04A", "PP04C", "PP04C99", "PP04D_COD", "AGLOMERADO", "IPCF", "P21", "PONDIIO", "CH04", "EMPLEO",
+                                 "CODUSU", "NRO_HOGAR", "CH03", "CH07"], dtype={"PP04D_COD": str})
         bases.append(d)
         # la tenencia de la vivienda por aglomerado (etapa 27): la base de hogares del mismo trimestre
         hog = next(n for n in z.namelist() if "hogar" in n.lower())
@@ -1192,6 +1228,7 @@ def eph_antiguedad():
     eph_ingresos(pd.concat(bases), np, pd)
     eph_poblacion(pd.concat(bases), pd)
     eph_informalidad(pd.concat(bases), pd)
+    eph_conyugal.resumen(pd.concat(bases), CRUDO / "eph_estado_conyugal.csv")
     d = pd.concat(bases)
     d = d[(d.ESTADO == 1) & (d.CAT_OCUP == 3) & d.PP07A.between(1, 6)].copy()
     d["corto"] = d.PP07A.between(1, 4)
@@ -2950,7 +2987,7 @@ TIPOS_SOCIEDAD = {"SOCIEDAD DE RESPONSABILIDAD LIMITADA", "SOCIEDAD POR ACCION S
                   "SOCIEDAD COLECTIVA", "CAPITAL E INDUSTRIA"}
 # fuentes que arma una función y no una dirección de FUENTES: --solo también las acepta por el nombre del archivo que escriben
 SOLO_FUNCIONES = {"jus_sociedades_resumen.csv": sociedades, "eph_poblacion_aglomerados.csv": eph_poblacion_sola,
-                  "eph_informalidad.csv": eph_informalidad_sola,
+                  "eph_informalidad.csv": eph_informalidad_sola, "eph_estado_conyugal.csv": eph_conyugal_sola,
                   "enre_cuadros.json.gz": enre_tarifas,
                   "riesgo_pais_bcrp.csv": riesgo_pais, "riesgo_pais_argentinadatos.csv": riesgo_pais,
                   "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo,
@@ -3010,7 +3047,7 @@ ARCHIVOS_DEL_REGISTRO = {
     "seguridad social (BESS)": ["bess_indicadores.xlsx", "bess_pnc.xlsx", "bess_provincias_pnc.xlsx", "bess_aaff.xlsx", "bess_provincias_aaff.xlsx",
                                 "bess_desempleo.xlsx", "bess_provincias_desempleo.xlsx"],
     "EPH antiguedad en el empleo": ["eph_antiguedad_resumen.csv", "eph_antiguedad_meta.json", "eph_ingresos_aglomerados.csv", "eph_poblacion_aglomerados.csv",
-                                    "eph_tenencia_aglomerados.csv", "eph_informalidad.csv"],
+                                    "eph_tenencia_aglomerados.csv", "eph_informalidad.csv", "eph_estado_conyugal.csv"],
     "EPH, pobreza y mercado de trabajo por aglomerado": ["indec_eph_aglomerados.csv", "indec_pobreza_aglomerados.csv"],
     "empresas por provincia (OEDE)": ["oede_empresas_provincias.xlsx"],
     "petróleo y gas (resúmenes del Capítulo IV)": ["se_pozos_resumen.csv", "se_produccion_areas.csv", "se_produccion_empresas.csv", "se_produccion_resumen.csv"],

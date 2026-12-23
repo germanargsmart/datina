@@ -37,6 +37,10 @@ PROV24 = [f"{c:02d}" for c in (2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50,
 
 # Hallazgos explicados: clave -> motivo. La clave es la que imprime cada prueba.
 ACEPTADAS = {
+    "faltan|estado_conyugal_casados_31_aglomerados|AGLO": "la ficha compara el segundo trimestre de cada año y no usa los otros, y el de 2020 se relevó por teléfono (docs/roadmap/DIVORCIOS.md)",
+    "faltan|estado_conyugal_conviven_31_aglomerados|AGLO": "la ficha compara el segundo trimestre de cada año y no usa los otros, y el de 2020 se relevó por teléfono (docs/roadmap/DIVORCIOS.md)",
+    "faltan|estado_conyugal_separados_31_aglomerados|AGLO": "la ficha compara el segundo trimestre de cada año y no usa los otros, y el de 2020 se relevó por teléfono (docs/roadmap/DIVORCIOS.md)",
+    "faltan|matrimonios_inscriptos|06": "los matrimonios de 2018 están incompletos en el catálogo de la provincia de Buenos Aires (21.346, contra 50.775 en 2017): va sin dato y la nota lo dice",
     "faltan|antartida_temperatura_orcadas|00": "READER no tiene diez meses con dato de Orcadas en esos años: la ficha corta la línea y lo aclara en la nota",
     "bancas|Diputados|2013": "el 1 de marzo de 2014 había tres bancas vacantes: los reemplazos (entre ellos el de Jorge Obeid, que murió en enero) juraron el 3 de abril",
     "rango|tasa_neta_escolarizacion_secundaria|42": "desde el cambio de denominador la matrícula de La Pampa supera a la proyección de población: la ficha lo explica y el valor no entra en el texto de máximo",
@@ -572,7 +576,9 @@ UNIDADES = {"puntos básicos", "%", "% de los chicos de la edad", "% de estudian
             "solicitudes", "tarjetas", "toneladas", "toneladas por año", "millones de toneladas de CO2 equivalente", "toneladas de CO2 equivalente por habitante", "trámites", "turistas", "turistas por cada 100 habitantes",
             "vehículos", "viajeros", "viajes de turistas", "viajes por mes", "visitas", "víctimas cada 100.000 habitantes",
             "índice de 0 a 100", "índice de 0 a 5", "índice, 17 de diciembre de AAAA = 100", "índice, AAAA = 100",
-            "índice, diciembre de AAAA = 100"}
+            "índice, diciembre de AAAA = 100",
+            "matrimonios", "divorcios", "causas judiciales", "divorcios cada 1.000 habitantes", "causas judiciales cada 1.000 habitantes",
+            "% de las personas de 14 años o más"}
 SIN_TILDE = r"(?i)\b(anios?|capitulo|direccion|dolares|economia|educacion|energia|estadisticas|estimacion|gestion|indices?|informacion|petroleo|poblacion|produccion|secretaria|tramites|vehiculos|via|dia)\b"
 
 

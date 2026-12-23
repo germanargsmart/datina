@@ -208,6 +208,20 @@
   Cache-Control: public, max-age=31536000, immutable
 /datos/mortalidad_infantil_causas.json
   Cache-Control: public, max-age=31536000, immutable
+/datos/divorcios_matrimonios.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/divorcios_provincias.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/divorcios_jurisdicciones.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/divorcios_duracion.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/estado_conyugal_serie.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/estado_conyugal_aglomerados.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/hijos_padres_separados.json
+  Cache-Control: public, max-age=31536000, immutable
 /datos/deuda_provincias.json
   Cache-Control: public, max-age=31536000, immutable
 /datos/informalidad_aglomerados.json

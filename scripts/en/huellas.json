@@ -50,7 +50,7 @@
     "INDP.f-esperanza|total": "40147bd8",
     "INDP.f-mortalidad|tmi_actual": "e38e192d",
     "INDP.f-aprender|mat_logra": "6fe68f46",
-    "CLAVE.f-adolescentes": "d6dbba7a",
+    "CLAVE.f-adolescentes": "6407f90e",
     "CLAVE.f-chicos-escuela": "e63e9c81",
     "CLAVE.f-poblacion-proy": "df4e6a49",
     "CLAVE.f-envejecimiento": "25f04305",
@@ -374,7 +374,14 @@
     "SERIE_CIFRA.f-parques": "0e99dc46",
     "SERIE_CIFRA.f-visitas": "2bcca821",
     "SERIE_CIFRA.f-pesca": "b64de8fd",
-    "SERIE_CIFRA.f-clima": "84012da4"
+    "SERIE_CIFRA.f-clima": "84012da4",
+    "CLAVE.f-divorcios": "d4a87abb",
+    "CLAVE.f-divorcios-provincias": "2be44640",
+    "CLAVE.f-divorcios-evolucion": "bf8ff4bd",
+    "CLAVE.f-divorcios-duracion": "59c4f5de",
+    "CLAVE.f-estado-conyugal": "9f4278e3",
+    "CLAVE.f-separados-aglomerados": "9946394c",
+    "CLAVE.f-hijos-separados": "df1c7f41"
   },
   "provincia": {
     "parte": "79290312"
@@ -424,7 +431,7 @@
     "OCDE_NOTA.desocupacion": "d62742a5"
   },
   "poblacion": {
-    "parte": "012d55eb",
+    "parte": "41dd319d",
     "TX.chicos-escuela": "097583c3",
     "TX.poblacion-proy": "c346146a",
     "TX.piramide": "259f136a",

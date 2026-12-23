@@ -882,6 +882,39 @@
     "Organización Mundial de la Salud",
     "Organización Mundial de la Salud, Base de Mortalidad"
    ]
+  },
+  {
+   "id": "org:idecba",
+   "nombre": "Instituto de Estadística y Censos de CABA",
+   "sigla": "IDECBA",
+   "depende": "Gobierno de la Ciudad Autónoma de Buenos Aires",
+   "url": "https://www.estadisticaciudad.gob.ar",
+   "alias": [
+    "Instituto de Estadística y Censos de CABA (IDECBA)"
+   ]
+  },
+  {
+   "id": "org:pba-registro",
+   "nombre": "Registro de las Personas de la provincia de Buenos Aires",
+   "sigla": "RPBA",
+   "depende": "Ministerio de Gobierno de la provincia de Buenos Aires",
+   "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios",
+   "alias": [
+    "Registro de las Personas de la provincia de Buenos Aires, Datos Abiertos"
+   ]
+  },
+  {
+   "id": "org:registros-judiciales",
+   "nombre": "Registros civiles y poderes judiciales de las provincias",
+   "sigla": "",
+   "depende": "Gobiernos y poderes judiciales de las provincias",
+   "url": "https://datina.com.ar/datos/divorcios_provincias.csv",
+   "alias": [
+    "Registros civiles de cada provincia",
+    "Poderes judiciales de cada provincia",
+    "Registros civiles de cada provincia, e INDEC, proyecciones de población",
+    "Poderes judiciales de cada provincia, e INDEC, proyecciones de población"
+   ]
   }
  ],
  "conjuntos": [
@@ -3438,6 +3471,106 @@
     "archivo": "scripts/02_procesar.py",
     "contiene": "RAIZ / \"datos\" / \"manual\" / \"mortalidad_historica.csv\""
    }
+  },
+  {
+   "id": "ds:idecba_divorcios_matrimonios.xlsx",
+   "nombre": "Divorcios y matrimonios inscriptos en CABA por año (IDECBA, DivMat)",
+   "fuente": "org:idecba",
+   "ruta": "datos/crudo/idecba_divorcios_matrimonios.xlsx",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"idecba_divorcios_matrimonios.xlsx\": \"https://www.estadisticaciudad.gob.ar"
+   },
+   "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/12/DivMat.xlsx"
+  },
+  {
+   "id": "ds:pba_divorcios.csv",
+   "nombre": "Divorcios inscriptos en la provincia de Buenos Aires por año, desde 2020",
+   "fuente": "org:pba-registro",
+   "ruta": "datos/crudo/pba_divorcios.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"pba_divorcios.csv\": ckan_id(PBA, \"matrimonios\""
+   },
+   "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios"
+  },
+  {
+   "id": "ds:pba_matrimonios.csv",
+   "nombre": "Matrimonios inscriptos en la provincia de Buenos Aires por mes y municipio, desde 2020",
+   "fuente": "org:pba-registro",
+   "ruta": "datos/crudo/pba_matrimonios.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"pba_matrimonios.csv\": ckan_id(PBA, \"matrimonios\""
+   },
+   "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios"
+  },
+  {
+   "id": "ds:pba_matrimonios_1996_2019.csv",
+   "nombre": "Matrimonios inscriptos en la provincia de Buenos Aires por municipio, 1996 a 2019",
+   "fuente": "org:pba-registro",
+   "ruta": "datos/crudo/pba_matrimonios_1996_2019.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"pba_matrimonios_1996_2019.csv\": PBA + "
+   },
+   "url": "https://catalogo.datos.gba.gob.ar/dataset/matrimonios"
+  },
+  {
+   "id": "ds:eph_estado_conyugal.csv",
+   "nombre": "Situación conyugal e hijos de padres separados, resumen de la EPH de cuatro trimestres",
+   "fuente": "org:indec",
+   "ruta": "datos/crudo/eph_estado_conyugal.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "eph_conyugal.resumen(pd.concat(bases), CRUDO / \"eph_estado_conyugal.csv\")"
+   },
+   "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
+  },
+  {
+   "id": "ds:manual/divorcios_provincias.csv",
+   "nombre": "Divorcios por provincia, año y organismo, transcriptos uno por uno de los registros civiles y los poderes judiciales, con su dirección",
+   "fuente": "org:registros-judiciales",
+   "ruta": "datos/manual/divorcios/provincias.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "dvc_f = pd.read_csv(DVC / \"provincias.csv\""
+   }
+  },
+  {
+   "id": "ds:manual/divorcios_quien_registra.csv",
+   "nombre": "Qué informan sobre los divorcios el Registro Civil y la Justicia de cada jurisdicción",
+   "fuente": "org:datina",
+   "ruta": "datos/manual/divorcios/quien_registra.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "dvc_q = pd.read_csv(DVC / \"quien_registra.csv\""
+   }
+  },
+  {
+   "id": "ds:manual/divorcios_caba_duracion.csv",
+   "nombre": "Divorcios de CABA según los años que duró el matrimonio, transcriptos de los informes del IDECBA",
+   "fuente": "org:idecba",
+   "ruta": "datos/manual/divorcios/caba_duracion.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "divorcios_duracion = pd.read_csv(DVC / \"caba_duracion.csv\")"
+   }
+  },
+  {
+   "id": "ds:manual/divorcios_eph_historia.csv",
+   "nombre": "Situación conyugal en los 31 aglomerados urbanos, segundos trimestres de 2016 a 2025, y base de 2016 a 2019 de los hijos de padres separados",
+   "fuente": "org:indec",
+   "ruta": "datos/manual/divorcios/eph_historia.csv",
+   "armado": "2026-12-23",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "pd.read_csv(DVC / \"eph_historia.csv\")"
+   },
+   "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_{trimestre}_Trim_{anio}_txt.zip"
   }
  ],
  "aristas": [
@@ -10028,6 +10161,342 @@
     }
    ],
    "tabla": "defunciones_1914"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:idecba_divorcios_matrimonios.xlsx",
+   "a": "f-divorcios",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_c = pd.read_excel(CRUDO / \"idecba_divorcios_matrimonios.xlsx\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_matrimonios\": divorcios_matrimonios,"
+    }
+   ],
+   "tabla": "divorcios_matrimonios"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:pba_divorcios.csv",
+   "a": "f-divorcios",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_p = pd.read_csv(CRUDO / \"pba_divorcios.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_matrimonios\": divorcios_matrimonios,"
+    }
+   ],
+   "tabla": "divorcios_matrimonios"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:pba_matrimonios.csv",
+   "a": "f-divorcios",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.read_csv(CRUDO / \"pba_matrimonios.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_matrimonios\": divorcios_matrimonios,"
+    }
+   ],
+   "tabla": "divorcios_matrimonios"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:pba_matrimonios_1996_2019.csv",
+   "a": "f-divorcios",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.read_csv(CRUDO / \"pba_matrimonios_1996_2019.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_matrimonios\": divorcios_matrimonios,"
+    }
+   ],
+   "tabla": "divorcios_matrimonios"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/divorcios_provincias.csv",
+   "a": "f-divorcios",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_f = pd.read_csv(DVC / \"provincias.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_matrimonios\": divorcios_matrimonios,"
+    }
+   ],
+   "tabla": "divorcios_matrimonios"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:idecba_divorcios_matrimonios.xlsx",
+   "a": "f-divorcios-provincias",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_c = pd.read_excel(CRUDO / \"idecba_divorcios_matrimonios.xlsx\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_jurisdicciones\": divorcios_jurisdicciones,"
+    }
+   ],
+   "tabla": "divorcios_jurisdicciones"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:pba_divorcios.csv",
+   "a": "f-divorcios-provincias",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_p = pd.read_csv(CRUDO / \"pba_divorcios.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_jurisdicciones\": divorcios_jurisdicciones,"
+    }
+   ],
+   "tabla": "divorcios_jurisdicciones"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/divorcios_provincias.csv",
+   "a": "f-divorcios-provincias",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_f = pd.read_csv(DVC / \"provincias.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_jurisdicciones\": divorcios_jurisdicciones,"
+    }
+   ],
+   "tabla": "divorcios_jurisdicciones"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/divorcios_quien_registra.csv",
+   "a": "f-divorcios-provincias",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_q = pd.read_csv(DVC / \"quien_registra.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_jurisdicciones\": divorcios_jurisdicciones,"
+    }
+   ],
+   "tabla": "divorcios_jurisdicciones"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_proyecciones_provincias.csv",
+   "a": "f-divorcios-provincias",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "round(r.divorcios / POB_POR_ANIO[(r.codigo_indec, r.anio)] * 1000, 4)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_jurisdicciones\": divorcios_jurisdicciones,"
+    }
+   ],
+   "tabla": "divorcios_jurisdicciones"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:idecba_divorcios_matrimonios.xlsx",
+   "a": "f-divorcios-evolucion",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_c = pd.read_excel(CRUDO / \"idecba_divorcios_matrimonios.xlsx\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_provincias\": divorcios_provincias,"
+    }
+   ],
+   "tabla": "divorcios_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:pba_divorcios.csv",
+   "a": "f-divorcios-evolucion",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_p = pd.read_csv(CRUDO / \"pba_divorcios.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_provincias\": divorcios_provincias,"
+    }
+   ],
+   "tabla": "divorcios_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/divorcios_provincias.csv",
+   "a": "f-divorcios-evolucion",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "dvc_f = pd.read_csv(DVC / \"provincias.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_provincias\": divorcios_provincias,"
+    }
+   ],
+   "tabla": "divorcios_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_proyecciones_provincias.csv",
+   "a": "f-divorcios-evolucion",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "round(r.divorcios / POB_POR_ANIO[(r.codigo_indec, r.anio)] * 1000, 4)"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_provincias\": divorcios_provincias,"
+    }
+   ],
+   "tabla": "divorcios_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/divorcios_caba_duracion.csv",
+   "a": "f-divorcios-duracion",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "divorcios_duracion = pd.read_csv(DVC / \"caba_duracion.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"divorcios_duracion\": divorcios_duracion,"
+    }
+   ],
+   "tabla": "divorcios_duracion"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:eph_estado_conyugal.csv",
+   "a": "f-estado-conyugal",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.read_csv(CRUDO / \"eph_estado_conyugal.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"estado_conyugal_serie\": estado_conyugal_serie,"
+    }
+   ],
+   "tabla": "estado_conyugal_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/divorcios_eph_historia.csv",
+   "a": "f-estado-conyugal",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.read_csv(DVC / \"eph_historia.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"estado_conyugal_serie\": estado_conyugal_serie,"
+    }
+   ],
+   "tabla": "estado_conyugal_serie"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:eph_estado_conyugal.csv",
+   "a": "f-separados-aglomerados",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.read_csv(CRUDO / \"eph_estado_conyugal.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"estado_conyugal_aglomerados\": estado_conyugal_aglomerados,"
+    }
+   ],
+   "tabla": "estado_conyugal_aglomerados"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/divorcios_eph_historia.csv",
+   "a": "f-separados-aglomerados",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.read_csv(DVC / \"eph_historia.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"estado_conyugal_aglomerados\": estado_conyugal_aglomerados,"
+    }
+   ],
+   "tabla": "estado_conyugal_aglomerados"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:eph_estado_conyugal.csv",
+   "a": "f-hijos-separados",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.read_csv(CRUDO / \"eph_estado_conyugal.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"hijos_padres_separados\": hijos_padres_separados,"
+    }
+   ],
+   "tabla": "hijos_padres_separados"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/divorcios_eph_historia.csv",
+   "a": "f-hijos-separados",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "pd.read_csv(DVC / \"eph_historia.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"hijos_padres_separados\": hijos_padres_separados,"
+    }
+   ],
+   "tabla": "hijos_padres_separados"
   }
  ],
  "fichas": {
@@ -10641,6 +11110,40 @@
     "emisiones_gei",
     "emisiones_gei_por_habitante"
    ]
+  },
+  "f-divorcios": {
+   "variables": [
+    "matrimonios_inscriptos",
+    "divorcios_inscriptos_registro_civil"
+   ]
+  },
+  "f-divorcios-provincias": {
+   "variables": [
+    "divorcios_inscriptos_registro_civil_cada_1000_hab",
+    "divorcios_causas_judiciales_cada_1000_hab"
+   ]
+  },
+  "f-divorcios-evolucion": {
+   "variables": [
+    "divorcios_causas_judiciales",
+    "divorcios_causas_judiciales_cada_1000_hab"
+   ]
+  },
+  "f-divorcios-duracion": {
+   "variables": []
+  },
+  "f-estado-conyugal": {
+   "variables": [
+    "estado_conyugal_casados_31_aglomerados",
+    "estado_conyugal_conviven_31_aglomerados",
+    "estado_conyugal_separados_31_aglomerados"
+   ]
+  },
+  "f-separados-aglomerados": {
+   "variables": []
+  },
+  "f-hijos-separados": {
+   "variables": []
   }
  }
 }
