@@ -213,3 +213,11 @@ El autor pidió: "el de PISA es larguísimo, y el del sueldo docente tiene que a
 5. **Cierre:** `CierreSitio`, rehecho acá porque el original está en la computadora del autor: el sol se cierra sobre la pregunta y salen los tres renglones, la dirección en grande. `CierreSol` suma `sinDireccion` para no escribirla dos veces.
 6. **Voz:** la grave femenina, con las mismas opciones. Whisper entiende los dos guiones enteros. "Te leemos." lleva 0,9 s más de silencio, para que la etiqueta se lea.
 7. **Texto de la publicación:** la pregunta, la voz entera y la pregunta para los comentarios, sin créditos (`guiones/*-descripcion.md`).
+
+## Cuarta versión del sueldo docente: otra vez el mapa de papel, primero el promedio (23 de diciembre de 2026)
+
+El autor, sobre la tercera versión: "no me gusta el de sueldo, deberías volver a hacerlo en términos de guión parecido al primero, que salte al menos gana no tiene coherencia, debería decir primero el promedio, y después lo otro. tampoco me gustan las animaciones, y debería mejorar la voz y la lectura [...] que ponga más énfasis, menos IA". PISA queda como en la tercera versión.
+
+1. **Guion:** la pregunta, el promedio del país, "Pero depende mucho de la provincia", la que más paga (sin el pago extraordinario) y la que menos, la canasta, lo que compra cada sueldo, "¿Y cobran mejor que antes?", un "No." solo, hace 20 años y el mejor momento, "Entonces:", la pregunta para los comentarios y el cierre. 14 frases, 133 palabras.
+2. **Voz:** se probaron cuatro lecturas del mismo tramo (eleven_v4 con estabilidad 0,5 y 0,3, eleven_v3 con etiquetas y eleven_multilingual_v2 con estilo), en `out/voz-docentes-cuatro-lecturas.mp3`. Quedó eleven_v4 con estabilidad 0,3, la que más pausas hace entre ideas, acelerada 1,12 y no 1,2 (la aceleración de 1,2 ayudaba a que sonara a máquina): `--velocidad 1.12 --estabilidad 0.3`, como la voz grave masculina. 58,8 s, y Whisper entiende cada palabra y cada cifra.
+3. **Imagen:** vuelve el collage de la segunda versión (el mapa satelital de papel, las tiras, el gráfico desde 2003), sin los afiches. Las cifras en pantalla, redondeadas como las dice la voz (a 10.000 pesos). El "No" cae como un rótulo sobre la pregunta del tiempo. La frase final del Himno entra debajo de la última frase y el sol cierra a 1,5 de velocidad: unos 68 s en total.

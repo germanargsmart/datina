@@ -1,49 +1,65 @@
 {
   "trimestre": "septiembre de 2026",
-  "palabras": 109,
+  "palabras": 133,
   "temaVariedad": [
-    "maest"
+    "maest",
+    "cobra"
   ],
   "frases": [
     {
       "id": "pregunta",
-      "texto": "¿Dónde cobra menos un maestro en la Argentina?",
+      "texto": "¿Cuánto cobra un maestro en la Argentina?",
       "pausa": 500
     },
     {
-      "id": "ultima",
-      "texto": "En Misiones: 1.090.000 pesos brutos por mes, con 10 años de antigüedad.",
+      "id": "promedio",
+      "texto": "En promedio, 1.400.000 pesos brutos por mes, con 10 años de antigüedad.",
+      "pausa": 700
+    },
+    {
+      "id": "depende",
+      "texto": "Pero depende mucho de la provincia.",
       "pausa": 600
     },
     {
       "id": "primera",
-      "texto": "En Neuquén, 2.410.000, sin contar un pago extraordinario.",
-      "pausa": 700
+      "texto": "Arriba de todo está Neuquén: 2.410.000 pesos, sin contar un pago extraordinario.",
+      "pausa": 600
+    },
+    {
+      "id": "ultima",
+      "texto": "En el otro extremo está Misiones, con 1.090.000.",
+      "pausa": 800
     },
     {
       "id": "costo",
-      "texto": "Pero la canasta básica patagónica supera en 40% a la del Noreste.",
-      "pausa": 600
+      "texto": "Claro que la canasta básica patagónica supera en 40% a la del Noreste.",
+      "pausa": 500
     },
     {
       "id": "rinde",
-      "texto": "Con eso en cuenta, el sueldo de Neuquén compra 58% más.",
+      "texto": "Aun así, el sueldo de Neuquén compra 58% más que el de Misiones.",
       "pausa": 900
+    },
+    {
+      "id": "antes",
+      "texto": "¿Y cobran mejor que antes?",
+      "pausa": 500
     },
     {
       "id": "tiempo",
-      "texto": "Descontada la inflación, un maestro promedio gana 12,4% menos que hace 20 años.",
-      "pausa": 600
+      "texto": "No. Descontada la inflación, ganan 12,4% menos que hace 20 años.",
+      "pausa": 500
     },
     {
       "id": "mejor",
-      "texto": "Frente a 2015, su mejor momento, la caída llega a 29,9%.",
-      "pausa": 900
+      "texto": "Y frente a 2015, su mejor momento, la caída es de 29,9%.",
+      "pausa": 1000
     },
     {
       "id": "entonces",
-      "texto": "Entonces: dónde enseña cambia mucho el sueldo, pero en promedio todavía no se recuperó.",
-      "pausa": 1100
+      "texto": "Entonces: el lugar cambia mucho el sueldo, y el promedio todavía no se recuperó.",
+      "pausa": 1200
     },
     {
       "id": "comentarios",

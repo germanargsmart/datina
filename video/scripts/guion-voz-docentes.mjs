@@ -141,6 +141,7 @@ const frases = [
   ...CIERRE,
 ];
 // "sin contar un pago extraordinario": sin él, sigue siendo la que más paga
+if (!(top.extra > 0)) throw new Error(`${top.nombre} ya no tiene pago extraordinario: sacar "sin contar un pago extraordinario"`);
 if (!(baseTop > prov[1].bruto)) throw new Error(`Sin el pago extraordinario, ${top.nombre} ya no es la que más paga`);
 if (cTop.region !== "Patagonia") throw new Error("La que más paga ya no está en la Patagonia: reescribir la frase de la canasta");
 if (!(baseTop / bajo.bruto > 2)) throw new Error(`${top.nombre} ya no cobra más del doble que ${bajo.nombre}: la pantalla lo dice`);
