@@ -310,7 +310,7 @@ export const Leemos: React.FC<{ t: number; en: number }> = ({ t, en }) => (
 // ---------- el cierre de todos los videos nuevos (decisión del autor del 22 de diciembre de 2026): el sol sobre celeste y
 // "Estos y otros datos, / encontralos en la página de / datina.com.ar", cada renglón con su palabra. La dirección tiene
 // que quedar a la vista por lo menos 36 cuadros: si no, frena.
-export const CierreSitio: React.FC<{ t: number; desde: number; renglones: [number, number, number]; fin: number; color?: string }> = ({ t, desde, renglones, fin, color = "#ffffff" }) => {
+export const CierreSitio: React.FC<{ t: number; desde: number; renglones: [number, number, number]; fin: number }> = ({ t, desde, renglones, fin }) => {
   if (fin - Math.max(renglones[2], desde + 1.1) < 36 / FPS + 0.3) throw new Error("La dirección del cierre se ve menos de 36 cuadros");
   // el sol se cierra sobre la última escena como un iris: los renglones esperan a que el fondo ya sea celeste
   const r = (en: number) => interpolate(t, [Math.max(en, desde + 1.1), Math.max(en, desde + 1.1) + 0.3], [0, 1], { ...tope, easing: Easing.out(Easing.cubic) });
@@ -323,11 +323,11 @@ export const CierreSitio: React.FC<{ t: number; desde: number; renglones: [numbe
         { y: 330, tam: 84, txt: "Estos y otros datos," },
         { y: 424, tam: 72, txt: "encontralos en la página de" },
       ].map((l, i) => (
-        <div key={i} style={{ position: "absolute", left: 0, right: 0, top: l.y - l.tam, textAlign: "center", fontFamily: saira, fontWeight: 800, fontSize: l.tam, color, opacity: r(renglones[i]), transform: `translateY(${(1 - r(renglones[i])) * 24}px)` }}>
+        <div key={i} style={{ position: "absolute", left: 0, right: 0, top: l.y - l.tam, textAlign: "center", fontFamily: saira, fontWeight: 800, fontSize: l.tam, color: "#ffffff", opacity: r(renglones[i]), transform: `translateY(${(1 - r(renglones[i])) * 24}px)` }}>
           {l.txt}
         </div>
       ))}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1440, textAlign: "center", fontFamily: saira, fontWeight: 900, fontSize: 130, color, opacity: r(renglones[2]), transform: `scale(${1 + (1 - r(renglones[2])) * 0.2})` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1440, textAlign: "center", fontFamily: saira, fontWeight: 900, fontSize: 130, color: "#ffffff", opacity: r(renglones[2]), transform: `scale(${1 + (1 - r(renglones[2])) * 0.2})` }}>
         datina.com.ar
       </div>
     </AbsoluteFill>

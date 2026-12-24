@@ -22,7 +22,7 @@ Lo que vale hoy. De dónde sale cada regla: `BITACORA.md`. Cómo se escribe en c
 | Fondo de papel claro, solo modo claro | `Papel` (`papel.tsx`) | sí |
 | Firma con el sol en movimiento arriba a la derecha todo el video | `FirmaDatina` | sí |
 | DATINA con la letra angosta del sitio ("wdth" 25, "opsz" 144) | `LogoDatina` | sí |
-| Cierre solo con Datina y el sol, a velocidad 1,5 en los videos de 40 s | `CierreSol` | sí |
+| Cierre solo con Datina y el sol, sin ninguna letra más (el autor lo repitió el 24 de diciembre de 2026), a velocidad 1,5 en los videos de 40 s | `CierreSol` | sí |
 | Sin créditos en el video: lo que una licencia obliga a nombrar va en la descripción de la publicación | `guiones/<tema>-descripcion.md` | sí |
 
 | Color | Hex | Alcance |

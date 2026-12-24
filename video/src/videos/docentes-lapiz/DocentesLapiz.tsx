@@ -7,13 +7,13 @@
 // palabra. Ninguna cifra escrita a mano: salen de src/datos/docentes-voz.json. Vertical 1080x1920, 30 cuadros por
 // segundo, todo a 12 poses por segundo.
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame } from "remotion";
 import vozFrases from "../../datos/docentes-frases.json"; // la voz elegida: node scripts/usar-voz.mjs docentes grave-femenina
 import guion from "../../datos/docentes-voz.json";
-import { DATINA, pesos } from "../../estilo/datina";
+import { CierreSol, DATINA, pesos } from "../../estilo/datina";
 import { pct } from "../../estilo/textos";
 import { cuadro, efectos, Filtros, Grano, MAPA, mesTexto, piezaMapa, Sonido } from "../collage/piezas";
-import { armarVoz, CierreSitio, posado, sacude } from "../reels/afiche-reel";
+import { armarVoz, posado, sacude } from "../reels/afiche-reel";
 import { type ColorLapiz, Cortes, Cosa, Desliza, type Escena, Etiqueta, Firma, Foto, Lapiz, Materiales, Mesa, Perdido, Pie, Pizarron, Rasgado, Regla, TeLeemos, Titulo, Virutas, X } from "../reels/escuela";
 import { CREMA, Fondo, saira } from "../salarios-collage/afiche";
 
@@ -89,9 +89,6 @@ const T = {
   cuanto: w("comentarios", "cuánto"),
   un: w("comentarios", "un"),
   leemos: w("leemos", "Te"),
-  estos: w("datina", "Estos"),
-  encontralos: w("datina", "encontralos"),
-  sitio: w("datina", "datina.com.ar"),
 };
 const FIN = V.finVoz + 1.9;
 const A = 5 / 30; // cada escena corta un poco antes de su primera palabra
@@ -536,7 +533,11 @@ export const DocentesLapiz: React.FC = () => {
       <Filtros />
       <Materiales />
       <Cortes f={f} escenas={ESCENAS} fin={CIERRE + 1.6} sacudida={sacude(f, GOLPES)} />
-      {t < CIERRE ? <Firma t={t} color={OSCURA.has(id) ? TINTA : CREMA} /> : <CierreSitio t={t} desde={CIERRE} renglones={[T.estos, T.encontralos, T.sitio]} fin={FIN} color={TINTA} />}
+      {t < CIERRE ? <Firma t={t} color={OSCURA.has(id) ? TINTA : CREMA} /> : null}
+      {/* el cierre, sin letras: solo el sol y DATINA (pedido del autor del 24 de diciembre de 2026) */}
+      <Sequence from={cuadro(CIERRE)} layout="none">
+        <CierreSol sinDireccion />
+      </Sequence>
       <Grano />
       <Sonido voz={vozFrases} en={V.en} efectos={EFECTOS} musica={{ archivo: "sonidos/musica-tango-de-manzana.wav", desde: 0.4 }} himno={V.en.datina - 1.5} cierre={V.en.datina + 0.5} />
     </AbsoluteFill>
