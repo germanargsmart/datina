@@ -221,3 +221,13 @@ El autor, sobre la tercera versión: "no me gusta el de sueldo, deberías volver
 1. **Guion:** la pregunta, el promedio del país, "Pero depende mucho de la provincia", la que más paga (sin el pago extraordinario) y la que menos, la canasta, lo que compra cada sueldo, "¿Y cobran mejor que antes?", un "No." solo, hace 20 años y el mejor momento, "Entonces:", la pregunta para los comentarios y el cierre. 14 frases, 133 palabras.
 2. **Voz:** se probaron cuatro lecturas del mismo tramo (eleven_v4 con estabilidad 0,5 y 0,3, eleven_v3 con etiquetas y eleven_multilingual_v2 con estilo), en `out/voz-docentes-cuatro-lecturas.mp3`. Quedó eleven_v4 con estabilidad 0,3, la que más pausas hace entre ideas, acelerada 1,12 y no 1,2 (la aceleración de 1,2 ayudaba a que sonara a máquina): `--velocidad 1.12 --estabilidad 0.3`, como la voz grave masculina. 58,8 s, y Whisper entiende cada palabra y cada cifra.
 3. **Imagen:** vuelve el collage de la segunda versión (el mapa satelital de papel, las tiras, el gráfico desde 2003), sin los afiches. Las cifras en pantalla, redondeadas como las dice la voz (a 10.000 pesos). El "No" cae como un rótulo sobre la pregunta del tiempo. La frase final del Himno entra debajo de la última frase y el sol cierra a 1,5 de velocidad: unos 68 s en total.
+
+## Quinta versión del sueldo docente: las notas de Clara Radunsky (24 de diciembre de 2026)
+
+El autor pasó tres notas de Clara Radunsky: aclarar "maestro de primaria", decir que cada provincia paga a sus maestros (la educación es provincial) y "quién creció más" en el último año.
+
+1. **La pregunta:** "¿Cuánto cobra un maestro de primaria en la Argentina?".
+2. **Lo provincial:** "Pero cada provincia paga a sus maestros, y las diferencias son grandes." Dice el hecho, sin explicar por qué la diferencia es la que es.
+3. **El último año:** la que más subió descontada la inflación depende de cómo se cuentan los pagos extraordinarios (con ellos, Neuquén, 14,4%, por el pago de septiembre de 2026. Sin ellos, Chubut, 15,8%, porque el de septiembre de 2025 tenía uno de 100.000 pesos). Por eso la voz dice en cuántas provincias el sueldo le ganó a la inflación ("en 10 de 24 provincias"), que da igual de las dos formas: el guion frena si deja de dar igual. Sale de `var_real_12m` de `salario_docente.csv`, la misma medida del sitio.
+4. **Conclusión:** "Entonces: el lugar pesa mucho, y el promedio todavía no se recuperó" (sin "sueldo", que ya va dos veces).
+5. **Voz:** otra toma con las mismas opciones (`--velocidad 1.12 --estabilidad 0.3`), 66,9 s, y Whisper entiende cada palabra y cada cifra. El video dura unos 77 s.

@@ -52,7 +52,7 @@ const conDe = (x) => (x.endsWith("veces") ? `${x} lo que` : `${x} de lo que`);
 
 // ---- El sueldo de cada provincia -------------------------------------------------------------------------------------
 const D = R.docentes;
-const filas = tabla("sitio/datos/salario_docente.csv").map((r) => ({ codigo: r.codigo_indec, nombre: r.territorio, bruto: Number(r.bruto), extra: Number(r.extra || 0) }));
+const filas = tabla("sitio/datos/salario_docente.csv").map((r) => ({ codigo: r.codigo_indec, nombre: r.territorio, bruto: Number(r.bruto), extra: Number(r.extra || 0), ant: Number(r.bruto_ant), varReal: r.var_real_12m === "" ? NaN : Number(r.var_real_12m) }));
 const pais = filas.find((f) => f.codigo === "00");
 const prov = filas.filter((f) => f.codigo !== "00").sort((a, b) => b.bruto - a.bruto);
 if (!pais || prov.length !== 24) throw new Error("La tabla del salario docente no tiene el país y las 24 jurisdicciones");
@@ -112,6 +112,25 @@ if (mejor.per === ultLargo.per) throw new Error("El último trimestre es el mejo
 const PATAGONIA = new Set(["26", "58", "62", "78", "94"]);
 if (!prov.slice(0, 3).every((p) => PATAGONIA.has(p.codigo))) throw new Error("Las tres que más pagan ya no son de la Patagonia: reescribir esa frase");
 
+// ---- El último año, descontada la inflación (nota de Clara Radunsky del 24/12: "quién creció más"). La que más subió
+// depende de cómo se cuenten los pagos extraordinarios (con ellos, Neuquén. Sin ellos, Chubut), así que el video dice en
+// cuántas provincias el sueldo le ganó a la inflación. Frena si ese número cambia según se cuenten o no.
+if (prov.some((p) => !Number.isFinite(p.varReal))) throw new Error("Falta la variación del último año de alguna provincia");
+const ipc12 = pais.bruto / pais.ant / (1 + pais.varReal / 100);
+const CRUDO_NOMBRE = { CABA: "Ciudad de Buenos Aires" };
+const crudo = tabla("datos/crudo/cgecse_salario_docente.csv");
+const extraDe = (nombre, per) => {
+  const r = crudo.find((x) => x.jurisdiccion === (CRUDO_NOMBRE[nombre] ?? nombre) && `${x.anio}-${String(x.mes).padStart(2, "0")}` === per);
+  if (!r) throw new Error(`El archivo del CGECSE no tiene ${nombre} en ${per}`);
+  return Number(r.extra || 0);
+};
+const perAnt = `${Number(ultLargo.per.slice(0, 4)) - 1}${ultLargo.per.slice(4)}`;
+const suben = prov.filter((p) => p.varReal > 0).length;
+const subenSinExtra = prov.filter((p) => (p.bruto - p.extra) / (p.ant - extraDe(p.nombre, perAnt)) / ipc12 > 1).length;
+if (suben !== subenSinExtra) throw new Error(`Con los pagos extraordinarios suben ${suben} provincias y sin ellos ${subenSinExtra}: reescribir la frase del último año`);
+const bajan = prov.length - suben;
+if (!(suben > 1 && bajan > 1)) throw new Error("La frase del último año dice provincias en plural");
+
 // El formato de los reels de Neuquén y del divorcio (pedido del autor del 23 de diciembre de 2026): una pregunta, la respuesta
 // con su cifra, "Pero...", "Entonces:", la pregunta para los comentarios, "Te leemos." y el cierre de todos los videos
 // nuevos. Frases de 14 palabras como mucho y la variedad de palabras de scripts/variedad.mjs.
@@ -136,8 +155,9 @@ const frases = [
   { id: "rinde", texto: `Aun así, el sueldo de ${top.nombre} compra ${Math.round(rindePct)}% más que el de ${bajo.nombre}.`, pausa: 900 },
   { id: "antes", texto: "¿Y cobran mejor que antes?", pausa: 500 },
   { id: "tiempo", texto: `No. Descontada la inflación, ganan ${n1(Math.abs(vsHace))}% menos que hace ${ANIOS} años.`, pausa: 500 },
-  { id: "mejor", texto: `Y frente a ${mejor.per.slice(0, 4)}, su mejor momento, la caída es de ${n1(Math.abs(vsMejor))}%.`, pausa: 1000 },
-  { id: "entonces", texto: "Entonces: el lugar cambia mucho el sueldo, y el promedio todavía no se recuperó.", pausa: 1200 },
+  { id: "mejor", texto: `Y frente a ${mejor.per.slice(0, 4)}, su mejor momento, la caída es de ${n1(Math.abs(vsMejor))}%.`, pausa: 800 },
+  { id: "anio", texto: `En el último año, el sueldo superó la inflación en ${suben} de ${prov.length} provincias.`, pausa: 1000 },
+  { id: "entonces", texto: "Entonces: el lugar pesa mucho, y el promedio todavía no se recuperó.", pausa: 1200 },
   { id: "comentarios", texto: "¿Y en tu provincia, cuánto cobra un maestro?", pausa: 300 },
   ...CIERRE,
 ];
@@ -150,9 +170,11 @@ for (const f of frases) {
   const n = f.texto.split(/\s+/).length;
   if (n > 14) throw new Error(`La frase "${f.id}" tiene ${n} palabras: partirla`);
 }
-controlarVariedad(frases, { tema: ["maest", "cobra"] });
+controlarVariedad(frases, { tema: ["maest", "cobra", "provi"] });
 // lo que el video escribe en pantalla, con las mismas palabras que la voz
 const pantalla = {
+  suben,
+  anterior: mesTexto(perAnt),
   provincias: prov.map((p) => ({ codigo: p.codigo, nombre: p.nombre, valor: p.bruto, extra: p.extra })),
   mes: D.trim,
   veces: aprox(baseTop, bajo.bruto),
@@ -173,7 +195,7 @@ const pantalla = {
 if (frases.some((f) => f.texto.includes(";"))) throw new Error("Una frase tiene punto y coma");
 const palabras = frases.map((f) => f.texto).join(" ").split(/\s+/).length;
 const segundos = Math.round((palabras / 150) * 60 / 1.2 + frases.reduce((a, f) => a + f.pausa, 0) / 1000);
-writeFileSync(join(video, "src", "datos", "docentes-voz.json"), JSON.stringify({ trimestre: D.trim, palabras, temaVariedad: ["maest", "cobra"], frases, pantalla }, null, 2) + "\n");
+writeFileSync(join(video, "src", "datos", "docentes-voz.json"), JSON.stringify({ trimestre: D.trim, palabras, temaVariedad: ["maest", "cobra", "provi"], frases, pantalla }, null, 2) + "\n");
 writeFileSync(
   join(video, "guiones", "docentes-voz.md"),
   `# Voz: ¿Cuánto cobra un maestro en cada provincia?\n\nLo escribe \`node scripts/guion-voz-docentes.mjs\` con el dato de ${D.trim}: no se edita a mano.\n\n` +

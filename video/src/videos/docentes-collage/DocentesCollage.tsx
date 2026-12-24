@@ -120,7 +120,11 @@ const T = (() => {
   fin = v("mejor", enMejor);
   const mejor = enMejor + pal("mejor", "2015") - 0.1;
   const textoMejor = enMejor + pal("mejor", "29,9%") - 0.2;
-  const entonces = Math.max(fin + 0.45, textoMejor + 0.4 + 1.4);
+  // el último año: el gráfico baja y deja lugar al número de provincias (nota de Clara Radunsky, 24/12)
+  const enAnio = Math.max(fin + 0.35, textoMejor + 0.4 + 1.4);
+  fin = v("anio", enAnio);
+  const anio = enAnio + pal("anio", `${G.suben}`) - 0.15;
+  const entonces = Math.max(fin + 0.45, anio + 0.4 + 0.6);
   fin = v("entonces", entonces);
   const lineas = ENTONCES.map((l) => entonces + pal("entonces", l.split(" ")[0].replace(/[.,:?!]+$/, "")) - 0.1);
   const publico = Math.max(fin + 0.45, lineas[lineas.length - 1] + 0.4 + 1.3);
@@ -137,7 +141,7 @@ const T = (() => {
   return {
     abre, pregunta, sub: pregunta + 1, despeja, pais, cifra, unidad, w1, piezas: w1 + 0.55, enDepende, aAlta, alta, arriba, cifraAlta, sinEl,
     aBaja, extremo, baja, cifraBaja, aDos, canasta, filas, caro, rinde,
-    w2, carta: w2 + 0.4, traza: w2 + 1.0, queAntes, no, hoy, textoHace, hace, mejor, textoMejor, entonces, lineas, publico, leemos, sitio, enSitio, himno, cierre,
+    w2, carta: w2 + 0.4, traza: w2 + 1.0, queAntes, no, hoy, textoHace, hace, mejor, textoMejor, enAnio, anio, entonces, lineas, publico, leemos, sitio, enSitio, himno, cierre,
   };
 })();
 const MUSICA = { archivo: "sonidos/musica-tango-de-manzana.wav", desde: 0.4 };
@@ -354,7 +358,7 @@ const EscenaTiempo: React.FC<{ t: number }> = ({ t }) => {
   const traza = io(P(t, T.traza, 1.8));
   const pc = P(t, T.carta, 0.55);
   const bc = back(pc);
-  const deja = io(P(t, T.entonces - 0.2, 0.35)); // el gráfico baja y deja lugar a la conclusión
+  const deja = io(P(t, T.anio - 0.35, 0.35)); // el gráfico baja y deja lugar al último año y a la conclusión
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", inset: 0, opacity: 1 - deja, transform: `translateY(${(deja * 260).toFixed(1)}px)` }}>
@@ -368,7 +372,7 @@ const EscenaTiempo: React.FC<{ t: number }> = ({ t }) => {
             {ANTES[2].toLocaleUpperCase("es")}
           </Afiche>
         </Entra>
-        <Tira t={t} desde={T.no} x={850} y={326} giro={-6} k={3} dy={300} semilla="no" fondo={TINTA} style={{ ...ROTULO, fontSize: 70, color: CREMA, padding: "6px 34px 12px" }}>
+        <Tira t={t} desde={T.no} x={792} y={316} giro={-6} k={3} dy={300} semilla="no" fondo={TINTA} style={{ ...ROTULO, fontSize: 62, color: CREMA, padding: "6px 34px 12px" }}>
           No
         </Tira>
         <Entra t={t} en={T.queAntes + 0.35} dy={14}>
@@ -418,9 +422,19 @@ const EscenaTiempo: React.FC<{ t: number }> = ({ t }) => {
           </Tira>
         ))}
       </div>
+      {/* el último año */}
+      <Tira t={t} desde={T.anio} x={540} y={430} giro={-1.4} k={10} dy={500} sale={T.publico - 0.3} semilla="anio" fondo={DATINA.celesteFuerte} style={{ ...TITULO, fontSize: 74, fontWeight: 900, color: "#ffffff", padding: "12px 40px 18px" }}>
+        {`${G.suben} de ${G.provincias.length} provincias`}
+      </Tira>
+      <Tira t={t} desde={T.anio + 0.25} x={540} y={525} giro={0.9} k={11} sale={T.publico - 0.28} semilla="anio-sub" fondo="#ffffff" style={{ ...TITULO, fontSize: 46 }}>
+        le ganaron a la inflación
+      </Tira>
+      <Tira t={t} desde={T.anio + 0.45} x={540} y={600} giro={-0.6} k={12} sale={T.publico - 0.26} semilla="anio-per" style={{ ...MONO, fontSize: 28 }}>
+        {`${may(G.anterior)} a ${MES}`}
+      </Tira>
       {/* la conclusión */}
       {ENTONCES.map((l, i) => (
-        <Tira key={l} t={t} desde={T.lineas[i]} x={540 + [-14, 20, -6, 12][i % 4]} y={640 + i * 96} giro={[1.2, -1, 0.8, -0.9][i % 4]} k={i + 12} sale={T.publico - 0.25 + i * 0.03} semilla={`entonces${i}`} fondo={i === ENTONCES.length - 1 ? TINTA : i % 2 ? CREMA : "#ffffff"} style={{ ...TITULO, fontSize: 64, ...(i === ENTONCES.length - 1 ? { color: CREMA } : {}) }}>
+        <Tira key={l} t={t} desde={T.lineas[i]} x={540 + [-14, 20, -6, 12][i % 4]} y={740 + i * 96} giro={[1.2, -1, 0.8, -0.9][i % 4]} k={i + 12} sale={T.publico - 0.25 + i * 0.03} semilla={`entonces${i}`} fondo={i === ENTONCES.length - 1 ? TINTA : i % 2 ? CREMA : "#ffffff"} style={{ ...TITULO, fontSize: 64, ...(i === ENTONCES.length - 1 ? { color: CREMA } : {}) }}>
           {l}
         </Tira>
       ))}
@@ -477,7 +491,10 @@ const EFECTOS = (() => {
   pon("sello", T.textoHace + 0.3, 0.4);
   pon("caja-pop", T.mejor, 0.3);
   papel(T.textoMejor, 0.3);
-  pon("whoosh-camara", T.entonces - 0.2, 0.6);
+  pon("whoosh-camara", T.anio - 0.35, 0.6);
+  papel(T.anio, 0.36);
+  pon("caja-golpe", T.anio + 0.05, 0.4);
+  papel(T.anio + 0.3, 0.26);
   T.lineas.forEach((s) => papel(s, 0.3));
   pon("sello", T.lineas[T.lineas.length - 1] + 0.3, 0.42);
   papel(T.publico, 0.36);

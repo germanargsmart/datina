@@ -1,14 +1,15 @@
 {
   "trimestre": "septiembre de 2026",
-  "palabras": 133,
+  "palabras": 153,
   "temaVariedad": [
     "maest",
-    "cobra"
+    "cobra",
+    "provi"
   ],
   "frases": [
     {
       "id": "pregunta",
-      "texto": "¿Cuánto cobra un maestro en la Argentina?",
+      "texto": "¿Cuánto cobra un maestro de primaria en la Argentina?",
       "pausa": 500
     },
     {
@@ -18,7 +19,7 @@
     },
     {
       "id": "depende",
-      "texto": "Pero depende mucho de la provincia.",
+      "texto": "Pero cada provincia paga a sus maestros, y las diferencias son grandes.",
       "pausa": 600
     },
     {
@@ -54,11 +55,16 @@
     {
       "id": "mejor",
       "texto": "Y frente a 2015, su mejor momento, la caída es de 29,9%.",
+      "pausa": 800
+    },
+    {
+      "id": "anio",
+      "texto": "En el último año, el sueldo superó la inflación en 10 de 24 provincias.",
       "pausa": 1000
     },
     {
       "id": "entonces",
-      "texto": "Entonces: el lugar cambia mucho el sueldo, y el promedio todavía no se recuperó.",
+      "texto": "Entonces: el lugar pesa mucho, y el promedio todavía no se recuperó.",
       "pausa": 1200
     },
     {
@@ -78,6 +84,8 @@
     }
   ],
   "pantalla": {
+    "suben": 10,
+    "anterior": "septiembre de 2025",
     "provincias": [
       {
         "codigo": "58",

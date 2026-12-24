@@ -2,13 +2,13 @@
 
 Lo escribe `node scripts/guion-voz-docentes.mjs` con el dato de septiembre de 2026: no se edita a mano.
 
-133 palabras, unos 53 segundos con la voz a 1,2 y las pausas.
+153 palabras, unos 60 segundos con la voz a 1,2 y las pausas.
 
-1. ¿Cuánto cobra un maestro en la Argentina?
+1. ¿Cuánto cobra un maestro de primaria en la Argentina?
 
 2. En promedio, 1.400.000 pesos brutos por mes, con 10 años de antigüedad.
 
-3. Pero depende mucho de la provincia.
+3. Pero cada provincia paga a sus maestros, y las diferencias son grandes.
 
 4. Arriba de todo está Neuquén: 2.410.000 pesos, sin contar un pago extraordinario.
 
@@ -24,13 +24,15 @@ Lo escribe `node scripts/guion-voz-docentes.mjs` con el dato de septiembre de 20
 
 10. Y frente a 2015, su mejor momento, la caída es de 29,9%.
 
-11. Entonces: el lugar cambia mucho el sueldo, y el promedio todavía no se recuperó.
+11. En el último año, el sueldo superó la inflación en 10 de 24 provincias.
 
-12. ¿Y en tu provincia, cuánto cobra un maestro?
+12. Entonces: el lugar pesa mucho, y el promedio todavía no se recuperó.
 
-13. Te leemos.
+13. ¿Y en tu provincia, cuánto cobra un maestro?
 
-14. Estos y otros datos, encontralos en la página de datina.com.ar.
+14. Te leemos.
+
+15. Estos y otros datos, encontralos en la página de datina.com.ar.
 
 ## Fuentes, para la pantalla y la descripción
 
