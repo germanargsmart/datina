@@ -10,7 +10,7 @@ El autor no programa. Claude Code es el asistente principal: explicar cada cambi
 2. Revisar `git status` y no pisar trabajo local.
 3. Un solo frente de trabajo (pedido del autor del 24 de octubre de 2026): antes de cambiar algo, mirar los PR abiertos del repositorio. Si hay uno abierto, no abrir otro: seguir en su rama, o esperar a que se una y empezar desde `main`. Qué está abierto y qué es cada rama: "Trabajo en curso", al comienzo de `docs/roadmap/ESTADO.md`. La actualización mensual se lanza a mano solo sobre la rama de ese PR.
 4. Las reglas por tipo de archivo están en `.claude/rules/` (se cargan solas al tocar esos archivos). La historia completa de las etapas 1 a 38 (decisiones del autor, advertencias de cada fuente, medidas) está en `docs/historico/etapas-previas.md`: buscar ahí por título de sección antes de cambiar algo que ya tiene historia, sin leerla entera.
-5. Guiones, placas y textos de redes (pedido del autor del 24 de diciembre de 2026): antes de escribir, leer `.claude/product-marketing.md` y usar las skills `copywriting` y `content-strategy` de `.claude/skills/` (`better-colors` para colores). De dónde sale cada una: `.claude/skills/ORIGEN.md`.
+5. Guiones, placas y textos de redes (pedido del autor del 24 de diciembre de 2026): antes de escribir, leer `.claude/product-marketing.md` y usar las skills `copywriting` y `content-strategy` de `.claude/skills/` (`marca-datina` para el aspecto y `better-colors` para medir colores). De dónde sale cada una: `.claude/skills/ORIGEN.md`.
 6. Cada tarea: un cambio funcional, un commit. Informe final breve: archivos, qué cambió, pruebas y resultado, riesgos, siguiente tarea.
 
 ## Estructura

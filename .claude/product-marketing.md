@@ -39,7 +39,7 @@ Público amplio a propósito: periodistas, alumnos de escuela, estudiantes de un
 
 ## Canales
 
-Instagram (carruseles de 1080 x 1350, uno fijado que presenta Datina) y videos (`video/`).
+Instagram (carruseles de 1080 x 1350, uno fijado que presenta Datina) y videos (`video/`). El aspecto de las placas: skill `marca-datina`.
 
 ## Aprendizajes
 

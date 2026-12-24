@@ -1,0 +1,95 @@
+---
+name: marca-datina
+description: La marca de Datina fuera del sitio. Usar al armar placas, carruseles de Instagram, imágenes para redes, portadas, presentaciones, PDF o cualquier pieza con el aspecto de Datina, y al revisar si una pieza es de la marca. Colores, letras, logo, tono y lo que nunca va.
+---
+
+# Marca Datina
+
+Para piezas que salen del sitio: placas, carruseles, portadas, presentaciones. El sitio tiene sus propias reglas (`.claude/rules/visualizaciones.md`) y los videos las suyas (`video/REGLAS.md`). Esta skill no las reemplaza: toma de ahí lo que vale para una imagen suelta.
+
+Los valores de abajo son copia de `:root` en `scripts/datina.css`. Si no coinciden, manda el CSS, y se corrige esta skill en el mismo cambio.
+
+Un aspecto que el autor no aprobó se le muestra antes de darlo por bueno: primero una placa, después la serie.
+
+## La idea
+
+Las 24 Argentinas en números. Los colores de la bandera sobre blanco, el Sol de Mayo como acento y el gorro frigio del escudo como único rojo. Solo modo claro.
+
+## Colores
+
+| Nombre | Hex | Para qué |
+|---|---|---|
+| Tinta | #18212B | Texto y cifras |
+| Gris | #56606C | Texto secundario, fuente y año |
+| Blanco | #FFFFFF | Fondo |
+| Fondo | #F6F8FB | Fondo alternativo, apenas gris azulado |
+| Celeste | #74ACDF | Barras, formas, fondos de color |
+| Celeste fuerte | #2C74B5 | Texto de color, fondos con letra blanca |
+| Azul hondo | #1F5E97 | Fondo oscuro de la marca |
+| Celeste suave | #DCEBF8 | Fondos de tarjeta y resaltados |
+| Sol | #F6B40E | Acento: una cosa por placa |
+| Sol hondo | #926400 | Cifras en dorado sobre blanco |
+| Sol suave | #FDF0CC | Fondo de un resaltado |
+| Rojo | #C8102E | Solo el gorro del logo |
+| Violeta | #7A4FA0 | Solo la OCDE |
+
+Contraste medido (WCAG, 4,5 a 1 para letra chica y 3 a 1 para letra grande):
+
+| Letra sobre fondo | Contraste | Sirve |
+|---|---|---|
+| Tinta sobre blanco | 16,3 | Siempre |
+| Tinta sobre celeste | 6,7 | Siempre |
+| Tinta sobre sol | 8,9 | Siempre |
+| Blanco sobre azul hondo | 6,8 | Siempre |
+| Blanco sobre celeste fuerte | 4,9 | Siempre |
+| Sol hondo sobre blanco | 5,2 | Siempre |
+| Sol sobre azul hondo | 3,7 | Solo cifras y títulos grandes |
+| Blanco sobre celeste | 2,4 | Nunca |
+| Sol sobre blanco | 1,8 | Nunca como letra: solo como forma |
+
+Una combinación que no está en la tabla se mide antes de usarla (skill `better-colors`).
+
+Verde (#009E73) y bermellón (#D55E00) solo para un cambio bueno o malo que nadie discute, y nunca en política. Nada de azul marino, negro puro ni degradados de otros colores.
+
+## Letras
+
+- Roboto Flex para todo. Los archivos están en `scripts/fuentes/` (`RobotoFlex.ttf` para dibujar con Pillow, `web/` para HTML).
+- Títulos y cifras grandes: angosta, eje `wdth` de 25 a 45, peso 500 o más, interlineado 1,1.
+- Texto: peso normal, interlineado 1,4 a 1,55.
+- Bajada debajo de un título: peso 340, color #2B3440.
+- Roboto Mono, en mayúsculas y con algo de espacio entre letras, solo para rótulos de hasta tres palabras: la fuente, el año, el tema.
+- Nada de serif ni Arial.
+
+## Logo
+
+DATINA en mayúsculas, Roboto Flex angosta (`wdth` 25, `opsz` 144), peso 500, con el gorro frigio rojo sobre la I. El dibujo del gorro está en `a.marca` de `scripts/plantilla.html`: se copia de ahí, no se redibuja. Sobre blanco va en celeste fuerte y sobre azul, en blanco. El Sol de Mayo acompaña al logo y es la firma de los videos.
+
+No se deforma, no se inclina, no se le cambia el color del gorro ni se le pone sombra.
+
+## Formas
+
+- Tarjetas con radio 18, lo de adentro 10, barras de gráfico 4.
+- Sombras teñidas de azul, nunca negras: `0 10px 28px -16px rgba(31,94,151,.24)`.
+- Espacios de la escala: 4, 8, 12, 16, 24, 32, 48, 72, 96 y 144. Lo que va junto, junto.
+- Banderas provinciales al lado del nombre de una provincia.
+- Sin viñetas, sin flechas decorativas, sin íconos de banco de imágenes.
+
+## Placas para Instagram
+
+- 1080 x 1350. Márgenes de 72 o más: Instagram recorta la portada a cuadrado en la grilla del perfil, así que el gancho de la primera placa entra en el cuadrado del centro (1080 x 1080).
+- Una idea por placa. La cifra es lo más grande.
+- Toda cifra lleva qué mide, el año y la fuente, en letra chica pero legible (28 píxeles o más).
+- El promedio del país, cuando va, se muestra como referencia y no como protagonista.
+- Logo chico en el mismo lugar en todas las placas, y `datina.com.ar` en la última.
+- Un solo acento de sol por placa.
+
+## Tono
+
+El de `.claude/product-marketing.md`: demostrar antes que explicar, español rioplatense, sin punto y coma ni signos de exclamación, neutro en política. Las cifras salen de las tablas del día, nunca de memoria.
+
+## Nunca
+
+- Suicidio como gancho, ranking o cifra destacada.
+- Colores de partidos en una pieza de la marca.
+- Una cifra sin año o sin fuente.
+- Modo oscuro.
