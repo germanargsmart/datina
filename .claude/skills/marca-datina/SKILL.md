@@ -96,6 +96,9 @@ Reglas de la placa:
 - "Deslizá" no va como texto en el pie. Va como una pieza con vida: un sello redondo inclinado con la palabra en cursiva y una flecha dibujada a mano. Acá sí va flecha, porque indica una acción.
 - Logo chico arriba a la izquierda en todas las placas, y `datina.com.ar` en la última.
 - Los gráficos con datos de verdad, nunca de adorno: las barras salen de la tabla del día.
+- De dónde sale una cifra: de la tabla de su ficha en `sitio/datos/` de `main` (para el sueldo, `salarios_provincias.csv` y el mes de `resumen.salarios` en `fichas.js`), no del último período de `tabla_larga.csv`. Si un video ya dice esa cifra, tiene que ser la misma (`video/src/datos/*.json`). El 24 de diciembre de 2026 una placa salió con el sueldo de junio, que lleva el aguinaldo y da un 34% más que el del video: el autor lo notó. La ficha saltea junio y diciembre por eso. Antes de tomar datos, mirar que la rama no esté atrás de `main`.
+- El Sol de Mayo de Datina entra en las placas cuando hay lugar (pedido del autor): el dibujo de `video/src/estilo/sol.tsx`, con su cara. Puede guiñar un ojo y asomar por el borde derecho como parte de "Deslizá".
+- Contra el aspecto de hecho por una máquina: nada perfectamente derecho ni parejo. Los textos y la palabra fuerte, inclinados uno o dos grados, un trazo a mano con sentido (la palabra "promedio" tachada en "El argentino promedio no existe"), las barras apenas torcidas sin cambiar su alto, y el gastado de la tinta suave, que no parezca un filtro.
 - Al autor le gustan las piezas ágiles y vivas. Ante la duda entre prolijo y con vida, con vida.
 
 ## Tono
