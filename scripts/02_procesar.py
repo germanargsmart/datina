@@ -9289,6 +9289,130 @@ for _dvc_k in ("casados", "conviven", "separados"):
     agregar(estado_conyugal_serie[estado_conyugal_serie.edad == "14 o más"].assign(codigo_indec="AGLO", territorio="31 aglomerados urbanos", periodo=lambda x: "2T" + x.anio.astype(str), valor=lambda x: x[_dvc_k]),
             f"estado_conyugal_{_dvc_k}_31_aglomerados", "% de las personas de 14 años o más", "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases")
 
+# ---------------------------------------------------------------- rutas y trenes (23 de diciembre de 2026, docs/roadmap/TRANSPORTE.md)
+# Dos capítulos de Movilidad, pedido del autor. Prefijo de este bloque: tyr_. Las tablas se llaman vial_* y trenes_*: rutas_* es de Rutas comerciales
+# - la red vial, nacional y provincial, del Consejo Vial Federal (los mismos cuadros y la misma fecha para las dos), transcripta
+# - la red nacional desde 1940 y las vías desde 1860, de trabajos que compilan los anuarios oficiales: no hay una serie oficial en línea
+# - las rutas y las vías del mapa, medidas una vez por scripts/transporte_mapa.py sobre las capas oficiales
+# - los pasajeros y las cargas, de la CNRT, que se actualizan solos (cnrt_trenes en 01_descargar.py)
+TYR = RAIZ / "datos" / "manual" / "transporte"
+TYR_SUP = ["pavimento", "ripio", "tierra"]
+tyr_v = pd.read_csv(TYR / "red_vial.csv", dtype={"codigo_indec": str})
+assert (tyr_v[TYR_SUP].sum(axis=1) == tyr_v.total).all() and tyr_v.groupby("red").codigo_indec.nunique().eq(23).all(), "la red vial no suma o no trae las 23 provincias"
+tyr_t = tyr_v.groupby("red")[[*TYR_SUP, "total"]].sum()
+tyr_t.loc["las dos"] = tyr_t.sum()
+vial_red = tyr_t.loc[["nacional", "provincial", "las dos"]].reset_index()
+for _tyr_k in TYR_SUP:
+    vial_red["pct_" + _tyr_k] = (vial_red[_tyr_k] / vial_red.total * 100).round(4)
+
+# la superficie de cada provincia, la misma que usa la densidad de Cruces: en Tierra del Fuego, solo la parte americana (21.571 km2)
+tyr_s = pd.read_csv(CRUDO / "ciam_superficie_provincias.csv", sep=";", dtype=str)
+tyr_km2 = {c: float(k) for c, k in zip(tyr_s["jurisdicción"].map(codigo), tyr_s.superficie_en_km2) if isinstance(c, str)} | {"94": 21571.0}
+tyr_p = tyr_v.pivot(index=["codigo_indec", "territorio"], columns="red", values=[*TYR_SUP, "total"])
+vial_provincias = pd.DataFrame({
+    "pavimento_km": tyr_p["pavimento"].sum(axis=1), "ripio_km": tyr_p["ripio"].sum(axis=1), "tierra_km": tyr_p["tierra"].sum(axis=1), "total_km": tyr_p["total"].sum(axis=1),
+    "pavimento_nacional_km": tyr_p["pavimento"]["nacional"], "pavimento_provincial_km": tyr_p["pavimento"]["provincial"]}).reset_index()
+vial_provincias["pct_pavimento"] = (vial_provincias.pavimento_km / vial_provincias.total_km * 100).round(4)
+vial_provincias["superficie_km2"] = vial_provincias.codigo_indec.map(tyr_km2)
+vial_provincias["pavimento_km_cada_1000_km2"] = (vial_provincias.pavimento_km / vial_provincias.superficie_km2 * 1000).round(4)
+assert vial_provincias.pavimento_km_cada_1000_km2.between(5, 100).all(), "la densidad de rutas salió fuera de lo esperado"
+
+# los años de la CEPAL traen algún kilómetro de diferencia entre la suma y el total: se publican como están
+TYR_RED = 2023
+vial_historia = pd.concat([pd.read_csv(TYR / "red_nacional_historia.csv"),
+                           tyr_t.loc[["nacional"]].assign(anio=TYR_RED)[["anio", *TYR_SUP, "total"]]], ignore_index=True)
+assert (vial_historia[TYR_SUP].sum(axis=1) - vial_historia.total).abs().max() <= 2, "la red nacional de algún año no suma"
+vial_historia["pct_pavimento"] = (vial_historia.pavimento / vial_historia.total * 100).round(4)
+
+tyr_r = pd.read_csv(TYR / "rutas_nacionales.csv", dtype={"ruta": str, "codigo_indec": str})
+tyr_rn = tyr_r[tyr_r.tipo == "numerada"].copy()
+assert tyr_rn.ruta.nunique() >= 95 and (tyr_rn.km > 0).all(), "faltan rutas nacionales"
+vial_rutas = tyr_rn.groupby("ruta", sort=False).agg(km=("km", "sum"), provincias=("codigo_indec", "nunique"),
+                                                    recorrido=("territorio", lambda x: ", ".join(dict.fromkeys(x)))).reset_index()
+vial_rutas["km"] = vial_rutas.km.round(1)
+vial_rutas = vial_rutas.sort_values("km", ascending=False, kind="stable").reset_index(drop=True)
+
+# las vías: cada fuente cuenta a su manera, así que cada una va en su columna y nunca en una misma línea
+tyr_h = pd.read_csv(TYR / "vias_historia.csv").pivot(index="anio", columns="fuente", values="km").rename_axis(columns=None)
+tyr_h = tyr_h.join(vial_historia[vial_historia.anio < TYR_RED].set_index("anio").pavimento.rename("rutas_nacionales_pavimentadas_km"), how="outer")
+trenes_vias = tyr_h.rename(columns={"Benedetti": "vias_km", "Müller": "vias_km_muller", "Regalsky": "vias_km_regalsky"})[
+    ["vias_km", "vias_km_muller", "vias_km_regalsky", "rutas_nacionales_pavimentadas_km"]].astype("Int64").rename_axis("anio").reset_index()
+trenes_vias_provincias = pd.read_csv(TYR / "vias_provincias.csv", dtype={"codigo_indec": str}).rename(columns=lambda c: re.sub(r"^km_(\w+)$", r"\1_km", c))
+trenes_vias_provincias = trenes_vias_provincias[["codigo_indec", "territorio", "activas_km", "abandonadas_km", "desmanteladas_km"]]
+trenes_vias_provincias["total_km"] = trenes_vias_provincias[["activas_km", "abandonadas_km", "desmanteladas_km"]].sum(axis=1).round(1)
+trenes_vias_provincias = trenes_vias_provincias.sort_values("total_km", ascending=False, kind="stable").reset_index(drop=True)
+
+# pasajeros y cargas de la CNRT: solo los años con sus doce meses, y lo que va del último contra los mismos meses del anterior
+tyr_c = pd.read_csv(CRUDO / "cnrt_trenes_cargas.csv")
+tyr_a = pd.read_csv(CRUDO / "cnrt_trenes_amba.csv")
+tyr_i = pd.read_csv(CRUDO / "cnrt_trenes_interurbanos.csv")
+def tyr_completos(d):
+    m = d[d.mes.notna()].groupby("anio").mes.nunique()
+    return set(d[d.mes.isna()].anio) | set(m[m == 12].index)
+def tyr_enloqueva(d, col):
+    """Lo que va del último año sin cerrar contra los mismos meses del anterior, o nada si el último año está completo."""
+    u = int(d.anio.max())
+    if u in tyr_completos(d):
+        return None
+    m = int(d[d.anio == u].mes.max())
+    hoy, antes = (d[(d.anio == a) & (d.mes <= m)][col].sum() for a in (u, u - 1))
+    assert d[d.anio == u].mes.nunique() == m and antes > 0, "faltan meses en lo que va del año de los trenes"
+    return {"anio": u, "mes": m, "valor": int(round(hoy)), "var": r1((hoy / antes - 1) * 100)}
+tyr_ca, tyr_cc, tyr_ci = tyr_completos(tyr_a), tyr_completos(tyr_c), tyr_completos(tyr_i)
+TYR_TIPO = {"Larga Distancia": "larga_distancia", "Regional": "regionales", "Turístico": "turisticos"}
+assert set(tyr_i.tipo) == set(TYR_TIPO), "la CNRT sumó un tipo de servicio de trenes"
+trenes_pasajeros = pd.DataFrame({"amba": tyr_a[tyr_a.anio.isin(tyr_ca)].groupby("anio").pasajeros.sum()}).join(
+    tyr_i[tyr_i.anio.isin(tyr_ci)].assign(t=lambda x: x.tipo.map(TYR_TIPO)).pivot_table(index="anio", columns="t", values="pasajeros", aggfunc="sum")[list(TYR_TIPO.values())])
+trenes_pasajeros = trenes_pasajeros.round().astype("Int64").reset_index()
+# de 1998 a 2005 la CNRT cuenta como regional un solo servicio, en Salta: la línea empieza en 2008, con todos
+trenes_pasajeros.loc[trenes_pasajeros.anio < 2008, "regionales"] = pd.NA
+trenes_cargas = tyr_c[tyr_c.anio.isin(tyr_cc)].groupby("anio")[["toneladas", "toneladas_km"]].sum().round().astype("int64").reset_index()
+assert trenes_pasajeros.amba.between(9e7, 6e8).all() and trenes_cargas.toneladas.between(1e7, 5e7).all(), "los pasajeros o las cargas de los trenes salieron fuera de lo esperado"
+trenes_operadores = pd.read_csv(TYR / "trenes_red_cargas.csv")
+trenes_operadores["total_km"] = trenes_operadores.km_en_explotacion + trenes_operadores.km_sin_operacion
+trenes_operadores["pct_sin_operacion"] = (trenes_operadores.km_sin_operacion / trenes_operadores.total_km * 100).round(4)
+
+tyr_ext = lambda d, c: {"ini": [int(d.anio.iloc[0]), int(d[c].iloc[0])], "ult": [int(d.anio.iloc[-1]), int(d[c].iloc[-1])],
+                        "max": [int(d.anio[d[c].idxmax()]), int(d[c].max())], "min": [int(d.anio[d[c].idxmin()]), int(d[c].min())], "desde": int(d.anio.iloc[0]), "hasta": int(d.anio.iloc[-1])}
+tyr_d = lambda c, n, asc=False: [[t.territorio, r1(getattr(t, c))] for t in vial_provincias.sort_values(c, ascending=asc).head(n).itertuples()]
+tyr_red = vial_red.set_index("red")
+tyr_tv = trenes_vias_provincias
+tyr_b = trenes_vias.dropna(subset=["vias_km"])
+resumen_vial = {
+    "anio": TYR_RED, "fecha": "22 de junio de 2023",
+    **{k.replace("las dos", "dos"): {**{c: int(tyr_red.loc[k, c]) for c in [*TYR_SUP, "total"]}, "pct": r1(tyr_red.loc[k, "pct_pavimento"])} for k in tyr_red.index},
+    "historia": {"ini": int(vial_historia.anio.iloc[0]), "previo": int(vial_historia.anio.iloc[-2]), "filas": [[int(f.anio), int(f.pavimento), int(f.total), r1(f.pct_pavimento)] for f in vial_historia.itertuples()]},
+    "rutas": {"n": len(vial_rutas), "km": int(round(vial_rutas.km.sum())), "top": [[f.ruta, int(round(f.km)), f.recorrido.split(", ")] for f in vial_rutas.head(10).itertuples()],
+              "oficial_40": 5194, "anio_mapa": 2018},  # el año, del resumen de la capa en el servidor de la Secretaría de Transporte. La del IGN no da fecha
+    "prov": {"km": tyr_d("pavimento_km", 3), "km_menos": tyr_d("pavimento_km", 2, True), "densidad": tyr_d("pavimento_km_cada_1000_km2", 3), "densidad_menos": tyr_d("pavimento_km_cada_1000_km2", 3, True),
+             "pct": tyr_d("pct_pavimento", 3), "pct_menos": tyr_d("pct_pavimento", 3, True),
+             "pais_densidad": r1(vial_provincias.pavimento_km.sum() / vial_provincias.superficie_km2.sum() * 1000)},
+}
+resumen_trenes = {
+    "vias": {"ini": int(tyr_b.anio.iloc[0]), "fin": int(tyr_b.anio.iloc[-1]), "km": {str(int(f.anio)): int(f.vias_km) for f in tyr_b.itertuples()},
+             "max": [int(tyr_b.anio[tyr_b.vias_km.astype(int).idxmax()]), int(tyr_b.vias_km.max())],
+             "pav_ini": [int(vial_historia.anio.iloc[0]), int(vial_historia.pavimento.iloc[0])], "pav_fin": [int(vial_historia.anio.iloc[-2]), int(vial_historia.pavimento.iloc[-2])]},
+    "mapa": {**{k: int(round(tyr_tv[f"{k}_km"].sum())) for k in ("activas", "abandonadas", "desmanteladas")}, "total": int(round(tyr_tv.total_km.sum())),
+             "pct_activas": r1(tyr_tv.activas_km.sum() / tyr_tv.total_km.sum() * 100), "mas": [[f.territorio, int(round(f.activas_km))] for f in tyr_tv.sort_values("activas_km", ascending=False).head(3).itertuples()],
+             "sin": tyr_tv[tyr_tv.activas_km == 0].territorio.tolist()},
+    "localidades": [[1980, 719], [1998, 159]],
+    "amba": {**tyr_ext(trenes_pasajeros, "amba"), "va": tyr_enloqueva(tyr_a, "pasajeros")},
+    "larga": {**tyr_ext(trenes_pasajeros.dropna(subset=["larga_distancia"]), "larga_distancia"), "va": tyr_enloqueva(tyr_i[tyr_i.tipo == "Larga Distancia"], "pasajeros")},
+    "regionales": tyr_ext(trenes_pasajeros.dropna(subset=["regionales"]), "regionales"),
+    "cargas": {**tyr_ext(trenes_cargas, "toneladas"), "va": tyr_enloqueva(tyr_c, "toneladas")},
+    "red_cargas": {"anio": int(trenes_operadores.anio.iloc[0]), "uso": int(trenes_operadores.km_en_explotacion.sum()), "sin": int(trenes_operadores.km_sin_operacion.sum()),
+                   "pct_sin": r1(trenes_operadores.km_sin_operacion.sum() / trenes_operadores.total_km.sum() * 100)},
+}
+TYR_PAIS = "Argentina"
+TYR_CVF, TYR_CNRT = "Consejo Vial Federal", "Comisión Nacional de Regulación del Transporte (CNRT)"
+tyr_vp = vial_provincias.assign(periodo=str(TYR_RED))
+agregar(tyr_vp.assign(valor=tyr_vp.pavimento_km.astype(float)), "red_vial_pavimentada_km", "kilómetros", TYR_CVF)
+agregar(tyr_vp.assign(valor=tyr_vp.total_km.astype(float)), "red_vial_total_km", "kilómetros", TYR_CVF)
+for _tyr_k, _tyr_u in (("amba", "pasajeros_trenes_amba"), ("larga_distancia", "pasajeros_trenes_larga_distancia"), ("regionales", "pasajeros_trenes_regionales")):
+    tyr_l = trenes_pasajeros.dropna(subset=[_tyr_k])
+    agregar(tyr_l.assign(codigo_indec="00", territorio=TYR_PAIS, periodo=tyr_l.anio, valor=tyr_l[_tyr_k].astype(float)), _tyr_u, "pasajeros", TYR_CNRT)
+agregar(trenes_cargas.assign(codigo_indec="00", territorio=TYR_PAIS, periodo=trenes_cargas.anio, valor=trenes_cargas.toneladas.astype(float)), "cargas_trenes_toneladas", "toneladas", TYR_CNRT)
+
 # ---------------------------------------------------------------- pobreza por región y por aglomerado (plan de mejora, etapa 4, 27 de octubre de 2026)
 # El mismo cuadro del INDEC que la pobreza de las capitales: las seis regiones de la EPH y los 31 aglomerados (32 áreas, como la desocupación),
 # del último semestre, con el coeficiente de variación que publica el INDEC (pide leer con cuidado de 16% a 25% y no confiar en más de 25%)
@@ -10352,6 +10476,15 @@ tablas = {
     "estado_conyugal_serie": estado_conyugal_serie,
     "estado_conyugal_aglomerados": estado_conyugal_aglomerados,
     "hijos_padres_separados": hijos_padres_separados,
+    "vial_red": vial_red,
+    "vial_historia": vial_historia,
+    "vial_rutas": vial_rutas,
+    "vial_provincias": vial_provincias,
+    "trenes_vias": trenes_vias,
+    "trenes_vias_provincias": trenes_vias_provincias,
+    "trenes_pasajeros": trenes_pasajeros,
+    "trenes_cargas": trenes_cargas,
+    "trenes_operadores": trenes_operadores,
     "empleo_puestos": empleo_puestos,
     "empleo_registrado_modalidad": empleo_registrado_modalidad,
     "pobreza_aglomerados": pobreza_aglomerados,
@@ -11194,6 +11327,8 @@ resumen["ingresos_aglomerados"] = ipa_res
 resumen["desocupacion"] = dso_res
 resumen["informalidad"] = inf_res
 resumen["divorcios"] = resumen_divorcios
+resumen["vial"] = resumen_vial
+resumen["trenes"] = resumen_trenes
 resumen["empleo_composicion"] = resumen_empleo_composicion
 resumen["cobertura_tipo"] = cbs_res
 resumen["empleo_mujeres"] = EMJ_RES

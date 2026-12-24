@@ -57,7 +57,95 @@ return `In ${per(CB.mes)}, the median pump price of ${nombre} was ${pct(Math.abs
 });
 EN.anotar("movilidad", () => {
 const su = R.sube, au = R.autos, CB = R.combustibles;
+const VIAL = R.vial, TREN = R.trenes, VH = VIAL.historia.filas, VRT = VIAL.rutas.top, TVK = TREN.vias.km, TMP = TREN.mapa;
+const M = v => sin0(n1(v / 1e6)), km = v => `${n0(v)} km`, h = a => VH.find(f => f[0] === a);
+const fecha = (([d, , m, , a]) => `${mes(MESES_ES.indexOf(m) + 1)} ${d}, ${a}`)(VIAL.fecha.split(" "));
+const enLoQueVa = (o, que, menos = "fewer") => o ? ` From January through ${mes(o.mes)} ${o.anio}, ${que(M(o.valor))}, ${pct(Math.abs(o.var))} ${o.var < 0 ? menos : "more"} than in the same months of ${o.anio - 1}.` : "";
+const rt = {
+pavimento: "Paved", ripio: "Gravel", tierra: "Dirt", km, kmUnidad: "km",
+red: {nacional: "National highways", provincial: "Provincial roads", "las dos": "Both networks"},
+ruta: r => `Highway ${r}`, rutaTip: (r, v, ps) => `<b>National Highway ${r}</b><br>${km(v)}<br>${ps.length === 1 ? "1 province" : `${ps.length} ${ps.some(p => COD_PROV[p] === "02") ? "jurisdictions" : "provinces"}`}`,
+mapaRutas: r => `Map of the national highways, with Highway ${r} highlighted`, mapaVias: p => `Map of active, abandoned and dismantled railroad track, with ${p} highlighted`,
+kpisRutas: () => { const p = VIAL.prov.km[0];
+return [[`National network, ${VIAL.anio}`, {anillo: VIAL.nacional.pct}, km(VIAL.nacional.total), `${pct(VIAL.nacional.pct)} paved`],
+[`Provincial networks, ${VIAL.anio}`, {anillo: VIAL.provincial.pct}, km(VIAL.provincial.total), `${pct(VIAL.provincial.pct)} paved`],
+["Longest national highway", {ruta: VRT[0][0]}, km(VRT[0][1]), `Crosses ${VRT[0][2].length} provinces`],
+["Most kilometers of paved roads", {prov: p[0]}, p[0], `${km(p[1])} in ${VIAL.anio}`]]; },
+kpisTrenes: () => { const a = TREN.amba, k = TREN.cargas, p = TMP.mas[0], m = v => `${n1(v / 1e6)} million`;
+return [["Active railroad track", {anillo: TMP.pct_activas}, km(TMP.activas), `${pct(TMP.pct_activas)} of all track on the map`],
+[`Buenos Aires area train passengers, ${a.ult[0]}`, null, m(a.ult[1]), a.ult[0] === a.max[0] ? "The highest in the series" : `${pct((1 - a.ult[1] / a.max[1]) * 100)} fewer than in ${a.max[0]}`],
+[`Metric tons of freight, ${k.ult[0]}`, null, m(k.ult[1]), k.ult[0] === k.max[0] ? "The highest in the series" : `Peak: ${m(k.max[1])} in ${k.max[0]}`],
+["Most kilometers of active track", {prov: p[0]}, p[0], km(p[1])]]; },
+deA: ps => ps.length > 1 ? `${nom(ps[0])} to ${nom(ps.at(-1))}` : nom(ps[0]),
+rutasTit: "Longest highways", rutasSub: () => `The ${VIAL.rutas.n} highways add up to ${km(VIAL.rutas.km)}`, rutasTodas: n => `See all ${n} highways`,
+rutaFila: (r, v, ps) => `Highway ${r}, ${rt.deA(ps)}, ${km(v)}`,
+rutaPuesto: (i, n) => i === 1 ? "The longest in the country" : `No. ${i} of ${n} by length`,
+rutaPaso: ps => ps.length === 1 ? `Lies entirely within ${nom(ps[0])}.` : `Crosses ${ps.length} ${ps.some(p => COD_PROV[p] === "02") ? "jurisdictions" : "provinces"}, from ${rt.deA(ps)}.`,
+viasTit: "Track by province", viasSub: "The figure counts active track only. The bar adds up all three categories", viasTodas: n => `See all ${n} jurisdictions`,
+viasFila: d => `${nom(d.territorio)}, ${km(d.activas_km)} of active track, ${n0(d.abandonadas_km)} abandoned and ${n0(d.desmanteladas_km)} dismantled`,
+viasPuesto: (i, n) => i === 1 ? "The most kilometers of active track" : `No. ${i} of ${n} by active track`,
+viasResto: d => d.total_km === d.activas_km ? "of active track. The map records no abandoned or dismantled track." : `of active track, ${n0(d.abandonadas_km)} abandoned and ${n0(d.desmanteladas_km)} dismantled.`,
+viasTip: d => `<b>${nom(d.territorio)}</b><br>${km(d.activas_km)} active<br>${km(d.abandonadas_km)} abandoned<br>${km(d.desmanteladas_km)} dismantled`,
+viasEstados: "Track shown on the map", elegido: "Current selection", nomTerr: v => nom(v), nomCorto: v => EN.corto(nom(v)),
+sinMapa: "The map could not be loaded. The data is in the table.",
+rutaTexto: (r, v, ps) => `National Highway ${r} is ${km(v)} long on the National Highway Administration map and ${ps.length === 1 ? `lies entirely within ${nom(ps[0])}` : `crosses ${ps.length} ${ps.some(p => COD_PROV[p] === "02") ? "jurisdictions" : "provinces"}: ${lista(ps.map(nom))}`}.` +
+(r === VRT[0][0] ? ` It is the longest in the country, followed by ${lista(VRT.slice(1, 4).map(x => `Highway ${x[0]} (${km(x[1])})`))}.` : ""),
+vialProv: k => { const x = f => ([t, v]) => `${nom(t)} (${f(v)})`, p = VIAL.prov;
+return k === "km" ? `In ${VIAL.anio}, ${lista(p.km.map(x(km)))} had the most kilometers of paved roads, counting national and provincial roads together. ${lista(p.km_menos.map(x(km)))} had the fewest.`
+: k === "densidad" ? `Relative to their size, ${lista(p.densidad.map(x(n1)))} had the most kilometers of paved roads per 1,000 square kilometers of land in ${VIAL.anio}. ${lista(p.densidad_menos.map(x(n1)))} had the fewest. ` +
+`Across the 23 provinces, the figure was ${n1(p.pais_densidad)}.`
+: `In ${VIAL.anio}, the provinces with the largest share of their roads paved were ${lista(p.pct.map(x(pct)))}. The smallest shares were in ${lista(p.pct_menos.map(x(pct)))}. Across the 23 provinces, ${pct(VIAL.dos.pct)} of the network was paved.`; },
+vialPais: v => `23 provinces ${v}`,
+vialTip: d => `<b>${d.territorio}</b><br>${n0(d.pavimento_nacional_km)} km of paved national highways<br>${n0(d.pavimento_provincial_km)} km of paved provincial roads<br>${pct(d.pct_pavimento)} of its whole network is paved`,
+vias: "Railroad track", rutasPav: "Paved national highways", rutasPavCorto: "Highways",
+viasTexto: k => k === "vias"
+? `The railroad network grew mainly between 1880 and 1914, from ${n0(TVK[1880])} to ${km(TVK[1914])}. It peaked at ${km(TREN.vias.max[1])} in ${TREN.vias.max[0]}, and by ${TREN.vias.fin}, ${km(TVK[TREN.vias.fin])} remained, ` +
+`${pct((1 - TVK[TREN.vias.fin] / TREN.vias.max[1]) * 100)} less. Passenger service shrank more than the track did: passenger trains reached ${n0(TREN.localidades[0][1])} towns and cities in ${TREN.localidades[0][0]} and ${n0(TREN.localidades[1][1])} in ${TREN.localidades[1][0]}.`
+: `In ${TREN.vias.pav_ini[0]}, there were ${km(TREN.vias.pav_ini[1])} of paved national highways. By ${TREN.vias.pav_fin[0]}, there were ${n0(TREN.vias.pav_fin[1])}, almost the same as the railroad track that remained in ${TREN.vias.fin}: ${n0(TVK[TREN.vias.fin])}. ` +
+`That one network grew while the other shrank is not enough to say that one caused the other.`,
+activas: "Active", abandonadas: "Abandoned", desmanteladas: "Dismantled",
+viasMapa: () => `The National Geographic Institute records ${km(TMP.total)} of railroad track: ${n0(TMP.activas)} active (${pct(TMP.pct_activas)}), ${n0(TMP.abandonadas)} abandoned and ${n0(TMP.desmanteladas)} dismantled. ` +
+`The provinces with the most kilometers of active track are ${lista(TMP.mas.map(([t, v]) => `${nom(t)} (${km(v)})`))}. ` + (TMP.sin.length ? `${lista(TMP.sin.map(nom))} ${TMP.sin.length > 1 ? "have" : "has"} no active track.` : ""),
+larga: "Long-distance", regionales: "Regional",
+pasajeros: k => { const a = TREN.amba, l = TREN.larga, r = TREN.regionales;
+return k === "amba" ? `The series peaked in ${a.max[0]}, at ${M(a.max[1])} million paying passengers. In ${a.ult[0]}, there were ${pct(Math.abs(a.ult[1] / a.max[1] - 1) * 100)} fewer.` + enLoQueVa(a.va, v => `there were ${v} million`)
+: `In ${l.ult[0]}, ${n0(l.ult[1])} passengers rode long-distance trains and ${n0(r.ult[1])} rode regional trains. Long-distance ridership peaked in ${l.max[0]}, at ${n0(l.max[1])}.` +
+enLoQueVa(l.va, () => `long-distance trains carried ${n0(l.va.valor)} passengers`); },
+cargas: k => { const c = TREN.cargas, r = TREN.red_cargas;
+return k === "anio" ? `In ${c.ult[0]}, freight trains carried ${M(c.ult[1])} million metric tons. The series peaked in ${c.max[0]}, at ${M(c.max[1])} million, up from ${M(c.ini[1])} million in ${c.ini[0]}.` + enLoQueVa(c.va, v => `they carried ${v} million`, "less")
+: `Of the ${km(r.uso + r.sin)} of track in the freight network, ${n0(r.uso)} were in use in ${r.anio} and ${n0(r.sin)}, or ${pct(r.pct_sin)}, were out of operation.`; },
+toneladas: "Metric tons", enUso: "In use", sinOperacion: "Out of operation", empresa: t => EN.val(t), enLoQueVa,
+empresaCorta: {"Trenes Argentinos Cargas, línea Belgrano": "TAC, Belgrano", "Trenes Argentinos Cargas, línea San Martín": "TAC, San Martín", "Trenes Argentinos Cargas, línea Urquiza": "TAC, Urquiza",
+"Ferroexpreso Pampeano": "Ferroexpreso", "Nuevo Central Argentino": "Nuevo Central"},
+};
 EN.notas({
+"red-vial": `As of ${fecha}, the national network had ${km(VIAL.nacional.total)} of highways, ${n0(VIAL.nacional.pavimento)} of them paved. The provincial networks totaled ${km(VIAL.provincial.total)}, ${veces(VIAL.provincial.total, VIAL.nacional.total)} times the length of the national network, ` +
+`with ${n0(VIAL.provincial.pavimento)} paved. Taken together, ${pct(VIAL.dos.pct)} of the kilometers were paved.`,
+"red-vial-nota": `The national network is run by the national government, and the provincial networks by the 23 provinces, according to the Federal Road Council (Consejo Vial Federal), which brings together the national and provincial highway agencies. Buenos Aires City does not appear in its tables. ` +
+`City streets are not included, nor are the rural roads run by municipalities and smaller local governments (comunas): a study by the Argentine Chamber of Construction estimates there are ${km(381440)} of rural roads. The tables have the same date for both networks and are the latest the council has published.`,
+"red-vial-historia": `In ${VH[0][0]}, ${km(VH[0][1])} were paved, and in ${VH.at(-1)[0]}, ${n0(VH.at(-1)[1])}. The largest increase came between 1960 and 1970, from ${n0(h(1960)[1])} to ${n0(h(1970)[1])}. ` +
+`The national network as a whole shrank from ${km(h(1960)[2])} in 1960 to ${n0(h(1980)[2])} in 1980, mainly because the national government transferred roads to the provinces.`,
+"red-vial-historia-nota": `One figure every 10 years through 1990, then ${VIAL.historia.previo} and ${VIAL.anio}: the last two columns are ${VIAL.anio - VIAL.historia.previo} years apart. Figures through ${VIAL.historia.previo} were compiled in a study by ECLAC (Economic Commission for Latin America and the Caribbean) with data from FIEL, an economic research foundation, and the National Highway Administration, and the ${VIAL.anio} figure comes from the Federal Road Council. ` +
+`That makes the comparison between ${VIAL.anio} and earlier years approximate. We found no official series covering every year. Only the national network is counted, not provincial roads.`,
+"rutas-nacionales": rt.rutaTexto(...VRT[0]),
+"rutas-nacionales-nota": `Length is measured along the route drawn on the National Highway Administration's ${VIAL.rutas.anio_mapa} map, counted once on divided highways, and may differ from the official figure: for Highway 40, the national government reports ${km(VIAL.rutas.oficial_40)}. ` +
+`Stretches that run through cities are included. For Highway 3, the crossing of the Strait of Magellan and the stretch through Chile are not counted. Provincial roads, access roads and alternate routes are left out. Choose a highway on the map, in the list or in the menu.`,
+"red-vial-provincias": rt.vialProv("km"),
+"red-vial-provincias-nota": `The figures add up the national highways and provincial roads in each province, according to the Federal Road Council as of ${fecha}. Buenos Aires City does not appear in its tables. Rural roads run by municipalities are not included. ` +
+`Each province decides which roads belong to its network, so the paved share is not strictly comparable: a province that includes many dirt roads ends up with a lower share. For Tierra del Fuego, land area is that of the island, without Antarctica or the South Atlantic islands.`,
+"vias-historia": rt.viasTexto("vias"),
+"vias-historia-nota": `The chart connects the figures for 10 separate years compiled in a study by the geographer Alejandro Benedetti, with data from Juan Roccatagliata and the Secretariat of Transportation. Other studies give similar but not identical figures: they are in the table, each in its own column. ` +
+`We found no complete official series. The line cannot be extended to today, because the current figures count something else: the map in this chapter measures the lines as drawn, and the National Transportation Regulatory Commission counts only freight track. ` +
+`Highways are the paved national ones, without provincial roads. The drop in the number of towns and cities measures those that lost train service, not those that disappeared.`,
+"vias-mapa": rt.viasMapa(),
+"vias-mapa-nota": `Length is measured along the lines drawn on the National Geographic Institute map, which gives no date. "Active" is the status the institute gives the track and does not mean a train runs on it today: according to the National Transportation Regulatory Commission, ${pct(TREN.red_cargas.pct_sin)} of freight track ` +
+`was out of operation in ${TREN.red_cargas.anio}. "Dismantled" means the track was removed. The map does not include the subway.`,
+"trenes-pasajeros": rt.pasajeros("amba"),
+"trenes-pasajeros-nota": `The figures count passengers who paid a fare, not distinct people: someone who rides twice counts twice. People who ride without paying do not appear. This is not the same as the count of SUBE fare cards in the first chapter of this page, which counts each card once a day. The metropolitan area figure adds up the Mitre, Sarmiento, Roca, San Martín, Belgrano Norte, Belgrano Sur, Urquiza and Tren de la Costa lines. ` +
+`The regional series starts in ${TREN.regionales.ini[0]}: before that, the source lists at most one service a year, in Salta or Entre Ríos. Tourist trains are in the table. The chart shows only full years. The drop in 2020 coincides with pandemic restrictions.`,
+"trenes-cargas": rt.cargas("anio"),
+"trenes-cargas-nota": `Tonnage adds up what every freight company reports, and the chart shows only full years. Each company's track is its freight network, in use or out of operation, according to the National Transportation Regulatory Commission. ` +
+`Track used only by passenger trains in the metropolitan area is not included. TAC is Trenes Argentinos Cargas, the state-owned company that runs the Belgrano, San Martín and Urquiza lines.`,
 "sube-nota": `The number of distinct cards that recorded at least one trip during the day. The chart uses the median of each month's ` +
 `weekdays, so holidays and strikes do not pull the monthly figure down. In ${per(su.mes)}, ${n1(su.colectivo_millones)} million cards ` +
 `were used each day on buses, ${n0(su.tren_miles)},000 on trains and ${n0(su.subte_miles)},000 on the subway (a card used on more than ` +
@@ -94,6 +182,7 @@ EN.notas({
 `${R.anio_pob_ficha.patentamientos_provincias}, the same year.`,
 });
 EN.textos("movilidad", {
+...rt,
 marzo: "March 2020, before the lockdown", marzoCorto: "March 2020", trenesMarzo: "Trains, March 2020", trenesMarzoCorto: "Trains, March 2020",
 tarjetas: "Cards", trenes: "Trains", subtes: "Subway", autos: "Cars", motos: "Motorcycles", todoElPais: "Argentina",
 millones2: v => n2(v / 1e6) + "M", millones1: v => n1(v / 1e6) + "M", miles: v => n0(v / 1e3) + "K",

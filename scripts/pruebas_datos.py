@@ -586,7 +586,7 @@ UNIDADES = {"puntos básicos", "%", "% de los chicos de la edad", "% de estudian
             "índice de 0 a 100", "índice de 0 a 5", "índice, 17 de diciembre de AAAA = 100", "índice, AAAA = 100",
             "índice, diciembre de AAAA = 100",
             "matrimonios", "divorcios", "causas judiciales", "divorcios cada 1.000 habitantes", "causas judiciales cada 1.000 habitantes",
-            "% de las personas de 14 años o más"}
+            "% de las personas de 14 años o más", "kilómetros", "pasajeros"}
 SIN_TILDE = r"(?i)\b(anios?|capitulo|direccion|dolares|economia|educacion|energia|estadisticas|estimacion|gestion|indices?|informacion|petroleo|poblacion|produccion|secretaria|tramites|vehiculos|via|dia)\b"
 
 

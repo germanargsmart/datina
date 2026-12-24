@@ -224,6 +224,24 @@
   Cache-Control: public, max-age=31536000, immutable
 /datos/hijos_padres_separados.json
   Cache-Control: public, max-age=31536000, immutable
+/datos/vial_red.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/vial_historia.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/vial_rutas.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/vial_provincias.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/trenes_vias.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/trenes_vias_provincias.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/trenes_pasajeros.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/trenes_cargas.json
+  Cache-Control: public, max-age=31536000, immutable
+/datos/trenes_operadores.json
+  Cache-Control: public, max-age=31536000, immutable
 /datos/deuda_provincias.json
   Cache-Control: public, max-age=31536000, immutable
 /datos/informalidad_aglomerados.json
