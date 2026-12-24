@@ -1,0 +1,46 @@
+# Datina: contexto para guiones, placas y textos de redes
+
+Lo leen las skills `copywriting` y `content-strategy` antes de escribir. Las reglas de redacción de `CLAUDE.md` y `.claude/rules/redaccion.md` valen también acá.
+
+## Qué es
+
+Datina (datina.com.ar): estadísticas públicas de la Argentina, jurisdicción por jurisdicción. Lema: "Las 24 Argentinas en números". Cada cifra dice qué mide, de qué año es y de dónde sale, y trae su tabla para descargar. Gratis, con el código abierto. No es del Estado ni de una organización.
+
+## Propósito, en palabras del autor (24 de diciembre de 2026)
+
+Que cualquier persona pueda entrar y entender los datos de la Argentina, que es heterogénea: las provincias son distintas entre sí, se comportan sin un patrón claro y distinto de la Nación. Mostrar cómo se agregan y se desagregan esos datos. Una fuente de consulta para interactuar con los datos, descargarlos, estudiar y tomar decisiones.
+
+## Para quién
+
+Público amplio a propósito: periodistas, alumnos de escuela, estudiantes de universidad, docentes y quienes toman decisiones. Lo que los une: todos buscan primero su provincia.
+
+## Qué no le gusta al autor
+
+- Lo estándar y aburrido: definiciones institucionales, "Datina es una plataforma que...", listas de características.
+- Quiere que llame la atención de quien entra al perfil y que se entienda qué hay.
+
+## Qué funciona
+
+- Demostrar antes que explicar: un contraste real entre dos provincias vale más que una definición.
+- El promedio nacional al lado, como el número que no describe a ninguna.
+- Cifras sacadas de las tablas del día (`datos/ordenado/tabla_larga.csv`, `sitio/datos/`), nunca de memoria, con su año y su fuente en la placa.
+
+## Lo que se puede afirmar y lo que no
+
+- Sí: "uno de los repositorios abiertos no estatales con más datos y procesamiento sobre la Argentina". No: "el más grande" (Argendata, de Fundar, está en el mismo orden).
+- Las cantidades (tablas, organismos, filas) se cuentan de `sitio/datos/catalogo.json` cada vez: cambian con cada actualización.
+
+## Límites
+
+- Suicidio: nunca en redes como gancho, ranking ni cifra destacada (regla de temas sensibles de `CLAUDE.md`).
+- Tono neutro en política: describir, no adjetivar. El voto por provincia no va en piezas de presentación de la marca.
+- Correlación no es causalidad.
+- Sin punto y coma, sin signos de exclamación, español rioplatense.
+
+## Canales
+
+Instagram (carruseles de 1080 x 1350, uno fijado que presenta Datina) y videos (`video/`).
+
+## Aprendizajes
+
+- 24 de diciembre de 2026: dos borradores de "qué es Datina" rechazados por aburridos (un texto de presentación y uno que arrancaba por el problema). El carrusel "El argentino promedio no existe", con un contraste por placa, quedó a la espera de respuesta.
