@@ -72,16 +72,31 @@ No se deforma, no se inclina, no se le cambia el color del gorro ni se le pone s
 - Sombras teñidas de azul, nunca negras: `0 10px 28px -16px rgba(31,94,151,.24)`.
 - Espacios de la escala: 4, 8, 12, 16, 24, 32, 48, 72, 96 y 144. Lo que va junto, junto.
 - Banderas provinciales al lado del nombre de una provincia.
-- Sin viñetas, sin flechas decorativas, sin íconos de banco de imágenes.
+- Sin viñetas, sin flechas decorativas (la de "Deslizá" de las placas indica una acción y va), sin íconos de banco de imágenes.
 
 ## Placas para Instagram
 
+El autor pidió el 24 de diciembre de 2026 que las placas tengan el aspecto de los videos, no el del sitio: la primera prueba, sobre blanco y en Roboto Flex, le gustó de contenido pero no de fondo. El aspecto de afiche de los videos está en `video/src/videos/salarios-collage/afiche.tsx` y manda sobre lo de "Letras" de arriba, que queda para piezas con el aspecto del sitio.
+
+Aspecto de afiche:
+
+- Fondo de un color lleno de Datina, nunca blanco: celeste fuerte (#2C74B5), sol (#F6B40E) o tinta (#18212B). Encima, el papel de `video/public/collage/papel-afiche-sombra.png`.
+- La palabra fuerte, una por placa, en Saira Condensed 900, en mayúsculas, estirada al ancho y un poco gastada (el filtro `afiche-gastada` de `afiche.tsx`). Sobre azul o tinta va en sol, y sobre sol, en tinta.
+- Lo que la acompaña, en Piazzolla itálica 800, en crema (#F6EEDB) o tinta.
+- Rótulos y fuente en Chivo Mono 500.
+- Saira, Piazzolla y Chivo Mono no están en el repositorio: los videos las toman de `@remotion/google-fonts`. Para una placa suelta se bajan de npm (`@fontsource/saira-condensed`, `@fontsource/piazzolla`, `@fontsource/chivo-mono`) a una carpeta fuera del repositorio.
+- El logo, en Roboto Flex angosta como siempre, en crema sobre azul o tinta y en tinta sobre sol, con el gorro rojo.
+
+Reglas de la placa:
+
 - 1080 x 1350. Márgenes de 72 o más: la grilla del perfil recorta los bordes de la primera placa, así que su gancho va centrado y lejos de los bordes. Cuánto recorta cambia con las versiones de Instagram: antes de publicar la serie, mirar la primera placa en el perfil.
-- Una idea por placa. La cifra es lo más grande.
-- Toda cifra lleva qué mide, el año y la fuente, en letra chica pero legible (28 píxeles o más).
-- El promedio del país, cuando va, se muestra como referencia y no como protagonista.
-- Logo chico en el mismo lugar en todas las placas, y `datina.com.ar` en la última.
-- Un solo acento de sol por placa.
+- Una idea por placa. La palabra fuerte o la cifra es lo más grande.
+- Si hay una línea de referencia (el promedio del país), su nombre y su valor van escritos encima de la línea, no en el pie.
+- Qué mide, el año y la fuente van siempre, pero chicos y abajo de todo (unos 19 píxeles en Chivo Mono): que no compitan con el gancho.
+- "Deslizá" no va como texto en el pie. Va como una pieza con vida: un sello redondo inclinado con la palabra en cursiva y una flecha dibujada a mano. Acá sí va flecha, porque indica una acción.
+- Logo chico arriba a la izquierda en todas las placas, y `datina.com.ar` en la última.
+- Los gráficos con datos de verdad, nunca de adorno: las barras salen de la tabla del día.
+- Al autor le gustan las piezas ágiles y vivas. Ante la duda entre prolijo y con vida, con vida.
 
 ## Tono
 

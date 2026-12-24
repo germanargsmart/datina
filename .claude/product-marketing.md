@@ -44,3 +44,4 @@ Instagram (carruseles de 1080 x 1350, uno fijado que presenta Datina) y videos (
 ## Aprendizajes
 
 - 24 de diciembre de 2026: dos borradores de "qué es Datina" rechazados por aburridos (un texto de presentación y uno que arrancaba por el problema). El carrusel "El argentino promedio no existe", con un contraste por placa, quedó a la espera de respuesta.
+- 24 de diciembre de 2026: "El argentino promedio no existe" le gustó como gancho. La primera placa, blanca y con la letra del sitio, no: pidió el fondo, las texturas y los colores de los videos, "Deslizá" más creativo (flecha o mano), la fuente mucho más chica y más abajo, y el sueldo promedio del país escrito encima de la línea punteada. Dijo que los videos reciben muy buenas críticas por el contenido original. Quedaron tres pruebas de fondo (azul, sol y tinta) a la espera de que elija.
