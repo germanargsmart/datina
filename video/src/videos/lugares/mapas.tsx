@@ -308,7 +308,8 @@ export const useMapa = (izquierda: number, arriba: number, derecha: number, abaj
 // a su altura (con las Malvinas, para que el de Tierra del Fuego no quede encima de las islas). Si la línea derecha
 // hacia el costado pasaría por otra provincia marcada, el rótulo va arriba del mapa y la línea sale primero hacia el
 // norte (Jujuy, rodeada por Salta). La referencia del degradé va a la derecha, entre los rótulos del norte y los del sur.
-export const disposicionGris = (codigos: string[], proyeccion: Proyeccion, camino: Camino, W: number, H: number) => {
+// `alturaReferencia`: dónde va la referencia, en fracción de H (0,52 si no se dice otra cosa)
+export const disposicionGris = (codigos: string[], proyeccion: Proyeccion, camino: Camino, W: number, H: number, alturaReferencia = 0.52) => {
   const z = zona(W, H);
   const paso = 0.075 * H;
   const alto = 0.036 * H; // medio alto de un rótulo
@@ -332,7 +333,7 @@ export const disposicionGris = (codigos: string[], proyeccion: Proyeccion, camin
     H - z.bottom - 0.04 * H,
   ).map((r) => ({ ...r, vertical: false }));
   const rotulos = [...porArriba, ...alCostado].map((r) => ({ ...r, x: borde(r.y, r.punto[0]) }));
-  const yRef = 0.52 * H;
+  const yRef = alturaReferencia * H;
   const xRef = borde(yRef + 0.04 * H, 0);
   return { rotulos, referencia: { x: xRef, y: yRef, ancho: W - z.right - xRef } };
 };

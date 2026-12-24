@@ -128,6 +128,9 @@ const perAnt = `${Number(ultLargo.per.slice(0, 4)) - 1}${ultLargo.per.slice(4)}`
 const suben = prov.filter((p) => p.varReal > 0).length;
 const subenSinExtra = prov.filter((p) => (p.bruto - p.extra) / (p.ant - extraDe(p.nombre, perAnt)) / ipc12 > 1).length;
 if (suben !== subenSinExtra) throw new Error(`Con los pagos extraordinarios suben ${suben} provincias y sin ellos ${subenSinExtra}: reescribir la frase del último año`);
+// el video pinta en el mapa cuáles le ganaron: tienen que ser las mismas con y sin los pagos extraordinarios
+const distintas = prov.filter((p) => p.varReal > 0 !== (p.bruto - p.extra) / (p.ant - extraDe(p.nombre, perAnt)) / ipc12 > 1);
+if (distintas.length) throw new Error(`${distintas.map((p) => p.nombre).join(", ")} cambia según se cuenten o no los pagos extraordinarios: el mapa del último año no puede pintarla`);
 const bajan = prov.length - suben;
 if (!(suben > 1 && bajan > 1)) throw new Error("La frase del último año dice provincias en plural");
 
@@ -175,7 +178,7 @@ controlarVariedad(frases, { tema: ["maest", "cobra", "provi"] });
 const pantalla = {
   suben,
   anterior: mesTexto(perAnt),
-  provincias: prov.map((p) => ({ codigo: p.codigo, nombre: p.nombre, valor: p.bruto, extra: p.extra })),
+  provincias: prov.map((p) => ({ codigo: p.codigo, nombre: p.nombre, valor: p.bruto, extra: p.extra, varReal: p.varReal })),
   mes: D.trim,
   veces: aprox(baseTop, bajo.bruto),
   base: baseTop,

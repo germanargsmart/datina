@@ -134,13 +134,13 @@ export type MomentosGris = { mapa: number; titulo: number; color: number; leyend
 
 // La geometría del mapa gris y dónde van los rótulos y la referencia. La usan la pieza y un video que agrega algo
 // encima (como el detalle de una jurisdicción), para saber dónde queda lugar.
-export const useMapaGris = (rotulos: string[]) => {
+export const useMapaGris = (rotulos: string[], alturaReferencia?: number) => {
   const { width: W0, height: H0 } = useVideoConfig();
   const z = zona(W0, H0);
   const mapa = useMapa(z.left + 0.04 * W0, 0.36 * H0, W0 - z.right - 0.26 * W0, H0 - z.bottom - 0.02 * H0);
   const { W, H, proyeccion, camino } = mapa;
   const clave = rotulos.join(",");
-  const disposicion = useMemo(() => disposicionGris(clave ? clave.split(",") : [], proyeccion, camino, W, H), [clave, proyeccion, camino, W, H]);
+  const disposicion = useMemo(() => disposicionGris(clave ? clave.split(",") : [], proyeccion, camino, W, H, alturaReferencia), [clave, proyeccion, camino, W, H, alturaReferencia]);
   return { ...mapa, z, ...disposicion };
 };
 
@@ -182,11 +182,15 @@ export const MapaGrisAnimado: React.FC<{
   // cuánto se ven los rótulos con sus líneas, de 0 a 1 (NatalidadCompleto los apaga mientras la cámara se acerca a una
   // jurisdicción, porque se agrandarían con el mapa)
   luzRotulos?: number;
-}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos, pasajero, foco, marco = true, bordes, luzRotulos = 1 }) => {
+  // una aclaración debajo de la cifra de un rótulo, que entra en `desde` (DocentesMapa: "sin el pago extraordinario")
+  aclaraciones?: Record<string, { texto: string; desde: number }>;
+  // dónde va la referencia, en fracción de H (DocentesMapa la baja, porque un rótulo cae a su altura)
+  alturaReferencia?: number;
+}> = ({ filas, rotulos, cifra, intensidad = Math.abs, leyenda, nota, pregunta, fuente, momentos, pasajero, foco, marco = true, bordes, luzRotulos = 1, aclaraciones, alturaReferencia }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const f = enPoses(frame, fps);
-  const { W, H, L, camino, proyeccion, z, rotulos: lugares, referencia } = useMapaGris(rotulos);
+  const { W, H, L, camino, proyeccion, z, rotulos: lugares, referencia } = useMapaGris(rotulos, alturaReferencia);
   const m = momentos ?? momentosGris(rotulos.length);
   if (m.rotulos.length !== rotulos.length) throw new Error("Cada rótulo necesita su momento");
   if (pasajero && m.rotulos.some((t) => t < pasajero.hasta + SALIDA_ROTULO)) throw new Error("El rótulo pasajero tiene que irse antes de que entren los demás");
@@ -265,7 +269,13 @@ export const MapaGrisAnimado: React.FC<{
       </svg>
       {lugares.map(({ codigo, x, y }) => (
         <div key={codigo} style={{ opacity: (foco && codigo !== foco.codigo ? apagado : 1) * luzRotulos }}>
-          <Dato L={L} x={x} y={y} nombre={fila(codigo).nombre} cifra={cifra(fila(codigo).valor)} escala={0.9} entrada={entrada(codigo)} />
+          <Dato L={L} x={x} y={y} nombre={fila(codigo).nombre} cifra={cifra(fila(codigo).valor)} escala={0.9} entrada={entrada(codigo)}>
+            {aclaraciones?.[codigo] ? (
+              <div style={{ width: W - z.right - x, fontFamily: COURIER, fontStyle: "italic", fontSize: 0.022 * L, lineHeight: 1.25, color: GRIS, marginTop: 0.004 * L, opacity: tramo(f, aclaraciones[codigo].desde, 5, Easing.out(Easing.cubic)) }}>
+                {aclaraciones[codigo].texto}
+              </div>
+            ) : null}
+          </Dato>
         </div>
       ))}
       {vivo && lugarPasajero ? (
