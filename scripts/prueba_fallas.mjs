@@ -265,6 +265,14 @@ for (const [que, f, ok] of [["sin sus datos: aviso", "datos/mapa_creencias.json"
 }
 FALLAR = [];
 
+// Historia de los gobiernos (23 de diciembre de 2026): sin sus datos lo dice y quedan las fuentes y las descargas
+FALLAR = ["datos/gobiernos.json"];
+await p.ir(BASE + "gobiernos.html", 1500);
+r = JSON.parse(await p.eval(`JSON.stringify({falla: !document.getElementById("gb-falla").hidden, filas: document.querySelectorAll("#gb-vista [data-gob]").length, ocupado: document.getElementById("gb").getAttribute("aria-busy"),
+  bajar: document.querySelectorAll('#gb a[download]').length, flechas: document.querySelector("#gb .gb-epoca-m").getClientRects().length})`));
+caso("Historia de los gobiernos sin sus datos: aviso, fuentes y descargas", r.falla && !r.filas && r.ocupado === "false" && r.bajar === 3 && !r.flechas, JSON.stringify(r));
+FALLAR = [];
+
 // 8. Escuelas y hospitales de cada provincia (9 de noviembre de 2026): sin la tabla de la provincia o con la tabla cortada a la mitad, la sección
 // lo dice (una tabla cortada no es una provincia con menos escuelas) y vuelve a intentar sin recargar. Sin Leaflet, quedan el texto y la tabla
 const EST_IR = async () => { await p.ir(BASE + "provincia-chaco.html", 1200); await p.eval(`document.getElementById("prov-establecimientos").scrollIntoView()`); await espera(2500); };

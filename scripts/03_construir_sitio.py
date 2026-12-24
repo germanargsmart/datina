@@ -124,6 +124,9 @@ JS_CREENCIAS = (RAIZ / "scripts" / "creencias.js").read_text(encoding="utf-8")
 plantilla = plantilla.replace("__V_CREENCIAS_JS__", hashlib.sha1(JS_CREENCIAS.encode("utf-8")).hexdigest()[:10])
 plantilla = plantilla.replace("__V_ENCUESTAS_JS__", hashlib.sha1(JS_ENCUESTAS.encode("utf-8")).hexdigest()[:10])
 plantilla = plantilla.replace("__V_SALUD_JS__", hashlib.sha1(JS_SALUD.encode("utf-8")).hexdigest()[:10])
+# Historia de los gobiernos (23 de diciembre de 2026): lo pide solo gobiernos.html
+JS_GOBIERNOS = (RAIZ / "scripts" / "gobiernos.js").read_text(encoding="utf-8")
+plantilla = plantilla.replace("__V_GOBIERNOS_JS__", hashlib.sha1(JS_GOBIERNOS.encode("utf-8")).hexdigest()[:10])
 # Cada id una sola vez en la plantilla (etapa 25): una ficha nueva repitió el id de otra (f-actividad) y, como sus claves en datina.js salen
 # del id, sus textos, su gráfico y su cifra pisaron los de la otra sin dar ningún error
 _ids = re.findall(r'\sid="([^"]+)"', plantilla)
@@ -171,7 +174,7 @@ def anios_a_mano(nombre, fuente):
 
 malos = anios_a_mano("plantilla.html", plantilla) + anios_a_mano("datina.js", (RAIZ / "scripts" / "datina.js").read_text(encoding="utf-8"))
 # también la página del Explorador de relaciones, que no sale de la plantilla
-malos += [m for n in ("relaciones.html", "relaciones.js", "mesas.js", "rutas.js", "mudanzas.js", "salud.js", "encuestas.js", "creencias.js") for m in anios_a_mano(n, (RAIZ / "scripts" / n).read_text(encoding="utf-8"))]
+malos += [m for n in ("relaciones.html", "relaciones.js", "mesas.js", "rutas.js", "mudanzas.js", "salud.js", "encuestas.js", "creencias.js", "gobiernos.js") for m in anios_a_mano(n, (RAIZ / "scripts" / n).read_text(encoding="utf-8"))]
 # y las partes de datina.js de cada página (fase 5)
 malos += [m for f in sorted((RAIZ / "scripts" / "partes").glob("*.js")) for m in anios_a_mano("partes/" + f.name, f.read_text(encoding="utf-8"))]
 if malos:
@@ -510,6 +513,15 @@ _cred_car = "".join(
     f'<li>{e(x["persona"])}: <a href="{e(x["pagina"])}" target="_blank" rel="noopener">{e(autor_commons(x["autor"]))}</a>, '
     + (f'<a href="{e(x["url_licencia"])}" target="_blank" rel="noopener">{e(licencia_commons(x["licencia"]))}</a>' if x["url_licencia"] else e(licencia_commons(x["licencia"]))) + "</li>"
     for x in CARAS_F)
+# Los retratos de Historia de los gobiernos (23 de diciembre de 2026): dos imágenes por persona, que arma scripts/gobiernos_retratos.py. Cada una
+# lleva su autor y su licencia debajo de la biografía, en la misma página
+(SITIO / "img" / "gobiernos").mkdir(parents=True, exist_ok=True)
+_retratos = {f.name: f for f in (RAIZ / "datos" / "manual" / "gobiernos" / "retratos").glob("*.webp")}
+for _f in (SITIO / "img" / "gobiernos").glob("*.webp"):
+    if _f.name not in _retratos:
+        _f.unlink()
+for _n, _f in _retratos.items():
+    shutil.copy(_f, SITIO / "img" / "gobiernos" / _n)
 # las banderas de los rivales y de las sedes, y el emoji de cada deporte olímpico: datos/manual/deportes_imagenes.json. Un rival, una sede o
 # un deporte sin su imagen frena el armado, salvo en la actualización automática (los textos van igual, y el rival nuevo lleva sus iniciales)
 IMAGENES_DEP = json.loads((RAIZ / "datos" / "manual" / "deportes_imagenes.json").read_text(encoding="utf-8"))
@@ -746,7 +758,8 @@ GRUPOS = [
     ("personas", "Personas y bienestar", [("Población", ["poblacion", "migraciones"]), "salud", ("Educación", ["educacion", "diagnostico"]), "pobreza"]),
     # Sector externo, desde el 11 de octubre de 2026 (pedido del autor: "meté una nueva categoría en trabajo y economía que se llame sector externo")
     ("economia", "Trabajo y economía", ["trabajo", ("Economía", ["economia", "empresas", "construccion", "gobierno"]), "externo", "turismo"]),
-    ("estado", "Estado y sociedad", ["politica", "justicia", "seguridad"]),
+    # Historia de los gobiernos cuelga de Instituciones políticas (decisión del autor del 23 de diciembre de 2026), como el Diagnóstico de Educación
+    ("estado", "Estado y sociedad", [("Instituciones políticas", ["politica", "gobiernos"]), "justicia", "seguridad"]),
     ("territorio", "Territorio y recursos", [("Energía", ["energia", "petroleo"]), "movilidad", "naturaleza"]),
     # Cultura y deportes, desde el 12 de diciembre de 2026 (pedido del autor: Deportes como quinto grupo de Temas, con lugar para otros temas
     # culturales). Por ahora, Deportes con los Juegos Olímpicos (docs/roadmap/DEPORTES.md)
@@ -970,7 +983,7 @@ for _obj in ("LEAD", "TX", "DIB", "CLAVE", "EXTRA", "EN_CIFRAS", "SERIE_CIFRA"):
 SEC_ICONO = {"articulos": "periodico", "provincia": "pin", "trabajo": "maletin", "empresas": "tienda", "pobreza": "casa", "salud": "botiquin",
              "educacion": "birrete", "poblacion": "personas", "politica": "congreso", "justicia": "balanza", "movilidad": "colectivo", "construccion": "grua", "energia": "rayo", "petroleo": "ciguena", "seguridad": "escudo", "economia": "carrito", "migraciones": "globo", "gobierno": "mastil", "externo": "buque", "turismo": "valija", "deportes": "podio",
              "naturaleza": "andes", "curiosidades": "mate", "cruces": "dispersion", "indice": "podio", "departamentos": "mosaico",
-             "diagnostico": "portapapeles", "catalogo": "planilla", "laboratorio": "matraz", "mesas": "urna", "rutas": "buque", "migracion-interna": "valija", "salud-democratica": "congreso", "mapa-de-creencias": "personas", "datos-destacados": "mosaico"} | ({"consulta-ia": "dialogo"} if CONSULTA_IA else {})
+             "diagnostico": "portapapeles", "catalogo": "planilla", "laboratorio": "matraz", "mesas": "urna", "rutas": "buque", "migracion-interna": "valija", "salud-democratica": "congreso", "mapa-de-creencias": "personas", "gobiernos": "mastil", "datos-destacados": "mosaico"} | ({"consulta-ia": "dialogo"} if CONSULTA_IA else {})
 SEC_ICONO.update({i: ico for i, ico, _, _ in NOTAS})
 SEC_ICONO.update({i: ico for i, ico, _, _ in PIEZAS})
 assert set(SEC_ICONO.values()) <= set(ICONOS), set(SEC_ICONO.values()) - set(ICONOS)
@@ -1233,6 +1246,11 @@ if _pd.returncode:
 (SITIO / "salud.js").write_text(achicar_js.achicar(JS_SALUD), encoding="utf-8", newline="\n")
 (SITIO / "encuestas.js").write_text(achicar_js.achicar(JS_ENCUESTAS), encoding="utf-8", newline="\n")
 (SITIO / "creencias.js").write_text(achicar_js.achicar(JS_CREENCIAS), encoding="utf-8", newline="\n")
+# Historia de los gobiernos: el código y sus datos (scripts/gobiernos_sitio.py), con la fecha de los datos y nunca la del reloj
+(SITIO / "gobiernos.js").write_text(achicar_js.achicar(JS_GOBIERNOS), encoding="utf-8", newline="\n")
+import datetime as _gb_dt  # noqa: E402
+import gobiernos_sitio  # noqa: E402
+print(gobiernos_sitio.armar_json(SITIO / "datos", _gb_dt.datetime.strptime(RESUMEN["actualizado"], "%d/%m/%Y").date()))
 import democracia_sitio  # noqa: E402
 print(democracia_sitio.armar_json(SITIO / "datos"))
 print(democracia_sitio.creencias_json(SITIO / "datos"))
@@ -1470,7 +1488,8 @@ def subsecciones(seccion):
 # 24 de provincia. Dos partes separadas: los temas de su grupo, con el actual marcado (adónde ir), y "En esta página", las fichas de la página,
 # que escribe datina.js con las preguntas tal como se leen (dónde estoy).
 # Desde 1200 píxeles va al costado, fija al bajar y plegable (la preferencia queda guardada). Más angosta no va: siguen las filas de siempre
-LATERAL = set(GRUPO_DE)
+# Historia de los gobiernos va sin la barra: su tablero se aprobó a todo el ancho (23 de diciembre de 2026)
+LATERAL = set(GRUPO_DE) - {"gobiernos"}
 _PANEL_ICO = ('<svg class="lat-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/>'
               '<path d="M7.5 3.5v13"/><path class="lat-flecha" d="M13 8l-2 2 2 2"/></svg>')
 
@@ -2391,6 +2410,7 @@ TITULO_GOOGLE = {
     "turismo": "Turismo en Argentina: viajeros por provincia | Datina",
     "naturaleza": "Ambiente y naturaleza en Argentina | Datina",
     "mesas": "Elecciones en Argentina por mesa y circuito | Datina",
+    "gobiernos": "Presidentes y gobiernos de Argentina desde 1776 | Datina",
     "rutas": "Exportaciones argentinas por producto y destino | Datina",
     "migracion-interna": "Migración interna en Argentina: a dónde se mudan | Datina",
     "departamentos": "Datos por departamento de Argentina | Datina",
@@ -2810,7 +2830,7 @@ if URL_SITIO:
 # Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
 # netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
 # cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
-CACHE_LARGO = (["/datina.css", "/datina.js", "/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
+CACHE_LARGO = (["/datina.css", "/datina.js", "/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
                + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
 # Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
 # texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download

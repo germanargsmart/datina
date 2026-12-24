@@ -105,6 +105,7 @@ Todos los destinos existen en `sitio/` (lo controla `prueba_navegacion.py`).
 | Temas | Sector externo | `externo` | tema | Trabajo y economía |
 | Temas | Turismo | `turismo` | tema | Trabajo y economía |
 | Temas | Instituciones políticas | `politica` | tema | Estado y sociedad |
+| Temas | Historia de los gobiernos | `gobiernos` | herramienta en un tema (23 de diciembre de 2026) | Instituciones políticas |
 | Temas | Justicia | `justicia` | tema | Estado y sociedad |
 | Temas | Seguridad | `seguridad` | tema | Estado y sociedad |
 | Temas | Energía | `energia` | tema, entrada de categoría | Territorio y recursos |
@@ -137,4 +138,4 @@ Desde el 8 de diciembre de 2026 (decisión del autor, con capturas de Trabajo y 
 ## Pendiente
 
 - Modo oscuro: PR aparte (respuesta del autor). Hace falta pasar a variables los colores fijos de los gráficos (`datina.js`, sus partes, `rutas.js`, `mesas.js`, `mudanzas.js`), los mapas de Leaflet y MapLibre y el consultor de pobreza, y después el botón en la barra.
-- Barra lateral en todas las páginas de temas y de provincias: hecho el 8 de diciembre de 2026. En las páginas con capítulos, "En esta página" lista las fichas de todos los capítulos y el enlace abre el capítulo de la ficha.
+- Barra lateral en todas las páginas de temas y de provincias: hecho el 8 de diciembre de 2026. Excepción, desde el 23 de diciembre de 2026: Historia de los gobiernos va sin ella, porque su tablero se aprobó a todo el ancho (`LATERAL` en 03). En las páginas con capítulos, "En esta página" lista las fichas de todos los capítulos y el enlace abre el capítulo de la ficha.

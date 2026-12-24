@@ -1,0 +1,49 @@
+{
+ "tabla": "gobiernos_ministerios.csv",
+ "titulo": "¿Cuántos ministerios tuvo el Gobierno nacional?",
+ "descripcion": "Cantidad de ministerios que fijaba la norma vigente, por fecha, desde la Constitución de 1853",
+ "seccion": "Historia de los gobiernos",
+ "ficha": "https://datina.com.ar/gobiernos",
+ "fuente": "Constitución nacional, leyes de ministerios y decretos, reunidos por Datina",
+ "organismos": [],
+ "actualizacion": "Se actualiza cuando cambia la norma de ministerios.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": null,
+ "anio_hasta": null,
+ "filas": 58,
+ "columnas": [
+  {
+   "nombre": "desde",
+   "tipo": "Fecha",
+   "valores": "1 de mayo de 1853 a 2 de julio de 2026"
+  },
+  {
+   "nombre": "hasta",
+   "tipo": "Fecha",
+   "valores": "12 de octubre de 1898 a 2 de julio de 2026 (1 celda vacía)"
+  },
+  {
+   "nombre": "ministerios",
+   "tipo": "Número",
+   "valores": "5 a 21"
+  },
+  {
+   "nombre": "norma",
+   "tipo": "Texto",
+   "valores": "58 valores distintos"
+  },
+  {
+   "nombre": "url",
+   "tipo": "Texto",
+   "valores": "57 valores distintos"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Es la cantidad que fijaba la norma, que no siempre coincide con los ministros que asumieron.",
+ "origen": [],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántos ministerios tuvo el Gobierno nacional? Con datos de Constitución nacional, leyes de ministerios y decretos, reunidos por Datina. https://datina.com.ar/gobiernos. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

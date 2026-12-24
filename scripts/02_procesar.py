@@ -8191,6 +8191,10 @@ SD_RES = democracia_sitio.resumen()
 for _mc_k, _mc_v in democracia_sitio.creencias_tablas().items():
     pd.DataFrame(_mc_v).to_csv(SITIO / f"{_mc_k}.csv", index=False, lineterminator="\n")
 MC_RES = democracia_sitio.creencias_resumen()
+# Historia de los gobiernos (herramienta, 23 de diciembre de 2026, docs/roadmap/GOBIERNOS.md): los gobiernos desde 1776, los ministerios que
+# fijaba cada norma y los cierres del Congreso, de datos/manual/gobiernos/ y de las tablas de la Corte de más arriba. Las arma
+# scripts/gobiernos_sitio.py, más abajo, cuando las tablas de la Corte ya están escritas
+import gobiernos_sitio
 
 # ---------------------------------------------------------------- gobierno (etapa 25)
 # Las cuentas del Sector Público Nacional no Financiero (Informe Mensual de Ingresos y Gastos de la Secretaría de Hacienda, base caja, desde
@@ -11095,6 +11099,9 @@ resumen["abandono"] = ABN_RES
 resumen["telefonia"] = TF_RES
 resumen["salud_democratica"] = SD_RES
 resumen["mapa_creencias"] = MC_RES
+for _gb_k, _gb_v in gobiernos_sitio.tablas(SITIO, HOY.date()).items():
+    pd.DataFrame(_gb_v).to_csv(SITIO / f"{_gb_k}.csv", index=False, lineterminator="\n")
+resumen["gobiernos"] = gobiernos_sitio.resumen(SITIO, HOY.date())
 resumen["tv_paga"] = TVP_RES
 resumen["cobertura_suelo"] = MB_RES
 resumen["emisiones"] = GEI_RES
