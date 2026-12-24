@@ -1,3 +1,4 @@
+import { OPCIONES, OpcionesDocentes } from "./videos/docentes-opciones/Opciones";
 import { CalculateMetadataFunction, Composition, Folder, Still } from "remotion";
 import { BocetoSalarios40 } from "./videos/salarios40/Boceto";
 import { BocetoNatalidad40 } from "./videos/natalidad40/Boceto";
@@ -21,6 +22,11 @@ import {
 } from "./videos/salarios/historia/ActosPapel";
 import { conGuias } from "./estilo/zonas";
 import { DURACION_SALARIOS_COLLAGE, marcasSalariosCollage, SalariosCollage } from "./videos/salarios-collage/SalariosCollage";
+import { DocentesCollage, DURACION_DOCENTES_COLLAGE, marcasDocentesCollage } from "./videos/docentes-collage/DocentesCollage";
+import { DocentesRecibo, DURACION_DOCENTES_RECIBO, marcasDocentesRecibo } from "./videos/docentes-recibo/DocentesRecibo";
+import { DocentesLapiz, DURACION_DOCENTES_LAPIZ, marcasDocentesLapiz } from "./videos/docentes-lapiz/DocentesLapiz";
+import { DocentesMapa, DURACION_DOCENTES_MAPA, marcasDocentesMapa } from "./videos/docentes-mapa/DocentesMapa";
+import { DURACION_PISA_COLLAGE, marcasPisaCollage, PisaCollage } from "./videos/pisa-collage/PisaCollage";
 import { DURACION_PIEZAS_V2, PiezasV2 } from "./videos/prueba-piezas/PiezasV2";
 
 // Cada composición acepta la prop opcional mostrarGuias, que dibuja las zonas seguras (src/estilo/zonas.tsx)
@@ -65,6 +71,55 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           defaultProps={{ marcas: marcasSalariosCollage }}
+        />
+        {/* sueldo docente en collage, con la voz grave femenina (pedido del autor del 21 y 22/12/2026) */}
+        <Composition
+          id="DocentesCollage"
+          component={conGuias(DocentesCollage)}
+          durationInFrames={DURACION_DOCENTES_COLLAGE}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ marcas: marcasDocentesCollage }}
+        />
+        {/* sueldo docente con el formato de NatalidadCompleto, la misma voz (pedido del autor del 24/12/2026) */}
+        <Composition id="OpcionesDocentes" component={OpcionesDocentes} durationInFrames={OPCIONES.length} fps={30} width={1080} height={1920} />
+        <Composition
+          id="DocentesRecibo"
+          component={conGuias(DocentesRecibo)}
+          durationInFrames={DURACION_DOCENTES_RECIBO}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ marcas: marcasDocentesRecibo }}
+        />
+        <Composition
+          id="DocentesLapiz"
+          component={conGuias(DocentesLapiz)}
+          durationInFrames={DURACION_DOCENTES_LAPIZ}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ marcas: marcasDocentesLapiz }}
+        />
+        <Composition
+          id="DocentesMapa"
+          component={conGuias(DocentesMapa)}
+          durationInFrames={DURACION_DOCENTES_MAPA}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ marcas: marcasDocentesMapa }}
+        />
+        {/* PISA y Aprender en collage, con la voz grave femenina (pedido del autor del 21 y 22/12/2026) */}
+        <Composition
+          id="PisaCollage"
+          component={conGuias(PisaCollage)}
+          durationInFrames={DURACION_PISA_COLLAGE}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ marcas: marcasPisaCollage }}
         />
         <Composition id="ActoMapa" component={ActoMapaG} durationInFrames={DURACION_ACTO_MAPA} fps={30} width={1080} height={1920} />
         <Composition

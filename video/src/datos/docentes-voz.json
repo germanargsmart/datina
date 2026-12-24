@@ -1,0 +1,673 @@
+{
+  "trimestre": "septiembre de 2026",
+  "palabras": 153,
+  "temaVariedad": [
+    "maest",
+    "cobra",
+    "provi"
+  ],
+  "frases": [
+    {
+      "id": "pregunta",
+      "texto": "¿Cuánto cobra un maestro de primaria en la Argentina?",
+      "pausa": 500
+    },
+    {
+      "id": "promedio",
+      "texto": "En promedio, 1.400.000 pesos brutos por mes, con 10 años de antigüedad.",
+      "pausa": 700
+    },
+    {
+      "id": "depende",
+      "texto": "Pero cada provincia paga a sus maestros, y las diferencias son grandes.",
+      "pausa": 600
+    },
+    {
+      "id": "primera",
+      "texto": "Arriba de todo está Neuquén: 2.410.000 pesos, sin contar un pago extraordinario.",
+      "pausa": 600
+    },
+    {
+      "id": "ultima",
+      "texto": "En el otro extremo está Misiones, con 1.090.000.",
+      "pausa": 800
+    },
+    {
+      "id": "costo",
+      "texto": "Claro que la canasta básica patagónica supera en 40% a la del Noreste.",
+      "pausa": 500
+    },
+    {
+      "id": "rinde",
+      "texto": "Aun así, el sueldo de Neuquén compra 58% más que el de Misiones.",
+      "pausa": 900
+    },
+    {
+      "id": "antes",
+      "texto": "¿Y cobran mejor que antes?",
+      "pausa": 500
+    },
+    {
+      "id": "tiempo",
+      "texto": "No. Descontada la inflación, ganan 12,4% menos que hace 20 años.",
+      "pausa": 500
+    },
+    {
+      "id": "mejor",
+      "texto": "Y frente a 2015, su mejor momento, la caída es de 29,9%.",
+      "pausa": 800
+    },
+    {
+      "id": "anio",
+      "texto": "En el último año, el sueldo superó la inflación en 10 de 24 provincias.",
+      "pausa": 1000
+    },
+    {
+      "id": "entonces",
+      "texto": "Entonces: el lugar pesa mucho, y el promedio todavía no se recuperó.",
+      "pausa": 1200
+    },
+    {
+      "id": "comentarios",
+      "texto": "¿Y en tu provincia, cuánto cobra un maestro?",
+      "pausa": 300
+    },
+    {
+      "id": "leemos",
+      "texto": "Te leemos.",
+      "pausa": 250
+    },
+    {
+      "id": "datina",
+      "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+      "pausa": 0
+    }
+  ],
+  "pantalla": {
+    "suben": 10,
+    "anterior": "septiembre de 2025",
+    "provincias": [
+      {
+        "codigo": "58",
+        "nombre": "Neuquén",
+        "valor": 3054407.2811,
+        "extra": 644817.7202,
+        "varReal": 14.4126
+      },
+      {
+        "codigo": "78",
+        "nombre": "Santa Cruz",
+        "valor": 2046992.9794,
+        "extra": 0,
+        "varReal": -3.6821
+      },
+      {
+        "codigo": "94",
+        "nombre": "Tierra del Fuego",
+        "valor": 1745341.9928,
+        "extra": 0,
+        "varReal": -12.3586
+      },
+      {
+        "codigo": "14",
+        "nombre": "Córdoba",
+        "valor": 1695704.3589,
+        "extra": 0,
+        "varReal": 7.1841
+      },
+      {
+        "codigo": "62",
+        "nombre": "Río Negro",
+        "valor": 1558498.2766,
+        "extra": 0,
+        "varReal": -9.3304
+      },
+      {
+        "codigo": "42",
+        "nombre": "La Pampa",
+        "valor": 1532120.8274,
+        "extra": 0,
+        "varReal": 3.6088
+      },
+      {
+        "codigo": "82",
+        "nombre": "Santa Fe",
+        "valor": 1516358.4014,
+        "extra": 0,
+        "varReal": 7.8693
+      },
+      {
+        "codigo": "26",
+        "nombre": "Chubut",
+        "valor": 1515199.9255,
+        "extra": 0,
+        "varReal": 5.0962
+      },
+      {
+        "codigo": "70",
+        "nombre": "San Juan",
+        "valor": 1479189.7513,
+        "extra": 0,
+        "varReal": 2.8129
+      },
+      {
+        "codigo": "18",
+        "nombre": "Corrientes",
+        "valor": 1469723.3893,
+        "extra": 0,
+        "varReal": -10.7895
+      },
+      {
+        "codigo": "02",
+        "nombre": "CABA",
+        "valor": 1453021.0665,
+        "extra": 0,
+        "varReal": -1.7291
+      },
+      {
+        "codigo": "66",
+        "nombre": "Salta",
+        "valor": 1441723,
+        "extra": 0,
+        "varReal": -2.895
+      },
+      {
+        "codigo": "34",
+        "nombre": "Formosa",
+        "valor": 1380412.453,
+        "extra": 0,
+        "varReal": 6.8801
+      },
+      {
+        "codigo": "74",
+        "nombre": "San Luis",
+        "valor": 1312915.0642,
+        "extra": 0,
+        "varReal": -4.8178
+      },
+      {
+        "codigo": "22",
+        "nombre": "Chaco",
+        "valor": 1299677.1501,
+        "extra": 0,
+        "varReal": -17.2824
+      },
+      {
+        "codigo": "86",
+        "nombre": "Santiago del Estero",
+        "valor": 1293191.2463,
+        "extra": 0,
+        "varReal": 5.546
+      },
+      {
+        "codigo": "50",
+        "nombre": "Mendoza",
+        "valor": 1291566.6131,
+        "extra": 100000,
+        "varReal": -1.6263
+      },
+      {
+        "codigo": "06",
+        "nombre": "Buenos Aires",
+        "valor": 1278014.252,
+        "extra": 0,
+        "varReal": -2.8558
+      },
+      {
+        "codigo": "90",
+        "nombre": "Tucumán",
+        "valor": 1200714.1611,
+        "extra": 0,
+        "varReal": 4.2092
+      },
+      {
+        "codigo": "38",
+        "nombre": "Jujuy",
+        "valor": 1194719.878,
+        "extra": 0,
+        "varReal": -1.0773
+      },
+      {
+        "codigo": "46",
+        "nombre": "La Rioja",
+        "valor": 1181330.92,
+        "extra": 0,
+        "varReal": -3.6333
+      },
+      {
+        "codigo": "30",
+        "nombre": "Entre Ríos",
+        "valor": 1158234.3457,
+        "extra": 0,
+        "varReal": -6.1335
+      },
+      {
+        "codigo": "10",
+        "nombre": "Catamarca",
+        "valor": 1127400.7165,
+        "extra": 0,
+        "varReal": 1.4597
+      },
+      {
+        "codigo": "54",
+        "nombre": "Misiones",
+        "valor": 1089087.5743,
+        "extra": 0,
+        "varReal": -1.4118
+      }
+    ],
+    "mes": "septiembre de 2026",
+    "veces": "más del doble",
+    "base": 2409589.5609,
+    "canasta": {
+      "top": {
+        "region": "Patagonia",
+        "cbt": 577632.94
+      },
+      "bajo": {
+        "region": "Noreste",
+        "cbt": 412321.91
+      },
+      "periodo": "2026-06",
+      "caro": 40,
+      "rinde": 58
+    },
+    "fuenteCanasta": "INDEC, canasta básica total por adulto equivalente, junio de 2026. Sueldo sin el pago extraordinario",
+    "anios": 20,
+    "vsHace": -12.418796699632074,
+    "vsMejor": -29.93633381491686,
+    "fuente": "CGECSE, Secretaría de Educación, septiembre de 2026. Maestro de grado, jornada simple, 10 años de antigüedad",
+    "fuenteSerie": "CGECSE, Secretaría de Educación. Inflación: IPC del INDEC hasta 2006 y desde 2017. De 2007 a 2016, cuando el del INDEC estuvo intervenido, los IPC de San Luis y de la Ciudad de Buenos Aires",
+    "pais": 1396119,
+    "serie": [
+      {
+        "periodo": "2003-03",
+        "valor": 1034192
+      },
+      {
+        "periodo": "2003-06",
+        "valor": 1043873
+      },
+      {
+        "periodo": "2003-09",
+        "valor": 1065086
+      },
+      {
+        "periodo": "2003-12",
+        "valor": 1064537
+      },
+      {
+        "periodo": "2004-03",
+        "valor": 1151418
+      },
+      {
+        "periodo": "2004-06",
+        "valor": 1191435
+      },
+      {
+        "periodo": "2004-09",
+        "valor": 1318129
+      },
+      {
+        "periodo": "2004-12",
+        "valor": 1305312
+      },
+      {
+        "periodo": "2005-03",
+        "valor": 1386472
+      },
+      {
+        "periodo": "2005-06",
+        "valor": 1399442
+      },
+      {
+        "periodo": "2005-09",
+        "valor": 1468148
+      },
+      {
+        "periodo": "2005-12",
+        "valor": 1469114
+      },
+      {
+        "periodo": "2006-03",
+        "valor": 1616155
+      },
+      {
+        "periodo": "2006-06",
+        "valor": 1599428
+      },
+      {
+        "periodo": "2006-09",
+        "valor": 1594085
+      },
+      {
+        "periodo": "2006-12",
+        "valor": 1579618
+      },
+      {
+        "periodo": "2007-03",
+        "valor": 1786954
+      },
+      {
+        "periodo": "2007-06",
+        "valor": 1684371
+      },
+      {
+        "periodo": "2007-09",
+        "valor": 1638153
+      },
+      {
+        "periodo": "2007-12",
+        "valor": 1635578
+      },
+      {
+        "periodo": "2008-03",
+        "valor": 1841453
+      },
+      {
+        "periodo": "2008-06",
+        "valor": 1786460
+      },
+      {
+        "periodo": "2008-09",
+        "valor": 1826267
+      },
+      {
+        "periodo": "2008-12",
+        "valor": 1832628
+      },
+      {
+        "periodo": "2009-03",
+        "valor": 1922132
+      },
+      {
+        "periodo": "2009-06",
+        "valor": 1887314
+      },
+      {
+        "periodo": "2009-09",
+        "valor": 1863087
+      },
+      {
+        "periodo": "2009-12",
+        "valor": 1766415
+      },
+      {
+        "periodo": "2010-03",
+        "valor": 1795826
+      },
+      {
+        "periodo": "2010-06",
+        "valor": 1751613
+      },
+      {
+        "periodo": "2010-09",
+        "valor": 1786657
+      },
+      {
+        "periodo": "2010-12",
+        "valor": 1787779
+      },
+      {
+        "periodo": "2011-03",
+        "valor": 1992609
+      },
+      {
+        "periodo": "2011-06",
+        "valor": 1887183
+      },
+      {
+        "periodo": "2011-09",
+        "valor": 1866184
+      },
+      {
+        "periodo": "2011-12",
+        "valor": 1833941
+      },
+      {
+        "periodo": "2012-03",
+        "valor": 1971062
+      },
+      {
+        "periodo": "2012-06",
+        "valor": 1886628
+      },
+      {
+        "periodo": "2012-09",
+        "valor": 1830699
+      },
+      {
+        "periodo": "2012-12",
+        "valor": 1761042
+      },
+      {
+        "periodo": "2013-03",
+        "valor": 1910737
+      },
+      {
+        "periodo": "2013-06",
+        "valor": 1830533
+      },
+      {
+        "periodo": "2013-09",
+        "valor": 1838440
+      },
+      {
+        "periodo": "2013-12",
+        "valor": 1824600
+      },
+      {
+        "periodo": "2014-03",
+        "valor": 1868475
+      },
+      {
+        "periodo": "2014-06",
+        "valor": 1716623
+      },
+      {
+        "periodo": "2014-09",
+        "valor": 1748313
+      },
+      {
+        "periodo": "2014-12",
+        "valor": 1760486
+      },
+      {
+        "periodo": "2015-03",
+        "valor": 1992643
+      },
+      {
+        "periodo": "2015-06",
+        "valor": 1906949
+      },
+      {
+        "periodo": "2015-09",
+        "valor": 1958021
+      },
+      {
+        "periodo": "2015-12",
+        "valor": 1880204
+      },
+      {
+        "periodo": "2016-03",
+        "valor": 1980131
+      },
+      {
+        "periodo": "2016-06",
+        "valor": 1739038
+      },
+      {
+        "periodo": "2016-09",
+        "valor": 1844437
+      },
+      {
+        "periodo": "2016-12",
+        "valor": 1841332
+      },
+      {
+        "periodo": "2017-03",
+        "valor": 1894319
+      },
+      {
+        "periodo": "2017-06",
+        "valor": 1802701
+      },
+      {
+        "periodo": "2017-09",
+        "valor": 1871291
+      },
+      {
+        "periodo": "2017-12",
+        "valor": 1853323
+      },
+      {
+        "periodo": "2018-03",
+        "valor": 1806346
+      },
+      {
+        "periodo": "2018-06",
+        "valor": 1707410
+      },
+      {
+        "periodo": "2018-09",
+        "valor": 1622524
+      },
+      {
+        "periodo": "2018-12",
+        "valor": 1761644
+      },
+      {
+        "periodo": "2019-03",
+        "valor": 1642247
+      },
+      {
+        "periodo": "2019-06",
+        "valor": 1598441
+      },
+      {
+        "periodo": "2019-09",
+        "valor": 1583418
+      },
+      {
+        "periodo": "2019-12",
+        "valor": 1564157
+      },
+      {
+        "periodo": "2020-03",
+        "valor": 1592818
+      },
+      {
+        "periodo": "2020-06",
+        "valor": 1546362
+      },
+      {
+        "periodo": "2020-09",
+        "valor": 1532838
+      },
+      {
+        "periodo": "2020-12",
+        "valor": 1524791
+      },
+      {
+        "periodo": "2021-03",
+        "valor": 1514018
+      },
+      {
+        "periodo": "2021-06",
+        "valor": 1394605
+      },
+      {
+        "periodo": "2021-09",
+        "valor": 1479686
+      },
+      {
+        "periodo": "2021-12",
+        "valor": 1655297
+      },
+      {
+        "periodo": "2022-03",
+        "valor": 1561787
+      },
+      {
+        "periodo": "2022-06",
+        "valor": 1483940
+      },
+      {
+        "periodo": "2022-09",
+        "valor": 1483691
+      },
+      {
+        "periodo": "2022-12",
+        "valor": 1653638
+      },
+      {
+        "periodo": "2023-03",
+        "valor": 1679819
+      },
+      {
+        "periodo": "2023-06",
+        "valor": 1640385
+      },
+      {
+        "periodo": "2023-09",
+        "valor": 1726825
+      },
+      {
+        "periodo": "2023-12",
+        "valor": 1308350
+      },
+      {
+        "periodo": "2024-03",
+        "valor": 1188167
+      },
+      {
+        "periodo": "2024-06",
+        "valor": 1248851
+      },
+      {
+        "periodo": "2024-09",
+        "valor": 1333803
+      },
+      {
+        "periodo": "2024-12",
+        "valor": 1410666
+      },
+      {
+        "periodo": "2025-03",
+        "valor": 1382088
+      },
+      {
+        "periodo": "2025-06",
+        "valor": 1393690
+      },
+      {
+        "periodo": "2025-09",
+        "valor": 1406428
+      },
+      {
+        "periodo": "2025-12",
+        "valor": 1413774
+      },
+      {
+        "periodo": "2026-03",
+        "valor": 1377453
+      },
+      {
+        "periodo": "2026-06",
+        "valor": 1395191
+      },
+      {
+        "periodo": "2026-09",
+        "valor": 1396119
+      }
+    ],
+    "hace": {
+      "periodo": "2006-09",
+      "valor": 1594085
+    },
+    "mejor": {
+      "periodo": "2015-03",
+      "valor": 1992643
+    }
+  }
+}

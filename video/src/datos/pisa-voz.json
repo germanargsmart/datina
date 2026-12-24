@@ -1,0 +1,292 @@
+{
+  "anio": 2025,
+  "palabras": 129,
+  "temaVariedad": [
+    "pisa"
+  ],
+  "frases": [
+    {
+      "id": "pregunta",
+      "texto": "¿Qué puntaje saca la Argentina en las pruebas PISA?",
+      "pausa": 500
+    },
+    {
+      "id": "que-es",
+      "texto": "Es la evaluación internacional de la OCDE.",
+      "pausa": 300
+    },
+    {
+      "id": "muestra",
+      "texto": "La rinde una muestra de chicos de 15 años que van a la escuela.",
+      "pausa": 600
+    },
+    {
+      "id": "puntaje",
+      "texto": "En 2025, la Argentina sacó 367 en matemática: su puntaje más bajo desde 2006.",
+      "pausa": 600
+    },
+    {
+      "id": "ocde",
+      "texto": "El promedio de la OCDE, sobre todo naciones de ingresos altos, fue 463.",
+      "pausa": 900
+    },
+    {
+      "id": "provincias",
+      "texto": "PISA mide al país entero. Para las provincias está Aprender.",
+      "pausa": 300
+    },
+    {
+      "id": "aprender",
+      "texto": "Es la prueba nacional, y en 2025 se tomó a todo sexto grado.",
+      "pausa": 600
+    },
+    {
+      "id": "pais",
+      "texto": "En matemática, 55% de los chicos del país llegó al nivel satisfactorio o avanzado.",
+      "pausa": 600
+    },
+    {
+      "id": "extremos",
+      "texto": "En CABA, 74,5%. En Chaco, 38,4%.",
+      "pausa": 900
+    },
+    {
+      "id": "entonces",
+      "texto": "Entonces: hay grandes diferencias, y estos datos no explican sus causas.",
+      "pausa": 1100
+    },
+    {
+      "id": "comentarios",
+      "texto": "¿Cómo le fue a tu provincia?",
+      "pausa": 300
+    },
+    {
+      "id": "leemos",
+      "texto": "Te leemos.",
+      "pausa": 250
+    },
+    {
+      "id": "datina",
+      "texto": "Estos y otros datos, encontralos en la página de datina.com.ar.",
+      "pausa": 0
+    }
+  ],
+  "pantalla": {
+    "puntaje": {
+      "argentina": 367,
+      "ocde": 463,
+      "anio": 2025
+    },
+    "serie": [
+      {
+        "anio": 2006,
+        "argentina": 381.3,
+        "ocde": 490.4
+      },
+      {
+        "anio": 2009,
+        "argentina": 388.1,
+        "ocde": 491.7
+      },
+      {
+        "anio": 2012,
+        "argentina": 388.4,
+        "ocde": 488.2
+      },
+      {
+        "anio": 2018,
+        "argentina": 379.5,
+        "ocde": 487
+      },
+      {
+        "anio": 2022,
+        "argentina": 377.5,
+        "ocde": 472.4
+      },
+      {
+        "anio": 2025,
+        "argentina": 366.8,
+        "ocde": 463
+      }
+    ],
+    "baja": {
+      "puntos": 11,
+      "anterior": 2022,
+      "ediciones": 6,
+      "desde": 2006
+    },
+    "materias": {
+      "lectura": 12,
+      "ciencias": 13
+    },
+    "ocde": {
+      "baja": 9,
+      "bajaLarga": 27,
+      "bajaArgLarga": 15
+    },
+    "brecha": {
+      "ini": 109,
+      "ult": 96
+    },
+    "aprender": [
+      {
+        "codigo": "02",
+        "nombre": "CABA",
+        "valor": 74.5,
+        "debajo": 9.2
+      },
+      {
+        "codigo": "14",
+        "nombre": "Córdoba",
+        "valor": 64.3,
+        "debajo": 14.3
+      },
+      {
+        "codigo": "42",
+        "nombre": "La Pampa",
+        "valor": 57.4,
+        "debajo": 17.5
+      },
+      {
+        "codigo": "34",
+        "nombre": "Formosa",
+        "valor": 57.3,
+        "debajo": 20.4
+      },
+      {
+        "codigo": "06",
+        "nombre": "Buenos Aires",
+        "valor": 56.3,
+        "debajo": 19.2
+      },
+      {
+        "codigo": "94",
+        "nombre": "Tierra del Fuego",
+        "valor": 56.2,
+        "debajo": 19.2
+      },
+      {
+        "codigo": "26",
+        "nombre": "Chubut",
+        "valor": 56,
+        "debajo": 18.5
+      },
+      {
+        "codigo": "50",
+        "nombre": "Mendoza",
+        "valor": 55,
+        "debajo": 19.3
+      },
+      {
+        "codigo": "38",
+        "nombre": "Jujuy",
+        "valor": 54.6,
+        "debajo": 20
+      },
+      {
+        "codigo": "74",
+        "nombre": "San Luis",
+        "valor": 54.2,
+        "debajo": 19.5
+      },
+      {
+        "codigo": "82",
+        "nombre": "Santa Fe",
+        "valor": 54.2,
+        "debajo": 21
+      },
+      {
+        "codigo": "62",
+        "nombre": "Río Negro",
+        "valor": 53.7,
+        "debajo": 20.3
+      },
+      {
+        "codigo": "30",
+        "nombre": "Entre Ríos",
+        "valor": 53.5,
+        "debajo": 20.3
+      },
+      {
+        "codigo": "18",
+        "nombre": "Corrientes",
+        "valor": 51.3,
+        "debajo": 22.4
+      },
+      {
+        "codigo": "66",
+        "nombre": "Salta",
+        "valor": 51,
+        "debajo": 22.6
+      },
+      {
+        "codigo": "78",
+        "nombre": "Santa Cruz",
+        "valor": 49.1,
+        "debajo": 22.5
+      },
+      {
+        "codigo": "58",
+        "nombre": "Neuquén",
+        "valor": 48.2,
+        "debajo": 23.5
+      },
+      {
+        "codigo": "70",
+        "nombre": "San Juan",
+        "valor": 48,
+        "debajo": 24
+      },
+      {
+        "codigo": "54",
+        "nombre": "Misiones",
+        "valor": 46.5,
+        "debajo": 24.9
+      },
+      {
+        "codigo": "46",
+        "nombre": "La Rioja",
+        "valor": 46.4,
+        "debajo": 25.2
+      },
+      {
+        "codigo": "86",
+        "nombre": "Santiago del Estero",
+        "valor": 46.2,
+        "debajo": 26.7
+      },
+      {
+        "codigo": "10",
+        "nombre": "Catamarca",
+        "valor": 45.8,
+        "debajo": 25.8
+      },
+      {
+        "codigo": "90",
+        "nombre": "Tucumán",
+        "valor": 44.7,
+        "debajo": 28.3
+      },
+      {
+        "codigo": "22",
+        "nombre": "Chaco",
+        "valor": 38.4,
+        "debajo": 32.1
+      }
+    ],
+    "aprenderAnio": 2025,
+    "pais": {
+      "logra": 55,
+      "debajo": 20.2,
+      "unoDeCada": "uno de cada cinco"
+    },
+    "bajo": {
+      "unoDeCada": "casi uno de cada tres"
+    },
+    "informativo": [
+      "58"
+    ],
+    "fuentePisa": "OCDE, PISA 2025, vía Our World in Data. Sin la edición 2015 de la Argentina, que la OCDE excluyó",
+    "fuenteAprender": "Secretaría de Educación, Aprender 2025, 6.º grado de primaria"
+  }
+}
