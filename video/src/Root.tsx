@@ -1,3 +1,4 @@
+import { OPCIONES, OpcionesDocentes } from "./videos/docentes-opciones/Opciones";
 import { CalculateMetadataFunction, Composition, Folder, Still } from "remotion";
 import { BocetoSalarios40 } from "./videos/salarios40/Boceto";
 import { BocetoNatalidad40 } from "./videos/natalidad40/Boceto";
@@ -81,6 +82,7 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ marcas: marcasDocentesCollage }}
         />
         {/* sueldo docente con el formato de NatalidadCompleto, la misma voz (pedido del autor del 24/12/2026) */}
+        <Composition id="OpcionesDocentes" component={OpcionesDocentes} durationInFrames={OPCIONES.length} fps={30} width={1080} height={1920} />
         <Composition
           id="DocentesLapiz"
           component={conGuias(DocentesLapiz)}
