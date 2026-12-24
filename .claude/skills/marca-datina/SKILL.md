@@ -101,6 +101,13 @@ Reglas de la placa:
 - Contra el aspecto de hecho por una máquina: nada perfectamente derecho ni parejo. Los textos y la palabra fuerte, inclinados uno o dos grados, un trazo a mano con sentido (la palabra "promedio" tachada en "El argentino promedio no existe"), las barras apenas torcidas sin cambiar su alto, y el gastado de la tinta suave, que no parezca un filtro.
 - Al autor le gustan las piezas ágiles y vivas. Ante la duda entre prolijo y con vida, con vida.
 
+## Carruseles
+
+- Los fondos se intercalan de una placa a la otra (pedido del autor del 24 de diciembre de 2026): azul, sol, tinta, naranja, rojo y crema (#F6EEDB, el papel de los videos, en lugar de blanco). Dos placas seguidas no repiten fondo. La primera y la última van en el mismo color.
+- Sobre sol, el acento es azul hondo (#1F5E97) y el texto tinta. Sobre naranja, acento crema y texto tinta. Sobre crema, acento celeste fuerte y texto tinta.
+- Las cuentas del propio sitio (tablas, fuentes) van abiertas, nunca exactas: "+350 tablas de +70 fuentes, y sumando". El sitio crece y la placa fijada no se rehace (pedido del autor). La cota tiene que sostenerse como mínimo con `sitio/datos/catalogo.json` de `main`.
+- Cada frase dice lo que mide su tabla, con las aclaraciones de la ficha y de `datos/manual/distorsiones.json` (por ejemplo "en línea recta", "robos registrados", la nota de CABA). El pie nombra el organismo de cada fuente, no solo la sigla. Las dos cosas frenaron una auditoría.
+
 ## Antes de mostrar una placa
 
 El agente `auditor-cifras`, dos veces y por separado (`CLAUDE.md`, "Auditoría de cifras"). Se le muestra al autor con el resultado.
