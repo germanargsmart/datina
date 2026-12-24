@@ -23,6 +23,7 @@ import {
 import { conGuias } from "./estilo/zonas";
 import { DURACION_SALARIOS_COLLAGE, marcasSalariosCollage, SalariosCollage } from "./videos/salarios-collage/SalariosCollage";
 import { DocentesCollage, DURACION_DOCENTES_COLLAGE, marcasDocentesCollage } from "./videos/docentes-collage/DocentesCollage";
+import { DocentesRecibo, DURACION_DOCENTES_RECIBO, marcasDocentesRecibo } from "./videos/docentes-recibo/DocentesRecibo";
 import { DocentesLapiz, DURACION_DOCENTES_LAPIZ, marcasDocentesLapiz } from "./videos/docentes-lapiz/DocentesLapiz";
 import { DocentesMapa, DURACION_DOCENTES_MAPA, marcasDocentesMapa } from "./videos/docentes-mapa/DocentesMapa";
 import { DURACION_PISA_COLLAGE, marcasPisaCollage, PisaCollage } from "./videos/pisa-collage/PisaCollage";
@@ -83,6 +84,15 @@ export const RemotionRoot: React.FC = () => {
         />
         {/* sueldo docente con el formato de NatalidadCompleto, la misma voz (pedido del autor del 24/12/2026) */}
         <Composition id="OpcionesDocentes" component={OpcionesDocentes} durationInFrames={OPCIONES.length} fps={30} width={1080} height={1920} />
+        <Composition
+          id="DocentesRecibo"
+          component={conGuias(DocentesRecibo)}
+          durationInFrames={DURACION_DOCENTES_RECIBO}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ marcas: marcasDocentesRecibo }}
+        />
         <Composition
           id="DocentesLapiz"
           component={conGuias(DocentesLapiz)}
