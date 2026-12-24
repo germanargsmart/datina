@@ -284,6 +284,11 @@ const aprEstatal = (c, x) => {
 // cada artículo de cruces usa la tabla de las provincias o, con tabla: "capitales", la de las 24 capitales (etapa 26), con su metadato y su
 // forma de nombrar los casos
 const tablaArt = a => a.tabla || "cruces_provincias";
+// los nombres más inscriptos de una jurisdicción y un sexo: uno solo o, si hay empate en el primer puesto, todos los empatados (a-nombres-provincias)
+const nombresPrimeros = (c, s) => {
+  const F = T.nombres_top.filter(r => r.codigo_indec === c && r.sexo === s), max = d3.max(F, r => r.cantidad);
+  return F.filter(r => r.cantidad === max).sort((a, b) => a.mostrar.localeCompare(b.mostrar));
+};
 const META_TAB = {cruces_provincias: META_CX, capitales: Object.fromEntries(R.capitales.map(m => [m.id, m])),
   capitales_eph: Object.fromEntries(R.capitales_eph.map(m => [m.id, m]))};
 const CASOS_ART = {
@@ -812,11 +817,19 @@ const ART_SERIE = [{
   fuentes: "Registro Nacional de las Personas (RENAPER), nombres más frecuentes por provincia, y Dirección de Estadísticas e Información en Salud (DEIS), nacimientos",
   texto: () => {
     const cu = R.curiosidades, N = T.nombres_top, cods = Object.keys(NOMBRES);
-    const primero = (c, s) => N.filter(r => r.codigo_indec === c && r.sexo === s).sort((a, b) => b.cantidad - a.cantidad)[0];
-    const filas = cods.map(c => ({codigo_indec: c, territorio: NOMBRES[c], nena: primero(c, "F")?.mostrar, varon: primero(c, "M")?.mostrar}))
-      .filter(f => f.nena && f.varon).sort((a, b) => a.territorio.localeCompare(b.territorio));
+    // nena y varon quedan en null donde hubo empate en el primer puesto: esa jurisdicción no se suma a ningún nombre y el texto lo dice
+    const filas = cods.map(c => ({codigo_indec: c, territorio: NOMBRES[c], pF: nombresPrimeros(c, "F"), pM: nombresPrimeros(c, "M")}))
+      .filter(f => f.pF.length && f.pM.length).sort((a, b) => a.territorio.localeCompare(b.territorio))
+      .map(f => ({...f, nena: f.pF.length === 1 ? f.pF[0].mostrar : null, varon: f.pM.length === 1 ? f.pM[0].mostrar : null}));
+    const empates = filas.flatMap(f => [["las nenas", f.pF], ["los varones", f.pM]].filter(([, p]) => p.length > 1)
+      .map(([quienes, p]) => ({territorio: f.territorio, quienes, nombres: listaY(p.map(r => r.mostrar)), cantidad: p[0].cantidad})));
+    const txEmpates = empates.length ? ` ${empates.map(e => `En ${e.territorio}, ${e.nombres} empataron en el primer puesto de ${e.quienes}, con ${n0(e.cantidad)} inscripciones cada uno.`).join(" ")} ` +
+      "Un empate no se suma a ningún nombre." : "";
+    const celda = p => listaY(p.map(r => r.mostrar)) + (p.length > 1 ? " (empate)" : "");
+    const otros = (k, n) => filas.filter(f => f[k] && f[k] !== n).map(f => `${f.territorio} (${f[k]})`);
     const nF = filas.filter(f => f.nena === cu.nena).length, nM = filas.filter(f => f.varon === cu.varon).length;
-    const distintos = new Set(filas.flatMap(f => [f.nena, f.varon])).size;
+    const distintos = new Set(filas.flatMap(f => [f.nena, f.varon]).filter(Boolean)).size;
+    const dF1 = new Set(filas.map(f => f.nena).filter(Boolean)).size, dM1 = new Set(filas.map(f => f.varon).filter(Boolean)).size, oF = otros("nena", cu.nena), oM = otros("varon", cu.varon);
     // los diez del país y en cuántas provincias aparece cada nombre entre sus diez primeros
     const diez = s => N.filter(r => r.codigo_indec === "00" && r.sexo === s).sort((a, b) => b.cantidad - a.cantidad).slice(0, 10);
     const dF = diez("F"), dM = diez("M"), sumF = d3.sum(dF, r => r.cantidad), sumM = d3.sum(dM, r => r.cantidad);
@@ -826,7 +839,7 @@ const ART_SERIE = [{
     const todas = rep.filter(r => r.n === cods.length);
     const respuesta = `${cu.varon} para los varones ${yE(cu.nena)} para las nenas, en todo el país en ${cu.nom_anio}.`;
     const bajada = `Pero cambia de una provincia a otra: ${cu.varon} es el más elegido para los varones en ${nM} de las ${filas.length} jurisdicciones, ` +
-      `${yE(cu.nena)}, para las nenas, en ${nF}. Entre las ${filas.length}, los más elegidos son ${distintos} nombres distintos.`;
+      `${yE(cu.nena)}, para las nenas, en ${nF}. Entre las ${filas.length}, los más elegidos son ${distintos} nombres distintos.${txEmpates}`;
     const contexto = "Elegir el nombre de un hijo es una decisión muy personal, pero los nombres siguen modas: se ponen de moda por una familia " +
       "conocida, un personaje, un deportista o el sonido de una época, y después pasan. Mirar qué nombres se eligen en cada provincia muestra " +
       "qué se comparte en todo el país y qué cambia de un lugar a otro. Y mirar los mismos nombres año por año muestra qué modas duran y cuáles pasan rápido. " +
@@ -835,13 +848,15 @@ const ART_SERIE = [{
     const medimos = ["El Registro Nacional de las Personas (RENAPER) publica cada año los nombres más inscriptos de los bebés de cada provincia. " +
       "Datina toma los diez más frecuentes de cada sexo en cada provincia en el último año publicado, y los diez del país en cada año desde " + cu.nom_ini + ". " +
       "El registro publica los nombres sin tildes: se muestran con la " +
-      "tilde que llevan casi siempre. Cada nombre se cuenta en la provincia que informa el registro."];
+      "tilde que llevan casi siempre. Cada nombre se cuenta en la provincia que informa el registro. " +
+      "Si dos nombres empatan en el primer puesto de una jurisdicción, ese puesto no se suma a ninguno."];
     // 1. el más elegido de cada provincia
-    const s1 = `En ${cu.nom_anio}, ${cu.varon} fue el nombre más inscripto para los varones en ${nM} jurisdicciones ${yE(cu.nena)} para las nenas en ${nF}. ` +
-      `Las nenas reparten más el primer puesto que los varones: ${new Set(filas.map(f => f.nena)).size} nombres distintos ganan en alguna jurisdicción, ` +
-      `frente a ${new Set(filas.map(f => f.varon)).size} de los varones. Las jurisdicciones donde gana otro nombre de nena son ` +
-      `${listaY(filas.filter(f => f.nena !== cu.nena).map(f => `${f.territorio} (${f.nena})`))}.` +
-      (nM < filas.length ? ` Entre los varones, donde no gana ${cu.varon}: ${listaY(filas.filter(f => f.varon !== cu.varon).map(f => `${f.territorio} (${f.varon})`))}.` : "");
+    const s1 = `En ${cu.nom_anio}, ${cu.varon} fue el nombre más inscripto para los varones en ${nM} jurisdicciones ${yE(cu.nena)} para las nenas en ${nF}.${txEmpates} ` +
+      (dF1 === dM1 ? `Nenas y varones reparten el primer puesto entre la misma cantidad de nombres: ${dF1} de cada sexo ganan en alguna jurisdicción.` :
+        `${dF1 > dM1 ? "Las nenas reparten más el primer puesto que los varones" : "Los varones reparten más el primer puesto que las nenas"}: ` +
+        `${Math.max(dF1, dM1)} nombres distintos ganan en alguna jurisdicción, frente a ${Math.min(dF1, dM1)} de ${dF1 > dM1 ? "los varones" : "las nenas"}.`) +
+      (oF.length ? ` Las jurisdicciones donde gana otro nombre de nena son ${listaY(oF)}.` : "") +
+      (oM.length ? ` Entre los varones, gana otro nombre en ${listaY(oM)}.` : "");
     // 2. en cuántas gana cada nombre
     const s2 = `En ${cu.nom_ini}, el primer año de la serie, los más inscriptos del país habían sido ${cu.nena0} para las nenas ${yE(cu.varon0)} para los varones.` +
       (cu.lionel_anio ? ` En ${cu.lionel_anio}, después del Mundial de 2022, se inscribieron ${n0(cu.lionel_max)} bebés llamados Lionel, ${veces(cu.lionel_max, cu.lionel_prev)} veces los del año anterior.` : "");
@@ -872,10 +887,10 @@ const ART_SERIE = [{
       `${unaSola.length} nombres aparecen entre los diez primeros de una sola jurisdicción.`,
       tM.length === 1 ? `${tM[0].n} fue el primero de los varones en los ${nA} años desde ${cu.nom_ini}, y las nenas tuvieron ${tF.length} nombres distintos en el primer puesto.` :
         `Desde ${cu.nom_ini}, el primer puesto cambió ${tM.length - 1} veces en los varones y ${tF.length - 1} en las nenas.`];
-    const tabla = tablaDatos(filas.map(f => ({codigo_indec: f.codigo_indec, territorio: f.territorio, "nombre_de_nena": f.nena, "nombre_de_varón": f.varon})), "a-nombres-provincias")
+    const tabla = tablaDatos(filas.map(f => ({codigo_indec: f.codigo_indec, territorio: f.territorio, "nombre_de_nena": celda(f.pF), "nombre_de_varón": celda(f.pM)})), "a-nombres-provincias")
       .replace('aria-label="Tabla: Datos"', 'aria-label="Tabla: el nombre más elegido en cada provincia"').replace(">Datos</caption>", ">El nombre más elegido en cada provincia</caption>");
     const lim = ["Son las inscripciones de nombres de pila en el RENAPER de cada año: cuentan cuántas veces se eligió cada nombre, no cuántas personas viven con ese nombre.",
-      "En las provincias chicas, pocas inscripciones alcanzan para cambiar el primer puesto: dos nombres pueden quedar casi empatados.",
+      "En las provincias chicas, pocas inscripciones alcanzan para cambiar el primer puesto: dos nombres pueden quedar empatados o casi empatados.",
       "Los nombres que se escriben de dos formas cuentan por separado, como dos nombres distintos.",
       "Los nombres que caen fuera de los diez primeros de un año no tienen dato ese año: en el gráfico de cada año, la línea se corta.",
       "Las inscripciones del RENAPER y los nacimientos de las estadísticas vitales son registros distintos y no tienen por qué coincidir.",
@@ -887,7 +902,7 @@ const ART_SERIE = [{
         html: `<div class="nota-tabla">${tabla}</div>`, pie: `Último año publicado: ${cu.nom_anio}. Ordenadas por nombre.`, txt: [s1]},
       {preg: "¿En cuántas jurisdicciones gana cada nombre?", g: "nombres-ganan", forma: "barras",
         tit: `Entre las ${filas.length} jurisdicciones, los más elegidos son ${distintos} nombres distintos`,
-        pie: `Cantidad de jurisdicciones en las que cada nombre fue el más inscripto en ${cu.nom_anio}.`, txt: [s2]},
+        pie: `Cantidad de jurisdicciones en las que cada nombre fue el más inscripto en ${cu.nom_anio}.${empates.length ? ` Sin sumar los empates en el primer puesto: ${listaY(empates.map(e => `${e.territorio}, entre ${e.quienes}`))}.` : ""}`, txt: [s2]},
       {preg: "¿Cuáles son los diez nombres más elegidos para las nenas?", g: "nombres-nenas", forma: "barras",
         tit: `${cu.nena} fue el nombre de ${n0(cu.nena_n)} nenas`,
         pie: `Inscripciones de cada nombre en todo el país, ${cu.nom_anio}.`, txt: [s3]},
@@ -905,10 +920,10 @@ const ART_SERIE = [{
   },
   dib: {
     "nombres-ganan": (el, a) => {
-      const N = T.nombres_top, cods = Object.keys(NOMBRES), cuenta = {};
-      cods.forEach(c => ["F", "M"].forEach(s => {
-        const p = N.filter(r => r.codigo_indec === c && r.sexo === s).sort((x, y) => y.cantidad - x.cantidad)[0];
-        if (p) (cuenta[p.mostrar + "|" + s] ||= {codigo_indec: p.mostrar + s, territorio: `${p.mostrar} (${s === "F" ? "nena" : "varón"})`, n: 0}).n++;
+      const cuenta = {};
+      Object.keys(NOMBRES).forEach(c => ["F", "M"].forEach(s => {
+        const [p, empatado] = nombresPrimeros(c, s);
+        if (p && !empatado) (cuenta[p.mostrar + "|" + s] ||= {codigo_indec: p.mostrar + s, territorio: `${p.mostrar} (${s === "F" ? "nena" : "varón"})`, n: 0}).n++;
       }));
       barrasH(el, {anim: a, data: Object.values(cuenta), k: "n", vf: n0, af: n0, l: 170, lAngosto: 140, cambiaConProv: true,
         tip: d => `<b>${d.territorio}</b><br>El más elegido en ${d.n} ${d.n === 1 ? "jurisdicción" : "jurisdicciones"}`});
