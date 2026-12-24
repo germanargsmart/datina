@@ -122,13 +122,14 @@ const CIERRE = [
   { id: "datina", texto: "Estos y otros datos, encontralos en la página de datina.com.ar.", pausa: 0 },
 ];
 const REG_DE = (r) => `de ${REG_NOMBRE[r]}`.replace(/^de el /, "del ");
-// Cuarta versión (pedido del autor del 23 de diciembre de 2026: "debería decir primero el promedio, y después lo otro",
+// Quinta versión (24 de diciembre de 2026, con las notas de Clara Radunsky que pasó el autor): "maestro de primaria", y que
+// cada provincia paga a sus maestros (la educación es provincial). Cuarta versión (pedido del autor del 23 de diciembre de 2026: "debería decir primero el promedio, y después lo otro",
 // con un guion parecido al primero): la pregunta, el promedio del país, la que más paga y la que menos, lo que cuesta vivir
 // en cada una, y el promedio frente a hace 20 años y a su mejor momento.
 const frases = [
-  { id: "pregunta", texto: "¿Cuánto cobra un maestro en la Argentina?", pausa: 500 },
+  { id: "pregunta", texto: "¿Cuánto cobra un maestro de primaria en la Argentina?", pausa: 500 },
   { id: "promedio", texto: `En promedio, ${pesos(pais.bruto)} brutos por mes, con 10 años de antigüedad.`, pausa: 700 },
-  { id: "depende", texto: "Pero depende mucho de la provincia.", pausa: 600 },
+  { id: "depende", texto: "Pero cada provincia paga a sus maestros, y las diferencias son grandes.", pausa: 600 },
   { id: "primera", texto: `Arriba de todo está ${top.nombre}: ${pesos(baseTop)}, sin contar un pago extraordinario.`, pausa: 600 },
   { id: "ultima", texto: `En el otro extremo está ${bajo.nombre}, con ${pesos(bajo.bruto).replace(/ pesos$/, "")}.`, pausa: 800 },
   { id: "costo", texto: `Claro que la canasta básica patagónica supera en ${Math.round(caroPct)}% a la ${REG_DE(cBajo.region)}.`, pausa: 500 },

@@ -252,7 +252,7 @@ const EscenaMapa: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill>
     <MapaPapel t={t} entra={T.piezas} cam={camara(t, TRAMOS)} pieza={piezaDocente} arriba={ARRIBA} satelite />
     <div style={{ position: "absolute", inset: 0, opacity: 1 - avance(t, T.aAlta, 0.3) }}>
-      {partir(texto("depende").replace(/^Pero /, "").replace(/\.$/, ""), 18).map((l, i) => (
+      {partir(texto("depende").replace(/^Pero /, "").replace(/,.*$/, "").replace(/\.$/, ""), 18).map((l, i) => (
         <Entra key={l} t={t} en={T.enDepende + i * 0.35} dy={30}>
           <Cursiva x={540} y={370 + i * 110} tam={100} ancla="middle" color={DATINA.celesteFuerte}>
             {i ? l : may(l)}
