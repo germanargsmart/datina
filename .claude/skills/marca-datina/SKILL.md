@@ -76,7 +76,7 @@ No se deforma, no se inclina, no se le cambia el color del gorro ni se le pone s
 
 ## Placas para Instagram
 
-- 1080 x 1350. Márgenes de 72 o más: Instagram recorta la portada a cuadrado en la grilla del perfil, así que el gancho de la primera placa entra en el cuadrado del centro (1080 x 1080).
+- 1080 x 1350. Márgenes de 72 o más: la grilla del perfil recorta los bordes de la primera placa, así que su gancho va centrado y lejos de los bordes. Cuánto recorta cambia con las versiones de Instagram: antes de publicar la serie, mirar la primera placa en el perfil.
 - Una idea por placa. La cifra es lo más grande.
 - Toda cifra lleva qué mide, el año y la fuente, en letra chica pero legible (28 píxeles o más).
 - El promedio del país, cuando va, se muestra como referencia y no como protagonista.
