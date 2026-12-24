@@ -118,6 +118,10 @@ docs/roadmap/                  plan vigente, estado, decisiones, criterios de ac
 - No tocar `datos/crudo/` a mano ni ejecutar descargas masivas sin aprobación.
 - Un hallazgo nuevo de `pruebas_datos.py` sin motivo en `ACEPTADAS` frena el armado y la publicación.
 
+## Auditoría de cifras (obligatoria, pedido del autor del 24 de diciembre de 2026)
+
+Ninguna pieza con números (placa, carrusel, guion, video, texto para redes, artículo) se le muestra al autor ni se publica sin pasar por el agente `auditor-cifras` (`.claude/agents/auditor-cifras.md`). Se corre dos veces, por separado y sin pasarle los valores esperados: cada corrida vuelve a sacar las cifras de la tabla de su ficha en `origin/main`. Si las dos no coinciden entre sí, una tercera. Con una sola `FRENADA`, la pieza no sale: se corrige y se audita de nuevo. Al mostrar la pieza se dice el resultado de las auditorías. Un cambio que toca una cifra, aunque sea de diseño, se vuelve a auditar.
+
 ## Reglas de redacción (obligatorias)
 
 - Español rioplatense. Desde la etapa 37, el título de cada ficha y el de cada página es una pregunta. Regla del autor: "Pregunta concreta + respuesta cuantificable" ("¿Dónde se gana más?", nunca "Conocé…", "Descubrí…" o "Mirá…"). Neutra, sin cifras ni años, nunca retórica. Debajo va la descripción con su período (`p.ficha-sub`, "Tasa de mortalidad infantil por provincia, 2021 a 2023"), fija y con `{{ruta}}`. Las fichas de suicidio y la de muertes violentas conservan su título descriptivo, sin pregunta.
