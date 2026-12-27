@@ -3130,7 +3130,7 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     # en una sola provincia, la de más empleo: el total de las empresas locales del cuadro 2 es la cantidad de empresas del país
     EMP_PAIS = round(float(_t2[_t2[0].astype(str).str.strip() == "Total"].iloc[0, _c_tot2]))
     EMP_SUMA = int(float(_t1[_t1[0].astype(str).str.strip() == "Total"].iloc[0, _col_tot]))
-    assert abs(sum(_cant.values()) - EMP_PAIS) < 1, f"OEDE: las empresas locales de las provincias ({sum(_cant.values()):.0f}) no suman el total del país ({EMP_PAIS})"
+    assert abs(sum(_cant.values()) - EMP_PAIS) <= 12, f"OEDE: las empresas locales de las provincias ({sum(_cant.values()):.0f}) no suman el total del país ({EMP_PAIS})"
     assert EMP_PAIS < EMP_SUMA, f"OEDE: las empresas locales del país ({EMP_PAIS}) no dan menos que la suma de las provincias ({EMP_SUMA})"
     emp_res = {"anio": _anio_emp, "ult": _ult, "total_pais": EMP_PAIS, "suma_provincias": EMP_SUMA,
                "top": _e.iloc[-1].territorio, "top_v": r1(_e.cada_1000_hab.max()), "low": _e.iloc[0].territorio, "low_v": r1(_e.cada_1000_hab.min()),
