@@ -403,7 +403,12 @@ const dmEdades = () => {
 // columnas de maternidad adolescente por provincia: llevan el primer y el último año de la DEIS (pct_2012, pct_2024...)
 const ADO_INI = "pct_" + nac.anio_ini, ADO_ULT = "pct_" + nac.anio_ult;
 const PI = R.piramide, JU = R.jubilaciones, HB = R.haberes, PIN = R.pensiones_invalidez, AU = R.auh, DS = R.desempleo;
-const EM = R.empresas;
+const EM = R.empresas, EMR = R.empleadores;
+// en cuántas jurisdicciones bajó y subió la cantidad de empleadores, y dónde casi no cambió (con tres o menos, por su nombre)
+const emrDonde = () => {
+  const en = (verbo, xs) => xs.length ? [`${verbo} en ${xs.length === 24 ? "las 24 jurisdicciones" : xs.length > 3 ? `${xs.length} de las 24 jurisdicciones` : lista(xs)}`] : [];
+  return lista([...en("bajó", EMR.bajan), ...en("subió", EMR.suben), ...en("casi no cambió", EMR.iguales)]);
+};
 // Petróleo y gas, y construcción y vivienda (etapa 18): resúmenes, ayudas y los textos que cambian con la vista de cada ficha
 // (el de la vista inicial va en TX, así se ve antes de que se dibuje el gráfico)
 const PG = R.petroleo, CN = R.construccion, VV = CN.viv;
@@ -825,6 +830,16 @@ const LEAD = {
       (N.length ? `${N.length > 1 ? "Las" : "La"} de ${lista(N)} ${N.length > 1 ? "pasan" : "pasa"} de 25% y no ${N.length > 1 ? "son confiables" : "es confiable"}. ` : "") +
       `Dos ciudades con valores parecidos pueden no ser distintas.`;
   },
+  // los empleadores (SRT, 27 de diciembre de 2026): por habitante, el cambio de un año o la serie del país. La cifra destacada ya dice el total
+  empresas: v => v === "serie"
+    ? `En ${EMR.mes} había ${n0(EMR.total)} empleadores con personal en el país, contra ${n0(EMR.total_prev)} un año antes. La cantidad más alta de la serie, que empieza en ` +
+      `${EMR.ini}, fue de ${n0(EMR.max)}, en ${EMR.max_mes}. Los primeros años muestran también cómo se sumaban los empleadores a un sistema que recién empezaba.`
+    : v === "var_12m"
+    ? `Entre ${EMR.mes_prev} y ${EMR.mes}, la cantidad de empleadores del país ${signo(EMR.var)}: ${n0(Math.abs(EMR.dif))} ${EMR.dif < 0 ? "menos" : "más"}, contando a cada uno una sola vez. ` +
+      `La cantidad ${emrDonde()}. ` + (EMR.var_min[1] < 0 ? `La mayor caída fue la de ${EMR.var_min[0]}, de ${pct(Math.abs(EMR.var_min[1]))}. ` : "") +
+      (EMR.var_max[1] > 0 ? `El mayor aumento fue el de ${EMR.var_max[0]}, de ${pct(EMR.var_max[1])}. ` : "") + `Una baja no equivale a la misma cantidad de cierres.`
+    : `Cada 1.000 habitantes, ${EMR.top} tenía ${n1(EMR.top_v)} empleadores${conVeces(EMR.top_v, EMR.pais_1000)}. Le seguía ${EMR.top2}, con ${n1(EMR.top2_v)}. ` +
+      `${EMR.low} tenía ${n1(EMR.low_v)}${conVeces(EMR.low_v, EMR.pais_1000)}. En doce meses, la cantidad ${emrDonde()}.`,
   // por tamaño o por sector (plan de mejora, etapa 4): el país y la más alta y la más baja de cada medida
   "empresas-tamano": v => v === "sec"
     ? `En ${EM.anio}, el ${pct(EM.sec_servicios)} de las empresas privadas con empleados del país eran de servicios, el ${pct(EM.sec_comercio)} de comercio, ` +
@@ -1624,7 +1639,7 @@ const TX = {
     (PPY.debajo.length ? `${lista(PPY.debajo)} ${PPY.debajo.length > 1 ? "crecen" : "crece"} menos que el país, así que ${PPY.debajo.length > 1 ? "pierden" : "pierde"} peso en el total` +
       (PPY.debajo.includes("Buenos Aires") && PPY.pba_pct_fin < PPY.pba_pct_hoy ? `. La provincia de Buenos Aires pasa de tener el ${pct(PPY.pba_pct_hoy)} de los habitantes del país al ${pct(PPY.pba_pct_fin)}.` : ".") : ""),
   // la cifra destacada ya dice el total y el promedio del país: el texto va a las provincias
-  empresas: `Cada 1.000 habitantes, ${EM.top} tenía ${n1(EM.top_v)} empresas privadas con empleados${conVeces(EM.top_v, EM.pais_1000)} y ${EM.low}, ${n1(EM.low_v)}${conVeces(EM.low_v, EM.pais_1000)}.`,
+  empresas: LEAD["empresas"]("cada_1000"),
   // la cifra destacada ya dice cuántas abrieron y cerraron: el texto empieza por las tasas
   dinamica: `En ${EM.ult}, la tasa de entrada, las empresas que abrieron sobre todas las activas en el año, fue de ${pct(EM.te)}, y la de salida, las que cerraron, de ${pct(EM.ts)}. Cada empresa cuenta una sola vez, en la provincia donde declara más personal. ` +
     `El cambio neto fue ${EM.neta >= 0 ? "positivo" : "negativo"}, de ${n1(Math.abs(EM.neta))} puntos, y ${EM.positivas < 12 ? "solo " : ""}${EM.positivas === 1 ? "una jurisdicción tuvo" : EM.positivas + " jurisdicciones tuvieron"} más aperturas que cierres. ` +
@@ -2100,9 +2115,9 @@ function lineas(el, cfg) {
   g.append("g").attr("class","grilla").call(marcas5(d3.axisLeft(y)).tickSize(-iw).tickFormat("")).call(a => a.select(".domain").remove());
   g.append("g").attr("class","eje").call(marcas5(d3.axisLeft(y)).tickFormat(cfg.yf || n0).tickSize(0).tickPadding(8)).call(a => a.select(".domain").remove());
   // en las series mensuales, un año en cada marca (en el celular, uno cada dos), y si son muchos años, uno cada dos o cada cuatro (etapa 25:
-  // el EMAE desde 2004 amontonaba 23 años)
+  // el EMAE desde 2004 amontonaba 23 años). En el celular, además, los que entran a 31 píxeles cada uno (los empleadores desde 1996, 27 de diciembre de 2026)
   const anios = d3.range(Math.ceil(x.domain()[0]), Math.floor(x.domain()[1]) + 1);
-  const paso = angosto ? Math.max(2, Math.ceil(anios.length / 6)) : Math.max(1, Math.ceil(anios.length / 12));
+  const paso = angosto ? Math.max(2, Math.ceil(anios.length / Math.min(6, Math.floor(iw / 31)))) : Math.max(1, Math.ceil(anios.length / 12));
   g.append("g").attr("class","eje").attr("transform",`translate(0,${ih})`).call(cfg.mensual
     ? d3.axisBottom(x).tickValues(anios.filter(v => v % paso === 0)).tickFormat(d3.format("d")).tickSizeOuter(0)
     : d3.axisBottom(x).tickValues(marcasAnio(x.ticks(angosto ? 4 : 7), iw)).tickFormat(d3.format("d")).tickSizeOuter(0));
@@ -4167,8 +4182,8 @@ const CLAVE = {
   "f-extranjeros": [n1(nv.xt_pais), `personas nacidas en otro país con DNI argentino cada 100 habitantes, ${nv.xt_corte}`, "cada 100 habitantes, en todo el país"],
   "f-fiscal": [pct(R.fiscal.mediana), `fue la mediana de la parte de sus ingresos que las provincias y CABA recaudaron por su cuenta en ${R.fiscal.anio}` +
     (Object.keys(R.fiscal.atrasadas).length ? `, sin ${lista(Object.keys(R.fiscal.atrasadas))}` : "") + `: la mitad quedó por debajo y la otra mitad, por encima`],
-  "f-empresas": [n0(EM.total_pais), `empresas privadas con personal en relación de dependencia había en el país en ${EM.anio}, cada una contada una sola vez (${n1(EM.pais_1000)} cada 1.000 habitantes)`,
-    `en todo el país, ${n1(EM.pais_1000)} cada 1.000 habitantes`],
+  "f-empresas": [n0(EMR.total), `empleadores, entre empresas y entidades con personal, había en el país en ${EMR.mes}, cada uno contado una sola vez (${n1(EMR.pais_1000)} cada 1.000 habitantes)`,
+    `en todo el país, ${n1(EMR.pais_1000)} cada 1.000 habitantes`],
   "f-dinamica-empresas": [n0(EM.ap), `empresas con empleados abrieron en ${EM.ult} y ${n0(EM.ci)} cerraron`, `abrieron en ${EM.ult} y ${n0(EM.ci)} cerraron`],
   "f-rotacion": [pct(RO.total), `de las personas asalariadas de los 31 aglomerados urbanos llevaba un año o menos en su empleo, entre el ${trim(RO.desde)} y el ${trim(RO.hasta)}`,
     "de los asalariados de 31 aglomerados urbanos llevaba un año o menos en su empleo"],
@@ -4208,7 +4223,7 @@ const EXTRA = {
   "x-vaca-muerta": ["f-hidro-provincias", pct(PG.vm_pct), `del petróleo del país salió de la formación Vaca Muerta entre ${PG.v_desde} y ${PG.v_hasta}`],
   "x-construccion-ytd": ["f-isac", pct(Math.abs(CN.isac_ytd.var)), `${CN.isac_ytd.var < 0 ? "cayó" : "creció"} la actividad de la construcción entre enero y ${MESES[CN.isac_ytd.mes - 1]} de ${CN.isac_ytd.anio}, frente a los mismos meses del año anterior`],
   "x-viviendas-construccion": ["f-vivienda", n0(CN.viv_abs.en_construccion), `viviendas estaban en construcción el día del Censo 2022, ${n1(VV.construccion_cada_1000)} cada 1.000`],
-  "x-emp-top": ["f-empresas", n1(EM.top_v), `empresas privadas con empleados cada 1.000 habitantes tenía ${EM.top} en ${EM.anio}, la jurisdicción con más. ${EM.low} tenía ${n1(EM.low_v)}`],
+  "x-emp-top": ["f-empresas", n1(EMR.top_v), `empleadores con personal cada 1.000 habitantes tenía ${EMR.top} en ${EMR.mes}, la jurisdicción con más. ${EMR.low} tenía ${n1(EMR.low_v)}`],
   "x-emp-saldo": ["f-dinamica-empresas", `${EM.positivas} de 24`, `jurisdicciones abrieron más empresas de las que cerraron en ${EM.ult}. En el país abrieron ${n1(EM.te)} y cerraron ${n1(EM.ts)} de cada 100`],
   "x-emp-negativos": ["f-dinamica-empresas", n0(EM.anios_negativos), `años con más cierres que aperturas de empresas desde ${EM.ini}, entre ellos ${lista(EM.ultimos_negativos.map(String))}`],
   // Curiosidades se quedó con cuatro fichas (etapa 6: glaciares y clima pasaron a Naturaleza y ambiente): la quinta tarjeta
@@ -5949,7 +5964,7 @@ const SERIE_CIFRA = {
   "f-empleo": () => provM("Asalariados privados registrados cada 100 habitantes", T.empleo_provincias, "cada_100", R.empleo.cada_100_pais, n1),
   "f-exportaciones": () => provM("Dólares exportados por habitante", T.exportaciones_provincias, "usd_por_habitante", nv.ex_pc_pais, n0),
   "f-fiscal": () => provM("Recursos propios, en % de los ingresos de cada provincia", T.fiscal_provincias, "autonomia", null, pct),
-  "f-empresas": () => provM("Empresas privadas con empleados cada 1.000 habitantes", T.empresas_provincias, "cada_1000_hab", EM.pais_1000, n1),
+  "f-empresas": () => provM("Empleadores con personal cada 1.000 habitantes", T.empleadores_provincias, "cada_1000_hab", EMR.pais_1000, n1),
   "x-emp-top": () => SERIE_CIFRA["f-empresas"](),
   "f-dinamica-empresas": () => serieM("Cambio neto de empresas por año: tasa de entrada menos tasa de salida", T.empresas_serie_pais.map(r => [r.anio, r.tasa_neta]), sg),
   "x-emp-saldo": () => SERIE_CIFRA["f-dinamica-empresas"](),
@@ -6272,7 +6287,7 @@ if (PAGINA !== "inicio") {
     "f-auh": ["auh", "asignacion universal"], "f-desempleo": ["desempleo"], "f-aprender": ["aprender"], "f-escolarizacion": ["escolarizacion", "secundaria"],
     "f-censo": ["cloacas", "agua red"], "f-cobertura": ["obra social", "prepaga", "cobertura de salud", "sin cobertura"], "f-dengue": ["dengue", "mosquito"], "f-vacunas": ["vacuna", "vacunas", "vacunacion", "sarampion", "triple viral"], "f-internet": ["internet"], "f-glaciares": ["glaciares"], "f-cumbres": ["montaña", "montañas", "cerro", "cerros", "cumbre", "cumbres", "aconcagua", "altura"], "f-receptivo": ["turistas", "turismo"], "f-isac": ["construccion"],
     "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne"], "f-vino": ["vino"], "f-yerba": ["yerba"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
-    "f-empresas": ["empresas"], "f-socios-que": ["que le vendemos", "que le compramos", "comparar paises"], "f-valor-kilo": ["valor por kilo", "precio por kilo", "dolares por kilo"], "f-mayoristas": ["precios mayoristas", "mayoristas", "ipim"], "f-sectores-empleo": ["empleo por sector", "productividad"], "f-canastas": ["canasta", "canasta basica"], "f-crianza": ["crianza", "canasta de crianza", "cuota alimentaria"], "f-industria": ["industria", "produccion industrial", "ipi", "mineria"], "f-socios": ["socios comerciales", "saldo con china", "comercio con brasil", "deficit comercial con"], "f-socios-hist": ["historia del comercio exterior", "socios comerciales desde 1986"], "f-emae": ["actividad economica", "emae"], "f-carceles": ["carceles", "presos"], "f-sin-condena": ["sin condena", "presos sin condena", "procesados", "prision preventiva"],
+    "f-empresas": ["empresas", "empleadores"], "f-socios-que": ["que le vendemos", "que le compramos", "comparar paises"], "f-valor-kilo": ["valor por kilo", "precio por kilo", "dolares por kilo"], "f-mayoristas": ["precios mayoristas", "mayoristas", "ipim"], "f-sectores-empleo": ["empleo por sector", "productividad"], "f-canastas": ["canasta", "canasta basica"], "f-crianza": ["crianza", "canasta de crianza", "cuota alimentaria"], "f-industria": ["industria", "produccion industrial", "ipi", "mineria"], "f-socios": ["socios comerciales", "saldo con china", "comercio con brasil", "deficit comercial con"], "f-socios-hist": ["historia del comercio exterior", "socios comerciales desde 1986"], "f-emae": ["actividad economica", "emae"], "f-carceles": ["carceles", "presos"], "f-sin-condena": ["sin condena", "presos sin condena", "procesados", "prision preventiva"],
     "f-coparticipacion": ["coparticipacion", "coparticipacion federal", "reparto de impuestos"],
     "f-sociedades": ["sociedades", "empresas nuevas", "crear empresas", "nuevas sociedades", "emprendimientos"],
     "f-medicos": ["medicos", "medicos por habitante", "cantidad de medicos", "medico"],

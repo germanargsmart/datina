@@ -162,14 +162,14 @@
     "SERIE_CIFRA.f-emae": "494eb19d",
     "SERIE_CIFRA.f-supermercados": "251373d3",
     "CLAVE.f-bcra": "2ab45be8",
-    "CLAVE.f-empresas": "508655bd",
+    "CLAVE.f-empresas": "4fec73ba",
     "CLAVE.f-empresas-tamano": "75d05c4c",
     "CLAVE.f-dinamica-empresas": "3557680e",
     "CLAVE.f-sociedades": "c5b30202",
-    "EXTRA.x-emp-top": "9b480491",
+    "EXTRA.x-emp-top": "d779b030",
     "EXTRA.x-emp-saldo": "0a994d8e",
     "EXTRA.x-emp-negativos": "9fe9219b",
-    "SERIE_CIFRA.f-empresas": "bfef18db",
+    "SERIE_CIFRA.f-empresas": "03c07171",
     "SERIE_CIFRA.x-emp-top": "2fed0984",
     "SERIE_CIFRA.f-dinamica-empresas": "ecb497a8",
     "SERIE_CIFRA.x-emp-saldo": "fd238873",
@@ -501,7 +501,7 @@
   },
   "pobreza": {
     "parte": "53fddd1a",
-    "LEAD.pobreza-aglomerados": "488755fb",
+    "LEAD.pobreza-aglomerados": "2031f8ae",
     "LEAD.telefonia": "a05f0bc2",
     "LEAD.tv-paga": "cf5ebd22",
     "TX.pobreza": "370a814b",
@@ -526,10 +526,10 @@
     "TX.salario-minimo": "606ebd44"
   },
   "empresas": {
-    "parte": "a32a3b5c",
+    "parte": "a7d8e126",
     "LEAD.empresas-tamano": "17e2ef22",
     "LEAD.sociedades": "d03a0a29",
-    "TX.empresas": "f3a716c7",
+    "LEAD.empresas": "cd8d1c22",
     "TX.dinamica": "c93ce39c"
   },
   "construccion": {

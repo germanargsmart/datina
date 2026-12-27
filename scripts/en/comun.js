@@ -179,10 +179,10 @@ EN.anotar("CLAVE", () => {
     })(),
     // Empresas (etapa 2)
     ...(() => {
-      const EM = R.empresas, SOC = R.sociedades;
+      const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades;
       return {
-        "f-empresas": [n0(EM.total_pais), `private companies with employees nationwide in ${EM.anio}, each counted only once ` +
-          `(${n1(EM.pais_1000)} per 1,000 residents)`, `nationwide, ${n1(EM.pais_1000)} per 1,000 residents`],
+        "f-empresas": [n0(EMR.total), `employers nationwide in ${per(EMR.mes)} (${n1(EMR.pais_1000)} per 1,000 residents), ` +
+          `counting each company or other entity with staff only once`, `nationwide, ${n1(EMR.pais_1000)} per 1,000 residents`],
         "f-empresas-tamano": [pct(EM.tam_micro), `of private manufacturing, trade and services companies nationwide were microenterprises in ` +
           `${EM.anio}`, `of manufacturing, trade and services companies nationwide were microenterprises in ${EM.anio}`],
         "f-dinamica-empresas": [n0(EM.ap), `companies with employees opened in ${EM.ult}, and ${n0(EM.ci)} closed`, `opened in ${EM.ult}, and ` +
@@ -624,8 +624,8 @@ EN.anotar("EXTRA", () => {
     "x-ocupados-construccion": ["f-empleo-construccion", pct(R.construccion.viv.pct_ocupados_construccion), `of employed people worked in ` +
       `construction in the 2022 census, registered or not`],
     // Empresas (etapa 2)
-    "x-emp-top": ["f-empresas", n1(R.empresas.top_v), `private companies with employees per 1,000 residents in ${nom(R.empresas.top)} in ` +
-      `${R.empresas.anio}, the most of any jurisdiction. ${nom(R.empresas.low)} had ${n1(R.empresas.low_v)}`],
+    "x-emp-top": ["f-empresas", n1(R.empleadores.top_v), `employers per 1,000 residents in ${nom(R.empleadores.top)} in ` +
+      `${per(R.empleadores.mes)}, the most of any jurisdiction. ${nom(R.empleadores.low)} had ${n1(R.empleadores.low_v)}`],
     "x-emp-saldo": ["f-dinamica-empresas", `${R.empresas.positivas} of 24`, `jurisdictions had more companies open than close in ` +
       `${R.empresas.ult}. Nationwide, ${n1(R.empresas.te)} opened and ${n1(R.empresas.ts)} closed for every 100 active companies`],
     "x-emp-negativos": ["f-dinamica-empresas", n0(R.empresas.anios_negativos), `${R.empresas.anios_negativos === 1 ? "year" : "years"} with more ` +
@@ -731,8 +731,8 @@ EN.anotar("SERIE_CIFRA", () => ({
   "f-vivienda": "Households that rent, %, 2022 census",
   "x-viviendas-construccion": "Homes under construction per 1,000 homes, 2022 census",
   // Empresas (etapa 2)
-  "f-empresas": "Private companies with employees per 1,000 residents",
-  "x-emp-top": "Private companies with employees per 1,000 residents",
+  "f-empresas": "Employers per 1,000 residents",
+  "x-emp-top": "Employers per 1,000 residents",
   "f-dinamica-empresas": "Net change in companies per year (entry rate minus exit rate)",
   "x-emp-saldo": "Net change in companies per year (entry rate minus exit rate)",
   "x-emp-negativos": "Net change in companies per year (entry rate minus exit rate)",

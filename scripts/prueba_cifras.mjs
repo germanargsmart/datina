@@ -47,7 +47,7 @@ const EXCEPCIONES = {
   "f-salario-real": "es la variación de los últimos doce meses del índice del gráfico: «Ver tabla» la da con dos decimales y signo",
   "f-escolarizacion": PAIS,
   "f-inversion-educativa": PAIS,
-  "f-empresas": "el gráfico muestra las empresas cada 1.000 habitantes de cada provincia y la tabla, la cantidad de cada una: el total del país va en el texto",
+  "f-empresas": "el gráfico muestra los empleadores cada 1.000 habitantes de cada provincia y la tabla, la cantidad en cada una: el total del país, que cuenta a cada uno una sola vez, va en la vista «Serie del país»",
   "f-hogares": "es el índice de la demanda eléctrica del gráfico en su último año menos 100",
   "f-electricidad-sectores": "el gráfico muestra la demanda por habitante de cada provincia, y la cifra, la parte de la electricidad del país que usan las industrias y los grandes comercios, que el texto explica",
   "f-meses": "compara dos barras del gráfico, enero y abril: es la diferencia entre las dos, en porcentaje",

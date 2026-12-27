@@ -458,6 +458,17 @@
    ]
   },
   {
+   "id": "org:srt",
+   "nombre": "Superintendencia de Riesgos del Trabajo",
+   "sigla": "SRT",
+   "depende": "Secretaría de Trabajo, Ministerio de Capital Humano",
+   "url": "https://www.srt.gob.ar/estadisticas/cf_serie_historica_up.php",
+   "alias": [
+    "Superintendencia de Riesgos del Trabajo (SRT)",
+    "SRT"
+   ]
+  },
+  {
    "id": "org:ofethus",
    "nombre": "Observatorio Federal de Talento Humano en Salud",
    "sigla": "OFETHuS",
@@ -2259,6 +2270,28 @@
     "contiene": "(CRUDO / \"oede_empresas_provincias.xlsx\").write_bytes(datos)"
    },
    "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
+  },
+  {
+   "id": "ds:srt_empleadores_ubicacion_personal.xlsx",
+   "nombre": "Empleadores por jurisdicción donde declaran al personal, por mes",
+   "fuente": "org:srt",
+   "ruta": "datos/crudo/srt_empleadores_ubicacion_personal.xlsx",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"srt_empleadores_ubicacion_personal.xlsx\": SRT_UP + \"Persona%20Trabajadora%20-%20UP.xlsx\""
+   },
+   "url": "https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Persona%20Trabajadora%20-%20UP.xlsx"
+  },
+  {
+   "id": "ds:srt_empleadores_domicilio_fiscal.xlsx",
+   "nombre": "Empleadores por jurisdicción del domicilio fiscal y total del país, por mes",
+   "fuente": "org:srt",
+   "ruta": "datos/crudo/srt_empleadores_domicilio_fiscal.xlsx",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "\"srt_empleadores_domicilio_fiscal.xlsx\": SRT_UP + \"Fiscal%20-%20UP.xlsx\""
+   },
+   "url": "https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Fiscal%20-%20UP.xlsx"
   },
   {
    "id": "ds:oede_remuneraciones_provincias.csv",
@@ -4574,19 +4607,47 @@
   },
   {
    "tipo": "alimenta",
-   "de": "ds:oede_empresas_provincias.xlsx",
+   "de": "ds:srt_empleadores_ubicacion_personal.xlsx",
    "a": "f-empresas",
    "evidencia": [
     {
      "archivo": "scripts/02_procesar.py",
-     "contiene": "_xo = pd.ExcelFile(CRUDO / \"oede_empresas_provincias.xlsx\")"
+     "contiene": "srt_p, _ = srt_cuadro(\"srt_empleadores_ubicacion_personal.xlsx\", \"Cuadro 6.2\")"
     },
     {
      "archivo": "scripts/02_procesar.py",
-     "contiene": "\"empresas_provincias\": empresas"
+     "contiene": "\"empleadores_provincias\": empleadores,"
     }
    ],
-   "tabla": "empresas_provincias"
+   "tabla": "empleadores_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:srt_empleadores_domicilio_fiscal.xlsx",
+   "a": "f-empresas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "srt_f, srt_t = srt_cuadro(\"srt_empleadores_domicilio_fiscal.xlsx\", \"Cuadro 3.2\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empleadores_pais\": empleadores_pais,"
+    }
+   ],
+   "tabla": "empleadores_pais"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_proyecciones_provincias.csv",
+   "a": "f-empresas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "empleadores[\"cada_1000_hab\"] = (empleadores.empleadores / empleadores.codigo_indec.map(POB_SRT) * 1000).round(4)"
+    }
+   ],
+   "tabla": "empleadores_provincias"
   },
   {
    "tipo": "alimenta",
@@ -4611,7 +4672,7 @@
   {
    "tipo": "alimenta",
    "de": "ds:indec_proyecciones_provincias.csv",
-   "a": "f-empresas",
+   "a": "f-dinamica-empresas",
    "evidencia": [
     {
      "archivo": "scripts/02_procesar.py",
@@ -11066,7 +11127,8 @@
   },
   "f-empresas": {
    "variables": [
-    "empresas_privadas_cada_1000_habitantes"
+    "empleadores_cada_1000_habitantes",
+    "empleadores_con_personal"
    ]
   },
   "f-empresas-tamano": {

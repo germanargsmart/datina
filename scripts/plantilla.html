@@ -750,18 +750,24 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="empresas">
     <h2>Sector privado</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántas empresas abren y cierran?">¿Cuántas empresas privadas hay en cada provincia y cuántas abren y cierran?</p>
-      <p>Las fichas cuentan las empresas privadas que declaran personal en relación de dependencia ante la seguridad social: cuántas hay en cada provincia en relación con su población y cuántas abren y cierran cada año en el país desde {{empresas.ini}}. Por provincia, muestran también el saldo entre aperturas y cierres del último año. No incluyen a quienes trabajan por su cuenta sin empleados.</p>
+      <p class="pregunta" data-corta="¿Cuántas empresas abren y cierran?">¿Cuántos empleadores hay en cada provincia y cuántas empresas abren y cierran?</p>
+      <p>La primera ficha cuenta a los empleadores, las empresas y entidades con personal que tienen cobertura de riesgos del trabajo: cuántos hay en cada provincia en relación con su población y cómo cambió la cantidad en el último año. Es el registro más reciente. Las dos que siguen salen de otro, el de la seguridad social, que se publica más tarde y cuenta solo empresas privadas: de qué sector y de qué tamaño son, y cuántas abren y cierran cada año en el país desde {{empresas.ini}}. Ninguna incluye a quienes trabajan por su cuenta sin empleados.</p>
     </div>
     <!--EXPLICADOR:empresas-->
 
     <article class="ficha" id="f-empresas">
-      <h2>¿Cuántas empresas privadas hay en cada provincia?</h2>
-      <p class="ficha-sub">Empresas privadas con personal en relación de dependencia, cada 1.000 habitantes, según la provincia donde cada una tiene más personal, {{empresas.anio}}</p>
+      <h2>¿Cuántos empleadores hay en cada provincia?</h2>
+      <p class="ficha-sub">Empresas y entidades con personal en relación de dependencia, contadas en cada provincia donde lo declaran, {{empleadores.mes}}</p>
+      <div class="conmutador" role="group" aria-label="Medida" data-g="empresas" style="--n:3">
+        <button type="button" data-m="cada_1000" aria-pressed="true">Cada 1.000 habitantes</button>
+        <button type="button" data-m="var_12m" aria-pressed="false">Variación en un año</button>
+        <button type="button" data-m="serie" aria-pressed="false">Evolución del país</button>
+      </div>
+      <p class="clave-color" id="clave-empresas" hidden><span class="c-bueno">En verde</span>, donde la cantidad de empleadores creció. <span class="c-malo">En rojo</span>, donde cayó.</p>
       <div class="grafico" data-g="empresas" data-forma="barras"></div>
       <p class="lead" data-t="empresas"></p>
       <p class="nota" data-t="empresas-nota"></p>
-      <div class="pie"><span>Fuente: Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA)</span><a href="datos/empresas_provincias.csv" download>Descargar tabla (CSV)</a></div>
+      <div class="pie"><span>Fuentes: Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población</span><a href="datos/empleadores_provincias.csv" download>Por provincia (CSV)</a><a href="datos/empleadores_pais.csv" download>Total del país, por mes (CSV)</a></div>
     </article>
 
     <!-- las empresas por tamaño y por sector (plan de mejora, etapa 4, 27 de octubre de 2026): cuadros 1 y 3 del OEDE -->
@@ -790,7 +796,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="grafico" data-g="dinamica" data-forma="lineas"></div>
       <p class="lead" data-t="dinamica"></p>
       <p class="nota" data-t="dinamica-nota"></p>
-      <div class="pie"><span>Fuente: Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA)</span><a href="datos/empresas_serie_pais.csv" download>Descargar tabla (CSV)</a></div>
+      <div class="pie"><span>Fuente: Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA)</span><a href="datos/empresas_serie_pais.csv" download>Serie del país (CSV)</a><a href="datos/empresas_provincias.csv" download>Por provincia (CSV)</a></div>
     </article>
 
     <!-- las sociedades nuevas (plan de mejora, sección 10, aprobada por el autor el 28 de octubre de 2026): del Registro Nacional de Sociedades -->

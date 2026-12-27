@@ -19685,30 +19685,6 @@ AGLO,31 aglomerados urbanos,1S2026,pobreza_0_17_31_aglomerados,45.2,% de persona
 00,Argentina,1998-03,riesgo_pais_pb,397.0,puntos básicos,"JP Morgan (EMBIG), vía el Banco Central de Reserva del Perú y ArgentinaDatos"
 00,Argentina,1998-02,riesgo_pais_pb,421.0,puntos básicos,"JP Morgan (EMBIG), vía el Banco Central de Reserva del Perú y ArgentinaDatos"
 00,Argentina,1998-01,riesgo_pais_pb,489.0,puntos básicos,"JP Morgan (EMBIG), vía el Banco Central de Reserva del Perú y ArgentinaDatos"
-02,CABA,2024,empresas_privadas_cada_1000_habitantes,37.25,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-06,Buenos Aires,2024,empresas_privadas_cada_1000_habitantes,8.88,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-10,Catamarca,2024,empresas_privadas_cada_1000_habitantes,6.5,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-14,Córdoba,2024,empresas_privadas_cada_1000_habitantes,13.0,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-18,Corrientes,2024,empresas_privadas_cada_1000_habitantes,6.31,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-22,Chaco,2024,empresas_privadas_cada_1000_habitantes,6.92,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-26,Chubut,2024,empresas_privadas_cada_1000_habitantes,11.92,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-30,Entre Ríos,2024,empresas_privadas_cada_1000_habitantes,11.25,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-34,Formosa,2024,empresas_privadas_cada_1000_habitantes,3.63,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-38,Jujuy,2024,empresas_privadas_cada_1000_habitantes,5.72,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-42,La Pampa,2024,empresas_privadas_cada_1000_habitantes,15.89,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-46,La Rioja,2024,empresas_privadas_cada_1000_habitantes,6.31,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-50,Mendoza,2024,empresas_privadas_cada_1000_habitantes,10.67,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-54,Misiones,2024,empresas_privadas_cada_1000_habitantes,6.96,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-58,Neuquén,2024,empresas_privadas_cada_1000_habitantes,12.15,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-62,Río Negro,2024,empresas_privadas_cada_1000_habitantes,11.82,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-66,Salta,2024,empresas_privadas_cada_1000_habitantes,6.08,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-70,San Juan,2024,empresas_privadas_cada_1000_habitantes,7.61,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-74,San Luis,2024,empresas_privadas_cada_1000_habitantes,8.39,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-78,Santa Cruz,2024,empresas_privadas_cada_1000_habitantes,10.98,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-82,Santa Fe,2024,empresas_privadas_cada_1000_habitantes,13.44,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-86,Santiago del Estero,2024,empresas_privadas_cada_1000_habitantes,4.89,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-90,Tucumán,2024,empresas_privadas_cada_1000_habitantes,6.17,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
-94,Tierra del Fuego,2024,empresas_privadas_cada_1000_habitantes,12.32,empresas,"OEDE, Secretaría de Trabajo (SIPA)"
 02,CABA,2024,microempresas_pct_empresas_industria_comercio_servicios,65.52,% de las empresas,"OEDE, Secretaría de Trabajo (SIPA)"
 06,Buenos Aires,2024,microempresas_pct_empresas_industria_comercio_servicios,64.11,% de las empresas,"OEDE, Secretaría de Trabajo (SIPA)"
 10,Catamarca,2024,microempresas_pct_empresas_industria_comercio_servicios,60.04,% de las empresas,"OEDE, Secretaría de Trabajo (SIPA)"
@@ -19733,6 +19709,393 @@ AGLO,31 aglomerados urbanos,1S2026,pobreza_0_17_31_aglomerados,45.2,% de persona
 86,Santiago del Estero,2024,microempresas_pct_empresas_industria_comercio_servicios,64.49,% de las empresas,"OEDE, Secretaría de Trabajo (SIPA)"
 90,Tucumán,2024,microempresas_pct_empresas_industria_comercio_servicios,61.23,% de las empresas,"OEDE, Secretaría de Trabajo (SIPA)"
 94,Tierra del Fuego,2024,microempresas_pct_empresas_industria_comercio_servicios,53.22,% de las empresas,"OEDE, Secretaría de Trabajo (SIPA)"
+02,CABA,2026-09,empleadores_cada_1000_habitantes,38.7076,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+06,Buenos Aires,2026-09,empleadores_cada_1000_habitantes,9.0978,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+10,Catamarca,2026-09,empleadores_cada_1000_habitantes,6.5153,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+14,Córdoba,2026-09,empleadores_cada_1000_habitantes,11.9161,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+18,Corrientes,2026-09,empleadores_cada_1000_habitantes,6.4659,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+22,Chaco,2026-09,empleadores_cada_1000_habitantes,6.3989,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+26,Chubut,2026-09,empleadores_cada_1000_habitantes,11.7348,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+30,Entre Ríos,2026-09,empleadores_cada_1000_habitantes,11.1042,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+34,Formosa,2026-09,empleadores_cada_1000_habitantes,3.5428,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+38,Jujuy,2026-09,empleadores_cada_1000_habitantes,5.3442,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+42,La Pampa,2026-09,empleadores_cada_1000_habitantes,16.1758,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+46,La Rioja,2026-09,empleadores_cada_1000_habitantes,5.5103,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+50,Mendoza,2026-09,empleadores_cada_1000_habitantes,9.7031,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+54,Misiones,2026-09,empleadores_cada_1000_habitantes,6.3357,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+58,Neuquén,2026-09,empleadores_cada_1000_habitantes,13.1072,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+62,Río Negro,2026-09,empleadores_cada_1000_habitantes,11.8031,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+66,Salta,2026-09,empleadores_cada_1000_habitantes,5.6076,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+70,San Juan,2026-09,empleadores_cada_1000_habitantes,7.4547,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+74,San Luis,2026-09,empleadores_cada_1000_habitantes,8.3047,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+78,Santa Cruz,2026-09,empleadores_cada_1000_habitantes,10.4298,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+82,Santa Fe,2026-09,empleadores_cada_1000_habitantes,12.8111,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+86,Santiago del Estero,2026-09,empleadores_cada_1000_habitantes,4.7428,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+90,Tucumán,2026-09,empleadores_cada_1000_habitantes,5.7926,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+94,Tierra del Fuego,2026-09,empleadores_cada_1000_habitantes,12.0278,empleadores cada 1.000 habitantes,Superintendencia de Riesgos del Trabajo e INDEC
+00,Argentina,1996-07,empleadores_con_personal,318723.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1996-08,empleadores_con_personal,331789.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1996-09,empleadores_con_personal,337432.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1996-10,empleadores_con_personal,340906.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1996-11,empleadores_con_personal,343505.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1996-12,empleadores_con_personal,344775.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-01,empleadores_con_personal,344476.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-02,empleadores_con_personal,345122.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-03,empleadores_con_personal,346572.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-04,empleadores_con_personal,347071.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-05,empleadores_con_personal,347071.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-06,empleadores_con_personal,349408.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-07,empleadores_con_personal,348885.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-08,empleadores_con_personal,349595.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-09,empleadores_con_personal,350862.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-10,empleadores_con_personal,351402.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-11,empleadores_con_personal,352859.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1997-12,empleadores_con_personal,352972.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-01,empleadores_con_personal,352632.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-02,empleadores_con_personal,352340.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-03,empleadores_con_personal,352409.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-04,empleadores_con_personal,352165.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-05,empleadores_con_personal,349211.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-06,empleadores_con_personal,350225.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-07,empleadores_con_personal,349571.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-08,empleadores_con_personal,350121.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-09,empleadores_con_personal,351480.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-10,empleadores_con_personal,352309.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-11,empleadores_con_personal,351828.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1998-12,empleadores_con_personal,351825.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-01,empleadores_con_personal,350543.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-02,empleadores_con_personal,350077.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-03,empleadores_con_personal,349476.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-04,empleadores_con_personal,348458.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-05,empleadores_con_personal,350371.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-06,empleadores_con_personal,351480.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-07,empleadores_con_personal,350871.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-08,empleadores_con_personal,350809.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-09,empleadores_con_personal,351308.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-10,empleadores_con_personal,351199.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-11,empleadores_con_personal,350625.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,1999-12,empleadores_con_personal,350560.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-01,empleadores_con_personal,349325.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-02,empleadores_con_personal,348157.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-03,empleadores_con_personal,349023.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-04,empleadores_con_personal,347804.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-05,empleadores_con_personal,347791.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-06,empleadores_con_personal,347447.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-07,empleadores_con_personal,346301.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-08,empleadores_con_personal,346613.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-09,empleadores_con_personal,347791.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-10,empleadores_con_personal,348867.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-11,empleadores_con_personal,350116.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2000-12,empleadores_con_personal,350920.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-01,empleadores_con_personal,350849.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-02,empleadores_con_personal,349105.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-03,empleadores_con_personal,349498.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-04,empleadores_con_personal,347187.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-05,empleadores_con_personal,337386.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-06,empleadores_con_personal,346965.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-07,empleadores_con_personal,346562.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-08,empleadores_con_personal,343961.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-09,empleadores_con_personal,342257.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-10,empleadores_con_personal,340234.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-11,empleadores_con_personal,334892.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2001-12,empleadores_con_personal,330276.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-01,empleadores_con_personal,325189.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-02,empleadores_con_personal,318103.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-03,empleadores_con_personal,312796.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-04,empleadores_con_personal,307199.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-05,empleadores_con_personal,302772.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-06,empleadores_con_personal,301171.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-07,empleadores_con_personal,302334.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-08,empleadores_con_personal,301101.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-09,empleadores_con_personal,302304.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-10,empleadores_con_personal,303612.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-11,empleadores_con_personal,306015.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2002-12,empleadores_con_personal,308423.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-01,empleadores_con_personal,310353.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-02,empleadores_con_personal,313125.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-03,empleadores_con_personal,315311.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-04,empleadores_con_personal,317404.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-05,empleadores_con_personal,321443.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-06,empleadores_con_personal,325309.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-07,empleadores_con_personal,326545.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-08,empleadores_con_personal,332432.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-09,empleadores_con_personal,336907.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-10,empleadores_con_personal,342777.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-11,empleadores_con_personal,348141.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2003-12,empleadores_con_personal,350383.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-01,empleadores_con_personal,357370.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-02,empleadores_con_personal,360157.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-03,empleadores_con_personal,361732.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-04,empleadores_con_personal,363825.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-05,empleadores_con_personal,366790.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-06,empleadores_con_personal,370235.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-07,empleadores_con_personal,371795.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-08,empleadores_con_personal,375730.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-09,empleadores_con_personal,380246.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-10,empleadores_con_personal,383940.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-11,empleadores_con_personal,386414.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2004-12,empleadores_con_personal,389834.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-01,empleadores_con_personal,393916.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-02,empleadores_con_personal,396571.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-03,empleadores_con_personal,398939.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-04,empleadores_con_personal,401500.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-05,empleadores_con_personal,403548.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-06,empleadores_con_personal,407639.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-07,empleadores_con_personal,411350.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-08,empleadores_con_personal,414926.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-09,empleadores_con_personal,419833.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-10,empleadores_con_personal,423690.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-11,empleadores_con_personal,427401.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2005-12,empleadores_con_personal,431282.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-01,empleadores_con_personal,435742.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-02,empleadores_con_personal,438454.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-03,empleadores_con_personal,439741.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-04,empleadores_con_personal,441392.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-05,empleadores_con_personal,444161.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-06,empleadores_con_personal,447095.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-07,empleadores_con_personal,449902.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-08,empleadores_con_personal,453368.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-09,empleadores_con_personal,456913.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-10,empleadores_con_personal,460154.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-11,empleadores_con_personal,463458.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2006-12,empleadores_con_personal,474318.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-01,empleadores_con_personal,468457.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-02,empleadores_con_personal,471075.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-03,empleadores_con_personal,472082.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-04,empleadores_con_personal,472646.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-05,empleadores_con_personal,474761.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-06,empleadores_con_personal,475999.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-07,empleadores_con_personal,479354.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-08,empleadores_con_personal,482387.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-09,empleadores_con_personal,485886.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-10,empleadores_con_personal,488913.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-11,empleadores_con_personal,492402.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2007-12,empleadores_con_personal,495626.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-01,empleadores_con_personal,496343.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-02,empleadores_con_personal,495101.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-03,empleadores_con_personal,498060.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-04,empleadores_con_personal,498702.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-05,empleadores_con_personal,499871.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-06,empleadores_con_personal,502863.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-07,empleadores_con_personal,504213.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-08,empleadores_con_personal,505448.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-09,empleadores_con_personal,507936.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-10,empleadores_con_personal,510868.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-11,empleadores_con_personal,513887.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2008-12,empleadores_con_personal,514455.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-01,empleadores_con_personal,514133.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-02,empleadores_con_personal,513306.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-03,empleadores_con_personal,511066.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-04,empleadores_con_personal,509938.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-05,empleadores_con_personal,509702.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-06,empleadores_con_personal,508803.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-07,empleadores_con_personal,508310.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-08,empleadores_con_personal,507688.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-09,empleadores_con_personal,506756.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-10,empleadores_con_personal,507925.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-11,empleadores_con_personal,509624.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2009-12,empleadores_con_personal,509686.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-01,empleadores_con_personal,509904.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-02,empleadores_con_personal,508671.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-03,empleadores_con_personal,508834.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-04,empleadores_con_personal,509830.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-05,empleadores_con_personal,509985.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-06,empleadores_con_personal,511357.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-07,empleadores_con_personal,512491.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-08,empleadores_con_personal,513677.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-09,empleadores_con_personal,515706.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-10,empleadores_con_personal,517222.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-11,empleadores_con_personal,518856.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2010-12,empleadores_con_personal,520385.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-01,empleadores_con_personal,520567.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-02,empleadores_con_personal,520973.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-03,empleadores_con_personal,521080.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-04,empleadores_con_personal,520904.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-05,empleadores_con_personal,522491.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-06,empleadores_con_personal,524472.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-07,empleadores_con_personal,525244.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-08,empleadores_con_personal,526740.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-09,empleadores_con_personal,528382.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-10,empleadores_con_personal,531340.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-11,empleadores_con_personal,534805.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2011-12,empleadores_con_personal,537879.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-01,empleadores_con_personal,539487.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-02,empleadores_con_personal,540282.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-03,empleadores_con_personal,539421.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-04,empleadores_con_personal,537110.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-05,empleadores_con_personal,536598.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-06,empleadores_con_personal,535018.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-07,empleadores_con_personal,535910.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-08,empleadores_con_personal,534078.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-09,empleadores_con_personal,533826.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-10,empleadores_con_personal,534770.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-11,empleadores_con_personal,536460.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2012-12,empleadores_con_personal,537415.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-01,empleadores_con_personal,537315.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-02,empleadores_con_personal,537841.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-03,empleadores_con_personal,537103.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-04,empleadores_con_personal,536070.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-05,empleadores_con_personal,535731.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-06,empleadores_con_personal,532304.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-07,empleadores_con_personal,532306.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-08,empleadores_con_personal,533083.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-09,empleadores_con_personal,532173.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-10,empleadores_con_personal,532843.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-11,empleadores_con_personal,533732.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2013-12,empleadores_con_personal,533861.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-01,empleadores_con_personal,535385.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-02,empleadores_con_personal,535715.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-03,empleadores_con_personal,533480.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-04,empleadores_con_personal,529754.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-05,empleadores_con_personal,529206.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-06,empleadores_con_personal,528015.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-07,empleadores_con_personal,528395.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-08,empleadores_con_personal,528952.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-09,empleadores_con_personal,529353.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-10,empleadores_con_personal,529478.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-11,empleadores_con_personal,528870.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2014-12,empleadores_con_personal,529078.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-01,empleadores_con_personal,530990.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-02,empleadores_con_personal,531394.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-03,empleadores_con_personal,530958.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-04,empleadores_con_personal,528269.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-05,empleadores_con_personal,528389.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-06,empleadores_con_personal,528258.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-07,empleadores_con_personal,529097.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-08,empleadores_con_personal,530091.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-09,empleadores_con_personal,530528.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-10,empleadores_con_personal,531998.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-11,empleadores_con_personal,533710.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2015-12,empleadores_con_personal,533107.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-01,empleadores_con_personal,533636.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-02,empleadores_con_personal,533912.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-03,empleadores_con_personal,533023.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-04,empleadores_con_personal,530943.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-05,empleadores_con_personal,528980.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-06,empleadores_con_personal,528864.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-07,empleadores_con_personal,527802.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-08,empleadores_con_personal,528451.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-09,empleadores_con_personal,530339.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-10,empleadores_con_personal,530750.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-11,empleadores_con_personal,531256.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2016-12,empleadores_con_personal,530714.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-01,empleadores_con_personal,531222.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-02,empleadores_con_personal,532507.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-03,empleadores_con_personal,530502.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-04,empleadores_con_personal,527764.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-05,empleadores_con_personal,526868.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-06,empleadores_con_personal,528461.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-07,empleadores_con_personal,527589.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-08,empleadores_con_personal,528701.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-09,empleadores_con_personal,529179.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-10,empleadores_con_personal,530897.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-11,empleadores_con_personal,531892.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2017-12,empleadores_con_personal,532183.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-01,empleadores_con_personal,530519.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-02,empleadores_con_personal,530821.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-03,empleadores_con_personal,530027.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-04,empleadores_con_personal,527584.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-05,empleadores_con_personal,525729.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-06,empleadores_con_personal,523764.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-07,empleadores_con_personal,523094.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-08,empleadores_con_personal,523284.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-09,empleadores_con_personal,523159.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-10,empleadores_con_personal,521948.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-11,empleadores_con_personal,521899.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2018-12,empleadores_con_personal,520748.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-01,empleadores_con_personal,520205.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-02,empleadores_con_personal,520933.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-03,empleadores_con_personal,519386.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-04,empleadores_con_personal,514846.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-05,empleadores_con_personal,513659.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-06,empleadores_con_personal,512340.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-07,empleadores_con_personal,510372.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-08,empleadores_con_personal,510442.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-09,empleadores_con_personal,511244.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-10,empleadores_con_personal,511058.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-11,empleadores_con_personal,510078.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2019-12,empleadores_con_personal,508206.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-01,empleadores_con_personal,508664.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-02,empleadores_con_personal,508187.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-03,empleadores_con_personal,507212.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-04,empleadores_con_personal,504159.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-05,empleadores_con_personal,500317.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-06,empleadores_con_personal,498932.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-07,empleadores_con_personal,497623.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-08,empleadores_con_personal,494795.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-09,empleadores_con_personal,494244.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-10,empleadores_con_personal,494434.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-11,empleadores_con_personal,493317.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2020-12,empleadores_con_personal,491636.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-01,empleadores_con_personal,491814.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-02,empleadores_con_personal,490581.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-03,empleadores_con_personal,490701.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-04,empleadores_con_personal,490708.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-05,empleadores_con_personal,490657.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-06,empleadores_con_personal,489327.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-07,empleadores_con_personal,488138.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-08,empleadores_con_personal,488246.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-09,empleadores_con_personal,486782.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-10,empleadores_con_personal,489789.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-11,empleadores_con_personal,490344.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2021-12,empleadores_con_personal,491169.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-01,empleadores_con_personal,493661.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-02,empleadores_con_personal,495091.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-03,empleadores_con_personal,495831.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-04,empleadores_con_personal,495458.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-05,empleadores_con_personal,496194.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-06,empleadores_con_personal,497482.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-07,empleadores_con_personal,498839.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-08,empleadores_con_personal,500716.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-09,empleadores_con_personal,502973.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-10,empleadores_con_personal,504242.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-11,empleadores_con_personal,506307.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2022-12,empleadores_con_personal,507162.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-01,empleadores_con_personal,510534.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-02,empleadores_con_personal,511615.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-03,empleadores_con_personal,512159.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-04,empleadores_con_personal,510340.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-05,empleadores_con_personal,509941.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-06,empleadores_con_personal,510298.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-07,empleadores_con_personal,511152.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-08,empleadores_con_personal,511501.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-09,empleadores_con_personal,512047.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-10,empleadores_con_personal,513095.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-11,empleadores_con_personal,512357.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2023-12,empleadores_con_personal,513650.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-01,empleadores_con_personal,514204.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-02,empleadores_con_personal,512828.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-03,empleadores_con_personal,511025.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-04,empleadores_con_personal,506682.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-05,empleadores_con_personal,504425.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-06,empleadores_con_personal,503129.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-07,empleadores_con_personal,501584.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-08,empleadores_con_personal,501559.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-09,empleadores_con_personal,501759.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-10,empleadores_con_personal,501185.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-11,empleadores_con_personal,500542.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2024-12,empleadores_con_personal,500141.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-01,empleadores_con_personal,501335.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-02,empleadores_con_personal,501083.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-03,empleadores_con_personal,500112.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-04,empleadores_con_personal,498433.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-05,empleadores_con_personal,498284.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-06,empleadores_con_personal,497401.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-07,empleadores_con_personal,495542.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-08,empleadores_con_personal,494281.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-09,empleadores_con_personal,493280.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-10,empleadores_con_personal,492319.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-11,empleadores_con_personal,491041.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2025-12,empleadores_con_personal,490162.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2026-01,empleadores_con_personal,488177.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2026-02,empleadores_con_personal,487920.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2026-03,empleadores_con_personal,485909.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2026-04,empleadores_con_personal,484095.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2026-05,empleadores_con_personal,481724.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2026-06,empleadores_con_personal,481015.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2026-07,empleadores_con_personal,480067.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2026-08,empleadores_con_personal,479928.0,empleadores,Superintendencia de Riesgos del Trabajo
+00,Argentina,2026-09,empleadores_con_personal,479495.0,empleadores,Superintendencia de Riesgos del Trabajo
 02,CABA,2005,recursos_propios_pct_ingresos,85.1543,%,"Ministerio de Economía, cuentas provinciales (esquema AIF)"
 02,CABA,2006,recursos_propios_pct_ingresos,86.3485,%,"Ministerio de Economía, cuentas provinciales (esquema AIF)"
 02,CABA,2007,recursos_propios_pct_ingresos,86.4306,%,"Ministerio de Economía, cuentas provinciales (esquema AIF)"

@@ -4,11 +4,25 @@
 // fijos de las fichas y de la página van en scripts/en/textos.json. Solo textos: los gráficos son los del castellano, que leen sus rótulos y
 // sus cuadros de TXP.empresas.
 (() => {
-const {nom, frente} = EN;
+const {nom, frente, per, cambio, lista} = EN;
+// dónde bajó y dónde subió la cantidad de empleadores (emrDonde en datina.js)
+const donde = E => {
+  const en = (verbo, xs) => xs.length ? [`${verbo} in ${xs.length === 24 ? "all 24 jurisdictions" : xs.length > 3 ? `${xs.length} of the 24 jurisdictions` : lista(xs.map(nom))}`] : [];
+  return lista([...en("fell", E.bajan), ...en("rose", E.suben), ...en("barely changed", E.iguales)]);
+};
 // las interpretaciones de las fichas que están en el núcleo (LEAD en datina.js: TX las toma de ahí y las lee también la lupa)
 EN.anotar("LEAD", () => {
-  const EM = R.empresas, SOC = R.sociedades;
+  const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades;
   return {
+    empresas: v => v === "serie"
+      ? `In ${per(EMR.mes)}, there were ${n0(EMR.total)} employers nationwide, compared with ${n0(EMR.total_prev)} a year earlier. The highest number in the ` +
+        `series, which starts in ${per(EMR.ini)}, was ${n0(EMR.max)}, in ${per(EMR.max_mes)}. The first years also reflect employers joining a system that had just been created.`
+      : v === "var_12m"
+      ? `The number of employers nationwide ${cambio(EMR.var)} between ${per(EMR.mes_prev)} and ${per(EMR.mes)}: ${n0(Math.abs(EMR.dif))} ${EMR.dif < 0 ? "fewer" : "more"}, counting each one only once. ` +
+        `The number ${donde(EMR)}. ` + (EMR.var_min[1] < 0 ? `The largest drop was in ${nom(EMR.var_min[0])}, ${pct(Math.abs(EMR.var_min[1]))}. ` : "") +
+        (EMR.var_max[1] > 0 ? `The largest increase was in ${nom(EMR.var_max[0])}, ${pct(EMR.var_max[1])}. ` : "") + `The size of a drop is not the number of employers that closed.`
+      : `${nom(EMR.top)} had ${n1(EMR.top_v)} employers per 1,000 residents${frente(EMR.top_v, EMR.pais_1000)}. ${nom(EMR.top2)} was next, with ${n1(EMR.top2_v)}. ` +
+        `${nom(EMR.low)} had ${n1(EMR.low_v)}${frente(EMR.low_v, EMR.pais_1000)}. Over 12 months, the number of employers ${donde(EMR)}.`,
     "empresas-tamano": v => v === "sec"
       ? `In ${EM.anio}, ${pct(EM.sec_servicios)} of private companies with employees nationwide were in services, ${pct(EM.sec_comercio)} in ` +
         `wholesale and retail trade, ${pct(EM.sec_industria)} in manufacturing, mining and energy, ${pct(EM.sec_agro)} in agriculture and fishing, ` +
@@ -33,8 +47,6 @@ EN.anotar("LEAD", () => {
 EN.anotar("TX", () => {
   const EM = R.empresas;
   return {
-    empresas: `Per 1,000 residents, ${nom(EM.top)} had ${n1(EM.top_v)} private companies with employees${frente(EM.top_v, EM.pais_1000)} and ` +
-      `${nom(EM.low)} had ${n1(EM.low_v)}${frente(EM.low_v, EM.pais_1000)}.`,
     dinamica: `In ${EM.ult}, openings equaled ${pct(EM.te)} of all companies active during the year (the entry rate), and closures ` +
       `${pct(EM.ts)} (the exit rate). Each company counts only once, in the province where it reports the most employees. The net change ` +
       `was ${EM.neta > 0 ? "+" : EM.neta < 0 ? "−" : ""}${n1(Math.abs(EM.neta))} percentage points, and ` +
@@ -45,16 +57,14 @@ EN.anotar("TX", () => {
 });
 // lo de la parte de esta página (scripts/partes/empresas.js), después de correrla: sus notas y los textos de sus gráficos
 EN.anotar("empresas", () => {
-  const EM = R.empresas, SOC = R.sociedades;
+  const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades;
   EN.notas({
-    "empresas-nota": `Private companies that report employees to the social security registry (SIPA), each identified by its tax ID (CUIT). ` +
-      `It does not include people who work on their own, as monotributistas (a simplified tax regime) or as self-employed workers without ` +
-      `employees, or domestic workers employed by households. Each company is counted only once, in the province where it reports the most ` +
-      `employees, and not in the other provinces where it has staff. That is why the provinces add up to the national total. The Observatory of ` +
-      `Employment and Business Dynamics (OEDE) splits Buenos Aires Province into the Greater Buenos Aires suburbs and the rest of the province. ` +
-      `Each company counts in only one of the two, which are combined here. ` +
-      `The population is the projection of INDEC (National Institute of Statistics and Censuses) for ${R.anio_pob_ficha.empresas_provincias}, ` +
-      `the same year as the number of companies.`,
+    "empresas-nota": `Here, an employer is a company or other entity with at least one person on its payroll and either a current contract with a ` +
+      `workers' compensation insurer (ART) or approval to self-insure, according to the Superintendency of Occupational Risks (SRT). Government agencies are ` +
+      `included. Neither households that employ domestic workers nor people who work on their own without employees are included. Each employer counts in every province where it reports staff, ` +
+      `so the provinces add up to more than the national total, which counts each one only once. An employer drops out of the count when it closes, but also ` +
+      `when it no longer has staff or a contract. The SRT revises earlier months with each release. The population is the projection of INDEC ` +
+      `(National Institute of Statistics and Censuses) for ${R.anio_pob_ficha.empleadores_provincias}, the same year as the data.`,
     "dinamica-nota": `The chart counts local companies: each company is local in the province where it reports most of its employees, so the ` +
       `provinces add up to the national total. A company opens when it reports employees for the first time. It counts as closed after four ` +
       `consecutive quarters, a year, without reporting employees, and the closure is dated to the first of those quarters. That is why the series ` +
@@ -63,9 +73,9 @@ EN.anotar("empresas", () => {
       `closed. The “By province” view shows the net change in ${EM.ult}. OEDE splits Buenos Aires Province into the Greater Buenos Aires suburbs ` +
       `and the rest of the province, which are combined here.`,
     "empresas-tamano-nota": `Private companies with at least one employee reported to the social security registry (SIPA), according to the ` +
-      `Observatory of Employment and Business Dynamics (OEDE). It does not count self-employed people without employees. A company with employees ` +
-      `in several provinces counts in each one, and the national figure adds up the provinces: that is why it is higher than the number of ` +
-      `companies in the previous chart, which counts each one only once. OEDE splits Buenos Aires Province into the Greater Buenos Aires suburbs ` +
+      `Observatory of Employment and Business Dynamics (OEDE). People who work on their own without employees are not counted. A company with employees ` +
+      `in several provinces counts in each one, and the national figure adds up the provinces: that is why the table shows more ` +
+      `companies than there are in the country. OEDE splits Buenos Aires Province into the Greater Buenos Aires suburbs ` +
       `and the rest of the province, and a company with employees in both parts counts twice: the province's totals in the table are an upper ` +
       `limit. Size refers to the whole company, based on its average number of employees over the last four quarters, ` +
       `with different cutoffs in each industry: in retail trade, a microenterprise has up to 5 people, a small company up to 26 and a medium-sized ` +
@@ -81,7 +91,9 @@ EN.anotar("empresas", () => {
   });
   EN.textos("empresas", {
     pais: v => `Argentina ${v}`,
-    empTip: d => `<b>${d.territorio}</b><br>${n1(d.cada_1000_hab)} per 1,000 residents<br>${n0(d.empresas)} companies with employees`,
+    empTip: d => `<b>${d.territorio}</b><br>${n1(d.cada_1000_hab)} per 1,000 residents<br>${n0(d.empleadores)} employers`,
+    empTipVar: d => `<b>${d.territorio}</b><br>${n0(d.empleadores)} employers in ${per(EMR.mes)}<br>${n0(d.empleadores_hace12)} in ${per(EMR.mes_prev)}`,
+    empleadores: "Employers", mesPer: p => per(mesPer(p)),
     aperturas: "Entry rate", cierres: "Exit rate",
     sectores: [["pct_servicios", "Services"], ["pct_comercio", "Trade"], ["pct_industria_mineria_energia", "Manufacturing, mining and energy"],
       ["pct_construccion", "Construction"], ["pct_agro", "Agriculture and fishing"]],
