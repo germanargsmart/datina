@@ -3224,9 +3224,10 @@ def srt_cuadro(archivo, hoja):
 
 srt_p, _ = srt_cuadro("srt_empleadores_ubicacion_personal.xlsx", "Cuadro 6.2")
 srt_f, srt_t = srt_cuadro("srt_empleadores_domicilio_fiscal.xlsx", "Cuadro 3.2")
-SRT_ULT = max(srt_p["02"])
+# el último mes que está en los dos cuadros: si una descarga falla y queda la planilla anterior, el sitio sigue con ese mes
+SRT_ULT = min(max(srt_p["02"]), max(srt_t))
 SRT_PREV = f"{int(SRT_ULT[:4]) - 1}{SRT_ULT[4:]}"
-assert SRT_ULT == max(srt_t), f"SRT: los dos cuadros terminan en meses distintos ({SRT_ULT} y {max(srt_t)})"
+assert all(m in x for m in (SRT_ULT, SRT_PREV) for x in (srt_p["02"], srt_f["02"], srt_t)), f"SRT: falta {SRT_ULT} o {SRT_PREV} en uno de los cuadros"
 for _srt_m in (SRT_ULT, SRT_PREV):
     # las provincias por domicilio fiscal suman el total del país, y contadas donde tienen personal dan más, porque algunas se repiten
     assert abs(sum(v[_srt_m] for v in srt_f.values()) - srt_t[_srt_m]) < 1, f"SRT: las jurisdicciones no suman el total de {_srt_m}"
@@ -3236,7 +3237,7 @@ empleadores = pd.DataFrame([{"codigo_indec": c, "territorio": CORTO[c], "emplead
                             for c in sorted(set(srt_p) - {"sin datos"})])
 empleadores["cada_1000_hab"] = (empleadores.empleadores / empleadores.codigo_indec.map(POB_SRT) * 1000).round(4)
 empleadores["var_12m"] = ((empleadores.empleadores / empleadores.empleadores_hace12 - 1) * 100).round(4)
-empleadores_pais = pd.DataFrame([{"periodo": m, "empleadores": int(v)} for m, v in sorted(srt_t.items()) if pd.notna(v)])
+empleadores_pais = pd.DataFrame([{"periodo": m, "empleadores": int(v)} for m, v in sorted(srt_t.items()) if pd.notna(v) and m <= SRT_ULT])
 assert len(empleadores_pais) >= 363 and empleadores_pais.empleadores.between(250000, 700000).all(), "SRT: la serie del país vino incompleta"
 _srt_o = empleadores.sort_values("cada_1000_hab", ascending=False)
 _srt_v = empleadores.assign(v=[r1(x) for x in empleadores.var_12m]).sort_values("var_12m")  # con un decimal, como se muestra
