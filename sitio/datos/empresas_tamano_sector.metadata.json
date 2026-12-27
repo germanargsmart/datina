@@ -137,7 +137,7 @@
   }
  ],
  "unidades": [],
- "como_se_calcula": "",
+ "como_se_calcula": "Una empresa con personal en varias provincias cuenta en cada una, y el país suma las provincias. La fuente separa Buenos Aires en Gran Buenos Aires y resto de la provincia, y una empresa con personal en las dos partes cuenta dos veces: las cantidades de Buenos Aires son un máximo.",
  "origen": [
   {
    "archivo": "datos/crudo/oede_empresas_provincias.xlsx",

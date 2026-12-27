@@ -11047,7 +11047,7 @@
    "csv": "https://datina.com.ar/datos/empresas_provincias.csv",
    "metadatos": "https://datina.com.ar/datos/empresas_provincias.metadata.json",
    "titulo": "¿Cuántas empresas privadas hay en cada provincia?",
-   "descripcion": "Empresas privadas con personal en relación de dependencia, cada 1.000 habitantes, por provincia, 2024",
+   "descripcion": "Empresas privadas con personal en relación de dependencia, cada 1.000 habitantes, según la provincia donde cada una tiene más personal, 2024",
    "seccion": "Sector privado",
    "ficha": "https://datina.com.ar/empresas#f-empresas",
    "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
@@ -11075,12 +11075,12 @@
     {
      "nombre": "empresas",
      "tipo": "Número",
-     "valores": "2.719 a 193.912"
+     "valores": "2.233 a 154.864"
     },
     {
      "nombre": "cada_1000_hab",
      "tipo": "Número",
-     "valores": "4,5 a 43,71"
+     "valores": "3,63 a 37,25"
     },
     {
      "nombre": "aperturas_2024",
@@ -11114,7 +11114,7 @@
     }
    ],
    "unidades": [],
-   "como_se_calcula": "",
+   "como_se_calcula": "Cada empresa se cuenta una sola vez, en la provincia donde declara más personal, así que las provincias suman el total del país.",
    "origen": [
     {
      "archivo": "datos/crudo/oede_empresas_provincias.xlsx",
@@ -11282,7 +11282,7 @@
     }
    ],
    "unidades": [],
-   "como_se_calcula": "",
+   "como_se_calcula": "Una empresa con personal en varias provincias cuenta en cada una, y el país suma las provincias. La fuente separa Buenos Aires en Gran Buenos Aires y resto de la provincia, y una empresa con personal en las dos partes cuenta dos veces: las cantidades de Buenos Aires son un máximo.",
    "origen": [
     {
      "archivo": "datos/crudo/oede_empresas_provincias.xlsx",
@@ -28435,7 +28435,7 @@
     {
      "nombre": "empresas",
      "tipo": "Número",
-     "valores": "4,5 a 43,71"
+     "valores": "3,63 a 37,25"
     },
     {
      "nombre": "empresas_neta",

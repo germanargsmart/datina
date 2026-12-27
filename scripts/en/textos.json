@@ -6969,8 +6969,8 @@
         "How many private companies are there in each province?"
       ],
       "sub": [
-        "322f9851",
-        "Private companies with employees, per 1,000 residents, by province, {{empresas.anio}}"
+        "5f62a5d4",
+        "Private companies with employees, per 1,000 residents, with each company counted in the province where it has the most employees, {{empresas.anio}}"
       ],
       "fuente": [
         "2193e4ff",
@@ -10911,8 +10911,8 @@
         [
           "35ae45ed",
           "Local companies and companies in several provinces",
-          "71a0c80e",
-          "A company with employees in several provinces appears in each of them, which is why the provinces add up to more than the number of companies nationwide. The key figure in the first chart is the national total, which counts each company only once. For that total and to study openings and closures, the Observatory uses local companies: each company is local in the province where it reports most of its employment. Openings and closures of non-local companies are more volatile and say less about how each region's business base is growing."
+          "ae4f75ea",
+          "A company can have employees in several provinces. To count it only once, the Observatory treats it as local in the province where it reports the most employees. The charts on the number of companies and on openings and closures use local companies, which is why their provinces add up to the national total. The chart by size and sector counts each company in every province where it has employees, so it adds up to more. Entries and exits of companies in provinces where they are not local are more volatile and say less about how each region's business base is growing."
         ]
       ],
       "glosario": [

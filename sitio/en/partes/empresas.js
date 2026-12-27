@@ -29,7 +29,7 @@ return {
 empresas: `Per 1,000 residents, ${nom(EM.top)} had ${n1(EM.top_v)} private companies with employees${frente(EM.top_v, EM.pais_1000)} and ` +
 `${nom(EM.low)} had ${n1(EM.low_v)}${frente(EM.low_v, EM.pais_1000)}.`,
 dinamica: `In ${EM.ult}, openings equaled ${pct(EM.te)} of all companies active during the year (the entry rate), and closures ` +
-`${pct(EM.ts)} (the exit rate). Here each company counts only once, in the province where it reports the most employees. The net change ` +
+`${pct(EM.ts)} (the exit rate). Each company counts only once, in the province where it reports the most employees. The net change ` +
 `was ${EM.neta > 0 ? "+" : EM.neta < 0 ? "−" : ""}${n1(Math.abs(EM.neta))} percentage points, and ` +
 `${EM.positivas === 0 ? "no jurisdiction" : (EM.positivas < 12 ? "only " : "") + (EM.positivas === 1 ? "one jurisdiction" : EM.positivas + " jurisdictions")} ` +
 `had more openings than closures. The highest entry rate in the series was ${pct(EM.te_max)}, in ${EM.te_max_anio}. Of the years since ` +
@@ -41,8 +41,10 @@ const EM = R.empresas, SOC = R.sociedades;
 EN.notas({
 "empresas-nota": `Private companies that report employees to the social security registry (SIPA), each identified by its tax ID (CUIT). ` +
 `It does not include people who work on their own, as monotributistas (a simplified tax regime) or as self-employed workers without ` +
-`employees, or domestic workers employed by households. A company with employees in several provinces is counted in each one: that is why ` +
-`the provinces add up to more than the national total, which counts each company only once, in the province where it has the most employees. ` +
+`employees, or domestic workers employed by households. Each company is counted only once, in the province where it reports the most ` +
+`employees, and not in the other provinces where it has staff. That is why the provinces add up to the national total. The Observatory of ` +
+`Employment and Business Dynamics (OEDE) splits Buenos Aires Province into the Greater Buenos Aires suburbs and the rest of the province. ` +
+`Each company counts in only one of the two, which are combined here. ` +
 `The population is the projection of INDEC (National Institute of Statistics and Censuses) for ${R.anio_pob_ficha.empresas_provincias}, ` +
 `the same year as the number of companies.`,
 "dinamica-nota": `The chart counts local companies: each company is local in the province where it reports most of its employees, so the ` +
@@ -55,7 +57,9 @@ EN.notas({
 "empresas-tamano-nota": `Private companies with at least one employee reported to the social security registry (SIPA), according to the ` +
 `Observatory of Employment and Business Dynamics (OEDE). It does not count self-employed people without employees. A company with employees ` +
 `in several provinces counts in each one, and the national figure adds up the provinces: that is why it is higher than the number of ` +
-`companies in the previous chart. Size refers to the whole company, based on its average number of employees over the last four quarters, ` +
+`companies in the previous chart, which counts each one only once. OEDE splits Buenos Aires Province into the Greater Buenos Aires suburbs ` +
+`and the rest of the province, and a company with employees in both parts counts twice: the province's totals in the table are an upper ` +
+`limit. Size refers to the whole company, based on its average number of employees over the last four quarters, ` +
 `with different cutoffs in each industry: in retail trade, a microenterprise has up to 5 people, a small company up to 26 and a medium-sized ` +
 `one up to 100. OEDE classifies by size only companies in manufacturing, trade and services, which make up ${pct(EM.tam_cubre)} of ` +
 `companies nationwide. Agriculture, mining, construction, and electricity, gas and water are not in that view.`,
