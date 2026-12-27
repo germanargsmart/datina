@@ -3141,8 +3141,6 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
                "positivas": int((empresas[f"tasa_neta_{_ult}"] > 0).sum()), "ini": int(_es.index.min()),
                "te_max_anio": int(_es.tasa_entrada.idxmax()), "te_max": r1(_es.tasa_entrada.max()),
                "anios_negativos": len(_neg), "ultimos_negativos": [a_ for a_ in _neg if a_ > _ult - 5]}
-    d = empresas[["codigo_indec", "territorio", "cada_1000_hab"]].rename(columns={"cada_1000_hab": "valor"}); d["periodo"] = _anio_emp
-    agregar(d, "empresas_privadas_cada_1000_habitantes", "empresas", "OEDE, Ministerio de Capital Humano, en base al SIPA")
     # Por sector y por tamaño (plan de mejora, etapa 4, 27 de octubre de 2026): los cuadros 1 (siete sectores) y 3 (tamaño, solo de industria,
     # comercio y servicios, los sectores que el OEDE clasifica por tamaño). Buenos Aires suma sus tres filas (partidos del conurbano, resto
     # de la provincia y, en el cuadro 1, su total). El país suma las provincias: una empresa con personal en varias cuenta en cada una.
@@ -3198,6 +3196,65 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     })
     d = emt_v[["codigo_indec", "territorio", "pct_micro"]].rename(columns={"pct_micro": "valor"}); d["periodo"] = _anio_emp
     agregar(d, "microempresas_pct_empresas_industria_comercio_servicios", "% de las empresas", "OEDE, Ministerio de Capital Humano, en base al SIPA")
+
+# Empleadores por provincia (27 de diciembre de 2026, pedido del autor: "necesito datos de 2026", el OEDE llega a 2024): las unidades productivas
+# de la Superintendencia de Riesgos del Trabajo, las empresas y entidades con al menos una persona en su nómina y un contrato vigente con una ART
+# o autoseguro. Reemplaza en f-empresas a la cantidad de empresas del OEDE, que sigue en las fichas de tamaño y de aperturas y cierres. Son dos
+# cuadros: el 6.2 cuenta a cada empleador en todas las provincias donde declara personal (la fuente pide no sumarlas) y el 3.2, una sola vez, por
+# su domicilio fiscal (el total del país). No son solo empresas privadas (hay organismos públicos) y no incluye casas particulares, que van en
+# otras filas de los mismos cuadros. Que la cantidad baje no quiere decir que hayan cerrado: un empleador sale también si se queda sin personal
+def srt_cuadro(archivo, hoja):
+    """Un cuadro de la SRT: {código: {mes: cantidad}} de las 24 jurisdicciones, y el total del país por mes si el cuadro lo publica."""
+    x = pd.read_excel(CRUDO / archivo, sheet_name=hoja, header=None)
+    cab = next(i for i in range(len(x)) if norm(x.iat[i, 0]) == "jurisdiccion")
+    meses = {j: f"{x.iat[cab, j]:%Y-%m}" for j in range(1, x.shape[1]) if hasattr(x.iat[cab, j], "year") and pd.notna(x.iat[cab, j])}
+    prov, total = {}, None
+    for i in range(cab + 1, len(x)):
+        rot = norm(x.iat[i, 0])
+        c = "02" if rot == "c.a.b.a." else codigo(rot)
+        if c or rot.startswith("sin datos"):
+            assert (c or "sin datos") not in prov, f"SRT, {hoja}: {rot} está dos veces"
+            prov[c or "sin datos"] = {m: float(pd.to_numeric(x.iat[i, j], errors="coerce")) for j, m in meses.items()}
+        elif rot.startswith("parte empleadora afiliada de unidades productivas"):
+            total = {m: float(pd.to_numeric(x.iat[i, j], errors="coerce")) for j, m in meses.items()}
+            break
+    assert len(set(prov) - {"sin datos"}) == 24 and total is not None, f"SRT, {hoja}: cambió el cuadro"
+    return prov, total
+
+
+srt_p, _ = srt_cuadro("srt_empleadores_ubicacion_personal.xlsx", "Cuadro 6.2")
+srt_f, srt_t = srt_cuadro("srt_empleadores_domicilio_fiscal.xlsx", "Cuadro 3.2")
+SRT_ULT = max(srt_p["02"])
+SRT_PREV = f"{int(SRT_ULT[:4]) - 1}{SRT_ULT[4:]}"
+assert SRT_ULT == max(srt_t), f"SRT: los dos cuadros terminan en meses distintos ({SRT_ULT} y {max(srt_t)})"
+for _srt_m in (SRT_ULT, SRT_PREV):
+    # las provincias por domicilio fiscal suman el total del país, y contadas donde tienen personal dan más, porque algunas se repiten
+    assert abs(sum(v[_srt_m] for v in srt_f.values()) - srt_t[_srt_m]) < 1, f"SRT: las jurisdicciones no suman el total de {_srt_m}"
+    assert srt_t[_srt_m] < sum(v[_srt_m] for c, v in srt_p.items() if c != "sin datos") < srt_t[_srt_m] * 1.4, f"SRT: la suma con repetidos de {_srt_m} no cierra"
+POB_SRT = pob_anio(int(SRT_ULT[:4]), "empleadores_provincias")
+empleadores = pd.DataFrame([{"codigo_indec": c, "territorio": CORTO[c], "empleadores": int(srt_p[c][SRT_ULT]), "empleadores_hace12": int(srt_p[c][SRT_PREV])}
+                            for c in sorted(set(srt_p) - {"sin datos"})])
+empleadores["cada_1000_hab"] = (empleadores.empleadores / empleadores.codigo_indec.map(POB_SRT) * 1000).round(4)
+empleadores["var_12m"] = ((empleadores.empleadores / empleadores.empleadores_hace12 - 1) * 100).round(4)
+empleadores_pais = pd.DataFrame([{"periodo": m, "empleadores": int(v)} for m, v in sorted(srt_t.items()) if pd.notna(v)])
+assert len(empleadores_pais) >= 363 and empleadores_pais.empleadores.between(250000, 700000).all(), "SRT: la serie del país vino incompleta"
+_srt_o = empleadores.sort_values("cada_1000_hab", ascending=False)
+_srt_v = empleadores.assign(v=[r1(x) for x in empleadores.var_12m]).sort_values("var_12m")  # con un decimal, como se muestra
+_srt_x = empleadores_pais.loc[empleadores_pais.empleadores.idxmax()]
+_srt_mes = lambda p: f"{MES[int(p[5:7]) - 1]} de {p[:4]}"
+srt_res = {"mes": _srt_mes(SRT_ULT), "mes_prev": _srt_mes(SRT_PREV), "anio": int(SRT_ULT[:4]), "total": int(srt_t[SRT_ULT]), "total_prev": int(srt_t[SRT_PREV]),
+           "dif": int(srt_t[SRT_ULT] - srt_t[SRT_PREV]), "var": r1((srt_t[SRT_ULT] / srt_t[SRT_PREV] - 1) * 100),
+           "pais_1000": r1(srt_t[SRT_ULT] / sum(POB_SRT.values()) * 1000),
+           "top": _srt_o.iloc[0].territorio, "top_v": r1(_srt_o.iloc[0].cada_1000_hab), "top2": _srt_o.iloc[1].territorio, "top2_v": r1(_srt_o.iloc[1].cada_1000_hab),
+           "low": _srt_o.iloc[-1].territorio, "low_v": r1(_srt_o.iloc[-1].cada_1000_hab),
+           # las que bajan, suben o quedan igual al redondear a un decimal: Neuquén pasó de 9.270 a 9.268 en septiembre de 2026
+           "bajan": list(_srt_v[_srt_v.v < 0].territorio), "suben": list(_srt_v[_srt_v.v > 0].territorio), "iguales": list(_srt_v[_srt_v.v == 0].territorio),
+           "var_min": [_srt_v.iloc[0].territorio, _srt_v.iloc[0].v], "var_max": [_srt_v.iloc[-1].territorio, _srt_v.iloc[-1].v],
+           "ini": _srt_mes(empleadores_pais.periodo.iloc[0]), "max": int(_srt_x.empleadores), "max_mes": _srt_mes(_srt_x.periodo)}
+agregar(empleadores.assign(valor=empleadores.cada_1000_hab, periodo=SRT_ULT), "empleadores_cada_1000_habitantes", "empleadores cada 1.000 habitantes",
+        "Superintendencia de Riesgos del Trabajo e INDEC")
+agregar(empleadores_pais.assign(valor=empleadores_pais.empleadores, codigo_indec="00", territorio="Argentina"), "empleadores_con_personal", "empleadores",
+        "Superintendencia de Riesgos del Trabajo")
 
 # Antiguedad en el empleo de los asalariados (EPH, cuatro ultimos trimestres, resumen armado en 01_descargar.py)
 rotacion, rot_res = None, None
@@ -8695,8 +8752,8 @@ for c in CENSO_COLS:
 cru["internet_fijo"] = columna(internet_fijo, "accesos_100_hogares")
 cru["velocidad"] = columna(internet_fijo, "mbps")
 cru["exportaciones"] = columna(exp_prov, "usd_por_habitante")
+cru["empresas"] = columna(empleadores, "cada_1000_hab")
 if empresas is not None:
-    cru["empresas"] = columna(empresas, "cada_1000_hab")
     cru["empresas_neta"] = columna(empresas, f"tasa_neta_{emp_res['ult'] - 4}_{emp_res['ult']}")
 cru["extranjeros"] = columna(nacidos_otro_pais_provincias, "pct_otro_pais")
 cru["otra_provincia"] = columna(nacidos_otro_pais_provincias, "pct_otra_provincia")
@@ -8780,8 +8837,8 @@ CRUCES_META = {
     "pct_hog_nbi_2022": ("Hogares con necesidades básicas insatisfechas", "% de los hogares", "2022", "Pobreza", "INDEC, Censo 2022", "f-adolescentes-nse", 1),
     "pct_25mas_secundario_completo_o_mas": ("Adultos con secundario completo", "% de la población de 25 años o más", "2022", "Educación", "INDEC, Censo 2022", "f-adolescentes-nse", 1),
     "pct_hog_cloaca": ("Hogares con cloacas", "% de los hogares con desagüe a red pública", "2022", "Pobreza", "INDEC, Censo 2022", "f-adolescentes-nse", 1),
-    **({"empresas": ("Empresas privadas empleadoras", "empresas cada 1.000 habitantes, según dónde tienen más personal", str(emp_res["anio"]), "Empresas y oportunidades", "OEDE, Secretaría de Trabajo (SIPA)", "f-empresas", 1),
-        "empresas_neta": ("Cambio neto de empresas locales", "aperturas menos cierres, % de las empresas, promedio de cinco años", f"{emp_res['ult'] - 4} a {emp_res['ult']}", "Empresas y oportunidades", "OEDE, Secretaría de Trabajo (SIPA)", "f-dinamica-empresas", 1)}
+    "empresas": ("Empleadores", "empresas y entidades con personal cada 1.000 habitantes", srt_res["mes"], "Empresas y oportunidades", "Superintendencia de Riesgos del Trabajo (SRT)", "f-empresas", 1),
+    **({"empresas_neta": ("Cambio neto de empresas locales", "aperturas menos cierres, % de las empresas, promedio de cinco años", f"{emp_res['ult'] - 4} a {emp_res['ult']}", "Empresas y oportunidades", "OEDE, Secretaría de Trabajo (SIPA)", "f-dinamica-empresas", 1)}
        if emp_res else {}),
     "vejez": ("Personas mayores por cada 100 en edad de trabajar", "personas de 65 años o más cada 100 de 15 a 64", str(ANIO_PROY), "Población", "INDEC, proyecciones de población", "f-envejecimiento", 1),
     "atn_hab": ("ATN por habitante", f"pesos de {TR_ULT} por habitante por año, promedio 2000 a {TR_ULT}", f"2000 a {TR_ULT}", "Política", "Presupuesto Abierto, Secretaría de Hacienda", "f-atn", 0),
@@ -10575,6 +10632,8 @@ tablas = {
                          "bcra_variables": bcra_variables, "bcra_variables_lista": bcra_variables_lista}.items() if v is not None},
     **({"exportaciones_destinos": se_destinos} if se_destinos is not None else {}),
     **({"exportaciones_complejos": se_complejos} if se_complejos is not None else {}),
+    "empleadores_provincias": empleadores,
+    "empleadores_pais": empleadores_pais,
     **({"empresas_provincias": empresas, "empresas_serie_pais": empresas_serie, "empresas_tamano_sector": empresas_tamano_sector}
        if empresas is not None else {}),
     **({"rotacion_laboral": rotacion} if rotacion is not None else {}),
@@ -11146,6 +11205,7 @@ resumen["causas_muerte"] = causas_muerte_res
 resumen["transito"] = TRN_RES
 resumen["externo"] = SE_RES
 resumen["empresas"] = emp_res
+resumen["empleadores"] = srt_res
 resumen["rotacion"] = rot_res
 resumen["jubilaciones"] = jub_res
 resumen["haberes"] = hab_res

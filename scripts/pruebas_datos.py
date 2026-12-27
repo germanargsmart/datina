@@ -501,6 +501,13 @@ def prueba_errores(d, t):
             sale.append(("total-doble|empresas", f"empresas: las provincias ({suma:,.0f}) no suman el total del país ({em['total_pais']:,})"))
         if em["total_pais"] >= em["suma_provincias"]:
             sale.append(("total-repetido|empresas", f"empresas: el total del país ({em['total_pais']:,}) no es menor que la suma con repetidas ({em['suma_provincias']:,})"))
+    # los empleadores de la SRT (27 de diciembre de 2026): cada uno cuenta en todas las provincias donde tiene personal, y en el país una vez
+    sr = d["resumen"]["empleadores"]
+    suma = sum(f["empleadores"] for f in d["datos"]["empleadores_provincias"])
+    if not sr["total"] < suma < sr["total"] * 1.4:
+        sale.append(("total-repetido|empleadores", f"empleadores: las provincias, con repetidos ({suma:,}), no dan algo más que el total del país ({sr['total']:,})"))
+    if len(sr["bajan"]) + len(sr["suben"]) + len(sr["iguales"]) != 24:
+        sale.append(("jurisdicciones|empleadores", "empleadores: las que bajan, suben y quedan igual no son 24"))
     # E13: la ficha de pozos y el mapa de los pozos no convencionales cuentan lo mismo cuando hablan del mismo mes (con agosto de 2026
     # daban 2.922 y 2.918 pozos de shale, de dos archivos bajados en días distintos)
     pg = d["resumen"]["petroleo"]
@@ -571,7 +578,7 @@ UNIDADES = {"puntos básicos", "%", "% de los chicos de la edad", "% de estudian
             "beneficiarios cada 100 asalariados privados registrados",
             "beneficiarios de la prestación por desempleo cada 1.000 habitantes", "cargos cada 1.000 habitantes", "cargos de juez",
             "cargos de juez cada 100.000 habitantes", "casos", "casos cada 100.000 habitantes", "defensorías", "dólares por habitante",
-            "dólares por litro al tipo de cambio de referencia (Com. A 3500), mediana de las estaciones", "empresas",
+            "dólares por litro al tipo de cambio de referencia (Com. A 3500), mediana de las estaciones", "empleadores", "empleadores cada 1.000 habitantes",
             "etapas de fractura por año", "fiscalías", "grados Celsius", "hechos cada 100.000 habitantes", "hectáreas",
             "hijos con AUH cada 100 menores de 18 años", "médicos cada 10.000 habitantes", "hospitales cada 100.000 habitantes", "km", "escuelas primarias cada 1.000 chicos de 5 a 14 años", "escuelas secundarias cada 1.000 chicos de 12 a 17 años", "sociedades cada 100.000 habitantes", "hijos por mujer", "kWh por habitante por año", "kilos por habitante por año",
             "kilovatios hora por año", "miles", "miles de puestos de trabajo", "miles de barriles por día", "miles de barriles por pozo en sus primeros doce meses",
@@ -657,7 +664,7 @@ def prueba_formato(d, t):
 # resumen["anio_pob_ficha"] el año que usó cada tabla. Se controla que ese año sea el del dato y que las tasas publicadas den con esa
 # población y no con la de otro año (la población cambia menos de 1% por año: la tolerancia es una décima de eso)
 ANIO_DATO = {  # tabla -> dónde dice el resumen el año del dato (None: sin año propio, el año en curso)
-    "empleo_provincias": ("empleo", "mes"), "empresas_provincias": ("empresas", "anio"), "extranjeros_provincias": ("nuevos", "xt_corte"),
+    "empleo_provincias": ("empleo", "mes"), "empresas_provincias": ("empresas", "anio"), "empleadores_provincias": ("empleadores", "anio"), "extranjeros_provincias": ("nuevos", "xt_corte"),
     "empleo_construccion_provincias": ("construccion", "emp_trim"), "pensiones_invalidez_provincias": ("pensiones_invalidez", "prov_anio"),
     "auh_provincias": ("auh", "anio"), "prestacion_desempleo_provincias": ("desempleo", "prov_anio"),
     "transito_provincias": ("transito", "anio_pob"),  # muertes en siniestros viales: promedio de tres años, con la población del año del medio
@@ -675,6 +682,7 @@ ANIO_DATO = {  # tabla -> dónde dice el resumen el año del dato (None: sin añ
 }
 TASAS_POB = {  # tabla -> [(numerador, multiplicador del numerador, tasa publicada, cada cuántos habitantes)]
     "empleo_provincias": [("miles", 1000, "cada_100", 100)], "empresas_provincias": [("empresas", 1, "cada_1000_hab", 1000)],
+    "empleadores_provincias": [("empleadores", 1, "cada_1000_hab", 1000)],
     "extranjeros_provincias": [("personas", 1, "cada_100", 100)],
     "empleo_construccion_provincias": [("construccion", 1, "construccion_cada_1000", 1000), ("petroleo_gas", 1, "petroleo_gas_cada_1000", 1000)],
     "pensiones_invalidez_provincias": [("pensiones", 1, "cada_1000", 1000)],

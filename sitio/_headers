@@ -200,6 +200,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /datos/empresas_tamano_sector.json
   Cache-Control: public, max-age=31536000, immutable
+/datos/empleadores_pais.json
+  Cache-Control: public, max-age=31536000, immutable
 /datos/bcra_variables_lista.json
   Cache-Control: public, max-age=31536000, immutable
 /datos/congreso_composicion.json

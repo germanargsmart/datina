@@ -622,7 +622,7 @@
     },
     "empresas": {
       "titulo": "Private sector",
-      "descripcion": "Private sector: How many private companies are there in each province, and how many open and close? Every figure comes with its source, its period and a downloadable table.",
+      "descripcion": "Private sector: How many employers are there in each province, and how many companies open and close? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-empresas",
         "f-empresas-tamano",
@@ -631,22 +631,23 @@
       ],
       "resumen": [
         "empresas",
+        "empleadores",
         "sociedades"
       ],
       "js": [
         "LEAD.empresas-tamano",
         "LEAD.sociedades",
-        "TX.empresas",
+        "LEAD.empresas",
         "TX.dinamica"
       ],
       "textos": [
         [
-          "616143ca",
-          "How many private companies are there in each province, and how many open and close?"
+          "94a39ef7",
+          "How many employers are there in each province, and how many companies open and close?"
         ],
         [
-          "84c2fe07",
-          "The charts count private companies that report employees to the social security registry: how many there are in each province relative to its population, and how many open and close each year nationwide since 1996. By province, they also show the net change, openings minus closures, in the latest year. They do not include people who work on their own without employees."
+          "767246bc",
+          "The first chart counts employers, the companies and other entities with staff that have workers' compensation coverage: how many there are in each province relative to its population, and how the number changed over the past year. It is the most up-to-date registry. The next two come from another one, the social security registry, which is published later and counts only private companies: what sectors they are in, how big they are, and how many open and close each year nationwide since 1996. None of them include people who work on their own without employees."
         ],
         [
           "7cab9584",
@@ -2221,7 +2222,9 @@
     "Registrados por modalidad, por mes (CSV)": "Registered workers by type, by month (CSV)",
     "Ruta nacional": "National highway",
     "Toneladas por año (CSV)": "Metric tons per year (CSV)",
-    "Vías de cada empresa (CSV)": "Each company's track (CSV)"
+    "Vías de cada empresa (CSV)": "Each company's track (CSV)",
+    "Serie del país (CSV)": "Nationwide series (CSV)",
+    "Total del país, por mes (CSV)": "National total, by month (CSV)"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -3117,7 +3120,9 @@
     "casas_particulares": "Domestic workers (thousands)",
     "autonomos": "Autónomos, general self-employed regime (thousands)",
     "monotributo": "Monotributo (thousands)",
-    "monotributo_social": "Social monotributo (thousands)"
+    "monotributo_social": "Social monotributo (thousands)",
+    "empleadores": "Employers",
+    "empleadores_hace12": "Employers 12 months earlier"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -6965,16 +6970,32 @@
     },
     "f-empresas": {
       "h2": [
-        "3144e237",
-        "How many private companies are there in each province?"
+        "a35ed09d",
+        "How many employers are there in each province?"
       ],
       "sub": [
-        "5f62a5d4",
-        "Private companies with employees, per 1,000 residents, with each company counted in the province where it has the most employees, {{empresas.anio}}"
+        "08824867",
+        "Companies and other entities with employees, counted in every province where they report staff, {{empleadores.mes|per}}"
+      ],
+      "m.cada_1000": [
+        "ce0c738f",
+        "Per 1,000 residents"
+      ],
+      "m.var_12m": [
+        "2ddb9903",
+        "Change over a year"
+      ],
+      "m.serie": [
+        "aa2e9c7c",
+        "Nationwide over time"
+      ],
+      "clave-color": [
+        "8a1716fb",
+        "<span class=\"c-bueno\">Green</span> marks jurisdictions where the number of employers rose, <span class=\"c-malo\">red</span> where it fell."
       ],
       "fuente": [
-        "2193e4ff",
-        "Source: Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System)"
+        "7d5b22f3",
+        "Sources: Superintendency of Occupational Risks (SRT), historical series of employers (“unidades productivas”), and INDEC (National Institute of Statistics and Censuses), population projections"
       ]
     },
     "f-empresas-tamano": {
@@ -10891,10 +10912,16 @@
     "empresas": {
       "bloques": [
         [
-          "de42a3fd",
-          "What is measured",
-          "6f22fec5",
-          "The charts count private companies with at least one employee. The data come from the Observatory of Employment and Business Dynamics (OEDE), which uses the monthly returns each company files with the social security registry (SIPA) to pay its employees' contributions. The unit is the company as a legal entity, identified by its tax ID (CUIT), not each store or branch. People who work on their own without employees are not in this registry."
+          "3f70c976",
+          "What an employer is",
+          "59758069",
+          "The first chart uses the registry of the Superintendency of Occupational Risks (SRT), the agency that oversees mandatory insurance against workplace accidents and illnesses. It counts every company or other entity that has at least one person on its payroll and either a current contract with an insurer (known as an ART) or approval to self-insure. It is published every month, about three months behind. An employer with staff in several provinces counts in each of them, and only once in the national total. An employer is not the same as a private company: government agencies are included too."
+        ],
+        [
+          "88584ef3",
+          "What the other charts count",
+          "e0bc30f9",
+          "The charts on size and sector and on openings and closures count private companies with at least one employee. The data come from the Observatory of Employment and Business Dynamics (OEDE), which uses the monthly returns each company files with the social security registry (SIPA) to pay its employees' contributions. The unit is the company as a legal entity, identified by its tax ID (CUIT), not each store or branch. People who work on their own without employees are not in this registry."
         ],
         [
           "b376572d",
@@ -10911,11 +10938,17 @@
         [
           "35ae45ed",
           "Local companies and companies in several provinces",
-          "ae4f75ea",
-          "A company can have employees in several provinces. To count it only once, the Observatory treats it as local in the province where it reports the most employees. The charts on the number of companies and on openings and closures use local companies, which is why their provinces add up to the national total. The chart by size and sector counts each company in every province where it has employees, so it adds up to more. Entries and exits of companies in provinces where they are not local are more volatile and say less about how each region's business base is growing."
+          "9a3fa846",
+          "A company can have employees in several provinces. To count it only once, the Observatory treats it as local in the province where it reports the most employees. The chart on openings and closures uses local companies, which is why its provinces add up to the national total. The chart by size and sector counts each company in every province where it has employees, so it adds up to more. Entries and exits of companies in provinces where they are not local are more volatile and say less about how each region's business base is growing."
         ]
       ],
       "glosario": [
+        [
+          "bbb7e545",
+          "Employer",
+          "cba7fa02",
+          "A company or other entity with at least one person on its payroll and workers' compensation coverage."
+        ],
         [
           "6eb94b7d",
           "Company",

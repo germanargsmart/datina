@@ -617,6 +617,15 @@ BM_INDICADORES = ["SP.DYN.TFRT.IN", "SP.ADO.TFRT", "SP.DYN.IMRT.IN", "SP.DYN.LE0
                   "SP.POP.TOTL", "SI.DST.50MD", "SI.POV.GINI", "SE.SEC.CMPT.LO.ZS", "IT.NET.USER.ZS",
                   "SP.DYN.CBRT.IN", "NY.GDP.DEFL.ZS"]
 # Todos los países, con nombres en español, para "si tu provincia fuera un país"
+# Empleadores por provincia (27 de diciembre de 2026, pedido del autor: un dato de 2026 en lugar del de 2024 del OEDE): las series históricas de
+# unidades productivas de la Superintendencia de Riesgos del Trabajo, mensuales. La de domicilio fiscal cuenta a cada empleador una sola vez y
+# da el total del país. La de la ubicación del personal cuenta a cada uno en todas las provincias donde declara trabajadores: es la de la ficha.
+# La dirección no cambia con cada edición, y la fuente rehace los meses anteriores con las rectificaciones de los empleadores
+SRT_UP = "https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20"
+FUENTES.update({
+    "srt_empleadores_domicilio_fiscal.xlsx": SRT_UP + "Fiscal%20-%20UP.xlsx",
+    "srt_empleadores_ubicacion_personal.xlsx": SRT_UP + "Persona%20Trabajadora%20-%20UP.xlsx",
+})
 FUENTES["bm_paises.json"] = "https://api.worldbank.org/v2/es/country?format=json&per_page=400"
 for _ind in ["SP.DYN.LE00.IN", "SP.DYN.IMRT.IN"]:
     FUENTES[f"bm_mundo_{_ind}.json"] = f"https://api.worldbank.org/v2/es/country/all/indicator/{_ind}?format=json&per_page=20000&date=2015:2030"
@@ -632,6 +641,8 @@ VALIDA = {
     "educ_abandono.zip": lambda b: b[:2] == b"PK",
     "mapbiomas_provincias.zip": lambda b: b[:2] == b"PK",
     "ingei_pais.xlsx": lambda b: b[:2] == b"PK",
+    "srt_empleadores_domicilio_fiscal.xlsx": lambda b: b[:2] == b"PK",
+    "srt_empleadores_ubicacion_personal.xlsx": lambda b: b[:2] == b"PK",
     "ingei_provincias.xlsx": lambda b: b[:2] == b"PK",
     "educ_repitencia.zip": lambda b: b[:2] == b"PK",
     "pisa_owid.csv": lambda b: b.startswith(b"entity,"),

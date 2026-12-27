@@ -614,14 +614,14 @@
    "periodo": "ultimo"
   },
   {
-   "variable": "empresas_privadas_cada_1000_habitantes",
+   "variable": "empleadores_cada_1000_habitantes",
    "tabla": "cruces_provincias",
    "columna": "empresas",
    "periodo": "ultimo"
   },
   {
-   "variable": "empresas_privadas_cada_1000_habitantes",
-   "tabla": "empresas_provincias",
+   "variable": "empleadores_cada_1000_habitantes",
+   "tabla": "empleadores_provincias",
    "columna": "cada_1000_hab",
    "periodo": "ultimo"
   },

@@ -243,7 +243,7 @@ FRECUENCIA = {
     # Economía y precios
     "f-inflacion": "mes", "f-inflacion-rubros": "mes", "f-mayoristas": "mes", "f-socios-que": "anio", "f-valor-kilo": "anio", "f-canastas": "mes", "f-salario-minimo": "mes", "f-crianza": "mes", "f-salario-real": "mes", "f-emae": "mes", "f-sectores-empleo": "trimestre", "f-industria": "mes", "f-socios": "mes", "f-socios-hist": "anio", "f-supermercados": "mes", "f-bcra": "mes", "f-expectativas": "mes", "f-confianza-consumidor": "mes",
     # Empresas y oportunidades
-    "f-empresas": "anio", "f-empresas-tamano": "anio", "f-dinamica-empresas": "anio", "f-sociedades": "anio",
+    "f-empresas": "mes", "f-empresas-tamano": "anio", "f-dinamica-empresas": "anio", "f-sociedades": "anio",
     # Pobreza y hogares
     "f-pobreza": "semestre", "f-pobreza-ninez": "semestre", "f-ingresos-aglomerados": "trimestre", "f-censo": "censo", "f-internet": "trimestre", "f-telefonia": "trimestre", "f-tv-paga": "trimestre",
     # Salud
@@ -304,6 +304,7 @@ FRECUENCIA = {
 # dice hasta cuándo llega el dato
 DEMORA_HABITUAL = {
     "f-empleo": 2,                 # el SIPA por provincia llegaba a junio de 2026 (4 meses)
+    "f-empresas": 2,               # la SRT llegaba a septiembre de 2026 el 27 de diciembre (3 meses, y 4 al empezar el mes que sigue)
     "f-ingresos-aglomerados": 1,   # la EPH llegaba al primer trimestre de 2026 (7 meses)
     "f-permisos": 1,               # los permisos de edificación llegaban a julio de 2026 (3 meses)
     "f-empleo-construccion": 1,    # el empleo registrado por rama llegaba al primer trimestre de 2026 (7 meses)
@@ -878,7 +879,7 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              # D2, segunda parte (4 de noviembre de 2026): más tablas que solo usa su ficha o el perfil de una provincia. nombres_top y censos_provincias no
              # pueden pasar: el texto de un artículo o una parte del perfil las leen apenas carga la página
              "puestos_provincias", "reservas_bcra", "riesgo_pais", "voto_legisladores_y_provincia", "dengue_provincias", "inflacion_personal",
-             "empresas_tamano_sector", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
+             "empresas_tamano_sector", "empleadores_pais", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
              "mortalidad_infantil_causas", "divorcios_matrimonios", "divorcios_provincias", "divorcios_jurisdicciones", "divorcios_duracion", "estado_conyugal_serie", "estado_conyugal_aglomerados",
              "hijos_padres_separados", "vial_red", "vial_historia", "vial_rutas", "vial_provincias", "trenes_vias", "trenes_vias_provincias", "trenes_pasajeros", "trenes_cargas",
              "trenes_operadores", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
@@ -2283,7 +2284,7 @@ _R = RESUMEN
 OG_DATO = {
     "trabajo": lambda: (_og_n(_R["empleo"]["cada_100_pais"], 1), f"personas asalariadas registradas en el sector privado cada 100 habitantes, {_R['empleo']['mes']}"),
     "economia": lambda: (_og_pct(_R["economia"]["ipc"]["interanual"]), f"subieron los precios al consumidor en los doce meses hasta {_R['economia']['ipc']['mes']}"),
-    "empresas": lambda: (_og_n(_R["empresas"]["total_pais"]), f"empresas privadas con personal en relación de dependencia en {_R['empresas']['anio']}"),
+    "empresas": lambda: (_og_n(_R["empleadores"]["total"]), f"empleadores con personal en relación de dependencia en el país, {_R['empleadores']['mes']}"),
     "pobreza": lambda: (_og_pct(_R["pobreza"]["pob"]), f"de las personas de los 31 aglomerados urbanos bajo la línea de pobreza, {_R['pobreza']['sem']}"),
     "salud": lambda: (_og_n(_R["mortalidad"]["tasa"], 1), f"muertes de menores de un año cada 1.000 nacidos vivos en {_R['mortalidad']['anio']}"),
     "seguridad": lambda: (_og_n(_R["seguridad"]["hom_tasa"], 1), f"víctimas de homicidios dolosos cada 100.000 habitantes en {_R['seguridad']['anio']}"),

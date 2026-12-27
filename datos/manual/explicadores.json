@@ -614,8 +614,19 @@
  "empresas": {
   "bloques": [
    {
-    "titulo": "Qué se mide",
-    "texto": "Las fichas cuentan empresas privadas que tienen al menos una persona en relación de dependencia. Los datos salen del Observatorio de Empleo y Dinámica Empresarial (OEDE), que usa las declaraciones mensuales que cada empresa presenta ante la seguridad social para pagar los aportes de su personal. La unidad es la empresa como unidad legal, identificada por su CUIT, y no cada local o sucursal. Quienes trabajan por su cuenta sin empleados no aparecen en este registro.",
+    "titulo": "Qué es un empleador",
+    "texto": "La primera ficha usa el registro de la Superintendencia de Riesgos del Trabajo (SRT), el organismo que controla el seguro obligatorio contra accidentes y enfermedades laborales. Cuenta a cada empresa o entidad con al menos una persona en su nómina y con un contrato vigente con una aseguradora (ART), o con autoseguro. Se publica todos los meses, con unos tres meses de demora. Un empleador con personal en varias provincias cuenta en todas ellas, y una sola vez en el total del país. No es lo mismo que una empresa privada: también hay organismos públicos.",
+    "fuentes": [
+     {
+      "nombre": "SRT, serie histórica de unidades productivas",
+      "url": "https://www.srt.gob.ar/estadisticas/cf_serie_historica_up.php",
+      "cita": "Empresas o entidades que registran al menos una persona trabajadora en su nómina y mantienen un contrato vigente con una ART"
+     }
+    ]
+   },
+   {
+    "titulo": "Qué cuentan las otras fichas",
+    "texto": "Las fichas de tamaño y sector y de aperturas y cierres cuentan empresas privadas que tienen al menos una persona en relación de dependencia. Los datos salen del Observatorio de Empleo y Dinámica Empresarial (OEDE), que usa las declaraciones mensuales que cada empresa presenta ante la seguridad social para pagar los aportes de su personal. La unidad es la empresa como unidad legal, identificada por su CUIT, y no cada local o sucursal. Quienes trabajan por su cuenta sin empleados no aparecen en este registro.",
     "fuentes": [
      {
       "nombre": "OEDE, estadísticas provinciales, nota metodológica",
@@ -648,7 +659,7 @@
    },
    {
     "titulo": "Empresas locales y empresas en varias provincias",
-    "texto": "Una empresa puede tener personal en varias provincias. Para contarla una sola vez, el Observatorio la considera local en la provincia donde declara más empleo. Las fichas de cantidad de empresas y de aperturas y cierres usan las empresas locales, y por eso sus provincias suman el total del país. La ficha por tamaño y por sector cuenta a cada empresa en todas las provincias donde tiene personal, y por eso suma más. La entrada y salida de las empresas no locales es más volátil y refleja menos el crecimiento del tejido productivo de cada región.",
+    "texto": "Una empresa puede tener personal en varias provincias. Para contarla una sola vez, el Observatorio la considera local en la provincia donde declara más empleo. La ficha de aperturas y cierres usa las empresas locales, y por eso sus provincias suman el total del país. La ficha por tamaño y por sector cuenta a cada empresa en todas las provincias donde tiene personal, y por eso suma más. La entrada y salida de las empresas no locales es más volátil y refleja menos el crecimiento del tejido productivo de cada región.",
     "fuentes": [
      {
       "nombre": "OEDE, estadísticas provinciales, nota metodológica",
@@ -663,6 +674,14 @@
    }
   ],
   "glosario": [
+   {
+    "termino": "Empleador",
+    "definicion": "Empresa o entidad con al menos una persona en su nómina y cobertura de riesgos del trabajo.",
+    "fuente": {
+     "nombre": "SRT, serie histórica de unidades productivas",
+     "url": "https://www.srt.gob.ar/estadisticas/cf_serie_historica_up.php"
+    }
+   },
    {
     "termino": "Empresa",
     "definicion": "Unidad legal independiente identificada por su CUIT. Puede tener varios locales o plantas.",

@@ -11043,23 +11043,23 @@
    "como_citar": "Datina (año de la consulta). ¿Cuánto cambiaron el dólar, las tasas y el dinero? Con datos de BCRA, API de Estadísticas Monetarias, e INDEC, índice de precios al consumidor. https://datina.com.ar/economia#f-bcra. Consultado el día de la consulta."
   },
   {
-   "tabla": "empresas_provincias",
-   "csv": "https://datina.com.ar/datos/empresas_provincias.csv",
-   "metadatos": "https://datina.com.ar/datos/empresas_provincias.metadata.json",
-   "titulo": "¿Cuántas empresas privadas hay en cada provincia?",
-   "descripcion": "Empresas privadas con personal en relación de dependencia, cada 1.000 habitantes, según la provincia donde cada una tiene más personal, 2024",
+   "tabla": "empleadores_provincias",
+   "csv": "https://datina.com.ar/datos/empleadores_provincias.csv",
+   "metadatos": "https://datina.com.ar/datos/empleadores_provincias.metadata.json",
+   "titulo": "¿Cuántos empleadores hay en cada provincia?",
+   "descripcion": "Empresas y entidades con personal en relación de dependencia, contadas en cada provincia donde lo declaran, septiembre de 2026",
    "seccion": "Sector privado",
    "ficha": "https://datina.com.ar/empresas#f-empresas",
-   "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
+   "fuente": "Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población.",
    "organismos": [
     "INDEC (Instituto Nacional de Estadística y Censos)",
-    "OEDE (Observatorio de Empleo y Dinámica Empresarial)"
+    "SRT (Superintendencia de Riesgos del Trabajo)"
    ],
-   "actualizacion": "Se actualiza cada año.",
+   "actualizacion": "Se actualiza cada mes.",
    "cobertura": "Las 24 jurisdicciones",
    "periodo": "",
-   "anio_desde": 2024,
-   "anio_hasta": 2024,
+   "anio_desde": 2026,
+   "anio_hasta": 2026,
    "filas": 24,
    "columnas": [
     {
@@ -11073,57 +11073,37 @@
      "valores": "24 valores distintos"
     },
     {
-     "nombre": "empresas",
+     "nombre": "empleadores",
      "tipo": "Número",
-     "valores": "2.233 a 154.864"
+     "valores": "2.198 a 158.784"
+    },
+    {
+     "nombre": "empleadores_hace12",
+     "tipo": "Número",
+     "valores": "2.354 a 163.628"
     },
     {
      "nombre": "cada_1000_hab",
      "tipo": "Número",
-     "valores": "3,63 a 37,25"
+     "valores": "3,54 a 38,71"
     },
     {
-     "nombre": "aperturas_2024",
+     "nombre": "var_12m",
      "tipo": "Número",
-     "valores": "176 a 12.926"
-    },
-    {
-     "nombre": "cierres_2024",
-     "tipo": "Número",
-     "valores": "238 a 16.087"
-    },
-    {
-     "nombre": "tasa_entrada_2024",
-     "tipo": "Número",
-     "valores": "6,77 a 12,08"
-    },
-    {
-     "nombre": "tasa_salida_2024",
-     "tipo": "Número",
-     "valores": "7,83 a 20,7"
-    },
-    {
-     "nombre": "tasa_neta_2024",
-     "tipo": "Número",
-     "valores": "-9,39 a 0,55"
-    },
-    {
-     "nombre": "tasa_neta_2020_2024",
-     "tipo": "Número",
-     "valores": "-1,85 a 2,78"
+     "valores": "-10,72 a -0,02"
     }
    ],
    "unidades": [],
-   "como_se_calcula": "Cada empresa se cuenta una sola vez, en la provincia donde declara más personal, así que las provincias suman el total del país.",
+   "como_se_calcula": "Cada empleador se cuenta en todas las provincias donde declara personal, así que las provincias suman más que el total del país, que está en empleadores_pais y cuenta a cada uno una sola vez.",
    "origen": [
     {
-     "archivo": "datos/crudo/oede_empresas_provincias.xlsx",
-     "nombre": "Empresas empleadoras, aperturas y cierres por provincia",
-     "organismo": "OEDE",
-     "descargado": "2026-12-23",
-     "ultimo_intento": "2026-12-23",
+     "archivo": "datos/crudo/srt_empleadores_ubicacion_personal.xlsx",
+     "nombre": "Empleadores por jurisdicción donde declaran al personal, por mes",
+     "organismo": "SRT",
+     "descargado": "2026-12-27",
+     "ultimo_intento": "2026-12-27",
      "estado": "ok",
-     "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
+     "url": "https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Persona%20Trabajadora%20-%20UP.xlsx"
     },
     {
      "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
@@ -11139,7 +11119,56 @@
    "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Cuántas empresas privadas hay en cada provincia? Con datos de Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA). https://datina.com.ar/empresas#f-empresas. Consultado el día de la consulta."
+   "como_citar": "Datina (año de la consulta). ¿Cuántos empleadores hay en cada provincia? Con datos de Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población. https://datina.com.ar/empresas#f-empresas. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "empleadores_pais",
+   "csv": "https://datina.com.ar/datos/empleadores_pais.csv",
+   "metadatos": "https://datina.com.ar/datos/empleadores_pais.metadata.json",
+   "titulo": "¿Cuántos empleadores hay en cada provincia?",
+   "descripcion": "Empresas y entidades con personal en relación de dependencia, contadas en cada provincia donde lo declaran, septiembre de 2026",
+   "seccion": "Sector privado",
+   "ficha": "https://datina.com.ar/empresas#f-empresas",
+   "fuente": "Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población.",
+   "organismos": [
+    "SRT (Superintendencia de Riesgos del Trabajo)"
+   ],
+   "actualizacion": "Se actualiza cada mes.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "julio de 1996 a septiembre de 2026",
+   "anio_desde": 1996,
+   "anio_hasta": 2026,
+   "filas": 363,
+   "columnas": [
+    {
+     "nombre": "periodo",
+     "tipo": "Fecha",
+     "valores": "julio de 1996 a septiembre de 2026"
+    },
+    {
+     "nombre": "empleadores",
+     "tipo": "Número",
+     "valores": "301.101 a 540.282"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/srt_empleadores_domicilio_fiscal.xlsx",
+     "nombre": "Empleadores por jurisdicción del domicilio fiscal y total del país, por mes",
+     "organismo": "SRT",
+     "descargado": "2026-12-27",
+     "ultimo_intento": "2026-12-27",
+     "estado": "ok",
+     "url": "https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Fiscal%20-%20UP.xlsx"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuántos empleadores hay en cada provincia? Con datos de Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población. https://datina.com.ar/empresas#f-empresas. Consultado el día de la consulta."
   },
   {
    "tabla": "empresas_tamano_sector",
@@ -11361,6 +11390,95 @@
      "ultimo_intento": "2026-12-23",
      "estado": "ok",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuántas empresas abren y cuántas cierran? Con datos de Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA). https://datina.com.ar/empresas#f-dinamica-empresas. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "empresas_provincias",
+   "csv": "https://datina.com.ar/datos/empresas_provincias.csv",
+   "metadatos": "https://datina.com.ar/datos/empresas_provincias.metadata.json",
+   "titulo": "¿Cuántas empresas abren y cuántas cierran?",
+   "descripcion": "Empresas privadas que abrieron y que cerraron cada año, en % de las empresas activas, 1996 a 2024",
+   "seccion": "Sector privado",
+   "ficha": "https://datina.com.ar/empresas#f-dinamica-empresas",
+   "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Las 24 jurisdicciones",
+   "periodo": "",
+   "anio_desde": 1996,
+   "anio_hasta": 2024,
+   "filas": 24,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "24 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "24 valores distintos"
+    },
+    {
+     "nombre": "empresas",
+     "tipo": "Número",
+     "valores": "2.233 a 154.864"
+    },
+    {
+     "nombre": "cada_1000_hab",
+     "tipo": "Número",
+     "valores": "3,63 a 37,25"
+    },
+    {
+     "nombre": "aperturas_2024",
+     "tipo": "Número",
+     "valores": "176 a 12.926"
+    },
+    {
+     "nombre": "cierres_2024",
+     "tipo": "Número",
+     "valores": "238 a 16.087"
+    },
+    {
+     "nombre": "tasa_entrada_2024",
+     "tipo": "Número",
+     "valores": "6,77 a 12,08"
+    },
+    {
+     "nombre": "tasa_salida_2024",
+     "tipo": "Número",
+     "valores": "7,83 a 20,7"
+    },
+    {
+     "nombre": "tasa_neta_2024",
+     "tipo": "Número",
+     "valores": "-9,39 a 0,55"
+    },
+    {
+     "nombre": "tasa_neta_2020_2024",
+     "tipo": "Número",
+     "valores": "-1,85 a 2,78"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "Cada empresa se cuenta una sola vez, en la provincia donde declara más personal, así que las provincias suman el total del país.",
+   "origen": [
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
     }
    ],
    "sensible": false,
@@ -28435,7 +28553,7 @@
     {
      "nombre": "empresas",
      "tipo": "Número",
-     "valores": "3,63 a 37,25"
+     "valores": "3,54 a 38,71"
     },
     {
      "nombre": "empresas_neta",
