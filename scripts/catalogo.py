@@ -216,6 +216,7 @@ def validar(cat_uso, auto, ids, tablas):
             err.append(f"catalogo.json: {t}: {problema}")
         if all((i, tipo_de(i)) in auto.get(t, []) for i in x["en"]):
             err.append(f"catalogo.json: {t} sobra, sus usos ya salen de la plantilla, de datina.js o del Explorador de relaciones")
+    err += [f"catalogo.json: la nota de {t} es de una tabla que no se publica" for t in sorted(cat_uso.get("notas", {})) if t not in tablas]
     for t in sorted(tablas):
         if not auto.get(t) and t not in cat_uso.get("tablas", {}):
             # 02_procesar.py no borra las tablas que deja de armar (estabilización, P2-6): el mensaje dice qué hacer en los dos casos
@@ -313,6 +314,9 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
         prin = us[0][0]
         # una tabla de una herramienta (Elecciones por mesa) no tiene ficha de donde sacar su pregunta: la trae catalogo.json
         d = {**info.get(prin, {}), **{k: v for k, v in cat_uso["tablas"].get(t, {}).items() if k in PROPIOS}}
+        # la aclaración propia de una tabla (27 de diciembre de 2026): la nota de una ficha que escribe el código no llega acá
+        if t in cat_uso.get("notas", {}):
+            d["nota"] = cat_uso["notas"][t]
         sec = pagina_de(prin)
         per, a0, a1 = periodo(cols, filas)
         if a0 is None:

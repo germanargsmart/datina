@@ -648,7 +648,7 @@
    },
    {
     "titulo": "Empresas locales y empresas en varias provincias",
-    "texto": "Una empresa que tiene personal en varias provincias figura en cada una de ellas, por eso la suma de las provincias supera a la cantidad de empresas del país. La cifra destacada de la primera ficha es el total del país, que cuenta a cada empresa una sola vez. Para ese total y para estudiar aperturas y cierres, el Observatorio usa las empresas locales: cada empresa es local en la provincia donde declara la mayor parte de su empleo. La entrada y salida de las empresas no locales es más volátil y refleja menos el crecimiento del tejido productivo de cada región.",
+    "texto": "Una empresa puede tener personal en varias provincias. Para contarla una sola vez, el Observatorio la considera local en la provincia donde declara más empleo. Las fichas de cantidad de empresas y de aperturas y cierres usan las empresas locales, y por eso sus provincias suman el total del país. La ficha por tamaño y por sector cuenta a cada empresa en todas las provincias donde tiene personal, y por eso suma más. La entrada y salida de las empresas no locales es más volátil y refleja menos el crecimiento del tejido productivo de cada región.",
     "fuentes": [
      {
       "nombre": "OEDE, estadísticas provinciales, nota metodológica",

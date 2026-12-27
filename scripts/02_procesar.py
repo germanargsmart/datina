@@ -3048,11 +3048,14 @@ if (CRUDO / "riesgo_pais_bcrp.csv").exists() and (CRUDO / "riesgo_pais_argentina
     _rp_d["codigo_indec"], _rp_d["territorio"] = "00", "Argentina"
     agregar(_rp_d, "riesgo_pais_pb", "puntos básicos", "JP Morgan (EMBIG), vía el Banco Central de Reserva del Perú y ArgentinaDatos")
 
-# Empresas privadas empleadoras (OEDE, en base al SIPA). Una empresa con personal en varias provincias se cuenta en cada
-# una (cuadro 1). La apertura y el cierre usan las empresas locales: cada empresa es local en la provincia donde declara
-# la mayor parte de su empleo, asi que las provincias suman el total del pais (cuadros 6 y 7). La provincia de Buenos
-# Aires viene separada en partidos del GBA y resto: se suman las cantidades y las tasas se recalculan con el denominador
-# implicito (aperturas / tasa de entrada).
+# Empresas privadas empleadoras (OEDE, en base al SIPA). La cantidad (cuadro 2), la apertura y el cierre (cuadros 6 y 7) usan
+# las empresas locales: cada empresa es local en la provincia donde declara la mayor parte de su empleo, asi que las provincias
+# suman el total del pais. La provincia de Buenos Aires viene separada en partidos del GBA y resto: se suman las cantidades y las
+# tasas se recalculan con el denominador implicito (aperturas / tasa de entrada).
+# Hasta el 27 de diciembre de 2026 la cantidad por provincia salia del cuadro 1, que cuenta a cada empresa en todas las zonas donde
+# declara personal: sumar las dos zonas de Buenos Aires contaba dos veces a las que tienen personal en las dos (193.912 en 2024, un
+# maximo). La planilla no publica el total de la provincia sin repetir (la fila "Buenos Aires" del cuadro 5 es el resto de la
+# provincia). Decision del autor de ese dia: las locales en las 24 jurisdicciones.
 empresas, empresas_serie, emp_res = None, None, None
 if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     _xo = pd.ExcelFile(CRUDO / "oede_empresas_provincias.xlsx")
@@ -3064,11 +3067,15 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     _anio_emp = int(re.search(r"(20\d\d)", " ".join(_xo.parse("Indice", header=None)[0].dropna().astype(str))).group(1))
     _fila_tit = _t1.index[_t1[0].astype(str).str.strip() == "Provincia"][0]
     _col_tot = [j for j in range(_t1.shape[1]) if str(_t1.iat[_fila_tit, j]).strip() == "Total"][0]
+    _t2 = _xo.parse("T2", header=None)
+    _f_loc = _t2.index[_t2.apply(lambda r: r.astype(str).str.strip().eq("Locales").any(), axis=1)][0]
+    _c_loc = [j for j in range(_t2.shape[1]) if str(_t2.iat[_f_loc, j]).strip() == "Locales"][0]
+    _c_tot2 = [j for j in range(_c_loc, _t2.shape[1]) if str(_t2.iat[_f_loc + 1, j]).strip() == "Total"][0]
     _cant = {}
-    for i in range(_fila_tit + 1, len(_t1)):
-        c = _cod_oede(_t1.iat[i, 0])
-        if c and pd.notna(_t1.iat[i, _col_tot]):
-            _cant[c] = _cant.get(c, 0) + float(_t1.iat[i, _col_tot])
+    for i in range(_f_loc + 2, len(_t2)):
+        c = _cod_oede(_t2.iat[i, 0])
+        if c and pd.notna(_t2.iat[i, _c_tot2]):
+            _cant[c] = _cant.get(c, 0) + float(_t2.iat[i, _c_tot2])
     _filas = []
     for hoja, tipo in [("T6", "cantidad"), ("T7", "tasa")]:
         t = _xo.parse(hoja, header=None)
@@ -3121,12 +3128,9 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     # El total del país sin doble conteo (E2 de docs/roadmap/PLAN_MEJORA.md, 26 de octubre de 2026). La fila Total del cuadro 1 suma las
     # provincias, y una empresa con personal en varias cuenta en cada una. Según la nota metodológica del OEDE, cada empresa es "local"
     # en una sola provincia, la de más empleo: el total de las empresas locales del cuadro 2 es la cantidad de empresas del país
-    _t2 = _xo.parse("T2", header=None)
-    _f_loc = _t2.index[_t2.apply(lambda r: r.astype(str).str.strip().eq("Locales").any(), axis=1)][0]
-    _c_loc = [j for j in range(_t2.shape[1]) if str(_t2.iat[_f_loc, j]).strip() == "Locales"][0]
-    _c_tot2 = [j for j in range(_c_loc, _t2.shape[1]) if str(_t2.iat[_f_loc + 1, j]).strip() == "Total"][0]
-    EMP_PAIS = int(float(_t2[_t2[0].astype(str).str.strip() == "Total"].iloc[0, _c_tot2]))
+    EMP_PAIS = round(float(_t2[_t2[0].astype(str).str.strip() == "Total"].iloc[0, _c_tot2]))
     EMP_SUMA = int(float(_t1[_t1[0].astype(str).str.strip() == "Total"].iloc[0, _col_tot]))
+    assert abs(sum(_cant.values()) - EMP_PAIS) < 1, f"OEDE: las empresas locales de las provincias ({sum(_cant.values()):.0f}) no suman el total del país ({EMP_PAIS})"
     assert EMP_PAIS < EMP_SUMA, f"OEDE: las empresas locales del país ({EMP_PAIS}) no dan menos que la suma de las provincias ({EMP_SUMA})"
     emp_res = {"anio": _anio_emp, "ult": _ult, "total_pais": EMP_PAIS, "suma_provincias": EMP_SUMA,
                "top": _e.iloc[-1].territorio, "top_v": r1(_e.cada_1000_hab.max()), "low": _e.iloc[0].territorio, "low_v": r1(_e.cada_1000_hab.min()),
@@ -3141,7 +3145,9 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     agregar(d, "empresas_privadas_cada_1000_habitantes", "empresas", "OEDE, Ministerio de Capital Humano, en base al SIPA")
     # Por sector y por tamaño (plan de mejora, etapa 4, 27 de octubre de 2026): los cuadros 1 (siete sectores) y 3 (tamaño, solo de industria,
     # comercio y servicios, los sectores que el OEDE clasifica por tamaño). Buenos Aires suma sus tres filas (partidos del conurbano, resto
-    # de la provincia y, en el cuadro 1, su total). El país suma las provincias: una empresa con personal en varias cuenta en cada una
+    # de la provincia y, en el cuadro 1, su total). El país suma las provincias: una empresa con personal en varias cuenta en cada una.
+    # El cuadro 3 no separa las empresas locales: acá las cantidades de Buenos Aires siguen siendo un máximo (la nota de la ficha y la
+    # del Catálogo, "notas" de datos/manual/catalogo.json, lo dicen)
     EMP_SEC = {"agricultura, ganaderia y pesca": "agro", "mineria y petroleo": "mineria", "industria": "industria", "electricidad, gas y agua": "energia",
                "construccion": "construccion", "comercio": "comercio", "servicios": "servicios"}
     emt_sec = {j: EMP_SEC[norm(str(_t1.iat[_fila_tit, j])).strip()] for j in range(1, _col_tot)}
@@ -8774,7 +8780,7 @@ CRUCES_META = {
     "pct_hog_nbi_2022": ("Hogares con necesidades básicas insatisfechas", "% de los hogares", "2022", "Pobreza", "INDEC, Censo 2022", "f-adolescentes-nse", 1),
     "pct_25mas_secundario_completo_o_mas": ("Adultos con secundario completo", "% de la población de 25 años o más", "2022", "Educación", "INDEC, Censo 2022", "f-adolescentes-nse", 1),
     "pct_hog_cloaca": ("Hogares con cloacas", "% de los hogares con desagüe a red pública", "2022", "Pobreza", "INDEC, Censo 2022", "f-adolescentes-nse", 1),
-    **({"empresas": ("Empresas privadas empleadoras", "empresas cada 1.000 habitantes", str(emp_res["anio"]), "Empresas y oportunidades", "OEDE, Secretaría de Trabajo (SIPA)", "f-empresas", 1),
+    **({"empresas": ("Empresas privadas empleadoras", "empresas cada 1.000 habitantes, según dónde tienen más personal", str(emp_res["anio"]), "Empresas y oportunidades", "OEDE, Secretaría de Trabajo (SIPA)", "f-empresas", 1),
         "empresas_neta": ("Cambio neto de empresas locales", "aperturas menos cierres, % de las empresas, promedio de cinco años", f"{emp_res['ult'] - 4} a {emp_res['ult']}", "Empresas y oportunidades", "OEDE, Secretaría de Trabajo (SIPA)", "f-dinamica-empresas", 1)}
        if emp_res else {}),
     "vejez": ("Personas mayores por cada 100 en edad de trabajar", "personas de 65 años o más cada 100 de 15 a 64", str(ANIO_PROY), "Población", "INDEC, proyecciones de población", "f-envejecimiento", 1),

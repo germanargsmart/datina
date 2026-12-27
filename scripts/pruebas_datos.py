@@ -491,13 +491,16 @@ def prueba_errores(d, t):
         dueña = next((p for rx, p in BLOQUE_PROVINCIA if re.search(rx, str(bloque).lower())), None)
         if dueña and prov != dueña:
             sale.append((f"bloque|{bloque}|{prov}", f"el bloque «{bloque}» tiene {len(g)} votos de legisladores de {prov} ({', '.join(sorted(set(g.ley)))[:120]})"))
-    # E2: el total de empresas del país no puede salir de sumar las provincias, que cuentan una vez en cada una a la empresa con personal
-    # en varias (lo dice la nota metodológica del OEDE). El total sin doble conteo es menor que esa suma
+    # E2: las empresas de las provincias suman el total del país. Desde el 27 de diciembre de 2026 cada empresa cuenta solo en la provincia
+    # donde tiene más personal (antes, en cada una donde tenía, y Buenos Aires contaba dos veces a las de sus dos zonas). El total es menor
+    # que la suma del cuadro 1, que repite a las que tienen personal en varias
     em = d["resumen"].get("empresas")
     if em:
         suma = sum(f["empresas"] for f in d["datos"]["empresas_provincias"])
-        if em["total_pais"] >= suma:
-            sale.append(("total-doble|empresas", f"empresas: el total del país ({em['total_pais']:,}) no es menor que la suma de las provincias ({suma:,.0f})"))
+        if abs(em["total_pais"] - suma) > 12:  # hasta medio punto de redondeo por jurisdicción
+            sale.append(("total-doble|empresas", f"empresas: las provincias ({suma:,.0f}) no suman el total del país ({em['total_pais']:,})"))
+        if em["total_pais"] >= em["suma_provincias"]:
+            sale.append(("total-repetido|empresas", f"empresas: el total del país ({em['total_pais']:,}) no es menor que la suma con repetidas ({em['suma_provincias']:,})"))
     # E13: la ficha de pozos y el mapa de los pozos no convencionales cuentan lo mismo cuando hablan del mismo mes (con agosto de 2026
     # daban 2.922 y 2.918 pozos de shale, de dos archivos bajados en días distintos)
     pg = d["resumen"]["petroleo"]
