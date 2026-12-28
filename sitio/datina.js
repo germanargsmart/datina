@@ -4449,7 +4449,6 @@ a.querySelector(".c-txt, .pb-dato__ctx").innerHTML = (resto ? resto + " " : "") 
 const RANGO_DEST = {
 "f-esperanza": [() => T.esperanza_vida_provincias, "total", v => n1(v), () => nv.ev_pais],
 "f-salarios": [() => T.salarios_provincias, "salario", v => n2(v / 1e6), () => SA.pais],
-"f-homicidios": [() => T.homicidios_provincias, "tasa_3", n1, () => SG.hom3_pais],
 "f-combustibles": [() => T.combustibles_provincias, "nafta", n0, () => CB.nafta],
 };
 const APOYO_DEST = {
@@ -4457,27 +4456,26 @@ const APOYO_DEST = {
 "f-jueces-federales": () => `En ${R.justicia.federal.fecha_ant} era ${pct(R.justicia.federal.pct_sin_titular_ant)}.`,
 "f-nacimientos": () => `Son ${pct(Math.abs(nac.caida))} ${nac.caida < 0 ? "menos" : "más"} que en ${nac.anio_pico}, cuando hubo ${n0(nac.pico)}.`,
 "f-inflacion": () => `El rubro que más subió fue ${inicialMin(EIP.div_max[0])}: ${pct(EIP.div_max[1])}.`,
+"f-homicidios": () => `En ${SG.anio_ini} eran ${n1(SG.hom_ini)}.`,
 "f-pobreza": () => `Un año antes, ${pct(R.pobreza.pob_prev)}. El máximo fue ${pct(R.pobreza.max)}, en el ${R.pobreza.max_sem}.`,
 "f-sin-condena": () => `En ${SG.sn_ini} era ${pct(SG.sn_sin_ini)}.`,
 "f-ant-bases": () => `Según COMNAP, en ${ANT.comnap_fecha}${ANT.anual_top === "Argentina" ? ", ningún otro país tenía tantas abiertas todo el año" : ""}.`,
 };
 enIngles("APOYO_DEST", APOYO_DEST);
-const destSem = t => String(t).replace(/^primer semestre de /, "1.er sem. ").replace(/^segundo semestre de /, "2.º sem. ");
 const destTrim = t => String(t).replace(/^(primer|segundo|tercer|cuarto) trimestre de /, (m, o) => ({primer: "1.er", segundo: "2.º", tercer: "3.er", cuarto: "4.º"})[o] + " trim. ");
 const destMes = t => String(t).replace(/^([a-zé]+) de (\d{4})$/, (m, mes, a) => `${mes.slice(0, 3)}. ${a}`);
 const TXD = textosDe("destacados", {
 rango: {"f-esperanza": [" años", "Por provincia", () => "Por provincia, en años"],
 "f-salarios": [" millones de pesos", "Por provincia", () => "Por provincia, millones de pesos"],
-"f-homicidios": ["", `Por provincia, en promedio de ${SG.hom3_desde} a ${SG.anio}`, () => `Por provincia, promedio ${SG.hom3_desde} a ${SG.anio}`],
 "f-combustibles": [" pesos", "Por provincia", () => "Por provincia, pesos por litro"]},
 nom: s => ({"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego, Antártida e Islas del Atlántico Sur": "Tierra del Fuego"})[s] || s,
 rubro: s => ({"Vivienda, agua, electricidad, gas y otros combustibles": "Vivienda, agua, luz y gas"})[s] || s,
 medio: id => id === "f-combustibles" ? "Mediana" : "País",
 inflacion: "Suba en doce meses, por rubro", general: "Nivel general",
-nacimientos: "Nacimientos registrados", pobreza: "Personas bajo la línea de pobreza", pobrezaMax: "Del máximo de la serie al último dato",
-pobrezaMaxSem: s => `${mayus(s.replace(/ de \d{4}$/, ""))}, del máximo al último`, desocupacion: "Desocupación en un trimestre",
+nacimientos: "Nacimientos registrados", homicidios: "Víctimas cada 100.000 habitantes",
+pobreza: "Por aglomerado urbano", total: "Total", desocupacion: "Desocupación en un trimestre",
 jueces: "Cargos sin juez titular", sinCondena: "Personas presas sin condena", bases: "Cuándo funcionan", todoElAnio: "Todo el año", verano: "Solo en verano",
-resto: "Resto del país", sem: destSem, trim: destTrim, fecha: mayus, mesCorto: s => mayus(destMes(s)),
+resto: "Resto del país", trim: destTrim, fecha: mayus, mesCorto: s => mayus(destMes(s)),
 record: /el valor más alto de la serie/,
 petroleoTit: (desde, hasta) => `De ${destMes(desde)} a ${destMes(hasta)}`,
 petroleo: fp => `El ${pct(PG.top_pct)} salió de ${PG.top} entre ${PG.v_desde} y ${PG.v_hasta}.` + (!NOMBRES[prov] || fp?.territorio === PG.top ? "" :
@@ -4496,12 +4494,9 @@ const FECHA_DEST = {
 const PIE_DEST = {
 "f-nacimientos": () => ({t: TXD.nacimientos, var: (nac.caida < 0 ? "−" : "+") + pct(Math.abs(nac.caida)),
 filas: [{n: nac.anio_pico, v: nac.pico, x: n0(nac.pico)}, {n: nac.anio_ult, v: nac.n_ult, x: n0(nac.n_ult)}]}),
-"f-pobreza": () => {
-const p = R.pobreza, anio = s => s.match(/\d{4}$/)[0], ult = {v: p.pob, x: pct(p.pob)}, max = {v: p.max, x: pct(p.max)};
-if (p.max_sem === p.sem) return {t: TXD.pobreza, filas: [{n: TXD.sem(p.sem_prev), v: p.pob_prev, x: pct(p.pob_prev)}, {n: TXD.sem(p.sem), ...ult}]};
-if (p.max_sem.replace(anio(p.max_sem), "") === p.sem.replace(anio(p.sem), "")) return {t: TXD.pobrezaMaxSem(p.sem), filas: [{n: anio(p.max_sem), ...max}, {n: anio(p.sem), ...ult}]};
-return {t: TXD.pobrezaMax, filas: [{n: TXD.sem(p.max_sem), ...max}, {n: TXD.sem(p.sem), ...ult}]};
-},
+"f-homicidios": () => ({t: TXD.homicidios, filas: [{n: SG.anio_ini, v: SG.hom_ini, x: n1(SG.hom_ini)}, {n: SG.anio, v: SG.hom_tasa, x: n1(SG.hom_tasa)}]}),
+"f-pobreza": () => PZA.semestre === R.pobreza.sem ? {r: TXD.pobreza, filas: [{n: TXD.nom(PZA.ag_min[0]), v: PZA.ag_min[1], x: pct(PZA.ag_min[1])},
+{n: TXD.total, v: R.pobreza.pob, x: pct(R.pobreza.pob)}, {n: TXD.nom(PZA.ag_max[0]), v: PZA.ag_max[1], x: pct(PZA.ag_max[1])}]} : null,
 "f-desocupacion": () => ({t: TXD.desocupacion, filas: [{n: TXD.trim(DSO.ultimo.replace(/\d{4}$/, a => a - 1)), v: DSO.pais_anio_antes, x: pct(DSO.pais_anio_antes)},
 {n: TXD.trim(DSO.ultimo), v: DSO.pais_ultimo, x: pct(DSO.pais_ultimo)}]}),
 "f-jueces-federales": () => ({t: TXD.jueces, filas: [{n: TXD.fecha(R.justicia.federal.fecha_ant), v: R.justicia.federal.pct_sin_titular_ant, x: pct(R.justicia.federal.pct_sin_titular_ant)},
