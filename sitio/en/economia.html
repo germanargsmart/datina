@@ -239,15 +239,15 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
     <article class="ficha" id="f-sectores-empleo">
       <h2>Is registered employment keeping pace with activity in each sector?</h2>
-      <p class="ficha-sub">Change in economic activity and in registered private-sector employees by sector, April 2025 through March 2026, compared with the previous 12 months and with 10 years earlier</p>
+      <p class="ficha-sub">Change in economic activity and in registered private-sector employees by sector, July 2025 through June 2026, compared with the previous 12 months and with 10 years earlier</p>
       <div class="conmutador" role="group" aria-label="Period" data-g="sectores-empleo">
         <button type="button" data-m="uno" aria-pressed="true">Past year</button>
         <button type="button" data-m="diez" aria-pressed="false">10 years</button>
       </div>
       <div class="grafico" data-g="sectores-empleo" data-forma="pesas"></div>
-      <p class="lead" data-t="sectores-empleo">The light circle is each sector's activity and the filled one, its registered private-sector employment. Between April 2025 and March 2026, compared with the previous 12 months, activity across the economy rose 3.6% and registered private-sector employment fell 0.6%. In 6 of the 14 sectors, activity grew while registered employment fell. The largest gaps were in financial intermediation, mining and quarrying, and agriculture. Conversely, registered employment grew and activity fell in fishing. Moving in different directions does not explain why: it could reflect a change in productivity, in unregistered employment or in what each sector produces.</p>
+      <p class="lead" data-t="sectores-empleo">The light circle is each sector's activity and the filled one, its registered private-sector employment. Between July 2025 and June 2026, compared with the previous 12 months, activity across the economy rose 2.4% and registered private-sector employment fell 1.1%. In 7 of the 14 sectors, activity grew while registered employment fell. The largest gaps were in mining and quarrying, financial intermediation, and agriculture. Moving in different directions does not explain why: it could reflect a change in productivity, in unregistered employment or in what each sector produces.</p>
       <p class="nota" data-t="sectores-empleo-nota">Activity: INDEC's Monthly Economic Activity Estimator for each section of the ISIC (revision 3), the 12-month average. Employment: registered private-sector employees in the same section (OEDE, Secretariat of Labor, Ministry of Human Capital, with SIPA data), the four-quarter average. Public administration is left out because OEDE does not count it. In education and health, activity includes public institutions, but employment counts only private ones. Registered employment does not include employees without pension contributions or the self-employed. The text names a sector when activity and employment each move 0.5 percentage points or more. Two changes that move together or apart do not prove a cause.</p>
-      <div class="pie"><span>Sources: INDEC (National Institute of Statistics and Censuses), Monthly Economic Activity Estimator, and the Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System). Updated quarterly. The latest figure is for March 2026, more out of date than usual.</span><a href="../datos/sectores_empleo.csv" download>Download table (CSV)</a></div>
+      <div class="pie"><span>Sources: INDEC (National Institute of Statistics and Censuses), Monthly Economic Activity Estimator, and the Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, Ministry of Human Capital, with data from SIPA (Integrated Argentine Pension System). Updated quarterly.</span><a href="../datos/sectores_empleo.csv" download>Download table (CSV)</a></div>
     </article>
 
     <!-- la producción industrial y minera del INDEC, de su API (3 de noviembre de 2026) -->
@@ -413,7 +413,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="../datos/fichas.js?v=3b24fde095" defer></script>
+<script src="../datos/fichas.js?v=2fa800a8a5" defer></script>
 <script src="../partes/economia.js?v=4ea3276139" defer></script>
 <script src="nucleo.js?v=5589eae5b5" defer></script>
 <script src="comun.js?v=6ef2665972" defer></script>

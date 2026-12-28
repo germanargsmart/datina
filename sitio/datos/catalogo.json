@@ -7463,7 +7463,7 @@
      "nombre": "Empleo registrado privado por provincia y rama (construcción, petróleo y gas, total)",
      "organismo": "OEDE",
      "descargado": "2026-12-16",
-     "ultimo_intento": "2026-12-23",
+     "ultimo_intento": "2026-12-28",
      "estado": "error: 'NoneType' object has no attribute 'groups'",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
     },
@@ -7536,7 +7536,7 @@
      "nombre": "Empleo registrado privado por provincia y rama (construcción, petróleo y gas, total)",
      "organismo": "OEDE",
      "descargado": "2026-12-16",
-     "ultimo_intento": "2026-12-23",
+     "ultimo_intento": "2026-12-28",
      "estado": "error: 'NoneType' object has no attribute 'groups'",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
     },
@@ -10388,7 +10388,7 @@
    "csv": "https://datina.com.ar/datos/sectores_empleo.csv",
    "metadatos": "https://datina.com.ar/datos/sectores_empleo.metadata.json",
    "titulo": "¿Crece el empleo registrado al ritmo de la actividad en cada sector?",
-   "descripcion": "Variación de la actividad económica y de los asalariados registrados del sector privado por sector, abril de 2025 a marzo de 2026, frente a los doce meses anteriores y a diez años antes",
+   "descripcion": "Variación de la actividad económica y de los asalariados registrados del sector privado por sector, julio de 2025 a junio de 2026, frente a los doce meses anteriores y a diez años antes",
    "seccion": "Precios y actividad",
    "ficha": "https://datina.com.ar/economia#f-sectores-empleo",
    "fuente": "INDEC, Estimador Mensual de Actividad Económica, y Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
@@ -10396,7 +10396,7 @@
     "INDEC (Instituto Nacional de Estadística y Censos)",
     "OEDE (Observatorio de Empleo y Dinámica Empresarial)"
    ],
-   "actualizacion": "Se actualiza cada tres meses. El último dato es de marzo de 2026, más atrasado que lo habitual.",
+   "actualizacion": "Se actualiza cada tres meses.",
    "cobertura": "Sin desglose territorial",
    "periodo": "",
    "anio_desde": 2025,
@@ -10421,27 +10421,27 @@
     {
      "nombre": "empleo",
      "tipo": "Número",
-     "valores": "13.824,75 a 1.288.303,25"
+     "valores": "13.888,25 a 1.280.760"
     },
     {
      "nombre": "actividad_1",
      "tipo": "Número",
-     "valores": "-7,85 a 19,35"
+     "valores": "-2,89 a 13,99"
     },
     {
      "nombre": "empleo_1",
      "tipo": "Número",
-     "valores": "-7,11 a 1,99"
+     "valores": "-6,5 a 3,18"
     },
     {
      "nombre": "actividad_10",
      "tipo": "Número",
-     "valores": "-14,31 a 34,16"
+     "valores": "-14,59 a 41,66"
     },
     {
      "nombre": "empleo_10",
      "tipo": "Número",
-     "valores": "-11,78 a 13,72"
+     "valores": "-12,46 a 13,26"
     }
    ],
    "unidades": [],
@@ -10461,7 +10461,7 @@
      "nombre": "Empleo registrado privado por provincia y rama (construcción, petróleo y gas, total)",
      "organismo": "OEDE",
      "descargado": "2026-12-16",
-     "ultimo_intento": "2026-12-23",
+     "ultimo_intento": "2026-12-28",
      "estado": "error: 'NoneType' object has no attribute 'groups'",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
     }
@@ -12260,7 +12260,7 @@
    "csv": "https://datina.com.ar/datos/empleo_construccion_provincias.csv",
    "metadatos": "https://datina.com.ar/datos/empleo_construccion_provincias.metadata.json",
    "titulo": "¿Cuántas personas trabajan en la construcción en cada provincia?",
-   "descripcion": "Asalariados registrados en la construcción privada, por provincia, primer trimestre de 2026, y porcentaje de las personas ocupadas que trabajan en la construcción, con o sin registro, por provincia y departamento, Censo 2022",
+   "descripcion": "Asalariados registrados en la construcción privada, por provincia, segundo trimestre de 2026, y porcentaje de las personas ocupadas que trabajan en la construcción, con o sin registro, por provincia y departamento, Censo 2022",
    "seccion": "Construcción y vivienda",
    "ficha": "https://datina.com.ar/construccion#f-empleo-construccion",
    "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA), e INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados por radio censal.",
@@ -12268,7 +12268,7 @@
     "INDEC (Instituto Nacional de Estadística y Censos)",
     "OEDE (Observatorio de Empleo y Dinámica Empresarial)"
    ],
-   "actualizacion": "Se actualiza cada tres meses. El último dato es del primer trimestre de 2026, más atrasado que lo habitual.",
+   "actualizacion": "Se actualiza cada tres meses.",
    "cobertura": "Las 24 jurisdicciones",
    "periodo": "",
    "anio_desde": 2022,
@@ -12288,32 +12288,32 @@
     {
      "nombre": "construccion",
      "tipo": "Número",
-     "valores": "1.019 a 107.510"
+     "valores": "992 a 104.092"
     },
     {
      "nombre": "construccion_cada_1000",
      "tipo": "Número",
-     "valores": "2,51 a 34,79"
+     "valores": "2,45 a 37,23"
     },
     {
      "nombre": "pct_construccion",
      "tipo": "Número",
-     "valores": "2,91 a 15,36"
+     "valores": "3,05 a 16,38"
     },
     {
      "nombre": "var_construccion",
      "tipo": "Número",
-     "valores": "-25,89 a 45,6"
+     "valores": "-29,02 a 31,06"
     },
     {
      "nombre": "petroleo_gas",
      "tipo": "Número",
-     "valores": "547 a 25.154 (15 celdas vacías)"
+     "valores": "538 a 25.355 (15 celdas vacías)"
     },
     {
      "nombre": "petroleo_gas_cada_1000",
      "tipo": "Número",
-     "valores": "0,29 a 35,57 (15 celdas vacías)"
+     "valores": "0,29 a 35,86 (15 celdas vacías)"
     }
    ],
    "unidades": [],
@@ -12324,7 +12324,7 @@
      "nombre": "Empleo registrado privado por provincia y rama (construcción, petróleo y gas, total)",
      "organismo": "OEDE",
      "descargado": "2026-12-16",
-     "ultimo_intento": "2026-12-23",
+     "ultimo_intento": "2026-12-28",
      "estado": "error: 'NoneType' object has no attribute 'groups'",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
     },
@@ -12349,7 +12349,7 @@
    "csv": "https://datina.com.ar/datos/empleo_construccion_serie.csv",
    "metadatos": "https://datina.com.ar/datos/empleo_construccion_serie.metadata.json",
    "titulo": "¿Cuántas personas trabajan en la construcción en cada provincia?",
-   "descripcion": "Asalariados registrados en la construcción privada, por provincia, primer trimestre de 2026, y porcentaje de las personas ocupadas que trabajan en la construcción, con o sin registro, por provincia y departamento, Censo 2022",
+   "descripcion": "Asalariados registrados en la construcción privada, por provincia, segundo trimestre de 2026, y porcentaje de las personas ocupadas que trabajan en la construcción, con o sin registro, por provincia y departamento, Censo 2022",
    "seccion": "Construcción y vivienda",
    "ficha": "https://datina.com.ar/construccion#f-empleo-construccion",
    "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA), e INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados por radio censal.",
@@ -12357,12 +12357,12 @@
     "INDEC (Instituto Nacional de Estadística y Censos)",
     "OEDE (Observatorio de Empleo y Dinámica Empresarial)"
    ],
-   "actualizacion": "Se actualiza cada tres meses. El último dato es del primer trimestre de 2026, más atrasado que lo habitual.",
+   "actualizacion": "Se actualiza cada tres meses.",
    "cobertura": "Sin desglose territorial",
    "periodo": "1996 a 2026",
    "anio_desde": 1996,
    "anio_hasta": 2026,
-   "filas": 121,
+   "filas": 122,
    "columnas": [
     {
      "nombre": "anio",
@@ -12377,17 +12377,17 @@
     {
      "nombre": "construccion",
      "tipo": "Número",
-     "valores": "115.971 a 492.848"
+     "valores": "115.971 a 492.896"
     },
     {
      "nombre": "petroleo_gas",
      "tipo": "Número",
-     "valores": "22.767 a 71.813"
+     "valores": "22.767 a 71.817"
     },
     {
      "nombre": "total",
      "tipo": "Número",
-     "valores": "3.460.396 a 6.860.331"
+     "valores": "3.460.390 a 6.862.896"
     }
    ],
    "unidades": [],
@@ -12398,7 +12398,7 @@
      "nombre": "Empleo registrado privado por provincia y rama (construcción, petróleo y gas, total)",
      "organismo": "OEDE",
      "descargado": "2026-12-16",
-     "ultimo_intento": "2026-12-23",
+     "ultimo_intento": "2026-12-28",
      "estado": "error: 'NoneType' object has no attribute 'groups'",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
     },
@@ -12430,14 +12430,14 @@
    "csv": "https://datina.com.ar/datos/vivienda_provincias.csv",
    "metadatos": "https://datina.com.ar/datos/vivienda_provincias.metadata.json",
    "titulo": "¿Cuántas personas trabajan en la construcción en cada provincia?",
-   "descripcion": "Asalariados registrados en la construcción privada, por provincia, primer trimestre de 2026, y porcentaje de las personas ocupadas que trabajan en la construcción, con o sin registro, por provincia y departamento, Censo 2022",
+   "descripcion": "Asalariados registrados en la construcción privada, por provincia, segundo trimestre de 2026, y porcentaje de las personas ocupadas que trabajan en la construcción, con o sin registro, por provincia y departamento, Censo 2022",
    "seccion": "Construcción y vivienda",
    "ficha": "https://datina.com.ar/construccion#f-empleo-construccion",
    "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA), e INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados por radio censal.",
    "organismos": [
     "INDEC (Instituto Nacional de Estadística y Censos)"
    ],
-   "actualizacion": "Se actualiza cada tres meses. El último dato es del primer trimestre de 2026, más atrasado que lo habitual.",
+   "actualizacion": "Se actualiza cada tres meses.",
    "cobertura": "Las 24 jurisdicciones",
    "periodo": "",
    "anio_desde": 2022,
@@ -19605,7 +19605,7 @@
      "nombre": "Empleo registrado privado por provincia y rama (construcción, petróleo y gas, total)",
      "organismo": "OEDE",
      "descargado": "2026-12-16",
-     "ultimo_intento": "2026-12-23",
+     "ultimo_intento": "2026-12-28",
      "estado": "error: 'NoneType' object has no attribute 'groups'",
      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
     },
@@ -28688,7 +28688,7 @@
     {
      "nombre": "empleo_construccion",
      "tipo": "Número",
-     "valores": "2,52 a 34,79"
+     "valores": "2,45 a 37,23"
     },
     {
      "nombre": "regalias",

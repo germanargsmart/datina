@@ -218,3 +218,4 @@ bm_NY.GDP.DEFL.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;
 cnrt_trenes_cargas.csv,https://www.argentina.gob.ar/sites/default/files/cargas_explotacion_nov2026.xlsx,2026-12-23T09:28:49,ok,2026-12-23T09:28:49
 srt_empleadores_domicilio_fiscal.xlsx,https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Fiscal%20-%20UP.xlsx,2026-12-27T16:29:28,ok,2026-12-27T16:29:28
 srt_empleadores_ubicacion_personal.xlsx,https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Persona%20Trabajadora%20-%20UP.xlsx,2026-12-27T16:29:29,ok,2026-12-27T16:29:29
+oede_empleo_ramas.csv,https://www.argentina.gob.ar/sites/default/files/provinciales_serie_empleo_trimestral_2dig_8.xlsx,2026-12-28T16:02:45,ok,2026-12-28T16:02:45

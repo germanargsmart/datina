@@ -1453,7 +1453,7 @@ def oede_empleo():
     if not enlace:
         raise ValueError("no se encontró la serie de empleo por rama en la página del OEDE")
     out = oede_ramas.leer_planilla(leer("https://www.argentina.gob.ar" + enlace.group(1), 300))
-    out.to_csv(CRUDO / "oede_empleo_ramas.csv", index=False)
+    out.to_csv(CRUDO / "oede_empleo_ramas.csv", index=False, lineterminator="\n")
     return "https://www.argentina.gob.ar" + enlace.group(1)
 
 
