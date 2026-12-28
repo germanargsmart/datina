@@ -4,6 +4,12 @@
   Cache-Control: public, max-age=31536000, immutable
 /partes/*
   Cache-Control: public, max-age=31536000, immutable
+/en/nucleo.js
+  Cache-Control: public, max-age=31536000, immutable
+/en/comun.js
+  Cache-Control: public, max-age=31536000, immutable
+/en/partes/*
+  Cache-Control: public, max-age=31536000, immutable
 /mesas.js
   Cache-Control: public, max-age=31536000, immutable
 /rutas.js

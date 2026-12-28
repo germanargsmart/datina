@@ -86,7 +86,11 @@ const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt:
     // como hace destinoDe en datina.js (en inglés, con enlaceIdioma: una página que no está en inglés lleva a la castellana)
     const I = window.DATINA.indice, pag = id => I.ubic[id] || I.ubic[(I.alias || {})[id]];
     c.querySelectorAll('a[href^="#"]').forEach(a => { const id = a.getAttribute("href").slice(1).split("?")[0], p = id && pag(id);
-      if (p && p !== document.body.dataset.pagina) a.setAttribute("href", enlaceIdioma((p === "inicio" ? "./" : p) + (p === id ? "" : "#" + id))); });
+      if (!p || p === document.body.dataset.pagina) return;
+      const u = enlaceIdioma((p === "inicio" ? "./" : p) + (p === id ? "" : "#" + id));
+      a.setAttribute("href", u);
+      // en inglés, "../" es una página que sigue en castellano (scripts/ingles.py, _avisar_castellano)
+      if (u.startsWith("../")) a.setAttribute("hreflang", "es"); });
     return [e.id, {html: c.innerHTML, oculto: e.hidden}]; })) : {}}))()`;
 
 async function pestana(ch) {

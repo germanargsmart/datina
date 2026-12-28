@@ -273,6 +273,14 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 @media (max-width:760px){.idioma-btn{min-height:44px}}
 @media (max-width:520px){.idioma-btn{width:44px;padding:0;justify-content:center}.idioma-sigla{display:none}}
 .barra.clara .idioma-btn{color:var(--azul);border-color:var(--azul)}
+/* en inglés, los enlaces a una página que sigue en castellano (hreflang="es", lo pone scripts/ingles.py) llevan una marca chica al lado del nombre: la
+   misma sigla que el botón del idioma, que los lectores de pantalla leen entera (28 de diciembre de 2026, cuando se publicó la edición en inglés).
+   Los artículos ya lo dicen en su texto. En los renglones con flecha, la marca queda junto al nombre y la flecha al final */
+html[lang="en"] :is(a[hreflang="es"]:is(.tm-t,.mx-largo,.mx-gt-a,.boton,:not([class])),a[hreflang="es"]:not(.mp-destacada) :is(.mp-tit,.mx-acc-t,.mx-dos-n,.dp-lab,.tg-txt b),
+  a[hreflang="es"].mx-tarj:not(.mx-tarj-art) .mx-tarj-t,.herr[hreflang="es"] b)::after{content:"ESP";content:"ESP" / " (in Spanish)";order:1;margin-left:var(--e-2);
+  font:500 var(--t-1)/1 var(--mono);font-variation-settings:normal;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class])):has(>svg)::after{margin-right:auto}
+html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:2}
 /* desde 1081 píxeles la lupa se ve como un campo (rediseño de la navegación, 28 de noviembre de 2026), con el atajo del teclado a la derecha.
    Más angosta, solo el ícono, como antes */
 .lupa-txt,.lupa-atajo{display:none}

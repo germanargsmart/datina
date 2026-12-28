@@ -31,7 +31,18 @@ const filasCsv = t => t.split(/\r?\n/).filter(Boolean).map(l => [...l.matchAll(/
 // el perfil de provincia (etapa 5): provincia.html y tres de sus 24 copias (la Ciudad, que se llama distinto en inglés, Tierra del Fuego, con la
 // Antártida y las Malvinas, y Chaco, la que revisa la prueba de páginas). Las copias no están en "paginas": usan la entrada de "provincia"
 const COPIAS_PROV = ["provincia-caba", "provincia-tierra-del-fuego", "provincia-chaco"];
-const PAGS = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TEXTOS.paginas).concat("provincia" in TEXTOS.paginas ? COPIAS_PROV : []);
+const TODAS = Object.keys(TEXTOS.paginas).concat("provincia" in TEXTOS.paginas ? COPIAS_PROV : []);
+// --parte 2/5: una de cinco partes que no se pisan y entre todas suman todas las páginas (pruebas.yml las corre a la vez, desde el 28 de
+// diciembre de 2026). Van de la que más fichas tiene a la que menos, repartidas de a una, para que ninguna parte se lleve todas las largas
+const parteDe = arg => {
+  const m = /^(\d+)\/(\d+)$/.exec(arg || ""), k = m && +m[1], n = m && +m[2];
+  if (!m || k < 1 || k > n) { console.error(`--parte pide algo como 2/5 y llegó "${arg}"`); process.exit(2); }
+  const peso = pid => (TEXTOS.paginas[pid]?.fichas || []).length;
+  return [...TODAS].sort((a, b) => peso(b) - peso(a) || (a < b ? -1 : 1)).filter((_, i) => i % n === k - 1);
+};
+const PEDIDAS = process.argv.slice(2);
+const PAGS = PEDIDAS[0] === "--parte" ? parteDe(PEDIDAS[1]) : PEDIDAS.length ? PEDIDAS : TODAS;
+if (!PAGS.length) { console.error("Ninguna página para revisar"); process.exit(2); }
 const confDe = pid => TEXTOS.paginas[pid] || (pid.startsWith("provincia-") ? TEXTOS.paginas.provincia : null);
 // los párrafos de la historia de las provincias en inglés: pueden nombrar en castellano lugares, personas e instituciones ("Juan de Garay",
 // "cabildo"), así que no pasan por las palabras castellanas. Cada uno tiene que ser distinto del castellano y el armado controla que estén todos
