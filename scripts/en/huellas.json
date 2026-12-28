@@ -394,7 +394,7 @@
     "CLAVE.f-trenes-cargas": "39646c42"
   },
   "provincia": {
-    "parte": "ff64b221"
+    "parte": "06b60b1f"
   },
   "datos-destacados": {},
   "inicio": {
@@ -429,7 +429,7 @@
     "destacados.rotulo": "65646b26"
   },
   "trabajo": {
-    "parte": "bc8c5dee",
+    "parte": "69f070d8",
     "TX.empleo": "cae1fa7f",
     "TX.rotacion": "04d6754a",
     "TX.desempleo": "1a01ff9e",
@@ -441,7 +441,7 @@
     "OCDE_NOTA.desocupacion": "d62742a5"
   },
   "poblacion": {
-    "parte": "41dd319d",
+    "parte": "b6796648",
     "TX.chicos-escuela": "097583c3",
     "TX.poblacion-proy": "c346146a",
     "TX.piramide": "259f136a",
@@ -450,7 +450,7 @@
     "TX.adolescentes": "971b6845"
   },
   "migraciones": {
-    "parte": "7b15352d",
+    "parte": "9687ca60",
     "LEAD.refugio": "fa1af7f0",
     "LEAD.nacidos-otro-pais": "bbf6b42d",
     "LEAD.migracion-interna": "5fd72ede",
@@ -460,7 +460,7 @@
     "TX.extranjeros": "68eb8e31"
   },
   "salud": {
-    "parte": "d0c52230",
+    "parte": "8fecfaa9",
     "LEAD.distancia-hospital": "377daa76",
     "LEAD.hospitales": "df8f35e7",
     "LEAD.medicos": "a95992e5",
@@ -526,14 +526,14 @@
     "TX.salario-minimo": "606ebd44"
   },
   "empresas": {
-    "parte": "a7d8e126",
+    "parte": "b33c2149",
     "LEAD.empresas-tamano": "17e2ef22",
     "LEAD.sociedades": "d03a0a29",
     "LEAD.empresas": "cd8d1c22",
     "TX.dinamica": "c93ce39c"
   },
   "construccion": {
-    "parte": "5a1472a4",
+    "parte": "1c1a59d1",
     "LEAD.obra-publica": "b26d6e64",
     "LEAD.insumos": "a6b5044d",
     "TX.isac": "73dba7a7",
@@ -543,7 +543,7 @@
     "TX.vivienda": "fb8c0ec4"
   },
   "gobierno": {
-    "parte": "1e123694",
+    "parte": "f1a75efb",
     "LEAD.cuentas-nacion": "b6d2ead8",
     "LEAD.recaudacion": "a1e4f0fc",
     "LEAD.deuda": "c35ab1c1",
@@ -553,7 +553,7 @@
     "LEAD.deuda-provincias": "e7f3ef5c"
   },
   "externo": {
-    "parte": "eb07667d",
+    "parte": "da6a59c6",
     "LEAD.socios": "e67f8069",
     "LEAD.socios-hist": "ef8d4a0d",
     "LEAD.socios-que": "01aaffe0",
@@ -581,7 +581,7 @@
     "LEAD.sin-condena": "91c0dc0f"
   },
   "justicia": {
-    "parte": "fc7b1bb7",
+    "parte": "7fa7e76a",
     "TX.corte-casos": "fc15fbdf",
     "TX.jueces-federales": "b98374b4",
     "TX.fiscalias-federales": "597c2c72",
@@ -589,21 +589,21 @@
     "TX.justicia-provincial": "d9c6015f"
   },
   "politica": {
-    "parte": "f91ea1c5",
+    "parte": "bf81adbe",
     "TX.mujeres-congreso": "950518bb",
     "TX.mujeres-congreso-serie": "401ff227",
     "TX.anioscong": "bb77713c",
     "TX.presupuesto": "a3078230"
   },
   "movilidad": {
-    "parte": "7c39024d",
+    "parte": "1d594522",
     "TX.sube": "72da4483",
     "TX.patentes": "1b0678be",
     "TX.patentes-prov": "426991f3",
     "LEAD.combustibles": "68d5a3e1"
   },
   "energia": {
-    "parte": "43f8ae33",
+    "parte": "c611460b",
     "TX.hogares": "607bda15",
     "TX.meses": "11b1cfcb",
     "LEAD.gas-hogares": "6b313925",
@@ -615,7 +615,7 @@
     "LEAD.centrales": "48258833"
   },
   "petroleo": {
-    "parte": "0858caa9",
+    "parte": "d05520f2",
     "LEAD.petroleo": "06301161",
     "LEAD.gas": "b77e7218",
     "LEAD.hidro-provincias": "4ce115df",
@@ -634,7 +634,7 @@
     "POZOS_TX.tipArea": "bd350e06"
   },
   "naturaleza": {
-    "parte": "8db6b1aa",
+    "parte": "9d024f3f",
     "TX.protegida": "ccd272fd",
     "TX.parques": "4fa0a084",
     "TX.especies": "92aa4122",

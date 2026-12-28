@@ -150,8 +150,8 @@ Object.assign(DIB, {
         LEAD["migracion-interna"]("mapa");
       return mapaDep(G("migracion-interna"), {anim: a, filas: T.migraciones_departamentos, k: "pct_otra_provincia", nombre: L.mapaOtraProv, vf: pct});
     }
-    const cl = [{k: "pct_la_provincia", lab: L.enLaProvincia, c: "#1F5E97"}, {k: "pct_otra_provincia", lab: L.enOtraProvincia, c: "#74ACDF", texto: "#18212B"},
-      {k: "pct_otro_pais", lab: L.enOtroPais, c: "#F6B40E", texto: "#18212B"}];
+    const cl = [{k: "pct_la_provincia", lab: L.enLaProvincia, c: tono("#1F5E97")}, {k: "pct_otra_provincia", lab: L.enOtraProvincia, c: tono("#74ACDF")},
+      {k: "pct_otro_pais", lab: L.enOtroPais, c: tono("#F6B40E")}];
     leyenda("migracion-interna-ley", cl);
     let txt = LEAD["migracion-interna"]();
     if (fp && fp.territorio !== MGC.otra_top[0] && !MGC.otra_bajos[0].includes(fp.territorio)) txt += L.internaProv(fp);

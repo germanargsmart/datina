@@ -14,10 +14,9 @@ window.DATINA_PARTES["corte"] = () => {
    y cuántos designó cada presidente, con el color del grupo del gobierno que designó a cada uno (la clasificación que aprobó el autor está
    en 02_procesar.py). Los textos salen del resumen (R.corte) y las tablas se bajan al dibujar. Describe quién designó a cada juez, no
    cómo votó */
-const CO = R.corte, CO_G = Object.fromEntries(CO.grupos.map(g => [g.k, g]));
+const CO = {...R.corte, grupos: R.corte.grupos.map(g => ({...g, c: tono(g.c, "fuerza")}))}, CO_G = Object.fromEntries(CO.grupos.map(g => [g.k, g]));
 const CO_TABLAS = ["corte_jueces", "corte_composicion", "corte_presidentes"];
-// con los colores claros, el texto de encima va oscuro
-const coClaves = () => CO.grupos.map(g => ({k: g.k, lab: g.lab, c: g.c, texto: ["#9FB86B", "#74ACDF", "#F6B40E"].includes(g.c) ? css("--ink") : "#fff"}));
+const coClaves = () => CO.grupos.map(g => ({k: g.k, lab: g.lab, c: g.c, texto: tintaSobre(g.c)}));
 const CO_DE = {liberales: "de los liberales de Mitre", pan: "del Partido Autonomista Nacional (PAN)", ucr: "de la UCR", facto: "de gobiernos de facto", concordancia: "de la Concordancia",
   peronismo: "del peronismo", pro: "del PRO", lla: "de La Libertad Avanza"};
 const coAnios = j => j.en_funciones ? `desde ${j.anio_desde}` : j.anio_hasta === j.anio_desde ? `en ${j.anio_desde}` : `de ${j.anio_desde} a ${j.anio_hasta}`;

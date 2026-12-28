@@ -9,13 +9,13 @@ const IX = (() => {
   const F = T.cruces_provincias, M = Object.fromEntries(R.cruces.map(m => [m.id, m]));
   const LOG = new Set(["velocidad", "turistas_eti", "densidad"]);
   const DIMS = [
-    {id: "salud", nombre: "Salud", c: "#C8102E", ind: [["esperanza_vida", 1], ["mortalidad_infantil", -1], ["sin_cobertura", -1]]},
-    {id: "educacion", nombre: "Educación", c: "#2C74B5", ind: [["escolarizacion", 1], ["aprender_mat", 1], ["aprender_len", 1]]},
-    {id: "trabajo", nombre: "Trabajo y salarios", c: "#B27A00", ind: [["empleo_privado", 1], ["salario", 1]]},  // el salario reemplazó a las exportaciones el 14 de noviembre de 2026 (decisión del autor)
-    {id: "vivienda", nombre: "Vivienda y servicios", c: "#7A4FA0", ind: [["agua_red", 1], ["cloaca", 1], ["nbi", -1]]},
-    {id: "conectividad", nombre: "Conectividad", c: "#74ACDF", ind: [["internet", 1], ["computadora", 1], ["velocidad", 1]]},
-    {id: "seguridad", nombre: "Seguridad", c: "#18212B", ind: [["homicidios", -1], ["robos", -1], ["viales", -1]]},
-    {id: "ambiente", nombre: "Ambiente", c: "#3E8E5A", ind: [["protegida", 1]]},
+    {id: "salud", nombre: "Salud", c: tono("#C8102E"), ind: [["esperanza_vida", 1], ["mortalidad_infantil", -1], ["sin_cobertura", -1]]},
+    {id: "educacion", nombre: "Educación", c: tono("#2C74B5"), ind: [["escolarizacion", 1], ["aprender_mat", 1], ["aprender_len", 1]]},
+    {id: "trabajo", nombre: "Trabajo y salarios", c: tono("#B27A00"), ind: [["empleo_privado", 1], ["salario", 1]]},  // el salario reemplazó a las exportaciones el 14 de noviembre de 2026 (decisión del autor)
+    {id: "vivienda", nombre: "Vivienda y servicios", c: tono("#7A4FA0"), ind: [["agua_red", 1], ["cloaca", 1], ["nbi", -1]]},
+    {id: "conectividad", nombre: "Conectividad", c: tono("#74ACDF", "junto"), ind: [["internet", 1], ["computadora", 1], ["velocidad", 1]]},
+    {id: "seguridad", nombre: "Seguridad", c: tono("#18212B"), ind: [["homicidios", -1], ["robos", -1], ["viales", -1]]},
+    {id: "ambiente", nombre: "Ambiente", c: tono("#3E8E5A"), ind: [["protegida", 1]]},
   ].map(d => ({...d, ind: d.ind.filter(([k]) => M[k])})).filter(d => d.ind.length);
   // cada indicador va de 0 (el peor valor entre las 24) a 10 (el mejor)
   const escala = {};

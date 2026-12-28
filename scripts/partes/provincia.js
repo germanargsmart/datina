@@ -169,7 +169,7 @@ function tiras() {
       .attr("fill", css("--celeste")).attr("opacity", .45);
     if (c.pais != null) svg.append("line").attr("x1", c.x(c.pais)).attr("x2", c.x(c.pais)).attr("y1", 4).attr("y2", h - 4).attr("stroke", css("--ink")).attr("stroke-width", 1.5);
     svg.append("circle").attr("class","elegida").attr("cy", h/2).attr("r", 6.5).attr("fill", css("--celeste-fuerte"))
-      .attr("stroke", "#fff").attr("stroke-width", 2).attr("opacity", 0);
+      .attr("stroke", tono("#fff", "fondo")).attr("stroke-width", 2).attr("opacity", 0);
   });
 }
 function cambiarTexto(el, t, animar) {
@@ -323,7 +323,7 @@ const EST_CAT = {
 };
 const EST_DEP_FUERA = {"94028": "Antártida Argentina"};  // en Georef, pero no en el mapa de departamentos del sitio
 const EST_IGN = "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/";
-const estColor = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#2C74B5";
+const estColor = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || tono("#2C74B5");
 const estNorm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const estMes = iso => { const m = /^(\d{4})-(\d{2})/.exec(iso || ""); return m ? TP.mes(+m[2], m[1]) : ""; };
 const estDep = c => EST.nombreDep?.[c] || EST_DEP_FUERA[c] || c;

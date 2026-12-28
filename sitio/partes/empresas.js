@@ -66,11 +66,11 @@ Object.assign(DIB, {
 const v = MED["empresas-tamano"], el = G("empresas-tamano"), fp = T.empresas_tamano_sector.find(r => r.codigo_indec === prov);
 const lab = (lista, k) => Object.fromEntries(L[lista])[k];
 const cl = v === "sec"
-? [{k: "pct_servicios", lab: lab("sectores", "pct_servicios"), c: "#2C74B5"}, {k: "pct_comercio", lab: lab("sectores", "pct_comercio"), c: "#74ACDF", texto: "#18212B"},
-{k: "pct_industria_mineria_energia", lab: lab("sectores", "pct_industria_mineria_energia"), c: "#1F5E97"},
-{k: "pct_construccion", lab: lab("sectores", "pct_construccion"), c: "#C3CAD2", texto: "#18212B"}, {k: "pct_agro", lab: lab("sectores", "pct_agro"), c: "#F6B40E", texto: "#18212B"}]
-: [{k: "pct_micro", lab: lab("tamanos", "pct_micro"), c: "#C6DCF1", texto: "#18212B"}, {k: "pct_pequenas", lab: lab("tamanos", "pct_pequenas"), c: "#74ACDF", texto: "#18212B"},
-{k: "pct_medianas", lab: lab("tamanos", "pct_medianas"), c: "#2C74B5"}, {k: "pct_grandes", lab: lab("tamanos", "pct_grandes"), c: "#1F5E97"}];
+? [{k: "pct_servicios", lab: lab("sectores", "pct_servicios"), c: tono("#2C74B5")}, {k: "pct_comercio", lab: lab("sectores", "pct_comercio"), c: tono("#74ACDF", "junto")},
+{k: "pct_industria_mineria_energia", lab: lab("sectores", "pct_industria_mineria_energia"), c: tono("#1F5E97")},
+{k: "pct_construccion", lab: lab("sectores", "pct_construccion"), c: tono("#C3CAD2")}, {k: "pct_agro", lab: lab("sectores", "pct_agro"), c: tono("#F6B40E")}]
+: [{k: "pct_micro", lab: lab("tamanos", "pct_micro"), c: tono("#C6DCF1", "junto")}, {k: "pct_pequenas", lab: lab("tamanos", "pct_pequenas"), c: tono("#74ACDF", "junto")},
+{k: "pct_medianas", lab: lab("tamanos", "pct_medianas"), c: tono("#2C74B5")}, {k: "pct_grandes", lab: lab("tamanos", "pct_grandes"), c: tono("#1F5E97")}];
 leyenda("empresas-tamano-ley", cl);
 let txt = LEAD["empresas-tamano"](v);
 if (fp) txt += v === "sec" ? L.provSec(fp) : L.provTam(fp);
