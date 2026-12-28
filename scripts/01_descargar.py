@@ -3040,30 +3040,6 @@ def con_ultima_ok(filas):
     return [[*fila[:4], fila[2] if fila[3] == "ok" else previas.get(fila[0], "")] for fila in filas]
 
 
-# Una fuente nueva sin bajar todo (24 de octubre de 2026): `python scripts/01_descargar.py --solo archivo [archivo ...]` baja solo esos
-# archivos de FUENTES (o de SOLO_FUNCIONES) y cambia solo sus filas del registro. La actualización mensual corre sin la opción y baja todo
-if "--solo" in sys.argv:
-    _solo = sys.argv[sys.argv.index("--solo") + 1:]
-    assert _solo and set(_solo) <= set(FUENTES) | set(SOLO_FUNCIONES), \
-        f"--solo: no están en FUENTES ni en SOLO_FUNCIONES: {sorted(set(_solo) - set(FUENTES) - set(SOLO_FUNCIONES))}"
-    with open(CRUDO / "_registro.csv", newline="", encoding="utf-8") as f:
-        _filas = list(csv.reader(f))
-    _reg = {fila[0]: fila for fila in _filas[1:]}
-    for nombre in _solo:
-        usada = FUENTES.get(nombre, "")
-        try:
-            usada = SOLO_FUNCIONES[nombre]() if nombre in SOLO_FUNCIONES else bajar(nombre, usada)
-            estado = "ok"
-        except Exception as e:
-            estado = f"error: {e}"
-        print(f"{nombre:28s} {estado}")
-        _reg[nombre] = [nombre, usada, datetime.datetime.now().isoformat(timespec="seconds"), estado]
-    _nuevas = con_ultima_ok([_reg[n] for n in _solo])
-    _reg.update({fila[0]: fila for fila in _nuevas})
-    with open(CRUDO / "_registro.csv", "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows([COLUMNAS_REGISTRO, *[(fila + [""])[:5] if len(fila) < 5 else fila for fila in _reg.values()]])
-    sys.exit(0 if all(_reg[n][3] == "ok" for n in _solo) else 1)
-
 # Qué archivos de datos/crudo/ escribe cada fila del registro que no lleva el nombre de un archivo (las funciones de abajo, que bajan varios), y los
 # que se escriben aparte de su fila (los .meta.json de Aprender y del CIAM). Lo lee scripts/catalogo.py para la fecha de descarga de cada tabla
 # de sitio/datos/catalogo.json (plan técnico, fase 2, 13 de noviembre de 2026): una tabla del catálogo cuyo archivo no tiene fila ni está acá
@@ -3121,6 +3097,35 @@ ARCHIVOS_DEL_REGISTRO = {
     "aprender_primaria_matematica.csv": ["aprender_meta.json"],
     "ciam_areas_protegidas_provincias.csv": ["ciam_meta.json"],
 }
+
+# Una fuente nueva sin bajar todo (24 de octubre de 2026): `python scripts/01_descargar.py --solo archivo [archivo ...]` baja solo esos
+# archivos de FUENTES (o de SOLO_FUNCIONES) y cambia solo sus filas del registro. La actualización mensual corre sin la opción y baja todo.
+# Si el archivo es el único de una fila con otro nombre ("empleo por rama y provincia (OEDE)"), cambia esa fila (28 de diciembre de 2026): antes
+# sumaba una con el nombre del archivo, la otra seguía con su error y el sitio publicaba la fecha vieja
+if "--solo" in sys.argv:
+    _solo = sys.argv[sys.argv.index("--solo") + 1:]
+    assert _solo and set(_solo) <= set(FUENTES) | set(SOLO_FUNCIONES), \
+        f"--solo: no están en FUENTES ni en SOLO_FUNCIONES: {sorted(set(_solo) - set(FUENTES) - set(SOLO_FUNCIONES))}"
+    with open(CRUDO / "_registro.csv", newline="", encoding="utf-8") as f:
+        _filas = list(csv.reader(f))
+    _reg = {fila[0]: fila for fila in _filas[1:]}
+    _fila = {n: next((f for f, archs in ARCHIVOS_DEL_REGISTRO.items() if archs == [n]), n) for n in _solo}
+    for nombre in _solo:
+        usada = FUENTES.get(nombre, "")
+        try:
+            usada = SOLO_FUNCIONES[nombre]() if nombre in SOLO_FUNCIONES else bajar(nombre, usada)
+            estado = "ok"
+        except Exception as e:
+            estado = f"error: {e}"
+        print(f"{nombre:28s} {estado}")
+        if _fila[nombre] != nombre:
+            _reg.pop(nombre, None)
+        _reg[_fila[nombre]] = [_fila[nombre], usada, datetime.datetime.now().isoformat(timespec="seconds"), estado]
+    _nuevas = con_ultima_ok([_reg[_fila[n]] for n in _solo])
+    _reg.update({fila[0]: fila for fila in _nuevas})
+    with open(CRUDO / "_registro.csv", "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([COLUMNAS_REGISTRO, *[(fila + [""])[:5] if len(fila) < 5 else fila for fila in _reg.values()]])
+    sys.exit(0 if all(_reg[_fila[n]][3] == "ok" for n in _solo) else 1)
 registro = []
 for _nombre, _f in [("votaciones nominales", votaciones), ("exportaciones por semestre", opex_semestre), ("seguridad social (BESS)", bess),
                     ("EPH antiguedad en el empleo", eph_antiguedad),
