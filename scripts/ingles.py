@@ -605,35 +605,38 @@ def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
     huella del castellano), la sección y la frecuencia en inglés y "In Spanish", porque los artículos todavía no están en inglés (decisión
     del autor del 28 de noviembre de 2026). Cada artículo del sitio tiene que tener su título: cuáles se ven cambia solo."""
     es = (sitio / "index.html").read_text(encoding="utf-8")
-    m = re.search(r'<div class="art-grid" id="art-grid-home">(.*?)(?:<!--HISTORIAS-HOME-->)?</div>\s*<p class="hist-mas">', es, re.S)
-    if not m or h.count('<div class="art-grid" id="art-grid-home">') != 1:
+    grilla = r'<div class="pb-historias" id="art-grid-home">'
+    m = re.search(grilla + r'(.*?)</div>\s*<div class="pb-botones">', es, re.S)
+    if not m or len(re.findall(grilla, h)) != 1:
         raise FallaIngles("portada: no se encontraron las tarjetas de artículos")
     frases = {v.rstrip("."): k for k, v in frase_frecuencia.items()}
 
     def tarjeta(c):
-        aid, titulo, chico = c["id"], html.unescape(c["tit"]), html.unescape(c["chico"])
-        # una pieza del Laboratorio (la Corte Suprema) en lugar de un artículo: su título y su rótulo están en "comun"
+        aid, etiqueta, titulo, nota = c["id"], html.unescape(c["etq"]), html.unescape(c["tit"]), html.unescape(c["nota"] or "")
+        if etiqueta not in T["comun"]:
+            raise FallaIngles(f'portada: falta en "comun" el tema de la tarjeta de {aid}: "{etiqueta}"')
+        # una pieza del Laboratorio (la Corte Suprema) en lugar de un artículo: su título está en "comun" y no dice cada cuánto se actualiza
         if not aid.startswith("a-"):
-            if titulo not in T["comun"] or chico not in T["comun"]:
-                raise FallaIngles(f'portada: falta en "comun" el título o el rótulo de la tarjeta de {aid}: "{titulo}", "{chico}"')
-            en_chico = f'{T["comun"][chico]}. {T["ui"]["En castellano."]}'
-            return f'{c["pre"]}{html.escape(T["comun"][titulo], quote=False)}</b><small>{html.escape(en_chico, quote=False)}</small>'
-        if aid not in T["articulos"]:
-            raise FallaIngles(f'portada: falta el título en inglés del artículo {aid} en "articulos" de textos.json')
-        hu, en_tit = T["articulos"][aid]
-        if hu != huella(titulo):
-            viejos.append(f"articulos.{aid}")
-        sec, _, frase = chico.partition(". ")
-        if sec not in T["comun"] or frase.rstrip(".") not in frases:
-            raise FallaIngles(f'portada: no se entiende "{chico}" en la tarjeta de {aid} (sección en "comun" y frecuencia de FRASE_FRECUENCIA)')
-        en_chico = f'{T["comun"][sec]}. {frec_en[frases[frase.rstrip(".")]]} {T["ui"]["En castellano."]}'
-        return f'{c["pre"]}{html.escape(en_tit, quote=False)}</b><small>{html.escape(en_chico, quote=False)}</small>'
-    tarjetas, n = re.subn(r'(?P<pre>href="(?P<id>[\w-]+)">.*?<b[^>]*>)(?P<tit>[^<]*)</b><small>(?P<chico>[^<]*)</small>', tarjeta, m[1], flags=re.S)
-    if not n:
+            if titulo not in T["comun"] or nota:
+                raise FallaIngles(f'portada: falta en "comun" el título de la tarjeta de {aid}: "{titulo}"')
+            en_tit, en_nota = T["comun"][titulo], T["ui"]["En castellano."]
+        else:
+            if aid not in T["articulos"]:
+                raise FallaIngles(f'portada: falta el título en inglés del artículo {aid} en "articulos" de textos.json')
+            hu, en_tit = T["articulos"][aid]
+            if hu != huella(titulo):
+                viejos.append(f"articulos.{aid}")
+            if nota not in frases:
+                raise FallaIngles(f'portada: no se entiende "{nota}" en la tarjeta de {aid} (frecuencia de FRASE_FRECUENCIA)')
+            en_nota = f'{frec_en[frases[nota]]} {T["ui"]["En castellano."]}'
+        return (f'{c["pre"]}{html.escape(T["comun"][etiqueta], quote=False)}</span>{c["b"]}{html.escape(en_tit, quote=False)}</b>'
+                f'<small>{html.escape(en_nota, quote=False)}</small></span></a>')
+    tarjetas, n = re.subn(r'(?P<pre><a class="pb-historia" href="(?P<id>[\w-]+)">(?:(?!</a>).)*?<span class="pb-etq pb-etq--azul">)(?P<etq>[^<]*)</span>'
+                          r'(?P<b><b[^>]*>)(?P<tit>[^<]*)</b>(?:<small>(?P<nota>[^<]*)</small>)?</span></a>', tarjeta, m[1], flags=re.S)
+    if n != m[1].count("<a "):
         raise FallaIngles("portada: las tarjetas de artículos no tienen la forma de siempre")
     # todo lo de la grilla sale de la portada castellana ya escrita: lo que 03 dejó adentro (la pieza de la Corte Suprema) iría repetido
-    h2, n = re.subn(r'(<div class="art-grid" id="art-grid-home">).*?((?:<!--HISTORIAS-HOME-->)?</div>\s*<p class="hist-mas">)',
-                    lambda x: x[1] + tarjetas + x[2], h, count=1, flags=re.S)
+    h2, n = re.subn(rf'({grilla}).*?(</div>\s*<div class="pb-botones">)', lambda x: x[1] + tarjetas + x[2], h, count=1, flags=re.S)
     if n != 1:
         raise FallaIngles("portada: no se encontró dónde van las tarjetas de artículos")
     return h2

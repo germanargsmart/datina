@@ -34,7 +34,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
      mismas versiones que daban cdnjs y jsDelivr): si una de esas CDN fallaba o estaba bloqueada, las páginas quedaban vacías -->
 <script src="../lib/d3-7.8.5.min.js?v=a029baa963" defer></script>
 <script src="../lib/topojson-client-3.1.0.min.js?v=bc057598e8" defer></script>
-<link rel="stylesheet" href="../datina.css?v=57296bbf70">
+<link rel="stylesheet" href="../datina.css?v=d1572bffb5">
 <link rel="alternate" hreflang="es" href="https://datina.com.ar/pobreza">
 <link rel="alternate" hreflang="en" href="https://datina.com.ar/en/pobreza">
 </head>
@@ -87,8 +87,9 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
 
 <main class="envoltura">
-  <!-- la portada, de arriba abajo (Fase 2, paso 2, diseño aprobado por el autor el 23 de octubre de 2026, docs/rediseno_fase2.md): datos
-       destacados, temas, provincias, historias con datos y herramientas, en el orden de la barra. Lo escribe el constructor -->
+  <!-- la portada, de arriba abajo: datos destacados, temas, historias con datos y herramientas. Desde el 28 de diciembre de 2026, con el diseño
+       "opción B" del autor: los estilos están en scripts/portada-b.css (todo con el prefijo pb-) y las pestañas de los temas en
+       scripts/portada-b.js, que 03 pide solo en la portada, donde este <main> lleva la clase pb. Las fichas las escribe el constructor -->
   
 
   
@@ -378,11 +379,11 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="../datos/fichas.js?v=3b24fde095" defer></script>
+<script src="../datos/fichas.js?v=bdbf8e1ea1" defer></script>
 <script src="../partes/pobreza.js?v=2f78ad0a53" defer></script>
 <script src="nucleo.js?v=5589eae5b5" defer></script>
 <script src="comun.js?v=6ef2665972" defer></script>
 <script src="partes/pobreza.js?v=611fe53e7e" defer></script>
-<script src="../datina.js?v=8363948012" defer></script>
+<script src="../datina.js?v=0fc8982f89" defer></script>
 </body>
 </html>

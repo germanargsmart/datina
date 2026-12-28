@@ -209,7 +209,7 @@ function sinViuda(t) {
   while (i > 1 && p[i - 1].length <= 3 && grupo.length + p[i - 1].length < 16) { i--; grupo = p[i] + NBSP + grupo; }
   return [...p.slice(0, i), grupo].join(" ");
 }
-const CON_TEXTO = "p, li, dd, dt, h1, h2, h3, h4, b, small, .sec-preg, .c-txt";
+const CON_TEXTO = "p, li, dd, dt, h1, h2, h3, h4, b, small, .c-txt";
 const atarTexto = el => {
   if (!el.matches?.(CON_TEXTO) || el.closest("svg")) return;
   const n = el.lastChild;
@@ -3722,7 +3722,7 @@ document.querySelectorAll(".conmutador:not(.pestanas):not([data-propio])").forEa
    cambiar el ancho o las tarjetas (el perfil provincial cambia con la provincia). En el celular, si la grilla pasa a desplazarse de
    costado, no se toca. Desde el 5 de noviembre de 2026 las tarjetas del perfil provincial no pasan por acá: el autor pidió "que las cards
    queden todas del mismo tamaño", y repartirlas daba tres anchos en una misma página. Ver .perfil-tarjetas en datina.css */
-const EQUILIBRAR = "#herramientas-grid, .programas-grid, .pie-mapa";
+const EQUILIBRAR = ".programas-grid, .pie-mapa";
 (() => {
   // visto: el ancho y la cantidad de tarjetas con que se repartió cada grilla, para no repetir el trabajo si no cambiaron
   const visto = new WeakMap(), vigiladas = new WeakSet(), medidas = new ResizeObserver(es => es.forEach(e => equilibrar(e.target)));
@@ -3750,7 +3750,7 @@ const EQUILIBRAR = "#herramientas-grid, .programas-grid, .pie-mapa";
     equilibrar(g);
   });
   todas();
-  // las grillas que arma el código después (las herramientas de la portada, el perfil provincial) o a las que les cambian las tarjetas
+  // las grillas que arma el código después o a las que les cambian las tarjetas
   let pendiente = false;
   new MutationObserver(ms => {
     if (pendiente || !ms.some(m => m.target.closest?.(EQUILIBRAR) || [...m.addedNodes].some(n => n.matches?.(EQUILIBRAR) || n.querySelector?.(EQUILIBRAR)))) return;
@@ -5394,23 +5394,7 @@ const FECHA_DD = {
 };
 // en inglés, las mismas frases ("FECHA_DD" en scripts/en/comun.js)
 if (IDIOMA === "en") enIngles("FECHA_DD", FECHA_DD);
-// las tarjetas de la portada (27 de noviembre de 2026, pedido del autor: "como las cards de Rutas comerciales o Migración interna", maqueta F aprobada ese
-// día): al lado de la cifra, el emoji del dato en un círculo o, si el dato es una parte de un todo, en un anillo que muestra esa parte (como "Por vía de
-// transporte" en Rutas). Un solo emoji por tarjeta, el del dato (el autor pidió uno solo). Va en ::before (data-e): no es texto, no suma una familia de
-// letra al bloque y no lo leen los lectores de pantalla. La página de datos destacados no lo lleva
-const EMOJI_DEST = {"f-nacimientos": "👶", "f-salarios": "💵", "f-homicidios": "🛡️", "f-petroleo": "🛢️", "f-esperanza": "⏳", "f-inflacion": "🛒",
-  "f-sin-condena": "⚖️", "f-ant-bases": "🐧", "f-pobreza": "🏠", "f-desocupacion": "💼", "f-jueces-federales": "👩‍⚖️", "f-combustibles": "⛽"};
-const ANILLO_DEST = {"f-pobreza": () => R.pobreza.pob, "f-desocupacion": () => DSO.pais, "f-sin-condena": () => SG.sn_sin,
-  "f-jueces-federales": () => R.justicia.federal.pct_sin_titular};
-const icoDest = id => {
-  const e = EMOJI_DEST[id]; if (!e) return "";
-  let p = null; try { p = ANILLO_DEST[id]?.(); } catch (_) { p = null; }
-  if (p == null || !isFinite(p) || p < 0 || p > 100) return `<span class="c-ico" aria-hidden="true" data-e="${e}"></span>`;
-  const vuelta = 2 * Math.PI * 19;
-  return `<span class="c-ico anillo" aria-hidden="true" data-e="${e}"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle class="v" cx="24" cy="24" r="19" ` +
-    `stroke-dasharray="${(vuelta * p / 100).toFixed(2)} ${vuelta.toFixed(2)}" transform="rotate(-90 24 24)"/></svg></span>`;
-};
-document.querySelectorAll(".destacado[data-clave], .dd-dato[data-clave]").forEach(a => {
+document.querySelectorAll(".pb-dato[data-clave], .dd-dato[data-clave]").forEach(a => {
   const id = a.dataset.clave, c = CLAVE[id];
   if (IDIOMA === "en" && c) EN.cubierto("CLAVE", [id]);
   // algunas cifras faltan si su fuente no llegó: en la lista, el dato no queda con la pregunta sola
@@ -5418,19 +5402,21 @@ document.querySelectorAll(".destacado[data-clave], .dd-dato[data-clave]").forEac
   // la cifra en su línea y la unidad con lo que mide y su año en la de abajo: "2.151.327 pesos" corrido con su texto se leía mal. "N.º 21" y el menos tipográfico son cifra
   const [, num, resto] = String(c[0]).match(/^((?:N\.º |US\$)?[+\u2212-]?[\d.,]+%?(?: mil millones| millones| million| billion| thousand| mil)?)\s*(.*)$/) || [, c[0], ""];
   const fecha = a.classList.contains("dd-dato") && FECHA_DD[id];
-  a.querySelector(".c-num").innerHTML = a.classList.contains("destacado") ? icoDest(id) + `<span class="c-cifra">${num}</span>` : num;
-  a.querySelector(".c-txt").innerHTML = (resto ? resto + " " : "") + c[1] + (fecha ? `. ${fecha()}` : "");
+  a.querySelector(".c-num, .pb-dato__cifra").innerHTML = num;
+  a.querySelector(".c-txt, .pb-dato__ctx").innerHTML = (resto ? resto + " " : "") + c[1] + (fecha ? `. ${fecha()}` : "");
 });
-// D7 (plan de mejora, 28 de octubre de 2026, aprobado por el autor): la cifra es la del país, y debajo, de la provincia más baja a la más
-// alta, como en el gráfico de la ficha (en el petróleo, cuánto sale de la primera). Con una provincia elegida, también la suya. Los
-// homicidios por provincia van, como en su ficha, en el promedio de tres años: en las provincias chicas un año solo salta mucho
-// El último es el título de sus filas en la portada (27 de noviembre de 2026), con la unidad: las filas llevan solo el número
-// [la tabla, la columna, el formato]. La unidad, el comienzo de la frase y el título de las filas están en TXP.destacados.rango (más abajo)
+// El pie de cada dato destacado de la portada (opción B, diseño del autor, 28 de diciembre de 2026): un gráfico chico, del mismo alto en las doce, según
+// lo que hay para comparar. Tendencia: dos momentos de una serie. Rango: la provincia más baja, la más alta y el valor del país. Barras: dos categorías.
+// Partes: dos partes que suman el total. Todo sale del resumen y de las tablas de las fichas. Con una provincia elegida, los de rango y el del petróleo
+// suman la suya. Si falta una tabla o un dato, queda la frase que dice lo mismo
+// Rango: [la tabla, la columna, el formato, el valor del país]. Los homicidios por provincia van, como en su ficha, en el promedio de tres años (en las
+// provincias chicas un año solo salta mucho), y el valor del país de ese pie es el del mismo promedio, no el de la cifra, que es de un año. La unidad, el
+// comienzo de la frase y el título están en TXP.destacados.rango (más abajo)
 const RANGO_DEST = {
-  "f-esperanza": [() => T.esperanza_vida_provincias, "total", v => n1(v)],
-  "f-salarios": [() => T.salarios_provincias, "salario", v => n2(v / 1e6)],
-  "f-homicidios": [() => T.homicidios_provincias, "tasa_3", n1],
-  "f-combustibles": [() => T.combustibles_provincias, "nafta", n0],
+  "f-esperanza": [() => T.esperanza_vida_provincias, "total", v => n1(v), () => nv.ev_pais],
+  "f-salarios": [() => T.salarios_provincias, "salario", v => n2(v / 1e6), () => SA.pais],
+  "f-homicidios": [() => T.homicidios_provincias, "tasa_3", n1, () => SG.hom3_pais],
+  "f-combustibles": [() => T.combustibles_provincias, "nafta", n0, () => CB.nafta],
 };
 // los que no cambian por provincia (6 de noviembre de 2026): el dato que mejor acompaña a la cifra. En las personas presas, el año inicial y no las provincias:
 // la más baja es Neuquén, con 0,0%, y en una sola línea se lee como un error. En la desocupación (10 de noviembre de 2026), el último trimestre contra el
@@ -5445,25 +5431,31 @@ const APOYO_DEST = {
   "f-ant-bases": () => `Según COMNAP, en ${ANT.comnap_fecha}${ANT.anual_top === "Argentina" ? ", ningún otro país tenía tantas abiertas todo el año" : ""}.`,
 };
 enIngles("APOYO_DEST", APOYO_DEST);
-// En la portada (27 de noviembre de 2026, maqueta F aprobada por el autor ese día), en lugar de la frase, filas como "Principales destinos" de Rutas: la
-// bandera o el emoji, el nombre, el valor y una barra desde cero, con un título que dice qué se compara y en qué unidad. Lo mismo que decía la frase, desde
-// el resumen. Con una provincia elegida, también la suya, resaltada. Si falta una tabla o un dato, o el dato no tiene filas (la inflación), queda la frase
 const destSem = t => String(t).replace(/^primer semestre de /, "1.er sem. ").replace(/^segundo semestre de /, "2.º sem. ");
 const destTrim = t => String(t).replace(/^(primer|segundo|tercer|cuarto) trimestre de /, (m, o) => ({primer: "1.er", segundo: "2.º", tercer: "3.er", cuarto: "4.º"})[o] + " trim. ");
 const destMes = t => String(t).replace(/^([a-zé]+) de (\d{4})$/, (m, mes, a) => `${mes.slice(0, 3)}. ${a}`);
-// los textos de los datos destacados de la portada (paso 5 del inglés, 28 de noviembre de 2026): los títulos y los nombres de las filas, la unidad y
-// el título de las que comparan provincias, las frases que quedan si no hay filas y los rótulos del carrusel. La portada en inglés los reemplaza
-// (scripts/en/partes/inicio.js) sin tocar los datos, que siguen en RANGO_DEST y FILAS_DEST
+// los textos de los datos destacados de la portada (paso 5 del inglés, 28 de noviembre de 2026): los títulos y los nombres de cada pie, la unidad y
+// el título de los que comparan provincias, las frases que quedan si no hay gráfico y los rótulos del carrusel. La portada en inglés los reemplaza
+// (scripts/en/partes/inicio.js) sin tocar los datos, que siguen en RANGO_DEST y PIE_DEST
 const TXD = textosDe("destacados", {
-  // RANGO_DEST: [la unidad del valor, el comienzo de la frase, el título de las filas]
+  // RANGO_DEST: [la unidad del valor, el comienzo de la frase, el título del pie]
   rango: {"f-esperanza": [" años", "Por provincia", () => "Por provincia, en años"],
     "f-salarios": [" millones de pesos", "Por provincia", () => "Por provincia, millones de pesos"],
-    "f-homicidios": ["", `Por provincia, en promedio de ${SG.hom3_desde} a ${SG.anio}`, () => `Promedio de ${SG.hom3_desde} a ${SG.anio}`],
+    "f-homicidios": ["", `Por provincia, en promedio de ${SG.hom3_desde} a ${SG.anio}`, () => `Por provincia, promedio ${SG.hom3_desde} a ${SG.anio}`],
     "f-combustibles": [" pesos", "Por provincia", () => "Por provincia, pesos por litro"]},
-  nom: s => s,
-  nacimientos: "Nacimientos registrados", pobreza: "Personas bajo la línea de pobreza", desocupacion: "Desocupación en un trimestre",
+  // los nombres que no entran en una línea del pie
+  nom: s => ({"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego, Antártida e Islas del Atlántico Sur": "Tierra del Fuego"})[s] || s,
+  rubro: s => ({"Vivienda, agua, electricidad, gas y otros combustibles": "Vivienda, agua, luz y gas"})[s] || s,
+  // el valor del país en los pies de rango: en la nafta la cifra es una mediana de surtidores, no un promedio
+  medio: id => id === "f-combustibles" ? "Mediana" : "País",
+  inflacion: "Suba en doce meses, por rubro", general: "Nivel general",
+  nacimientos: "Nacimientos registrados", pobreza: "Personas bajo la línea de pobreza", pobrezaMax: "Del máximo de la serie al último dato",
+  // si el máximo y el último dato son del mismo semestre, el semestre va en el título y en las puntas alcanza el año
+  pobrezaMaxSem: s => `${mayus(s.replace(/ de \d{4}$/, ""))}, del máximo al último`, desocupacion: "Desocupación en un trimestre",
   jueces: "Cargos sin juez titular", sinCondena: "Personas presas sin condena", bases: "Cuándo funcionan", todoElAnio: "Todo el año", verano: "Solo en verano",
-  resto: "Resto del país", sem: destSem, trim: destTrim, fecha: mayus, maximo: s => `${s}, el máximo`,
+  resto: "Resto del país", sem: destSem, trim: destTrim, fecha: mayus, mesCorto: s => mayus(destMes(s)),
+  // lo que se resalta en el contexto: un dato bueno o un máximo (CLAVE["f-petroleo"])
+  record: /el valor más alto de la serie/,
   petroleoTit: (desde, hasta) => `De ${destMes(desde)} a ${destMes(hasta)}`,
   // las frases, si las filas no se pueden armar
   petroleo: fp => `El ${pct(PG.top_pct)} salió de ${PG.top} entre ${PG.v_desde} y ${PG.v_hasta}.` + (!NOMBRES[prov] || fp?.territorio === PG.top ? "" :
@@ -5474,48 +5466,80 @@ const TXD = textosDe("destacados", {
   rotulo: (i, n, total) => n === 1 ? `Dato ${i + 1} de ${total}` : `Datos ${i + 1} a ${Math.min(i + n, total)} de ${total}`,
   cuenta: (i, total) => `${i + 1} de ${total}`,
 });
-const FILAS_DEST = {
-  "f-nacimientos": () => ({tit: TXD.nacimientos, filas: [{n: String(nac.anio_pico), v: nac.pico, x: n0(nac.pico)}, {n: String(nac.anio_ult), v: nac.n_ult, x: n0(nac.n_ult)}]}),
-  "f-pobreza": () => ({tit: TXD.pobreza, filas: [{n: TXD.maximo(TXD.sem(R.pobreza.max_sem)), v: R.pobreza.max, x: pct(R.pobreza.max)},
-    {n: TXD.sem(R.pobreza.sem_prev), v: R.pobreza.pob_prev, x: pct(R.pobreza.pob_prev)}]}),
-  "f-desocupacion": () => ({tit: TXD.desocupacion, filas: [
-    ...(DSO.pais_anio_antes != null ? [{n: TXD.trim(DSO.ultimo.replace(/\d{4}$/, a => a - 1)), v: DSO.pais_anio_antes, x: pct(DSO.pais_anio_antes)}] : []),
+// la fecha del dato, arriba a la derecha: el año o el mes. El semestre y el trimestre los dice el contexto, que no entran en ese lugar
+const FECHA_DEST = {
+  "f-nacimientos": () => nac.anio_ult, "f-salarios": () => TXD.mesCorto(SA.mes), "f-homicidios": () => SG.anio, "f-petroleo": () => TXD.mesCorto(PG.mes),
+  "f-esperanza": () => nv.ev_anio, "f-inflacion": () => TXD.mesCorto(EIP.mes), "f-sin-condena": () => SG.sn_anio, "f-ant-bases": () => TXD.mesCorto(ANT.comnap_fecha),
+  "f-pobreza": () => R.pobreza.sem.match(/\d{4}$/)[0], "f-desocupacion": () => DSO.ultimo.match(/\d{4}$/)[0],
+  "f-jueces-federales": () => TXD.mesCorto(R.justicia.federal.fecha), "f-combustibles": () => TXD.mesCorto(CB.mes),
+};
+// lo que lleva cada pie. t: tendencia, [desde, hasta], cada uno con su nombre, su valor y cómo se escribe. b: barras. p: partes, en porcentaje del total
+const PIE_DEST = {
+  // la variación, solo en los nacimientos: en las demás la serie ya es un porcentaje, y un porcentaje de otro se lee mal
+  "f-nacimientos": () => ({t: TXD.nacimientos, var: (nac.caida < 0 ? "−" : "+") + pct(Math.abs(nac.caida)),
+    filas: [{n: nac.anio_pico, v: nac.pico, x: n0(nac.pico)}, {n: nac.anio_ult, v: nac.n_ult, x: n0(nac.n_ult)}]}),
+  // desde el máximo de la serie o, si el máximo es el último dato, desde un año antes
+  "f-pobreza": () => {
+    const p = R.pobreza, anio = s => s.match(/\d{4}$/)[0], ult = {v: p.pob, x: pct(p.pob)}, max = {v: p.max, x: pct(p.max)};
+    if (p.max_sem === p.sem) return {t: TXD.pobreza, filas: [{n: TXD.sem(p.sem_prev), v: p.pob_prev, x: pct(p.pob_prev)}, {n: TXD.sem(p.sem), ...ult}]};
+    if (p.max_sem.replace(anio(p.max_sem), "") === p.sem.replace(anio(p.sem), "")) return {t: TXD.pobrezaMaxSem(p.sem), filas: [{n: anio(p.max_sem), ...max}, {n: anio(p.sem), ...ult}]};
+    return {t: TXD.pobrezaMax, filas: [{n: TXD.sem(p.max_sem), ...max}, {n: TXD.sem(p.sem), ...ult}]};
+  },
+  "f-desocupacion": () => ({t: TXD.desocupacion, filas: [{n: TXD.trim(DSO.ultimo.replace(/\d{4}$/, a => a - 1)), v: DSO.pais_anio_antes, x: pct(DSO.pais_anio_antes)},
     {n: TXD.trim(DSO.ultimo), v: DSO.pais_ultimo, x: pct(DSO.pais_ultimo)}]}),
-  "f-jueces-federales": () => ({tit: TXD.jueces, filas: [{n: TXD.fecha(R.justicia.federal.fecha_ant), v: R.justicia.federal.pct_sin_titular_ant, x: pct(R.justicia.federal.pct_sin_titular_ant)},
+  "f-jueces-federales": () => ({t: TXD.jueces, filas: [{n: TXD.fecha(R.justicia.federal.fecha_ant), v: R.justicia.federal.pct_sin_titular_ant, x: pct(R.justicia.federal.pct_sin_titular_ant)},
     {n: TXD.fecha(R.justicia.federal.fecha), v: R.justicia.federal.pct_sin_titular, x: pct(R.justicia.federal.pct_sin_titular)}]}),
-  "f-sin-condena": () => ({tit: TXD.sinCondena, filas: [{n: String(SG.sn_ini), v: SG.sn_sin_ini, x: pct(SG.sn_sin_ini)}, {n: String(SG.sn_anio), v: SG.sn_sin, x: pct(SG.sn_sin)}]}),
-  "f-ant-bases": () => ({tit: TXD.bases, filas: [{e: "❄️", n: TXD.todoElAnio, v: ANT.arg_anual, x: n0(ANT.arg_anual)}, {e: "☀️", n: TXD.verano, v: ANT.arg_verano, x: n0(ANT.arg_verano)}]}),
+  "f-sin-condena": () => ({t: TXD.sinCondena, filas: [{n: SG.sn_ini, v: SG.sn_sin_ini, x: pct(SG.sn_sin_ini)}, {n: SG.sn_anio, v: SG.sn_sin, x: pct(SG.sn_sin)}]}),
+  "f-inflacion": () => ({b: TXD.inflacion, filas: [{n: TXD.general, v: EIP.interanual, x: pct(EIP.interanual)}, {n: TXD.rubro(EIP.div_max[0]), v: EIP.div_max[1], x: pct(EIP.div_max[1])}]}),
+  // las que abren todo el año y las que abren solo en verano son todas las del país: si no suman la cifra, no hay partes que mostrar
+  "f-ant-bases": () => ANT.arg_anual + ANT.arg_verano === ANT.arg ? {p: TXD.bases, filas: [{n: TXD.todoElAnio, v: 100 * ANT.arg_anual / ANT.arg, x: n0(ANT.arg_anual)},
+    {n: TXD.verano, v: 100 * ANT.arg_verano / ANT.arg, x: n0(ANT.arg_verano)}]} : null,
   "f-petroleo": () => {
     const fp = NOMBRES[prov] && prov !== COD_PROV[PG.top] && T.hidrocarburos_provincias.find(x => x.codigo_indec === prov);
-    return {tit: TXD.petroleoTit(PG.v_desde, PG.v_hasta), filas: [{c: COD_PROV[PG.top], n: TXD.nom(PG.top), v: PG.top_pct, x: pct(PG.top_pct)},
-      ...(fp && fp.pct_pet_pais > 0 ? [{c: prov, n: TXD.nom(NOMBRES[prov]), v: fp.pct_pet_pais, x: pct(fp.pct_pet_pais), elegida: true}] : []),
-      {c: "00", n: TXD.resto, v: 100 - PG.top_pct - (fp && fp.pct_pet_pais > 0 ? fp.pct_pet_pais : 0),
-        x: pct(100 - PG.top_pct - (fp && fp.pct_pet_pais > 0 ? fp.pct_pet_pais : 0))}]};
+    return {p: TXD.petroleoTit(PG.v_desde, PG.v_hasta), filas: [{n: TXD.nom(PG.top), v: PG.top_pct, x: pct(PG.top_pct)}, {n: TXD.resto, v: 100 - PG.top_pct, x: pct(100 - PG.top_pct)}],
+      prov: fp && fp.pct_pet_pais > 0 ? {n: TXD.nom(NOMBRES[prov]), x: pct(fp.pct_pet_pais)} : null};
   },
 };
-// las que comparan provincias: la más baja, la más alta y, si hay una elegida, la suya en su lugar
-const filasRango = id => {
-  const [tabla, k, f] = RANGO_DEST[id], tit = TXD.rango[id][2], filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
-  const lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
-  return {tit: tit(), filas: [lo, ...(fp && fp !== lo && fp !== hi ? [fp] : []), hi].map(x => ({c: x.codigo_indec, n: TXD.nom(x.territorio), v: x[k], x: f(x[k]), elegida: x === fp}))};
+const filasDe = ([tabla, k]) => tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
+const pieRango = id => {
+  const r = RANGO_DEST[id], [, k, f, pais] = r, filas = filasDe(r), lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
+  const fila = x => ({n: TXD.nom(x.territorio), v: x[k], x: f(x[k])});
+  return {r: TXD.rango[id][2](), filas: [fila(lo), {n: TXD.medio(id), v: pais(), x: f(pais())}, fila(hi)], prov: fp && fp !== lo && fp !== hi ? fila(fp) : null};
 };
-const filasHTML = o => {
-  const max = Math.max(...o.filas.map(f => f.v));
-  return `<span class="c-filas-tit">${o.tit}</span>` + o.filas.map(f => {
-    const ico = f.c ? bandera(f.c, "c-fila-ico") : f.e ? `<span class="c-fila-ico c-fila-e" aria-hidden="true" data-e="${f.e}"></span>` : "";
-    return `<span class="c-fila${ico ? "" : " sin-ico"}${f.elegida ? " elegida" : ""}">${ico}<span class="c-fila-n">${f.n}</span><span class="c-fila-x">${f.x}</span>` +
-      `<span class="c-fila-b"><i style="width:${(100 * Math.max(0, f.v) / max).toFixed(1)}%"></i></span></span>`;
-  }).join("");
+const pieHTML = o => {
+  const [a, b, c] = o.filas, punta = f => `<span>${f.n} <b>${f.x}</b></span>`, dicho = o.filas.map(f => `${f.n}, ${f.x}`).join(". ");
+  const tit = `<span class="pb-pie__tit"><span>${o.t || o.r || o.b || o.p}</span>${o.var ? `<b>${o.var}</b>` : ""}</span>`;
+  const suya = o.prov ? `<span class="pb-pie__prov"><span>${o.prov.n} <b>${o.prov.x}</b></span></span>` : "";
+  if (o.t) {
+    const y = v => (39 - 34 * v / Math.max(a.v, b.v)).toFixed(1);
+    return tit + `<svg viewBox="0 0 230 40" preserveAspectRatio="none" role="img" aria-label="${o.t}. ${dicho}"><path class="pb-tend__eje" d="M0 39.5H230"/>` +
+      `<path class="pb-tend__linea" d="M5 ${y(a.v)}L225 ${y(b.v)}"/><path class="pb-tend__ini" d="M5 ${y(a.v)}h0"/><path class="pb-tend__fin" d="M225 ${y(b.v)}h0"/></svg>` +
+      `<span class="pb-pie__ext">${punta(a)}${punta(b)}</span>`;
+  }
+  if (o.r) {
+    const p = v => (100 * (v - a.v) / (c.v - a.v)).toFixed(1) + "%";
+    return tit + `<span class="pb-rango" style="--p:${p(b.v)}${o.prov ? `;--e:${p(o.prov.v)}` : ""}" role="img" aria-label="${dicho}"><span class="pb-rango__prom">${b.n} <b>${b.x}</b></span>` +
+      `<span class="pb-rango__eje"></span><i class="pb-rango__min"></i><i class="pb-rango__med"></i><i class="pb-rango__max"></i>${o.prov ? '<i class="pb-rango__prov"></i>' : ""}</span>` +
+      `<span class="pb-pie__ext">${punta(a)}${punta(c)}</span>` + suya;
+  }
+  if (o.b) {
+    const max = Math.max(a.v, b.v);
+    return tit + o.filas.map(f => `<span class="pb-barra${f.v === max ? " pb-barra--mayor" : ""}" style="--v:${(100 * f.v / max).toFixed(1)}%"><span class="pb-barra__txt"><span>${f.n}</span><b>${f.x}</b></span>` +
+      `<span class="pb-barra__pista"><span class="pb-barra__valor"></span></span></span>`).join("");
+  }
+  return tit + `<span class="pb-partes" role="img" aria-label="${dicho}"><i style="--v:${a.v.toFixed(1)}%"></i><i></i></span><span class="pb-pie__ext">${punta(a)}${punta(b)}</span>` + suya;
 };
-function pintarRangos() {
-  document.querySelectorAll(".destacado[data-clave] .c-rango").forEach(el => {
-    const id = el.closest(".destacado").dataset.clave, r = RANGO_DEST[id];
+// un pie se dibuja solo con todos sus números: las tendencias y las barras parten de cero (ningún valor negativo) y en el rango el país queda entre las puntas
+const pieBien = o => o && o.filas.every(f => f.v != null && isFinite(f.v)) && Math.max(...o.filas.map(f => f.v)) > 0 &&
+  (o.r ? o.filas[0].v < o.filas[2].v && o.filas[1].v >= o.filas[0].v && o.filas[1].v <= o.filas[2].v : Math.min(...o.filas.map(f => f.v)) >= 0);
+function pintarPies() {
+  document.querySelectorAll(".pb-dato[data-clave] .pb-pie").forEach(el => {
+    const id = el.closest(".pb-dato").dataset.clave, r = RANGO_DEST[id];
     let o = null;
-    try { o = FILAS_DEST[id] ? FILAS_DEST[id]() : r ? filasRango(id) : null; } catch (_) { o = null; }
-    if (o && o.filas.length > 1 && o.filas.every(f => f.v != null && isFinite(f.v)) && Math.max(...o.filas.map(f => f.v)) > 0) {
-      el.innerHTML = filasHTML(o); el.classList.add("con-filas"); return;
-    }
-    el.classList.remove("con-filas");
+    try { o = PIE_DEST[id] ? PIE_DEST[id]() : r ? pieRango(id) : null; } catch (_) { o = null; }
+    const bien = pieBien(o), tipo = !bien ? "" : o.t ? "tendencia" : o.r ? "rango" : o.b ? "barras" : "partes";
+    el.className = "pb-pie" + (tipo && ` pb-pie--${tipo}`);
+    if (bien) { el.innerHTML = pieHTML(o); return; }
     if (APOYO_DEST[id]) { if (IDIOMA === "en") EN.cubierto("APOYO_DEST", [id]); el.textContent = APOYO_DEST[id](); return; }
     if (id === "f-petroleo") {
       const fp = NOMBRES[prov] && T.hidrocarburos_provincias.find(x => x.codigo_indec === prov);
@@ -5523,23 +5547,30 @@ function pintarRangos() {
       return;
     }
     if (!r) return;
-    const [tabla, k, f] = r, [u, ini] = TXD.rango[id], filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
+    const [, k, f] = r, [u, ini] = TXD.rango[id], filas = filasDe(r);
     const lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
     el.textContent = TXD.rango_frase(ini, u, f, k, lo, hi, fp);
   });
 }
-if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarProv.push(pintarRangos); }
-// El carrusel de los datos destacados (pedido del autor, 6 de noviembre de 2026; retoma los botones de "Datos rápidos", sacado en la etapa 39). Doce datos,
-// de a cuatro en la computadora (10 de noviembre de 2026), de a tres en la tableta y de a uno en el celular: cuántos entran lo dice datina.css, y acá se
+if (document.querySelector(".pb-dato .pb-pie")) {
+  document.querySelectorAll(".pb-dato[data-clave]").forEach(a => {
+    a.querySelector(".pb-dato__fecha").textContent = FECHA_DEST[a.dataset.clave]();
+    const ctx = a.querySelector(".pb-dato__ctx");
+    ctx.innerHTML = ctx.innerHTML.replace(TXD.record, '<span class="pb-ok">$&</span>');
+  });
+  pintarPies(); alCambiarProv.push(pintarPies);
+}
+// El carrusel de los datos destacados (pedido del autor, 6 de noviembre de 2026; retoma los botones de "Datos rápidos", sacado en la etapa 39). Doce datos
+// en tres páginas de cuatro, y en el celular de a uno (28 de diciembre de 2026, portada opción B): cuántos entran lo dice portada-b.css, y acá se
 // cuentan. Se pasa a mano y nunca solo. Los datos están en una fila que se desliza, también con el dedo. Solo los datos a la vista reciben el foco y los
 // leen los lectores de pantalla. El movimiento dura 280 ms, y no hay movimiento con movimiento reducido
 (() => {
   const caja = document.getElementById("dest-carrusel"); if (!caja) return;
-  const pista = document.getElementById("destacados"), datos = [...pista.querySelectorAll(".destacado")], puntos = document.getElementById("dest-puntos");
+  const pista = document.getElementById("destacados"), datos = [...pista.querySelectorAll(".pb-dato")], puntos = document.getElementById("dest-puntos");
   const estado = document.getElementById("dest-estado"), cuenta = document.getElementById("dest-cuenta");
   let actual = 0, moviendo = false, reubicando = 0;
-  // los datos que entran a la vista: el ancho de la fila sobre lo que hay de un dato al siguiente (en el celular el siguiente asoma, y da uno)
-  const porVez = () => { const paso = datos[1].offsetLeft - datos[0].offsetLeft; return paso > 0 ? Math.max(1, Math.round(pista.clientWidth / paso)) : 1; };
+  // los datos que entran a la vista: los que empiezan antes de que termine la fila (en el celular el segundo asoma, y da uno)
+  const porVez = () => Math.max(1, datos.filter(d => d.offsetLeft - datos[0].offsetLeft < pista.clientWidth * .8).length);
   const tandas = () => Math.ceil(datos.length / porVez());
   const posicion = i => Math.min(datos[i].offsetLeft - datos[0].offsetLeft, pista.scrollWidth - pista.clientWidth);
   const rotulo = i => TXD.rotulo(i, porVez(), datos.length);
@@ -5548,9 +5579,9 @@ if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarPr
     [...puntos.children].forEach((b, t) => b.setAttribute("aria-current", String(t === Math.floor(i / n))));
     datos.forEach((d, k) => { const ve = k >= i && k < i + n; d.tabIndex = ve ? 0 : -1; if (ve) d.removeAttribute("aria-hidden"); else d.setAttribute("aria-hidden", "true"); });
     // si el foco estaba en un dato que dejó de verse, pasa al primero de los nuevos
-    if (document.activeElement?.closest?.(".destacado")?.getAttribute("aria-hidden")) datos[i].focus({preventScroll: true});
-    cuenta.textContent = TXD.cuenta(i, datos.length);
-    if (avisar) estado.textContent = `${rotulo(i)}: ${datos.slice(i, i + n).map(d => d.querySelector(".c-preg").textContent).join(" ")}`;
+    if (document.activeElement?.closest?.(".pb-dato")?.getAttribute("aria-hidden")) datos[i].focus({preventScroll: true});
+    cuenta.textContent = TXD.cuenta(Math.floor(i / n), tandas());
+    if (avisar) estado.textContent = `${rotulo(i)}: ${datos.slice(i, i + n).map(d => d.querySelector(".pb-dato__preg").textContent).join(" ")}`;
   };
   const ir = n => {
     const i = n < 0 ? (tandas() - 1) * porVez() : n >= datos.length ? 0 : n, x = posicion(i), x0 = pista.scrollLeft;
@@ -5566,7 +5597,7 @@ if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarPr
   };
   // los redondeles, uno por tanda: cambian si cambia cuántos datos se ven por vez
   const armarPuntos = () => {
-    puntos.innerHTML = Array.from({length: tandas()}, (_, t) => `<button type="button" class="dest-punto" aria-label="${rotulo(t * porVez())}"></button>`).join("");
+    puntos.innerHTML = Array.from({length: tandas()}, (_, t) => `<button type="button" class="pb-punto dest-punto" aria-label="${rotulo(t * porVez())}"></button>`).join("");
     [...puntos.children].forEach((b, t) => b.addEventListener("click", () => ir(t * porVez())));
   };
   caja.querySelector(".dest-ant").addEventListener("click", () => ir(actual - porVez()));
@@ -5575,9 +5606,10 @@ if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarPr
   // deslizando con el dedo: los datos a la vista mandan
   pista.addEventListener("scroll", () => {
     if (moviendo || reubicando) return;
-    const n = porVez(), paso = datos[1].offsetLeft - datos[0].offsetLeft;
-    const i = pista.scrollLeft >= pista.scrollWidth - pista.clientWidth - 2 ? (tandas() - 1) * n : Math.round(pista.scrollLeft / paso / n) * n;
-    if (i !== actual && datos[i]) marcar(i, true);
+    // la tanda que empieza más cerca de donde quedó la fila
+    const n = porVez(), lejos = t => Math.abs(posicion(t * n) - pista.scrollLeft);
+    const i = n * Array.from({length: tandas()}, (_, t) => t).reduce((a, b) => lejos(b) < lejos(a) ? b : a);
+    if (i !== actual) marcar(i, true);
   }, {passive: true});
   // si cambia el ancho, sigue en los mismos datos, y el movimiento que eso provoca no cuenta como deslizar. Solo el ancho: el alto cambia con la barra de
   // direcciones del celular y no tiene que mover nada

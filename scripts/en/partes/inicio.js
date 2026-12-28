@@ -1,7 +1,7 @@
 // La portada en inglés (docs/roadmap/INGLES.md, etapa 1, paso 5, 28 de noviembre de 2026): lo que escribe el código en la portada, con los mismos
-// datos que el castellano. Los datos destacados (TXP.destacados en datina.js: títulos, nombres de las filas, frases y rótulos del carrusel; las
+// datos que el castellano. Los datos destacados (TXP.destacados en datina.js: títulos y nombres de los pies, frases y rótulos del carrusel; las
 // cifras están en scripts/en/comun.js) y el mapa (TXP.inicio, en scripts/partes/inicio.js). 03 lo publica en sitio/en/partes/inicio.js y lo pide
-// sitio/en/index.html antes de datina.js. Solo textos: los datos de las filas siguen en RANGO_DEST y FILAS_DEST.
+// sitio/en/index.html antes de datina.js. Solo textos: los datos de los pies siguen en RANGO_DEST y PIE_DEST.
 (() => {
 const {per, nom, mes, Mayus, val} = EN;
 // un semestre, un trimestre y un mes, cortos, para las filas (en castellano, "1.er sem. 2024", "2.º trim. 2026" y "sep. 2025")
@@ -17,10 +17,14 @@ EN.anotar("TXP:destacados", () => EN.textos("destacados", {
       () => `Per 100,000 residents, ${R.seguridad.hom3_desde}–${R.seguridad.anio} average`],
     "f-combustibles": [" pesos", "By province", () => "By province, pesos a liter"]},
   nom: s => EN.corto(nom(s)),
-  nacimientos: "Registered births", pobreza: "People below the poverty line", desocupacion: "Unemployment rate, same quarter",
+  rubro: s => ({"Vivienda, agua, electricidad, gas y otros combustibles": "Housing and utilities"})[s] || val(s),
+  medio: id => id === "f-combustibles" ? "Median" : "Argentina",
+  inflacion: "12-month increase by category", general: "All items", record: /the most since the series began in \d{4}/,
+  nacimientos: "Registered births", pobreza: "People below the poverty line", pobrezaMax: "From series high to latest figure",
+  pobrezaMaxSem: s => `${/^primer/i.test(s) ? "First" : "Second"} half of the year, peak to latest`, desocupacion: "Unemployment rate, same quarter",
   jueces: "Judgeships without a permanent judge", sinCondena: "Prisoners not convicted", bases: "When they operate", todoElAnio: "Year-round",
-  verano: "Summer only", resto: "Rest of Argentina", sem: semCorto, trim: s => per(s, true), fecha: s => per(s),
-  maximo: s => `${s}, the peak`, petroleoTit: (desde, hasta) => `${mesCorto(desde)} through ${mesCorto(hasta)}`,
+  verano: "Summer only", resto: "Rest of Argentina", sem: semCorto, trim: s => per(s, true), fecha: s => per(s), mesCorto,
+  petroleoTit: (desde, hasta) => `${mesCorto(desde)} through ${mesCorto(hasta)}`,
   petroleo: fp => `${pct(R.petroleo.top_pct)} came from ${nom(R.petroleo.top)} between ${per(R.petroleo.v_desde)} and ${per(R.petroleo.v_hasta)}.` +
     (!NOMBRES[prov] || fp?.territorio === R.petroleo.top ? "" : fp && fp.pct_pet_pais > 0 ? ` ${nom(NOMBRES[prov])}: ${pct(fp.pct_pet_pais)}.`
       : ` ${nom(NOMBRES[prov])} does not produce oil.`),
