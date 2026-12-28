@@ -108,7 +108,9 @@ async function pestana(ch) {
   return p;
 }
 
-const ch = await abrirChrome(9351);
+// un puerto al azar, como las pruebas (28 de diciembre de 2026): con uno fijo, dos armados a la vez en la misma computadora, cada uno en su
+// copia del repositorio, se colgaban
+const ch = await abrirChrome(9351 + Math.floor(Math.random() * 140));
 const resultado = {}, problemas = [];
 const cola = [...PAGINAS];
 await Promise.all(Array.from({length: 4}, async () => {
