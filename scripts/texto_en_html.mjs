@@ -96,19 +96,25 @@ const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt:
 async function pestana(ch) {
   const p = await ch.pestana();
   await p.send("Network.enable");
-  let enVuelo = 0, ultimo = Date.now();
-  p.on("Network.requestWillBeSent", () => { enVuelo++; ultimo = Date.now(); });
-  const fin = () => { enVuelo = Math.max(0, enVuelo - 1); ultimo = Date.now(); };
+  // lo que falta bajar, por su número de pedido. Sin lo que la página arma ella misma (blob: y data:), que no es una descarga: del programa auxiliar
+  // de MapLibre (Rutas comerciales) Chrome no avisa nunca que terminó
+  const enVuelo = new Set();
+  let ultimo = Date.now();
+  p.on("Network.requestWillBeSent", e => { if (/^(blob|data):/.test(e.request.url)) return; enVuelo.add(e.requestId); ultimo = Date.now(); });
+  const fin = e => { if (enVuelo.delete(e.requestId)) ultimo = Date.now(); };
   p.on("Network.loadingFinished", fin); p.on("Network.loadingFailed", fin);
   await p.send("Page.addScriptToEvaluateOnNewDocument", {source: ANTES});
   await p.tamano(1440, 900);
-  // espera a que no quede nada por bajar durante medio segundo (hasta 15 segundos)
-  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 15000) { if (!enVuelo && Date.now() - ultimo > 500) return; await espera(100); } };
-  p.reiniciar = () => { enVuelo = 0; ultimo = Date.now(); };
+  // espera a que no quede nada por bajar durante medio segundo (hasta 60 segundos). Si no llega, la página no está completa: hasta el 28 de diciembre
+  // de 2026 eran 15 segundos y seguía sin avisar, y una página en inglés quedó guardada sin una de sus secciones (la computadora se había suspendido)
+  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 60000) { if (!enVuelo.size && Date.now() - ultimo > 500) return true; await espera(100); } return false; };
+  p.reiniciar = () => { enVuelo.clear(); ultimo = Date.now(); };
   return p;
 }
 
-const ch = await abrirChrome(9351);
+// un puerto al azar, como las pruebas (28 de diciembre de 2026): con uno fijo, dos armados a la vez en la misma computadora, cada uno en su
+// copia del repositorio, se colgaban
+const ch = await abrirChrome(9351 + Math.floor(Math.random() * 140));
 const resultado = {}, problemas = [];
 const cola = [...PAGINAS];
 await Promise.all(Array.from({length: 4}, async () => {
@@ -116,7 +122,12 @@ await Promise.all(Array.from({length: 4}, async () => {
   for (let f; (f = cola.shift()); ) {
     p.reiniciar();
     await p.ir(B + f.replace(/\.html$/, "").replace(/^index$/, ""), 300);
-    await p.quieta();
+    // una página que no terminó de cargar se abre otra vez, y si tampoco termina, el armado frena
+    if (!await p.quieta()) {
+      p.reiniciar();
+      await p.ir(B + f.replace(/\.html$/, "").replace(/^index$/, ""), 300);
+      if (!await p.quieta()) problemas.push(`${f}: no terminó de cargar en 60 segundos`);
+    }
     resultado[f] = await p.eval(LEER);
     if (p.errores.length) problemas.push(`${f}: ${p.errores.slice(0, 3).join(" | ")}`);
   }
