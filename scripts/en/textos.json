@@ -3,6 +3,7 @@
   "paginas": {
     "provincia": {
       "titulo": "Your province",
+      "titulo_google": "Argentina's provinces: a profile of each one | Datina",
       "descripcion": "The profile of each province: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.",
       "titulo_prov": "{nombre} in numbers",
       "descripcion_prov": "The profile of {nombre}: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.",
@@ -10,10 +11,12 @@
       "tablas": [],
       "resumen": [],
       "js": [],
-      "textos": []
+      "textos": [],
+      "titulo_google_prov": "{nombre}, Argentina: poverty, jobs and pay | Datina"
     },
     "datos-destacados": {
       "titulo": "Key figures",
+      "titulo_google": "Argentina in key figures | Datina",
       "descripcion": "Key figures: What is the main number on each topic? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [],
       "tablas": [],
@@ -30,6 +33,7 @@
     },
     "inicio": {
       "titulo": "Datina: Argentina, province by province",
+      "titulo_google": "Datina | Argentina statistics by province",
       "descripcion": "Datina: Argentina, province by province. Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them.",
       "fichas": [],
       "tablas": [],
@@ -85,6 +89,7 @@
     },
     "trabajo": {
       "titulo": "Jobs",
+      "titulo_google": "Jobs and pay in Argentina by province | Datina",
       "descripcion": "Jobs: How much registered employment does each province have, and what does it pay? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-empleo",
@@ -134,6 +139,7 @@
     },
     "poblacion": {
       "titulo": "Population",
+      "titulo_google": "Population of Argentina: births and aging | Datina",
       "descripcion": "Population: How many babies are born, and how fast is the population aging? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-nacimientos",
@@ -192,6 +198,7 @@
     },
     "migraciones": {
       "titulo": "Migration",
+      "titulo_google": "Migration in Argentina: immigrants by province | Datina",
       "descripcion": "Migration: How many people born in other countries live in Argentina, and how many Argentines live abroad? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-nacidos-otro-pais",
@@ -236,6 +243,7 @@
     },
     "salud": {
       "titulo": "Health",
+      "titulo_google": "Health in Argentina: mortality and health coverage | Datina",
       "descripcion": "Health: How long do people live in each province, and what do they die of? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-esperanza",
@@ -330,6 +338,7 @@
     },
     "educacion": {
       "titulo": "Education",
+      "titulo_google": "Education in Argentina: data by province | Datina",
       "descripcion": "Education: How many children learn what they are expected to, and how much is invested in their education? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-escolarizacion",
@@ -497,6 +506,7 @@
     },
     "pobreza": {
       "titulo": "Poverty and households",
+      "titulo_google": "Poverty in Argentina by province and city | Datina",
       "descripcion": "Poverty and households: How many people can't cover the basics, and what services do households have? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-pobreza",
@@ -553,6 +563,7 @@
     },
     "economia": {
       "titulo": "Prices and output",
+      "titulo_google": "Inflation, prices and output in Argentina | Datina",
       "descripcion": "Prices and output: How fast are prices rising, and how much is economic activity changing? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-inflacion",
@@ -622,6 +633,7 @@
     },
     "empresas": {
       "titulo": "Private sector",
+      "titulo_google": "Companies and the private sector in Argentina | Datina",
       "descripcion": "Private sector: How many employers are there in each province, and how many companies open and close? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-empresas",
@@ -657,6 +669,7 @@
     },
     "construccion": {
       "titulo": "Construction",
+      "titulo_google": "Construction and housing in Argentina | Datina",
       "descripcion": "Construction: How much is being built, how much does it cost to build and how many households rent? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-isac",
@@ -713,6 +726,7 @@
     },
     "gobierno": {
       "titulo": "Public finances",
+      "titulo_google": "Public finances in Argentina by province | Datina",
       "descripcion": "Public finances: How much does the government collect, spend and owe? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-cuentas-nacion",
@@ -764,6 +778,7 @@
     },
     "externo": {
       "titulo": "External sector",
+      "titulo_google": "Argentina's exports and imports | Datina",
       "descripcion": "External sector: What does Argentina sell to and buy from the world? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-balanza",
@@ -826,6 +841,7 @@
     },
     "turismo": {
       "titulo": "Tourism",
+      "titulo_google": "Tourism in Argentina by province | Datina",
       "descripcion": "Tourism: How many tourists come from abroad and which provinces do they visit? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-receptivo",
@@ -857,6 +873,7 @@
     },
     "seguridad": {
       "titulo": "Public safety",
+      "titulo_google": "Crime and public safety in Argentina by province | Datina",
       "descripcion": "Public safety: How many crimes are recorded in each province, and how many people are in prison? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-delitos",
@@ -892,6 +909,7 @@
     },
     "justicia": {
       "titulo": "Justice",
+      "titulo_google": "Courts and judges in Argentina by province | Datina",
       "descripcion": "Justice: How many cases does the Supreme Court resolve, and how many judges, prosecutors and public defenders does each province have? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-corte-casos",
@@ -923,6 +941,7 @@
     },
     "politica": {
       "titulo": "Political institutions",
+      "titulo_google": "Argentina's Congress, elections and governments | Datina",
       "descripcion": "Political institutions: How does each province vote, and how are seats and funds divided among them? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-elecciones",
@@ -982,6 +1001,7 @@
     },
     "movilidad": {
       "titulo": "Transportation",
+      "titulo_google": "Transportation in Argentina: transit, roads and rail | Datina",
       "descripcion": "Transportation: How much is public transit used, and how many kilometers of roads and railroad track are there? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-sube",
@@ -1027,6 +1047,7 @@
     },
     "energia": {
       "titulo": "Energy",
+      "titulo_google": "Energy in Argentina: electricity and gas use | Datina",
       "descripcion": "Energy: How much electricity and gas does each province use? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-hogares",
@@ -1068,6 +1089,7 @@
     },
     "petroleo": {
       "titulo": "Oil and gas",
+      "titulo_google": "Oil and gas in Argentina by province | Datina",
       "descripcion": "Oil and gas: How much oil and gas does Argentina produce, and which provinces does it come from? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-petroleo",
@@ -1123,6 +1145,7 @@
     },
     "naturaleza": {
       "titulo": "Nature and environment",
+      "titulo_google": "Nature and environment in Argentina | Datina",
       "descripcion": "Nature and environment: How much land is protected, how much is fished, where are soybeans grown, how many glaciers are there, how much has the temperature changed and what is in Antarctica? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-protegida",

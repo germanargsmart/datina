@@ -5833,7 +5833,7 @@ document.querySelectorAll("a.idioma-btn").forEach(a => {
   ["pointerdown", "focus", "click"].forEach(ev => a.addEventListener(ev, poner));
 });
 /* Enlaces a fichas que viven en otra página (perfil provincial, preguntas, cruces): llevan a esa página */
-document.querySelectorAll('a[href^="#"]').forEach(a => { const u = destinoDe(a.getAttribute("href")); if (u) a.href = u; });
+document.querySelectorAll('a[href^="#"]').forEach(a => { const u = destinoDe(a.getAttribute("href")); if (!u) return; a.href = u; if (RAIZ && u.startsWith(RAIZ)) a.hreflang = "es"; });
 document.addEventListener("click", ev => {
   const a = ev.target.closest?.('a[href^="#"]');
   const u = a && destinoDe(a.getAttribute("href"));

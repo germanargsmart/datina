@@ -193,12 +193,13 @@ def _js(nombre, marcas=None):
     return t, hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 
 
-def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, atraso_en, publicar=False, url_sitio=""):
+def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, atraso_en, publicar=False, url_sitio="", codigos=None):
     """Escribe sitio/en/. paginas_es: id -> HTML castellano en memoria. cruda: plantilla.html sin completar. frecuencia: FRECUENCIA de 03.
     frase_frecuencia: las claves de FRASE_FRECUENCIA. atraso_en(ident): la frase en inglés del dato atrasado, o "". Devuelve
     (páginas, fichas, avisos de inglés viejo)."""
     T = json.loads(TEXTOS.read_text(encoding="utf-8"))
     _provincias(T, paginas_es)
+    _COD_PROV.update(codigos or {})
     if "provincia" in T["paginas"]:
         _valores_perfil(T, sitio)
     ui, frec_en = T["ui"], T["frecuencia"]
@@ -277,7 +278,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         h = _resto(h, pid, conf, T, cruda, viejos)
         if pid == "inicio":
             h = _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos)
-        h = _cabeza(h, conf, publicar)
+        h = _cabeza(h, conf, publicar, pid, sitio, url_sitio, T["comun"][_LEMA_ES])
         h = _a_la_raiz(h)
         # sus partes en inglés, después de las castellanas y antes de datina.js
         partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()]
@@ -298,18 +299,38 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         if "inicio" in ids:
             h = re.sub(r'href="\.\./(?=["#?])', 'href="./', h)
         # el botón del idioma, ya con su dirección final (no pasa por las reglas de arriba): a la gemela castellana
+        h = _avisar_castellano(h, sitio)
         h = _boton_idioma(h, "../" + ("" if pid == "inicio" else pid), "es", "Español", "../img/paises/ar.svg", "ESP")
         if publicar:
             h = _hreflang(h, pid, "../", url_sitio)
         (en / ("index.html" if pid == "inicio" else f"{pid}.html")).write_text(h, encoding="utf-8", newline="\n")
-    # con "ingles" prendido, las gemelas castellanas llevan el botón a la inglesa y los hreflang. Apagado, el castellano no cambia
-    if publicar:
-        for pid, _ in hechas:
-            f = sitio / ("index.html" if pid == "inicio" else f"{pid}.html")
-            h = f.read_text(encoding="utf-8")
-            h = _boton_idioma(h, "en/" + ("" if pid == "inicio" else pid), "en", "English", "img/paises/us.svg", "EN")
-            f.write_text(_hreflang(h, pid, "", url_sitio), encoding="utf-8", newline="\n")
     return [p for p, _ in hechas], n_fichas, viejos
+
+
+def enlazar_gemelas(sitio, url_sitio=""):
+    """Con "ingles" prendido, las páginas castellanas que tienen su gemela en sitio/en/ llevan el botón a la inglesa y los hreflang. 03 lo llama después
+    del paso del inglés, también si falló y sitio/en/ volvió a como estaba (la actualización automática): mira las páginas que hay, así el botón nunca
+    lleva a una que no existe ni se pierde. Apagado, el castellano no cambia. Devuelve las páginas inglesas publicadas: (id, título, descripción)."""
+    publicadas = []
+    for p in sorted((sitio / "en").glob("*.html"), key=lambda x: (x.name != "index.html", x.name)):
+        en, pid = p.read_text(encoding="utf-8"), "inicio" if p.name == "index.html" else p.stem
+        f = sitio / p.name
+        if 'name="robots" content="noindex"' in en or not f.exists():
+            continue
+        h = _boton_idioma(f.read_text(encoding="utf-8"), "en/" + ("" if pid == "inicio" else pid), "en", "English", "img/paises/us.svg", "EN")
+        f.write_text(_hreflang(h, pid, "", url_sitio), encoding="utf-8", newline="\n")
+        leer = lambda q: html.unescape(re.search(rf'<meta {q} content="([^"]*)"', en)[1])
+        publicadas.append((pid, leer('property="og:title"'), leer('name="description"')))
+    return publicadas
+
+
+def _avisar_castellano(h, sitio):
+    """Los enlaces a una página que todavía no está en inglés dicen en qué idioma está (hreflang="es"): en los menús y en el pie, datina.css les pone
+    una marca chica. Las tarjetas de los artículos ya dicen "In Spanish"."""
+    def uno(m):
+        pagina = re.search(r'href="\.\./([\w-]+)(?=["#?])', m[0])
+        return m[0][:-1] + ' hreflang="es">' if pagina and (sitio / f"{pagina[1]}.html").exists() and "hreflang=" not in m[0] else m[0]
+    return re.sub(r"<a\b[^>]*>", uno, h)
 
 
 def _boton_idioma(h, href, lang, nombre, bandera, sigla):
@@ -673,7 +694,8 @@ def _provincias(T, paginas_es):
             raise FallaIngles(f"{pid}: no se encontró el título de la provincia (\"... en números\")")
         _NOMBRES_PROV.add(html.unescape(m[1]))
         nombre = _nom_prov(html.unescape(m[1]))
-        T["paginas"][pid] = {**base, "titulo": base["titulo_prov"].format(nombre=nombre), "descripcion": base["descripcion_prov"].format(nombre=nombre)}
+        T["paginas"][pid] = {**base, "titulo": base["titulo_prov"].format(nombre=nombre), "descripcion": base["descripcion_prov"].format(nombre=nombre),
+                              "titulo_google": base["titulo_google_prov"].format(nombre=nombre)}
 
 
 # lo que llega en castellano en las tablas que lee el perfil de provincia (TP.dato en scripts/partes/provincia.js, EN.val en inglés): los
@@ -830,19 +852,41 @@ def _resto(h, pid, conf, T, cruda, viejos):
     return cabeza + cuerpo
 
 
-def _cabeza(h, conf, publicar):
-    """La cabeza en inglés: el idioma, el título y la descripción. Sin las etiquetas para compartir ni los Dataset (las tablas están en
-    castellano en su página), y con el inglés apagado ("ingles" en datos/manual/sitio.json), con noindex."""
+_LEMA_ES = "Las 24 Argentinas en números"
+_COD_PROV = {}  # "provincia-chaco" -> "22", para la bandera de su imagen al compartir (de PAG_PROV en 03)
+
+
+def _cabeza(h, conf, publicar, pid, sitio, url_sitio, lema):
+    """La cabeza en inglés: el idioma, el título y la descripción. Sin los Dataset (las tablas están en castellano en su página). Con el inglés apagado
+    ("ingles" en datos/manual/sitio.json), con noindex y sin etiquetas para compartir. Publicado (28 de diciembre de 2026), con su canonical, sus
+    etiquetas para compartir y su imagen (sitio/og/en-<página>.png: la pregunta de la página y, en las provincias, su bandera, sin dato)."""
     if h.count('<html lang="es">') != 1:
         raise FallaIngles("la página no tiene <html lang=\"es\">")
     h = h.replace('<html lang="es">', '<html lang="en">', 1)
-    h = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{html.escape(conf['titulo'])} | Datina</title>", h, count=1)
+    h = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{html.escape(conf.get('titulo_google') or conf['titulo'] + ' | Datina')}</title>", h, count=1)
     h = re.sub(r'\n<meta (?:property="og:[^"]*"|name="twitter:[^"]*") content="[^"]*">', "", h)
     h = re.sub(r'\n<link rel="canonical" href="[^"]*">', "", h)
     h = re.sub(r'\n<script type="application/ld\+json"[^>]*>.*?</script>', "", h, flags=re.S)
+    sigue = "" if publicar else '\n<meta name="robots" content="noindex">'
+    if publicar:
+        e, d = html.escape, conf["descripcion"]
+        # "Jobs: How much registered employment...?", como el título al compartir castellano. Sin pregunta, el título de la página
+        social = d[:d.index("?") + 1] if "?" in d else conf["titulo"]
+        sigue = "".join(f'\n<meta {q} content="{e(v)}">' for q, v in [
+            ('property="og:site_name"', "Datina"), ('property="og:locale"', "en_US"), ('property="og:type"', "website"), ('property="og:title"', social),
+            ('property="og:description"', d), ('name="twitter:card"', "summary_large_image" if url_sitio else "summary"), ('name="twitter:title"', social),
+            ('name="twitter:description"', d)])
+        if url_sitio:
+            import imagen_social
+            direccion, imagen = f"{url_sitio}/en/" + ("" if pid == "inicio" else pid), f"{url_sitio}/og/en-{pid}.png"
+            prov = _COD_PROV.get(pid)
+            imagen_social.asegurar(sitio / "og", f"en-{pid}", re.sub(r"^[^:?]*: (?=.*\?$)", "", social), lema=lema,
+                                   bandera=sitio / "datos" / "banderas" / f"{prov}.png" if prov else None)
+            sigue += f'\n<link rel="canonical" href="{direccion}">' + "".join(f'\n<meta {q} content="{e(v)}">' for q, v in [
+                ('property="og:url"', direccion), ('property="og:image"', imagen), ('property="og:image:width"', str(imagen_social.ANCHO)),
+                ('property="og:image:height"', str(imagen_social.ALTO)), ('property="og:image:alt"', social), ('name="twitter:image"', imagen)])
     h, n = re.subn(r'<meta name="description" content="[^"]*">',
-                   lambda _: f'<meta name="description" content="{html.escape(conf["descripcion"])}">' +
-                             ("" if publicar else '\n<meta name="robots" content="noindex">'), h, count=1)
+                   lambda _: f'<meta name="description" content="{html.escape(conf["descripcion"])}">' + sigue, h, count=1)
     if n != 1:
         raise FallaIngles("la página no tiene descripción")
     return h
