@@ -14,6 +14,7 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import indec_api  # noqa: E402  (la API del INDEC, 2 de noviembre de 2026)
 import eph_conyugal  # noqa: E402  (el estado conyugal en la EPH, 23 de diciembre de 2026: docs/roadmap/DIVORCIOS.md)
+import oede_ramas  # noqa: E402  (la planilla de empleo por provincia y rama del OEDE, 28 de diciembre de 2026)
 import futbol_lpf  # noqa: E402  (los partidos de la Liga Profesional, de la API de ESPN, 13 de diciembre de 2026: docs/roadmap/DEPORTES.md)
 CRUDO = RAIZ / "datos" / "crudo"
 CRUDO.mkdir(parents=True, exist_ok=True)
@@ -1446,41 +1447,13 @@ def oede_empleo():
     (Buenos Aires viene separada en partidos del GBA y resto). Se guardan solo construcción (sección F), extracción de petróleo y gas
     (rama 11) y el total de cada provincia (oede_empleo_ramas.csv). Desde el 3 de noviembre de 2026 también cada sección (letra) de la CIIU,
     con la rama "letra_X", para comparar el empleo de cada sector con su actividad (EMAE). El nombre del Excel cambia con cada edición: se lee de
-    la página."""
-    import io, pandas as pd
+    la página. La planilla la lee oede_ramas.py, que frena si no entiende un encabezado o si falta una provincia."""
     pagina = leer("https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales", 60).decode("utf-8", "ignore")
     enlace = re.search(r'href="(/sites/default/files/provinciales_serie_empleo_trimestral_2dig[^"]*\.xlsx)"', pagina)
     if not enlace:
         raise ValueError("no se encontró la serie de empleo por rama en la página del OEDE")
-    x = pd.ExcelFile(io.BytesIO(leer("https://www.argentina.gob.ar" + enlace.group(1), 300)))
-    filas = []
-    for hoja in x.sheet_names:
-        if hoja in ("Carátula", "Indice", "Descriptores de actividad"):
-            continue
-        d = pd.read_excel(x, hoja, header=None)
-        trims = {j: v for j, v in d.iloc[3].items() if isinstance(v, str) and "Trim" in v}
-        if not trims:
-            continue
-        cod = d[0].astype(str).str.strip()
-        sel = {"construccion": cod.eq("F"), "petroleo_gas": cod.eq("11"), "total": d[1].astype(str).str.strip().str.upper().eq("TOTAL")}
-        # las secciones: una fila por letra, salvo las que la provincia no tiene (se saltean)
-        for letra in "ABCDEFGHIJKLMNOPQ":
-            if cod.eq(letra).sum() > 1:
-                raise ValueError(f"OEDE {hoja}: la sección {letra} está repetida")
-            if cod.eq(letra).sum() == 1 and letra != "F":
-                sel[f"letra_{letra}"] = cod.eq(letra)
-        for rama, m in sel.items():
-            if m.sum() != 1:
-                raise ValueError(f"OEDE {hoja}: no se encontró una única fila de {rama}")
-            f = d[m].iloc[0]
-            for j, tr in trims.items():
-                n, a = re.match(r"(\d)\D+(\d{4})", tr).groups()
-                filas.append({"hoja": hoja, "rama": rama, "anio": int(a), "trimestre": int(n), "valor": f[j]})
-    out = pd.DataFrame(filas)
-    out["valor"] = pd.to_numeric(out.valor, errors="coerce")  # "s.d.": secreto estadístico
-    if out.hoja.nunique() < 25:
-        raise ValueError("faltan provincias en el empleo por rama del OEDE")
-    out.to_csv(CRUDO / "oede_empleo_ramas.csv", index=False)
+    out = oede_ramas.leer_planilla(leer("https://www.argentina.gob.ar" + enlace.group(1), 300))
+    out.to_csv(CRUDO / "oede_empleo_ramas.csv", index=False, lineterminator="\n")
     return "https://www.argentina.gob.ar" + enlace.group(1)
 
 
@@ -3067,30 +3040,6 @@ def con_ultima_ok(filas):
     return [[*fila[:4], fila[2] if fila[3] == "ok" else previas.get(fila[0], "")] for fila in filas]
 
 
-# Una fuente nueva sin bajar todo (24 de octubre de 2026): `python scripts/01_descargar.py --solo archivo [archivo ...]` baja solo esos
-# archivos de FUENTES (o de SOLO_FUNCIONES) y cambia solo sus filas del registro. La actualización mensual corre sin la opción y baja todo
-if "--solo" in sys.argv:
-    _solo = sys.argv[sys.argv.index("--solo") + 1:]
-    assert _solo and set(_solo) <= set(FUENTES) | set(SOLO_FUNCIONES), \
-        f"--solo: no están en FUENTES ni en SOLO_FUNCIONES: {sorted(set(_solo) - set(FUENTES) - set(SOLO_FUNCIONES))}"
-    with open(CRUDO / "_registro.csv", newline="", encoding="utf-8") as f:
-        _filas = list(csv.reader(f))
-    _reg = {fila[0]: fila for fila in _filas[1:]}
-    for nombre in _solo:
-        usada = FUENTES.get(nombre, "")
-        try:
-            usada = SOLO_FUNCIONES[nombre]() if nombre in SOLO_FUNCIONES else bajar(nombre, usada)
-            estado = "ok"
-        except Exception as e:
-            estado = f"error: {e}"
-        print(f"{nombre:28s} {estado}")
-        _reg[nombre] = [nombre, usada, datetime.datetime.now().isoformat(timespec="seconds"), estado]
-    _nuevas = con_ultima_ok([_reg[n] for n in _solo])
-    _reg.update({fila[0]: fila for fila in _nuevas})
-    with open(CRUDO / "_registro.csv", "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows([COLUMNAS_REGISTRO, *[(fila + [""])[:5] if len(fila) < 5 else fila for fila in _reg.values()]])
-    sys.exit(0 if all(_reg[n][3] == "ok" for n in _solo) else 1)
-
 # Qué archivos de datos/crudo/ escribe cada fila del registro que no lleva el nombre de un archivo (las funciones de abajo, que bajan varios), y los
 # que se escriben aparte de su fila (los .meta.json de Aprender y del CIAM). Lo lee scripts/catalogo.py para la fecha de descarga de cada tabla
 # de sitio/datos/catalogo.json (plan técnico, fase 2, 13 de noviembre de 2026): una tabla del catálogo cuyo archivo no tiene fila ni está acá
@@ -3148,6 +3097,35 @@ ARCHIVOS_DEL_REGISTRO = {
     "aprender_primaria_matematica.csv": ["aprender_meta.json"],
     "ciam_areas_protegidas_provincias.csv": ["ciam_meta.json"],
 }
+
+# Una fuente nueva sin bajar todo (24 de octubre de 2026): `python scripts/01_descargar.py --solo archivo [archivo ...]` baja solo esos
+# archivos de FUENTES (o de SOLO_FUNCIONES) y cambia solo sus filas del registro. La actualización mensual corre sin la opción y baja todo.
+# Si el archivo es el único de una fila con otro nombre ("empleo por rama y provincia (OEDE)"), cambia esa fila (28 de diciembre de 2026): antes
+# sumaba una con el nombre del archivo, la otra seguía con su error y el sitio publicaba la fecha vieja
+if "--solo" in sys.argv:
+    _solo = sys.argv[sys.argv.index("--solo") + 1:]
+    assert _solo and set(_solo) <= set(FUENTES) | set(SOLO_FUNCIONES), \
+        f"--solo: no están en FUENTES ni en SOLO_FUNCIONES: {sorted(set(_solo) - set(FUENTES) - set(SOLO_FUNCIONES))}"
+    with open(CRUDO / "_registro.csv", newline="", encoding="utf-8") as f:
+        _filas = list(csv.reader(f))
+    _reg = {fila[0]: fila for fila in _filas[1:]}
+    _fila = {n: next((f for f, archs in ARCHIVOS_DEL_REGISTRO.items() if archs == [n]), n) for n in _solo}
+    for nombre in _solo:
+        usada = FUENTES.get(nombre, "")
+        try:
+            usada = SOLO_FUNCIONES[nombre]() if nombre in SOLO_FUNCIONES else bajar(nombre, usada)
+            estado = "ok"
+        except Exception as e:
+            estado = f"error: {e}"
+        print(f"{nombre:28s} {estado}")
+        if _fila[nombre] != nombre:
+            _reg.pop(nombre, None)
+        _reg[_fila[nombre]] = [_fila[nombre], usada, datetime.datetime.now().isoformat(timespec="seconds"), estado]
+    _nuevas = con_ultima_ok([_reg[_fila[n]] for n in _solo])
+    _reg.update({fila[0]: fila for fila in _nuevas})
+    with open(CRUDO / "_registro.csv", "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([COLUMNAS_REGISTRO, *[(fila + [""])[:5] if len(fila) < 5 else fila for fila in _reg.values()]])
+    sys.exit(0 if all(_reg[_fila[n]][3] == "ok" for n in _solo) else 1)
 registro = []
 for _nombre, _f in [("votaciones nominales", votaciones), ("exportaciones por semestre", opex_semestre), ("seguridad social (BESS)", bess),
                     ("EPH antiguedad en el empleo", eph_antiguedad),
