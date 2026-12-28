@@ -102,8 +102,9 @@ async function pestana(ch) {
   p.on("Network.loadingFinished", fin); p.on("Network.loadingFailed", fin);
   await p.send("Page.addScriptToEvaluateOnNewDocument", {source: ANTES});
   await p.tamano(1440, 900);
-  // espera a que no quede nada por bajar durante medio segundo (hasta 15 segundos)
-  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 15000) { if (!enVuelo && Date.now() - ultimo > 500) return; await espera(100); } };
+  // espera a que no quede nada por bajar durante medio segundo (hasta 60 segundos). Si no llega, la página no está completa: hasta el 28 de diciembre
+  // de 2026 eran 15 segundos y seguía sin avisar, y una página en inglés quedó guardada sin una de sus secciones (la computadora se había suspendido)
+  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 60000) { if (!enVuelo && Date.now() - ultimo > 500) return true; await espera(100); } return false; };
   p.reiniciar = () => { enVuelo = 0; ultimo = Date.now(); };
   return p;
 }
@@ -118,7 +119,12 @@ await Promise.all(Array.from({length: 4}, async () => {
   for (let f; (f = cola.shift()); ) {
     p.reiniciar();
     await p.ir(B + f.replace(/\.html$/, "").replace(/^index$/, ""), 300);
-    await p.quieta();
+    // una página que no terminó de cargar se abre otra vez, y si tampoco termina, el armado frena
+    if (!await p.quieta()) {
+      p.reiniciar();
+      await p.ir(B + f.replace(/\.html$/, "").replace(/^index$/, ""), 300);
+      if (!await p.quieta()) problemas.push(`${f}: no terminó de cargar en 60 segundos`);
+    }
     resultado[f] = await p.eval(LEER);
     if (p.errores.length) problemas.push(`${f}: ${p.errores.slice(0, 3).join(" | ")}`);
   }
