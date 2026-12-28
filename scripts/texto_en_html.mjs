@@ -96,16 +96,19 @@ const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt:
 async function pestana(ch) {
   const p = await ch.pestana();
   await p.send("Network.enable");
-  let enVuelo = 0, ultimo = Date.now();
-  p.on("Network.requestWillBeSent", () => { enVuelo++; ultimo = Date.now(); });
-  const fin = () => { enVuelo = Math.max(0, enVuelo - 1); ultimo = Date.now(); };
+  // lo que falta bajar, por su número de pedido. Sin lo que la página arma ella misma (blob: y data:), que no es una descarga: del programa auxiliar
+  // de MapLibre (Rutas comerciales) Chrome no avisa nunca que terminó
+  const enVuelo = new Set();
+  let ultimo = Date.now();
+  p.on("Network.requestWillBeSent", e => { if (/^(blob|data):/.test(e.request.url)) return; enVuelo.add(e.requestId); ultimo = Date.now(); });
+  const fin = e => { if (enVuelo.delete(e.requestId)) ultimo = Date.now(); };
   p.on("Network.loadingFinished", fin); p.on("Network.loadingFailed", fin);
   await p.send("Page.addScriptToEvaluateOnNewDocument", {source: ANTES});
   await p.tamano(1440, 900);
   // espera a que no quede nada por bajar durante medio segundo (hasta 60 segundos). Si no llega, la página no está completa: hasta el 28 de diciembre
   // de 2026 eran 15 segundos y seguía sin avisar, y una página en inglés quedó guardada sin una de sus secciones (la computadora se había suspendido)
-  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 60000) { if (!enVuelo && Date.now() - ultimo > 500) return true; await espera(100); } return false; };
-  p.reiniciar = () => { enVuelo = 0; ultimo = Date.now(); };
+  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 60000) { if (!enVuelo.size && Date.now() - ultimo > 500) return true; await espera(100); } return false; };
+  p.reiniciar = () => { enVuelo.clear(); ultimo = Date.now(); };
   return p;
 }
 
