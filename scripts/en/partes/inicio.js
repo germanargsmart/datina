@@ -12,6 +12,7 @@ EN.anotar("TXP:destacados", () => EN.textos("destacados", {
   rango: {"f-esperanza": [" years", "By province", () => "By province, in years"],
     "f-salarios": [" million pesos", "By province", () => "By province, millions of pesos"],
     "f-combustibles": [" pesos", "By province", () => "By province, pesos a liter"]},
+  ctx: {"f-desocupacion": () => `of people working or looking for work, averaged over the four quarters through ${per(R.desocupacion.ultimo, true)}`},
   nom: s => EN.corto(nom(s)),
   rubro: s => ({"Vivienda, agua, electricidad, gas y otros combustibles": "Housing and utilities"})[s] || val(s),
   medio: id => id === "f-combustibles" ? "Median" : "Argentina",

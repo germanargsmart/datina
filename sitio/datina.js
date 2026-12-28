@@ -4468,6 +4468,7 @@ const TXD = textosDe("destacados", {
 rango: {"f-esperanza": [" años", "Por provincia", () => "Por provincia, en años"],
 "f-salarios": [" millones de pesos", "Por provincia", () => "Por provincia, millones de pesos"],
 "f-combustibles": [" pesos", "Por provincia", () => "Por provincia, pesos por litro"]},
+ctx: {"f-desocupacion": () => `de quienes trabajan o buscan trabajo, promedio de los cuatro trimestres hasta el ${DSO.ultimo}`},
 nom: s => ({"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego, Antártida e Islas del Atlántico Sur": "Tierra del Fuego"})[s] || s,
 rubro: s => ({"Vivienda, agua, electricidad, gas y otros combustibles": "Vivienda, agua, luz y gas"})[s] || s,
 medio: id => id === "f-combustibles" ? "Mediana" : "País",
@@ -4565,7 +4566,8 @@ el.textContent = TXD.rango_frase(ini, u, f, k, lo, hi, fp);
 if (document.querySelector(".pb-dato .pb-pie")) {
 document.querySelectorAll(".pb-dato[data-clave]").forEach(a => {
 a.querySelector(".pb-dato__fecha").textContent = FECHA_DEST[a.dataset.clave]();
-const ctx = a.querySelector(".pb-dato__ctx");
+const ctx = a.querySelector(".pb-dato__ctx"), corto = TXD.ctx[a.dataset.clave];
+if (corto) ctx.textContent = corto();
 ctx.innerHTML = ctx.innerHTML.replace(TXD.record, '<span class="pb-ok">$&</span>');
 });
 pintarPies(); alCambiarProv.push(pintarPies);

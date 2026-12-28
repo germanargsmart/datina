@@ -5442,6 +5442,9 @@ const TXD = textosDe("destacados", {
   rango: {"f-esperanza": [" años", "Por provincia", () => "Por provincia, en años"],
     "f-salarios": [" millones de pesos", "Por provincia", () => "Por provincia, millones de pesos"],
     "f-combustibles": [" pesos", "Por provincia", () => "Por provincia, pesos por litro"]},
+  // el contexto que no entra en los tres renglones de la portada (el de CLAVE sigue entero en su ficha y en Datos destacados). El texto lo eligió el autor
+  // el 28 de diciembre de 2026: cortado, no se llegaba a leer que la cifra es un promedio, y el pie da la de un solo trimestre
+  ctx: {"f-desocupacion": () => `de quienes trabajan o buscan trabajo, promedio de los cuatro trimestres hasta el ${DSO.ultimo}`},
   // los nombres que no entran en una línea del pie
   nom: s => ({"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego, Antártida e Islas del Atlántico Sur": "Tierra del Fuego"})[s] || s,
   rubro: s => ({"Vivienda, agua, electricidad, gas y otros combustibles": "Vivienda, agua, luz y gas"})[s] || s,
@@ -5551,7 +5554,8 @@ function pintarPies() {
 if (document.querySelector(".pb-dato .pb-pie")) {
   document.querySelectorAll(".pb-dato[data-clave]").forEach(a => {
     a.querySelector(".pb-dato__fecha").textContent = FECHA_DEST[a.dataset.clave]();
-    const ctx = a.querySelector(".pb-dato__ctx");
+    const ctx = a.querySelector(".pb-dato__ctx"), corto = TXD.ctx[a.dataset.clave];
+    if (corto) ctx.textContent = corto();
     ctx.innerHTML = ctx.innerHTML.replace(TXD.record, '<span class="pb-ok">$&</span>');
   });
   pintarPies(); alCambiarProv.push(pintarPies);

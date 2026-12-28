@@ -71,6 +71,7 @@
         "RANGO_DEST.f-combustibles",
         "RANGO_DEST.f-esperanza",
         "RANGO_DEST.f-salarios",
+        "destacados.ctx",
         "destacados.cuenta",
         "destacados.inflacion",
         "destacados.jueces",
