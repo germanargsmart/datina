@@ -187,7 +187,7 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
 - **Al tocarlo**, `datina.js` le suma la ficha (`#`) y la provincia elegida (`?prov=`) de la página: se llega al mismo lugar en el otro idioma.
 - **En el celular** (hasta 520 píxeles) queda solo la bandera, en un cuadrado como el de la lupa. Con la sigla, el nombre de la provincia elegida quedaba ilegible: de 0 a 29 píxeles, contra 35 a 78 en castellano. Así queda de 13 a 62. El autor lo aprobó el 29 de noviembre de 2026, con las capturas.
 - **Con `"ingles"` prendido** se suman también los `hreflang` en las dos versiones, con la dirección completa de `datos/manual/sitio.json`, como piden los buscadores. Se probó en un armado de prueba, sin guardar.
-- **Con `"ingles"` apagado** (hoy), el castellano no tiene el botón. La prueba de metadatos lo controla, y también que cada página en inglés tenga uno solo, a su gemela. Navegación y la prueba en Chrome no lo cuentan como parte de los menús.
+- **Con `"ingles"` apagado** (hasta el 28 de diciembre de 2026), el castellano no tiene el botón. La prueba de metadatos lo controla, y también que cada página en inglés tenga uno solo, a su gemela. Navegación y la prueba en Chrome no lo cuentan como parte de los menús.
 - **Comprobado**:
   - El castellano solo cambia en las huellas, y la huella de estilos es la misma.
   - Ninguna página se corre de costado en 320, 360 ni 390 píxeles.
@@ -205,14 +205,15 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - "Ingresos" nombra un capítulo donde la mitad de las fichas son costos.
   - "¿Qué cuentan los datos cuando se los cruza?" (Artículos) no tiene una respuesta medible, y muchos artículos no cruzan datos.
 
-**Para publicar** (cuando el autor lo decida):
+**Publicado el 28 de diciembre de 2026** (pedido del autor: "Pasá a producción de lo inglés y el botón de inglés"). `"ingles": true` en `datos/manual/sitio.json`, y lo que faltaba:
 
-- Poner `"ingles": true` en `datos/manual/sitio.json`.
-- Antes, hay que resolver tres cosas:
-  - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
-  - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
-  - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay 46 páginas en inglés: la portada, los cuatro grupos de temas (Personas y bienestar, Trabajo y economía, Estado y sociedad y Territorio y recursos), Datos destacados, Tu provincia y las 24 páginas de las provincias (desde la etapa 5, 10 de diciembre de 2026). Siguen los artículos y las herramientas.
+- **Buscadores.** Cada página en inglés lleva su canonical, su título para Google (`titulo_google` en `textos.json`) y los `hreflang`, iguales en las dos versiones. Van al sitemap y a `llms.txt` (sección "In English").
+- **Compartir.** Etiquetas en inglés y una imagen propia, `sitio/og/en-<página>.png`: la pregunta de la página y, en las provincias, su bandera. Sin el dato de las castellanas, porque sus leyendas no están en inglés.
+- **El botón** lo pone `ingles.enlazar_gemelas()` después del paso del inglés, mirando qué páginas hay en `sitio/en/`. Si el inglés falla en la actualización automática, esas páginas vuelven a como estaban y el botón, el sitemap, `llms.txt` y las imágenes se conservan.
+- **Páginas que siguen en castellano.** Los enlaces que llevan a una de ellas tienen `hreflang="es"` y, al lado del nombre, una marca chica, "ESP", la sigla del botón del idioma ("in Spanish" para los lectores de pantalla). Las tarjetas de los artículos ya decían "In Spanish".
+- `prueba_metadatos.py` controla todo eso en las 46 páginas. Con `"ingles": false` vuelve a controlar lo contrario.
+
+El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Siguen en castellano los artículos, las herramientas, Deportes, Gobiernos y los resultados de la lupa que llevan a esas páginas.
 
 Lo que el mapa mostró que hay que cuidar:
 

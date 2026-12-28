@@ -35,7 +35,9 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
      mismas versiones que daban cdnjs y jsDelivr): si una de esas CDN fallaba o estaba bloqueada, las páginas quedaban vacías -->
 <script src="lib/d3-7.8.5.min.js?v=a029baa963" defer></script>
 <script src="lib/topojson-client-3.1.0.min.js?v=bc057598e8" defer></script>
-<link rel="stylesheet" href="datina.css?v=f0f4d71d99">
+<link rel="stylesheet" href="datina.css?v=57296bbf70">
+<link rel="alternate" hreflang="es" href="https://datina.com.ar/economia">
+<link rel="alternate" hreflang="en" href="https://datina.com.ar/en/economia">
 </head>
 <body data-pagina="economia">
 <!-- "Saltar al contenido" (Fase 2, paso 6, respuesta del autor del 23 de octubre de 2026): la primera parada del teclado, que solo se ve
@@ -58,6 +60,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       </div>
       <!-- la lupa (rediseño de la navegación, 28 de noviembre de 2026): desde 1081 píxeles se ve como un campo, con el atajo del teclado
            (Ctrl K, o ⌘K en una Mac: lo cambia datina.js). Abre el mismo buscador de siempre, que también se abre con la tecla / -->
+      <a class="idioma-btn" href="en/economia" hreflang="en" lang="en" aria-label="English"><img src="img/paises/us.svg" alt="" width="16" height="16"><span class="idioma-sigla">EN</span></a>
       <button type="button" class="lupa-btn" id="lupa-btn" aria-expanded="false" aria-controls="buscador" aria-label="Buscar en Datina" aria-keyshortcuts="Control+K /"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="lupa-txt" aria-hidden="true">Buscar datos, temas, provincias</span><kbd class="lupa-atajo" aria-hidden="true">Ctrl K</kbd></button>
     </div>
   </div>
@@ -429,6 +432,6 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
 <script src="datos/fichas.js?v=2fa800a8a5" defer></script>
 <script src="partes/economia.js?v=4ea3276139" defer></script>
-<script src="datina.js?v=1a5d7e7672" defer></script>
+<script src="datina.js?v=8363948012" defer></script>
 </body>
 </html>

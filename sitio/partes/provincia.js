@@ -234,7 +234,7 @@ series.map(({v, s}) => {
 const ini = s[0], fin = s[s.length - 1], dif = ini.puesto - fin.puesto, neutro = ini.sentido === "neutro";
 const clase = neutro || !dif ? "igual" : dif > 0 ? "sube" : "baja";
 const cambio = TP.cambio(dif, neutro);
-return `<a class="tarjeta dp" href="${destinoDe("#" + ini.ficha) || "#" + ini.ficha}"><span class="dp-lab">${TP.dato(ini.indicador)}</span>` +
+return `<a class="tarjeta dp" href="${destinoDe("#" + ini.ficha) || "#" + ini.ficha}"${RAIZ && (destinoDe("#" + ini.ficha) || "").startsWith(RAIZ) ? ' hreflang="es"' : ""}><span class="dp-lab">${TP.dato(ini.indicador)}</span>` +
 `<span class="dp-det">${TP.dato(ini.unidad)}</span><svg class="dp-pendiente ${clase}" data-v="${v}" aria-hidden="true"></svg>` +
 `<span class="solo-lector">${TP.porAnio(s)}</span>` +
 `<span class="dp-pos"><b class="dp-cambio ${clase}">${cambio}.</b> ${TP.deA(ini, fin, num)}</span></a>`;

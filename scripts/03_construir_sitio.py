@@ -2763,17 +2763,75 @@ if 'property="og:title"' not in _rxh:
     _rxd = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', _rxh).group(1))
     _rxh = _rxh.replace('<meta name="description"', metadatos("relaciones", "Explorador de relaciones: ¿de dónde sale cada número?", _rxd, "website") + '\n<meta name="description"', 1)
     _rxp.write_text(_rxh, encoding="utf-8", newline="\n")
-imagen_social.terminar()
-# sitemap.xml y robots.txt solo con la dirección definitiva (datos/manual/sitio.json). Sin ella se borran, si quedaron de antes
-for _f in ("sitemap.xml", "robots.txt"):
-    (SITIO / _f).unlink(missing_ok=True)
 # lastmod (plan técnico, fase 1, 11 de noviembre de 2026): la fecha de la última actualización de los datos, la misma para todas las páginas.
 # No la del día del armado: armar otro día tiene que dar los mismos archivos
 LASTMOD = "-".join(reversed(RESUMEN["actualizado"].split("/")))
 assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", LASTMOD), f"la fecha de actualización no se entiende: {RESUMEN['actualizado']}"
+# Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
+# netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
+# cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
+CACHE_LARGO = (["/datina.css", "/datina.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
+               + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
+# Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
+# texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download
+MESAS_TEXTO = "/datos/mesas/*\n  Content-Type: text/plain; charset=utf-8\n"
+# lo mismo con las escuelas y los hospitales de cada provincia (9 de noviembre de 2026): Buenos Aires son 1,4 MB de CSV y unos 400 KB comprimidos
+EST_TEXTO = "/datos/establecimientos/*\n  Content-Type: text/plain; charset=utf-8\n"
+(SITIO / "_headers").write_text("".join(f"{r}\n  Cache-Control: public, max-age=31536000, immutable\n" for r in CACHE_LARGO) + MESAS_TEXTO + EST_TEXTO
+                                + "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n",
+                                encoding="utf-8", newline="\n")
+# El texto en el HTML (plan técnico, fase 4, 16 de noviembre de 2026): el cuerpo de los artículos y la interpretación de cada ficha los
+# escribe datina.js al cargar, y los rastreadores de los buscadores de IA no ejecutan JavaScript. scripts/texto_en_html.mjs abre cada página en
+# Chrome sin ventana, con el reloj en la fecha de los datos (armar otro día da los mismos archivos), y deja ese texto escrito en el HTML. Necesita
+# Node 22 o más y Chrome, como la prueba de páginas. Va antes de las pruebas de metadatos, encabezados y navegación, que revisan lo que escribe
+import subprocess  # noqa: E402
+try:
+    _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+except FileNotFoundError:
+    sys.exit("Falta Node (22 o más) para escribir el texto en el HTML (scripts/texto_en_html.mjs): el sitio no se dio por armado.")
+if _txt.returncode:
+    sys.exit("No se pudo escribir el texto en el HTML (scripts/texto_en_html.mjs): el sitio no se dio por armado.\n" + (_txt.stderr or _txt.stdout)[-3000:])
+print(_txt.stdout.strip())
+# La edición en inglés (docs/roadmap/INGLES.md, etapa 1, 28 de noviembre de 2026): sitio/en/, armada desde las páginas castellanas en memoria
+# (HTML_ES) por scripts/ingles.py, y después su texto en el HTML, como el castellano (texto_en_html.mjs --en). Va después de todo el castellano,
+# que ya quedó escrito y no cambia. Si falla, el armado frena, salvo con DATINA_INGLES_TOLERANTE (la actualización automática, actualizar.yml):
+# ahí sitio/en/ vuelve a como estaba y el castellano se publica igual. Con "ingles" apagado en datos/manual/sitio.json las páginas en inglés
+# se arman y se prueban, pero llevan noindex, ninguna página castellana las enlaza y no van al sitemap ni a llms.txt
+import ingles, os  # noqa: E402
+INGLES_PUBLICADO, _en_bien = SITIO_CONF.get("ingles", False), True
+try:
+    _en_pags, _en_fichas, _en_viejos = ingles.armar(HTML_ES, PLANTILLA_CRUDA, RESUMEN, SITIO, frecuencia=FRECUENCIA,
+                                                    frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, publicar=INGLES_PUBLICADO,
+                                                    url_sitio=URL_SITIO or "", codigos={v: k for k, v in PAG_PROV.items()})
+    _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD, "--en"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+    if _txt.returncode:
+        raise ingles.FallaIngles("el texto en el HTML (texto_en_html.mjs --en): " + (_txt.stderr or _txt.stdout)[-3000:])
+    print(_txt.stdout.strip())
+    print(f"Inglés: {len(_en_pags)} páginas ({', '.join(_en_pags)}), {_en_fichas} fichas" + ("" if INGLES_PUBLICADO else ", sin publicar (noindex)"))
+    if _en_viejos:
+        # fuera de la actualización automática, el inglés viejo frena: hay que ponerlo al día (y, si es lo que escribe el código, anotar las
+        # huellas nuevas con python scripts/ingles.py --anotar). En la actualización, el inglés se publica igual y el aviso queda en el registro
+        if not os.environ.get("DATINA_INGLES_TOLERANTE"):
+            raise ingles.FallaIngles("inglés viejo (el castellano cambió y el inglés no): " + ", ".join(_en_viejos) +
+                                     ". Poné al día el inglés y, si son textos del código, anotá las huellas: python scripts/ingles.py --anotar")
+        print("AVISO: inglés viejo (el castellano cambió después): " + ", ".join(_en_viejos))
+except Exception as _ex:  # cualquier falla del inglés: el castellano ya está escrito
+    if not os.environ.get("DATINA_INGLES_TOLERANTE"):
+        sys.exit(f"La edición en inglés no se pudo armar: el sitio no se dio por armado.\n{type(_ex).__name__}: {_ex}")
+    respaldo_sitio.reponer(SITIO, "en")
+    _en_bien = False
+    print(f"AVISO: la edición en inglés no se pudo armar y sitio/en/ quedó como estaba. El castellano se armó igual.\n{type(_ex).__name__}: {_ex}")
+# Lo que lleva las páginas en inglés va después de su paso (28 de diciembre de 2026, cuando se publicó la edición en inglés): el botón y los hreflang de
+# las castellanas, las imágenes al compartir, el sitemap y llms.txt. Mira las páginas que hay en sitio/en/, también si el paso falló y volvió a la de antes
+EN_PUBLICADAS = ingles.enlazar_gemelas(SITIO, URL_SITIO or "") if INGLES_PUBLICADO else []
+imagen_social.terminar(conservar="" if _en_bien else "en-")
+# sitemap.xml y robots.txt solo con la dirección definitiva (datos/manual/sitio.json). Sin ella se borran, si quedaron de antes
+for _f in ("sitemap.xml", "robots.txt"):
+    (SITIO / _f).unlink(missing_ok=True)
+_en_dirs = ["en/" + ("" if p == "inicio" else p) for p, _, _ in EN_PUBLICADAS]
 if URL_SITIO:
     (SITIO / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-                                     "".join(f"  <url><loc>{URL_SITIO}/{a}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for a in INDEXADAS) + "</urlset>\n",
+                                     "".join(f"  <url><loc>{URL_SITIO}/{a}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for a in INDEXADAS + _en_dirs) + "</urlset>\n",
                                      encoding="utf-8", newline="\n")
     (SITIO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL_SITIO}/sitemap.xml\n", encoding="utf-8", newline="\n")
 # llms.txt (plan técnico, fase 1, 11 de noviembre de 2026): la guía del sitio para los asistentes de IA (formato de llmstxt.org). Sale de GRUPOS,
@@ -2822,65 +2880,15 @@ if URL_SITIO:
     _llresto = [a for a in INDEXADAS if a and a not in _llista]
     if _llresto:
         _ll += ["", "## Sobre Datina", ""] + [_llpag(a) for a in _llresto]
+    if EN_PUBLICADAS:
+        _ll += ["", "## In English", "", "The English edition covers the pages listed below: the home page, the key figures, most topic pages and the profiles of the 24 jurisdictions. Articles, tools and the downloadable CSV tables are in Spanish.", ""] + [
+            f"- [{_t}]({_llu(_a)}): " + _d.removeprefix(_t).lstrip(". ").strip() for (_, _t, _d), _a in zip(EN_PUBLICADAS, _en_dirs)]
     _ll += ["", "## Optional", ""] + [
         f"- [{t['tabla']}.csv]({_llu('datos/' + t['tabla'] + '.csv')}): " + " ".join(
             x if x.endswith((".", "?")) else x + "." for x in (s.strip().rstrip(",:") for s in
             (t["titulo"], t["descripcion"], f"Período: {t['periodo']}" if t["periodo"] else "", f"Fuente: {fuente_corta(t['fuente'])}")) if x)
         for t in _lltab]
     (SITIO / "llms.txt").write_text("\n".join(_ll) + "\n", encoding="utf-8", newline="\n")
-# Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
-# netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
-# cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
-CACHE_LARGO = (["/datina.css", "/datina.js", "/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
-               + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
-# Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
-# texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download
-MESAS_TEXTO = "/datos/mesas/*\n  Content-Type: text/plain; charset=utf-8\n"
-# lo mismo con las escuelas y los hospitales de cada provincia (9 de noviembre de 2026): Buenos Aires son 1,4 MB de CSV y unos 400 KB comprimidos
-EST_TEXTO = "/datos/establecimientos/*\n  Content-Type: text/plain; charset=utf-8\n"
-(SITIO / "_headers").write_text("".join(f"{r}\n  Cache-Control: public, max-age=31536000, immutable\n" for r in CACHE_LARGO) + MESAS_TEXTO + EST_TEXTO
-                                + "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n",
-                                encoding="utf-8", newline="\n")
-# El texto en el HTML (plan técnico, fase 4, 16 de noviembre de 2026): el cuerpo de los artículos y la interpretación de cada ficha los
-# escribe datina.js al cargar, y los rastreadores de los buscadores de IA no ejecutan JavaScript. scripts/texto_en_html.mjs abre cada página en
-# Chrome sin ventana, con el reloj en la fecha de los datos (armar otro día da los mismos archivos), y deja ese texto escrito en el HTML. Necesita
-# Node 22 o más y Chrome, como la prueba de páginas. Va antes de las pruebas de metadatos, encabezados y navegación, que revisan lo que escribe
-import subprocess  # noqa: E402
-try:
-    _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
-except FileNotFoundError:
-    sys.exit("Falta Node (22 o más) para escribir el texto en el HTML (scripts/texto_en_html.mjs): el sitio no se dio por armado.")
-if _txt.returncode:
-    sys.exit("No se pudo escribir el texto en el HTML (scripts/texto_en_html.mjs): el sitio no se dio por armado.\n" + (_txt.stderr or _txt.stdout)[-3000:])
-print(_txt.stdout.strip())
-# La edición en inglés (docs/roadmap/INGLES.md, etapa 1, 28 de noviembre de 2026): sitio/en/, armada desde las páginas castellanas en memoria
-# (HTML_ES) por scripts/ingles.py, y después su texto en el HTML, como el castellano (texto_en_html.mjs --en). Va después de todo el castellano,
-# que ya quedó escrito y no cambia. Si falla, el armado frena, salvo con DATINA_INGLES_TOLERANTE (la actualización automática, actualizar.yml):
-# ahí sitio/en/ vuelve a como estaba y el castellano se publica igual. Con "ingles" apagado en datos/manual/sitio.json las páginas en inglés
-# se arman y se prueban, pero llevan noindex, ninguna página castellana las enlaza y no van al sitemap ni a llms.txt
-import ingles, os  # noqa: E402
-INGLES_PUBLICADO = SITIO_CONF.get("ingles", False)
-try:
-    _en_pags, _en_fichas, _en_viejos = ingles.armar(HTML_ES, PLANTILLA_CRUDA, RESUMEN, SITIO, frecuencia=FRECUENCIA,
-                                                    frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, publicar=INGLES_PUBLICADO,
-                                                    url_sitio=URL_SITIO or "")
-    _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD, "--en"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
-    if _txt.returncode:
-        raise ingles.FallaIngles("el texto en el HTML (texto_en_html.mjs --en): " + (_txt.stderr or _txt.stdout)[-3000:])
-    print(_txt.stdout.strip())
-    print(f"Inglés: {len(_en_pags)} páginas ({', '.join(_en_pags)}), {_en_fichas} fichas" + ("" if INGLES_PUBLICADO else ", sin publicar (noindex)"))
-    if _en_viejos:
-        # fuera de la actualización automática, el inglés viejo frena: hay que ponerlo al día (y, si es lo que escribe el código, anotar las
-        # huellas nuevas con python scripts/ingles.py --anotar). En la actualización, el inglés se publica igual y el aviso queda en el registro
-        if not os.environ.get("DATINA_INGLES_TOLERANTE"):
-            raise ingles.FallaIngles("inglés viejo (el castellano cambió y el inglés no): " + ", ".join(_en_viejos) +
-                                     ". Poné al día el inglés y, si son textos del código, anotá las huellas: python scripts/ingles.py --anotar")
-        print("AVISO: inglés viejo (el castellano cambió después): " + ", ".join(_en_viejos))
-except Exception as _ex:  # cualquier falla del inglés: el castellano ya está escrito
-    if not os.environ.get("DATINA_INGLES_TOLERANTE"):
-        sys.exit(f"La edición en inglés no se pudo armar: el sitio no se dio por armado.\n{type(_ex).__name__}: {_ex}")
-    respaldo_sitio.reponer(SITIO, "en")
-    print(f"AVISO: la edición en inglés no se pudo armar y sitio/en/ quedó como estaba. El castellano se armó igual.\n{type(_ex).__name__}: {_ex}")
 # los datos de Elecciones por mesa (scripts/prueba_mesas.py): 03 no los arma, los arma scripts/elecciones_mesas.py, pero si no suman lo que tienen que sumar
 # el sitio no se da por armado
 import prueba_mesas

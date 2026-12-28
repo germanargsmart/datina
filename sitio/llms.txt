@@ -180,6 +180,57 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 - [Datos destacados: ¿Cuál es la cifra clave de cada tema?](https://datina.com.ar/datos-destacados): Cada dato con su fuente, su período y su tabla para descargar.
 - [Consultas con IA: ¿Qué querés saber de los datos?](https://datina.com.ar/consulta-ia): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
 
+## In English
+
+The English edition covers the pages listed below: the home page, the key figures, most topic pages and the profiles of the 24 jurisdictions. Articles, tools and the downloadable CSV tables are in Spanish.
+
+- [Datina: Argentina, province by province](https://datina.com.ar/en/): Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them.
+- [Construction: How much is being built, how much does it cost to build and how many households rent?](https://datina.com.ar/en/construccion): Every figure comes with its source, its period and a downloadable table.
+- [Key figures: What is the main number on each topic?](https://datina.com.ar/en/datos-destacados): Every figure comes with its source, its period and a downloadable table.
+- [Prices and output: How fast are prices rising, and how much is economic activity changing?](https://datina.com.ar/en/economia): Every figure comes with its source, its period and a downloadable table.
+- [Education: How many children learn what they are expected to, and how much is invested in their education?](https://datina.com.ar/en/educacion): Every figure comes with its source, its period and a downloadable table.
+- [Private sector: How many employers are there in each province, and how many companies open and close?](https://datina.com.ar/en/empresas): Every figure comes with its source, its period and a downloadable table.
+- [Energy: How much electricity and gas does each province use?](https://datina.com.ar/en/energia): Every figure comes with its source, its period and a downloadable table.
+- [External sector: What does Argentina sell to and buy from the world?](https://datina.com.ar/en/externo): Every figure comes with its source, its period and a downloadable table.
+- [Public finances: How much does the government collect, spend and owe?](https://datina.com.ar/en/gobierno): Every figure comes with its source, its period and a downloadable table.
+- [Justice: How many cases does the Supreme Court resolve, and how many judges, prosecutors and public defenders does each province have?](https://datina.com.ar/en/justicia): Every figure comes with its source, its period and a downloadable table.
+- [Migration: How many people born in other countries live in Argentina, and how many Argentines live abroad?](https://datina.com.ar/en/migraciones): Every figure comes with its source, its period and a downloadable table.
+- [Transportation: How much is public transit used, and how many kilometers of roads and railroad track are there?](https://datina.com.ar/en/movilidad): Every figure comes with its source, its period and a downloadable table.
+- [Nature and environment: How much land is protected, how much is fished, where are soybeans grown, how many glaciers are there, how much has the temperature changed and what is in Antarctica?](https://datina.com.ar/en/naturaleza): Every figure comes with its source, its period and a downloadable table.
+- [Oil and gas: How much oil and gas does Argentina produce, and which provinces does it come from?](https://datina.com.ar/en/petroleo): Every figure comes with its source, its period and a downloadable table.
+- [Population: How many babies are born, and how fast is the population aging?](https://datina.com.ar/en/poblacion): Every figure comes with its source, its period and a downloadable table.
+- [Poverty and households: How many people can't cover the basics, and what services do households have?](https://datina.com.ar/en/pobreza): Every figure comes with its source, its period and a downloadable table.
+- [Political institutions: How does each province vote, and how are seats and funds divided among them?](https://datina.com.ar/en/politica): Every figure comes with its source, its period and a downloadable table.
+- [Buenos Aires Province in numbers](https://datina.com.ar/en/provincia-buenos-aires): The profile of Buenos Aires Province: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Buenos Aires City in numbers](https://datina.com.ar/en/provincia-caba): The profile of Buenos Aires City: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Catamarca in numbers](https://datina.com.ar/en/provincia-catamarca): The profile of Catamarca: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Chaco in numbers](https://datina.com.ar/en/provincia-chaco): The profile of Chaco: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Chubut in numbers](https://datina.com.ar/en/provincia-chubut): The profile of Chubut: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Córdoba in numbers](https://datina.com.ar/en/provincia-cordoba): The profile of Córdoba: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Corrientes in numbers](https://datina.com.ar/en/provincia-corrientes): The profile of Corrientes: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Entre Ríos in numbers](https://datina.com.ar/en/provincia-entre-rios): The profile of Entre Ríos: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Formosa in numbers](https://datina.com.ar/en/provincia-formosa): The profile of Formosa: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Jujuy in numbers](https://datina.com.ar/en/provincia-jujuy): The profile of Jujuy: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [La Pampa in numbers](https://datina.com.ar/en/provincia-la-pampa): The profile of La Pampa: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [La Rioja in numbers](https://datina.com.ar/en/provincia-la-rioja): The profile of La Rioja: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Mendoza in numbers](https://datina.com.ar/en/provincia-mendoza): The profile of Mendoza: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Misiones in numbers](https://datina.com.ar/en/provincia-misiones): The profile of Misiones: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Neuquén in numbers](https://datina.com.ar/en/provincia-neuquen): The profile of Neuquén: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Río Negro in numbers](https://datina.com.ar/en/provincia-rio-negro): The profile of Río Negro: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Salta in numbers](https://datina.com.ar/en/provincia-salta): The profile of Salta: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [San Juan in numbers](https://datina.com.ar/en/provincia-san-juan): The profile of San Juan: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [San Luis in numbers](https://datina.com.ar/en/provincia-san-luis): The profile of San Luis: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Santa Cruz in numbers](https://datina.com.ar/en/provincia-santa-cruz): The profile of Santa Cruz: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Santa Fe in numbers](https://datina.com.ar/en/provincia-santa-fe): The profile of Santa Fe: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Santiago del Estero in numbers](https://datina.com.ar/en/provincia-santiago-del-estero): The profile of Santiago del Estero: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Tierra del Fuego in numbers](https://datina.com.ar/en/provincia-tierra-del-fuego): The profile of Tierra del Fuego: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Tucumán in numbers](https://datina.com.ar/en/provincia-tucuman): The profile of Tucumán: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Your province](https://datina.com.ar/en/provincia): The profile of each province: its indicators compared with the national total, its rank among the 24 jurisdictions, its history and the jurisdictions most like it.
+- [Health: How long do people live in each province, and what do they die of?](https://datina.com.ar/en/salud): Every figure comes with its source, its period and a downloadable table.
+- [Public safety: How many crimes are recorded in each province, and how many people are in prison?](https://datina.com.ar/en/seguridad): Every figure comes with its source, its period and a downloadable table.
+- [Jobs: How much registered employment does each province have, and what does it pay?](https://datina.com.ar/en/trabajo): Every figure comes with its source, its period and a downloadable table.
+- [Tourism: How many tourists come from abroad and which provinces do they visit?](https://datina.com.ar/en/turismo): Every figure comes with its source, its period and a downloadable table.
+
 ## Optional
 
 - [nombres_serie.csv](https://datina.com.ar/datos/nombres_serie.csv): ¿Qué nombres se les ponen a los bebés en cada provincia? El nombre más inscripto para las nenas y para los varones en cada provincia en el último año, en cuántas jurisdicciones gana cada uno, cuáles son los diez más elegidos del país, cómo cambiaron año por año y qué nombres se repiten en más provincias. Período: 2012 a 2024. Fuente: Registro Nacional de las Personas (RENAPER), nombres más frecuentes por provincia, y Dirección de Estadísticas e Información en Salud (DEIS), nacimientos.
