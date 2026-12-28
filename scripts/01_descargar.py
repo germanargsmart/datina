@@ -14,6 +14,7 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import indec_api  # noqa: E402  (la API del INDEC, 2 de noviembre de 2026)
 import eph_conyugal  # noqa: E402  (el estado conyugal en la EPH, 23 de diciembre de 2026: docs/roadmap/DIVORCIOS.md)
+import oede_ramas  # noqa: E402  (la planilla de empleo por provincia y rama del OEDE, 28 de diciembre de 2026)
 import futbol_lpf  # noqa: E402  (los partidos de la Liga Profesional, de la API de ESPN, 13 de diciembre de 2026: docs/roadmap/DEPORTES.md)
 CRUDO = RAIZ / "datos" / "crudo"
 CRUDO.mkdir(parents=True, exist_ok=True)
@@ -1446,40 +1447,12 @@ def oede_empleo():
     (Buenos Aires viene separada en partidos del GBA y resto). Se guardan solo construcción (sección F), extracción de petróleo y gas
     (rama 11) y el total de cada provincia (oede_empleo_ramas.csv). Desde el 3 de noviembre de 2026 también cada sección (letra) de la CIIU,
     con la rama "letra_X", para comparar el empleo de cada sector con su actividad (EMAE). El nombre del Excel cambia con cada edición: se lee de
-    la página."""
-    import io, pandas as pd
+    la página. La planilla la lee oede_ramas.py, que frena si no entiende un encabezado o si falta una provincia."""
     pagina = leer("https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales", 60).decode("utf-8", "ignore")
     enlace = re.search(r'href="(/sites/default/files/provinciales_serie_empleo_trimestral_2dig[^"]*\.xlsx)"', pagina)
     if not enlace:
         raise ValueError("no se encontró la serie de empleo por rama en la página del OEDE")
-    x = pd.ExcelFile(io.BytesIO(leer("https://www.argentina.gob.ar" + enlace.group(1), 300)))
-    filas = []
-    for hoja in x.sheet_names:
-        if hoja in ("Carátula", "Indice", "Descriptores de actividad"):
-            continue
-        d = pd.read_excel(x, hoja, header=None)
-        trims = {j: v for j, v in d.iloc[3].items() if isinstance(v, str) and "Trim" in v}
-        if not trims:
-            continue
-        cod = d[0].astype(str).str.strip()
-        sel = {"construccion": cod.eq("F"), "petroleo_gas": cod.eq("11"), "total": d[1].astype(str).str.strip().str.upper().eq("TOTAL")}
-        # las secciones: una fila por letra, salvo las que la provincia no tiene (se saltean)
-        for letra in "ABCDEFGHIJKLMNOPQ":
-            if cod.eq(letra).sum() > 1:
-                raise ValueError(f"OEDE {hoja}: la sección {letra} está repetida")
-            if cod.eq(letra).sum() == 1 and letra != "F":
-                sel[f"letra_{letra}"] = cod.eq(letra)
-        for rama, m in sel.items():
-            if m.sum() != 1:
-                raise ValueError(f"OEDE {hoja}: no se encontró una única fila de {rama}")
-            f = d[m].iloc[0]
-            for j, tr in trims.items():
-                n, a = re.match(r"(\d)\D+(\d{4})", tr).groups()
-                filas.append({"hoja": hoja, "rama": rama, "anio": int(a), "trimestre": int(n), "valor": f[j]})
-    out = pd.DataFrame(filas)
-    out["valor"] = pd.to_numeric(out.valor, errors="coerce")  # "s.d.": secreto estadístico
-    if out.hoja.nunique() < 25:
-        raise ValueError("faltan provincias en el empleo por rama del OEDE")
+    out = oede_ramas.leer_planilla(leer("https://www.argentina.gob.ar" + enlace.group(1), 300))
     out.to_csv(CRUDO / "oede_empleo_ramas.csv", index=False)
     return "https://www.argentina.gob.ar" + enlace.group(1)
 
