@@ -656,6 +656,12 @@ for (const pid of PAGS) {
   // castellano con su explicación al lado y las direcciones de las fuentes. Una frase en castellano no se tapa: sus otras palabras quedan a la vista
   const PROPIO = /\p{Lu}[\p{L}.]*(?: (?:de|del|la|las|los|el|y))+ \p{Lu}[\p{L}.]*|(?<!\p{L})(?:El|La|Las|Los) \p{Lu}\p{L}+|\p{Lu}\p{L}*ñ\p{L}*|de facto|“suma del poder público|“?[Pp]liego de providencia|“juicio de residencia|mariscal de campo|salario mínimo, vital y móvil|“ley de lemas|17 de Octubre|“Las ideas políticas|“Breve historia de la Argentina/gu;
   const sinPropios = s => { if (pid !== "gobiernos") return s; let t = s.replace(/\u00a0/g, " "), a; do { a = t; t = t.replace(PROPIO, "X"); } while (t !== a); return t; };
+  // y ningún texto castellano de gobiernos.json que tenga su inglés puede quedar dentro de una frase, salvo los que el inglés cita ("Cordobazo, the
+  // uprising in Córdoba") y los de una sola palabra, que pueden ser parte de un nombre propio ("Casa de Gobierno"): agarra lo que PROPIO deja pasar ("Batalla de Caseros")
+  const SIN_TRADUCIR = new Map(); if (pid === "gobiernos") (function mira(o) {
+    if (typeof o === "string") { const en = TEXTOS.datos[o]; if (en && o.includes(" ") && !en.includes(o)) SIN_TRADUCIR.set(o, new RegExp(`(?<!\\p{L})${o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u")); }
+    else if (o && typeof o === "object") Object.values(o).forEach(mira); })(JSON.parse(readFileSync(join(SITIO, "datos", "gobiernos.json"), "utf8")));
+  const sinTraducir = s => { const t = s.replace(/\u00a0/g, " "); for (const [k, re] of SIN_TRADUCIR) if (t.includes(k) && re.test(t)) return k; return null; };
   const esDireccion = s => pid === "gobiernos" && /^[\w-]+(\.[\w-]+)+\//.test(s);
   // el Catálogo: los nombres de los archivos, y los de un registro y una revista que van en castellano dentro de su fuente
   if (pid === "catalogo") { JSON.parse(readFileSync(join(SITIO, "datos", "catalogo.json"), "utf8")).tablas.forEach(t => lugares.add(`${t.tabla}.csv`));
@@ -698,6 +704,7 @@ for (const pid of PAGS) {
     r.rotos.forEach(x => problemas.push(`${pid}: enlace a un archivo que no existe: ${x}`));
     for (const v of r.vistos) {
       if (esDireccion(v)) continue;
+      const falta = sinTraducir(v); if (falta) { problemas.push(`${pid}: quedó un texto de los datos en castellano («${falta.slice(0, 80)}»): «${v.slice(0, 120)}»`); continue; }
       const s = es.vistos.has(v) ? v : sinPropios(v);
       if (es.vistos.has(s) && quedan(s).length) problemas.push(`${pid}: igual que en castellano: «${s.slice(0, 120)}»`);
       else if (!esLugar(s) && !HISTORIA.has(sinDuro(s)) && ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
