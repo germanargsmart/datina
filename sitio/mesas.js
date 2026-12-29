@@ -656,7 +656,7 @@ const renglon = (color, n, cant) => `<div class="ms-ley-fila"><span class="ms-le
 `<span class="ms-ley-tonos" aria-hidden="true">${TONOS.map(k => `<i style="background:${mezcla(color, k)}"></i>`).join("")}</span></div>`;
 const visibles = orden.slice(0, 9).map(e => renglon(doc.fuerzas[e[0]].c, nombre(e), e[1].n)).join("");
 const resto = orden.slice(9).reduce((s, e) => s + e[1].n, 0);
-return {html: `<p class="ms-ley-tit">En cuántos lugares fue la más votada. El tono más oscuro es un porcentaje más alto de los votos positivos.</p><p class="ms-ley-esc" aria-hidden="true"><span>menos de ${CORTES.gana[0]}%</span><span>${CORTES.gana.at(-1)}% o más</span></p>` + visibles +
+return {html: `<p class="ms-ley-tit">En cuántos lugares fue la más votada. El tono más ${document.documentElement.dataset.tema === "noche" ? "claro" : "oscuro"} es un porcentaje más alto de los votos positivos.</p><p class="ms-ley-esc" aria-hidden="true"><span>menos de ${CORTES.gana[0]}%</span><span>${CORTES.gana.at(-1)}% o más</span></p>` + visibles +
 (resto ? `<p class="ms-ley-resto">Otras ${n0(orden.length - 9)} fuerzas ganan en ${n0(resto)} lugares.</p>` : ""), orden, nombre};
 }
 function leyendaTramos(titulo, cortes, colores, cuentas) {

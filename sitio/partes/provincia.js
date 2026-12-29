@@ -414,11 +414,11 @@ $("est-nota").innerHTML = TP.estNota(nombre, estMes(caja.dataset.padron), estMes
 }
 function estCrearMapa() {
 const L = window.L, cont = $("est-mapa");
-const ign = n => L.tileLayer(`${EST_IGN}${n}@EPSG%3A3857@png/{z}/{x}/{y}.png`, {tms: true, maxZoom: 18,
+const ign = (n, className = "est-claro") => L.tileLayer(`${EST_IGN}${n}@EPSG%3A3857@png/{z}/{x}/{y}.png`, {tms: true, maxZoom: 18, className,
 attribution: `<a href="https://www.ign.gob.ar/">${TP.ign}</a>`});
 EST.fondos = {gris: [ign("mapabase_gris")], color: [ign("capabaseargenmap")],
 satelite: [L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-{maxZoom: 18, attribution: TP.imagen}), ign("mapabase_hibrido")]};
+{maxZoom: 18, attribution: TP.imagen}), ign("mapabase_hibrido", "")]};
 const tactil = matchMedia("(pointer: coarse)").matches;
 EST.mapa = L.map(cont, {zoomControl: false, scrollWheelZoom: false, dragging: !tactil, tap: false, zoomSnap: .25, minZoom: 3, maxZoom: 18,
 zoomAnimation: !REDUCIR, fadeAnimation: !REDUCIR, markerZoomAnimation: !REDUCIR});

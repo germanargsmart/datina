@@ -113,7 +113,7 @@ return r >= 1.5 && !soloDebajo ? `${veces(v, pais)} veces el valor del país` : 
 const conVeces = (v, pais) => { const t = vecesPais(v, pais); return t ? ` (${t})` : ""; };
 const puestoTxt = (orden, n, que = n < 24 ? "jurisdicciones con dato" : "jurisdicciones") => IDIOMA === "en" ? EN.f.puestoTxt(orden, n) : `${orden === 1 ? "La cifra más alta" : orden === n ? "La cifra más baja"
 : orden <= n / 2 ? `La ${orden}.ª cifra más alta` : `La ${n - orden + 1}.ª cifra más baja`} de las ${n} ${que}`;
-const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const css = k => k === "--celeste" && DE_NOCHE ? tono("#74ACDF", "junto") : getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 const NOCHE_TONOS = {
 tarjeta: "#1A1D20",
 serie: {
@@ -128,6 +128,9 @@ serie: {
 },
 junto: {"#74ACDF": "#4F8DC4", "#A9CBEA": "#366D9A", "#C6DCF1": "#366D9A"},
 };
+const DE_NOCHE = document.documentElement.dataset.tema === "noche";
+const ATENUADO = dia => DE_NOCHE ? .72 : dia;
+const CELESTE_TENUE = () => DE_NOCHE ? tono("#74ACDF") : css("--celeste");
 function tono(color, papel = "serie", t = 0) {
 if (document.documentElement.dataset.tema !== "noche") return color;
 if (papel === "fondo") return NOCHE_TONOS.tarjeta;
@@ -1674,7 +1677,7 @@ const ocultarTip = () => tip.classList.remove("on");
 const ocultarSiMouse = ev => { if (ev.pointerType === "mouse") ocultarTip(); };
 function tintaSobre(fondo) {
 const lum = c => { const v = [c.r, c.g, c.b].map(x => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
-const l = lum(d3.rgb(fondo)), tinta = document.documentElement.dataset.tema === "noche" ? "#18212B" : css("--ink"), lt = lum(d3.rgb(tinta));
+const l = lum(d3.rgb(fondo)), tinta = document.documentElement.dataset.tema === "noche" ? "#000" : css("--ink"), lt = lum(d3.rgb(tinta));
 return (1.05) / (l + .05) >= (l + .05) / (lt + .05) ? "#fff" : tinta;
 }
 document.addEventListener("pointerdown", ev => { if (!ev.target.closest?.(".grafico")) ocultarTip(); });
@@ -1863,8 +1866,8 @@ const hayMarca = cfg.marcar ? cfg.marcar.size > 0 : !!prov;
 const claseProv = (d, base) => marca(d) ? "etq-fuerte" : base;
 const bueno = d => cfg.mejor === "baja" ? d[cfg.k] < 0 : d[cfg.k] > 0;
 const colorCambio = (d, t) => d[cfg.k] === 0 ? css("--faint") : css(bueno(d) ? (t ? "--bueno-texto" : "--bueno") : (t ? "--malo-texto" : "--malo"));
-const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : marca(d) ? css("--celeste-fuerte") : css("--celeste");
-const opac = d => hayMarca && !marca(d) ? .55 : 1;
+const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : marca(d) ? css("--celeste-fuerte") : CELESTE_TENUE();
+const opac = d => hayMarca && !marca(d) ? ATENUADO(.55) : 1;
 const barras = filas.append("rect").attr("x", d => x(Math.min(0, d[cfg.k]))).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth()))
 .attr("width", d => Math.abs(x(d[cfg.k]) - x(0))).attr("fill", relleno).attr("opacity", opac);
 const ponerNombre = function(d) { this.textContent = angosto && cfg.corto ? cfg.corto(d) : angosto && IDIOMA === "en" ? EN.corto(d.territorio) : d.territorio; recortarEtq(this, izq - 10 + margenIzq(el)); };
@@ -1947,7 +1950,7 @@ if (x(cfg.ref) + 5 + rl.node().getComputedTextLength() > iw + 40) rl.attr("x", x
 }
 const mejoro = d => cfg.mejor === "baja" ? d[b] < d[a] : d[b] > d[a];
 const tono = (d, suave) => d[b] === d[a] ? css("--faint") : css(`--${mejoro(d) ? "bueno" : "malo"}${suave ? "-suave" : ""}`);
-const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? .45 : 1;
+const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? ATENUADO(.45) : 1;
 const relleno = d => cfg.mejor ? tono(d) : d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste");
 const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `translate(0,${y(d.codigo_indec) + y.bandwidth()/2})`)
 .attr("opacity", opac);
@@ -2043,7 +2046,9 @@ if (cfg.marca) f.each(function(d) {
 const lado = Math.min(20, fila - 4);
 cfg.marca(d3.select(this).append("g").attr("class", "marca").attr("transform", `translate(${-12 - lado},${(y.bandwidth() - lado) / 2})`), d, lado);
 });
-el.resaltar = () => { nombres.attr("class", clase); f.each(function(d) { pasar(d3.select(this).selectAll("rect.parte")).attr("opacity", opac(d)); }); };
+const tintaV = d => p => DE_NOCHE ? tintaSobre(d3.interpolateRgb(css("--bg"), p.k.c)(opac(d))) : p.k.texto || tintaSobre(p.k.c);
+el.resaltar = () => { nombres.attr("class", clase); f.each(function(d) { pasar(d3.select(this).selectAll("rect.parte")).attr("opacity", opac(d));
+if (DE_NOCHE) d3.select(this).selectAll("text.v").attr("fill", tintaV(d)); }); };
 f.each(function(d) {
 let acc = 0;
 const partes = cfg.claves.map(k => { const v = d[k.k] || 0, p = {k, x0: acc, v}; acc += v; return p; });
@@ -2053,7 +2058,7 @@ const r = tramos.selectAll("rect.parte").data(partes).join("rect").attr("class",
 .attr("opacity", opac(d));
 const t = d3.select(this).selectAll("text.v").data(partes.filter(p => !cfg.sinValores && x(p.x0 + p.v) - x(p.x0) > (cfg.minValor || 34))).join("text").attr("class","v")
 .attr("x", p => x(p.x0) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("font-size", 11.5).attr("font-family","var(--mono)")
-.attr("fill", p => p.k.texto || tintaSobre(p.k.c)).text(p => (cfg.valF || n0)(p.v));
+.attr("fill", tintaV(d)).text(p => (cfg.valF || n0)(p.v));
 if (cfg.anim) { r.attr("width", 0).transition().duration(DUR_G).ease(EASE).attr("width", p => Math.max(0, x(p.x0 + p.v) - x(p.x0) - (p.v > 0 ? 1 : 0)));
 aparecer(t, 150); }
 if (cfg.alFinal) { const tf = d3.select(this).append("text").attr("x", x(acc) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("font-size", 11.5)
@@ -2367,7 +2372,7 @@ g.append("g").attr("class", "eje").attr("transform", `translate(0,${ih})`).call(
 g.append("text").attr("class", "etq-suave").attr("x", iw).attr("y", ih + 36).attr("text-anchor", "end").text(cfg.xLab);
 g.append("text").attr("class", "etq-suave").attr("x", -34).attr("y", -16).text(cfg.yLab);
 const orden = [...data].sort((p, q) => (p.c === prov) - (q.c === prov));
-const col = d => d.c === prov ? css("--celeste-fuerte") : css("--celeste"), op = d => !NOMBRES[prov] || d.c === prov ? 1 : .45;
+const col = d => d.c === prov ? css("--celeste-fuerte") : CELESTE_TENUE(), op = d => !NOMBRES[prov] || d.c === prov ? 1 : ATENUADO(.45);
 const lin = g.selectAll("line.tray").data(orden).join("line").attr("class", "tray").attr("x1", d => x(d.x0)).attr("y1", d => y(d.y0))
 .attr("x2", d => x(d.x1)).attr("y2", d => y(d.y1)).attr("stroke", col).attr("stroke-width", d => d.c === prov ? 2.4 : 1.4).attr("opacity", op);
 g.selectAll("circle.ini").data(orden).join("circle").attr("class", "ini").attr("cx", d => x(d.x0)).attr("cy", d => y(d.y0)).attr("r", 2.6)
@@ -3784,7 +3789,7 @@ const altoClave = clave ? clave.alto + eLey : 0;
 const H = pad + tit.length * 30 + (sub.length ? sub.length * 21 + 6 : 0) + altoClave + 10 + lead.length * 21 + 18 + altoLey + h + 22 + pieL.length * 17 + pad;
 const cv = document.createElement("canvas"); cv.width = W * E; cv.height = H * E;
 const ctx = cv.getContext("2d"); ctx.scale(E, E); ctx.textBaseline = "top";
-ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+ctx.fillStyle = tono("#fff", "fondo"); ctx.fillRect(0, 0, W, H);
 let yy = pad;
 ctx.fillStyle = css("--azul"); ctx.font = fT; tit.forEach(l => { ctx.fillText(l, pad, yy); yy += 30; });
 if (sub.length) { yy += 6; ctx.fillStyle = css("--tinta-bajada"); ctx.font = fS; sub.forEach(l => { ctx.fillText(l, pad, yy); yy += 21; }); }

@@ -473,11 +473,12 @@ function estArmar() {
 // el mapa, una sola vez: los tres fondos, sin los botones de Leaflet (van los del sitio) y sin que la rueda ni un dedo le roben la página
 function estCrearMapa() {
   const L = window.L, cont = $("est-mapa");
-  const ign = n => L.tileLayer(`${EST_IGN}${n}@EPSG%3A3857@png/{z}/{x}/{y}.png`, {tms: true, maxZoom: 18,
+  // className: de noche, noche.css oscurece los dos mapas claros, y el satélite y sus nombres quedan como son
+  const ign = (n, className = "est-claro") => L.tileLayer(`${EST_IGN}${n}@EPSG%3A3857@png/{z}/{x}/{y}.png`, {tms: true, maxZoom: 18, className,
     attribution: `<a href="https://www.ign.gob.ar/">${TP.ign}</a>`});
   EST.fondos = {gris: [ign("mapabase_gris")], color: [ign("capabaseargenmap")],
     satelite: [L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      {maxZoom: 18, attribution: TP.imagen}), ign("mapabase_hibrido")]};
+      {maxZoom: 18, attribution: TP.imagen}), ign("mapabase_hibrido", "")]};
   // en las pantallas táctiles un dedo sigue bajando la página: se mueve y se acerca con dos dedos
   const tactil = matchMedia("(pointer: coarse)").matches;
   EST.mapa = L.map(cont, {zoomControl: false, scrollWheelZoom: false, dragging: !tactil, tap: false, zoomSnap: .25, minZoom: 3, maxZoom: 18,

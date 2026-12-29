@@ -395,7 +395,7 @@ MED["causas-historia"] = "tasa";
 const CH_JUNTA = {endocrinas: "otras", digestivas: "otras"};
 const chSeries = () => [
   {k: "circulatorias", c: css("--celeste-fuerte")}, {k: "tumores", c: css("--celeste"), ct: "--celeste-fuerte"}, {k: "respiratorias", c: css("--sol"), ct: "--sol-texto"},
-  {k: "infecciosas", c: css("--sol-fuerte"), ct: "--sol-texto"}, {k: "covid", c: css("--ink")}, {k: "externas", c: CAUSA_COL.externas},
+  {k: "infecciosas", c: DE_NOCHE ? tono("#B27A00") : css("--sol-fuerte"), ct: "--sol-texto"}, {k: "covid", c: css("--ink")}, {k: "externas", c: CAUSA_COL.externas},
   {k: "mal_definidas", c: CAUSA_COL.mal_definidas, ct: "--muted"}, {k: "otras", c: CAUSA_COL.otras, ct: "--muted"}].map(s => ({...s, lab: L.grupo[s.k], corto: L.grupoCorto[s.k]}));
 DIB["causas-historia"] = conTablas("causas-historia", ["causas_muerte_serie"], a => {
   const v = MED["causas-historia"], k = v === "pct" ? "pct" : "tasa_ajustada", series = chSeries();

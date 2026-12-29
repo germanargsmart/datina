@@ -413,7 +413,7 @@
     g.shadowColor = "transparent";
     g.fillStyle = color; g.beginPath(); g.arc(n / 2, n / 2, 11 * R, 0, 7); g.fill();
     g.translate(n / 2, n / 2); g.scale(R * .6, R * .6); g.translate(-12, -12);
-    g.strokeStyle = g.fillStyle = "#fff"; g.lineWidth = 2; g.lineCap = g.lineJoin = "round";
+    g.strokeStyle = g.fillStyle = tono("#fff", "fondo"); g.lineWidth = 2; g.lineCap = g.lineJoin = "round";
     if (ICONO[m].s) g.stroke(new Path2D(ICONO[m].s));
     if (ICONO[m].f) g.fill(new Path2D(ICONO[m].f));
     return g.getImageData(0, 0, n, n);
