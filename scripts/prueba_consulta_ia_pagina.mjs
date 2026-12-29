@@ -5,7 +5,8 @@
 // de la API ("error"), una consulta que tarda ("lento", para probar "Detener") o una respuesta que se corta sin terminar ("cortada").
 // Controla, en el celular (390 píxeles) y con movimiento reducido: la pregunta que llega en el enlace, el foco (nunca se pierde en el
 // cuerpo de la página y al terminar va al título de la tarjeta), el aviso para lectores de pantalla, la respuesta y sus fichas, los errores
-// ("No se pudo contestar", con el enlace al catálogo), "Detener" y que una respuesta cortada no quede como completa.
+// ("No se pudo contestar", con el enlace al catálogo), "Detener" y que una respuesta cortada no quede como completa. Desde el 29 de diciembre de
+// 2026, lo mismo en la página en inglés.
 import { createServer } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
@@ -139,7 +140,7 @@ ok(e.texto.replace(/\s+/g, " ").includes("en 1999 y 0,5 en 1990, e igual en 1989
 ok(e.foco === "ia-respuesta-tit", `al terminar, el foco va al título de la tarjeta (${e.foco})`);
 ok(e.eco === preg, "la tarjeta repite la pregunta");
 // con Claude, la ficha que pidió la API simulada. Con el motor gratis, las que eligió la función: cada ficha con su tabla para bajar
-const pares = e.fichas.length >= 2 && e.fichas.length % 2 === 0 && e.fichas.every((f, i) => i % 2 ? /^datos\/\w+\.csv$/.test(f) : /^(?:\.\/|[\w-]+\.html)(?:#[\w-]+)?$/.test(f));
+const pares = e.fichas.length >= 2 && e.fichas.length % 2 === 0 && e.fichas.every((f, i) => i % 2 ? /^datos\/\w+\.csv$/.test(f) : /^(?:\.\/|[\w-]+)(?:#[\w-]+)?$/.test(f));
 ok(pares && (MOTOR === "cloudflare" || (e.fichas.length === 2 && e.fichas[1] === `datos/${TABLA}.csv`)), `las fichas consultadas y sus tablas para bajar (${e.fichas.join(", ")})`);
 ok(!e.ocupado && e.boton === "Preguntar" && !e.salida, "el botón vuelve a Preguntar y no hay enlace de error");
 ok(await p.eval(`document.querySelectorAll("#ia-texto p").length`) === 2, "la respuesta va en párrafos");
@@ -148,7 +149,7 @@ ok(await p.eval(`document.querySelectorAll("#ia-texto p").length`) === 2, "la re
 await preguntar("¿Cuánto gas usa cada usuario? Una pregunta con error");
 e = await hasta(x => !x.ocupado && x.tit !== "Respuesta");
 ok(e.tit === "No se pudo contestar" && /muchas consultas/.test(e.texto), `un error se ve como tal (${e.tit}: ${e.texto})`);
-ok(e.salida === "catalogo.html?q=" + encodeURIComponent("¿Cuánto gas usa cada usuario? Una pregunta con error"), "ofrece buscar lo escrito en el catálogo");
+ok(e.salida === "catalogo?q=" + encodeURIComponent("¿Cuánto gas usa cada usuario? Una pregunta con error"), "ofrece buscar lo escrito en el catálogo");
 ok(e.estado === "" && e.foco === "ia-respuesta-tit" && e.fichas.length === 0, "el error no se repite en el aviso y el foco va al título");
 
 // 4. "Detener"
@@ -167,6 +168,46 @@ ok(e.tit === "No se pudo contestar" && /se cortó antes de terminar/.test(e.text
    `una respuesta cortada se borra y se avisa (${e.texto})`);
 
 ok(p.errores.length === 0, "sin errores en la página: " + p.errores.join(" | "));
+
+// 6. en inglés (sitio/en/consulta-ia.html, 29 de diciembre de 2026): la misma función, que contesta en castellano. La página lo dice antes de preguntar, sus
+// textos y los avisos de la función van en inglés, y la respuesta queda en castellano, marcada con su idioma. Una pregunta en inglés que no
+// encuentra tablas dice que hay que preguntar en castellano
+if (existsSync(join(SITIO, "en", "consulta-ia.html"))) {
+  const idioma = async () => p.eval(`document.getElementById("ia-texto").lang`), espacios = t => t.replace(/\s+/g, " ");
+  await p.ir(B + "en/consulta-ia?q=" + encodeURIComponent(preg), 800);
+  e = await estado();
+  ok(await p.eval(`document.getElementById("ia-pregunta").value`) === preg && /write it in Spanish first/.test(e.estado), `en inglés, la pregunta del enlace queda escrita y se avisa (${e.estado})`);
+  ok(await p.eval(`(() => { const t = document.querySelector("main").innerText, a = t.indexOf(document.querySelector("h1").innerText), i = t.indexOf("in Spanish", a); return a >= 0 && i > a && i - a < 250; })()`), "en inglés, la página dice al comienzo que se pregunta y se contesta en castellano");
+  await preguntar(preg);
+  e = await hasta(x => x.estado === "The answer is ready.");
+  ok(e.tit === "Answer" && espacios(e.texto).includes("cada usuario residencial de gas") && e.texto.includes("1.234.567 metros") && await idioma() === "es",
+     `en inglés, la respuesta llega entera, en castellano y marcada (${e.estado}, ${await idioma()})`);
+  const fuentes = await p.eval(`[...document.querySelectorAll("#ia-fichas a:not(.ia-tabla)")].map(a => ({t: a.textContent, u: a.getAttribute("href"), l: a.lang}))`), tablasEn = await p.eval(`[...document.querySelectorAll("#ia-fichas .ia-tabla")].map(a => a.getAttribute("href"))`);
+  const existe = (u, base) => { const r = new URL(u, B + base).pathname; return existsSync(join(SITIO, r.endsWith("/") ? r + "index.html" : /\.\w+$/.test(r) ? r : r + ".html")); };
+  ok(fuentes.length > 0 && fuentes.every(f => existe(f.u, "en/") && f.l !== "es" && !/[¿áéíóúñ]/.test(f.t) && f.u.startsWith("../") === f.t.endsWith("(in Spanish)")),
+     `en inglés, las fichas consultadas con su pregunta en inglés, y la que lleva a una página en castellano lo dice (${JSON.stringify(fuentes)})`);
+  ok(tablasEn.length === fuentes.length && tablasEn.every(u => u.startsWith("../datos/") && existe(u, "en/")), `en inglés, las tablas para bajar existen (${tablasEn.join(", ")})`);
+  ok(e.boton === "Ask" && e.foco === "ia-respuesta-tit", `en inglés, el botón vuelve a Ask y el foco va al título (${e.boton}, ${e.foco})`);
+  await preguntar("¿Cuánto gas usa cada usuario? Una pregunta con error");
+  e = await hasta(x => !x.ocupado && x.tit !== "Answer");
+  ok(e.tit === "The question could not be answered" && /too many questions/.test(e.texto) && await idioma() === "en" && e.salida === "catalogo", `en inglés, un error de la función (${e.tit}: ${e.texto})`);
+  if (MOTOR === "cloudflare") {
+    await preguntar("zzqqxx wwyykk");
+    e = await hasta(x => !x.ocupado && !/too many/.test(x.texto) && x.caja);
+    ok(/question is in Spanish/.test(e.texto) && await idioma() === "en", `en inglés, sin tablas dice que la pregunta va en castellano (${e.texto})`);
+  }
+  await preguntar("¿Cuánto gas usa cada usuario? Una pregunta lento a propósito");
+  await espera(800);
+  e = await estado();
+  ok(e.ocupado && e.boton === "Stop", `en inglés, mientras trabaja el botón dice Stop (${e.boton})`);
+  await p.eval(`document.getElementById("ia-enviar").click()`);
+  e = await hasta(x => !x.ocupado, 4000);
+  ok(e.tit === "Question stopped" && await idioma() === "en", `en inglés, Stop corta la consulta (${e.tit})`);
+  await preguntar("Una respuesta cortada");
+  e = await hasta(x => !x.ocupado);
+  ok(/cut off before it was finished/.test(e.texto) && await idioma() === "en", `en inglés, una respuesta cortada se borra y se avisa (${e.texto})`);
+  ok(p.errores.length === 0, "en inglés, sin errores en la página: " + p.errores.join(" | "));
+}
 await ch.cerrar(); servidor.close();
 console.log(fallas ? `${fallas} de ${casos} controles fallaron.` : `Página de las consultas con IA (motor ${MOTOR}): ${casos} controles bien.`);
 process.exit(fallas ? 1 : 0);

@@ -49,7 +49,8 @@ scripts/pruebas_datos.py       pruebas de los datos: si fallan, no se arma ni se
 scripts/ingles.py              desde el 28 de noviembre de 2026, la edición en inglés (docs/roadmap/INGLES.md): 03 la llama al final y arma sitio/en/ desde
                                las páginas castellanas en memoria. Los textos fijos en inglés están en scripts/en/textos.json (con la huella del castellano),
                                lo que escribe el código en scripts/en/nucleo.js y scripts/en/partes/<página>.js, y las huellas del castellano de lo que
-                               escribe el código en scripts/en/huellas.json (python scripts/ingles.py --anotar). Publicada desde el 28 de diciembre de 2026
+                               escribe el código en scripts/en/huellas.json (python scripts/ingles.py --anotar). Artículos y el Catálogo los pasa
+                               scripts/ingles_listas.py: una respuesta de artículo con una forma nueva lleva ahí su inglés, o el armado frena. Publicada desde el 28 de diciembre de 2026
                                ("ingles": true en datos/manual/sitio.json, con el botón de idioma. Con false: noindex y sin enlaces). Si falla en la actualización automática, el castellano se publica igual.
                                En castellano, los textos fijos de la interfaz de datina.js pasan por tr() y dan el mismo texto
 scripts/seo_indicadores.py     desde el 4 de diciembre de 2026, las 48 páginas pobreza-en-<provincia> y salarios-en-<provincia> (estrategia de posicionamiento,
@@ -159,7 +160,7 @@ docs/roadmap/                  plan vigente, estado, decisiones, criterios de ac
 ## Diseño (resumen; completo en `.claude/rules/visualizaciones.md`)
 
 - Roboto Flex con reemplazos medidos (Roboto, Verdana). Nada de serif ni Arial. Roboto Mono para etiquetas. La bajada de cada página, en Roboto Flex 340 con su propio reemplazo (`--f-bajada`).
-- Colores de la bandera sobre fondo blanco: celeste (`--celeste`, `--celeste-fuerte`) y el amarillo del Sol de Mayo (`--sol`). Nada de azul marino. Solo modo claro. Violeta solo para la OCDE. Verde y rojo solo para cambios buenos o malos indiscutidos.
+- Colores de la bandera sobre fondo blanco: celeste (`--celeste`, `--celeste-fuerte`) y el amarillo del Sol de Mayo (`--sol`). Nada de azul marino. Desde el 29 de diciembre de 2026, modo nocturno en gris carbón con su botón (aprobado por el autor): un color nuevo va con su valor de noche, `docs/roadmap/NOCHE.md`. Violeta solo para la OCDE. Verde y rojo solo para cambios buenos o malos indiscutidos.
 - Todo valor sale de `:root` en `datina.css` (colores, letra, espacios, radios, sombras, duraciones). Espacios en la escala del autor (4, 8, 12, 16, 24, 32, 48, 72, 96 y 144) con tres ritmos: dentro de un componente, entre bloques (`--bloque`, de 24 a 40) y entre capítulos (`--capitulo`, de 48 a 72, solo donde cambia el tema de la página). El autor pidió el 10 de octubre de 2026 menos espacio en blanco: lo que va junto, junto. Ninguna animación de interfaz pasa de 300 ms. Respetar movimiento reducido.
 - Las secciones se ordenan en grupos y categorías que salen de `GRUPOS` y `MENUS` en `03_construir_sitio.py`: la barra (desde el 23 de octubre de 2026, Temas, Provincias, Historias y Herramientas, cada uno con su menú, y "Menú" hasta 1080 píxeles; desde el 6 de noviembre de 2026, logo a la izquierda y menús con la lupa a la derecha), migas, pie, portada y recorrido. Barra y portada usan siempre el mismo orden y los mismos nombres. `scripts/prueba_navegacion.py` lo controla.
 - Seis tipos de botón y nada más. Sin viñetas. Sin flechas decorativas.

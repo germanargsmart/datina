@@ -12,9 +12,7 @@ const region = r => REG[r] || nom(r);
 EN.anotar("TX", () => {
   const tu = R.turismo;
   return {
-    receptivo: `In the 12 months through ${per(tu.doce_hasta)}, ${n0(tu.doce)} tourists who live outside Argentina arrived, ` +
-      `${pct(Math.abs(tu.doce_var))} ${tu.doce_var < 0 ? "fewer" : "more"} than in the previous 12 months. From ${tu.anio_ini} through ` +
-      `${tu.anio}, the highest annual number was ${n0(tu.max)}, in ${tu.max_anio}.`,
+    receptivo: EN.breves.receptivo(),
     // la cifra destacada ya dice los viajeros del último año: el texto empieza por la parte que no residía en el país
     hoteles: `In ${tu.eoh_anio}, ${pct(tu.eoh_nr_pct)} of the travelers who stayed in hotels and other lodging establishments in the ` +
       `surveyed towns did not live in Argentina. ${Mayus(region(tu.eoh_reg))} had the most travelers of any region, with ` +

@@ -23,7 +23,7 @@ for fid, n in pares:
     for c in cab:
         if c == "codigo_indec" and "territorio" in cab:
             continue
-        if not ingles._columna_en(c, T) and c not in T["columnas_ficha"].get(fid, {}):
+        if not ingles._columna_en(c, T) and c not in ingles._col_ficha(T, fid):
             cols.setdefault(c, set()).add(n)
     for i, c in enumerate(cab):
         if c in ingles._NOMBRES or c in tal_cual or (c == "codigo_indec" and "territorio" in cab) or (c in ingles._CLAVE_CON_NOMBRE and c + "_nombre" in cab):
