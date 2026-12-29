@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script id="noche">(function(d,w){
+var K="tema",L="tema-lugar",r=d.documentElement;
+function lee(){var t;try{t=localStorage.getItem(K)}catch(e){}return t==="noche"||t==="dia"?t:w.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"noche":"dia"}
+var t=r.dataset.tema=lee();
+if(t==="noche")d.write('<meta name="color-scheme" content="dark"><meta name="theme-color" content="#1A1D20"><link rel="stylesheet" href="noche.css?v=6b0cc8b9">');
+d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-noche]");if(!b)return;
+try{localStorage.setItem(K,t==="noche"?"dia":"noche");sessionStorage.setItem(L,JSON.stringify([location.pathname,scrollY,e.detail?0:1]))}catch(x){return}
+location.reload()});
+d.addEventListener("DOMContentLoaded",function(){d.querySelectorAll("[data-noche]").forEach(function(b){b.setAttribute("aria-pressed",t==="noche")});
+var l;try{l=JSON.parse(sessionStorage.getItem(L));sessionStorage.removeItem(L)}catch(e){}
+if(!l||l[0]!==location.pathname)return;
+if(l[2]){var b=[].find.call(d.querySelectorAll("[data-noche]"),function(b){return b.offsetWidth});b&&b.focus({preventScroll:true})}
+var fin=Date.now()+2500,para=function(){fin=0};["wheel","touchstart","keydown","pointerdown"].forEach(function(n){w.addEventListener(n,para,{once:true,passive:true})});
+(function va(){if(Date.now()>fin)return;if(Math.abs(scrollY-l[1])>1)w.scrollTo({top:l[1],behavior:"instant"});setTimeout(va,60)})()});
+w.addEventListener("pageshow",function(e){if(e.persisted&&lee()!==t)location.reload()})
+})(document,window)</script>
 <title>Explorador de relaciones | Datina</title>
 <meta property="og:site_name" content="Datina">
 <meta property="og:locale" content="es_AR">
@@ -37,7 +53,8 @@
     <nav class="temas" aria-label="Temas principales">
       <a href="./#secciones">Temas</a><a href="provincia">Provincias</a><a href="articulos">Historias</a><a href="./#herr-titulo">Herramientas</a>
     </nav>
-    <div class="barra-der"><a class="boton chico" href="./">Volver a Datina</a></div>
+    <div class="barra-der"><button type="button" class="noche-btn siempre" data-noche aria-pressed="false" aria-label="Modo nocturno" title="Modo nocturno"><svg class="ico noche-luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ico noche-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></button>
+      <a class="boton chico" href="./">Volver a Datina</a></div>
   </div>
 </header>
 <main class="envoltura" id="contenido" tabindex="-1">

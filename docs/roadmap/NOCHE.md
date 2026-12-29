@@ -1,6 +1,6 @@
 # Modo nocturno
 
-El sitio con fondo gris carbón, para leer de noche. Es la opción A de las tres que vio el autor el 28 de diciembre de 2026: gris carbón en todo, también en la portada, y nada de azul marino. Está hecho y **apagado** hasta que el autor lo apruebe.
+El sitio con fondo gris carbón, para leer de noche. Es la opción A de las tres que vio el autor el 28 de diciembre de 2026: gris carbón en todo, también en la portada, y nada de azul marino. El botón queda prendido con el PR que lo publica, que se une recién cuando el autor lo aprueba.
 
 ## Cómo se prende
 

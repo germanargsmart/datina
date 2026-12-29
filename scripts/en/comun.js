@@ -255,7 +255,7 @@ EN.anotar("CLAVE", () => {
         "f-reservas-bcra": [`US$${n1(SX.reservas.valor / 1000)} billion`, `in gross reserves held by the Central Bank on ${fR}`, `on ${fR}`],
       };
     })(),
-    // Deportes (12 de diciembre de 2026): la página sigue en castellano, pero sus cifras destacadas salen en Datos destacados en inglés
+    // Deportes (12 de diciembre de 2026): sus cifras destacadas, que leen también la portada y Datos destacados
     "f-olimpicos-medallas": [n0(R.deportes.olim_medallas), `Summer Olympic medals won by Argentina from ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`,
       `Olympic medals, ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`],
     "f-olimpicos-deportes": [n0(R.deportes.olim_dep_1_n), `Olympic medals won by Argentina in ${DEPORTE_EN(R.deportes.olim_dep_1)}, more than in any other sport, from ` +
