@@ -213,7 +213,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
 - **Páginas que siguen en castellano.** Los enlaces que llevan a una de ellas tienen `hreflang="es"` y, al lado del nombre, una marca chica, "ESP", la sigla del botón del idioma ("in Spanish" para los lectores de pantalla). Las tarjetas de los artículos ya decían "In Spanish".
 - `prueba_metadatos.py` controla todo eso en las 46 páginas. Con `"ingles": false` vuelve a controlar lo contrario.
 
-El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes. Siguen en castellano los artículos, las herramientas, Gobiernos y los resultados de la lupa que llevan a esas páginas.
+El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes, y desde el 29, Diagnóstico educativo, Departamentos y Ordenar las 24. Siguen en castellano los artículos, las demás herramientas, Gobiernos y los resultados de la lupa que llevan a esas páginas.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -412,6 +412,15 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **La prueba en Chrome** aprieta "Ver todos" y abre el panel de cada fila en cada vista (`PANELES`), y toma los nombres de personas y de clubes uno por uno de las tablas.
 - **Los capítulos**: la prueba en Chrome no abría los capítulos de las páginas largas y solo leía las fichas del primero. En Deportes ya los abre. Falta lo mismo en las demás páginas con capítulos (Población, Salud, Precios y actividad, Construcción y vivienda, Sector externo, Instituciones políticas, Movilidad, Energía, Petróleo y gas y Naturaleza). `foto_textos.mjs` tiene el mismo límite.
 - El agente `editor-ingles` revisó los textos: marcó 31 puntos.
+
+**Diagnóstico educativo, Departamentos y Ordenar las 24 (29 de diciembre de 2026, rama `claude/ingles-diagnostico`)**: `sitio/en/diagnostico`, `sitio/en/departamentos` y `sitio/en/indice` enteras en inglés. Los textos que escribe el código de cada una pasaron juntos a `textosDe("<página>", ...)` en su parte, y el castellano dice lo mismo en los 168 estados comparados. Lo que se sumó:
+
+- **Las piezas de una herramienta** en `piezas()` de `ingles.py`: el texto escrito en la plantilla (`lead`), el rótulo de sus controles (`campo`), el desplegable de los límites (`limites`), "Ver todo el mapa" (`alejar`) y el nombre del grupo de los pesos (`pesos`). Las fichas "explorador" no dicen cada cuánto se actualizan, tampoco en castellano, y ya no se les pide.
+- **La unidad de un indicador con su período** ("víctimas cada 100.000 habitantes, promedio 2023 a 2025", en `R.departamentos.meta`): la parte en inglés la separa en la medida, que sale de "valores", y el período, que pasa por `EN.per`. Lee los quince indicadores al cargar y una forma nueva frena el armado. Por eso está en `"periodos_no"`.
+- **Los encabezados de "Ver tabla" de las tres fichas** van en `"columnas_ficha"`, con su unidad: las mismas columnas miden otra cosa en otras páginas ("salario", "hogares", "n").
+- **Vocabulario**: sobreedad es *students over-age for 6th grade*, matrícula neta *net rate*, y departamento *department*, con *similar to a county* la primera vez.
+- **La prueba en Chrome** recorre además cada tema del Diagnóstico con ocho grupos de provincias, los quince indicadores del mapa con tres departamentos elegidos y uno que no existe, y cinco repartos de pesos, y compara las cifras de cada estado con las del castellano.
+- El agente `editor-ingles` revisó unos 308 textos y marcó 29 puntos (`docs/roadmap/ingles/revision_editor_24.md`).
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

@@ -191,6 +191,50 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
     if (completo !== "sin-cifras") cifras.perfil = await p.eval(`({clave: "", graf: [...document.querySelectorAll("#prov-grid .dp-num, #prov-destaca .dp-num, #prov-censos .dp-num, #prov-censos td")].map(e => e.textContent),
       tabla: ${JSON.stringify(cifrasEst)}})`);
   }
+  // las tres herramientas (29 de diciembre de 2026), en los estados que sus botones no dan solos y con las cifras de cada uno. El grado ("6° grado",
+  // "6th grade") no es una cifra: numeros() saca el inglés y acá sale el castellano
+  const cambiar = async (sel, v, ev = "change") => { await p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); e.value = ${JSON.stringify(v)};
+    e.dispatchEvent(new Event("${ev}", {bubbles: true})); })()`); await espera(400); };
+  const estado = async (nombre, sel) => { await juntar(); if (completo !== "sin-cifras") cifras[nombre] = {clave: "", graf: [], tabla:
+    await p.eval(`[...document.querySelectorAll(${JSON.stringify(sel)})].map(e => e.textContent.replace(/\\b6°/g, ""))`)}; };
+  const cuadro = async sel => { await p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return; e.scrollIntoView({block: "center"}); const b = e.getBoundingClientRect();
+    for (const t of ["pointerenter", "pointermove"]) e.dispatchEvent(new PointerEvent(t, {bubbles: true, pointerType: "mouse", clientX: b.x + b.width / 2, clientY: b.y + b.height / 2})); })()`); await espera(250); };
+  // Diagnóstico educativo: cada tema sin provincias, con una de cada caso (la Ciudad, con comunas; Buenos Aires, con partidos; Neuquén, con su
+  // aclaración; La Pampa, con la escolarización cerca de 100; Tierra del Fuego, con pocos departamentos), con dos y con las seis que entran
+  if (await p.eval(`!!document.getElementById("dx-tema")`)) {
+    const temas = await p.eval(`[...document.querySelectorAll("#dx-tema option")].map(o => o.value)`);
+    for (const cods of [[], ["02"], ["06"], ["58"], ["42"], ["94"], ["22", "34"], ["02", "06", "10", "14", "18", "22"]]) {
+      await p.eval(`(document.querySelector(".dx-limpiar") || document.querySelector(".dx-quitar"))?.click()`); await espera(200);
+      for (const c of cods) await cambiar("#dx-sumar", c);
+      const hay = await p.eval(`document.querySelectorAll(".dx-quitar").length`);
+      if (hay !== cods.length) errores.push(`Diagnóstico: con ${cods.length} provincias pedidas hay ${hay}`);
+      for (const t of temas) { await cambiar("#dx-tema", t); await estado(`dx-${t}-${cods.join("-") || "pais"}`, ".dx-cifra, .dx-pos, .dx-linea, .dx-lista li, .dx-tabla td.n, .dx-conjunto, .dx-contexto, #dx-no-dice li"); }
+    }
+  }
+  // Departamentos: los indicadores en el país y con un departamento elegido en tres provincias (uno chico, un partido y una comuna), el cuadro de
+  // un departamento, uno que no existe y la vuelta a todo el mapa
+  if (await p.eval(`!!document.getElementById("mp-buscar")`)) {
+    const inds = await p.eval(`[...document.querySelectorAll("#mp-ind option")].map(o => o.value)`), LADO = "#mp-elegido, #mp-lista li span, #mp-nota, #tip, .mp-ley";
+    // la lista de departamentos se arma con el primer foco del buscador (sin ventana, focus() puede no avisar: se manda también el aviso)
+    await p.eval(`(() => { const b = document.getElementById("mp-buscar"); b.focus(); b.dispatchEvent(new FocusEvent("focus")); })()`);
+    for (let k = 0; k < 40 && !(await p.eval(`document.querySelectorAll("#mp-deps option").length`)); k++) await espera(250);
+    await cambiar("#mp-buscar", "zzqx"); await estado("mp-no", "#mp-elegido");
+    const deps = await p.eval(`[...document.querySelectorAll("#mp-deps option")].map(o => o.value)`);
+    for (const d of [null, "Lihuel Calel (", "La Matanza (", "Comuna 1 ("]) {
+      if (d) { const op = deps.find(x => x.startsWith(d)); if (!op) { errores.push(`Departamentos: no está ${d} en la lista`); continue; } await cambiar("#mp-buscar", op); }
+      for (const k of inds) { await cambiar("#mp-ind", k); await cuadro("path.dep"); await estado(`mp-${d ? d.slice(0, -2) : "pais"}-${k}`, LADO); }
+    }
+    await p.eval(`document.getElementById("mp-pais").click()`); await espera(400); await estado("mp-vuelta", LADO);
+  }
+  // Ordenar las 24: los pesos en cero, uno solo, desparejos y otra vez iguales, con la lectura, el orden de las 24 y el cuadro de la primera
+  if (await p.eval(`!!document.getElementById("ix-pesos")`)) {
+    const IX = "#ix-lectura, #ix-nota, .ix-peso output, #tip, #f-indice .grafico g.f text";
+    for (const w of [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 5], [5, 0, 0, 0, 0, 1, 2], [0, 5, 1, 1, 3, 0, 0]]) {
+      await p.eval(`document.querySelectorAll("#ix-pesos input").forEach((e, i) => { e.value = ${JSON.stringify(w)}[i]; e.dispatchEvent(new Event("input", {bubbles: true})); })`);
+      await espera(400); await cuadro("#f-indice .grafico g.f"); await estado("ix-" + w.join(""), IX);
+    }
+    await p.eval(`document.getElementById("ix-reset").click()`); await espera(400); await cuadro("#f-indice .grafico g.f"); await estado("ix-iguales", IX);
+  }
   // la portada: la tarjeta del mapa de dos provincias con una aclaración por un dato distorsionado (CABA y Neuquén), con sus cifras, las cifras
   // de los datos destacados (la de arriba y las de las filas) y el buscador del encabezado
   if (await p.eval(`!!document.querySelector("#mapa .provs a")`)) {
@@ -310,7 +354,9 @@ for (const pid of PAGS) {
     const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", "establecimientos", `${cod}.csv`), "utf8"));
     const cols = ["nombre", "loc", "dom"].map(c => cab.indexOf(c));
     filas.forEach(f => cols.forEach(i => f[i] && lugares.add(f[i].normalize("NFC"))));
-    // y los nombres de los departamentos del mapa (departamentos.topo.json: "1° de Mayo", "Antártida Argentina")
+  }
+  // y los nombres de los departamentos del mapa (departamentos.topo.json: "1° de Mayo", "Antártida Argentina")
+  if (pid === "provincia" || pid.startsWith("provincia-") || pid === "departamentos") {
     const topo = JSON.parse(readFileSync(join(SITIO, "datos", "departamentos.topo.json"), "utf8"));
     Object.values(topo.objects).forEach(o => (o.geometries || []).forEach(g => Object.values(g.properties || {}).forEach(v => typeof v === "string" && /\p{L}/u.test(v) && v.length > 2 && lugares.add(v.normalize("NFC")))));
   }

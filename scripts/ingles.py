@@ -105,6 +105,8 @@ def huella(t):
 _PIEZAS = [
     ("h2", r"<h2>(.*?)</h2>", False),
     ("sub", r'<p class="ficha-sub">(.*?)</p>', False),
+    # el texto de una herramienta escrito en la plantilla (f-diagnostico, f-indice). El de las demás fichas lo escribe el código y va vacío, con data-t
+    ("lead", r'<p class="lead">([^<]+)</p>', False),
     ("m.", r'<button type="button" data-m="([\w-]+)"[^>]*>(.*?)</button>', False),
     # las pestañas de una ficha con varias vistas (f-envejecimiento): su número completa la clave ("tab.2")
     ("tab.", r'<button type="button" role="tab" id="tab-[\w-]+?-(\d+)"[^>]*>(.*?)</button>', False),
@@ -127,7 +129,13 @@ _PIEZAS = [
     ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"[^>]*>', True),
     ("pestanas", r'<div class="conmutador pestanas" role="tablist" aria-label="([^"]*)"', True),
     # el rótulo de un selector, con o sin id en la etiqueta (dg-elige, en el dengue)
-    ("selector", r'<label class="selector-ficha"[^>]*><span>(.*?)</span>', True),
+    ("selector", r'<label class="selector-ficha(?: mp-buscar)?"[^>]*><span>(.*?)</span>', True),
+    # las herramientas (Diagnóstico educativo, Departamentos y Ordenar las 24): sus controles, el desplegable de los límites, el botón que aleja el
+    # mapa y el nombre del grupo de los pesos
+    ("campo", r'<label class="cx-campo"><span>(.*?)</span>', True),
+    ("limites", r'<details class="nota-calculo nota-limites[^"]*">\s*<summary>(.*?)</summary>', True),
+    ("alejar", r'<button type="button" class="boton chico cx-boton" id="mp-pais"[^>]*>(.*?)</button>', True),
+    ("pesos", r'<div class="ix-pesos"[^>]* aria-label="([^"]*)">', True),
     # con pestañas, cada descarga lleva su data-panel y hidden antes de download
     ("descarga", r'<a href="[^"]*"[^>]*\sdownload>(.*?)</a>', True),
     # los dos selectores del historial entre clubes (f-historial-clubes, Deportes). Los años en Primera de cada club, vacíos en la plantilla,
@@ -298,7 +306,8 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
                     nuevo = ui.get(f"{k}:{m[g]}", ui.get(m[g]))
                 else:
                     nuevo = _completar(fe[k][1], resumen, f"{ident}.{k}")
-                    if k == "fuente":
+                    # una herramienta (con_frecuencia en 03: "explorador") no dice cada cuánto se actualiza, tampoco en castellano
+                    if k == "fuente" and ident in frecuencia:
                         nuevo = f"{nuevo}{'' if nuevo.endswith('.') else '.'} {frec_en[frecuencia[ident]]}{atraso_en(ident)}"
                 cuerpo = cuerpo[:m.start(g)] + nuevo + cuerpo[m.end(g):]
             h = h[:mf.start(1)] + cuerpo + h[mf.end(1):]
