@@ -85,6 +85,10 @@ html[data-tema="noche"] .pb-temas__luz--azul{opacity:.16}
 html[data-tema="noche"] .pb-temas__luz--sol{opacity:.12}
 html[data-tema="noche"] .pb-temas__luz--blanca{display:none}
 
+/* la ventaja entre dos clubes (Deportes): con la opacidad del día, el celeste y el gris quedaban casi iguales sobre el fondo oscuro */
+html[data-tema="noche"] .hc-ley .hc-sw-a,html[data-tema="noche"] .hc-area-a{opacity:.7}
+html[data-tema="noche"] .hc-ley .hc-sw-b,html[data-tema="noche"] .hc-area-b{opacity:.45}
+
 /* el Explorador de relaciones (relaciones.css) */
 html[data-tema="noche"] .rx{--rx-error-fondo:color-mix(in srgb,#F0596B 18%,transparent)}
 }
