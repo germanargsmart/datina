@@ -105,6 +105,8 @@ def huella(t):
 _PIEZAS = [
     ("h2", r"<h2>(.*?)</h2>", False),
     ("sub", r'<p class="ficha-sub">(.*?)</p>', False),
+    # el texto de una herramienta escrito en la plantilla (f-diagnostico, f-indice). El de las demás fichas lo escribe el código y va vacío, con data-t
+    ("lead", r'<p class="lead">([^<]+)</p>', False),
     ("m.", r'<button type="button" data-m="([\w-]+)"[^>]*>(.*?)</button>', False),
     # las pestañas de una ficha con varias vistas (f-envejecimiento): su número completa la clave ("tab.2")
     ("tab.", r'<button type="button" role="tab" id="tab-[\w-]+?-(\d+)"[^>]*>(.*?)</button>', False),
@@ -127,7 +129,13 @@ _PIEZAS = [
     ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"[^>]*>', True),
     ("pestanas", r'<div class="conmutador pestanas" role="tablist" aria-label="([^"]*)"', True),
     # el rótulo de un selector, con o sin id en la etiqueta (dg-elige, en el dengue)
-    ("selector", r'<label class="selector-ficha"[^>]*><span>(.*?)</span>', True),
+    ("selector", r'<label class="selector-ficha(?: mp-buscar)?"[^>]*><span>(.*?)</span>', True),
+    # las herramientas (Diagnóstico educativo, Departamentos y Ordenar las 24): sus controles, el desplegable de los límites, el botón que aleja el
+    # mapa y el nombre del grupo de los pesos
+    ("campo", r'<label class="cx-campo"><span>(.*?)</span>', True),
+    ("limites", r'<details class="nota-calculo nota-limites[^"]*">\s*<summary>(.*?)</summary>', True),
+    ("alejar", r'<button type="button" class="boton chico cx-boton" id="mp-pais"[^>]*>(.*?)</button>', True),
+    ("pesos", r'<div class="ix-pesos"[^>]* aria-label="([^"]*)">', True),
     # con pestañas, cada descarga lleva su data-panel y hidden antes de download
     ("descarga", r'<a href="[^"]*"[^>]*\sdownload>(.*?)</a>', True),
     # los dos selectores del historial entre clubes (f-historial-clubes, Deportes). Los años en Primera de cada club, vacíos en la plantilla,
@@ -298,7 +306,8 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
                     nuevo = ui.get(f"{k}:{m[g]}", ui.get(m[g]))
                 else:
                     nuevo = _completar(fe[k][1], resumen, f"{ident}.{k}")
-                    if k == "fuente":
+                    # una herramienta (con_frecuencia en 03: "explorador") no dice cada cuánto se actualiza, tampoco en castellano
+                    if k == "fuente" and ident in frecuencia:
                         nuevo = f"{nuevo}{'' if nuevo.endswith('.') else '.'} {frec_en[frecuencia[ident]]}{atraso_en(ident)}"
                 cuerpo = cuerpo[:m.start(g)] + nuevo + cuerpo[m.end(g):]
             h = h[:mf.start(1)] + cuerpo + h[mf.end(1):]
@@ -314,7 +323,8 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         h = _cabeza(h, conf, publicar, pid, sitio, url_sitio, T["comun"][_LEMA_ES])
         h = _a_la_raiz(h)
         # sus partes en inglés, después de las castellanas y antes de datina.js
-        partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()]
+        # ("partes_en": una página sin parte castellana propia, con sus textos en datina.js, que igual tiene su parte en inglés: el Laboratorio)
+        partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()] + conf.get("partes_en", [])
         guion = [f'<script src="nucleo.js?v={v_nucleo}" defer></script>', f'<script src="comun.js?v={v_comun}" defer></script>']
         for p in partes:
             t, v = _js(f"partes/{p}.js")
@@ -610,6 +620,9 @@ def huellas_js(T):
         parte = RAIZ / "scripts" / "partes" / f"{pid}.js"
         if parte.exists():
             h["parte"] = huella(parte.read_text(encoding="utf-8").replace("\r\n", "\n"))
+        # una parte que comparten varias páginas (la de la Corte Suprema): la huella va en cada una
+        for p in conf.get("partes", []):
+            h[f"parte.{p}"] = huella((RAIZ / "scripts" / "partes" / f"{p}.js").read_text(encoding="utf-8").replace("\r\n", "\n"))
         for k in conf.get("js", []):
             if k not in ent:
                 raise FallaIngles(f'{pid}: "js" nombra {k}, que no está en datina.js')
@@ -674,7 +687,7 @@ def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
         if not aid.startswith("a-"):
             if titulo not in T["comun"] or nota:
                 raise FallaIngles(f'portada: falta en "comun" el título de la tarjeta de {aid}: "{titulo}"')
-            en_tit, en_nota = T["comun"][titulo], T["ui"]["En castellano."]
+            en_tit, en_nota = T["comun"][titulo], "" if aid in T["paginas"] else T["ui"]["En castellano."]
         else:
             if aid not in T["articulos"]:
                 raise FallaIngles(f'portada: falta el título en inglés del artículo {aid} en "articulos" de textos.json')
@@ -685,7 +698,7 @@ def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
                 raise FallaIngles(f'portada: no se entiende "{nota}" en la tarjeta de {aid} (frecuencia de FRASE_FRECUENCIA)')
             en_nota = f'{frec_en[frases[nota]]} {T["ui"]["En castellano."]}'
         return (f'{c["pre"]}{html.escape(T["comun"][etiqueta], quote=False)}</span>{c["b"]}{html.escape(en_tit, quote=False)}</b>'
-                f'<small>{html.escape(en_nota, quote=False)}</small></span></a>')
+                + (f'<small>{html.escape(en_nota, quote=False)}</small>' if en_nota else "") + '</span></a>')
     tarjetas, n = re.subn(r'(?P<pre><a class="pb-historia" href="(?P<id>[\w-]+)">(?:(?!</a>).)*?<span class="pb-etq pb-etq--azul">)(?P<etq>[^<]*)</span>'
                           r'(?P<b><b[^>]*>)(?P<tit>[^<]*)</b>(?:<small>(?P<nota>[^<]*)</small>)?</span></a>', tarjeta, m[1], flags=re.S)
     if n != m[1].count("<a "):
@@ -928,8 +941,9 @@ def _cabeza(h, conf, publicar, pid, sitio, url_sitio, lema):
     sigue = "" if publicar else '\n<meta name="robots" content="noindex">'
     if publicar:
         e, d = html.escape, conf["descripcion"]
-        # "Jobs: How much registered employment...?", como el título al compartir castellano. Sin pregunta, el título de la página
-        social = d[:d.index("?") + 1] if "?" in d else conf["titulo"]
+        # "Jobs: How much registered employment...?", como el título al compartir castellano. Sin pregunta, "social" de la página en textos.json
+        # (la Corte Suprema: su descripción no empieza con la pregunta, y "The Supreme Court" solo se confunde con la de Estados Unidos) o su título
+        social = d[:d.index("?") + 1] if "?" in d else conf.get("social") or conf["titulo"]
         sigue = "".join(f'\n<meta {q} content="{e(v)}">' for q, v in [
             ('property="og:site_name"', "Datina"), ('property="og:locale"', "en_US"), ('property="og:type"', "website"), ('property="og:title"', social),
             ('property="og:description"', d), ('name="twitter:card"', "summary_large_image" if url_sitio else "summary"), ('name="twitter:title"', social),

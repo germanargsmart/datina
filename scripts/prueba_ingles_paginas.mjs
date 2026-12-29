@@ -57,8 +57,15 @@ const archivoDe = ruta => {
   return normalize(join(SITIO, ruta));
 };
 const fallidos = [];
+// las búsquedas de Google (Curiosidades, 29 de diciembre de 2026) llegan de una función de Cloudflare que acá no existe: se sirven unas de ejemplo.
+// Con las horas antes del mediodía, que tienen el mismo número en los dos idiomas. null: Google no responde
+const BUSQUEDAS = [{titulo: "river plate", fecha: "2026-12-29T14:05:00Z", trafico_n: 2000, noticias: [{titulo: "River presentó a su refuerzo", url: "https://ejemplo.com.ar/a", fuente: "Diario Ejemplo"},
+  {titulo: "Cuándo juega River", url: "https://ejemplo.com.ar/b", fuente: "Otro diario"}]}, {titulo: "dólar hoy", fecha: "2026-12-29T13:30:00Z", trafico_n: 500, noticias: []},
+  {titulo: "clima buenos aires", fecha: "2026-12-28T12:10:00Z", trafico_n: 0, noticias: null}];
+let tendencias = null;
 const servidor = createServer((req, res) => {
   const ruta = decodeURIComponent(new URL(req.url, "http://local").pathname), archivo = archivoDe(ruta);
+  if (ruta === "/api/tendencias") { res.writeHead(tendencias ? 200 : 503, {"Content-Type": "application/json"}); res.end(JSON.stringify(tendencias || {})); return; }
   if (!archivo.startsWith(SITIO)) { res.writeHead(403); res.end(); return; }
   try { const d = readFileSync(archivo); res.writeHead(200, {"Content-Type": TIPOS[extname(archivo)] || "application/octet-stream"}); res.end(d); }
   catch { fallidos.push(ruta); res.writeHead(404); res.end(); }
@@ -70,7 +77,7 @@ await p.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-m
 
 // lo que se ve: los textos (sin los resultados de la lupa ni los nombres de los documentos de las fuentes), los cuadros y los atributos
 const JUNTAR = `(() => {
-  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, script, style');
+  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, #tendencias [lang="es"], script, style');
   const t = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !fuera(n.parentElement) && n.parentElement.getClientRects().length) t.push(s); }
@@ -191,6 +198,51 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
     if (completo !== "sin-cifras") cifras.perfil = await p.eval(`({clave: "", graf: [...document.querySelectorAll("#prov-grid .dp-num, #prov-destaca .dp-num, #prov-censos .dp-num, #prov-censos td")].map(e => e.textContent),
       tabla: ${JSON.stringify(cifrasEst)}})`);
   }
+  // las tres herramientas (29 de diciembre de 2026), en los estados que sus botones no dan solos y con las cifras de cada uno. El grado ("6° grado",
+  // "6th grade") no es una cifra: numeros() saca el inglés y acá sale el castellano
+  const cambiar = async (sel, v, ev = "change") => { await p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); e.value = ${JSON.stringify(v)};
+    e.dispatchEvent(new Event("${ev}", {bubbles: true})); })()`); await espera(400); };
+  // ("through Q3 2026" es "hasta el tercero de 2026": el número del trimestre no es una cifra)
+  const estado = async (nombre, sel) => { await juntar(); if (completo !== "sin-cifras") cifras[nombre] = {clave: "", graf: [], tabla:
+    await p.eval(`[...document.querySelectorAll(${JSON.stringify(sel)})].map(e => e.textContent.replace(/\\b6°/g, "").replace(/\\bthrough Q[1-4]\\b/g, ""))`)}; };
+  const cuadro = async sel => { await p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return; e.scrollIntoView({block: "center"}); const b = e.getBoundingClientRect();
+    for (const t of ["pointerenter", "pointermove"]) e.dispatchEvent(new PointerEvent(t, {bubbles: true, pointerType: "mouse", clientX: b.x + b.width / 2, clientY: b.y + b.height / 2})); })()`); await espera(250); };
+  // Diagnóstico educativo: cada tema sin provincias, con una de cada caso (la Ciudad, con comunas; Buenos Aires, con partidos; Neuquén, con su
+  // aclaración; La Pampa, con la escolarización cerca de 100; Tierra del Fuego, con pocos departamentos), con dos y con las seis que entran
+  if (await p.eval(`!!document.getElementById("dx-tema")`)) {
+    const temas = await p.eval(`[...document.querySelectorAll("#dx-tema option")].map(o => o.value)`);
+    for (const cods of [[], ["02"], ["06"], ["58"], ["42"], ["94"], ["22", "34"], ["02", "06", "10", "14", "18", "22"]]) {
+      await p.eval(`(document.querySelector(".dx-limpiar") || document.querySelector(".dx-quitar"))?.click()`); await espera(200);
+      for (const c of cods) await cambiar("#dx-sumar", c);
+      const hay = await p.eval(`document.querySelectorAll(".dx-quitar").length`);
+      if (hay !== cods.length) errores.push(`Diagnóstico: con ${cods.length} provincias pedidas hay ${hay}`);
+      for (const t of temas) { await cambiar("#dx-tema", t); await estado(`dx-${t}-${cods.join("-") || "pais"}`, ".dx-cifra, .dx-pos, .dx-linea, .dx-lista li, .dx-tabla td.n, .dx-conjunto, .dx-contexto, #dx-no-dice li"); }
+    }
+  }
+  // Departamentos: los indicadores en el país y con un departamento elegido en tres provincias (uno chico, un partido y una comuna), el cuadro de
+  // un departamento, uno que no existe y la vuelta a todo el mapa
+  if (await p.eval(`!!document.getElementById("mp-buscar")`)) {
+    const inds = await p.eval(`[...document.querySelectorAll("#mp-ind option")].map(o => o.value)`), LADO = "#mp-elegido, #mp-lista li span, #mp-nota, #tip, .mp-ley";
+    // la lista de departamentos se arma con el primer foco del buscador (sin ventana, focus() puede no avisar: se manda también el aviso)
+    await p.eval(`(() => { const b = document.getElementById("mp-buscar"); b.focus(); b.dispatchEvent(new FocusEvent("focus")); })()`);
+    for (let k = 0; k < 40 && !(await p.eval(`document.querySelectorAll("#mp-deps option").length`)); k++) await espera(250);
+    await cambiar("#mp-buscar", "zzqx"); await estado("mp-no", "#mp-elegido");
+    const deps = await p.eval(`[...document.querySelectorAll("#mp-deps option")].map(o => o.value)`);
+    for (const d of [null, "Lihuel Calel (", "La Matanza (", "Comuna 1 ("]) {
+      if (d) { const op = deps.find(x => x.startsWith(d)); if (!op) { errores.push(`Departamentos: no está ${d} en la lista`); continue; } await cambiar("#mp-buscar", op); }
+      for (const k of inds) { await cambiar("#mp-ind", k); await cuadro("path.dep"); await estado(`mp-${d ? d.slice(0, -2) : "pais"}-${k}`, LADO); }
+    }
+    await p.eval(`document.getElementById("mp-pais").click()`); await espera(400); await estado("mp-vuelta", LADO);
+  }
+  // Ordenar las 24: los pesos en cero, uno solo, desparejos y otra vez iguales, con la lectura, el orden de las 24 y el cuadro de la primera
+  if (await p.eval(`!!document.getElementById("ix-pesos")`)) {
+    const IX = "#ix-lectura, #ix-nota, .ix-peso output, #tip, #f-indice .grafico g.f text";
+    for (const w of [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 5], [5, 0, 0, 0, 0, 1, 2], [0, 5, 1, 1, 3, 0, 0]]) {
+      await p.eval(`document.querySelectorAll("#ix-pesos input").forEach((e, i) => { e.value = ${JSON.stringify(w)}[i]; e.dispatchEvent(new Event("input", {bubbles: true})); })`);
+      await espera(400); await cuadro("#f-indice .grafico g.f"); await estado("ix-" + w.join(""), IX);
+    }
+    await p.eval(`document.getElementById("ix-reset").click()`); await espera(400); await cuadro("#f-indice .grafico g.f"); await estado("ix-iguales", IX);
+  }
   // la portada: la tarjeta del mapa de dos provincias con una aclaración por un dato distorsionado (CABA y Neuquén), con sus cifras, las cifras
   // de los datos destacados (la de arriba y las de las filas) y el buscador del encabezado
   if (await p.eval(`!!document.querySelector("#mapa .provs a")`)) {
@@ -224,6 +276,46 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       await espera(300); await juntar();
     }
   }
+  // Curiosidades (29 de diciembre de 2026): el juego, con cada barra en cinco lugares y con la respuesta justa
+  if (await p.eval(`!!document.getElementById("juego-lista")`)) {
+    for (const q of [0, .3, .5, 1, "justo"]) {
+      await p.eval(`document.querySelectorAll(".juego-item").forEach((it, i) => { const b = it.querySelector("input");
+        b.value = ${q === "justo" ? "[nv.censo.cloaca, nv.ev_pais, cu.carne_v, DSO.pais, cu.gl_total][i]" : `+b.min + (b.max - b.min) * ${q}`};
+        b.dispatchEvent(new Event("input", {bubbles: true})); it.querySelector(".juego-ver").click(); })`);
+      await estado(`juego-${q}`, "#juego-lista output, #juego-lista .juego-res");
+    }
+    const n = await p.eval(`document.querySelectorAll("#juego-lista .juego-res b").length`);
+    if (n !== 5) errores.push(`el juego da ${n} respuestas y no 5`);
+  }
+  // el Laboratorio y la Corte Suprema (29 de diciembre de 2026): sus gráficos no están en fichas. El cuadro (o la lectura) de cada fila, año, cuadrado,
+  // línea y pozo, y las cifras de cada pieza con sus textos. También el mapa de los pozos de Petróleo y gas, que usa los mismos textos
+  const barrer = async (g, nx, ny, minimo, lectura = "") => {
+    if (!(await p.eval(`!!document.querySelector('.grafico[data-g="${g}"] svg')`))) { errores.push(`${g}: no está su gráfico`); return; }
+    const cuadros = await p.eval(`(async () => { const el = document.querySelector('.grafico[data-g="${g}"]'), s = el.querySelector("svg"), v = new Set(); s.scrollIntoView({block: "center"});
+      await new Promise(r => setTimeout(r, 200)); const b = s.getBoundingClientRect(), sup = [...s.querySelectorAll("rect")].filter(x => x.getAttribute("fill") === "transparent").at(-1) || s;
+      for (let i = 0; i <= ${nx}; i++) for (let j = 0; j <= ${ny}; j++) {
+        const xy = {clientX: b.x + b.width * (i + .5) / ${nx + 1}, clientY: b.y + b.height * (j + .5) / ${ny + 1}};
+        for (const t of ["pointerenter", "pointermove"]) sup.dispatchEvent(new PointerEvent(t, {bubbles: true, pointerType: "mouse", ...xy}));
+        const q = ${lectura ? `el.querySelector("${lectura}")` : `document.getElementById("tip")`}; if (q && (${!!lectura} || q.classList.contains("on"))) v.add(q.innerHTML); }
+      return [...v]; })()`);
+    sumarCuadros(g, cuadros, minimo);
+  };
+  // (la sigla de un pozo, en negrita, tiene números y puntos que no son cifras)
+  const sumarCuadros = (g, cuadros, minimo) => {
+    if (cuadros.length < minimo) errores.push(`${g}: ${cuadros.length} cuadros distintos, y se esperaban al menos ${minimo}`);
+    cuadros.forEach(c => c.split(/<[^>]*>/).map(x => x.replace(/&amp;/g, "&").trim()).filter(Boolean).forEach(x => vistos.add(x.normalize("NFC"))));
+    if (completo !== "sin-cifras") cifras[`cuadros-${g}`] = {clave: "", graf: [], tabla: cuadros.map(c => (/pozos/.test(g) ? c.replace(/<b>.*?<\/b>/, "") : c).replace(/<[^>]*>/g, " "))};
+  };
+  if (await p.eval(`!!document.querySelector('.grafico[data-g="lab-corte"]')`)) {
+    await barrer("lab-corte", 180, 0, 160, ".lectura-serie"); await barrer("lab-pozos", 40, 40, 300); await barrer("lab-cruces", 60, 40, 20);
+    await estado("lab-textos", "section.pagina p, section.pagina svg text:not(.etq)");
+  }
+  if (await p.eval(`!!document.querySelector('.grafico[data-g="cs-tiempo"]')`)) {
+    await barrer("cs-tiempo", 0, 240, 112); await barrer("cs-composicion", 300, 0, 160, ".lectura-serie");
+    sumarCuadros("cs-presidentes", await p.eval(`[...document.querySelectorAll('.grafico[data-g="cs-presidentes"] :is(.co-prot, .co-cuad)')].map(e => {
+      e.dispatchEvent(new PointerEvent("pointerenter", {pointerType: "mouse"})); return document.getElementById("tip").innerHTML; })`), 140);
+    await estado("cs-textos", "#l-corte p, #l-corte li, #l-corte svg text");
+  }
   const nt = await p.eval(`document.querySelectorAll(".en-cifras .cifra").length`);
   for (let i = 0; i < nt; i++) { await p.eval(`document.querySelectorAll(".en-cifras .cifra")[${i}].focus()`); await espera(150); await juntar(); }
   for (const q of ["salario", "zzqx", ""]) {
@@ -239,6 +331,24 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
   const extra = idioma === "en" ? await p.eval(`({lang: document.documentElement.lang, hechos: window.EN?.hechos?.() || [],
     sinNombre: [...document.querySelectorAll('svg[role="img"]')].filter(s => !s.getAttribute("aria-label") || /^(Gráfico|Mapa)\\b/.test(s.getAttribute("aria-label"))).length})`) : {};
   errores.push(...p.errores);
+  // las búsquedas de Google de Curiosidades: en 127.0.0.1 la página avisa que no hay conexión (ya visto arriba) y no las pide, así que se abre con otro
+  // nombre de la misma computadora. Los títulos llegan en castellano y se aceptan solo ahí, marcados con su idioma en la página en inglés
+  if (await p.eval(`!!document.getElementById("tendencias")`)) {
+    const leido = "2026-12-29T14:58:00Z", TODO = "#tend-estado, #tend-linea :not(.tend-q, a, a *)";
+    for (const [nombre, d] of [["varias", {items: BUSQUEDAS, leido}], ["respaldo", {items: BUSQUEDAS, leido, respaldo: true}], ["una", {items: BUSQUEDAS.slice(0, 1), leido}], ["ninguna", {items: []}], ["error", null]]) {
+      tendencias = d;
+      await p.ir(url.replace("127.0.0.1", "datina.localhost"), 1200); await p.eval(`document.getElementById("tendencias").scrollIntoView()`); await espera(300);
+      await juntar();
+      // (con innerText: la hora y el día van en dos renglones y con textContent se pegan, "09:1028 de diciembre")
+      if (completo !== "sin-cifras") cifras[`tendencias-${nombre}`] = {clave: "", graf: [], tabla: await p.eval(`[...document.querySelectorAll(${JSON.stringify(TODO)})].map(e => e.innerText)`)};
+      const t = await p.eval(`(() => { const x = [...document.querySelectorAll("#tend-linea .tend-q, #tend-linea a")]; return {n: document.querySelectorAll("#tend-linea .tend-q").length, sin: x.filter(e => e.lang !== "es").length, todos: x.length}; })()`);
+      if (t.n !== (d?.items.length || 0)) errores.push(`búsquedas (${nombre}): ${t.n} a la vista y no ${d?.items.length || 0}`);
+      if (idioma === "en" ? t.sin : t.sin !== t.todos) errores.push(`búsquedas (${nombre}): los títulos en castellano se marcan con lang="es" en inglés y solo en inglés`);
+      // (sin respuesta de Google el navegador anota el pedido fallido: es lo que se prueba)
+      errores.push(...p.errores.filter(e => d || !/503/.test(e)));
+    }
+    tendencias = null;
+  }
   return {vistos, rotos, errores, cifras, extra};
 }
 
@@ -248,6 +358,8 @@ const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANS
   "Yerba", "mate",
   // las unidades de energía se escriben igual en los dos idiomas
   "kWh", "GWh", "MW",
+  // y los kilos (Curiosidades)
+  "kg",
   // los metros cuadrados por habitante de las áreas protegidas (Naturaleza)
   "m²",
   // los meses abreviados que se escriben igual en inglés (el gráfico de los meses de Energía)
@@ -310,7 +422,9 @@ for (const pid of PAGS) {
     const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", "establecimientos", `${cod}.csv`), "utf8"));
     const cols = ["nombre", "loc", "dom"].map(c => cab.indexOf(c));
     filas.forEach(f => cols.forEach(i => f[i] && lugares.add(f[i].normalize("NFC"))));
-    // y los nombres de los departamentos del mapa (departamentos.topo.json: "1° de Mayo", "Antártida Argentina")
+  }
+  // y los nombres de los departamentos del mapa (departamentos.topo.json: "1° de Mayo", "Antártida Argentina")
+  if (pid === "provincia" || pid.startsWith("provincia-") || pid === "departamentos") {
     const topo = JSON.parse(readFileSync(join(SITIO, "datos", "departamentos.topo.json"), "utf8"));
     Object.values(topo.objects).forEach(o => (o.geometries || []).forEach(g => Object.values(g.properties || {}).forEach(v => typeof v === "string" && /\p{L}/u.test(v) && v.length > 2 && lugares.add(v.normalize("NFC")))));
   }
@@ -349,6 +463,20 @@ for (const pid of PAGS) {
     // y las iniciales de cada nombre, que van en el círculo de quien no tiene foto o escudo (iniciales() en scripts/partes/deportes.js)
     lugares.forEach(x => INICIALES.add(x.replace(/['’.]/g, "").split(/[\s-]+/).filter(w => w && !/^(de|del|la|las|los|el|y)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase()));
   }
+  // la Corte Suprema y el Laboratorio: los jueces, los presidentes que los designaron, los partidos, y las siglas, las áreas y las empresas de los pozos
+  if (pid === "corte-suprema" || pid === "laboratorio") {
+    for (const [n, cs] of [["corte_jueces", ["nombre", "designado_por"]], ["corte_presidentes", ["presidente"]], ["corte_no_asumieron", ["nombre"]],
+      ...(pid === "laboratorio" ? [["pozos_no_convencionales", ["sigla", "area", "empresa"]], ["areas_produccion", ["area", "nombre", "empresa"]]] : [])]) {
+      const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8"));
+      cs.map(c => cab.indexOf(c)).filter(i => i >= 0).forEach(i => filas.forEach(f => f[i]?.length > 1 && lugares.add(f[i].trim().normalize("NFC"))));
+    }
+    // las áreas de concesión sin pozos no convencionales están solo en el mapa
+    if (pid === "laboratorio") JSON.parse(readFileSync(join(SITIO, "datos", "concesiones.topo.json"), "utf8")).objects.concesiones.geometries
+      .forEach(g => Object.values(g.properties || {}).forEach(v => typeof v === "string" && v.length > 3 && /\p{L}/u.test(v) && lugares.add(v.normalize("NFC"))));
+    ["UCR", "Justo José de Urquiza", "PAN", "Concordancia", "La Libertad Avanza", "Boletín Oficial", "InfoLEG", "Casa Rosada", "Vaca Muerta"].forEach(x => lugares.add(x));
+  }
+  // Curiosidades: las búsquedas de ejemplo que la línea de estado nombra
+  if (pid === "curiosidades") BUSQUEDAS.forEach(x => { lugares.add(x.titulo); (x.noticias || []).forEach(n => lugares.add(n.fuente)); });
   if (pid === "politica") RESUMEN.elecciones.forEach(e => e.candidatos.forEach(c => [c.c, c.fuerza, ...(c.listas || []).map(l => l.n)]
     .forEach(x => x && lugares.add(x.normalize("NFC")))));
   // los presidentes: sus apellidos (en los textos) y sus iniciales (en la línea de tiempo, como iniciales() en scripts/partes/politica.js)
