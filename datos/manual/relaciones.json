@@ -3726,6 +3726,17 @@
    "url": "https://www.argentina.gob.ar/sites/default/files/datos_generales_de_cargas_-_2025.pdf"
   },
   {
+   "id": "ds:manual/grandes_empresas.csv",
+   "nombre": "Grandes empresas con un establecimiento que produce en cada provincia, con la fuente y la fecha de cada una",
+   "fuente": "org:datina",
+   "ruta": "datos/manual/grandes_empresas.csv",
+   "armado": "2026-12-28",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "gem_d = pd.read_csv(RAIZ / \"datos\" / \"manual\" / \"grandes_empresas.csv\""
+   }
+  },
+  {
    "id": "ds:transporte.topo.json",
    "nombre": "Trazado simplificado de las rutas nacionales y de las vías de tren, para los mapas",
    "fuente": "org:ign",
@@ -4728,6 +4739,38 @@
     }
    ],
    "tabla": "sociedades_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/grandes_empresas.csv",
+   "a": "f-grandes-empresas",
+   "tabla": "grandes_empresas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "gem_d = pd.read_csv(RAIZ / \"datos\" / \"manual\" / \"grandes_empresas.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"grandes_empresas\": grandes_empresas,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:se_produccion_areas.csv",
+   "a": "f-grandes-empresas",
+   "tabla": "grandes_empresas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_gem_ar = pd.read_csv(CRUDO / \"se_produccion_areas.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"grandes_empresas\": grandes_empresas,"
+    }
+   ]
   },
   {
    "tipo": "alimenta",

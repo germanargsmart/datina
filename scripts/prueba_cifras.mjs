@@ -91,6 +91,8 @@ const EXCEPCIONES = {
   "f-vacunas": "cuenta las barras del gráfico que quedan a la izquierda de la línea del 95%",
   // fuentes nuevas de la sección 10 (31 de octubre de 2026)
   "f-cobertura-suelo": PAIS,
+  // grandes empresas de cada provincia (29 de diciembre de 2026)
+  "f-grandes-empresas": "está a la vista en el botón del grupo, «Arcor (9)», que esta prueba no lee: el mapa muestra los nombres y «Ver tabla», cada establecimiento",
 };
 // D8 (28 de octubre de 2026): toda ficha lleva cifra destacada, salvo las de estas excepciones, que dice la regla de .claude/rules/visualizaciones.md.
 // La prueba falla si una ficha no tiene cifra y no está acá, o si una de acá tiene cifra

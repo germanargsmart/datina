@@ -9353,6 +9353,65 @@ for _dvc_k in ("casados", "conviven", "separados"):
     agregar(estado_conyugal_serie[estado_conyugal_serie.edad == "14 o más"].assign(codigo_indec="AGLO", territorio="31 aglomerados urbanos", periodo=lambda x: "2T" + x.anio.astype(str), valor=lambda x: x[_dvc_k]),
             f"estado_conyugal_{_dvc_k}_31_aglomerados", "% de las personas de 14 años o más", "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases")
 
+# ---------------------------------------------------------------- las grandes empresas de cada provincia (28 de diciembre de 2026,
+# docs/roadmap/GRANDES_EMPRESAS.md). Prefijo de este bloque: gem_. Ningún organismo publica las ventas de cada empresa por provincia: la tabla
+# dice qué grandes empresas producen en cada una, no cuál vende más. Está armada a mano en datos/manual/grandes_empresas.csv: una empresa entra si
+# está en la lista de empresas grandes de ARCA y tiene ahí un establecimiento productivo con una fuente pública y una señal del año de la revisión.
+# mapa = 1 son las que llevan su nombre en el mapa: las elige Datina, y acá se controla que la elección cumpla sus reglas
+GEM_ARCA, GEM_REVISADO = "2026-09", "2026-12"  # la lista de ARCA que se usó y el mes de la última revisión: se cambian al volver a revisar
+GEM_TIPOS = ["fábrica", "yacimiento", "mina", "campo", "central o parque", "puerto"]
+gem_d = pd.read_csv(RAIZ / "datos" / "manual" / "grandes_empresas.csv", dtype=str, keep_default_na=False)
+assert not gem_d.duplicated(["codigo_indec", "empresa"]).any() and (gem_d.territorio == gem_d.codigo_indec.map(CORTO)).all(), "grandes empresas: una repetida o una provincia mal escrita"
+assert gem_d.tipo.isin(GEM_TIPOS).all() and gem_d.mapa.isin(["", "1"]).all() and (gem_d[["grupo", "industria", "actividad", "lugar", "razon_social"]] != "").all().all(), "grandes empresas: falta un dato"
+# los CUIT que empiezan con 2 son de personas: acá solo van empresas
+assert gem_d.cuit.str.fullmatch(r"3[034]\d{9}").all(), "grandes empresas: un CUIT que no es de una empresa"
+assert gem_d.fuente.str.startswith("http").all() and gem_d.senal_fuente.str.startswith("http").all() and (gem_d.senal_fecha.str[:4] == GEM_REVISADO[:4]).all(), \
+    "grandes empresas: una sin fuente o sin una señal del año de la revisión"
+assert ((gem_d.hecho != "") == (gem_d.hecho_fuente != "")).all() and ((gem_d.hecho != "") == (gem_d.hecho_fecha != "")).all(), "grandes empresas: un hecho sin fuente o sin fecha"
+gem_m = gem_d[gem_d.mapa == "1"]
+for _gem_c, _gem_g in gem_d.groupby("codigo_indec"):
+    _gem_e = gem_m[gem_m.codigo_indec == _gem_c]
+    _gem_l = _gem_g[_gem_g.hecho == ""]
+    assert len(_gem_e) == min(3, _gem_l.grupo.nunique()), f"grandes empresas, {_gem_c}: en el mapa van tres, o todas si hay menos"
+    assert not _gem_e.grupo.duplicated().any() and (_gem_e.hecho == "").all(), f"grandes empresas, {_gem_c}: un grupo dos veces o una con una parada, un recorte o un cierre"
+    assert (_gem_e.tipo == "fábrica").any() or not (_gem_l.tipo == "fábrica").any(), f"grandes empresas, {_gem_c}: tiene fábricas y ninguna va en el mapa"
+# la primera en su actividad: en petróleo o en gas (lo que dice su actividad) sale de la producción por área de este año, con la empresa que más
+# produjo en cada una, y en las demás, de la fuente anotada a mano
+GEM_PETROLERA = {"YPF": r"^YPF", "Pan American Energy": r"^PAN AMERICAN ENERGY", "CGC": r"GENERAL DE COMBUSTIBLES|^CGC", "Tecpetrol": r"^TECPETROL", "Total Austral": r"^TOTAL AUSTRAL",
+                 "Phoenix": r"^PHOENIX", "Pluspetrol": r"^PLUSPETROL", "REFSA": r"RECURSOS Y ENERGIA FORMOSA", "Capex": r"^CAPEX", "CAPSA": r"^CAPSA|COMPA..AS ASOCIADAS PETROLERAS",
+                 "Vista": r"^VISTA", "Shell": r"^SHELL", "Chevron": r"^CHEVRON", "Pampa Energía": r"^PAMPA ENERG", "Pecom": r"^PECOM", "Clear Petroleum": r"^CLEAR"}
+_gem_ar = pd.read_csv(CRUDO / "se_produccion_areas.csv")
+_gem_pr = pd.read_csv(CRUDO / "se_produccion_resumen.csv")
+# el último año que traen las dos planillas: en enero una puede llegar con el año nuevo antes que la otra
+GEM_PET_ANIO = int(min(_gem_ar.anio.max(), _gem_pr.anio.max()))
+_gem_ar = _gem_ar[_gem_ar.anio == GEM_PET_ANIO].assign(codigo_indec=lambda d: d.provincia.map(codigo))
+_gem_ar["quien"] = _gem_ar.empresa.map(lambda e: next((k for k, pat in GEM_PETROLERA.items() if re.search(pat, str(e))), str(e)))
+GEM_PET_MES = f"{GEM_PET_ANIO}-{int(_gem_pr[_gem_pr.anio == GEM_PET_ANIO].mes.max()):02d}"
+for _gem_i, _gem_f in gem_d.iterrows():
+    if _gem_f.tipo != "yacimiento" and "yacimientos" not in _gem_f.actividad:
+        continue
+    _gem_k = "prod_gas" if "gas" in _gem_f.actividad and "petróleo" not in _gem_f.actividad else "prod_pet"
+    _gem_s = _gem_ar[_gem_ar.codigo_indec == _gem_f.codigo_indec].groupby("quien")[_gem_k].sum()
+    # con una sola empresa en la provincia no hay a quién ganarle
+    if len(_gem_s[_gem_s > 0]) > 1 and _gem_s.idxmax() == _gem_f.empresa:
+        gem_d.loc[_gem_i, ["primera_en", "primera_pct", "primera_anio", "primera_fuente"]] = [
+            "producción de petróleo de la provincia" if _gem_k == "prod_pet" else "producción de gas de la provincia", str(round(_gem_s.max() / _gem_s.sum() * 100, 4)), str(GEM_PET_ANIO),
+            "http://datos.energia.gob.ar/dataset/produccion-de-petroleo-y-gas-por-pozo"]
+assert ((gem_d.primera_en != "") == (gem_d.primera_pct != "")).all(), "grandes empresas: una primera sin su parte"
+grandes_empresas = gem_d.assign(en_el_mapa=gem_d.mapa.map({"1": "sí", "": "no"}))[
+    ["codigo_indec", "territorio", "empresa", "grupo", "industria", "tipo", "actividad", "lugar", "en_el_mapa", "primera_en", "primera_pct", "primera_anio", "primera_fuente",
+     "hecho", "hecho_fecha", "hecho_fuente", "fuente", "fuente_fecha", "senal_fuente", "senal_fecha"]].copy()
+for _gem_k in ("primera_pct", "primera_anio"):
+    grandes_empresas[_gem_k] = pd.to_numeric(grandes_empresas[_gem_k].replace("", None))
+grandes_empresas["primera_anio"] = grandes_empresas.primera_anio.astype("Int64")
+grandes_empresas = grandes_empresas.replace("", None).sort_values(["codigo_indec", "empresa"], key=lambda s: s.str.lower() if s.name == "empresa" else s, kind="stable").reset_index(drop=True)
+_gem_gr = gem_d.groupby("grupo").agg(n=("codigo_indec", "nunique"), fab=("tipo", lambda s: bool((s == "fábrica").all()))).reset_index()
+_gem_gr = _gem_gr[_gem_gr.n > 1].sort_values(["n", "grupo"], ascending=[False, True], kind="stable")
+resumen_gem = {"arca": f"{MES[int(GEM_ARCA[5:]) - 1]} de {GEM_ARCA[:4]}", "revisado": f"{MES[int(GEM_REVISADO[5:]) - 1]} de {GEM_REVISADO[:4]}", "anio": int(GEM_REVISADO[:4]),
+               "pet_mes": f"{MES[int(GEM_PET_MES[5:]) - 1]} de {GEM_PET_MES[:4]}", "n": len(gem_d), "grupos_n": int(gem_d.grupo.nunique()), "jur": int(gem_d.codigo_indec.nunique()),
+               "fab": int((gem_d.tipo == "fábrica").sum()), "fab_jur": int(gem_d[gem_d.tipo == "fábrica"].codigo_indec.nunique()), "hechos": int((gem_d.hecho != "").sum()),
+               "grupos": [[g.grupo, int(g.n), g.fab] for g in _gem_gr.itertuples()]}
+
 # ---------------------------------------------------------------- rutas y trenes (23 de diciembre de 2026, docs/roadmap/TRANSPORTE.md)
 # Dos capítulos de Movilidad, pedido del autor. Prefijo de este bloque: tyr_. Las tablas se llaman vial_* y trenes_*: rutas_* es de Rutas comerciales
 # - la red vial, nacional y provincial, del Consejo Vial Federal (los mismos cuadros y la misma fecha para las dos), transcripta
@@ -10579,6 +10638,7 @@ tablas = {
     "escuelas_secundarias_provincias": escuelas_secundarias_provincias,
     "privadas_aprender_departamentos": privadas_aprender,
     "sociedades_provincias": sociedades_provincias,
+    "grandes_empresas": grandes_empresas,
     "sociedades_pais": sociedades_pais,
     "puestos_provincias": puestos_provincias,
     "pobreza_provincias": pobreza_provincias,
@@ -11178,6 +11238,7 @@ resumen["escuelas_primarias"] = ESCP_RES
 resumen["escuelas_secundarias"] = ESCS_RES
 resumen["privadas_aprender"] = PAP_RES
 resumen["sociedades"] = SOC_RES
+resumen["grandes_empresas"] = resumen_gem
 resumen["censos"] = CZ_RES
 resumen["inflacion_personal"] = INFP_RES
 if CAL_RES:

@@ -166,6 +166,7 @@
     "CLAVE.f-empresas-tamano": "75d05c4c",
     "CLAVE.f-dinamica-empresas": "3557680e",
     "CLAVE.f-sociedades": "c5b30202",
+    "CLAVE.f-grandes-empresas": "d2e7d6cd",
     "EXTRA.x-emp-top": "d779b030",
     "EXTRA.x-emp-saldo": "0a994d8e",
     "EXTRA.x-emp-negativos": "9fe9219b",
@@ -394,7 +395,7 @@
     "CLAVE.f-trenes-cargas": "39646c42"
   },
   "provincia": {
-    "parte": "ff64b221"
+    "parte": "aaed618d"
   },
   "datos-destacados": {},
   "inicio": {
@@ -534,7 +535,7 @@
     "TX.salario-minimo": "606ebd44"
   },
   "empresas": {
-    "parte": "a7d8e126",
+    "parte": "fa8a8d5f",
     "LEAD.empresas-tamano": "17e2ef22",
     "LEAD.sociedades": "d03a0a29",
     "LEAD.empresas": "cd8d1c22",

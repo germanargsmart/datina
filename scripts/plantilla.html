@@ -182,6 +182,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <section class="prov-puestos" id="prov-puestos" aria-labelledby="prov-puestos-t" hidden></section>
     <!-- F12 (plan de mejora, 31 de octubre de 2026): cómo cambió la provincia entre los censos 2010 y 2022, con los tres cambios más grandes -->
     <section class="prov-censos" id="prov-censos" aria-labelledby="prov-censos-t" hidden></section>
+    <!-- las grandes empresas que producen en la provincia (28 de diciembre de 2026): las tres del mapa de Sector privado, con su fuente -->
+    <section class="prov-empresas" id="prov-empresas" aria-labelledby="prov-empresas-t" hidden></section>
     <!-- Escuelas y hospitales (9 de noviembre de 2026, docs/roadmap/ESTABLECIMIENTOS.md): las escuelas primarias y secundarias y los hospitales
          públicos con internación de la jurisdicción, en un mapa de sus departamentos. El marcado es fijo (pintarPanel no lo rehace al cambiar el
          ancho): datina.js lo llena una vez por provincia y el mapa solo se acomoda. 03 le agrega la versión de las tablas y la fecha de cada
@@ -817,6 +819,18 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="lead" data-t="sociedades"></p>
       <p class="nota" data-t="sociedades-nota"></p>
       <div class="pie"><span>Fuentes: Registro Nacional de Sociedades, Ministerio de Justicia, e INDEC, proyecciones de población</span><a href="datos/sociedades_provincias.csv" download>Por provincia (CSV)</a><a href="datos/sociedades_pais.csv" download>Del país, por año (CSV)</a></div>
+    </article>
+
+    <!-- las grandes empresas de cada provincia (28 de diciembre de 2026, docs/roadmap/GRANDES_EMPRESAS.md): el mapa con nombres que eligió el autor.
+         La lista está en datos/manual/grandes_empresas.csv y se revisa a mano cada seis meses -->
+    <article class="ficha ancha" id="f-grandes-empresas">
+      <h2>¿Qué grandes empresas producen en cada provincia?</h2>
+      <p class="ficha-sub">Hasta tres grandes empresas con una fábrica, un yacimiento, una mina, un campo, una central eléctrica o un puerto en cada provincia, según una lista que Datina revisó en {{grandes_empresas.revisado}}</p>
+      <label class="selector-ficha"><span>Provincia</span><select id="grandes-prov-sel"></select></label>
+      <div class="grafico" data-g="grandes-empresas" data-forma="mapa" style="--alto:1161px;--alto-c:2896px;--alto-m:2420px"></div>
+      <p class="lead" data-t="grandes-empresas"></p>
+      <p class="nota" data-t="grandes-empresas-nota"></p>
+      <div class="pie"><span>Fuentes: Agencia de Recaudación y Control Aduanero (ARCA), lista de empresas grandes, Secretaría de Energía, y una fuente pública por establecimiento, enlazada en la tabla</span><a href="datos/grandes_empresas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
   </section>
 

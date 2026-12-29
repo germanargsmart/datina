@@ -69,13 +69,13 @@ const ANTES = `{
   Object.defineProperty(Element.prototype, "innerHTML", {configurable: true, get() { return ih.get.call(this); }, set(v) {
     if (this.matches && this.matches("article.nota") && this.id && !(this.id in window.__notas)) window.__notas[this.id] = String(v);
     // de las secciones de la provincia que datina.js escribe con yaEscrito(), lo último que escribió (para su huella)
-    if (this.id && ${JSON.stringify(["prov-destaca", "prov-puestos", "prov-censos"])}.includes(this.id) && v) window.__secciones[this.id] = String(v);
+    if (this.id && ${JSON.stringify(["prov-destaca", "prov-puestos", "prov-censos", "prov-empresas"])}.includes(this.id) && v) window.__secciones[this.id] = String(v);
     ih.set.call(this, v);
   }});
 }`;
 
 // las secciones de la página fija de cada provincia que arma datina.js con sus datos
-const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos"];
+const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos", "prov-empresas"];
 const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt: [...document.querySelectorAll("[data-t]")].map(e => [e.dataset.t, e.textContent]),
   dest: [...document.querySelectorAll(".pb-dato[data-clave]")].map(a => [a.dataset.clave, a.innerHTML,
     [".pb-dato__fecha", ".pb-dato__cifra", ".pb-dato__ctx", ".pb-pie"].filter(s => !a.querySelector(s)?.textContent.trim())]),

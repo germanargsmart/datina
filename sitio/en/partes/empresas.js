@@ -48,7 +48,7 @@ dinamica: `In ${EM.ult}, openings equaled ${pct(EM.te)} of all companies active 
 };
 });
 EN.anotar("empresas", () => {
-const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades;
+const EM = R.empresas, SOC = R.sociedades, GEM = R.grandes_empresas;
 EN.notas({
 "empresas-nota": `Here, an employer is a company or other entity with at least one person on its payroll and either a current contract with a ` +
 `workers' compensation insurer (ART) or approval to self-insure, according to the Superintendency of Occupational Risks (SRT). Government agencies are ` +
@@ -79,7 +79,17 @@ EN.notas({
 `not include civil associations, foundations, cooperatives, mutual societies or branches of foreign companies. The tax address may not be ` +
 `where the company operates. Companies that were dissolved may not be in the registry. Rates per 100,000 residents use INDEC's population ` +
 `projection for ${SOC.anio}.`,
+"grandes-empresas-nota": `This is not a ranking by size: no agency publishes how much each company sells in each province, because what companies report is confidential. A company is included if it is on the list of ` +
+`large companies kept by ARCA, the federal tax and customs agency (with additions through ${per(GEM.arca)}), and has a production site in the province, with a public source and evidence from ${GEM.anio} that it is still operating. ARCA classifies a company as ` +
+`large by its nationwide sales, not by its sales in the province. Companies with the same owner count as one group, except Mastellone, which is owned equally by Arcor and Danone and is counted separately. Datina chooses the three on the map: factories first, from different industries where possible, and only one ` +
+`per group. They are in alphabetical order. The map leaves out companies that in ${GEM.anio} halted production for four weeks or more, cut or suspended at least 10% of their staff in the province, or closed one of their plants there: they are ` +
+`listed separately, with their source. These are the ones we found, and there may be others. Banks, retailers and service companies are not included. For oil and gas, the yellow mark is based on the output of each concession area, ` +
+`assigned to the company that produced the most there. The list does not update automatically: Datina reviews it every six months.`,
 });
+});
+EN.anotar("TXP:empresas", () => {
+const EMR = R.empleadores, SOC = R.sociedades, GEM = R.grandes_empresas;
+const lugar = r => esc(EN.celda("lugar", r.lugar, "f-grandes-empresas"));
 EN.textos("empresas", {
 pais: v => `Argentina ${v}`,
 empTip: d => `<b>${d.territorio}</b><br>${n1(d.cada_1000_hab)} per 1,000 residents<br>${n0(d.empleadores)} employers`,
@@ -95,6 +105,32 @@ socTodas: "Business corporations", socTodasCorto: "All", sas: "SAS",
 socProv: fp => ` ${nom(fp.territorio)} had ${n1(fp.cada_100000)} per 100,000 residents (${n0(fp.sociedades)} business corporations).`,
 socTip: d => `<b>${d.territorio}</b><br>${n0(d.sociedades)} business corporations formed in ${SOC.anio}<br>${n1(d.cada_100000)} per 100,000 ` +
 `residents<br>${pct(d.pct_sas)} SAS<br>${n0(d.sociedades_anterior)} in ${SOC.anio - 1}`,
+nomTerr: nom,
+geNinguna: "None confirmed",
+geDonde: "Where each group has production sites:",
+geElegida: "The selected province",
+geCuantas: n => n === 1 ? "One large company on the list" : `${n} large companies on the list`,
+geGrupo: r => r.empresa.includes(r.grupo) ? "" : ` (part of the ${esc(r.grupo)} group)`,
+geQue: r => `${esc(EN.val(r.actividad))}, ${lugar(r)}${TXP.empresas.geGrupo(r)}`,
+geQueMin: r => { const a = EN.val(r.actividad); return `${esc(/^(Agua|Cerro|Diadema|El|Fortín|La|Ramos|Ranger|Vaca|Veladero|Yerba)\b/.test(a) && !/^Yerba/.test(a) ? a : a.charAt(0).toLowerCase() + a.slice(1))}, ${lugar(r)}${TXP.empresas.geGrupo(r)}`; },
+gePrimera: r => `Largest share of ${EN.val(r.primera_en)}: ${pct(r.primera_pct)} in ${r.primera_anio}${/petróleo|gas/.test(r.primera_en) ? `, through ${per(GEM.pet_mes).split(" ")[0]}` : ""}`,
+geFuentes: r => `<a href="${esc(r.fuente)}" target="_blank" rel="noopener">Source</a>${r.senal_fuente === r.fuente ? "" : `, <a href="${esc(r.senal_fuente)}" target="_blank" rel="noopener">latest sign of operation, ${r.senal_fecha.length > 4 ? per(mesPer(r.senal_fecha.slice(0, 7))) : r.senal_fecha}</a>`}`,
+geOtras: "Also producing here",
+geHechos: `With a halt, cutback or closure in ${GEM.anio}`,
+geHecho: r => `<a href="${esc(r.hecho_fuente)}" target="_blank" rel="noopener">${esc(EN.val(r.hecho))}</a>`,
+geMapa: g => g ? `Map: the provinces where ${g} has production sites` : "Map: up to three large companies with production sites in each province",
+geTip: (t, xs) => `<b>${nom(t)}</b><br>${xs.map(r => esc(r.empresa)).join(", ") || "None confirmed"}`,
+geLeyFab: "At least one factory",
+geLeySin: "Only oil and gas fields, mines, farms, power plants or ports",
+geLeyPri: "Ranks first in its activity, by an official or industry measure",
+geOrden: "Names are in alphabetical order, not by size.",
+geLeyGrupo: g => `In blue, the provinces where ${esc(g)} has production sites. If it is not among the three on the map, it appears in the province's details.`,
+geTexto: (g, c, xs) => {
+const [a, b] = GEM.grupos, sig = GEM.grupos.filter(x => x !== a && x[1] === b[1]).map(x => x[0]), e = g && GEM.grupos.find(x => x[0] === g), t = xs.filter(r => r.en_el_mapa === "sí").map(r => r.empresa), otras = xs.length - t.length, p = c && nom(NOMBRES[c]);
+return (e ? `${e[0]} has production sites in ${e[1]} of the 24 jurisdictions${e[2] ? ", always with a factory" : ""}. `
+: `${a[0]} is the group with production sites in the most jurisdictions: ${a[1]} of the 24${a[2] ? ", always with a factory" : ""}. ${sig.length > 1 ? `${lista(sig)} are next, with ${b[1]} each` : `${b[0]} is next, with ${b[1]}`}. `) +
+(!c ? "" : t.length ? `In ${p}, the map names ${["", "one company", "two companies", "three companies"][t.length]}: ${lista(t)}${otras ? `. The list has ${otras} more` : ""}.` : `We could not confirm any in ${p}.`);
+},
 });
 });
 })();

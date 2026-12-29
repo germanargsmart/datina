@@ -179,7 +179,7 @@ EN.anotar("CLAVE", () => {
     })(),
     // Empresas (etapa 2)
     ...(() => {
-      const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades;
+      const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades, GEM = R.grandes_empresas;
       return {
         "f-empresas": [n0(EMR.total), `employers nationwide in ${per(EMR.mes)} (${n1(EMR.pais_1000)} per 1,000 residents), ` +
           `counting each company or other entity with staff only once`, `nationwide, ${n1(EMR.pais_1000)} per 1,000 residents`],
@@ -189,6 +189,8 @@ EN.anotar("CLAVE", () => {
           `${n0(EM.ci)} closed`],
         "f-sociedades": [n1(SOC.pais), `business corporations per 100,000 residents were formed nationwide in ${SOC.anio}`,
           `new business corporations per 100,000 residents, ${SOC.anio}`],
+        "f-grandes-empresas": [n0(GEM.grupos[0][1]), `of the 24 jurisdictions have a production site run by ${GEM.grupos[0][0]}, the group found in the most jurisdictions on the list Datina reviewed in ${per(GEM.revisado)}`,
+          `of the 24 jurisdictions have a production site run by ${GEM.grupos[0][0]}, ${per(GEM.revisado)}`],
       };
     })(),
     // Cuentas públicas (etapa 2)

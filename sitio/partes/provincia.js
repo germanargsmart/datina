@@ -59,6 +59,12 @@ puntos: v => `${v > 0 ? "+" : v < 0 ? "−" : ""}${n1(Math.abs(v))} puntos`,
 censoDeA: (r, p) => `De ${pct(r.valor_2010)} en 2010 a ${pct(r.valor_2022)} en 2022.${p ? ` País: de ${pct(p.valor_2010)} a ${pct(p.valor_2022)}.` : ""}`,
 censosTabla: n => `${n} en los censos 2010 y 2022`,
 cambioCol: "Cambio",
+empresas: "Grandes empresas",
+empresasSub: n => `Hasta tres empresas de la lista de empresas grandes de ARCA con un establecimiento que produce en ${n}, en orden alfabético. No es un orden de tamaño. Lista revisada en ${R.grandes_empresas.revisado}.`,
+empresaQue: r => `${esc(r.actividad)}, ${esc(r.lugar)}`,
+empresaFuente: r => `Fuente de ${r.senal_fecha.slice(0, 4)}`,
+empresasNota: n => n ? `La lista suma ${n === 1 ? "otra" : `otras ${n}`} en la provincia, y dice cuáles tuvieron una parada, un recorte o un cierre.` : "Son todas las de la lista en la provincia.",
+empresasVer: "Ver el mapa de todas",
 censosNota: "Cuadros del INDEC de los censos 2010 y 2022. El de 2010 fue un censo de hecho (contó a las personas donde estaban esa noche) y " +
 "el de 2022, de derecho (donde viven). En 2022 la computadora incluye notebook y tableta, así que su suba puede ser en parte por la pregunta.",
 cat: {est: ["estatal", "estatales"], priv: ["privada", "privadas"], soc: ["de gestión social o cooperativa", "de gestión social o cooperativa"],
@@ -265,6 +271,18 @@ return `<div class="tarjeta dp"><span class="dp-lab">${TP.dato(r.nombre)}</span>
 filas.map(r => `<tr><th scope="row">${TP.dato(r.nombre)}<small>${TP.dato(r.unidad)}</small></th><td class="n">${pct(r.valor_2010)}</td><td class="n">${pct(r.valor_2022)}</td>` +
 `<td class="n">${puntos(r.cambio)}</td></tr>`).join("") + `</tbody></table></div>` +
 `<p class="tabla-nota">${TP.censosNota}</p>`;
+}
+function pintarEmpresas() {
+const caja = document.getElementById("prov-empresas"); if (!caja) return;
+if (NOMBRES[prov] && !T.grandes_empresas) { cargarTabla("grandes_empresas").then(pintarEmpresas, () => {}); return; }
+const filas = (T.grandes_empresas || []).filter(r => r.codigo_indec === prov), tres = filas.filter(r => r.en_el_mapa === "sí");
+if (!NOMBRES[prov] || !tres.length) { caja.hidden = true; caja.innerHTML = ""; return; }
+caja.hidden = false;
+const en = destinoDe("#f-grandes-empresas") || "#f-grandes-empresas";
+yaEscrito(caja).innerHTML = `<h2 class="bloque-grupo" id="prov-empresas-t">${TP.empresas}</h2>` +
+`<p class="prov-destaca-sub">${TP.empresasSub(TP.nom(prov))}</p><ul class="ge-tarjetas">` + tres.map(r => `<li class="tarjeta"><b>${esc(r.empresa)}</b><p>${TP.empresaQue(r)}</p>` +
+`<p class="ge-fu"><a href="${esc(r.senal_fuente)}" target="_blank" rel="noopener">${TP.empresaFuente(r)}</a></p></li>`).join("") + `</ul>` +
+`<p class="tabla-nota">${TP.empresasNota(filas.length - tres.length)} <a href="${en}?prov=${prov}">${TP.empresasVer}</a></p>`;
 }
 const EST = {prov: null, filas: null, cargando: null, visible: false, capa: "e", nivel: "", fondo: "gris", elegido: null, listo: false};
 const EST_CAT = {
@@ -545,6 +563,7 @@ pintarDestaca();
 pintarCompara();
 pintarPuestos();
 pintarCensos();
+pintarEmpresas();
 pintarEstablecimientos();
 const pie = $("prov-pie"); if (pie) pie.hidden = !nombre;
 if (PAGINA === "provincia") document.title = nombre ? TP.pestana(nombre) : TITULO_INICIAL;
