@@ -2,7 +2,7 @@
 
 Pedido del autor del 27 de diciembre de 2026: "un plan de microdatos de las provincias argentinas [...] qué empresas lideran la producción o el valor dentro de cada provincia, datos de facturación de las provincias, quiénes facturan más, otros datos curiosos [...] de la vida económica, social, quizás demográfica, que no esté contemplando, pero sobre todo también de la vida económica".
 
-**Estado al 29 de diciembre de 2026**: el autor eligió empezar por la etapa 3, las empresas que lideran, y la maqueta 1, el mapa con nombres. Después de la investigación de fuentes aprobó la lista de grandes empresas con establecimiento comprobado en cada provincia. Esa primera parte está hecha (`GRANDES_EMPRESAS.md`). Faltan la segunda parte (petróleo, gas, nafta, bancos y autos, con descargas sin aprobar) y las demás etapas.
+**Estado al 29 de diciembre de 2026**: el autor eligió empezar por la etapa 3, las empresas que lideran, y la maqueta 1, el mapa con nombres. Después de la investigación de fuentes aprobó la lista de grandes empresas con establecimiento comprobado en cada provincia. Esa primera parte está hecha, y la segunda (petróleo, gas, nafta y gasoil, bancos y autos nuevos), que pidió el 29 de diciembre, también (`GRANDES_EMPRESAS.md`). Faltan las demás etapas.
 
 **Dónde vive este archivo**: en la rama `claude/grandes-empresas`, desde `main`. La copia de la carpeta principal es anterior.
 

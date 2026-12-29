@@ -3737,6 +3737,46 @@
    }
   },
   {
+   "id": "ds:se_produccion_provincia_empresa.csv",
+   "nombre": "Producción mensual de petróleo y gas por provincia y empresa (resumen del Capítulo IV)",
+   "fuente": "org:secretaria-energia",
+   "ruta": "datos/crudo/se_produccion_provincia_empresa.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "CRUDO / \"se_produccion_provincia_empresa.csv\""
+   }
+  },
+  {
+   "id": "ds:se_ventas_combustibles_empresas.csv",
+   "nombre": "Ventas mensuales de nafta y gasoil al público por provincia y petrolera",
+   "fuente": "org:secretaria-energia",
+   "ruta": "datos/crudo/se_ventas_combustibles_empresas.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "CRUDO / \"se_ventas_combustibles_empresas.csv\""
+   }
+  },
+  {
+   "id": "ds:bcra_sucursales.csv",
+   "nombre": "Sucursales de bancos y compañías financieras por provincia",
+   "fuente": "org:bcra",
+   "ruta": "datos/crudo/bcra_sucursales.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "CRUDO / \"bcra_sucursales.csv\""
+   }
+  },
+  {
+   "id": "ds:dnrpa_marcas.csv",
+   "nombre": "Inscripciones iniciales de vehículos por provincia y marca",
+   "fuente": "org:dnrpa",
+   "ruta": "datos/crudo/dnrpa_marcas.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "CRUDO / \"dnrpa_marcas.csv\""
+   }
+  },
+  {
    "id": "ds:transporte.topo.json",
    "nombre": "Trazado simplificado de las rutas nacionales y de las vías de tren, para los mapas",
    "fuente": "org:ign",
@@ -4758,17 +4798,81 @@
   },
   {
    "tipo": "alimenta",
-   "de": "ds:se_produccion_areas.csv",
+   "de": "ds:se_produccion_provincia_empresa.csv",
    "a": "f-grandes-empresas",
    "tabla": "grandes_empresas",
    "evidencia": [
     {
      "archivo": "scripts/02_procesar.py",
-     "contiene": "_gem_ar = pd.read_csv(CRUDO / \"se_produccion_areas.csv\")"
+     "contiene": "lid_p = pd.read_csv(CRUDO / \"se_produccion_provincia_empresa.csv\")"
     },
     {
      "archivo": "scripts/02_procesar.py",
      "contiene": "\"grandes_empresas\": grandes_empresas,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:se_produccion_provincia_empresa.csv",
+   "a": "f-empresas-lideres",
+   "tabla": "empresas_lideres",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lid_p = pd.read_csv(CRUDO / \"se_produccion_provincia_empresa.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empresas_lideres\": empresas_lideres,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:se_ventas_combustibles_empresas.csv",
+   "a": "f-empresas-lideres",
+   "tabla": "empresas_lideres",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lid_v = pd.read_csv(CRUDO / \"se_ventas_combustibles_empresas.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empresas_lideres\": empresas_lideres,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:bcra_sucursales.csv",
+   "a": "f-empresas-lideres",
+   "tabla": "empresas_lideres",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lid_b = pd.read_csv(CRUDO / \"bcra_sucursales.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empresas_lideres\": empresas_lideres,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:dnrpa_marcas.csv",
+   "a": "f-empresas-lideres",
+   "tabla": "empresas_lideres",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lid_a = pd.read_csv(CRUDO / \"dnrpa_marcas.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empresas_lideres\": empresas_lideres,"
     }
    ]
   },

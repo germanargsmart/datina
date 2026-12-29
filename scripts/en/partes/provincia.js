@@ -81,6 +81,12 @@ EN.anotar("TXP:provincia", () => EN.textos("provincia", {
   empresaFuente: r => `Source from ${r.senal_fecha.slice(0, 4)}`,
   empresasNota: n => n ? `The list has ${n} more in the province and says which ones halted production, cut back or closed a plant.` : "These are all the companies on the list in the province.",
   empresasVer: "See the map of all of them",
+  lideres: "Who leads in each sector",
+  lideresSub: n => `The three companies, banks or brands with the largest shares of each sector in ${n}.`,
+  lideresRubro: {"petróleo": "Oil production", "gas": "Gas production", "nafta y gasoil": "Gasoline and diesel sales", "bancos": "Bank branches", "autos nuevos": "New car registrations"},
+  lideresPer: r => { const p = x => EN.per(mesPer(x)); return r.desde === r.hasta ? p(r.hasta) : `${p(r.desde)} through ${p(r.hasta)}`; },
+  lideresFuente: "Sources: Secretariat of Energy, Central Bank and DNRPA, the motor vehicle registry.",
+  lideresVer: "See the map for each sector",
   // Escuelas y hospitales
   cat: Object.fromEntries(Object.entries(CAT).map(([k, v]) => [k, [v, v]])),
   mes: (m, a) => `${mes(m)} ${a}`,

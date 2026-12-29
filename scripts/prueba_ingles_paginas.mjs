@@ -433,6 +433,11 @@ for (const pid of PAGS) {
     const cols = ["nombre", "loc", "dom"].map(c => cab.indexOf(c));
     filas.forEach(f => cols.forEach(i => f[i] && lugares.add(f[i].normalize("NFC"))));
   }
+  // quién lidera en cada provincia: los nombres de las empresas, los bancos y las marcas
+  if (pid === "empresas" || pid === "provincia" || pid.startsWith("provincia-")) {
+    const [cabL, ...filasL] = filasCsv(readFileSync(join(SITIO, "datos", "empresas_lideres.csv"), "utf8"));
+    filasL.forEach(f => f[cabL.indexOf("puesto")] && lugares.add(f[cabL.indexOf("empresa")].normalize("NFC")));
+  }
   // y los nombres de los departamentos del mapa (departamentos.topo.json: "1° de Mayo", "Antártida Argentina")
   if (pid === "provincia" || pid.startsWith("provincia-") || pid === "departamentos") {
     const topo = JSON.parse(readFileSync(join(SITIO, "datos", "departamentos.topo.json"), "utf8"));

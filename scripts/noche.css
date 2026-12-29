@@ -7,7 +7,7 @@
 html[data-tema="noche"]{
   color-scheme:dark;
   --bg:#1A1D20; --fondo:#121416; --ink:#E9EBEE; --muted:#AEB5BD; --faint:#7E868F; --faint-texto:#9AA2AB; --line:#2B2F34; --line-suave:#2B2F34;
-  --borde:#363B41; --borde-claro:#4A525A; --superficie:#1F2326; --superficie-2:#22262A; --superficie-3:#2B3035; --superficie-sobre:#22262A; --esqueleto:#22262A;
+  --borde:#363B41; --borde-claro:#4A525A; --superficie:#1F2326; --superficie-2:#22262A; --superficie-3:#2B3035; --li-resto:#4A525A; --superficie-sobre:#22262A; --esqueleto:#22262A;
   --tinta-bajada:#CDD2D8;
   --celeste:#74ACDF; --celeste-fuerte:#8FC1EC; --azul:#8FC1EC; --azul-hondo:#B4D6F3;
   --celeste-suave:#2E3C48; --celeste-suave-2:#35475A; --celeste-velo:color-mix(in srgb,#74ACDF 14%,transparent);

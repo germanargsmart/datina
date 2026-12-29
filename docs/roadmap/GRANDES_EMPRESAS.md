@@ -19,7 +19,7 @@ No entran bancos, comercios ni servicios. Nunca un CUIT de persona: el armado fr
 
 **El grupo** (`grupo`): las empresas de un mismo dueño cuentan una vez. Mastellone es de Arcor y Danone por partes iguales y cuenta aparte.
 
-**La marca amarilla** ("primera en"): en petróleo y gas la calcula `02_procesar.py` con la producción por área del año en curso. En las demás va a mano con su fuente: Toyota (ADEFA) y Ledesma (IPAAT).
+**La marca amarilla** ("primera en"): en petróleo y gas la calcula `02_procesar.py` con lo que declaró cada empresa en la provincia en los últimos doce meses, la misma cuenta que la segunda parte. Hasta el 29 de diciembre de 2026 salía de la producción por área, que le asigna toda el área a una sola empresa y a una sola provincia: cargaba a Tierra del Fuego gas del mar nacional. En las demás va a mano con su fuente: Toyota (ADEFA) y Ledesma (IPAAT).
 
 ## Paradas, recortes y cierres
 
@@ -43,6 +43,23 @@ Quedaron afuera, por no encontrar una señal de 2026 (de ninguna se encontró el
 4. Un texto nuevo en la lista (actividad, lugar, hecho) necesita su inglés en `"valores"` de `scripts/en/textos.json`: el armado dice cuál falta.
 5. Cambiar `armado` en `datos/manual/relaciones.json` y correr `python scripts/correr_02_con_fecha.py`, el armado y las pruebas.
 
-## Lo que sigue, sin empezar
+## Segunda parte: quién lidera en cada provincia (29 de diciembre de 2026)
 
-La segunda parte: quién lidera en petróleo y gas, combustibles, bancos y autos, con su porcentaje. Pide descargas que el autor todavía no aprobó.
+Pedido del autor: "Avanzá con la segunda parte: petróleo, gas, nafta, bancos y autos". Ficha `f-empresas-lideres`, debajo de la primera, y "Quién lidera, rubro por rubro" en la página de cada provincia. Es una ficha aparte: en la maqueta las grandes empresas eran un botón más, pero la lista se revisa a mano cada seis meses y esto se actualiza solo. Abre en Autos nuevos, que cubre las 24.
+
+| Rubro | Fuente | Qué se cuenta | Período |
+|---|---|---|---|
+| Petróleo y gas | Secretaría de Energía, Capítulo IV por pozo (`se_produccion_provincia_empresa.csv`) | lo que declara la empresa que opera el área, sin el mar nacional | los doce meses de las fichas de Energía (`VENTANA`) |
+| Nafta y gasoil | Secretaría de Energía, ventas por petrolera (`se_ventas_combustibles_empresas.csv`) | metros cúbicos vendidos al público | doce meses hasta el último completo |
+| Bancos | Banco Central (`bcra_sucursales.csv`) | sucursales de bancos y compañías financieras | el último mes publicado |
+| Autos nuevos | DNRPA (`dnrpa_marcas.csv`) | inscripciones iniciales, con camiones y acoplados, en la provincia del registro | doce meses |
+
+Bloque `lid_` de `02_procesar.py`, tabla `empresas_lideres.csv`: las diez primeras de cada provincia y el resto como "Otras", así cada una suma 100.
+
+**Controles que frenan el armado**: petróleo y gas suman lo mismo que la producción por empresa del sitio (hasta 0,5%), los vehículos de cada provincia coinciden con la serie oficial (hasta 2%), están las 24 y cada una suma 100.
+
+**El último mes de nafta** es el más reciente en el que informaron todas las petroleras que venden al menos el 0,5% del país, con la mitad o más de su mes normal: las que se demoran harían crecer a las otras.
+
+**Empresas que se cuentan juntas** (`LID_PETROLERA`), porque son la misma: CGC y CGC Energía (fusión aprobada en noviembre de 2024 y oficializada después en Mendoza), Petrolera Aconcagua Energía y Tango Energy (cambió de nombre) y Petrolera El Trébol, Kilwer y Phoenix (el mismo grupo). Sin sumarlas, la primera en petróleo de Río Negro era otra. Las ventas de áreas entre empresas distintas no se suman.
+
+**Descargas**: unos 78 MB la primera vez. Los archivos grandes de Energía se piden por el final (`leer(..., ultimos=)`), y en `datos/crudo/` queda solo el resumen.

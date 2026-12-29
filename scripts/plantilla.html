@@ -832,6 +832,25 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="nota" data-t="grandes-empresas-nota"></p>
       <div class="pie"><span>Fuentes: Agencia de Recaudación y Control Aduanero (ARCA), lista de empresas grandes, Secretaría de Energía, y una fuente pública por establecimiento, enlazada en la tabla</span><a href="datos/grandes_empresas.csv" download>Descargar tabla (CSV)</a></div>
     </article>
+
+    <!-- Quién lidera en cada provincia (29 de diciembre de 2026, segunda parte de docs/roadmap/MICRODATOS_PROVINCIAS.md): el mismo mapa con nombres, con un
+         botón por rubro. Los datos se actualizan solos con cada fuente -->
+    <article class="ficha ancha" id="f-empresas-lideres">
+      <h2>¿Qué empresas lideran en cada provincia?</h2>
+      <p class="ficha-sub">La empresa con la parte más grande de la producción de petróleo y de gas, de la venta de nafta y gasoil, de las sucursales bancarias y de los autos nuevos en cada provincia, {{empresas_lideres.desde}} a {{empresas_lideres.hasta}}</p>
+      <div class="conmutador" role="group" aria-label="Rubro" data-g="empresas-lideres" style="--n:5;--i:4">
+        <button type="button" data-m="petroleo" aria-pressed="false">Petróleo</button>
+        <button type="button" data-m="gas" aria-pressed="false">Gas</button>
+        <button type="button" data-m="nafta" aria-pressed="false">Nafta y gasoil</button>
+        <button type="button" data-m="bancos" aria-pressed="false">Bancos</button>
+        <button type="button" data-m="autos" aria-pressed="true">Autos nuevos</button>
+      </div>
+      <label class="selector-ficha"><span>Provincia</span><select id="lideres-prov-sel"></select></label>
+      <div class="grafico" data-g="empresas-lideres" data-forma="mapa" style="--alto:1202px;--alto-c:2719px;--alto-m:2676px"></div>
+      <p class="lead" data-t="empresas-lideres"></p>
+      <p class="nota" data-t="empresas-lideres-nota"></p>
+      <div class="pie"><span>Fuentes: Secretaría de Energía, Banco Central y Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor (DNRPA)</span><a href="datos/empresas_lideres.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
   </section>
 
   <section class="tema con-pregunta" id="pobreza">

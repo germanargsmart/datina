@@ -69,7 +69,7 @@
   {
    "nombre": "primera_pct",
    "tipo": "Número",
-   "valores": "27,96 a 96,89 (146 celdas vacías)"
+   "valores": "26,3 a 69 (146 celdas vacías)"
   },
   {
    "nombre": "primera_anio",
@@ -127,8 +127,8 @@
    "armado": "2026-12-28"
   },
   {
-   "archivo": "datos/crudo/se_produccion_areas.csv",
-   "nombre": "Producción anual por área de concesión (resumen del archivo agrupado)",
+   "archivo": "datos/crudo/se_produccion_provincia_empresa.csv",
+   "nombre": "Producción mensual de petróleo y gas por provincia y empresa (resumen del Capítulo IV)",
    "organismo": "SE",
    "descargado": null,
    "ultimo_intento": "2026-12-23",

@@ -278,7 +278,7 @@ if (geRioja.titulo !== "La Rioja" || !geRioja.texto.includes("En La Rioja, el ma
 await p.eval(`document.querySelector('.grafico[data-g="grandes-empresas"] .ge-prov').dispatchEvent(new MouseEvent("click", {bubbles: true}))`); await espera(300);
 if ((await p.eval(GEMP)).elegida === "46") problemas.push("empresas.html, las grandes empresas: tocar una provincia del mapa no la elige");
 await p.eval(`(() => { const b = document.querySelector('.grafico[data-g="grandes-empresas"] [data-gr]'); b.focus(); b.click(); })()`); await espera(400);
-const geGrupo = await p.eval(`(() => { const b = document.querySelector('.grafico[data-g="grandes-empresas"] [data-gr][aria-pressed="true"]'); const c = [...document.querySelectorAll(".ge-prov")].map(x => x.getAttribute("fill"));
+const geGrupo = await p.eval(`(() => { const b = document.querySelector('.grafico[data-g="grandes-empresas"] [data-gr][aria-pressed="true"]'); const c = [...document.querySelectorAll('.grafico[data-g="grandes-empresas"] .ge-prov')].map(x => x.getAttribute("fill"));
   const n = c.reduce((m, x) => ({...m, [x]: (m[x] || 0) + 1}), {}); return {boton: b?.textContent, foco: document.activeElement === b, colores: Object.values(n)}; })()`);
 if (!geGrupo.boton || !geGrupo.foco || !geGrupo.colores.includes(+geGrupo.boton.match(/\((\d+)\)/)?.[1])) problemas.push(`empresas.html, las grandes empresas, el botón de un grupo: ${JSON.stringify(geGrupo)}`);
 await p.eval(`document.querySelector("#f-grandes-empresas .ver-tabla").click()`); await espera(900);
@@ -292,9 +292,51 @@ await p.eval(`document.querySelector('.ge-lista button[data-k="58"]').click()`);
 if ((await p.eval(GEMP)).titulo !== "Neuquén") problemas.push("empresas.html en 390 píxeles: tocar Neuquén en la lista no la elige");
 await p.tamano(1280, 900);
 await p.ir(B + "provincia-chaco.html", 2000);
-const geProv = await p.eval(`(() => { const s = document.getElementById("prov-empresas"); return {oculta: s.hidden, titulo: s.querySelector("h2")?.textContent, tarjetas: s.querySelectorAll(".ge-tarjetas li").length, enlaces: [...s.querySelectorAll('.ge-fu a[href^="http"]')].length, ficha: s.querySelector(".tabla-nota a")?.getAttribute("href")}; })()`);
+const geProv = await p.eval(`(() => { const s = document.getElementById("prov-empresas"); return {oculta: s.hidden, titulo: s.querySelector("h2")?.textContent, tarjetas: s.querySelectorAll(".ge-tarjetas:not(.li-tarjetas) > li").length, enlaces: [...s.querySelectorAll('.ge-fu a[href^="http"]')].length, ficha: s.querySelector(".tabla-nota a")?.getAttribute("href")}; })()`);
 if (geProv.oculta || !geProv.tarjetas || geProv.tarjetas !== geProv.enlaces || !/^empresas#f-grandes-empresas\?prov=22$/.test(geProv.ficha || "")) problemas.push(`provincia-chaco.html, las grandes empresas: ${JSON.stringify(geProv)}`);
 p.errores.forEach(e => problemas.push(`las grandes empresas: ${e}`));
+
+// quién lidera en cada provincia (29 de diciembre de 2026): el mismo mapa con un botón por rubro. En los cinco, 24 provincias, ningún nombre afuera ni encimado,
+// el porcentaje del mapa igual al de la tabla publicada, la leyenda con los colores que se ven, y en la página de provincia, los rubros que tiene
+const liCsv = Object.fromEntries(["petróleo", "gas", "nafta y gasoil", "bancos", "autos nuevos"].map(k => [k, {}]));
+readFileSync(join(SITIO, "datos", "empresas_lideres.csv"), "utf8").replace(/^\uFEFF/, "").trim().split(/\r?\n/).slice(1).map(f => f.split(",")).forEach(f => { if (f[5] === "1") liCsv[f[2]][f[0]] = [f[6], +f.at(-1)]; });
+await p.ir(B + "empresas.html", 1500);
+await antVer("f-empresas-lideres"); await espera(1200);
+const LIDP = `(() => { const f = document.querySelector('.grafico[data-g="empresas-lideres"]'), svg = f.querySelector("svg"), c = svg.getBoundingClientRect(), cajas = [...svg.querySelectorAll("text")].map(t => [t.textContent, t.getBoundingClientRect()]);
+  const cruza = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 3 && b.top < a.bottom - 3;
+  return {provs: f.querySelectorAll(".ge-prov").length, rotulos: [...f.querySelectorAll(".ge-l")].map(g => [...g.querySelectorAll("text")].map(t => t.textContent)), lista: f.querySelectorAll(".ge-lista button").length, titulo: f.querySelector(".ge-detalle h3").textContent,
+    barras: [...f.querySelectorAll(".li-barras li")].map(l => [l.querySelector("b").textContent, l.querySelector("span").textContent]), colores: new Set([...f.querySelectorAll(".ge-prov")].map(x => x.getAttribute("fill"))).size, leyenda: f.querySelectorAll(".ge-ley span").length,
+    afuera: cajas.filter(([, r]) => r.left < c.left - 1 || r.right > c.right + 1).map(x => x[0]), encimados: cajas.filter(([, a], i) => cajas.some(([, b], j) => j > i && cruza(a, b))).map(x => x[0]),
+    periodo: f.querySelector(".li-per").textContent, texto: f.closest(".ficha").querySelector("p.lead").textContent}; })()`;
+await elegirSel("lideres-prov-sel", "58"); await espera(300);  // una que produce petróleo y gas: queda elegida la de la página anterior
+for (const [m, k] of [["autos", "autos nuevos"], ["petroleo", "petróleo"], ["gas", "gas"], ["nafta", "nafta y gasoil"], ["bancos", "bancos"]]) {
+  await p.eval(`document.querySelector('.conmutador[data-g="empresas-lideres"] button[data-m="${m}"]').click()`); await espera(400);
+  const li = await p.eval(LIDP), con = Object.keys(liCsv[k]).length, sola = new Set(Object.values(liCsv[k]).map(x => x[0])).size === 1;
+  const pcts = li.rotulos.flat().map(t => t.match(/^(\d+(?:,\d)?)%/)?.[1]).filter(Boolean).map(t => +t.replace(",", ".")).sort((a, b) => a - b), tabla = Object.values(liCsv[k]).map(x => Math.round(x[1] * 10) / 10).sort((a, b) => a - b);
+  if (li.provs !== 24 || li.rotulos.length !== 24 || li.afuera.length || li.encimados.length || pcts.length !== con || pcts.some((x, i) => Math.abs(x - tabla[i]) > .101) || !li.barras.length || !/20\d\d$/.test(li.periodo) ||
+    (sola ? li.leyenda !== 1 : li.colores !== li.leyenda) || !li.texto.replace(/\u00a0/g, " ").includes(li.barras[0][0].replace(/\u00a0/g, " "))) problemas.push(`empresas.html, quién lidera en ${k}: ${JSON.stringify(li)}`);
+}
+await p.eval(`document.querySelector('.conmutador[data-g="empresas-lideres"] button[data-m="petroleo"]').click()`); await espera(300);
+await elegirSel("lideres-prov-sel", "46"); await espera(300);
+const liNo = await p.eval(LIDP);
+if (liNo.titulo !== "La Rioja" || liNo.barras.length || !liNo.texto.includes("La Rioja no produce petróleo")) problemas.push(`empresas.html, quién lidera en petróleo con La Rioja: ${JSON.stringify(liNo)}`);
+await p.eval(`document.querySelector("#f-empresas-lideres .ver-tabla").click()`); await espera(900);
+const liTabla = () => p.eval(`document.querySelectorAll('#f-empresas-lideres .tabla-datos tbody tr').length`), liPet = await liTabla();
+await p.eval(`document.querySelector('.conmutador[data-g="empresas-lideres"] button[data-m="bancos"]').click()`); await espera(600);
+if (!liPet || await liTabla() <= liPet) problemas.push('empresas.html, quién lidera: "Ver tabla" no sigue al rubro elegido');
+await p.tamano(390, 844);
+await p.ir(B + "empresas.html", 1500);
+await antVer("f-empresas-lideres"); await espera(1200);
+const liChico = await p.eval(LIDP);
+if (liChico.rotulos.length || liChico.lista !== 24 || liChico.provs !== 24 || await p.eval("document.documentElement.scrollWidth > innerWidth")) problemas.push(`empresas.html en 390 píxeles, quién lidera: ${JSON.stringify(liChico)}`);
+await p.tamano(1280, 900);
+for (const [pag, cod] of [["provincia-chaco", "22"], ["provincia-neuquen", "58"]]) {
+  await p.ir(B + pag + ".html", 2000);
+  const li = await p.eval(`(() => { const s = document.getElementById("prov-empresas"); return {rubros: [...s.querySelectorAll(".li-tarjetas > li")].map(t => [t.querySelector("h4").textContent, t.querySelector(".li-barras b").textContent]), ficha: [...s.querySelectorAll(".tabla-nota a")].at(-1).getAttribute("href")}; })()`);
+  const van = Object.values(liCsv).filter(x => x[cod]).map(x => x[cod][0]);
+  if (JSON.stringify(li.rubros.map(x => x[1].replace(/\u00a0/g, " "))) !== JSON.stringify(van) || li.ficha !== `empresas#f-empresas-lideres?prov=${cod}`) problemas.push(`${pag}.html, quién lidera: ${JSON.stringify(li)}`);
+}
+p.errores.forEach(e => problemas.push(`quién lidera en cada provincia: ${e}`));
 await p.eval(`localStorage.removeItem("prov")`);  // la página fija deja su provincia elegida
 
 // el último torneo de la Liga Profesional por zona y los últimos partidos (14 de diciembre de 2026), en el capítulo La temporada de Deportes:

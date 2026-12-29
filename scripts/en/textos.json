@@ -648,13 +648,15 @@
         "f-empresas-tamano",
         "f-dinamica-empresas",
         "f-sociedades",
-        "f-grandes-empresas"
+        "f-grandes-empresas",
+        "f-empresas-lideres"
       ],
       "resumen": [
         "empresas",
         "empleadores",
         "sociedades",
-        "grandes_empresas"
+        "grandes_empresas",
+        "empresas_lideres"
       ],
       "js": [
         "LEAD.empresas-tamano",
@@ -2101,7 +2103,8 @@
     "SERIE_CIFRA.f-carne",
     "SERIE_CIFRA.f-vino",
     "SERIE_CIFRA.f-yerba",
-    "CLAVE.f-grandes-empresas"
+    "CLAVE.f-grandes-empresas",
+    "CLAVE.f-empresas-lideres"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -2733,6 +2736,7 @@
     "Cifras de la bibliografía (CSV)": "Figures from the literature (CSV)",
     "Muertes por año (CSV)": "Deaths by year (CSV)",
     "Vehículo": "Vehicle",
+    "Rubro": "Sector",
     "Combustible": "Fuel",
     "Consumo por mes": "Monthly use",
     "Separar por": "Split by",
@@ -4578,6 +4582,10 @@
     },
     "f-grandes-empresas": {
       "industria": "Industry"
+    },
+    "f-empresas-lideres": {
+      "cantidad": "Quantity",
+      "empresa_en_la_fuente": "Name in the source"
     }
   },
   "tal_cual": {
@@ -4741,6 +4749,10 @@
       "senal_fuente",
       "hecho_fuente",
       "primera_fuente"
+    ],
+    "f-empresas-lideres": [
+      "empresa",
+      "empresa_en_la_fuente"
     ]
   },
   "leyes": {
@@ -6800,7 +6812,16 @@
     "Bandera y Los Juríes": "Bandera and Los Juríes",
     "El Manantial y Famaillá": "El Manantial and Famaillá",
     "Río Cullen y Cañadón Alfa": "Río Cullen and Cañadón Alfa",
-    "Refinería y yacimientos de petróleo": "Oil refinery and oil fields"
+    "Refinería y yacimientos de petróleo": "Oil refinery and oil fields",
+    "petróleo": "oil",
+    "gas": "gas",
+    "nafta y gasoil": "gasoline and diesel",
+    "bancos": "banks",
+    "autos nuevos": "new cars",
+    "m3": "cubic meters",
+    "miles de m3": "thousand cubic meters",
+    "sucursales": "branches",
+    "inscripciones": "registrations"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -11678,6 +11699,40 @@
       "fuente": [
         "173d68dc",
         "Sources: list of large companies from ARCA, the federal tax and customs agency, Secretariat of Energy, and one public source for each site, linked in the table"
+      ]
+    },
+    "f-empresas-lideres": {
+      "h2": [
+        "7bb2f43c",
+        "Which companies lead in each province?"
+      ],
+      "sub": [
+        "d93d16bb",
+        "The company with the largest share of each province's oil production, gas production, gasoline and diesel sales, bank branches and new car registrations, {{empresas_lideres.desde|per}} through {{empresas_lideres.hasta|per}}"
+      ],
+      "m.petroleo": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas": [
+        "ead9650a",
+        "Gas"
+      ],
+      "m.nafta": [
+        "8c6290b1",
+        "Gasoline and diesel"
+      ],
+      "m.bancos": [
+        "d550634f",
+        "Banks"
+      ],
+      "m.autos": [
+        "45e043e3",
+        "New cars"
+      ],
+      "fuente": [
+        "891cc52f",
+        "Sources: Secretariat of Energy, Central Bank of Argentina and DNRPA, the motor vehicle registry"
       ]
     }
   },

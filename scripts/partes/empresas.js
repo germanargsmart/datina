@@ -35,7 +35,7 @@ const L = textosDe("empresas", {
   geQueMin: r => `${esc(r.actividad.charAt(0).toLowerCase() + r.actividad.slice(1))}, ${esc(r.lugar)}${L.geGrupo(r)}`,
   // el dueño, cuando el nombre de la empresa no lo dice
   geGrupo: r => r.empresa.includes(r.grupo) ? "" : ` (del grupo ${esc(r.grupo)})`,
-  gePrimera: r => `Primera en ${r.primera_en}: ${pct(r.primera_pct)} en ${r.primera_anio}${/petróleo|gas/.test(r.primera_en) ? `, hasta ${GEM.pet_mes.split(" ")[0]}` : ""}`,
+  gePrimera: r => `Primera en ${r.primera_en}: ${pct(r.primera_pct)} ${/petróleo|gas/.test(r.primera_en) ? `en los doce meses hasta ${GEM.pet_mes}` : `en ${r.primera_anio}`}`,
   geFuentes: r => `<a href="${esc(r.fuente)}" target="_blank" rel="noopener">Fuente</a>${r.senal_fuente === r.fuente ? "" : `, <a href="${esc(r.senal_fuente)}" target="_blank" rel="noopener">última señal, ${geMes(r.senal_fecha)}</a>`}`,
   geOtras: "También producen acá",
   geHechos: `Con una parada, un recorte o un cierre en ${GEM.anio}`,
@@ -53,6 +53,26 @@ const L = textosDe("empresas", {
       : `${a[0]} es el grupo que produce en más jurisdicciones: ${a[1]} de las 24${a[2] ? ", siempre con una fábrica" : ""}. ${sig.length > 1 ? `Le siguen ${lista(sig)}, en ${b[1]} cada uno` : `Le sigue ${b[0]}, en ${b[1]}`}. `) +
       (!c ? "" : t.length ? `En ${NOMBRES[c]}, el mapa muestra ${t.length === 1 ? "una" : t.length === 2 ? "dos" : "tres"}: ${lista(t)}${otras ? `. La lista suma ${otras === 1 ? "otra" : `otras ${otras}`}` : ""}.`
         : `En ${NOMBRES[c]} no encontramos ninguna confirmada.`);
+  },
+  // quién lidera en cada provincia
+  liNo: {petroleo: "No produce petróleo", gas: "No produce gas"},
+  liPer: k => ({petroleo: "Qué parte del petróleo de cada provincia sale de las áreas que opera cada empresa", gas: "Qué parte del gas de cada provincia sale de las áreas que opera cada empresa",
+    nafta: "Qué parte de la nafta y el gasoil que se venden al público en cada provincia es de cada petrolera", bancos: "Qué parte de las sucursales bancarias de cada provincia es de cada entidad",
+    autos: "Qué parte de los vehículos nuevos inscriptos en cada provincia es de cada marca"})[k] + (LID[k].desde === LID[k].hasta ? `, ${LID[k].hasta}` : `, ${LID[k].desde} a ${LID[k].hasta}`),
+  liMapa: k => `Mapa: ${({petroleo: "la empresa que más petróleo produce", gas: "la empresa que más gas produce", nafta: "la petrolera que más nafta y gasoil vende", bancos: "la entidad con más sucursales", autos: "la marca con más autos nuevos inscriptos"})[k]} en cada provincia`,
+  liIgual: e => `, casi igual que ${e}`, liDespues: e => `Después, ${e}`,
+  liTip: (t, xs, no) => `<b>${t}</b><br>${xs.length ? xs.map(r => `${esc(r.empresa)}, ${pct(r.pct)}`).join("<br>") : no}`,
+  liDetalle: (k, n) => `${({petroleo: "Petróleo", gas: "Gas", nafta: "Nafta y gasoil", bancos: "Bancos", autos: "Autos nuevos"})[k]}: ${n === 1 ? "una sola empresa" : `las ${["", "", "dos", "tres", "cuatro", "cinco"][n]} primeras`}`,
+  liParte: k => ({petroleo: "Parte de la producción de petróleo de la provincia", gas: "Parte de la producción de gas de la provincia", nafta: "Parte de la venta de nafta y gasoil al público en la provincia",
+    bancos: "Parte de las sucursales de la provincia", autos: "Parte de las inscripciones de la provincia"})[k],
+  liLeyUna: "Lidera en una sola", liLeyOtras: "Las demás", liLeyVeces: (e, n) => `${esc(e)} (${n})`, liLeyMas: e => `Más oscuro, más parte de ${esc(e)}`, liLeyMasNoche: e => `Más claro, más parte de ${esc(e)}`,
+  liTexto: (k, c, xs) => {
+    const {jur, primeras: p} = LID[k], [e, n, cods] = p[0], solas = p.filter(x => x[1] === 1).length, medio = p.slice(1).filter(x => x[1] > 1);
+    const que = ({petroleo: "la que más petróleo produce", gas: "la que más gas produce", nafta: "la que más nafta y gasoil vende al público", bancos: "el que tiene más sucursales", autos: "la marca con más autos nuevos inscriptos"})[k];
+    const donde = ({petroleo: `las ${jur} provincias petroleras`, gas: `las ${jur} provincias gasíferas`})[k] || `las ${jur} jurisdicciones`;
+    return (n === jur ? `${e} es ${que} en ${donde}.` : `${e} es ${que} en ${n} de ${donde}${n < 6 ? `: ${lista(cods.map(x => NOMBRES[x]))}` : ""}.` + (medio.length ? ` Le ${medio.length > 1 ? "siguen" : "sigue"} ${lista(medio.map(x => `${x[0]} (en ${x[1]})`))}.` : "") +
+        (solas > 1 ? ` En las otras ${solas}, lidera ${k === "bancos" ? "uno distinto" : "una distinta"} en cada una.` : solas ? ` En la otra lidera ${p.at(-1)[0]}.` : "")) +
+      (!c ? "" : !xs.length ? ` ${NOMBRES[c]} no produce ${k === "gas" ? "gas" : "petróleo"}.` : ` En ${NOMBRES[c]}, ${xs[0].empresa} tiene el ${pct(xs[0].pct)}${xs[1] ? ` y ${xs[1].empresa}, el ${pct(xs[1].pct)}` : ""}.`);
   },
 });
 // "2026-09-15" o "2026-09": septiembre de 2026. Con el año solo, el año
@@ -81,7 +101,12 @@ textosParte({
     `y tiene en la provincia un establecimiento que produce, con una fuente pública y una señal de ${GEM.anio} de que sigue en marcha. Para ARCA, una empresa es grande por sus ventas de todo el país, no por las de la provincia. ` +
     `Las empresas de un mismo dueño cuentan como un grupo, y Mastellone, que es de Arcor y Danone por partes iguales, cuenta aparte. Las tres del mapa las elige Datina: primero las fábricas, de industrias distintas cuando las hay, y una sola por grupo. Van en orden alfabético. ` +
     `No van en el mapa las que en ${GEM.anio} pararon cuatro semanas o más, redujeron o suspendieron al menos el 10% de su personal en la provincia o cerraron una de sus plantas ahí: figuran aparte, con su fuente. Son las que encontramos, y puede haber otras. ` +
-    `No incluye bancos, comercios ni servicios. La marca amarilla en petróleo y gas sale de la producción de cada área, asignada a la empresa que más produjo en ella. La lista no se actualiza sola: Datina la revisa cada seis meses.`,
+    `No incluye bancos, comercios ni servicios. La marca amarilla en petróleo y gas sale de lo que declaró cada empresa en la provincia, la misma cuenta que la ficha siguiente. La lista no se actualiza sola: Datina la revisa cada seis meses.`,
+  "empresas-lideres-nota": `Cada botón mide una cosa distinta, y ninguna es la facturación: ningún organismo publica cuánto vende cada empresa en cada provincia. Petróleo y gas: cuenta la empresa que opera el área y declara lo que produce, y puede tener socias. ` +
+    `No incluye lo que se extrae en el mar bajo jurisdicción nacional. Las empresas que en esos meses se fusionaron o cambiaron de nombre cuentan como una sola. Nafta y gasoil: metros cúbicos vendidos al público, con la marca de la petrolera que los vende, ` +
+    `que no siempre es la dueña de la estación. Pan American Energy vende con la marca Axion, Trafigura con Puma y Delta Patagonia con Gulf. Bancos: cuenta sucursales de bancos y de compañías financieras, y no mide depósitos, préstamos ni clientes. ` +
+    `Autos nuevos: incluye camionetas, camiones, acoplados y otros vehículos, fabricados en el país o importados. Cada uno cuenta en la provincia del registro donde se inscribió, que puede no ser donde circula. ` +
+    `"Casi igual" quiere decir que la diferencia con la segunda es de menos de un punto porcentual.`,
 });
 Object.assign(MED, {
   empresas: "cada_1000",
@@ -165,16 +190,17 @@ function geRenglones(xs, ancho) {
   });
   return l;
 }
-// el mapa con los nombres a los costados (nombres = true) o solo
-function geMapa(caja, w, nombres, imagen) {
+// el mapa con los nombres a los costados (nombres = true) o solo. Lo usan las dos fichas: grandes empresas y quién lidera. d: el color de cada
+// provincia, cuántos renglones lleva su nombre y quién los escribe, qué dice al pasar el mouse y a quién avisa al elegir una
+function mapaConNombres(caja, w, nombres, imagen, d) {
   const cods = GEO.features.map(f => f.properties.codigo_indec), lado = nombres ? (w - GE_MAPA) / 2 - 10 : 0;
-  const lleno = c => geRenglones(geTres(c), lado - 14), alto = c => 24 + 17 * Math.max(1, lleno(c).length);
+  const alto = c => 24 + 17 * d.renglones(c, lado - 14);
   const izq = cods.filter(c => GE_IZQ.includes(c)), der = cods.filter(c => !GE_IZQ.includes(c));
   const h = nombres ? Math.max(720, ...[izq, der].map(l => d3.sum(l, alto) + l.length * 8 + 8)) : Math.round(Math.min(w, 300) * 1.62);
   const mw = nombres ? GE_MAPA : Math.min(w, 300), x0 = (w - mw) / 2;
-  const svg = d3.select(caja).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", L.geMapa(GE.grupo));
+  const svg = d3.select(caja).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", d.titulo);
   const proy = d3.geoMercator().fitExtent([[x0 + 4, 10], [x0 + mw - 4, h - 10]], GEO), camino = d3.geoPath(proy);
-  const provs = svg.append("g").selectAll("path").data(GEO.features).join("path").attr("class", "ge-prov").attr("d", camino).attr("fill", f => geColor(f.properties.codigo_indec));
+  const provs = svg.append("g").selectAll("path").data(GEO.features).join("path").attr("class", "ge-prov").attr("d", camino).attr("fill", f => d.color(f.properties.codigo_indec));
   // el centro de cada provincia: el del trozo más grande, para que el de Tierra del Fuego no caiga en el mar
   const centro = Object.fromEntries(GEO.features.map(f => {
     const g = f.geometry, partes = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
@@ -187,29 +213,22 @@ function geMapa(caja, w, nombres, imagen) {
     const aire = (h - 8 - d3.sum(l, alto)) / l.length;
     let ac = 4;
     l.forEach(c => {
-      const paso = alto(c) + aire, y = ac + paso / 2, x = esIzq ? lado : w - lado, xt = esIzq ? x - 8 : x + 8, an = esIzq ? "end" : "start", ls = lleno(c), y1 = y - 17 * Math.max(1, ls.length) / 2 + 3;
+      const paso = alto(c) + aire, y = ac + paso / 2, x = esIzq ? lado : w - lado, xt = esIzq ? x - 8 : x + 8, an = esIzq ? "end" : "start", y1 = y - 17 * d.renglones(c, lado - 14) / 2 + 3;
       ac += paso;
       const g = svg.append("g").attr("class", "ge-l").datum({c});
       g.append("rect").attr("x", esIzq ? 0 : x).attr("y", y - paso / 2 + 1).attr("width", lado).attr("height", paso - 2).attr("rx", 8);
       g.append("path").attr("d", `M${esIzq ? x + 4 : x - 4} ${y}L${esIzq ? x + 14 : x - 14} ${y}L${centro[c][0]} ${centro[c][1]}`);
       g.append("circle").attr("cx", centro[c][0]).attr("cy", centro[c][1]).attr("r", 2.5);
-      g.append("text").attr("class", "ge-a").attr("x", xt).attr("y", y1).attr("text-anchor", an).text(L.nomTerr(NOMBRES[c]));
-      if (!ls[0].length) g.append("text").attr("class", "ge-a").attr("x", xt).attr("y", y1 + 17).attr("text-anchor", an).text(L.geNinguna);
-      else ls.forEach((ren, i) => {
-        const t = g.append("text").attr("class", "ge-b").attr("x", xt).attr("y", y1 + 17 * (i + 1)).attr("text-anchor", an);
-        ren.forEach((r, j) => {
-          if (r.primera_en) t.append("tspan").attr("class", "ge-sol").text("● ");
-          t.append("tspan").attr("class", GE.grupo && r.grupo === GE.grupo ? "ge-si" : null).text(r.empresa + (j < ren.length - 1 ? ", " : i < ls.length - 1 ? "," : ""));
-        });
-      });
+      const texto = (i, clase) => g.append("text").attr("class", clase).attr("x", xt).attr("y", y1 + 17 * i).attr("text-anchor", an);
+      texto(0, "ge-a").text(L.nomTerr(NOMBRES[c]));
+      d.escribir(c, texto, lado - 14, {g, x: x - 2, y: y1 - 11});
       grupos.push(g);
     });
   });
   if (!imagen) {
-    const elegir = c => G("grandes-empresas").elegir(c);
-    provs.on("click", (ev, f) => elegir(f.properties.codigo_indec));
-    grupos.forEach(g => g.on("click", (ev, d) => elegir(d.c)));
-    if (!nombres) provs.on("pointermove", (ev, f) => { const el = G("grandes-empresas"), [x, y] = d3.pointer(ev, el); mostrarTip(el, L.geTip(NOMBRES[f.properties.codigo_indec], geTres(f.properties.codigo_indec)), x, y); }).on("pointerleave", ocultarSiMouse);
+    provs.on("click", (ev, f) => d.elegir(f.properties.codigo_indec));
+    grupos.forEach(g => g.on("click", (ev, x) => d.elegir(x.c)));
+    if (!nombres) provs.on("pointermove", (ev, f) => { const el = caja.closest(".grafico"), [x, y] = d3.pointer(ev, el); mostrarTip(el, d.tip(f.properties.codigo_indec), x, y); }).on("pointerleave", ocultarSiMouse);
   }
   return k => { provs.classed("elegida", f => f.properties.codigo_indec === k).filter(".elegida").raise(); grupos.forEach(g => {
     const si = g.datum().c === k; g.classed("elegida", si);
@@ -217,6 +236,21 @@ function geMapa(caja, w, nombres, imagen) {
     g.selectAll("path,circle").attr("display", si ? null : "none");
   }); };
 }
+const geMapa = (caja, w, nombres, imagen) => mapaConNombres(caja, w, nombres, imagen, {
+  titulo: L.geMapa(GE.grupo), color: geColor, elegir: c => G("grandes-empresas").elegir(c), tip: c => L.geTip(NOMBRES[c], geTres(c)),
+  renglones: (c, ancho) => Math.max(1, geRenglones(geTres(c), ancho).length),
+  escribir: (c, texto, ancho) => {
+    const ls = geRenglones(geTres(c), ancho);
+    if (!ls[0].length) { texto(1, "ge-a").text(L.geNinguna); return; }
+    ls.forEach((ren, i) => {
+      const t = texto(i + 1, "ge-b");
+      ren.forEach((r, j) => {
+        if (r.primera_en) t.append("tspan").attr("class", "ge-sol").text("● ");
+        t.append("tspan").attr("class", GE.grupo && r.grupo === GE.grupo ? "ge-si" : null).text(r.empresa + (j < ren.length - 1 ? ", " : i < ls.length - 1 ? "," : ""));
+      });
+    });
+  },
+});
 const geItem = r => `<li><b>${esc(r.empresa)}</b><p>${L.geQue(r)}</p>${r.primera_en ? `<p class="ge-pri">${gePunto(r)}${L.gePrimera(r)}</p>` : ""}<p class="ge-fu">${L.geFuentes(r)}</p></li>`;
 function geDetalle(c) {
   const xs = geFilas(c), t = geTres(c), otras = xs.filter(r => r.en_el_mapa !== "sí" && !r.hecho), hechos = xs.filter(r => r.hecho);
@@ -269,5 +303,70 @@ DIB["grandes-empresas"] = conTablas("grandes-empresas", ["grandes_empresas"], gr
 // "Ver tabla": cada empresa con lo que hace y la dirección de sus fuentes
 TABLA_PROPIA["f-grandes-empresas"] = () => cargarTabla("grandes_empresas").then(f => f.map(r => ({codigo_indec: r.codigo_indec, territorio: r.territorio, empresa: r.empresa, tipo: r.tipo, actividad: r.actividad, lugar: r.lugar,
   en_el_mapa: r.en_el_mapa, hecho: r.hecho, fuente: r.fuente, senal_fuente: r.senal_fuente, senal_fecha: r.senal_fecha})));
+/* Quién lidera en cada provincia (29 de diciembre de 2026, segunda parte de docs/roadmap/MICRODATOS_PROVINCIAS.md): el mismo mapa con nombres, con un botón
+   por rubro. Llevan color las que lideran en más de una provincia, hasta cuatro. Si una sola lidera en todas (YPF en nafta y gasoil), el color
+   dice con cuánto y el nombre que va es el de la segunda. Al lado, las cinco primeras de la provincia elegida. La provincia elegida es propia de la ficha */
+const LI_RUBRO = {petroleo: "petróleo", gas: "gas", nafta: "nafta y gasoil", bancos: "bancos", autos: "autos nuevos"}, selLideres = $("lideres-prov-sel");
+const liK = () => MED["empresas-lideres"], liFilas = (c, k = liK()) => T.empresas_lideres.filter(r => r.rubro === LI_RUBRO[k] && r.codigo_indec === c && r.puesto), liSola = () => LID[liK()].primeras.length === 1;
+const liColores = () => { const cs = ["--azul-hondo", "--sol", "--sol-borde", "--celeste"].map(css); return Object.fromEntries(LID[liK()].primeras.filter(x => x[1] > 1).slice(0, 4).map((x, i) => [x[0], cs[i]])); };
+function liColor(c) {
+  const [r] = liFilas(c); if (!r) return css("--superficie-2");
+  if (!liSola()) return liColores()[r.empresa] || css("--li-resto");
+  const todas = LID[liK()].primeras[0][2].map(x => liFilas(x)[0].pct), [mn, mx] = d3.extent(todas);
+  return d3.interpolateRgb(COLORES_DEP[1], COLORES_DEP[4])((r.pct - mn) / (mx - mn || 1));
+}
+// la segunda, cuando le falta menos de un punto para alcanzar a la primera
+const liPegada = xs => xs[1] && xs[0].pct - xs[1].pct < 1 ? xs[1].empresa : null;
+// lo que va debajo del nombre de la provincia: dos renglones, el primero en negrita
+const liDice = xs => liSola() ? [pct(xs[0].pct), xs[1] ? L.liDespues(xs[1].empresa) : ""] : [xs[0].empresa, pct(xs[0].pct) + (liPegada(xs) ? L.liIgual(liPegada(xs)) : "")];
+const liMapa = (caja, w, nombres, imagen) => mapaConNombres(caja, w, nombres, imagen, {
+  titulo: L.liMapa(liK()), color: liColor, elegir: c => G("empresas-lideres").elegir(c), tip: c => L.liTip(L.nomTerr(NOMBRES[c]), liFilas(c).slice(0, 3), L.liNo[liK()]),
+  renglones: c => liFilas(c).length ? 2 : 1,
+  escribir: (c, texto, ancho, {g, x, y}) => {
+    const xs = liFilas(c);
+    if (!xs.length) { texto(1, "ge-a").text(L.liNo[liK()]); return; }
+    const [uno, dos] = liDice(xs); texto(1, "ge-b").text(uno); texto(2, "ge-c").text(dos);
+    if (!liSola() && liColores()[xs[0].empresa]) g.append("rect").attr("class", "li-marca").attr("x", x).attr("y", y).attr("width", 4).attr("height", 48).attr("rx", 2).style("fill", liColor(c));
+  },
+});
+function liDetalle(c) {
+  const xs = liFilas(c).slice(0, 5);
+  return `<div class="tt-c-cab">${bandera(c)}<div><h3>${L.nomTerr(NOMBRES[c])}</h3><p>${xs.length ? L.liDetalle(liK(), xs.length) : L.liNo[liK()]}</p></div></div>` + (!xs.length ? "" :
+    `<p class="li-parte">${L.liParte(liK())}</p><ol class="li-barras">${xs.map(r => `<li><b>${esc(r.empresa)}</b><span>${pct(r.pct)}</span><i style="--w:${(r.pct / xs[0].pct * 100).toFixed(2)}%"></i></li>`).join("")}</ol>`);
+}
+function empresasLideres() {
+  const el = G("empresas-lideres"); if (!el) return;
+  if (!GEO) { if (!el.querySelector("svg")) esperando(el); cargarGeo().then(empresasLideres).catch(() => sinDatos(el, tr("No se pudo cargar el mapa."))); return; }
+  const cods = [...PROV].map(([c]) => c).sort((a, b) => L.nomTerr(NOMBRES[a]).localeCompare(L.nomTerr(NOMBRES[b]), IDIOMA));
+  if (!selLideres.options.length) { cods.forEach(c => selLideres.add(new Option(L.nomTerr(NOMBRES[c]), c))); selLideres.addEventListener("change", () => el.elegir(selLideres.value)); }
+  const k = liK(), ancho = el.clientWidth >= GE_ANCHO + 344, nombres = (ancho ? el.clientWidth - 320 - 24 : el.clientWidth) >= GE_ANCHO, cols = liColores(), con = cods.filter(c => liFilas(c).length);
+  el.removeAttribute("aria-busy"); el.resaltar = () => {};
+  const ley = liSola() ? `<span><i style="background:linear-gradient(90deg,${COLORES_DEP[1]},${COLORES_DEP[4]})"></i>${(DE_NOCHE ? L.liLeyMasNoche : L.liLeyMas)(LID[k].primeras[0][0])}</span>`
+    : LID[k].primeras.filter(x => cols[x[0]]).map(x => `<span><i style="background:${cols[x[0]]}"></i>${L.liLeyVeces(x[0], x[1])}</span>`).join("") + (LID[k].primeras.some(x => !cols[x[0]]) ? `<span><i style="background:${css("--li-resto")}"></i>${LID[k].primeras.some(x => !cols[x[0]] && x[1] > 1) ? L.liLeyOtras : L.liLeyUna}</span>` : "") +
+      (con.length < 24 ? `<span><i style="background:${css("--superficie-2")}"></i>${L.liNo[k]}</span>` : "");
+  el.innerHTML = `<p class="li-per">${L.liPer(k)}</p><div class="ge-tablero${ancho ? " ge-ancho" : ""}"><div><div class="ge-mapa"></div><p class="ge-ley">${ley}</p></div><section class="ge-detalle" aria-label="${esc(L.geElegida)}"></section>` +
+    (nombres ? "" : `<ol class="ge-lista">${con.map(c => { const [uno, dos] = liDice(liFilas(c)); return `<li><button type="button" data-k="${c}">${bandera(c)}<span><small>${L.nomTerr(NOMBRES[c])}</small><b><i class="li-punto" style="background:${liColor(c)}"></i>${esc(uno)}</b> <em>${esc(dos)}</em></span></button></li>`; }).join("")}</ol>`) + `</div>`;
+  const caja = el.querySelector(".ge-mapa"), det = el.querySelector(".ge-detalle"), marcar = liMapa(caja, caja.clientWidth, nombres);
+  const pintar = c => {
+    marcar(c); det.innerHTML = liDetalle(c); selLideres.value = c;
+    el.querySelectorAll(".ge-lista button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === c)));
+    $t("empresas-lideres").textContent = L.liTexto(k, c, liFilas(c));
+  };
+  el.elegir = c => {
+    if (c === MED["empresas-lideres-sel"]) return;
+    MED["empresas-lideres-sel"] = c; pintar(c); avisar(`${L.nomTerr(NOMBRES[c])}: ${liFilas(c).slice(0, 3).map(r => `${r.empresa}, ${pct(r.pct)}`).join(", ") || L.liNo[k]}`);
+  };
+  el.querySelectorAll(".ge-lista button").forEach(b => b.addEventListener("click", ev => { el.elegir(b.dataset.k); if (ev.detail) det.scrollIntoView({block: "start", behavior: REDUCIR ? "auto" : "smooth"}); }));
+  pintar(MED["empresas-lideres-sel"]);
+  el.paraImagen = c => liMapa(c, 900, true, true)(MED["empresas-lideres-sel"]);
+  el.anchoLI = el.clientWidth;
+  if (!el.vigiaLI) { let t; (el.vigiaLI = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { if (el.clientWidth && Math.abs(el.clientWidth - el.anchoLI) > 24) empresasLideres(); }, 200); })).observe(el); }
+  refrescarTabla("f-empresas-lideres");
+}
+MED["empresas-lideres"] = "autos"; MED["empresas-lideres-sel"] = prov || "14";
+if ($t("empresas-lideres")) $t("empresas-lideres").textContent = L.liTexto(liK(), null, []);
+DIB["empresas-lideres"] = conTablas("empresas-lideres", ["empresas_lideres"], empresasLideres);
+// "Ver tabla": las diez primeras de cada provincia en el rubro elegido
+TABLA_PROPIA["f-empresas-lideres"] = () => cargarTabla("empresas_lideres").then(f => f.filter(r => r.rubro === LI_RUBRO[liK()]).map(r => ({codigo_indec: r.codigo_indec, territorio: r.territorio, puesto: r.puesto, empresa: r.empresa, pct: r.pct, cantidad: r.cantidad, unidad: r.unidad, desde: r.desde, hasta: r.hasta})));
 CELDA_PROPIA["f-grandes-empresas"] = Object.fromEntries(["fuente", "senal_fuente"].map(c => [c, v => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(new URL(v).hostname.replace(/^www\./, ""))}</a>`]));
 };
