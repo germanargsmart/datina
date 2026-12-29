@@ -884,7 +884,7 @@ const prEspacio = p => /^Unión Cívica Radical/.test(p) ? "UCR y aliados" : /^P
   : /Libertad Avanza/.test(p) ? "La Libertad Avanza" : "Otras fuerzas";
 const prColor = d => ESP_COLOR[prEspacio(d.partido)];
 // letra oscura solo sobre el amarillo del PRO: sobre los demás, blanca
-const prTexto = d => prEspacio(d.partido) === "PRO" ? "#18212B" : "#fff";
+const prTexto = d => DE_NOCHE ? tintaSobre(prColor(d)) : prEspacio(d.partido) === "PRO" ? "#18212B" : "#fff";
 const iniciales = n => n.split(" ").filter(w => /^[A-ZÁÉÍÓÚÑ]/.test(w)).map(w => w[0]).join("");
 DIB.presidentes = a => {
   const P = T.presidentes, el = G("presidentes");

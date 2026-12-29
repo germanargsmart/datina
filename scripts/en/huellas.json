@@ -394,7 +394,7 @@
     "CLAVE.f-trenes-cargas": "39646c42"
   },
   "provincia": {
-    "parte": "06b60b1f"
+    "parte": "4467111f"
   },
   "datos-destacados": {},
   "inicio": {
@@ -468,7 +468,7 @@
     "TX.extranjeros": "68eb8e31"
   },
   "salud": {
-    "parte": "8fecfaa9",
+    "parte": "71b2e08e",
     "LEAD.distancia-hospital": "377daa76",
     "LEAD.hospitales": "df8f35e7",
     "LEAD.medicos": "a95992e5",
@@ -597,7 +597,7 @@
     "TX.justicia-provincial": "d9c6015f"
   },
   "politica": {
-    "parte": "bf81adbe",
+    "parte": "59ab42f7",
     "TX.mujeres-congreso": "950518bb",
     "TX.mujeres-congreso-serie": "401ff227",
     "TX.anioscong": "bb77713c",

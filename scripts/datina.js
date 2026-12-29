@@ -195,7 +195,8 @@ const conVeces = (v, pais) => { const t = vecesPais(v, pais); return t ? ` (${t}
 // con una provincia elegida y la tarjeta del mapa de la portada
 const puestoTxt = (orden, n, que = n < 24 ? "jurisdicciones con dato" : "jurisdicciones") => IDIOMA === "en" ? EN.f.puestoTxt(orden, n) : `${orden === 1 ? "La cifra más alta" : orden === n ? "La cifra más baja"
   : orden <= n / 2 ? `La ${orden}.ª cifra más alta` : `La ${n - orden + 1}.ª cifra más baja`} de las ${n} ${que}`;
-const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+// de noche, el celeste de una serie es más lleno que el de la interfaz: el celeste fuerte, que de día es oscuro, de noche es claro, y los dos juntos no se distinguían
+const css = k => k === "--celeste" && DE_NOCHE ? tono("#74ACDF", "junto") : getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 /* Modo nocturno (28 de diciembre de 2026, en preparación): nada pone todavía data-tema="noche" en <html>, así que tono() devuelve el mismo color y el
    sitio se ve igual. Todo color escrito a mano en el código pasa por acá, una sola vez y donde está escrito, con su papel:
      tono("#2C74B5")            una categoría, una serie o un paso de una escala. Las escalas van al revés: el valor más alto es el más claro
@@ -220,6 +221,11 @@ const NOCHE_TONOS = {
   },
   junto: {"#74ACDF": "#4F8DC4", "#A9CBEA": "#366D9A", "#C6DCF1": "#366D9A"},
 };
+const DE_NOCHE = document.documentElement.dataset.tema === "noche";
+// donde lo que no es la provincia elegida se ve al 45%, el celeste más lleno de las series se perdería en el fondo oscuro
+// y ahí lo atenuado se atenúa menos: con la opacidad de día, sus textos no llegaban a 4,5 a 1 sobre el fondo oscuro
+const ATENUADO = dia => DE_NOCHE ? .72 : dia;
+const CELESTE_TENUE = () => DE_NOCHE ? tono("#74ACDF") : css("--celeste");
 function tono(color, papel = "serie", t = 0) {
   if (document.documentElement.dataset.tema !== "noche") return color;
   if (papel === "fondo") return NOCHE_TONOS.tarjeta;
@@ -2095,10 +2101,10 @@ const ocultarTip = () => tip.classList.remove("on");
 // apenas se levanta el dedo y el cuadro desaparecía. Con el dedo se cierra tocando afuera del gráfico (el pointerdown de abajo)
 const ocultarSiMouse = ev => { if (ev.pointerType === "mouse") ocultarTip(); };
 // texto blanco o tinta sobre un color calculado (las celdas de las matrices) o sobre un tramo de apiladasH: el que más contraste. De noche --ink pasa a
-// ser clara, y encima de un color claro sigue haciendo falta la oscura
+// ser clara, y encima de un color claro sigue haciendo falta la oscura: negra, así cualquier color de fondo da 4,5 a 1 con una de las dos
 function tintaSobre(fondo) {
   const lum = c => { const v = [c.r, c.g, c.b].map(x => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
-  const l = lum(d3.rgb(fondo)), tinta = document.documentElement.dataset.tema === "noche" ? "#18212B" : css("--ink"), lt = lum(d3.rgb(tinta));
+  const l = lum(d3.rgb(fondo)), tinta = document.documentElement.dataset.tema === "noche" ? "#000" : css("--ink"), lt = lum(d3.rgb(tinta));
   return (1.05) / (l + .05) >= (l + .05) / (lt + .05) ? "#fff" : tinta;
 }
 document.addEventListener("pointerdown", ev => { if (!ev.target.closest?.(".grafico")) ocultarTip(); });
@@ -2333,8 +2339,8 @@ function barrasH(el, cfg) {
   // cfg.color), la provincia elegida se distingue solo por la opacidad de las demás y su nombre en negrita, sin pisar el color
   const bueno = d => cfg.mejor === "baja" ? d[cfg.k] < 0 : d[cfg.k] > 0;
   const colorCambio = (d, t) => d[cfg.k] === 0 ? css("--faint") : css(bueno(d) ? (t ? "--bueno-texto" : "--bueno") : (t ? "--malo-texto" : "--malo"));
-  const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : marca(d) ? css("--celeste-fuerte") : css("--celeste");
-  const opac = d => hayMarca && !marca(d) ? .55 : 1;
+  const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : marca(d) ? css("--celeste-fuerte") : CELESTE_TENUE();
+  const opac = d => hayMarca && !marca(d) ? ATENUADO(.55) : 1;
   const barras = filas.append("rect").attr("x", d => x(Math.min(0, d[cfg.k]))).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth()))
     .attr("width", d => Math.abs(x(d[cfg.k]) - x(0))).attr("fill", relleno).attr("opacity", opac);
   // el nombre se vuelve a poner (y a cortar si no entra) también al cambiar de provincia, porque en negrita ocupa más
@@ -2440,7 +2446,7 @@ function pesas(el, cfg) {
   const mejoro = d => cfg.mejor === "baja" ? d[b] < d[a] : d[b] > d[a];
   const tono = (d, suave) => d[b] === d[a] ? css("--faint") : css(`--${mejoro(d) ? "bueno" : "malo"}${suave ? "-suave" : ""}`);
   // con cfg.sinProv (países, no provincias), nada sigue a la provincia elegida
-  const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? .45 : 1;
+  const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? ATENUADO(.45) : 1;
   const relleno = d => cfg.mejor ? tono(d) : d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste");
   const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `translate(0,${y(d.codigo_indec) + y.bandwidth()/2})`)
     .attr("opacity", opac);
@@ -2555,7 +2561,10 @@ function apiladasH(el, cfg) {
     const lado = Math.min(20, fila - 4);
     cfg.marca(d3.select(this).append("g").attr("class", "marca").attr("transform", `translate(${-12 - lado},${(y.bandwidth() - lado) / 2})`), d, lado);
   });
-  el.resaltar = () => { nombres.attr("class", clase); f.each(function(d) { pasar(d3.select(this).selectAll("rect.parte")).attr("opacity", opac(d)); }); };
+  // de noche, la tinta de cada tramo sale del color que se ve, ya atenuado: sobre un celeste a media luz, la negra no se lee
+  const tintaV = d => p => DE_NOCHE ? tintaSobre(d3.interpolateRgb(css("--bg"), p.k.c)(opac(d))) : p.k.texto || tintaSobre(p.k.c);
+  el.resaltar = () => { nombres.attr("class", clase); f.each(function(d) { pasar(d3.select(this).selectAll("rect.parte")).attr("opacity", opac(d));
+    if (DE_NOCHE) d3.select(this).selectAll("text.v").attr("fill", tintaV(d)); }); };
   f.each(function(d) {
     let acc = 0;
     const partes = cfg.claves.map(k => { const v = d[k.k] || 0, p = {k, x0: acc, v}; acc += v; return p; });
@@ -2567,7 +2576,7 @@ function apiladasH(el, cfg) {
     // formato de los valores (por defecto, sin decimales) y cfg.minValor, el ancho desde el que se escriben (los de seis cifras no entran en 34)
     const t = d3.select(this).selectAll("text.v").data(partes.filter(p => !cfg.sinValores && x(p.x0 + p.v) - x(p.x0) > (cfg.minValor || 34))).join("text").attr("class","v")
       .attr("x", p => x(p.x0) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("font-size", 11.5).attr("font-family","var(--mono)")
-      .attr("fill", p => p.k.texto || tintaSobre(p.k.c)).text(p => (cfg.valF || n0)(p.v));
+      .attr("fill", tintaV(d)).text(p => (cfg.valF || n0)(p.v));
     if (cfg.anim) { r.attr("width", 0).transition().duration(DUR_G).ease(EASE).attr("width", p => Math.max(0, x(p.x0 + p.v) - x(p.x0) - (p.v > 0 ? 1 : 0)));
       aparecer(t, 150); }
     // un texto al final de la barra (el total de años)
@@ -2950,7 +2959,7 @@ function trayectorias(el, cfg) {
   g.append("text").attr("class", "etq-suave").attr("x", -34).attr("y", -16).text(cfg.yLab);
   // la provincia elegida, arriba y en el azul fuerte. Las demás, más claras
   const orden = [...data].sort((p, q) => (p.c === prov) - (q.c === prov));
-  const col = d => d.c === prov ? css("--celeste-fuerte") : css("--celeste"), op = d => !NOMBRES[prov] || d.c === prov ? 1 : .45;
+  const col = d => d.c === prov ? css("--celeste-fuerte") : CELESTE_TENUE(), op = d => !NOMBRES[prov] || d.c === prov ? 1 : ATENUADO(.45);
   const lin = g.selectAll("line.tray").data(orden).join("line").attr("class", "tray").attr("x1", d => x(d.x0)).attr("y1", d => y(d.y0))
     .attr("x2", d => x(d.x1)).attr("y2", d => y(d.y1)).attr("stroke", col).attr("stroke-width", d => d.c === prov ? 2.4 : 1.4).attr("opacity", op);
   g.selectAll("circle.ini").data(orden).join("circle").attr("class", "ini").attr("cx", d => x(d.x0)).attr("cy", d => y(d.y0)).attr("r", 2.6)
@@ -4620,7 +4629,7 @@ async function imagenFicha(f) {
   const H = pad + tit.length * 30 + (sub.length ? sub.length * 21 + 6 : 0) + altoClave + 10 + lead.length * 21 + 18 + altoLey + h + 22 + pieL.length * 17 + pad;
   const cv = document.createElement("canvas"); cv.width = W * E; cv.height = H * E;
   const ctx = cv.getContext("2d"); ctx.scale(E, E); ctx.textBaseline = "top";
-  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = tono("#fff", "fondo"); ctx.fillRect(0, 0, W, H);
   let yy = pad;
   ctx.fillStyle = css("--azul"); ctx.font = fT; tit.forEach(l => { ctx.fillText(l, pad, yy); yy += 30; });
   if (sub.length) { yy += 6; ctx.fillStyle = css("--tinta-bajada"); ctx.font = fS; sub.forEach(l => { ctx.fillText(l, pad, yy); yy += 21; }); }
