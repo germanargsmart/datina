@@ -2733,6 +2733,365 @@
           "See all topics"
         ]
       ]
+    },
+    "salud-democratica": {
+      "titulo": "Health of democracy",
+      "titulo_google": "What do Argentines think of democracy? Surveys and V-Dem | Datina",
+      "descripcion": "Health of democracy: What do Argentines think of democracy? Support for democracy and satisfaction with it in three surveys, by year and by area, and what V-Dem's experts say.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "js": [],
+      "textos": [
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "8d443738",
+          "Surveys"
+        ],
+        [
+          "8feed885",
+          "Question"
+        ],
+        [
+          "315fba09",
+          "Loading the data."
+        ],
+        [
+          "6bbc8938",
+          "The data could not be loaded. The tables can be downloaded below."
+        ],
+        [
+          "9d2b2bb8",
+          "Period"
+        ],
+        [
+          "274857d8",
+          "Show table"
+        ],
+        [
+          "e8df326a",
+          "What academic research says"
+        ],
+        [
+          "bd4a45eb",
+          "V-Dem"
+        ],
+        [
+          "a99ebf54",
+          "Latinobarómetro"
+        ],
+        [
+          "58396253",
+          "LAPOP"
+        ],
+        [
+          "d6597f43",
+          "Pew Research Center"
+        ],
+        [
+          "b74e0f23",
+          "Map"
+        ],
+        [
+          "c0c88b67",
+          "National Geographic Institute (IGN)."
+        ],
+        [
+          "18e596fb",
+          "Download the data (files in Spanish)"
+        ],
+        [
+          "3950432d",
+          "Varieties of Democracy, version 16, under the CC BY-SA 4.0 license."
+        ],
+        [
+          "98ed8ed8",
+          "Surveys (CSV)"
+        ],
+        [
+          "97d232ef",
+          "Areas (CSV)"
+        ],
+        [
+          "1df9c863",
+          "Regions (CSV)"
+        ],
+        [
+          "cc4c3796",
+          "Limits of this data"
+        ],
+        [
+          "ba65080d",
+          "Each survey asks and counts differently: Latinobarómetro and Pew include “don't know” answers in the total, and LAPOP does not. That is why each one has its own line. Compare each survey only with itself over time, because their levels are not comparable."
+        ],
+        [
+          "ae913fd8",
+          "What is shown"
+        ],
+        [
+          "602d03e5",
+          "Survey"
+        ],
+        [
+          "5e24b418",
+          "The chart's data"
+        ],
+        [
+          "ff36f3e4",
+          "Experts"
+        ],
+        [
+          "72c7598c",
+          "V-Dem (CSV)"
+        ],
+        [
+          "f4431bd4",
+          "How to read a correlation: two figures that move together, or in opposite directions, do not prove that one causes the other."
+        ],
+        [
+          "2d7010f2",
+          "LAPOP's margin of error comes from the design of its sample. For Latinobarómetro and Pew, it is the margin of a simple random sample, which is a lower bound: the real one is larger."
+        ],
+        [
+          "d64f4610",
+          "The areas are Pew's four, the only ones that fit all three surveys. No survey is designed to give figures by area: several years are pooled, and each area is compared with the country in those same years."
+        ],
+        [
+          "45b0de94",
+          "V-Dem is a survey of experts, not of the population, and its indexes have an uncertainty that the band shows."
+        ],
+        [
+          "eaecf3cd",
+          "When public opinion and the experts' indexes move in opposite directions, that does not mean one causes the other."
+        ],
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ]
+      ],
+      "programas": [
+        "encuestas",
+        "salud"
+      ],
+      "datos": {
+        "salud_democratica.json": [
+          "vdem_nombres.*",
+          "encuestas.*.2",
+          "preguntas.*.1",
+          "zonas.*.4",
+          "zonas.*.7",
+          "zonas.*.10",
+          "regiones.*.3",
+          "notas.*.citas.*"
+        ]
+      }
+    },
+    "mapa-de-creencias": {
+      "titulo": "Map of religious beliefs",
+      "titulo_google": "What do Argentines believe in? Religion by year and area | Datina",
+      "descripcion": "Map of religious beliefs: What do Argentines believe in? Catholics, evangelicals and people with no religion in four surveys, by year and by area, and freedom of religion.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "js": [],
+      "textos": [
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "8d443738",
+          "Surveys"
+        ],
+        [
+          "8feed885",
+          "Question"
+        ],
+        [
+          "315fba09",
+          "Loading the data."
+        ],
+        [
+          "6bbc8938",
+          "The data could not be loaded. The tables can be downloaded below."
+        ],
+        [
+          "9d2b2bb8",
+          "Period"
+        ],
+        [
+          "274857d8",
+          "Show table"
+        ],
+        [
+          "e8df326a",
+          "What academic research says"
+        ],
+        [
+          "bd4a45eb",
+          "V-Dem"
+        ],
+        [
+          "a99ebf54",
+          "Latinobarómetro"
+        ],
+        [
+          "58396253",
+          "LAPOP"
+        ],
+        [
+          "d6597f43",
+          "Pew Research Center"
+        ],
+        [
+          "b74e0f23",
+          "Map"
+        ],
+        [
+          "c0c88b67",
+          "National Geographic Institute (IGN)."
+        ],
+        [
+          "18e596fb",
+          "Download the data (files in Spanish)"
+        ],
+        [
+          "3950432d",
+          "Varieties of Democracy, version 16, under the CC BY-SA 4.0 license."
+        ],
+        [
+          "98ed8ed8",
+          "Surveys (CSV)"
+        ],
+        [
+          "97d232ef",
+          "Areas (CSV)"
+        ],
+        [
+          "1df9c863",
+          "Regions (CSV)"
+        ],
+        [
+          "cc4c3796",
+          "Limits of this data"
+        ],
+        [
+          "ba65080d",
+          "Each survey asks and counts differently: Latinobarómetro and Pew include “don't know” answers in the total, and LAPOP does not. That is why each one has its own line. Compare each survey only with itself over time, because their levels are not comparable."
+        ],
+        [
+          "ae913fd8",
+          "What is shown"
+        ],
+        [
+          "602d03e5",
+          "Survey"
+        ],
+        [
+          "5e24b418",
+          "The chart's data"
+        ],
+        [
+          "32369f9c",
+          "Freedom"
+        ],
+        [
+          "52ba68ae",
+          "CEIL-CONICET"
+        ],
+        [
+          "2f0401bb",
+          "CEIL-CONICET (CSV)"
+        ],
+        [
+          "836f54e6",
+          "Freedom of religion (CSV)"
+        ],
+        [
+          "853952ca",
+          "AmericasBarometer, Vanderbilt University, calculated from the microdata of each round (each with its DOI in the table)."
+        ],
+        [
+          "1183dd39",
+          "Pew has two lines of the same color. One is its spring surveys (Global Attitudes), one per year. The other, with diamonds, “Pew (religion),” is the comparison Pew publishes between its religion survey, which has a different question and a different sample, and the religion questions in one of its spring surveys. In the same year, the two surveys can give different figures."
+        ],
+        [
+          "2255cfa3",
+          "“No religion” means “none,” atheists and agnostics in all three surveys. Latinobarómetro's own report counts only “none.”"
+        ],
+        [
+          "94c74310",
+          "Latinobarómetro's 2020 wave has a hollow point in the religion questions: many people did not answer, and the region and the city recorded in the survey do not match."
+        ],
+        [
+          "b6654503",
+          "LAPOP's margin of error comes from the design of its sample. For Latinobarómetro and Pew, it is the margin of a simple random sample, which is a lower bound: the real one is larger. The figures published by Pew and CEIL-CONICET are shown without a margin of error."
+        ],
+        [
+          "272bd112",
+          "The areas are Pew's four. No survey is designed to give figures by area: several years are pooled, and each area is compared with the country in those same years. CEIL-CONICET's regions are different."
+        ],
+        [
+          "0d2676b2",
+          "V-Dem's figure for freedom of religion comes from the answers of a few experts each year: a single changed answer moves the value."
+        ],
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ]
+      ],
+      "programas": [
+        "encuestas",
+        "creencias"
+      ],
+      "datos": {
+        "mapa_creencias.json": [
+          "encuestas.*.2",
+          "preguntas.*.1",
+          "zonas.*.4",
+          "zonas.*.7",
+          "zonas.*.10",
+          "regiones.*.3",
+          "conicet.*.2",
+          "restricciones.*.0",
+          "notas.*.citas.*"
+        ]
+      }
     }
   },
   "js_comun": [
@@ -4011,6 +4370,18 @@
   },
   "comun_patrones": [
     [
+      "De lo exportado en (\\d{4})",
+      "Share of exports in $1"
+    ],
+    [
+      "de lo exportado por la Argentina en (\\d{4}) fue a",
+      "of Argentina's exports in $1 went to"
+    ],
+    [
+      "es el índice de democracia electoral de V-Dem para la Argentina en (\\d{4}), en una escala de 0 a 1",
+      "is Argentina's score on V-Dem's electoral democracy index in $1, on a scale of 0 to 1"
+    ],
+    [
       "(\\d+) temas",
       "$1 topics"
     ],
@@ -4057,9 +4428,48 @@
     [
       "(\\d+) piezas visuales",
       "$1 large charts"
+    ],
+    [
+      "Lo que dicen los expertos de V-Dem desde (\\d{4}) y lo que contestan los argentinos en tres encuestas: Latinobarómetro desde (\\d{4}), LAPOP desde (\\d{4}) y Pew desde (\\d{4})\\. La religión está en",
+      "What the experts of V-Dem (Varieties of Democracy) say about Argentina for each year since $1, and what Argentines say in three surveys: Latinobarómetro since $2, LAPOP since $3 and Pew since $4. Religion is covered in"
+    ],
+    [
+      "Lo que contestan sobre su religión en cuatro encuestas, Latinobarómetro desde (\\d{4}), LAPOP, Pew y el CEIL-CONICET, por año y por zona, y lo que dicen los expertos de V-Dem sobre la libertad de religión desde (\\d{4})\\. Lo que piensan de la democracia está en",
+      "What Argentines say about their religion in four surveys, by year and by area: Latinobarómetro since $1, LAPOP, Pew and CEIL-CONICET (a research center of Argentina's national research council). The page also covers what V-Dem's experts say about freedom of religion for each year since $2. What Argentines think of democracy is covered in"
+    ],
+    [
+      "(\\d{4}) a (\\d{4}), calculado con los microdatos de cada oleada\\.",
+      "$1 through $2, calculated from the microdata of each wave."
+    ],
+    [
+      "Barómetro de las Américas, (\\d{4}) a (\\d{4}), Vanderbilt University, calculado con los microdatos de cada ronda \\(cada una con su DOI en la tabla\\)\\.",
+      "AmericasBarometer, $1 through $2, Vanderbilt University, calculated from the microdata of each round (each with its DOI in the table)."
+    ],
+    [
+      "Global Attitudes, (\\d{4}) a (\\d{4}), con las bases de la ARDA \\(Association of Religion Data Archives\\)\\. (Pew Research Center bears no responsibility .+)",
+      "Global Attitudes, $1 through $2, using the datasets of the ARDA (Association of Religion Data Archives). $3"
+    ],
+    [
+      "Global Attitudes y Religion in Latin America, con las bases de la ARDA \\(Association of Religion Data Archives\\), y las cifras publicadas de su encuesta de religión más reciente y de sus índices de restricciones a la religión de (\\d{4})\\. (Pew Research Center bears no responsibility .+)",
+      "Global Attitudes and Religion in Latin America, using the datasets of the ARDA (Association of Religion Data Archives), and the published figures of its most recent religion survey and of its $1 indexes of restrictions on religion. $2"
+    ],
+    [
+      "Encuestas sobre Creencias y Actitudes Religiosas de (\\d{4}) y (\\d{4}) \\(Mallimaci, Esquivel y Giménez Béliveau, Sociedad y Religión, con licencia CC BY-NC-SA 4\\.0\\)\\.",
+      "Surveys on Religious Beliefs and Attitudes of $1 and $2 (Mallimaci, Esquivel and Giménez Béliveau, Sociedad y Religión, under the CC BY-NC-SA 4.0 license)."
     ]
   ],
   "comun": {
+    "¿Qué querés saber?": "What do you want to know?",
+    "También:": "Also:",
+    "Datos": "Data",
+    "Ver el tema": "See the topic",
+    "Ver la sección": "See the section",
+    "Ver el gráfico": "See the chart",
+    "Dato destacado": "Key figure",
+    "Destacado": "Featured",
+    "Herramienta destacada": "Featured tool",
+    "Índice de democracia electoral": "Electoral democracy index",
+    "PBI por habitante de la Argentina, como % del de Europa occidental": "Argentina's GDP per capita as a percentage of Western Europe's",
     "Se actualiza cada mes": "Updated monthly",
     "Se actualiza cada año": "Updated yearly",
     "¿Cómo se compara tu provincia con el país?": "How does your province compare with the country?",
@@ -16273,5 +16683,97 @@
     "naturaleza.ytd_frase",
     "vial.fecha",
     "departamentos.meta.*.unidad"
+  ],
+  "datos": {
+    "Latinobarómetro": "Latinobarómetro",
+    "LAPOP": "LAPOP",
+    "Pew": "Pew",
+    "Pew (religión)": "Pew (religion)",
+    "CONICET": "CONICET",
+    "Argentina": "Argentina",
+    "AMBA": "AMBA",
+    "Centro": "Center",
+    "Norte": "North",
+    "Sur": "South",
+    "Gran Buenos Aires": "Greater Buenos Aires",
+    "Pampeana": "Pampas",
+    "Noroeste": "Northwest",
+    "Noreste": "Northeast",
+    "Cuyo": "Cuyo",
+    "Patagonia": "Patagonia",
+    "NOA": "Northwest",
+    "NEA": "Northeast",
+    "con \"no sabe\" en la base": "“don't know” answers included in the total",
+    "solo respuestas válidas": "valid answers only",
+    "localidades de 5.000 habitantes o más": "towns and cities of 5,000 residents or more",
+    "Elige \"la democracia es preferible a cualquier otra forma de gobierno\" entre tres frases": "Choose “Democracy is preferable to any other kind of government” from three statements",
+    "De acuerdo (5 a 7 de 7) con que la democracia, aun con problemas, es mejor que cualquier otra forma de gobierno": "Agree (5 to 7 on a scale of 1 to 7) that democracy may have problems but is better than any other form of government",
+    "Muy y más bien satisfechos con el funcionamiento de la democracia": "Very satisfied or quite satisfied with the way democracy works",
+    "Muy satisfechos y satisfechos con el funcionamiento de la democracia": "Very satisfied or satisfied with the way democracy works",
+    "Muy y algo satisfechos con cómo funciona la democracia": "Very satisfied or somewhat satisfied with the way democracy works",
+    "Cifra del informe de Latinobarómetro: todavía no hay microdatos, y no tiene margen": "Figure from Latinobarómetro's report, with no margin of error: the microdata are not available yet",
+    "Cifra publicada por Pew: la base pública de ese año no trae la pregunta, y no tiene margen": "Figure published by Pew, with no margin of error: the public dataset for that year does not include the question",
+    "Desde esta ronda, de 16 años o más (la edad de votar desde 2012)": "Starting with this round, people aged 16 and older (the voting age since 2012)",
+    "Encuesta telefónica, a celulares, por la pandemia": "Telephone survey, on cell phones, because of the pandemic",
+    "Muestra nueva, armada sobre el último censo y más chica": "New sample, smaller and based on the latest census",
+    "Desde esta ronda, otra pregunta de religión, con otra lista de respuestas": "Starting with this round, a different religion question, with a different list of answers",
+    "Desde este año, otra pregunta: la religión actual, con una lista. Antes, si se consideraba católico, de otra religión o de ninguna": "From this survey on, a different question: current religion, from a list. Before, it asked whether people considered themselves Catholic, of another religion or of none",
+    "Pew dice que esta pregunta no se compara con la de su encuesta de 2024, que va en el panel de las encuestas de primavera": "Pew says this question cannot be compared with the one in its 2024 survey, which is shown with the spring surveys",
+    "Cifra publicada por Pew, de su encuesta de primavera de 2024, que compara con la de 2013-14. La base pública no permite calcularla, y no tiene margen": "Figure published by Pew, with no margin of error here, from its spring 2024 survey, which it compares with the 2013–14 one. It cannot be calculated from the public dataset",
+    "Se declara católico cuando le preguntan su religión": "Say they are Catholic when asked their religion",
+    "Dice no tener religión, o ser ateo o agnóstico": "Say they have no religion, or are atheist or agnostic",
+    "Se declara de una iglesia evangélica (sin especificar, bautista, metodista o pentecostal)": "Say they belong to an evangelical church (unspecified, Baptist, Methodist or Pentecostal)",
+    "Mucha o algo de confianza en la Iglesia": "Have a lot of trust or some trust in the Church",
+    "Confía en la Iglesia católica (5 a 7 en una escala de 1 a 7)": "Trust the Catholic Church (5 to 7 on a scale of 1 to 7)",
+    "Se declara católico (encuestas de primavera, Global Attitudes)": "Say they are Catholic (spring surveys, Global Attitudes)",
+    "Ateo, agnóstico o de ninguna religión en particular (encuestas de primavera)": "Atheist, agnostic or “nothing in particular” (spring surveys)",
+    "La religión es muy importante en su vida (encuestas de primavera)": "Say religion is very important in their lives (spring surveys)",
+    "Se declara católico (la comparación de religión de Pew)": "Say they are Catholic (Pew's comparison of its religion questions)",
+    "Ateo, agnóstico o de ninguna religión en particular (la comparación de religión de Pew)": "Atheist, agnostic or “nothing in particular” (Pew's comparison of its religion questions)",
+    "Evangélico o protestante (la comparación de religión de Pew)": "Evangelical or Protestant, a single category that Pew calls “Protestant” (Pew's comparison of its religion questions)",
+    "La religión es muy importante en su vida (Religion in Latin America)": "Say religion is very important in their lives (Religion in Latin America)",
+    "Se declara católico (Encuesta sobre Creencias y Actitudes Religiosas)": "Say they are Catholic (Survey on Religious Beliefs and Attitudes)",
+    "Sin filiación religiosa (Encuesta sobre Creencias y Actitudes Religiosas)": "No religious affiliation (Survey on Religious Beliefs and Attitudes)",
+    "Evangélico (Encuesta sobre Creencias y Actitudes Religiosas)": "Evangelical (Survey on Religious Beliefs and Attitudes)",
+    "Primera Encuesta sobre Creencias y Actitudes Religiosas, primer semestre de 2008.": "First Survey on Religious Beliefs and Attitudes, first half of 2008.",
+    "Segunda Encuesta sobre Creencias y Actitudes Religiosas.": "Second Survey on Religious Beliefs and Attitudes.",
+    "La opinión que reacciona como un termostato": "Public opinion that reacts like a thermostat",
+    "Claassen (2020) encontró, con datos de 135 países hasta 2017, que cuando la democracia liberal avanza el apoyo de la gente baja enseguida, y cuando retrocede sube. Tai, Hu y Solt (2024) mostraron que, al tener en cuenta la incertidumbre de medir la opinión, ese efecto deja de ser significativo, y el debate sigue abierto. Ninguno de los dos trabajos llega a 2024.": "With data from 135 countries through 2017, Claassen (2020) found that when liberal democracy advances, public support for democracy soon falls, and when liberal democracy retreats, support rises. Tai, Hu and Solt (2024) showed that the effect is no longer statistically significant once the uncertainty of measuring opinion is taken into account, and the debate remains open. Neither study covers 2024.",
+    "La explicación de Latinobarómetro": "Latinobarómetro's explanation",
+    "El informe 2024 de Latinobarómetro atribuye la suba de trece puntos del apoyo en la Argentina a la alternancia en el poder, y señala lo mismo en Panamá. En la Argentina, además, bajó seis puntos la preferencia por un gobierno autoritario. Es la lectura del organismo, no una prueba.": "Latinobarómetro's 2024 report attributes the 13-percentage-point rise in support in Argentina to the change of party in power, and says the same of Panama. In Argentina, the preference for an authoritarian government also fell by 6 percentage points. This is the organization's interpretation, not proof.",
+    "Los votantes de Milei y la democracia": "Milei's voters and democracy",
+    "Murillo y Oliveros (2024) citan una encuesta de 2023 en la que los votantes de Milei de la primera vuelta estaban menos de acuerdo que los de Bullrich con que la democracia es mejor que cualquier otra forma de gobierno. El artículo no da la muestra ni el detalle de esa encuesta, que no se pudo leer.": "Murillo and Oliveros (2024) cite a 2023 survey in which people who voted for Javier Milei in the first round of the presidential election agreed less, on average, than those who voted for Patricia Bullrich that democracy is better than any other form of government. The article does not give that survey's sample or details, and we could not read the survey itself.",
+    "El cambio religioso entre 2008 y 2019": "Religious change between 2008 and 2019",
+    "Según las dos encuestas del CEIL-CONICET, los católicos bajaron de 76,5% a 62,9%, los sin religión subieron de 11,3% a 18,9% y los evangélicos, de 9% a 15,3%. En el Noroeste, el Noreste y Cuyo creció sobre todo lo evangélico, y en el AMBA, el Centro y la Patagonia, sobre todo la falta de religión. La encuesta cubre localidades de 5.000 habitantes o más y no da márgenes por región.": "According to the two CEIL-CONICET surveys, the share of Catholics fell from 76.5% to 62.9%, the share of people with no religion rose from 11.3% to 18.9% and the share of evangelicals rose from 9% to 15.3%. In the Northwest, the Northeast and Cuyo, evangelicals grew the most. In the Buenos Aires metropolitan area (AMBA), the Center and Patagonia, people with no religion grew the most. The survey covers towns and cities of 5,000 residents or more and gives no margins of error by region.",
+    "Creer por cuenta propia": "Belief on one's own terms",
+    "En la encuesta de 2019 del CEIL-CONICET, el 59,9% dice relacionarse con Dios por su cuenta, sin pasar por una institución. Los autores lo llaman \"cuentapropismo religioso\": es su interpretación, no algo que la encuesta mida con ese nombre.": "In CEIL-CONICET's 2019 survey, 59.9% say they relate to God on their own, without going through an institution. The authors call this “cuentapropismo religioso” (religious self-employment, in our translation). That is their interpretation, not something the survey measures by that name.",
+    "Restricciones del gobierno a la religión, de 0 a 10 (moderado, según Pew)": "Government Restrictions Index, from 0 to 10 (moderate, according to Pew)",
+    "Hostilidades sociales por la religión, de 0 a 10 (moderado, según Pew)": "Social Hostilities Index, from 0 to 10 (moderate, according to Pew)"
+  },
+  "datos_patrones": [
+    [
+      "El informe de Latinobarómetro publica (\\d+)%: esta cifra sale de los microdatos",
+      "Latinobarómetro's report gives $1%: this figure is calculated from the microdata"
+    ],
+    [
+      "El informe de Latinobarómetro publica (\\d+)%: cuenta solo \\\"ninguna\\\", y esta cifra suma ateos y agnósticos, como LAPOP y Pew",
+      "Latinobarómetro's report gives $1%: it counts only “none,” and this figure adds atheists and agnostics, as in LAPOP and Pew"
+    ],
+    [
+      "Oleada en duda: el (\\d+)% no contesta o no sabe, y la región y la ciudad de la encuesta no coinciden",
+      "Wave in doubt: $1% did not answer or did not know, and the region and the city recorded in the survey do not match"
+    ],
+    [
+      "La tabla 5 da (\\d+,\\d)\\.",
+      "Table 5 gives $1."
+    ],
+    [
+      "La tabla 5 da (\\d+,\\d)\\. Sin filiación y evangélicos aparecen invertidos entre las tablas 5 y 7\\.",
+      "Table 5 gives $1. The figures for no affiliation and evangelicals are swapped between tables 5 and 7."
+    ],
+    [
+      "Con los católicos y los sin filiación de la tabla 7 suma (\\d+,\\d): no deja lugar a otras religiones\\.",
+      "Together with Catholics and people with no affiliation in table 7, it adds up to $1, which leaves no room for other religions."
+    ]
   ]
 }

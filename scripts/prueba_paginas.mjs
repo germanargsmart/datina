@@ -976,13 +976,13 @@ if (!(await q.eval(`!document.getElementById("gm-temas").hidden && document.getE
 await tecla("Escape");
 if (!(await enFoco()).startsWith("gb-temas")) problemas.push(`trabajo.html: Escape no devuelve el foco a "Temas" (${await enFoco()})`);
 // rediseño de la navegación (28 de noviembre de 2026): Ctrl K abre y cierra el buscador, el menú Provincias filtra las 24 jurisdicciones mientras se
-// escribe y Enter abre la primera que queda, y Datos destacados está en el pie de Temas
+// escribe y Enter abre la primera que queda, y Datos destacados está en Temas
 await q.send("Input.dispatchKeyEvent", {type: "keyDown", key: "k", code: "KeyK", windowsVirtualKeyCode: 75, modifiers: 2});
 await q.send("Input.dispatchKeyEvent", {type: "keyUp", key: "k", code: "KeyK", windowsVirtualKeyCode: 75, modifiers: 2});
 await espera(200);
 if (!(await q.eval(`!document.getElementById("buscador").hidden && document.activeElement.id === "busca"`))) problemas.push(`trabajo.html: Ctrl K no abre el buscador (${await enFoco()})`);
 await tecla("Escape");
-// el menú Provincias en cajas (30 de noviembre de 2026): las 24 por región. Desde el 1 de diciembre de 2026 la tarjeta es un buscador: al
+// el menú Provincias: las 24 en orden alfabético ("Menú B", 29 de diciembre de 2026). Desde el 1 de diciembre de 2026 la ficha es un buscador: al
 // escribir "cha" quedan encendidas solo las que coinciden (Chaco), la tarjeta la nombra y su botón lleva a ella, y al borrar vuelve todo
 await q.eval(`document.getElementById("gb-provincias").click()`);
 await espera(250);
@@ -993,20 +993,47 @@ const buscaProv = await q.eval(`(() => { const i = document.querySelector("#gm-p
   i.value = ""; i.dispatchEvent(new Event("input"));
   return r + "|" + document.querySelectorAll("#gm-provincias li.mx-fuera").length + "|" + t.querySelector(".mx-pill").getAttribute("href"); })()`);
 if (buscaProv !== "22|Chaco|provincia-chaco|0|provincia") problemas.push(`trabajo.html: el buscador del menú Provincias no encuentra Chaco o no vuelve atrás (${buscaProv})`);
-// con "san", la flecha hacia abajo lleva a la primera que queda (Santa Fe), no a la segunda
+// con "san", la flecha hacia abajo lleva a la primera que queda (San Juan), no a la segunda
 const flechaProv = await q.eval(`(() => { const i = document.querySelector("#gm-provincias .mx-filtro input"); i.value = "san"; i.dispatchEvent(new Event("input")); i.focus();
   i.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true, cancelable: true})); const r = document.activeElement.textContent.trim();
   i.value = ""; i.dispatchEvent(new Event("input")); return r; })()`);
-if (flechaProv !== "Santa Fe") problemas.push(`trabajo.html: en el buscador del menú Provincias la flecha hacia abajo no lleva a la primera que queda (${flechaProv})`);
+if (flechaProv !== "San Juan") problemas.push(`trabajo.html: en el buscador del menú Provincias la flecha hacia abajo no lleva a la primera que queda (${flechaProv})`);
 if ((await q.eval(`document.querySelectorAll("#gm-provincias a[data-cod]").length`)) !== 24) problemas.push("trabajo.html: el menú Provincias no tiene las 24 jurisdicciones");
-// los nombres de los grupos de Temas llevan a su lugar en la portada, y el último artículo de Historias es el primero de la lista
-const enlacesGrupo = await q.eval(`[...document.querySelectorAll("#gm-temas a.mx-gt-a")].map(a => a.getAttribute("href")).join(",")`);
-if (enlacesGrupo !== "./#tg-personas,./#tg-economia,./#tg-estado,./#tg-territorio,./#tg-cultura") problemas.push(`trabajo.html: los grupos del menú Temas no llevan a la portada (${enlacesGrupo})`);
-// el gráfico es el que declara el artículo en MINI_ART (03): las 24 jurisdicciones o, desde el 1 de diciembre de 2026, una serie por año con su línea
-const ultimoArt = await q.eval(`(() => { const g = document.querySelector("#gm-historias .mx-tarj-art .mx-graf");
-  const graf = !g ? "sin gráfico" : g.classList.contains("mx-serie") ? (g.querySelector("path.lin") ? "serie" : "serie sin línea") : g.querySelectorAll("circle").length;
-  return [document.querySelector("#gm-historias .mx-tarj-art")?.getAttribute("href"), document.querySelector("#gm-historias .mx-caja:nth-child(3) .mx-lista a")?.getAttribute("href"), graf].join("|"); })()`);
-if (!/^(a-[\w-]+)\|\1\|(24|serie)$/.test(ultimoArt)) problemas.push(`trabajo.html: la tarjeta de Historias no es el último artículo con su gráfico (las 24 jurisdicciones o su serie) (${ultimoArt})`);
+await tecla("Escape");
+// "Menú B" (29 de diciembre de 2026): cada menú abre con su ficha inicial, con su dato escrito. Salud muestra su dato y Educación, que no tiene, la ficha
+// genérica con su botón. Tab cambia la ficha con cada fila, y al cerrar y volver a abrir está otra vez la inicial. Se ve siempre una sola
+// (espera a que termine el fundido de la ficha anterior: sin placa de video, Chrome tarda más de lo que dura)
+const fichaMenu = async m => { let r; for (let i = 0; i < 60; i++) { r = await q.eval(`(() => { const f = [...document.querySelectorAll("#gm-${m} .mn-ficha")].filter(x => getComputedStyle(x).visibility === "visible");
+  return f.length === 1 && f[0].classList.contains("es-actual") ? [f[0].id || (f[0].classList.contains("mn-ficha--molde") ? "molde" : "provincia"), f[0].getAttribute("href") || "", f[0].querySelector(".pb-dato__cifra, .mn-ficha__tit").textContent.trim(),
+    f[0].querySelector(".mn-boton")?.textContent || ""].join("|") : f.length + " fichas a la vista"; })()`); if (!/a la vista$/.test(r)) break; await espera(100); } return r; };
+const enFila = async (m, href) => { await q.eval(`document.querySelector('#gm-${m} .mn-item[href="${href}"]').focus()`); await espera(500); };
+const abreMenu = async m => { await q.eval(`document.getElementById("gb-${m}").click()`); await espera(500); };
+await abreMenu("temas");
+const temas1 = await fichaMenu("temas");
+if (!/^mn-f-inflacion\|economia#f-inflacion\|[^|]*\d[^|]*\|$/.test(temas1)) problemas.push(`trabajo.html: el menú Temas no abre con la ficha de los precios (${temas1})`);
+await enFila("temas", "salud");
+const temas2 = await fichaMenu("temas");
+if (!/^mn-f-esperanza\|[\w-]+#f-esperanza\|[^|]*\d[^|]*\|$/.test(temas2)) problemas.push(`trabajo.html: Salud no muestra su dato en el menú Temas (${temas2})`);
+await tecla("Tab"); await espera(500);
+const temas3 = await fichaMenu("temas");
+if (temas3 !== "molde|educacion|Educación|Ver el tema") problemas.push(`trabajo.html: con Tab, Educación no muestra la ficha genérica con "Ver el tema" (${temas3})`);
+await tecla("Escape"); await abreMenu("temas");
+if (await fichaMenu("temas") !== temas1) problemas.push(`trabajo.html: al volver a abrir, el menú Temas no muestra la ficha inicial (${await fichaMenu("temas")})`);
+const filaPropia = await q.eval(`[...document.querySelectorAll('#gm-temas .mn-item[aria-current="true"]')].map(a => a.getAttribute("href")).join(",")`);
+if (filaPropia !== "trabajo") problemas.push(`trabajo.html: el menú Temas no marca la fila de la página (${filaPropia})`);
+await tecla("Escape");
+// el último artículo es el primero de la lista de artículos, con su respuesta y su gráfico (MINI_ART en 03)
+await abreMenu("historias");
+const ultimoArt = await q.eval(`(() => { const f = document.getElementById("mn-f-ultimo"), g = f.querySelector(".mn-serie path.lin, .pb-rango__med");
+  return [f.getAttribute("href"), document.querySelector("#gm-historias #mn-r-art + ul a").getAttribute("href"), g ? "gráfico" : "sin gráfico",
+    f.querySelector(".mn-ficha__txt").textContent.trim() ? "respuesta" : "sin respuesta", f.matches(".es-actual") ? "a la vista" : "tapada"].join("|"); })()`);
+if (!/^(a-[\w-]+)\|\1\|gráfico\|respuesta\|a la vista$/.test(ultimoArt)) problemas.push(`trabajo.html: la ficha de Historias no es el último artículo con su respuesta y su gráfico (${ultimoArt})`);
+const sinRespuesta = await q.eval(`[...document.querySelectorAll("#gm-historias #mn-r-art + ul a:not([data-ficha])")].filter(a => !a.dataset.txt).map(a => a.getAttribute("href")).join(", ")`);
+if (sinRespuesta) problemas.push(`trabajo.html: en el menú Historias hay artículos sin su respuesta (${sinRespuesta})`);
+await tecla("Escape");
+await abreMenu("herramientas");
+const herr1 = await fichaMenu("herramientas"); await enFila("herramientas", "rutas"); const herr2 = await fichaMenu("herramientas");
+if (!/^mn-f-democracia\|salud-democratica\|0,\d\d\|$/.test(herr1) || !/^mn-f-rutas\|rutas\|[\d,]+%\|$/.test(herr2)) problemas.push(`trabajo.html: el menú Herramientas no muestra Salud democrática al abrir o Rutas en su fila (${herr1}, ${herr2})`);
 await tecla("Escape");
 await q.ir(B + "trabajo.html", 1000);
 // El buscador de la lupa (Fase 2, paso 3): las flechas marcan una opción sin sacar el foco del campo y Enter la abre. Sin coincidencias,

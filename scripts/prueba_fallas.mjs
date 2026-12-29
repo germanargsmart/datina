@@ -272,6 +272,22 @@ for (const [que, f, ok] of [["sin sus datos: aviso", "datos/mapa_creencias.json"
 }
 FALLAR = [];
 
+// Las dos en inglés (29 de diciembre de 2026): sin sus datos, sin lo común o sin sus textos en inglés, el mismo aviso, en inglés, y nada a medio armar en
+// castellano. Sin el mapa y sin D3, lo mismo que en castellano
+for (const [pid, r0, V, d] of [["salud-democratica", "sd", SD, "salud_democratica"], ["mapa-de-creencias", "mc", MC, "mapa_creencias"]]) {
+  const aviso = r => r.falla && !r.kpis && r.ocupado === "false";
+  for (const [que, f, ok] of [["sin sus datos: aviso en inglés", `datos/${d}.json`, aviso], ["sin encuestas.js: aviso en inglés", "/encuestas.js", aviso],
+    ["sin sus textos en inglés: aviso en inglés", `/en/partes/${pid}.js`, aviso], ["sin el mapa: las zonas quedan en la lista", "departamentos.topo.json", r => r.kpis === 4 && r.zonas === 4 && !r.mapa && !r.falla],
+    ["sin D3: las tarjetas y la tabla quedan", "lib/d3", r => r.kpis === 4 && r.filas > 20 && !r.falla]]) {
+    FALLAR = [f];
+    await p.ir(BASE + `en/${pid}.html`, 1500);
+    r = JSON.parse(await p.eval(V));
+    const t = await p.eval(`document.getElementById("${r0}-falla").textContent + " | " + document.getElementById("${r0}").innerText`);
+    caso(`${pid} en inglés ${que}`, ok(r) && t.startsWith("The data could not be loaded.") && !/[¿¡]|\b(datos|encuesta|tabla|período|según)\b/i.test(t), JSON.stringify(r) + " " + t.slice(0, 300));
+  }
+}
+FALLAR = [];
+
 // Historia de los gobiernos (23 de diciembre de 2026): sin sus datos lo dice y quedan las fuentes y las descargas
 FALLAR = ["datos/gobiernos.json"];
 await p.ir(BASE + "gobiernos.html", 1500);

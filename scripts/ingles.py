@@ -241,6 +241,55 @@ def _js(nombre, marcas=None):
     return t, hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 
 
+def _datos_en(pid, conf, T, sitio, usados):
+    """El inglés de los datos que lee una herramienta con programa propio ("datos" de la página en textos.json: el archivo de sitio/datos/ y los
+    caminos de lo que no se ve, con comodines). La página en inglés pide el mismo archivo que la castellana. Cada texto que trae tiene que estar en
+    "datos" (por su castellano exacto) o tener la forma de uno de "datos_patrones" (con $1 para lo que se copia, y la coma decimal como punto). Uno
+    sin inglés, o que cambió después de traducirlo, frena el armado. usados junta los de todas las páginas, para avisar los que ya no están."""
+    out, faltan = {}, []
+
+    def mirar(v, ruta, quedan):
+        if isinstance(v, (dict, list)):
+            for k, x in v.items() if isinstance(v, dict) else enumerate(v):
+                mirar(x, f"{ruta}.{k}" if ruta else str(k), quedan)
+        elif isinstance(v, str) and re.search(r"[^\W\d_]", v) and v not in out and not any(fnmatch.fnmatchcase(ruta, q) for q in quedan):
+            if v in T["datos"]:
+                out[v] = T["datos"][v]
+                usados.add(v)
+                return
+            for pat, en in T["datos_patrones"]:
+                if m := re.fullmatch(pat, v):
+                    out[v] = re.sub(r"\$(\d)", lambda x: re.sub(r"(?<=\d),(?=\d)", ".", m[int(x[1])]), en)
+                    return
+            faltan.append(f'"{v}" ({ruta})')
+    for archivo, quedan in conf.get("datos", {}).items():
+        mirar(json.loads((sitio / "datos" / archivo).read_text(encoding="utf-8")), "", quedan)
+    if faltan:
+        faltan = list(dict.fromkeys(faltan))
+        raise FallaIngles(f'{pid}: sus datos tienen {len(faltan)} textos sin inglés en "datos" de textos.json: ' + "; ".join(faltan[:60]))
+    return out
+
+
+def _herramienta(pid, conf, T, sitio, usados):
+    """El inglés de una herramienta con programa propio, en un solo archivo (sitio/en/partes/<página>.js): scripts/en/herramienta.js con el inglés de sus
+    datos y los textos de cada uno de sus programas ("programas" de la página: scripts/<programa>.js y scripts/en/herramientas/<programa>.js). Da el texto
+    y su huella. Frena si las claves del inglés no son las del castellano (scripts/claves_herramientas.mjs)."""
+    import subprocess
+    import tempfile
+    for p in conf["programas"]:
+        if not (JS_EN / "herramientas" / f"{p}.js").exists():
+            raise FallaIngles(f"{pid}: falta scripts/en/herramientas/{p}.js, el inglés de scripts/{p}.js")
+    t = "".join([_js("herramienta.js", {"__DATOS__": _datos_en(pid, conf, T, sitio, usados)})[0]] + [_js(f"herramientas/{p}.js")[0] for p in conf["programas"]])
+    with tempfile.TemporaryDirectory() as d:
+        en = Path(d) / f"{pid}.js"
+        en.write_text(t, encoding="utf-8", newline="\n")
+        r = subprocess.run(["node", str(RAIZ / "scripts" / "claves_herramientas.mjs"), str(en), *(str(RAIZ / "scripts" / f"{p}.js") for p in conf["programas"])],
+                           capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise FallaIngles(f"{pid}: el inglés de la herramienta no tiene las mismas claves que el castellano: {(r.stderr or r.stdout).strip()[:3000]}")
+    return t, hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
+
+
 def _breves(T, resumen):
     """La pregunta y la descripción en inglés de las fichas de "Datos breves" (Artículos), que la página toma de la lista BREVES de datina.js."""
     js = DATINA.read_text(encoding="utf-8")
@@ -296,7 +345,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
     viejos += _js_viejos(T)
     viejos += _dist_viejos(T)
     viejos += _leyes_viejas(T, resumen)
-    hechas = []
+    hechas, datos_usados = [], set()
     for pid, conf in T["paginas"].items():
         if pid not in paginas_es:
             raise FallaIngles(f"textos.json tiene la página {pid}, que 03 no armó")
@@ -385,6 +434,16 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
             if h.count('<script src="../consulta-ia.js?v=') != 1:
                 raise FallaIngles("consulta-ia: no se encontró su código (consulta-ia.js)")
             h = h.replace('<script src="../consulta-ia.js?v=', f'<script src="partes/consulta-ia.js?v={v}" defer></script>\n<script src="../consulta-ia.js?v=', 1)
+        # una herramienta con programa propio ("programas"): su inglés, antes que el primero de sus programas
+        if "programas" in conf:
+            guiones = [f'<script src="../{p}.js?v=' for p in conf["programas"]]
+            if any(h.count(g) != 1 for g in guiones) or sorted(guiones, key=h.index) != guiones:
+                raise FallaIngles(f'{pid}: la página no pide una vez cada uno de sus "programas", en ese orden: {conf["programas"]}')
+            if (en / "partes" / f"{pid}.js").exists() or pid in partes:
+                raise FallaIngles(f"{pid}: ya hay un partes/{pid}.js en inglés, y la herramienta usa ese nombre")
+            t, v = _herramienta(pid, conf, T, sitio, datos_usados)
+            (en / "partes" / f"{pid}.js").write_text(t, encoding="utf-8", newline="\n")
+            h = h.replace(guiones[0], f'<script src="partes/{pid}.js?v={v}" defer></script>\n{guiones[0]}', 1)
         for p in partes:
             t, v = _js(f"partes/{p}.js", marcas_partes.get(p))
             (en / "partes" / f"{p}.js").write_text(t, encoding="utf-8", newline="\n")
@@ -393,6 +452,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
             raise FallaIngles(f"{pid}: no se encontró datina.js")
         h = h.replace('<script src="../datina.js?v=', "\n".join(guion) + '\n<script src="../datina.js?v=', 1)
         hechas.append((pid, h))
+    viejos += [f'datos: "{v[:80]}" ya no está en los datos de ninguna herramienta' for v in sorted(set(T["datos"]) - datos_usados)]
     # los enlaces a una página que ya está en inglés quedan en inglés: las demás llevan a la castellana
     ids = {p for p, _ in hechas}
     for pid, h in hechas:
@@ -718,6 +778,9 @@ def huellas_js(T):
         # una parte que comparten varias páginas (la de la Corte Suprema): la huella va en cada una
         for p in conf.get("partes", []):
             h[f"parte.{p}"] = huella((RAIZ / "scripts" / "partes" / f"{p}.js").read_text(encoding="utf-8").replace("\r\n", "\n"))
+        # los programas de una herramienta, enteros
+        for p in conf.get("programas", []):
+            h[f"programa.{p}"] = huella((RAIZ / "scripts" / f"{p}.js").read_text(encoding="utf-8").replace("\r\n", "\n"))
         for k in conf.get("js", []):
             if k not in ent:
                 raise FallaIngles(f'{pid}: "js" nombra {k}, que no está en datina.js')
@@ -959,7 +1022,7 @@ def _creditos(lista):
 def _resto(h, pid, conf, T, cruda, viejos):
     """Lo que la página tiene fuera de las fichas: la barra, los menús, las migas, el título y la bajada, "En cifras" (su silueta), "Para
     entender los datos", "Seguí explorando" y el pie. Cada texto y cada atributo que se lee (aria-label, title, placeholder, alt,
-    data-corta) pasa al inglés: los de la página, por la huella del castellano ("textos" de la página en textos.json), los de todas, por su
+    data-corta y, en los menús de la barra, data-etq y data-ver) pasa al inglés: los de la página, por la huella del castellano ("textos" de la página en textos.json), los de todas, por su
     castellano ("comun"), y los de "Para entender los datos", por _explicador. Uno que no tiene inglés frena el armado."""
     comun = T["comun"]
     titulos_art = {hu: en for hu, en in T.get("articulos", {}).values()}
@@ -1045,13 +1108,14 @@ def _resto(h, pid, conf, T, cruda, viejos):
         en = ingles(m[2], m[1])
         return m[0] if en is None else f'{m[1]}="{html.escape(en)}"'
     cuerpo = re.sub(r'\b(aria-label|aria-roledescription|title|placeholder|alt|data-corta)="([^"]+)"', atributo, cuerpo)
+    # y, en los menús de la barra, lo que menu-b.js lee de cada fila y de su columna para armar la ficha (data-ver también es una clave en otras partes)
+    cuerpo = re.sub(r'<(?:a class="mn-item|aside class="mn-lado)[^>]*>', lambda m: re.sub(r'\b(data-etq|data-ver)="([^"]+)"', atributo, m[0]), cuerpo)
     if faltan:
         raise FallaIngles(f"{pid}: textos sin inglés fuera de las fichas ({len(faltan)}): " + "; ".join(faltan[:80]) +
                           ' (van en "comun" de textos.json, o en "textos" de la página con su huella: python scripts/ingles.py --pagina ' + pid + ")")
-    # las partes de los destinos de Rutas en el menú Temas (menús en cajas, 30 de noviembre de 2026): 03 las escribe con coma decimal
-    cuerpo = re.sub(r'<span class="mx-partes">.*?</span></span>', lambda m: re.sub(r"<b>(\d+),(\d)%</b>", r"<b>\1.\2%</b>", m[0]), cuerpo, flags=re.S)
-    # y los gráficos chicos de las tarjetas de los menús (el último artículo y V-Dem, 1 de diciembre de 2026): las cifras con coma decimal
-    cuerpo = re.sub(r'<svg class="mx-graf.*?</svg>', lambda m: re.sub(r">(\d+),(\d+)(%?)<", r">\1.\2\3<", m[0]), cuerpo, flags=re.S)
+    # las fichas de los menús que escribe 03 (Rutas, V-Dem y el último artículo, "Menú B", 29 de diciembre de 2026): las cifras con coma decimal
+    cuerpo = re.sub(r'<a class="mn-ficha[^"]*" id="mn-f-(?:rutas|democracia|ultimo)".*?</a>', lambda m: re.sub(r">(\d+),(\d+)(%?)<", r">\1.\2\3<", m[0]),
+                    cuerpo, flags=re.S)
     cuerpo = re.sub(r"<\x00(\d+)\x00>", lambda m: guardado[int(m[1])], cuerpo)
     return cabeza + cuerpo
 
@@ -1138,7 +1202,7 @@ if __name__ == "__main__":
         faltan = {}
         preg = {f["h2"][0] for f in T["fichas"].values() if isinstance(f, dict) and "h2" in f}
         cuerpo = re.sub(r'<button type="button" data-g="\w+"[^>]*>[^<]*</button>', "<x>", cuerpo)
-        for s in re.findall(r">([^<]+)<", cuerpo) + re.findall(r'\b(?:aria-label|aria-roledescription|title|placeholder|alt|data-corta)="([^"]+)"', cuerpo):
+        for s in re.findall(r">([^<]+)<", cuerpo) + re.findall(r'\b(?:aria-label|aria-roledescription|title|placeholder|alt|data-corta|data-etq)="([^"]+)"', cuerpo):
             t = html.unescape(s.strip())
             if t and not re.fullmatch(r"[\W\d_]*", t) and t not in _COMO_ESTA and t not in explic and t not in T["comun"] \
                     and huella(t) not in preg and huella(t) not in {hu for hu, _ in T["paginas"].get(pid, {}).get("textos", [])} and not any(re.fullmatch(p, t) for p, _ in T.get("comun_patrones", [])):

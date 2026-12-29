@@ -21,6 +21,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
+import { HERRAMIENTAS_ENCUESTAS, recorrerEncuestas } from "./recorrido_encuestas.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
 const TEXTOS = JSON.parse(readFileSync(fileURLToPath(new URL("./en/textos.json", import.meta.url)), "utf8"));
@@ -317,6 +318,18 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       if (extraPrevia[n]?.es && extraPrevia[n]?.en && extraPrevia[n].es !== extraPrevia[n].en) errores.push(`Catálogo: la vista previa de ${n} no trae lo mismo en los dos idiomas`);
     }
     await p.eval(`document.getElementById("cat-limpiar").click()`);
+  }
+  // Salud democrática y Mapa de creencias (29 de diciembre de 2026): cada vista, pregunta, encuesta, período, punto y año, y la tabla, con las cifras de
+  // cada estado. (Sin la provincia guardada nada más: no la usan.) Los años de un período no son un número negativo, y las cantidades que el castellano
+  // escribe con letras, o la escala que el inglés aclara, van iguales en los dos
+  const enc = HERRAMIENTAS_ENCUESTAS[url.split("?")[0].split("/").pop()];
+  if (enc && completo !== "sin-cifras") {
+    const estados = await recorrerEncuestas(p, enc), igual = t => t.replace(/(\d)[-–](?=\d)/g, "$1 ").replace(/\btrece puntos\b/, "13 puntos").replace(/\bseis puntos\b/, "6 puntos")
+      .replace(/\bCC\sBY(-\w+)*\s4\.0\b/g, "")
+      .replace(/5 to 7 on a scale of 1 to 7\) that/, "5 to 7 of 7) that");
+    if (!(await p.eval(`document.getElementById("${enc}-falla").hidden`))) errores.push("la herramienta muestra su aviso de falla");
+    if (estados.length < 300) errores.push(`el recorrido dio ${estados.length} estados: la herramienta no se armó entera`);
+    for (const {k, textos} of estados) { textos.forEach(t => vistos.add(t.normalize("NFC"))); cifras[k] = {clave: "", graf: [], tabla: textos.map(igual)}; }
   }
   // Consultas con IA: la pregunta del enlace y el aviso de una pregunta corta (sin mandar nada). Las respuestas y los errores, en prueba_consulta_ia_pagina.mjs
   if (await p.eval(`!!document.getElementById("ia-form")`)) {
@@ -631,6 +644,11 @@ for (const pid of PAGS) {
     "consulta-ia": ["¿cuánto se gana en Neuquén?"],
     "usar-datos": [".metadata.json", "https://datina.com.ar/datos/catalogo.json", "https://datina.com.ar/api/datos", "https://datina.com.ar/api/mcp", `${B}en/trabajo#f-salarios`]};
   (LITERALES[pid] || []).forEach(x => lugares.add(x));
+  // las encuestas, los organismos y las citas de los trabajos académicos, que quedan como se publicaron
+  if (pid in HERRAMIENTAS_ENCUESTAS) {
+    ["Latinobarómetro", "LAPOP", "Pew", "CONICET", "CEIL-CONICET", "V-Dem", "AMBA", "AMBA:", "Pew Research Center", "V-Dem (CSV)", "CEIL-CONICET (CSV)", "Sociedad y Religión"].forEach(x => lugares.add(x));
+    JSON.parse(readFileSync(join(SITIO, "datos", `${pid.replace(/-/g, "_").replace("mapa_de", "mapa")}.json`), "utf8")).notas.forEach(n => n.citas.forEach(([c]) => lugares.add(c.normalize("NFC"))));
+  }
   // el Catálogo: los nombres de los archivos, y los de un registro y una revista que van en castellano dentro de su fuente
   if (pid === "catalogo") { JSON.parse(readFileSync(join(SITIO, "datos", "catalogo.json"), "utf8")).tablas.forEach(t => lugares.add(`${t.tabla}.csv`));
     ["Registro de las Personas", "Notas de Población", "¿Cómo Votó?", "Consejo del Salario", "calendario_indec", "elecciones_oficiales_totales", "Juntos por el Cambio", "Otros servicios (confidencial)", "Sin país informado", "en_duda", "BAS (British Antarctic Survey)",

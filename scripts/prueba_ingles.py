@@ -245,6 +245,9 @@ def controles(problemas):
         # frenan con un autor o una licencia de forma nueva, con otra forma de línea, con una ficha del calendario sin su pregunta y sin el <base> de la 404
         # (sin los botones del idioma y del modo nocturno, que 03 pone después del inglés)
         nos, conf_nos = re.sub(r'<a class="idioma-btn".*?</a>', "", noche.PUESTO.sub("", (SITIO / "nosotros.html").read_text(encoding="utf-8")), flags=re.S), T["paginas"]["nosotros"]
+        # y sin lo que scripts/texto_en_html.mjs escribe en las fichas de los menús ("Menú B"): ingles.py las recibe vacías, y en inglés llevan las de su portada
+        nos = re.sub(r'(<a class="mn-ficha[^"]*" id="mn-f-(?!rutas"|democracia"|ultimo")[^>]*>).*?</a>', r"\1</a>", nos, flags=re.S)
+        nos = re.sub(r' data-txt="[^"]*"', "", re.sub(r'(<span class="mn-ficha__txt">)[^<]*(?=</span><span class="pb-pie">)', r"\1", nos))
         una = re.search(r'<li>([^<]+): <a href="[^"]+" target="_blank" rel="noopener">([^<]+)</a>, ', nos)
         otro = lambda x: nos.replace(una[0], x, 1)
         sin_cal = {**T, "fichas": {**T["fichas"], "f-emae": {k: v for k, v in T["fichas"]["f-emae"].items() if k != "h2"}}}
@@ -271,6 +274,95 @@ def controles(problemas):
                     problemas.append(f"{nombre}: frenó por otra cosa: {str(e)[:200]}")
         if not any(huella_parrafo == hu for huella_parrafo in (ingles.huella(t) for t in re.findall(r"<p>([^<]+)</p>", h))):
             problemas.append(f"el párrafo {hu} de la historia ({c_hist}) no se encontró en provincia.html con su huella")
+        # las herramientas con programa propio (29 de diciembre de 2026): con lo de hoy pasan y no sobra ningún texto de los datos, y frenan con un texto de
+        # los datos sin inglés o que cambió, con una clave de más o de menos en el inglés, con una función que pide otros datos y sin el archivo del inglés.
+        # Y si su programa cambia, el inglés queda viejo
+        con_programa = {p: c for p, c in T["paginas"].items() if "programas" in c}
+        usados = set()
+        for pid, conf in con_programa.items():
+            try:
+                t_en = ingles._herramienta(pid, conf, T, SITIO, usados)[0]
+                hechos += 1
+            except ingles.FallaIngles as e:
+                problemas.append(f"con lo de hoy, la herramienta {pid} no pasa: {str(e)[:300]}")
+                continue
+            if "__DATOS__" in t_en or re.search(r'"datos/', t_en):
+                problemas.append(f"{pid}: el inglés de la herramienta quedó sin sus datos, o pide un archivo por su cuenta")
+            # la actualización automática (DATINA_INGLES_TOLERANTE): si un texto de los datos cambia, sitio/en/ queda como estaba y lee los datos nuevos. El
+            # archivo de hoy, corrido en Node, tiene que dar el inglés de un texto conocido, el castellano de uno que no conoce (nunca "undefined") y avisarlo
+            conocido = next(k for k in T["datos"] if json.dumps(k, ensure_ascii=False) in t_en)
+            prog_js = tmp / f"dato_{pid}.js"
+            prog_js.write_text("globalThis.window = globalThis; const avisos = []; console.error = x => avisos.push(x);\n" + t_en +
+                               f"\nconst H = DATINA_HERR.usar('nada', {{}}); DATINA_HERR.en('nada', {{}}); const {{dato}} = DATINA_HERR.usar('nada', {{}});\n"
+                               f"console.log(JSON.stringify([H, dato({json.dumps(conocido)}), dato('Una nota nueva sin traducir'), avisos.filter(a => a.includes('Una nota nueva')).length]));", encoding="utf-8")
+            r = __import__("subprocess").run(["node", str(prog_js)], capture_output=True, text=True, encoding="utf-8")
+            sale = json.loads(r.stdout) if r.returncode == 0 else r.stderr[-300:]
+            if sale == [None, T["datos"][conocido], "Una nota nueva sin traducir", 1]:
+                hechos += 1
+            else:
+                problemas.append(f"{pid}: con un texto de los datos sin inglés, la página no muestra el castellano: {sale}")
+            archivo = next(iter(conf["datos"]))
+            otro_sitio = tmp / f"sitio_{pid}"
+            (otro_sitio / "datos").mkdir(parents=True)
+            d = json.loads((SITIO / "datos" / archivo).read_text(encoding="utf-8"))
+            d["preguntas"][0][2] += " (otra redacción)"
+            (otro_sitio / "datos" / archivo).write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+            una = next(k for k in T["datos"] if k in json.dumps(json.loads((SITIO / "datos" / archivo).read_text(encoding="utf-8")), ensure_ascii=False))
+            sin_una = {**T, "datos": {k: v for k, v in T["datos"].items() if k != una}}
+            casos = [("un texto de los datos que cambió", lambda: ingles._herramienta(pid, conf, T, otro_sitio, set()), "otra redacción"),
+                     ("un texto de los datos sin inglés", lambda: ingles._herramienta(pid, conf, sin_una, SITIO, set()), una)]
+            prog = conf["programas"][-1]
+            for nombre, cambio, dice in [
+                    ("una clave de menos", lambda x: re.sub(r"\n\s*cargados: [^\n]*", "", x, count=1), "cargados: sin inglés"),
+                    ("una clave de más", lambda x: x.replace("cargados:", "de_mas: 1, cargados:", 1), "de_mas"),
+                    ("una función que pide más datos", lambda x: x.replace("kCambio: a =>", "kCambio: (a, b) =>", 1).replace("argentina: a =>", "argentina: (a, b) =>", 1), "pide 2 datos"),
+                    ("una lista más corta", lambda x: re.sub(r'(columnas: \[)"Survey", ', r"\1", x, count=1), "tiene 4 y no 5"),
+                    ("el archivo del inglés que falta", None, f"falta scripts/en/herramientas/{prog}.js")]:
+                carpeta = tmp / f"en_{pid}_{len(casos)}"
+                (carpeta / "herramientas").mkdir(parents=True)
+                shutil.copy(ingles.JS_EN / "herramienta.js", carpeta)
+                for p in conf["programas"]:
+                    x = (ingles.JS_EN / "herramientas" / f"{p}.js").read_text(encoding="utf-8")
+                    if p == prog:
+                        if cambio is None:
+                            continue
+                        y = cambio(x)
+                        if y == x:
+                            problemas.append(f"{nombre} ({prog}): la prueba no encontró qué romper")
+                        x = y
+                    (carpeta / "herramientas" / f"{p}.js").write_text(x, encoding="utf-8")
+
+                def con_carpeta(c=carpeta):
+                    de_verdad, ingles.JS_EN = ingles.JS_EN, c
+                    try:
+                        ingles._herramienta(pid, conf, T, SITIO, set())
+                    finally:
+                        ingles.JS_EN = de_verdad
+                casos.append((nombre, con_carpeta, dice))
+            for nombre, f, dice in casos:
+                try:
+                    f()
+                    problemas.append(f"{pid}, {nombre}: el control no frenó")
+                except ingles.FallaIngles as e:
+                    if dice in str(e):
+                        hechos += 1
+                    else:
+                        problemas.append(f"{pid}, {nombre}: frenó por otra cosa: {str(e)[:300]}")
+            # el programa castellano que cambia: otra huella que la anotada
+            anotadas = json.loads(ingles.HUELLAS.read_text(encoding="utf-8"))
+            anotadas[pid][f"programa.{prog}"] = "00000000"
+            h_tmp = tmp / f"huellas_{pid}.json"
+            h_tmp.write_text(json.dumps(anotadas), encoding="utf-8")
+            de_verdad, ingles.HUELLAS = ingles.HUELLAS, h_tmp
+            try:
+                if f"{pid}.programa.{prog}" in ingles._js_viejos(T):
+                    hechos += 1
+                else:
+                    problemas.append(f"{pid}: el control del inglés viejo no vio que cambió scripts/{prog}.js")
+            finally:
+                ingles.HUELLAS = de_verdad
+        if con_programa and set(T["datos"]) - usados:
+            problemas.append(f'"datos" de textos.json tiene textos que ninguna herramienta usa: {sorted(set(T["datos"]) - usados)[:5]}')
         # el inglés viejo de lo que escribe el código: un texto de una cifra destacada que cambia
         if ingles._js_viejos(T):
             problemas.append("con el castellano de hoy hay inglés viejo: " + ", ".join(ingles._js_viejos(T)))
