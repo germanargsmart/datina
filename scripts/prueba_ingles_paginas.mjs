@@ -77,7 +77,7 @@ await p.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-m
 
 // lo que se ve: los textos (sin los resultados de la lupa ni los nombres de los documentos de las fuentes), los cuadros y los atributos
 const JUNTAR = `(() => {
-  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, #tendencias [lang="es"], script, style');
+  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, #tendencias [lang="es"], .creditos li, script, style');
   const t = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !fuera(n.parentElement) && n.parentElement.getClientRects().length) t.push(s); }
@@ -114,7 +114,7 @@ const CIFRAS = id => `(async () => {
 // los números de un texto, con el formato de cada idioma
 // los ejes cortos del inglés ("600K", "1.2M") valen lo mismo que "600 mil" y "1,2 M", y las palabras de cada idioma ("737 mil millones" y
 // "737 billion", "1.292 mil" y "1,292 thousand", "2,5 billones" y "2.5 trillion") valen lo mismo
-const numeros = (s, idioma) => [...String(s).replace(/\d+\.[ªº]|\d+(st|nd|rd|th)\b/g, " ").matchAll(/[−-]?\d[\d.,]*(\s*(?:mil millones\b|mil\b|millones\b|millón\b|billones\b|billón\b|million\b|billion\b|trillion\b|thousand\b)|\s?[KM](?![\p{L}\d]))?/gu)].map(m => {
+const numeros = (s, idioma) => [...String(s).replace(/\d+\.[ªº]|\d+°(?= grado)|\d+(st|nd|rd|th)\b/g, " ").matchAll(/[−-]?\d[\d.,]*(\s*(?:mil millones\b|mil\b|millones\b|millón\b|billones\b|billón\b|million\b|billion\b|trillion\b|thousand\b)|\s?[KM](?![\p{L}\d]))?/gu)].map(m => {
   let t = m[0].replace(/\s*(mil millones|mil|millones|millón|billones|billón|million|billion|trillion|thousand|K|M)$/, "").replace("−", "-");
   t = idioma === "es" ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
   let v = parseFloat(t);
@@ -242,6 +242,85 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       await espera(400); await cuadro("#f-indice .grafico g.f"); await estado("ix-" + w.join(""), IX);
     }
     await p.eval(`document.getElementById("ix-reset").click()`); await espera(400); await cuadro("#f-indice .grafico g.f"); await estado("ix-iguales", IX);
+  }
+  // Sobre nosotros (29 de diciembre de 2026): los créditos de las imágenes, abiertos. Los nombres de las personas, los clubes y los autores se escriben
+  // igual en los dos idiomas, así que cada línea se mira aparte y no con los demás textos: en inglés, el nombre, el autor (sin lo que 03 escribe en
+  // castellano) y una licencia de la lista, y tantas líneas como en castellano
+  const cred = await p.eval(`(() => { const d = [...document.querySelectorAll("details.creditos")]; d.forEach(x => { x.open = true; });
+    return d.map(x => [...x.querySelectorAll("li")].map(l => [l.textContent, l.querySelector("a").textContent])); })()`);
+  if (cred.length) {
+    await juntar();
+    cred.forEach((l, i) => { cifras[`creditos-${i}`] = {clave: String(l.length), graf: [], tabla: []}; });
+    if (idioma === "en") cred.flat().map(x => x.map(y => y.replace(/\u00a0/g, " "))).forEach(([t, autor]) => {
+      const lic = t.slice(t.indexOf(": " + autor + ", ") + autor.length + 4);
+      if (!/^(public domain|free use with attribution|CC0|CC BY(-SA)? \d\.\d( [a-z]{2})?)$/.test(lic) || /desconocido|registrada por|obra derivada|fotógrafo|autor sin/.test(t) || /Todo el país|^CABA/.test(t))
+        errores.push(`créditos: «${t.slice(0, 160)}» no quedó en inglés`);
+    });
+  }
+  // Contacto: el formulario con la ficha de "Report an error", cada aviso y el respaldo. Sin mandar nada: las respuestas de la función son de ejemplo, y no
+  // se prueba la que abre el programa de correo
+  if (await p.eval(`!!document.getElementById("form-correo")`)) {
+    await p.ir(url + (url.includes("?") ? "&" : "?") + "ficha=f-salarios&p=" + encodeURIComponent(idioma === "en" ? "Where is pay higher?" : "¿Dónde se gana más?"), 1200); await juntar();
+    for (const e of ["mensaje_corto", "mensaje_largo", "correo", "demasiado_rapido", ""]) {
+      await p.eval(`(async () => { window.fetch = async () => ({ok: ${!e}, status: ${e ? 400 : 200}, json: async () => (${JSON.stringify(e ? {error: e} : {ok: true})})});
+        const f = document.getElementById("form-correo"); f.querySelector(".form-respaldo").hidden = false; f.querySelector("textarea").value = "123456789012345678901234567890";
+        f.requestSubmit(); await new Promise(r => setTimeout(r, 200)); })()`);
+      if (e && !await p.eval(`document.querySelector("#form-correo .form-estado").textContent.trim()`)) errores.push(`Contacto: sin aviso para ${e}`);
+      await juntar();
+    }
+    if (!await p.eval(`!document.getElementById("correo-gracias").hidden`)) errores.push("Contacto: no se ve el agradecimiento");
+  }
+  // Usar los datos: todas las fechas del calendario
+  if (await p.eval(`!!document.getElementById("cal-datos")`)) {
+    await p.eval(`document.querySelector("#cal-datos + .ver-mas")?.click()`); await juntar();
+    if (completo !== "sin-cifras") cifras["calendario"] = {clave: "", graf: [], tabla: await p.eval(`[...document.querySelectorAll("#cal-datos li")].map(l => l.querySelector(".cal-fecha").textContent + " " + l.querySelector(".cal-inf").textContent)`)};
+  }
+  // Cruces (29 de diciembre de 2026): sus tres pestañas, cada una con el panel a la vista (con el panel escondido no dibuja). La dispersión, con
+  // cada indicador en los dos ejes en tres combinaciones (las frases de la lectura cambian con la fuerza, el valor p, los períodos y la
+  // jurisdicción que más pesa), los logaritmos, el tamaño, lo que queda fuera del cálculo, el cuadro de un punto y los años. La matriz, con el
+  // cuadro de sus celdas. Y la regresión, sin variables, con una, con cuatro, con una quinta y con dos que miden lo mismo. (NO_CIFRAS:
+  // lo que un idioma escribe con números y el otro con letras: "6° grado", "segundo trimestre" y "doce meses")
+  if (await p.eval(`!!document.getElementById("cx-x")`)) {
+    const CX_LEER = `const NO_CIFRAS = /\\b6°|\\bQ[1-4]\\b|\\bin 12 months\\b/g, f = document.getElementById("f-cruces"), t = window.__cx ||= {textos: new Set(), cifras: []};
+      const CX = "#cx-stats b, #cx-stats .aclara, #cx-lectura, #cx-residuos li, #cx-fuentes, #cx-tabla td, #cx-tabla th, #cx-anio-v, #cx-play, #cx-fuera-estado, .cx-r, #cm-matriz-nota, #cm-lectura, #cm-tabla td, #cm-tabla th, #cm-aviso, #tip";
+      const leer = () => { const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && n.parentElement.getClientRects().length) t.textos.add(s); }
+        f.querySelectorAll("[aria-label], optgroup[label]").forEach(e => t.textos.add(e.getAttribute("aria-label") || e.label));
+        [...f.querySelectorAll(CX), document.getElementById("tip")].filter(e => e && (e.id !== "tip" || e.classList.contains("on")) && e.getClientRects().length).forEach(e => t.cifras.push(e.textContent.replace(NO_CIFRAS, "")));
+        f.querySelectorAll(".cx-punto, .cx-celda").forEach(e => t.cifras.push(e.getAttribute("aria-label").replace(NO_CIFRAS, "")));
+        const c = document.getElementById("tip"); if (c?.classList.contains("on")) { const v = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); for (let n; (n = v.nextNode());) if (n.nodeValue.trim()) t.textos.add(n.nodeValue.trim()); } };
+      const $i = id => document.getElementById(id), poner = (id, v) => { $i(id).value = v; $i(id).dispatchEvent(new Event("change", {bubbles: true})); };
+      const marcar = (id, v) => { if ($i(id).checked !== v) $i(id).click(); }, pausa = ms => new Promise(r => setTimeout(r, ms));`;
+    // cada paso guarda lo que leyó en la página y lo entrega al final, con su nombre
+    const paso = async (nombre, js) => {
+      const r = await p.eval(`(async () => { window.__cx = null; ${CX_LEER} ${js}; return {textos: [...t.textos], cifras: t.cifras}; })()`);
+      if (!r.cifras.length) errores.push(`Cruces, ${nombre}: no se leyó nada`);
+      r.textos.forEach(s => vistos.add(s.normalize("NFC")));
+      if (completo !== "sin-cifras") cifras[`cx-${nombre}`] = {clave: "", graf: [], tabla: r.cifras};
+    };
+    await p.eval(`document.getElementById("tab-cx-disp").click()`); await espera(400);
+    for (const k of [1, 7, 23]) await paso(`pares-${k}`, `const ids = [...$i("cx-x").options].map(o => o.value);
+      for (let i = 0; i < ids.length; i++) { poner("cx-x", ids[i]); poner("cx-y", ids[(i + ${k}) % ids.length]); leer(); if (i % 8 === 0) await pausa(0); }`);
+    await paso("log", `poner("cx-x", "densidad"); poner("cx-y", "robos"); marcar("cx-logx", true); leer(); marcar("cx-logy", true); leer(); marcar("cx-logx", false); leer(); marcar("cx-logy", false); marcar("cx-tam", true); leer(); marcar("cx-tam", false)`);
+    await paso("punto", `for (const q of [...f.querySelectorAll(".cx-punto")].slice(0, 24)) { q.dispatchEvent(new PointerEvent("pointerenter", {pointerType: "mouse"})); leer(); }`);
+    await paso("fuera", `const punto = i => f.querySelectorAll(".cx-punto")[i].dispatchEvent(new MouseEvent("click", {bubbles: true}));
+      $i("cx-caba").click(); await pausa(100); leer(); for (let i = 1; i < 21; i++) { const q = [...f.querySelectorAll(".cx-punto")].find(e => !/2 2/.test(e.querySelector("circle").getAttribute("stroke-dasharray") || "")); q.dispatchEvent(new MouseEvent("click", {bubbles: true})); if (i < 3 || i > 17) leer(); }
+      f.querySelector("#cx-fuera-lista .dx-quitar").click(); leer(); $i("cx-reponer").click(); leer()`);
+    // los años: la barra pide la tabla de las series, que tarda en llegar
+    for (const [x, y] of [["natalidad", "mortalidad_infantil"], ["homicidios", "robos"], ["autonomia_fiscal", "exportaciones"]]) await paso(`anios-${x}`, `poner("cx-x", "${x}"); poner("cx-y", "${y}"); leer();
+      const a = $i("cx-anio"), v = Math.round((+a.min + +a.max) / 2); a.value = v; a.dispatchEvent(new Event("input", {bubbles: true}));
+      for (let k = 0; k < 80 && $i("cx-anio-v").textContent !== String(v); k++) await pausa(100);
+      if ($i("cx-anio-v").textContent !== String(v)) throw new Error("los años de Cruces no llegaron"); leer();
+      $i("cx-play").click(); await pausa(60); leer(); $i("cx-play").click(); leer(); $i("cx-ultimo").click(); await pausa(60); leer()`);
+    await p.eval(`document.getElementById("tab-cx-matriz").click()`); await espera(600);
+    await paso("matriz", `leer(); const cs = [...f.querySelectorAll(".cx-celda")]; for (let i = 0; i < cs.length; i += 41) { cs[i].dispatchEvent(new PointerEvent("pointerenter", {pointerType: "mouse"}));
+      t.cifras.push($i("tip").textContent.replace(NO_CIFRAS, "")); $i("tip").innerHTML.split(/<[^>]*>/).forEach(s => s.trim() && t.textos.add(s.trim())); }`);
+    await p.eval(`document.getElementById("tab-cx-multi").click()`); await espera(600);
+    await paso("multi", `const xs = v => { f.querySelectorAll("#cm-x input").forEach(i => i.checked && i.click()); v.forEach(k => f.querySelector('#cm-x input[value="' + k + '"]').click()); };
+      for (const [y, v] of [["mortalidad_infantil", []], ["mortalidad_infantil", ["madres_adolescentes"]], ["mortalidad_infantil", ["densidad"]], ["aprender_mat", ["madres_adolescentes", "nbi", "empleo_privado", "autos"]],
+        ["homicidios", ["protegida", "turistas_eti"]], ["autos", ["empleo_privado", "madres_adolescentes"]], ["homicidios", ["sin_cobertura", "pct_pob_solo_cobertura_publica"]], ["salario", ["empleo_privado", "regalias", "exportaciones", "autos", "densidad"]]]) { xs([]); poner("cm-y", y); xs(v); leer(); }
+      // y cada indicador, a explicar con el que le sigue
+      const ids = [...$i("cm-y").options].map(o => o.value); xs([]); for (let i = 0; i < ids.length; i += 3) { poner("cm-y", ids[i]); xs([ids[(i + 5) % ids.length], ids[(i + 11) % ids.length]]); leer(); }`);
+    await p.eval(`document.getElementById("tab-cx-disp").click()`); await espera(300); await juntar();
   }
   // la portada: la tarjeta del mapa de dos provincias con una aclaración por un dato distorsionado (CABA y Neuquén), con sus cifras, las cifras
   // de los datos destacados (la de arriba y las de las filas) y el buscador del encabezado
@@ -475,6 +554,11 @@ for (const pid of PAGS) {
       .forEach(g => Object.values(g.properties || {}).forEach(v => typeof v === "string" && v.length > 3 && /\p{L}/u.test(v) && lugares.add(v.normalize("NFC"))));
     ["UCR", "Justo José de Urquiza", "PAN", "Concordancia", "La Libertad Avanza", "Boletín Oficial", "InfoLEG", "Casa Rosada", "Vaca Muerta"].forEach(x => lugares.add(x));
   }
+  // Cruces, Nosotros, Usar los datos y Contacto: las medidas que se llaman igual en los dos idiomas, los nombres de archivos, las direcciones para programas, el correo, la fuente ¿Cómo Votó? (con su traducción al
+  // lado) y la dirección de la cita de ejemplo, que acá es la del servidor de la prueba
+  const LITERALES = {cruces: ["R²", "VIF", "Variable", "¿Cómo Votó?"], nosotros: ["tabla_larga.csv", ".metadata.json", "datos/empleo_provincias.metadata.json", "¿Cómo Votó?"], contacto: ["contacto@datina.com.ar"],
+    "usar-datos": [".metadata.json", "https://datina.com.ar/datos/catalogo.json", "https://datina.com.ar/api/datos", "https://datina.com.ar/api/mcp", `${B}en/trabajo#f-salarios`]};
+  (LITERALES[pid] || []).forEach(x => lugares.add(x));
   // Curiosidades: las búsquedas de ejemplo que la línea de estado nombra
   if (pid === "curiosidades") BUSQUEDAS.forEach(x => { lugares.add(x.titulo); (x.noticias || []).forEach(n => lugares.add(n.fuente)); });
   if (pid === "politica") RESUMEN.elecciones.forEach(e => e.candidatos.forEach(c => [c.c, c.fuerza, ...(c.listas || []).map(l => l.n)]
@@ -533,7 +617,10 @@ for (const pid of PAGS) {
     for (const k of ["clave", "graf", "tabla"]) {
       const a = (Array.isArray(c[k]) ? c[k] : [c[k]]).flatMap(x => numeros(x, "es")).sort((x, y) => x - y);
       const b = (Array.isArray(e[k]) ? e[k] : [e[k]]).flatMap(x => numeros(x, "en")).sort((x, y) => x - y);
-      if (JSON.stringify(a) !== JSON.stringify(b)) { const sa = a.filter(x => !b.includes(x)), sb = b.filter(x => !a.includes(x)); problemas.push(`${pid}: ${id}, ${k}: las cifras no son las mismas (solo en castellano: ${sa.slice(0, 8).join(" ") || "-"}; solo en inglés: ${sb.slice(0, 8).join(" ") || "-"}; ${a.length} y ${b.length} cifras)`); }
+      if (JSON.stringify(a) !== JSON.stringify(b)) { const resta = (u, v) => { const c = new Map(); v.forEach(x => c.set(x, (c.get(x) || 0) + 1)); return u.filter(x => { const n = c.get(x) || 0; if (n) c.set(x, n - 1); return !n; }); }, sa = resta(a, b), sb = resta(b, a);
+        // y el primer texto que no da igual, si los dos idiomas leyeron la misma cantidad
+        const L = Array.isArray(c[k]) && c[k].length === e[k].length ? c[k].findIndex((x, i) => JSON.stringify(numeros(x, "es").sort()) !== JSON.stringify(numeros(e[k][i], "en").sort())) : -1;
+        problemas.push(`${pid}: ${id}, ${k}: las cifras no son las mismas (solo en castellano: ${sa.slice(0, 8).join(" ") || "-"}; solo en inglés: ${sb.slice(0, 8).join(" ") || "-"}; ${a.length} y ${b.length} cifras)${L < 0 ? "" : `, por ejemplo: «${String(c[k][L]).slice(0, 160)}» y «${String(e[k][L]).slice(0, 160)}»`}`); }
     }
   }
   console.log(`${pid}: ${en.vistos.size + enProv.vistos.size} textos en inglés, ${Object.keys(en.cifras).length} fichas con sus cifras, ${Math.round((Date.now() - t0) / 1000)} s`);

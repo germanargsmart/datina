@@ -146,6 +146,17 @@ _PIEZAS = [
     ("hc-club", r'<select id="hc-[ab]" aria-label="([^"]*)">', True),
     ("hc-cambiar", r'<button type="button" class="boton hc-cambiar" id="hc-cambiar" aria-label="([^"]*)">', True),
     ("hc-vs", r'<span aria-hidden="true">(VS)</span>', True),
+    # Cruces (f-cruces, 29 de diciembre de 2026): sus tres vistas, los botones y las opciones de la dispersión, los cartelitos de la evolución y los
+    # rótulos de la regresión. Lo demás lo escribe datina.js (CRUCES_TX, con su inglés en scripts/en/partes/cruces.js)
+    ("cx-vista", r'<button type="button" role="tab" id="tab-cx-[a-z]+"[^>]*>(.*?)</button>', True),
+    ("cx-boton", r'<button type="button" class="(?:boton chico cx-boton|enlace cx-reponer)" id="cx-(?:cambiar|caba|reponer|play|ultimo)"[^>]*>(.*?)</button>', True),
+    ("cx-opcion", r'<label><input type="checkbox" id="cx-(?:tam|logx|logy)"> (.*?)</label>', True),
+    ("cx-rotulo", r'<span class="cx-(?:fuera|sug)-lab"[^>]*>(.*?)</span>', True),
+    ("cx-anio", r'<input type="range" id="cx-anio" aria-label="([^"]*)">', True),
+    ("cx-anio-v", r'<b id="cx-anio-v">(.*?)</b>', True),
+    ("cx-detalle", r'<details class="cx-detalle"><summary>(.*?)</summary>', True),
+    ("cm-que", r'<p class="nota cm-que">(.*?)</p>', True),
+    ("cm-xs", r'<fieldset class="cm-xs"><legend>(.*?)</legend>', True),
 ]
 # los nombres de los clubes de esos selectores (más de cien, los escribe 03) quedan como son: las piezas no los miran. Se tapan con espacios, para
 # que las posiciones de lo demás no cambien
@@ -253,6 +264,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
     (en / "nucleo.js").write_text(nucleo, encoding="utf-8", newline="\n")
     # lo que leen varias páginas en inglés (las cifras destacadas, los indicadores por provincia y los minigráficos): en todas
     comun, v_comun = _js("comun.js")
+    marcas_partes = {"usar-datos": {"__PREGUNTAS__": _preguntas_calendario(T, sitio)}} if "usar-datos" in T["paginas"] else {}
     (en / "comun.js").write_text(comun, encoding="utf-8", newline="\n")
     viejos += _js_viejos(T)
     viejos += _dist_viejos(T)
@@ -320,14 +332,19 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         h = _resto(h, pid, conf, T, cruda, viejos)
         if pid == "inicio":
             h = _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos)
-        h = _cabeza(h, conf, publicar, pid, sitio, url_sitio, T["comun"][_LEMA_ES])
+        # la licencia de Creative Commons, en la página de su resumen en inglés
+        h = h.replace("creativecommons.org/licenses/by/4.0/deed.es", "creativecommons.org/licenses/by/4.0/deed.en")
+        if pid == "404":
+            h = _base_404(h)
+        # (la 404 no se comparte ni se indexa, tampoco en castellano)
+        h = _cabeza(h, conf, publicar and pid != "404", pid, sitio, url_sitio, T["comun"][_LEMA_ES])
         h = _a_la_raiz(h)
         # sus partes en inglés, después de las castellanas y antes de datina.js
         # ("partes_en": una página sin parte castellana propia, con sus textos en datina.js, que igual tiene su parte en inglés: el Laboratorio)
         partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()] + conf.get("partes_en", [])
         guion = [f'<script src="nucleo.js?v={v_nucleo}" defer></script>', f'<script src="comun.js?v={v_comun}" defer></script>']
         for p in partes:
-            t, v = _js(f"partes/{p}.js")
+            t, v = _js(f"partes/{p}.js", marcas_partes.get(p))
             (en / "partes" / f"{p}.js").write_text(t, encoding="utf-8", newline="\n")
             guion.append(f'<script src="partes/{p}.js?v={v}" defer></script>')
         if h.count('<script src="../datina.js?v=') != 1:
@@ -343,11 +360,21 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
             h = re.sub(r'href="\.\./(?=["#?])', 'href="./', h)
         # el botón del idioma, ya con su dirección final (no pasa por las reglas de arriba): a la gemela castellana
         h = _avisar_castellano(h, sitio)
-        h = _boton_idioma(h, "../" + ("" if pid == "inicio" else pid), "es", "Español", "../img/paises/ar.svg", "ESP")
-        if publicar:
+        # (el de la 404, a la portada castellana: la página que se buscaba no existe en ningún idioma)
+        h = _boton_idioma(h, "../" + ("" if pid in ("inicio", "404") else pid), "es", "Español", "../img/paises/ar.svg", "ESP")
+        if publicar and pid != "404":
             h = _hreflang(h, pid, "../", url_sitio)
         (en / ("index.html" if pid == "inicio" else f"{pid}.html")).write_text(h, encoding="utf-8", newline="\n")
     return [p for p, _ in hechas], n_fichas, viejos
+
+
+def _base_404(h):
+    """La 404 en inglés (29 de diciembre de 2026). Cloudflare Pages contesta una dirección que no existe con el 404.html más cercano hacia arriba en las
+    carpetas, así que sitio/en/404.html es la de todo lo que empieza con /en/. Se ve en cualquier dirección (/en/a/b): por eso sus enlaces parten de /en/."""
+    if h.count('<base href="/">\n<meta name="robots" content="noindex">\n') != 1:
+        raise FallaIngles("404: no se encontraron su <base> y su noindex")
+    # el noindex lo vuelve a poner _cabeza, como en las páginas sin publicar
+    return h.replace('<base href="/">\n<meta name="robots" content="noindex">\n', '<base href="/en/">\n', 1)
 
 
 def enlazar_gemelas(sitio, url_sitio=""):
@@ -437,6 +464,25 @@ def _columna_en(c, T):
     return any(re.fullmatch(pat, c) for pat, _ in T["columnas_patrones"])
 
 
+def _col_ficha(T, fid):
+    """Los encabezados propios de la tabla de una ficha ("columnas_ficha"). El nombre de otra ficha en lugar de sus columnas quiere decir "las mismas que
+    esa": Cruces y Ordenar las 24 leen los mismos indicadores (como COL_DE en scripts/en/nucleo.js)."""
+    x = T["columnas_ficha"].get(fid, {})
+    return T["columnas_ficha"][x] if isinstance(x, str) else x
+
+
+def _preguntas_calendario(T, sitio):
+    """La pregunta en inglés de cada ficha del calendario del INDEC, y la de la cita de ejemplo, para Usar los datos (scripts/en/partes/usar-datos.js). Una
+    ficha sin inglés frena el armado."""
+    import csv
+    with open(sitio / "datos" / "calendario_indec.csv", encoding="utf-8", newline="") as f:
+        ids = sorted({x["ficha"] for x in csv.DictReader(f)} | {"f-salarios"})
+    faltan = [i for i in ids if "h2" not in T["fichas"].get(i, {})]
+    if faltan:
+        raise FallaIngles(f"usar-datos: fichas del calendario del INDEC sin su pregunta en inglés: {faltan}")
+    return {i: html.unescape(T["fichas"][i]["h2"][1]) for i in ids}
+
+
 def _tablas(h, pid, T, sitio, conf=None):
     import csv
     # una página sin fichas (la portada) dice en "tablas" cuáles mira. Cada tabla va con su ficha: "columnas_ficha" y "tal_cual" van por ficha
@@ -460,7 +506,7 @@ def _tablas(h, pid, T, sitio, conf=None):
         for c in cab:
             if c == "codigo_indec" and "territorio" in cab:
                 continue
-            if not _columna_en(c, T) and c not in T["columnas_ficha"].get(fid, {}):
+            if not _columna_en(c, T) and c not in _col_ficha(T, fid):
                 faltan.append(f'columna "{c}" ({n}.csv) en "columnas"')
         for i, c in enumerate(cab):
             # (el código de la jurisdicción no se ve en "Ver tabla" cuando la tabla tiene el nombre: los insumos de la construcción)
@@ -548,7 +594,7 @@ def _bloques(lineas):
     for i, l in enumerate(lineas):
         if abierto is None:
             m = (re.match(r"const (\w+) = (?:protegerDib\()?[\{\[]\s*$", l) or re.match(r"Object\.assign\((\w+), \{\s*$", l)
-                 or re.match(r'const \w+ = textosDe\("(\w+)", \{\s*$', l))
+                 or re.match(r'const \w+ = textosDe\("([\w-]+)", \{\s*$', l))
             if m:
                 abierto = (m[1], i)
         elif re.match(r"^[\}\]]\)?\)?;", l):
@@ -829,6 +875,38 @@ def _prov_en(h, pid, T):
     return h
 
 
+# los créditos de las imágenes, en Sobre nosotros (29 de diciembre de 2026): una lista de cientos de personas, clubes y autores. Los nombres propios
+# quedan como están, y se pasa al inglés solo lo que 03 escribe en castellano (autor_commons y licencia_commons): cada forma con su expresión, y una
+# línea o una licencia con otra forma frena el armado
+_LICENCIAS = {"dominio público": "public domain", "Public domain": "public domain", "uso libre con atribución": "free use with attribution"}
+_AUTOR = [(r"autor desconocido", "unknown author"), (r"autor desconocido \(registrada por (.+)\)", r"unknown author (registered by \1)"),
+          (r"(.+), y (.+) \(obra derivada\)", r"\1, and \2 (derivative work)"), (r"(.+), fotógrafo oficial de la Casa Rosada", r"\1, official photographer of the Casa Rosada, the presidential office"),
+          (r"autor sin datos", "author not stated")]
+_CREDITO = re.compile(r'<li>([^<]+): (<a href="[^"]+" target="_blank" rel="noopener">)([^<]+)(</a>, )(?:(<a href="[^"]+" target="_blank" rel="noopener">)([^<]+)</a>|([^<]+))</li>')
+
+
+def _creditos(lista):
+    """El interior de una lista de créditos (<ul>...</ul>) en inglés."""
+    banderas = "Argentina (Todo el país):" in lista
+
+    def uno(m):
+        nombre, autor, lic = (html.unescape(x) for x in (m[1], m[3], m[6] or m[7]))
+        if banderas:
+            nombre = "Argentina" if nombre == "Argentina (Todo el país)" else _nom_prov(nombre)
+        autor = next((re.sub(p, en, autor) for p, en in _AUTOR if re.fullmatch(p, autor)), autor)
+        if re.search(r"\bautor\b|obra derivada|registrada por|fotógrafo", autor):
+            raise FallaIngles(f'nosotros: el autor "{autor}" de los créditos no se entiende (_AUTOR en scripts/ingles.py)')
+        if lic not in _LICENCIAS and not re.fullmatch(r"CC(?:0| BY(?:-SA)? \d\.\d(?: [a-z]{2})?)", lic):
+            raise FallaIngles(f'nosotros: la licencia "{lic}" de los créditos no tiene inglés (_LICENCIAS en scripts/ingles.py)')
+        q = lambda t: html.escape(t, quote=False)
+        lic = q(_LICENCIAS.get(lic, lic))
+        return f"<li>{q(nombre)}: {m[2]}{q(autor)}{m[4]}" + (f"{m[5]}{lic}</a>" if m[5] else lic) + "</li>"
+    out, n = _CREDITO.subn(uno, lista)
+    if n != lista.count("<li>") or _CREDITO.sub("", lista):
+        raise FallaIngles("nosotros: los créditos de las imágenes no tienen la forma de siempre (_CREDITO en scripts/ingles.py)")
+    return out
+
+
 def _resto(h, pid, conf, T, cruda, viejos):
     """Lo que la página tiene fuera de las fichas: la barra, los menús, las migas, el título y la bajada, "En cifras" (su silueta), "Para
     entender los datos", "Seguí explorando" y el pie. Cada texto y cada atributo que se lee (aria-label, title, placeholder, alt,
@@ -858,6 +936,12 @@ def _resto(h, pid, conf, T, cruda, viejos):
     # y los títulos de las fuentes de la historia de cada provincia, que van en su idioma, como cualquier publicación (etapa 5)
     cuerpo = re.sub(r'<details class="ph-fuentes">.*?</details>',
                     lambda m: re.sub(r'<a [^>]*target="_blank"[^>]*>.*?</a>', guardar, m[0], flags=re.S), cuerpo, flags=re.S)
+    # y los créditos de las imágenes, en Sobre nosotros: su título pasa como los demás textos
+    if pid == "nosotros":
+        cuerpo, n = re.subn(r'(<details class="glosario creditos"><summary>[^<]*</summary><ul>)(.*?)(</ul></details>)',
+                            lambda m: m[1] + guardar(_creditos(m[2])) + m[3], cuerpo, flags=re.S)
+        if n != 3:
+            raise FallaIngles(f"nosotros: hay {n} listas de créditos, y se esperaban las de las banderas, los escudos y las fotos")
     # los botones de los grupos de Datos destacados: su nombre corto en inglés ("grupos" de la página, por su data-g), porque el castellano
     # repite el de una sección ("Trabajo" es el grupo Trabajo y economía, y en el menú, la sección Trabajo, "Jobs"), y su title, por "comun"
     def boton(m):

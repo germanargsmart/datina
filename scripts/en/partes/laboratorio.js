@@ -18,7 +18,7 @@ EN.anotar("TXP:laboratorio", () => EN.textos("laboratorio", {
 EN.anotar("corte", () => { const PG = R.petroleo; EN.notas({
   "lab-pozos": `Each dot is one of the ${n0(PG.map_n)} unconventional wells that have produced oil or gas since ${PG.map_ini}, in the color of the year it started ` +
     `producing, and lighter if it did not produce in ${per(PG.map_mes)}. The areas drawn behind the dots are the concessions.`,
-  "lab-cruces": `Each line is a jurisdiction: it runs from its birth rate and infant mortality in ${LAB_A0} to those in ${LAB_A1}. The Correlations page (in Spanish) ` +
+  "lab-cruces": `Each line is a jurisdiction: it runs from its birth rate and infant mortality in ${LAB_A0} to those in ${LAB_A1}. The Correlations page ` +
     `shows them year by year, with this pair of indicators or with any other that has yearly data.`,
 }); });
 })();

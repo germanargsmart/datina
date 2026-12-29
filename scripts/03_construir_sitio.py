@@ -2602,11 +2602,13 @@ for _tipo, _fn in (("pobreza", seo_indicadores.pobreza), ("salarios", seo_indica
         pagina(_id, _tit, _desc, {"contacto"},
                recorte=lambda h, s=_sec: re.sub(r'<section class="contacto".*?</section>', lambda _: s, h, count=1, flags=re.S), titulo_social=_tit)
 # Sobre nosotros: proposito, principios y forma de trabajo de Datina
-pagina("nosotros", "Sobre nosotros",
+# (estas, Contacto y la 404 quedan en memoria para la edición en inglés, HTML_ES, desde el 29 de diciembre de 2026)
+_HTML_SITIO = {}
+_HTML_SITIO["nosotros"] = pagina("nosotros", "Sobre nosotros",
        "Qué es Datina, para qué existe, de dónde salen sus datos y cómo se hace. Estadísticas públicas de las 24 jurisdicciones de la Argentina.",
        {"nosotros"})
 # Usar los datos (F2 y F3): la licencia, cómo citar y qué se puede descargar
-pagina("usar-datos", "Usar los datos",
+_HTML_SITIO["usar-datos"] = pagina("usar-datos", "Usar los datos",
        "Cómo reutilizar los datos de Datina: la licencia, cómo citar una ficha, qué tablas y metadatos se pueden descargar y de dónde sale cada dato.",
        {"usar-datos"})
 # Laboratorio (etapa 33): piezas visuales grandes, como The Viz Lab de USAFacts
@@ -2617,9 +2619,9 @@ _HTML_LAB = {"laboratorio": pagina("laboratorio", "Laboratorio",
 for id_, _, titulo, descr in PIEZAS:
     _HTML_LAB[id_] = pagina(id_, html.unescape(titulo), html.unescape(descr), {id_}, tipo="article")
 # Contacto: formulario del proyecto (se activa al publicar en Netlify)
-pagina("contacto", "Contacto", "Para avisar de un error en un dato, sugerir una fuente o una pregunta, o contar cómo usás Datina.", {"contacto"})
+_HTML_SITIO["contacto"] = pagina("contacto", "Contacto", "Para avisar de un error en un dato, sugerir una fuente o una pregunta, o contar cómo usás Datina.", {"contacto"})
 # Página para las direcciones que no existen
-pagina("404", "Página no encontrada", "Esta página no existe.", {"404"})
+_HTML_SITIO["404"] = pagina("404", "Página no encontrada", "Esta página no existe.", {"404"})
 sin_notas = lambda h: re.sub(r'\s*<div class="notas">.*?</div>', "", h, count=1, flags=re.S)
 
 
@@ -2682,6 +2684,7 @@ for id_, titulo, preg, _, es_herr, *_ in SECCIONES:
     HTML_ES[id_] = pagina(id_, titulo, descr, {id_}, lista_articulos if id_ == "articulos" else None, titulo_social=f"{titulo}: {preg}" if preg else None)
 HTML_ES.update(_HTML_PROV)
 HTML_ES.update(_HTML_LAB)
+HTML_ES.update(_HTML_SITIO)
 
 
 # Una pagina por articulo (a-....html): solo esa nota, sin el indice de articulos
@@ -2927,7 +2930,7 @@ if URL_SITIO:
     if _llresto:
         _ll += ["", "## Sobre Datina", ""] + [_llpag(a) for a in _llresto]
     if EN_PUBLICADAS:
-        _ll += ["", "## In English", "", "The English edition covers the pages listed below: the home page, the key figures, most topic pages and the profiles of the 24 jurisdictions. Articles, tools and the downloadable CSV tables are in Spanish.", ""] + [
+        _ll += ["", "## In English", "", "The English edition covers the pages listed below: the home page, the key figures, the topic pages, the profiles of the 24 jurisdictions, some of the tools, and the pages about Datina and its data. The articles, the other tools and the downloadable CSV tables are in Spanish.", ""] + [
             f"- [{_t}]({_llu(_a)}): " + _d.removeprefix(_t).lstrip(". ").strip() for (_, _t, _d), _a in zip(EN_PUBLICADAS, _en_dirs)]
     _ll += ["", "## Optional", ""] + [
         f"- [{t['tabla']}.csv]({_llu('datos/' + t['tabla'] + '.csv')}): " + " ".join(

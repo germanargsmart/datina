@@ -22,6 +22,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import ingles  # noqa: E402
+import noche  # noqa: E402
 
 SITIO = RAIZ / "sitio"
 # regla 2 de INGLES.md: palabras y giros que no se usan
@@ -226,6 +227,34 @@ def controles(problemas):
                                                                                   "provincia", conf, T, None, []), "habitantes hacia"),
                  ("una copia sin la línea de las páginas de indicador", lambda: ingles._prov_en(re.sub(r'<p class="prov-ind">.*?</p>', "", h, flags=re.S),
                                                                                               "provincia-chaco", T), "prov-ind")]
+        for nombre, f, dice in casos:
+            try:
+                f()
+                problemas.append(f"{nombre}: el control no frenó")
+            except ingles.FallaIngles as e:
+                if dice in str(e):
+                    hechos += 1
+                else:
+                    problemas.append(f"{nombre}: frenó por otra cosa: {str(e)[:200]}")
+        # los créditos de las imágenes de Sobre nosotros, el calendario de Usar los datos y la 404 (29 de diciembre de 2026): con los de hoy pasan, y
+        # frenan con un autor o una licencia de forma nueva, con otra forma de línea, con una ficha del calendario sin su pregunta y sin el <base> de la 404
+        # (sin los botones del idioma y del modo nocturno, que 03 pone después del inglés)
+        nos, conf_nos = re.sub(r'<a class="idioma-btn".*?</a>', "", noche.PUESTO.sub("", (SITIO / "nosotros.html").read_text(encoding="utf-8")), flags=re.S), T["paginas"]["nosotros"]
+        una = re.search(r'<li>([^<]+): <a href="[^"]+" target="_blank" rel="noopener">([^<]+)</a>, ', nos)
+        otro = lambda x: nos.replace(una[0], x, 1)
+        sin_cal = {**T, "fichas": {**T["fichas"], "f-emae": {k: v for k, v in T["fichas"]["f-emae"].items() if k != "h2"}}}
+        for bien, f in [("los créditos", lambda: ingles._resto(nos, "nosotros", conf_nos, T, None, [])), ("las preguntas del calendario", lambda: ingles._preguntas_calendario(T, SITIO)),
+                        ("la 404", lambda: ingles._base_404((SITIO / "404.html").read_text(encoding="utf-8")))]:
+            try:
+                f()
+                hechos += 1
+            except ingles.FallaIngles as e:
+                problemas.append(f"con lo de hoy, {bien} no pasa: {str(e)[:200]}")
+        casos = [("un autor de forma nueva", lambda: ingles._resto(otro(una[0].replace(f">{una[2]}<", ">autor anónimo<")), "nosotros", conf_nos, T, None, []), "autor anónimo"),
+                 ("una licencia de forma nueva", lambda: ingles._resto(re.sub(r"(<li>[^<]+: <a [^>]*>[^<]+</a>, )dominio público</li>", r"\1uso no comercial</li>", nos, count=1), "nosotros", conf_nos, T, None, []), "uso no comercial"),
+                 ("una línea de créditos con otra forma", lambda: ingles._resto(otro(una[0] + "<b>x</b>"), "nosotros", conf_nos, T, None, []), "la forma de siempre"),
+                 ("una ficha del calendario sin su pregunta", lambda: ingles._preguntas_calendario(sin_cal, SITIO), "f-emae"),
+                 ("la 404 sin su base", lambda: ingles._base_404(nos), "<base>")]
         for nombre, f, dice in casos:
             try:
                 f()
