@@ -21,7 +21,22 @@ Pedido del autor del 28 de noviembre de 2026: rediseñar la navegación entera (
 - Sin datos inventados: el artículo destacado de Historias es el primero de la lista de Artículos, con su ícono, su título y su bajada. La descripción de cada herramienta y de cada parte de Historias es la pregunta de entrada de su página.
 - "Comparar provincias" no se sumó al menú Provincias: no hay una página con ese nombre. Están los tres atajos que existen (Tu provincia, Ordenar las 24 y Departamentos).
 
-## Menús en cajas (30 de noviembre de 2026)
+## Menú B (29 de diciembre de 2026, vigente)
+
+Diseño del autor, con su instructivo, sus hojas (`menu-b.css` y `menu-b.js`) y sus capturas. Aprobó el plan, las recomendaciones y las traducciones ("Sí, arrancá"). Reemplaza el contenido de los cuatro menús de la barra. No cambia el menú del celular, ni cómo se abren y se cierran (`menuBarra` en `datina.js`), ni el filtro de provincias.
+
+- Cada menú es una lista de enlaces y, a la derecha, una ficha blanca que muestra el enlace que se apoya con el mouse (espera 90 ms) o se enfoca con el teclado (en el acto). Al cerrar vuelve la ficha inicial. Sin `menu-b.js`, los enlaces andan igual y la ficha queda fija.
+- **Temas:** los 15 temas en tres columnas, en el orden de `GRUPOS`, con la pregunta de su página, y los subtemas en el pie. La ficha de un tema es el primer dato destacado de la portada (`DESTACADOS`) que sea suyo o de un subtema. El que no tiene muestra la ficha genérica, con "Ver el tema". Se abre con los precios (`MN_TEMAS_INICIAL`).
+- **Provincias:** las 24 en orden alfabético, con su región en la ficha (`REGIONES`) y el buscador adentro. Entre 1081 y 1239 píxeles, tres columnas.
+- **Historias:** las tres partes, el Laboratorio y ocho artículos. Se abre con el último artículo, su respuesta y su gráfico (`MINI_ART`). Los demás muestran su respuesta.
+- **Herramientas:** Mapas, Datos, y Encuestas y cruces (`MN_HERRAMIENTAS`). Consultas con IA vuelve a este menú, y no al del celular (decisión del autor). Se abre con Salud democrática, y Rutas comerciales tiene su ficha.
+- **De dónde salen las cifras:** nada va escrito a mano. Las fichas de Temas son copia de las de la portada: 03 deja el lugar (`data-mn-dato`) y `texto_en_html.mjs` escribe en todas las páginas, también en la 404, lo mismo que escribió en la portada. Las respuestas de los artículos llegan igual (`data-mn-art`). Si queda un lugar vacío, el armado frena. Con una provincia elegida, la ficha del menú sigue con el dato del país.
+- **Inglés:** las mismas fichas, con las de la portada en inglés. Los artículos van sin su respuesta, porque están en castellano.
+- **Noche:** los colores están en `noche.css`, con los de la portada.
+- **Pruebas:** `prueba_navegacion.py` (una sola ficha inicial por menú y cada fila con su ficha) y `prueba_paginas.mjs` (la ficha inicial, Salud, Educación, Tab, volver a abrir, la fila de la página, el último artículo y Rutas).
+- **Queda para un segundo cambio:** sacar de `datina.css` las reglas `.mx-…` que ya nadie usa (siguen en uso `.mx-filtro`, `.mx-tarj`, `.mx-tarj-t`, `.mx-pill`, `.mx-fuera` y `.mx-ir-ico`) y el mapa `sitio/img/menu-mundo.svg`, que ya no se ve (los porcentajes de Rutas sí salen de `menu_mundo.py`).
+
+## Menús en cajas (30 de noviembre de 2026, reemplazados por el Menú B el 29 de diciembre)
 
 Pedido del autor: "portadas" de cada menú con las características de una referencia (un menú de una agencia con íconos en cuadrados, renglones y tarjetas). Se le mostraron seis direcciones por menú, después maquetó él mismo dos opciones con un generador de imágenes y eligió la primera ("es la que más me gusta"). Aprobó también los otros tres menús con el mismo estilo, con las regiones y los nombres de las cajas ("Sí, quedan así"), y pidió hacerlo en su propio PR aunque el del inglés (#200) siguiera abierto ("Hacerlo ya, aparte").
 
@@ -136,6 +151,8 @@ Fuera de los menús, como antes: Consultas con IA (solo con `consulta_ia`), el c
 Desde el 8 de diciembre de 2026 (decisión del autor, con capturas de Trabajo y Chaco frente a Economía y Corrientes: "pasarla a todas") va en todas las páginas de los cuatro grupos de temas (`LATERAL` en 03, que sale de `GRUPOS`) y en las 24 de provincia. Antes estuvo a prueba en Trabajo y Chaco. En cada tema, desde 1200 píxeles: los temas de su grupo (adónde ir) y, aparte, "En esta página" con las preguntas de las fichas (dónde estoy), plegable, con la preferencia en `localStorage` (`datina.lateral.v1`). En Chaco, arriba del menú del costado que ya existía, la jurisdicción anterior, la siguiente y el menú con las 24. Pasarla a todas espera el visto bueno del autor.
 
 ## Pendiente
+
+- El segundo cambio del Menú B: sacar los estilos `.mx-…` sin uso y el mapa del mundo del menú (arriba).
 
 - Modo oscuro: PR aparte (respuesta del autor). Hace falta pasar a variables los colores fijos de los gráficos (`datina.js`, sus partes, `rutas.js`, `mesas.js`, `mudanzas.js`), los mapas de Leaflet y MapLibre y el consultor de pobreza, y después el botón en la barra.
 - Barra lateral en todas las páginas de temas y de provincias: hecho el 8 de diciembre de 2026. Excepción, desde el 23 de diciembre de 2026: Historia de los gobiernos va sin ella, porque su tablero se aprobó a todo el ancho (`LATERAL` en 03). En las páginas con capítulos, "En esta página" lista las fichas de todos los capítulos y el enlace abre el capítulo de la ficha.

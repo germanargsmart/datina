@@ -219,19 +219,30 @@ for (const f of PAGINAS) {
   }
   writeFileSync(join(SITIO, f), h);
 }
-// la 404 no se abre en Chrome, pero lleva los mismos menús de la barra: el menú Historias en cajas (30 de noviembre de 2026) tiene respuestas de
-// artículos (span.art-resp), que van escritas igual que en las demás páginas
-if (!EN) {
-  const f404 = CARPETA + "404.html";
-  try {
-    const h = leer(f404).replace(/<span class="art-resp" data-art="(a-[\w-]+)"><\/span>/g, (_, id) =>
-      ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`);
-    writeFileSync(join(SITIO, f404), h);
-  } catch (err) { if (err.code !== "ENOENT") throw err; }
-}
 // la portada tiene que quedar con sus doce datos destacados escritos (en castellano y en inglés)
 const conDest = PAGINAS.filter(f => /<a class="pb-dato"/.test(leer(f)));
+// (sin contar las fichas de los menús, que todavía van vacías)
 const vacias = conDest.filter(f => (leer(f).match(/<span class="pb-dato__cifra">[^<]+<\/span>/g) || []).length < (leer(f).match(/<a class="pb-dato"/g) || []).length);
 if (!conDest.length || vacias.length) { console.error(`Datos destacados sin su cifra escrita en ${vacias.join(", ") || "la portada"}: el texto no quedó completo.`); process.exit(1); }
+// Los menús de la barra ("Menú B", 29 de diciembre de 2026) son los mismos en todas las páginas, también en las que este paso no abre (la 404). La ficha de
+// cada tema del menú Temas (data-mn-dato) copia lo de adentro de su dato destacado de la portada, ya escrito, con la pregunta en un párrafo para no
+// sumar títulos a cada página. La respuesta de cada artículo va en su fila (data-txt, que lee menu-b.js) y en la ficha del último. En inglés, sin las
+// respuestas: los artículos están en castellano. Si queda un lugar sin escribir, el armado frena
+const deLaPortada = Object.fromEntries((resultado[CARPETA + "index.html"]?.dest || []).map(([id, html]) =>
+  [id, html.replace(/<h3 class="pb-dato__preg">([\s\S]*?)<\/h3>/, '<p class="pb-dato__preg">$1</p>')]));
+let nMenus = 0;
+for (const f of readdirSync(join(SITIO, CARPETA)).filter(f => f.endsWith(".html")).map(f => CARPETA + f)) {
+  const antes = leer(f);
+  if (!/\sdata-mn-(dato|art)="/.test(antes)) continue;
+  const h = antes
+    .replace(/\sdata-mn-dato="(f-[\w-]+)">(?=<\/a>)/g, (x, id) => deLaPortada[id] ? ">" + deLaPortada[id] : x)
+    .replace(/(<span class="mn-ficha__txt") data-mn-art="(a-[\w-]+)">(?=<\/span>)/g, (x, a, id) => ARTS.respuestas[id] ? `${a}>${esc(ARTS.respuestas[id])}` : EN ? `${a}>` : x)
+    .replace(/(<a class="mn-item[^>]*?) data-mn-art="(a-[\w-]+)"/g, (x, a, id) => ARTS.respuestas[id] ? `${a} data-txt="${esc(ARTS.respuestas[id]).replace(/"/g, "&quot;")}"` : EN ? a : x);
+  const falta = /\sdata-mn-(?:dato|art)="([^"]+)"/.exec(h);
+  if (falta || /<h3 class="pb-dato__preg">/.test(h.replace(/<a class="pb-dato"[\s\S]*?<\/a>/g, ""))) {
+    console.error(`${f}: ${falta ? `la ficha de ${falta[1]} de los menús quedó sin escribir` : "una ficha de los menús quedó con su pregunta como título"}`); process.exit(1); }
+  writeFileSync(join(SITIO, f), h); nMenus++;
+}
+if (!nMenus) { console.error("Ninguna página tiene los menús de la barra con sus fichas (data-mn-dato): el texto no quedó completo."); process.exit(1); }
 console.log(`Texto en el HTML${EN ? " (inglés)" : ""}: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados, ${nProv} secciones de las provincias y ${nDest} datos destacados. ` +
-  `De los artículos (calculado en ${conArts.length} páginas): ${nPortada} portada, ${nResp} respuestas y ${nPies} pies de fichas.`);
+  `De los artículos (calculado en ${conArts.length} páginas): ${nPortada} portada, ${nResp} respuestas y ${nPies} pies de fichas. Los menús, en ${nMenus} páginas.`);
