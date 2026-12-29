@@ -14,7 +14,8 @@
     "dgJuntas": "59861a6e",
     "dmMin": "2ea24804",
     "dmRanking": "51b5dc34",
-    "dmEdades": "8ea686de"
+    "dmEdades": "8ea686de",
+    "textoHistorial": "2350ed70"
   },
   "comun": {
     "FECHA_DD.f-ant-bases": "056354e5",
@@ -657,5 +658,27 @@
     "TX.pesca-rio": "0125bc62",
     "TX.soja": "b720727b",
     "LEAD.cobertura-suelo": "4bd15c4b"
+  },
+  "deportes": {
+    "parte": "d4d46453",
+    "TX.olim-medallas": "177483e5",
+    "TX.olim-deportes": "d679fcb0",
+    "TX.olim-atletas": "083baac3",
+    "TX.olim-medallistas": "cab5d572",
+    "TX.dep-candidatas": "43753297",
+    "TX.mund-instancia": "e245ccb1",
+    "TX.mund-partidos": "927e09b9",
+    "TX.mund-goleadores": "1d187d33",
+    "TX.sel-rivales": "2b4d8a4a",
+    "TX.tit-clubes": "f9ee285a",
+    "TX.tit-historia": "034c8e3e",
+    "TX.tit-decadas": "ec970c43",
+    "TX.hc-duelo": "ed27dcb3",
+    "TX.hc-series": "f211668b",
+    "TX.temp-tabla": "a519bed1",
+    "TX.temp-puntos": "82270333",
+    "TX.temp-partidos": "2fe6d5ca",
+    "TX.temp-zonas": "fbb468fa",
+    "TX.temp-goleadores": "50d5c22d"
   }
 }

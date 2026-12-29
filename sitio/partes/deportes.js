@@ -8,7 +8,7 @@ periodo: d => `${d.sede} ${d.anio}`,
 ganados: "Ganados", empatados: "Empatados", perdidos: "Perdidos", partidos: "partidos", deJugada: "De jugada", dePenal: "De penal",
 noFue: {no_participo: "No participó", no_clasifico: "No clasificó"},
 instancia: d => d.instancia_texto,
-profesional: "Profesionalismo", amateur: "Era amateur", disidente: "Ligas disidentes", titulos: "títulos",
+profesional: "Profesionalismo", amateur: "Era amateur", disidente: "Ligas disidentes", titulos: "títulos", decada: p => p,
 deLosCinco: "De los cinco clubes con más títulos", deLosDemas: "De los demás clubes",
 tituloEntre: d => `<br>Primer título: ${d.primero}<br>Último: ${d.ultimo}`,
 apertura: "Torneo Apertura", clausura: "Torneo Clausura",
@@ -16,6 +16,7 @@ tablaTip: d => (d.club !== d.territorio ? `<br>${d.club}` : "") + `<br>${n0(d.ju
 `${n0(d.empatados)} ${d.empatados === 1 ? "empatado" : "empatados"} ${yE(`${n0(d.perdidos)} ${d.perdidos === 1 ? "perdido" : "perdidos"}`)}` +
 `<br>Goles: ${n0(d.goles_favor)} a favor y ${n0(d.goles_contra)} en contra`,
 goleadorTip: d => `<br>${lista(d.club.split(" · "))}`,
+topesGoleadores: () => [TEMP_GOLEADORES, TEMP_GOLEADORES_MAX],
 clubCorto: c => ({"River Plate": "River", "Boca Juniors": "Boca", "Racing Club": "Racing", "Argentinos Juniors": "Argentinos",
 "Atlético Tucumán": "Atl. Tucumán", "Barracas Central": "Barracas", "Belgrano de Córdoba": "Belgrano",
 "Central Córdoba de Santiago del Estero": "Central Córdoba", "Defensa y Justicia": "Defensa", "Deportivo Riestra": "Riestra",
@@ -141,7 +142,7 @@ const cara = (n, lado = 40, despues) => caraDe(n) ? imagen("cara", `caras/${cara
 : `<span class="cara cara-sin" style="--lado:${lado}px" aria-hidden="true">${iniciales(n)}</span>`;
 const pais = (n, lado = 28) => IMAGENES.paises[n] ? imagen("bandera-r", `paises/${IMAGENES.paises[n]}.svg`, lado)
 : `<span class="esc esc-sin" style="--lado:${lado}px" aria-hidden="true">${iniciales(n)}</span>`;
-const sedeIso = s => IMAGENES.sedes[s] || [IMAGENES.paises[s]];
+const sedeIso = s => IMAGENES.sedes[s] || [IMAGENES.paises[s]].filter(Boolean);
 const sedes = (s, lado = 20) => {
 const isos = sedeIso(s), m = isos.length > 1 ? Math.round(lado * .56) : lado;
 return `<span class="dep-sedes${isos.length > 1 ? " dep-varias" : ""}" style="--lado:${lado}px">${isos.map(iso => imagen("bandera-r", `paises/${iso}.svg`, m)).join("")}</span>`;
@@ -293,7 +294,7 @@ series: clubes.map((c, i) => ({k: `c${i}`, lab: c, corto: L.clubCorto(c), ...est
 "tit-decadas": conTablas("tit-decadas", ["futbol_titulos_decadas"], a => {
 const claves = [{k: "de_los_cinco", lab: L.deLosCinco, c: NAR}, {k: "de_los_demas", lab: L.deLosDemas, c: css("--celeste"), texto: css("--ink")}];
 leyenda("tit-decadas-ley", claves);
-const data = T.futbol_titulos_decadas.map(r => ({...r, anio: r.decada}));
+const data = T.futbol_titulos_decadas.map(r => ({...r, anio: r.decada, periodo: L.decada(r.periodo)}));
 columnasApiladas(G("tit-decadas"), {anim: a, data, claves, cadaTick: 1, vf: n0, af: n0, l: 28, unidad: L.titulos});
 }),
 "temp-partidos": conTablas("temp-partidos", ["futbol_temporada_partidos"], a => {

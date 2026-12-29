@@ -213,7 +213,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
 - **Páginas que siguen en castellano.** Los enlaces que llevan a una de ellas tienen `hreflang="es"` y, al lado del nombre, una marca chica, "ESP", la sigla del botón del idioma ("in Spanish" para los lectores de pantalla). Las tarjetas de los artículos ya decían "In Spanish".
 - `prueba_metadatos.py` controla todo eso en las 46 páginas. Con `"ingles": false` vuelve a controlar lo contrario.
 
-El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Siguen en castellano los artículos, las herramientas, Deportes, Gobiernos y los resultados de la lupa que llevan a esas páginas.
+El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes. Siguen en castellano los artículos, las herramientas, Gobiernos y los resultados de la lupa que llevan a esas páginas.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -400,6 +400,18 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 
     Compara las cifras de las tarjetas, de los censos y de las escuelas y los hospitales. Los puestos no se comparan, porque en inglés van con letras ("third"). Los párrafos de la historia no pasan por las palabras castellanas, porque nombran en castellano lugares y personas.
 - Revisión del editor: `ingles/revision_editor_23.md`, con lo que queda para el autor (tres nombres de Tierra del Fuego y siete cosas del castellano).
+
+**Deportes (28 de diciembre de 2026, rama `claude/ingles-deportes`)**: `sitio/en/deportes` entera en inglés, con sus 19 fichas, el historial entre dos clubes y los paneles de cada fila. El castellano quedó igual en todas las vistas, en 1440 y 390 píxeles. Lo que se sumó:
+
+- **Las piezas del historial entre clubes** (`hc-grupo`, `hc-rotulo`, `hc-desde`, `hc-club`, `hc-cambiar` y `hc-vs` en `piezas()` de `ingles.py`): los dos selectores, "VS" y el botón de cambiar de lado. Los nombres de los clubes no forman parte de la huella (`_NOMBRES_HC`): un club nuevo no pide inglés nuevo.
+- **Formas de período nuevas** en `ingles.py` y en `EN.per`: "el 12 de diciembre de 2026", "del 5 al 12 de diciembre de 2026" y las que cruzan de mes o de año. Las fechas de las tablas ("23/10/2026") son "Oct. 23, 2026" en "Ver tabla".
+- **Una fuente con su fecha** (el medio, el día y su dirección entre paréntesis, en las marcas de las deportistas) se traduce por partes (`_compuesta` en `ingles.py` y `EN.compuesta` en `nucleo.js`).
+- **`"tablas_mas"`** de una página en `textos.json`: las tablas que la página muestra y ninguna ficha ofrece en su pie, con las columnas que se ven. Sus valores tienen que tener inglés como los demás.
+- **Una celda con su propia regla** (`CELDA_PROPIA` en la parte en inglés): la prueba "Individual" es *Singles* en tenis y *Individual* en los demás deportes.
+- **Los torneos y las fases**: Apertura y Clausura no se traducen ("the 2026 Clausura tournament"), la fase regular es *group stage*, las zonas son *Group A* y *Group B* y "clásicos" es *classic rivalries*. La Primera División es *first division* en las preguntas y las interpretaciones, y "Argentina's top division (Primera División)" en la descripción de cada ficha.
+- **La prueba en Chrome** aprieta "Ver todos" y abre el panel de cada fila en cada vista (`PANELES`), y toma los nombres de personas y de clubes uno por uno de las tablas.
+- **Los capítulos**: la prueba en Chrome no abría los capítulos de las páginas largas y solo leía las fichas del primero. En Deportes ya los abre. Falta lo mismo en las demás páginas con capítulos (Población, Salud, Precios y actividad, Construcción y vivienda, Sector externo, Instituciones políticas, Movilidad, Energía, Petróleo y gas y Naturaleza). `foto_textos.mjs` tiene el mismo límite.
+- El agente `editor-ingles` revisó los textos: marcó 31 puntos.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

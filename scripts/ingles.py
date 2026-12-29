@@ -59,6 +59,15 @@ def periodo(s, corto=False):
         return f"{m[1]} and {m[2]}"
     if m := re.fullmatch(rf"(\d{{1,2}}) de {_MES} de (\d{{4}})", s):
         return f"{MES_EN[MES_ES.index(m[2])]} {int(m[1])}, {m[3]}"
+    # los días de los últimos partidos de un torneo, con su artículo ("el 12 de diciembre de 2026", "del 6 al 9 de noviembre de 2026", "del 30 de
+    # octubre al 2 de noviembre de 2026" y "del 30 de diciembre de 2026 al 2 de enero de 2027": Deportes, 28 de diciembre de 2026)
+    if m := re.fullmatch(rf"el (\d{{1,2}}) de {_MES} de (\d{{4}})", s):
+        return f"{MES_EN[MES_ES.index(m[2])]} {int(m[1])}, {m[3]}"
+    if m := re.fullmatch(rf"del (\d{{1,2}}) al (\d{{1,2}}) de {_MES} de (\d{{4}})", s):
+        return f"{MES_EN[MES_ES.index(m[3])]} {int(m[1])} through {int(m[2])}, {m[4]}"
+    if m := re.fullmatch(rf"del (\d{{1,2}}) de {_MES}(?: de (\d{{4}}))? al (\d{{1,2}}) de {_MES} de (\d{{4}})", s):
+        return (f"{MES_EN[MES_ES.index(m[2])]} {int(m[1])}{', ' + m[3] if m[3] else ''} through "
+                f"{MES_EN[MES_ES.index(m[5])]} {int(m[4])}, {m[6]}")
     if m := re.fullmatch(rf"{_MES} de (\d{{4}})", s):
         return f"{MES_EN[MES_ES.index(m[1])]} {m[2]}"
     if m := re.fullmatch(rf"{_MES} a {_MES} de (\d{{4}})", s):
@@ -121,7 +130,22 @@ _PIEZAS = [
     ("selector", r'<label class="selector-ficha"[^>]*><span>(.*?)</span>', True),
     # con pestañas, cada descarga lleva su data-panel y hidden antes de download
     ("descarga", r'<a href="[^"]*"[^>]*\sdownload>(.*?)</a>', True),
+    # los dos selectores del historial entre clubes (f-historial-clubes, Deportes). Los años en Primera de cada club, vacíos en la plantilla,
+    # van por "comun_patrones"
+    ("hc-grupo", r'<div class="hc-duelo" role="group" aria-label="([^"]*)">', True),
+    ("hc-rotulo", r'<span class="hc-rot">(.*?)</span>', True),
+    ("hc-desde", r'<small id="hc-desde-[ab]">(.*?)</small>', True),
+    ("hc-club", r'<select id="hc-[ab]" aria-label="([^"]*)">', True),
+    ("hc-cambiar", r'<button type="button" class="boton hc-cambiar" id="hc-cambiar" aria-label="([^"]*)">', True),
+    ("hc-vs", r'<span aria-hidden="true">(VS)</span>', True),
 ]
+# los nombres de los clubes de esos selectores (más de cien, los escribe 03) quedan como son: las piezas no los miran. Se tapan con espacios, para
+# que las posiciones de lo demás no cambien
+_NOMBRES_HC = re.compile(r'(<select id="hc-[ab]"[^>]*>)(.*?)(</select>)|(<b id="hc-nom-[ab]">)(.*?)(</b>)', re.S)
+
+
+def _tapar(cuerpo):
+    return _NOMBRES_HC.sub(lambda m: (m[1] or m[4]) + " " * len(m[2] if m[1] else m[5]) + (m[3] or m[6]), cuerpo)
 
 
 def _ficha(h, ident):
@@ -133,6 +157,7 @@ def _ficha(h, ident):
 
 def piezas(cuerpo):
     """Las piezas con texto del cuerpo de una ficha: [(clave, patrón, es_ui, match)], en orden."""
+    cuerpo = _tapar(cuerpo)
     out, vistas = [], {}
     for clave, patron, ui in _PIEZAS:
         for m in re.finditer(patron, cuerpo, re.S):
@@ -153,6 +178,7 @@ def piezas(cuerpo):
 
 def _sin_piezas(cuerpo):
     """Lo que queda del cuerpo sin las piezas: tiene que ser solo marcado. Devuelve los textos que sobran."""
+    cuerpo = _tapar(cuerpo)
     for _, patron, _ in _PIEZAS:
         cuerpo = re.sub(patron, "", cuerpo, flags=re.S)
     sobra = [t.strip() for t in re.findall(r">([^<]+)<", cuerpo) if t.strip()]
@@ -172,12 +198,15 @@ def _completar(texto, resumen, donde):
             if not isinstance(v, dict) or p not in v:
                 raise FallaIngles(f"{donde}: {{{{{m[1]}}}}} no está en el resumen")
             v = v[p]
+        # un nombre propio de los datos, que queda como es ("{{deportes.lpf_ut_torneo|nombre}}", el torneo Clausura)
+        if m[2] == "|nombre":
+            return html.escape(str(v))
         if m[2]:
             return html.escape(periodo(v, corto=m[2] == "|corto"))
         if not re.fullmatch(r"[\d.,/-]+", str(v)):
             raise FallaIngles(f'{donde}: {{{{{m[1]}}}}} da "{v}", que no es un número: usar {{{{{m[1]}|per}}}}')
         return html.escape(str(v))
-    return re.sub(r"\{\{([\w.]+)(\|per|\|corto)?\}\}", dato, texto)
+    return re.sub(r"\{\{([\w.]+)(\|per|\|corto|\|nombre)?\}\}", dato, texto)
 
 
 def _js(nombre, marcas=None):
@@ -260,6 +289,10 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
                 if es_ui:
                     # una palabra que en esta pieza dice otra cosa que en el resto de la interfaz va con la pieza adelante: "selector:País"
                     # es "Country", y "País" a secas, el rótulo del país en los gráficos, "Argentina" (Sector externo, etapa 2)
+                    por_patron = next((re.sub(pat, en_.replace("$", "\\"), m[g]) for pat, en_ in T["comun_patrones"] if re.fullmatch(pat, m[g])), None)
+                    if k == "hc-desde" and por_patron:
+                        cuerpo = cuerpo[:m.start(g)] + por_patron + cuerpo[m.end(g):]
+                        continue
                     if f"{k}:{m[g]}" not in ui and m[g] not in ui:
                         raise FallaIngles(f'{ident}: falta "{m[g]}" en "ui" de textos.json')
                     nuevo = ui.get(f"{k}:{m[g]}", ui.get(m[g]))
@@ -376,6 +409,18 @@ def _sep_y(s):
     return [re.sub(r"§(\d)§", lambda m: _Y_ADENTRO[int(m[1])], x) for x in re.split(r", | y | e ", s)]
 
 
+# Deportes (28 de diciembre de 2026): las celdas compuestas de "Ver tabla". Una lista con " · " ("Vela · Judo", "1996 plata · 2000 plata"), con cada
+# parte en "valores", y una fuente con su fecha y su dirección ("Liga Profesional de Fútbol, 12 de diciembre de 2026 (ligaprofesional.ar/...)"), que
+# conserva el nombre. Las mismas reglas que EN.compuesta en scripts/en/nucleo.js, que las escribe
+_FUENTE_FECHADA = re.compile(rf"(.+), (\d{{1,2}} de {_MES} de \d{{4}}) \((\S+)\)")
+
+
+def _compuesta(v, valores):
+    if _FUENTE_FECHADA.fullmatch(v):
+        return True
+    return " · " in v and all(re.fullmatch(r"\d+", x) or re.sub(r"^\d{4} ", "", x) in valores for x in v.split(" · "))
+
+
 def _columna_en(c, T):
     if c in T["columnas"]:
         return True
@@ -416,9 +461,17 @@ def _tablas(h, pid, T, sitio, conf=None):
                 dic = "nacionalidades" if c == "nacionalidad" else "valores"
                 if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}|[12]S\d{4}", v) or v in T[dic]:
                     continue
+                if _compuesta(v, T["valores"]):
+                    continue
                 if _TRAMOS.fullmatch(v) or c == "provincias" or (c == "espacios" and all(x in T["valores"] for x in _sep_y(v))):
                     continue
                 faltan.append(f'valor "{v}" ({n}.csv, {c}) en "{dic}"')
+    # las tablas que lee el código de la página y que ninguna ficha ofrece en su pie, con las columnas que muestra ("tablas_mas": los partidos de la
+    # Selección, Deportes)
+    for n, cols in (conf or {}).get("tablas_mas", {}).items():
+        with open(RAIZ / "sitio" / "datos" / f"{n}.csv", encoding="utf-8", newline="") as f:
+            for fila in csv.DictReader(f):
+                faltan += [f'valor "{fila[c]}" ({n}.csv, {c}) en "valores"' for c in cols if fila[c] and fila[c] not in T["valores"]]
     if faltan:
         faltan = list(dict.fromkeys(faltan))
         raise FallaIngles(f"{pid}: las tablas de sus fichas tienen {len(faltan)} textos sin inglés: " + "; ".join(faltan[:80]))
@@ -474,7 +527,9 @@ NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "dep
                     # Salud (etapa 2): el texto del censo sin cobertura, las causas de muerte dichas en una oración y las temporadas del dengue
                     "textoCenso", "CM_FRASE", "dgJuntas",
                     # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): las causas en una frase, el ranking y la causa de cada edad
-                    "dmMin", "dmRanking", "dmEdades"]
+                    "dmMin", "dmRanking", "dmEdades",
+                    # Deportes: el historial entre dos clubes dicho en una oración
+                    "textoHistorial"]
 
 
 def _bloques(lineas):

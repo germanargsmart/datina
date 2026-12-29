@@ -187,6 +187,7 @@ The English edition covers the pages listed below: the home page, the key figure
 - [Datina: Argentina, province by province](https://datina.com.ar/en/): Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them.
 - [Construction: How much is being built, how much does it cost to build and how many households rent?](https://datina.com.ar/en/construccion): Every figure comes with its source, its period and a downloadable table.
 - [Key figures: What is the main number on each topic?](https://datina.com.ar/en/datos-destacados): Every figure comes with its source, its period and a downloadable table.
+- [Sports: How many World Cups and Olympic medals has Argentina won, and which soccer clubs have the most titles?](https://datina.com.ar/en/deportes): Every figure comes with its source, its period and a downloadable table.
 - [Prices and output: How fast are prices rising, and how much is economic activity changing?](https://datina.com.ar/en/economia): Every figure comes with its source, its period and a downloadable table.
 - [Education: How many children learn what they are expected to, and how much is invested in their education?](https://datina.com.ar/en/educacion): Every figure comes with its source, its period and a downloadable table.
 - [Private sector: How many employers are there in each province, and how many companies open and close?](https://datina.com.ar/en/empresas): Every figure comes with its source, its period and a downloadable table.

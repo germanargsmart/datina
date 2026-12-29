@@ -1239,6 +1239,96 @@
           "The charts show how much land each province protects, how much area national protected areas cover and how many visits national parks receive. They also show how many animal species are recorded in those areas, how much is fished at sea and in rivers, where soybeans are grown, how many glaciers each province has and how much the country's mean temperature has changed."
         ]
       ]
+    },
+    "deportes": {
+      "titulo": "Sports",
+      "titulo_google": "Argentine sports: soccer, Olympics and records | Datina",
+      "descripcion": "Sports: How many World Cups and Olympic medals has Argentina won, and which soccer clubs have the most titles? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-olimpicos-medallas",
+        "f-olimpicos-medallistas",
+        "f-olimpicos-deportes",
+        "f-olimpicos-atletas",
+        "f-deportistas-candidatas",
+        "f-mundiales-instancia",
+        "f-mundiales-goleadores",
+        "f-mundiales-partidos",
+        "f-seleccion-rivales",
+        "f-titulos-clubes",
+        "f-titulos-historia",
+        "f-titulos-decadas",
+        "f-historial-clubes",
+        "f-historial-clasicos",
+        "f-temporada-partidos",
+        "f-temporada-zonas",
+        "f-temporada-tabla",
+        "f-temporada-puntos",
+        "f-temporada-goleadores"
+      ],
+      "resumen": [
+        "deportes"
+      ],
+      "tablas_mas": {
+        "futbol_seleccion_partidos": [
+          "rival",
+          "torneo",
+          "resultado"
+        ],
+        "deportistas_candidatas": [
+          "deporte"
+        ]
+      },
+      "js": [
+        "TX.olim-medallas",
+        "TX.olim-deportes",
+        "TX.olim-atletas",
+        "TX.olim-medallistas",
+        "TX.dep-candidatas",
+        "TX.mund-instancia",
+        "TX.mund-partidos",
+        "TX.mund-goleadores",
+        "TX.sel-rivales",
+        "TX.tit-clubes",
+        "TX.tit-historia",
+        "TX.tit-decadas",
+        "TX.hc-duelo",
+        "TX.hc-series",
+        "TX.temp-tabla",
+        "TX.temp-puntos",
+        "TX.temp-partidos",
+        "TX.temp-zonas",
+        "TX.temp-goleadores"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "3e32f24c",
+          "The history of Argentine sports"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -1748,6 +1838,18 @@
     [
       "(\\d+) artículos",
       "$1 articles"
+    ],
+    [
+      "En Primera de (\\d{4}) a (\\d{4})",
+      "First division, $1–$2"
+    ],
+    [
+      "En Primera en (\\d{4})",
+      "First division, $1"
+    ],
+    [
+      "La Selección en los Mundiales y en todos sus partidos desde (\\d{4}), los Juegos Olímpicos, los títulos y los clásicos de los clubes, y la temporada de la Liga Profesional\\.",
+      "Argentina's men's national soccer team at the World Cup and in all its matches since $1, the Olympic Games, the clubs' titles and rivalries, and the current season of the Liga Profesional, Argentina's top division."
     ]
   ],
   "comun": {
@@ -1915,7 +2017,7 @@
     "¿Qué club tuvo más títulos en cada época?": "Which soccer club had the most Argentine first-division titles in each era?",
     "¿Cuántos títulos de cada década fueron para los cinco clubes más ganadores?": "How many Argentine first-division titles in each decade went to the five clubs that have won the most?",
     "Los clubes": "Soccer clubs",
-    "La temporada": "First-division season",
+    "La temporada": "First division",
     "¿Cómo salieron los últimos partidos?": "What are the latest Argentine first-division soccer results?",
     "¿Cuántos puntos sumó cada equipo en el último torneo?": "How many points has each soccer club earned in the latest Argentine first-division tournament?",
     "¿Qué equipos sumaron más puntos en la temporada?": "Which soccer clubs have earned the most points in the Argentine first-division season?",
@@ -2247,7 +2349,21 @@
     "Toneladas por año (CSV)": "Metric tons per year (CSV)",
     "Vías de cada empresa (CSV)": "Each company's track (CSV)",
     "Serie del país (CSV)": "Nationwide series (CSV)",
-    "Total del país, por mes (CSV)": "National total, by month (CSV)"
+    "Total del país, por mes (CSV)": "National total, by month (CSV)",
+    "Medalla": "Medal",
+    "Ordenar": "Sort by",
+    "Qué se cuenta": "What is counted",
+    "Lista": "List",
+    "Deporte": "Sport",
+    "Mundial": "World Cup",
+    "Torneo": "Tournament",
+    "conmutador:Zona": "Group",
+    "Los dos clubes": "The two clubs",
+    "Un club": "One club",
+    "Y otro": "And another",
+    "El otro club": "The other club",
+    "Cambiar de lado los dos clubes": "Swap the two clubs",
+    "VS": "VS"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -3145,7 +3261,107 @@
     "monotributo": "Monotributo (thousands)",
     "monotributo_social": "Social monotributo (thousands)",
     "empleadores": "Employers",
-    "empleadores_hace12": "Employers 12 months earlier"
+    "empleadores_hace12": "Employers 12 months earlier",
+    "sede": "Host",
+    "participo": "Took part",
+    "instancia_texto": "Stage reached",
+    "instancia": "Stage reached",
+    "nota": "Note",
+    "partidos": "Matches",
+    "ganados": "Won",
+    "empatados": "Drawn",
+    "perdidos": "Lost",
+    "goles_favor": "Goals for",
+    "goles_contra": "Goals against",
+    "goles a favor": "Goals for",
+    "goles en contra": "Goals against",
+    "penales_ganados": "Shootouts won",
+    "penales_perdidos": "Shootouts lost",
+    "goleador": "Top scorer",
+    "goles_goleador": "Top scorer's goals",
+    "goles del goleador": "Top scorer's goals",
+    "rival": "Opponent",
+    "primero": "First",
+    "ultimo": "Latest",
+    "torneo": "Tournament",
+    "fase": "Stage",
+    "zona": "Group",
+    "local": "Home",
+    "visitante": "Away",
+    "goles_local": "Home goals",
+    "goles_visitante": "Away goals",
+    "goles del local": "Home goals",
+    "goles del visitante": "Away goals",
+    "penales_local": "Home shootout goals",
+    "penales_visitante": "Away shootout goals",
+    "penales": "Shootout",
+    "pasa": "Advanced",
+    "como_termino": "Decided in",
+    "cómo terminó": "Decided in",
+    "club": "Club",
+    "puntos": "Points",
+    "jugados": "Played",
+    "diferencia": "Goal difference",
+    "hasta_donde_llego": "Stage reached",
+    "puntos_apertura": "Apertura points",
+    "puntos_clausura": "Clausura points",
+    "jugador": "Player",
+    "goles": "Goals",
+    "asistencias": "Assists",
+    "de_jugada": "Open play",
+    "de_penal": "Penalties",
+    "de jugada": "Open play",
+    "de penal": "Penalties",
+    "era": "Era",
+    "liga_disidente": "Breakaway league",
+    "campeon": "Champion",
+    "amateur": "Amateur era",
+    "disidente": "Breakaway leagues",
+    "profesional": "Professional era",
+    "decada": "Decade",
+    "titulos": "Titles",
+    "de_los_cinco": "Five clubs with the most titles",
+    "de_los_demas": "All other clubs",
+    "clubes_campeones": "Clubs with a title",
+    "campeones": "Champions",
+    "club_a": "Club A",
+    "club_b": "Club B",
+    "ganados_a": "Won by A",
+    "ganados_b": "Won by B",
+    "goles_a": "Goals by A",
+    "goles_b": "Goals by B",
+    "competencia": "Competition",
+    "marcador_adjudicado": "Awarded score",
+    "el otro club": "Other club",
+    "ganados por el primero": "Won by the first",
+    "ganados por el otro": "Won by the other",
+    "empates": "Draws",
+    "mundiales": "World Cups",
+    "ediciones": "World Cups scored in",
+    "deporte": "Sport",
+    "plata": "Silver",
+    "bronce": "Bronze",
+    "medallas": "Medals",
+    "primera": "First",
+    "ultima": "Latest",
+    "atletas": "Athletes",
+    "hombres": "Men",
+    "prueba": "Event",
+    "categoria": "Category",
+    "medalla": "Medal",
+    "ganador": "Winner",
+    "equipo": "Team event",
+    "integrantes": "Team members",
+    "olympedia": "Olympedia page",
+    "deportista": "Athlete",
+    "deportes": "Sports",
+    "medida": "Record or award",
+    "comparacion": "How it compares",
+    "con qué se compara": "How it compares",
+    "alcance": "Scope",
+    "corte": "As of",
+    "url": "Link",
+    "día": "Day"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -3763,6 +3979,41 @@
       "total_km": "Total (km)",
       "pct_sin_operacion": "Out of operation (%)",
       "toneladas_km": "Metric ton-kilometers"
+    },
+    "f-olimpicos-medallas": {
+      "oro": "Gold"
+    },
+    "f-olimpicos-medallistas": {
+      "oro": "Gold",
+      "detalle": "Medals by year"
+    },
+    "f-olimpicos-atletas": {
+      "oro": "Gold"
+    },
+    "f-temporada-puntos": {
+      "partido": "Match"
+    },
+    "f-historial-clubes": {
+      "partido": "Match status",
+      "tipo": "Match status",
+      "resultado": "Result (home club)"
+    },
+    "f-historial-clasicos": {
+      "desde": "Since",
+      "hasta": "Through"
+    },
+    "f-mundiales-instancia": {
+      "nivel": "Stage (number)"
+    },
+    "f-mundiales-partidos": {
+      "nivel": "Stage (number)",
+      "instancia": "Stage (category)"
+    },
+    "f-temporada-zonas": {
+      "puesto": "Position"
+    },
+    "f-temporada-tabla": {
+      "puesto": "Position"
     }
   },
   "tal_cual": {
@@ -3851,6 +4102,68 @@
     ],
     "f-red-vial": [
       "red"
+    ],
+    "f-mundiales-instancia": [
+      "goleador"
+    ],
+    "f-mundiales-partidos": [
+      "goleador"
+    ],
+    "f-mundiales-goleadores": [
+      "goleador",
+      "jugador"
+    ],
+    "f-olimpicos-medallistas": [
+      "deportista"
+    ],
+    "f-olimpicos-deportes": [
+      "ganador",
+      "integrantes",
+      "olympedia"
+    ],
+    "f-deportistas-candidatas": [
+      "deportista",
+      "url"
+    ],
+    "f-titulos-clubes": [
+      "club"
+    ],
+    "f-titulos-historia": [
+      "campeon"
+    ],
+    "f-titulos-decadas": [
+      "campeones"
+    ],
+    "f-historial-clubes": [
+      "local",
+      "visitante",
+      "torneo",
+      "resultado",
+      "fuente"
+    ],
+    "f-historial-clasicos": [
+      "club_a",
+      "club_b",
+      "club",
+      "el otro club"
+    ],
+    "f-temporada-partidos": [
+      "local",
+      "visitante",
+      "pasa"
+    ],
+    "f-temporada-zonas": [
+      "club"
+    ],
+    "f-temporada-tabla": [
+      "club"
+    ],
+    "f-temporada-puntos": [
+      "club"
+    ],
+    "f-temporada-goleadores": [
+      "jugador",
+      "club"
     ]
   },
   "leyes": {
@@ -5397,7 +5710,307 @@
     "Trenes Argentinos Cargas, línea Belgrano": "Trenes Argentinos Cargas, Belgrano line",
     "Trenes Argentinos Cargas, línea Urquiza": "Trenes Argentinos Cargas, Urquiza line",
     "Trenes Argentinos Cargas, línea San Martín": "Trenes Argentinos Cargas, San Martín line",
-    "Tren Patagónico": "Tren Patagónico"
+    "Tren Patagónico": "Tren Patagónico",
+    "oro": "Gold",
+    "plata": "Silver",
+    "bronce": "Bronze",
+    "verano": "Summer",
+    "invierno": "Winter",
+    "Hombres": "Men",
+    "Mixto": "Mixed",
+    "Abierto": "Open",
+    "ganó": "Won",
+    "empató": "Drew",
+    "perdió": "Lost",
+    "amateur": "Amateur",
+    "profesional": "Professional",
+    "campeón": "Champion",
+    "campeon": "Champion",
+    "Campeón": "Champion",
+    "Subcampeón": "Runner-up",
+    "Primera fase": "First round",
+    "primera_fase": "First round",
+    "Segunda fase": "Second round",
+    "segunda_fase": "Second round",
+    "Octavos de final": "Round of 16",
+    "octavos de final": "Round of 16",
+    "octavos": "Round of 16",
+    "Cuartos de final": "Quarterfinals",
+    "cuartos de final": "Quarterfinals",
+    "cuartos": "Quarterfinals",
+    "semifinal": "Semifinals",
+    "final": "Final",
+    "fase regular": "Group stage",
+    "interzonal": "Intergroup",
+    "No participó": "Did not take part",
+    "no_participo": "Did not take part",
+    "No clasificó": "Did not qualify",
+    "no_clasifico": "Did not qualify",
+    "alargue": "Extra time",
+    "penales": "Penalty shootout",
+    "tiempo reglamentario": "Regulation time",
+    "Apertura": "Apertura",
+    "Clausura": "Clausura",
+    "La segunda fase se jugó en grupos de cuatro": "The second round was played in groups of four",
+    "La segunda fase se jugó en grupos de tres": "The second round was played in groups of three",
+    "El torneo empezó con partidos de eliminación directa": "The tournament began with knockout matches",
+    "Suma los Juegos ecuestres de Estocolmo": "Includes the equestrian Games in Stockholm",
+    "liga": "Championship",
+    "Campeonato": "Championship",
+    "liguilla": "Qualifying playoff (liguilla)",
+    "Liguilla": "Qualifying playoff (liguilla)",
+    "promocion": "Promotion and relegation playoff",
+    "Promoción": "Promotion and relegation playoff",
+    "promocional": "Torneo Promocional",
+    "Torneo promocional": "Torneo Promocional",
+    "copa_liga": "Copa de la Liga",
+    "Copa de la Liga": "Copa de la Liga",
+    "copa_1936": "1936 Copa de Honor or Copa de Oro",
+    "Copa de Honor o Copa de Oro de 1936": "1936 Copa de Honor or Copa de Oro",
+    "jugado": "Played",
+    "Jugado": "Played",
+    "adjudicado": "awarded by a ruling",
+    "Adjudicado (los goles son los de la cancha)": "Awarded by a ruling (goals are those scored on the field)",
+    "suspendido": "abandoned",
+    "Suspendido, quedó como estaba": "Abandoned, result left as it stood",
+    "sin_goles": "goals not listed",
+    "sin los goles": "goals not listed",
+    "Sin los goles en la fuente": "Goals not listed in the source",
+    "Campeonato Estímulo": "Campeonato Estímulo",
+    "Campeonato Metropolitano": "Campeonato Metropolitano",
+    "Campeonato Nacional": "Campeonato Nacional",
+    "Copa de Honor": "Copa de Honor",
+    "Copa de Oro": "Copa de Oro",
+    "Torneo Apertura": "Torneo Apertura",
+    "Torneo Clausura": "Torneo Clausura",
+    "Torneo Inicial": "Torneo Inicial",
+    "Torneo Final": "Torneo Final",
+    "Campeón de Liga (tabla anual)": "League champion (annual standings)",
+    "Campeonato de Primera División (final entre el Inicial y el Final)": "First-division championship (final between the Inicial and Final winners)",
+    "Asociación Amateurs de Football": "Asociación Amateurs de Football",
+    "Federación Argentina de Football": "Federación Argentina de Football",
+    "Liga Argentina de Football": "Liga Argentina de Football",
+    "RSSSF y AFA": "RSSSF and AFA",
+    "Atletismo": "Track and field",
+    "Boxeo": "Boxing",
+    "Básquet": "Basketball",
+    "Ciclismo BMX estilo libre": "BMX freestyle cycling",
+    "Ciclismo de pista": "Track cycling",
+    "Equitación": "Equestrian",
+    "Esgrima": "Fencing",
+    "Fútbol": "Soccer",
+    "Halterofilia": "Weightlifting",
+    "Hockey sobre césped": "Field hockey",
+    "Judo": "Judo",
+    "Natación": "Swimming",
+    "Polo": "Polo",
+    "Pádel": "Padel",
+    "Remo": "Rowing",
+    "Rugby 7": "Rugby sevens",
+    "Taekwondo": "Taekwondo",
+    "Tenis": "Tennis",
+    "Tiro": "Shooting",
+    "Vela": "Sailing",
+    "Vóley": "Volleyball",
+    "100 metros libre": "100-meter freestyle",
+    "400 metros combinados": "400-meter individual medley",
+    "400 metros libre": "400-meter freestyle",
+    "Bote individual": "One-person dinghy",
+    "Bote para dos tripulantes": "Two-person dinghy",
+    "Concurso completo individual": "Individual eventing",
+    "Doble par": "Double sculls",
+    "Dobles": "Doubles",
+    "Dos sin timonel": "Coxless pair",
+    "Florete por equipos": "Team foil",
+    "Hasta 48 kg": "Up to 48 kg",
+    "Hasta 80 kg": "Up to 80 kg",
+    "Individual": "Individual",
+    "Madison": "Madison",
+    "Maratón": "Marathon",
+    "Multicasco": "Multihull",
+    "Park": "Park",
+    "Peso liviano": "Lightweight",
+    "Peso mediano": "Middleweight",
+    "Peso mediopesado": "Light heavyweight",
+    "Peso mosca": "Flyweight",
+    "Peso pesado": "Heavyweight",
+    "Peso pluma": "Featherweight",
+    "Peso superwélter": "Light middleweight",
+    "Peso wélter": "Welterweight",
+    "Pistola de tiro rápido": "Rapid-fire pistol",
+    "Quilla para tres tripulantes": "Three-person keelboat",
+    "Salto en largo": "Long jump",
+    "Salto triple": "Triple jump",
+    "Single": "Single sculls",
+    "Windsurf": "Windsurfing",
+    "Alemania Federal": "West Germany",
+    "Alemania Oriental": "East Germany",
+    "Benín": "Benin",
+    "Cataluña": "Catalonia",
+    "Catar": "Qatar",
+    "Checoslovaquia": "Czechoslovakia",
+    "Corea del Sur y Japón": "South Korea and Japan",
+    "Escocia": "Scotland",
+    "Estados Unidos, México y Canadá": "United States, Mexico and Canada",
+    "Gales": "Wales",
+    "Inglaterra": "England",
+    "Irak": "Iraq",
+    "Irlanda del Norte": "Northern Ireland",
+    "País Vasco": "Basque Country",
+    "Unión Soviética": "Soviet Union",
+    "Yugoslavia": "Yugoslavia",
+    "Amberes": "Antwerp",
+    "Atenas": "Athens",
+    "Berlín": "Berlin",
+    "Ciudad de México": "Mexico City",
+    "Londres": "London",
+    "Los Ángeles": "Los Angeles",
+    "Milán-Cortina": "Milan-Cortina",
+    "Múnich": "Munich",
+    "Pekín": "Beijing",
+    "Roma": "Rome",
+    "Río de Janeiro": "Rio de Janeiro",
+    "Saint-Moritz": "St. Moritz",
+    "Seúl": "Seoul",
+    "Sídney": "Sydney",
+    "Tokio": "Tokyo",
+    "Turín": "Turin",
+    "Ámsterdam": "Amsterdam",
+    "Albertville": "Albertville",
+    "Atlanta": "Atlanta",
+    "Barcelona": "Barcelona",
+    "Calgary": "Calgary",
+    "Grenoble": "Grenoble",
+    "Helsinki": "Helsinki",
+    "Innsbruck": "Innsbruck",
+    "Lillehammer": "Lillehammer",
+    "Melbourne": "Melbourne",
+    "Montreal": "Montreal",
+    "Nagano": "Nagano",
+    "Oslo": "Oslo",
+    "Pyeongchang": "Pyeongchang",
+    "Sapporo": "Sapporo",
+    "Sarajevo": "Sarajevo",
+    "Sochi": "Sochi",
+    "Vancouver": "Vancouver",
+    "Lake Placid": "Lake Placid",
+    "Salt Lake City": "Salt Lake City",
+    "Squaw Valley": "Squaw Valley",
+    "Brisbane": "Brisbane",
+    "Amistoso": "Friendly",
+    "Campeonato Panamericano": "Panamerican Championship",
+    "Copa 75 aniversario de la FIFA": "FIFA 75th Anniversary Cup",
+    "Copa 75 aniversario del Real Madrid": "Real Madrid 75th Anniversary Cup",
+    "Copa Independencia de Brasil": "Brazil Independence Cup",
+    "Copa Kirin": "Kirin Cup",
+    "Copa Lipton": "Lipton Cup",
+    "Copa Nehru": "Nehru Cup",
+    "Copa Newton": "Newton Cup",
+    "Copa de Campeones Conmebol-UEFA": "CONMEBOL-UEFA Cup of Champions",
+    "Copa de Oro del Bicentenario de Australia": "Australia Bicentenary Gold Cup",
+    "Copa de las Confederaciones": "Confederations Cup",
+    "Copa del Atlántico": "Atlantic Cup",
+    "Copa del Mundo": "World Cup",
+    "Eliminatorias del Mundial": "World Cup qualifiers",
+    "Juegos Olímpicos": "Olympic Games",
+    "Torneo de las Cuatro Naciones": "Four Nations Tournament",
+    "Copa América": "Copa América",
+    "Copa Carlos Dittborn": "Copa Carlos Dittborn",
+    "Copa Chevallier Boutell": "Copa Chevallier Boutell",
+    "Copa Félix Bogado": "Copa Félix Bogado",
+    "Copa Premio Honor Argentino": "Copa Premio Honor Argentino",
+    "Copa Premio Honor Uruguayo": "Copa Premio Honor Uruguayo",
+    "Copa Ramón Castilla": "Copa Ramón Castilla",
+    "Copa Roca": "Copa Roca",
+    "Mundialito": "Mundialito",
+    "Superclásico de las Américas": "Superclásico de las Américas",
+    "Taça das Nações": "Taça das Nações",
+    "es un equipo": "they are a team",
+    "Deportes todavía no cubre los Juegos Paralímpicos": "this page does not cover the Paralympic Games yet",
+    "sus títulos mundiales solo tienen fuentes de prensa sin fecha de World Skate": "the only sources for her world titles are undated press articles from World Skate",
+    "Jugadora del Año de la FIH": "FIH Player of the Year",
+    "8 (2001 2004 2005 2007 2008 2009 2010 2013)": "8 (2001, 2004, 2005, 2007, 2008, 2009, 2010, 2013)",
+    "Nadie ganó tantas veces el premio a la mejor del mundo de la FIH: ni hombres ni mujeres": "No one, man or woman, has won the FIH award for the world's best player as many times",
+    "Individual. El premio existe desde 1998": "Individual. The award has existed since 1998",
+    "Medallas olímpicas": "Olympic medals",
+    "4 (plata 2000 y 2012 · bronce 2004 y 2008)": "4 (silver in 2000 and 2012, bronze in 2004 and 2008)",
+    "Empatada con Carlos Espínola como quien más medallas olímpicas ganó en la Argentina": "Tied with Carlos Espínola for the most Olympic medals won by an Argentine",
+    "Equipo": "Team",
+    "Juegos de 2024": "2024 Games",
+    "Olympedia (tabla de Datina)": "Olympedia (Datina table)",
+    "Mundiales ganados": "World Cups won",
+    "2 (2002 y 2010)": "2 (2002 and 2010)",
+    "Más bronce en 2006 y 2014. No jugó el título de 2026": "Plus bronze in 2006 and 2014. She was not on the team that won the 2026 title",
+    "Champions Trophy ganados": "Champions Trophy titles",
+    "Récord Guinness: la jugadora con más títulos del torneo. El torneo ya no se juega": "Guinness World Record for the most titles won by a player. The tournament is no longer played",
+    "Olimpia de Oro": "Olimpia de Oro",
+    "1 individual (2010) y 1 con Las Leonas (2000)": "1 individual (2010) and 1 with Las Leonas, the national women's field hockey team (2000)",
+    "Premio argentino de periodistas": "Argentine award given by sports journalists",
+    "La Nación y El Economista": "La Nación and El Economista",
+    "Encuesta Poliarquía 2014 (mejor deportista argentino)": "2014 Poliarquía poll (best Argentine athlete)",
+    "5.ª con 9%": "5th, with 9%",
+    "La única mujer entre los cinco primeros (1.º Fangio 23%)": "The only woman in the top five (Fangio was 1st, with 23%)",
+    "1000 casos": "1,000 respondents",
+    "La Nación": "La Nación",
+    "Grand Slam en singles": "Grand Slam singles titles",
+    "1 (US Open 1990)": "1 (1990 US Open)",
+    "La única argentina campeona de un Grand Slam en singles": "The only Argentine woman to win a Grand Slam singles title",
+    "Individual. Era abierta": "Individual. Open Era",
+    "Salón de la Fama del tenis": "International Tennis Hall of Fame",
+    "Masters de fin de año": "Year-end championships",
+    "2 (1988 y 1994)": "2 (1988 and 1994)",
+    "Mejor puesto en el ranking WTA": "Highest WTA ranking",
+    "3 (27/02/1989)": "3 (Feb. 27, 1989)",
+    "Individual. Ranking por computadora desde 1975": "Individual. Computer rankings since 1975",
+    "Títulos WTA": "WTA titles",
+    "27 en singles y 14 en dobles": "27 in singles and 14 in doubles",
+    "Individual y pareja": "Individual and pair",
+    "Medalla olímpica": "Olympic medal",
+    "Plata en singles (Seúl 1988)": "Silver in singles (Seoul 1988)",
+    "El tenis volvió a dar medallas en 1988 después de 64 años": "In 1988, tennis awarded medals again after 64 years",
+    "Konex de Brillante": "Konex de Brillante",
+    "1 (2000: la década de 1990)": "1 (2000, for the 1990s)",
+    "La única mujer con el Konex de Brillante (1980 Fangio · 1990 Maradona · 2010 Ginóbili · 2020 Messi)": "The only woman to win the Konex de Brillante for sports (Fangio in 1980, Maradona in 1990, Ginóbili in 2010, Messi in 2020)",
+    "Premio argentino de un jurado": "Argentine award chosen by a jury",
+    "2 (1987 y 1988)": "2 (1987 and 1988)",
+    "La única mujer con dos Olimpia de Oro individuales": "The only woman with two individual Olimpia de Oro awards",
+    "Oro olímpico": "Olympic gold",
+    "1 (Río 2016 · hasta 48 kg)": "1 (Rio 2016, up to 48 kg)",
+    "La primera argentina campeona olímpica y el único oro individual de una mujer argentina": "The first Argentine woman to win Olympic gold, and the only individual gold won by an Argentine woman",
+    "Olympedia (tabla de Datina) e IJF": "Olympedia (Datina table) and IJF",
+    "2 (bronce 2008 · oro 2016)": "2 (bronze in 2008, gold in 2016)",
+    "La única argentina con dos medallas olímpicas individuales": "The only Argentine woman with two individual Olympic medals",
+    "Campeona mundial": "World champion",
+    "1 (Astaná 2015)": "1 (Astana 2015)",
+    "La segunda argentina campeona mundial de judo: Daniela Krukower lo fue en 2003": "The second Argentine woman to win a judo world title, after Daniela Krukower in 2003",
+    "Plata en 100 m libre (Berlín 1936)": "Silver in the 100 m freestyle (Berlin 1936)",
+    "La primera argentina en unos Juegos y la primera con una medalla olímpica": "The first Argentine woman to compete at the Games and the first to win an Olympic medal",
+    "Individual. Única mujer de la delegación": "Individual. The only woman in the delegation",
+    "Comité Olímpico Argentino": "Argentine Olympic Committee",
+    "Plata en salto en largo (Londres 1948)": "Silver in the long jump (London 1948)",
+    "La primera sudamericana con una medalla olímpica en atletismo": "The first South American woman to win an Olympic medal in track and field",
+    "Individual. La prueba debutó en 1948": "Individual. The event was first held in 1948",
+    "1 (Río 2016 · Nacra 17 con Santiago Lange)": "1 (Rio 2016, Nacra 17 with Santiago Lange)",
+    "Junto con Pareto los únicos oros olímpicos con una mujer argentina": "This gold and Pareto's are the only Olympic golds won by Argentine women, alone or on a team",
+    "Dupla mixta": "Mixed pair",
+    "1 (2026)": "1 (2026)",
+    "Cuarta argentina en ganarlo (Aymar · Rognoni · Merino · Cairó)": "The fourth Argentine woman to win it (Aymar, Rognoni, Merino, Cairó)",
+    "1 (2002)": "1 (2002)",
+    "Dawn y ESPN": "Dawn and ESPN",
+    "1 (2017)": "1 (2017)",
+    "Grand Slam en dobles": "Grand Slam doubles titles",
+    "8 (todos con Virginia Ruano Pascual)": "8 (all with Virginia Ruano Pascual)",
+    "Pareja": "Pair",
+    "Número 1 del mundo FIP": "FIP world No. 1",
+    "Desde agosto de 2025 · cerró 2025 y 2026 como número 1": "Since August 2025. She ended 2025 and 2026 at No. 1",
+    "Ranking individual logrado en pareja. Premier Padel existe desde 2022": "Individual ranking earned playing in a pair. Premier Padel has existed since 2022",
+    "FIP y Canal 26": "FIP and Canal 26",
+    "FIH": "FIH",
+    "WTA": "WTA",
+    "IJF": "IJF",
+    "Guinness World Records": "Guinness World Records",
+    "El Economista": "El Economista",
+    "Fundación Konex": "Fundación Konex"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -9787,6 +10400,356 @@
       "fuente": [
         "c8917a3a",
         "Source: National Transportation Regulatory Commission (CNRT)"
+      ]
+    },
+    "f-olimpicos-medallas": {
+      "h2": [
+        "0beb313e",
+        "How many medals did Argentina win at each Olympic Games?"
+      ],
+      "sub": [
+        "2cbc9ece",
+        "Gold, silver and bronze medals won by Argentina at the Summer Olympics, {{deportes.olim_ini}} through {{deportes.olim_ult}}"
+      ],
+      "m.todas": [
+        "8a3c3440",
+        "All"
+      ],
+      "m.oro": [
+        "f13308f0",
+        "<img class=\"emo\" src=\"img/emojis/oro.webp\" style=\"--lado:18px\" width=\"18\" height=\"18\" alt=\"\" decoding=\"async\">Gold"
+      ],
+      "m.plata": [
+        "01fa86da",
+        "<img class=\"emo\" src=\"img/emojis/plata.webp\" style=\"--lado:18px\" width=\"18\" height=\"18\" alt=\"\" decoding=\"async\">Silver"
+      ],
+      "m.bronce": [
+        "a54bd1d1",
+        "<img class=\"emo\" src=\"img/emojis/bronce.webp\" style=\"--lado:18px\" width=\"18\" height=\"18\" alt=\"\" decoding=\"async\">Bronze"
+      ],
+      "o.todos": [
+        "537794b3",
+        "All sports"
+      ],
+      "fuente": [
+        "2368f118",
+        "Source: Olympedia (OlyMADMen), Argentina at the Olympic Games"
+      ]
+    },
+    "f-olimpicos-medallistas": {
+      "h2": [
+        "084bb31b",
+        "Which Argentine athletes have won the most Olympic medals?"
+      ],
+      "sub": [
+        "20409502",
+        "Argentine athletes with two or more Olympic medals, Summer Games from {{deportes.olim_ini}} through {{deportes.olim_ult}}"
+      ],
+      "m.medallas": [
+        "be2d98d7",
+        "<img class=\"emo\" src=\"img/emojis/medalla.webp\" style=\"--lado:18px\" width=\"18\" height=\"18\" alt=\"\" decoding=\"async\">Most medals"
+      ],
+      "m.oro": [
+        "d98da311",
+        "<img class=\"emo\" src=\"img/emojis/oro.webp\" style=\"--lado:18px\" width=\"18\" height=\"18\" alt=\"\" decoding=\"async\">Most golds"
+      ],
+      "o.todos": [
+        "537794b3",
+        "All sports"
+      ],
+      "fuente": [
+        "f23aa79e",
+        "Source: Olympedia (OlyMADMen), Argentine medalists at each Games"
+      ]
+    },
+    "f-olimpicos-deportes": {
+      "h2": [
+        "015a1b6d",
+        "In which sports has Argentina won the most Olympic medals?"
+      ],
+      "sub": [
+        "13b9efa1",
+        "Olympic medals won by Argentina in each sport, Summer Games from {{deportes.olim_ini}} through {{deportes.olim_ult}}"
+      ],
+      "fuente": [
+        "f23aa79e",
+        "Source: Olympedia (OlyMADMen), Argentine medalists at each Games"
+      ]
+    },
+    "f-olimpicos-atletas": {
+      "h2": [
+        "82acc7f1",
+        "How many athletes compete for Argentina at each Olympic Games?"
+      ],
+      "sub": [
+        "63644894",
+        "Athletes who competed for Argentina at the Summer Olympics, men and women, {{deportes.olim_ini}} through {{deportes.olim_ult}}"
+      ],
+      "fuente": [
+        "2368f118",
+        "Source: Olympedia (OlyMADMen), Argentina at the Olympic Games"
+      ]
+    },
+    "f-deportistas-candidatas": {
+      "h2": [
+        "c0fecada",
+        "In what does each contender for best Argentine woman athlete rank first?"
+      ],
+      "sub": [
+        "71368722",
+        "Records, awards and Olympic medals of the Argentine women athletes most often named among the best in history, {{deportes.dpc_ini}} through {{deportes.dpc_fin}}"
+      ],
+      "fuente": [
+        "6563e3cb",
+        "Sources: Olympedia (OlyMADMen) for the Olympic medals, and FIH, WTA, IJF, Fundación Konex, Guinness World Records, FIP, the Argentine Olympic Committee and dated press reports for the rest, cited in each row"
+      ]
+    },
+    "f-mundiales-instancia": {
+      "h2": [
+        "91446b33",
+        "How far did Argentina go at each World Cup?"
+      ],
+      "sub": [
+        "82fd059d",
+        "Stage reached by Argentina's men's national soccer team at each World Cup, {{deportes.fut_mund_ini}} through {{deportes.fut_mund_ult}}"
+      ],
+      "fuente": [
+        "f0ee7e94",
+        "Source: FIFA, history of the World Cup, and Mart Jürisoo's database of international results (CC0)"
+      ]
+    },
+    "f-mundiales-goleadores": {
+      "h2": [
+        "568c4e93",
+        "Who has the most World Cup goals and the most assists for Argentina?"
+      ],
+      "sub": [
+        "642fb40b",
+        "Goals and assists by players on Argentina's men's national soccer team at the World Cup. Goals, {{deportes.fut_mund_ini}} through {{deportes.fut_mund_ult}}. Assists, {{deportes.fut_asi_ini}} through {{deportes.fut_mund_ult}}"
+      ],
+      "m.goles": [
+        "857bb1f4",
+        "<img class=\"emo\" src=\"img/emojis/futbol.webp\" style=\"--lado:18px\" width=\"18\" height=\"18\" alt=\"\" decoding=\"async\">Goals"
+      ],
+      "m.asistencias": [
+        "59c42444",
+        "<img class=\"emo\" src=\"img/emojis/atletismo.webp\" style=\"--lado:18px\" width=\"18\" height=\"18\" alt=\"\" decoding=\"async\">Assists"
+      ],
+      "o.todos": [
+        "49ea27f5",
+        "All World Cups"
+      ],
+      "fuente": [
+        "9692ef6d",
+        "Source: Mart Jürisoo's database of international results (CC0), World Cup goals, and Sporting Life, with Opta data, assists"
+      ]
+    },
+    "f-mundiales-partidos": {
+      "h2": [
+        "a653d85e",
+        "How many World Cup matches has Argentina won?"
+      ],
+      "sub": [
+        "b7b56fec",
+        "Matches won, drawn and lost by Argentina's men's national soccer team at each World Cup, {{deportes.fut_mund_ini}} through {{deportes.fut_mund_ult}}"
+      ],
+      "fuente": [
+        "6fdb53b2",
+        "Source: Mart Jürisoo's database of international results (CC0), World Cup matches"
+      ]
+    },
+    "f-seleccion-rivales": {
+      "h2": [
+        "24233db8",
+        "Which opponents has Argentina's men's national soccer team beaten and lost to most often?"
+      ],
+      "sub": [
+        "fa0d807e",
+        "Matches won, drawn and lost by Argentina's senior men's team against the opponents it has faced most, {{deportes.fut_sel_ini}} through {{deportes.fut_sel_ult_anio}}"
+      ],
+      "o.todos": [
+        "a6f9069c",
+        "All matches"
+      ],
+      "o.mundial": [
+        "d06673cf",
+        "World Cups"
+      ],
+      "o.eliminatorias": [
+        "ade0f307",
+        "World Cup qualifiers"
+      ],
+      "o.america": [
+        "001c9798",
+        "Copa América"
+      ],
+      "o.amistoso": [
+        "43188000",
+        "Friendlies"
+      ],
+      "o.otros": [
+        "f3825e62",
+        "All other tournaments"
+      ],
+      "fuente": [
+        "d7d521e7",
+        "Source: Mart Jürisoo's database of international results (CC0), all matches of the senior men's team"
+      ]
+    },
+    "f-titulos-clubes": {
+      "h2": [
+        "15b43374",
+        "Which soccer clubs have won the most Argentine first-division titles?"
+      ],
+      "sub": [
+        "550175ea",
+        "Titles won in Argentina's top division (Primera División) by each club with three or more, in the amateur era, the breakaway leagues and the professional era, {{deportes.tit_ini}} through {{deportes.tit_ult}}"
+      ],
+      "fuente": [
+        "84c6c966",
+        "Source: Argentine Football Association (AFA), first-division champions, and RSSSF (Osvaldo José Gorgazzi and Héctor Villa Martínez), champions of Argentina"
+      ]
+    },
+    "f-titulos-historia": {
+      "h2": [
+        "291dbc4a",
+        "Which soccer club had the most Argentine first-division titles in each era?"
+      ],
+      "sub": [
+        "74812ba2",
+        "Running total of titles in Argentina's top division (Primera División) for the clubs that have won the most, {{deportes.tit_ini}} through {{deportes.tit_ult}}"
+      ],
+      "fuente": [
+        "84c6c966",
+        "Source: Argentine Football Association (AFA), first-division champions, and RSSSF (Osvaldo José Gorgazzi and Héctor Villa Martínez), champions of Argentina"
+      ]
+    },
+    "f-titulos-decadas": {
+      "h2": [
+        "66e11d0b",
+        "How many Argentine first-division titles in each decade went to the five clubs that have won the most?"
+      ],
+      "sub": [
+        "83b0c7ef",
+        "Titles in Argentina's top division (Primera División) in each decade, won by the five clubs with the most titles and by all others, {{deportes.tit_ini}} through {{deportes.tit_ult}}"
+      ],
+      "fuente": [
+        "84c6c966",
+        "Source: Argentine Football Association (AFA), first-division champions, and RSSSF (Osvaldo José Gorgazzi and Héctor Villa Martínez), champions of Argentina"
+      ]
+    },
+    "f-historial-clubes": {
+      "h2": [
+        "e04f8018",
+        "Which of two soccer clubs has won more of their matches?"
+      ],
+      "sub": [
+        "6329cfdc",
+        "Matches between two clubs in Argentina's top division (Primera División), won by each one and drawn, in the amateur and professional eras, {{deportes.hc_ini}} through {{deportes.hc_ult}}"
+      ],
+      "fuente": [
+        "864bb714",
+        "Source: RSSSF (Rec.Sport.Soccer Statistics Foundation), Argentine first-division seasons, match by match"
+      ]
+    },
+    "f-historial-clasicos": {
+      "h2": [
+        "96b6a425",
+        "How evenly matched are Argentina's classic soccer rivalries?"
+      ],
+      "sub": [
+        "e67f0833",
+        "Matches won by each club and drawn in Argentina's top division (Primera División), in the classic rivalries and in the {{deportes.hc_series}} most-played series, {{deportes.hc_ini}} through {{deportes.hc_ult}}"
+      ],
+      "m.clasicos": [
+        "359018e8",
+        "Classic rivalries"
+      ],
+      "m.series": [
+        "2c439a7d",
+        "Most played"
+      ],
+      "fuente": [
+        "864bb714",
+        "Source: RSSSF (Rec.Sport.Soccer Statistics Foundation), Argentine first-division seasons, match by match"
+      ]
+    },
+    "f-temporada-partidos": {
+      "h2": [
+        "3b4aaa69",
+        "What are the latest Argentine first-division soccer results?"
+      ],
+      "sub": [
+        "53ed48d2",
+        "Latest results in Argentina's top division (Liga Profesional de Fútbol), {{deportes.lpf_ut_torneo|nombre}} tournament, {{deportes.lpf_ud_periodo|per}}"
+      ],
+      "fuente": [
+        "ef6a7ac7",
+        "Source: ESPN, results of the Liga Profesional de Fútbol"
+      ]
+    },
+    "f-temporada-zonas": {
+      "h2": [
+        "df260fad",
+        "How many points has each soccer club earned in the latest Argentine first-division tournament?"
+      ],
+      "sub": [
+        "e42ca03f",
+        "Points earned by each club in the group stage of the {{deportes.lpf_anio}} {{deportes.lpf_ut_torneo|nombre}} tournament of Argentina's top division (Liga Profesional de Fútbol), by group, through {{deportes.lpf_hasta|per}}"
+      ],
+      "m.A": [
+        "7ee839d2",
+        "Group A"
+      ],
+      "m.B": [
+        "ff26bf14",
+        "Group B"
+      ],
+      "fuente": [
+        "ef6a7ac7",
+        "Source: ESPN, results of the Liga Profesional de Fútbol"
+      ]
+    },
+    "f-temporada-tabla": {
+      "h2": [
+        "402b3d25",
+        "Which soccer clubs have earned the most points in the Argentine first-division season?"
+      ],
+      "sub": [
+        "5af538a2",
+        "Points earned by each club in the group stages of the Apertura and Clausura tournaments of Argentina's top division (Liga Profesional de Fútbol), {{deportes.lpf_anio}} season, through {{deportes.lpf_hasta|per}}"
+      ],
+      "fuente": [
+        "ef6a7ac7",
+        "Source: ESPN, results of the Liga Profesional de Fútbol"
+      ]
+    },
+    "f-temporada-puntos": {
+      "h2": [
+        "a67d9462",
+        "How did the soccer clubs at the top of the Argentine first-division standings earn their points, match by match?"
+      ],
+      "sub": [
+        "0e044677",
+        "Running total of points, match by match, of the five clubs with the most points in the group stages of the {{deportes.lpf_anio}} season, through {{deportes.lpf_hasta|per}}"
+      ],
+      "fuente": [
+        "ef6a7ac7",
+        "Source: ESPN, results of the Liga Profesional de Fútbol"
+      ]
+    },
+    "f-temporada-goleadores": {
+      "h2": [
+        "4c7d143f",
+        "Who has scored the most goals in the Argentine first-division soccer season?"
+      ],
+      "sub": [
+        "8db43db9",
+        "Goals by each player in Argentina's top division (Liga Profesional de Fútbol), from open play and from penalties, in the group and knockout stages of the Apertura and Clausura tournaments, {{deportes.lpf_anio}} season, through {{deportes.lpf_hasta|per}}"
+      ],
+      "fuente": [
+        "ef6a7ac7",
+        "Source: ESPN, results of the Liga Profesional de Fútbol"
       ]
     }
   },

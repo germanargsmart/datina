@@ -19,7 +19,7 @@ const L = TXP.deportes = {
   ganados: "Ganados", empatados: "Empatados", perdidos: "Perdidos", partidos: "partidos", deJugada: "De jugada", dePenal: "De penal",
   noFue: {no_participo: "No participó", no_clasifico: "No clasificó"},
   instancia: d => d.instancia_texto,
-  profesional: "Profesionalismo", amateur: "Era amateur", disidente: "Ligas disidentes", titulos: "títulos",
+  profesional: "Profesionalismo", amateur: "Era amateur", disidente: "Ligas disidentes", titulos: "títulos", decada: p => p,
   deLosCinco: "De los cinco clubes con más títulos", deLosDemas: "De los demás clubes",
   tituloEntre: d => `<br>Primer título: ${d.primero}<br>Último: ${d.ultimo}`,
   apertura: "Torneo Apertura", clausura: "Torneo Clausura",
@@ -27,6 +27,8 @@ const L = TXP.deportes = {
     `${n0(d.empatados)} ${d.empatados === 1 ? "empatado" : "empatados"} ${yE(`${n0(d.perdidos)} ${d.perdidos === 1 ? "perdido" : "perdidos"}`)}` +
     `<br>Goles: ${n0(d.goles_favor)} a favor y ${n0(d.goles_contra)} en contra`,
   goleadorTip: d => `<br>${lista(d.club.split(" · "))}`,
+  // cuántos entran en el gráfico de goleadores: los lee la nota en inglés
+  topesGoleadores: () => [TEMP_GOLEADORES, TEMP_GOLEADORES_MAX],
   // el nombre corto al final de cada línea, donde entra poco (la lectura de arriba lleva el nombre completo)
   // (y, desde el 13 de diciembre de 2026, el de cada equipo en los gráficos de la temporada, donde van los 30. Las tablas llevan el completo)
   clubCorto: c => ({"River Plate": "River", "Boca Juniors": "Boca", "Racing Club": "Racing", "Argentinos Juniors": "Argentinos",
@@ -177,7 +179,8 @@ const cara = (n, lado = 40, despues) => caraDe(n) ? imagen("cara", `caras/${cara
 const pais = (n, lado = 28) => IMAGENES.paises[n] ? imagen("bandera-r", `paises/${IMAGENES.paises[n]}.svg`, lado)
   : `<span class="esc esc-sin" style="--lado:${lado}px" aria-hidden="true">${iniciales(n)}</span>`;
 // la sede de un Mundial o de unos Juegos: la bandera de su país, o las de los que lo organizaron juntos, más chicas y en triángulo
-const sedeIso = s => IMAGENES.sedes[s] || [IMAGENES.paises[s]];
+// (una sede sin bandera en la lista, como las de invierno, va sin imagen: pedía "undefined.svg")
+const sedeIso = s => IMAGENES.sedes[s] || [IMAGENES.paises[s]].filter(Boolean);
 const sedes = (s, lado = 20) => {
   const isos = sedeIso(s), m = isos.length > 1 ? Math.round(lado * .56) : lado;
   return `<span class="dep-sedes${isos.length > 1 ? " dep-varias" : ""}" style="--lado:${lado}px">${isos.map(iso => imagen("bandera-r", `paises/${iso}.svg`, m)).join("")}</span>`;
@@ -350,7 +353,7 @@ Object.assign(DIB, {
   "tit-decadas": conTablas("tit-decadas", ["futbol_titulos_decadas"], a => {
     const claves = [{k: "de_los_cinco", lab: L.deLosCinco, c: NAR}, {k: "de_los_demas", lab: L.deLosDemas, c: css("--celeste"), texto: css("--ink")}];
     leyenda("tit-decadas-ley", claves);
-    const data = T.futbol_titulos_decadas.map(r => ({...r, anio: r.decada}));
+    const data = T.futbol_titulos_decadas.map(r => ({...r, anio: r.decada, periodo: L.decada(r.periodo)}));
     columnasApiladas(G("tit-decadas"), {anim: a, data, claves, cadaTick: 1, vf: n0, af: n0, l: 28, unidad: L.titulos});
   }),
   // los últimos partidos, agrupados por día: el local, el resultado y el visitante, con el que ganó en negrita
