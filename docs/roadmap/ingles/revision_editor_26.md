@@ -15,6 +15,18 @@ comparó con su castellano, en los archivos y en las páginas armadas. El editor
 8. **Las transferencias no automáticas** dicen "adjusted for inflation to" y el año, como los ATN.
 9. Los puntos 7, 12, 13, 15, 16, 19, 20, 21, 24, 25 y 30 de su lista, tal como los propuso: gramática y frases que se podían leer de dos maneras.
 
+## Segunda vuelta: los rótulos cortos
+
+Los rótulos cortos de la matriz y de la regresión se escribieron después de la primera vuelta, y el editor los revisó aparte, junto con las unidades del voto y los trimestres del calendario (32 textos, 19 observaciones). Cuatro rótulos decían otra cosa que su indicador:
+
+- "Weight in Congress" se leía como el peso de la provincia. Va "Congress seats per resident".
+- "Government support" es la ayuda que da un gobierno, y "Budget support", la que recibe un presupuesto. Van "Backed government in Congress" y "Backed budget in Congress".
+- "Older people per 100" perdía el denominador. Va "Old-age dependency ratio", como en Población.
+
+También se aplicaron los que se entendían mal al cortarse (cobertura, salario, cargos provinciales, nacidos en otra provincia, AUH), los del glosario ("Investment per student", "Households, unmet basic needs"), "first round of the presidential election" y casi todos los de gusto. Quedan tres nombres nuevos: "Internet connections", "Internet speed" y "Enrolled in secondary school".
+
+No se aplicaron "three-year average" (el castellano dice "promedio 3 años", y la prueba compara las cifras de los dos idiomas) ni "ATN Treasury contributions" (perdía "per resident").
+
 ## No aplicada
 
 - **La descripción para Google de Cruces**: el editor propone decir que es una herramienta de Datina. Queda la fórmula de las demás páginas ("Every figure comes with its source and its period"), la misma de Ordenar las 24.
@@ -27,3 +39,4 @@ comparó con su castellano, en los archivos y en las páginas armadas. El editor
 - `scripts/plantilla.html`, Usar los datos: "Cada ficha lo enlaza al final de su fuente" no vale para Cruces, Ordenar las 24, Diagnóstico y Departamentos, que no llevan "de dónde sale".
 - Sobre nosotros: las banderas dicen "Public domain" en inglés, y los escudos y las fotos, "dominio público".
 - La 404: su `<base href="/">` hace que "Saltar al contenido" lleve a la portada y no al contenido de la página. La versión en inglés tiene lo mismo.
+- Cruces, indicadores casi repetidos: "sin cobertura" y "solo con cobertura pública" dan lo mismo en las seis jurisdicciones que miró el editor, y las dos medidas de necesidades básicas insatisfechas, lo mismo salvo el redondeo en la que comparó. Las dos de cloacas dan distinto con una descripción casi igual. No se averiguó la causa.

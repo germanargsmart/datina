@@ -438,7 +438,7 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 **Cruces, Sobre nosotros, Usar los datos, Contacto y la 404 (29 de diciembre de 2026, rama `claude/ingles-datina`)**: `sitio/en/cruces`, `nosotros`, `usar-datos`, `contacto` y `404`, enteras en inglés. Los textos castellanos no cambian a la vista. Lo que se sumó:
 
 - **Cruces**: sus textos pasaron juntos a `textosDe("cruces", ...)` en `datina.js`, y su inglés está en `scripts/en/partes/cruces.js`. Los 62 indicadores van por su clave, cada uno con su nombre y su unidad en castellano al lado del inglés. La página los compara todos al cargar: uno nuevo, o uno que cambió, frena el armado. `prueba_escala.mjs` sigue mirando la única `fuerza()`.
-- **La matriz y la regresión** cortan los nombres (a 16 letras en el celular), y en inglés algunos quedaban iguales: los largos llevan un nombre corto (`ROTULOS`), y dos iguales frenan el armado.
+- **La matriz y la regresión** cortan los nombres (a 16 letras en el celular), y en inglés algunos quedaban iguales: los largos llevan un nombre corto (`ROTULOS`), y dos iguales frenan el armado. Un rótulo corto no puede decir otra cosa que su indicador: "Government support" es la ayuda que da un gobierno, no el apoyo que recibe.
 - **"Ver tabla" de Cruces** usa los encabezados de Ordenar las 24: en `"columnas_ficha"`, el nombre de otra ficha quiere decir "las mismas que esa" (`_col_ficha` en `ingles.py` y `COL_DE` en `nucleo.js`).
 - **Los créditos de las imágenes**, en Sobre nosotros (258 líneas): los nombres quedan como están y se traduce solo lo que 03 escribe en castellano (`_creditos` en `ingles.py`: autor desconocido, obra derivada, dominio público). Un autor o una licencia de forma nueva frena el armado.
 - **El calendario del INDEC**, en Usar los datos: el nombre de cada informe está en `scripts/en/partes/usar-datos.js` y la pregunta de cada ficha la pone `ingles.py` desde `textos.json`. Un informe nuevo, o una ficha sin su pregunta, frena el armado. En la actualización automática solo queda viejo el inglés.
@@ -447,7 +447,8 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **La licencia Creative Commons** lleva a su resumen en inglés (`deed.en`).
 - **Vocabulario**: dispersión es *scatter plot*, fuera del cálculo *left out of the calculation*, participación electoral *turnout*, recursos propios *own-source revenue*, y escrutinio provisorio *provisional count*.
 - **La prueba en Chrome** recorre además los 62 indicadores de Cruces en tres combinaciones, los logaritmos, lo que se deja afuera, los años de tres pares, el cuadro de las celdas de la matriz y la regresión con hasta cinco variables, los créditos línea por línea, todo el calendario y cada aviso del formulario de Contacto (con respuestas de ejemplo, sin mandar nada).
-- El agente `editor-ingles` revisó unos 350 textos y marcó 31 puntos (`docs/roadmap/ingles/revision_editor_26.md`).
+- Al comparar las cifras, en Cruces no cuentan "6° grado", "Q1" a "Q4" ni "in 12 months": un idioma las escribe con números y el otro con letras (`NO_CIFRAS`).
+- El agente `editor-ingles` revisó unos 350 textos y marcó 31 puntos, y en una segunda vuelta, los rótulos cortos (`docs/roadmap/ingles/revision_editor_26.md`).
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

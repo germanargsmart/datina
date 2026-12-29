@@ -50,8 +50,8 @@ transf_no_aut_hab: ["Transferencias no automáticas por habitante", "Non-automat
 apoyo_gobierno: ["Apoyo al gobierno de sus legisladores", "Support for the government among the province's legislators", "% de los votos de diputados y senadores de fuera del bloque oficialista que coincidieron con él en votaciones divididas", `% of the votes of ${CONG} that matched that bloc in divided roll calls`],
 apoyo_presupuesto: ["Apoyo al presupuesto de sus legisladores", "Support for the budget among the province's legislators", "% de los votos de diputados y senadores de fuera del bloque oficialista a favor del presupuesto, con las ausencias", `% of the votes of ${CONG} in favor of the budget, counting absences in the total`],
 voto_milei_2023: ["Voto a Milei en la segunda vuelta", "Vote for Milei in the runoff", "% de los votos positivos, segunda vuelta presidencial", "% of votes cast for candidates, presidential runoff"],
-voto_oficialismo_2023: ["Voto al oficialismo nacional", "Vote for the national government's ticket", "% de los votos positivos a la fórmula del gobierno, primera vuelta presidencial", "% of votes cast for candidates, first presidential round"],
-participacion_2023: ["Participación electoral", "Turnout", "% de los electores habilitados que votó, primera vuelta presidencial", "% of eligible voters who voted, first presidential round"],
+voto_oficialismo_2023: ["Voto al oficialismo nacional", "Vote for the national government's ticket", "% de los votos positivos a la fórmula del gobierno, primera vuelta presidencial", "% of votes cast for candidates, first round of the presidential election"],
+participacion_2023: ["Participación electoral", "Turnout", "% de los electores habilitados que votó, primera vuelta presidencial", "% of eligible voters who voted, first round of the presidential election"],
 extranjeros: ["Nacidos en otro país", "Born in another country", "% de la población en viviendas particulares", "% of people in private households"],
 otra_provincia: ["Nacidos en otra provincia", "Born in another province", "% de la población en viviendas particulares", "% of people in private households"],
 empleo_publico: ["Cargos en la administración provincial", "Provincial administration positions", "cada 1.000 habitantes", "per 1,000 residents"],
@@ -113,13 +113,14 @@ if (e[2] !== (e[2].includes("#") ? m.unidad.replace(/\b(?:19|20)\d\d\b/g, "#") :
 return {...m, nombre: e[1], unidad: conAnios(m.unidad, e[3]), tema: TEMAS[m.tema] ?? falta(m.id, "el tema", m.tema), fuente: FUENTES[m.fuente] ?? falta(m.id, "la fuente", m.fuente),
 periodo: periodo(m.periodo)};
 };
-const ROTULOS = {empleo_privado: "Registered private jobs", empleo_var: "Change in private jobs", salario: "Average private salary", salario_docente: "Teacher salary",
-gasto_alumno: "Spending per student", sin_cobertura: "No health coverage", peso_voto: "Weight in Congress", pct_pob_solo_cobertura_publica: "Public health system only",
-pct_hog_nbi_2022: "Households, unmet needs", pct_25mas_secundario_completo_o_mas: "Finished secondary school", pct_hog_cloaca: "Households, sewer",
-empresas_neta: "Net change, companies", vejez: "Older people per 100", atn_hab: "ATN per resident", transf_no_aut_hab: "Non-automatic transfers",
-apoyo_gobierno: "Government support", apoyo_presupuesto: "Budget support", voto_oficialismo_2023: "Governing ticket vote", voto_milei_2023: "Milei runoff vote",
-extranjeros: "Foreign-born", otra_provincia: "From another province", empleo_publico: "Provincial positions", gas_red: "Cook with piped gas",
-alquila: "Renter households", ocupados_construccion: "Construction workers", empleo_construccion: "Registered construction jobs", auh: "Child allowance (AUH)"};
+const ROTULOS = {empleo_privado: "Registered private jobs", empleo_var: "Private jobs change", salario: "Average salary, private sector", salario_docente: "Teacher salary, primary",
+gasto_alumno: "Investment per student", sin_cobertura: "No health insurance or plan", peso_voto: "Congress seats per resident", pct_pob_solo_cobertura_publica: "Only public health system",
+pct_hog_nbi_2022: "Households, unmet basic needs", pct_25mas_secundario_completo_o_mas: "Finished secondary school", pct_hog_cloaca: "Households, sewer",
+empresas_neta: "Net change, companies", vejez: "Old-age dependency ratio", atn_hab: "ATN per resident", transf_no_aut_hab: "Non-automatic transfers",
+apoyo_gobierno: "Backed government in Congress", apoyo_presupuesto: "Backed budget in Congress", voto_oficialismo_2023: "Governing ticket vote", voto_milei_2023: "Milei runoff vote",
+extranjeros: "Foreign-born", otra_provincia: "Born in other provinces", empleo_publico: "Provincial admin. positions", gas_red: "Piped gas cooking",
+alquila: "Renter households", ocupados_construccion: "Construction workers", empleo_construccion: "Registered construction jobs", auh: "AUH child allowance",
+internet_fijo: "Internet connections", velocidad: "Internet speed", escolarizacion: "Enrolled in secondary school"};
 Object.keys(ROTULOS).forEach(k => { if (!IND[k]) throw new Error(`datina, inglés: el rótulo corto de ${k} no es de ningún indicador de Cruces`); });
 [16, 18, 20, 26, 30, 34].forEach(n => { const v = Object.entries(IND).map(([k, [, en]]) => (en.length > n && ROTULOS[k] || en).slice(0, n)), d = v.find((x, i) => v.indexOf(x) !== i);
 if (d) throw new Error(`datina, inglés: dos indicadores de Cruces quedan iguales cortados a ${n} letras: "${d}" (ROTULOS en scripts/en/partes/cruces.js)`); });
