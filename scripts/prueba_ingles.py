@@ -60,6 +60,8 @@ def periodos(problemas):
     mirar(resumen())
     # las formas que el resumen de hoy puede no traer: el año de una ficha con jurisdicciones atrasadas (Cuentas públicas, etapa 2)
     vals |= {"2025 (La Pampa, 2024)", "2025 (CABA, 2024, Buenos Aires, 2023)"}
+    # y las cuatro formas de los días de los últimos partidos (lpf_ud_periodo, Deportes)
+    vals |= {"el 12 de diciembre de 2026", "del 6 al 9 de noviembre de 2026", "del 30 de octubre al 2 de noviembre de 2026", "del 30 de diciembre de 2026 al 2 de enero de 2027"}
     py = {}
     for v in sorted(vals):
         for c in (False, True):
@@ -111,6 +113,37 @@ def listas(problemas):
             problemas.append(f"_sep_y y EN.sepY no separan igual {s!r}: {ingles._sep_y(s)} y {J[s]['sep']}")
         if s in esperado and J[s]["en"] != esperado[s]:
             problemas.append(f"EN.tramos da {J[s]['en']!r} con {s!r}, y tendría que dar {esperado[s]!r}")
+    return len(casos)
+
+
+def compuestas(problemas):
+    """Deportes: las listas con " · " y las fuentes con fecha de "Ver tabla". ingles.py decide cuáles se pueden pasar (_compuesta) y la página las
+    escribe (EN.compuesta)."""
+    # un club nunca se traduce, aunque la misma palabra esté en "valores" por otra página (28 de diciembre de 2026: "Independiente" salía "Independent")
+    valores = {"plata": "Silver", "oro": "Gold", "Vela": "Sailing", "Judo": "Judo", "Independiente": "Independent"}
+    clubes = {"f": ["club", "partido"]}
+    casos = {"Vela · Judo": "Sailing, Judo", "1996 plata · 2000 oro": "1996 silver, 2000 gold", "2006 · 2014": "2006, 2014", "Vela · Esquí": None, "Vela": None, "2006": None,
+             "Liga Profesional de Fútbol, 12 de diciembre de 2026 (ligaprofesional.ar/notas)": "Liga Profesional de Fútbol, December 12, 2026 (ligaprofesional.ar/notas)",
+             "Liga Profesional de Fútbol, 2026 (ligaprofesional.ar)": None}
+    nucleo = (RAIZ / "scripts" / "en" / "nucleo.js").read_text(encoding="utf-8")
+    nucleo = nucleo.replace('"__VALORES__"', json.dumps(valores)).replace('"__TAL_CUAL__"', json.dumps(clubes))
+    nucleo = re.sub(r'"__(COL_PATRONES|PAGINAS)__"', "[]", nucleo)
+    nucleo = re.sub(r'"__\w+__"', "{}", nucleo)
+    js = ("const fs = require('fs'); const [src, v] = fs.readFileSync(0, 'utf8').split('\\u0000'); global.window = {}; eval(src);"
+          "const out = {}; for (const s of JSON.parse(v)) out[s] = window.EN.compuesta(s);"
+          "out.club = window.EN.celda('club', 'Independiente', 'f'); out.partido = window.EN.celda('partido', 'Independiente', 'f'); console.log(JSON.stringify(out));")
+    r = subprocess.run(["node", "-e", js], input=nucleo + "\u0000" + json.dumps(list(casos)), capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        problemas.append("EN.compuesta no se pudo correr: " + r.stderr[-500:])
+        return 0
+    J = json.loads(r.stdout)
+    if (J["club"], J["partido"]) != ("Independiente", "Independent"):
+        problemas.append(f"EN.celda da {J['club']!r} para el club Independiente y {J['partido']!r} para un partido")
+    for s, en in casos.items():
+        if J[s] != en:
+            problemas.append(f"EN.compuesta da {J[s]!r} con {s!r}, y tendría que dar {en!r}")
+        if ingles._compuesta(s, valores) != (en is not None):
+            problemas.append(f"_compuesta y EN.compuesta no reconocen igual {s!r}")
     return len(casos)
 
 
@@ -267,7 +300,7 @@ def palabras(problemas):
 if __name__ == "__main__":
     problemas = []
     n_per = periodos(problemas)
-    n_lis = listas(problemas)
+    n_lis = listas(problemas) + compuestas(problemas)
     n_con = controles(problemas)
     n_pal = palabras(problemas)
     if problemas:

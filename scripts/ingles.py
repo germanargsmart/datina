@@ -59,6 +59,15 @@ def periodo(s, corto=False):
         return f"{m[1]} and {m[2]}"
     if m := re.fullmatch(rf"(\d{{1,2}}) de {_MES} de (\d{{4}})", s):
         return f"{MES_EN[MES_ES.index(m[2])]} {int(m[1])}, {m[3]}"
+    # los días de los últimos partidos de un torneo, con su artículo ("el 12 de diciembre de 2026", "del 6 al 9 de noviembre de 2026", "del 30 de
+    # octubre al 2 de noviembre de 2026" y "del 30 de diciembre de 2026 al 2 de enero de 2027": Deportes, 28 de diciembre de 2026)
+    if m := re.fullmatch(rf"el (\d{{1,2}}) de {_MES} de (\d{{4}})", s):
+        return f"{MES_EN[MES_ES.index(m[2])]} {int(m[1])}, {m[3]}"
+    if m := re.fullmatch(rf"del (\d{{1,2}}) al (\d{{1,2}}) de {_MES} de (\d{{4}})", s):
+        return f"{MES_EN[MES_ES.index(m[3])]} {int(m[1])} through {int(m[2])}, {m[4]}"
+    if m := re.fullmatch(rf"del (\d{{1,2}}) de {_MES}(?: de (\d{{4}}))? al (\d{{1,2}}) de {_MES} de (\d{{4}})", s):
+        return (f"{MES_EN[MES_ES.index(m[2])]} {int(m[1])}{', ' + m[3] if m[3] else ''} through "
+                f"{MES_EN[MES_ES.index(m[5])]} {int(m[4])}, {m[6]}")
     if m := re.fullmatch(rf"{_MES} de (\d{{4}})", s):
         return f"{MES_EN[MES_ES.index(m[1])]} {m[2]}"
     if m := re.fullmatch(rf"{_MES} a {_MES} de (\d{{4}})", s):
@@ -96,6 +105,8 @@ def huella(t):
 _PIEZAS = [
     ("h2", r"<h2>(.*?)</h2>", False),
     ("sub", r'<p class="ficha-sub">(.*?)</p>', False),
+    # el texto de una herramienta escrito en la plantilla (f-diagnostico, f-indice). El de las demás fichas lo escribe el código y va vacío, con data-t
+    ("lead", r'<p class="lead">([^<]+)</p>', False),
     ("m.", r'<button type="button" data-m="([\w-]+)"[^>]*>(.*?)</button>', False),
     # las pestañas de una ficha con varias vistas (f-envejecimiento): su número completa la clave ("tab.2")
     ("tab.", r'<button type="button" role="tab" id="tab-[\w-]+?-(\d+)"[^>]*>(.*?)</button>', False),
@@ -118,10 +129,31 @@ _PIEZAS = [
     ("conmutador", r'<div class="conmutador" role="group" aria-label="([^"]*)"[^>]*>', True),
     ("pestanas", r'<div class="conmutador pestanas" role="tablist" aria-label="([^"]*)"', True),
     # el rótulo de un selector, con o sin id en la etiqueta (dg-elige, en el dengue)
-    ("selector", r'<label class="selector-ficha"[^>]*><span>(.*?)</span>', True),
+    ("selector", r'<label class="selector-ficha(?: mp-buscar)?"[^>]*><span>(.*?)</span>', True),
+    # las herramientas (Diagnóstico educativo, Departamentos y Ordenar las 24): sus controles, el desplegable de los límites, el botón que aleja el
+    # mapa y el nombre del grupo de los pesos
+    ("campo", r'<label class="cx-campo"><span>(.*?)</span>', True),
+    ("limites", r'<details class="nota-calculo nota-limites[^"]*">\s*<summary>(.*?)</summary>', True),
+    ("alejar", r'<button type="button" class="boton chico cx-boton" id="mp-pais"[^>]*>(.*?)</button>', True),
+    ("pesos", r'<div class="ix-pesos"[^>]* aria-label="([^"]*)">', True),
     # con pestañas, cada descarga lleva su data-panel y hidden antes de download
     ("descarga", r'<a href="[^"]*"[^>]*\sdownload>(.*?)</a>', True),
+    # los dos selectores del historial entre clubes (f-historial-clubes, Deportes). Los años en Primera de cada club, vacíos en la plantilla,
+    # van por "comun_patrones"
+    ("hc-grupo", r'<div class="hc-duelo" role="group" aria-label="([^"]*)">', True),
+    ("hc-rotulo", r'<span class="hc-rot">(.*?)</span>', True),
+    ("hc-desde", r'<small id="hc-desde-[ab]">(.*?)</small>', True),
+    ("hc-club", r'<select id="hc-[ab]" aria-label="([^"]*)">', True),
+    ("hc-cambiar", r'<button type="button" class="boton hc-cambiar" id="hc-cambiar" aria-label="([^"]*)">', True),
+    ("hc-vs", r'<span aria-hidden="true">(VS)</span>', True),
 ]
+# los nombres de los clubes de esos selectores (más de cien, los escribe 03) quedan como son: las piezas no los miran. Se tapan con espacios, para
+# que las posiciones de lo demás no cambien
+_NOMBRES_HC = re.compile(r'(<select id="hc-[ab]"[^>]*>)(.*?)(</select>)|(<b id="hc-nom-[ab]">)(.*?)(</b>)', re.S)
+
+
+def _tapar(cuerpo):
+    return _NOMBRES_HC.sub(lambda m: (m[1] or m[4]) + " " * len(m[2] if m[1] else m[5]) + (m[3] or m[6]), cuerpo)
 
 
 def _ficha(h, ident):
@@ -133,6 +165,7 @@ def _ficha(h, ident):
 
 def piezas(cuerpo):
     """Las piezas con texto del cuerpo de una ficha: [(clave, patrón, es_ui, match)], en orden."""
+    cuerpo = _tapar(cuerpo)
     out, vistas = [], {}
     for clave, patron, ui in _PIEZAS:
         for m in re.finditer(patron, cuerpo, re.S):
@@ -153,6 +186,7 @@ def piezas(cuerpo):
 
 def _sin_piezas(cuerpo):
     """Lo que queda del cuerpo sin las piezas: tiene que ser solo marcado. Devuelve los textos que sobran."""
+    cuerpo = _tapar(cuerpo)
     for _, patron, _ in _PIEZAS:
         cuerpo = re.sub(patron, "", cuerpo, flags=re.S)
     sobra = [t.strip() for t in re.findall(r">([^<]+)<", cuerpo) if t.strip()]
@@ -172,12 +206,15 @@ def _completar(texto, resumen, donde):
             if not isinstance(v, dict) or p not in v:
                 raise FallaIngles(f"{donde}: {{{{{m[1]}}}}} no está en el resumen")
             v = v[p]
+        # un nombre propio de los datos, que queda como es ("{{deportes.lpf_ut_torneo|nombre}}", el torneo Clausura)
+        if m[2] == "|nombre":
+            return html.escape(str(v))
         if m[2]:
             return html.escape(periodo(v, corto=m[2] == "|corto"))
         if not re.fullmatch(r"[\d.,/-]+", str(v)):
             raise FallaIngles(f'{donde}: {{{{{m[1]}}}}} da "{v}", que no es un número: usar {{{{{m[1]}|per}}}}')
         return html.escape(str(v))
-    return re.sub(r"\{\{([\w.]+)(\|per|\|corto)?\}\}", dato, texto)
+    return re.sub(r"\{\{([\w.]+)(\|per|\|corto|\|nombre)?\}\}", dato, texto)
 
 
 def _js(nombre, marcas=None):
@@ -260,12 +297,17 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
                 if es_ui:
                     # una palabra que en esta pieza dice otra cosa que en el resto de la interfaz va con la pieza adelante: "selector:País"
                     # es "Country", y "País" a secas, el rótulo del país en los gráficos, "Argentina" (Sector externo, etapa 2)
+                    por_patron = next((re.sub(pat, en_.replace("$", "\\"), m[g]) for pat, en_ in T["comun_patrones"] if re.fullmatch(pat, m[g])), None)
+                    if k == "hc-desde" and por_patron:
+                        cuerpo = cuerpo[:m.start(g)] + por_patron + cuerpo[m.end(g):]
+                        continue
                     if f"{k}:{m[g]}" not in ui and m[g] not in ui:
                         raise FallaIngles(f'{ident}: falta "{m[g]}" en "ui" de textos.json')
                     nuevo = ui.get(f"{k}:{m[g]}", ui.get(m[g]))
                 else:
                     nuevo = _completar(fe[k][1], resumen, f"{ident}.{k}")
-                    if k == "fuente":
+                    # una herramienta (con_frecuencia en 03: "explorador") no dice cada cuánto se actualiza, tampoco en castellano
+                    if k == "fuente" and ident in frecuencia:
                         nuevo = f"{nuevo}{'' if nuevo.endswith('.') else '.'} {frec_en[frecuencia[ident]]}{atraso_en(ident)}"
                 cuerpo = cuerpo[:m.start(g)] + nuevo + cuerpo[m.end(g):]
             h = h[:mf.start(1)] + cuerpo + h[mf.end(1):]
@@ -281,7 +323,8 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         h = _cabeza(h, conf, publicar, pid, sitio, url_sitio, T["comun"][_LEMA_ES])
         h = _a_la_raiz(h)
         # sus partes en inglés, después de las castellanas y antes de datina.js
-        partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()]
+        # ("partes_en": una página sin parte castellana propia, con sus textos en datina.js, que igual tiene su parte en inglés: el Laboratorio)
+        partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()] + conf.get("partes_en", [])
         guion = [f'<script src="nucleo.js?v={v_nucleo}" defer></script>', f'<script src="comun.js?v={v_comun}" defer></script>']
         for p in partes:
             t, v = _js(f"partes/{p}.js")
@@ -376,6 +419,18 @@ def _sep_y(s):
     return [re.sub(r"§(\d)§", lambda m: _Y_ADENTRO[int(m[1])], x) for x in re.split(r", | y | e ", s)]
 
 
+# Deportes (28 de diciembre de 2026): las celdas compuestas de "Ver tabla". Una lista con " · " ("Vela · Judo", "1996 plata · 2000 plata"), con cada
+# parte en "valores", y una fuente con su fecha y su dirección ("Liga Profesional de Fútbol, 12 de diciembre de 2026 (ligaprofesional.ar/...)"), que
+# conserva el nombre. Las mismas reglas que EN.compuesta en scripts/en/nucleo.js, que las escribe
+_FUENTE_FECHADA = re.compile(rf"(.+), (\d{{1,2}} de {_MES} de \d{{4}}) \((\S+)\)")
+
+
+def _compuesta(v, valores):
+    if _FUENTE_FECHADA.fullmatch(v):
+        return True
+    return " · " in v and all(re.fullmatch(r"\d+", x) or re.sub(r"^\d{4} ", "", x) in valores for x in v.split(" · "))
+
+
 def _columna_en(c, T):
     if c in T["columnas"]:
         return True
@@ -416,9 +471,17 @@ def _tablas(h, pid, T, sitio, conf=None):
                 dic = "nacionalidades" if c == "nacionalidad" else "valores"
                 if not v or re.fullmatch(r"[\d\s.,;:/+−-]*|-?\d+(\.\d+)?(e-?\d+)?|[1-4]T\d{4}|[12]S\d{4}", v) or v in T[dic]:
                     continue
+                if _compuesta(v, T["valores"]):
+                    continue
                 if _TRAMOS.fullmatch(v) or c == "provincias" or (c == "espacios" and all(x in T["valores"] for x in _sep_y(v))):
                     continue
                 faltan.append(f'valor "{v}" ({n}.csv, {c}) en "{dic}"')
+    # las tablas que lee el código de la página y que ninguna ficha ofrece en su pie, con las columnas que muestra ("tablas_mas": los partidos de la
+    # Selección, Deportes)
+    for n, cols in (conf or {}).get("tablas_mas", {}).items():
+        with open(RAIZ / "sitio" / "datos" / f"{n}.csv", encoding="utf-8", newline="") as f:
+            for fila in csv.DictReader(f):
+                faltan += [f'valor "{fila[c]}" ({n}.csv, {c}) en "valores"' for c in cols if fila[c] and fila[c] not in T["valores"]]
     if faltan:
         faltan = list(dict.fromkeys(faltan))
         raise FallaIngles(f"{pid}: las tablas de sus fichas tienen {len(faltan)} textos sin inglés: " + "; ".join(faltan[:80]))
@@ -474,7 +537,9 @@ NUCLEO_FUNCIONES = ["textoOCDE", "textoCantidad", "puestoTxt", "vecesPais", "dep
                     # Salud (etapa 2): el texto del censo sin cobertura, las causas de muerte dichas en una oración y las temporadas del dengue
                     "textoCenso", "CM_FRASE", "dgJuntas",
                     # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): las causas en una frase, el ranking y la causa de cada edad
-                    "dmMin", "dmRanking", "dmEdades"]
+                    "dmMin", "dmRanking", "dmEdades",
+                    # Deportes: el historial entre dos clubes dicho en una oración
+                    "textoHistorial"]
 
 
 def _bloques(lineas):
@@ -555,6 +620,9 @@ def huellas_js(T):
         parte = RAIZ / "scripts" / "partes" / f"{pid}.js"
         if parte.exists():
             h["parte"] = huella(parte.read_text(encoding="utf-8").replace("\r\n", "\n"))
+        # una parte que comparten varias páginas (la de la Corte Suprema): la huella va en cada una
+        for p in conf.get("partes", []):
+            h[f"parte.{p}"] = huella((RAIZ / "scripts" / "partes" / f"{p}.js").read_text(encoding="utf-8").replace("\r\n", "\n"))
         for k in conf.get("js", []):
             if k not in ent:
                 raise FallaIngles(f'{pid}: "js" nombra {k}, que no está en datina.js')
@@ -619,7 +687,7 @@ def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
         if not aid.startswith("a-"):
             if titulo not in T["comun"] or nota:
                 raise FallaIngles(f'portada: falta en "comun" el título de la tarjeta de {aid}: "{titulo}"')
-            en_tit, en_nota = T["comun"][titulo], T["ui"]["En castellano."]
+            en_tit, en_nota = T["comun"][titulo], "" if aid in T["paginas"] else T["ui"]["En castellano."]
         else:
             if aid not in T["articulos"]:
                 raise FallaIngles(f'portada: falta el título en inglés del artículo {aid} en "articulos" de textos.json')
@@ -630,7 +698,7 @@ def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
                 raise FallaIngles(f'portada: no se entiende "{nota}" en la tarjeta de {aid} (frecuencia de FRASE_FRECUENCIA)')
             en_nota = f'{frec_en[frases[nota]]} {T["ui"]["En castellano."]}'
         return (f'{c["pre"]}{html.escape(T["comun"][etiqueta], quote=False)}</span>{c["b"]}{html.escape(en_tit, quote=False)}</b>'
-                f'<small>{html.escape(en_nota, quote=False)}</small></span></a>')
+                + (f'<small>{html.escape(en_nota, quote=False)}</small>' if en_nota else "") + '</span></a>')
     tarjetas, n = re.subn(r'(?P<pre><a class="pb-historia" href="(?P<id>[\w-]+)">(?:(?!</a>).)*?<span class="pb-etq pb-etq--azul">)(?P<etq>[^<]*)</span>'
                           r'(?P<b><b[^>]*>)(?P<tit>[^<]*)</b>(?:<small>(?P<nota>[^<]*)</small>)?</span></a>', tarjeta, m[1], flags=re.S)
     if n != m[1].count("<a "):
@@ -873,8 +941,9 @@ def _cabeza(h, conf, publicar, pid, sitio, url_sitio, lema):
     sigue = "" if publicar else '\n<meta name="robots" content="noindex">'
     if publicar:
         e, d = html.escape, conf["descripcion"]
-        # "Jobs: How much registered employment...?", como el título al compartir castellano. Sin pregunta, el título de la página
-        social = d[:d.index("?") + 1] if "?" in d else conf["titulo"]
+        # "Jobs: How much registered employment...?", como el título al compartir castellano. Sin pregunta, "social" de la página en textos.json
+        # (la Corte Suprema: su descripción no empieza con la pregunta, y "The Supreme Court" solo se confunde con la de Estados Unidos) o su título
+        social = d[:d.index("?") + 1] if "?" in d else conf.get("social") or conf["titulo"]
         sigue = "".join(f'\n<meta {q} content="{e(v)}">' for q, v in [
             ('property="og:site_name"', "Datina"), ('property="og:locale"', "en_US"), ('property="og:type"', "website"), ('property="og:title"', social),
             ('property="og:description"', d), ('name="twitter:card"', "summary_large_image" if url_sitio else "summary"), ('name="twitter:title"', social),

@@ -11,6 +11,8 @@
   const raiz = document.getElementById("mu");
   if (!raiz) return;
   const $ = id => document.getElementById(id);
+  // de noche las líneas van de lo tenue a lo brillante, no de lo claro a lo oscuro
+  if (document.documentElement.dataset.tema === "noche") raiz.querySelectorAll(".rt-ayuda").forEach(e => { e.textContent = e.textContent.replace("clara y termina oscura", "tenue y termina brillante"); });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   // el mismo redondeo que el resto del sitio: mitad hacia arriba
   const dec = (v, n) => (Math.sign(v) * Math.round(Math.abs(v) * 10 ** n + 1e-9) / 10 ** n).toLocaleString("es-AR", {minimumFractionDigits: n, maximumFractionDigits: n});

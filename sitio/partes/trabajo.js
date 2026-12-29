@@ -229,9 +229,9 @@ el.resaltar = null;
 },
 });
 const EC = R.empleo_composicion;
-const CAPAS_PUESTOS = [["asalariados_registrados", "#1F5E97"], ["asalariados_no_registrados", "#F6B40E", "--sol-texto"], ["no_asalariados", "#C3CAD2", "--muted"]];
-const CAPAS_REGISTRADOS = [["asalariados_privados", "#1F5E97"], ["asalariados_publicos", "#74ACDF", "--celeste-fuerte"], ["monotributo", "#F6B40E", "--sol-texto"],
-["otras", "#C3CAD2", "--muted"]];
+const CAPAS_PUESTOS = [["asalariados_registrados", tono("#1F5E97")], ["asalariados_no_registrados", tono("#F6B40E"), "--sol-texto"], ["no_asalariados", tono("#C3CAD2"), "--muted"]];
+const CAPAS_REGISTRADOS = [["asalariados_privados", tono("#1F5E97")], ["asalariados_publicos", tono("#74ACDF"), "--celeste-fuerte"], ["monotributo", tono("#F6B40E"), "--sol-texto"],
+["otras", tono("#C3CAD2"), "--muted"]];
 MED["empleo-composicion"] = "puestos";
 const EC_TABLA = () => MED["empleo-composicion"] === "registrados" ? "empleo_registrado_modalidad" : "empleo_puestos";
 const EC_COLS = {

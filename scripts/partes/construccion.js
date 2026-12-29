@@ -92,7 +92,7 @@ Object.assign(DIB, {
   "obra-publica": a => {
     const k = MED["obra-publica"];
     $t("obra-publica").textContent = LEAD["obra-publica"](k);
-    const cl = [{k: "obras", lab: L.obrasNacion, c: "#1F5E97"}, {k: "transf", lab: L.transferencias, c: "#74ACDF", texto: "#18212B"}];
+    const cl = [{k: "obras", lab: L.obrasNacion, c: tono("#1F5E97")}, {k: "transf", lab: L.transferencias, c: tono("#74ACDF")}];
     $("obra-publica-ley").hidden = k !== "serie";
     if (k === "serie") {
       leyenda("obra-publica-ley", cl);

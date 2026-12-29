@@ -2,7 +2,7 @@
    Una sola definición por componente, en este orden: valores del sistema, base, botones y tarjetas, barra y buscador,
    portada, bloques de la portada, títulos de página, Tu provincia, Sobre nosotros, páginas de sección, fichas, controles,
    gráficos, herramientas, política, artículos, pie y preferencias del sistema (menos movimiento, menos transparencia).
-   Cada componente lleva sus ajustes de pantalla al lado. Paleta de la bandera, solo modo claro.
+   Cada componente lleva sus ajustes de pantalla al lado. Paleta de la bandera. El modo nocturno, en noche.css.
    Anchos de pantalla donde cambia el diseño: 560 px (celular chico), 760 px (celular y tableta) y 1080 px (computadora angosta).
    El texto "Ver todo el país" del indicador de provincia aparece recién desde 1320 px, cuando entra junto a los temas. */
 
@@ -45,6 +45,13 @@
   --esqueleto:#EDF2F8;   /* formas de carga (el mismo valor va escrito en los dibujos de datina.css) */
   --celeste:#74ACDF; --celeste-fuerte:#2C74B5; --celeste-suave:#DCEBF8; --celeste-velo:rgb(116 172 223 / .16); --celeste-suave-2:#D1E4F5;
   --azul:#2C74B5; --azul-hondo:#1F5E97;
+  /* modo nocturno (28 de diciembre de 2026, docs/roadmap/NOCHE.md): --azul es tinta. Lo que va lleno de azul usa --azul-lleno y, encima, --sobre-azul.
+     La barra y la portada, --cabecera. De día son lo mismo de siempre, y de noche, tres colores distintos (scripts/noche.css) */
+  --azul-lleno:#2C74B5; --sobre-azul:#FFFFFF; --sobre-celeste:#18212B; --cabecera:#2C74B5; --cabecera-velo:rgba(44,116,181,.92); --cabecera-nada:rgba(44,116,181,0);
+  --marco:#2C74B5; --barra-clara:rgba(246,248,251,.94); --barra-hilo:rgba(44,116,181,.25);
+  --panel-menu:rgb(255 255 255 / .97); --pildora-fondo:rgb(255 255 255 / .6); --velo-dialogo:rgba(24,33,43,.38); --velo-menu:rgb(24 33 43 / .32);
+  --line-suave:#F0F3F7; --superficie-sobre:#FAFCFE; --borde-img:rgba(24,33,43,.2); --borde-cara:rgba(24,33,43,.12);
+  --tip-fondo:#1F5E97; --tip-tinta:#FFFFFF;
   --sol:#F6B40E; --sol-fuerte:#B27A00; --sol-suave:#FDF0CC; --sol-borde:#85340A;
   --sol-texto:#7F5500;
   /* el sol para cifras sobre blanco (23 de noviembre de 2026, aprobado por el autor): --sol-fuerte daba 3,7 a 1 en las cifras de Territorio, y este,
@@ -140,7 +147,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-s
 body{margin:0;background:var(--fondo);color:var(--ink);font-family:var(--f);font-size:var(--t-4);line-height:var(--i-texto);
   font-variation-settings:"opsz" 16;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 /* marco fino azul alrededor de la ventana */
-body::after{content:"";position:fixed;inset:0;border:5px solid var(--azul);pointer-events:none;z-index:40}
+body::after{content:"";position:fixed;inset:0;border:5px solid var(--marco);pointer-events:none;z-index:40}
 a{color:inherit;text-decoration-color:var(--celeste);text-underline-offset:3px;text-decoration-thickness:1.5px}
 a:hover{text-decoration-color:var(--celeste-fuerte)}
 :focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:3px}
@@ -160,7 +167,7 @@ p,li,dd,dt,small,.sec-preg,.c-txt,.dp-det{text-wrap:pretty}
 @media (max-width:760px){body::after{border-width:0}}
 
 /* íconos isométricos propios (scripts/iconos_isometricos.py): un tono por ícono, el CSS decide los colores según dónde va */
-.iso{display:block;flex:none;--ic:var(--azul);--ic-claro:#fff;--ic-detalle:#fff}
+.iso{display:block;flex:none;--ic:var(--azul);--ic-claro:var(--bg);--ic-detalle:var(--bg)}
 .iso path,.iso ellipse,.iso circle{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;stroke-width:var(--trazo,1.6px)}
 .iso .s{fill:var(--ic);stroke:var(--ic)}
 .iso .l{fill:var(--ic-claro);stroke:var(--ic)}
@@ -180,7 +187,7 @@ p,li,dd,dt,small,.sec-preg,.c-txt,.dp-det{text-wrap:pretty}
   .mt-cerrar:hover{color:var(--ink);background:var(--superficie-2)}
   .cx-detalle summary:hover{text-decoration:underline;text-decoration-color:var(--celeste);text-decoration-thickness:1.5px;text-underline-offset:3px}
 }
-.tono-azul{--ic:#2C74B5}
+.tono-azul{--ic:var(--azul)}
 
 /* ---------- botones, enlaces y tarjetas ----------
    Seis tipos y nada más: botón principal (lleno, uno por pantalla), botón secundario (con borde: el .boton común),
@@ -201,9 +208,9 @@ p,li,dd,dt,small,.sec-preg,.c-txt,.dp-det{text-wrap:pretty}
   font:500 12px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-align:center;text-wrap:balance;text-decoration:none;cursor:pointer;
   color:var(--b-tinta);background:var(--b-fondo);border:1px solid var(--b-borde);border-radius:var(--r-control);
   transition:background-color var(--dur-1) var(--ease-out),color var(--dur-1) var(--ease-out),border-color var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out)}
-.boton.principal{--b-fondo:var(--azul);--b-tinta:#fff}
+.boton.principal{--b-fondo:var(--azul-lleno);--b-tinta:var(--sobre-azul)}
 .boton.chico{min-height:34px;padding:var(--e-1) var(--e-3);font-size:var(--t-1)}
-.boton[aria-pressed="true"]{--b-fondo:var(--azul);--b-tinta:#fff}
+.boton[aria-pressed="true"]{--b-fondo:var(--azul-lleno);--b-tinta:var(--sobre-azul)}
 .boton:active{transform:scale(.97)}
 .boton:disabled{opacity:.45;cursor:default}
 .boton[hidden]{display:none}
@@ -229,9 +236,9 @@ p,li,dd,dt,small,.sec-preg,.c-txt,.dp-det{text-wrap:pretty}
    A la izquierda, la marca, sobre el borde del contenido. A la derecha, juntos, los menús, la provincia elegida y la lupa, que termina en
    el otro borde (pedido del autor, noviembre de 2026). Hasta entonces los menús iban pegados a la marca: en la portada, donde la marca
    está oculta arriba de todo pero guarda su lugar, quedaba un hueco antes de "Temas". */
-.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--azul);view-transition-name:barra;
+.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--cabecera);view-transition-name:barra;
   transition:background-color var(--dur-3) var(--ease-out),box-shadow var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out)}
-.barra.clara{background:rgba(246,248,251,.94);box-shadow:0 1px 0 rgba(44,116,181,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.barra.clara{background:var(--barra-clara);box-shadow:0 1px 0 var(--barra-hilo);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .barra .envoltura{position:relative;max-width:var(--ancho-max);height:72px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--e-6)}
 .barra-izq{grid-column:1;display:flex;align-items:center;gap:var(--e-6)}
 /* al bajar, la barra se compacta: sube 14 px, su contenido baja 7 y la marca se achica. Al subir vuelve */
@@ -273,6 +280,23 @@ body[data-pagina="inicio"] .barra:not(.clara) .marca{visibility:hidden}
 @media (max-width:760px){.idioma-btn{min-height:44px}}
 @media (max-width:520px){.idioma-btn{width:44px;padding:0;justify-content:center}.idioma-sigla{display:none}}
 .barra.clara .idioma-btn{color:var(--azul);border-color:var(--azul)}
+/* el modo nocturno (docs/roadmap/NOCHE.md): la luna, al lado del idioma y con su misma caja. Hasta 760 píxeles va dentro de "Menú", como un renglón
+   más debajo de "Buscar". Los botones los pone scripts/noche.py solo con el interruptor prendido */
+.noche-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;min-height:40px;padding:0;color:#fff;background:transparent;border:1px solid var(--en-azul-borde);
+  border-radius:var(--r-control);cursor:pointer;transition:background-color var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out)}
+.noche-btn:active{transform:scale(.97)}
+.barra.clara .noche-btn{color:var(--azul);border-color:var(--azul)}
+:is(.noche-btn,.menu-noche) .ico{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-noche{display:none}
+html:not([data-tema="noche"]) :is(.noche-sol,.noche-si),html[data-tema="noche"] :is(.noche-luna,.noche-no){display:none}
+@media (max-width:760px){
+  .noche-btn:not(.siempre){display:none}
+  .noche-btn.siempre{width:44px;min-height:44px}
+  .menu-noche{display:flex;align-items:center;gap:var(--e-2);width:100%;min-height:48px;margin:0 0 var(--e-3);padding:0 var(--e-3);font:inherit;font-size:var(--t-4);
+    color:var(--ink);background:none;border:1px solid var(--borde);border-radius:var(--r-control);cursor:pointer;text-align:left}
+  .menu-noche .ico{color:var(--azul)}
+  .noche-es{margin-left:auto;font-size:var(--t-3);color:var(--muted)}
+}
 /* en inglés, los enlaces a una página que sigue en castellano (hreflang="es", lo pone scripts/ingles.py) llevan una marca chica al lado del nombre: la
    misma sigla que el botón del idioma, que los lectores de pantalla leen entera (28 de diciembre de 2026, cuando se publicó la edición en inglés).
    Los artículos ya lo dicen en su texto. En los renglones con flecha, la marca queda junto al nombre y la flecha al final */
@@ -288,7 +312,7 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
   .lupa-btn{width:clamp(250px,24vw,340px);justify-content:flex-start;gap:var(--e-2);padding:0 var(--e-2) 0 var(--e-3);
     font:400 var(--t-3)/1.2 var(--f);letter-spacing:normal;text-transform:none}
   .lupa-txt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--en-azul-texto)}
-  .barra.clara .lupa-btn{background:#fff;border-color:var(--borde)}
+  .barra.clara .lupa-btn{background:var(--bg);border-color:var(--borde)}
   .barra.clara .lupa-txt{color:var(--faint-texto)}
   .lupa-atajo{display:block;flex:none;margin-left:auto;padding:2px var(--e-1);font:500 var(--t-1)/1.2 var(--mono);letter-spacing:.04em;
     color:inherit;border:1px solid currentColor;border-radius:6px}
@@ -297,6 +321,11 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
   .barra.clara .lupa-btn[aria-expanded="true"] .lupa-atajo{color:inherit;border-color:currentColor}
 }
 @media (min-width:1081px) and (max-width:1200px){.lupa-atajo{display:none}}
+/* con la luna, la lupa cede el lugar del atajo del teclado (Ctrl K sigue andando): si no, el nombre de la provincia elegida se cortaba */
+@media (min-width:1081px){.noche-btn ~ .lupa-btn{width:clamp(250px,24vw,280px)}.noche-btn ~ .lupa-btn .lupa-atajo{display:none}}
+/* hasta 1200, con una provincia elegida no entran las dos cosas: la lupa queda como ícono */
+@media (min-width:1081px) and (max-width:1200px){.prov-chip:not([hidden]) ~ .noche-btn ~ .lupa-btn{width:40px;padding:0;justify-content:center}
+  .prov-chip:not([hidden]) ~ .noche-btn ~ .lupa-btn .lupa-txt{display:none}}
 @media (max-width:760px){.lupa-btn{width:44px;min-height:44px}}
 /* "Más" (etapa 32): termina la fila de temas, con su misma letra y una flecha que gira al abrir */
 .menu-btn{display:inline-flex;align-items:center;gap:var(--e-1);padding:var(--e-2) 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;
@@ -307,14 +336,14 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
 /* el foco de la lupa, la provincia elegida y el idioma sobre la barra azul (1 de diciembre de 2026, revisión de la portada): el anillo celeste no se
    veía sobre el azul. Blanco, como el de los menús, y fijo: va afuera del control, sobre la barra, y la lupa abierta cambia su texto a azul.
    Los dos botones de la provincia van adentro de su recuadro, que recorta lo que sale */
-.barra:not(.clara) :is(.lupa-btn,.chip-prov,.chip-borrar,.idioma-btn):focus-visible{outline-color:#fff}
+.barra:not(.clara) :is(.lupa-btn,.chip-prov,.chip-borrar,.idioma-btn,.noche-btn):focus-visible{outline-color:#fff}
 .chip-prov:focus-visible,.chip-borrar:focus-visible{outline-offset:-3px}
 .lupa-btn .ico{width:19px;height:19px}
 .chip-borrar .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .lupa-btn:active{transform:scale(.97)}
-.lupa-btn[aria-expanded="true"]{background:#fff;color:var(--azul)}
+.lupa-btn[aria-expanded="true"]{background:var(--bg);color:var(--azul)}
 .barra.clara .lupa-btn{color:var(--azul);border-color:var(--azul)}
-.barra.clara .lupa-btn[aria-expanded="true"]{background:var(--azul);color:#fff}
+.barra.clara .lupa-btn[aria-expanded="true"]{background:var(--azul-lleno);color:var(--sobre-azul)}
 /* "Más" abierto: el color de la página actual, como un tema */
 .menu-btn[aria-expanded="true"]{color:#fff}
 .barra.clara .menu-btn[aria-expanded="true"]{color:var(--ink)}
@@ -327,7 +356,7 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
    el selector, las listas, las tablas, el buscador y las migas. Solo el título del perfil la lleva a 36 x 24, el máximo que
    permite la miniatura de 72 x 48 sin perder nitidez en pantallas de doble densidad. Sobre el azul, el borde es claro. */
 /* esquinas redondeadas (2 de octubre de 2026, como todo el sistema): 3 px a 24 x 16, 4 a 36 x 24 y 2 a 18 x 12. El borde las sigue */
-.bandera{display:inline-block;flex:none;width:24px;height:16px;vertical-align:middle;border-radius:3px;outline:1px solid rgba(24,33,43,.2);outline-offset:-1px}
+.bandera{display:inline-block;flex:none;width:24px;height:16px;vertical-align:middle;border-radius:3px;outline:1px solid var(--borde-img);outline-offset:-1px}
 .bandera.vacia{outline:0}
 .bandera.grande{width:36px;height:24px;border-radius:4px}
 .con-bandera{display:inline-flex;align-items:center;gap:var(--e-2);min-width:0}
@@ -349,7 +378,7 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
    Hasta 1080 píxeles, "Menú" abre un panel propio al costado (en el celular, toda la pantalla) con el buscador y las cuatro partes */
 .menu-panel{position:fixed;z-index:30;left:var(--menu-izq,var(--margen));top:calc(env(safe-area-inset-top,0px) + 66px);
   width:min(500px,calc(100vw - 24px));max-height:calc(100dvh - 86px);overflow:auto;overscroll-behavior:contain;
-  padding:var(--e-3);background:rgb(255 255 255 / .97);-webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
+  padding:var(--e-3);background:var(--panel-menu);-webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
   border:1px solid var(--line);border-radius:var(--r-panel);box-shadow:var(--sombra-panel);
   transform-origin:top left;opacity:0;transform:translateY(-4px);
   transition:opacity var(--dur-1) var(--ease-out),transform var(--dur-2) var(--ease-out),translate var(--dur-3) var(--ease-out)}
@@ -381,8 +410,8 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
   .barra.clara .temas a:hover{color:var(--ink)}
   .barra .menu-btn:hover{color:#fff}
   .barra.clara .menu-btn:hover{color:var(--ink)}
-  .lupa-btn:hover,.chip-prov:hover,.chip-borrar:hover,.idioma-btn:hover{background:var(--en-azul-velo)}
-  .barra.clara .lupa-btn:hover,.barra.clara .chip-prov:hover,.barra.clara .chip-borrar:hover,.barra.clara .idioma-btn:hover{background:var(--celeste-suave)}
+  .lupa-btn:hover,.chip-prov:hover,.chip-borrar:hover,.idioma-btn:hover,.noche-btn:hover{background:var(--en-azul-velo)}
+  .barra.clara .lupa-btn:hover,.barra.clara .chip-prov:hover,.barra.clara .chip-borrar:hover,.barra.clara .idioma-btn:hover,.barra.clara .noche-btn:hover{background:var(--celeste-suave)}
   .menu-panel a:hover,.menu-parte > summary:hover,.menu-sub > summary:hover,.menu-buscar:hover{background:var(--superficie)}
   .menu-panel a[aria-current="true"]:hover{background:var(--sol-suave)}
   .menu-panel a.mp-herr:hover{background:var(--superficie);border-color:var(--borde-claro)}
@@ -439,7 +468,7 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
 .mx-partes-t{flex-basis:100%}
 .mx-partes b{font-weight:650;color:var(--azul-hondo)}
 /* el botón de las tarjetas: el secundario del sitio, redondeado, en la letra del texto y sin mayúsculas */
-.boton.mx-pill{--b-tinta:var(--azul-hondo);--b-borde:var(--azul-hondo);--b-fondo:rgb(255 255 255 / .6);align-self:flex-start;min-height:32px;margin-top:var(--e-2);
+.boton.mx-pill{--b-tinta:var(--azul-hondo);--b-borde:var(--azul-hondo);--b-fondo:var(--pildora-fondo);align-self:flex-start;min-height:32px;margin-top:var(--e-2);
   padding:var(--e-1) var(--e-4);border-width:1.5px;border-radius:var(--r-pildora);font:650 var(--t-2)/1.2 var(--f);letter-spacing:normal;text-transform:none}
 /* como enlace, en una tarjeta que no es enlace (Provincias), le gana a las reglas generales de .menu-panel a (color, fondo y la marca amarilla) */
 .grupo-panel a.boton.mx-pill,.grupo-panel a.boton.mx-pill[aria-current="true"]{display:inline-flex;padding:var(--e-1) var(--e-4);border-radius:var(--r-pildora);color:var(--b-tinta);background:var(--b-fondo)}
@@ -460,7 +489,7 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
   .grupo-panel a.mx-gt-a:hover{background:none;color:var(--azul);text-decoration:underline;text-decoration-color:var(--celeste);text-underline-offset:4px}
   .mx-gt-a:hover .mx-ir-ico{opacity:1;transform:translateX(2px)}
   .grupo-panel a.mx-tarj:hover{background:var(--mx-tarjeta-sobre)}
-  .mx-tarj:hover .mx-pill,.grupo-panel a.boton.mx-pill:hover{--b-fondo:var(--azul-hondo);--b-tinta:#fff;background:var(--azul-hondo);color:#fff}
+  .mx-tarj:hover .mx-pill,.grupo-panel a.boton.mx-pill:hover{--b-fondo:var(--azul-hondo);--b-tinta:var(--sobre-azul);background:var(--azul-hondo);color:var(--sobre-azul)}
   .grupo-panel a.mx-acc:hover{background:none}
   .grupo-panel a.mx-acc:hover .mx-cuad{background:var(--bg)}
   .mx-acc:hover .mx-acc-t{color:var(--celeste-fuerte)}
@@ -524,7 +553,7 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
 /* Provincias: el campo, las 24 jurisdicciones en cuatro columnas que se leen de arriba abajo (el orden alfabético) y abajo los atajos */
 .prov-grupo .menu-cab{padding-bottom:var(--e-1)}
 .prov-filtro{margin:var(--e-1) var(--e-3) var(--e-3)}
-.prov-filtro input{box-sizing:border-box;width:100%;min-height:40px;padding:var(--e-2) var(--e-3);font:inherit;font-size:var(--t-3);color:var(--ink);background:#fff;
+.prov-filtro input{box-sizing:border-box;width:100%;min-height:40px;padding:var(--e-2) var(--e-3);font:inherit;font-size:var(--t-3);color:var(--ink);background:var(--bg);
   border:1px solid var(--borde);border-radius:var(--r-control)}
 .prov-filtro input::placeholder{color:var(--faint-texto)}
 .prov-filtro input:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:0;border-color:var(--celeste-fuerte)}
@@ -551,14 +580,14 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
 /* "Menú" (hasta 1080 píxeles): un panel al costado, con el buscador arriba y las cuatro partes, de a una abierta. La página queda quieta y
    velada detrás, y tocar el velo lo cierra sin tocar lo que hay debajo */
 #menu-panel{left:auto;right:0;top:0;bottom:0;width:min(440px,100vw);max-height:none;padding:calc(env(safe-area-inset-top,0px) + 80px) var(--e-4) calc(env(safe-area-inset-bottom,0px) + var(--e-8));
-  background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:var(--sombra-panel);
+  background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:var(--sombra-panel);
   transform:translateX(24px);translate:none;z-index:31}
 .barra.compacta ~ #menu-panel{translate:none}
 #menu-panel.abierto{transform:none}
 @media (max-width:1080px){
   html.menu-abierto{overflow:hidden}
   /* el velo va en body::before: body::after es el marco azul de la ventana */
-  html.menu-abierto body::before{content:"";position:fixed;inset:0;z-index:30;background:rgb(24 33 43 / .32)}
+  html.menu-abierto body::before{content:"";position:fixed;inset:0;z-index:30;background:var(--velo-menu)}
   html.menu-abierto .barra{z-index:32}
 }
 .menu-buscar{display:flex;align-items:center;gap:var(--e-2);width:100%;min-height:48px;margin:0 0 var(--e-3);padding:0 var(--e-3);font:inherit;font-size:var(--t-4);
@@ -609,12 +638,12 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
 }
 
 /* buscador de la lupa: panel debajo de la barra */
-.buscador{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--borde);box-shadow:var(--sombra-panel)}
+.buscador{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-top:1px solid var(--borde);box-shadow:var(--sombra-panel)}
 .buscador:not([hidden]){animation:abre-buscador var(--dur-2) var(--ease-out)}
 @keyframes abre-buscador{from{transform:translateY(-8px)}}
 .buscador-caja{max-width:760px;margin:0 auto;padding:var(--e-6) var(--margen) var(--e-6)}
 .buscador-lab{display:block;margin:0 0 var(--e-2);font-family:var(--mono);font-size:var(--t-1);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-#busca{width:100%;padding:var(--e-3) var(--e-4);font:inherit;font-size:var(--t-5);color:var(--ink);background:#fff;border:1.5px solid var(--azul);border-radius:var(--r-control)}
+#busca{width:100%;padding:var(--e-3) var(--e-4);font:inherit;font-size:var(--t-5);color:var(--ink);background:var(--bg);border:1.5px solid var(--azul);border-radius:var(--r-control)}
 /* los textos de ejemplo de los buscadores con --faint-texto: 4,9 a 1 sobre blanco (eran 3,7 y 2,6 a 1, 11 de octubre de 2026) */
 #busca::placeholder{color:var(--faint-texto)}
 #busca:focus-visible{outline:3px solid var(--sol);outline-offset:1px}
@@ -649,12 +678,12 @@ html[lang="en"] a[hreflang="es"]:is(.mx-largo,.mx-gt-a,:not([class]))>svg{order:
 
 /* ---------- portada: bloque azul a sangre ----------
    Jerarquía: DATINA, qué es y "Elegí tu provincia". A la derecha, la Argentina con sus 24 provincias y el sol. */
-.portada{position:relative;overflow:hidden;background:var(--azul);color:#fff}
+.portada{position:relative;overflow:hidden;background:var(--cabecera);color:#fff}
 .portada-grid{position:relative;max-width:var(--ancho-max);margin:0 auto;padding:var(--e-6) var(--margen) var(--e-7);display:grid;
   grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:stretch;gap:var(--e-4);pointer-events:none}
 /* z-index: la lista de resultados del buscador va adentro y puede bajar más allá de lo azul: tiene que quedar arriba de los bloques que siguen, que tienen posición propia */
 .portada-texto{position:relative;z-index:1;isolation:isolate;align-self:center;pointer-events:auto}
-.portada-texto::before{content:"";position:absolute;inset:-36px -40px;z-index:-1;background:radial-gradient(closest-side,rgba(44,116,181,.92) 60%,rgba(44,116,181,0))}
+.portada-texto::before{content:"";position:absolute;inset:-36px -40px;z-index:-1;background:radial-gradient(closest-side,var(--cabecera-velo) 60%,var(--cabecera-nada))}
 /* entrada corta y escalonada: "Elegí tu provincia" está lista antes de los 450 ms */
 .portada-texto>*{animation:aparece var(--dur-4) var(--ease-out) both}
 .portada-texto>:nth-child(2){animation-delay:40ms}
@@ -694,7 +723,7 @@ html:not(.js) .busca-portada{display:none}
 .busca-portada input{display:block;width:100%;height:100%;padding:0 var(--e-3) 0 calc(var(--e-3) + 19px + var(--e-2));border:1px solid var(--en-azul-borde);border-radius:var(--r-control);
   background:transparent;color:transparent;font-family:var(--f);font-size:var(--t-4);cursor:pointer;transition:background-color var(--dur-1) var(--ease-out)}
 .busca-portada input::placeholder{color:transparent}
-.busca-portada.abierta input{border-color:#fff;background:#fff;color:var(--ink);cursor:text}
+.busca-portada.abierta input{border-color:#fff;background:var(--bg);color:var(--ink);cursor:text}
 .busca-portada.abierta input::placeholder{color:var(--muted)}
 .busca-portada input:focus-visible{outline:2px solid var(--sol);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.busca-portada:not(.abierta) input:hover{background:var(--en-azul-velo)}}
@@ -706,7 +735,7 @@ html:not(.js) .busca-portada{display:none}
 @media (prefers-reduced-motion:reduce){.busca-portada{transition:none}}
 /* la lista va fija debajo del campo (datina.js la ubica): el bloque azul recorta lo que sobresale, y una lista larga quedaba cortada.
    Por debajo de la barra, que la tapa si se baja por la página con la lista abierta */
-.busca-portada .busca-res{position:fixed;z-index:9;margin:0;padding:var(--e-2) var(--e-3);background:#fff;
+.busca-portada .busca-res{position:fixed;z-index:9;margin:0;padding:var(--e-2) var(--e-3);background:var(--bg);
   border:1px solid var(--line);border-radius:var(--r-panel);box-shadow:var(--sombra-panel)}
 /* lugar del mapa: el país lo dibuja datina.js en el fondo, con la misma proyección que el mundo */
 .portada-mapa{position:relative;min-height:480px}
@@ -730,7 +759,7 @@ html:not(.js) .busca-portada{display:none}
 .mapa-tarjeta li small{grid-column:1/-1;font-size:var(--t-1);color:var(--tinta-bajada)}
 .mapa-tarjeta .mt-cerrar{color:var(--tinta-bajada)}
 .mapa-tarjeta .boton{width:100%}
-.mapa-tarjeta .boton.principal{--b-fondo:var(--azul);--b-tinta:#fff;--b-borde:var(--azul)}
+.mapa-tarjeta .boton.principal{--b-fondo:var(--azul-lleno);--b-tinta:var(--sobre-azul);--b-borde:var(--azul)}
 @media (hover:hover) and (pointer:fine){.mapa-tarjeta .boton.principal:hover{--b-fondo:var(--azul-hondo);--b-borde:var(--azul-hondo)}}
 .mapa-fondo .provs a.tocada path,.mapa-fondo .provs a.tocada circle{fill:#fff;stroke:var(--azul-hondo)}
 /* en el celular, un panel fijo abajo de la pantalla: el mapa sigue a la vista */
@@ -881,7 +910,7 @@ html:not(.js) .busca-portada{display:none}
 /* artículos: tarjetas con ícono */
 .art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));grid-auto-rows:1fr;gap:var(--e-4)}
 .art-card{display:grid;grid-template-columns:96px 1fr;gap:var(--e-4);align-items:center;padding:var(--e-4)}
-.art-ico{display:grid;place-items:center;width:96px;height:96px;background:#fff;border-radius:var(--r-icono)}
+.art-ico{display:grid;place-items:center;width:96px;height:96px;background:var(--bg);border-radius:var(--r-icono)}
 .art-ico .iso{width:78px;height:78px;--trazo:1.5px}
 .art-txt{display:flex;flex-direction:column;gap:var(--e-2)}
 .art-txt b{font-size:var(--t-4);line-height:var(--i-tarjeta);font-weight:600}
@@ -993,7 +1022,7 @@ html:not(.js) .busca-portada{display:none}
 .elige-lista li[hidden]{display:none}
 .elige-vacio{margin:0;padding:var(--e-2) var(--e-2);font-size:var(--t-3);color:var(--muted)}
 @media (hover:hover) and (pointer:fine){
-  .elige-btn:hover{border-color:var(--borde-claro);background:#FAFCFE}
+  .elige-btn:hover{border-color:var(--borde-claro);background:var(--superficie-sobre)}
   .elige-lista li:hover{background:var(--celeste-suave)}
 }
 /* perfil: un indicador por tarjeta, con la tira de las 24, agrupados por tema (etapa 27) */
@@ -1049,7 +1078,7 @@ html:not(.js) .busca-portada{display:none}
 .pi-listas a{display:block;padding:var(--e-3) 0;font-size:var(--t-3);line-height:1.3;color:var(--azul);text-decoration:none;transition:color var(--dur-1) var(--ease-out)}
 .pi-listas a[aria-current="true"]{color:var(--ink);box-shadow:inset 2px 0 0 var(--sol);padding-left:var(--e-2)}
 @media (hover:hover) and (pointer:fine){.pi-listas a:not([aria-current="true"]):hover{color:var(--ink)}}
-.prov-destaca,.prov-compara,.prov-puestos,.prov-censos,.prov-empresas,.prov-establecimientos,.prov-historia{scroll-margin-top:calc(var(--alto-barra) + var(--alto-franja) + var(--e-4))}
+.prov-destaca,.prov-compara,.prov-puestos,.prov-censos,.prov-establecimientos,.prov-historia{scroll-margin-top:calc(var(--alto-barra) + var(--alto-franja) + var(--e-4))}
 .perfil-grupo{scroll-margin-top:calc(var(--alto-barra) + var(--alto-franja) - var(--e-6))}
 /* sin datina.js no se puede abrir: la lista va entera, sin quedar fija */
 html:not(.js) .prov-indice{position:static;background:none}
@@ -1162,7 +1191,7 @@ html:not(.js) .pi-listas{display:block;position:static;box-shadow:none;backgroun
    indicador no tiene un bueno o malo indiscutido. El marco y los años quedan atrás: lo que se ve primero es la línea. El autor pidió rojo: el
    bermellón de --malo en una línea fina se ve naranja, así que va --rojo. Con daltonismo se distingue igual: rojo siempre baja, verde siempre
    sube, y la tarjeta lo dice en palabras */
-.prov-puestos,.prov-censos,.prov-empresas,.prov-establecimientos{margin-top:var(--e-6)}
+.prov-puestos,.prov-censos,.prov-establecimientos{margin-top:var(--e-6)}
 /* Escuelas y hospitales (9 de noviembre de 2026, docs/roadmap/ESTABLECIMIENTOS.md): los conmutadores de siempre, la leyenda con la cantidad
    al lado de cada color, el mapa en un canvas que reserva su alto mientras carga, la ficha del punto elegido y el buscador del formulario */
 .est-controles{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-4);align-items:center}
@@ -1170,7 +1199,7 @@ html:not(.js) .pi-listas{display:block;position:static;box-shadow:none;backgroun
 .est-controles [hidden],.est-ficha[hidden]{display:none}
 .est-ley{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-4);margin:var(--e-3) 0 var(--e-2);font-size:var(--t-2);color:var(--muted)}
 .est-cl{display:inline-flex;align-items:center;gap:var(--e-1)}
-.est-cl i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px #fff,0 0 0 2px var(--borde)}
+.est-cl i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px var(--bg),0 0 0 2px var(--borde)}
 .est-cl-sin{color:var(--muted)}
 .est-lienzo{position:relative}
 /* el mapa de Leaflet: su letra, sus créditos chicos y los botones de acercar del sitio arriba de sus capas */
@@ -1334,7 +1363,7 @@ html.insertar .ins-ficha{margin:0}
 .co-nom.fuerte{font-weight:650}
 .co-nom.activo{font-weight:650;fill:var(--azul-hondo,var(--ink))}
 .co-marco{fill:none;stroke:var(--ink);stroke-width:1.5px;pointer-events:none}
-.co-franja{stroke:#fff;stroke-width:1px;stroke-linejoin:round}
+.co-franja{stroke:var(--bg);stroke-width:1px;stroke-linejoin:round}
 .co-ley-linea{fill:none;stroke:var(--ink);stroke-width:1.5px}
 .co-rot{font-family:var(--f);font-size:var(--t-2);font-weight:600;letter-spacing:.01em}
 .angosto .co-rot{font-size:var(--t-1)}
@@ -1348,7 +1377,7 @@ html.insertar .ins-ficha{margin:0}
 /* el gráfico de los presidentes va en dos columnas desde 760 píxeles: entre 520 y 759, en una, con su propio alto mientras carga */
 @container (min-width:520px) and (max-width:759px){ .js .grafico[data-g="cs-presidentes"]::before{height:var(--alto-m)} }
 .lab-pieza.grande .lab-graf>.pol-ley{margin-bottom:var(--e-2)}
-.pol-ley i.lab-ini{width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid var(--celeste)}
+.pol-ley i.lab-ini{width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--celeste)}
 .pol-ley i.lab-fin{width:10px;height:10px;border-radius:50%;background:var(--celeste)}
 .lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--e-6)}
 /* con dos piezas (desde el 14 de noviembre de 2026, sin el hemiciclo ni los años en el Congreso), dos columnas: no queda un hueco a la derecha. Solo
@@ -1424,7 +1453,7 @@ html.insertar .ins-ficha{margin:0}
 /* el título con el mismo estilo que "Seguí explorando", el de los bloques de la portada */
 .exp-cab .bloque-grupo{margin:0 0 var(--e-3)}
 .exp-cab p{max-width:22em;margin:0;font-size:var(--t-3);line-height:var(--i-chico);color:var(--muted)}
-.exp-lista{margin-top:var(--e-6);background:#fff;border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta);overflow:hidden}
+.exp-lista{margin-top:var(--e-6);background:var(--bg);border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta);overflow:hidden}
 .exp-fila+.exp-fila{border-top:1px solid var(--line)}
 .exp-fila h3{margin:0;font-size:1em}
 /* botón de despliegue (en el celular): el título en letra normal y una flecha que apunta abajo y gira al abrir. El + en un círculo de
@@ -1466,7 +1495,7 @@ dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)
   .js .despliegue[aria-expanded="true"]{color:var(--ink);font-weight:600;border-left-color:var(--azul)}
   .js .desp-signo{display:none}
   .js .exp-bloque{grid-column:2;grid-row:1/-1;align-self:start}
-  .js .exp-bloque.abierto{background:#fff;border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta)}
+  .js .exp-bloque.abierto{background:var(--bg);border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta)}
   .js .exp-cont{padding:var(--e-6) var(--e-7)}
 }
 @media (hover:hover) and (pointer:fine) and (min-width:761px){
@@ -1505,7 +1534,7 @@ dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)
 .programas .bloque-grupo{margin-top:var(--capitulo)}
 .programas-sub{max-width:var(--medida);margin:0 0 var(--e-6);font-size:var(--t-3);line-height:var(--i-chico);color:var(--muted)}
 .programas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:var(--e-4)}
-.programa{display:flex;flex-direction:column;gap:var(--e-3);padding:var(--e-6);background:#fff;border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta)}
+.programa{display:flex;flex-direction:column;gap:var(--e-3);padding:var(--e-6);background:var(--bg);border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta)}
 .programa h3{margin:0;font-size:var(--t-5);line-height:var(--i-tarjeta);font-weight:600}
 .programa p{margin:0;font-size:var(--t-3);line-height:var(--i-chico)}
 .programa .programa-donde{margin-top:calc(-1 * var(--e-2));font-size:var(--t-2);color:var(--muted)}
@@ -1527,7 +1556,7 @@ dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)
 .cx-detalle>summary::-webkit-details-marker,.creditos>summary::-webkit-details-marker,.nota-calculo>summary::-webkit-details-marker{display:none}
 .cx-detalle>summary::after,.creditos>summary::after,.nota-calculo>summary::after{content:"+";flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;
   font:600 15px/1 var(--f);color:var(--azul);background:var(--celeste-suave);transition:transform var(--dur-2) var(--ease-out)}
-.cx-detalle[open]>summary::after,.creditos[open]>summary::after,.nota-calculo[open]>summary::after{transform:rotate(45deg);color:#fff;background:var(--azul)}
+.cx-detalle[open]>summary::after,.creditos[open]>summary::after,.nota-calculo[open]>summary::after{transform:rotate(45deg);color:var(--sobre-azul);background:var(--azul-lleno)}
 /* final de página: "Seguí explorando" (2 de octubre de 2026, pedido del autor, como el de usafacts.org). El título, el enlace a
    todas las secciones y cuatro tarjetas grises con el ícono en un recuadro blanco: la anterior, la siguiente y dos relacionadas */
 .pasos{margin:var(--capitulo) 0 0}
@@ -1536,7 +1565,7 @@ dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)
 .pasos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e-4)}
 .tarjeta.explora{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:var(--e-6);padding:var(--e-4);
   background:var(--superficie-2);border-color:var(--superficie-2);box-shadow:none}
-.explora-ico{display:grid;place-items:center;width:96px;height:96px;background:#fff;border-radius:var(--r-icono);box-shadow:var(--sombra-tarjeta)}
+.explora-ico{display:grid;place-items:center;width:96px;height:96px;background:var(--bg);border-radius:var(--r-icono);box-shadow:var(--sombra-tarjeta)}
 .explora-ico .iso{width:72px;height:72px;--trazo:1.5px}
 .explora-ico .sol-ir{width:50px;height:50px}
 .explora-txt{display:flex;flex-direction:column;gap:var(--e-1)}
@@ -1581,7 +1610,7 @@ dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)
 .sobre[open]>summary{color:var(--ink)}
 /* el cuadro con las notas: arriba del pie, sale desde el ícono */
 .sobre-panel{position:absolute;z-index:6;left:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);max-width:46em;max-height:min(60vh,520px);overflow:auto;
-  padding:var(--e-4) var(--e-6);background:#fff;border:1px solid var(--azul);border-radius:var(--r-panel);box-shadow:var(--sombra-panel);transform-origin:0 100%}
+  padding:var(--e-4) var(--e-6);background:var(--bg);border:1px solid var(--azul);border-radius:var(--r-panel);box-shadow:var(--sombra-panel);transform-origin:0 100%}
 .sobre[open]>.sobre-panel{animation:abre-sobre var(--dur-2) var(--ease-out)}
 @keyframes abre-sobre{from{opacity:0;transform:translateY(6px) scale(.98)}}
 .sobre-panel .nota{margin:0 0 var(--e-2)!important;max-width:none}
@@ -1615,7 +1644,7 @@ dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)
 .js .compartir .desp-signo{display:block;width:14px;height:14px;color:currentColor}
 .compartir[open] .desp-signo{transform:rotate(180deg)}
 .compartir-panel{position:absolute;z-index:6;right:0;bottom:calc(100% + var(--e-2));display:flex;flex-direction:column;align-items:stretch;gap:var(--e-1);
-  min-width:100%;padding:var(--e-2);background:#fff;border:1px solid var(--azul);border-radius:var(--r-panel);box-shadow:var(--sombra-panel);transform-origin:100% 100%}
+  min-width:100%;padding:var(--e-2);background:var(--bg);border:1px solid var(--azul);border-radius:var(--r-panel);box-shadow:var(--sombra-panel);transform-origin:100% 100%}
 .compartir[open]>.compartir-panel{animation:abre-sobre var(--dur-2) var(--ease-out)}
 /* adentro, filas sin borde: el borde lo tiene el menú */
 .compartir-panel .boton{--b-borde:transparent;justify-content:flex-start;white-space:nowrap}
@@ -1772,14 +1801,14 @@ html:not(.js) .esqueleto{display:none}
 /* ---------- controles de las fichas: rectos ---------- */
 /* conmutador: botones de opción con un indicador que se desliza */
 .conmutador{position:relative;display:inline-grid;grid-template-columns:repeat(var(--n,2),1fr);margin:var(--e-6) 0 0;padding:2px;border:1px solid var(--azul);border-radius:var(--r-control)}
-.conmutador::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / var(--n,2));background:var(--azul);border-radius:calc(var(--r-control) - 3px);
+.conmutador::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / var(--n,2));background:var(--azul-lleno);border-radius:calc(var(--r-control) - 3px);
   transform:translateX(calc(var(--i,0) * 100%));transition:transform var(--dur-2) var(--ease-out)}
 /* con botones de anchos distintos (pantallas muy angostas), la marca toma la posición y el ancho del elegido, que mide datina.js */
 .conmutador.medido::before{left:0;width:var(--w);transform:translateX(var(--x));transition:transform var(--dur-2) var(--ease-out),width var(--dur-2) var(--ease-out)}
 .conmutador button{position:relative;min-height:34px;padding:0 var(--e-4);font:500 var(--t-1)/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--azul);
   background:transparent;border:0;cursor:pointer;transition:color var(--dur-1) var(--ease-out)}
-.conmutador button[aria-pressed="true"]{color:#fff}
-.conmutador button[aria-selected="true"]{color:#fff}
+.conmutador button[aria-pressed="true"]{color:var(--sobre-azul)}
+.conmutador button[aria-selected="true"]{color:var(--sobre-azul)}
 .conmutador.pestanas{margin-top:var(--e-3)}
 .panel-pestana[hidden]{display:none}
 @media (max-width:760px){
@@ -1806,7 +1835,7 @@ html:not(.js) .esqueleto{display:none}
 /* la OCDE dentro de cada gráfico: botones que cambian lo que muestra, en violeta */
 .ocde-conm{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-1);margin:var(--e-4) 0 2px}
 .ocde-conm .boton:not(.propio){--b-tinta:var(--ocde);--b-borde:var(--ocde)}
-.ocde-conm .boton:not(.propio)[aria-pressed="true"]{--b-fondo:var(--ocde);--b-tinta:#fff}
+.ocde-conm .boton:not(.propio)[aria-pressed="true"]{--b-fondo:var(--ocde);--b-tinta:var(--sobre-azul)}
 @media (hover:hover) and (pointer:fine){
   .ocde-conm .boton:not(.propio)[aria-pressed="false"]:hover{--b-fondo:var(--ocde-suave)}
   .ocde-conm .boton:not(.propio)[aria-pressed="true"]:hover{--b-fondo:var(--ocde);--b-borde:var(--ocde)}
@@ -1826,10 +1855,10 @@ html:not(.js) .esqueleto{display:none}
 /* sin los números que van adentro de las barras apiladas (text.v): sobre un tramo oscuro, el borde del color del fondo los tapaba */
 .grafico g.f text:not(.v){paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
 .anota{font-family:var(--f);font-size:var(--t-1);fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round}
-.anota.adentro{fill:var(--ink);font-weight:500;stroke-width:3px}
-.anota.sobre-fuerte{fill:#fff}
+.anota.adentro{fill:var(--sobre-celeste);font-weight:500;stroke-width:3px}
+.anota.sobre-fuerte{fill:var(--sobre-azul)}
 /* cuadro flotante */
-.tip{position:absolute;z-index:5;padding:var(--e-2) var(--e-2);font-family:var(--mono);font-size:var(--t-2);line-height:1.35;white-space:nowrap;color:var(--bg);background:var(--azul-hondo);border-radius:var(--r-interno);
+.tip{position:absolute;z-index:5;padding:var(--e-2) var(--e-2);font-family:var(--mono);font-size:var(--t-2);line-height:1.35;white-space:nowrap;color:var(--tip-tinta);background:var(--tip-fondo);border-radius:var(--r-interno);
   pointer-events:none;opacity:0;transform:translateY(4px) scale(.96);transform-origin:50% 100%;visibility:hidden;
   transition:opacity var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out),visibility 0s linear var(--dur-1)}
 /* oculto también para los lectores de pantalla mientras no se muestra (23 de noviembre de 2026): vacío, no tenía nombre. Al ocultarse, desaparece
@@ -1854,15 +1883,15 @@ html:not(.js) .esqueleto{display:none}
 .tabla-desliza{max-height:420px;overflow:auto;margin:var(--e-6) 0 var(--e-2);border:1px solid var(--line);border-radius:var(--r-interno)}
 .tabla-areas{width:100%;border-collapse:collapse;font-size:var(--t-3);font-variant-numeric:tabular-nums}
 .tabla-areas th{position:sticky;top:0;padding:var(--e-2) var(--e-3);background:var(--superficie);text-align:left;font-size:var(--t-2);font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
-.tabla-areas td{padding:var(--e-2) var(--e-3);border-bottom:1px solid #F0F3F7;vertical-align:top}
+.tabla-areas td{padding:var(--e-2) var(--e-3);border-bottom:1px solid var(--line-suave);vertical-align:top}
 .tabla-areas td.n,.tabla-areas th.n{text-align:right;white-space:nowrap}
 .tabla-areas tr.elegida td{background:var(--celeste-suave)}
 /* mapa de las áreas protegidas */
 .mapa-areas svg{max-width:560px;margin:0 auto}
-.mapa-areas .prov{stroke:#fff;stroke-width:.8;transition:stroke var(--dur-2) var(--ease-out),stroke-width var(--dur-2) var(--ease-out)}
+.mapa-areas .prov{stroke:var(--bg);stroke-width:.8;transition:stroke var(--dur-2) var(--ease-out),stroke-width var(--dur-2) var(--ease-out)}
 .mapa-areas .prov.elegida{stroke:var(--ink);stroke-width:1.6}
 svg.mapa-prov{display:block;max-width:560px;margin:0 auto}
-svg.mapa-prov .prov{stroke:#fff;stroke-width:.8;transition:stroke var(--dur-2) var(--ease-out),stroke-width var(--dur-2) var(--ease-out)}
+svg.mapa-prov .prov{stroke:var(--bg);stroke-width:.8;transition:stroke var(--dur-2) var(--ease-out),stroke-width var(--dur-2) var(--ease-out)}
 svg.mapa-prov .prov.elegida{stroke:var(--ink);stroke-width:1.6}
 svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
 @media (hover:hover) and (pointer:fine){svg.mapa-prov .prov:hover{stroke:var(--ink);stroke-width:1.2}}
@@ -1890,7 +1919,7 @@ svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
 /* mapa de los departamentos */
 .mp-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:var(--e-6);align-items:start;margin-top:var(--e-4)}
 .mp-mapa svg{max-height:640px;overflow:hidden}
-.mp-mapa path.dep{stroke:#fff;stroke-width:.3;cursor:pointer}
+.mp-mapa path.dep{stroke:var(--bg);stroke-width:.3;cursor:pointer}
 .mp-mapa path.dep:hover{stroke:var(--ink);stroke-width:1.2}
 .mp-mapa path.limite{fill:none;stroke:var(--azul);stroke-width:.9;pointer-events:none}
 .mp-lugar{margin:0 0 var(--e-2);font-size:var(--t-2);font-weight:600;color:var(--azul)}
@@ -2047,10 +2076,10 @@ svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
   .pol-ley :is(.esp-btn,.co-btn):hover{background:var(--superficie);border-color:var(--borde)}
 }
 /* perfil de un espacio político (etapa 9): un cuadro encima de la página, con el radio y la sombra de los paneles */
-.esp-dialogo{width:min(720px,calc(100% - 32px));max-height:min(86vh,920px);padding:0;color:var(--ink);background:#fff;border:1px solid var(--borde);
+.esp-dialogo{width:min(720px,calc(100% - 32px));max-height:min(86vh,920px);padding:0;color:var(--ink);background:var(--bg);border:1px solid var(--borde);
   border-radius:var(--r-panel);box-shadow:var(--sombra-panel);overflow:auto;overscroll-behavior:contain}
-.esp-dialogo::backdrop{background:rgba(24,33,43,.38)}
-.esp-cab{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:var(--e-3);padding:var(--e-4) var(--e-6);background:#fff;border-bottom:1px solid var(--line)}
+.esp-dialogo::backdrop{background:var(--velo-dialogo)}
+.esp-cab{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:var(--e-3);padding:var(--e-4) var(--e-6);background:var(--bg);border-bottom:1px solid var(--line)}
 .esp-cab>i{flex:none;width:18px;height:18px;border-radius:5px}
 .esp-cab h3{margin:2px 0 0;font-size:var(--t-6);line-height:var(--i-titulo);font-weight:600}
 .esp-cab .esp-cerrar{margin-left:auto}
@@ -2108,7 +2137,7 @@ svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
 .pr-lista li .bandera{grid-row:1/3;margin-top:1px}
 .pr-lista li span,.pr-lista li small{grid-column:3}
 /* gabinetes por gobierno: borde de la bandera dentro del gráfico, e ícono neutro para la fila que reúne a varios presidentes */
-.bandera-borde{fill:none;stroke:rgba(24,33,43,.2);stroke-width:1}
+.bandera-borde{fill:none;stroke:var(--borde-img);stroke-width:1}
 .bandera-grupo{fill:var(--line);stroke:rgba(24,33,43,.3);stroke-width:1}
 .bandera-grupo-n{font:600 10px var(--mono);fill:var(--muted)}
 .pr-lista li small{font-size:var(--t-2);color:var(--muted)}
@@ -2129,7 +2158,7 @@ svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
 .nota p{margin:0 0 var(--e-4);line-height:1.6}
 .nota .nota-bajada{font-size:var(--t-5);line-height:1.5}
 .nota mark{padding:0 .2em;font-weight:600;color:var(--ink);background:var(--sol-suave)}
-.nota-graf{margin:var(--bloque) 0;padding:var(--e-6) var(--e-6) var(--e-6);background:#fff;border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta)}
+.nota-graf{margin:var(--bloque) 0;padding:var(--e-6) var(--e-6) var(--e-6);background:var(--bg);border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta)}
 .nota-graf h2,.nota-graf h3{margin:0;font-size:var(--t-5);line-height:var(--i-tarjeta);font-weight:600;color:var(--azul)}
 /* modelo nuevo de artículo (2 de noviembre de 2026): "En síntesis" como lista sin viñetas, "Qué medimos", la pregunta de cada sección y las notas */
 .nota-sintesis ul{list-style:none;margin:0;padding:0}
@@ -2193,7 +2222,7 @@ svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
 /* el pie (10 de noviembre de 2026, pedido del autor: "queda gigante todo"): menos relleno y renglones más juntos, y desde 1080 píxeles la marca a la
    izquierda y el mapa del sitio a la derecha, en cuatro columnas. Si vuelve la suscripción (los formularios), la marca va arriba, como antes, para que
    entre el campo */
-.pie-sitio{margin-top:var(--ritmo);padding:var(--e-7) 0;background:#fff;border-top:3px solid var(--azul);font-size:var(--t-3);line-height:1.5;color:var(--muted)}
+.pie-sitio{margin-top:var(--ritmo);padding:var(--e-7) 0;background:var(--bg);border-top:3px solid var(--azul);font-size:var(--t-3);line-height:1.5;color:var(--muted)}
 .pie-sitio .envoltura{max-width:var(--ancho-max);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"marca" "mapa";gap:var(--e-6)}
 @media (min-width:1081px){.pie-sitio .envoltura:not(:has(.form-suscripcion)){grid-template-columns:minmax(0,11rem) minmax(0,1fr);grid-template-areas:"marca mapa";gap:var(--e-8)}}
 .pie-marca{grid-area:marca}.pie-mapa{grid-area:mapa}
@@ -2261,7 +2290,7 @@ h3.ia-tit{font-size:var(--t-4)}
 .campo{display:grid;gap:var(--e-1)}
 .campo>span{font:500 var(--t-1)/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .campo small{font-family:var(--f);font-size:var(--t-2);letter-spacing:0;text-transform:none;color:var(--muted)}
-.campo input,.campo textarea{width:100%;padding:var(--e-3) var(--e-4);font:inherit;font-size:var(--t-4);color:var(--ink);background:#fff;border:1px solid var(--azul);border-radius:var(--r-control)}
+.campo input,.campo textarea{width:100%;padding:var(--e-3) var(--e-4);font:inherit;font-size:var(--t-4);color:var(--ink);background:var(--bg);border:1px solid var(--azul);border-radius:var(--r-control)}
 .campo textarea{resize:vertical;min-height:140px}
 .campo input:focus-visible,.campo textarea:focus-visible{outline:3px solid var(--sol);outline-offset:1px}
 .form-nota{margin:0;font-size:var(--t-2);color:var(--muted)}
@@ -2277,7 +2306,7 @@ h3.ia-tit{font-size:var(--t-4)}
 /* suscripción en el pie: el correo y el botón en una fila, que en el celular se apila */
 .form-suscripcion{display:grid;gap:var(--e-2);max-width:30em}
 .susc-fila{display:flex;flex-wrap:wrap;gap:var(--e-2)}
-.susc-fila input{flex:1 1 14em;min-width:0;padding:var(--e-3) var(--e-4);font:inherit;font-size:var(--t-4);color:var(--ink);background:#fff;border:1px solid var(--azul);border-radius:var(--r-control)}
+.susc-fila input{flex:1 1 14em;min-width:0;padding:var(--e-3) var(--e-4);font:inherit;font-size:var(--t-4);color:var(--ink);background:var(--bg);border:1px solid var(--azul);border-radius:var(--r-control)}
 .susc-fila input:focus-visible{outline:3px solid var(--sol);outline-offset:1px}
 .susc-fila input::placeholder{color:var(--muted)}
 .pie-sitio .form-suscripcion p{margin:0}
@@ -2365,11 +2394,11 @@ html:active-view-transition-type(provincia)::view-transition-group(*){animation-
   ::view-transition-new(root){animation:vt-funde var(--dur-3) var(--ease-out) both}
 }
 /* sin desenfoque en el navegador, el menú vuelve a ser blanco: traslúcido sin desenfoque no se lee */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.menu-panel,.mapa-tarjeta{background:#fff}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.menu-panel,.mapa-tarjeta{background:var(--bg)}}
 /* Transparencia reducida: la barra clara y los menús con fondo sólido */
 @media (prefers-reduced-transparency:reduce){
   .barra.clara{background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none}
-  .menu-panel,.mapa-tarjeta{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .menu-panel,.mapa-tarjeta{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 /* Catálogo de datos (catalogo.html, 11 de octubre de 2026, propuesta aprobada por el autor): los filtros arriba y las tablas en una lista,
    una por fila, separadas por una línea. Las listas desplegables son las de las herramientas (.cx-campo) y los botones, los del pie de las fichas */
@@ -2415,7 +2444,7 @@ html:active-view-transition-type(provincia)::view-transition-group(*){animation-
 .cat-previa h3{margin:var(--e-6) 0 var(--e-2);font-family:var(--mono);font-size:var(--t-1);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .cat-previa .tabla-desliza{max-height:360px;margin:var(--e-2) 0 0}
 .cat-previa caption{padding:var(--e-2) var(--e-3);text-align:left;font-size:var(--t-2);color:var(--muted)}
-.cat-dic th[scope="row"]{position:static;padding:var(--e-2) var(--e-3);font-weight:400;color:var(--ink);background:none;border-bottom:1px solid #F0F3F7}
+.cat-dic th[scope="row"]{position:static;padding:var(--e-2) var(--e-3);font-weight:400;color:var(--ink);background:none;border-bottom:1px solid var(--line-suave)}
 .cat-dic code{font-family:var(--mono);font-size:var(--t-2)}
 /* un nombre de archivo largo (Sobre nosotros) se corta donde haga falta: en 320 píxeles no entra entero */
 p code{overflow-wrap:anywhere}
@@ -2466,7 +2495,7 @@ p code{overflow-wrap:anywhere}
 .ms-num .boton{min-height:44px}
 .ms-num-res{flex:1 1 100%;margin:0;font-size:var(--t-2);color:var(--muted)}
 .ms-num-res:empty{display:none}
-.ms-bloque{margin-top:var(--e-6);padding:var(--e-6);background:#fff;border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta)}
+.ms-bloque{margin-top:var(--e-6);padding:var(--e-6);background:var(--bg);border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta)}
 .ms-tit{margin:0;font-size:var(--t-7);line-height:var(--i-tarjeta);font-weight:600;color:var(--azul);scroll-margin-top:var(--e-9);text-wrap:balance}
 .ms-tit:focus{outline:0}
 .ms-sub-tit{margin:0;font-size:var(--t-5);line-height:var(--i-tarjeta);font-weight:600;color:var(--azul)}
@@ -2480,7 +2509,7 @@ p code{overflow-wrap:anywhere}
 .ms-falla p{margin:0 0 var(--e-3)}
 .ms .tabla-desliza.ms-tabla-listas{max-height:none;margin:var(--e-4) 0 0}
 .ms .tabla-desliza.ms-tabla-partes{max-height:480px;margin:var(--e-3) 0 0}
-.ms .tabla-areas tbody th{position:static;padding:var(--e-2) var(--e-3);background:none;font-size:var(--t-3);font-weight:400;color:var(--ink);border-bottom:1px solid #F0F3F7;vertical-align:top}
+.ms .tabla-areas tbody th{position:static;padding:var(--e-2) var(--e-3);background:none;font-size:var(--t-3);font-weight:400;color:var(--ink);border-bottom:1px solid var(--line-suave);vertical-align:top}
 .ms .tabla-areas tr.elegida th{background:var(--celeste-suave)}
 .ms-lista{min-width:12em}
 .ms-barra{display:block;width:var(--v);min-width:1px;height:6px;margin-top:var(--e-1);background:var(--celeste);border-radius:2px}
@@ -2541,7 +2570,7 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 @media (max-width:480px){
   .ms-mapa-controles .conmutador{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
   .ms-mapa-controles .conmutador::before{display:none}
-  .ms-mapa-controles .conmutador button[aria-pressed="true"]{background:var(--azul);border-radius:calc(var(--r-control) - 3px)}
+  .ms-mapa-controles .conmutador button[aria-pressed="true"]{background:var(--azul-lleno);border-radius:calc(var(--r-control) - 3px)}
 }
 @media (max-width:720px){
   .ms-filtros{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e-2) var(--e-3)}
@@ -2563,13 +2592,13 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
    en una tarjeta con las vías, los controles y la ficha adentro, los destinos al costado con su bandera y los productos con su emoji. Los colores de las
    vías son los del día anterior, más vivos, y el celeste de cada país es cuánto compra */
 :root{--rt-mar:#1F6FB0;--rt-tierra:#B9650F;--rt-avion:#0C868C;--rt-oceano:#D8E4EF;--rt-suelo:#FCFCFB;--rt-borde:#CDD8E3;--rt-costa:#B4C8DB;--rt-arg:#FBDF94;--rt-nodo:#23364A;
-  --rt-compra-1:#FAFCFD;--rt-compra-2:#A3C9EB}
+  --rt-compra-1:#FAFCFD;--rt-compra-2:#A3C9EB;--rt-oceano-nombre:#5E7892}
 .rt-barra{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-3) var(--e-6);margin-top:var(--e-6)}
 .rt-ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rt-ico .f{fill:currentColor;stroke:none}
 .rt-k-m{background:var(--rt-mar)}.rt-k-t{background:var(--rt-tierra)}.rt-k-a{background:var(--rt-avion)}
-.rt-sello{display:inline-flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;font-size:var(--t-3);color:#fff;border-radius:50%}
-.rt-flag{display:block;flex:none;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px rgba(24,33,43,.12)}
+.rt-sello{display:inline-flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;font-size:var(--t-3);color:var(--sobre-azul);border-radius:50%}
+.rt-flag{display:block;flex:none;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px var(--borde-cara)}
 .rt-flag-sin{background:var(--superficie-3)}
 .rt-emoji{flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal}
 .rt-anio{display:flex;align-items:center;gap:var(--e-3)}
@@ -2626,7 +2655,7 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
   border:1px solid var(--borde);border-radius:var(--r-panel);box-shadow:var(--sombra-boton)}
 .rt-via{display:inline-flex;align-items:center;gap:var(--e-2);min-height:36px;padding:0 var(--e-3) 0 var(--e-1);font:500 var(--t-2)/1.2 var(--f);color:var(--ink);background:none;
   border:0;border-radius:var(--r-control);cursor:pointer;transition:background var(--dur-1) var(--ease-out),opacity var(--dur-1) var(--ease-out)}
-.rt-via i{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;font-size:var(--t-3);color:#fff;background:var(--rt-c);border-radius:50%}
+.rt-via i{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;font-size:var(--t-3);color:var(--sobre-azul);background:var(--rt-c);border-radius:50%}
 .rt-via[data-via="mar"]{--rt-c:var(--rt-mar)}.rt-via[data-via="tierra"]{--rt-c:var(--rt-tierra)}.rt-via[data-via="avión"]{--rt-c:var(--rt-avion)}
 /* el porcentaje de cada vía está en la tira de cifras: acá queda para los lectores de pantalla (en el nombre del botón) */
 .rt-via b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -2651,15 +2680,15 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 .rt-capas input{accent-color:var(--azul)}
 /* la bandera de cada destino con su nombre: la bandera queda justo sobre el punto (el círculo blanco del mapa es su borde) */
 .rt-etiq{display:flex;align-items:center;gap:var(--e-1);font:600 var(--t-2)/1.3 var(--f);color:var(--ink);white-space:nowrap;pointer-events:none;
-  text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 5px #fff}
+  text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg),0 0 5px var(--bg)}
 .rt-etiq .rt-flag{box-shadow:none}
 .rt-izq{flex-direction:row-reverse}
 .rt-sola span{display:none}
 .rt-lejos{filter:opacity(.3)}
 .rt-globo .rt-oceano{display:none}
-.rt-globo{background:radial-gradient(circle at 50% 45%,#fff 40%,var(--superficie-3))}
-.rt-etiq-salida{font:500 var(--t-1)/1.3 var(--f);color:var(--rt-nodo);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
-.rt-oceano{font:italic 400 var(--t-2)/1.2 var(--f);letter-spacing:.04em;color:#5E7892;white-space:nowrap;pointer-events:none}
+.rt-globo{background:radial-gradient(circle at 50% 45%,var(--bg) 40%,var(--superficie-3))}
+.rt-etiq-salida{font:500 var(--t-1)/1.3 var(--f);color:var(--rt-nodo);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg)}
+.rt-oceano{font:italic 400 var(--t-2)/1.2 var(--f);letter-spacing:.04em;color:var(--rt-oceano-nombre);white-space:nowrap;pointer-events:none}
 .rt-tip{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:260px;padding:var(--e-2) var(--e-3);font-size:var(--t-2);line-height:var(--i-chico);color:var(--muted);background:var(--bg);
   border:1px solid var(--borde);border-radius:var(--r-control);box-shadow:var(--sombra-panel);pointer-events:none}
 .rt-tip strong{display:flex;align-items:center;gap:var(--e-2);font-size:var(--t-3);font-weight:600;color:var(--ink)}
@@ -2764,7 +2793,7 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
   .rt-panel-tit{margin:0;font:600 var(--t-5)/1.2 var(--f)}
   .rt-panel .rt-rubros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
   .rt-panel .rt-rubros::before{display:none}
-  .rt-panel .rt-rubros button[aria-pressed="true"]{background:var(--azul);border-radius:calc(var(--r-control) - 3px)}
+  .rt-panel .rt-rubros button[aria-pressed="true"]{background:var(--azul-lleno);border-radius:calc(var(--r-control) - 3px)}
   .rt-buscar{flex:none}
   .rt-mapa{flex:none;height:65vh;min-height:340px}
   .rt-vias{left:var(--e-2);bottom:var(--e-2)}
@@ -2808,9 +2837,9 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 .mu-lienzo{position:absolute;inset:0}
 .mu-lienzo svg{display:block;width:100%;height:100%;touch-action:pan-y}
 .mu-c-vecinos path{fill:var(--rt-suelo);stroke:var(--rt-costa);stroke-width:.8;vector-effect:non-scaling-stroke}
-.mu-c-provincias path,.mu-c-departamentos path{stroke:#fff;stroke-width:.9;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity 180ms ease}
+.mu-c-provincias path,.mu-c-departamentos path{stroke:var(--bg);stroke-width:.9;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity 180ms ease}
 .mu-c-departamentos path{stroke-width:.5}
-.mu-c-limites path{fill:none;stroke:#fff;stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
+.mu-c-limites path{fill:none;stroke:var(--bg);stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
 .mu-por-dep .mu-c-limites path{stroke:var(--muted);stroke-width:.8}
 .mu-c-provincias .lejos{opacity:.55}
 .mu-c-islas path{stroke:var(--faint);stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -2820,9 +2849,9 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 .mu-c-caminos .linea{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .mu-c-caminos .toque{fill:none;stroke:transparent;stroke-width:14;vector-effect:non-scaling-stroke;cursor:pointer}
 .mu-nodo{cursor:pointer}
-.mu-nodo .aro{fill:#fff;stroke:rgba(24,33,43,.28);stroke-width:1}
+.mu-nodo .aro{fill:var(--bg);stroke:rgba(24,33,43,.28);stroke-width:1}
 .mu-nodo.elegida .aro,.mu-nodo.foco .aro{fill:var(--azul);stroke:var(--azul)}
-.mu-nodo text{font:600 12px/1 var(--f);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.mu-nodo text{font:600 12px/1 var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
 .mu-nodo .v{font-weight:500;font-size:11.5px;font-variant-numeric:tabular-nums;fill:var(--muted)}
 .mu-nodo .gana{fill:var(--azul-hondo)}.mu-nodo .pierde{fill:var(--mu-pierde-texto)}
 .mu-nodo.lejos{opacity:.35}
@@ -2835,7 +2864,7 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 .mu-inserto{position:absolute;z-index:2;right:64px;bottom:152px;width:196px;padding:var(--e-2) var(--e-3);background:var(--bg);border-radius:var(--r-control);box-shadow:var(--sombra-boton)}
 .mu-inserto p{margin:0 0 var(--e-1);font-size:var(--t-2);font-weight:600;color:var(--ink)}
 .mu-inserto svg{display:block;width:100%;background:var(--rt-oceano);border-radius:4px}
-.mu-inserto path{stroke:#fff;stroke-width:.6;cursor:pointer}.mu-inserto .elegida{stroke:var(--ink);stroke-width:1.6}
+.mu-inserto path{stroke:var(--bg);stroke-width:.6;cursor:pointer}.mu-inserto .elegida{stroke:var(--ink);stroke-width:1.6}
 .mu .rt-ficha{width:312px;max-height:calc(100% - 180px)}
 .mu .rt-f-cab>.mu-flag{width:36px;height:36px}
 .mu .rt-f-lista .mu-flag{width:18px;height:18px}
@@ -2893,7 +2922,7 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 .mu-matriz thead th:first-child{color:var(--muted)}
 .mu-matriz thead th:not(:first-child) span{display:block;width:39px;transform-origin:left bottom;transform:rotate(-52deg) translate(16px,2px);white-space:nowrap}
 .mu-matriz td{min-width:39px;height:25px;padding:0 3px;text-align:right;color:var(--ink);border-radius:3px;background:color-mix(in srgb,var(--celeste-fuerte) var(--t),var(--mu-celda))}
-.mu-matriz td[data-f]{color:#fff}
+.mu-matriz td[data-f]{color:var(--sobre-azul)}
 .mu-matriz td.yo{background:none;color:var(--faint);text-align:center}
 .mu-matriz tr.marca td:not(.yo),.mu-matriz td.marca{outline:1.5px solid var(--sol);outline-offset:-1px}
 .mu-matriz tr.marca th,.mu-matriz thead .marca{font-weight:700}
@@ -3183,7 +3212,7 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
    solo, todo por debajo de 300 ms, y con movimiento reducido quedan los fundidos */
 .tema-intro .dep-bajada{max-width:60ch;margin-top:calc(var(--e-2)*-1);font-size:var(--t-4);line-height:var(--i-texto)}
 .cara,.bandera-r,.emo{display:block;flex:none;width:var(--lado,28px);height:var(--lado,28px)}
-.cara,.bandera-r{border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(24,33,43,.12)}
+.cara,.bandera-r{border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--borde-cara)}
 .cara{background:var(--superficie-3)}
 .cara-sin{display:inline-flex;align-items:center;justify-content:center;background:var(--celeste-suave);font:600 calc(var(--lado,28px) * .36)/1 var(--mono);color:var(--azul-hondo)}
 .emo{object-fit:contain}
@@ -3465,52 +3494,3 @@ html:not(.js) .tt-kpis{display:none}
   .tt-estados small{display:none}
 }
 @media (prefers-reduced-motion:reduce){.tt-fila,.tt-estados button{transition:none}}
-/* Las grandes empresas de cada provincia (28 de diciembre de 2026, docs/roadmap/GRANDES_EMPRESAS.md): el mapa con los nombres a los costados, el
-   detalle de la provincia elegida al lado y, en pantallas chicas, el mapa solo y la lista de las 24 */
-@container (min-width:520px) and (max-width:759px){.js .grafico[data-g="grandes-empresas"]::before{height:var(--alto-m)}}
-.ge-donde{display:flex;flex-wrap:wrap;gap:var(--e-2);align-items:center;margin:0 0 var(--e-3);font-size:var(--t-2);color:var(--muted)}
-.ficha .ge-tablero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-6);align-items:start}
-.ficha .ge-ancho{grid-template-columns:minmax(0,1fr) 320px}
-.grafico .ge-mapa>svg{display:block;width:100%;height:auto;margin:0 auto;overflow:hidden}
-.ge-prov{stroke:#fff;stroke-width:1;cursor:pointer}
-.ge-prov.elegida{stroke:var(--ink);stroke-width:1.8}
-.ge-l{cursor:pointer}
-.ge-l rect{fill:transparent}
-.ge-l.elegida rect{fill:var(--celeste-suave)}
-.ge-l path{fill:none;stroke:var(--faint);stroke-width:.8;opacity:.6}
-.ge-l.elegida path{stroke:var(--ink);opacity:1}
-.ge-l circle{fill:var(--ink)}
-.grafico .ge-l text{font-family:var(--f);font-size:13px;fill:var(--muted)}
-.grafico .ge-l .ge-b{font-size:14px;font-weight:600;fill:var(--ink)}
-.grafico .ge-l .ge-sol{fill:var(--sol)}
-.grafico .ge-l .ge-si{fill:var(--azul-hondo);text-decoration:underline}
-.ge-punto{display:inline-block;flex:none;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--sol)}
-.ge-detalle{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px + var(--e-3));padding:var(--e-4);border:1px solid var(--borde);border-radius:var(--r-panel);background:var(--bg)}
-.ficha .ge-detalle h3{margin:0;font:600 var(--t-4)/1.25 var(--f);letter-spacing:0;color:var(--ink)}
-.ficha .ge-detalle h4{margin:var(--e-4) 0 var(--e-1);font:600 var(--t-2)/1.3 var(--f);color:var(--ink)}
-.ficha .ge-detalle p{margin:2px 0 0;max-width:none;font-size:var(--t-2);line-height:1.4;text-align:left;color:var(--ink)}
-.ficha .ge-detalle .tt-c-cab p,.ficha .ge-detalle .ge-fu{color:var(--muted)}
-.ge-items,.ge-otras,.ge-lista,.ge-tarjetas{margin:var(--e-2) 0 0;padding:0;list-style:none}
-.ge-items li{padding:var(--e-3) 0;border-top:1px solid var(--line)}
-.ge-items b{font-size:var(--t-4);line-height:1.25}
-/* con el detalle debajo del mapa, las tres van lado a lado y las demás en columnas */
-.ge-tablero:not(.ge-ancho) .ge-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 var(--e-6)}
-.ge-otras{margin-top:0;columns:260px;column-gap:var(--e-6)}
-.ge-otras li{break-inside:avoid;padding:2px 0;font-size:var(--t-2);line-height:1.4}
-.ge-otras b{font-weight:600}
-.ge-lista button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:var(--e-3);align-items:center;width:100%;min-height:52px;padding:var(--e-2);border:0;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
-.ge-lista .bandera{width:30px;height:20px}
-.ge-lista span>small{display:block;font-size:var(--t-2);color:var(--muted)}
-.ge-lista button>span{font-size:var(--t-3);line-height:1.35}
-.ge-lista b{font-weight:600}
-.ge-lista .ge-si{color:var(--azul-hondo);text-decoration:underline}
-.ge-lista button[aria-pressed="true"]{background:var(--celeste-suave)}
-.ge-lista button:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:-2px}
-.ficha p.ge-ley{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-4);margin:var(--e-3) 0 0;max-width:none;text-align:left;font-size:var(--t-2);line-height:1.4;color:var(--muted)}
-.ge-ley i:not(.ge-punto){display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px;box-shadow:0 0 0 1px var(--borde)}
-.ge-tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--e-3)}
-.ge-tarjetas .tarjeta{padding:var(--e-4)}
-.ge-tarjetas b{font-size:var(--t-4);line-height:1.25}
-.ge-tarjetas p{margin:var(--e-1) 0 0;font-size:var(--t-2);line-height:1.4;text-align:left}
-.ge-tarjetas .ge-fu{color:var(--muted)}
-@media (hover:hover) and (pointer:fine){.ge-l:hover rect{fill:var(--superficie-2)}.ge-l.elegida:hover rect{fill:var(--celeste-suave)}.ge-lista button:hover:not([aria-pressed="true"]){background:var(--superficie-2)}}

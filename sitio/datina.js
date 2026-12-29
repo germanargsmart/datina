@@ -81,7 +81,7 @@ const f = document.getElementById((SITIO.alias || {})[id] || id), caja = f?.quer
 if (caja && TABLA_PROPIA[id] && vistaDe(f) === id) TABLA_PROPIA[id]().then(filas => { caja.innerHTML = tablaPropia(filas, id); }, () => {});
 };
 const vistaDe = f => f.querySelector(".panel-pestana[data-vieja]:not([hidden])")?.dataset.vieja || f.id;
-const esperando = el => { el.innerHTML = '<span class="solo-lector">Cargando los datos</span>'; el.setAttribute("aria-busy", "true"); };
+const esperando = el => { el.innerHTML = `<span class="solo-lector">${tr("Cargando los datos")}</span>`; el.setAttribute("aria-busy", "true"); };
 const avisar = t => { const a = document.getElementById("aviso"); if (!a) return; a.textContent = ""; setTimeout(() => { a.textContent = t; }, 60); };
 const sinDatos = (el, t) => { el.removeAttribute("aria-busy"); el.innerHTML = `<p class="nota">${t}</p>`; avisar(t); };
 const conTablas = (g, nombres, dibujo) => a => {
@@ -92,7 +92,7 @@ if (!el.querySelector("svg")) esperando(el);
 Promise.all(faltan.map(cargarTabla)).then(() => {
 dibujo(a);
 const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
-}).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
+}).catch(() => sinDatos(el, tr("No se pudieron cargar los datos. Probá recargar la página.")));
 };
 const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
 const n0 = loc.format(",.0f"), n1 = loc.format(",.1f"), n2 = loc.format(",.2f");
@@ -113,7 +113,43 @@ return r >= 1.5 && !soloDebajo ? `${veces(v, pais)} veces el valor del país` : 
 const conVeces = (v, pais) => { const t = vecesPais(v, pais); return t ? ` (${t})` : ""; };
 const puestoTxt = (orden, n, que = n < 24 ? "jurisdicciones con dato" : "jurisdicciones") => IDIOMA === "en" ? EN.f.puestoTxt(orden, n) : `${orden === 1 ? "La cifra más alta" : orden === n ? "La cifra más baja"
 : orden <= n / 2 ? `La ${orden}.ª cifra más alta` : `La ${n - orden + 1}.ª cifra más baja`} de las ${n} ${que}`;
-const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const css = k => k === "--celeste" && DE_NOCHE ? tono("#74ACDF", "junto") : getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const NOCHE_TONOS = {
+tarjeta: "#1A1D20",
+serie: {
+"#EEF5FC": "#366D9A", "#D2E4F5": "#427FB0", "#C9DDF1": "#427FB0", "#C6DCF1": "#427FB0", "#BBD6EF": "#427FB0", "#B9D3EC": "#427FB0",
+"#A9CBEA": "#4E8EC2", "#7FB0DD": "#659ED0", "#7DAEDD": "#659ED0", "#74ACDF": "#74ACDF", "#4C8DCA": "#7AB0E0", "#3F86C6": "#7AB0E0",
+"#2C74B5": "#8FC1EC", "#1F5E97": "#CBE4F9", "#0F3D66": "#F0F8FF", "#0B2F52": "#F0F8FF",
+"#F6B40E": "#F6B40E", "#FAD375": "#B3831A", "#B27A00": "#B27A00", "#F0A35A": "#B9743C", "#85340A": "#C8683A",
+"#C8102E": "#FF7B86", "#D9453B": "#E5574C", "#7A1F2B": "#B76A78", "#7A4FA0": "#A985CC", "#3E8E5A": "#3E8E5A", "#5E9E6E": "#5E9E6E",
+"#2C7A5B": "#5CB58F", "#C0504D": "#EE857F", "#E3A92B": "#E3A92B",
+"#18212B": "#E9EBEE", "#6F7A86": "#8D97A2", "#8C9AAB": "#8C9AAB", "#98A2AE": "#98A2AE", "#C3CAD2": "#7E8791", "#C9CFD6": "#7E8791", "#E4E9EF": "#676E76",
+"#F4F1EA": "#676B70", "#EEF1F4": "#676B70", "#9CC4EA": "#6F95B8", "#DCE8F4": "#2A3036", "#9DB9D6": "#5A6B7B"
+},
+junto: {"#74ACDF": "#4F8DC4", "#A9CBEA": "#366D9A", "#C6DCF1": "#366D9A"},
+};
+const DE_NOCHE = document.documentElement.dataset.tema === "noche";
+const ATENUADO = dia => DE_NOCHE ? .72 : dia;
+const CELESTE_TENUE = () => DE_NOCHE ? tono("#74ACDF") : css("--celeste");
+function tono(color, papel = "serie", t = 0) {
+if (document.documentElement.dataset.tema !== "noche") return color;
+if (papel === "fondo") return NOCHE_TONOS.tarjeta;
+const c = color.toUpperCase(), fila = papel === "junto" && NOCHE_TONOS.junto[c] || (papel === "serie" || papel === "junto") && NOCHE_TONOS.serie[c];
+if (fila) return fila;
+const canales = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = v => v.map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0);
+const mezcla = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k)), base = canales(c), piso = lum(canales(NOCHE_TONOS.tarjeta)) + .05;
+const contraste = v => (lum(v) + .05) / piso;
+if (papel !== "rampa" && contraste(base) >= 3) return color;
+const hasta = meta => {
+const claro = contraste(base) < meta, punta = claro ? [255, 255, 255] : [0, 0, 0];
+let k = 0;
+if (claro) while (contraste(mezcla(base, punta, k)) < meta) k += .01; else while (contraste(mezcla(base, punta, k + .01)) >= meta) k += .01;
+return mezcla(base, punta, k);
+};
+const v = papel === "rampa" ? mezcla(hasta(3), contraste(base) < 7 ? hasta(7) : base, t) : hasta(3);
+return "#" + v.map(x => x.toString(16).padStart(2, "0")).join("");
+}
 const tip = document.getElementById("tip");
 const NBSP = "\u00A0";
 function sinViuda(t) {
@@ -223,7 +259,7 @@ const au = R.autos, cu = R.curiosidades, pe = R.pesca, vpq = R.visitas_parque;
 const SJ = R.soja;
 const DG = R.dengue, VC = R.vacunas;
 const fDg = v => v >= 10 ? n0(v) : n1(v);
-const yE = s => (/^(h?[ií](?![aeiouáéíóú])|ypf\b)/i.test(String(s).replace(/<[^>]*>/g, "").replace(/^[^\p{L}\d]+/u, "")) ? "e " : "y ") + s;
+const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(String(s).replace(/<[^>]*>/g, "").replace(/^[^\p{L}\d]+/u, "")) ? "e " : "y ") + s;
 const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " " + yE(xs[xs.length - 1]) : xs.join("");
 const grados = v => (v > 0 ? "+" : "") + n2(v) + " °C";
 const e = R.energia, nac = R.nacimientos, s = R.suicidio, em = R.empleo, mo = R.mortalidad, su = R.sube,
@@ -330,7 +366,6 @@ const DHO = R.distancia_hospital;
 const PAP = R.privadas_aprender;
 const ESP = R.escuelas_primarias, ESS = R.escuelas_secundarias;
 const SOC = R.sociedades;
-const GEM = R.grandes_empresas;
 const pesosDeuda = v => `${milDeuda(v)} pesos`;
 const sobra = v => v < 0 ? "déficit" : "superávit";
 const billones = millones => `${n1(millones / 1e6)} billones de pesos`;
@@ -351,7 +386,7 @@ const tituloArea = s => String(s || "").trim().toLowerCase()
 .replace(/[\p{L}\d/.]+/gu, w => SIGLA_AREA.has(w) || /\d/.test(w) && w.length < 6 ? w.toUpperCase() : TILDE_AREA[w] || w)
 .replace(/(^|[\s\-(.])([a-záéíóúñü])/g, (m, a, b) => a + b.toUpperCase())
 .replace(/ (De|Del|Y)(?= )/g, (m, w) => " " + w.toLowerCase()).replace(/ de (La|Las|Los) /g, (m, w) => ` de ${w.toLowerCase()} `).replace(/ Sa$/, " SA");
-const COL_POZOS = ["#B9D3EC", "#7FB0DD", "#3F86C6", "#1F5E97", "#0B2F52"];
+const COL_POZOS = ["#B9D3EC", "#7FB0DD", "#3F86C6", "#1F5E97", "#0B2F52"].map(c => tono(c));
 const masPct = v => (v > 0 ? "+" : "") + pct(v);
 const creceCae = (v, sube = "creció", baja = "cayó") => `${v < 0 ? baja : sube} ${pct(Math.abs(v))}`;
 const TRIM_N = ["primer", "segundo", "tercer", "cuarto"];
@@ -1642,7 +1677,7 @@ const ocultarTip = () => tip.classList.remove("on");
 const ocultarSiMouse = ev => { if (ev.pointerType === "mouse") ocultarTip(); };
 function tintaSobre(fondo) {
 const lum = c => { const v = [c.r, c.g, c.b].map(x => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
-const l = lum(d3.rgb(fondo)), tinta = css("--ink"), lt = lum(d3.rgb(tinta));
+const l = lum(d3.rgb(fondo)), tinta = document.documentElement.dataset.tema === "noche" ? "#000" : css("--ink"), lt = lum(d3.rgb(tinta));
 return (1.05) / (l + .05) >= (l + .05) / (lt + .05) ? "#fff" : tinta;
 }
 document.addEventListener("pointerdown", ev => { if (!ev.target.closest?.(".grafico")) ocultarTip(); });
@@ -1736,7 +1771,7 @@ const ult = [...data].reverse().find(d => cfg.series.some(s => d[s.k] != null));
 lec.html(ult ? leer(ult) : "");
 const regla = g.append("line").attr("y1",0).attr("y2",ih).attr("stroke",css("--faint")).attr("opacity",0);
 const marcas = g.append("g").attr("opacity", 0);
-const puntos = marcas.selectAll("circle").data(cfg.series).join("circle").attr("r", 4.5).attr("fill", s => s.c).attr("stroke", "#fff").attr("stroke-width", 2);
+const puntos = marcas.selectAll("circle").data(cfg.series).join("circle").attr("r", 4.5).attr("fill", s => s.c).attr("stroke", tono("#fff", "fondo")).attr("stroke-width", 2);
 const leerEn = ev => {
 const [mx] = d3.pointer(ev); const xv = x.invert(mx);
 const d = d3.least(data, r => Math.abs(r[cfg.x] - xv)); if (!d) return;
@@ -1786,7 +1821,7 @@ const ult = pila.map((s, i) => ({s: series[i], y0: s[s.length - 1][0], y1: s[s.l
 const etq = ult.map(o => ({o, y: (y(o.y0) + y(o.y1)) / 2})).sort((a, b) => b.y - a.y);
 for (let i = 1; i < etq.length; i++) if (etq[i - 1].y - etq[i].y < 15) etq[i].y = etq[i - 1].y - 15;
 const fin = g.append("g");
-etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === "#A9CBEA" ? css("--celeste-fuerte") : e.o.s.c).text(angosto && e.o.s.corto ? e.o.s.corto : e.o.s.lab));
+etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === tono("#A9CBEA") ? css("--celeste-fuerte") : e.o.s.c).text(angosto && e.o.s.corto ? e.o.s.corto : e.o.s.lab));
 if (cfg.anim) aparecer(fin, 150);
 const total = d => d3.sum(series, s => d[s.k] || 0);
 const leer = d => `<b>${cfg.xl ? cfg.xl(d) : d[cfg.x]}</b><span>Total ${vf(total(d))}${cfg.unidad ? " " + cfg.unidad : ""}</span>` +
@@ -1831,8 +1866,8 @@ const hayMarca = cfg.marcar ? cfg.marcar.size > 0 : !!prov;
 const claseProv = (d, base) => marca(d) ? "etq-fuerte" : base;
 const bueno = d => cfg.mejor === "baja" ? d[cfg.k] < 0 : d[cfg.k] > 0;
 const colorCambio = (d, t) => d[cfg.k] === 0 ? css("--faint") : css(bueno(d) ? (t ? "--bueno-texto" : "--bueno") : (t ? "--malo-texto" : "--malo"));
-const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : marca(d) ? css("--celeste-fuerte") : css("--celeste");
-const opac = d => hayMarca && !marca(d) ? .55 : 1;
+const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : marca(d) ? css("--celeste-fuerte") : CELESTE_TENUE();
+const opac = d => hayMarca && !marca(d) ? ATENUADO(.55) : 1;
 const barras = filas.append("rect").attr("x", d => x(Math.min(0, d[cfg.k]))).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth()))
 .attr("width", d => Math.abs(x(d[cfg.k]) - x(0))).attr("fill", relleno).attr("opacity", opac);
 const ponerNombre = function(d) { this.textContent = angosto && cfg.corto ? cfg.corto(d) : angosto && IDIOMA === "en" ? EN.corto(d.territorio) : d.territorio; recortarEtq(this, izq - 10 + margenIzq(el)); };
@@ -1915,7 +1950,7 @@ if (x(cfg.ref) + 5 + rl.node().getComputedTextLength() > iw + 40) rl.attr("x", x
 }
 const mejoro = d => cfg.mejor === "baja" ? d[b] < d[a] : d[b] > d[a];
 const tono = (d, suave) => d[b] === d[a] ? css("--faint") : css(`--${mejoro(d) ? "bueno" : "malo"}${suave ? "-suave" : ""}`);
-const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? .45 : 1;
+const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? ATENUADO(.45) : 1;
 const relleno = d => cfg.mejor ? tono(d) : d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste");
 const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `translate(0,${y(d.codigo_indec) + y.bandwidth()/2})`)
 .attr("opacity", opac);
@@ -1965,7 +2000,7 @@ const {g, iw, ih} = C;
 const x = d3.scaleBand().domain(data.map(d => d.anio)).range([0, iw]).padding(0);
 const ext = d3.max(data, d => Math.abs(d[cfg.k]));
 const color = d3.scaleLinear().domain([-ext, -ext / 2, 0, ext / 2, ext])
-.range(["#2C74B5", "#9CC4EA", "#F4F1EA", "#F0A35A", "#C8102E"]).clamp(true);
+.range(["#2C74B5", "#9CC4EA", "#F4F1EA", "#F0A35A", "#C8102E"].map(c => tono(c))).clamp(true);
 const r = g.selectAll("rect").data(data).join("rect").attr("x", d => x(d.anio)).attr("width", x.bandwidth() + .5)
 .attr("y", 0).attr("height", ih).attr("fill", d => color(d[cfg.k]));
 if (cfg.anim) r.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opacity", 1);
@@ -2011,7 +2046,9 @@ if (cfg.marca) f.each(function(d) {
 const lado = Math.min(20, fila - 4);
 cfg.marca(d3.select(this).append("g").attr("class", "marca").attr("transform", `translate(${-12 - lado},${(y.bandwidth() - lado) / 2})`), d, lado);
 });
-el.resaltar = () => { nombres.attr("class", clase); f.each(function(d) { pasar(d3.select(this).selectAll("rect.parte")).attr("opacity", opac(d)); }); };
+const tintaV = d => p => DE_NOCHE ? tintaSobre(d3.interpolateRgb(css("--bg"), p.k.c)(opac(d))) : p.k.texto || tintaSobre(p.k.c);
+el.resaltar = () => { nombres.attr("class", clase); f.each(function(d) { pasar(d3.select(this).selectAll("rect.parte")).attr("opacity", opac(d));
+if (DE_NOCHE) d3.select(this).selectAll("text.v").attr("fill", tintaV(d)); }); };
 f.each(function(d) {
 let acc = 0;
 const partes = cfg.claves.map(k => { const v = d[k.k] || 0, p = {k, x0: acc, v}; acc += v; return p; });
@@ -2021,7 +2058,7 @@ const r = tramos.selectAll("rect.parte").data(partes).join("rect").attr("class",
 .attr("opacity", opac(d));
 const t = d3.select(this).selectAll("text.v").data(partes.filter(p => !cfg.sinValores && x(p.x0 + p.v) - x(p.x0) > (cfg.minValor || 34))).join("text").attr("class","v")
 .attr("x", p => x(p.x0) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("font-size", 11.5).attr("font-family","var(--mono)")
-.attr("fill", p => p.k.texto || "#fff").text(p => (cfg.valF || n0)(p.v));
+.attr("fill", tintaV(d)).text(p => (cfg.valF || n0)(p.v));
 if (cfg.anim) { r.attr("width", 0).transition().duration(DUR_G).ease(EASE).attr("width", p => Math.max(0, x(p.x0 + p.v) - x(p.x0) - (p.v > 0 ? 1 : 0)));
 aparecer(t, 150); }
 if (cfg.alFinal) { const tf = d3.select(this).append("text").attr("x", x(acc) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("font-size", 11.5)
@@ -2103,7 +2140,7 @@ COLORES_DEP.forEach((c, i) => ley.append("rect").attr("x", i * paso).attr("width
 }
 let TOPO_DEP = null;
 const cargarTopoDep = () => TOPO_DEP ? Promise.resolve(TOPO_DEP) : d3.json(RAIZ + "datos/departamentos.topo.json").then(t => (TOPO_DEP = t));
-const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
+const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"].map(c => tono(c));
 function mapaDep(el, cfg) {
 if (!TOPO_DEP) {
 if (!el.querySelector("svg")) esperando(el);
@@ -2145,7 +2182,7 @@ COLORES_DEP.forEach((c, i) => ley.append("rect").attr("x", x0 + i * paso).attr("
 let TOPO_CONC = null;
 const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json(RAIZ + "datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
 const PROV_CUENCA = new Set(["Neuquén", "Rio Negro", "Mendoza", "La Pampa"]);
-const POZOS_TX = {
+const POZOS_TX = textosDe("pozos", {
 nombre: (n, cuenca) => `Mapa de los ${n0(n)} pozos no convencionales${cuenca ? " de la cuenca Neuquina" : " del país"} sobre las áreas de concesión`,
 nomProv: n => n,
 fecha: p => `${MESES[+p.inicio.slice(5, 7) - 1]} de ${p.inicio.slice(0, 4)}`,
@@ -2153,9 +2190,9 @@ tipPozo: (p, fecha) => `<b>${p.sigla}</b><br>${p.empresa}<br>Área ${tituloArea(
 (p.act ? `En ${PG.map_mes}: ${n0(p.pet_bpd)} barriles de petróleo y ${n1(p.gas_miles_m3d)} mil m³ de gas por día` : `No produjo en ${PG.map_mes}`),
 tipArea: (f, a) => `<b>${tituloArea(f.properties.nombre)}</b>` + (a ? `<br>${a.empresa}<br>En ${PG.areas_anio}: ${kbdF(a.pet_kbd)} mil barriles de petróleo ` +
 `y ${n1(a.gas_mmm3d)} millones de m³ de gas por día` + (a.pct_pet_nc > 0 ? `<br>No convencional: ${pct(a.pct_pet_nc)} del petróleo` : "") : `<br>Sin producción en ${PG.areas_anio}`),
-};
+});
 function mapaPozos(el, cfg) {
-const L = cfg.textos || POZOS_TX;
+const L = POZOS_TX;
 if (!GEO || !TOPO_CONC) {
 if (!el.querySelector("svg")) esperando(el);
 Promise.all([cargarGeo(), cargarConc()]).then(() => mapaPozos(el, cfg)).catch(() => sinDatos(el, tr("No se pudo cargar el mapa.")));
@@ -2173,7 +2210,7 @@ const proy = d3.geoMercator().fitExtent([[10, 10], [w - 10, h - 10]], marco), ca
 const areas = topojson.feature(TOPO_CONC, TOPO_CONC.objects.concesiones).features;
 const prodArea = Object.fromEntries(T.areas_produccion.map(a => [a.codigo, a]));
 svg.append("g").selectAll("path").data(GEO.features).join("path").attr("d", camino).attr("fill", css("--superficie-2")).attr("stroke", css("--borde")).attr("stroke-width", .8);
-svg.append("g").selectAll("path").data(areas).join("path").attr("d", camino).attr("fill", "#DCE8F4").attr("stroke", "#9DB9D6").attr("stroke-width", .5);
+svg.append("g").selectAll("path").data(areas).join("path").attr("d", camino).attr("fill", tono("#DCE8F4")).attr("stroke", tono("#9DB9D6")).attr("stroke-width", .5);
 if (cuenca) svg.append("g").selectAll("text").data(GEO.features.map(f => {
 const [[a, b], [c, d]] = camino.bounds(f), x0 = Math.max(a, 0), x1 = Math.min(c, w), y0 = Math.max(b, 0), y1 = Math.min(d, h);
 return {n: L.nomProv(NOMBRES[f.properties.codigo_indec] || f.properties.nombre), x: (x0 + x1) / 2, y: (y0 + y1) / 2, ok: x1 - x0 > 80 && y1 - y0 > 40};
@@ -2239,7 +2276,7 @@ tip: d => `<b>${d.territorio}</b><br>${n0(d.usd_por_habitante)} dólares por hab
 refLab: `País ${n0(nv.ex_pc_pais)}`, vf: v => n0(v) + " US$", af: n0}),
 });
 Object.assign(MED, {arArea: ""});
-const COL_TIPO = {conv: "#A9CBEA", tight: "#F6B40E", shale: "#1F5E97"};
+const COL_TIPO = {conv: tono("#A9CBEA"), tight: tono("#F6B40E"), shale: tono("#1F5E97")};
 const mesPer = p => `${MESES[+p.slice(5, 7) - 1]} de ${p.slice(0, 4)}`;
 const tPer = p => +p.slice(0, 4) + (+p.slice(5, 7) - 1) / 12;
 const leyenda = (id, claves) => { $(id).innerHTML = claves.map(k => `<span><i style="background:${k.c}"></i>${k.lab}</span>`).join(""); };
@@ -2247,8 +2284,8 @@ const listaY = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " " + yE(ar
 function detLimites(lista) {
 return `<details class="nota-calculo nota-limites"><summary>Límites de estos datos</summary><ul>${lista.map(l => `<li>${l}</li>`).join("")}</ul></details>`;
 }
-const ESP_COLOR = {"Peronismo": "#2C74B5", "UCR y aliados": "#D9453B", "PRO": "#F6B40E", "Cambiemos y Juntos por el Cambio": "#F08A24",
-"La Libertad Avanza": "#4A2C6F", "Izquierda": "#7A1F2B", "Fuerzas provinciales": "#74ACDF", "Otras fuerzas": "#98A2AE"};
+const ESP_COLOR = {"Peronismo": tono("#2C74B5", "fuerza"), "UCR y aliados": tono("#D9453B", "fuerza"), "PRO": tono("#F6B40E", "fuerza"), "Cambiemos y Juntos por el Cambio": tono("#F08A24", "fuerza"),
+"La Libertad Avanza": tono("#4A2C6F", "fuerza"), "Izquierda": tono("#7A1F2B", "fuerza"), "Fuerzas provinciales": tono("#74ACDF", "fuerza"), "Otras fuerzas": tono("#98A2AE", "fuerza")};
 const ESP_TXT = {"Peronismo": "el peronismo", "UCR y aliados": "la UCR y sus aliados", "PRO": "el PRO",
 "Cambiemos y Juntos por el Cambio": "Cambiemos y Juntos por el Cambio", "La Libertad Avanza": "La Libertad Avanza",
 "Izquierda": "la izquierda", "Fuerzas provinciales": "las fuerzas provinciales", "Otras fuerzas": "otras fuerzas"};
@@ -2281,11 +2318,21 @@ TX["anioscong"] = $t("anioscong").textContent = textoAnios(AC.top.map(d => ({nom
 anios_senado: d.sen, sigue: d.sigue})), "total", "");
 CU.tinte = d3.scaleLinear().domain([3000, 4500, 5500, 6400, 7000]).range(["#EADCB8", "#F1E7CF", "#F4EFE4", "#F6F9FC", "#FFFFFF"]).clamp(true);
 const RELIEVE = {"aconcagua": "e014295616", "antofalla": "cf3af4401b", "bonete-chico": "6f5c543508", "cerro-bayo": "4756782b44", "cumbre-del-libertador-general-san-martin": "af14c24008", "el-condor": "e177ca8510", "el-muerto": "cea3d18170", "incahuasi": "bf212562b5", "llullaillaco": "5bc6979152", "mercedario": "7f66b6a569", "monte-pissis": "62f9401a2e", "ojos-del-salado": "d680bdf3d8", "tipas": "29fb91180e", "tres-cruces": "298424f80c", "tupungato": "e875cb2653"};
-const COL_CORTES = c => [`Hasta ${c[0]}`, `${c[0] + 1} a ${c[1]}`, `${c[1] + 1} a ${c[2]}`, `${c[2] + 1} a ${c[3]}`, `Desde ${c[3] + 1}`].map((lab, i) => ({lab, c: COL_POZOS[i]}));
+const LAB_TX = textosDe("laboratorio", {
+cortes: c => [`Hasta ${c[0]}`, `${c[0] + 1} a ${c[1]}`, `${c[1] + 1} a ${c[2]}`, `${c[2] + 1} a ${c[3]}`, `Desde ${c[3] + 1}`],
+nomProv: n => n,
+nombre: m => m.nombre,
+unidad: m => m.unidad,
+enAnio: a => `En ${a}`,
+grafico: (x, y, n, a0, a1) => `${y} y ${x.toLowerCase()} de ${n} jurisdicciones en ${a0} y en ${a1}`,
+tip: (d, x, y, fx, fy, a0, a1) => `<b>${d.nom}</b><br>${x}: ${fx(d.x0)} en ${a0} y ${fx(d.x1)} en ${a1}<br>${y}: ${fy(d.y0)} en ${a0} y ${fy(d.y1)} en ${a1}`,
+bajan: (bajaX, bajaY, n, x, ux, y, uy) => `La natalidad bajó en ${bajaX === n ? `las ${n}` : `${bajaX} de las ${n}`} jurisdicciones ` +
+`y la mortalidad infantil, en ${bajaY === n ? (bajaX === n ? "todas" : `las ${n}`) : `${bajaY} de las ${n}`}. ${x}: ${ux}. ${y}: ${uy}.`,
+});
 TX["lab-pozos"] = $t("lab-pozos").textContent = `Cada punto es uno de los ${n0(PG.map_n)} pozos no convencionales que produjeron petróleo o gas desde ${PG.map_ini}, ` +
 `con el color del año en que empezó a producir y más claro si no produjo en ${PG.map_mes}. Debajo, las áreas de concesión.`;
 DIB["lab-pozos"] = conTablas("lab-pozos", ["pozos_no_convencionales", "areas_produccion"], a => {
-leyenda("lab-pozos-ley", COL_CORTES(PG.map_cortes));
+leyenda("lab-pozos-ley", LAB_TX.cortes(PG.map_cortes).map((lab, i) => ({lab, c: COL_POZOS[i]})));
 mapaPozos(G("lab-pozos"), {anim: a, vista: "cuenca"});
 });
 const LAB_X = "natalidad", LAB_Y = "mortalidad_infantil", CRU_SR = R.cruces_series || {};
@@ -2301,22 +2348,21 @@ return (SERIES_CRU = s);
 });
 DIB["lab-cruces"] = a => {
 const el = G("lab-cruces"); if (!el) return;
-if (!SERIES_CRU) { esperando(el); cargarSeriesCru().then(() => DIB["lab-cruces"](a)).catch(() => sinDatos(el, "No se pudieron cargar las series.")); return; }
+if (!SERIES_CRU) { esperando(el); cargarSeriesCru().then(() => DIB["lab-cruces"](a)).catch(() => sinDatos(el, tr("No se pudieron cargar las series."))); return; }
 const v = (k, c, an) => SERIES_CRU[k]?.[c]?.[an] ?? null;
-const data = PROV.map(([c, nom]) => ({c, nom, x0: v(LAB_X, c, LAB_A0), y0: v(LAB_Y, c, LAB_A0), x1: v(LAB_X, c, LAB_A1), y1: v(LAB_Y, c, LAB_A1)}))
+const data = PROV.map(([c, nom]) => ({c, nom: LAB_TX.nomProv(nom), x0: v(LAB_X, c, LAB_A0), y0: v(LAB_Y, c, LAB_A0), x1: v(LAB_X, c, LAB_A1), y1: v(LAB_Y, c, LAB_A1)}))
 .filter(d => [d.x0, d.y0, d.x1, d.y1].every(x => x != null));
-const mx = CRU_META[LAB_X], my = CRU_META[LAB_Y];
-$("lab-cruces-ley").innerHTML = `<span><i class="lab-ini"></i>En ${LAB_A0}</span><span><i class="lab-fin"></i>En ${LAB_A1}</span>`;
-trayectorias(el, {anim: a, data, xLab: mx.nombre, yLab: my.nombre, fx: loc.format(`,.${mx.dec}f`), fy: loc.format(`,.${my.dec}f`), a0: LAB_A0, a1: LAB_A1});
+const mx = CRU_META[LAB_X], my = CRU_META[LAB_Y], xLab = LAB_TX.nombre(mx), yLab = LAB_TX.nombre(my);
+$("lab-cruces-ley").innerHTML = `<span><i class="lab-ini"></i>${LAB_TX.enAnio(LAB_A0)}</span><span><i class="lab-fin"></i>${LAB_TX.enAnio(LAB_A1)}</span>`;
+trayectorias(el, {anim: a, data, xLab, yLab, fx: loc.format(`,.${mx.dec}f`), fy: loc.format(`,.${my.dec}f`), a0: LAB_A0, a1: LAB_A1});
 const bajaX = data.filter(d => d.x1 < d.x0).length, bajaY = data.filter(d => d.y1 < d.y0).length;
-el.insertAdjacentHTML("beforeend", `<p class="contexto-grafico">La natalidad bajó en ${bajaX === data.length ? `las ${data.length}` : `${bajaX} de las ${data.length}`} jurisdicciones ` +
-`y la mortalidad infantil, en ${bajaY === data.length ? (bajaX === data.length ? "todas" : `las ${data.length}`) : `${bajaY} de las ${data.length}`}. ${mx.nombre}: ${mx.unidad}. ${my.nombre}: ${my.unidad}.</p>`);
+el.insertAdjacentHTML("beforeend", `<p class="contexto-grafico">${LAB_TX.bajan(bajaX, bajaY, data.length, xLab, LAB_TX.unidad(mx), yLab, LAB_TX.unidad(my))}</p>`);
 };
 function trayectorias(el, cfg) {
 const angosto = el.clientWidth < 520, data = cfg.data;
 const C = lienzo(el, angosto ? 300 : 320, {t: 30, r: 14, b: 42, l: 40});
 const {svg, g, iw, ih} = C;
-svg.attr("aria-label", `${cfg.yLab} y ${cfg.xLab.toLowerCase()} de ${data.length} jurisdicciones en ${cfg.a0} y en ${cfg.a1}`);
+svg.attr("aria-label", LAB_TX.grafico(cfg.xLab, cfg.yLab, data.length, cfg.a0, cfg.a1));
 const x = d3.scaleLinear().domain(d3.extent(data.flatMap(d => [d.x0, d.x1]))).nice().range([6, iw]);
 const y = d3.scaleLinear().domain(d3.extent(data.flatMap(d => [d.y0, d.y1]))).nice().range([ih, 0]);
 g.append("g").attr("class", "grilla").call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat("")).call(e => e.select(".domain").remove());
@@ -2326,13 +2372,13 @@ g.append("g").attr("class", "eje").attr("transform", `translate(0,${ih})`).call(
 g.append("text").attr("class", "etq-suave").attr("x", iw).attr("y", ih + 36).attr("text-anchor", "end").text(cfg.xLab);
 g.append("text").attr("class", "etq-suave").attr("x", -34).attr("y", -16).text(cfg.yLab);
 const orden = [...data].sort((p, q) => (p.c === prov) - (q.c === prov));
-const col = d => d.c === prov ? css("--celeste-fuerte") : css("--celeste"), op = d => !NOMBRES[prov] || d.c === prov ? 1 : .45;
+const col = d => d.c === prov ? css("--celeste-fuerte") : CELESTE_TENUE(), op = d => !NOMBRES[prov] || d.c === prov ? 1 : ATENUADO(.45);
 const lin = g.selectAll("line.tray").data(orden).join("line").attr("class", "tray").attr("x1", d => x(d.x0)).attr("y1", d => y(d.y0))
 .attr("x2", d => x(d.x1)).attr("y2", d => y(d.y1)).attr("stroke", col).attr("stroke-width", d => d.c === prov ? 2.4 : 1.4).attr("opacity", op);
 g.selectAll("circle.ini").data(orden).join("circle").attr("class", "ini").attr("cx", d => x(d.x0)).attr("cy", d => y(d.y0)).attr("r", 2.6)
-.attr("fill", "#fff").attr("stroke", col).attr("stroke-width", 1.2).attr("opacity", op);
+.attr("fill", tono("#fff", "fondo")).attr("stroke", col).attr("stroke-width", 1.2).attr("opacity", op);
 const fin = g.selectAll("circle.fin").data(orden).join("circle").attr("class", "fin").attr("cx", d => x(d.x1)).attr("cy", d => y(d.y1)).attr("r", 4.2)
-.attr("fill", col).attr("stroke", "#fff").attr("opacity", op);
+.attr("fill", col).attr("stroke", tono("#fff", "fondo")).attr("opacity", op);
 if (NOMBRES[prov]) {
 const d = data.find(d => d.c === prov);
 if (d) g.append("text").attr("class", "etq-fuerte").attr("x", x(d.x1) + (x(d.x1) > iw * .7 ? -8 : 8)).attr("y", y(d.y1) + 4)
@@ -2342,7 +2388,7 @@ if (cfg.anim) {
 lin.attr("x2", d => x(d.x0)).attr("y2", d => y(d.y0)).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("x2", d => x(d.x1)).attr("y2", d => y(d.y1));
 fin.attr("cx", d => x(d.x0)).attr("cy", d => y(d.y0)).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("cx", d => x(d.x1)).attr("cy", d => y(d.y1));
 }
-const tip = d => `<b>${d.nom}</b><br>${cfg.xLab}: ${cfg.fx(d.x0)} en ${cfg.a0} y ${cfg.fx(d.x1)} en ${cfg.a1}<br>${cfg.yLab}: ${cfg.fy(d.y0)} en ${cfg.a0} y ${cfg.fy(d.y1)} en ${cfg.a1}`;
+const tip = d => LAB_TX.tip(d, cfg.xLab, cfg.yLab, cfg.fx, cfg.fy, cfg.a0, cfg.a1);
 const dl = d3.Delaunay.from(data, d => x(d.x1), d => y(d.y1));
 const ver = ev => {
 const [sx, sy] = d3.pointer(ev, g.node()), [ex, ey] = d3.pointer(ev, el), d = data[dl.find(sx, sy)];
@@ -2389,7 +2435,7 @@ g.append("line").attr("x1", x(x0)).attr("x2", x(x1)).attr("y1", y(a0 + b * x0)).
 const orden = [...data].sort((p, q) => q[cfg.y] - p[cfg.y]);
 const etiq = new Set([...orden.slice(0, 3), ...orden.slice(-3)].map(d => d.codigo_indec).concat(prov ? [prov] : [], cfg.marcar || []));
 const pt = g.selectAll("circle").data(data).join("circle").attr("cx", d => x(d[cfg.x])).attr("cy", d => y(d[cfg.y])).attr("r", 5.5)
-.attr("fill", d => d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste")).attr("stroke", "#fff");
+.attr("fill", d => d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste")).attr("stroke", tono("#fff", "fondo"));
 const marcados = new Set(cfg.marcar || []), prio = d => d.codigo_indec === prov ? 2 : marcados.has(d.codigo_indec) ? 1 : 0, cajas = [];
 data.filter(d => etiq.has(d.codigo_indec)).sort((p, q) => prio(q) - prio(p)).forEach(d => {
 const px = x(d[cfg.x]), der = px > iw * .8;
@@ -2597,7 +2643,7 @@ series: [{k: "argentina", lab: "Argentina", c: NAR, w: 3}, {k: "ocde_promedio", 
 const CX = (() => {
 const META = Object.fromEntries(R.cruces.map(m => [m.id, m]));
 const FILAS = T.cruces_provincias;
-const COLOR_REGION = {CABA: "#18212B", Pampeana: "#2C74B5", NOA: "#B27A00", NEA: "#C8102E", Cuyo: "#7A4FA0", Patagonia: "#74ACDF"};
+const COLOR_REGION = {CABA: tono("#18212B"), Pampeana: tono("#2C74B5"), NOA: tono("#B27A00"), NEA: tono("#C8102E"), Cuyo: tono("#7A4FA0"), Patagonia: tono("#74ACDF", "junto")};
 const CORTO_PROV = {"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego", "Buenos Aires": "Bs. As."};
 const st = {x: "madres_adolescentes", y: "aprender_mat", fuera: new Set(), tam: false, logx: false, logy: false,
 my: "mortalidad_infantil", mx: ["madres_adolescentes", "empleo_privado"]};
@@ -2837,7 +2883,7 @@ const pts = g.append("g").attr("class", "cx-pts").selectAll("g").data(orden, d =
 const circ = pts.append("circle").attr("r", d => r(d.poblacion))
 .attr("fill", d => st.fuera.has(d.codigo_indec) ? "none" : COLOR_REGION[d.region])
 .attr("fill-opacity", st.tam ? .75 : .92)
-.attr("stroke", d => st.fuera.has(d.codigo_indec) ? css("--faint") : d.codigo_indec === prov ? css("--ink") : "#fff")
+.attr("stroke", d => st.fuera.has(d.codigo_indec) ? css("--faint") : d.codigo_indec === prov ? css("--ink") : tono("#fff", "fondo"))
 .attr("stroke-width", d => d.codigo_indec === prov ? 2.6 : 1.4).attr("stroke-dasharray", d => st.fuera.has(d.codigo_indec) ? "2 2" : null);
 const pos = d => [x(d[st.x]), y(d[st.y])];
 pts.attr("transform", d => { const p = previo[d.codigo_indec] || pos(d); return `translate(${p[0]},${p[1]})`; });
@@ -2921,7 +2967,7 @@ el.innerHTML = "";
 const W = izq + lado * n + 10, H = lado * n + (angosto ? 120 : 170);
 const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("role", "group")
 .attr("aria-label", "Matriz de correlaciones entre los indicadores provinciales. Usá las flechas para pasar de una celda a otra y Enter para ver la dispersión de ese par");
-const color = d3.scaleLinear().domain([-1, 0, 1]).range(["#C8102E", "#F4F1EA", "#2C74B5"]);
+const color = d3.scaleLinear().domain([-1, 0, 1]).range(["#C8102E", "#F4F1EA", "#2C74B5"].map(c => tono(c)));
 const celdas = [];
 ids.forEach((a, i) => ids.forEach((b, j) => {
 if (j >= i) return;
@@ -2977,7 +3023,7 @@ g.append("g").attr("class", "eje").call(d3.axisTop(x).ticks(5).tickFormat(v => l
 g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", filas.length * 46).attr("stroke", css("--ink")).attr("stroke-dasharray", "3 3");
 const f = g.selectAll("g.f").data(filas).join("g").attr("transform", r => `translate(0,${yb(r.k) + yb.bandwidth() / 2})`);
 const tramo = f.append("line").attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)).attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 3);
-const pto = f.append("circle").attr("cx", r => x(r.b)).attr("r", 6.5).attr("fill", r => r.p < .05 ? css("--azul") : "#fff").attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 2);
+const pto = f.append("circle").attr("cx", r => x(r.b)).attr("r", 6.5).attr("fill", r => r.p < .05 ? css("--azul") : tono("#fff", "fondo")).attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 2);
 f.append("text").attr("x", -10).attr("dy", ".35em").attr("text-anchor", "end").attr("class", "etq").text(r => META[r.k].nombre.slice(0, angosto ? 20 : 34));
 if (anim && !REDUCIR) { tramo.attr("x1", x(0)).attr("x2", x(0)).transition().duration(DUR_G).ease(EASE).attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)); pto.attr("cx", x(0)).transition().duration(DUR_G).ease(EASE).attr("cx", r => x(r.b)); }
 tab.innerHTML = `<thead><tr><th>Variable</th><th class="n">Coeficiente estandarizado</th><th class="n">Intervalo del 95%</th><th class="n">Valor p</th><th class="n">VIF</th></tr></thead><tbody>` +
@@ -3157,8 +3203,6 @@ const CLAVE = {
 Object.keys(CPA.atrasadas).length ? "por habitante, promedio de las jurisdicciones con datos" : "por habitante, promedio del país"],
 "f-sociedades": [n1(SOC.pais), `sociedades comerciales cada 100.000 habitantes se constituyeron en el país en ${SOC.anio}`,
 `sociedades nuevas cada 100.000 habitantes, ${SOC.anio}`],
-"f-grandes-empresas": [n0(GEM.grupos[0][1]), `de las 24 jurisdicciones tienen un establecimiento donde produce ${GEM.grupos[0][0]}, el grupo que está en más de ellas en la lista que Datina revisó en ${GEM.revisado}`,
-`de las 24 jurisdicciones tienen un establecimiento donde produce ${GEM.grupos[0][0]}, ${GEM.revisado}`],
 "f-escuelas-secundarias": [n1(ESS.pais), `escuelas secundarias cada 1.000 chicos de 12 a 17 años había en todo el país en ${ESS.fecha}`,
 `escuelas secundarias cada 1.000 chicos de 12 a 17 años, ${ESS.fecha}`],
 "f-escuelas-primarias": [n1(ESP.pais), `escuelas primarias cada 1.000 chicos de 5 a 14 años había en todo el país en ${ESP.fecha}`,
@@ -3745,7 +3789,7 @@ const altoClave = clave ? clave.alto + eLey : 0;
 const H = pad + tit.length * 30 + (sub.length ? sub.length * 21 + 6 : 0) + altoClave + 10 + lead.length * 21 + 18 + altoLey + h + 22 + pieL.length * 17 + pad;
 const cv = document.createElement("canvas"); cv.width = W * E; cv.height = H * E;
 const ctx = cv.getContext("2d"); ctx.scale(E, E); ctx.textBaseline = "top";
-ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+ctx.fillStyle = tono("#fff", "fondo"); ctx.fillRect(0, 0, W, H);
 let yy = pad;
 ctx.fillStyle = css("--azul"); ctx.font = fT; tit.forEach(l => { ctx.fillText(l, pad, yy); yy += 30; });
 if (sub.length) { yy += 6; ctx.fillStyle = css("--tinta-bajada"); ctx.font = fS; sub.forEach(l => { ctx.fillText(l, pad, yy); yy += 21; }); }
@@ -3767,7 +3811,7 @@ document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revoke
 }, "image/png");
 }
 const SIN_RELACIONES = new Set(["f-edad", "f-suicidio", "f-suicidio-prov"]);
-const EN_CATALOGO = new Set(["abandono_pais", "abandono_provincias", "actividad_anual", "actividad_mensual", "actividad_sectores", "adulto_equivalente", "anios_congreso", "antartida_bases", "antartida_hielo", "antartida_instalaciones", "antartida_paises", "antartida_presupuesto", "antartida_reclamos", "antartida_temperatura", "antartida_tratado", "antartida_tratado_serie", "antartida_turismo", "antartida_zonas_paises", "apoyo_gobierno_provincias", "aprender_departamentos", "aprender_diagnostico", "aprender_provincias", "areas_produccion", "areas_protegidas_provincias", "areas_serie", "argentinos_exterior", "argentinos_exterior_destinos", "asignaciones_cobertura", "auh_provincias", "balanza_comercial", "balanza_energetica", "bcra_variables", "bcra_variables_lista", "calendario_indec", "canasta_crianza", "canasta_mensual", "canasta_regiones", "capitales", "capitales_eph", "carceles_provincias", "carceles_serie", "carne_vacuna", "causas_muerte_edades", "causas_muerte_provincias", "causas_muerte_ranking", "causas_muerte_serie", "causas_poco_precisas_pais", "causas_poco_precisas_provincias", "censo2022_provincias", "censos_pais", "censos_provincias", "centrales", "chicos_escuela_provincias", "clima_desvio", "cobertura_suelo_pais", "cobertura_suelo_provincias", "cobertura_tipo_provincias", "combustibles_anual", "combustibles_mensual", "combustibles_provincias", "comercio_rubro_pais", "comercio_socios", "comercio_socios_historia", "comercio_valor_kilo", "compras_dolares_anual", "confianza_consumidor", "confianza_gobierno", "confianza_gobierno_elecciones", "confianza_gobierno_gobiernos", "congreso_composicion", "coparticipacion_provincias", "corte_casos", "corte_composicion", "corte_jueces", "corte_jueces_fuentes", "corte_no_asumieron", "corte_presidentes", "costo_anual", "costo_construccion", "crianza_salario", "cruces_provincias", "cruces_series", "cuenta_corriente", "cuentas_nacion", "cumbres_ign", "curvas_vm", "defunciones_1914", "delitos_serie", "delitos_tipo", "dengue_pais", "dengue_provincias", "departamentos", "deportistas_candidatas", "deportistas_marcas", "desembarques_especies", "desembarques_top", "desocupacion_aglomerados", "desocupacion_serie", "deuda_pbi", "deuda_provincias", "diputados_nacionales", "diseno_pozos_vm", "distancia_hospital_provincias", "divorcios_duracion", "divorcios_jurisdicciones", "divorcios_matrimonios", "divorcios_provincias", "dolar_inversion_trimestral", "dotacion_nacion", "elecciones_oficiales_diputados", "elecciones_oficiales_gobernador", "elecciones_oficiales_presidente", "elecciones_oficiales_senadores", "elecciones_oficiales_totales", "elecciones_presidenciales", "electricidad_mensual", "electricidad_provincias", "electricidad_sectores", "electricidad_serie", "emisiones_pais", "emisiones_provincias", "emisiones_provincias_serie", "empleadores_pais", "empleadores_provincias", "empleo_construccion_provincias", "empleo_construccion_serie", "empleo_mujeres_departamentos", "empleo_mujeres_edad", "empleo_mujeres_provincias", "empleo_provincias", "empleo_publico_provincias", "empleo_puestos", "empleo_registrado_modalidad", "empresas_provincias", "empresas_serie_pais", "empresas_tamano_sector", "energia_estacionalidad", "energia_hogares", "envejecimiento_pais", "envejecimiento_provincias", "escolarizacion_secundaria_provincias", "escuelas_primarias_provincias", "escuelas_secundarias_provincias", "especies_areas_nacionales", "esperanza_vida_provincias", "estado_conyugal_aglomerados", "estado_conyugal_serie", "expectativas_inflacion", "exportaciones_cantidades_anual", "exportaciones_complejos", "exportaciones_destinos", "exportaciones_dolar_trimestral", "exportaciones_provincias", "exportaciones_rubros_anual", "extranjeros_provincias", "fiscal_provincias", "fiscalias_defensorias_federales", "fracturas_anual", "futbol_historial_partidos", "futbol_historial_series", "futbol_mundiales", "futbol_mundiales_asistencias", "futbol_mundiales_goleadores", "futbol_mundiales_goles", "futbol_seleccion_partidos", "futbol_seleccion_rivales", "futbol_temporada_evolucion", "futbol_temporada_goleadores", "futbol_temporada_partidos", "futbol_temporada_tabla", "futbol_temporada_zonas", "futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas", "gabinetes_origen", "gas_usuario_mensual", "gas_usuario_provincias", "gas_usuario_serie", "gasto_nacion_tipo", "glaciares_provincias", "gobiernos", "gobiernos_congreso", "gobiernos_ministerios", "grandes_empresas", "haberes_previsionales", "hidrocarburos_anual", "hidrocarburos_empresas", "hidrocarburos_mensual", "hidrocarburos_provincias", "hijos_padres_separados", "hipotecas_mensual", "homicidios_provincias", "hospitales_provincias", "importaciones_origen", "importaciones_usos", "impuestos_provinciales", "industria_ramas", "inflacion_anual", "inflacion_detalle", "inflacion_mensual", "inflacion_personal", "inflacion_regiones", "inflacion_rubros", "informalidad_aglomerados", "informalidad_grupos", "ingresos_aglomerados", "internet_fijo_provincias", "inversion_educativa", "inversion_educativa_serie", "isac_anual", "isac_insumos", "isac_mensual", "jubilaciones_aportantes", "justicia_federal_provincias", "justicia_provincias", "legisladores_por_periodo", "maddison_argentina", "maddison_crisis", "maddison_fuentes", "maddison_paises", "maddison_periodos", "madres_adolescentes_nse", "madres_adolescentes_provincias", "mapa_creencias_conicet", "mapa_creencias_encuestas", "mapa_creencias_libertad", "mapa_creencias_regiones", "mapa_creencias_zonas", "mayoristas_mensual", "medicos_provincias", "migracion_censos", "migraciones_departamentos", "ministros_nacionales", "ministros_provincias", "mortalidad_historica", "mortalidad_infantil_causas", "mortalidad_infantil_provincias", "mudanzas_departamentos", "mudanzas_matriz", "mudanzas_provincias", "muertes_violentas", "mujeres_congreso", "mujeres_congreso_provincias", "mundo_hidrocarburos", "nacidos_otro_pais_paises", "nacidos_otro_pais_provincias", "nacimientos", "nafta_dolares_anual", "nafta_dolares_mensual", "nombres_serie", "nombres_top", "obra_publica_provincias", "obra_publica_serie", "ocde_comparacion", "olimpicos_deportes", "olimpicos_ediciones", "olimpicos_medallas", "olimpicos_medallistas", "parques_nacionales_historia", "parques_nacionales_lista", "patentamientos_anual", "patentamientos_provincias", "pensiones_invalidez", "pensiones_invalidez_provincias", "permisos_mensual", "pesca_continental", "pesca_continental_provincias", "piramide_poblacion", "pisa_argentina_ocde", "poblacion_proyectada_provincias", "pobreza_aglomerados", "pobreza_ninez", "pobreza_provincias", "pobreza_serie", "potencia_instalada", "pozos_no_convencionales", "pozos_provincias", "pozos_terminados", "pozos_terminados_provincias", "pozos_tipo", "precio_consumo", "presidentes", "prestacion_desempleo", "prestacion_desempleo_provincias", "presupuesto_votos", "privadas_aprender_departamentos", "produccion_mensual", "productividad_vm", "puestos_provincias", "radicaciones_anual", "radicaciones_nacionalidad", "recaudacion_anual", "recaudacion_impuestos", "refugio_acnur", "refugio_nacionalidades", "refugio_solicitudes", "regalias_crudo_serie", "regalias_provincias", "representacion_provincias", "reservas_bcra", "reservas_factores", "reservas_hidrocarburos", "reservas_netas", "reservas_provincias", "riesgo_pais", "robos_provincias", "rotacion_laboral", "rutas_cosecha", "rutas_exportaciones", "rutas_importaciones", "rutas_servicios", "salario_docente", "salario_docente_serie", "salario_minimo_canasta", "salario_real_mensual", "salarios_provincias", "salarios_serie", "salud_democratica_encuestas", "salud_democratica_regiones", "salud_democratica_vdem", "salud_democratica_zonas", "sectores_empleo", "seguridad_serie_prov", "senadores_nacionales", "sociedades_pais", "sociedades_provincias", "soja_departamentos", "soja_pais", "soja_provincias", "sube_dia_habil", "subsidios_energia", "supermercados_mensual", "supermercados_provincias", "tarifa_luz", "telefonia_fija_pais", "telefonia_fija_provincias", "transferencias_acumulado", "transferencias_provincias", "transferencias_serie", "transito_pais", "transito_provincias", "trenes_cargas", "trenes_operadores", "trenes_pasajeros", "trenes_vias", "trenes_vias_provincias", "turismo_dolar_mensual", "turistas_extranjeros_provincias", "turistas_no_residentes_anual", "tv_paga_pais", "tv_paga_provincias", "vacunas_provincias", "vacunas_serie", "viajeros_hoteles_anual", "vial_historia", "vial_provincias", "vial_red", "vial_rutas", "vino_mercado_interno", "visitas_parques_nacionales", "visitas_por_parque", "vivienda_departamentos", "vivienda_provincias", "votaciones_leyes_clave", "voto_legisladores_y_provincia", "yerba_molino"]);
+const EN_CATALOGO = new Set(["abandono_pais", "abandono_provincias", "actividad_anual", "actividad_mensual", "actividad_sectores", "adulto_equivalente", "anios_congreso", "antartida_bases", "antartida_hielo", "antartida_instalaciones", "antartida_paises", "antartida_presupuesto", "antartida_reclamos", "antartida_temperatura", "antartida_tratado", "antartida_tratado_serie", "antartida_turismo", "antartida_zonas_paises", "apoyo_gobierno_provincias", "aprender_departamentos", "aprender_diagnostico", "aprender_provincias", "areas_produccion", "areas_protegidas_provincias", "areas_serie", "argentinos_exterior", "argentinos_exterior_destinos", "asignaciones_cobertura", "auh_provincias", "balanza_comercial", "balanza_energetica", "bcra_variables", "bcra_variables_lista", "calendario_indec", "canasta_crianza", "canasta_mensual", "canasta_regiones", "capitales", "capitales_eph", "carceles_provincias", "carceles_serie", "carne_vacuna", "causas_muerte_edades", "causas_muerte_provincias", "causas_muerte_ranking", "causas_muerte_serie", "causas_poco_precisas_pais", "causas_poco_precisas_provincias", "censo2022_provincias", "censos_pais", "censos_provincias", "centrales", "chicos_escuela_provincias", "clima_desvio", "cobertura_suelo_pais", "cobertura_suelo_provincias", "cobertura_tipo_provincias", "combustibles_anual", "combustibles_mensual", "combustibles_provincias", "comercio_rubro_pais", "comercio_socios", "comercio_socios_historia", "comercio_valor_kilo", "compras_dolares_anual", "confianza_consumidor", "confianza_gobierno", "confianza_gobierno_elecciones", "confianza_gobierno_gobiernos", "congreso_composicion", "coparticipacion_provincias", "corte_casos", "corte_composicion", "corte_jueces", "corte_jueces_fuentes", "corte_no_asumieron", "corte_presidentes", "costo_anual", "costo_construccion", "crianza_salario", "cruces_provincias", "cruces_series", "cuenta_corriente", "cuentas_nacion", "cumbres_ign", "curvas_vm", "defunciones_1914", "delitos_serie", "delitos_tipo", "dengue_pais", "dengue_provincias", "departamentos", "deportistas_candidatas", "deportistas_marcas", "desembarques_especies", "desembarques_top", "desocupacion_aglomerados", "desocupacion_serie", "deuda_pbi", "deuda_provincias", "diputados_nacionales", "diseno_pozos_vm", "distancia_hospital_provincias", "divorcios_duracion", "divorcios_jurisdicciones", "divorcios_matrimonios", "divorcios_provincias", "dolar_inversion_trimestral", "dotacion_nacion", "elecciones_oficiales_diputados", "elecciones_oficiales_gobernador", "elecciones_oficiales_presidente", "elecciones_oficiales_senadores", "elecciones_oficiales_totales", "elecciones_presidenciales", "electricidad_mensual", "electricidad_provincias", "electricidad_sectores", "electricidad_serie", "emisiones_pais", "emisiones_provincias", "emisiones_provincias_serie", "empleadores_pais", "empleadores_provincias", "empleo_construccion_provincias", "empleo_construccion_serie", "empleo_mujeres_departamentos", "empleo_mujeres_edad", "empleo_mujeres_provincias", "empleo_provincias", "empleo_publico_provincias", "empleo_puestos", "empleo_registrado_modalidad", "empresas_provincias", "empresas_serie_pais", "empresas_tamano_sector", "energia_estacionalidad", "energia_hogares", "envejecimiento_pais", "envejecimiento_provincias", "escolarizacion_secundaria_provincias", "escuelas_primarias_provincias", "escuelas_secundarias_provincias", "especies_areas_nacionales", "esperanza_vida_provincias", "estado_conyugal_aglomerados", "estado_conyugal_serie", "expectativas_inflacion", "exportaciones_cantidades_anual", "exportaciones_complejos", "exportaciones_destinos", "exportaciones_dolar_trimestral", "exportaciones_provincias", "exportaciones_rubros_anual", "extranjeros_provincias", "fiscal_provincias", "fiscalias_defensorias_federales", "fracturas_anual", "futbol_historial_partidos", "futbol_historial_series", "futbol_mundiales", "futbol_mundiales_asistencias", "futbol_mundiales_goleadores", "futbol_mundiales_goles", "futbol_seleccion_partidos", "futbol_seleccion_rivales", "futbol_temporada_evolucion", "futbol_temporada_goleadores", "futbol_temporada_partidos", "futbol_temporada_tabla", "futbol_temporada_zonas", "futbol_titulos", "futbol_titulos_clubes", "futbol_titulos_decadas", "gabinetes_origen", "gas_usuario_mensual", "gas_usuario_provincias", "gas_usuario_serie", "gasto_nacion_tipo", "glaciares_provincias", "gobiernos", "gobiernos_congreso", "gobiernos_ministerios", "haberes_previsionales", "hidrocarburos_anual", "hidrocarburos_empresas", "hidrocarburos_mensual", "hidrocarburos_provincias", "hijos_padres_separados", "hipotecas_mensual", "homicidios_provincias", "hospitales_provincias", "importaciones_origen", "importaciones_usos", "impuestos_provinciales", "industria_ramas", "inflacion_anual", "inflacion_detalle", "inflacion_mensual", "inflacion_personal", "inflacion_regiones", "inflacion_rubros", "informalidad_aglomerados", "informalidad_grupos", "ingresos_aglomerados", "internet_fijo_provincias", "inversion_educativa", "inversion_educativa_serie", "isac_anual", "isac_insumos", "isac_mensual", "jubilaciones_aportantes", "justicia_federal_provincias", "justicia_provincias", "legisladores_por_periodo", "maddison_argentina", "maddison_crisis", "maddison_fuentes", "maddison_paises", "maddison_periodos", "madres_adolescentes_nse", "madres_adolescentes_provincias", "mapa_creencias_conicet", "mapa_creencias_encuestas", "mapa_creencias_libertad", "mapa_creencias_regiones", "mapa_creencias_zonas", "mayoristas_mensual", "medicos_provincias", "migracion_censos", "migraciones_departamentos", "ministros_nacionales", "ministros_provincias", "mortalidad_historica", "mortalidad_infantil_causas", "mortalidad_infantil_provincias", "mudanzas_departamentos", "mudanzas_matriz", "mudanzas_provincias", "muertes_violentas", "mujeres_congreso", "mujeres_congreso_provincias", "mundo_hidrocarburos", "nacidos_otro_pais_paises", "nacidos_otro_pais_provincias", "nacimientos", "nafta_dolares_anual", "nafta_dolares_mensual", "nombres_serie", "nombres_top", "obra_publica_provincias", "obra_publica_serie", "ocde_comparacion", "olimpicos_deportes", "olimpicos_ediciones", "olimpicos_medallas", "olimpicos_medallistas", "parques_nacionales_historia", "parques_nacionales_lista", "patentamientos_anual", "patentamientos_provincias", "pensiones_invalidez", "pensiones_invalidez_provincias", "permisos_mensual", "pesca_continental", "pesca_continental_provincias", "piramide_poblacion", "pisa_argentina_ocde", "poblacion_proyectada_provincias", "pobreza_aglomerados", "pobreza_ninez", "pobreza_provincias", "pobreza_serie", "potencia_instalada", "pozos_no_convencionales", "pozos_provincias", "pozos_terminados", "pozos_terminados_provincias", "pozos_tipo", "precio_consumo", "presidentes", "prestacion_desempleo", "prestacion_desempleo_provincias", "presupuesto_votos", "privadas_aprender_departamentos", "produccion_mensual", "productividad_vm", "puestos_provincias", "radicaciones_anual", "radicaciones_nacionalidad", "recaudacion_anual", "recaudacion_impuestos", "refugio_acnur", "refugio_nacionalidades", "refugio_solicitudes", "regalias_crudo_serie", "regalias_provincias", "representacion_provincias", "reservas_bcra", "reservas_factores", "reservas_hidrocarburos", "reservas_netas", "reservas_provincias", "riesgo_pais", "robos_provincias", "rotacion_laboral", "rutas_cosecha", "rutas_exportaciones", "rutas_importaciones", "rutas_servicios", "salario_docente", "salario_docente_serie", "salario_minimo_canasta", "salario_real_mensual", "salarios_provincias", "salarios_serie", "salud_democratica_encuestas", "salud_democratica_regiones", "salud_democratica_vdem", "salud_democratica_zonas", "sectores_empleo", "seguridad_serie_prov", "senadores_nacionales", "sociedades_pais", "sociedades_provincias", "soja_departamentos", "soja_pais", "soja_provincias", "sube_dia_habil", "subsidios_energia", "supermercados_mensual", "supermercados_provincias", "tarifa_luz", "telefonia_fija_pais", "telefonia_fija_provincias", "transferencias_acumulado", "transferencias_provincias", "transferencias_serie", "transito_pais", "transito_provincias", "trenes_cargas", "trenes_operadores", "trenes_pasajeros", "trenes_vias", "trenes_vias_provincias", "turismo_dolar_mensual", "turistas_extranjeros_provincias", "turistas_no_residentes_anual", "tv_paga_pais", "tv_paga_provincias", "vacunas_provincias", "vacunas_serie", "viajeros_hoteles_anual", "vial_historia", "vial_provincias", "vial_red", "vial_rutas", "vino_mercado_interno", "visitas_parques_nacionales", "visitas_por_parque", "vivienda_departamentos", "vivienda_provincias", "votaciones_leyes_clave", "voto_legisladores_y_provincia", "yerba_molino"]);
 const VARIAS_SECCIONES = new Set([...document.querySelectorAll("article.ficha")].map(f => f.closest(".tema"))).size > 1;
 const PARA_ENTENDER = !!document.getElementById("para-entender");
 document.querySelectorAll("article.ficha").forEach(f => {
@@ -4758,67 +4802,88 @@ const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 grafs.forEach(el => obs.observe(el));
 } else grafs.forEach(dibujarBreve);
 }
+const JUEGO_TX = textosDe("juego", {
+puntos: x => `${n1(x)} ${Math.abs(x) === 1 ? "punto" : "puntos"}`,
+anios: x => `${n1(x)} años`,
+kilos: x => `${n1(x)} kg`,
+glaciares: x => `${n0(x)} glaciares`,
+preguntas: {"f-censo": "¿Qué parte de los hogares tiene desagüe a red cloacal?", "f-esperanza": "¿Cuántos años se espera que viva, en promedio, una persona que nace en la Argentina?",
+"f-carne": "¿Cuántos kilos de carne vacuna se comen por habitante en un año?", "f-desocupacion": "¿Qué parte de quienes trabajan o buscan trabajo está desocupada?",
+"f-glaciares": "¿Cuántos glaciares hay inventariados en la Argentina?"},
+datos: {"f-censo": v => `${pct(v)} de los hogares, en el Censo 2022`, "f-esperanza": v => `${n1(v)} años, con las tablas de mortalidad de ${nv.ev_anio}`,
+"f-carne": v => `${n1(v)} kg por habitante en ${cu.carne_anio}`, "f-desocupacion": v => `${pct(v)}, en promedio, en ${DSO.trimestres}, en los 31 aglomerados urbanos`,
+"f-glaciares": v => `${n0(v)} glaciares, en ${cu.gl_n} provincias`},
+ver: "Ver el dato",
+respuesta: (dato, tuya, dif) => `El dato: <b>${dato}</b>. Tu respuesta: ${tuya}, ${dif}`,
+justo: "justo en el dato.",
+dif: (d, mas) => `${d} ${mas ? "más" : "menos"}.`,
+ficha: "Ver la ficha",
+});
 const juegoLista = document.getElementById("juego-lista");
 if (juegoLista) {
-const puntos = x => `${n1(x)} ${Math.abs(x) === 1 ? "punto" : "puntos"}`;
+const L = JUEGO_TX;
 const JUEGO = [
-{id: "f-censo", q: "¿Qué parte de los hogares tiene desagüe a red cloacal?", v: nv.censo.cloaca, min: 0, max: 100, paso: 1, f: pct, d: puntos,
-dato: v => `${pct(v)} de los hogares, en el Censo 2022`},
-{id: "f-esperanza", q: "¿Cuántos años se espera que viva, en promedio, una persona que nace en la Argentina?", v: nv.ev_pais, min: 60, max: 90, paso: 0.5,
-f: x => `${n1(x)} años`, d: x => `${n1(x)} años`, dato: v => `${n1(v)} años, con las tablas de mortalidad de ${nv.ev_anio}`},
-{id: "f-carne", q: "¿Cuántos kilos de carne vacuna se comen por habitante en un año?", v: cu.carne_v, min: 0, max: 120, paso: 1,
-f: x => `${n1(x)} kg`, d: x => `${n1(x)} kg`, dato: v => `${n1(v)} kg por habitante en ${cu.carne_anio}`},
-{id: "f-desocupacion", q: "¿Qué parte de quienes trabajan o buscan trabajo está desocupada?", v: DSO.pais, min: 0, max: 30, paso: 0.5, f: pct, d: puntos,
-dato: v => `${pct(v)}, en promedio, en ${DSO.trimestres}, en los 31 aglomerados urbanos`},
-{id: "f-glaciares", q: "¿Cuántos glaciares hay inventariados en la Argentina?", v: cu.gl_total, min: 0, max: 30000, paso: 500,
-f: n0, d: x => `${n0(x)} glaciares`, dato: v => `${n0(v)} glaciares, en ${cu.gl_n} provincias`},
+{id: "f-censo", v: nv.censo.cloaca, min: 0, max: 100, paso: 1, f: pct, d: L.puntos},
+{id: "f-esperanza", v: nv.ev_pais, min: 60, max: 90, paso: 0.5, f: L.anios, d: L.anios},
+{id: "f-carne", v: cu.carne_v, min: 0, max: 120, paso: 1, f: L.kilos, d: L.kilos},
+{id: "f-desocupacion", v: DSO.pais, min: 0, max: 30, paso: 0.5, f: pct, d: L.puntos},
+{id: "f-glaciares", v: cu.gl_total, min: 0, max: 30000, paso: 500, f: n0, d: L.glaciares},
 ].filter(j => j.v != null && paginaDe(j.id));
 juegoLista.innerHTML = JUEGO.map((j, i) => {
 const ini = j.min + Math.round((j.max - j.min) / 2 / j.paso) * j.paso;
-return `<div class="juego-item"><label class="juego-q" for="jg-${i}">${i + 1}. ${j.q}</label>` +
+return `<div class="juego-item"><label class="juego-q" for="jg-${i}">${i + 1}. ${L.preguntas[j.id]}</label>` +
 `<div class="juego-barra"><input type="range" id="jg-${i}" min="${j.min}" max="${j.max}" step="${j.paso}" value="${ini}">` +
 `<output for="jg-${i}" class="juego-tu">${j.f(ini)}</output></div>` +
-`<button type="button" class="boton chico juego-ver" data-i="${i}">Ver el dato</button><p class="juego-res" aria-live="polite"></p></div>`;
+`<button type="button" class="boton chico juego-ver" data-i="${i}">${L.ver}</button><p class="juego-res" aria-live="polite"></p></div>`;
 }).join("");
 juegoLista.querySelectorAll(".juego-item").forEach((it, i) => {
 const j = JUEGO[i], barra = it.querySelector("input"), tu = it.querySelector("output"), res = it.querySelector(".juego-res");
 const responder = () => {
 const g = +barra.value, dif = Math.abs(g - j.v);
-res.innerHTML = `El dato: <b>${j.dato(j.v)}</b>. Tu respuesta: ${j.f(g)}, ` +
-(dif < j.paso / 2 ? "justo en el dato." : `${j.d(dif)} ${g > j.v ? "más" : "menos"}.`) +
-` <a href="${urlPagina(paginaDe(j.id), "#" + j.id)}">Ver la ficha</a>`;
+res.innerHTML = L.respuesta(L.datos[j.id](j.v), j.f(g), dif < j.paso / 2 ? L.justo : L.dif(j.d(dif), g > j.v)) +
+` <a href="${urlPagina(paginaDe(j.id), "#" + j.id)}">${L.ficha}</a>`;
 };
 barra.addEventListener("input", () => { tu.textContent = j.f(+barra.value); if (res.textContent) responder(); });
 it.querySelector(".juego-ver").addEventListener("click", responder);
 });
 }
+const TEND_TX = textosDe("tendencias", {
+hora: () => new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", hour12: false}),
+dia: () => new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long"}),
+lengua: "",
+trafico: n => `Más de ${n0(n)} búsquedas`,
+ninguna: "Google no publicó búsquedas en este momento. Probá de nuevo en unos minutos.",
+estado: (n, titulo, trafico) => `${n} búsquedas en aumento. La de más tráfico: ${titulo}${trafico ? `, ${trafico.toLowerCase()}` : ""}. `,
+respaldo: hora => `Google no respondió recién: son las búsquedas que se leyeron a las ${hora}.`,
+actualizado: hora => `Actualizado a las ${hora}.`,
+error: "No se pudieron cargar las búsquedas de Google. Probá de nuevo en unos minutos.",
+local: "Las búsquedas en tiempo real se ven en el sitio publicado, datina.com.ar: en esta computadora no hay conexión con Google Trends.",
+});
 const tendLinea = document.getElementById("tend-linea");
 if (tendLinea) {
+const L = TEND_TX, lengua = L.lengua ? ` lang="${L.lengua}"` : "";
 const tendEstado = document.getElementById("tend-estado");
 const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-const hora = new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", hour12: false});
-const dia = new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long"});
+const hora = L.hora(), dia = L.dia();
 const hoy = () => dia.format(new Date());
-const trafico = i => i.trafico_n ? `Más de ${n0(i.trafico_n)} búsquedas` : "";
+const trafico = i => i.trafico_n ? L.trafico(i.trafico_n) : "";
 const pintar = j => {
 const it = j.items || [];
-if (!it.length) { tendEstado.textContent = "Google no publicó búsquedas en este momento. Probá de nuevo en unos minutos."; tendLinea.innerHTML = ""; return; }
+if (!it.length) { tendEstado.textContent = L.ninguna; tendLinea.innerHTML = ""; return; }
 const max = it.reduce((a, b) => b.trafico_n > a.trafico_n ? b : a);
-tendEstado.textContent = `${it.length} búsquedas en aumento. La de más tráfico: ${it.length > 1 ? max.titulo : it[0].titulo}` +
-`${max.trafico_n ? `, ${trafico(max).toLowerCase()}` : ""}. ` + (j.respaldo
-? `Google no respondió recién: son las búsquedas que se leyeron a las ${hora.format(new Date(j.leido))}.`
-: `Actualizado a las ${hora.format(new Date(j.leido || Date.now()))}.`);
+tendEstado.textContent = L.estado(it.length, it.length > 1 ? max.titulo : it[0].titulo, trafico(max)) +
+(j.respaldo ? L.respaldo(hora.format(new Date(j.leido))) : L.actualizado(hora.format(new Date(j.leido || Date.now()))));
 tendLinea.innerHTML = it.map(i => {
 const f = new Date(i.fecha), otroDia = dia.format(f) !== hoy();
 return `<li class="tend-item${i === max ? " fuerte" : ""}"><time class="tend-hora" datetime="${esc(i.fecha)}">${hora.format(f)}${otroDia ? `<br>${esc(dia.format(f))}` : ""}</time>` +
-`<div class="tend-cuerpo"><p class="tend-q">${esc(i.titulo)}</p>` + (i.trafico_n ? `<p class="tend-trafico">${trafico(i)}</p>` : "") +
-(i.noticias?.length ? `<ul class="tend-noticias">${i.noticias.slice(0, 2).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">` +
+`<div class="tend-cuerpo"><p class="tend-q"${lengua}>${esc(i.titulo)}</p>` + (i.trafico_n ? `<p class="tend-trafico">${trafico(i)}</p>` : "") +
+(i.noticias?.length ? `<ul class="tend-noticias">${i.noticias.slice(0, 2).map(n => `<li><a href="${esc(n.url)}"${lengua} target="_blank" rel="noopener noreferrer">` +
 `${esc(n.titulo)}</a> <span>${esc(n.fuente)}</span></li>`).join("")}</ul>` : "") + `</div></li>`;
 }).join("");
 };
 const pedir = () => fetch("/api/tendencias").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(pintar)
-.catch(() => { if (!tendLinea.children.length) tendEstado.textContent = "No se pudieron cargar las búsquedas de Google. Probá de nuevo en unos minutos."; });
-if (local) tendEstado.textContent = "Las búsquedas en tiempo real se ven en el sitio publicado, datina.com.ar: en esta computadora no hay conexión con Google Trends.";
+.catch(() => { if (!tendLinea.children.length) tendEstado.textContent = L.error; });
+if (local) tendEstado.textContent = L.local;
 else {
 pedir();
 setInterval(() => { if (document.visibilityState === "visible") pedir(); }, 600000);
@@ -5207,7 +5272,6 @@ const PRINCIPAL = Object.entries({
 "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne"], "f-vino": ["vino"], "f-yerba": ["yerba"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
 "f-empresas": ["empresas", "empleadores"], "f-socios-que": ["que le vendemos", "que le compramos", "comparar paises"], "f-valor-kilo": ["valor por kilo", "precio por kilo", "dolares por kilo"], "f-mayoristas": ["precios mayoristas", "mayoristas", "ipim"], "f-sectores-empleo": ["empleo por sector", "productividad"], "f-canastas": ["canasta", "canasta basica"], "f-crianza": ["crianza", "canasta de crianza", "cuota alimentaria"], "f-industria": ["industria", "produccion industrial", "ipi", "mineria"], "f-socios": ["socios comerciales", "saldo con china", "comercio con brasil", "deficit comercial con"], "f-socios-hist": ["historia del comercio exterior", "socios comerciales desde 1986"], "f-emae": ["actividad economica", "emae"], "f-carceles": ["carceles", "presos"], "f-sin-condena": ["sin condena", "presos sin condena", "procesados", "prision preventiva"],
 "f-coparticipacion": ["coparticipacion", "coparticipacion federal", "reparto de impuestos"],
-"f-grandes-empresas": ["grandes empresas", "principales empresas", "empresas más grandes", "fábricas", "plantas", "industrias", "Arcor", "Techint", "YPF"],
 "f-sociedades": ["sociedades", "empresas nuevas", "crear empresas", "nuevas sociedades", "emprendimientos"],
 "f-medicos": ["medicos", "medicos por habitante", "cantidad de medicos", "medico"],
 "f-hospitales": ["hospitales", "hospital", "hospitales publicos", "terapia intensiva", "hospitales por habitante"],

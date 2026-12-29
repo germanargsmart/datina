@@ -147,9 +147,9 @@ Object.assign(DIB, {
     $("deuda-provincias-ley").hidden = v !== "acreedor";
     if (v === "acreedor") {
       const lab = Object.fromEntries(L.acreedores);
-      const cl = [{k: "pct_bonos", lab: lab.pct_bonos, c: "#1F5E97"}, {k: "pct_organismos", lab: lab.pct_organismos, c: "#74ACDF", texto: "#18212B"},
-        {k: "pct_nacion", lab: lab.pct_nacion, c: "#F6B40E", texto: "#18212B"},
-        {k: "pct_bancos_otros", lab: lab.pct_bancos_otros, c: "#C3CAD2", texto: "#18212B"}];
+      const cl = [{k: "pct_bonos", lab: lab.pct_bonos, c: tono("#1F5E97")}, {k: "pct_organismos", lab: lab.pct_organismos, c: tono("#74ACDF")},
+        {k: "pct_nacion", lab: lab.pct_nacion, c: tono("#F6B40E")},
+        {k: "pct_bancos_otros", lab: lab.pct_bancos_otros, c: tono("#C3CAD2")}];
       leyenda("deuda-provincias-ley", cl);
       if (fp) txt += L.dprProvAcr(fp);
       $t("deuda-provincias").textContent = txt;

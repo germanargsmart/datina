@@ -441,13 +441,15 @@ if (MAPA.ver === "fuerza" && MAPA.fuerza) q.set("f", MAPA.fuerza);
 history.replaceState(null, "", `${location.pathname}?${q}${location.hash}`);
 }
 const MAPA = {ver: "gana", fuerza: "", ruta: "", doc: null, topo: null, rasgos: null, indice: null, svg: null, capa: null, caminos: null, sel: null, zoom: null, camino: null, W: 0, H: 0, enfoque: "", turno: 0};
-const SIN_MESAS = "#EEF1F4";
+const tono = (c, ...a) => window.tono ? window.tono(c, ...a) : c;
+const sinMesas = () => tono("#EEF1F4", "fondo");
 const TONOS = [.42, .58, .74, .88, 1];
 const CORTES = {gana: [40, 50, 60, 70], part: [60, 70, 80, 90], fuerza: [20, 30, 40, 50]};
 const COLORES_PART = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
 const REDUCIR_MOV = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const tramo = (cortes, v) => { const i = cortes.findIndex(x => v < x); return i < 0 ? cortes.length : i; };
 const mezcla = (color, k) => {
+if (document.documentElement.dataset.tema === "noche") return tono(color, "rampa", (k - TONOS[0]) / (1 - TONOS[0]));
 const n = parseInt(color.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(255 + (v - 255) * k));
 return `rgb(${c[0]},${c[1]},${c[2]})`;
 };
@@ -502,22 +504,22 @@ return salida;
 const secTabla = r => MAPA.doc?.sec_tabla?.[r.properties.s] ?? r.properties.s;
 const seccionDelRasgo = r => MAPA.doc.secciones?.get(`${r.properties.p}|${secTabla(r)}`);
 function rayas(color) {
-if (color === SIN_MESAS || !MAPA.defs) return color;
+if (color === sinMesas() || !MAPA.defs) return color;
 const id = `ms-r${color.replace(/[^0-9a-z]/gi, "")}`;
 if (!MAPA.defs.select(`#${id}`).size()) {
 const p = MAPA.defs.append("pattern").attr("id", id).attr("patternUnits", "userSpaceOnUse").attr("width", 5).attr("height", 5)
 .attr("patternTransform", `rotate(45) scale(${1 / (MAPA.k || 1)})`);
-p.append("rect").attr("width", 5).attr("height", 5).attr("fill", "#fff");
+p.append("rect").attr("width", 5).attr("height", 5).attr("fill", tono("#fff", "fondo"));
 p.append("rect").attr("width", 2.4).attr("height", 5).attr("fill", color);
 }
 return `url(#${id})`;
 }
 function rellenoDe(doc, r) {
 const f = MAPA.indice.get(claveRasgo(r));
-const propio = f ? colorDe(doc, f) : SIN_MESAS;
-if (propio !== SIN_MESAS || unidadDe(doc) !== "circuito") return propio;
+const propio = f ? colorDe(doc, f) : sinMesas();
+if (propio !== sinMesas() || unidadDe(doc) !== "circuito") return propio;
 const sec = f ? doc.secciones?.get(`${f.cod}|${seccionDe(f)}`) : seccionDelRasgo(r);
-return sec ? rayas(colorDe(doc, sec)) : SIN_MESAS;
+return sec ? rayas(colorDe(doc, sec)) : sinMesas();
 }
 function filasEnVista(doc) {
 if (!estado.p) return Object.values(doc.provincias).flatMap(p => p.filas);
@@ -525,13 +527,13 @@ const filas = doc.provincias[estado.p]?.filas || [];
 return estado.s ? filas.filter(f => seccionDe(f) === estado.s) : filas;
 }
 function colorDe(doc, f) {
-if (!f) return SIN_MESAS;
-if (MAPA.ver === "part") return f[2] > 0 ? COLORES_PART[tramo(CORTES.part, f[3] / f[2] * 100)] : SIN_MESAS;
+if (!f) return sinMesas();
+if (MAPA.ver === "part") return f[2] > 0 ? tono(COLORES_PART[tramo(CORTES.part, f[3] / f[2] * 100)]) : sinMesas();
 const pos = positivosDe(f);
-if (!pos) return SIN_MESAS;
+if (!pos) return sinMesas();
 if (MAPA.ver === "fuerza") {
 const ix = doc.fuerzas.findIndex(x => x.id === MAPA.fuerza);
-if (ix < 0) return SIN_MESAS;
+if (ix < 0) return sinMesas();
 return mezcla(doc.fuerzas[ix].c, TONOS[tramo(CORTES.fuerza, votosFuerza(doc, f, ix) / pos * 100)]);
 }
 return mezcla(doc.fuerzas[doc.fuerza[f[4][0]]].c, TONOS[tramo(CORTES.gana, f[4][1] / pos * 100)]);
@@ -654,7 +656,7 @@ const renglon = (color, n, cant) => `<div class="ms-ley-fila"><span class="ms-le
 `<span class="ms-ley-tonos" aria-hidden="true">${TONOS.map(k => `<i style="background:${mezcla(color, k)}"></i>`).join("")}</span></div>`;
 const visibles = orden.slice(0, 9).map(e => renglon(doc.fuerzas[e[0]].c, nombre(e), e[1].n)).join("");
 const resto = orden.slice(9).reduce((s, e) => s + e[1].n, 0);
-return {html: `<p class="ms-ley-tit">En cuántos lugares fue la más votada. El tono más oscuro es un porcentaje más alto de los votos positivos.</p><p class="ms-ley-esc" aria-hidden="true"><span>menos de ${CORTES.gana[0]}%</span><span>${CORTES.gana.at(-1)}% o más</span></p>` + visibles +
+return {html: `<p class="ms-ley-tit">En cuántos lugares fue la más votada. El tono más ${document.documentElement.dataset.tema === "noche" ? "claro" : "oscuro"} es un porcentaje más alto de los votos positivos.</p><p class="ms-ley-esc" aria-hidden="true"><span>menos de ${CORTES.gana[0]}%</span><span>${CORTES.gana.at(-1)}% o más</span></p>` + visibles +
 (resto ? `<p class="ms-ley-resto">Otras ${n0(orden.length - 9)} fuerzas ganan en ${n0(resto)} lugares.</p>` : ""), orden, nombre};
 }
 function leyendaTramos(titulo, cortes, colores, cuentas) {
@@ -689,7 +691,7 @@ frase = `En ${donde}, ${l.nombre(primero)} fue la más votada en ${n0(primero[1]
 const cuentas = [0, 0, 0, 0, 0];
 const vals = [];
 for (const f of filas) if (f[2] > 0) { const v = f[3] / f[2] * 100; cuentas[tramo(CORTES.part, v)]++; vals.push(v); }
-leyenda = leyendaTramos(unidad === "circuito" ? "Participación: votantes por cada 100 electores de las mesas con resultado" : "Participación: votantes por cada 100 electores", CORTES.part, COLORES_PART, cuentas);
+leyenda = leyendaTramos(unidad === "circuito" ? "Participación: votantes por cada 100 electores de las mesas con resultado" : "Participación: votantes por cada 100 electores", CORTES.part, COLORES_PART.map(c => tono(c)), cuentas);
 if (vals.length > 1) {
 vals.sort((a, b) => a - b);
 const mitad = ["secciones", "jurisdicciones", "circunscripciones"].includes(clase) ? "la mitad de las" : "la mitad de los";
@@ -712,10 +714,10 @@ if (pos) frase = `En ${donde}, ${doc.fuerzas[ix].n} reunió ${pct(suma / pos * 1
 const grisTxt = doc.historica ? (el.anio < 1951 ? "Sin dato, o territorio nacional que no votaba" : "Sin dato en esta elección")
 : unidad === "circuito" ? (!estado.p && el.cargo === "senadores" ? "No eligió senadores en esta elección" : doc.recuento === "definitivo" ? "Sin mesas en esta elección" : "Sin mesas o sin votos cargados en el provisorio")
 : {departamento: el.gris || "Sin dato en esta elección", provincia: el.gris || "No eligió senadores en esta elección"}[unidad];
-const hayGris = MAPA.rasgos.some(r => rellenoDe(doc, r) === SIN_MESAS) || MAPA.fondoSel.data().some(r => rellenoDe(doc, r) === SIN_MESAS);
+const hayGris = MAPA.rasgos.some(r => rellenoDe(doc, r) === sinMesas()) || MAPA.fondoSel.data().some(r => rellenoDe(doc, r) === sinMesas());
 $("ms-ley").innerHTML = leyenda +
 (unidad === "circuito" ? `<div class="ms-ley-tramo ms-ley-sin"><i class="ms-ley-rayas" aria-hidden="true"></i><span class="ms-ley-nom">Sin mesas propias: el resultado de toda su sección</span></div>` : "") +
-(hayGris ? `<div class="ms-ley-tramo ms-ley-sin"><i style="background:${SIN_MESAS}" aria-hidden="true"></i><span class="ms-ley-nom">${grisTxt}</span></div>` : "");
+(hayGris ? `<div class="ms-ley-tramo ms-ley-sin"><i style="background:${sinMesas()}" aria-hidden="true"></i><span class="ms-ley-nom">${grisTxt}</span></div>` : "");
 $("ms-mapa-frase").textContent = frase;
 $("ms-mapa-tit").textContent = ver === "gana" ? `¿Quién ganó en cada ${singular}?` : ver === "part" ? `¿Cuánta gente votó en cada ${singular}?` : "¿Dónde sacó más votos cada fuerza?";
 $("ms-mapa-sub").textContent = `${cargoNombre(el, estado.p)}, ${el.etiqueta}${unidad === "circuito" ? `, escrutinio ${doc.recuento || "provisorio"} mesa por mesa` : ""}. ${lugarMapa}. Tocá un lugar para ver sus resultados.`;

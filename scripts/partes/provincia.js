@@ -176,7 +176,7 @@ function tiras() {
       .attr("fill", css("--celeste")).attr("opacity", .45);
     if (c.pais != null) svg.append("line").attr("x1", c.x(c.pais)).attr("x2", c.x(c.pais)).attr("y1", 4).attr("y2", h - 4).attr("stroke", css("--ink")).attr("stroke-width", 1.5);
     svg.append("circle").attr("class","elegida").attr("cy", h/2).attr("r", 6.5).attr("fill", css("--celeste-fuerte"))
-      .attr("stroke", "#fff").attr("stroke-width", 2).attr("opacity", 0);
+      .attr("stroke", tono("#fff", "fondo")).attr("stroke-width", 2).attr("opacity", 0);
   });
 }
 function cambiarTexto(el, t, animar) {
@@ -344,7 +344,7 @@ const EST_CAT = {
 };
 const EST_DEP_FUERA = {"94028": "Antártida Argentina"};  // en Georef, pero no en el mapa de departamentos del sitio
 const EST_IGN = "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/";
-const estColor = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#2C74B5";
+const estColor = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || tono("#2C74B5");
 const estNorm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const estMes = iso => { const m = /^(\d{4})-(\d{2})/.exec(iso || ""); return m ? TP.mes(+m[2], m[1]) : ""; };
 const estDep = c => EST.nombreDep?.[c] || EST_DEP_FUERA[c] || c;
@@ -494,11 +494,12 @@ function estArmar() {
 // el mapa, una sola vez: los tres fondos, sin los botones de Leaflet (van los del sitio) y sin que la rueda ni un dedo le roben la página
 function estCrearMapa() {
   const L = window.L, cont = $("est-mapa");
-  const ign = n => L.tileLayer(`${EST_IGN}${n}@EPSG%3A3857@png/{z}/{x}/{y}.png`, {tms: true, maxZoom: 18,
+  // className: de noche, noche.css oscurece los dos mapas claros, y el satélite y sus nombres quedan como son
+  const ign = (n, className = "est-claro") => L.tileLayer(`${EST_IGN}${n}@EPSG%3A3857@png/{z}/{x}/{y}.png`, {tms: true, maxZoom: 18, className,
     attribution: `<a href="https://www.ign.gob.ar/">${TP.ign}</a>`});
   EST.fondos = {gris: [ign("mapabase_gris")], color: [ign("capabaseargenmap")],
     satelite: [L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      {maxZoom: 18, attribution: TP.imagen}), ign("mapabase_hibrido")]};
+      {maxZoom: 18, attribution: TP.imagen}), ign("mapabase_hibrido", "")]};
   // en las pantallas táctiles un dedo sigue bajando la página: se mueve y se acerca con dos dedos
   const tactil = matchMedia("(pointer: coarse)").matches;
   EST.mapa = L.map(cont, {zoomControl: false, scrollWheelZoom: false, dragging: !tactil, tap: false, zoomSnap: .25, minZoom: 3, maxZoom: 18,
