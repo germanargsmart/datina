@@ -32,6 +32,7 @@ Para apagarlo, `false` y volver a armar. Apagado, las páginas no llevan nada de
 - **Azul**: `--azul` es tinta (títulos, enlaces, bordes). Un botón o una marca llenos de azul van con `--azul-lleno` y su texto con `--sobre-azul`. La barra y la portada, con `--cabecera`. De día las tres son el mismo azul y de noche no.
 - **Texto oscuro encima del celeste**: `--sobre-celeste`, no `--ink`, que de noche es clara.
 - **En el código**: `tono("#2C74B5")` (ver su comentario). La tinta encima de un color, con `tintaSobre(color)`.
+- **Lo que no se elige**: las filas y series que se atenúan al elegir una provincia quedan más firmes de noche (`ATENUADO()` en `datina.js`), porque sobre el fondo oscuro sus nombres no llegaban a 4,5 a 1.
 - **El celeste de una serie**: `css("--celeste")` da de noche un celeste más lleno (#4F8DC4) que el de la interfaz (#74ACDF), para que se distinga del celeste fuerte, que de noche es el claro. En los estilos, si los dos van juntos en una leyenda, el celeste lleva ese valor en `noche.css` (`.pol-ley`, `--sd-lb`, `--gb-electores`).
 - **Un texto que nombra la luz del color** ("más oscuro es más alto") se da vuelta de noche: así está en la leyenda de Elecciones por mesa y en la ayuda de Migración interna.
 - Una variable que el código lee con `css("--...")` lleva su valor de noche en hexadecimal: D3 y MapLibre no entienden `color-mix()`.

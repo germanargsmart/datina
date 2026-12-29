@@ -83,7 +83,7 @@ const MEDIR = `(firme => {
   for (const e of document.querySelectorAll("body *")) {
     const q = e.getBoundingClientRect(); if (q.width * q.height < 12000 || q.bottom < 0 || q.top > innerHeight || q.width < 60 || q.height < 40) continue;
     const s = getComputedStyle(e), svg = !!e.ownerSVGElement; if (svg && (!/^(rect|path|circle|polygon)$/.test(e.tagName) || s.fill === "none" || s.fill.startsWith("url"))) continue;
-    if (svg && e.tagName === "path" && e.closest("[data-g]")) continue; // el área de una serie en tinta clara (el covid, en Mortalidad), no un fondo
+    if (svg && e.tagName === "path" && e.closest("[data-g]") && s.fill === "rgb(233, 235, 238)") continue; // el área de una serie con la tinta de noche, #E9EBEE (el covid, en Mortalidad), no un fondo
     if (e.closest(".bandera,.leaflet-tile-pane") || !e.checkVisibility({opacityProperty: true, visibilityProperty: true})) continue;
     const c = color(svg ? s.fill : s.backgroundColor), k = c[3] * opac(e) * (svg ? +s.fillOpacity : 1);
     if (k > .5 && Math.min(...c.slice(0, 3)) > 205) P.blancos.set(nombre(e), (svg ? s.fill : s.backgroundColor) + ", " + Math.round(q.width) + " x " + Math.round(q.height));
