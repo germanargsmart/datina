@@ -245,6 +245,9 @@ def controles(problemas):
         # frenan con un autor o una licencia de forma nueva, con otra forma de línea, con una ficha del calendario sin su pregunta y sin el <base> de la 404
         # (sin los botones del idioma y del modo nocturno, que 03 pone después del inglés)
         nos, conf_nos = re.sub(r'<a class="idioma-btn".*?</a>', "", noche.PUESTO.sub("", (SITIO / "nosotros.html").read_text(encoding="utf-8")), flags=re.S), T["paginas"]["nosotros"]
+        # y sin lo que scripts/texto_en_html.mjs escribe en las fichas de los menús ("Menú B"): ingles.py las recibe vacías, y en inglés llevan las de su portada
+        nos = re.sub(r'(<a class="mn-ficha[^"]*" id="mn-f-(?!rutas"|democracia"|ultimo")[^>]*>).*?</a>', r"\1</a>", nos, flags=re.S)
+        nos = re.sub(r' data-txt="[^"]*"', "", re.sub(r'(<span class="mn-ficha__txt">)[^<]*(?=</span><span class="pb-pie">)', r"\1", nos))
         una = re.search(r'<li>([^<]+): <a href="[^"]+" target="_blank" rel="noopener">([^<]+)</a>, ', nos)
         otro = lambda x: nos.replace(una[0], x, 1)
         sin_cal = {**T, "fichas": {**T["fichas"], "f-emae": {k: v for k, v in T["fichas"]["f-emae"].items() if k != "h2"}}}
