@@ -15,7 +15,7 @@
 //   respuesta de cada artículo en la página Artículos y "Artículos con este dato" en el pie de cada ficha. Lo calcula, con el código de los
 //   artículos, window.DATINA_ARMADO_ARTICULOS() en cada página que lo tiene: todas tienen que dar lo mismo (si no, el armado frena), así que el
 //   resultado no depende de qué página se abre primero. Se escribe en todas las páginas cuando ya se leyeron todas.
-// - los doce datos destacados de la portada (1 de diciembre de 2026, revisión de la portada, pedido del autor): la cifra, qué mide y sus filas,
+// - los doce datos destacados de la portada (1 de diciembre de 2026, revisión de la portada, pedido del autor): la fecha, la cifra, el contexto y su pie,
 //   sin provincia elegida. Sin esto, sin JavaScript las tarjetas quedaban vacías y la portada no tenía ninguna cifra escrita. Si una tarjeta
 //   no se puede escribir, el armado frena. datina.js las vuelve a escribir al cargar (con una provincia guardada, con la suya)
 // - la edición en inglés (docs/roadmap/INGLES.md, 28 de noviembre de 2026) va en una corrida aparte, con --en: solo las páginas de sitio/en/,
@@ -77,8 +77,8 @@ const ANTES = `{
 // las secciones de la página fija de cada provincia que arma datina.js con sus datos
 const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos"];
 const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt: [...document.querySelectorAll("[data-t]")].map(e => [e.dataset.t, e.textContent]),
-  dest: [...document.querySelectorAll(".destacado[data-clave]")].map(a => [a.dataset.clave, a.querySelector(".c-num")?.innerHTML || "",
-    a.querySelector(".c-txt")?.innerHTML || "", a.querySelector(".c-rango")?.innerHTML || "", !!a.querySelector(".c-rango.con-filas")]),
+  dest: [...document.querySelectorAll(".pb-dato[data-clave]")].map(a => [a.dataset.clave, a.innerHTML,
+    [".pb-dato__fecha", ".pb-dato__cifra", ".pb-dato__ctx", ".pb-pie"].filter(s => !a.querySelector(s)?.textContent.trim())]),
   arts: window.DATINA_ARMADO_ARTICULOS ? window.DATINA_ARMADO_ARTICULOS() : null,
   prov: document.body.dataset.prov ? Object.fromEntries(${JSON.stringify(PROV)}.map(id => document.getElementById(id)).filter(Boolean).map(e => {
     const c = e.cloneNode(true); c.querySelectorAll("svg").forEach(s => s.replaceChildren());
@@ -96,15 +96,19 @@ const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt:
 async function pestana(ch) {
   const p = await ch.pestana();
   await p.send("Network.enable");
-  let enVuelo = 0, ultimo = Date.now();
-  p.on("Network.requestWillBeSent", () => { enVuelo++; ultimo = Date.now(); });
-  const fin = () => { enVuelo = Math.max(0, enVuelo - 1); ultimo = Date.now(); };
+  // lo que falta bajar, por su número de pedido. Sin lo que la página arma ella misma (blob: y data:), que no es una descarga: del programa auxiliar
+  // de MapLibre (Rutas comerciales) Chrome no avisa nunca que terminó
+  const enVuelo = new Set();
+  let ultimo = Date.now();
+  p.on("Network.requestWillBeSent", e => { if (/^(blob|data):/.test(e.request.url)) return; enVuelo.add(e.requestId); ultimo = Date.now(); });
+  const fin = e => { if (enVuelo.delete(e.requestId)) ultimo = Date.now(); };
   p.on("Network.loadingFinished", fin); p.on("Network.loadingFailed", fin);
   await p.send("Page.addScriptToEvaluateOnNewDocument", {source: ANTES});
   await p.tamano(1440, 900);
-  // espera a que no quede nada por bajar durante medio segundo (hasta 15 segundos)
-  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 15000) { if (!enVuelo && Date.now() - ultimo > 500) return; await espera(100); } };
-  p.reiniciar = () => { enVuelo = 0; ultimo = Date.now(); };
+  // espera a que no quede nada por bajar durante medio segundo (hasta 60 segundos). Si no llega, la página no está completa: hasta el 28 de diciembre
+  // de 2026 eran 15 segundos y seguía sin avisar, y una página en inglés quedó guardada sin una de sus secciones (la computadora se había suspendido)
+  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 60000) { if (!enVuelo.size && Date.now() - ultimo > 500) return true; await espera(100); } return false; };
+  p.reiniciar = () => { enVuelo.clear(); ultimo = Date.now(); };
   return p;
 }
 
@@ -118,7 +122,12 @@ await Promise.all(Array.from({length: 4}, async () => {
   for (let f; (f = cola.shift()); ) {
     p.reiniciar();
     await p.ir(B + f.replace(/\.html$/, "").replace(/^index$/, ""), 300);
-    await p.quieta();
+    // una página que no terminó de cargar se abre otra vez, y si tampoco termina, el armado frena
+    if (!await p.quieta()) {
+      p.reiniciar();
+      await p.ir(B + f.replace(/\.html$/, "").replace(/^index$/, ""), 300);
+      if (!await p.quieta()) problemas.push(`${f}: no terminó de cargar en 60 segundos`);
+    }
     resultado[f] = await p.eval(LEER);
     if (p.errores.length) problemas.push(`${f}: ${p.errores.slice(0, 3).join(" | ")}`);
   }
@@ -178,20 +187,18 @@ for (const f of PAGINAS) {
   // lo de los artículos (DATINA_ARMADO_ARTICULOS): las tarjetas de la portada antes de las piezas del Laboratorio, la respuesta de cada
   // tarjeta de Artículos (sin respuesta, la tarjeta va sin su lugar, como cuando la escribía datina.js) y los pies de las fichas
   if (!EN) {
-    h = h.replace(/(<div class="art-grid" id="art-grid-home">)/, (_, a) => { nPortada++; return a + ARTS.portada; });
+    h = h.replace(/(<div class="pb-historias" id="art-grid-home">)/, (_, a) => { nPortada++; return a + ARTS.portada; });
     h = h.replace(/<span class="art-resp" data-art="(a-[\w-]+)"><\/span>/g, (_, id) => { nResp++;
       return ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`; });
     for (const [id, html] of Object.entries(ARTS.pies)) { const h2 = pieArts(h, id, html); if (h2 !== h) nPies++; h = h2; }
   }
   const {notas, secciones, dt, prov, dest} = resultado[f];
-  // los datos destacados: cada tarjeta, en su lugar vacío de la plantilla. Las doce tienen que quedar escritas, con su cifra
-  for (const [id, num, txt, rango, filas] of dest) {
-    const re = new RegExp(`(<a class="tarjeta destacado"[^>]*\\sdata-clave="${reEsc(id)}"[^>]*>(?:(?!</a>)[\\s\\S])*?<span class="c-num">)</span>` +
-      `<span class="c-pie"><span class="c-txt"></span><span class="c-rango"></span>`);
-    const h2 = num.trim() ? h.replace(re, (_, a) => `${a}${num}</span><span class="c-pie"><span class="c-txt">${txt}</span>` +
-      `<span class="c-rango${filas ? " con-filas" : ""}">${rango}</span>`) : h;
-    if (h2 === h) { console.error(`${f}: el dato destacado ${id} no se pudo escribir (${num.trim() ? "no está su lugar vacío en la plantilla" : "sin cifra"})`); process.exit(1); }
-    h = h2; nDest++;
+  // los datos destacados: cada ficha de la portada, entera (la fecha, la pregunta, la cifra, el contexto y el pie). Las doce tienen que quedar
+  // escritas, sin ningún lugar vacío
+  for (const [id, html, vacios] of dest) {
+    const re = new RegExp(`(<a class="pb-dato"[^>]*\\sdata-clave="${reEsc(id)}"[^>]*>)(?:(?!</a>)[\\s\\S])*</a>`);
+    if (vacios.length || !re.test(h)) { console.error(`${f}: el dato destacado ${id} no se pudo escribir (${vacios.length ? `sin ${vacios.join(", ")}` : "no está su lugar en la plantilla"})`); process.exit(1); }
+    h = h.replace(re, (_, a) => `${a}${html}</a>`); nDest++;
   }
   for (const [id, {html, oculto}] of Object.entries(prov)) {
     const nuevo = reemplazarTodo(h, id, html, oculto, secciones[id]);
@@ -223,8 +230,8 @@ if (!EN) {
   } catch (err) { if (err.code !== "ENOENT") throw err; }
 }
 // la portada tiene que quedar con sus doce datos destacados escritos (en castellano y en inglés)
-const conDest = PAGINAS.filter(f => /<a class="tarjeta destacado"/.test(leer(f)));
-const vacias = conDest.filter(f => (leer(f).match(/<span class="c-cifra">[^<]+<\/span>/g) || []).length < (leer(f).match(/<a class="tarjeta destacado"/g) || []).length);
-if (vacias.length) { console.error(`Datos destacados sin su cifra escrita en ${vacias.join(", ")}: el texto no quedó completo.`); process.exit(1); }
+const conDest = PAGINAS.filter(f => /<a class="pb-dato"/.test(leer(f)));
+const vacias = conDest.filter(f => (leer(f).match(/<span class="pb-dato__cifra">[^<]+<\/span>/g) || []).length < (leer(f).match(/<a class="pb-dato"/g) || []).length);
+if (!conDest.length || vacias.length) { console.error(`Datos destacados sin su cifra escrita en ${vacias.join(", ") || "la portada"}: el texto no quedó completo.`); process.exit(1); }
 console.log(`Texto en el HTML${EN ? " (inglés)" : ""}: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados, ${nProv} secciones de las provincias y ${nDest} datos destacados. ` +
   `De los artículos (calculado en ${conArts.length} páginas): ${nPortada} portada, ${nResp} respuestas y ${nPies} pies de fichas.`);

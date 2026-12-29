@@ -53,32 +53,40 @@
       "js": [
         "APOYO_DEST.f-ant-bases",
         "APOYO_DEST.f-desocupacion",
+        "APOYO_DEST.f-homicidios",
         "APOYO_DEST.f-inflacion",
         "APOYO_DEST.f-jueces-federales",
         "APOYO_DEST.f-nacimientos",
         "APOYO_DEST.f-pobreza",
         "APOYO_DEST.f-sin-condena",
-        "FILAS_DEST.f-ant-bases",
-        "FILAS_DEST.f-desocupacion",
-        "FILAS_DEST.f-jueces-federales",
-        "FILAS_DEST.f-nacimientos",
-        "FILAS_DEST.f-petroleo",
-        "FILAS_DEST.f-pobreza",
-        "FILAS_DEST.f-sin-condena",
+        "PIE_DEST.f-ant-bases",
+        "PIE_DEST.f-desocupacion",
+        "PIE_DEST.f-homicidios",
+        "PIE_DEST.f-inflacion",
+        "PIE_DEST.f-jueces-federales",
+        "PIE_DEST.f-nacimientos",
+        "PIE_DEST.f-petroleo",
+        "PIE_DEST.f-pobreza",
+        "PIE_DEST.f-sin-condena",
         "RANGO_DEST.f-combustibles",
         "RANGO_DEST.f-esperanza",
-        "RANGO_DEST.f-homicidios",
         "RANGO_DEST.f-salarios",
+        "destacados.ctx",
         "destacados.cuenta",
+        "destacados.inflacion",
         "destacados.jueces",
+        "destacados.medio",
         "destacados.nacimientos",
         "destacados.nom",
         "destacados.petroleo",
         "destacados.petroleoTit",
+        "destacados.pobreza",
         "destacados.rango",
         "destacados.rango_frase",
+        "destacados.record",
         "destacados.resto",
-        "destacados.rotulo"
+        "destacados.rotulo",
+        "destacados.rubro"
       ],
       "textos": [
         [
@@ -1816,6 +1824,14 @@
   },
   "comun_patrones": [
     [
+      "(\\d+) temas",
+      "$1 topics"
+    ],
+    [
+      "1 tema",
+      "1 topic"
+    ],
+    [
       "PBI por habitante de la Argentina como % del de Europa occidental, (\\d{4}) a (\\d{4})",
       "Argentina's GDP per person as a percentage of Western Europe's, $1 through $2"
     ],
@@ -1853,6 +1869,8 @@
     ]
   ],
   "comun": {
+    "Se actualiza cada mes": "Updated monthly",
+    "Se actualiza cada año": "Updated yearly",
     "¿Cómo se compara tu provincia con el país?": "How does your province compare with the country?",
     "Provincia": "Province",
     "Todo el país": "Argentina",

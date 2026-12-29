@@ -3,7 +3,8 @@
 // corra de costado. 320 es el ancho del zoom del 400% que pide WCAG 2.2 (criterio 1.4.10, "Reflow"). Si una se corre, dice qué elementos
 // se salen (los que están dentro de algo con su propio desplazamiento, como las filas de píldoras, no cuentan).
 // No la corre la actualización mensual: se corre a mano después de un cambio de diseño (datina.css, la plantilla o textos largos nuevos).
-// Uso: node scripts/prueba_320.mjs [ancho1,ancho2]   (Node 22 o más y Google Chrome. Otra ruta de Chrome: variable CHROME)
+// Con --parte k/n mide una de cada n páginas, para repartirla en varias corridas a la vez (28 de diciembre de 2026, con el inglés pasó de 20 minutos).
+// Uso: node scripts/prueba_320.mjs [ancho1,ancho2] [--parte k/n]   (Node 22 o más y Google Chrome. Otra ruta de Chrome: variable CHROME)
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
@@ -11,7 +12,8 @@ import { fileURLToPath } from "node:url";
 import { abrirChrome } from "./cdp.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
-const ANCHOS = (process.argv[2] || "320,360,390").split(",").map(Number);
+const [K, N] = (/^\d+\/\d+$/.test(process.argv[process.argv.indexOf("--parte") + 1] || "") && process.argv.includes("--parte") ? process.argv[process.argv.indexOf("--parte") + 1] : "1/1").split("/").map(Number);
+const ANCHOS = (/^\d/.test(process.argv[2] || "") ? process.argv[2] : "320,360,390").split(",").map(Number);
 const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".geojson": "application/json", ".csv": "text/csv; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml"};
 const servidor = createServer((req, res) => {
@@ -29,7 +31,7 @@ const B = `http://127.0.0.1:${servidor.address().port}/`;
 // de las 24 páginas fijas de las provincias (D3) se mide una: son la misma página
 const PAGINAS = [...readdirSync(SITIO).filter(f => f.endsWith(".html") && f !== "emprendedores.html" && (!f.startsWith("provincia-") || f === "provincia-neuquen.html") && (!/^(pobreza|salarios)-en-/.test(f) || ["pobreza-en-chaco.html", "salarios-en-neuquen.html"].includes(f))).sort(), "relaciones.html?v=tabla", "pobreza/index.html",
   // las páginas en inglés (docs/roadmap/INGLES.md), desde el 28 de noviembre de 2026
-  ...(existsSync(join(SITIO, "en")) ? readdirSync(join(SITIO, "en")).filter(f => f.endsWith(".html")).sort().map(f => "en/" + f) : [])];
+  ...(existsSync(join(SITIO, "en")) ? readdirSync(join(SITIO, "en")).filter(f => f.endsWith(".html")).sort().map(f => "en/" + f) : [])].filter((f, i) => i % N === K - 1);
 // los elementos que corren la página: los que pasan el borde derecho sin estar dentro de algo con su propio desplazamiento o recortado
 const MEDIR = `(() => { const d = document.documentElement, fuera = [];
   if (d.scrollWidth <= d.clientWidth + 1) return JSON.stringify({sobra: 0, fuera});

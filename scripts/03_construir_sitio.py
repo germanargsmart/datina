@@ -1269,6 +1269,11 @@ for marca, valor in {"/*ICONOS*/{}": ICONOS, "/*SEC_ICONO*/{}": SEC_ICONO, "/*SI
     assert marca in js, marca
     js = js.replace(marca, json.dumps(valor, ensure_ascii=False))
 (SITIO / "datina.css").write_text(css, encoding="utf-8", newline="\n")
+# la portada, opción B (28 de diciembre de 2026): sus estilos y las pestañas de los temas, que pide solo la portada (pagina(), abajo)
+CSS_PORTADA = (RAIZ / "scripts" / "portada-b.css").read_text(encoding="utf-8")
+JS_PORTADA = achicar_js.achicar((RAIZ / "scripts" / "portada-b.js").read_text(encoding="utf-8"))
+(SITIO / "portada-b.css").write_text(CSS_PORTADA, encoding="utf-8", newline="\n")
+(SITIO / "portada-b.js").write_text(JS_PORTADA, encoding="utf-8", newline="\n")
 # D2 (4 de noviembre de 2026): lo que se publica va sin comentarios ni sangría. Las comprobaciones de abajo siguen leyendo `js`, el código entero
 JS_SITIO = achicar_js.achicar(js)
 (SITIO / "datina.js").write_text(JS_SITIO, encoding="utf-8", newline="\n")
@@ -2019,31 +2024,37 @@ _LUPA_ICO = ('<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hi
 _menu = (f'<button type="button" class="menu-buscar" data-abre-lupa>{_LUPA_ICO}<span>Buscar datos, temas, provincias</span></button>'
          + "".join(f'<details class="menu-parte" name="mp-partes"><summary>{e(n)}{_FLECHA}</summary><div class="menu-parte-cont">{contenido_menu(m, "mp")}</div></details>'
                    for m, n in _PARTES))
-# Los temas de la portada (etapa 36): cada grupo con sus secciones (ícono, nombre y pregunta corta). Hasta el 2 de diciembre de 2026, debajo de
-# una categoría iban sus otras secciones (Migraciones, Sector privado, Petróleo y gas...): ese día el autor pidió sacarlas de la portada, y siguen
-# en los menús, en el pie y en la fila de su categoría. Desde la etapa 39 los escribe el constructor: van justo debajo de lo azul y, si los pusiera datina.js al llegar, Artículos saltaba
-# hacia abajo. Cada grupo es una columna (hasta el 11 de octubre de 2026, "Y además" iba debajo del grupo con menos secciones)
+# Los temas de la portada: desde el 28 de diciembre de 2026 (portada opción B, diseño del autor), un solo bloque con un riel de pestañas, una por
+# grupo, y al lado sus temas (ícono, nombre y pregunta corta). Los enlaces de los cinco grupos están siempre en el HTML: scripts/portada-b.js
+# esconde los que no son del grupo elegido, y sin JavaScript se ven todos. El título de cada grupo conserva su id (tg-economia), al que llevan los
+# menús y las migas. Los subtemas (Migraciones, Sector privado...) siguen solo en los menús, en el pie y en la fila de su categoría (pedido del
+# autor del 2 de diciembre de 2026). Los escribe el constructor: si los pusiera datina.js al llegar, lo de abajo saltaría
 _SEC = {s[0]: s for s in SECCIONES}
+
+
+def _caja_home(ico, grande=False):
+    return f'<span class="pb-caja{" pb-caja--g" if grande else ""}">{icono_svg(ico)}</span>'
 
 
 def _tema_portada(it):
     nom, subs = it if isinstance(it, tuple) else (None, [it])
     s = _SEC[subs[0]]
-    ico = icono_svg(SEC_ICONO[s[0]]).replace('class="iso ', 'class="iso tg-ico ', 1)
     # Fase 2, paso 2: si la entrada de la categoría no se llama como ella (Economía: Precios y actividad), el tema lleva el nombre de su
     # página, como en los menús
     cat = bool(nom and nom != s[1])
-    return (f'<li class="tg-item"><a class="tg-link" href="{url_pagina(s[0])}">{ico}<span class="tg-txt">'
-            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span class="tg-preg">{e(s[7] or s[2])}</span></span></a></li>')
+    return (f'<a class="pb-item" href="{url_pagina(s[0])}">{_caja_home(SEC_ICONO[s[0]], True)}<span class="pb-item__txt">'
+            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span>{e(s[7] or s[2])}</span></span></a>')
 
 
-_grupo_portada = lambda g, n, items: (f'<section class="tg tg-{g}" aria-labelledby="tg-{g}"><h3 class="tg-tit" id="tg-{g}">{e(n)}</h3>'
-                                      '<ul class="tg-lista">' + "".join(_tema_portada(it) for it in items) + "</ul></section>")
-# cuatro columnas: desde el 12 de diciembre de 2026 hay cinco grupos, y el quinto (Cultura y deportes) va debajo de la columna con menos temas
-_cols_portada = [[x] for x in GRUPOS[:4]]
-for _x in GRUPOS[4:]:
-    min(_cols_portada, key=lambda c: sum(len(_secs_de(it[2])) for it in c)).append(_x)
-_temas_portada = "".join(f'<div class="tg-col">{"".join(_grupo_portada(*x) for x in c)}</div>' for c in _cols_portada)
+def _tab_portada(k, g, n, items):
+    return (f'<button class="pb-temas__tab" type="button" role="tab" id="pb-tab-{g}" aria-controls="pb-tema-{g}" aria-selected="{"false" if k else "true"}">'
+            f'<span>{e(n)}</span><small aria-hidden="true">{len(items)}</small><span class="solo-lector">{len(items)} tema{"" if len(items) == 1 else "s"}</span></button>')
+
+
+_temas_portada = ('<div class="pb-temas__riel" role="tablist" aria-labelledby="sec-titulo" aria-orientation="vertical">'
+                  + "".join(_tab_portada(k, *x) for k, x in enumerate(GRUPOS)) + '</div><div class="pb-temas__detalle">'
+                  + "".join(f'<div class="pb-tema" role="tabpanel" id="pb-tema-{g}" aria-labelledby="pb-tab-{g}"><h3 class="pb-tema__tit" id="tg-{g}">{e(n)}</h3>'
+                            f'<div class="pb-tema__lista">{"".join(_tema_portada(it) for it in items)}</div></div>' for g, n, items in GRUPOS) + "</div>")
 
 # ---------- la portada de la Fase 2 (paso 2, diseño aprobado por el autor el 23 de octubre de 2026, docs/rediseno_fase2.md) ----------
 # Preguntas de ejemplo del buscador (EJEMPLOS, arriba): cada una lleva a su ficha, y tiene que seguir en la lista del buscador
@@ -2075,9 +2086,12 @@ for _g, _id in DESTACADOS:
     assert f'"{_id}":' in _clave_js, f"{_id}: el dato destacado necesita una cifra destacada (CLAVE)"
     assert _id not in TEXTO_ANTES and _ficha[_id][2], f"{_id}: no puede ser un dato destacado o le falta la pregunta fija"
     assert GRUPO_DE[_ficha[_id][1]][0] == _g, f"{_id}: no es del grupo {_g}"
-_destacados = "".join(f'<a class="tarjeta destacado" href="{url_pagina(UBIC[i])}#{i}" data-clave="{i}" data-grupo="{g}"><span class="c-lab">{e(_nombre_grupo[g])}</span>'
-                      f'<span class="c-preg">{e(_PREG_DEST[i])}</span><span class="c-num"></span><span class="c-pie"><span class="c-txt"></span><span class="c-rango"></span></span></a>'
-                      for g, i in DESTACADOS)
+# Desde el 28 de diciembre de 2026 (portada opción B), tres páginas de cuatro fichas con cinco lugares: el grupo y la fecha, la pregunta, la cifra, el
+# contexto y el pie, un gráfico chico. La fecha, la cifra, el contexto y el pie los calcula datina.js y los deja escritos texto_en_html.mjs
+_destacados = "".join('<div class="pb-tanda">' + "".join(
+    f'<a class="pb-dato" href="{url_pagina(UBIC[i])}#{i}" data-clave="{i}"><span class="pb-dato__meta"><span class="pb-etq pb-etq--azul">{e(_nombre_grupo[g])}</span>'
+    f'<span class="pb-etq pb-etq--gris pb-dato__fecha"></span></span><h3 class="pb-dato__preg">{e(_PREG_DEST[i])}</h3><span class="pb-dato__cifra"></span>'
+    '<p class="pb-dato__ctx"></p><span class="pb-pie"></span></a>' for g, i in DESTACADOS[k:k + 4]) + "</div>" for k in range(0, len(DESTACADOS), 4))
 # La página de datos destacados (segunda fase del brief de pulido, 6 de noviembre de 2026): la cifra destacada de cada ficha de los cuatro grupos de temas, en
 # el orden de GRUPOS y de la página de cada tema. Respuestas del autor de ese día: una sola columna, sin tarjetas, el grupo una vez como título y en cada dato
 # su tema, con la pregunta de su ficha. Los doce de la portada llevan la misma pregunta que allá, para que un dato no tenga dos. Las fichas sin cifra
@@ -2109,17 +2123,31 @@ _datos_destacados = (f'<div class="conmutador dd-grupos" role="group" aria-label
 # Provincias ya no va en la portada (3 de diciembre de 2026, pedido del autor: "ya está en el mapa, queda muy redundante"). Fue una
 # lista de las 24 jurisdicciones con su bandera, del 2 al 3 de diciembre por región y el 3 con la silueta de cada una. A cada perfil se
 # llega desde el mapa de la portada y, con el teclado (que saltea el mapa), desde el menú Provincias de la barra
-# Historias con datos: los tres artículos los agrega datina.js (el de la relación más marcada primero, regla aprobada el 5 de octubre de
-# 2026) antes de las piezas del Laboratorio con página propia, que escribe el constructor
-_historias_home = "".join(f'<a class="tarjeta art-card" href="{i}"><span class="art-ico">{icono_svg(ico)}</span><span class="art-txt">'
-                          f'<b>{e(html.unescape(t))}</b><small>Laboratorio</small></span></a>' for i, ico, t, _ in PIEZAS)
-# Herramientas: Consultas con IA y las del menú, en su orden, con el mismo dibujo que las tarjetas de antes (las armaba datina.js). Desde
-# la etapa 6 del plan de mejora Ordenar las 24 y Departamentos están en Provincias (arriba), el Diagnóstico educativo en Educación y el
-# consultor de pobreza en Pobreza y hogares
+# Historias con datos: seis tarjetas desde el 28 de diciembre de 2026 (portada opción B). Los tres primeros artículos los agrega texto_en_html.mjs (el
+# de la relación más marcada primero, regla aprobada el 5 de octubre de 2026) y después van, escritos acá, las piezas del Laboratorio con página
+# propia y dos artículos elegidos por el autor (HISTORIAS_FIJAS, que scripts/partes/articulos.js no repite entre los tres primeros). Cada una
+# lleva su tema arriba y abajo cada cuánto se actualiza. La misma tarjeta está en tarjetaHome de scripts/partes/articulos.js
+HISTORIAS_FIJAS = ["a-salario-real", "a-nombres-provincias"]
+
+
+def _tarjeta_historia(p, ico, etiqueta, titulo, nota="", vt=""):
+    return (f'<a class="pb-historia" href="{url_pagina(p)}">{_caja_home(ico)}<span class="pb-historia__txt"><span class="pb-etq pb-etq--azul">{e(etiqueta)}</span>'
+            f'<b{vt}>{e(titulo)}</b>{f"<small>{e(nota)}</small>" if nota else ""}</span></a>')
+
+
+_FREC_ART = {i: frec for i, frec, _ in _ARTS_JS}
+_historias_home = ("".join(_tarjeta_historia(i, ico, "Laboratorio", html.unescape(t)) for i, ico, t, _ in PIEZAS)
+                   + "".join(_tarjeta_historia(i, _NOTA_DE[i][0], _SEC[_NOTA_DE[i][1]][1], _NOTA_DE[i][2], _FREC_ART[i].rstrip("."),
+                                               f' style="view-transition-name:t-{i}"') for i in HISTORIAS_FIJAS))
+_js_articulos = (RAIZ / "scripts" / "partes" / "articulos.js").read_text(encoding="utf-8")
+assert f"const HISTORIAS_FIJAS = {json.dumps(HISTORIAS_FIJAS)};" in _js_articulos, "HISTORIAS_FIJAS no es la misma en 03 y en scripts/partes/articulos.js"
+
+
+# Herramientas: Consultas con IA y las del menú, en su orden. Desde la etapa 6 del plan de mejora Ordenar las 24 y Departamentos están en Provincias
+# (arriba), el Diagnóstico educativo en Educación y el consultor de pobreza en Pobreza y hogares
 def _tarjeta_herr(p):
-    titulo, preg, ico = _SEC[p][1], _SEC[p][7] or _SEC[p][2], SEC_ICONO[p]
-    return (f'<a class="tarjeta sec-tarjeta herr" href="{url_menu(p)}">{icono_svg(ico).replace(chr(34) + "iso ", chr(34) + "iso sec-ico ", 1)}'
-            f'<span class="sec-tipo">Herramienta</span><b style="view-transition-name:t-{p}">{e(titulo)}</b><span class="sec-preg">{e(preg)}</span></a>')
+    return (f'<a class="pb-herr" href="{url_menu(p)}">{_caja_home(SEC_ICONO[p])}<b style="view-transition-name:t-{p}">{e(_SEC[p][1])}</b>'
+            f'<span>{e(_SEC[p][7] or _SEC[p][2])}</span></a>')
 
 
 _herramientas_home = "".join(_tarjeta_herr(p) for p in [q for q, m in FUERA_DE_MENU.items() if m == "herramientas"]
@@ -2127,7 +2155,7 @@ _herramientas_home = "".join(_tarjeta_herr(p) for p in [q for q, m in FUERA_DE_M
 for marca, valor in {"<!--TEMAS-BARRA-->": _barra, "<!--TEMAS-MENU-->": _menu, "<!--GRUPOS-MENU-->": _grupos_menu, "<!--CATALOGO-->": _catalogo,
                      "<!--DESTACADOS-->": _destacados, "<!--DATOS-DESTACADOS-->": _datos_destacados,
                      "<!--HISTORIAS-HOME-->": _historias_home, "<!--HERRAMIENTAS-HOME-->": _herramientas_home,
-                     '<div class="secciones-grid" id="secciones-grid"></div>': f'<div class="secciones-grid" id="secciones-grid">{_temas_portada}</div>'}.items():
+                     "<!--TEMAS-HOME-->": _temas_portada}.items():
     assert base.count(marca) == 1, marca
     base = base.replace(marca, valor)
 # Formularios de contacto y suscripción: los recibía Netlify. Desde el 23 de octubre de 2026 el sitio va a Cloudflare Pages, que no los
@@ -2444,6 +2472,15 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
     for parte_n in PARTES_DE.get(id_, []):  # sus partes de datina.js, antes: datina.js corre cada una en su lugar
         assert h.count('<script src="datina.js?v=') == 1
         h = h.replace('<script src="datina.js?v=', f'<script src="partes/{parte_n}.js?v={PARTES_V[parte_n]}" defer></script>\n<script src="datina.js?v=', 1)
+    if id_ == "inicio":
+        # la portada, opción B: <main> a todo el ancho, con sus estilos después de datina.css y sus pestañas. Si portada-b.js no llega, se ven los cinco temas
+        for _a, _b in [('<main class="envoltura">', '<main class="pb">'),
+                       (f'<link rel="stylesheet" href="datina.css?v={huella(css)}">', f'<link rel="stylesheet" href="datina.css?v={huella(css)}">\n'
+                        f'<link rel="stylesheet" href="portada-b.css?v={huella(CSS_PORTADA)}">'),
+                       ('<script src="datina.js?v=', f'<script src="portada-b.js?v={huella(JS_PORTADA)}" defer onerror="document.documentElement.classList.add(\'pb-abierto\')"></script>\n'
+                        '<script src="datina.js?v=')]:
+            assert h.count(_a) == 1, f"portada: {_a}"
+            h = h.replace(_a, _b, 1)
     if id_ == "404":
         h = h.replace("<head>", '<head>\n<base href="/">\n<meta name="robots" content="noindex">', 1)
     if titulo:
@@ -2770,7 +2807,7 @@ assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", LASTMOD), f"la fecha de actualización
 # Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
 # netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
 # cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
-CACHE_LARGO = (["/datina.css", "/datina.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
+CACHE_LARGO = (["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
                + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
 # Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
 # texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download

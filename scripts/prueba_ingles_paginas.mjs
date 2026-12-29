@@ -216,8 +216,8 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       const ds = [...g.querySelectorAll(".dd-dato")].filter(d => !d.hidden);
       return {clave: ds.map(d => d.querySelector(".c-num").textContent), graf: [], tabla: [String(g.querySelectorAll(".dd-mini svg").length)]}; })()`);
   }
-  if (completo !== "sin-cifras" && await p.eval(`!!document.querySelector(".destacado .c-cifra")`))
-    cifras.destacados = await p.eval(`({clave: "", graf: [...document.querySelectorAll(".destacado .c-cifra, .destacado .c-fila-x")].map(t => t.textContent), tabla: []})`);
+  if (completo !== "sin-cifras" && await p.eval(`!!document.querySelector(".pb-dato__cifra")`))
+    cifras.destacados = await p.eval(`({clave: "", graf: [...document.querySelectorAll(".pb-dato__cifra, .pb-pie b")].map(t => t.textContent), tabla: []})`);
   if (await p.eval(`!!document.getElementById("busca-portada")`)) {
     for (const q of ["salario", "zzqx"]) {
       await p.eval(`(() => { const e = document.getElementById("busca-portada"); e.focus(); e.value = ${JSON.stringify(q)}; e.dispatchEvent(new Event("input", {bubbles: true})); })()`);

@@ -35,7 +35,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
      mismas versiones que daban cdnjs y jsDelivr): si una de esas CDN fallaba o estaba bloqueada, las páginas quedaban vacías -->
 <script src="lib/d3-7.8.5.min.js?v=a029baa963" defer></script>
 <script src="lib/topojson-client-3.1.0.min.js?v=bc057598e8" defer></script>
-<link rel="stylesheet" href="datina.css?v=57296bbf70">
+<link rel="stylesheet" href="datina.css?v=d1572bffb5">
 <link rel="alternate" hreflang="es" href="https://datina.com.ar/petroleo">
 <link rel="alternate" hreflang="en" href="https://datina.com.ar/en/petroleo">
 </head>
@@ -88,8 +88,9 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
 
 <main class="envoltura">
-  <!-- la portada, de arriba abajo (Fase 2, paso 2, diseño aprobado por el autor el 23 de octubre de 2026, docs/rediseno_fase2.md): datos
-       destacados, temas, provincias, historias con datos y herramientas, en el orden de la barra. Lo escribe el constructor -->
+  <!-- la portada, de arriba abajo: datos destacados, temas, historias con datos y herramientas. Desde el 28 de diciembre de 2026, con el diseño
+       "opción B" del autor: los estilos están en scripts/portada-b.css (todo con el prefijo pb-) y las pestañas de los temas en
+       scripts/portada-b.js, que 03 pide solo en la portada, donde este <main> lleva la clase pb. Las fichas las escribe el constructor -->
   
 
   
@@ -323,15 +324,15 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
     <article class="ficha" id="f-empleo-hidro">
       <h2>¿Cuántos asalariados registrados trabajan en la extracción de petróleo y gas?</h2>
-      <p class="ficha-sub">Puestos asalariados registrados del sector privado en la extracción de petróleo y gas y sus servicios, primer trimestre de 2026</p>
+      <p class="ficha-sub">Puestos asalariados registrados del sector privado en la extracción de petróleo y gas y sus servicios, segundo trimestre de 2026</p>
       <div class="conmutador" role="group" aria-label="Vista" data-g="empleo-hidro">
         <button type="button" data-m="prov" aria-pressed="true">Por provincia</button>
         <button type="button" data-m="serie" aria-pressed="false">Evolución del país</button>
       </div>
       <div class="grafico" data-g="empleo-hidro" data-forma="barras" style="--filas:12"></div>
-      <p class="lead" data-t="empleo-hidro">En el primer trimestre de 2026, los puestos asalariados registrados del sector privado en la extracción de petróleo y gas y sus servicios cayeron 10,6% frente al primer trimestre de 2025, en las provincias con dato en los dos trimestres. Neuquén es la provincia con más puestos: 25.154. CABA aparece en el gráfico porque el registro cuenta cada puesto en la provincia donde la empresa declara a sus trabajadores, que puede no ser la del yacimiento.</p>
+      <p class="lead" data-t="empleo-hidro">En el segundo trimestre de 2026, los puestos asalariados registrados del sector privado en la extracción de petróleo y gas y sus servicios cayeron 6,2% frente al segundo trimestre de 2025, en las provincias con dato en los dos trimestres. Neuquén es la provincia con más puestos: 25.355. CABA aparece en el gráfico porque el registro cuenta cada puesto en la provincia donde la empresa declara a sus trabajadores, que puede no ser la del yacimiento.</p>
       <p class="nota" data-t="empleo-hidro-nota">Asalariados registrados del sector privado en la extracción de petróleo y gas y sus servicios (rama 11 de la clasificación de actividades), según el Sistema Integrado Previsional Argentino (SIPA), en promedio del trimestre. El SIPA asigna cada puesto a la provincia donde declara el empleador: por eso CABA, donde tienen sede muchas empresas, aparece con empleo petrolero. Las provincias con pocos puestos no se muestran porque el OEDE no publica esos datos por el secreto estadístico. La serie del país suma las provincias con dato. Los puestos cada 1.000 habitantes usan la población que proyecta el INDEC para 2026, el año del dato.</p>
-      <div class="pie"><span>Fuente: Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA). Se actualiza cada tres meses. El último dato es del primer trimestre de 2026, más atrasado que lo habitual.</span><a href="datos/empleo_construccion_provincias.csv" download>Descargar tabla (CSV)</a><p class="pie-arts"><span>Artículo con este dato:</span><a class="enlace" href="a-vaca-muerta">¿Cuánto creció Vaca Muerta y cuánto le deja a Neuquén?</a></p></div>
+      <div class="pie"><span>Fuente: Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA). Se actualiza cada tres meses.</span><a href="datos/empleo_construccion_provincias.csv" download>Descargar tabla (CSV)</a><p class="pie-arts"><span>Artículo con este dato:</span><a class="enlace" href="a-vaca-muerta">¿Cuánto creció Vaca Muerta y cuánto le deja a Neuquén?</a></p></div>
     </article>
 
     <article class="ficha" id="f-regalias">
@@ -456,8 +457,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="datos/fichas.js?v=3b24fde095" defer></script>
+<script src="datos/fichas.js?v=ba26ae2874" defer></script>
 <script src="partes/petroleo.js?v=7f29e317be" defer></script>
-<script src="datina.js?v=8363948012" defer></script>
+<script src="datina.js?v=cbbae7e977" defer></script>
 </body>
 </html>

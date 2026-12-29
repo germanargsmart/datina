@@ -35,7 +35,7 @@ await p.tamano(1440, 900);
 // qué hacer con cada pedido: fallar (los que contienen un texto de FALLAR) o cambiar datina.js (CAMBIOS: [texto, reemplazo] o, para una parte
 // de datina.js, desde el 25 de noviembre de 2026, [texto, reemplazo, "partes/articulos.js"] o la de otra página)
 let FALLAR = [], CAMBIOS = [], CORTAR = [];
-await p.send("Fetch.enable", {patterns: [{urlPattern: "*datina.js*"}, {urlPattern: "*/partes/*"}, {urlPattern: "*/lib/*"}, {urlPattern: "*/datos/*"}, {urlPattern: "*/encuestas.js*"}]});
+await p.send("Fetch.enable", {patterns: [{urlPattern: "*datina.js*"}, {urlPattern: "*/partes/*"}, {urlPattern: "*/lib/*"}, {urlPattern: "*/datos/*"}, {urlPattern: "*/encuestas.js*"}, {urlPattern: "*/portada-b.js*"}]});
 p.on("Fetch.requestPaused", ev => {
   const u = ev.request.url;
   if (FALLAR.some(f => u.includes(f))) return p.send("Fetch.failRequest", {requestId: ev.requestId, errorReason: "Failed"});
@@ -80,14 +80,21 @@ caso("Gráfico que falla: su aviso", /No se pudo dibujar este gráfico/.test(sin
 caso("Gráfico que falla: los demás se dibujan", r.otros === r.total - 1, `${r.otros} de ${r.total - 1}`);
 caso("Gráfico que falla: la consola lo anota (la prueba de páginas lo ve)", p.errores.some(e => /no se pudo dibujar el gráfico hogares/.test(e)), p.errores.length + " errores");
 
+// 2 bis. sin portada-b.js (28 de diciembre de 2026), los cinco temas de la portada se ven abiertos, con sus 15 enlaces y sin pestañas que no andan
+FALLAR = ["/portada-b.js"];
+await p.ir(BASE + "index.html", 1500);
+r = JSON.parse(await p.eval(`JSON.stringify({enlaces: [...document.querySelectorAll(".pb-temas a.pb-item")].filter(a => a.offsetParent).length, riel: !!document.querySelector(".pb-temas__riel").offsetParent})`));
+caso("Portada sin sus pestañas: los cinco temas abiertos", r.enlaces === 15 && !r.riel, JSON.stringify(r));
+FALLAR = [];
+
 // 3. P2-17: un artículo que falla (a-alquiler-pobreza). Desde el 25 de noviembre de 2026 (plan técnico, fase 5) su código está en
 // sitio/partes/articulos.js, que piden solo las páginas de los artículos: la portada ya no hace sus cuentas (sus tarjetas vienen escritas en
 // el HTML desde el armado) y la consola lo anota en la página del artículo, que es donde corre
 await p.ir(BASE + "index.html", 1500);
-const tarjetasAntes = await p.eval(`[...document.querySelectorAll("#art-grid-home .art-card")].map(a => a.getAttribute("href")).join(" ")`);
+const tarjetasAntes = await p.eval(`[...document.querySelectorAll("#art-grid-home .pb-historia")].map(a => a.getAttribute("href")).join(" ")`);
 CAMBIOS = [["try { a.c = partesArt(a)", 'try { a.c = a.id === "a-alquiler-pobreza" ? null.x : partesArt(a)', "partes/articulos.js"]];
 await p.ir(BASE + "index.html", 1500);
-r = JSON.parse(await p.eval(`JSON.stringify({tarjetas: [...document.querySelectorAll("#art-grid-home .art-card")].map(a => a.getAttribute("href")).join(" "), destacados: [...document.querySelectorAll(".destacado .c-num")].filter(e => e.textContent.trim()).length})`));
+r = JSON.parse(await p.eval(`JSON.stringify({tarjetas: [...document.querySelectorAll("#art-grid-home .pb-historia")].map(a => a.getAttribute("href")).join(" "), destacados: [...document.querySelectorAll(".pb-dato .pb-dato__cifra")].filter(e => e.textContent.trim()).length})`));
 caso("Artículo que falla: la portada sigue (las mismas tarjetas de artículos y los datos destacados)", r.tarjetas.split(" ").length === tarjetasAntes.split(" ").length && r.destacados === 12, "antes " + tarjetasAntes + " | ahora " + r.tarjetas);
 await p.ir(BASE + "a-alquiler-pobreza.html", 1500);
 caso("Artículo que falla: la consola lo anota", p.errores.some(e => /no se pudo armar el artículo a-alquiler-pobreza/.test(e)) && !p.errores.some(e => /^excepción/.test(e)), p.errores.join(" | ").slice(0, 200));
