@@ -1,0 +1,104 @@
+/* Datina: el modo nocturno (28 de diciembre de 2026, paleta A elegida por el autor: gris carbón en todo, también en la portada. docs/roadmap/NOCHE.md).
+   Lo pide solo quien ve el sitio de noche: el guion del <head> (scripts/noche.py) pone data-tema="noche" y escribe el enlace. De día no baja.
+   Casi todo es cambiar el valor de las variables de datina.css, portada-b.css y relaciones.css. Una regla nueva, solo donde de noche cambia el papel.
+   Todo va en @media screen: al imprimir, el sitio es siempre de día. Los colores que lee el código con css("--...") van en hexadecimal, porque D3 y
+   MapLibre no entienden color-mix(). Los colores escritos en el código pasan por tono(), en datina.js. */
+@media screen{
+html[data-tema="noche"]{
+  color-scheme:dark;
+  --bg:#1A1D20; --fondo:#121416; --ink:#E9EBEE; --muted:#AEB5BD; --faint:#7E868F; --faint-texto:#9AA2AB; --line:#2B2F34; --line-suave:#2B2F34;
+  --borde:#363B41; --borde-claro:#4A525A; --superficie:#1F2326; --superficie-2:#22262A; --superficie-3:#2B3035; --superficie-sobre:#22262A; --esqueleto:#22262A;
+  --tinta-bajada:#CDD2D8;
+  --celeste:#74ACDF; --celeste-fuerte:#8FC1EC; --azul:#8FC1EC; --azul-hondo:#B4D6F3;
+  --celeste-suave:#2E3C48; --celeste-suave-2:#35475A; --celeste-velo:color-mix(in srgb,#74ACDF 14%,transparent);
+  --azul-lleno:#74ACDF; --sobre-azul:#0E1012; --sobre-celeste:#0E1012;
+  --cabecera:#1A1D20; --cabecera-velo:rgb(26 29 32 / .92); --cabecera-nada:rgb(26 29 32 / 0); --marco:transparent;
+  --barra-clara:rgb(26 29 32 / .95); --barra-hilo:#363B41;
+  --sol:#F6B40E; --sol-fuerte:#E2A829; --sol-texto:#F3C858; --sol-hondo:#F3C858; --sol-suave:color-mix(in srgb,#F6B40E 18%,transparent); --sol-borde:#D98A4E;
+  --plata:#9AA5B1; --bronce:#C8874B;
+  --bueno:#2DB58C; --bueno-texto:#62CFAB; --bueno-suave:color-mix(in srgb,#2DB58C 25%,transparent);
+  --malo:#EE7A33; --malo-texto:#FF9E63; --malo-suave:color-mix(in srgb,#EE7A33 25%,transparent);
+  --rojo:#F0596B; --rojo-oscuro:#B93A4A; --ocde:#B58AD8; --ocde-suave:#3D3547;
+  --borde-img:rgb(255 255 255 / .28); --borde-cara:rgb(255 255 255 / .22);
+  --tip-fondo:#2B3035; --tip-tinta:#E9EBEE;
+  /* sombras negras y discretas */
+  --sombra-tarjeta:none; --sombra-panel:0 18px 30px rgb(0 0 0 / .45); --sombra-menu:0 24px 48px -12px rgb(0 0 0 / .6); --sombra-boton:0 1px 3px rgb(0 0 0 / .5);
+  --sombra-icono:none; --sombra-icono-adentro:none;
+  /* los menús en cajas y los velos */
+  --panel-menu:#1F2326; --pildora-fondo:transparent; --velo-dialogo:rgb(0 0 0 / .6); --velo-menu:rgb(0 0 0 / .55);
+  --mx-linea:#2B2F34; --mx-chev:#7B838C; --mx-eje:rgb(255 255 255 / .16); --mx-punto:#5F86A8; --mx-halo:#262A2F; --ic-relleno:#3F5668;
+  --mx-relieve:#2B3035; --mx-tarjeta:#262A2F; --mx-tarjeta-sobre:#2E3338;
+  --vidrio-temas:rgb(31 35 38 / .9); --vidrio-temas-brillo:none; --hilo-vidrio:#363B41; --luz-vidrio:rgb(255 255 255 / .06);
+  --vidrio-menu:rgb(26 29 32 / .92); --tarjeta-mapa:rgb(34 38 42 / .95);
+  /* Rutas comerciales y Migración interna: las vías, más claras sobre el mapa oscuro. Los países que compran, de menos a más, del fondo al celeste */
+  --rt-mar:#5AA5E0; --rt-tierra:#E39A4A; --rt-avion:#3FBCC0; --rt-oceano:#15181A; --rt-suelo:#2B2F34; --rt-borde:#454C54; --rt-costa:#0E1012; --rt-arg:#8A6A1C;
+  --rt-nodo:#E9EBEE; --rt-compra-1:#30363C; --rt-compra-2:#4D7596; --rt-oceano-nombre:#8E9AA6;
+  --rt-cos-1:#34414D; --rt-cos-2:#456179; --rt-cos-3:#5788B2; --rt-cos-4:#7DB2E0; --rt-cos-5:#C6E1F8;
+  --mu-gana-claro:#2C343B; --mu-pierde-claro:#383228; --mu-pierde:#D79A2E; --mu-pierde-texto:#F0B860; --mu-celda:#22262A; --mu-llega:#5AA5E0; --mu-va:#E39A4A;
+  --mu-neutro:#C4CAD1; --mu-trama-fondo:#22262A; --mu-trama-linea:#4A525A;
+  --mu-pob-1:#E39A4A; --mu-pob-2:#94682C; --mu-pob-3:#34414D; --mu-pob-4:#456179; --mu-pob-5:#5F97C8; --mu-pob-6:#B4D6F3;
+  --mu-viv-1:#283335; --mu-viv-2:#2F4A4C; --mu-viv-3:#35686A; --mu-viv-4:#3E8E90; --mu-viv-5:#58B8BA; --mu-viv-6:#A9E5E4;
+  /* Rutas y Trenes, en Movilidad */
+  --tt-mar:#15181A; --tt-vecino:#1F2326; --tt-frontera:#363B41; --tt-limite:#454C54; --tt-pasa:#33414E; --tt-ruta:#5E93C4;
+}
+/* la barra sobre el fondo oscuro no se distingue de la página sin un hilo */
+html[data-tema="noche"] .barra:not(.clara){box-shadow:0 1px 0 var(--barra-hilo)}
+/* el botón principal de la portada, lleno de celeste */
+html[data-tema="noche"] .en-azul :is(.boton.principal,.boton[aria-pressed="true"]){--b-fondo:var(--azul-lleno);--b-tinta:var(--sobre-azul);--b-borde:var(--azul-lleno)}
+html[data-tema="noche"] .tip{border:1px solid #454C54;box-shadow:0 6px 16px rgb(0 0 0 / .4)}
+html[data-tema="noche"] .gorro-brillo{stroke:rgb(255 255 255 / .3)}
+/* las provincias de la portada, con el borde del fondo: el blanco de día encandila */
+html[data-tema="noche"] .mapa-fondo .provs :is(path,circle){stroke:var(--cabecera)}
+html[data-tema="noche"] .sol :is(.rayo,.disco){stroke:#85340A}
+html[data-tema="noche"] .sol .pupila{fill:#85340A}
+/* el paisaje del pie: el mismo grabado, con el papel blanco convertido en noche */
+html[data-tema="noche"] .pie-paisaje img{filter:invert(1) hue-rotate(180deg) brightness(.92);mix-blend-mode:lighten}
+html[data-tema="noche"] .bandera-grupo,html[data-tema="noche"] .mu-nodo .aro{stroke:rgb(255 255 255 / .35)}
+html[data-tema="noche"] .mu-flag,html[data-tema="noche"] .rt-flag{box-shadow:0 0 0 1px var(--borde-cara)}
+/* la tabla de quién va a dónde: el celeste más lleno, hasta donde la tinta clara todavía se lee */
+html[data-tema="noche"] .mu-matriz{--celeste-fuerte:#386C97}
+html[data-tema="noche"] .mu-matriz td[data-f]{color:var(--ink)}
+/* el mapa de las escuelas y los hospitales: el del IGN, oscurecido. El satélite no se toca */
+html[data-tema="noche"] .est-claro{filter:invert(1) hue-rotate(180deg) brightness(1.15) contrast(.85)}
+html[data-tema="noche"] :is(.leaflet-tooltip,.leaflet-popup-content-wrapper,.leaflet-popup-tip){color:var(--ink);background:var(--superficie-3);border-color:var(--borde)}
+html[data-tema="noche"] .leaflet-tooltip-top::before{border-top-color:var(--superficie-3)}
+html[data-tema="noche"] .leaflet-container .leaflet-control-attribution{background:rgb(26 29 32 / .8)}
+/* las claves escritas en la página de los gráficos que usan el celeste de las series (css("--celeste") en datina.js) */
+html[data-tema="noche"] .pol-ley{--celeste:#4F8DC4}
+/* lo mismo donde el celeste y el celeste fuerte son dos cosas distintas: las encuestas (Latinobarómetro y el CONICET) y cómo llegó cada gobierno */
+html[data-tema="noche"]{--sd-lb:#4F8DC4}
+html[data-tema="noche"] .gb{--gb-electores:#4F8DC4}
+/* los créditos del mapa de Rutas: MapLibre los trae en una pastilla blanca */
+html[data-tema="noche"] .maplibregl-ctrl.maplibregl-ctrl-attrib{color:var(--muted);background:var(--superficie-3)}
+html[data-tema="noche"] .maplibregl-ctrl-attrib a{color:var(--muted)}
+html[data-tema="noche"] .maplibregl-ctrl-attrib-button{background-color:transparent;filter:invert(1)}
+
+/* la portada, opción B (portada-b.css) */
+html[data-tema="noche"] .pb{
+  --pb-azul-claro:#547795; --pb-tinta:#E9EBEE; --pb-texto-2:#AEB5BD; --pb-fondo:#121416; --pb-sup:#1A1D20; --pb-sup-2:#262A2F; --pb-borde:#363B41; --pb-linea:#2B2F34;
+  --pb-pista:#2B3035; --pb-ok-fondo:color-mix(in srgb,#2DB58C 20%,transparent); --pb-ok-texto:#62CFAB; --pb-sol-trazo:#E2A829; --pb-sol-fondo:color-mix(in srgb,#F6B40E 18%,transparent);
+  --pb-vidrio:rgb(255 255 255 / .05); --pb-vidrio-borde:#454C54; --pb-vidrio-luz:transparent; --pb-prim-fondo:color-mix(in srgb,#74ACDF 14%,transparent);
+  --pb-prim-borde:color-mix(in srgb,#74ACDF 45%,transparent); --pb-temas-fondo:#1F2326; --pb-panel:rgb(26 29 32 / .72); --pb-panel-borde:#363B41; --pb-panel-linea:#363B41;
+  --pb-riel:rgb(43 48 53 / .8); --pb-tab-fondo:#74ACDF; --pb-tab-tinta:#0E1012;
+}
+html[data-tema="noche"] .pb-temas__luz--azul{opacity:.16}
+html[data-tema="noche"] .pb-temas__luz--sol{opacity:.12}
+html[data-tema="noche"] .pb-temas__luz--blanca{display:none}
+
+/* la ventaja entre dos clubes (Deportes): con la opacidad del día, el celeste y el gris quedaban casi iguales sobre el fondo oscuro */
+html[data-tema="noche"] .hc-ley .hc-sw-a,html[data-tema="noche"] .hc-area-a{opacity:.7}
+html[data-tema="noche"] .hc-ley .hc-sw-b,html[data-tema="noche"] .hc-area-b{opacity:.45}
+
+/* el Explorador de relaciones (relaciones.css) */
+html[data-tema="noche"] .rx{--rx-error-fondo:color-mix(in srgb,#F0596B 18%,transparent)}
+}
+
+/* al imprimir desde el modo nocturno: la página vuelve sola a los colores de día, y los gráficos, que ya están dibujados con los de noche, se dan
+   vuelta (el fondo oscuro pasa a blanco y cada color conserva su tono) */
+@media print{
+html[data-tema="noche"] .grafico svg{
+  --bg:#000; --ink:#E9EBEE; --muted:#AEB5BD; --faint:#7B838C; --faint-texto:#9AA2AB; --line:#2B2F34; --borde:#363B41; --superficie:#1F2326; --superficie-2:#22262A;
+  --superficie-3:#2B3035; --tinta-bajada:#CDD2D8; --celeste:#74ACDF; --celeste-fuerte:#8FC1EC; --azul:#8FC1EC; --azul-hondo:#B4D6F3; --celeste-suave:#2E3C48; --sol:#F6B40E;
+  --sol-texto:#F3C858; --bueno-texto:#62CFAB; --malo-texto:#FF9E63; --rojo:#F0596B; --ocde:#B58AD8;
+  filter:invert(1) hue-rotate(180deg)}
+}

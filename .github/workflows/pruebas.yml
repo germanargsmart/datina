@@ -109,3 +109,20 @@ jobs:
       - name: Version de Chrome
         run: google-chrome --version
       - run: node scripts/prueba_ingles_paginas.mjs --parte ${{ matrix.parte }}
+  # el modo nocturno (docs/roadmap/NOCHE.md, 29 de diciembre de 2026): cada pagina con el sistema en modo oscuro (el contraste de cada texto, los
+  # fondos blancos que queden, el boton y la imagen descargada). Con "noche": false en datos/manual/sitio.json no hay nada que probar
+  noche:
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ["1/2", "2/2"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Version de Chrome
+        run: google-chrome --version
+      - run: node scripts/prueba_noche.mjs --parte ${{ matrix.parte }}

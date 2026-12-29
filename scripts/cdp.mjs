@@ -47,7 +47,12 @@ async function conectar(url) {
     if (m.id && pend.has(m.id)) { const { ok, mal } = pend.get(m.id); pend.delete(m.id); m.error ? mal(new Error(m.error.message)) : ok(m.result); }
     else if (m.method) (oyentes.get(m.method) || []).forEach(f => f(m.params));
   };
-  const send = (method, params = {}) => new Promise((ok, mal) => { const i = ++n; pend.set(i, { ok, mal }); ws.send(JSON.stringify({ id: i, method, params })); });
+  const manda = (method, params = {}) => new Promise((ok, mal) => { const i = ++n; pend.set(i, { ok, mal }); ws.send(JSON.stringify({ id: i, method, params })); });
+  // siempre de día (28 de diciembre de 2026, docs/roadmap/NOCHE.md): con la computadora en modo oscuro, Chrome le pide a la página los colores de noche, y
+  // el armado y las pruebas darían distinto en cada máquina. Cada pedido de medios lleva el tema claro, salvo que quien llama pida el oscuro
+  const TEMA = "prefers-color-scheme";
+  const send = (method, params = {}) => manda(method, method !== "Emulation.setEmulatedMedia" || params.features?.some(f => f.name === TEMA) ? params
+    : { ...params, features: [...(params.features || []), { name: TEMA, value: "light" }] });
   const on = (ev, f) => { if (!oyentes.has(ev)) oyentes.set(ev, []); oyentes.get(ev).push(f); };
   const errores = [];
   on("Runtime.exceptionThrown", p => errores.push("excepción: " + (p.exceptionDetails.exception?.description || p.exceptionDetails.text)));
@@ -59,6 +64,7 @@ async function conectar(url) {
   let cargada = () => {};
   on("Page.loadEventFired", () => cargada());
   await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
+  await send("Emulation.setEmulatedMedia");
   const pag = {
     send, errores, on,
     async tamano(ancho, alto) {

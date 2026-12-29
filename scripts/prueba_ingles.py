@@ -27,6 +27,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import ingles  # noqa: E402
 import ingles_listas  # noqa: E402
+import noche  # noqa: E402
 
 SITIO = RAIZ / "sitio"
 # regla 2 de INGLES.md: palabras y giros que no se usan
@@ -242,8 +243,8 @@ def controles(problemas):
                     problemas.append(f"{nombre}: frenó por otra cosa: {str(e)[:200]}")
         # los créditos de las imágenes de Sobre nosotros, el calendario de Usar los datos y la 404 (29 de diciembre de 2026): con los de hoy pasan, y
         # frenan con un autor o una licencia de forma nueva, con otra forma de línea, con una ficha del calendario sin su pregunta y sin el <base> de la 404
-        # (sin el botón del idioma, que 03 pone después del inglés)
-        nos, conf_nos = re.sub(r'<a class="idioma-btn".*?</a>', "", (SITIO / "nosotros.html").read_text(encoding="utf-8"), flags=re.S), T["paginas"]["nosotros"]
+        # (sin los botones del idioma y del modo nocturno, que 03 pone después del inglés)
+        nos, conf_nos = re.sub(r'<a class="idioma-btn".*?</a>', "", noche.PUESTO.sub("", (SITIO / "nosotros.html").read_text(encoding="utf-8")), flags=re.S), T["paginas"]["nosotros"]
         una = re.search(r'<li>([^<]+): <a href="[^"]+" target="_blank" rel="noopener">([^<]+)</a>, ', nos)
         otro = lambda x: nos.replace(una[0], x, 1)
         sin_cal = {**T, "fichas": {**T["fichas"], "f-emae": {k: v for k, v in T["fichas"]["f-emae"].items() if k != "h2"}}}
