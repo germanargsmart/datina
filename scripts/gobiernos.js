@@ -51,7 +51,7 @@
     cambio: "¿Cómo cambió el Estado?",
     queParte: "Qué parte del Estado",
     congSub: (n, a, b, anios) => `${mayus(NUM[n])} veces entre ${a} y ${b}. En total, unos ${anios} años`,
-    congLey: "Cinco cierres siguieron a golpes de Estado. El de 1962, en gris, fue un receso por decreto de Guido. El nombre es el del gobierno que empezó en ese momento. Cada cierre se cuenta hasta el día en que la nueva Cámara de Diputados eligió presidente.",
+    congLey: "Cinco cierres siguieron a golpes de Estado. El de 1962, en gris, fue un receso por decreto de Guido. El nombre es el del presidente que gobernaba cuando empezó el cierre o que asumió a los pocos días. Cada cierre se cuenta hasta el día en que la nueva Cámara de Diputados eligió presidente.",
     minSub: (a, hoy, mx) => `Ministerios que fijaba la norma, ${a} a hoy. Hoy son ${hoy} y el máximo fue ${mx}`,
     minLey: "En amarillo, el gobierno elegido en la lista. La cantidad es la de la norma vigente y no siempre coincide con los ministros que asumieron.",
     corSub: (a, mx, b, c) => `Cargos que fijaba la ley, ${a} a hoy. Fueron cinco casi siempre y ${NUM[mx]} entre ${b} y ${c}`,
