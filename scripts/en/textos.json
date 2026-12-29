@@ -13436,7 +13436,7 @@
         ],
         [
           "7e643674",
-          "Where the data come from",
+          "Where the data comes from",
           "a5ba72ea",
           "Homicides, traffic deaths and robberies come from the National Criminal Information System (SNIC) of the Ministry of National Security, by the department where the incident took place. The age of the population comes from the National Registry of Persons (RENAPER), which counts people with a national identity document (DNI) by the address they declared. RENAPER publishes Buenos Aires City without dividing it into comunas, the city's districts. Place of birth and the housing and household indicators come from INDEC's 2022 National Census of Population, Households and Housing, which does separate the city's comunas. Projected population growth comes from the estimates by department that INDEC made from that census and publishes in its API. The share of private schools comes from the Education Secretariat's Official Registry of Schools: it counts sites with regular primary or secondary education, not students, and community or cooperative-run schools do not count as private."
         ],
