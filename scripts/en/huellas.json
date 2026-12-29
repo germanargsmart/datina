@@ -392,7 +392,20 @@
     "CLAVE.f-vias-historia": "40c89c74",
     "CLAVE.f-vias-mapa": "bb408d1a",
     "CLAVE.f-trenes-pasajeros": "03b0f96c",
-    "CLAVE.f-trenes-cargas": "39646c42"
+    "CLAVE.f-trenes-cargas": "39646c42",
+    "pozos.nombre": "28d0bd60",
+    "pozos.nomProv": "60a57d84",
+    "pozos.fecha": "12346fb7",
+    "pozos.tipPozo": "3d309365",
+    "pozos.tipArea": "bd350e06",
+    "CLAVE.f-nombres": "204486e5",
+    "CLAVE.f-carne": "397a8387",
+    "CLAVE.f-vino": "8f2101f4",
+    "CLAVE.f-yerba": "689ab366",
+    "EXTRA.x-nombres-prov": "55398ca1",
+    "SERIE_CIFRA.f-carne": "ae0b3c64",
+    "SERIE_CIFRA.f-vino": "fa9fd4bc",
+    "SERIE_CIFRA.f-yerba": "30f210ec"
   },
   "provincia": {
     "parte": "06b60b1f"
@@ -624,7 +637,7 @@
     "LEAD.centrales": "48258833"
   },
   "petroleo": {
-    "parte": "d05520f2",
+    "parte": "063ecf69",
     "LEAD.petroleo": "06301161",
     "LEAD.gas": "b77e7218",
     "LEAD.hidro-provincias": "4ce115df",
@@ -635,12 +648,7 @@
     "LEAD.reservas": "71013fd5",
     "LEAD.balanza-energetica": "fbe937af",
     "LEAD.mundo-petroleo": "65b09c19",
-    "LEAD.productividad": "ca88a551",
-    "POZOS_TX.nombre": "28d0bd60",
-    "POZOS_TX.nomProv": "60a57d84",
-    "POZOS_TX.fecha": "12346fb7",
-    "POZOS_TX.tipPozo": "3d309365",
-    "POZOS_TX.tipArea": "bd350e06"
+    "LEAD.productividad": "ca88a551"
   },
   "naturaleza": {
     "parte": "9d024f3f",
@@ -699,5 +707,50 @@
   },
   "indice": {
     "parte": "966d5529"
+  },
+  "curiosidades": {
+    "parte": "431cf6b5",
+    "LEAD.precio-consumo": "c4558849",
+    "TX.nombres": "b2482dcd",
+    "TX.carne": "0eca39e1",
+    "TX.vino": "8296e05f",
+    "TX.yerba": "8047b872",
+    "juego.puntos": "2718a20c",
+    "juego.anios": "ed3d8ed2",
+    "juego.kilos": "f68cbf27",
+    "juego.glaciares": "25245487",
+    "juego.preguntas": "20304389",
+    "juego.datos": "f457408d",
+    "juego.ver": "c010b9d5",
+    "juego.respuesta": "a5439feb",
+    "juego.justo": "3f87a93d",
+    "juego.dif": "e5d88208",
+    "juego.ficha": "2d048f42",
+    "tendencias.hora": "985cdd0c",
+    "tendencias.dia": "bd0ed9c4",
+    "tendencias.lengua": "64e12126",
+    "tendencias.trafico": "d6e22ef5",
+    "tendencias.ninguna": "fa9ec9ae",
+    "tendencias.estado": "d5c1cc64",
+    "tendencias.respaldo": "94b3cf0d",
+    "tendencias.actualizado": "53fb49ca",
+    "tendencias.error": "dd825b1f",
+    "tendencias.local": "73feee20"
+  },
+  "laboratorio": {
+    "parte.corte": "44dfd451",
+    "TX.lab-pozos": "7b8dc38b",
+    "TX.lab-cruces": "28be53d9",
+    "laboratorio.cortes": "abdfe4b8",
+    "laboratorio.nomProv": "60a57d84",
+    "laboratorio.nombre": "9a8e0480",
+    "laboratorio.unidad": "4d60222c",
+    "laboratorio.enAnio": "b08e920b",
+    "laboratorio.grafico": "ec62b221",
+    "laboratorio.tip": "b4ee9c33",
+    "laboratorio.bajan": "5102986e"
+  },
+  "corte-suprema": {
+    "parte.corte": "44dfd451"
   }
 }

@@ -6,6 +6,17 @@ EN.cmFrase = {circulatorias: "heart and circulatory diseases", tumores: "tumors"
 infecciosas: "infectious and parasitic diseases", covid: "COVID-19", endocrinas: "diabetes and other endocrine and metabolic diseases",
 digestivas: "digestive diseases", externas: "external causes"};
 EN.dmMin = l => { const e = EN.val(l).replace(/: .+$/, ""); return /^(COPD|COVID|HIV|Chagas|Alzheimer|Parkinson)/.test(e) ? e : e[0].toLowerCase() + e.slice(1); };
+const TIPO_POZO = {"Petróleo": "oil", Gas: "gas", Otro: "other"};
+EN.anotar("TXP:pozos", () => EN.textos("pozos", {
+nombre: (n, cuenca) => `Map of the ${n0(n)} unconventional wells ${cuenca ? "in the Neuquén Basin" : "in Argentina"} over the concession areas`,
+nomProv: nom,
+fecha: p => `${mes(+p.inicio.slice(5, 7))} ${p.inicio.slice(0, 4)}`,
+tipPozo: (p, fecha) => `<b>${p.sigla}</b><br>${p.empresa}<br>${tituloArea(p.area)} area<br>` +
+`${[p.recurso, (TIPO_POZO[p.tipo] ?? EN.val(p.tipo).toLowerCase()) + " well"].filter(Boolean).join(", ")}<br>Started producing in ${fecha}<br>` +
+(p.act ? `In ${per(PG.map_mes)}: ${n0(p.pet_bpd)} barrels of oil and ${n1(p.gas_miles_m3d)} thousand m³ of gas a day` : `No production in ${per(PG.map_mes)}`),
+tipArea: (f, a) => `<b>${tituloArea(f.properties.nombre)}</b>` + (a ? `<br>${a.empresa}<br>In ${PG.areas_anio}: ${kbdF(a.pet_kbd)} thousand barrels of oil ` +
+`and ${n1(a.gas_mmm3d)} million m³ of gas a day` + (a.pct_pet_nc > 0 ? `<br>Unconventional: ${pct(a.pct_pet_nc)} of the oil` : "") : `<br>No production in ${PG.areas_anio}`),
+}));
 EN.anotar("CLAVE", () => {
 const em = R.empleo, SA = R.salarios, INF = R.informalidad, DSO = R.desocupacion, DS = R.desempleo, nv = R.nuevos, RO = R.rotacion;
 return {
@@ -476,6 +487,14 @@ return {
 "of federal judgeships, without a permanent judge"],
 "f-combustibles": [`${n0(R.combustibles.nafta)} pesos`, `a liter was the median price of regular gasoline at the pump in ${per(R.combustibles.mes)}`,
 `a liter of regular gasoline, national median in ${per(R.combustibles.mes)}`],
+...(() => { const cu = R.curiosidades; return {
+"f-nombres": [cu.nena, `and ${cu.varon} were the most popular baby names in ${cu.nom_anio}`, `for girls and ${cu.varon} for boys, nationwide`],
+"f-carne": [`${n1(cu.carne_v)} kg`, `of beef per resident in ${cu.carne_anio}. In ${cu.carne_ini}, it was ${n1(cu.carne_ini_v)} kg`,
+`a year in ${cu.carne_anio}, compared with ${n1(cu.carne_ini_v)} kg in ${cu.carne_ini}`],
+"f-vino": [n0(cu.vino_v), `million liters of wine were sold in Argentina in ${cu.vino_anio}`,
+`million liters in ${cu.vino_anio}, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "less" : "more"} than in ${cu.vino_ini}`],
+"f-yerba": [n1(cu.yerba_v), `million kilograms of yerba mate, the leaves brewed to make a drink called mate, were shipped by mills in ${cu.yerba_anio}`, `million kilograms in ${cu.yerba_anio}, nationwide`],
+}; })(),
 };
 });
 EN.anotar("INDP", () => {
@@ -614,6 +633,8 @@ return {
 })(),
 "x-parque-top": ["f-visitas", n0(R.visitas_parque.top_v), `visits went to ${R.visitas_parque.top.replace(/\((.+)\)$/, (m, p) => `(${EN.lista(p.split(" y ").map(nom))})`)}, ` +
 `the most visited national park in ${R.visitas_parque.ult}`],
+"x-nombres-prov": ["f-nombres", `${R.curiosidades.varon_prov_n} of 24`, `jurisdictions where ${R.curiosidades.varon_prov} was the most popular boys' name in ` +
+`${R.curiosidades.nom_anio}`],
 };
 });
 EN.anotar("FECHA_DD", () => { const ANT = R.antartida; return {
@@ -731,5 +752,8 @@ EN.anotar("SERIE_CIFRA", () => ({
 "f-visitas": "Visits to national parks per year, millions",
 "f-pesca": "Fish and shellfish landed per year, metric tons",
 "f-clima": "Difference between the mean annual temperature and the 1991–2020 average, °C",
+"f-carne": "Beef per resident, kilograms a year",
+"f-vino": "Wine sold in Argentina, million liters a year",
+"f-yerba": "Yerba mate shipped by mills, million kilograms a year",
 }));
 })();

@@ -1129,12 +1129,7 @@
         "LEAD.reservas",
         "LEAD.balanza-energetica",
         "LEAD.mundo-petroleo",
-        "LEAD.productividad",
-        "POZOS_TX.nombre",
-        "POZOS_TX.nomProv",
-        "POZOS_TX.fecha",
-        "POZOS_TX.tipPozo",
-        "POZOS_TX.tipArea"
+        "LEAD.productividad"
       ],
       "textos": [
         [
@@ -1471,6 +1466,246 @@
         [
           "0f389d27",
           "Choose how much weight to give each of seven dimensions, such as health, education or public safety, and the index ranks the 24 jurisdictions with those weights."
+        ]
+      ]
+    },
+    "curiosidades": {
+      "titulo": "Odd facts",
+      "titulo_google": "Baby names, beef, wine and yerba mate in Argentina | Datina",
+      "descripcion": "Odd facts: What names do Argentines give their babies, and how much beef, wine and yerba mate do they consume? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-nombres",
+        "f-carne",
+        "f-vino",
+        "f-yerba",
+        "f-precio-consumo"
+      ],
+      "resumen": [
+        "curiosidades",
+        "precio_consumo",
+        "ytd"
+      ],
+      "js": [
+        "LEAD.precio-consumo",
+        "TX.nombres",
+        "TX.carne",
+        "TX.vino",
+        "TX.yerba",
+        "juego.puntos",
+        "juego.anios",
+        "juego.kilos",
+        "juego.glaciares",
+        "juego.preguntas",
+        "juego.datos",
+        "juego.ver",
+        "juego.respuesta",
+        "juego.justo",
+        "juego.dif",
+        "juego.ficha",
+        "tendencias.hora",
+        "tendencias.dia",
+        "tendencias.lengua",
+        "tendencias.trafico",
+        "tendencias.ninguna",
+        "tendencias.estado",
+        "tendencias.respaldo",
+        "tendencias.actualizado",
+        "tendencias.error",
+        "tendencias.local"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "a9b7ef37",
+          "What names do Argentines give their babies, and how much beef, wine and yerba mate do they consume?"
+        ],
+        [
+          "9f38eb6d",
+          "This page brings together figures on different topics: what people in Argentina are searching for on Google right now, the names they give their babies, how much beef is eaten per resident and how much wine and yerba mate, the dried leaves brewed to make a drink called mate, reach the market. Glaciers and temperature are on the Nature and environment page."
+        ],
+        [
+          "a77c591d",
+          "What are people in Argentina searching for on Google?"
+        ],
+        [
+          "39a0b2a8",
+          "The searches that grew the most in Argentina in the past few hours, newest first, with the news stories that go with them. Searches and headlines appear in Spanish, as Google publishes them. The list updates itself every ten minutes."
+        ],
+        [
+          "e05cee5c",
+          "Loading the searches."
+        ],
+        [
+          "fb445bb9",
+          "Source: Google Trends, trending searches in Argentina. Traffic is approximate: Google publishes it in ranges, such as \"more than 200 searches.\" A trending search is not the most popular one of the day: it is the one that rose the most from its usual level."
+        ],
+        [
+          "707754ba",
+          "What do you think the figure is?"
+        ],
+        [
+          "984ea9f5",
+          "Five figures about Argentina. Move each slider to your answer and press \"Show the figure.\""
+        ]
+      ]
+    },
+    "laboratorio": {
+      "titulo": "Lab",
+      "titulo_google": "Datina's Lab: Argentina in large, detailed charts | Datina",
+      "descripcion": "Large charts made with public data: every justice of Argentina's Supreme Court, every well in Vaca Muerta and the 24 jurisdictions year by year, with their sources.",
+      "fichas": [],
+      "resumen": [
+        "petroleo",
+        "corte"
+      ],
+      "tablas": [],
+      "tablas_mas": {
+        "corte_jueces": [
+          "confirmado"
+        ]
+      },
+      "partes": [
+        "corte"
+      ],
+      "partes_en": [
+        "laboratorio"
+      ],
+      "js": [
+        "TX.lab-pozos",
+        "TX.lab-cruces",
+        "laboratorio.cortes",
+        "laboratorio.nomProv",
+        "laboratorio.nombre",
+        "laboratorio.unidad",
+        "laboratorio.enAnio",
+        "laboratorio.grafico",
+        "laboratorio.tip",
+        "laboratorio.bajan"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "4f6cfbc6",
+          "What does Argentina look like, one data point at a time?"
+        ],
+        [
+          "57b2af8a",
+          "Charts to take your time with, such as the justices of the Supreme Court or every well in Vaca Muerta, the shale formation in the Neuquén Basin. Each one says where its data comes from and links to its chart or its page, with the tables to download."
+        ],
+        [
+          "ca08504c",
+          "Latest"
+        ],
+        [
+          "17a4f46c",
+          "See the full piece"
+        ],
+        [
+          "a0d694a6",
+          "More from the Lab"
+        ],
+        [
+          "19920b65",
+          "See the full chart"
+        ],
+        [
+          "16436014",
+          "See the change year by year in Correlations"
+        ]
+      ]
+    },
+    "corte-suprema": {
+      "titulo": "The Supreme Court",
+      "titulo_google": "Who appointed each justice of Argentina's Supreme Court | Datina",
+      "social": "Which government appointed each justice of Argentina's Supreme Court?",
+      "descripcion": "Every justice of Argentina's Supreme Court since 1863: how long each one served and which government made the appointment, with the makeup of the Court each year and the laws that set the number of justices.",
+      "fichas": [],
+      "resumen": [
+        "corte"
+      ],
+      "tablas": [],
+      "tablas_mas": {
+        "corte_jueces": [
+          "confirmado"
+        ]
+      },
+      "partes": [
+        "corte"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "dd933f01",
+          "See all Lab charts"
         ]
       ]
     }
@@ -1850,7 +2085,20 @@
     "CLAVE.f-vias-historia",
     "CLAVE.f-vias-mapa",
     "CLAVE.f-trenes-pasajeros",
-    "CLAVE.f-trenes-cargas"
+    "CLAVE.f-trenes-cargas",
+    "pozos.nombre",
+    "pozos.nomProv",
+    "pozos.fecha",
+    "pozos.tipPozo",
+    "pozos.tipArea",
+    "CLAVE.f-nombres",
+    "CLAVE.f-carne",
+    "CLAVE.f-vino",
+    "CLAVE.f-yerba",
+    "EXTRA.x-nombres-prov",
+    "SERIE_CIFRA.f-carne",
+    "SERIE_CIFRA.f-vino",
+    "SERIE_CIFRA.f-yerba"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -2002,6 +2250,10 @@
     [
       "La Selección en los Mundiales y en todos sus partidos desde (\\d{4}), los Juegos Olímpicos, los títulos y los clásicos de los clubes, y la temporada de la Liga Profesional\\.",
       "Argentina's men's national soccer team at the World Cup and in all its matches since $1, the Olympic Games, the clubs' titles and rivalries, and the current season of the Liga Profesional, Argentina's top division."
+    ],
+    [
+      "(\\d+) piezas visuales",
+      "$1 large charts"
     ]
   ],
   "comun": {
@@ -2525,7 +2777,10 @@
     "Descargar tabla por departamento (CSV)": "Download table by department (CSV)",
     "Departamento o partido": "Department",
     "Ver todo el mapa": "Show the whole map",
-    "Peso de cada dimensión": "Weight of each dimension"
+    "Peso de cada dimensión": "Weight of each dimension",
+    "No se pudieron cargar las series.": "The series could not be loaded.",
+    "Cargando los datos": "Loading the data",
+    "¿Cuánta carne y yerba consumimos?": "How much beef and yerba mate do Argentines consume?"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -4281,6 +4536,28 @@
       "pensiones_invalidez": "Non-contributory disability pensions per 1,000 residents",
       "auh": "Children with the Universal Child Allowance (AUH) per 100 people under 18",
       "seguro_desempleo": "Unemployment insurance beneficiaries per 1,000 residents"
+    },
+    "f-nombres": {
+      "nombre": "Name as RENAPER publishes it",
+      "mostrar": "Name",
+      "cantidad": "Babies registered"
+    },
+    "f-carne": {
+      "kg_por_habitante": "Beef per resident (kg a year)"
+    },
+    "f-vino": {
+      "hl": "Hectoliters",
+      "millones_litros": "Million liters"
+    },
+    "f-yerba": {
+      "millones_kg": "Million kilograms"
+    },
+    "f-precio-consumo": {
+      "producto": "Product",
+      "precio_real": "Price adjusted for inflation (first year = 100)",
+      "consumo": "Consumption (first year = 100)",
+      "consumo_valor": "Consumption",
+      "consumo_unidad": "Unit of consumption"
     }
   },
   "tal_cual": {
@@ -4431,6 +4708,10 @@
     "f-temporada-goleadores": [
       "jugador",
       "club"
+    ],
+    "f-nombres": [
+      "nombre",
+      "mostrar"
     ]
   },
   "leyes": {
@@ -6313,7 +6594,19 @@
     "RENAPER": "National Registry of Persons (RENAPER)",
     "INDEC, Censo 2022": "INDEC, 2022 census",
     "Padrón Oficial de Establecimientos Educativos, Secretaría de Educación": "Official Registry of Schools, Education Secretariat",
-    "INDEC, estimaciones de población por departamento": "INDEC, population estimates by department"
+    "INDEC, estimaciones de población por departamento": "INDEC, population estimates by department",
+    "carne": "beef",
+    "yerba": "yerba mate",
+    "vino": "wine",
+    "kilos por habitante": "kilograms per resident",
+    "millones de kilos": "million kilograms",
+    "millones de litros": "million liters",
+    "Natalidad": "Birth rate",
+    "nacidos vivos cada 1.000 habitantes": "live births per 1,000 residents",
+    "muertes de menores de 1 año cada 1.000 nacidos vivos, promedio 3 años": "deaths of children under 1 per 1,000 live births, three-year average",
+    "Confirmación de Agustín Pedro Justo, con acuerdo del Senado, en 1932": "Kept in office by Agustín Pedro Justo, with the Senate's consent, in 1932",
+    "Confirmación de Juan Domingo Perón, con acuerdo del Senado, en 1946": "Kept in office by Juan Domingo Perón, with the Senate's consent, in 1946",
+    "Confirmación de Arturo Frondizi, con acuerdo del Senado, en 1958": "Kept in office by Arturo Frondizi, with the Senate's consent, in 1958"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -11088,6 +11381,96 @@
         "1978c2c1",
         "Sources: those of each indicator, listed on the Correlations page (in Spanish)"
       ]
+    },
+    "f-nombres": {
+      "h2": [
+        "e86a3d9e",
+        "What are the most popular baby names?"
+      ],
+      "sub": [
+        "6d94fd65",
+        "The ten names most often registered for babies, by sex, {{curiosidades.nom_anio}}"
+      ],
+      "m.F": [
+        "073c427d",
+        "Girls"
+      ],
+      "m.M": [
+        "98f3eaad",
+        "Boys"
+      ],
+      "fuente": [
+        "69d19616",
+        "Source: National Registry of Persons (RENAPER), frequent first names"
+      ]
+    },
+    "f-carne": {
+      "h2": [
+        "e0bd4b2e",
+        "How much beef does each resident eat?"
+      ],
+      "sub": [
+        "cc21f669",
+        "Beef consumption per resident, in kilograms a year, {{curiosidades.carne_ini}} through {{curiosidades.carne_anio}}"
+      ],
+      "fuente": [
+        "f7d477c0",
+        "Source: Ministry of Economy, sector indicators (SSPMI), with data from the Ministry of Agriculture"
+      ]
+    },
+    "f-vino": {
+      "h2": [
+        "990dfb74",
+        "How much wine is sold in Argentina?"
+      ],
+      "sub": [
+        "758ef1f7",
+        "Wine shipped for sale in Argentina, in millions of liters a year, {{curiosidades.vino_ini}} through {{curiosidades.vino_anio}}"
+      ],
+      "fuente": [
+        "43b865e4",
+        "Source: Ministry of Economy (SSPMI), with data from the National Institute of Viticulture"
+      ]
+    },
+    "f-yerba": {
+      "h2": [
+        "c4fc3252",
+        "How much yerba mate do mills ship each year?"
+      ],
+      "sub": [
+        "dfbc0c11",
+        "Processed yerba mate, the dried leaves brewed to make a drink called mate, shipped by mills (mill shipments), in millions of kilograms a year, {{curiosidades.yerba_ini}} through {{curiosidades.yerba_anio}}"
+      ],
+      "fuente": [
+        "80707f3c",
+        "Source: Ministry of Economy (SSPMI), with data from the National Yerba Mate Institute"
+      ]
+    },
+    "f-precio-consumo": {
+      "h2": [
+        "23c0cb14",
+        "Do Argentines consume less beef, yerba mate and wine when prices rise?"
+      ],
+      "sub": [
+        "cad1a77b",
+        "Price in Greater Buenos Aires, adjusted for inflation, and consumption, index {{precio_consumo.carne.ini}} = 100, {{precio_consumo.carne.ini}} through {{precio_consumo.carne.fin}}"
+      ],
+      "m.carne": [
+        "4685dcef",
+        "Beef"
+      ],
+      "m.yerba": [
+        "6ddb5d06",
+        "Yerba mate"
+      ],
+      "m.vino": [
+        "02b3b838",
+        "Wine"
+      ],
+      "fuente": [
+        "78d02040",
+        "Sources: INDEC (National Institute of Statistics and Censuses), average prices of the consumer price index (CPI) basket and the index itself, and Ministry of Economy (SSPMI), with data from the Ministry of Agriculture, the National Yerba Mate Institute and the National Institute of Viticulture"
+      ]
     }
   },
   "historia": {
@@ -13501,6 +13884,48 @@
           "Logarithmic scale",
           "1efb9c36",
           "A scale in which each step represents a multiplication rather than an addition. It shrinks the distance between very high figures."
+        ]
+      ]
+    },
+    "curiosidades": {
+      "bloques": [
+        [
+          "9d7c5b62",
+          "Names: what RENAPER publishes",
+          "33aa824d",
+          "The National Registry of Persons (RENAPER) publishes on its open data portal the most frequent first names by year, sex and province, from 2012 through 2024. Each row says how many registered people were given a name in one year and one province. It shows the most common names, not the full list. The series runs one year behind the calendar."
+        ],
+        [
+          "f0d1f93c",
+          "Beef consumption per resident",
+          "8d15dc32",
+          "The Ministry of Economy publishes beef consumption per resident among its sector indicators, with data from the Secretariat of Agriculture, Livestock and Fisheries. The same series includes slaughter, production, cattle stocks and average carcass weight. It is a national average in kilograms per person per year: it does not distinguish between provinces or households, and it does not come from asking people what they eat."
+        ],
+        [
+          "01987ce7",
+          "Wine: shipments to the domestic market",
+          "80b3be39",
+          "The National Institute of Viticulture (INV) was created by Law 14,878, passed on October 23, 1959, to promote the production, processing and trade of wine and to exercise technical control over them. Bottling plants report to it every month what they bottle and ship to the domestic market. Those shipments, measured in hectoliters, are the wine that leaves wineries for the market. They show how much wine goes on sale, not how much is drunk at home."
+        ],
+        [
+          "31dd5412",
+          "Yerba mate: INYM",
+          "fbc4605e",
+          "The National Yerba Mate Institute (INYM) was created by Law 25,564, passed on February 21, 2002. It is a nonstate entity governed by public law, based in Misiones. One of its duties is to keep statistics on production, processing, sales and consumption. Since 2004, mills, packers and importers have filed monthly sworn statements with it. Mill shipments are the processed yerba mate that leaves the mills for the market. In 2023, Decree 70 changed several of the institute's duties."
+        ]
+      ],
+      "glosario": [
+        [
+          "c6ba36cc",
+          "Shipment to the domestic market",
+          "f064cd2a",
+          "Wine that leaves wineries and bottling plants for sale in Argentina, as reported to INV."
+        ],
+        [
+          "6ae7953e",
+          "Mill shipments",
+          "291c2c11",
+          "Processed yerba mate that leaves the mills, according to the sworn statements filed with INYM."
         ]
       ]
     }
