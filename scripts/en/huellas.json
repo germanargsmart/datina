@@ -836,5 +836,13 @@
   "consulta-ia": {
     "parte": "f35b35ff"
   },
-  "404": {}
+  "404": {},
+  "salud-democratica": {
+    "programa.encuestas": "de819f21",
+    "programa.salud": "4f592b94"
+  },
+  "mapa-de-creencias": {
+    "programa.encuestas": "de819f21",
+    "programa.creencias": "88c52b2b"
+  }
 }
