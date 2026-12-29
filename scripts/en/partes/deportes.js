@@ -183,7 +183,7 @@ EN.anotar("deportes", () => {
       `the ${n0(d.lpf_jugados)} matches played in the ${d.lpf_anio} season, with their tournament, stage, group (or whether they were between groups) and how they ended: ` +
       `in regulation time, in extra time or in a penalty shootout.`,
     "hc-duelo-nota": `It counts every first-division match since ${d.hc_ini}: those of each season's championship, with its tiebreaking playoffs and finals, the qualifying ` +
-      `playoffs known as liguillas, the promotion and relegation playoffs, the tournaments known as promocionales, the 1936 Copa de Honor and Copa de Oro and the Copa de la ` +
+      `playoffs known as liguillas, the promotion and relegation playoffs, the 1967 and 1968 tournaments known as promocionales, the 1936 Copa de Honor and Copa de Oro and the Copa de la ` +
       `Liga Profesional (${n0(d.hc_comp.copa_liga)} matches), which the all-time table of the Argentine Football Association (AFA) does not count. Matches awarded to one of the clubs by ` +
       `a ruling (${n0(d.hc_tipos.adjudicado)}) count with that result and with the goals scored on the field, and abandoned matches ` +
       `(${n0(d.hc_tipos.suspendido)}) count as they stood. The 1934 merger of Atlanta and Argentinos Juniors counts for Argentinos Juniors. ${n0(d.hc_sin_fecha)} ` +

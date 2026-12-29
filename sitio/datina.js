@@ -114,6 +114,39 @@ const conVeces = (v, pais) => { const t = vecesPais(v, pais); return t ? ` (${t}
 const puestoTxt = (orden, n, que = n < 24 ? "jurisdicciones con dato" : "jurisdicciones") => IDIOMA === "en" ? EN.f.puestoTxt(orden, n) : `${orden === 1 ? "La cifra más alta" : orden === n ? "La cifra más baja"
 : orden <= n / 2 ? `La ${orden}.ª cifra más alta` : `La ${n - orden + 1}.ª cifra más baja`} de las ${n} ${que}`;
 const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const NOCHE_TONOS = {
+tarjeta: "#1A1D20",
+serie: {
+"#EEF5FC": "#366D9A", "#D2E4F5": "#427FB0", "#C9DDF1": "#427FB0", "#C6DCF1": "#427FB0", "#BBD6EF": "#427FB0", "#B9D3EC": "#427FB0",
+"#A9CBEA": "#4E8EC2", "#7FB0DD": "#659ED0", "#7DAEDD": "#659ED0", "#74ACDF": "#74ACDF", "#4C8DCA": "#7AB0E0", "#3F86C6": "#7AB0E0",
+"#2C74B5": "#8FC1EC", "#1F5E97": "#CBE4F9", "#0F3D66": "#F0F8FF", "#0B2F52": "#F0F8FF",
+"#F6B40E": "#F6B40E", "#FAD375": "#B3831A", "#B27A00": "#B27A00", "#F0A35A": "#B9743C", "#85340A": "#C8683A",
+"#C8102E": "#FF7B86", "#D9453B": "#E5574C", "#7A1F2B": "#B76A78", "#7A4FA0": "#A985CC", "#3E8E5A": "#3E8E5A", "#5E9E6E": "#5E9E6E",
+"#2C7A5B": "#5CB58F", "#C0504D": "#EE857F", "#E3A92B": "#E3A92B",
+"#18212B": "#E9EBEE", "#6F7A86": "#8D97A2", "#8C9AAB": "#8C9AAB", "#98A2AE": "#98A2AE", "#C3CAD2": "#7E8791", "#C9CFD6": "#7E8791", "#E4E9EF": "#676E76",
+"#F4F1EA": "#676B70", "#EEF1F4": "#676B70", "#9CC4EA": "#6F95B8", "#DCE8F4": "#2A3036", "#9DB9D6": "#5A6B7B"
+},
+junto: {"#74ACDF": "#4F8DC4", "#A9CBEA": "#366D9A", "#C6DCF1": "#366D9A"},
+};
+function tono(color, papel = "serie", t = 0) {
+if (document.documentElement.dataset.tema !== "noche") return color;
+if (papel === "fondo") return NOCHE_TONOS.tarjeta;
+const c = color.toUpperCase(), fila = papel === "junto" && NOCHE_TONOS.junto[c] || (papel === "serie" || papel === "junto") && NOCHE_TONOS.serie[c];
+if (fila) return fila;
+const canales = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = v => v.map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0);
+const mezcla = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k)), base = canales(c), piso = lum(canales(NOCHE_TONOS.tarjeta)) + .05;
+const contraste = v => (lum(v) + .05) / piso;
+if (papel !== "rampa" && contraste(base) >= 3) return color;
+const hasta = meta => {
+const claro = contraste(base) < meta, punta = claro ? [255, 255, 255] : [0, 0, 0];
+let k = 0;
+if (claro) while (contraste(mezcla(base, punta, k)) < meta) k += .01; else while (contraste(mezcla(base, punta, k + .01)) >= meta) k += .01;
+return mezcla(base, punta, k);
+};
+const v = papel === "rampa" ? mezcla(hasta(3), contraste(base) < 7 ? hasta(7) : base, t) : hasta(3);
+return "#" + v.map(x => x.toString(16).padStart(2, "0")).join("");
+}
 const tip = document.getElementById("tip");
 const NBSP = "\u00A0";
 function sinViuda(t) {
@@ -350,7 +383,7 @@ const tituloArea = s => String(s || "").trim().toLowerCase()
 .replace(/[\p{L}\d/.]+/gu, w => SIGLA_AREA.has(w) || /\d/.test(w) && w.length < 6 ? w.toUpperCase() : TILDE_AREA[w] || w)
 .replace(/(^|[\s\-(.])([a-záéíóúñü])/g, (m, a, b) => a + b.toUpperCase())
 .replace(/ (De|Del|Y)(?= )/g, (m, w) => " " + w.toLowerCase()).replace(/ de (La|Las|Los) /g, (m, w) => ` de ${w.toLowerCase()} `).replace(/ Sa$/, " SA");
-const COL_POZOS = ["#B9D3EC", "#7FB0DD", "#3F86C6", "#1F5E97", "#0B2F52"];
+const COL_POZOS = ["#B9D3EC", "#7FB0DD", "#3F86C6", "#1F5E97", "#0B2F52"].map(c => tono(c));
 const masPct = v => (v > 0 ? "+" : "") + pct(v);
 const creceCae = (v, sube = "creció", baja = "cayó") => `${v < 0 ? baja : sube} ${pct(Math.abs(v))}`;
 const TRIM_N = ["primer", "segundo", "tercer", "cuarto"];
@@ -1641,7 +1674,7 @@ const ocultarTip = () => tip.classList.remove("on");
 const ocultarSiMouse = ev => { if (ev.pointerType === "mouse") ocultarTip(); };
 function tintaSobre(fondo) {
 const lum = c => { const v = [c.r, c.g, c.b].map(x => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
-const l = lum(d3.rgb(fondo)), tinta = css("--ink"), lt = lum(d3.rgb(tinta));
+const l = lum(d3.rgb(fondo)), tinta = document.documentElement.dataset.tema === "noche" ? "#18212B" : css("--ink"), lt = lum(d3.rgb(tinta));
 return (1.05) / (l + .05) >= (l + .05) / (lt + .05) ? "#fff" : tinta;
 }
 document.addEventListener("pointerdown", ev => { if (!ev.target.closest?.(".grafico")) ocultarTip(); });
@@ -1735,7 +1768,7 @@ const ult = [...data].reverse().find(d => cfg.series.some(s => d[s.k] != null));
 lec.html(ult ? leer(ult) : "");
 const regla = g.append("line").attr("y1",0).attr("y2",ih).attr("stroke",css("--faint")).attr("opacity",0);
 const marcas = g.append("g").attr("opacity", 0);
-const puntos = marcas.selectAll("circle").data(cfg.series).join("circle").attr("r", 4.5).attr("fill", s => s.c).attr("stroke", "#fff").attr("stroke-width", 2);
+const puntos = marcas.selectAll("circle").data(cfg.series).join("circle").attr("r", 4.5).attr("fill", s => s.c).attr("stroke", tono("#fff", "fondo")).attr("stroke-width", 2);
 const leerEn = ev => {
 const [mx] = d3.pointer(ev); const xv = x.invert(mx);
 const d = d3.least(data, r => Math.abs(r[cfg.x] - xv)); if (!d) return;
@@ -1785,7 +1818,7 @@ const ult = pila.map((s, i) => ({s: series[i], y0: s[s.length - 1][0], y1: s[s.l
 const etq = ult.map(o => ({o, y: (y(o.y0) + y(o.y1)) / 2})).sort((a, b) => b.y - a.y);
 for (let i = 1; i < etq.length; i++) if (etq[i - 1].y - etq[i].y < 15) etq[i].y = etq[i - 1].y - 15;
 const fin = g.append("g");
-etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === "#A9CBEA" ? css("--celeste-fuerte") : e.o.s.c).text(angosto && e.o.s.corto ? e.o.s.corto : e.o.s.lab));
+etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === tono("#A9CBEA") ? css("--celeste-fuerte") : e.o.s.c).text(angosto && e.o.s.corto ? e.o.s.corto : e.o.s.lab));
 if (cfg.anim) aparecer(fin, 150);
 const total = d => d3.sum(series, s => d[s.k] || 0);
 const leer = d => `<b>${cfg.xl ? cfg.xl(d) : d[cfg.x]}</b><span>Total ${vf(total(d))}${cfg.unidad ? " " + cfg.unidad : ""}</span>` +
@@ -1964,7 +1997,7 @@ const {g, iw, ih} = C;
 const x = d3.scaleBand().domain(data.map(d => d.anio)).range([0, iw]).padding(0);
 const ext = d3.max(data, d => Math.abs(d[cfg.k]));
 const color = d3.scaleLinear().domain([-ext, -ext / 2, 0, ext / 2, ext])
-.range(["#2C74B5", "#9CC4EA", "#F4F1EA", "#F0A35A", "#C8102E"]).clamp(true);
+.range(["#2C74B5", "#9CC4EA", "#F4F1EA", "#F0A35A", "#C8102E"].map(c => tono(c))).clamp(true);
 const r = g.selectAll("rect").data(data).join("rect").attr("x", d => x(d.anio)).attr("width", x.bandwidth() + .5)
 .attr("y", 0).attr("height", ih).attr("fill", d => color(d[cfg.k]));
 if (cfg.anim) r.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opacity", 1);
@@ -2020,7 +2053,7 @@ const r = tramos.selectAll("rect.parte").data(partes).join("rect").attr("class",
 .attr("opacity", opac(d));
 const t = d3.select(this).selectAll("text.v").data(partes.filter(p => !cfg.sinValores && x(p.x0 + p.v) - x(p.x0) > (cfg.minValor || 34))).join("text").attr("class","v")
 .attr("x", p => x(p.x0) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("font-size", 11.5).attr("font-family","var(--mono)")
-.attr("fill", p => p.k.texto || "#fff").text(p => (cfg.valF || n0)(p.v));
+.attr("fill", p => p.k.texto || tintaSobre(p.k.c)).text(p => (cfg.valF || n0)(p.v));
 if (cfg.anim) { r.attr("width", 0).transition().duration(DUR_G).ease(EASE).attr("width", p => Math.max(0, x(p.x0 + p.v) - x(p.x0) - (p.v > 0 ? 1 : 0)));
 aparecer(t, 150); }
 if (cfg.alFinal) { const tf = d3.select(this).append("text").attr("x", x(acc) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("font-size", 11.5)
@@ -2102,7 +2135,7 @@ COLORES_DEP.forEach((c, i) => ley.append("rect").attr("x", i * paso).attr("width
 }
 let TOPO_DEP = null;
 const cargarTopoDep = () => TOPO_DEP ? Promise.resolve(TOPO_DEP) : d3.json(RAIZ + "datos/departamentos.topo.json").then(t => (TOPO_DEP = t));
-const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
+const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"].map(c => tono(c));
 function mapaDep(el, cfg) {
 if (!TOPO_DEP) {
 if (!el.querySelector("svg")) esperando(el);
@@ -2172,7 +2205,7 @@ const proy = d3.geoMercator().fitExtent([[10, 10], [w - 10, h - 10]], marco), ca
 const areas = topojson.feature(TOPO_CONC, TOPO_CONC.objects.concesiones).features;
 const prodArea = Object.fromEntries(T.areas_produccion.map(a => [a.codigo, a]));
 svg.append("g").selectAll("path").data(GEO.features).join("path").attr("d", camino).attr("fill", css("--superficie-2")).attr("stroke", css("--borde")).attr("stroke-width", .8);
-svg.append("g").selectAll("path").data(areas).join("path").attr("d", camino).attr("fill", "#DCE8F4").attr("stroke", "#9DB9D6").attr("stroke-width", .5);
+svg.append("g").selectAll("path").data(areas).join("path").attr("d", camino).attr("fill", tono("#DCE8F4")).attr("stroke", tono("#9DB9D6")).attr("stroke-width", .5);
 if (cuenca) svg.append("g").selectAll("text").data(GEO.features.map(f => {
 const [[a, b], [c, d]] = camino.bounds(f), x0 = Math.max(a, 0), x1 = Math.min(c, w), y0 = Math.max(b, 0), y1 = Math.min(d, h);
 return {n: L.nomProv(NOMBRES[f.properties.codigo_indec] || f.properties.nombre), x: (x0 + x1) / 2, y: (y0 + y1) / 2, ok: x1 - x0 > 80 && y1 - y0 > 40};
@@ -2238,7 +2271,7 @@ tip: d => `<b>${d.territorio}</b><br>${n0(d.usd_por_habitante)} dólares por hab
 refLab: `País ${n0(nv.ex_pc_pais)}`, vf: v => n0(v) + " US$", af: n0}),
 });
 Object.assign(MED, {arArea: ""});
-const COL_TIPO = {conv: "#A9CBEA", tight: "#F6B40E", shale: "#1F5E97"};
+const COL_TIPO = {conv: tono("#A9CBEA"), tight: tono("#F6B40E"), shale: tono("#1F5E97")};
 const mesPer = p => `${MESES[+p.slice(5, 7) - 1]} de ${p.slice(0, 4)}`;
 const tPer = p => +p.slice(0, 4) + (+p.slice(5, 7) - 1) / 12;
 const leyenda = (id, claves) => { $(id).innerHTML = claves.map(k => `<span><i style="background:${k.c}"></i>${k.lab}</span>`).join(""); };
@@ -2246,8 +2279,8 @@ const listaY = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " " + yE(ar
 function detLimites(lista) {
 return `<details class="nota-calculo nota-limites"><summary>Límites de estos datos</summary><ul>${lista.map(l => `<li>${l}</li>`).join("")}</ul></details>`;
 }
-const ESP_COLOR = {"Peronismo": "#2C74B5", "UCR y aliados": "#D9453B", "PRO": "#F6B40E", "Cambiemos y Juntos por el Cambio": "#F08A24",
-"La Libertad Avanza": "#4A2C6F", "Izquierda": "#7A1F2B", "Fuerzas provinciales": "#74ACDF", "Otras fuerzas": "#98A2AE"};
+const ESP_COLOR = {"Peronismo": tono("#2C74B5", "fuerza"), "UCR y aliados": tono("#D9453B", "fuerza"), "PRO": tono("#F6B40E", "fuerza"), "Cambiemos y Juntos por el Cambio": tono("#F08A24", "fuerza"),
+"La Libertad Avanza": tono("#4A2C6F", "fuerza"), "Izquierda": tono("#7A1F2B", "fuerza"), "Fuerzas provinciales": tono("#74ACDF", "fuerza"), "Otras fuerzas": tono("#98A2AE", "fuerza")};
 const ESP_TXT = {"Peronismo": "el peronismo", "UCR y aliados": "la UCR y sus aliados", "PRO": "el PRO",
 "Cambiemos y Juntos por el Cambio": "Cambiemos y Juntos por el Cambio", "La Libertad Avanza": "La Libertad Avanza",
 "Izquierda": "la izquierda", "Fuerzas provinciales": "las fuerzas provinciales", "Otras fuerzas": "otras fuerzas"};
@@ -2329,9 +2362,9 @@ const col = d => d.c === prov ? css("--celeste-fuerte") : css("--celeste"), op =
 const lin = g.selectAll("line.tray").data(orden).join("line").attr("class", "tray").attr("x1", d => x(d.x0)).attr("y1", d => y(d.y0))
 .attr("x2", d => x(d.x1)).attr("y2", d => y(d.y1)).attr("stroke", col).attr("stroke-width", d => d.c === prov ? 2.4 : 1.4).attr("opacity", op);
 g.selectAll("circle.ini").data(orden).join("circle").attr("class", "ini").attr("cx", d => x(d.x0)).attr("cy", d => y(d.y0)).attr("r", 2.6)
-.attr("fill", "#fff").attr("stroke", col).attr("stroke-width", 1.2).attr("opacity", op);
+.attr("fill", tono("#fff", "fondo")).attr("stroke", col).attr("stroke-width", 1.2).attr("opacity", op);
 const fin = g.selectAll("circle.fin").data(orden).join("circle").attr("class", "fin").attr("cx", d => x(d.x1)).attr("cy", d => y(d.y1)).attr("r", 4.2)
-.attr("fill", col).attr("stroke", "#fff").attr("opacity", op);
+.attr("fill", col).attr("stroke", tono("#fff", "fondo")).attr("opacity", op);
 if (NOMBRES[prov]) {
 const d = data.find(d => d.c === prov);
 if (d) g.append("text").attr("class", "etq-fuerte").attr("x", x(d.x1) + (x(d.x1) > iw * .7 ? -8 : 8)).attr("y", y(d.y1) + 4)
@@ -2388,7 +2421,7 @@ g.append("line").attr("x1", x(x0)).attr("x2", x(x1)).attr("y1", y(a0 + b * x0)).
 const orden = [...data].sort((p, q) => q[cfg.y] - p[cfg.y]);
 const etiq = new Set([...orden.slice(0, 3), ...orden.slice(-3)].map(d => d.codigo_indec).concat(prov ? [prov] : [], cfg.marcar || []));
 const pt = g.selectAll("circle").data(data).join("circle").attr("cx", d => x(d[cfg.x])).attr("cy", d => y(d[cfg.y])).attr("r", 5.5)
-.attr("fill", d => d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste")).attr("stroke", "#fff");
+.attr("fill", d => d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste")).attr("stroke", tono("#fff", "fondo"));
 const marcados = new Set(cfg.marcar || []), prio = d => d.codigo_indec === prov ? 2 : marcados.has(d.codigo_indec) ? 1 : 0, cajas = [];
 data.filter(d => etiq.has(d.codigo_indec)).sort((p, q) => prio(q) - prio(p)).forEach(d => {
 const px = x(d[cfg.x]), der = px > iw * .8;
@@ -2596,7 +2629,7 @@ series: [{k: "argentina", lab: "Argentina", c: NAR, w: 3}, {k: "ocde_promedio", 
 const CX = (() => {
 const META = Object.fromEntries(R.cruces.map(m => [m.id, m]));
 const FILAS = T.cruces_provincias;
-const COLOR_REGION = {CABA: "#18212B", Pampeana: "#2C74B5", NOA: "#B27A00", NEA: "#C8102E", Cuyo: "#7A4FA0", Patagonia: "#74ACDF"};
+const COLOR_REGION = {CABA: tono("#18212B"), Pampeana: tono("#2C74B5"), NOA: tono("#B27A00"), NEA: tono("#C8102E"), Cuyo: tono("#7A4FA0"), Patagonia: tono("#74ACDF", "junto")};
 const CORTO_PROV = {"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego", "Buenos Aires": "Bs. As."};
 const st = {x: "madres_adolescentes", y: "aprender_mat", fuera: new Set(), tam: false, logx: false, logy: false,
 my: "mortalidad_infantil", mx: ["madres_adolescentes", "empleo_privado"]};
@@ -2836,7 +2869,7 @@ const pts = g.append("g").attr("class", "cx-pts").selectAll("g").data(orden, d =
 const circ = pts.append("circle").attr("r", d => r(d.poblacion))
 .attr("fill", d => st.fuera.has(d.codigo_indec) ? "none" : COLOR_REGION[d.region])
 .attr("fill-opacity", st.tam ? .75 : .92)
-.attr("stroke", d => st.fuera.has(d.codigo_indec) ? css("--faint") : d.codigo_indec === prov ? css("--ink") : "#fff")
+.attr("stroke", d => st.fuera.has(d.codigo_indec) ? css("--faint") : d.codigo_indec === prov ? css("--ink") : tono("#fff", "fondo"))
 .attr("stroke-width", d => d.codigo_indec === prov ? 2.6 : 1.4).attr("stroke-dasharray", d => st.fuera.has(d.codigo_indec) ? "2 2" : null);
 const pos = d => [x(d[st.x]), y(d[st.y])];
 pts.attr("transform", d => { const p = previo[d.codigo_indec] || pos(d); return `translate(${p[0]},${p[1]})`; });
@@ -2920,7 +2953,7 @@ el.innerHTML = "";
 const W = izq + lado * n + 10, H = lado * n + (angosto ? 120 : 170);
 const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("role", "group")
 .attr("aria-label", "Matriz de correlaciones entre los indicadores provinciales. Usá las flechas para pasar de una celda a otra y Enter para ver la dispersión de ese par");
-const color = d3.scaleLinear().domain([-1, 0, 1]).range(["#C8102E", "#F4F1EA", "#2C74B5"]);
+const color = d3.scaleLinear().domain([-1, 0, 1]).range(["#C8102E", "#F4F1EA", "#2C74B5"].map(c => tono(c)));
 const celdas = [];
 ids.forEach((a, i) => ids.forEach((b, j) => {
 if (j >= i) return;
@@ -2976,7 +3009,7 @@ g.append("g").attr("class", "eje").call(d3.axisTop(x).ticks(5).tickFormat(v => l
 g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", filas.length * 46).attr("stroke", css("--ink")).attr("stroke-dasharray", "3 3");
 const f = g.selectAll("g.f").data(filas).join("g").attr("transform", r => `translate(0,${yb(r.k) + yb.bandwidth() / 2})`);
 const tramo = f.append("line").attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)).attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 3);
-const pto = f.append("circle").attr("cx", r => x(r.b)).attr("r", 6.5).attr("fill", r => r.p < .05 ? css("--azul") : "#fff").attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 2);
+const pto = f.append("circle").attr("cx", r => x(r.b)).attr("r", 6.5).attr("fill", r => r.p < .05 ? css("--azul") : tono("#fff", "fondo")).attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 2);
 f.append("text").attr("x", -10).attr("dy", ".35em").attr("text-anchor", "end").attr("class", "etq").text(r => META[r.k].nombre.slice(0, angosto ? 20 : 34));
 if (anim && !REDUCIR) { tramo.attr("x1", x(0)).attr("x2", x(0)).transition().duration(DUR_G).ease(EASE).attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)); pto.attr("cx", x(0)).transition().duration(DUR_G).ease(EASE).attr("cx", r => x(r.b)); }
 tab.innerHTML = `<thead><tr><th>Variable</th><th class="n">Coeficiente estandarizado</th><th class="n">Intervalo del 95%</th><th class="n">Valor p</th><th class="n">VIF</th></tr></thead><tbody>` +

@@ -236,7 +236,7 @@ textosParte({
     `su zona (o si fue interzonal) y cómo terminó: en el tiempo reglamentario, en el alargue o por penales.`,
   // el historial entre clubes (14 de diciembre de 2026): qué partidos cuentan, con las decisiones del autor de ese día
   "hc-duelo-nota": `Cuenta todos los partidos de Primera División desde ${dpt.hc_ini}: los del campeonato de cada temporada, con sus ` +
-    `desempates y finales, las liguillas, las promociones, los torneos promocionales de los años ochenta, la Copa de Honor y la Copa de Oro de ` +
+    `desempates y finales, las liguillas, las promociones, los torneos promocionales de 1967 y 1968, la Copa de Honor y la Copa de Oro de ` +
     `1936 y la Copa de la Liga Profesional (${n0(dpt.hc_comp.copa_liga)} partidos), que la tabla histórica de la AFA no cuenta. Los partidos que ` +
     `se dieron por ganados a uno de los dos en el escritorio (${n0(dpt.hc_tipos.adjudicado)}) cuentan con ese resultado, con los goles que se ` +
     `hicieron en la cancha, y los suspendidos (${n0(dpt.hc_tipos.suspendido)}), como quedaron. La fusión de Atlanta y Argentinos Juniors de ` +

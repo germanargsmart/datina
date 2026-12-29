@@ -232,7 +232,7 @@ textosParte({
     `pudo determinar y quedan fuera del porcentaje. ` : ""}Este dato no dice cuántas mujeres encabezan listas, presiden bloques o comisiones, ` +
     `ni cuántas votantes hay en cada padrón.`,
 });
-const ESP_VARIANTE = {"Peronismo": ["#2C74B5", "#6FA3D8", "#A9CBEA"], "Otras fuerzas": ["#56606C", "#98A2AE", "#C3CAD2"]};
+const ESP_VARIANTE = {"Peronismo": [tono("#2C74B5", "fuerza"), tono("#6FA3D8", "fuerza"), tono("#A9CBEA", "fuerza")], "Otras fuerzas": [tono("#56606C", "fuerza"), tono("#98A2AE", "fuerza"), tono("#C3CAD2", "fuerza")]};
 const EL = Object.fromEntries(R.elecciones.map(e => [e.id, e]));
 const nomListas = c => listaY(c.listas.map(l => `${l.n} (${pct(l.pct)})`));
 MED.elecciones = R.elecciones[R.elecciones.length - 1].id;
@@ -245,7 +245,7 @@ function clavesEl(e) {
     return {k: c.c, lab: paso ? c.fuerza : c.c, fuerza: paso ? L.listaNombres(c.listas.map(l => l.n)) : c.fuerza, c: col, texto: ["#F6B40E", "#F08A24", "#A9CBEA", "#C3CAD2", "#74ACDF", "#6FA3D8"].includes(col) ? "#18212B" : "#fff"};
   });
   const hayOtras = T.elecciones_presidenciales.some(d => d.eleccion === e.id && d.candidato === "Otras" && d.pct > 0);
-  return hayOtras ? [...cl, {k: "Otras", lab: L.otras, c: "#E4E9EF", texto: "#18212B"}] : cl;
+  return hayOtras ? [...cl, {k: "Otras", lab: L.otras, c: tono("#E4E9EF")}] : cl;
 }
 DIB.elecciones = conTablas("elecciones", ["elecciones_presidenciales"], a => {
   const e = EL[MED.elecciones], cl = clavesEl(e), filas = {};
@@ -395,7 +395,7 @@ DIB.anioscong = conTablas("anioscong", ["anios_congreso"], a => {
   const v = MED.anioscong, k = AC_K[v], p = NOMBRES[prov] ? prov : "";
   const filas = T.anios_congreso.filter(d => d[k] > 0 && (!p || d.codigo_indec === p))
     .sort((x, y) => y[k] - x[k] || x.nombre.localeCompare(y.nombre, "es")).slice(0, p ? 10 : 15);
-  const claves = [{k: "dip", lab: L.diputados, c: css("--azul")}, {k: "sen", lab: L.senado, c: css("--celeste"), texto: css("--ink")}]
+  const claves = [{k: "dip", lab: L.diputados, c: css("--azul")}, {k: "sen", lab: L.senado, c: css("--celeste")}]
     .filter(c => v === "total" || c.k === v);
   const data = filas.map((d, i) => ({...d, codigo_indec: "a" + i, prov: d.codigo_indec, territorio: d.nombre,
     dip: v === "sen" ? 0 : d.anios_diputados, sen: v === "dip" ? 0 : d.anios_senado}));
@@ -410,7 +410,7 @@ DIB.anioscong = conTablas("anioscong", ["anios_congreso"], a => {
 
 /* ---------- votaciones nominales en el Congreso ---------- */
 const VT = R.votaciones, VT_LEY = Object.fromEntries(VT.leyes.map(l => [l.k, l]));
-const VOTO_COL = ["", "#2C7A5B", "#C0504D", "#E3A92B", "#C3CAD2"];
+const VOTO_COL = ["", tono("#2C7A5B"), tono("#C0504D"), tono("#E3A92B"), tono("#C3CAD2")];
 const ESP_CORTO = {"Peronismo": "Peronismo", "UCR y aliados": "UCR y aliados", "PRO": "PRO", "Cambiemos y Juntos por el Cambio": "Cambiemos y JxC",
   "La Libertad Avanza": "LLA", "Izquierda": "Izquierda", "Fuerzas provinciales": "Provinciales", "Otras fuerzas": "Otras"};
 const ESP_PLURAL = new Set(["UCR y aliados", "Fuerzas provinciales", "Otras fuerzas"]);
@@ -551,7 +551,7 @@ DIB.vtmatriz = a => {
   const filas = VT.leyes.filter(l => !soloEd || l.ed);
   const leyes = filas.filter(l => l.camaras[cam]);
   const esp = VT.espacios.filter(e => leyes.filter(l => d3.sum(l.camaras[cam].espacios[e] || []) >= 3).length >= 3);
-  const col = d3.scaleLinear().domain([0, 50, 100]).range([VOTO_COL[2], "#EEF1F4", VOTO_COL[1]]);
+  const col = d3.scaleLinear().domain([0, 50, 100]).range([VOTO_COL[2], tono("#EEF1F4"), VOTO_COL[1]]);
   const celda = (l, e) => {
     const c = l.camaras[cam] && l.camaras[cam].espacios[e];
     if (!l.camaras[cam]) return "";
@@ -666,7 +666,7 @@ TX["votaciones-nota"] = $t("votaciones-nota").textContent = `Votación en genera
     `Las de 2006 y 2007 se cotejaron con los totales que publicó la prensa: coinciden, salvo un voto a favor de más y una abstención de menos en la reforma del Consejo de la Magistratura en ` +
     `Diputados y una abstención de menos en la de bosques. El total de la reasignación de partidas por el jefe de Gabinete en Diputados no se encontró publicado: es el acta de la votación en general de esa sesión.`;
 const PV_K = ["fuera_a_favor", "fuera_en_contra", "fuera_abstencion", "fuera_ausente"];
-const PV_CLAVES = () => [1, 2, 3, 4].map((v, i) => ({k: PV_K[i], lab: L.votoLab[v], c: VOTO_COL[v], texto: v >= 3 ? css("--ink") : null}));
+const PV_CLAVES = () => [1, 2, 3, 4].map((v, i) => ({k: PV_K[i], lab: L.votoLab[v], c: VOTO_COL[v]}));
 MED.presupuesto = "Diputados";
 DIB.presupuesto = a => {
   const cam = MED.presupuesto, el = G("presupuesto"); if (!el) return;
@@ -740,12 +740,12 @@ function icgElecciones(el, filas, serie, anim) {
   const trA = g.append("path").datum(s).attr("fill", "none").attr("stroke", AZ).attr("stroke-width", 2.2).attr("stroke-linejoin", "round")
     .attr("d", d3.line().x(r => x(r.t)).y(r => yA(r.icg)).curve(d3.curveMonotoneX));
   const ptA = g.selectAll("circle.ind").data(e).join("circle").attr("class", "ind").attr("cx", d => x(d.ti)).attr("cy", d => yA(d.indice)).attr("r", 4)
-    .attr("fill", "#fff").attr("stroke", AZ).attr("stroke-width", 2);
+    .attr("fill", tono("#fff", "fondo")).attr("stroke", AZ).attr("stroke-width", 2);
   // abajo, el voto: una línea que une las elecciones en orden y un punto en cada una
   const trB = g.append("path").datum(e).attr("fill", "none").attr("stroke", AM).attr("stroke-width", 2.2).attr("stroke-linejoin", "round")
     .attr("d", d3.line().x(d => x(d.t)).y(d => yB(d.voto_gobierno_pct)));
   const ptB = g.selectAll("circle.voto").data(e).join("circle").attr("class", "voto").attr("cx", d => x(d.t)).attr("cy", d => yB(d.voto_gobierno_pct)).attr("r", 4.5)
-    .attr("fill", d => d.tipo === "PASO" ? "#fff" : AM).attr("stroke", d => d.tipo === "PASO" ? AM : "#fff").attr("stroke-width", 2);
+    .attr("fill", d => d.tipo === "PASO" ? tono("#fff", "fondo") : AM).attr("stroke", d => d.tipo === "PASO" ? AM : tono("#fff", "fondo")).attr("stroke-width", 2);
   // el porcentaje de cada primera vuelta, arriba del punto (en el celular, solo donde entra sin pisar al de al lado)
   let ultX = -99;
   e.filter(d => d.tipo !== "PASO").forEach(d => {
@@ -771,7 +771,7 @@ function icgElecciones(el, filas, serie, anim) {
   }
   // al pasar el mouse o deslizar el dedo: el mes más cercano, y si hay una elección a menos de dos meses, la elección
   const regla = g.append("line").attr("y1", 0).attr("y2", ih).attr("stroke", css("--faint")).attr("opacity", 0);
-  const marca = g.append("circle").attr("r", 4.5).attr("fill", AZ).attr("stroke", "#fff").attr("stroke-width", 2).attr("opacity", 0);
+  const marca = g.append("circle").attr("r", 4.5).attr("fill", AZ).attr("stroke", tono("#fff", "fondo")).attr("stroke-width", 2).attr("opacity", 0);
   const leerEn = ev => {
     const [mx] = d3.pointer(ev), xv = x.invert(mx);
     const el2 = d3.least(e, d => Math.abs(d.t - xv));
@@ -820,7 +820,7 @@ DIB["confianza-gobierno"] = conTablas("confianza-gobierno", ["confianza_gobierno
 
 /* ---------- transferencias de la Nación a las provincias ---------- */
 const TRS = T.transferencias_serie, TRA = T.transferencias_acumulado;
-const TR_COL = {atn: "#2C74B5", otras: "#74ACDF", ley: "#C3CAD2"};
+const TR_COL = {atn: tono("#2C74B5"), otras: tono("#74ACDF", "junto"), ley: tono("#C3CAD2")};
 const trOpciones = sel => { $(sel).innerHTML = [`<option value="serie">${L.trOpcion.serie}</option>`, `<option value="acum">${L.trOpcion.acum()}</option>`,
   ...d3.range(TRR.ult, TRR.desde - 1, -1).map(a => `<option value="${a}">${L.trOpcion.anio(a)}</option>`)].join(""); };
 MED.atn = "serie"; MED.transferencias = String(TRR.ult);
@@ -872,8 +872,7 @@ DIB.transferencias = conTablas("transferencias", () => /^\d+$/.test(MED.transfer
   t.textContent = v === "acum" ? L.trAcum(data) : L.trAnio(v, pais, data);
 });
 
-const ORIGEN_COLOR = {"Ciudad de Buenos Aires": "#2C74B5", "Conurbano": "#74ACDF", "Resto de Buenos Aires": "#A9CBEA", "Otras provincias": "#F6B40E", "Otro país": "#98A2AE"};
-const ORIGEN_TEXTO = {"Ciudad de Buenos Aires": "#fff", "Conurbano": "#18212B", "Resto de Buenos Aires": "#18212B", "Otras provincias": "#18212B", "Otro país": "#18212B"};
+const ORIGEN_COLOR = {"Ciudad de Buenos Aires": tono("#2C74B5"), "Conurbano": tono("#74ACDF", "junto"), "Resto de Buenos Aires": tono("#A9CBEA", "junto"), "Otras provincias": tono("#F6B40E"), "Otro país": tono("#98A2AE")};
 // "Ciudad de Buenos Aires" es el nombre de la categoría en las tablas que se descargan. En pantalla, CABA, como en todo el sitio (términos fijos)
 const origenLab = k => L.origen(k);
 const leyOrigen = ks => ks.map(k => `<span><i style="background:${ORIGEN_COLOR[k]}"></i>${origenLab(k)}</span>`).join("");
@@ -942,7 +941,7 @@ DIB.ministros = a => {
     ley.innerHTML = leyOrigen(ks); ley.hidden = false;
     const INTERINOS = T.presidentes.filter(p => p.interino && p.inicio.startsWith("2001"));
     const presi = n => T.presidentes.find(p => p.nombre === n);
-    apiladasH(G("ministros"), {anim: a, claves: ks.map(k => ({k, lab: origenLab(k), c: ORIGEN_COLOR[k], texto: ORIGEN_TEXTO[k]})),
+    apiladasH(G("ministros"), {anim: a, claves: ks.map(k => ({k, lab: origenLab(k), c: ORIGEN_COLOR[k]})),
       data: T.gabinetes_origen.map(d => ({...d, codigo_indec: d.gobierno, territorio: apellido(d.gobierno)})),
       bandera: d => d.gobierno === "Interinos de 2001" ? INTERINOS.length : COD_PROV[presi(d.gobierno)?.provincia],
       tipExtra: d => d.gobierno === "Interinos de 2001"

@@ -25,6 +25,8 @@
   const plata = v => v >= 1000 ? `${dec(v / 1000, 1)} mil millones de dólares` : v >= 10 ? `${dec(v, 0)} millones de dólares` : `${dec(v, 1)} millones de dólares`;
   const corto = v => v >= 1000 ? `US$ ${dec(v / 1000, 1)} mil M` : `US$ ${dec(v, v >= 10 ? 0 : 1)} M`;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  // los colores de noche: tono() de datina.js, que se carga después y por eso se busca al dibujar (si no está, el color de siempre)
+  const tono = (c, ...a) => window.tono ? window.tono(c, ...a) : c;
   const VIAS = ["mar", "tierra", "avión"];
   const NOMBRE_VIA = {mar: "Por mar", tierra: "Por tierra", "avión": "En avión"};
   const COLOR = {mar: css("--rt-mar"), tierra: css("--rt-tierra"), "avión": css("--rt-avion")};
@@ -407,7 +409,7 @@
     cv.width = cv.height = n;
     const g = cv.getContext("2d");
     g.shadowColor = "rgba(24,33,43,.35)"; g.shadowBlur = 3 * R; g.shadowOffsetY = R;
-    g.fillStyle = "#fff"; g.beginPath(); g.arc(n / 2, n / 2, 13 * R, 0, 7); g.fill();
+    g.fillStyle = tono("#fff", "fondo"); g.beginPath(); g.arc(n / 2, n / 2, 13 * R, 0, 7); g.fill();
     g.shadowColor = "transparent";
     g.fillStyle = color; g.beginPath(); g.arc(n / 2, n / 2, 11 * R, 0, 7); g.fill();
     g.translate(n / 2, n / 2); g.scale(R * .6, R * .6); g.translate(-12, -12);
@@ -452,17 +454,17 @@
       for (const s of ["cosecha", "rutas", "nodos", "flota"]) m.addSource(s, {type: "geojson", data: vacio});
       // dónde se cosecha, debajo de las rutas: cada departamento con su tramo y, el elegido, con un borde oscuro
       m.addLayer({id: "cosecha", type: "fill", source: "cosecha", paint: {"fill-color": ["get", "col"]}});
-      m.addLayer({id: "cosecha-borde", type: "line", source: "cosecha", paint: {"line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.2, 6, 0.8]}});
+      m.addLayer({id: "cosecha-borde", type: "line", source: "cosecha", paint: {"line-color": tono("#ffffff", "fondo"), "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.2, 6, 0.8]}});
       m.addLayer({id: "cosecha-sel", type: "line", source: "cosecha", filter: ["==", ["get", "id"], ""], paint: {"line-color": nodo, "line-width": 2}});
       const junta = {"line-cap": "round", "line-join": "round"};
-      m.addLayer({id: "halo", type: "line", source: "rutas", layout: junta, paint: {"line-color": "#ffffff", "line-width": ["+", ["get", "w"], 2.5], "line-opacity": 0.6}});
+      m.addLayer({id: "halo", type: "line", source: "rutas", layout: junta, paint: {"line-color": tono("#ffffff", "fondo"), "line-width": ["+", ["get", "w"], 2.5], "line-opacity": 0.6}});
       m.addLayer({id: "rutas", type: "line", source: "rutas", filter: ["!=", ["get", "m"], "avión"], layout: junta,
         paint: {"line-color": ["match", ["get", "m"], "tierra", COLOR.tierra, COLOR.mar], "line-width": ["get", "w"], "line-opacity": 0.65}});
       m.addLayer({id: "aereas", type: "line", source: "rutas", filter: ["==", ["get", "m"], "avión"], layout: {"line-cap": "butt"},
         paint: {"line-color": COLOR["avión"], "line-width": ["get", "w"], "line-opacity": 0.65, "line-dasharray": [2.5, 1.8]}});
       // los destinos con bandera llevan un círculo blanco debajo, que es el borde de la bandera y lo que se toca
-      m.addLayer({id: "nodos", type: "circle", source: "nodos", paint: {"circle-radius": ["get", "r"], "circle-color": ["match", ["get", "t"], "destino", "#ffffff", nodo],
-        "circle-stroke-color": ["case", ["get", "b"], "#ffffff", ["match", ["get", "t"], "destino", nodo, "#ffffff"]], "circle-stroke-width": ["case", ["get", "b"], 2, ["match", ["get", "t"], "destino", 1.25, 1.5]]}});
+      m.addLayer({id: "nodos", type: "circle", source: "nodos", paint: {"circle-radius": ["get", "r"], "circle-color": ["match", ["get", "t"], "destino", tono("#ffffff", "fondo"), nodo],
+        "circle-stroke-color": ["case", ["get", "b"], tono("#ffffff", "fondo"), ["match", ["get", "t"], "destino", nodo, tono("#ffffff", "fondo")]], "circle-stroke-width": ["case", ["get", "b"], 2, ["match", ["get", "t"], "destino", 1.25, 1.5]]}});
       for (const v of VIAS) m.addImage("v-" + v, dibujoVehiculo(v, COLOR[v]), {pixelRatio: 2});
       m.addLayer({id: "flota-halo", type: "circle", source: "flota", filter: ["==", ["get", "s"], 1],
         paint: {"circle-radius": 21, "circle-color": ["match", ["get", "m"], "tierra", COLOR.tierra, "avión", COLOR["avión"], COLOR.mar], "circle-opacity": 0.22}});

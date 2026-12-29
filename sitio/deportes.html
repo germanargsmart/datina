@@ -36,6 +36,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <script src="lib/d3-7.8.5.min.js?v=a029baa963" defer></script>
 <script src="lib/topojson-client-3.1.0.min.js?v=bc057598e8" defer></script>
 <link rel="stylesheet" href="datina.css?v=d1572bffb5">
+<link rel="alternate" hreflang="es" href="https://datina.com.ar/deportes">
+<link rel="alternate" hreflang="en" href="https://datina.com.ar/en/deportes">
 </head>
 <body data-pagina="deportes">
 <!-- "Saltar al contenido" (Fase 2, paso 6, respuesta del autor del 23 de octubre de 2026): la primera parada del teclado, que solo se ve
@@ -58,6 +60,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       </div>
       <!-- la lupa (rediseño de la navegación, 28 de noviembre de 2026): desde 1081 píxeles se ve como un campo, con el atajo del teclado
            (Ctrl K, o ⌘K en una Mac: lo cambia datina.js). Abre el mismo buscador de siempre, que también se abre con la tecla / -->
+      <a class="idioma-btn" href="en/deportes" hreflang="en" lang="en" aria-label="English"><img src="img/paises/us.svg" alt="" width="16" height="16"><span class="idioma-sigla">EN</span></a>
       <button type="button" class="lupa-btn" id="lupa-btn" aria-expanded="false" aria-controls="buscador" aria-label="Buscar en Datina" aria-keyshortcuts="Control+K /"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="lupa-txt" aria-hidden="true">Buscar datos, temas, provincias</span><kbd class="lupa-atajo" aria-hidden="true">Ctrl K</kbd></button>
     </div>
   </div>
@@ -332,7 +335,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       </div>
       <div class="grafico hc-tablero" data-g="hc-duelo" data-forma="barras" id="hc-tablero" data-v="7a0f35622f"></div>
       <p class="lead" data-t="hc-duelo">Desde 1913, Boca Juniors y River Plate jugaron 227 partidos de Primera División: Boca Juniors ganó 83, River Plate ganó 74 y empataron 70. Boca Juniors va adelante en el historial desde 1996.</p>
-      <p class="nota" data-t="hc-duelo-nota">Cuenta todos los partidos de Primera División desde 1891: los del campeonato de cada temporada, con sus desempates y finales, las liguillas, las promociones, los torneos promocionales de los años ochenta, la Copa de Honor y la Copa de Oro de 1936 y la Copa de la Liga Profesional (981 partidos), que la tabla histórica de la AFA no cuenta. Los partidos que se dieron por ganados a uno de los dos en el escritorio (438) cuentan con ese resultado, con los goles que se hicieron en la cancha, y los suspendidos (235), como quedaron. La fusión de Atlanta y Argentinos Juniors de 1934 cuenta para Argentinos Juniors. 836 partidos no tienen fecha en la fuente y van en el orden de su temporada. Los partidos salen de las páginas de cada temporada de la RSSSF, transcriptas una por una (los más recientes que la RSSSF todavía no sumó no están), y se comparan con las tablas de posiciones de esas páginas y con la tabla histórica de la RSSSF: las diferencias, casi todas de la era amateur, vienen de partidos que faltan en la fuente o que figuran con otro resultado. Al pasar el mouse o deslizar el dedo sobre la línea se ve cada partido. La tabla tiene los partidos de los dos clubes que se ven.</p>
+      <p class="nota" data-t="hc-duelo-nota">Cuenta todos los partidos de Primera División desde 1891: los del campeonato de cada temporada, con sus desempates y finales, las liguillas, las promociones, los torneos promocionales de 1967 y 1968, la Copa de Honor y la Copa de Oro de 1936 y la Copa de la Liga Profesional (981 partidos), que la tabla histórica de la AFA no cuenta. Los partidos que se dieron por ganados a uno de los dos en el escritorio (438) cuentan con ese resultado, con los goles que se hicieron en la cancha, y los suspendidos (235), como quedaron. La fusión de Atlanta y Argentinos Juniors de 1934 cuenta para Argentinos Juniors. 836 partidos no tienen fecha en la fuente y van en el orden de su temporada. Los partidos salen de las páginas de cada temporada de la RSSSF, transcriptas una por una (los más recientes que la RSSSF todavía no sumó no están), y se comparan con las tablas de posiciones de esas páginas y con la tabla histórica de la RSSSF: las diferencias, casi todas de la era amateur, vienen de partidos que faltan en la fuente o que figuran con otro resultado. Al pasar el mouse o deslizar el dedo sobre la línea se ve cada partido. La tabla tiene los partidos de los dos clubes que se ven.</p>
       <div class="pie"><span>Fuente: RSSSF (Rec.Sport.Soccer Statistics Foundation), las temporadas de Primera División de la Argentina, partido por partido. Se actualiza después de cada torneo de Primera División.</span><a href="datos/futbol_historial_partidos.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
@@ -465,7 +468,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
 <script src="datos/fichas.js?v=ba26ae2874" defer></script>
-<script src="partes/deportes.js?v=fd22569273" defer></script>
-<script src="datina.js?v=cbbae7e977" defer></script>
+<script src="partes/deportes.js?v=fd10ba8773" defer></script>
+<script src="datina.js?v=2810fcd505" defer></script>
 </body>
 </html>

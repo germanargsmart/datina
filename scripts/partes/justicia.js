@@ -71,9 +71,9 @@ DIB["corte-casos"] = a => lineas(G("corte-casos"), {anim: a, data: T.corte_casos
   series: [{k: "ingresados", lab: L.llegaron, c: FRI, w: 3}, {k: "resueltos", lab: L.resueltos, c: NAR, w: 3}],
   xl: L.corteXl});
 const JUS_CLAVES = () => ({
-  jueces: [{k: "titular", lab: L.titular, c: "#2C74B5"}, {k: "subrogante", lab: L.subrogante, c: "#74ACDF", texto: "#18212B"},
-    {k: "sin_cubrir", lab: L.sinCubrir, c: "#C3CAD2", texto: "#18212B"}],
-  mp: [{k: "fiscalias", lab: L.fiscalias, c: "#2C74B5"}, {k: "defensorias", lab: L.defensorias, c: "#F6B40E", texto: "#18212B"}]});
+  jueces: [{k: "titular", lab: L.titular, c: tono("#2C74B5")}, {k: "subrogante", lab: L.subrogante, c: tono("#74ACDF", "junto")},
+    {k: "sin_cubrir", lab: L.sinCubrir, c: tono("#C3CAD2")}],
+  mp: [{k: "fiscalias", lab: L.fiscalias, c: tono("#2C74B5")}, {k: "defensorias", lab: L.defensorias, c: tono("#F6B40E")}]});
 const jusLeyenda = (id, claves, ver) => { const l = $(id); l.innerHTML = claves.map(k => `<span><i style="background:${k.c}"></i>${k.lab}</span>`).join("");
   l.style.display = ver ? "" : "none"; };
 // barras apiladas de mayor a menor, con lugar a la derecha para el total
@@ -97,7 +97,7 @@ DIB["fiscalias-federales"] = a => {
   jusApiladas("fiscalias-federales", T.fiscalias_defensorias_federales,
     porHab ? mp.map(k => ({...k, k: k.k + "_cada_100mil"})) : mp, porHab ? n1 : n0, a);
 };
-const CP_CLAVES = () => [{k: "ministros", lab: L.ministros, c: "#2C74B5"}, {k: "vacantes_ley", lab: L.vacantesLey, c: "#C3CAD2", texto: "#18212B"}];
+const CP_CLAVES = () => [{k: "ministros", lab: L.ministros, c: tono("#2C74B5")}, {k: "vacantes_ley", lab: L.vacantesLey, c: tono("#C3CAD2")}];
 DIB["cortes-provinciales"] = conTablas("cortes-provinciales", ["justicia_provincias"], a => {
   jusLeyenda("cp-ley", CP_CLAVES(), true);
   // los lugares vacantes, solo donde se leyó en la ley cuántos miembros tiene la corte
