@@ -2,7 +2,7 @@
 // medio de datos en inglés y los mismos datos que el castellano (scripts/partes/petroleo.js y datina.js). Ninguna cifra va escrita a mano.
 // 03 lo publica en sitio/en/partes/petroleo.js y lo pide sitio/en/petroleo.html después de nucleo.js y comun.js, antes de datina.js. Los
 // textos fijos de las fichas y de la página van en scripts/en/textos.json. Solo textos: los gráficos son los del castellano, que leen sus
-// rótulos de TXP.petroleo (y el mapa de los pozos, de TXP.petroleo.mapa, que en castellano es POZOS_TX de datina.js).
+// rótulos de TXP.petroleo (los del mapa de los pozos, que también está en el Laboratorio, van en comun.js).
 (() => {
 const {per, nom, mes, lista, cambio, val, art} = EN;
 // "21st", "15th"
@@ -19,7 +19,6 @@ const cuencaArea = c => `the ${CUENCA_AREA[c] || c} Basin`;
 const bblF = v => v >= 100 ? n0(v) : n1(v);
 // dónde está un área: "in Neuquén" u "offshore, under federal jurisdiction"
 const dondeArea = (t, largo) => t === "Mar argentino" ? (largo ? "offshore, more than 12 nautical miles from the coast" : "offshore") : "in " + nom(t);
-const TIPO_POZO = {"Petróleo": "oil", Gas: "gas", Otro: "other"};
 const NOMBRE_TIPO = {Convencionales: "Conventional", Shale: "Shale", Tight: "Tight"};
 const ncFrase = (nc, casi) => nc >= 99.95 ? "all from unconventional formations" : casi && nc >= 95 ? "almost all from unconventional formations"
   : nc > 0 ? `${pct(nc)} from unconventional formations` : "all from conventional formations";
@@ -290,17 +289,6 @@ EN.anotar("petroleo", () => {
     mil: v => n0(v) + "K", mes: r => `Month ${r.mes}`,
     unidadProd: metro => metro ? "barrels per 1,000 m of lateral" : "thousand barrels per well", primerAnio: "First year",
     cortes: c => [`Through ${c[0]}`, `${c[0] + 1}–${c[1]}`, `${c[1] + 1}–${c[2]}`, `${c[2] + 1}–${c[3]}`, `${c[3] + 1} and later`],
-    // el mapa de los pozos (mapaPozos en datina.js)
-    mapa: {
-      nombre: (n, cuenca) => `Map of the ${n0(n)} unconventional wells ${cuenca ? "in the Neuquén Basin" : "in Argentina"} over the concession areas`,
-      nomProv: nom,
-      fecha: p => `${mes(+p.inicio.slice(5, 7))} ${p.inicio.slice(0, 4)}`,
-      tipPozo: (p, fecha) => `<b>${p.sigla}</b><br>${p.empresa}<br>${tituloArea(p.area)} area<br>` +
-        `${[p.recurso, (TIPO_POZO[p.tipo] ?? val(p.tipo).toLowerCase()) + " well"].filter(Boolean).join(", ")}<br>Started producing in ${fecha}<br>` +
-        (p.act ? `In ${per(PG.map_mes)}: ${n0(p.pet_bpd)} barrels of oil and ${n1(p.gas_miles_m3d)} thousand m³ of gas a day` : `No production in ${per(PG.map_mes)}`),
-      tipArea: (f, a) => `<b>${tituloArea(f.properties.nombre)}</b>` + (a ? `<br>${a.empresa}<br>In ${PG.areas_anio}: ${kbdF(a.pet_kbd)} thousand barrels of oil ` +
-        `and ${n1(a.gas_mmm3d)} million m³ of gas a day` + (a.pct_pet_nc > 0 ? `<br>Unconventional: ${pct(a.pct_pet_nc)} of the oil` : "") : `<br>No production in ${PG.areas_anio}`),
-    },
     exportaciones: "Exports", importaciones: "Imports", saldo: "Balance",
     nomPais: val, neuquen: "Neuquén (province)",
     mundoTip: (d, gas, q) => `<b>${d.territorio}</b><br>${gas ? n1(d.v) + " billion m³" : n0(d.v) + " thousand barrels a day"}<br>` +

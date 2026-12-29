@@ -213,7 +213,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
 - **Páginas que siguen en castellano.** Los enlaces que llevan a una de ellas tienen `hreflang="es"` y, al lado del nombre, una marca chica, "ESP", la sigla del botón del idioma ("in Spanish" para los lectores de pantalla). Las tarjetas de los artículos ya decían "In Spanish".
 - `prueba_metadatos.py` controla todo eso en las 46 páginas. Con `"ingles": false` vuelve a controlar lo contrario.
 
-El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes, y desde el 29, Diagnóstico educativo, Departamentos y Ordenar las 24. Siguen en castellano los artículos, las demás herramientas, Gobiernos y los resultados de la lupa que llevan a esas páginas.
+El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes, y desde el 29, Diagnóstico educativo, Departamentos, Ordenar las 24, Curiosidades, el Laboratorio y la Corte Suprema. Siguen en castellano los artículos, las demás herramientas, Gobiernos y los resultados de la lupa que llevan a esas páginas.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -421,6 +421,18 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **Vocabulario**: sobreedad es *students over-age for 6th grade*, matrícula neta *net rate*, y departamento *department*, con *similar to a county* la primera vez.
 - **La prueba en Chrome** recorre además cada tema del Diagnóstico con ocho grupos de provincias, los quince indicadores del mapa con tres departamentos elegidos y uno que no existe, y cinco repartos de pesos, y compara las cifras de cada estado con las del castellano.
 - El agente `editor-ingles` revisó unos 308 textos y marcó 29 puntos (`docs/roadmap/ingles/revision_editor_24.md`).
+
+**Curiosidades, Laboratorio y Corte Suprema (29 de diciembre de 2026, rama `claude/ingles-curiosidades`)**: `sitio/en/curiosidades`, `sitio/en/laboratorio` y `sitio/en/corte-suprema` enteras en inglés. Los textos que escribe el código pasaron juntos a `textosDe(...)`, sin cambios a la vista en castellano. Lo que se sumó:
+
+- **Una parte para dos páginas**: los textos de la Corte van una sola vez, en `scripts/partes/corte.js` y `scripts/en/partes/corte.js`, para el Laboratorio y para su página. `"partes": ["corte"]` en `textos.json` guarda la huella de esa parte en cada una.
+- **Una página sin parte castellana**: los textos del Laboratorio están en `datina.js` (`LAB_TX`), y su inglés, en `scripts/en/partes/laboratorio.js`, que la página pide por `"partes_en"`. `03_construir_sitio.py` guarda ahora también el Laboratorio y sus piezas en `HTML_ES`, de donde sale el inglés.
+- **El mapa de los pozos**, que está en Petróleo y gas y en el Laboratorio, tiene su inglés en `comun.js` (`TXP:pozos`), uno solo para las dos.
+- **Las búsquedas de Google**: los títulos y las noticias llegan en castellano y quedan así. La página en inglés lo dice, los marca con `lang="es"` y da las horas de la Argentina, aclarándolo. El aviso de que en la computadora no hay conexión también está en inglés.
+- **"Cargando los datos" y "No se pudieron cargar los datos"** pasan por `tr()`: salían en castellano en todas las páginas en inglés mientras cargaba un gráfico o cuando fallaba.
+- **La tarjeta de la Corte en la portada** ya no dice *In Spanish* (`_articulos_portada`).
+- **Vocabulario**: acuerdo del Senado es *the Senate's consent*, jura *swearing-in*, juicio político *impeached and removed*, gobierno de facto *de facto government* (explicado la primera vez), y salida de molino *mill shipments*. Los partidos quedan con su nombre, y los de un solo presidente, con el de ese presidente al lado.
+- **La prueba en Chrome** recorre además el cuadro de cada juez, cada presidente, cada año, cada jurisdicción y cientos de pozos, el juego con seis respuestas y las búsquedas en cinco estados (con títulos en castellano aceptados solo ahí), y compara las cifras con las del castellano.
+- El agente `editor-ingles` revisó unos 212 textos y marcó 31 puntos (`docs/roadmap/ingles/revision_editor_25.md`).
 
 ## Decisiones del autor (28 de noviembre de 2026)
 
