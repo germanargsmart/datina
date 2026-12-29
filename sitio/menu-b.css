@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Datina · Menú B (29 de diciembre de 2026, diseño del autor)
+   Los cuatro desplegables de la barra: Temas, Provincias, Historias y Herramientas.
+   Lista de enlaces a la izquierda y, a la derecha, una ficha blanca que cambia según el enlace que se apoya o se enfoca.
+   Todo usa el prefijo mn- y vive dentro de .grupo-panel. Va después de datina.css, en todas las páginas, en castellano y en inglés.
+   No toca el menú de celular (#menu-panel) ni la lógica que abre y cierra los paneles (menuBarra, en datina.js).
+   ========================================================================== */
+
+/* ---------- 0. Variables y superficie del panel ---------- */
+.menu-panel.grupo-panel {
+  --mn-azul: var(--azul, #2C74B5);
+  --mn-azul-hondo: var(--azul-hondo, #1F5E97);
+  --mn-azul-claro: #9DB9D8;
+  --mn-tinta: #17212E;
+  --mn-texto-2: #3F4A58;          /* texto secundario sobre el vidrio: 7 a 1 de contraste */
+  --mn-texto-ficha: #556170;      /* texto secundario sobre la ficha blanca: 6,3 a 1 */
+  --mn-sup: #FFFFFF;
+  --mn-sup-2: #F2F6FB;
+  --mn-borde: #DCE4EE;
+  --mn-linea: rgb(23 33 46 / .12);
+  --mn-linea-ficha: #E6ECF3;
+  --mn-pista: #EEF2F7;
+  --mn-sol: var(--sol, #F6B40E);
+  --mn-sol-trazo: #C98F00;
+  --mn-sol-velo: rgb(246 180 14 / .22);
+  --mn-mono: var(--mono, "Roboto Mono", ui-monospace, monospace);
+  --mn-dur: .18s;
+  --mn-r-panel: 22px;
+  --mn-r-ficha: 14px;
+  --mn-r-fila: 10px;
+  --mn-lado: 236px;               /* ancho de la columna de la ficha */
+
+  padding: 20px 24px;
+  border: 1px solid rgb(255 255 255 / .75);
+  border-radius: var(--mn-r-panel);
+  background: rgb(255 255 255 / .8);
+  -webkit-backdrop-filter: blur(30px) saturate(1.5);
+  backdrop-filter: blur(30px) saturate(1.5);
+  box-shadow: 0 30px 70px rgb(8 30 58 / .36), inset 0 1px 0 rgb(255 255 255 / .9);
+  color: var(--mn-tinta);
+  line-height: normal;
+}
+.grupo-panel .mn, .grupo-panel .mn *, .grupo-panel .mn *::before, .grupo-panel .mn *::after { box-sizing: border-box; }
+.grupo-panel .mn p { margin: 0; }
+
+/* sin desenfoque de fondo, o si la persona pide menos transparencia, el panel es casi opaco */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .menu-panel.grupo-panel { background: rgb(236 243 250 / .98); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .menu-panel.grupo-panel { background: rgb(236 243 250 / .98); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ---------- 0 bis. Velo: con un menú de la barra abierto, la página de atrás se desenfoca ----------
+   En datina.css el velo (html.menu-abierto body::before) existe solo hasta 1080 px, para el menú de celular, y es oscuro.
+   Este es el de escritorio: tiñe apenas y desenfoca, y deja la barra nítida por encima. Es un bloque aparte: si no se quiere, se borra entero */
+@media (min-width: 1081px) {
+  html.menu-abierto body::before {
+    content: ""; position: fixed; inset: 0; z-index: 30;
+    background: rgb(31 94 151 / .14);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: mn-velo .15s ease-out;
+  }
+  html.menu-abierto .barra { z-index: 32; }
+}
+@keyframes mn-velo { from { opacity: 0; } }
+@media (min-width: 1081px) and (prefers-reduced-transparency: reduce) {
+  html.menu-abierto body::before { background: rgb(24 33 43 / .32); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.menu-abierto body::before { animation: none; }
+}
+
+/* ---------- 1. Estructura: franja del título, cuerpo (lista y ficha) y pie ---------- */
+.mn { display: flex; flex-direction: column; font-family: var(--f, "Roboto Flex", Roboto, system-ui, sans-serif); }
+.mn-cab {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
+  min-height: 45px; padding: 0 8px 12px; border-bottom: 1px solid var(--mn-linea);
+}
+.mn-tit { font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -.005em; color: var(--mn-tinta); }
+.mn-acc { display: flex; gap: 8px; flex-wrap: wrap; }
+.mn-cuerpo { display: flex; gap: 24px; padding-top: 10px; }
+.mn-lista {
+  flex: 1 1 0; min-width: 0; display: grid; align-items: start; column-gap: 16px;
+  grid-template-columns: repeat(var(--mn-cols, 3), minmax(0, 1fr));
+}
+.mn-lista--2 { --mn-cols: 2; }
+.mn-lista--3 { --mn-cols: 3; }
+/* lista que fluye por columnas, de arriba hacia abajo (provincias): un solo ul; --mn-filas dice cuántas filas tiene cada columna */
+.mn-lista--flujo { display: block; }
+.mn-lista--flujo > ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--mn-filas, 6), auto); grid-auto-columns: minmax(0, 1fr); gap: 2px 16px; }
+.mn-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mn-col ul { display: flex; flex-direction: column; gap: 2px; }
+.grupo-panel .mn ul { margin: 0; padding: 0; list-style: none; }
+/* rótulo de un grupo dentro de una columna (Laboratorio, Artículos, Mapas...) */
+.mn-rot { padding: 12px 8px 4px; font-size: 12.5px; line-height: 1.3; font-weight: 600; color: var(--mn-azul-hondo); }
+.mn-col > .mn-rot:first-child { padding-top: 2px; }
+
+/* ---------- 2. Fila de la lista ---------- */
+.grupo-panel .mn-item {
+  display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 5px 8px;
+  border-radius: var(--mn-r-fila); background: none; color: var(--mn-tinta); text-decoration: none;
+  transition: background-color var(--mn-dur) ease-out;
+}
+.mn-item .iso { flex: none; width: 30px; height: 30px; margin: 0; }
+.mn-item .bandera { flex: none; width: 30px; height: 20px; }
+.mn-item__txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.mn-item__txt b { font-size: 15.5px; line-height: 1.3; font-weight: 600; }
+.mn-item__txt span { font-size: 12.5px; line-height: 1.35; font-weight: 400; color: var(--mn-texto-2); }
+.mn-item:has(.mn-item__txt span) { min-height: 46px; }
+/* títulos largos, en forma de pregunta: artículos y piezas del laboratorio */
+.mn-item--largo .mn-item__txt b { font-size: 14.5px; font-weight: 500; }
+/* provincias: una línea, sin corte */
+.mn-item--prov .mn-item__txt b { font-size: 15px; font-weight: 500; white-space: nowrap; }
+
+/* apoyada, enfocada o apretada: fondo sol y el ícono se pone amarillo */
+.grupo-panel .mn-item:hover, .grupo-panel .mn-item:focus-visible, .grupo-panel .mn-item:active, .grupo-panel .mn-item.es-vista { background: var(--mn-sol-velo); }
+.mn-item:hover .iso, .mn-item:focus-visible .iso, .mn-item:active .iso, .mn-item.es-vista .iso { --ic: var(--mn-sol); }
+/* la página en la que se está (datina.js pone aria-current en todos los enlaces del panel) */
+.grupo-panel .mn-item[aria-current="true"] { background: none; box-shadow: inset 3px 0 0 var(--mn-sol); }
+.grupo-panel .mn-item[aria-current="true"]:hover, .grupo-panel .mn-item[aria-current="true"]:focus-visible { background: var(--mn-sol-velo); }
+.mn-item[aria-current="true"] .mn-item__txt b { color: var(--mn-azul-hondo); }
+/* el buscador de provincias atenúa las que no coinciden (clase que pone datina.js) */
+.mn-lista li.mx-fuera .mn-item { opacity: .28; }
+
+/* ---------- 3. Botones chicos de vidrio ---------- */
+.grupo-panel .mn-boton {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  height: 32px; padding: 0 12px; border-radius: 16px; white-space: nowrap; cursor: pointer;
+  font-family: var(--mn-mono); font-size: 10.5px; font-weight: 400; line-height: 1; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  color: var(--mn-tinta);
+  background: rgb(255 255 255 / .6);
+  border: 1px solid rgb(23 33 46 / .14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 2px rgb(23 33 46 / .06);
+  transition: background-color var(--mn-dur) ease-out, border-color var(--mn-dur) ease-out, color var(--mn-dur) ease-out;
+}
+.grupo-panel .mn-boton--primario { color: var(--mn-azul-hondo); background: rgb(44 116 181 / .14); border-color: rgb(44 116 181 / .38); }
+.grupo-panel .mn-boton:hover, .grupo-panel .mn-boton:active, .grupo-panel .mn-boton:focus-visible,
+.grupo-panel .mn-boton[aria-current="true"]:hover {
+  background: var(--mn-sol); border-color: var(--mn-sol-trazo); color: var(--mn-tinta);
+}
+.grupo-panel .mn-boton[aria-current="true"] { background: rgb(255 255 255 / .6); }
+.grupo-panel .mn-boton--primario[aria-current="true"] { background: rgb(44 116 181 / .14); }
+/* con el dedo, el botón vuelve a 44 px de alto */
+@media (pointer: coarse) {
+  .grupo-panel .mn-boton { height: 44px; padding: 0 16px; border-radius: 22px; font-size: 12px; }
+}
+
+/* ---------- 4. Columna de la ficha ---------- */
+/* todas las fichas del panel ocupan la misma celda y se ve una sola: la celda toma el alto de la más alta y el panel no salta al cambiar */
+.mn-lado { flex: none; width: var(--mn-lado); display: grid; grid-template-columns: minmax(0, 1fr); }
+.mn-lado--suelto { align-self: flex-start; }
+.grupo-panel .mn-ficha {
+  grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px;
+  background: var(--mn-sup); border: 1px solid var(--mn-borde); border-radius: var(--mn-r-ficha); box-shadow: none;
+  color: var(--mn-tinta); text-decoration: none; font-size: 13.5px; line-height: normal;
+  visibility: hidden; opacity: 0;
+  transition: opacity var(--mn-dur) ease-out, visibility 0s linear var(--mn-dur), border-color var(--mn-dur) ease-out;
+}
+.grupo-panel .mn-ficha.es-actual { visibility: visible; opacity: 1; transition-delay: 0s; }
+.grupo-panel a.mn-ficha:hover, .grupo-panel a.mn-ficha:focus-visible { background: var(--mn-sup); border-color: var(--mn-azul); }
+.grupo-panel a.mn-ficha[aria-current="true"] { background: var(--mn-sup); }
+
+.mn-etq { font-family: var(--mn-mono); font-size: 10.5px; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; color: var(--mn-azul-hondo); }
+.mn-ficha__ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--mn-sup-2); }
+.mn-ficha__ico .iso { width: 30px; height: 30px; }
+.mn-ficha__ico:empty { display: none; }
+.mn-ficha__band { flex: none; width: 45px; height: 30px; border-radius: 3px; outline: 1px solid rgb(23 33 46 / .18); outline-offset: -1px; }
+.mn-ficha__band[hidden], .mn-ficha .mn-etq[hidden] { display: none; }
+.grupo-panel .mn-ficha .mn-ficha__tit { margin: 0; font-size: 15.5px; line-height: 1.3; font-weight: 600; letter-spacing: 0; color: var(--mn-tinta); }
+.mn-ficha__txt { font-size: 12.5px; line-height: 1.45; color: var(--mn-tinta); }
+.mn-ficha__txt:empty, .mn-ficha .mn-etq:empty { display: none; }
+.grupo-panel .mn-ficha .mn-boton { align-self: flex-start; margin-top: auto; height: 30px; }
+/* el botón de la ficha se pone amarillo al apoyar la ficha entera */
+.grupo-panel a.mn-ficha:hover .mn-boton, .grupo-panel a.mn-ficha:focus-visible .mn-boton { background: var(--mn-sol); border-color: var(--mn-sol-trazo); color: var(--mn-tinta); }
+
+/* ficha de Provincias: lleva adentro el buscador que ya tiene el sitio (.prov-filtro.mx-filtro, de datina.css) */
+.grupo-panel .mn-ficha.mx-tarj { grid-column: 1; grid-row: 1; align-self: stretch; }
+.grupo-panel .mn-ficha .prov-filtro.mx-filtro { margin: auto 0 0; min-height: 38px; }
+.grupo-panel .mn-ficha .prov-filtro.mx-filtro + .mn-boton { margin-top: 0; }
+/* datina.css pinta de azul el botón al apoyar la tarjeta (.mx-tarj:hover .mx-pill): acá el botón solo cambia cuando se lo apoya a él */
+.grupo-panel .mn-ficha.mx-tarj:hover .mn-boton.mx-pill { color: var(--mn-azul-hondo); background: rgb(44 116 181 / .14); border-color: rgb(44 116 181 / .38); }
+.grupo-panel .mn-ficha.mx-tarj .mn-boton.mx-pill:hover, .grupo-panel .mn-ficha.mx-tarj .mn-boton.mx-pill:focus-visible { color: var(--mn-tinta); background: var(--mn-sol); border-color: var(--mn-sol-trazo); }
+
+/* ---------- 5. Interior de la ficha de dato ----------
+   Es el mismo marcado interior de la ficha de la portada (pb-dato__meta, __preg, __cifra, __ctx y pb-pie), dentro de .mn-ficha.
+   Las reglas van acá, y no en portada-b.css, porque el menú está en todas las páginas y esa hoja solo se pide en la portada */
+.mn-ficha .pb-etq { font-family: var(--mn-mono); font-size: 11px; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
+.mn-ficha .pb-etq--azul { color: var(--mn-azul-hondo); }
+.mn-ficha .pb-etq--gris { color: var(--mn-texto-ficha); }
+.mn-ficha .pb-dato__meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mn-ficha .pb-dato__preg { font-size: 15px; line-height: 1.35; font-weight: 500; color: var(--mn-texto-ficha); }
+.mn-ficha .pb-dato__cifra { font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.mn-ficha .pb-dato__ctx { font-size: 13.5px; line-height: 1.45; letter-spacing: -.005em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mn-ficha .pb-pie { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--mn-linea-ficha); display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.mn-ficha .pb-pie__tit { display: flex; justify-content: space-between; gap: 8px; color: var(--mn-texto-ficha); }
+.mn-ficha .pb-pie__tit b, .mn-ficha .pb-pie b { font-weight: 600; color: var(--mn-tinta); }
+.mn-ficha .pb-pie__ext { display: flex; justify-content: space-between; gap: 8px; }
+.mn-ficha .pb-pie__ext span { color: var(--mn-texto-ficha); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mn-ficha .pb-pie svg { display: block; width: 100%; height: 40px; overflow: visible; }
+.mn-ficha .pb-pie__prov { display: flex; align-items: center; gap: 6px; color: var(--mn-texto-ficha); }
+.mn-ficha .pb-pie__prov::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--mn-azul-hondo); }
+.mn-ficha .pb-tend__eje, .mn-ficha .pb-tend__linea, .mn-ficha .pb-tend__ini, .mn-ficha .pb-tend__fin { fill: none; vector-effect: non-scaling-stroke; }
+.mn-ficha .pb-tend__eje { stroke: var(--mn-linea-ficha); stroke-width: 1px; }
+.mn-ficha .pb-tend__linea { stroke: var(--mn-azul); stroke-width: 2px; }
+.mn-ficha .pb-tend__ini, .mn-ficha .pb-tend__fin { stroke-width: 8px; stroke-linecap: round; }
+.mn-ficha .pb-tend__ini { stroke: var(--mn-azul-claro); }
+.mn-ficha .pb-tend__fin { stroke: var(--mn-azul); }
+.mn-ficha .pb-rango { position: relative; height: 40px; }
+.mn-ficha .pb-rango__eje { position: absolute; left: 0; right: 0; top: 30px; height: 2px; background: var(--mn-borde); }
+.mn-ficha .pb-rango__prom { position: absolute; top: 0; left: clamp(42px, var(--p), 100% - 42px); transform: translateX(-50%); white-space: nowrap; color: var(--mn-texto-ficha); }
+.mn-ficha .pb-rango i { position: absolute; top: 25px; width: 12px; height: 12px; border-radius: 50%; }
+.mn-ficha .pb-rango__min { left: 0; background: var(--mn-azul-claro); }
+.mn-ficha .pb-rango__max { right: 0; background: var(--mn-azul); }
+.mn-ficha .pb-rango__med { left: calc(var(--p) - 6px); background: var(--mn-sup); border: 2px solid var(--mn-tinta); }
+.mn-ficha .pb-rango .pb-rango__prov { left: calc(var(--e) - 4px); top: 27px; width: 8px; height: 8px; background: var(--mn-azul-hondo); }
+.mn-ficha .pb-barra { display: flex; flex-direction: column; gap: 4px; }
+.mn-ficha .pb-barra__txt { display: flex; justify-content: space-between; gap: 8px; }
+.mn-ficha .pb-barra__txt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mn-ficha .pb-barra__pista { height: 6px; border-radius: 3px; background: var(--mn-pista); }
+.mn-ficha .pb-barra__valor { display: block; height: 6px; border-radius: 3px; width: var(--v); background: var(--mn-azul-claro); }
+.mn-ficha .pb-barra--mayor .pb-barra__valor { background: var(--mn-azul); }
+.mn-ficha .pb-partes { display: flex; gap: 2px; height: 14px; margin: 12px 0 6px; }
+.mn-ficha .pb-partes i { background: var(--mn-azul-claro); border-radius: 0 4px 4px 0; flex: 1 1 0; }
+.mn-ficha .pb-partes i:first-child { background: var(--mn-azul); border-radius: 4px 0 0 4px; flex: 0 0 var(--v); }
+
+/* tamaños de la ficha compacta del menú */
+.mn-ficha .pb-etq { font-size: 10.5px; }
+.mn-ficha .pb-dato__preg { margin: 0; font-size: 13.5px; }
+.mn-ficha .pb-dato__cifra { font-size: 30px; }
+.mn-ficha .pb-dato__ctx { margin: 0; font-size: 12.5px; }
+.mn-ficha .pb-pie { margin-top: auto; padding-top: 10px; gap: 6px; font-size: 11.5px; }
+/* serie de tiempo (último artículo, Salud democrática): el mismo trazado de la tarjeta actual del menú, sin los textos */
+.mn-ficha .pb-pie svg.mn-serie { height: auto; }
+.mn-serie .area { fill: var(--mn-azul-claro); opacity: .4; stroke: none; }
+.mn-serie .lin { fill: none; stroke: var(--mn-azul); stroke-width: 1.6; stroke-linejoin: round; }
+.mn-serie .eje { fill: none; stroke: var(--mn-borde); stroke-width: 1; }
+.mn-serie circle.ext { fill: var(--mn-sol); stroke: var(--mn-azul-hondo); stroke-width: 1.5; }
+
+/* ---------- 6. Pie del panel de Temas: los subtemas, en un renglón ---------- */
+.mn-pie { margin-top: 12px; padding: 12px 8px 0; border-top: 1px solid var(--mn-linea); font-size: 13px; line-height: 1.5; color: var(--mn-texto-2); }
+.grupo-panel .mn-pie a {
+  display: inline; padding: 0; border-radius: 4px; background: none; font: inherit; font-weight: 500;
+  color: var(--mn-azul-hondo); text-decoration: underline; text-underline-offset: 3px;
+}
+.grupo-panel .mn-pie a:hover, .grupo-panel .mn-pie a:focus-visible { background: var(--mn-sol-velo); color: var(--mn-tinta); }
+.grupo-panel .mn-pie a[aria-current="true"] { background: none; font-weight: 650; }
+
+/* ---------- 7. Anchos intermedios ----------
+   El panel mide lo mismo que la caja de la barra (lo calcula menuBarra). Entre 1081 y 1239 px las provincias pasan de 4 columnas a 3 */
+@media (max-width: 1239.98px) {
+  .mn-provincias .mn-lista--flujo { --mn-filas: 8; }
+  .menu-panel.grupo-panel { --mn-lado: 220px; }
+}
+
+/* ---------- 8. Movimiento y contraste ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .grupo-panel .mn-item, .grupo-panel .mn-boton, .grupo-panel .mn-ficha { transition: none; }
+}
+@media (forced-colors: active) {
+  .menu-panel.grupo-panel, .grupo-panel .mn-ficha, .grupo-panel .mn-boton { border-color: CanvasText; }
+  .grupo-panel .mn-item:hover, .grupo-panel .mn-item:focus-visible, .grupo-panel .mn-item.es-vista { outline: 2px solid Highlight; outline-offset: -2px; }
+}
