@@ -647,8 +647,16 @@ for (const pid of PAGS) {
   // las otras herramientas: los nombres de las personas y lo que "datos" de textos.json deja igual, y las jurisdicciones abreviadas del mapa
   if (pid in HERRAMIENTAS_TABLERO) {
     Object.entries(TEXTOS.datos).forEach(([k, v]) => k === v && k.length > 2 && lugares.add(k.normalize("NFC")));
+    // los jueces de cada Corte, que ingles.py no manda a traducir, y dos apellidos que se parecen a una palabra en castellano
+    if (pid === "gobiernos") { ["De Riz", "O'Donnell"].forEach(x => lugares.add(x));
+      Object.values(JSON.parse(readFileSync(join(SITIO, "datos", "gobiernos.json"), "utf8")).g).forEach(g => (g.est?.cor?.j || []).forEach(([n]) => lugares.add(n.normalize("NFC")))); }
     if (pid === "migracion-interna") ["Sgo. del Estero", "T. del Fuego", "partidos", "comunas"].forEach(x => lugares.add(x));
   }
+  // Gobiernos: los nombres propios dentro de una oración ("Benito María de la Mata Linares", "Río de la Plata", "La Nación"), los términos que quedan en
+  // castellano con su explicación al lado y las direcciones de las fuentes. Una frase en castellano no se tapa: sus otras palabras quedan a la vista
+  const PROPIO = /\p{Lu}[\p{L}.]*(?: (?:de|del|la|las|los|el|y))+ \p{Lu}[\p{L}.]*|(?<!\p{L})(?:El|La|Las|Los) \p{Lu}\p{L}+|\p{Lu}\p{L}*ñ\p{L}*|de facto|“suma del poder público|“?[Pp]liego de providencia|“juicio de residencia|mariscal de campo|salario mínimo, vital y móvil|“ley de lemas|17 de Octubre|“Las ideas políticas|“Breve historia de la Argentina/gu;
+  const sinPropios = s => { if (pid !== "gobiernos") return s; let t = s.replace(/\u00a0/g, " "), a; do { a = t; t = t.replace(PROPIO, "X"); } while (t !== a); return t; };
+  const esDireccion = s => pid === "gobiernos" && /^[\w-]+(\.[\w-]+)+\//.test(s);
   // el Catálogo: los nombres de los archivos, y los de un registro y una revista que van en castellano dentro de su fuente
   if (pid === "catalogo") { JSON.parse(readFileSync(join(SITIO, "datos", "catalogo.json"), "utf8")).tablas.forEach(t => lugares.add(`${t.tabla}.csv`));
     ["Registro de las Personas", "Notas de Población", "¿Cómo Votó?", "Consejo del Salario", "calendario_indec", "elecciones_oficiales_totales", "Juntos por el Cambio", "Otros servicios (confidencial)", "Sin país informado", "en_duda", "BAS (British Antarctic Survey)",
@@ -688,7 +696,9 @@ for (const pid of PAGS) {
   for (const r of [en, enProv]) {
     r.errores.forEach(e => problemas.push(`${pid}: ${e.slice(0, 300)}`));
     r.rotos.forEach(x => problemas.push(`${pid}: enlace a un archivo que no existe: ${x}`));
-    for (const s of r.vistos) {
+    for (const v of r.vistos) {
+      if (esDireccion(v)) continue;
+      const s = es.vistos.has(v) ? v : sinPropios(v);
       if (es.vistos.has(s) && quedan(s).length) problemas.push(`${pid}: igual que en castellano: «${s.slice(0, 120)}»`);
       else if (!esLugar(s) && !HISTORIA.has(sinDuro(s)) && ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
         problemas.push(`${pid}: parece castellano («…${sl.slice(Math.max(0, i - 40), i + 20)}…»): «${s.slice(0, 120)}»`); }
