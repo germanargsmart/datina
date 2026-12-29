@@ -688,5 +688,16 @@
     "TX.temp-partidos": "2fe6d5ca",
     "TX.temp-zonas": "fbb468fa",
     "TX.temp-goleadores": "50d5c22d"
+  },
+  "diagnostico": {
+    "parte": "cef4206b"
+  },
+  "departamentos": {
+    "parte": "2de5ed7c",
+    "TX.mapa-dep-titulo": "02bdfd00",
+    "TX.mapa-dep": "9ed76c60"
+  },
+  "indice": {
+    "parte": "966d5529"
   }
 }

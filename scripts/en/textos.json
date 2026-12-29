@@ -1337,6 +1337,142 @@
           "The history of Argentine sports"
         ]
       ]
+    },
+    "diagnostico": {
+      "titulo": "Education diagnostic",
+      "titulo_google": "Education in Argentina's provinces, compared | Datina",
+      "descripcion": "Education diagnostic: Where does each province stand in education, and how large are the differences within it? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-diagnostico"
+      ],
+      "resumen": [
+        "diagnostico",
+        "pisa"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "a7083686",
+          "Where does each province stand in education, and how large are the differences within it?"
+        ],
+        [
+          "3bc59176",
+          "Choose a topic and one or more provinces. The diagnostic gives each one's rank among the 24 jurisdictions, how far it is from the national figure and the differences within it: between public (state-run) and private schools, between urban and rural schools, and from one department to another. Departments are the subdivisions of a province, similar to counties."
+        ]
+      ]
+    },
+    "departamentos": {
+      "titulo": "Departments (counties)",
+      "titulo_google": "Argentina's departments: homicides, housing, population | Datina",
+      "descripcion": "Departments (counties): How much do they differ within the same province? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-mapa"
+      ],
+      "resumen": [
+        "departamentos"
+      ],
+      "js": [
+        "TX.mapa-dep-titulo",
+        "TX.mapa-dep"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "bb0b0ee0",
+          "A map of all the country's departments, the subdivisions of a province, similar to counties. It shows differences that each province's figure does not."
+        ]
+      ]
+    },
+    "indice": {
+      "titulo": "Rank the 24 jurisdictions",
+      "titulo_google": "Rank Argentina's provinces by what matters to you | Datina",
+      "descripcion": "Rank the 24 jurisdictions: Which province is doing best on what matters to you? Every figure comes with its source, its period and a downloadable table.",
+      "fichas": [
+        "f-indice"
+      ],
+      "resumen": [
+        "cruces"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "365a1b37",
+          "Which province is doing best on what matters to you?"
+        ],
+        [
+          "0f389d27",
+          "Choose how much weight to give each of seven dimensions, such as health, education or public safety, and the index ranks the 24 jurisdictions with those weights."
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -2381,7 +2517,15 @@
     "Y otro": "And another",
     "El otro club": "The other club",
     "Cambiar de lado los dos clubes": "Swap the two clubs",
-    "VS": "VS"
+    "VS": "VS",
+    "Tema": "Topic",
+    "Sumar una provincia": "Add a province",
+    "Límites de este diagnóstico": "Limits of this diagnostic",
+    "Descargar tabla por provincia (CSV)": "Download table by province (CSV)",
+    "Descargar tabla por departamento (CSV)": "Download table by department (CSV)",
+    "Departamento o partido": "Department",
+    "Ver todo el mapa": "Show the whole map",
+    "Peso de cada dimensión": "Weight of each dimension"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -4032,6 +4176,111 @@
     },
     "f-temporada-tabla": {
       "puesto": "Position"
+    },
+    "f-mapa": {
+      "homicidios": "Intentional homicides, victims per 100,000 residents, three-year average",
+      "viales": "Traffic deaths, victims per 100,000 residents, three-year average",
+      "robos": "Robberies, incidents recorded per 100,000 residents",
+      "poblacion_identificada": "People registered with RENAPER",
+      "mayores_65": "People ages 65 and older (% of people registered with RENAPER)",
+      "menores_15": "Children under 15 (% of people registered with RENAPER)",
+      "hogares": "Households, 2022 census",
+      "pct_alquila": "Households that rent (%)",
+      "pct_hacinamiento": "Critical overcrowding (% of households)",
+      "pct_materiales_4": "Lowest-quality floors and roofs (% of households)",
+      "pct_gas_red": "Households that cook with piped gas (%)",
+      "pct_lena": "Households that cook with firewood or charcoal (%)",
+      "pct_uso_temporal": "Homes for temporary use (%)",
+      "nacidos_otro_pais": "Born in another country (% of people in private households)",
+      "nacidos_otra_provincia": "Born in another province (% of people in private households)",
+      "pob_ini": "Population, first year of the estimates",
+      "pob_fin": "Population, last year of the estimates",
+      "crec_pob": "Projected population growth (%)",
+      "escuelas": "Regular primary and secondary schools",
+      "escuelas_privadas": "Private schools (% of regular primary and secondary schools)"
+    },
+    "f-diagnostico": {
+      "n": "6th-grade students",
+      "esc_desde": "Secondary school enrollment, first year compared (net rate, %)",
+      "esc_hasta": "Secondary school enrollment, latest year (net rate, %)",
+      "mat_debajo_n": "Math, below basic (students)",
+      "len_debajo_n": "Language, below basic (students)",
+      "sobreedad": "Students over-age for 6th grade (%)",
+      "nse_q1": "Students in the bottom 20% nationwide by socioeconomic level (%)",
+      "sobreedad_estatal": "Students over-age for 6th grade, public schools (%)",
+      "nse_q1_estatal": "Students in the bottom 20% nationwide by socioeconomic level, public schools (%)",
+      "n_estatal": "6th-grade students, public schools",
+      "mat_logra_estatal": "Math, satisfactory or advanced, public schools (%)",
+      "len_logra_estatal": "Language, satisfactory or advanced, public schools (%)",
+      "sobreedad_privado": "Students over-age for 6th grade, private schools (%)",
+      "nse_q1_privado": "Students in the bottom 20% nationwide by socioeconomic level, private schools (%)",
+      "n_privado": "6th-grade students, private schools",
+      "mat_logra_privado": "Math, satisfactory or advanced, private schools (%)",
+      "len_logra_privado": "Language, satisfactory or advanced, private schools (%)",
+      "sobreedad_urbano": "Students over-age for 6th grade, urban schools (%)",
+      "nse_q1_urbano": "Students in the bottom 20% nationwide by socioeconomic level, urban schools (%)",
+      "n_urbano": "6th-grade students, urban schools",
+      "mat_logra_urbano": "Math, satisfactory or advanced, urban schools (%)",
+      "len_logra_urbano": "Language, satisfactory or advanced, urban schools (%)",
+      "sobreedad_rural": "Students over-age for 6th grade, rural schools (%)",
+      "nse_q1_rural": "Students in the bottom 20% nationwide by socioeconomic level, rural schools (%)",
+      "n_rural": "6th-grade students, rural schools",
+      "mat_logra_rural": "Math, satisfactory or advanced, rural schools (%)",
+      "len_logra_rural": "Language, satisfactory or advanced, rural schools (%)"
+    },
+    "f-indice": {
+      "densidad": "Population density (residents per km²)",
+      "homicidios": "Intentional homicides (victims per 100,000 residents)",
+      "robos": "Robberies (incidents recorded per 100,000 residents)",
+      "viales": "Traffic deaths (victims per 100,000 residents)",
+      "mortalidad_infantil": "Infant mortality (deaths of children under 1 per 1,000 live births, three-year average)",
+      "madres_adolescentes": "Teenage motherhood (% of births to mothers under 20)",
+      "escolarizacion": "Secondary school enrollment (net rate, %)",
+      "aprender_mat": "6th-grade math in Aprender, satisfactory or advanced level (%)",
+      "aprender_len": "6th-grade language in Aprender, satisfactory or advanced level (%)",
+      "empleo_privado": "Registered private-sector employees per 100 residents",
+      "empleo_var": "Registered private-sector employment, change in 12 months (%)",
+      "protegida": "Protected land (% of the area)",
+      "emisiones_hab": "Greenhouse gas emissions (metric tons of CO2 equivalent per resident)",
+      "turistas_eti": "Tourists from abroad who left through Buenos Aires' two airports, Ezeiza and Aeroparque, per 1,000 residents",
+      "autos": "New cars per 1,000 residents",
+      "motos": "New motorcycles per 1,000 residents",
+      "esperanza_vida": "Life expectancy (years at birth)",
+      "sin_cobertura": "No health insurance or government health plan (% of people)",
+      "internet_fijo": "Fixed internet connections per 100 households",
+      "velocidad": "Fixed internet speed (average download, megabits per second)",
+      "exportaciones": "Exports (US dollars per resident)",
+      "empresas": "Employers (companies and other entities with staff) per 1,000 residents",
+      "empresas_neta": "Net change in local companies (openings minus closings, % of companies, five-year average)",
+      "extranjeros": "Born in another country (% of people in private households)",
+      "otra_provincia": "Born in another province (% of people in private households)",
+      "empleo_publico": "Provincial administration positions per 1,000 residents",
+      "impuestos_provinciales": "Provincial taxes (pesos per resident)",
+      "natalidad": "Births (live births per 1,000 residents)",
+      "autonomia_fiscal": "Own-source revenue (% of the province's total revenue)",
+      "resultado_fiscal": "Overall balance (surplus or deficit, % of the province's total revenue)",
+      "gasto_personal": "Payroll (% of the province's total spending)",
+      "peso_voto": "Weight of each resident in Congress (seats relative to population, 1 = proportional)",
+      "vejez": "People ages 65 and older per 100 people ages 15 to 64",
+      "atn_hab": "National Treasury Contributions (ATN) per resident, yearly average for the whole period (pesos adjusted for inflation)",
+      "transf_no_aut_hab": "Non-automatic transfers per resident, latest year (pesos adjusted for inflation)",
+      "apoyo_gobierno": "Support for the government among the province's legislators (% of votes that matched the governing bloc in divided roll calls, excluding the bloc's own members)",
+      "apoyo_presupuesto": "Support for the budget among the province's legislators (% of votes in favor, excluding the governing bloc and counting absences in the total)",
+      "voto_milei_2023": "Vote for Milei, 2023 runoff (% of votes cast for candidates)",
+      "participacion_2023": "Turnout, first round of the 2023 presidential election (% of eligible voters)",
+      "voto_oficialismo_2023": "Vote for the national government's ticket, first round of the 2023 presidential election (% of votes cast for candidates)",
+      "gas_red": "Households that cook with piped gas (%)",
+      "alquila": "Households that rent (%)",
+      "hacinamiento": "Critical overcrowding (% of households with more than three people per room)",
+      "ocupados_construccion": "People working in construction, including unregistered work (% of employed people)",
+      "empleo_construccion": "Registered private-sector employees in construction per 1,000 residents",
+      "regalias": "Royalties from oil, gas, mining and hydropower (% of the province's total revenue)",
+      "salario": "Average salary per job, registered private-sector employees (gross pesos a month)",
+      "salario_docente": "Primary school teacher salary (gross pesos a month, 10 years of seniority, half-day schedule)",
+      "gasto_alumno": "Education investment per public school student (pesos a year)",
+      "pensiones_invalidez": "Non-contributory disability pensions per 1,000 residents",
+      "auh": "Children with the Universal Child Allowance (AUH) per 100 people under 18",
+      "seguro_desempleo": "Unemployment insurance beneficiaries per 1,000 residents"
     }
   },
   "tal_cual": {
@@ -6028,7 +6277,43 @@
     "IJF": "IJF",
     "Guinness World Records": "Guinness World Records",
     "El Economista": "El Economista",
-    "Fundación Konex": "Fundación Konex"
+    "Fundación Konex": "Fundación Konex",
+    "CABA": "Buenos Aires City",
+    "NOA": "Northwest",
+    "NEA": "Northeast",
+    "Esperanza de vida": "Life expectancy",
+    "Sin obra social ni prepaga": "No health insurance or government health plan",
+    "Aprender, matemática": "6th-grade math (Aprender)",
+    "Aprender, lengua": "6th-grade language (Aprender)",
+    "Empleo privado registrado": "Registered private-sector employment",
+    "Salario promedio de los asalariados registrados privados": "Average salary of registered private-sector employees",
+    "Internet en el hogar": "Internet at home",
+    "Computadora en el hogar": "Computer at home",
+    "Velocidad de internet fijo": "Fixed internet speed",
+    "Muertes viales": "Traffic deaths",
+    "Territorio protegido": "Protected land",
+    "Personas de 65 años o más": "People ages 65 and older",
+    "Menores de 15 años": "Children under 15",
+    "Nacidos en otro país": "Born in another country",
+    "Nacidos en otra provincia": "Born in another province",
+    "Hogares que alquilan": "Households that rent",
+    "Hacinamiento crítico": "Critical overcrowding",
+    "Pisos y techos de la calidad más baja": "Lowest-quality floors and roofs",
+    "Hogares que cocinan con gas de red": "Households that cook with piped gas",
+    "Hogares que cocinan con leña o carbón": "Households that cook with firewood or charcoal",
+    "Viviendas de uso temporal": "Homes for temporary use",
+    "Escuelas privadas": "Private schools",
+    "Crecimiento proyectado de la población": "Projected population growth",
+    "% de la población identificada": "% of people registered with RENAPER",
+    "% de la población en viviendas particulares": "% of people in private households",
+    "% de los hogares con más de tres personas por cuarto": "% of households with more than three people per room",
+    "% de las viviendas": "% of homes",
+    "% de las escuelas primarias y secundarias comunes": "% of regular primary and secondary schools",
+    "SNIC, Ministerio de Seguridad Nacional": "National Criminal Information System (SNIC), Ministry of National Security",
+    "RENAPER": "National Registry of Persons (RENAPER)",
+    "INDEC, Censo 2022": "INDEC, 2022 census",
+    "Padrón Oficial de Establecimientos Educativos, Secretaría de Educación": "Official Registry of Schools, Education Secretariat",
+    "INDEC, estimaciones de población por departamento": "INDEC, population estimates by department"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -10769,6 +11054,40 @@
         "ef6a7ac7",
         "Source: ESPN, results of the Liga Profesional de Fútbol"
       ]
+    },
+    "f-diagnostico": {
+      "h2": [
+        "cbb253f8",
+        "Education diagnostic by province"
+      ],
+      "lead": [
+        "21c5d981",
+        "Each topic uses its latest official figure. Those for 6th grade come from Aprender {{diagnostico.anio}}, the national learning assessment, those for secondary school from the Education Secretariat's {{diagnostico.esc_hasta}} Annual Survey, and those for households and adults from the 2022 census."
+      ],
+      "fuente": [
+        "b072e4c6",
+        "Sources: Aprender assessment and Annual Survey (Education Secretariat), 2022 census (INDEC, the national statistics institute) and PISA (OECD)"
+      ]
+    },
+    "f-mapa": {
+      "fuente": [
+        "6cbac7e8",
+        "Sources: National Criminal Information System, SNIC (Ministry of National Security), National Registry of Persons (RENAPER), 2022 census and population estimates (INDEC, the national statistics institute), Official Registry of Schools (Education Secretariat) and Georef (National Geographic Institute, IGN)"
+      ]
+    },
+    "f-indice": {
+      "h2": [
+        "19b43cf1",
+        "How does the ranking of the provinces change with the weight of each dimension?"
+      ],
+      "lead": [
+        "d12f46b3",
+        "People value different things. Move the sliders to give each dimension a weight from 0 to 5 and see how the ranking of the 24 jurisdictions changes. Each bar is a jurisdiction's score, from 0 to 10, and its colors show how much each dimension contributes. The idea comes from the OECD's Better Life Index."
+      ],
+      "fuente": [
+        "1978c2c1",
+        "Sources: those of each indicator, listed on the Correlations page (in Spanish)"
+      ]
     }
   },
   "historia": {
@@ -13046,6 +13365,144 @@
           "The area of sea with at least 15% ice cover. It is what the NSIDC's Sea Ice Index measures."
         ]
       ]
+    },
+    "diagnostico": {
+      "bloques": [
+        [
+          "7fe0cc13",
+          "What Aprender measures in 6th grade",
+          "f66ac3e0",
+          "Aprender is Argentina's national learning assessment. In 2025, it was given to all 6th-grade primary school students in the country, in language and math. Each student is placed in a performance level: below basic, basic, satisfactory or advanced. The diagnostic uses the Education Secretariat's public data set, which has results by province, department, sector (public or private) and area (urban or rural). The official report itself shows results by department to reveal what the provincial average hides."
+        ],
+        [
+          "3b1ab5a9",
+          "Participation in Neuquén",
+          "caefca67",
+          "In almost every province, the great majority of students took part. In Neuquén, participation fell below the minimum threshold for statistical representativeness, so the Education Secretariat publishes its figure for reference only and says it does not support conclusions about the province's education system as a whole. The diagnostic repeats this every time it shows Neuquén in an Aprender topic."
+        ],
+        [
+          "fa375861",
+          "Students over-age for the grade and socioeconomic level",
+          "2764638b",
+          "The expected age for 6th grade is 11. A student is over-age for the grade if they are at least one year older, according to the age they give in the questionnaire. Socioeconomic level is an index that the Education Secretariat builds with a factor analysis of the mother's education, the books at home, some goods and services and the number of bathrooms in the home. It then divides the index into five groups with a similar number of students nationwide, so a province can have many or few students in the lowest group."
+        ],
+        [
+          "d0cf7e4b",
+          "How the diagnostic is put together",
+          "3bef1c65",
+          "For each province, the diagnostic shows the value of each indicator, its rank among the 24 jurisdictions from highest to lowest and the difference in percentage points from the national figure. It also says in which indicators the province is among the five with the highest or lowest figures, and in which one it is furthest from the national figure, taking into account how spread out the provinces are in that indicator (in standard deviations). The differences by sector, area and department come from the same Aprender data. Percentages are not shown for groups of fewer than 300 students, and the departments that the source hides to protect confidentiality count toward their province's total but do not appear in the list. The topic and provinces you choose are saved in the link so you can share it, and they do not change the province selected on the rest of the site."
+        ],
+        [
+          "a0c47a11",
+          "What the diagnostic does not say",
+          "62a0c9f7",
+          "The diagnostic describes ranks and differences. It does not say what to do or explain why a province is where it is. The difference between public and private schools also reflects who attends each one, so it appears together with the socioeconomic level of their students. Aprender measures 6th grade of primary school, not a student's whole time in school. The indicators are from different years. Secondary school enrollment is compared only from 2022 on, because the reference population changed that year."
+        ]
+      ],
+      "glosario": [
+        [
+          "e5859065",
+          "Sector",
+          "a622a6e5",
+          "Whether the school is public (state-run) or private."
+        ],
+        [
+          "31e4549b",
+          "Area",
+          "de403edf",
+          "Whether the school is in an urban or rural area."
+        ],
+        [
+          "0535e223",
+          "Standard deviation",
+          "37a83ea2",
+          "A measure of how far, on average, the provinces' figures are from their mean. It makes it possible to compare distances between indicators with different units."
+        ],
+        [
+          "9458f4af",
+          "Masked department",
+          "f512e1a6",
+          "A department that the public Aprender data set does not identify, so that schools or students cannot be recognized."
+        ]
+      ]
+    },
+    "departamentos": {
+      "bloques": [
+        [
+          "9d922343",
+          "What it shows",
+          "ff36c0d4",
+          "The map goes from each province's figure down to that of each department, the division of the provinces that INDEC, the national statistics institute, uses for its statistics. This shows differences that the provincial figure does not, such as those between a capital and the rest of its province or between neighboring areas. The boundaries come from the government's geographic data service (Georef), simplified so the map loads quickly."
+        ],
+        [
+          "7e643674",
+          "Where the data comes from",
+          "a5ba72ea",
+          "Homicides, traffic deaths and robberies come from the National Criminal Information System (SNIC) of the Ministry of National Security, by the department where the incident took place. The age of the population comes from the National Registry of Persons (RENAPER), which counts people with a national identity document (DNI) by the address they declared. RENAPER publishes Buenos Aires City without dividing it into comunas, the city's districts. Place of birth and the housing and household indicators come from INDEC's 2022 National Census of Population, Households and Housing, which does separate the city's comunas. Projected population growth comes from the estimates by department that INDEC made from that census and publishes in its API. The share of private schools comes from the Education Secretariat's Official Registry of Schools: it counts sites with regular primary or secondary education, not students, and community or cooperative-run schools do not count as private."
+        ],
+        [
+          "71a2613e",
+          "What to keep in mind",
+          "f4eca6f2",
+          "In departments with few people, a handful of cases changes the rate a lot. That is why homicides and traffic deaths are averaged over three years, and the lists of highest and lowest figures leave out departments with fewer than 10,000 people registered with RENAPER, or fewer than 3,000 households in the census data. The SNIC records incidents that reach the police or the courts, so unreported crimes do not appear. RENAPER records declared addresses, which may not be where people live today."
+        ]
+      ],
+      "glosario": [
+        [
+          "1dee6ffb",
+          "Department",
+          "0e9c408b",
+          "A division of each province that INDEC uses for its statistics, similar to a county. In Buenos Aires Province they are called partidos, and in Buenos Aires City, comunas."
+        ],
+        [
+          "2718df93",
+          "Rate per 100,000 residents",
+          "5441dc77",
+          "The number of incidents divided by the population and multiplied by 100,000. It makes it possible to compare places of different sizes."
+        ],
+        [
+          "c1ca1fdf",
+          "Critical overcrowding",
+          "0a19ca63",
+          "More than three people per room in a household, not counting bathrooms or kitchens."
+        ]
+      ]
+    },
+    "indice": {
+      "bloques": [
+        [
+          "330d0f3d",
+          "How it is put together",
+          "d986eea8",
+          "The index brings together seven dimensions, such as health, education, jobs and housing. Each person chooses how much weight each one has, from 0 to 5. Those weights are used to calculate an average, and the 24 jurisdictions are ranked from highest to lowest. There is no correct index: the result changes with what matters to each person. The weights you choose are saved in the link so you can share it."
+        ],
+        [
+          "f06cf57f",
+          "The scale from 0 to 10",
+          "fb8fdcca",
+          "Each indicator is converted to a scale from 0 to 10: the province with the worst figure gets a 0, the one with the best gets a 10 and the rest fall in between, in proportion. This makes it possible to average indicators with different units. Internet speed is measured on a logarithmic scale, so that a few provinces with very high figures do not push all the others to the bottom of the scale. If a jurisdiction is missing an indicator, its dimension is calculated with the others."
+        ],
+        [
+          "04382a69",
+          "What the index does not say",
+          "ee2399a3",
+          "The scale compares the jurisdictions with one another. A 10 is the best figure among the 24, not an ideal level. If all of them improve or worsen together, the index does not show it. Each indicator is for its latest available year, and those years are not all the same. Datina chose the indicators in each dimension, and they are not the only possible ones: for example, the average salary of registered employees leaves out unregistered and self-employed workers, and it is not adjusted for price differences between provinces. That is why it also helps to look at the charts on each topic, which show the figures and how they have changed."
+        ]
+      ],
+      "glosario": [
+        [
+          "9a34e563",
+          "Min-max normalization",
+          "c2a2103b",
+          "Converting an indicator to a common scale, with the worst figure as 0 and the best as 10."
+        ],
+        [
+          "d4378b25",
+          "Logarithmic scale",
+          "1efb9c36",
+          "A scale in which each step represents a multiplication rather than an addition. It shrinks the distance between very high figures."
+        ]
+      ]
     }
   },
   "distorsiones": {
@@ -13205,6 +13662,7 @@
     "votaciones.leyes.*.desenlace",
     "autos.ytd",
     "naturaleza.ytd_frase",
-    "vial.fecha"
+    "vial.fecha",
+    "departamentos.meta.*.unidad"
   ]
 }
