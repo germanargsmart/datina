@@ -77,6 +77,23 @@ const JUNTAR = `(() => {
   document.querySelectorAll("[aria-label],[aria-roledescription],[title],[placeholder],[alt]").forEach(e => { if (!fuera(e)) ["aria-label", "aria-roledescription", "title", "placeholder", "alt"].forEach(a => e.getAttribute(a) && t.push(e.getAttribute(a))); });
   return t;
 })()`;
+// Deportes (28 de diciembre de 2026): los tableros con una lista ("Ver todos" y el panel de cada fila, con sus desplegables). Da los textos de
+// cada panel, uno por uno, y deja la lista como estaba
+const PANELES = id => `(async () => {
+  const f = document.getElementById("${id}"), pausa = ms => new Promise(r => setTimeout(r, ms)), t = [];
+  const juntar = r => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s) t.push(s); }
+    r.querySelectorAll("[aria-label],[title],[alt]").forEach(e => ["aria-label", "title", "alt"].forEach(a => e.getAttribute(a) && t.push(e.getAttribute(a)))); };
+  const mas = f.querySelector(".dep-mas"), abrir = mas && mas.getAttribute("aria-expanded") === "false";
+  if (abrir) { mas.click(); await pausa(350); }
+  const n = f.querySelectorAll(".grafico [data-i]").length;
+  for (let i = 0; i < n; i++) {
+    const b = f.querySelectorAll(".grafico [data-i]")[i];
+    if (b.getAttribute("aria-expanded") !== "true" && b.getAttribute("aria-pressed") !== "true") b.click();
+    await pausa(15); juntar(f.querySelector(".grafico"));
+  }
+  if (abrir) { f.querySelector(".dep-mas")?.click(); await pausa(350); }
+  return [...new Set(t)];
+})()`;
 // las cifras de la vista inicial de una ficha: la destacada, los rótulos del gráfico y las celdas de "Ver tabla"
 const CIFRAS = id => `(async () => {
   const f = document.getElementById("${id}"), b = f.querySelector(".ver-tabla");
@@ -113,6 +130,10 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
   const fichas = await p.eval(`[...document.querySelectorAll("article.ficha")].map(f => f.id)`);
   const cifras = {};
   for (const id of fichas) {
+    // en las páginas con capítulos se ve uno por vez (.cap-fuera): se abre el de la ficha. Sin eso su gráfico no se dibuja y sus textos no se leen.
+    // Por ahora solo en Deportes (28 de diciembre de 2026): falta en las demás páginas con capítulos, que nunca se revisaron así
+    if (/\/deportes(\?|$)/.test(url)) { await p.eval(`(() => { const f = document.getElementById("${id}");
+      for (const a of document.querySelectorAll('.tema > nav.capitulos a[href^="#g-"]')) { if (f.getClientRects().length) break; a.click(); } })()`); }
     await p.eval(`document.getElementById("${id}").scrollIntoView({block: "center"})`); await espera(500);
     if (completo !== "sin-cifras") cifras[id] = await p.eval(CIFRAS(id));
     const n = await p.eval(`document.querySelectorAll("#${id} .conmutador button, #${id} .ocde-conm button").length`);
@@ -136,8 +157,15 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
         document.querySelectorAll("#${id} details").forEach(d => d.open = true); })()`);
       await espera(450);
       await juntar();
+      if (await p.eval(`!!document.querySelector("#${id} .grafico [data-i]")`)) (await p.eval(PANELES(id))).forEach(s => vistos.add(s.normalize("NFC")));
       await p.eval(`(() => { const b = document.querySelector("#${id} .ver-tabla"); if (b && b.getAttribute("aria-expanded") === "true") b.click();
         document.querySelector("#${id} .tabla-datos")?.remove(); document.querySelectorAll("#${id} details").forEach(d => d.open = false); })()`);
+    }
+    // el historial entre dos clubes, dado vuelta: el nombre del club de la izquierda pasa a la derecha, con sus textos
+    if (await p.eval(`!!document.querySelector("#${id} #hc-cambiar")`)) {
+      const izq = await p.eval(`document.getElementById("hc-a").value`);
+      await p.eval(`document.getElementById("hc-cambiar").click()`); await espera(500); await juntar();
+      if (await p.eval(`document.getElementById("hc-b").value`) !== izq) errores.push(`${id}: el botón de cambiar de lado no da vuelta los clubes`);
     }
   }
   // el perfil de provincia con una elegida: comparar con otra jurisdicción, las capas, los niveles y el fondo del mapa de escuelas y hospitales,
@@ -225,7 +253,9 @@ const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANS
   // los meses abreviados que se escriben igual en inglés (el gráfico de los meses de Energía)
   "Feb", "Mar", "May", "Jun", "Jul", "Sep", "Oct", "Nov",
   // el fondo del mapa de escuelas y hospitales del perfil de provincia
-  "Color"]);
+  "Color",
+  // la instancia de un partido y la columna de sí o no de Deportes ("no" es "no" y "sí" es "yes")
+  "Final", "no"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
 const PROPIOS = ["Carmen de Patagones", "TAC, Belgrano", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
@@ -243,6 +273,10 @@ const PROPIOS = ["Carmen de Patagones", "TAC, Belgrano", "prestación por desemp
   "T. del Fuego", "Sgo. del Estero",
   // el departamento de Tierra del Fuego (el nombre argentino, decisión del autor del 9 de diciembre de 2026) y la biblioteca del mapa, en sus créditos
   "Antártida Argentina", "Leaflet",
+  // Deportes: dos sedes de los Juegos Olímpicos, la selección de hockey, el nombre de la Primera División, una copa, la lista de campeones de la
+  // AFA y la dirección de la nota de la Liga sobre los títulos
+  "Rio de Janeiro", "Los Angeles", "Las Leonas", "Liga Profesional de Fútbol", "Trofeo de Campeones", "Campeones de Primera",
+  "todos-los-festejos-y-datos",
   // Trabajo: el régimen simplificado de los pequeños contribuyentes, explicado en el texto y en la nota de su ficha (12 de diciembre de 2026)
   "Monotributo"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
@@ -296,7 +330,24 @@ for (const pid of PAGS) {
     const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8"));
     const cols = cab.map((c, i) => talCual.has(c) ? i : -1).filter(i => i >= 0);
     // (no los que tienen su inglés en "valores": "Militar" es "Military")
-    filas.forEach(f => cols.forEach(i => f[i] && !(f[i] in TEXTOS.valores && TEXTOS.valores[f[i]] !== f[i]) && lugares.add(f[i].normalize("NFC"))));
+    // (ni las letras sueltas, como "L", "E" y "V" de los partidos de Deportes: borrarían esas letras de los textos)
+    filas.forEach(f => cols.forEach(i => f[i]?.length > 1 && !(f[i] in TEXTOS.valores && TEXTOS.valores[f[i]] !== f[i]) && lugares.add(f[i].normalize("NFC"))));
+  }
+  // Deportes: los nombres de las personas y de los clubes, uno por uno (en las tablas van juntos, "Arturo Kenny · Guillermo Naylor"), los de los goles
+  // y las asistencias de los Mundiales, que ninguna ficha ofrece en su pie, los de quienes tienen un apodo en la fuente, los clubes del historial y
+  // los nombres cortos de los gráficos
+  const INICIALES = new Set();
+  if (pid === "deportes") {
+    for (const l of [...lugares]) if (l.includes(" · ")) l.split(" · ").forEach(x => lugares.add(x.replace(/ \(no jugó\)$/, "")));
+    for (const [n, cs] of [["futbol_mundiales_goles", ["goleador", "en_contra_de"]], ["futbol_mundiales_asistencias", ["goleador", "asistente"]]]) {
+      const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8"));
+      filas.forEach(f => cs.forEach(c => f[cab.indexOf(c)] && lugares.add(f[cab.indexOf(c)].normalize("NFC"))));
+    }
+    Object.values(RESUMEN.deportes.olim_apodos).forEach(x => lugares.add(x.normalize("NFC")));
+    const clubes = JSON.parse(readFileSync(join(SITIO, "datos", "historial", "indice.json"), "utf8")).clubes.map(c => c.nombre);
+    [...clubes, ...await p.eval(`${JSON.stringify(clubes)}.map(TXP.deportes.clubCorto)`)].forEach(x => lugares.add(x.normalize("NFC")));
+    // y las iniciales de cada nombre, que van en el círculo de quien no tiene foto o escudo (iniciales() en scripts/partes/deportes.js)
+    lugares.forEach(x => INICIALES.add(x.replace(/['’.]/g, "").split(/[\s-]+/).filter(w => w && !/^(de|del|la|las|los|el|y)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase()));
   }
   if (pid === "politica") RESUMEN.elecciones.forEach(e => e.candidatos.forEach(c => [c.c, c.fuerza, ...(c.listas || []).map(l => l.n)]
     .forEach(x => x && lugares.add(x.normalize("NFC")))));
@@ -325,7 +376,7 @@ for (const pid of PAGS) {
     : t.includes(l) ? t.split(l).join(" ") : t, s.replace(/\u00a0/g, " "));
   // con los espacios seguidos como uno solo: un nombre de la tabla con dos espacios ("Archipiélago de Año  Nuevo") se ve con uno y otro que no corta
   const unEspacio = x => x.replace(/\s+/g, " ").trim(), LUGARES_UNO = new Set(LUGARES_MIN.map(unEspacio));
-  const esLugar = s => { const t = unEspacio(plano(s)), corto = t.endsWith("…") ? t.slice(0, -1).trim() : null;
+  const esLugar = s => { if (INICIALES.has(s)) return true; const t = unEspacio(plano(s)), corto = t.endsWith("…") ? t.slice(0, -1).trim() : null;
     return corto ? corto.length > 3 && LUGARES_MIN.some(l => l.startsWith(corto)) : LUGARES_UNO.has(t); };
   const quedan = s => esLugar(s) ? [] : sinLugares(s).replace(/[\d.,%:;()\-−–+$/|·…“”"'?!]+/g, " ").split(/\s+/).filter(w => w.length > 1 && !SIGLAS.has(w) && /\p{L}/u.test(w));
   for (const r of [en, enProv]) {

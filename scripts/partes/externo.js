@@ -172,9 +172,8 @@ DIB["socios-que"] = conTablas("socios-que", () => ["comercio_rubro_pais"], a => 
   const A = fila($("sq-a").value), B = fila($("sq-b").value), M = fila("00");
   $t("socios-que").textContent = LEAD["socios-que"](v, [A, B, M]);
   const col = vende ? [css("--celeste-fuerte"), css("--celeste"), css("--sol"), css("--sol-borde")] : [css("--celeste-fuerte"), css("--celeste"), css("--celeste-suave"), css("--sol"), css("--sol-borde"), css("--ink")];
-  const oscuro = vende ? [1, 0, 0, 1] : [1, 0, 0, 0, 1, 1];
-  const cl = [...(vende ? SQ_RUB : SQ_USO).map((k, i) => ({k: p + k.k, lab: L.rubro(k), c: col[i], ...(oscuro[i] ? {} : {texto: css("--ink")})})),
-    {k: p + "otro", lab: vende ? L.sinRubro : L.resto, c: css("--faint"), texto: css("--ink")}];
+  const cl = [...(vende ? SQ_RUB : SQ_USO).map((k, i) => ({k: p + k.k, lab: L.rubro(k), c: col[i]})),
+    {k: p + "otro", lab: vende ? L.sinRubro : L.resto, c: css("--faint")}];
   leyenda("socios-que-ley", cl);
   const nombre = d => ({...d, codigo_indec: d.codigo === "00" ? "00" : "c" + d.codigo, territorio: L.pais(d.pais)});
   apiladasH(G("socios-que"), {anim: a, claves: cl, sinProv: true, izq: ang => ang ? 104 : 130, recortar: true, data: (A.codigo === B.codigo ? [A, M] : [A, B, M]).map(nombre),
@@ -206,7 +205,7 @@ if (document.getElementById("sq-a")) {
 
 /* ---------- sector externo (etapa 41) ---------- */
 // el nombre de cada capa va en un tono que se lee sobre el blanco (ct): el amarillo, el celeste y el gris de las capas no llegan a 4,5 a 1
-const RUB_EX = [["moa", "#1F5E97"], ["moi", "#F6B40E", "--sol-texto"], ["primarios", "#74ACDF", "--celeste-fuerte"], ["combustibles", "#C3CAD2", "--muted"]];
+const RUB_EX = [["moa", tono("#1F5E97")], ["moi", tono("#F6B40E"), "--sol-texto"], ["primarios", tono("#74ACDF"), "--celeste-fuerte"], ["combustibles", tono("#C3CAD2"), "--muted"]];
 DIB["exporta-rubros"] = a => areasApiladas(G("exporta-rubros"), {anim: a, data: T.exportaciones_rubros_anual, x: "anio",
   series: RUB_EX.map(([k, c, ct]) => ({k, lab: L.rubEx[k], c, ct})), vf: n0, yf: L.ejeMil, unidad: L.unidad});
 DIB.complejos = a => {
@@ -230,8 +229,8 @@ DIB.destinos = conTablas("destinos", ["exportaciones_destinos"], a => {
 });
 MED.exprov = "rubro";
 DIB.exprov = a => {
-  const P = SX.provincias, cl = [["manufacturas_agro", "#1F5E97", "#fff"], ["manufacturas_industriales", "#F6B40E", "#18212B"],
-    ["primarios", "#74ACDF", "#18212B"], ["combustibles_energia", "#C3CAD2", "#18212B"]].map(([k, c, texto]) => ({k, lab: L.rubProv[k], c, texto}));
+  const P = SX.provincias, cl = [["manufacturas_agro", tono("#1F5E97")], ["manufacturas_industriales", tono("#F6B40E")],
+    ["primarios", tono("#74ACDF")], ["combustibles_energia", tono("#C3CAD2")]].map(([k, c]) => ({k, lab: L.rubProv[k], c}));
   const ley = $("exprov-ley"), filas = T.exportaciones_provincias;
   const tip = d => L.exprovTip(d, cl);
   if (MED.exprov === "usd") {
@@ -251,9 +250,9 @@ DIB.balanza = a => {
     series: [{k: "exportaciones", lab: L.exportaciones, c: NAR}, {k: "importaciones", lab: L.importaciones, c: FRI}, {k: "saldo", lab: L.saldo, c: css("--muted"), w: 1.6}]});
 };
 // las importaciones por uso: los insumos en celeste, el capital en azul, el consumo en amarillo y el resto en gris
-const RUB_IM = [["intermedios", "#74ACDF", "--celeste-fuerte"], ["piezas", "#A9CBEA", "--celeste-fuerte"], ["capital", "#1F5E97"],
-  ["consumo", "#F6B40E", "--sol-texto"], ["vehiculos", "#FAD375", "--sol-texto"], ["combustibles", "#C3CAD2", "--muted"],
-  ["resto", "#E4E9EF", "--muted"]];
+const RUB_IM = [["intermedios", tono("#74ACDF"), "--celeste-fuerte"], ["piezas", tono("#A9CBEA"), "--celeste-fuerte"], ["capital", tono("#1F5E97")],
+  ["consumo", tono("#F6B40E"), "--sol-texto"], ["vehiculos", tono("#FAD375"), "--sol-texto"], ["combustibles", tono("#C3CAD2"), "--muted"],
+  ["resto", tono("#E4E9EF"), "--muted"]];
 DIB.importaciones = a => areasApiladas(G("importaciones"), {anim: a, data: T.importaciones_usos, x: "anio",
   series: RUB_IM.map(([k, c, ct]) => ({k, lab: L.rubIm[k], c, ct})), vf: n0, yf: L.ejeMil, unidad: L.unidad});
 DIB.origen = a => barrasH(G("origen"), {anim: a, data: T.importaciones_origen.filter(r => r.pct >= .05).map(r => ({...r, codigo_indec: r.origen, territorio: L.pais(r.origen_nombre)})),

@@ -245,8 +245,8 @@ Object.assign(DIB, {
     if (MED.cobertura === "tipo") return conTablas("cobertura", ["cobertura_tipo_provincias"], b => {
       const CT = R.cobertura_tipo, P = CT.pais, ft = T.cobertura_tipo_provincias.find(r => r.codigo_indec === prov);
       const cl = [{k: "obra_social_prepaga", lab: L.osPrepaga, c: css("--celeste-fuerte")},
-        {k: "plan_estatal", lab: L.planEstatal, c: css("--sol"), texto: css("--ink")},
-        {k: "sin_cobertura", lab: L.ninguna, c: css("--celeste"), texto: css("--ink")}];
+        {k: "plan_estatal", lab: L.planEstatal, c: css("--sol")},
+        {k: "sin_cobertura", lab: L.ninguna, c: css("--celeste")}];
       leyenda("cobertura-ley", cl);
       $t("cobertura").textContent = L.coberturaTipo(P, CT, ft);
       apiladasH(G("cobertura"), {anim: b, claves: cl, valF: n1, data: [{...P, codigo_indec: "00", territorio: L.todoElPais}, ...T.cobertura_tipo_provincias]});
@@ -318,14 +318,14 @@ DIB.transito = conTablas("transito", () => MED.transito === "serie" ? ["transito
   barrasH(el, {anim: a, data: filas.filter(r => r.codigo_indec !== "00"), k: "cada_100000", vf: n1, af: n0, ref: pais.cada_100000,
     refLab: L.pais(n1(pais.cada_100000)), tip: L.trnTip});
 });
-const CAUSA_COL = {perinatales: "#2C74B5", malformaciones: "#74ACDF", respiratorias: "#F6B40E", infecciosas: "#D9453B", externas: "#7A1F2B", mal_definidas: "#C3CAD2", otras: "#E4E9EF"};
+const CAUSA_COL = {perinatales: tono("#2C74B5"), malformaciones: tono("#74ACDF", "junto"), respiratorias: tono("#F6B40E"), infecciosas: tono("#D9453B"), externas: tono("#7A1F2B"), mal_definidas: tono("#C3CAD2"), otras: tono("#E4E9EF")};
 DIB.causas = conTablas("causas", ["mortalidad_infantil_causas"], a => {
   const gr = MC.grupos, gk = Object.fromEntries(gr.map(x => [x.k, x]));
   const vida = ["respiratorias", "infecciosas", "externas"], sumaVida = d3.sum(vida, k => gk[k].pct);
   // las relaciones de al menos 0,4, para un lado o para el otro: con más población sin cobertura, cada causa sube o baja
   const fuertes = gr.filter(x => Math.abs(x.r_cobertura) >= .4).sort((p, q) => Math.abs(q.r_cobertura) - Math.abs(p.r_cobertura));
   document.querySelector('[data-t="causas"]').textContent = L.causas(gk, sumaVida, fuertes);
-  const cl = gr.map(x => ({k: x.k, lab: L.causaLab(x), c: CAUSA_COL[x.k], texto: ["#F6B40E", "#74ACDF", "#C3CAD2", "#E4E9EF"].includes(CAUSA_COL[x.k]) ? "#18212B" : "#fff"}));
+  const cl = gr.map(x => ({k: x.k, lab: L.causaLab(x), c: CAUSA_COL[x.k]}));
   document.getElementById("causas-ley").innerHTML = cl.map(k => `<span><i style="background:${k.c}"></i>${k.lab}</span>`).join("");
   const filas = T.mortalidad_infantil_causas, pais = filas.find(d => d.codigo_indec === "00");
   apiladasH(G("causas"), {anim: a, claves: cl, data: [pais, ...filas.filter(d => d.codigo_indec !== "00").sort((p, q) => q.tasa - p.tasa)]});
@@ -414,9 +414,9 @@ DIB["defunciones-siglo"] = conTablas("defunciones-siglo", ["defunciones_1914"], 
   x: "anio", y0: 0, huecos: true, vf: n0, yf: ejeMil, series: [{k: "muertes", lab: L.dsMuertes, c: css("--celeste-fuerte"), w: 3}]}));
 // de qué se muere a cada edad: los grupos de causa en cada grupo de edad
 DIB["causas-edad"] = conTablas("causas-edad", ["causas_muerte_edades"], a => {
-  const cl = [{k: "circulatorias", c: css("--celeste-fuerte")}, {k: "tumores", c: css("--celeste"), texto: css("--ink")}, {k: "respiratorias", c: css("--sol"), texto: css("--ink")},
-    {k: "infecciosas", c: css("--sol-fuerte")}, {k: "externas", c: CAUSA_COL.externas}, {k: "perinatales_malformaciones", c: css("--muted")},
-    {k: "mal_definidas", c: CAUSA_COL.mal_definidas, texto: css("--ink")}, {k: "otras", c: CAUSA_COL.otras, texto: css("--ink")}].map(x => ({...x, lab: L.grupo[x.k]}));
+  const cl = [{k: "circulatorias", c: css("--celeste-fuerte")}, {k: "tumores", c: css("--celeste")}, {k: "respiratorias", c: css("--sol")},
+    {k: "infecciosas", c: css("--sol-fuerte"), texto: "#fff"}, {k: "externas", c: CAUSA_COL.externas}, {k: "perinatales_malformaciones", c: css("--muted")},
+    {k: "mal_definidas", c: CAUSA_COL.mal_definidas}, {k: "otras", c: CAUSA_COL.otras}].map(x => ({...x, lab: L.grupo[x.k]}));
   leyenda("ce-ley", cl);
   const data = T.causas_muerte_edades.map(r => ({codigo_indec: r.edad, territorio: L.ceEdad(r.edad), circulatorias: r.pct_circulatorias, tumores: r.pct_tumores,
     respiratorias: r.pct_respiratorias, infecciosas: r.pct_infecciosas, externas: r.pct_externas, perinatales_malformaciones: r.pct_perinatales_malformaciones,

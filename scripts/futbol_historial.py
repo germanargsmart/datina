@@ -10,7 +10,7 @@ Qué partidos entran: los de Primera de cada temporada, con la competencia de ca
                Apertura, Clausura, Inicial, Final y la Liga Profesional, con sus desempates y finales
   liguilla     las liguillas (para la Libertadores o para el descenso)
   promocion    las promociones y los reclasificatorios con equipos de la otra división
-  promocional  los torneos promocionales de los años ochenta
+  promocional  los torneos promocionales de 1967 y 1968
   copa_liga    la Copa de la Liga, la Copa de la Superliga y la Copa Diego Maradona
   copa_1936    la Copa de Honor y la Copa de Oro de 1936
 No entran las otras copas (Copa Argentina, copas de los años treinta y cuarenta), los regionales que clasificaban al Nacional, las otras

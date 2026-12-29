@@ -76,10 +76,10 @@ const MAPA_DEP = (() => {
     const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 6]], {type: "FeatureCollection", features: enProv}), camino = d3.geoPath(proy);
     const vals = todos.map(f => filas[f.properties.id]?.[ind]).filter(v => v != null);
     const cortes = d3.quantile(vals.sort(d3.ascending), .2) != null ? [.2, .4, .6, .8].map(q => d3.quantile(vals, q)) : [];
-    const colores = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
+    const colores = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"].map(c => tono(c));
     const escala = d3.scaleThreshold().domain(cortes).range(colores);
     const deps = svg.append("g").selectAll("path").data(enProv).join("path").attr("class", "dep").attr("d", camino)
-      .attr("fill", f => { const v = filas[f.properties.id]?.[ind]; return v == null ? "#E4E9EF" : escala(v); });
+      .attr("fill", f => { const v = filas[f.properties.id]?.[ind]; return v == null ? tono("#E4E9EF", "fondo") : escala(v); });
     if (anim && !REDUCIR) deps.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opacity", 1);
     const marcado = deps.filter(f => f.properties.id === elegido).raise().attr("stroke", css("--ink")).attr("stroke-width", 2.5);
     // un círculo alrededor del elegido: en el Gran Buenos Aires los partidos son muy chicos y el borde solo no se ve

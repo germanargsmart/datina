@@ -174,7 +174,7 @@ function mapaAreas(anim) {
     .attr("aria-label", L.ariaAreas);
   const proy = d3.geoMercator().fitExtent([[6, 6], [w - 6, h - 92]], GEO), camino = d3.geoPath(proy);
   const val = Object.fromEntries(T.areas_protegidas_provincias.map(d => [d.codigo_indec, d]));
-  const cortes = [5, 10, 15, 20, 30], colores = ["#EEF5FC", "#D2E4F5", "#A9CBEA", "#7DAEDD", "#4C8DCA", "#2C74B5"];
+  const cortes = [5, 10, 15, 20, 30], colores = ["#EEF5FC", "#D2E4F5", "#A9CBEA", "#7DAEDD", "#4C8DCA", "#2C74B5"].map(c => tono(c));
   const escala = d3.scaleThreshold().domain(cortes).range(colores);
   const provs = svg.append("g").selectAll("path").data(GEO.features).join("path")
     .attr("class", d => "prov" + (d.properties.codigo_indec === prov ? " elegida" : "")).attr("d", camino)
@@ -616,7 +616,7 @@ function dibujarCumbre(ctx, M, pico, st, W, H) {
   const tinta = css("--ink");
   ctx.strokeStyle = tinta; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py - 34); ctx.stroke();
   ctx.fillStyle = tinta; ctx.beginPath(); ctx.arc(px, py, 3, 0, 2 * Math.PI); ctx.fill();
-  ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 4;
+  ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.strokeStyle = tono("#fff", "fondo"); ctx.lineWidth = 4;
   ctx.font = `600 15px ${css("--f")}`;
   ctx.strokeText(pico.nombre, px, py - 56); ctx.fillText(pico.nombre, px, py - 56);
   ctx.font = `500 13px ${css("--mono")}`; ctx.fillStyle = css("--muted");

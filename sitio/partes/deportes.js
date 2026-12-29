@@ -1,12 +1,14 @@
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["deportes"] = () => {
+const plural = (n, uno, varios) => `${n0(n)} ${n === 1 ? uno : varios}`;
+const MES_C = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"];
 const L = TXP.deportes = {
 oro: "Oro", plata: "Plata", bronce: "Bronce", varones: "Varones", mujeres: "Mujeres", atletas: "atletas",
 periodo: d => `${d.sede} ${d.anio}`,
 ganados: "Ganados", empatados: "Empatados", perdidos: "Perdidos", partidos: "partidos", deJugada: "De jugada", dePenal: "De penal",
 noFue: {no_participo: "No participó", no_clasifico: "No clasificó"},
 instancia: d => d.instancia_texto,
-profesional: "Profesionalismo", amateur: "Era amateur", disidente: "Ligas disidentes", titulos: "títulos",
+profesional: "Profesionalismo", amateur: "Era amateur", disidente: "Ligas disidentes", titulos: "títulos", decada: p => p,
 deLosCinco: "De los cinco clubes con más títulos", deLosDemas: "De los demás clubes",
 tituloEntre: d => `<br>Primer título: ${d.primero}<br>Último: ${d.ultimo}`,
 apertura: "Torneo Apertura", clausura: "Torneo Clausura",
@@ -14,6 +16,7 @@ tablaTip: d => (d.club !== d.territorio ? `<br>${d.club}` : "") + `<br>${n0(d.ju
 `${n0(d.empatados)} ${d.empatados === 1 ? "empatado" : "empatados"} ${yE(`${n0(d.perdidos)} ${d.perdidos === 1 ? "perdido" : "perdidos"}`)}` +
 `<br>Goles: ${n0(d.goles_favor)} a favor y ${n0(d.goles_contra)} en contra`,
 goleadorTip: d => `<br>${lista(d.club.split(" · "))}`,
+topesGoleadores: () => [TEMP_GOLEADORES, TEMP_GOLEADORES_MAX],
 clubCorto: c => ({"River Plate": "River", "Boca Juniors": "Boca", "Racing Club": "Racing", "Argentinos Juniors": "Argentinos",
 "Atlético Tucumán": "Atl. Tucumán", "Barracas Central": "Barracas", "Belgrano de Córdoba": "Belgrano",
 "Central Córdoba de Santiago del Estero": "Central Córdoba", "Defensa y Justicia": "Defensa", "Deportivo Riestra": "Riestra",
@@ -34,6 +37,89 @@ return `${mayus(["domingo", "lunes", "martes", "miércoles", "jueves", "viernes"
 },
 penales: (a, b) => `Penales: ${a} a ${b}`,
 conAlargue: "Con alargue", empate: "Empate", gano: e => `Ganó ${e}`,
+v: s => s, pais: s => s, sede: s => s, deporte: d => d, fase: f => mayus(f),
+deportesJuntos: s => s,
+deportesLista: s => lista(s.split(" · ")),
+persona: n => n,
+y: (a, b) => `${a} ${yE(b)}`,
+entre: (d, h) => d === h ? `en ${d}` : `de ${d} a ${h}`,
+aniosDe: (d, h) => d === h ? d : `${d} a ${h}`,
+aniosJuntos: xs => xs.join(" · "),
+fecha: (f, conAnio) => `${+f.slice(8)} ${MES_C[+f.slice(5, 7) - 1]}${conAnio ? ` ${f.slice(0, 4)}` : ""}`,
+penalesTabla: (a, b) => `${a} a ${b}`,
+hcComp: {liga: "Campeonato", liguilla: "Liguilla", promocion: "Promoción", promocional: "Torneo promocional", copa_liga: "Copa de la Liga",
+copa_1936: "Copa de Honor o Copa de Oro de 1936"},
+hcTipo: {jugado: "", adjudicado: "adjudicado", suspendido: "suspendido", sin_goles: "sin los goles"},
+hcTipoTabla: {jugado: "Jugado", adjudicado: "Adjudicado (los goles son los de la cancha)", suspendido: "Suspendido, quedó como estaba",
+sin_goles: "Sin los goles en la fuente"},
+historial: s => textoHistorial(s),
+hcEnPrimera: (d, h) => `En Primera ${L.entre(d, h)}`,
+hcPartidos: "Partidos en Primera", hcEmpates: "Empates", hcParte: p => `${p} de los partidos`, hcA: " a ",
+hcMas: (c, n) => `${c} hizo ${n0(n)} más`, hcMismos: "Los dos hicieron los mismos",
+hcEmpatados: "Empatados",
+hcVentaja: (c, n, anio) => `Mayor ventaja de ${c}: ${n0(n)}, en ${anio}`,
+hcSaldo: (c, n) => c ? `${c} +${n0(n)} en el historial` : "Historial empatado",
+hcNunca: (a, b) => `${a} ${yE(b)} no se enfrentaron en Primera División.`,
+hcQuien: "¿Quién va adelante en el historial?",
+hcQuienSub: (a, b, desde) => `Partidos ganados por ${a} menos los ganados por ${b}, sumados partido a partido desde ${desde}`,
+hcAdelante: c => `${c} adelante`,
+hcUltimos: "¿Cómo salieron los últimos partidos?", hcUltimosSub: "En Primera División, el más reciente arriba",
+hcIzq: "Ganados por el de la izquierda", hcDer: "Ganados por el de la derecha",
+hcDesde: d => `${n0(d.pj)} partidos desde ${d.desde}`,
+hcCuenta: d => `${d.izq} ganó ${n0(d.gi)}, ${d.der} ganó ${n0(d.gd)} y empataron ${n0(d.e)}`,
+hcVer: d => `Ver el historial de ${d.izq} ${yE(d.der)}: ${L.hcDesde(d)}, ${L.hcCuenta(d)}`,
+hcToca: "Tocá para ver su historial",
+detalleLista: "Detalle de lo elegido en la lista", detalleEdicion: "Detalle de la edición elegida",
+minuto: (m, penal) => `${m}'${penal ? " (penal)" : ""}`,
+enContraDe: n => `${n}, en contra`,
+resultado: p => `${mayus(p.resultado)}${p.penales ? `, y ${p.penales} por penales` : ""}`,
+goleadores: d => `${d.goleador.includes(" · ") ? "Goleadores" : "Goleador"}: ${lista(d.goleador.split(" · "))}, ${plural(d.goles_goleador, "gol", "goles")}`,
+partidosTit: "Partidos", golesFavor: "Goles a favor", golesContra: "Goles en contra", goles: "Goles", asistencias: "Asistencias",
+niveles: [[1, "Primera fase"], [2, "Octavos"], [3, "Segunda fase"], [4, "Cuartos"], [6, "Final"], [7, "Campeón"]],
+jugadorSub: (asis, anios) => `${asis ? "Asistencias" : "Goles"} en ${anios.length > 1 ? "los Mundiales" : "el Mundial"} de ${lista(anios.map(String))}`,
+sinRegistro: anio => `Sin registro antes de ${anio}`,
+golDe: n => `Gol de ${n}`, asistenciaDe: n => `Asistencia de ${n}`,
+kpisAsis: (ed, asis, jugadores, sin, no) => [["Asistencias", n0(asis), ed === "todos" ? `De ${dpt.fut_asi_ini} a ${dpt.fut_mund_ult}` : `En ${ed}`],
+["Jugadores", n0(jugadores), "Dieron al menos una"], ["Goles sin asistencia", n0(sin), "De jugada, sin una registrada"],
+["De penal o en contra", n0(no), "No llevan asistencia"]],
+kpisGoles: (ed, goles, jugadores, penal, contra) => [["Goles de la Argentina", n0(goles), ed === "todos" ? `De ${dpt.fut_mund_ini} a ${dpt.fut_mund_ult}` : `En ${ed}`],
+["Jugadores", n0(jugadores), "Hicieron al menos uno"], ["De penal", n0(penal), "Sin las definiciones"],
+["En contra", n0(contra), "De un jugador rival"]],
+claveAsis: () => `asistencias de ${dpt.fut_asi_1}, el que más dio desde ${dpt.fut_asi_ini}`,
+mundGrupo: "Los Mundiales, del primero al último",
+mundKpis: (ganadas, perdidas) => [["Mundiales jugados", n0(dpt.fut_jugados), `De los ${n0(dpt.fut_mundiales)} que hubo`],
+["Finales jugadas", n0(ganadas + perdidas), `Ganó ${n0(ganadas)} ${yE(`perdió ${n0(perdidas)}`)}`],
+["Partidos", n0(dpt.fut_pj), `De ${dpt.fut_mund_ini} a ${dpt.fut_mund_ult}`], ["Goles a favor", n0(dpt.fut_gf), `Y ${n0(dpt.fut_gc)} en contra`]],
+goleadorEtq: (d, asis) => `${d.nombre}: ${asis ? plural(d.n, "asistencia", "asistencias") : plural(d.n, "gol", "goles")}${d.penal ? `, ${n0(d.penal)} de penal` : ""}`,
+verJugadores: n => `Ver a los ${n0(n)} jugadores`,
+sinAsis: "Ningún gol de la Argentina en ese Mundial tiene una asistencia registrada.", sinGoles: "La Argentina no hizo goles en ese Mundial.",
+enMundiales: anios => anios.length > 1 ? `En ${n0(anios.length)} Mundiales` : `Mundial ${anios[0]}`,
+rivalSub: d => `${plural(d.partidos, "partido", "partidos")}, ${L.entre(d.primero, d.ultimo)}`,
+difGol: "Diferencia de gol",
+ultimosPartidos: n => n > 5 ? "Los últimos cinco partidos" : n > 1 ? "Los partidos" : "El partido",
+sinPartidos: "No hay partidos de ese torneo.", verRivales: n => `Ver los ${n0(n)} rivales`,
+rivalEtq: d => `${d.rival}: ${plural(d.partidos, "partido", "partidos")}, ${plural(d.ganados, "ganado", "ganados")}, ${plural(d.empatados, "empatado", "empatados")} ${yE(plural(d.perdidos, "perdido", "perdidos"))}`,
+ganoN: n => `Ganó ${n0(n)}`,
+prueba: r => mayus([r.prueba !== r.deporte ? r.prueba : "", {"Hombres": "varones", "Mujeres": "mujeres", "Mixto": "mixto"}[r.categoria]].filter(Boolean).join(", ") || r.deporte),
+plantel: n => `Plantel de ${n0(n)}`,
+medallaDe: m => `Medalla de ${m}. `,
+cuentaMedallas: ms => lista(ms.map(([m, n]) => `${n0(n)} de ${m}`)),
+medallasSub: (n, cuenta) => `${plural(n, "medalla", "medallas")}: ${cuenta}`,
+sinMedallas: "Sin medallas", sinMedallasElegido: "Sin medallas para lo elegido", sinMedallasMin: "sin medallas",
+atletasTit: "Atletas",
+olimGrupo: "Los Juegos Olímpicos, del primero al último",
+olimEn: dep => dep === "todos" ? "En todos los deportes" : `En ${inicialMin(dep)}`,
+olimKpi: (dep, n, participo) => dep === "todos" ? ["Deportes con medalla", n0(n), `De ${dpt.olim_ini} a ${dpt.olim_ult}`]
+: ["Juegos con medalla", n0(n), `De los ${n0(participo)} en los que participó`],
+mtEtq: (d, ms) => `${d.deportista}, ${inicialMin(d.deportes)}: ${plural(d.medallas, "medalla", "medallas")}, ${lista(ms.map(x => `${x.m} en ${x.anio}`))}`,
+mtVacio: "Nadie ganó dos medallas o más en ese deporte.", verDeportistas: n => `Ver a los ${n0(n)} deportistas`,
+deporteSub: (d, cuenta) => `${plural(d.medallas, "medalla", "medallas")}, ${L.entre(d.primera, d.ultima)}: ${cuenta}`,
+deporteEtq: (d, cuenta) => `${d.deporte}: ${plural(d.medallas, "medalla", "medallas")}, ${cuenta}`,
+verDeportes: n => `Ver los ${n0(n)} deportes`,
+dpcDeporte: d => `${d.deporte}, ${d.desde} a ${d.hasta}`,
+dpcEtq: d => `${d.deportista}, ${inicialMin(d.deporte)}, ${d.desde} a ${d.hasta}: ${d.destacada}`,
+dpcVacio: "No hay candidatas.", verCandidatas: n => `Ver a las ${n0(n)} candidatas`,
+medallasOlimpicas: "Medallas olímpicas", fuente: "Fuente: ",
 };
 const ESCUDOS = {"All Boys": "all-boys", "Almagro": "almagro", "Argentino de Quilmes": "argentino-de-quilmes", "Argentino del Sud": "argentino-del-sud", "Argentinos Juniors": "argentinos-juniors", "Arsenal": "arsenal", "Atlanta": "atlanta", "Atlético Palermo": "atletico-palermo", "Atlético Tucumán": "atletico-tucuman", "Atlético de Rafaela": "atletico-de-rafaela", "Banfield": "banfield", "Barracas Central": "barracas-central", "Belgrano Athletic": "belgrano-athletic", "Belgrano de Córdoba": "belgrano-de-cordoba", "Boca Juniors": "boca-juniors", "Central Córdoba de Santiago del Estero": "central-cordoba-de-santiago-del-estero", "Chacarita Juniors": "chacarita-juniors", "Chaco For Ever": "chaco-for-ever", "Colegiales": "colegiales", "Colón": "colon", "Defensa y Justicia": "defensa-y-justicia", "Defensores de Belgrano": "defensores-de-belgrano", "Deportivo Español": "deportivo-espanol", "Deportivo Mandiyú": "deportivo-mandiyu", "Deportivo Riestra": "deportivo-riestra", "El Porvenir": "el-porvenir", "Estudiantes de Buenos Aires": "estudiantes-de-buenos-aires", "Estudiantes de La Plata": "estudiantes-de-la-plata", "Estudiantes de Río Cuarto": "estudiantes-de-rio-cuarto", "Estudiantil Porteño": "estudiantil-porteno", "Excursionistas": "excursionistas", "Ferro Carril Oeste": "ferro-carril-oeste", "Gimnasia y Esgrima La Plata": "gimnasia-y-esgrima-la-plata", "Gimnasia y Esgrima de Jujuy": "gimnasia-y-esgrima-de-jujuy", "Gimnasia y Esgrima de Mendoza": "gimnasia-y-esgrima-de-mendoza", "Godoy Cruz": "godoy-cruz", "Huracán": "huracan", "Independiente": "independiente", "Independiente Rivadavia": "independiente-rivadavia", "Instituto": "instituto", "Lanús": "lanus", "Lomas Athletic": "lomas-athletic", "Los Andes": "los-andes", "Newell's Old Boys": "newell-s-old-boys", "Nueva Chicago": "nueva-chicago", "Olimpo": "olimpo", "Patronato": "patronato", "Platense": "platense", "Porteño": "porteno", "Quilmes": "quilmes", "Racing Club": "racing-club", "Racing de Córdoba": "racing-de-cordoba", "River Plate": "river-plate", "Rosario Central": "rosario-central", "San Fernando": "san-fernando", "San Isidro": "san-isidro", "San Lorenzo": "san-lorenzo", "San Lorenzo de Mar del Plata": "san-lorenzo-de-mar-del-plata", "San Martín de San Juan": "san-martin-de-san-juan", "San Martín de Tucumán": "san-martin-de-tucuman", "Sarmiento de Junín": "sarmiento-de-junin", "Sportivo Barracas": "sportivo-barracas", "Sportivo Buenos Aires": "sportivo-buenos-aires", "Sportivo Palermo": "sportivo-palermo", "Talleres de Córdoba": "talleres-de-cordoba", "Talleres de Remedios de Escalada": "talleres-de-remedios-de-escalada", "Temperley": "temperley", "Tigre": "tigre", "Unión de Santa Fe": "union-de-santa-fe", "Vélez Sarsfield": "velez-sarsfield"};
 const iniciales = n => n.replace(/['’.]/g, "").split(/[\s-]+/).filter(p => p && !/^(de|del|la|las|los|el|y)$/i.test(p)).slice(0, 2)
@@ -56,7 +142,7 @@ const cara = (n, lado = 40, despues) => caraDe(n) ? imagen("cara", `caras/${cara
 : `<span class="cara cara-sin" style="--lado:${lado}px" aria-hidden="true">${iniciales(n)}</span>`;
 const pais = (n, lado = 28) => IMAGENES.paises[n] ? imagen("bandera-r", `paises/${IMAGENES.paises[n]}.svg`, lado)
 : `<span class="esc esc-sin" style="--lado:${lado}px" aria-hidden="true">${iniciales(n)}</span>`;
-const sedeIso = s => IMAGENES.sedes[s] || [IMAGENES.paises[s]];
+const sedeIso = s => IMAGENES.sedes[s] || [IMAGENES.paises[s]].filter(Boolean);
 const sedes = (s, lado = 20) => {
 const isos = sedeIso(s), m = isos.length > 1 ? Math.round(lado * .56) : lado;
 return `<span class="dep-sedes${isos.length > 1 ? " dep-varias" : ""}" style="--lado:${lado}px">${isos.map(iso => imagen("bandera-r", `paises/${iso}.svg`, m)).join("")}</span>`;
@@ -106,7 +192,7 @@ textosParte({
 `cuentan como goles. El CSV tiene los ${n0(dpt.lpf_jugados)} partidos jugados de la temporada ${dpt.lpf_anio}, con su torneo, su fase, ` +
 `su zona (o si fue interzonal) y cómo terminó: en el tiempo reglamentario, en el alargue o por penales.`,
 "hc-duelo-nota": `Cuenta todos los partidos de Primera División desde ${dpt.hc_ini}: los del campeonato de cada temporada, con sus ` +
-`desempates y finales, las liguillas, las promociones, los torneos promocionales de los años ochenta, la Copa de Honor y la Copa de Oro de ` +
+`desempates y finales, las liguillas, las promociones, los torneos promocionales de 1967 y 1968, la Copa de Honor y la Copa de Oro de ` +
 `1936 y la Copa de la Liga Profesional (${n0(dpt.hc_comp.copa_liga)} partidos), que la tabla histórica de la AFA no cuenta. Los partidos que ` +
 `se dieron por ganados a uno de los dos en el escritorio (${n0(dpt.hc_tipos.adjudicado)}) cuentan con ese resultado, con los goles que se ` +
 `hicieron en la cancha, y los suspendidos (${n0(dpt.hc_tipos.suspendido)}), como quedaron. La fusión de Atlanta y Argentinos Juniors de ` +
@@ -178,7 +264,7 @@ const tempUltimos = (t = T.futbol_temporada_partidos) => t.filter(r => r.torneo 
 Object.assign(TABLA_PROPIA, {
 "f-temporada-partidos": () => cargarTabla("futbol_temporada_partidos").then(t => tempUltimos(t).map(r => ({día: String(r.fecha), fase: r.fase,
 local: r.local, "goles del local": r.goles_local, "goles del visitante": r.goles_visitante, visitante: r.visitante,
-penales: r.penales_local != null ? `${r.penales_local} a ${r.penales_visitante}` : "", "cómo terminó": r.como_termino}))),
+penales: r.penales_local != null ? L.penalesTabla(r.penales_local, r.penales_visitante) : "", "cómo terminó": r.como_termino}))),
 });
 const TIT_TRAMOS = () => [{k: "profesional", lab: L.profesional, c: NAR}, {k: "amateur", lab: L.amateur, c: css("--celeste"), texto: css("--ink")},
 {k: "disidente", lab: L.disidente, c: css("--plata"), texto: css("--ink")}];
@@ -208,7 +294,7 @@ series: clubes.map((c, i) => ({k: `c${i}`, lab: c, corto: L.clubCorto(c), ...est
 "tit-decadas": conTablas("tit-decadas", ["futbol_titulos_decadas"], a => {
 const claves = [{k: "de_los_cinco", lab: L.deLosCinco, c: NAR}, {k: "de_los_demas", lab: L.deLosDemas, c: css("--celeste"), texto: css("--ink")}];
 leyenda("tit-decadas-ley", claves);
-const data = T.futbol_titulos_decadas.map(r => ({...r, anio: r.decada}));
+const data = T.futbol_titulos_decadas.map(r => ({...r, anio: r.decada, periodo: L.decada(r.periodo)}));
 columnasApiladas(G("tit-decadas"), {anim: a, data, claves, cadaTick: 1, vf: n0, af: n0, l: 28, unidad: L.titulos});
 }),
 "temp-partidos": conTablas("temp-partidos", ["futbol_temporada_partidos"], a => {
@@ -241,7 +327,7 @@ p.filter(d => d.penales_local != null).append("text").attr("x", centro).attr("y"
 .attr("font-family", "var(--mono)").attr("font-size", 11).attr("fill", "var(--faint-texto)").text(d => L.penales(d.penales_local, d.penales_visitante));
 if (a) aparecer(res, 100);
 p.append("rect").attr("width", ancho).attr("height", d => alto(d)).attr("fill", "transparent")
-.on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.local} ${d.goles_local} – ${d.goles_visitante} ${d.visitante}</b><br>${mayus(d.fase)}` +
+.on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.local} ${d.goles_local} – ${d.goles_visitante} ${d.visitante}</b><br>${L.fase(d.fase)}` +
 (d.como_termino === "alargue" ? `<br>${L.conAlargue}` : "") +
 (d.penales_local != null ? `<br>${L.penales(d.penales_local, d.penales_visitante)}` : "") + `<br>${d.ganador ? L.gano(d.ganador) : L.empate}`,
 centro, ys[filas.indexOf(d)] + 4))
@@ -298,13 +384,7 @@ const hcIndice = () => HC.indice ? Promise.resolve(HC.indice)
 : (HC.pide ||= hcJson("indice").then(i => (HC.indice = i), err => { HC.pide = null; throw err; }));
 const hcPartidos = arch => HC.club[arch] ? Promise.resolve(HC.club[arch]) : hcJson(arch).then(p => (HC.club[arch] = p));
 const hcClub = nombre => HC.indice.clubes.find(c => c.nombre === nombre);
-const HC_COMP = {liga: "Campeonato", liguilla: "Liguilla", promocion: "Promoción", promocional: "Torneo promocional", copa_liga: "Copa de la Liga",
-copa_1936: "Copa de Honor o Copa de Oro de 1936"};
-const HC_TIPO = {jugado: "", adjudicado: "adjudicado", suspendido: "suspendido", sin_goles: "sin los goles"};
-const HC_TIPO_TABLA = {jugado: "Jugado", adjudicado: "Adjudicado (los goles son los de la cancha)", suspendido: "Suspendido, quedó como estaba",
-sin_goles: "Sin los goles en la fuente"};
-const MES_C = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"];
-const hcFecha = r => r[1] ? `${+r[1].slice(8)} ${MES_C[+r[1].slice(5, 7) - 1]} ${r[1].slice(0, 4)}` : String(r[0]);
+const hcFecha = r => r[1] ? L.fecha(r[1], true) : String(r[0]);
 function hcDuelo(a, b, filas) {
 const ib = HC.indice.clubes.findIndex(c => c.nombre === b), ps = filas.filter(r => r[2] === ib);
 let s = 0;
@@ -317,31 +397,30 @@ fa: d3.sum(ps, r => r[4] || 0), fb: d3.sum(ps, r => r[5] || 0), desde: ps[0]?.[0
 adelante: signo > 0 ? a : signo < 0 ? b : null, adelante_desde: signo ? ps[ultimoAtras + 1][0] : null,
 max_a: ps.length ? [Math.max(saldo[iMax], 0), ps[iMax][0]] : [0, null], max_b: ps.length ? [Math.max(-saldo[iMin], 0), ps[iMin][0]] : [0, null]};
 }
-const hcEntre = (d, h) => d === h ? `en ${d}` : `de ${d} a ${h}`;
 function hcCabecera(lado, club) {
 const c = hcClub(club);
 $(`hc-esc-${lado}`).innerHTML = escudo(club, 44);
 $(`hc-nom-${lado}`).textContent = club;
-$(`hc-desde-${lado}`).textContent = `En Primera ${hcEntre(c.desde, c.hasta)}`;
+$(`hc-desde-${lado}`).textContent = L.hcEnPrimera(c.desde, c.hasta);
 $(`hc-${lado}`).value = c.archivo;
 }
 const hcKpi = (tit, cifra, sub, clase = "") => `<div class="rt-kpi"><p class="rt-k-tit">${tit}</p><p class="rt-k-cifra${clase}">${cifra}</p>` +
 `<p class="rt-k-sub">${sub}</p></div>`;
 function hcKpis(s) {
-const parte = v => `${pct(100 * v / s.pj)} de los partidos`, ca = L.clubCorto(s.a), cb = L.clubCorto(s.b);
+const parte = v => L.hcParte(pct(100 * v / s.pj)), ca = L.clubCorto(s.a), cb = L.clubCorto(s.b);
 const dif = s.fa - s.fb;
 return `<div class="rt-kpis hc-kpis">` +
-hcKpi("Partidos en Primera", n0(s.pj), mayus(hcEntre(s.desde, s.hasta))) +
-hcKpi(`Ganó ${ca}`, escudo(s.a, 30) + n0(s.ga), parte(s.ga), " hc-k-esc") +
-hcKpi("Empates", n0(s.e), parte(s.e)) +
-hcKpi(`Ganó ${cb}`, escudo(s.b, 30) + n0(s.gb), parte(s.gb), " hc-k-esc") +
-hcKpi("Goles", `${n0(s.fa)}<span class="hc-k-a"> a </span>${n0(s.fb)}`,
-dif ? `${dif > 0 ? ca : cb} hizo ${n0(Math.abs(dif))} más` : "Los dos hicieron los mismos") + `</div>`;
+hcKpi(L.hcPartidos, n0(s.pj), mayus(L.entre(s.desde, s.hasta))) +
+hcKpi(L.gano(ca), escudo(s.a, 30) + n0(s.ga), parte(s.ga), " hc-k-esc") +
+hcKpi(L.hcEmpates, n0(s.e), parte(s.e)) +
+hcKpi(L.gano(cb), escudo(s.b, 30) + n0(s.gb), parte(s.gb), " hc-k-esc") +
+hcKpi(L.goles, `${n0(s.fa)}<span class="hc-k-a">${L.hcA}</span>${n0(s.fb)}`,
+dif ? L.hcMas(dif > 0 ? ca : cb, Math.abs(dif)) : L.hcMismos) + `</div>`;
 }
 function hcUltimos(s) {
 return s.ps.slice(-7).reverse().map(r => {
 const [l, v, gl, gv] = r[3] ? [s.a, s.b, r[4], r[5]] : [s.b, s.a, r[5], r[4]];
-const gana = r[6] === "G" ? s.a : r[6] === "P" ? s.b : null, tipo = HC_TIPO[HC.indice.tipos[r[8]]];
+const gana = r[6] === "G" ? s.a : r[6] === "P" ? s.b : null, tipo = L.hcTipo[HC.indice.tipos[r[8]]];
 return `<li><time${r[1] ? ` datetime="${r[1]}"` : ""}>${hcFecha(r)}</time>` +
 `<span class="hc-l${gana === l ? " gana" : ""}">${L.clubCorto(l)}${escudo(l, 20)}</span>` +
 `<span class="hc-r">${gl ?? "–"} - ${gv ?? "–"}${tipo ? `<small>${tipo}</small>` : ""}</span>` +
@@ -389,10 +468,10 @@ const t = g.append("text").attr("class", "hc-anot").attr("y", yp).text(texto), w
 t.attr("x", Math.max(0, Math.min(iw - w, xp - w / 2)));
 return {x0: Math.max(0, Math.min(iw - w, xp - w / 2)), w, y: yp};
 };
-const ocupado = [rot(quien ? `+${n0(Math.abs(fin.v))} ${L.clubCorto(quien)}` : "Empatados", x(fin.i) - 40, y(fin.v) + (fin.v >= 0 ? -10 : 18))];
+const ocupado = [rot(quien ? `+${n0(Math.abs(fin.v))} ${L.clubCorto(quien)}` : L.hcEmpatados, x(fin.i) - 40, y(fin.v) + (fin.v >= 0 ? -10 : 18))];
 [[s.max_a[0], s.iMax, s.a, -10], [s.max_b[0], s.iMin, s.b, 18]].forEach(([m, i, club, dy]) => {
 if (!m || i === n - 1) return;
-const xp = x(i + 1), yp = y(s.saldo[i]) + dy, txt = `Mayor ventaja de ${L.clubCorto(club)}: ${n0(m)}, en ${s.ps[i][0]}`;
+const xp = x(i + 1), yp = y(s.saldo[i]) + dy, txt = L.hcVentaja(L.clubCorto(club), m, s.ps[i][0]);
 const choca = ocupado.some(o => Math.abs(o.y - yp) < 16 && xp + 120 > o.x0 && xp - 120 < o.x0 + o.w);
 if (!choca) ocupado.push(rot(txt, xp, yp));
 });
@@ -402,26 +481,26 @@ const punto = g.append("circle").attr("class", "hc-fin").attr("r", 4).attr("opac
 g.append("rect").attr("width", iw).attr("height", ih).attr("fill", "transparent")
 .on("pointermove", ev => {
 const [mx] = d3.pointer(ev), i = Math.max(1, Math.min(n, Math.round(x.invert(mx)))), r = s.ps[i - 1], v = s.saldo[i - 1];
-const p = hcPartido(s, r), tipo = HC_TIPO[HC.indice.tipos[r[8]]];
+const p = hcPartido(s, r), tipo = L.hcTipo[HC.indice.tipos[r[8]]];
 guia.attr("x1", x(i)).attr("x2", x(i)).attr("opacity", 1);
 punto.attr("cx", x(i)).attr("cy", y(v)).attr("opacity", 1);
-mostrarTip(el, `<b>${hcFecha(r)}</b><br>${p.l} ${p.gl ?? "–"} - ${p.gv ?? "–"} ${p.v}<br>${HC_COMP[HC.indice.competencias[r[7]]]}` +
-(tipo ? `, ${tipo}` : "") + `<br>${v ? `${L.clubCorto(v > 0 ? s.a : s.b)} +${n0(Math.abs(v))} en el historial` : "Historial empatado"}`,
+mostrarTip(el, `<b>${hcFecha(r)}</b><br>${p.l} ${p.gl ?? "–"} - ${p.gv ?? "–"} ${p.v}<br>${L.hcComp[HC.indice.competencias[r[7]]]}` +
+(tipo ? `, ${tipo}` : "") + `<br>${L.hcSaldo(v ? L.clubCorto(v > 0 ? s.a : s.b) : null, Math.abs(v))}`,
 34 + x(i), 30 + y(v));
 })
 .on("pointerleave", ev => { guia.attr("opacity", 0); punto.attr("opacity", 0); ocultarSiMouse(ev); });
 }
 function hcTablero(el, s, anim) {
 el.removeAttribute("aria-busy");
-if (!s.pj) { el.innerHTML = `<p class="nota">${s.a} ${yE(s.b)} no se enfrentaron en Primera División.</p>`; return; }
+if (!s.pj) { el.innerHTML = `<p class="nota">${L.hcNunca(s.a, s.b)}</p>`; return; }
 const ca = L.clubCorto(s.a), cb = L.clubCorto(s.b);
 el.innerHTML = hcKpis(s) + `<div class="hc-paneles">` +
-`<section class="rt-card"><h3 class="rt-card-tit">¿Quién va adelante en el historial?</h3>` +
-`<p class="rt-card-sub">Partidos ganados por ${s.a} menos los ganados por ${s.b}, sumados partido a partido desde ${s.desde}</p>` +
-`<div class="pol-ley hc-ley" aria-hidden="true"><span><i class="hc-sw-a"></i>${ca} adelante</span><span><i class="hc-sw-b"></i>${cb} adelante</span></div>` +
+`<section class="rt-card"><h3 class="rt-card-tit">${L.hcQuien}</h3>` +
+`<p class="rt-card-sub">${L.hcQuienSub(s.a, s.b, s.desde)}</p>` +
+`<div class="pol-ley hc-ley" aria-hidden="true"><span><i class="hc-sw-a"></i>${L.hcAdelante(ca)}</span><span><i class="hc-sw-b"></i>${L.hcAdelante(cb)}</span></div>` +
 `<div class="hc-graf"></div></section>` +
-`<section class="rt-card"><h3 class="rt-card-tit">¿Cómo salieron los últimos partidos?</h3>` +
-`<p class="rt-card-sub">En Primera División, el más reciente arriba</p><ol class="hc-ultimos">${hcUltimos(s)}</ol></section></div>`;
+`<section class="rt-card"><h3 class="rt-card-tit">${L.hcUltimos}</h3>` +
+`<p class="rt-card-sub">${L.hcUltimosSub}</p><ol class="hc-ultimos">${hcUltimos(s)}</ol></section></div>`;
 hcSaldo(el.querySelector(".hc-graf"), s, anim);
 }
 MED["hc-series"] = MED["hc-series"] || "clasicos";
@@ -433,14 +512,14 @@ const [izq, gi, der, gd] = x.ga >= x.gb ? [nom[x.a], x.ga, nom[x.b], x.gb] : [no
 return {izq, der, gi, gd, e: x.e, pj: x.pj, desde: x.desde};
 });
 }
-const HC_TRAMOS = () => [{k: "gi", lab: "Ganados por el de la izquierda", c: NAR}, {k: "e", lab: "Empates", c: css("--celeste")},
-{k: "gd", lab: "Ganados por el de la derecha", c: css("--plata")}];
+const HC_TRAMOS = () => [{k: "gi", lab: L.hcIzq, c: NAR}, {k: "e", lab: L.hcEmpates, c: css("--celeste")},
+{k: "gd", lab: L.hcDer, c: css("--plata")}];
 function hcVer(a, b) {
 HC.a = a; HC.b = b;
 cambiarVista("hc-duelo");
 const destino = document.getElementById("f-historial-clubes");
 destino?.scrollIntoView({behavior: REDUCIR ? "auto" : "smooth", block: "start"});
-avisar(`${a} ${yE(b)}`);
+avisar(L.y(a, b));
 }
 function hcSeries(el, I, anim) {
 const filas = hcLista(I), w = Math.max(300, el.clientWidth), angosto = w < 520, alto = angosto ? 70 : 54, lado = 20;
@@ -455,7 +534,7 @@ const nom = c => angosto ? L.clubCorto(c) : c;
 s.append("text").attr("class", "etq-fuerte").attr("x", lado + 8).attr("y", lado / 2).attr("dy", ".35em").text(nom(d.izq)).each(function() { recortarEtq(this, medio); });
 s.append("text").attr("class", "etq-fuerte").attr("x", w - lado - 8).attr("y", lado / 2).attr("dy", ".35em").attr("text-anchor", "end").text(nom(d.der))
 .each(function() { recortarEtq(this, medio); });
-const pj = `${n0(d.pj)} partidos desde ${d.desde}`;
+const pj = L.hcDesde(d);
 s.append("text").attr("class", "etq-suave hc-pj").attr("x", w / 2).attr("y", angosto ? 62 : lado / 2).attr("dy", angosto ? 0 : ".35em")
 .attr("text-anchor", "middle").text(pj);
 let acc = 0;
@@ -469,13 +548,11 @@ if (x(v) >= 30) s.append("text").attr("class", "hc-n").attr("x", x(x0 + v / 2)).
 });
 [[21, 26], [46, 51]].forEach(([y1, y2]) => s.append("line").attr("class", "hc-mitad").attr("x1", w / 2).attr("x2", w / 2).attr("y1", y1).attr("y2", y2));
 });
-f.attr("tabindex", 0).attr("role", "button").attr("aria-label", d => `Ver el historial de ${d.izq} ${yE(d.der)}: ${n0(d.pj)} partidos desde ` +
-`${d.desde}, ${d.izq} ganó ${n0(d.gi)}, ${d.der} ganó ${n0(d.gd)} y empataron ${n0(d.e)}`)
+f.attr("tabindex", 0).attr("role", "button").attr("aria-label", d => L.hcVer(d))
 .on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); hcVer(d.izq, d.der); } });
 f.append("rect").attr("class", "hc-foco").attr("x", 1).attr("y", -2).attr("width", w - 2).attr("height", alto - 2).attr("rx", 4)
 .attr("fill", "transparent").style("cursor", "pointer")
-.on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.izq} ${yE(d.der)}</b><br>${n0(d.pj)} partidos desde ${d.desde}<br>` +
-`${d.izq} ganó ${n0(d.gi)}, ${d.der} ganó ${n0(d.gd)} y empataron ${n0(d.e)}<br>Tocá para ver su historial`, w / 2, filas.indexOf(d) * alto + 4))
+.on("pointerenter", (ev, d) => mostrarTip(el, `<b>${L.y(d.izq, d.der)}</b><br>${L.hcDesde(d)}<br>${L.hcCuenta(d)}<br>${L.hcToca}`, w / 2, filas.indexOf(d) * alto + 4))
 .on("pointerleave", ocultarSiMouse)
 .on("click", (ev, d) => { ocultarTip(); hcVer(d.izq, d.der); });
 }
@@ -486,12 +563,12 @@ if (club === HC[otro]) HC[otro] = HC[lado];
 HC[lado] = club;
 cambiarVista("hc-duelo");
 }));
-document.getElementById("hc-cambiar")?.addEventListener("click", () => { [HC.a, HC.b] = [HC.b, HC.a]; cambiarVista("hc-duelo"); avisar(`${HC.a} ${yE(HC.b)}`); });
+document.getElementById("hc-cambiar")?.addEventListener("click", () => { [HC.a, HC.b] = [HC.b, HC.a]; cambiarVista("hc-duelo"); avisar(L.y(HC.a, HC.b)); });
 Object.assign(TABLA_PROPIA, {
 "f-historial-clubes": () => hcIndice().then(() => hcPartidos(hcClub(HC.a).archivo)).then(filas => {
 const s = hcDuelo(HC.a, HC.b, filas);
 return s.ps.map(r => { const p = hcPartido(s, r); return {temporada: r[0], fecha: r[1], local: p.l, "goles del local": p.gl ?? "",
-"goles del visitante": p.gv ?? "", visitante: p.v, competencia: HC_COMP[HC.indice.competencias[r[7]]], partido: HC_TIPO_TABLA[HC.indice.tipos[r[8]]]}; });
+"goles del visitante": p.gv ?? "", visitante: p.v, competencia: L.hcComp[HC.indice.competencias[r[7]]], partido: L.hcTipoTabla[HC.indice.tipos[r[8]]]}; });
 }),
 "f-historial-clasicos": () => hcIndice().then(I => hcLista(I).map(d => ({club: d.izq, "el otro club": d.der, partidos: d.pj,
 "ganados por el primero": d.gi, empates: d.e, "ganados por el otro": d.gd, desde: d.desde}))),
@@ -505,20 +582,19 @@ hcIndice().then(() => { hcCabecera("a", ca); hcCabecera("b", cb); return hcParti
 if (yo !== HC.turno) return;
 const s = hcDuelo(ca, cb, filas);
 hcTablero(el, s, a);
-$t("hc-duelo").textContent = textoHistorial(s);
-}).catch(() => { if (yo === HC.turno) sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."); });
+$t("hc-duelo").textContent = L.historial(s);
+}).catch(() => { if (yo === HC.turno) sinDatos(el, tr("No se pudieron cargar los datos. Probá recargar la página.")); });
 },
 "hc-series": a => {
 leyenda("hc-series-ley", HC_TRAMOS());
 const el = G("hc-series"); if (!el) return;
 if (!el.querySelector("svg")) esperando(el);
-hcIndice().then(I => hcSeries(el, I, a)).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
+hcIndice().then(I => hcSeries(el, I, a)).catch(() => sinDatos(el, tr("No se pudieron cargar los datos. Probá recargar la página.")));
 },
 });
 const DEP_ANCHO = 760, DEP_FILAS = 10;
 const DEP = {};
 const SIGNO = '<svg class="dep-signo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-const plural = (n, uno, varios) => `${n0(n)} ${n === 1 ? uno : varios}`;
 Object.entries({"olim-medalla": "todas", "olim-deporte": "todos", "olim-mt-orden": "medallas", "olim-mt-deporte": "todos", "mund-que": "goles",
 "mund-edicion": "todos", "sel-torneo": "todos"}).forEach(([k, v]) => { MED[k] = MED[k] || v; });
 const opciones = (id, pares) => {
@@ -595,8 +671,8 @@ const ley = o.claves ? `<div class="pol-ley" aria-hidden="true">${o.claves.map(k
 el.innerHTML = (o.kpis || "") + ley + `<div${ancho ? ' class="dep-con-panel"' : ""}><div class="dep-lado"><ol class="dep-lista ${o.clase || ""}">` +
 o.items.map((d, i) => `<li style="--i:${Math.min(i, 9)}"><button ${depAtrib(o, ancho, i, i === i0)}>${o.fila(d)}${ancho ? "" : SIGNO}</button></li>`).join("") + "</ol>" +
 (todas.length > ven || (est.todos && depVisibles(todas, o.valor) < todas.length)
-? `<button type="button" class="boton chico dep-mas" aria-expanded="${est.todos}">${est.todos ? "Ver menos" : o.todos}</button>` : "") + "</div>" +
-(ancho ? `<section class="rt-card dep-detalle" id="dep-${o.g}" tabindex="0" aria-label="Detalle de lo elegido en la lista">${o.panel(o.items[i0])}</section>` : "") + "</div>";
+? `<button type="button" class="boton chico dep-mas" aria-expanded="${est.todos}">${est.todos ? tr("Ver menos") : o.todos}</button>` : "") + "</div>" +
+(ancho ? `<section class="rt-card dep-detalle" id="dep-${o.g}" tabindex="0" aria-label="${esc(L.detalleLista)}">${o.panel(o.items[i0])}</section>` : "") + "</div>";
 el.querySelector(".dep-mas")?.addEventListener("click", () => {
 est.todos = !est.todos;
 cambiarVista(o.g, () => { DIB[o.g](false); el.querySelector(est.todos ? `[data-i="${ven}"]` : ".dep-mas")?.focus({preventScroll: est.todos}); });
@@ -614,7 +690,7 @@ const n = o.items.length, lado = Math.min(30, Math.floor((w - (o.niveles ? 92 : 
 el.innerHTML = (o.kpis || "") + `<div class="dep-tiempo${o.niveles ? " dep-con-niveles" : ""}" style="--n:${n};--alto:${o.alto(lado)}px">${o.niveles || ""}` +
 `<div class="dep-eds" role="group" aria-label="${esc(o.grupo)}">` + o.items.map((d, i) => `<button class="dep-ed" style="--i:${i}" tabindex="${i === i0 ? 0 : -1}" ` +
 `${depAtrib(o, true, i, i === i0)}><span class="dep-pila">${o.columna(d, lado)}</span><span class="dep-pie">${o.pie(d, Math.min(20, lado))}</span></button>`).join("") + "</div></div>" +
-`<section class="rt-card dep-detalle dep-abajo" id="dep-${o.g}" aria-label="Detalle de la edición elegida">${o.panel(o.items[i0])}</section>`;
+`<section class="rt-card dep-detalle dep-abajo" id="dep-${o.g}" aria-label="${esc(L.detalleEdicion)}">${o.panel(o.items[i0])}</section>`;
 } else {
 el.innerHTML = (o.kpis || "") + '<ol class="dep-lista dep-filas">' + o.items.map((d, i) =>
 `<li style="--i:${Math.min(i, 9)}"><button ${depAtrib(o, false, i)}>${o.fila(d)}${SIGNO}</button></li>`).join("") + "</ol>";
@@ -625,29 +701,27 @@ const depKpis = ks => `<div class="rt-kpis dep-kpis">${ks.map(k => hcKpi(...k)).
 const depCab = (marca, tit, sub) => `<div class="dep-cab">${marca}<div><h3>${tit}</h3><p>${sub}</p></div></div>`;
 const depDatos = ds => `<dl class="rt-f-datos">${ds.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 const barra = (d, claves, max) => `<span class="rt-b-barra dep-tramos">${claves.filter(k => d[k.k]).map(k => `<i style="width:${(100 * d[k.k] / max).toFixed(2)}%;background:${k.c}"></i>`).join("")}</span>`;
-const fechaCorta = (f, conAnio) => `${+String(f).slice(8)} ${MES_C[+String(f).slice(5, 7) - 1]}${conAnio ? ` ${String(f).slice(0, 4)}` : ""}`;
+const fechaCorta = (f, conAnio) => L.fecha(String(f), conAnio);
 const mundPartidos = anio => T.futbol_seleccion_partidos.filter(r => r.torneo === "Copa del Mundo" && r.anio === anio);
 const golesDe = p => T.futbol_mundiales_goles.filter(g => g.fecha === p.fecha && g.rival === p.rival);
 const golesPartido = p => d3.groups(golesDe(p), g => g.goleador || g.en_contra_de).map(([n, gs]) => {
-const min = gs.map(g => `${g.minuto}'${g.penal === "sí" ? " (penal)" : ""}`).join(", ");
-return gs[0].goleador ? `<li>${cara(n, 22)}<span>${esc(n)} <b>${min}</b></span></li>` : `<li>${pais(p.rival, 22)}<span>${esc(n)}, en contra <b>${min}</b></span></li>`;
+const min = gs.map(g => L.minuto(g.minuto, g.penal === "sí")).join(", ");
+return gs[0].goleador ? `<li>${cara(n, 22)}<span>${esc(n)} <b>${min}</b></span></li>` : `<li>${pais(p.rival, 22)}<span>${L.enContraDe(esc(n))} <b>${min}</b></span></li>`;
 }).join("");
-const resultadoDe = p => `${mayus(p.resultado)}${p.penales ? `, y ${p.penales} por penales` : ""}`;
 const partidoCarta = p => `<li class="dep-partido"><p class="dep-p-cab"><time datetime="${p.fecha}">${fechaCorta(p.fecha)}</time>` +
-`<span>${resultadoDe(p)}</span></p><p class="dep-p-res">${pais("Argentina", 24)}<b>${p.goles_argentina} - ${p.goles_rival}</b>${pais(p.rival, 24)}<span>${esc(p.rival)}</span></p>` +
+`<span>${L.resultado(p)}</span></p><p class="dep-p-res">${pais("Argentina", 24)}<b>${p.goles_argentina} - ${p.goles_rival}</b>${pais(p.rival, 24)}<span>${esc(L.pais(p.rival))}</span></p>` +
 `${p.goles_argentina ? `<ul class="dep-p-goles">${golesPartido(p)}</ul>` : ""}</li>`;
 function mundPanel(d) {
-const marca = `<span class="dep-cab-marca">${d.instancia === "campeon" ? emoji("copa", 48) : sedes(d.sede, 40)}</span>`, tit = `${esc(d.sede)} ${d.anio}`;
+const marca = `<span class="dep-cab-marca">${d.instancia === "campeon" ? emoji("copa", 48) : sedes(d.sede, 40)}</span>`, tit = esc(L.periodo(d));
 if (!d.partidos) return depCab(marca, tit, L.noFue[d.instancia]);
-const quienes = d.goleador ? `. ${d.goleador.includes(" · ") ? "Goleadores" : "Goleador"}: ${esc(lista(d.goleador.split(" · ")))}, ${plural(d.goles_goleador, "gol", "goles")}` : "";
-return depCab(marca, tit, `<strong>${d.instancia_texto}</strong>${quienes}${d.nota ? `. ${esc(d.nota)}` : ""}`) +
-depDatos([["Partidos", n0(d.partidos)], ["Ganados", n0(d.ganados)], ["Empatados", n0(d.empatados)], ["Perdidos", n0(d.perdidos)],
-["Goles a favor", n0(d.goles_favor)], ["Goles en contra", n0(d.goles_contra)]]) +
+const quienes = d.goleador ? `. ${esc(L.goleadores(d))}` : "";
+return depCab(marca, tit, `<strong>${L.instancia(d)}</strong>${quienes}${d.nota ? `. ${esc(L.v(d.nota))}` : ""}`) +
+depDatos([[L.partidosTit, n0(d.partidos)], [L.ganados, n0(d.ganados)], [L.empatados, n0(d.empatados)], [L.perdidos, n0(d.perdidos)],
+[L.golesFavor, n0(d.goles_favor)], [L.golesContra, n0(d.goles_contra)]]) +
 `<ol class="dep-cartas">${mundPartidos(d.anio).map(partidoCarta).join("")}</ol>`;
 }
 const mundColor = d => d.instancia === "campeon" ? "--sol" : d.instancia === "final" ? "--plata" : "--celeste";
 const mundMarca = (d, lado) => d.instancia === "campeon" ? emoji("copa", lado) : d.instancia === "final" ? emoji("plata", lado) : "";
-const NIVELES = [[1, "Primera fase"], [2, "Octavos"], [3, "Segunda fase"], [4, "Cuartos"], [6, "Final"], [7, "Campeón"]];
 const conAsis = () => MED["mund-que"] === "asistencias";
 const enEdicion = r => MED["mund-edicion"] === "todos" || String(r.anio) === MED["mund-edicion"];
 function mundFilas() {
@@ -661,30 +735,27 @@ function jugadorPanel(d) {
 const a = conAsis(), goles = T.futbol_mundiales_goles.filter(r => r.goleador === d.nombre && enEdicion(r));
 const asis = T.futbol_mundiales_asistencias.filter(r => r.asistente === d.nombre && enEdicion(r));
 const ult = d3.max([...goles, ...asis], r => r.anio), sede = Object.fromEntries(dpt.fut_jug_lista);
-return depCab(cara(d.nombre, 72), esc(d.nombre), `${a ? "Asistencias" : "Goles"} en ${d.anios.length > 1 ? "los Mundiales" : "el Mundial"} de ${lista(d.anios.map(String))}`) +
-depDatos([["Goles", n0(goles.length)], ["De penal", n0(goles.filter(g => g.penal === "sí").length)],
-["Asistencias", ult < dpt.fut_asi_ini ? `Sin registro antes de ${dpt.fut_asi_ini}` : n0(asis.length)]]) +
-d3.groups(a ? asis : goles, r => r.anio).reverse().map(([anio, rs]) => `<h4>${sedes(sede[anio], 18)}<span>${esc(sede[anio])} ${anio}</span><b>${n0(rs.length)}</b></h4><ul class="dep-goles">` +
+return depCab(cara(d.nombre, 72), esc(d.nombre), L.jugadorSub(a, d.anios)) +
+depDatos([[L.goles, n0(goles.length)], [L.dePenal, n0(goles.filter(g => g.penal === "sí").length)],
+[L.asistencias, ult < dpt.fut_asi_ini ? L.sinRegistro(dpt.fut_asi_ini) : n0(asis.length)]]) +
+d3.groups(a ? asis : goles, r => r.anio).reverse().map(([anio, rs]) => `<h4>${sedes(sede[anio], 18)}<span>${esc(L.periodo({sede: sede[anio], anio}))}</span><b>${n0(rs.length)}</b></h4><ul class="dep-goles">` +
 rs.map(r => {
 const de = a ? r.goleador : asistenteDe(r);
-return `<li>${pais(r.rival, 24)}<span>${esc(r.rival)}${a ? `<small>${cara(de, 18)}Gol de ${esc(de)}</small>` : r.penal === "sí" ? "<small>De penal</small>" :
-de ? `<small>${cara(de, 18)}Asistencia de ${esc(de)}</small>` : ""}</span><b>${r.minuto}'</b></li>`;
+return `<li>${pais(r.rival, 24)}<span>${esc(L.pais(r.rival))}${a ? `<small>${cara(de, 18)}${L.golDe(esc(de))}</small>` : r.penal === "sí" ? `<small>${L.dePenal}</small>` :
+de ? `<small>${cara(de, 18)}${L.asistenciaDe(esc(de))}</small>` : ""}</span><b>${r.minuto}'</b></li>`;
 }).join("") + "</ul>").join("");
 }
 function mundKpis() {
 const ed = MED["mund-edicion"], goles = T.futbol_mundiales_goles.filter(enEdicion), as = T.futbol_mundiales_asistencias.filter(enEdicion), filas = mundFilas();
-if (conAsis()) return depKpis([["Asistencias", n0(as.filter(r => r.asistente).length), ed === "todos" ? `De ${dpt.fut_asi_ini} a ${dpt.fut_mund_ult}` : `En ${ed}`],
-["Jugadores", n0(filas.length), "Dieron al menos una"], ["Goles sin asistencia", n0(as.filter(r => r.sin_asistente === "sin asistencia registrada").length), "De jugada, sin una registrada"],
-["De penal o en contra", n0(as.filter(r => ["penal", "en contra"].includes(r.sin_asistente)).length), "No llevan asistencia"]]);
-return depKpis([["Goles de la Argentina", n0(goles.length), ed === "todos" ? `De ${dpt.fut_mund_ini} a ${dpt.fut_mund_ult}` : `En ${ed}`],
-["Jugadores", n0(filas.length), "Hicieron al menos uno"], ["De penal", n0(goles.filter(g => g.penal === "sí").length), "Sin las definiciones"],
-["En contra", n0(goles.filter(g => g.en_contra === "sí").length), "De un jugador rival"]]);
+if (conAsis()) return depKpis(L.kpisAsis(ed, as.filter(r => r.asistente).length, filas.length, as.filter(r => r.sin_asistente === "sin asistencia registrada").length,
+as.filter(r => ["penal", "en contra"].includes(r.sin_asistente)).length));
+return depKpis(L.kpisGoles(ed, goles.length, filas.length, goles.filter(g => g.penal === "sí").length, goles.filter(g => g.en_contra === "sí").length));
 }
 function mundClave() {
 const c = document.querySelector("#f-mundiales-goleadores .clave"), a = conAsis(), k = CLAVE["f-mundiales-goleadores"];
 if (!c) return;
 c.querySelector(".num").textContent = a ? n0(dpt.fut_asi_1_n) : k[0];
-c.querySelector(".txt").textContent = a ? `asistencias de ${dpt.fut_asi_1}, el que más dio desde ${dpt.fut_asi_ini}` : k[2] || k[1];
+c.querySelector(".txt").textContent = a ? L.claveAsis() : k[2] || k[1];
 }
 const TORNEO = {mundial: t => t === "Copa del Mundo", eliminatorias: t => t === "Eliminatorias del Mundial", america: t => t === "Copa América",
 amistoso: t => t === "Amistoso", otros: t => !["Copa del Mundo", "Eliminatorias del Mundial", "Copa América", "Amistoso"].includes(t)};
@@ -698,35 +769,33 @@ goles_favor: d3.sum(xs, x => x.goles_argentina), goles_contra: d3.sum(xs, x => x
 }
 function rivalPanel(d) {
 const xs = selPartidos().filter(r => r.rival === d.rival), dif = d.goles_favor - d.goles_contra;
-return depCab(pais(d.rival, 44), esc(d.rival), `${plural(d.partidos, "partido", "partidos")}, ${hcEntre(d.primero, d.ultimo)}`) +
-depDatos([["Ganados", n0(d.ganados)], ["Empatados", n0(d.empatados)], ["Perdidos", n0(d.perdidos)], ["Goles a favor", n0(d.goles_favor)], ["Goles en contra", n0(d.goles_contra)],
-["Diferencia de gol", (dif > 0 ? "+" : dif < 0 ? "−" : "") + n0(Math.abs(dif))]]) +
-`<h4><span>${xs.length > 5 ? "Los últimos cinco partidos" : xs.length > 1 ? "Los partidos" : "El partido"}</span></h4><ul class="dep-goles dep-ult">` + xs.slice(-5).reverse().map(p =>
-`<li><b>${p.goles_argentina} - ${p.goles_rival}</b><span>${resultadoDe(p)}<small>${esc(p.torneo)}</small></span><time datetime="${p.fecha}">${fechaCorta(p.fecha, true)}</time></li>`).join("") + "</ul>";
+return depCab(pais(d.rival, 44), esc(L.pais(d.rival)), L.rivalSub(d)) +
+depDatos([[L.ganados, n0(d.ganados)], [L.empatados, n0(d.empatados)], [L.perdidos, n0(d.perdidos)], [L.golesFavor, n0(d.goles_favor)], [L.golesContra, n0(d.goles_contra)],
+[L.difGol, (dif > 0 ? "+" : dif < 0 ? "−" : "") + n0(Math.abs(dif))]]) +
+`<h4><span>${L.ultimosPartidos(xs.length)}</span></h4><ul class="dep-goles dep-ult">` + xs.slice(-5).reverse().map(p =>
+`<li><b>${p.goles_argentina} - ${p.goles_rival}</b><span>${L.resultado(p)}<small>${esc(L.v(p.torneo))}</small></span><time datetime="${p.fecha}">${fechaCorta(p.fecha, true)}</time></li>`).join("") + "</ul>";
 }
 const MEDALLAS = ["oro", "plata", "bronce"];
 const nombreOlim = n => dpt.olim_apodos[n] || n;
 const jugaron = r => (r.integrantes ? r.integrantes.split(" · ") : [r.ganador]).filter(n => !n.endsWith("(no jugó)")).map(nombreOlim);
-const CATEGORIA = {"Hombres": "varones", "Mujeres": "mujeres", "Mixto": "mixto"};
-const pruebaDe = r => mayus([r.prueba !== r.deporte ? r.prueba : "", CATEGORIA[r.categoria]].filter(Boolean).join(", ") || r.deporte);
 function gente(r) {
 const ns = jugaron(r);
 const todos = `<ul class="dep-gente">${ns.map(n => `<li>${cara(n, 30, ns.length > 6)}<span>${esc(n)}</span></li>`).join("")}</ul>`;
 if (ns.length <= 6) return todos;
 const con = ns.filter(caraDe).slice(0, 3);
-return `<details class="dep-plantel"><summary><span class="dep-caras">${con.map(n => cara(n, 30)).join("")}</span><span>Plantel de ${n0(ns.length)}</span>${SIGNO}</summary>${todos}</details>`;
+return `<details class="dep-plantel"><summary><span class="dep-caras">${con.map(n => cara(n, 30)).join("")}</span><span>${L.plantel(ns.length)}</span>${SIGNO}</summary>${todos}</details>`;
 }
-const medallaCarta = (r, que = "deporte") => `<li class="dep-medalla">${emoji(r.medalla, 36)}<div><p class="dep-m-dep"><span class="solo-lector">Medalla de ${r.medalla}. </span>${que === "deporte" ? emojiDep(r.deporte, 20) : sedes(r.sede, 18)}` +
-`<b>${que === "deporte" ? esc(r.deporte) : `${esc(r.sede)} ${r.anio}`}</b></p><p class="dep-m-pru">${esc(pruebaDe(r))}</p>${que === "persona" ? "" : gente(r)}</div></li>`;
+const medallaCarta = (r, que = "deporte") => `<li class="dep-medalla">${emoji(r.medalla, 36)}<div><p class="dep-m-dep"><span class="solo-lector">${L.medallaDe(r.medalla)}</span>${que === "deporte" ? emojiDep(r.deporte, 20) : sedes(r.sede, 18)}` +
+`<b>${esc(que === "deporte" ? L.deporte(r.deporte) : L.periodo(r))}</b></p><p class="dep-m-pru">${esc(L.prueba(r))}</p>${que === "persona" ? "" : gente(r)}</div></li>`;
 const olimFiltro = r => (MED["olim-medalla"] === "todas" || r.medalla === MED["olim-medalla"]) && (MED["olim-deporte"] === "todos" || r.deporte === MED["olim-deporte"]);
 const olimDe = d => T.olimpicos_medallas.filter(r => r.anio === d.anio && r.temporada === "verano" && olimFiltro(r));
 const apiladas = d => olimDe(d).sort((p, q) => MEDALLAS.indexOf(q.medalla) - MEDALLAS.indexOf(p.medalla));
-const cuentaMedallas = ms => lista(MEDALLAS.map(m => [m, ms.filter(r => r.medalla === m).length]).filter(x => x[1]).map(([m, n]) => `${n0(n)} de ${m}`));
+const cuentaMedallas = ms => L.cuentaMedallas(MEDALLAS.map(m => [m, ms.filter(r => r.medalla === m).length]).filter(x => x[1]));
 function olimPanel(d) {
 const ms = olimDe(d), filtrado = MED["olim-medalla"] !== "todas" || MED["olim-deporte"] !== "todos";
-return depCab(`<span class="dep-cab-marca">${sedes(d.sede, 40)}</span>`, `${esc(d.sede)} ${d.anio}`, ms.length ? `${plural(ms.length, "medalla", "medallas")}: ${cuentaMedallas(ms)}` :
-filtrado ? "Sin medallas para lo elegido" : "Sin medallas") +
-depDatos([["Atletas", n0(d.atletas)], ["Varones", n0(d.hombres)], ["Mujeres", n0(d.mujeres)]]) +
+return depCab(`<span class="dep-cab-marca">${sedes(d.sede, 40)}</span>`, esc(L.periodo(d)), ms.length ? L.medallasSub(ms.length, cuentaMedallas(ms)) :
+filtrado ? L.sinMedallasElegido : L.sinMedallas) +
+depDatos([[L.atletasTit, n0(d.atletas)], [L.varones, n0(d.hombres)], [L.mujeres, n0(d.mujeres)]]) +
 (ms.length ? `<ol class="dep-cartas">${ms.map(r => medallaCarta(r)).join("")}</ol>` : "");
 }
 const medallasDe = n => T.olimpicos_medallas.filter(r => jugaron(r).includes(n));
@@ -736,21 +805,21 @@ const f = T.olimpicos_medallistas.filter(enDeporte);
 return MED["olim-mt-orden"] === "oro" ? [...f].sort((p, q) => q.oro - p.oro || q.plata - p.plata || q.bronce - p.bronce) : f;
 };
 const mtMedallas = d => d.detalle ? d.detalle.split(" · ").map(x => ({anio: +x.slice(0, 4), m: x.slice(5)})) : [];
-const mtPanel = d => depCab(cara(d.deportista, 72), esc(d.deportista), `${emojiDep(d.deportes.split(" · ")[0], 18)} ${esc(lista(d.deportes.split(" · ")))}`) +
-depDatos(MEDALLAS.map(m => [mayus(m), n0(d[m])])) +
+const mtPanel = d => depCab(cara(d.deportista, 72), esc(d.deportista), `${emojiDep(d.deportes.split(" · ")[0], 18)} ${esc(L.deportesLista(d.deportes))}`) +
+depDatos(MEDALLAS.map(m => [L[m], n0(d[m])])) +
 `<ol class="dep-cartas dep-una">${medallasDe(d.deportista).map(r => medallaCarta(r, "persona")).join("")}</ol>`;
-const dpcComo = d => ({...d, deportes: `${d.deporte}, ${d.desde} a ${d.hasta}`, detalle: d.olimpicas});
-const dpcCarta = r => `<li class="dep-medalla">${emoji("medalla", 28)}<div><p class="dep-m-dep"><b>${esc(r.medida)}</b></p>` +
-`<p class="dep-m-pru">${esc(r.valor)}${r.comparacion ? `. ${esc(r.comparacion)}` : ""}.</p>` +
-`<p class="dep-m-pru">${esc(r.alcance)}. Fuente: <a href="${esc(r.url)}" rel="noopener">${esc(r.fuente)}</a></p></div></li>`;
-const dpcPanel = d => depCab(cara(d.deportista, 72), esc(d.deportista), `${emojiDep(d.deporte, 18)} ${esc(d.deporte)}, ${d.desde} a ${d.hasta}`) +
-depDatos([["Medallas olímpicas", n0(d.medallas)], ...MEDALLAS.map(m => [mayus(m), n0(d[m])])]) +
+const dpcComo = d => ({...d, detalle: d.olimpicas});
+const dpcCarta = r => `<li class="dep-medalla">${emoji("medalla", 28)}<div><p class="dep-m-dep"><b>${esc(L.v(r.medida))}</b></p>` +
+`<p class="dep-m-pru">${esc(L.v(r.valor))}${r.comparacion ? `. ${esc(L.v(r.comparacion))}` : ""}.</p>` +
+`<p class="dep-m-pru">${esc(L.v(r.alcance))}. ${L.fuente}<a href="${esc(r.url)}" rel="noopener">${esc(L.v(r.fuente))}</a></p></div></li>`;
+const dpcPanel = d => depCab(cara(d.deportista, 72), esc(d.deportista), `${emojiDep(d.deporte, 18)} ${esc(L.dpcDeporte(d))}`) +
+depDatos([[L.medallasOlimpicas, n0(d.medallas)], ...MEDALLAS.map(m => [L[m], n0(d[m])])]) +
 `<ol class="dep-cartas dep-una">${T.deportistas_marcas.filter(r => r.deportista === d.deportista).map(dpcCarta).join("")}</ol>`;
-const deportePanel = d => depCab(emojiDep(d.deporte, 48), esc(d.deporte), `${plural(d.medallas, "medalla", "medallas")}, ${hcEntre(d.primera, d.ultima)}: ${cuentaMedallas(T.olimpicos_medallas.filter(r => r.deporte === d.deporte))}`) +
+const deportePanel = d => depCab(emojiDep(d.deporte, 48), esc(L.deporte(d.deporte)), L.deporteSub(d, cuentaMedallas(T.olimpicos_medallas.filter(r => r.deporte === d.deporte)))) +
 `<ol class="dep-cartas dep-una">${T.olimpicos_medallas.filter(r => r.deporte === d.deporte).reverse().map(r => medallaCarta(r, "edicion")).join("")}</ol>`;
-const imagenBarras = (filas, nombre, claves, total, marca, izq = 200) => caja => {
+const imagenBarras = (filas, nombre, claves, total, marca, izq = 200, rotulo = n => n) => caja => {
 const max = d3.max(filas, total);
-apiladasH(caja, {anim: false, data: filas.map(d => ({...d, codigo_indec: nombre(d), territorio: nombre(d)})), claves, sinProv: true, recortar: true, sinValores: true, izq: () => izq,
+apiladasH(caja, {anim: false, data: filas.map(d => ({...d, codigo_indec: nombre(d), territorio: rotulo(nombre(d))})), claves, sinProv: true, recortar: true, sinValores: true, izq: () => izq,
 marca: (g, d, lado) => marca(g, nombre(d), lado), max, ticks: d3.ticks(0, max, 5).filter(Number.isInteger), ejeF: n0, valF: n0, tipF: n0, alFinal: d => n0(total(d)), fuerte: () => false});
 };
 const imagenTiempo = (items, alto, izq, pintar, eje) => caja => {
@@ -761,14 +830,14 @@ c.each(function(d) { pintar(d3.select(this), d, b, alto); sedeSvg(d3.select(this
 c.filter((d, i) => i % 2 === (items.length - 1) % 2).append("text").attr("x", b / 2).attr("y", alto + 40).attr("text-anchor", "middle").attr("font-family", "var(--mono)").attr("font-size", 10.5)
 .attr("fill", "var(--muted)").text(d => d.anio);
 };
-const imagenMedallistas = filas => caja => {
+const imagenMedallistas = (filas, deportes) => caja => {
 const C = lienzo(caja, filas.length * 50 + 8, {t: 4, r: 4, b: 4, l: 0});
 const f = C.g.selectAll("g.f").data(filas).join("g").attr("transform", (d, i) => `translate(0,${i * 50})`);
 f.each(function(d) {
 const g = d3.select(this);
 caraSvg(g.append("g").attr("transform", "translate(0,4)"), d.deportista, 36);
 g.append("text").attr("class", "etq-fuerte").attr("x", 48).attr("y", 19).text(d.deportista);
-g.append("text").attr("class", "etq-suave").attr("x", 48).attr("y", 36).text(d.deportes);
+g.append("text").attr("class", "etq-suave").attr("x", 48).attr("y", 36).text(deportes(d));
 mtMedallas(d).forEach((m, i) => {
 emojiSvg(g.append("g").attr("transform", `translate(${290 + i * 56},0)`), m.m, 28);
 g.append("text").attr("x", 304 + i * 56).attr("y", 41).attr("text-anchor", "middle").attr("font-family", "var(--mono)").attr("font-size", 11).attr("fill", "var(--faint-texto)").text(m.anio);
@@ -780,40 +849,37 @@ Object.assign(DIB, {
 const el = G("mund-instancia"); if (!el) return;
 const items = T.futbol_mundiales, perdidas = dpt.fut_finales_perdidas.length, ganadas = dpt.fut_titulos.length;
 const cual = d => d.nivel ? L.instancia(d) : L.noFue[d.instancia], alto = 224;
-depTiempo(el, {g: "mund-instancia", items, clave: d => d.anio, grupo: "Los Mundiales, del primero al último", alto: () => alto, inicial: dpt.fut_mund_ult,
+depTiempo(el, {g: "mund-instancia", items, clave: d => d.anio, grupo: L.mundGrupo, alto: () => alto, inicial: dpt.fut_mund_ult,
 etiqueta: d => `${L.periodo(d)}: ${cual(d).toLowerCase()}`, panel: mundPanel,
-kpis: depKpis([["Mundiales jugados", n0(dpt.fut_jugados), `De los ${n0(dpt.fut_mundiales)} que hubo`],
-["Finales jugadas", n0(ganadas + perdidas), `Ganó ${n0(ganadas)} ${yE(`perdió ${n0(perdidas)}`)}`],
-["Partidos", n0(dpt.fut_pj), `De ${dpt.fut_mund_ini} a ${dpt.fut_mund_ult}`], ["Goles a favor", n0(dpt.fut_gf), `Y ${n0(dpt.fut_gc)} en contra`]]),
-niveles: `<div class="dep-niveles" aria-hidden="true">${NIVELES.map(([n, t]) => `<span style="--v:${(n / 7).toFixed(4)}">${t}</span>`).join("")}</div>`,
+kpis: depKpis(L.mundKpis(ganadas, perdidas)),
+niveles: `<div class="dep-niveles" aria-hidden="true">${L.niveles.map(([n, t]) => `<span style="--v:${(n / 7).toFixed(4)}">${t}</span>`).join("")}</div>`,
 columna: (d, lado) => d.nivel ? `<span class="dep-col" style="--v:${(d.nivel / 7).toFixed(4)};--c:var(${mundColor(d)})">${mundMarca(d, lado)}</span>` : "",
 pie: (d, lado) => `<span class="${d.nivel ? "" : "dep-ausente"}">${sedes(d.sede, lado)}</span><b>${d.anio}</b>`,
-fila: d => `<b class="dep-f-anio">${d.anio}</b><span class="${d.nivel ? "" : "dep-ausente"}">${sedes(d.sede, 22)}</span><span class="dep-f-sede">${esc(d.sede)}</span>` +
+fila: d => `<b class="dep-f-anio">${d.anio}</b><span class="${d.nivel ? "" : "dep-ausente"}">${sedes(d.sede, 22)}</span><span class="dep-f-sede">${esc(L.sede(d.sede))}</span>` +
 `<span class="dep-f-cual${d.nivel ? "" : " dep-f-no"}">${mundMarca(d, 20)}${cual(d)}</span>`,
 imagen: imagenTiempo(items, alto, 84, (g, d, b) => {
 if (!d.nivel) return;
 const h = alto * d.nivel / 7;
 g.append("rect").attr("y", alto - h).attr("width", b).attr("height", h).attr("rx", 3).attr("fill", css(mundColor(d)));
 if (d.nivel >= 6) emojiSvg(g.append("g").attr("transform", `translate(${(b - 20) / 2},${alto - h + 4})`), d.instancia === "campeon" ? "copa" : "plata", 20);
-}, (g, iw) => NIVELES.forEach(([n, t]) => {
+}, (g, iw) => L.niveles.forEach(([n, t]) => {
 g.append("line").attr("x2", iw).attr("y1", alto - alto * n / 7).attr("y2", alto - alto * n / 7).attr("stroke", "var(--line)");
 g.append("text").attr("class", "etq-suave").attr("x", -8).attr("y", alto - alto * n / 7).attr("dy", ".35em").attr("text-anchor", "end").text(t);
 }))}, a);
 }),
 "mund-goleadores": conTablas("mund-goleadores", ["futbol_mundiales_goles", "futbol_mundiales_asistencias"], a => {
 const el = G("mund-goleadores"); if (!el) return;
-const s = opciones("mund-edicion", dpt.fut_jug_lista.map(([anio, sede]) => [String(anio), `${sede} ${anio}`])), asis = conAsis();
+const s = opciones("mund-edicion", dpt.fut_jug_lista.map(([anio, sede]) => [String(anio), L.periodo({sede, anio})])), asis = conAsis();
 if (s) [...s.options].forEach(o => { o.disabled = asis && o.value !== "todos" && +o.value < dpt.fut_asi_ini; });
 if (asis && s?.selectedOptions[0]?.disabled) { s.value = "todos"; MED["mund-edicion"] = "todos"; }
 const filas = mundFilas(), max = d3.max(filas, d => d.n), valor = d => d.n;
-const claves = asis ? [{k: "n", lab: "Asistencias", c: NAR}] : [{k: "jugada", lab: "De jugada", c: NAR}, {k: "penal", lab: "De penal", c: css("--celeste")}];
-const que = n => asis ? plural(n, "asistencia", "asistencias") : plural(n, "gol", "goles");
+const claves = asis ? [{k: "n", lab: L.asistencias, c: NAR}] : [{k: "jugada", lab: L.deJugada, c: NAR}, {k: "penal", lab: L.dePenal, c: css("--celeste")}];
 mundClave();
 depLista(el, {g: "mund-goleadores", items: filas, clave: d => d.nombre, valor, panel: jugadorPanel, kpis: mundKpis(), claves: asis ? null : claves,
-etiqueta: d => `${d.nombre}: ${que(d.n)}${d.penal ? `, ${n0(d.penal)} de penal` : ""}`, todos: `Ver a los ${n0(filas.length)} jugadores`,
-vacio: asis ? "Ningún gol de la Argentina en ese Mundial tiene una asistencia registrada." : "La Argentina no hizo goles en ese Mundial.",
+etiqueta: d => L.goleadorEtq(d, asis), todos: L.verJugadores(filas.length),
+vacio: asis ? L.sinAsis : L.sinGoles,
 fila: d => `${cara(d.nombre, 40)}<span class="rt-b-n">${esc(d.nombre)}</span><span class="rt-b-x">${n0(d.n)}</span>${barra(d, claves, max)}` +
-`<span class="rt-b-d">${d.anios.length > 1 ? `En ${n0(d.anios.length)} Mundiales` : `Mundial ${d.anios[0]}`}</span>`,
+`<span class="rt-b-d">${L.enMundiales(d.anios)}</span>`,
 imagen: imagenBarras(filas.slice(0, depVisibles(filas, valor)), d => d.nombre, claves, valor, caraSvg)}, a);
 refrescarTabla("f-mundiales-goleadores");
 }),
@@ -826,64 +892,63 @@ columnasApiladas(G("mund-partidos"), {anim: a, data, claves: FUT_COLORES(), cada
 const el = G("sel-rivales"); if (!el) return;
 leyenda("sel-rivales-ley", FUT_COLORES());
 const filas = rivalFilas(), max = d3.max(filas, d => d.partidos), claves = FUT_COLORES(), valor = d => d.partidos;
-depLista(el, {g: "sel-rivales", items: filas, clave: d => d.rival, valor, panel: rivalPanel, vacio: "No hay partidos de ese torneo.", todos: `Ver los ${n0(filas.length)} rivales`,
-etiqueta: d => `${d.rival}: ${plural(d.partidos, "partido", "partidos")}, ${plural(d.ganados, "ganado", "ganados")}, ${plural(d.empatados, "empatado", "empatados")} ${yE(plural(d.perdidos, "perdido", "perdidos"))}`,
-fila: d => `${pais(d.rival, 32)}<span class="rt-b-n">${esc(d.rival)}</span><span class="rt-b-x">${n0(d.partidos)}</span>${barra(d, claves, max)}<span class="rt-b-d">Ganó ${n0(d.ganados)}</span>`,
-imagen: imagenBarras(filas.slice(0, depVisibles(filas, valor)), d => d.rival, claves, valor, paisSvg, 170)}, a);
+depLista(el, {g: "sel-rivales", items: filas, clave: d => d.rival, valor, panel: rivalPanel, vacio: L.sinPartidos, todos: L.verRivales(filas.length),
+etiqueta: d => L.rivalEtq(d),
+fila: d => `${pais(d.rival, 32)}<span class="rt-b-n">${esc(L.pais(d.rival))}</span><span class="rt-b-x">${n0(d.partidos)}</span>${barra(d, claves, max)}<span class="rt-b-d">${L.ganoN(d.ganados)}</span>`,
+imagen: imagenBarras(filas.slice(0, depVisibles(filas, valor)), d => d.rival, claves, valor, paisSvg, 170, L.pais)}, a);
 refrescarTabla("f-seleccion-rivales");
 }),
 "olim-medallas": a => {
 const el = G("olim-medallas"); if (!el) return;
-opciones("olim-deporte", T.olimpicos_deportes.map(d => [d.deporte, d.deporte]));
+opciones("olim-deporte", T.olimpicos_deportes.map(d => [d.deporte, L.deporte(d.deporte)]));
 const items = olimVerano(), dep = MED["olim-deporte"], ms = T.olimpicos_medallas.filter(r => r.temporada === "verano" && (dep === "todos" || r.deporte === dep));
 const con = items.filter(d => olimDe(d).length), est = depEstado("olim-medallas");
 if (est.clave != null && !con.some(d => d.anio === est.clave) && (dep !== "todos" || MED["olim-medalla"] !== "todas")) est.clave = null;
-depTiempo(el, {g: "olim-medallas", items, clave: d => d.anio, grupo: "Los Juegos Olímpicos, del primero al último", alto: lado => dpt.olim_max * (lado + 2) + 4,
+depTiempo(el, {g: "olim-medallas", items, clave: d => d.anio, grupo: L.olimGrupo, alto: lado => dpt.olim_max * (lado + 2) + 4,
 inicial: con.length ? con[con.length - 1].anio : dpt.olim_ult, panel: olimPanel,
-etiqueta: d => { const x = olimDe(d); return `${d.periodo}: ${x.length ? cuentaMedallas(x) : "sin medallas"}`; },
-kpis: depKpis([...MEDALLAS.map(m => [mayus(m), emoji(m, 30) + n0(ms.filter(r => r.medalla === m).length), dep === "todos" ? "En todos los deportes" : `En ${inicialMin(dep)}`, " hc-k-esc"]),
-dep === "todos" ? ["Deportes con medalla", n0(new Set(ms.map(r => r.deporte)).size), `De ${dpt.olim_ini} a ${dpt.olim_ult}`] :
-["Juegos con medalla", n0(new Set(ms.map(r => r.anio)).size), `De los ${n0(items.length)} en los que participó`]]),
+etiqueta: d => { const x = olimDe(d); return `${d.periodo}: ${x.length ? cuentaMedallas(x) : L.sinMedallasMin}`; },
+kpis: depKpis([...MEDALLAS.map(m => [L[m], emoji(m, 30) + n0(ms.filter(r => r.medalla === m).length), L.olimEn(dep), " hc-k-esc"]),
+L.olimKpi(dep, new Set(ms.map(r => dep === "todos" ? r.deporte : r.anio)).size, items.length)]),
 columna: (d, lado) => apiladas(d).map((r, i) => `<span class="dep-ficha" style="--j:${i}">${emoji(r.medalla, lado)}</span>`).join(""),
 pie: (d, lado) => `<span class="${olimDe(d).length ? "" : "dep-ausente"}">${sedes(d.sede, lado)}</span><b>${d.anio}</b>`,
-fila: d => `<b class="dep-f-anio">${d.anio}</b><span class="${olimDe(d).length ? "" : "dep-ausente"}">${sedes(d.sede, 22)}</span><span class="dep-f-sede">${esc(d.sede)}</span>` +
-`<span class="dep-f-cual dep-f-med">${apiladas(d).reverse().map(r => emoji(r.medalla, 20)).join("") || '<span class="dep-f-no">Sin medallas</span>'}</span>`,
+fila: d => `<b class="dep-f-anio">${d.anio}</b><span class="${olimDe(d).length ? "" : "dep-ausente"}">${sedes(d.sede, 22)}</span><span class="dep-f-sede">${esc(L.sede(d.sede))}</span>` +
+`<span class="dep-f-cual dep-f-med">${apiladas(d).reverse().map(r => emoji(r.medalla, 20)).join("") || `<span class="dep-f-no">${L.sinMedallas}</span>`}</span>`,
 imagen: imagenTiempo(items, 24 * dpt.olim_max, 4, (g, d, b, alto) => apiladas(d).forEach((r, i) =>
 emojiSvg(g.append("g").attr("transform", `translate(${(b - 21) / 2},${alto - 24 * (i + 1) + 2})`), r.medalla, 21)))}, a);
 refrescarTabla("f-olimpicos-medallas");
 },
 "olim-medallistas": conTablas("olim-medallistas", ["olimpicos_medallistas"], a => {
 const el = G("olim-medallistas"); if (!el) return;
-opciones("olim-mt-deporte", [...new Set(T.olimpicos_medallistas.flatMap(d => d.deportes.split(" · ")))].sort(d3.ascending).map(d => [d, d]));
+opciones("olim-mt-deporte", [...new Set(T.olimpicos_medallistas.flatMap(d => d.deportes.split(" · ")))].sort((p, q) => d3.ascending(L.deporte(p), L.deporte(q))).map(d => [d, L.deporte(d)]));
 const filas = mtFilas(), valor = d => MED["olim-mt-orden"] === "oro" ? d.oro * 1e4 + d.plata * 100 + d.bronce : d.medallas;
 depLista(el, {g: "olim-medallistas", items: filas, clave: d => d.deportista, valor, panel: mtPanel, clase: "dep-mt",
-vacio: "Nadie ganó dos medallas o más en ese deporte.", todos: `Ver a los ${n0(filas.length)} deportistas`,
-etiqueta: d => `${d.deportista}, ${inicialMin(d.deportes)}: ${plural(d.medallas, "medalla", "medallas")}, ${lista(mtMedallas(d).map(x => `${x.m} en ${x.anio}`))}`,
-fila: d => `${cara(d.deportista, 44)}<span class="rt-b-n">${esc(d.deportista)}<small>${emojiDep(d.deportes.split(" · ")[0], 16)}${esc(d.deportes)}</small></span>` +
+vacio: L.mtVacio, todos: L.verDeportistas(filas.length),
+etiqueta: d => L.mtEtq(d, mtMedallas(d)),
+fila: d => `${cara(d.deportista, 44)}<span class="rt-b-n">${esc(d.deportista)}<small>${emojiDep(d.deportes.split(" · ")[0], 16)}${esc(L.deportesJuntos(d.deportes))}</small></span>` +
 `<span class="dep-mm">${mtMedallas(d).map(x => `<span>${emoji(x.m, 28)}<small>${x.anio}</small></span>`).join("")}</span>`,
-imagen: imagenMedallistas(filas.slice(0, depVisibles(filas, valor)))}, a);
+imagen: imagenMedallistas(filas.slice(0, depVisibles(filas, valor)), d => L.deportesJuntos(d.deportes))}, a);
 refrescarTabla("f-olimpicos-medallistas");
 }),
 "dep-candidatas": conTablas("dep-candidatas", ["deportistas_candidatas", "deportistas_marcas"], a => {
 const el = G("dep-candidatas"); if (!el) return;
 const filas = T.deportistas_candidatas.map(dpcComo), valor = () => 1;
 depLista(el, {g: "dep-candidatas", items: filas, clave: d => d.deportista, valor, panel: dpcPanel, clase: "dep-mt",
-vacio: "No hay candidatas.", todos: `Ver a las ${n0(filas.length)} candidatas`,
-etiqueta: d => `${d.deportista}, ${inicialMin(d.deporte)}, ${d.desde} a ${d.hasta}: ${d.destacada}`,
-fila: d => `${cara(d.deportista, 44)}<span class="rt-b-n">${esc(d.deportista)}<small>${emojiDep(d.deporte, 16)}${esc(d.deportes)}</small></span>` +
+vacio: L.dpcVacio, todos: L.verCandidatas(filas.length),
+etiqueta: d => L.dpcEtq(d),
+fila: d => `${cara(d.deportista, 44)}<span class="rt-b-n">${esc(d.deportista)}<small>${emojiDep(d.deporte, 16)}${esc(L.dpcDeporte(d))}</small></span>` +
 `<span class="dep-mm">${mtMedallas(d).map(x => `<span>${emoji(x.m, 28)}<small>${x.anio}</small></span>`).join("")}</span>`,
-imagen: imagenMedallistas(filas)}, a);
+imagen: imagenMedallistas(filas, d => L.dpcDeporte(d))}, a);
 refrescarTabla("f-deportistas-candidatas");
 }),
 "olim-deportes": a => {
 const el = G("olim-deportes"); if (!el) return;
 leyenda("olim-deportes-ley", OLIM_COLORES());
 const filas = T.olimpicos_deportes, max = d3.max(filas, d => d.medallas), claves = OLIM_COLORES(), valor = d => d.medallas;
-depLista(el, {g: "olim-deportes", items: filas, clave: d => d.deporte, valor, panel: deportePanel, todos: `Ver los ${n0(filas.length)} deportes`,
-etiqueta: d => `${d.deporte}: ${plural(d.medallas, "medalla", "medallas")}, ${lista(MEDALLAS.filter(m => d[m]).map(m => `${n0(d[m])} de ${m}`))}`,
-fila: d => `${emojiDep(d.deporte, 34)}<span class="rt-b-n">${esc(d.deporte)}</span><span class="rt-b-x">${n0(d.medallas)}</span>${barra(d, claves, max)}` +
-`<span class="rt-b-d">${d.primera === d.ultima ? d.primera : `${d.primera} a ${d.ultima}`}</span>`,
-imagen: imagenBarras(filas.slice(0, depVisibles(filas, valor)), d => d.deporte, claves, valor, (g, n, lado) => emojiSvg(g, IMAGENES.deportes[n], lado), 210)}, a);
+depLista(el, {g: "olim-deportes", items: filas, clave: d => d.deporte, valor, panel: deportePanel, todos: L.verDeportes(filas.length),
+etiqueta: d => L.deporteEtq(d, L.cuentaMedallas(MEDALLAS.filter(m => d[m]).map(m => [m, d[m]]))),
+fila: d => `${emojiDep(d.deporte, 34)}<span class="rt-b-n">${esc(L.deporte(d.deporte))}</span><span class="rt-b-x">${n0(d.medallas)}</span>${barra(d, claves, max)}` +
+`<span class="rt-b-d">${L.aniosDe(d.primera, d.ultima)}</span>`,
+imagen: imagenBarras(filas.slice(0, depVisibles(filas, valor)), d => d.deporte, claves, valor, (g, n, lado) => emojiSvg(g, IMAGENES.deportes[n], lado), 210, L.deporte)}, a);
 },
 "olim-atletas": a => {
 const claves = [{k: "hombres", lab: L.varones, c: NAR}, {k: "mujeres", lab: L.mujeres, c: FRI}];
@@ -895,7 +960,7 @@ Object.assign(TABLA_PROPIA, {
 "f-mundiales-instancia": () => cargarTabla("futbol_mundiales").then(t => t.map(d => ({año: d.anio, sede: d.sede, instancia: d.nivel ? L.instancia(d) : L.noFue[d.instancia], partidos: d.partidos,
 ganados: d.ganados, empatados: d.empatados, perdidos: d.perdidos, "goles a favor": d.goles_favor, "goles en contra": d.goles_contra, goleador: d.goleador, "goles del goleador": d.goles_goleador || ""}))),
 "f-mundiales-goleadores": () => Promise.all(["futbol_mundiales_goles", "futbol_mundiales_asistencias"].map(cargarTabla)).then(() => mundFilas().map(d => conAsis()
-? {jugador: d.nombre, asistencias: d.n, mundiales: d.anios.join(" · ")} : {jugador: d.nombre, goles: d.n, "de jugada": d.n - d.penal, "de penal": d.penal, mundiales: d.anios.join(" · ")})),
+? {jugador: d.nombre, asistencias: d.n, mundiales: L.aniosJuntos(d.anios)} : {jugador: d.nombre, goles: d.n, "de jugada": d.n - d.penal, "de penal": d.penal, mundiales: L.aniosJuntos(d.anios)})),
 "f-seleccion-rivales": () => Promise.all(["futbol_seleccion_rivales", "futbol_seleccion_partidos"].map(cargarTabla)).then(() => rivalFilas()),
 "f-olimpicos-medallas": () => Promise.all(["olimpicos_ediciones", "olimpicos_medallas"].map(cargarTabla)).then(() => olimVerano().map(d => {
 const ms = olimDe(d), de = MED["olim-medalla"] === "todas" ? MEDALLAS : [MED["olim-medalla"]];
@@ -908,14 +973,14 @@ deportes: [...new Set(ms.map(r => r.deporte))].join(" · "), atletas: d.atletas,
 });
 const celda = (marca, t) => `<span class="dep-celda">${marca}${esc(t)}</span>`;
 const celdaPersona = t => String(t).split(" · ").map(n => celda(cara(n, 24, true), n)).join(" ");
-const celdaEquipo = t => String(t).split(" · ").map(n => caraDe(n) ? celda(cara(n, 24, true), n) : esc(n)).join(" · ");
-const celdaSede = t => celda(sedes(t, 18), t), celdaDep = t => String(t).split(" · ").filter(Boolean).map(d => celda(emojiDep(d, 20), d)).join(" ");
+const celdaEquipo = t => String(t).split(" · ").map(n => caraDe(n) ? celda(cara(n, 24, true), n) : esc(L.persona(n))).join(" · ");
+const celdaSede = t => celda(sedes(t, 18), L.sede(t)), celdaDep = t => String(t).split(" · ").filter(Boolean).map(d => celda(emojiDep(d, 20), L.deporte(d))).join(" ");
 const celdaMundial = {sede: celdaSede, goleador: celdaPersona};
 Object.assign(CELDA_PROPIA, {
 "f-mundiales-instancia": celdaMundial, "f-mundiales-partidos": celdaMundial, "f-mundiales-goleadores": {jugador: celdaPersona},
-"f-seleccion-rivales": {rival: t => celda(pais(t, 20), t)}, "f-olimpicos-medallas": {sede: celdaSede, deportes: celdaDep}, "f-olimpicos-atletas": {sede: celdaSede},
+"f-seleccion-rivales": {rival: t => celda(pais(t, 20), L.pais(t))}, "f-olimpicos-medallas": {sede: celdaSede, deportes: celdaDep}, "f-olimpicos-atletas": {sede: celdaSede},
 "f-olimpicos-medallistas": {deportista: celdaPersona, deportes: celdaDep}, "f-deportistas-candidatas": {deportista: celdaPersona},
-"f-olimpicos-deportes": {deporte: celdaDep, sede: celdaSede, medalla: t => celda(emoji(t, 20), t), integrantes: celdaEquipo,
+"f-olimpicos-deportes": {deporte: celdaDep, sede: celdaSede, medalla: t => celda(emoji(t, 20), L.v(t)), integrantes: celdaEquipo,
 ganador: (t, r) => r.equipo === "sí" ? celda(pais("Argentina", 20), t) : celdaPersona(t)},
 });
 };
