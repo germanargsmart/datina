@@ -1,7 +1,7 @@
 {
  "tabla": "sectores_empleo.csv",
  "titulo": "¿Crece el empleo registrado al ritmo de la actividad en cada sector?",
- "descripcion": "Variación de la actividad económica y de los asalariados registrados del sector privado por sector, abril de 2025 a marzo de 2026, frente a los doce meses anteriores y a diez años antes",
+ "descripcion": "Variación de la actividad económica y de los asalariados registrados del sector privado por sector, julio de 2025 a junio de 2026, frente a los doce meses anteriores y a diez años antes",
  "seccion": "Precios y actividad",
  "ficha": "https://datina.com.ar/economia#f-sectores-empleo",
  "fuente": "INDEC, Estimador Mensual de Actividad Económica, y Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
@@ -9,7 +9,7 @@
   "INDEC (Instituto Nacional de Estadística y Censos)",
   "OEDE (Observatorio de Empleo y Dinámica Empresarial)"
  ],
- "actualizacion": "Se actualiza cada tres meses. El último dato es de marzo de 2026, más atrasado que lo habitual.",
+ "actualizacion": "Se actualiza cada tres meses.",
  "cobertura": "Sin desglose territorial",
  "periodo": "",
  "anio_desde": 2025,
@@ -34,27 +34,27 @@
   {
    "nombre": "empleo",
    "tipo": "Número",
-   "valores": "13.824,75 a 1.288.303,25"
+   "valores": "13.888,25 a 1.280.760"
   },
   {
    "nombre": "actividad_1",
    "tipo": "Número",
-   "valores": "-7,85 a 19,35"
+   "valores": "-2,89 a 13,99"
   },
   {
    "nombre": "empleo_1",
    "tipo": "Número",
-   "valores": "-7,11 a 1,99"
+   "valores": "-6,5 a 3,18"
   },
   {
    "nombre": "actividad_10",
    "tipo": "Número",
-   "valores": "-14,31 a 34,16"
+   "valores": "-14,59 a 41,66"
   },
   {
    "nombre": "empleo_10",
    "tipo": "Número",
-   "valores": "-11,78 a 13,72"
+   "valores": "-12,46 a 13,26"
   }
  ],
  "unidades": [],
@@ -73,9 +73,9 @@
    "archivo": "datos/crudo/oede_empleo_ramas.csv",
    "nombre": "Empleo registrado privado por provincia y rama (construcción, petróleo y gas, total)",
    "organismo": "OEDE",
-   "descargado": "2026-12-16",
-   "ultimo_intento": "2026-12-23",
-   "estado": "error: 'NoneType' object has no attribute 'groups'",
+   "descargado": "2026-12-28",
+   "ultimo_intento": "2026-12-28",
+   "estado": "ok",
    "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
   }
  ],

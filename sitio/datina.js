@@ -157,7 +157,7 @@ if (grupo.length > 16) return t;
 while (i > 1 && p[i - 1].length <= 3 && grupo.length + p[i - 1].length < 16) { i--; grupo = p[i] + NBSP + grupo; }
 return [...p.slice(0, i), grupo].join(" ");
 }
-const CON_TEXTO = "p, li, dd, dt, h1, h2, h3, h4, b, small, .sec-preg, .c-txt";
+const CON_TEXTO = "p, li, dd, dt, h1, h2, h3, h4, b, small, .c-txt";
 const atarTexto = el => {
 if (!el.matches?.(CON_TEXTO) || el.closest("svg")) return;
 const n = el.lastChild;
@@ -3038,7 +3038,7 @@ conm.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x ==
 cambiarVista(conm.dataset.dib || k);
 }));
 });
-const EQUILIBRAR = "#herramientas-grid, .programas-grid, .pie-mapa";
+const EQUILIBRAR = ".programas-grid, .pie-mapa";
 (() => {
 const visto = new WeakMap(), vigiladas = new WeakSet(), medidas = new ResizeObserver(es => es.forEach(e => equilibrar(e.target)));
 function equilibrar(g) {
@@ -4470,55 +4470,47 @@ const FECHA_DD = {
 "f-parques": () => `Con las áreas creadas hasta ${nt.pn_ultima_anio}`,
 };
 if (IDIOMA === "en") enIngles("FECHA_DD", FECHA_DD);
-const EMOJI_DEST = {"f-nacimientos": "👶", "f-salarios": "💵", "f-homicidios": "🛡️", "f-petroleo": "🛢️", "f-esperanza": "⏳", "f-inflacion": "🛒",
-"f-sin-condena": "⚖️", "f-ant-bases": "🐧", "f-pobreza": "🏠", "f-desocupacion": "💼", "f-jueces-federales": "👩‍⚖️", "f-combustibles": "⛽"};
-const ANILLO_DEST = {"f-pobreza": () => R.pobreza.pob, "f-desocupacion": () => DSO.pais, "f-sin-condena": () => SG.sn_sin,
-"f-jueces-federales": () => R.justicia.federal.pct_sin_titular};
-const icoDest = id => {
-const e = EMOJI_DEST[id]; if (!e) return "";
-let p = null; try { p = ANILLO_DEST[id]?.(); } catch (_) { p = null; }
-if (p == null || !isFinite(p) || p < 0 || p > 100) return `<span class="c-ico" aria-hidden="true" data-e="${e}"></span>`;
-const vuelta = 2 * Math.PI * 19;
-return `<span class="c-ico anillo" aria-hidden="true" data-e="${e}"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle class="v" cx="24" cy="24" r="19" ` +
-`stroke-dasharray="${(vuelta * p / 100).toFixed(2)} ${vuelta.toFixed(2)}" transform="rotate(-90 24 24)"/></svg></span>`;
-};
-document.querySelectorAll(".destacado[data-clave], .dd-dato[data-clave]").forEach(a => {
+document.querySelectorAll(".pb-dato[data-clave], .dd-dato[data-clave]").forEach(a => {
 const id = a.dataset.clave, c = CLAVE[id];
 if (IDIOMA === "en" && c) EN.cubierto("CLAVE", [id]);
 if (!c) { if (a.classList.contains("dd-dato")) a.hidden = true; return; }
 const [, num, resto] = String(c[0]).match(/^((?:N\.º |US\$)?[+\u2212-]?[\d.,]+%?(?: mil millones| millones| million| billion| thousand| mil)?)\s*(.*)$/) || [, c[0], ""];
 const fecha = a.classList.contains("dd-dato") && FECHA_DD[id];
-a.querySelector(".c-num").innerHTML = a.classList.contains("destacado") ? icoDest(id) + `<span class="c-cifra">${num}</span>` : num;
-a.querySelector(".c-txt").innerHTML = (resto ? resto + " " : "") + c[1] + (fecha ? `. ${fecha()}` : "");
+a.querySelector(".c-num, .pb-dato__cifra").innerHTML = num;
+a.querySelector(".c-txt, .pb-dato__ctx").innerHTML = (resto ? resto + " " : "") + c[1] + (fecha ? `. ${fecha()}` : "");
 });
 const RANGO_DEST = {
-"f-esperanza": [() => T.esperanza_vida_provincias, "total", v => n1(v)],
-"f-salarios": [() => T.salarios_provincias, "salario", v => n2(v / 1e6)],
-"f-homicidios": [() => T.homicidios_provincias, "tasa_3", n1],
-"f-combustibles": [() => T.combustibles_provincias, "nafta", n0],
+"f-esperanza": [() => T.esperanza_vida_provincias, "total", v => n1(v), () => nv.ev_pais],
+"f-salarios": [() => T.salarios_provincias, "salario", v => n2(v / 1e6), () => SA.pais],
+"f-combustibles": [() => T.combustibles_provincias, "nafta", n0, () => CB.nafta],
 };
 const APOYO_DEST = {
 "f-desocupacion": () => `En el ${DSO.ultimo}, ${pct(DSO.pais_ultimo)}` + (DSO.pais_anio_antes != null ? `, contra ${pct(DSO.pais_anio_antes)} un año antes.` : "."),
 "f-jueces-federales": () => `En ${R.justicia.federal.fecha_ant} era ${pct(R.justicia.federal.pct_sin_titular_ant)}.`,
 "f-nacimientos": () => `Son ${pct(Math.abs(nac.caida))} ${nac.caida < 0 ? "menos" : "más"} que en ${nac.anio_pico}, cuando hubo ${n0(nac.pico)}.`,
 "f-inflacion": () => `El rubro que más subió fue ${inicialMin(EIP.div_max[0])}: ${pct(EIP.div_max[1])}.`,
+"f-homicidios": () => `En ${SG.anio_ini} eran ${n1(SG.hom_ini)}.`,
 "f-pobreza": () => `Un año antes, ${pct(R.pobreza.pob_prev)}. El máximo fue ${pct(R.pobreza.max)}, en el ${R.pobreza.max_sem}.`,
 "f-sin-condena": () => `En ${SG.sn_ini} era ${pct(SG.sn_sin_ini)}.`,
 "f-ant-bases": () => `Según COMNAP, en ${ANT.comnap_fecha}${ANT.anual_top === "Argentina" ? ", ningún otro país tenía tantas abiertas todo el año" : ""}.`,
 };
 enIngles("APOYO_DEST", APOYO_DEST);
-const destSem = t => String(t).replace(/^primer semestre de /, "1.er sem. ").replace(/^segundo semestre de /, "2.º sem. ");
 const destTrim = t => String(t).replace(/^(primer|segundo|tercer|cuarto) trimestre de /, (m, o) => ({primer: "1.er", segundo: "2.º", tercer: "3.er", cuarto: "4.º"})[o] + " trim. ");
 const destMes = t => String(t).replace(/^([a-zé]+) de (\d{4})$/, (m, mes, a) => `${mes.slice(0, 3)}. ${a}`);
 const TXD = textosDe("destacados", {
 rango: {"f-esperanza": [" años", "Por provincia", () => "Por provincia, en años"],
 "f-salarios": [" millones de pesos", "Por provincia", () => "Por provincia, millones de pesos"],
-"f-homicidios": ["", `Por provincia, en promedio de ${SG.hom3_desde} a ${SG.anio}`, () => `Promedio de ${SG.hom3_desde} a ${SG.anio}`],
 "f-combustibles": [" pesos", "Por provincia", () => "Por provincia, pesos por litro"]},
-nom: s => s,
-nacimientos: "Nacimientos registrados", pobreza: "Personas bajo la línea de pobreza", desocupacion: "Desocupación en un trimestre",
+ctx: {"f-desocupacion": () => `de quienes trabajan o buscan trabajo, promedio de los cuatro trimestres hasta el ${DSO.ultimo}`},
+nom: s => ({"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego, Antártida e Islas del Atlántico Sur": "Tierra del Fuego"})[s] || s,
+rubro: s => ({"Vivienda, agua, electricidad, gas y otros combustibles": "Vivienda, agua, luz y gas"})[s] || s,
+medio: id => id === "f-combustibles" ? "Mediana" : "País",
+inflacion: "Suba en doce meses, por rubro", general: "Nivel general",
+nacimientos: "Nacimientos registrados", homicidios: "Víctimas cada 100.000 habitantes",
+pobreza: "Por aglomerado urbano", total: "Total", desocupacion: "Desocupación en un trimestre",
 jueces: "Cargos sin juez titular", sinCondena: "Personas presas sin condena", bases: "Cuándo funcionan", todoElAnio: "Todo el año", verano: "Solo en verano",
-resto: "Resto del país", sem: destSem, trim: destTrim, fecha: mayus, maximo: s => `${s}, el máximo`,
+resto: "Resto del país", trim: destTrim, fecha: mayus, mesCorto: s => mayus(destMes(s)),
+record: /el valor más alto de la serie/,
 petroleoTit: (desde, hasta) => `De ${destMes(desde)} a ${destMes(hasta)}`,
 petroleo: fp => `El ${pct(PG.top_pct)} salió de ${PG.top} entre ${PG.v_desde} y ${PG.v_hasta}.` + (!NOMBRES[prov] || fp?.territorio === PG.top ? "" :
 fp && fp.pct_pet_pais > 0 ? ` ${NOMBRES[prov]}: ${pct(fp.pct_pet_pais)}.` : ` ${NOMBRES[prov]} no produce petróleo.`),
@@ -4527,47 +4519,71 @@ rango_frase: (ini, u, f, k, lo, hi, fp) => `${ini}, de ${f(lo[k])}${u} en ${lo.t
 rotulo: (i, n, total) => n === 1 ? `Dato ${i + 1} de ${total}` : `Datos ${i + 1} a ${Math.min(i + n, total)} de ${total}`,
 cuenta: (i, total) => `${i + 1} de ${total}`,
 });
-const FILAS_DEST = {
-"f-nacimientos": () => ({tit: TXD.nacimientos, filas: [{n: String(nac.anio_pico), v: nac.pico, x: n0(nac.pico)}, {n: String(nac.anio_ult), v: nac.n_ult, x: n0(nac.n_ult)}]}),
-"f-pobreza": () => ({tit: TXD.pobreza, filas: [{n: TXD.maximo(TXD.sem(R.pobreza.max_sem)), v: R.pobreza.max, x: pct(R.pobreza.max)},
-{n: TXD.sem(R.pobreza.sem_prev), v: R.pobreza.pob_prev, x: pct(R.pobreza.pob_prev)}]}),
-"f-desocupacion": () => ({tit: TXD.desocupacion, filas: [
-...(DSO.pais_anio_antes != null ? [{n: TXD.trim(DSO.ultimo.replace(/\d{4}$/, a => a - 1)), v: DSO.pais_anio_antes, x: pct(DSO.pais_anio_antes)}] : []),
+const FECHA_DEST = {
+"f-nacimientos": () => nac.anio_ult, "f-salarios": () => TXD.mesCorto(SA.mes), "f-homicidios": () => SG.anio, "f-petroleo": () => TXD.mesCorto(PG.mes),
+"f-esperanza": () => nv.ev_anio, "f-inflacion": () => TXD.mesCorto(EIP.mes), "f-sin-condena": () => SG.sn_anio, "f-ant-bases": () => TXD.mesCorto(ANT.comnap_fecha),
+"f-pobreza": () => R.pobreza.sem.match(/\d{4}$/)[0], "f-desocupacion": () => DSO.ultimo.match(/\d{4}$/)[0],
+"f-jueces-federales": () => TXD.mesCorto(R.justicia.federal.fecha), "f-combustibles": () => TXD.mesCorto(CB.mes),
+};
+const PIE_DEST = {
+"f-nacimientos": () => ({t: TXD.nacimientos, var: (nac.caida < 0 ? "−" : "+") + pct(Math.abs(nac.caida)),
+filas: [{n: nac.anio_pico, v: nac.pico, x: n0(nac.pico)}, {n: nac.anio_ult, v: nac.n_ult, x: n0(nac.n_ult)}]}),
+"f-homicidios": () => ({t: TXD.homicidios, filas: [{n: SG.anio_ini, v: SG.hom_ini, x: n1(SG.hom_ini)}, {n: SG.anio, v: SG.hom_tasa, x: n1(SG.hom_tasa)}]}),
+"f-pobreza": () => PZA.semestre === R.pobreza.sem ? {r: TXD.pobreza, filas: [{n: TXD.nom(PZA.ag_min[0]), v: PZA.ag_min[1], x: pct(PZA.ag_min[1])},
+{n: TXD.total, v: R.pobreza.pob, x: pct(R.pobreza.pob)}, {n: TXD.nom(PZA.ag_max[0]), v: PZA.ag_max[1], x: pct(PZA.ag_max[1])}]} : null,
+"f-desocupacion": () => ({t: TXD.desocupacion, filas: [{n: TXD.trim(DSO.ultimo.replace(/\d{4}$/, a => a - 1)), v: DSO.pais_anio_antes, x: pct(DSO.pais_anio_antes)},
 {n: TXD.trim(DSO.ultimo), v: DSO.pais_ultimo, x: pct(DSO.pais_ultimo)}]}),
-"f-jueces-federales": () => ({tit: TXD.jueces, filas: [{n: TXD.fecha(R.justicia.federal.fecha_ant), v: R.justicia.federal.pct_sin_titular_ant, x: pct(R.justicia.federal.pct_sin_titular_ant)},
+"f-jueces-federales": () => ({t: TXD.jueces, filas: [{n: TXD.fecha(R.justicia.federal.fecha_ant), v: R.justicia.federal.pct_sin_titular_ant, x: pct(R.justicia.federal.pct_sin_titular_ant)},
 {n: TXD.fecha(R.justicia.federal.fecha), v: R.justicia.federal.pct_sin_titular, x: pct(R.justicia.federal.pct_sin_titular)}]}),
-"f-sin-condena": () => ({tit: TXD.sinCondena, filas: [{n: String(SG.sn_ini), v: SG.sn_sin_ini, x: pct(SG.sn_sin_ini)}, {n: String(SG.sn_anio), v: SG.sn_sin, x: pct(SG.sn_sin)}]}),
-"f-ant-bases": () => ({tit: TXD.bases, filas: [{e: "❄️", n: TXD.todoElAnio, v: ANT.arg_anual, x: n0(ANT.arg_anual)}, {e: "☀️", n: TXD.verano, v: ANT.arg_verano, x: n0(ANT.arg_verano)}]}),
+"f-sin-condena": () => ({t: TXD.sinCondena, filas: [{n: SG.sn_ini, v: SG.sn_sin_ini, x: pct(SG.sn_sin_ini)}, {n: SG.sn_anio, v: SG.sn_sin, x: pct(SG.sn_sin)}]}),
+"f-inflacion": () => ({b: TXD.inflacion, filas: [{n: TXD.general, v: EIP.interanual, x: pct(EIP.interanual)}, {n: TXD.rubro(EIP.div_max[0]), v: EIP.div_max[1], x: pct(EIP.div_max[1])}]}),
+"f-ant-bases": () => ANT.arg_anual + ANT.arg_verano === ANT.arg ? {p: TXD.bases, filas: [{n: TXD.todoElAnio, v: 100 * ANT.arg_anual / ANT.arg, x: n0(ANT.arg_anual)},
+{n: TXD.verano, v: 100 * ANT.arg_verano / ANT.arg, x: n0(ANT.arg_verano)}]} : null,
 "f-petroleo": () => {
 const fp = NOMBRES[prov] && prov !== COD_PROV[PG.top] && T.hidrocarburos_provincias.find(x => x.codigo_indec === prov);
-return {tit: TXD.petroleoTit(PG.v_desde, PG.v_hasta), filas: [{c: COD_PROV[PG.top], n: TXD.nom(PG.top), v: PG.top_pct, x: pct(PG.top_pct)},
-...(fp && fp.pct_pet_pais > 0 ? [{c: prov, n: TXD.nom(NOMBRES[prov]), v: fp.pct_pet_pais, x: pct(fp.pct_pet_pais), elegida: true}] : []),
-{c: "00", n: TXD.resto, v: 100 - PG.top_pct - (fp && fp.pct_pet_pais > 0 ? fp.pct_pet_pais : 0),
-x: pct(100 - PG.top_pct - (fp && fp.pct_pet_pais > 0 ? fp.pct_pet_pais : 0))}]};
+return {p: TXD.petroleoTit(PG.v_desde, PG.v_hasta), filas: [{n: TXD.nom(PG.top), v: PG.top_pct, x: pct(PG.top_pct)}, {n: TXD.resto, v: 100 - PG.top_pct, x: pct(100 - PG.top_pct)}],
+prov: fp && fp.pct_pet_pais > 0 ? {n: TXD.nom(NOMBRES[prov]), x: pct(fp.pct_pet_pais)} : null};
 },
 };
-const filasRango = id => {
-const [tabla, k, f] = RANGO_DEST[id], tit = TXD.rango[id][2], filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
-const lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
-return {tit: tit(), filas: [lo, ...(fp && fp !== lo && fp !== hi ? [fp] : []), hi].map(x => ({c: x.codigo_indec, n: TXD.nom(x.territorio), v: x[k], x: f(x[k]), elegida: x === fp}))};
+const filasDe = ([tabla, k]) => tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
+const pieRango = id => {
+const r = RANGO_DEST[id], [, k, f, pais] = r, filas = filasDe(r), lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
+const fila = x => ({n: TXD.nom(x.territorio), v: x[k], x: f(x[k])});
+return {r: TXD.rango[id][2](), filas: [fila(lo), {n: TXD.medio(id), v: pais(), x: f(pais())}, fila(hi)], prov: fp && fp !== lo && fp !== hi ? fila(fp) : null};
 };
-const filasHTML = o => {
-const max = Math.max(...o.filas.map(f => f.v));
-return `<span class="c-filas-tit">${o.tit}</span>` + o.filas.map(f => {
-const ico = f.c ? bandera(f.c, "c-fila-ico") : f.e ? `<span class="c-fila-ico c-fila-e" aria-hidden="true" data-e="${f.e}"></span>` : "";
-return `<span class="c-fila${ico ? "" : " sin-ico"}${f.elegida ? " elegida" : ""}">${ico}<span class="c-fila-n">${f.n}</span><span class="c-fila-x">${f.x}</span>` +
-`<span class="c-fila-b"><i style="width:${(100 * Math.max(0, f.v) / max).toFixed(1)}%"></i></span></span>`;
-}).join("");
-};
-function pintarRangos() {
-document.querySelectorAll(".destacado[data-clave] .c-rango").forEach(el => {
-const id = el.closest(".destacado").dataset.clave, r = RANGO_DEST[id];
-let o = null;
-try { o = FILAS_DEST[id] ? FILAS_DEST[id]() : r ? filasRango(id) : null; } catch (_) { o = null; }
-if (o && o.filas.length > 1 && o.filas.every(f => f.v != null && isFinite(f.v)) && Math.max(...o.filas.map(f => f.v)) > 0) {
-el.innerHTML = filasHTML(o); el.classList.add("con-filas"); return;
+const pieHTML = o => {
+const [a, b, c] = o.filas, punta = f => `<span>${f.n} <b>${f.x}</b></span>`, dicho = o.filas.map(f => `${f.n}, ${f.x}`).join(". ");
+const tit = `<span class="pb-pie__tit"><span>${o.t || o.r || o.b || o.p}</span>${o.var ? `<b>${o.var}</b>` : ""}</span>`;
+const suya = o.prov ? `<span class="pb-pie__prov"><span>${o.prov.n} <b>${o.prov.x}</b></span></span>` : "";
+if (o.t) {
+const y = v => (39 - 34 * v / Math.max(a.v, b.v)).toFixed(1);
+return tit + `<svg viewBox="0 0 230 40" preserveAspectRatio="none" role="img" aria-label="${o.t}. ${dicho}"><path class="pb-tend__eje" d="M0 39.5H230"/>` +
+`<path class="pb-tend__linea" d="M5 ${y(a.v)}L225 ${y(b.v)}"/><path class="pb-tend__ini" d="M5 ${y(a.v)}h0"/><path class="pb-tend__fin" d="M225 ${y(b.v)}h0"/></svg>` +
+`<span class="pb-pie__ext">${punta(a)}${punta(b)}</span>`;
 }
-el.classList.remove("con-filas");
+if (o.r) {
+const p = v => (100 * (v - a.v) / (c.v - a.v)).toFixed(1) + "%";
+return tit + `<span class="pb-rango" style="--p:${p(b.v)}${o.prov ? `;--e:${p(o.prov.v)}` : ""}" role="img" aria-label="${dicho}"><span class="pb-rango__prom">${b.n} <b>${b.x}</b></span>` +
+`<span class="pb-rango__eje"></span><i class="pb-rango__min"></i><i class="pb-rango__med"></i><i class="pb-rango__max"></i>${o.prov ? '<i class="pb-rango__prov"></i>' : ""}</span>` +
+`<span class="pb-pie__ext">${punta(a)}${punta(c)}</span>` + suya;
+}
+if (o.b) {
+const max = Math.max(a.v, b.v);
+return tit + o.filas.map(f => `<span class="pb-barra${f.v === max ? " pb-barra--mayor" : ""}" style="--v:${(100 * f.v / max).toFixed(1)}%"><span class="pb-barra__txt"><span>${f.n}</span><b>${f.x}</b></span>` +
+`<span class="pb-barra__pista"><span class="pb-barra__valor"></span></span></span>`).join("");
+}
+return tit + `<span class="pb-partes" role="img" aria-label="${dicho}"><i style="--v:${a.v.toFixed(1)}%"></i><i></i></span><span class="pb-pie__ext">${punta(a)}${punta(b)}</span>` + suya;
+};
+const pieBien = o => o && o.filas.every(f => f.v != null && isFinite(f.v)) && Math.max(...o.filas.map(f => f.v)) > 0 &&
+(o.r ? o.filas[0].v < o.filas[2].v && o.filas[1].v >= o.filas[0].v && o.filas[1].v <= o.filas[2].v : Math.min(...o.filas.map(f => f.v)) >= 0);
+function pintarPies() {
+document.querySelectorAll(".pb-dato[data-clave] .pb-pie").forEach(el => {
+const id = el.closest(".pb-dato").dataset.clave, r = RANGO_DEST[id];
+let o = null;
+try { o = PIE_DEST[id] ? PIE_DEST[id]() : r ? pieRango(id) : null; } catch (_) { o = null; }
+const bien = pieBien(o), tipo = !bien ? "" : o.t ? "tendencia" : o.r ? "rango" : o.b ? "barras" : "partes";
+el.className = "pb-pie" + (tipo && ` pb-pie--${tipo}`);
+if (bien) { el.innerHTML = pieHTML(o); return; }
 if (APOYO_DEST[id]) { if (IDIOMA === "en") EN.cubierto("APOYO_DEST", [id]); el.textContent = APOYO_DEST[id](); return; }
 if (id === "f-petroleo") {
 const fp = NOMBRES[prov] && T.hidrocarburos_provincias.find(x => x.codigo_indec === prov);
@@ -4575,18 +4591,26 @@ el.textContent = TXD.petroleo(fp);
 return;
 }
 if (!r) return;
-const [tabla, k, f] = r, [u, ini] = TXD.rango[id], filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
+const [, k, f] = r, [u, ini] = TXD.rango[id], filas = filasDe(r);
 const lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
 el.textContent = TXD.rango_frase(ini, u, f, k, lo, hi, fp);
 });
 }
-if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarProv.push(pintarRangos); }
+if (document.querySelector(".pb-dato .pb-pie")) {
+document.querySelectorAll(".pb-dato[data-clave]").forEach(a => {
+a.querySelector(".pb-dato__fecha").textContent = FECHA_DEST[a.dataset.clave]();
+const ctx = a.querySelector(".pb-dato__ctx"), corto = TXD.ctx[a.dataset.clave];
+if (corto) ctx.textContent = corto();
+ctx.innerHTML = ctx.innerHTML.replace(TXD.record, '<span class="pb-ok">$&</span>');
+});
+pintarPies(); alCambiarProv.push(pintarPies);
+}
 (() => {
 const caja = document.getElementById("dest-carrusel"); if (!caja) return;
-const pista = document.getElementById("destacados"), datos = [...pista.querySelectorAll(".destacado")], puntos = document.getElementById("dest-puntos");
+const pista = document.getElementById("destacados"), datos = [...pista.querySelectorAll(".pb-dato")], puntos = document.getElementById("dest-puntos");
 const estado = document.getElementById("dest-estado"), cuenta = document.getElementById("dest-cuenta");
 let actual = 0, moviendo = false, reubicando = 0;
-const porVez = () => { const paso = datos[1].offsetLeft - datos[0].offsetLeft; return paso > 0 ? Math.max(1, Math.round(pista.clientWidth / paso)) : 1; };
+const porVez = () => Math.max(1, datos.filter(d => d.offsetLeft - datos[0].offsetLeft < pista.clientWidth * .8).length);
 const tandas = () => Math.ceil(datos.length / porVez());
 const posicion = i => Math.min(datos[i].offsetLeft - datos[0].offsetLeft, pista.scrollWidth - pista.clientWidth);
 const rotulo = i => TXD.rotulo(i, porVez(), datos.length);
@@ -4594,9 +4618,9 @@ const marcar = (i, avisar) => {
 const n = porVez(); actual = i;
 [...puntos.children].forEach((b, t) => b.setAttribute("aria-current", String(t === Math.floor(i / n))));
 datos.forEach((d, k) => { const ve = k >= i && k < i + n; d.tabIndex = ve ? 0 : -1; if (ve) d.removeAttribute("aria-hidden"); else d.setAttribute("aria-hidden", "true"); });
-if (document.activeElement?.closest?.(".destacado")?.getAttribute("aria-hidden")) datos[i].focus({preventScroll: true});
-cuenta.textContent = TXD.cuenta(i, datos.length);
-if (avisar) estado.textContent = `${rotulo(i)}: ${datos.slice(i, i + n).map(d => d.querySelector(".c-preg").textContent).join(" ")}`;
+if (document.activeElement?.closest?.(".pb-dato")?.getAttribute("aria-hidden")) datos[i].focus({preventScroll: true});
+cuenta.textContent = TXD.cuenta(Math.floor(i / n), tandas());
+if (avisar) estado.textContent = `${rotulo(i)}: ${datos.slice(i, i + n).map(d => d.querySelector(".pb-dato__preg").textContent).join(" ")}`;
 };
 const ir = n => {
 const i = n < 0 ? (tandas() - 1) * porVez() : n >= datos.length ? 0 : n, x = posicion(i), x0 = pista.scrollLeft;
@@ -4611,7 +4635,7 @@ if (p < 1) requestAnimationFrame(paso); else { pista.style.scrollSnapType = ""; 
 requestAnimationFrame(paso);
 };
 const armarPuntos = () => {
-puntos.innerHTML = Array.from({length: tandas()}, (_, t) => `<button type="button" class="dest-punto" aria-label="${rotulo(t * porVez())}"></button>`).join("");
+puntos.innerHTML = Array.from({length: tandas()}, (_, t) => `<button type="button" class="pb-punto dest-punto" aria-label="${rotulo(t * porVez())}"></button>`).join("");
 [...puntos.children].forEach((b, t) => b.addEventListener("click", () => ir(t * porVez())));
 };
 caja.querySelector(".dest-ant").addEventListener("click", () => ir(actual - porVez()));
@@ -4619,9 +4643,9 @@ caja.querySelector(".dest-sig").addEventListener("click", () => ir(actual + porV
 caja.addEventListener("keydown", ev => { if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); ir(actual + (ev.key === "ArrowRight" ? porVez() : -porVez())); } });
 pista.addEventListener("scroll", () => {
 if (moviendo || reubicando) return;
-const n = porVez(), paso = datos[1].offsetLeft - datos[0].offsetLeft;
-const i = pista.scrollLeft >= pista.scrollWidth - pista.clientWidth - 2 ? (tandas() - 1) * n : Math.round(pista.scrollLeft / paso / n) * n;
-if (i !== actual && datos[i]) marcar(i, true);
+const n = porVez(), lejos = t => Math.abs(posicion(t * n) - pista.scrollLeft);
+const i = n * Array.from({length: tandas()}, (_, t) => t).reduce((a, b) => lejos(b) < lejos(a) ? b : a);
+if (i !== actual) marcar(i, true);
 }, {passive: true});
 let anchoPista = pista.clientWidth, vez = porVez();
 const reubicar = () => {

@@ -316,8 +316,9 @@ const lim = [
 return {respuesta, frase, gancho, caso, comun, propio, lim, leer: leerCruce(c, U), vx, vy, Mx, My};
 }
 const fuenteArt = m => m.fuente.includes(m.periodo) ? m.fuente : `${m.fuente} (${m.periodo})`;
-const tarjetaArt = a => `<a class="tarjeta art-card" href="${urlPagina(a.id)}"><span class="art-ico">${icono(a.icono)}</span>` +
-`<span class="art-txt"><b style="view-transition-name:t-${a.id}">${a.titulo}</b><small>${nombreSec(a.sec)}. ${a.frec}</small></span></a>`;
+const tarjetaHome = a => `<a class="pb-historia" href="${urlPagina(a.id)}"><span class="pb-caja">${icono(a.icono)}</span><span class="pb-historia__txt">` +
+`<span class="pb-etq pb-etq--azul">${nombreSec(a.sec)}</span><b style="view-transition-name:t-${a.id}">${a.titulo}</b><small>${a.frec.replace(/\.$/, "")}</small></span></a>`;
+const HISTORIAS_FIJAS = ["a-salario-real", "a-nombres-provincias"];
 const DAT_ART = Object.fromEntries(SITIO.articulos.map(([id, titulo, icono, sec]) => [id, {titulo, icono, sec}]));
 ART.forEach(a => {
 Object.assign(a, DAT_ART[a.id]);
@@ -2384,8 +2385,9 @@ a.iniciar?.(nota);
 const ARTS = [...ART_SERIE, ...ART];
 const sinMarcas = t => String(t).replace(/<[^>]*>/g, "");
 window.DATINA_ARMADO_ARTICULOS = () => {
-const fuerte = ART.filter(a => a.sec !== "politica" && a.c).sort((p, q) => Math.abs(q.c[0].rs) - Math.abs(p.c[0].rs))[0];
-const portada = [fuerte, ...ARTS.filter(a => a !== fuerte)].slice(0, 3).map(tarjetaArt).join("");
+const fijas = a => HISTORIAS_FIJAS.includes(a.id);
+const fuerte = ART.filter(a => a.sec !== "politica" && a.c && !fijas(a)).sort((p, q) => Math.abs(q.c[0].rs) - Math.abs(p.c[0].rs))[0];
+const portada = [fuerte, ...ARTS.filter(a => a !== fuerte && !fijas(a))].slice(0, 3).map(tarjetaHome).join("");
 const respuestas = Object.fromEntries(ARTS.map(a => {
 try {
 const t = a.c ? null : a.texto(), r = a.c ? `${a.t[0].respuesta} ${a.t[0].frase}` : t.respuesta;

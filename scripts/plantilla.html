@@ -112,39 +112,45 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 </section>
 
 <main class="envoltura">
-  <!-- la portada, de arriba abajo (Fase 2, paso 2, diseño aprobado por el autor el 23 de octubre de 2026, docs/rediseno_fase2.md): datos
-       destacados, temas, provincias, historias con datos y herramientas, en el orden de la barra. Lo escribe el constructor -->
-  <section class="destacados ancho" aria-labelledby="dest-tit">
-    <h2 class="bloque-tit" id="dest-tit">Datos destacados</h2>
-    <!-- doce datos, de a cuatro (pedido del autor, 6 y 10 de noviembre de 2026; hasta 1180 píxeles de a tres y en el celular de a uno): se pasan a mano, con los botones, las flechas del
-         teclado o deslizando. Nunca pasan solos (el autor sacó el carrusel viejo, que rotaba, el 10 de octubre de 2026). Los controles los completa datina.js -->
-    <div class="dest-carrusel" id="dest-carrusel" role="region" aria-roledescription="carrusel" aria-labelledby="dest-tit">
-      <div class="dest-control">
-        <button type="button" class="boton chico dest-ant">Anterior</button>
-        <div class="dest-puntos" id="dest-puntos" role="group" aria-label="Elegir qué datos ver"></div>
-        <span class="dest-cuenta" id="dest-cuenta" aria-hidden="true"></span>
-        <button type="button" class="boton chico dest-sig">Siguiente</button>
+  <!-- la portada, de arriba abajo: datos destacados, temas, historias con datos y herramientas. Desde el 28 de diciembre de 2026, con el diseño
+       "opción B" del autor: los estilos están en scripts/portada-b.css (todo con el prefijo pb-) y las pestañas de los temas en
+       scripts/portada-b.js, que 03 pide solo en la portada, donde este <main> lleva la clase pb. Las fichas las escribe el constructor -->
+  <section class="destacados pb-seccion" id="dest-carrusel" aria-roledescription="carrusel" aria-labelledby="dest-tit">
+    <!-- doce fichas en tres páginas de cuatro (en el celular, de a una): se pasan a mano, con los botones, los puntos, las flechas del teclado o
+         deslizando. Nunca pasan solas (el autor sacó el carrusel viejo, que rotaba, el 10 de octubre de 2026). Los controles los completa datina.js -->
+    <div class="pb-cab">
+      <h2 class="pb-tit" id="dest-tit">Datos destacados</h2>
+      <div class="pb-nav">
+        <div class="pb-puntos" id="dest-puntos" role="group" aria-label="Elegir qué datos ver"></div>
+        <span class="pb-etq pb-etq--gris pb-cuenta" id="dest-cuenta" aria-hidden="true"></span>
+        <button type="button" class="pb-boton dest-ant">Anterior</button>
+        <button type="button" class="pb-boton pb-boton--primario dest-sig">Siguiente</button>
       </div>
-      <div class="destacados-grid" id="destacados"><!--DESTACADOS--></div>
-      <p class="solo-lector" id="dest-estado" role="status"></p>
     </div>
-    <p class="dest-todos"><a class="enlace" href="datos-destacados">Ver todos los datos destacados</a></p>
+    <div class="pb-datos" id="destacados"><!--DESTACADOS--></div>
+    <p class="solo-lector" id="dest-estado" role="status"></p>
+    <a class="pb-enlace" href="datos-destacados">Ver todos los datos destacados</a>
   </section>
 
-  <section class="secciones ancho" id="secciones" aria-labelledby="sec-titulo">
-    <h2 class="bloque-tit" id="sec-titulo">Explorá la Argentina por tema</h2>
-    <div class="secciones-grid" id="secciones-grid"></div>
+  <section class="secciones pb-seccion" id="secciones" aria-labelledby="sec-titulo">
+    <h2 class="pb-tit" id="sec-titulo">Explorá la Argentina por tema</h2>
+    <div class="pb-temas" data-pb-temas>
+      <span class="pb-temas__luz pb-temas__luz--azul" aria-hidden="true"></span>
+      <span class="pb-temas__luz pb-temas__luz--sol" aria-hidden="true"></span>
+      <span class="pb-temas__luz pb-temas__luz--blanca" aria-hidden="true"></span>
+      <div class="pb-temas__panel"><!--TEMAS-HOME--></div>
+    </div>
   </section>
 
-  <section class="articulos-home ancho" aria-labelledby="arth-tit">
-    <h2 class="bloque-tit" id="arth-tit">Historias con datos</h2>
-    <div class="art-grid" id="art-grid-home"><!--HISTORIAS-HOME--></div>
-    <p class="hist-mas"><a class="boton" href="articulos">Todos los artículos</a><a class="boton" href="laboratorio">Laboratorio</a><a class="boton" href="curiosidades">Curiosidades</a></p>
+  <section class="articulos-home pb-seccion" aria-labelledby="arth-tit">
+    <h2 class="pb-tit" id="arth-tit">Historias con datos</h2>
+    <div class="pb-historias" id="art-grid-home"><!--HISTORIAS-HOME--></div>
+    <div class="pb-botones"><a class="pb-boton pb-boton--primario" href="articulos">Todos los artículos</a><a class="pb-boton" href="laboratorio">Laboratorio</a><a class="pb-boton" href="curiosidades">Curiosidades</a></div>
   </section>
 
-  <section class="herramientas-home ancho" aria-labelledby="herr-titulo">
-    <h2 class="bloque-tit" id="herr-titulo">Herramientas</h2>
-    <div class="secciones-grid" id="herramientas-grid" aria-labelledby="herr-titulo"><!--HERRAMIENTAS-HOME--></div>
+  <section class="herramientas-home pb-seccion" aria-labelledby="herr-titulo">
+    <h2 class="pb-tit" id="herr-titulo">Herramientas</h2>
+    <div class="pb-herrs" id="herramientas-grid"><!--HERRAMIENTAS-HOME--></div>
   </section>
 
   <section class="provincias" id="provincias" aria-labelledby="prov-titulo">

@@ -368,8 +368,11 @@ function textoArt(a, c, p = a, varias = false) {
 }
 const fuenteArt = m => m.fuente.includes(m.periodo) ? m.fuente : `${m.fuente} (${m.periodo})`;
 // la tarjeta de un artículo en la portada. La lista de Artículos, con la bajada de cada uno, la escribe el constructor (Fase 2, paso 4)
-const tarjetaArt = a => `<a class="tarjeta art-card" href="${urlPagina(a.id)}"><span class="art-ico">${icono(a.icono)}</span>` +
-  `<span class="art-txt"><b style="view-transition-name:t-${a.id}">${a.titulo}</b><small>${nombreSec(a.sec)}. ${a.frec}</small></span></a>`;
+// (portada opción B, 28 de diciembre de 2026) el tema arriba y cada cuánto se actualiza abajo. La misma tarjeta está en _tarjeta_historia de 03
+const tarjetaHome = a => `<a class="pb-historia" href="${urlPagina(a.id)}"><span class="pb-caja">${icono(a.icono)}</span><span class="pb-historia__txt">` +
+  `<span class="pb-etq pb-etq--azul">${nombreSec(a.sec)}</span><b style="view-transition-name:t-${a.id}">${a.titulo}</b><small>${a.frec.replace(/\.$/, "")}</small></span></a>`;
+// los dos artículos fijos de la portada, que escribe 03 después de los tres que se eligen acá abajo (HISTORIAS_FIJAS en 03: tiene que ser la misma)
+const HISTORIAS_FIJAS = ["a-salario-real", "a-nombres-provincias"];
 // título, ícono y sección de cada artículo: de la plantilla (data-titulo, data-ico y data-sec), por el índice del sitio
 const DAT_ART = Object.fromEntries(SITIO.articulos.map(([id, titulo, icono, sec]) => [id, {titulo, icono, sec}]));
 // las cuentas de cada artículo se hacen en las páginas de los artículos (y en el armado, para lo que se ve de ellos en las demás páginas,
@@ -2624,8 +2627,9 @@ const ARTS = [...ART_SERIE, ...ART];
      las acciones (en datina.js, después de parte("articulos"), el párrafo vuelve al final del pie cuando datina.js lo completa) */
 const sinMarcas = t => String(t).replace(/<[^>]*>/g, "");
 window.DATINA_ARMADO_ARTICULOS = () => {
-  const fuerte = ART.filter(a => a.sec !== "politica" && a.c).sort((p, q) => Math.abs(q.c[0].rs) - Math.abs(p.c[0].rs))[0];
-  const portada = [fuerte, ...ARTS.filter(a => a !== fuerte)].slice(0, 3).map(tarjetaArt).join("");
+  const fijas = a => HISTORIAS_FIJAS.includes(a.id);
+  const fuerte = ART.filter(a => a.sec !== "politica" && a.c && !fijas(a)).sort((p, q) => Math.abs(q.c[0].rs) - Math.abs(p.c[0].rs))[0];
+  const portada = [fuerte, ...ARTS.filter(a => a !== fuerte && !fijas(a))].slice(0, 3).map(tarjetaHome).join("");
   const respuestas = Object.fromEntries(ARTS.map(a => {
     try {
       const t = a.c ? null : a.texto(), r = a.c ? `${a.t[0].respuesta} ${a.t[0].frase}` : t.respuesta;

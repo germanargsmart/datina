@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Datina · Portada, opción B (28 de diciembre de 2026, diseño del autor)
+   Las cuatro secciones de la portada: Datos destacados, Explorá la Argentina por tema, Historias con datos y Herramientas.
+   Todo vive bajo .pb y usa el prefijo pb- para no chocar con datina.css. Reutiliza --azul y --azul-hondo del sitio.
+   La pide solo la portada (en castellano y en inglés), después de datina.css. 03 la copia a sitio/portada-b.css.
+   ========================================================================== */
+
+.pb {
+  --pb-azul: var(--azul, #2C74B5);
+  --pb-azul-hondo: var(--azul-hondo, #1F5E97);
+  --pb-azul-claro: #9DB9D8;
+  --pb-tinta: #17212E;
+  --pb-texto-2: #556170;
+  --pb-fondo: #F7F9FC;
+  --pb-sup: #FFFFFF;
+  --pb-sup-2: #F2F6FB;
+  --pb-borde: #DCE4EE;
+  --pb-linea: #E6ECF3;
+  --pb-pista: #EEF2F7;
+  --pb-ok-fondo: #E1F2E7;
+  --pb-ok-texto: #17532F;
+  --pb-sol: #F6B40E;
+  --pb-sol-trazo: #C98F00;
+  --pb-sol-fondo: #FFF4D1;
+  --pb-r-card: 14px;
+  --pb-r-panel: 20px;
+  --pb-mono: var(--mono, "Roboto Mono", ui-monospace, monospace);
+  --pb-dur: .18s;
+
+  background: var(--pb-fondo);
+  color: var(--pb-tinta);
+  line-height: normal;
+  font-family: var(--f, "Roboto Flex", Roboto, system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding: 48px 0;
+}
+.pb *, .pb *::before, .pb *::after { box-sizing: border-box; }
+.pb h2, .pb h3, .pb p { margin: 0; }
+.pb a:where(:not(.pb-boton, .pb-enlace)) { color: inherit; }
+.pb a { text-decoration: none; }
+.pb :focus-visible { outline: 2px solid var(--pb-azul); outline-offset: 3px; border-radius: 6px; }
+
+.pb-seccion { width: min(1136px, 100% - 32px); margin-inline: auto; display: flex; flex-direction: column; gap: 24px; }
+.pb-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pb-tit { font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.pb-etq { font-family: var(--pb-mono); font-size: 11px; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
+.pb-etq--azul { color: var(--pb-azul-hondo); }
+.pb-etq--gris { color: var(--pb-texto-2); }
+.pb-nav { display: flex; align-items: center; gap: 12px; }
+.pb-botones { display: flex; gap: 12px; flex-wrap: wrap; }
+.pb-enlace { align-self: flex-start; font-size: 13.5px; line-height: 1.45; color: var(--pb-azul-hondo); }
+.pb a.pb-enlace { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Botones de vidrio ---------- */
+.pb-boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 44px; padding: 0 18px; border-radius: 22px; cursor: pointer;
+  font-family: var(--pb-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--pb-tinta);
+  background: rgb(255 255 255 / .6);
+  border: 1px solid rgb(23 33 46 / .14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 2px rgb(23 33 46 / .06);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  transition: background-color var(--pb-dur) ease-out, border-color var(--pb-dur) ease-out, color var(--pb-dur) ease-out;
+}
+.pb-boton--primario {
+  color: var(--pb-azul-hondo);
+  background: rgb(44 116 181 / .14);
+  border-color: rgb(44 116 181 / .38);
+}
+.pb-boton:hover, .pb-boton:active, .pb-boton:focus-visible {
+  background: var(--pb-sol); border-color: var(--pb-sol-trazo); color: var(--pb-tinta);
+}
+.pb-boton[disabled] { opacity: .4; pointer-events: none; }
+
+/* ---------- Recuadro de ícono y hover en color sol de mayo ---------- */
+.pb-caja {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 12px; background: var(--pb-sup-2);
+  transition: background-color var(--pb-dur) ease-out;
+}
+.pb-caja .iso { width: 40px; height: 40px; }
+.pb-caja--g { width: 72px; height: 72px; border-radius: 16px; }
+.pb-caja--g .iso { width: 52px; height: 52px; }
+.pb .iso path, .pb .iso ellipse, .pb .iso circle { transition: fill var(--pb-dur) ease-out, stroke var(--pb-dur) ease-out; }
+.pb a:hover .iso, .pb a:focus-visible .iso, .pb a:active .iso { --ic: var(--pb-sol); }
+.pb a:hover .pb-caja, .pb a:focus-visible .pb-caja, .pb a:active .pb-caja { background: var(--pb-sol-fondo); }
+
+/* ---------- 1. Datos destacados ---------- */
+/* Doce fichas en tres páginas de cuatro, en una fila que se desliza: la mueven los botones, los puntos, las flechas del teclado o el dedo
+   (datina.js). Las tres páginas comparten las cinco filas (subgrid): al pasar de una a otra nada salta. Los 6 píxeles de aire alrededor son
+   para que el contorno del foco no quede cortado */
+.pb-datos {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; grid-template-rows: repeat(5, auto); column-gap: 16px;
+  margin: -6px; padding: 6px; scroll-padding: 6px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.pb-datos::-webkit-scrollbar { display: none; }
+.pb-tanda { grid-row: span 5; display: grid; grid-template-rows: subgrid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; scroll-snap-align: start; }
+.pb-dato {
+  grid-row: span 5; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 10px; min-width: 0;
+  padding: 20px; background: var(--pb-sup); border: 1px solid var(--pb-borde); border-radius: var(--pb-r-card);
+  transition: border-color var(--pb-dur) ease-out;
+}
+/* los puntos, uno por página: el redondel mide 10 y lo que se toca, 24 de ancho por 44 de alto */
+.pb-puntos { display: flex; }
+.pb-punto { display: grid; place-items: center; width: 24px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+.pb-punto::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pb-sup); box-shadow: inset 0 0 0 1px var(--pb-texto-2); transition: background-color var(--pb-dur) ease-out; }
+.pb-punto[aria-current="true"]::before { background: var(--pb-azul); box-shadow: none; }
+.pb-punto:hover::before, .pb-punto:focus-visible::before { background: var(--pb-sol); box-shadow: inset 0 0 0 1px var(--pb-sol-trazo); }
+.pb-cuenta { white-space: nowrap; }
+html:not(.js) .pb-nav { display: none; }
+.pb-dato:hover, .pb-dato:focus-visible { border-color: var(--pb-azul); }
+.pb-dato__meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pb-dato__preg { font-size: 15px; line-height: 1.35; font-weight: 500; color: var(--pb-texto-2); }
+.pb-dato__cifra { font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+/* el espaciado, apenas menor: con el normal la pobreza pedía un cuarto renglón por un píxel */
+.pb-dato__ctx { font-size: 13.5px; line-height: 1.45; letter-spacing: -.005em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pb-ok { background: var(--pb-ok-fondo); color: var(--pb-ok-texto); border-radius: 4px; padding: 1px 5px; font-weight: 500; }
+
+.pb-pie { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--pb-linea); display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.pb-pie__tit { display: flex; justify-content: space-between; gap: 8px; color: var(--pb-texto-2); }
+.pb-pie__tit b, .pb-pie b { font-weight: 600; color: var(--pb-tinta); }
+.pb-pie__ext { display: flex; justify-content: space-between; gap: 8px; }
+.pb-pie__ext span { color: var(--pb-texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-pie svg { display: block; width: 100%; height: 40px; overflow: visible; }
+/* con una provincia elegida, la suya debajo de las dos puntas */
+.pb-pie__prov { display: flex; align-items: center; gap: 6px; color: var(--pb-texto-2); }
+.pb-pie__prov::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pb-azul-hondo); }
+
+/* pie-tendencia: dos momentos de una serie, con el eje en cero. Los puntos son trazos de largo cero con punta redonda: siguen redondos
+   aunque el gráfico se estire a lo ancho */
+.pb-tend__eje, .pb-tend__linea, .pb-tend__ini, .pb-tend__fin { fill: none; vector-effect: non-scaling-stroke; }
+.pb-tend__eje { stroke: var(--pb-linea); stroke-width: 1px; }
+.pb-tend__linea { stroke: var(--pb-azul); stroke-width: 2px; }
+.pb-tend__ini, .pb-tend__fin { stroke-width: 8px; stroke-linecap: round; }
+.pb-tend__ini { stroke: var(--pb-azul-claro); }
+.pb-tend__fin { stroke: var(--pb-azul); }
+
+/* pie-rango: mínimo, promedio y máximo */
+.pb-rango { position: relative; height: 40px; }
+.pb-rango__eje { position: absolute; left: 0; right: 0; top: 30px; height: 2px; background: var(--pb-borde); }
+.pb-rango__prom { position: absolute; top: 0; left: clamp(42px, var(--p), 100% - 42px); transform: translateX(-50%); white-space: nowrap; color: var(--pb-texto-2); }
+.pb-rango i { position: absolute; top: 25px; width: 12px; height: 12px; border-radius: 50%; }
+.pb-rango__min { left: 0; background: var(--pb-azul-claro); }
+.pb-rango__max { right: 0; background: var(--pb-azul); }
+.pb-rango__med { left: calc(var(--p) - 6px); background: var(--pb-sup); border: 2px solid var(--pb-tinta); }
+.pb-rango .pb-rango__prov { left: calc(var(--e) - 4px); top: 27px; width: 8px; height: 8px; background: var(--pb-azul-hondo); }
+
+/* pie-barras: dos categorías */
+.pb-barra { display: flex; flex-direction: column; gap: 4px; }
+.pb-barra__txt { display: flex; justify-content: space-between; gap: 8px; }
+.pb-barra__txt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-barra__pista { height: 6px; border-radius: 3px; background: var(--pb-pista); }
+.pb-barra__valor { display: block; height: 6px; border-radius: 3px; width: var(--v); background: var(--pb-azul-claro); }
+.pb-barra--mayor .pb-barra__valor { background: var(--pb-azul); }
+
+/* pie-partes: dos partes de un total */
+.pb-partes { display: flex; gap: 2px; height: 14px; margin: 12px 0 6px; }
+.pb-partes i { background: var(--pb-azul-claro); border-radius: 0 4px 4px 0; flex: 1 1 0; }
+.pb-partes i:first-child { background: var(--pb-azul); border-radius: 4px 0 0 4px; flex: 0 0 var(--v); }
+
+/* ---------- 2. Explorá por tema: bloque de vidrio ---------- */
+.pb-temas { position: relative; overflow: hidden; border-radius: 28px; padding: 28px; background: #D9E7F6; }
+.pb-temas__luz { position: absolute; border-radius: 50%; pointer-events: none; }
+.pb-temas__luz--azul { left: -90px; top: -150px; width: 420px; height: 420px; background: var(--pb-azul); opacity: .55; filter: blur(70px); }
+.pb-temas__luz--sol { right: 60px; bottom: -190px; width: 380px; height: 380px; background: var(--pb-sol); opacity: .5; filter: blur(80px); }
+.pb-temas__luz--blanca { right: -60px; top: -120px; width: 300px; height: 300px; background: #fff; opacity: .7; filter: blur(60px); }
+.pb-temas__panel {
+  position: relative; display: flex; min-height: 348px; overflow: hidden;
+  border-radius: var(--pb-r-panel); border: 1px solid rgb(255 255 255 / .75);
+  background: rgb(255 255 255 / .58);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+}
+.pb-temas__riel { flex: none; width: 304px; padding: 20px 16px; display: flex; flex-direction: column; gap: 4px; background: rgb(35 95 154 / .86); }
+.pb-temas__tab {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; height: 58px; padding: 0 16px; border: 0; border-radius: 12px; cursor: pointer;
+  font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1.2; text-align: left; color: #fff; background: transparent;
+  transition: background-color var(--pb-dur) ease-out, color var(--pb-dur) ease-out;
+}
+.pb-temas__tab small { font-family: var(--pb-mono); font-size: 12px; font-weight: 500; }
+.pb-temas__tab:hover { background: rgb(255 255 255 / .14); }
+.pb-temas__tab[aria-selected="true"] { background: #fff; color: var(--pb-tinta); }
+.pb-temas__tab:focus-visible { outline-color: #fff; }
+.pb-temas__detalle { flex: 1 1 0; min-width: 0; padding: 32px 36px; display: flex; flex-direction: column; gap: 32px; }
+.pb-tema { display: flex; flex-direction: column; gap: 24px; }
+.pb-tema[hidden] { display: none; }
+/* hasta que llega portada-b.js se ve solo el primer tema, como va a quedar: así la página no salta. Si ese archivo no llega (pb-abierto) o no
+   hay JavaScript, se ven los cinco, uno debajo del otro, y el riel, que no podría hacer nada, no se muestra */
+.js:not(.pb-abierto) .pb-temas:not(.pb-listo) .pb-tema:not(:first-child) { display: none; }
+html:not(.js) .pb-temas__riel, .pb-abierto .pb-temas__riel { display: none; }
+.pb-tema__tit { font-size: 22px; font-weight: 600; padding-bottom: 16px; border-bottom: 1px solid rgb(23 33 46 / .12); }
+.pb-tema__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+.pb-item { display: flex; align-items: center; gap: 16px; min-height: 44px; }
+.pb-item__txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pb-item__txt b { font-size: 18px; line-height: 1.3; font-weight: 600; }
+.pb-item__txt span { font-size: 14px; line-height: 1.4; color: var(--pb-texto-2); }
+
+/* ---------- 3. Historias con datos ---------- */
+.pb-historias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pb-historia, .pb-herr {
+  background: var(--pb-sup); border: 1px solid var(--pb-borde); border-radius: var(--pb-r-card); padding: 20px;
+  transition: border-color var(--pb-dur) ease-out;
+}
+.pb-historia:hover, .pb-herr:hover { border-color: var(--pb-sol-trazo); }
+.pb-historia { display: flex; align-items: flex-start; gap: 16px; }
+.pb-historia__txt { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pb-historia__txt b { font-size: 17px; line-height: 1.3; font-weight: 600; }
+.pb-historia__txt small { font-size: 13px; line-height: 1.4; color: var(--pb-texto-2); }
+
+/* ---------- 4. Herramientas ---------- */
+.pb-herrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; gap: 16px; }
+.pb-herr { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 8px; }
+.pb-herr .pb-caja { margin-bottom: 6px; }
+.pb-herr b { font-size: 16px; line-height: 1.3; font-weight: 600; }
+.pb-herr span:last-child { font-size: 13.5px; line-height: 1.45; color: var(--pb-texto-2); }
+
+/* ---------- Sin soporte de vidrio ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pb-temas__panel { background: #fff; }
+  .pb-temas__riel { background: var(--pb-azul-hondo); }
+  .pb-boton { background: #fff; }
+  .pb-boton--primario { background: #E3EEF9; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1099px) {
+  .pb-herrs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-datos { grid-template-rows: repeat(10, auto); row-gap: 16px; }
+  .pb-tanda { grid-row: span 10; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-historias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-temas__panel { flex-direction: column; }
+  .pb-temas__riel { width: auto; flex-direction: row; overflow-x: auto; padding: 12px; scrollbar-width: none; }
+  .pb-temas__tab { width: auto; flex: none; height: 44px; white-space: nowrap; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 719px) {
+  .pb { gap: 48px; padding: 32px 0; }
+  .pb-tit { font-size: 26px; }
+  .pb-datos { display: flex; gap: 12px; }
+  .pb-tanda { display: contents; }
+  .pb-puntos { display: none; }
+  .pb-dato { flex: 0 0 86%; scroll-snap-align: start; display: flex; flex-direction: column; }
+  .pb-dato .pb-pie { margin-top: auto; }
+  .pb-historias, .pb-herrs, .pb-tema__lista { grid-template-columns: minmax(0, 1fr); }
+  .pb-herr { grid-row: auto; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; row-gap: 4px; align-items: start; }
+  .pb-herr .pb-caja { grid-row: span 2; margin: 0; }
+  .pb-temas { padding: 12px; border-radius: 20px; }
+  .pb-temas__detalle { padding: 24px 20px; }
+  .pb-caja--g { width: 56px; height: 56px; border-radius: 12px; }
+  .pb-caja--g .iso { width: 40px; height: 40px; }
+  .pb-item__txt b { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb *, .pb *::before, .pb *::after { transition: none !important; }
+}
+
+/* ---------- Al imprimir: las doce fichas y los cinco temas ---------- */
+@media print {
+  .pb-datos { display: block; overflow: visible; }
+  .pb-tanda { display: grid; grid-template-rows: repeat(5, auto); break-inside: avoid; margin-bottom: 16px; }
+  .pb-nav, .pb-temas__riel, .pb-temas__luz { display: none; }
+  .pb-tema[hidden] { display: flex; }
+}

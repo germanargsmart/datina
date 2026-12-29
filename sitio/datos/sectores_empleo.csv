@@ -1,15 +1,15 @@
 letra,sector,corto,empleo,actividad_1,empleo_1,actividad_10,empleo_10
-A,"Agricultura, ganadería, caza y silvicultura",Agro,351019.75,9.9758,-0.8451,2.2395,1.9422
-B,Pesca,Pesca,13824.75,-7.8473,1.9882,10.2351,4.6497
-C,Explotación de minas y canteras,Minas y canteras,92520.0,9.4804,-7.1098,34.1643,2.7267
-D,Industria manufacturera,Industria,1221262.25,-0.6736,-2.2127,-12.5785,-5.881
-E,"Electricidad, gas y agua","Electricidad, gas y agua",76420.75,0.2039,0.432,3.9837,8.5079
-F,Construcción,Construcción,398320.0,3.2918,1.223,-12.0551,-11.779
-G,"Comercio mayorista, minorista y reparaciones",Comercio,1288303.25,1.8914,0.7766,-2.5083,11.7398
-H,Hoteles y restaurantes,Hoteles y restaurantes,313349.5,6.6655,-0.5361,10.7836,13.7185
-I,Transporte y comunicaciones,Transporte,541743.75,2.0062,-1.1014,-1.341,-6.6124
-J,Intermediación financiera,Finanzas,138646.5,19.3492,-2.3652,9.9716,-11.0455
-K,"Actividades inmobiliarias, empresariales y de alquiler",Inmobiliarias,957869.0,2.7688,-0.0704,16.7445,-1.2313
-M,Enseñanza,Enseñanza,529419.25,0.3608,0.4773,11.8978,10.4754
-N,Servicios sociales y de salud,Salud,366937.5,0.0565,-0.0574,8.3402,10.3649
-O,"Otros servicios comunitarios, sociales y personales",Otros servicios,379972.0,0.9503,-1.7479,-14.308,-5.6306
+A,"Agricultura, ganadería, caza y silvicultura",Agro,351646.25,10.5613,-0.6581,10.5394,3.1231
+B,Pesca,Pesca,13888.25,10.5828,3.1836,24.2834,7.4526
+C,Explotación de minas y canteras,Minas y canteras,91769.0,11.9339,-6.5041,41.6601,3.3368
+D,Industria manufacturera,Industria,1208534.5,-2.8878,-3.0567,-11.2835,-6.5741
+E,"Electricidad, gas y agua","Electricidad, gas y agua",76476.0,1.797,0.627,4.2567,8.0211
+F,Construcción,Construcción,398315.0,0.969,0.7453,-8.299,-9.2677
+G,"Comercio mayorista, minorista y reparaciones",Comercio,1280760.0,-0.7422,-0.5594,-1.5176,10.5746
+H,Hoteles y restaurantes,Hoteles y restaurantes,313304.75,3.5345,-0.6107,10.7304,13.2585
+I,Transporte y comunicaciones,Transporte,539090.0,1.9748,-1.394,-1.4652,-7.3221
+J,Intermediación financiera,Finanzas,137161.0,13.9894,-3.1477,12.4253,-12.4593
+K,"Actividades inmobiliarias, empresariales y de alquiler",Inmobiliarias,954092.25,1.7211,-0.8337,16.9869,-1.2001
+M,Enseñanza,Enseñanza,529817.0,0.2129,0.4487,11.2927,9.9386
+N,Servicios sociales y de salud,Salud,367437.0,0.1605,0.0063,7.6527,9.397
+O,"Otros servicios comunitarios, sociales y personales",Otros servicios,379125.25,0.6017,-1.5489,-14.5939,-6.0104

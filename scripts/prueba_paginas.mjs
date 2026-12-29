@@ -603,7 +603,7 @@ for (const [pg, pide] of Object.entries(SIN_CDN)) {
 await q.send("Network.setBlockedURLs", {urls: []});
 const tecla = async k => {
   for (const type of ["keyDown", "keyUp"])
-    await q.send("Input.dispatchKeyEvent", {type, key: k, code: k, windowsVirtualKeyCode: {Enter: 13, Escape: 27, ArrowDown: 40, Tab: 9}[k], ...(k === "Enter" && type === "keyDown" ? {text: "\r"} : {})});
+    await q.send("Input.dispatchKeyEvent", {type, key: k, code: k, windowsVirtualKeyCode: {Enter: 13, Escape: 27, ArrowDown: 40, ArrowUp: 38, End: 35, Home: 36, Tab: 9}[k], ...(k === "Enter" && type === "keyDown" ? {text: "\r"} : {})});
   await espera(300);
 };
 const enFoco = () => q.eval("(document.activeElement.id || '') + '|' + document.activeElement.textContent.trim().slice(0, 30)");
@@ -673,27 +673,26 @@ if (!(await q.eval(`!!document.getElementById("f-ant-bases")?.offsetParent`))) p
 // La portada (Fase 2, paso 2): los doce datos destacados con su cifra y su texto, y el buscador, que encuentra una provincia. Desde noviembre
 // de 2026 arranca compacto, se abre con el foco y Escape lo cierra
 await q.ir(B + "index.html", 1000);
-// y desde el 28 de octubre de 2026 (D7), debajo de cada cifra del país, cómo cambia entre las provincias
-const destacados = await q.eval(`[...document.querySelectorAll(".destacado")].filter(a => a.querySelector(".c-num").textContent.trim() && a.querySelector(".c-txt").textContent.trim() && a.querySelector(".c-rango")?.textContent.trim()).length`);
-if (destacados !== 12) problemas.push(`index.html: ${destacados} de 12 datos destacados con su cifra y su texto de apoyo`);
-// y desde el 27 de noviembre de 2026 (tarjetas como las de Rutas comerciales y Migración interna): cada cifra con su emoji, sin texto (va en ::before y no
-// suma una familia), anillos solo con una parte entre 0 y 100, y filas con nombre, valor y barra donde no queda la frase
-const tarjetasDest = JSON.parse(await q.eval(`JSON.stringify((() => { const d = [...document.querySelectorAll(".destacado")];
-  return {ico: d.filter(a => { const i = a.querySelector(".c-num > .c-ico"); return i && i.dataset.e && !i.textContent.trim(); }).length,
-    anillos: d.filter(a => a.querySelector(".c-ico.anillo circle.v")).length, filas: d.filter(a => a.querySelector(".c-rango.con-filas")).length,
-    malas: d.filter(a => a.querySelector(".c-rango.con-filas")).filter(a => { const f = [...a.querySelectorAll(".c-fila")];
-      return !a.querySelector(".c-filas-tit")?.textContent.trim() || f.length < 2 || f.some(x => !x.querySelector(".c-fila-n").textContent.trim() || !/\\d/.test(x.querySelector(".c-fila-x").textContent) || !x.querySelector(".c-fila-b i")); })
-      .map(a => a.dataset.clave)}; })())`));
-if (tarjetasDest.ico !== 12 || tarjetasDest.anillos < 1 || tarjetasDest.filas < 8 || tarjetasDest.malas.length)
-  problemas.push(`index.html: datos destacados sin su emoji, sin anillos o sin sus filas (${JSON.stringify(tarjetasDest)})`);
+// desde el 28 de diciembre de 2026 (portada opción B, diseño del autor), cada ficha con sus cinco lugares: el tema y la fecha, la pregunta, la cifra, el
+// contexto y un pie con su gráfico chico, según los datos que tiene (tendencia, rango, barras o partes). Sin emojis ni anillos
+const fichasDest = JSON.parse(await q.eval(`JSON.stringify((() => { const d = [...document.querySelectorAll(".pb-dato")], tipos = {}, mal = [];
+  d.forEach(a => { const falta = [".pb-dato__fecha", ".pb-dato__preg", ".pb-dato__cifra", ".pb-dato__ctx", ".pb-pie__tit"].filter(s => !a.querySelector(s)?.textContent.trim());
+    const pie = a.querySelector(".pb-pie"), tipo = [...pie.classList].find(c => c.startsWith("pb-pie--")) || "sin gráfico", b = pie.querySelectorAll("b");
+    const graf = {"pb-pie--tendencia": "svg[aria-label] .pb-tend__linea", "pb-pie--rango": ".pb-rango[aria-label] .pb-rango__med", "pb-pie--barras": ".pb-barra + .pb-barra", "pb-pie--partes": ".pb-partes[aria-label] i + i"}[tipo];
+    tipos[tipo] = (tipos[tipo] || 0) + 1;
+    if (falta.length || !graf || !pie.querySelector(graf) || b.length < 2 || [...b].some(x => !/\\d/.test(x.textContent))) mal.push(a.dataset.clave + " (" + tipo + (falta.length ? ", sin " + falta : "") + ")");
+    const c = a.getBoundingClientRect(); if ([...a.querySelectorAll("*")].some(x => x.getBoundingClientRect().right > c.right - 19)) mal.push(a.dataset.clave + " se pasa de su ficha"); });
+  return {n: d.length, tipos, mal, viejos: document.querySelectorAll(".destacados .c-ico, .destacados .anillo").length}; })())`));
+if (fichasDest.n !== 12 || fichasDest.mal.length || fichasDest.viejos || Object.keys(fichasDest.tipos).length !== 4)
+  problemas.push(`index.html: datos destacados sin alguno de sus cinco lugares o sin su gráfico (${JSON.stringify(fichasDest)})`);
 // de a cuatro en 1280 píxeles (6 y 10 de noviembre de 2026): se ven cuatro, con las cifras a la misma altura, los controles los cambian, no pasan solos, y en el bloque hay hasta
-// cuatro tamaños de letra y dos familias. La cifra va sola en su línea, sin la unidad
-const carrusel = () => q.eval(`(() => { const p = document.getElementById("destacados"), d = [...p.querySelectorAll(".destacado")], r = p.getBoundingClientRect(), paso = d[1].offsetLeft - d[0].offsetLeft;
+// seis tamaños de letra (los del diseño del 28 de diciembre de 2026, con el título y los botones) y dos familias. La cifra va sola en su línea, sin la unidad
+const carrusel = () => q.eval(`(() => { const p = document.getElementById("destacados"), d = [...p.querySelectorAll(".pb-dato")], r = p.getBoundingClientRect(), paso = d[1].offsetLeft - d[0].offsetLeft;
   const vis = d.filter(a => { const b = a.getBoundingClientRect(); return b.left >= r.left - 2 && b.right <= r.right + 2; });
   return {vis: vis.length, actual: [...document.querySelectorAll(".dest-punto")].findIndex(b => b.getAttribute("aria-current") === "true"), foco: d.filter(a => a.tabIndex === 0).length,
-    pos: Math.round(p.scrollLeft / paso), cuenta: document.getElementById("dest-cuenta").textContent, alturas: new Set(vis.map(a => Math.round(a.querySelector(".c-num").getBoundingClientRect().top))).size}; })()`);
+    pos: Math.round(p.scrollLeft / paso), cuenta: document.getElementById("dest-cuenta").textContent, alturas: new Set(vis.map(a => Math.round(a.querySelector(".pb-dato__cifra").getBoundingClientRect().top))).size}; })()`);
 const c0 = await carrusel();
-if (c0.vis !== 4 || c0.actual !== 0 || c0.foco !== 4 || c0.alturas !== 1) problemas.push(`index.html: el carrusel de datos destacados no arranca con cuatro datos a la vista y las cifras parejas (${JSON.stringify(c0)})`);
+if (c0.vis !== 4 || c0.cuenta !== "1 de 3" || c0.actual !== 0 || c0.foco !== 4 || c0.alturas !== 1) problemas.push(`index.html: el carrusel de datos destacados no arranca con cuatro datos a la vista y las cifras parejas (${JSON.stringify(c0)})`);
 await q.eval(`document.querySelector(".dest-sig").click()`);
 await espera(450);
 const c1 = await carrusel();
@@ -711,24 +710,43 @@ if ((await carrusel()).actual !== 0) problemas.push("index.html: el carrusel de 
 const letra = JSON.parse(await q.eval(`(() => { const t = new Set(), f = new Set(), w = document.createTreeWalker(document.querySelector(".destacados"), NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) { if (!n.textContent.trim() || n.parentElement.closest(".solo-lector")) continue; const c = getComputedStyle(n.parentElement); t.add(c.fontSize); f.add(c.fontFamily.split(",")[0]); }
   return JSON.stringify({t: [...t], f: [...f]}); })()`));
-if (letra.t.length > 4 || letra.f.length > 2) problemas.push(`index.html: datos destacados con ${letra.t.length} tamaños y ${letra.f.length} familias: ${letra.t} ${letra.f}`);
-const cifraSola = await q.eval(`[...document.querySelectorAll(".destacado .c-num")].filter(n => /[a-zñáéíóú]/i.test(n.textContent.replace(/ (mil millones|millones|mil)$/, ""))).map(n => n.textContent).join(", ")`);
+if (letra.t.length > 6 || letra.f.length > 2) problemas.push(`index.html: datos destacados con ${letra.t.length} tamaños y ${letra.f.length} familias: ${letra.t} ${letra.f}`);
+const cifraSola = await q.eval(`[...document.querySelectorAll(".pb-dato__cifra")].filter(n => /[a-zñáéíóú]/i.test(n.textContent.replace(/ (mil millones|millones|mil)$/, ""))).map(n => n.textContent).join(", ")`);
 if (cifraSola) problemas.push(`index.html: dato destacado con la unidad pegada a la cifra: ${cifraSola}`);
-if ((await q.eval(`(() => { const a = document.querySelector(".destacados .dest-carrusel ~ .dest-todos a"); return a ? a.getAttribute("href") + "|" + a.textContent.trim() : ""; })()`)) !== "datos-destacados|Ver todos los datos destacados")
+if ((await q.eval(`(() => { const a = document.querySelector(".destacados #destacados ~ a.pb-enlace, .destacados #destacados ~ * a.pb-enlace"); return a ? a.getAttribute("href") + "|" + a.textContent.trim() : ""; })()`)) !== "datos-destacados|Ver todos los datos destacados")
   problemas.push('index.html: falta "Ver todos los datos destacados" debajo del carrusel');
-// en "Explorá la Argentina por tema" el enlace de cada tema cubre el tema entero, también donde hay subtemas, y cada subtema sigue con su enlace
-const temasMal = await q.eval(`[...document.querySelectorAll("#secciones .tg-item")].map(i => { const r = i.getBoundingClientRect(), l = i.querySelector(".tg-link"), f = getComputedStyle(l, "::after");
-  const t = i.querySelector("b").textContent;
-  scrollTo(0, scrollY + r.top - 200); const r2 = i.getBoundingClientRect();
-  const alBorde = [[r2.left + 2, r2.top + 2], [r2.right - 2, r2.bottom - 2]].every(([x, y]) => { const e = document.elementFromPoint(x, y); return e === l || e?.closest(".tg-link") === l; });
-  const subs = [...i.querySelectorAll(".tg-subs a")].every(a => { const b = a.getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === a; });
-  return (f.position !== "absolute" || !alBorde) ? t + ": el enlace no cubre el tema" : !subs ? t + ": un subtema no se puede tocar" : ""; }).filter(Boolean).join(", ")`);
-if (temasMal) problemas.push(`index.html: ${temasMal}`);
-// una sola grilla en la portada (2 de diciembre de 2026, revisión "bloque contra bloque", decisión del autor): Explorá y Herramientas empiezan sus
-// columnas donde las tarjetas de los datos destacados, y Herramientas va sin el rótulo (modelo 3, paneles grises)
+// "Explorá la Argentina por tema" (28 de diciembre de 2026): cinco pestañas, un tema a la vista y los 15 enlaces siempre en la página. Las flechas pasan de
+// tema con el foco, Tab entra al detalle y un enlace de los menús ("./#tg-economia") abre el suyo
+const temas = () => q.eval(`(() => { const tabs = [...document.querySelectorAll('.pb-temas [role="tab"]')], pan = [...document.querySelectorAll('.pb-temas [role="tabpanel"]')], vis = pan.filter(p => p.getBoundingClientRect().height);
+  return {tabs: tabs.length, elegido: tabs.findIndex(b => b.getAttribute("aria-selected") === "true"), paradas: tabs.filter(b => b.tabIndex === 0).length, vis: vis.map(p => pan.indexOf(p)).join(), enlaces: document.querySelectorAll(".pb-temas a.pb-item[href]").length,
+    foco: tabs.indexOf(document.activeElement), casan: tabs.every((b, i) => b.getAttribute("aria-controls") === pan[i].id && pan[i].getAttribute("aria-labelledby") === b.id)}; })()`);
+const enTema = (e, i) => e.tabs === 5 && e.casan && e.enlaces === 15 && e.elegido === i && e.vis === String(i) && e.paradas === 1;
+let te = await temas();
+if (!enTema(te, 0)) problemas.push(`index.html: los temas no arrancan con el primero elegido y los 15 enlaces (${JSON.stringify(te)})`);
+await q.send("Emulation.setFocusEmulationEnabled", {enabled: true});
+await q.eval(`document.querySelector('.pb-temas [role="tab"]').focus()`);
+for (const [t, i] of [["ArrowDown", 1], ["ArrowDown", 2], ["ArrowUp", 1], ["End", 4], ["ArrowDown", 0], ["ArrowUp", 4], ["Home", 0]]) {
+  await tecla(t); te = await temas();
+  if (!enTema(te, i) || te.foco !== i) problemas.push(`index.html: ${t} en los temas no lleva al ${i + 1}.º (${JSON.stringify(te)})`);
+}
+await tecla("Tab");
+if (!(await q.eval(`!!document.activeElement.closest('[role="tabpanel"]')`))) problemas.push(`index.html: Tab no pasa de los temas a sus enlaces (${await enFoco()})`);
+await q.send("Emulation.setFocusEmulationEnabled", {enabled: false});
+await q.eval(`document.querySelectorAll('.pb-temas [role="tab"]')[3].click()`); te = await temas();
+if (!enTema(te, 3)) problemas.push(`index.html: tocar un tema no lo abre (${JSON.stringify(te)})`);
+await q.eval(`location.hash = "tg-economia"`); await espera(300); te = await temas();
+const alaVista = await q.eval(`(() => { const r = document.querySelector(".pb-temas").getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })()`);
+if (!enTema(te, 1) || !alaVista) problemas.push(`index.html: #tg-economia no abre su tema (${JSON.stringify(te)}, a la vista: ${alaVista})`);
+await q.ir(B + "index.html#tg-estado", 1000); te = await temas();
+if (!enTema(te, 2)) problemas.push(`index.html: entrar con #tg-estado no abre su tema (${JSON.stringify(te)})`);
+await q.ir(B + "index.html", 1000);
+// una sola grilla en la portada (2 de diciembre de 2026, revisión "bloque contra bloque", decisión del autor): Herramientas empieza sus
+// columnas donde los datos destacados y va sin el rótulo, y desde el 28 de diciembre de 2026 el bloque de los temas va de punta a punta de esa grilla
 const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width).map(e => Math.round(e.getBoundingClientRect().left)))].filter(x => x >= 0).sort((a, b) => a - b);
-  const d = L(".destacado").slice(0, 4).join(","), e = L("#secciones .tg").join(","), h = L("#herramientas-grid .herr").join(","), herr = [...document.querySelectorAll("#herramientas-grid .herr")], mal = [];
-  if (e !== d) mal.push("Explorá en " + e + " y los datos destacados en " + d);
+  const d = L(".pb-dato").filter(x => x < innerWidth).slice(0, 4).join(","), h = L("#herramientas-grid .pb-herr").join(","), herr = [...document.querySelectorAll("#herramientas-grid .pb-herr")], mal = [];
+  const borde = s => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round(r.left) + " a " + Math.round(r.right); };
+  if (borde(".pb-temas") !== borde("#herramientas-grid")) mal.push("Explorá de " + borde(".pb-temas") + " y Herramientas de " + borde("#herramientas-grid"));
+  if (herr.length !== 8 || document.querySelectorAll("#art-grid-home .pb-historia").length !== 6) mal.push("no son ocho herramientas y seis historias");
   if (h !== d) mal.push("Herramientas en " + h + " y los datos destacados en " + d);
   // sin la lista de Provincias (3 de diciembre de 2026, pedido del autor: "ya está en el mapa, queda muy redundante"): a cada provincia se
   // llega desde el mapa y, con el teclado, desde el menú Provincias de la barra
@@ -736,29 +754,38 @@ const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.qu
   // tarjetas balanceadas (pedido del autor del 2 de diciembre de 2026): en cada bloque, las de una misma fila miden lo mismo (2 píxeles de margen)
   const fila = sel => { const g = {}; [...document.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width && r.left >= 0 && r.right <= innerWidth)
     .forEach(r => { const t = Math.round(r.top + scrollY); (g[t] = g[t] || []).push(r.height); }); return Object.values(g).some(hs => Math.max(...hs) - Math.min(...hs) > 2); };
-  for (const [n, sel] of [["Datos destacados", ".destacado"], ["Historias", "#art-grid-home .art-card"], ["Herramientas", "#herramientas-grid .herr"]])
+  for (const [n, sel] of [["Datos destacados", ".pb-dato"], ["Historias", "#art-grid-home .pb-historia"], ["Herramientas", "#herramientas-grid .pb-herr"]])
     if (fila(sel)) mal.push(n + " con tarjetas de distinto alto en una fila");
-  // Explorá, desde el quinto grupo (Cultura y deportes, 12 de diciembre de 2026): un grupo puede ir debajo de otro en la misma columna, así que lo
-  // parejo es dónde termina cada columna: en cada fila de columnas, la última tarjeta de cada una termina a la misma altura (2 píxeles de margen)
-  { const g = {}; [...document.querySelectorAll("#secciones .tg-col")].filter(c => c.getBoundingClientRect().width).forEach(c => {
-      const t = Math.round(c.getBoundingClientRect().top + scrollY), u = [...c.querySelectorAll(".tg")].pop();
-      if (u) (g[t] = g[t] || []).push(u.getBoundingClientRect().bottom); });
-    if (Object.values(g).some(bs => Math.max(...bs) - Math.min(...bs) > 2)) mal.push("Explorá con columnas que terminan a distinta altura"); }
-  // el texto sobre el gris de los paneles, con 4,5 a 1 de contraste (el azul daba 4,37: los nombres van en azul hondo)
-  const lum = c => c.match(/[\\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
-  const fondoDe = e => { for (let x = e; x; x = x.parentElement) { const f = getComputedStyle(x).backgroundColor; if (f !== "rgba(0, 0, 0, 0)") return f; } return "rgb(255, 255, 255)"; };
-  const bajos = [...document.querySelectorAll("#secciones .tg *, #herramientas-grid *, #art-grid-home *, .destacado *")]
-    .filter(e => e.getBoundingClientRect().width && [...e.childNodes].some(t => t.nodeType === 3 && t.textContent.trim()))
-    .filter(e => { const cs = getComputedStyle(e); if (parseFloat(cs.fontSize) >= 24) return false; const a = lum(cs.color), b = lum(fondoDe(e)); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 4.5; });
-  if (bajos.length) mal.push("texto con poco contraste sobre el gris: " + [...new Set(bajos.map(e => e.getAttribute("class") || e.tagName))].slice(0, 4).join(", "));
-  if (herr.some(a => { const t = a.querySelector(".sec-tipo"); return t && getComputedStyle(t).display !== "none"; })) mal.push("Herramientas con el rótulo");
+  if (herr.some(a => /^herramienta$/i.test(a.firstElementChild.nextElementSibling?.textContent.trim() || ""))) mal.push("Herramientas con el rótulo");
   // sin subtemas en Explorá (pedido del autor del 2 de diciembre de 2026): siguen en los menús y en el pie
-  if (document.querySelector("#secciones .tg-subs, #secciones .tg-item a + a")) mal.push("Explorá con subtemas");
+  if (document.querySelector("#secciones .pb-item a, #secciones .pb-item + small")) mal.push("Explorá con subtemas");
   return mal.join(", "); })()`);
 if (grilla) problemas.push(`index.html en 1280 píxeles: ${grilla}`);
+// el texto de los cuatro bloques con 4,5 a 1 de contraste (3 a 1 desde 24 píxeles). Desde el 28 de diciembre de 2026 el fondo de los temas es un vidrio sobre
+// un degradé: el color de atrás se lee en una captura sin el texto, en el peor punto de cada renglón, y no en los estilos
+const contraste = async () => {
+  const caja = JSON.parse(await q.eval(`JSON.stringify((() => { const s = document.createElement("style"); s.id = "sin-texto"; s.textContent = ".pb *{transition:none!important}body::after{display:none!important}"; document.head.append(s);
+    const r = [], w = document.createTreeWalker(document.querySelector(".pb"), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const p = n.parentElement; if (!n.textContent.trim() || p.closest(".solo-lector, svg")) continue;
+      const g = document.createRange(); g.selectNodeContents(n); const c = getComputedStyle(p); for (const b of g.getClientRects()) if (b.width > 1 && b.left >= 0 && b.right <= innerWidth) r.push([b.left, b.top + scrollY, b.width, b.height, c.color, parseFloat(c.fontSize), n.textContent.trim().slice(0, 30)]); }
+    s.textContent += ".pb *{color:transparent!important}"; return {r, h: document.documentElement.scrollHeight, w: innerWidth}; })())`));
+  const {data} = await q.send("Page.captureScreenshot", {format: "png", captureBeyondViewport: true, clip: {x: 0, y: 0, width: caja.w, height: caja.h, scale: 1}});
+  return q.eval(`(async () => { const c = ${JSON.stringify(caja)}, im = new Image(); im.src = "data:image/png;base64,${data}"; await im.decode(); document.getElementById("sin-texto").remove();
+    const l = document.createElement("canvas"); l.width = im.width; l.height = im.height; const x = l.getContext("2d", {willReadFrequently: true}); x.drawImage(im, 0, 0);
+    const lum = v => v.slice(0, 3).map(a => { a /= 255; return a <= .03928 ? a / 12.92 : ((a + .055) / 1.055) ** 2.4; }).reduce((a, b, i) => a + b * [.2126, .7152, .0722][i], 0), mal = new Set();
+    for (const [a, b, w, h, col, t, txt] of c.r) { const d = x.getImageData(a, b, Math.max(1, w), Math.max(1, h)).data, f = lum(col.match(/[\\d.]+/g).map(Number)); let peor = 99;
+      for (let i = 0; i < d.length; i += 28) { const g = lum([d[i], d[i + 1], d[i + 2]]); peor = Math.min(peor, (Math.max(f, g) + .05) / (Math.min(f, g) + .05)); }
+      if (peor < (t >= 24 ? 3 : 4.5)) mal.add(txt + " " + peor.toFixed(2)); }
+    return c.r.length < 60 ? "se leyeron solo " + c.r.length + " textos" : [...mal].join(", "); })()`);
+};
+await q.eval("scrollTo(0, 0)");
+for (const i of [0, 1, 2, 3, 4]) {
+  await q.eval(`document.querySelectorAll('.pb-temas [role="tab"]')[${i}].click()`);
+  const c = await contraste();
+  if (c) problemas.push(`index.html: texto con poco contraste con el tema ${i + 1} abierto: ${c}`);
+}
 await q.eval("scrollTo(0, 0)");
 // la bajada de cada artículo va en su tarjeta solo en la lista de Artículos, no en la portada (paso 4)
-if (await q.eval(`document.querySelectorAll("#art-grid-home .art-dek").length`)) problemas.push("index.html: las tarjetas de artículos llevan bajada (va solo en Artículos)");
+if (await q.eval(`document.querySelectorAll("#art-grid-home .art-dek, #art-grid-home .art-resp").length`)) problemas.push("index.html: las tarjetas de artículos llevan bajada (va solo en Artículos)");
 // sin ventana, Chrome no avisa que el campo recibió el foco si la pestaña no está al frente: se lo simula mientras se prueba el buscador
 await q.send("Emulation.setFocusEmulationEnabled", {enabled: true});
 // un solo buscador a la vista (1 de diciembre de 2026, decisión del autor): desde 1081 píxeles la lupa de la barra ya es un campo y el de la
