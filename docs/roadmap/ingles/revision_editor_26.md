@@ -23,7 +23,7 @@ Los rótulos cortos de la matriz y de la regresión se escribieron después de l
 - "Government support" es la ayuda que da un gobierno, y "Budget support", la que recibe un presupuesto. Van "Backed government in Congress" y "Backed budget in Congress".
 - "Older people per 100" perdía el denominador. Va "Old-age dependency ratio", como en Población.
 
-También se aplicaron los que se entendían mal al cortarse (cobertura, salario, cargos provinciales, nacidos en otra provincia, AUH), los del glosario ("Investment per student", "Households, unmet basic needs"), "first round of the presidential election" y casi todos los de gusto. Quedan tres nombres nuevos: "Internet connections", "Internet speed" y "Enrolled in secondary school".
+También se aplicaron los que se entendían mal al cortarse (cobertura, salario, cargos provinciales, nacidos en otra provincia, AUH), los del glosario ("Investment per student", "Households, unmet basic needs"), "first round of the presidential election" en la participación ("first-round presidential vote" en el voto al oficialismo, para que entre en el eje) y casi todos los de gusto. Quedan tres nombres nuevos: "Internet connections", "Internet speed" y "Enrolled in secondary school".
 
 No se aplicaron "three-year average" (el castellano dice "promedio 3 años", y la prueba compara las cifras de los dos idiomas) ni "ATN Treasury contributions" (perdía "per resident").
 
