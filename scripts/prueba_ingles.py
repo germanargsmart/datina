@@ -305,9 +305,19 @@ def controles(problemas):
             otro_sitio = tmp / f"sitio_{pid}"
             (otro_sitio / "datos").mkdir(parents=True)
             d = json.loads((SITIO / "datos" / archivo).read_text(encoding="utf-8"))
-            d["preguntas"][0][2] += " (otra redacción)"
+
+            def otra(v):  # cambia el primer texto con inglés que encuentra, sirva a la herramienta que sirva
+                for k, x in v.items() if isinstance(v, dict) else enumerate(v):
+                    if isinstance(x, str) and x in T["datos"]:
+                        v[k] = x + " (otra redacción)"
+                        return True
+                    if isinstance(x, (dict, list)) and otra(x):
+                        return True
+                return False
+            if not otra(d):
+                problemas.append(f"{pid}: la prueba no encontró un texto de los datos para cambiar")
             (otro_sitio / "datos" / archivo).write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
-            una = next(k for k in T["datos"] if k in json.dumps(json.loads((SITIO / "datos" / archivo).read_text(encoding="utf-8")), ensure_ascii=False))
+            una = next(k for k in ingles._datos_en(pid, conf, T, SITIO, set()) if k in T["datos"])
             sin_una = {**T, "datos": {k: v for k, v in T["datos"].items() if k != una}}
             casos = [("un texto de los datos que cambió", lambda: ingles._herramienta(pid, conf, T, otro_sitio, set()), "otra redacción"),
                      ("un texto de los datos sin inglés", lambda: ingles._herramienta(pid, conf, sin_una, SITIO, set()), una)]
@@ -315,8 +325,8 @@ def controles(problemas):
             for nombre, cambio, dice in [
                     ("una clave de menos", lambda x: re.sub(r"\n\s*cargados: [^\n]*", "", x, count=1), "cargados: sin inglés"),
                     ("una clave de más", lambda x: x.replace("cargados:", "de_mas: 1, cargados:", 1), "de_mas"),
-                    ("una función que pide más datos", lambda x: x.replace("kCambio: a =>", "kCambio: (a, b) =>", 1).replace("argentina: a =>", "argentina: (a, b) =>", 1), "pide 2 datos"),
-                    ("una lista más corta", lambda x: re.sub(r'(columnas: \[)"Survey", ', r"\1", x, count=1), "tiene 4 y no 5"),
+                    ("una función que pide más datos", lambda x: re.sub(r"(\n    \w+: )(\w+) =>", r"\1(\2, de_mas) =>", x, count=1), "pide 2 datos"),
+                    ("una lista más corta", lambda x: re.sub(r'(\n    \w+: \[)"[^"]*", ', r"\1", x, count=1), " y no "),
                     ("el archivo del inglés que falta", None, f"falta scripts/en/herramientas/{prog}.js")]:
                 carpeta = tmp / f"en_{pid}_{len(casos)}"
                 (carpeta / "herramientas").mkdir(parents=True)
