@@ -2076,7 +2076,8 @@ def cyb_resumen():
     t, u, x = cafe_yerba.set_index("anio"), CYB_ULT, yerba_exportacion.set_index("anio").millones_kg
     prom = lambda s, a: float(s.loc[a - 2:a].mean())
     # el mismo café en grano verde, con las equivalencias de la Organización Internacional del Café: 1,19 el tostado y 2,6 el soluble (y las preparaciones, como si lo fueran)
-    verde = sum(cyb_neto[p] * k for p, k in (("café verde", 1), ("café tostado", 1.19), ("café soluble", 2.6), ("preparaciones de café", 2.6))) / t.poblacion
+    verde_sin = sum(cyb_neto[p] * k for p, k in (("café verde", 1), ("café tostado", 1.19), ("café soluble", 2.6))) / t.poblacion
+    verde = verde_sin + cyb_neto["preparaciones de café"] * 2.6 / t.poblacion
     pa, o = yerba_paises.set_index("pais"), origen_yerba_cafe[origen_yerba_cafe.producto == "Café"]
     imp = cyb_imp[(cyb_imp.anio == u) & cyb_imp.es_yerba]
     imp_p = imp.groupby("pais").kg.sum().sort_values(ascending=False)
@@ -2088,6 +2089,7 @@ def cyb_resumen():
             "p0_ini": u - 22, "p0_fin": u - 20, "p1_ini": u - 2, "cafe_p0": round(prom(t.cafe_kg_por_habitante, u - 20), 2), "cafe_p1": round(prom(t.cafe_kg_por_habitante, u), 2),
             "cafe_var": r1((prom(t.cafe_kg_por_habitante, u) / prom(t.cafe_kg_por_habitante, u - 20) - 1) * 100),
             "cafe_verde_var": r1((prom(verde, u) / prom(verde, u - 20) - 1) * 100),
+            "cafe_verde_sin_var": r1((prom(verde_sin, u) / prom(verde_sin, u - 20) - 1) * 100),
             "cafe_sin_prep": round(float((cyb_neto.sum(axis=1) - cyb_neto["preparaciones de café"])[u] / t.poblacion[u]), 2),
             "yerba_imp_pct": r1(imp[imp.producto == "yerba elaborada"].kg.sum() / 1e6 / t.yerba_millones_kg[u] * 100),
             "hoja_anio": CYB_HOJA, "misiones": round(float(h["Misiones"])), "corrientes": 100 - round(float(h["Misiones"])),

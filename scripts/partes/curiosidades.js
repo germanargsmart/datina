@@ -28,8 +28,8 @@ textosParte({
   "vino-nota": `Despachos de vino al mercado interno informados por el Instituto Nacional de Vitivinicultura. La provincia es la de origen del vino, no la del lugar donde se consume.`,
   "yerba-nota": `Yerba: lo que despachan los molinos al mercado interno. Café: lo importado menos lo exportado, en los kilos con que pasa por la aduana: verde, tostado, soluble y preparaciones a base de café, que pueden traer azúcar o leche. ` +
     `Sin las preparaciones, el café de ${CY.anio} baja a ${n2(CY.cafe_sin_prep)} kilos por persona. No es exactamente lo que se toma: una parte puede quedar guardada de un año al otro. ` +
-    `Un kilo de café y uno de yerba no rinden la misma cantidad de tazas. Pasado a grano verde con las equivalencias de la Organización Internacional del Café, el café por persona ` +
-    `${CY.cafe_verde_var < 0 ? "bajó" : "subió"} ${pct(Math.abs(CY.cafe_verde_var))} en esos veinte años. En kilos ${CY.cafe_var < 0 ? "bajó" : "subió"} ${pct(Math.abs(CY.cafe_var))}. ` +
+    `Un kilo de café y uno de yerba no rinden la misma cantidad de tazas. Pasado a grano verde con las equivalencias de la Organización Internacional del Café, y con las preparaciones contadas como soluble, el café por persona ` +
+    `${CY.cafe_verde_var < 0 ? "bajó" : "subió"} ${pct(Math.abs(CY.cafe_verde_var))} en esos veinte años. Sin las preparaciones, ${CY.cafe_verde_sin_var < 0 ? "bajó" : "subió"} ${pct(Math.abs(CY.cafe_verde_sin_var))}. En kilos, sin pasarlo a grano verde y con las preparaciones, ${CY.cafe_var < 0 ? "bajó" : "subió"} ${pct(Math.abs(CY.cafe_var))}. ` +
     `El Instituto Nacional de la Yerba Mate no aclara si su cifra incluye la yerba que se importa ya elaborada, que en ${CY.anio} equivale al ${pct(CY.yerba_imp_pct)} de lo despachado. ` +
     `La población anterior a 2022 es la que el INDEC estimaba antes del último censo.`,
   "origen-cafe-yerba-nota": `La hoja verde se cuenta donde se cosecha. El Instituto Nacional de la Yerba Mate publica otro reparto, con más peso de Corrientes, porque cuenta la hoja donde se seca. ` +

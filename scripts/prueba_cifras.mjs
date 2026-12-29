@@ -21,6 +21,8 @@ const PAIS = "el gráfico y «Ver tabla» muestran cada provincia, y el valor de
 const TOTAL = "el gráfico y «Ver tabla» muestran cada provincia, y el total del país, que contesta la pregunta, va en el texto";
 // ficha -> motivo. Solo fichas cuya cifra destacada es, a propósito, un dato que no está escrito en la vista inicial
 const EXCEPCIONES = {
+  // la yerba (29 de diciembre de 2026)
+  "f-origen-cafe-yerba": "el gráfico y «Ver tabla» muestran la parte de cada departamento, y la de Misiones, que contesta la pregunta y sale de sumarlos, va en el texto",
   "f-envejecimiento": "el gráfico y «Ver tabla» muestran cada provincia en los dos años, y el valor del país, que contesta la pregunta, va en el texto",
   "f-pensiones-invalidez": "el mapa y «Ver tabla» muestran cada provincia, y el valor del país cada 1.000 habitantes, que contesta la pregunta, va en el texto",
   // la superficie protegida (24 de noviembre de 2026, decisión del autor)
