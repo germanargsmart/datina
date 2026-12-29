@@ -284,13 +284,13 @@ if (formCorreo) {
   const gracias = document.getElementById("correo-gracias"), t0 = Date.now();
   const q = new URLSearchParams(location.search);
   const ficha = /^f-[\w-]{1,100}$/.test(q.get("ficha") || "") ? q.get("ficha") : "", pregunta = ficha ? (q.get("p") || "").slice(0, 300) : "";
-  if (ficha) { aviso.textContent = `Avisás de un error en esta ficha: ${pregunta || ficha}`; aviso.hidden = false; }
+  if (ficha) { aviso.textContent = `${tr("Avisás de un error en esta ficha:")} ${pregunta || ficha}`; aviso.hidden = false; }
   const campo = n => String(new FormData(formCorreo).get(n) || "").trim();
   const armar = () => {
     const nom = campo("nombre").replace(/\s+/g, " ");
     // el correo va al pie del mensaje: es el que pone quien escribe, aunque mande el mensaje desde otra cuenta
-    return {asunto: ficha ? `Error en un dato: ${pregunta || ficha}` : `Contacto desde Datina${nom ? ": " + nom : ""}`,
-      cuerpo: [ficha ? `Ficha: ${ficha}` : "", campo("mensaje"), "", nom, campo("correo")].filter((x, i) => x || i === 2).join("\n").trim()};
+    return {asunto: ficha ? `${tr("Error en un dato:")} ${pregunta || ficha}` : `${tr("Contacto desde Datina")}${nom ? ": " + nom : ""}`,
+      cuerpo: [ficha ? `${tr("Ficha:")} ${ficha}` : "", campo("mensaje"), "", nom, campo("correo")].filter((x, i) => x || i === 2).join("\n").trim()};
   };
   const aMano = () => {
     const {asunto, cuerpo} = armar();
@@ -298,12 +298,12 @@ if (formCorreo) {
     location.href = `mailto:${dir}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
     respaldo.hidden = false;
   };
-  const ERRORES = {mensaje_corto: "El mensaje es muy corto: contanos un poco más.", mensaje_largo: "El mensaje es demasiado largo.",
-    correo: "Revisá el correo: no parece una dirección.", demasiado_rapido: "Esperá un instante y tocá Enviar de nuevo."};
+  const ERRORES = {mensaje_corto: tr("El mensaje es muy corto: contanos un poco más."), mensaje_largo: tr("El mensaje es demasiado largo."),
+    correo: tr("Revisá el correo: no parece una dirección."), demasiado_rapido: tr("Esperá un instante y tocá Enviar de nuevo.")};
   formCorreo.hidden = false;
   formCorreo.addEventListener("submit", async ev => {
     ev.preventDefault();
-    boton.disabled = true; estado.textContent = "Enviando…";
+    boton.disabled = true; estado.textContent = tr("Enviando…");
     try {
       const r = await fetch("/api/contacto", {method: "POST", headers: {"Content-Type": "application/json"},
         body: JSON.stringify({mensaje: campo("mensaje"), correo: campo("correo"), nombre: campo("nombre"), ficha, pregunta, web: campo("web"), t: t0})});
@@ -315,14 +315,14 @@ if (formCorreo) {
   });
   formCorreo.querySelector("[data-copiar]").addEventListener("click", async ev => {
     const {asunto, cuerpo} = armar(), b = ev.currentTarget;
-    try { await navigator.clipboard.writeText(`Para: ${dir}\nAsunto: ${asunto}\n\n${cuerpo}`); b.textContent = "Mensaje copiado"; }
-    catch { b.textContent = "No se pudo copiar"; }
+    try { await navigator.clipboard.writeText(`${tr("Para:")} ${dir}\n${tr("Asunto:")} ${asunto}\n\n${cuerpo}`); b.textContent = tr("Mensaje copiado"); }
+    catch { b.textContent = tr("No se pudo copiar"); }
   });
 } else {
   // «Avisar de un error» en el pie de cada ficha (4 de diciembre de 2026): lleva a Contacto con la ficha ya identificada
   document.querySelectorAll("article.ficha[id] .pie").forEach(pie => {
     const f = pie.closest("article.ficha"), tit = (f.querySelector("h2")?.textContent || "").trim().slice(0, 200), a = document.createElement("a");
-    a.className = "aviso-error"; a.href = `/contacto?ficha=${encodeURIComponent(f.id)}&p=${encodeURIComponent(tit)}`; a.textContent = tr("Avisar de un error");
+    a.className = "aviso-error"; a.href = `/${IDIOMA === "en" ? "en/" : ""}contacto?ficha=${encodeURIComponent(f.id)}&p=${encodeURIComponent(tit)}`; a.textContent = tr("Avisar de un error");
     pie.appendChild(a);
   });
 }
@@ -3321,11 +3321,69 @@ Object.entries(OCDE_VISTA).forEach(([id, [g, propio, ks]]) => {
    Dispersión con recta de regresión, matriz de correlaciones y regresión múltiple.
    Inspirado en los exploradores regionales de la OCDE, Eurostat, Gapminder y el Atlas de Desarrollo Humano de Brasil.
    Todas las cuentas se hacen en el navegador. */
+// los textos de Cruces, en un solo lugar: scripts/en/partes/cruces.js los reemplaza en inglés, con las mismas claves. Los valores llegan ya escritos (con
+// su formato), y la fuerza de una relación sale siempre de fuerza(). "meta" da el nombre, la unidad, el tema, el período y la fuente de un indicador
+const CRUCES_TX = textosDe("cruces", {
+  meta: m => m,
+  nom: t => t,
+  corto: t => ({"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego", "Buenos Aires": "Bs. As."})[t] || t,
+  region: r => r,
+  pMenor: "menor a 0,001",
+  sinCero: t => t.replace("-0,0", "0,0"),
+  sinSeries: "No se pudieron cargar los datos de cada año.",
+  serieDesde: a => ` (serie desde ${a})`,
+  sugerencia: (a, b) => `${a} ${yE(b.toLowerCase())}`,
+  volverASumar: n => `Volver a sumar ${n}`,
+  fueraDe: ns => `Fuera del cálculo: ${lista(ns)}.`,
+  ultimo: "Último dato",
+  pausar: "Pausar",
+  reproducir: "Reproducir",
+  evolucion: a => `Ver la evolución desde ${a}`,
+  hastaCuatro: "Con 24 casos se pueden sumar hasta cuatro variables explicativas.",
+  dispersion: (x, y) => `Diagrama de dispersión de ${x} ${yE(y)} por provincia`,
+  eje: m => `${m.nombre}: ${m.unidad}`,
+  punto: (n, x, vx, y, vy, fuera) => `${n}. ${x}: ${vx}. ${y}: ${vy}. ${fuera ? "Fuera del cálculo: al elegirla, vuelve a sumarse" : "Al elegirla, sale del cálculo"}`,
+  recta: arriba => `${arriba ? "Por encima" : "Por debajo"} de la recta`,
+  tamano: "Tamaño: población",
+  pocas: "Hacen falta al menos cinco jurisdicciones con dato para calcular la relación.",
+  cifras: ["Jurisdicciones", "r de Pearson", "R²", "ρ de Spearman", "Valor p"],
+  logaritmo: (x, y) => `Calculado sobre el logaritmo de ${x && y ? "ambos ejes" : x ? "el eje horizontal" : "el eje vertical"}`,
+  // la lectura: la relación entre los dos indicadores, si puede deberse al azar, si unos pocos casos pesan mucho y si los períodos son distintos
+  relacion: (n, r, rTx, nula, x, y) => `Con ${n} jurisdicciones, la relación es ${fuerza(r)} y ` + (nula ? "no muestra una tendencia clara"
+    : `${r > 0 ? "positiva" : "negativa"}: las jurisdicciones con valores más altos en «${x}» tienden a tener valores ${r > 0 ? "más altos" : "más bajos"} en «${y}»`) + ` (r = ${rTx}). `,
+  azar: (claro, pTx) => claro ? `Es poco probable que una relación así aparezca solo por azar (valor p ${pTx}). `
+    : `Con tan pocos casos, una relación de este tamaño puede aparecer por azar (valor p ${pTx}), así que no alcanza para afirmar que existe. `,
+  rangos: rhoTx => `La correlación por rangos de Spearman es ${rhoTx}: la diferencia sugiere que unos pocos casos extremos o una forma no lineal pesan en el resultado. `,
+  mueve: (n, r2, r2Tx, cambia) => `${n} es la jurisdicción que más mueve la recta: sin ella, r sería ${r2Tx}${cambia ? ` y la relación pasaría a ser ${fuerza(r2)}` : ""}. `,
+  periodos: (x, y) => `Los datos no son del mismo período: ${x.nombre} es de ${x.periodo} ${yE(y.nombre)}, de ${y.periodo}. `,
+  delAnio: a => ` El gráfico muestra el año ${a}: los valores son de ese año y pueden diferir del último dato, que en algunos indicadores es un promedio de varios años.`,
+  masArriba: "Más arriba de lo que marca la recta",
+  masAbajo: "Más abajo de lo que marca la recta",
+  jurisdiccion: "Jurisdicción",
+  regionCol: "Región",
+  fueraCelda: " (fuera del cálculo)",
+  sinDato: "s/d",
+  fuentes: (x, y) => [x, y].map(m => `${m.nombre}: ${m.unidad}, ${m.periodo}. Fuente: ${m.fuente}.`).join(" "),
+  matriz: "Matriz de correlaciones entre los indicadores provinciales. Usá las flechas para pasar de una celda a otra y Enter para ver la dispersión de ese par",
+  celda: (a, b, rTx) => `${a} ${yE(b)}: r ${rTx}`,
+  celdaTip: (a, b, rTx, n, pTx) => `<b>${a}</b> ${yE(`<b>${b}</b>`)}<br>r = ${rTx}, ${n} jurisdicciones<br>valor p ${pTx}<br>Tocá para ver la dispersión`,
+  matrizNota: (n, sig, total, porAzar) => `Cada celda es la correlación de Pearson entre dos indicadores en las ${n} jurisdicciones incluidas. Va de −1, en rojo (cuando uno sube, el otro baja), a 1, en azul (cuando suben juntos). ` +
+    `En negrita, los pares con valor p menor a 0,05: son ${sig} de ${total}. Con tantos pares, unos ${porAzar} pueden dar significativos solo por azar: conviene mirar cada uno en la dispersión antes de sacar conclusiones. Tocá una celda para ver su dispersión.`,
+  elegiUna: "Elegí al menos una variable explicativa.",
+  sinModelo: "No se puede estimar el modelo con estas variables: hay muy pocos casos o dos variables miden casi lo mismo.",
+  multiCols: ["Variable", "Coeficiente estandarizado", "Intervalo del 95%", "Valor p", "VIF"],
+  intervalo: (lo, hi) => `${lo} a ${hi}`,
+  modelo: (n, k, r2, y, r2a, pTx) => `Con ${n} jurisdicciones, ${k === 1 ? "el modelo con la variable elegida reproduce" : `el modelo con las ${k} variables elegidas reproduce`} el ${r2}% de las diferencias entre provincias en «${y}» (R² ajustado ${r2a}, valor p del modelo ${pTx}). `,
+  // sig: [nombre, si es positiva] de cada variable que se distingue del azar. k: cuántas hay en el modelo
+  claras: (sig, k) => sig.length ? `${k > 1 ? "Si las demás variables quedan fijas, l" : "L"}${sig.length > 1 ? "as relaciones con" : "a relación con"} ${lista(sig.map(([n, pos]) => `«${n}» (${pos ? "positiva" : "negativa"})`))} ${sig.length > 1 ? "siguen siendo claras: es poco probable que se deban" : k > 1 ? "sigue siendo clara: es poco probable que se deba" : "es clara: es poco probable que se deba"} al azar. `
+    : `${k > 1 ? "Una vez que se tienen en cuenta las demás, ninguna variable muestra por sí sola" : "La variable elegida no muestra"} una relación que se pueda distinguir del azar. `,
+  vif: "Algunas variables explicativas se superponen mucho entre sí (VIF mayor a 5): sus coeficientes por separado no son confiables. ",
+  muchas: "Con tan pocos casos, más de tres variables explicativas vuelven inestable la estimación. ",
+});
 const CX = (() => {
-  const META = Object.fromEntries(R.cruces.map(m => [m.id, m]));
-  const FILAS = T.cruces_provincias;
+  const L = CRUCES_TX, IND = R.cruces.map(L.meta), META = Object.fromEntries(IND.map(m => [m.id, m]));
+  const FILAS = T.cruces_provincias.map(f => ({...f, territorio: L.nom(f.territorio)}));
   const COLOR_REGION = {CABA: tono("#18212B"), Pampeana: tono("#2C74B5"), NOA: tono("#B27A00"), NEA: tono("#C8102E"), Cuyo: tono("#7A4FA0"), Patagonia: tono("#74ACDF", "junto")};
-  const CORTO_PROV = {"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego", "Buenos Aires": "Bs. As."};
   const st = {x: "madres_adolescentes", y: "aprender_mat", fuera: new Set(), tam: false, logx: false, logy: false,
               my: "mortalidad_infantil", mx: ["madres_adolescentes", "empleo_privado"]};
   // estado compartible en el enlace: ?cx=...&cy=...&cf=02,94
@@ -3422,8 +3480,7 @@ const CX = (() => {
   /* ---- utilidades ---- */
   const fm = id => loc.format(`,.${META[id].dec}f`);
   const fr = v => loc.format(",.2f")(v);
-  const fp = p => p < .001 ? "menor a 0,001" : loc.format(",.3f")(p);
-  const corto = t => CORTO_PROV[t] || t;
+  const fp = p => p < .001 ? L.pMenor : loc.format(",.3f")(p);
   // Evolución en el tiempo: las series por año se bajan aparte, solo cuando alguien las pide
   const SR = R.cruces_series || {};
   let SER = null, cargando = null, reloj = null;
@@ -3433,7 +3490,7 @@ const CX = (() => {
   const cargar = () => cargando || (cargando = d3.csv(RAIZ + "datos/cruces_series.csv", d3.autoType).then(filas => {
     SER = {};
     filas.forEach(r => { const c = String(r.codigo_indec).padStart(2, "0"); ((SER[r.id] ||= {})[c] ||= {})[r.anio] = r.valor; });
-  }, e => { cargando = null; avisar("No se pudieron cargar los datos de cada año."); throw e; }));
+  }, e => { cargando = null; avisar(L.sinSeries); throw e; }));
   const valor = (k, c, a) => SER?.[k]?.[c]?.[a] ?? null;
   const filas = () => st.anio == null || !SER || !conSerie() ? FILAS
     : FILAS.map(f => ({...f, [st.x]: valor(st.x, f.codigo_indec, st.anio), [st.y]: valor(st.y, f.codigo_indec, st.anio)}));
@@ -3444,17 +3501,17 @@ const CX = (() => {
   /* ---- controles ---- */
   if (!document.getElementById("f-cruces")) return {pearson, spearman, simple};
   const selX = document.getElementById("cx-x"), selY = document.getElementById("cx-y"), selMY = document.getElementById("cm-y");
-  const temas = [...new Set(R.cruces.map(m => m.tema))];
-  const opciones = temas.map(t => `<optgroup label="${t}">` + R.cruces.filter(m => m.tema === t)
-    .map(m => `<option value="${m.id}">${m.nombre}${R.cruces_series?.[m.id] ? ` (serie desde ${R.cruces_series[m.id][0]})` : ""}</option>`).join("") + `</optgroup>`).join("");
+  const temas = [...new Set(IND.map(m => m.tema))];
+  const opciones = temas.map(t => `<optgroup label="${t}">` + IND.filter(m => m.tema === t)
+    .map(m => `<option value="${m.id}">${m.nombre}${R.cruces_series?.[m.id] ? L.serieDesde(R.cruces_series[m.id][0]) : ""}</option>`).join("") + `</optgroup>`).join("");
   [selX, selY, selMY].forEach(s => s.innerHTML = opciones);
   const listaMX = document.getElementById("cm-x");
-  listaMX.innerHTML = R.cruces.map(m => `<label><input type="checkbox" value="${m.id}"> ${m.nombre}</label>`).join("");
+  listaMX.innerHTML = IND.map(m => `<label><input type="checkbox" value="${m.id}"> ${m.nombre}</label>`).join("");
   const SUG = [["empleo_privado", "homicidios"], ["madres_adolescentes", "aprender_mat"], ["madres_adolescentes", "mortalidad_infantil"], ["empleo_privado", "autos"],
                ["densidad", "robos"], ["protegida", "turistas_eti"], ["escolarizacion", "aprender_len"]]
     .filter(([a, b]) => META[a] && META[b]);
   document.getElementById("cx-sug").innerHTML = SUG.map(([a, b], i) =>
-    `<button type="button" class="enlace cx-chip" data-i="${i}">${META[a].nombre} ${yE(META[b].nombre.toLowerCase())}</button>`).join("");
+    `<button type="button" class="enlace cx-chip" data-i="${i}">${L.sugerencia(META[a].nombre, META[b].nombre)}</button>`).join("");
 
   const sincronizar = () => {
     selX.value = st.x; selY.value = st.y; selMY.value = st.my;
@@ -3468,8 +3525,8 @@ const CX = (() => {
     const fuera = FILAS.filter(f => st.fuera.has(f.codigo_indec)).sort((p, q) => p.territorio.localeCompare(q.territorio, "es"));
     document.getElementById("cx-fuera").hidden = !fuera.length;
     document.getElementById("cx-fuera-lista").innerHTML = fuera.map(f => `<li><span class="con-bandera">${bandera(f.codigo_indec)}<span>${f.territorio}</span></span>` +
-      `<button type="button" class="dx-quitar" data-c="${f.codigo_indec}" aria-label="Volver a sumar ${f.territorio}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></li>`).join("");
-    document.getElementById("cx-fuera-estado").textContent = fuera.length ? `Fuera del cálculo: ${lista(fuera.map(f => f.territorio))}.` : "";
+      `<button type="button" class="dx-quitar" data-c="${f.codigo_indec}" aria-label="${L.volverASumar(f.territorio)}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></li>`).join("");
+    document.getElementById("cx-fuera-estado").textContent = fuera.length ? L.fueraDe(fuera.map(f => f.territorio)) : "";
     listaMX.querySelectorAll("input").forEach(i => { i.checked = st.mx.includes(i.value); i.disabled = i.value === st.my; });
   };
   const barraTiempo = () => {
@@ -3479,9 +3536,9 @@ const CX = (() => {
     rango.min = as[0]; rango.max = as[as.length - 1];
     if (st.anio != null && (st.anio < as[0] || st.anio > as[as.length - 1])) st.anio = as[as.length - 1];
     rango.value = st.anio ?? as[as.length - 1];
-    document.getElementById("cx-anio-v").textContent = st.anio ?? "Último dato";
+    document.getElementById("cx-anio-v").textContent = st.anio ?? L.ultimo;
     document.getElementById("cx-ultimo").hidden = st.anio == null;
-    document.getElementById("cx-play").textContent = reloj ? "Pausar" : st.anio == null ? `Ver la evolución desde ${as[0]}` : "Reproducir";
+    document.getElementById("cx-play").textContent = reloj ? L.pausar : st.anio == null ? L.evolucion(as[0]) : L.reproducir;
   };
   const parar = () => { clearInterval(reloj); reloj = null; };
   const todo = (anim) => { sincronizar(); barraTiempo(); guardar(); DIB["cruces-disp"](anim); DIB["cruces-matriz"](false); DIB["cruces-multi"](false); };
@@ -3523,7 +3580,7 @@ const CX = (() => {
   selMY.addEventListener("change", () => { st.my = selMY.value; st.mx = st.mx.filter(k => k !== st.my); todo(false); DIB["cruces-multi"](true); });
   listaMX.addEventListener("change", ev => {
     const v = ev.target.value;
-    if (ev.target.checked) { if (st.mx.length >= 4) { ev.target.checked = false; document.getElementById("cm-aviso").textContent = "Con 24 casos se pueden sumar hasta cuatro variables explicativas."; return; } st.mx.push(v); }
+    if (ev.target.checked) { if (st.mx.length >= 4) { ev.target.checked = false; document.getElementById("cm-aviso").textContent = L.hastaCuatro; return; } st.mx.push(v); }
     else st.mx = st.mx.filter(k => k !== v);
     document.getElementById("cm-aviso").textContent = "";
     DIB["cruces-multi"](true);
@@ -3540,7 +3597,7 @@ const CX = (() => {
     const angosto = el.clientWidth < 560;
     const C = lienzo(el, angosto ? 400 : 500, {t: 34, r: angosto ? 14 : 24, b: 50, l: angosto ? 44 : 58});
     const {g, iw, ih, svg} = C;
-    svg.attr("role", "group").attr("aria-label", `Diagrama de dispersión de ${X.nombre} ${yE(Y.nombre)} por provincia`);
+    svg.attr("role", "group").attr("aria-label", L.dispersion(X.nombre, Y.nombre));
     const esc = (id, log, rango) => {
       const ext = d3.extent(todosAnios(id).filter(v => !log || v > 0));
       if (log) return d3.scaleLog().domain([ext[0] / 1.15, ext[1] * 1.15]).range(rango);
@@ -3555,8 +3612,8 @@ const CX = (() => {
     g.append("g").attr("class", "eje").call(d3.axisLeft(y).ticks(5, st.logy ? "~r" : undefined).tickFormat(fy).tickSize(0).tickPadding(8)).call(a => a.select(".domain").remove());
     g.append("g").attr("class", "eje").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(angosto ? 4 : 6).tickFormat(fx).tickSize(0).tickPadding(8)).call(a => a.select(".domain").remove());
     const ajustar = (t, max) => { const n = t.node(); let txt = n.textContent; while (n.getComputedTextLength() > max && txt.length > 8) { txt = txt.slice(0, -2); n.textContent = txt.trimEnd() + "…"; } };
-    ajustar(g.append("text").attr("class", "cx-eje-tit").attr("x", iw).attr("y", ih + 42).attr("text-anchor", "end").text(`${X.nombre}: ${X.unidad}`), iw);
-    ajustar(g.append("text").attr("class", "cx-eje-tit").attr("x", -(angosto ? 44 : 58) + 2).attr("y", -18).text(`${Y.nombre}: ${Y.unidad}`), iw + 40);
+    ajustar(g.append("text").attr("class", "cx-eje-tit").attr("x", iw).attr("y", ih + 42).attr("text-anchor", "end").text(L.eje(X)), iw);
+    ajustar(g.append("text").attr("class", "cx-eje-tit").attr("x", -(angosto ? 44 : 58) + 2).attr("y", -18).text(L.eje(Y)), iw + 40);
     // recta y franja de confianza del 95%, en la escala que se ve (logarítmica si está elegida)
     const tX = tx(st.x, st.logx), tY = tx(st.y, st.logy), inv = v => st.logy ? 10 ** v : v;
     let m = null;
@@ -3578,7 +3635,7 @@ const CX = (() => {
     const orden = [...todos].sort((a, b) => st.tam ? b.poblacion - a.poblacion : 0);
     const pts = g.append("g").attr("class", "cx-pts").selectAll("g").data(orden, d => d.codigo_indec).join("g").attr("class", "cx-punto")
       .attr("tabindex", 0).attr("role", "button")
-      .attr("aria-label", d => `${d.territorio}. ${X.nombre}: ${fm(st.x)(d[st.x])}. ${Y.nombre}: ${fm(st.y)(d[st.y])}. ${st.fuera.has(d.codigo_indec) ? "Fuera del cálculo: al elegirla, vuelve a sumarse" : "Al elegirla, sale del cálculo"}`);
+      .attr("aria-label", d => L.punto(d.territorio, X.nombre, fm(st.x)(d[st.x]), Y.nombre, fm(st.y)(d[st.y]), st.fuera.has(d.codigo_indec)));
     const circ = pts.append("circle").attr("r", d => r(d.poblacion))
       .attr("fill", d => st.fuera.has(d.codigo_indec) ? "none" : COLOR_REGION[d.region])
       .attr("fill-opacity", st.tam ? .75 : .92)
@@ -3604,7 +3661,7 @@ const CX = (() => {
     const peso = d => d.codigo_indec === prov ? 1e9 : m ? Math.abs(d[st.y] - (st.logy ? 10 ** (m.a + m.b * tX(d[st.x])) : m.a + m.b * tX(d[st.x]))) / (Math.abs(d[st.y]) + 1e-9) : 0;
     const puestas = [], et = [];
     [...todos].sort((a, b) => peso(b) - peso(a)).forEach(d => {
-      const [px, py] = pos(d), rr = r(d.poblacion) + 3, txt = corto(d.territorio), w = txt.length * 6.1 + 2, h = 12;
+      const [px, py] = pos(d), rr = r(d.poblacion) + 3, txt = L.corto(d.territorio), w = txt.length * 6.1 + 2, h = 12;
       const lugares = [[px + rr, py + 4, "start"], [px - rr, py + 4, "end"], [px, py - rr - 3, "middle"], [px, py + rr + 11, "middle"]];
       for (const [lx, ly, an] of lugares) {
         const x0 = an === "start" ? lx : an === "end" ? lx - w : lx - w / 2, b = [x0, ly - h + 2, x0 + w, ly + 2];
@@ -3616,7 +3673,7 @@ const CX = (() => {
     });
     const lab = g.append("g").selectAll("text").data(et).join("text").attr("class", l => "cx-lab" + (l.d.codigo_indec === prov ? " elegida" : "") + (st.fuera.has(l.d.codigo_indec) ? " fuera" : ""))
       .attr("x", l => l.x).attr("y", l => l.y).attr("text-anchor", l => l.an)
-      .text(l => corto(l.d.territorio));
+      .text(l => L.corto(l.d.territorio));
     if (anim && !REDUCIR) aparecer(lab, 500);
     // interacción
     const alternar = d => { st.fuera.has(d.codigo_indec) ? st.fuera.delete(d.codigo_indec) : st.fuera.add(d.codigo_indec); todo(true); };
@@ -3625,57 +3682,54 @@ const CX = (() => {
       .on("blur", ocultarTip)
       .on("pointerenter focus", (ev, d) => {
         const [px, py] = pos(d), i = datos.indexOf(d);
-        const res = m && i >= 0 ? `<br>${m.res[i] > 0 ? "Por encima" : "Por debajo"} de la recta` : "";
+        const res = m && i >= 0 ? `<br>${L.recta(m.res[i] > 0)}` : "";
         mostrarTip(el, `<b>${d.territorio}</b><br>${X.nombre}: ${fm(st.x)(d[st.x])}<br>${Y.nombre}: ${fm(st.y)(d[st.y])}${res}`, px + (angosto ? 44 : 58), py + 34);
       }).on("pointerleave", ocultarSiMouse);
     // leyenda de regiones
-    document.getElementById("cx-leyenda").innerHTML = Object.entries(COLOR_REGION).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join("") +
-      (st.tam ? `<span class="nota-tam">Tamaño: población</span>` : "");
+    document.getElementById("cx-leyenda").innerHTML = Object.entries(COLOR_REGION).map(([k, c]) => `<span><i style="background:${c}"></i>${L.region(k)}</span>`).join("") +
+      (st.tam ? `<span class="nota-tam">${L.tamano}</span>` : "");
     estadisticas(m, datos, X, Y);
   }
 
   function estadisticas(m, datos, X, Y) {
     const caja = document.getElementById("cx-stats"), lect = document.getElementById("cx-lectura"), resid = document.getElementById("cx-residuos");
-    if (!m) { caja.innerHTML = ""; lect.textContent = "Hacen falta al menos cinco jurisdicciones con dato para calcular la relación."; resid.innerHTML = ""; return; }
+    if (!m) { caja.innerHTML = ""; lect.textContent = L.pocas; resid.innerHTML = ""; return; }
     const xs = datos.map(f => tx(st.x, st.logx)(f[st.x])), ys = datos.map(f => tx(st.y, st.logy)(f[st.y]));
     const rho = spearman(xs, ys), log = st.logx || st.logy;
-    caja.innerHTML = [["Jurisdicciones", m.n], ["r de Pearson", fr(m.r)], ["R²", fr(m.r2)], ["ρ de Spearman", fr(rho)], ["Valor p", fp(m.p)]]
-      .map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("") + (log ? `<div class="aclara">Calculado sobre el logaritmo de ${st.logx && st.logy ? "ambos ejes" : st.logx ? "el eje horizontal" : "el eje vertical"}</div>` : "");
-    const sentido = `${m.r > 0 ? "positiva" : "negativa"}: las jurisdicciones con valores más altos en «${X.nombre}» tienden a tener valores ${m.r > 0 ? "más altos" : "más bajos"} en «${Y.nombre}»`;
-    let t = `Con ${m.n} jurisdicciones, la relación es ${fuerza(m.r)} y ${fuerza(m.r) === "casi nula" ? "no muestra una tendencia clara" : sentido} (r = ${fr(m.r)}). `;
-    t += m.p < .05 ? `Es poco probable que una relación así aparezca solo por azar (valor p ${fp(m.p)}). `
-      : `Con tan pocos casos, una relación de este tamaño puede aparecer por azar (valor p ${fp(m.p)}), así que no alcanza para afirmar que existe. `;
-    if (Math.abs(m.r - rho) > .2) t += `La correlación por rangos de Spearman es ${fr(rho)}: la diferencia sugiere que unos pocos casos extremos o una forma no lineal pesan en el resultado. `;
+    caja.innerHTML = [m.n, fr(m.r), fr(m.r2), fr(rho), fp(m.p)].map((v, i) => [L.cifras[i], v])
+      .map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("") + (log ? `<div class="aclara">${L.logaritmo(st.logx, st.logy)}</div>` : "");
+    let t = L.relacion(m.n, m.r, fr(m.r), fuerza(m.r) === "casi nula", X.nombre, Y.nombre) + L.azar(m.p < .05, fp(m.p));
+    if (Math.abs(m.r - rho) > .2) t += L.rangos(fr(rho));
     const imax = m.cook.indexOf(Math.max(...m.cook));
     if (m.cook[imax] > 4 / m.n && m.n > 6) {
       const resto = datos.filter((_, i) => i !== imax), r2 = pearson(resto.map(f => tx(st.x, st.logx)(f[st.x])), resto.map(f => tx(st.y, st.logy)(f[st.y])));
-      t += `${datos[imax].territorio} es la jurisdicción que más mueve la recta: sin ella, r sería ${fr(r2)}${fuerza(r2) !== fuerza(m.r) ? ` y la relación pasaría a ser ${fuerza(r2)}` : ""}. `;
+      t += L.mueve(datos[imax].territorio, r2, fr(r2), fuerza(r2) !== fuerza(m.r));
     }
-    if (X.periodo !== Y.periodo) t += `Los datos no son del mismo período: ${X.nombre} es de ${X.periodo} ${yE(Y.nombre)}, de ${Y.periodo}. `;
+    if (X.periodo !== Y.periodo) t += L.periodos(X, Y);
     lect.textContent = t.trim();
-    if (st.anio != null && SER && conSerie()) t += ` El gráfico muestra el año ${st.anio}: los valores son de ese año y pueden diferir del último dato, que en algunos indicadores es un promedio de varios años.`;
+    if (st.anio != null && SER && conSerie()) t += L.delAnio(st.anio);
     lect.textContent = t.trim();
     const conRes = datos.map((f, i) => ({f, e: m.res[i]})).sort((a, b) => b.e - a.e);
     const item = o => `<li><b>${o.f.territorio}</b> ${fm(st.y)(o.f[st.y])}</li>`;
-    resid.innerHTML = `<div><h3>Más arriba de lo que marca la recta</h3><ol>${conRes.slice(0, 3).map(item).join("")}</ol></div>` +
-      `<div><h3>Más abajo de lo que marca la recta</h3><ol>${conRes.slice(-3).reverse().map(item).join("")}</ol></div>`;
+    resid.innerHTML = `<div><h3>${L.masArriba}</h3><ol>${conRes.slice(0, 3).map(item).join("")}</ol></div>` +
+      `<div><h3>${L.masAbajo}</h3><ol>${conRes.slice(-3).reverse().map(item).join("")}</ol></div>`;
     // tabla del par
-    document.getElementById("cx-tabla").innerHTML = `<thead><tr><th>Jurisdicción</th><th>Región</th><th class="n">${X.nombre}</th><th class="n">${Y.nombre}</th></tr></thead><tbody>` +
-      [...FILAS].sort((a, b) => a.territorio.localeCompare(b.territorio, "es")).map(f => `<tr${f.codigo_indec === prov ? ' class="elegida"' : ""}><td>${conBandera(f.codigo_indec, f.territorio + (st.fuera.has(f.codigo_indec) ? " (fuera del cálculo)" : ""))}</td><td>${f.region}</td>` +
-        `<td class="n">${f[st.x] == null ? "s/d" : fm(st.x)(f[st.x])}</td><td class="n">${f[st.y] == null ? "s/d" : fm(st.y)(f[st.y])}</td></tr>`).join("") + `</tbody>`;
-    document.getElementById("cx-fuentes").textContent = `${X.nombre}: ${X.unidad}, ${X.periodo}. Fuente: ${X.fuente}. ${Y.nombre}: ${Y.unidad}, ${Y.periodo}. Fuente: ${Y.fuente}.`;
+    document.getElementById("cx-tabla").innerHTML = `<thead><tr><th>${L.jurisdiccion}</th><th>${L.regionCol}</th><th class="n">${X.nombre}</th><th class="n">${Y.nombre}</th></tr></thead><tbody>` +
+      [...FILAS].sort((a, b) => a.territorio.localeCompare(b.territorio, "es")).map(f => `<tr${f.codigo_indec === prov ? ' class="elegida"' : ""}><td>${conBandera(f.codigo_indec, f.territorio + (st.fuera.has(f.codigo_indec) ? L.fueraCelda : ""))}</td><td>${L.region(f.region)}</td>` +
+        `<td class="n">${f[st.x] == null ? L.sinDato : fm(st.x)(f[st.x])}</td><td class="n">${f[st.y] == null ? L.sinDato : fm(st.y)(f[st.y])}</td></tr>`).join("") + `</tbody>`;
+    document.getElementById("cx-fuentes").textContent = L.fuentes(X, Y);
   }
 
   /* ---- matriz de correlaciones ---- */
   function matriz() {
     const el = G("cruces-matriz"); if (!el || !el.offsetParent) return;
-    const ids = R.cruces.map(m => m.id).filter(id => id !== "poblacion"), n = ids.length;
+    const ids = IND.map(m => m.id).filter(id => id !== "poblacion"), n = ids.length;
     const angosto = el.clientWidth < 620, izq = angosto ? 128 : 190, lado = Math.max(18, Math.min(36, (el.clientWidth - izq - 10) / n));
     el.innerHTML = "";
     const W = izq + lado * n + 10, H = lado * n + (angosto ? 120 : 170);
     // role group y no img: adentro hay celdas que se eligen
     const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("role", "group")
-      .attr("aria-label", "Matriz de correlaciones entre los indicadores provinciales. Usá las flechas para pasar de una celda a otra y Enter para ver la dispersión de ese par");
+      .attr("aria-label", L.matriz);
     const color = d3.scaleLinear().domain([-1, 0, 1]).range(["#C8102E", "#F4F1EA", "#2C74B5"].map(c => tono(c)));
     const celdas = [];
     ids.forEach((a, i) => ids.forEach((b, j) => {
@@ -3686,10 +3740,10 @@ const CX = (() => {
     }));
     const g = svg.append("g").attr("transform", `translate(${izq},4)`);
     const cel = g.selectAll("g").data(celdas).join("g").attr("transform", d => `translate(${d.j * lado},${d.i * lado})`).attr("class", "cx-celda").attr("tabindex", (d, k) => k === 0 ? 0 : -1).attr("role", "button")
-      .attr("aria-label", d => `${META[d.a].nombre} ${yE(META[d.b].nombre)}: r ${fr(d.r)}`);
+      .attr("aria-label", d => L.celda(META[d.a].nombre, META[d.b].nombre, fr(d.r)));
     cel.append("rect").attr("width", lado - 2).attr("height", lado - 2).attr("fill", d => color(d.r));
     if (lado >= 26) cel.append("text").attr("x", (lado - 2) / 2).attr("y", (lado - 2) / 2).attr("dy", ".35em").attr("text-anchor", "middle")
-      .attr("class", d => "cx-r" + (d.p < .05 ? " sig" : "")).attr("fill", d => tintaSobre(color(d.r))).text(d => loc.format(".1f")(d.r).replace("-0,0", "0,0"));
+      .attr("class", d => "cx-r" + (d.p < .05 ? " sig" : "")).attr("fill", d => tintaSobre(color(d.r))).text(d => L.sinCero(loc.format(".1f")(d.r)));
     g.selectAll("text.fila").data(ids).join("text").attr("class", "etq-suave cx-mlab").attr("x", -8).attr("y", (d, i) => i * lado + lado / 2).attr("dy", ".35em").attr("text-anchor", "end")
       .text((d, i) => i === 0 ? "" : META[d].nombre.slice(0, angosto ? 18 : 30));
     // nombres de las columnas, debajo y en diagonal
@@ -3711,11 +3765,10 @@ const CX = (() => {
     };
     cel.on("click", (ev, d) => ir(d)).on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ir(d); } else mover(ev, d); })
       .on("blur", ocultarTip)
-      .on("pointerenter focus", (ev, d) => mostrarTip(el, `<b>${META[d.a].nombre}</b> ${yE(`<b>${META[d.b].nombre}</b>`)}<br>r = ${fr(d.r)}, ${d.n} jurisdicciones<br>valor p ${fp(d.p)}<br>Tocá para ver la dispersión`, izq + d.j * lado + lado / 2, d.i * lado))
+      .on("pointerenter focus", (ev, d) => mostrarTip(el, L.celdaTip(META[d.a].nombre, META[d.b].nombre, fr(d.r), d.n, fp(d.p)), izq + d.j * lado + lado / 2, d.i * lado))
       .on("pointerleave", ocultarSiMouse);
     const sig = celdas.filter(c => c.p < .05).length;
-    document.getElementById("cm-matriz-nota").textContent = `Cada celda es la correlación de Pearson entre dos indicadores en las ${FILAS.length - st.fuera.size} jurisdicciones incluidas. Va de −1, en rojo (cuando uno sube, el otro baja), a 1, en azul (cuando suben juntos). ` +
-      `En negrita, los pares con valor p menor a 0,05: son ${n0(sig)} de ${n0(celdas.length)}. Con tantos pares, unos ${n0(Math.round(celdas.length * .05))} pueden dar significativos solo por azar: conviene mirar cada uno en la dispersión antes de sacar conclusiones. Tocá una celda para ver su dispersión.`;
+    document.getElementById("cm-matriz-nota").textContent = L.matrizNota(FILAS.length - st.fuera.size, n0(sig), n0(celdas.length), n0(Math.round(celdas.length * .05)));
   }
 
   /* ---- regresión múltiple ---- */
@@ -3723,10 +3776,10 @@ const CX = (() => {
     const el = G("cruces-multi"); if (!el || !el.offsetParent) return;
     const Y = META[st.my], xs = st.mx.filter(k => k !== st.my), out = document.getElementById("cm-lectura"), tab = document.getElementById("cm-tabla");
     el.innerHTML = "";
-    if (!xs.length) { out.textContent = "Elegí al menos una variable explicativa."; tab.innerHTML = ""; return; }
+    if (!xs.length) { out.textContent = L.elegiUna; tab.innerHTML = ""; return; }
     const d = validos([st.my, ...xs]);
     const res = d.length > xs.length + 3 ? multiple(d.map(f => f[st.my]), xs.map(k => d.map(f => f[k]))) : null;
-    if (!res) { out.textContent = "No se puede estimar el modelo con estas variables: hay muy pocos casos o dos variables miden casi lo mismo."; tab.innerHTML = ""; return; }
+    if (!res) { out.textContent = L.sinModelo; tab.innerHTML = ""; return; }
     const filas = xs.map((k, j) => ({k, ...res.coef[j]}));
     const angosto = el.clientWidth < 560;
     const C = lienzo(el, filas.length * 46 + 50, {t: 30, r: 20, b: 16, l: angosto ? 130 : 210});
@@ -3739,14 +3792,12 @@ const CX = (() => {
     const pto = f.append("circle").attr("cx", r => x(r.b)).attr("r", 6.5).attr("fill", r => r.p < .05 ? css("--azul") : tono("#fff", "fondo")).attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 2);
     f.append("text").attr("x", -10).attr("dy", ".35em").attr("text-anchor", "end").attr("class", "etq").text(r => META[r.k].nombre.slice(0, angosto ? 20 : 34));
     if (anim && !REDUCIR) { tramo.attr("x1", x(0)).attr("x2", x(0)).transition().duration(DUR_G).ease(EASE).attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)); pto.attr("cx", x(0)).transition().duration(DUR_G).ease(EASE).attr("cx", r => x(r.b)); }
-    tab.innerHTML = `<thead><tr><th>Variable</th><th class="n">Coeficiente estandarizado</th><th class="n">Intervalo del 95%</th><th class="n">Valor p</th><th class="n">VIF</th></tr></thead><tbody>` +
-      filas.map(r => `<tr><td>${META[r.k].nombre}</td><td class="n">${fr(r.b)}</td><td class="n">${fr(r.lo)} a ${fr(r.hi)}</td><td class="n">${fp(r.p)}</td><td class="n">${r.vif == null ? "s/d" : loc.format(",.1f")(r.vif)}</td></tr>`).join("") + `</tbody>`;
+    tab.innerHTML = `<thead><tr>${L.multiCols.map((c, i) => `<th${i ? ' class="n"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>` +
+      filas.map(r => `<tr><td>${META[r.k].nombre}</td><td class="n">${fr(r.b)}</td><td class="n">${L.intervalo(fr(r.lo), fr(r.hi))}</td><td class="n">${fp(r.p)}</td><td class="n">${r.vif == null ? L.sinDato : loc.format(",.1f")(r.vif)}</td></tr>`).join("") + `</tbody>`;
     const sig = filas.filter(r => r.p < .05);
-    let t = `Con ${res.n} jurisdicciones, ${xs.length === 1 ? "el modelo con la variable elegida reproduce" : `el modelo con las ${xs.length} variables elegidas reproduce`} el ${loc.format(",.0f")(res.r2 * 100)}% de las diferencias entre provincias en «${Y.nombre}» (R² ajustado ${fr(res.r2a)}, valor p del modelo ${fp(res.pF)}). `;
-    t += sig.length ? `${xs.length > 1 ? "Si las demás variables quedan fijas, l" : "L"}${sig.length > 1 ? "as relaciones con" : "a relación con"} ${lista(sig.map(r => `«${META[r.k].nombre}» (${r.b > 0 ? "positiva" : "negativa"})`))} ${sig.length > 1 ? "siguen siendo claras: es poco probable que se deban" : xs.length > 1 ? "sigue siendo clara: es poco probable que se deba" : "es clara: es poco probable que se deba"} al azar. `
-      : `${xs.length > 1 ? "Una vez que se tienen en cuenta las demás, ninguna variable muestra por sí sola" : "La variable elegida no muestra"} una relación que se pueda distinguir del azar. `;
-    if (filas.some(r => r.vif > 5)) t += `Algunas variables explicativas se superponen mucho entre sí (VIF mayor a 5): sus coeficientes por separado no son confiables. `;
-    if (xs.length > 3) t += `Con tan pocos casos, más de tres variables explicativas vuelven inestable la estimación. `;
+    let t = L.modelo(res.n, xs.length, loc.format(",.0f")(res.r2 * 100), Y.nombre, fr(res.r2a), fp(res.pF)) + L.claras(sig.map(r => [META[r.k].nombre, r.b > 0]), xs.length);
+    if (filas.some(r => r.vif > 5)) t += L.vif;
+    if (xs.length > 3) t += L.muchas;
     out.textContent = t.trim();
   }
 
@@ -5690,8 +5741,8 @@ const NFICHAS = SITIO.fichas.filter(f => !f[5]).length;
 const nosCifras = document.getElementById("nos-cifras");
 if (nosCifras) {
   const temas = SITIO.secciones.filter(s => !s[4] && s[0] !== "articulos" && s[0] !== "datos-destacados").length;
-  nosCifras.innerHTML = [[NFICHAS, "fichas con su tabla"], [24, "jurisdicciones"],
-    [temas, "secciones temáticas"], [SITIO.articulos.length, "artículos"]].map(([n, t]) => `<div class="nos-cifra"><b>${n}</b><span>${t}</span></div>`).join("");
+  nosCifras.innerHTML = [[NFICHAS, tr("fichas con su tabla")], [24, tr("jurisdicciones")],
+    [temas, tr("secciones temáticas")], [SITIO.articulos.length, tr("artículos")]].map(([n, t]) => `<div class="nos-cifra"><b>${n}</b><span>${t}</span></div>`).join("");
 }
 
 /* F8 (plan de mejora, 1 de noviembre de 2026): actualizar un monto por la inflación del país o de una región. El índice de cada región se arma
@@ -5765,32 +5816,38 @@ function calcInflacionPersonal(el) {
 }
 
 /* Usar los datos (F2): un ejemplo de cita con el año y el día de hoy y la dirección de este sitio */
+// los textos que arma el código en esta página (en inglés, scripts/en/partes/usar-datos.js, con las mismas claves)
+const USAR_TX = textosDe("usar-datos", {
+  cita: (hoy, sitio) => `Datina (${hoy.getFullYear()}). ¿Dónde se gana más en un empleo privado registrado? Con datos del Observatorio de Empleo y ` +
+    `Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano. ${sitio}/trabajo#f-salarios. Consultado el ${hoy.getDate()} de ` +
+    `${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`,
+  // a, m y d: el año, el mes (de 1 a 12) y el día de un informe. otroAnio: si no es de este año
+  fecha: (a, m, d, otroAnio) => `${["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][new Date(a, m - 1, d).getDay()]} ${d} de ${MESES[m - 1]}${otroAnio ? ` de ${a}` : ""}`,
+  informe: t => t,
+  pregunta: (id, t) => t,
+  vacio: hasta => `La lista de Datina llega hasta el ${fechaLarga(hasta)}. Las fechas siguientes están en el calendario de difusión del INDEC.`,
+  verTodas: n => `Ver las ${n} fechas`,
+});
 const citaEj = document.getElementById("cita-ejemplo");
-if (citaEj) {
-  const hoy = new Date();
-  citaEj.textContent = `Datina (${hoy.getFullYear()}). ¿Dónde se gana más en un empleo privado registrado? Con datos del Observatorio de Empleo y ` +
-    `Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano. ${location.origin}/trabajo#f-salarios. Consultado el ${hoy.getDate()} de ` +
-    `${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`;
-}
+if (citaEj) citaEj.textContent = USAR_TX.cita(new Date(), location.origin);
 
 /* Calendario de próximos datos (F5 del plan de mejora): los informes del INDEC que alimentan fichas, desde hoy, cada uno con la pregunta de su
    ficha. La lista sale de la última actualización: si ya pasaron todas sus fechas, dice hasta cuándo llega. Se ven las diez primeras y "Ver las
    N fechas" muestra el resto */
 const calDatos = document.getElementById("cal-datos");
 if (calDatos) {
-  const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], hoy = new Date();
+  const hoy = new Date();
   const hoyS = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
   const titulo = Object.fromEntries(SITIO.fichas.map(f => [f[0], f[2]])), prox = (T.calendario_indec || []).filter(c => c.fecha >= hoyS);
   calDatos.innerHTML = prox.length ? prox.map(c => {
     const [a, m, d] = c.fecha.split("-").map(Number), p = paginaDe(c.ficha);
-    return `<li><span class="cal-fecha">${DIAS[new Date(a, m - 1, d).getDay()]} ${d} de ${MESES[m - 1]}${a !== hoy.getFullYear() ? ` de ${a}` : ""}</span>` +
-      `<span class="cal-inf">${esc(c.informe)}</span>` + (p && titulo[c.ficha] ? `<a href="${urlPagina(p, "#" + c.ficha)}">${esc(titulo[c.ficha])}</a>` : "") + "</li>";
-  }).join("") : `<li class="cal-vacio">La lista de Datina llega hasta el ${fechaLarga(R.calendario_indec ? R.calendario_indec.hasta : hoyS)}. ` +
-    "Las fechas siguientes están en el calendario de difusión del INDEC.</li>";
+    return `<li><span class="cal-fecha">${USAR_TX.fecha(a, m, d, a !== hoy.getFullYear())}</span>` +
+      `<span class="cal-inf">${esc(USAR_TX.informe(c.informe))}</span>` + (p && titulo[c.ficha] ? `<a href="${urlPagina(p, "#" + c.ficha)}">${esc(USAR_TX.pregunta(c.ficha, titulo[c.ficha]))}</a>` : "") + "</li>";
+  }).join("") : `<li class="cal-vacio">${USAR_TX.vacio(R.calendario_indec ? R.calendario_indec.hasta : hoyS)}</li>`;
   if (prox.length > 10) {
     const resto = [...calDatos.children].slice(10), vm = document.createElement("button");
     resto.forEach(li => li.hidden = true);
-    vm.type = "button"; vm.className = "enlace ver-mas"; vm.textContent = `Ver las ${prox.length} fechas`;
+    vm.type = "button"; vm.className = "enlace ver-mas"; vm.textContent = USAR_TX.verTodas(prox.length);
     vm.addEventListener("click", () => { resto.forEach(li => li.hidden = false); vm.hidden = true; resto[0].querySelector("a")?.focus(); });
     calDatos.after(vm);
   }
