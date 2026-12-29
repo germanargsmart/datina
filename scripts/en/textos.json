@@ -4005,6 +4005,18 @@
   },
   "comun_patrones": [
     [
+      "De lo exportado en (\\d{4})",
+      "Share of exports in $1"
+    ],
+    [
+      "de lo exportado por la Argentina en (\\d{4}) fue a",
+      "of Argentina's exports in $1 went to"
+    ],
+    [
+      "es el índice de democracia electoral de V-Dem para la Argentina en (\\d{4}), en una escala de 0 a 1",
+      "is Argentina's score on V-Dem's electoral democracy index in $1, on a scale of 0 to 1"
+    ],
+    [
       "(\\d+) temas",
       "$1 topics"
     ],
@@ -4054,6 +4066,17 @@
     ]
   ],
   "comun": {
+    "¿Qué querés saber?": "What do you want to know?",
+    "También:": "Also:",
+    "Datos": "Data",
+    "Ver el tema": "See the topic",
+    "Ver la sección": "See the section",
+    "Ver el gráfico": "See the chart",
+    "Dato destacado": "Key figure",
+    "Destacado": "Featured",
+    "Herramienta destacada": "Featured tool",
+    "Índice de democracia electoral": "Electoral democracy index",
+    "PBI por habitante de la Argentina, como % del de Europa occidental": "Argentina's GDP per capita as a percentage of Western Europe's",
     "Se actualiza cada mes": "Updated monthly",
     "Se actualiza cada año": "Updated yearly",
     "¿Cómo se compara tu provincia con el país?": "How does your province compare with the country?",

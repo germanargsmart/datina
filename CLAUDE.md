@@ -22,6 +22,8 @@ scripts/02_procesar.py         arma datos/ordenado/tabla_larga.csv, datos/ordena
 scripts/03_construir_sitio.py  corre pruebas_datos.py y escribe sitio/datos/fichas.js, sitio/datina.css, sitio/datina.js y una página por sección
 scripts/plantilla.html         el marcado de todas las secciones: títulos, textos fijos y fichas
 scripts/datina.css / datina.js el diseño (valores en :root) y los textos calculados, gráficos (D3 7.8.5) y comportamiento
+scripts/menu-b.css / .js       desde el 29 de diciembre de 2026, el diseño de los cuatro menús de la barra ("Menú B", del autor) y el cambio de su ficha: los pide toda página
+                               con la barra. El contenido lo escribe 03 (docs/roadmap/NAVEGACION.md)
 scripts/portada-b.css / .js    desde el 28 de diciembre de 2026, el diseño de los cuatro bloques de la portada debajo del mapa (opción B, del autor) y las pestañas de
                                los temas. Los pide solo la portada. Los gráficos chicos del pie de cada dato destacado los dibuja datina.js (PIE_DEST)
 scripts/lib/                   D3 7.8.5, topojson-client 3.1.0, Leaflet 1.9.4 (solo el mapa de escuelas y hospitales) y, desde el 24 de noviembre de 2026,
