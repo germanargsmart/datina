@@ -19,7 +19,7 @@ escalaDice: ["Casi no hay libertad de religión: el gobierno prohíbe toda prác
 citar: s => `"${s}"`,
 entre: (a, b) => `entre "${a}" y "${b}"`,
 expTodos: n => `Los ${n} expertos contestaron "plenamente"`,
-expUno: (desde, n, antes) => `Desde ${desde}, uno de los ${n} expertos contesta "en general" y los demás, "plenamente"${antes ? `. Hasta ${antes}, todos contestaban "plenamente"` : ""}`,
+expUno: (desde, n, antes) => `Desde ${desde}, uno de los ${n} expertos contesta "en general" y los demás, "plenamente"${antes ? `. En ${antes}, todos contestaban "plenamente"` : ""}`,
 expPromedio: (n, v) => `El promedio de las respuestas de los ${n} expertos es ${v} de 4`,
 pewNivel: /\((\w+), según Pew\)/,
 pewResto: /, de 0 a 10.*$/,

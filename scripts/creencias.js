@@ -32,7 +32,7 @@
     citar: s => `"${s}"`,
     entre: (a, b) => `entre "${a}" y "${b}"`,
     expTodos: n => `Los ${n} expertos contestaron "plenamente"`,
-    expUno: (desde, n, antes) => `Desde ${desde}, uno de los ${n} expertos contesta "en general" y los demás, "plenamente"${antes ? `. Hasta ${antes}, todos contestaban "plenamente"` : ""}`,
+    expUno: (desde, n, antes) => `Desde ${desde}, uno de los ${n} expertos contesta "en general" y los demás, "plenamente"${antes ? `. En ${antes}, todos contestaban "plenamente"` : ""}`,
     expPromedio: (n, v) => `El promedio de las respuestas de los ${n} expertos es ${v} de 4`,
     // el nombre de cada índice de Pew y su nivel, desde la descripción del dato
     pewNivel: /\((\w+), según Pew\)/,

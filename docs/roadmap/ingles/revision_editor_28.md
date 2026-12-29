@@ -16,6 +16,8 @@ Unos 260 textos nuevos: lo que escriben los tres programas (`scripts/en/herramie
 
 ## Aplicada con cambios
 
+- **El cambio religioso por región**: el inglés pone a Cuyo con el Noroeste y el Noreste. En la tabla 7 los evangélicos subieron 7,9 puntos en Cuyo y los sin religión 4,5, y con las cifras de la tabla 5 tampoco se da vuelta. El castellano se corrigió igual.
+- **La aclaración de la Patagonia**: el inglés no lleva la anotación interna "Revisar con los autores".
 - **La oración contraria de la frase de Mapa de creencias**: queda "In LAPOP, it moved in the opposite direction", con el mismo orden que la anterior.
 
 ## Para el autor
@@ -25,12 +27,16 @@ Unos 260 textos nuevos: lo que escriben los tres programas (`scripts/en/herramie
 - "Freedom", el botón, o "Religious freedom".
 - "Evangelicals" como nombre de la pregunta: Pew dice "Protestant" en América Latina. La serie de Pew lo aclara.
 
+## Del castellano, corregido (con el sí del autor, 29 de diciembre de 2026)
+
+- Punto 2: en Mapa de creencias dice "En 2023, todos contestaban" y no "Hasta 2023".
+- Cuyo pasa a las regiones donde creció sobre todo lo evangélico.
+- Sale "Revisar con los autores" de la aclaración de la Patagonia. Queda anotado acá: con las tres cifras de la tabla 7, la Patagonia suma 100,1 y conviene consultarlo con los autores del trabajo.
+
 ## Del castellano, sin tocar
 
-- Los puntos 2, 3 y 4 de arriba están igual en el castellano.
+- Los puntos 3 y 4 de arriba están igual en el castellano.
 - "Las cifras publicadas por Pew y por el CEIL-CONICET no tienen margen": las notas de investigación registran 4 puntos para Pew 2024 y 2% para el total del CEIL-CONICET. Lo que falta es el margen por región.
-- La nota del cambio religioso dice que en Cuyo creció sobre todo la falta de religión. En la tabla de la misma página los evangélicos suben 7,9 puntos y los sin religión 4,5.
-- "Revisar con los autores", en la aclaración de la Patagonia, es una anotación interna que se ve en la página.
 - "La tabla 5 da 69,6": no dice que las cifras mostradas son de la tabla 7.
 - La nota de Pew (religión) de 2013 habla del "panel" de las encuestas de primavera, y desde el 29 de noviembre de 2026 hay un solo gráfico.
 - "Latinobarómetro, calculado con los microdatos de cada oleada": la última cifra sale del informe.
