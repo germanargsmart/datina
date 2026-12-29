@@ -241,6 +241,12 @@ def _js(nombre, marcas=None):
     return t, hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 
 
+def _patron(pat, en, t):
+    """El inglés de un texto fijo que cambia con los datos ("comun_patrones"), con $1 para lo que se copia. Una fecha del castellano (23/12/2026) va entre
+    corchetes dobles, [[$1]], y sale como en el resto del inglés: December 23, 2026 (Historia de los gobiernos, 29 de diciembre de 2026)."""
+    return re.sub(r"\[\[(\d{1,2})/(\d{1,2})/(\d{4})\]\]", lambda m: f"{MES_EN[int(m[2]) - 1]} {int(m[1])}, {m[3]}", re.sub(pat, en.replace("$", "\\"), t))
+
+
 def _datos_en(pid, conf, T, sitio, usados):
     """El inglés de los datos que lee una herramienta con programa propio ("datos" de la página en textos.json: el archivo de sitio/datos/ y los
     caminos de lo que no se ve, con comodines). La página en inglés pide el mismo archivo que la castellana. Cada texto que trae tiene que estar en
@@ -385,7 +391,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
                 if es_ui:
                     # una palabra que en esta pieza dice otra cosa que en el resto de la interfaz va con la pieza adelante: "selector:País"
                     # es "Country", y "País" a secas, el rótulo del país en los gráficos, "Argentina" (Sector externo, etapa 2)
-                    por_patron = next((re.sub(pat, en_.replace("$", "\\"), m[g]) for pat, en_ in T["comun_patrones"] if re.fullmatch(pat, m[g])), None)
+                    por_patron = next((_patron(pat, en_, m[g]) for pat, en_ in T["comun_patrones"] if re.fullmatch(pat, m[g])), None)
                     if k == "hc-desde" and por_patron:
                         cuerpo = cuerpo[:m.start(g)] + por_patron + cuerpo[m.end(g):]
                         continue
@@ -1092,7 +1098,7 @@ def _resto(h, pid, conf, T, cruda, viejos):
         # los textos con un número que cambia con los datos ("181 fichas"): por patrón ("comun_patrones", con $1 para lo que se copia)
         for pat, en in T.get("comun_patrones", []):
             if re.fullmatch(pat, t):
-                return re.sub(pat, en.replace("$", "\\"), t)
+                return _patron(pat, en, t)
         faltan.append(f"{donde} \"{t[:70]}\"")
         return None
 

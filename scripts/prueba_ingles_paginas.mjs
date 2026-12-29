@@ -22,6 +22,7 @@ import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
 import { HERRAMIENTAS_ENCUESTAS, recorrerEncuestas } from "./recorrido_encuestas.mjs";
+import { HERRAMIENTAS_TABLERO, recorrerTablero } from "./recorrido_tableros.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
 const TEXTOS = JSON.parse(readFileSync(fileURLToPath(new URL("./en/textos.json", import.meta.url)), "utf8"));
@@ -125,6 +126,9 @@ const numeros = (s, idioma) => [...String(s).replace(/\d+\.[ªº]|\d+°(?= grado
   else if (/(millones|millón|million|M)$/.test(m[0])) v *= 1e6;
   return Math.round(v * 1e4) / 1e4;
 }).filter(v => !Number.isNaN(v));
+
+// "por mil habitantes" es "per 1,000 residents", y las cantidades de hasta nueve van en letras en inglés y no siempre en castellano
+const IGUAL_TABLERO = {mu: {es: t => t.replace(/\b(por|cada) mil\b/g, "$1 1.000"), en: t => t.replace(/\bthree departments\b/, "3 departments")}};
 
 // lo que mostró la vista previa de una tabla del Catálogo en cada idioma: es el mismo archivo
 const extraPrevia = {};
@@ -329,6 +333,15 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       .replace(/5 to 7 on a scale of 1 to 7\) that/, "5 to 7 of 7) that");
     if (!(await p.eval(`document.getElementById("${enc}-falla").hidden`))) errores.push("la herramienta muestra su aviso de falla");
     if (estados.length < 300) errores.push(`el recorrido dio ${estados.length} estados: la herramienta no se armó entera`);
+    for (const {k, textos} of estados) { textos.forEach(t => vistos.add(t.normalize("NFC"))); cifras[k] = {clave: "", graf: [], tabla: textos.map(igual)}; }
+  }
+  // Migración interna e Historia de los gobiernos (29 de diciembre de 2026): cada vista, jurisdicción, flujo y departamento, y cada época y gobierno con
+  // sus pestañas y sus detalles, con las cifras de cada estado. IGUAL_TABLERO: lo que cada idioma escribe distinto y vale lo mismo
+  const tab = HERRAMIENTAS_TABLERO[url.split("?")[0].split("/").pop()];
+  if (tab && completo !== "sin-cifras") {
+    const estados = await recorrerTablero(p, tab), igual = IGUAL_TABLERO[tab][idioma] || (t => t);
+    if (!(await p.eval(`document.getElementById("${tab}-falla").hidden`))) errores.push("la herramienta muestra su aviso de falla");
+    if (estados.length < 1000) errores.push(`el recorrido dio ${estados.length} estados: la herramienta no se armó entera`);
     for (const {k, textos} of estados) { textos.forEach(t => vistos.add(t.normalize("NFC"))); cifras[k] = {clave: "", graf: [], tabla: textos.map(igual)}; }
   }
   // Consultas con IA: la pregunta del enlace y el aviso de una pregunta corta (sin mandar nada). Las respuestas y los errores, en prueba_consulta_ia_pagina.mjs
@@ -633,6 +646,11 @@ for (const pid of PAGS) {
   if (pid in HERRAMIENTAS_ENCUESTAS) {
     ["Latinobarómetro", "LAPOP", "Pew", "CONICET", "CEIL-CONICET", "V-Dem", "AMBA", "AMBA:", "Pew Research Center", "V-Dem (CSV)", "CEIL-CONICET (CSV)", "Sociedad y Religión"].forEach(x => lugares.add(x));
     JSON.parse(readFileSync(join(SITIO, "datos", `${pid.replace(/-/g, "_").replace("mapa_de", "mapa")}.json`), "utf8")).notas.forEach(n => n.citas.forEach(([c]) => lugares.add(c.normalize("NFC"))));
+  }
+  // las otras herramientas: los nombres de las personas y lo que "datos" de textos.json deja igual, y las jurisdicciones abreviadas del mapa
+  if (pid in HERRAMIENTAS_TABLERO) {
+    Object.entries(TEXTOS.datos).forEach(([k, v]) => k === v && k.length > 2 && lugares.add(k.normalize("NFC")));
+    if (pid === "migracion-interna") ["Sgo. del Estero", "T. del Fuego", "partidos", "comunas"].forEach(x => lugares.add(x));
   }
   // el Catálogo: los nombres de los archivos, y los de un registro y una revista que van en castellano dentro de su fuente
   if (pid === "catalogo") { JSON.parse(readFileSync(join(SITIO, "datos", "catalogo.json"), "utf8")).tablas.forEach(t => lugares.add(`${t.tabla}.csv`));
