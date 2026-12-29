@@ -5481,6 +5481,10 @@ const nombreSec = id => SEC[id]?.t || "";
 parte("articulos");  // los artículos, en sus páginas: scripts/partes/articulos.js
 /* la página Artículos (etapa 5 del plan de mejora): los filtros por tema. El constructor escribe las tarjetas, los dos bloques y los botones
    (ocultos sin JavaScript), y el armado, la respuesta de cada artículo (arriba) */
+// (en inglés, scripts/en/partes/articulos.js)
+const ARTICULOS_TX = textosDe("articulos", {
+  cuenta: (n, tema) => `${n} ${n === 1 ? "artículo" : "artículos"}${tema ? ` de ${tema}` : ""}.`,
+});
 const artFiltros = document.querySelector("#art-grid .art-filtros");
 if (artFiltros) {
   const lista = document.getElementById("art-grid"), cuenta = lista.querySelector(".art-cuenta");
@@ -5491,7 +5495,7 @@ if (artFiltros) {
     lista.querySelectorAll(".art-card").forEach(c => { c.hidden = !!b.dataset.grupo && c.dataset.grupo !== b.dataset.grupo; });
     lista.querySelectorAll(".art-bloque").forEach(s => { s.hidden = !s.querySelector(".art-card:not([hidden])"); });
     const n = lista.querySelectorAll(".art-card:not([hidden])").length;
-    cuenta.textContent = `${n} ${n === 1 ? "artículo" : "artículos"}${b.dataset.grupo ? ` de ${b.textContent}` : ""}.`;
+    cuenta.textContent = ARTICULOS_TX.cuenta(n, b.dataset.grupo ? b.textContent : "");
   });
 }
 /* "Artículos con este dato" (Fase 2, paso 4): lo escribe el armado al final del pie de cada ficha que usa un artículo (desde el 25 de noviembre
@@ -5867,34 +5871,44 @@ if (calDatos) {
 /* F6 (plan de mejora): datos breves en Artículos. Cada uno es una ficha de otra página resumida: su pregunta, su descripción, su cifra destacada
    (CLAVE), un gráfico chico dibujado con el mismo ayudante y la misma tabla que la ficha, y su texto (TX). Se dibujan al llegar a la pantalla.
    Temas distintos, sin suicidio, muertes violentas ni Instituciones políticas */
+// los textos de los datos breves (en inglés, scripts/en/partes/articulos.js). ficha: la pregunta y la descripción de cada ficha, del índice del sitio
+const BREVES_TX = textosDe("breves", {
+  ficha: f => [f[2], f[7]],
+  argentina: "Argentina", ocde: "OCDE", turistas: "Turistas", autos: "Autos", motos: "Motos", carne: "Carne vacuna",
+  otroPais: "Nacidos en otro país", otroPaisCorto: "Otro país", limitrofes: "Nacidos en países limítrofes", limitrofesCorto: "Limítrofes",
+  total: "Total", residentes: "Residentes", noResidentes: "No residentes",
+  millones: v => n2(v / 1e6) + " M", millonesEje: M, miles: v => n0(v / 1e3) + " mil",
+  ver: "Ver la ficha completa", falla: "No se pudo dibujar el gráfico.",
+});
 const brevesLista = document.getElementById("breves-lista");
 if (brevesLista) {
   const BREVES = [
     {id: "f-nacimientos", t: "nacimientos", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.nacimientos, x: "anio", y0: 40, ref: 100, refLab: `${T.nacimientos[0].anio} = 100`,
-      yf: v => v, vf: n0, series: [{k: "idx_argentina", lab: "Argentina", c: NAR, w: 3}, {k: "idx_ocde", lab: "OCDE", c: css("--ocde"), w: 2.6}]})},
-    {id: "f-receptivo", t: "receptivo", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.turistas_no_residentes_anual, x: "anio", y0: 0, vf: v => n2(v / 1e6) + " M", yf: M,
-      series: [{k: "turistas", lab: "Turistas", c: NAR, w: 3}]})},
-    {id: "f-patentes", t: "patentes", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.patentamientos_anual, x: "anio", y0: 0, vf: v => n0(v / 1e3) + " mil",
-      yf: v => n0(v / 1e3) + " mil", series: [{k: "autos", lab: "Autos", c: NAR, w: 3}, {k: "motos", lab: "Motos", c: FRI, w: 2.4}]})},
+      yf: v => v, vf: n0, series: [{k: "idx_argentina", lab: BREVES_TX.argentina, c: NAR, w: 3}, {k: "idx_ocde", lab: BREVES_TX.ocde, c: css("--ocde"), w: 2.6}]})},
+    {id: "f-receptivo", t: "receptivo", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.turistas_no_residentes_anual, x: "anio", y0: 0, vf: BREVES_TX.millones,
+      yf: BREVES_TX.millonesEje, series: [{k: "turistas", lab: BREVES_TX.turistas, c: NAR, w: 3}]})},
+    {id: "f-patentes", t: "patentes", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.patentamientos_anual, x: "anio", y0: 0, vf: BREVES_TX.miles,
+      yf: BREVES_TX.miles, series: [{k: "autos", lab: BREVES_TX.autos, c: NAR, w: 3}, {k: "motos", lab: BREVES_TX.motos, c: FRI, w: 2.4}]})},
     {id: "f-carne", t: "carne", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.carne_vacuna, x: "anio", y0: 0, vf: v => n1(v) + " kg", yf: v => v + " kg",
-      series: [{k: "kg_por_habitante", lab: "Carne vacuna", c: NAR, w: 3}]})},
+      series: [{k: "kg_por_habitante", lab: BREVES_TX.carne, c: NAR, w: 3}]})},
     {id: "f-migracion-historia", t: "migracion-historia", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.migracion_censos, x: "anio", y0: 0, vf: pct,
-      yf: v => n0(v) + "%", series: [{k: "nacidos_otro_pais_pct", lab: "Nacidos en otro país", corto: "Otro país", c: NAR},
-        {k: "limitrofes_pct", lab: "Nacidos en países limítrofes", corto: "Limítrofes", c: FRI}]})},
-    {id: "f-visitas", t: "visitas", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.visitas_parques_nacionales, x: "anio", y0: 0, vf: v => n2(v / 1e6) + " M", yf: M,
-      series: [{k: "total", lab: "Total", c: css("--ink"), w: 2.6}, {k: "residentes", lab: "Residentes", c: NAR, w: 2.4}, {k: "no_residentes", lab: "No residentes", c: FRI, w: 2.4}]})},
+      yf: v => n0(v) + "%", series: [{k: "nacidos_otro_pais_pct", lab: BREVES_TX.otroPais, corto: BREVES_TX.otroPaisCorto, c: NAR},
+        {k: "limitrofes_pct", lab: BREVES_TX.limitrofes, corto: BREVES_TX.limitrofesCorto, c: FRI}]})},
+    {id: "f-visitas", t: "visitas", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.visitas_parques_nacionales, x: "anio", y0: 0, vf: BREVES_TX.millones,
+      yf: BREVES_TX.millonesEje, series: [{k: "total", lab: BREVES_TX.total, c: css("--ink"), w: 2.6}, {k: "residentes", lab: BREVES_TX.residentes, c: NAR, w: 2.4},
+        {k: "no_residentes", lab: BREVES_TX.noResidentes, c: FRI, w: 2.4}]})},
   ];
   const FI = Object.fromEntries(SITIO.fichas.map(f => [f[0], f]));
   const vale = b => FI[b.id] && paginaDe(b.id) && typeof TX[b.t] === "string";
   const lista = BREVES.filter(vale);
   brevesLista.innerHTML = lista.map(b => {
-    const f = FI[b.id], c = CLAVE[b.id], dir = urlPagina(paginaDe(b.id), "#" + b.id);
-    return `<div class="breve"><h3><a href="${dir}">${esc(f[2])}</a></h3>` + (f[7] ? `<p class="breve-sub">${esc(f[7])}</p>` : "") +
+    const [pregunta, sub] = BREVES_TX.ficha(FI[b.id]), c = CLAVE[b.id], dir = urlPagina(paginaDe(b.id), "#" + b.id);
+    return `<div class="breve"><h3><a href="${dir}">${esc(pregunta)}</a></h3>` + (sub ? `<p class="breve-sub">${esc(sub)}</p>` : "") +
       (c ? `<p class="clave"><span class="num">${c[0]}</span><span class="txt">${c[2] || c[1]}</span></p>` : "") +
       `<div class="breve-graf" data-b="${b.id}" aria-busy="true"></div><p class="breve-texto">${TX[b.t]}</p>` +
-      `<a class="enlace" href="${dir}">Ver la ficha completa</a></div>`;
+      `<a class="enlace" href="${dir}">${BREVES_TX.ver}</a></div>`;
   }).join("");
-  const dibujarBreve = el => { const b = lista.find(x => x.id === el.dataset.b); try { b.dib(el, !REDUCIR); } catch (e) { sinDatos(el, "No se pudo dibujar el gráfico."); } };
+  const dibujarBreve = el => { const b = lista.find(x => x.id === el.dataset.b); try { b.dib(el, !REDUCIR); } catch (e) { sinDatos(el, BREVES_TX.falla); } };
   const grafs = [...brevesLista.querySelectorAll(".breve-graf")];
   if ("IntersectionObserver" in window) {
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { obs.unobserve(e.target); dibujarBreve(e.target); } }), {rootMargin: "200px"});
@@ -6542,7 +6556,7 @@ if (PAGINA !== "inicio") {
     hall = hall.sort((a, b) => b.p - a.p).slice(0, 8).map(r => r.d);
     // con las consultas con IA prendidas (SITIO.ia, docs/ia/CONSULTAS.md): lo escrito puede ir a esa página, donde queda escrito sin
     // enviarse. Con resultados, solo si parece una pregunta (tres palabras o más)
-    const aIA = g => ({t: IDIOMA === "en" ? `Ask the data: “${texto}”` : `Preguntarles a los datos: «${texto}»`, g, u: "consulta-ia?q=" + encodeURIComponent(texto.slice(0, 400))});
+    const aIA = g => ({t: IDIOMA === "en" ? `Ask the data, in Spanish: “${texto}”` : `Preguntarles a los datos: «${texto}»`, g, u: "consulta-ia?q=" + encodeURIComponent(texto.slice(0, 400))});
     if (SITIO.ia && hall.length && pal.length >= 3) hall.push(aIA(tr("Consultas con IA")));
     const rr = respuesta(texto, hall);
     if (rr) hall.unshift(rr);

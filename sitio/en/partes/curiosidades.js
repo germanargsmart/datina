@@ -17,9 +17,7 @@ nombres: `In ${cu.nom_anio}, ${n0(cu.nena_n)} babies were registered with the na
 `most popular boys' name in ${cu.varon_prov_n} of the 24 jurisdictions. In ${cu.nom_ini}, the first year of the series, the top names were ${cu.nena0} for girls and ` +
 `${cu.varon0} for boys.` + (cu.lionel_anio ? ` In ${cu.lionel_anio}, ${n0(cu.lionel_max)} babies were registered with the name Lionel, ` +
 `${(t => t === "2" ? "twice" : `${t} times`)(veces(cu.lionel_max, cu.lionel_prev))} as many as the year before.` : ""),
-carne: `From January through ${per(cu.carne_ytd_hasta)}, beef consumption ran at an annual rate of ${n1(cu.carne_ytd)} kilograms per resident` +
-`${cu.carne_min_serie ? ", below the average for any full year in the series" : ""}. In ${per(cu.asado_hasta)}, a kilogram of asado (beef ribs) cost as much as ` +
-`${n1(cu.asado)} kilograms of chicken in Greater Buenos Aires. In ${cu.asado_ini_anio}, it cost as much as ${n1(cu.asado_ini)} kilograms.`,
+carne: EN.breves.carne(),
 vino: `Wineries in Mendoza supplied ${pct(cu.vino_mza)} of the wine sold in Argentina in ${cu.vino_anio}.` + vaDelAnio(R.ytd.vino, cu.vino_anio, "sales"),
 yerba: (cu.yerba_max_anio === cu.yerba_anio ? `Mills shipped more yerba mate in ${cu.yerba_anio} than in any other year since ${cu.yerba_ini}.`
 : `Mills shipped more yerba mate in ${cu.yerba_max_anio} than in any other year since ${cu.yerba_ini}: ${n1(cu.yerba_max)} million kilograms.`) +

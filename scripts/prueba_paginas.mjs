@@ -30,7 +30,9 @@ const servidor = createServer((req, res) => {
   const archivo = normalize(join(SITIO, ruta));
   if (!archivo.startsWith(SITIO)) { res.writeHead(403); res.end(); return; }
   try { const d = readFileSync(archivo); res.writeHead(200, {"Content-Type": TIPOS[extname(archivo)] || "application/octet-stream"}); res.end(d); }
-  catch { res.writeHead(404); res.end(); }
+  // una dirección sin página: la 404 más cercana, como Cloudflare Pages (/en/a/b da sitio/en/404.html)
+  catch { const f = /\.html$/.test(ruta) && !/\.html$/.test(new URL(req.url, "http://local").pathname) ? readFileSync(join(SITIO, ruta.startsWith("/en/") ? "en/404.html" : "404.html")) : "";
+    res.writeHead(404, f ? {"Content-Type": TIPOS[".html"]} : {}); res.end(f); }
 });
 await new Promise(r => servidor.listen(0, "127.0.0.1", r));
 const B = `http://127.0.0.1:${servidor.address().port}/`;
@@ -101,7 +103,7 @@ async function revisarPagina(pg, intento = 1) {
   // accesibilidad (paso 6): cada gráfico con nombre para lectores de pantalla (después de recorrer la página, cuando ya se dibujaron),
   // el enlace para saltar al contenido y las migas subrayadas
   const ac = await p.eval(`({sinNombre: [...document.querySelectorAll('[role="img"]')].filter(e => !(e.getAttribute("aria-label") || "").trim() && !e.getAttribute("aria-labelledby")).length,
-    saltar: !!document.querySelector('a.saltar[href="#contenido"]') && !!document.getElementById("contenido"),
+    saltar: !!document.querySelector('a.saltar[href="${pg.replace(".html", "") === "404" ? "404" : ""}#contenido"]') && !!document.getElementById("contenido"),
     migas: [...document.querySelectorAll(".migas a")].filter(a => !getComputedStyle(a).textDecorationLine.includes("underline")).length})`);
   if (ac.sinNombre) problemas.push(`${pg}: ${ac.sinNombre} gráficos sin nombre para lectores de pantalla`);
   if (!ac.saltar) problemas.push(`${pg}: falta "Saltar al contenido" o su destino`);
@@ -990,6 +992,20 @@ await tecla("Tab");
 if (!(await q.eval(`document.activeElement.classList.contains("saltar")`))) problemas.push(`trabajo.html: la primera parada de Tab no es "Saltar al contenido" (${await enFoco()})`);
 await tecla("Enter");
 if (!(await q.eval(`document.activeElement.tagName === "H1"`))) problemas.push(`trabajo.html: "Saltar al contenido" no lleva el foco al título (${await enFoco()})`);
+// en la 404, que se ve en cualquier dirección y tiene <base>, el salto se queda en la página, con JavaScript y sin él (29 de diciembre de 2026: sin
+// JavaScript llevaba a la portada). Un clic de verdad en el enlace enfocado, en los dos idiomas
+for (const js of [true, false]) for (const [u, h1] of [["a/b/no-existe", "Esta página no existe"], ["en/a/b/no-existe", "This page does not exist"]]) {
+  await q.send("Emulation.setScriptExecutionDisabled", {value: !js});
+  await q.ir(B + u, 1000);
+  await tecla("Tab"); await espera(200);
+  const {root} = await q.send("DOM.getDocument"), {nodeId} = await q.send("DOM.querySelector", {nodeId: root.nodeId, selector: ".saltar"});
+  const [x1, y1, x2, , , y3] = (await q.send("DOM.getBoxModel", {nodeId})).model.content;
+  for (const type of ["mousePressed", "mouseReleased"]) await q.send("Input.dispatchMouseEvent", {type, x: (x1 + x2) / 2, y: (y1 + y3) / 2, button: "left", clickCount: 1});
+  await espera(1200);
+  await q.send("Emulation.setScriptExecutionDisabled", {value: false});
+  const r = await q.eval(`document.querySelector("h1")?.textContent.replace(/\\s+/g, " ").trim()`), foco = await q.eval(`document.activeElement.tagName === "H1" || document.activeElement.id === "contenido" || location.hash === "#contenido"`);
+  if (r !== h1 || !foco) problemas.push(`/${u} ${js ? "con" : "sin"} JavaScript: "Saltar al contenido" lleva a otro lado (${await q.eval("location.pathname + location.hash")}, «${r}»)`);
+}
 await q.ir(B + "index.html", 1000);
 if (!(await q.eval(`(document.getElementById("mapa").getAttribute("aria-label") || "").includes("Provincias") && document.getElementById("mapa").getAttribute("aria-hidden") !== "true"`)))
   problemas.push("index.html: el mapa no dice que la lista de Provincias es su camino con el teclado");

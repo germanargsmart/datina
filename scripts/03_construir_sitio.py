@@ -2484,6 +2484,10 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
             h = h.replace(_a, _b, 1)
     if id_ == "404":
         h = h.replace("<head>", '<head>\n<base href="/">\n<meta name="robots" content="noindex">', 1)
+        # "Saltar al contenido" (29 de diciembre de 2026): con ese <base>, #contenido a secas es la portada. Con JavaScript lo corrige datina.js, y sin
+        # él (o antes de que llegue) el enlace va a /404, que Cloudflare sirve con esta misma página. En inglés, ingles.py lo deja en /en/404
+        assert h.count('href="#contenido"') == 1, "404: el enlace para saltar al contenido"
+        h = h.replace('href="#contenido"', 'href="404#contenido"', 1)
     if titulo:
         h = h.replace(TITULO, f"<title>{e(titulo)} | Datina</title>", 1)
         h = h.replace(DESCR, f'<meta name="description" content="{e(descripcion)}">', 1)
@@ -2844,7 +2848,7 @@ import ingles, os  # noqa: E402
 INGLES_PUBLICADO, _en_bien = SITIO_CONF.get("ingles", False), True
 try:
     _en_pags, _en_fichas, _en_viejos = ingles.armar(HTML_ES, PLANTILLA_CRUDA, RESUMEN, SITIO, frecuencia=FRECUENCIA,
-                                                    frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, publicar=INGLES_PUBLICADO,
+                                                    frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, atraso_es=aviso_atraso, publicar=INGLES_PUBLICADO,
                                                     url_sitio=URL_SITIO or "", codigos={v: k for k, v in PAG_PROV.items()})
     _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD, "--en"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
     if _txt.returncode:
@@ -2980,6 +2984,6 @@ if _grandes:
 respaldo_sitio.terminado()
 print(f"Listo: sitio/index.html, {len(SECCIONES)} paginas de seccion y {len(NOTAS)} articulos")
 if ATRASADAS:
-    print("Fichas con el dato más atrasado que lo habitual (el pie lo dice): " + ", ".join(ATRASADAS))
+    print("Fichas con el dato más atrasado que lo habitual (el pie lo dice): " + ", ".join(dict.fromkeys(ATRASADAS)))
 if AVISO_POBREZA:
     print(AVISO_POBREZA)

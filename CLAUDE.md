@@ -49,7 +49,8 @@ scripts/pruebas_datos.py       pruebas de los datos: si fallan, no se arma ni se
 scripts/ingles.py              desde el 28 de noviembre de 2026, la edición en inglés (docs/roadmap/INGLES.md): 03 la llama al final y arma sitio/en/ desde
                                las páginas castellanas en memoria. Los textos fijos en inglés están en scripts/en/textos.json (con la huella del castellano),
                                lo que escribe el código en scripts/en/nucleo.js y scripts/en/partes/<página>.js, y las huellas del castellano de lo que
-                               escribe el código en scripts/en/huellas.json (python scripts/ingles.py --anotar). Publicada desde el 28 de diciembre de 2026
+                               escribe el código en scripts/en/huellas.json (python scripts/ingles.py --anotar). Artículos y el Catálogo los pasa
+                               scripts/ingles_listas.py: una respuesta de artículo con una forma nueva lleva ahí su inglés, o el armado frena. Publicada desde el 28 de diciembre de 2026
                                ("ingles": true en datos/manual/sitio.json, con el botón de idioma. Con false: noindex y sin enlaces). Si falla en la actualización automática, el castellano se publica igual.
                                En castellano, los textos fijos de la interfaz de datina.js pasan por tr() y dan el mismo texto
 scripts/seo_indicadores.py     desde el 4 de diciembre de 2026, las 48 páginas pobreza-en-<provincia> y salarios-en-<provincia> (estrategia de posicionamiento,

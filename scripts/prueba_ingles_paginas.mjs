@@ -77,7 +77,7 @@ await p.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-m
 
 // lo que se ve: los textos (sin los resultados de la lupa ni los nombres de los documentos de las fuentes), los cuadros y los atributos
 const JUNTAR = `(() => {
-  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, #tendencias [lang="es"], .creditos li, script, style');
+  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, #tendencias [lang="es"], .creditos li, .cat-dic [lang="es"], .cat-filas [lang="es"], .cat-otros [lang="es"], script, style');
   const t = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !fuera(n.parentElement) && n.parentElement.getClientRects().length) t.push(s); }
@@ -125,6 +125,8 @@ const numeros = (s, idioma) => [...String(s).replace(/\d+\.[ªº]|\d+°(?= grado
   return Math.round(v * 1e4) / 1e4;
 }).filter(v => !Number.isNaN(v));
 
+// lo que mostró la vista previa de una tabla del Catálogo en cada idioma: es el mismo archivo
+const extraPrevia = {};
 async function recorrer(url, idioma, completo, provGuardada = null) {
   const vistos = new Set(), rotos = new Set(), errores = [];
   await p.tamano(1440, 900);
@@ -269,6 +271,59 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       await juntar();
     }
     if (!await p.eval(`!document.getElementById("correo-gracias").hidden`)) errores.push("Contacto: no se ve el agradecimiento");
+  }
+  // Artículos (29 de diciembre de 2026): cada respuesta, por su artículo, los filtros por tema y los datos breves, con su gráfico
+  // (el menú de Historias también tiene una respuesta, en todas las páginas)
+  if (await p.eval(`!!document.getElementById("art-grid")`)) {
+    if (completo !== "sin-cifras") (await p.eval(`[...document.querySelectorAll("#art-grid .art-resp")].map(e => [e.dataset.art, e.textContent])`))
+      .forEach(([a, t]) => { if (!t.trim()) errores.push(`Artículos: ${a} sin respuesta`); cifras[`resp-${a}`] = {clave: t.replace(/(\d{4})[-–](?=\d{4})/g, "$1 "), graf: [], tabla: []}; });
+    const n = await p.eval(`document.querySelectorAll(".art-filtros button").length`);
+    if (n < 5) errores.push(`Artículos: ${n} botones de filtro`);
+    for (let i = 0; i < n; i++) { await p.eval(`document.querySelectorAll(".art-filtros button")[${i}].click()`); await espera(120); await estado(`filtro-${i}`, ".art-cuenta"); }
+    await p.eval(`document.querySelector(".art-filtros button").click(); document.getElementById("breves-lista").scrollIntoView()`); await p.recorrer(900, 60); await espera(800);
+    // ("doce meses" y "12 months", y el inglés de los turistas dice los años de la serie, que en castellano están solo en la descripción)
+    await juntar();
+    if (completo !== "sin-cifras") cifras.breves = {clave: "", graf: [], tabla: (await p.eval(`[...document.querySelectorAll("#breves-lista svg text:not(.etq), #breves-lista p")].map(e => e.textContent)`))
+      .map(t => t.replace(/\bdoce meses\b/g, "12 meses").replace(/From \d{4} through \d{4}, the highest annual number/, "the highest annual number"))};
+    if (!(await p.eval(`document.querySelectorAll("#breves-lista svg").length`))) errores.push("Artículos: los datos breves no dibujaron ningún gráfico");
+  }
+  // el Catálogo: las 365 tablas a la vista con su diccionario abierto, los filtros, una búsqueda sin resultados y tres vistas previas. Lo que trae cada
+  // archivo queda en castellano y marcado (lang="es"). Las cifras de cada tabla las compara scripts/prueba_ingles.py
+  if (await p.eval(`!!document.getElementById("cat-lista")`)) {
+    await estado("cat-inicio", "#cat-cuenta, #cat-mas");
+    for (let k = 0; k < 40 && await p.eval(`!document.getElementById("cat-mas").hidden`); k++) await p.eval(`document.getElementById("cat-mas").click()`);
+    await p.eval(`document.querySelectorAll("#cat-lista .cat-previa").forEach(d => d.hidden = false)`); await espera(300);
+    await juntar();
+    const dic = await p.eval(`[document.querySelectorAll("#cat-lista > .cat-item").length, [...document.querySelectorAll("#cat-lista .cat-dic")].filter(d => d.getClientRects().length).length]`);
+    if (!dic[0] || dic[0] !== dic[1]) errores.push(`Catálogo: ${dic[1]} diccionarios a la vista para ${dic[0]} tablas`);
+    await p.eval(`document.querySelectorAll("#cat-lista .cat-previa").forEach(d => d.hidden = true)`);
+    const quedan = await p.eval(`document.querySelectorAll("#cat-lista > [hidden]").length`);
+    if (quedan) errores.push(`Catálogo: quedan ${quedan} tablas sin mostrar`);
+    (await p.eval(`[...document.querySelectorAll(".cat-filtros option, #cat-tema option, #cat-org option, #cat-cob option, #cat-anio option")].map(o => o.textContent)`)).forEach(s => vistos.add(s.normalize("NFC")));
+    for (const [id, v] of [["cat-tema", 1], ["cat-org", 3], ["cat-cob", 1], ["cat-anio", 5]]) {
+      await p.eval(`(() => { const s = document.getElementById("${id}"); s.selectedIndex = ${v}; s.dispatchEvent(new Event("change", {bubbles: true})); })()`); await estado(`cat-${id}`, "#cat-cuenta, #cat-mas");
+    }
+    await p.eval(`document.getElementById("cat-limpiar").click()`); await cambiar("#cat-q", "zzqx", "input"); await estado("cat-nada", "#cat-cuenta");
+    await p.eval(`document.getElementById("cat-limpiar").click()`);
+    for (const n of ["empleo_provincias", "rutas_exportaciones", "nombres_serie"]) {
+      await cambiar("#cat-q", n, "input"); await p.eval(`document.querySelector("#cat-${n} .cat-ver").click()`);
+      for (let k = 0; k < 40 && !(await p.eval(`!!document.querySelector("#cat-${n} .cat-filas table")`)); k++) await espera(250);
+      await juntar();
+      const v = await p.eval(`(() => { const x = document.querySelector("#cat-${n} .cat-filas table"); return x && {cap: x.caption.textContent, celdas: [...x.querySelectorAll("th, td")].map(c => c.textContent).join("|"),
+        marcada: x.tHead.lang === "es" && x.tBodies[0].lang === "es"}; })()`);
+      if (!v || !v.celdas) { errores.push(`Catálogo: la vista previa de ${n} no se armó`); continue; }
+      if (idioma === "en" ? !v.marcada : v.marcada) errores.push(`Catálogo: lo que trae ${n} se marca con lang="es" en inglés y solo en inglés`);
+      if (completo !== "sin-cifras") { cifras[`previa-${n}`] = {clave: v.cap, graf: [], tabla: []}; (extraPrevia[n] ||= {})[idioma] = v.celdas; }
+      if (extraPrevia[n]?.es && extraPrevia[n]?.en && extraPrevia[n].es !== extraPrevia[n].en) errores.push(`Catálogo: la vista previa de ${n} no trae lo mismo en los dos idiomas`);
+    }
+    await p.eval(`document.getElementById("cat-limpiar").click()`);
+  }
+  // Consultas con IA: la pregunta del enlace y el aviso de una pregunta corta (sin mandar nada). Las respuestas y los errores, en prueba_consulta_ia_pagina.mjs
+  if (await p.eval(`!!document.getElementById("ia-form")`)) {
+    await p.ir(url + (url.includes("?") ? "&" : "?") + "q=" + encodeURIComponent("¿Cuánto se gana en Neuquén?"), 800); await juntar();
+    if (!(await p.eval(`document.getElementById("ia-estado").textContent.trim()`))) errores.push("Consultas con IA: no avisa que la pregunta quedó escrita");
+    vistos.add(await p.eval(`document.getElementById("ia-estado").textContent`));
+    await p.eval(`document.getElementById("ia-pregunta").value = "a"; document.getElementById("ia-enviar").click()`); await espera(150); vistos.add(await p.eval(`document.getElementById("ia-estado").textContent`));
   }
   // Usar los datos: todas las fechas del calendario
   if (await p.eval(`!!document.getElementById("cal-datos")`)) {
@@ -557,8 +612,14 @@ for (const pid of PAGS) {
   // Cruces, Nosotros, Usar los datos y Contacto: las medidas que se llaman igual en los dos idiomas, los nombres de archivos, las direcciones para programas, el correo, la fuente ¿Cómo Votó? (con su traducción al
   // lado) y la dirección de la cita de ejemplo, que acá es la del servidor de la prueba
   const LITERALES = {cruces: ["R²", "VIF", "Variable", "¿Cómo Votó?"], nosotros: ["tabla_larga.csv", ".metadata.json", "datos/empleo_provincias.metadata.json", "¿Cómo Votó?"], contacto: ["contacto@datina.com.ar"],
+    // la pregunta de ejemplo, en castellano como pide la página y con su traducción al lado
+    "consulta-ia": ["¿cuánto se gana en Neuquén?"],
     "usar-datos": [".metadata.json", "https://datina.com.ar/datos/catalogo.json", "https://datina.com.ar/api/datos", "https://datina.com.ar/api/mcp", `${B}en/trabajo#f-salarios`]};
   (LITERALES[pid] || []).forEach(x => lugares.add(x));
+  // el Catálogo: los nombres de los archivos, y los de un registro y una revista que van en castellano dentro de su fuente
+  if (pid === "catalogo") { JSON.parse(readFileSync(join(SITIO, "datos", "catalogo.json"), "utf8")).tablas.forEach(t => lugares.add(`${t.tabla}.csv`));
+    ["Registro de las Personas", "Notas de Población", "¿Cómo Votó?", "Consejo del Salario", "calendario_indec", "elecciones_oficiales_totales", "Juntos por el Cambio", "Otros servicios (confidencial)", "Sin país informado", "en_duda", "BAS (British Antarctic Survey)",
+      "COMNAP (Council of Managers of National Antarctic Programs)", "IAATO (International Association of Antarctica Tour Operators)", "MapBiomas Argentina", "NSIDC (National Snow and Ice Data Center)"].forEach(x => lugares.add(x)); }
   // Curiosidades: las búsquedas de ejemplo que la línea de estado nombra
   if (pid === "curiosidades") BUSQUEDAS.forEach(x => { lugares.add(x.titulo); (x.noticias || []).forEach(n => lugares.add(n.fuente)); });
   if (pid === "politica") RESUMEN.elecciones.forEach(e => e.candidatos.forEach(c => [c.c, c.fuerza, ...(c.listas || []).map(l => l.n)]
