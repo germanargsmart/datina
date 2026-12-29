@@ -476,7 +476,7 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 1. Antes de tocar nada, guardar lo que muestra la página castellana en todos sus estados, para comparar después. El recorrido queda en un archivo como `scripts/recorrido_encuestas.mjs`, que después usa la prueba.
 2. En su programa, juntar todos los textos en `const ES = {...}`, y debajo la línea de `H` de `scripts/salud.js`. Usar `TX.` donde había un texto, `dato()` donde se muestra uno de los datos y `RAIZ + "datos/..."` en cada pedido. El programa tiene que pedir sus textos antes de buscar su lugar en la página. Comparar: el castellano tiene que dar 0 diferencias.
 3. Escribir `scripts/en/herramientas/<programa>.js` con las mismas claves.
-4. Sumar la página a `"paginas"` de `textos.json`, con sus textos fijos (`python scripts/ingles.py --pagina <página>` los lista), `"programas"` (en el orden en que los pide la página) y `"datos"`: cada archivo con los caminos de lo que no se ve, como `"zonas.*.4"`.
+4. Sumar la página a `"paginas"` de `textos.json`, con sus textos fijos (`python scripts/ingles.py --pagina <página>` los lista), `"programas"` (en el orden en que los pide la página) y `"datos"`: cada archivo con los caminos de lo que no se traduce: lo que no se ve, como `"zonas.*.4"`, y las citas de los trabajos (`"notas.*.citas.*"`), que se ven y quedan como en castellano, también con su "y" entre autores.
 5. Armar. El aviso lista los textos de los datos sin inglés, que van en `"datos"` o en `"datos_patrones"`.
 6. `python scripts/ingles.py --anotar`, que tiene que nombrar solo lo nuevo, las pruebas y la revisión del editor.
 

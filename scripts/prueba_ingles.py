@@ -285,6 +285,19 @@ def controles(problemas):
                 continue
             if "__DATOS__" in t_en or re.search(r'"datos/', t_en):
                 problemas.append(f"{pid}: el inglés de la herramienta quedó sin sus datos, o pide un archivo por su cuenta")
+            # la actualización automática (DATINA_INGLES_TOLERANTE): si un texto de los datos cambia, sitio/en/ queda como estaba y lee los datos nuevos. El
+            # archivo de hoy, corrido en Node, tiene que dar el inglés de un texto conocido, el castellano de uno que no conoce (nunca "undefined") y avisarlo
+            conocido = next(k for k in T["datos"] if json.dumps(k, ensure_ascii=False) in t_en)
+            prog_js = tmp / f"dato_{pid}.js"
+            prog_js.write_text("globalThis.window = globalThis; const avisos = []; console.error = x => avisos.push(x);\n" + t_en +
+                               f"\nconst H = DATINA_HERR.usar('nada', {{}}); DATINA_HERR.en('nada', {{}}); const {{dato}} = DATINA_HERR.usar('nada', {{}});\n"
+                               f"console.log(JSON.stringify([H, dato({json.dumps(conocido)}), dato('Una nota nueva sin traducir'), avisos.filter(a => a.includes('Una nota nueva')).length]));", encoding="utf-8")
+            r = __import__("subprocess").run(["node", str(prog_js)], capture_output=True, text=True, encoding="utf-8")
+            sale = json.loads(r.stdout) if r.returncode == 0 else r.stderr[-300:]
+            if sale == [None, T["datos"][conocido], "Una nota nueva sin traducir", 1]:
+                hechos += 1
+            else:
+                problemas.append(f"{pid}: con un texto de los datos sin inglés, la página no muestra el castellano: {sale}")
             archivo = next(iter(conf["datos"]))
             otro_sitio = tmp / f"sitio_{pid}"
             (otro_sitio / "datos").mkdir(parents=True)
