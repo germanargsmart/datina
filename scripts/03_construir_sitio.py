@@ -2162,6 +2162,7 @@ for marca, valor in {"<!--TEMAS-BARRA-->": _barra, "<!--TEMAS-MENU-->": _menu, "
 # recibe, y el autor decidió ocultarlos hasta elegir otro servicio. Con "formularios" vacío en datos/manual/sitio.json, el armado saca la
 # suscripción del pie y el formulario de Contacto, que da el correo de "correo_contacto" o dice que todavía no está disponible. Con "netlify", quedan como estaban
 SITIO_CONF = json.loads((RAIZ / "datos" / "manual" / "sitio.json").read_text(encoding="utf-8"))
+NOCHE = SITIO_CONF.get("noche", False)  # el modo nocturno (docs/roadmap/NOCHE.md)
 FORMULARIOS = SITIO_CONF.get("formularios", "").strip()
 assert FORMULARIOS in ("", "netlify"), 'datos/manual/sitio.json: "formularios" tiene que ser "netlify" o quedar vacío'
 if not FORMULARIOS:
@@ -2812,7 +2813,7 @@ assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", LASTMOD), f"la fecha de actualización
 # Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
 # netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
 # cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
-CACHE_LARGO = (["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
+CACHE_LARGO = (["/noche.css"] * NOCHE + ["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
                + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
 # Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
 # texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download
@@ -2866,6 +2867,12 @@ except Exception as _ex:  # cualquier falla del inglés: el castellano ya está 
 # Lo que lleva las páginas en inglés va después de su paso (28 de diciembre de 2026, cuando se publicó la edición en inglés): el botón y los hreflang de
 # las castellanas, las imágenes al compartir, el sitemap y llms.txt. Mira las páginas que hay en sitio/en/, también si el paso falló y volvió a la de antes
 EN_PUBLICADAS = ingles.enlazar_gemelas(SITIO, URL_SITIO or "") if INGLES_PUBLICADO else []
+# El modo nocturno (28 de diciembre de 2026, docs/roadmap/NOCHE.md), con las páginas ya escritas: su texto sale siempre de las de día. Con "noche" apagado
+# en datos/manual/sitio.json las páginas no cambian
+import noche  # noqa: E402
+_noches = noche.aplicar(SITIO, NOCHE)
+if NOCHE:
+    print(f"Modo nocturno: en {_noches} páginas")
 imagen_social.terminar(conservar="" if _en_bien else "en-")
 # sitemap.xml y robots.txt solo con la dirección definitiva (datos/manual/sitio.json). Sin ella se borran, si quedaron de antes
 for _f in ("sitemap.xml", "robots.txt"):

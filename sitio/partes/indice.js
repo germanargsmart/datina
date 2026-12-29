@@ -68,7 +68,7 @@ const C = lienzo(el, datos.length * fila + 30, {t: 22, r: 44, b: 8, l: angosto ?
 const {g, iw} = C, x = d3.scaleLinear().domain([0, 10]).range([0, iw]);
 g.append("g").attr("class", "eje").call(d3.axisTop(x).ticks(5).tickSize(0).tickPadding(6)).call(a => a.select(".domain").remove());
 const filas = g.selectAll("g.f").data(datos, d => d.f.codigo_indec).join("g").attr("class", "f")
-.attr("opacity", d => prov && d.f.codigo_indec !== prov ? .6 : 1);
+.attr("opacity", d => prov && d.f.codigo_indec !== prov ? ATENUADO(.6) : 1);
 const destino = (d, i) => `translate(0,${i * fila})`;
 filas.attr("transform", (d, i) => yPrev[d.f.codigo_indec] != null ? `translate(0,${yPrev[d.f.codigo_indec]})` : destino(d, i));
 if (anim && !REDUCIR) filas.transition().duration(DUR_G).ease(EASE).attr("transform", destino); else filas.attr("transform", destino);

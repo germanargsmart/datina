@@ -1,3 +1,5 @@
+/noche.css
+  Cache-Control: public, max-age=31536000, immutable
 /datina.css
   Cache-Control: public, max-age=31536000, immutable
 /datina.js

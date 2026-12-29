@@ -22,6 +22,20 @@
   --pb-sol: #F6B40E;
   --pb-sol-trazo: #C98F00;
   --pb-sol-fondo: #FFF4D1;
+  /* lo que de noche cambia de papel (scripts/noche.css): el vidrio de los botones y del bloque de temas, y la tinta sobre el sol */
+  --pb-sobre-sol: #17212E;
+  --pb-vidrio: rgb(255 255 255 / .6);
+  --pb-vidrio-borde: rgb(23 33 46 / .14);
+  --pb-vidrio-luz: rgb(255 255 255 / .9);
+  --pb-prim-fondo: rgb(44 116 181 / .14);
+  --pb-prim-borde: rgb(44 116 181 / .38);
+  --pb-temas-fondo: #D9E7F6;
+  --pb-panel: rgb(255 255 255 / .58);
+  --pb-panel-borde: rgb(255 255 255 / .75);
+  --pb-panel-linea: rgb(23 33 46 / .12);
+  --pb-riel: rgb(35 95 154 / .86);
+  --pb-tab-fondo: #FFFFFF;
+  --pb-tab-tinta: #17212E;
   --pb-r-card: 14px;
   --pb-r-panel: 20px;
   --pb-mono: var(--mono, "Roboto Mono", ui-monospace, monospace);
@@ -59,20 +73,20 @@
   height: 44px; padding: 0 18px; border-radius: 22px; cursor: pointer;
   font-family: var(--pb-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--pb-tinta);
-  background: rgb(255 255 255 / .6);
-  border: 1px solid rgb(23 33 46 / .14);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 2px rgb(23 33 46 / .06);
+  background: var(--pb-vidrio);
+  border: 1px solid var(--pb-vidrio-borde);
+  box-shadow: inset 0 1px 0 var(--pb-vidrio-luz), 0 1px 2px rgb(23 33 46 / .06);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   backdrop-filter: blur(14px) saturate(1.3);
   transition: background-color var(--pb-dur) ease-out, border-color var(--pb-dur) ease-out, color var(--pb-dur) ease-out;
 }
 .pb-boton--primario {
   color: var(--pb-azul-hondo);
-  background: rgb(44 116 181 / .14);
-  border-color: rgb(44 116 181 / .38);
+  background: var(--pb-prim-fondo);
+  border-color: var(--pb-prim-borde);
 }
 .pb-boton:hover, .pb-boton:active, .pb-boton:focus-visible {
-  background: var(--pb-sol); border-color: var(--pb-sol-trazo); color: var(--pb-tinta);
+  background: var(--pb-sol); border-color: var(--pb-sol-trazo); color: var(--pb-sobre-sol);
 }
 .pb-boton[disabled] { opacity: .4; pointer-events: none; }
 
@@ -164,19 +178,19 @@ html:not(.js) .pb-nav { display: none; }
 .pb-partes i:first-child { background: var(--pb-azul); border-radius: 4px 0 0 4px; flex: 0 0 var(--v); }
 
 /* ---------- 2. Explorá por tema: bloque de vidrio ---------- */
-.pb-temas { position: relative; overflow: hidden; border-radius: 28px; padding: 28px; background: #D9E7F6; }
+.pb-temas { position: relative; overflow: hidden; border-radius: 28px; padding: 28px; background: var(--pb-temas-fondo); }
 .pb-temas__luz { position: absolute; border-radius: 50%; pointer-events: none; }
 .pb-temas__luz--azul { left: -90px; top: -150px; width: 420px; height: 420px; background: var(--pb-azul); opacity: .55; filter: blur(70px); }
 .pb-temas__luz--sol { right: 60px; bottom: -190px; width: 380px; height: 380px; background: var(--pb-sol); opacity: .5; filter: blur(80px); }
 .pb-temas__luz--blanca { right: -60px; top: -120px; width: 300px; height: 300px; background: #fff; opacity: .7; filter: blur(60px); }
 .pb-temas__panel {
   position: relative; display: flex; min-height: 348px; overflow: hidden;
-  border-radius: var(--pb-r-panel); border: 1px solid rgb(255 255 255 / .75);
-  background: rgb(255 255 255 / .58);
+  border-radius: var(--pb-r-panel); border: 1px solid var(--pb-panel-borde);
+  background: var(--pb-panel);
   -webkit-backdrop-filter: blur(22px) saturate(1.3);
   backdrop-filter: blur(22px) saturate(1.3);
 }
-.pb-temas__riel { flex: none; width: 304px; padding: 20px 16px; display: flex; flex-direction: column; gap: 4px; background: rgb(35 95 154 / .86); }
+.pb-temas__riel { flex: none; width: 304px; padding: 20px 16px; display: flex; flex-direction: column; gap: 4px; background: var(--pb-riel); }
 .pb-temas__tab {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   width: 100%; height: 58px; padding: 0 16px; border: 0; border-radius: 12px; cursor: pointer;
@@ -185,7 +199,7 @@ html:not(.js) .pb-nav { display: none; }
 }
 .pb-temas__tab small { font-family: var(--pb-mono); font-size: 12px; font-weight: 500; }
 .pb-temas__tab:hover { background: rgb(255 255 255 / .14); }
-.pb-temas__tab[aria-selected="true"] { background: #fff; color: var(--pb-tinta); }
+.pb-temas__tab[aria-selected="true"] { background: var(--pb-tab-fondo); color: var(--pb-tab-tinta); }
 .pb-temas__tab:focus-visible { outline-color: #fff; }
 .pb-temas__detalle { flex: 1 1 0; min-width: 0; padding: 32px 36px; display: flex; flex-direction: column; gap: 32px; }
 .pb-tema { display: flex; flex-direction: column; gap: 24px; }
@@ -194,7 +208,7 @@ html:not(.js) .pb-nav { display: none; }
    hay JavaScript, se ven los cinco, uno debajo del otro, y el riel, que no podría hacer nada, no se muestra */
 .js:not(.pb-abierto) .pb-temas:not(.pb-listo) .pb-tema:not(:first-child) { display: none; }
 html:not(.js) .pb-temas__riel, .pb-abierto .pb-temas__riel { display: none; }
-.pb-tema__tit { font-size: 22px; font-weight: 600; padding-bottom: 16px; border-bottom: 1px solid rgb(23 33 46 / .12); }
+.pb-tema__tit { font-size: 22px; font-weight: 600; padding-bottom: 16px; border-bottom: 1px solid var(--pb-panel-linea); }
 .pb-tema__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
 .pb-item { display: flex; align-items: center; gap: 16px; min-height: 44px; }
 .pb-item__txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -222,9 +236,9 @@ html:not(.js) .pb-temas__riel, .pb-abierto .pb-temas__riel { display: none; }
 
 /* ---------- Sin soporte de vidrio ---------- */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .pb-temas__panel { background: #fff; }
+  .pb-temas__panel { background: var(--pb-sup); }
   .pb-temas__riel { background: var(--pb-azul-hondo); }
-  .pb-boton { background: #fff; }
+  .pb-boton { background: var(--pb-sup); }
   .pb-boton--primario { background: #E3EEF9; }
 }
 

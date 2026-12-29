@@ -3,6 +3,7 @@
 const raiz = document.getElementById("mu");
 if (!raiz) return;
 const $ = id => document.getElementById(id);
+if (document.documentElement.dataset.tema === "noche") raiz.querySelectorAll(".rt-ayuda").forEach(e => { e.textContent = e.textContent.replace("clara y termina oscura", "tenue y termina brillante"); });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const dec = (v, n) => (Math.sign(v) * Math.round(Math.abs(v) * 10 ** n + 1e-9) / 10 ** n).toLocaleString("es-AR", {minimumFractionDigits: n, maximumFractionDigits: n});
 const num = v => Math.round(v).toLocaleString("es-AR"), pct = v => dec(v, 1).replace(/,0$/, "") + "%";
