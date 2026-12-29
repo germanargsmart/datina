@@ -68,6 +68,8 @@ const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Buenos Aires City
 // en tr() de datina.js
 // "columnas_ficha": el nombre de una columna en la tabla de una ficha, cuando no es el de todo el sitio ("casos" son "Responses" en la rotación)
 const COL_FICHA = "__COL_FICHA__";
+// (el nombre de otra ficha en lugar de sus columnas: las mismas que esa. Cruces y Ordenar las 24 leen los mismos indicadores)
+const COL_DE = f => typeof COL_FICHA[f] === "string" ? COL_FICHA[COL_FICHA[f]] : COL_FICHA[f];
 // "tal_cual": las columnas de una ficha con nombres propios, que quedan como están (los legisladores, los bloques y los partidos de
 // Instituciones políticas: etapa 3)
 const TAL_CUAL = "__TAL_CUAL__";
@@ -153,7 +155,7 @@ window.EN = {
   trim: (t, corto = false) => trimestre(t[1], t[0], corto),
   // el encabezado de una columna de "Ver tabla"
   colYa: c => (COL_YA.add(c), c),
-  col: (c, ficha) => { if (COL_YA.has(c)) return c; if (COL_FICHA[ficha]?.[c]) return COL_FICHA[ficha][c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
+  col: (c, ficha) => { if (COL_YA.has(c)) return c; if (COL_DE(ficha)?.[c]) return COL_DE(ficha)[c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
   // el texto de una celda: los nombres de lugares con su nombre en inglés, los trimestres ("2T2016"), los códigos y los números como
   // están, y lo demás de "valores"
   // (un "nombre" o un "territorio" que está en "valores" no es un lugar: las asignaciones familiares de la AUH, los insumos de la construcción. "aglomerados" es una lista de lugares, "clave"

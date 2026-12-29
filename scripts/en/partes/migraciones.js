@@ -54,13 +54,7 @@ EN.anotar("LEAD", () => {
       `population born in another province was highest in ${nom(MGC.otra_top[0])}` + (MGC.otra_top[1] > 50
         ? `, where more than half the residents had been born in another province (${pct(MGC.otra_top[1])})` : `, at ${pct(MGC.otra_top[1])}`) +
       `, and lowest in ${lista(MGC.otra_bajos[0].map(nom))}, at ${pct(MGC.otra_bajos[1])}. Nationwide, ${pct(MGC.pct)} had been born in another country.`,
-    "migracion-historia": () => {
-      const lim = T.migracion_censos.map(r => r.limitrofes_pct).filter(v => v != null);
-      return `In Argentina's first national census, in ${MGH.ini}, ${pct(MGH.ini_pct)} of the population had been born in another country. After the ` +
-        `${MGH.max_anio} census, that share declined: in the 2022 census it was ${pct(MGC.pct)}. People born in neighboring countries accounted for ` +
-        `between ${pct(d3.min(lim))} and ${pct(d3.max(lim))} of the population in every census with that figure. Through the 1980 census, most people born abroad came from ` +
-        `Europe, and since the 1991 census, from neighboring countries: in 2022, ${pct(MGC.limitrofes_pct)} of those who reported their country of birth.`;
-    },
+    "migracion-historia": EN.breves.migracionHistoria,
     radicaciones: v => {
       if (v === "nacionalidad") return `In ${MGD.anio}, the largest shares of residence permits went to people of ` +
         `${lista(MGD.top.map(t => `${nac(t[0])} (${pct(t[2])})`))} nationality. The National Migration Directorate does not publish residence permits by province.`;

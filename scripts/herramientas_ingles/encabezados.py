@@ -16,8 +16,8 @@ for pid in sys.argv[1:]:
             for c in cab:
                 if c in ("codigo_indec", "territorio"):
                     continue
-                if c in T["columnas_ficha"].get(fid, {}):
-                    en, de = T["columnas_ficha"][fid][c], "ficha"
+                if c in ingles._col_ficha(T, fid):
+                    en, de = ingles._col_ficha(T, fid)[c], "ficha"
                 elif c in T["columnas"]:
                     en, de = T["columnas"][c], "general"
                 else:

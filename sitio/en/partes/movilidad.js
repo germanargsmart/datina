@@ -1,9 +1,6 @@
 (() => {
 const {per, nom, mes, lista} = EN;
 const MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const entre = s => { const m = String(s).match(/^(\S+) y (\S+) de (\d{4})$/);
-if (!m || !MESES_ES.includes(m[1]) || !MESES_ES.includes(m[2])) throw new Error(`datina, inglés: "${s}" no es "mes y mes de año" (movilidad)`);
-return `${mes(MESES_ES.indexOf(m[1]) + 1)} through ${mes(MESES_ES.indexOf(m[2]) + 1)} ${m[3]}`; };
 const dia = s => { const [d, m, a] = String(s).split("/"); return `${mes(+m)} ${+d}, ${a}`; };
 const masMenos = v => v < 0 ? "fewer" : "more";
 const codigo = t => T.empleo_provincias.find(d => d.territorio === t)?.codigo_indec;
@@ -17,11 +14,7 @@ sube: (su.var_anual == null ? "" : `On a typical weekday in ${per(su.mes)}, ${pc
 (su.vs_pre == null ? ". " : `. In ${per(su.mes)}, ${pct(Math.abs(su.vs_pre))} ${masMenos(su.vs_pre)} were used. `) +
 `SUBE, the Single Electronic Ticket System, works in the Buenos Aires metropolitan area and in dozens of cities across the country, ` +
 `but not in those that have their own payment system.`,
-patentes: `From ${entre(au.ytd)}, registries across the country recorded ${pct(Math.abs(au.ytd_var))} ${masMenos(au.ytd_var)} new ` +
-`cars than in the same months a year earlier. The series high for cars was in ${au.max_anio}, with ${n0(au.max)}, and the low in ` +
-`${au.min_anio}, with ${n0(au.min)}. The car series counts all motor vehicles, including pickups and trucks.` +
-(au.moto_excluidos.length ? ` The ${au.anio} motorcycle total leaves out the figure for ${lista(au.moto_excluidos.map(nom))}, which the ` +
-`next chart flags as a probable error in the source.` : ""),
+patentes: EN.breves.patentes(),
 "patentes-prov": `In ${au.anio}, ${nom(au.top)} had the most new cars registered per 1,000 residents (${n1(au.top_v)}) and ` +
 `${nom(au.low)} the fewest (${n1(au.low_v)}). Each registration counts in the province of the registry office, which is not always ` +
 `where the vehicle is used. For motorcycles, the highest figure was in ${nom(au.moto_top)} ` +
