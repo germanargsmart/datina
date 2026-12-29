@@ -86,3 +86,23 @@ export async function recorrerTablero(p, raiz, parte = [1, 1]) {
   if (raiz === "mu") for (let k = 0; k < 40 && await p.eval(`!document.querySelector("#mu-lienzo svg .mu-nodo") && document.getElementById("mu-sin-mapa").hidden`); k++) await new Promise(r => setTimeout(r, 250));
   return p.eval(raiz === "mu" ? MUDANZAS : GOBIERNOS(parte));
 }
+
+// Lo que cada idioma escribe distinto y vale lo mismo, para comparar las cifras de un estado con las del otro idioma. En Migración interna, "por mil
+// habitantes" es "per 1,000 residents". En Gobiernos las fechas son "10/12/1983" y "Dec. 10, 1983" y muchas cantidades van con letras: los meses y las
+// palabras pasan a números en los dos idiomas, y así se ve una fecha o una cantidad mal traducida. SOLO_ES y SOLO_EN son las frases en las que un idioma
+// dice un número que el otro no necesita ("dos veces" es "twice", "el 23" es "September 23")
+const MES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const MES_EN = ["Jan(?:uary|\\.)", "Feb(?:ruary|\\.)", "March", "April", "May", "June", "July", "Aug(?:ust|\\.)", "Sept(?:ember|\\.)", "Oct(?:ober|\\.)", "Nov(?:ember|\\.)", "Dec(?:ember|\\.)"];
+const NUM_ES = "dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno".split(" ");
+const NUM_EN = "two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one".split(" ");
+const SOLO_ES = [/dos veces/g, /a cargo de los dos/g, /los dos cargos/g, /(?<=con promulgación el )4/g, /(?<=desde las )0(?= horas)/g, /(?<=a la reunión )205/g];
+const SOLO_EN = [/\bthe 1969 (?=uprising)/g, /\bthat began in 1880/g, /\bthose under 20/g, /\bin the 1970s/g, /\bMay (?=Pacts)/g, /\bonly four (?=until 1865)/g, /October (?=7$)/g, /(?<=accepted by the Legislative Assembly on )December (?=21$)/g,
+  /June (?=23 appointed)/g, /September (?=20 and was sworn)/g, /(?<=in Buenos Aires on )September (?=23$)/g];
+const sinSolo = (t, l) => l.reduce((s, r) => s.replace(r, " "), t);
+const palabras = (t, l) => l.reduceRight((s, w, i) => s.replace(new RegExp(`(?<![\\p{L}-])${w}(?![\\p{L}])`, "giu"), ` ${i + 2} `), t);
+const meses = (t, l) => l.reduce((s, m, i) => s.replace(new RegExp(`(?<!\\p{L})${m}(?!\\p{L})`, "gu"), ` ${i + 1} `), t);
+const comun = t => t.replace(/\bCC\sBY(-SA)?\s\d\.\d(\s\w\w)?(?!\w)/g, "").replace(/(\d)[-–/](?=\d)/g, "$1 ");
+export const IGUAL_TABLERO = {
+  mu: {es: t => t.replace(/\b(por|cada) mil\b/g, "$1 1.000"), en: t => t.replace(/\bthree departments\b/, "3 departments")},
+  gb: {es: t => palabras(meses(comun(sinSolo(t, SOLO_ES)), MES_ES), NUM_ES), en: t => palabras(meses(comun(sinSolo(t, SOLO_EN)), MES_EN), NUM_EN)}
+};

@@ -303,9 +303,21 @@ FALLAR = [];
 // Historia de los gobiernos (23 de diciembre de 2026): sin sus datos lo dice y quedan las fuentes y las descargas
 FALLAR = ["datos/gobiernos.json"];
 await p.ir(BASE + "gobiernos.html", 1500);
-r = JSON.parse(await p.eval(`JSON.stringify({falla: !document.getElementById("gb-falla").hidden, filas: document.querySelectorAll("#gb-vista [data-gob]").length, ocupado: document.getElementById("gb").getAttribute("aria-busy"),
-  bajar: document.querySelectorAll('#gb a[download]').length, flechas: document.querySelector("#gb .gb-epoca-m").getClientRects().length})`));
+const GB = `JSON.stringify({falla: !document.getElementById("gb-falla").hidden, filas: document.querySelectorAll("#gb-vista [data-gob]").length, ocupado: document.getElementById("gb").getAttribute("aria-busy"),
+  bajar: document.querySelectorAll('#gb a[download]').length, flechas: document.querySelector("#gb .gb-epoca-m").getClientRects().length})`;
+r = JSON.parse(await p.eval(GB));
 caso("Historia de los gobiernos sin sus datos: aviso, fuentes y descargas", r.falla && !r.filas && r.ocupado === "false" && r.bajar === 3 && !r.flechas, JSON.stringify(r));
+FALLAR = [];
+
+// Los gobiernos en inglés (29 de diciembre de 2026): el mismo aviso, en inglés, sin los datos y sin los textos de la herramienta
+for (const [que, f] of [["sin sus datos", "datos/gobiernos.json"], ["sin sus textos en inglés", "/en/partes/gobiernos.js"]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "en/gobiernos.html", 1500);
+  r = JSON.parse(await p.eval(GB));
+  const t = await p.eval(`document.getElementById("gb-falla").textContent + " | " + document.getElementById("gb").innerText`);
+  caso(`Los gobiernos en inglés ${que}: aviso en inglés, fuentes y descargas`, r.falla && !r.filas && r.ocupado === "false" && r.bajar === 3 && !r.flechas && t.startsWith("The governments could not be loaded.")
+    && !/[¿¡]|\b(gobiernos|datos|tabla|según|ministerios)\b/i.test(t), JSON.stringify(r) + " " + t.slice(0, 300));
+}
 FALLAR = [];
 
 // 8. Escuelas y hospitales de cada provincia (9 de noviembre de 2026): sin la tabla de la provincia o con la tabla cortada a la mitad, la sección

@@ -22,7 +22,7 @@ import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
 import { HERRAMIENTAS_ENCUESTAS, recorrerEncuestas } from "./recorrido_encuestas.mjs";
-import { HERRAMIENTAS_TABLERO, recorrerTablero } from "./recorrido_tableros.mjs";
+import { HERRAMIENTAS_TABLERO, IGUAL_TABLERO, recorrerTablero } from "./recorrido_tableros.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
 const TEXTOS = JSON.parse(readFileSync(fileURLToPath(new URL("./en/textos.json", import.meta.url)), "utf8"));
@@ -126,9 +126,6 @@ const numeros = (s, idioma) => [...String(s).replace(/\d+\.[ªº]|\d+°(?= grado
   else if (/(millones|millón|million|M)$/.test(m[0])) v *= 1e6;
   return Math.round(v * 1e4) / 1e4;
 }).filter(v => !Number.isNaN(v));
-
-// "por mil habitantes" es "per 1,000 residents", y las cantidades de hasta nueve van en letras en inglés y no siempre en castellano
-const IGUAL_TABLERO = {mu: {es: t => t.replace(/\b(por|cada) mil\b/g, "$1 1.000"), en: t => t.replace(/\bthree departments\b/, "3 departments")}};
 
 // lo que mostró la vista previa de una tabla del Catálogo en cada idioma: es el mismo archivo
 const extraPrevia = {};
