@@ -35,11 +35,11 @@ return `From January through ${per(cu.carne_ytd_hasta)}, beef consumption ran at
 `${cu.carne_min_serie ? ", below the average for any full year in the series" : ""}. In ${per(cu.asado_hasta)}, a kilogram of asado (beef ribs) cost as much as ` +
 `${n1(cu.asado)} kilograms of chicken in Greater Buenos Aires. In ${cu.asado_ini_anio}, it cost as much as ${n1(cu.asado_ini)} kilograms.`;
 },
-visitas: () => {
+visitas: (aca = false) => {
 const nt = R.naturaleza;
 return `In ${nt.vis_anio}, ${pct(nt.vis_nr_pct)} of visits to national parks were by people who do not live in Argentina. The series peaked in ` +
 `${nt.vis_max_anio}, with ${n0(nt.vis_max)} visits, and hit its low in ${nt.vis_min_anio}, with ${n0(nt.vis_min)}. ${vaDelAnio(nt.ytd_frase)}, ` +
-`according to this source, visits ${nt.ytd_var < 0 ? "fell" : "rose"} ${pct(Math.abs(nt.ytd_var))} from the same months a year earlier. The figures for each park, on the Nature and environment page, use another source, the ` +
+`according to this source, visits ${nt.ytd_var < 0 ? "fell" : "rose"} ${pct(Math.abs(nt.ytd_var))} from the same months a year earlier. The figures for each park${aca ? "" : ", on the Nature and environment page,"} use another source, the ` +
 `Secretariat of Tourism and Environment's dashboard, and their year-to-date comparison can give a different result.`;
 },
 migracionHistoria: () => {

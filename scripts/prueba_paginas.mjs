@@ -994,7 +994,7 @@ await tecla("Enter");
 if (!(await q.eval(`document.activeElement.tagName === "H1"`))) problemas.push(`trabajo.html: "Saltar al contenido" no lleva el foco al título (${await enFoco()})`);
 // en la 404, que se ve en cualquier dirección y tiene <base>, el salto se queda en la página, con JavaScript y sin él (29 de diciembre de 2026: sin
 // JavaScript llevaba a la portada). Un clic de verdad en el enlace enfocado, en los dos idiomas
-for (const js of [true, false]) for (const [u, h1] of [["a/b/no-existe", "Página no encontrada"], ["en/a/b/no-existe", "Page not found"]]) {
+for (const js of [true, false]) for (const [u, h1] of [["a/b/no-existe", "Esta página no existe"], ["en/a/b/no-existe", "This page does not exist"]]) {
   await q.send("Emulation.setScriptExecutionDisabled", {value: !js});
   await q.ir(B + u, 1000);
   await tecla("Tab"); await espera(200);
@@ -1003,7 +1003,7 @@ for (const js of [true, false]) for (const [u, h1] of [["a/b/no-existe", "Págin
   for (const type of ["mousePressed", "mouseReleased"]) await q.send("Input.dispatchMouseEvent", {type, x: (x1 + x2) / 2, y: (y1 + y3) / 2, button: "left", clickCount: 1});
   await espera(1200);
   await q.send("Emulation.setScriptExecutionDisabled", {value: false});
-  const r = await q.eval(`document.querySelector("h1")?.textContent.trim()`), foco = await q.eval(`document.activeElement.tagName === "H1" || document.activeElement.id === "contenido" || location.hash === "#contenido"`);
+  const r = await q.eval(`document.querySelector("h1")?.textContent.replace(/\\s+/g, " ").trim()`), foco = await q.eval(`document.activeElement.tagName === "H1" || document.activeElement.id === "contenido" || location.hash === "#contenido"`);
   if (r !== h1 || !foco) problemas.push(`/${u} ${js ? "con" : "sin"} JavaScript: "Saltar al contenido" lleva a otro lado (${await q.eval("location.pathname + location.hash")}, «${r}»)`);
 }
 await q.ir(B + "index.html", 1000);

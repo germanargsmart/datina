@@ -77,7 +77,7 @@ await p.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-m
 
 // lo que se ve: los textos (sin los resultados de la lupa ni los nombres de los documentos de las fuentes), los cuadros y los atributos
 const JUNTAR = `(() => {
-  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, #tendencias [lang="es"], .creditos li, .cat-dic [lang="es"], .cat-filas [lang="es"], script, style');
+  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, #tendencias [lang="es"], .creditos li, .cat-dic [lang="es"], .cat-filas [lang="es"], .cat-otros [lang="es"], script, style');
   const t = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !fuera(n.parentElement) && n.parentElement.getClientRects().length) t.push(s); }
@@ -292,8 +292,11 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
   if (await p.eval(`!!document.getElementById("cat-lista")`)) {
     await estado("cat-inicio", "#cat-cuenta, #cat-mas");
     for (let k = 0; k < 40 && await p.eval(`!document.getElementById("cat-mas").hidden`); k++) await p.eval(`document.getElementById("cat-mas").click()`);
-    await p.eval(`document.querySelectorAll("#cat-lista details").forEach(d => d.open = true)`); await espera(300);
+    await p.eval(`document.querySelectorAll("#cat-lista .cat-previa").forEach(d => d.hidden = false)`); await espera(300);
     await juntar();
+    const dic = await p.eval(`[document.querySelectorAll("#cat-lista > .cat-item").length, [...document.querySelectorAll("#cat-lista .cat-dic")].filter(d => d.getClientRects().length).length]`);
+    if (!dic[0] || dic[0] !== dic[1]) errores.push(`Catálogo: ${dic[1]} diccionarios a la vista para ${dic[0]} tablas`);
+    await p.eval(`document.querySelectorAll("#cat-lista .cat-previa").forEach(d => d.hidden = true)`);
     const quedan = await p.eval(`document.querySelectorAll("#cat-lista > [hidden]").length`);
     if (quedan) errores.push(`Catálogo: quedan ${quedan} tablas sin mostrar`);
     (await p.eval(`[...document.querySelectorAll(".cat-filtros option, #cat-tema option, #cat-org option, #cat-cob option, #cat-anio option")].map(o => o.textContent)`)).forEach(s => vistos.add(s.normalize("NFC")));
@@ -615,7 +618,7 @@ for (const pid of PAGS) {
   (LITERALES[pid] || []).forEach(x => lugares.add(x));
   // el Catálogo: los nombres de los archivos, y los de un registro y una revista que van en castellano dentro de su fuente
   if (pid === "catalogo") { JSON.parse(readFileSync(join(SITIO, "datos", "catalogo.json"), "utf8")).tablas.forEach(t => lugares.add(`${t.tabla}.csv`));
-    ["Registro de las Personas", "Notas de Población", "¿Cómo Votó?", "Consejo del Salario", "calendario_indec", "elecciones_oficiales_totales", "BAS (British Antarctic Survey)",
+    ["Registro de las Personas", "Notas de Población", "¿Cómo Votó?", "Consejo del Salario", "calendario_indec", "elecciones_oficiales_totales", "Juntos por el Cambio", "Otros servicios (confidencial)", "Sin país informado", "en_duda", "BAS (British Antarctic Survey)",
       "COMNAP (Council of Managers of National Antarctic Programs)", "IAATO (International Association of Antarctica Tour Operators)", "MapBiomas Argentina", "NSIDC (National Snow and Ice Data Center)"].forEach(x => lugares.add(x)); }
   // Curiosidades: las búsquedas de ejemplo que la línea de estado nombra
   if (pid === "curiosidades") BUSQUEDAS.forEach(x => { lugares.add(x.titulo); (x.noticias || []).forEach(n => lugares.add(n.fuente)); });

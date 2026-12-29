@@ -40,7 +40,7 @@ EN.anotar("TX", () => ({
   especies: `The national protected area with the second-most animal species recorded is ${area(nt.esp_2)}, with ${n0(nt.esp_2_v)}. The number ` +
     `also depends on how much each area has been studied: the oldest and most researched accumulate more records, so it does not measure on its ` +
     `own how many species live there.`,
-  visitas: EN.breves.visitas(),
+  visitas: EN.breves.visitas(true),
   cumbres: `Next is ${nt.cu_2}, in ${nom(nt.cu_2_prov)}, at ${n0(nt.cu_2_v)} meters: ${n0(nt.cu_dif)} lower. Of the ${nt.cu_n} peaks on the IGN's table, ` +
     `${nt.cu_prov_top_n} are in ${nom(nt.cu_prov_top)}, and the rest in ${nt.cu_provs - 1} other provinces. All are higher than ` +
     `${n0(Math.floor(nt.cu_ult_v / 100) * 100)} meters: the lowest on the table, ${nt.cu_ult}, is ${n0(nt.cu_ult_v)}.`,
