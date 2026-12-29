@@ -1,0 +1,74 @@
+{
+ "tabla": "origen_yerba_cafe.csv",
+ "titulo": "¿De dónde vienen la yerba y el café?",
+ "descripcion": "Yerba: parte de la hoja verde cosechada en cada departamento, 2025. Café: parte de los kilos importados de cada país, 2025",
+ "seccion": "Curiosidades",
+ "ficha": "https://datina.com.ar/curiosidades#f-origen-cafe-yerba",
+ "fuente": "Ministerio de Economía (SSPMI), con datos del Ministerio de Agricultura, e INDEC, comercio exterior.",
+ "organismos": [
+  "INDEC (Instituto Nacional de Estadística y Censos)",
+  "SSPMI (Subsecretaría de Programación Microeconómica)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "2025",
+ "anio_desde": 2025,
+ "anio_hasta": 2025,
+ "filas": 57,
+ "columnas": [
+  {
+   "nombre": "producto",
+   "tipo": "Texto",
+   "valores": "Café, Yerba"
+  },
+  {
+   "nombre": "lugar",
+   "tipo": "Texto",
+   "valores": "57 valores distintos"
+  },
+  {
+   "nombre": "provincia",
+   "tipo": "Texto",
+   "valores": "Corrientes, Misiones (38 celdas vacías)"
+  },
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "2025"
+  },
+  {
+   "nombre": "toneladas",
+   "tipo": "Número",
+   "valores": "0,01 a 96.509"
+  },
+  {
+   "nombre": "pct",
+   "tipo": "Número",
+   "valores": "0 a 85,88"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/sspmi_yerba_mate.csv",
+   "nombre": "Indicadores de la yerba mate",
+   "organismo": "SSPMI",
+   "descargado": "2026-11-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "error: <urlopen error [Errno 110] Connection timed out>",
+   "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_yerba-mate.csv"
+  },
+  {
+   "archivo": "datos/manual/comercio_cafe_yerba.csv",
+   "nombre": "Importaciones y exportaciones de café y de yerba mate por año y país, en kilos",
+   "organismo": "INDEC",
+   "armado": "2026-12-29",
+   "url": "https://comex.indec.gob.ar/"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿De dónde vienen la yerba y el café? Con datos de Ministerio de Economía (SSPMI), con datos del Ministerio de Agricultura, e INDEC, comercio exterior. https://datina.com.ar/curiosidades#f-origen-cafe-yerba. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

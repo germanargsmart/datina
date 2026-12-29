@@ -1999,7 +1999,7 @@ def en_lo_que_va(fechas, valores):
 
 
 _vm = mi_v[mi_v.frecuencia_nombre == "Mensual"]
-YTD = {"vino": en_lo_que_va(_vm.indice_tiempo, _vm.valor), "yerba": en_lo_que_va(molino.indice_tiempo, molino.valor),
+YTD = {"vino": en_lo_que_va(_vm.indice_tiempo, _vm.valor),
        "demanda": en_lo_que_va(e.indice_tiempo, e.demanda_total), "residencial": en_lo_que_va(e.indice_tiempo, e.demanda_residencial)}
 for tabla_, col, var, uni in [(carne, "kg_por_habitante", "consumo_carne_vacuna_por_habitante", "kg por habitante por anio"),
                                (vino, "millones_litros", "vino_mercado_interno", "millones de litros"),
@@ -2007,6 +2007,97 @@ for tabla_, col, var, uni in [(carne, "kg_por_habitante", "consumo_carne_vacuna_
     d = tabla_[["anio", col]].rename(columns={"anio": "periodo", col: "valor"})
     d["codigo_indec"], d["territorio"] = "00", "Argentina"
     agregar(d, var, uni, "Ministerio de Economia, SSPMI")
+
+# Mate y café (pedido del autor del 29 de diciembre de 2026): cuánto se consume de cada uno, de dónde viene, cuánta yerba se exporta y la comparación
+# con Uruguay. La salida de molino y la hoja verde salen de la planilla de la yerba, y el comercio exterior, de datos/manual/comercio_cafe_yerba.csv
+# (INDEC, scripts/cafe_yerba.py, una vez por año). La serie llega hasta el último año que tienen las dos. El café es lo importado menos lo exportado,
+# en los kilos con que pasa por la aduana y con las preparaciones a base de café, porque en 2012 y 2013 parte de ellas entró declarada como
+# soluble y sin ellas la serie da un salto falso (decisión del autor del 29 de diciembre de 2026).
+cyb_com = pd.read_csv(RAIZ / "datos" / "manual" / "comercio_cafe_yerba.csv")
+cyb_com["es_yerba"] = cyb_com.producto.str.startswith("yerba")
+CYB_ULT = int(min(yerba.anio.max(), cyb_com.anio.max()))
+cyb_com = cyb_com[cyb_com.anio <= CYB_ULT]
+cyb_sg = cyb_com.kg.where(cyb_com.flujo == "importación", -cyb_com.kg)
+cyb_neto = cyb_com.assign(neto=cyb_sg)[~cyb_com.es_yerba].pivot_table(index="anio", columns="producto", values="neto", aggfunc="sum", fill_value=0)
+cyb_exp = cyb_com[cyb_com.es_yerba & (cyb_com.flujo == "exportación")]
+cyb_imp = cyb_com[cyb_com.flujo == "importación"]
+cyb_pob = _dmp.groupby("anio").pob.sum()  # la población del país de cada año: INDEC, base Censo 2001, 2010 y 2022, como en las causas de muerte
+cafe_yerba = pd.DataFrame({"anio": range(int(cyb_com.anio.min()), CYB_ULT + 1)})
+cafe_yerba["yerba_millones_kg"] = cafe_yerba.anio.map(yerba.set_index("anio").millones_kg)
+cafe_yerba["cafe_millones_kg"] = cafe_yerba.anio.map(cyb_neto.sum(axis=1)) / 1e6
+cafe_yerba["poblacion"] = cafe_yerba.anio.map(cyb_pob).astype(int)
+for cyb_p in ("yerba", "cafe"):
+    cafe_yerba[f"{cyb_p}_kg_por_habitante"] = cafe_yerba[f"{cyb_p}_millones_kg"] * 1e6 / cafe_yerba.poblacion
+cafe_yerba["yerba_por_kg_de_cafe"] = cafe_yerba.yerba_millones_kg / cafe_yerba.cafe_millones_kg
+cafe_yerba = cafe_yerba[["anio", "yerba_kg_por_habitante", "cafe_kg_por_habitante", "yerba_por_kg_de_cafe", "yerba_millones_kg", "cafe_millones_kg", "poblacion"]]
+assert 0.6 <= cafe_yerba.cafe_kg_por_habitante.iloc[-1] <= 1.2, "el café por persona del último año salió del rango conocido: revisar comercio_cafe_yerba.csv"
+yerba_exportacion = (cyb_exp.groupby("anio").kg.sum() / 1e6).rename("millones_kg").reset_index()
+for cyb_t, cyb_c, cyb_v, cyb_u, cyb_f in [
+        (cafe_yerba, "yerba_kg_por_habitante", "consumo_yerba_por_habitante", "kg por habitante por anio", "Ministerio de Economia, SSPMI, e INDEC"),
+        (cafe_yerba, "cafe_kg_por_habitante", "consumo_cafe_por_habitante", "kg por habitante por anio", "INDEC, comercio exterior y poblacion"),
+        (yerba_exportacion, "millones_kg", "yerba_mate_exportada", "millones de kg", "INDEC, comercio exterior")]:
+    d = cyb_t[["anio", cyb_c]].rename(columns={"anio": "periodo", cyb_c: "valor"}).dropna()
+    d["codigo_indec"], d["territorio"] = "00", "Argentina"
+    agregar(d, cyb_v, cyb_u, cyb_f)
+# de dónde viene: la hoja verde por departamento (Agricultura, donde se cosecha) y lo importado de café por país de origen
+cyb_hoja = ym[(ym.indicador == "Producción") & (ym.alcance_tipo == "DEPARTAMENTO") & (ym.valor > 0)]
+CYB_HOJA = int(cyb_hoja.anio.max())
+cyb_hoja = cyb_hoja[cyb_hoja.anio == CYB_HOJA].copy()
+cyb_hoja["prov"] = cyb_hoja.alcance_id.astype(int).astype(str).str.zfill(5).str[:2]
+assert set(cyb_hoja.prov) == {"54", "18"}, f"hoja verde de yerba en otra provincia: {set(cyb_hoja.prov)}"
+cyb_a = pd.DataFrame({"producto": "Yerba", "lugar": [nombre_dep(c, n) for c, n in zip(cyb_hoja.prov, cyb_hoja.alcance_nombre)],
+                      "provincia": cyb_hoja.prov.map(NOMBRE), "anio": CYB_HOJA, "toneladas": cyb_hoja.valor})
+cyb_b = (cyb_imp[(cyb_imp.anio == CYB_ULT) & ~cyb_imp.es_yerba].groupby("pais").kg.sum() / 1e3).rename("toneladas").rename_axis("lugar").reset_index()
+cyb_b = cyb_b.assign(producto="Café", provincia=None, anio=CYB_ULT)
+origen_yerba_cafe = pd.concat([x.assign(pct=x.toneladas / x.toneladas.sum() * 100).sort_values("toneladas", ascending=False)
+                               for x in (cyb_a, cyb_b)])[["producto", "lugar", "provincia", "anio", "toneladas", "pct"]].reset_index(drop=True)
+yerba_exportacion_destinos = cyb_exp[cyb_exp.anio == CYB_ULT].groupby("pais").kg.sum().rename("millones_kg").reset_index()
+yerba_exportacion_destinos["pct"] = yerba_exportacion_destinos.millones_kg / yerba_exportacion_destinos.millones_kg.sum() * 100
+yerba_exportacion_destinos["millones_kg"] /= 1e6
+yerba_exportacion_destinos = yerba_exportacion_destinos.assign(anio=CYB_ULT).sort_values("pct", ascending=False).reset_index(drop=True)
+# otros países, promedio de los últimos tres años (las importaciones saltan de un año al otro). Con Naciones Unidas y la población del Banco Mundial:
+# excepción que aprobó el autor el 29 de diciembre de 2026 solo para esta comparación. No va a la tabla larga
+cyb_pa = pd.read_csv(RAIZ / "datos" / "manual" / "yerba_paises.csv")
+assert int(cyb_pa.anio.max()) >= CYB_ULT, "yerba_paises.csv no llega al último año de la serie: correr scripts/cafe_yerba.py"
+cyb_pa = cyb_pa[cyb_pa.anio.between(CYB_ULT - 2, CYB_ULT)].copy()
+cyb_pa["kg"] = cyb_pa.importado_kg - cyb_pa.exportado_kg
+cyb_pa.loc[cyb_pa.pais == "Argentina", "kg"] = cyb_pa.anio.map(yerba.set_index("anio").millones_kg) * 1e6
+cyb_pa.loc[cyb_pa.pais == "Siria", "kg"] = cyb_pa.anio.map(cyb_exp[cyb_exp.pais == "Siria"].groupby("anio").kg.sum())
+cyb_pa = cyb_pa.dropna(subset=["kg"])
+cyb_pa["por_hab"] = cyb_pa.kg / cyb_pa.poblacion
+yerba_paises = (cyb_pa.groupby("pais").agg(kg_por_habitante=("por_hab", "mean"), millones_kg=("kg", lambda x: x.mean() / 1e6), anios=("anio", lambda x: ", ".join(map(str, x))))
+                .reset_index().sort_values("kg_por_habitante", ascending=False).reset_index(drop=True))
+yerba_paises["como_se_mide"] = yerba_paises.pais.map({"Argentina": "Salida de molino al mercado interno", "Siria": "Solo lo que le vendió la Argentina"}).fillna("Importado menos exportado")
+assert set(yerba_paises.pais) == {"Argentina", "Uruguay", "Chile", "Siria", "Líbano"}
+
+
+def cyb_resumen():
+    """Las cifras de las cuatro fichas de "Mate y café"."""
+    t, u, x = cafe_yerba.set_index("anio"), CYB_ULT, yerba_exportacion.set_index("anio").millones_kg
+    prom = lambda s, a: float(s.loc[a - 2:a].mean())
+    # el mismo café en grano verde, con las equivalencias de la Organización Internacional del Café: 1,19 el tostado y 2,6 el soluble (y las preparaciones, como si lo fueran)
+    verde = sum(cyb_neto[p] * k for p, k in (("café verde", 1), ("café tostado", 1.19), ("café soluble", 2.6), ("preparaciones de café", 2.6))) / t.poblacion
+    pa, o = yerba_paises.set_index("pais"), origen_yerba_cafe[origen_yerba_cafe.producto == "Café"]
+    imp = cyb_imp[(cyb_imp.anio == u) & cyb_imp.es_yerba]
+    imp_p = imp.groupby("pais").kg.sum().sort_values(ascending=False)
+    pob_a, pob_u = (cyb_pa[cyb_pa.pais == p].poblacion.mean() for p in ("Argentina", "Uruguay"))
+    h = origen_yerba_cafe[origen_yerba_cafe.producto == "Yerba"].groupby("provincia").pct.sum()
+    res = yerba_exportacion_destinos.set_index("pais").pct
+    return {"ini": int(t.index[0]), "yerba_ini": int(yerba.anio.min()), "anio": u, "razon": r1(t.yerba_por_kg_de_cafe[u]),
+            "yerba_hab": r1(t.yerba_kg_por_habitante[u]), "cafe_hab": r1(t.cafe_kg_por_habitante[u]),
+            "p0_ini": u - 22, "p0_fin": u - 20, "p1_ini": u - 2, "cafe_p0": round(prom(t.cafe_kg_por_habitante, u - 20), 2), "cafe_p1": round(prom(t.cafe_kg_por_habitante, u), 2),
+            "cafe_var": r1((prom(t.cafe_kg_por_habitante, u) / prom(t.cafe_kg_por_habitante, u - 20) - 1) * 100),
+            "cafe_verde_var": r1((prom(verde, u) / prom(verde, u - 20) - 1) * 100),
+            "cafe_sin_prep": round(float((cyb_neto.sum(axis=1) - cyb_neto["preparaciones de café"])[u] / t.poblacion[u]), 2),
+            "yerba_imp_pct": r1(imp[imp.producto == "yerba elaborada"].kg.sum() / 1e6 / t.yerba_millones_kg[u] * 100),
+            "hoja_anio": CYB_HOJA, "misiones": round(float(h["Misiones"])), "corrientes": 100 - round(float(h["Misiones"])),
+            "cafe_pais": [[r.lugar, round(float(r.pct))] for r in o.head(2).itertuples()],
+            "yerba_imp": r1(imp.kg.sum() / 1e6), "yerba_imp_paises": list(imp_p.index[:2]),
+            "exp": r1(x[u]), "exp_var": r1((x[u] / x[u - 1] - 1) * 100), "exp_max_anio": int(x.idxmax()), "exp_max": r1(x.max()),
+            "exp_top": res.index[0], "exp_top_pct": round(float(res.iloc[0])), "exp_reservado": r1(float(res.get("Reservado", 0))),
+            "ar_hab": r1(pa.kg_por_habitante["Argentina"]), "uy_hab": r1(pa.kg_por_habitante["Uruguay"]),
+            "ar_tot": round(float(pa.millones_kg["Argentina"])), "uy_tot": round(float(pa.millones_kg["Uruguay"])), "pob_veces": round(float(pob_a / pob_u))}
+
 
 # Glaciares por provincia (Inventario Nacional de Glaciares, IANIGLA, via CIAM). El archivo repite las filas.
 gl = pd.read_csv(CRUDO / "ciam_glaciares.csv", sep=";", dtype=str).dropna(how="all").drop_duplicates()
@@ -10517,6 +10608,8 @@ tablas = {
     "carne_vacuna": carne.round(1),
     "vino_mercado_interno": vino,
     "yerba_molino": yerba,
+    "cafe_yerba": cafe_yerba, "origen_yerba_cafe": origen_yerba_cafe, "yerba_exportacion": yerba_exportacion,
+    "yerba_exportacion_destinos": yerba_exportacion_destinos[["pais", "anio", "millones_kg", "pct"]], "yerba_paises": yerba_paises,
     "glaciares_provincias": glaciares,
     "cumbres_ign": cumbres[["id", "nombre", "nombre_ign", "provincia", "codigo_indec", "altura_m", "lat", "lon"]],
     "antartida_instalaciones": antartida_instalaciones, "antartida_bases": antartida_bases, "antartida_paises": antartida_paises,
@@ -11076,6 +11169,7 @@ resumen = {
                        "tot": int(vp_tot), "par_var": r1((vpp.visitas_par.sum() / vpp.visitas_par_ant.sum() - 1) * 100) if VP_PAR else None,
                        # los años de la descripción de la ficha (etapa 37): "2025 y 2026" o un solo año
                        "anios": f"{VP_ULT} y {VP_PAR}" if VP_PAR else str(VP_ULT)},
+    "cafe_yerba": cyb_resumen(),
     "curiosidades": {
         "nom_anio": ANIO_N, "nom_ini": ini_n, "nena": top_f.mostrar, "nena_n": int(top_f.cantidad), "varon": top_m.mostrar, "varon_n": int(top_m.cantidad),
         "nena0": top_f0.mostrar, "varon0": top_m0.mostrar,
@@ -11092,8 +11186,6 @@ resumen = {
         "vino_ini": int(vino.anio.iloc[0]), "vino_ini_v": round(float(vino.millones_litros.iloc[0])), "vino_anio": ANIO_V,
         "vino_v": round(float(vino.millones_litros.iloc[-1])), "vino_caida": r1((vino.millones_litros.iloc[-1] / vino.millones_litros.iloc[0] - 1) * 100),
         "vino_mza": r1(mza_pct),
-        "yerba_ini": int(yerba.anio.iloc[0]), "yerba_anio": int(yerba.anio.iloc[-1]), "yerba_v": r1(yerba.millones_kg.iloc[-1]),
-        "yerba_max_anio": int(yerba.loc[yerba.millones_kg.idxmax(), "anio"]), "yerba_max": r1(yerba.millones_kg.max()),
         "gl_total": int(glaciares.glaciares.sum()), "gl_n": int(len(glaciares)), "gl_ing_anio": GL_ING.get(int(glaciares.glaciares.sum())),
         "gl_top": glaciares.sort_values("glaciares").iloc[-1].territorio, "gl_top_v": int(glaciares.glaciares.max()),
         "gl_2": glaciares.sort_values("glaciares").iloc[-2].territorio, "gl_2_v": int(glaciares.sort_values("glaciares").iloc[-2].glaciares),

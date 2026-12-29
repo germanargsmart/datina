@@ -13,7 +13,7 @@ EN.anotar("LEAD", () => { const P2 = R.precio_consumo; return {
   },
 }; });
 EN.anotar("TX", () => {
-  const cu = R.curiosidades;
+  const cu = R.curiosidades, CY = R.cafe_yerba;
   const vaDelAnio = (o, ultimo, que) => o && o.anio > ultimo ? ` From January through ${mes(o.mes)} ${o.anio}, ${que} ${cambio(o.var).replace(/^was unchanged$/, "were unchanged")} from the same months of ${o.anio - 1}.` : "";
   return {
     nombres: `In ${cu.nom_anio}, ${n0(cu.nena_n)} babies were registered with the name ${cu.nena} and ${n0(cu.varon_n)} with the name ${cu.varon}. ${cu.varon_prov} was the ` +
@@ -22,18 +22,26 @@ EN.anotar("TX", () => {
       `${(t => t === "2" ? "twice" : `${t} times`)(veces(cu.lionel_max, cu.lionel_prev))} as many as the year before.` : ""),
     carne: EN.breves.carne(),
     vino: `Wineries in Mendoza supplied ${pct(cu.vino_mza)} of the wine sold in Argentina in ${cu.vino_anio}.` + vaDelAnio(R.ytd.vino, cu.vino_anio, "sales"),
-    yerba: (cu.yerba_max_anio === cu.yerba_anio ? `Mills shipped more yerba mate in ${cu.yerba_anio} than in any other year since ${cu.yerba_ini}.`
-      : `Mills shipped more yerba mate in ${cu.yerba_max_anio} than in any other year since ${cu.yerba_ini}: ${n1(cu.yerba_max)} million kilograms.`) +
-      vaDelAnio(R.ytd.yerba, cu.yerba_anio, "shipments"),
+    yerba: `In ${CY.anio}, Argentines consumed ${n1(CY.razon)} kilograms of yerba mate for every kilogram of coffee: ${n1(CY.yerba_hab)} kilograms of yerba mate per person, compared with ${n1(CY.cafe_hab)} of coffee. ` +
+      `Coffee per person ${CY.cafe_p1 > CY.cafe_p0 ? "rose" : "did not rise"} over 20 years: it averaged ${n2(CY.cafe_p0)} kilograms a year from ${CY.p0_ini} through ${CY.p0_fin} and ${n2(CY.cafe_p1)} from ${CY.p1_ini} through ${CY.anio}.`,
+    "origen-cafe-yerba": `Of every 100 kilograms of yerba mate leaf harvested in ${CY.hoja_anio}, ${CY.misiones} came from Misiones Province and ${CY.corrientes} from Corrientes Province. Coffee comes from abroad: of every 100 kilograms imported in ${CY.anio}, ` +
+      `${CY.cafe_pais[0][1]} came from ${EN.celda("pais", CY.cafe_pais[0][0])} and ${CY.cafe_pais[1][1]} from ${EN.celda("pais", CY.cafe_pais[1][0])}.`,
+    "yerba-exportacion": `Argentina exported ${n1(CY.exp)} million kilograms of yerba mate in ${CY.anio}, ${CY.exp_max_anio === CY.anio ? `the most since at least ${CY.ini}` : `less than the ${n1(CY.exp_max)} million of ${CY.exp_max_anio}`} ` +
+      `and ${pct(Math.abs(CY.exp_var))} ${CY.exp_var < 0 ? "less" : "more"} than in ${CY.anio - 1}. Of every 100 kilograms, ${CY.exp_top_pct} went to ${EN.celda("pais", CY.exp_top)}.`,
+    "yerba-paises": `Uruguay consumes more per person: ${n1(CY.uy_hab)} kilograms a year, compared with ${n1(CY.ar_hab)} in Argentina. Argentina consumes more in total: ${n0(CY.ar_tot)} million kilograms, compared with ` +
+      `${n0(CY.uy_tot)} million in Uruguay, because it has about ${CY.pob_veces} times as many people.`,
   };
 });
 EN.anotar("TXP:curiosidades", () => EN.textos("curiosidades", {
   contextoNombres: (prov, anio) => `${prov ? nom(prov) : "Nationwide"}, ${anio}. The ten most common names.`,
   carne: "Beef", vino: "Wine", yerba: "Yerba mate", precio: "Price", consumo: "Consumption",
   litros: v => n0(v) + "M liters", kilos: v => n1(v) + "M kg", eje: v => n0(v) + "M",
+  cafe: "Coffee", exportada: "Exports", otros: "Other countries", kg: v => n1(v) + " kg", ejeKg: v => v + " kg",
+  pais: p => EN.celda("pais", p) + (p === "Siria" ? " (partial)" : ""), destino: p => EN.celda("pais", p),
+  faltan: f => `Data are missing for ${lista(f.map(([p, a]) => `${EN.celda("pais", p)} in ${lista(a)}`))}.`,
   consumoDe: d => `Consumption: ${n1(d.consumo_valor)} ${val(d.consumo_unidad)}`,
 }));
-EN.anotar("curiosidades", () => { const PCO = R.precio_consumo; EN.notas({
+EN.anotar("curiosidades", () => { const PCO = R.precio_consumo, CY = R.cafe_yerba; EN.notas({
   "precio-consumo-nota": `Price: the average price in Greater Buenos Aires from the spreadsheet that INDEC (National Institute of Statistics and Censuses) publishes with the ` +
     `consumer price index (CPI), divided by that region's CPI, averaged over each full year. Beef: simple average of asado (beef ribs), regular ground beef, shoulder, ` +
     `top sirloin and top round. Yerba mate (the dried leaves brewed to make a drink called mate): 500-gram package. Wine: table wine, per liter. INDEC notes that these prices are meant for tracking changes over time. ` +
@@ -45,7 +53,20 @@ EN.anotar("curiosidades", () => { const PCO = R.precio_consumo; EN.notas({
   "carne-nota": `Apparent consumption per resident, estimated from production and foreign trade. Each month is expressed as an annual rate, and each year's figure is the average of its ` +
     `months. Only full years are shown.`,
   "vino-nota": `Wine shipped to the domestic market, as reported by the National Institute of Viticulture. The province is where the wine comes from, not where it is consumed.`,
-  "yerba-nota": `Mill shipments as reported by the National Yerba Mate Institute: processed yerba mate shipped by the mills. Only full years are shown.`,
+  "yerba-nota": `Yerba mate: what mills ship to the domestic market. Coffee: imports minus exports, by weight as it clears customs: green, roasted, instant and coffee-based preparations, which can contain sugar or milk. ` +
+    `Without the preparations, coffee in ${CY.anio} falls to ${n2(CY.cafe_sin_prep)} kilograms per person. This is not exactly what people drink: some of it may be stored from one year to the next. ` +
+    `A kilogram of coffee and a kilogram of yerba mate do not make the same number of cups. Converted to green coffee with the International Coffee Organization's factors, coffee per person ` +
+    `${CY.cafe_verde_var < 0 ? "fell" : "rose"} ${pct(Math.abs(CY.cafe_verde_var))} over those 20 years. Without that conversion, it ${CY.cafe_var < 0 ? "fell" : "rose"} ${pct(Math.abs(CY.cafe_var))}. ` +
+    `The National Yerba Mate Institute does not say whether its figure includes yerba mate that is imported already processed, which in ${CY.anio} was equal to ${pct(CY.yerba_imp_pct)} of mill shipments. ` +
+    `The population for years before 2022 is what INDEC (National Institute of Statistics and Censuses) estimated before the latest census.`,
+  "origen-cafe-yerba-nota": `Green leaf is counted where it is harvested. The National Yerba Mate Institute publishes a different split, with a larger share for Corrientes, because it counts the leaf where it is dried. ` +
+    `Argentina also imports yerba mate: ${n1(CY.yerba_imp)} million kilograms in ${CY.anio}, mostly from ${lista(CY.yerba_imp_paises.map(p => EN.celda("pais", p)))}. For coffee, the country is the country of origin reported by customs, and the figures include green, roasted and instant coffee and coffee-based preparations.`,
+  "yerba-exportacion-nota": `Dried leaf (canchada) and processed yerba mate. The country is the destination declared to customs. ` +
+    (CY.exp_reservado ? `INDEC (National Institute of Statistics and Censuses) withholds the destination of ${pct(CY.exp_reservado)} of the kilograms exported in ${CY.anio} because of statistical confidentiality: that share is in the table but not in the chart. ` : "") +
+    `The National Yerba Mate Institute publishes a slightly different total, based on what mills report.`,
+  "yerba-paises-nota": `This is not a world ranking: we found no official total for Brazil or Paraguay, two countries where a lot of yerba mate is consumed. For Argentina, the figure is what mills ship to the domestic market. ` +
+    `For Uruguay, Chile and Lebanon, it is imports minus exports. Syria does not report its imports: the figure is only what Argentina sold to it. ` + (f => f.length ? TXP.curiosidades.faltan(f) + " " : "")(cyFaltan()) +
+    `To make the comparison consistent, the figures are three-year averages and every country's population comes from the World Bank, so the Argentine figure is not the same as the one in the chart comparing coffee and yerba mate.`,
 }); });
 EN.anotar("TXP:juego", () => {
   const cu = R.curiosidades, nv = R.nuevos, DSO = R.desocupacion;

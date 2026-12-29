@@ -1,0 +1,77 @@
+{
+ "tabla": "yerba_paises.csv",
+ "titulo": "¿Se consume más yerba en la Argentina o en Uruguay?",
+ "descripcion": "Yerba mate por persona y en total, en kilos por año, promedio de 2023 a 2025",
+ "seccion": "Curiosidades",
+ "ficha": "https://datina.com.ar/curiosidades#f-yerba-paises",
+ "fuente": "Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate, INDEC, comercio exterior, Naciones Unidas (Comtrade) y Banco Mundial.",
+ "organismos": [
+  "Banco Mundial",
+  "INDEC (Instituto Nacional de Estadística y Censos)",
+  "SSPMI (Subsecretaría de Programación Microeconómica)"
+ ],
+ "actualizacion": "Se actualiza cada año.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "",
+ "anio_desde": 2023,
+ "anio_hasta": 2025,
+ "filas": 5,
+ "columnas": [
+  {
+   "nombre": "pais",
+   "tipo": "Texto",
+   "valores": "Argentina, Chile, Líbano, Siria, Uruguay"
+  },
+  {
+   "nombre": "kg_por_habitante",
+   "tipo": "Número",
+   "valores": "0,13 a 9,13"
+  },
+  {
+   "nombre": "millones_kg",
+   "tipo": "Número",
+   "valores": "0,75 a 270,33"
+  },
+  {
+   "nombre": "anios",
+   "tipo": "Texto",
+   "valores": "2023, 2024, 2023, 2024, 2025, 2023, 2025"
+  },
+  {
+   "nombre": "como_se_mide",
+   "tipo": "Texto",
+   "valores": "Importado menos exportado, Salida de molino al mercado interno, Solo lo que le vendió la Argentina"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Los países no se miden igual (columna como_se_mide) y algunos no tienen los tres años (columna anios). De Brasil y Paraguay no hay un total oficial: no es un ranking mundial.",
+ "origen": [
+  {
+   "archivo": "datos/crudo/sspmi_yerba_mate.csv",
+   "nombre": "Indicadores de la yerba mate",
+   "organismo": "SSPMI",
+   "descargado": "2026-11-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "error: <urlopen error [Errno 110] Connection timed out>",
+   "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_yerba-mate.csv"
+  },
+  {
+   "archivo": "datos/manual/comercio_cafe_yerba.csv",
+   "nombre": "Importaciones y exportaciones de café y de yerba mate por año y país, en kilos",
+   "organismo": "INDEC",
+   "armado": "2026-12-29",
+   "url": "https://comex.indec.gob.ar/"
+  },
+  {
+   "archivo": "datos/manual/yerba_paises.csv",
+   "nombre": "Yerba mate importada y exportada por Uruguay, Chile y Líbano (Naciones Unidas, Comtrade) y población de cada país",
+   "organismo": "Banco Mundial",
+   "armado": "2026-12-29",
+   "url": "https://comtradeplus.un.org/"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Se consume más yerba en la Argentina o en Uruguay? Con datos de Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate, INDEC, comercio exterior, Naciones Unidas (Comtrade) y Banco Mundial. https://datina.com.ar/curiosidades#f-yerba-paises. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

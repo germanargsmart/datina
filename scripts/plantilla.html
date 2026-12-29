@@ -3577,7 +3577,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <h2>Curiosidades</h2>
     <div class="tema-intro">
       <p class="pregunta" data-corta="¿Cuánta carne y yerba consumimos?">¿Qué nombres se eligen para los bebés y cuánta carne, vino y yerba consumimos?</p>
-      <p>Esta página junta datos de temas distintos: qué buscan los argentinos en Google en este momento, qué nombres se eligen para los bebés, cuánta carne vacuna come cada habitante y cuánto vino y cuánta yerba mate salen al mercado. Los glaciares y la temperatura están en Naturaleza y ambiente.</p>
+      <p>Esta página junta datos de temas distintos: qué buscan los argentinos en Google en este momento, qué nombres se eligen para los bebés, cuánta carne vacuna come cada habitante, cuánto vino se vende, si se consume más café o yerba mate y de dónde vienen los dos. Los glaciares y la temperatura están en Naturaleza y ambiente.</p>
     </div>
     <!--EXPLICADOR:curiosidades-->
 
@@ -3624,15 +3624,6 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuente: Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura</span><a href="datos/vino_mercado_interno.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
-    <article class="ficha" id="f-yerba">
-      <h2>¿Cuánta yerba mate despachan los molinos por año?</h2>
-      <p class="ficha-sub">Yerba mate elaborada que despachan los molinos (salida de molino), en millones de kilos por año, {{curiosidades.yerba_ini}} a {{curiosidades.yerba_anio}}</p>
-      <div class="grafico" data-g="yerba" data-forma="lineas"></div>
-      <p class="lead" data-t="yerba"></p>
-      <p class="nota" data-t="yerba-nota"></p>
-      <div class="pie"><span>Fuente: Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate</span><a href="datos/yerba_molino.csv" download>Descargar tabla (CSV)</a></div>
-    </article>
-
     <article class="ficha" id="f-precio-consumo">
       <h2>¿Se consume menos carne, yerba y vino cuando suben de precio?</h2>
       <p class="ficha-sub">Precio en el Gran Buenos Aires descontada la inflación y consumo, índice {{precio_consumo.carne.ini}} = 100, {{precio_consumo.carne.ini}} a {{precio_consumo.carne.fin}}</p>
@@ -3646,6 +3637,63 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="nota" data-t="precio-consumo-nota"></p>
       <div class="pie"><span>Fuentes: INDEC, precios promedio de la canasta del IPC e índice de precios al consumidor, y Ministerio de Economía (SSPMI), con datos del Ministerio de Agricultura, el Instituto Nacional de la Yerba Mate y el Instituto Nacional de Vitivinicultura</span><a href="datos/precio_consumo.csv" download>Descargar tabla (CSV)</a></div>
     </article>
+
+    <!-- Mate y café (pedido del autor del 29 de diciembre de 2026: "si consumimos más café o yerba", con la serie, de dónde viene cada uno, la
+         exportación y si somos los que más consumimos). La primera reemplaza a la de los despachos de los molinos y conserva su dirección -->
+    <h2 class="bloque-grupo">Mate y café</h2>
+
+    <article class="ficha" id="f-yerba">
+      <h2>¿Se consume más café o yerba?</h2>
+      <p class="ficha-sub">Café y yerba mate, en kilos por año, por persona y en total, café de {{cafe_yerba.ini}} a {{cafe_yerba.anio}} y yerba de {{cafe_yerba.yerba_ini}} a {{cafe_yerba.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Medida" data-g="yerba">
+        <button type="button" data-m="hab" aria-pressed="true">Por persona</button>
+        <button type="button" data-m="total" aria-pressed="false">Total del país</button>
+      </div>
+      <div class="grafico" data-g="yerba" data-forma="lineas"></div>
+      <p class="lead" data-t="yerba"></p>
+      <p class="nota" data-t="yerba-nota"></p>
+      <div class="pie"><span>Fuentes: INDEC, comercio exterior y población, y Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate</span><a href="datos/cafe_yerba.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-origen-cafe-yerba">
+      <h2>¿De dónde vienen la yerba y el café?</h2>
+      <p class="ficha-sub">Yerba: parte de la hoja verde cosechada en cada departamento, {{cafe_yerba.hoja_anio}}. Café: parte de los kilos importados de cada país, {{cafe_yerba.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Producto" data-g="origen-cafe-yerba">
+        <button type="button" data-m="yerba" aria-pressed="true">Yerba</button>
+        <button type="button" data-m="cafe" aria-pressed="false">Café</button>
+      </div>
+      <div class="grafico" data-g="origen-cafe-yerba" data-forma="barras" style="--filas:19"></div>
+      <p class="lead" data-t="origen-cafe-yerba"></p>
+      <p class="nota" data-t="origen-cafe-yerba-nota"></p>
+      <div class="pie"><span>Fuentes: Ministerio de Economía (SSPMI), con datos del Ministerio de Agricultura, e INDEC, comercio exterior</span><a href="datos/origen_yerba_cafe.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-yerba-exportacion">
+      <h2>¿Cuánta yerba se exporta y a qué países?</h2>
+      <p class="ficha-sub">Yerba mate exportada, en millones de kilos por año, {{cafe_yerba.ini}} a {{cafe_yerba.anio}}, y parte de cada destino, {{cafe_yerba.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="yerba-exportacion">
+        <button type="button" data-m="anio" aria-pressed="true">Por año</button>
+        <button type="button" data-m="pais" aria-pressed="false">A qué países</button>
+      </div>
+      <div class="grafico" data-g="yerba-exportacion" data-forma="lineas"></div>
+      <p class="lead" data-t="yerba-exportacion"></p>
+      <p class="nota" data-t="yerba-exportacion-nota"></p>
+      <div class="pie"><span>Fuente: INDEC, comercio exterior</span><a href="datos/yerba_exportacion.csv" download>Por año (CSV)</a><a href="datos/yerba_exportacion_destinos.csv" download>Por país (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-yerba-paises">
+      <h2>¿Se consume más yerba en la Argentina o en Uruguay?</h2>
+      <p class="ficha-sub">Yerba mate por persona y en total, en kilos por año, promedio de {{cafe_yerba.p1_ini}} a {{cafe_yerba.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Medida" data-g="yerba-paises">
+        <button type="button" data-m="hab" aria-pressed="true">Por persona</button>
+        <button type="button" data-m="total" aria-pressed="false">Total</button>
+      </div>
+      <div class="grafico" data-g="yerba-paises" data-forma="barras" style="--filas:5"></div>
+      <p class="lead" data-t="yerba-paises"></p>
+      <p class="nota" data-t="yerba-paises-nota"></p>
+      <div class="pie"><span>Fuentes: Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate, INDEC, comercio exterior, Naciones Unidas (Comtrade) y Banco Mundial</span><a href="datos/yerba_paises.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
     <!-- F16 (plan de mejora, aprobado por el autor el 28 de octubre de 2026, en Curiosidades por su respuesta del 1 de noviembre): "¿Cuánto
          creés que es?", cinco datos del país con su respuesta y su ficha, que arma datina.js desde el resumen. Nunca con suicidio ni muertes violentas -->
     <div class="juego" id="juego">

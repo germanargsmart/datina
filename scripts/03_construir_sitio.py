@@ -295,7 +295,7 @@ FRECUENCIA = {
     # la Antártida: datos fijos, a pedido del autor (fuera de la descarga del día 5). Sin aviso de atraso, porque nada los actualiza solo
     "f-ant-mapa": "a_mano", "f-ant-bases": "a_mano", "f-ant-paises": "a_mano", "f-ant-reclamos": "a_mano", "f-ant-tratado": "a_mano", "f-ant-zonas": "a_mano",
     "f-ant-temperatura": "a_mano", "f-ant-hielo": "a_mano", "f-ant-turismo": "a_mano", "f-ant-presupuesto": "a_mano",
-    "f-nombres": "anio", "f-precio-consumo": "anio", "f-carne": "mes", "f-vino": "mes", "f-yerba": "mes", "f-glaciares": "inventario", "f-clima": "anio",
+    "f-nombres": "anio", "f-precio-consumo": "anio", "f-carne": "mes", "f-vino": "mes", "f-yerba": "anio", "f-origen-cafe-yerba": "anio", "f-yerba-exportacion": "anio", "f-yerba-paises": "anio", "f-glaciares": "inventario", "f-clima": "anio",
 }
 # Frescura (plan de mejora, T3, 27 de octubre de 2026, aprobado por el autor): si el último período de una ficha está más atrasado
 # que el doble de su frecuencia frente a la última actualización de los datos, el pie lo dice después de la frecuencia

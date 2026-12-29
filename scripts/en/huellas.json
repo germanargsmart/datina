@@ -401,11 +401,15 @@
     "CLAVE.f-nombres": "204486e5",
     "CLAVE.f-carne": "397a8387",
     "CLAVE.f-vino": "8f2101f4",
-    "CLAVE.f-yerba": "689ab366",
+    "CLAVE.f-yerba": "ec00d28b",
+    "CLAVE.f-origen-cafe-yerba": "e0e0002c",
+    "CLAVE.f-yerba-exportacion": "db65bef5",
+    "CLAVE.f-yerba-paises": "ac55b9ee",
     "EXTRA.x-nombres-prov": "55398ca1",
     "SERIE_CIFRA.f-carne": "ae0b3c64",
     "SERIE_CIFRA.f-vino": "fa9fd4bc",
-    "SERIE_CIFRA.f-yerba": "30f210ec"
+    "SERIE_CIFRA.f-yerba": "8cc52bd3",
+    "SERIE_CIFRA.f-yerba-exportacion": "de26ec71"
   },
   "provincia": {
     "parte": "4467111f"
@@ -709,12 +713,15 @@
     "parte": "b36b8947"
   },
   "curiosidades": {
-    "parte": "431cf6b5",
+    "parte": "ead721d3",
     "LEAD.precio-consumo": "c4558849",
     "TX.nombres": "b2482dcd",
     "TX.carne": "0eca39e1",
-    "TX.vino": "8296e05f",
-    "TX.yerba": "8047b872",
+    "TX.vino": "565b1cb6",
+    "TX.yerba": "5f9762b7",
+    "TX.origen-cafe-yerba": "2844d438",
+    "TX.yerba-exportacion": "f5ef92ad",
+    "TX.yerba-paises": "49af7b5a",
     "juego.puntos": "2718a20c",
     "juego.anios": "ed3d8ed2",
     "juego.kilos": "f68cbf27",
