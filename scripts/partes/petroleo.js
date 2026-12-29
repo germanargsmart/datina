@@ -55,8 +55,6 @@ const L = TXP.petroleo = {
   mil: v => n0(v) + " mil", mes: r => `Mes ${r.mes}`,
   unidadProd: metro => metro ? "barriles cada 1.000 m de rama" : "mil barriles por pozo", primerAnio: "Primer año",
   cortes: c => [`Hasta ${c[0]}`, `${c[0] + 1} a ${c[1]}`, `${c[1] + 1} a ${c[2]}`, `${c[2] + 1} a ${c[3]}`, `Desde ${c[3] + 1}`],
-  // los textos del mapa de pozos, que está en datina.js (mapaPozos): ahí están en castellano y se piden con cfg.textos
-  mapa: POZOS_TX,
   exportaciones: "Exportaciones", importaciones: "Importaciones", saldo: "Saldo",
   nomPais: n => n, neuquen: "Neuquén (provincia)",
   mundoTip: (d, gas, q) => `<b>${d.territorio}</b><br>${gas ? n1(d.v) + " mil millones de m³" : n0(d.v) + " mil barriles por día"}<br>` +
@@ -303,7 +301,7 @@ Object.assign(DIB, {
     const k = MED["mapa-pozos"], c = PG.map_cortes;
     $t("mapa-pozos").textContent = LEAD["mapa-pozos"](k);
     leyenda("mapa-pozos-ley", L.cortes(c).map((lab, i) => ({lab, c: COL_POZOS[i]})));
-    mapaPozos(G("mapa-pozos"), {anim: a, vista: k, textos: L.mapa});
+    mapaPozos(G("mapa-pozos"), {anim: a, vista: k});
   }),
   "balanza-energetica": a => lineas(G("balanza-energetica"), {anim: a, data: T.balanza_energetica, x: "anio", ref: 0,
     series: [{k: "exportaciones", lab: L.exportaciones, c: NAR}, {k: "importaciones", lab: L.importaciones, c: FRI}, {k: "saldo", lab: L.saldo, c: css("--ink"), w: 1.8, dash: "4 3"}],

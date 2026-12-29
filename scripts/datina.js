@@ -143,7 +143,7 @@ const refrescarTabla = id => {
 const vistaDe = f => f.querySelector(".panel-pestana[data-vieja]:not([hidden])")?.dataset.vieja || f.id;
 /* Mientras llegan los datos de un gráfico, el contenedor queda vacío y muestra la silueta de su forma (data-forma en la plantilla,
    dibujada por datina.css) con el alto que va a tener, así nada salta cuando llega. Los lectores de pantalla oyen "Cargando". */
-const esperando = el => { el.innerHTML = '<span class="solo-lector">Cargando los datos</span>'; el.setAttribute("aria-busy", "true"); };
+const esperando = el => { el.innerHTML = `<span class="solo-lector">${tr("Cargando los datos")}</span>`; el.setAttribute("aria-busy", "true"); };
 // un aviso para los lectores de pantalla, en la región #aviso de la plantilla (se vacía antes para que se anuncie aunque se repita)
 const avisar = t => { const a = document.getElementById("aviso"); if (!a) return; a.textContent = ""; setTimeout(() => { a.textContent = t; }, 60); };
 const sinDatos = (el, t) => { el.removeAttribute("aria-busy"); el.innerHTML = `<p class="nota">${t}</p>`; avisar(t); };
@@ -157,7 +157,7 @@ const conTablas = (g, nombres, dibujo) => a => {
     dibujo(a);
     // "Descargar imagen" se muestra solo si la ficha tiene un gráfico: ahora que está dibujado, se vuelve a mirar
     const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
-  }).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
+  }).catch(() => sinDatos(el, tr("No se pudieron cargar los datos. Probá recargar la página.")));
 };
 // en inglés, 1,234.5 (docs/roadmap/INGLES.md, regla 4): todo lo que formatea con loc cambia solo
 const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
@@ -2719,8 +2719,8 @@ function mapaDep(el, cfg) {
 let TOPO_CONC = null;
 const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json(RAIZ + "datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
 const PROV_CUENCA = new Set(["Neuquén", "Rio Negro", "Mendoza", "La Pampa"]);
-// los textos del mapa de pozos: la página Petróleo y gas los pide con cfg.textos (TXP.petroleo.mapa, que en inglés cambia), el Laboratorio no
-const POZOS_TX = {
+// los textos del mapa de pozos, que usan la página Petróleo y gas y el Laboratorio: su inglés está en scripts/en/comun.js, uno solo para las dos
+const POZOS_TX = textosDe("pozos", {
   nombre: (n, cuenca) => `Mapa de los ${n0(n)} pozos no convencionales${cuenca ? " de la cuenca Neuquina" : " del país"} sobre las áreas de concesión`,
   nomProv: n => n,
   fecha: p => `${MESES[+p.inicio.slice(5, 7) - 1]} de ${p.inicio.slice(0, 4)}`,
@@ -2728,9 +2728,9 @@ const POZOS_TX = {
     (p.act ? `En ${PG.map_mes}: ${n0(p.pet_bpd)} barriles de petróleo y ${n1(p.gas_miles_m3d)} mil m³ de gas por día` : `No produjo en ${PG.map_mes}`),
   tipArea: (f, a) => `<b>${tituloArea(f.properties.nombre)}</b>` + (a ? `<br>${a.empresa}<br>En ${PG.areas_anio}: ${kbdF(a.pet_kbd)} mil barriles de petróleo ` +
     `y ${n1(a.gas_mmm3d)} millones de m³ de gas por día` + (a.pct_pet_nc > 0 ? `<br>No convencional: ${pct(a.pct_pet_nc)} del petróleo` : "") : `<br>Sin producción en ${PG.areas_anio}`),
-};
+});
 function mapaPozos(el, cfg) {
-  const L = cfg.textos || POZOS_TX;
+  const L = POZOS_TX;
   if (!GEO || !TOPO_CONC) {
     if (!el.querySelector("svg")) esperando(el);
     Promise.all([cargarGeo(), cargarConc()]).then(() => mapaPozos(el, cfg)).catch(() => sinDatos(el, tr("No se pudo cargar el mapa.")));
@@ -2901,11 +2901,22 @@ TX["anioscong"] = $t("anioscong").textContent = textoAnios(AC.top.map(d => ({nom
 CU.tinte = d3.scaleLinear().domain([3000, 4500, 5500, 6400, 7000]).range(["#EADCB8", "#F1E7CF", "#F4EFE4", "#F6F9FC", "#FFFFFF"]).clamp(true);
 const RELIEVE = /*RELIEVE*/{};   // id de cada cumbre -> huella de su archivo (la escribe 03)
 
-const COL_CORTES = c => [`Hasta ${c[0]}`, `${c[0] + 1} a ${c[1]}`, `${c[1] + 1} a ${c[2]}`, `${c[2] + 1} a ${c[3]}`, `Desde ${c[3] + 1}`].map((lab, i) => ({lab, c: COL_POZOS[i]}));
+// los textos de los gráficos de sus dos piezas que se dibujan acá (los pozos y los cruces): en inglés, scripts/en/partes/laboratorio.js
+const LAB_TX = textosDe("laboratorio", {
+  cortes: c => [`Hasta ${c[0]}`, `${c[0] + 1} a ${c[1]}`, `${c[1] + 1} a ${c[2]}`, `${c[2] + 1} a ${c[3]}`, `Desde ${c[3] + 1}`],
+  nomProv: n => n,
+  nombre: m => m.nombre,
+  unidad: m => m.unidad,
+  enAnio: a => `En ${a}`,
+  grafico: (x, y, n, a0, a1) => `${y} y ${x.toLowerCase()} de ${n} jurisdicciones en ${a0} y en ${a1}`,
+  tip: (d, x, y, fx, fy, a0, a1) => `<b>${d.nom}</b><br>${x}: ${fx(d.x0)} en ${a0} y ${fx(d.x1)} en ${a1}<br>${y}: ${fy(d.y0)} en ${a0} y ${fy(d.y1)} en ${a1}`,
+  bajan: (bajaX, bajaY, n, x, ux, y, uy) => `La natalidad bajó en ${bajaX === n ? `las ${n}` : `${bajaX} de las ${n}`} jurisdicciones ` +
+    `y la mortalidad infantil, en ${bajaY === n ? (bajaX === n ? "todas" : `las ${n}`) : `${bajaY} de las ${n}`}. ${x}: ${ux}. ${y}: ${uy}.`,
+});
 TX["lab-pozos"] = $t("lab-pozos").textContent = `Cada punto es uno de los ${n0(PG.map_n)} pozos no convencionales que produjeron petróleo o gas desde ${PG.map_ini}, ` +
   `con el color del año en que empezó a producir y más claro si no produjo en ${PG.map_mes}. Debajo, las áreas de concesión.`;
 DIB["lab-pozos"] = conTablas("lab-pozos", ["pozos_no_convencionales", "areas_produccion"], a => {
-  leyenda("lab-pozos-ley", COL_CORTES(PG.map_cortes));
+  leyenda("lab-pozos-ley", LAB_TX.cortes(PG.map_cortes).map((lab, i) => ({lab, c: COL_POZOS[i]})));
   mapaPozos(G("lab-pozos"), {anim: a, vista: "cuenca"});
 });
 /* Las 24 año por año: cada jurisdicción es una línea que va de su natalidad y su mortalidad infantil del primer año con las dos series a las del
@@ -2923,22 +2934,21 @@ const cargarSeriesCru = () => SERIES_CRU ? Promise.resolve(SERIES_CRU) : d3.csv(
 });
 DIB["lab-cruces"] = a => {
   const el = G("lab-cruces"); if (!el) return;
-  if (!SERIES_CRU) { esperando(el); cargarSeriesCru().then(() => DIB["lab-cruces"](a)).catch(() => sinDatos(el, "No se pudieron cargar las series.")); return; }
+  if (!SERIES_CRU) { esperando(el); cargarSeriesCru().then(() => DIB["lab-cruces"](a)).catch(() => sinDatos(el, tr("No se pudieron cargar las series."))); return; }
   const v = (k, c, an) => SERIES_CRU[k]?.[c]?.[an] ?? null;
-  const data = PROV.map(([c, nom]) => ({c, nom, x0: v(LAB_X, c, LAB_A0), y0: v(LAB_Y, c, LAB_A0), x1: v(LAB_X, c, LAB_A1), y1: v(LAB_Y, c, LAB_A1)}))
+  const data = PROV.map(([c, nom]) => ({c, nom: LAB_TX.nomProv(nom), x0: v(LAB_X, c, LAB_A0), y0: v(LAB_Y, c, LAB_A0), x1: v(LAB_X, c, LAB_A1), y1: v(LAB_Y, c, LAB_A1)}))
     .filter(d => [d.x0, d.y0, d.x1, d.y1].every(x => x != null));
-  const mx = CRU_META[LAB_X], my = CRU_META[LAB_Y];
-  $("lab-cruces-ley").innerHTML = `<span><i class="lab-ini"></i>En ${LAB_A0}</span><span><i class="lab-fin"></i>En ${LAB_A1}</span>`;
-  trayectorias(el, {anim: a, data, xLab: mx.nombre, yLab: my.nombre, fx: loc.format(`,.${mx.dec}f`), fy: loc.format(`,.${my.dec}f`), a0: LAB_A0, a1: LAB_A1});
+  const mx = CRU_META[LAB_X], my = CRU_META[LAB_Y], xLab = LAB_TX.nombre(mx), yLab = LAB_TX.nombre(my);
+  $("lab-cruces-ley").innerHTML = `<span><i class="lab-ini"></i>${LAB_TX.enAnio(LAB_A0)}</span><span><i class="lab-fin"></i>${LAB_TX.enAnio(LAB_A1)}</span>`;
+  trayectorias(el, {anim: a, data, xLab, yLab, fx: loc.format(`,.${mx.dec}f`), fy: loc.format(`,.${my.dec}f`), a0: LAB_A0, a1: LAB_A1});
   const bajaX = data.filter(d => d.x1 < d.x0).length, bajaY = data.filter(d => d.y1 < d.y0).length;
-  el.insertAdjacentHTML("beforeend", `<p class="contexto-grafico">La natalidad bajó en ${bajaX === data.length ? `las ${data.length}` : `${bajaX} de las ${data.length}`} jurisdicciones ` +
-    `y la mortalidad infantil, en ${bajaY === data.length ? (bajaX === data.length ? "todas" : `las ${data.length}`) : `${bajaY} de las ${data.length}`}. ${mx.nombre}: ${mx.unidad}. ${my.nombre}: ${my.unidad}.</p>`);
+  el.insertAdjacentHTML("beforeend", `<p class="contexto-grafico">${LAB_TX.bajan(bajaX, bajaY, data.length, xLab, LAB_TX.unidad(mx), yLab, LAB_TX.unidad(my))}</p>`);
 };
 function trayectorias(el, cfg) {
   const angosto = el.clientWidth < 520, data = cfg.data;
   const C = lienzo(el, angosto ? 300 : 320, {t: 30, r: 14, b: 42, l: 40});
   const {svg, g, iw, ih} = C;
-  svg.attr("aria-label", `${cfg.yLab} y ${cfg.xLab.toLowerCase()} de ${data.length} jurisdicciones en ${cfg.a0} y en ${cfg.a1}`);
+  svg.attr("aria-label", LAB_TX.grafico(cfg.xLab, cfg.yLab, data.length, cfg.a0, cfg.a1));
   const x = d3.scaleLinear().domain(d3.extent(data.flatMap(d => [d.x0, d.x1]))).nice().range([6, iw]);
   // como en Cruces, la escala va de punta a punta de los datos: no es una suma, así que no hace falta que empiece en cero
   const y = d3.scaleLinear().domain(d3.extent(data.flatMap(d => [d.y0, d.y1]))).nice().range([ih, 0]);
@@ -2967,7 +2977,7 @@ function trayectorias(el, cfg) {
     lin.attr("x2", d => x(d.x0)).attr("y2", d => y(d.y0)).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("x2", d => x(d.x1)).attr("y2", d => y(d.y1));
     fin.attr("cx", d => x(d.x0)).attr("cy", d => y(d.y0)).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("cx", d => x(d.x1)).attr("cy", d => y(d.y1));
   }
-  const tip = d => `<b>${d.nom}</b><br>${cfg.xLab}: ${cfg.fx(d.x0)} en ${cfg.a0} y ${cfg.fx(d.x1)} en ${cfg.a1}<br>${cfg.yLab}: ${cfg.fy(d.y0)} en ${cfg.a0} y ${cfg.fy(d.y1)} en ${cfg.a1}`;
+  const tip = d => LAB_TX.tip(d, cfg.xLab, cfg.yLab, cfg.fx, cfg.fy, cfg.a0, cfg.a1);
   const dl = d3.Delaunay.from(data, d => x(d.x1), d => y(d.y1));
   const ver = ev => {
     const [sx, sy] = d3.pointer(ev, g.node()), [ex, ey] = d3.pointer(ev, el), d = data[dl.find(sx, sy)];
@@ -5826,35 +5836,47 @@ if (brevesLista) {
 
 /* F16 (plan de mejora): "¿Cuánto creés que es?", en Curiosidades. Cada dato sale de las mismas cifras del resumen que usa la cifra destacada
    de su ficha. La barra arranca en el medio de su rango (los rangos no son datos: solo los límites de la barra). Sin suicidio ni muertes violentas */
+// los textos del juego (en inglés, scripts/en/partes/curiosidades.js)
+const JUEGO_TX = textosDe("juego", {
+  puntos: x => `${n1(x)} ${Math.abs(x) === 1 ? "punto" : "puntos"}`,
+  anios: x => `${n1(x)} años`,
+  kilos: x => `${n1(x)} kg`,
+  glaciares: x => `${n0(x)} glaciares`,
+  preguntas: {"f-censo": "¿Qué parte de los hogares tiene desagüe a red cloacal?", "f-esperanza": "¿Cuántos años se espera que viva, en promedio, una persona que nace en la Argentina?",
+    "f-carne": "¿Cuántos kilos de carne vacuna se comen por habitante en un año?", "f-desocupacion": "¿Qué parte de quienes trabajan o buscan trabajo está desocupada?",
+    "f-glaciares": "¿Cuántos glaciares hay inventariados en la Argentina?"},
+  datos: {"f-censo": v => `${pct(v)} de los hogares, en el Censo 2022`, "f-esperanza": v => `${n1(v)} años, con las tablas de mortalidad de ${nv.ev_anio}`,
+    "f-carne": v => `${n1(v)} kg por habitante en ${cu.carne_anio}`, "f-desocupacion": v => `${pct(v)}, en promedio, en ${DSO.trimestres}, en los 31 aglomerados urbanos`,
+    "f-glaciares": v => `${n0(v)} glaciares, en ${cu.gl_n} provincias`},
+  ver: "Ver el dato",
+  respuesta: (dato, tuya, dif) => `El dato: <b>${dato}</b>. Tu respuesta: ${tuya}, ${dif}`,
+  justo: "justo en el dato.",
+  dif: (d, mas) => `${d} ${mas ? "más" : "menos"}.`,
+  ficha: "Ver la ficha",
+});
 const juegoLista = document.getElementById("juego-lista");
 if (juegoLista) {
-  const puntos = x => `${n1(x)} ${Math.abs(x) === 1 ? "punto" : "puntos"}`;
+  const L = JUEGO_TX;
   const JUEGO = [
-    {id: "f-censo", q: "¿Qué parte de los hogares tiene desagüe a red cloacal?", v: nv.censo.cloaca, min: 0, max: 100, paso: 1, f: pct, d: puntos,
-      dato: v => `${pct(v)} de los hogares, en el Censo 2022`},
-    {id: "f-esperanza", q: "¿Cuántos años se espera que viva, en promedio, una persona que nace en la Argentina?", v: nv.ev_pais, min: 60, max: 90, paso: 0.5,
-      f: x => `${n1(x)} años`, d: x => `${n1(x)} años`, dato: v => `${n1(v)} años, con las tablas de mortalidad de ${nv.ev_anio}`},
-    {id: "f-carne", q: "¿Cuántos kilos de carne vacuna se comen por habitante en un año?", v: cu.carne_v, min: 0, max: 120, paso: 1,
-      f: x => `${n1(x)} kg`, d: x => `${n1(x)} kg`, dato: v => `${n1(v)} kg por habitante en ${cu.carne_anio}`},
-    {id: "f-desocupacion", q: "¿Qué parte de quienes trabajan o buscan trabajo está desocupada?", v: DSO.pais, min: 0, max: 30, paso: 0.5, f: pct, d: puntos,
-      dato: v => `${pct(v)}, en promedio, en ${DSO.trimestres}, en los 31 aglomerados urbanos`},
-    {id: "f-glaciares", q: "¿Cuántos glaciares hay inventariados en la Argentina?", v: cu.gl_total, min: 0, max: 30000, paso: 500,
-      f: n0, d: x => `${n0(x)} glaciares`, dato: v => `${n0(v)} glaciares, en ${cu.gl_n} provincias`},
+    {id: "f-censo", v: nv.censo.cloaca, min: 0, max: 100, paso: 1, f: pct, d: L.puntos},
+    {id: "f-esperanza", v: nv.ev_pais, min: 60, max: 90, paso: 0.5, f: L.anios, d: L.anios},
+    {id: "f-carne", v: cu.carne_v, min: 0, max: 120, paso: 1, f: L.kilos, d: L.kilos},
+    {id: "f-desocupacion", v: DSO.pais, min: 0, max: 30, paso: 0.5, f: pct, d: L.puntos},
+    {id: "f-glaciares", v: cu.gl_total, min: 0, max: 30000, paso: 500, f: n0, d: L.glaciares},
   ].filter(j => j.v != null && paginaDe(j.id));
   juegoLista.innerHTML = JUEGO.map((j, i) => {
     const ini = j.min + Math.round((j.max - j.min) / 2 / j.paso) * j.paso;
-    return `<div class="juego-item"><label class="juego-q" for="jg-${i}">${i + 1}. ${j.q}</label>` +
+    return `<div class="juego-item"><label class="juego-q" for="jg-${i}">${i + 1}. ${L.preguntas[j.id]}</label>` +
       `<div class="juego-barra"><input type="range" id="jg-${i}" min="${j.min}" max="${j.max}" step="${j.paso}" value="${ini}">` +
       `<output for="jg-${i}" class="juego-tu">${j.f(ini)}</output></div>` +
-      `<button type="button" class="boton chico juego-ver" data-i="${i}">Ver el dato</button><p class="juego-res" aria-live="polite"></p></div>`;
+      `<button type="button" class="boton chico juego-ver" data-i="${i}">${L.ver}</button><p class="juego-res" aria-live="polite"></p></div>`;
   }).join("");
   juegoLista.querySelectorAll(".juego-item").forEach((it, i) => {
     const j = JUEGO[i], barra = it.querySelector("input"), tu = it.querySelector("output"), res = it.querySelector(".juego-res");
     const responder = () => {
       const g = +barra.value, dif = Math.abs(g - j.v);
-      res.innerHTML = `El dato: <b>${j.dato(j.v)}</b>. Tu respuesta: ${j.f(g)}, ` +
-        (dif < j.paso / 2 ? "justo en el dato." : `${j.d(dif)} ${g > j.v ? "más" : "menos"}.`) +
-        ` <a href="${urlPagina(paginaDe(j.id), "#" + j.id)}">Ver la ficha</a>`;
+      res.innerHTML = L.respuesta(L.datos[j.id](j.v), j.f(g), dif < j.paso / 2 ? L.justo : L.dif(j.d(dif), g > j.v)) +
+        ` <a href="${urlPagina(paginaDe(j.id), "#" + j.id)}">${L.ficha}</a>`;
     };
     barra.addEventListener("input", () => { tu.textContent = j.f(+barra.value); if (res.textContent) responder(); });
     it.querySelector(".juego-ver").addEventListener("click", responder);
@@ -5865,34 +5887,46 @@ if (juegoLista) {
    función de functions/ que lee el RSS de Google Trends), como una línea de tiempo de la más reciente a la más vieja. Se vuelven a pedir cada
    diez minutos mientras la página está a la vista. Lo que llega de Google se escribe escapado (esc). En la computadora, con el servidor de
    prueba, la función no existe: no se pide y el bloque lo dice */
+// sus textos (en inglés, scripts/en/partes/curiosidades.js). La hora y el día son los de la Argentina en los dos idiomas. Los títulos de las
+// búsquedas y de las noticias llegan de Google en castellano y quedan así: "lengua" lo marca en la página en inglés
+const TEND_TX = textosDe("tendencias", {
+  hora: () => new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", hour12: false}),
+  dia: () => new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long"}),
+  lengua: "",
+  trafico: n => `Más de ${n0(n)} búsquedas`,
+  ninguna: "Google no publicó búsquedas en este momento. Probá de nuevo en unos minutos.",
+  estado: (n, titulo, trafico) => `${n} búsquedas en aumento. La de más tráfico: ${titulo}${trafico ? `, ${trafico.toLowerCase()}` : ""}. `,
+  respaldo: hora => `Google no respondió recién: son las búsquedas que se leyeron a las ${hora}.`,
+  actualizado: hora => `Actualizado a las ${hora}.`,
+  error: "No se pudieron cargar las búsquedas de Google. Probá de nuevo en unos minutos.",
+  local: "Las búsquedas en tiempo real se ven en el sitio publicado, datina.com.ar: en esta computadora no hay conexión con Google Trends.",
+});
 const tendLinea = document.getElementById("tend-linea");
 if (tendLinea) {
+  const L = TEND_TX, lengua = L.lengua ? ` lang="${L.lengua}"` : "";
   const tendEstado = document.getElementById("tend-estado");
   const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const hora = new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", hour12: false});
-  const dia = new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long"});
+  const hora = L.hora(), dia = L.dia();
   const hoy = () => dia.format(new Date());
   // "200+" pasa a "más de 200 búsquedas", con el punto de miles de Datina
-  const trafico = i => i.trafico_n ? `Más de ${n0(i.trafico_n)} búsquedas` : "";
+  const trafico = i => i.trafico_n ? L.trafico(i.trafico_n) : "";
   const pintar = j => {
     const it = j.items || [];
-    if (!it.length) { tendEstado.textContent = "Google no publicó búsquedas en este momento. Probá de nuevo en unos minutos."; tendLinea.innerHTML = ""; return; }
+    if (!it.length) { tendEstado.textContent = L.ninguna; tendLinea.innerHTML = ""; return; }
     const max = it.reduce((a, b) => b.trafico_n > a.trafico_n ? b : a);
-    tendEstado.textContent = `${it.length} búsquedas en aumento. La de más tráfico: ${it.length > 1 ? max.titulo : it[0].titulo}` +
-      `${max.trafico_n ? `, ${trafico(max).toLowerCase()}` : ""}. ` + (j.respaldo
-        ? `Google no respondió recién: son las búsquedas que se leyeron a las ${hora.format(new Date(j.leido))}.`
-        : `Actualizado a las ${hora.format(new Date(j.leido || Date.now()))}.`);
+    tendEstado.textContent = L.estado(it.length, it.length > 1 ? max.titulo : it[0].titulo, trafico(max)) +
+      (j.respaldo ? L.respaldo(hora.format(new Date(j.leido))) : L.actualizado(hora.format(new Date(j.leido || Date.now()))));
     tendLinea.innerHTML = it.map(i => {
       const f = new Date(i.fecha), otroDia = dia.format(f) !== hoy();
       return `<li class="tend-item${i === max ? " fuerte" : ""}"><time class="tend-hora" datetime="${esc(i.fecha)}">${hora.format(f)}${otroDia ? `<br>${esc(dia.format(f))}` : ""}</time>` +
-        `<div class="tend-cuerpo"><p class="tend-q">${esc(i.titulo)}</p>` + (i.trafico_n ? `<p class="tend-trafico">${trafico(i)}</p>` : "") +
-        (i.noticias?.length ? `<ul class="tend-noticias">${i.noticias.slice(0, 2).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">` +
+        `<div class="tend-cuerpo"><p class="tend-q"${lengua}>${esc(i.titulo)}</p>` + (i.trafico_n ? `<p class="tend-trafico">${trafico(i)}</p>` : "") +
+        (i.noticias?.length ? `<ul class="tend-noticias">${i.noticias.slice(0, 2).map(n => `<li><a href="${esc(n.url)}"${lengua} target="_blank" rel="noopener noreferrer">` +
           `${esc(n.titulo)}</a> <span>${esc(n.fuente)}</span></li>`).join("")}</ul>` : "") + `</div></li>`;
     }).join("");
   };
   const pedir = () => fetch("/api/tendencias").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(pintar)
-    .catch(() => { if (!tendLinea.children.length) tendEstado.textContent = "No se pudieron cargar las búsquedas de Google. Probá de nuevo en unos minutos."; });
-  if (local) tendEstado.textContent = "Las búsquedas en tiempo real se ven en el sitio publicado, datina.com.ar: en esta computadora no hay conexión con Google Trends.";
+    .catch(() => { if (!tendLinea.children.length) tendEstado.textContent = L.error; });
+  if (local) tendEstado.textContent = L.local;
   else {
     pedir();
     setInterval(() => { if (document.visibilityState === "visible") pedir(); }, 600000);
