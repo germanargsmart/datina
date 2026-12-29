@@ -35,9 +35,7 @@ EN.anotar("TX", () => {
       `${pct(HB.pct_min_ad)} of the average salary of registered employees, and to ${pct(HB.pct_min)} without them. The average pension was equal to ${pct(HB.pct_jub)}. ` +
       `Since ${HB.ini}, the minimum pension with supplements peaked in ${HB.max_pct.anio}, at ${pct(HB.max_pct.v)} of the salary, and hit its low in ` +
       `${HB.min_pct.anio}, at ${pct(HB.min_pct.v)}.`,
-    nacimientos: `In ${nac.anio_ult}, ${n0(nac.n_ult)} births were registered, ${pct(Math.abs(nac.caida))} fewer than in ${nac.anio_pico}, the year with the most births ` +
-      `since ${nac.anio_ini} (${n0(nac.pico)}). The chart sets ${nac.anio_ini} at 100. Across the 38 OECD countries, births fell ${pct(Math.abs(nac.ocde_caida))} ` +
-      `between ${nac.anio_pico} and ${nac.ocde_ult}.`,
+    nacimientos: EN.breves.nacimientos(),
     adolescentes: `In ${nac.anio_ini}, ${n1(nac.pct_ini)} of every 100 births nationwide were to mothers under 20. In absolute numbers, the peak since ` +
       `${nac.anio_ini} was ${n0(nac.ado_pico)} births, in ${nac.ado_anio_pico}. In ${nac.anio_ult}, there were ${n0(nac.ado_ult)}, ${pct(Math.abs(nac.ado_caida))} fewer than in ${nac.ado_anio_pico}.`,
   };

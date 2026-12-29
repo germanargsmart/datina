@@ -4,9 +4,6 @@ const pais = s => art(val(s));
 const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1: "st", 2: "nd", 3: "rd"})[n % 10] || "th");
 const area = s => String(s).replace(/^(.*) \((.+)\)$/, (m, a, p) => `${a} (${lista(p.split(" y ").map(nom))})`);
 const yLista = s => lista(String(s).split(" y "));
-const entre = s => { const m = String(s).match(/^(?:En (\S+)|Entre enero y (\S+)) de (\d{4})$/), i = m && MESES.indexOf(m[1] || m[2]);
-if (!m || i < 0) throw new Error(`datina, inglés: "${s}" no es "En mes de año" ni "Entre enero y mes de año" (naturaleza)`);
-return m[1] ? `In ${mes(i + 1)} ${m[3]}` : `From January through ${mes(i + 1)} ${m[3]}`; };
 const especie = s => { const e = val(s); return /^Argentine /.test(e) ? e : e[0].toLowerCase() + e.slice(1); };
 const FRASE = {energia: "energy", agro: "agriculture and livestock", tierra: "land use", procesos: "industrial processes", residuos: "waste",
 ind: "emissions from industrial processes and waste"};
@@ -26,10 +23,7 @@ parques: `The first national parks, ${yLista(nt.pn_primeras)}, were created in $
 especies: `The national protected area with the second-most animal species recorded is ${area(nt.esp_2)}, with ${n0(nt.esp_2_v)}. The number ` +
 `also depends on how much each area has been studied: the oldest and most researched accumulate more records, so it does not measure on its ` +
 `own how many species live there.`,
-visitas: `In ${nt.vis_anio}, ${pct(nt.vis_nr_pct)} of visits to national parks were by people who do not live in Argentina. The series peaked in ` +
-`${nt.vis_max_anio}, with ${n0(nt.vis_max)} visits, and hit its low in ${nt.vis_min_anio}, with ${n0(nt.vis_min)}. ${entre(nt.ytd_frase)}, ` +
-`according to this source, visits ${nt.ytd_var < 0 ? "fell" : "rose"} ${pct(Math.abs(nt.ytd_var))} from the same months a year earlier. The tab for each park uses another source, the ` +
-`Secretariat of Tourism and Environment's dashboard, and its year-to-date comparison can give a different result.`,
+visitas: EN.breves.visitas(),
 cumbres: `Next is ${nt.cu_2}, in ${nom(nt.cu_2_prov)}, at ${n0(nt.cu_2_v)} meters: ${n0(nt.cu_dif)} lower. Of the ${nt.cu_n} peaks on the IGN's table, ` +
 `${nt.cu_prov_top_n} are in ${nom(nt.cu_prov_top)}, and the rest in ${nt.cu_provs - 1} other provinces. All are higher than ` +
 `${n0(Math.floor(nt.cu_ult_v / 100) * 100)} meters: the lowest on the table, ${nt.cu_ult}, is ${n0(nt.cu_ult_v)}.`,

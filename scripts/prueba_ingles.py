@@ -8,9 +8,13 @@ Prueba de la edición en inglés sin Chrome (docs/roadmap/INGLES.md, etapa 1, pa
 3. Los textos en inglés (scripts/en/textos.json y lo que escriben scripts/en/*.js): ninguna de las palabras de la regla 2 de INGLES.md
    ("AI slop"), ninguna raya larga y los términos del glosario (regla 6): CABA es Buenos Aires City, "12 months" y no "twelve months",
    "adjusted for inflation" y no "real".
+4. Artículos, el Catálogo y Consultas con IA (29 de diciembre de 2026): la respuesta de cada artículo y cada tabla del Catálogo dicen las mismas
+   cifras en los dos idiomas, una forma nueva frena el armado, y Consultas con IA tiene en inglés cada aviso de la función y el título de
+   cada tabla que puede citar.
 
 Uso: python scripts/prueba_ingles.py   (termina con 1 si algo falla). La prueba en Chrome de las páginas es scripts/prueba_ingles_paginas.mjs.
 """
+import ast
 import json
 import re
 import shutil
@@ -22,6 +26,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import ingles  # noqa: E402
+import ingles_listas  # noqa: E402
 
 SITIO = RAIZ / "sitio"
 # regla 2 de INGLES.md: palabras y giros que no se usan
@@ -287,6 +292,136 @@ def controles(problemas):
     return hechos
 
 
+def _numeros(s, idioma):
+    """Las cifras de un texto con el formato de cada idioma: "1.234,5" y "1,234.5"."""
+    vals = []
+    for x in re.findall(r"\d[\d.,]*", s):
+        x = x.rstrip(".,")
+        vals.append(float(x.replace(".", "").replace(",", ".") if idioma == "es" else x.replace(",", "")))
+    return sorted(vals)
+
+
+def articulos_catalogo_ia(problemas):
+    """Punto 4 del comienzo. Lee las páginas ya armadas y vuelve a pasar el Catálogo con catalogo_en, como 03."""
+    T, R, hechos = json.loads(ingles.TEXTOS.read_text(encoding="utf-8")), resumen(), 0
+    lee = lambda n: (SITIO / n).read_text(encoding="utf-8")
+
+    def frena(nombre, f, dice):
+        nonlocal hechos
+        try:
+            f()
+            problemas.append(f"{nombre}: el control no frenó")
+        except ingles.FallaIngles as e:
+            if dice in str(e):
+                hechos += 1
+            else:
+                problemas.append(f"{nombre}: frenó por otra cosa: {str(e)[:200]}")
+    # las respuestas: la que se ve en sitio/en/articulos.html es la de hoy, con las mismas cifras que en castellano
+    resp = lambda n: dict(re.findall(r'<span class="art-resp" data-art="([\w-]+)">([^<]*)</span>', lee(n)))
+    es, en = resp("articulos.html"), resp("en/articulos.html")
+    if set(es) != set(en) or set(es) != set(T["articulos"]):
+        problemas.append(f"artículos: las tarjetas no son las mismas: {sorted(set(es) ^ set(en))}")
+    for a in es.keys() & en.keys():
+        x, y = ingles.html.unescape(es[a]), ingles.html.unescape(en[a])
+        if not x or y != ingles_listas.respuesta_en(x):
+            problemas.append(f"artículos: la respuesta de {a} en inglés no es la de hoy: {y[:120]}")
+        elif _numeros(x, "es") != _numeros(y, "en"):
+            problemas.append(f"artículos: {a} no dice las mismas cifras: «{x}» y «{y}»")
+        else:
+            hechos += 1
+    # las formas que hoy no salen y pueden salir con otros datos: el signo de un cruce, un aglomerado, el singular y el empate
+    for x, y in [("No: la relación va en sentido contrario. Pobreza en las 12 capitales con menos desocupación: 34,7% de las personas. En las 12 con más: 30%. Sin Gran Mendoza, la relación pasa a ser débil.",
+                  "No: the relationship runs the other way. Poverty in the 12 provincial capitals with lower unemployment: 34.7% of people. In the 12 with higher unemployment: 30%. "
+                  "Without Greater Mendoza, the relationship becomes weak."),
+                 ("La Pampa y CABA votaron a la fórmula más votada del país en las 12 vueltas desde 1983.",
+                  "La Pampa and Buenos Aires City voted for the ticket with the most votes nationwide in all 12 rounds since 1983."),
+                 ("Lo mismo que en diciembre de 2016, en el sector privado registrado.", "The same as in December 2016, in registered private-sector jobs."),
+                 ("Desde 2010, no hay un patrón claro. Antes, la relación era más marcada.", "Since 2010, there has been no clear pattern. Before that, the relationship was stronger."),
+                 ("Desde el segundo trimestre de 2004, con el dólar más caro en términos reales, las máquinas y equipos importados pesaron menos en la inversión, y cuando construir fue más "
+                  "barato en dólares, la inversión en construcción tendió a crecer más en el año siguiente.",
+                  "From the second quarter of 2004 on, imported machinery and equipment accounted for less of investment when the peso was weak in real terms, and construction investment "
+                  "tended to grow more over the following year when building was cheaper in dollars.")]:
+        try:
+            z = ingles_listas.respuesta_en(x)
+        except ingles.FallaIngles as e:
+            z = str(e)
+        if z == y:
+            hechos += 1
+        else:
+            problemas.append(f"artículos: «{x[:70]}…» da «{z}»")
+    una = ingles.html.unescape(next(iter(es.values())))
+    frena("una respuesta de forma nueva", lambda: ingles_listas.respuesta_en(una + " Y algo más."), "no tiene una forma conocida")
+    # el Catálogo: con lo de hoy pasa y da lo publicado, y frena con lo que no conoce
+    cat = lee("catalogo.html")
+    paginas = {q.stem: q.read_text(encoding="utf-8") for q in SITIO.glob("*.html")}
+    frases = ast.literal_eval(re.search(r"^FRASE_FRECUENCIA = (\{.*?\})$", (RAIZ / "scripts" / "03_construir_sitio.py").read_text(encoding="utf-8"), re.S | re.M)[1])
+    atrasos = {m[0]: f" The latest figure is for {ingles.periodo(m[1])}, more out of date than usual."
+               for m in re.finditer(r" El último dato es (?:de|del) ([^,<]+), más atrasado que lo habitual\.", cat)}
+
+    def pasar(h, T2=T):
+        partes = []
+        sale, viejos = ingles_listas.catalogo_en(h, T2, R, paginas, T["frecuencia"], frases, atrasos, partes)
+        if viejos:
+            problemas.append(f"catálogo: inglés viejo: {viejos[:5]}")
+        return re.sub(r"<!--en:(\d+)-->", lambda m: partes[int(m[1])], sale)
+    items = lambda h: {m[1]: m[0] for m in re.finditer(r'<li class="cat-item" id="cat-(\w+)".*?</li>', h, re.S)}
+    try:
+        items(pasar(cat))
+        hechos += 1
+    except ingles.FallaIngles as e:
+        problemas.append(f"con los datos de hoy, el Catálogo no pasa: {str(e)[:300]}")
+    a, b = items(cat), items(lee("en/catalogo.html"))
+    if not a or list(a) != list(b):
+        problemas.append(f"catálogo: no están las mismas tablas en el mismo orden ({len(a)} y {len(b)})")
+    dato = lambda h, *nombres: next((m[1] for n in nombres if (m := re.search(rf"<dt>{n}</dt><dd>([^<]*)", h))), "")
+    # los valores de cada columna, uno por fila. Los de texto y los de período se escriben con palabras de cada idioma
+    filas = lambda h: re.findall(r'<th scope="row"><code[^>]*>([^<]*)</code></th><td>([^<]*)</td><td[^>]*>(.*?)</td>', h, re.S)
+    for n in a.keys() & b.keys():
+        malo = [q for q, x, y in [("tamaño", dato(a[n], "Tamaño"), dato(b[n], "Size")), ("cobertura", dato(a[n], "Cobertura"), dato(b[n], "Coverage"))]
+                if _numeros(x, "es") != _numeros(y, "en")]
+        fa, fb = filas(a[n]), filas(b[n])
+        if [f[0] for f in fa] != [f[0] for f in fb]:
+            malo.append("nombres de las columnas")
+        malo += [f"columna {x[0]}" for x, y in zip(fa, fb) if x[1] in ("Número", "Año", "Código") and _numeros(x[2], "es") != _numeros(y[2], "en")]
+        if not dato(b[n], "Size") or f"{n}.csv" not in b[n] or not fb:
+            malo.append("falta el tamaño, el archivo o las columnas")
+        if malo:
+            problemas.append(f"catálogo: {n} no dice lo mismo en los dos idiomas: {', '.join(malo[:5])}")
+        else:
+            hechos += 1
+    una = next(x for x in a.values() if "<dt>Cobertura</dt><dd>Las 24 jurisdicciones</dd>" in x)
+    frena("una cobertura de forma nueva", lambda: pasar(cat.replace(una, una.replace("Las 24 jurisdicciones</dd>", "Algunas comarcas</dd>"))), "Algunas comarcas")
+    frena("un tamaño de forma nueva", lambda: pasar(cat.replace(una, re.sub(r"<dt>Tamaño</dt><dd>[^<]*", "<dt>Tamaño</dt><dd>unas cuantas filas", una))), "unas cuantas filas")
+    frena("una tabla sin el inglés de su pregunta", lambda: pasar(cat, {**T, "catalogo": [x for x in T["catalogo"] if x[0] != ingles.huella("¿Adónde van las exportaciones argentinas?")]}),
+          "¿Adónde van las exportaciones argentinas?")
+    org = next(iter(T["organismos"]))
+    frena("un organismo sin inglés", lambda: pasar(cat, {**T, "organismos": {k: v for k, v in T["organismos"].items() if k != org}}), "organismo")
+    # Consultas con IA: cada aviso que la función le muestra a quien pregunta (las constantes de texto y las dos respuestas 400 de consulta.mjs) y el
+    # título de cada tabla del índice tienen su inglés
+    if "consulta-ia" not in T["paginas"] or not (SITIO / "en" / "consulta-ia.html").exists():
+        return hechos
+    js = """
+const {readFileSync} = require("node:fs"), [parte, fuente, indice] = process.argv.slice(1).map(f => readFileSync(f, "utf8"));
+const window = {}; new Function("window", parte)(window); const tx = window.DATINA_IA_EN, malos = []; let n = 0;
+const textos = [...fuente.matchAll(/^(?:export )?const ([A-Z_]+) = ("[^"]*[a-záéíóú][^"]*"(?:\\s*\\+\\s*"[^"]*")*);/gm)].filter(m => / /.test(m[2])).map(m => [m[1], new Function("return " + m[2])()]);
+for (const m of fuente.matchAll(/responderJSON\\(400, \\{error: (["`])(.*?)\\1\\}/g)) textos.push(["400", m[2].replace("${TOPES.pregunta}", fuente.match(/TOPES = \\{pregunta: (\\d+)/)[1])]);
+for (const [k, t] of textos) { n++; if (tx.servidor(t)[1] !== "en") malos.push(`el aviso ${k} de la función no tiene inglés: ${t.slice(0, 80)}`); }
+if (!textos.some(x => x[0] === "SIN_TABLAS") || !textos.some(x => x[0] === "AYUDA_SUICIDIO") || textos.length < 9) malos.push(`se encontraron ${textos.length} avisos en consulta.mjs`);
+for (const m of fuente.matchAll(/t: "paso", texto: "([^"]*)"/g)) { n++; if (tx.paso(m[1]) === "Working…") malos.push(`el paso "${m[1]}" no tiene inglés`); }
+if (tx.servidor("Un aviso que no existe.")[1] !== "es") malos.push("un aviso sin inglés no queda marcado como castellano");
+const tablas = JSON.parse(indice).tablas; if (tablas.length < 100) malos.push("el índice tiene " + tablas.length + " tablas");
+for (const t of tablas) { n++; if (tx.ficha(t)[2] !== "en") malos.push(`la tabla ${t.tabla} se cita en castellano: ${t.titulo}`); }
+console.log(JSON.stringify({n, malos}));"""
+    r = subprocess.run(["node", "-e", js, str(SITIO / "en" / "partes" / "consulta-ia.js"), str(RAIZ / "functions" / "_ia" / "consulta.mjs"), str(SITIO / "datos" / "consulta_ia.json")],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        problemas.append("Consultas con IA: no corrió el control: " + r.stderr[-300:])
+        return hechos
+    d = json.loads(r.stdout)
+    problemas.extend("Consultas con IA: " + x for x in d["malos"])
+    return hechos + d["n"]
+
+
 def palabras(problemas):
     T = json.loads(ingles.TEXTOS.read_text(encoding="utf-8"))
     textos = []
@@ -320,7 +455,8 @@ def palabras(problemas):
             problemas.append(f'{ruta}: "not only ... but also" (regla 2 de INGLES.md): {s[:90]}')
         for exp, usar in GLOSARIO:
             # los nombres de CABA en castellano son claves de los diccionarios de nombres de nucleo.js, no texto (también "CABA y Buenos Aires", la electricidad que CAMMESA da junta)
-            if re.search(exp, s) and not (exp == r"\bCABA\b" and re.fullmatch(r"CABA( y Buenos Aires)?", s)):
+            # (ni el aviso de las líneas de ayuda de Consultas con IA, que en consulta-ia.js es la clave castellana de su inglés)
+            if re.search(exp, s) and not (exp == r"\bCABA\b" and (re.fullmatch(r"CABA( y Buenos Aires)?", s) or s.startswith("Datina trata ese tema al final de la sección Salud."))):
                 problemas.append(f'{ruta}: "{re.search(exp, s)[0]}" (glosario, va {usar}): {s[:90]}')
     return len(textos)
 
@@ -330,10 +466,11 @@ if __name__ == "__main__":
     n_per = periodos(problemas)
     n_lis = listas(problemas) + compuestas(problemas)
     n_con = controles(problemas)
+    n_lis27 = articulos_catalogo_ia(problemas)
     n_pal = palabras(problemas)
     if problemas:
         print("Problemas de la edición en inglés:\n" + "\n".join("  " + p for p in problemas))
         sys.exit(1)
     print(f"Inglés: {n_per} períodos y {n_lis} tramos y listas iguales en Python y en la página, {n_con} controles del armado que frenan o pasan "
-          f"como deben, "
+          f"como deben, {n_lis27} respuestas de artículos, tablas del Catálogo y avisos de Consultas con IA con su inglés y sus cifras, "
           f"y {n_pal} textos sin las palabras de la regla 2 ni términos fuera del glosario.")

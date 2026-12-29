@@ -241,11 +241,33 @@ def _js(nombre, marcas=None):
     return t, hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 
 
-def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, atraso_en, publicar=False, url_sitio="", codigos=None):
+def _breves(T, resumen):
+    """La pregunta y la descripción en inglés de las fichas de "Datos breves" (Artículos), que la página toma de la lista BREVES de datina.js."""
+    js = DATINA.read_text(encoding="utf-8")
+    m = re.search(r"const BREVES = \[(.*?)\r?\n  \];", js, re.S)
+    ids = re.findall(r'\{id: "(f-[\w-]+)", t: ', m[1]) if m else []
+    if not ids:
+        raise FallaIngles("articulos: no se encontró la lista BREVES en datina.js")
+    if malas := [i for i in ids if "h2" not in T["fichas"].get(i, {}) or "sub" not in T["fichas"][i]]:
+        raise FallaIngles(f"articulos: fichas de Datos breves sin inglés en textos.json: {malas}")
+    return {i: [html.unescape(_completar(T["fichas"][i][k][1], resumen, f"{i}.{k}")) for k in ("h2", "sub")] for i in ids}
+
+
+def _atrasos(atraso_es, atraso_en, frecuencia):
+    """Los avisos de dato atrasado de hoy, castellano -> inglés, para el Catálogo."""
+    return {atraso_es(i): atraso_en(i) for i in frecuencia if atraso_en(i)}
+
+
+def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, atraso_en, atraso_es, publicar=False, url_sitio="", codigos=None):
     """Escribe sitio/en/. paginas_es: id -> HTML castellano en memoria. cruda: plantilla.html sin completar. frecuencia: FRECUENCIA de 03.
-    frase_frecuencia: las claves de FRASE_FRECUENCIA. atraso_en(ident): la frase en inglés del dato atrasado, o "". Devuelve
+    frase_frecuencia: FRASE_FRECUENCIA. atraso_en(ident): la frase en inglés del dato atrasado, o "", y atraso_es(ident), la castellana. Devuelve
     (páginas, fichas, avisos de inglés viejo)."""
+    # (importan de este módulo: al empezar darían un círculo)
+    import ingles_listas, os
     T = json.loads(TEXTOS.read_text(encoding="utf-8"))
+    # con las consultas con IA apagadas ("consulta_ia" en datos/manual/sitio.json) 03 no arma su página, y en inglés tampoco va
+    if "consulta-ia" not in paginas_es:
+        T["paginas"].pop("consulta-ia", None)
     _provincias(T, paginas_es)
     _COD_PROV.update(codigos or {})
     if "provincia" in T["paginas"]:
@@ -265,6 +287,11 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
     # lo que leen varias páginas en inglés (las cifras destacadas, los indicadores por provincia y los minigráficos): en todas
     comun, v_comun = _js("comun.js")
     marcas_partes = {"usar-datos": {"__PREGUNTAS__": _preguntas_calendario(T, sitio)}} if "usar-datos" in T["paginas"] else {}
+    if "articulos" in T["paginas"]:
+        marcas_partes["articulos"] = {"__BREVES__": _breves(T, resumen)}
+    if "consulta-ia" in T["paginas"]:
+        marcas_partes["consulta-ia"] = {"__FICHAS__": {i: html.unescape(f["h2"][1]) for i, f in T["fichas"].items() if isinstance(f, dict) and "h2" in f},
+                                        "__TITULOS__": ingles_listas.titulos_propios(paginas_es["catalogo"], T), "__PAGINAS__": sorted(T["paginas"])}
     (en / "comun.js").write_text(comun, encoding="utf-8", newline="\n")
     viejos += _js_viejos(T)
     viejos += _dist_viejos(T)
@@ -329,7 +356,15 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
             raise FallaIngles(f"{pid}: la página tiene las fichas {en_pagina} y textos.json, {conf['fichas']}: una página en inglés va entera")
         if pid == "provincia" or pid.startswith("provincia-"):
             h = _prov_en(h, pid, T)
+        # las dos páginas que son una lista (scripts/ingles_listas.py): cada entrada ya en inglés queda aparte, con un comentario en su lugar
+        hechos = []
+        if pid == "articulos":
+            h = ingles_listas.articulos_lista(h, conf, T, sitio, frec_en, frase_frecuencia, viejos, hechos, bool(os.environ.get("DATINA_INGLES_TOLERANTE")))
+        if pid == "catalogo":
+            h, v = ingles_listas.catalogo_en(h, T, resumen, paginas_es, frec_en, frase_frecuencia, _atrasos(atraso_es, atraso_en, frecuencia), hechos)
+            viejos += v
         h = _resto(h, pid, conf, T, cruda, viejos)
+        h = re.sub(r"<!--en:(\d+)-->", lambda m: hechos[int(m[1])], h)
         if pid == "inicio":
             h = _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos)
         # la licencia de Creative Commons, en la página de su resumen en inglés
@@ -343,6 +378,13 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         # ("partes_en": una página sin parte castellana propia, con sus textos en datina.js, que igual tiene su parte en inglés: el Laboratorio)
         partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()] + conf.get("partes_en", [])
         guion = [f'<script src="nucleo.js?v={v_nucleo}" defer></script>', f'<script src="comun.js?v={v_comun}" defer></script>']
+        # el código de Consultas con IA corre antes que datina.js y no usa nucleo.js: sus textos en inglés van justo antes que él
+        if pid == "consulta-ia":
+            t, v = _js("partes/consulta-ia.js", marcas_partes["consulta-ia"])
+            (en / "partes" / "consulta-ia.js").write_text(t, encoding="utf-8", newline="\n")
+            if h.count('<script src="../consulta-ia.js?v=') != 1:
+                raise FallaIngles("consulta-ia: no se encontró su código (consulta-ia.js)")
+            h = h.replace('<script src="../consulta-ia.js?v=', f'<script src="partes/consulta-ia.js?v={v}" defer></script>\n<script src="../consulta-ia.js?v=', 1)
         for p in partes:
             t, v = _js(f"partes/{p}.js", marcas_partes.get(p))
             (en / "partes" / f"{p}.js").write_text(t, encoding="utf-8", newline="\n")
@@ -355,6 +397,9 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
     ids = {p for p, _ in hechas}
     for pid, h in hechas:
         h = re.sub(r'href="\.\./([\w-]+)(?=["#?])', lambda m: f'href="{m[1]}' if m[1] in ids else m[0], h)
+        # los formularios que llevan a otra página con lo escrito (el de Consultas con IA, al Catálogo): "action" no pasa por las reglas de los enlaces
+        if malas := [a for a in re.findall(r'<form[^>]* action="([^"]*)"', h) if a not in ids and not re.match(r"[a-z]+:", a)]:
+            raise FallaIngles(f"{pid}: un formulario lleva a {malas}, que no está en inglés")
         # con la portada en inglés, los enlaces a la portada ("../", "../#tg-economia") llevan a la inglesa
         if "inicio" in ids:
             h = re.sub(r'href="\.\./(?=["#?])', 'href="./', h)
@@ -664,7 +709,11 @@ def huellas_js(T):
     for pid, conf in T["paginas"].items():
         h = {}
         parte = RAIZ / "scripts" / "partes" / f"{pid}.js"
-        if parte.exists():
+        # el código de Consultas con IA va en un archivo aparte, y la página Artículos no pide la parte de los artículos (sus respuestas las pasa
+        # al inglés ingles_listas.py, que frena con una forma nueva)
+        if pid == "consulta-ia":
+            parte = RAIZ / "scripts" / "consulta_ia.js"
+        if parte.exists() and pid != "articulos":
             h["parte"] = huella(parte.read_text(encoding="utf-8").replace("\r\n", "\n"))
         # una parte que comparten varias páginas (la de la Corte Suprema): la huella va en cada una
         for p in conf.get("partes", []):
@@ -1054,7 +1103,8 @@ def _a_la_raiz(h):
     h = re.sub(r'(\s(?:href|src)=")\./', r"\1../", h)
     h = re.sub(r'(\s(?:href|src)=")(?!#|[a-zA-Z][\w+.-]*:|/|\.\./)', r"\1../", h)
     # (Leaflet, que el perfil de provincia pide al llegar a las escuelas y los hospitales: data-leaflet y data-leaflet-css)
-    h = re.sub(r'(\sdata-leaflet(?:-css)?=")(?![a-zA-Z][\w+.-]*:|/|\.\./)', r"\1../", h)
+    # (y la tabla de cada vista previa del Catálogo: data-csv)
+    h = re.sub(r'(\sdata-(?:leaflet|leaflet-css|csv)=")(?![a-zA-Z][\w+.-]*:|/|\.\./)', r"\1../", h)
     h = re.sub(r"url\((?![\"']?(?:[a-zA-Z][\w+.-]*:|/|#|\.\./))", "url(../", h)
     return h
 

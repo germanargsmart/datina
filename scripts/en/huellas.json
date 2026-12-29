@@ -815,5 +815,26 @@
     "usar-datos.verTodas": "12ee7c06"
   },
   "contacto": {},
+  "articulos": {
+    "TX.nacimientos": "b1b551d0",
+    "TX.receptivo": "4521544e",
+    "TX.patentes": "1b0678be",
+    "TX.carne": "0eca39e1",
+    "TX.visitas": "93cfb221",
+    "LEAD.migracion-historia": "a85dc92c",
+    "articulos.cuenta": "b5286454",
+    "breves.ficha": "e8cc3345",
+    "breves.argentina": "5ef46752",
+    "breves.otroPais": "2309649d",
+    "breves.total": "974d4e3f",
+    "breves.millones": "4e9ddc78",
+    "breves.ver": "668c22be"
+  },
+  "catalogo": {
+    "parte": "2c779773"
+  },
+  "consulta-ia": {
+    "parte": "f35b35ff"
+  },
   "404": {}
 }

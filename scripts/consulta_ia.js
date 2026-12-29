@@ -12,7 +12,10 @@
    Revisión de accesibilidad del mismo día: el botón no se deshabilita (el foco se perdía) y mientras trabaja dice "Detener"; al terminar,
    bien o mal, el foco va al título de la tarjeta; el aviso para lectores de pantalla existe desde que carga la página; un error se ve
    como "No se pudo contestar", con un enlace al Catálogo de datos, y nunca deja una respuesta a medias como si estuviera completa; la
-   respuesta crece al final, sin volver a escribir los párrafos que ya estaban */
+   respuesta crece al final, sin volver a escribir los párrafos que ya estaban.
+   En inglés (29 de diciembre de 2026, docs/roadmap/INGLES.md): sitio/en/consulta-ia.html pide este mismo archivo, después de sus textos
+   (scripts/en/partes/consulta-ia.js, window.DATINA_IA_EN). La función busca las tablas y contesta en castellano: la página en inglés lo dice, la
+   respuesta va marcada con su idioma (lang="es") y los avisos fijos de la función pasan al inglés por su texto exacto (TX.servidor) */
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -20,8 +23,23 @@
   if (!form || !window.fetch || !window.TextDecoder) return;
   const campo = $("ia-pregunta"), boton = $("ia-enviar"), estado = $("ia-estado"), caja = $("ia-respuesta"), texto = $("ia-texto"),
     fuentes = $("ia-fuentes"), lista = $("ia-fichas"), titulo = $("ia-respuesta-tit"), eco = $("ia-pregunta-eco"), salida = $("ia-salida");
-  const NO_DISPONIBLE = "Las consultas con IA no están disponibles en este momento. Probá más tarde.";
-  const CORTADA = "La respuesta se cortó antes de terminar. No uses lo que llegó a escribirse: probá de nuevo.";
+  const EN = document.documentElement.lang === "en", RAIZ = EN ? "../" : "";
+  // los textos que escribe este código. servidor y paso: [texto, idioma] de lo que manda la función. ficha: [título, dirección, idioma] de una fuente
+  const TX = {
+    disponible: "Las consultas con IA no están disponibles en este momento. Probá más tarde.",
+    cortada: "La respuesta se cortó antes de terminar. No uses lo que llegó a escribirse: probá de nuevo.",
+    tarda: "La consulta tardó demasiado. Probá de nuevo o con una pregunta más acotada.",
+    detenida: "La detuviste antes de que terminara.", detenidaTit: "Consulta detenida",
+    escrita: "Tu pregunta quedó escrita. Tocá Preguntar para enviarla.", corta: "Escribí una pregunta de al menos tres letras.",
+    buscando: "Buscando en los datos de Datina…", buscandoMas: "Buscando más datos…", escribiendo: "Escribiendo la respuesta…",
+    respuesta: "Respuesta", lista: "Respuesta lista.", error: "No se pudo contestar",
+    servidor: t => [t, "es"], paso: t => t, ficha: f => [String(f.titulo || f.url), f.url, "es"],
+  };
+  if (EN) {
+    const en = window.DATINA_IA_EN || {}, faltan = Object.keys(TX).filter(k => !(k in en)), sobran = Object.keys(en).filter(k => !(k in TX));
+    if (faltan.length || sobran.length) throw new Error(`datina, inglés: los textos de consulta-ia no coinciden: faltan ${faltan.join(", ") || "ninguno"} y sobran ${sobran.join(", ") || "ninguno"}`);
+    Object.assign(TX, en);
+  }
   const ESPERA_MAX = 90000;   // sin ningún dato del servidor en este tiempo, la consulta se da por caída
   // solo enlaces a páginas del sitio: "trabajo#f-salarios", "provincia", "./" (y las de antes del 16 de noviembre de 2026, con .html)
   const URL_PROPIA = /^(?:\.\/|[\w-]+(?:\.html)?)(?:#[\w-]+)?$/;
@@ -32,11 +50,12 @@
   const q = new URLSearchParams(location.search).get("q");
   if (q) {
     campo.value = q.slice(0, 400);
-    estado.textContent = "Tu pregunta quedó escrita. Tocá Preguntar para enviarla.";
+    estado.textContent = TX.escrita;
   }
 
   // la respuesta, párrafo por párrafo: solo cambia el último y se agregan los nuevos (un lector de pantalla no pierde su lugar)
-  let escrito = "", pendiente = false;
+  // (en inglés, idioma dice en qué idioma está lo escrito: la respuesta, en castellano, y los avisos, en inglés)
+  let escrito = "", pendiente = false, idioma = "es";
   // el punto de miles en las cifras de cinco o más cifras: el motor gratis le da al modelo las cifras sin puntos (con puntos, Workers AI
   // perdía los ceros de la derecha), y el modelo a veces las copia así. Las de cuatro quedan como vienen, como acepta la RAE: pueden ser años
   const miles = t => t.replace(/(?<![\d.,])\d{5,}(?!\d|\.\d)/g, n => n.replace(/\B(?=(\d{3})+$)/g, "."));
@@ -48,8 +67,10 @@
     pendiente = false;
     // sin marcas de formato: el modelo escribe párrafos, y si se le escapa un ** no se muestra
     // y sin espacios repetidos (el modelo gratis a veces deja dos alrededor de un número)
-    const parrafos = sin0(yE(miles(escrito.replace(/\*\*/g, "").replace(/[ \t]{2,}/g, " ")))).split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+    const limpio = escrito.replace(/\*\*/g, "").replace(/[ \t]{2,}/g, " ");
+    const parrafos = (idioma === "es" ? sin0(yE(miles(limpio))) : limpio).split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
     const hay = texto.children;
+    if (EN) texto.lang = idioma;
     while (hay.length > parrafos.length) hay[hay.length - 1].remove();
     parrafos.forEach((p, i) => {
       if (!hay[i]) texto.append(document.createElement("p"));
@@ -58,7 +79,7 @@
     });
   };
   const agregar = t => {
-    if (!escrito) { caja.hidden = false; avisar("Escribiendo la respuesta…"); }
+    if (!escrito) { caja.hidden = false; avisar(TX.escribiendo); [t, idioma] = TX.servidor(t); }
     escrito += t;
     if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); }
   };
@@ -69,14 +90,15 @@
     const vistas = new Set();
     const items = fichas.filter(f => f && typeof f.url === "string" && URL_PROPIA.test(f.url) && !vistas.has(f.url) && vistas.add(f.url))
       .map(f => {
-        const li = document.createElement("li"), a = document.createElement("a");
+        const li = document.createElement("li"), a = document.createElement("a"), [tit, url, lengua] = TX.ficha(f);
         a.className = "enlace";
-        a.href = f.url;
-        a.textContent = String(f.titulo || f.url);
+        a.href = url;
+        a.textContent = tit;
+        if (EN && lengua === "es") a.lang = "es";
         li.append(a);
         // la tabla que leyó, para bajarla como desde el pie de la ficha
         if (typeof f.tabla === "string" && /^\w+$/.test(f.tabla)) {
-          const t = Object.assign(document.createElement("a"), {className: "ia-tabla", href: `datos/${f.tabla}.csv`, textContent: `${f.tabla}.csv`});
+          const t = Object.assign(document.createElement("a"), {className: "ia-tabla", href: `${RAIZ}datos/${f.tabla}.csv`, textContent: `${f.tabla}.csv`});
           t.setAttribute("download", "");
           li.append(" ", t);
         }
@@ -90,19 +112,19 @@
     form.toggleAttribute("aria-busy", si);
     boton.querySelectorAll(".ia-e").forEach(e => e.classList.toggle("activa", e.dataset.e === (si ? "trabaja" : "listo")));
   };
-  const TARDA = "La consulta tardó demasiado. Probá de nuevo o con una pregunta más acotada.";
-  const terminar = (mensaje, pregunta, nombre = "No se pudo contestar") => {
+  const terminar = (mensaje, pregunta, nombre = TX.error) => {
     ocupado(false);
     caja.hidden = false;
     if (mensaje) {
       // un error no es una respuesta: se dice en el título, lo escrito a medias se borra y se ofrece seguir en el catálogo
       titulo.textContent = nombre;
-      escrito = mensaje; pintar();
+      [escrito, idioma] = TX.servidor(mensaje); pintar();
       mostrarFuentes([]);
-      salida.href = "catalogo?q=" + encodeURIComponent(pregunta);
+      // en inglés, sin la pregunta: está en castellano y ese buscador lee los textos en inglés
+      salida.href = EN ? "catalogo" : "catalogo?q=" + encodeURIComponent(pregunta);
       salida.hidden = false;
       avisar("");
-    } else avisar("Respuesta lista.");
+    } else avisar(TX.lista);
     titulo.focus({preventScroll: true});
   };
 
@@ -111,7 +133,7 @@
     // mientras trabaja, el mismo botón detiene la consulta
     if (form.hasAttribute("aria-busy")) { if (actual) { actual.motivo = "persona"; actual.abort(); } return; }
     const pregunta = campo.value.trim();
-    if (pregunta.length < 3) { avisar("Escribí una pregunta de al menos tres letras."); return; }
+    if (pregunta.length < 3) { avisar(TX.corta); return; }
     const corte = actual = new AbortController();
     let reloj = 0;
     const vigilar = () => { clearTimeout(reloj); reloj = setTimeout(() => { corte.motivo = "espera"; corte.abort(); }, ESPERA_MAX); };
@@ -120,16 +142,16 @@
     mostrarFuentes([]);
     caja.hidden = true;
     salida.hidden = true;
-    titulo.textContent = "Respuesta";
+    titulo.textContent = TX.respuesta;
     eco.textContent = pregunta;
-    avisar("Buscando en los datos de Datina…");
+    avisar(TX.buscando);
     let fallo = "", fin = false;
     try {
       vigilar();
-      const r = await fetch("api/consulta", {method: "POST", headers: {"Content-Type": "application/json"},
+      const r = await fetch(RAIZ + "api/consulta", {method: "POST", headers: {"Content-Type": "application/json"},
                                              body: JSON.stringify({pregunta}), signal: corte.signal});
       if (!r.ok || !r.body) {
-        let m = NO_DISPONIBLE;
+        let m = TX.disponible;
         try { const j = await r.json(); if (j && typeof j.error === "string") m = j.error; } catch (e) { /* sin cuerpo en JSON */ }
         throw Object.assign(new Error(m), {propio: true});
       }
@@ -140,10 +162,10 @@
         let e;
         try { e = JSON.parse(linea); } catch (x) { return; }
         if (e.t === "texto" && typeof e.texto === "string") agregar(e.texto);
-        else if (e.t === "reinicio") { borrar(); caja.hidden = true; avisar("Buscando más datos…"); }
-        else if (e.t === "paso" && typeof e.texto === "string") avisar(e.texto);
+        else if (e.t === "reinicio") { borrar(); caja.hidden = true; avisar(TX.buscandoMas); }
+        else if (e.t === "paso" && typeof e.texto === "string") avisar(TX.paso(e.texto));
         else if (e.t === "fuentes" && Array.isArray(e.fichas)) mostrarFuentes(e.fichas);
-        else if (e.t === "error") fallo = typeof e.texto === "string" ? e.texto : NO_DISPONIBLE;
+        else if (e.t === "error") fallo = typeof e.texto === "string" ? e.texto : TX.disponible;
         else if (e.t === "fin") fin = true;
       };
       for (;;) {
@@ -159,12 +181,12 @@
       pintar();
       if (fallo) throw Object.assign(new Error(fallo), {propio: true});
       // sin "fin", la respuesta llegó cortada (se cayó la conexión o la función)
-      if (!fin || !escrito.trim()) throw Object.assign(new Error(escrito.trim() ? CORTADA : NO_DISPONIBLE), {propio: true});
+      if (!fin || !escrito.trim()) throw Object.assign(new Error(escrito.trim() ? TX.cortada : TX.disponible), {propio: true});
       if (actual === corte) terminar("", pregunta);
     } catch (err) {
       if (actual !== corte) return;   // la reemplazó otra consulta
-      if (corte.motivo === "persona") terminar("La detuviste antes de que terminara.", pregunta, "Consulta detenida");
-      else terminar(err?.propio ? err.message : corte.motivo === "espera" ? TARDA : NO_DISPONIBLE, pregunta);
+      if (corte.motivo === "persona") terminar(TX.detenida, pregunta, TX.detenidaTit);
+      else terminar(err?.propio ? err.message : corte.motivo === "espera" ? TX.tarda : TX.disponible, pregunta);
     } finally {
       clearTimeout(reloj);
       if (actual === corte) actual = null;

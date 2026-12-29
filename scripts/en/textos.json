@@ -202,6 +202,9 @@
           "69e26800",
           "How many workers pay into the pension system for each retirement benefit?"
         ]
+      ],
+      "partes_en": [
+        "breves"
       ]
     },
     "migraciones": {
@@ -247,6 +250,9 @@
           "4c223b35",
           "How many were born abroad?"
         ]
+      ],
+      "partes_en": [
+        "breves"
       ]
     },
     "salud": {
@@ -877,6 +883,9 @@
           "0c1e1a5f",
           "Do more tourists arrive and fewer residents travel abroad when the peso is weak?"
         ]
+      ],
+      "partes_en": [
+        "breves"
       ]
     },
     "seguridad": {
@@ -1051,6 +1060,9 @@
           "34e7a8d6",
           "Does the price of gasoline in dollars follow the price of oil?"
         ]
+      ],
+      "partes_en": [
+        "breves"
       ]
     },
     "energia": {
@@ -1241,6 +1253,9 @@
           "fa5023a3",
           "The charts show how much land each province protects, how much area national protected areas cover and how many visits national parks receive. They also show how many animal species are recorded in those areas, how much is fished at sea and in rivers, where soybeans are grown, how many glaciers each province has and how much the country's mean temperature has changed."
         ]
+      ],
+      "partes_en": [
+        "breves"
       ]
     },
     "deportes": {
@@ -1570,6 +1585,9 @@
           "984ea9f5",
           "Five figures about Argentina. Move each slider to your answer and press \"Show the figure.\""
         ]
+      ],
+      "partes_en": [
+        "breves"
       ]
     },
     "laboratorio": {
@@ -2313,6 +2331,357 @@
         ]
       ]
     },
+    "articulos": {
+      "titulo": "Articles",
+      "titulo_google": "Data stories about Argentina and its provinces | Datina",
+      "descripcion": "Articles: What do the figures show when you put them together? The short answer of each Datina article, in English. The full articles are in Spanish.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "partes_en": [
+        "breves",
+        "articulos"
+      ],
+      "js": [
+        "TX.nacimientos",
+        "TX.receptivo",
+        "TX.patentes",
+        "TX.carne",
+        "TX.visitas",
+        "LEAD.migracion-historia",
+        "articulos.cuenta",
+        "breves.ficha",
+        "breves.argentina",
+        "breves.otroPais",
+        "breves.total",
+        "breves.millones",
+        "breves.ver"
+      ],
+      "textos": [
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "ff3b3778",
+          "Each article answers a question with public data: it compares the 24 jurisdictions or the 24 provincial capitals, follows nationwide series over time or explains how something works, such as coparticipación, Argentina's federal revenue sharing. It says what it found, where the data comes from and what cannot be concluded. The figures change when each source is updated. The articles are in Spanish. This page gives the question and the short answer of each one in English."
+        ],
+        [
+          "f8216f8d",
+          "Data in brief"
+        ],
+        [
+          "be49c2b5",
+          "One figure from a chart page, with its chart and what it shows. Each one links to the full chart, with its table and source."
+        ],
+        [
+          "a4114a83",
+          "All"
+        ],
+        [
+          "81cdfc93",
+          "The country over time"
+        ],
+        [
+          "c75fff7d",
+          "Nationwide series, month by month or year by year, with what was happening at each point."
+        ],
+        [
+          "4a761484",
+          "The 24 jurisdictions compared"
+        ],
+        [
+          "0a7ba916",
+          "The provinces, the provincial capitals or the regions side by side, on the same measure."
+        ],
+        [
+          "008f75b4",
+          "Filter the articles by topic"
+        ],
+        [
+          "eae83ba5",
+          "Argentina's GDP per capita compared with that of Western Europe, the United States and Australia since 1875: in which periods it grew faster or slower than theirs, how many times it fell, which countries have overtaken it since 1950 and where it stands in Latin America and the Caribbean, based on the historical estimates of the Maddison Project Database."
+        ],
+        [
+          "6e66ee10",
+          "How much oil and gas comes out of Vaca Muerta compared with the rest of the country, year by year, which basins the output comes from, how much each well yields and what share of the revenue of Neuquén and the other oil-producing provinces comes from royalties."
+        ],
+        [
+          "76f6a9d2",
+          "How much the salaries of registered employees in the private and public sectors buy compared with prices, month by month since late 2016, how many times they beat inflation, how much that purchasing power changed under each government and in which provinces it rose over the past year."
+        ],
+        [
+          "059f0fd3",
+          "How many people pay into the pension system run by ANSES (National Social Security Administration) for each retirement or survivor benefit it pays, year by year since 1994, how much each group grew, how the benefits compare with the average salary and how much they buy."
+        ],
+        [
+          "f4e0f561",
+          "The cost of building measured in dollars, quarter by quarter, compared with the change in construction investment over the following year. It also shows how investment is divided, the dollar in real terms, the share that goes to imported machinery and how much investment changes with the dollar."
+        ],
+        [
+          "af8cbe03",
+          "How many dollars people and companies bought on net on the official exchange market, year by year and quarter by quarter, how much they add up to since the series began, how much they changed with the limits on purchases and how they moved with the dollar in real terms."
+        ],
+        [
+          "4e70d8d7",
+          "How many tourists from abroad arrive and how many residents travel abroad, month by month, the difference between the two, where the tourists come from and how those trips move with the dollar in real terms."
+        ],
+        [
+          "40eac3cb",
+          "The pump price of regular gasoline (nafta súper) in dollars at the official exchange rate, compared with the international price of oil: how much more it costs, how much is added on top of the price of oil, whether it follows oil's rises and falls, and how closely its price in pesos follows the official exchange rate."
+        ],
+        [
+          "5af93c12",
+          "What the country exports, how much export volumes changed in each major category, without the effect of prices, how the dollar moved in real terms and whether Argentina exports more when the peso is weak."
+        ],
+        [
+          "68358127",
+          "What share of women ages 25 to 54 are employed in each province and in each department (county), according to the latest census, how wide the gap with men is, how it changes with age, how much it varies between Buenos Aires City and the Greater Buenos Aires suburbs and whether it goes along with having finished secondary school."
+        ],
+        [
+          "80acb02d",
+          "The name most often registered for girls and for boys in each province in the latest year, in how many jurisdictions each one comes first, the country's 10 most popular names, how they changed year by year and which names appear in the most provinces."
+        ],
+        [
+          "c420e6d0",
+          "What share of the people who live in each province were born in another one, according to the latest census, how many people that is, in which departments (counties) they are more than half, how many were born in another country and whether more households rent and salaries are higher where more people came from another province."
+        ],
+        [
+          "9993730a",
+          "Which ticket got the most votes in each province in each first and second round of the presidential elections since 1983, which provinces voted most often like the country as a whole, what share of the vote each ticket won with, in how many provinces, and how many people voted."
+        ],
+        [
+          "46d6ee92",
+          "The share of births in each province to mothers under 20, in the first and latest years with data, by what percentage it fell, how many births to teenage mothers there were each year, how they fell compared with other births and with the OECD, and whether the share is higher where more households have unmet basic needs."
+        ],
+        [
+          "f81fbd18",
+          "How many seats in the Chamber of Deputies and the Senate each province has compared with its share of the population, how it compares in the Chamber of Deputies alone, how many residents each legislator represents, how many seats it would have if they were divided by population alone and how its weight in Congress relates to the National Treasury Contributions (ATN) each province received."
+        ],
+        [
+          "eff441f7",
+          "How the national government shares tax revenue with the provinces, how much each one receives per resident, what share of its revenue that is and how it changed, how much each province collects on its own and how large the funds shared without a fixed rule are."
+        ],
+        [
+          "100f0eb4",
+          "How much a household needs each month to stay above the poverty line in each of INDEC's six regions, a calculator for your own household, what share of the basket that sets the line goes to food, how much the cost of the basket rose, and the share of people below the poverty and extreme poverty lines in each region."
+        ],
+        [
+          "92a76fb0",
+          "Unemployment and the share of the population that is employed in each provincial capital, averaged over the latest four quarters, compared with the share of its residents below the poverty line, according to INDEC's Permanent Household Survey (EPH)."
+        ],
+        [
+          "39dba461",
+          "The share of the residents of each provincial capital below the poverty line, compared with the share of its households that rent their home, according to INDEC's Permanent Household Survey (EPH)."
+        ],
+        [
+          "b1284e01",
+          "The share of the dwellings in each provincial capital that are apartments, compared with the share of its households that rent their home, according to the latest census."
+        ],
+        [
+          "587f6610",
+          "How much each province received per resident in National Treasury Contributions (ATN), compared with the share of the votes of its legislators from outside the governing bloc that were in favor of the national budget."
+        ],
+        [
+          "6535e939",
+          "The value of the goods each province exports per resident, compared with its number of registered private-sector employees per 100 residents."
+        ],
+        [
+          "e38ee4f6",
+          "The share of households connected to the sewer network according to the latest census, compared with deaths of babies under age 1 per 1,000 live births."
+        ],
+        [
+          "1ca4cda6",
+          "The share of each province's population without health insurance or a government health plan, according to the latest census, compared with its life expectancy at birth and with the share of its births that are to mothers under 20."
+        ],
+        [
+          "255ba4fa",
+          "The share of households with internet according to the latest census, compared with the share of 6th graders at a satisfactory or advanced level in math in Aprender, the national learning assessment."
+        ],
+        [
+          "e481358e",
+          "Government spending per student in each province's public schools, compared with the share of 6th graders at a satisfactory or advanced level in math in Aprender, the national learning assessment."
+        ],
+        [
+          "04db6d92",
+          "Unemployment and employment are updated quarterly."
+        ],
+        [
+          "859aef5d",
+          "The share of households that rent is updated quarterly."
+        ],
+        [
+          "2f955319",
+          "Updated with each round of Aprender."
+        ],
+        [
+          "9acb7b07",
+          "Updated every six months."
+        ],
+        [
+          "f419e107",
+          "Updated quarterly."
+        ]
+      ]
+    },
+    "catalogo": {
+      "titulo": "Data catalog",
+      "titulo_google": "Data catalog: Argentina's public data in downloadable tables | Datina",
+      "descripcion": "Data catalog: What data can I download? Datina's tables, each with its source, period, coverage and columns. The files are in Spanish.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "js": [],
+      "textos": [
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "5d88a5b7",
+          "These are Datina's tables, each with its source, period, coverage and columns, so you can see what is in a table before downloading it. The files, the names of their columns and what they contain are in Spanish. The official results of each election by jurisdiction are here. Those of each polling station can be downloaded, by election and by jurisdiction, from"
+        ],
+        [
+          "b8fb4d80",
+          ". You can also download the full table, with all the indicators in a single file. The tables can be reused as long as you credit Datina and the source of each one:"
+        ],
+        [
+          "1e376d1d",
+          "explains the license and how to cite."
+        ],
+        [
+          "6ae1bcaf",
+          "Topic"
+        ],
+        [
+          "a4114a83",
+          "All"
+        ],
+        [
+          "769d9ba9",
+          "Agency"
+        ],
+        [
+          "94ec2b29",
+          "Coverage"
+        ],
+        [
+          "cd179b57",
+          "Jurisdictions"
+        ],
+        [
+          "aef9e8a1",
+          "Countries of the world"
+        ],
+        [
+          "baff965e",
+          "No breakdown by place"
+        ],
+        [
+          "66f59d5a",
+          "With data for"
+        ],
+        [
+          "680be072",
+          "Any year"
+        ],
+        [
+          "e85fe766",
+          "tables"
+        ],
+        [
+          "0642b3d4",
+          "Clear the filters"
+        ],
+        [
+          "ca7288da",
+          "Looking for an answer instead of a table?"
+        ],
+        [
+          "f22a37f3",
+          "Ask the data with AI"
+        ],
+        [
+          "6e5665a2",
+          "opens with what you typed already in the question box. It only understands questions in Spanish, and it answers in Spanish."
+        ],
+        [
+          "e0d02847",
+          "No table matches. Try other words or clear a filter."
+        ],
+        [
+          "7048f46d",
+          "To reuse a table, credit Datina and the source listed for it. The underlying data belongs to each agency and is governed by its terms."
+        ],
+        [
+          "c78a870a",
+          "Search the catalog"
+        ],
+        [
+          "bd5e654c",
+          "jobs, salaries, INDEC…"
+        ]
+      ]
+    },
+    "consulta-ia": {
+      "titulo": "Ask the data with AI",
+      "titulo_google": "Ask Datina's data with AI, in Spanish | Datina",
+      "descripcion": "Ask the data with AI: What do you want to ask the data? Ask in Spanish about Argentina or a province and get an answer, in Spanish, with the charts it comes from.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "js": [],
+      "textos": [
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "8bd68bd2",
+          "Ask a question about Argentina or one of its provinces. Write it in Spanish: this tool finds the tables by the Spanish words in the question, and it answers in Spanish. An artificial intelligence model answers using only Datina's tables. Below the answer you will see the charts that were consulted, so you can check every figure."
+        ],
+        [
+          "1de4e9b4",
+          "Your question, in Spanish"
+        ],
+        [
+          "50104a16",
+          "Up to 400 characters. Do not include personal information. The question is answered by an open artificial intelligence model (Meta's Llama 3.3 70B) that runs on Cloudflare, the company that hosts the site. According to its policy, Cloudflare does not use the questions to train models. Datina does not store them. Questions are free, with a daily limit for the whole site."
+        ],
+        [
+          "b4c2d09e",
+          "Ask"
+        ],
+        [
+          "ef187497",
+          "Stop"
+        ],
+        [
+          "6db54e83",
+          "Answer"
+        ],
+        [
+          "4966b707",
+          "Question:"
+        ],
+        [
+          "98149ba0",
+          "Search the Data catalog"
+        ],
+        [
+          "efc89cf8",
+          "Charts consulted"
+        ],
+        [
+          "d01d59bc",
+          "The answers are written by an artificial intelligence model with Datina's data. It can make mistakes: check every figure in its chart before using it."
+        ],
+        [
+          "de68f22c",
+          "For example: ¿cuánto se gana en Neuquén? (How much do people earn in Neuquén?)"
+        ]
+      ]
+    },
     "404": {
       "titulo": "Page not found",
       "descripcion": "This page does not exist on Datina.",
@@ -2775,7 +3144,7 @@
     ],
     "a-cobertura-esperanza": [
       "3cd22b04",
-      "Is life expectancy lower and are there more teenage mothers where fewer people have health insurance?"
+      "Is life expectancy lower and teenage motherhood more common where fewer people have health insurance?"
     ],
     "a-compras-dolares": [
       "0e93aba3",
@@ -2858,6 +3227,782 @@
       "How far has Argentina fallen behind the rich countries?"
     ]
   },
+  "catalogo": [
+    [
+      "c4c9468a",
+      "National Registry of Persons (RENAPER), most frequent first names by province, and Health Statistics and Information Directorate (DEIS), births"
+    ],
+    [
+      "0bde141b",
+      "INDEC (National Institute of Statistics and Censuses), National Census of Population, Households and Dwellings, place of birth and housing tenure, and Secretariat of Labor, pay of registered private-sector employees (SIPA)"
+    ],
+    [
+      "5d53daa4",
+      "INDEC (National Institute of Statistics and Censuses), basic food basket and total basic basket (values by region from the poverty report, monthly series for Greater Buenos Aires and adult equivalent table), and incidence of poverty and extreme poverty, Permanent Household Survey (EPH)"
+    ],
+    [
+      "af5ebd0e",
+      "Updated every six months."
+    ],
+    [
+      "b529b6fc",
+      "Updated quarterly."
+    ],
+    [
+      "fb9381cb",
+      "INDEC (National Institute of Statistics and Censuses), National Census of Population, Households and Dwellings, economic characteristics and educational attainment, and Permanent Household Survey (EPH), labor market rates"
+    ],
+    [
+      "96334cbd",
+      "Maddison Project Database 2023, by Jutta Bolt and Jan Luiten van Zanden (University of Groningen), with the original work on each country that it brings together"
+    ],
+    [
+      "648fdd7d",
+      "Central Bank of Argentina (BCRA), foreign exchange balance, through the Time Series API, and multilateral real exchange rate index"
+    ],
+    [
+      "b0ce93e7",
+      "Central Bank of Argentina (BCRA), multilateral real exchange rate index, and INDEC (National Institute of Statistics and Censuses) and Central Bank through the Time Series API: gross domestic fixed investment (aggregate supply and demand) and reference exchange rate (Communication “A” 3500)"
+    ],
+    [
+      "58b10310",
+      "INDEC (National Institute of Statistics and Censuses), indexes of the value, price and volume of goods exports and Argentine merchandise trade, through the Time Series API, and Central Bank of Argentina (BCRA), multilateral real exchange rate index and bilateral index with Brazil"
+    ],
+    [
+      "49b2b32f",
+      "Secretariat of Tourism and Environment, Argentine Tourism Information System (SINTA), international tourism estimate (trips by nonresident and resident tourists), and Central Bank of Argentina (BCRA), multilateral and bilateral real exchange rate indexes"
+    ],
+    [
+      "49dae7df",
+      "Secretariat of Energy, oil and gas production by well (Chapter IV), fracturing data and royalties, Ministry of Economy, savings-investment-financing accounts of each province, and Secretariat of Labor, SIPA (Integrated Argentine Pension System)"
+    ],
+    [
+      "348ac684",
+      "Secretariat of Energy, gas station prices (Resolution 1104 of 2004), Central Bank of Argentina (BCRA), reference exchange rate (Communication “A” 3500), and U.S. Energy Information Administration (EIA), Brent crude price"
+    ],
+    [
+      "e7f48f4c",
+      "Each employer is counted in every province where it reports staff, so the provinces add up to more than the national total, which is in empleadores_pais and counts each one only once."
+    ],
+    [
+      "2db8b043",
+      "A company with staff in several provinces is counted in each one, and the national figure is the sum of the provinces. The source splits Buenos Aires Province into Greater Buenos Aires and the rest of the province, and a company with staff in both parts is counted twice: the figures for Buenos Aires Province are an upper limit."
+    ],
+    [
+      "0ee52ccd",
+      "Each company is counted only once, in the province where it reports the most staff, so the provinces add up to the national total."
+    ],
+    [
+      "ddd0c34c",
+      "Who has governed Argentina since the Spanish viceroyalty?"
+    ],
+    [
+      "c30a4090",
+      "Governments from 1776 to today, with their dates, how they came to power, how they ended and which Congress, ministries and Supreme Court were in place"
+    ],
+    [
+      "8a5d9078",
+      "Laws and decrees, official archives, biographical dictionaries and works of history, compiled by Datina"
+    ],
+    [
+      "c9017141",
+      "Updated when the government changes."
+    ],
+    [
+      "acc3062e",
+      "Between 1820 and 1853, the rows are the authorities of Buenos Aires Province in charge of foreign relations, and between 1852 and 1861 there are two states: the ambito column says which one each row belongs to. The sources for each row are in the fuentes column."
+    ],
+    [
+      "eb3debc8",
+      "How many times has Congress been closed?"
+    ],
+    [
+      "b0dd1882",
+      "Closures of the National Congress, with the date it stopped working and the date it met again"
+    ],
+    [
+      "26b1aee4",
+      "Decrees and records of congressional sessions, compiled by Datina"
+    ],
+    [
+      "fc94f3e2",
+      "Updated if Congress stops working."
+    ],
+    [
+      "dc2a7b16",
+      "Each closure is counted up to the day Congress met again. The one in 1962 was a recess ordered by decree."
+    ],
+    [
+      "8cbc905c",
+      "How many ministries has the national government had?"
+    ],
+    [
+      "edb972ca",
+      "Number of ministries set by the law in force, by date, since the Constitution of 1853"
+    ],
+    [
+      "bf46b122",
+      "National Constitution, ministry laws and decrees, compiled by Datina"
+    ],
+    [
+      "083d2032",
+      "Updated when the law on ministries changes."
+    ],
+    [
+      "9b9f8d2c",
+      "This is the number set by law, which does not always match the number of ministers who took office."
+    ],
+    [
+      "ff0134eb",
+      "How does each indicator vary from one department (county) to another?"
+    ],
+    [
+      "c91cecb1",
+      "calendario_indec"
+    ],
+    [
+      "659bf0a8",
+      "Every justice of Argentina's Supreme Court since 1863, how long they served and which government appointed them, with the makeup of the court each year and the laws that set the number of justices."
+    ],
+    [
+      "5780e617",
+      "How many votes did each list for national deputies get in each jurisdiction?"
+    ],
+    [
+      "d1e15506",
+      "Votes for each list for national deputies and its share of the votes cast for candidates, by jurisdiction, in the final count"
+    ],
+    [
+      "299736aa",
+      "National Electoral Directorate, National Electoral Chamber and the electoral courts of each jurisdiction. The source for each election and jurisdiction is in the table elecciones_oficiales_totales"
+    ],
+    [
+      "000ce35f",
+      "Updated after each election."
+    ],
+    [
+      "2673c4d9",
+      "Official results by jurisdiction only. President and national deputies and senators: from 1983 through 2009, the National Electoral Directorate's final count by district, and since 2011, the final count of each jurisdiction. Governor and senators for the Federal Capital (today Buenos Aires City): the official count of each jurisdiction. The tables leave out the elections from 1912 through 1973, which come from academic sources, and the results by department (county) from 1983 through 2009, which come from 257arg. They also leave out the results by polling station, which are from the provisional count, and the transcriptions on Wikipedia. Each list's percentage is its share of the votes cast for candidates (affirmative votes) in its jurisdiction."
+    ],
+    [
+      "8cfb313d",
+      "How many votes did each list for governor get in each jurisdiction?"
+    ],
+    [
+      "e7c0bca3",
+      "Votes for each list for governor and for head of government of Buenos Aires City, and its share of the votes cast for candidates, by jurisdiction, in each province's official count"
+    ],
+    [
+      "df20f18f",
+      "How many votes did each presidential ticket get in each jurisdiction?"
+    ],
+    [
+      "3149ec41",
+      "Votes for each presidential ticket and its share of the votes cast for candidates, by jurisdiction, in the final count"
+    ],
+    [
+      "723e9dca",
+      "How many votes did each list for senators get in each jurisdiction?"
+    ],
+    [
+      "1b30fbc0",
+      "Votes for each list for national senators and for senators for the Federal Capital (today Buenos Aires City) elected by direct vote, and its share of the votes cast for candidates, by jurisdiction, in the official count"
+    ],
+    [
+      "b79204b0",
+      "How many people voted in each election and in each jurisdiction?"
+    ],
+    [
+      "6835d779",
+      "Registered voters, people who voted, votes cast for candidates (affirmative votes), and blank and null votes in the official count of each election, by jurisdiction, with its source"
+    ],
+    [
+      "c687cff9",
+      "National Electoral Directorate, National Electoral Chamber and the electoral courts of each jurisdiction. The source for each election and jurisdiction is in the fuente and url columns"
+    ],
+    [
+      "ff57a889",
+      "Where are the grains Argentina exports harvested?"
+    ],
+    [
+      "24a98f5c",
+      "Metric tons of cereals and oilseeds harvested in each department (county), in the season that ends in each year since 2015, and their share of the national total"
+    ],
+    [
+      "82505359",
+      "Secretariat of Agriculture, Livestock and Fisheries, crop estimates by department (county)"
+    ],
+    [
+      "7c013d9c",
+      "Updated when the Secretariat publishes a harvested season."
+    ],
+    [
+      "34fe6a0a",
+      "This is what was harvested, not what was exported: no one publishes which department each export comes from, and part of the grain is consumed or processed in the country. Cereals: corn, wheat, barley, sorghum, rice, oats, rye, millet and canary seed. Oilseeds: soybeans, sunflower, rapeseed, safflower and flaxseed (almost all peanuts are exported processed, in another subcategory). Some seasons for Corrientes and Formosa include a portion with no department."
+    ],
+    [
+      "06ae29b7",
+      "Where do Argentina's exports go?"
+    ],
+    [
+      "bc922b88",
+      "Exports for each full year that INDEC's API covers by product (subcategory) and destination country, in millions of dollars and metric tons, with the exit point and the simulated route of each row"
+    ],
+    [
+      "a21848c8",
+      "INDEC (National Institute of Statistics and Censuses), exports by subcategory and destination country (API). The exit point of each product comes from official agencies, trade associations and the press (datos/manual/rutas_salidas.csv), and the port or border crossing of each country, from datos/manual/rutas_destinos.csv"
+    ],
+    [
+      "16e2a594",
+      "Updated when INDEC publishes a full year."
+    ],
+    [
+      "00194989",
+      "INDEC does not publish where each shipment leaves from. The exit point (with how firm it is: oficial, prensa, inferido or suposicion, that is, official, press, inferred or assumed), the mode (mar, tierra or avión: sea, land or air) and the destination are a simulation by Datina, explained in the tool. Rows with no mode have no route drawn: countries outside the table of destinations, confidential data, data with no category or country, and what cannot be drawn."
+    ],
+    [
+      "1e6931aa",
+      "Imports for each full year since 2015 by economic category (or by economic use, until that breakdown arrives in the API) and country of origin, in millions of CIF dollars and metric tons, with the entry point and the simulated route of each row"
+    ],
+    [
+      "7f267bd8",
+      "INDEC (National Institute of Statistics and Censuses), imports by economic category or economic use and country of origin (API). The entry point of each category comes from official agencies and the press (datos/manual/rutas_entradas.csv), and the port or border crossing of each country, from datos/manual/rutas_destinos.csv"
+    ],
+    [
+      "304c12f4",
+      "CIF values, including freight and insurance: they cannot be compared with exports, which are FOB (without freight or insurance). INDEC does not publish where each shipment enters. The entry point (with how firm it is), the mode (mar or tierra: sea or land) and the origin are a simulation by Datina, explained in the tool. Rows with no mode have no route drawn."
+    ],
+    [
+      "d42465d5",
+      "Exports of services for each year since 2015 by type (the 12 categories of the balance of payments) and the country that buys them, in millions of dollars"
+    ],
+    [
+      "91d86aed",
+      "INDEC (National Institute of Statistics and Censuses), international trade in services by partner country (experimental estimate from the balance of payments)"
+    ],
+    [
+      "c4ddcae0",
+      "Many cells are confidential: what is confidential for each country is listed as “Otros servicios (confidencial)” (other services, confidential), and what has no country (confidential or undetermined country, regions and international organizations), as “Sin país informado” (no country reported)."
+    ],
+    [
+      "6132802d",
+      "How much did the population of each department (county) change?"
+    ],
+    [
+      "10b406b0",
+      "Population in 2010 and 2022, people who arrived from another province or another country between 2017 and 2022, and dwellings with no people in 2022, by department (county)"
+    ],
+    [
+      "f903c511",
+      "INDEC (National Institute of Statistics and Censuses), 2022 National Census of Population, Households and Dwellings, final results, and 2010 census"
+    ],
+    [
+      "1a27e9ce",
+      "From the 2022 census: it does not change until the next census."
+    ],
+    [
+      "ecf4c879",
+      "The 2010 census counted people where they had spent the previous night, and the 2022 census, where they usually live. Lezama and Tolhuin were created between the two censuses: their change is given together with Chascomús and Río Grande. A dwelling with no people is not an abandoned dwelling."
+    ],
+    [
+      "d1f744e1",
+      "From which province to which province do people move?"
+    ],
+    [
+      "69e2f35c",
+      "People by the jurisdiction where they lived in 2017 and the jurisdiction where they lived in 2022"
+    ],
+    [
+      "f4b04324",
+      "INDEC (National Institute of Statistics and Censuses), 2022 National Census of Population, Households and Dwellings, final results"
+    ],
+    [
+      "834ab92d",
+      "People age 5 and older in private dwellings, by where they lived five years earlier and where they live now. It does not count moves in between or people who left the country. Those who came from another province without saying which one are listed separately, and net migration is calculated without them."
+    ],
+    [
+      "0d5ffc31",
+      "How many people arrived in each province, and how many left?"
+    ],
+    [
+      "46b24af9",
+      "People who moved between 2017 and 2022 and population in 2010 and 2022, for each jurisdiction"
+    ],
+    [
+      "5e55c32b",
+      "People age 5 and older in private dwellings, by where they lived five years earlier and where they live now. It does not count moves in between or people who left the country. Those who came from another province without saying which one are listed separately, and net migration is calculated without them. Net migration with imputed origin assigns those people an origin in the same proportions as the rest: where its sign changes, it is not possible to say whether the jurisdiction gains or loses people."
+    ],
+    [
+      "cff60b51",
+      "How many Argentines support democracy, and how many are satisfied with how it works?"
+    ],
+    [
+      "7e50c530",
+      "Support for and satisfaction with democracy in Latinobarómetro, LAPOP and Pew, by year, with the margin of error"
+    ],
+    [
+      "b5457b8a",
+      "Latinobarómetro, LAPOP (AmericasBarometer, Vanderbilt University) and Pew Research Center, calculated by Datina from each one's microdata"
+    ],
+    [
+      "c6e1a568",
+      "Updated when each survey publishes a new wave with microdata."
+    ],
+    [
+      "9263aa60",
+      "Each survey asks and counts differently: Latinobarómetro and Pew include “don't know” answers in the total, and LAPOP does not. Their levels cannot be compared. LAPOP's margin of error comes from the design of its sample. For the other two, it is the margin of a simple random sample, which is a lower bound. The nota column explains each change of method."
+    ],
+    [
+      "080a0e95",
+      "Do views on democracy differ among the country's regions?"
+    ],
+    [
+      "87c03e29",
+      "Support for and satisfaction with democracy in INDEC's six regions, by period, in Latinobarómetro"
+    ],
+    [
+      "f059b1cf",
+      "Latinobarómetro, calculated by Datina from the microdata of each wave"
+    ],
+    [
+      "e8f610e2",
+      "Updated when Latinobarómetro publishes a new wave with microdata."
+    ],
+    [
+      "45a768a0",
+      "The Latinobarómetro sample is not designed by region: waves are pooled and each region is compared with the country in those same waves. The provincias column says where the respondents in each cell come from."
+    ],
+    [
+      "8630fcad",
+      "What do experts say about Argentine democracy?"
+    ],
+    [
+      "7dd121f4",
+      "V-Dem indexes and components for Argentina, by year, with their uncertainty band"
+    ],
+    [
+      "36d92039",
+      "V-Dem (Varieties of Democracy), version 16, under the CC BY-SA 4.0 license"
+    ],
+    [
+      "d78e2ec3",
+      "V-Dem publishes a new version every March."
+    ],
+    [
+      "cd1752d5",
+      "The indexes range from 0 to 1. The bajo and alto columns are the lower and upper limits of V-Dem's uncertainty band. v2x_regime is the classification of each year: 0 closed autocracy, 1 electoral autocracy, 2 electoral democracy and 3 liberal democracy."
+    ],
+    [
+      "e0397e1f",
+      "Do views on democracy differ among the areas of the country?"
+    ],
+    [
+      "537c75dd",
+      "Support for and satisfaction with democracy in the Buenos Aires metropolitan area (AMBA), the Center, the North and the South, by period, in three surveys"
+    ],
+    [
+      "9d6bd89a",
+      "The areas are Pew's four: the North combines the Northwest and the Northeast, and the South combines Cuyo and Patagonia. No survey is designed to give figures by area: several years are pooled and each area is compared with the country in those same years (the pais_mismos_anios column)."
+    ],
+    [
+      "f0a4b230",
+      "How did religion change in each region, according to CEIL-CONICET?"
+    ],
+    [
+      "ec608f9b",
+      "Catholics, evangelicals and people with no religious affiliation nationwide and in six regions, in the CEIL-CONICET surveys of 2008 and 2019"
+    ],
+    [
+      "c9912b4c",
+      "CEIL-CONICET (a research center of CONICET, Argentina's national research council), First and Second Survey on Religious Beliefs and Attitudes in Argentina (Mallimaci, Esquivel and Giménez Béliveau, 2020, tables 6 and 7)"
+    ],
+    [
+      "dafba420",
+      "Updated when CEIL-CONICET publishes a new survey."
+    ],
+    [
+      "30b0290c",
+      "It covers towns and cities of 5,000 residents or more and gives no margins of error. Its regions (AMBA, Center, Northeast, Northwest, Cuyo and Patagonia) are neither INDEC's nor Pew's areas. Where table 5 of the article gives a different figure from table 7, the nota column says so."
+    ],
+    [
+      "e307fd8e",
+      "How many Argentines say they are Catholic, evangelical or of no religion?"
+    ],
+    [
+      "0e574377",
+      "Stated religion, trust in the Church and importance of religion in Latinobarómetro, LAPOP, Pew and CEIL-CONICET, by year, with the margin of error"
+    ],
+    [
+      "6afcc4ad",
+      "Latinobarómetro, LAPOP (AmericasBarometer, Vanderbilt University) and Pew Research Center, calculated by Datina from each one's microdata, and the figures published by CEIL-CONICET and by Pew"
+    ],
+    [
+      "095c2694",
+      "Each survey asks and counts differently: their levels cannot be compared. The serie column separates Pew's spring surveys, the series Pew, from its religion surveys, the series Pew (religión). No religion means “none”, atheists and agnostics in all three surveys. en_duda marks the 2020 wave of Latinobarómetro in the religion questions. The nota column explains each change of method."
+    ],
+    [
+      "5d396d8e",
+      "Is there freedom of religion in Argentina?"
+    ],
+    [
+      "5dad9302",
+      "V-Dem's freedom of religion on the scale of the question, from 0 to 4, by year, with its band, the experts' average and how many answered, and Pew's two indexes of restrictions on religion"
+    ],
+    [
+      "cc05e0dc",
+      "V-Dem (Varieties of Democracy), version 16, under the CC BY-SA 4.0 license, and Pew Research Center"
+    ],
+    [
+      "b90ca449",
+      "v2clrelig_osp ranges from 0 (not respected) to 4 (fully respected). v2clrelig_mean is the average of the experts' answers without the model, and v2clrelig_nr is how many answered. Pew's indexes range from 0 to 10 and are figures read from its charts."
+    ],
+    [
+      "595ed6b6",
+      "Does religion differ among the country's regions?"
+    ],
+    [
+      "6cbdbe2e",
+      "Catholics, people with no religion, evangelicals and trust in the Church in INDEC's six regions, by period, in Latinobarómetro"
+    ],
+    [
+      "2540c841",
+      "The Latinobarómetro sample is not designed by region: waves are pooled and each region is compared with the country in those same waves. The 2020 wave is left out of the regions. The provincias column says where the respondents in each cell come from."
+    ],
+    [
+      "db5530a2",
+      "Does religion differ among the areas of the country?"
+    ],
+    [
+      "49b3d14c",
+      "Catholics, people with no religion, evangelicals, trust in the Church and importance of religion in the Buenos Aires metropolitan area (AMBA), the Center, the North and the South, by period, in three surveys"
+    ]
+  ],
+  "organismos": {
+    "org:acnur": [
+      "cf25af5f",
+      "UNHCR (UN Refugee Agency)"
+    ],
+    "org:afa": [
+      "069dd41f",
+      "AFA (Argentine Football Association)"
+    ],
+    "org:argentinadatos": [
+      "25735d9a",
+      "ArgentinaDatos (open data API)"
+    ],
+    "org:ats": [
+      "dca175e7",
+      "Antarctic Treaty Secretariat (ATS)"
+    ],
+    "org:banco-mundial": [
+      "fd103dd2",
+      "World Bank"
+    ],
+    "org:bas": [
+      "cf710edc",
+      "BAS (British Antarctic Survey)"
+    ],
+    "org:bcra": [
+      "b764a0ed",
+      "BCRA (Central Bank of Argentina)"
+    ],
+    "org:bcrp": [
+      "3ebb2eb2",
+      "BCRP (Central Reserve Bank of Peru)"
+    ],
+    "org:cammesa": [
+      "9069168a",
+      "CAMMESA (the company that runs the wholesale electricity market)"
+    ],
+    "org:cancilleria": [
+      "158a93f3",
+      "Foreign Ministry"
+    ],
+    "org:cepal": [
+      "f53bd38c",
+      "ECLAC (Economic Commission for Latin America and the Caribbean)"
+    ],
+    "org:ciam": [
+      "ff2c27b9",
+      "CIAM (Environmental Information Center)"
+    ],
+    "org:cnrt": [
+      "195e8084",
+      "CNRT (National Transportation Regulatory Commission)"
+    ],
+    "org:comnap": [
+      "4ad48ab3",
+      "COMNAP (Council of Managers of National Antarctic Programs)"
+    ],
+    "org:como-voto": [
+      "91b73765",
+      "¿Cómo Votó? (How Did They Vote?)"
+    ],
+    "org:conare": [
+      "6760318a",
+      "CONARE (National Commission for Refugees)"
+    ],
+    "org:consejo-salario": [
+      "1218fcd1",
+      "Consejo del Salario (National Council for Employment, Productivity and the Minimum Wage)"
+    ],
+    "org:csjn-estadisticas": [
+      "9f9b6053",
+      "CSJN (Statistics Office of the Supreme Court)"
+    ],
+    "org:cvf": [
+      "d22f9336",
+      "CVF (Federal Road Council)"
+    ],
+    "org:datina": [
+      "964e0f07",
+      "Datina (our own selection)"
+    ],
+    "org:deis": [
+      "0ec03608",
+      "DEIS (Health Statistics and Information Directorate)"
+    ],
+    "org:desnz": [
+      "6ff458d3",
+      "DESNZ (United Kingdom Department for Energy Security and Net Zero)"
+    ],
+    "org:dicei": [
+      "33221412",
+      "DICEI (Directorate for the Control of Vaccine-Preventable Diseases)"
+    ],
+    "org:dine": [
+      "57da3fdf",
+      "DINE (National Electoral Directorate)"
+    ],
+    "org:epidemiologia": [
+      "82810d9a",
+      "Epidemiology Directorate"
+    ],
+    "org:dnap": [
+      "bdb5e5fe",
+      "DNAP (National Directorate of Provincial Affairs)"
+    ],
+    "org:dniaf": [
+      "68804669",
+      "DNIAF (National Directorate of Fiscal Research and Analysis)"
+    ],
+    "org:dnm": [
+      "e9e17cbf",
+      "DNM (National Migration Directorate)"
+    ],
+    "org:dnrpa": [
+      "bbdaf9c9",
+      "DNRPA (National Directorate of Motor Vehicle and Secured Credit Registries)"
+    ],
+    "org:vialidad": [
+      "110489ef",
+      "DNV (National Highway Administration)"
+    ],
+    "org:eia": [
+      "c6042bc3",
+      "EIA (U.S. Energy Information Administration)"
+    ],
+    "org:enacom": [
+      "638c64be",
+      "ENACOM (National Communications Agency)"
+    ],
+    "org:enargas": [
+      "ade2ff60",
+      "ENARGAS (national gas regulator)"
+    ],
+    "org:enre": [
+      "063009ed",
+      "ENRE (National Electricity Regulatory Agency)"
+    ],
+    "org:espn": [
+      "d5ba9329",
+      "ESPN, results of the Liga Profesional de Fútbol"
+    ],
+    "org:estudios-trenes": [
+      "8d9c6f99",
+      "Studies of the railroads by Benedetti, Müller and Regalsky"
+    ],
+    "org:fifa": [
+      "d6b40660",
+      "FIFA (world soccer's governing body)"
+    ],
+    "org:hcdn": [
+      "b7767273",
+      "HCDN (Chamber of Deputies)"
+    ],
+    "org:iaato": [
+      "a050bcdd",
+      "IAATO (International Association of Antarctica Tour Operators)"
+    ],
+    "org:idecba": [
+      "be298e19",
+      "IDECBA (Buenos Aires City Institute of Statistics and Censuses)"
+    ],
+    "org:ign": [
+      "b5e82882",
+      "IGN (National Geographic Institute)"
+    ],
+    "org:indec": [
+      "de3e9382",
+      "INDEC (National Institute of Statistics and Censuses)"
+    ],
+    "org:ingei": [
+      "fb2819cf",
+      "INGEI (National Greenhouse Gas Inventory)"
+    ],
+    "org:mapbiomas": [
+      "9bef5939",
+      "MapBiomas Argentina"
+    ],
+    "org:jus-poder-judicial": [
+      "409c04ed",
+      "Ministry of Justice (National Directorate of Relations with the Judiciary)"
+    ],
+    "org:nsidc": [
+      "036678a3",
+      "NSIDC (National Snow and Ice Data Center)"
+    ],
+    "org:ocde": [
+      "806a1792",
+      "OECD (Organisation for Economic Co-operation and Development)"
+    ],
+    "org:oede": [
+      "61df484d",
+      "OEDE (Observatory of Employment and Business Dynamics)"
+    ],
+    "org:ofethus": [
+      "be3c6af4",
+      "OFETHuS (Federal Health Workforce Observatory)"
+    ],
+    "org:olympedia": [
+      "ae61a471",
+      "Olympedia, historical database of the Olympic Games"
+    ],
+    "org:csjn-om": [
+      "147c0374",
+      "OM-CSJN (Women's Office of the Supreme Court)"
+    ],
+    "org:oms": [
+      "507b4087",
+      "WHO (World Health Organization)"
+    ],
+    "org:onu-poblacion": [
+      "2a87916e",
+      "United Nations Population Division"
+    ],
+    "org:presupuesto-abierto": [
+      "b50dba74",
+      "Presupuesto Abierto (open budget portal)"
+    ],
+    "org:refes": [
+      "ea26d832",
+      "REFES (Federal Registry of Health Facilities)"
+    ],
+    "org:csjn": [
+      "8ad7c6a2",
+      "National Registry of Femicides of the Argentine Judiciary"
+    ],
+    "org:registros-judiciales": [
+      "96f887dd",
+      "Civil registries and judiciaries of the provinces"
+    ],
+    "org:renaper": [
+      "c0b5a0d3",
+      "RENAPER (National Registry of Persons)"
+    ],
+    "org:martj42": [
+      "6d4ceabb",
+      "International soccer results, Mart Jürisoo's public database"
+    ],
+    "org:jus-sociedades": [
+      "44e37002",
+      "RNS (National Registry of Companies)"
+    ],
+    "org:pba-registro": [
+      "ebd7becc",
+      "RPBA (Buenos Aires Province civil registry)"
+    ],
+    "org:rsssf": [
+      "afc1f8eb",
+      "RSSSF (Rec.Sport.Soccer Statistics Foundation), Argentine first-division seasons"
+    ],
+    "org:agricultura": [
+      "95c69305",
+      "SAGyP (Secretariat of Agriculture, Livestock and Fisheries)"
+    ],
+    "org:secretaria-energia": [
+      "dfa26251",
+      "SE (Secretariat of Energy)"
+    ],
+    "org:educacion": [
+      "1758fddb",
+      "Education Secretariat"
+    ],
+    "org:finanzas": [
+      "2641de81",
+      "Secretariat of Finance"
+    ],
+    "org:hacienda": [
+      "fa53e439",
+      "Secretariat of the Treasury"
+    ],
+    "org:seguridad-social": [
+      "01f499b0",
+      "Secretariat of Social Security"
+    ],
+    "org:transporte": [
+      "1b232f7a",
+      "Secretariat of Transportation"
+    ],
+    "org:senado": [
+      "ec159d72",
+      "Senate of Argentina"
+    ],
+    "org:sib": [
+      "8dc531ab",
+      "SIB (Biodiversity Information System)"
+    ],
+    "org:sinta": [
+      "4df201cd",
+      "SINTA (Argentine Tourism Information System)"
+    ],
+    "org:sneep": [
+      "17ae53f1",
+      "SNEEP (National Statistics System on the Execution of Sentences)"
+    ],
+    "org:snic": [
+      "8fcf56ff",
+      "SNIC (National Criminal Information System)"
+    ],
+    "org:sportinglife": [
+      "5c4894f4",
+      "Sporting Life, World Cup match reports, with Opta data"
+    ],
+    "org:srt": [
+      "eefb705e",
+      "SRT (Superintendency of Occupational Risks)"
+    ],
+    "org:coordinacion-fiscal": [
+      "9dc1aa14",
+      "SSCFP (Undersecretariat of Provincial Fiscal Coordination)"
+    ],
+    "org:sspm": [
+      "38112ca0",
+      "SSPM (Undersecretariat of Macroeconomic Programming)"
+    ],
+    "org:sspmi": [
+      "dadddc60",
+      "SSPMI (Undersecretariat of Microeconomic Programming)"
+    ],
+    "org:utdt": [
+      "ccad9e3f",
+      "UTDT (Torcuato Di Tella University)"
+    ],
+    "org:wikimedia": [
+      "87f497ff",
+      "Wikimedia (Wikipedia and Wikidata)"
+    ]
+  },
   "comun_patrones": [
     [
       "(\\d+) temas",
@@ -2869,7 +4014,7 @@
     ],
     [
       "PBI por habitante de la Argentina como % del de Europa occidental, (\\d{4}) a (\\d{4})",
-      "Argentina's GDP per person as a percentage of Western Europe's, $1 through $2"
+      "Argentina's GDP per capita as a percentage of Western Europe's, $1 through $2"
     ],
     [
       "De lo exportado en (\\d{4}):",
@@ -3242,7 +4387,7 @@
     "Navegación de Cultura y deportes": "Navigation for Culture and sports",
     "Portada": "Home",
     "¿Cuánto se alejó la Argentina de los países ricos?": "How far has Argentina fallen behind the rich countries?",
-    "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.": "Argentina's GDP per person compared with Western Europe's, the United States' and Australia's since 1875, the periods in which it grew faster or slower than theirs, how often it fell, which countries have overtaken it since 1950 and where it stands in Latin America and the Caribbean, based on historical estimates from the Maddison Project Database.",
+    "El PBI por habitante de la Argentina frente al de Europa occidental, Estados Unidos y Australia desde 1875, en qué etapas creció más rápido o más lento que ellos, cuántas veces cayó, qué países la pasaron desde 1950 y dónde quedó en América Latina y el Caribe, con las estimaciones históricas de la Maddison Project Database.": "Argentina's GDP per capita compared with that of Western Europe, the United States and Australia since 1875: in which periods it grew faster or slower than theirs, how many times it fell, which countries have overtaken it since 1950 and where it stands in Latin America and the Caribbean, based on the historical estimates of the Maddison Project Database.",
     "Vida y atención": "Life and health care",
     "Capítulos": "Chapters",
     "Capítulos de esta página": "Chapters on this page",
@@ -7347,7 +8492,7 @@
     "censo": "Updated with each census.",
     "eleccion": "Updated with each election.",
     "congreso": "Updated each time newly elected members of Congress take office.",
-    "aprender": "Updated with each round of Aprender, Argentina's national student assessment.",
+    "aprender": "Updated with each round of Aprender, Argentina's national learning assessment.",
     "pisa": "Updated with each round of PISA.",
     "leyes": "Updated when a law or bill is added to the selection.",
     "presidente": "Updated with each change of president.",
