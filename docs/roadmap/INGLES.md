@@ -430,8 +430,9 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **Las búsquedas de Google**: los títulos y las noticias llegan en castellano y quedan así. La página en inglés lo dice, los marca con `lang="es"` y da las horas de la Argentina, aclarándolo. El aviso de que en la computadora no hay conexión también está en inglés.
 - **"Cargando los datos" y "No se pudieron cargar los datos"** pasan por `tr()`: salían en castellano en todas las páginas en inglés mientras cargaba un gráfico o cuando fallaba.
 - **La tarjeta de la Corte en la portada** ya no dice *In Spanish* (`_articulos_portada`).
+- **El título al compartir de la Corte** va en `"social"` de `textos.json`, con la pregunta de la página: "The Supreme Court" solo se confunde con la de Estados Unidos.
 - **Vocabulario**: acuerdo del Senado es *the Senate's consent*, jura *swearing-in*, juicio político *impeached and removed*, gobierno de facto *de facto government* (explicado la primera vez), y salida de molino *mill shipments*. Los partidos quedan con su nombre, y los de un solo presidente, con el de ese presidente al lado.
-- **La prueba en Chrome** recorre además el cuadro de cada juez, cada presidente, cada año, cada jurisdicción y cientos de pozos, el juego con seis respuestas y las búsquedas en cinco estados (con títulos en castellano aceptados solo ahí), y compara las cifras con las del castellano.
+- **La prueba en Chrome** recorre además el cuadro de cada juez, cada presidente, cada año, cada jurisdicción y cientos de pozos, el juego con cinco respuestas en cada pregunta y las búsquedas en cinco estados (con títulos en castellano aceptados solo ahí), y compara las cifras con las del castellano.
 - El agente `editor-ingles` revisó unos 212 textos y marcó 31 puntos (`docs/roadmap/ingles/revision_editor_25.md`).
 
 ## Decisiones del autor (28 de noviembre de 2026)

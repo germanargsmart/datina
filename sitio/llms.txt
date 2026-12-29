@@ -186,7 +186,7 @@ The English edition covers the pages listed below: the home page, the key figure
 
 - [Datina: Argentina, province by province](https://datina.com.ar/en/): Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them.
 - [Construction: How much is being built, how much does it cost to build and how many households rent?](https://datina.com.ar/en/construccion): Every figure comes with its source, its period and a downloadable table.
-- [The Supreme Court](https://datina.com.ar/en/corte-suprema): Every justice of Argentina's Supreme Court since 1863: how long each one served and which government made the appointment, with the makeup of the Court each year and the laws that set the number of justices.
+- [Which government appointed each justice of Argentina's Supreme Court?](https://datina.com.ar/en/corte-suprema): Every justice of Argentina's Supreme Court since 1863: how long each one served and which government made the appointment, with the makeup of the Court each year and the laws that set the number of justices.
 - [Odd facts: What names do Argentines give their babies, and how much beef, wine and yerba mate do they consume?](https://datina.com.ar/en/curiosidades): Every figure comes with its source, its period and a downloadable table.
 - [Key figures: What is the main number on each topic?](https://datina.com.ar/en/datos-destacados): Every figure comes with its source, its period and a downloadable table.
 - [Departments (counties): How much do they differ within the same province?](https://datina.com.ar/en/departamentos): Every figure comes with its source, its period and a downloadable table.

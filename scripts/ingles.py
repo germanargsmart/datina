@@ -941,8 +941,9 @@ def _cabeza(h, conf, publicar, pid, sitio, url_sitio, lema):
     sigue = "" if publicar else '\n<meta name="robots" content="noindex">'
     if publicar:
         e, d = html.escape, conf["descripcion"]
-        # "Jobs: How much registered employment...?", como el título al compartir castellano. Sin pregunta, el título de la página
-        social = d[:d.index("?") + 1] if "?" in d else conf["titulo"]
+        # "Jobs: How much registered employment...?", como el título al compartir castellano. Sin pregunta, "social" de la página en textos.json
+        # (la Corte Suprema: su descripción no empieza con la pregunta, y "The Supreme Court" solo se confunde con la de Estados Unidos) o su título
+        social = d[:d.index("?") + 1] if "?" in d else conf.get("social") or conf["titulo"]
         sigue = "".join(f'\n<meta {q} content="{e(v)}">' for q, v in [
             ('property="og:site_name"', "Datina"), ('property="og:locale"', "en_US"), ('property="og:type"', "website"), ('property="og:title"', social),
             ('property="og:description"', d), ('name="twitter:card"', "summary_large_image" if url_sitio else "summary"), ('name="twitter:title"', social),
