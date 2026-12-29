@@ -44,7 +44,10 @@
     via: {mar: "Por mar", tierra: "Por tierra", "avión": "En avión"},
     viaMedio: {mar: "por mar", tierra: "por tierra", "avión": "en avión"},
     ruta: {mar: "Ruta por mar", tierra: "Ruta por tierra", "avión": "Ruta en avión", "": "Ruta "},
-    soloVias: l => ` (solo ${l.join(" y ")})`,
+    // l: las vías prendidas. suyas: de esas, las que tiene lo que se mira (lo importado no tiene avión)
+    soloVias: (l, suyas) => ` (solo ${l.join(" y ")})`,
+    // las salidas que no son un puerto ni un aeropuerto
+    salida: {"Ducto a Chile y Uruguay": "Ducto a Chile y Uruguay", "Línea a Brasil y Uruguay": "Línea a Brasil y Uruguay", "Por sus propios medios": "Por sus propios medios"},
     flujos: {
       exp: flujoEs({nombre: "exportaciones", todo: "Todas las exportaciones", verbo: "exportó", hecho: "Exportado", lo: "lo exportado", primero: "primer destino", Socio: "Principal destino",
         Prod: "Principal producto", prods: "Principales productos", socios: "Principales destinos", pais: "País de destino", compro: "Compró", que: "Qué compra", buscar: "Buscar un producto",
@@ -181,7 +184,7 @@
   const T = () => TX.flujos[flujo];
   const sinAvion = s => s.replace(" (avión)", "");
   // los nombres de los datos, en el idioma de la página
-  const pais = c => dato(D.paises[c]), puerto = c => dato(D.puertos[c]);
+  const pais = c => dato(D.paises[c]), puerto = c => dato(D.puertos[c]), lugarSalida = s => TX.salida[s] || sinAvion(s);
   const emojiSalida = id => D.pasos[id] ? "🛂" : id.includes("avión") ? "🛫" : "⚓";
   const REDUCIR_MOV = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CELULAR = matchMedia("(max-width: 767px)");
@@ -301,10 +304,10 @@
 
   /* ---------- textos de lo elegido ---------- */
   const nombreFiltro = () => estado.sub ? TX.minuscula(nombreSub(estado.sub)) : estado.rubro ? TX.minuscula(dato(D.rubros[estado.rubro])) : "";
-  const viasTexto = () => todasLasVias() ? "" : TX.soloVias([...estado.vias].map(m => TX.viaMedio[m]));
+  const viasTexto = () => todasLasVias() ? "" : TX.soloVias([...estado.vias].map(m => TX.viaMedio[m]), viasDe().filter(m => estado.vias.has(m)).map(m => TX.viaMedio[m]));
   const camino = r => r.m === "avión" ? TX.enAvion(sinAvion(r.s)) : r.m === "tierra" ? TX.porTierra(r.d) : flujo === "imp" ? TX.porMar(dato(r.d), r.s) : TX.porMar(r.s, dato(r.d));
   // salida y país en el orden del viaje: de la Argentina al país, o del país a la Argentina
-  const tramo = (s, c) => { const p = `<span>${bandera(c)}${esc(pais(c))}</span>`, q = esc(sinAvion(s)); return flujo === "imp" ? TX.deA(p, q) : TX.deA(q, p); };
+  const tramo = (s, c) => { const p = `<span>${bandera(c)}${esc(pais(c))}</span>`, q = esc(lugarSalida(s)); return flujo === "imp" ? TX.deA(p, q) : TX.deA(q, p); };
 
   /* ---------- la barra de filtros ---------- */
   function pintarVias() {
@@ -418,7 +421,7 @@
     // una ruta o un corredor
     const de = sel.tipo === "linea" ? fs.filter(f => f.linea === sel.id) : fs.filter(f => `${f.salida}|${f.pais_cod}|${f.modo}` === sel.id);
     const v = suma(de), f0 = de[0] || {}, p = 100 * v / tot, km = f0.linea && D.km[f0.linea];
-    const imp = flujo === "imp", lugar = [pais(f0.pais_cod) || "", sinAvion(f0.salida || "")], tit = imp ? TX.deA(...lugar) : TX.deA(lugar[1], lugar[0]);
+    const imp = flujo === "imp", lugar = [pais(f0.pais_cod) || "", lugarSalida(f0.salida || "")], tit = imp ? TX.deA(...lugar) : TX.deA(lugar[1], lugar[0]);
     return cabFicha(f0.modo ? sello(f0.modo) : "", TX.ruta[f0.modo || ""], tit)
       + datosFicha([[TX.pasoEn(estado.anio), corto(v)], [TX.parteTotal, pct(p)], f0.modo === "tierra" ? [TX.cruza, f0.destino] : [imp ? TX.saleDe : TX.llegaA, puerto(f0.pais_cod) || pais(f0.pais_cod)], km ? [TX.distancia, TX.km(dec(km, 0))] : null]) + parte(p)
       + `<h4>${TX.lleva}</h4>${lista(agrupar(de, f => f.sub || null).slice(0, 5), nombreSub, v || 1, emoji)}`;

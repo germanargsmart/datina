@@ -651,6 +651,13 @@ for (const pid of PAGS) {
     if (pid === "gobiernos") { ["De Riz", "O'Donnell"].forEach(x => lugares.add(x));
       Object.values(JSON.parse(readFileSync(join(SITIO, "datos", "gobiernos.json"), "utf8")).g).forEach(g => (g.est?.cor?.j || []).forEach(([n]) => lugares.add(n.normalize("NFC")))); }
     if (pid === "migracion-interna") ["Sgo. del Estero", "T. del Fuego", "partidos", "comunas"].forEach(x => lugares.add(x));
+    // Rutas comerciales: los puertos y los pasos argentinos, y los departamentos y las provincias de la cosecha, que quedan con su nombre
+    if (pid === "rutas") {
+      const lee = n => JSON.parse(readFileSync(join(SITIO, "datos", `${n}.json`), "utf8")), mas = x => typeof x === "string" && x.length > 2 && lugares.add(x.normalize("NFC"));
+      for (const n of ["rutas", "rutas_imp"]) { const D = lee(n); [D.salidas, D.pasos].forEach(o => Object.keys(o || {}).forEach(mas)); }
+      Object.values(lee("rutas_cosecha").deps).forEach(d => d.forEach(mas));
+      ["partidos", "Partido", "UN Comtrade", "searoute", "circle-flags", "Natural Earth", "Eurostat"].forEach(mas);
+    }
   }
   // Gobiernos: los nombres propios dentro de una oración ("Benito María de la Mata Linares", "Río de la Plata", "La Nación"), los términos que quedan en
   // castellano con su explicación al lado y las direcciones de las fuentes. Una frase en castellano no se tapa: sus otras palabras quedan a la vista
