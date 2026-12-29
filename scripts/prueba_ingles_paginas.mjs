@@ -325,7 +325,7 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
   const enc = HERRAMIENTAS_ENCUESTAS[url.split("?")[0].split("/").pop()];
   if (enc && completo !== "sin-cifras") {
     const estados = await recorrerEncuestas(p, enc), igual = t => t.replace(/(\d)[-–](?=\d)/g, "$1 ").replace(/\btrece puntos\b/, "13 puntos").replace(/\bseis puntos\b/, "6 puntos")
-      .replace(/\bCC BY(-\w+)* 4\.0\b/g, "")
+      .replace(/\bCC\sBY(-\w+)*\s4\.0\b/g, "")
       .replace(/5 to 7 on a scale of 1 to 7\) that/, "5 to 7 of 7) that");
     if (!(await p.eval(`document.getElementById("${enc}-falla").hidden`))) errores.push("la herramienta muestra su aviso de falla");
     if (estados.length < 300) errores.push(`el recorrido dio ${estados.length} estados: la herramienta no se armó entera`);

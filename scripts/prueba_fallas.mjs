@@ -273,7 +273,7 @@ for (const [que, f, ok] of [["sin sus datos: aviso", "datos/mapa_creencias.json"
 FALLAR = [];
 
 // Las dos en inglés (29 de diciembre de 2026): sin sus datos, sin lo común o sin sus textos en inglés, el mismo aviso, en inglés, y nada a medio armar en
-// castellano. Sin el mapa y sin D3, lo mismo que en castellano. Y con un texto de los datos sin inglés, la herramienta anda igual
+// castellano. Sin el mapa y sin D3, lo mismo que en castellano
 for (const [pid, r0, V, d] of [["salud-democratica", "sd", SD, "salud_democratica"], ["mapa-de-creencias", "mc", MC, "mapa_creencias"]]) {
   const aviso = r => r.falla && !r.kpis && r.ocupado === "false";
   for (const [que, f, ok] of [["sin sus datos: aviso en inglés", `datos/${d}.json`, aviso], ["sin encuestas.js: aviso en inglés", "/encuestas.js", aviso],
