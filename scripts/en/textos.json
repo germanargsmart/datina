@@ -1708,6 +1708,658 @@
           "See all Lab charts"
         ]
       ]
+    },
+    "cruces": {
+      "titulo": "Correlations",
+      "titulo_google": "Which indicators go together across Argentina's provinces? | Datina",
+      "descripcion": "Correlations: Which indicators go together across Argentina's provinces? Compare any two across the 24 jurisdictions. Every figure comes with its source and its period.",
+      "fichas": [
+        "f-cruces"
+      ],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "cruces"
+      ],
+      "js": [
+        "cruces.meta",
+        "cruces.nom",
+        "cruces.corto",
+        "cruces.region",
+        "cruces.pMenor",
+        "cruces.sinCero",
+        "cruces.sinSeries",
+        "cruces.serieDesde",
+        "cruces.sugerencia",
+        "cruces.volverASumar",
+        "cruces.fueraDe",
+        "cruces.ultimo",
+        "cruces.pausar",
+        "cruces.reproducir",
+        "cruces.evolucion",
+        "cruces.hastaCuatro",
+        "cruces.dispersion",
+        "cruces.eje",
+        "cruces.punto",
+        "cruces.recta",
+        "cruces.tamano",
+        "cruces.pocas",
+        "cruces.cifras",
+        "cruces.logaritmo",
+        "cruces.relacion",
+        "cruces.azar",
+        "cruces.rangos",
+        "cruces.mueve",
+        "cruces.periodos",
+        "cruces.delAnio",
+        "cruces.masArriba",
+        "cruces.masAbajo",
+        "cruces.jurisdiccion",
+        "cruces.regionCol",
+        "cruces.fueraCelda",
+        "cruces.sinDato",
+        "cruces.fuentes",
+        "cruces.matriz",
+        "cruces.celda",
+        "cruces.celdaTip",
+        "cruces.matrizNota",
+        "cruces.elegiUna",
+        "cruces.sinModelo",
+        "cruces.multiCols",
+        "cruces.intervalo",
+        "cruces.modelo",
+        "cruces.claras",
+        "cruces.vif",
+        "cruces.muchas",
+        "cruces.rotulo"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "763f9a81",
+          "Which indicators go together across the provinces?"
+        ],
+        [
+          "64352f94",
+          "Choose two indicators and see where the 24 jurisdictions fall. You can also see the correlations between every pair of indicators and, under Advanced, a regression with several at once."
+        ]
+      ]
+    },
+    "nosotros": {
+      "titulo": "About us",
+      "titulo_google": "About Datina: public statistics on Argentina, province by province",
+      "descripcion": "What Datina is, why it exists, where its data comes from and how it is made. Public statistics on Argentina's 24 jurisdictions.",
+      "social": "About Datina",
+      "fichas": [],
+      "tablas": [],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "51d8355e",
+          "Datina brings together public statistics on Argentina and shows them province by province, so that readers can understand a topic, compare jurisdictions and debate with data."
+        ],
+        [
+          "0652150a",
+          "All 24, one by one"
+        ],
+        [
+          "dd0f89ae",
+          "Many statistics are published only for the country as a whole, or in files that are hard to find and to compare. Datina puts the 24 jurisdictions (23 provinces and Buenos Aires City) side by side, with the same unit and the same period."
+        ],
+        [
+          "d7fe8182",
+          "Every figure with its source"
+        ],
+        [
+          "fe930fee",
+          "Each figure says what it measures, what year it is from and where it comes from, and has a table to download. The text is generated from the data: no number is typed in by hand."
+        ],
+        [
+          "33c7b196",
+          "Almost all the data comes from public agencies: INDEC (National Institute of Statistics and Censuses), the national ministries, the Central Bank, Congress, the National Electoral Directorate and RENAPER (National Registry of Persons), among others. Comparisons with other countries use the World Bank, the OECD and other international sources. A few sources are not official, and each chart names them. The surveys on confidence and inflation expectations are from Universidad Torcuato Di Tella. The roll-call votes of Congress come from ¿Cómo Votó? (How Did They Vote?), which gathers the official records of each chamber. The birthplaces of presidents and ministers come from Wikipedia and Wikidata, because no public agency publishes them. In the piece on Argentina's Supreme Court, the table of sources marks, row by row, the dates of the justices that do not come from an official record."
+        ],
+        [
+          "080a8073",
+          "Comparisons that state their limits"
+        ],
+        [
+          "ce5e4742",
+          "Datina compares different sources to see whether two things go together, across the provinces or over time. Each comparison states its limits: the cases are few, the figures are averages, and two things going together does not prove that one causes the other."
+        ],
+        [
+          "7c4fdd5c",
+          "A neutral tone"
+        ],
+        [
+          "ce67597d",
+          "On politics and sensitive topics, Datina describes without passing judgment. The charts on suicide include helplines and are left out of the provincial profiles, the correlations and the articles."
+        ],
+        [
+          "697acfd6",
+          "It updates itself"
+        ],
+        [
+          "5531e610",
+          "On the 5th, 15th and 23rd of each month, the site downloads the data from each source again, processes it and is rebuilt. If a check on the data fails, nothing is published. Each chart says how often its data is updated."
+        ],
+        [
+          "de50ac36",
+          "Who it is for"
+        ],
+        [
+          "9af17e74",
+          "For people who make decisions in government, companies and civil society organizations, for journalists and teachers, and for anyone curious to see their province's numbers in context."
+        ],
+        [
+          "393a55a2",
+          "What it is not"
+        ],
+        [
+          "c8b0ec63",
+          "Datina is not an official site and does not speak for any public agency. It starts from the data as each source publishes it and explains on each page how it was processed."
+        ],
+        [
+          "14362f4b",
+          "Three programs do each month's work. The first downloads each file exactly as the agency publishes it. The second organizes them into a single table, with one row per jurisdiction, period and indicator, and calculates the indicators. The third builds the pages. The full table is in"
+        ],
+        [
+          "8041dc5f",
+          "tabla_larga.csv"
+        ],
+        [
+          "34d2afd9",
+          ". The"
+        ],
+        [
+          "b32e0e9d",
+          "shows which agency publishes each file the site downloads, which charts are made from it and the line of code that proves it."
+        ],
+        [
+          "eecde5c4",
+          "Where the idea comes from"
+        ],
+        [
+          "b4d805cd",
+          "From The Pudding, Datina takes the idea of starting each story with a question. From Our World in Data, the idea of always showing the source and the table. From USAFacts, the idea of presenting public data clearly and without opinion. In Argentina, Argendata, from the think tank Fundar, came first, with mostly national data: Datina adds the province-by-province view and the comparisons between sources."
+        ],
+        [
+          "39b02838",
+          "License and reuse"
+        ],
+        [
+          "43ecabce",
+          "The text, charts and tables that Datina makes can be copied and adapted, including for commercial purposes, as long as you credit Datina and the source of each figure (license:"
+        ],
+        [
+          "500986d4",
+          "Creative Commons Attribution 4.0"
+        ],
+        [
+          "df021d7b",
+          "). The site's code is open source, under the MIT license. The underlying data belongs to each agency and is governed by its terms: each chart says where it comes from. In the"
+        ],
+        [
+          "1e5433f3",
+          "each table comes with a metadata file (source, period, columns, how it is calculated and license), with the same name and ending in"
+        ],
+        [
+          "4102ce66",
+          ".metadata.json"
+        ],
+        [
+          "55258346",
+          ": for example,"
+        ],
+        [
+          "7cb8d05e",
+          "datos/empleo_provincias.metadata.json"
+        ],
+        [
+          "242443eb",
+          ". The provincial flags have their own license, detailed below. For how to cite a chart and what can be downloaded, see"
+        ],
+        [
+          "f0a9b818",
+          "Your data"
+        ],
+        [
+          "b04be645",
+          "Datina has no user accounts. The province you choose is saved in your browser, so that the other pages can show it."
+        ],
+        [
+          "313f65b7",
+          "Questions sent to “Ask the data with AI” are answered by a model that runs on Cloudflare, the company that hosts the site. Under its policy, Cloudflare does not use those questions to train models. Datina does not store them. Do not include personal information in a question."
+        ],
+        [
+          "d1b10303",
+          "The name and the symbols"
+        ],
+        [
+          "289ae959",
+          "The Phrygian cap on the i and the Sun of May come from the national coat of arms and flag. The map on the home page uses an azimuthal equidistant projection centered on Argentina: each ring marks the same distance from the center of the country."
+        ],
+        [
+          "0924c7c6",
+          "The flags"
+        ],
+        [
+          "8775188f",
+          "The provincial and national flags come from Wikimedia Commons, Wikipedia's archive of free images, and are shown as thumbnails, all with the same size and the same crop."
+        ],
+        [
+          "6d886797",
+          "Authors and licenses"
+        ],
+        [
+          "813fdb94",
+          "The club crests"
+        ],
+        [
+          "39e208e2",
+          "The crests of the soccer clubs on the Sports page come from Wikimedia Commons and are shown as thumbnails, only to identify each club. They are trademarks of each club and are not covered by Datina's license. Clubs without a freely licensed crest show their initials."
+        ],
+        [
+          "8c65bf50",
+          "The faces, flags and emojis on the Sports page"
+        ],
+        [
+          "fda73cac",
+          "The photos of the players and medalists come from Wikimedia Commons, under free licenses. Datina cropped them around the face and made them smaller, and each thumbnail keeps the license of its photo. Anyone without a freely licensed photo is shown by their initials. The round country flags are from"
+        ],
+        [
+          "f05ba46d",
+          "circle-flags"
+        ],
+        [
+          "dc8e8eec",
+          ", and the emojis, from"
+        ],
+        [
+          "6c4ca3ac",
+          "Microsoft's Fluent Emoji"
+        ],
+        [
+          "4ebff56f",
+          ", under the MIT license."
+        ],
+        [
+          "f8d1f6ab",
+          "Authors and licenses of the photos"
+        ]
+      ]
+    },
+    "usar-datos": {
+      "titulo": "Using the data",
+      "titulo_google": "Using Datina's data: license, citation and downloads | Datina",
+      "descripcion": "How to reuse Datina's data: the license, how to cite a chart, which tables and metadata can be downloaded and where each figure comes from.",
+      "social": "Using Datina's data",
+      "fichas": [],
+      "resumen": [
+        "calendario_indec"
+      ],
+      "tablas": [],
+      "partes_en": [
+        "usar-datos"
+      ],
+      "js": [
+        "usar-datos.cita",
+        "usar-datos.fecha",
+        "usar-datos.informe",
+        "usar-datos.pregunta",
+        "usar-datos.vacio",
+        "usar-datos.verTodas"
+      ],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "ccc73c21",
+          "Everything Datina shows can be downloaded and reused, as long as you credit Datina and the source of each figure."
+        ],
+        [
+          "f0a828ae",
+          "License"
+        ],
+        [
+          "fedb6084",
+          "The text, charts and tables that Datina makes are licensed under"
+        ],
+        [
+          "500986d4",
+          "Creative Commons Attribution 4.0"
+        ],
+        [
+          "6579c060",
+          ": you can copy and adapt them, including for commercial purposes, as long as you credit Datina and the source of each figure. The underlying data belongs to each agency and is governed by its terms. The site's code is open source, under the MIT license."
+        ],
+        [
+          "6a0f4962",
+          "How to cite"
+        ],
+        [
+          "9a923092",
+          "Include the name of the site and the year you accessed it, the chart's question, the source of the data, the chart's address and the date you accessed it. For example:"
+        ],
+        [
+          "275e630b",
+          "Datina (year of access). The chart's question. Data from the chart's source. The chart's address. Accessed on the date of access."
+        ],
+        [
+          "9e38e6fd",
+          "Each chart writes its own citation, with the view you chose, under “Copy citation” in the “Share and download” menu below the chart."
+        ],
+        [
+          "8a4ef0de",
+          "What can be downloaded"
+        ],
+        [
+          "f8e42f68",
+          "Each chart offers its table as a CSV file in the “Share and download” menu, and “Show table” displays it on the page. The same menu has “Copy embed code,” which gives you the code to display the chart, with its source, on another site. The"
+        ],
+        [
+          "2ddf2f38",
+          "brings together all the tables, with their source, period, coverage and columns, and also the full table, with every indicator in a single file. Next to each table is a file with its metadata, with the same name and ending in"
+        ],
+        [
+          "4102ce66",
+          ".metadata.json"
+        ],
+        [
+          "75b52644",
+          ": source, period, columns, how it is calculated, license and how to cite it. The column names and the metadata are in Spanish."
+        ],
+        [
+          "a1cf0618",
+          "How can a program or an AI assistant read the data?"
+        ],
+        [
+          "4d9d528f",
+          "The same tables can be read without going through the pages."
+        ],
+        [
+          "0d3dd86d",
+          "https://datina.com.ar/datos/catalogo.json"
+        ],
+        [
+          "3125336a",
+          "describes them all: what each one measures, where it comes from, the day each file was downloaded, its columns and its license. The data API answers in JSON at"
+        ],
+        [
+          "300374b0",
+          "https://datina.com.ar/api/datos"
+        ],
+        [
+          "059709c4",
+          ": it searches tables and indicators, describes them and returns their rows filtered by jurisdiction and period."
+        ],
+        [
+          "6e97e070",
+          "An AI assistant that uses the MCP protocol, such as Claude, connects to"
+        ],
+        [
+          "746d1e1f",
+          "https://datina.com.ar/api/mcp"
+        ],
+        [
+          "75bd10c0",
+          ", which is added as a custom connector and does not require a key. It is read-only, and each answer includes the source, the date, the license and the chart for the figure. It does not include data on suicide. From Elections by polling station (in Spanish), it offers only the official results by jurisdiction: not those of each polling station, which are from the provisional count, nor those that come from academic sources or other sites."
+        ],
+        [
+          "f8206f17",
+          "When is the next data coming out?"
+        ],
+        [
+          "f65f9990",
+          "The next dates on which INDEC (National Institute of Statistics and Censuses) publishes reports that Datina uses, according to its"
+        ],
+        [
+          "45c590ca",
+          "release calendar"
+        ],
+        [
+          "3b1af7d1",
+          ". Datina adds them in its next automatic update, on the 5th, 15th and 23rd of each month (the series it takes from datos.gob.ar, the government's open data portal, can take longer). This list covers only INDEC."
+        ],
+        [
+          "0e860d9a",
+          "Add to your calendar (.ics, in Spanish)"
+        ],
+        [
+          "8c59db60",
+          "Download table (CSV)"
+        ],
+        [
+          "e69a3e39",
+          "Where each figure comes from"
+        ],
+        [
+          "3e6c367d",
+          "The"
+        ],
+        [
+          "0a6d6d49",
+          "shows which agency publishes each file, which chart it feeds and which table can be downloaded. Each chart links to it at the end of its source, under “How it is calculated and where it comes from.”"
+        ],
+        [
+          "f0de6269",
+          "If you find an error"
+        ],
+        [
+          "935c0d44",
+          "Write to us from the"
+        ],
+        [
+          "0e73d137",
+          " page, and include the chart's address."
+        ]
+      ]
+    },
+    "contacto": {
+      "titulo": "Contact",
+      "titulo_google": "Contact Datina: report an error or suggest a source | Datina",
+      "descripcion": "To report an error in a figure, suggest a source or a question, or tell us how you use Datina.",
+      "social": "Contact Datina",
+      "fichas": [],
+      "tablas": [],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "b2f3246e",
+          "To report an error in a figure, suggest a source or a question, or tell us how you use Datina."
+        ],
+        [
+          "eb9e23ef",
+          "Message"
+        ],
+        [
+          "0ca63df6",
+          "Your email (optional)"
+        ],
+        [
+          "0d50c247",
+          "Your name (optional)"
+        ],
+        [
+          "ee689018",
+          "Do not fill in this field"
+        ],
+        [
+          "7832b35e",
+          "Only the message is required. If you leave your email, we will reply there."
+        ],
+        [
+          "a91a9551",
+          "Send"
+        ],
+        [
+          "abff116e",
+          "We could not send it from here. Your email program opened with the message ready. If it did not open, copy the message and send it to"
+        ],
+        [
+          "e5ddd894",
+          "our email"
+        ],
+        [
+          "65b61bcd",
+          "Copy message"
+        ],
+        [
+          "af575b1e",
+          "Thank you. We received your message. If you left an email address, we will reply there."
+        ],
+        [
+          "5bcdf288",
+          "You can also write to us directly at"
+        ],
+        [
+          "0f51115b",
+          "contacto at datina.com.ar"
+        ],
+        [
+          "d303b3d2",
+          "Which figure is wrong and which source shows a different value, what you would like to see on Datina, or anything else you want to tell us"
+        ]
+      ]
+    },
+    "404": {
+      "titulo": "Page not found",
+      "descripcion": "This page does not exist on Datina.",
+      "fichas": [],
+      "tablas": [],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "09023690",
+          "This page does not exist"
+        ],
+        [
+          "3dd88f30",
+          "The address may have an error, or the page may have moved. Choose a topic or search with the magnifying glass in the top bar."
+        ],
+        [
+          "39b061c6",
+          "Go to the home page"
+        ],
+        [
+          "042610e9",
+          "See all topics"
+        ]
+      ]
     }
   },
   "js_comun": [
@@ -2780,7 +3432,42 @@
     "Peso de cada dimensión": "Weight of each dimension",
     "No se pudieron cargar las series.": "The series could not be loaded.",
     "Cargando los datos": "Loading the data",
-    "¿Cuánta carne y yerba consumimos?": "How much beef and yerba mate do Argentines consume?"
+    "¿Cuánta carne y yerba consumimos?": "How much beef and yerba mate do Argentines consume?",
+    "Avisás de un error en esta ficha:": "You are reporting an error in this chart:",
+    "Error en un dato:": "Error in a figure:",
+    "Contacto desde Datina": "Message from the Datina website",
+    "Ficha:": "Chart:",
+    "El mensaje es muy corto: contanos un poco más.": "The message is too short: tell us a bit more.",
+    "El mensaje es demasiado largo.": "The message is too long.",
+    "Revisá el correo: no parece una dirección.": "Check the email: it does not look like an address.",
+    "Esperá un instante y tocá Enviar de nuevo.": "Wait a moment, then select “Send” again.",
+    "Enviando…": "Sending…",
+    "Para:": "To:",
+    "Asunto:": "Subject:",
+    "Mensaje copiado": "Message copied",
+    "fichas con su tabla": "charts with their tables",
+    "jurisdicciones": "jurisdictions",
+    "secciones temáticas": "topic pages",
+    "artículos": "articles",
+    "Tipo de análisis": "Type of analysis",
+    "Dispersión": "Scatter plot",
+    "Correlaciones": "Correlations",
+    "Avanzado": "Advanced",
+    "Eje horizontal": "Horizontal axis",
+    "Eje vertical": "Vertical axis",
+    "Invertir ejes": "Swap axes",
+    "Tamaño según población": "Size by population",
+    "Eje horizontal logarítmico": "Logarithmic horizontal axis",
+    "Eje vertical logarítmico": "Logarithmic vertical axis",
+    "Sin CABA": "Without Buenos Aires City",
+    "Fuera del cálculo": "Left out of the calculation",
+    "Volver a sumar todas": "Add them all back",
+    "Ver la evolución": "See the change",
+    "Último dato": "Latest figure",
+    "Ver los datos del cruce": "Show the data for this pair",
+    "Regresión múltiple: cómo se relaciona un indicador con varios a la vez. Es el análisis más técnico de los tres.": "Multiple regression: how one indicator is related to several at once. It is the most technical of the three analyses.",
+    "Indicador a explicar": "Indicator to explain",
+    "Variables explicativas, hasta cuatro": "Explanatory variables, up to four"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -4558,7 +5245,8 @@
       "consumo": "Consumption (first year = 100)",
       "consumo_valor": "Consumption",
       "consumo_unidad": "Unit of consumption"
-    }
+    },
+    "f-cruces": "f-indice"
   },
   "tal_cual": {
     "_": "Las columnas de una ficha con nombres propios (personas, partidos, bloques, lugares), que en \"Ver tabla\" quedan como están.",
@@ -11379,7 +12067,7 @@
       ],
       "fuente": [
         "1978c2c1",
-        "Sources: those of each indicator, listed on the Correlations page (in Spanish)"
+        "Sources: those of each indicator, listed on the Correlations page"
       ]
     },
     "f-nombres": {
@@ -11470,6 +12158,28 @@
       "fuente": [
         "78d02040",
         "Sources: INDEC (National Institute of Statistics and Censuses), average prices of the consumer price index (CPI) basket and the index itself, and Ministry of Economy (SSPMI), with data from the Ministry of Agriculture, the National Yerba Mate Institute and the National Institute of Viticulture"
+      ]
+    },
+    "f-cruces": {
+      "h2": [
+        "7dbadccd",
+        "How are two indicators related across the provinces?"
+      ],
+      "lead": [
+        "af50629d",
+        "Each dot is a jurisdiction, and the line sums up the relationship between the two indicators. The text below the chart says how strong the relationship is and whether it could be due to chance. The tool is for exploring: two indicators going together does not mean that one causes the other. The design follows the regional explorers of the OECD and Eurostat, Gapminder, and Brazil's Atlas of Human Development."
+      ],
+      "nota": [
+        "6bee2549",
+        "Click or tap a dot, or reach it with Tab and press Enter, to leave that jurisdiction out of the calculation. Do the same to add it back. The line is the one that best sums up the dots (least-squares linear regression), and the light blue band is its margin of error, at a 95% confidence level. With 24 cases, a moderate correlation can appear by chance. The data describe each jurisdiction as a whole: they say nothing about any individual. Two indicators can also go together because both depend on a third factor, such as income or urbanization."
+      ],
+      "nota#2": [
+        "b1773539",
+        "This is a least-squares linear regression. All the variables are put on the same scale, in standard deviations from their average, so the coefficients can be compared with one another. Each coefficient says how many standard deviations higher or lower the indicator to explain tends to be when that variable is one standard deviation higher and the others are held constant. Each bar is a coefficient's margin of error, at a 95% confidence level. Coefficients with a p-value below 0.05, which are unlikely to appear by chance alone, are in blue. The VIF (variance inflation factor) measures how much each variable overlaps with the others: above 5, their separate coefficients are not reliable. With 24 cases, it is best to use few variables."
+      ],
+      "fuente": [
+        "4c63da3f",
+        "Sources: those of each indicator, listed below the chart"
       ]
     }
   },
@@ -13926,6 +14636,72 @@
           "Mill shipments",
           "291c2c11",
           "Processed yerba mate that leaves the mills, according to the sworn statements filed with INYM."
+        ]
+      ]
+    },
+    "cruces": {
+      "bloques": [
+        [
+          "9d922343",
+          "What it shows",
+          "7f61c3fa",
+          "Each dot is one of the 24 jurisdictions. Its position depends on two indicators that you choose, for example registered private-sector employment and intentional homicides. The line sums up the average relationship between the two, and the band around it marks its margin of error. Except for population, no indicator depends on the size of the jurisdiction: they are rates, percentages, averages or figures per resident, so that the largest ones do not dominate the comparison."
+        ],
+        [
+          "23f60eea",
+          "How to read the correlation",
+          "189d3fbe",
+          "Pearson's r runs from −1 to 1. Near 1, the two indicators rise together. Near −1, when one rises the other falls. Near 0, there is no clear linear relationship. R² says what share of the variation between provinces in one indicator goes along with the variation in the other. Spearman's correlation compares positions instead of values and is less sensitive to a province that is very different from the rest. The p-value indicates how unusual it would be to see that relationship if there were none."
+        ],
+        [
+          "d8c61c66",
+          "What not to conclude",
+          "518632e2",
+          "There are only 24 cases, so a single jurisdiction can move the line a lot: the tool points out which one weighs the most. Two indicators going together does not prove that one causes the other: a third factor may be behind both. These are also data for each jurisdiction as a whole: what holds for the provinces does not have to hold for each person who lives in them. Assuming that it does is an error known as the ecological fallacy. When the indicators are from different years, the tool says so too."
+        ],
+        [
+          "8f0ef0c5",
+          "Change over time and regression",
+          "048e1089",
+          "When both indicators have yearly data, the “See the change” button shows how each jurisdiction moved, in the style of Gapminder's animated charts. The Correlations view shows the relationship between every pair of indicators in a matrix. The Advanced view, a multiple regression, relates one indicator to up to four others at once, with all the variables put on the same scale. With 24 cases and several indicators that resemble one another, the results are fragile: the variance inflation factor (VIF) warns when two explanatory variables overlap too much."
+        ]
+      ],
+      "glosario": [
+        [
+          "5edf58e5",
+          "Pearson correlation (r)",
+          "c013e92d",
+          "A measure of how close the dots are to a straight line. It runs from −1 to 1."
+        ],
+        [
+          "f6c77a0e",
+          "R²",
+          "34f71d36",
+          "The share of the variation in one indicator that goes along with the variation in the other, on a least-squares line."
+        ],
+        [
+          "f7040649",
+          "Spearman correlation",
+          "77c077b6",
+          "A correlation calculated on the ranking of the provinces instead of their values."
+        ],
+        [
+          "fcb2a052",
+          "P-value",
+          "b2a74313",
+          "The probability of seeing a relationship at least this strong if there were actually none."
+        ],
+        [
+          "a048015e",
+          "Ecological fallacy",
+          "572cf66d",
+          "The error of assuming that a relationship between group averages also holds for the people in those groups."
+        ],
+        [
+          "1b81100e",
+          "Cook's distance",
+          "de105669",
+          "A measure of how much the line changes when one case is removed. It shows which province moves it the most."
         ]
       ]
     }

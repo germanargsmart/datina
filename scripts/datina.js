@@ -3327,6 +3327,8 @@ const CRUCES_TX = textosDe("cruces", {
   meta: m => m,
   nom: t => t,
   corto: t => ({"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego", "Buenos Aires": "Bs. As."})[t] || t,
+  // el nombre de un indicador al costado de la matriz y de la regresión, cortado a n letras (en inglés, con un nombre corto para los que cortados quedan iguales)
+  rotulo: (id, t, n) => t.slice(0, n),
   region: r => r,
   pMenor: "menor a 0,001",
   sinCero: t => t.replace("-0,0", "0,0"),
@@ -3745,11 +3747,11 @@ const CX = (() => {
     if (lado >= 26) cel.append("text").attr("x", (lado - 2) / 2).attr("y", (lado - 2) / 2).attr("dy", ".35em").attr("text-anchor", "middle")
       .attr("class", d => "cx-r" + (d.p < .05 ? " sig" : "")).attr("fill", d => tintaSobre(color(d.r))).text(d => L.sinCero(loc.format(".1f")(d.r)));
     g.selectAll("text.fila").data(ids).join("text").attr("class", "etq-suave cx-mlab").attr("x", -8).attr("y", (d, i) => i * lado + lado / 2).attr("dy", ".35em").attr("text-anchor", "end")
-      .text((d, i) => i === 0 ? "" : META[d].nombre.slice(0, angosto ? 18 : 30));
+      .text((d, i) => i === 0 ? "" : L.rotulo(d, META[d].nombre, angosto ? 18 : 30));
     // nombres de las columnas, debajo y en diagonal
     g.selectAll("text.col").data(ids.slice(0, -1)).join("text").attr("class", "etq-suave cx-mlab")
       .attr("transform", (d, j) => `translate(${j * lado + lado / 2},${n * lado + 4}) rotate(55)`).attr("dy", ".35em")
-      .text(d => META[d].nombre.slice(0, angosto ? 16 : 26));
+      .text(d => L.rotulo(d, META[d].nombre, angosto ? 16 : 26));
     const ir = d => { st.x = d.b; st.y = d.a; st.logx = st.logy = false; todo(false); document.getElementById("tab-cx-disp").click(); document.getElementById("f-cruces").scrollIntoView({behavior: REDUCIR ? "auto" : "smooth"}); };
     // con el teclado, la matriz es un solo lugar de Tab y las flechas van a la celda vecina (eran unas 1.500 paradas de Tab)
     const mover = (ev, d) => {
@@ -3790,7 +3792,7 @@ const CX = (() => {
     const f = g.selectAll("g.f").data(filas).join("g").attr("transform", r => `translate(0,${yb(r.k) + yb.bandwidth() / 2})`);
     const tramo = f.append("line").attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)).attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 3);
     const pto = f.append("circle").attr("cx", r => x(r.b)).attr("r", 6.5).attr("fill", r => r.p < .05 ? css("--azul") : tono("#fff", "fondo")).attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 2);
-    f.append("text").attr("x", -10).attr("dy", ".35em").attr("text-anchor", "end").attr("class", "etq").text(r => META[r.k].nombre.slice(0, angosto ? 20 : 34));
+    f.append("text").attr("x", -10).attr("dy", ".35em").attr("text-anchor", "end").attr("class", "etq").text(r => L.rotulo(r.k, META[r.k].nombre, angosto ? 20 : 34));
     if (anim && !REDUCIR) { tramo.attr("x1", x(0)).attr("x2", x(0)).transition().duration(DUR_G).ease(EASE).attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)); pto.attr("cx", x(0)).transition().duration(DUR_G).ease(EASE).attr("cx", r => x(r.b)); }
     tab.innerHTML = `<thead><tr>${L.multiCols.map((c, i) => `<th${i ? ' class="n"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>` +
       filas.map(r => `<tr><td>${META[r.k].nombre}</td><td class="n">${fr(r.b)}</td><td class="n">${L.intervalo(fr(r.lo), fr(r.hi))}</td><td class="n">${fp(r.p)}</td><td class="n">${r.vif == null ? L.sinDato : loc.format(",.1f")(r.vif)}</td></tr>`).join("") + `</tbody>`;

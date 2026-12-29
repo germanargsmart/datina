@@ -254,7 +254,8 @@ def revisar_ingles(textos_es):
             if re.search(r'property="og:|name="twitter:|rel="canonical"|application/ld\+json', h):
                 problemas.append(f"{nombre}: con etiquetas para compartir, canonical o JSON-LD con el inglés sin publicar")
         # el botón del idioma: uno, junto a la lupa, a su gemela castellana
-        gemela = "../" + ("" if p.name == "index.html" else p.stem)
+        # (el de la 404, a la portada castellana: la página que se buscaba no existe en ningún idioma)
+        gemela = "../" + ("" if p.name in ("index.html", "404.html") else p.stem)
         if re.findall(r'<a class="idioma-btn" href="([^"]*)"', h) != [gemela]:
             problemas.append(f"{nombre}: sin el botón del idioma a {gemela}, o con más de uno")
         ids = set(re.findall(r'\bid="([^"]+)"', h))
@@ -298,6 +299,16 @@ def _ingles_publicado(textos_es):
     gemelas, titulos = set(), Counter()
     for p in sorted((SITIO / "en").glob("*.html")):
         nombre, h = f"en/{p.name}", p.read_text(encoding="utf-8")
+        if p.name == "404.html":
+            # la de las direcciones que no existen debajo de /en/ (29 de diciembre de 2026), como la castellana: no se indexa, no se comparte y no la
+            # nombran el sitemap ni llms.txt. Se ve en cualquier dirección, así que sus enlaces parten de /en/
+            if not re.search(r'<head>\s*<base href="/en/">', h) or 'name="robots" content="noindex' not in h:
+                problemas.append(f'{nombre}: sin <base href="/en/"> al comienzo o sin noindex')
+            if re.search(r'property="og:|name="twitter:|rel="canonical"|rel="alternate" hreflang|application/ld\+json', h):
+                problemas.append(f"{nombre}: con etiquetas para compartir, canonical, hreflang o JSON-LD")
+            if "/en/404" in mapa or "/en/404" in guia:
+                problemas.append(f"{nombre}: la nombran el sitemap o llms.txt")
+            continue
         gemelas.add(p.name)
         pid = "inicio" if p.name == "index.html" else p.stem
         resto = "" if pid == "inicio" else pid

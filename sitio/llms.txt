@@ -182,11 +182,13 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 
 ## In English
 
-The English edition covers the pages listed below: the home page, the key figures, most topic pages and the profiles of the 24 jurisdictions. Articles, tools and the downloadable CSV tables are in Spanish.
+The English edition covers the pages listed below: the home page, the key figures, the topic pages, the profiles of the 24 jurisdictions, some of the tools, and the pages about Datina and its data. The articles, the other tools and the downloadable CSV tables are in Spanish.
 
 - [Datina: Argentina, province by province](https://datina.com.ar/en/): Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them.
 - [Construction: How much is being built, how much does it cost to build and how many households rent?](https://datina.com.ar/en/construccion): Every figure comes with its source, its period and a downloadable table.
+- [Contact Datina](https://datina.com.ar/en/contacto): To report an error in a figure, suggest a source or a question, or tell us how you use Datina.
 - [Which government appointed each justice of Argentina's Supreme Court?](https://datina.com.ar/en/corte-suprema): Every justice of Argentina's Supreme Court since 1863: how long each one served and which government made the appointment, with the makeup of the Court each year and the laws that set the number of justices.
+- [Correlations: Which indicators go together across Argentina's provinces?](https://datina.com.ar/en/cruces): Compare any two across the 24 jurisdictions. Every figure comes with its source and its period.
 - [Odd facts: What names do Argentines give their babies, and how much beef, wine and yerba mate do they consume?](https://datina.com.ar/en/curiosidades): Every figure comes with its source, its period and a downloadable table.
 - [Key figures: What is the main number on each topic?](https://datina.com.ar/en/datos-destacados): Every figure comes with its source, its period and a downloadable table.
 - [Departments (counties): How much do they differ within the same province?](https://datina.com.ar/en/departamentos): Every figure comes with its source, its period and a downloadable table.
@@ -204,6 +206,7 @@ The English edition covers the pages listed below: the home page, the key figure
 - [Migration: How many people born in other countries live in Argentina, and how many Argentines live abroad?](https://datina.com.ar/en/migraciones): Every figure comes with its source, its period and a downloadable table.
 - [Transportation: How much is public transit used, and how many kilometers of roads and railroad track are there?](https://datina.com.ar/en/movilidad): Every figure comes with its source, its period and a downloadable table.
 - [Nature and environment: How much land is protected, how much is fished, where are soybeans grown, how many glaciers are there, how much has the temperature changed and what is in Antarctica?](https://datina.com.ar/en/naturaleza): Every figure comes with its source, its period and a downloadable table.
+- [About Datina](https://datina.com.ar/en/nosotros): What Datina is, why it exists, where its data comes from and how it is made. Public statistics on Argentina's 24 jurisdictions.
 - [Oil and gas: How much oil and gas does Argentina produce, and which provinces does it come from?](https://datina.com.ar/en/petroleo): Every figure comes with its source, its period and a downloadable table.
 - [Population: How many babies are born, and how fast is the population aging?](https://datina.com.ar/en/poblacion): Every figure comes with its source, its period and a downloadable table.
 - [Poverty and households: How many people can't cover the basics, and what services do households have?](https://datina.com.ar/en/pobreza): Every figure comes with its source, its period and a downloadable table.
@@ -237,6 +240,7 @@ The English edition covers the pages listed below: the home page, the key figure
 - [Public safety: How many crimes are recorded in each province, and how many people are in prison?](https://datina.com.ar/en/seguridad): Every figure comes with its source, its period and a downloadable table.
 - [Jobs: How much registered employment does each province have, and what does it pay?](https://datina.com.ar/en/trabajo): Every figure comes with its source, its period and a downloadable table.
 - [Tourism: How many tourists come from abroad and which provinces do they visit?](https://datina.com.ar/en/turismo): Every figure comes with its source, its period and a downloadable table.
+- [Using Datina's data](https://datina.com.ar/en/usar-datos): How to reuse Datina's data: the license, how to cite a chart, which tables and metadata can be downloaded and where each figure comes from.
 
 ## Optional
 
