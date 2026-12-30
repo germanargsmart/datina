@@ -237,7 +237,7 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
     info = datos_de_usos(plantilla, js)
     # las fichas que están en el Explorador de relaciones: su tabla lleva "De dónde sale", como el pie de la ficha (etapa 6 del plan de
     # mejora: el Explorador sale del menú y se llega desde cada tabla)
-    en_rx = set(cat_rel.get("alcance") or relaciones.fichas_de(plantilla))
+    en_rx = set(cat_rel.get("alcance") or relaciones.fichas_de(plantilla)) - relaciones.SIN_MOSTRAR
     # las tablas de suicidio (las de las fichas que el Explorador de relaciones deja afuera) no van
     fuera = {t for t, us in auto.items() if all(i in relaciones.EXCLUIDAS for i, _ in us)}
     tablas = {p.stem: p for p in sorted((sitio / "datos").glob("*.csv")) if p.stem != "tabla_larga" and p.stem not in fuera}

@@ -4714,7 +4714,7 @@ async function imagenFicha(f) {
   }, "image/png");
 }
 // "De dónde sale": abre el Explorador de relaciones en la ficha (qué archivo la alimenta y qué organismo lo publica). No va en las
-// herramientas ni en las fichas que el explorador deja afuera (las de suicidios), que le pasa el constructor desde scripts/relaciones.py
+// herramientas ni en las fichas que el explorador deja afuera (las de suicidios y la de muertes violentas), que le pasa el constructor desde scripts/relaciones.py
 const SIN_RELACIONES = new Set(/*SIN_RELACIONES*/[]);
 // "En el catálogo" (11 de octubre de 2026, pedido del autor): lleva a la tabla del pie en catalogo.html, abierta con su vista previa. Solo
 // en las fichas cuya tabla está en el catálogo, que le pasa el constructor desde scripts/catalogo.py (las de suicidio no están)

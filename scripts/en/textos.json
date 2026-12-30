@@ -21165,10 +21165,6 @@
         "ef93109d",
         "Argentina's GDP deflator (World Bank, NY.GDP.DEFL.ZS)"
       ],
-      "ds:bm_SH.STA.TRAF.P5.json": [
-        "b5aea988",
-        "Death rate from traffic crashes: Argentina and OECD countries"
-      ],
       "ds:bm_SI.DST.50MD.json": [
         "aa8a5064",
         "People with incomes below half the median: Argentina and OECD countries"
@@ -21204,10 +21200,6 @@
       "ds:bm_ST.INT.ARVL.json": [
         "13e2caa0",
         "International tourist arrivals, Argentina and OECD countries"
-      ],
-      "ds:bm_VC.IHR.PSRC.P5.json": [
-        "332fb9e4",
-        "Intentional homicide rate: Argentina and OECD countries"
       ],
       "ds:bm_paises.json": [
         "859a1aaf",
@@ -21268,10 +21260,6 @@
       "ds:congreso_votaciones_senadores.json.gz": [
         "acfa1a98",
         "Roll-call voting records of the Senate (compressed copy from ¿Cómo Votó?)"
-      ],
-      "ds:csjn_femicidios_AAAA.sav": [
-        "dece48fb",
-        "Femicide victims in the National Registry of Femicides (one file per year)"
       ],
       "ds:deis_defunciones_AAAA.csv": [
         "ddba716d",
@@ -22189,7 +22177,6 @@
       "Universidad de Colorado y NOAA, Estados Unidos": "University of Colorado and NOAA, United States",
       "Operadores de turismo antártico": "Antarctic tour operators",
       "Ministerio de Defensa": "Ministry of Defense",
-      "Dirección Nacional del Antártico": "National Antarctic Directorate",
       "Dominio público": "Public domain",
       "Departamento del Interior de los Estados Unidos": "U.S. Department of the Interior",
       "CONICET": "CONICET (National Scientific and Technical Research Council)",

@@ -19,7 +19,7 @@ Cada ficha muestra además lo que ya está escrito en el sitio: título, secció
 - Relaciones por tema: dos fichas de Salud no quedan unidas por ser de Salud.
 - El productor original cuando otro lo republica: el organismo es quien publica el archivo que baja Datina (por ejemplo, PISA figura como OCDE porque así lo cita el sitio, aunque el archivo venga de Our World in Data; las votaciones figuran como ¿Cómo Votó?, el proyecto abierto que copia las actas oficiales).
 - Los documentos de "Para entender los datos": son por sección, no por ficha.
-- Las fichas sobre suicidios (reglas de temas sensibles).
+- Las fichas sobre suicidios (reglas de temas sensibles) y, desde el 30 de diciembre de 2026, la de muertes violentas, que también los cuenta (`SIN_MOSTRAR` en `scripts/relaciones.py`). Sus relaciones siguen en el catálogo, de donde el Catálogo de datos saca los organismos y las fechas de su tabla.
 
 ## Decisiones dudosas que quedaron anotadas
 
