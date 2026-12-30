@@ -94,12 +94,12 @@ fOrigenes: "Principales orígenes de los inmigrantes",
 fDestinos: "Principales destinos de los emigrantes",
 fNota: (sin, ext, a) => `Además, ${sin} inmigrantes no declararon su jurisdicción de origen y ${ext} personas residían en el exterior en ${a}. La tasa es por mil habitantes de 5 años y más.`,
 fPoblacion: a => `Población en ${a}`,
-fNoExistia: "No existía",
+fNoExistia: "Sin dato aparte",
 fCambio: "Cambio",
 fSin: "Viviendas sin personas",
 fOtra: a => `Llegaron de otra provincia desde ${a}`,
 fExt: a => `Llegaron de otro país desde ${a}`,
-fJuntos: a => `El cambio es el de ${a} juntos: uno se creó entre los dos censos.`,
+fJuntos: a => `El cambio es el de ${a} juntos: el censo anterior no los separa.`,
 fPorQue: "Por qué no había personas",
 fCuantos: (n, tipo) => `${n} ${TIPO[tipo]}`,
 fBajaron: "Bajaron de población",
@@ -111,7 +111,7 @@ frasePais: x => [`Entre ${x.a} y ${x.u}, ${x.total} personas se mudaron de una p
 nombreCifra: (n, v) => `${n} (${v})`,
 frasePar: x => [`Entre ${x.a} y ${x.u}, ${x.ida} personas se mudaron de ${x.A} a ${x.B} y ${x.vuelta} hicieron el camino inverso. ${x.neto}.`,
 `Los que llegaron a ${x.G} desde ${x.P} son el ${x.pG} de sus inmigrantes que dijeron de dónde venían. Para ${x.P}, los que se fueron a ${x.G} son el ${x.pP} de sus emigrantes.`],
-fraseProv: x => { const signo = x.positivo ? "positivo" : "negativo"; return [`Entre ${x.a} y ${x.u} llegaron a ${x.n} ${x.llegan} personas de otras provincias (inmigrantes) y se fueron ${x.van} (emigrantes). El saldo migratorio es ${signo}: ${x.positivo
+fraseProv: x => { const signo = x.positivo ? "positivo" : "negativo"; return [`Entre ${x.a} y ${x.u} llegaron a ${x.n} ${x.llegan} personas de otras provincias (inmigrantes) y se fueron ${x.van} (emigrantes). ${x.dudoso ? "Sin contar a quienes no dijeron de dónde venían, el saldo migratorio da" : "El saldo migratorio es"} ${signo}: ${x.positivo
 ? `llegaron ${x.dif} personas más de las que se fueron` : `se fueron ${x.dif} personas más de las que llegaron`}. Equivale a una tasa neta de ${x.tasa} por cada mil habitantes de 5 años y más.`,
 `La mayoría de los que llegaron vino de ${x.origenes}. Los que se fueron eligieron sobre todo ${x.destinos}.`,
 `Además llegaron ${x.sin} personas que no dijeron de qué provincia venían, el ${x.pSin} de los que llegaron. ${x.dudoso
