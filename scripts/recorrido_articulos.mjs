@@ -230,8 +230,8 @@ export function paridad(id, es, en, {soloEs, nombres = []}) {
       const x = a.graficos[g], y = b.graficos[g];
       if (!x || !y) { di(`el gráfico ${g} no está en los dos idiomas`); continue; }
       pares.push([`cuadros de ${g}`, x.tips.map(texto), y.tips.map(texto)]);
-      // en una nube de puntos de fechas, los nombres que entran sin pisarse dependen de su largo ("febrero de 2025"): sus fechas se comparan en los cuadros
-      const sinFechas = r => r.filter(s => !/^\p{L}+(?: de)? \d{4}$/u.test(s)).join(" | ");
+      // en una nube de puntos de fechas, los nombres que entran sin pisarse dependen de su largo ("febrero de 2025", y en el celular "feb 2025" y "Feb. 2025"): sus fechas se comparan en los cuadros
+      const sinFechas = r => r.filter(s => !/^\p{L}+\.?(?: de)? \d{4}$/u.test(s)).join(" | ");
       if (cifras(sinFechas(x.rotulos), "es") !== cifras(sinFechas(y.rotulos), "en")) di(`los rótulos de ${g} no tienen las mismas cifras: «${x.rotulos.join(" | ").slice(0, 300)}» y «${y.rotulos.join(" | ").slice(0, 300)}»`);
       if (x.nombres.length !== y.nombres.length) di(`${g} tiene ${x.nombres.length} nombres para lectores de pantalla en castellano y ${y.nombres.length} en inglés`);
     }

@@ -547,6 +547,7 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **El tiempo en GitHub**: `ingles` pasa de cinco partes a seis en `pruebas.yml`. Con los tiempos de cada página en la última corrida y unos 40 segundos por artículo, dan 16, 21, 20, 16, 15 y 15 minutos (con cinco partes, la más larga pasaría de 31). El tope sigue en 45.
 - **"Artículos con este dato"** todavía no va en las fichas en inglés: con los 26 listos ya se puede hacer, y es un cambio aparte.
 - **Vocabulario**, lo que revisó el editor y los errores del castellano: `ingles/revision_editor_35.md`.
+- **Cuatro errores del castellano corregidos con el visto bueno del autor (30 de diciembre de 2026)**, en los dos idiomas: la oración de la inflación alta de `a-salario-real`, que se sacó, los nombres cortados de tres gráficos, el eje que repetía cifras y la síntesis de los cruces, que ahora dice "una mediana de". Están marcados en los registros 33 y 34.
 
 **Cómo se pasa un artículo nuevo**:
 
