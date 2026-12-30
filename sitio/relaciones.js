@@ -2,24 +2,65 @@
 // desde el catálogo datos/manual/relaciones.json, y lo muestra como grafo (D3) y como tabla, con la misma información en las dos vistas.
 // El grafo se calcula entero antes de dibujarse (sin simulación: tres columnas ordenadas) y se dibuja quieto: no hay movimiento que
 // seguir con la vista, así que no cambia con movimiento reducido.
+// En inglés (30 de diciembre de 2026, docs/roadmap/INGLES.md): sitio/en/relaciones.html pide este mismo archivo después de sus textos
+// (scripts/en/herramientas/relaciones.js, con las mismas claves que ES) y sus datos en inglés (sitio/en/datos/relaciones.json, que arma
+// scripts/ingles_relaciones.py). Lo que está en el código del sitio (archivos y evidencias) queda en castellano, marcado con su idioma.
 (function () {
   "use strict";
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const plural = (k, uno, varios) => `${k} ${k === 1 ? uno : varios}`;
+  // los textos que escribe este código
+  const ES = {
+    orden: "es",
+    tipo: {fuente: "Organismo", conjunto: "Archivo", indicador: "Ficha"},
+    fecha: (d, m, a) => `${d} de ${MESES[m - 1]} de ${a}`,
+    incompleto: "Algunos datos del explorador llegaron incompletos y no se pudo dibujar todo. La vista Tabla puede funcionar igual.",
+    sinDatos: "No se pudieron cargar los datos del explorador. Probá recargar la página.",
+    cuenta: (o, a, f) => `${plural(o, "organismo", "organismos")}, ${plural(a, "archivo", "archivos")} y ${plural(f, "ficha", "fichas")}`,
+    resultados: (k, q, cuenta) => k ? `${plural(k, "resultado", "resultados")} para «${q}», entre ${cuenta}` : `Ningún resultado para «${q}»`,
+    vacioFiltros: "No hay nada para mostrar con estos filtros. Probá con otro tema u organismo.",
+    vacioBusqueda: q => `Ningún organismo, archivo ni ficha coincide con «${q}». Probá con otra palabra o sacá los filtros.`,
+    elegido: (n, tipo, relaciones) => `${ES.tipo[tipo]} ${tipo === "indicador" ? "elegida" : "elegido"}: ${n}. ${plural(relaciones, "relación", "relaciones")}. El detalle está a continuación: apretá Tab.`,
+    sinElegir: "Sin elegir.",
+    foco: (tipo, n, i, de) => `${ES.tipo[tipo]}: ${n}. ${i} de ${de}.`,
+    unTipo: "Tiene que quedar al menos un tipo a la vista.",
+    linea: (archivo, n) => `${archivo}, línea ${n}`,
+    saltar: "Saltar la tabla", irAlDetalle: n => `Ir al detalle de ${n}`,
+    detalle: "Detalle", elegi: "Elegí un punto o una fila",
+    elegiAyuda: "Acá aparece de dónde sale y a qué lleva cada organismo, archivo o ficha, con la evidencia de cada relación.",
+    sigla: "Sigla o nombre corto", depende: "Depende de", sitio: "Sitio",
+    publica: k => `Publica ${k === 1 ? "un archivo que usa" : k + " archivos que usa"} Datina`,
+    usanSusDatos: k => `Fichas que usan sus datos (${k})`,
+    loPublica: "Lo publica", archivo: "Archivo", direccion: "Dirección de descarga",
+    direccionCambia: "La dirección cambia con cada edición: el programa la arma o la busca en la página del organismo.",
+    comoLlega: "Cómo llega", ultimaDescarga: "Última descarga", bajoBien: ", se bajó bien", bajoMal: ", falló: el sitio usa el archivo anterior",
+    dondeLoBaja: "Dónde lo baja o lo arma el sitio", alimenta: k => `Alimenta ${k === 1 ? "una ficha" : k + " fichas"}`,
+    seccion: "Sección", fuente: "Fuente, como figura en la ficha", frecuencia: "Frecuencia", unidad: "Unidad", periodo: "Período de la tabla",
+    cobertura: "Cobertura", nota: "Nota de la ficha",
+    deDondeSalen: "De dónde salen sus datos", seCalcula: "Se calcula a partir de", seUsa: "Se usa para calcular",
+    abrir: "Abrir la ficha", descargar: a => `Descargar ${a}`,
+    ultimaFila: "Mostrar la última fila", filasQueQuedan: k => `Mostrar las ${k} filas que quedan`, masFilas: (k, resto) => `Mostrar ${k} filas más (quedan ${resto})`,
+    ninguna: "ninguna", colTipo: "Tipo", colNombre: "Nombre", colTema: "Tema", colViene: "Viene de", colLleva: "Lleva a",
+    calculadaDeElla: " (esta ficha se calcula a partir de ella)", calculadaDeEsta: " (se calcula a partir de esta ficha)",
+  };
+  const EN = document.documentElement.lang === "en", ING = EN ? window.DATINA_HERR && window.DATINA_HERR.usar("relaciones", ES) : {TX: ES, RAIZ: ""};
   const raiz = document.getElementById("relaciones");
   if (!raiz) return;
-  // sin D3 (el archivo no llegó) el explorador no se puede armar: se avisa en lugar de dejar la página sin nada (estabilización, P2-19)
-  if (!window.d3) {
+  // sin D3 (el archivo no llegó) el explorador no se puede armar: se avisa en lugar de dejar la página sin nada (estabilización, P2-19).
+  // Lo mismo en inglés sin sus textos: por eso el aviso está escrito en la página (data-falla)
+  if (!window.d3 || !ING) {
     const p = document.getElementById("rx-error");
-    if (p) { p.hidden = false; p.textContent = "No se pudo cargar el programa que dibuja el explorador. Probá recargar la página."; }
+    if (p) { p.hidden = false; p.textContent = p.dataset.falla; }
     return;
   }
+  const {TX, RAIZ} = ING, CODIGO = EN ? ' lang="es"' : "";
   const $ = id => document.getElementById(id);
   const MOV = matchMedia("(prefers-reduced-motion: reduce)");
   const dur = ms => MOV.matches ? 0 : ms;
   const ANGOSTO = matchMedia("(max-width: 760px)");
   // hasta 1080 píxeles el panel va debajo de la vista, en el flujo de la página (nunca tapa nada); más ancho, en su columna
   const MAS_ANGOSTO = matchMedia("(max-width: 1080px)");
-  const TIPO_NOMBRE = {fuente: "Organismo", conjunto: "Archivo", indicador: "Ficha"};
-  const ELEGIDO = {fuente: "elegido", conjunto: "elegido", indicador: "elegida"};
+  const TIPO_NOMBRE = TX.tipo;
   const TIPO_ORDEN = {fuente: 0, conjunto: 1, indicador: 2};
   const SIMBOLO = {fuente: d3.symbolCircle, conjunto: d3.symbolSquare, indicador: d3.symbolDiamond};
   const TAM = {fuente: 150, conjunto: 70, indicador: 90};
@@ -27,7 +68,6 @@
     indicador: '<path d="M0-7L7 0 0 7-7 0Z" class="rx-n-indicador"/>'};
   const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
   const sinTildes = t => String(t ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const plural = (k, uno, varios) => `${k} ${k === 1 ? uno : varios}`;
   const lista_ = v => Array.isArray(v) ? v : [];
   // la sigla va entre paréntesis solo si no está ya en el nombre ("Datina (selección propia)", "¿Cómo Votó?", "Secretaría de Hacienda"):
   // antes salían "Datina (selección propia) (Datina)" o "Secretaría de Hacienda (Hacienda)" (auditoría del 26 de octubre de 2026, R11)
@@ -37,8 +77,10 @@
   const E = {vista: Q.get("v") || (ANGOSTO.matches ? "tabla" : "grafo"), elegido: null, foco: null, q: Q.get("q") || "", tema: Q.get("t") || "",
     fuente: Q.get("o") || "", tipos: new Set(["fuente", "conjunto", "indicador"])};
   if (!["grafo", "tabla"].includes(E.vista)) E.vista = "grafo";
-  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-  const fecha = f => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(f || ""); return m ? `${+m[3]} de ${MESES[m[2] - 1]} de ${m[1]}` : f; };
+  const fecha = f => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(f || ""); return m ? TX.fecha(+m[3], +m[2], m[1]) : f; };
+  // el orden alfabético, el del idioma de la página, y la marca de un enlace a una página que todavía está solo en castellano
+  const porNombre = (a, b) => a.nombre.localeCompare(b.nombre, TX.orden);
+  const idioma = u => u.startsWith("../") ? ' hreflang="es"' : "";
   let pasoFicha = 20, anchoDibujo = 0;
   let D, N, porId, entra, sale, visibles = [], zoom, svg, capa, transformacion = d3.zoomIdentity, inicial = d3.zoomIdentity;
 
@@ -54,8 +96,7 @@
       console.warn("Explorador de relaciones:", err);
       const p = $("rx-error");
       p.hidden = false;
-      p.textContent = D ? "Algunos datos del explorador llegaron incompletos y no se pudo dibujar todo. La vista Tabla puede funcionar igual." :
-        "No se pudieron cargar los datos del explorador. Probá recargar la página.";
+      p.textContent = D ? TX.incompleto : TX.sinDatos;
     });
 
   // datos raros (una relación con un extremo que no está, un nombre que falta) no rompen la página: se completan o se dejan afuera
@@ -119,11 +160,8 @@
 
   function contar(v) {
     const n = t => v.nodos.filter(x => x.tipo === t).length;
-    let t = `${plural(n("fuente"), "organismo", "organismos")}, ${plural(n("conjunto"), "archivo", "archivos")} y ${plural(n("indicador"), "ficha", "fichas")}`;
-    if (E.q) {
-      const k = v.nodos.filter(coincide).length;
-      t = k ? `${plural(k, "resultado", "resultados")} para «${E.q}», entre ${t}` : `Ningún resultado para «${E.q}»`;
-    }
+    let t = TX.cuenta(n("fuente"), n("conjunto"), n("indicador"));
+    if (E.q) t = TX.resultados(v.nodos.filter(coincide).length, E.q, t);
     $("rx-cuenta").textContent = t;
     return t;
   }
@@ -138,8 +176,7 @@
   }
   function vacio(v) {
     const k = E.q ? v.nodos.filter(coincide).length : v.nodos.length;
-    const msj = !v.nodos.length ? "No hay nada para mostrar con estos filtros. Probá con otro tema u organismo."
-      : `Ningún organismo, archivo ni ficha coincide con «${E.q}». Probá con otra palabra o sacá los filtros.`;
+    const msj = !v.nodos.length ? TX.vacioFiltros : TX.vacioBusqueda(E.q);
     for (const id of ["rx-vacio-grafo", "rx-vacio-tabla"]) { $(id).hidden = k > 0; $(id).textContent = k > 0 ? "" : msj; }
   }
 
@@ -173,7 +210,7 @@
     const fijar = t => col[t].forEach((n, i) => pos.set(n.id, i / Math.max(1, col[t].length - 1)));
     // las fichas empiezan agrupadas por sección, en el orden del sitio
     const ordenSec = new Map(D.secciones.map((s, i) => [s[0], i]));
-    col.indicador.sort((a, b) => (ordenSec.get(a.seccion) ?? 99) - (ordenSec.get(b.seccion) ?? 99) || a.nombre.localeCompare(b.nombre, "es"));
+    col.indicador.sort((a, b) => (ordenSec.get(a.seccion) ?? 99) - (ordenSec.get(b.seccion) ?? 99) || porNombre(a, b));
     ["fuente", "conjunto", "indicador"].forEach(fijar);
     const baricentro = (t, desde) => {
       const m = n => { const vs = vecinosEn(n, desde); return vs.length ? d3.mean(vs, x => pos.get(x.id)) : pos.get(n.id); };
@@ -297,12 +334,12 @@
       $("rx-panel").focus({preventScroll: true});
       if (MAS_ANGOSTO.matches) $("rx-panel").scrollIntoView({block: "start"});
     } else {
-      anunciar(`${TIPO_NOMBRE[n.tipo]} ${ELEGIDO[n.tipo]}: ${n.nombre}. ${plural(rel, "relación", "relaciones")}. El detalle está a continuación: apretá Tab.`);
+      anunciar(TX.elegido(n.nombre, n.tipo, rel));
     }
   }
   const anunciar = t => { $("rx-estado").textContent = ""; requestAnimationFrame(() => { $("rx-estado").textContent = t; }); };
 
-  const ev = e => e ? `<div class="rx-ev"><p>${esc(e.archivo)}, línea ${esc(e.linea)}</p><code>${esc(e.texto)}</code></div>` : "";
+  const ev = e => e ? `<div class="rx-ev"><p>${esc(TX.linea(e.archivo, e.linea))}</p><code${CODIGO}>${esc(e.texto)}</code></div>` : "";
   const ir = id => {
     const n = porId.get(id);
     if (!n) return esc(id);
@@ -313,11 +350,11 @@
     const p = $("rx-panel"), cuerpo = $("rx-p-cuerpo");
     $("rx-cerrar").hidden = !n;
     // el salto del comienzo de la tabla lleva al detalle de lo elegido o, sin nada elegido, a lo que sigue
-    $("rx-saltar-tabla").textContent = n ? `Ir al detalle de ${n.nombre}` : "Saltar la tabla";
+    $("rx-saltar-tabla").textContent = n ? TX.irAlDetalle(n.nombre) : TX.saltar;
     if (!n) {
-      $("rx-p-tipo").textContent = "Detalle";
-      $("rx-p-titulo").textContent = "Elegí un punto o una fila";
-      cuerpo.innerHTML = '<p class="rx-p-vacio">Acá aparece de dónde sale y a qué lleva cada organismo, archivo o ficha, con la evidencia de cada relación.</p>';
+      $("rx-p-tipo").textContent = TX.detalle;
+      $("rx-p-titulo").textContent = TX.elegi;
+      cuerpo.innerHTML = `<p class="rx-p-vacio">${esc(TX.elegiAyuda)}</p>`;
       p.hidden = MAS_ANGOSTO.matches;
       return;
     }
@@ -328,28 +365,28 @@
     const de = entra.get(n.id), a = sale.get(n.id);
     if (n.tipo === "fuente") {
       const fichas = [...cadena(n.id, "abajo")].map(x => porId.get(x)).filter(x => x.tipo === "indicador");
-      h += `<dl>${fila("Sigla o nombre corto", esc(n.sigla))}${fila("Depende de", esc(n.depende))}${fila("Sitio", n.url ? `<a class="enlace" href="${esc(n.url)}" rel="noopener">${esc(n.url.replace(/^https?:\/\//, ""))}</a>` : "")}</dl>`;
-      h += `<h3>Publica ${a.length === 1 ? "un archivo que usa" : a.length + " archivos que usa"} Datina</h3><ul>${a.map(x => `<li>${ir(x.a)}</li>`).join("")}</ul>`;
-      h += `<h3>Fichas que usan sus datos (${fichas.length})</h3><ul>${ordenados(fichas).map(x => `<li>${ir(x.id)}</li>`).join("")}</ul>`;
+      h += `<dl>${fila(TX.sigla, esc(n.sigla))}${fila(TX.depende, esc(n.depende))}${fila(TX.sitio, n.url ? `<a class="enlace" href="${esc(n.url)}" rel="noopener">${esc(n.url.replace(/^https?:\/\//, ""))}</a>` : "")}</dl>`;
+      h += `<h3>${TX.publica(a.length)}</h3><ul>${a.map(x => `<li>${ir(x.a)}</li>`).join("")}</ul>`;
+      h += `<h3>${TX.usanSusDatos(fichas.length)}</h3><ul>${ordenados(fichas).map(x => `<li>${ir(x.id)}</li>`).join("")}</ul>`;
     } else if (n.tipo === "conjunto") {
       const d = n.descarga;
-      h += `<dl>${fila("Lo publica", n.fuente ? ir(n.fuente) : "")}${fila("Archivo", `<code>${esc(n.ruta)}</code>`)}${fila("Dirección de descarga", !n.url ? "" : /[{}]|\.\.\.|AAAA/.test(n.url)
-        ? `<code>${esc(n.url)}</code><span class="rx-nota">La dirección cambia con cada edición: el programa la arma o la busca en la página del organismo.</span>`
+      h += `<dl>${fila(TX.loPublica, n.fuente ? ir(n.fuente) : "")}${fila(TX.archivo, `<code>${esc(n.ruta)}</code>`)}${fila(TX.direccion, !n.url ? "" : /[{}]|\.\.\.|AAAA/.test(n.url)
+        ? `<code>${esc(n.url)}</code><span class="rx-nota">${esc(TX.direccionCambia)}</span>`
         : `<a class="enlace" href="${esc(n.url)}" rel="noopener">${esc(n.url)}</a>`)}`
-        + `${fila("Cómo llega", esc(n.origen))}${fila("Última descarga", d ? esc(fecha(d.fecha)) + (d.estado === "ok" ? ", se bajó bien" : ", falló: el sitio usa el archivo anterior") : "")}`
-        + `${fila("Dónde lo baja o lo arma el sitio", ev(n.evidencia))}</dl>`;
-      h += `<h3>Alimenta ${a.length === 1 ? "una ficha" : a.length + " fichas"}</h3><ul>${a.map(x => `<li>${ir(x.a)}${x.evidencia.map(ev).join("")}</li>`).join("")}</ul>`;
+        + `${fila(TX.comoLlega, esc(n.origen))}${fila(TX.ultimaDescarga, d ? esc(fecha(d.fecha)) + (d.estado === "ok" ? TX.bajoBien : TX.bajoMal) : "")}`
+        + `${fila(TX.dondeLoBaja, ev(n.evidencia))}</dl>`;
+      h += `<h3>${TX.alimenta(a.length)}</h3><ul>${a.map(x => `<li>${ir(x.a)}${x.evidencia.map(ev).join("")}</li>`).join("")}</ul>`;
     } else {
-      h += `<dl>${fila("Sección", n.seccion ? `<a class="enlace" href="${esc(n.seccion)}">${esc(n.seccion_nombre || n.seccion)}</a>` : "")}`
-        + `${fila("Fuente, como figura en la ficha", esc(n.fuente_texto))}${fila("Frecuencia", esc(n.frecuencia))}`
-        + `${fila("Unidad", esc(n.unidad.join(", ")))}${fila("Período de la tabla", esc(n.periodo))}${fila("Cobertura", esc(n.cobertura))}`
-        + `${fila("Nota de la ficha", esc(n.nota))}</dl>`;
+      h += `<dl>${fila(TX.seccion, n.seccion ? `<a class="enlace" href="${esc(n.url.split("#")[0])}"${idioma(n.url)}>${esc(n.seccion_nombre || n.seccion)}</a>` : "")}`
+        + `${fila(TX.fuente, esc(n.fuente_texto))}${fila(TX.frecuencia, esc(n.frecuencia))}`
+        + `${fila(TX.unidad, esc(n.unidad.join(", ")))}${fila(TX.periodo, esc(n.periodo))}${fila(TX.cobertura, esc(n.cobertura))}`
+        + `${fila(TX.nota, esc(n.nota))}</dl>`;
       const arch = de.filter(x => x.tipo === "alimenta"), calc = de.filter(x => x.tipo === "calcula"), usa = a.filter(x => x.tipo === "calcula");
-      h += `<h3>De dónde salen sus datos</h3><ul>${arch.map(x => { const c = porId.get(x.de); return `<li>${ir(x.de)}${c.fuente && porId.has(c.fuente) ? `<p class="rx-nota">Lo publica ${ir(c.fuente)}</p>` : ""}${x.evidencia.map(ev).join("")}</li>`; }).join("")}</ul>`;
-      if (calc.length) h += `<h3>Se calcula a partir de</h3><ul>${calc.map(x => `<li>${ir(x.de)}${x.evidencia.map(ev).join("")}</li>`).join("")}</ul>`;
-      if (usa.length) h += `<h3>Se usa para calcular</h3><ul>${usa.map(x => `<li>${ir(x.a)}</li>`).join("")}</ul>`;
-      h += `<div class="rx-acciones">${n.url ? `<a class="boton principal chico" href="${esc(n.url)}">Abrir la ficha</a>` : ""}`
-        + n.csv.map(c => `<a class="boton chico" href="${esc(c)}" download>Descargar ${esc(String(c).replace(/^datos\//, ""))}</a>`).join("") + "</div>";
+      h += `<h3>${TX.deDondeSalen}</h3><ul>${arch.map(x => { const c = porId.get(x.de); return `<li>${ir(x.de)}${c.fuente && porId.has(c.fuente) ? `<p class="rx-nota">${TX.loPublica} ${ir(c.fuente)}</p>` : ""}${x.evidencia.map(ev).join("")}</li>`; }).join("")}</ul>`;
+      if (calc.length) h += `<h3>${TX.seCalcula}</h3><ul>${calc.map(x => `<li>${ir(x.de)}${x.evidencia.map(ev).join("")}</li>`).join("")}</ul>`;
+      if (usa.length) h += `<h3>${TX.seUsa}</h3><ul>${usa.map(x => `<li>${ir(x.a)}</li>`).join("")}</ul>`;
+      h += `<div class="rx-acciones">${n.url ? `<a class="boton principal chico" href="${esc(n.url)}"${idioma(n.url)}>${TX.abrir}</a>` : ""}`
+        + n.csv.map(c => `<a class="boton chico" href="${esc(RAIZ + c)}" download>${esc(TX.descargar(String(c).replace(/^datos\//, "")))}</a>`).join("") + "</div>";
     }
     cuerpo.innerHTML = h;
   }
@@ -401,7 +438,7 @@
   function llenarFiltros() {
     const tema = $("rx-tema"), org = $("rx-fuente");
     for (const [id, t] of D.secciones) tema.add(new Option(t, id));
-    for (const n of N.filter(x => x.tipo === "fuente").sort((a, b) => a.nombre.localeCompare(b.nombre, "es")))
+    for (const n of N.filter(x => x.tipo === "fuente").sort(porNombre))
       org.add(new Option(conSigla(n) ? `${n.nombre} (${n.sigla})` : n.nombre, n.id));
     tema.value = D.secciones.some(s => s[0] === E.tema) ? E.tema : (E.tema = "");
     org.value = porId.has(E.fuente) ? E.fuente : (E.fuente = "");
@@ -432,7 +469,7 @@
     buscar();
     const q = sinTildes(E.q), rango = {indicador: 0, fuente: 1, conjunto: 2};
     const empieza = n => sinTildes(n.nombre).startsWith(q) || sinTildes(n.sigla).startsWith(q) ? 0 : 1;
-    const r = visibles.filter(coincide).sort((a, b) => empieza(a) - empieza(b) || rango[a.tipo] - rango[b.tipo] || a.nombre.localeCompare(b.nombre, "es"));
+    const r = visibles.filter(coincide).sort((a, b) => empieza(a) - empieza(b) || rango[a.tipo] - rango[b.tipo] || porNombre(a, b));
     if (E.q && r.length) { elegir(r[0].id); centrar(); }
   });
 
@@ -472,7 +509,7 @@
     else if (e.key === "Home") i = 0;
     else if (e.key === "End") i = orden.length - 1;
     else if (e.key === "Enter" || e.key === " ") { if (E.foco) elegir(E.foco, false); e.preventDefault(); return; }
-    else if (e.key === "Escape") { if (E.elegido) { elegir(null, false); anunciar("Sin elegir."); e.preventDefault(); } return; }
+    else if (e.key === "Escape") { if (E.elegido) { elegir(null, false); anunciar(TX.sinElegir); e.preventDefault(); } return; }
     else if (e.key === "+" || e.key === "=") { zoomPor(1.5); return; }
     else if (e.key === "-") { zoomPor(1 / 1.5); return; }
     else if (e.key === "0") { svg.call(zoom.transform, inicial); return; }
@@ -480,12 +517,12 @@
     e.preventDefault();
     E.foco = orden[Math.max(0, i)].id;
     const n = porId.get(E.foco);
-    anunciar(`${TIPO_NOMBRE[n.tipo]}: ${n.nombre}. ${i + 1} de ${orden.length}.`);
+    anunciar(TX.foco(n.tipo, n.nombre, i + 1, orden.length));
     resaltar();
     centrar(true);
   });
 
-  const ordenados = lista => lista.slice().sort((a, b) => TIPO_ORDEN[a.tipo] - TIPO_ORDEN[b.tipo] || a.nombre.localeCompare(b.nombre, "es"));
+  const ordenados = lista => lista.slice().sort((a, b) => TIPO_ORDEN[a.tipo] - TIPO_ORDEN[b.tipo] || porNombre(a, b));
 
   // ---------- tabla: lo mismo que el grafo, en filas ----------
   // de a 30 filas (auditoría de UX del 22 de octubre de 2026, pedido del autor): con las 341 a la vista, en el celular, donde la tabla es
@@ -496,19 +533,19 @@
   function dibujarTabla(v, reiniciar = true) {
     const vis = new Set(v.nodos.map(n => n.id));
     const boton = id => { const n = porId.get(id); return `<button type="button" class="enlace" data-ir="${esc(id)}">${esc(n.tipo === "fuente" ? (n.sigla || n.nombre) : n.nombre)}</button>`; };
-    const lista = arr => arr.length ? `<ul class="rx-rel">${arr.map(x => `<li>${x}</li>`).join("")}</ul>` : '<span aria-hidden="true">—</span><span class="rx-oculto">ninguna</span>';
+    const lista = arr => arr.length ? `<ul class="rx-rel">${arr.map(x => `<li>${x}</li>`).join("")}</ul>` : '<span aria-hidden="true">—</span><span class="rx-oculto">' + TX.ninguna + "</span>";
     const tema = n => [...n._temas].map(t => (D.secciones.find(s => s[0] === t) || [, t])[1]).join(", ");
     const filas = ordenados(v.nodos.filter(coincide)), i = E.elegido ? filas.findIndex(n => n.id === E.elegido) : -1;
     if (reiniciar) topeFilas = PASO_FILAS;
     if (i >= topeFilas) topeFilas = Math.ceil((i + 1) / PASO_FILAS) * PASO_FILAS;
     const resto = filas.length - Math.min(filas.length, topeFilas);
     $("rx-mas-filas").hidden = resto <= 0;
-    $("rx-mas-filas").textContent = resto <= 0 ? "" : resto === 1 ? "Mostrar la última fila" : resto <= PASO_FILAS ? `Mostrar las ${resto} filas que quedan` : `Mostrar ${PASO_FILAS} filas más (quedan ${resto})`;
+    $("rx-mas-filas").textContent = resto <= 0 ? "" : resto === 1 ? TX.ultimaFila : resto <= PASO_FILAS ? TX.filasQueQuedan(resto) : TX.masFilas(PASO_FILAS, resto);
     $("rx-filas").innerHTML = filas.slice(0, topeFilas).map(n => `<tr data-id="${esc(n.id)}">
-      <td data-col="Tipo"><span><svg viewBox="-8 -8 16 16" aria-hidden="true">${ICONO[n.tipo]}</svg>${TIPO_NOMBRE[n.tipo]}</span></td>
-      <th scope="row" data-col="Nombre">${boton(n.id)}</th><td data-col="Tema">${esc(tema(n)) || '<span aria-hidden="true">—</span>'}</td>
-      <td data-col="Viene de">${lista(entra.get(n.id).filter(a => vis.has(a.de)).map(a => boton(a.de) + (a.tipo === "calcula" ? " (esta ficha se calcula a partir de ella)" : "")))}</td>
-      <td data-col="Lleva a">${lista(sale.get(n.id).filter(a => vis.has(a.a)).map(a => boton(a.a) + (a.tipo === "calcula" ? " (se calcula a partir de esta ficha)" : "")))}</td></tr>`).join("");
+      <td data-col="${TX.colTipo}"><span><svg viewBox="-8 -8 16 16" aria-hidden="true">${ICONO[n.tipo]}</svg>${TIPO_NOMBRE[n.tipo]}</span></td>
+      <th scope="row" data-col="${TX.colNombre}">${boton(n.id)}</th><td data-col="${TX.colTema}">${esc(tema(n)) || '<span aria-hidden="true">—</span>'}</td>
+      <td data-col="${TX.colViene}">${lista(entra.get(n.id).filter(a => vis.has(a.de)).map(a => boton(a.de) + (a.tipo === "calcula" ? TX.calculadaDeElla : "")))}</td>
+      <td data-col="${TX.colLleva}">${lista(sale.get(n.id).filter(a => vis.has(a.a)).map(a => boton(a.a) + (a.tipo === "calcula" ? TX.calculadaDeEsta : "")))}</td></tr>`).join("");
     resaltar();
   }
   $("rx-filas").addEventListener("click", e => {
@@ -546,7 +583,7 @@
   });
   document.querySelectorAll(".rx-tipo").forEach(b => b.addEventListener("click", () => {
     const t = b.dataset.tipo, si = b.getAttribute("aria-pressed") !== "true";
-    if (!si && E.tipos.size === 1) { anunciar("Tiene que quedar al menos un tipo a la vista."); return; }
+    if (!si && E.tipos.size === 1) { anunciar(TX.unTipo); return; }
     b.setAttribute("aria-pressed", si);
     si ? E.tipos.add(t) : E.tipos.delete(t);
     document.querySelectorAll(".rx-tipo").forEach(x => x.setAttribute("aria-disabled", E.tipos.size === 1 && x.getAttribute("aria-pressed") === "true"));
