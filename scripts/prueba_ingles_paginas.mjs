@@ -673,6 +673,19 @@ for (const pid of PAGS) {
     // los jueces de cada Corte, que ingles.py no manda a traducir, y dos apellidos que se parecen a una palabra en castellano
     if (pid === "gobiernos") { ["De Riz", "O'Donnell"].forEach(x => lugares.add(x));
       Object.values(JSON.parse(readFileSync(join(SITIO, "datos", "gobiernos.json"), "utf8")).g).forEach(g => (g.est?.cor?.j || []).forEach(([n]) => lugares.add(n.normalize("NFC")))); }
+    // Elecciones por mesa: las listas, las fuerzas y los lugares que quedan con su nombre (scripts/prueba_mesas.py los controla uno por uno)
+    // y lo que sus notas citan en castellano (títulos, organismos y personas: scripts/en/mesas_citas.txt). Un nombre de una o dos letras ("Fe") vale
+    // solo como palabra entera, y los barrios de una comuna y el nombre de una circunscripción van también sueltos, porque el inglés escribe "and" y "Constituency"
+    if (pid === "mesas") { for (const f of ["nombres", "citas"]) readFileSync(fileURLToPath(new URL(`./en/mesas_${f}.txt`, import.meta.url)), "utf8").split(/\r?\n/)
+      .filter(l => l && !/^[#[]/.test(l)).forEach(l => { const x = l.normalize("NFC"); if (x.length < 3) SIGLAS.add(x); else lugares.add(x); });
+      // cada partido de los que llevaron los mismos candidatos ("A, con B, C y D"), que el inglés une con "with" y "and"
+      for (const e of JSON.parse(readFileSync(join(SITIO, "datos", "mesas", "indice.json"), "utf8")).elecciones)
+        filasCsv(readFileSync(join(SITIO, "datos", "mesas", e.id, "pais.csv"), "utf8")).flat().filter(x => x.includes(", con ")).forEach(x => {
+          const [a, ...r] = x.normalize("NFC").split(", con "), l = r.join(", con ").split(", "), u = l.pop(), i = u.lastIndexOf(" y ");
+          [a, ...l, u, ...(i < 0 ? [] : [u.slice(0, i), u.slice(i + 3)])].forEach(z => z.length > 2 && lugares.add(z)); });
+      for (const e of ["1983-general-presidente", "2009-general-diputados"]) filasCsv(readFileSync(join(SITIO, "datos", "mesas", e, "02.csv"), "utf8")).forEach(f => f[1]?.includes(" · ")
+        && f[1].split(" · ")[1].split(/, | y /).forEach(x => x.length > 2 && lugares.add(x.normalize("NFC"))));
+      lugares.add("Comuna"); }
     if (pid === "migracion-interna") ["Sgo. del Estero", "T. del Fuego", "partidos", "comunas"].forEach(x => lugares.add(x));
     // Rutas comerciales: los puertos y los pasos argentinos, y los departamentos y las provincias de la cosecha, que quedan con su nombre
     if (pid === "rutas") {
@@ -687,12 +700,16 @@ for (const pid of PAGS) {
   // Gobiernos: los nombres propios dentro de una oración ("Benito María de la Mata Linares", "Río de la Plata", "La Nación"), los términos que quedan en
   // castellano con su explicación al lado y las direcciones de las fuentes. Una frase en castellano no se tapa: sus otras palabras quedan a la vista
   const PROPIO = /\p{Lu}[\p{L}.]*(?: (?:de|del|la|las|los|el|y))+ \p{Lu}[\p{L}.]*|(?<!\p{L})(?:El|La|Las|Los) \p{Lu}\p{L}+|\p{Lu}\p{L}*ñ\p{L}*|de facto|“suma del poder público|“?[Pp]liego de providencia|“juicio de residencia|mariscal de campo|salario mínimo, vital y móvil|“ley de lemas|17 de Octubre|“Las ideas políticas|“Breve historia de la Argentina/gu;
-  const sinPropios = s => { if (pid !== "gobiernos") return s; let t = s.replace(/\u00a0/g, " "), a; do { a = t; t = t.replace(PROPIO, "X"); } while (t !== a); return t; };
+  // (un circuito electoral se llama "13O": la letra no es la palabra "o")
+  const sinPropios = s => { if (pid === "mesas") return s.replace(/\bCircuit \d+\p{L}+(?!\p{L})/gu, "Circuit"); if (pid !== "gobiernos") return s; let t = s.replace(/\u00a0/g, " "), a; do { a = t; t = t.replace(PROPIO, "X"); } while (t !== a); return t; };
   // y ningún texto castellano de gobiernos.json que tenga su inglés puede quedar dentro de una frase, salvo los que el inglés cita ("Cordobazo, the
   // uprising in Córdoba") y los de una sola palabra, que pueden ser parte de un nombre propio ("Casa de Gobierno"): agarra lo que PROPIO deja pasar ("Batalla de Caseros")
   const SIN_TRADUCIR = new Map(); if (pid === "gobiernos") (function mira(o) {
     if (typeof o === "string") { const en = TEXTOS.datos[o]; if (en && o.includes(" ") && !en.includes(o)) SIN_TRADUCIR.set(o, new RegExp(`(?<!\\p{L})${o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u")); }
     else if (o && typeof o === "object") Object.values(o).forEach(mira); })(JSON.parse(readFileSync(join(SITIO, "datos", "gobiernos.json"), "utf8")));
+  // lo mismo en Elecciones por mesa, con las notas y las fuentes de sus datos
+  const DE_MESAS = pid === "mesas" ? readFileSync(join(SITIO, "en", "partes", "mesas.js"), "utf8") : "";
+  if (pid === "mesas") Object.entries(TEXTOS.datos).forEach(([o, en]) => { if (o.includes(" ") && !en.includes(o) && !lugares.has(o) && DE_MESAS.includes(JSON.stringify(o))) SIN_TRADUCIR.set(o, new RegExp(`(?<!\\p{L})${o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u")); });
   const sinTraducir = s => { const t = s.replace(/\u00a0/g, " "); for (const [k, re] of SIN_TRADUCIR) if (t.includes(k) && re.test(t)) return k; return null; };
   const esDireccion = s => pid === "gobiernos" && /^[\w-]+(\.[\w-]+)+\//.test(s);
   // el Catálogo: los nombres de los archivos, y los de un registro y una revista que van en castellano dentro de su fuente
@@ -722,7 +739,8 @@ for (const pid of PAGS) {
   const plano = t => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const LUGARES_MIN = LUGARES.map(plano);
   // sin mirar mayúsculas ni tildes solo los nombres largos: un código de tres letras ("CON", "SAL") taparía palabras en castellano
-  const sinMayus = (t, l) => { const tl = plano(t); if (!tl.includes(l) || tl.length !== t.length) return t;
+  let ultimo = null, ultimoPlano = "";
+  const sinMayus = (t, l) => { if (t !== ultimo) { ultimo = t; ultimoPlano = plano(t); } const tl = ultimoPlano; if (!tl.includes(l) || tl.length !== t.length) return t;
     let out = "", k = 0, j; while ((j = tl.indexOf(l, k)) >= 0) { out += t.slice(k, j) + " "; k = j + l.length; } return out + t.slice(k); };
   const sinLugares = s => LUGARES.reduce((t, l, i) => l.length >= 8 && l.includes(" ") ? sinMayus(t, LUGARES_MIN[i])
     : t.includes(l) ? t.split(l).join(" ") : t, s.replace(/\u00a0/g, " "));

@@ -202,6 +202,26 @@ await p.ir(BASE + "mesas.html", 1800);
 r = await p.eval(MS); caso("Mapa sin D3: las tablas quedan", /Milei - Villarruel/.test(r), r.slice(0, 80));
 caso("Mapa sin D3: no se ve", await p.eval(`document.getElementById("ms-mapa").hidden`));
 FALLAR = [];
+// Elecciones por mesa en inglés (30 de diciembre de 2026): cada aviso, en inglés, lo demás queda, y sin sus textos en inglés, el aviso y nada a medio armar en castellano
+const castellano = t => /[¿¡]|(?<!\p{L})(datos|tabla|según|mapa|elección|resultados|provincia|bajar|cargar|votos|jurisdicción)(?!\p{L})/iu.test(t), VISTO = `document.getElementById("ms").innerText`;
+for (const [que, f, dir, dice] of [["sin su índice", "mesas/indice.json", "", /The list of elections could not be loaded/], ["sin la tabla de la elección", "2023-segunda-presidente/pais.csv", "", /The table for this election could not be downloaded/],
+  ["sin la historia", "circuitos/06.csv", "?p=06&s=61", /^(?=[^]*This section's history could not be downloaded)[^]*La Matanza/], ["sin los polígonos del mapa", "mesas/geo/", "", /^(?=[^]*The map could not be drawn)[^]*Milei - Villarruel/],
+  ["sin el padrón del exterior", "mesas/exterior/", "", /^(?=[^]*The voter roll for Argentines abroad could not be downloaded)[^]*Milei - Villarruel/]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "en/mesas.html" + dir, 1800); await p.recorrer();
+  r = sinNbsp(await p.eval(VISTO)); caso(`Mesas en inglés ${que}: aviso en inglés`, dice.test(r) && !castellano(r), r.slice(0, 300));
+}
+CORTAR = ["2023-general-presidente/14.csv"]; FALLAR = [];
+await p.ir(BASE + "en/mesas.html?e=2023-general-presidente&p=14", 1500);
+r = sinNbsp(await p.eval(MS)); caso("Mesas en inglés con una tabla cortada: aviso, no números de menos", /could not be downloaded/.test(r) && !castellano(r), r.slice(0, 200));
+CORTAR = [];
+await p.eval(`document.getElementById("ms-reintentar").click()`); await espera(1200);
+r = await p.eval(`document.getElementById("ms-titulo")?.textContent`); caso("Mesas en inglés: al volver a intentar, la provincia", r === "Córdoba", r);
+FALLAR = ["/en/partes/mesas.js"];
+await p.ir(BASE + "en/mesas.html", 1500);
+r = JSON.parse(await p.eval(`JSON.stringify({aviso: document.getElementById("ms-falla").hidden ? "" : document.getElementById("ms-falla").innerText, resto: ${VISTO}})`));
+caso("Mesas en inglés sin sus textos en inglés: aviso en inglés", /^The tool could not be loaded/.test(r.aviso) && !castellano(r.resto), JSON.stringify(r).slice(0, 300));
+FALLAR = [];
 // Rutas comerciales (23 de noviembre de 2026, rediseño del 24 de noviembre): sin sus datos lo dice, y sin el mapa del mundo o sin MapLibre quedan las
 // tarjetas y la frase, con el aviso de que el mapa no se puede dibujar
 const RT = `JSON.stringify({dest: document.querySelectorAll("#rt-destinos button").length, falla: !document.getElementById("rt-falla").hidden,
