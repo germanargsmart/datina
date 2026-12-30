@@ -17,12 +17,14 @@
 // fuente, scripts/prueba_ingles.py. El Explorador de relaciones no usa
 // datina.js y tiene su propio recorrido (scripts/recorrido_relaciones.mjs). Unos 2 minutos por página. Uso: node scripts/prueba_ingles_paginas.mjs [página...]
 // Node 22 o más y Google Chrome (otra ruta: variable CHROME). Termina con 1 si algo falla.
+import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
 import { HERRAMIENTAS_ENCUESTAS, recorrerEncuestas } from "./recorrido_encuestas.mjs";
+import { paridad, recorrerArticulo, respuestas, servir } from "./recorrido_articulos.mjs";
 import { compararRelaciones, recorrerRelaciones } from "./recorrido_relaciones.mjs";
 import { HERRAMIENTAS_TABLERO, IGUAL_TABLERO, recorrerTablero } from "./recorrido_tableros.mjs";
 
@@ -36,7 +38,7 @@ const filasCsv = t => t.split(/\r?\n/).filter(Boolean).map(l => [...l.matchAll(/
 // Antártida y las Malvinas, y Chaco, la que revisa la prueba de páginas). Las copias no están en "paginas": usan la entrada de "provincia"
 const COPIAS_PROV = ["provincia-caba", "provincia-tierra-del-fuego", "provincia-chaco"];
 const TODAS = Object.keys(TEXTOS.paginas).concat("provincia" in TEXTOS.paginas ? COPIAS_PROV : []);
-// --parte 2/5: una de cinco partes que no se pisan y entre todas suman todas las páginas (pruebas.yml las corre a la vez, desde el 28 de
+// --parte 2/5: una de varias partes que no se pisan y entre todas suman todas las páginas (pruebas.yml las corre a la vez, desde el 28 de
 // diciembre de 2026). Van de la que más fichas tiene a la que menos, repartidas de a una, para que ninguna parte se lleve todas las largas
 const parteDe = arg => {
   const m = /^(\d+)\/(\d+)$/.exec(arg || ""), k = m && +m[1], n = m && +m[2];
@@ -541,7 +543,7 @@ const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANS
   "Final", "no"]);
 // nombres propios y términos en castellano que el inglés usa a propósito (con su explicación al lado). El atajo de la lupa (Ctrl K) es
 // el mismo en los dos idiomas: queda afuera con .lupa-atajo
-const PROPIOS = ["Carmen de Patagones", "TAC, Belgrano", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
+const PROPIOS = ["¿Cómo Votó?", "Carmen de Patagones", "TAC, Belgrano", "prestación por desempleo", "Santiago-La Banda", "San Nicolás-V. Const.", "Viedma-Patagones", "La Plata",
   "La Banda", "La Rioja", "La Pampa", "Mar del Plata", "Comodoro Rivadavia", "de facto", "de jure", "De jure", "Greater Buenos Aires suburbs", "Greater BA suburbs",
   // Salud: el nombre del centro de las líneas de ayuda y el del informe de los médicos, con su traducción al lado
   "Centro de Asistencia al Suicida", "Médicos activos en Argentina",
@@ -569,6 +571,10 @@ const PROPIOS = ["Carmen de Patagones", "TAC, Belgrano", "prestación por desemp
   "Río Cullen", "Cañadón Alfa"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
+// los artículos, con su propio servidor (cambia los datos de cada escenario)
+const servArt = PAGS.some(x => x.startsWith("a-")) ? servir(SITIO, fallidos) : null;
+if (servArt) await new Promise(r => servArt.listen(0, "127.0.0.1", r));
+const BART = servArt && `http://127.0.0.1:${servArt.address().port}/`;
 for (const pid of PAGS) {
   const t0 = Date.now();
   // el Explorador de relaciones no usa datina.js: ni lupa, ni provincia, ni fichas. Tiene su propio recorrido, con el diagrama, la tabla y el detalle de
@@ -629,7 +635,7 @@ for (const pid of PAGS) {
     filasL.forEach(f => f[cabL.indexOf("puesto")] && lugares.add(f[cabL.indexOf("empresa")].normalize("NFC")));
   }
   // y los nombres de los departamentos del mapa (departamentos.topo.json: "1° de Mayo", "Antártida Argentina")
-  if (pid === "provincia" || pid.startsWith("provincia-") || pid === "departamentos") {
+  if (pid === "provincia" || pid.startsWith("provincia-") || ["departamentos", "a-empleo-mujeres", "a-migracion-interna"].includes(pid)) {
     const topo = JSON.parse(readFileSync(join(SITIO, "datos", "departamentos.topo.json"), "utf8"));
     Object.values(topo.objects).forEach(o => (o.geometries || []).forEach(g => Object.values(g.properties || {}).forEach(v => typeof v === "string" && /\p{L}/u.test(v) && v.length > 2 && lugares.add(v.normalize("NFC")))));
   }
@@ -655,6 +661,10 @@ for (const pid of PAGS) {
   // Deportes: los nombres de las personas y de los clubes, uno por uno (en las tablas van juntos, "Arturo Kenny · Guillermo Naylor"), los de los goles
   // y las asistencias de los Mundiales, que ninguna ficha ofrece en su pie, los de quienes tienen un apodo en la fuente, los clubes del historial y
   // los nombres cortos de los gráficos
+  // el salario real: los presidentes que marca su gráfico, por el apellido
+  if (pid === "a-salario-real") for (const g of RESUMEN.economia.salarios.gobiernos) lugares.add(g.corto);
+  // la fórmula más votada: los candidatos, por el apellido, y las alianzas que quedan con su nombre
+  if (pid === "a-ganador-provincias") ["Cambiemos", "Juntos por el Cambio", ...RESUMEN.elecciones.flatMap(e => [e.ganador, ...Object.values(e.gan_prov || {})])].forEach(x => x && lugares.add(x));
   const INICIALES = new Set();
   if (pid === "deportes") {
     for (const l of [...lugares]) if (l.includes(" · ")) l.split(" · ").forEach(x => lugares.add(x.replace(/ \(no jugó\)$/, "")));
@@ -809,10 +819,21 @@ for (const pid of PAGS) {
         problemas.push(`${pid}: ${id}, ${k}: las cifras no son las mismas (solo en castellano: ${sa.slice(0, 8).join(" ") || "-"}; solo en inglés: ${sb.slice(0, 8).join(" ") || "-"}; ${a.length} y ${b.length} cifras)${L < 0 ? "" : `, por ejemplo: «${String(c[k][L]).slice(0, 160)}» y «${String(e[k][L]).slice(0, 160)}»`}`); }
     }
   }
+  // un artículo: además, sus dos versiones párrafo por párrafo, con los datos de hoy y con los cambios de datos que hacen salir las frases que hoy no se ven
+  // (ESCENARIOS en scripts/recorrido_articulos.mjs), y sus respuestas, iguales a las de su tarjeta en la página Artículos
+  if (pid.startsWith("a-")) {
+    const [x, y] = [await recorrerArticulo(p, BART, pid), await recorrerArticulo(p, BART + "en/", pid)];
+    problemas.push(...paridad(pid, x, y, {soloEs: ES_SOLO, nombres: [...LUGARES, "¿Cómo Votó?"]}));
+    const rx = respuestas(x), ry = respuestas(y, x);
+    if (Object.values(rx).some(l => !l.length)) problemas.push(`${pid}: un estado sin su respuesta`);
+    const tarjetas = JSON.parse(execFileSync(process.env.PYTHON || (process.platform === "win32" ? "python" : "python3"), [fileURLToPath(new URL("./ingles_listas.py", import.meta.url)), "--respuestas"], {input: JSON.stringify(rx), encoding: "utf8"}));
+    for (const k of Object.keys(rx)) tarjetas[k].forEach((t, i) => { if (t !== ry[k][i]) problemas.push(`${pid} (${k}): la respuesta no es la de su tarjeta: «${ry[k][i]}» y «${t}»`); });
+    console.log(`${pid}: ${Object.keys(x).length} estados iguales en los dos idiomas`);
+  }
   console.log(`${pid}: ${en.vistos.size + enProv.vistos.size} textos en inglés, ${Object.keys(en.cifras).length} fichas con sus cifras, ${Math.round((Date.now() - t0) / 1000)} s`);
 }
 fallidos.forEach(f => problemas.push(`pedido fallido: ${f}`));
-await ch.cerrar(); servidor.close();
+await ch.cerrar(); servidor.close(); servArt?.close();
 const unicos = [...new Set(problemas)];
 if (unicos.length) {
   console.log(`\n${unicos.length} problemas en las páginas en inglés:\n` + unicos.slice(0, +(process.env.MOSTRAR || 80)).map(x => "  " + x).join("\n"));

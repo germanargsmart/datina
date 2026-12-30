@@ -571,7 +571,7 @@
         ],
         [
           "2d18b8c5",
-          "Is there more poverty in the provincial capitals with more unemployment or fewer jobs?"
+          "Is there more poverty in the provincial capitals with higher unemployment or lower employment?"
         ]
       ]
     },
@@ -778,7 +778,7 @@
         ],
         [
           "0fb46193",
-          "First, the national government's accounts: how much revenue it takes in, what it spends on and whether it runs a surplus or a deficit, as a share of GDP. Then, how much each national tax brings in and how much the national government owes. For the provinces, how many positions their administrations have, how much they collect in their own taxes and what their finances look like: how much of their revenue they raise on their own, whether they run a surplus or a deficit and how much they spend on payroll, how much they receive through federal revenue sharing and how much they owe. Two pages in Spanish cover related data: the national government's non-automatic transfers to the provinces are in"
+          "First, the national government's accounts: how much revenue it takes in, what it spends on and whether it runs a surplus or a deficit, as a share of GDP. Then, how much each national tax brings in and how much the national government owes. For the provinces, how many positions their administrations have, how much they collect in their own taxes and what their finances look like: how much of their revenue they raise on their own, whether they run a surplus or a deficit and how much they spend on payroll, how much they receive through federal revenue sharing and how much they owe. The national government's non-automatic transfers to the provinces are in"
         ],
         [
           "9a8d03a0",
@@ -1753,6 +1753,7 @@
         "cruces"
       ],
       "partes_en": [
+        "indicadores",
         "cruces"
       ],
       "js": [
@@ -2349,7 +2350,7 @@
     "articulos": {
       "titulo": "Articles",
       "titulo_google": "Data stories about Argentina and its provinces | Datina",
-      "descripcion": "Articles: What do the figures show when you put them together? The short answer of each Datina article, in English. The full articles are in Spanish.",
+      "descripcion": "Articles: What do the figures show when you put them together? The question each Datina article asks, with a short answer.",
       "fichas": [],
       "tablas": [],
       "resumen": [],
@@ -2379,7 +2380,7 @@
         ],
         [
           "ff3b3778",
-          "Each article answers a question with public data: it compares the 24 jurisdictions or the 24 provincial capitals, follows nationwide series over time or explains how something works, such as coparticipación, Argentina's federal revenue sharing. It says what it found, where the data comes from and what cannot be concluded. The figures change when each source is updated. The articles are in Spanish. This page gives the question and the short answer of each one in English."
+          "Each article answers a question with public data: it compares the 24 jurisdictions or their capitals, follows nationwide series over time or explains how something works, such as coparticipación, Argentina's federal revenue sharing. It says what it found, where the data comes from and what cannot be concluded. The figures change when each source is updated. This page lists each article's question and a short answer."
         ],
         [
           "f8216f8d",
@@ -2463,7 +2464,7 @@
         ],
         [
           "9993730a",
-          "Which ticket got the most votes in each province in each first and second round of the presidential elections since 1983, which provinces voted most often like the country as a whole, what share of the vote each ticket won with, in how many provinces, and how many people voted."
+          "Which ticket received the most votes in each province in every first round and runoff of the presidential elections since 1983, which provinces matched the national result most often, what share of the vote the ticket with the most votes nationwide received, in how many provinces it came first, and how many people voted."
         ],
         [
           "46d6ee92",
@@ -4279,6 +4280,414 @@
       "programas": [
         "relaciones"
       ]
+    },
+    "a-pobreza-desocupacion": {
+      "titulo": "Is there more poverty in the provincial capitals with higher unemployment or lower employment?",
+      "descripcion": "Is there more poverty in the provincial capitals with higher unemployment or lower employment? This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "capitales_eph",
+        "capitales_eph_res"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-pobreza-desocupacion"
+      ],
+      "textos": []
+    },
+    "a-exportaciones-empleo": {
+      "titulo": "Do the provinces that export the most per resident have more registered private-sector jobs?",
+      "descripcion": "Do the provinces that export the most per resident have more registered private-sector jobs? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-exportaciones-empleo"
+      ],
+      "textos": []
+    },
+    "a-alquiler-pobreza": {
+      "titulo": "Do more households rent in the provincial capitals with less poverty?",
+      "descripcion": "Do more households rent in the provincial capitals with less poverty? This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "capitales_eph",
+        "capitales_eph_res"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-alquiler-pobreza"
+      ],
+      "textos": []
+    },
+    "a-viviendas-alquiler": {
+      "titulo": "Do more households rent in the provincial capitals with more apartments?",
+      "descripcion": "Do more households rent in the provincial capitals with more apartments? This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "capitales"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-viviendas-alquiler"
+      ],
+      "textos": []
+    },
+    "a-atn-presupuesto": {
+      "titulo": "Do legislators from provinces that receive more National Treasury Contributions (ATN) vote for the budget more often?",
+      "descripcion": "Do legislators from provinces that receive more National Treasury Contributions (ATN) vote for the budget more often? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces",
+        "transferencias"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-atn-presupuesto"
+      ],
+      "textos": []
+    },
+    "a-cloacas-mortalidad": {
+      "titulo": "Do more babies die where fewer households have sewer connections?",
+      "descripcion": "Do more babies die where fewer households have sewer connections? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-cloacas-mortalidad"
+      ],
+      "textos": []
+    },
+    "a-cobertura-esperanza": {
+      "titulo": "Is life expectancy lower and teenage motherhood more common where fewer people have health insurance?",
+      "descripcion": "Is life expectancy lower and teenage motherhood more common where fewer people have health insurance? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-cobertura-esperanza"
+      ],
+      "textos": []
+    },
+    "a-internet-aprender": {
+      "titulo": "Do children learn more math in the provinces with more home internet?",
+      "descripcion": "Do children learn more math in the provinces with more home internet? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-internet-aprender"
+      ],
+      "textos": []
+    },
+    "a-inversion-aprender": {
+      "titulo": "Do children do better in math in the provinces that spend more per student?",
+      "descripcion": "Do children do better in math in the provinces that spend more per student? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-inversion-aprender"
+      ],
+      "textos": []
+    },
+    "a-salario-real": {
+      "titulo": "How much does a salary buy today compared with other years?",
+      "descripcion": "How much does a salary buy today compared with other years? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "economia.salarios",
+        "salarios"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-salario-real"
+      ],
+      "textos": []
+    },
+    "a-canasta-regiones": {
+      "titulo": "How much does a family need to earn to stay out of poverty in each region?",
+      "descripcion": "How much does a family need to earn to stay out of poverty in each region? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "economia.canasta",
+        "pobreza_aglomerados"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-canasta-regiones"
+      ],
+      "textos": []
+    },
+    "a-dolar-inversion": {
+      "titulo": "Is there more investment in construction when building is cheap in dollars?",
+      "descripcion": "Is there more investment in construction when building is cheap in dollars? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "dolar"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-dolar-inversion"
+      ],
+      "textos": []
+    },
+    "a-compras-dolares": {
+      "titulo": "How many dollars do people and companies buy each year?",
+      "descripcion": "How many dollars do people and companies buy each year? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "dolar"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-compras-dolares"
+      ],
+      "textos": []
+    },
+    "a-turismo-dolar": {
+      "titulo": "Do more tourists arrive and fewer residents travel abroad when the peso is weak?",
+      "descripcion": "Do more tourists arrive and fewer residents travel abroad when the peso is weak? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "turismo_dolar"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-turismo-dolar"
+      ],
+      "textos": []
+    },
+    "a-nafta-dolares": {
+      "titulo": "Does the price of gasoline in dollars follow the price of oil?",
+      "descripcion": "Does the price of gasoline in dollars follow the price of oil? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "nafta_dolares"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-nafta-dolares"
+      ],
+      "textos": []
+    },
+    "a-exportaciones-dolar": {
+      "titulo": "Does Argentina export more when the peso is weak?",
+      "descripcion": "Does Argentina export more when the peso is weak? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "exportaciones_dolar"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-exportaciones-dolar"
+      ],
+      "textos": []
+    },
+    "a-paises-ricos": {
+      "titulo": "How far has Argentina fallen behind the rich countries?",
+      "descripcion": "How far has Argentina fallen behind the rich countries? This article compares long-run historical estimates and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "maddison"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-paises-ricos"
+      ],
+      "textos": []
+    },
+    "a-empleo-mujeres": {
+      "titulo": "Where do women have the most jobs?",
+      "descripcion": "Where do women have the most jobs? This article compares provinces and departments using the national census and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "empleo_mujeres"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-empleo-mujeres"
+      ],
+      "textos": []
+    },
+    "a-nombres-provincias": {
+      "titulo": "What names do parents give their babies in each province?",
+      "descripcion": "What names do parents give their babies in each province? This article uses the national registry's lists of the most common names and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "curiosidades.nom_*",
+        "curiosidades.varon*",
+        "curiosidades.nena*",
+        "curiosidades.lionel_*"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-nombres-provincias"
+      ],
+      "textos": []
+    },
+    "a-vaca-muerta": {
+      "titulo": "How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it?",
+      "descripcion": "How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it? This article compares official well-by-well output and royalties and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "petroleo"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-vaca-muerta"
+      ],
+      "textos": []
+    },
+    "a-migracion-interna": {
+      "titulo": "Which provinces do people move to from other provinces?",
+      "descripcion": "Which provinces do people move to from other provinces? This article compares the 24 jurisdictions using the national census and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "migraciones"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-migracion-interna"
+      ],
+      "textos": []
+    },
+    "a-ganador-provincias": {
+      "titulo": "Which candidate won each province in each presidential election?",
+      "descripcion": "Which candidate won each province in each presidential election? This article compares official results since 1983 and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-ganador-provincias"
+      ],
+      "textos": []
+    },
+    "a-aportantes": {
+      "titulo": "How many workers pay into the pension system for each retirement benefit?",
+      "descripcion": "How many workers pay into the pension system for each retirement benefit? This article compares official yearly series and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "jubilaciones",
+        "haberes"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-aportantes"
+      ],
+      "textos": []
+    },
+    "a-madres-adolescentes": {
+      "titulo": "How much did teenage motherhood fall in each province?",
+      "descripcion": "How much did teenage motherhood fall in each province? This article compares vital statistics by province and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "nacimientos"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-madres-adolescentes"
+      ],
+      "textos": []
+    },
+    "a-peso-voto": {
+      "titulo": "How much does one resident's vote weigh in Congress, province by province?",
+      "descripcion": "How much does one resident's vote weigh in Congress, province by province? This article compares seats and population and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "transferencias"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-peso-voto"
+      ],
+      "textos": []
+    },
+    "a-coparticipacion": {
+      "titulo": "What is coparticipación, Argentina's federal revenue sharing, and how much does each province get?",
+      "descripcion": "What is coparticipación, Argentina's federal revenue sharing, and how much does each province get? This article compares the accounts of the 24 jurisdictions and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "coparticipacion",
+        "fiscal",
+        "transferencias"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-coparticipacion"
+      ],
+      "textos": []
     }
   },
   "js_comun": [
@@ -4760,7 +5169,7 @@
     ],
     "a-pobreza-desocupacion": [
       "2d18b8c5",
-      "Is there more poverty in the provincial capitals with more unemployment or fewer jobs?"
+      "Is there more poverty in the provincial capitals with higher unemployment or lower employment?"
     ],
     "a-salario-real": [
       "0380d946",
@@ -6040,6 +6449,10 @@
     "Transporte público y vehículos": "Public transit and vehicles",
     "Rutas": "Roads",
     "Trenes": "Trains",
+    "Artículo (en inglés)": "Article",
+    "Leer el artículo (en inglés)": "Read the article",
+    "Anterior (en castellano)": "Previous. In Spanish.",
+    "Siguiente (en castellano)": "Next. In Spanish.",
     "Grandes empresas": "Large companies"
   },
   "ui": {
@@ -6257,6 +6670,13 @@
     "Regresión múltiple: cómo se relaciona un indicador con varios a la vez. Es el análisis más técnico de los tres.": "Multiple regression: how one indicator is related to several at once. It is the most technical of the three analyses.",
     "Indicador a explicar": "Indicator to explain",
     "Variables explicativas, hasta cuatro": "Explanatory variables, up to four",
+    "En síntesis": "In brief",
+    "Qué medimos": "What we measured",
+    "Cómo leer un cruce": "How to read a correlation",
+    "Fuentes": "Sources",
+    "Fuentes y metodología": "Sources and methods",
+    "Límites de estos datos": "Limits of this data",
+    "No se pudo armar este artículo. Probá recargar la página.": "This article could not be loaded. Try reloading the page.",
     "Rubro": "Sector"
   },
   "columnas": {
@@ -8057,6 +8477,13 @@
       "consumo_unidad": "Unit of consumption"
     },
     "f-cruces": "f-indice",
+    "a-nombres-provincias": {
+      "nombre_de_nena": "Girls",
+      "nombre_de_varón": "Boys"
+    },
+    "a-ganador-provincias": {
+      "como_el_país": "Rounds matching the national result"
+    },
     "f-origen-cafe-yerba": {
       "producto": "Product",
       "lugar": "Department or country",
@@ -8229,6 +8656,13 @@
     "f-nombres": [
       "nombre",
       "mostrar"
+    ],
+    "a-nombres-provincias": [
+      "nombre_de_nena",
+      "nombre_de_varón"
+    ],
+    "a-ganador-provincias": [
+      "^\\d{4}_"
     ],
     "f-origen-cafe-yerba": [
       "lugar"
@@ -8558,6 +8992,14 @@
     [
       "bosque_ha_(\\d{4})",
       "Forests, $1 (hectares)"
+    ],
+    [
+      "(\\d{4})_segunda_vuelta",
+      "$1 runoff"
+    ],
+    [
+      "(\\d{4})_",
+      "$1"
     ]
   ],
   "valores": {

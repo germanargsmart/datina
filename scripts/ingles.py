@@ -33,6 +33,13 @@ class FallaIngles(Exception):
     """El inglés no se pudo armar. 03 decide si frena o sigue con el castellano."""
 
 
+class FallaArticulo(FallaIngles):
+    """El inglés de un solo artículo no se pudo armar: en la actualización automática queda en castellano, sin tirar abajo el resto (armar)."""
+    def __init__(self, aid, mensaje):
+        super().__init__(mensaje)
+        self.aid = aid
+
+
 MES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 MES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 ORD = {"primer": 1, "primero": 1, "segundo": 2, "tercer": 3, "tercero": 3, "cuarto": 4}
@@ -337,7 +344,46 @@ def _atrasos(atraso_es, atraso_en, frecuencia):
     return {atraso_es(i): atraso_en(i) for i in frecuencia if atraso_en(i)}
 
 
-def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, atraso_en, atraso_es, publicar=False, url_sitio="", codigos=None):
+# la página que se está armando: si algo falla en la de un artículo, la falla es de ese artículo
+_EN_CURSO = {"pid": None}
+# la línea con la que texto_en_html.mjs --en dice que lo único que falló son las páginas de estos artículos
+_CON_FALLA = re.compile(r"^ARTICULOS EN INGLES CON FALLA: (a-[\w -]+)$", re.M)
+
+
+def armar(paginas_es, cruda, resumen, sitio, *, escribir=None, **resto):
+    """Escribe sitio/en/ (_armar, abajo) y después su texto en el HTML: escribir() corre texto_en_html.mjs --en y devuelve (código de salida, lo que dijo).
+    Los artículos van uno por uno (30 de diciembre de 2026): cuáles están en inglés lo dice "paginas" de textos.json, y de ahí salen su tarjeta, sus enlaces, el
+    botón, hreflang, el sitemap y llms.txt. Si falla uno solo, acá o en Chrome, el armado frena, salvo en la actualización automática
+    (DATINA_INGLES_TOLERANTE): ahí se arma todo otra vez sin él, que queda en castellano. Devuelve (páginas, fichas, avisos de inglés viejo)."""
+    import os
+    tolerante, sin = bool(os.environ.get("DATINA_INGLES_TOLERANTE")), set()
+
+    def afuera(aids, motivo):
+        if not tolerante or not set(aids) - sin:
+            return False
+        sin.update(aids)
+        print(f"::warning::Inglés: {', '.join(sorted(aids))} no se pudo armar y queda en castellano. {motivo}")
+        return True
+    while True:
+        _EN_CURSO["pid"] = None
+        try:
+            hecho = _armar(paginas_es, cruda, resumen, sitio, sin=sin, **resto)
+        except Exception as ex:
+            aid = getattr(ex, "aid", None) or _EN_CURSO["pid"]
+            if aid and aid.startswith("a-") and afuera({aid}, f"{type(ex).__name__}: {ex}"):
+                continue
+            raise
+        if escribir is None:
+            return hecho
+        codigo, salida = escribir()
+        if not codigo:
+            return hecho
+        m = _CON_FALLA.search(salida)
+        if not (m and afuera(set(m[1].split()), salida[-1500:])):
+            raise FallaIngles("el texto en el HTML (texto_en_html.mjs --en): " + salida[-3000:])
+
+
+def _armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, atraso_en, atraso_es, publicar=False, url_sitio="", codigos=None, sin=()):
     """Escribe sitio/en/. paginas_es: id -> HTML castellano en memoria. cruda: plantilla.html sin completar. frecuencia: FRECUENCIA de 03.
     frase_frecuencia: FRASE_FRECUENCIA. atraso_en(ident): la frase en inglés del dato atrasado, o "", y atraso_es(ident), la castellana. Devuelve
     (páginas, fichas, avisos de inglés viejo)."""
@@ -347,6 +393,8 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
     # con las consultas con IA apagadas ("consulta_ia" en datos/manual/sitio.json) 03 no arma su página, y en inglés tampoco va
     if "consulta-ia" not in paginas_es:
         T["paginas"].pop("consulta-ia", None)
+    for aid in sin:
+        T["paginas"].pop(aid, None)
     _provincias(T, paginas_es)
     _COD_PROV.update(codigos or {})
     if "provincia" in T["paginas"]:
@@ -371,15 +419,24 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
     if "consulta-ia" in T["paginas"]:
         marcas_partes["consulta-ia"] = {"__FICHAS__": {i: html.unescape(f["h2"][1]) for i, f in T["fichas"].items() if isinstance(f, dict) and "h2" in f},
                                         "__TITULOS__": ingles_listas.titulos_propios(paginas_es["catalogo"], T), "__PAGINAS__": sorted(T["paginas"])}
+    # los artículos: el título y la línea de arriba de los que están en inglés, y las palabras de las respuestas de la lista, que son las del artículo
+    if any(p.startswith("a-") for p in T["paginas"]):
+        marcas_partes["articulo"] = {"__ART_TITULOS__": {p: T["articulos"][p][1] for p in T["paginas"] if p.startswith("a-")},
+                                     "__ART_METAS__": ingles_listas.metas_articulos(T, sitio, frec_en, frase_frecuencia)}
+        marcas_partes["cruce"] = ingles_listas.marcas_cruce()
     (en / "comun.js").write_text(comun, encoding="utf-8", newline="\n")
     viejos += _js_viejos(T)
     viejos += _dist_viejos(T)
     viejos += _leyes_viejas(T, resumen)
     hechas, datos_usados = [], set()
     for pid, conf in T["paginas"].items():
+        _EN_CURSO["pid"] = pid
         if pid not in paginas_es:
             raise FallaIngles(f"textos.json tiene la página {pid}, que 03 no armó")
         h = paginas_es[pid]
+        if pid.startswith("a-"):
+            _articulo(pid, conf, T, viejos, h)
+        h = _estado_articulos(h, T)
         _tablas(h, pid, T, sitio, conf)
         _periodos(resumen, pid, conf, T)
         for ident in conf["fichas"]:
@@ -455,7 +512,9 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
         h = _a_la_raiz(h)
         # sus partes en inglés, después de las castellanas y antes de datina.js
         # ("partes_en": una página sin parte castellana propia, con sus textos en datina.js, que igual tiene su parte en inglés: el Laboratorio)
-        partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()] + conf.get("partes_en", [])
+        # ("articulos" nombra dos cosas: el código de las páginas de los artículos y la página de la lista, que es la que tiene ese archivo en inglés)
+        partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()
+                  and not (p == "articulos" and pid.startswith("a-"))] + conf.get("partes_en", [])
         guion = [f'<script src="nucleo.js?v={v_nucleo}" defer></script>', f'<script src="comun.js?v={v_comun}" defer></script>']
         # el código de Consultas con IA corre antes que datina.js y no usa nucleo.js: sus textos en inglés van justo antes que él
         if pid == "consulta-ia":
@@ -490,6 +549,7 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
             raise FallaIngles(f"{pid}: no se encontró datina.js")
         h = h.replace('<script src="../datina.js?v=', "\n".join(guion) + '\n<script src="../datina.js?v=', 1)
         hechas.append((pid, h))
+    _EN_CURSO["pid"] = None
     viejos += [f'datos: "{v[:80]}" ya no está en los datos de ninguna herramienta' for v in sorted(set(T["datos"]) - datos_usados)]
     # los enlaces a una página que ya está en inglés quedan en inglés: las demás llevan a la castellana
     ids = {p for p, _ in hechas}
@@ -509,6 +569,44 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
             h = _hreflang(h, pid, "../", url_sitio)
         (en / ("index.html" if pid == "inicio" else f"{pid}.html")).write_text(h, encoding="utf-8", newline="\n")
     return [p for p, _ in hechas], n_fichas, viejos
+
+
+def _articulo(pid, conf, T, viejos, h):
+    """Los controles propios de un artículo: su título es el de "articulos" de textos.json, el mismo de su tarjeta, y su descripción empieza con él."""
+    if pid not in T["articulos"]:
+        raise FallaIngles(f'{pid}: falta su título en "articulos" de textos.json')
+    hu, tit = T["articulos"][pid]
+    if conf["titulo"] != tit or not conf["descripcion"].startswith(tit + " "):
+        raise FallaIngles(f'{pid}: "titulo" y el comienzo de "descripcion" tienen que ser su título de "articulos": "{tit}"')
+    m = re.search(rf'<article class="nota" id="{pid}" [^>]*data-titulo="([^"]*)"', h)
+    if not m:
+        raise FallaIngles(f"{pid}: la página no tiene su <article>")
+    if hu != huella(html.unescape(m[1])):
+        viejos.append(f"articulos.{pid}")
+    if not (JS_EN / "partes" / f"{pid}.js").exists() or pid not in conf.get("partes_en", []):
+        raise FallaIngles(f"{pid}: falta scripts/en/partes/{pid}.js o su nombre en \"partes_en\"")
+
+
+def _estado_articulos(h, T):
+    """Qué dice cada enlace a un artículo, según esté o no en inglés: "Article" o "Article in Spanish" en las tarjetas, "Previous" o "Previous, in Spanish" en
+    "Seguí explorando", y el botón de los menús ("Read the article" o "Read the article in Spanish"). Se escribe con palabras castellanas que "comun"
+    pasa al inglés (_resto)."""
+    esta = lambda aid: aid in T["paginas"]
+
+    def enlace(m):
+        x, aid = m[0], m[1]
+        if esta(aid):
+            x = x.replace(">Artículo<", ">Artículo (en inglés)<")
+        else:
+            x = re.sub(r"<small>(Anterior|Siguiente)</small>", r"<small>\1 (en castellano)</small>", x)
+        if x.startswith('<a class="mn-item') and "data-ver=" not in x[:x.index(">")]:
+            x = x.replace(' href="', f' data-ver="Leer el artículo{" (en inglés)" if esta(aid) else ""}" href="', 1)
+        return x
+    h = re.sub(r'<a\b[^>]*\shref="(a-[\w-]+)"[^>]*>.*?</a>', enlace, h, flags=re.S)
+    # la columna del menú Historias muestra de entrada el último artículo: su botón lleva a él
+    def columna(m):
+        return m[0].replace('data-ver="Leer el artículo"', 'data-ver="Leer el artículo (en inglés)"') if esta(m[1]) else m[0]
+    return re.sub(r'<aside class="mn-lado[^>]*data-ver="Leer el artículo"[^>]*>(?:(?!</aside>).)*?<a class="mn-ficha[^>]*\shref="(a-[\w-]+)"', columna, h, flags=re.S)
 
 
 def _base_404(h):
@@ -797,6 +895,36 @@ def _entradas_js(texto):
     return out
 
 
+def _huellas_articulo(pid, conf, t=None):
+    """El castellano de un artículo en scripts/partes/articulos.js: su entrada de ART o de ART_SERIE y, si es un cruce, las oraciones comunes de los cruces, y si es uno de series, lo que comparten (SER).
+    Va por artículo, así un cambio en uno no marca los demás. Sin los comentarios."""
+    t = t or (RAIZ / "scripts" / "partes" / "articulos.js").read_text(encoding="utf-8").replace("\r\n", "\n")
+    limpio = lambda s: huella("\n".join(l for l in s.split("\n") if not l.lstrip().startswith("//")))
+    i = t.find(f'id: "{pid}"')
+    if i < 0 or t.count(f'id: "{pid}"') != 1:
+        raise FallaIngles(f"{pid}: no se encontró su entrada en scripts/partes/articulos.js")
+    # (hasta el fin de "id: ", que es parte de la marca con la que empieza una entrada de ART)
+    ini = max(t.rfind(x, 0, i + len("id: ")) for x in ("\n  {id: ", "\n}, {", "= [{"))
+    if ini < 0:
+        raise FallaIngles(f"{pid}: no se encontró dónde empieza su entrada en scripts/partes/articulos.js")
+    fin = min(j for j in (t.find(x, i) for x in ("\n  {id: ", "\n}, {", "\n}];", "\n];")) if j > 0)
+    out = {"articulo": limpio(t[ini:fin])}
+    if "cruce" in conf.get("partes_en", []):
+        trozos = []
+        for a, b in [("const CV_EPH = ", "\n})();"), ("const LIM_AGLO = ", "\n"), ('const CR = textosDe("cruce", {', "\n});"), ("function textoArt(", "\n}\n"), ("function artNuevo(", "\n}\n")]:
+            if t.count(a) != 1:
+                raise FallaIngles(f'no se encontró "{a}" en scripts/partes/articulos.js (_huellas_articulo en ingles.py)')
+            k = t.index(a)
+            trozos.append(t[k:t.index(b, k)])
+        out["cruce"] = limpio("\n".join(trozos))
+    if "serie" in conf.get("partes_en", []):
+        a, b = "const ORD_T = [", "\nconst ART_SERIE = [{"
+        if t.count(a) != 1 or t.count(b) != 1:
+            raise FallaIngles("no se encontró lo que comparten los artículos de series en scripts/partes/articulos.js (_huellas_articulo en ingles.py)")
+        out["serie"] = limpio(t[t.index(a):t.index(b)])
+    return out
+
+
 def huellas_js(T):
     """Las huellas actuales: {"nucleo": {...}, página: {...}}."""
     ent = _entradas_js(DATINA.read_text(encoding="utf-8"))
@@ -821,6 +949,8 @@ def huellas_js(T):
         # una parte que comparten varias páginas (la de la Corte Suprema): la huella va en cada una
         for p in conf.get("partes", []):
             h[f"parte.{p}"] = huella((RAIZ / "scripts" / "partes" / f"{p}.js").read_text(encoding="utf-8").replace("\r\n", "\n"))
+        if pid.startswith("a-"):
+            h |= _huellas_articulo(pid, conf)
         # los programas de una herramienta, enteros
         for p in conf.get("programas", []):
             h[f"programa.{p}"] = huella((RAIZ / "scripts" / f"{p}.js").read_text(encoding="utf-8").replace("\r\n", "\n"))
@@ -871,8 +1001,9 @@ def _dist_viejos(T):
 def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
     """Las tarjetas de artículos de la portada (paso 5, 28 de noviembre de 2026). Cuáles van lo calcula texto_en_html.mjs, que las escribe
     en la portada castellana antes de este paso: se toman de ahí, con el título en inglés de "articulos" de textos.json (por artículo, con la
-    huella del castellano), la sección y la frecuencia en inglés y "In Spanish", porque los artículos todavía no están en inglés (decisión
+    huella del castellano), la sección y la frecuencia en inglés y, en los que todavía no están en inglés, "In Spanish" (decisión
     del autor del 28 de noviembre de 2026). Cada artículo del sitio tiene que tener su título: cuáles se ven cambia solo."""
+    import ingles_listas
     es = (sitio / "index.html").read_text(encoding="utf-8")
     grilla = r'<div class="pb-historias" id="art-grid-home">'
     m = re.search(grilla + r'(.*?)</div>\s*<div class="pb-botones">', es, re.S)
@@ -897,7 +1028,7 @@ def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
                 viejos.append(f"articulos.{aid}")
             if nota not in frases:
                 raise FallaIngles(f'portada: no se entiende "{nota}" en la tarjeta de {aid} (frecuencia de FRASE_FRECUENCIA)')
-            en_nota = f'{frec_en[frases[nota]]} {T["ui"]["En castellano."]}'
+            en_nota = ingles_listas.nota_en(aid, frec_en[frases[nota]], T)
         return (f'{c["pre"]}{html.escape(T["comun"][etiqueta], quote=False)}</span>{c["b"]}{html.escape(en_tit, quote=False)}</b>'
                 + (f'<small>{html.escape(en_nota, quote=False)}</small>' if en_nota else "") + '</span></a>')
     tarjetas, n = re.subn(r'(?P<pre><a class="pb-historia" href="(?P<id>[\w-]+)">(?:(?!</a>).)*?<span class="pb-etq pb-etq--azul">)(?P<etq>[^<]*)</span>'
@@ -1185,7 +1316,7 @@ def _cabeza(h, conf, publicar, pid, sitio, url_sitio, lema):
         # (la Corte Suprema: su descripción no empieza con la pregunta, y "The Supreme Court" solo se confunde con la de Estados Unidos) o su título
         social = d[:d.index("?") + 1] if "?" in d else conf.get("social") or conf["titulo"]
         sigue = "".join(f'\n<meta {q} content="{e(v)}">' for q, v in [
-            ('property="og:site_name"', "Datina"), ('property="og:locale"', "en_US"), ('property="og:type"', "website"), ('property="og:title"', social),
+            ('property="og:site_name"', "Datina"), ('property="og:locale"', "en_US"), ('property="og:type"', "article" if pid.startswith("a-") else "website"), ('property="og:title"', social),
             ('property="og:description"', d), ('name="twitter:card"', "summary_large_image" if url_sitio else "summary"), ('name="twitter:title"', social),
             ('name="twitter:description"', d)])
         if url_sitio:

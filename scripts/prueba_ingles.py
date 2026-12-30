@@ -13,6 +13,9 @@ Prueba de la edición en inglés sin Chrome (docs/roadmap/INGLES.md, etapa 1, pa
    cada tabla que puede citar.
 5. El Explorador de relaciones (30 de diciembre de 2026): sus datos en inglés son los de hoy, con los mismos puntos y las mismas relaciones, y frenan
    un archivo, un organismo, una unidad, un "depende de" y un período sin inglés. Un castellano que cambió y una traducción que sobra se avisan.
+6. Los artículos (30 de diciembre de 2026): van uno por uno. Si falla uno, al armarlo o en Chrome, el armado frena, y en la actualización automática queda
+   en castellano sin tirar abajo el resto. Cada texto de un artículo tiene su inglés, su título es el de su tarjeta y su huella es solo suya. Las frases
+   que hoy no salen se prueban en Chrome (ESCENARIOS en scripts/recorrido_articulos.mjs, que corre prueba_ingles_paginas.mjs).
 
 Uso: python scripts/prueba_ingles.py   (termina con 1 si algo falla). La prueba en Chrome de las páginas es scripts/prueba_ingles_paginas.mjs.
 """
@@ -482,8 +485,8 @@ def articulos_catalogo_ia(problemas):
         else:
             hechos += 1
     # las formas que hoy no salen y pueden salir con otros datos: el signo de un cruce, un aglomerado, el singular y el empate
-    for x, y in [("No: la relación va en sentido contrario. Pobreza en las 12 capitales con menos desocupación: 34,7% de las personas. En las 12 con más: 30%. Sin Gran Mendoza, la relación pasa a ser débil.",
-                  "No: the relationship runs the other way. Poverty in the 12 provincial capitals with lower unemployment: 34.7% of people. In the 12 with higher unemployment: 30%. "
+    for x, y in [("No: la relación va en sentido contrario. Pobreza en las 12 capitales con menos desocupación: una mediana de 34,7% de las personas. En las 12 con más: 30%. Sin Gran Mendoza, la relación pasa a ser débil.",
+                  "No: the relationship runs the other way. Poverty in the 12 capitals with lower unemployment: a median of 34.7% of people. In the 12 with higher unemployment: 30%. "
                   "Without Greater Mendoza, the relationship becomes weak."),
                  ("La Pampa y CABA votaron a la fórmula más votada del país en las 12 vueltas desde 1983.",
                   "La Pampa and Buenos Aires City voted for the ticket with the most votes nationwide in all 12 rounds since 1983."),
@@ -655,6 +658,141 @@ def explorador(problemas):
     return hechos + 1
 
 
+_MEZCLA = r"""
+const fs = require("fs"), vm = require("vm"), casos = JSON.parse(fs.readFileSync(0, "utf8")), codigo = fs.readFileSync(process.argv[1], "utf8");
+const es = () => ({id: "a-x", tabla: "t", lx: "pobreza", contexto: "Uno", medimos: ["Dos", "Tres"], txt: () => "Cuatro", serie: {pobreza: {tipo: "serie", preg: "Cinco"}}, partes: [{x: "a", preg: "Seis"}]});
+const salida = {};
+for (const [k, en] of Object.entries(casos)) {
+  const f = {}, TXP = {"art:a-x": es()}, EN = {anotar: (m, g) => { f[m] = g; }, textos: () => {}};
+  vm.runInNewContext(codigo, {TXP, EN, Set, Object, Array, Error});
+  EN.articulo("a-x", en);
+  try { f["TXP:art:a-x"](); salida[k] = JSON.stringify(TXP["art:a-x"]); } catch (e) { salida[k] = "error: " + e.message; }
+}
+console.log(JSON.stringify(salida));
+"""
+
+
+def articulos(problemas):
+    import contextlib, io, os
+    T = json.loads(ingles.TEXTOS.read_text(encoding="utf-8"))
+    arts = [p for p in T["paginas"] if p.startswith("a-")]
+    hechos = 0
+
+    def bien(que, x, detalle=""):
+        nonlocal hechos
+        if x:
+            hechos += 1
+        else:
+            problemas.append(f"artículos: {que} {detalle}".rstrip())
+
+    # la falla de uno solo: al armarlo (con el artículo dicho en la falla o en la página en curso) y en Chrome, y la de algo que no es un artículo
+    def armar(falla, tolerante):
+        """(lo que devolvió o la falla, los artículos que quedaron afuera en cada armado)."""
+        vueltas, antes = [], (ingles._armar, os.environ.get("DATINA_INGLES_TOLERANTE"))
+
+        def _armar(p, c, r, s, sin=(), **resto):
+            vueltas.append(sorted(sin))
+            if falla == "propia" and "a-uno" not in sin:
+                raise ingles.FallaArticulo("a-uno", "sin su frecuencia")
+            if falla in ("en curso", "de otra página") and "a-uno" not in sin:
+                ingles._EN_CURSO["pid"] = "a-uno" if falla == "en curso" else "salud"
+                raise KeyError("algo")
+            return ["salud"], 1, []
+
+        def escribir():
+            afuera = vueltas[-1]
+            if falla == "en Chrome" and afuera != ["a-dos", "a-uno"]:
+                return 1, "ARTICULOS EN INGLES CON FALLA: a-uno a-dos\nErrores en las páginas"
+            return (1, "Errores en las páginas: en/salud.html") if falla == "de otra página en Chrome" else (0, "")
+        os.environ.pop("DATINA_INGLES_TOLERANTE", None)
+        if tolerante:
+            os.environ["DATINA_INGLES_TOLERANTE"] = "1"
+        ingles._armar = _armar
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                return ingles.armar(None, None, None, None, escribir=escribir), vueltas
+        except Exception as e:
+            return e, vueltas
+        finally:
+            ingles._armar = antes[0]
+            os.environ.pop("DATINA_INGLES_TOLERANTE", None)
+            if antes[1] is not None:
+                os.environ["DATINA_INGLES_TOLERANTE"] = antes[1]
+    for falla, esperado in [("propia", ["a-uno"]), ("en curso", ["a-uno"]), ("en Chrome", ["a-dos", "a-uno"])]:
+        r, v = armar(falla, False)
+        bien(f"una falla {falla} no frenó el armado", isinstance(r, Exception) and len(v) == 1)
+        r, v = armar(falla, True)
+        bien(f"una falla {falla} en la actualización automática no dejó afuera solo a ese artículo:", not isinstance(r, Exception) and v == [[], esperado], repr((r, v)))
+    for falla in ("de otra página", "de otra página en Chrome"):
+        for tol in (False, True):
+            r, v = armar(falla, tol)
+            bien(f"una falla {falla} no frenó (tolerante: {tol})", isinstance(r, Exception) and len(v) == 1)
+    r, v = armar("", False)
+    bien("sin fallas no se armó una sola vez", not isinstance(r, Exception) and v == [[]])
+
+    # cada texto con su inglés (EN.articulo en scripts/en/partes/articulo.js)
+    ok = {"contexto": "One", "medimos": ["Two", "Three"], "txt": "Four", "serie": {"pobreza": {"preg": "Five"}}, "partes": [{"preg": "Six"}]}
+    casos = {"bien": ok, "falta uno": {k: v for k, v in ok.items() if k != "contexto"}, "sobra uno": {**ok, "nota": "Seven"}, "una lista corta": {**ok, "medimos": ["Two"]},
+             "falta uno de adentro": {**ok, "serie": {"pobreza": {}}}, "de otro tipo": {**ok, "contexto": ["One"]}, "una clave de los datos": {**ok, "lx": "poverty"}}
+    x = subprocess.run(["node", "-e", _MEZCLA, str(RAIZ / "scripts" / "en" / "partes" / "articulo.js")], input=json.dumps(casos), capture_output=True, text=True, encoding="utf-8")
+    if x.returncode:
+        problemas.append(f"artículos: no se pudo probar articulo.js: {x.stderr[-400:]}")
+    else:
+        d = json.loads(x.stdout)
+        for k, v in d.items():
+            bien(f"los textos con el caso «{k}» no dieron lo esperado:", v.startswith("error") == (k != "bien") and (k != "bien" or not re.search("Uno|Dos|Tres|Cinco|Seis", v)), v[:200])
+
+    # la huella de cada uno es suya, y la de las oraciones comunes, de todos los cruces. Un comentario no la cambia
+    t = (RAIZ / "scripts" / "partes" / "articulos.js").read_text(encoding="utf-8").replace("\r\n", "\n")
+    hu = lambda t2: {p: ingles._huellas_articulo(p, T["paginas"][p], t2) for p in arts}
+    base = hu(t)
+    if arts:
+        a = arts[0]
+        otra = hu(t.replace(f'id: "{a}"', f'id: "{a}", otra: "Cambio"', 1))
+        bien("un cambio en un artículo marca otros", [p for p in arts if otra[p] != base[p]] == [a])
+        j = t.index("\n", t.index('const CR = textosDe("cruce", {')) + 1
+        cruces = [p for p in arts if "cruce" in T["paginas"][p]["partes_en"]]
+        otra = hu(t[:j] + "  // un comentario\n" + t[j:])
+        bien("un comentario cambia la huella", otra == base)
+        otra = hu(t[:j] + '  nueva: "x",\n' + t[j:])
+        bien("un cambio en las oraciones de los cruces no marca todos los cruces", [p for p in arts if otra[p]["cruce" if p in cruces else "articulo"] != base[p]["cruce" if p in cruces else "articulo"]] == cruces)
+        # lo que comparten los de series (SER, segunda tanda): marca a todos los de series y a ninguno de los cruces
+        series = [p for p in arts if "serie" in T["paginas"][p]["partes_en"]]
+        bien("los artículos en inglés no son todos cruces o de series, o alguno es las dos cosas", sorted(cruces + series) == sorted(arts))
+        otra = hu(t.replace('const SER = textosDe("serie", {\n', 'const SER = textosDe("serie", {\n  nueva: "x",\n', 1))
+        bien("un cambio en lo que comparten los de series no los marca a todos, o marca otro", [p for p in arts if otra[p] != base[p]] == [p for p in arts if p in series])
+
+    # los controles de cada artículo y de lo que dicen los enlaces a él
+    for p in arts:
+        h = (SITIO / f"{p}.html").read_text(encoding="utf-8")
+        viejos = []
+        try:
+            ingles._articulo(p, T["paginas"][p], T, viejos, h)
+            bien(f"{p}: título viejo", not viejos)
+        except ingles.FallaIngles as e:
+            problemas.append(f"artículos: con los datos de hoy, {p} no pasa: {e}")
+        try:
+            ingles._articulo(p, {**T["paginas"][p], "titulo": "Otro"}, T, [], h)
+            problemas.append(f"artículos: {p} con otro título no frenó")
+        except ingles.FallaIngles:
+            hechos += 1
+        en = (SITIO / "en" / f"{p}.html").read_text(encoding="utf-8")
+        cuerpo = re.search(rf'<article class="nota" id="{p}"[^>]*>(.*?)</article>', en, re.S)
+        bien(f"{p}: el título no quedó escrito en el HTML", cuerpo and f">{T['articulos'][p][1].replace('&', '&amp;')}</h1>" in cuerpo[1].replace("\u00a0", " ").replace("&nbsp;", " "))
+    h = ('<a class="tarjeta explora" href="a-uno"><b>x</b><small>Anterior</small></a><a class="tarjeta explora" href="a-dos"><b>x</b><small>Siguiente</small></a><a href="a-uno"><i>Artículo</i></a>'
+         '<a href="a-dos"><i>Artículo</i></a><a class="mn-item" href="a-uno">x</a><a class="mn-item" href="a-dos">x</a><aside class="mn-lado" data-ver="Leer el artículo"><a class="mn-ficha" href="a-uno">x</a></aside>')
+    bien("lo que dicen los enlaces a un artículo no depende de si está en inglés", ingles._estado_articulos(h, {"paginas": {"a-uno": {}}}) == (
+        '<a class="tarjeta explora" href="a-uno"><b>x</b><small>Anterior</small></a><a class="tarjeta explora" href="a-dos"><b>x</b><small>Siguiente (en castellano)</small></a><a href="a-uno"><i>Artículo (en inglés)</i></a>'
+        '<a href="a-dos"><i>Artículo</i></a><a class="mn-item" data-ver="Leer el artículo (en inglés)" href="a-uno">x</a><a class="mn-item" data-ver="Leer el artículo" href="a-dos">x</a>'
+        '<aside class="mn-lado" data-ver="Leer el artículo (en inglés)"><a class="mn-ficha" href="a-uno">x</a></aside>'))
+    # la lista de Artículos: "In Spanish." solo en los que no están en inglés
+    lista = (SITIO / "en" / "articulos.html").read_text(encoding="utf-8")
+    for m in re.finditer(r'<a class="tarjeta art-card" href="([^"]+)".*?<small>([^<]*)</small></span></a>', lista, re.S):
+        aid = m[1].replace("../", "")
+        bien(f"la tarjeta de {aid} en la lista:", (aid in arts) == (not m[1].startswith("../")) == ("In Spanish." not in m[2]), f"{m[1]} «{m[2]}»")
+    return hechos
+
+
 def palabras(problemas):
     T = json.loads(ingles.TEXTOS.read_text(encoding="utf-8"))
     textos = []
@@ -701,11 +839,12 @@ if __name__ == "__main__":
     n_con = controles(problemas)
     n_lis27 = articulos_catalogo_ia(problemas)
     n_rel = explorador(problemas)
+    n_art = articulos(problemas)
     n_pal = palabras(problemas)
     if problemas:
         print("Problemas de la edición en inglés:\n" + "\n".join("  " + p for p in problemas))
         sys.exit(1)
     print(f"Inglés: {n_per} períodos y {n_lis} tramos y listas iguales en Python y en la página, {n_con} controles del armado que frenan o pasan "
           f"como deben, {n_lis27} respuestas de artículos, tablas del Catálogo y avisos de Consultas con IA con su inglés y sus cifras, "
-          f"{n_rel} controles del Explorador de relaciones, "
+          f"{n_rel} controles del Explorador de relaciones, {n_art} de los artículos, "
           f"y {n_pal} textos sin las palabras de la regla 2 ni términos fuera del glosario.")

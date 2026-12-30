@@ -97,7 +97,7 @@ jobs:
       # que una parte falle no corta las otras: se ven todos los problemas juntos
       fail-fast: false
       matrix:
-        parte: ["1/5", "2/5", "3/5", "4/5", "5/5"]
+        parte: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

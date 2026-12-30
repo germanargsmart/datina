@@ -1,7 +1,7 @@
 """Las dos páginas de la edición en inglés que son una lista armada por 03 (docs/roadmap/INGLES.md, 29 de diciembre de 2026): Artículos y el Catálogo de
 datos. Las llama scripts/ingles.py antes de pasar el resto de la página.
 
-Artículos: los 26 artículos siguen en castellano y la lista lleva a ellos con "In Spanish". Cada respuesta corta la calcula el armado castellano
+Artículos: la lista lleva a cada uno, con "In Spanish" en los que todavía no están en inglés (los que no están en "paginas" de textos.json). Cada respuesta corta la calcula el armado castellano
 (DATINA_ARMADO_ARTICULOS, scripts/partes/articulos.js) y acá se pasa al inglés la oración ya escrita, forma por forma: las cifras se copian, con el formato
 del inglés, y no se vuelven a calcular. Una respuesta con otra forma, o con una palabra que no está en las listas de abajo, frena el armado.
 
@@ -10,7 +10,7 @@ Catálogo: cada tabla con su pregunta, su descripción, su fuente y su nota. Las
 marcados con lang="es" y la página lo dice."""
 import html, re, unicodedata
 
-from ingles import MES_EN, MES_ES, NOM_PROV, FallaIngles, _completar, _ficha, _sep_y, huella, periodo, piezas
+from ingles import MES_EN, MES_ES, NOM_PROV, FallaArticulo, FallaIngles, _completar, _ficha, _sep_y, huella, periodo, piezas
 
 _N = r"-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:,\d+)?"
 _MES = "(?:" + "|".join(MES_ES) + ")"
@@ -39,10 +39,12 @@ _FUERZA = {"fuerte": "strong", "moderada": "moderate", "débil": "weak", "casi n
 _PLURAL = {"fuertes": "strong", "moderadas": "moderate", "débiles": "weak", "casi nulas": "nearly nonexistent"}
 _REG = {"el Gran Buenos Aires": "Greater Buenos Aires", "la región Pampeana": "the Pampas region", "el Noreste": "the Northeast", "el Noroeste": "the Northwest",
         "Cuyo": "Cuyo", "la Patagonia": "Patagonia"}
-_UNIDADES = {"capitales": "provincial capitals", "jurisdicciones": "jurisdictions"}
+_UNIDADES = {"capitales": "capitals", "jurisdicciones": "jurisdictions"}
 # lo que compara cada cruce: el primer dato (lx en ART) con más y con menos, entero y corto, y el segundo (ly) con su unidad (uy)
 _LX = {"desocupación": ("higher unemployment", "lower unemployment", "higher unemployment", "lower unemployment"),
        "pobreza": ("higher poverty", "lower poverty", "higher poverty", "lower poverty"),
+       # (la segunda parte de los artículos con dos cruces no sale en las tarjetas, pero sí en el artículo en inglés: scripts/en/partes/cruce.js usa estas listas)
+       "empleo": ("a higher employment rate", "a lower employment rate", "a higher rate", "a lower rate"),
        "departamentos": ("a higher share of apartments", "a lower share of apartments", "a higher share", "a lower share"),
        "ATN por habitante": ("more ATN funding per resident", "less ATN funding per resident", "more", "less"),
        "exportaciones por habitante": ("higher exports per resident", "lower exports per resident", "higher exports", "lower exports"),
@@ -54,10 +56,16 @@ _LX = {"desocupación": ("higher unemployment", "lower unemployment", "higher un
        "inversión en educación por alumno": ("higher spending on education per student", "lower spending on education per student", "higher spending", "lower spending")}
 _LY = {"pobreza": "Poverty", "hogares que alquilan": "Households that rent", "apoyo al presupuesto": "Support for the budget",
        "empleo privado registrado": "Registered private-sector employment", "mortalidad infantil": "Infant mortality", "esperanza de vida": "Life expectancy",
+       "maternidad adolescente": "Births to teenage mothers",
        "chicos con nivel satisfactorio o avanzado en matemática": "Children at a satisfactory or advanced level in math"}
 _UY = {"de las personas": "of people", "de los hogares": "of households", "de los votos": "of votes",
        "asalariados cada 100 habitantes": "employees per 100 residents", "muertes cada 1.000 nacidos vivos": "deaths per 1,000 live births", "años": "years",
-       "de los chicos de 6° grado": "of 6th graders"}
+       "de los nacimientos": "of births", "de los chicos de 6° grado": "of 6th graders"}
+
+
+def marcas_cruce():
+    """Las palabras de las respuestas de los cruces, para las oraciones de los artículos (scripts/en/partes/cruce.js): el artículo y su tarjeta dicen lo mismo."""
+    return {"__CRUCE_LX__": _LX, "__CRUCE_LY__": _LY, "__CRUCE_UY__": _UY, "__CRUCE_UNIDADES__": _UNIDADES}
 
 
 def _de(dic, k, que):
@@ -67,13 +75,13 @@ def _de(dic, k, que):
 
 
 def _cruce(m):
-    """"Pobreza en las 12 capitales con más desocupación: 34,7% de las personas. En las 12 con menos: 34,5%." """
+    """"Pobreza en las 12 capitales con más desocupación: una mediana de 34,7% de las personas. En las 12 con menos: 34,5%." """
     ly, h, u, d1, lx, v1, py, uy, h2, d2, v2, py2, resto, fza = (m[k] for k in ("ly", "h", "u", "d1", "lx", "v1", "py", "uy", "h2", "d2", "v2", "py2", "resto", "fza"))
     if h != h2 or py != py2 or d1 == d2:
         raise FallaIngles(f"artículos: la comparación de las dos mitades no cierra: {m[0]}")
     x = _de(_LX, lx, "el dato")
     a, b = (x[0], x[3]) if d1 == "más" else (x[1], x[2])
-    s = (f"{_de(_LY, ly[0].lower() + ly[1:], 'el dato')} in the {h} {_UNIDADES[u]} with {a}: {num(v1)}{py} {_de(_UY, uy, 'la unidad')}. "
+    s = (f"{_de(_LY, ly[0].lower() + ly[1:], 'el dato')} in the {h} {_UNIDADES[u]} with {a}: a median of {num(v1)}{py} {_de(_UY, uy, 'la unidad')}. "
          f"In the {h} with {b}: {num(v2)}{py}.")
     return s + (f" Without {_nom(resto)}, the relationship becomes {_FUERZA[fza]}." if resto else "")
 
@@ -85,7 +93,7 @@ def _pesos(s):
     return f"{num(m[1])} {'thousand' if m[2] == 'mil pesos' else 'million'} pesos"
 
 
-_CRUCE = (rf"(?P<ly>[^:.]+) en las (?P<h>\d+) (?P<u>capitales|jurisdicciones) con (?P<d1>más|menos) (?P<lx>[^:]+): (?P<v1>{_N})(?P<py>%?) (?P<uy>[^.]+(?:\.000[^.]+)?)\. "
+_CRUCE = (rf"(?P<ly>[^:.]+) en las (?P<h>\d+) (?P<u>capitales|jurisdicciones) con (?P<d1>más|menos) (?P<lx>[^:]+): una mediana de (?P<v1>{_N})(?P<py>%?) (?P<uy>[^.]+(?:\.000[^.]+)?)\. "
           rf"En las (?P<h2>\d+) con (?P<d2>más|menos): (?P<v2>{_N})(?P<py2>%?)\.(?: Sin (?P<resto>[^,]+), la relación pasa a ser (?P<fza>fuerte|moderada|débil|casi nula)\.)?")
 _FZA = "(fuerte|moderada|débil|casi nula)"
 _mas = lambda s, mas="more", menos="fewer": mas if s == "más" else menos
@@ -155,6 +163,27 @@ def respuesta_en(t):
     raise FallaIngles(f'artículos: la respuesta "{t}" no tiene una forma conocida (_FORMAS en scripts/ingles_listas.py)')
 
 
+def nota_en(aid, frec, T):
+    """Cada cuánto se actualiza un artículo, y "In Spanish." si el artículo todavía no está en inglés: va artículo por artículo ("paginas" de textos.json)."""
+    return frec if aid in T["paginas"] else f'{frec} {T["ui"]["En castellano."]}'
+
+
+def metas_articulos(T, sitio, frec_en, frase_frecuencia):
+    """La línea de arriba de cada artículo que ya está en inglés ("Health. Updated yearly"): la sección y cada cuánto se actualiza, leídas de su tarjeta en la
+    página Artículos castellana. Una frase propia, la misma de la lista ("textos" de la página Artículos)."""
+    frases, propias = {v.rstrip("."): k for k, v in frase_frecuencia.items()}, dict(T["paginas"].get("articulos", {}).get("textos", []))
+    out = {}
+    for m in _TARJETA.finditer((sitio / "articulos.html").read_text(encoding="utf-8")):
+        if m["id"] not in T["paginas"]:
+            continue
+        sec, _, frec = html.unescape(m["nota"]).partition(". ")
+        en = frec_en[frases[frec]] if frec in frases else propias.get(huella(frec))
+        if sec not in T["comun"] or not en:
+            raise FallaArticulo(m["id"], f'{m["id"]}: "{sec}. {frec}" no tiene inglés (la sección, en "comun" de textos.json, y la frecuencia, en "frecuencia" o en "textos" de articulos)')
+        out[m["id"]] = f'{T["comun"][sec]}. {en.rstrip(".")}'
+    return out
+
+
 _TARJETA = re.compile(r'(?P<pre><a class="tarjeta art-card" href="(?P<id>[\w-]+)"[^>]*>(?:(?!</a>).)*?<span class="art-txt"><b[^>]*>)(?P<tit>[^<]*)</b>'
                       r'<span class="art-resp" data-art="(?P<art>[\w-]+)">(?P<resp>[^<]*)</span><span class="art-dek">(?P<dek>[^<]*)</span><small>(?P<nota>[^<]*)</small></span></a>', re.S)
 
@@ -202,7 +231,7 @@ def articulos_lista(h, conf, T, sitio, frec_en, frase_frecuencia, viejos, hechos
             raise FallaIngles(f'artículos: la nota "{nota}" de {aid} no tiene su sección en "comun"')
         en_frec = frec_en[frases[frec]] if frec in frases else propio(frec, "frecuencia")
         hechos.append(f'{m["pre"]}{q(en_tit)}</b><span class="art-resp" data-art="{aid}">{q(en_resp)}</span><span class="art-dek">'
-                      f'{q(propio(html.unescape(m["dek"]), "bajada"))}</span><small>{q(T["comun"][sec])}. {q(en_frec)} {T["ui"]["En castellano."]}</small></span></a>')
+                      f'{q(propio(html.unescape(m["dek"]), "bajada"))}</span><small>{q(T["comun"][sec])}. {q(nota_en(aid, en_frec, T))}</small></span></a>')
         return f"<!--en:{len(hechos) - 1}-->"
     h = _TARJETA.sub(tarjeta, h)
     if faltan:
@@ -426,3 +455,13 @@ def catalogo_en(h, T, resumen, paginas_es, frec_en, frase_frecuencia, atraso_es_
         raise FallaIngles(f"catalogo: {len(faltan)} textos sin inglés, que van en \"catalogo\" u \"organismos\" de textos.json: "
                           + "\n".join(f'{d} ["{hu}", "{t}"]' for hu, (d, t) in faltan.items()))
     return h, viejos
+
+
+if __name__ == "__main__":
+    # las respuestas en inglés de unas castellanas ({estado: [respuesta, ...]} por la entrada): lo usa scripts/prueba_ingles_paginas.mjs
+    import json, sys
+    if sys.argv[1:] != ["--respuestas"]:
+        sys.exit("Uso: python scripts/ingles_listas.py --respuestas < respuestas.json")
+    sys.stdin.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
+    print(json.dumps({k: [respuesta_en(t) for t in v] for k, v in json.load(sys.stdin).items()}, ensure_ascii=False))

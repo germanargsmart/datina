@@ -2711,7 +2711,7 @@ CRUZA = lambda id_: ("datos oficiales de las 24 jurisdicciones y sus departament
                      "datos oficiales de las 23 capitales de provincia y de CABA" if id_ in ART_CAPITALES else "datos oficiales de las 24 jurisdicciones")
 for id_, _, _, titulo in NOTAS:
     descr = f"{html.unescape(titulo)} Compara {CRUZA(id_)} y dice de dónde salen y qué no permiten concluir."
-    pagina(id_, html.unescape(titulo), descr, {"articulos"}, solo_nota(id_), tipo="article")
+    HTML_ES[id_] = pagina(id_, html.unescape(titulo), descr, {"articulos"}, solo_nota(id_), tipo="article")
 # cada página que pide una parte de datina.js se armó (PARTE_EN, arriba): una parte pedida por una página que no existe no correría nunca
 _parte_sin_pagina = sorted(set(PARTES_DE) - PAGINAS_ARMADAS)
 assert not _parte_sin_pagina, f"partes de datina.js para páginas que no se arman: {[(p, PARTES_DE[p]) for p in _parte_sin_pagina]} (PARTE_EN en 03)"
@@ -2835,14 +2835,18 @@ print(_txt.stdout.strip())
 # se arman y se prueban, pero llevan noindex, ninguna página castellana las enlaza y no van al sitemap ni a llms.txt
 import ingles, os  # noqa: E402
 INGLES_PUBLICADO, _en_bien = SITIO_CONF.get("ingles", False), True
+def _escribir_ingles():
+    r = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD, "--en"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+    if not r.returncode:
+        print(r.stdout.strip())
+    return r.returncode, r.stderr or r.stdout
+
+
 try:
+    # (con DATINA_INGLES_TOLERANTE, si lo que falla es un artículo, queda en castellano y el resto del inglés se arma igual: ingles.armar)
     _en_pags, _en_fichas, _en_viejos = ingles.armar(HTML_ES, PLANTILLA_CRUDA, RESUMEN, SITIO, frecuencia=FRECUENCIA,
                                                     frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, atraso_es=aviso_atraso, publicar=INGLES_PUBLICADO,
-                                                    url_sitio=URL_SITIO or "", codigos={v: k for k, v in PAG_PROV.items()})
-    _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD, "--en"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
-    if _txt.returncode:
-        raise ingles.FallaIngles("el texto en el HTML (texto_en_html.mjs --en): " + (_txt.stderr or _txt.stdout)[-3000:])
-    print(_txt.stdout.strip())
+                                                    url_sitio=URL_SITIO or "", codigos={v: k for k, v in PAG_PROV.items()}, escribir=_escribir_ingles)
     print(f"Inglés: {len(_en_pags)} páginas ({', '.join(_en_pags)}), {_en_fichas} fichas" + ("" if INGLES_PUBLICADO else ", sin publicar (noindex)"))
     if _en_viejos:
         # fuera de la actualización automática, el inglés viejo frena: hay que ponerlo al día (y, si es lo que escribe el código, anotar las
@@ -2923,7 +2927,11 @@ if URL_SITIO:
     if _llresto:
         _ll += ["", "## Sobre Datina", ""] + [_llpag(a) for a in _llresto]
     if EN_PUBLICADAS:
-        _ll += ["", "## In English", "", "The English edition covers the pages listed below: the home page, the key figures, the topic pages, the profiles of the 24 jurisdictions, some of the tools, and the pages about Datina and its data. The articles, the other tools and the downloadable CSV tables are in Spanish.", ""] + [
+        # los artículos se pasan al inglés de a poco: los que están en inglés se listan acá, y la frase dice si queda alguno en castellano
+        _en_arts = sum(p.startswith("a-") for p, _, _ in EN_PUBLICADAS)
+        _en_falta = "The articles, the other tools" if not _en_arts else "Some of the articles, the other tools" if _en_arts < len(ORDEN_ARTS) else "The other tools"
+        _en_que = "" if not _en_arts else "some of the articles, " if _en_arts < len(ORDEN_ARTS) else "the articles, "
+        _ll += ["", "## In English", "", f"The English edition covers the pages listed below: the home page, the key figures, the topic pages, the profiles of the 24 jurisdictions, {_en_que}some of the tools, and the pages about Datina and its data. {_en_falta} and the downloadable CSV tables are in Spanish.", ""] + [
             f"- [{_t}]({_llu(_a)}): " + _d.removeprefix(_t).lstrip(". ").strip() for (_, _t, _d), _a in zip(EN_PUBLICADAS, _en_dirs)]
     _ll += ["", "## Optional", ""] + [
         f"- [{t['tabla']}.csv]({_llu('datos/' + t['tabla'] + '.csv')}): " + " ".join(

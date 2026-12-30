@@ -868,5 +868,109 @@
   },
   "relaciones": {
     "programa.relaciones": "7b23512d"
+  },
+  "a-pobreza-desocupacion": {
+    "articulo": "472f8f2f",
+    "cruce": "0c82881b"
+  },
+  "a-exportaciones-empleo": {
+    "articulo": "a1b65b66",
+    "cruce": "0c82881b"
+  },
+  "a-alquiler-pobreza": {
+    "articulo": "fb637fae",
+    "cruce": "0c82881b"
+  },
+  "a-viviendas-alquiler": {
+    "articulo": "ee079118",
+    "cruce": "0c82881b"
+  },
+  "a-atn-presupuesto": {
+    "articulo": "7c29a857",
+    "cruce": "0c82881b"
+  },
+  "a-cloacas-mortalidad": {
+    "articulo": "e97cdd4d",
+    "cruce": "0c82881b"
+  },
+  "a-cobertura-esperanza": {
+    "articulo": "0e964fbd",
+    "cruce": "0c82881b"
+  },
+  "a-internet-aprender": {
+    "articulo": "aea56240",
+    "cruce": "0c82881b"
+  },
+  "a-inversion-aprender": {
+    "articulo": "b3032d8e",
+    "cruce": "0c82881b"
+  },
+  "a-salario-real": {
+    "articulo": "c8042ca4",
+    "serie": "e3d13f9e"
+  },
+  "a-canasta-regiones": {
+    "articulo": "c62190b2",
+    "serie": "e3d13f9e"
+  },
+  "a-dolar-inversion": {
+    "articulo": "b0c2fc46",
+    "serie": "e3d13f9e"
+  },
+  "a-compras-dolares": {
+    "articulo": "8461704a",
+    "serie": "e3d13f9e"
+  },
+  "a-turismo-dolar": {
+    "articulo": "891145ab",
+    "serie": "e3d13f9e"
+  },
+  "a-nafta-dolares": {
+    "articulo": "eb70d107",
+    "serie": "e3d13f9e"
+  },
+  "a-exportaciones-dolar": {
+    "articulo": "7d8d5080",
+    "serie": "e3d13f9e"
+  },
+  "a-paises-ricos": {
+    "articulo": "a8336d77",
+    "serie": "e3d13f9e"
+  },
+  "a-empleo-mujeres": {
+    "articulo": "781afe5d",
+    "serie": "e3d13f9e"
+  },
+  "a-nombres-provincias": {
+    "articulo": "f84cfbad",
+    "serie": "e3d13f9e"
+  },
+  "a-vaca-muerta": {
+    "articulo": "36bf6c34",
+    "serie": "e3d13f9e"
+  },
+  "a-migracion-interna": {
+    "articulo": "9e5f9603",
+    "serie": "e3d13f9e"
+  },
+  "a-ganador-provincias": {
+    "articulo": "00e6f51d",
+    "serie": "e3d13f9e"
+  },
+  "a-aportantes": {
+    "articulo": "4aa80961",
+    "serie": "e3d13f9e"
+  },
+  "a-madres-adolescentes": {
+    "articulo": "0f932e87",
+    "serie": "e3d13f9e"
+  },
+  "a-peso-voto": {
+    "articulo": "f339c0f3",
+    "serie": "e3d13f9e"
+  },
+  "a-coparticipacion": {
+    "articulo": "51d6ea9c",
+    "serie": "e3d13f9e"
   }
 }

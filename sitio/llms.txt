@@ -182,10 +182,36 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 
 ## In English
 
-The English edition covers the pages listed below: the home page, the key figures, the topic pages, the profiles of the 24 jurisdictions, some of the tools, and the pages about Datina and its data. The articles, the other tools and the downloadable CSV tables are in Spanish.
+The English edition covers the pages listed below: the home page, the key figures, the topic pages, the profiles of the 24 jurisdictions, the articles, some of the tools, and the pages about Datina and its data. The other tools and the downloadable CSV tables are in Spanish.
 
 - [Datina: Argentina, province by province](https://datina.com.ar/en/): Public data on Argentina and its 24 jurisdictions, explained so anyone can understand, compare and check them.
-- [Articles: What do the figures show when you put them together?](https://datina.com.ar/en/articulos): The short answer of each Datina article, in English. The full articles are in Spanish.
+- [Do more households rent in the provincial capitals with less poverty?](https://datina.com.ar/en/a-alquiler-pobreza): This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.
+- [How many workers pay into the pension system for each retirement benefit?](https://datina.com.ar/en/a-aportantes): This article compares official yearly series and explains what they cannot show.
+- [Do legislators from provinces that receive more National Treasury Contributions (ATN) vote for the budget more often?](https://datina.com.ar/en/a-atn-presupuesto): This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.
+- [How much does a family need to earn to stay out of poverty in each region?](https://datina.com.ar/en/a-canasta-regiones): This article compares official nationwide series and explains where they come from and what they cannot show.
+- [Do more babies die where fewer households have sewer connections?](https://datina.com.ar/en/a-cloacas-mortalidad): This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.
+- [Is life expectancy lower and teenage motherhood more common where fewer people have health insurance?](https://datina.com.ar/en/a-cobertura-esperanza): This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.
+- [How many dollars do people and companies buy each year?](https://datina.com.ar/en/a-compras-dolares): This article compares official nationwide series and explains where they come from and what they cannot show.
+- [What is coparticipación, Argentina's federal revenue sharing, and how much does each province get?](https://datina.com.ar/en/a-coparticipacion): This article compares the accounts of the 24 jurisdictions and explains what the data cannot show.
+- [Is there more investment in construction when building is cheap in dollars?](https://datina.com.ar/en/a-dolar-inversion): This article compares official nationwide series and explains where they come from and what they cannot show.
+- [Where do women have the most jobs?](https://datina.com.ar/en/a-empleo-mujeres): This article compares provinces and departments using the national census and explains what the data cannot show.
+- [Does Argentina export more when the peso is weak?](https://datina.com.ar/en/a-exportaciones-dolar): This article compares official nationwide series and explains where they come from and what they cannot show.
+- [Do the provinces that export the most per resident have more registered private-sector jobs?](https://datina.com.ar/en/a-exportaciones-empleo): This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.
+- [Which candidate won each province in each presidential election?](https://datina.com.ar/en/a-ganador-provincias): This article compares official results since 1983 and explains what they cannot show.
+- [Do children learn more math in the provinces with more home internet?](https://datina.com.ar/en/a-internet-aprender): This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.
+- [Do children do better in math in the provinces that spend more per student?](https://datina.com.ar/en/a-inversion-aprender): This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.
+- [How much did teenage motherhood fall in each province?](https://datina.com.ar/en/a-madres-adolescentes): This article compares vital statistics by province and explains what they cannot show.
+- [Which provinces do people move to from other provinces?](https://datina.com.ar/en/a-migracion-interna): This article compares the 24 jurisdictions using the national census and explains what the data cannot show.
+- [Does the price of gasoline in dollars follow the price of oil?](https://datina.com.ar/en/a-nafta-dolares): This article compares official nationwide series and explains where they come from and what they cannot show.
+- [What names do parents give their babies in each province?](https://datina.com.ar/en/a-nombres-provincias): This article uses the national registry's lists of the most common names and explains what they cannot show.
+- [How far has Argentina fallen behind the rich countries?](https://datina.com.ar/en/a-paises-ricos): This article compares long-run historical estimates and explains where they come from and what they cannot show.
+- [How much does one resident's vote weigh in Congress, province by province?](https://datina.com.ar/en/a-peso-voto): This article compares seats and population and explains what the data cannot show.
+- [Is there more poverty in the provincial capitals with higher unemployment or lower employment?](https://datina.com.ar/en/a-pobreza-desocupacion): This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.
+- [How much does a salary buy today compared with other years?](https://datina.com.ar/en/a-salario-real): This article compares official nationwide series and explains where they come from and what they cannot show.
+- [Do more tourists arrive and fewer residents travel abroad when the peso is weak?](https://datina.com.ar/en/a-turismo-dolar): This article compares official nationwide series and explains where they come from and what they cannot show.
+- [How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it?](https://datina.com.ar/en/a-vaca-muerta): This article compares official well-by-well output and royalties and explains what the data cannot show.
+- [Do more households rent in the provincial capitals with more apartments?](https://datina.com.ar/en/a-viviendas-alquiler): This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.
+- [Articles: What do the figures show when you put them together?](https://datina.com.ar/en/articulos): The question each Datina article asks, with a short answer.
 - [Data catalog: What data can I download?](https://datina.com.ar/en/catalogo): Datina's tables, each with its source, period, coverage and columns. The files are in Spanish.
 - [Construction: How much is being built, how much does it cost to build and how many households rent?](https://datina.com.ar/en/construccion): Every figure comes with its source, its period and a downloadable table.
 - [Ask the data with AI: What do you want to ask the data?](https://datina.com.ar/en/consulta-ia): Ask in Spanish about Argentina or a province and get an answer, in Spanish, with the charts it comes from.

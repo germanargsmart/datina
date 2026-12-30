@@ -2165,7 +2165,8 @@ function marcasLog([a, b]) {
 const marcasAnio = (tv, iw) => { const k = Math.ceil(40 / (iw / Math.max(1, tv.length - 1))); return k > 1 ? tv.filter((_, i) => i % k === 0) : tv; };
 function lineas(el, cfg) {
   const angosto = el.clientWidth < 520;
-  const C = lienzo(el, cfg.h ? (angosto ? cfg.h - 20 : cfg.h) : (angosto ? 300 : 340), {t:14, r: angosto ? 92 : 128, b:30, l:44});
+  // con cfg.entero (30 de diciembre de 2026, pedido del autor), el nombre corto de cada línea va solo en el celular: en la computadora va entero, con ese margen
+  const C = lienzo(el, cfg.h ? (angosto ? cfg.h - 20 : cfg.h) : (angosto ? 300 : 340), {t:14, r: angosto ? 92 : cfg.entero || 128, b:30, l:44});
   const {g, iw, ih} = C, data = cfg.data;
   const lec = d3.select(el).insert("p", "svg").attr("class", "lectura-serie").attr("aria-hidden", "true");
   const x = d3.scaleLinear().domain(d3.extent(data, d => d[cfg.x])).range([0, iw]);
@@ -2218,7 +2219,7 @@ function lineas(el, cfg) {
   // el nombre va en el color de su línea, o en s.ct si ese color no llega a 4,5 a 1 sobre el blanco (como en areasApiladas)
   etiquetas.forEach(l => {
     const t = fin.append("text").attr("x", iw + 10).attr("y", l.y - 4).attr("class","etq-fuerte").style("fill", l.s.ct ? css(l.s.ct) : l.s.c);
-    t.append("tspan").text(l.s.corto || l.s.lab);
+    t.append("tspan").text(cfg.entero && !angosto ? l.s.lab : l.s.corto || l.s.lab);
     t.append("tspan").attr("x", iw + 10).attr("dy", 15).attr("class","etq-suave").text((cfg.vf || n0)(l.v));
   });
   if (cfg.anim) aparecer(fin, 800);
@@ -2862,7 +2863,7 @@ const listaY = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " " + yE(ar
 // "Límites de estos datos" (pedido del autor del 26 de noviembre de 2026: "Qué no dice este dato" no se entendía y llevaba a confusión): un
 // desplegable cerrado, con el aspecto de "Cómo se calcula", dentro de "Fuentes y metodología" de los artículos y la Corte Suprema
 function detLimites(lista) {
-  return `<details class="nota-calculo nota-limites"><summary>Límites de estos datos</summary><ul>${lista.map(l => `<li>${l}</li>`).join("")}</ul></details>`;
+  return `<details class="nota-calculo nota-limites"><summary>${tr("Límites de estos datos")}</summary><ul>${lista.map(l => `<li>${l}</li>`).join("")}</ul></details>`;
 }
 const ESP_COLOR = {"Peronismo": tono("#2C74B5", "fuerza"), "UCR y aliados": tono("#D9453B", "fuerza"), "PRO": tono("#F6B40E", "fuerza"), "Cambiemos y Juntos por el Cambio": tono("#F08A24", "fuerza"),
   "La Libertad Avanza": tono("#4A2C6F", "fuerza"), "Izquierda": tono("#7A1F2B", "fuerza"), "Fuerzas provinciales": tono("#74ACDF", "fuerza"), "Otras fuerzas": tono("#98A2AE", "fuerza")};
@@ -3066,7 +3067,7 @@ function dispersion(el, cfg) {
   data.filter(d => etiq.has(d.codigo_indec)).sort((p, q) => prio(q) - prio(p)).forEach(d => {
     const px = x(d[cfg.x]), der = px > iw * .8;
     const t = g.append("text").attr("class", d.codigo_indec === prov ? "etq-fuerte lab" : "etq lab").attr("x", px + (der ? -8 : 8))
-      .attr("text-anchor", der ? "end" : "start").attr("y", y(d[cfg.y]) + 4).text(d.territorio);
+      .attr("text-anchor", der ? "end" : "start").attr("y", y(d[cfg.y]) + 4).text(angosto && d.corto ? d.corto : d.territorio);
     const c = t.node().getBBox();
     if (cajas.some(o => c.x < o.x + o.width + 6 && o.x < c.x + c.width + 6 && c.y < o.y + o.height && o.y < c.y + c.height)) t.remove();
     else cajas.push(c);
