@@ -2851,7 +2851,7 @@ const listaY = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " " + yE(ar
 // "Límites de estos datos" (pedido del autor del 26 de noviembre de 2026: "Qué no dice este dato" no se entendía y llevaba a confusión): un
 // desplegable cerrado, con el aspecto de "Cómo se calcula", dentro de "Fuentes y metodología" de los artículos y la Corte Suprema
 function detLimites(lista) {
-  return `<details class="nota-calculo nota-limites"><summary>Límites de estos datos</summary><ul>${lista.map(l => `<li>${l}</li>`).join("")}</ul></details>`;
+  return `<details class="nota-calculo nota-limites"><summary>${tr("Límites de estos datos")}</summary><ul>${lista.map(l => `<li>${l}</li>`).join("")}</ul></details>`;
 }
 const ESP_COLOR = {"Peronismo": tono("#2C74B5", "fuerza"), "UCR y aliados": tono("#D9453B", "fuerza"), "PRO": tono("#F6B40E", "fuerza"), "Cambiemos y Juntos por el Cambio": tono("#F08A24", "fuerza"),
   "La Libertad Avanza": tono("#4A2C6F", "fuerza"), "Izquierda": tono("#7A1F2B", "fuerza"), "Fuerzas provinciales": tono("#74ACDF", "fuerza"), "Otras fuerzas": tono("#98A2AE", "fuerza")};

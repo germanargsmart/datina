@@ -100,7 +100,7 @@ FALLAR = [];
 // el HTML desde el armado) y la consola lo anota en la página del artículo, que es donde corre
 await p.ir(BASE + "index.html", 1500);
 const tarjetasAntes = await p.eval(`[...document.querySelectorAll("#art-grid-home .pb-historia")].map(a => a.getAttribute("href")).join(" ")`);
-CAMBIOS = [["try { a.c = partesArt(a)", 'try { a.c = a.id === "a-alquiler-pobreza" ? null.x : partesArt(a)', "partes/articulos.js"]];
+CAMBIOS = [["try { textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a); a.c = partesArt(a)", 'try { a.c = a.id === "a-alquiler-pobreza" ? null.x : partesArt(a)', "partes/articulos.js"]];
 await p.ir(BASE + "index.html", 1500);
 r = JSON.parse(await p.eval(`JSON.stringify({tarjetas: [...document.querySelectorAll("#art-grid-home .pb-historia")].map(a => a.getAttribute("href")).join(" "), destacados: [...document.querySelectorAll(".pb-dato .pb-dato__cifra")].filter(e => e.textContent.trim()).length})`));
 caso("Artículo que falla: la portada sigue (las mismas tarjetas de artículos y los datos destacados)", r.tarjetas.split(" ").length === tarjetasAntes.split(" ").length && r.destacados === 12, "antes " + tarjetasAntes + " | ahora " + r.tarjetas);
