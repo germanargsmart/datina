@@ -54,7 +54,7 @@
       .replace(/^(Comuna .*) y ([^,]*)$/, "$1 and $2").replace(/^CHASCOMUS y LEZAMA$/, "CHASCOMUS and LEZAMA");
   const sinCodigo = c => c === "NA" || c === "S/D" || c === "" ? "with no code" : c;
   // las representaciones que en el padrón llevan el nombre del país
-  const CIUDAD = {Mexico: "Mexico City", Guatemala: "Guatemala City", Panama: "Panama City", Kuwait: "Kuwait City", Tunisia: "Tunis"};
+  const CIUDAD = {Mexico: "Mexico City", Guatemala: "Guatemala City", Panama: "Panama City", Kuwait: "Kuwait City", Tunisia: "Tunis", Ethiopia: "Addis Ababa", Senegal: "Dakar"};
   const LOS = /^(United |Netherlands|Philippines|Dominican Republic|Czech Republic)/;
   const el = pais => LOS.test(pais) ? "the " + pais : pais;
   DATINA_HERR.en("mesas", {
@@ -66,7 +66,7 @@
     nombreSeccion: seccion,
     cargos: {presidente: "President", diputados: "National deputies", senadores: "National senators", gobernador: "Governor"},
     jefe: "Head of government",
-    sinFuente: "It voted, but no source with its result was found",
+    sinFuente: "An election was held here, but no source with its result was found",
     noEligio: cargo => `It did not elect ${uno[cargo]} in this election`,
     soloProvincia: etiqueta => `${etiqueta}, by province only`,
     todoPais: "Whole country",
@@ -79,14 +79,14 @@
     circuito: c => `Circuit ${sinCodigo(c)}`,
     mesa: m => m === "Extranjeros y personas privadas de libertad" ? "Foreign residents and people in prison" : `Polling station ${m || "with no number"}`,
     cifras: {mesas: "Polling stations", electores: "Registered voters", votaron: "People who voted", participacion: "Turnout"},
-    votos: {region: "Votes by list", titulo: "Votes for each list and its share of the votes cast for candidates", lista: "List", votos: "Votes", dePositivos: "of votes for candidates"},
+    votos: {region: "Votes by list", titulo: "Votes for each list and their share of the votes cast for candidates", lista: "List", votos: "Votes", dePositivos: "of votes cast for candidates"},
     otros: {
       blancos: (n, p) => `${n} blank (${p})`,
       nulos: (n, solo, p) => `${n} null (${p})`,
-      recurridos: (n, solo, p) => `${n} challenged or cast by election personnel (${p})`,
+      recurridos: (n, solo, p) => `${n} under appeal, challenged or cast by election security forces (${p})`,
       frase: l => `Other votes, as a share of everyone who voted: ${l.join(", ")}.`
     },
-    tabla: {sinDato: "no data", sinResultado: "no result", primera: "Most-voted list", segunda: "Second"},
+    tabla: {sinDato: "no data", sinResultado: "no result", primera: "First place", segunda: "Second place"},
     partes: {
       jurisdiccion: ["How did each jurisdiction vote?", "Jurisdiction"],
       seccion: ["How did each electoral section vote?", "Section"],
@@ -114,15 +114,15 @@
       sinDefinitivo: "The final count could not be downloaded: this is the sum of the polling stations in the provisional count.",
       defAparte: "Final count of each jurisdiction. In this election it does not include votes cast abroad or in prisons, which are shown separately below.",
       defCon: "Final count of each jurisdiction, including the votes its registered voters cast abroad and in prisons.",
-      totalAparte: "The national total adds up the final counts of the jurisdictions. It does not include votes cast abroad and in prisons, which the National Electoral Chamber published separately and are shown below.",
+      totalAparte: "The national total adds up the final counts of the jurisdictions. It does not include votes cast abroad and in prisons: the National Electoral Chamber published them separately, and they are shown below.",
       totalCon: "The total for each jurisdiction includes the votes its registered voters cast abroad and in prisons.",
       fuente: f => `These votes come from ${f}. No official count has been published as data.`,
-      deptos: (solo, b) => `${solo ? "This result is" : "The department results are"} not the final count: ${solo ? "it comes" : "they come"} from ${base[b]}, and may not add up exactly to the jurisdiction's total.`,
+      deptos: (solo, b) => `${solo ? "This result is" : "The department results are"} not the final count: ${solo ? "it comes" : "they come"} from ${base[b]}, and ${solo ? "the departments " : ""}may not add up exactly to the jurisdiction's total.`,
       mesaPorMesa: r => `${r === "definitivo" ? "Final" : "Provisional"} count, by polling station.`,
       provisorio: (p, prov) => `Provisional count, the only one published by polling station.${p ? ` The polling stations add up to ${p} of the votes cast for candidates in the final count of ${prov}: ${falta}.` : ""}`,
-      masVotos: "This polling station recorded more votes than registered voters. It may be an error in entering the tally sent on election night, which the final count corrects.",
+      masVotos: "This polling station recorded more votes than registered voters. It may be a data-entry error in the tally report sent on election night, which the final count corrects.",
       mesaSin: r => `This polling station has no result in the ${rec[r]} count.`,
-      mesasSin: (n, total, r) => `${n} of ${total} polling stations have no result in the ${rec[r]} count and are left out of the turnout.`,
+      mesasSin: (n, total, r) => `${n} of ${total} polling stations ${n === "1" ? "has" : "have"} no result in the ${rec[r]} count and ${n === "1" ? "is" : "are"} left out of the turnout.`,
       nivel: "For this election, there is no data below the jurisdiction level that can be published.",
       fuenteDe: (f, noOficial) => `${noOficial ? "No official count has been published online. " : ""}Source: ${f}.`,
       noOficial: l => `For ${lista(l)}, no official count has been published online: ${l.length === 1 ? "its result comes" : "their results come"} from another source, named when you choose ${l.length === 1 ? "it" : "each one"}.`,
@@ -131,38 +131,38 @@
     bajar: {
       definitivo: "Download the final count by jurisdiction (CSV)",
       jurisdicciones: "Download the table by jurisdiction (CSV)",
-      mesas: prov => `Download the polling stations of ${prov} (CSV)`,
-      departamentos: prov => `Download the departments of ${prov} (CSV)`
+      mesas: prov => `Download the results by polling station for ${prov} (CSV)`,
+      departamentos: prov => `Download the results by department for ${prov} (CSV)`
     },
     resultados: l => `Results: ${l}.`,
     exterior: {
       titulo: "How did people vote abroad and in prisons?",
-      aparte: "The National Electoral Chamber published the votes of Argentines living abroad and of people in prison separately, in two spreadsheets it describes as provisional totals. They are not added to the national total above: the official records of the jurisdictions say they do not include them.",
+      aparte: "The National Electoral Chamber published the votes of Argentines living abroad and of people in prison separately, in two spreadsheets titled “consulta provisoria de totales” (provisional totals). They are not added to the national total above: the official records of the jurisdictions say they do not include them.",
       afuera: "Argentines living abroad",
       carceles: "People in prison",
       sumado: "For this election, the National Electoral Chamber does not publish the votes cast abroad or by people in prison separately: they are included in the final count of each jurisdiction, which is the total above. The polling stations in the provisional count leave them out.",
       sinDefinitivo: "The provisional count leaves out votes cast abroad and by people in prison, and the final count of this election has not been published as data.",
       cuantos: "How many Argentines can vote in each country?",
-      padron: anio => `The National Electoral Chamber's ${anio} voter roll: each polling station abroad, with its country, its consulate and the jurisdiction each registered voter votes for. The votes from each country are not published: the Chamber adds up all the votes from abroad for a jurisdiction as a single polling station.`,
+      padron: anio => `The National Electoral Chamber's ${anio} voter roll: each polling station abroad, with its country, its consulate and the jurisdiction where each registered voter's vote counts. The votes from each country are not published: the Chamber reports all the votes from abroad for a jurisdiction as a single polling station.`,
       pais: "Country",
       cargando: "Loading the voter roll",
-      soloPara: anio => `The voter roll for each country abroad has been published only for ${anio || "one election"}.`,
+      soloPara: anio => `The country-by-country voter roll for Argentines abroad has been published only for ${anio || "one election"}.`,
       otras: n => `${n} other jurisdictions`,
-      frase: (pais, n, p, total, mesas, reps, cons) => `In ${el(pais)}, ${n} ${n === "1" ? "Argentine" : "Argentines"} can vote (${p} of the ${total} abroad), at ${mesas} ${mesas === "1" ? "polling station" : "polling stations"} in ${cons.length === 1 ? "one consulate or embassy" : `${reps} consulates and embassies`}: ${lista(cons.map(c => c === pais ? CIUDAD[c] ?? c : c))}. They vote for the jurisdiction of their last address in Argentina.`,
+      frase: (pais, n, p, total, mesas, reps, cons) => `In ${el(pais)}, ${n} ${n === "1" ? "Argentine" : "Argentines"} can vote (${p} of the ${total} who can vote abroad), at ${mesas} ${mesas === "1" ? "polling station" : "polling stations"} in ${cons.length === 1 ? "one consulate or embassy" : `${reps} consulates or embassies`}: ${lista(cons.map(c => c === pais ? CIUDAD[c] ?? c : c))}. Their votes count in the jurisdiction of their last address in Argentina.`,
       region: pais => `Registered voters in ${el(pais)} by jurisdiction`,
-      caption: pais => `Registered voters in ${el(pais)} by the jurisdiction they vote for`,
-      cols: ["Votes for", "Registered voters"],
+      caption: pais => `Registered voters in ${el(pais)} by the jurisdiction where their votes count`,
+      cols: ["Jurisdiction", "Registered voters"],
       falla: "The voter roll for Argentines abroad could not be downloaded. The results of this election are complete."
     },
     tip: {
       sinDepartamento: "No data for this department in this election",
       territorio: "National territory (not yet a province): it did not elect a president or deputies",
       sinDato: "No data for this place in this election",
-      zona: "Area with no circuit on the official map",
+      zona: "Area with no circuit on the circuit map",
       zonaPropia: "Area with no circuit of its own",
       sinMesas: "No polling stations in this election",
-      sinVotosSeccion: "No votes in this election in the whole section",
-      sinCargarSeccion: "No votes entered in the provisional count in the whole section. The jurisdiction's final count does include them",
+      sinVotosSeccion: "No votes anywhere in the section in this election",
+      sinCargarSeccion: "No votes entered in the provisional count anywhere in the section. The jurisdiction's final count does include them",
       sinPropias: "No polling stations of its own: people who live here vote in another circuit. The stripes show the result of the whole section:",
       sinDepartamentoDe: prov => `${prov}, no data by department`,
       circuitos: (l, mas) => `Circuits ${l.map(sinCodigo).join(", ")}${mas ? " and others" : ""}`,
@@ -172,7 +172,7 @@
       participacion: p => `Turnout: ${p}`
     },
     leyenda: {
-      gana: noche => `Number of places where each one got the most votes. A ${noche ? "lighter" : "darker"} shade means a higher share of the votes cast for candidates.`,
+      gana: noche => `Number of places where each party or list got the most votes. A ${noche ? "lighter" : "darker"} shade means a higher share of the votes cast for candidates.`,
       desde: c => `less than ${c}%`,
       hasta: c => `${c}% or more`,
       resto: (n, lugares) => `${n} other ${n === "1" ? "party leads" : "parties lead"} in ${lugares} ${lugares === "1" ? "place" : "places"}.`,
@@ -186,7 +186,7 @@
         sinMesas: "No polling stations in this election", sinCargar: "No polling stations, or no votes entered in the provisional count"}
     },
     mapa: {
-      titulo: {gana: clase => `Who won in each ${division[clase][0]}?`, part: clase => `How many people voted in each ${division[clase][0]}?`, fuerza: () => "Where did each party get the most votes?"},
+      titulo: {gana: clase => `Who won in each ${division[clase][0]}?`, part: clase => `What was the turnout in each ${division[clase][0]}?`, fuerza: () => "Where did each party get the most votes?"},
       sub: (cargo, etiqueta, recuento, l) => `${cargo}, ${etiqueta}${recuento ? `, ${rec[recuento]} count by polling station` : ""}. ${l}. Tap or click a place to see its results.`,
       nombre: (donde, frase) => `Map of ${donde}. ${frase} The same results are in the tables below.`,
       estaSeccion: "this section",
@@ -194,9 +194,9 @@
       todoPais: "the whole country",
       ganaUna: (donde, l, p) => `In ${donde}, the list with the most votes was ${l}, with ${p} of the votes cast for candidates.`,
       gana: (donde, a, na, total, clase, b, nb) => `In ${donde}, ${a} got the most votes in ${na} of ${total} ${division[clase][1]}${b ? `, and ${b} in ${nb}.` : "."}`,
-      part: (donde, clase, mediana, min, max) => `In ${donde}, turnout was ${mediana} or more in half of the ${division[clase][1]}. The lowest was ${min} and the highest, ${max}.`,
+      part: (donde, clase, mediana, min, max) => `In ${donde}, turnout was ${mediana} or more in half of the ${division[clase][1]}. The lowest was ${min} and the highest was ${max}.`,
       partUna: (donde, p) => `In ${donde}, turnout was ${p}.`,
-      sinPart: "The data for this election does not include the registered voters of each place, so the turnout map has no color.",
+      sinPart: "The data for this election does not include the number of registered voters in each place, so the turnout map has no color.",
       fuerza: (donde, f, p) => `In ${donde}, ${f} got ${p} of the votes cast for candidates.`,
       hastaSeccion: l => `In ${lista(l)}, the map for this election goes down only to the section: the codes used then do not match the circuit map.`,
       hastaDepto: l => `In ${lista(l)}, the map goes down only to the department, with boundaries from the National Geographic Institute: the National Electoral Chamber does not allow its circuit map to be downloaded. The tables do go down to each circuit and polling station.`,

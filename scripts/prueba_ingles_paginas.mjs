@@ -650,6 +650,9 @@ for (const pid of PAGS) {
     // los jueces de cada Corte, que ingles.py no manda a traducir, y dos apellidos que se parecen a una palabra en castellano
     if (pid === "gobiernos") { ["De Riz", "O'Donnell"].forEach(x => lugares.add(x));
       Object.values(JSON.parse(readFileSync(join(SITIO, "datos", "gobiernos.json"), "utf8")).g).forEach(g => (g.est?.cor?.j || []).forEach(([n]) => lugares.add(n.normalize("NFC")))); }
+    // Elecciones por mesa: las listas, las fuerzas y los lugares que quedan con su nombre (scripts/prueba_mesas.py los controla uno por uno)
+    if (pid === "mesas") readFileSync(fileURLToPath(new URL("./en/mesas_nombres.txt", import.meta.url)), "utf8").split(/\r?\n/)
+      .filter(l => l.length > 2 && !/^[#[]/.test(l)).forEach(l => lugares.add(l.normalize("NFC")));
     if (pid === "migracion-interna") ["Sgo. del Estero", "T. del Fuego", "partidos", "comunas"].forEach(x => lugares.add(x));
     // Rutas comerciales: los puertos y los pasos argentinos, y los departamentos y las provincias de la cosecha, que quedan con su nombre
     if (pid === "rutas") {
@@ -670,6 +673,8 @@ for (const pid of PAGS) {
   const SIN_TRADUCIR = new Map(); if (pid === "gobiernos") (function mira(o) {
     if (typeof o === "string") { const en = TEXTOS.datos[o]; if (en && o.includes(" ") && !en.includes(o)) SIN_TRADUCIR.set(o, new RegExp(`(?<!\\p{L})${o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u")); }
     else if (o && typeof o === "object") Object.values(o).forEach(mira); })(JSON.parse(readFileSync(join(SITIO, "datos", "gobiernos.json"), "utf8")));
+  // lo mismo en Elecciones por mesa, con las notas y las fuentes de sus datos
+  if (pid === "mesas") Object.entries(TEXTOS.datos).forEach(([o, en]) => { if (o.includes(" ") && !en.includes(o)) SIN_TRADUCIR.set(o, new RegExp(`(?<!\\p{L})${o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u")); });
   const sinTraducir = s => { const t = s.replace(/\u00a0/g, " "); for (const [k, re] of SIN_TRADUCIR) if (t.includes(k) && re.test(t)) return k; return null; };
   const esDireccion = s => pid === "gobiernos" && /^[\w-]+(\.[\w-]+)+\//.test(s);
   // el Catálogo: los nombres de los archivos, y los de un registro y una revista que van en castellano dentro de su fuente
@@ -699,7 +704,8 @@ for (const pid of PAGS) {
   const plano = t => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const LUGARES_MIN = LUGARES.map(plano);
   // sin mirar mayúsculas ni tildes solo los nombres largos: un código de tres letras ("CON", "SAL") taparía palabras en castellano
-  const sinMayus = (t, l) => { const tl = plano(t); if (!tl.includes(l) || tl.length !== t.length) return t;
+  let ultimo = null, ultimoPlano = "";
+  const sinMayus = (t, l) => { if (t !== ultimo) { ultimo = t; ultimoPlano = plano(t); } const tl = ultimoPlano; if (!tl.includes(l) || tl.length !== t.length) return t;
     let out = "", k = 0, j; while ((j = tl.indexOf(l, k)) >= 0) { out += t.slice(k, j) + " "; k = j + l.length; } return out + t.slice(k); };
   const sinLugares = s => LUGARES.reduce((t, l, i) => l.length >= 8 && l.includes(" ") ? sinMayus(t, LUGARES_MIN[i])
     : t.includes(l) ? t.split(l).join(" ") : t, s.replace(/\u00a0/g, " "));

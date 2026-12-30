@@ -278,9 +278,14 @@ const meses = (t, l) => l.reduce((s, m, i) => s.replace(new RegExp(`(?<!\\p{L})$
 // y sin las direcciones de las fuentes, que son las mismas y tienen palabras ("cuatro", "julio"). Un período de un solo año es "1983 a 1983" en castellano
 // y "1983" en inglés
 const comun = t => t.replace(/(?<!\S)[\w-]+(\.[\w-]+)*\.[a-z]{2,}\/\S*/g, "").replace(/\b(\d{4}) a \1\b/g, "$1").replace(/\bCC\sBY(-SA)?\s\d\.\d(\s\w\w)?(?!\w)/g, "").replace(/(\d)[-–/](?=\d)/g, "$1 ");
+const iguales = t => comun(t).replace(/“?2\.771\.3644”?/g, "").replace(/\bCC[- ]BY(-\w+)*\s\d\.\d(\s\w\w)?(?!\w)/g, "");
 export const IGUAL_TABLERO = {
   mu: {es: t => t.replace(/\b(por|cada) mil\b/g, "$1 1.000"), en: t => t.replace(/\b(three|four|five|six|seven|eight|nine) (?=departments|partidos|comunas)/g, (x, n) => NUM_EN.indexOf(n) + 2 + " ")},
   gb: {es: t => palabras(meses(comun(sinSolo(t, SOLO_ES)), MES_ES), NUM_ES), en: t => palabras(meses(comun(sinSolo(t, SOLO_EN)), MES_EN), NUM_EN)},
   // Rutas comerciales: "US$ 62,3 mil M" es "US$62.3 billion", y los años de una campaña ("2024/25") no son un número negativo
-  rt: {es: t => t.replace(/\smil\sM(?!\p{L})/gu, " mil millones").replace(/\bdiez primeros\b/g, "10 primeros").replace(/(\d)[-–](?=\d)/g, "$1 "), en: t => t.replace(/(\d)[-–](?=\d)/g, "$1 ")}
+  rt: {es: t => t.replace(/\smil\sM(?!\p{L})/gu, " mil millones").replace(/\bdiez primeros\b/g, "10 primeros").replace(/(\d)[-–](?=\d)/g, "$1 "), en: t => t.replace(/(\d)[-–](?=\d)/g, "$1 ")},
+  // Elecciones por mesa: los meses y las cantidades, y lo que el inglés agrega o escribe de otra forma: el año de la ley Sáenz Peña, la hora con "a. m.",
+  // el número citado como está en la fuente ("2.771.3644") y los decimales de una versión o de un cuadro, que son iguales en los dos idiomas
+  ms: {es: t => palabras(meses(iguales(t).replace(/\bsetecientas\b/g, "700").replace(/\b09\.50\b/g, "9 50"), MES_ES), NUM_ES),
+    en: t => palabras(meses(iguales(t).replace(/\(the 1912 law/g, "(the law").replace(/\b9:50\b/g, "9 50"), MES_EN), NUM_EN)}
 };
