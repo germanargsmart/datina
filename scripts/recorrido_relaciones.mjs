@@ -27,7 +27,10 @@ export async function recorrerRelaciones(p) {
     const anotar = (k, ...es) => { es = es.filter(Boolean); estados.push({k, textos: es.flatMap(leer), otro: es.flatMap(e => [...e.querySelectorAll("[lang]")].flatMap(leer)),
       enlaces: es.flatMap(e => [...e.querySelectorAll("a[href]")].map(a => a.getAttribute("href")))}); };
     const cambiar = (s, v) => { s.value = v; s.dispatchEvent(new Event("change", {bubbles: true})); };
-    const buscar = async q => { $("rx-buscar").value = q; $("rx-buscar").dispatchEvent(new Event("input", {bubbles: true})); await new Promise(r => setTimeout(r, 900)); await cuadro(); };
+    const buscar = async q => { $("rx-buscar").value = q; $("rx-buscar").dispatchEvent(new Event("input", {bubbles: true})); await new Promise(r => setTimeout(r, 900));
+      // (el aviso para los lectores de pantalla sale 0,85 segundos después: con la máquina cargada puede tardar más)
+      for (let k = 0; q && !$("rx-estado").textContent.includes(q) && k < 40; k++) await new Promise(r => setTimeout(r, 100));
+      await cuadro(); };
     const vista = v => document.querySelector('#rx-vista [data-vista="' + v + '"]').click();
     const cuenta = () => [$("rx-cuenta"), $("rx-vacio-grafo"), $("rx-vacio-tabla"), $("rx-mas-filas")];
     const tecla = async t => { $("rx-svg").dispatchEvent(new KeyboardEvent("keydown", {key: t, bubbles: true})); await cuadro(); };

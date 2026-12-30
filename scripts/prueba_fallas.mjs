@@ -68,7 +68,7 @@ FALLAR = [];
 await p.ir(BASE + "relaciones.html", 1500);
 r = await p.eval(`document.getElementById("rx-error").hidden`); caso("Explorador con D3: sin aviso", r === true);
 // El Explorador en inglés (30 de diciembre de 2026): sin sus datos, sin sus textos y sin D3, el aviso en inglés, y nada en castellano a la vista
-for (const [que, f, dice] of [["sin sus datos", "/en/datos/relaciones.json", /data could not be loaded/], ["sin sus textos en inglés", "/en/partes/relaciones.js", /program could not be loaded/], ["sin D3", "/lib/d3", /program could not be loaded/]]) {
+for (const [que, f, dice] of [["sin sus datos", "/en/datos/relaciones.json", /data could not be loaded/], ["sin sus textos en inglés", "/en/partes/relaciones.js", /program that draws the explorer could not be loaded/], ["sin D3", "/lib/d3", /program that draws the explorer could not be loaded/]]) {
   FALLAR = [f];
   await p.ir(BASE + "en/relaciones.html", 1500);
   r = JSON.parse(await p.eval(`(() => { const e = document.getElementById("rx-error"); return JSON.stringify({vis: !e.hidden, t: e.textContent, todo: document.querySelector("main").innerText}); })()`));
