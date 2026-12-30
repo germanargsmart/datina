@@ -73,7 +73,7 @@ EN.articulo("a-dolar-inversion", () => { const {per, fuerza} = EN, {lado, relaci
     };
   },
   rot: {
-    "dolar-espejo": {real: "Real exchange rate", realCorto: "Real rate", construir: "Building in dollars", construirCorto: "Building"},
+    "dolar-espejo": {real: "Real exchange rate", realCorto: "Exchange rate", construir: "Building in dollars", construirCorto: "Building cost"},
     "inv-partes": {construccion: "Construction", importado: "Imported equipment", importadoCorto: "Imported", nacional: "Domestic equipment", nacionalCorto: "Domestic"},
     "dolar-equipos": {ejeX: "Real exchange rate (Central Bank index)", ejeY: "Imported equipment, % of investment"},
     "inv-var": {ejeX: "Change in the real exchange rate", ejeY: "Change in investment"},

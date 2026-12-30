@@ -1,6 +1,6 @@
 # Trigésima cuarta revisión del editor: siete artículos de series (30 de diciembre de 2026)
 
-Dos lecturas del agente `editor-ingles`, contra el castellano: una completa, de los siete artículos con todas sus ramas y lo que comparten (unos 330 textos, 33 puntos), y otra corta, de lo reescrito (9 puntos). Los artículos: `a-dolar-inversion`, `a-compras-dolares`, `a-turismo-dolar`, `a-nafta-dolares`, `a-exportaciones-dolar`, `a-salario-real` y `a-canasta-regiones`.
+Tres lecturas del agente `editor-ingles`, contra el castellano: una completa, de los siete artículos con todas sus ramas y lo que comparten (unos 330 textos, 33 puntos), otra corta, de lo reescrito (9 puntos), y una más, de seis rótulos de los gráficos. Los artículos: `a-dolar-inversion`, `a-compras-dolares`, `a-turismo-dolar`, `a-nafta-dolares`, `a-exportaciones-dolar`, `a-salario-real` y `a-canasta-regiones`.
 
 ## Vocabulario
 
@@ -39,7 +39,7 @@ El castellano no nombra el cepo, el blue ni el MEP, y el inglés tampoco: habla 
 
 ## Nombres cortos en los gráficos
 
-En 390 píxeles, "Real exchange rate" y el eje del gráfico con Brasil se cortaban en el borde de la pantalla. Ahora la punta de cada línea dice "Real rate", "Building", "Gasoline", "Primary" y "Fuels", y el nombre entero sigue en la leyenda de arriba. Sale también en la computadora, porque en un artículo el gráfico mide menos de 520 píxeles. En ese eje, "real rate". El código admite ahora el nombre corto en esos gráficos. En castellano es el mismo texto largo de antes, sin cambio a la vista (abajo, el error 13).
+En 390 píxeles, "Real exchange rate" y el eje del gráfico con Brasil se cortaban en el borde de la pantalla. Ahora la punta de cada línea dice "Exchange rate", "Building cost", "Gasoline", "Primary" y "Fuels", y el nombre entero sigue en la leyenda de arriba. Sale también en la computadora, donde el largo entraba: el gráfico de líneas usa el nombre corto siempre que lo hay. En ese eje se sacó "the". El editor leyó los seis en una tercera lectura corta: rechazó "Real rate", que se lee como la tasa de interés real. El código admite ahora el nombre corto en esos gráficos. En castellano es el mismo texto largo de antes, sin cambio a la vista (abajo, el error 13).
 
 ## No aplicadas como las pidió
 
