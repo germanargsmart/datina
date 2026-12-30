@@ -55,3 +55,4 @@ Además de los cinco de arriba:
 - **"Exportaciones e Importaciones Simplificadas"** aparece como un país en la tabla de destinos (código XP del INDEC).
 - **Los controles del mapa** que escribe MapLibre: el botón de los créditos tiene su nombre accesible en inglés ("Toggle attribution") también en la página castellana.
 - **"Listadas una por una en la tabla de salidas"**: los archivos que se descargan traen la firmeza de cada salida y no sus fuentes.
+- **El mapa en el celular, de día**: al elegir un país y acercarse, la tierra desaparece en parte o entera y queda el color del mar. Pasa en las dos ediciones y en el sitio publicado (visto el 29 de diciembre de 2026 en https://datina.com.ar/rutas?flujo=ser, a 390 píxeles, con Estados Unidos elegido). En las capturas de noche y de 1440 píxeles no se vio. No se buscó la causa.
