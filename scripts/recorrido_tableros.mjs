@@ -10,7 +10,7 @@
 // Rutas comerciales: los tres flujos con sus años, sus grupos, cada producto (por el buscador), las vías prendidas y apagadas, la ficha de cada país, camino,
 // corredor, salida, paso y departamento, el cuadro del mouse de cada uno y la cosecha de cada campaña. Lo que se elige en el mapa se elige con el mapa de
 // verdad (ESPIA_MAPA lo deja a mano) y diciéndole qué hay debajo del mouse.
-export const HERRAMIENTAS_TABLERO = {"migracion-interna": "mu", gobiernos: "gb", rutas: "rt"};
+export const HERRAMIENTAS_TABLERO = {"migracion-interna": "mu", gobiernos: "gb", rutas: "rt", mesas: "ms"};
 
 // lo común a las dos: los textos y los nombres accesibles de una parte, a la vista o no, y la huella de su HTML
 const COMUN = `
@@ -166,6 +166,82 @@ const RUTAS = `(async () => {
   return estados;
 })()`;
 
+// Elecciones por mesa (30 de diciembre de 2026). Las elecciones se reparten en partes, cada una con la página cargada de nuevo: las tablas de todas no
+// entran juntas en la memoria de una pestaña. Cada elección en el país con los tres modos del mapa, cada una en cada jurisdicción (ahí salen todas las
+// notas y las fuentes), una sección, un circuito y una mesa de cada jurisdicción que los tiene, el cuadro del mouse de una muestra de lugares de cada mapa,
+// la jurisdicción que no votó, la búsqueda, los países del padrón y los avisos de un lugar que no existe en otra elección. Todo se elige por su código,
+// que es el mismo en los dos idiomas. El cuadro del mouse se lee sin dibujarlo
+export const PARTES_MESAS = 12;
+const MESAS = parte => `(async () => {
+  ${COMUN}
+  const R = document.getElementById("ms"), $ = id => document.getElementById("ms-" + id), q = s => R.querySelector(s), qa = s => [...R.querySelectorAll(s)], [K, N] = ${JSON.stringify(parte)};
+  // terminó cuando no queda ningún pedido en camino y nada ocupado, dos vueltas seguidas
+  let camino = 0; const pedir = window.fetch;
+  window.fetch = (...a) => { camino++; let listo = false; const fin = () => { if (!listo) { listo = true; camino--; } };
+    return pedir(...a).then(r => { for (const m of ["text", "json"]) { const f = r[m].bind(r); r[m] = () => f().finally(fin); } if (!r.ok) fin(); return r; }, e => { fin(); throw e; }); };
+  const quieto = async () => { for (let k = 0, bien = 0; bien < 3; k++) { await pausa(0); bien = !camino && R.getAttribute("aria-busy") === "false" ? bien + 1 : 0; if (k > 20000) throw new Error("el recorrido de Elecciones por mesa esperó de más"); } };
+  const IDX = await (await pedir("/datos/mesas/indice.json")).json(), EL = new Map(IDX.elecciones.map(e => [e.id, e]));
+  let cuadro = null; window.mostrarTip = (e, html) => { cuadro = html; }; window.ocultarTip = () => {};
+  const t0 = document.createElement("div");
+  const cuadros = k => { const c = qa("#ms-lienzo .ms-c"), n = 14, t = []; if (!c.length) return;
+    for (let i = 0; i < Math.min(n, c.length); i++) { cuadro = null; c[Math.floor((i + (estados.length % 7) / 7) * c.length / Math.min(n, c.length))].dispatchEvent(new PointerEvent("pointermove", {bubbles: true, clientX: 600, clientY: 400, pointerType: "mouse"}));
+      if (cuadro) { t0.innerHTML = cuadro; t.push(...leer(t0)); } }
+    estados.push({k: k + " cuadros", h: 0, textos: t}); };
+  const foto = (k, conCuadros = true) => {
+    anotar(k, q(".ms-filtros"), $("resultado"), $("mapa").hidden ? null : $("mapa"), q(".ms-bajadas"));
+    const u = estados[estados.length - 1]; u.h = huella(u.h + qa("#ms-lienzo .ms-c").map(e => e.getAttribute("fill")).join() + ($("resultado").getAttribute("aria-label") || ""));
+    u.textos.push($("estado").textContent, $("num-res").textContent, $("num").placeholder);
+    if (conCuadros) cuadros(k); };
+  const elegir = async (id, v) => { cambiar($(id), v); await quieto(); };
+  const eleccion = async id => { if ($("cargo").value !== EL.get(id).cargo) await elegir("cargo", EL.get(id).cargo); if ($("eleccion").value !== id) await elegir("eleccion", id);
+    if ($("eleccion").value !== id) throw new Error("no se pudo elegir " + id); };
+  const ver = async v => { q('[data-ver="' + v + '"]').click(); await quieto(); };
+  const algo = (s, i) => { const o = [...$(s).options].map(x => x.value).filter(Boolean).sort(); return o[i % o.length]; };
+  await quieto();
+  if (K === 1) { estados.push({k: "inicio", h: 0, textos: leer(R)}); }
+  let n = 0;
+  for (const el of IDX.elecciones) {
+    const i = n++; if (i % N !== K - 1) continue;
+    await elegir("prov", ""); await eleccion(el.id);
+    for (const v of ["part", "fuerza", "gana"]) { await ver(v); foto(el.id + " " + v, v !== "part" || i % 5 === 0); }
+    let j = 0;
+    for (const p of el.provincias) {
+      await elegir("prov", p); foto(el.id + " " + p);
+      if (j % 6 === i % 6) for (const v of ["part", "fuerza"]) { await ver(v); foto(el.id + " " + p + " " + v); }
+      if (j++ % 6 === i % 6) await ver("gana");
+      for (const s of ["sec", "cir", "mesa"]) {
+        if ($(s).disabled) break;
+        await elegir(s, algo(s, i + j)); foto(el.id + " " + p + " " + s, s === "sec" && j % 4 === 0);
+        if (s === "sec" && j % 8 === 0) { await ver("part"); foto(el.id + " " + p + " sec part", false); await ver("gana"); }
+      }
+    }
+  }
+  if (K === 1) {
+    // una jurisdicción que no votó: cada motivo una vez, desde otra elección del mismo cargo en la que sí
+    const motivos = new Set();
+    for (const el of IDX.elecciones) for (const p of Object.keys(IDX.provincias)) {
+      if (el.provincias.includes(p)) continue;
+      const m = [el.cargo, el.sin_fuente?.includes(p) ? "sin fuente" : "", el.fuera_j?.[p] || el.fuera || ""].join("|"), otra = IDX.elecciones.find(e => e.cargo === el.cargo && e.provincias.includes(p));
+      if (motivos.has(m) || !otra) continue;
+      motivos.add(m);
+      await eleccion(otra.id); await elegir("prov", p); await eleccion(el.id); foto("no votó " + el.id + " " + p, false);
+    }
+    // la búsqueda por número, y un circuito y una mesa que no están en otra elección
+    await elegir("prov", ""); await eleccion("2023-general-presidente");
+    await elegir("prov", "22"); $("num").value = "99999"; $("num-ir").click(); await quieto(); foto("búsqueda sin resultado", false);
+    $("num").value = "5"; $("num-ir").click(); await quieto(); foto("búsqueda", false);
+    for (const id of ["2011-general-presidente", "2007-general-presidente", "1983-general-presidente", "1946-general-presidente"]) { await eleccion(id); foto("la misma mesa en " + id, false); }
+    for (const [de, p, a] of [["2023-general-presidente", "14", "2011-general-presidente"], ["2023-general-presidente", "82", "2011-general-presidente"], ["2011-general-presidente", "06", "2023-general-presidente"], ["2023-general-presidente", "02", "1983-general-presidente"]])
+      for (let i = 0; i < 6; i++) { await elegir("prov", ""); await eleccion(de); await elegir("prov", p); await elegir("sec", algo("sec", i * 5)); await elegir("cir", algo("cir", i * 3)); if (i % 2) await elegir("mesa", algo("mesa", i)); foto(["circuito", de, p, i].join(" "), false); await eleccion(a); foto(["circuito en otra elección", a, p, i].join(" "), false); }
+    // los países del padrón del exterior
+    await elegir("prov", ""); await eleccion("2023-general-presidente");
+    for (const x of [...$("ext-pais").options].map(o => o.value)) { await elegir("ext-pais", x); estados.push({k: "padrón " + estados.length, h: 0, textos: leer($("ext-res"))}); }
+    estados.push({k: "países del padrón", h: 0, textos: [...$("ext-pais").options].map(o => o.textContent).sort()});
+  }
+  window.fetch = pedir;
+  return estados;
+})()`;
+
 // parte: [k, n], una de n partes de los gobiernos, para que cada una tarde poco
 export async function recorrerTablero(p, raiz, parte = [1, 1]) {
   if (raiz === "rt") {
@@ -175,6 +251,11 @@ export async function recorrerTablero(p, raiz, parte = [1, 1]) {
     return p.eval(RUTAS);
   }
   for (let k = 0; k < 40 && await p.eval(`document.getElementById("${raiz}").getAttribute("aria-busy") !== "false"`); k++) await new Promise(r => setTimeout(r, 250));
+  if (raiz === "ms") {
+    const url = await p.eval("location.origin + location.pathname"), todos = [];
+    for (let k = parte[1] > 1 ? parte[0] : 1; k <= (parte[1] > 1 ? parte[0] : PARTES_MESAS); k++) { await p.ir(url, 600); todos.push(...await p.eval(MESAS([k, parte[1] > 1 ? parte[1] : PARTES_MESAS]))); }
+    return todos;
+  }
   // el mapa se dibuja apenas llegan sus archivos
   if (raiz === "mu") for (let k = 0; k < 40 && await p.eval(`!document.querySelector("#mu-lienzo svg .mu-nodo") && document.getElementById("mu-sin-mapa").hidden`); k++) await new Promise(r => setTimeout(r, 250));
   return p.eval(raiz === "mu" ? MUDANZAS : GOBIERNOS(parte));
