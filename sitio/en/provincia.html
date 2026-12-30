@@ -7,7 +7,7 @@
 var K="tema",L="tema-lugar",r=d.documentElement;
 function lee(){var t;try{t=localStorage.getItem(K)}catch(e){}return t==="noche"||t==="dia"?t:w.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"noche":"dia"}
 var t=r.dataset.tema=lee();
-if(t==="noche")d.write('<meta name="color-scheme" content="dark"><meta name="theme-color" content="#1A1D20"><link rel="stylesheet" href="../noche.css?v=1b0939e8">');
+if(t==="noche")d.write('<meta name="color-scheme" content="dark"><meta name="theme-color" content="#1A1D20"><link rel="stylesheet" href="../noche.css?v=84f563b7">');
 d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-noche]");if(!b)return;
 try{localStorage.setItem(K,t==="noche"?"dia":"noche");sessionStorage.setItem(L,JSON.stringify([location.pathname,scrollY,e.detail?0:1]))}catch(x){return}
 location.reload()});
@@ -50,7 +50,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
      mismas versiones que daban cdnjs y jsDelivr): si una de esas CDN fallaba o estaba bloqueada, las páginas quedaban vacías -->
 <script src="../lib/d3-7.8.5.min.js?v=a029baa963" defer></script>
 <script src="../lib/topojson-client-3.1.0.min.js?v=bc057598e8" defer></script>
-<link rel="stylesheet" href="../datina.css?v=4c3c11372a">
+<link rel="stylesheet" href="../datina.css?v=7159429a8d">
 <link rel="stylesheet" href="../menu-b.css?v=b59f22705a">
 <link rel="alternate" hreflang="es" href="https://datina.com.ar/provincia">
 <link rel="alternate" hreflang="en" href="https://datina.com.ar/en/provincia">
@@ -135,7 +135,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <!-- 5 de noviembre de 2026, pedido del autor: el menú de la página, que escribe el constructor y sigue a quien baja. A la izquierda desde 1200
          píxeles y, en pantallas más chicas, una franja fija que se despliega -->
     <div class="prov-cuerpo">
-    <nav class="prov-indice" id="perfil-indice" aria-label="On this page"><button type="button" class="pi-btn" aria-expanded="false" aria-controls="pi-listas"><span class="pi-txt">On this page<span class="pi-actual"></span></span><span class="desp-signo" aria-hidden="true"></span></button><p class="pi-tit">On this page</p><div class="pi-listas" id="pi-listas"><ul><li><a href="#prov-destaca">Where it stands out</a></li><li><a href="#prov-compara">Compare with another province</a></li><li><a href="#prov-puestos">How its rank changed</a></li><li><a href="#prov-censos">How it changed between the 2010 and 2022 censuses</a></li><li><a href="#prov-establecimientos">Schools and hospitals</a></li></ul><ul><li><a href="#pg-trabajo">Jobs</a></li><li><a href="#pg-social">Social security</a></li><li><a href="#pg-economia">Economy</a></li><li><a href="#pg-salud">Health</a></li><li><a href="#pg-educacion">Education</a></li><li><a href="#pg-seguridad">Public safety</a></li><li><a href="#pg-poblacion">Population and migration</a></li><li><a href="#pg-gobierno">Government</a></li><li><a href="#pg-vivienda">Housing and services</a></li><li><a href="#pg-energia">Energy</a></li><li><a href="#pg-turismo">Tourism and nature</a></li><li><a href="#pg-capital">The capital</a></li></ul><ul><li><a href="#prov-historia">History</a></li></ul></div></nav>
+    <nav class="prov-indice" id="perfil-indice" aria-label="On this page"><button type="button" class="pi-btn" aria-expanded="false" aria-controls="pi-listas"><span class="pi-txt">On this page<span class="pi-actual"></span></span><span class="desp-signo" aria-hidden="true"></span></button><p class="pi-tit">On this page</p><div class="pi-listas" id="pi-listas"><ul><li><a href="#prov-destaca">Where it stands out</a></li><li><a href="#prov-compara">Compare with another province</a></li><li><a href="#prov-puestos">How its rank changed</a></li><li><a href="#prov-censos">How it changed between the 2010 and 2022 censuses</a></li><li><a href="#prov-empresas">Large companies</a></li><li><a href="#prov-establecimientos">Schools and hospitals</a></li></ul><ul><li><a href="#pg-trabajo">Jobs</a></li><li><a href="#pg-social">Social security</a></li><li><a href="#pg-economia">Economy</a></li><li><a href="#pg-salud">Health</a></li><li><a href="#pg-educacion">Education</a></li><li><a href="#pg-seguridad">Public safety</a></li><li><a href="#pg-poblacion">Population and migration</a></li><li><a href="#pg-gobierno">Government</a></li><li><a href="#pg-vivienda">Housing and services</a></li><li><a href="#pg-energia">Energy</a></li><li><a href="#pg-turismo">Tourism and nature</a></li><li><a href="#pg-capital">The capital</a></li></ul><ul><li><a href="#prov-historia">History</a></li></ul></div></nav>
     <div class="prov-contenido">
     <!-- "Dónde se destaca" (etapa 6 del plan de mejora): las cifras más altas y más bajas de la provincia elegida, las arma datina.js -->
     <section class="prov-destaca" id="prov-destaca" aria-labelledby="prov-destaca-t" hidden></section>
@@ -145,6 +145,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <section class="prov-puestos" id="prov-puestos" aria-labelledby="prov-puestos-t" hidden></section>
     <!-- F12 (plan de mejora, 31 de octubre de 2026): cómo cambió la provincia entre los censos 2010 y 2022, con los tres cambios más grandes -->
     <section class="prov-censos" id="prov-censos" aria-labelledby="prov-censos-t" hidden></section>
+    <!-- las grandes empresas que producen en la provincia (28 de diciembre de 2026): las tres del mapa de Sector privado, con su fuente -->
+    <section class="prov-empresas" id="prov-empresas" aria-labelledby="prov-empresas-t" hidden></section>
     <!-- Escuelas y hospitales (9 de noviembre de 2026, docs/roadmap/ESTABLECIMIENTOS.md): las escuelas primarias y secundarias y los hospitales
          públicos con internación de la jurisdicción, en un mapa de sus departamentos. El marcado es fijo (pintarPanel no lo rehace al cambiar el
          ancho): datina.js lo llena una vez por provincia y el mapa solo se acomoda. 03 le agrega la versión de las tablas y la fecha de cada
@@ -326,12 +328,12 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="../datos/fichas.js?v=1d0252f70f" defer></script>
-<script src="../partes/provincia.js?v=949fc2637d" defer></script>
+<script src="../datos/fichas.js?v=808aaaeb10" defer></script>
+<script src="../partes/provincia.js?v=baa04aa0b6" defer></script>
 <script src="../menu-b.js?v=35bef9af3b" defer></script>
-<script src="nucleo.js?v=6ebe978e73" defer></script>
-<script src="comun.js?v=424aa679c3" defer></script>
-<script src="partes/provincia.js?v=d41e622511" defer></script>
-<script src="../datina.js?v=38eb23564b" defer></script>
+<script src="nucleo.js?v=cacf27086e" defer></script>
+<script src="comun.js?v=e4eeb90e0b" defer></script>
+<script src="partes/provincia.js?v=27eb192197" defer></script>
+<script src="../datina.js?v=fb6e17a8cf" defer></script>
 </body>
 </html>

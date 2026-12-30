@@ -379,7 +379,7 @@ const DG = R.dengue, VC = R.vacunas;
 const fDg = v => v >= 10 ? n0(v) : n1(v);
 // La "y" pasa a "e" delante de una palabra que empieza con el sonido de la i ("Misiones e Iguazú", "e INDEC"), salvo si la i forma
 // un diptongo ("agua y hielo"). yE(s) devuelve la conjunción con la palabra, sin mirar las etiquetas ni los signos del principio.
-const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(String(s).replace(/<[^>]*>/g, "").replace(/^[^\p{L}\d]+/u, "")) ? "e " : "y ") + s;
+const yE = s => (/^(h?[ií](?![aeiouáéíóú])|ypf\b)/i.test(String(s).replace(/<[^>]*>/g, "").replace(/^[^\p{L}\d]+/u, "")) ? "e " : "y ") + s;
 const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " " + yE(xs[xs.length - 1]) : xs.join("");
 const grados = v => (v > 0 ? "+" : "") + n2(v) + " °C";
 const e = R.energia, nac = R.nacimientos, s = R.suicidio, em = R.empleo, mo = R.mortalidad, su = R.sube,
@@ -538,6 +538,7 @@ const PAP = R.privadas_aprender;
 const ESP = R.escuelas_primarias, ESS = R.escuelas_secundarias;  // las escuelas primarias cada 1.000 chicos de 5 a 14 años (fase 3)
 // las sociedades nuevas del Registro Nacional de Sociedades (plan de mejora, sección 10, 31 de octubre de 2026)
 const SOC = R.sociedades;
+const GEM = R.grandes_empresas, LID = R.empresas_lideres;
 const pesosDeuda = v => `${milDeuda(v)} pesos`;
 // superávit o déficit, en palabras
 const sobra = v => v < 0 ? "déficit" : "superávit";
@@ -4032,6 +4033,10 @@ const CLAVE = {
     Object.keys(CPA.atrasadas).length ? "por habitante, promedio de las jurisdicciones con datos" : "por habitante, promedio del país"],
   "f-sociedades": [n1(SOC.pais), `sociedades comerciales cada 100.000 habitantes se constituyeron en el país en ${SOC.anio}`,
     `sociedades nuevas cada 100.000 habitantes, ${SOC.anio}`],
+  "f-grandes-empresas": [n0(GEM.grupos[0][1]), `de las 24 jurisdicciones tienen un establecimiento donde produce ${GEM.grupos[0][0]}, el grupo que está en más de ellas en la lista que Datina revisó en ${GEM.revisado}`,
+    `de las 24 jurisdicciones tienen un establecimiento donde produce ${GEM.grupos[0][0]}, ${GEM.revisado}`],
+  "f-empresas-lideres": [n0(LID.autos.primeras[0][1]), `de las 24 jurisdicciones tienen a ${LID.autos.primeras[0][0]} como la marca con más autos nuevos inscriptos, ${LID.autos.desde} a ${LID.autos.hasta}`,
+    `de las 24 jurisdicciones tienen a ${LID.autos.primeras[0][0]} como la marca con más autos nuevos, ${LID.autos.desde} a ${LID.autos.hasta}`],
   "f-escuelas-secundarias": [n1(ESS.pais), `escuelas secundarias cada 1.000 chicos de 12 a 17 años había en todo el país en ${ESS.fecha}`,
     `escuelas secundarias cada 1.000 chicos de 12 a 17 años, ${ESS.fecha}`],
   "f-escuelas-primarias": [n1(ESP.pais), `escuelas primarias cada 1.000 chicos de 5 a 14 años había en todo el país en ${ESP.fecha}`,
@@ -6497,6 +6502,8 @@ if (PAGINA !== "inicio") {
     "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne"], "f-vino": ["vino"], "f-yerba": ["yerba", "mate", "cafe", "cafe o yerba"], "f-origen-cafe-yerba": ["de donde viene el cafe", "de donde viene la yerba"], "f-yerba-exportacion": ["exportacion de yerba"], "f-yerba-paises": ["yerba uruguay", "mate uruguay"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
     "f-empresas": ["empresas", "empleadores"], "f-socios-que": ["que le vendemos", "que le compramos", "comparar paises"], "f-valor-kilo": ["valor por kilo", "precio por kilo", "dolares por kilo"], "f-mayoristas": ["precios mayoristas", "mayoristas", "ipim"], "f-sectores-empleo": ["empleo por sector", "productividad"], "f-canastas": ["canasta", "canasta basica"], "f-crianza": ["crianza", "canasta de crianza", "cuota alimentaria"], "f-industria": ["industria", "produccion industrial", "ipi", "mineria"], "f-socios": ["socios comerciales", "saldo con china", "comercio con brasil", "deficit comercial con"], "f-socios-hist": ["historia del comercio exterior", "socios comerciales desde 1986"], "f-emae": ["actividad economica", "emae"], "f-carceles": ["carceles", "presos"], "f-sin-condena": ["sin condena", "presos sin condena", "procesados", "prision preventiva"],
     "f-coparticipacion": ["coparticipacion", "coparticipacion federal", "reparto de impuestos"],
+    "f-grandes-empresas": ["grandes empresas", "principales empresas", "empresas más grandes", "fábricas", "plantas", "industrias", "Arcor", "Techint", "YPF"],
+    "f-empresas-lideres": ["empresas líderes", "quién lidera", "petroleras", "estaciones de servicio", "sucursales bancarias", "bancos", "marcas de autos", "marca de auto más vendida", "Toyota", "Banco Nación"],
     "f-sociedades": ["sociedades", "empresas nuevas", "crear empresas", "nuevas sociedades", "emprendimientos"],
     "f-medicos": ["medicos", "medicos por habitante", "cantidad de medicos", "medico"],
     "f-hospitales": ["hospitales", "hospital", "hospitales publicos", "terapia intensiva", "hospitales por habitante"],

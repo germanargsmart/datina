@@ -653,12 +653,16 @@
         "f-empresas",
         "f-empresas-tamano",
         "f-dinamica-empresas",
-        "f-sociedades"
+        "f-sociedades",
+        "f-grandes-empresas",
+        "f-empresas-lideres"
       ],
       "resumen": [
         "empresas",
         "empleadores",
-        "sociedades"
+        "sociedades",
+        "grandes_empresas",
+        "empresas_lideres"
       ],
       "js": [
         "LEAD.empresas-tamano",
@@ -4439,7 +4443,9 @@
     "SERIE_CIFRA.f-carne",
     "SERIE_CIFRA.f-vino",
     "SERIE_CIFRA.f-yerba",
-    "SERIE_CIFRA.f-yerba-exportacion"
+    "SERIE_CIFRA.f-yerba-exportacion",
+    "CLAVE.f-grandes-empresas",
+    "CLAVE.f-empresas-lideres"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -5803,7 +5809,8 @@
     "Matrimonios y divorcios": "Marriages and divorces",
     "Transporte público y vehículos": "Public transit and vehicles",
     "Rutas": "Roads",
-    "Trenes": "Trains"
+    "Trenes": "Trains",
+    "Grandes empresas": "Large companies"
   },
   "ui": {
     "Medida": "Measure",
@@ -6019,7 +6026,8 @@
     "Ver los datos del cruce": "Show the data for this pair",
     "Regresión múltiple: cómo se relaciona un indicador con varios a la vez. Es el análisis más técnico de los tres.": "Multiple regression: how one indicator is related to several at once. It is the most technical of the three analyses.",
     "Indicador a explicar": "Indicator to explain",
-    "Variables explicativas, hasta cuatro": "Explanatory variables, up to four"
+    "Variables explicativas, hasta cuatro": "Explanatory variables, up to four",
+    "Rubro": "Sector"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -7024,7 +7032,20 @@
     "yerba_millones_kg": "Yerba mate, millions of kg",
     "cafe_millones_kg": "Coffee, millions of kg",
     "kg_por_habitante": "Kilograms per person",
-    "como_se_mide": "How it is measured"
+    "como_se_mide": "How it is measured",
+    "actividad": "What it does there",
+    "lugar": "Place",
+    "en_el_mapa": "Named on the map",
+    "hecho": "Halt, cutback or closure",
+    "hecho_fecha": "Date reported",
+    "hecho_fuente": "Source of the report",
+    "fuente_fecha": "Source date",
+    "senal_fuente": "Latest source showing it still operates",
+    "senal_fecha": "Date of that source",
+    "primera_en": "Largest share of",
+    "primera_pct": "Share (%)",
+    "primera_anio": "Year of the share",
+    "primera_fuente": "Source of the share"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -7817,6 +7838,13 @@
     "f-yerba-paises": {
       "millones_kg": "Total, millions of kg",
       "anios": "Years averaged"
+    },
+    "f-grandes-empresas": {
+      "industria": "Industry"
+    },
+    "f-empresas-lideres": {
+      "cantidad": "Quantity",
+      "empresa_en_la_fuente": "Name in the source"
     }
   },
   "tal_cual": {
@@ -7974,6 +8002,19 @@
     ],
     "f-origen-cafe-yerba": [
       "lugar"
+    ],
+    "f-grandes-empresas": [
+      "empresa",
+      "grupo",
+      "lugar",
+      "fuente",
+      "senal_fuente",
+      "hecho_fuente",
+      "primera_fuente"
+    ],
+    "f-empresas-lideres": [
+      "empresa",
+      "empresa_en_la_fuente"
     ]
   },
   "leyes": {
@@ -9878,7 +9919,181 @@
     "Ruanda": "Rwanda",
     "Salida de molino al mercado interno": "Mill shipments to the domestic market",
     "Solo lo que le vendió la Argentina": "Only what Argentina sold to it",
-    "Importado menos exportado": "Imports minus exports"
+    "Importado menos exportado": "Imports minus exports",
+    "Centrales térmicas": "Thermal power plants",
+    "Planta de gaseosas": "Soft drink bottling plant",
+    "Terminal de contenedores": "Container terminal",
+    "Central térmica": "Thermal power plant",
+    "Fábrica de tubos de acero sin costura": "Seamless steel pipe mill",
+    "Fábrica de camionetas": "Pickup factory",
+    "Refinería de petróleo": "Oil refinery",
+    "Fábricas de golosinas y otros alimentos": "Factories making candy and other foods",
+    "Fábrica de medicamentos": "Pharmaceutical plant",
+    "Fábrica de la camioneta Ranger": "Ranger pickup factory",
+    "Fábrica de cemento": "Cement plant",
+    "Fábrica de lácteos": "Dairy plant",
+    "Fábrica de papas congeladas": "Frozen potato factory",
+    "Fábrica de papas fritas y snacks": "Potato chip and snack factory",
+    "Fábrica de urea y fertilizantes": "Urea and fertilizer plant",
+    "Fábrica de cerveza": "Brewery",
+    "Fábrica de chapas y aceros planos": "Flat steel mill",
+    "Fábrica de golosinas": "Candy factory",
+    "Fábrica de golosinas y molienda de maíz": "Candy factory and corn mill",
+    "Fábrica de cemento, morteros y aditivos": "Cement, mortar and additives plant",
+    "Fábrica de autos y camionetas": "Car and pickup factory",
+    "Fábrica de bioetanol de maíz": "Corn ethanol plant",
+    "Fábrica de herbicidas": "Herbicide plant",
+    "Fábrica de camiones": "Truck factory",
+    "Central nuclear": "Nuclear power plant",
+    "Fábrica de autos, camionetas y motores": "Car, pickup and engine factory",
+    "Fábrica de cajas de cambio": "Transmission factory",
+    "Molinos de arroz": "Rice mills",
+    "Fábrica de yerba mate y té, y aserradero": "Yerba mate and tea processing plant, and sawmill",
+    "Fábrica de cerveza y gaseosas": "Brewery and soft drink plant",
+    "Central eléctrica con restos de la madera": "Wood-waste power plant",
+    "Parque solar": "Solar farm",
+    "Siembra de granos": "Grain farming",
+    "Fábrica de aluminio": "Aluminum smelter",
+    "Yacimiento de petróleo Cerro Dragón": "Cerro Dragón oil field",
+    "Yacimiento de petróleo": "Oil field",
+    "Yacimientos de petróleo El Trébol y Manantiales Behr": "El Trébol and Manantiales Behr oil fields",
+    "Fábrica de jugos y bebidas": "Juice and beverage factory",
+    "Faena de pollos": "Chicken processing plant",
+    "Fábrica de jabón en polvo y lavavajillas": "Laundry and dish detergent factory",
+    "Molino de arroz": "Rice mill",
+    "Fábrica de cajas de cartón corrugado": "Corrugated box factory",
+    "Yacimientos de petróleo": "Oil fields",
+    "Ingenio de azúcar, bioetanol y papel": "Sugar mill that also makes ethanol and paper",
+    "Fábrica de biodiésel de soja": "Soybean biodiesel plant",
+    "Parque eólico y solar": "Wind and solar farm",
+    "Fábrica de envases para bebidas y alimentos": "Beverage and food packaging factory",
+    "Fábrica de zapatillas": "Sneaker factory",
+    "Planta que envasa vino": "Wine bottling plant",
+    "Fábrica de alimentos": "Food factory",
+    "Fábrica de papel reciclado para cartón": "Mill making recycled paper for cardboard",
+    "Bodega": "Winery",
+    "Fábricas de pasta de celulosa y madera": "Pulp and wood products mills",
+    "Fábrica de yerba mate": "Yerba mate processing plant",
+    "Fábrica de papel para bolsas y cartón": "Mill making paper for bags and cardboard",
+    "Planta que separa los líquidos del gas": "Plant that separates liquids from natural gas",
+    "Refinería y yacimientos de Vaca Muerta": "Oil refinery and Vaca Muerta shale fields",
+    "Yacimiento y central eléctrica": "Oil and gas field and power plant",
+    "Yacimientos de gas y petróleo": "Gas and oil fields",
+    "Yacimientos de gas": "Gas fields",
+    "Yacimiento de gas": "Gas field",
+    "Yacimiento de gas Fortín de Piedra": "Fortín de Piedra gas field",
+    "Parque eólico": "Wind farm",
+    "Yacimientos de petróleo de Vaca Muerta": "Vaca Muerta shale oil fields",
+    "Plantación de lúpulo para cerveza": "Hop farm for beer",
+    "Yacimientos de petróleo y gas": "Oil and gas fields",
+    "Bodega El Esteco": "El Esteco winery",
+    "Ingenio de azúcar, bioetanol y energía": "Sugar mill that also makes ethanol and power",
+    "Yacimientos de gas Ramos y Aguaragüe": "Ramos and Aguaragüe gas fields",
+    "Cría de ganado y frigorífico": "Cattle ranching and meatpacking plant",
+    "Planta que procesa gas, propano y butano": "Natural gas, propane and butane processing plant",
+    "Fábrica de tomate procesado": "Tomato processing plant",
+    "Mina de oro y plata Veladero": "Veladero gold and silver mine",
+    "Molienda y despacho de cemento": "Cement grinding and shipping plant",
+    "Fábrica de vegetales procesados": "Vegetable processing plant",
+    "Fábrica de galletitas": "Cookie and cracker factory",
+    "Fábrica de pañales": "Diaper factory",
+    "Fábrica de pasta dental y enjuagues": "Toothpaste and mouthwash factory",
+    "Fábrica de quesos": "Cheese factory",
+    "Fábrica de pañales y toallitas": "Diaper and wipes factory",
+    "Fábrica de bolsas de papel": "Paper bag factory",
+    "Engorde de vacunos en corral": "Cattle feedlot",
+    "Fábrica de varillas para pozos petroleros": "Factory making rods for oil wells",
+    "Mina de oro y plata": "Gold and silver mine",
+    "Mina de oro y plata Cerro Negro": "Cerro Negro gold and silver mine",
+    "Fábrica de tractores, cosechadoras y motores": "Tractor, combine and engine factory",
+    "Fábrica de aceite y harina de soja, con puerto": "Soybean oil and meal plant with a port",
+    "Fábrica de fiambres y faena de cerdos y vacunos": "Cold cuts factory and hog and cattle slaughterhouse",
+    "Fábrica de acero": "Steel mill",
+    "Molienda de soja, con puerto": "Soybean crushing plant with a port",
+    "Fábrica de motos": "Motorcycle factory",
+    "Fábrica de autos": "Car factory",
+    "Fábrica de quesos y otros lácteos": "Cheese and dairy plant",
+    "Fábrica de aceite de soja, con puerto": "Soybean oil plant with a port",
+    "Fábrica de jabones": "Soap factory",
+    "Campos de granos y ganadería": "Grain and cattle farms",
+    "Ingenio de azúcar": "Sugar mill",
+    "Fábrica de cajas de cambio y diferenciales": "Transmission and differential factory",
+    "Fábrica de levadura": "Yeast factory",
+    "Planta de gaseosas e ingenio de azúcar": "Soft drink bottling plant and sugar mill",
+    "Fábrica de electrónica y electrodomésticos": "Electronics and appliance factory",
+    "Fábrica de agroquímicos": "Agrochemical plant",
+    "Yacimientos de gas en el mar y plantas en tierra": "Offshore gas fields and onshore plants",
+    "Fábrica de celulares y electrónica": "Cell phone and electronics factory",
+    "Fábrica de televisores": "Television factory",
+    "Fábrica de film y bolsas de polietileno": "Polyethylene film and bag factory",
+    "fábrica": "factory",
+    "yacimiento": "oil or gas field",
+    "mina": "mine",
+    "campo": "farm",
+    "central o parque": "power plant, wind farm or solar farm",
+    "puerto": "port",
+    "Bebidas": "Beverages",
+    "Cemento y construcción": "Cement and construction",
+    "Electrónica y electrodomésticos": "Electronics and appliances",
+    "Energía": "Energy",
+    "Minería": "Mining",
+    "Papel y madera": "Paper and wood",
+    "Puertos": "Ports",
+    "Química y plásticos": "Chemicals and plastics",
+    "Siderurgia y metales": "Steel and metals",
+    "Textil y calzado": "Textiles and footwear",
+    "producción de petróleo de la provincia": "the province's oil production",
+    "producción de gas de la provincia": "the province's natural gas production",
+    "producción de autos y camionetas del país": "the country's car and pickup production",
+    "molienda de caña de azúcar de la provincia": "the province's sugarcane milling",
+    "Anunció el cierre definitivo de la planta de La Campagnola en Mar del Plata, con 75 trabajadores": "Announced the permanent closure of the La Campagnola plant in Mar del Plata, which had 75 workers",
+    "Paró la planta una semana por mes hasta agosto, con el 75% del salario": "Halted production one week a month until August, with workers on 75% of their pay",
+    "Cerró la planta de Chamical, con 50 despidos, y concentró la producción en la capital": "Closed the Chamical plant, laying off 50 workers, and concentrated production in the provincial capital",
+    "Frenó la producción en julio y suspendió a sus 600 trabajadores permanentes, con el salario completo. Volvieron ese mes": "Stopped production in July and suspended its 600 permanent workers on full pay. They returned that month",
+    "kilómetro 8 de la ruta provincial 301": "kilometer 8 of Provincial Route 301",
+    "yacimiento El Corcobo": "El Corcobo field",
+    "entre Villa Elisa y Pronunciamiento": "between Villa Elisa and Pronunciamiento",
+    "departamento General San Martín": "General San Martín department",
+    "Palmar Largo, departamento Ramón Lista": "Palmar Largo, Ramón Lista department",
+    "Joaquín V. González y Pichanal": "Joaquín V. González and Pichanal",
+    "Mercedes y Paso de los Libres": "Mercedes and Paso de los Libres",
+    "Puerto Esperanza y Puerto Piray": "Puerto Esperanza and Puerto Piray",
+    "área Pampa del Castillo": "Pampa del Castillo concession area",
+    "área Diadema": "Diadema concession area",
+    "cerca de Comodoro Rivadavia": "near Comodoro Rivadavia",
+    "área Agua del Cajón": "Agua del Cajón concession area",
+    "área El Trapial": "El Trapial concession area",
+    "áreas Sierra Chata y El Mangrullo": "Sierra Chata and El Mangrullo concession areas",
+    "áreas Aguada Pichana Oeste y Lindero Atravesado": "Aguada Pichana Oeste and Lindero Atravesado concession areas",
+    "área Mata Mora Norte": "Mata Mora Norte concession area",
+    "área La Calera": "La Calera concession area",
+    "áreas Sierras Blancas y Cruz de Lorena": "Sierras Blancas and Cruz de Lorena concession areas",
+    "cerca de Añelo": "near Añelo",
+    "áreas Aguada Pichana Este y San Roque": "Aguada Pichana Este and San Roque concession areas",
+    "área Bajada del Palo Oeste": "Bajada del Palo Oeste concession area",
+    "cerca de Cipolletti y General Roca": "near Cipolletti and General Roca",
+    "cerca de General Roca": "near General Roca",
+    "áreas Confluencia Norte y Sur": "Confluencia Norte and Confluencia Sur concession areas",
+    "área Agua Salada": "Agua Salada concession area",
+    "áreas Señal Picada y Los Caldenes": "Señal Picada and Los Caldenes concession areas",
+    "cerca de Puerto San Julián": "near Puerto San Julián",
+    "área Cañadón de la Escondida-Las Heras": "Cañadón de la Escondida-Las Heras concession area",
+    "cerca de Perito Moreno": "near Perito Moreno",
+    "área Meseta Cerón Chico": "Meseta Cerón Chico concession area",
+    "Salto y San Pedro": "Salto and San Pedro",
+    "Bandera y Los Juríes": "Bandera and Los Juríes",
+    "El Manantial y Famaillá": "El Manantial and Famaillá",
+    "Río Cullen y Cañadón Alfa": "Río Cullen and Cañadón Alfa",
+    "Refinería y yacimientos de petróleo": "Oil refinery and oil fields",
+    "petróleo": "oil",
+    "gas": "gas",
+    "nafta y gasoil": "gasoline and diesel",
+    "bancos": "banks",
+    "autos nuevos": "new cars",
+    "m3": "cubic meters",
+    "miles de m3": "thousand cubic meters",
+    "sucursales": "branches",
+    "inscripciones": "registrations"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -14838,6 +15053,54 @@
       "fuente": [
         "4fa1f565",
         "Sources: INDEC (National Institute of Statistics and Censuses), foreign trade, United Nations (Comtrade), World Bank, and Ministry of Economy (SSPMI), with data from the National Yerba Mate Institute"
+    ]
+    },
+    "f-grandes-empresas": {
+      "h2": [
+        "59cf04da",
+        "Which large companies have production sites in each province?"
+      ],
+      "sub": [
+        "24ef96b1",
+        "Up to three large companies with a factory, an oil or gas field, a mine, a farm, a power plant or a port in each province, according to a list Datina reviewed in {{grandes_empresas.revisado|per}}"
+      ],
+      "fuente": [
+        "173d68dc",
+        "Sources: list of large companies from ARCA, the federal tax and customs agency, Secretariat of Energy, and one public source for each site, linked in the table"
+      ]
+    },
+    "f-empresas-lideres": {
+      "h2": [
+        "7bb2f43c",
+        "Which companies lead in each province?"
+      ],
+      "sub": [
+        "d93d16bb",
+        "The company with the largest share of each province's oil production, gas production, gasoline and diesel sales, bank branches and new car registrations, {{empresas_lideres.desde|per}} through {{empresas_lideres.hasta|per}}"
+      ],
+      "m.petroleo": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas": [
+        "ead9650a",
+        "Gas"
+      ],
+      "m.nafta": [
+        "8c6290b1",
+        "Gasoline and diesel"
+      ],
+      "m.bancos": [
+        "d550634f",
+        "Banks"
+      ],
+      "m.autos": [
+        "45e043e3",
+        "New cars"
+      ],
+      "fuente": [
+        "891cc52f",
+        "Sources: Secretariat of Energy, Central Bank of Argentina and DNRPA, the motor vehicle registry"
       ]
     }
   },
