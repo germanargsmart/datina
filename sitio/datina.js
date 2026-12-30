@@ -3875,7 +3875,7 @@ const conTabla = propia || nombre && DIFERIDAS[nombre] || Array.isArray(filas) &
 [...f.querySelectorAll(".panel-pestana[data-vieja]")].some(x => TABLA_PROPIA[x.dataset.vieja]);
 const desc = `aria-describedby="${tituloFicha.id || (tituloFicha.id = f.id + "-tit")}"`;
 const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>${tr("Cómo se calcula")}</a>` : "",
-!f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? tr("de dónde sale") : tr("De dónde sale")}</a>` : ""]
+!f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${enlaceIdioma(`relaciones?n=${f.id}`)}" ${desc}>${PARA_ENTENDER ? tr("de dónde sale") : tr("De dónde sale")}</a>` : ""]
 .filter(Boolean);
 if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(tr(" y "))}</span>`);
 acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">${tr("Ver tabla")}</span></button>` : "") +

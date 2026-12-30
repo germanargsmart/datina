@@ -487,6 +487,8 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
   // los del mapa son SVG: su href no es texto, se resuelve desde la página
   const enlaces = await p.eval(`[...document.querySelectorAll("a[href]")].map(a => new URL(a.getAttribute("href"), location.href).href)`);
   enlaces.filter(u => u.startsWith(B)).forEach(u => { const pth = decodeURIComponent(new URL(u).pathname); if (!existsSync(archivoDe(pth))) rotos.add(pth); });
+  // "de dónde sale", al pie de cada ficha, abre el Explorador en el idioma de la página (30 de diciembre de 2026)
+  if (enlaces.some(u => u.startsWith(B) && /\/relaciones\?n=/.test(u) && u.startsWith(B + "en/") !== (idioma === "en"))) errores.push("un enlace de ficha lleva al Explorador de relaciones en el otro idioma");
   const extra = idioma === "en" ? await p.eval(`({lang: document.documentElement.lang, hechos: window.EN?.hechos?.() || [],
     sinNombre: [...document.querySelectorAll('svg[role="img"]')].filter(s => !s.getAttribute("aria-label") || /^(Gráfico|Mapa)\\b/.test(s.getAttribute("aria-label"))).length})`) : {};
   errores.push(...p.errores);
