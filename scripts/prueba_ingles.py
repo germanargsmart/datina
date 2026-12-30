@@ -379,6 +379,40 @@ def controles(problemas):
                     problemas.append(f"{pid}: el control del inglés viejo no vio que cambió scripts/{prog}.js")
             finally:
                 ingles.HUELLAS = de_verdad
+        # Elecciones por mesa: cada nota y cada fuente, con las mismas cifras en los dos idiomas (la prueba en Chrome recorre solo una parte de las elecciones)
+        if "mesas" in con_programa:
+            def cifras(t):
+                return sorted(re.sub(r"\D", "", x) for x in re.findall(r"\d+(?:[.,:]\d+)*", t))
+            # lo que cambia a propósito: el año de la ley Sáenz Peña, las cantidades que el castellano escribe con letras y la hora
+            a_proposito = [("ley Sáenz Peña", ["1912"]), ("seis de los catorce departamentos", ["14", "6"]), ("once listas", ["11", "700"]), ("09.50", ["950"]), ("diez listas", ["10"])]
+            # y sin castellano, salvo los nombres y lo que citan (las mismas palabras que busca prueba_ingles_paginas.mjs)
+            CASTELLANO = re.compile(r"(?<![^\W\d_])(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?![^\W\d_])"
+                                    r"|[¿¡ñÑ]|ciones?(?![^\W\d_])", re.I)
+            citados = sorted({l.strip() for f in ("nombres", "citas") for l in (RAIZ / "scripts" / "en" / f"mesas_{f}.txt").read_text(encoding="utf-8").splitlines()
+                              if len(l.strip()) > 2 and l[0] not in "#["}, key=len, reverse=True)
+            de_mesas = ingles._datos_en("mesas", con_programa["mesas"], T, SITIO, set())
+            for es in de_mesas:
+                en = T["datos"].get(es)
+                if en is None:
+                    continue
+                a, b = cifras(es), cifras(en)
+                for dice, de_mas in a_proposito:
+                    if dice.lower() in es.lower() and a != b:
+                        a, b = sorted(x for x in a if x != "0950"), sorted(b)
+                        for x in de_mas:
+                            if x in b and b.count(x) > a.count(x):
+                                b.remove(x)
+                if en != es:
+                    limpio = re.sub(r"\s+", " ", en.replace("\xa0", " "))
+                    for n in citados:
+                        if n in limpio:
+                            limpio = limpio.replace(n, " ")
+                    m = CASTELLANO.search(limpio)
+                    if m:
+                        problemas.append(f"mesas: parece castellano en el inglés de «{es[:80]}»: «{limpio[max(0, m.start() - 40):m.end() + 40]}» (si cita un título o un nombre, va en scripts/en/mesas_citas.txt)")
+                if a != b:
+                    problemas.append(f"mesas: las cifras no son las mismas en «{es[:80]}» y en su inglés: {sorted(set(a) ^ set(b))[:6]}")
+            hechos += 1
         if con_programa and set(T["datos"]) - usados:
             problemas.append(f'"datos" de textos.json tiene textos que ninguna herramienta usa: {sorted(set(T["datos"]) - usados)[:5]}')
         # el inglés viejo de lo que escribe el código: un texto de una cifra destacada que cambia

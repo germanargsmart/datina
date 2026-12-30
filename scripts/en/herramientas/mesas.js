@@ -42,6 +42,8 @@
     "Juan Domingo Perón (Laborismo y UCR-JR)": "Juan Domingo Perón (Laborismo and UCR-JR)", "Frente Renovador y UNA": "Frente Renovador and UNA",
     "Unión por Córdoba y Hacemos": "Unión por Córdoba and Hacemos"
   };
+  // en el medio de una frase, en minúscula lo que no es un nombre propio ("and other parties in 2")
+  const enFrase = n => ["Other parties", "Various parties", "Independents", "Others", "Various", "Provincial popular movements", "Conservative parties"].includes(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
   // varios partidos con los mismos candidatos: "A, con B, C y D". El "y" que se traduce es el que une dos partidos, no el de adentro de un nombre
   const juntos = s => {
     const i = s.indexOf(", con ");
@@ -72,9 +74,9 @@
     todoPais: "Whole country",
     elegi: {provincia: "Choose a province", seccion: "Choose a section", circuito: "Choose a circuit"},
     ejemplo: "For example, 1234",
-    sinMesas: "No polling stations in this election",
+    sinMesas: "No polling stations",
     sinDatos: "No data",
-    sinDatosEleccion: "No data for this election",
+    sinDatosEleccion: "No data",
     toda: {provincia: "Whole province", seccion: "Whole section", circuito: "Whole circuit"},
     circuito: c => `Circuit ${sinCodigo(c)}`,
     mesa: m => m === "Extranjeros y personas privadas de libertad" ? "Foreign residents and people in prison" : `Polling station ${m || "with no number"}`,
@@ -107,7 +109,7 @@
     cobertura: (prov, p) => `${prov ? `In ${prov}` : "Nationwide"}, the polling stations in the provisional count add up to ${p} of the votes cast for candidates in the final count: ${falta}.`,
     sub: (cargo, etiqueta, fecha, recuento) => `${cargo}, ${etiqueta}.${fecha ? ` The vote was held on ${fecha}.` : ""}${recuento ? ` ${recuento === "definitivo" ? "Final" : "Provisional"} count.` : ""}`,
     frases: {
-      masVotada: (donde, a, pa, b, pb) => `The list with the most votes${lugar[donde]} was ${a}, with ${pa} of the votes cast for candidates. ${b} came second, with ${pb}.`,
+      masVotada: (donde, a, pa, b, pb) => `The list with the most votes${lugar[donde]} was ${enFrase(a)}, with ${pa} of the votes cast for candidates. ${b} came second, with ${pb}.`,
       sinTotal: cargo => `Each jurisdiction votes for its own lists for ${para[cargo]}, so there is no nationwide total by list. Choose a province to see its lists.`
     },
     notas: {
@@ -192,12 +194,12 @@
       estaSeccion: "this section",
       conDatos: n => `the ${n} jurisdictions with data`,
       todoPais: "the whole country",
-      ganaUna: (donde, l, p) => `In ${donde}, the list with the most votes was ${l}, with ${p} of the votes cast for candidates.`,
-      gana: (donde, a, na, total, clase, b, nb) => `In ${donde}, ${a} got the most votes in ${na} of ${total} ${division[clase][1]}${b ? `, and ${b} in ${nb}.` : "."}`,
+      ganaUna: (donde, l, p) => `In ${donde}, the list with the most votes was ${enFrase(l)}, with ${p} of the votes cast for candidates.`,
+      gana: (donde, a, na, total, clase, b, nb) => `In ${donde}, ${enFrase(a)} got the most votes in ${na} of ${total} ${division[clase][1]}${b ? `, and ${enFrase(b)} in ${nb}.` : "."}`,
       part: (donde, clase, mediana, min, max) => `In ${donde}, turnout was ${mediana} or more in half of the ${division[clase][1]}. The lowest was ${min} and the highest was ${max}.`,
       partUna: (donde, p) => `In ${donde}, turnout was ${p}.`,
       sinPart: "The data for this election does not include the number of registered voters in each place, so the turnout map has no color.",
-      fuerza: (donde, f, p) => `In ${donde}, ${f} got ${p} of the votes cast for candidates.`,
+      fuerza: (donde, f, p) => `In ${donde}, ${enFrase(f)} got ${p} of the votes cast for candidates.`,
       hastaSeccion: l => `In ${lista(l)}, the map for this election goes down only to the section: the codes used then do not match the circuit map.`,
       hastaDepto: l => `In ${lista(l)}, the map goes down only to the department, with boundaries from the National Geographic Institute: the National Electoral Chamber does not allow its circuit map to be downloaded. The tables do go down to each circuit and polling station.`,
       sinCircuito: (prov, p) => `In ${prov}, the circuits of ${p} of the people who voted are not on the map.`,

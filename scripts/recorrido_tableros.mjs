@@ -171,7 +171,11 @@ const RUTAS = `(async () => {
 // notas y las fuentes), una sección, un circuito y una mesa de cada jurisdicción que los tiene, el cuadro del mouse de una muestra de lugares de cada mapa,
 // la jurisdicción que no votó, la búsqueda, los países del padrón y los avisos de un lugar que no existe en otra elección. Todo se elige por su código,
 // que es el mismo en los dos idiomas. El cuadro del mouse se lee sin dibujarlo
+// Entero son unos 8.000 estados y de 10 a 20 minutos en cada idioma. En cada PR van dos de las doce partes, con elecciones de todos los cargos y todas las
+// épocas y los avisos. Entero, con MESAS_ENTERA=1: después de sumar una elección o de cambiar textos. (Que cada nota y cada fuente tenga su inglés, con las
+// mismas cifras, lo controlan siempre el armado y prueba_ingles.py, con todos los archivos)
 export const PARTES_MESAS = 12;
+const PARTES_PR = process.env.MESAS_ENTERA ? Array.from({length: PARTES_MESAS}, (_, i) => i + 1) : [1, 7];
 const MESAS = parte => `(async () => {
   ${COMUN}
   const R = document.getElementById("ms"), $ = id => document.getElementById("ms-" + id), q = s => R.querySelector(s), qa = s => [...R.querySelectorAll(s)], [K, N] = ${JSON.stringify(parte)};
@@ -235,7 +239,7 @@ const MESAS = parte => `(async () => {
       for (let i = 0; i < 6; i++) { await elegir("prov", ""); await eleccion(de); await elegir("prov", p); await elegir("sec", algo("sec", i * 5)); await elegir("cir", algo("cir", i * 3)); if (i % 2) await elegir("mesa", algo("mesa", i)); foto(["circuito", de, p, i].join(" "), false); await eleccion(a); foto(["circuito en otra elección", a, p, i].join(" "), false); }
     // los países del padrón del exterior
     await elegir("prov", ""); await eleccion("2023-general-presidente");
-    for (const x of [...$("ext-pais").options].map(o => o.value)) { await elegir("ext-pais", x); estados.push({k: "padrón " + estados.length, h: 0, textos: leer($("ext-res"))}); }
+    for (const x of [...$("ext-pais").options].map(o => o.value).sort()) { await elegir("ext-pais", x); estados.push({k: "padrón " + x, h: 0, textos: leer($("ext-res"))}); }
     estados.push({k: "países del padrón", h: 0, textos: [...$("ext-pais").options].map(o => o.textContent).sort()});
   }
   window.fetch = pedir;
@@ -253,7 +257,7 @@ export async function recorrerTablero(p, raiz, parte = [1, 1]) {
   for (let k = 0; k < 40 && await p.eval(`document.getElementById("${raiz}").getAttribute("aria-busy") !== "false"`); k++) await new Promise(r => setTimeout(r, 250));
   if (raiz === "ms") {
     const url = await p.eval("location.origin + location.pathname"), todos = [];
-    for (let k = parte[1] > 1 ? parte[0] : 1; k <= (parte[1] > 1 ? parte[0] : PARTES_MESAS); k++) { await p.ir(url, 600); todos.push(...await p.eval(MESAS([k, parte[1] > 1 ? parte[1] : PARTES_MESAS]))); }
+    for (const k of parte[1] > 1 ? [parte[0]] : PARTES_PR) { await p.ir(url, 600); todos.push(...await p.eval(MESAS([k, parte[1] > 1 ? parte[1] : PARTES_MESAS]))); }
     return todos;
   }
   // el mapa se dibuja apenas llegan sus archivos
@@ -278,14 +282,19 @@ const meses = (t, l) => l.reduce((s, m, i) => s.replace(new RegExp(`(?<!\\p{L})$
 // y sin las direcciones de las fuentes, que son las mismas y tienen palabras ("cuatro", "julio"). Un período de un solo año es "1983 a 1983" en castellano
 // y "1983" en inglés
 const comun = t => t.replace(/(?<!\S)[\w-]+(\.[\w-]+)*\.[a-z]{2,}\/\S*/g, "").replace(/\b(\d{4}) a \1\b/g, "$1").replace(/\bCC\sBY(-SA)?\s\d\.\d(\s\w\w)?(?!\w)/g, "").replace(/(\d)[-–/](?=\d)/g, "$1 ");
-const iguales = t => comun(t).replace(/“?2\.771\.3644”?/g, "").replace(/\bCC[- ]BY(-\w+)*\s\d\.\d(\s\w\w)?(?!\w)/g, "");
+// en Elecciones por mesa los mismos textos salen en miles de estados: cada uno se calcula una sola vez
+const unaVez = (f, m = new Map()) => t => { if (!m.has(t)) m.set(t, f(t)); return m.get(t); };
+const DESDE_10 = new RegExp(`(?<![\\p{L}-])(${NUM_ES.slice(8).join("|")})(?!\\p{L})`, "gu");
+const iguales = t => comun(t).replace(/“?2\.771\.3644”?/g, "").replace(/(?<![\d.])(\d{1,3}(\.\d{1,3}){3}|\d\.\d\.\d)(?!\d)/g, "").replace(/\bCC[-\s]BY(-\w+)*\s\d\.\d(\s\w\w)?(?!\w)/g, "");
 export const IGUAL_TABLERO = {
   mu: {es: t => t.replace(/\b(por|cada) mil\b/g, "$1 1.000"), en: t => t.replace(/\b(three|four|five|six|seven|eight|nine) (?=departments|partidos|comunas)/g, (x, n) => NUM_EN.indexOf(n) + 2 + " ")},
   gb: {es: t => palabras(meses(comun(sinSolo(t, SOLO_ES)), MES_ES), NUM_ES), en: t => palabras(meses(comun(sinSolo(t, SOLO_EN)), MES_EN), NUM_EN)},
   // Rutas comerciales: "US$ 62,3 mil M" es "US$62.3 billion", y los años de una campaña ("2024/25") no son un número negativo
   rt: {es: t => t.replace(/\smil\sM(?!\p{L})/gu, " mil millones").replace(/\bdiez primeros\b/g, "10 primeros").replace(/(\d)[-–](?=\d)/g, "$1 "), en: t => t.replace(/(\d)[-–](?=\d)/g, "$1 ")},
-  // Elecciones por mesa: los meses y las cantidades, y lo que el inglés agrega o escribe de otra forma: el año de la ley Sáenz Peña, la hora con "a. m.",
-  // el número citado como está en la fuente ("2.771.3644") y los decimales de una versión o de un cuadro, que son iguales en los dos idiomas
-  ms: {es: t => palabras(meses(iguales(t).replace(/\bsetecientas\b/g, "700").replace(/\b09\.50\b/g, "9 50"), MES_ES), NUM_ES),
-    en: t => palabras(meses(iguales(t).replace(/\(the 1912 law/g, "(the law").replace(/\b9:50\b/g, "9 50"), MES_EN), NUM_EN)}
+  // Elecciones por mesa: las cantidades desde 10, que el castellano escribe con letras (en minúscula: "Gómez Diez" es un apellido), y lo que el inglés
+  // agrega o escribe de otra forma: el año de la ley Sáenz Peña, la hora ("09.50" y "9:50"), los ordinales ("la 5.ª circunscripción" y "constituency 5"),
+  // las décadas ("los años cincuenta" y "the 1950s") y los decimales con punto del castellano, que son números de tabla o de licencia ("5.13", "CC BY 2.5")
+  ms: {es: unaVez(t => iguales(t).replace(/\bseis de los catorce\b/g, "6 de los 14").replace(DESDE_10, (x, w) => ` ${NUM_ES.indexOf(w) + 2} `).replace(/\bsetecientas\b/g, "700").replace(/\b09\.50\b/g, "9 50")
+      .replace(/(\d+)\.[ªº]/g, "$1").replace(/años\streinta/g, "1930").replace(/años\scincuenta/g, "1950").replace(/(?<![\d.,])(\d)\.(\d{1,2})(?!\d|[.,]\d)/g, "$1,$2")),
+    en: unaVez(t => iguales(t).replace(/\bthe 1912 (?=law|national)/g, "the ").replace(/\b9:50\b/g, "9 50").replace(/\b(19[35]0)s\b/g, "$1").replace(/\b(\d+)(st|nd|rd|th)\b/g, "$1").replace(/(\d+)\.[ªº]/g, "$1"))}
 };
