@@ -251,7 +251,10 @@ def _datos_en(pid, conf, T, sitio, usados):
     """El inglés de los datos que lee una herramienta con programa propio ("datos" de la página en textos.json: el archivo de sitio/datos/ y los
     caminos de lo que no se ve, con comodines). La página en inglés pide el mismo archivo que la castellana. Cada texto que trae tiene que estar en
     "datos" (por su castellano exacto) o tener la forma de uno de "datos_patrones" (con $1 para lo que se copia, y la coma decimal como punto). Uno
-    sin inglés, o que cambió después de traducirlo, frena el armado. usados junta los de todas las páginas, para avisar los que ya no están."""
+    sin inglés, o que cambió después de traducirlo, frena el armado. usados junta los de todas las páginas, para avisar los que ya no están.
+    Un archivo puede llevar comodines ("mesas/mapa/**/*.json") y puede ser un CSV: el camino de sus textos es el nombre de la columna (Elecciones por
+    mesa, 30 de diciembre de 2026)."""
+    import csv
     out, faltan = {}, []
 
     def mirar(v, ruta, quedan):
@@ -269,7 +272,16 @@ def _datos_en(pid, conf, T, sitio, usados):
                     return
             faltan.append(f'"{v}" ({ruta})')
     for archivo, quedan in conf.get("datos", {}).items():
-        mirar(json.loads((sitio / "datos" / archivo).read_text(encoding="utf-8")), "", quedan)
+        rutas = sorted((sitio / "datos").glob(archivo)) if "*" in archivo else [sitio / "datos" / archivo]
+        if not rutas:
+            raise FallaIngles(f'{pid}: no hay ningún archivo "{archivo}" en sitio/datos/')
+        for ruta in rutas:
+            if ruta.suffix == ".csv":
+                with open(ruta, encoding="utf-8", newline="") as f:
+                    for fila in csv.DictReader(f):
+                        mirar(fila, "", quedan)
+            else:
+                mirar(json.loads(ruta.read_text(encoding="utf-8")), "", quedan)
     if faltan:
         faltan = list(dict.fromkeys(faltan))
         raise FallaIngles(f'{pid}: sus datos tienen {len(faltan)} textos sin inglés en "datos" de textos.json: ' + "; ".join(faltan[:60]))

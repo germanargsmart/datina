@@ -11,35 +11,234 @@
    Los textos no llevan cifras escritas a mano: salen de las tablas. */
 (() => {
   "use strict";
+  // todos los textos en castellano. El inglés (sitio/en/, docs/roadmap/INGLES.md) son los mismos, con las mismas claves, en
+  // scripts/en/herramientas/mesas.js. Cada frase va entera: lo que cambia (el año, la cifra ya escrita, el nombre) llega como dato, y lo que cambia la
+  // forma de la frase (el cargo, el lugar, la división del mapa) llega como un código
+  const CARGO_EN = {presidente: "presidente", diputados: "diputados nacionales", senadores: "senadores nacionales", gobernador: "gobernador"};
+  const EN_LUGAR = {pais: " en el país", mesa: " en esta mesa", circuito: " en este circuito", seccion: " en esta sección", departamento: " en este departamento",
+    comuna: " en esta comuna", circunscripcion: " en esta circunscripción", jurisdiccion: " en esta jurisdicción", "": ""};
+  const FUENTE_DEPTOS = {hasta2001: "la base de Ernesto Calvo", desde2003: "PolAr, a partir del Atlas Electoral de Andy Tow"};
+  const DIVISION = {circuitos: "circuito", secciones: "sección", departamentos: "departamento", jurisdicciones: "jurisdicción", circunscripciones: "circunscripción"};
+  const enLista = a => a.join(", ").replace(/, ([^,]*)$/, " y $1");
+  const FALTA = "faltan mesas que no se cargaron la noche de la elección, y el provisorio no cuenta el voto en el exterior ni en las cárceles";
+  const ES = {
+    idioma: "es-AR",
+    orden: "es",
+    lista: enLista,
+    // los nombres de las listas, las fuerzas y las secciones quedan en castellano en los dos idiomas, salvo los que no son un nombre propio ("Otros partidos")
+    nombreLista: s => s,
+    nombreFuerza: s => s,
+    nombreSeccion: s => s,
+    cargos: {presidente: "Presidente", diputados: "Diputados nacionales", senadores: "Senadores nacionales", gobernador: "Gobernador"},
+    jefe: "Jefe de Gobierno",
+    sinFuente: "Votó, pero no se encontró ninguna fuente con su resultado",
+    noEligio: cargo => `No eligió ${CARGO_EN[cargo]} en esta elección`,
+    soloProvincia: etiqueta => `${etiqueta}, solo por provincia`,
+    todoPais: "Todo el país",
+    elegi: {provincia: "Elegí una provincia", seccion: "Elegí una sección", circuito: "Elegí un circuito"},
+    ejemplo: "Por ejemplo, 1234",
+    sinMesas: "Sin mesas en esta elección",
+    sinDatos: "Sin datos",
+    sinDatosEleccion: "Sin datos en esta elección",
+    toda: {provincia: "Toda la provincia", seccion: "Toda la sección", circuito: "Todo el circuito"},
+    circuito: c => `Circuito ${c}`,
+    mesa: m => `Mesa ${m}`,
+    cifras: {mesas: "Mesas", electores: "Electores", votaron: "Votaron", participacion: "Participación"},
+    votos: {region: "Votos por lista", titulo: "Votos de cada lista y su porcentaje de los votos positivos", lista: "Lista", votos: "Votos", dePositivos: "de positivos"},
+    otros: {
+      blancos: (n, p) => `${n} en blanco (${p})`,
+      nulos: (n, uno, p) => `${n} ${uno ? "nulo" : "nulos"} (${p})`,
+      recurridos: (n, uno, p) => `${n} ${uno ? "recurrido, impugnado" : "recurridos, impugnados"} o de comando (${p})`,
+      frase: l => `De quienes votaron: ${l.join(", ")}.`
+    },
+    tabla: {sinDato: "sin dato", sinResultado: "sin resultado", primera: "Lista más votada", segunda: "Segunda"},
+    // la tabla de cada división: su título y el nombre de su columna
+    partes: {
+      jurisdiccion: ["¿Cómo votó cada jurisdicción?", "Jurisdicción"],
+      seccion: ["¿Cómo votó cada sección?", "Sección"],
+      departamento: ["¿Cómo votó cada departamento?", "Departamento"],
+      comuna: ["¿Cómo votó cada comuna?", "Comuna"],
+      circunscripcion: ["¿Cómo votó cada circunscripción?", "Circunscripción"],
+      circuito: ["¿Cómo votó cada circuito?", "Circuito"],
+      mesa: ["¿Cómo votó cada mesa?", "Mesa"]
+    },
+    historia: {
+      titulo: {circuito: "¿Cómo votó este circuito en cada elección?", seccion: "¿Cómo votó esta sección en cada elección?"},
+      sub: cargo => `${cargo}. La lista más votada y la segunda de cada elección, con su porcentaje de los votos positivos. Las listas cambian de nombre y de alianzas entre una elección y otra.`,
+      eleccion: "Elección",
+      noFigura: "No figura con este código en esa elección",
+      falla: {circuito: "No se pudo bajar la historia de este circuito. Los resultados de esta elección están completos. Al elegir otro lugar se vuelve a intentar.",
+        seccion: "No se pudo bajar la historia de esta sección. Los resultados de esta elección están completos. Al elegir otro lugar se vuelve a intentar."}
+    },
+    // qué parte del definitivo reúnen las mesas. prov: el nombre, o vacío si es todo el país
+    cobertura: (prov, p) => `${prov ? `En ${prov}, las` : "En todo el país, las"} mesas del escrutinio provisorio reúnen ${p} de los votos positivos del definitivo: ${FALTA}.`,
+    sub: (cargo, etiqueta, fecha, recuento) => `${cargo}, ${etiqueta}.${fecha ? ` Se votó el ${fecha}.` : ""}${recuento ? ` Escrutinio ${recuento}.` : ""}`,
+    frases: {
+      masVotada: (donde, a, pa, b, pb) => `La lista más votada${EN_LUGAR[donde]} fue ${a}, con ${pa} de los votos positivos, y la segunda, ${b}, con ${pb}.`,
+      sinTotal: cargo => `Cada jurisdicción vota sus propias listas de ${CARGO_EN[cargo]}, así que no hay un total de listas para el país. Elegí una provincia para ver las suyas.`
+    },
+    notas: {
+      sinDefinitivo: "No se pudo bajar el escrutinio definitivo: se muestra la suma de las mesas del provisorio.",
+      defAparte: "Escrutinio definitivo de cada jurisdicción. En esta elección no incluye el voto en el exterior ni en las cárceles: va aparte, más abajo.",
+      defCon: "Escrutinio definitivo de cada jurisdicción, con el voto de sus electores en el exterior y en las cárceles.",
+      totalAparte: "El total del país suma los escrutinios definitivos de las jurisdicciones. El voto en el exterior y en las cárceles, que la Cámara Nacional Electoral publicó aparte, no está sumado: va más abajo.",
+      totalCon: "El total de cada jurisdicción incluye el voto de sus electores en el exterior y en las cárceles.",
+      fuente: f => `Estos votos salen de ${f}. No hay un escrutinio oficial publicado como datos.`,
+      // uno: un solo departamento elegido
+      deptos: (uno, base) => `${uno ? "Este resultado no es" : "Los departamentos no son"} el escrutinio definitivo: ${uno ? "sale" : "salen"} de ${FUENTE_DEPTOS[base]}, y ${uno ? "puede" : "pueden"} no sumar exacto el total de la jurisdicción.`,
+      mesaPorMesa: rec => `Escrutinio ${rec} mesa por mesa.`,
+      // p: qué parte del definitivo de prov reúnen las mesas, o vacío si no se sabe
+      provisorio: (p, prov) => `Escrutinio provisorio, el único publicado mesa por mesa.${p ? ` Las mesas reúnen ${p} de los votos positivos del definitivo de ${prov}: ${FALTA}.` : ""}`,
+      masVotos: "Esta mesa registra más votos que electores. Puede ser un error de carga del telegrama, que el escrutinio definitivo corrige.",
+      mesaSin: rec => `Esta mesa figura sin resultado en el escrutinio ${rec}.`,
+      mesasSin: (n, total, rec) => `${n} de ${total} mesas figuran sin resultado en el escrutinio ${rec}: la participación no las cuenta.`,
+      nivel: "Para esta elección no hay datos que se puedan publicar por debajo de la jurisdicción.",
+      fuenteDe: (f, noOficial) => `${noOficial ? "No hay un escrutinio oficial publicado en línea. " : ""}Fuente: ${f}.`,
+      noOficial: l => `De ${enLista(l)} no hay un escrutinio oficial publicado en línea: ${l.length === 1 ? "su resultado sale" : "sus resultados salen"} de otra fuente, que se nombra al elegir${l.length === 1 ? "la" : " cada una"}.`,
+      sinFuente: (l, anio) => `${enLista(l)} también ${l.length === 1 ? "votó" : "votaron"} en ${anio}, pero no se encontró ninguna fuente con su resultado.`
+    },
+    bajar: {
+      definitivo: "Descargar el escrutinio definitivo por jurisdicción (CSV)",
+      jurisdicciones: "Descargar tabla por jurisdicción (CSV)",
+      mesas: prov => `Descargar las mesas de ${prov} (CSV)`,
+      departamentos: prov => `Descargar los departamentos de ${prov} (CSV)`
+    },
+    resultados: lugar => `Resultados de ${lugar}.`,
+    exterior: {
+      titulo: "¿Cómo se votó en el exterior y en las cárceles?",
+      aparte: 'La Cámara Nacional Electoral publicó aparte el voto de los argentinos que viven en el exterior y el de las personas privadas de libertad, en dos planillas que titula "consulta provisoria de totales". No están sumados en el total del país de arriba: las actas de las jurisdicciones dicen que no los incluyen.',
+      afuera: "Argentinos que viven en el exterior",
+      carceles: "Personas privadas de libertad",
+      sumado: "En esta elección la Cámara Nacional Electoral no publica aparte el voto en el exterior ni el de las personas privadas de libertad: va sumado en el escrutinio definitivo de cada jurisdicción, que es el total de arriba. Las mesas del provisorio no lo cuentan.",
+      sinDefinitivo: "El escrutinio provisorio no cuenta el voto en el exterior ni el de las personas privadas de libertad, y el definitivo de esta elección no está publicado como datos.",
+      cuantos: "¿Cuántos argentinos pueden votar en cada país?",
+      padron: anio => `Padrón de ${anio} de la Cámara Nacional Electoral: cada mesa del exterior, con su país, su consulado y la jurisdicción por la que vota cada elector. Los votos de cada país no se publican: la Cámara suma todo el exterior de una jurisdicción en una sola mesa.`,
+      pais: "País",
+      cargando: "Cargando el padrón",
+      soloPara: anio => `El padrón del exterior país por país está publicado solo para ${anio || "una elección"}.`,
+      otras: n => `Otras ${n} jurisdicciones`,
+      // mesas y reps: cuántas, ya escritas. cons: sus nombres
+      frase: (pais, n, p, total, mesas, reps, cons) => `En ${pais} pueden votar ${n} argentinos (${p} de los ${total} del exterior), en ${mesas} ${mesas === "1" ? "mesa" : "mesas"} de ${cons.length === 1 ? "una representación" : `${reps} representaciones`}: ${enLista(cons)}. Votan por la jurisdicción de su último domicilio en el país.`,
+      region: pais => `Electores de ${pais} por jurisdicción`,
+      caption: pais => `Electores de ${pais} según la jurisdicción por la que votan`,
+      cols: ["Vota por", "Electores"],
+      falla: "No se pudo bajar el padrón del exterior. Los resultados de esta elección están completos."
+    },
+    // el cuadro del mapa
+    tip: {
+      sinDepartamento: "Sin datos de este departamento en esta elección",
+      territorio: "Territorio nacional: no elegía presidente ni diputados",
+      sinDato: "Sin dato de este lugar en esta elección",
+      zona: "Zona sin circuito en la cartografía",
+      zonaPropia: "Zona sin circuito propio",
+      sinMesas: "Sin mesas en esta elección",
+      sinVotosSeccion: "Sin votos en esta elección, en toda la sección",
+      sinCargarSeccion: "Sin votos cargados en el escrutinio provisorio, en toda la sección. El definitivo de la jurisdicción sí los cuenta",
+      sinPropias: "Sin mesas propias: quien vive acá vota en otro circuito. Se pinta, rayado, con el resultado de toda la sección:",
+      sinDepartamentoDe: prov => `${prov}, sin dato por departamento`,
+      circuitos: (l, mas) => `Circuitos ${l.join(", ")}${mas ? " y otros" : ""}`,
+      sinVotos: "Sin votos en esta elección",
+      sinCargar: "Sin votos cargados en el escrutinio provisorio: se pinta, rayado, con el resultado de toda la sección",
+      valor: (nombre, p) => `${nombre}: ${p}`,
+      participacion: p => `Participación: ${p}`
+    },
+    leyenda: {
+      gana: noche => `En cuántos lugares fue la más votada. El tono más ${noche ? "claro" : "oscuro"} es un porcentaje más alto de los votos positivos.`,
+      desde: c => `menos de ${c}%`,
+      hasta: c => `${c}% o más`,
+      resto: (n, lugares) => `Otras ${n} fuerzas ganan en ${lugares} lugares.`,
+      menos: c => `Menos de ${c}%`,
+      entre: (a, b) => `${a} a ${b}%`,
+      partCircuito: "Participación: votantes por cada 100 electores de las mesas con resultado",
+      part: "Participación: votantes por cada 100 electores",
+      fuerza: f => `${f}: porcentaje de los votos positivos`,
+      rayas: "Sin mesas propias: el resultado de toda su sección",
+      // el gris: por qué un lugar queda sin color
+      gris: {territorio: "Sin dato, o territorio nacional que no votaba", sinDato: "Sin dato en esta elección", senadores: "No eligió senadores en esta elección",
+        sinMesas: "Sin mesas en esta elección", sinCargar: "Sin mesas o sin votos cargados en el provisorio"}
+    },
+    mapa: {
+      titulo: {gana: clase => `¿Quién ganó en cada ${DIVISION[clase]}?`, part: clase => `¿Cuánta gente votó en cada ${DIVISION[clase]}?`, fuerza: () => "¿Dónde sacó más votos cada fuerza?"},
+      sub: (cargo, etiqueta, recuento, lugar) => `${cargo}, ${etiqueta}${recuento ? `, escrutinio ${recuento} mesa por mesa` : ""}. ${lugar}. Tocá un lugar para ver sus resultados.`,
+      nombre: (donde, frase) => `Mapa de ${donde}. ${frase} Los mismos resultados están en las tablas de abajo.`,
+      // dónde: lo que sigue a "En" y a "Mapa de"
+      estaSeccion: "esta sección",
+      conDatos: n => `las ${n} jurisdicciones con datos`,
+      todoPais: "todo el país",
+      ganaUna: (donde, lista, p) => `En ${donde}, la lista más votada fue ${lista}, con ${p} de los votos positivos.`,
+      gana: (donde, a, na, total, clase, b, nb) => `En ${donde}, ${a} fue la más votada en ${na} de ${total} ${clase}${b ? `, y ${b} en ${nb}.` : "."}`,
+      part: (donde, clase, mediana, min, max) => `En ${donde}, la mitad de ${["secciones", "jurisdicciones", "circunscripciones"].includes(clase) ? "las" : "los"} ${clase} tuvo una participación de ${mediana} o más. La más baja fue de ${min} y la más alta, de ${max}.`,
+      partUna: (donde, p) => `En ${donde}, la participación fue de ${p}.`,
+      sinPart: "Esta elección no trae los electores de cada lugar: el mapa de participación queda sin color.",
+      fuerza: (donde, f, p) => `En ${donde}, ${f} reunió ${p} de los votos positivos.`,
+      hastaSeccion: l => `En ${enLista(l)}, en esta elección el mapa llega hasta la sección: los códigos de entonces no coinciden con la cartografía de los circuitos.`,
+      hastaDepto: l => `En ${enLista(l)} el mapa llega hasta el departamento, con la cartografía del Instituto Geográfico Nacional: la Cámara Nacional Electoral no permite bajar la de sus circuitos. Las tablas sí llegan a cada circuito y a cada mesa.`,
+      sinCircuito: (prov, p) => `En ${prov}, ${p} de quienes votaron no tiene su circuito en el mapa.`,
+      fuente: f => `Los votos salen de ${f}. No hay un escrutinio oficial publicado como datos.`,
+      deptos: base => `Los departamentos salen de ${FUENTE_DEPTOS[base]}, no del escrutinio definitivo.`,
+      reune: (n, p) => `Hay datos de ${n} jurisdicciones, que reúnen ${p} de los votos que publica el resultado nacional de esa elección.`,
+      pasa: p => `Estos datos suman ${p} de los votos que publica el resultado nacional de esa elección: las dos fuentes no coinciden exacto.`,
+      suma: (prov, p) => `En ${prov}, esta base suma ${p} de los votos positivos del definitivo.`,
+      // prov: su nombre si es una sola
+      lejos: (n, prov) => `En ${n === 1 ? prov : `${n} jurisdicciones`}, esta base no suma lo mismo que el definitivo: la diferencia pasa de 3%.`,
+      enteras: l => `En ${enLista(l)} no hay resultados por departamento en esta elección: se pinta la jurisdicción entera.`,
+      caba: "CABA se pinta entera: sus datos son por circunscripción y esos límites no están publicados.",
+      verToda: prov => `Ver toda ${prov}`,
+      verPais: "Ver todo el país"
+    },
+    avisos: {
+      sinFuente: (prov, cargo, anio) => `${prov} eligió ${CARGO_EN[cargo]} en ${anio}, pero no se encontró ninguna fuente con su resultado: se muestra todo el país.`,
+      motivo: (prov, motivo) => `${prov}: ${motivo.charAt(0).toLowerCase()}${motivo.slice(1)}. Se muestra todo el país.`,
+      noVoto: (prov, cargo, anio) => `${prov} no eligió ${CARGO_EN[cargo]} en ${anio}: se muestra todo el país.`,
+      mesa: m => `La mesa ${m} no existe en ese circuito en esta elección: se muestra el circuito. Los números de mesa cambian en cada elección.`,
+      circuito: c => `El circuito ${c} no figura con ese código en esta elección: se muestra la sección.`,
+      seccion: "Esa sección no figura en esta elección: se muestra la provincia."
+    },
+    buscar: {
+      nada: (m, prov) => `No hay una mesa ${m} en ${prov} en esta elección.`,
+      falla: "No se pudo bajar la tabla de esta provincia. Volvé a intentar."
+    },
+    cargando: "Cargando los resultados.",
+    fallas: {
+      resultados: "No se pudieron cargar los resultados.",
+      tabla: "No se pudo bajar la tabla de esta elección. Puede ser un problema de conexión.",
+      herramienta: "No se pudo cargar la herramienta.",
+      indice: "No se pudo cargar la lista de elecciones. Puede ser un problema de conexión.",
+      volver: "Volver a intentar"
+    }
+  };
+  // dato() da el inglés de un texto que viene en los datos (una nota, una fuente, una provincia, un país) y RAIZ, el camino hasta datos/. Lo que decide
+  // algo adentro (los códigos, startsWith) sigue mirando el castellano. Sin sus textos en inglés, H queda vacío y sale el aviso
+  const H = document.documentElement.lang === "en" ? window.DATINA_HERR?.usar("mesas", ES) : {TX: ES, dato: s => s, RAIZ: ""};
   const raiz = document.getElementById("ms");
   if (!raiz) return;
   const $ = id => document.getElementById(id);
-  const BASE = "datos/mesas/";
+  if (!H) { raiz.removeAttribute("aria-busy"); raiz.hidden = true; $("ms-falla").hidden = false; return; }
+  const {TX, dato, RAIZ} = H;
+  const BASE = RAIZ + "datos/mesas/";
   // Cloudflare guarda los encabezados de la primera vez que sirve un archivo y, si el archivo no cambió, no los actualiza al revalidarlo. Las tablas pedidas antes de
   // que se sirvieran como texto seguían llegando sin comprimir: con otra dirección se piden de nuevo. Subir este número hace lo mismo si vuelve a pasar.
   // Es 5 y no 2 porque del 1 al 4 se pidieron a mano mientras se publicaba y quedaron guardadas igual: una versión nueva no se prueba antes de publicarla
   const VERSION_TABLAS = "5";
-  const CARGOS = {presidente: "Presidente", diputados: "Diputados nacionales", senadores: "Senadores nacionales", gobernador: "Gobernador"};
-  const NIVEL_NOMBRE = {presidente: "presidente", diputados: "diputados nacionales", senadores: "senadores nacionales", gobernador: "gobernador"};
   // en CABA el cargo es jefe de Gobierno (scripts/elecciones_jurisdiccion.py, pedido del autor del 7 de noviembre de 2026)
-  const cargoNombre = (el, p) => el.cargo === "gobernador" && p === "02" ? "Jefe de Gobierno" : CARGOS[el.cargo];
+  const cargoNombre = (el, p) => el.cargo === "gobernador" && p === "02" ? TX.jefe : TX.cargos[el.cargo];
   // las elecciones por mesa, y en las de gobernador (elecciones_jurisdiccion.py) las jurisdicciones con su escrutinio mesa por mesa: mesas_en dice cuáles
   // y si es el definitivo o el provisorio. Ahí las secciones son los departamentos (o las comunas) y el mapa sigue por departamento
   const porMesa = (el, p) => el.nivel === "mesa" || !!el.mesas_en?.[p];
   // lo que se dice de una jurisdicción que no está en una elección. Las de elecciones_jurisdiccion.py traen su texto: que votó sin un escrutinio oficial
   // publicado en línea, o por qué no está. Las demás no eligieron ese cargo ese año (los senadores se renuevan por tercios)
   function sinDato(el, p) {
-    if (el.sin_fuente?.includes(p)) return "Votó, pero no se encontró ninguna fuente con su resultado";
+    if (el.sin_fuente?.includes(p)) return TX.sinFuente;
     // antes de 1983: los territorios nacionales y la Capital, que no elegían gobernador (elecciones_jurisdiccion.py, por_que_no)
-    if (el.fuera_j?.[p]) return el.fuera_j[p];
-    return el.fuera || `No eligió ${NIVEL_NOMBRE[el.cargo]} en esta elección`;
+    if (el.fuera_j?.[p]) return dato(el.fuera_j[p]);
+    return el.fuera ? dato(el.fuera) : TX.noEligio(el.cargo);
   }
-  const n0 = v => Number(v).toLocaleString("es-AR");
+  const n0 = v => Number(v).toLocaleString(TX.idioma);
   // el mismo redondeo que el resto del sitio: un decimal, mitad hacia arriba
   // sin ",0" si es redondo: "10%", no "10,0%" (pedido del autor del 2 de diciembre de 2026)
-  const pct = v => (Math.round(v * 10 + 1e-9) / 10).toLocaleString("es-AR", {minimumFractionDigits: 0, maximumFractionDigits: 1}) + "%";
+  const pct = v => (Math.round(v * 10 + 1e-9) / 10).toLocaleString(TX.idioma, {minimumFractionDigits: 0, maximumFractionDigits: 1}) + "%";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const natural = (a, b) => String(a).localeCompare(String(b), "es", {numeric: true, sensitivity: "base"});
+  const natural = (a, b) => String(a).localeCompare(String(b), TX.orden, {numeric: true, sensitivity: "base"});
   const ent = t => { const v = t === "" || t == null ? null : +t; return Number.isFinite(v) ? v : null; };
 
   const FALLO_HISTORIA = Symbol("la historia no llegó");
@@ -133,80 +332,81 @@
   const dos = (nombres, votos) => votos.map((v, i) => [nombres[i], v]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   const participacion = t => t.electores > 0 && t.votantes != null ? t.votantes / t.electores * 100 : null;
   const elec = () => IDX.elecciones.find(e => e.id === estado.e);
-  const provNombre = cod => IDX.provincias[cod];
+  const provNombre = cod => dato(IDX.provincias[cod]);
 
   /* ---------- los controles ---------- */
   const opciones = (sel, lista, valor) => {
     sel.innerHTML = lista.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
     sel.value = valor;
   };
-  const etiquetaEl = e => e.etiqueta + (e.nivel === "provincia" && e.cargo !== "gobernador" ? ", solo por provincia" : "");
+  const etiquetaEl = e => e.nivel === "provincia" && e.cargo !== "gobernador" ? TX.soloProvincia(dato(e.etiqueta)) : dato(e.etiqueta);
   function pintarControles(el, D) {
-    opciones($("ms-cargo"), Object.entries(CARGOS), el.cargo);
+    opciones($("ms-cargo"), Object.entries(TX.cargos), el.cargo);
     const mismas = IDX.elecciones.filter(e => e.cargo === el.cargo).sort((a, b) => b.anio - a.anio || (a.vuelta === "segunda" ? -1 : 1));
     opciones($("ms-eleccion"), mismas.map(e => [e.id, etiquetaEl(e)]), el.id);
-    const orden = el.provincias.slice().sort((a, b) => provNombre(a).localeCompare(provNombre(b), "es"));
-    opciones($("ms-prov"), [["", "Todo el país"], ...orden.map(c => [c, provNombre(c)])], estado.p);
+    const orden = el.provincias.slice().sort((a, b) => provNombre(a).localeCompare(provNombre(b), TX.orden));
+    opciones($("ms-prov"), [["", TX.todoPais], ...orden.map(c => [c, provNombre(c)])], estado.p);
     const secc = $("ms-sec"), circ = $("ms-cir"), mesa = $("ms-mesa"), num = $("ms-num");
     const apagar = (sel, texto) => { opciones(sel, [["", texto]], ""); sel.disabled = true; };
     const conMesas = !!D && porMesa(el, estado.p);
     num.disabled = !conMesas;
     $("ms-num-ir").disabled = !conMesas;
-    num.placeholder = conMesas ? "Por ejemplo, 1234" : el.nivel === "mesa" || (el.mesas_en && !estado.p) ? "Elegí una provincia" : "Sin mesas en esta elección";
+    num.placeholder = conMesas ? TX.ejemplo : el.nivel === "mesa" || (el.mesas_en && !estado.p) ? TX.elegi.provincia : TX.sinMesas;
     if (!D) {
-      const t = el.nivel === "mesa" ? "Elegí una provincia" : "Sin datos";
+      const t = el.nivel === "mesa" ? TX.elegi.provincia : TX.sinDatos;
       apagar(secc, t); apagar(circ, t); apagar(mesa, t);
       return;
     }
     const nombres = new Map();
-    for (const f of D.filas) if (!nombres.has(f.s)) nombres.set(f.s, f.sn);
+    for (const f of D.filas) if (!nombres.has(f.s)) nombres.set(f.s, TX.nombreSeccion(f.sn));
     secc.disabled = false;
-    opciones(secc, [["", "Toda la provincia"], ...[...nombres].sort((a, b) => a[1].localeCompare(b[1], "es", {numeric: true}))], estado.s);
-    if (!conMesas) { apagar(circ, "Sin datos en esta elección"); apagar(mesa, "Sin datos en esta elección"); return; }
-    if (!estado.s) { apagar(circ, "Elegí una sección"); apagar(mesa, "Elegí una sección"); return; }
+    opciones(secc, [["", TX.toda.provincia], ...[...nombres].sort((a, b) => a[1].localeCompare(b[1], TX.orden, {numeric: true}))], estado.s);
+    if (!conMesas) { apagar(circ, TX.sinDatosEleccion); apagar(mesa, TX.sinDatosEleccion); return; }
+    if (!estado.s) { apagar(circ, TX.elegi.seccion); apagar(mesa, TX.elegi.seccion); return; }
     const deSec = D.filas.filter(f => f.s === estado.s);
     circ.disabled = false;
-    opciones(circ, [["", "Toda la sección"], ...[...new Set(deSec.map(f => f.c))].sort(natural).map(c => [c, `Circuito ${c}`])], estado.c);
-    if (!estado.c) { apagar(mesa, "Elegí un circuito"); return; }
+    opciones(circ, [["", TX.toda.seccion], ...[...new Set(deSec.map(f => f.c))].sort(natural).map(c => [c, TX.circuito(c)])], estado.c);
+    if (!estado.c) { apagar(mesa, TX.elegi.circuito); return; }
     mesa.disabled = false;
-    opciones(mesa, [["", "Todo el circuito"], ...deSec.filter(f => f.c === estado.c).map(f => f.m).sort(natural).map(m => [m, `Mesa ${m}`])], estado.m);
+    opciones(mesa, [["", TX.toda.circuito], ...deSec.filter(f => f.c === estado.c).map(f => f.m).sort(natural).map(m => [m, TX.mesa(m)])], estado.m);
   }
 
   /* ---------- lo que se ve ---------- */
   function cifras(t, conMesas) {
     const p = participacion(t), items = [];
-    if (conMesas && t.mesas != null) items.push(["Mesas", n0(t.mesas)]);
-    if (t.electores) items.push(["Electores", n0(t.electores)]);
-    if (t.votantes != null) items.push(["Votaron", n0(t.votantes)]);
-    if (p != null) items.push(["Participación", pct(p)]);
+    if (conMesas && t.mesas != null) items.push([TX.cifras.mesas, n0(t.mesas)]);
+    if (t.electores) items.push([TX.cifras.electores, n0(t.electores)]);
+    if (t.votantes != null) items.push([TX.cifras.votaron, n0(t.votantes)]);
+    if (p != null) items.push([TX.cifras.participacion, pct(p)]);
     return items.length ? `<dl class="ms-cifras">${items.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>` : "";
   }
   function tablaListas(listas, positivos) {
     if (!listas.length) return "";
     const filas = listas.map(([n, v]) => {
       const p = v / positivos * 100;
-      return `<tr><td class="ms-lista"><span>${esc(n)}</span><span class="ms-barra" style="--v:${p.toFixed(2)}%" aria-hidden="true"></span></td>` +
+      return `<tr><td class="ms-lista"><span>${esc(TX.nombreLista(n))}</span><span class="ms-barra" style="--v:${p.toFixed(2)}%" aria-hidden="true"></span></td>` +
         `<td class="n">${n0(v)}</td><td class="n">${pct(p)}</td></tr>`;
     }).join("");
-    return `<div class="tabla-desliza ms-tabla-listas" tabindex="0" role="region" aria-label="Votos por lista"><table class="tabla-areas">` +
-      `<caption class="solo-lector">Votos de cada lista y su porcentaje de los votos positivos</caption>` +
-      `<thead><tr><th scope="col">Lista</th><th scope="col" class="n">Votos</th><th scope="col" class="n">%<span class="ms-ancho"> de positivos</span></th></tr></thead><tbody>${filas}</tbody></table></div>`;
+    return `<div class="tabla-desliza ms-tabla-listas" tabindex="0" role="region" aria-label="${esc(TX.votos.region)}"><table class="tabla-areas">` +
+      `<caption class="solo-lector">${esc(TX.votos.titulo)}</caption>` +
+      `<thead><tr><th scope="col">${TX.votos.lista}</th><th scope="col" class="n">${TX.votos.votos}</th><th scope="col" class="n">%<span class="ms-ancho"> ${TX.votos.dePositivos}</span></th></tr></thead><tbody>${filas}</tbody></table></div>`;
   }
   // lo que no va a ninguna lista, en una línea
   function otrosVotos(t) {
     if (t.votantes == null || !t.votantes) return "";
     const partes = [];
     // en el gobernador, un cero de blancos es casi siempre que la fuente no los da o los suma a los nulos (la nota lo dice): no se muestra
-    if (t.blancos != null && !(t.blancos === 0 && elec().origen)) partes.push(`${n0(t.blancos)} en blanco (${pct(t.blancos / t.votantes * 100)})`);
+    if (t.blancos != null && !(t.blancos === 0 && elec().origen)) partes.push(TX.otros.blancos(n0(t.blancos), pct(t.blancos / t.votantes * 100)));
     // en singular cuando hay uno solo, como en muchas mesas
-    if (t.nulos != null) partes.push(`${n0(t.nulos)} ${t.nulos === 1 ? "nulo" : "nulos"} (${pct(t.nulos / t.votantes * 100)})`);
-    if (t.recurridos) partes.push(`${n0(t.recurridos)} ${t.recurridos === 1 ? "recurrido, impugnado" : "recurridos, impugnados"} o de comando (${pct(t.recurridos / t.votantes * 100)})`);
-    return partes.length ? `<p class="ms-otros">De quienes votaron: ${partes.join(", ")}.</p>` : "";
+    if (t.nulos != null) partes.push(TX.otros.nulos(n0(t.nulos), t.nulos === 1, pct(t.nulos / t.votantes * 100)));
+    if (t.recurridos) partes.push(TX.otros.recurridos(n0(t.recurridos), t.recurridos === 1, pct(t.recurridos / t.votantes * 100)));
+    return partes.length ? `<p class="ms-otros">${TX.otros.frase(partes)}</p>` : "";
   }
-  const celdaLista = (nombre, votos, base) => nombre ? `<span class="ms-c-nom">${esc(nombre)}</span> <span class="ms-c-pct">${pct(votos / base * 100)}</span>` : "";
+  const celdaLista = (nombre, votos, base) => nombre ? `<span class="ms-c-nom">${esc(TX.nombreLista(nombre))}</span> <span class="ms-c-pct">${pct(votos / base * 100)}</span>` : "";
 
   // la tabla del nivel de abajo: cada fila lleva a su lugar
-  function tablaPartes(titulo, nombreCol, filas, verMesas, nota = "") {
+  function tablaPartes(division, filas, verMesas, nota = "") {
+    const [titulo, nombreCol] = TX.partes[division];
     if (!filas.length) return "";
     const cuerpo = filas.map(f => {
       const orden = dos(f.nombres, f.votos);
@@ -214,52 +414,51 @@
       const base = orden.reduce((s, x) => s + x[1], 0);
       const p = f.part;
       return `<tr><th scope="row"><button type="button" class="enlace ms-ir" data-${f.clave}="${esc(f.valor)}">${esc(f.nombre)}</button></th>` +
-        (verMesas ? `<td class="n ms-ancho">${f.mesas == null ? "" : n0(f.mesas)}</td>` : `<td class="n ms-ancho">${f.electores == null ? "sin dato" : n0(f.electores)}</td>`) +
-        `<td class="n">${p == null ? "sin dato" : pct(p)}</td>` +
-        `<td>${a ? celdaLista(a[0], a[1], base) : "sin resultado"}</td><td>${b ? celdaLista(b[0], b[1], base) : ""}</td></tr>`;
+        (verMesas ? `<td class="n ms-ancho">${f.mesas == null ? "" : n0(f.mesas)}</td>` : `<td class="n ms-ancho">${f.electores == null ? TX.tabla.sinDato : n0(f.electores)}</td>`) +
+        `<td class="n">${p == null ? TX.tabla.sinDato : pct(p)}</td>` +
+        `<td>${a ? celdaLista(a[0], a[1], base) : TX.tabla.sinResultado}</td><td>${b ? celdaLista(b[0], b[1], base) : ""}</td></tr>`;
     }).join("");
     return `<section class="ms-bloque" aria-labelledby="ms-partes-tit"><h2 class="ms-sub-tit" id="ms-partes-tit">${esc(titulo)}</h2>` + (nota ? `<p class="ms-sub">${esc(nota)}</p>` : "") +
       `<div class="tabla-desliza ms-tabla-partes" tabindex="0" role="region" aria-labelledby="ms-partes-tit"><table class="tabla-areas">` +
-      `<thead><tr><th scope="col">${esc(nombreCol)}</th><th scope="col" class="n ms-ancho">${verMesas ? "Mesas" : "Electores"}</th><th scope="col" class="n">Participación</th>` +
-      `<th scope="col">Lista más votada</th><th scope="col">Segunda</th></tr></thead><tbody>${cuerpo}</tbody></table></div></section>`;
+      `<thead><tr><th scope="col">${esc(nombreCol)}</th><th scope="col" class="n ms-ancho">${verMesas ? TX.cifras.mesas : TX.cifras.electores}</th><th scope="col" class="n">${TX.cifras.participacion}</th>` +
+      `<th scope="col">${TX.tabla.primera}</th><th scope="col">${TX.tabla.segunda}</th></tr></thead><tbody>${cuerpo}</tbody></table></div></section>`;
   }
 
-  function tablaHistorial(el, mapa, nivelTexto) {
+  function tablaHistorial(el, mapa, nivel) {
     if (!mapa) return "";
     const lista = IDX.elecciones.filter(e => e.nivel === "mesa" && e.cargo === el.cargo && e.provincias.includes(estado.p))
       .sort((a, b) => b.anio - a.anio || (a.vuelta === "segunda" ? -1 : 1));
     if (lista.length < 2) return "";
     const filas = lista.map(e => {
       const h = mapa.get(e.id), yo = e.id === el.id ? ' class="elegida"' : "";
-      const boton = `<button type="button" class="enlace ms-ir-el" data-e="${e.id}">${esc(e.etiqueta)}</button>`;
-      if (!h) return `<tr${yo}><th scope="row">${boton}</th><td colspan="3" class="ms-sin">No figura con este código en esa elección</td></tr>`;
-      return `<tr${yo}><th scope="row">${boton}</th><td class="n">${h.electores > 0 ? pct(h.votantes / h.electores * 100) : "sin dato"}</td>` +
-        `<td>${h.primera ? celdaLista(h.primera, h.vp, h.positivos) : "sin resultado"}</td><td>${h.segunda ? celdaLista(h.segunda, h.vs, h.positivos) : ""}</td></tr>`;
+      const boton = `<button type="button" class="enlace ms-ir-el" data-e="${e.id}">${esc(dato(e.etiqueta))}</button>`;
+      if (!h) return `<tr${yo}><th scope="row">${boton}</th><td colspan="3" class="ms-sin">${esc(TX.historia.noFigura)}</td></tr>`;
+      return `<tr${yo}><th scope="row">${boton}</th><td class="n">${h.electores > 0 ? pct(h.votantes / h.electores * 100) : TX.tabla.sinDato}</td>` +
+        `<td>${h.primera ? celdaLista(h.primera, h.vp, h.positivos) : TX.tabla.sinResultado}</td><td>${h.segunda ? celdaLista(h.segunda, h.vs, h.positivos) : ""}</td></tr>`;
     }).join("");
-    return `<section class="ms-bloque" aria-labelledby="ms-hist-tit"><h2 class="ms-sub-tit" id="ms-hist-tit">¿Cómo votó ${nivelTexto} en cada elección?</h2>` +
-      `<p class="ms-sub">${esc(CARGOS[el.cargo])}. La lista más votada y la segunda de cada elección, con su porcentaje de los votos positivos. Las listas cambian de nombre y de alianzas entre una elección y otra.</p>` +
+    return `<section class="ms-bloque" aria-labelledby="ms-hist-tit"><h2 class="ms-sub-tit" id="ms-hist-tit">${esc(TX.historia.titulo[nivel])}</h2>` +
+      `<p class="ms-sub">${esc(TX.historia.sub(TX.cargos[el.cargo]))}</p>` +
       `<div class="tabla-desliza ms-tabla-partes" tabindex="0" role="region" aria-labelledby="ms-hist-tit"><table class="tabla-areas">` +
-      `<thead><tr><th scope="col">Elección</th><th scope="col" class="n">Participación</th><th scope="col">Lista más votada</th><th scope="col">Segunda</th></tr></thead>` +
+      `<thead><tr><th scope="col">${TX.historia.eleccion}</th><th scope="col" class="n">${TX.cifras.participacion}</th><th scope="col">${TX.tabla.primera}</th><th scope="col">${TX.tabla.segunda}</th></tr></thead>` +
       `<tbody>${filas}</tbody></table></div></section>`;
   }
 
   function lugar(el, D) {
     const partes = [];
-    if (estado.m) partes.push(`Mesa ${estado.m}`);
-    if (estado.c) partes.push(`Circuito ${estado.c}`);
-    if (estado.s && D) partes.push(D.filas.find(f => f.s === estado.s).sn);
+    if (estado.m) partes.push(TX.mesa(estado.m));
+    if (estado.c) partes.push(TX.circuito(estado.c));
+    if (estado.s && D) partes.push(TX.nombreSeccion(D.filas.find(f => f.s === estado.s).sn));
     if (estado.p) partes.push(provNombre(estado.p));
-    return partes.length ? partes.join(", ") : "Todo el país";
+    return partes.length ? partes.join(", ") : TX.todoPais;
   }
 
   // qué parte del escrutinio definitivo reúne este conteo (elecciones_mesas.py la mide donde el definitivo está publicado como datos). Por debajo de 97% se avisa:
   // en Formosa, la general de 2015 reúne cuatro de cada cinco votos, porque faltan mesas que no llegaron a cargarse
   const COBERTURA_AVISO = 97;
-  const POR_QUE_FALTA = "faltan mesas que no se cargaron la noche de la elección, y el provisorio no cuenta el voto en el exterior ni en las cárceles";
   function avisoCobertura(el) {
     const c = estado.p ? el.cobertura?.[estado.p] : el.cobertura_pais;
     if (c == null || c >= COBERTURA_AVISO) return "";
-    return `${estado.p ? `En ${provNombre(estado.p)}, las` : "En todo el país, las"} mesas del escrutinio provisorio reúnen ${pct(c)} de los votos positivos del definitivo: ${POR_QUE_FALTA}.`;
+    return TX.cobertura(estado.p ? provNombre(estado.p) : "", pct(c));
   }
 
   // P: la suma de las mesas por jurisdicción. DEF: el escrutinio definitivo por jurisdicción, si está publicado (pedido del autor del 5 de noviembre de 2026). El país y cada
@@ -272,11 +471,11 @@
     const recuento = el.nivel === "mesa" ? (usaDef ? "definitivo" : "provisorio") : el.mesas_en?.[estado.p] && estado.s ? el.mesas_en[estado.p]
       : estado.p && el.recuentos && estado.p in el.recuentos ? el.recuentos[estado.p] : el.recuento;
     const fecha = estado.p ? el.fechas?.[estado.p] : null;
-    const sub = `${cargoNombre(el, estado.p)}, ${el.etiqueta}.${fecha ? ` Se votó el ${fecha}.` : ""}${recuento ? ` Escrutinio ${recuento}.` : ""}`;
+    const sub = TX.sub(cargoNombre(el, estado.p), dato(el.etiqueta), fecha ? dato(fecha) : "", recuento);
     const cob = usaDef ? "" : avisoCobertura(el);
     let resumen = "", listas = [], t = null, partes = "", frase = "", historia = "";
     const notas = [];
-    if (el.definitivo && !DEF && !estado.s) notas.push("No se pudo bajar el escrutinio definitivo: se muestra la suma de las mesas del provisorio.");
+    if (el.definitivo && !DEF && !estado.s) notas.push(TX.notas.sinDefinitivo);
     // el exterior y las cárceles, cuando la Cámara los publica aparte (la segunda vuelta de 2023): van en su bloque, no en el total del país, que es la suma de los
     // escrutinios definitivos de las jurisdicciones. Las actas de esa elección dicen que no los incluyen
     const aparte = usaDef ? ["EX", "PL"].map(c => DEF[c]).filter(Boolean) : [];
@@ -295,16 +494,13 @@
         for (const x of todos) for (const [n, v] of x.listas) suma.set(n, (suma.get(n) || 0) + v);
         listas = [...suma].sort((a, b) => b[1] - a[1]);
       } else {
-        frase = `Cada jurisdicción vota sus propias listas de ${NIVEL_NOMBRE[el.cargo]}, así que no hay un total de listas para el país. Elegí una provincia para ver las suyas.`;
+        frase = TX.frases.sinTotal(el.cargo);
       }
-      const filas = pv.slice().sort((a, b) => provNombre(a.cod).localeCompare(provNombre(b.cod), "es")).map(x => ({
+      const filas = pv.slice().sort((a, b) => provNombre(a.cod).localeCompare(provNombre(b.cod), TX.orden)).map(x => ({
         clave: "p", valor: x.cod, nombre: provNombre(x.cod), mesas: x.mesas, electores: x.electores, part: x.electores && x.votantes != null ? x.votantes / x.electores * 100 : null,
         nombres: x.listas.map(l => l[0]), votos: x.listas.map(l => l[1])}));
-      partes = tablaPartes("¿Cómo votó cada jurisdicción?", "Jurisdicción", filas, el.nivel === "mesa" && !usaDef,
-        !usaDef ? "" : aparte.length ? "Escrutinio definitivo de cada jurisdicción. En esta elección no incluye el voto en el exterior ni en las cárceles: va aparte, más abajo."
-          : "Escrutinio definitivo de cada jurisdicción, con el voto de sus electores en el exterior y en las cárceles.");
-      if (usaDef) notas.push(aparte.length ? "El total del país suma los escrutinios definitivos de las jurisdicciones. El voto en el exterior y en las cárceles, que la Cámara Nacional Electoral publicó aparte, no está sumado: va más abajo."
-        : "El total de cada jurisdicción incluye el voto de sus electores en el exterior y en las cárceles.");
+      partes = tablaPartes("jurisdiccion", filas, el.nivel === "mesa" && !usaDef, !usaDef ? "" : aparte.length ? TX.notas.defAparte : TX.notas.defCon);
+      if (usaDef) notas.push(aparte.length ? TX.notas.totalAparte : TX.notas.totalCon);
     } else if (!D) {
       const x = P[estado.p];
       t = {mesas: null, electores: x.electores || 0, votantes: x.votantes, blancos: x.blancos, nulos: x.nulos, recurridos: x.recurridos || 0};
@@ -323,15 +519,14 @@
         const comunas = estado.p === "02" && filas[0]?.sn.startsWith("Comuna");
         const hijos = filas.map(f => {
           const s = sumar([f], D.listas.length);
-          return {clave: "s", valor: f.s, nombre: f.sn, mesas: null, electores: s.electores, part: participacion(s), nombres: D.listas, votos: f.v};
+          return {clave: "s", valor: f.s, nombre: TX.nombreSeccion(f.sn), mesas: null, electores: s.electores, part: participacion(s), nombres: D.listas, votos: f.v};
         }).sort((a, b) => natural(a.nombre, b.nombre));
-        partes = tablaPartes(circunscripciones ? "¿Cómo votó cada circunscripción?" : comunas ? "¿Cómo votó cada comuna?" : "¿Cómo votó cada departamento?",
-          circunscripciones ? "Circunscripción" : comunas ? "Comuna" : "Departamento", hijos, false);
+        partes = tablaPartes(circunscripciones ? "circunscripcion" : comunas ? "comuna" : "departamento", hijos, false);
       }
       // los gobernadores (elecciones_jurisdiccion.py) traen el departamento del escrutinio oficial: su fuente va en las notas de la jurisdicción
       if (!el.origen) {
-        if (el.fuente) notas.push(`Estos votos salen de ${el.fuente}. No hay un escrutinio oficial publicado como datos.`);
-        else notas.push(`${estado.s ? "Este resultado no es" : "Los departamentos no son"} el escrutinio definitivo: ${estado.s ? "sale" : "salen"} de ${el.anio <= 2001 ? "la base de Ernesto Calvo" : "PolAr, a partir del Atlas Electoral de Andy Tow"}, y ${estado.s ? "puede" : "pueden"} no sumar exacto el total de la jurisdicción.`);
+        if (el.fuente) notas.push(TX.notas.fuente(dato(el.fuente)));
+        else notas.push(TX.notas.deptos(!!estado.s, el.anio <= 2001 ? "hasta2001" : "desde2003"));
       }
     } else {
       const filas = D.filas.filter(f => (!estado.s || f.s === estado.s) && (!estado.c || f.c === estado.c) && (!estado.m || f.m === estado.m));
@@ -353,48 +548,46 @@
         }
         const hijos = [...grupo].map(([k, g]) => {
           const s = sumar(g, D.listas.length);
-          return {clave: estado.s ? "c" : "s", valor: k, nombre: estado.s ? `Circuito ${k}` : g[0].sn, mesas: s.mesas, electores: s.electores, part: participacion(s), nombres: D.listas, votos: s.v};
+          return {clave: estado.s ? "c" : "s", valor: k, nombre: estado.s ? TX.circuito(k) : TX.nombreSeccion(g[0].sn), mesas: s.mesas, electores: s.electores, part: participacion(s), nombres: D.listas, votos: s.v};
         }).sort((a, b) => natural(a.nombre, b.nombre));
         const c = el.cobertura?.[estado.p];
-        const seccion = !el.origen ? ["sección", "Sección"] : estado.p === "02" ? (D.filas[0]?.sn.startsWith("Circ") ? ["circunscripción", "Circunscripción"] : ["comuna", "Comuna"]) : ["departamento", "Departamento"];
-        partes = tablaPartes(estado.s ? "¿Cómo votó cada circuito?" : `¿Cómo votó cada ${seccion[0]}?`, estado.s ? "Circuito" : seccion[1], hijos, true,
-          el.origen ? `Escrutinio ${rec} mesa por mesa.` : x ? `Escrutinio provisorio, el único publicado mesa por mesa.${c != null ? ` Las mesas reúnen ${pct(c)} de los votos positivos del definitivo de ${provNombre(estado.p)}: ${POR_QUE_FALTA}.` : ""}` : "");
+        const seccion = !el.origen ? "seccion" : estado.p === "02" ? (D.filas[0]?.sn.startsWith("Circ") ? "circunscripcion" : "comuna") : "departamento";
+        partes = tablaPartes(estado.s ? "circuito" : seccion, hijos, true,
+          el.origen ? TX.notas.mesaPorMesa(rec) : x ? TX.notas.provisorio(c != null ? pct(c) : "", provNombre(estado.p)) : "");
       } else if (!estado.m) {
         const hijos = filas.slice().sort((a, b) => natural(a.m, b.m)).map(f => {
           const s = sumar([f], D.listas.length);
-          return {clave: "m", valor: f.m, nombre: `Mesa ${f.m}`, mesas: 1, electores: f.e, part: participacion(s), nombres: D.listas, votos: f.v};
+          return {clave: "m", valor: f.m, nombre: TX.mesa(f.m), mesas: 1, electores: f.e, part: participacion(s), nombres: D.listas, votos: f.v};
         });
-        partes = tablaPartes("¿Cómo votó cada mesa?", "Mesa", hijos, false);
+        partes = tablaPartes("mesa", hijos, false);
       }
       if (estado.m && t.votantes > t.electores && t.electores > 0)
-        notas.push("Esta mesa registra más votos que electores. Puede ser un error de carga del telegrama, que el escrutinio definitivo corrige.");
-      if (estado.m && !t.votantes) notas.push(`Esta mesa figura sin resultado en el escrutinio ${rec}.`);
-      if (!estado.m && !x && t.sinVotos) notas.push(`${n0(t.sinVotos)} de ${n0(t.mesas)} mesas figuran sin resultado en el escrutinio ${rec}: la participación no las cuenta.`);
+        notas.push(TX.notas.masVotos);
+      if (estado.m && !t.votantes) notas.push(TX.notas.mesaSin(rec));
+      if (!estado.m && !x && t.sinVotos) notas.push(TX.notas.mesasSin(n0(t.sinVotos), n0(t.mesas), rec));
       if (estado.s && H === FALLO_HISTORIA) {
-        historia = `<section class="ms-bloque ms-falla" role="alert"><p>No se pudo bajar la historia de ${estado.c ? "este circuito" : "esta sección"}. Los resultados de esta elección están completos. Al elegir otro lugar se vuelve a intentar.</p></section>`;
+        historia = `<section class="ms-bloque ms-falla" role="alert"><p>${esc(TX.historia.falla[estado.c ? "circuito" : "seccion"])}</p></section>`;
       } else if (estado.s && H) {
         const mapa = H.get(`${estado.s}|${estado.c}`);
-        historia = tablaHistorial(el, mapa, estado.c ? "este circuito" : "esta sección");
+        historia = tablaHistorial(el, mapa, estado.c ? "circuito" : "seccion");
       }
     }
     const positivos = listas.reduce((s, x) => s + x[1], 0);
     if (!frase && listas.length >= 2) {
       // en los gobernadores la sección es el departamento, o en CABA la comuna o la circunscripción
-      const enSeccion = !el.origen ? "en esta sección" : estado.p !== "02" ? "en este departamento" : estado.s.startsWith("CABA") ? "en esta circunscripción" : "en esta comuna";
-      const dondeTxt = !estado.p ? "en el país" : estado.m ? "en esta mesa" : estado.c ? "en este circuito" : estado.s ? enSeccion : "en esta jurisdicción";
-      frase = `La lista más votada ${dondeTxt} fue ${listas[0][0]}, con ${pct(listas[0][1] / positivos * 100)} de los votos positivos, y la segunda, ${listas[1][0]}, con ${pct(listas[1][1] / positivos * 100)}.`;
+      const enSeccion = !el.origen ? "seccion" : estado.p !== "02" ? "departamento" : estado.s.startsWith("CABA") ? "circunscripcion" : "comuna";
+      const donde = !estado.p ? "pais" : estado.m ? "mesa" : estado.c ? "circuito" : estado.s ? enSeccion : "jurisdiccion";
+      frase = TX.frases.masVotada(donde, TX.nombreLista(listas[0][0]), pct(listas[0][1] / positivos * 100), TX.nombreLista(listas[1][0]), pct(listas[1][1] / positivos * 100));
     }
-    if (el.nivel === "provincia") notas.push(el.nota_nivel || "Para esta elección no hay datos que se puedan publicar por debajo de la jurisdicción.");
+    if (el.nivel === "provincia") notas.push(el.nota_nivel ? dato(el.nota_nivel) : TX.notas.nivel);
     // las notas y la fuente de la jurisdicción van en su vista: más abajo (departamento, circuito, mesa) alargarían cada resultado
-    if (estado.p && !estado.s && el.notas?.[estado.p]) notas.push(el.notas[estado.p]);
-    if (estado.p && !estado.s && el.fuentes?.[estado.p]) notas.push(`${el.no_oficial?.includes(estado.p) ? "No hay un escrutinio oficial publicado en línea. " : ""}Fuente: ${el.fuentes[estado.p]}.`);
+    if (estado.p && !estado.s && el.notas?.[estado.p]) notas.push(dato(el.notas[estado.p]));
+    if (estado.p && !estado.s && el.fuentes?.[estado.p]) notas.push(TX.notas.fuenteDe(dato(el.fuentes[estado.p]), !!el.no_oficial?.includes(estado.p)));
     if (!estado.p && el.no_oficial?.length) {
-      const no = el.no_oficial.map(provNombre).sort((a, b) => a.localeCompare(b, "es"));
-      notas.push(`De ${no.join(", ").replace(/, ([^,]*)$/, " y $1")} no hay un escrutinio oficial publicado en línea: ${no.length === 1 ? "su resultado sale" : "sus resultados salen"} de otra fuente, que se nombra al elegir${no.length === 1 ? "la" : " cada una"}.`);
+      notas.push(TX.notas.noOficial(el.no_oficial.map(provNombre).sort((a, b) => a.localeCompare(b, TX.orden))));
     }
     if (!estado.p && el.sin_fuente?.length) {
-      const sin = el.sin_fuente.map(provNombre).sort((a, b) => a.localeCompare(b, "es"));
-      notas.push(`${sin.join(", ").replace(/, ([^,]*)$/, " y $1")} también ${sin.length === 1 ? "votó" : "votaron"} en ${el.anio}, pero no se encontró ninguna fuente con su resultado.`);
+      notas.push(TX.notas.sinFuente(el.sin_fuente.map(provNombre).sort((a, b) => a.localeCompare(b, TX.orden)), el.anio));
     }
     frase = [frase, ...notas].filter(Boolean).join(" ");
     resumen = `<section class="ms-bloque ms-resultado" aria-labelledby="ms-titulo"><h2 class="ms-tit" id="ms-titulo" tabindex="-1">${esc(lugar(el, D))}</h2>` +
@@ -406,13 +599,12 @@
     const bajarCSV = porJur ? `${BASE}${el.id}/${DEF ? "definitivo" : "pais"}.csv` : `${BASE}${el.id}/${estado.p}.csv`;
     const a = $("ms-bajar");
     a.href = bajarCSV;
-    a.textContent = porJur ? (DEF ? "Descargar el escrutinio definitivo por jurisdicción (CSV)" : "Descargar tabla por jurisdicción (CSV)")
-      : `Descargar ${porMesa(el, estado.p) ? "las mesas" : "los departamentos"} de ${provNombre(estado.p)} (CSV)`;
+    a.textContent = porJur ? (DEF ? TX.bajar.definitivo : TX.bajar.jurisdicciones) : TX.bajar[porMesa(el, estado.p) ? "mesas" : "departamentos"](provNombre(estado.p));
     const ah = $("ms-bajar-hist");
     ah.hidden = !(estado.p && D && el.nivel === "mesa");
     if (estado.p) ah.href = `${BASE}circuitos/${estado.p}.csv`;
     raiz.setAttribute("aria-busy", "false");
-    $("ms-estado").textContent = `Resultados de ${lugar(el, D)}.`;
+    $("ms-estado").textContent = TX.resultados(lugar(el, D));
   }
 
   /* ---------- el exterior y las cárceles ----------
@@ -426,26 +618,26 @@
     const pad = IDX.exterior?.anio === el.anio ? IDX.exterior : null;
     let cuerpo = "";
     if (ap.length) {
-      cuerpo = `<p class="ms-sub">La Cámara Nacional Electoral publicó aparte el voto de los argentinos que viven en el exterior y el de las personas privadas de libertad, en dos planillas que titula "consulta provisoria de totales". No están sumados en el total del país de arriba: las actas de las jurisdicciones dicen que no los incluyen.</p>` +
+      cuerpo = `<p class="ms-sub">${TX.exterior.aparte}</p>` +
         ap.map(c => {
           const x = DEF[c], l = x.listas.slice().sort((a, b) => b[1] - a[1]), pos = l.reduce((s, y) => s + y[1], 0);
-          const frase = l.length >= 2 ? `<p class="ms-frase">La lista más votada fue ${esc(l[0][0])}, con ${pct(l[0][1] / pos * 100)} de los votos positivos, y la segunda, ${esc(l[1][0])}, con ${pct(l[1][1] / pos * 100)}.</p>` : "";
-          return `<h3 class="ms-sub-tit ms-sub-tit-3">${c === "EX" ? "Argentinos que viven en el exterior" : "Personas privadas de libertad"}</h3>` + cifras({votantes: x.votantes}, false) + frase +
+          const frase = l.length >= 2 ? `<p class="ms-frase">${esc(TX.frases.masVotada("", TX.nombreLista(l[0][0]), pct(l[0][1] / pos * 100), TX.nombreLista(l[1][0]), pct(l[1][1] / pos * 100)))}</p>` : "";
+          return `<h3 class="ms-sub-tit ms-sub-tit-3">${c === "EX" ? TX.exterior.afuera : TX.exterior.carceles}</h3>` + cifras({votantes: x.votantes}, false) + frase +
             tablaListas(l, pos) + otrosVotos({votantes: x.votantes, blancos: x.blancos, nulos: x.nulos, recurridos: x.recurridos});
         }).join("");
     } else if (DEF) {
-      cuerpo = `<p class="ms-sub">En esta elección la Cámara Nacional Electoral no publica aparte el voto en el exterior ni el de las personas privadas de libertad: va sumado en el escrutinio definitivo de cada jurisdicción, que es el total de arriba. Las mesas del provisorio no lo cuentan.</p>`;
+      cuerpo = `<p class="ms-sub">${TX.exterior.sumado}</p>`;
     } else {
-      cuerpo = `<p class="ms-sub">El escrutinio provisorio no cuenta el voto en el exterior ni el de las personas privadas de libertad, y el definitivo de esta elección no está publicado como datos.</p>`;
+      cuerpo = `<p class="ms-sub">${TX.exterior.sinDefinitivo}</p>`;
     }
     if (pad) {
-      cuerpo += `<h3 class="ms-sub-tit ms-sub-tit-3">¿Cuántos argentinos pueden votar en cada país?</h3>` +
-        `<p class="ms-sub">Padrón de ${pad.anio} de la Cámara Nacional Electoral: cada mesa del exterior, con su país, su consulado y la jurisdicción por la que vota cada elector. Los votos de cada país no se publican: la Cámara suma todo el exterior de una jurisdicción en una sola mesa.</p>` +
-        `<label class="selector-ficha"><span>País</span><select id="ms-ext-pais" disabled><option>Cargando el padrón</option></select></label><div id="ms-ext-res" aria-live="polite"></div>`;
+      cuerpo += `<h3 class="ms-sub-tit ms-sub-tit-3">${TX.exterior.cuantos}</h3>` +
+        `<p class="ms-sub">${TX.exterior.padron(pad.anio)}</p>` +
+        `<label class="selector-ficha"><span>${TX.exterior.pais}</span><select id="ms-ext-pais" disabled><option>${TX.exterior.cargando}</option></select></label><div id="ms-ext-res" aria-live="polite"></div>`;
     } else {
-      cuerpo += `<p class="ms-otros">El padrón del exterior país por país está publicado solo para ${IDX.exterior ? IDX.exterior.anio : "una elección"}.</p>`;
+      cuerpo += `<p class="ms-otros">${TX.exterior.soloPara(IDX.exterior?.anio)}</p>`;
     }
-    return `<section class="ms-bloque" aria-labelledby="ms-ext-tit"><h2 class="ms-sub-tit" id="ms-ext-tit">¿Cómo se votó en el exterior y en las cárceles?</h2>${cuerpo}</section>`;
+    return `<section class="ms-bloque" aria-labelledby="ms-ext-tit"><h2 class="ms-sub-tit" id="ms-ext-tit">${TX.exterior.titulo}</h2>${cuerpo}</section>`;
   }
 
   // el padrón del exterior: una fila por mesa y jurisdicción, con sus electores
@@ -469,35 +661,36 @@
           p.prov.set(r[i.codigo_indec], (p.prov.get(r[i.codigo_indec]) || 0) + e);
           m.set(r[i.pais], p);
         }
-        PADRON = [...m.values()].sort((a, b) => a.pais.localeCompare(b.pais, "es"));
+        PADRON = [...m.values()].sort((a, b) => dato(a.pais).localeCompare(dato(b.pais), TX.orden));
       }
       if (yo !== turno || !$("ms-ext-pais")) return;
       const mayores = PADRON.slice().sort((a, b) => b.electores - a.electores);
       const total = PADRON.reduce((s, p) => s + p.electores, 0);
       const elegido = estado.ext && PADRON.some(p => p.pais === estado.ext) ? estado.ext : mayores[0].pais;
-      opciones(sel, PADRON.map(p => [p.pais, p.pais]), elegido);
+      opciones(sel, PADRON.map(p => [p.pais, dato(p.pais)]), elegido);
       sel.disabled = false;
       const mostrar = () => {
         const p = PADRON.find(x => x.pais === sel.value);
         estado.ext = p.pais;
+        const pais = dato(p.pais);
         const provs = [...p.prov].sort((a, b) => b[1] - a[1]);
         const cons = [...p.consulados].sort((a, b) => b[1] - a[1]);
         // las diez jurisdicciones con más electores, y el resto en una fila
         const fila = (nombre, n) => `<tr><th scope="row">${esc(nombre)}</th><td class="n">${n0(n)}</td><td class="n">${pct(n / p.electores * 100)}</td></tr>`;
         const resto = provs.slice(10);
         const filas = provs.slice(0, 10).map(([c, n]) => fila(provNombre(c), n)).join("") +
-          (resto.length ? fila(resto.length === 1 ? provNombre(resto[0][0]) : `Otras ${resto.length} jurisdicciones`, resto.reduce((s, x) => s + x[1], 0)) : "");
-        $("ms-ext-res").innerHTML = `<p class="ms-frase">En ${esc(p.pais)} pueden votar ${n0(p.electores)} argentinos (${pct(p.electores / total * 100)} de los ${n0(total)} del exterior), en ${n0(p.mesas.size)} ${p.mesas.size === 1 ? "mesa" : "mesas"} de ${cons.length === 1 ? "una representación" : `${n0(cons.length)} representaciones`}: ${esc(cons.map(x => x[0]).join(", ").replace(/, ([^,]*)$/, " y $1"))}. Votan por la jurisdicción de su último domicilio en el país.</p>` +
-          `<div class="tabla-desliza ms-tabla-partes" tabindex="0" role="region" aria-label="Electores de ${esc(p.pais)} por jurisdicción"><table class="tabla-areas"><caption class="solo-lector">Electores de ${esc(p.pais)} según la jurisdicción por la que votan</caption>` +
-          `<thead><tr><th scope="col">Vota por</th><th scope="col" class="n">Electores</th><th scope="col" class="n">%</th></tr></thead><tbody>${filas}</tbody></table></div>`;
+          (resto.length ? fila(resto.length === 1 ? provNombre(resto[0][0]) : TX.exterior.otras(resto.length), resto.reduce((s, x) => s + x[1], 0)) : "");
+        $("ms-ext-res").innerHTML = `<p class="ms-frase">${esc(TX.exterior.frase(pais, n0(p.electores), pct(p.electores / total * 100), n0(total), n0(p.mesas.size), n0(cons.length), cons.map(x => dato(x[0]))))}</p>` +
+          `<div class="tabla-desliza ms-tabla-partes" tabindex="0" role="region" aria-label="${esc(TX.exterior.region(pais))}"><table class="tabla-areas"><caption class="solo-lector">${esc(TX.exterior.caption(pais))}</caption>` +
+          `<thead><tr><th scope="col">${TX.exterior.cols[0]}</th><th scope="col" class="n">${TX.exterior.cols[1]}</th><th scope="col" class="n">%</th></tr></thead><tbody>${filas}</tbody></table></div>`;
       };
       sel.onchange = () => { mostrar(); dirección(); };
       mostrar();
     } catch (e) {
       console.warn("Elecciones por mesa, el padrón del exterior:", e);
       if (yo !== turno || !$("ms-ext-res")) return;
-      sel.innerHTML = "<option>Sin datos</option>";
-      $("ms-ext-res").innerHTML = `<p class="ms-otros" role="alert">No se pudo bajar el padrón del exterior. Los resultados de esta elección están completos.</p>`;
+      sel.innerHTML = `<option>${TX.sinDatos}</option>`;
+      $("ms-ext-res").innerHTML = `<p class="ms-otros" role="alert">${TX.exterior.falla}</p>`;
     }
   }
 
@@ -547,11 +740,10 @@
   const claveRasgo = r => `${r.properties.p}|${r.properties.s ?? ""}|${r.properties.c ?? ""}`;
   const nombreLugar = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   const UNIDADES = {circuito: "circuitos", departamento: "departamentos", provincia: "jurisdicciones", circunscripcion: "circunscripciones"};
-  const FUENTES_DEPTOS = {hasta2001: "la base de Ernesto Calvo", desde2003: "PolAr, a partir del Atlas Electoral de Andy Tow"};
   const unidadDe = doc => doc.unidad || "circuito";
   // hasta 1951 los territorios nacionales no votaban: en esas elecciones su gris no es un dato que falta
   const TERRITORIOS = new Set(["22", "26", "34", "42", "54", "58", "62", "78", "94"]);
-  const sinDatoHistorico = (doc, p) => doc.historica && elec().anio < 1951 && TERRITORIOS.has(p) ? "Territorio nacional: no elegía presidente ni diputados" : "Sin dato de este lugar en esta elección";
+  const sinDatoHistorico = (doc, p) => doc.historica && elec().anio < 1951 && TERRITORIOS.has(p) ? TX.tip.territorio : TX.tip.sinDato;
 
   function indexar(doc) {
     const m = new Map();
@@ -631,37 +823,36 @@
     const f = MAPA.indice.get(claveRasgo(r)), {p, s, c} = r.properties, pv = doc.provincias[p];
     const prov = provNombre(p), unidad = unidadDe(doc);
     // un departamento sin datos en una jurisdicción que sí los tiene (Valle Grande en el provisorio de 2011): no es que no haya votado
-    if (!f && unidad !== "circuito" && elec().origen && pv) return `<b>${esc(prov)}</b><br>Sin datos de este departamento en esta elección`;
+    if (!f && unidad !== "circuito" && elec().origen && pv) return `<b>${esc(prov)}</b><br>${TX.tip.sinDepartamento}`;
     if (!f && unidad !== "circuito") return `<b>${esc(prov)}</b><br>${unidad === "provincia" || elec().origen ? sinDato(elec(), p) : sinDatoHistorico(doc, p)}`;
-    if (!f && !pv) return `<b>${esc(prov)}</b><br>No eligió ${NIVEL_NOMBRE[elec().cargo]} en esta elección`;
+    if (!f && !pv) return `<b>${esc(prov)}</b><br>${TX.noEligio(elec().cargo)}`;
     if (!f) {
-      const sec = seccionDelRasgo(r), sn = pv.secciones?.[secTabla(r)] || "";
-      const lugarSin = `<b>${c == null ? "Zona sin circuito en la cartografía" : c === "0" ? "Zona sin circuito propio" : `Circuito ${esc(c)}`}${sn ? `, ${esc(sn)}` : ""}, ${esc(prov)}</b>`;
-      if (!sec) return `${lugarSin}<br>Sin mesas en esta elección`;
-      if (!positivosDe(sec)) return `${lugarSin}<br>${doc.recuento === "definitivo" ? "Sin votos en esta elección, en toda la sección" : "Sin votos cargados en el escrutinio provisorio, en toda la sección. El definitivo de la jurisdicción sí los cuenta"}`;
+      const sec = seccionDelRasgo(r), sn = TX.nombreSeccion(pv.secciones?.[secTabla(r)] || "");
+      const lugarSin = `<b>${c == null ? TX.tip.zona : c === "0" ? TX.tip.zonaPropia : esc(TX.circuito(c))}${sn ? `, ${esc(sn)}` : ""}, ${esc(prov)}</b>`;
+      if (!sec) return `${lugarSin}<br>${TX.tip.sinMesas}`;
+      if (!positivosDe(sec)) return `${lugarSin}<br>${doc.recuento === "definitivo" ? TX.tip.sinVotosSeccion : TX.tip.sinCargarSeccion}`;
       const pos = positivosDe(sec), l = [];
-      for (let i = 0; i < Math.min(6, sec[4].length); i += 2) l.push(`${esc(doc.listas[sec[4][i]])}: ${pct(sec[4][i + 1] / pos * 100)}`);
-      return `${lugarSin}<br>Sin mesas propias: quien vive acá vota en otro circuito. Se pinta, rayado, con el resultado de toda la sección:<br>${l.join("<br>")}`;
+      for (let i = 0; i < Math.min(6, sec[4].length); i += 2) l.push(esc(TX.tip.valor(TX.nombreLista(doc.listas[sec[4][i]]), pct(sec[4][i + 1] / pos * 100))));
+      return `${lugarSin}<br>${TX.tip.sinPropias}<br>${l.join("<br>")}`;
     }
-    const cs = circuitosMesa(f), sn = pv.secciones[seccionDe(f)] || "";
+    const cs = circuitosMesa(f), sn = pv.secciones[seccionDe(f)] || "", seccion = TX.nombreSeccion(sn);
     let lugar;
-    if (pv.nivel === "provincia") lugar = `${esc(prov)}, sin dato por departamento`;
+    if (pv.nivel === "provincia") lugar = esc(TX.tip.sinDepartamentoDe(prov));
     else if (unidad === "provincia" || sn === "CABA") lugar = esc(prov);
-    else if (unidad === "departamento" || pv.nivel === "seccion") lugar = `${esc(sn)}, ${esc(prov)}`;
-    else if (cs.length === 1) lugar = `Circuito ${esc(cs[0].split("|")[1])}, ${esc(sn)}, ${esc(prov)}`;
-    else lugar = `Circuitos ${esc(cs.slice(0, 4).map(x => x.split("|")[1]).join(", "))}${cs.length > 4 ? " y otros" : ""}, ${esc(sn)}`;
+    else if (unidad === "departamento" || pv.nivel === "seccion") lugar = `${esc(seccion)}, ${esc(prov)}`;
+    else if (cs.length === 1) lugar = `${esc(TX.circuito(cs[0].split("|")[1]))}, ${esc(seccion)}, ${esc(prov)}`;
+    else lugar = `${esc(TX.tip.circuitos(cs.slice(0, 4).map(x => x.split("|")[1]), cs.length > 4))}, ${esc(seccion)}`;
     const pos = positivosDe(f), filas = [];
-    for (let i = 0; i < Math.min(6, f[4].length); i += 2) filas.push(`${esc(doc.listas[f[4][i]])}: ${pct(f[4][i + 1] / pos * 100)}`);
+    for (let i = 0; i < Math.min(6, f[4].length); i += 2) filas.push(esc(TX.tip.valor(TX.nombreLista(doc.listas[f[4][i]]), pct(f[4][i + 1] / pos * 100))));
     if (!pos) {
       const sec = unidad === "circuito" ? doc.secciones?.get(`${f.cod}|${seccionDe(f)}`) : null;
-      filas.push(!sec ? "Sin votos en esta elección" : positivosDe(sec) ? "Sin votos cargados en el escrutinio provisorio: se pinta, rayado, con el resultado de toda la sección"
-        : "Sin votos cargados en el escrutinio provisorio, en toda la sección. El definitivo de la jurisdicción sí los cuenta");
+      filas.push(!sec ? TX.tip.sinVotos : positivosDe(sec) ? TX.tip.sinCargar : TX.tip.sinCargarSeccion);
     }
     if (MAPA.ver === "fuerza") {
       const ix = doc.fuerzas.findIndex(x => x.id === MAPA.fuerza);
-      if (ix >= 0 && pos) filas.unshift(`<b>${esc(doc.fuerzas[ix].n)}: ${pct(votosFuerza(doc, f, ix) / pos * 100)}</b>`);
+      if (ix >= 0 && pos) filas.unshift(`<b>${esc(TX.tip.valor(TX.nombreFuerza(doc.fuerzas[ix].n), pct(votosFuerza(doc, f, ix) / pos * 100)))}</b>`);
     }
-    if (f[2] > 0) filas.push(`Participación: ${pct(f[3] / f[2] * 100)}`);
+    if (f[2] > 0) filas.push(TX.tip.participacion(pct(f[3] / f[2] * 100)));
     return `<b>${lugar}</b><br>${filas.join("<br>")}`;
   }
 
@@ -751,16 +942,16 @@
     }
     const orden = [...cuenta].sort((a, b) => b[1].n - a[1].n);
     // de 1983 a 2009 cada lista es un partido: el nombre del bloque dice más (Raúl Alfonsín, con su partido). La fuerza "Otras" junta listas distintas: nunca lleva el nombre de una
-    const nombre = ([ix, x]) => doc.unidad === "departamento" || x.listas.size > 1 || doc.fuerzas[ix].id === "otras" ? doc.fuerzas[ix].n : doc.listas[[...x.listas][0]];
+    const nombre = ([ix, x]) => doc.unidad === "departamento" || x.listas.size > 1 || doc.fuerzas[ix].id === "otras" ? TX.nombreFuerza(doc.fuerzas[ix].n) : TX.nombreLista(doc.listas[[...x.listas][0]]);
     const renglon = (color, n, cant) => `<div class="ms-ley-fila"><span class="ms-ley-nom">${esc(n)}</span><span class="ms-ley-n">${n0(cant)}</span>` +
       `<span class="ms-ley-tonos" aria-hidden="true">${TONOS.map(k => `<i style="background:${mezcla(color, k)}"></i>`).join("")}</span></div>`;
     const visibles = orden.slice(0, 9).map(e => renglon(doc.fuerzas[e[0]].c, nombre(e), e[1].n)).join("");
     const resto = orden.slice(9).reduce((s, e) => s + e[1].n, 0);
-    return {html: `<p class="ms-ley-tit">En cuántos lugares fue la más votada. El tono más ${document.documentElement.dataset.tema === "noche" ? "claro" : "oscuro"} es un porcentaje más alto de los votos positivos.</p><p class="ms-ley-esc" aria-hidden="true"><span>menos de ${CORTES.gana[0]}%</span><span>${CORTES.gana.at(-1)}% o más</span></p>` + visibles +
-      (resto ? `<p class="ms-ley-resto">Otras ${n0(orden.length - 9)} fuerzas ganan en ${n0(resto)} lugares.</p>` : ""), orden, nombre};
+    return {html: `<p class="ms-ley-tit">${TX.leyenda.gana(document.documentElement.dataset.tema === "noche")}</p><p class="ms-ley-esc" aria-hidden="true"><span>${TX.leyenda.desde(CORTES.gana[0])}</span><span>${TX.leyenda.hasta(CORTES.gana.at(-1))}</span></p>` + visibles +
+      (resto ? `<p class="ms-ley-resto">${TX.leyenda.resto(n0(orden.length - 9), n0(resto))}</p>` : ""), orden, nombre};
   }
   function leyendaTramos(titulo, cortes, colores, cuentas) {
-    const nombres = cortes.map((c, i) => i === 0 ? `Menos de ${c}%` : `${cortes[i - 1]} a ${c}%`).concat(`${cortes.at(-1)}% o más`);
+    const nombres = cortes.map((c, i) => i === 0 ? TX.leyenda.menos(c) : TX.leyenda.entre(cortes[i - 1], c)).concat(TX.leyenda.hasta(cortes.at(-1)));
     return `<p class="ms-ley-tit">${esc(titulo)}</p>` + nombres.map((n, i) =>
       `<div class="ms-ley-tramo"><i style="background:${colores[i]}" aria-hidden="true"></i><span class="ms-ley-nom">${n}</span><span class="ms-ley-n">${n0(cuentas[i])}</span></div>`).join("");
   }
@@ -771,10 +962,9 @@
     MAPA.fondoSel.attr("fill", r => rellenoDe(doc, r));
     const pv = estado.p ? doc.provincias[estado.p] : null, unidad = unidadDe(doc);
     const clase = pv?.nivel === "seccion" || (estado.p === "02" && doc.historica && doc.rotulo === "departamento") ? "secciones" : UNIDADES[doc.rotulo || unidad];
-    const singular = {circuitos: "circuito", secciones: "sección", departamentos: "departamento", jurisdicciones: "jurisdicción", circunscripciones: "circunscripción"}[clase];
-    const lugarMapa = [estado.c ? `Circuito ${estado.c}` : "", estado.s ? pv.secciones[estado.s] || "" : "", estado.p ? provNombre(estado.p) : "Todo el país"].filter(Boolean).join(", ");
+    const lugarMapa = [estado.c ? TX.circuito(estado.c) : "", estado.s ? TX.nombreSeccion(pv.secciones[estado.s] || "") : "", estado.p ? provNombre(estado.p) : TX.todoPais].filter(Boolean).join(", ");
     const conPocas = !estado.p && doc.historica && el.provincias.length < 20;
-    const donde = estado.s ? (pv.secciones[estado.s] || "esta sección") : estado.p ? provNombre(estado.p) : conPocas ? `las ${el.provincias.length} jurisdicciones con datos` : "todo el país";
+    const donde = estado.s ? (TX.nombreSeccion(pv.secciones[estado.s] || "") || TX.mapa.estaSeccion) : estado.p ? provNombre(estado.p) : conPocas ? TX.mapa.conDatos(el.provincias.length) : TX.mapa.todoPais;
     let frase = "", leyenda = "";
     const conVotos = filas.filter(f => positivosDe(f));
     if (ver === "gana") {
@@ -782,25 +972,23 @@
       leyenda = l.html;
       if (conVotos.length === 1) {
         const f = conVotos[0];
-        frase = `En ${donde}, la lista más votada fue ${doc.listas[f[4][0]]}, con ${pct(f[4][1] / positivosDe(f) * 100)} de los votos positivos.`;
+        frase = TX.mapa.ganaUna(donde, TX.nombreLista(doc.listas[f[4][0]]), pct(f[4][1] / positivosDe(f) * 100));
       } else if (l.orden.length) {
-        const primero = l.orden[0];
-        frase = `En ${donde}, ${l.nombre(primero)} fue la más votada en ${n0(primero[1].n)} de ${n0(conVotos.length)} ${clase}` +
-          (l.orden[1] ? `, y ${l.nombre(l.orden[1])} en ${n0(l.orden[1][1].n)}.` : ".");
+        const [a, b] = l.orden;
+        frase = TX.mapa.gana(donde, l.nombre(a), n0(a[1].n), n0(conVotos.length), clase, b ? l.nombre(b) : "", b ? n0(b[1].n) : "");
       }
     } else if (ver === "part") {
       const cuentas = [0, 0, 0, 0, 0];
       const vals = [];
       for (const f of filas) if (f[2] > 0) { const v = f[3] / f[2] * 100; cuentas[tramo(CORTES.part, v)]++; vals.push(v); }
-      leyenda = leyendaTramos(unidad === "circuito" ? "Participación: votantes por cada 100 electores de las mesas con resultado" : "Participación: votantes por cada 100 electores", CORTES.part, COLORES_PART.map(c => tono(c)), cuentas);
+      leyenda = leyendaTramos(unidad === "circuito" ? TX.leyenda.partCircuito : TX.leyenda.part, CORTES.part, COLORES_PART.map(c => tono(c)), cuentas);
       if (vals.length > 1) {
         vals.sort((a, b) => a - b);
-        const mitad = ["secciones", "jurisdicciones", "circunscripciones"].includes(clase) ? "la mitad de las" : "la mitad de los";
-        frase = `En ${donde}, ${mitad} ${clase} tuvo una participación de ${pct(vals[Math.floor(vals.length / 2)])} o más. La más baja fue de ${pct(vals[0])} y la más alta, de ${pct(vals.at(-1))}.`;
+        frase = TX.mapa.part(donde, clase, pct(vals[Math.floor(vals.length / 2)]), pct(vals[0]), pct(vals.at(-1)));
       } else if (vals.length) {
-        frase = `En ${donde}, la participación fue de ${pct(vals[0])}.`;
+        frase = TX.mapa.partUna(donde, pct(vals[0]));
       } else {
-        frase = "Esta elección no trae los electores de cada lugar: el mapa de participación queda sin color.";
+        frase = TX.mapa.sinPart;
       }
     } else {
       const ix = doc.fuerzas.findIndex(x => x.id === MAPA.fuerza);
@@ -808,42 +996,43 @@
         const cuentas = [0, 0, 0, 0, 0];
         let suma = 0, pos = 0;
         for (const f of conVotos) { const p = positivosDe(f), v = votosFuerza(doc, f, ix); cuentas[tramo(CORTES.fuerza, v / p * 100)]++; suma += v; pos += p; }
-        leyenda = leyendaTramos(`${doc.fuerzas[ix].n}: porcentaje de los votos positivos`, CORTES.fuerza, TONOS.map(k => mezcla(doc.fuerzas[ix].c, k)), cuentas);
-        if (pos) frase = `En ${donde}, ${doc.fuerzas[ix].n} reunió ${pct(suma / pos * 100)} de los votos positivos.`;
+        leyenda = leyendaTramos(TX.leyenda.fuerza(TX.nombreFuerza(doc.fuerzas[ix].n)), CORTES.fuerza, TONOS.map(k => mezcla(doc.fuerzas[ix].c, k)), cuentas);
+        if (pos) frase = TX.mapa.fuerza(donde, TX.nombreFuerza(doc.fuerzas[ix].n), pct(suma / pos * 100));
       }
     }
     // abajo de la leyenda: el rayado de lo que no tiene mesas propias y el gris, solo si queda algo gris, con su motivo
-    const grisTxt = doc.historica ? (el.anio < 1951 ? "Sin dato, o territorio nacional que no votaba" : "Sin dato en esta elección")
-      : unidad === "circuito" ? (!estado.p && el.cargo === "senadores" ? "No eligió senadores en esta elección" : doc.recuento === "definitivo" ? "Sin mesas en esta elección" : "Sin mesas o sin votos cargados en el provisorio")
-      : {departamento: el.gris || "Sin dato en esta elección", provincia: el.gris || "No eligió senadores en esta elección"}[unidad];
+    const G = TX.leyenda.gris;
+    const grisTxt = doc.historica ? (el.anio < 1951 ? G.territorio : G.sinDato)
+      : unidad === "circuito" ? (!estado.p && el.cargo === "senadores" ? G.senadores : doc.recuento === "definitivo" ? G.sinMesas : G.sinCargar)
+      : el.gris ? dato(el.gris) : {departamento: G.sinDato, provincia: G.senadores}[unidad];
     const hayGris = MAPA.rasgos.some(r => rellenoDe(doc, r) === sinMesas()) || MAPA.fondoSel.data().some(r => rellenoDe(doc, r) === sinMesas());
     $("ms-ley").innerHTML = leyenda +
-      (unidad === "circuito" ? `<div class="ms-ley-tramo ms-ley-sin"><i class="ms-ley-rayas" aria-hidden="true"></i><span class="ms-ley-nom">Sin mesas propias: el resultado de toda su sección</span></div>` : "") +
+      (unidad === "circuito" ? `<div class="ms-ley-tramo ms-ley-sin"><i class="ms-ley-rayas" aria-hidden="true"></i><span class="ms-ley-nom">${TX.leyenda.rayas}</span></div>` : "") +
       (hayGris ? `<div class="ms-ley-tramo ms-ley-sin"><i style="background:${sinMesas()}" aria-hidden="true"></i><span class="ms-ley-nom">${grisTxt}</span></div>` : "");
     $("ms-mapa-frase").textContent = frase;
-    $("ms-mapa-tit").textContent = ver === "gana" ? `¿Quién ganó en cada ${singular}?` : ver === "part" ? `¿Cuánta gente votó en cada ${singular}?` : "¿Dónde sacó más votos cada fuerza?";
-    $("ms-mapa-sub").textContent = `${cargoNombre(el, estado.p)}, ${el.etiqueta}${unidad === "circuito" ? `, escrutinio ${doc.recuento || "provisorio"} mesa por mesa` : ""}. ${lugarMapa}. Tocá un lugar para ver sus resultados.`;
-    MAPA.svg.attr("aria-label", `Mapa de ${donde}. ${frase} Los mismos resultados están en las tablas de abajo.`);
+    $("ms-mapa-tit").textContent = TX.mapa.titulo[ver](clase);
+    $("ms-mapa-sub").textContent = TX.mapa.sub(cargoNombre(el, estado.p), dato(el.etiqueta), unidad === "circuito" ? doc.recuento || "provisorio" : "", lugarMapa);
+    MAPA.svg.attr("aria-label", TX.mapa.nombre(donde, frase));
     // lo que el mapa no alcanza a mostrar
     const notas = [];
     const enVista = c => !estado.p || c === estado.p;
     const secciones = el.provincias.filter(c => doc.provincias[c]?.nivel === "seccion" && doc.provincias[c]?.ed !== "ign" && unidad === "circuito" && enVista(c)).map(provNombre);
-    if (secciones.length) notas.push(`En ${secciones.join(", ").replace(/, ([^,]*)$/, " y $1")}, en esta elección el mapa llega hasta la sección: los códigos de entonces no coinciden con la cartografía de los circuitos.`);
+    if (secciones.length) notas.push(TX.mapa.hastaSeccion(secciones));
     const ign = el.provincias.filter(c => doc.provincias[c]?.ed === "ign" && enVista(c)).map(provNombre);
-    if (ign.length) notas.push(`En ${ign.join(", ").replace(/, ([^,]*)$/, " y $1")} el mapa llega hasta el departamento, con la cartografía del Instituto Geográfico Nacional: la Cámara Nacional Electoral no permite bajar la de sus circuitos. Las tablas sí llegan a cada circuito y a cada mesa.`);
+    if (ign.length) notas.push(TX.mapa.hastaDepto(ign));
     const faltan = el.provincias.filter(c => (doc.provincias[c]?.con ?? 100) < 99.5 && (!estado.p || c === estado.p));
-    for (const c of faltan.slice(0, 2)) notas.push(`En ${provNombre(c)}, ${pct(100 - doc.provincias[c].con)} de quienes votaron no tiene su circuito en el mapa.`);
+    for (const c of faltan.slice(0, 2)) notas.push(TX.mapa.sinCircuito(provNombre(c), pct(100 - doc.provincias[c].con)));
     if (doc.unidad === "departamento") {
-      if (!doc.oficial) notas.push(doc.fuente ? `Los votos salen de ${doc.fuente}. No hay un escrutinio oficial publicado como datos.` : `Los departamentos salen de ${FUENTES_DEPTOS[doc.origen]}, no del escrutinio definitivo.`);
-      if (doc.aviso) notas.push(doc.aviso);
-      if (doc.reune != null && doc.reune < 95) notas.push(`Hay datos de ${el.provincias.length} jurisdicciones, que reúnen ${pct(doc.reune)} de los votos que publica el resultado nacional de esa elección.`);
-      else if (doc.reune != null && doc.reune > 102) notas.push(`Estos datos suman ${pct(doc.reune)} de los votos que publica el resultado nacional de esa elección: las dos fuentes no coinciden exacto.`);
+      if (!doc.oficial) notas.push(doc.fuente ? TX.mapa.fuente(dato(doc.fuente)) : TX.mapa.deptos(doc.origen));
+      if (doc.aviso) notas.push(dato(doc.aviso));
+      if (doc.reune != null && doc.reune < 95) notas.push(TX.mapa.reune(el.provincias.length, pct(doc.reune)));
+      else if (doc.reune != null && doc.reune > 102) notas.push(TX.mapa.pasa(pct(doc.reune)));
       const lejos = el.provincias.filter(c => doc.provincias[c]?.suma != null && Math.abs(doc.provincias[c].suma - 100) > 3 && (!estado.p || c === estado.p));
-      if (estado.p && lejos.length) notas.push(`En ${provNombre(estado.p)}, esta base suma ${pct(doc.provincias[estado.p].suma)} de los votos positivos del definitivo.`);
-      else if (lejos.length) notas.push(`En ${lejos.length === 1 ? `${provNombre(lejos[0])}, esta base no suma` : `${lejos.length} jurisdicciones, esta base no suma`} lo mismo que el definitivo: la diferencia pasa de 3%.`);
+      if (estado.p && lejos.length) notas.push(TX.mapa.suma(provNombre(estado.p), pct(doc.provincias[estado.p].suma)));
+      else if (lejos.length) notas.push(TX.mapa.lejos(lejos.length, provNombre(lejos[0])));
       const enteras = el.provincias.filter(c => doc.provincias[c]?.nivel === "provincia" && c !== "02" && (!estado.p || c === estado.p)).map(provNombre);
-      if (enteras.length) notas.push(`En ${enteras.join(", ").replace(/, ([^,]*)$/, " y $1")} no hay resultados por departamento en esta elección: se pinta la jurisdicción entera.`);
-      if ((doc.caba_entera ?? doc.periodo !== "dep2010") && (!estado.p || estado.p === "02")) notas.push("CABA se pinta entera: sus datos son por circunscripción y esos límites no están publicados.");
+      if (enteras.length) notas.push(TX.mapa.enteras(enteras));
+      if ((doc.caba_entera ?? doc.periodo !== "dep2010") && (!estado.p || estado.p === "02")) notas.push(TX.mapa.caba);
     }
     $("ms-mapa-nota").textContent = notas.join(" ");
     // el lugar elegido, con su borde
@@ -852,7 +1041,7 @@
     MAPA.sel.attr("d", elegido.length ? elegido.map(r => MAPA.camino(r)).join("") : null);
     const volver = $("ms-mapa-subir");
     volver.hidden = !estado.p;
-    volver.textContent = estado.s ? `Ver toda ${provNombre(estado.p)}` : "Ver todo el país";
+    volver.textContent = estado.s ? TX.mapa.verToda(provNombre(estado.p)) : TX.mapa.verPais;
     enfocar();
   }
 
@@ -867,7 +1056,7 @@
       for (const f of filasEnVista(doc)) for (let i = 0; i < f[4].length; i += 2) { const ix = doc.fuerza[f[4][i]]; suma.set(ix, (suma.get(ix) || 0) + f[4][i + 1]); }
       const orden = [...suma].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(ix => doc.fuerzas[ix].id !== "otras").slice(0, 15);
       if (!orden.some(ix => doc.fuerzas[ix].id === MAPA.fuerza)) MAPA.fuerza = orden.length ? doc.fuerzas[orden[0]].id : "";
-      opciones($("ms-mapa-fuerza"), orden.map(ix => [doc.fuerzas[ix].id, doc.fuerzas[ix].n]), MAPA.fuerza);
+      opciones($("ms-mapa-fuerza"), orden.map(ix => [doc.fuerzas[ix].id, TX.nombreFuerza(doc.fuerzas[ix].n)]), MAPA.fuerza);
     }
     const lista = IDX.elecciones.filter(e => e.cargo === el.cargo).sort((a, b) => a.anio - b.anio || (a.vuelta === "segunda" ? 1 : -1));
     const i = lista.findIndex(e => e.id === el.id);
@@ -943,7 +1132,7 @@
     const yo = ++turno, el = elec();
     let aviso = "";
     raiz.setAttribute("aria-busy", "true");
-    $("ms-estado").textContent = "Cargando los resultados.";
+    $("ms-estado").textContent = TX.cargando;
     $("ms-num-res").textContent = "";
     try {
       const P = await tablaPais(el.id);
@@ -951,9 +1140,9 @@
       const DEF = el.definitivo ? await tablaPais(el.id, "definitivo.csv").catch(e => { console.warn("Elecciones por mesa, el definitivo:", e); return null; }) : null;
       // la provincia no votó ese cargo en esa elección (los senadores se renuevan por tercios): se sube al país y se avisa
       if (estado.p && !el.provincias.includes(estado.p)) {
-        aviso = el.sin_fuente?.includes(estado.p) ? `${provNombre(estado.p)} eligió ${NIVEL_NOMBRE[el.cargo]} en ${el.anio}, pero no se encontró ninguna fuente con su resultado: se muestra todo el país.`
-          : el.origen ? `${provNombre(estado.p)}: ${(el.fuera_j?.[estado.p] || el.fuera).charAt(0).toLowerCase()}${(el.fuera_j?.[estado.p] || el.fuera).slice(1)}. Se muestra todo el país.`
-          : `${provNombre(estado.p)} no eligió ${NIVEL_NOMBRE[el.cargo]} en ${el.anio}: se muestra todo el país.`;
+        aviso = el.sin_fuente?.includes(estado.p) ? TX.avisos.sinFuente(provNombre(estado.p), el.cargo, el.anio)
+          : el.origen ? TX.avisos.motivo(provNombre(estado.p), dato(el.fuera_j?.[estado.p] || el.fuera))
+          : TX.avisos.noVoto(provNombre(estado.p), el.cargo, el.anio);
         Object.assign(estado, {p: "", s: "", c: "", m: ""});
       }
       const hayTabla = porMesa(el, estado.p) || (el.nivel === "departamento" && el.departamentos?.includes(estado.p));
@@ -968,9 +1157,9 @@
           if (igual) estado.s = igual.s;
         }
         const hay = (s, c, m) => D.filas.some(f => f.s === s && (!c || f.c === c) && (!m || f.m === m));
-        if (estado.m && !hay(estado.s, estado.c, estado.m)) { aviso = `La mesa ${estado.m} no existe en ese circuito en esta elección: se muestra el circuito. Los números de mesa cambian en cada elección.`; estado.m = ""; }
-        if (estado.c && !hay(estado.s, estado.c)) { aviso = `El circuito ${estado.c} no figura con ese código en esta elección: se muestra la sección.`; estado.c = ""; estado.m = ""; }
-        if (estado.s && !hay(estado.s)) { aviso = "Esa sección no figura en esta elección: se muestra la provincia."; Object.assign(estado, {s: "", c: "", m: ""}); }
+        if (estado.m && !hay(estado.s, estado.c, estado.m)) { aviso = TX.avisos.mesa(estado.m); estado.m = ""; }
+        if (estado.c && !hay(estado.s, estado.c)) { aviso = TX.avisos.circuito(estado.c); estado.c = ""; estado.m = ""; }
+        if (estado.s && !hay(estado.s)) { aviso = TX.avisos.seccion; Object.assign(estado, {s: "", c: "", m: ""}); }
       }
       let H = null;
       if (D && estado.s && el.nivel === "mesa") H = await tablaHistoria(estado.p).catch(e => { console.warn("Elecciones por mesa:", e); return FALLO_HISTORIA; });
@@ -989,9 +1178,9 @@
       if (yo !== turno) return;
       console.warn("Elecciones por mesa:", e);
       raiz.setAttribute("aria-busy", "false");
-      $("ms-estado").textContent = "No se pudieron cargar los resultados.";
-      $("ms-resultado").innerHTML = `<div class="ms-bloque ms-falla" role="alert"><p>No se pudo bajar la tabla de esta elección. Puede ser un problema de conexión.</p>` +
-        `<button type="button" class="boton chico" id="ms-reintentar">Volver a intentar</button></div>`;
+      $("ms-estado").textContent = TX.fallas.resultados;
+      $("ms-resultado").innerHTML = `<div class="ms-bloque ms-falla" role="alert"><p>${TX.fallas.tabla}</p>` +
+        `<button type="button" class="boton chico" id="ms-reintentar">${TX.fallas.volver}</button></div>`;
       $("ms-reintentar").addEventListener("click", () => actualizar(false));
     }
   }
@@ -1012,11 +1201,11 @@
     if (!v || !estado.p) return;
     tablaProvincia(estado.e, estado.p).then(D => {
       const hallada = D.filas.filter(f => f.m === v);
-      if (!hallada.length) { res.textContent = `No hay una mesa ${v} en ${provNombre(estado.p)} en esta elección.`; return; }
+      if (!hallada.length) { res.textContent = TX.buscar.nada(v, provNombre(estado.p)); return; }
       const f = hallada[0];
       Object.assign(estado, {s: f.s, c: f.c, m: f.m});
       actualizar(true);
-    }).catch(() => { res.textContent = "No se pudo bajar la tabla de esta provincia. Volvé a intentar."; });
+    }).catch(() => { res.textContent = TX.buscar.falla; });
   }
 
   function escuchar() {
@@ -1055,9 +1244,9 @@
     } catch (e) {
       console.warn("Elecciones por mesa:", e);
       raiz.setAttribute("aria-busy", "false");
-      $("ms-estado").textContent = "No se pudo cargar la herramienta.";
-      $("ms-resultado").innerHTML = `<div class="ms-bloque ms-falla" role="alert"><p>No se pudo cargar la lista de elecciones. Puede ser un problema de conexión.</p>` +
-        `<a class="boton chico" href="">Volver a intentar</a></div>`;
+      $("ms-estado").textContent = TX.fallas.herramienta;
+      $("ms-resultado").innerHTML = `<div class="ms-bloque ms-falla" role="alert"><p>${TX.fallas.indice}</p>` +
+        `<a class="boton chico" href="">${TX.fallas.volver}</a></div>`;
       return;
     }
     const q = new URLSearchParams(location.search);
