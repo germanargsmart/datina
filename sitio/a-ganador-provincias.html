@@ -53,6 +53,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <script src="lib/topojson-client-3.1.0.min.js?v=bc057598e8" defer></script>
 <link rel="stylesheet" href="datina.css?v=4c3c11372a">
 <link rel="stylesheet" href="menu-b.css?v=b59f22705a">
+<link rel="alternate" hreflang="es" href="https://datina.com.ar/a-ganador-provincias">
+<link rel="alternate" hreflang="en" href="https://datina.com.ar/en/a-ganador-provincias">
 </head>
 <body data-pagina="a-ganador-provincias">
 <!-- "Saltar al contenido" (Fase 2, paso 6, respuesta del autor del 23 de octubre de 2026): la primera parada del teclado, que solo se ve
@@ -76,6 +78,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <!-- la lupa (rediseño de la navegación, 28 de noviembre de 2026): desde 1081 píxeles se ve como un campo, con el atajo del teclado
            (Ctrl K, o ⌘K en una Mac: lo cambia datina.js). Abre el mismo buscador de siempre, que también se abre con la tecla / -->
       <button type="button" class="noche-btn" data-noche aria-pressed="false" aria-label="Modo nocturno" title="Modo nocturno"><svg class="ico noche-luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ico noche-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></button>
+      <a class="idioma-btn" href="en/a-ganador-provincias" hreflang="en" lang="en" aria-label="English"><img src="img/paises/us.svg" alt="" width="16" height="16"><span class="idioma-sigla">EN</span></a>
       <button type="button" class="lupa-btn" id="lupa-btn" aria-expanded="false" aria-controls="buscador" aria-label="Buscar en Datina" aria-keyshortcuts="Control+K /"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="lupa-txt" aria-hidden="true">Buscar datos, temas, provincias</span><kbd class="lupa-atajo" aria-hidden="true">Ctrl K</kbd></button>
     </div>
   </div>
@@ -254,7 +257,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
 <script src="datos/fichas.js?v=035ac47521" defer></script>
-<script src="partes/articulos.js?v=c6d85e343e" defer></script>
+<script src="partes/articulos.js?v=6aa9d1d6ef" defer></script>
 <script src="menu-b.js?v=35bef9af3b" defer></script>
 <script src="datina.js?v=51aacd2736" defer></script>
 </body>
