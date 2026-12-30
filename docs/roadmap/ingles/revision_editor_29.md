@@ -45,3 +45,7 @@ Unos 1.600 textos nuevos: lo que escriben los dos programas (`scripts/en/herrami
 - **Lo que envejece**: "En ejercicio al 23 de diciembre de 2026", "3 en diciembre de 2026" y "El 23 de diciembre de 2026 son 8 ministerios".
 - **Formas mezcladas**: "5 jueces" y "cinco jueces", "8960 desaparecidos" y las leyes de 11.157 a 11.544 sin punto de miles, y "10.000 habitantes" escrito a mano en `mudanzas.js`.
 - **Para verificar con la fuente**: el nacimiento de Dorrego (11 de junio o de julio de 1787), la muerte de Ramírez (12 de mayo de 1962) y el alcance de la ley 22.924.
+
+## Corregido después en castellano (29 de diciembre de 2026, con el sí del autor)
+
+El saldo de las siete provincias de signo indeterminado, Lezama y Tolhuin ("Sin dato aparte": la ley 14.087 creó Lezama en diciembre de 2009 y el Censo 2010 la contó dentro de Chascomús), el nombre de cada cierre del Congreso, los levantamientos de 1890 y 1893 en la biografía de Alvear y el "del" que faltaba en las vicepresidencias. Lo demás de la lista sigue sin tocar.
