@@ -34,17 +34,17 @@ tit: `In ${nom(top[0].territorio)}, ${pct(top[0].otra_provincia)} of residents w
 pie: `% of the population in private households in each jurisdiction, ${anio} census. The line marks the national figure.`,
 txt: [(pat >= 3 ? `${pat} of the 6 provinces with the largest shares of people born in another one are in Patagonia. ` : "") +
 (top[0].otra_provincia > 50 ? `In ${nom(top[0].territorio)}, more than half of residents were born in another province. ` : "") +
-(M.otra_bajos[1] < 10 ? `At the other extreme, in ${lista(M.otra_bajos[0].map(nom))}, fewer than one person in ten was. ` : "") + `The median of the 24 jurisdictions is ${pct(mediana)}.`]},
+(M.otra_bajos[1] < 10 ? `At the other extreme, in ${lista(M.otra_bajos[0].map(nom))}, fewer than one person in 10 was born in another province. ` : "") + `The median of the 24 jurisdictions is ${pct(mediana)}.`]},
 {preg: "What about the number of people?",
 tit: `${nom(porN[0].territorio)} has the most residents born in another province: ${mil(porN[0].en_otra_provincia)}`,
-pie: `Thousands of people born in another province, ${anio} census.`,
+pie: `People born in another province, ${anio} census, rounded to the nearest thousand.`,
 txt: [`By number, the order changes: ${lista(t3.map(r => `${nom(r.territorio)} (${mil(r.en_otra_provincia)})`))} are the jurisdictions with the most people born in another province. Together, the three account for ${pct(pctTres)} of the ` +
-`total. A large province can take in many people who still make up a small share of its population. The one with the fewest people born in another province is ${nom(porN.at(-1).territorio)}, with ` +
+`total. A large province can take in many people who still make up a small share of its population. The jurisdiction with the fewest people born in another province is ${nom(porN.at(-1).territorio)}, with ` +
 `${mil(porN.at(-1).en_otra_provincia)}.`]},
 {preg: "In which departments were more than half of residents born in another province?",
 tit: `In ${Dp.otra_mitad} departments, more than half of residents were born in another province`,
 pie: `The 15 departments with the highest shares, % of the population, ${anio} census. Only those with ${n0(Dp.min_pob)} residents or more.`,
-txt: [`In ${Dp.otra_mitad} departments, more than half of residents were born in another province. The highest shares are in ${lista(Dp.otra_top.map(([d, p, v]) => `${d}, ${nom(p)} (${pct(v)})`))}.`]},
+txt: [`In ${Dp.otra_mitad} departments, more than half of residents were born in another province. The highest shares are in ${lista(Dp.otra_top.map(([d, p, v]) => `${d} in ${nom(p)} (${pct(v)})`))}.`]},
 {preg: "What about people born in another country?",
 tit: `${pct(M.pct)} of people were born in another country`,
 pie: `% of the population in private households, ${anio} census. The line marks the national figure.`,

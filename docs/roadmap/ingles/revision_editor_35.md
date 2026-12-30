@@ -1,6 +1,6 @@
 # Trigésima quinta revisión del editor: los últimos diez artículos (30 de diciembre de 2026)
 
-Una lectura completa del agente `editor-ingles` contra el castellano, con todas sus ramas (unos 330 textos, 57 puntos), de `a-paises-ricos`, `a-empleo-mujeres`, `a-nombres-provincias`, `a-vaca-muerta`, `a-migracion-interna`, `a-ganador-provincias`, `a-aportantes`, `a-madres-adolescentes`, `a-peso-voto` y `a-coparticipacion`.
+Dos lecturas del agente `editor-ingles` contra el castellano, con todas sus ramas (la primera, completa: unos 330 textos y 57 puntos), de `a-paises-ricos`, `a-empleo-mujeres`, `a-nombres-provincias`, `a-vaca-muerta`, `a-migracion-interna`, `a-ganador-provincias`, `a-aportantes`, `a-madres-adolescentes`, `a-peso-voto` y `a-coparticipacion`.
 
 ## Vocabulario
 
@@ -43,6 +43,20 @@ Los nombres de las personas, los partidos y las alianzas quedan en castellano.
 8. **"Tight, from other sandstones"** daba a entender que Vaca Muerta es arenisca.
 9. **"Published more than a year late"** decía que salen fuera de término: "with a lag of more than a year".
 10. **Las listas con comas adentro** llevan sus cifras entre paréntesis, y las fuentes se separan con punto.
+
+## La segunda lectura
+
+Corta, sobre los textos ya corregidos: ninguna cifra ni unidad equivocada, y 20 puntos. Se aplicaron 16. Los que cambian el sentido:
+
+- `a-empleo-mujeres` decía "it is a strong relationship" sin sujeto y afirmaba siempre "more". Ahora nombra las dos partes y la relación. El título de CABA y el conurbano dice que habla de las mujeres.
+- `a-aportantes` decía que el haber mínimo bajó como parte del salario *porque* perdió frente al salario, que es lo mismo dos veces, y no decía "con refuerzos".
+- `a-coparticipacion`: "the province raises" no servía si la primera es la Ciudad de Buenos Aires.
+- `a-migracion-interna`: el pie "Thousands of people" iba sobre cifras completas (2,747,000). Ahora dice que están redondeadas al millar. Se vio en las capturas.
+- La tarjeta de la fórmula más votada en Artículos dice *runoff* y *matched the national result*, como el artículo.
+- Los números desde 10 van en cifras ("top 10").
+- Dos ayudas para quien no conoce el país: qué son las *frac stages*, y que el Mundial de 2022 lo ganó la Argentina con Messi (el castellano no lo dice, porque se sobreentiende).
+
+No aplicadas: explicar "departments" ya en la síntesis (el artículo lo explica en las notas), "(BA City)" en la computadora en el gráfico de comunas y partidos (el epígrafe dice de qué ciudad son), el cambio de "Social Security Secretariat" por "Secretariat of Social Security", porque hoy conviven los dos en fichas ya publicadas y hay que unificarlos todos juntos, y "The ten names" de la ficha de nombres, por lo mismo.
 
 ## Donde el inglés no repite un error del castellano
 
@@ -88,3 +102,4 @@ De redacción:
 17. Puede salir "cambió 1 veces" (`a-nombres-provincias`) y "otros 1" (`a-paises-ricos`).
 18. `a-vaca-muerta`: las regalías por habitante no dicen de qué año son.
 19. `a-paises-ricos`, "Arriba del gráfico, cada año." no se entiende.
+20. `a-ganador-provincias`, "optativo de los 16 a los 18": los 18 años quedan en los dos grupos, y ya son obligatorios. En inglés, "from age 16 until 18".

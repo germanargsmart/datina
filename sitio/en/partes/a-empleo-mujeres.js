@@ -18,7 +18,7 @@ medimos: ["Employed people are those who worked at least one hour in the week be
 sintesis: [`Nationwide, ${pct(E.m)} of women ages 25 to 54 are employed: ${n1(E.brecha)} percentage points below the share for men.`,
 `The highest share is in ${con(pt[0])}, and the lowest, in ${con(pb[0])}.`,
 `In ${E.menos_mitad} departments with ${n0(E.min_pob)} residents or more, less than half of women that age are employed.`,
-`Where more adults have finished secondary school, more women are employed: it is ${relacion(E.sec.rs)} across the jurisdictions.`],
+`The share of adults who have finished secondary school and the share of women who are employed: ${relacion(E.sec.rs)} across the jurisdictions.`],
 lim: ["It does not measure culture or gender roles. A lower share may be due to a lack of jobs nearby, a lack of care services, the income of others in the household or women's own decisions, and this data does not separate those causes.",
 "It does not count housework, care work or what is produced for the household's own use.",
 "Being employed says nothing about the quality of the job, the income or the hours: a one-hour job counts the same as a full-time one.",
@@ -48,7 +48,7 @@ txt: [`The map divides the ${E.n_dep} departments into five groups of equal size
 `${n0(E.n_dep - E.n_grandes)} smallest departments are on the map, but the article does not name them because a few people can change the percentage a lot.`]},
 {preg: "Which departments have the highest and lowest shares?",
 tit: `From ${pct(E.top[0][2])} in ${dep(E.top[0])} to ${pct(E.bajos[0][2])} in ${E.bajos[0][0]}`,
-pie: `% of women ages 25 to 54 who are employed, the ten departments with the highest shares and the ten with the lowest, ${E.anio} census. Only those with ${n0(E.min_pob)} residents or more.`,
+pie: `% of women ages 25 to 54 who are employed, the 10 departments with the highest shares and the 10 with the lowest, ${E.anio} census. Only those with ${n0(E.min_pob)} residents or more.`,
 txt: [`${enCaba} of the 10 departments with the highest shares are comunas in Buenos Aires City. The lowest are in ${lista(provBajas.map(nom))}. The first and the last are ${n1(difD)} percentage points apart. Where fewer women are employed, ` +
 `fewer men tend to be employed too: in ${dep(E.bajos[0])}, ${pct(E.bajos[0][3])}, compared with ${pct(E.v)} nationwide. The census does not count as employed those who produce only for their own household, and this data does not show ` +
 "how much that matters in each place."]},
@@ -64,7 +64,7 @@ pie: `% of each five-year age group who are employed, nationwide, ${E.anio} cens
 txt: [`The highest share is among women ages ${mx[0].replace(" a ", " to ")}, ${pct(mx[1])}. Among those ages 20 to 24 it is ${pct(e20[1])}, and among those ages 60 to 64, ${pct(e60[1])}, compared with ${pct(e60[2])} of men: under the general ` +
 "pension rules, the retirement age is 60 for women and 65 for men."]},
 {preg: "What about Buenos Aires City and its suburbs?",
-tit: `In Buenos Aires City, ${pct(E.caba.m)} are employed, and in the 24 suburban partidos, ${pct(E.gba.m)}`,
+tit: `In Buenos Aires City, ${pct(E.caba.m)} of women are employed, and in the 24 suburban partidos, ${pct(E.gba.m)}`,
 pie: `% of women ages 25 to 54 who are employed in the 15 comunas of Buenos Aires City and the 24 partidos of the Greater Buenos Aires suburbs, ${E.anio} census. The comunas are in darker blue.`,
 txt: [`In Buenos Aires City, ${pct(E.caba.m)} of women ages 25 to 54 are employed, and in the 24 partidos of the Greater Buenos Aires suburbs, ${pct(E.gba.m)}. Within the city, the share ranges from ${pct(E.caba.min[2])} in ${E.caba.min[0]} to ` +
 `${pct(E.caba.max[2])} in ${E.caba.max[0]}. Among the partidos, from ${pct(E.gba.min[2])} in ${E.gba.min[0]} to ${pct(E.gba.max[2])} in ${E.gba.max[0]}. ${E.comunas_sobre_gba} of the 15 comunas have a higher share than the highest partido.`]},

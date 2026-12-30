@@ -25,7 +25,7 @@ sintesis: [respuesta, `The ticket with the most votes nationwide received betwee
 `${provs(lasMenos)} matched the national result in ${menos} of the ${n} rounds.`],
 lim: ["It shows the ticket with the most votes, not its margin: a province may be shown under a ticket that received just one vote more than the runner-up.",
 "The political groups bring together related parties and alliances, using Datina's own classification. The same political force may have run under a different name in each election.",
-"Every province counts equally in the chart but not in the election: Buenos Aires Province has nearly four of every ten voters in the country.",
+"Every province counts equally in the chart but not in the election: Buenos Aires Province has nearly 4 of every 10 voters in the country.",
 "Through 1989, the president was chosen by an electoral college, with electors voted for in each province. Since 1995, the president has been elected by direct vote, with a runoff if no ticket reaches the share the Constitution requires.",
 ...(provisorios.length ? [`For ${lista(provisorios)}, the results are those of the provisional count, because the final count is not published as open data.`] : [])],
 notas: ["Results: National Electoral Directorate, votes for each ticket by province in each presidential first round and runoff.",
@@ -50,7 +50,7 @@ tit: `The ticket with the most votes received between ${pct(pMin.pct_ganador)} a
 pie: "% of the votes cast for candidates received by the ticket with the most votes nationwide in each round. The line marks one-half.",
 txt: [`The ticket with the most votes nationwide received between ${pct(pMin.pct_ganador)} of the votes cast for candidates, in ${en(pMin)}, and ${pct(pMax.pct_ganador)}, in ${en(pMax)}. In first rounds, it won more than half of the votes in ` +
 `${mayoria} of ${primeras} elections. ${nom(mejor[0])} was the province where the ticket with the most votes nationwide received its highest share in ${mejor[1]} of the ${n} rounds. Since 1995, winning in the first round has required more ` +
-"than 45% of the votes cast for candidates, or 40% with a lead of more than ten percentage points over the runner-up." +
+"than 45% of the votes cast for candidates, or 40% with a lead of more than 10 percentage points over the runner-up." +
 (dist.length ? ` In ${lista(dist)}, the ticket that won the runoff had not received the most votes in the first round.` : "")]},
 {preg: "In how many provinces did the ticket with the most votes nationwide come first?",
 tit: `The ticket with the most votes nationwide came first in as few as ${gMin.prov_ganador} jurisdictions and as many as ${gMax.prov_ganador}`,
@@ -63,7 +63,7 @@ tit: `Turnout went from ${pct(p0.participacion)} in ${p0.anio} to ${pct(u.partic
 pie: "% of registered voters who voted in the first round of each presidential election.",
 txt: [`In first rounds, turnout was ${pct(p0.participacion)} in ${p0.anio} and ${pct(u.participacion)} in ${u.anio}. The highest was in ${pa.anio}, ${pct(pa.participacion)}, and the lowest, in ${pb.anio}, ${pct(pb.participacion)}. ` +
 (segundas.length ? `In runoffs, it was ${lista(segundas.map(e => `${pct(e.participacion)} in ${e.anio}`))}. ` : "") + `Turnout fell from the previous election in ${bajas} of the ${primeras - 1} first rounds with an earlier one to compare. ` +
-"Voting is mandatory from ages 18 to 70, and optional for those 16 to 18 and from age 70 on."]},
+"Voting is mandatory from ages 18 to 70, and optional from age 16 until 18 and from age 70 on."]},
 ]};
 },
 rot: {

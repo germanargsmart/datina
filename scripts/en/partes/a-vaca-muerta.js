@@ -44,13 +44,13 @@ EN.articulo("a-vaca-muerta", () => { const {per, nom, lista, cambio, mes} = EN, 
         tit: `In ${per(P.mes)}, the Neuquén Basin produced ${pct(CU.neuquina)} of the country's oil`,
         pie: `% of the country's oil production, ${per(P.mes)}.`,
         txt: [`In ${per(P.mes)}, the Neuquén Basin, where Vaca Muerta lies, produced ${pct(CU.neuquina)} of the country's oil and ${pct(P.cuencas_gas.neuquina)} of its gas. The Golfo San Jorge Basin, between Chubut and Santa Cruz, for decades the ` +
-          `country's most important for oil, produced ${pct(CU.gsj)} of the oil. ${nom(P.segundo)}, the province that produces the most oil after ${nom(P.top)}, went from ${n0(P.segundo_antes)} to ${mil(P.segundo_kbd)} in ten years.`]},
+          `country's most important for oil, produced ${pct(CU.gsj)} of the oil. ${nom(P.segundo)}, the province that produces the most oil after ${nom(P.top)}, went from ${n0(P.segundo_antes)} to ${mil(P.segundo_kbd)} in 10 years.`]},
       {preg: "How much does a Vaca Muerta well produce?",
         tit: `A shale well produced ${P.veces} times as much as a conventional one`,
         pie: `Barrels of oil a day per producing well, average for ${per(P.pozos_mes)}.`,
         txt: [`In ${per(P.pozos_mes)}, ${n0(P.pozos)} wells were producing oil. Shale wells were ${pct(P.pct_pozos_shale)} of them and produced ${pct(P.pct_pet_shale_pozos)} of the oil: a shale well produced an average of ${n0(P.bpd_shale)} barrels a day, ` +
-          `and a conventional one, ${n1(P.bpd_conv)}. In ${P.fr_ult}, ${n0(P.fr_etapas)} frac stages were completed, ${P.fr_veces} times as many as in ${P.fr_ini}, and ${pct(P.fr_vm_pct)} of them were in Vaca Muerta. In Vaca Muerta, the wells fractured in ` +
-          `${P.fr_ult} averaged ${n1(P.dv_etapas_ult)} stages and a horizontal lateral of ${n0(P.dv_rama_ult)} meters, compared with ${n1(P.dv_etapas_ini)} stages and ${n0(P.dv_rama_ini)} meters in ${P.dv_ini}. The company that produces the most oil is ` +
+          `and a conventional one, ${n1(P.bpd_conv)}. In ${P.fr_ult}, ${n0(P.fr_etapas)} frac stages (sections of a well that are fractured separately) were completed, ${P.fr_veces} times as many as in ${P.fr_ini}, and ${pct(P.fr_vm_pct)} of them were in Vaca Muerta. In Vaca Muerta, the wells fractured in ` +
+          `${P.fr_ult} averaged ${n1(P.dv_etapas_ult)} stages and a horizontal section of ${n0(P.dv_rama_ult)} meters, compared with ${n1(P.dv_etapas_ini)} stages and ${n0(P.dv_rama_ini)} meters in ${P.dv_ini}. The company that produces the most oil is ` +
           `${P.emp_top}, with ${pct(P.emp_top_pct)} of the total.`]},
       {preg: "How much of each province's revenue comes from royalties?",
         tit: `In ${nom(P.reg_top)}, royalties were ${pct(P.reg_top_pct)} of revenue`,

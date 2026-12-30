@@ -99,13 +99,14 @@ export const ESCENARIOS = [
   ["la Argentina crece menos y cae más que los demás", ["a-paises-ricos"], `const M = R.maddison; M.cambio_max = 4.2; M.guerra.eu_caida = 3; M.guerra.arg_suba = -4; M.caidas.empatados = 2; M.pasaron.abajo = []; M.al.pasaron = [["Trinidad y Tobago", null, 140]]; ` +
     `Object.values(M.etapas).forEach(e => { e.argentina = -1; }); M.crisis = M.crisis.map(c => [c[0], c[1], c[1] === 1990 ? -22.8 : -5, null]);`],
   ["la Argentina crece casi igual que los demás", ["a-paises-ricos"], `const M = R.maddison; M.caidas.empatados = 1; M.pasaron.abajo = ["Venezuela", "Chile"]; M.al.pasaron = [["Chile", 1996, 124]]; ` +
-    `Object.values(M.etapas).forEach((e, i) => { e.argentina = 2; e.europa_occidental = i % 2 ? 2.06 : 2; e.estados_unidos = 2; });`],
+    `Object.values(M.etapas).forEach((e, i) => { e.argentina = 2; e.europa_occidental = i % 2 ? 2.06 : 2; e.estados_unidos = i % 2 ? 2 : 3; });`],
   ...[.5, .3, .1].map(r => [`el empleo de las mujeres y la secundaria, ${r}`, ["a-empleo-mujeres"], `Object.assign(R.empleo_mujeres.sec, {rs: ${r}, sin: ["La Pampa", ${r + .1}]});`]),
   ["el mismo nombre primero en todas y un cambio entre los varones", ["a-nombres-provincias"], `const cu = R.curiosidades; delete cu.lionel_anio; R.nacimientos.anio_ult = cu.nom_anio - 1; cu.nom_primeros[0][2] = "Bautista"; ` +
     `T.nombres_top.filter(r => r.codigo_indec !== "00").forEach(r => { if (r.mostrar === cu.varon && r.sexo === "M") r.cantidad = 1e6; if (r.mostrar === cu.nena && r.sexo === "F") r.cantidad = 1e6; }); ` +
     `T.nombres_top.filter(r => r.codigo_indec === "00" && r.sexo === "F").forEach(r => { r.cantidad *= 3; });`],
   ["ningún nombre en todas y varios cambios entre los varones", ["a-nombres-provincias"], `const cu = R.curiosidades; cu.lionel_prev = 3000; R.nacimientos.anio_ult = cu.nom_anio; cu.nom_primeros[0][2] = "Bautista"; cu.nom_primeros[3][2] = "Thiago"; ` +
     `T.nombres_top.filter(r => r.codigo_indec === "02" || r.codigo_indec === "94").forEach((r, i) => { r.mostrar = "Nombre " + i; });`],
+  ["un solo nombre entre los diez más elegidos de todas", ["a-nombres-provincias"], `const cu = R.curiosidades; T.nombres_top.filter(r => r.codigo_indec === "02" && r.mostrar !== cu.varon).forEach(r => { r.mostrar = "Nombre " + r.nombre; });`],
   ["las regalías no son de Neuquén y el petróleo baja", ["a-vaca-muerta"], `const P = R.petroleo; P.reg_top = "Chubut"; P.record = false; P.ytd.pet.var = -3; P.ytd.gas.var = 0; P.reg_n_10 = 1;`],
   ["el petróleo no convencional ya pesaba", ["a-vaca-muerta"], `(T.petroleo_anual || []).concat(...Object.values(T).filter(t => Array.isArray(t) && t[0] && "pct_pet_nc" in t[0])).forEach(r => { r.pct_pet_nc = Math.max(r.pct_pet_nc, 3); });`],
   ...[[.8, .3], [.5, -.05], [-.5, -.8]].map(([a, b]) => [`los que nacieron en otra provincia, el alquiler ${a} y el salario ${b}`, ["a-migracion-interna"], `corr("cruces_provincias", "otra_provincia", "alquila", ${a}); corr("cruces_provincias", "otra_provincia", "salario", ${b});`]),
@@ -115,6 +116,8 @@ export const ESCENARIOS = [
   ["una sola provincia votó siempre como el país", ["a-ganador-provincias"], `const E = R.elecciones.filter(e => e.vuelta >= 1), otra = e => e.candidatos.find(x => x.c !== e.ganador).c, cs = Object.keys(E[0].gan_prov); ` +
     `cs.forEach((c, i) => E.forEach((e, j) => { e.gan_prov[c] = i === 0 || j % 12 !== i % 4 + 3 || i === 2 ? e.ganador : otra(e); })); E.forEach((e, j) => { if (j % 2) e.gan_prov[cs[1]] = otra(e); if (j < 9) e.gan_prov[cs[3]] = e.candidatos.find(x => x.espacio !== "Peronismo").c; }); ` +
     `E[1].prov_ganador = 8; E[4].prov_ganador = 7;`],
+  ["un solo cambio de espacio, en todas menos una", ["a-ganador-provincias"], `const P1 = R.elecciones.filter(e => e.vuelta === 1), esP = x => x.espacio === "Peronismo"; P1.forEach((e, j) => Object.keys(e.gan_prov).forEach((c, i) => { ` +
+    `e.gan_prov[c] = e.candidatos.find(x => esP(x) === (i === 0 || j < P1.length - 1)).c; }));`],
   ["una provincia siempre con el mismo espacio, que no es el peronismo", ["a-ganador-provincias"], `const E = R.elecciones.filter(e => e.vuelta >= 1); E.forEach(e => { const o = e.candidatos.find(x => x.espacio !== "Peronismo"); o.espacio = "UCR y aliados"; ` +
     `Object.keys(e.gan_prov).forEach((c, i) => { if (i > 4) e.gan_prov[c] = o.c; }); }); E.filter(e => e.vuelta === 2).forEach(e => { const p = E.find(x => x.anio === e.anio && x.vuelta === 1); p.ganador = e.ganador; });`],
   ["los aportantes caen, el año está completo y el mínimo sube", ["a-aportantes"], `const J = R.jubilaciones, H = R.haberes; J.mes = null; J.min_anio = 2019; H.meses = 12; H.var_real_min_ad = 12; H.var_real_sal = -5; ` +

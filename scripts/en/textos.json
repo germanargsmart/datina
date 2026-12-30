@@ -2335,7 +2335,7 @@
     "articulos": {
       "titulo": "Articles",
       "titulo_google": "Data stories about Argentina and its provinces | Datina",
-      "descripcion": "Articles: What do the figures show when you put them together? The short answer of each Datina article, in English.",
+      "descripcion": "Articles: What do the figures show when you put them together? The question each Datina article asks, with a short answer.",
       "fichas": [],
       "tablas": [],
       "resumen": [],
@@ -2365,7 +2365,7 @@
         ],
         [
           "ff3b3778",
-          "Each article answers a question with public data: it compares the 24 jurisdictions or their capitals, follows nationwide series over time or explains how something works, such as coparticipación, Argentina's federal revenue sharing. It says what it found, where the data comes from and what cannot be concluded. The figures change when each source is updated. This page gives the question and the short answer of each one."
+          "Each article answers a question with public data: it compares the 24 jurisdictions or their capitals, follows nationwide series over time or explains how something works, such as coparticipación, Argentina's federal revenue sharing. It says what it found, where the data comes from and what cannot be concluded. The figures change when each source is updated. This page lists each article's question and a short answer."
         ],
         [
           "f8216f8d",
@@ -2449,7 +2449,7 @@
         ],
         [
           "9993730a",
-          "Which ticket got the most votes in each province in each first and second round of the presidential elections since 1983, which provinces voted most often like the country as a whole, what share of the vote each ticket won with, in how many provinces, and how many people voted."
+          "Which ticket received the most votes in each province in every first round and runoff of the presidential elections since 1983, which provinces matched the national result most often, what share of the vote the ticket with the most votes nationwide received, in how many provinces it came first, and how many people voted."
         ],
         [
           "46d6ee92",

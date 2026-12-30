@@ -51,9 +51,9 @@ EN.articulo("a-coparticipacion", () => { const {nom, lista, per} = EN, {respuest
         txt: [`From ${C.ini} to ${C.anio}, the share of revenue from these funds rose in ${subio} ${jur(subio)} and fell in ${bajo}. For all of them as a group, it went from ${pct(C.pct_pais_ini)} to ${pct(C.pct_pais)}. The largest increase was in ` +
           `${nom(mx.territorio)}, ${n1(mx.d)} percentage points, and the largest decrease, in ${nom(mn.territorio)}, ${n1(Math.abs(mn.d))} percentage points.`]},
       {preg: "How much does each province raise on its own?",
-        tit: `Of every 100 pesos of revenue in ${nom(F.top)}, the province raises ${n0(F.top_v)}. In ${nom(F.low)}, ${n0(F.low_v)}`,
+        tit: `${nom(F.top)} raises ${n0(F.top_v)} of every 100 pesos of its revenue on its own. ${nom(F.low)} raises ${n0(F.low_v)}`,
         pie: `Own-source revenue, % of each jurisdiction's total revenue, ${per(F.anio_txt)}.`,
-        txt: [`Of every 100 pesos of revenue in ${nom(F.low)}, the province raised ${n0(F.low_v)}. In ${nom(F.top)}, ${n0(F.top_v)}. Half of the provinces raised less than ${pct(F.mediana)} of their revenue on their own. In ${F.ini}, that median was ` +
+        txt: [`${nom(F.low)} raised ${n0(F.low_v)} of every 100 pesos of its revenue on its own. ${nom(F.top)} raised ${n0(F.top_v)}. Half of the provinces raised less than ${pct(F.mediana)} of their revenue on their own. In ${F.ini}, that median was ` +
           `${pct(F.mediana_ini)}.`]},
       {preg: "What about the funds the national government distributes without a fixed rule?",
         tit: mismo ? `Non-automatic transfers other than ATN came to about ${n1(cada100)} pesos for every 100 of federal revenue sharing and other national taxes` :

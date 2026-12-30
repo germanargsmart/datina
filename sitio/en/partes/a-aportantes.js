@@ -40,7 +40,7 @@ txt: [`In ${cuando} there were ${n2(J.ratio)} contributors for each retirement o
 {preg: "How many people pay in, and how many benefits are paid?",
 tit: `The number of contributors ${cambio(vA)} from ${ini.anio}, and the number of benefits ${cambio(vB)}`,
 pie: "Millions of people paying in and of benefits paid by ANSES, average for each year.",
-txt: [`Since ${ini.anio}, ` + (vA > 0 && vB > 0 ? `contributors have grown by ${pct(vA)} and benefits by ${pct(vB)}. ` : `contributors ${cambioP(vA)} and benefits ${cambioP(vB)}. `) +
+txt: [(vA > 0 && vB > 0 ? `Since ${ini.anio}, contributors have grown by ${pct(vA)} and benefits by ${pct(vB)}. ` : `From ${ini.anio} on, contributors ${cambioP(vA)} and benefits ${cambioP(vB)}. `) +
 `Contributors went from ${mll(ini.aportantes)} to ${mll(ult.aportantes)}, and benefits, from ${mll(ini.beneficios)} to ${mll(ult.beneficios)}.` +
 (vB > vA ? " Benefits grew faster, which is why there are fewer contributors per benefit than at the start. " : " ") +
 `In the population as a whole, according to INDEC projections, the number of people ages 15 to 64 for each person 65 and older goes from ${n1(EV.trab_hoy)} in ${EV.anio} to ${n1(EV.trab_fin)} in ${EV.anio_fin}. With fewer working-age ` +
@@ -63,7 +63,7 @@ pie: `${EN.Mayus(real)} pesos a month, adjusted for inflation. Average for each 
 txt: [`Adjusted for inflation, from ${H.ini_real} to ${H.anio} the minimum pension with supplements ${cambio(H.var_real_min_ad)}, the average pension ${cambio(H.var_real_jub)} and the average salary of registered employees ` +
 `${cambio(H.var_real_sal)}. The minimum pension with supplements was highest in ${H.min_ad_real_max.anio}, at ${n0(H.min_ad_real_max.v)} in ${real} pesos, and in ${H.anio} it was ${n0(H.min_ad_real)}. In ${real} pesos, the average ` +
 `pension in ${H.anio} was ${n0(hU.jubilacion_promedio_real)} and the average salary, ${n0(hU.salario_promedio_real)}.` +
-(H.var_real_min_ad < H.var_real_sal ? ` Because the minimum pension lost ground to the salary, its share of the salary has also declined since ${H.ini_real}.` : "")]},
+(H.var_real_min_ad < H.var_real_sal ? ` The minimum pension with supplements is also equal to a smaller share of the salary than in ${H.ini_real}.` : "")]},
 ]};
 },
 rot: {

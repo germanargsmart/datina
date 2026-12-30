@@ -211,7 +211,7 @@ The English edition covers the pages listed below: the home page, the key figure
 - [Do more tourists arrive and fewer residents travel abroad when the peso is weak?](https://datina.com.ar/en/a-turismo-dolar): This article compares official nationwide series and explains where they come from and what they cannot show.
 - [How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it?](https://datina.com.ar/en/a-vaca-muerta): This article compares official well-by-well output and royalties and explains what the data cannot show.
 - [Do more households rent in the provincial capitals with more apartments?](https://datina.com.ar/en/a-viviendas-alquiler): This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.
-- [Articles: What do the figures show when you put them together?](https://datina.com.ar/en/articulos): The short answer of each Datina article, in English.
+- [Articles: What do the figures show when you put them together?](https://datina.com.ar/en/articulos): The question each Datina article asks, with a short answer.
 - [Data catalog: What data can I download?](https://datina.com.ar/en/catalogo): Datina's tables, each with its source, period, coverage and columns. The files are in Spanish.
 - [Construction: How much is being built, how much does it cost to build and how many households rent?](https://datina.com.ar/en/construccion): Every figure comes with its source, its period and a downloadable table.
 - [Ask the data with AI: What do you want to ask the data?](https://datina.com.ar/en/consulta-ia): Ask in Spanish about Argentina or a province and get an answer, in Spanish, with the charts it comes from.

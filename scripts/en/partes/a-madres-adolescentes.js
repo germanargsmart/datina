@@ -56,7 +56,7 @@ EN.articulo("a-madres-adolescentes", () => { const {nom, lista} = EN, {respuesta
         txt: [`The decline in births is not unique to Argentina, but it was faster in Argentina. Since ${N.anio_pico}, the year with the most births in the series, they have fallen ${pctAbs(N.caida)} in Argentina and ${pctAbs(N.ocde_caida)} in the 38 OECD countries ` +
           `as a group, through ${N.ocde_ult}. The OECD brings together mostly high-income countries, where births had been falling for decades and teenage motherhood was much lower. In ${yU.anio}, Argentina had ${n0(yU.idx_argentina)} births for ` +
           `every 100 in ${y0.anio}. The comparison is with all births, not with births to teenage mothers.`]},
-      {preg: "Is teenage motherhood higher where more households have unmet basic needs?",
+      {preg: "Is teenage motherhood more common where more households have unmet basic needs?",
         tit: `Unmet basic needs and births to teenage mothers: ${relacion(c.rs)}`,
         pie: `Each dot is a jurisdiction. Unmet basic needs: % of households, 2022 census. Births to teenage mothers: % of births, ${N.anio_ult}. ${trend}`,
         txt: [`${respuestaMas(c.rs)} In the ${c.h} jurisdictions with the largest shares of households with unmet basic needs, the median share of births to teenage mothers is ${pct(c.medMas)}. In the ${c.h} with the smallest, it is ${pct(c.medMenos)}. The ` +

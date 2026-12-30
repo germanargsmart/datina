@@ -31,7 +31,7 @@ EN.articulo("a-peso-voto", () => { const {nom} = EN, {respuestaMas, relacion, rT
       `The relationship is measured with the Spearman correlation: ${rTxt(c.rs)}, on a scale from −1 to 1.`],
     secciones: [
       {preg: "How much does each province's vote weigh in Congress?",
-        tit: `A resident of ${nom(K.peso_max)} has ${n1(K.peso_max_v)} times the representation its population would give them`,
+        tit: `Residents of ${nom(K.peso_max)} have ${n1(K.peso_max_v)} times the representation that population alone would give them`,
         pie: "Each jurisdiction's share of the seats of deputies and senators divided by its share of the population. The line marks 1, proportional representation.",
         txt: [`In ${nMas} of the ${n} jurisdictions, the weight is above 1. Together they have ${pct(pctMas)} of the country's population. At the other extreme, ${nom(K.peso_min)} has ${n2(K.peso_min_v)}: its residents have ` +
           `${pct(K.peso_min_v * 100)} of the representation their numbers would give them.`]},
