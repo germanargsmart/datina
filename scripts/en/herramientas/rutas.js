@@ -31,7 +31,8 @@
     viaMedio: {mar: "by sea", tierra: "by land", "avión": "by air"},
     ruta: {mar: "Sea route", tierra: "Land route", "avión": "Air route", "": "Route"},
     soloVias: (l, suyas) => suyas.length ? ` (${suyas.join(" and ")} only)` : "",
-    salida: {"Ducto a Chile y Uruguay": "Gas pipeline", "Línea a Brasil y Uruguay": "Power line", "Por sus propios medios": "Under their own power"},
+    // "Gas" y no "Gas pipeline": la tabla de salidas documenta gasoductos a Chile y Uruguay, y esa salida lleva también lo que va a Brasil y a Paraguay
+    salida: {"Ducto a Chile y Uruguay": "Gas", "Línea a Brasil y Uruguay": "Power line", "Por sus propios medios": "Under their own power"},
     flujos: {
       exp: flujo({todo: "All exports", verbo: "exported", hecho: "Exported", lo: "exports", primero: "top destination", Socio: "Top destination", Prod: "Top product", prods: "Top products",
         socios: "Top destinations", pais: "Destination country", compro: "Bought", que: "What it buys", buscar: "Search for a product", prod: "Product", tabla: "Exports",

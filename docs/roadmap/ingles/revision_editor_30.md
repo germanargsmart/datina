@@ -1,6 +1,6 @@
 # Trigésima revisión del editor: Rutas comerciales (29 de diciembre de 2026)
 
-Unos 600 textos: lo que escribe el programa (`scripts/en/herramientas/rutas.js`), los fijos de la página y los nombres de los datos (productos, categorías, servicios, puertos y países). El editor marcó 26 puntos.
+Unos 600 textos: lo que escribe el programa (`scripts/en/herramientas/rutas.js`), los fijos de la página y los nombres de los datos (productos, categorías, servicios, puertos y países). El editor marcó 26 puntos, y en una segunda lectura de lo que cambió, uno más.
 
 ## De dónde salen los nombres
 
@@ -15,7 +15,7 @@ Ninguna lista de los subrubros en inglés del INDEC apareció: esos nombres son 
 
 ## Aplicadas
 
-1. **Las salidas que no son un puerto** ("Ducto a Chile y Uruguay", "Línea a Brasil y Uruguay", "Por sus propios medios") quedaban en castellano en el corredor del gas. Van "Gas pipeline", "Power line" y "Under their own power".
+1. **Las salidas que no son un puerto** ("Ducto a Chile y Uruguay", "Línea a Brasil y Uruguay", "Por sus propios medios") quedaban en castellano en el corredor del gas. Van "Gas", "Power line" y "Under their own power". No dice "Gas pipeline" porque esa salida lleva también lo que va a Brasil y a Paraguay, y la tabla solo documenta gasoductos a Chile y Uruguay.
 2. **La parte de un servicio**: "26% of service exports: travel" se leía como si los viajes fueran el 26% de los servicios. Ahora dice "26% of service exports under “travel (tourism)”".
 3. **Lo que no tiene país**, en oraciones separadas y con el INDEC explicado la primera vez.
 4. **La firmeza de cada salida y de cada entrada** está en la tabla que se descarga y no en "View table": "the downloadable table shows how solid the evidence is".
@@ -36,11 +36,19 @@ Ninguna lista de los subrubros en inglés del INDEC apareció: esos nombres son 
 - **La parte del primer producto**: con un rubro elegido, el castellano dice "de lo exportado" y la cuenta es sobre lo elegido. El inglés dice "of the total".
 - **La bajada** nombra "el puerto o el paso". El oro y otros productos salen por aeropuerto, y el inglés suma "airport".
 
+## Para el autor
+
+- **Los nombres de los subrubros** son traducción nuestra: si aparece la lista del INDEC en inglés, conviene cambiarlos.
+- **"Knowledge-based services"** para "Conocimiento": en el panel de filtros del celular ocupa dos líneas. "Knowledge" entra en una, y se entiende menos.
+- **El título y la descripción para Google** dicen en inglés más que en castellano: el castellano nombra solo las exportaciones, y la página muestra también importaciones y servicios.
+- **Los errores del castellano** de esta página y de la lista de arriba: si se corrigen, hay que poner al día el inglés en el mismo cambio.
+- **En `scripts/rutas.js`** se sumaron tres textos que en castellano dan lo mismo que antes: `salida`, `cortoGrupo` y las vías que tiene lo que se mira, en `soloVias`.
+
 ## Del castellano, sin tocar
 
 Además de los cinco de arriba:
 
-- **El corredor del gas** se lee "Ducto a Chile y Uruguay a Brasil" (US$ 380 millones en 2025) y "a Paraguay" (US$ 39 millones): el nombre de la salida no coincide con el destino.
+- **El corredor del gas** se lee en castellano "Ducto a Chile y Uruguay a Brasil" (US$ 380 millones en 2025) y "a Paraguay" (US$ 39 millones): el nombre de la salida no coincide con el destino.
 - **"(solo )"** con las tres vías apagadas, y en Importaciones "solo por tierra y en avión" cuando no hay importaciones dibujadas en avión.
 - **"resto de moa" y "resto de moi"**: el programa pasa la sigla a minúsculas dentro de una oración.
 - **"Quitar el producto"** dice lo mismo en Importaciones y en Servicios, donde se elige una categoría o un servicio.
