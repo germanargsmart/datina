@@ -17,12 +17,14 @@
 // fuente, scripts/prueba_ingles.py. El Explorador de relaciones no usa
 // datina.js y tiene su propio recorrido (scripts/recorrido_relaciones.mjs). Unos 2 minutos por página. Uso: node scripts/prueba_ingles_paginas.mjs [página...]
 // Node 22 o más y Google Chrome (otra ruta: variable CHROME). Termina con 1 si algo falla.
+import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
 import { HERRAMIENTAS_ENCUESTAS, recorrerEncuestas } from "./recorrido_encuestas.mjs";
+import { paridad, recorrerArticulo, respuestas, servir } from "./recorrido_articulos.mjs";
 import { compararRelaciones, recorrerRelaciones } from "./recorrido_relaciones.mjs";
 import { HERRAMIENTAS_TABLERO, IGUAL_TABLERO, recorrerTablero } from "./recorrido_tableros.mjs";
 
@@ -562,6 +564,10 @@ const PROPIOS = ["Carmen de Patagones", "TAC, Belgrano", "prestación por desemp
   "Monotributo"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
+// los artículos, con su propio servidor (cambia los datos de cada escenario)
+const servArt = PAGS.some(x => x.startsWith("a-")) ? servir(SITIO, fallidos) : null;
+if (servArt) await new Promise(r => servArt.listen(0, "127.0.0.1", r));
+const BART = servArt && `http://127.0.0.1:${servArt.address().port}/`;
 for (const pid of PAGS) {
   const t0 = Date.now();
   // el Explorador de relaciones no usa datina.js: ni lupa, ni provincia, ni fichas. Tiene su propio recorrido, con el diagrama, la tabla y el detalle de
@@ -794,10 +800,20 @@ for (const pid of PAGS) {
         problemas.push(`${pid}: ${id}, ${k}: las cifras no son las mismas (solo en castellano: ${sa.slice(0, 8).join(" ") || "-"}; solo en inglés: ${sb.slice(0, 8).join(" ") || "-"}; ${a.length} y ${b.length} cifras)${L < 0 ? "" : `, por ejemplo: «${String(c[k][L]).slice(0, 160)}» y «${String(e[k][L]).slice(0, 160)}»`}`); }
     }
   }
+  // un artículo: además, sus dos versiones párrafo por párrafo, con los datos de hoy y con los cambios de datos que hacen salir las frases que hoy no se ven
+  // (ESCENARIOS en scripts/recorrido_articulos.mjs), y sus respuestas, iguales a las de su tarjeta en la página Artículos
+  if (pid.startsWith("a-")) {
+    const [x, y] = [await recorrerArticulo(p, BART, pid), await recorrerArticulo(p, BART + "en/", pid)];
+    problemas.push(...paridad(pid, x, y, {soloEs: ES_SOLO, nombres: [...LUGARES, "¿Cómo Votó?"]}));
+    const rx = respuestas(x), ry = respuestas(y);
+    const tarjetas = JSON.parse(execFileSync(process.env.PYTHON || "python", [fileURLToPath(new URL("./ingles_listas.py", import.meta.url)), "--respuestas"], {input: JSON.stringify(rx), encoding: "utf8"}));
+    for (const k of Object.keys(rx)) tarjetas[k].forEach((t, i) => { if (t !== ry[k][i]) problemas.push(`${pid} (${k}): la respuesta no es la de su tarjeta: «${ry[k][i]}» y «${t}»`); });
+    console.log(`${pid}: ${Object.keys(x).length} estados iguales en los dos idiomas`);
+  }
   console.log(`${pid}: ${en.vistos.size + enProv.vistos.size} textos en inglés, ${Object.keys(en.cifras).length} fichas con sus cifras, ${Math.round((Date.now() - t0) / 1000)} s`);
 }
 fallidos.forEach(f => problemas.push(`pedido fallido: ${f}`));
-await ch.cerrar(); servidor.close();
+await ch.cerrar(); servidor.close(); servArt?.close();
 const unicos = [...new Set(problemas)];
 if (unicos.length) {
   console.log(`\n${unicos.length} problemas en las páginas en inglés:\n` + unicos.slice(0, +(process.env.MOSTRAR || 80)).map(x => "  " + x).join("\n"));

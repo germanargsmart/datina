@@ -127,7 +127,7 @@ const compuesta = s => {
 const HECHO = new Set();
 const anotarHecho = (momento, r) => { if (r && typeof r === "object") Object.keys(r).forEach(k => HECHO.add(momento + "." + k)); return r; };
 window.EN = {
-  per,
+  per, ordinalP,
   nom,
   UI,
   // las páginas que ya están en inglés (enlaceIdioma en datina.js): las demás direcciones llevan a la castellana

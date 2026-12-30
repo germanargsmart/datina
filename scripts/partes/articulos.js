@@ -439,10 +439,12 @@ const DAT_ART = Object.fromEntries(SITIO.articulos.map(([id, titulo, icono, sec]
 // artículo (textosDe("art:" y su id), abajo), el archivo del artículo en scripts/en/partes/: ahí se calcula solo el de la página
 const NOTA = textosDe("nota", {titulo: a => a.titulo, meta: a => `${nombreSec(a.sec)}. ${a.frec}`});
 const enPagina = a => IDIOMA !== "en" || !!document.getElementById(a.id);
+// en inglés, un archivo de textos que no llegó es una falla del artículo, no un artículo con partes en castellano
+const conTextos = (...ks) => { if (IDIOMA === "en") for (const k of ks) if (!window.DATINA_EN?.["TXP:" + k]) throw new Error(`faltan los textos en inglés de ${k}`); };
 ART.forEach(a => {
   Object.assign(a, DAT_ART[a.id]);
   if (!enPagina(a)) return;
-  try { textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a); a.c = partesArt(a).map(p => calcularArt(a, p)); a.t = partesArt(a).map((p, i) => textoArt(a, a.c[i], p, partesArt(a).length > 1)); }
+  try { conTextos("nota", "cruce", "art:" + a.id); textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a); a.c = partesArt(a).map(p => calcularArt(a, p)); a.t = partesArt(a).map((p, i) => textoArt(a, a.c[i], p, partesArt(a).length > 1)); }
   catch (e) { a.c = a.t = null; console.error(`Datina: no se pudo armar el artículo ${a.id}.`, e); }
 });
 // El modelo nuevo de los cruces (2 de noviembre de 2026, pedido del autor: "Ampliarlos", como los artículos de series): cada dato por separado,

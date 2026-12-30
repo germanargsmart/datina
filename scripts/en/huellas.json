@@ -859,5 +859,41 @@
   },
   "relaciones": {
     "programa.relaciones": "7b23512d"
+  },
+  "a-pobreza-desocupacion": {
+    "articulo": "da39a3ee",
+    "cruce": "482097e0"
+  },
+  "a-exportaciones-empleo": {
+    "articulo": "cab0514b",
+    "cruce": "482097e0"
+  },
+  "a-alquiler-pobreza": {
+    "articulo": "ea9f850a",
+    "cruce": "482097e0"
+  },
+  "a-viviendas-alquiler": {
+    "articulo": "ddf6158d",
+    "cruce": "482097e0"
+  },
+  "a-atn-presupuesto": {
+    "articulo": "d10554dd",
+    "cruce": "482097e0"
+  },
+  "a-cloacas-mortalidad": {
+    "articulo": "2d52c45f",
+    "cruce": "482097e0"
+  },
+  "a-cobertura-esperanza": {
+    "articulo": "9ad519d1",
+    "cruce": "482097e0"
+  },
+  "a-internet-aprender": {
+    "articulo": "86edf400",
+    "cruce": "482097e0"
+  },
+  "a-inversion-aprender": {
+    "articulo": "1d3437ec",
+    "cruce": "482097e0"
   }
 }

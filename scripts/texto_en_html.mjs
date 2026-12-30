@@ -19,8 +19,9 @@
 //   sin provincia elegida. Sin esto, sin JavaScript las tarjetas quedaban vacías y la portada no tenía ninguna cifra escrita. Si una tarjeta
 //   no se puede escribir, el armado frena. datina.js las vuelve a escribir al cargar (con una provincia guardada, con la suya)
 // - la edición en inglés (docs/roadmap/INGLES.md, 28 de noviembre de 2026) va en una corrida aparte, con --en: solo las páginas de sitio/en/,
-//   después de todo el castellano (03 la corre al final, y si falla, el castellano ya está escrito). Sin lo de los artículos: sus páginas
-//   están en castellano y lo calculan ellas
+//   después de todo el castellano (03 la corre al final, y si falla, el castellano ya está escrito). Los artículos que están en inglés quedan escritos
+//   como en castellano (30 de diciembre de 2026). Lo de los artículos fuera de sus páginas no se calcula otra vez: ya lo escribió scripts/ingles.py. Si solo
+//   fallan páginas de artículos, lo dice con una línea aparte ("ARTICULOS EN INGLES CON FALLA: ..."), y en la actualización automática 03 sigue sin ellos
 // Uso: node scripts/texto_en_html.mjs 2026-11-15 [--en]   (Node 22 o más y Google Chrome: otra ruta, variable CHROME)
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -79,7 +80,7 @@ const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos"];
 const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt: [...document.querySelectorAll("[data-t]")].map(e => [e.dataset.t, e.textContent]),
   dest: [...document.querySelectorAll(".pb-dato[data-clave]")].map(a => [a.dataset.clave, a.innerHTML,
     [".pb-dato__fecha", ".pb-dato__cifra", ".pb-dato__ctx", ".pb-pie"].filter(s => !a.querySelector(s)?.textContent.trim())]),
-  arts: window.DATINA_ARMADO_ARTICULOS ? window.DATINA_ARMADO_ARTICULOS() : null,
+  arts: ${EN ? "null" : "window.DATINA_ARMADO_ARTICULOS ? window.DATINA_ARMADO_ARTICULOS() : null"},
   prov: document.body.dataset.prov ? Object.fromEntries(${JSON.stringify(PROV)}.map(id => document.getElementById(id)).filter(Boolean).map(e => {
     const c = e.cloneNode(true); c.querySelectorAll("svg").forEach(s => s.replaceChildren());
     // los enlaces a una ficha de otra página (#f-empleo) los resuelve datina.js al tocarlos: en el HTML van con la dirección de su página,
@@ -130,10 +131,14 @@ await Promise.all(Array.from({length: 4}, async () => {
     }
     resultado[f] = await p.eval(LEER);
     if (p.errores.length) problemas.push(`${f}: ${p.errores.slice(0, 3).join(" | ")}`);
+    // la página de un artículo sin su título escrito: no se armó
+    else if (/^(en\/)?a-/.test(f) && !Object.values(resultado[f].notas).some(x => x.includes("<h1"))) problemas.push(`${f}: el artículo no se escribió`);
   }
 }));
 await ch.cerrar();
 servidor.close();
+const conFalla = problemas.map(x => /^en\/(a-[\w-]+)\.html:/.exec(x)?.[1]);
+if (problemas.length && conFalla.every(Boolean)) console.error("ARTICULOS EN INGLES CON FALLA: " + [...new Set(conFalla)].join(" "));
 if (problemas.length) { console.error("Errores en las páginas al tomar su texto: el texto no se escribió.\n" + problemas.join("\n")); process.exit(1); }
 // lo de los artículos: el mismo en todas las páginas que lo calculan
 const conArts = PAGINAS.filter(f => resultado[f].arts);

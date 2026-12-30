@@ -571,7 +571,7 @@
         ],
         [
           "2d18b8c5",
-          "Is there more poverty in the provincial capitals with more unemployment or fewer jobs?"
+          "Is there more poverty in the provincial capitals with higher unemployment or lower employment?"
         ]
       ]
     },
@@ -1738,6 +1738,7 @@
         "cruces"
       ],
       "partes_en": [
+        "indicadores",
         "cruces"
       ],
       "js": [
@@ -2334,7 +2335,7 @@
     "articulos": {
       "titulo": "Articles",
       "titulo_google": "Data stories about Argentina and its provinces | Datina",
-      "descripcion": "Articles: What do the figures show when you put them together? The short answer of each Datina article, in English. The full articles are in Spanish.",
+      "descripcion": "Articles: What do the figures show when you put them together? The short answer of each Datina article, in English. Some of the full articles are in Spanish.",
       "fichas": [],
       "tablas": [],
       "resumen": [],
@@ -2364,7 +2365,7 @@
         ],
         [
           "ff3b3778",
-          "Each article answers a question with public data: it compares the 24 jurisdictions or the 24 provincial capitals, follows nationwide series over time or explains how something works, such as coparticipación, Argentina's federal revenue sharing. It says what it found, where the data comes from and what cannot be concluded. The figures change when each source is updated. The articles are in Spanish. This page gives the question and the short answer of each one in English."
+          "Each article answers a question with public data: it compares the 24 jurisdictions or the 24 provincial capitals, follows nationwide series over time or explains how something works, such as coparticipación, Argentina's federal revenue sharing. It says what it found, where the data comes from and what cannot be concluded. The figures change when each source is updated. Some of the articles are in Spanish. This page gives the question and the short answer of each one in English."
         ],
         [
           "f8216f8d",
@@ -4264,6 +4265,153 @@
       "programas": [
         "relaciones"
       ]
+    },
+    "a-pobreza-desocupacion": {
+      "titulo": "Is there more poverty in the provincial capitals with higher unemployment or lower employment?",
+      "descripcion": "Is there more poverty in the provincial capitals with higher unemployment or lower employment? This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "capitales_eph",
+        "capitales_eph_res"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-pobreza-desocupacion"
+      ],
+      "textos": []
+    },
+    "a-exportaciones-empleo": {
+      "titulo": "Do the provinces that export the most per resident have more registered private-sector jobs?",
+      "descripcion": "Do the provinces that export the most per resident have more registered private-sector jobs? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-exportaciones-empleo"
+      ],
+      "textos": []
+    },
+    "a-alquiler-pobreza": {
+      "titulo": "Do more households rent in the provincial capitals with less poverty?",
+      "descripcion": "Do more households rent in the provincial capitals with less poverty? This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "capitales_eph",
+        "capitales_eph_res"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-alquiler-pobreza"
+      ],
+      "textos": []
+    },
+    "a-viviendas-alquiler": {
+      "titulo": "Do more households rent in the provincial capitals with more apartments?",
+      "descripcion": "Do more households rent in the provincial capitals with more apartments? This article compares figures for the 23 provincial capitals and Buenos Aires City and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "capitales"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-viviendas-alquiler"
+      ],
+      "textos": []
+    },
+    "a-atn-presupuesto": {
+      "titulo": "Do legislators from provinces that receive more National Treasury Contributions (ATN) vote for the budget more often?",
+      "descripcion": "Do legislators from provinces that receive more National Treasury Contributions (ATN) vote for the budget more often? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces",
+        "transferencias"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-atn-presupuesto"
+      ],
+      "textos": []
+    },
+    "a-cloacas-mortalidad": {
+      "titulo": "Do more babies die where fewer households have sewer connections?",
+      "descripcion": "Do more babies die where fewer households have sewer connections? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-cloacas-mortalidad"
+      ],
+      "textos": []
+    },
+    "a-cobertura-esperanza": {
+      "titulo": "Is life expectancy lower and teenage motherhood more common where fewer people have health insurance?",
+      "descripcion": "Is life expectancy lower and teenage motherhood more common where fewer people have health insurance? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-cobertura-esperanza"
+      ],
+      "textos": []
+    },
+    "a-internet-aprender": {
+      "titulo": "Do children learn more math in the provinces with more home internet?",
+      "descripcion": "Do children learn more math in the provinces with more home internet? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-internet-aprender"
+      ],
+      "textos": []
+    },
+    "a-inversion-aprender": {
+      "titulo": "Do children do better in math in the provinces that spend more per student?",
+      "descripcion": "Do children do better in math in the provinces that spend more per student? This article compares figures for Argentina's 24 jurisdictions and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "cruces"
+      ],
+      "partes_en": [
+        "indicadores",
+        "articulo",
+        "cruce",
+        "a-inversion-aprender"
+      ],
+      "textos": []
     }
   },
   "js_comun": [
@@ -4739,7 +4887,7 @@
     ],
     "a-pobreza-desocupacion": [
       "2d18b8c5",
-      "Is there more poverty in the provincial capitals with more unemployment or fewer jobs?"
+      "Is there more poverty in the provincial capitals with higher unemployment or lower employment?"
     ],
     "a-salario-real": [
       "0380d946",
@@ -6010,7 +6158,11 @@
     "Matrimonios y divorcios": "Marriages and divorces",
     "Transporte público y vehículos": "Public transit and vehicles",
     "Rutas": "Roads",
-    "Trenes": "Trains"
+    "Trenes": "Trains",
+    "Artículo (en inglés)": "Article",
+    "Leer el artículo (en inglés)": "Read the article",
+    "Anterior (en castellano)": "Previous. In Spanish.",
+    "Siguiente (en castellano)": "Next. In Spanish."
   },
   "ui": {
     "Medida": "Measure",
@@ -6226,7 +6378,13 @@
     "Ver los datos del cruce": "Show the data for this pair",
     "Regresión múltiple: cómo se relaciona un indicador con varios a la vez. Es el análisis más técnico de los tres.": "Multiple regression: how one indicator is related to several at once. It is the most technical of the three analyses.",
     "Indicador a explicar": "Indicator to explain",
-    "Variables explicativas, hasta cuatro": "Explanatory variables, up to four"
+    "Variables explicativas, hasta cuatro": "Explanatory variables, up to four",
+    "En síntesis": "In brief",
+    "Qué medimos": "What we measured",
+    "Cómo leer un cruce": "How to read a correlation",
+    "Fuentes y metodología": "Sources and methods",
+    "Límites de estos datos": "Limits of this data",
+    "No se pudo armar este artículo. Probá recargar la página.": "This article could not be loaded. Try reloading the page."
   },
   "columnas": {
     "territorio": "Jurisdiction",

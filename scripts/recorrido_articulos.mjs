@@ -105,6 +105,52 @@ export async function recorrerArticulo(p, base, id, {anchos = [1440, 390], escen
   }
   return r;
 }
+// Las dos versiones de un artículo, estado por estado: los mismos párrafos, enlaces y gráficos, las mismas cifras en cada uno, ningún error y nada en castellano.
+// es y en son lo que devuelve recorrerArticulo de cada una, soloEs, la expresión con las palabras que solo son castellanas, y nombres, los lugares que se
+// escriben igual. Devuelve los problemas
+const PALABRAS = {es: {dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12},
+  en: {two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9}};
+// las cifras de un texto, también las escritas en letras. No cuentan el 1 ("una", "primer") ni las palabras de los períodos móviles, que en inglés dicen el
+// primer trimestre y el último ("Q4 2025 through Q3 2026") y en castellano solo el último
+const cifras = (t, idioma) => { const es = idioma === "es";
+  t = t.replace(/\u00a0/g, " ").replace(/−/g, "-").replace(es ? /(?:promedio de )?(?:los )?(?:últimos )?cuatro trimestres(?: hasta el \S+ de \d{4})?/g : /Q[1-4] \d{4} through Q[1-4] \d{4}|four-quarter average|(?:latest )?four (?:published )?quarters/g, " ")
+    .replace(es ? /(?:segundo|tercer|cuarto) (?:semestre|trimestre)/g : /January through June|July through December|the second half|Q[1-4](?= \d{4})/g, " ");
+  // (el nombre del indicador de Aprender lleva el grado en inglés y en castellano no)
+  if (!es) { t = t.replace(/\ba third\b|6th-grade math \(Aprender\)/g, " ");
+    // "the third-lowest" de 24 es la 22.ª con más
+    const total = +(t.match(/^Of the (\d+) .* furthest from/) || [])[1]; if (total) t = t.replace(/the (?:(\d+)\w\w-|(\w+)-)?lowest/g, (m, a, b) => ` ${total + 1 - (+a || PALABRAS.en[b] || 1)} `); }
+  const n = [...t.matchAll(/(?<![\d.,])-?\d[\d.,]*/g)].map(m => { const x = m[0].replace(/[.,]+$/, ""); return +(es ? x.replace(/\./g, "").replace(",", ".") : x.replace(/,/g, "")); });
+  for (const w of t.toLowerCase().match(/\p{L}+/gu) || []) if (PALABRAS[idioma][w]) n.push(PALABRAS[idioma][w]);
+  return n.filter(x => x !== 1).sort((x, y) => x - y).join(" "); };
+export function paridad(id, es, en, {soloEs, nombres = []}) {
+  const mal = [], largos = [...nombres].sort((a, b) => b.length - a.length), sin = s => largos.reduce((t, l) => t.split(l).join(" "), s);
+  const texto = h => h.replace(/<br>/g, " | ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+  for (const k of new Set([...Object.keys(es), ...Object.keys(en)])) {
+    const a = es[k], b = en[k], di = t => mal.push(`${id} (${k}): ${t}`);
+    if (!a?.textos || !b?.textos) { di("no se pudo leer en los dos idiomas"); continue; }
+    a.errores.forEach(e => di(`error en castellano: ${e.slice(0, 200)}`)); b.errores.forEach(e => di(`error en inglés: ${e.slice(0, 200)}`));
+    if (/undefined|NaN|null|\[object/.test(b.textos.join(" "))) di(`un dato sin completar: «${b.textos.find(t => /undefined|NaN|null|\[object/.test(t)).slice(0, 160)}»`);
+    const pares = [["párrafos", a.parrafos, b.parrafos]];
+    for (const g of new Set([...Object.keys(a.graficos), ...Object.keys(b.graficos)])) {
+      const x = a.graficos[g], y = b.graficos[g];
+      if (!x || !y) { di(`el gráfico ${g} no está en los dos idiomas`); continue; }
+      pares.push([`cuadros de ${g}`, x.tips.map(texto), y.tips.map(texto)]);
+      if (cifras(x.rotulos.join(" | "), "es") !== cifras(y.rotulos.join(" | "), "en")) di(`los rótulos de ${g} no tienen las mismas cifras: «${x.rotulos.join(" | ").slice(0, 300)}» y «${y.rotulos.join(" | ").slice(0, 300)}»`);
+      if (x.nombres.length !== y.nombres.length) di(`${g} tiene ${x.nombres.length} nombres para lectores de pantalla en castellano y ${y.nombres.length} en inglés`);
+    }
+    for (const [que, x, y] of pares) {
+      if (x.length !== y.length) { di(`${x.length} ${que} en castellano y ${y.length} en inglés`); continue; }
+      x.forEach((t, i) => { if (cifras(t, "es") !== cifras(y[i], "en")) di(`${que}: las cifras no son las mismas (${cifras(t, "es")} y ${cifras(y[i], "en")}): «${t.slice(0, 220)}» y «${y[i].slice(0, 220)}»`); });
+    }
+    if (a.enlaces.length !== b.enlaces.length) di(`${a.enlaces.length} enlaces en castellano y ${b.enlaces.length} en inglés`);
+    const iguales = new Set(a.parrafos.filter(t => /\p{L}{4}/u.test(sin(t))));
+    for (const t of new Set([...b.textos, ...b.parrafos, ...Object.values(b.graficos).flatMap(g => [...g.rotulos.map(s => s.replace(/^(.{3,}?)…(?=\1)/, "")), ...g.nombres, ...g.tips.map(texto)])]))
+      if (iguales.has(t) || soloEs.test(sin(t)) || /\bCABA\b/.test(t)) di(`quedó en castellano: «${t.slice(0, 200)}»`);
+  }
+  return mal;
+}
+// las respuestas de los cruces ("En síntesis") de cada estado, en los dos idiomas: la del artículo tiene que ser la de su tarjeta en la lista (ingles_listas.py)
+export const respuestas = r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, [...(v.html || "").matchAll(/<li>(<mark>.*?)<\/li>/g)].map(m => m[1].replace(/<[^>]+>/g, "").replace(/&nbsp;|\u00a0/g, " "))]));
 // un servidor de una carpeta de sitio armado, que cambia los datos de las páginas con ?escenario=N (el navegador manda la dirección de la página en Referer)
 export function servir(sitio, fallidos = []) {
   const raiz = normalize(resolve(sitio) + "/");

@@ -100,7 +100,7 @@ FALLAR = [];
 // el HTML desde el armado) y la consola lo anota en la página del artículo, que es donde corre
 await p.ir(BASE + "index.html", 1500);
 const tarjetasAntes = await p.eval(`[...document.querySelectorAll("#art-grid-home .pb-historia")].map(a => a.getAttribute("href")).join(" ")`);
-CAMBIOS = [['try { textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a); a.c = partesArt(a)', 'try { a.c = a.id === "a-alquiler-pobreza" ? null.x : partesArt(a)', "partes/articulos.js"]];
+CAMBIOS = [['try { conTextos("nota", "cruce", "art:" + a.id); textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a); a.c = partesArt(a)', 'try { a.c = a.id === "a-alquiler-pobreza" ? null.x : partesArt(a)', "partes/articulos.js"]];
 await p.ir(BASE + "index.html", 1500);
 r = JSON.parse(await p.eval(`JSON.stringify({tarjetas: [...document.querySelectorAll("#art-grid-home .pb-historia")].map(a => a.getAttribute("href")).join(" "), destacados: [...document.querySelectorAll(".pb-dato .pb-dato__cifra")].filter(e => e.textContent.trim()).length})`));
 caso("Artículo que falla: la portada sigue (las mismas tarjetas de artículos y los datos destacados)", r.tarjetas.split(" ").length === tarjetasAntes.split(" ").length && r.destacados === 12, "antes " + tarjetasAntes + " | ahora " + r.tarjetas);
@@ -111,7 +111,23 @@ caso("Artículo que falla: su página lo dice", /No se pudo armar este artículo
 await p.ir(BASE + "a-pobreza-desocupacion.html", 1500); await p.recorrer();
 r = JSON.parse(await p.eval(`JSON.stringify({bajada: !!document.querySelector("#a-pobreza-desocupacion .nota-frase mark"), svg: !!document.querySelector("#a-pobreza-desocupacion .grafico svg")})`));
 caso("Artículo que falla: otro artículo se arma entero", r.bajada && r.svg, JSON.stringify(r));
+// lo mismo en inglés (30 de diciembre de 2026): el aviso en inglés, y nunca un artículo mitad en castellano si no llega el archivo de sus textos
+const AVISO_ART = "This article could not be loaded. Try reloading the page.";
+const articuloEn = async id => { await p.ir(BASE + "en/" + id, 1500); return sinNbsp(await p.eval(`document.getElementById("${id}").textContent`)).trim(); };
+r = await articuloEn("a-alquiler-pobreza");
+caso("Artículo en inglés que falla: su página lo dice en inglés", r === AVISO_ART && p.errores.some(e => /no se pudo armar el artículo a-alquiler-pobreza/.test(e)), r.slice(0, 80));
 CAMBIOS = [];
+for (const [que, f] of [["los suyos", "/en/partes/a-alquiler-pobreza.js"], ["los comunes de los cruces", "/en/partes/cruce.js"], ["los nombres de los datos", "/en/partes/indicadores.js"], ["los comunes de los artículos", "/en/partes/articulo.js"]]) {
+  FALLAR = [f];
+  r = await articuloEn("a-alquiler-pobreza");
+  caso(`Artículo en inglés sin sus textos (${que}): aviso en inglés`, r === AVISO_ART, r.slice(0, 80));
+}
+// la tabla de una serie que no llega: el gráfico lo dice en inglés y el resto del artículo queda
+FALLAR = ["/datos/cruces_series.csv"];
+await p.ir(BASE + "en/a-exportaciones-empleo", 1500); await p.recorrer(); await espera(800);
+r = JSON.parse(await p.eval(`JSON.stringify({series: [...document.querySelectorAll('.grafico[data-g*="-s"]')].map(g => g.textContent), otros: [...document.querySelectorAll('.grafico[data-g^="art-"]:not([data-g*="-s"])')].every(g => g.querySelector("svg")), frase: document.querySelector(".nota-frase").textContent.length})`));
+caso("Artículo en inglés sin la tabla de sus series: aviso en inglés y el resto queda", r.series.length > 0 && r.series.every(t => sinNbsp(t).includes("The data could not be loaded. Try reloading the page.")) && r.otros && r.frase > 80, JSON.stringify(r).slice(0, 200));
+FALLAR = [];
 
 // 4. P2-18: "Ver tabla" vuelve a intentar después de una falla
 // En una página con capítulos se ve uno por vez (28 de octubre de 2026): se busca también en los otros, tocando cada uno. Las fichas del
